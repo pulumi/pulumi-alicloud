@@ -92,14 +92,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:ga/basicAccelerateIp:BasicAccelerateIp")
 public class BasicAccelerateIp extends com.pulumi.resources.CustomResource {
     /**
-     * The address of the Basic Accelerate IP.
+     * (String) The address of the Basic Accelerate IP.
      * 
      */
     @Export(name="accelerateIpAddress", refs={String.class}, tree="[0]")
     private Output<String> accelerateIpAddress;
 
     /**
-     * @return The address of the Basic Accelerate IP.
+     * @return (String) The address of the Basic Accelerate IP.
      * 
      */
     public Output<String> accelerateIpAddress() {
@@ -134,14 +134,14 @@ public class BasicAccelerateIp extends com.pulumi.resources.CustomResource {
         return this.ipSetId;
     }
     /**
-     * The status of the Basic Accelerate IP instance.
+     * (String) The status of the Basic Accelerate IP instance.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the Basic Accelerate IP instance.
+     * @return (String) The status of the Basic Accelerate IP instance.
      * 
      */
     public Output<String> status() {

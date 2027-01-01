@@ -63,9 +63,9 @@ type GetPolardbxInstancesArgs struct {
 	Ids []string `pulumi:"ids"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
-	// Number of the returned page. Valid values: 1 to `10000`. Default: `1`.
+	// Number of the returned page. Valid values: `1` to `10000`. Default: `1`.
 	PageNumber *int `pulumi:"pageNumber"`
-	// Number of entries per page. Valid values: 1 to `1000`. Default: `100`.
+	// Number of entries per page. Valid values: `1` to `1000`. Default: `100`.
 	PageSize *int `pulumi:"pageSize"`
 	// The ID of the resource group used to filter instances.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
@@ -76,19 +76,19 @@ type GetPolardbxInstancesArgs struct {
 // A collection of values returned by getPolardbxInstances.
 type GetPolardbxInstancesResult struct {
 	DescriptionRegex *string `pulumi:"descriptionRegex"`
-	// A list of PolarDB-X instance descriptions.
+	// (List) A list of PolarDB-X instance descriptions.
 	Descriptions []string `pulumi:"descriptions"`
 	// The provider-assigned unique ID for this managed resource.
 	Id  string   `pulumi:"id"`
 	Ids []string `pulumi:"ids"`
-	// A list of PolarDB-X instances. Each element contains the following attributes:
+	// A list of PolarDB-X instances.
 	Instances  []GetPolardbxInstancesInstance `pulumi:"instances"`
 	OutputFile *string                        `pulumi:"outputFile"`
 	PageNumber *int                           `pulumi:"pageNumber"`
 	PageSize   *int                           `pulumi:"pageSize"`
-	// The ID of the resource group the instance belongs to.
+	// (String) The ID of the resource group the instance belongs to.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// Status of the instance.
+	// (String) Status of the instance.
 	Status *string `pulumi:"status"`
 	// Total number of PolarDB-X instances returned by the API.
 	TotalCount int `pulumi:"totalCount"`
@@ -107,9 +107,9 @@ type GetPolardbxInstancesOutputArgs struct {
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
-	// Number of the returned page. Valid values: 1 to `10000`. Default: `1`.
+	// Number of the returned page. Valid values: `1` to `10000`. Default: `1`.
 	PageNumber pulumi.IntPtrInput `pulumi:"pageNumber"`
-	// Number of entries per page. Valid values: 1 to `1000`. Default: `100`.
+	// Number of entries per page. Valid values: `1` to `1000`. Default: `100`.
 	PageSize pulumi.IntPtrInput `pulumi:"pageSize"`
 	// The ID of the resource group used to filter instances.
 	ResourceGroupId pulumi.StringPtrInput `pulumi:"resourceGroupId"`
@@ -140,7 +140,7 @@ func (o GetPolardbxInstancesResultOutput) DescriptionRegex() pulumi.StringPtrOut
 	return o.ApplyT(func(v GetPolardbxInstancesResult) *string { return v.DescriptionRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of PolarDB-X instance descriptions.
+// (List) A list of PolarDB-X instance descriptions.
 func (o GetPolardbxInstancesResultOutput) Descriptions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetPolardbxInstancesResult) []string { return v.Descriptions }).(pulumi.StringArrayOutput)
 }
@@ -154,7 +154,7 @@ func (o GetPolardbxInstancesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetPolardbxInstancesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// A list of PolarDB-X instances. Each element contains the following attributes:
+// A list of PolarDB-X instances.
 func (o GetPolardbxInstancesResultOutput) Instances() GetPolardbxInstancesInstanceArrayOutput {
 	return o.ApplyT(func(v GetPolardbxInstancesResult) []GetPolardbxInstancesInstance { return v.Instances }).(GetPolardbxInstancesInstanceArrayOutput)
 }
@@ -171,12 +171,12 @@ func (o GetPolardbxInstancesResultOutput) PageSize() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetPolardbxInstancesResult) *int { return v.PageSize }).(pulumi.IntPtrOutput)
 }
 
-// The ID of the resource group the instance belongs to.
+// (String) The ID of the resource group the instance belongs to.
 func (o GetPolardbxInstancesResultOutput) ResourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetPolardbxInstancesResult) *string { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }
 
-// Status of the instance.
+// (String) Status of the instance.
 func (o GetPolardbxInstancesResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetPolardbxInstancesResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Dns.Outputs
     public sealed class GetAccessStrategiesStrategyLineResult
     {
         /// <summary>
-        /// The code of the source region group.
+        /// (String) The code of the source region group.
         /// </summary>
         public readonly string GroupCode;
         /// <summary>
-        /// The name of the source region group.
+        /// (String) The name of the source region group.
         /// </summary>
         public readonly string GroupName;
         /// <summary>
-        /// The line code of the source region.
+        /// (String) The line code of the source region.
         /// </summary>
         public readonly string LineCode;
         /// <summary>
-        /// The line name of the source region.
+        /// (String) The line name of the source region.
         /// </summary>
         public readonly string LineName;
 

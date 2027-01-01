@@ -163,14 +163,14 @@ public class VpcEndpointLinkedVpc extends com.pulumi.resources.CustomResource {
         return this.moduleName;
     }
     /**
-     * The status of the Vpc Endpoint Linked Vpc.
+     * (String) The status of the Vpc Endpoint Linked Vpc.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the Vpc Endpoint Linked Vpc.
+     * @return (String) The status of the Vpc Endpoint Linked Vpc.
      * 
      */
     public Output<String> status() {

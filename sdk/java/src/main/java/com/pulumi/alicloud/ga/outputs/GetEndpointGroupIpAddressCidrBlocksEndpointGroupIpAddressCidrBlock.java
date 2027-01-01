@@ -17,12 +17,12 @@ public final class GetEndpointGroupIpAddressCidrBlocksEndpointGroupIpAddressCidr
      */
     private String endpointGroupRegion;
     /**
-     * @return The CIDR blocks.
+     * @return (List) The CIDR blocks.
      * 
      */
     private List<String> ipAddressCidrBlocks;
     /**
-     * @return The status of the list of endpoint group ip address cidr blocks.
+     * @return (String) The status of the list of endpoint group ip address cidr blocks.
      * 
      */
     private String status;
@@ -36,14 +36,14 @@ public final class GetEndpointGroupIpAddressCidrBlocksEndpointGroupIpAddressCidr
         return this.endpointGroupRegion;
     }
     /**
-     * @return The CIDR blocks.
+     * @return (List) The CIDR blocks.
      * 
      */
     public List<String> ipAddressCidrBlocks() {
         return this.ipAddressCidrBlocks;
     }
     /**
-     * @return The status of the list of endpoint group ip address cidr blocks.
+     * @return (String) The status of the list of endpoint group ip address cidr blocks.
      * 
      */
     public String status() {

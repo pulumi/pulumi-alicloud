@@ -26,33 +26,44 @@ import (
 //
 // # Basic Usage
 //
+// This example creates a VPC and allows inbound HTTPS from its private CIDR. To use an existing VPC, supply its ID and the source CIDR that should have access.
+//
 // ```go
 // package main
 //
 // import (
 //
 //	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/ecs"
+//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/vpc"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_default, err := ecs.NewSecurityGroup(ctx, "default", &ecs.SecurityGroupArgs{
-//				SecurityGroupName: pulumi.String("default"),
+//			example, err := vpc.NewNetwork(ctx, "example", &vpc.NetworkArgs{
+//				VpcName:   pulumi.String("example-https"),
+//				CidrBlock: pulumi.String("192.168.0.0/16"),
 //			})
 //			if err != nil {
 //				return err
 //			}
-//			_, err = ecs.NewSecurityGroupRule(ctx, "allow_all_tcp", &ecs.SecurityGroupRuleArgs{
+//			_default, err := ecs.NewSecurityGroup(ctx, "default", &ecs.SecurityGroupArgs{
+//				SecurityGroupName: pulumi.String("example-https"),
+//				VpcId:             example.ID(),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = ecs.NewSecurityGroupRule(ctx, "https", &ecs.SecurityGroupRuleArgs{
 //				Type:            pulumi.String("ingress"),
 //				IpProtocol:      pulumi.String("tcp"),
 //				NicType:         pulumi.String("intranet"),
 //				Policy:          pulumi.String("accept"),
-//				PortRange:       pulumi.String("1/65535"),
+//				PortRange:       pulumi.String("443/443"),
 //				Priority:        pulumi.Int(1),
 //				SecurityGroupId: _default.ID(),
-//				CidrIp:          pulumi.String("0.0.0.0/0"),
+//				CidrIp:          example.CidrBlock,
 //			})
 //			if err != nil {
 //				return err
@@ -74,38 +85,48 @@ import (
 //
 // > **NOTE:** Available since v1.224.0.
 //
-// Security Group Rule can be imported using the id, e.g.
+// Security Group Rule can be imported using the ID in the format `<security_group_id>:<type>:<ip_protocol>:<port_range>:<nic_type>:<cidr_ip>:<policy>:<priority>`, e.g.
 //
 // ```sh
-// $ pulumi import alicloud:ecs/securityGroupRule:SecurityGroupRule example <id>
+// $ pulumi import alicloud:ecs/securityGroupRule:SecurityGroupRule example sg-12345678:ingress:tcp:80/80:internet:10.0.0.0/8:accept:1
 // ```
+//
+// > **NOTE:** The `<cidr_ip>` part is the source or destination of the rule: use `cidrIp` for IPv4 rules, `sourceSecurityGroupId` when the rule references another security group, `prefixListId` for prefix list rules, or `ipv6CidrIp` for IPv6 rules — with every `:` in the IPv6 address replaced by `_`, e.g. `2408:4004:cc:400::/56` becomes `2408_4004_cc_400__/56`. Every part must match the rule exactly as shown in the console, including `nicType` (`intranet` for security groups in a VPC). Otherwise the rule cannot be found and the import fails.
 type SecurityGroupRule struct {
 	pulumi.CustomResourceState
 
-	// The target IPv4 CIDR address range. Other supported formats include 10.159.6.18/12. Only IPv4 is supported. **NOTE:** This field has no default value; leaving it empty does not open traffic to all sources but instead fails with `MissingParameter.Source` (ingress) or `MissingParameter.Dest` (egress). To allow all IPv4 traffic, set `cidrIp = "0.0.0.0/0"` explicitly.
+	// The target IPv4 CIDR address range. Other supported formats include 10.159.6.18/12. Only IPv4 is supported. The value must be a single IPv4 address or CIDR block, without leading or trailing whitespace or a trailing comma; a comma or whitespace separated list of CIDRs is rejected by the provider during plan because one rule carries exactly one CIDR — define one `ecs.SecurityGroupRule` resource per CIDR instead. At least one of `cidrIp`, `ipv6CidrIp`, `sourceSecurityGroupId` and `prefixListId` must be specified.
+	//
+	// > **NOTE:** This field has no default value; leaving it empty does not open traffic to all sources but instead fails with `MissingParameter.Source` (ingress) or `MissingParameter.Dest` (egress). To allow all IPv4 traffic, set `cidrIp = "0.0.0.0/0"` explicitly.
 	CidrIp pulumi.StringPtrOutput `pulumi:"cidrIp"`
-	// The description of the security group rule. The description can be up to 1 to 512 characters in length. Defaults to null.
+	// The description of the security group rule. The description can be up to 1 to 512 characters in length. Defaults to `null`.
 	//
 	// > **NOTE:**  You must specify one of the following field: `cidrIp`,`sourceSecurityGroupId`,`prefixListId`,`ipv6CidrIp`.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// The transport layer protocol of the Security Group Rule. Valid values: `tcp`, `udp`, `icmp`, `icmpv6`, `gre`, `all`. **NOTE:** From version 1.262.0, `ipProtocol` can be set to `icmpv6`.
+	// The transport layer protocol of the Security Group Rule. Valid values: `tcp`, `udp`, `icmp`, `icmpv6`, `gre`, `all`.
+	//
+	// > **NOTE:** From version 1.262.0, `ipProtocol` can be set to `icmpv6`.
 	IpProtocol pulumi.StringOutput `pulumi:"ipProtocol"`
-	// Source IPv6 CIDR address block that requires access. Supports IP address ranges in CIDR format and IPv6 format. **NOTE:** This parameter cannot be set at the same time as the `cidrIp` parameter.
+	// Source IPv6 CIDR address block that requires access. Supports IP address ranges in CIDR format and IPv6 format. It conflicts with `cidrIp`.
+	//
+	// > **NOTE:** This parameter cannot be set at the same time as the `cidrIp` parameter.
 	Ipv6CidrIp pulumi.StringPtrOutput `pulumi:"ipv6CidrIp"`
-	// Network type, can be either `internet` or `intranet`, the default value is `internet`.
+	// The network interface type. Valid values: `internet`, `intranet`. For a VPC security group, only `intranet` is supported and the service uses it when this argument is omitted. For a classic network security group, the service default is `internet`. Specify `intranet` when authorizing access from another security group.
 	NicType pulumi.StringOutput `pulumi:"nicType"`
 	// The action of the Security Group Rule that determines whether to allow inbound access. Default value: `accept`. Valid values: `accept`, `drop`.
 	Policy pulumi.StringPtrOutput `pulumi:"policy"`
-	// The range of port numbers relevant to the IP protocol. Default to "-1/-1". When the protocol is tcp or udp, each side port number range from 1 to 65535 and '-1/-1' will be invalid.
-	// For example, `1/200` means that the range of the port numbers is 1-200. Other protocols' 'port_range' can only be "-1/-1", and other values will be invalid.
+	// The range of port numbers relevant to the IP protocol. Defaults to `-1/-1`. When the protocol is tcp or udp, each side port number range from 1 to 65535 and `-1/-1` will be invalid.
+	// For example, `1/200` means that the range of the port numbers is 1-200. Other protocols' `portRange` can only be "-1/-1", and other values will be invalid.
 	PortRange pulumi.StringPtrOutput `pulumi:"portRange"`
-	// The ID of the source/destination prefix list to which you want to control access. **NOTE:** If you specify `cidrIp`,`sourceSecurityGroupId`,`ipv6CidrIp` parameter, this parameter is ignored.
+	// The ID of the source/destination prefix list to which you want to control access.
+	//
+	// > **NOTE:** If you specify `cidrIp`,`sourceSecurityGroupId`,`ipv6CidrIp` parameter, this parameter is ignored.
 	PrefixListId pulumi.StringOutput `pulumi:"prefixListId"`
 	// The priority of the Security Group Rule. Default value: `1`. Valid values: `1` to `100`.
 	Priority pulumi.IntPtrOutput `pulumi:"priority"`
 	// The ID of the Security Group.
 	SecurityGroupId pulumi.StringOutput `pulumi:"securityGroupId"`
-	// The ID of the Security Group Rule.
+	// (String) The ID of the Security Group Rule.
 	SecurityGroupRuleId pulumi.StringOutput `pulumi:"securityGroupRuleId"`
 	// The Alibaba Cloud account of the target security group owner when security groups are authorized across accounts. This field may not take effect. Use `sourceGroupOwnerId` instead. This parameter is invalid if `cidrIp` has already been set.
 	//
@@ -113,7 +134,7 @@ type SecurityGroupRule struct {
 	SourceGroupOwnerAccount pulumi.StringPtrOutput `pulumi:"sourceGroupOwnerAccount"`
 	// The Alibaba Cloud account ID of the target security group owner when security groups are authorized across accounts.
 	SourceGroupOwnerId pulumi.StringPtrOutput `pulumi:"sourceGroupOwnerId"`
-	// The target security group ID within the same region. If this field is specified, the `nicType` can only select `intranet`.
+	// The target security group ID within the same region. If this field is specified, the `nicType` can only select `intranet`. It conflicts with `cidrIp`.
 	SourceSecurityGroupId pulumi.StringPtrOutput `pulumi:"sourceSecurityGroupId"`
 	// The type of the Security Group Rule. Valid values:
 	Type pulumi.StringOutput `pulumi:"type"`
@@ -158,30 +179,38 @@ func GetSecurityGroupRule(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering SecurityGroupRule resources.
 type securityGroupRuleState struct {
-	// The target IPv4 CIDR address range. Other supported formats include 10.159.6.18/12. Only IPv4 is supported. **NOTE:** This field has no default value; leaving it empty does not open traffic to all sources but instead fails with `MissingParameter.Source` (ingress) or `MissingParameter.Dest` (egress). To allow all IPv4 traffic, set `cidrIp = "0.0.0.0/0"` explicitly.
+	// The target IPv4 CIDR address range. Other supported formats include 10.159.6.18/12. Only IPv4 is supported. The value must be a single IPv4 address or CIDR block, without leading or trailing whitespace or a trailing comma; a comma or whitespace separated list of CIDRs is rejected by the provider during plan because one rule carries exactly one CIDR — define one `ecs.SecurityGroupRule` resource per CIDR instead. At least one of `cidrIp`, `ipv6CidrIp`, `sourceSecurityGroupId` and `prefixListId` must be specified.
+	//
+	// > **NOTE:** This field has no default value; leaving it empty does not open traffic to all sources but instead fails with `MissingParameter.Source` (ingress) or `MissingParameter.Dest` (egress). To allow all IPv4 traffic, set `cidrIp = "0.0.0.0/0"` explicitly.
 	CidrIp *string `pulumi:"cidrIp"`
-	// The description of the security group rule. The description can be up to 1 to 512 characters in length. Defaults to null.
+	// The description of the security group rule. The description can be up to 1 to 512 characters in length. Defaults to `null`.
 	//
 	// > **NOTE:**  You must specify one of the following field: `cidrIp`,`sourceSecurityGroupId`,`prefixListId`,`ipv6CidrIp`.
 	Description *string `pulumi:"description"`
-	// The transport layer protocol of the Security Group Rule. Valid values: `tcp`, `udp`, `icmp`, `icmpv6`, `gre`, `all`. **NOTE:** From version 1.262.0, `ipProtocol` can be set to `icmpv6`.
+	// The transport layer protocol of the Security Group Rule. Valid values: `tcp`, `udp`, `icmp`, `icmpv6`, `gre`, `all`.
+	//
+	// > **NOTE:** From version 1.262.0, `ipProtocol` can be set to `icmpv6`.
 	IpProtocol *string `pulumi:"ipProtocol"`
-	// Source IPv6 CIDR address block that requires access. Supports IP address ranges in CIDR format and IPv6 format. **NOTE:** This parameter cannot be set at the same time as the `cidrIp` parameter.
+	// Source IPv6 CIDR address block that requires access. Supports IP address ranges in CIDR format and IPv6 format. It conflicts with `cidrIp`.
+	//
+	// > **NOTE:** This parameter cannot be set at the same time as the `cidrIp` parameter.
 	Ipv6CidrIp *string `pulumi:"ipv6CidrIp"`
-	// Network type, can be either `internet` or `intranet`, the default value is `internet`.
+	// The network interface type. Valid values: `internet`, `intranet`. For a VPC security group, only `intranet` is supported and the service uses it when this argument is omitted. For a classic network security group, the service default is `internet`. Specify `intranet` when authorizing access from another security group.
 	NicType *string `pulumi:"nicType"`
 	// The action of the Security Group Rule that determines whether to allow inbound access. Default value: `accept`. Valid values: `accept`, `drop`.
 	Policy *string `pulumi:"policy"`
-	// The range of port numbers relevant to the IP protocol. Default to "-1/-1". When the protocol is tcp or udp, each side port number range from 1 to 65535 and '-1/-1' will be invalid.
-	// For example, `1/200` means that the range of the port numbers is 1-200. Other protocols' 'port_range' can only be "-1/-1", and other values will be invalid.
+	// The range of port numbers relevant to the IP protocol. Defaults to `-1/-1`. When the protocol is tcp or udp, each side port number range from 1 to 65535 and `-1/-1` will be invalid.
+	// For example, `1/200` means that the range of the port numbers is 1-200. Other protocols' `portRange` can only be "-1/-1", and other values will be invalid.
 	PortRange *string `pulumi:"portRange"`
-	// The ID of the source/destination prefix list to which you want to control access. **NOTE:** If you specify `cidrIp`,`sourceSecurityGroupId`,`ipv6CidrIp` parameter, this parameter is ignored.
+	// The ID of the source/destination prefix list to which you want to control access.
+	//
+	// > **NOTE:** If you specify `cidrIp`,`sourceSecurityGroupId`,`ipv6CidrIp` parameter, this parameter is ignored.
 	PrefixListId *string `pulumi:"prefixListId"`
 	// The priority of the Security Group Rule. Default value: `1`. Valid values: `1` to `100`.
 	Priority *int `pulumi:"priority"`
 	// The ID of the Security Group.
 	SecurityGroupId *string `pulumi:"securityGroupId"`
-	// The ID of the Security Group Rule.
+	// (String) The ID of the Security Group Rule.
 	SecurityGroupRuleId *string `pulumi:"securityGroupRuleId"`
 	// The Alibaba Cloud account of the target security group owner when security groups are authorized across accounts. This field may not take effect. Use `sourceGroupOwnerId` instead. This parameter is invalid if `cidrIp` has already been set.
 	//
@@ -189,37 +218,45 @@ type securityGroupRuleState struct {
 	SourceGroupOwnerAccount *string `pulumi:"sourceGroupOwnerAccount"`
 	// The Alibaba Cloud account ID of the target security group owner when security groups are authorized across accounts.
 	SourceGroupOwnerId *string `pulumi:"sourceGroupOwnerId"`
-	// The target security group ID within the same region. If this field is specified, the `nicType` can only select `intranet`.
+	// The target security group ID within the same region. If this field is specified, the `nicType` can only select `intranet`. It conflicts with `cidrIp`.
 	SourceSecurityGroupId *string `pulumi:"sourceSecurityGroupId"`
 	// The type of the Security Group Rule. Valid values:
 	Type *string `pulumi:"type"`
 }
 
 type SecurityGroupRuleState struct {
-	// The target IPv4 CIDR address range. Other supported formats include 10.159.6.18/12. Only IPv4 is supported. **NOTE:** This field has no default value; leaving it empty does not open traffic to all sources but instead fails with `MissingParameter.Source` (ingress) or `MissingParameter.Dest` (egress). To allow all IPv4 traffic, set `cidrIp = "0.0.0.0/0"` explicitly.
+	// The target IPv4 CIDR address range. Other supported formats include 10.159.6.18/12. Only IPv4 is supported. The value must be a single IPv4 address or CIDR block, without leading or trailing whitespace or a trailing comma; a comma or whitespace separated list of CIDRs is rejected by the provider during plan because one rule carries exactly one CIDR — define one `ecs.SecurityGroupRule` resource per CIDR instead. At least one of `cidrIp`, `ipv6CidrIp`, `sourceSecurityGroupId` and `prefixListId` must be specified.
+	//
+	// > **NOTE:** This field has no default value; leaving it empty does not open traffic to all sources but instead fails with `MissingParameter.Source` (ingress) or `MissingParameter.Dest` (egress). To allow all IPv4 traffic, set `cidrIp = "0.0.0.0/0"` explicitly.
 	CidrIp pulumi.StringPtrInput
-	// The description of the security group rule. The description can be up to 1 to 512 characters in length. Defaults to null.
+	// The description of the security group rule. The description can be up to 1 to 512 characters in length. Defaults to `null`.
 	//
 	// > **NOTE:**  You must specify one of the following field: `cidrIp`,`sourceSecurityGroupId`,`prefixListId`,`ipv6CidrIp`.
 	Description pulumi.StringPtrInput
-	// The transport layer protocol of the Security Group Rule. Valid values: `tcp`, `udp`, `icmp`, `icmpv6`, `gre`, `all`. **NOTE:** From version 1.262.0, `ipProtocol` can be set to `icmpv6`.
+	// The transport layer protocol of the Security Group Rule. Valid values: `tcp`, `udp`, `icmp`, `icmpv6`, `gre`, `all`.
+	//
+	// > **NOTE:** From version 1.262.0, `ipProtocol` can be set to `icmpv6`.
 	IpProtocol pulumi.StringPtrInput
-	// Source IPv6 CIDR address block that requires access. Supports IP address ranges in CIDR format and IPv6 format. **NOTE:** This parameter cannot be set at the same time as the `cidrIp` parameter.
+	// Source IPv6 CIDR address block that requires access. Supports IP address ranges in CIDR format and IPv6 format. It conflicts with `cidrIp`.
+	//
+	// > **NOTE:** This parameter cannot be set at the same time as the `cidrIp` parameter.
 	Ipv6CidrIp pulumi.StringPtrInput
-	// Network type, can be either `internet` or `intranet`, the default value is `internet`.
+	// The network interface type. Valid values: `internet`, `intranet`. For a VPC security group, only `intranet` is supported and the service uses it when this argument is omitted. For a classic network security group, the service default is `internet`. Specify `intranet` when authorizing access from another security group.
 	NicType pulumi.StringPtrInput
 	// The action of the Security Group Rule that determines whether to allow inbound access. Default value: `accept`. Valid values: `accept`, `drop`.
 	Policy pulumi.StringPtrInput
-	// The range of port numbers relevant to the IP protocol. Default to "-1/-1". When the protocol is tcp or udp, each side port number range from 1 to 65535 and '-1/-1' will be invalid.
-	// For example, `1/200` means that the range of the port numbers is 1-200. Other protocols' 'port_range' can only be "-1/-1", and other values will be invalid.
+	// The range of port numbers relevant to the IP protocol. Defaults to `-1/-1`. When the protocol is tcp or udp, each side port number range from 1 to 65535 and `-1/-1` will be invalid.
+	// For example, `1/200` means that the range of the port numbers is 1-200. Other protocols' `portRange` can only be "-1/-1", and other values will be invalid.
 	PortRange pulumi.StringPtrInput
-	// The ID of the source/destination prefix list to which you want to control access. **NOTE:** If you specify `cidrIp`,`sourceSecurityGroupId`,`ipv6CidrIp` parameter, this parameter is ignored.
+	// The ID of the source/destination prefix list to which you want to control access.
+	//
+	// > **NOTE:** If you specify `cidrIp`,`sourceSecurityGroupId`,`ipv6CidrIp` parameter, this parameter is ignored.
 	PrefixListId pulumi.StringPtrInput
 	// The priority of the Security Group Rule. Default value: `1`. Valid values: `1` to `100`.
 	Priority pulumi.IntPtrInput
 	// The ID of the Security Group.
 	SecurityGroupId pulumi.StringPtrInput
-	// The ID of the Security Group Rule.
+	// (String) The ID of the Security Group Rule.
 	SecurityGroupRuleId pulumi.StringPtrInput
 	// The Alibaba Cloud account of the target security group owner when security groups are authorized across accounts. This field may not take effect. Use `sourceGroupOwnerId` instead. This parameter is invalid if `cidrIp` has already been set.
 	//
@@ -227,7 +264,7 @@ type SecurityGroupRuleState struct {
 	SourceGroupOwnerAccount pulumi.StringPtrInput
 	// The Alibaba Cloud account ID of the target security group owner when security groups are authorized across accounts.
 	SourceGroupOwnerId pulumi.StringPtrInput
-	// The target security group ID within the same region. If this field is specified, the `nicType` can only select `intranet`.
+	// The target security group ID within the same region. If this field is specified, the `nicType` can only select `intranet`. It conflicts with `cidrIp`.
 	SourceSecurityGroupId pulumi.StringPtrInput
 	// The type of the Security Group Rule. Valid values:
 	Type pulumi.StringPtrInput
@@ -244,24 +281,32 @@ func SecurityGroupRuleExists(ctx *pulumi.Context,
 }
 
 type securityGroupRuleArgs struct {
-	// The target IPv4 CIDR address range. Other supported formats include 10.159.6.18/12. Only IPv4 is supported. **NOTE:** This field has no default value; leaving it empty does not open traffic to all sources but instead fails with `MissingParameter.Source` (ingress) or `MissingParameter.Dest` (egress). To allow all IPv4 traffic, set `cidrIp = "0.0.0.0/0"` explicitly.
+	// The target IPv4 CIDR address range. Other supported formats include 10.159.6.18/12. Only IPv4 is supported. The value must be a single IPv4 address or CIDR block, without leading or trailing whitespace or a trailing comma; a comma or whitespace separated list of CIDRs is rejected by the provider during plan because one rule carries exactly one CIDR — define one `ecs.SecurityGroupRule` resource per CIDR instead. At least one of `cidrIp`, `ipv6CidrIp`, `sourceSecurityGroupId` and `prefixListId` must be specified.
+	//
+	// > **NOTE:** This field has no default value; leaving it empty does not open traffic to all sources but instead fails with `MissingParameter.Source` (ingress) or `MissingParameter.Dest` (egress). To allow all IPv4 traffic, set `cidrIp = "0.0.0.0/0"` explicitly.
 	CidrIp *string `pulumi:"cidrIp"`
-	// The description of the security group rule. The description can be up to 1 to 512 characters in length. Defaults to null.
+	// The description of the security group rule. The description can be up to 1 to 512 characters in length. Defaults to `null`.
 	//
 	// > **NOTE:**  You must specify one of the following field: `cidrIp`,`sourceSecurityGroupId`,`prefixListId`,`ipv6CidrIp`.
 	Description *string `pulumi:"description"`
-	// The transport layer protocol of the Security Group Rule. Valid values: `tcp`, `udp`, `icmp`, `icmpv6`, `gre`, `all`. **NOTE:** From version 1.262.0, `ipProtocol` can be set to `icmpv6`.
+	// The transport layer protocol of the Security Group Rule. Valid values: `tcp`, `udp`, `icmp`, `icmpv6`, `gre`, `all`.
+	//
+	// > **NOTE:** From version 1.262.0, `ipProtocol` can be set to `icmpv6`.
 	IpProtocol string `pulumi:"ipProtocol"`
-	// Source IPv6 CIDR address block that requires access. Supports IP address ranges in CIDR format and IPv6 format. **NOTE:** This parameter cannot be set at the same time as the `cidrIp` parameter.
+	// Source IPv6 CIDR address block that requires access. Supports IP address ranges in CIDR format and IPv6 format. It conflicts with `cidrIp`.
+	//
+	// > **NOTE:** This parameter cannot be set at the same time as the `cidrIp` parameter.
 	Ipv6CidrIp *string `pulumi:"ipv6CidrIp"`
-	// Network type, can be either `internet` or `intranet`, the default value is `internet`.
+	// The network interface type. Valid values: `internet`, `intranet`. For a VPC security group, only `intranet` is supported and the service uses it when this argument is omitted. For a classic network security group, the service default is `internet`. Specify `intranet` when authorizing access from another security group.
 	NicType *string `pulumi:"nicType"`
 	// The action of the Security Group Rule that determines whether to allow inbound access. Default value: `accept`. Valid values: `accept`, `drop`.
 	Policy *string `pulumi:"policy"`
-	// The range of port numbers relevant to the IP protocol. Default to "-1/-1". When the protocol is tcp or udp, each side port number range from 1 to 65535 and '-1/-1' will be invalid.
-	// For example, `1/200` means that the range of the port numbers is 1-200. Other protocols' 'port_range' can only be "-1/-1", and other values will be invalid.
+	// The range of port numbers relevant to the IP protocol. Defaults to `-1/-1`. When the protocol is tcp or udp, each side port number range from 1 to 65535 and `-1/-1` will be invalid.
+	// For example, `1/200` means that the range of the port numbers is 1-200. Other protocols' `portRange` can only be "-1/-1", and other values will be invalid.
 	PortRange *string `pulumi:"portRange"`
-	// The ID of the source/destination prefix list to which you want to control access. **NOTE:** If you specify `cidrIp`,`sourceSecurityGroupId`,`ipv6CidrIp` parameter, this parameter is ignored.
+	// The ID of the source/destination prefix list to which you want to control access.
+	//
+	// > **NOTE:** If you specify `cidrIp`,`sourceSecurityGroupId`,`ipv6CidrIp` parameter, this parameter is ignored.
 	PrefixListId *string `pulumi:"prefixListId"`
 	// The priority of the Security Group Rule. Default value: `1`. Valid values: `1` to `100`.
 	Priority *int `pulumi:"priority"`
@@ -273,7 +318,7 @@ type securityGroupRuleArgs struct {
 	SourceGroupOwnerAccount *string `pulumi:"sourceGroupOwnerAccount"`
 	// The Alibaba Cloud account ID of the target security group owner when security groups are authorized across accounts.
 	SourceGroupOwnerId *string `pulumi:"sourceGroupOwnerId"`
-	// The target security group ID within the same region. If this field is specified, the `nicType` can only select `intranet`.
+	// The target security group ID within the same region. If this field is specified, the `nicType` can only select `intranet`. It conflicts with `cidrIp`.
 	SourceSecurityGroupId *string `pulumi:"sourceSecurityGroupId"`
 	// The type of the Security Group Rule. Valid values:
 	Type string `pulumi:"type"`
@@ -281,24 +326,32 @@ type securityGroupRuleArgs struct {
 
 // The set of arguments for constructing a SecurityGroupRule resource.
 type SecurityGroupRuleArgs struct {
-	// The target IPv4 CIDR address range. Other supported formats include 10.159.6.18/12. Only IPv4 is supported. **NOTE:** This field has no default value; leaving it empty does not open traffic to all sources but instead fails with `MissingParameter.Source` (ingress) or `MissingParameter.Dest` (egress). To allow all IPv4 traffic, set `cidrIp = "0.0.0.0/0"` explicitly.
+	// The target IPv4 CIDR address range. Other supported formats include 10.159.6.18/12. Only IPv4 is supported. The value must be a single IPv4 address or CIDR block, without leading or trailing whitespace or a trailing comma; a comma or whitespace separated list of CIDRs is rejected by the provider during plan because one rule carries exactly one CIDR — define one `ecs.SecurityGroupRule` resource per CIDR instead. At least one of `cidrIp`, `ipv6CidrIp`, `sourceSecurityGroupId` and `prefixListId` must be specified.
+	//
+	// > **NOTE:** This field has no default value; leaving it empty does not open traffic to all sources but instead fails with `MissingParameter.Source` (ingress) or `MissingParameter.Dest` (egress). To allow all IPv4 traffic, set `cidrIp = "0.0.0.0/0"` explicitly.
 	CidrIp pulumi.StringPtrInput
-	// The description of the security group rule. The description can be up to 1 to 512 characters in length. Defaults to null.
+	// The description of the security group rule. The description can be up to 1 to 512 characters in length. Defaults to `null`.
 	//
 	// > **NOTE:**  You must specify one of the following field: `cidrIp`,`sourceSecurityGroupId`,`prefixListId`,`ipv6CidrIp`.
 	Description pulumi.StringPtrInput
-	// The transport layer protocol of the Security Group Rule. Valid values: `tcp`, `udp`, `icmp`, `icmpv6`, `gre`, `all`. **NOTE:** From version 1.262.0, `ipProtocol` can be set to `icmpv6`.
+	// The transport layer protocol of the Security Group Rule. Valid values: `tcp`, `udp`, `icmp`, `icmpv6`, `gre`, `all`.
+	//
+	// > **NOTE:** From version 1.262.0, `ipProtocol` can be set to `icmpv6`.
 	IpProtocol pulumi.StringInput
-	// Source IPv6 CIDR address block that requires access. Supports IP address ranges in CIDR format and IPv6 format. **NOTE:** This parameter cannot be set at the same time as the `cidrIp` parameter.
+	// Source IPv6 CIDR address block that requires access. Supports IP address ranges in CIDR format and IPv6 format. It conflicts with `cidrIp`.
+	//
+	// > **NOTE:** This parameter cannot be set at the same time as the `cidrIp` parameter.
 	Ipv6CidrIp pulumi.StringPtrInput
-	// Network type, can be either `internet` or `intranet`, the default value is `internet`.
+	// The network interface type. Valid values: `internet`, `intranet`. For a VPC security group, only `intranet` is supported and the service uses it when this argument is omitted. For a classic network security group, the service default is `internet`. Specify `intranet` when authorizing access from another security group.
 	NicType pulumi.StringPtrInput
 	// The action of the Security Group Rule that determines whether to allow inbound access. Default value: `accept`. Valid values: `accept`, `drop`.
 	Policy pulumi.StringPtrInput
-	// The range of port numbers relevant to the IP protocol. Default to "-1/-1". When the protocol is tcp or udp, each side port number range from 1 to 65535 and '-1/-1' will be invalid.
-	// For example, `1/200` means that the range of the port numbers is 1-200. Other protocols' 'port_range' can only be "-1/-1", and other values will be invalid.
+	// The range of port numbers relevant to the IP protocol. Defaults to `-1/-1`. When the protocol is tcp or udp, each side port number range from 1 to 65535 and `-1/-1` will be invalid.
+	// For example, `1/200` means that the range of the port numbers is 1-200. Other protocols' `portRange` can only be "-1/-1", and other values will be invalid.
 	PortRange pulumi.StringPtrInput
-	// The ID of the source/destination prefix list to which you want to control access. **NOTE:** If you specify `cidrIp`,`sourceSecurityGroupId`,`ipv6CidrIp` parameter, this parameter is ignored.
+	// The ID of the source/destination prefix list to which you want to control access.
+	//
+	// > **NOTE:** If you specify `cidrIp`,`sourceSecurityGroupId`,`ipv6CidrIp` parameter, this parameter is ignored.
 	PrefixListId pulumi.StringPtrInput
 	// The priority of the Security Group Rule. Default value: `1`. Valid values: `1` to `100`.
 	Priority pulumi.IntPtrInput
@@ -310,7 +363,7 @@ type SecurityGroupRuleArgs struct {
 	SourceGroupOwnerAccount pulumi.StringPtrInput
 	// The Alibaba Cloud account ID of the target security group owner when security groups are authorized across accounts.
 	SourceGroupOwnerId pulumi.StringPtrInput
-	// The target security group ID within the same region. If this field is specified, the `nicType` can only select `intranet`.
+	// The target security group ID within the same region. If this field is specified, the `nicType` can only select `intranet`. It conflicts with `cidrIp`.
 	SourceSecurityGroupId pulumi.StringPtrInput
 	// The type of the Security Group Rule. Valid values:
 	Type pulumi.StringInput
@@ -403,29 +456,35 @@ func (o SecurityGroupRuleOutput) ToSecurityGroupRuleOutputWithContext(ctx contex
 	return o
 }
 
-// The target IPv4 CIDR address range. Other supported formats include 10.159.6.18/12. Only IPv4 is supported. **NOTE:** This field has no default value; leaving it empty does not open traffic to all sources but instead fails with `MissingParameter.Source` (ingress) or `MissingParameter.Dest` (egress). To allow all IPv4 traffic, set `cidrIp = "0.0.0.0/0"` explicitly.
+// The target IPv4 CIDR address range. Other supported formats include 10.159.6.18/12. Only IPv4 is supported. The value must be a single IPv4 address or CIDR block, without leading or trailing whitespace or a trailing comma; a comma or whitespace separated list of CIDRs is rejected by the provider during plan because one rule carries exactly one CIDR — define one `ecs.SecurityGroupRule` resource per CIDR instead. At least one of `cidrIp`, `ipv6CidrIp`, `sourceSecurityGroupId` and `prefixListId` must be specified.
+//
+// > **NOTE:** This field has no default value; leaving it empty does not open traffic to all sources but instead fails with `MissingParameter.Source` (ingress) or `MissingParameter.Dest` (egress). To allow all IPv4 traffic, set `cidrIp = "0.0.0.0/0"` explicitly.
 func (o SecurityGroupRuleOutput) CidrIp() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *SecurityGroupRule) pulumi.StringPtrOutput { return v.CidrIp }).(pulumi.StringPtrOutput)
 }
 
-// The description of the security group rule. The description can be up to 1 to 512 characters in length. Defaults to null.
+// The description of the security group rule. The description can be up to 1 to 512 characters in length. Defaults to `null`.
 //
 // > **NOTE:**  You must specify one of the following field: `cidrIp`,`sourceSecurityGroupId`,`prefixListId`,`ipv6CidrIp`.
 func (o SecurityGroupRuleOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *SecurityGroupRule) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// The transport layer protocol of the Security Group Rule. Valid values: `tcp`, `udp`, `icmp`, `icmpv6`, `gre`, `all`. **NOTE:** From version 1.262.0, `ipProtocol` can be set to `icmpv6`.
+// The transport layer protocol of the Security Group Rule. Valid values: `tcp`, `udp`, `icmp`, `icmpv6`, `gre`, `all`.
+//
+// > **NOTE:** From version 1.262.0, `ipProtocol` can be set to `icmpv6`.
 func (o SecurityGroupRuleOutput) IpProtocol() pulumi.StringOutput {
 	return o.ApplyT(func(v *SecurityGroupRule) pulumi.StringOutput { return v.IpProtocol }).(pulumi.StringOutput)
 }
 
-// Source IPv6 CIDR address block that requires access. Supports IP address ranges in CIDR format and IPv6 format. **NOTE:** This parameter cannot be set at the same time as the `cidrIp` parameter.
+// Source IPv6 CIDR address block that requires access. Supports IP address ranges in CIDR format and IPv6 format. It conflicts with `cidrIp`.
+//
+// > **NOTE:** This parameter cannot be set at the same time as the `cidrIp` parameter.
 func (o SecurityGroupRuleOutput) Ipv6CidrIp() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *SecurityGroupRule) pulumi.StringPtrOutput { return v.Ipv6CidrIp }).(pulumi.StringPtrOutput)
 }
 
-// Network type, can be either `internet` or `intranet`, the default value is `internet`.
+// The network interface type. Valid values: `internet`, `intranet`. For a VPC security group, only `intranet` is supported and the service uses it when this argument is omitted. For a classic network security group, the service default is `internet`. Specify `intranet` when authorizing access from another security group.
 func (o SecurityGroupRuleOutput) NicType() pulumi.StringOutput {
 	return o.ApplyT(func(v *SecurityGroupRule) pulumi.StringOutput { return v.NicType }).(pulumi.StringOutput)
 }
@@ -435,13 +494,15 @@ func (o SecurityGroupRuleOutput) Policy() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *SecurityGroupRule) pulumi.StringPtrOutput { return v.Policy }).(pulumi.StringPtrOutput)
 }
 
-// The range of port numbers relevant to the IP protocol. Default to "-1/-1". When the protocol is tcp or udp, each side port number range from 1 to 65535 and '-1/-1' will be invalid.
-// For example, `1/200` means that the range of the port numbers is 1-200. Other protocols' 'port_range' can only be "-1/-1", and other values will be invalid.
+// The range of port numbers relevant to the IP protocol. Defaults to `-1/-1`. When the protocol is tcp or udp, each side port number range from 1 to 65535 and `-1/-1` will be invalid.
+// For example, `1/200` means that the range of the port numbers is 1-200. Other protocols' `portRange` can only be "-1/-1", and other values will be invalid.
 func (o SecurityGroupRuleOutput) PortRange() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *SecurityGroupRule) pulumi.StringPtrOutput { return v.PortRange }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the source/destination prefix list to which you want to control access. **NOTE:** If you specify `cidrIp`,`sourceSecurityGroupId`,`ipv6CidrIp` parameter, this parameter is ignored.
+// The ID of the source/destination prefix list to which you want to control access.
+//
+// > **NOTE:** If you specify `cidrIp`,`sourceSecurityGroupId`,`ipv6CidrIp` parameter, this parameter is ignored.
 func (o SecurityGroupRuleOutput) PrefixListId() pulumi.StringOutput {
 	return o.ApplyT(func(v *SecurityGroupRule) pulumi.StringOutput { return v.PrefixListId }).(pulumi.StringOutput)
 }
@@ -456,7 +517,7 @@ func (o SecurityGroupRuleOutput) SecurityGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *SecurityGroupRule) pulumi.StringOutput { return v.SecurityGroupId }).(pulumi.StringOutput)
 }
 
-// The ID of the Security Group Rule.
+// (String) The ID of the Security Group Rule.
 func (o SecurityGroupRuleOutput) SecurityGroupRuleId() pulumi.StringOutput {
 	return o.ApplyT(func(v *SecurityGroupRule) pulumi.StringOutput { return v.SecurityGroupRuleId }).(pulumi.StringOutput)
 }
@@ -473,7 +534,7 @@ func (o SecurityGroupRuleOutput) SourceGroupOwnerId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *SecurityGroupRule) pulumi.StringPtrOutput { return v.SourceGroupOwnerId }).(pulumi.StringPtrOutput)
 }
 
-// The target security group ID within the same region. If this field is specified, the `nicType` can only select `intranet`.
+// The target security group ID within the same region. If this field is specified, the `nicType` can only select `intranet`. It conflicts with `cidrIp`.
 func (o SecurityGroupRuleOutput) SourceSecurityGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *SecurityGroupRule) pulumi.StringPtrOutput { return v.SourceSecurityGroupId }).(pulumi.StringPtrOutput)
 }

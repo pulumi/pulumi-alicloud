@@ -92,7 +92,7 @@ class GetInstanceClassesResult:
     @pulumi.getter
     def classes(self) -> Sequence['outputs.GetInstanceClassesClassResult']:
         """
-        A list of KVStore available instance classes when the `sorted_by` is "Price". include:
+        A list of KVStore available instance classes when the `sorted_by` is "Price".
         """
         return pulumi.get(self, "classes")
 
@@ -128,7 +128,7 @@ class GetInstanceClassesResult:
     @pulumi.getter(name="instanceClasses")
     def instance_classes(self) -> Sequence[_builtins.str]:
         """
-        A list of KVStore available instance classes.
+        (List) A list of KVStore available instance classes.
         """
         return pulumi.get(self, "instance_classes")
 
@@ -256,14 +256,18 @@ def get_instance_classes(architecture: Optional[_builtins.str] = None,
     :param _builtins.str instance_charge_type: Filter the results by charge type. Valid values: `PrePaid` and `PostPaid`. Default to `PrePaid`.
     :param _builtins.str node_type: The Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance node type required by the user. Valid values: `double`, `single`, `readone`, `readthree` and `readfive`.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi up`).
-    :param _builtins.str package_type: It has been deprecated from 1.68.0.
-    :param _builtins.str performance_type: It has been deprecated from 1.68.0.
-    :param _builtins.str product_type: The type of the service. Valid values:
-           * Local: a Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance with a local disk.
-           * OnECS: a Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance with a standard disk. This type is available only on the Alibaba Cloud China site.
+    :param _builtins.str package_type: It has been deprecated from 1.68.0. Valid values: `standard`, `customized`.
+    :param _builtins.str performance_type: It has been deprecated from 1.68.0. Valid values: `standard_performance_type`, `enhance_performance_type`.
+    :param _builtins.str product_type: The type of the service. Supported values:
+           * `Local`: a Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance with a local disk.
+           * `Tair_rdb`: an in-memory Tair (Redis OSS-Compatible) instance of the cloud-native edition.
+           * `Tair_scm`: a Tair (Redis OSS-Compatible) instance with persistent memory.
+           * `Tair_essd`: a disk-based Tair (Redis OSS-Compatible) instance.
+           * `OnECS`: a Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance with a standard disk. This type is available only on the Alibaba Cloud China site.
     :param _builtins.str series_type: The Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance series type required by the user. Valid values: `enhanced_performance_type` and `hybrid_storage`.
     :param _builtins.int shard_number: The number of shard.Valid values: `1`, `2`, `4`, `8`, `16`, `32`, `64`, `128`, `256`.
-    :param _builtins.str storage_type: It has been deprecated from 1.68.0.
+    :param _builtins.str sorted_by: The field used to sort the returned instance classes. Valid values: `Price`.
+    :param _builtins.str storage_type: It has been deprecated from 1.68.0. Valid values: `inmemory`, `hybrid`.
     :param _builtins.str zone_id: The Zone to launch the Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance.
     """
     __args__ = dict()
@@ -348,14 +352,18 @@ def get_instance_classes_output(architecture: pulumi.Input[Optional[_builtins.st
     :param _builtins.str instance_charge_type: Filter the results by charge type. Valid values: `PrePaid` and `PostPaid`. Default to `PrePaid`.
     :param _builtins.str node_type: The Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance node type required by the user. Valid values: `double`, `single`, `readone`, `readthree` and `readfive`.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi up`).
-    :param _builtins.str package_type: It has been deprecated from 1.68.0.
-    :param _builtins.str performance_type: It has been deprecated from 1.68.0.
-    :param _builtins.str product_type: The type of the service. Valid values:
-           * Local: a Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance with a local disk.
-           * OnECS: a Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance with a standard disk. This type is available only on the Alibaba Cloud China site.
+    :param _builtins.str package_type: It has been deprecated from 1.68.0. Valid values: `standard`, `customized`.
+    :param _builtins.str performance_type: It has been deprecated from 1.68.0. Valid values: `standard_performance_type`, `enhance_performance_type`.
+    :param _builtins.str product_type: The type of the service. Supported values:
+           * `Local`: a Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance with a local disk.
+           * `Tair_rdb`: an in-memory Tair (Redis OSS-Compatible) instance of the cloud-native edition.
+           * `Tair_scm`: a Tair (Redis OSS-Compatible) instance with persistent memory.
+           * `Tair_essd`: a disk-based Tair (Redis OSS-Compatible) instance.
+           * `OnECS`: a Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance with a standard disk. This type is available only on the Alibaba Cloud China site.
     :param _builtins.str series_type: The Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance series type required by the user. Valid values: `enhanced_performance_type` and `hybrid_storage`.
     :param _builtins.int shard_number: The number of shard.Valid values: `1`, `2`, `4`, `8`, `16`, `32`, `64`, `128`, `256`.
-    :param _builtins.str storage_type: It has been deprecated from 1.68.0.
+    :param _builtins.str sorted_by: The field used to sort the returned instance classes. Valid values: `Price`.
+    :param _builtins.str storage_type: It has been deprecated from 1.68.0. Valid values: `inmemory`, `hybrid`.
     :param _builtins.str zone_id: The Zone to launch the Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance.
     """
     __args__ = dict()

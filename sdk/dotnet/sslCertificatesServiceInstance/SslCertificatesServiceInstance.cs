@@ -72,7 +72,7 @@ namespace Pulumi.AliCloud.sslCertificatesServiceInstance
     public partial class SslCertificatesServiceInstance : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Specifies whether to enable managed renewal.
+        /// Specifies whether to enable managed renewal. Valid values: `Enable`, `Disable`.
         /// enable: Enabled
         /// disable: Disabled
         /// 
@@ -82,25 +82,25 @@ namespace Pulumi.AliCloud.sslCertificatesServiceInstance
         public Output<string> AutoReissue { get; private set; } = null!;
 
         /// <summary>
-        /// Average waiting time for issuing a certificate of this specification, in seconds.
+        /// (String) Average waiting time for issuing a certificate of this specification, in seconds.
         /// </summary>
         [Output("averageWaitingTime")]
         public Output<string> AverageWaitingTime { get; private set; } = null!;
 
         /// <summary>
-        /// The certificate brand.
+        /// (String) The certificate brand.
         /// </summary>
         [Output("brand")]
         public Output<string> Brand { get; private set; } = null!;
 
         /// <summary>
-        /// The type of the certificate.
+        /// (String) The type of the certificate.
         /// </summary>
         [Output("certificateType")]
         public Output<string> CertificateType { get; private set; } = null!;
 
         /// <summary>
-        /// The city of the address recorded on the instance.
+        /// (String) The city of the address recorded on the instance.
         /// </summary>
         [Output("city")]
         public Output<string> City { get; private set; } = null!;
@@ -149,13 +149,13 @@ namespace Pulumi.AliCloud.sslCertificatesServiceInstance
         public Output<string> Domain { get; private set; } = null!;
 
         /// <summary>
-        /// The number of single domain names included in the instance.
+        /// (Int) The number of single domain names included in the instance.
         /// </summary>
         [Output("fullDomainCount")]
         public Output<int> FullDomainCount { get; private set; } = null!;
 
         /// <summary>
-        /// The method used to generate the Certificate Signing Request (CSR). Default value: online.
+        /// The method used to generate the Certificate Signing Request (CSR). Default value: `Online`. Valid values: `Online`, `Upload`.
         /// online: The system generates the CSR. In this case, the Csr parameter is ignored.
         /// upload: You upload the CSR. In this case, the Csr parameter is required.
         /// </summary>
@@ -163,7 +163,7 @@ namespace Pulumi.AliCloud.sslCertificatesServiceInstance
         public Output<string> GenerateCsrMethod { get; private set; } = null!;
 
         /// <summary>
-        /// Instance expiration time, a UNIX timestamp in seconds.
+        /// (Int) Instance expiration time, a UNIX timestamp in seconds.
         /// </summary>
         [Output("instanceEndTime")]
         public Output<int> InstanceEndTime { get; private set; } = null!;
@@ -175,19 +175,19 @@ namespace Pulumi.AliCloud.sslCertificatesServiceInstance
         public Output<string> InstanceName { get; private set; } = null!;
 
         /// <summary>
-        /// Instance start time, a UNIX timestamp in seconds.
+        /// (Int) Instance start time, a UNIX timestamp in seconds.
         /// </summary>
         [Output("instanceStartTime")]
         public Output<int> InstanceStartTime { get; private set; } = null!;
 
         /// <summary>
-        /// The instance type.
+        /// (String) The instance type.
         /// </summary>
         [Output("instanceType")]
         public Output<string> InstanceType { get; private set; } = null!;
 
         /// <summary>
-        /// The certificate algorithm. Default value: RSA_2048.
+        /// The certificate algorithm. Default value: `RSA_2048`.
         /// - `RSA_2048`
         /// - `RSA_3072`
         /// - `RSA_4096`
@@ -198,13 +198,13 @@ namespace Pulumi.AliCloud.sslCertificatesServiceInstance
         public Output<string> KeyAlgorithm { get; private set; } = null!;
 
         /// <summary>
-        /// Order end time, a UNIX timestamp in seconds.
+        /// (Int) Order end time, a UNIX timestamp in seconds.
         /// </summary>
         [Output("orderEndTime")]
         public Output<int> OrderEndTime { get; private set; } = null!;
 
         /// <summary>
-        /// Order start time, a UNIX timestamp in seconds.
+        /// (Int) Order start time, a UNIX timestamp in seconds.
         /// </summary>
         [Output("orderStartTime")]
         public Output<int> OrderStartTime { get; private set; } = null!;
@@ -231,7 +231,7 @@ namespace Pulumi.AliCloud.sslCertificatesServiceInstance
         /// - PricingCycle=2: The unit of the subscription period is month.
         /// - PricingCycle=3: The unit of the subscription period is day.
         /// 
-        /// Default value: PricingCycle=2
+        /// Default value: `PricingCycle=2`
         /// 
         /// This parameter applies only to specific product types (ProductType is ddos_originpre_public_cn, ddosDip, ddoscoo, ddos_originpre_public_intl, ddosDip_intl, or ddoscoo_intl).
         /// 
@@ -249,7 +249,7 @@ namespace Pulumi.AliCloud.sslCertificatesServiceInstance
         public Output<string> ProductType { get; private set; } = null!;
 
         /// <summary>
-        /// The province or region of the address recorded on the instance.
+        /// (String) The province or region of the address recorded on the instance.
         /// </summary>
         [Output("province")]
         public Output<string> Province { get; private set; } = null!;
@@ -261,13 +261,13 @@ namespace Pulumi.AliCloud.sslCertificatesServiceInstance
         public Output<string> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The specification of the purchased instance.
+        /// (String) The specification of the purchased instance.
         /// </summary>
         [Output("spec")]
         public Output<string> Spec { get; private set; } = null!;
 
         /// <summary>
-        /// The instance status.
+        /// (String) The instance status.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -279,13 +279,13 @@ namespace Pulumi.AliCloud.sslCertificatesServiceInstance
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// The upgrade status of the instance.
+        /// (String) The upgrade status of the instance.
         /// </summary>
         [Output("upgradeStatus")]
         public Output<string> UpgradeStatus { get; private set; } = null!;
 
         /// <summary>
-        /// The verification method for the certificate application.
+        /// The verification method for the certificate application. Valid values: `DNS`, `HTTP`.
         /// DNS: DNS verification, using TXT or CNAME records.
         /// HTTP: File verification.
         /// </summary>
@@ -293,7 +293,7 @@ namespace Pulumi.AliCloud.sslCertificatesServiceInstance
         public Output<string> ValidationMethod { get; private set; } = null!;
 
         /// <summary>
-        /// The number of wildcard domain names included in the instance.
+        /// (Int) The number of wildcard domain names included in the instance.
         /// </summary>
         [Output("wildcardDomainCount")]
         public Output<int> WildcardDomainCount { get; private set; } = null!;
@@ -345,7 +345,7 @@ namespace Pulumi.AliCloud.sslCertificatesServiceInstance
     public sealed class SslCertificatesServiceInstanceArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Specifies whether to enable managed renewal.
+        /// Specifies whether to enable managed renewal. Valid values: `Enable`, `Disable`.
         /// enable: Enabled
         /// disable: Disabled
         /// 
@@ -404,7 +404,7 @@ namespace Pulumi.AliCloud.sslCertificatesServiceInstance
         public Input<string>? Domain { get; set; }
 
         /// <summary>
-        /// The method used to generate the Certificate Signing Request (CSR). Default value: online.
+        /// The method used to generate the Certificate Signing Request (CSR). Default value: `Online`. Valid values: `Online`, `Upload`.
         /// online: The system generates the CSR. In this case, the Csr parameter is ignored.
         /// upload: You upload the CSR. In this case, the Csr parameter is required.
         /// </summary>
@@ -418,7 +418,7 @@ namespace Pulumi.AliCloud.sslCertificatesServiceInstance
         public Input<string>? InstanceName { get; set; }
 
         /// <summary>
-        /// The certificate algorithm. Default value: RSA_2048.
+        /// The certificate algorithm. Default value: `RSA_2048`.
         /// - `RSA_2048`
         /// - `RSA_3072`
         /// - `RSA_4096`
@@ -456,7 +456,7 @@ namespace Pulumi.AliCloud.sslCertificatesServiceInstance
         /// - PricingCycle=2: The unit of the subscription period is month.
         /// - PricingCycle=3: The unit of the subscription period is day.
         /// 
-        /// Default value: PricingCycle=2
+        /// Default value: `PricingCycle=2`
         /// 
         /// This parameter applies only to specific product types (ProductType is ddos_originpre_public_cn, ddosDip, ddoscoo, ddos_originpre_public_intl, ddosDip_intl, or ddoscoo_intl).
         /// 
@@ -492,7 +492,7 @@ namespace Pulumi.AliCloud.sslCertificatesServiceInstance
         }
 
         /// <summary>
-        /// The verification method for the certificate application.
+        /// The verification method for the certificate application. Valid values: `DNS`, `HTTP`.
         /// DNS: DNS verification, using TXT or CNAME records.
         /// HTTP: File verification.
         /// </summary>
@@ -508,7 +508,7 @@ namespace Pulumi.AliCloud.sslCertificatesServiceInstance
     public sealed class SslCertificatesServiceInstanceState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Specifies whether to enable managed renewal.
+        /// Specifies whether to enable managed renewal. Valid values: `Enable`, `Disable`.
         /// enable: Enabled
         /// disable: Disabled
         /// 
@@ -518,25 +518,25 @@ namespace Pulumi.AliCloud.sslCertificatesServiceInstance
         public Input<string>? AutoReissue { get; set; }
 
         /// <summary>
-        /// Average waiting time for issuing a certificate of this specification, in seconds.
+        /// (String) Average waiting time for issuing a certificate of this specification, in seconds.
         /// </summary>
         [Input("averageWaitingTime")]
         public Input<string>? AverageWaitingTime { get; set; }
 
         /// <summary>
-        /// The certificate brand.
+        /// (String) The certificate brand.
         /// </summary>
         [Input("brand")]
         public Input<string>? Brand { get; set; }
 
         /// <summary>
-        /// The type of the certificate.
+        /// (String) The type of the certificate.
         /// </summary>
         [Input("certificateType")]
         public Input<string>? CertificateType { get; set; }
 
         /// <summary>
-        /// The city of the address recorded on the instance.
+        /// (String) The city of the address recorded on the instance.
         /// </summary>
         [Input("city")]
         public Input<string>? City { get; set; }
@@ -591,13 +591,13 @@ namespace Pulumi.AliCloud.sslCertificatesServiceInstance
         public Input<string>? Domain { get; set; }
 
         /// <summary>
-        /// The number of single domain names included in the instance.
+        /// (Int) The number of single domain names included in the instance.
         /// </summary>
         [Input("fullDomainCount")]
         public Input<int>? FullDomainCount { get; set; }
 
         /// <summary>
-        /// The method used to generate the Certificate Signing Request (CSR). Default value: online.
+        /// The method used to generate the Certificate Signing Request (CSR). Default value: `Online`. Valid values: `Online`, `Upload`.
         /// online: The system generates the CSR. In this case, the Csr parameter is ignored.
         /// upload: You upload the CSR. In this case, the Csr parameter is required.
         /// </summary>
@@ -605,7 +605,7 @@ namespace Pulumi.AliCloud.sslCertificatesServiceInstance
         public Input<string>? GenerateCsrMethod { get; set; }
 
         /// <summary>
-        /// Instance expiration time, a UNIX timestamp in seconds.
+        /// (Int) Instance expiration time, a UNIX timestamp in seconds.
         /// </summary>
         [Input("instanceEndTime")]
         public Input<int>? InstanceEndTime { get; set; }
@@ -617,19 +617,19 @@ namespace Pulumi.AliCloud.sslCertificatesServiceInstance
         public Input<string>? InstanceName { get; set; }
 
         /// <summary>
-        /// Instance start time, a UNIX timestamp in seconds.
+        /// (Int) Instance start time, a UNIX timestamp in seconds.
         /// </summary>
         [Input("instanceStartTime")]
         public Input<int>? InstanceStartTime { get; set; }
 
         /// <summary>
-        /// The instance type.
+        /// (String) The instance type.
         /// </summary>
         [Input("instanceType")]
         public Input<string>? InstanceType { get; set; }
 
         /// <summary>
-        /// The certificate algorithm. Default value: RSA_2048.
+        /// The certificate algorithm. Default value: `RSA_2048`.
         /// - `RSA_2048`
         /// - `RSA_3072`
         /// - `RSA_4096`
@@ -640,13 +640,13 @@ namespace Pulumi.AliCloud.sslCertificatesServiceInstance
         public Input<string>? KeyAlgorithm { get; set; }
 
         /// <summary>
-        /// Order end time, a UNIX timestamp in seconds.
+        /// (Int) Order end time, a UNIX timestamp in seconds.
         /// </summary>
         [Input("orderEndTime")]
         public Input<int>? OrderEndTime { get; set; }
 
         /// <summary>
-        /// Order start time, a UNIX timestamp in seconds.
+        /// (Int) Order start time, a UNIX timestamp in seconds.
         /// </summary>
         [Input("orderStartTime")]
         public Input<int>? OrderStartTime { get; set; }
@@ -679,7 +679,7 @@ namespace Pulumi.AliCloud.sslCertificatesServiceInstance
         /// - PricingCycle=2: The unit of the subscription period is month.
         /// - PricingCycle=3: The unit of the subscription period is day.
         /// 
-        /// Default value: PricingCycle=2
+        /// Default value: `PricingCycle=2`
         /// 
         /// This parameter applies only to specific product types (ProductType is ddos_originpre_public_cn, ddosDip, ddoscoo, ddos_originpre_public_intl, ddosDip_intl, or ddoscoo_intl).
         /// 
@@ -697,7 +697,7 @@ namespace Pulumi.AliCloud.sslCertificatesServiceInstance
         public Input<string>? ProductType { get; set; }
 
         /// <summary>
-        /// The province or region of the address recorded on the instance.
+        /// (String) The province or region of the address recorded on the instance.
         /// </summary>
         [Input("province")]
         public Input<string>? Province { get; set; }
@@ -709,13 +709,13 @@ namespace Pulumi.AliCloud.sslCertificatesServiceInstance
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The specification of the purchased instance.
+        /// (String) The specification of the purchased instance.
         /// </summary>
         [Input("spec")]
         public Input<string>? Spec { get; set; }
 
         /// <summary>
-        /// The instance status.
+        /// (String) The instance status.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -733,13 +733,13 @@ namespace Pulumi.AliCloud.sslCertificatesServiceInstance
         }
 
         /// <summary>
-        /// The upgrade status of the instance.
+        /// (String) The upgrade status of the instance.
         /// </summary>
         [Input("upgradeStatus")]
         public Input<string>? UpgradeStatus { get; set; }
 
         /// <summary>
-        /// The verification method for the certificate application.
+        /// The verification method for the certificate application. Valid values: `DNS`, `HTTP`.
         /// DNS: DNS verification, using TXT or CNAME records.
         /// HTTP: File verification.
         /// </summary>
@@ -747,7 +747,7 @@ namespace Pulumi.AliCloud.sslCertificatesServiceInstance
         public Input<string>? ValidationMethod { get; set; }
 
         /// <summary>
-        /// The number of wildcard domain names included in the instance.
+        /// (Int) The number of wildcard domain names included in the instance.
         /// </summary>
         [Input("wildcardDomainCount")]
         public Input<int>? WildcardDomainCount { get; set; }

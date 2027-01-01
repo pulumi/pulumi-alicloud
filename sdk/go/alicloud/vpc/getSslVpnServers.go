@@ -13,6 +13,8 @@ import (
 
 // The SSL-VPN servers data source lists lots of SSL-VPN servers resource information owned by an Alicloud account.
 //
+// > **NOTE:** Available since v1.39.0+.
+//
 // ## Example Usage
 //
 // ```go
@@ -69,15 +71,15 @@ type GetSslVpnServersArgs struct {
 type GetSslVpnServersResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of SSL-VPN server IDs.
+	// (List) A list of SSL-VPN server IDs.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of SSL-VPN server names.
+	// (List) A list of SSL-VPN server names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of SSL-VPN servers. Each element contains the following attributes:
+	// A list of SSL-VPN servers.
 	Servers []GetSslVpnServersServer `pulumi:"servers"`
-	// The ID of the VPN gateway instance.
+	// (String) The ID of the VPN gateway instance.
 	VpnGatewayId *string `pulumi:"vpnGatewayId"`
 }
 
@@ -122,7 +124,7 @@ func (o GetSslVpnServersResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSslVpnServersResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of SSL-VPN server IDs.
+// (List) A list of SSL-VPN server IDs.
 func (o GetSslVpnServersResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetSslVpnServersResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -131,7 +133,7 @@ func (o GetSslVpnServersResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSslVpnServersResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of SSL-VPN server names.
+// (List) A list of SSL-VPN server names.
 func (o GetSslVpnServersResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetSslVpnServersResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -140,12 +142,12 @@ func (o GetSslVpnServersResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSslVpnServersResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of SSL-VPN servers. Each element contains the following attributes:
+// A list of SSL-VPN servers.
 func (o GetSslVpnServersResultOutput) Servers() GetSslVpnServersServerArrayOutput {
 	return o.ApplyT(func(v GetSslVpnServersResult) []GetSslVpnServersServer { return v.Servers }).(GetSslVpnServersServerArrayOutput)
 }
 
-// The ID of the VPN gateway instance.
+// (String) The ID of the VPN gateway instance.
 func (o GetSslVpnServersResultOutput) VpnGatewayId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSslVpnServersResult) *string { return v.VpnGatewayId }).(pulumi.StringPtrOutput)
 }

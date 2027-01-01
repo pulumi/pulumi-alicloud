@@ -36,14 +36,14 @@ public final class EtlConfigurationArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The syntax type used for data transformation.
+     * The syntax type used for data transformation. Valid values: `SPL`.
      * 
      */
     @Import(name="lang", required=true)
     private Output<String> lang;
 
     /**
-     * @return The syntax type used for data transformation.
+     * @return The syntax type used for data transformation. Valid values: `SPL`.
      * 
      */
     public Output<String> lang() {
@@ -193,7 +193,7 @@ public final class EtlConfigurationArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param lang The syntax type used for data transformation.
+         * @param lang The syntax type used for data transformation. Valid values: `SPL`.
          * 
          * @return builder
          * 
@@ -204,7 +204,7 @@ public final class EtlConfigurationArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param lang The syntax type used for data transformation.
+         * @param lang The syntax type used for data transformation. Valid values: `SPL`.
          * 
          * @return builder
          * 

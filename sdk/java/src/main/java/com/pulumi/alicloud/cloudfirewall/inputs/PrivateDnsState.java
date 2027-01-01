@@ -18,14 +18,14 @@ public final class PrivateDnsState extends com.pulumi.resources.ResourceArgs {
     public static final PrivateDnsState Empty = new PrivateDnsState();
 
     /**
-     * The id of Private DNS instance
+     * (String) The id of Private DNS instance
      * 
      */
     @Import(name="accessInstanceId")
     private @Nullable Output<String> accessInstanceId;
 
     /**
-     * @return The id of Private DNS instance
+     * @return (String) The id of Private DNS instance
      * 
      */
     public Optional<Output<String>> accessInstanceId() {
@@ -78,14 +78,18 @@ public final class PrivateDnsState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * IP protocol
+     * The IP protocol. Supported values:
+     * - `TCP`: TCP protocol.
+     * - `UDP`: UDP protocol.
      * 
      */
     @Import(name="ipProtocol")
     private @Nullable Output<String> ipProtocol;
 
     /**
-     * @return IP protocol
+     * @return The IP protocol. Supported values:
+     * - `TCP`: TCP protocol.
+     * - `UDP`: UDP protocol.
      * 
      */
     public Optional<Output<String>> ipProtocol() {
@@ -168,14 +172,18 @@ public final class PrivateDnsState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The type of Private DNS instance
+     * The type of the private DNS instance. Supported values:
+     * - `PrivateZone`: Uses PrivateZone. The port is automatically set to `53` and the default protocol is used.
+     * - `Custom`: Uses a custom private DNS service. The `port` and `ipProtocol` arguments are required.
      * 
      */
     @Import(name="privateDnsType")
     private @Nullable Output<String> privateDnsType;
 
     /**
-     * @return The type of Private DNS instance
+     * @return The type of the private DNS instance. Supported values:
+     * - `PrivateZone`: Uses PrivateZone. The port is automatically set to `53` and the default protocol is used.
+     * - `Custom`: Uses a custom private DNS service. The `port` and `ipProtocol` arguments are required.
      * 
      */
     public Optional<Output<String>> privateDnsType() {
@@ -243,14 +251,14 @@ public final class PrivateDnsState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * status
+     * (String) status
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return status
+     * @return (String) status
      * 
      */
     public Optional<Output<String>> status() {
@@ -313,7 +321,7 @@ public final class PrivateDnsState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param accessInstanceId The id of Private DNS instance
+         * @param accessInstanceId (String) The id of Private DNS instance
          * 
          * @return builder
          * 
@@ -324,7 +332,7 @@ public final class PrivateDnsState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param accessInstanceId The id of Private DNS instance
+         * @param accessInstanceId (String) The id of Private DNS instance
          * 
          * @return builder
          * 
@@ -417,7 +425,9 @@ public final class PrivateDnsState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ipProtocol IP protocol
+         * @param ipProtocol The IP protocol. Supported values:
+         * - `TCP`: TCP protocol.
+         * - `UDP`: UDP protocol.
          * 
          * @return builder
          * 
@@ -428,7 +438,9 @@ public final class PrivateDnsState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ipProtocol IP protocol
+         * @param ipProtocol The IP protocol. Supported values:
+         * - `TCP`: TCP protocol.
+         * - `UDP`: UDP protocol.
          * 
          * @return builder
          * 
@@ -543,7 +555,9 @@ public final class PrivateDnsState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param privateDnsType The type of Private DNS instance
+         * @param privateDnsType The type of the private DNS instance. Supported values:
+         * - `PrivateZone`: Uses PrivateZone. The port is automatically set to `53` and the default protocol is used.
+         * - `Custom`: Uses a custom private DNS service. The `port` and `ipProtocol` arguments are required.
          * 
          * @return builder
          * 
@@ -554,7 +568,9 @@ public final class PrivateDnsState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param privateDnsType The type of Private DNS instance
+         * @param privateDnsType The type of the private DNS instance. Supported values:
+         * - `PrivateZone`: Uses PrivateZone. The port is automatically set to `53` and the default protocol is used.
+         * - `Custom`: Uses a custom private DNS service. The `port` and `ipProtocol` arguments are required.
          * 
          * @return builder
          * 
@@ -648,7 +664,7 @@ public final class PrivateDnsState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status status
+         * @param status (String) status
          * 
          * @return builder
          * 
@@ -659,7 +675,7 @@ public final class PrivateDnsState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status status
+         * @param status (String) status
          * 
          * @return builder
          * 

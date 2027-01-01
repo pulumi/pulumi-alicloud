@@ -14,6 +14,8 @@ import (
 // This data source provides available image resources. It contains user's private images, system images provided by Alibaba Cloud,
 // other public images and the ones available on the image market.
 //
+// > **NOTE:** Available since v0.1.0
+//
 // ## Example Usage
 //
 // ```go
@@ -53,9 +55,10 @@ func GetImages(ctx *pulumi.Context, args *GetImagesArgs, opts ...pulumi.InvokeOp
 
 // A collection of arguments for invoking getImages.
 type GetImagesArgs struct {
-	// The scenario in which the image will be used. Default value: `CreateEcs`. Valid values:
+	// The scenario in which the image will be used. Default value: `CreateEcs`. Valid values: `CreateEcs`.
 	// - `CreateEcs`: instance creation.
-	// - `ChangeOS`: replacement of the system disk or operating system.
+	//
+	// > **NOTE:** The ECS API uses `ChangeOS` for system disk or operating system replacement. The current Provider accepts `CreateOS` and rejects `ChangeOS`; neither value is a supported configuration for this scenario. Do not use `actionType` to filter images for system disk or operating system replacement in the current Provider.
 	ActionType *string `pulumi:"actionType"`
 	// The image architecture. Valid values: `i386`, `x8664`, `arm64`.
 	Architecture *string `pulumi:"architecture"`
@@ -75,15 +78,15 @@ type GetImagesArgs struct {
 	IsSupportCloudInit *bool `pulumi:"isSupportCloudInit"`
 	// Specifies whether the image can be used on I/O optimized instances.
 	IsSupportIoOptimized *bool `pulumi:"isSupportIoOptimized"`
-	// If more than one result are returned, select the most recent one.
+	// If more than one result are returned, select the most recent one. Default Value: `false`.
 	MostRecent *bool `pulumi:"mostRecent"`
-	// A regex string to filter resulting images by name.
+	// A regex string to filter resulting images by name. At least one of `nameRegex`, `owners` and `imageOwnerId` must be specified.
 	NameRegex *string `pulumi:"nameRegex"`
 	// The operating system type of the image. Valid values: `windows` and `linux`.
 	OsType *string `pulumi:"osType"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
-	// Filter results by a specific image owner. Valid items are `system`, `self`, `others`, `marketplace`.
+	// Filter results by a specific image owner. Valid items are `system`, `self`, `others`, `marketplace`. Valid values: `system`, `self`, `others`, `marketplace`.
 	Owners *string `pulumi:"owners"`
 	// The ID of the resource group to which the custom image belongs.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
@@ -106,34 +109,39 @@ type GetImagesArgs struct {
 // A collection of values returned by getImages.
 type GetImagesResult struct {
 	ActionType *string `pulumi:"actionType"`
-	// The platform type of the image system: i386 or x86_64.
+	// (String) The platform type of the image system: i386 or `x8664`.
 	Architecture *string `pulumi:"architecture"`
 	DryRun       *bool   `pulumi:"dryRun"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of image IDs.
-	Ids          []string `pulumi:"ids"`
-	ImageFamily  *string  `pulumi:"imageFamily"`
-	ImageId      *string  `pulumi:"imageId"`
-	ImageName    *string  `pulumi:"imageName"`
-	ImageOwnerId *string  `pulumi:"imageOwnerId"`
-	// A `diskDeviceMappings` block as defined below. A list of images.
-	Images               []GetImagesImage `pulumi:"images"`
-	InstanceType         *string          `pulumi:"instanceType"`
-	IsSupportCloudInit   *bool            `pulumi:"isSupportCloudInit"`
-	IsSupportIoOptimized *bool            `pulumi:"isSupportIoOptimized"`
-	MostRecent           *bool            `pulumi:"mostRecent"`
-	NameRegex            *string          `pulumi:"nameRegex"`
-	OsType               *string          `pulumi:"osType"`
-	OutputFile           *string          `pulumi:"outputFile"`
-	Owners               *string          `pulumi:"owners"`
-	ResourceGroupId      *string          `pulumi:"resourceGroupId"`
-	// The snapshot ID.
+	// (List) A list of image IDs.
+	Ids         []string `pulumi:"ids"`
+	ImageFamily *string  `pulumi:"imageFamily"`
+	// (String) The ID of the image.
+	ImageId      *string `pulumi:"imageId"`
+	ImageName    *string `pulumi:"imageName"`
+	ImageOwnerId *string `pulumi:"imageOwnerId"`
+	// A list of images.
+	Images             []GetImagesImage `pulumi:"images"`
+	InstanceType       *string          `pulumi:"instanceType"`
+	IsSupportCloudInit *bool            `pulumi:"isSupportCloudInit"`
+	// (Bool) Whether the image can be used on I/O optimized instances.
+	IsSupportIoOptimized *bool   `pulumi:"isSupportIoOptimized"`
+	MostRecent           *bool   `pulumi:"mostRecent"`
+	NameRegex            *string `pulumi:"nameRegex"`
+	// (String) The type of the operating system.
+	OsType          *string `pulumi:"osType"`
+	OutputFile      *string `pulumi:"outputFile"`
+	Owners          *string `pulumi:"owners"`
+	ResourceGroupId *string `pulumi:"resourceGroupId"`
+	// (String) The snapshot ID.
 	SnapshotId *string `pulumi:"snapshotId"`
-	// The status of the image. Possible values: `UnAvailable`, `Available`, `Creating` and `CreateFailed`.
-	Status *string           `pulumi:"status"`
-	Tags   map[string]string `pulumi:"tags"`
-	Usage  *string           `pulumi:"usage"`
+	// (String) The status of the image. Possible values: `UnAvailable`, `Available`, `Creating` and `CreateFailed`.
+	Status *string `pulumi:"status"`
+	// (Optional, Map) A map of tags assigned to the image.
+	Tags map[string]string `pulumi:"tags"`
+	// (String) The usage of the image.
+	Usage *string `pulumi:"usage"`
 }
 
 func GetImagesOutput(ctx *pulumi.Context, args GetImagesOutputArgs, opts ...pulumi.InvokeOption) GetImagesResultOutput {
@@ -143,9 +151,10 @@ func GetImagesOutput(ctx *pulumi.Context, args GetImagesOutputArgs, opts ...pulu
 
 // A collection of arguments for invoking getImages.
 type GetImagesOutputArgs struct {
-	// The scenario in which the image will be used. Default value: `CreateEcs`. Valid values:
+	// The scenario in which the image will be used. Default value: `CreateEcs`. Valid values: `CreateEcs`.
 	// - `CreateEcs`: instance creation.
-	// - `ChangeOS`: replacement of the system disk or operating system.
+	//
+	// > **NOTE:** The ECS API uses `ChangeOS` for system disk or operating system replacement. The current Provider accepts `CreateOS` and rejects `ChangeOS`; neither value is a supported configuration for this scenario. Do not use `actionType` to filter images for system disk or operating system replacement in the current Provider.
 	ActionType pulumi.StringPtrInput `pulumi:"actionType"`
 	// The image architecture. Valid values: `i386`, `x8664`, `arm64`.
 	Architecture pulumi.StringPtrInput `pulumi:"architecture"`
@@ -165,15 +174,15 @@ type GetImagesOutputArgs struct {
 	IsSupportCloudInit pulumi.BoolPtrInput `pulumi:"isSupportCloudInit"`
 	// Specifies whether the image can be used on I/O optimized instances.
 	IsSupportIoOptimized pulumi.BoolPtrInput `pulumi:"isSupportIoOptimized"`
-	// If more than one result are returned, select the most recent one.
+	// If more than one result are returned, select the most recent one. Default Value: `false`.
 	MostRecent pulumi.BoolPtrInput `pulumi:"mostRecent"`
-	// A regex string to filter resulting images by name.
+	// A regex string to filter resulting images by name. At least one of `nameRegex`, `owners` and `imageOwnerId` must be specified.
 	NameRegex pulumi.StringPtrInput `pulumi:"nameRegex"`
 	// The operating system type of the image. Valid values: `windows` and `linux`.
 	OsType pulumi.StringPtrInput `pulumi:"osType"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
-	// Filter results by a specific image owner. Valid items are `system`, `self`, `others`, `marketplace`.
+	// Filter results by a specific image owner. Valid items are `system`, `self`, `others`, `marketplace`. Valid values: `system`, `self`, `others`, `marketplace`.
 	Owners pulumi.StringPtrInput `pulumi:"owners"`
 	// The ID of the resource group to which the custom image belongs.
 	ResourceGroupId pulumi.StringPtrInput `pulumi:"resourceGroupId"`
@@ -216,7 +225,7 @@ func (o GetImagesResultOutput) ActionType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetImagesResult) *string { return v.ActionType }).(pulumi.StringPtrOutput)
 }
 
-// The platform type of the image system: i386 or x86_64.
+// (String) The platform type of the image system: i386 or `x8664`.
 func (o GetImagesResultOutput) Architecture() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetImagesResult) *string { return v.Architecture }).(pulumi.StringPtrOutput)
 }
@@ -230,7 +239,7 @@ func (o GetImagesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetImagesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of image IDs.
+// (List) A list of image IDs.
 func (o GetImagesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetImagesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -239,6 +248,7 @@ func (o GetImagesResultOutput) ImageFamily() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetImagesResult) *string { return v.ImageFamily }).(pulumi.StringPtrOutput)
 }
 
+// (String) The ID of the image.
 func (o GetImagesResultOutput) ImageId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetImagesResult) *string { return v.ImageId }).(pulumi.StringPtrOutput)
 }
@@ -251,7 +261,7 @@ func (o GetImagesResultOutput) ImageOwnerId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetImagesResult) *string { return v.ImageOwnerId }).(pulumi.StringPtrOutput)
 }
 
-// A `diskDeviceMappings` block as defined below. A list of images.
+// A list of images.
 func (o GetImagesResultOutput) Images() GetImagesImageArrayOutput {
 	return o.ApplyT(func(v GetImagesResult) []GetImagesImage { return v.Images }).(GetImagesImageArrayOutput)
 }
@@ -264,6 +274,7 @@ func (o GetImagesResultOutput) IsSupportCloudInit() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetImagesResult) *bool { return v.IsSupportCloudInit }).(pulumi.BoolPtrOutput)
 }
 
+// (Bool) Whether the image can be used on I/O optimized instances.
 func (o GetImagesResultOutput) IsSupportIoOptimized() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetImagesResult) *bool { return v.IsSupportIoOptimized }).(pulumi.BoolPtrOutput)
 }
@@ -276,6 +287,7 @@ func (o GetImagesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetImagesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
+// (String) The type of the operating system.
 func (o GetImagesResultOutput) OsType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetImagesResult) *string { return v.OsType }).(pulumi.StringPtrOutput)
 }
@@ -292,20 +304,22 @@ func (o GetImagesResultOutput) ResourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetImagesResult) *string { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }
 
-// The snapshot ID.
+// (String) The snapshot ID.
 func (o GetImagesResultOutput) SnapshotId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetImagesResult) *string { return v.SnapshotId }).(pulumi.StringPtrOutput)
 }
 
-// The status of the image. Possible values: `UnAvailable`, `Available`, `Creating` and `CreateFailed`.
+// (String) The status of the image. Possible values: `UnAvailable`, `Available`, `Creating` and `CreateFailed`.
 func (o GetImagesResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetImagesResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
+// (Optional, Map) A map of tags assigned to the image.
 func (o GetImagesResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetImagesResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
+// (String) The usage of the image.
 func (o GetImagesResultOutput) Usage() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetImagesResult) *string { return v.Usage }).(pulumi.StringPtrOutput)
 }

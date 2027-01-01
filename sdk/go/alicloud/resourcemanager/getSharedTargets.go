@@ -101,11 +101,11 @@ type GetSharedTargetsResult struct {
 	Id         string   `pulumi:"id"`
 	Ids        []string `pulumi:"ids"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The resource shared ID of resource manager.
+	// (String) The resource shared ID of resource manager.
 	ResourceShareId *string `pulumi:"resourceShareId"`
-	// The status of shared target.
+	// (String) The status of shared target.
 	Status *string `pulumi:"status"`
-	// A list of Resource Manager Shared Targets. Each element contains the following attributes:
+	// A list of Resource Manager Shared Targets.
 	Targets []GetSharedTargetsTarget `pulumi:"targets"`
 }
 
@@ -158,17 +158,17 @@ func (o GetSharedTargetsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSharedTargetsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The resource shared ID of resource manager.
+// (String) The resource shared ID of resource manager.
 func (o GetSharedTargetsResultOutput) ResourceShareId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSharedTargetsResult) *string { return v.ResourceShareId }).(pulumi.StringPtrOutput)
 }
 
-// The status of shared target.
+// (String) The status of shared target.
 func (o GetSharedTargetsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSharedTargetsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// A list of Resource Manager Shared Targets. Each element contains the following attributes:
+// A list of Resource Manager Shared Targets.
 func (o GetSharedTargetsResultOutput) Targets() GetSharedTargetsTargetArrayOutput {
 	return o.ApplyT(func(v GetSharedTargetsResult) []GetSharedTargetsTarget { return v.Targets }).(GetSharedTargetsTargetArrayOutput)
 }

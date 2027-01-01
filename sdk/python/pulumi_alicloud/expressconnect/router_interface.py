@@ -51,29 +51,30 @@ class RouterInterfaceArgs:
 
         :param pulumi.Input[_builtins.str] opposite_region_id: Region of the connection peer
         :param pulumi.Input[_builtins.str] role: The role of the router interface. Valid values:
-               - InitiatingSide : the initiator of the connection.
-               - AcceptingSide : Connect to the receiving end.
+               - `InitiatingSide` : the initiator of the connection.
+               - `AcceptingSide` : Connect to the receiving end.
         :param pulumi.Input[_builtins.str] router_id: The ID of the router where the route entry is located.
         :param pulumi.Input[_builtins.str] router_type: The type of the router where the routing table resides. Valid values:
-               - VRouter:VPC router
-               - VBR: Border Router
+               - `VRouter`:VPC router
+               - `VBR`: Border Router
         :param pulumi.Input[_builtins.str] spec: The specification of the router interface. The available specifications and corresponding bandwidth values are as follows:
-               - Mini.2: 2 Mbps
-               - Mini.5: 5 Mbps
-               - Small.1: 10 Mbps
-               - Small.2: 20 Mbps
-               - Small.5: 50 Mbps
-               - Middle.1: 100 Mbps
-               - Middle.2: 200 Mbps
-               - Middle.5: 500 Mbps
-               - Large.1: 1000 Mbps
-               - Large.2: 2000 Mbps
-               - Large.5: 5000 Mbps
-               - Xlarge.1: 10000 Mbps
+               - `Mini.2`: 2 Mbps
+               - `Mini.5`: 5 Mbps
+               - `Small.1`: 10 Mbps
+               - `Small.2`: 20 Mbps
+               - `Small.5`: 50 Mbps
+               - `Middle.1`: 100 Mbps
+               - `Middle.2`: 200 Mbps
+               - `Middle.5`: 500 Mbps
+               - `Large.1`: 1000 Mbps
+               - `Large.2`: 2000 Mbps
+               - `Large.5`: 5000 Mbps
+               - `Xlarge.1`: 10000 Mbps
+               - `Negative`
                
                When the Role is AcceptingSide (connecting to the receiving end), the Spec value is Negative, which means that the specification is not involved in creating the receiving end router interface.
         :param pulumi.Input[_builtins.str] access_point_id: Access point ID
-        :param pulumi.Input[_builtins.bool] auto_pay: . Field 'name' has been deprecated from provider version 1.263.0.
+        :param pulumi.Input[_builtins.bool] auto_pay: . Field `name` has been deprecated from provider version 1.263.0.
         :param pulumi.Input[_builtins.bool] auto_renew: Whether to enable automatic renewal. Value:
         :param pulumi.Input[_builtins.bool] delete_health_check_ip: Whether to delete the health check IP address configured on the router interface. Value:
         :param pulumi.Input[_builtins.str] description: The router interface description. It must be 2 to 256 characters in length and must start with a letter or a Chinese character, but cannot start with http:// or https.
@@ -83,18 +84,16 @@ class RouterInterfaceArgs:
         :param pulumi.Input[_builtins.str] health_check_source_ip: Health check source IP address
         :param pulumi.Input[_builtins.str] health_check_target_ip: Health check destination IP address
         :param pulumi.Input[_builtins.str] opposite_access_point_id: Peer access point ID
-        :param pulumi.Input[_builtins.str] opposite_interface_id: . Field 'router_table_id' has been deprecated from provider version 1.263.0.
+        :param pulumi.Input[_builtins.str] opposite_interface_id: . Field `router_table_id` has been deprecated from provider version 1.263.0.
         :param pulumi.Input[_builtins.str] opposite_interface_owner_id: Account ID of the peer router interface
         :param pulumi.Input[_builtins.str] opposite_router_id: The ID of the router to which the opposite router interface belongs.
         :param pulumi.Input[_builtins.str] opposite_router_type: The router type associated with the peer router interface. Valid values:
-               - VRouter: VPC router.
-               - VBR: Virtual Border Router.
+               - `VRouter`: VPC router.
+               - `VBR`: Virtual Border Router.
         :param pulumi.Input[_builtins.str] payment_type: The payment method of the router interface. Valid values:
-               - Subscription : PrePaid.
-               - PayAsYouGo : PostPaid.
-        :param pulumi.Input[_builtins.int] period: Purchase duration, value:
-               - When you choose to pay on a monthly basis, the value range is **1 to 9**.
-               - When you choose to pay per year, the value range is **1 to 3**.
+               - `Subscription` : PrePaid.
+               - `PayAsYouGo` : PostPaid.
+        :param pulumi.Input[_builtins.int] period: The purchase duration. Valid values: `1` to `9` when paying monthly, or `1` to `3` when paying yearly.
                
                > **NOTE:**  `period` is required when the value of the parameter `payment_type` is `Subscription`.
                
@@ -109,16 +108,16 @@ class RouterInterfaceArgs:
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group
         :param pulumi.Input[_builtins.str] router_interface_name: Resource attribute field representing the resource name. It must be 2 to 128 characters in length and must start with a letter or a Chinese character, but cannot start with http:// or https.
         :param pulumi.Input[_builtins.str] status: Resource attribute fields that represent the status of the resource. Value range:
-               - Idle : Initialize.
-               - Connecting : the initiator is in the process of Connecting.
-               - AcceptingConnecting : the receiving end is being connected.
-               - Activating : Restoring.
-               - Active : Normal.
-               - Modifying : Modifying.
-               - Deactivating : Freezing.
-               - Inactive : Frozen.
-               - Deleting : Deleting.
-               - Deleted : Deleted.
+               - `Idle` : Initialize.
+               - `Connecting` : the initiator is in the process of Connecting.
+               - `AcceptingConnecting` : the receiving end is being connected.
+               - `Activating` : Restoring.
+               - `Active` : Normal.
+               - `Modifying` : Modifying.
+               - `Deactivating` : Freezing.
+               - `Inactive` : Frozen.
+               - `Deleting` : Deleting.
+               - `Deleted` : Deleted.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
                
                The following arguments will be discarded. Please use new fields as soon as possible:
@@ -196,8 +195,8 @@ class RouterInterfaceArgs:
     def role(self) -> pulumi.Input[_builtins.str]:
         """
         The role of the router interface. Valid values:
-        - InitiatingSide : the initiator of the connection.
-        - AcceptingSide : Connect to the receiving end.
+        - `InitiatingSide` : the initiator of the connection.
+        - `AcceptingSide` : Connect to the receiving end.
         """
         return pulumi.get(self, "role")
 
@@ -222,8 +221,8 @@ class RouterInterfaceArgs:
     def router_type(self) -> pulumi.Input[_builtins.str]:
         """
         The type of the router where the routing table resides. Valid values:
-        - VRouter:VPC router
-        - VBR: Border Router
+        - `VRouter`:VPC router
+        - `VBR`: Border Router
         """
         return pulumi.get(self, "router_type")
 
@@ -236,18 +235,19 @@ class RouterInterfaceArgs:
     def spec(self) -> pulumi.Input[_builtins.str]:
         """
         The specification of the router interface. The available specifications and corresponding bandwidth values are as follows:
-        - Mini.2: 2 Mbps
-        - Mini.5: 5 Mbps
-        - Small.1: 10 Mbps
-        - Small.2: 20 Mbps
-        - Small.5: 50 Mbps
-        - Middle.1: 100 Mbps
-        - Middle.2: 200 Mbps
-        - Middle.5: 500 Mbps
-        - Large.1: 1000 Mbps
-        - Large.2: 2000 Mbps
-        - Large.5: 5000 Mbps
-        - Xlarge.1: 10000 Mbps
+        - `Mini.2`: 2 Mbps
+        - `Mini.5`: 5 Mbps
+        - `Small.1`: 10 Mbps
+        - `Small.2`: 20 Mbps
+        - `Small.5`: 50 Mbps
+        - `Middle.1`: 100 Mbps
+        - `Middle.2`: 200 Mbps
+        - `Middle.5`: 500 Mbps
+        - `Large.1`: 1000 Mbps
+        - `Large.2`: 2000 Mbps
+        - `Large.5`: 5000 Mbps
+        - `Xlarge.1`: 10000 Mbps
+        - `Negative`
 
         When the Role is AcceptingSide (connecting to the receiving end), the Spec value is Negative, which means that the specification is not involved in creating the receiving end router interface.
         """
@@ -274,7 +274,7 @@ class RouterInterfaceArgs:
     @_utilities.deprecated("""Field 'auto_pay' has been deprecated since provider version 1.263.0.""")
     def auto_pay(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        . Field 'name' has been deprecated from provider version 1.263.0.
+        . Field `name` has been deprecated from provider version 1.263.0.
         """
         return pulumi.get(self, "auto_pay")
 
@@ -395,7 +395,7 @@ class RouterInterfaceArgs:
     @_utilities.deprecated("""Field 'opposite_interface_id' has been deprecated since provider version 1.263.0.""")
     def opposite_interface_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        . Field 'router_table_id' has been deprecated from provider version 1.263.0.
+        . Field `router_table_id` has been deprecated from provider version 1.263.0.
         """
         return pulumi.get(self, "opposite_interface_id")
 
@@ -432,8 +432,8 @@ class RouterInterfaceArgs:
     def opposite_router_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The router type associated with the peer router interface. Valid values:
-        - VRouter: VPC router.
-        - VBR: Virtual Border Router.
+        - `VRouter`: VPC router.
+        - `VBR`: Virtual Border Router.
         """
         return pulumi.get(self, "opposite_router_type")
 
@@ -446,8 +446,8 @@ class RouterInterfaceArgs:
     def payment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The payment method of the router interface. Valid values:
-        - Subscription : PrePaid.
-        - PayAsYouGo : PostPaid.
+        - `Subscription` : PrePaid.
+        - `PayAsYouGo` : PostPaid.
         """
         return pulumi.get(self, "payment_type")
 
@@ -459,9 +459,7 @@ class RouterInterfaceArgs:
     @pulumi.getter
     def period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Purchase duration, value:
-        - When you choose to pay on a monthly basis, the value range is **1 to 9**.
-        - When you choose to pay per year, the value range is **1 to 3**.
+        The purchase duration. Valid values: `1` to `9` when paying monthly, or `1` to `3` when paying yearly.
 
         > **NOTE:**  `period` is required when the value of the parameter `payment_type` is `Subscription`.
 
@@ -520,16 +518,16 @@ class RouterInterfaceArgs:
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Resource attribute fields that represent the status of the resource. Value range:
-        - Idle : Initialize.
-        - Connecting : the initiator is in the process of Connecting.
-        - AcceptingConnecting : the receiving end is being connected.
-        - Activating : Restoring.
-        - Active : Normal.
-        - Modifying : Modifying.
-        - Deactivating : Freezing.
-        - Inactive : Frozen.
-        - Deleting : Deleting.
-        - Deleted : Deleted.
+        - `Idle` : Initialize.
+        - `Connecting` : the initiator is in the process of Connecting.
+        - `AcceptingConnecting` : the receiving end is being connected.
+        - `Activating` : Restoring.
+        - `Active` : Normal.
+        - `Modifying` : Modifying.
+        - `Deactivating` : Freezing.
+        - `Inactive` : Frozen.
+        - `Deleting` : Deleting.
+        - `Deleted` : Deleted.
         """
         return pulumi.get(self, "status")
 
@@ -604,41 +602,39 @@ class _RouterInterfaceState:
         Input properties used for looking up and filtering RouterInterface resources.
 
         :param pulumi.Input[_builtins.str] access_point_id: Access point ID
-        :param pulumi.Input[_builtins.bool] auto_pay: . Field 'name' has been deprecated from provider version 1.263.0.
+        :param pulumi.Input[_builtins.bool] auto_pay: . Field `name` has been deprecated from provider version 1.263.0.
         :param pulumi.Input[_builtins.bool] auto_renew: Whether to enable automatic renewal. Value:
-        :param pulumi.Input[_builtins.int] bandwidth: The bandwidth of the router interface
-        :param pulumi.Input[_builtins.str] business_status: The service status of the router interface.
-        :param pulumi.Input[_builtins.str] connected_time: Time the connection was established
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
-        :param pulumi.Input[_builtins.bool] cross_border: CrossBorder
+        :param pulumi.Input[_builtins.int] bandwidth: (Int) The bandwidth of the router interface
+        :param pulumi.Input[_builtins.str] business_status: (String) The service status of the router interface.
+        :param pulumi.Input[_builtins.str] connected_time: (String) Time the connection was established
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
+        :param pulumi.Input[_builtins.bool] cross_border: (Bool) CrossBorder
         :param pulumi.Input[_builtins.bool] delete_health_check_ip: Whether to delete the health check IP address configured on the router interface. Value:
         :param pulumi.Input[_builtins.str] description: The router interface description. It must be 2 to 256 characters in length and must start with a letter or a Chinese character, but cannot start with http:// or https.
-        :param pulumi.Input[_builtins.str] end_time: End Time of Prepaid
+        :param pulumi.Input[_builtins.str] end_time: (String) End Time of Prepaid
         :param pulumi.Input[_builtins.bool] fast_link_mode: Whether the VBR router interface is created by using the fast connection mode. The fast connection mode can automatically complete the connection after the VBR and the router interfaces at both ends of the VPC are created. Value:
-        :param pulumi.Input[_builtins.str] has_reservation_data: Whether there is renewal data
+        :param pulumi.Input[_builtins.str] has_reservation_data: (String) Whether there is renewal data
         :param pulumi.Input[_builtins.int] hc_rate: Health check rate. Unit: milliseconds. The recommend value is 2000. Indicates the time interval for sending continuous detection packets during a specified health check.
         :param pulumi.Input[_builtins.str] hc_threshold: Health check threshold. Unit: One. The recommend value is 8. Indicates the number of detection packets sent during the specified health check.
         :param pulumi.Input[_builtins.str] health_check_source_ip: Health check source IP address
         :param pulumi.Input[_builtins.str] health_check_target_ip: Health check destination IP address
         :param pulumi.Input[_builtins.str] opposite_access_point_id: Peer access point ID
-        :param pulumi.Input[_builtins.int] opposite_bandwidth: opposite bandwidth
-        :param pulumi.Input[_builtins.str] opposite_interface_business_status: The service status of the router interface on the opposite end of the connection.
-        :param pulumi.Input[_builtins.str] opposite_interface_id: . Field 'router_table_id' has been deprecated from provider version 1.263.0.
+        :param pulumi.Input[_builtins.int] opposite_bandwidth: (Int) opposite bandwidth
+        :param pulumi.Input[_builtins.str] opposite_interface_business_status: (String) The service status of the router interface on the opposite end of the connection.
+        :param pulumi.Input[_builtins.str] opposite_interface_id: . Field `router_table_id` has been deprecated from provider version 1.263.0.
         :param pulumi.Input[_builtins.str] opposite_interface_owner_id: Account ID of the peer router interface
-        :param pulumi.Input[_builtins.str] opposite_interface_spec: Specifications of the interface of the peer router.
-        :param pulumi.Input[_builtins.str] opposite_interface_status: The status of the router interface on the peer of the connection.
+        :param pulumi.Input[_builtins.str] opposite_interface_spec: (String) Specifications of the interface of the peer router.
+        :param pulumi.Input[_builtins.str] opposite_interface_status: (String) The status of the router interface on the peer of the connection.
         :param pulumi.Input[_builtins.str] opposite_region_id: Region of the connection peer
         :param pulumi.Input[_builtins.str] opposite_router_id: The ID of the router to which the opposite router interface belongs.
         :param pulumi.Input[_builtins.str] opposite_router_type: The router type associated with the peer router interface. Valid values:
-               - VRouter: VPC router.
-               - VBR: Virtual Border Router.
-        :param pulumi.Input[_builtins.str] opposite_vpc_instance_id: The peer VPC ID
+               - `VRouter`: VPC router.
+               - `VBR`: Virtual Border Router.
+        :param pulumi.Input[_builtins.str] opposite_vpc_instance_id: (String) The peer VPC ID
         :param pulumi.Input[_builtins.str] payment_type: The payment method of the router interface. Valid values:
-               - Subscription : PrePaid.
-               - PayAsYouGo : PostPaid.
-        :param pulumi.Input[_builtins.int] period: Purchase duration, value:
-               - When you choose to pay on a monthly basis, the value range is **1 to 9**.
-               - When you choose to pay per year, the value range is **1 to 3**.
+               - `Subscription` : PrePaid.
+               - `PayAsYouGo` : PostPaid.
+        :param pulumi.Input[_builtins.int] period: The purchase duration. Valid values: `1` to `9` when paying monthly, or `1` to `3` when paying yearly.
                
                > **NOTE:**  `period` is required when the value of the parameter `payment_type` is `Subscription`.
                
@@ -650,50 +646,51 @@ class _RouterInterfaceState:
                > **NOTE:**  `period` is required when the value of the parameter `payment_type` is `Subscription`.
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
-        :param pulumi.Input[_builtins.str] reservation_active_time: ReservationActiveTime
-        :param pulumi.Input[_builtins.str] reservation_bandwidth: Renew Bandwidth
-        :param pulumi.Input[_builtins.str] reservation_internet_charge_type: Payment Type for Renewal
-        :param pulumi.Input[_builtins.str] reservation_order_type: Renewal Order Type
+        :param pulumi.Input[_builtins.str] reservation_active_time: (String) ReservationActiveTime
+        :param pulumi.Input[_builtins.str] reservation_bandwidth: (String) Renew Bandwidth
+        :param pulumi.Input[_builtins.str] reservation_internet_charge_type: (String) Payment Type for Renewal
+        :param pulumi.Input[_builtins.str] reservation_order_type: (String) Renewal Order Type
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group
         :param pulumi.Input[_builtins.str] role: The role of the router interface. Valid values:
-               - InitiatingSide : the initiator of the connection.
-               - AcceptingSide : Connect to the receiving end.
+               - `InitiatingSide` : the initiator of the connection.
+               - `AcceptingSide` : Connect to the receiving end.
         :param pulumi.Input[_builtins.str] router_id: The ID of the router where the route entry is located.
-        :param pulumi.Input[_builtins.str] router_interface_id: The first ID of the resource
+        :param pulumi.Input[_builtins.str] router_interface_id: (String) The first ID of the resource
         :param pulumi.Input[_builtins.str] router_interface_name: Resource attribute field representing the resource name. It must be 2 to 128 characters in length and must start with a letter or a Chinese character, but cannot start with http:// or https.
         :param pulumi.Input[_builtins.str] router_type: The type of the router where the routing table resides. Valid values:
-               - VRouter:VPC router
-               - VBR: Border Router
+               - `VRouter`:VPC router
+               - `VBR`: Border Router
         :param pulumi.Input[_builtins.str] spec: The specification of the router interface. The available specifications and corresponding bandwidth values are as follows:
-               - Mini.2: 2 Mbps
-               - Mini.5: 5 Mbps
-               - Small.1: 10 Mbps
-               - Small.2: 20 Mbps
-               - Small.5: 50 Mbps
-               - Middle.1: 100 Mbps
-               - Middle.2: 200 Mbps
-               - Middle.5: 500 Mbps
-               - Large.1: 1000 Mbps
-               - Large.2: 2000 Mbps
-               - Large.5: 5000 Mbps
-               - Xlarge.1: 10000 Mbps
+               - `Mini.2`: 2 Mbps
+               - `Mini.5`: 5 Mbps
+               - `Small.1`: 10 Mbps
+               - `Small.2`: 20 Mbps
+               - `Small.5`: 50 Mbps
+               - `Middle.1`: 100 Mbps
+               - `Middle.2`: 200 Mbps
+               - `Middle.5`: 500 Mbps
+               - `Large.1`: 1000 Mbps
+               - `Large.2`: 2000 Mbps
+               - `Large.5`: 5000 Mbps
+               - `Xlarge.1`: 10000 Mbps
+               - `Negative`
                
                When the Role is AcceptingSide (connecting to the receiving end), the Spec value is Negative, which means that the specification is not involved in creating the receiving end router interface.
         :param pulumi.Input[_builtins.str] status: Resource attribute fields that represent the status of the resource. Value range:
-               - Idle : Initialize.
-               - Connecting : the initiator is in the process of Connecting.
-               - AcceptingConnecting : the receiving end is being connected.
-               - Activating : Restoring.
-               - Active : Normal.
-               - Modifying : Modifying.
-               - Deactivating : Freezing.
-               - Inactive : Frozen.
-               - Deleting : Deleting.
-               - Deleted : Deleted.
+               - `Idle` : Initialize.
+               - `Connecting` : the initiator is in the process of Connecting.
+               - `AcceptingConnecting` : the receiving end is being connected.
+               - `Activating` : Restoring.
+               - `Active` : Normal.
+               - `Modifying` : Modifying.
+               - `Deactivating` : Freezing.
+               - `Inactive` : Frozen.
+               - `Deleting` : Deleting.
+               - `Deleted` : Deleted.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
                
                The following arguments will be discarded. Please use new fields as soon as possible:
-        :param pulumi.Input[_builtins.str] vpc_instance_id: ID of the local VPC in the peering connection
+        :param pulumi.Input[_builtins.str] vpc_instance_id: (String) ID of the local VPC in the peering connection
         """
         if access_point_id is not None:
             pulumi.set(__self__, "access_point_id", access_point_id)
@@ -809,7 +806,7 @@ class _RouterInterfaceState:
     @_utilities.deprecated("""Field 'auto_pay' has been deprecated since provider version 1.263.0.""")
     def auto_pay(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        . Field 'name' has been deprecated from provider version 1.263.0.
+        . Field `name` has been deprecated from provider version 1.263.0.
         """
         return pulumi.get(self, "auto_pay")
 
@@ -833,7 +830,7 @@ class _RouterInterfaceState:
     @pulumi.getter
     def bandwidth(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The bandwidth of the router interface
+        (Int) The bandwidth of the router interface
         """
         return pulumi.get(self, "bandwidth")
 
@@ -845,7 +842,7 @@ class _RouterInterfaceState:
     @pulumi.getter(name="businessStatus")
     def business_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The service status of the router interface.
+        (String) The service status of the router interface.
         """
         return pulumi.get(self, "business_status")
 
@@ -857,7 +854,7 @@ class _RouterInterfaceState:
     @pulumi.getter(name="connectedTime")
     def connected_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Time the connection was established
+        (String) Time the connection was established
         """
         return pulumi.get(self, "connected_time")
 
@@ -869,7 +866,7 @@ class _RouterInterfaceState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -881,7 +878,7 @@ class _RouterInterfaceState:
     @pulumi.getter(name="crossBorder")
     def cross_border(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        CrossBorder
+        (Bool) CrossBorder
         """
         return pulumi.get(self, "cross_border")
 
@@ -917,7 +914,7 @@ class _RouterInterfaceState:
     @pulumi.getter(name="endTime")
     def end_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        End Time of Prepaid
+        (String) End Time of Prepaid
         """
         return pulumi.get(self, "end_time")
 
@@ -941,7 +938,7 @@ class _RouterInterfaceState:
     @pulumi.getter(name="hasReservationData")
     def has_reservation_data(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Whether there is renewal data
+        (String) Whether there is renewal data
         """
         return pulumi.get(self, "has_reservation_data")
 
@@ -1013,7 +1010,7 @@ class _RouterInterfaceState:
     @pulumi.getter(name="oppositeBandwidth")
     def opposite_bandwidth(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        opposite bandwidth
+        (Int) opposite bandwidth
         """
         return pulumi.get(self, "opposite_bandwidth")
 
@@ -1025,7 +1022,7 @@ class _RouterInterfaceState:
     @pulumi.getter(name="oppositeInterfaceBusinessStatus")
     def opposite_interface_business_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The service status of the router interface on the opposite end of the connection.
+        (String) The service status of the router interface on the opposite end of the connection.
         """
         return pulumi.get(self, "opposite_interface_business_status")
 
@@ -1038,7 +1035,7 @@ class _RouterInterfaceState:
     @_utilities.deprecated("""Field 'opposite_interface_id' has been deprecated since provider version 1.263.0.""")
     def opposite_interface_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        . Field 'router_table_id' has been deprecated from provider version 1.263.0.
+        . Field `router_table_id` has been deprecated from provider version 1.263.0.
         """
         return pulumi.get(self, "opposite_interface_id")
 
@@ -1062,7 +1059,7 @@ class _RouterInterfaceState:
     @pulumi.getter(name="oppositeInterfaceSpec")
     def opposite_interface_spec(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifications of the interface of the peer router.
+        (String) Specifications of the interface of the peer router.
         """
         return pulumi.get(self, "opposite_interface_spec")
 
@@ -1074,7 +1071,7 @@ class _RouterInterfaceState:
     @pulumi.getter(name="oppositeInterfaceStatus")
     def opposite_interface_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the router interface on the peer of the connection.
+        (String) The status of the router interface on the peer of the connection.
         """
         return pulumi.get(self, "opposite_interface_status")
 
@@ -1111,8 +1108,8 @@ class _RouterInterfaceState:
     def opposite_router_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The router type associated with the peer router interface. Valid values:
-        - VRouter: VPC router.
-        - VBR: Virtual Border Router.
+        - `VRouter`: VPC router.
+        - `VBR`: Virtual Border Router.
         """
         return pulumi.get(self, "opposite_router_type")
 
@@ -1124,7 +1121,7 @@ class _RouterInterfaceState:
     @pulumi.getter(name="oppositeVpcInstanceId")
     def opposite_vpc_instance_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The peer VPC ID
+        (String) The peer VPC ID
         """
         return pulumi.get(self, "opposite_vpc_instance_id")
 
@@ -1137,8 +1134,8 @@ class _RouterInterfaceState:
     def payment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The payment method of the router interface. Valid values:
-        - Subscription : PrePaid.
-        - PayAsYouGo : PostPaid.
+        - `Subscription` : PrePaid.
+        - `PayAsYouGo` : PostPaid.
         """
         return pulumi.get(self, "payment_type")
 
@@ -1150,9 +1147,7 @@ class _RouterInterfaceState:
     @pulumi.getter
     def period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Purchase duration, value:
-        - When you choose to pay on a monthly basis, the value range is **1 to 9**.
-        - When you choose to pay per year, the value range is **1 to 3**.
+        The purchase duration. Valid values: `1` to `9` when paying monthly, or `1` to `3` when paying yearly.
 
         > **NOTE:**  `period` is required when the value of the parameter `payment_type` is `Subscription`.
 
@@ -1186,7 +1181,7 @@ class _RouterInterfaceState:
     @pulumi.getter(name="reservationActiveTime")
     def reservation_active_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        ReservationActiveTime
+        (String) ReservationActiveTime
         """
         return pulumi.get(self, "reservation_active_time")
 
@@ -1198,7 +1193,7 @@ class _RouterInterfaceState:
     @pulumi.getter(name="reservationBandwidth")
     def reservation_bandwidth(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Renew Bandwidth
+        (String) Renew Bandwidth
         """
         return pulumi.get(self, "reservation_bandwidth")
 
@@ -1210,7 +1205,7 @@ class _RouterInterfaceState:
     @pulumi.getter(name="reservationInternetChargeType")
     def reservation_internet_charge_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Payment Type for Renewal
+        (String) Payment Type for Renewal
         """
         return pulumi.get(self, "reservation_internet_charge_type")
 
@@ -1222,7 +1217,7 @@ class _RouterInterfaceState:
     @pulumi.getter(name="reservationOrderType")
     def reservation_order_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Renewal Order Type
+        (String) Renewal Order Type
         """
         return pulumi.get(self, "reservation_order_type")
 
@@ -1247,8 +1242,8 @@ class _RouterInterfaceState:
     def role(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The role of the router interface. Valid values:
-        - InitiatingSide : the initiator of the connection.
-        - AcceptingSide : Connect to the receiving end.
+        - `InitiatingSide` : the initiator of the connection.
+        - `AcceptingSide` : Connect to the receiving end.
         """
         return pulumi.get(self, "role")
 
@@ -1272,7 +1267,7 @@ class _RouterInterfaceState:
     @pulumi.getter(name="routerInterfaceId")
     def router_interface_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The first ID of the resource
+        (String) The first ID of the resource
         """
         return pulumi.get(self, "router_interface_id")
 
@@ -1297,8 +1292,8 @@ class _RouterInterfaceState:
     def router_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The type of the router where the routing table resides. Valid values:
-        - VRouter:VPC router
-        - VBR: Border Router
+        - `VRouter`:VPC router
+        - `VBR`: Border Router
         """
         return pulumi.get(self, "router_type")
 
@@ -1311,18 +1306,19 @@ class _RouterInterfaceState:
     def spec(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The specification of the router interface. The available specifications and corresponding bandwidth values are as follows:
-        - Mini.2: 2 Mbps
-        - Mini.5: 5 Mbps
-        - Small.1: 10 Mbps
-        - Small.2: 20 Mbps
-        - Small.5: 50 Mbps
-        - Middle.1: 100 Mbps
-        - Middle.2: 200 Mbps
-        - Middle.5: 500 Mbps
-        - Large.1: 1000 Mbps
-        - Large.2: 2000 Mbps
-        - Large.5: 5000 Mbps
-        - Xlarge.1: 10000 Mbps
+        - `Mini.2`: 2 Mbps
+        - `Mini.5`: 5 Mbps
+        - `Small.1`: 10 Mbps
+        - `Small.2`: 20 Mbps
+        - `Small.5`: 50 Mbps
+        - `Middle.1`: 100 Mbps
+        - `Middle.2`: 200 Mbps
+        - `Middle.5`: 500 Mbps
+        - `Large.1`: 1000 Mbps
+        - `Large.2`: 2000 Mbps
+        - `Large.5`: 5000 Mbps
+        - `Xlarge.1`: 10000 Mbps
+        - `Negative`
 
         When the Role is AcceptingSide (connecting to the receiving end), the Spec value is Negative, which means that the specification is not involved in creating the receiving end router interface.
         """
@@ -1337,16 +1333,16 @@ class _RouterInterfaceState:
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Resource attribute fields that represent the status of the resource. Value range:
-        - Idle : Initialize.
-        - Connecting : the initiator is in the process of Connecting.
-        - AcceptingConnecting : the receiving end is being connected.
-        - Activating : Restoring.
-        - Active : Normal.
-        - Modifying : Modifying.
-        - Deactivating : Freezing.
-        - Inactive : Frozen.
-        - Deleting : Deleting.
-        - Deleted : Deleted.
+        - `Idle` : Initialize.
+        - `Connecting` : the initiator is in the process of Connecting.
+        - `AcceptingConnecting` : the receiving end is being connected.
+        - `Activating` : Restoring.
+        - `Active` : Normal.
+        - `Modifying` : Modifying.
+        - `Deactivating` : Freezing.
+        - `Inactive` : Frozen.
+        - `Deleting` : Deleting.
+        - `Deleted` : Deleted.
         """
         return pulumi.get(self, "status")
 
@@ -1372,7 +1368,7 @@ class _RouterInterfaceState:
     @pulumi.getter(name="vpcInstanceId")
     def vpc_instance_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        ID of the local VPC in the peering connection
+        (String) ID of the local VPC in the peering connection
         """
         return pulumi.get(self, "vpc_instance_id")
 
@@ -1489,7 +1485,7 @@ class RouterInterface(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] access_point_id: Access point ID
-        :param pulumi.Input[_builtins.bool] auto_pay: . Field 'name' has been deprecated from provider version 1.263.0.
+        :param pulumi.Input[_builtins.bool] auto_pay: . Field `name` has been deprecated from provider version 1.263.0.
         :param pulumi.Input[_builtins.bool] auto_renew: Whether to enable automatic renewal. Value:
         :param pulumi.Input[_builtins.bool] delete_health_check_ip: Whether to delete the health check IP address configured on the router interface. Value:
         :param pulumi.Input[_builtins.str] description: The router interface description. It must be 2 to 256 characters in length and must start with a letter or a Chinese character, but cannot start with http:// or https.
@@ -1499,19 +1495,17 @@ class RouterInterface(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] health_check_source_ip: Health check source IP address
         :param pulumi.Input[_builtins.str] health_check_target_ip: Health check destination IP address
         :param pulumi.Input[_builtins.str] opposite_access_point_id: Peer access point ID
-        :param pulumi.Input[_builtins.str] opposite_interface_id: . Field 'router_table_id' has been deprecated from provider version 1.263.0.
+        :param pulumi.Input[_builtins.str] opposite_interface_id: . Field `router_table_id` has been deprecated from provider version 1.263.0.
         :param pulumi.Input[_builtins.str] opposite_interface_owner_id: Account ID of the peer router interface
         :param pulumi.Input[_builtins.str] opposite_region_id: Region of the connection peer
         :param pulumi.Input[_builtins.str] opposite_router_id: The ID of the router to which the opposite router interface belongs.
         :param pulumi.Input[_builtins.str] opposite_router_type: The router type associated with the peer router interface. Valid values:
-               - VRouter: VPC router.
-               - VBR: Virtual Border Router.
+               - `VRouter`: VPC router.
+               - `VBR`: Virtual Border Router.
         :param pulumi.Input[_builtins.str] payment_type: The payment method of the router interface. Valid values:
-               - Subscription : PrePaid.
-               - PayAsYouGo : PostPaid.
-        :param pulumi.Input[_builtins.int] period: Purchase duration, value:
-               - When you choose to pay on a monthly basis, the value range is **1 to 9**.
-               - When you choose to pay per year, the value range is **1 to 3**.
+               - `Subscription` : PrePaid.
+               - `PayAsYouGo` : PostPaid.
+        :param pulumi.Input[_builtins.int] period: The purchase duration. Valid values: `1` to `9` when paying monthly, or `1` to `3` when paying yearly.
                
                > **NOTE:**  `period` is required when the value of the parameter `payment_type` is `Subscription`.
                
@@ -1525,39 +1519,40 @@ class RouterInterface(pulumi.CustomResource):
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group
         :param pulumi.Input[_builtins.str] role: The role of the router interface. Valid values:
-               - InitiatingSide : the initiator of the connection.
-               - AcceptingSide : Connect to the receiving end.
+               - `InitiatingSide` : the initiator of the connection.
+               - `AcceptingSide` : Connect to the receiving end.
         :param pulumi.Input[_builtins.str] router_id: The ID of the router where the route entry is located.
         :param pulumi.Input[_builtins.str] router_interface_name: Resource attribute field representing the resource name. It must be 2 to 128 characters in length and must start with a letter or a Chinese character, but cannot start with http:// or https.
         :param pulumi.Input[_builtins.str] router_type: The type of the router where the routing table resides. Valid values:
-               - VRouter:VPC router
-               - VBR: Border Router
+               - `VRouter`:VPC router
+               - `VBR`: Border Router
         :param pulumi.Input[_builtins.str] spec: The specification of the router interface. The available specifications and corresponding bandwidth values are as follows:
-               - Mini.2: 2 Mbps
-               - Mini.5: 5 Mbps
-               - Small.1: 10 Mbps
-               - Small.2: 20 Mbps
-               - Small.5: 50 Mbps
-               - Middle.1: 100 Mbps
-               - Middle.2: 200 Mbps
-               - Middle.5: 500 Mbps
-               - Large.1: 1000 Mbps
-               - Large.2: 2000 Mbps
-               - Large.5: 5000 Mbps
-               - Xlarge.1: 10000 Mbps
+               - `Mini.2`: 2 Mbps
+               - `Mini.5`: 5 Mbps
+               - `Small.1`: 10 Mbps
+               - `Small.2`: 20 Mbps
+               - `Small.5`: 50 Mbps
+               - `Middle.1`: 100 Mbps
+               - `Middle.2`: 200 Mbps
+               - `Middle.5`: 500 Mbps
+               - `Large.1`: 1000 Mbps
+               - `Large.2`: 2000 Mbps
+               - `Large.5`: 5000 Mbps
+               - `Xlarge.1`: 10000 Mbps
+               - `Negative`
                
                When the Role is AcceptingSide (connecting to the receiving end), the Spec value is Negative, which means that the specification is not involved in creating the receiving end router interface.
         :param pulumi.Input[_builtins.str] status: Resource attribute fields that represent the status of the resource. Value range:
-               - Idle : Initialize.
-               - Connecting : the initiator is in the process of Connecting.
-               - AcceptingConnecting : the receiving end is being connected.
-               - Activating : Restoring.
-               - Active : Normal.
-               - Modifying : Modifying.
-               - Deactivating : Freezing.
-               - Inactive : Frozen.
-               - Deleting : Deleting.
-               - Deleted : Deleted.
+               - `Idle` : Initialize.
+               - `Connecting` : the initiator is in the process of Connecting.
+               - `AcceptingConnecting` : the receiving end is being connected.
+               - `Activating` : Restoring.
+               - `Active` : Normal.
+               - `Modifying` : Modifying.
+               - `Deactivating` : Freezing.
+               - `Inactive` : Frozen.
+               - `Deleting` : Deleting.
+               - `Deleted` : Deleted.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
                
                The following arguments will be discarded. Please use new fields as soon as possible:
@@ -1808,41 +1803,39 @@ class RouterInterface(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] access_point_id: Access point ID
-        :param pulumi.Input[_builtins.bool] auto_pay: . Field 'name' has been deprecated from provider version 1.263.0.
+        :param pulumi.Input[_builtins.bool] auto_pay: . Field `name` has been deprecated from provider version 1.263.0.
         :param pulumi.Input[_builtins.bool] auto_renew: Whether to enable automatic renewal. Value:
-        :param pulumi.Input[_builtins.int] bandwidth: The bandwidth of the router interface
-        :param pulumi.Input[_builtins.str] business_status: The service status of the router interface.
-        :param pulumi.Input[_builtins.str] connected_time: Time the connection was established
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
-        :param pulumi.Input[_builtins.bool] cross_border: CrossBorder
+        :param pulumi.Input[_builtins.int] bandwidth: (Int) The bandwidth of the router interface
+        :param pulumi.Input[_builtins.str] business_status: (String) The service status of the router interface.
+        :param pulumi.Input[_builtins.str] connected_time: (String) Time the connection was established
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
+        :param pulumi.Input[_builtins.bool] cross_border: (Bool) CrossBorder
         :param pulumi.Input[_builtins.bool] delete_health_check_ip: Whether to delete the health check IP address configured on the router interface. Value:
         :param pulumi.Input[_builtins.str] description: The router interface description. It must be 2 to 256 characters in length and must start with a letter or a Chinese character, but cannot start with http:// or https.
-        :param pulumi.Input[_builtins.str] end_time: End Time of Prepaid
+        :param pulumi.Input[_builtins.str] end_time: (String) End Time of Prepaid
         :param pulumi.Input[_builtins.bool] fast_link_mode: Whether the VBR router interface is created by using the fast connection mode. The fast connection mode can automatically complete the connection after the VBR and the router interfaces at both ends of the VPC are created. Value:
-        :param pulumi.Input[_builtins.str] has_reservation_data: Whether there is renewal data
+        :param pulumi.Input[_builtins.str] has_reservation_data: (String) Whether there is renewal data
         :param pulumi.Input[_builtins.int] hc_rate: Health check rate. Unit: milliseconds. The recommend value is 2000. Indicates the time interval for sending continuous detection packets during a specified health check.
         :param pulumi.Input[_builtins.str] hc_threshold: Health check threshold. Unit: One. The recommend value is 8. Indicates the number of detection packets sent during the specified health check.
         :param pulumi.Input[_builtins.str] health_check_source_ip: Health check source IP address
         :param pulumi.Input[_builtins.str] health_check_target_ip: Health check destination IP address
         :param pulumi.Input[_builtins.str] opposite_access_point_id: Peer access point ID
-        :param pulumi.Input[_builtins.int] opposite_bandwidth: opposite bandwidth
-        :param pulumi.Input[_builtins.str] opposite_interface_business_status: The service status of the router interface on the opposite end of the connection.
-        :param pulumi.Input[_builtins.str] opposite_interface_id: . Field 'router_table_id' has been deprecated from provider version 1.263.0.
+        :param pulumi.Input[_builtins.int] opposite_bandwidth: (Int) opposite bandwidth
+        :param pulumi.Input[_builtins.str] opposite_interface_business_status: (String) The service status of the router interface on the opposite end of the connection.
+        :param pulumi.Input[_builtins.str] opposite_interface_id: . Field `router_table_id` has been deprecated from provider version 1.263.0.
         :param pulumi.Input[_builtins.str] opposite_interface_owner_id: Account ID of the peer router interface
-        :param pulumi.Input[_builtins.str] opposite_interface_spec: Specifications of the interface of the peer router.
-        :param pulumi.Input[_builtins.str] opposite_interface_status: The status of the router interface on the peer of the connection.
+        :param pulumi.Input[_builtins.str] opposite_interface_spec: (String) Specifications of the interface of the peer router.
+        :param pulumi.Input[_builtins.str] opposite_interface_status: (String) The status of the router interface on the peer of the connection.
         :param pulumi.Input[_builtins.str] opposite_region_id: Region of the connection peer
         :param pulumi.Input[_builtins.str] opposite_router_id: The ID of the router to which the opposite router interface belongs.
         :param pulumi.Input[_builtins.str] opposite_router_type: The router type associated with the peer router interface. Valid values:
-               - VRouter: VPC router.
-               - VBR: Virtual Border Router.
-        :param pulumi.Input[_builtins.str] opposite_vpc_instance_id: The peer VPC ID
+               - `VRouter`: VPC router.
+               - `VBR`: Virtual Border Router.
+        :param pulumi.Input[_builtins.str] opposite_vpc_instance_id: (String) The peer VPC ID
         :param pulumi.Input[_builtins.str] payment_type: The payment method of the router interface. Valid values:
-               - Subscription : PrePaid.
-               - PayAsYouGo : PostPaid.
-        :param pulumi.Input[_builtins.int] period: Purchase duration, value:
-               - When you choose to pay on a monthly basis, the value range is **1 to 9**.
-               - When you choose to pay per year, the value range is **1 to 3**.
+               - `Subscription` : PrePaid.
+               - `PayAsYouGo` : PostPaid.
+        :param pulumi.Input[_builtins.int] period: The purchase duration. Valid values: `1` to `9` when paying monthly, or `1` to `3` when paying yearly.
                
                > **NOTE:**  `period` is required when the value of the parameter `payment_type` is `Subscription`.
                
@@ -1854,50 +1847,51 @@ class RouterInterface(pulumi.CustomResource):
                > **NOTE:**  `period` is required when the value of the parameter `payment_type` is `Subscription`.
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
-        :param pulumi.Input[_builtins.str] reservation_active_time: ReservationActiveTime
-        :param pulumi.Input[_builtins.str] reservation_bandwidth: Renew Bandwidth
-        :param pulumi.Input[_builtins.str] reservation_internet_charge_type: Payment Type for Renewal
-        :param pulumi.Input[_builtins.str] reservation_order_type: Renewal Order Type
+        :param pulumi.Input[_builtins.str] reservation_active_time: (String) ReservationActiveTime
+        :param pulumi.Input[_builtins.str] reservation_bandwidth: (String) Renew Bandwidth
+        :param pulumi.Input[_builtins.str] reservation_internet_charge_type: (String) Payment Type for Renewal
+        :param pulumi.Input[_builtins.str] reservation_order_type: (String) Renewal Order Type
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group
         :param pulumi.Input[_builtins.str] role: The role of the router interface. Valid values:
-               - InitiatingSide : the initiator of the connection.
-               - AcceptingSide : Connect to the receiving end.
+               - `InitiatingSide` : the initiator of the connection.
+               - `AcceptingSide` : Connect to the receiving end.
         :param pulumi.Input[_builtins.str] router_id: The ID of the router where the route entry is located.
-        :param pulumi.Input[_builtins.str] router_interface_id: The first ID of the resource
+        :param pulumi.Input[_builtins.str] router_interface_id: (String) The first ID of the resource
         :param pulumi.Input[_builtins.str] router_interface_name: Resource attribute field representing the resource name. It must be 2 to 128 characters in length and must start with a letter or a Chinese character, but cannot start with http:// or https.
         :param pulumi.Input[_builtins.str] router_type: The type of the router where the routing table resides. Valid values:
-               - VRouter:VPC router
-               - VBR: Border Router
+               - `VRouter`:VPC router
+               - `VBR`: Border Router
         :param pulumi.Input[_builtins.str] spec: The specification of the router interface. The available specifications and corresponding bandwidth values are as follows:
-               - Mini.2: 2 Mbps
-               - Mini.5: 5 Mbps
-               - Small.1: 10 Mbps
-               - Small.2: 20 Mbps
-               - Small.5: 50 Mbps
-               - Middle.1: 100 Mbps
-               - Middle.2: 200 Mbps
-               - Middle.5: 500 Mbps
-               - Large.1: 1000 Mbps
-               - Large.2: 2000 Mbps
-               - Large.5: 5000 Mbps
-               - Xlarge.1: 10000 Mbps
+               - `Mini.2`: 2 Mbps
+               - `Mini.5`: 5 Mbps
+               - `Small.1`: 10 Mbps
+               - `Small.2`: 20 Mbps
+               - `Small.5`: 50 Mbps
+               - `Middle.1`: 100 Mbps
+               - `Middle.2`: 200 Mbps
+               - `Middle.5`: 500 Mbps
+               - `Large.1`: 1000 Mbps
+               - `Large.2`: 2000 Mbps
+               - `Large.5`: 5000 Mbps
+               - `Xlarge.1`: 10000 Mbps
+               - `Negative`
                
                When the Role is AcceptingSide (connecting to the receiving end), the Spec value is Negative, which means that the specification is not involved in creating the receiving end router interface.
         :param pulumi.Input[_builtins.str] status: Resource attribute fields that represent the status of the resource. Value range:
-               - Idle : Initialize.
-               - Connecting : the initiator is in the process of Connecting.
-               - AcceptingConnecting : the receiving end is being connected.
-               - Activating : Restoring.
-               - Active : Normal.
-               - Modifying : Modifying.
-               - Deactivating : Freezing.
-               - Inactive : Frozen.
-               - Deleting : Deleting.
-               - Deleted : Deleted.
+               - `Idle` : Initialize.
+               - `Connecting` : the initiator is in the process of Connecting.
+               - `AcceptingConnecting` : the receiving end is being connected.
+               - `Activating` : Restoring.
+               - `Active` : Normal.
+               - `Modifying` : Modifying.
+               - `Deactivating` : Freezing.
+               - `Inactive` : Frozen.
+               - `Deleting` : Deleting.
+               - `Deleted` : Deleted.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
                
                The following arguments will be discarded. Please use new fields as soon as possible:
-        :param pulumi.Input[_builtins.str] vpc_instance_id: ID of the local VPC in the peering connection
+        :param pulumi.Input[_builtins.str] vpc_instance_id: (String) ID of the local VPC in the peering connection
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -2059,7 +2053,7 @@ class RouterInterface(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'auto_pay' has been deprecated since provider version 1.263.0.""")
     def auto_pay(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        . Field 'name' has been deprecated from provider version 1.263.0.
+        . Field `name` has been deprecated from provider version 1.263.0.
         """
         return pulumi.get(self, "auto_pay")
 
@@ -2075,7 +2069,7 @@ class RouterInterface(pulumi.CustomResource):
     @pulumi.getter
     def bandwidth(self) -> pulumi.Output[_builtins.int]:
         """
-        The bandwidth of the router interface
+        (Int) The bandwidth of the router interface
         """
         return pulumi.get(self, "bandwidth")
 
@@ -2083,7 +2077,7 @@ class RouterInterface(pulumi.CustomResource):
     @pulumi.getter(name="businessStatus")
     def business_status(self) -> pulumi.Output[_builtins.str]:
         """
-        The service status of the router interface.
+        (String) The service status of the router interface.
         """
         return pulumi.get(self, "business_status")
 
@@ -2091,7 +2085,7 @@ class RouterInterface(pulumi.CustomResource):
     @pulumi.getter(name="connectedTime")
     def connected_time(self) -> pulumi.Output[_builtins.str]:
         """
-        Time the connection was established
+        (String) Time the connection was established
         """
         return pulumi.get(self, "connected_time")
 
@@ -2099,7 +2093,7 @@ class RouterInterface(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -2107,7 +2101,7 @@ class RouterInterface(pulumi.CustomResource):
     @pulumi.getter(name="crossBorder")
     def cross_border(self) -> pulumi.Output[_builtins.bool]:
         """
-        CrossBorder
+        (Bool) CrossBorder
         """
         return pulumi.get(self, "cross_border")
 
@@ -2131,7 +2125,7 @@ class RouterInterface(pulumi.CustomResource):
     @pulumi.getter(name="endTime")
     def end_time(self) -> pulumi.Output[_builtins.str]:
         """
-        End Time of Prepaid
+        (String) End Time of Prepaid
         """
         return pulumi.get(self, "end_time")
 
@@ -2147,7 +2141,7 @@ class RouterInterface(pulumi.CustomResource):
     @pulumi.getter(name="hasReservationData")
     def has_reservation_data(self) -> pulumi.Output[_builtins.str]:
         """
-        Whether there is renewal data
+        (String) Whether there is renewal data
         """
         return pulumi.get(self, "has_reservation_data")
 
@@ -2195,7 +2189,7 @@ class RouterInterface(pulumi.CustomResource):
     @pulumi.getter(name="oppositeBandwidth")
     def opposite_bandwidth(self) -> pulumi.Output[_builtins.int]:
         """
-        opposite bandwidth
+        (Int) opposite bandwidth
         """
         return pulumi.get(self, "opposite_bandwidth")
 
@@ -2203,7 +2197,7 @@ class RouterInterface(pulumi.CustomResource):
     @pulumi.getter(name="oppositeInterfaceBusinessStatus")
     def opposite_interface_business_status(self) -> pulumi.Output[_builtins.str]:
         """
-        The service status of the router interface on the opposite end of the connection.
+        (String) The service status of the router interface on the opposite end of the connection.
         """
         return pulumi.get(self, "opposite_interface_business_status")
 
@@ -2212,7 +2206,7 @@ class RouterInterface(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'opposite_interface_id' has been deprecated since provider version 1.263.0.""")
     def opposite_interface_id(self) -> pulumi.Output[_builtins.str]:
         """
-        . Field 'router_table_id' has been deprecated from provider version 1.263.0.
+        . Field `router_table_id` has been deprecated from provider version 1.263.0.
         """
         return pulumi.get(self, "opposite_interface_id")
 
@@ -2228,7 +2222,7 @@ class RouterInterface(pulumi.CustomResource):
     @pulumi.getter(name="oppositeInterfaceSpec")
     def opposite_interface_spec(self) -> pulumi.Output[_builtins.str]:
         """
-        Specifications of the interface of the peer router.
+        (String) Specifications of the interface of the peer router.
         """
         return pulumi.get(self, "opposite_interface_spec")
 
@@ -2236,7 +2230,7 @@ class RouterInterface(pulumi.CustomResource):
     @pulumi.getter(name="oppositeInterfaceStatus")
     def opposite_interface_status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the router interface on the peer of the connection.
+        (String) The status of the router interface on the peer of the connection.
         """
         return pulumi.get(self, "opposite_interface_status")
 
@@ -2261,8 +2255,8 @@ class RouterInterface(pulumi.CustomResource):
     def opposite_router_type(self) -> pulumi.Output[_builtins.str]:
         """
         The router type associated with the peer router interface. Valid values:
-        - VRouter: VPC router.
-        - VBR: Virtual Border Router.
+        - `VRouter`: VPC router.
+        - `VBR`: Virtual Border Router.
         """
         return pulumi.get(self, "opposite_router_type")
 
@@ -2270,7 +2264,7 @@ class RouterInterface(pulumi.CustomResource):
     @pulumi.getter(name="oppositeVpcInstanceId")
     def opposite_vpc_instance_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The peer VPC ID
+        (String) The peer VPC ID
         """
         return pulumi.get(self, "opposite_vpc_instance_id")
 
@@ -2279,8 +2273,8 @@ class RouterInterface(pulumi.CustomResource):
     def payment_type(self) -> pulumi.Output[_builtins.str]:
         """
         The payment method of the router interface. Valid values:
-        - Subscription : PrePaid.
-        - PayAsYouGo : PostPaid.
+        - `Subscription` : PrePaid.
+        - `PayAsYouGo` : PostPaid.
         """
         return pulumi.get(self, "payment_type")
 
@@ -2288,9 +2282,7 @@ class RouterInterface(pulumi.CustomResource):
     @pulumi.getter
     def period(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        Purchase duration, value:
-        - When you choose to pay on a monthly basis, the value range is **1 to 9**.
-        - When you choose to pay per year, the value range is **1 to 3**.
+        The purchase duration. Valid values: `1` to `9` when paying monthly, or `1` to `3` when paying yearly.
 
         > **NOTE:**  `period` is required when the value of the parameter `payment_type` is `Subscription`.
 
@@ -2316,7 +2308,7 @@ class RouterInterface(pulumi.CustomResource):
     @pulumi.getter(name="reservationActiveTime")
     def reservation_active_time(self) -> pulumi.Output[_builtins.str]:
         """
-        ReservationActiveTime
+        (String) ReservationActiveTime
         """
         return pulumi.get(self, "reservation_active_time")
 
@@ -2324,7 +2316,7 @@ class RouterInterface(pulumi.CustomResource):
     @pulumi.getter(name="reservationBandwidth")
     def reservation_bandwidth(self) -> pulumi.Output[_builtins.str]:
         """
-        Renew Bandwidth
+        (String) Renew Bandwidth
         """
         return pulumi.get(self, "reservation_bandwidth")
 
@@ -2332,7 +2324,7 @@ class RouterInterface(pulumi.CustomResource):
     @pulumi.getter(name="reservationInternetChargeType")
     def reservation_internet_charge_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Payment Type for Renewal
+        (String) Payment Type for Renewal
         """
         return pulumi.get(self, "reservation_internet_charge_type")
 
@@ -2340,7 +2332,7 @@ class RouterInterface(pulumi.CustomResource):
     @pulumi.getter(name="reservationOrderType")
     def reservation_order_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Renewal Order Type
+        (String) Renewal Order Type
         """
         return pulumi.get(self, "reservation_order_type")
 
@@ -2357,8 +2349,8 @@ class RouterInterface(pulumi.CustomResource):
     def role(self) -> pulumi.Output[_builtins.str]:
         """
         The role of the router interface. Valid values:
-        - InitiatingSide : the initiator of the connection.
-        - AcceptingSide : Connect to the receiving end.
+        - `InitiatingSide` : the initiator of the connection.
+        - `AcceptingSide` : Connect to the receiving end.
         """
         return pulumi.get(self, "role")
 
@@ -2374,7 +2366,7 @@ class RouterInterface(pulumi.CustomResource):
     @pulumi.getter(name="routerInterfaceId")
     def router_interface_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The first ID of the resource
+        (String) The first ID of the resource
         """
         return pulumi.get(self, "router_interface_id")
 
@@ -2391,8 +2383,8 @@ class RouterInterface(pulumi.CustomResource):
     def router_type(self) -> pulumi.Output[_builtins.str]:
         """
         The type of the router where the routing table resides. Valid values:
-        - VRouter:VPC router
-        - VBR: Border Router
+        - `VRouter`:VPC router
+        - `VBR`: Border Router
         """
         return pulumi.get(self, "router_type")
 
@@ -2401,18 +2393,19 @@ class RouterInterface(pulumi.CustomResource):
     def spec(self) -> pulumi.Output[_builtins.str]:
         """
         The specification of the router interface. The available specifications and corresponding bandwidth values are as follows:
-        - Mini.2: 2 Mbps
-        - Mini.5: 5 Mbps
-        - Small.1: 10 Mbps
-        - Small.2: 20 Mbps
-        - Small.5: 50 Mbps
-        - Middle.1: 100 Mbps
-        - Middle.2: 200 Mbps
-        - Middle.5: 500 Mbps
-        - Large.1: 1000 Mbps
-        - Large.2: 2000 Mbps
-        - Large.5: 5000 Mbps
-        - Xlarge.1: 10000 Mbps
+        - `Mini.2`: 2 Mbps
+        - `Mini.5`: 5 Mbps
+        - `Small.1`: 10 Mbps
+        - `Small.2`: 20 Mbps
+        - `Small.5`: 50 Mbps
+        - `Middle.1`: 100 Mbps
+        - `Middle.2`: 200 Mbps
+        - `Middle.5`: 500 Mbps
+        - `Large.1`: 1000 Mbps
+        - `Large.2`: 2000 Mbps
+        - `Large.5`: 5000 Mbps
+        - `Xlarge.1`: 10000 Mbps
+        - `Negative`
 
         When the Role is AcceptingSide (connecting to the receiving end), the Spec value is Negative, which means that the specification is not involved in creating the receiving end router interface.
         """
@@ -2423,16 +2416,16 @@ class RouterInterface(pulumi.CustomResource):
     def status(self) -> pulumi.Output[_builtins.str]:
         """
         Resource attribute fields that represent the status of the resource. Value range:
-        - Idle : Initialize.
-        - Connecting : the initiator is in the process of Connecting.
-        - AcceptingConnecting : the receiving end is being connected.
-        - Activating : Restoring.
-        - Active : Normal.
-        - Modifying : Modifying.
-        - Deactivating : Freezing.
-        - Inactive : Frozen.
-        - Deleting : Deleting.
-        - Deleted : Deleted.
+        - `Idle` : Initialize.
+        - `Connecting` : the initiator is in the process of Connecting.
+        - `AcceptingConnecting` : the receiving end is being connected.
+        - `Activating` : Restoring.
+        - `Active` : Normal.
+        - `Modifying` : Modifying.
+        - `Deactivating` : Freezing.
+        - `Inactive` : Frozen.
+        - `Deleting` : Deleting.
+        - `Deleted` : Deleted.
         """
         return pulumi.get(self, "status")
 
@@ -2450,7 +2443,7 @@ class RouterInterface(pulumi.CustomResource):
     @pulumi.getter(name="vpcInstanceId")
     def vpc_instance_id(self) -> pulumi.Output[_builtins.str]:
         """
-        ID of the local VPC in the peering connection
+        (String) ID of the local VPC in the peering connection
         """
         return pulumi.get(self, "vpc_instance_id")
 

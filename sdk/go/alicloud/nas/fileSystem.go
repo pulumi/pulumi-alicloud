@@ -118,6 +118,8 @@ import (
 type FileSystem struct {
 	pulumi.CustomResourceState
 
+	// The automatic capacity expansion configuration. Only cpfsse file systems support this feature. See `autoUpgradeConfig` below.
+	AutoUpgradeConfig FileSystemAutoUpgradeConfigOutput `pulumi:"autoUpgradeConfig"`
 	// File system capacity.
 	//
 	// Unit: GiB, required and valid when FileSystemType = extreme or cpfs.
@@ -128,14 +130,16 @@ type FileSystem struct {
 	// - [Parallel File System CPFS Pay-As-You-Go Purchase Page](https://common-buy.aliyun.com/?commodityCode=nas_cpfs_post#/buy)
 	// - [Parallel File System CPFS Package Monthly Purchase Page](https://common-buy.aliyun.com/?commodityCode=cpfs#/buy)
 	Capacity pulumi.IntOutput `pulumi:"capacity"`
-	// CreateTime
+	// (String) CreateTime
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// File system description.
 	//
 	// Restrictions:
 	// - 2~128 English or Chinese characters in length.
-	// - Must start with upper and lower case letters or Chinese, and cannot start with 'http://' and 'https'.
+	// - Must start with upper and lower case letters or Chinese, and cannot start with 'http://' and `https`.
 	// - Can contain numbers, colons (:), underscores (_), or dashes (-).
+	//
+	// > **NOTE:** For `standard` file system types, the NAS server writes `description` asynchronously after the file system is created. The Provider waits for this field to be persisted before the first read so that the value is correctly populated in state.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
 	// Whether the file system is encrypted.
 	//
@@ -172,20 +176,22 @@ type FileSystem struct {
 	NfsAcl FileSystemNfsAclOutput `pulumi:"nfsAcl"`
 	// Option. See `options` below.
 	Options FileSystemOptionsOutput `pulumi:"options"`
-	// File transfer protocol type.
+	// File transfer protocol type. Valid values: `NFS`, `SMB`, `cpfs`.
 	// - When FileSystemType = standard, the values are NFS and SMB.
 	// - When FileSystemType = extreme, the value is NFS.
 	// - When FileSystemType = cpfs, the value is cpfs.
 	ProtocolType pulumi.StringOutput `pulumi:"protocolType"`
 	// Recycle Bin See `recycleBin` below.
 	RecycleBin FileSystemRecycleBinOutput `pulumi:"recycleBin"`
-	// Storage redundancy type. Only effective for General CPFS. Options: Locally Redundant Storage (LRS), Zone-Redundant Storage (ZRS). Default value: LRS.
+	// Storage redundancy type. Only effective for General CPFS. Options: Locally Redundant Storage (LRS), Zone-Redundant Storage (ZRS). Default value: `LRS`. Valid values: `LRS`, `ZRS`.
 	RedundancyType pulumi.StringOutput `pulumi:"redundancyType"`
 	// Redundancy vSwitch ID list. Only set when the file system's storage redundancy type is Zone-Redundant Storage (ZRS), and must set vSwitch IDs from three different availability zones under the same VPC.
 	RedundancyVswitchIds pulumi.StringArrayOutput `pulumi:"redundancyVswitchIds"`
-	// RegionId
+	// (String) RegionId
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
 	// The ID of the resource group.
+	//
+	// > **NOTE:** For `standard` file system types, the NAS server writes `resourceGroupId` asynchronously after the file system is created. The Provider waits for this field to be persisted before the first read so that the value is correctly populated in state.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
 	// SMB ACL See `smbAcl` below.
 	SmbAcl FileSystemSmbAclOutput `pulumi:"smbAcl"`
@@ -195,9 +201,9 @@ type FileSystem struct {
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	SnapshotId pulumi.StringPtrOutput `pulumi:"snapshotId"`
-	// File system status. Includes:(such as creating a mount point) can only be performed when the file system is in the Running state.
+	// (String) File system status. Includes:(such as creating a mount point) can only be performed when the file system is in the Running state.
 	Status pulumi.StringOutput `pulumi:"status"`
-	// The storage type.
+	// The storage type. Valid values: `Performance`, `Capacity`, `standard`, `advance`, `advance100`, `advance200`, `Premium`, `Agentic`.
 	// - When FileSystemType = standard, the values are Performance, Capacity, Premium, and Agentic.
 	// - When FileSystemType = extreme, the value is standard or advance.
 	// - When FileSystemType = cpfs, the values are advance_100(100MB/s/TiB baseline) and advance_200(200MB/s/TiB baseline).
@@ -267,6 +273,8 @@ func GetFileSystem(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering FileSystem resources.
 type fileSystemState struct {
+	// The automatic capacity expansion configuration. Only cpfsse file systems support this feature. See `autoUpgradeConfig` below.
+	AutoUpgradeConfig *FileSystemAutoUpgradeConfig `pulumi:"autoUpgradeConfig"`
 	// File system capacity.
 	//
 	// Unit: GiB, required and valid when FileSystemType = extreme or cpfs.
@@ -277,14 +285,16 @@ type fileSystemState struct {
 	// - [Parallel File System CPFS Pay-As-You-Go Purchase Page](https://common-buy.aliyun.com/?commodityCode=nas_cpfs_post#/buy)
 	// - [Parallel File System CPFS Package Monthly Purchase Page](https://common-buy.aliyun.com/?commodityCode=cpfs#/buy)
 	Capacity *int `pulumi:"capacity"`
-	// CreateTime
+	// (String) CreateTime
 	CreateTime *string `pulumi:"createTime"`
 	// File system description.
 	//
 	// Restrictions:
 	// - 2~128 English or Chinese characters in length.
-	// - Must start with upper and lower case letters or Chinese, and cannot start with 'http://' and 'https'.
+	// - Must start with upper and lower case letters or Chinese, and cannot start with 'http://' and `https`.
 	// - Can contain numbers, colons (:), underscores (_), or dashes (-).
+	//
+	// > **NOTE:** For `standard` file system types, the NAS server writes `description` asynchronously after the file system is created. The Provider waits for this field to be persisted before the first read so that the value is correctly populated in state.
 	Description *string `pulumi:"description"`
 	// Whether the file system is encrypted.
 	//
@@ -321,20 +331,22 @@ type fileSystemState struct {
 	NfsAcl *FileSystemNfsAcl `pulumi:"nfsAcl"`
 	// Option. See `options` below.
 	Options *FileSystemOptions `pulumi:"options"`
-	// File transfer protocol type.
+	// File transfer protocol type. Valid values: `NFS`, `SMB`, `cpfs`.
 	// - When FileSystemType = standard, the values are NFS and SMB.
 	// - When FileSystemType = extreme, the value is NFS.
 	// - When FileSystemType = cpfs, the value is cpfs.
 	ProtocolType *string `pulumi:"protocolType"`
 	// Recycle Bin See `recycleBin` below.
 	RecycleBin *FileSystemRecycleBin `pulumi:"recycleBin"`
-	// Storage redundancy type. Only effective for General CPFS. Options: Locally Redundant Storage (LRS), Zone-Redundant Storage (ZRS). Default value: LRS.
+	// Storage redundancy type. Only effective for General CPFS. Options: Locally Redundant Storage (LRS), Zone-Redundant Storage (ZRS). Default value: `LRS`. Valid values: `LRS`, `ZRS`.
 	RedundancyType *string `pulumi:"redundancyType"`
 	// Redundancy vSwitch ID list. Only set when the file system's storage redundancy type is Zone-Redundant Storage (ZRS), and must set vSwitch IDs from three different availability zones under the same VPC.
 	RedundancyVswitchIds []string `pulumi:"redundancyVswitchIds"`
-	// RegionId
+	// (String) RegionId
 	RegionId *string `pulumi:"regionId"`
 	// The ID of the resource group.
+	//
+	// > **NOTE:** For `standard` file system types, the NAS server writes `resourceGroupId` asynchronously after the file system is created. The Provider waits for this field to be persisted before the first read so that the value is correctly populated in state.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// SMB ACL See `smbAcl` below.
 	SmbAcl *FileSystemSmbAcl `pulumi:"smbAcl"`
@@ -344,9 +356,9 @@ type fileSystemState struct {
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	SnapshotId *string `pulumi:"snapshotId"`
-	// File system status. Includes:(such as creating a mount point) can only be performed when the file system is in the Running state.
+	// (String) File system status. Includes:(such as creating a mount point) can only be performed when the file system is in the Running state.
 	Status *string `pulumi:"status"`
-	// The storage type.
+	// The storage type. Valid values: `Performance`, `Capacity`, `standard`, `advance`, `advance100`, `advance200`, `Premium`, `Agentic`.
 	// - When FileSystemType = standard, the values are Performance, Capacity, Premium, and Agentic.
 	// - When FileSystemType = extreme, the value is standard or advance.
 	// - When FileSystemType = cpfs, the values are advance_100(100MB/s/TiB baseline) and advance_200(200MB/s/TiB baseline).
@@ -381,6 +393,8 @@ type fileSystemState struct {
 }
 
 type FileSystemState struct {
+	// The automatic capacity expansion configuration. Only cpfsse file systems support this feature. See `autoUpgradeConfig` below.
+	AutoUpgradeConfig FileSystemAutoUpgradeConfigPtrInput
 	// File system capacity.
 	//
 	// Unit: GiB, required and valid when FileSystemType = extreme or cpfs.
@@ -391,14 +405,16 @@ type FileSystemState struct {
 	// - [Parallel File System CPFS Pay-As-You-Go Purchase Page](https://common-buy.aliyun.com/?commodityCode=nas_cpfs_post#/buy)
 	// - [Parallel File System CPFS Package Monthly Purchase Page](https://common-buy.aliyun.com/?commodityCode=cpfs#/buy)
 	Capacity pulumi.IntPtrInput
-	// CreateTime
+	// (String) CreateTime
 	CreateTime pulumi.StringPtrInput
 	// File system description.
 	//
 	// Restrictions:
 	// - 2~128 English or Chinese characters in length.
-	// - Must start with upper and lower case letters or Chinese, and cannot start with 'http://' and 'https'.
+	// - Must start with upper and lower case letters or Chinese, and cannot start with 'http://' and `https`.
 	// - Can contain numbers, colons (:), underscores (_), or dashes (-).
+	//
+	// > **NOTE:** For `standard` file system types, the NAS server writes `description` asynchronously after the file system is created. The Provider waits for this field to be persisted before the first read so that the value is correctly populated in state.
 	Description pulumi.StringPtrInput
 	// Whether the file system is encrypted.
 	//
@@ -435,20 +451,22 @@ type FileSystemState struct {
 	NfsAcl FileSystemNfsAclPtrInput
 	// Option. See `options` below.
 	Options FileSystemOptionsPtrInput
-	// File transfer protocol type.
+	// File transfer protocol type. Valid values: `NFS`, `SMB`, `cpfs`.
 	// - When FileSystemType = standard, the values are NFS and SMB.
 	// - When FileSystemType = extreme, the value is NFS.
 	// - When FileSystemType = cpfs, the value is cpfs.
 	ProtocolType pulumi.StringPtrInput
 	// Recycle Bin See `recycleBin` below.
 	RecycleBin FileSystemRecycleBinPtrInput
-	// Storage redundancy type. Only effective for General CPFS. Options: Locally Redundant Storage (LRS), Zone-Redundant Storage (ZRS). Default value: LRS.
+	// Storage redundancy type. Only effective for General CPFS. Options: Locally Redundant Storage (LRS), Zone-Redundant Storage (ZRS). Default value: `LRS`. Valid values: `LRS`, `ZRS`.
 	RedundancyType pulumi.StringPtrInput
 	// Redundancy vSwitch ID list. Only set when the file system's storage redundancy type is Zone-Redundant Storage (ZRS), and must set vSwitch IDs from three different availability zones under the same VPC.
 	RedundancyVswitchIds pulumi.StringArrayInput
-	// RegionId
+	// (String) RegionId
 	RegionId pulumi.StringPtrInput
 	// The ID of the resource group.
+	//
+	// > **NOTE:** For `standard` file system types, the NAS server writes `resourceGroupId` asynchronously after the file system is created. The Provider waits for this field to be persisted before the first read so that the value is correctly populated in state.
 	ResourceGroupId pulumi.StringPtrInput
 	// SMB ACL See `smbAcl` below.
 	SmbAcl FileSystemSmbAclPtrInput
@@ -458,9 +476,9 @@ type FileSystemState struct {
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	SnapshotId pulumi.StringPtrInput
-	// File system status. Includes:(such as creating a mount point) can only be performed when the file system is in the Running state.
+	// (String) File system status. Includes:(such as creating a mount point) can only be performed when the file system is in the Running state.
 	Status pulumi.StringPtrInput
-	// The storage type.
+	// The storage type. Valid values: `Performance`, `Capacity`, `standard`, `advance`, `advance100`, `advance200`, `Premium`, `Agentic`.
 	// - When FileSystemType = standard, the values are Performance, Capacity, Premium, and Agentic.
 	// - When FileSystemType = extreme, the value is standard or advance.
 	// - When FileSystemType = cpfs, the values are advance_100(100MB/s/TiB baseline) and advance_200(200MB/s/TiB baseline).
@@ -505,6 +523,8 @@ func FileSystemExists(ctx *pulumi.Context,
 }
 
 type fileSystemArgs struct {
+	// The automatic capacity expansion configuration. Only cpfsse file systems support this feature. See `autoUpgradeConfig` below.
+	AutoUpgradeConfig *FileSystemAutoUpgradeConfig `pulumi:"autoUpgradeConfig"`
 	// File system capacity.
 	//
 	// Unit: GiB, required and valid when FileSystemType = extreme or cpfs.
@@ -519,8 +539,10 @@ type fileSystemArgs struct {
 	//
 	// Restrictions:
 	// - 2~128 English or Chinese characters in length.
-	// - Must start with upper and lower case letters or Chinese, and cannot start with 'http://' and 'https'.
+	// - Must start with upper and lower case letters or Chinese, and cannot start with 'http://' and `https`.
 	// - Can contain numbers, colons (:), underscores (_), or dashes (-).
+	//
+	// > **NOTE:** For `standard` file system types, the NAS server writes `description` asynchronously after the file system is created. The Provider waits for this field to be persisted before the first read so that the value is correctly populated in state.
 	Description *string `pulumi:"description"`
 	// Whether the file system is encrypted.
 	//
@@ -557,18 +579,20 @@ type fileSystemArgs struct {
 	NfsAcl *FileSystemNfsAcl `pulumi:"nfsAcl"`
 	// Option. See `options` below.
 	Options *FileSystemOptions `pulumi:"options"`
-	// File transfer protocol type.
+	// File transfer protocol type. Valid values: `NFS`, `SMB`, `cpfs`.
 	// - When FileSystemType = standard, the values are NFS and SMB.
 	// - When FileSystemType = extreme, the value is NFS.
 	// - When FileSystemType = cpfs, the value is cpfs.
 	ProtocolType string `pulumi:"protocolType"`
 	// Recycle Bin See `recycleBin` below.
 	RecycleBin *FileSystemRecycleBin `pulumi:"recycleBin"`
-	// Storage redundancy type. Only effective for General CPFS. Options: Locally Redundant Storage (LRS), Zone-Redundant Storage (ZRS). Default value: LRS.
+	// Storage redundancy type. Only effective for General CPFS. Options: Locally Redundant Storage (LRS), Zone-Redundant Storage (ZRS). Default value: `LRS`. Valid values: `LRS`, `ZRS`.
 	RedundancyType *string `pulumi:"redundancyType"`
 	// Redundancy vSwitch ID list. Only set when the file system's storage redundancy type is Zone-Redundant Storage (ZRS), and must set vSwitch IDs from three different availability zones under the same VPC.
 	RedundancyVswitchIds []string `pulumi:"redundancyVswitchIds"`
 	// The ID of the resource group.
+	//
+	// > **NOTE:** For `standard` file system types, the NAS server writes `resourceGroupId` asynchronously after the file system is created. The Provider waits for this field to be persisted before the first read so that the value is correctly populated in state.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// SMB ACL See `smbAcl` below.
 	SmbAcl *FileSystemSmbAcl `pulumi:"smbAcl"`
@@ -578,7 +602,7 @@ type fileSystemArgs struct {
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	SnapshotId *string `pulumi:"snapshotId"`
-	// The storage type.
+	// The storage type. Valid values: `Performance`, `Capacity`, `standard`, `advance`, `advance100`, `advance200`, `Premium`, `Agentic`.
 	// - When FileSystemType = standard, the values are Performance, Capacity, Premium, and Agentic.
 	// - When FileSystemType = extreme, the value is standard or advance.
 	// - When FileSystemType = cpfs, the values are advance_100(100MB/s/TiB baseline) and advance_200(200MB/s/TiB baseline).
@@ -614,6 +638,8 @@ type fileSystemArgs struct {
 
 // The set of arguments for constructing a FileSystem resource.
 type FileSystemArgs struct {
+	// The automatic capacity expansion configuration. Only cpfsse file systems support this feature. See `autoUpgradeConfig` below.
+	AutoUpgradeConfig FileSystemAutoUpgradeConfigPtrInput
 	// File system capacity.
 	//
 	// Unit: GiB, required and valid when FileSystemType = extreme or cpfs.
@@ -628,8 +654,10 @@ type FileSystemArgs struct {
 	//
 	// Restrictions:
 	// - 2~128 English or Chinese characters in length.
-	// - Must start with upper and lower case letters or Chinese, and cannot start with 'http://' and 'https'.
+	// - Must start with upper and lower case letters or Chinese, and cannot start with 'http://' and `https`.
 	// - Can contain numbers, colons (:), underscores (_), or dashes (-).
+	//
+	// > **NOTE:** For `standard` file system types, the NAS server writes `description` asynchronously after the file system is created. The Provider waits for this field to be persisted before the first read so that the value is correctly populated in state.
 	Description pulumi.StringPtrInput
 	// Whether the file system is encrypted.
 	//
@@ -666,18 +694,20 @@ type FileSystemArgs struct {
 	NfsAcl FileSystemNfsAclPtrInput
 	// Option. See `options` below.
 	Options FileSystemOptionsPtrInput
-	// File transfer protocol type.
+	// File transfer protocol type. Valid values: `NFS`, `SMB`, `cpfs`.
 	// - When FileSystemType = standard, the values are NFS and SMB.
 	// - When FileSystemType = extreme, the value is NFS.
 	// - When FileSystemType = cpfs, the value is cpfs.
 	ProtocolType pulumi.StringInput
 	// Recycle Bin See `recycleBin` below.
 	RecycleBin FileSystemRecycleBinPtrInput
-	// Storage redundancy type. Only effective for General CPFS. Options: Locally Redundant Storage (LRS), Zone-Redundant Storage (ZRS). Default value: LRS.
+	// Storage redundancy type. Only effective for General CPFS. Options: Locally Redundant Storage (LRS), Zone-Redundant Storage (ZRS). Default value: `LRS`. Valid values: `LRS`, `ZRS`.
 	RedundancyType pulumi.StringPtrInput
 	// Redundancy vSwitch ID list. Only set when the file system's storage redundancy type is Zone-Redundant Storage (ZRS), and must set vSwitch IDs from three different availability zones under the same VPC.
 	RedundancyVswitchIds pulumi.StringArrayInput
 	// The ID of the resource group.
+	//
+	// > **NOTE:** For `standard` file system types, the NAS server writes `resourceGroupId` asynchronously after the file system is created. The Provider waits for this field to be persisted before the first read so that the value is correctly populated in state.
 	ResourceGroupId pulumi.StringPtrInput
 	// SMB ACL See `smbAcl` below.
 	SmbAcl FileSystemSmbAclPtrInput
@@ -687,7 +717,7 @@ type FileSystemArgs struct {
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	SnapshotId pulumi.StringPtrInput
-	// The storage type.
+	// The storage type. Valid values: `Performance`, `Capacity`, `standard`, `advance`, `advance100`, `advance200`, `Premium`, `Agentic`.
 	// - When FileSystemType = standard, the values are Performance, Capacity, Premium, and Agentic.
 	// - When FileSystemType = extreme, the value is standard or advance.
 	// - When FileSystemType = cpfs, the values are advance_100(100MB/s/TiB baseline) and advance_200(200MB/s/TiB baseline).
@@ -808,6 +838,11 @@ func (o FileSystemOutput) ToFileSystemOutputWithContext(ctx context.Context) Fil
 	return o
 }
 
+// The automatic capacity expansion configuration. Only cpfsse file systems support this feature. See `autoUpgradeConfig` below.
+func (o FileSystemOutput) AutoUpgradeConfig() FileSystemAutoUpgradeConfigOutput {
+	return o.ApplyT(func(v *FileSystem) FileSystemAutoUpgradeConfigOutput { return v.AutoUpgradeConfig }).(FileSystemAutoUpgradeConfigOutput)
+}
+
 // File system capacity.
 //
 // Unit: GiB, required and valid when FileSystemType = extreme or cpfs.
@@ -821,7 +856,7 @@ func (o FileSystemOutput) Capacity() pulumi.IntOutput {
 	return o.ApplyT(func(v *FileSystem) pulumi.IntOutput { return v.Capacity }).(pulumi.IntOutput)
 }
 
-// CreateTime
+// (String) CreateTime
 func (o FileSystemOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *FileSystem) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -830,8 +865,10 @@ func (o FileSystemOutput) CreateTime() pulumi.StringOutput {
 //
 // Restrictions:
 // - 2~128 English or Chinese characters in length.
-// - Must start with upper and lower case letters or Chinese, and cannot start with 'http://' and 'https'.
+// - Must start with upper and lower case letters or Chinese, and cannot start with 'http://' and `https`.
 // - Can contain numbers, colons (:), underscores (_), or dashes (-).
+//
+// > **NOTE:** For `standard` file system types, the NAS server writes `description` asynchronously after the file system is created. The Provider waits for this field to be persisted before the first read so that the value is correctly populated in state.
 func (o FileSystemOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *FileSystem) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
@@ -892,7 +929,7 @@ func (o FileSystemOutput) Options() FileSystemOptionsOutput {
 	return o.ApplyT(func(v *FileSystem) FileSystemOptionsOutput { return v.Options }).(FileSystemOptionsOutput)
 }
 
-// File transfer protocol type.
+// File transfer protocol type. Valid values: `NFS`, `SMB`, `cpfs`.
 // - When FileSystemType = standard, the values are NFS and SMB.
 // - When FileSystemType = extreme, the value is NFS.
 // - When FileSystemType = cpfs, the value is cpfs.
@@ -905,7 +942,7 @@ func (o FileSystemOutput) RecycleBin() FileSystemRecycleBinOutput {
 	return o.ApplyT(func(v *FileSystem) FileSystemRecycleBinOutput { return v.RecycleBin }).(FileSystemRecycleBinOutput)
 }
 
-// Storage redundancy type. Only effective for General CPFS. Options: Locally Redundant Storage (LRS), Zone-Redundant Storage (ZRS). Default value: LRS.
+// Storage redundancy type. Only effective for General CPFS. Options: Locally Redundant Storage (LRS), Zone-Redundant Storage (ZRS). Default value: `LRS`. Valid values: `LRS`, `ZRS`.
 func (o FileSystemOutput) RedundancyType() pulumi.StringOutput {
 	return o.ApplyT(func(v *FileSystem) pulumi.StringOutput { return v.RedundancyType }).(pulumi.StringOutput)
 }
@@ -915,12 +952,14 @@ func (o FileSystemOutput) RedundancyVswitchIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *FileSystem) pulumi.StringArrayOutput { return v.RedundancyVswitchIds }).(pulumi.StringArrayOutput)
 }
 
-// RegionId
+// (String) RegionId
 func (o FileSystemOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *FileSystem) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }
 
 // The ID of the resource group.
+//
+// > **NOTE:** For `standard` file system types, the NAS server writes `resourceGroupId` asynchronously after the file system is created. The Provider waits for this field to be persisted before the first read so that the value is correctly populated in state.
 func (o FileSystemOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *FileSystem) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
@@ -939,12 +978,12 @@ func (o FileSystemOutput) SnapshotId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *FileSystem) pulumi.StringPtrOutput { return v.SnapshotId }).(pulumi.StringPtrOutput)
 }
 
-// File system status. Includes:(such as creating a mount point) can only be performed when the file system is in the Running state.
+// (String) File system status. Includes:(such as creating a mount point) can only be performed when the file system is in the Running state.
 func (o FileSystemOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *FileSystem) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
 
-// The storage type.
+// The storage type. Valid values: `Performance`, `Capacity`, `standard`, `advance`, `advance100`, `advance200`, `Premium`, `Agentic`.
 // - When FileSystemType = standard, the values are Performance, Capacity, Premium, and Agentic.
 // - When FileSystemType = extreme, the value is standard or advance.
 // - When FileSystemType = cpfs, the values are advance_100(100MB/s/TiB baseline) and advance_200(200MB/s/TiB baseline).

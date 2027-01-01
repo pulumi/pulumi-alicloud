@@ -112,25 +112,26 @@ namespace Pulumi.AliCloud.Cfg
         public Output<string> ConfigRuleId { get; private set; } = null!;
 
         /// <summary>
-        /// Execution type, valid values: `Manual`, `Automatic`.
+        /// Execution type, valid values: `NON_EXECUTION`, `AUTO_EXECUTION`, `MANUAL_EXECUTION`, `NOT_CONFIG`.
         /// </summary>
         [Output("invokeType")]
         public Output<string> InvokeType { get; private set; } = null!;
 
         /// <summary>
-        /// Remediation parameter.
+        /// The parameters of the remediation template, as a JSON object. Each key is the name of a template parameter and each value is a string. The keys depend on `RemediationTemplateId`; for `ACS-TAG-TagResources`, the object contains the following keys:
+        /// - `regionId` - (String) The region ID, for example `{regionId}`.
         /// </summary>
         [Output("params")]
         public Output<string> Params { get; private set; } = null!;
 
         /// <summary>
-        /// Remediation ID.
+        /// (String) Remediation ID.
         /// </summary>
         [Output("remediationId")]
         public Output<string> RemediationId { get; private set; } = null!;
 
         /// <summary>
-        /// Remediation resource type, valid values: `ALIYUN` , `CUSTOMER`.
+        /// Remediation resource type, valid values: `ALIYUN`, `CUSTOM`.
         /// </summary>
         [Output("remediationSourceType")]
         public Output<string> RemediationSourceType { get; private set; } = null!;
@@ -202,19 +203,20 @@ namespace Pulumi.AliCloud.Cfg
         public Input<string> ConfigRuleId { get; set; } = null!;
 
         /// <summary>
-        /// Execution type, valid values: `Manual`, `Automatic`.
+        /// Execution type, valid values: `NON_EXECUTION`, `AUTO_EXECUTION`, `MANUAL_EXECUTION`, `NOT_CONFIG`.
         /// </summary>
         [Input("invokeType", required: true)]
         public Input<string> InvokeType { get; set; } = null!;
 
         /// <summary>
-        /// Remediation parameter.
+        /// The parameters of the remediation template, as a JSON object. Each key is the name of a template parameter and each value is a string. The keys depend on `RemediationTemplateId`; for `ACS-TAG-TagResources`, the object contains the following keys:
+        /// - `regionId` - (String) The region ID, for example `{regionId}`.
         /// </summary>
         [Input("params", required: true)]
         public Input<string> Params { get; set; } = null!;
 
         /// <summary>
-        /// Remediation resource type, valid values: `ALIYUN` , `CUSTOMER`.
+        /// Remediation resource type, valid values: `ALIYUN`, `CUSTOM`.
         /// </summary>
         [Input("remediationSourceType")]
         public Input<string>? RemediationSourceType { get; set; }
@@ -248,25 +250,26 @@ namespace Pulumi.AliCloud.Cfg
         public Input<string>? ConfigRuleId { get; set; }
 
         /// <summary>
-        /// Execution type, valid values: `Manual`, `Automatic`.
+        /// Execution type, valid values: `NON_EXECUTION`, `AUTO_EXECUTION`, `MANUAL_EXECUTION`, `NOT_CONFIG`.
         /// </summary>
         [Input("invokeType")]
         public Input<string>? InvokeType { get; set; }
 
         /// <summary>
-        /// Remediation parameter.
+        /// The parameters of the remediation template, as a JSON object. Each key is the name of a template parameter and each value is a string. The keys depend on `RemediationTemplateId`; for `ACS-TAG-TagResources`, the object contains the following keys:
+        /// - `regionId` - (String) The region ID, for example `{regionId}`.
         /// </summary>
         [Input("params")]
         public Input<string>? Params { get; set; }
 
         /// <summary>
-        /// Remediation ID.
+        /// (String) Remediation ID.
         /// </summary>
         [Input("remediationId")]
         public Input<string>? RemediationId { get; set; }
 
         /// <summary>
-        /// Remediation resource type, valid values: `ALIYUN` , `CUSTOMER`.
+        /// Remediation resource type, valid values: `ALIYUN`, `CUSTOM`.
         /// </summary>
         [Input("remediationSourceType")]
         public Input<string>? RemediationSourceType { get; set; }

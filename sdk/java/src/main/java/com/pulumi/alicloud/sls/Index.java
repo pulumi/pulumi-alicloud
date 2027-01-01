@@ -137,14 +137,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:sls/index:Index")
 public class Index extends com.pulumi.resources.CustomResource {
     /**
-     * Field index
+     * Field index. The value must be a JSON-encoded string, as shown in the example (`keys = jsonencode({...})`); the provider converts it to the `keys` object accepted by the `CreateIndex` API.
      * 
      */
     @Export(name="keys", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> keys;
 
     /**
-     * @return Field index
+     * @return Field index. The value must be a JSON-encoded string, as shown in the example (`keys = jsonencode({...})`); the provider converts it to the `keys` object accepted by the `CreateIndex` API.
      * 
      */
     public Output<Optional<String>> keys() {

@@ -170,13 +170,10 @@ func (o ServiceEventRuleEndpointPtrOutput) EndpointValue() pulumi.StringPtrOutpu
 }
 
 type ServiceEventRuleMatchRule struct {
-	// Match state. valid values: `true`, `false`.
 	MatchState *string `pulumi:"matchState"`
 	Name       *string `pulumi:"name"`
-	// Prefix matching rule.
-	Prefix *string `pulumi:"prefix"`
-	// Suffix matching rule.
-	Suffix *string `pulumi:"suffix"`
+	Prefix     *string `pulumi:"prefix"`
+	Suffix     *string `pulumi:"suffix"`
 }
 
 // ServiceEventRuleMatchRuleInput is an input type that accepts ServiceEventRuleMatchRuleArgs and ServiceEventRuleMatchRuleOutput values.
@@ -191,13 +188,10 @@ type ServiceEventRuleMatchRuleInput interface {
 }
 
 type ServiceEventRuleMatchRuleArgs struct {
-	// Match state. valid values: `true`, `false`.
 	MatchState pulumi.StringPtrInput `pulumi:"matchState"`
 	Name       pulumi.StringPtrInput `pulumi:"name"`
-	// Prefix matching rule.
-	Prefix pulumi.StringPtrInput `pulumi:"prefix"`
-	// Suffix matching rule.
-	Suffix pulumi.StringPtrInput `pulumi:"suffix"`
+	Prefix     pulumi.StringPtrInput `pulumi:"prefix"`
+	Suffix     pulumi.StringPtrInput `pulumi:"suffix"`
 }
 
 func (ServiceEventRuleMatchRuleArgs) ElementType() reflect.Type {
@@ -251,7 +245,6 @@ func (o ServiceEventRuleMatchRuleOutput) ToServiceEventRuleMatchRuleOutputWithCo
 	return o
 }
 
-// Match state. valid values: `true`, `false`.
 func (o ServiceEventRuleMatchRuleOutput) MatchState() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ServiceEventRuleMatchRule) *string { return v.MatchState }).(pulumi.StringPtrOutput)
 }
@@ -260,12 +253,10 @@ func (o ServiceEventRuleMatchRuleOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ServiceEventRuleMatchRule) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
 
-// Prefix matching rule.
 func (o ServiceEventRuleMatchRuleOutput) Prefix() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ServiceEventRuleMatchRule) *string { return v.Prefix }).(pulumi.StringPtrOutput)
 }
 
-// Suffix matching rule.
 func (o ServiceEventRuleMatchRuleOutput) Suffix() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ServiceEventRuleMatchRule) *string { return v.Suffix }).(pulumi.StringPtrOutput)
 }
@@ -621,36 +612,192 @@ func (o ServiceSubscriptionDlqPolicyPtrOutput) Enabled() pulumi.BoolPtrOutput {
 	}).(pulumi.BoolPtrOutput)
 }
 
+type ServiceSubscriptionDmAttributes struct {
+	// ) The sender address configured in Direct Mail, for example `notify@example.com`.
+	AccountName *string `pulumi:"accountName"`
+	// ) The email subject.
+	Subject *string `pulumi:"subject"`
+}
+
+// ServiceSubscriptionDmAttributesInput is an input type that accepts ServiceSubscriptionDmAttributesArgs and ServiceSubscriptionDmAttributesOutput values.
+// You can construct a concrete instance of `ServiceSubscriptionDmAttributesInput` via:
+//
+//	ServiceSubscriptionDmAttributesArgs{...}
+type ServiceSubscriptionDmAttributesInput interface {
+	pulumi.Input
+
+	ToServiceSubscriptionDmAttributesOutput() ServiceSubscriptionDmAttributesOutput
+	ToServiceSubscriptionDmAttributesOutputWithContext(context.Context) ServiceSubscriptionDmAttributesOutput
+}
+
+type ServiceSubscriptionDmAttributesArgs struct {
+	// ) The sender address configured in Direct Mail, for example `notify@example.com`.
+	AccountName pulumi.StringPtrInput `pulumi:"accountName"`
+	// ) The email subject.
+	Subject pulumi.StringPtrInput `pulumi:"subject"`
+}
+
+func (ServiceSubscriptionDmAttributesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ServiceSubscriptionDmAttributes)(nil)).Elem()
+}
+
+func (i ServiceSubscriptionDmAttributesArgs) ToServiceSubscriptionDmAttributesOutput() ServiceSubscriptionDmAttributesOutput {
+	return i.ToServiceSubscriptionDmAttributesOutputWithContext(context.Background())
+}
+
+func (i ServiceSubscriptionDmAttributesArgs) ToServiceSubscriptionDmAttributesOutputWithContext(ctx context.Context) ServiceSubscriptionDmAttributesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ServiceSubscriptionDmAttributesOutput)
+}
+
+func (i ServiceSubscriptionDmAttributesArgs) ToServiceSubscriptionDmAttributesPtrOutput() ServiceSubscriptionDmAttributesPtrOutput {
+	return i.ToServiceSubscriptionDmAttributesPtrOutputWithContext(context.Background())
+}
+
+func (i ServiceSubscriptionDmAttributesArgs) ToServiceSubscriptionDmAttributesPtrOutputWithContext(ctx context.Context) ServiceSubscriptionDmAttributesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ServiceSubscriptionDmAttributesOutput).ToServiceSubscriptionDmAttributesPtrOutputWithContext(ctx)
+}
+
+// ServiceSubscriptionDmAttributesPtrInput is an input type that accepts ServiceSubscriptionDmAttributesArgs, ServiceSubscriptionDmAttributesPtr and ServiceSubscriptionDmAttributesPtrOutput values.
+// You can construct a concrete instance of `ServiceSubscriptionDmAttributesPtrInput` via:
+//
+//	        ServiceSubscriptionDmAttributesArgs{...}
+//
+//	or:
+//
+//	        nil
+type ServiceSubscriptionDmAttributesPtrInput interface {
+	pulumi.Input
+
+	ToServiceSubscriptionDmAttributesPtrOutput() ServiceSubscriptionDmAttributesPtrOutput
+	ToServiceSubscriptionDmAttributesPtrOutputWithContext(context.Context) ServiceSubscriptionDmAttributesPtrOutput
+}
+
+type serviceSubscriptionDmAttributesPtrType ServiceSubscriptionDmAttributesArgs
+
+func ServiceSubscriptionDmAttributesPtr(v *ServiceSubscriptionDmAttributesArgs) ServiceSubscriptionDmAttributesPtrInput {
+	return (*serviceSubscriptionDmAttributesPtrType)(v)
+}
+
+func (*serviceSubscriptionDmAttributesPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ServiceSubscriptionDmAttributes)(nil)).Elem()
+}
+
+func (i *serviceSubscriptionDmAttributesPtrType) ToServiceSubscriptionDmAttributesPtrOutput() ServiceSubscriptionDmAttributesPtrOutput {
+	return i.ToServiceSubscriptionDmAttributesPtrOutputWithContext(context.Background())
+}
+
+func (i *serviceSubscriptionDmAttributesPtrType) ToServiceSubscriptionDmAttributesPtrOutputWithContext(ctx context.Context) ServiceSubscriptionDmAttributesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ServiceSubscriptionDmAttributesPtrOutput)
+}
+
+type ServiceSubscriptionDmAttributesOutput struct{ *pulumi.OutputState }
+
+func (ServiceSubscriptionDmAttributesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ServiceSubscriptionDmAttributes)(nil)).Elem()
+}
+
+func (o ServiceSubscriptionDmAttributesOutput) ToServiceSubscriptionDmAttributesOutput() ServiceSubscriptionDmAttributesOutput {
+	return o
+}
+
+func (o ServiceSubscriptionDmAttributesOutput) ToServiceSubscriptionDmAttributesOutputWithContext(ctx context.Context) ServiceSubscriptionDmAttributesOutput {
+	return o
+}
+
+func (o ServiceSubscriptionDmAttributesOutput) ToServiceSubscriptionDmAttributesPtrOutput() ServiceSubscriptionDmAttributesPtrOutput {
+	return o.ToServiceSubscriptionDmAttributesPtrOutputWithContext(context.Background())
+}
+
+func (o ServiceSubscriptionDmAttributesOutput) ToServiceSubscriptionDmAttributesPtrOutputWithContext(ctx context.Context) ServiceSubscriptionDmAttributesPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ServiceSubscriptionDmAttributes) *ServiceSubscriptionDmAttributes {
+		return &v
+	}).(ServiceSubscriptionDmAttributesPtrOutput)
+}
+
+// ) The sender address configured in Direct Mail, for example `notify@example.com`.
+func (o ServiceSubscriptionDmAttributesOutput) AccountName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ServiceSubscriptionDmAttributes) *string { return v.AccountName }).(pulumi.StringPtrOutput)
+}
+
+// ) The email subject.
+func (o ServiceSubscriptionDmAttributesOutput) Subject() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ServiceSubscriptionDmAttributes) *string { return v.Subject }).(pulumi.StringPtrOutput)
+}
+
+type ServiceSubscriptionDmAttributesPtrOutput struct{ *pulumi.OutputState }
+
+func (ServiceSubscriptionDmAttributesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ServiceSubscriptionDmAttributes)(nil)).Elem()
+}
+
+func (o ServiceSubscriptionDmAttributesPtrOutput) ToServiceSubscriptionDmAttributesPtrOutput() ServiceSubscriptionDmAttributesPtrOutput {
+	return o
+}
+
+func (o ServiceSubscriptionDmAttributesPtrOutput) ToServiceSubscriptionDmAttributesPtrOutputWithContext(ctx context.Context) ServiceSubscriptionDmAttributesPtrOutput {
+	return o
+}
+
+func (o ServiceSubscriptionDmAttributesPtrOutput) Elem() ServiceSubscriptionDmAttributesOutput {
+	return o.ApplyT(func(v *ServiceSubscriptionDmAttributes) ServiceSubscriptionDmAttributes {
+		if v != nil {
+			return *v
+		}
+		var ret ServiceSubscriptionDmAttributes
+		return ret
+	}).(ServiceSubscriptionDmAttributesOutput)
+}
+
+// ) The sender address configured in Direct Mail, for example `notify@example.com`.
+func (o ServiceSubscriptionDmAttributesPtrOutput) AccountName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ServiceSubscriptionDmAttributes) *string {
+		if v == nil {
+			return nil
+		}
+		return v.AccountName
+	}).(pulumi.StringPtrOutput)
+}
+
+// ) The email subject.
+func (o ServiceSubscriptionDmAttributesPtrOutput) Subject() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ServiceSubscriptionDmAttributes) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Subject
+	}).(pulumi.StringPtrOutput)
+}
+
 type GetServiceQueuesQueue struct {
-	// The total number of messages that are in the Active state in the queue. The value is an approximate number.
+	// (Int) The total number of messages that are in the Active state in the queue. The value is an approximate number.
 	ActiveMessages int `pulumi:"activeMessages"`
-	// The time when the queue was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
+	// (Int) The time when the queue was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
 	CreateTime int `pulumi:"createTime"`
-	// The total number of the messages that are in the Delayed state in the queue. The value is an approximate number.
+	// (Int) The total number of the messages that are in the Delayed state in the queue. The value is an approximate number.
 	DelayMessages int `pulumi:"delayMessages"`
-	// The delay period after which all messages that are sent to the queue can be consumed. Unit: seconds.
+	// (Int) The delay period after which all messages that are sent to the queue can be consumed. Unit: seconds.
 	DelaySeconds int `pulumi:"delaySeconds"`
-	// The ID of the Queue. Its value is same as Queue Name.
+	// (String) The ID of the Queue. Its value is same as Queue Name.
 	Id string `pulumi:"id"`
-	// The total number of the messages that are in the Inactive state in the queue. The value is an approximate number.
+	// (Int) The total number of the messages that are in the Inactive state in the queue. The value is an approximate number.
 	InactiveMessages int `pulumi:"inactiveMessages"`
-	// The time when the queue was last modified. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
+	// (Int) The time when the queue was last modified. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
 	LastModifyTime int `pulumi:"lastModifyTime"`
-	// Indicates whether the log management feature is enabled for the queue.
+	// (Bool) Indicates whether the log management feature is enabled for the queue.
 	LoggingEnabled bool `pulumi:"loggingEnabled"`
-	// The maximum size of a message body that can be sent to the queue. Unit: bytes.
+	// (Int) The maximum size of a message body that can be sent to the queue. Unit: bytes.
 	MaximumMessageSize int `pulumi:"maximumMessageSize"`
-	// The maximum period for which a message can be retained in the queue. A message that is sent to the queue can be retained for a specified period. After the specified period ends, the message is deleted no matter whether it is consumed. Unit: seconds.
+	// (Int) The maximum period for which a message can be retained in the queue. A message that is sent to the queue can be retained for a specified period. After the specified period ends, the message is deleted no matter whether it is consumed. Unit: seconds.
 	MessageRetentionPeriod int `pulumi:"messageRetentionPeriod"`
-	// The maximum period for which a ReceiveMessage request waits if no message is available in the queue. Unit: seconds.
+	// (Int) The maximum period for which a ReceiveMessage request waits if no message is available in the queue. Unit: seconds.
 	PollingWaitSeconds int `pulumi:"pollingWaitSeconds"`
-	// The internal url of the queue.
+	// (String) The internal url of the queue.
 	QueueInternalUrl string `pulumi:"queueInternalUrl"`
 	// The name of the queue.
 	QueueName string `pulumi:"queueName"`
-	// The url of the queue.
+	// (String) The url of the queue.
 	QueueUrl string `pulumi:"queueUrl"`
-	// The invisibility period for which the received message remains the Inactive state. Unit: seconds.
+	// (Int) The invisibility period for which the received message remains the Inactive state. Unit: seconds.
 	VisibilityTimeout int `pulumi:"visibilityTimeout"`
 }
 
@@ -666,35 +813,35 @@ type GetServiceQueuesQueueInput interface {
 }
 
 type GetServiceQueuesQueueArgs struct {
-	// The total number of messages that are in the Active state in the queue. The value is an approximate number.
+	// (Int) The total number of messages that are in the Active state in the queue. The value is an approximate number.
 	ActiveMessages pulumi.IntInput `pulumi:"activeMessages"`
-	// The time when the queue was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
+	// (Int) The time when the queue was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
 	CreateTime pulumi.IntInput `pulumi:"createTime"`
-	// The total number of the messages that are in the Delayed state in the queue. The value is an approximate number.
+	// (Int) The total number of the messages that are in the Delayed state in the queue. The value is an approximate number.
 	DelayMessages pulumi.IntInput `pulumi:"delayMessages"`
-	// The delay period after which all messages that are sent to the queue can be consumed. Unit: seconds.
+	// (Int) The delay period after which all messages that are sent to the queue can be consumed. Unit: seconds.
 	DelaySeconds pulumi.IntInput `pulumi:"delaySeconds"`
-	// The ID of the Queue. Its value is same as Queue Name.
+	// (String) The ID of the Queue. Its value is same as Queue Name.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The total number of the messages that are in the Inactive state in the queue. The value is an approximate number.
+	// (Int) The total number of the messages that are in the Inactive state in the queue. The value is an approximate number.
 	InactiveMessages pulumi.IntInput `pulumi:"inactiveMessages"`
-	// The time when the queue was last modified. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
+	// (Int) The time when the queue was last modified. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
 	LastModifyTime pulumi.IntInput `pulumi:"lastModifyTime"`
-	// Indicates whether the log management feature is enabled for the queue.
+	// (Bool) Indicates whether the log management feature is enabled for the queue.
 	LoggingEnabled pulumi.BoolInput `pulumi:"loggingEnabled"`
-	// The maximum size of a message body that can be sent to the queue. Unit: bytes.
+	// (Int) The maximum size of a message body that can be sent to the queue. Unit: bytes.
 	MaximumMessageSize pulumi.IntInput `pulumi:"maximumMessageSize"`
-	// The maximum period for which a message can be retained in the queue. A message that is sent to the queue can be retained for a specified period. After the specified period ends, the message is deleted no matter whether it is consumed. Unit: seconds.
+	// (Int) The maximum period for which a message can be retained in the queue. A message that is sent to the queue can be retained for a specified period. After the specified period ends, the message is deleted no matter whether it is consumed. Unit: seconds.
 	MessageRetentionPeriod pulumi.IntInput `pulumi:"messageRetentionPeriod"`
-	// The maximum period for which a ReceiveMessage request waits if no message is available in the queue. Unit: seconds.
+	// (Int) The maximum period for which a ReceiveMessage request waits if no message is available in the queue. Unit: seconds.
 	PollingWaitSeconds pulumi.IntInput `pulumi:"pollingWaitSeconds"`
-	// The internal url of the queue.
+	// (String) The internal url of the queue.
 	QueueInternalUrl pulumi.StringInput `pulumi:"queueInternalUrl"`
 	// The name of the queue.
 	QueueName pulumi.StringInput `pulumi:"queueName"`
-	// The url of the queue.
+	// (String) The url of the queue.
 	QueueUrl pulumi.StringInput `pulumi:"queueUrl"`
-	// The invisibility period for which the received message remains the Inactive state. Unit: seconds.
+	// (Int) The invisibility period for which the received message remains the Inactive state. Unit: seconds.
 	VisibilityTimeout pulumi.IntInput `pulumi:"visibilityTimeout"`
 }
 
@@ -749,62 +896,62 @@ func (o GetServiceQueuesQueueOutput) ToGetServiceQueuesQueueOutputWithContext(ct
 	return o
 }
 
-// The total number of messages that are in the Active state in the queue. The value is an approximate number.
+// (Int) The total number of messages that are in the Active state in the queue. The value is an approximate number.
 func (o GetServiceQueuesQueueOutput) ActiveMessages() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServiceQueuesQueue) int { return v.ActiveMessages }).(pulumi.IntOutput)
 }
 
-// The time when the queue was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
+// (Int) The time when the queue was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
 func (o GetServiceQueuesQueueOutput) CreateTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServiceQueuesQueue) int { return v.CreateTime }).(pulumi.IntOutput)
 }
 
-// The total number of the messages that are in the Delayed state in the queue. The value is an approximate number.
+// (Int) The total number of the messages that are in the Delayed state in the queue. The value is an approximate number.
 func (o GetServiceQueuesQueueOutput) DelayMessages() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServiceQueuesQueue) int { return v.DelayMessages }).(pulumi.IntOutput)
 }
 
-// The delay period after which all messages that are sent to the queue can be consumed. Unit: seconds.
+// (Int) The delay period after which all messages that are sent to the queue can be consumed. Unit: seconds.
 func (o GetServiceQueuesQueueOutput) DelaySeconds() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServiceQueuesQueue) int { return v.DelaySeconds }).(pulumi.IntOutput)
 }
 
-// The ID of the Queue. Its value is same as Queue Name.
+// (String) The ID of the Queue. Its value is same as Queue Name.
 func (o GetServiceQueuesQueueOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceQueuesQueue) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The total number of the messages that are in the Inactive state in the queue. The value is an approximate number.
+// (Int) The total number of the messages that are in the Inactive state in the queue. The value is an approximate number.
 func (o GetServiceQueuesQueueOutput) InactiveMessages() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServiceQueuesQueue) int { return v.InactiveMessages }).(pulumi.IntOutput)
 }
 
-// The time when the queue was last modified. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
+// (Int) The time when the queue was last modified. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
 func (o GetServiceQueuesQueueOutput) LastModifyTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServiceQueuesQueue) int { return v.LastModifyTime }).(pulumi.IntOutput)
 }
 
-// Indicates whether the log management feature is enabled for the queue.
+// (Bool) Indicates whether the log management feature is enabled for the queue.
 func (o GetServiceQueuesQueueOutput) LoggingEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetServiceQueuesQueue) bool { return v.LoggingEnabled }).(pulumi.BoolOutput)
 }
 
-// The maximum size of a message body that can be sent to the queue. Unit: bytes.
+// (Int) The maximum size of a message body that can be sent to the queue. Unit: bytes.
 func (o GetServiceQueuesQueueOutput) MaximumMessageSize() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServiceQueuesQueue) int { return v.MaximumMessageSize }).(pulumi.IntOutput)
 }
 
-// The maximum period for which a message can be retained in the queue. A message that is sent to the queue can be retained for a specified period. After the specified period ends, the message is deleted no matter whether it is consumed. Unit: seconds.
+// (Int) The maximum period for which a message can be retained in the queue. A message that is sent to the queue can be retained for a specified period. After the specified period ends, the message is deleted no matter whether it is consumed. Unit: seconds.
 func (o GetServiceQueuesQueueOutput) MessageRetentionPeriod() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServiceQueuesQueue) int { return v.MessageRetentionPeriod }).(pulumi.IntOutput)
 }
 
-// The maximum period for which a ReceiveMessage request waits if no message is available in the queue. Unit: seconds.
+// (Int) The maximum period for which a ReceiveMessage request waits if no message is available in the queue. Unit: seconds.
 func (o GetServiceQueuesQueueOutput) PollingWaitSeconds() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServiceQueuesQueue) int { return v.PollingWaitSeconds }).(pulumi.IntOutput)
 }
 
-// The internal url of the queue.
+// (String) The internal url of the queue.
 func (o GetServiceQueuesQueueOutput) QueueInternalUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceQueuesQueue) string { return v.QueueInternalUrl }).(pulumi.StringOutput)
 }
@@ -814,12 +961,12 @@ func (o GetServiceQueuesQueueOutput) QueueName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceQueuesQueue) string { return v.QueueName }).(pulumi.StringOutput)
 }
 
-// The url of the queue.
+// (String) The url of the queue.
 func (o GetServiceQueuesQueueOutput) QueueUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceQueuesQueue) string { return v.QueueUrl }).(pulumi.StringOutput)
 }
 
-// The invisibility period for which the received message remains the Inactive state. Unit: seconds.
+// (Int) The invisibility period for which the received message remains the Inactive state. Unit: seconds.
 func (o GetServiceQueuesQueueOutput) VisibilityTimeout() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServiceQueuesQueue) int { return v.VisibilityTimeout }).(pulumi.IntOutput)
 }
@@ -845,27 +992,27 @@ func (o GetServiceQueuesQueueArrayOutput) Index(i pulumi.IntInput) GetServiceQue
 }
 
 type GetServiceSubscriptionsSubscription struct {
-	// The time when the subscription was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
+	// (Int) The time when the subscription was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
 	CreateTime int `pulumi:"createTime"`
-	// The endpoint to which the messages are pushed.
+	// (String) The endpoint to which the messages are pushed.
 	Endpoint string `pulumi:"endpoint"`
-	// The tag that is used to filter messages. Only the messages that are attached with the specified tag can be pushed.
+	// (String) The tag that is used to filter messages. Only the messages that are attached with the specified tag can be pushed.
 	FilterTag string `pulumi:"filterTag"`
-	// The id of the Subscription.
+	// (String) The id of the Subscription.
 	Id string `pulumi:"id"`
-	// The time when the subscription was last modified. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
+	// (Int) The time when the subscription was last modified. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
 	LastModifyTime int `pulumi:"lastModifyTime"`
-	// The content format of the messages that are pushed to the endpoint.
+	// (String) The content format of the messages that are pushed to the endpoint.
 	NotifyContentFormat string `pulumi:"notifyContentFormat"`
-	// The retry policy that is applied if an error occurs when MNS pushes messages to the endpoint.
+	// (String) The retry policy that is applied if an error occurs when MNS pushes messages to the endpoint.
 	NotifyStrategy string `pulumi:"notifyStrategy"`
 	// The name of the subscription.
 	SubscriptionName string `pulumi:"subscriptionName"`
-	// The url of the subscription.
+	// (String) The url of the subscription.
 	SubscriptionUrl string `pulumi:"subscriptionUrl"`
 	// The name of the topic.
 	TopicName string `pulumi:"topicName"`
-	// The account ID of the topic owner.
+	// (String) The account ID of the topic owner.
 	TopicOwner string `pulumi:"topicOwner"`
 }
 
@@ -881,27 +1028,27 @@ type GetServiceSubscriptionsSubscriptionInput interface {
 }
 
 type GetServiceSubscriptionsSubscriptionArgs struct {
-	// The time when the subscription was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
+	// (Int) The time when the subscription was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
 	CreateTime pulumi.IntInput `pulumi:"createTime"`
-	// The endpoint to which the messages are pushed.
+	// (String) The endpoint to which the messages are pushed.
 	Endpoint pulumi.StringInput `pulumi:"endpoint"`
-	// The tag that is used to filter messages. Only the messages that are attached with the specified tag can be pushed.
+	// (String) The tag that is used to filter messages. Only the messages that are attached with the specified tag can be pushed.
 	FilterTag pulumi.StringInput `pulumi:"filterTag"`
-	// The id of the Subscription.
+	// (String) The id of the Subscription.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The time when the subscription was last modified. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
+	// (Int) The time when the subscription was last modified. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
 	LastModifyTime pulumi.IntInput `pulumi:"lastModifyTime"`
-	// The content format of the messages that are pushed to the endpoint.
+	// (String) The content format of the messages that are pushed to the endpoint.
 	NotifyContentFormat pulumi.StringInput `pulumi:"notifyContentFormat"`
-	// The retry policy that is applied if an error occurs when MNS pushes messages to the endpoint.
+	// (String) The retry policy that is applied if an error occurs when MNS pushes messages to the endpoint.
 	NotifyStrategy pulumi.StringInput `pulumi:"notifyStrategy"`
 	// The name of the subscription.
 	SubscriptionName pulumi.StringInput `pulumi:"subscriptionName"`
-	// The url of the subscription.
+	// (String) The url of the subscription.
 	SubscriptionUrl pulumi.StringInput `pulumi:"subscriptionUrl"`
 	// The name of the topic.
 	TopicName pulumi.StringInput `pulumi:"topicName"`
-	// The account ID of the topic owner.
+	// (String) The account ID of the topic owner.
 	TopicOwner pulumi.StringInput `pulumi:"topicOwner"`
 }
 
@@ -956,37 +1103,37 @@ func (o GetServiceSubscriptionsSubscriptionOutput) ToGetServiceSubscriptionsSubs
 	return o
 }
 
-// The time when the subscription was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
+// (Int) The time when the subscription was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
 func (o GetServiceSubscriptionsSubscriptionOutput) CreateTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServiceSubscriptionsSubscription) int { return v.CreateTime }).(pulumi.IntOutput)
 }
 
-// The endpoint to which the messages are pushed.
+// (String) The endpoint to which the messages are pushed.
 func (o GetServiceSubscriptionsSubscriptionOutput) Endpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceSubscriptionsSubscription) string { return v.Endpoint }).(pulumi.StringOutput)
 }
 
-// The tag that is used to filter messages. Only the messages that are attached with the specified tag can be pushed.
+// (String) The tag that is used to filter messages. Only the messages that are attached with the specified tag can be pushed.
 func (o GetServiceSubscriptionsSubscriptionOutput) FilterTag() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceSubscriptionsSubscription) string { return v.FilterTag }).(pulumi.StringOutput)
 }
 
-// The id of the Subscription.
+// (String) The id of the Subscription.
 func (o GetServiceSubscriptionsSubscriptionOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceSubscriptionsSubscription) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The time when the subscription was last modified. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
+// (Int) The time when the subscription was last modified. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
 func (o GetServiceSubscriptionsSubscriptionOutput) LastModifyTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServiceSubscriptionsSubscription) int { return v.LastModifyTime }).(pulumi.IntOutput)
 }
 
-// The content format of the messages that are pushed to the endpoint.
+// (String) The content format of the messages that are pushed to the endpoint.
 func (o GetServiceSubscriptionsSubscriptionOutput) NotifyContentFormat() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceSubscriptionsSubscription) string { return v.NotifyContentFormat }).(pulumi.StringOutput)
 }
 
-// The retry policy that is applied if an error occurs when MNS pushes messages to the endpoint.
+// (String) The retry policy that is applied if an error occurs when MNS pushes messages to the endpoint.
 func (o GetServiceSubscriptionsSubscriptionOutput) NotifyStrategy() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceSubscriptionsSubscription) string { return v.NotifyStrategy }).(pulumi.StringOutput)
 }
@@ -996,7 +1143,7 @@ func (o GetServiceSubscriptionsSubscriptionOutput) SubscriptionName() pulumi.Str
 	return o.ApplyT(func(v GetServiceSubscriptionsSubscription) string { return v.SubscriptionName }).(pulumi.StringOutput)
 }
 
-// The url of the subscription.
+// (String) The url of the subscription.
 func (o GetServiceSubscriptionsSubscriptionOutput) SubscriptionUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceSubscriptionsSubscription) string { return v.SubscriptionUrl }).(pulumi.StringOutput)
 }
@@ -1006,7 +1153,7 @@ func (o GetServiceSubscriptionsSubscriptionOutput) TopicName() pulumi.StringOutp
 	return o.ApplyT(func(v GetServiceSubscriptionsSubscription) string { return v.TopicName }).(pulumi.StringOutput)
 }
 
-// The account ID of the topic owner.
+// (String) The account ID of the topic owner.
 func (o GetServiceSubscriptionsSubscriptionOutput) TopicOwner() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceSubscriptionsSubscription) string { return v.TopicOwner }).(pulumi.StringOutput)
 }
@@ -1032,25 +1179,25 @@ func (o GetServiceSubscriptionsSubscriptionArrayOutput) Index(i pulumi.IntInput)
 }
 
 type GetServiceTopicsTopic struct {
-	// The time when the topic was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
+	// (Int) The time when the topic was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
 	CreateTime int `pulumi:"createTime"`
-	// The id of the Topic. Its value is same as Topic Name.
+	// (String) The id of the Topic. Its value is same as Topic Name.
 	Id string `pulumi:"id"`
-	// The time when the topic was last modified. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
+	// (Int) The time when the topic was last modified. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
 	LastModifyTime int `pulumi:"lastModifyTime"`
-	// Indicates whether the log management feature is enabled.
+	// (Bool) Indicates whether the log management feature is enabled.
 	LoggingEnabled bool `pulumi:"loggingEnabled"`
-	// The maximum size of a message body that can be sent to the topic. Unit: bytes.
+	// (Int) The maximum size of a message body that can be sent to the topic. Unit: bytes.
 	MaxMessageSize int `pulumi:"maxMessageSize"`
-	// The number of messages in the topic.
+	// (Int) The number of messages in the topic.
 	MessageCount int `pulumi:"messageCount"`
-	// The maximum period for which a message can be retained in the topic. A message that is sent to the topic can be retained for a specified period. After the specified period ends, the message is deleted no matter whether it is pushed to the specified endpoints. Unit: seconds.
+	// (Int) The maximum period for which a message can be retained in the topic. A message that is sent to the topic can be retained for a specified period. After the specified period ends, the message is deleted no matter whether it is pushed to the specified endpoints. Unit: seconds.
 	MessageRetentionPeriod int `pulumi:"messageRetentionPeriod"`
-	// The inner url of the topic.
+	// (String) The inner url of the topic.
 	TopicInnerUrl string `pulumi:"topicInnerUrl"`
 	// The name of the topic.
 	TopicName string `pulumi:"topicName"`
-	// The url of the topic.
+	// (String) The url of the topic.
 	TopicUrl string `pulumi:"topicUrl"`
 }
 
@@ -1066,25 +1213,25 @@ type GetServiceTopicsTopicInput interface {
 }
 
 type GetServiceTopicsTopicArgs struct {
-	// The time when the topic was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
+	// (Int) The time when the topic was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
 	CreateTime pulumi.IntInput `pulumi:"createTime"`
-	// The id of the Topic. Its value is same as Topic Name.
+	// (String) The id of the Topic. Its value is same as Topic Name.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The time when the topic was last modified. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
+	// (Int) The time when the topic was last modified. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
 	LastModifyTime pulumi.IntInput `pulumi:"lastModifyTime"`
-	// Indicates whether the log management feature is enabled.
+	// (Bool) Indicates whether the log management feature is enabled.
 	LoggingEnabled pulumi.BoolInput `pulumi:"loggingEnabled"`
-	// The maximum size of a message body that can be sent to the topic. Unit: bytes.
+	// (Int) The maximum size of a message body that can be sent to the topic. Unit: bytes.
 	MaxMessageSize pulumi.IntInput `pulumi:"maxMessageSize"`
-	// The number of messages in the topic.
+	// (Int) The number of messages in the topic.
 	MessageCount pulumi.IntInput `pulumi:"messageCount"`
-	// The maximum period for which a message can be retained in the topic. A message that is sent to the topic can be retained for a specified period. After the specified period ends, the message is deleted no matter whether it is pushed to the specified endpoints. Unit: seconds.
+	// (Int) The maximum period for which a message can be retained in the topic. A message that is sent to the topic can be retained for a specified period. After the specified period ends, the message is deleted no matter whether it is pushed to the specified endpoints. Unit: seconds.
 	MessageRetentionPeriod pulumi.IntInput `pulumi:"messageRetentionPeriod"`
-	// The inner url of the topic.
+	// (String) The inner url of the topic.
 	TopicInnerUrl pulumi.StringInput `pulumi:"topicInnerUrl"`
 	// The name of the topic.
 	TopicName pulumi.StringInput `pulumi:"topicName"`
-	// The url of the topic.
+	// (String) The url of the topic.
 	TopicUrl pulumi.StringInput `pulumi:"topicUrl"`
 }
 
@@ -1139,42 +1286,42 @@ func (o GetServiceTopicsTopicOutput) ToGetServiceTopicsTopicOutputWithContext(ct
 	return o
 }
 
-// The time when the topic was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
+// (Int) The time when the topic was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
 func (o GetServiceTopicsTopicOutput) CreateTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServiceTopicsTopic) int { return v.CreateTime }).(pulumi.IntOutput)
 }
 
-// The id of the Topic. Its value is same as Topic Name.
+// (String) The id of the Topic. Its value is same as Topic Name.
 func (o GetServiceTopicsTopicOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceTopicsTopic) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The time when the topic was last modified. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
+// (Int) The time when the topic was last modified. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
 func (o GetServiceTopicsTopicOutput) LastModifyTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServiceTopicsTopic) int { return v.LastModifyTime }).(pulumi.IntOutput)
 }
 
-// Indicates whether the log management feature is enabled.
+// (Bool) Indicates whether the log management feature is enabled.
 func (o GetServiceTopicsTopicOutput) LoggingEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetServiceTopicsTopic) bool { return v.LoggingEnabled }).(pulumi.BoolOutput)
 }
 
-// The maximum size of a message body that can be sent to the topic. Unit: bytes.
+// (Int) The maximum size of a message body that can be sent to the topic. Unit: bytes.
 func (o GetServiceTopicsTopicOutput) MaxMessageSize() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServiceTopicsTopic) int { return v.MaxMessageSize }).(pulumi.IntOutput)
 }
 
-// The number of messages in the topic.
+// (Int) The number of messages in the topic.
 func (o GetServiceTopicsTopicOutput) MessageCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServiceTopicsTopic) int { return v.MessageCount }).(pulumi.IntOutput)
 }
 
-// The maximum period for which a message can be retained in the topic. A message that is sent to the topic can be retained for a specified period. After the specified period ends, the message is deleted no matter whether it is pushed to the specified endpoints. Unit: seconds.
+// (Int) The maximum period for which a message can be retained in the topic. A message that is sent to the topic can be retained for a specified period. After the specified period ends, the message is deleted no matter whether it is pushed to the specified endpoints. Unit: seconds.
 func (o GetServiceTopicsTopicOutput) MessageRetentionPeriod() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServiceTopicsTopic) int { return v.MessageRetentionPeriod }).(pulumi.IntOutput)
 }
 
-// The inner url of the topic.
+// (String) The inner url of the topic.
 func (o GetServiceTopicsTopicOutput) TopicInnerUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceTopicsTopic) string { return v.TopicInnerUrl }).(pulumi.StringOutput)
 }
@@ -1184,7 +1331,7 @@ func (o GetServiceTopicsTopicOutput) TopicName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceTopicsTopic) string { return v.TopicName }).(pulumi.StringOutput)
 }
 
-// The url of the topic.
+// (String) The url of the topic.
 func (o GetServiceTopicsTopicOutput) TopicUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceTopicsTopic) string { return v.TopicUrl }).(pulumi.StringOutput)
 }
@@ -1263,6 +1410,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ServiceQueueDlqPolicyPtrInput)(nil)).Elem(), ServiceQueueDlqPolicyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ServiceSubscriptionDlqPolicyInput)(nil)).Elem(), ServiceSubscriptionDlqPolicyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ServiceSubscriptionDlqPolicyPtrInput)(nil)).Elem(), ServiceSubscriptionDlqPolicyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ServiceSubscriptionDmAttributesInput)(nil)).Elem(), ServiceSubscriptionDmAttributesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ServiceSubscriptionDmAttributesPtrInput)(nil)).Elem(), ServiceSubscriptionDmAttributesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetServiceQueuesQueueInput)(nil)).Elem(), GetServiceQueuesQueueArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetServiceQueuesQueueArrayInput)(nil)).Elem(), GetServiceQueuesQueueArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetServiceSubscriptionsSubscriptionInput)(nil)).Elem(), GetServiceSubscriptionsSubscriptionArgs{})
@@ -1278,6 +1427,8 @@ func init() {
 	pulumi.RegisterOutputType(ServiceQueueDlqPolicyPtrOutput{})
 	pulumi.RegisterOutputType(ServiceSubscriptionDlqPolicyOutput{})
 	pulumi.RegisterOutputType(ServiceSubscriptionDlqPolicyPtrOutput{})
+	pulumi.RegisterOutputType(ServiceSubscriptionDmAttributesOutput{})
+	pulumi.RegisterOutputType(ServiceSubscriptionDmAttributesPtrOutput{})
 	pulumi.RegisterOutputType(GetServiceQueuesQueueOutput{})
 	pulumi.RegisterOutputType(GetServiceQueuesQueueArrayOutput{})
 	pulumi.RegisterOutputType(GetServiceSubscriptionsSubscriptionOutput{})

@@ -27,6 +27,8 @@ import * as utilities from "../utilities";
  * });
  * ```
  *
+ * 📚 Need more examples? VIEW MORE EXAMPLES
+ *
  * ## Import
  *
  * Cloud Firewall Fw Switch can be imported using the id, e.g.
@@ -75,15 +77,15 @@ export class FwSwitch extends pulumi.CustomResource {
     }
 
     /**
-     * AliUid.
+     * (Int) AliUid.
      */
     declare public /*out*/ readonly aliUid: pulumi.Output<number>;
     /**
-     * BindInstanceId.
+     * (String) BindInstanceId.
      */
     declare public /*out*/ readonly bindInstanceId: pulumi.Output<string>;
     /**
-     * BindInstanceName.
+     * (String) BindInstanceName.
      */
     declare public /*out*/ readonly bindInstanceName: pulumi.Output<string>;
     /**
@@ -97,7 +99,7 @@ export class FwSwitch extends pulumi.CustomResource {
      */
     declare public readonly internetAddress: pulumi.Output<string>;
     /**
-     * IntranetAddress.
+     * (String) IntranetAddress.
      */
     declare public /*out*/ readonly intranetAddress: pulumi.Output<string>;
     /**
@@ -113,47 +115,47 @@ export class FwSwitch extends pulumi.CustomResource {
      */
     declare public readonly memberUid: pulumi.Output<number>;
     /**
-     * Name.
+     * (String) Name.
      */
     declare public /*out*/ readonly name: pulumi.Output<string>;
     /**
-     * Note.
+     * (String) Note.
      */
     declare public /*out*/ readonly note: pulumi.Output<string>;
     /**
-     * The protection status of the asset. Valid values: `open`, `opening`, `closed`, `closing`.
+     * (String) The protection status of the asset. Valid values: `open`, `opening`, `closed`, `closing`.
      */
     declare public /*out*/ readonly protectStatus: pulumi.Output<string>;
     /**
-     * RegionId.
+     * (String) RegionId.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
-     * RegionStatus.
+     * (String) RegionStatus.
      */
     declare public /*out*/ readonly regionStatus: pulumi.Output<string>;
     /**
-     * ResourceInstanceId.
+     * (String) ResourceInstanceId.
      */
     declare public /*out*/ readonly resourceInstanceId: pulumi.Output<string>;
     /**
-     * The type of the asset public IP. Valid values: `BastionHostIP`, `EcsEIP`, `EcsPublicIP`, `EIP`, `EniEIP`, `NatEIP`, `NatPublicIP`, `SlbEIP`.
+     * (String) The type of the asset public IP. Valid values: `BastionHostIP`, `EcsEIP`, `EcsPublicIP`, `EIP`, `EniEIP`, `NatEIP`, `NatPublicIP`, `SlbEIP`.
      */
     declare public /*out*/ readonly resourceType: pulumi.Output<string>;
     /**
-     * SgStatus.
+     * (String) SgStatus.
      */
     declare public /*out*/ readonly sgStatus: pulumi.Output<string>;
     /**
-     * SgStatusTime.
+     * (Int) SgStatusTime.
      */
     declare public /*out*/ readonly sgStatusTime: pulumi.Output<number>;
     /**
-     * SyncStatus.
+     * (String) SyncStatus.
      */
     declare public /*out*/ readonly syncStatus: pulumi.Output<string>;
     /**
-     * Type.
+     * (String) Type.
      */
     declare public /*out*/ readonly type: pulumi.Output<string>;
 
@@ -226,15 +228,15 @@ export class FwSwitch extends pulumi.CustomResource {
  */
 export interface FwSwitchState {
     /**
-     * AliUid.
+     * (Int) AliUid.
      */
     aliUid?: pulumi.Input<number | undefined>;
     /**
-     * BindInstanceId.
+     * (String) BindInstanceId.
      */
     bindInstanceId?: pulumi.Input<string | undefined>;
     /**
-     * BindInstanceName.
+     * (String) BindInstanceName.
      */
     bindInstanceName?: pulumi.Input<string | undefined>;
     /**
@@ -248,7 +250,7 @@ export interface FwSwitchState {
      */
     internetAddress?: pulumi.Input<string | undefined>;
     /**
-     * IntranetAddress.
+     * (String) IntranetAddress.
      */
     intranetAddress?: pulumi.Input<string | undefined>;
     /**
@@ -264,47 +266,47 @@ export interface FwSwitchState {
      */
     memberUid?: pulumi.Input<number | undefined>;
     /**
-     * Name.
+     * (String) Name.
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * Note.
+     * (String) Note.
      */
     note?: pulumi.Input<string | undefined>;
     /**
-     * The protection status of the asset. Valid values: `open`, `opening`, `closed`, `closing`.
+     * (String) The protection status of the asset. Valid values: `open`, `opening`, `closed`, `closing`.
      */
     protectStatus?: pulumi.Input<string | undefined>;
     /**
-     * RegionId.
+     * (String) RegionId.
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
-     * RegionStatus.
+     * (String) RegionStatus.
      */
     regionStatus?: pulumi.Input<string | undefined>;
     /**
-     * ResourceInstanceId.
+     * (String) ResourceInstanceId.
      */
     resourceInstanceId?: pulumi.Input<string | undefined>;
     /**
-     * The type of the asset public IP. Valid values: `BastionHostIP`, `EcsEIP`, `EcsPublicIP`, `EIP`, `EniEIP`, `NatEIP`, `NatPublicIP`, `SlbEIP`.
+     * (String) The type of the asset public IP. Valid values: `BastionHostIP`, `EcsEIP`, `EcsPublicIP`, `EIP`, `EniEIP`, `NatEIP`, `NatPublicIP`, `SlbEIP`.
      */
     resourceType?: pulumi.Input<string | undefined>;
     /**
-     * SgStatus.
+     * (String) SgStatus.
      */
     sgStatus?: pulumi.Input<string | undefined>;
     /**
-     * SgStatusTime.
+     * (Int) SgStatusTime.
      */
     sgStatusTime?: pulumi.Input<number | undefined>;
     /**
-     * SyncStatus.
+     * (String) SyncStatus.
      */
     syncStatus?: pulumi.Input<string | undefined>;
     /**
-     * Type.
+     * (String) Type.
      */
     type?: pulumi.Input<string | undefined>;
 }

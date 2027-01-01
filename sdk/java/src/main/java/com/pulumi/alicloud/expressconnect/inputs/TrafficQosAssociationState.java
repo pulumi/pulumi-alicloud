@@ -31,14 +31,14 @@ public final class TrafficQosAssociationState extends com.pulumi.resources.Resou
     }
 
     /**
-     * The type of the associated instance. Value: **physical connection** physical connection.
+     * The type of the associated instance. Value: **physical connection** physical connection. Valid values: `PHYSICALCONNECTION`.
      * 
      */
     @Import(name="instanceType")
     private @Nullable Output<String> instanceType;
 
     /**
-     * @return The type of the associated instance. Value: **physical connection** physical connection.
+     * @return The type of the associated instance. Value: **physical connection** physical connection. Valid values: `PHYSICALCONNECTION`.
      * 
      */
     public Optional<Output<String>> instanceType() {
@@ -61,14 +61,14 @@ public final class TrafficQosAssociationState extends com.pulumi.resources.Resou
     }
 
     /**
-     * The status of the associated instance. Value:
+     * (String) The status of the associated instance. Value:
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the associated instance. Value:
+     * @return (String) The status of the associated instance. Value:
      * 
      */
     public Optional<Output<String>> status() {
@@ -124,7 +124,7 @@ public final class TrafficQosAssociationState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param instanceType The type of the associated instance. Value: **physical connection** physical connection.
+         * @param instanceType The type of the associated instance. Value: **physical connection** physical connection. Valid values: `PHYSICALCONNECTION`.
          * 
          * @return builder
          * 
@@ -135,7 +135,7 @@ public final class TrafficQosAssociationState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param instanceType The type of the associated instance. Value: **physical connection** physical connection.
+         * @param instanceType The type of the associated instance. Value: **physical connection** physical connection. Valid values: `PHYSICALCONNECTION`.
          * 
          * @return builder
          * 
@@ -166,7 +166,7 @@ public final class TrafficQosAssociationState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param status The status of the associated instance. Value:
+         * @param status (String) The status of the associated instance. Value:
          * 
          * @return builder
          * 
@@ -177,7 +177,7 @@ public final class TrafficQosAssociationState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param status The status of the associated instance. Value:
+         * @param status (String) The status of the associated instance. Value:
          * 
          * @return builder
          * 

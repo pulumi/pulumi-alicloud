@@ -19,6 +19,10 @@ __all__ = [
     'SearchIndexSchemaArgsDict',
     'SearchIndexSchemaFieldSchemaArgs',
     'SearchIndexSchemaFieldSchemaArgsDict',
+    'SearchIndexSchemaFieldSchemaSubFieldSchemaArgs',
+    'SearchIndexSchemaFieldSchemaSubFieldSchemaArgsDict',
+    'SearchIndexSchemaFieldSchemaVectorOptionsArgs',
+    'SearchIndexSchemaFieldSchemaVectorOptionsArgsDict',
     'SearchIndexSchemaIndexSettingArgs',
     'SearchIndexSchemaIndexSettingArgsDict',
     'SearchIndexSchemaIndexSortArgs',
@@ -29,6 +33,8 @@ __all__ = [
     'TableDefinedColumnArgsDict',
     'TablePrimaryKeyArgs',
     'TablePrimaryKeyArgsDict',
+    'TableStreamSpecificationArgs',
+    'TableStreamSpecificationArgsDict',
     'TunnelChannelArgs',
     'TunnelChannelArgsDict',
 ]
@@ -36,7 +42,7 @@ __all__ = [
 class SearchIndexSchemaArgsDict(TypedDict):
     field_schemas: pulumi.Input[Sequence[pulumi.Input['SearchIndexSchemaFieldSchemaArgsDict']]]
     """
-    A list of field schemas. See `field_schema` below.
+    A list of field schemas. The Provider ignores field order when comparing the enclosing `schema` block. See `field_schema` below.
     """
     index_settings: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['SearchIndexSchemaIndexSettingArgsDict']]]]]
     """
@@ -54,7 +60,7 @@ class SearchIndexSchemaArgs:
                  index_settings: pulumi.Input[Optional[Sequence[pulumi.Input['SearchIndexSchemaIndexSettingArgs']]]] = None,
                  index_sorts: pulumi.Input[Optional[Sequence[pulumi.Input['SearchIndexSchemaIndexSortArgs']]]] = None):
         """
-        :param pulumi.Input[Sequence[pulumi.Input['SearchIndexSchemaFieldSchemaArgs']]] field_schemas: A list of field schemas. See `field_schema` below.
+        :param pulumi.Input[Sequence[pulumi.Input['SearchIndexSchemaFieldSchemaArgs']]] field_schemas: A list of field schemas. The Provider ignores field order when comparing the enclosing `schema` block. See `field_schema` below.
         :param pulumi.Input[Sequence[pulumi.Input['SearchIndexSchemaIndexSettingArgs']]] index_settings: The settings of the search index, including routingFields. See `index_setting` below.
         :param pulumi.Input[Sequence[pulumi.Input['SearchIndexSchemaIndexSortArgs']]] index_sorts: The presorting settings of the search index, including sorters. If no value is specified for the indexSort parameter, field values are sorted by primary key by default. See `index_sort` below.
         """
@@ -68,7 +74,7 @@ class SearchIndexSchemaArgs:
     @pulumi.getter(name="fieldSchemas")
     def field_schemas(self) -> pulumi.Input[Sequence[pulumi.Input['SearchIndexSchemaFieldSchemaArgs']]]:
         """
-        A list of field schemas. See `field_schema` below.
+        A list of field schemas. The Provider ignores field order when comparing the enclosing `schema` block. See `field_schema` below.
         """
         return pulumi.get(self, "field_schemas")
 
@@ -104,31 +110,53 @@ class SearchIndexSchemaArgs:
 class SearchIndexSchemaFieldSchemaArgsDict(TypedDict):
     field_name: pulumi.Input[_builtins.str]
     """
-    The name of the field that is used to sort data. only required if sorter_type is FieldSort.
+    The name of the field that is used to sort data. only required if `sorter_type` is FieldSort.
     """
     field_type: pulumi.Input[_builtins.str]
     """
-    Specifies the type of the field. Valid values: Text, Long, Double, Boolean, Keyword, Date, GeoPoint, Nested.
+    Specifies the type of the sub-field. Type: String. Valid values: `Text`, `Long`, `Double`, `Boolean`, `Keyword`, `Date`, `GeoPoint`, `FuzzyKeyword`. The Provider does not support `Nested` or `Vector` sub-fields. Available since v2.4.0.
     """
     analyzer: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Specifies the type of the analyzer that you want to use. If fieldType is set to Text, you can configure this parameter. Otherwise, the default analyzer type single-word tokenization is used.
+    Specifies the type of the analyzer of the sub-field. Type: String. Applies to `Text` sub-fields. Valid values: `SingleWord`, `Split`, `MinWord`, `MaxWord`, `Fuzzy`. Available since v2.4.0.
+    """
+    date_format_lists: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Specifies the date formats supported by a `Date` sub-field; other sub-field types do not support this argument. This parameter is required when the sub-field `field_type` is `Date`. Use `epoch_second`, `epoch_millis`, `epoch_micros` or `epoch_nanos` for numeric timestamps, or a custom format matching string date values such as `yyyy-MM-dd HH:mm:ss.SSS`. The Provider does not validate the format strings and the service performs the final check. Available since v2.4.0.
     """
     enable_sort_and_agg: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Specifies whether to enable sorting and aggregation. Type: Boolean. Sorting can be enabled only for fields for which enable_sort_and_agg is set to true.
+    Specifies whether to enable sorting and aggregation for the sub-field. Type: Boolean. `Text` and `FuzzyKeyword` sub-fields do not support sorting or aggregation. Available since v2.4.0.
     """
     index: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Specifies whether to enable indexing for the column. Type: Boolean.
+    Specifies whether to enable indexing for the sub-field. Type: Boolean. Defaults to `true`. Available since v2.4.0.
     """
     is_array: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Specifies whether the value is an array. Type: Boolean.
+    Specifies whether the value of the sub-field is an array. Type: Boolean. `FuzzyKeyword` sub-fields do not support arrays. Available since v2.4.0.
+    """
+    is_virtual_field: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Specifies whether the sub-field is a virtual column. Type: Boolean. When set to `true`, `source_field_name` is required and `index` must be `true`. Available since v2.4.0.
+    """
+    source_field_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Specifies the data table column that provides the values of a virtual sub-field. Type: String. Exactly one source column is supported, it must exist in the data table, and its type must map to the target search index sub-field type. Only valid together with `is_virtual_field = true`. See [Virtual columns](https://help.aliyun.com/zh/tablestore/table-store-service/virtual-columns). Available since v2.4.0.
     """
     store: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Specifies whether to store the value of the field in the search index. Type: Boolean. If you set store to true, you can read the value of the field from the search index without querying the data table. This improves query performance.
+    Specifies whether to store the value of the sub-field in the search index. Type: Boolean. When omitted, the field follows the SDK default: `false` for `Text` and `true` for the other supported sub-field types. Available since v2.4.0.
+    """
+    sub_field_schemas: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['SearchIndexSchemaFieldSchemaSubFieldSchemaArgsDict']]]]]
+    """
+    The sub-fields of a top-level field whose `field_type` is `Nested`; required in that case. Only one nesting level is supported. See `sub_field_schemas` below. Available since v2.4.0.
+
+    > **NOTE:** The Provider rejects attributes that do not apply to a `Nested` container itself (`index = false`, `is_array = true`, `store = true`, a non-empty `analyzer`, `enable_sort_and_agg = true` and `is_virtual_field = true`) at plan time, so an invalid configuration fails before any resource is created or replaced; omit `index` on a `Nested` field, which is always indexed. `Vector` fields are not supported as `Nested` sub-fields.
+    """
+    vector_options: NotRequired[pulumi.Input[Optional['SearchIndexSchemaFieldSchemaVectorOptionsArgsDict']]]
+    """
+    The vector settings of a field whose `field_type` is `Vector`. Required for `Vector` fields and not supported for other field types. See `vector_options` below. Available since v2.4.0.
     """
 
 @pulumi.input_type
@@ -137,37 +165,59 @@ class SearchIndexSchemaFieldSchemaArgs:
                  field_name: pulumi.Input[_builtins.str],
                  field_type: pulumi.Input[_builtins.str],
                  analyzer: pulumi.Input[Optional[_builtins.str]] = None,
+                 date_format_lists: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  enable_sort_and_agg: pulumi.Input[Optional[_builtins.bool]] = None,
                  index: pulumi.Input[Optional[_builtins.bool]] = None,
                  is_array: pulumi.Input[Optional[_builtins.bool]] = None,
-                 store: pulumi.Input[Optional[_builtins.bool]] = None):
+                 is_virtual_field: pulumi.Input[Optional[_builtins.bool]] = None,
+                 source_field_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 store: pulumi.Input[Optional[_builtins.bool]] = None,
+                 sub_field_schemas: pulumi.Input[Optional[Sequence[pulumi.Input['SearchIndexSchemaFieldSchemaSubFieldSchemaArgs']]]] = None,
+                 vector_options: pulumi.Input[Optional['SearchIndexSchemaFieldSchemaVectorOptionsArgs']] = None):
         """
-        :param pulumi.Input[_builtins.str] field_name: The name of the field that is used to sort data. only required if sorter_type is FieldSort.
-        :param pulumi.Input[_builtins.str] field_type: Specifies the type of the field. Valid values: Text, Long, Double, Boolean, Keyword, Date, GeoPoint, Nested.
-        :param pulumi.Input[_builtins.str] analyzer: Specifies the type of the analyzer that you want to use. If fieldType is set to Text, you can configure this parameter. Otherwise, the default analyzer type single-word tokenization is used.
-        :param pulumi.Input[_builtins.bool] enable_sort_and_agg: Specifies whether to enable sorting and aggregation. Type: Boolean. Sorting can be enabled only for fields for which enable_sort_and_agg is set to true.
-        :param pulumi.Input[_builtins.bool] index: Specifies whether to enable indexing for the column. Type: Boolean.
-        :param pulumi.Input[_builtins.bool] is_array: Specifies whether the value is an array. Type: Boolean.
-        :param pulumi.Input[_builtins.bool] store: Specifies whether to store the value of the field in the search index. Type: Boolean. If you set store to true, you can read the value of the field from the search index without querying the data table. This improves query performance.
+        :param pulumi.Input[_builtins.str] field_name: The name of the field that is used to sort data. only required if `sorter_type` is FieldSort.
+        :param pulumi.Input[_builtins.str] field_type: Specifies the type of the sub-field. Type: String. Valid values: `Text`, `Long`, `Double`, `Boolean`, `Keyword`, `Date`, `GeoPoint`, `FuzzyKeyword`. The Provider does not support `Nested` or `Vector` sub-fields. Available since v2.4.0.
+        :param pulumi.Input[_builtins.str] analyzer: Specifies the type of the analyzer of the sub-field. Type: String. Applies to `Text` sub-fields. Valid values: `SingleWord`, `Split`, `MinWord`, `MaxWord`, `Fuzzy`. Available since v2.4.0.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] date_format_lists: Specifies the date formats supported by a `Date` sub-field; other sub-field types do not support this argument. This parameter is required when the sub-field `field_type` is `Date`. Use `epoch_second`, `epoch_millis`, `epoch_micros` or `epoch_nanos` for numeric timestamps, or a custom format matching string date values such as `yyyy-MM-dd HH:mm:ss.SSS`. The Provider does not validate the format strings and the service performs the final check. Available since v2.4.0.
+        :param pulumi.Input[_builtins.bool] enable_sort_and_agg: Specifies whether to enable sorting and aggregation for the sub-field. Type: Boolean. `Text` and `FuzzyKeyword` sub-fields do not support sorting or aggregation. Available since v2.4.0.
+        :param pulumi.Input[_builtins.bool] index: Specifies whether to enable indexing for the sub-field. Type: Boolean. Defaults to `true`. Available since v2.4.0.
+        :param pulumi.Input[_builtins.bool] is_array: Specifies whether the value of the sub-field is an array. Type: Boolean. `FuzzyKeyword` sub-fields do not support arrays. Available since v2.4.0.
+        :param pulumi.Input[_builtins.bool] is_virtual_field: Specifies whether the sub-field is a virtual column. Type: Boolean. When set to `true`, `source_field_name` is required and `index` must be `true`. Available since v2.4.0.
+        :param pulumi.Input[_builtins.str] source_field_name: Specifies the data table column that provides the values of a virtual sub-field. Type: String. Exactly one source column is supported, it must exist in the data table, and its type must map to the target search index sub-field type. Only valid together with `is_virtual_field = true`. See [Virtual columns](https://help.aliyun.com/zh/tablestore/table-store-service/virtual-columns). Available since v2.4.0.
+        :param pulumi.Input[_builtins.bool] store: Specifies whether to store the value of the sub-field in the search index. Type: Boolean. When omitted, the field follows the SDK default: `false` for `Text` and `true` for the other supported sub-field types. Available since v2.4.0.
+        :param pulumi.Input[Sequence[pulumi.Input['SearchIndexSchemaFieldSchemaSubFieldSchemaArgs']]] sub_field_schemas: The sub-fields of a top-level field whose `field_type` is `Nested`; required in that case. Only one nesting level is supported. See `sub_field_schemas` below. Available since v2.4.0.
+               
+               > **NOTE:** The Provider rejects attributes that do not apply to a `Nested` container itself (`index = false`, `is_array = true`, `store = true`, a non-empty `analyzer`, `enable_sort_and_agg = true` and `is_virtual_field = true`) at plan time, so an invalid configuration fails before any resource is created or replaced; omit `index` on a `Nested` field, which is always indexed. `Vector` fields are not supported as `Nested` sub-fields.
+        :param pulumi.Input['SearchIndexSchemaFieldSchemaVectorOptionsArgs'] vector_options: The vector settings of a field whose `field_type` is `Vector`. Required for `Vector` fields and not supported for other field types. See `vector_options` below. Available since v2.4.0.
         """
         pulumi.set(__self__, "field_name", field_name)
         pulumi.set(__self__, "field_type", field_type)
         if analyzer is not None:
             pulumi.set(__self__, "analyzer", analyzer)
+        if date_format_lists is not None:
+            pulumi.set(__self__, "date_format_lists", date_format_lists)
         if enable_sort_and_agg is not None:
             pulumi.set(__self__, "enable_sort_and_agg", enable_sort_and_agg)
         if index is not None:
             pulumi.set(__self__, "index", index)
         if is_array is not None:
             pulumi.set(__self__, "is_array", is_array)
+        if is_virtual_field is not None:
+            pulumi.set(__self__, "is_virtual_field", is_virtual_field)
+        if source_field_name is not None:
+            pulumi.set(__self__, "source_field_name", source_field_name)
         if store is not None:
             pulumi.set(__self__, "store", store)
+        if sub_field_schemas is not None:
+            pulumi.set(__self__, "sub_field_schemas", sub_field_schemas)
+        if vector_options is not None:
+            pulumi.set(__self__, "vector_options", vector_options)
 
     @_builtins.property
     @pulumi.getter(name="fieldName")
     def field_name(self) -> pulumi.Input[_builtins.str]:
         """
-        The name of the field that is used to sort data. only required if sorter_type is FieldSort.
+        The name of the field that is used to sort data. only required if `sorter_type` is FieldSort.
         """
         return pulumi.get(self, "field_name")
 
@@ -179,7 +229,7 @@ class SearchIndexSchemaFieldSchemaArgs:
     @pulumi.getter(name="fieldType")
     def field_type(self) -> pulumi.Input[_builtins.str]:
         """
-        Specifies the type of the field. Valid values: Text, Long, Double, Boolean, Keyword, Date, GeoPoint, Nested.
+        Specifies the type of the sub-field. Type: String. Valid values: `Text`, `Long`, `Double`, `Boolean`, `Keyword`, `Date`, `GeoPoint`, `FuzzyKeyword`. The Provider does not support `Nested` or `Vector` sub-fields. Available since v2.4.0.
         """
         return pulumi.get(self, "field_type")
 
@@ -191,7 +241,7 @@ class SearchIndexSchemaFieldSchemaArgs:
     @pulumi.getter
     def analyzer(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies the type of the analyzer that you want to use. If fieldType is set to Text, you can configure this parameter. Otherwise, the default analyzer type single-word tokenization is used.
+        Specifies the type of the analyzer of the sub-field. Type: String. Applies to `Text` sub-fields. Valid values: `SingleWord`, `Split`, `MinWord`, `MaxWord`, `Fuzzy`. Available since v2.4.0.
         """
         return pulumi.get(self, "analyzer")
 
@@ -200,10 +250,22 @@ class SearchIndexSchemaFieldSchemaArgs:
         pulumi.set(self, "analyzer", value)
 
     @_builtins.property
+    @pulumi.getter(name="dateFormatLists")
+    def date_format_lists(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Specifies the date formats supported by a `Date` sub-field; other sub-field types do not support this argument. This parameter is required when the sub-field `field_type` is `Date`. Use `epoch_second`, `epoch_millis`, `epoch_micros` or `epoch_nanos` for numeric timestamps, or a custom format matching string date values such as `yyyy-MM-dd HH:mm:ss.SSS`. The Provider does not validate the format strings and the service performs the final check. Available since v2.4.0.
+        """
+        return pulumi.get(self, "date_format_lists")
+
+    @date_format_lists.setter
+    def date_format_lists(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "date_format_lists", value)
+
+    @_builtins.property
     @pulumi.getter(name="enableSortAndAgg")
     def enable_sort_and_agg(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether to enable sorting and aggregation. Type: Boolean. Sorting can be enabled only for fields for which enable_sort_and_agg is set to true.
+        Specifies whether to enable sorting and aggregation for the sub-field. Type: Boolean. `Text` and `FuzzyKeyword` sub-fields do not support sorting or aggregation. Available since v2.4.0.
         """
         return pulumi.get(self, "enable_sort_and_agg")
 
@@ -215,7 +277,7 @@ class SearchIndexSchemaFieldSchemaArgs:
     @pulumi.getter
     def index(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether to enable indexing for the column. Type: Boolean.
+        Specifies whether to enable indexing for the sub-field. Type: Boolean. Defaults to `true`. Available since v2.4.0.
         """
         return pulumi.get(self, "index")
 
@@ -227,7 +289,7 @@ class SearchIndexSchemaFieldSchemaArgs:
     @pulumi.getter(name="isArray")
     def is_array(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether the value is an array. Type: Boolean.
+        Specifies whether the value of the sub-field is an array. Type: Boolean. `FuzzyKeyword` sub-fields do not support arrays. Available since v2.4.0.
         """
         return pulumi.get(self, "is_array")
 
@@ -236,16 +298,342 @@ class SearchIndexSchemaFieldSchemaArgs:
         pulumi.set(self, "is_array", value)
 
     @_builtins.property
+    @pulumi.getter(name="isVirtualField")
+    def is_virtual_field(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Specifies whether the sub-field is a virtual column. Type: Boolean. When set to `true`, `source_field_name` is required and `index` must be `true`. Available since v2.4.0.
+        """
+        return pulumi.get(self, "is_virtual_field")
+
+    @is_virtual_field.setter
+    def is_virtual_field(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "is_virtual_field", value)
+
+    @_builtins.property
+    @pulumi.getter(name="sourceFieldName")
+    def source_field_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Specifies the data table column that provides the values of a virtual sub-field. Type: String. Exactly one source column is supported, it must exist in the data table, and its type must map to the target search index sub-field type. Only valid together with `is_virtual_field = true`. See [Virtual columns](https://help.aliyun.com/zh/tablestore/table-store-service/virtual-columns). Available since v2.4.0.
+        """
+        return pulumi.get(self, "source_field_name")
+
+    @source_field_name.setter
+    def source_field_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "source_field_name", value)
+
+    @_builtins.property
     @pulumi.getter
     def store(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether to store the value of the field in the search index. Type: Boolean. If you set store to true, you can read the value of the field from the search index without querying the data table. This improves query performance.
+        Specifies whether to store the value of the sub-field in the search index. Type: Boolean. When omitted, the field follows the SDK default: `false` for `Text` and `true` for the other supported sub-field types. Available since v2.4.0.
         """
         return pulumi.get(self, "store")
 
     @store.setter
     def store(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "store", value)
+
+    @_builtins.property
+    @pulumi.getter(name="subFieldSchemas")
+    def sub_field_schemas(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['SearchIndexSchemaFieldSchemaSubFieldSchemaArgs']]]]:
+        """
+        The sub-fields of a top-level field whose `field_type` is `Nested`; required in that case. Only one nesting level is supported. See `sub_field_schemas` below. Available since v2.4.0.
+
+        > **NOTE:** The Provider rejects attributes that do not apply to a `Nested` container itself (`index = false`, `is_array = true`, `store = true`, a non-empty `analyzer`, `enable_sort_and_agg = true` and `is_virtual_field = true`) at plan time, so an invalid configuration fails before any resource is created or replaced; omit `index` on a `Nested` field, which is always indexed. `Vector` fields are not supported as `Nested` sub-fields.
+        """
+        return pulumi.get(self, "sub_field_schemas")
+
+    @sub_field_schemas.setter
+    def sub_field_schemas(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['SearchIndexSchemaFieldSchemaSubFieldSchemaArgs']]]]):
+        pulumi.set(self, "sub_field_schemas", value)
+
+    @_builtins.property
+    @pulumi.getter(name="vectorOptions")
+    def vector_options(self) -> pulumi.Input[Optional['SearchIndexSchemaFieldSchemaVectorOptionsArgs']]:
+        """
+        The vector settings of a field whose `field_type` is `Vector`. Required for `Vector` fields and not supported for other field types. See `vector_options` below. Available since v2.4.0.
+        """
+        return pulumi.get(self, "vector_options")
+
+    @vector_options.setter
+    def vector_options(self, value: pulumi.Input[Optional['SearchIndexSchemaFieldSchemaVectorOptionsArgs']]):
+        pulumi.set(self, "vector_options", value)
+
+
+class SearchIndexSchemaFieldSchemaSubFieldSchemaArgsDict(TypedDict):
+    field_name: pulumi.Input[_builtins.str]
+    """
+    The name of the field that is used to sort data. only required if `sorter_type` is FieldSort.
+    """
+    field_type: pulumi.Input[_builtins.str]
+    """
+    Specifies the type of the sub-field. Type: String. Valid values: `Text`, `Long`, `Double`, `Boolean`, `Keyword`, `Date`, `GeoPoint`, `FuzzyKeyword`. The Provider does not support `Nested` or `Vector` sub-fields. Available since v2.4.0.
+    """
+    analyzer: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Specifies the type of the analyzer of the sub-field. Type: String. Applies to `Text` sub-fields. Valid values: `SingleWord`, `Split`, `MinWord`, `MaxWord`, `Fuzzy`. Available since v2.4.0.
+    """
+    date_format_lists: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Specifies the date formats supported by a `Date` sub-field; other sub-field types do not support this argument. This parameter is required when the sub-field `field_type` is `Date`. Use `epoch_second`, `epoch_millis`, `epoch_micros` or `epoch_nanos` for numeric timestamps, or a custom format matching string date values such as `yyyy-MM-dd HH:mm:ss.SSS`. The Provider does not validate the format strings and the service performs the final check. Available since v2.4.0.
+    """
+    enable_sort_and_agg: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Specifies whether to enable sorting and aggregation for the sub-field. Type: Boolean. `Text` and `FuzzyKeyword` sub-fields do not support sorting or aggregation. Available since v2.4.0.
+    """
+    index: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Specifies whether to enable indexing for the sub-field. Type: Boolean. Defaults to `true`. Available since v2.4.0.
+    """
+    is_array: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Specifies whether the value of the sub-field is an array. Type: Boolean. `FuzzyKeyword` sub-fields do not support arrays. Available since v2.4.0.
+    """
+    is_virtual_field: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Specifies whether the sub-field is a virtual column. Type: Boolean. When set to `true`, `source_field_name` is required and `index` must be `true`. Available since v2.4.0.
+    """
+    source_field_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Specifies the data table column that provides the values of a virtual sub-field. Type: String. Exactly one source column is supported, it must exist in the data table, and its type must map to the target search index sub-field type. Only valid together with `is_virtual_field = true`. See [Virtual columns](https://help.aliyun.com/zh/tablestore/table-store-service/virtual-columns). Available since v2.4.0.
+    """
+    store: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Specifies whether to store the value of the sub-field in the search index. Type: Boolean. When omitted, the field follows the SDK default: `false` for `Text` and `true` for the other supported sub-field types. Available since v2.4.0.
+    """
+
+@pulumi.input_type
+class SearchIndexSchemaFieldSchemaSubFieldSchemaArgs:
+    def __init__(__self__, *,
+                 field_name: pulumi.Input[_builtins.str],
+                 field_type: pulumi.Input[_builtins.str],
+                 analyzer: pulumi.Input[Optional[_builtins.str]] = None,
+                 date_format_lists: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 enable_sort_and_agg: pulumi.Input[Optional[_builtins.bool]] = None,
+                 index: pulumi.Input[Optional[_builtins.bool]] = None,
+                 is_array: pulumi.Input[Optional[_builtins.bool]] = None,
+                 is_virtual_field: pulumi.Input[Optional[_builtins.bool]] = None,
+                 source_field_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 store: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input[_builtins.str] field_name: The name of the field that is used to sort data. only required if `sorter_type` is FieldSort.
+        :param pulumi.Input[_builtins.str] field_type: Specifies the type of the sub-field. Type: String. Valid values: `Text`, `Long`, `Double`, `Boolean`, `Keyword`, `Date`, `GeoPoint`, `FuzzyKeyword`. The Provider does not support `Nested` or `Vector` sub-fields. Available since v2.4.0.
+        :param pulumi.Input[_builtins.str] analyzer: Specifies the type of the analyzer of the sub-field. Type: String. Applies to `Text` sub-fields. Valid values: `SingleWord`, `Split`, `MinWord`, `MaxWord`, `Fuzzy`. Available since v2.4.0.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] date_format_lists: Specifies the date formats supported by a `Date` sub-field; other sub-field types do not support this argument. This parameter is required when the sub-field `field_type` is `Date`. Use `epoch_second`, `epoch_millis`, `epoch_micros` or `epoch_nanos` for numeric timestamps, or a custom format matching string date values such as `yyyy-MM-dd HH:mm:ss.SSS`. The Provider does not validate the format strings and the service performs the final check. Available since v2.4.0.
+        :param pulumi.Input[_builtins.bool] enable_sort_and_agg: Specifies whether to enable sorting and aggregation for the sub-field. Type: Boolean. `Text` and `FuzzyKeyword` sub-fields do not support sorting or aggregation. Available since v2.4.0.
+        :param pulumi.Input[_builtins.bool] index: Specifies whether to enable indexing for the sub-field. Type: Boolean. Defaults to `true`. Available since v2.4.0.
+        :param pulumi.Input[_builtins.bool] is_array: Specifies whether the value of the sub-field is an array. Type: Boolean. `FuzzyKeyword` sub-fields do not support arrays. Available since v2.4.0.
+        :param pulumi.Input[_builtins.bool] is_virtual_field: Specifies whether the sub-field is a virtual column. Type: Boolean. When set to `true`, `source_field_name` is required and `index` must be `true`. Available since v2.4.0.
+        :param pulumi.Input[_builtins.str] source_field_name: Specifies the data table column that provides the values of a virtual sub-field. Type: String. Exactly one source column is supported, it must exist in the data table, and its type must map to the target search index sub-field type. Only valid together with `is_virtual_field = true`. See [Virtual columns](https://help.aliyun.com/zh/tablestore/table-store-service/virtual-columns). Available since v2.4.0.
+        :param pulumi.Input[_builtins.bool] store: Specifies whether to store the value of the sub-field in the search index. Type: Boolean. When omitted, the field follows the SDK default: `false` for `Text` and `true` for the other supported sub-field types. Available since v2.4.0.
+        """
+        pulumi.set(__self__, "field_name", field_name)
+        pulumi.set(__self__, "field_type", field_type)
+        if analyzer is not None:
+            pulumi.set(__self__, "analyzer", analyzer)
+        if date_format_lists is not None:
+            pulumi.set(__self__, "date_format_lists", date_format_lists)
+        if enable_sort_and_agg is not None:
+            pulumi.set(__self__, "enable_sort_and_agg", enable_sort_and_agg)
+        if index is not None:
+            pulumi.set(__self__, "index", index)
+        if is_array is not None:
+            pulumi.set(__self__, "is_array", is_array)
+        if is_virtual_field is not None:
+            pulumi.set(__self__, "is_virtual_field", is_virtual_field)
+        if source_field_name is not None:
+            pulumi.set(__self__, "source_field_name", source_field_name)
+        if store is not None:
+            pulumi.set(__self__, "store", store)
+
+    @_builtins.property
+    @pulumi.getter(name="fieldName")
+    def field_name(self) -> pulumi.Input[_builtins.str]:
+        """
+        The name of the field that is used to sort data. only required if `sorter_type` is FieldSort.
+        """
+        return pulumi.get(self, "field_name")
+
+    @field_name.setter
+    def field_name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "field_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="fieldType")
+    def field_type(self) -> pulumi.Input[_builtins.str]:
+        """
+        Specifies the type of the sub-field. Type: String. Valid values: `Text`, `Long`, `Double`, `Boolean`, `Keyword`, `Date`, `GeoPoint`, `FuzzyKeyword`. The Provider does not support `Nested` or `Vector` sub-fields. Available since v2.4.0.
+        """
+        return pulumi.get(self, "field_type")
+
+    @field_type.setter
+    def field_type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "field_type", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def analyzer(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Specifies the type of the analyzer of the sub-field. Type: String. Applies to `Text` sub-fields. Valid values: `SingleWord`, `Split`, `MinWord`, `MaxWord`, `Fuzzy`. Available since v2.4.0.
+        """
+        return pulumi.get(self, "analyzer")
+
+    @analyzer.setter
+    def analyzer(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "analyzer", value)
+
+    @_builtins.property
+    @pulumi.getter(name="dateFormatLists")
+    def date_format_lists(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Specifies the date formats supported by a `Date` sub-field; other sub-field types do not support this argument. This parameter is required when the sub-field `field_type` is `Date`. Use `epoch_second`, `epoch_millis`, `epoch_micros` or `epoch_nanos` for numeric timestamps, or a custom format matching string date values such as `yyyy-MM-dd HH:mm:ss.SSS`. The Provider does not validate the format strings and the service performs the final check. Available since v2.4.0.
+        """
+        return pulumi.get(self, "date_format_lists")
+
+    @date_format_lists.setter
+    def date_format_lists(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "date_format_lists", value)
+
+    @_builtins.property
+    @pulumi.getter(name="enableSortAndAgg")
+    def enable_sort_and_agg(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Specifies whether to enable sorting and aggregation for the sub-field. Type: Boolean. `Text` and `FuzzyKeyword` sub-fields do not support sorting or aggregation. Available since v2.4.0.
+        """
+        return pulumi.get(self, "enable_sort_and_agg")
+
+    @enable_sort_and_agg.setter
+    def enable_sort_and_agg(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enable_sort_and_agg", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def index(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Specifies whether to enable indexing for the sub-field. Type: Boolean. Defaults to `true`. Available since v2.4.0.
+        """
+        return pulumi.get(self, "index")
+
+    @index.setter
+    def index(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "index", value)
+
+    @_builtins.property
+    @pulumi.getter(name="isArray")
+    def is_array(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Specifies whether the value of the sub-field is an array. Type: Boolean. `FuzzyKeyword` sub-fields do not support arrays. Available since v2.4.0.
+        """
+        return pulumi.get(self, "is_array")
+
+    @is_array.setter
+    def is_array(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "is_array", value)
+
+    @_builtins.property
+    @pulumi.getter(name="isVirtualField")
+    def is_virtual_field(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Specifies whether the sub-field is a virtual column. Type: Boolean. When set to `true`, `source_field_name` is required and `index` must be `true`. Available since v2.4.0.
+        """
+        return pulumi.get(self, "is_virtual_field")
+
+    @is_virtual_field.setter
+    def is_virtual_field(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "is_virtual_field", value)
+
+    @_builtins.property
+    @pulumi.getter(name="sourceFieldName")
+    def source_field_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Specifies the data table column that provides the values of a virtual sub-field. Type: String. Exactly one source column is supported, it must exist in the data table, and its type must map to the target search index sub-field type. Only valid together with `is_virtual_field = true`. See [Virtual columns](https://help.aliyun.com/zh/tablestore/table-store-service/virtual-columns). Available since v2.4.0.
+        """
+        return pulumi.get(self, "source_field_name")
+
+    @source_field_name.setter
+    def source_field_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "source_field_name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def store(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Specifies whether to store the value of the sub-field in the search index. Type: Boolean. When omitted, the field follows the SDK default: `false` for `Text` and `true` for the other supported sub-field types. Available since v2.4.0.
+        """
+        return pulumi.get(self, "store")
+
+    @store.setter
+    def store(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "store", value)
+
+
+class SearchIndexSchemaFieldSchemaVectorOptionsArgsDict(TypedDict):
+    data_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The data type of the vector. Type: String. Valid values: `float32`. Required by the service. Available since v2.4.0.
+    """
+    dimension: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The number of dimensions of the vector. Type: Int. Valid values: `1` to `4096`. Required by the service. Available since v2.4.0.
+    """
+    metric_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The similarity metric. Type: String. Valid values: `euclidean`, `cosine`, `dot_product`. Required by the service. Available since v2.4.0.
+    """
+
+@pulumi.input_type
+class SearchIndexSchemaFieldSchemaVectorOptionsArgs:
+    def __init__(__self__, *,
+                 data_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 dimension: pulumi.Input[Optional[_builtins.int]] = None,
+                 metric_type: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] data_type: The data type of the vector. Type: String. Valid values: `float32`. Required by the service. Available since v2.4.0.
+        :param pulumi.Input[_builtins.int] dimension: The number of dimensions of the vector. Type: Int. Valid values: `1` to `4096`. Required by the service. Available since v2.4.0.
+        :param pulumi.Input[_builtins.str] metric_type: The similarity metric. Type: String. Valid values: `euclidean`, `cosine`, `dot_product`. Required by the service. Available since v2.4.0.
+        """
+        if data_type is not None:
+            pulumi.set(__self__, "data_type", data_type)
+        if dimension is not None:
+            pulumi.set(__self__, "dimension", dimension)
+        if metric_type is not None:
+            pulumi.set(__self__, "metric_type", metric_type)
+
+    @_builtins.property
+    @pulumi.getter(name="dataType")
+    def data_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The data type of the vector. Type: String. Valid values: `float32`. Required by the service. Available since v2.4.0.
+        """
+        return pulumi.get(self, "data_type")
+
+    @data_type.setter
+    def data_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "data_type", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def dimension(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The number of dimensions of the vector. Type: Int. Valid values: `1` to `4096`. Required by the service. Available since v2.4.0.
+        """
+        return pulumi.get(self, "dimension")
+
+    @dimension.setter
+    def dimension(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "dimension", value)
+
+    @_builtins.property
+    @pulumi.getter(name="metricType")
+    def metric_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The similarity metric. Type: String. Valid values: `euclidean`, `cosine`, `dot_product`. Required by the service. Available since v2.4.0.
+        """
+        return pulumi.get(self, "metric_type")
+
+    @metric_type.setter
+    def metric_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "metric_type", value)
 
 
 class SearchIndexSchemaIndexSettingArgsDict(TypedDict):
@@ -308,11 +696,11 @@ class SearchIndexSchemaIndexSortArgs:
 class SearchIndexSchemaIndexSortSorterArgsDict(TypedDict):
     field_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The name of the field that is used to sort data. only required if sorter_type is FieldSort.
+    The name of the field that is used to sort data. only required if `sorter_type` is FieldSort.
     """
     mode: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The sorting method that is used when the field contains multiple values. valid values: `Min`, `Max`, `Avg`. only required if sorter_type is FieldSort.
+    The sorting method that is used when the field contains multiple values. valid values: `Min`, `Max`, `Avg`. only required if `sorter_type` is FieldSort.
     """
     order: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -320,7 +708,7 @@ class SearchIndexSchemaIndexSortSorterArgsDict(TypedDict):
     """
     sorter_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Data is sorted by Which fields or keys. valid values: `PrimaryKeySort`, `FieldSort`.
+    Data is sorted by Which fields or keys. valid values: `PrimaryKeySort`, `FieldSort`. Default Value: `PrimaryKeySort`.
     """
 
 @pulumi.input_type
@@ -331,10 +719,10 @@ class SearchIndexSchemaIndexSortSorterArgs:
                  order: pulumi.Input[Optional[_builtins.str]] = None,
                  sorter_type: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] field_name: The name of the field that is used to sort data. only required if sorter_type is FieldSort.
-        :param pulumi.Input[_builtins.str] mode: The sorting method that is used when the field contains multiple values. valid values: `Min`, `Max`, `Avg`. only required if sorter_type is FieldSort.
+        :param pulumi.Input[_builtins.str] field_name: The name of the field that is used to sort data. only required if `sorter_type` is FieldSort.
+        :param pulumi.Input[_builtins.str] mode: The sorting method that is used when the field contains multiple values. valid values: `Min`, `Max`, `Avg`. only required if `sorter_type` is FieldSort.
         :param pulumi.Input[_builtins.str] order: The sort order. Data can be sorted in ascending(`Asc`) or descending(`Desc`) order. Default value: `Asc`.
-        :param pulumi.Input[_builtins.str] sorter_type: Data is sorted by Which fields or keys. valid values: `PrimaryKeySort`, `FieldSort`.
+        :param pulumi.Input[_builtins.str] sorter_type: Data is sorted by Which fields or keys. valid values: `PrimaryKeySort`, `FieldSort`. Default Value: `PrimaryKeySort`.
         """
         if field_name is not None:
             pulumi.set(__self__, "field_name", field_name)
@@ -349,7 +737,7 @@ class SearchIndexSchemaIndexSortSorterArgs:
     @pulumi.getter(name="fieldName")
     def field_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the field that is used to sort data. only required if sorter_type is FieldSort.
+        The name of the field that is used to sort data. only required if `sorter_type` is FieldSort.
         """
         return pulumi.get(self, "field_name")
 
@@ -361,7 +749,7 @@ class SearchIndexSchemaIndexSortSorterArgs:
     @pulumi.getter
     def mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The sorting method that is used when the field contains multiple values. valid values: `Min`, `Max`, `Avg`. only required if sorter_type is FieldSort.
+        The sorting method that is used when the field contains multiple values. valid values: `Min`, `Max`, `Avg`. only required if `sorter_type` is FieldSort.
         """
         return pulumi.get(self, "mode")
 
@@ -385,7 +773,7 @@ class SearchIndexSchemaIndexSortSorterArgs:
     @pulumi.getter(name="sorterType")
     def sorter_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Data is sorted by Which fields or keys. valid values: `PrimaryKeySort`, `FieldSort`.
+        Data is sorted by Which fields or keys. valid values: `PrimaryKeySort`, `FieldSort`. Default Value: `PrimaryKeySort`.
         """
         return pulumi.get(self, "sorter_type")
 
@@ -450,18 +838,26 @@ class TablePrimaryKeyArgsDict(TypedDict):
     """
     Type for primary key. Only `Integer`, `String` or `Binary` is allowed.
     """
+    auto_increment: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Specifies whether the primary key column is auto-incremented. Defaults to `false`. The primary key column must be of type `Integer`, cannot be the first primary key (the partition key) of the table, and only one primary key column in a table can enable `auto_increment`. Changing this field forces a new resource.
+    """
 
 @pulumi.input_type
 class TablePrimaryKeyArgs:
     def __init__(__self__, *,
                  name: pulumi.Input[_builtins.str],
-                 type: pulumi.Input[_builtins.str]):
+                 type: pulumi.Input[_builtins.str],
+                 auto_increment: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         :param pulumi.Input[_builtins.str] name: Name for primary key.
         :param pulumi.Input[_builtins.str] type: Type for primary key. Only `Integer`, `String` or `Binary` is allowed.
+        :param pulumi.Input[_builtins.bool] auto_increment: Specifies whether the primary key column is auto-incremented. Defaults to `false`. The primary key column must be of type `Integer`, cannot be the first primary key (the partition key) of the table, and only one primary key column in a table can enable `auto_increment`. Changing this field forces a new resource.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "type", type)
+        if auto_increment is not None:
+            pulumi.set(__self__, "auto_increment", auto_increment)
 
     @_builtins.property
     @pulumi.getter
@@ -487,27 +883,88 @@ class TablePrimaryKeyArgs:
     def type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "type", value)
 
+    @_builtins.property
+    @pulumi.getter(name="autoIncrement")
+    def auto_increment(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Specifies whether the primary key column is auto-incremented. Defaults to `false`. The primary key column must be of type `Integer`, cannot be the first primary key (the partition key) of the table, and only one primary key column in a table can enable `auto_increment`. Changing this field forces a new resource.
+        """
+        return pulumi.get(self, "auto_increment")
+
+    @auto_increment.setter
+    def auto_increment(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "auto_increment", value)
+
+
+class TableStreamSpecificationArgsDict(TypedDict):
+    enable_stream: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether to enable stream for the table. Defaults to `false`. Setting it to `false` disables stream on the next apply. Removing a `stream_specification` block that was configured before also disables stream, while a Stream enabled outside the configuration (for example by an OTS tunnel) is left untouched. Changing this value updates the stream configuration without recreating the table.
+    """
+    expiration_time: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The retention period of stream records, in hours. Valid values: `1` to `168`. This parameter is required when `enable_stream` is `true` and only takes effect with it; when `enable_stream` is `false` the retention period is ignored and omitted from the request. Changing this value updates the retention period without recreating the table.
+    """
+
+@pulumi.input_type
+class TableStreamSpecificationArgs:
+    def __init__(__self__, *,
+                 enable_stream: pulumi.Input[Optional[_builtins.bool]] = None,
+                 expiration_time: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] enable_stream: Whether to enable stream for the table. Defaults to `false`. Setting it to `false` disables stream on the next apply. Removing a `stream_specification` block that was configured before also disables stream, while a Stream enabled outside the configuration (for example by an OTS tunnel) is left untouched. Changing this value updates the stream configuration without recreating the table.
+        :param pulumi.Input[_builtins.int] expiration_time: The retention period of stream records, in hours. Valid values: `1` to `168`. This parameter is required when `enable_stream` is `true` and only takes effect with it; when `enable_stream` is `false` the retention period is ignored and omitted from the request. Changing this value updates the retention period without recreating the table.
+        """
+        if enable_stream is not None:
+            pulumi.set(__self__, "enable_stream", enable_stream)
+        if expiration_time is not None:
+            pulumi.set(__self__, "expiration_time", expiration_time)
+
+    @_builtins.property
+    @pulumi.getter(name="enableStream")
+    def enable_stream(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to enable stream for the table. Defaults to `false`. Setting it to `false` disables stream on the next apply. Removing a `stream_specification` block that was configured before also disables stream, while a Stream enabled outside the configuration (for example by an OTS tunnel) is left untouched. Changing this value updates the stream configuration without recreating the table.
+        """
+        return pulumi.get(self, "enable_stream")
+
+    @enable_stream.setter
+    def enable_stream(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enable_stream", value)
+
+    @_builtins.property
+    @pulumi.getter(name="expirationTime")
+    def expiration_time(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The retention period of stream records, in hours. Valid values: `1` to `168`. This parameter is required when `enable_stream` is `true` and only takes effect with it; when `enable_stream` is `false` the retention period is ignored and omitted from the request. Changing this value updates the retention period without recreating the table.
+        """
+        return pulumi.get(self, "expiration_time")
+
+    @expiration_time.setter
+    def expiration_time(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "expiration_time", value)
+
 
 class TunnelChannelArgsDict(TypedDict):
     channel_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The id of the channel.
+    (String) The id of the channel.
     """
     channel_rpo: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The latest consumption time of the channel, unix time in nanosecond.
+    (Int) The latest consumption time of the channel, unix time in nanosecond.
     """
     channel_status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The status of the channel, valid values: `WAIT`, `OPEN`, `CLOSING`, `CLOSE`, `TERMINATED`.
+    (String) The status of the channel, valid values: `WAIT`, `OPEN`, `CLOSING`, `CLOSE`, `TERMINATED`.
     """
     channel_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The type of the channel, valid values: `BaseData`, `Stream`.
+    (String) The type of the channel, valid values: `BaseData`, `Stream`.
     """
     client_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The client id of the channel.
+    (String) The client id of the channel.
     """
 
 @pulumi.input_type
@@ -519,11 +976,11 @@ class TunnelChannelArgs:
                  channel_type: pulumi.Input[Optional[_builtins.str]] = None,
                  client_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] channel_id: The id of the channel.
-        :param pulumi.Input[_builtins.int] channel_rpo: The latest consumption time of the channel, unix time in nanosecond.
-        :param pulumi.Input[_builtins.str] channel_status: The status of the channel, valid values: `WAIT`, `OPEN`, `CLOSING`, `CLOSE`, `TERMINATED`.
-        :param pulumi.Input[_builtins.str] channel_type: The type of the channel, valid values: `BaseData`, `Stream`.
-        :param pulumi.Input[_builtins.str] client_id: The client id of the channel.
+        :param pulumi.Input[_builtins.str] channel_id: (String) The id of the channel.
+        :param pulumi.Input[_builtins.int] channel_rpo: (Int) The latest consumption time of the channel, unix time in nanosecond.
+        :param pulumi.Input[_builtins.str] channel_status: (String) The status of the channel, valid values: `WAIT`, `OPEN`, `CLOSING`, `CLOSE`, `TERMINATED`.
+        :param pulumi.Input[_builtins.str] channel_type: (String) The type of the channel, valid values: `BaseData`, `Stream`.
+        :param pulumi.Input[_builtins.str] client_id: (String) The client id of the channel.
         """
         if channel_id is not None:
             pulumi.set(__self__, "channel_id", channel_id)
@@ -540,7 +997,7 @@ class TunnelChannelArgs:
     @pulumi.getter(name="channelId")
     def channel_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The id of the channel.
+        (String) The id of the channel.
         """
         return pulumi.get(self, "channel_id")
 
@@ -552,7 +1009,7 @@ class TunnelChannelArgs:
     @pulumi.getter(name="channelRpo")
     def channel_rpo(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The latest consumption time of the channel, unix time in nanosecond.
+        (Int) The latest consumption time of the channel, unix time in nanosecond.
         """
         return pulumi.get(self, "channel_rpo")
 
@@ -564,7 +1021,7 @@ class TunnelChannelArgs:
     @pulumi.getter(name="channelStatus")
     def channel_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the channel, valid values: `WAIT`, `OPEN`, `CLOSING`, `CLOSE`, `TERMINATED`.
+        (String) The status of the channel, valid values: `WAIT`, `OPEN`, `CLOSING`, `CLOSE`, `TERMINATED`.
         """
         return pulumi.get(self, "channel_status")
 
@@ -576,7 +1033,7 @@ class TunnelChannelArgs:
     @pulumi.getter(name="channelType")
     def channel_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the channel, valid values: `BaseData`, `Stream`.
+        (String) The type of the channel, valid values: `BaseData`, `Stream`.
         """
         return pulumi.get(self, "channel_type")
 
@@ -588,7 +1045,7 @@ class TunnelChannelArgs:
     @pulumi.getter(name="clientId")
     def client_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The client id of the channel.
+        (String) The client id of the channel.
         """
         return pulumi.get(self, "client_id")
 

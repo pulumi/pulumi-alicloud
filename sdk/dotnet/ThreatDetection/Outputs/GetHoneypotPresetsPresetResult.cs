@@ -18,11 +18,11 @@ namespace Pulumi.AliCloud.ThreatDetection.Outputs
         /// </summary>
         public readonly string HoneypotImageName;
         /// <summary>
-        /// Unique ID of honeypot Template.
+        /// (String) Unique ID of honeypot Template.
         /// </summary>
         public readonly string HoneypotPresetId;
         /// <summary>
-        /// The id of the Honeypot template.
+        /// (String) The id of the Honeypot template.
         /// </summary>
         public readonly string Id;
         /// <summary>

@@ -77,7 +77,7 @@ export interface GetControlPoliciesArgs {
      */
     outputFile?: string;
     /**
-     * The type of the protocol in the access control policy. Valid values: If `direction` is  `in`, the valid value is `ANY`. If `direction` is `out`, the valid values are `ANY`, `TCP`, `UDP`, `ICMP`.
+     * The type of the protocol in the access control policy. Valid values: `ANY`, `ICMP`, `TCP`, `UDP`.
      */
     proto?: string;
     /**
@@ -91,23 +91,23 @@ export interface GetControlPoliciesArgs {
  */
 export interface GetControlPoliciesResult {
     /**
-     * The action that Cloud Firewall performs on the traffic.
+     * (String) The action that Cloud Firewall performs on the traffic.
      */
     readonly aclAction?: string;
     /**
-     * The unique ID of the access control policy.
+     * (String) The unique ID of the access control policy.
      */
     readonly aclUuid?: string;
     /**
-     * The description of the access control policy.
+     * (String) The description of the access control policy.
      */
     readonly description?: string;
     /**
-     * The destination address in the access control policy.
+     * (String) The destination address in the access control policy.
      */
     readonly destination?: string;
     /**
-     * The direction of the traffic to which the access control policy applies.
+     * (String) The direction of the traffic to which the access control policy applies.
      */
     readonly direction: string;
     /**
@@ -115,22 +115,22 @@ export interface GetControlPoliciesResult {
      */
     readonly id: string;
     /**
-     * A list of Control Policy IDs.
+     * (List) A list of Control Policy IDs.
      */
     readonly ids: string[];
     readonly ipVersion?: string;
     readonly lang?: string;
     readonly outputFile?: string;
     /**
-     * A list of Cloud Firewall Control Policies. Each element contains the following attributes:
+     * A list of Cloud Firewall Control Policies.
      */
     readonly policies: outputs.cloudfirewall.GetControlPoliciesPolicy[];
     /**
-     * The type of the protocol in the access control policy.
+     * (String) The type of the protocol in the access control policy.
      */
     readonly proto?: string;
     /**
-     * The source address in the access control policy.
+     * (String) The source address in the access control policy.
      */
     readonly source?: string;
 }
@@ -205,7 +205,7 @@ export interface GetControlPoliciesOutputArgs {
      */
     outputFile?: pulumi.Input<string | undefined>;
     /**
-     * The type of the protocol in the access control policy. Valid values: If `direction` is  `in`, the valid value is `ANY`. If `direction` is `out`, the valid values are `ANY`, `TCP`, `UDP`, `ICMP`.
+     * The type of the protocol in the access control policy. Valid values: `ANY`, `ICMP`, `TCP`, `UDP`.
      */
     proto?: pulumi.Input<string | undefined>;
     /**

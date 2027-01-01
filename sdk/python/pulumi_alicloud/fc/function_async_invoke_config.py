@@ -35,7 +35,7 @@ class FunctionAsyncInvokeConfigArgs:
         :param pulumi.Input[_builtins.str] service_name: Name of the Function Compute Function, omitting any version or alias qualifier.
         :param pulumi.Input['FunctionAsyncInvokeConfigDestinationConfigArgs'] destination_config: Configuration block with destination configuration. See `destination_config` below.
         :param pulumi.Input[_builtins.int] maximum_event_age_in_seconds: Maximum age of a request that Function Compute sends to a function for processing in seconds. Valid values between 1 and 2592000 (between 60 and 21600 before v1.167.0).
-        :param pulumi.Input[_builtins.int] maximum_retry_attempts: Maximum number of times to retry when the function returns an error. Valid values between 0 and 8 (between 0 and 2 before v1.167.0). Defaults to 2.
+        :param pulumi.Input[_builtins.int] maximum_retry_attempts: Maximum number of times to retry when the function returns an error. Valid values between 0 and 8 (between 0 and 2 before v1.167.0). Defaults to `2`.
         :param pulumi.Input[_builtins.str] qualifier: Function Compute Function published version, `LATEST`, or Function Compute Alias name. The default value is `LATEST`.
         :param pulumi.Input[_builtins.bool] stateful_invocation: Function Compute async job configuration(also known as Task Mode). valid values true or false, default `false`
         """
@@ -104,7 +104,7 @@ class FunctionAsyncInvokeConfigArgs:
     @pulumi.getter(name="maximumRetryAttempts")
     def maximum_retry_attempts(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Maximum number of times to retry when the function returns an error. Valid values between 0 and 8 (between 0 and 2 before v1.167.0). Defaults to 2.
+        Maximum number of times to retry when the function returns an error. Valid values between 0 and 8 (between 0 and 2 before v1.167.0). Defaults to `2`.
         """
         return pulumi.get(self, "maximum_retry_attempts")
 
@@ -152,12 +152,12 @@ class _FunctionAsyncInvokeConfigState:
         """
         Input properties used for looking up and filtering FunctionAsyncInvokeConfig resources.
 
-        :param pulumi.Input[_builtins.str] created_time: The date this resource was created.
+        :param pulumi.Input[_builtins.str] created_time: (String) The date this resource was created.
         :param pulumi.Input['FunctionAsyncInvokeConfigDestinationConfigArgs'] destination_config: Configuration block with destination configuration. See `destination_config` below.
         :param pulumi.Input[_builtins.str] function_name: Name of the Function Compute Function.
-        :param pulumi.Input[_builtins.str] last_modified_time: The date this resource was last modified.
+        :param pulumi.Input[_builtins.str] last_modified_time: (String) The date this resource was last modified.
         :param pulumi.Input[_builtins.int] maximum_event_age_in_seconds: Maximum age of a request that Function Compute sends to a function for processing in seconds. Valid values between 1 and 2592000 (between 60 and 21600 before v1.167.0).
-        :param pulumi.Input[_builtins.int] maximum_retry_attempts: Maximum number of times to retry when the function returns an error. Valid values between 0 and 8 (between 0 and 2 before v1.167.0). Defaults to 2.
+        :param pulumi.Input[_builtins.int] maximum_retry_attempts: Maximum number of times to retry when the function returns an error. Valid values between 0 and 8 (between 0 and 2 before v1.167.0). Defaults to `2`.
         :param pulumi.Input[_builtins.str] qualifier: Function Compute Function published version, `LATEST`, or Function Compute Alias name. The default value is `LATEST`.
         :param pulumi.Input[_builtins.str] service_name: Name of the Function Compute Function, omitting any version or alias qualifier.
         :param pulumi.Input[_builtins.bool] stateful_invocation: Function Compute async job configuration(also known as Task Mode). valid values true or false, default `false`
@@ -185,7 +185,7 @@ class _FunctionAsyncInvokeConfigState:
     @pulumi.getter(name="createdTime")
     def created_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The date this resource was created.
+        (String) The date this resource was created.
         """
         return pulumi.get(self, "created_time")
 
@@ -221,7 +221,7 @@ class _FunctionAsyncInvokeConfigState:
     @pulumi.getter(name="lastModifiedTime")
     def last_modified_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The date this resource was last modified.
+        (String) The date this resource was last modified.
         """
         return pulumi.get(self, "last_modified_time")
 
@@ -245,7 +245,7 @@ class _FunctionAsyncInvokeConfigState:
     @pulumi.getter(name="maximumRetryAttempts")
     def maximum_retry_attempts(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Maximum number of times to retry when the function returns an error. Valid values between 0 and 8 (between 0 and 2 before v1.167.0). Defaults to 2.
+        Maximum number of times to retry when the function returns an error. Valid values between 0 and 8 (between 0 and 2 before v1.167.0). Defaults to `2`.
         """
         return pulumi.get(self, "maximum_retry_attempts")
 
@@ -305,7 +305,7 @@ class FunctionAsyncInvokeConfig(pulumi.CustomResource):
                  stateful_invocation: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
         """
-        Manages an asynchronous invocation configuration for a FC Function or Alias.\\
+        Manages an asynchronous invocation configuration for a FC Function or Alias.
          For the detailed information, please refer to the [developer guide](https://www.alibabacloud.com/help/en/fc/developer-reference/api-fc-open-2021-04-06-putfunctionasyncinvokeconfig).
 
         > **NOTE:** Available since v1.100.0.
@@ -316,7 +316,7 @@ class FunctionAsyncInvokeConfig(pulumi.CustomResource):
 
         ### Destination Configuration
 
-        > **NOTE** Ensure the FC Function RAM Role has necessary permissions for the destination, such as `mns:SendMessage`, `mns:PublishMessage` or `fc:InvokeFunction`, otherwise the API will return a generic error.
+        > **NOTE:** Ensure the FC Function RAM Role has necessary permissions for the destination, such as `mns:SendMessage`, `mns:PublishMessage` or `fc:InvokeFunction`, otherwise the API will return a generic error.
 
         ```python
         import pulumi
@@ -330,35 +330,35 @@ class FunctionAsyncInvokeConfig(pulumi.CustomResource):
             min=10000)
         default_role = alicloud.ram.Role("default",
             name=f"examplerole{default_integer['result']}",
-            document=\"\"\"\\t{
-        \\t\\t\\"Statement\\": [
-        \\t\\t  {
-        \\t\\t\\t\\"Action\\": \\"sts:AssumeRole\\",
-        \\t\\t\\t\\"Effect\\": \\"Allow\\",
-        \\t\\t\\t\\"Principal\\": {
-        \\t\\t\\t  \\"Service\\": [
-        \\t\\t\\t\\t\\"fc.aliyuncs.com\\"
-        \\t\\t\\t  ]
-        \\t\\t\\t}
-        \\t\\t  }
-        \\t\\t],
-        \\t\\t\\"Version\\": \\"1\\"
-        \\t}
+            document=\"\"\" {
+          \\"Statement\\": [
+            {
+           \\"Action\\": \\"sts:AssumeRole\\",
+           \\"Effect\\": \\"Allow\\",
+           \\"Principal\\": {
+             \\"Service\\": [
+            \\"fc.aliyuncs.com\\"
+             ]
+           }
+            }
+          ],
+          \\"Version\\": \\"1\\"
+         }
         \"\"\",
             description="this is a example",
             force=True)
         default_policy = alicloud.ram.Policy("default",
             policy_name=f"examplepolicy{default_integer['result']}",
-            policy_document=\"\"\"\\t{
-        \\t\\t\\"Version\\": \\"1\\",
-        \\t\\t\\"Statement\\": [
-        \\t\\t  {
-        \\t\\t\\t\\"Action\\": \\"mns:*\\",
-        \\t\\t\\t\\"Resource\\": \\"*\\",
-        \\t\\t\\t\\"Effect\\": \\"Allow\\"
-        \\t\\t  }
-        \\t\\t]
-        \\t  }
+            policy_document=\"\"\" {
+          \\"Version\\": \\"1\\",
+          \\"Statement\\": [
+            {
+           \\"Action\\": \\"mns:*\\",
+           \\"Resource\\": \\"*\\",
+           \\"Effect\\": \\"Allow\\"
+            }
+          ]
+           }
         \"\"\")
         default_role_policy_attachment = alicloud.ram.RolePolicyAttachment("default",
             role_name=default_role.name,
@@ -423,7 +423,7 @@ class FunctionAsyncInvokeConfig(pulumi.CustomResource):
         :param pulumi.Input[Union['FunctionAsyncInvokeConfigDestinationConfigArgs', 'FunctionAsyncInvokeConfigDestinationConfigArgsDict', 'outputs.FunctionAsyncInvokeConfigDestinationConfig']] destination_config: Configuration block with destination configuration. See `destination_config` below.
         :param pulumi.Input[_builtins.str] function_name: Name of the Function Compute Function.
         :param pulumi.Input[_builtins.int] maximum_event_age_in_seconds: Maximum age of a request that Function Compute sends to a function for processing in seconds. Valid values between 1 and 2592000 (between 60 and 21600 before v1.167.0).
-        :param pulumi.Input[_builtins.int] maximum_retry_attempts: Maximum number of times to retry when the function returns an error. Valid values between 0 and 8 (between 0 and 2 before v1.167.0). Defaults to 2.
+        :param pulumi.Input[_builtins.int] maximum_retry_attempts: Maximum number of times to retry when the function returns an error. Valid values between 0 and 8 (between 0 and 2 before v1.167.0). Defaults to `2`.
         :param pulumi.Input[_builtins.str] qualifier: Function Compute Function published version, `LATEST`, or Function Compute Alias name. The default value is `LATEST`.
         :param pulumi.Input[_builtins.str] service_name: Name of the Function Compute Function, omitting any version or alias qualifier.
         :param pulumi.Input[_builtins.bool] stateful_invocation: Function Compute async job configuration(also known as Task Mode). valid values true or false, default `false`
@@ -435,7 +435,7 @@ class FunctionAsyncInvokeConfig(pulumi.CustomResource):
                  args: FunctionAsyncInvokeConfigArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Manages an asynchronous invocation configuration for a FC Function or Alias.\\
+        Manages an asynchronous invocation configuration for a FC Function or Alias.
          For the detailed information, please refer to the [developer guide](https://www.alibabacloud.com/help/en/fc/developer-reference/api-fc-open-2021-04-06-putfunctionasyncinvokeconfig).
 
         > **NOTE:** Available since v1.100.0.
@@ -446,7 +446,7 @@ class FunctionAsyncInvokeConfig(pulumi.CustomResource):
 
         ### Destination Configuration
 
-        > **NOTE** Ensure the FC Function RAM Role has necessary permissions for the destination, such as `mns:SendMessage`, `mns:PublishMessage` or `fc:InvokeFunction`, otherwise the API will return a generic error.
+        > **NOTE:** Ensure the FC Function RAM Role has necessary permissions for the destination, such as `mns:SendMessage`, `mns:PublishMessage` or `fc:InvokeFunction`, otherwise the API will return a generic error.
 
         ```python
         import pulumi
@@ -460,35 +460,35 @@ class FunctionAsyncInvokeConfig(pulumi.CustomResource):
             min=10000)
         default_role = alicloud.ram.Role("default",
             name=f"examplerole{default_integer['result']}",
-            document=\"\"\"\\t{
-        \\t\\t\\"Statement\\": [
-        \\t\\t  {
-        \\t\\t\\t\\"Action\\": \\"sts:AssumeRole\\",
-        \\t\\t\\t\\"Effect\\": \\"Allow\\",
-        \\t\\t\\t\\"Principal\\": {
-        \\t\\t\\t  \\"Service\\": [
-        \\t\\t\\t\\t\\"fc.aliyuncs.com\\"
-        \\t\\t\\t  ]
-        \\t\\t\\t}
-        \\t\\t  }
-        \\t\\t],
-        \\t\\t\\"Version\\": \\"1\\"
-        \\t}
+            document=\"\"\" {
+          \\"Statement\\": [
+            {
+           \\"Action\\": \\"sts:AssumeRole\\",
+           \\"Effect\\": \\"Allow\\",
+           \\"Principal\\": {
+             \\"Service\\": [
+            \\"fc.aliyuncs.com\\"
+             ]
+           }
+            }
+          ],
+          \\"Version\\": \\"1\\"
+         }
         \"\"\",
             description="this is a example",
             force=True)
         default_policy = alicloud.ram.Policy("default",
             policy_name=f"examplepolicy{default_integer['result']}",
-            policy_document=\"\"\"\\t{
-        \\t\\t\\"Version\\": \\"1\\",
-        \\t\\t\\"Statement\\": [
-        \\t\\t  {
-        \\t\\t\\t\\"Action\\": \\"mns:*\\",
-        \\t\\t\\t\\"Resource\\": \\"*\\",
-        \\t\\t\\t\\"Effect\\": \\"Allow\\"
-        \\t\\t  }
-        \\t\\t]
-        \\t  }
+            policy_document=\"\"\" {
+          \\"Version\\": \\"1\\",
+          \\"Statement\\": [
+            {
+           \\"Action\\": \\"mns:*\\",
+           \\"Resource\\": \\"*\\",
+           \\"Effect\\": \\"Allow\\"
+            }
+          ]
+           }
         \"\"\")
         default_role_policy_attachment = alicloud.ram.RolePolicyAttachment("default",
             role_name=default_role.name,
@@ -618,12 +618,12 @@ class FunctionAsyncInvokeConfig(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] created_time: The date this resource was created.
+        :param pulumi.Input[_builtins.str] created_time: (String) The date this resource was created.
         :param pulumi.Input[Union['FunctionAsyncInvokeConfigDestinationConfigArgs', 'FunctionAsyncInvokeConfigDestinationConfigArgsDict', 'outputs.FunctionAsyncInvokeConfigDestinationConfig']] destination_config: Configuration block with destination configuration. See `destination_config` below.
         :param pulumi.Input[_builtins.str] function_name: Name of the Function Compute Function.
-        :param pulumi.Input[_builtins.str] last_modified_time: The date this resource was last modified.
+        :param pulumi.Input[_builtins.str] last_modified_time: (String) The date this resource was last modified.
         :param pulumi.Input[_builtins.int] maximum_event_age_in_seconds: Maximum age of a request that Function Compute sends to a function for processing in seconds. Valid values between 1 and 2592000 (between 60 and 21600 before v1.167.0).
-        :param pulumi.Input[_builtins.int] maximum_retry_attempts: Maximum number of times to retry when the function returns an error. Valid values between 0 and 8 (between 0 and 2 before v1.167.0). Defaults to 2.
+        :param pulumi.Input[_builtins.int] maximum_retry_attempts: Maximum number of times to retry when the function returns an error. Valid values between 0 and 8 (between 0 and 2 before v1.167.0). Defaults to `2`.
         :param pulumi.Input[_builtins.str] qualifier: Function Compute Function published version, `LATEST`, or Function Compute Alias name. The default value is `LATEST`.
         :param pulumi.Input[_builtins.str] service_name: Name of the Function Compute Function, omitting any version or alias qualifier.
         :param pulumi.Input[_builtins.bool] stateful_invocation: Function Compute async job configuration(also known as Task Mode). valid values true or false, default `false`
@@ -671,7 +671,7 @@ class FunctionAsyncInvokeConfig(pulumi.CustomResource):
     @pulumi.getter(name="createdTime")
     def created_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The date this resource was created.
+        (String) The date this resource was created.
         """
         return pulumi.get(self, "created_time")
 
@@ -695,7 +695,7 @@ class FunctionAsyncInvokeConfig(pulumi.CustomResource):
     @pulumi.getter(name="lastModifiedTime")
     def last_modified_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The date this resource was last modified.
+        (String) The date this resource was last modified.
         """
         return pulumi.get(self, "last_modified_time")
 
@@ -711,7 +711,7 @@ class FunctionAsyncInvokeConfig(pulumi.CustomResource):
     @pulumi.getter(name="maximumRetryAttempts")
     def maximum_retry_attempts(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        Maximum number of times to retry when the function returns an error. Valid values between 0 and 8 (between 0 and 2 before v1.167.0). Defaults to 2.
+        Maximum number of times to retry when the function returns an error. Valid values between 0 and 8 (between 0 and 2 before v1.167.0). Defaults to `2`.
         """
         return pulumi.get(self, "maximum_retry_attempts")
 

@@ -13,14 +13,30 @@ import java.util.Objects;
 
 @CustomType
 public final class GetVpcFirewallCensCenLocalVpc {
+    /**
+     * @return (String) The ID of the attachment.
+     * 
+     */
     private String attachmentId;
+    /**
+     * @return (String) The name of the attachment.
+     * 
+     */
     private String attachmentName;
     /**
-     * @return The list of network segments protected by the VPC firewall.
+     * @return (List) The list of network segments protected by the VPC firewall.
      * 
      */
     private List<String> defendCidrLists;
+    /**
+     * @return The list of ENIs.
+     * 
+     */
     private List<GetVpcFirewallCensCenLocalVpcEniList> eniLists;
+    /**
+     * @return (String) The ID of the vSwitch specified when the routing mode is manual mode.
+     * 
+     */
     private String manualVswitchId;
     /**
      * @return The ID of the VPC instance that created the VPC firewall.
@@ -28,38 +44,42 @@ public final class GetVpcFirewallCensCenLocalVpc {
      */
     private String networkInstanceId;
     /**
-     * @return The name of the network instance.
+     * @return (String) The name of the network instance.
      * 
      */
     private String networkInstanceName;
     /**
-     * @return The type of the network instance. Value: **VPC * *.
+     * @return (String) The type of the network instance. Value: **VPC**.
      * 
      */
     private String networkInstanceType;
     /**
-     * @return The UID of the Alibaba Cloud account to which the VPC belongs.
+     * @return (String) The UID of the Alibaba Cloud account to which the VPC belongs.
      * 
      */
     private String ownerId;
     /**
-     * @return The region ID of the VPC.
+     * @return (String) The region ID of the VPC.
      * 
      */
     private String regionNo;
     /**
-     * @return Routing mode,. Value:-auto: indicates automatic mode.-manual: indicates manual mode.
+     * @return (String) Routing mode,. Value:-auto: indicates automatic mode.-manual: indicates manual mode.
      * 
      */
     private String routeMode;
     /**
-     * @return Whether routing mode supports manual mode. Value:-**1**: Supported.-**0**: Not supported.
+     * @return (String) Whether routing mode supports manual mode. Value:-**1**: Supported.-**0**: Not supported.
      * 
      */
     private String supportManualMode;
+    /**
+     * @return (String) The ID of the transit router.
+     * 
+     */
     private String transitRouterId;
     /**
-     * @return The version of the cloud enterprise network forwarding router (CEN-TR). Value:-**Basic**: Basic Edition.-**Enterprise**: Enterprise Edition.
+     * @return (String) The version of the cloud enterprise network forwarding router (CEN-TR). Value:-**Basic**: Basic Edition.-**Enterprise**: Enterprise Edition.
      * 
      */
     private String transitRouterType;
@@ -69,33 +89,49 @@ public final class GetVpcFirewallCensCenLocalVpc {
      */
     private List<GetVpcFirewallCensCenLocalVpcVpcCidrTableList> vpcCidrTableLists;
     /**
-     * @return The ID of the VPC instance.
+     * @return (String) The ID of the VPC instance.
      * 
      */
     private String vpcId;
     /**
-     * @return The instance name of the VPC.
+     * @return (String) The instance name of the VPC.
      * 
      */
     private String vpcName;
 
     private GetVpcFirewallCensCenLocalVpc() {}
+    /**
+     * @return (String) The ID of the attachment.
+     * 
+     */
     public String attachmentId() {
         return this.attachmentId;
     }
+    /**
+     * @return (String) The name of the attachment.
+     * 
+     */
     public String attachmentName() {
         return this.attachmentName;
     }
     /**
-     * @return The list of network segments protected by the VPC firewall.
+     * @return (List) The list of network segments protected by the VPC firewall.
      * 
      */
     public List<String> defendCidrLists() {
         return this.defendCidrLists;
     }
+    /**
+     * @return The list of ENIs.
+     * 
+     */
     public List<GetVpcFirewallCensCenLocalVpcEniList> eniLists() {
         return this.eniLists;
     }
+    /**
+     * @return (String) The ID of the vSwitch specified when the routing mode is manual mode.
+     * 
+     */
     public String manualVswitchId() {
         return this.manualVswitchId;
     }
@@ -107,52 +143,56 @@ public final class GetVpcFirewallCensCenLocalVpc {
         return this.networkInstanceId;
     }
     /**
-     * @return The name of the network instance.
+     * @return (String) The name of the network instance.
      * 
      */
     public String networkInstanceName() {
         return this.networkInstanceName;
     }
     /**
-     * @return The type of the network instance. Value: **VPC * *.
+     * @return (String) The type of the network instance. Value: **VPC**.
      * 
      */
     public String networkInstanceType() {
         return this.networkInstanceType;
     }
     /**
-     * @return The UID of the Alibaba Cloud account to which the VPC belongs.
+     * @return (String) The UID of the Alibaba Cloud account to which the VPC belongs.
      * 
      */
     public String ownerId() {
         return this.ownerId;
     }
     /**
-     * @return The region ID of the VPC.
+     * @return (String) The region ID of the VPC.
      * 
      */
     public String regionNo() {
         return this.regionNo;
     }
     /**
-     * @return Routing mode,. Value:-auto: indicates automatic mode.-manual: indicates manual mode.
+     * @return (String) Routing mode,. Value:-auto: indicates automatic mode.-manual: indicates manual mode.
      * 
      */
     public String routeMode() {
         return this.routeMode;
     }
     /**
-     * @return Whether routing mode supports manual mode. Value:-**1**: Supported.-**0**: Not supported.
+     * @return (String) Whether routing mode supports manual mode. Value:-**1**: Supported.-**0**: Not supported.
      * 
      */
     public String supportManualMode() {
         return this.supportManualMode;
     }
+    /**
+     * @return (String) The ID of the transit router.
+     * 
+     */
     public String transitRouterId() {
         return this.transitRouterId;
     }
     /**
-     * @return The version of the cloud enterprise network forwarding router (CEN-TR). Value:-**Basic**: Basic Edition.-**Enterprise**: Enterprise Edition.
+     * @return (String) The version of the cloud enterprise network forwarding router (CEN-TR). Value:-**Basic**: Basic Edition.-**Enterprise**: Enterprise Edition.
      * 
      */
     public String transitRouterType() {
@@ -166,14 +206,14 @@ public final class GetVpcFirewallCensCenLocalVpc {
         return this.vpcCidrTableLists;
     }
     /**
-     * @return The ID of the VPC instance.
+     * @return (String) The ID of the VPC instance.
      * 
      */
     public String vpcId() {
         return this.vpcId;
     }
     /**
-     * @return The instance name of the VPC.
+     * @return (String) The instance name of the VPC.
      * 
      */
     public String vpcName() {

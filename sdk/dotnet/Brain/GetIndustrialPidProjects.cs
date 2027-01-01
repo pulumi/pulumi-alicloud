@@ -226,20 +226,20 @@ namespace Pulumi.AliCloud.Brain
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Pid Project names.
+        /// (List) A list of Pid Project names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The ID of Pid Organization.
+        /// (String) The ID of Pid Organization.
         /// </summary>
         public readonly string? PidOrganizationId;
         /// <summary>
-        /// The name of Pid Project.
+        /// (String) The name of Pid Project.
         /// </summary>
         public readonly string? PidProjectName;
         /// <summary>
-        /// A list of Brain Industrial Pid Projects. Each element contains the following attributes:
+        /// A list of Brain Industrial Pid Projects.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetIndustrialPidProjectsProjectResult> Projects;
 

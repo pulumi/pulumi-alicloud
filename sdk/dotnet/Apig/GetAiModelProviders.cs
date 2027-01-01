@@ -181,7 +181,7 @@ namespace Pulumi.AliCloud.Apig
     public sealed class GetAiModelProvidersResult
     {
         /// <summary>
-        /// The gateway ID of the model card.
+        /// (String) The gateway ID of the model card.
         /// </summary>
         public readonly string GatewayId;
         /// <summary>
@@ -189,12 +189,12 @@ namespace Pulumi.AliCloud.Apig
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Ai Model Provider IDs.
+        /// (List) A list of Ai Model Provider IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of Ai Model Provider Entries. Each element contains the following attributes:
+        /// A list of Ai Model Provider Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAiModelProvidersProviderResult> Providers;
 

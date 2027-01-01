@@ -184,7 +184,7 @@ namespace Pulumi.AliCloud.Oss
     public sealed class GetBucketsResult
     {
         /// <summary>
-        /// A list of buckets. Each element contains the following attributes:
+        /// A list of buckets.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetBucketsBucketResult> Buckets;
         /// <summary>
@@ -193,7 +193,7 @@ namespace Pulumi.AliCloud.Oss
         public readonly string Id;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of bucket names.
+        /// (List) A list of bucket names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;

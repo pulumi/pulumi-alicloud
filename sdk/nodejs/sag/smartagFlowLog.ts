@@ -121,7 +121,7 @@ export class SmartagFlowLog extends pulumi.CustomResource {
      */
     declare public readonly slsRegionId: pulumi.Output<string | undefined>;
     /**
-     * The status of the flow log. Valid values:  `Active`: The flow log is enabled. `Inactive`: The flow log is disabled.
+     * The status of the flow log. Valid values:  `Active`, `Inactive`. `Inactive`: The flow log is disabled.
      */
     declare public readonly status: pulumi.Output<string>;
 
@@ -222,7 +222,7 @@ export interface SmartagFlowLogState {
      */
     slsRegionId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the flow log. Valid values:  `Active`: The flow log is enabled. `Inactive`: The flow log is disabled.
+     * The status of the flow log. Valid values:  `Active`, `Inactive`. `Inactive`: The flow log is disabled.
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -276,7 +276,7 @@ export interface SmartagFlowLogArgs {
      */
     slsRegionId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the flow log. Valid values:  `Active`: The flow log is enabled. `Inactive`: The flow log is disabled.
+     * The status of the flow log. Valid values:  `Active`, `Inactive`. `Inactive`: The flow log is disabled.
      */
     status?: pulumi.Input<string | undefined>;
 }

@@ -62,14 +62,14 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The engine type of instance Enumerative: `tsdbTsdb` refers to TSDB, `tsdbInfluxdb` refers to TSDB for InfluxDB️.
+     * The engine type of instance Enumerative: `tsdbTsdb` refers to TSDB, `tsdbInfluxdb` refers to TSDB for InfluxDB️. Valid values: `tsdbInfluxdb`, `tsdbTsdb`.
      * 
      */
     @Import(name="engineType")
     private @Nullable Output<String> engineType;
 
     /**
-     * @return The engine type of instance Enumerative: `tsdbTsdb` refers to TSDB, `tsdbInfluxdb` refers to TSDB for InfluxDB️.
+     * @return The engine type of instance Enumerative: `tsdbTsdb` refers to TSDB, `tsdbInfluxdb` refers to TSDB for InfluxDB️. Valid values: `tsdbInfluxdb`, `tsdbTsdb`.
      * 
      */
     public Optional<Output<String>> engineType() {
@@ -92,7 +92,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The specification of the instance.
+     * The specification of the instance. Valid values: `influxdata.n1.16xlarge`, `influxdata.n1.16xlarge_ha`, `influxdata.n1.2xlarge`, `influxdata.n1.2xlarge_ha`, `influxdata.n1.4xlarge`, `influxdata.n1.4xlarge_ha`, `influxdata.n1.8xlarge`, `influxdata.n1.8xlarge_ha`, `influxdata.n1.mxlarge`, `influxdata.n1.mxlarge_ha`, `influxdata.n1.xlarge`, `influxdata.n1.xlarge_ha`, `tsdb.12x.standard`, `tsdb.1x.basic`, `tsdb.24x.standard`, `tsdb.3x.basic`, `tsdb.48x.large`, `tsdb.4x.basic`, `tsdb.96x.large`, `tsdb.iot.1x.small`.
      * - Following enumerative value for TSDB for InfluxDB️ standart edition:
      * - `influxdata.n1.mxlarge` refers to 2 CPU 8GB memory;
      * - `influxdata.n1.xlarge` refers to 4 CPU 16GB memory;
@@ -121,7 +121,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     private Output<String> instanceClass;
 
     /**
-     * @return The specification of the instance.
+     * @return The specification of the instance. Valid values: `influxdata.n1.16xlarge`, `influxdata.n1.16xlarge_ha`, `influxdata.n1.2xlarge`, `influxdata.n1.2xlarge_ha`, `influxdata.n1.4xlarge`, `influxdata.n1.4xlarge_ha`, `influxdata.n1.8xlarge`, `influxdata.n1.8xlarge_ha`, `influxdata.n1.mxlarge`, `influxdata.n1.mxlarge_ha`, `influxdata.n1.xlarge`, `influxdata.n1.xlarge_ha`, `tsdb.12x.standard`, `tsdb.1x.basic`, `tsdb.24x.standard`, `tsdb.3x.basic`, `tsdb.48x.large`, `tsdb.4x.basic`, `tsdb.96x.large`, `tsdb.iot.1x.small`.
      * - Following enumerative value for TSDB for InfluxDB️ standart edition:
      * - `influxdata.n1.mxlarge` refers to 2 CPU 8GB memory;
      * - `influxdata.n1.xlarge` refers to 4 CPU 16GB memory;
@@ -307,7 +307,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param engineType The engine type of instance Enumerative: `tsdbTsdb` refers to TSDB, `tsdbInfluxdb` refers to TSDB for InfluxDB️.
+         * @param engineType The engine type of instance Enumerative: `tsdbTsdb` refers to TSDB, `tsdbInfluxdb` refers to TSDB for InfluxDB️. Valid values: `tsdbInfluxdb`, `tsdbTsdb`.
          * 
          * @return builder
          * 
@@ -318,7 +318,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param engineType The engine type of instance Enumerative: `tsdbTsdb` refers to TSDB, `tsdbInfluxdb` refers to TSDB for InfluxDB️.
+         * @param engineType The engine type of instance Enumerative: `tsdbTsdb` refers to TSDB, `tsdbInfluxdb` refers to TSDB for InfluxDB️. Valid values: `tsdbInfluxdb`, `tsdbTsdb`.
          * 
          * @return builder
          * 
@@ -349,7 +349,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param instanceClass The specification of the instance.
+         * @param instanceClass The specification of the instance. Valid values: `influxdata.n1.16xlarge`, `influxdata.n1.16xlarge_ha`, `influxdata.n1.2xlarge`, `influxdata.n1.2xlarge_ha`, `influxdata.n1.4xlarge`, `influxdata.n1.4xlarge_ha`, `influxdata.n1.8xlarge`, `influxdata.n1.8xlarge_ha`, `influxdata.n1.mxlarge`, `influxdata.n1.mxlarge_ha`, `influxdata.n1.xlarge`, `influxdata.n1.xlarge_ha`, `tsdb.12x.standard`, `tsdb.1x.basic`, `tsdb.24x.standard`, `tsdb.3x.basic`, `tsdb.48x.large`, `tsdb.4x.basic`, `tsdb.96x.large`, `tsdb.iot.1x.small`.
          * - Following enumerative value for TSDB for InfluxDB️ standart edition:
          * - `influxdata.n1.mxlarge` refers to 2 CPU 8GB memory;
          * - `influxdata.n1.xlarge` refers to 4 CPU 16GB memory;
@@ -382,7 +382,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param instanceClass The specification of the instance.
+         * @param instanceClass The specification of the instance. Valid values: `influxdata.n1.16xlarge`, `influxdata.n1.16xlarge_ha`, `influxdata.n1.2xlarge`, `influxdata.n1.2xlarge_ha`, `influxdata.n1.4xlarge`, `influxdata.n1.4xlarge_ha`, `influxdata.n1.8xlarge`, `influxdata.n1.8xlarge_ha`, `influxdata.n1.mxlarge`, `influxdata.n1.mxlarge_ha`, `influxdata.n1.xlarge`, `influxdata.n1.xlarge_ha`, `tsdb.12x.standard`, `tsdb.1x.basic`, `tsdb.24x.standard`, `tsdb.3x.basic`, `tsdb.48x.large`, `tsdb.4x.basic`, `tsdb.96x.large`, `tsdb.iot.1x.small`.
          * - Following enumerative value for TSDB for InfluxDB️ standart edition:
          * - `influxdata.n1.mxlarge` refers to 2 CPU 8GB memory;
          * - `influxdata.n1.xlarge` refers to 4 CPU 16GB memory;

@@ -18,18 +18,18 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetInstancesResult {
     /**
-     * @return `Standard` for standard access mode and `Safe` for high security access mode.
+     * @return (String) `Standard` for standard access mode and `Safe` for high security access mode.
      * 
      */
     private @Nullable String connectionMode;
     /**
-     * @return `Primary` for primary instance, `Readonly` for read-only instance, `Guard` for disaster recovery instance, and `Temp` for temporary instance.
+     * @return (String) `Primary` for primary instance, `Readonly` for read-only instance, `Guard` for disaster recovery instance, and `Temp` for temporary instance.
      * 
      */
     private @Nullable String dbType;
     private @Nullable Boolean enableDetails;
     /**
-     * @return Database type. Options are `MySQL`, `SQLServer`, `PostgreSQL`, `MariaDB`. If no value is specified, all types are returned.
+     * @return (String) Database type. Options are `MySQL`, `SQLServer`, `PostgreSQL`, `MariaDB`. If no value is specified, all types are returned.
      * 
      */
     private @Nullable String engine;
@@ -39,18 +39,18 @@ public final class GetInstancesResult {
      */
     private String id;
     /**
-     * @return A list of RDS instance IDs.
+     * @return (List) A list of RDS instance IDs.
      * 
      */
     private List<String> ids;
     /**
-     * @return A list of RDS instances. Each element contains the following attributes:
+     * @return A list of RDS instances.
      * 
      */
     private List<GetInstancesInstance> instances;
     private @Nullable String nameRegex;
     /**
-     * @return A list of RDS instance names.
+     * @return (List) A list of RDS instance names.
      * 
      */
     private List<String> names;
@@ -58,33 +58,33 @@ public final class GetInstancesResult {
     private @Nullable Integer pageNumber;
     private @Nullable Integer pageSize;
     /**
-     * @return Status of the instance.
+     * @return (String) Status of the instance.
      * 
      */
     private @Nullable String status;
     private @Nullable Map<String,String> tags;
     private Integer totalCount;
     /**
-     * @return ID of the VPC the instance belongs to.
+     * @return (String) ID of the VPC the instance belongs to.
      * 
      */
     private @Nullable String vpcId;
     /**
-     * @return ID of the vSwitch the instance belongs to.
+     * @return (String) ID of the vSwitch the instance belongs to.
      * 
      */
     private @Nullable String vswitchId;
 
     private GetInstancesResult() {}
     /**
-     * @return `Standard` for standard access mode and `Safe` for high security access mode.
+     * @return (String) `Standard` for standard access mode and `Safe` for high security access mode.
      * 
      */
     public Optional<String> connectionMode() {
         return Optional.ofNullable(this.connectionMode);
     }
     /**
-     * @return `Primary` for primary instance, `Readonly` for read-only instance, `Guard` for disaster recovery instance, and `Temp` for temporary instance.
+     * @return (String) `Primary` for primary instance, `Readonly` for read-only instance, `Guard` for disaster recovery instance, and `Temp` for temporary instance.
      * 
      */
     public Optional<String> dbType() {
@@ -94,7 +94,7 @@ public final class GetInstancesResult {
         return Optional.ofNullable(this.enableDetails);
     }
     /**
-     * @return Database type. Options are `MySQL`, `SQLServer`, `PostgreSQL`, `MariaDB`. If no value is specified, all types are returned.
+     * @return (String) Database type. Options are `MySQL`, `SQLServer`, `PostgreSQL`, `MariaDB`. If no value is specified, all types are returned.
      * 
      */
     public Optional<String> engine() {
@@ -108,14 +108,14 @@ public final class GetInstancesResult {
         return this.id;
     }
     /**
-     * @return A list of RDS instance IDs.
+     * @return (List) A list of RDS instance IDs.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return A list of RDS instances. Each element contains the following attributes:
+     * @return A list of RDS instances.
      * 
      */
     public List<GetInstancesInstance> instances() {
@@ -125,7 +125,7 @@ public final class GetInstancesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of RDS instance names.
+     * @return (List) A list of RDS instance names.
      * 
      */
     public List<String> names() {
@@ -141,7 +141,7 @@ public final class GetInstancesResult {
         return Optional.ofNullable(this.pageSize);
     }
     /**
-     * @return Status of the instance.
+     * @return (String) Status of the instance.
      * 
      */
     public Optional<String> status() {
@@ -154,14 +154,14 @@ public final class GetInstancesResult {
         return this.totalCount;
     }
     /**
-     * @return ID of the VPC the instance belongs to.
+     * @return (String) ID of the VPC the instance belongs to.
      * 
      */
     public Optional<String> vpcId() {
         return Optional.ofNullable(this.vpcId);
     }
     /**
-     * @return ID of the vSwitch the instance belongs to.
+     * @return (String) ID of the vSwitch the instance belongs to.
      * 
      */
     public Optional<String> vswitchId() {

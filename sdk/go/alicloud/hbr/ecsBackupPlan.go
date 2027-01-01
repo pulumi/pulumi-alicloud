@@ -18,7 +18,7 @@ import (
 //
 // > **NOTE:** Available since v1.132.0.
 //
-// > **NOTE:** Deprecated since v1.249.0.
+// > **DEPRECATED:** Deprecated since v1.249.0.
 //
 // > **DEPRECATED:** This resource has been deprecated from version `1.249.0`. Please use new resource hbr.Policy and alicloud_hbr_policy_binding.
 //
@@ -142,15 +142,18 @@ import (
 // ## Notice
 //
 // **About Backup path rules:**
+//
 // 1. If there is no wildcard `*`, you can enter 8 items of path.
 // 2. When using wildcard `*`, only one item of path can be input, and wildcards like `/*/*` are supported.
 // 3. Each item of path only supports absolute paths, for example starting with `/`, `\`, `C:\`, `D:\`.
 //
 // **About Restrictions:**
+//
 // 1. When using `VSS`: multiple paths, UNC paths, wildcards, and excluded files not supported.
 // 2. When using `UNC`: VSS not supported, wildcards not supported, and files to be excluded are not supported.
 //
 // **About include/exclude path rules:**
+//
 // 1. Supports up to 8 paths, including paths using wildcards `*`.
 // 2. If the path does not contain `/`, then `*` matches multiple path names or file names, for example `*abc*` will match `/abc/`, `/d/eabcd/`, `/a/abc`; `*.txt` will match all files with an extension `.txt`.
 // 3. If the path contains `/`, each `*` only matches a single-level path or file name. For example, `/a/*/*/` share will match `/a/b/c/share`, but not `/a/d/share`.
@@ -187,9 +190,12 @@ type EcsBackupPlan struct {
 	Include pulumi.StringPtrOutput `pulumi:"include"`
 	// The ID of ECS instance. The ecs backup client must have been installed on the host.
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
-	// Windows operating system with application consistency using VSS, e.g: `{\"UseVSS\":false}`.
+	// Windows operating system with application consistency using VSS, for example `{"UseVSS":false}`.
+	// - `UseVSS`: Specifies whether to use VSS to define backup paths for Windows ECS instances. Set it to `true` when application consistency is required. After VSS is enabled, multiple backup directories cannot be backed up at the same time.
 	Options pulumi.StringPtrOutput `pulumi:"options"`
-	// List of backup path. e.g. `["/home", "/var"]`. **Note** If `path` is empty, it means that all directories will be backed up.
+	// List of backup path. e.g. `["/home", "/var"]`.
+	//
+	// > **NOTE:** If `path` is empty, it means that all directories will be backed up.
 	Paths pulumi.StringArrayOutput `pulumi:"paths"`
 	// Backup retention days, the minimum is 1.
 	Retention pulumi.StringOutput `pulumi:"retention"`
@@ -198,7 +204,7 @@ type EcsBackupPlan struct {
 	Schedule pulumi.StringOutput `pulumi:"schedule"`
 	// Flow control. The format is: `{start}|{end}|{bandwidth}`. Use `|` to separate multiple flow control configurations, multiple flow control configurations not allowed to have overlapping times.
 	SpeedLimit pulumi.StringPtrOutput `pulumi:"speedLimit"`
-	// Attribute updatePaths has been deprecated in v1.139.0+, and you do not need to set it anymore.
+	// Attribute `updatePaths` has been deprecated in v1.139.0+, and you do not need to set it anymore.
 	//
 	// Deprecated: Attribute updatePaths has been deprecated in v1.139.0+ and you do not need to set it anymore.
 	UpdatePaths pulumi.BoolPtrOutput `pulumi:"updatePaths"`
@@ -274,9 +280,12 @@ type ecsBackupPlanState struct {
 	Include *string `pulumi:"include"`
 	// The ID of ECS instance. The ecs backup client must have been installed on the host.
 	InstanceId *string `pulumi:"instanceId"`
-	// Windows operating system with application consistency using VSS, e.g: `{\"UseVSS\":false}`.
+	// Windows operating system with application consistency using VSS, for example `{"UseVSS":false}`.
+	// - `UseVSS`: Specifies whether to use VSS to define backup paths for Windows ECS instances. Set it to `true` when application consistency is required. After VSS is enabled, multiple backup directories cannot be backed up at the same time.
 	Options *string `pulumi:"options"`
-	// List of backup path. e.g. `["/home", "/var"]`. **Note** If `path` is empty, it means that all directories will be backed up.
+	// List of backup path. e.g. `["/home", "/var"]`.
+	//
+	// > **NOTE:** If `path` is empty, it means that all directories will be backed up.
 	Paths []string `pulumi:"paths"`
 	// Backup retention days, the minimum is 1.
 	Retention *string `pulumi:"retention"`
@@ -285,7 +294,7 @@ type ecsBackupPlanState struct {
 	Schedule *string `pulumi:"schedule"`
 	// Flow control. The format is: `{start}|{end}|{bandwidth}`. Use `|` to separate multiple flow control configurations, multiple flow control configurations not allowed to have overlapping times.
 	SpeedLimit *string `pulumi:"speedLimit"`
-	// Attribute updatePaths has been deprecated in v1.139.0+, and you do not need to set it anymore.
+	// Attribute `updatePaths` has been deprecated in v1.139.0+, and you do not need to set it anymore.
 	//
 	// Deprecated: Attribute updatePaths has been deprecated in v1.139.0+ and you do not need to set it anymore.
 	UpdatePaths *bool `pulumi:"updatePaths"`
@@ -314,9 +323,12 @@ type EcsBackupPlanState struct {
 	Include pulumi.StringPtrInput
 	// The ID of ECS instance. The ecs backup client must have been installed on the host.
 	InstanceId pulumi.StringPtrInput
-	// Windows operating system with application consistency using VSS, e.g: `{\"UseVSS\":false}`.
+	// Windows operating system with application consistency using VSS, for example `{"UseVSS":false}`.
+	// - `UseVSS`: Specifies whether to use VSS to define backup paths for Windows ECS instances. Set it to `true` when application consistency is required. After VSS is enabled, multiple backup directories cannot be backed up at the same time.
 	Options pulumi.StringPtrInput
-	// List of backup path. e.g. `["/home", "/var"]`. **Note** If `path` is empty, it means that all directories will be backed up.
+	// List of backup path. e.g. `["/home", "/var"]`.
+	//
+	// > **NOTE:** If `path` is empty, it means that all directories will be backed up.
 	Paths pulumi.StringArrayInput
 	// Backup retention days, the minimum is 1.
 	Retention pulumi.StringPtrInput
@@ -325,7 +337,7 @@ type EcsBackupPlanState struct {
 	Schedule pulumi.StringPtrInput
 	// Flow control. The format is: `{start}|{end}|{bandwidth}`. Use `|` to separate multiple flow control configurations, multiple flow control configurations not allowed to have overlapping times.
 	SpeedLimit pulumi.StringPtrInput
-	// Attribute updatePaths has been deprecated in v1.139.0+, and you do not need to set it anymore.
+	// Attribute `updatePaths` has been deprecated in v1.139.0+, and you do not need to set it anymore.
 	//
 	// Deprecated: Attribute updatePaths has been deprecated in v1.139.0+ and you do not need to set it anymore.
 	UpdatePaths pulumi.BoolPtrInput
@@ -364,9 +376,12 @@ type ecsBackupPlanArgs struct {
 	Include *string `pulumi:"include"`
 	// The ID of ECS instance. The ecs backup client must have been installed on the host.
 	InstanceId string `pulumi:"instanceId"`
-	// Windows operating system with application consistency using VSS, e.g: `{\"UseVSS\":false}`.
+	// Windows operating system with application consistency using VSS, for example `{"UseVSS":false}`.
+	// - `UseVSS`: Specifies whether to use VSS to define backup paths for Windows ECS instances. Set it to `true` when application consistency is required. After VSS is enabled, multiple backup directories cannot be backed up at the same time.
 	Options *string `pulumi:"options"`
-	// List of backup path. e.g. `["/home", "/var"]`. **Note** If `path` is empty, it means that all directories will be backed up.
+	// List of backup path. e.g. `["/home", "/var"]`.
+	//
+	// > **NOTE:** If `path` is empty, it means that all directories will be backed up.
 	Paths []string `pulumi:"paths"`
 	// Backup retention days, the minimum is 1.
 	Retention string `pulumi:"retention"`
@@ -375,7 +390,7 @@ type ecsBackupPlanArgs struct {
 	Schedule string `pulumi:"schedule"`
 	// Flow control. The format is: `{start}|{end}|{bandwidth}`. Use `|` to separate multiple flow control configurations, multiple flow control configurations not allowed to have overlapping times.
 	SpeedLimit *string `pulumi:"speedLimit"`
-	// Attribute updatePaths has been deprecated in v1.139.0+, and you do not need to set it anymore.
+	// Attribute `updatePaths` has been deprecated in v1.139.0+, and you do not need to set it anymore.
 	//
 	// Deprecated: Attribute updatePaths has been deprecated in v1.139.0+ and you do not need to set it anymore.
 	UpdatePaths *bool `pulumi:"updatePaths"`
@@ -405,9 +420,12 @@ type EcsBackupPlanArgs struct {
 	Include pulumi.StringPtrInput
 	// The ID of ECS instance. The ecs backup client must have been installed on the host.
 	InstanceId pulumi.StringInput
-	// Windows operating system with application consistency using VSS, e.g: `{\"UseVSS\":false}`.
+	// Windows operating system with application consistency using VSS, for example `{"UseVSS":false}`.
+	// - `UseVSS`: Specifies whether to use VSS to define backup paths for Windows ECS instances. Set it to `true` when application consistency is required. After VSS is enabled, multiple backup directories cannot be backed up at the same time.
 	Options pulumi.StringPtrInput
-	// List of backup path. e.g. `["/home", "/var"]`. **Note** If `path` is empty, it means that all directories will be backed up.
+	// List of backup path. e.g. `["/home", "/var"]`.
+	//
+	// > **NOTE:** If `path` is empty, it means that all directories will be backed up.
 	Paths pulumi.StringArrayInput
 	// Backup retention days, the minimum is 1.
 	Retention pulumi.StringInput
@@ -416,7 +434,7 @@ type EcsBackupPlanArgs struct {
 	Schedule pulumi.StringInput
 	// Flow control. The format is: `{start}|{end}|{bandwidth}`. Use `|` to separate multiple flow control configurations, multiple flow control configurations not allowed to have overlapping times.
 	SpeedLimit pulumi.StringPtrInput
-	// Attribute updatePaths has been deprecated in v1.139.0+, and you do not need to set it anymore.
+	// Attribute `updatePaths` has been deprecated in v1.139.0+, and you do not need to set it anymore.
 	//
 	// Deprecated: Attribute updatePaths has been deprecated in v1.139.0+ and you do not need to set it anymore.
 	UpdatePaths pulumi.BoolPtrInput
@@ -561,12 +579,15 @@ func (o EcsBackupPlanOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *EcsBackupPlan) pulumi.StringOutput { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// Windows operating system with application consistency using VSS, e.g: `{\"UseVSS\":false}`.
+// Windows operating system with application consistency using VSS, for example `{"UseVSS":false}`.
+// - `UseVSS`: Specifies whether to use VSS to define backup paths for Windows ECS instances. Set it to `true` when application consistency is required. After VSS is enabled, multiple backup directories cannot be backed up at the same time.
 func (o EcsBackupPlanOutput) Options() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *EcsBackupPlan) pulumi.StringPtrOutput { return v.Options }).(pulumi.StringPtrOutput)
 }
 
-// List of backup path. e.g. `["/home", "/var"]`. **Note** If `path` is empty, it means that all directories will be backed up.
+// List of backup path. e.g. `["/home", "/var"]`.
+//
+// > **NOTE:** If `path` is empty, it means that all directories will be backed up.
 func (o EcsBackupPlanOutput) Paths() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *EcsBackupPlan) pulumi.StringArrayOutput { return v.Paths }).(pulumi.StringArrayOutput)
 }
@@ -587,7 +608,7 @@ func (o EcsBackupPlanOutput) SpeedLimit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *EcsBackupPlan) pulumi.StringPtrOutput { return v.SpeedLimit }).(pulumi.StringPtrOutput)
 }
 
-// Attribute updatePaths has been deprecated in v1.139.0+, and you do not need to set it anymore.
+// Attribute `updatePaths` has been deprecated in v1.139.0+, and you do not need to set it anymore.
 //
 // Deprecated: Attribute updatePaths has been deprecated in v1.139.0+ and you do not need to set it anymore.
 func (o EcsBackupPlanOutput) UpdatePaths() pulumi.BoolPtrOutput {

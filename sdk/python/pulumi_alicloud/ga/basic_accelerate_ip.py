@@ -65,10 +65,10 @@ class _BasicAccelerateIpState:
         """
         Input properties used for looking up and filtering BasicAccelerateIp resources.
 
-        :param pulumi.Input[_builtins.str] accelerate_ip_address: The address of the Basic Accelerate IP.
+        :param pulumi.Input[_builtins.str] accelerate_ip_address: (String) The address of the Basic Accelerate IP.
         :param pulumi.Input[_builtins.str] accelerator_id: The ID of the Basic GA instance.
         :param pulumi.Input[_builtins.str] ip_set_id: The ID of the Basic Ip Set.
-        :param pulumi.Input[_builtins.str] status: The status of the Basic Accelerate IP instance.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Basic Accelerate IP instance.
         """
         if accelerate_ip_address is not None:
             pulumi.set(__self__, "accelerate_ip_address", accelerate_ip_address)
@@ -83,7 +83,7 @@ class _BasicAccelerateIpState:
     @pulumi.getter(name="accelerateIpAddress")
     def accelerate_ip_address(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The address of the Basic Accelerate IP.
+        (String) The address of the Basic Accelerate IP.
         """
         return pulumi.get(self, "accelerate_ip_address")
 
@@ -119,7 +119,7 @@ class _BasicAccelerateIpState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the Basic Accelerate IP instance.
+        (String) The status of the Basic Accelerate IP instance.
         """
         return pulumi.get(self, "status")
 
@@ -297,10 +297,10 @@ class BasicAccelerateIp(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] accelerate_ip_address: The address of the Basic Accelerate IP.
+        :param pulumi.Input[_builtins.str] accelerate_ip_address: (String) The address of the Basic Accelerate IP.
         :param pulumi.Input[_builtins.str] accelerator_id: The ID of the Basic GA instance.
         :param pulumi.Input[_builtins.str] ip_set_id: The ID of the Basic Ip Set.
-        :param pulumi.Input[_builtins.str] status: The status of the Basic Accelerate IP instance.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Basic Accelerate IP instance.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -330,7 +330,7 @@ class BasicAccelerateIp(pulumi.CustomResource):
     @pulumi.getter(name="accelerateIpAddress")
     def accelerate_ip_address(self) -> pulumi.Output[_builtins.str]:
         """
-        The address of the Basic Accelerate IP.
+        (String) The address of the Basic Accelerate IP.
         """
         return pulumi.get(self, "accelerate_ip_address")
 
@@ -354,7 +354,7 @@ class BasicAccelerateIp(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the Basic Accelerate IP instance.
+        (String) The status of the Basic Accelerate IP instance.
         """
         return pulumi.get(self, "status")
 

@@ -18,91 +18,91 @@ namespace Pulumi.AliCloud.ActionTrail.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetInstancesInstanceAllowedListResult> AllowedLists;
         /// <summary>
-        /// The config the instance.
+        /// (String) The config the instance.
         /// </summary>
         public readonly string Config;
         /// <summary>
-        /// The create time of the instance.
+        /// (String) The create time of the instance.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The deployed type of the instance.
+        /// (String) The deployed type of the instance.
         /// </summary>
         public readonly int DeployType;
         /// <summary>
-        /// The disk size of the instance.
+        /// (Int) The disk size of the instance.
         /// </summary>
         public readonly int DiskSize;
         /// <summary>
-        /// The disk type of the instance. 0: efficient cloud disk , 1: SSD.
+        /// (Int) The disk type of the instance. 0: efficient cloud disk , 1: SSD.
         /// </summary>
         public readonly int DiskType;
         /// <summary>
-        /// The domain point of the instance.
+        /// (String) The domain point of the instance.
         /// </summary>
         public readonly string DomainEndpoint;
         /// <summary>
-        /// The peak bandwidth of the instance.
+        /// (Int) The peak bandwidth of the instance.
         /// </summary>
         public readonly int EipMax;
         /// <summary>
-        /// The endPoint to access the instance.
+        /// (String) The endPoint to access the instance.
         /// </summary>
         public readonly string EndPoint;
         /// <summary>
-        /// The expired time  of the instance.
+        /// (Int) The expired time  of the instance.
         /// </summary>
         public readonly int ExpiredTime;
         /// <summary>
-        /// ID of the instance.
+        /// (String) ID of the instance.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The peak value of io of the instance.
+        /// (Int) The peak value of io of the instance.
         /// </summary>
         public readonly int IoMax;
         /// <summary>
-        /// The msg retain of the instance.
+        /// (Int) The msg retain of the instance.
         /// </summary>
         public readonly int MsgRetain;
         /// <summary>
-        /// Name of the instance.
+        /// (String) Name of the instance.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The paid type of the instance.
+        /// (String) The paid type of the instance.
         /// </summary>
         public readonly string PaidType;
         /// <summary>
-        /// (Available in 1.194.0+) The number of partitions.
+        /// (Int, Available in 1.194.0+) The number of partitions.
         /// </summary>
         public readonly int PartitionNum;
         /// <summary>
-        /// The SASL domain point of the instance.
+        /// (String) The SASL domain point of the instance.
         /// </summary>
         public readonly string SaslDomainEndpoint;
         /// <summary>
-        /// The security group of the instance.
+        /// (String) The security group of the instance.
         /// </summary>
         public readonly string SecurityGroup;
         /// <summary>
-        /// The current status of the instance. -1: unknown status, 0: wait deploy, 1: initializing, 2: preparing, 3 starting, 5: in service, 7: wait upgrade, 8: upgrading, 10: released, 15: freeze, 101: deploy error, 102: upgrade error.
+        /// (Int) The current status of the instance. -1: unknown status, 0: wait deploy, 1: initializing, 2: preparing, 3 starting, 5: in service, 7: wait upgrade, 8: upgrading, 10: released, 15: freeze, 101: deploy error, 102: upgrade error.
         /// </summary>
         public readonly int ServiceStatus;
         /// <summary>
-        /// The kafka openSource version of the instance.
+        /// (String) The kafka openSource version of the instance.
         /// </summary>
         public readonly string ServiceVersion;
         /// <summary>
-        /// The spec type of the instance.
+        /// (String) The spec type of the instance.
         /// </summary>
         public readonly string SpecType;
         /// <summary>
-        /// The SSL domain point of the instance.
+        /// (String) The SSL domain point of the instance.
         /// </summary>
         public readonly string SslDomainEndpoint;
         /// <summary>
-        /// The SSL end point of the instance.
+        /// (String) The SSL end point of the instance.
         /// </summary>
         public readonly string SslEndPoint;
         /// <summary>
@@ -110,7 +110,7 @@ namespace Pulumi.AliCloud.ActionTrail.Outputs
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
         /// <summary>
-        /// The max num of topic can be create of the instance.
+        /// (Int) The max num of topic can be create of the instance.
         /// </summary>
         public readonly int TopicQuota;
         /// <summary>
@@ -118,15 +118,15 @@ namespace Pulumi.AliCloud.ActionTrail.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetInstancesInstanceUpgradeServiceDetailInfoResult> UpgradeServiceDetailInfos;
         /// <summary>
-        /// The ID of attaching VPC to instance.
+        /// (String) The ID of attaching VPC to instance.
         /// </summary>
         public readonly string VpcId;
         /// <summary>
-        /// The ID of attaching vswitch to instance.
+        /// (String) The ID of attaching vswitch to instance.
         /// </summary>
         public readonly string VswitchId;
         /// <summary>
-        /// The ID of attaching zone to instance.
+        /// (String) The ID of attaching zone to instance.
         /// </summary>
         public readonly string ZoneId;
 

@@ -46,7 +46,7 @@ public final class GroupPolicyAttachmentState extends com.pulumi.resources.Resou
     }
 
     /**
-     * Policy type.
+     * Policy type. Valid values: `System`, `Custom`.
      * - Custom: Custom policy.
      * - System: System policy.
      * 
@@ -55,7 +55,7 @@ public final class GroupPolicyAttachmentState extends com.pulumi.resources.Resou
     private @Nullable Output<String> policyType;
 
     /**
-     * @return Policy type.
+     * @return Policy type. Valid values: `System`, `Custom`.
      * - Custom: Custom policy.
      * - System: System policy.
      * 
@@ -133,7 +133,7 @@ public final class GroupPolicyAttachmentState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param policyType Policy type.
+         * @param policyType Policy type. Valid values: `System`, `Custom`.
          * - Custom: Custom policy.
          * - System: System policy.
          * 
@@ -146,7 +146,7 @@ public final class GroupPolicyAttachmentState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param policyType Policy type.
+         * @param policyType Policy type. Valid values: `System`, `Custom`.
          * - Custom: Custom policy.
          * - System: System policy.
          * 

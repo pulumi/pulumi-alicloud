@@ -15,18 +15,18 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetDomainConfigsResult {
     /**
-     * @return The ID of the feature configuration.
+     * @return (String) The ID of the feature configuration.
      * 
      */
     private @Nullable String configId;
     /**
-     * @return A list of Domain Configs. Each element contains the following attributes:
+     * @return A list of Domain Configs.
      * 
      */
     private List<GetDomainConfigsConfig> configs;
     private String domainName;
     /**
-     * @return The name of the feature.
+     * @return (String) The name of the feature.
      * 
      */
     private @Nullable String functionName;
@@ -38,27 +38,27 @@ public final class GetDomainConfigsResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Domain Config names.
+     * @return (List) A list of Domain Config names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The status of the configuration.
+     * @return (String) The status of the configuration.
      * 
      */
     private @Nullable String status;
 
     private GetDomainConfigsResult() {}
     /**
-     * @return The ID of the feature configuration.
+     * @return (String) The ID of the feature configuration.
      * 
      */
     public Optional<String> configId() {
         return Optional.ofNullable(this.configId);
     }
     /**
-     * @return A list of Domain Configs. Each element contains the following attributes:
+     * @return A list of Domain Configs.
      * 
      */
     public List<GetDomainConfigsConfig> configs() {
@@ -68,7 +68,7 @@ public final class GetDomainConfigsResult {
         return this.domainName;
     }
     /**
-     * @return The name of the feature.
+     * @return (String) The name of the feature.
      * 
      */
     public Optional<String> functionName() {
@@ -88,7 +88,7 @@ public final class GetDomainConfigsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Domain Config names.
+     * @return (List) A list of Domain Config names.
      * 
      */
     public List<String> names() {
@@ -98,7 +98,7 @@ public final class GetDomainConfigsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The status of the configuration.
+     * @return (String) The status of the configuration.
      * 
      */
     public Optional<String> status() {

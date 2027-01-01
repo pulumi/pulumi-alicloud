@@ -24,40 +24,9 @@ import * as utilities from "../utilities";
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform-example";
  * const example = alicloud.resourcemanager.getResourceGroups({});
- * const exampleGetZones = alicloud.getZones({
- *     availableResourceCreation: "Instance",
- * });
- * const exampleGetInstanceTypes = exampleGetZones.then(exampleGetZones => alicloud.ecs.getInstanceTypes({
- *     availabilityZone: exampleGetZones.zones?.[0]?.id,
- *     cpuCoreCount: 1,
- *     memorySize: 2,
- * }));
- * const exampleGetImages = alicloud.ecs.getImages({
- *     nameRegex: "^ubuntu_18.*64",
- *     owners: "system",
- * });
  * const exampleNetwork = new alicloud.vpc.Network("example", {
  *     vpcName: name,
  *     cidrBlock: "10.4.0.0/16",
- * });
- * const exampleSwitch = new alicloud.vpc.Switch("example", {
- *     vswitchName: name,
- *     cidrBlock: "10.4.0.0/16",
- *     vpcId: exampleNetwork.id,
- *     zoneId: exampleGetZones.then(exampleGetZones => exampleGetZones.zones?.[0]?.id),
- * });
- * const exampleSecurityGroup = new alicloud.ecs.SecurityGroup("example", {
- *     name: name,
- *     description: name,
- *     vpcId: exampleNetwork.id,
- * });
- * const exampleInstance = new alicloud.ecs.Instance("example", {
- *     availabilityZone: exampleGetZones.then(exampleGetZones => exampleGetZones.zones?.[0]?.id),
- *     instanceName: name,
- *     imageId: exampleGetImages.then(exampleGetImages => exampleGetImages.images?.[0]?.id),
- *     instanceType: exampleGetInstanceTypes.then(exampleGetInstanceTypes => exampleGetInstanceTypes.instanceTypes?.[0]?.id),
- *     securityGroups: [exampleSecurityGroup.id],
- *     vswitchId: exampleSwitch.id,
  * });
  * const exampleServerGroup = new alicloud.alb.ServerGroup("example", {
  *     protocol: "HTTP",
@@ -87,14 +56,6 @@ import * as utilities from "../utilities";
  *         healthyThreshold: 3,
  *         unhealthyThreshold: 3,
  *     },
- *     servers: [{
- *         description: name,
- *         port: 80,
- *         serverId: exampleInstance.id,
- *         serverIp: exampleInstance.privateIp,
- *         serverType: "Ecs",
- *         weight: 10,
- *     }],
  *     tags: {
  *         Created: "TF",
  *     },
@@ -155,7 +116,7 @@ export class ServerGroup extends pulumi.CustomResource {
      */
     declare public readonly connectionDrainConfig: pulumi.Output<outputs.alb.ServerGroupConnectionDrainConfig>;
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -185,11 +146,11 @@ export class ServerGroup extends pulumi.CustomResource {
     /**
      * The backend protocol. Valid values:
      *
-     * *   `HTTP`: allows you to associate an HTTPS, HTTP, or QUIC listener with the server group. This is the default value.
+     * * `HTTP`: allows you to associate an HTTPS, HTTP, or QUIC listener with the server group. This is the default value.
      *
-     * *   `HTTPS`: allows you to associate HTTPS listeners with backend servers.
+     * * `HTTPS`: allows you to associate HTTPS listeners with backend servers.
      *
-     * *   `gRPC`: allows you to associate an HTTPS or QUIC listener with the server group.
+     * * `GRPC`: allows you to associate an HTTPS or QUIC listener with the server group.
      *
      * > **NOTE:**   You do not need to specify a backend protocol if you set `ServerGroupType` to `Fc`.
      */
@@ -199,13 +160,13 @@ export class ServerGroup extends pulumi.CustomResource {
      */
     declare public readonly resourceGroupId: pulumi.Output<string>;
     /**
-     * The scheduling algorithm. Valid values:
+     * The scheduling algorithm. Valid values: `Wrr`, `Wlc`, `Sch`, `Uch`.
      *
-     * *   `Wrr` (default): The weighted round-robin algorithm is used. Backend servers that have higher weights receive more requests than those that have lower weights.
+     * * `Wrr` (default): The weighted round-robin algorithm is used. Backend servers that have higher weights receive more requests than those that have lower weights.
      *
-     * *   `Wlc`: The weighted least connections algorithm is used. Requests are distributed based on the weights and the number of connections to backend servers. If two backend servers have the same weight, the backend server that has fewer connections is expected to receive more requests.
+     * * `Wlc`: The weighted least connections algorithm is used. Requests are distributed based on the weights and the number of connections to backend servers. If two backend servers have the same weight, the backend server that has fewer connections is expected to receive more requests.
      *
-     * *   `Sch`: The consistent hashing algorithm is used. Requests from the same source IP address are distributed to the same backend server.
+     * * `Sch`: The consistent hashing algorithm is used. Requests from the same source IP address are distributed to the same backend server.
      *
      * > **NOTE:**  This parameter takes effect when the `ServerGroupType` parameter is set to `Instance` or `Ip`.
      */
@@ -228,20 +189,24 @@ export class ServerGroup extends pulumi.CustomResource {
     declare public readonly servers: pulumi.Output<outputs.alb.ServerGroupServer[] | undefined>;
     /**
      * Only applicable to the ALB Ingress scenario, indicating the K8s Service name corresponding to the server group.
+     *
+     * > **NOTE:** ALB ignores an empty `ServiceName` in `UpdateServerGroupAttribute`. Because this attribute is `Computed`, removing `serviceName` from an existing configuration retains the current value; configure a new non-empty value to change it. An explicit `serviceName = ""` is rejected during planning.
      */
-    declare public readonly serviceName: pulumi.Output<string | undefined>;
+    declare public readonly serviceName: pulumi.Output<string>;
     /**
      * Slow start configuration. See `slowStartConfig` below.
      */
     declare public readonly slowStartConfig: pulumi.Output<outputs.alb.ServerGroupSlowStartConfig>;
     /**
-     * The status of the resource
+     * (String) The addition status of the backend server. Value:
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
-     * The configuration of health checks See `stickySessionConfig` below.
+     * The configuration of the session persistence. See `stickySessionConfig` below.
+     *
+     * > **NOTE:**  This parameter takes effect when the `serverGroupType` parameter is set to `Instance` or `Ip`. When the server group is created without this block, the Provider sends `StickySessionEnabled = false`. Because this attribute is `Computed`, removing the block from an existing configuration keeps the current value; set `stickySessionEnabled = false` to disable session persistence explicitly.
      */
-    declare public readonly stickySessionConfig: pulumi.Output<outputs.alb.ServerGroupStickySessionConfig | undefined>;
+    declare public readonly stickySessionConfig: pulumi.Output<outputs.alb.ServerGroupStickySessionConfig>;
     /**
      * The creation time of the resource
      */
@@ -339,7 +304,7 @@ export interface ServerGroupState {
      */
     connectionDrainConfig?: pulumi.Input<inputs.alb.ServerGroupConnectionDrainConfig | undefined>;
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -369,11 +334,11 @@ export interface ServerGroupState {
     /**
      * The backend protocol. Valid values:
      *
-     * *   `HTTP`: allows you to associate an HTTPS, HTTP, or QUIC listener with the server group. This is the default value.
+     * * `HTTP`: allows you to associate an HTTPS, HTTP, or QUIC listener with the server group. This is the default value.
      *
-     * *   `HTTPS`: allows you to associate HTTPS listeners with backend servers.
+     * * `HTTPS`: allows you to associate HTTPS listeners with backend servers.
      *
-     * *   `gRPC`: allows you to associate an HTTPS or QUIC listener with the server group.
+     * * `GRPC`: allows you to associate an HTTPS or QUIC listener with the server group.
      *
      * > **NOTE:**   You do not need to specify a backend protocol if you set `ServerGroupType` to `Fc`.
      */
@@ -383,13 +348,13 @@ export interface ServerGroupState {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The scheduling algorithm. Valid values:
+     * The scheduling algorithm. Valid values: `Wrr`, `Wlc`, `Sch`, `Uch`.
      *
-     * *   `Wrr` (default): The weighted round-robin algorithm is used. Backend servers that have higher weights receive more requests than those that have lower weights.
+     * * `Wrr` (default): The weighted round-robin algorithm is used. Backend servers that have higher weights receive more requests than those that have lower weights.
      *
-     * *   `Wlc`: The weighted least connections algorithm is used. Requests are distributed based on the weights and the number of connections to backend servers. If two backend servers have the same weight, the backend server that has fewer connections is expected to receive more requests.
+     * * `Wlc`: The weighted least connections algorithm is used. Requests are distributed based on the weights and the number of connections to backend servers. If two backend servers have the same weight, the backend server that has fewer connections is expected to receive more requests.
      *
-     * *   `Sch`: The consistent hashing algorithm is used. Requests from the same source IP address are distributed to the same backend server.
+     * * `Sch`: The consistent hashing algorithm is used. Requests from the same source IP address are distributed to the same backend server.
      *
      * > **NOTE:**  This parameter takes effect when the `ServerGroupType` parameter is set to `Instance` or `Ip`.
      */
@@ -412,6 +377,8 @@ export interface ServerGroupState {
     servers?: pulumi.Input<pulumi.Input<inputs.alb.ServerGroupServer>[] | undefined>;
     /**
      * Only applicable to the ALB Ingress scenario, indicating the K8s Service name corresponding to the server group.
+     *
+     * > **NOTE:** ALB ignores an empty `ServiceName` in `UpdateServerGroupAttribute`. Because this attribute is `Computed`, removing `serviceName` from an existing configuration retains the current value; configure a new non-empty value to change it. An explicit `serviceName = ""` is rejected during planning.
      */
     serviceName?: pulumi.Input<string | undefined>;
     /**
@@ -419,11 +386,13 @@ export interface ServerGroupState {
      */
     slowStartConfig?: pulumi.Input<inputs.alb.ServerGroupSlowStartConfig | undefined>;
     /**
-     * The status of the resource
+     * (String) The addition status of the backend server. Value:
      */
     status?: pulumi.Input<string | undefined>;
     /**
-     * The configuration of health checks See `stickySessionConfig` below.
+     * The configuration of the session persistence. See `stickySessionConfig` below.
+     *
+     * > **NOTE:**  This parameter takes effect when the `serverGroupType` parameter is set to `Instance` or `Ip`. When the server group is created without this block, the Provider sends `StickySessionEnabled = false`. Because this attribute is `Computed`, removing the block from an existing configuration keeps the current value; set `stickySessionEnabled = false` to disable session persistence explicitly.
      */
     stickySessionConfig?: pulumi.Input<inputs.alb.ServerGroupStickySessionConfig | undefined>;
     /**
@@ -481,11 +450,11 @@ export interface ServerGroupArgs {
     /**
      * The backend protocol. Valid values:
      *
-     * *   `HTTP`: allows you to associate an HTTPS, HTTP, or QUIC listener with the server group. This is the default value.
+     * * `HTTP`: allows you to associate an HTTPS, HTTP, or QUIC listener with the server group. This is the default value.
      *
-     * *   `HTTPS`: allows you to associate HTTPS listeners with backend servers.
+     * * `HTTPS`: allows you to associate HTTPS listeners with backend servers.
      *
-     * *   `gRPC`: allows you to associate an HTTPS or QUIC listener with the server group.
+     * * `GRPC`: allows you to associate an HTTPS or QUIC listener with the server group.
      *
      * > **NOTE:**   You do not need to specify a backend protocol if you set `ServerGroupType` to `Fc`.
      */
@@ -495,13 +464,13 @@ export interface ServerGroupArgs {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The scheduling algorithm. Valid values:
+     * The scheduling algorithm. Valid values: `Wrr`, `Wlc`, `Sch`, `Uch`.
      *
-     * *   `Wrr` (default): The weighted round-robin algorithm is used. Backend servers that have higher weights receive more requests than those that have lower weights.
+     * * `Wrr` (default): The weighted round-robin algorithm is used. Backend servers that have higher weights receive more requests than those that have lower weights.
      *
-     * *   `Wlc`: The weighted least connections algorithm is used. Requests are distributed based on the weights and the number of connections to backend servers. If two backend servers have the same weight, the backend server that has fewer connections is expected to receive more requests.
+     * * `Wlc`: The weighted least connections algorithm is used. Requests are distributed based on the weights and the number of connections to backend servers. If two backend servers have the same weight, the backend server that has fewer connections is expected to receive more requests.
      *
-     * *   `Sch`: The consistent hashing algorithm is used. Requests from the same source IP address are distributed to the same backend server.
+     * * `Sch`: The consistent hashing algorithm is used. Requests from the same source IP address are distributed to the same backend server.
      *
      * > **NOTE:**  This parameter takes effect when the `ServerGroupType` parameter is set to `Instance` or `Ip`.
      */
@@ -524,6 +493,8 @@ export interface ServerGroupArgs {
     servers?: pulumi.Input<pulumi.Input<inputs.alb.ServerGroupServer>[] | undefined>;
     /**
      * Only applicable to the ALB Ingress scenario, indicating the K8s Service name corresponding to the server group.
+     *
+     * > **NOTE:** ALB ignores an empty `ServiceName` in `UpdateServerGroupAttribute`. Because this attribute is `Computed`, removing `serviceName` from an existing configuration retains the current value; configure a new non-empty value to change it. An explicit `serviceName = ""` is rejected during planning.
      */
     serviceName?: pulumi.Input<string | undefined>;
     /**
@@ -531,7 +502,9 @@ export interface ServerGroupArgs {
      */
     slowStartConfig?: pulumi.Input<inputs.alb.ServerGroupSlowStartConfig | undefined>;
     /**
-     * The configuration of health checks See `stickySessionConfig` below.
+     * The configuration of the session persistence. See `stickySessionConfig` below.
+     *
+     * > **NOTE:**  This parameter takes effect when the `serverGroupType` parameter is set to `Instance` or `Ip`. When the server group is created without this block, the Provider sends `StickySessionEnabled = false`. Because this attribute is `Computed`, removing the block from an existing configuration keeps the current value; set `stickySessionEnabled = false` to disable session persistence explicitly.
      */
     stickySessionConfig?: pulumi.Input<inputs.alb.ServerGroupStickySessionConfig | undefined>;
     /**

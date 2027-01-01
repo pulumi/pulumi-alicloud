@@ -41,20 +41,32 @@ class DdosCooInstanceArgs:
 
         :param pulumi.Input[_builtins.str] domain_count: Domain retransmission rule count of the instance. At least 50. Increase 5 per step, such as 55, 60, 65. Only support upgrade.
         :param pulumi.Input[_builtins.str] port_count: Port retransmission rule count of the instance. At least 50. Increase 5 per step, such as 55, 60, 65. Only support upgrade.
-        :param pulumi.Input[_builtins.str] address_type: The IP version of the IP address. Default value: `Ipv4`. Valid values: `Ipv4`, `Ipv6`. **NOTE:** `address_type` is valid only when `product_type` is set to `ddoscoo` or `ddoscoo_intl`.
-        :param pulumi.Input[_builtins.str] bandwidth: Elastic defend bandwidth of the instance. This value must be larger than the base defend bandwidth. Valid values: `30`, `60`, `100`, `300`, `400`, `500`, `600`. The unit is Gbps. Only support upgrade. **NOTE:** `bandwidth` is valid only when `product_type` is set to `ddoscoo` or `ddoscoo_intl`.
+        :param pulumi.Input[_builtins.str] address_type: The IP version of the IP address. Default value: `Ipv4`. Valid values: `Ipv4`, `Ipv6`.
+               
+               > **NOTE:** `address_type` is valid only when `product_type` is set to `ddoscoo` or `ddoscoo_intl`.
+        :param pulumi.Input[_builtins.str] bandwidth: Elastic defend bandwidth of the instance. This value must be larger than the base defend bandwidth. Valid values: `30`, `60`, `100`, `300`, `400`, `500`, `600`. The unit is Gbps. Only support upgrade.
+               
+               > **NOTE:** `bandwidth` is valid only when `product_type` is set to `ddoscoo` or `ddoscoo_intl`.
         :param pulumi.Input[_builtins.str] bandwidth_mode: The mitigation plan of the instance. Valid values:
-        :param pulumi.Input[_builtins.str] base_bandwidth: Base defend bandwidth of the instance. Valid values: `30`, `60`, `100`, `300`, `400`, `500`, `600`. The unit is Gbps. Only support upgrade. **NOTE:** `base_bandwidth` is valid only when `product_type` is set to `ddoscoo` or `ddoscoo_intl`.
+        :param pulumi.Input[_builtins.str] base_bandwidth: Base defend bandwidth of the instance. Valid values: `30`, `60`, `100`, `300`, `400`, `500`, `600`. The unit is Gbps. Only support upgrade.
+               
+               > **NOTE:** `base_bandwidth` is valid only when `product_type` is set to `ddoscoo` or `ddoscoo_intl`.
         :param pulumi.Input[_builtins.str] edition_sale: The mitigation plan of the instance. Default value: `coop`. Valid values:
         :param pulumi.Input[_builtins.str] function_version: The function plan of the instance. Valid values:
         :param pulumi.Input[_builtins.str] modify_type: The type of modification. Valid values: `UPGRADE`, `DOWNGRADE`.
         :param pulumi.Input[_builtins.str] name: Name of the instance. This name can have a string of `1` to `64` characters.
-        :param pulumi.Input[_builtins.str] normal_bandwidth: The clean bandwidth provided by the instance. **NOTE:** `normal_bandwidth` is valid only when `product_type` is set to `ddosDip`. From version 1.248.0, `normal_bandwidth` can be modified.
-        :param pulumi.Input[_builtins.str] normal_qps: The clean QPS provided by the instance. **NOTE:** `normal_qps` is valid only when `product_type` is set to `ddosDip`. From version 1.248.0, `normal_qps` can be modified.
-        :param pulumi.Input[_builtins.int] period: The duration that you will buy DdosCoo instance (in month). Valid values: [1~9], `12`, `24`, `36`. Default value: `1`. At present, the provider does not support modify `period`.
+        :param pulumi.Input[_builtins.str] normal_bandwidth: The clean bandwidth provided by the instance.
+               
+               > **NOTE:** `normal_bandwidth` is valid only when `product_type` is set to `ddosDip`. From version 1.248.0, `normal_bandwidth` can be modified.
+        :param pulumi.Input[_builtins.str] normal_qps: The clean QPS provided by the instance.
+               
+               > **NOTE:** `normal_qps` is valid only when `product_type` is set to `ddosDip`. From version 1.248.0, `normal_qps` can be modified.
+        :param pulumi.Input[_builtins.int] period: The duration that you will buy DdosCoo instance (in month). Valid values: `1~9`, `12`, `24`, `36`. Default value: `1`. At present, the provider does not support modify `period`.
         :param pulumi.Input[_builtins.str] product_plan: The mitigation plan of the instance. Valid values:
         :param pulumi.Input[_builtins.str] product_type: The product type for purchasing DDOSCOO instances used to differ different account type. Default value: `ddoscoo`. Valid values:
-        :param pulumi.Input[_builtins.str] service_bandwidth: Business bandwidth of the instance. At leaset 100. Increased 100 per step, such as 100, 200, 300. The unit is Mbps. Only support upgrade. **NOTE:** `service_bandwidth` is valid only when `product_type` is set to `ddoscoo` or `ddoscoo_intl`.
+        :param pulumi.Input[_builtins.str] service_bandwidth: Business bandwidth of the instance. At leaset 100. Increased 100 per step, such as 100, 200, 300. The unit is Mbps. Only support upgrade.
+               
+               > **NOTE:** `service_bandwidth` is valid only when `product_type` is set to `ddoscoo` or `ddoscoo_intl`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         """
         pulumi.set(__self__, "domain_count", domain_count)
@@ -118,7 +130,9 @@ class DdosCooInstanceArgs:
     @pulumi.getter(name="addressType")
     def address_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The IP version of the IP address. Default value: `Ipv4`. Valid values: `Ipv4`, `Ipv6`. **NOTE:** `address_type` is valid only when `product_type` is set to `ddoscoo` or `ddoscoo_intl`.
+        The IP version of the IP address. Default value: `Ipv4`. Valid values: `Ipv4`, `Ipv6`.
+
+        > **NOTE:** `address_type` is valid only when `product_type` is set to `ddoscoo` or `ddoscoo_intl`.
         """
         return pulumi.get(self, "address_type")
 
@@ -130,7 +144,9 @@ class DdosCooInstanceArgs:
     @pulumi.getter
     def bandwidth(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Elastic defend bandwidth of the instance. This value must be larger than the base defend bandwidth. Valid values: `30`, `60`, `100`, `300`, `400`, `500`, `600`. The unit is Gbps. Only support upgrade. **NOTE:** `bandwidth` is valid only when `product_type` is set to `ddoscoo` or `ddoscoo_intl`.
+        Elastic defend bandwidth of the instance. This value must be larger than the base defend bandwidth. Valid values: `30`, `60`, `100`, `300`, `400`, `500`, `600`. The unit is Gbps. Only support upgrade.
+
+        > **NOTE:** `bandwidth` is valid only when `product_type` is set to `ddoscoo` or `ddoscoo_intl`.
         """
         return pulumi.get(self, "bandwidth")
 
@@ -154,7 +170,9 @@ class DdosCooInstanceArgs:
     @pulumi.getter(name="baseBandwidth")
     def base_bandwidth(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Base defend bandwidth of the instance. Valid values: `30`, `60`, `100`, `300`, `400`, `500`, `600`. The unit is Gbps. Only support upgrade. **NOTE:** `base_bandwidth` is valid only when `product_type` is set to `ddoscoo` or `ddoscoo_intl`.
+        Base defend bandwidth of the instance. Valid values: `30`, `60`, `100`, `300`, `400`, `500`, `600`. The unit is Gbps. Only support upgrade.
+
+        > **NOTE:** `base_bandwidth` is valid only when `product_type` is set to `ddoscoo` or `ddoscoo_intl`.
         """
         return pulumi.get(self, "base_bandwidth")
 
@@ -214,7 +232,9 @@ class DdosCooInstanceArgs:
     @pulumi.getter(name="normalBandwidth")
     def normal_bandwidth(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The clean bandwidth provided by the instance. **NOTE:** `normal_bandwidth` is valid only when `product_type` is set to `ddosDip`. From version 1.248.0, `normal_bandwidth` can be modified.
+        The clean bandwidth provided by the instance.
+
+        > **NOTE:** `normal_bandwidth` is valid only when `product_type` is set to `ddosDip`. From version 1.248.0, `normal_bandwidth` can be modified.
         """
         return pulumi.get(self, "normal_bandwidth")
 
@@ -226,7 +246,9 @@ class DdosCooInstanceArgs:
     @pulumi.getter(name="normalQps")
     def normal_qps(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The clean QPS provided by the instance. **NOTE:** `normal_qps` is valid only when `product_type` is set to `ddosDip`. From version 1.248.0, `normal_qps` can be modified.
+        The clean QPS provided by the instance.
+
+        > **NOTE:** `normal_qps` is valid only when `product_type` is set to `ddosDip`. From version 1.248.0, `normal_qps` can be modified.
         """
         return pulumi.get(self, "normal_qps")
 
@@ -238,7 +260,7 @@ class DdosCooInstanceArgs:
     @pulumi.getter
     def period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The duration that you will buy DdosCoo instance (in month). Valid values: [1~9], `12`, `24`, `36`. Default value: `1`. At present, the provider does not support modify `period`.
+        The duration that you will buy DdosCoo instance (in month). Valid values: `1~9`, `12`, `24`, `36`. Default value: `1`. At present, the provider does not support modify `period`.
         """
         return pulumi.get(self, "period")
 
@@ -274,7 +296,9 @@ class DdosCooInstanceArgs:
     @pulumi.getter(name="serviceBandwidth")
     def service_bandwidth(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Business bandwidth of the instance. At leaset 100. Increased 100 per step, such as 100, 200, 300. The unit is Mbps. Only support upgrade. **NOTE:** `service_bandwidth` is valid only when `product_type` is set to `ddoscoo` or `ddoscoo_intl`.
+        Business bandwidth of the instance. At leaset 100. Increased 100 per step, such as 100, 200, 300. The unit is Mbps. Only support upgrade.
+
+        > **NOTE:** `service_bandwidth` is valid only when `product_type` is set to `ddoscoo` or `ddoscoo_intl`.
         """
         return pulumi.get(self, "service_bandwidth")
 
@@ -321,25 +345,37 @@ class _DdosCooInstanceState:
         """
         Input properties used for looking up and filtering DdosCooInstance resources.
 
-        :param pulumi.Input[_builtins.str] address_type: The IP version of the IP address. Default value: `Ipv4`. Valid values: `Ipv4`, `Ipv6`. **NOTE:** `address_type` is valid only when `product_type` is set to `ddoscoo` or `ddoscoo_intl`.
-        :param pulumi.Input[_builtins.str] bandwidth: Elastic defend bandwidth of the instance. This value must be larger than the base defend bandwidth. Valid values: `30`, `60`, `100`, `300`, `400`, `500`, `600`. The unit is Gbps. Only support upgrade. **NOTE:** `bandwidth` is valid only when `product_type` is set to `ddoscoo` or `ddoscoo_intl`.
+        :param pulumi.Input[_builtins.str] address_type: The IP version of the IP address. Default value: `Ipv4`. Valid values: `Ipv4`, `Ipv6`.
+               
+               > **NOTE:** `address_type` is valid only when `product_type` is set to `ddoscoo` or `ddoscoo_intl`.
+        :param pulumi.Input[_builtins.str] bandwidth: Elastic defend bandwidth of the instance. This value must be larger than the base defend bandwidth. Valid values: `30`, `60`, `100`, `300`, `400`, `500`, `600`. The unit is Gbps. Only support upgrade.
+               
+               > **NOTE:** `bandwidth` is valid only when `product_type` is set to `ddoscoo` or `ddoscoo_intl`.
         :param pulumi.Input[_builtins.str] bandwidth_mode: The mitigation plan of the instance. Valid values:
-        :param pulumi.Input[_builtins.str] base_bandwidth: Base defend bandwidth of the instance. Valid values: `30`, `60`, `100`, `300`, `400`, `500`, `600`. The unit is Gbps. Only support upgrade. **NOTE:** `base_bandwidth` is valid only when `product_type` is set to `ddoscoo` or `ddoscoo_intl`.
-        :param pulumi.Input[_builtins.int] create_time: (Available since v1.248.0) The time when the instance was created.
+        :param pulumi.Input[_builtins.str] base_bandwidth: Base defend bandwidth of the instance. Valid values: `30`, `60`, `100`, `300`, `400`, `500`, `600`. The unit is Gbps. Only support upgrade.
+               
+               > **NOTE:** `base_bandwidth` is valid only when `product_type` is set to `ddoscoo` or `ddoscoo_intl`.
+        :param pulumi.Input[_builtins.int] create_time: (Int, Available since v1.248.0) The time when the instance was created.
         :param pulumi.Input[_builtins.str] domain_count: Domain retransmission rule count of the instance. At least 50. Increase 5 per step, such as 55, 60, 65. Only support upgrade.
         :param pulumi.Input[_builtins.str] edition_sale: The mitigation plan of the instance. Default value: `coop`. Valid values:
         :param pulumi.Input[_builtins.str] function_version: The function plan of the instance. Valid values:
-        :param pulumi.Input[_builtins.str] ip: (Available since v1.212.0) The IP address of the Instance.
+        :param pulumi.Input[_builtins.str] ip: (String, Available since v1.212.0) The IP address of the Instance.
         :param pulumi.Input[_builtins.str] modify_type: The type of modification. Valid values: `UPGRADE`, `DOWNGRADE`.
         :param pulumi.Input[_builtins.str] name: Name of the instance. This name can have a string of `1` to `64` characters.
-        :param pulumi.Input[_builtins.str] normal_bandwidth: The clean bandwidth provided by the instance. **NOTE:** `normal_bandwidth` is valid only when `product_type` is set to `ddosDip`. From version 1.248.0, `normal_bandwidth` can be modified.
-        :param pulumi.Input[_builtins.str] normal_qps: The clean QPS provided by the instance. **NOTE:** `normal_qps` is valid only when `product_type` is set to `ddosDip`. From version 1.248.0, `normal_qps` can be modified.
-        :param pulumi.Input[_builtins.int] period: The duration that you will buy DdosCoo instance (in month). Valid values: [1~9], `12`, `24`, `36`. Default value: `1`. At present, the provider does not support modify `period`.
+        :param pulumi.Input[_builtins.str] normal_bandwidth: The clean bandwidth provided by the instance.
+               
+               > **NOTE:** `normal_bandwidth` is valid only when `product_type` is set to `ddosDip`. From version 1.248.0, `normal_bandwidth` can be modified.
+        :param pulumi.Input[_builtins.str] normal_qps: The clean QPS provided by the instance.
+               
+               > **NOTE:** `normal_qps` is valid only when `product_type` is set to `ddosDip`. From version 1.248.0, `normal_qps` can be modified.
+        :param pulumi.Input[_builtins.int] period: The duration that you will buy DdosCoo instance (in month). Valid values: `1~9`, `12`, `24`, `36`. Default value: `1`. At present, the provider does not support modify `period`.
         :param pulumi.Input[_builtins.str] port_count: Port retransmission rule count of the instance. At least 50. Increase 5 per step, such as 55, 60, 65. Only support upgrade.
         :param pulumi.Input[_builtins.str] product_plan: The mitigation plan of the instance. Valid values:
         :param pulumi.Input[_builtins.str] product_type: The product type for purchasing DDOSCOO instances used to differ different account type. Default value: `ddoscoo`. Valid values:
-        :param pulumi.Input[_builtins.str] service_bandwidth: Business bandwidth of the instance. At leaset 100. Increased 100 per step, such as 100, 200, 300. The unit is Mbps. Only support upgrade. **NOTE:** `service_bandwidth` is valid only when `product_type` is set to `ddoscoo` or `ddoscoo_intl`.
-        :param pulumi.Input[_builtins.int] status: (Available since v1.248.0) The status of the instance.
+        :param pulumi.Input[_builtins.str] service_bandwidth: Business bandwidth of the instance. At leaset 100. Increased 100 per step, such as 100, 200, 300. The unit is Mbps. Only support upgrade.
+               
+               > **NOTE:** `service_bandwidth` is valid only when `product_type` is set to `ddoscoo` or `ddoscoo_intl`.
+        :param pulumi.Input[_builtins.int] status: (Int, Available since v1.248.0) The status of the instance.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         """
         if address_type is not None:
@@ -387,7 +423,9 @@ class _DdosCooInstanceState:
     @pulumi.getter(name="addressType")
     def address_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The IP version of the IP address. Default value: `Ipv4`. Valid values: `Ipv4`, `Ipv6`. **NOTE:** `address_type` is valid only when `product_type` is set to `ddoscoo` or `ddoscoo_intl`.
+        The IP version of the IP address. Default value: `Ipv4`. Valid values: `Ipv4`, `Ipv6`.
+
+        > **NOTE:** `address_type` is valid only when `product_type` is set to `ddoscoo` or `ddoscoo_intl`.
         """
         return pulumi.get(self, "address_type")
 
@@ -399,7 +437,9 @@ class _DdosCooInstanceState:
     @pulumi.getter
     def bandwidth(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Elastic defend bandwidth of the instance. This value must be larger than the base defend bandwidth. Valid values: `30`, `60`, `100`, `300`, `400`, `500`, `600`. The unit is Gbps. Only support upgrade. **NOTE:** `bandwidth` is valid only when `product_type` is set to `ddoscoo` or `ddoscoo_intl`.
+        Elastic defend bandwidth of the instance. This value must be larger than the base defend bandwidth. Valid values: `30`, `60`, `100`, `300`, `400`, `500`, `600`. The unit is Gbps. Only support upgrade.
+
+        > **NOTE:** `bandwidth` is valid only when `product_type` is set to `ddoscoo` or `ddoscoo_intl`.
         """
         return pulumi.get(self, "bandwidth")
 
@@ -423,7 +463,9 @@ class _DdosCooInstanceState:
     @pulumi.getter(name="baseBandwidth")
     def base_bandwidth(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Base defend bandwidth of the instance. Valid values: `30`, `60`, `100`, `300`, `400`, `500`, `600`. The unit is Gbps. Only support upgrade. **NOTE:** `base_bandwidth` is valid only when `product_type` is set to `ddoscoo` or `ddoscoo_intl`.
+        Base defend bandwidth of the instance. Valid values: `30`, `60`, `100`, `300`, `400`, `500`, `600`. The unit is Gbps. Only support upgrade.
+
+        > **NOTE:** `base_bandwidth` is valid only when `product_type` is set to `ddoscoo` or `ddoscoo_intl`.
         """
         return pulumi.get(self, "base_bandwidth")
 
@@ -435,7 +477,7 @@ class _DdosCooInstanceState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        (Available since v1.248.0) The time when the instance was created.
+        (Int, Available since v1.248.0) The time when the instance was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -483,7 +525,7 @@ class _DdosCooInstanceState:
     @pulumi.getter
     def ip(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.212.0) The IP address of the Instance.
+        (String, Available since v1.212.0) The IP address of the Instance.
         """
         return pulumi.get(self, "ip")
 
@@ -519,7 +561,9 @@ class _DdosCooInstanceState:
     @pulumi.getter(name="normalBandwidth")
     def normal_bandwidth(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The clean bandwidth provided by the instance. **NOTE:** `normal_bandwidth` is valid only when `product_type` is set to `ddosDip`. From version 1.248.0, `normal_bandwidth` can be modified.
+        The clean bandwidth provided by the instance.
+
+        > **NOTE:** `normal_bandwidth` is valid only when `product_type` is set to `ddosDip`. From version 1.248.0, `normal_bandwidth` can be modified.
         """
         return pulumi.get(self, "normal_bandwidth")
 
@@ -531,7 +575,9 @@ class _DdosCooInstanceState:
     @pulumi.getter(name="normalQps")
     def normal_qps(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The clean QPS provided by the instance. **NOTE:** `normal_qps` is valid only when `product_type` is set to `ddosDip`. From version 1.248.0, `normal_qps` can be modified.
+        The clean QPS provided by the instance.
+
+        > **NOTE:** `normal_qps` is valid only when `product_type` is set to `ddosDip`. From version 1.248.0, `normal_qps` can be modified.
         """
         return pulumi.get(self, "normal_qps")
 
@@ -543,7 +589,7 @@ class _DdosCooInstanceState:
     @pulumi.getter
     def period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The duration that you will buy DdosCoo instance (in month). Valid values: [1~9], `12`, `24`, `36`. Default value: `1`. At present, the provider does not support modify `period`.
+        The duration that you will buy DdosCoo instance (in month). Valid values: `1~9`, `12`, `24`, `36`. Default value: `1`. At present, the provider does not support modify `period`.
         """
         return pulumi.get(self, "period")
 
@@ -591,7 +637,9 @@ class _DdosCooInstanceState:
     @pulumi.getter(name="serviceBandwidth")
     def service_bandwidth(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Business bandwidth of the instance. At leaset 100. Increased 100 per step, such as 100, 200, 300. The unit is Mbps. Only support upgrade. **NOTE:** `service_bandwidth` is valid only when `product_type` is set to `ddoscoo` or `ddoscoo_intl`.
+        Business bandwidth of the instance. At leaset 100. Increased 100 per step, such as 100, 200, 300. The unit is Mbps. Only support upgrade.
+
+        > **NOTE:** `service_bandwidth` is valid only when `product_type` is set to `ddoscoo` or `ddoscoo_intl`.
         """
         return pulumi.get(self, "service_bandwidth")
 
@@ -603,7 +651,7 @@ class _DdosCooInstanceState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        (Available since v1.248.0) The status of the instance.
+        (Int, Available since v1.248.0) The status of the instance.
         """
         return pulumi.get(self, "status")
 
@@ -659,6 +707,8 @@ class DdosCooInstance(pulumi.CustomResource):
 
         > **NOTE:** From version 1.214.0, if `product_type` is set to `ddoscoo` or `ddoscoo_intl`, the provider `region` should be set to `cn-hangzhou`, and if `product_type` is set to `ddosDip`, the provider `region` should be set to `ap-southeast-1`.
 
+        > **NOTE:** Destroying a `Subscription` instance fails with an error since v2.1.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
+
         ## Example Usage
 
         Basic Usage
@@ -695,22 +745,34 @@ class DdosCooInstance(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] address_type: The IP version of the IP address. Default value: `Ipv4`. Valid values: `Ipv4`, `Ipv6`. **NOTE:** `address_type` is valid only when `product_type` is set to `ddoscoo` or `ddoscoo_intl`.
-        :param pulumi.Input[_builtins.str] bandwidth: Elastic defend bandwidth of the instance. This value must be larger than the base defend bandwidth. Valid values: `30`, `60`, `100`, `300`, `400`, `500`, `600`. The unit is Gbps. Only support upgrade. **NOTE:** `bandwidth` is valid only when `product_type` is set to `ddoscoo` or `ddoscoo_intl`.
+        :param pulumi.Input[_builtins.str] address_type: The IP version of the IP address. Default value: `Ipv4`. Valid values: `Ipv4`, `Ipv6`.
+               
+               > **NOTE:** `address_type` is valid only when `product_type` is set to `ddoscoo` or `ddoscoo_intl`.
+        :param pulumi.Input[_builtins.str] bandwidth: Elastic defend bandwidth of the instance. This value must be larger than the base defend bandwidth. Valid values: `30`, `60`, `100`, `300`, `400`, `500`, `600`. The unit is Gbps. Only support upgrade.
+               
+               > **NOTE:** `bandwidth` is valid only when `product_type` is set to `ddoscoo` or `ddoscoo_intl`.
         :param pulumi.Input[_builtins.str] bandwidth_mode: The mitigation plan of the instance. Valid values:
-        :param pulumi.Input[_builtins.str] base_bandwidth: Base defend bandwidth of the instance. Valid values: `30`, `60`, `100`, `300`, `400`, `500`, `600`. The unit is Gbps. Only support upgrade. **NOTE:** `base_bandwidth` is valid only when `product_type` is set to `ddoscoo` or `ddoscoo_intl`.
+        :param pulumi.Input[_builtins.str] base_bandwidth: Base defend bandwidth of the instance. Valid values: `30`, `60`, `100`, `300`, `400`, `500`, `600`. The unit is Gbps. Only support upgrade.
+               
+               > **NOTE:** `base_bandwidth` is valid only when `product_type` is set to `ddoscoo` or `ddoscoo_intl`.
         :param pulumi.Input[_builtins.str] domain_count: Domain retransmission rule count of the instance. At least 50. Increase 5 per step, such as 55, 60, 65. Only support upgrade.
         :param pulumi.Input[_builtins.str] edition_sale: The mitigation plan of the instance. Default value: `coop`. Valid values:
         :param pulumi.Input[_builtins.str] function_version: The function plan of the instance. Valid values:
         :param pulumi.Input[_builtins.str] modify_type: The type of modification. Valid values: `UPGRADE`, `DOWNGRADE`.
         :param pulumi.Input[_builtins.str] name: Name of the instance. This name can have a string of `1` to `64` characters.
-        :param pulumi.Input[_builtins.str] normal_bandwidth: The clean bandwidth provided by the instance. **NOTE:** `normal_bandwidth` is valid only when `product_type` is set to `ddosDip`. From version 1.248.0, `normal_bandwidth` can be modified.
-        :param pulumi.Input[_builtins.str] normal_qps: The clean QPS provided by the instance. **NOTE:** `normal_qps` is valid only when `product_type` is set to `ddosDip`. From version 1.248.0, `normal_qps` can be modified.
-        :param pulumi.Input[_builtins.int] period: The duration that you will buy DdosCoo instance (in month). Valid values: [1~9], `12`, `24`, `36`. Default value: `1`. At present, the provider does not support modify `period`.
+        :param pulumi.Input[_builtins.str] normal_bandwidth: The clean bandwidth provided by the instance.
+               
+               > **NOTE:** `normal_bandwidth` is valid only when `product_type` is set to `ddosDip`. From version 1.248.0, `normal_bandwidth` can be modified.
+        :param pulumi.Input[_builtins.str] normal_qps: The clean QPS provided by the instance.
+               
+               > **NOTE:** `normal_qps` is valid only when `product_type` is set to `ddosDip`. From version 1.248.0, `normal_qps` can be modified.
+        :param pulumi.Input[_builtins.int] period: The duration that you will buy DdosCoo instance (in month). Valid values: `1~9`, `12`, `24`, `36`. Default value: `1`. At present, the provider does not support modify `period`.
         :param pulumi.Input[_builtins.str] port_count: Port retransmission rule count of the instance. At least 50. Increase 5 per step, such as 55, 60, 65. Only support upgrade.
         :param pulumi.Input[_builtins.str] product_plan: The mitigation plan of the instance. Valid values:
         :param pulumi.Input[_builtins.str] product_type: The product type for purchasing DDOSCOO instances used to differ different account type. Default value: `ddoscoo`. Valid values:
-        :param pulumi.Input[_builtins.str] service_bandwidth: Business bandwidth of the instance. At leaset 100. Increased 100 per step, such as 100, 200, 300. The unit is Mbps. Only support upgrade. **NOTE:** `service_bandwidth` is valid only when `product_type` is set to `ddoscoo` or `ddoscoo_intl`.
+        :param pulumi.Input[_builtins.str] service_bandwidth: Business bandwidth of the instance. At leaset 100. Increased 100 per step, such as 100, 200, 300. The unit is Mbps. Only support upgrade.
+               
+               > **NOTE:** `service_bandwidth` is valid only when `product_type` is set to `ddoscoo` or `ddoscoo_intl`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         """
         ...
@@ -729,6 +791,8 @@ class DdosCooInstance(pulumi.CustomResource):
         > **NOTE:** The endpoint of bssopenapi used only support "business.aliyuncs.com" at present.
 
         > **NOTE:** From version 1.214.0, if `product_type` is set to `ddoscoo` or `ddoscoo_intl`, the provider `region` should be set to `cn-hangzhou`, and if `product_type` is set to `ddosDip`, the provider `region` should be set to `ap-southeast-1`.
+
+        > **NOTE:** Destroying a `Subscription` instance fails with an error since v2.1.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
 
         ## Example Usage
 
@@ -868,25 +932,37 @@ class DdosCooInstance(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] address_type: The IP version of the IP address. Default value: `Ipv4`. Valid values: `Ipv4`, `Ipv6`. **NOTE:** `address_type` is valid only when `product_type` is set to `ddoscoo` or `ddoscoo_intl`.
-        :param pulumi.Input[_builtins.str] bandwidth: Elastic defend bandwidth of the instance. This value must be larger than the base defend bandwidth. Valid values: `30`, `60`, `100`, `300`, `400`, `500`, `600`. The unit is Gbps. Only support upgrade. **NOTE:** `bandwidth` is valid only when `product_type` is set to `ddoscoo` or `ddoscoo_intl`.
+        :param pulumi.Input[_builtins.str] address_type: The IP version of the IP address. Default value: `Ipv4`. Valid values: `Ipv4`, `Ipv6`.
+               
+               > **NOTE:** `address_type` is valid only when `product_type` is set to `ddoscoo` or `ddoscoo_intl`.
+        :param pulumi.Input[_builtins.str] bandwidth: Elastic defend bandwidth of the instance. This value must be larger than the base defend bandwidth. Valid values: `30`, `60`, `100`, `300`, `400`, `500`, `600`. The unit is Gbps. Only support upgrade.
+               
+               > **NOTE:** `bandwidth` is valid only when `product_type` is set to `ddoscoo` or `ddoscoo_intl`.
         :param pulumi.Input[_builtins.str] bandwidth_mode: The mitigation plan of the instance. Valid values:
-        :param pulumi.Input[_builtins.str] base_bandwidth: Base defend bandwidth of the instance. Valid values: `30`, `60`, `100`, `300`, `400`, `500`, `600`. The unit is Gbps. Only support upgrade. **NOTE:** `base_bandwidth` is valid only when `product_type` is set to `ddoscoo` or `ddoscoo_intl`.
-        :param pulumi.Input[_builtins.int] create_time: (Available since v1.248.0) The time when the instance was created.
+        :param pulumi.Input[_builtins.str] base_bandwidth: Base defend bandwidth of the instance. Valid values: `30`, `60`, `100`, `300`, `400`, `500`, `600`. The unit is Gbps. Only support upgrade.
+               
+               > **NOTE:** `base_bandwidth` is valid only when `product_type` is set to `ddoscoo` or `ddoscoo_intl`.
+        :param pulumi.Input[_builtins.int] create_time: (Int, Available since v1.248.0) The time when the instance was created.
         :param pulumi.Input[_builtins.str] domain_count: Domain retransmission rule count of the instance. At least 50. Increase 5 per step, such as 55, 60, 65. Only support upgrade.
         :param pulumi.Input[_builtins.str] edition_sale: The mitigation plan of the instance. Default value: `coop`. Valid values:
         :param pulumi.Input[_builtins.str] function_version: The function plan of the instance. Valid values:
-        :param pulumi.Input[_builtins.str] ip: (Available since v1.212.0) The IP address of the Instance.
+        :param pulumi.Input[_builtins.str] ip: (String, Available since v1.212.0) The IP address of the Instance.
         :param pulumi.Input[_builtins.str] modify_type: The type of modification. Valid values: `UPGRADE`, `DOWNGRADE`.
         :param pulumi.Input[_builtins.str] name: Name of the instance. This name can have a string of `1` to `64` characters.
-        :param pulumi.Input[_builtins.str] normal_bandwidth: The clean bandwidth provided by the instance. **NOTE:** `normal_bandwidth` is valid only when `product_type` is set to `ddosDip`. From version 1.248.0, `normal_bandwidth` can be modified.
-        :param pulumi.Input[_builtins.str] normal_qps: The clean QPS provided by the instance. **NOTE:** `normal_qps` is valid only when `product_type` is set to `ddosDip`. From version 1.248.0, `normal_qps` can be modified.
-        :param pulumi.Input[_builtins.int] period: The duration that you will buy DdosCoo instance (in month). Valid values: [1~9], `12`, `24`, `36`. Default value: `1`. At present, the provider does not support modify `period`.
+        :param pulumi.Input[_builtins.str] normal_bandwidth: The clean bandwidth provided by the instance.
+               
+               > **NOTE:** `normal_bandwidth` is valid only when `product_type` is set to `ddosDip`. From version 1.248.0, `normal_bandwidth` can be modified.
+        :param pulumi.Input[_builtins.str] normal_qps: The clean QPS provided by the instance.
+               
+               > **NOTE:** `normal_qps` is valid only when `product_type` is set to `ddosDip`. From version 1.248.0, `normal_qps` can be modified.
+        :param pulumi.Input[_builtins.int] period: The duration that you will buy DdosCoo instance (in month). Valid values: `1~9`, `12`, `24`, `36`. Default value: `1`. At present, the provider does not support modify `period`.
         :param pulumi.Input[_builtins.str] port_count: Port retransmission rule count of the instance. At least 50. Increase 5 per step, such as 55, 60, 65. Only support upgrade.
         :param pulumi.Input[_builtins.str] product_plan: The mitigation plan of the instance. Valid values:
         :param pulumi.Input[_builtins.str] product_type: The product type for purchasing DDOSCOO instances used to differ different account type. Default value: `ddoscoo`. Valid values:
-        :param pulumi.Input[_builtins.str] service_bandwidth: Business bandwidth of the instance. At leaset 100. Increased 100 per step, such as 100, 200, 300. The unit is Mbps. Only support upgrade. **NOTE:** `service_bandwidth` is valid only when `product_type` is set to `ddoscoo` or `ddoscoo_intl`.
-        :param pulumi.Input[_builtins.int] status: (Available since v1.248.0) The status of the instance.
+        :param pulumi.Input[_builtins.str] service_bandwidth: Business bandwidth of the instance. At leaset 100. Increased 100 per step, such as 100, 200, 300. The unit is Mbps. Only support upgrade.
+               
+               > **NOTE:** `service_bandwidth` is valid only when `product_type` is set to `ddoscoo` or `ddoscoo_intl`.
+        :param pulumi.Input[_builtins.int] status: (Int, Available since v1.248.0) The status of the instance.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -965,7 +1041,9 @@ class DdosCooInstance(pulumi.CustomResource):
     @pulumi.getter(name="addressType")
     def address_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The IP version of the IP address. Default value: `Ipv4`. Valid values: `Ipv4`, `Ipv6`. **NOTE:** `address_type` is valid only when `product_type` is set to `ddoscoo` or `ddoscoo_intl`.
+        The IP version of the IP address. Default value: `Ipv4`. Valid values: `Ipv4`, `Ipv6`.
+
+        > **NOTE:** `address_type` is valid only when `product_type` is set to `ddoscoo` or `ddoscoo_intl`.
         """
         return pulumi.get(self, "address_type")
 
@@ -973,7 +1051,9 @@ class DdosCooInstance(pulumi.CustomResource):
     @pulumi.getter
     def bandwidth(self) -> pulumi.Output[_builtins.str]:
         """
-        Elastic defend bandwidth of the instance. This value must be larger than the base defend bandwidth. Valid values: `30`, `60`, `100`, `300`, `400`, `500`, `600`. The unit is Gbps. Only support upgrade. **NOTE:** `bandwidth` is valid only when `product_type` is set to `ddoscoo` or `ddoscoo_intl`.
+        Elastic defend bandwidth of the instance. This value must be larger than the base defend bandwidth. Valid values: `30`, `60`, `100`, `300`, `400`, `500`, `600`. The unit is Gbps. Only support upgrade.
+
+        > **NOTE:** `bandwidth` is valid only when `product_type` is set to `ddoscoo` or `ddoscoo_intl`.
         """
         return pulumi.get(self, "bandwidth")
 
@@ -989,7 +1069,9 @@ class DdosCooInstance(pulumi.CustomResource):
     @pulumi.getter(name="baseBandwidth")
     def base_bandwidth(self) -> pulumi.Output[_builtins.str]:
         """
-        Base defend bandwidth of the instance. Valid values: `30`, `60`, `100`, `300`, `400`, `500`, `600`. The unit is Gbps. Only support upgrade. **NOTE:** `base_bandwidth` is valid only when `product_type` is set to `ddoscoo` or `ddoscoo_intl`.
+        Base defend bandwidth of the instance. Valid values: `30`, `60`, `100`, `300`, `400`, `500`, `600`. The unit is Gbps. Only support upgrade.
+
+        > **NOTE:** `base_bandwidth` is valid only when `product_type` is set to `ddoscoo` or `ddoscoo_intl`.
         """
         return pulumi.get(self, "base_bandwidth")
 
@@ -997,7 +1079,7 @@ class DdosCooInstance(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.int]:
         """
-        (Available since v1.248.0) The time when the instance was created.
+        (Int, Available since v1.248.0) The time when the instance was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -1029,7 +1111,7 @@ class DdosCooInstance(pulumi.CustomResource):
     @pulumi.getter
     def ip(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.212.0) The IP address of the Instance.
+        (String, Available since v1.212.0) The IP address of the Instance.
         """
         return pulumi.get(self, "ip")
 
@@ -1053,7 +1135,9 @@ class DdosCooInstance(pulumi.CustomResource):
     @pulumi.getter(name="normalBandwidth")
     def normal_bandwidth(self) -> pulumi.Output[_builtins.str]:
         """
-        The clean bandwidth provided by the instance. **NOTE:** `normal_bandwidth` is valid only when `product_type` is set to `ddosDip`. From version 1.248.0, `normal_bandwidth` can be modified.
+        The clean bandwidth provided by the instance.
+
+        > **NOTE:** `normal_bandwidth` is valid only when `product_type` is set to `ddosDip`. From version 1.248.0, `normal_bandwidth` can be modified.
         """
         return pulumi.get(self, "normal_bandwidth")
 
@@ -1061,7 +1145,9 @@ class DdosCooInstance(pulumi.CustomResource):
     @pulumi.getter(name="normalQps")
     def normal_qps(self) -> pulumi.Output[_builtins.str]:
         """
-        The clean QPS provided by the instance. **NOTE:** `normal_qps` is valid only when `product_type` is set to `ddosDip`. From version 1.248.0, `normal_qps` can be modified.
+        The clean QPS provided by the instance.
+
+        > **NOTE:** `normal_qps` is valid only when `product_type` is set to `ddosDip`. From version 1.248.0, `normal_qps` can be modified.
         """
         return pulumi.get(self, "normal_qps")
 
@@ -1069,7 +1155,7 @@ class DdosCooInstance(pulumi.CustomResource):
     @pulumi.getter
     def period(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The duration that you will buy DdosCoo instance (in month). Valid values: [1~9], `12`, `24`, `36`. Default value: `1`. At present, the provider does not support modify `period`.
+        The duration that you will buy DdosCoo instance (in month). Valid values: `1~9`, `12`, `24`, `36`. Default value: `1`. At present, the provider does not support modify `period`.
         """
         return pulumi.get(self, "period")
 
@@ -1101,7 +1187,9 @@ class DdosCooInstance(pulumi.CustomResource):
     @pulumi.getter(name="serviceBandwidth")
     def service_bandwidth(self) -> pulumi.Output[_builtins.str]:
         """
-        Business bandwidth of the instance. At leaset 100. Increased 100 per step, such as 100, 200, 300. The unit is Mbps. Only support upgrade. **NOTE:** `service_bandwidth` is valid only when `product_type` is set to `ddoscoo` or `ddoscoo_intl`.
+        Business bandwidth of the instance. At leaset 100. Increased 100 per step, such as 100, 200, 300. The unit is Mbps. Only support upgrade.
+
+        > **NOTE:** `service_bandwidth` is valid only when `product_type` is set to `ddoscoo` or `ddoscoo_intl`.
         """
         return pulumi.get(self, "service_bandwidth")
 
@@ -1109,7 +1197,7 @@ class DdosCooInstance(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.int]:
         """
-        (Available since v1.248.0) The status of the instance.
+        (Int, Available since v1.248.0) The status of the instance.
         """
         return pulumi.get(self, "status")
 

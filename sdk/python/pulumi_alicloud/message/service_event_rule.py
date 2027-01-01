@@ -31,8 +31,9 @@ class ServiceEventRuleArgs:
 
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] event_types: Event Type List
         :param pulumi.Input[_builtins.str] rule_name: The event notification rule name.
-        :param pulumi.Input[_builtins.str] delivery_mode: DIRECT: directly delivers to a single queue (1:1) without creating a Topic;
-               - BROADCAST: BROADCAST to all subscription queues (1:N). You need to create a Topic;
+        :param pulumi.Input[_builtins.str] delivery_mode: The delivery mode of the event notification rule. Supported values:
+               - `DIRECT`: directly delivers to a single queue (1:1) without creating a Topic.
+               - `BROADCAST`: BROADCAST to all subscription queues (1:N). You need to create a Topic.
         :param pulumi.Input['ServiceEventRuleEndpointArgs'] endpoint: Message Receiving Terminal Endpoint Object. See `endpoint` below.
         :param pulumi.Input[Sequence[pulumi.Input[Sequence[pulumi.Input['ServiceEventRuleMatchRuleArgs']]]]] match_rules: Matching rules, or relationships between multiple rules. See `match_rules` below.
         """
@@ -73,8 +74,9 @@ class ServiceEventRuleArgs:
     @pulumi.getter(name="deliveryMode")
     def delivery_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        DIRECT: directly delivers to a single queue (1:1) without creating a Topic;
-        - BROADCAST: BROADCAST to all subscription queues (1:N). You need to create a Topic;
+        The delivery mode of the event notification rule. Supported values:
+        - `DIRECT`: directly delivers to a single queue (1:1) without creating a Topic.
+        - `BROADCAST`: BROADCAST to all subscription queues (1:N). You need to create a Topic.
         """
         return pulumi.get(self, "delivery_mode")
 
@@ -118,8 +120,9 @@ class _ServiceEventRuleState:
         """
         Input properties used for looking up and filtering ServiceEventRule resources.
 
-        :param pulumi.Input[_builtins.str] delivery_mode: DIRECT: directly delivers to a single queue (1:1) without creating a Topic;
-               - BROADCAST: BROADCAST to all subscription queues (1:N). You need to create a Topic;
+        :param pulumi.Input[_builtins.str] delivery_mode: The delivery mode of the event notification rule. Supported values:
+               - `DIRECT`: directly delivers to a single queue (1:1) without creating a Topic.
+               - `BROADCAST`: BROADCAST to all subscription queues (1:N). You need to create a Topic.
         :param pulumi.Input['ServiceEventRuleEndpointArgs'] endpoint: Message Receiving Terminal Endpoint Object. See `endpoint` below.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] event_types: Event Type List
         :param pulumi.Input[Sequence[pulumi.Input[Sequence[pulumi.Input['ServiceEventRuleMatchRuleArgs']]]]] match_rules: Matching rules, or relationships between multiple rules. See `match_rules` below.
@@ -140,8 +143,9 @@ class _ServiceEventRuleState:
     @pulumi.getter(name="deliveryMode")
     def delivery_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        DIRECT: directly delivers to a single queue (1:1) without creating a Topic;
-        - BROADCAST: BROADCAST to all subscription queues (1:N). You need to create a Topic;
+        The delivery mode of the event notification rule. Supported values:
+        - `DIRECT`: directly delivers to a single queue (1:1) without creating a Topic.
+        - `BROADCAST`: BROADCAST to all subscription queues (1:N). You need to create a Topic.
         """
         return pulumi.get(self, "delivery_mode")
 
@@ -288,8 +292,9 @@ class ServiceEventRule(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] delivery_mode: DIRECT: directly delivers to a single queue (1:1) without creating a Topic;
-               - BROADCAST: BROADCAST to all subscription queues (1:N). You need to create a Topic;
+        :param pulumi.Input[_builtins.str] delivery_mode: The delivery mode of the event notification rule. Supported values:
+               - `DIRECT`: directly delivers to a single queue (1:1) without creating a Topic.
+               - `BROADCAST`: BROADCAST to all subscription queues (1:N). You need to create a Topic.
         :param pulumi.Input[Union['ServiceEventRuleEndpointArgs', 'ServiceEventRuleEndpointArgsDict', 'outputs.ServiceEventRuleEndpoint']] endpoint: Message Receiving Terminal Endpoint Object. See `endpoint` below.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] event_types: Event Type List
         :param pulumi.Input[Sequence[pulumi.Input[Sequence[pulumi.Input[Union['ServiceEventRuleMatchRuleArgs', 'ServiceEventRuleMatchRuleArgsDict', 'outputs.ServiceEventRuleMatchRule']]]]]] match_rules: Matching rules, or relationships between multiple rules. See `match_rules` below.
@@ -437,8 +442,9 @@ class ServiceEventRule(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] delivery_mode: DIRECT: directly delivers to a single queue (1:1) without creating a Topic;
-               - BROADCAST: BROADCAST to all subscription queues (1:N). You need to create a Topic;
+        :param pulumi.Input[_builtins.str] delivery_mode: The delivery mode of the event notification rule. Supported values:
+               - `DIRECT`: directly delivers to a single queue (1:1) without creating a Topic.
+               - `BROADCAST`: BROADCAST to all subscription queues (1:N). You need to create a Topic.
         :param pulumi.Input[Union['ServiceEventRuleEndpointArgs', 'ServiceEventRuleEndpointArgsDict', 'outputs.ServiceEventRuleEndpoint']] endpoint: Message Receiving Terminal Endpoint Object. See `endpoint` below.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] event_types: Event Type List
         :param pulumi.Input[Sequence[pulumi.Input[Sequence[pulumi.Input[Union['ServiceEventRuleMatchRuleArgs', 'ServiceEventRuleMatchRuleArgsDict', 'outputs.ServiceEventRuleMatchRule']]]]]] match_rules: Matching rules, or relationships between multiple rules. See `match_rules` below.
@@ -475,8 +481,9 @@ class ServiceEventRule(pulumi.CustomResource):
     @pulumi.getter(name="deliveryMode")
     def delivery_mode(self) -> pulumi.Output[_builtins.str]:
         """
-        DIRECT: directly delivers to a single queue (1:1) without creating a Topic;
-        - BROADCAST: BROADCAST to all subscription queues (1:N). You need to create a Topic;
+        The delivery mode of the event notification rule. Supported values:
+        - `DIRECT`: directly delivers to a single queue (1:1) without creating a Topic.
+        - `BROADCAST`: BROADCAST to all subscription queues (1:N). You need to create a Topic.
         """
         return pulumi.get(self, "delivery_mode")
 

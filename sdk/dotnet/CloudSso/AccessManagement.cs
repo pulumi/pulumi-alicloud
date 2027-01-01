@@ -119,13 +119,15 @@ namespace Pulumi.AliCloud.CloudSso
         public Output<string> AccessConfigurationId { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.254.0) The time when the access permissions were assigned.
+        /// (String, Available since v1.254.0) The time when the access permissions were assigned.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies whether to de-provision the access configuration when you remove the access permissions from the CloudSSO identity. Valid values: `DeprovisionForLastAccessAssignmentOnAccount` and `None`. Default Value: `DeprovisionForLastAccessAssignmentOnAccount`. **NOTE:** When `DeprovisionStrategy` is `DeprovisionForLastAccessAssignmentOnAccount`, and the access assignment to be deleted is the last access assignment for the same account and the same AC, this option is used for the undeployment operation.
+        /// Specifies whether to de-provision the access configuration when you remove the access permissions from the CloudSSO identity. Valid values: `DeprovisionForLastAccessAssignmentOnAccount` and `None`. Default Value: `DeprovisionForLastAccessAssignmentOnAccount`.
+        /// 
+        /// &gt; **NOTE:** When `DeprovisionStrategy` is `DeprovisionForLastAccessAssignmentOnAccount`, and the access assignment to be deleted is the last access assignment for the same account and the same AC, this option is used for the undeployment operation.
         /// </summary>
         [Output("deprovisionStrategy")]
         public Output<string?> DeprovisionStrategy { get; private set; } = null!;
@@ -213,7 +215,9 @@ namespace Pulumi.AliCloud.CloudSso
         public Input<string> AccessConfigurationId { get; set; } = null!;
 
         /// <summary>
-        /// Specifies whether to de-provision the access configuration when you remove the access permissions from the CloudSSO identity. Valid values: `DeprovisionForLastAccessAssignmentOnAccount` and `None`. Default Value: `DeprovisionForLastAccessAssignmentOnAccount`. **NOTE:** When `DeprovisionStrategy` is `DeprovisionForLastAccessAssignmentOnAccount`, and the access assignment to be deleted is the last access assignment for the same account and the same AC, this option is used for the undeployment operation.
+        /// Specifies whether to de-provision the access configuration when you remove the access permissions from the CloudSSO identity. Valid values: `DeprovisionForLastAccessAssignmentOnAccount` and `None`. Default Value: `DeprovisionForLastAccessAssignmentOnAccount`.
+        /// 
+        /// &gt; **NOTE:** When `DeprovisionStrategy` is `DeprovisionForLastAccessAssignmentOnAccount`, and the access assignment to be deleted is the last access assignment for the same account and the same AC, this option is used for the undeployment operation.
         /// </summary>
         [Input("deprovisionStrategy")]
         public Input<string>? DeprovisionStrategy { get; set; }
@@ -263,13 +267,15 @@ namespace Pulumi.AliCloud.CloudSso
         public Input<string>? AccessConfigurationId { get; set; }
 
         /// <summary>
-        /// (Available since v1.254.0) The time when the access permissions were assigned.
+        /// (String, Available since v1.254.0) The time when the access permissions were assigned.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
 
         /// <summary>
-        /// Specifies whether to de-provision the access configuration when you remove the access permissions from the CloudSSO identity. Valid values: `DeprovisionForLastAccessAssignmentOnAccount` and `None`. Default Value: `DeprovisionForLastAccessAssignmentOnAccount`. **NOTE:** When `DeprovisionStrategy` is `DeprovisionForLastAccessAssignmentOnAccount`, and the access assignment to be deleted is the last access assignment for the same account and the same AC, this option is used for the undeployment operation.
+        /// Specifies whether to de-provision the access configuration when you remove the access permissions from the CloudSSO identity. Valid values: `DeprovisionForLastAccessAssignmentOnAccount` and `None`. Default Value: `DeprovisionForLastAccessAssignmentOnAccount`.
+        /// 
+        /// &gt; **NOTE:** When `DeprovisionStrategy` is `DeprovisionForLastAccessAssignmentOnAccount`, and the access assignment to be deleted is the last access assignment for the same account and the same AC, this option is used for the undeployment operation.
         /// </summary>
         [Input("deprovisionStrategy")]
         public Input<string>? DeprovisionStrategy { get; set; }

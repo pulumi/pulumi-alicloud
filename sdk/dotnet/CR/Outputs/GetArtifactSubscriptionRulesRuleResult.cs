@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.CR.Outputs
     public sealed class GetArtifactSubscriptionRulesRuleResult
     {
         /// <summary>
-        /// Whether to enable acceleration.
+        /// (Bool) Whether to enable acceleration.
         /// </summary>
         public readonly bool Accelerate;
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         public readonly string ArtifactSubscriptionRuleId;
         /// <summary>
-        /// Creation time.
+        /// (String) Creation time.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The ID of the resource supplied above.
+        /// (String) The ID of the resource supplied above.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -34,7 +34,7 @@ namespace Pulumi.AliCloud.CR.Outputs
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// Modification time.
+        /// (String) Modification time.
         /// </summary>
         public readonly string ModifiedTime;
         /// <summary>
@@ -42,15 +42,15 @@ namespace Pulumi.AliCloud.CR.Outputs
         /// </summary>
         public readonly string NamespaceName;
         /// <summary>
-        /// Whether to override existing tags.
+        /// (Bool) Whether to override existing tags.
         /// </summary>
         public readonly bool Override;
         /// <summary>
-        /// Subscription platform list.
+        /// (List) Subscription platform list.
         /// </summary>
         public readonly ImmutableArray<string> Platforms;
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. The region ID of the resource.
+        /// (String) The region ID of the resource.
         /// </summary>
         public readonly string RegionId;
         /// <summary>
@@ -58,27 +58,27 @@ namespace Pulumi.AliCloud.CR.Outputs
         /// </summary>
         public readonly string RepoName;
         /// <summary>
-        /// Source domain.
+        /// (String) Source domain.
         /// </summary>
         public readonly string SourceDomain;
         /// <summary>
-        /// Source namespace name.
+        /// (String) Source namespace name.
         /// </summary>
         public readonly string SourceNamespaceName;
         /// <summary>
-        /// Source image registry provider, e.
+        /// (String) Source image registry provider, e.
         /// </summary>
         public readonly string SourceProvider;
         /// <summary>
-        /// Source repository name.
+        /// (String) Source repository name.
         /// </summary>
         public readonly string SourceRepoName;
         /// <summary>
-        /// Number of tags to subscribe.
+        /// (Int) Number of tags to subscribe.
         /// </summary>
         public readonly int TagCount;
         /// <summary>
-        /// Regular expression for subscribing tags.
+        /// (String) Regular expression for subscribing tags.
         /// </summary>
         public readonly string TagRegexp;
 

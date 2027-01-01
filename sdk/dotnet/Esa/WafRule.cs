@@ -122,7 +122,7 @@ namespace Pulumi.AliCloud.Esa
         public Output<int?> SiteVersion { get; private set; } = null!;
 
         /// <summary>
-        /// The unique identifier of the WAF rule.
+        /// (Int) The unique identifier of the WAF rule.
         /// </summary>
         [Output("wafRuleId")]
         public Output<int> WafRuleId { get; private set; } = null!;
@@ -262,7 +262,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<int>? SiteVersion { get; set; }
 
         /// <summary>
-        /// The unique identifier of the WAF rule.
+        /// (Int) The unique identifier of the WAF rule.
         /// </summary>
         [Input("wafRuleId")]
         public Input<int>? WafRuleId { get; set; }

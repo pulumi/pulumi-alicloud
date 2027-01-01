@@ -14,7 +14,15 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class GetVpcFlowLogsResult {
+    /**
+     * @return (String) The Description of flow log.
+     * 
+     */
     private @Nullable String description;
+    /**
+     * @return (String) The flow log name.
+     * 
+     */
     private @Nullable String flowLogName;
     /**
      * @return The provider-assigned unique ID for this managed resource.
@@ -22,21 +30,61 @@ public final class GetVpcFlowLogsResult {
      */
     private String id;
     private List<String> ids;
+    /**
+     * @return (String) The log store name.
+     * 
+     */
     private @Nullable String logStoreName;
+    /**
+     * @return A list of Vpc Flow Logs.
+     * 
+     */
     private List<GetVpcFlowLogsLog> logs;
     private @Nullable String nameRegex;
+    /**
+     * @return (List) A list of Flow Log names.
+     * 
+     */
     private List<String> names;
     private @Nullable String outputFile;
+    /**
+     * @return (String) The project name.
+     * 
+     */
     private @Nullable String projectName;
+    /**
+     * @return (String) The resource id.
+     * 
+     */
     private @Nullable String resourceId;
+    /**
+     * @return (String) The resource type.
+     * 
+     */
     private @Nullable String resourceType;
+    /**
+     * @return (String) The status of flow log.
+     * 
+     */
     private @Nullable String status;
+    /**
+     * @return (String) The traffic type.
+     * 
+     */
     private @Nullable String trafficType;
 
     private GetVpcFlowLogsResult() {}
+    /**
+     * @return (String) The Description of flow log.
+     * 
+     */
     public Optional<String> description() {
         return Optional.ofNullable(this.description);
     }
+    /**
+     * @return (String) The flow log name.
+     * 
+     */
     public Optional<String> flowLogName() {
         return Optional.ofNullable(this.flowLogName);
     }
@@ -50,33 +98,65 @@ public final class GetVpcFlowLogsResult {
     public List<String> ids() {
         return this.ids;
     }
+    /**
+     * @return (String) The log store name.
+     * 
+     */
     public Optional<String> logStoreName() {
         return Optional.ofNullable(this.logStoreName);
     }
+    /**
+     * @return A list of Vpc Flow Logs.
+     * 
+     */
     public List<GetVpcFlowLogsLog> logs() {
         return this.logs;
     }
     public Optional<String> nameRegex() {
         return Optional.ofNullable(this.nameRegex);
     }
+    /**
+     * @return (List) A list of Flow Log names.
+     * 
+     */
     public List<String> names() {
         return this.names;
     }
     public Optional<String> outputFile() {
         return Optional.ofNullable(this.outputFile);
     }
+    /**
+     * @return (String) The project name.
+     * 
+     */
     public Optional<String> projectName() {
         return Optional.ofNullable(this.projectName);
     }
+    /**
+     * @return (String) The resource id.
+     * 
+     */
     public Optional<String> resourceId() {
         return Optional.ofNullable(this.resourceId);
     }
+    /**
+     * @return (String) The resource type.
+     * 
+     */
     public Optional<String> resourceType() {
         return Optional.ofNullable(this.resourceType);
     }
+    /**
+     * @return (String) The status of flow log.
+     * 
+     */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
+    /**
+     * @return (String) The traffic type.
+     * 
+     */
     public Optional<String> trafficType() {
         return Optional.ofNullable(this.trafficType);
     }

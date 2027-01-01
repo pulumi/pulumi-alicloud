@@ -12,7 +12,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class EventRuleSlsParameter {
     /**
-     * @return (Available since v1.211.1) The ARN of the API operation.
+     * @return (String, Available since v1.211.1) The ARN of the API operation.
      * 
      */
     private @Nullable String arn;
@@ -39,7 +39,7 @@ public final class EventRuleSlsParameter {
 
     private EventRuleSlsParameter() {}
     /**
-     * @return (Available since v1.211.1) The ARN of the API operation.
+     * @return (String, Available since v1.211.1) The ARN of the API operation.
      * 
      */
     public Optional<String> arn() {

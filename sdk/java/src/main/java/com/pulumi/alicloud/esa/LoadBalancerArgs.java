@@ -204,14 +204,14 @@ public final class LoadBalancerArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Load balancing policy.
+     * The load balancing policy. Supported values:
      * 
      */
     @Import(name="steeringPolicy", required=true)
     private Output<String> steeringPolicy;
 
     /**
-     * @return Load balancing policy.
+     * @return The load balancing policy. Supported values:
      * 
      */
     public Output<String> steeringPolicy() {
@@ -559,7 +559,7 @@ public final class LoadBalancerArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param steeringPolicy Load balancing policy.
+         * @param steeringPolicy The load balancing policy. Supported values:
          * 
          * @return builder
          * 
@@ -570,7 +570,7 @@ public final class LoadBalancerArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param steeringPolicy Load balancing policy.
+         * @param steeringPolicy The load balancing policy. Supported values:
          * 
          * @return builder
          * 

@@ -81,7 +81,7 @@ class _EnterpriseWorkspaceState:
         Input properties used for looking up and filtering EnterpriseWorkspace resources.
 
         :param pulumi.Input[_builtins.str] description: The description of the Workspace.
-        :param pulumi.Input[_builtins.str] region_id: The region ID of the resource.
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID of the resource.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC.
         :param pulumi.Input[_builtins.str] workspace_name: The name of the Workspace.
         """
@@ -110,7 +110,7 @@ class _EnterpriseWorkspaceState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The region ID of the resource.
+        (String) The region ID of the resource.
         """
         return pulumi.get(self, "region_id")
 
@@ -314,7 +314,7 @@ class EnterpriseWorkspace(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] description: The description of the Workspace.
-        :param pulumi.Input[_builtins.str] region_id: The region ID of the resource.
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID of the resource.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC.
         :param pulumi.Input[_builtins.str] workspace_name: The name of the Workspace.
         """
@@ -354,7 +354,7 @@ class EnterpriseWorkspace(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The region ID of the resource.
+        (String) The region ID of the resource.
         """
         return pulumi.get(self, "region_id")
 

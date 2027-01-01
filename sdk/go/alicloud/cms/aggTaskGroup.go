@@ -114,11 +114,12 @@ import (
 type AggTaskGroup struct {
 	pulumi.CustomResourceState
 
-	// The configuration of the aggregation task group.
+	// The configuration of the aggregation task group, in YAML. It contains a `groups` list; each group has a `name`, an `interval` (for example `60s`) and a `rules` list, and each rule has a `record` (the name of the aggregated metric, for example `node_namespace_pod:kube_pod_info:`) and an `expr` (the Prometheus expression that produces it).
 	AggTaskGroupConfig pulumi.StringOutput `pulumi:"aggTaskGroupConfig"`
-	// The type of the aggregation task group configuration.
+	// The type of the aggregation task group configuration. Default value: `RecordingRuleYaml`. Supported values:
+	// - `RecordingRuleYaml`: Open source Prometheus RecordingRule format.
 	AggTaskGroupConfigType pulumi.StringPtrOutput `pulumi:"aggTaskGroupConfigType"`
-	// The ID of the aggregation task group.
+	// (String) The ID of the aggregation task group.
 	AggTaskGroupId pulumi.StringOutput `pulumi:"aggTaskGroupId"`
 	// The name of the aggregation task group.
 	AggTaskGroupName pulumi.StringOutput `pulumi:"aggTaskGroupName"`
@@ -136,7 +137,7 @@ type AggTaskGroup struct {
 	OverrideIfExists pulumi.BoolPtrOutput `pulumi:"overrideIfExists"`
 	// The dry run configuration.
 	PrecheckString pulumi.StringOutput `pulumi:"precheckString"`
-	// The region ID.
+	// (String) The region ID.
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
 	// The scheduling mode. Valid values: `Cron` and `FixedRate`.
 	ScheduleMode pulumi.StringOutput `pulumi:"scheduleMode"`
@@ -194,11 +195,12 @@ func GetAggTaskGroup(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering AggTaskGroup resources.
 type aggTaskGroupState struct {
-	// The configuration of the aggregation task group.
+	// The configuration of the aggregation task group, in YAML. It contains a `groups` list; each group has a `name`, an `interval` (for example `60s`) and a `rules` list, and each rule has a `record` (the name of the aggregated metric, for example `node_namespace_pod:kube_pod_info:`) and an `expr` (the Prometheus expression that produces it).
 	AggTaskGroupConfig *string `pulumi:"aggTaskGroupConfig"`
-	// The type of the aggregation task group configuration.
+	// The type of the aggregation task group configuration. Default value: `RecordingRuleYaml`. Supported values:
+	// - `RecordingRuleYaml`: Open source Prometheus RecordingRule format.
 	AggTaskGroupConfigType *string `pulumi:"aggTaskGroupConfigType"`
-	// The ID of the aggregation task group.
+	// (String) The ID of the aggregation task group.
 	AggTaskGroupId *string `pulumi:"aggTaskGroupId"`
 	// The name of the aggregation task group.
 	AggTaskGroupName *string `pulumi:"aggTaskGroupName"`
@@ -216,7 +218,7 @@ type aggTaskGroupState struct {
 	OverrideIfExists *bool `pulumi:"overrideIfExists"`
 	// The dry run configuration.
 	PrecheckString *string `pulumi:"precheckString"`
-	// The region ID.
+	// (String) The region ID.
 	RegionId *string `pulumi:"regionId"`
 	// The scheduling mode. Valid values: `Cron` and `FixedRate`.
 	ScheduleMode *string `pulumi:"scheduleMode"`
@@ -233,11 +235,12 @@ type aggTaskGroupState struct {
 }
 
 type AggTaskGroupState struct {
-	// The configuration of the aggregation task group.
+	// The configuration of the aggregation task group, in YAML. It contains a `groups` list; each group has a `name`, an `interval` (for example `60s`) and a `rules` list, and each rule has a `record` (the name of the aggregated metric, for example `node_namespace_pod:kube_pod_info:`) and an `expr` (the Prometheus expression that produces it).
 	AggTaskGroupConfig pulumi.StringPtrInput
-	// The type of the aggregation task group configuration.
+	// The type of the aggregation task group configuration. Default value: `RecordingRuleYaml`. Supported values:
+	// - `RecordingRuleYaml`: Open source Prometheus RecordingRule format.
 	AggTaskGroupConfigType pulumi.StringPtrInput
-	// The ID of the aggregation task group.
+	// (String) The ID of the aggregation task group.
 	AggTaskGroupId pulumi.StringPtrInput
 	// The name of the aggregation task group.
 	AggTaskGroupName pulumi.StringPtrInput
@@ -255,7 +258,7 @@ type AggTaskGroupState struct {
 	OverrideIfExists pulumi.BoolPtrInput
 	// The dry run configuration.
 	PrecheckString pulumi.StringPtrInput
-	// The region ID.
+	// (String) The region ID.
 	RegionId pulumi.StringPtrInput
 	// The scheduling mode. Valid values: `Cron` and `FixedRate`.
 	ScheduleMode pulumi.StringPtrInput
@@ -282,9 +285,10 @@ func AggTaskGroupExists(ctx *pulumi.Context,
 }
 
 type aggTaskGroupArgs struct {
-	// The configuration of the aggregation task group.
+	// The configuration of the aggregation task group, in YAML. It contains a `groups` list; each group has a `name`, an `interval` (for example `60s`) and a `rules` list, and each rule has a `record` (the name of the aggregated metric, for example `node_namespace_pod:kube_pod_info:`) and an `expr` (the Prometheus expression that produces it).
 	AggTaskGroupConfig string `pulumi:"aggTaskGroupConfig"`
-	// The type of the aggregation task group configuration.
+	// The type of the aggregation task group configuration. Default value: `RecordingRuleYaml`. Supported values:
+	// - `RecordingRuleYaml`: Open source Prometheus RecordingRule format.
 	AggTaskGroupConfigType *string `pulumi:"aggTaskGroupConfigType"`
 	// The name of the aggregation task group.
 	AggTaskGroupName string `pulumi:"aggTaskGroupName"`
@@ -318,9 +322,10 @@ type aggTaskGroupArgs struct {
 
 // The set of arguments for constructing a AggTaskGroup resource.
 type AggTaskGroupArgs struct {
-	// The configuration of the aggregation task group.
+	// The configuration of the aggregation task group, in YAML. It contains a `groups` list; each group has a `name`, an `interval` (for example `60s`) and a `rules` list, and each rule has a `record` (the name of the aggregated metric, for example `node_namespace_pod:kube_pod_info:`) and an `expr` (the Prometheus expression that produces it).
 	AggTaskGroupConfig pulumi.StringInput
-	// The type of the aggregation task group configuration.
+	// The type of the aggregation task group configuration. Default value: `RecordingRuleYaml`. Supported values:
+	// - `RecordingRuleYaml`: Open source Prometheus RecordingRule format.
 	AggTaskGroupConfigType pulumi.StringPtrInput
 	// The name of the aggregation task group.
 	AggTaskGroupName pulumi.StringInput
@@ -439,17 +444,18 @@ func (o AggTaskGroupOutput) ToAggTaskGroupOutputWithContext(ctx context.Context)
 	return o
 }
 
-// The configuration of the aggregation task group.
+// The configuration of the aggregation task group, in YAML. It contains a `groups` list; each group has a `name`, an `interval` (for example `60s`) and a `rules` list, and each rule has a `record` (the name of the aggregated metric, for example `node_namespace_pod:kube_pod_info:`) and an `expr` (the Prometheus expression that produces it).
 func (o AggTaskGroupOutput) AggTaskGroupConfig() pulumi.StringOutput {
 	return o.ApplyT(func(v *AggTaskGroup) pulumi.StringOutput { return v.AggTaskGroupConfig }).(pulumi.StringOutput)
 }
 
-// The type of the aggregation task group configuration.
+// The type of the aggregation task group configuration. Default value: `RecordingRuleYaml`. Supported values:
+// - `RecordingRuleYaml`: Open source Prometheus RecordingRule format.
 func (o AggTaskGroupOutput) AggTaskGroupConfigType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AggTaskGroup) pulumi.StringPtrOutput { return v.AggTaskGroupConfigType }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the aggregation task group.
+// (String) The ID of the aggregation task group.
 func (o AggTaskGroupOutput) AggTaskGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *AggTaskGroup) pulumi.StringOutput { return v.AggTaskGroupId }).(pulumi.StringOutput)
 }
@@ -494,7 +500,7 @@ func (o AggTaskGroupOutput) PrecheckString() pulumi.StringOutput {
 	return o.ApplyT(func(v *AggTaskGroup) pulumi.StringOutput { return v.PrecheckString }).(pulumi.StringOutput)
 }
 
-// The region ID.
+// (String) The region ID.
 func (o AggTaskGroupOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *AggTaskGroup) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }

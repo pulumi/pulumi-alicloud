@@ -80,12 +80,12 @@ export class TrafficQos extends pulumi.CustomResource {
 
     /**
      * The description of the QoS policy.
-     * The length is `0` to `256` characters and cannot start with 'http:// 'or 'https.
+     * The length is `0` to `256` characters and cannot start with `http://` or `https`.
      */
     declare public readonly qosDescription: pulumi.Output<string | undefined>;
     /**
      * The name of the QoS policy.
-     * The length is `0` to `128` characters and cannot start with 'http:// 'or 'https.
+     * The length is `0` to `128` characters and cannot start with `http://` or `https`.
      */
     declare public readonly qosName: pulumi.Output<string | undefined>;
     /**
@@ -93,7 +93,7 @@ export class TrafficQos extends pulumi.CustomResource {
      */
     declare public readonly resourceGroupId: pulumi.Output<string>;
     /**
-     * The status of the QoS policy.
+     * (String) The status of the QoS policy.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -138,12 +138,12 @@ export class TrafficQos extends pulumi.CustomResource {
 export interface TrafficQosState {
     /**
      * The description of the QoS policy.
-     * The length is `0` to `256` characters and cannot start with 'http:// 'or 'https.
+     * The length is `0` to `256` characters and cannot start with `http://` or `https`.
      */
     qosDescription?: pulumi.Input<string | undefined>;
     /**
      * The name of the QoS policy.
-     * The length is `0` to `128` characters and cannot start with 'http:// 'or 'https.
+     * The length is `0` to `128` characters and cannot start with `http://` or `https`.
      */
     qosName?: pulumi.Input<string | undefined>;
     /**
@@ -151,7 +151,7 @@ export interface TrafficQosState {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the QoS policy.
+     * (String) The status of the QoS policy.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -166,12 +166,12 @@ export interface TrafficQosState {
 export interface TrafficQosArgs {
     /**
      * The description of the QoS policy.
-     * The length is `0` to `256` characters and cannot start with 'http:// 'or 'https.
+     * The length is `0` to `256` characters and cannot start with `http://` or `https`.
      */
     qosDescription?: pulumi.Input<string | undefined>;
     /**
      * The name of the QoS policy.
-     * The length is `0` to `128` characters and cannot start with 'http:// 'or 'https.
+     * The length is `0` to `128` characters and cannot start with `http://` or `https`.
      */
     qosName?: pulumi.Input<string | undefined>;
     /**

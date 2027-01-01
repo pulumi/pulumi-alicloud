@@ -50,7 +50,8 @@ class RegistryEnterpriseInstanceArgs:
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         :param pulumi.Input[_builtins.str] payment_type: Payment type, value:
-               - Subscription: Prepaid.
+               - `Subscription`: Prepaid.
+               - `PayAsYouGo`
         :param pulumi.Input[_builtins.str] custom_oss_bucket: Custom OSS Bucket name
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
@@ -72,12 +73,14 @@ class RegistryEnterpriseInstanceArgs:
                > **NOTE:**  must be set when creating a prepaid instance.
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
-        :param pulumi.Input[_builtins.int] renew_period: Automatic renewal cycle, in months.
+        :param pulumi.Input[_builtins.int] renew_period: Automatic renewal cycle, in months. Updating it in place calls SetRenewal when `renewal_status` is `AutoRenewal`; it is ignored for `ManualRenewal`.
                
                > **NOTE:**  When `RenewalStatus` is set to `AutoRenewal`, it must be set.
-        :param pulumi.Input[_builtins.str] renewal_status: Automatic renewal status, value:
-               - AutoRenewal: automatic renewal.
-               - ManualRenewal: manual renewal.
+               
+               > **NOTE:**  The value is also Computed: when omitted from the configuration, the observed renewal cycle is kept as-is (no renewal change is planned), instead of being treated as zero.
+        :param pulumi.Input[_builtins.str] renewal_status: Automatic renewal status, updated in place via SetRenewal. Valid values:
+               - `AutoRenewal`: automatic renewal.
+               - `ManualRenewal`: manual renewal.
                
                Default ManualRenewal.
         :param pulumi.Input[_builtins.int] repo_quota: The number of additional repositories to purchase. The value is an integral multiple of `1000`.
@@ -158,7 +161,8 @@ class RegistryEnterpriseInstanceArgs:
     def payment_type(self) -> pulumi.Input[_builtins.str]:
         """
         Payment type, value:
-        - Subscription: Prepaid.
+        - `Subscription`: Prepaid.
+        - `PayAsYouGo`
         """
         return pulumi.get(self, "payment_type")
 
@@ -279,9 +283,11 @@ class RegistryEnterpriseInstanceArgs:
     @pulumi.getter(name="renewPeriod")
     def renew_period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Automatic renewal cycle, in months.
+        Automatic renewal cycle, in months. Updating it in place calls SetRenewal when `renewal_status` is `AutoRenewal`; it is ignored for `ManualRenewal`.
 
         > **NOTE:**  When `RenewalStatus` is set to `AutoRenewal`, it must be set.
+
+        > **NOTE:**  The value is also Computed: when omitted from the configuration, the observed renewal cycle is kept as-is (no renewal change is planned), instead of being treated as zero.
         """
         return pulumi.get(self, "renew_period")
 
@@ -293,9 +299,9 @@ class RegistryEnterpriseInstanceArgs:
     @pulumi.getter(name="renewalStatus")
     def renewal_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Automatic renewal status, value:
-        - AutoRenewal: automatic renewal.
-        - ManualRenewal: manual renewal.
+        Automatic renewal status, updated in place via SetRenewal. Valid values:
+        - `AutoRenewal`: automatic renewal.
+        - `ManualRenewal`: manual renewal.
 
         Default ManualRenewal.
         """
@@ -389,13 +395,13 @@ class _RegistryEnterpriseInstanceState:
         """
         Input properties used for looking up and filtering RegistryEnterpriseInstance resources.
 
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
-        :param pulumi.Input[_builtins.str] created_time: . Field 'created_time' has been deprecated from provider version 1.235.0. New field 'create_time' instead.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
+        :param pulumi.Input[_builtins.str] created_time: . Field `created_time` has been deprecated from provider version 1.235.0. New field `create_time` instead.
         :param pulumi.Input[_builtins.str] custom_oss_bucket: Custom OSS Bucket name
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         :param pulumi.Input[_builtins.str] default_oss_bucket: Whether to use the default OSS Bucket. Value:
-        :param pulumi.Input[_builtins.str] end_time: Expiration Time
+        :param pulumi.Input[_builtins.str] end_time: (String) Expiration Time
         :param pulumi.Input[_builtins.str] image_scanner: The security scan engine used by the Enterprise Edition of Container Image Service. Value:
                - `ACR`: Uses the Trivy scan engine provided by default.
                - `SAS`: uses the enhanced cloud security scan engine.
@@ -418,26 +424,29 @@ class _RegistryEnterpriseInstanceState:
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         :param pulumi.Input[_builtins.str] password: Login password, 8-32 digits, must contain at least two letters, symbols, or numbers
         :param pulumi.Input[_builtins.str] payment_type: Payment type, value:
-               - Subscription: Prepaid.
+               - `Subscription`: Prepaid.
+               - `PayAsYouGo`
         :param pulumi.Input[_builtins.int] period: Prepaid cycle. The unit is Monthly, please enter an integer multiple of 12 for annual paid products.
                
                > **NOTE:**  must be set when creating a prepaid instance.
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
-        :param pulumi.Input[_builtins.str] region_id: RegionId
-        :param pulumi.Input[_builtins.int] renew_period: Automatic renewal cycle, in months.
+        :param pulumi.Input[_builtins.str] region_id: (String) RegionId
+        :param pulumi.Input[_builtins.int] renew_period: Automatic renewal cycle, in months. Updating it in place calls SetRenewal when `renewal_status` is `AutoRenewal`; it is ignored for `ManualRenewal`.
                
                > **NOTE:**  When `RenewalStatus` is set to `AutoRenewal`, it must be set.
-        :param pulumi.Input[_builtins.str] renewal_status: Automatic renewal status, value:
-               - AutoRenewal: automatic renewal.
-               - ManualRenewal: manual renewal.
+               
+               > **NOTE:**  The value is also Computed: when omitted from the configuration, the observed renewal cycle is kept as-is (no renewal change is planned), instead of being treated as zero.
+        :param pulumi.Input[_builtins.str] renewal_status: Automatic renewal status, updated in place via SetRenewal. Valid values:
+               - `AutoRenewal`: automatic renewal.
+               - `ManualRenewal`: manual renewal.
                
                Default ManualRenewal.
         :param pulumi.Input[_builtins.int] repo_quota: The number of additional repositories to purchase. The value is an integral multiple of `1000`.
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group
-        :param pulumi.Input[_builtins.str] status: Instance Status
+        :param pulumi.Input[_builtins.str] status: (String, Available since v2.3.0) The status of the endpoint, e.g. `RUNNING`. It may be empty for newly created instances.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.int] vpc_quota: The number of VPC access controls.
                
@@ -499,7 +508,7 @@ class _RegistryEnterpriseInstanceState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -512,7 +521,7 @@ class _RegistryEnterpriseInstanceState:
     @_utilities.deprecated("""Field 'created_time' has been deprecated since provider version 1.235.0. New field 'create_time' instead.""")
     def created_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        . Field 'created_time' has been deprecated from provider version 1.235.0. New field 'create_time' instead.
+        . Field `created_time` has been deprecated from provider version 1.235.0. New field `create_time` instead.
         """
         return pulumi.get(self, "created_time")
 
@@ -550,7 +559,7 @@ class _RegistryEnterpriseInstanceState:
     @pulumi.getter(name="endTime")
     def end_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Expiration Time
+        (String) Expiration Time
         """
         return pulumi.get(self, "end_time")
 
@@ -672,7 +681,8 @@ class _RegistryEnterpriseInstanceState:
     def payment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Payment type, value:
-        - Subscription: Prepaid.
+        - `Subscription`: Prepaid.
+        - `PayAsYouGo`
         """
         return pulumi.get(self, "payment_type")
 
@@ -700,7 +710,7 @@ class _RegistryEnterpriseInstanceState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        RegionId
+        (String) RegionId
         """
         return pulumi.get(self, "region_id")
 
@@ -712,9 +722,11 @@ class _RegistryEnterpriseInstanceState:
     @pulumi.getter(name="renewPeriod")
     def renew_period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Automatic renewal cycle, in months.
+        Automatic renewal cycle, in months. Updating it in place calls SetRenewal when `renewal_status` is `AutoRenewal`; it is ignored for `ManualRenewal`.
 
         > **NOTE:**  When `RenewalStatus` is set to `AutoRenewal`, it must be set.
+
+        > **NOTE:**  The value is also Computed: when omitted from the configuration, the observed renewal cycle is kept as-is (no renewal change is planned), instead of being treated as zero.
         """
         return pulumi.get(self, "renew_period")
 
@@ -726,9 +738,9 @@ class _RegistryEnterpriseInstanceState:
     @pulumi.getter(name="renewalStatus")
     def renewal_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Automatic renewal status, value:
-        - AutoRenewal: automatic renewal.
-        - ManualRenewal: manual renewal.
+        Automatic renewal status, updated in place via SetRenewal. Valid values:
+        - `AutoRenewal`: automatic renewal.
+        - `ManualRenewal`: manual renewal.
 
         Default ManualRenewal.
         """
@@ -768,7 +780,7 @@ class _RegistryEnterpriseInstanceState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Instance Status
+        (String, Available since v2.3.0) The status of the endpoint, e.g. `RUNNING`. It may be empty for newly created instances.
         """
         return pulumi.get(self, "status")
 
@@ -907,18 +919,21 @@ class RegistryEnterpriseInstance(pulumi.CustomResource):
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         :param pulumi.Input[_builtins.str] password: Login password, 8-32 digits, must contain at least two letters, symbols, or numbers
         :param pulumi.Input[_builtins.str] payment_type: Payment type, value:
-               - Subscription: Prepaid.
+               - `Subscription`: Prepaid.
+               - `PayAsYouGo`
         :param pulumi.Input[_builtins.int] period: Prepaid cycle. The unit is Monthly, please enter an integer multiple of 12 for annual paid products.
                
                > **NOTE:**  must be set when creating a prepaid instance.
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
-        :param pulumi.Input[_builtins.int] renew_period: Automatic renewal cycle, in months.
+        :param pulumi.Input[_builtins.int] renew_period: Automatic renewal cycle, in months. Updating it in place calls SetRenewal when `renewal_status` is `AutoRenewal`; it is ignored for `ManualRenewal`.
                
                > **NOTE:**  When `RenewalStatus` is set to `AutoRenewal`, it must be set.
-        :param pulumi.Input[_builtins.str] renewal_status: Automatic renewal status, value:
-               - AutoRenewal: automatic renewal.
-               - ManualRenewal: manual renewal.
+               
+               > **NOTE:**  The value is also Computed: when omitted from the configuration, the observed renewal cycle is kept as-is (no renewal change is planned), instead of being treated as zero.
+        :param pulumi.Input[_builtins.str] renewal_status: Automatic renewal status, updated in place via SetRenewal. Valid values:
+               - `AutoRenewal`: automatic renewal.
+               - `ManualRenewal`: manual renewal.
                
                Default ManualRenewal.
         :param pulumi.Input[_builtins.int] repo_quota: The number of additional repositories to purchase. The value is an integral multiple of `1000`.
@@ -1101,13 +1116,13 @@ class RegistryEnterpriseInstance(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
-        :param pulumi.Input[_builtins.str] created_time: . Field 'created_time' has been deprecated from provider version 1.235.0. New field 'create_time' instead.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
+        :param pulumi.Input[_builtins.str] created_time: . Field `created_time` has been deprecated from provider version 1.235.0. New field `create_time` instead.
         :param pulumi.Input[_builtins.str] custom_oss_bucket: Custom OSS Bucket name
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         :param pulumi.Input[_builtins.str] default_oss_bucket: Whether to use the default OSS Bucket. Value:
-        :param pulumi.Input[_builtins.str] end_time: Expiration Time
+        :param pulumi.Input[_builtins.str] end_time: (String) Expiration Time
         :param pulumi.Input[_builtins.str] image_scanner: The security scan engine used by the Enterprise Edition of Container Image Service. Value:
                - `ACR`: Uses the Trivy scan engine provided by default.
                - `SAS`: uses the enhanced cloud security scan engine.
@@ -1130,26 +1145,29 @@ class RegistryEnterpriseInstance(pulumi.CustomResource):
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         :param pulumi.Input[_builtins.str] password: Login password, 8-32 digits, must contain at least two letters, symbols, or numbers
         :param pulumi.Input[_builtins.str] payment_type: Payment type, value:
-               - Subscription: Prepaid.
+               - `Subscription`: Prepaid.
+               - `PayAsYouGo`
         :param pulumi.Input[_builtins.int] period: Prepaid cycle. The unit is Monthly, please enter an integer multiple of 12 for annual paid products.
                
                > **NOTE:**  must be set when creating a prepaid instance.
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
-        :param pulumi.Input[_builtins.str] region_id: RegionId
-        :param pulumi.Input[_builtins.int] renew_period: Automatic renewal cycle, in months.
+        :param pulumi.Input[_builtins.str] region_id: (String) RegionId
+        :param pulumi.Input[_builtins.int] renew_period: Automatic renewal cycle, in months. Updating it in place calls SetRenewal when `renewal_status` is `AutoRenewal`; it is ignored for `ManualRenewal`.
                
                > **NOTE:**  When `RenewalStatus` is set to `AutoRenewal`, it must be set.
-        :param pulumi.Input[_builtins.str] renewal_status: Automatic renewal status, value:
-               - AutoRenewal: automatic renewal.
-               - ManualRenewal: manual renewal.
+               
+               > **NOTE:**  The value is also Computed: when omitted from the configuration, the observed renewal cycle is kept as-is (no renewal change is planned), instead of being treated as zero.
+        :param pulumi.Input[_builtins.str] renewal_status: Automatic renewal status, updated in place via SetRenewal. Valid values:
+               - `AutoRenewal`: automatic renewal.
+               - `ManualRenewal`: manual renewal.
                
                Default ManualRenewal.
         :param pulumi.Input[_builtins.int] repo_quota: The number of additional repositories to purchase. The value is an integral multiple of `1000`.
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group
-        :param pulumi.Input[_builtins.str] status: Instance Status
+        :param pulumi.Input[_builtins.str] status: (String, Available since v2.3.0) The status of the endpoint, e.g. `RUNNING`. It may be empty for newly created instances.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.int] vpc_quota: The number of VPC access controls.
                
@@ -1242,7 +1260,7 @@ class RegistryEnterpriseInstance(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -1251,7 +1269,7 @@ class RegistryEnterpriseInstance(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'created_time' has been deprecated since provider version 1.235.0. New field 'create_time' instead.""")
     def created_time(self) -> pulumi.Output[_builtins.str]:
         """
-        . Field 'created_time' has been deprecated from provider version 1.235.0. New field 'create_time' instead.
+        . Field `created_time` has been deprecated from provider version 1.235.0. New field `create_time` instead.
         """
         return pulumi.get(self, "created_time")
 
@@ -1277,7 +1295,7 @@ class RegistryEnterpriseInstance(pulumi.CustomResource):
     @pulumi.getter(name="endTime")
     def end_time(self) -> pulumi.Output[_builtins.str]:
         """
-        Expiration Time
+        (String) Expiration Time
         """
         return pulumi.get(self, "end_time")
 
@@ -1363,7 +1381,8 @@ class RegistryEnterpriseInstance(pulumi.CustomResource):
     def payment_type(self) -> pulumi.Output[_builtins.str]:
         """
         Payment type, value:
-        - Subscription: Prepaid.
+        - `Subscription`: Prepaid.
+        - `PayAsYouGo`
         """
         return pulumi.get(self, "payment_type")
 
@@ -1383,17 +1402,19 @@ class RegistryEnterpriseInstance(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        RegionId
+        (String) RegionId
         """
         return pulumi.get(self, "region_id")
 
     @_builtins.property
     @pulumi.getter(name="renewPeriod")
-    def renew_period(self) -> pulumi.Output[Optional[_builtins.int]]:
+    def renew_period(self) -> pulumi.Output[_builtins.int]:
         """
-        Automatic renewal cycle, in months.
+        Automatic renewal cycle, in months. Updating it in place calls SetRenewal when `renewal_status` is `AutoRenewal`; it is ignored for `ManualRenewal`.
 
         > **NOTE:**  When `RenewalStatus` is set to `AutoRenewal`, it must be set.
+
+        > **NOTE:**  The value is also Computed: when omitted from the configuration, the observed renewal cycle is kept as-is (no renewal change is planned), instead of being treated as zero.
         """
         return pulumi.get(self, "renew_period")
 
@@ -1401,9 +1422,9 @@ class RegistryEnterpriseInstance(pulumi.CustomResource):
     @pulumi.getter(name="renewalStatus")
     def renewal_status(self) -> pulumi.Output[_builtins.str]:
         """
-        Automatic renewal status, value:
-        - AutoRenewal: automatic renewal.
-        - ManualRenewal: manual renewal.
+        Automatic renewal status, updated in place via SetRenewal. Valid values:
+        - `AutoRenewal`: automatic renewal.
+        - `ManualRenewal`: manual renewal.
 
         Default ManualRenewal.
         """
@@ -1431,7 +1452,7 @@ class RegistryEnterpriseInstance(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Instance Status
+        (String, Available since v2.3.0) The status of the endpoint, e.g. `RUNNING`. It may be empty for newly created instances.
         """
         return pulumi.get(self, "status")
 

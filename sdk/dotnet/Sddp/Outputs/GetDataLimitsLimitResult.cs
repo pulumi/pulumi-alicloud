@@ -14,31 +14,31 @@ namespace Pulumi.AliCloud.Sddp.Outputs
     public sealed class GetDataLimitsLimitResult
     {
         /// <summary>
-        /// Whether to enable the log auditing feature.
+        /// (Int) Whether to enable the log auditing feature.
         /// </summary>
         public readonly int AuditStatus;
         /// <summary>
-        /// The status of the connectivity test between the data asset and SDDP.
+        /// (Int) The status of the connectivity test between the data asset and SDDP.
         /// </summary>
         public readonly int CheckStatus;
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         public readonly string DataLimitId;
         /// <summary>
-        /// The type of the database.
+        /// (String) The type of the database.
         /// </summary>
         public readonly string EngineType;
         /// <summary>
-        /// The ID of the Data Limit.
+        /// (String) The ID of the Data Limit.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The name of the service to which the data asset belongs.
+        /// (String) The name of the service to which the data asset belongs.
         /// </summary>
         public readonly string LocalName;
         /// <summary>
-        /// The retention period of raw logs after you enable the log auditing feature.
+        /// (Int) The retention period of raw logs after you enable the log auditing feature.
         /// </summary>
         public readonly int LogStoreDay;
         /// <summary>
@@ -46,7 +46,7 @@ namespace Pulumi.AliCloud.Sddp.Outputs
         /// </summary>
         public readonly string ParentId;
         /// <summary>
-        /// The port that is used to connect to the database.
+        /// (Int) The port that is used to connect to the database.
         /// </summary>
         public readonly int Port;
         /// <summary>
@@ -54,7 +54,7 @@ namespace Pulumi.AliCloud.Sddp.Outputs
         /// </summary>
         public readonly string ResourceType;
         /// <summary>
-        /// The name of the user who owns the data asset.
+        /// (String) The name of the user who owns the data asset.
         /// </summary>
         public readonly string UserName;
 

@@ -171,23 +171,22 @@ export interface GetEcsLaunchTemplatesResult {
     readonly id: string;
     readonly ids: string[];
     /**
-     * The name of the Launch Template.
+     * (String) The name of the Launch Template.
      */
     readonly launchTemplateName?: string;
     readonly nameRegex?: string;
     /**
-     * A list of Launch Template names.
+     * (List) A list of Launch Template names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     readonly templateResourceGroupId?: string;
     /**
-     * The tags of the launch template.
-     * > **NOTE:** Except for the fields `id`, `launchTemplateId`, `launchTemplateName`, `defaultVersionNumber`, `latestVersionNumber`, `createdBy`, `modifiedTime`, `resourceGroupId`, `templateTags`, all other fields take effect only if `enableDetails` is set to `true`.
+     * (Map) The tags of the launch template.
      */
     readonly templateTags?: {[key: string]: string};
     /**
-     * A list of Ecs Launch Templates. Each element contains the following attributes:
+     * A list of Ecs Launch Templates.
      */
     readonly templates: outputs.ecs.GetEcsLaunchTemplatesTemplate[];
 }

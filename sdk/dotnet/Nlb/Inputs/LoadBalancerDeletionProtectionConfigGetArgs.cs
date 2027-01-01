@@ -19,7 +19,7 @@ namespace Pulumi.AliCloud.Nlb.Inputs
         public Input<bool>? Enabled { get; set; }
 
         /// <summary>
-        /// Opening time of the configuration read-only mode.
+        /// (String) Opening time of the configuration read-only mode.
         /// </summary>
         [Input("enabledTime")]
         public Input<string>? EnabledTime { get; set; }

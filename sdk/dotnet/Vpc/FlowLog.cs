@@ -107,19 +107,19 @@ namespace Pulumi.AliCloud.Vpc
     public partial class FlowLog : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The sampling interval of the flow log. Unit: seconds. Valid values: 1, 5, and 10 (default).
+        /// The sampling interval of the flow log. Unit: seconds. Valid values: `1`, `5`, and `10` (default).
         /// </summary>
         [Output("aggregationInterval")]
         public Output<string> AggregationInterval { get; private set; } = null!;
 
         /// <summary>
-        /// Business status
+        /// (String) Business status
         /// </summary>
         [Output("businessStatus")]
         public Output<string> BusinessStatus { get; private set; } = null!;
 
         /// <summary>
-        /// Creation time
+        /// (String) Creation time
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -131,7 +131,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// The flow log ID.
+        /// (String) The flow log ID.
         /// </summary>
         [Output("flowLogId")]
         public Output<string> FlowLogId { get; private set; } = null!;
@@ -161,7 +161,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> ProjectName { get; private set; } = null!;
 
         /// <summary>
-        /// The region ID.
+        /// (String) The region ID.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
@@ -208,7 +208,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<ImmutableArray<string>> TrafficPaths { get; private set; } = null!;
 
         /// <summary>
-        /// The type of traffic collected. Valid values:
+        /// The type of traffic collected. Valid values: `All`, `Allow`, `Drop`.
         /// - *All**: All traffic.
         /// - *Allow**: Access control allowedtraffic.
         /// - *Drop**: Access control denied traffic.
@@ -263,7 +263,7 @@ namespace Pulumi.AliCloud.Vpc
     public sealed class FlowLogArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The sampling interval of the flow log. Unit: seconds. Valid values: 1, 5, and 10 (default).
+        /// The sampling interval of the flow log. Unit: seconds. Valid values: `1`, `5`, and `10` (default).
         /// </summary>
         [Input("aggregationInterval")]
         public Input<string>? AggregationInterval { get; set; }
@@ -352,7 +352,7 @@ namespace Pulumi.AliCloud.Vpc
         }
 
         /// <summary>
-        /// The type of traffic collected. Valid values:
+        /// The type of traffic collected. Valid values: `All`, `Allow`, `Drop`.
         /// - *All**: All traffic.
         /// - *Allow**: Access control allowedtraffic.
         /// - *Drop**: Access control denied traffic.
@@ -369,19 +369,19 @@ namespace Pulumi.AliCloud.Vpc
     public sealed class FlowLogState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The sampling interval of the flow log. Unit: seconds. Valid values: 1, 5, and 10 (default).
+        /// The sampling interval of the flow log. Unit: seconds. Valid values: `1`, `5`, and `10` (default).
         /// </summary>
         [Input("aggregationInterval")]
         public Input<string>? AggregationInterval { get; set; }
 
         /// <summary>
-        /// Business status
+        /// (String) Business status
         /// </summary>
         [Input("businessStatus")]
         public Input<string>? BusinessStatus { get; set; }
 
         /// <summary>
-        /// Creation time
+        /// (String) Creation time
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -393,7 +393,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The flow log ID.
+        /// (String) The flow log ID.
         /// </summary>
         [Input("flowLogId")]
         public Input<string>? FlowLogId { get; set; }
@@ -423,7 +423,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? ProjectName { get; set; }
 
         /// <summary>
-        /// The region ID.
+        /// (String) The region ID.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
@@ -482,7 +482,7 @@ namespace Pulumi.AliCloud.Vpc
         }
 
         /// <summary>
-        /// The type of traffic collected. Valid values:
+        /// The type of traffic collected. Valid values: `All`, `Allow`, `Drop`.
         /// - *All**: All traffic.
         /// - *Allow**: Access control allowedtraffic.
         /// - *Drop**: Access control denied traffic.

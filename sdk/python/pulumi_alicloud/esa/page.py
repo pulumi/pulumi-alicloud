@@ -22,14 +22,21 @@ class PageArgs:
                  content_type: pulumi.Input[_builtins.str],
                  page_name: pulumi.Input[_builtins.str],
                  content: pulumi.Input[Optional[_builtins.str]] = None,
-                 description: pulumi.Input[Optional[_builtins.str]] = None):
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 site_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
         The set of arguments for constructing a Page resource.
 
-        :param pulumi.Input[_builtins.str] content_type: The Content-Type field in the HTTP header.
+        :param pulumi.Input[_builtins.str] content_type: The Content-Type field in the HTTP header. This value is returned to clients as the `Content-Type` response header after the page matches. Supported values:
+               - `text/html`: HTML page (requires HTML content, with `Content` being UTF-8 HTML text encoded in BASE64).
+               - `application/json`: JSON response (requires a valid JSON string encoded in BASE64 as `Content`).
+               - `text/plain`: Plain text (requires plain text content encoded in BASE64 as `Content`).
+               
+               > **NOTE:** The API supports additional `ContentType` values; the complete list is determined by the server. Passing a `ContentType` that does not match the actual format of `Content` may cause rendering errors on the client.
         :param pulumi.Input[_builtins.str] page_name: The name of the custom response page.
         :param pulumi.Input[_builtins.str] content: The Base64-encoded content of the error page. The content type is specified by the Content-Type field.
         :param pulumi.Input[_builtins.str] description: The description of the custom error page.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] site_ids: The list of site IDs that the custom error page is bound to. When set, it replaces the existing bindings, and an empty list removes all bindings. When `site_ids` is omitted, the bindings returned by the API are preserved, including for an existing page that already has bindings (for example a page upgrading from a provider version without `site_ids`, or an imported page), and updates to other attributes do not change bindings. If you create a page without `site_ids`, the page is created but is not bound to any site. A site can be bound to only one page of the same type.
         """
         pulumi.set(__self__, "content_type", content_type)
         pulumi.set(__self__, "page_name", page_name)
@@ -37,12 +44,19 @@ class PageArgs:
             pulumi.set(__self__, "content", content)
         if description is not None:
             pulumi.set(__self__, "description", description)
+        if site_ids is not None:
+            pulumi.set(__self__, "site_ids", site_ids)
 
     @_builtins.property
     @pulumi.getter(name="contentType")
     def content_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The Content-Type field in the HTTP header.
+        The Content-Type field in the HTTP header. This value is returned to clients as the `Content-Type` response header after the page matches. Supported values:
+        - `text/html`: HTML page (requires HTML content, with `Content` being UTF-8 HTML text encoded in BASE64).
+        - `application/json`: JSON response (requires a valid JSON string encoded in BASE64 as `Content`).
+        - `text/plain`: Plain text (requires plain text content encoded in BASE64 as `Content`).
+
+        > **NOTE:** The API supports additional `ContentType` values; the complete list is determined by the server. Passing a `ContentType` that does not match the actual format of `Content` may cause rendering errors on the client.
         """
         return pulumi.get(self, "content_type")
 
@@ -86,6 +100,18 @@ class PageArgs:
     def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
 
+    @_builtins.property
+    @pulumi.getter(name="siteIds")
+    def site_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        The list of site IDs that the custom error page is bound to. When set, it replaces the existing bindings, and an empty list removes all bindings. When `site_ids` is omitted, the bindings returned by the API are preserved, including for an existing page that already has bindings (for example a page upgrading from a provider version without `site_ids`, or an imported page), and updates to other attributes do not change bindings. If you create a page without `site_ids`, the page is created but is not bound to any site. A site can be bound to only one page of the same type.
+        """
+        return pulumi.get(self, "site_ids")
+
+    @site_ids.setter
+    def site_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "site_ids", value)
+
 
 @pulumi.input_type
 class _PageState:
@@ -93,14 +119,21 @@ class _PageState:
                  content: pulumi.Input[Optional[_builtins.str]] = None,
                  content_type: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
-                 page_name: pulumi.Input[Optional[_builtins.str]] = None):
+                 page_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 site_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
         Input properties used for looking up and filtering Page resources.
 
         :param pulumi.Input[_builtins.str] content: The Base64-encoded content of the error page. The content type is specified by the Content-Type field.
-        :param pulumi.Input[_builtins.str] content_type: The Content-Type field in the HTTP header.
+        :param pulumi.Input[_builtins.str] content_type: The Content-Type field in the HTTP header. This value is returned to clients as the `Content-Type` response header after the page matches. Supported values:
+               - `text/html`: HTML page (requires HTML content, with `Content` being UTF-8 HTML text encoded in BASE64).
+               - `application/json`: JSON response (requires a valid JSON string encoded in BASE64 as `Content`).
+               - `text/plain`: Plain text (requires plain text content encoded in BASE64 as `Content`).
+               
+               > **NOTE:** The API supports additional `ContentType` values; the complete list is determined by the server. Passing a `ContentType` that does not match the actual format of `Content` may cause rendering errors on the client.
         :param pulumi.Input[_builtins.str] description: The description of the custom error page.
         :param pulumi.Input[_builtins.str] page_name: The name of the custom response page.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] site_ids: The list of site IDs that the custom error page is bound to. When set, it replaces the existing bindings, and an empty list removes all bindings. When `site_ids` is omitted, the bindings returned by the API are preserved, including for an existing page that already has bindings (for example a page upgrading from a provider version without `site_ids`, or an imported page), and updates to other attributes do not change bindings. If you create a page without `site_ids`, the page is created but is not bound to any site. A site can be bound to only one page of the same type.
         """
         if content is not None:
             pulumi.set(__self__, "content", content)
@@ -110,6 +143,8 @@ class _PageState:
             pulumi.set(__self__, "description", description)
         if page_name is not None:
             pulumi.set(__self__, "page_name", page_name)
+        if site_ids is not None:
+            pulumi.set(__self__, "site_ids", site_ids)
 
     @_builtins.property
     @pulumi.getter
@@ -127,7 +162,12 @@ class _PageState:
     @pulumi.getter(name="contentType")
     def content_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Content-Type field in the HTTP header.
+        The Content-Type field in the HTTP header. This value is returned to clients as the `Content-Type` response header after the page matches. Supported values:
+        - `text/html`: HTML page (requires HTML content, with `Content` being UTF-8 HTML text encoded in BASE64).
+        - `application/json`: JSON response (requires a valid JSON string encoded in BASE64 as `Content`).
+        - `text/plain`: Plain text (requires plain text content encoded in BASE64 as `Content`).
+
+        > **NOTE:** The API supports additional `ContentType` values; the complete list is determined by the server. Passing a `ContentType` that does not match the actual format of `Content` may cause rendering errors on the client.
         """
         return pulumi.get(self, "content_type")
 
@@ -159,6 +199,18 @@ class _PageState:
     def page_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "page_name", value)
 
+    @_builtins.property
+    @pulumi.getter(name="siteIds")
+    def site_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        The list of site IDs that the custom error page is bound to. When set, it replaces the existing bindings, and an empty list removes all bindings. When `site_ids` is omitted, the bindings returned by the API are preserved, including for an existing page that already has bindings (for example a page upgrading from a provider version without `site_ids`, or an imported page), and updates to other attributes do not change bindings. If you create a page without `site_ids`, the page is created but is not bound to any site. A site can be bound to only one page of the same type.
+        """
+        return pulumi.get(self, "site_ids")
+
+    @site_ids.setter
+    def site_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "site_ids", value)
+
 
 @pulumi.type_token("alicloud:esa/page:Page")
 class Page(pulumi.CustomResource):
@@ -170,6 +222,7 @@ class Page(pulumi.CustomResource):
                  content_type: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  page_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 site_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  __props__=None):
         """
         Provides a ESA Page resource.
@@ -211,9 +264,15 @@ class Page(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] content: The Base64-encoded content of the error page. The content type is specified by the Content-Type field.
-        :param pulumi.Input[_builtins.str] content_type: The Content-Type field in the HTTP header.
+        :param pulumi.Input[_builtins.str] content_type: The Content-Type field in the HTTP header. This value is returned to clients as the `Content-Type` response header after the page matches. Supported values:
+               - `text/html`: HTML page (requires HTML content, with `Content` being UTF-8 HTML text encoded in BASE64).
+               - `application/json`: JSON response (requires a valid JSON string encoded in BASE64 as `Content`).
+               - `text/plain`: Plain text (requires plain text content encoded in BASE64 as `Content`).
+               
+               > **NOTE:** The API supports additional `ContentType` values; the complete list is determined by the server. Passing a `ContentType` that does not match the actual format of `Content` may cause rendering errors on the client.
         :param pulumi.Input[_builtins.str] description: The description of the custom error page.
         :param pulumi.Input[_builtins.str] page_name: The name of the custom response page.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] site_ids: The list of site IDs that the custom error page is bound to. When set, it replaces the existing bindings, and an empty list removes all bindings. When `site_ids` is omitted, the bindings returned by the API are preserved, including for an existing page that already has bindings (for example a page upgrading from a provider version without `site_ids`, or an imported page), and updates to other attributes do not change bindings. If you create a page without `site_ids`, the page is created but is not bound to any site. A site can be bound to only one page of the same type.
         """
         ...
     @overload
@@ -277,6 +336,7 @@ class Page(pulumi.CustomResource):
                  content_type: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  page_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 site_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -294,6 +354,7 @@ class Page(pulumi.CustomResource):
             if page_name is None and not opts.urn:
                 raise TypeError("Missing required property 'page_name'")
             __props__.__dict__["page_name"] = page_name
+            __props__.__dict__["site_ids"] = site_ids
         super(Page, __self__).__init__(
             'alicloud:esa/page:Page',
             resource_name,
@@ -307,7 +368,8 @@ class Page(pulumi.CustomResource):
             content: pulumi.Input[Optional[_builtins.str]] = None,
             content_type: pulumi.Input[Optional[_builtins.str]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
-            page_name: pulumi.Input[Optional[_builtins.str]] = None) -> 'Page':
+            page_name: pulumi.Input[Optional[_builtins.str]] = None,
+            site_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None) -> 'Page':
         """
         Get an existing Page resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -316,9 +378,15 @@ class Page(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] content: The Base64-encoded content of the error page. The content type is specified by the Content-Type field.
-        :param pulumi.Input[_builtins.str] content_type: The Content-Type field in the HTTP header.
+        :param pulumi.Input[_builtins.str] content_type: The Content-Type field in the HTTP header. This value is returned to clients as the `Content-Type` response header after the page matches. Supported values:
+               - `text/html`: HTML page (requires HTML content, with `Content` being UTF-8 HTML text encoded in BASE64).
+               - `application/json`: JSON response (requires a valid JSON string encoded in BASE64 as `Content`).
+               - `text/plain`: Plain text (requires plain text content encoded in BASE64 as `Content`).
+               
+               > **NOTE:** The API supports additional `ContentType` values; the complete list is determined by the server. Passing a `ContentType` that does not match the actual format of `Content` may cause rendering errors on the client.
         :param pulumi.Input[_builtins.str] description: The description of the custom error page.
         :param pulumi.Input[_builtins.str] page_name: The name of the custom response page.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] site_ids: The list of site IDs that the custom error page is bound to. When set, it replaces the existing bindings, and an empty list removes all bindings. When `site_ids` is omitted, the bindings returned by the API are preserved, including for an existing page that already has bindings (for example a page upgrading from a provider version without `site_ids`, or an imported page), and updates to other attributes do not change bindings. If you create a page without `site_ids`, the page is created but is not bound to any site. A site can be bound to only one page of the same type.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -328,6 +396,7 @@ class Page(pulumi.CustomResource):
         __props__.__dict__["content_type"] = content_type
         __props__.__dict__["description"] = description
         __props__.__dict__["page_name"] = page_name
+        __props__.__dict__["site_ids"] = site_ids
         return Page(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
@@ -336,12 +405,14 @@ class Page(pulumi.CustomResource):
             content: pulumi.Input[Optional[_builtins.str]] = None,
             content_type: pulumi.Input[Optional[_builtins.str]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
-            page_name: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+            page_name: pulumi.Input[Optional[_builtins.str]] = None,
+            site_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["content"] = content
         __props__["contentType"] = content_type
         __props__["description"] = description
         __props__["pageName"] = page_name
+        __props__["siteIds"] = site_ids
         return pulumi.runtime.exists_resource(None, 'alicloud:esa/page:Page', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
@@ -356,7 +427,12 @@ class Page(pulumi.CustomResource):
     @pulumi.getter(name="contentType")
     def content_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The Content-Type field in the HTTP header.
+        The Content-Type field in the HTTP header. This value is returned to clients as the `Content-Type` response header after the page matches. Supported values:
+        - `text/html`: HTML page (requires HTML content, with `Content` being UTF-8 HTML text encoded in BASE64).
+        - `application/json`: JSON response (requires a valid JSON string encoded in BASE64 as `Content`).
+        - `text/plain`: Plain text (requires plain text content encoded in BASE64 as `Content`).
+
+        > **NOTE:** The API supports additional `ContentType` values; the complete list is determined by the server. Passing a `ContentType` that does not match the actual format of `Content` may cause rendering errors on the client.
         """
         return pulumi.get(self, "content_type")
 
@@ -375,4 +451,12 @@ class Page(pulumi.CustomResource):
         The name of the custom response page.
         """
         return pulumi.get(self, "page_name")
+
+    @_builtins.property
+    @pulumi.getter(name="siteIds")
+    def site_ids(self) -> pulumi.Output[Sequence[_builtins.str]]:
+        """
+        The list of site IDs that the custom error page is bound to. When set, it replaces the existing bindings, and an empty list removes all bindings. When `site_ids` is omitted, the bindings returned by the API are preserved, including for an existing page that already has bindings (for example a page upgrading from a provider version without `site_ids`, or an imported page), and updates to other attributes do not change bindings. If you create a page without `site_ids`, the page is created but is not bound to any site. A site can be bound to only one page of the same type.
+        """
+        return pulumi.get(self, "site_ids")
 

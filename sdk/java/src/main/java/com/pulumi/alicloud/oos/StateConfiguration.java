@@ -20,7 +20,7 @@ import javax.annotation.Nullable;
  * 
  * For information about OOS State Configuration and how to use it, see [What is State Configuration](https://www.alibabacloud.com/help/en/doc-detail/208728.html).
  * 
- * &gt; **NOTE:** Available in v1.147.0+.
+ * &gt; **NOTE:** Available since v1.147.0+.
  * 
  * ## Example Usage
  * 
@@ -199,14 +199,14 @@ public class StateConfiguration extends com.pulumi.resources.CustomResource {
         return this.targets;
     }
     /**
-     * The name of the template.
+     * The name of the template. Valid values: `ACS-ECS-InventoryDataCollection`.
      * 
      */
     @Export(name="templateName", refs={String.class}, tree="[0]")
     private Output<String> templateName;
 
     /**
-     * @return The name of the template.
+     * @return The name of the template. Valid values: `ACS-ECS-InventoryDataCollection`.
      * 
      */
     public Output<String> templateName() {

@@ -62,19 +62,19 @@ namespace Pulumi.AliCloud.Nas
     public partial class AccessGroup : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The name of the permission group.
+        /// The name of the permission group. Exactly one of `AccessGroupName`, `Name` must be specified.
         /// </summary>
         [Output("accessGroupName")]
         public Output<string> AccessGroupName { get; private set; } = null!;
 
         /// <summary>
-        /// Permission group types, including Vpc.
+        /// Permission group types, including Vpc. Exactly one of `AccessGroupType`, `Type` must be specified.
         /// </summary>
         [Output("accessGroupType")]
         public Output<string> AccessGroupType { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.218.0) Creation time.
+        /// (String, Available since v1.218.0) Creation time.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -86,9 +86,10 @@ namespace Pulumi.AliCloud.Nas
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// File system type.
+        /// File system type. Default Value: `Standard`. Valid values: `Standard`, `Extreme`.
         /// 
         /// Value:
+        /// 
         /// - standard (default): Universal NAS
         /// - extreme: extreme NAS
         /// 
@@ -98,20 +99,20 @@ namespace Pulumi.AliCloud.Nas
         public Output<string?> FileSystemType { get; private set; } = null!;
 
         /// <summary>
-        /// Field 'name' has been deprecated from provider version 1.218.0. New field 'access_group_name' instead.
+        /// Field `Name` has been deprecated from provider version 1.218.0. New field `AccessGroupName` instead. Exactly one of `AccessGroupName`, `Name` must be specified.
         /// </summary>
         [Output("name")]
         [Obsolete(@"Field 'name' has been deprecated since provider version 1.218.0. New field 'access_group_name' instead.")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.256.0) The region ID.
+        /// (String, Available since v1.256.0) The region ID.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
 
         /// <summary>
-        /// Field 'type' has been deprecated from provider version 1.218.0. New field 'access_group_type' instead.
+        /// Field `Type` has been deprecated from provider version 1.218.0. New field `AccessGroupType` instead.
         /// </summary>
         [Output("type")]
         [Obsolete(@"Field 'type' has been deprecated since provider version 1.218.0. New field 'access_group_type' instead.")]
@@ -164,13 +165,13 @@ namespace Pulumi.AliCloud.Nas
     public sealed class AccessGroupArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The name of the permission group.
+        /// The name of the permission group. Exactly one of `AccessGroupName`, `Name` must be specified.
         /// </summary>
         [Input("accessGroupName")]
         public Input<string>? AccessGroupName { get; set; }
 
         /// <summary>
-        /// Permission group types, including Vpc.
+        /// Permission group types, including Vpc. Exactly one of `AccessGroupType`, `Type` must be specified.
         /// </summary>
         [Input("accessGroupType")]
         public Input<string>? AccessGroupType { get; set; }
@@ -182,9 +183,10 @@ namespace Pulumi.AliCloud.Nas
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// File system type.
+        /// File system type. Default Value: `Standard`. Valid values: `Standard`, `Extreme`.
         /// 
         /// Value:
+        /// 
         /// - standard (default): Universal NAS
         /// - extreme: extreme NAS
         /// 
@@ -194,14 +196,14 @@ namespace Pulumi.AliCloud.Nas
         public Input<string>? FileSystemType { get; set; }
 
         /// <summary>
-        /// Field 'name' has been deprecated from provider version 1.218.0. New field 'access_group_name' instead.
+        /// Field `Name` has been deprecated from provider version 1.218.0. New field `AccessGroupName` instead. Exactly one of `AccessGroupName`, `Name` must be specified.
         /// </summary>
         [Input("name")]
         [Obsolete(@"Field 'name' has been deprecated since provider version 1.218.0. New field 'access_group_name' instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// Field 'type' has been deprecated from provider version 1.218.0. New field 'access_group_type' instead.
+        /// Field `Type` has been deprecated from provider version 1.218.0. New field `AccessGroupType` instead.
         /// </summary>
         [Input("type")]
         [Obsolete(@"Field 'type' has been deprecated since provider version 1.218.0. New field 'access_group_type' instead.")]
@@ -216,19 +218,19 @@ namespace Pulumi.AliCloud.Nas
     public sealed class AccessGroupState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The name of the permission group.
+        /// The name of the permission group. Exactly one of `AccessGroupName`, `Name` must be specified.
         /// </summary>
         [Input("accessGroupName")]
         public Input<string>? AccessGroupName { get; set; }
 
         /// <summary>
-        /// Permission group types, including Vpc.
+        /// Permission group types, including Vpc. Exactly one of `AccessGroupType`, `Type` must be specified.
         /// </summary>
         [Input("accessGroupType")]
         public Input<string>? AccessGroupType { get; set; }
 
         /// <summary>
-        /// (Available since v1.218.0) Creation time.
+        /// (String, Available since v1.218.0) Creation time.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -240,9 +242,10 @@ namespace Pulumi.AliCloud.Nas
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// File system type.
+        /// File system type. Default Value: `Standard`. Valid values: `Standard`, `Extreme`.
         /// 
         /// Value:
+        /// 
         /// - standard (default): Universal NAS
         /// - extreme: extreme NAS
         /// 
@@ -252,20 +255,20 @@ namespace Pulumi.AliCloud.Nas
         public Input<string>? FileSystemType { get; set; }
 
         /// <summary>
-        /// Field 'name' has been deprecated from provider version 1.218.0. New field 'access_group_name' instead.
+        /// Field `Name` has been deprecated from provider version 1.218.0. New field `AccessGroupName` instead. Exactly one of `AccessGroupName`, `Name` must be specified.
         /// </summary>
         [Input("name")]
         [Obsolete(@"Field 'name' has been deprecated since provider version 1.218.0. New field 'access_group_name' instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// (Available since v1.256.0) The region ID.
+        /// (String, Available since v1.256.0) The region ID.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
 
         /// <summary>
-        /// Field 'type' has been deprecated from provider version 1.218.0. New field 'access_group_type' instead.
+        /// Field `Type` has been deprecated from provider version 1.218.0. New field `AccessGroupType` instead.
         /// </summary>
         [Input("type")]
         [Obsolete(@"Field 'type' has been deprecated since provider version 1.218.0. New field 'access_group_type' instead.")]

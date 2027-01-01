@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Eci.Outputs
     public sealed class GetContainerGroupsGroupVolumeConfigFileVolumeConfigFileToPathResult
     {
         /// <summary>
-        /// The content of the configuration file. Maximum size: 32 KB.
+        /// (String) The content of the configuration file. Maximum size: 32 KB.
         /// </summary>
         public readonly string Content;
         /// <summary>
-        /// The relative file path.
+        /// (String) The relative file path.
         /// </summary>
         public readonly string Path;
 

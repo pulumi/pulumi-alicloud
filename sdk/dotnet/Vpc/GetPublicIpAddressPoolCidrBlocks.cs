@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Vpc
         /// <summary>
         /// This data source provides the Vpc Public Ip Address Pool Cidr Blocks of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.189.0+.
+        /// &gt; **NOTE:** Available since v1.189.0+.
         /// 
         /// &gt; **NOTE:** Only users who have the required permissions can use the IP address pool feature of Elastic IP Address (EIP). To apply for the required permissions, [submit a ticket](https://smartservice.console.aliyun.com/service/create-ticket).
         /// 
@@ -59,7 +59,7 @@ namespace Pulumi.AliCloud.Vpc
         /// <summary>
         /// This data source provides the Vpc Public Ip Address Pool Cidr Blocks of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.189.0+.
+        /// &gt; **NOTE:** Available since v1.189.0+.
         /// 
         /// &gt; **NOTE:** Only users who have the required permissions can use the IP address pool feature of Elastic IP Address (EIP). To apply for the required permissions, [submit a ticket](https://smartservice.console.aliyun.com/service/create-ticket).
         /// 
@@ -104,7 +104,7 @@ namespace Pulumi.AliCloud.Vpc
         /// <summary>
         /// This data source provides the Vpc Public Ip Address Pool Cidr Blocks of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.189.0+.
+        /// &gt; **NOTE:** Available since v1.189.0+.
         /// 
         /// &gt; **NOTE:** Only users who have the required permissions can use the IP address pool feature of Elastic IP Address (EIP). To apply for the required permissions, [submit a ticket](https://smartservice.console.aliyun.com/service/create-ticket).
         /// 
@@ -241,11 +241,11 @@ namespace Pulumi.AliCloud.Vpc
     public sealed class GetPublicIpAddressPoolCidrBlocksResult
     {
         /// <summary>
-        /// A list of Vpc Public Ip Address Pool Cidr Blocks. Each element contains the following attributes:
+        /// A list of Vpc Public Ip Address Pool Cidr Blocks.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetPublicIpAddressPoolCidrBlocksBlockResult> Blocks;
         /// <summary>
-        /// The CIDR block.
+        /// (String) The CIDR block.
         /// </summary>
         public readonly string? CidrBlock;
         /// <summary>
@@ -255,11 +255,11 @@ namespace Pulumi.AliCloud.Vpc
         public readonly ImmutableArray<string> Ids;
         public readonly string? OutputFile;
         /// <summary>
-        /// The ID of the Vpc Public IP address pool.
+        /// (String) The ID of the Vpc Public IP address pool.
         /// </summary>
         public readonly string PublicIpAddressPoolId;
         /// <summary>
-        /// The status of the CIDR block in the Vpc Public IP address pool.
+        /// (String) The status of the CIDR block in the Vpc Public IP address pool.
         /// </summary>
         public readonly string? Status;
 

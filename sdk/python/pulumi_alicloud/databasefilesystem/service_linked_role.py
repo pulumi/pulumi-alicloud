@@ -49,7 +49,7 @@ class _ServiceLinkedRoleState:
         Input properties used for looking up and filtering ServiceLinkedRole resources.
 
         :param pulumi.Input[_builtins.str] product_name: The product name for SLR. Dbfs can automatically create the following service-linked roles: `AliyunServiceRoleForDbfs`.
-        :param pulumi.Input[_builtins.bool] status: The status of the service Associated role. Valid Values: `true`: Created. `false`: not created.
+        :param pulumi.Input[_builtins.bool] status: (Bool) The status of the service Associated role. Valid Values: `true`: Created. `false`: not created.
         """
         if product_name is not None:
             pulumi.set(__self__, "product_name", product_name)
@@ -72,7 +72,7 @@ class _ServiceLinkedRoleState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        The status of the service Associated role. Valid Values: `true`: Created. `false`: not created.
+        (Bool) The status of the service Associated role. Valid Values: `true`: Created. `false`: not created.
         """
         return pulumi.get(self, "status")
 
@@ -90,7 +90,7 @@ class ServiceLinkedRole(pulumi.CustomResource):
                  product_name: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        > **NOTE:** This resource has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS](https://help.aliyun.com/en/dbfs/).
+        > **DEPRECATED:** This resource has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS API documentation](https://next.api.alibabacloud.com/product/DBFS).
 
         Using this data source can create Dbfs service-linked roles(SLR). Dbfs may need to access another Alibaba Cloud service to implement a specific feature. In this case, Dbfs must assume a specific service-linked role, which is a Resource Access Management (RAM) role, to obtain permissions to access another Alibaba Cloud service.
 
@@ -129,7 +129,7 @@ class ServiceLinkedRole(pulumi.CustomResource):
                  args: ServiceLinkedRoleArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        > **NOTE:** This resource has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS](https://help.aliyun.com/en/dbfs/).
+        > **DEPRECATED:** This resource has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS API documentation](https://next.api.alibabacloud.com/product/DBFS).
 
         Using this data source can create Dbfs service-linked roles(SLR). Dbfs may need to access another Alibaba Cloud service to implement a specific feature. In this case, Dbfs must assume a specific service-linked role, which is a Resource Access Management (RAM) role, to obtain permissions to access another Alibaba Cloud service.
 
@@ -206,7 +206,7 @@ class ServiceLinkedRole(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] product_name: The product name for SLR. Dbfs can automatically create the following service-linked roles: `AliyunServiceRoleForDbfs`.
-        :param pulumi.Input[_builtins.bool] status: The status of the service Associated role. Valid Values: `true`: Created. `false`: not created.
+        :param pulumi.Input[_builtins.bool] status: (Bool) The status of the service Associated role. Valid Values: `true`: Created. `false`: not created.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -238,7 +238,7 @@ class ServiceLinkedRole(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.bool]:
         """
-        The status of the service Associated role. Valid Values: `true`: Created. `false`: not created.
+        (Bool) The status of the service Associated role. Valid Values: `true`: Created. `false`: not created.
         """
         return pulumi.get(self, "status")
 

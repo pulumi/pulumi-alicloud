@@ -69,13 +69,14 @@ import (
 type Product struct {
 	pulumi.CustomResourceState
 
-	// The creation time of the product
+	// (String) The creation time of the product
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The description of the product
 	Description pulumi.StringPtrOutput `pulumi:"description"`
 	// The name of the product
 	ProductName pulumi.StringOutput `pulumi:"productName"`
-	// The type of the product
+	// The type of the product. Supported values:
+	// - `Ros`: Resource Orchestration Service (ROS).
 	ProductType pulumi.StringOutput `pulumi:"productType"`
 	// The provider name of the product
 	ProviderName pulumi.StringOutput `pulumi:"providerName"`
@@ -120,26 +121,28 @@ func GetProduct(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Product resources.
 type productState struct {
-	// The creation time of the product
+	// (String) The creation time of the product
 	CreateTime *string `pulumi:"createTime"`
 	// The description of the product
 	Description *string `pulumi:"description"`
 	// The name of the product
 	ProductName *string `pulumi:"productName"`
-	// The type of the product
+	// The type of the product. Supported values:
+	// - `Ros`: Resource Orchestration Service (ROS).
 	ProductType *string `pulumi:"productType"`
 	// The provider name of the product
 	ProviderName *string `pulumi:"providerName"`
 }
 
 type ProductState struct {
-	// The creation time of the product
+	// (String) The creation time of the product
 	CreateTime pulumi.StringPtrInput
 	// The description of the product
 	Description pulumi.StringPtrInput
 	// The name of the product
 	ProductName pulumi.StringPtrInput
-	// The type of the product
+	// The type of the product. Supported values:
+	// - `Ros`: Resource Orchestration Service (ROS).
 	ProductType pulumi.StringPtrInput
 	// The provider name of the product
 	ProviderName pulumi.StringPtrInput
@@ -160,7 +163,8 @@ type productArgs struct {
 	Description *string `pulumi:"description"`
 	// The name of the product
 	ProductName string `pulumi:"productName"`
-	// The type of the product
+	// The type of the product. Supported values:
+	// - `Ros`: Resource Orchestration Service (ROS).
 	ProductType string `pulumi:"productType"`
 	// The provider name of the product
 	ProviderName string `pulumi:"providerName"`
@@ -172,7 +176,8 @@ type ProductArgs struct {
 	Description pulumi.StringPtrInput
 	// The name of the product
 	ProductName pulumi.StringInput
-	// The type of the product
+	// The type of the product. Supported values:
+	// - `Ros`: Resource Orchestration Service (ROS).
 	ProductType pulumi.StringInput
 	// The provider name of the product
 	ProviderName pulumi.StringInput
@@ -265,7 +270,7 @@ func (o ProductOutput) ToProductOutputWithContext(ctx context.Context) ProductOu
 	return o
 }
 
-// The creation time of the product
+// (String) The creation time of the product
 func (o ProductOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Product) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -280,7 +285,8 @@ func (o ProductOutput) ProductName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Product) pulumi.StringOutput { return v.ProductName }).(pulumi.StringOutput)
 }
 
-// The type of the product
+// The type of the product. Supported values:
+// - `Ros`: Resource Orchestration Service (ROS).
 func (o ProductOutput) ProductType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Product) pulumi.StringOutput { return v.ProductType }).(pulumi.StringOutput)
 }

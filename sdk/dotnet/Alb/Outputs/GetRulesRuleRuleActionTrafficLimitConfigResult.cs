@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Alb.Outputs
     public sealed class GetRulesRuleRuleActionTrafficLimitConfigResult
     {
         /// <summary>
-        /// The Number of requests per second.
+        /// (Int) The Number of requests per second.
         /// </summary>
         public readonly int Qps;
 

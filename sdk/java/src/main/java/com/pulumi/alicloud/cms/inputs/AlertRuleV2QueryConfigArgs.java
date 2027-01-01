@@ -6,12 +6,15 @@ package com.pulumi.alicloud.cms.inputs;
 import com.pulumi.alicloud.cms.inputs.AlertRuleV2QueryConfigEntityFieldArgs;
 import com.pulumi.alicloud.cms.inputs.AlertRuleV2QueryConfigEntityFilterArgs;
 import com.pulumi.alicloud.cms.inputs.AlertRuleV2QueryConfigFilterListArgs;
+import com.pulumi.alicloud.cms.inputs.AlertRuleV2QueryConfigJoiningArgs;
 import com.pulumi.alicloud.cms.inputs.AlertRuleV2QueryConfigLabelFilterArgs;
 import com.pulumi.alicloud.cms.inputs.AlertRuleV2QueryConfigMeasureListArgs;
+import com.pulumi.alicloud.cms.inputs.AlertRuleV2QueryConfigQueryArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Boolean;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
 import java.util.Map;
@@ -25,14 +28,29 @@ public final class AlertRuleV2QueryConfigArgs extends com.pulumi.resources.Resou
     public static final AlertRuleV2QueryConfigArgs Empty = new AlertRuleV2QueryConfigArgs();
 
     /**
-     * The dimension list (type=CLOUD_MONITORING_QUERY). Each dimension is a key-value string mapping. See `dimensions` below.
+     * Aggregation function for UModel metric-set and log-set queries. Required for `UMODEL_METRICSET_QUERY`. Valid values: `AVG`, `MAX`, `MIN`, `SUM`, and `LAST`.
+     * 
+     */
+    @Import(name="aggregate")
+    private @Nullable Output<String> aggregate;
+
+    /**
+     * @return Aggregation function for UModel metric-set and log-set queries. Required for `UMODEL_METRICSET_QUERY`. Valid values: `AVG`, `MAX`, `MIN`, `SUM`, and `LAST`.
+     * 
+     */
+    public Optional<Output<String>> aggregate() {
+        return Optional.ofNullable(this.aggregate);
+    }
+
+    /**
+     * Ordered dimension list for `CLOUD_MONITORING_QUERY`. Each dimension is a key-value string mapping. See `dimensions` below.
      * 
      */
     @Import(name="dimensions")
     private @Nullable Output<List<Map<String,String>>> dimensions;
 
     /**
-     * @return The dimension list (type=CLOUD_MONITORING_QUERY). Each dimension is a key-value string mapping. See `dimensions` below.
+     * @return Ordered dimension list for `CLOUD_MONITORING_QUERY`. Each dimension is a key-value string mapping. See `dimensions` below.
      * 
      */
     public Optional<Output<List<Map<String,String>>>> dimensions() {
@@ -40,14 +58,14 @@ public final class AlertRuleV2QueryConfigArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * Whether to Enable Data Completeness Check (type=PROMETHEUS_SINGLE_QUERY)
+     * Whether to enable the data completeness check for `PROMETHEUS_SINGLE_QUERY` and `PROMETHEUS_MULTI_QUERY`. Explicit `false` is supported.
      * 
      */
     @Import(name="enableDataCompleteCheck")
     private @Nullable Output<Boolean> enableDataCompleteCheck;
 
     /**
-     * @return Whether to Enable Data Completeness Check (type=PROMETHEUS_SINGLE_QUERY)
+     * @return Whether to enable the data completeness check for `PROMETHEUS_SINGLE_QUERY` and `PROMETHEUS_MULTI_QUERY`. Explicit `false` is supported.
      * 
      */
     public Optional<Output<Boolean>> enableDataCompleteCheck() {
@@ -55,14 +73,14 @@ public final class AlertRuleV2QueryConfigArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * Domain to which the entity belongs (type=UMODEL_METRICSET_QUERY)
+     * Domain to which the entity belongs for UModel metric-set, metric-set multi, and log-set queries.
      * 
      */
     @Import(name="entityDomain")
     private @Nullable Output<String> entityDomain;
 
     /**
-     * @return Domain to which the entity belongs (type=UMODEL_METRICSET_QUERY)
+     * @return Domain to which the entity belongs for UModel metric-set, metric-set multi, and log-set queries.
      * 
      */
     public Optional<Output<String>> entityDomain() {
@@ -70,14 +88,14 @@ public final class AlertRuleV2QueryConfigArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * List of Entity Fields to Return (type=UMODEL_METRICSET_QUERY) See `entityFields` below.
+     * List of entity fields to return for UModel metric-set, metric-set multi, and log-set queries. See `entityFields` below.
      * 
      */
     @Import(name="entityFields")
     private @Nullable Output<List<AlertRuleV2QueryConfigEntityFieldArgs>> entityFields;
 
     /**
-     * @return List of Entity Fields to Return (type=UMODEL_METRICSET_QUERY) See `entityFields` below.
+     * @return List of entity fields to return for UModel metric-set, metric-set multi, and log-set queries. See `entityFields` below.
      * 
      */
     public Optional<Output<List<AlertRuleV2QueryConfigEntityFieldArgs>>> entityFields() {
@@ -85,14 +103,14 @@ public final class AlertRuleV2QueryConfigArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * The list of entity filter conditions (type=UMODEL_METRICSET_QUERY). See `entityFilters` below.
+     * The list of entity filter conditions for UModel metric-set, metric-set multi, and log-set queries. See `entityFilters` below.
      * 
      */
     @Import(name="entityFilters")
     private @Nullable Output<List<AlertRuleV2QueryConfigEntityFilterArgs>> entityFilters;
 
     /**
-     * @return The list of entity filter conditions (type=UMODEL_METRICSET_QUERY). See `entityFilters` below.
+     * @return The list of entity filter conditions for UModel metric-set, metric-set multi, and log-set queries. See `entityFilters` below.
      * 
      */
     public Optional<Output<List<AlertRuleV2QueryConfigEntityFilterArgs>>> entityFilters() {
@@ -100,14 +118,14 @@ public final class AlertRuleV2QueryConfigArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * Entity type (type=UMODEL_METRICSET_QUERY)
+     * Entity type for UModel metric-set, metric-set multi, and log-set queries.
      * 
      */
     @Import(name="entityType")
     private @Nullable Output<String> entityType;
 
     /**
-     * @return Entity type (type=UMODEL_METRICSET_QUERY)
+     * @return Entity type for UModel metric-set, metric-set multi, and log-set queries.
      * 
      */
     public Optional<Output<String>> entityType() {
@@ -115,14 +133,14 @@ public final class AlertRuleV2QueryConfigArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * Prometheus query statement (type=PROMETHEUS_SINGLE_QUERY, recommended field)
+     * SLS SPL or Prometheus PromQL expression. Required for SLS and Prometheus multi queries. Not valid for UModel metric-set multi queries.
      * 
      */
     @Import(name="expr")
     private @Nullable Output<String> expr;
 
     /**
-     * @return Prometheus query statement (type=PROMETHEUS_SINGLE_QUERY, recommended field)
+     * @return SLS SPL or Prometheus PromQL expression. Required for SLS and Prometheus multi queries. Not valid for UModel metric-set multi queries.
      * 
      */
     public Optional<Output<String>> expr() {
@@ -145,14 +163,29 @@ public final class AlertRuleV2QueryConfigArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * Resource group ID (used when type=CLOUD_MONITORING_QUERY and relationType=GROUP)
+     * Ordered SLS custom grouping field names. Use only with `groupType = &#34;custom&#34;`; for example, `[&#34;hostName&#34;]`.
+     * 
+     */
+    @Import(name="groupFieldLists")
+    private @Nullable Output<List<String>> groupFieldLists;
+
+    /**
+     * @return Ordered SLS custom grouping field names. Use only with `groupType = &#34;custom&#34;`; for example, `[&#34;hostName&#34;]`.
+     * 
+     */
+    public Optional<Output<List<String>>> groupFieldLists() {
+        return Optional.ofNullable(this.groupFieldLists);
+    }
+
+    /**
+     * Resource group ID. Used when `type = &#34;CLOUD_MONITORING_QUERY&#34;` and `relationType = &#34;GROUP&#34;`.
      * 
      */
     @Import(name="groupId")
     private @Nullable Output<String> groupId;
 
     /**
-     * @return Resource group ID (used when type=CLOUD_MONITORING_QUERY and relationType=GROUP)
+     * @return Resource group ID. Used when `type = &#34;CLOUD_MONITORING_QUERY&#34;` and `relationType = &#34;GROUP&#34;`.
      * 
      */
     public Optional<Output<String>> groupId() {
@@ -160,14 +193,44 @@ public final class AlertRuleV2QueryConfigArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * List of label filter conditions (type=UMODEL_METRICSET_QUERY) See `labelFilters` below.
+     * SLS query grouping type. Valid values: `none`, `label`, and `custom`.
+     * 
+     */
+    @Import(name="groupType")
+    private @Nullable Output<String> groupType;
+
+    /**
+     * @return SLS query grouping type. Valid values: `none`, `label`, and `custom`.
+     * 
+     */
+    public Optional<Output<String>> groupType() {
+        return Optional.ofNullable(this.groupType);
+    }
+
+    /**
+     * Ordered SLS query joins. See `joinings` below.
+     * 
+     */
+    @Import(name="joinings")
+    private @Nullable Output<List<AlertRuleV2QueryConfigJoiningArgs>> joinings;
+
+    /**
+     * @return Ordered SLS query joins. See `joinings` below.
+     * 
+     */
+    public Optional<Output<List<AlertRuleV2QueryConfigJoiningArgs>>> joinings() {
+        return Optional.ofNullable(this.joinings);
+    }
+
+    /**
+     * Label filters for a UModel metric-set multi query. See `labelFilters` below.
      * 
      */
     @Import(name="labelFilters")
     private @Nullable Output<List<AlertRuleV2QueryConfigLabelFilterArgs>> labelFilters;
 
     /**
-     * @return List of label filter conditions (type=UMODEL_METRICSET_QUERY) See `labelFilters` below.
+     * @return Label filters for a UModel metric-set multi query. See `labelFilters` below.
      * 
      */
     public Optional<Output<List<AlertRuleV2QueryConfigLabelFilterArgs>>> labelFilters() {
@@ -205,6 +268,21 @@ public final class AlertRuleV2QueryConfigArgs extends com.pulumi.resources.Resou
     }
 
     /**
+     * UModel log-set name. Required for `UMODEL_LOGSET_QUERY`.
+     * 
+     */
+    @Import(name="logSet")
+    private @Nullable Output<String> logSet;
+
+    /**
+     * @return UModel log-set name. Required for `UMODEL_LOGSET_QUERY`.
+     * 
+     */
+    public Optional<Output<String>> logSet() {
+        return Optional.ofNullable(this.logSet);
+    }
+
+    /**
      * APM measure configuration list (type=APM_MULTI_QUERY) See `measureList` below.
      * 
      */
@@ -220,14 +298,14 @@ public final class AlertRuleV2QueryConfigArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * Metric name (type=UMODEL_METRICSET_QUERY)
+     * UModel metric name. Required for `UMODEL_METRICSET_MULTI_QUERY` and not valid for SLS or Prometheus multi queries.
      * 
      */
     @Import(name="metric")
     private @Nullable Output<String> metric;
 
     /**
-     * @return Metric name (type=UMODEL_METRICSET_QUERY)
+     * @return UModel metric name. Required for `UMODEL_METRICSET_MULTI_QUERY` and not valid for SLS or Prometheus multi queries.
      * 
      */
     public Optional<Output<String>> metric() {
@@ -235,14 +313,14 @@ public final class AlertRuleV2QueryConfigArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * Metric set name (type=UMODEL_METRICSET_QUERY)
+     * UModel metric-set name. Required for `UMODEL_METRICSET_MULTI_QUERY` and not valid for SLS or Prometheus multi queries.
      * 
      */
     @Import(name="metricSet")
     private @Nullable Output<String> metricSet;
 
     /**
-     * @return Metric set name (type=UMODEL_METRICSET_QUERY)
+     * @return UModel metric-set name. Required for `UMODEL_METRICSET_MULTI_QUERY` and not valid for SLS or Prometheus multi queries.
      * 
      */
     public Optional<Output<String>> metricSet() {
@@ -250,18 +328,33 @@ public final class AlertRuleV2QueryConfigArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * CloudMonitor namespace (cloud service name, type=CLOUD_MONITORING_QUERY)
+     * Cloud Monitor namespace (cloud service name, type=CLOUD_MONITORING_QUERY)
      * 
      */
     @Import(name="namespace")
     private @Nullable Output<String> namespace;
 
     /**
-     * @return CloudMonitor namespace (cloud service name, type=CLOUD_MONITORING_QUERY)
+     * @return Cloud Monitor namespace (cloud service name, type=CLOUD_MONITORING_QUERY)
      * 
      */
     public Optional<Output<String>> namespace() {
         return Optional.ofNullable(this.namespace);
+    }
+
+    /**
+     * Query window offset in seconds for UModel metric-set and log-set queries. Valid range: `0` to `86400`.
+     * 
+     */
+    @Import(name="offsetSecs")
+    private @Nullable Output<Integer> offsetSecs;
+
+    /**
+     * @return Query window offset in seconds for UModel metric-set and log-set queries. Valid range: `0` to `86400`.
+     * 
+     */
+    public Optional<Output<Integer>> offsetSecs() {
+        return Optional.ofNullable(this.offsetSecs);
     }
 
     /**
@@ -280,14 +373,29 @@ public final class AlertRuleV2QueryConfigArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * Resource association type (type=CLOUD_MONITORING_QUERY). Valid values: INSTANCE, GROUP, and USER.
+     * Named or positional subqueries. At least one entry is required for `SLS_MULTI_QUERY`, `PROMETHEUS_MULTI_QUERY`, and `UMODEL_METRICSET_MULTI_QUERY`. Multi-condition `queryName` references must match a query `name`. See `queries` below.
+     * 
+     */
+    @Import(name="queries")
+    private @Nullable Output<List<AlertRuleV2QueryConfigQueryArgs>> queries;
+
+    /**
+     * @return Named or positional subqueries. At least one entry is required for `SLS_MULTI_QUERY`, `PROMETHEUS_MULTI_QUERY`, and `UMODEL_METRICSET_MULTI_QUERY`. Multi-condition `queryName` references must match a query `name`. See `queries` below.
+     * 
+     */
+    public Optional<Output<List<AlertRuleV2QueryConfigQueryArgs>>> queries() {
+        return Optional.ofNullable(this.queries);
+    }
+
+    /**
+     * Resource association type (type=CLOUD_MONITORING_QUERY). Valid values: `INSTANCE`, `GROUP`, and `USER`.
      * 
      */
     @Import(name="relationType")
     private @Nullable Output<String> relationType;
 
     /**
-     * @return Resource association type (type=CLOUD_MONITORING_QUERY). Valid values: INSTANCE, GROUP, and USER.
+     * @return Resource association type (type=CLOUD_MONITORING_QUERY). Valid values: `INSTANCE`, `GROUP`, and `USER`.
      * 
      */
     public Optional<Output<String>> relationType() {
@@ -310,23 +418,39 @@ public final class AlertRuleV2QueryConfigArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * The APM filter type. Valid values: ALL, EQ, NE, and DISABLED.
+     * The APM filter type. Valid values: `ALL`, `EQ`, `NE`, `CONTAIN`, `NOT_CONTAIN`, `REGEX_MATCH`, `REGEX_NOT_MATCH`, and `DISABLED`.
      * 
      */
     @Import(name="type", required=true)
     private Output<String> type;
 
     /**
-     * @return The APM filter type. Valid values: ALL, EQ, NE, and DISABLED.
+     * @return The APM filter type. Valid values: `ALL`, `EQ`, `NE`, `CONTAIN`, `NOT_CONTAIN`, `REGEX_MATCH`, `REGEX_NOT_MATCH`, and `DISABLED`.
      * 
      */
     public Output<String> type() {
         return this.type;
     }
 
+    /**
+     * Query Time Window (Seconds)
+     * 
+     */
+    @Import(name="windowSecs")
+    private @Nullable Output<Integer> windowSecs;
+
+    /**
+     * @return Query Time Window (Seconds)
+     * 
+     */
+    public Optional<Output<Integer>> windowSecs() {
+        return Optional.ofNullable(this.windowSecs);
+    }
+
     private AlertRuleV2QueryConfigArgs() {}
 
     private AlertRuleV2QueryConfigArgs(AlertRuleV2QueryConfigArgs $) {
+        this.aggregate = $.aggregate;
         this.dimensions = $.dimensions;
         this.enableDataCompleteCheck = $.enableDataCompleteCheck;
         this.entityDomain = $.entityDomain;
@@ -335,18 +459,25 @@ public final class AlertRuleV2QueryConfigArgs extends com.pulumi.resources.Resou
         this.entityType = $.entityType;
         this.expr = $.expr;
         this.filterLists = $.filterLists;
+        this.groupFieldLists = $.groupFieldLists;
         this.groupId = $.groupId;
+        this.groupType = $.groupType;
+        this.joinings = $.joinings;
         this.labelFilters = $.labelFilters;
         this.legacyRaw = $.legacyRaw;
         this.legacyType = $.legacyType;
+        this.logSet = $.logSet;
         this.measureLists = $.measureLists;
         this.metric = $.metric;
         this.metricSet = $.metricSet;
         this.namespace = $.namespace;
+        this.offsetSecs = $.offsetSecs;
         this.promQl = $.promQl;
+        this.queries = $.queries;
         this.relationType = $.relationType;
         this.serviceIdLists = $.serviceIdLists;
         this.type = $.type;
+        this.windowSecs = $.windowSecs;
     }
 
     public static Builder builder() {
@@ -368,7 +499,28 @@ public final class AlertRuleV2QueryConfigArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param dimensions The dimension list (type=CLOUD_MONITORING_QUERY). Each dimension is a key-value string mapping. See `dimensions` below.
+         * @param aggregate Aggregation function for UModel metric-set and log-set queries. Required for `UMODEL_METRICSET_QUERY`. Valid values: `AVG`, `MAX`, `MIN`, `SUM`, and `LAST`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder aggregate(@Nullable Output<String> aggregate) {
+            $.aggregate = aggregate;
+            return this;
+        }
+
+        /**
+         * @param aggregate Aggregation function for UModel metric-set and log-set queries. Required for `UMODEL_METRICSET_QUERY`. Valid values: `AVG`, `MAX`, `MIN`, `SUM`, and `LAST`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder aggregate(String aggregate) {
+            return aggregate(Output.of(aggregate));
+        }
+
+        /**
+         * @param dimensions Ordered dimension list for `CLOUD_MONITORING_QUERY`. Each dimension is a key-value string mapping. See `dimensions` below.
          * 
          * @return builder
          * 
@@ -379,7 +531,7 @@ public final class AlertRuleV2QueryConfigArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param dimensions The dimension list (type=CLOUD_MONITORING_QUERY). Each dimension is a key-value string mapping. See `dimensions` below.
+         * @param dimensions Ordered dimension list for `CLOUD_MONITORING_QUERY`. Each dimension is a key-value string mapping. See `dimensions` below.
          * 
          * @return builder
          * 
@@ -389,7 +541,7 @@ public final class AlertRuleV2QueryConfigArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param dimensions The dimension list (type=CLOUD_MONITORING_QUERY). Each dimension is a key-value string mapping. See `dimensions` below.
+         * @param dimensions Ordered dimension list for `CLOUD_MONITORING_QUERY`. Each dimension is a key-value string mapping. See `dimensions` below.
          * 
          * @return builder
          * 
@@ -399,7 +551,7 @@ public final class AlertRuleV2QueryConfigArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param enableDataCompleteCheck Whether to Enable Data Completeness Check (type=PROMETHEUS_SINGLE_QUERY)
+         * @param enableDataCompleteCheck Whether to enable the data completeness check for `PROMETHEUS_SINGLE_QUERY` and `PROMETHEUS_MULTI_QUERY`. Explicit `false` is supported.
          * 
          * @return builder
          * 
@@ -410,7 +562,7 @@ public final class AlertRuleV2QueryConfigArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param enableDataCompleteCheck Whether to Enable Data Completeness Check (type=PROMETHEUS_SINGLE_QUERY)
+         * @param enableDataCompleteCheck Whether to enable the data completeness check for `PROMETHEUS_SINGLE_QUERY` and `PROMETHEUS_MULTI_QUERY`. Explicit `false` is supported.
          * 
          * @return builder
          * 
@@ -420,7 +572,7 @@ public final class AlertRuleV2QueryConfigArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param entityDomain Domain to which the entity belongs (type=UMODEL_METRICSET_QUERY)
+         * @param entityDomain Domain to which the entity belongs for UModel metric-set, metric-set multi, and log-set queries.
          * 
          * @return builder
          * 
@@ -431,7 +583,7 @@ public final class AlertRuleV2QueryConfigArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param entityDomain Domain to which the entity belongs (type=UMODEL_METRICSET_QUERY)
+         * @param entityDomain Domain to which the entity belongs for UModel metric-set, metric-set multi, and log-set queries.
          * 
          * @return builder
          * 
@@ -441,7 +593,7 @@ public final class AlertRuleV2QueryConfigArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param entityFields List of Entity Fields to Return (type=UMODEL_METRICSET_QUERY) See `entityFields` below.
+         * @param entityFields List of entity fields to return for UModel metric-set, metric-set multi, and log-set queries. See `entityFields` below.
          * 
          * @return builder
          * 
@@ -452,7 +604,7 @@ public final class AlertRuleV2QueryConfigArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param entityFields List of Entity Fields to Return (type=UMODEL_METRICSET_QUERY) See `entityFields` below.
+         * @param entityFields List of entity fields to return for UModel metric-set, metric-set multi, and log-set queries. See `entityFields` below.
          * 
          * @return builder
          * 
@@ -462,7 +614,7 @@ public final class AlertRuleV2QueryConfigArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param entityFields List of Entity Fields to Return (type=UMODEL_METRICSET_QUERY) See `entityFields` below.
+         * @param entityFields List of entity fields to return for UModel metric-set, metric-set multi, and log-set queries. See `entityFields` below.
          * 
          * @return builder
          * 
@@ -472,7 +624,7 @@ public final class AlertRuleV2QueryConfigArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param entityFilters The list of entity filter conditions (type=UMODEL_METRICSET_QUERY). See `entityFilters` below.
+         * @param entityFilters The list of entity filter conditions for UModel metric-set, metric-set multi, and log-set queries. See `entityFilters` below.
          * 
          * @return builder
          * 
@@ -483,7 +635,7 @@ public final class AlertRuleV2QueryConfigArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param entityFilters The list of entity filter conditions (type=UMODEL_METRICSET_QUERY). See `entityFilters` below.
+         * @param entityFilters The list of entity filter conditions for UModel metric-set, metric-set multi, and log-set queries. See `entityFilters` below.
          * 
          * @return builder
          * 
@@ -493,7 +645,7 @@ public final class AlertRuleV2QueryConfigArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param entityFilters The list of entity filter conditions (type=UMODEL_METRICSET_QUERY). See `entityFilters` below.
+         * @param entityFilters The list of entity filter conditions for UModel metric-set, metric-set multi, and log-set queries. See `entityFilters` below.
          * 
          * @return builder
          * 
@@ -503,7 +655,7 @@ public final class AlertRuleV2QueryConfigArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param entityType Entity type (type=UMODEL_METRICSET_QUERY)
+         * @param entityType Entity type for UModel metric-set, metric-set multi, and log-set queries.
          * 
          * @return builder
          * 
@@ -514,7 +666,7 @@ public final class AlertRuleV2QueryConfigArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param entityType Entity type (type=UMODEL_METRICSET_QUERY)
+         * @param entityType Entity type for UModel metric-set, metric-set multi, and log-set queries.
          * 
          * @return builder
          * 
@@ -524,7 +676,7 @@ public final class AlertRuleV2QueryConfigArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param expr Prometheus query statement (type=PROMETHEUS_SINGLE_QUERY, recommended field)
+         * @param expr SLS SPL or Prometheus PromQL expression. Required for SLS and Prometheus multi queries. Not valid for UModel metric-set multi queries.
          * 
          * @return builder
          * 
@@ -535,7 +687,7 @@ public final class AlertRuleV2QueryConfigArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param expr Prometheus query statement (type=PROMETHEUS_SINGLE_QUERY, recommended field)
+         * @param expr SLS SPL or Prometheus PromQL expression. Required for SLS and Prometheus multi queries. Not valid for UModel metric-set multi queries.
          * 
          * @return builder
          * 
@@ -576,7 +728,38 @@ public final class AlertRuleV2QueryConfigArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param groupId Resource group ID (used when type=CLOUD_MONITORING_QUERY and relationType=GROUP)
+         * @param groupFieldLists Ordered SLS custom grouping field names. Use only with `groupType = &#34;custom&#34;`; for example, `[&#34;hostName&#34;]`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder groupFieldLists(@Nullable Output<List<String>> groupFieldLists) {
+            $.groupFieldLists = groupFieldLists;
+            return this;
+        }
+
+        /**
+         * @param groupFieldLists Ordered SLS custom grouping field names. Use only with `groupType = &#34;custom&#34;`; for example, `[&#34;hostName&#34;]`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder groupFieldLists(List<String> groupFieldLists) {
+            return groupFieldLists(Output.of(groupFieldLists));
+        }
+
+        /**
+         * @param groupFieldLists Ordered SLS custom grouping field names. Use only with `groupType = &#34;custom&#34;`; for example, `[&#34;hostName&#34;]`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder groupFieldLists(String... groupFieldLists) {
+            return groupFieldLists(List.of(groupFieldLists));
+        }
+
+        /**
+         * @param groupId Resource group ID. Used when `type = &#34;CLOUD_MONITORING_QUERY&#34;` and `relationType = &#34;GROUP&#34;`.
          * 
          * @return builder
          * 
@@ -587,7 +770,7 @@ public final class AlertRuleV2QueryConfigArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param groupId Resource group ID (used when type=CLOUD_MONITORING_QUERY and relationType=GROUP)
+         * @param groupId Resource group ID. Used when `type = &#34;CLOUD_MONITORING_QUERY&#34;` and `relationType = &#34;GROUP&#34;`.
          * 
          * @return builder
          * 
@@ -597,7 +780,59 @@ public final class AlertRuleV2QueryConfigArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param labelFilters List of label filter conditions (type=UMODEL_METRICSET_QUERY) See `labelFilters` below.
+         * @param groupType SLS query grouping type. Valid values: `none`, `label`, and `custom`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder groupType(@Nullable Output<String> groupType) {
+            $.groupType = groupType;
+            return this;
+        }
+
+        /**
+         * @param groupType SLS query grouping type. Valid values: `none`, `label`, and `custom`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder groupType(String groupType) {
+            return groupType(Output.of(groupType));
+        }
+
+        /**
+         * @param joinings Ordered SLS query joins. See `joinings` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder joinings(@Nullable Output<List<AlertRuleV2QueryConfigJoiningArgs>> joinings) {
+            $.joinings = joinings;
+            return this;
+        }
+
+        /**
+         * @param joinings Ordered SLS query joins. See `joinings` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder joinings(List<AlertRuleV2QueryConfigJoiningArgs> joinings) {
+            return joinings(Output.of(joinings));
+        }
+
+        /**
+         * @param joinings Ordered SLS query joins. See `joinings` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder joinings(AlertRuleV2QueryConfigJoiningArgs... joinings) {
+            return joinings(List.of(joinings));
+        }
+
+        /**
+         * @param labelFilters Label filters for a UModel metric-set multi query. See `labelFilters` below.
          * 
          * @return builder
          * 
@@ -608,7 +843,7 @@ public final class AlertRuleV2QueryConfigArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param labelFilters List of label filter conditions (type=UMODEL_METRICSET_QUERY) See `labelFilters` below.
+         * @param labelFilters Label filters for a UModel metric-set multi query. See `labelFilters` below.
          * 
          * @return builder
          * 
@@ -618,7 +853,7 @@ public final class AlertRuleV2QueryConfigArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param labelFilters List of label filter conditions (type=UMODEL_METRICSET_QUERY) See `labelFilters` below.
+         * @param labelFilters Label filters for a UModel metric-set multi query. See `labelFilters` below.
          * 
          * @return builder
          * 
@@ -670,6 +905,27 @@ public final class AlertRuleV2QueryConfigArgs extends com.pulumi.resources.Resou
         }
 
         /**
+         * @param logSet UModel log-set name. Required for `UMODEL_LOGSET_QUERY`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder logSet(@Nullable Output<String> logSet) {
+            $.logSet = logSet;
+            return this;
+        }
+
+        /**
+         * @param logSet UModel log-set name. Required for `UMODEL_LOGSET_QUERY`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder logSet(String logSet) {
+            return logSet(Output.of(logSet));
+        }
+
+        /**
          * @param measureLists APM measure configuration list (type=APM_MULTI_QUERY) See `measureList` below.
          * 
          * @return builder
@@ -701,7 +957,7 @@ public final class AlertRuleV2QueryConfigArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param metric Metric name (type=UMODEL_METRICSET_QUERY)
+         * @param metric UModel metric name. Required for `UMODEL_METRICSET_MULTI_QUERY` and not valid for SLS or Prometheus multi queries.
          * 
          * @return builder
          * 
@@ -712,7 +968,7 @@ public final class AlertRuleV2QueryConfigArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param metric Metric name (type=UMODEL_METRICSET_QUERY)
+         * @param metric UModel metric name. Required for `UMODEL_METRICSET_MULTI_QUERY` and not valid for SLS or Prometheus multi queries.
          * 
          * @return builder
          * 
@@ -722,7 +978,7 @@ public final class AlertRuleV2QueryConfigArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param metricSet Metric set name (type=UMODEL_METRICSET_QUERY)
+         * @param metricSet UModel metric-set name. Required for `UMODEL_METRICSET_MULTI_QUERY` and not valid for SLS or Prometheus multi queries.
          * 
          * @return builder
          * 
@@ -733,7 +989,7 @@ public final class AlertRuleV2QueryConfigArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param metricSet Metric set name (type=UMODEL_METRICSET_QUERY)
+         * @param metricSet UModel metric-set name. Required for `UMODEL_METRICSET_MULTI_QUERY` and not valid for SLS or Prometheus multi queries.
          * 
          * @return builder
          * 
@@ -743,7 +999,7 @@ public final class AlertRuleV2QueryConfigArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param namespace CloudMonitor namespace (cloud service name, type=CLOUD_MONITORING_QUERY)
+         * @param namespace Cloud Monitor namespace (cloud service name, type=CLOUD_MONITORING_QUERY)
          * 
          * @return builder
          * 
@@ -754,13 +1010,34 @@ public final class AlertRuleV2QueryConfigArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param namespace CloudMonitor namespace (cloud service name, type=CLOUD_MONITORING_QUERY)
+         * @param namespace Cloud Monitor namespace (cloud service name, type=CLOUD_MONITORING_QUERY)
          * 
          * @return builder
          * 
          */
         public Builder namespace(String namespace) {
             return namespace(Output.of(namespace));
+        }
+
+        /**
+         * @param offsetSecs Query window offset in seconds for UModel metric-set and log-set queries. Valid range: `0` to `86400`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder offsetSecs(@Nullable Output<Integer> offsetSecs) {
+            $.offsetSecs = offsetSecs;
+            return this;
+        }
+
+        /**
+         * @param offsetSecs Query window offset in seconds for UModel metric-set and log-set queries. Valid range: `0` to `86400`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder offsetSecs(Integer offsetSecs) {
+            return offsetSecs(Output.of(offsetSecs));
         }
 
         /**
@@ -785,7 +1062,38 @@ public final class AlertRuleV2QueryConfigArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param relationType Resource association type (type=CLOUD_MONITORING_QUERY). Valid values: INSTANCE, GROUP, and USER.
+         * @param queries Named or positional subqueries. At least one entry is required for `SLS_MULTI_QUERY`, `PROMETHEUS_MULTI_QUERY`, and `UMODEL_METRICSET_MULTI_QUERY`. Multi-condition `queryName` references must match a query `name`. See `queries` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder queries(@Nullable Output<List<AlertRuleV2QueryConfigQueryArgs>> queries) {
+            $.queries = queries;
+            return this;
+        }
+
+        /**
+         * @param queries Named or positional subqueries. At least one entry is required for `SLS_MULTI_QUERY`, `PROMETHEUS_MULTI_QUERY`, and `UMODEL_METRICSET_MULTI_QUERY`. Multi-condition `queryName` references must match a query `name`. See `queries` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder queries(List<AlertRuleV2QueryConfigQueryArgs> queries) {
+            return queries(Output.of(queries));
+        }
+
+        /**
+         * @param queries Named or positional subqueries. At least one entry is required for `SLS_MULTI_QUERY`, `PROMETHEUS_MULTI_QUERY`, and `UMODEL_METRICSET_MULTI_QUERY`. Multi-condition `queryName` references must match a query `name`. See `queries` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder queries(AlertRuleV2QueryConfigQueryArgs... queries) {
+            return queries(List.of(queries));
+        }
+
+        /**
+         * @param relationType Resource association type (type=CLOUD_MONITORING_QUERY). Valid values: `INSTANCE`, `GROUP`, and `USER`.
          * 
          * @return builder
          * 
@@ -796,7 +1104,7 @@ public final class AlertRuleV2QueryConfigArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param relationType Resource association type (type=CLOUD_MONITORING_QUERY). Valid values: INSTANCE, GROUP, and USER.
+         * @param relationType Resource association type (type=CLOUD_MONITORING_QUERY). Valid values: `INSTANCE`, `GROUP`, and `USER`.
          * 
          * @return builder
          * 
@@ -837,7 +1145,7 @@ public final class AlertRuleV2QueryConfigArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param type The APM filter type. Valid values: ALL, EQ, NE, and DISABLED.
+         * @param type The APM filter type. Valid values: `ALL`, `EQ`, `NE`, `CONTAIN`, `NOT_CONTAIN`, `REGEX_MATCH`, `REGEX_NOT_MATCH`, and `DISABLED`.
          * 
          * @return builder
          * 
@@ -848,13 +1156,34 @@ public final class AlertRuleV2QueryConfigArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param type The APM filter type. Valid values: ALL, EQ, NE, and DISABLED.
+         * @param type The APM filter type. Valid values: `ALL`, `EQ`, `NE`, `CONTAIN`, `NOT_CONTAIN`, `REGEX_MATCH`, `REGEX_NOT_MATCH`, and `DISABLED`.
          * 
          * @return builder
          * 
          */
         public Builder type(String type) {
             return type(Output.of(type));
+        }
+
+        /**
+         * @param windowSecs Query Time Window (Seconds)
+         * 
+         * @return builder
+         * 
+         */
+        public Builder windowSecs(@Nullable Output<Integer> windowSecs) {
+            $.windowSecs = windowSecs;
+            return this;
+        }
+
+        /**
+         * @param windowSecs Query Time Window (Seconds)
+         * 
+         * @return builder
+         * 
+         */
+        public Builder windowSecs(Integer windowSecs) {
+            return windowSecs(Output.of(windowSecs));
         }
 
         public AlertRuleV2QueryConfigArgs build() {

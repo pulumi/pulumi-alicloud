@@ -92,7 +92,7 @@ class GetRouteTablesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        (Optional) A list of Route Tables IDs.
+        (Optional, List) A list of Route Tables IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -105,7 +105,7 @@ class GetRouteTablesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Route Tables names.
+        (List) A list of Route Tables names.
         """
         return pulumi.get(self, "names")
 
@@ -128,7 +128,7 @@ class GetRouteTablesResult:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> Optional[_builtins.str]:
         """
-        The Id of resource group which route tables belongs.
+        (String) The Id of resource group which route tables belongs.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -136,7 +136,7 @@ class GetRouteTablesResult:
     @pulumi.getter(name="routeTableName")
     def route_table_name(self) -> Optional[_builtins.str]:
         """
-        The route table name.
+        (String) The route table name.
         """
         return pulumi.get(self, "route_table_name")
 
@@ -144,7 +144,7 @@ class GetRouteTablesResult:
     @pulumi.getter(name="routeTableType")
     def route_table_type(self) -> Optional[_builtins.str]:
         """
-        The type of route table.
+        (String) The type of route table.
         """
         return pulumi.get(self, "route_table_type")
 
@@ -152,7 +152,7 @@ class GetRouteTablesResult:
     @pulumi.getter(name="routerId")
     def router_id(self) -> Optional[_builtins.str]:
         """
-        Router Id of the route table.
+        (String) Router Id of the route table.
         """
         return pulumi.get(self, "router_id")
 
@@ -160,7 +160,7 @@ class GetRouteTablesResult:
     @pulumi.getter(name="routerType")
     def router_type(self) -> Optional[_builtins.str]:
         """
-        The route type.
+        (String) The route type.
         """
         return pulumi.get(self, "router_type")
 
@@ -168,7 +168,7 @@ class GetRouteTablesResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of route table.
+        (String) The status of route table.
         """
         return pulumi.get(self, "status")
 
@@ -176,7 +176,7 @@ class GetRouteTablesResult:
     @pulumi.getter
     def tables(self) -> Sequence['outputs.GetRouteTablesTableResult']:
         """
-        A list of Route Tables. Each element contains the following attributes:
+        A list of Route Tables.
         """
         return pulumi.get(self, "tables")
 
@@ -184,7 +184,7 @@ class GetRouteTablesResult:
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        A mapping of tags to assign to the resource.
+        (Map) A mapping of tags to assign to the resource.
         """
         return pulumi.get(self, "tags")
 
@@ -197,7 +197,7 @@ class GetRouteTablesResult:
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> Optional[_builtins.str]:
         """
-        The VPC ID.
+        (String) The VPC ID.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -274,7 +274,7 @@ def get_route_tables(ids: Optional[Sequence[_builtins.str]] = None,
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str resource_group_id: The Id of resource group which route tables belongs.
     :param _builtins.str route_table_name: The route table name.
-    :param _builtins.str route_table_type: The route table type.
+    :param _builtins.str route_table_type: The route table type. Valid values: `System`, `Custom`.
     :param _builtins.str router_id: The router ID.
     :param _builtins.str router_type: The route type of route table. Valid values: `VRouter` and `VBR`.
     :param _builtins.str status: The status of resource. Valid values: `Available` and `Pending`.
@@ -363,7 +363,7 @@ def get_route_tables_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_bu
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str resource_group_id: The Id of resource group which route tables belongs.
     :param _builtins.str route_table_name: The route table name.
-    :param _builtins.str route_table_type: The route table type.
+    :param _builtins.str route_table_type: The route table type. Valid values: `System`, `Custom`.
     :param _builtins.str router_id: The router ID.
     :param _builtins.str router_type: The route type of route table. Valid values: `VRouter` and `VBR`.
     :param _builtins.str status: The status of resource. Valid values: `Available` and `Pending`.

@@ -18,14 +18,14 @@ public final class K8sSlbAttachmentSlbConfigPortMappingArgs extends com.pulumi.r
     public static final K8sSlbAttachmentSlbConfigPortMappingArgs Empty = new K8sSlbAttachmentSlbConfigPortMappingArgs();
 
     /**
-     * The ID of your tls certification, this is used for &#39;HTTPS&#39; protocol only.
+     * The ID of your tls certification, this is used for `HTTPS` protocol only.
      * 
      */
     @Import(name="certId")
     private @Nullable Output<String> certId;
 
     /**
-     * @return The ID of your tls certification, this is used for &#39;HTTPS&#39; protocol only.
+     * @return The ID of your tls certification, this is used for `HTTPS` protocol only.
      * 
      */
     public Optional<Output<String>> certId() {
@@ -33,14 +33,14 @@ public final class K8sSlbAttachmentSlbConfigPortMappingArgs extends com.pulumi.r
     }
 
     /**
-     * The protocol of SLB instance configuration, values can be &#39;TCP&#39;, &#39;HTTP&#39; or &#39;HTTPS&#39;.
+     * The protocol of SLB instance configuration, values can be `TCP`, `HTTP` or `HTTPS`. Valid values: `TCP`, `HTTP`, `HTTPS`.
      * 
      */
     @Import(name="loadbalancerProtocol", required=true)
     private Output<String> loadbalancerProtocol;
 
     /**
-     * @return The protocol of SLB instance configuration, values can be &#39;TCP&#39;, &#39;HTTP&#39; or &#39;HTTPS&#39;.
+     * @return The protocol of SLB instance configuration, values can be `TCP`, `HTTP` or `HTTPS`. Valid values: `TCP`, `HTTP`, `HTTPS`.
      * 
      */
     public Output<String> loadbalancerProtocol() {
@@ -89,7 +89,7 @@ public final class K8sSlbAttachmentSlbConfigPortMappingArgs extends com.pulumi.r
         }
 
         /**
-         * @param certId The ID of your tls certification, this is used for &#39;HTTPS&#39; protocol only.
+         * @param certId The ID of your tls certification, this is used for `HTTPS` protocol only.
          * 
          * @return builder
          * 
@@ -100,7 +100,7 @@ public final class K8sSlbAttachmentSlbConfigPortMappingArgs extends com.pulumi.r
         }
 
         /**
-         * @param certId The ID of your tls certification, this is used for &#39;HTTPS&#39; protocol only.
+         * @param certId The ID of your tls certification, this is used for `HTTPS` protocol only.
          * 
          * @return builder
          * 
@@ -110,7 +110,7 @@ public final class K8sSlbAttachmentSlbConfigPortMappingArgs extends com.pulumi.r
         }
 
         /**
-         * @param loadbalancerProtocol The protocol of SLB instance configuration, values can be &#39;TCP&#39;, &#39;HTTP&#39; or &#39;HTTPS&#39;.
+         * @param loadbalancerProtocol The protocol of SLB instance configuration, values can be `TCP`, `HTTP` or `HTTPS`. Valid values: `TCP`, `HTTP`, `HTTPS`.
          * 
          * @return builder
          * 
@@ -121,7 +121,7 @@ public final class K8sSlbAttachmentSlbConfigPortMappingArgs extends com.pulumi.r
         }
 
         /**
-         * @param loadbalancerProtocol The protocol of SLB instance configuration, values can be &#39;TCP&#39;, &#39;HTTP&#39; or &#39;HTTPS&#39;.
+         * @param loadbalancerProtocol The protocol of SLB instance configuration, values can be `TCP`, `HTTP` or `HTTPS`. Valid values: `TCP`, `HTTP`, `HTTPS`.
          * 
          * @return builder
          * 

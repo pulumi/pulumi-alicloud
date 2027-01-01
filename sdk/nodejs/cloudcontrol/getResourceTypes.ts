@@ -61,16 +61,16 @@ export interface GetResourceTypesResult {
      */
     readonly id: string;
     /**
-     * A list of Resource Type IDs.
+     * (List) A list of Resource Type IDs.
      */
     readonly ids: string[];
     readonly outputFile?: string;
     /**
-     * Product Code.
+     * (String) Product Code.
      */
     readonly product: string;
     /**
-     * A list of Resource Type Entries. Each element contains the following attributes:
+     * A list of Resource Type Entries.
      */
     readonly types: outputs.cloudcontrol.GetResourceTypesType[];
 }

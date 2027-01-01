@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Oss.Outputs
     public sealed class GetBucketsBucketLoggingResult
     {
         /// <summary>
-        /// Bucket for storing access logs.
+        /// (String) Bucket for storing access logs.
         /// </summary>
         public readonly string TargetBucket;
         /// <summary>
-        /// Prefix of the saved access log file paths.
+        /// (String) Prefix of the saved access log file paths.
         /// </summary>
         public readonly string TargetPrefix;
 

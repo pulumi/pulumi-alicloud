@@ -81,7 +81,7 @@ class _LoadBalancerZoneShiftedAttachmentState:
         Input properties used for looking up and filtering LoadBalancerZoneShiftedAttachment resources.
 
         :param pulumi.Input[_builtins.str] load_balancer_id: Network load balancer id
-        :param pulumi.Input[_builtins.str] status: Status
+        :param pulumi.Input[_builtins.str] status: (String) Status
         :param pulumi.Input[_builtins.str] vswitch_id: The list of zones and vSwitch mappings
         :param pulumi.Input[_builtins.str] zone_id: ZoneId
         """
@@ -110,7 +110,7 @@ class _LoadBalancerZoneShiftedAttachmentState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Status
+        (String) Status
         """
         return pulumi.get(self, "status")
 
@@ -358,7 +358,7 @@ class LoadBalancerZoneShiftedAttachment(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] load_balancer_id: Network load balancer id
-        :param pulumi.Input[_builtins.str] status: Status
+        :param pulumi.Input[_builtins.str] status: (String) Status
         :param pulumi.Input[_builtins.str] vswitch_id: The list of zones and vSwitch mappings
         :param pulumi.Input[_builtins.str] zone_id: ZoneId
         """
@@ -398,7 +398,7 @@ class LoadBalancerZoneShiftedAttachment(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Status
+        (String) Status
         """
         return pulumi.get(self, "status")
 

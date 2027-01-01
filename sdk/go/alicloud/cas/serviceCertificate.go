@@ -125,7 +125,11 @@ type ServiceCertificate struct {
 
 	// The content of a non-SM certificate in PEM format.
 	Cert pulumi.StringPtrOutput `pulumi:"cert"`
-	// A custom name for the certificate. The name can be up to 64 characters long and can contain any character type, such as letters, numbers, and underscores. **NOTE:** From version 1.260.1, `certificateName` can be modified.
+	// (String, Available since v2.3.0) The global certificate identifier in the format of "id+region", e.g. "13781326-cn-hangzhou".
+	CertIdentifier pulumi.StringOutput `pulumi:"certIdentifier"`
+	// A custom name for the certificate. The name can be up to 64 characters long and can contain any character type, such as letters, numbers, and underscores.
+	//
+	// > **NOTE:** From version 1.260.1, `certificateName` can be modified.
 	CertificateName pulumi.StringOutput `pulumi:"certificateName"`
 	// The content of an SM encryption certificate in PEM format.
 	EncryptCert pulumi.StringPtrOutput `pulumi:"encryptCert"`
@@ -136,7 +140,7 @@ type ServiceCertificate struct {
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// The write-only private key of a non-SM certificate in PEM format. It is only sent to the server when the resource is created and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `keyWoVersion`. It conflicts with `key`.
 	KeyWo pulumi.StringPtrOutput `pulumi:"keyWo"`
-	// The version of the write-only private key. The write-only private key is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `keyWo` value.
+	// The version of the write-only private key. The write-only private key is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `keyWo` value. This parameter must be specified together with `keyWo`.
 	KeyWoVersion pulumi.IntPtrOutput `pulumi:"keyWoVersion"`
 	// Field `lang` has been deprecated from provider version 1.260.1 and it will be removed in the future version.
 	//
@@ -207,7 +211,11 @@ func GetServiceCertificate(ctx *pulumi.Context,
 type serviceCertificateState struct {
 	// The content of a non-SM certificate in PEM format.
 	Cert *string `pulumi:"cert"`
-	// A custom name for the certificate. The name can be up to 64 characters long and can contain any character type, such as letters, numbers, and underscores. **NOTE:** From version 1.260.1, `certificateName` can be modified.
+	// (String, Available since v2.3.0) The global certificate identifier in the format of "id+region", e.g. "13781326-cn-hangzhou".
+	CertIdentifier *string `pulumi:"certIdentifier"`
+	// A custom name for the certificate. The name can be up to 64 characters long and can contain any character type, such as letters, numbers, and underscores.
+	//
+	// > **NOTE:** From version 1.260.1, `certificateName` can be modified.
 	CertificateName *string `pulumi:"certificateName"`
 	// The content of an SM encryption certificate in PEM format.
 	EncryptCert *string `pulumi:"encryptCert"`
@@ -218,7 +226,7 @@ type serviceCertificateState struct {
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// The write-only private key of a non-SM certificate in PEM format. It is only sent to the server when the resource is created and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `keyWoVersion`. It conflicts with `key`.
 	KeyWo *string `pulumi:"keyWo"`
-	// The version of the write-only private key. The write-only private key is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `keyWo` value.
+	// The version of the write-only private key. The write-only private key is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `keyWo` value. This parameter must be specified together with `keyWo`.
 	KeyWoVersion *int `pulumi:"keyWoVersion"`
 	// Field `lang` has been deprecated from provider version 1.260.1 and it will be removed in the future version.
 	//
@@ -241,7 +249,11 @@ type serviceCertificateState struct {
 type ServiceCertificateState struct {
 	// The content of a non-SM certificate in PEM format.
 	Cert pulumi.StringPtrInput
-	// A custom name for the certificate. The name can be up to 64 characters long and can contain any character type, such as letters, numbers, and underscores. **NOTE:** From version 1.260.1, `certificateName` can be modified.
+	// (String, Available since v2.3.0) The global certificate identifier in the format of "id+region", e.g. "13781326-cn-hangzhou".
+	CertIdentifier pulumi.StringPtrInput
+	// A custom name for the certificate. The name can be up to 64 characters long and can contain any character type, such as letters, numbers, and underscores.
+	//
+	// > **NOTE:** From version 1.260.1, `certificateName` can be modified.
 	CertificateName pulumi.StringPtrInput
 	// The content of an SM encryption certificate in PEM format.
 	EncryptCert pulumi.StringPtrInput
@@ -252,7 +264,7 @@ type ServiceCertificateState struct {
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// The write-only private key of a non-SM certificate in PEM format. It is only sent to the server when the resource is created and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `keyWoVersion`. It conflicts with `key`.
 	KeyWo pulumi.StringPtrInput
-	// The version of the write-only private key. The write-only private key is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `keyWo` value.
+	// The version of the write-only private key. The write-only private key is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `keyWo` value. This parameter must be specified together with `keyWo`.
 	KeyWoVersion pulumi.IntPtrInput
 	// Field `lang` has been deprecated from provider version 1.260.1 and it will be removed in the future version.
 	//
@@ -285,7 +297,9 @@ func ServiceCertificateExists(ctx *pulumi.Context,
 type serviceCertificateArgs struct {
 	// The content of a non-SM certificate in PEM format.
 	Cert *string `pulumi:"cert"`
-	// A custom name for the certificate. The name can be up to 64 characters long and can contain any character type, such as letters, numbers, and underscores. **NOTE:** From version 1.260.1, `certificateName` can be modified.
+	// A custom name for the certificate. The name can be up to 64 characters long and can contain any character type, such as letters, numbers, and underscores.
+	//
+	// > **NOTE:** From version 1.260.1, `certificateName` can be modified.
 	CertificateName *string `pulumi:"certificateName"`
 	// The content of an SM encryption certificate in PEM format.
 	EncryptCert *string `pulumi:"encryptCert"`
@@ -296,7 +310,7 @@ type serviceCertificateArgs struct {
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// The write-only private key of a non-SM certificate in PEM format. It is only sent to the server when the resource is created and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `keyWoVersion`. It conflicts with `key`.
 	KeyWo *string `pulumi:"keyWo"`
-	// The version of the write-only private key. The write-only private key is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `keyWo` value.
+	// The version of the write-only private key. The write-only private key is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `keyWo` value. This parameter must be specified together with `keyWo`.
 	KeyWoVersion *int `pulumi:"keyWoVersion"`
 	// Field `lang` has been deprecated from provider version 1.260.1 and it will be removed in the future version.
 	//
@@ -320,7 +334,9 @@ type serviceCertificateArgs struct {
 type ServiceCertificateArgs struct {
 	// The content of a non-SM certificate in PEM format.
 	Cert pulumi.StringPtrInput
-	// A custom name for the certificate. The name can be up to 64 characters long and can contain any character type, such as letters, numbers, and underscores. **NOTE:** From version 1.260.1, `certificateName` can be modified.
+	// A custom name for the certificate. The name can be up to 64 characters long and can contain any character type, such as letters, numbers, and underscores.
+	//
+	// > **NOTE:** From version 1.260.1, `certificateName` can be modified.
 	CertificateName pulumi.StringPtrInput
 	// The content of an SM encryption certificate in PEM format.
 	EncryptCert pulumi.StringPtrInput
@@ -331,7 +347,7 @@ type ServiceCertificateArgs struct {
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// The write-only private key of a non-SM certificate in PEM format. It is only sent to the server when the resource is created and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `keyWoVersion`. It conflicts with `key`.
 	KeyWo pulumi.StringPtrInput
-	// The version of the write-only private key. The write-only private key is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `keyWo` value.
+	// The version of the write-only private key. The write-only private key is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `keyWo` value. This parameter must be specified together with `keyWo`.
 	KeyWoVersion pulumi.IntPtrInput
 	// Field `lang` has been deprecated from provider version 1.260.1 and it will be removed in the future version.
 	//
@@ -443,7 +459,14 @@ func (o ServiceCertificateOutput) Cert() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ServiceCertificate) pulumi.StringPtrOutput { return v.Cert }).(pulumi.StringPtrOutput)
 }
 
-// A custom name for the certificate. The name can be up to 64 characters long and can contain any character type, such as letters, numbers, and underscores. **NOTE:** From version 1.260.1, `certificateName` can be modified.
+// (String, Available since v2.3.0) The global certificate identifier in the format of "id+region", e.g. "13781326-cn-hangzhou".
+func (o ServiceCertificateOutput) CertIdentifier() pulumi.StringOutput {
+	return o.ApplyT(func(v *ServiceCertificate) pulumi.StringOutput { return v.CertIdentifier }).(pulumi.StringOutput)
+}
+
+// A custom name for the certificate. The name can be up to 64 characters long and can contain any character type, such as letters, numbers, and underscores.
+//
+// > **NOTE:** From version 1.260.1, `certificateName` can be modified.
 func (o ServiceCertificateOutput) CertificateName() pulumi.StringOutput {
 	return o.ApplyT(func(v *ServiceCertificate) pulumi.StringOutput { return v.CertificateName }).(pulumi.StringOutput)
 }
@@ -469,7 +492,7 @@ func (o ServiceCertificateOutput) KeyWo() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ServiceCertificate) pulumi.StringPtrOutput { return v.KeyWo }).(pulumi.StringPtrOutput)
 }
 
-// The version of the write-only private key. The write-only private key is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `keyWo` value.
+// The version of the write-only private key. The write-only private key is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `keyWo` value. This parameter must be specified together with `keyWo`.
 func (o ServiceCertificateOutput) KeyWoVersion() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ServiceCertificate) pulumi.IntPtrOutput { return v.KeyWoVersion }).(pulumi.IntPtrOutput)
 }

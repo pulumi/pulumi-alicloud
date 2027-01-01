@@ -13,12 +13,12 @@ import java.util.Objects;
 @CustomType
 public final class GetSecurityPoliciesPolicy {
     /**
-     * @return The supported cipher suites, which are determined by the TLS protocol version.
+     * @return (List) The supported cipher suites, which are determined by the TLS protocol version.
      * 
      */
     private List<String> ciphers;
     /**
-     * @return The id of the TLS security policy.
+     * @return (String) The id of the TLS security policy.
      * 
      */
     private String id;
@@ -28,12 +28,12 @@ public final class GetSecurityPoliciesPolicy {
      */
     private String resourceGroupId;
     /**
-     * @return The name of the TLS security policy.
+     * @return (String) The name of the TLS security policy.
      * 
      */
     private String securityPolicyName;
     /**
-     * @return The status of the resource.
+     * @return The status of the resource. Valid values: `Available`, `Configuring`.
      * 
      */
     private String status;
@@ -43,21 +43,21 @@ public final class GetSecurityPoliciesPolicy {
      */
     private Map<String,String> tags;
     /**
-     * @return The TLS protocol versions that are supported.
+     * @return (List) The TLS protocol versions that are supported.
      * 
      */
     private List<String> tlsVersions;
 
     private GetSecurityPoliciesPolicy() {}
     /**
-     * @return The supported cipher suites, which are determined by the TLS protocol version.
+     * @return (List) The supported cipher suites, which are determined by the TLS protocol version.
      * 
      */
     public List<String> ciphers() {
         return this.ciphers;
     }
     /**
-     * @return The id of the TLS security policy.
+     * @return (String) The id of the TLS security policy.
      * 
      */
     public String id() {
@@ -71,14 +71,14 @@ public final class GetSecurityPoliciesPolicy {
         return this.resourceGroupId;
     }
     /**
-     * @return The name of the TLS security policy.
+     * @return (String) The name of the TLS security policy.
      * 
      */
     public String securityPolicyName() {
         return this.securityPolicyName;
     }
     /**
-     * @return The status of the resource.
+     * @return The status of the resource. Valid values: `Available`, `Configuring`.
      * 
      */
     public String status() {
@@ -92,7 +92,7 @@ public final class GetSecurityPoliciesPolicy {
         return this.tags;
     }
     /**
-     * @return The TLS protocol versions that are supported.
+     * @return (List) The TLS protocol versions that are supported.
      * 
      */
     public List<String> tlsVersions() {

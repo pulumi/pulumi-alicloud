@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetAddonReleasesResult {
     /**
-     * @return The environment ID.
+     * @return (String) The environment ID.
      * 
      */
     private String environmentId;
@@ -27,20 +27,20 @@ public final class GetAddonReleasesResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of ARMS Addon Release names.
+     * @return (List) A list of ARMS Addon Release names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return A list of ARMS Addon Releases. Each element contains the following attributes:
+     * @return A list of ARMS Addon Releases.
      * 
      */
     private List<GetAddonReleasesRelease> releases;
 
     private GetAddonReleasesResult() {}
     /**
-     * @return The environment ID.
+     * @return (String) The environment ID.
      * 
      */
     public String environmentId() {
@@ -60,7 +60,7 @@ public final class GetAddonReleasesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of ARMS Addon Release names.
+     * @return (List) A list of ARMS Addon Release names.
      * 
      */
     public List<String> names() {
@@ -70,7 +70,7 @@ public final class GetAddonReleasesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of ARMS Addon Releases. Each element contains the following attributes:
+     * @return A list of ARMS Addon Releases.
      * 
      */
     public List<GetAddonReleasesRelease> releases() {

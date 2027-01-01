@@ -18,27 +18,27 @@ public final class GetApplicationLoadBalancersSlb {
      */
     private String address;
     /**
-     * @return The creation time of the SLB.
+     * @return (String) The creation time of the SLB.
      * 
      */
     private String creationTime;
     /**
-     * @return ID of the SLB.
+     * @return (String) ID of the SLB.
      * 
      */
     private String id;
     /**
-     * @return Whether the SLB is internet-facing.
+     * @return (Bool) Whether the SLB is internet-facing.
      * 
      */
     private Boolean internet;
     /**
-     * @return Master availability zone of the SLB.
+     * @return (String) Master availability zone of the SLB.
      * 
      */
     private String masterAvailabilityZone;
     /**
-     * @return The name of the SLB.
+     * @return (String) The name of the SLB.
      * 
      */
     private String name;
@@ -48,12 +48,12 @@ public final class GetApplicationLoadBalancersSlb {
      */
     private String networkType;
     /**
-     * @return Region ID the SLB belongs to.
+     * @return (String) Region ID the SLB belongs to.
      * 
      */
     private String regionId;
     /**
-     * @return Slave availability zone of the SLB.
+     * @return (String) Slave availability zone of the SLB.
      * 
      */
     private String slaveAvailabilityZone;
@@ -87,35 +87,35 @@ public final class GetApplicationLoadBalancersSlb {
         return this.address;
     }
     /**
-     * @return The creation time of the SLB.
+     * @return (String) The creation time of the SLB.
      * 
      */
     public String creationTime() {
         return this.creationTime;
     }
     /**
-     * @return ID of the SLB.
+     * @return (String) ID of the SLB.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Whether the SLB is internet-facing.
+     * @return (Bool) Whether the SLB is internet-facing.
      * 
      */
     public Boolean internet() {
         return this.internet;
     }
     /**
-     * @return Master availability zone of the SLB.
+     * @return (String) Master availability zone of the SLB.
      * 
      */
     public String masterAvailabilityZone() {
         return this.masterAvailabilityZone;
     }
     /**
-     * @return The name of the SLB.
+     * @return (String) The name of the SLB.
      * 
      */
     public String name() {
@@ -129,14 +129,14 @@ public final class GetApplicationLoadBalancersSlb {
         return this.networkType;
     }
     /**
-     * @return Region ID the SLB belongs to.
+     * @return (String) Region ID the SLB belongs to.
      * 
      */
     public String regionId() {
         return this.regionId;
     }
     /**
-     * @return Slave availability zone of the SLB.
+     * @return (String) Slave availability zone of the SLB.
      * 
      */
     public String slaveAvailabilityZone() {

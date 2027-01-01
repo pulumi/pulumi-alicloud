@@ -75,7 +75,7 @@ class GetIndustrialPidProjectsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Pid Project names.
+        (List) A list of Pid Project names.
         """
         return pulumi.get(self, "names")
 
@@ -88,7 +88,7 @@ class GetIndustrialPidProjectsResult:
     @pulumi.getter(name="pidOrganizationId")
     def pid_organization_id(self) -> Optional[_builtins.str]:
         """
-        The ID of Pid Organization.
+        (String) The ID of Pid Organization.
         """
         return pulumi.get(self, "pid_organization_id")
 
@@ -96,7 +96,7 @@ class GetIndustrialPidProjectsResult:
     @pulumi.getter(name="pidProjectName")
     def pid_project_name(self) -> Optional[_builtins.str]:
         """
-        The name of Pid Project.
+        (String) The name of Pid Project.
         """
         return pulumi.get(self, "pid_project_name")
 
@@ -104,7 +104,7 @@ class GetIndustrialPidProjectsResult:
     @pulumi.getter
     def projects(self) -> Sequence['outputs.GetIndustrialPidProjectsProjectResult']:
         """
-        A list of Brain Industrial Pid Projects. Each element contains the following attributes:
+        A list of Brain Industrial Pid Projects.
         """
         return pulumi.get(self, "projects")
 

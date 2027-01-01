@@ -11,206 +11,206 @@ import java.util.Objects;
 @CustomType
 public final class GetAddressBooksBookAssetRegionResourceTypeResourceTypeIpv4 {
     /**
-     * @return Whether the assets of the type AiGatewayEIP are included.
+     * @return (Bool) Whether the assets of the type AiGatewayEIP are included.
      * 
      */
     private Boolean aiGatewayEip;
     /**
-     * @return Whether the assets of the type AlbEIP are included.
+     * @return (Bool) Whether the assets of the type AlbEIP are included.
      * 
      */
     private Boolean albEip;
     /**
-     * @return Whether the assets of the type ApiGatewayEIP are included.
+     * @return (Bool) Whether the assets of the type ApiGatewayEIP are included.
      * 
      */
     private Boolean apiGatewayEip;
     /**
-     * @return Whether the assets of the type BastionHostEgressIP are included.
+     * @return (Bool) Whether the assets of the type BastionHostEgressIP are included.
      * 
      */
     private Boolean bastionHostEgressIp;
     /**
-     * @return Whether the assets of the type BastionHostIngressIP are included.
+     * @return (Bool) Whether the assets of the type BastionHostIngressIP are included.
      * 
      */
     private Boolean bastionHostIngressIp;
     /**
-     * @return Whether the assets of the type BastionHostIP are included.
+     * @return (Bool) Whether the assets of the type BastionHostIP are included.
      * 
      */
     private Boolean bastionHostIp;
     /**
-     * @return Whether the assets of the type EcsEIP are included.
+     * @return (Bool) Whether the assets of the type EcsEIP are included.
      * 
      */
     private Boolean ecsEip;
     /**
-     * @return Whether the assets of the type EcsPublicIP are included.
+     * @return (Bool) Whether the assets of the type EcsPublicIP are included.
      * 
      */
     private Boolean ecsPublicIp;
     /**
-     * @return Whether the assets of the type EIP are included.
+     * @return (Bool) Whether the assets of the type EIP are included.
      * 
      */
     private Boolean eip;
     /**
-     * @return Whether the assets of the type EniEIP are included.
+     * @return (Bool) Whether the assets of the type EniEIP are included.
      * 
      */
     private Boolean eniEip;
     /**
-     * @return Whether the assets of the type GaEIP are included.
+     * @return (Bool) Whether the assets of the type GaEIP are included.
      * 
      */
     private Boolean gaEip;
     /**
-     * @return Whether the assets of the type HAVIP are included.
+     * @return (Bool) Whether the assets of the type HAVIP are included.
      * 
      */
     private Boolean havip;
     /**
-     * @return Whether the assets of the type NatEIP are included.
+     * @return (Bool) Whether the assets of the type NatEIP are included.
      * 
      */
     private Boolean natEip;
     /**
-     * @return Whether the assets of the type NatPublicIP are included.
+     * @return (Bool) Whether the assets of the type NatPublicIP are included.
      * 
      */
     private Boolean natPublicIp;
     /**
-     * @return Whether the assets of the type NlbEIP are included.
+     * @return (Bool) Whether the assets of the type NlbEIP are included.
      * 
      */
     private Boolean nlbEip;
     /**
-     * @return Whether the assets of the type SlbEIP are included.
+     * @return (Bool) Whether the assets of the type SlbEIP are included.
      * 
      */
     private Boolean slbEip;
     /**
-     * @return Whether the assets of the type SlbPublicIP are included.
+     * @return (Bool) Whether the assets of the type SlbPublicIP are included.
      * 
      */
     private Boolean slbPublicIp;
 
     private GetAddressBooksBookAssetRegionResourceTypeResourceTypeIpv4() {}
     /**
-     * @return Whether the assets of the type AiGatewayEIP are included.
+     * @return (Bool) Whether the assets of the type AiGatewayEIP are included.
      * 
      */
     public Boolean aiGatewayEip() {
         return this.aiGatewayEip;
     }
     /**
-     * @return Whether the assets of the type AlbEIP are included.
+     * @return (Bool) Whether the assets of the type AlbEIP are included.
      * 
      */
     public Boolean albEip() {
         return this.albEip;
     }
     /**
-     * @return Whether the assets of the type ApiGatewayEIP are included.
+     * @return (Bool) Whether the assets of the type ApiGatewayEIP are included.
      * 
      */
     public Boolean apiGatewayEip() {
         return this.apiGatewayEip;
     }
     /**
-     * @return Whether the assets of the type BastionHostEgressIP are included.
+     * @return (Bool) Whether the assets of the type BastionHostEgressIP are included.
      * 
      */
     public Boolean bastionHostEgressIp() {
         return this.bastionHostEgressIp;
     }
     /**
-     * @return Whether the assets of the type BastionHostIngressIP are included.
+     * @return (Bool) Whether the assets of the type BastionHostIngressIP are included.
      * 
      */
     public Boolean bastionHostIngressIp() {
         return this.bastionHostIngressIp;
     }
     /**
-     * @return Whether the assets of the type BastionHostIP are included.
+     * @return (Bool) Whether the assets of the type BastionHostIP are included.
      * 
      */
     public Boolean bastionHostIp() {
         return this.bastionHostIp;
     }
     /**
-     * @return Whether the assets of the type EcsEIP are included.
+     * @return (Bool) Whether the assets of the type EcsEIP are included.
      * 
      */
     public Boolean ecsEip() {
         return this.ecsEip;
     }
     /**
-     * @return Whether the assets of the type EcsPublicIP are included.
+     * @return (Bool) Whether the assets of the type EcsPublicIP are included.
      * 
      */
     public Boolean ecsPublicIp() {
         return this.ecsPublicIp;
     }
     /**
-     * @return Whether the assets of the type EIP are included.
+     * @return (Bool) Whether the assets of the type EIP are included.
      * 
      */
     public Boolean eip() {
         return this.eip;
     }
     /**
-     * @return Whether the assets of the type EniEIP are included.
+     * @return (Bool) Whether the assets of the type EniEIP are included.
      * 
      */
     public Boolean eniEip() {
         return this.eniEip;
     }
     /**
-     * @return Whether the assets of the type GaEIP are included.
+     * @return (Bool) Whether the assets of the type GaEIP are included.
      * 
      */
     public Boolean gaEip() {
         return this.gaEip;
     }
     /**
-     * @return Whether the assets of the type HAVIP are included.
+     * @return (Bool) Whether the assets of the type HAVIP are included.
      * 
      */
     public Boolean havip() {
         return this.havip;
     }
     /**
-     * @return Whether the assets of the type NatEIP are included.
+     * @return (Bool) Whether the assets of the type NatEIP are included.
      * 
      */
     public Boolean natEip() {
         return this.natEip;
     }
     /**
-     * @return Whether the assets of the type NatPublicIP are included.
+     * @return (Bool) Whether the assets of the type NatPublicIP are included.
      * 
      */
     public Boolean natPublicIp() {
         return this.natPublicIp;
     }
     /**
-     * @return Whether the assets of the type NlbEIP are included.
+     * @return (Bool) Whether the assets of the type NlbEIP are included.
      * 
      */
     public Boolean nlbEip() {
         return this.nlbEip;
     }
     /**
-     * @return Whether the assets of the type SlbEIP are included.
+     * @return (Bool) Whether the assets of the type SlbEIP are included.
      * 
      */
     public Boolean slbEip() {
         return this.slbEip;
     }
     /**
-     * @return Whether the assets of the type SlbPublicIP are included.
+     * @return (Bool) Whether the assets of the type SlbPublicIP are included.
      * 
      */
     public Boolean slbPublicIp() {

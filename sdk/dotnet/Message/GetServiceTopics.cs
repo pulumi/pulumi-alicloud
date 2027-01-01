@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Message
         /// <summary>
         /// This data source provides the Message Notification Service Topics of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.188.0+.
+        /// &gt; **NOTE:** Available since v1.188.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -53,7 +53,7 @@ namespace Pulumi.AliCloud.Message
         /// <summary>
         /// This data source provides the Message Notification Service Topics of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.188.0+.
+        /// &gt; **NOTE:** Available since v1.188.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -92,7 +92,7 @@ namespace Pulumi.AliCloud.Message
         /// <summary>
         /// This data source provides the Message Notification Service Topics of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.188.0+.
+        /// &gt; **NOTE:** Available since v1.188.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -229,18 +229,18 @@ namespace Pulumi.AliCloud.Message
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Topic names.
+        /// (List) A list of Topic names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         public readonly int? PageNumber;
         public readonly int? PageSize;
         /// <summary>
-        /// The name of the topic.
+        /// (String) The name of the topic.
         /// </summary>
         public readonly string? TopicName;
         /// <summary>
-        /// A list of Topics. Each element contains the following attributes:
+        /// A list of Topics.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetServiceTopicsTopicResult> Topics;
 

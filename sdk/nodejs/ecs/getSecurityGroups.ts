@@ -9,6 +9,8 @@ import * as utilities from "../utilities";
 /**
  * This data source provides a list of Security Groups in an Alibaba Cloud account according to the specified filters.
  *
+ * > **NOTE:** Available since v1.9.0
+ *
  * ## Example Usage
  *
  * ```typescript
@@ -48,6 +50,9 @@ export function getSecurityGroups(args?: GetSecurityGroupsArgs, opts?: pulumi.In
  * A collection of arguments for invoking getSecurityGroups.
  */
 export interface GetSecurityGroupsArgs {
+    /**
+     * Default to `true`. Set it to false to only output `id` in the `groups` block.
+     */
     enableDetails?: boolean;
     /**
      * A list of Security Group IDs.
@@ -64,11 +69,12 @@ export interface GetSecurityGroupsArgs {
     pageNumber?: number;
     pageSize?: number;
     /**
-     * The Id of resource group which the securityGroup belongs.
+     * The Id of resource group which the `securityGroup` belongs.
      */
     resourceGroupId?: string;
     /**
      * A map of tags assigned to the ECS instances. It must be in the format:
+     *
      * ```typescript
      * import * as pulumi from "@pulumi/pulumi";
      * import * as alicloud from "@pulumi/alicloud";
@@ -94,7 +100,7 @@ export interface GetSecurityGroupsArgs {
 export interface GetSecurityGroupsResult {
     readonly enableDetails?: boolean;
     /**
-     * A list of Security Groups. Each element contains the following attributes:
+     * A list of Security Groups.
      */
     readonly groups: outputs.ecs.GetSecurityGroupsGroup[];
     /**
@@ -102,33 +108,35 @@ export interface GetSecurityGroupsResult {
      */
     readonly id: string;
     /**
-     * A list of Security Group IDs.
+     * (List) A list of Security Group IDs.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of Security Group names.
+     * (List) A list of Security Group names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     readonly pageNumber?: number;
     readonly pageSize?: number;
     /**
-     * The Id of resource group which the securityGroup belongs.
+     * (String) The Id of resource group which the `securityGroup` belongs.
      */
     readonly resourceGroupId?: string;
     /**
-     * A map of tags assigned to the ECS instance.
+     * (Optional, Map) A map of tags assigned to the ECS instance.
      */
     readonly tags?: {[key: string]: string};
     readonly totalCount: number;
     /**
-     * The ID of the VPC that owns the security group.
+     * (String) The ID of the VPC that owns the security group.
      */
     readonly vpcId?: string;
 }
 /**
  * This data source provides a list of Security Groups in an Alibaba Cloud account according to the specified filters.
+ *
+ * > **NOTE:** Available since v1.9.0
  *
  * ## Example Usage
  *
@@ -169,6 +177,9 @@ export function getSecurityGroupsOutput(args?: GetSecurityGroupsOutputArgs, opts
  * A collection of arguments for invoking getSecurityGroups.
  */
 export interface GetSecurityGroupsOutputArgs {
+    /**
+     * Default to `true`. Set it to false to only output `id` in the `groups` block.
+     */
     enableDetails?: pulumi.Input<boolean | undefined>;
     /**
      * A list of Security Group IDs.
@@ -185,11 +196,12 @@ export interface GetSecurityGroupsOutputArgs {
     pageNumber?: pulumi.Input<number | undefined>;
     pageSize?: pulumi.Input<number | undefined>;
     /**
-     * The Id of resource group which the securityGroup belongs.
+     * The Id of resource group which the `securityGroup` belongs.
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
      * A map of tags assigned to the ECS instances. It must be in the format:
+     *
      * ```typescript
      * import * as pulumi from "@pulumi/pulumi";
      * import * as alicloud from "@pulumi/alicloud";

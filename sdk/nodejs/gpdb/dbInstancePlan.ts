@@ -81,7 +81,7 @@ export class DbInstancePlan extends pulumi.CustomResource {
      */
     declare public readonly planEndDate: pulumi.Output<string | undefined>;
     /**
-     * The ID of the plan.
+     * (String) The ID of the plan.
      */
     declare public /*out*/ readonly planId: pulumi.Output<string>;
     /**
@@ -93,7 +93,7 @@ export class DbInstancePlan extends pulumi.CustomResource {
      */
     declare public readonly planStartDate: pulumi.Output<string>;
     /**
-     * The type of the Plan. Valid values: `PauseResume`, `Resize`.
+     * The type of the Plan. Valid values: `ModifySpec`, `PauseResume`, `Resize`.
      */
     declare public readonly planType: pulumi.Output<string>;
     /**
@@ -182,7 +182,7 @@ export interface DbInstancePlanState {
      */
     planEndDate?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the plan.
+     * (String) The ID of the plan.
      */
     planId?: pulumi.Input<string | undefined>;
     /**
@@ -194,7 +194,7 @@ export interface DbInstancePlanState {
      */
     planStartDate?: pulumi.Input<string | undefined>;
     /**
-     * The type of the Plan. Valid values: `PauseResume`, `Resize`.
+     * The type of the Plan. Valid values: `ModifySpec`, `PauseResume`, `Resize`.
      */
     planType?: pulumi.Input<string | undefined>;
     /**
@@ -236,7 +236,7 @@ export interface DbInstancePlanArgs {
      */
     planStartDate?: pulumi.Input<string | undefined>;
     /**
-     * The type of the Plan. Valid values: `PauseResume`, `Resize`.
+     * The type of the Plan. Valid values: `ModifySpec`, `PauseResume`, `Resize`.
      */
     planType: pulumi.Input<string>;
     /**

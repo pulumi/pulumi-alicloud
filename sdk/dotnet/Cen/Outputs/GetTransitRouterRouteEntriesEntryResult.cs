@@ -13,25 +13,74 @@ namespace Pulumi.AliCloud.Cen.Outputs
     [OutputType]
     public sealed class GetTransitRouterRouteEntriesEntryResult
     {
+        /// <summary>
+        /// (String) The ID of the CEN Transit Router Route Entry.
+        /// </summary>
         public readonly string Id;
+        /// <summary>
+        /// The status of the transit router route entry. Valid values: `Active`, `Creating`, `Deleting` and `Updating`.
+        /// </summary>
         public readonly string Status;
+        /// <summary>
+        /// (String) The time when the route entry was created.
+        /// </summary>
+        public readonly string TransitRouterRouteEntryCreateTime;
+        /// <summary>
+        /// (String) The description of the transit router route entry.
+        /// </summary>
         public readonly string TransitRouterRouteEntryDescription;
         /// <summary>
-        /// The target network segment of the route entry.
+        /// The destination CIDR block of the route entry.
+        /// 
+        /// &gt; **NOTE:** This parameter is about to be deprecated by the API. We recommend that you use `RouteFilter` instead.
         /// </summary>
         public readonly string TransitRouterRouteEntryDestinationCidrBlock;
+        /// <summary>
+        /// (String) The ID of the route entry.
+        /// </summary>
         public readonly string TransitRouterRouteEntryId;
+        /// <summary>
+        /// (String) The name of the transit router route entry.
+        /// </summary>
         public readonly string TransitRouterRouteEntryName;
         /// <summary>
-        /// ID of the next hop.
+        /// The ID of the next hop.
         /// </summary>
         public readonly string TransitRouterRouteEntryNextHopId;
         /// <summary>
-        /// Type of the next hop.
+        /// The resource ID of the next hop.
+        /// </summary>
+        public readonly string TransitRouterRouteEntryNextHopResourceId;
+        /// <summary>
+        /// The resource type of the next hop. Valid values: `VPC`, `VBR`, `TR`, `VPN`.
+        /// </summary>
+        public readonly string TransitRouterRouteEntryNextHopResourceType;
+        /// <summary>
+        /// The type of the next hop. Valid values: `BlackHole`, `Attachment`.
         /// </summary>
         public readonly string TransitRouterRouteEntryNextHopType;
         /// <summary>
-        /// Type of the route entry.
+        /// (Bool) Indicates whether the route entry is in operational mode.
+        /// </summary>
+        public readonly bool TransitRouterRouteEntryOperationalMode;
+        /// <summary>
+        /// The origin resource ID of the route entry.
+        /// </summary>
+        public readonly string TransitRouterRouteEntryOriginResourceId;
+        /// <summary>
+        /// The origin resource type of the route entry. Valid values: `VPC`, `VBR`, `TR`, `VPN`.
+        /// </summary>
+        public readonly string TransitRouterRouteEntryOriginResourceType;
+        /// <summary>
+        /// (String) The ID of the prefix list.
+        /// </summary>
+        public readonly string TransitRouterRouteEntryPrefixListId;
+        /// <summary>
+        /// (String) The tag of the route entry.
+        /// </summary>
+        public readonly string TransitRouterRouteEntryTag;
+        /// <summary>
+        /// The type of the route entry. Valid values: `Static`, `Propagated`.
         /// </summary>
         public readonly string TransitRouterRouteEntryType;
 
@@ -40,6 +89,8 @@ namespace Pulumi.AliCloud.Cen.Outputs
             string id,
 
             string status,
+
+            string transitRouterRouteEntryCreateTime,
 
             string transitRouterRouteEntryDescription,
 
@@ -51,18 +102,40 @@ namespace Pulumi.AliCloud.Cen.Outputs
 
             string transitRouterRouteEntryNextHopId,
 
+            string transitRouterRouteEntryNextHopResourceId,
+
+            string transitRouterRouteEntryNextHopResourceType,
+
             string transitRouterRouteEntryNextHopType,
+
+            bool transitRouterRouteEntryOperationalMode,
+
+            string transitRouterRouteEntryOriginResourceId,
+
+            string transitRouterRouteEntryOriginResourceType,
+
+            string transitRouterRouteEntryPrefixListId,
+
+            string transitRouterRouteEntryTag,
 
             string transitRouterRouteEntryType)
         {
             Id = id;
             Status = status;
+            TransitRouterRouteEntryCreateTime = transitRouterRouteEntryCreateTime;
             TransitRouterRouteEntryDescription = transitRouterRouteEntryDescription;
             TransitRouterRouteEntryDestinationCidrBlock = transitRouterRouteEntryDestinationCidrBlock;
             TransitRouterRouteEntryId = transitRouterRouteEntryId;
             TransitRouterRouteEntryName = transitRouterRouteEntryName;
             TransitRouterRouteEntryNextHopId = transitRouterRouteEntryNextHopId;
+            TransitRouterRouteEntryNextHopResourceId = transitRouterRouteEntryNextHopResourceId;
+            TransitRouterRouteEntryNextHopResourceType = transitRouterRouteEntryNextHopResourceType;
             TransitRouterRouteEntryNextHopType = transitRouterRouteEntryNextHopType;
+            TransitRouterRouteEntryOperationalMode = transitRouterRouteEntryOperationalMode;
+            TransitRouterRouteEntryOriginResourceId = transitRouterRouteEntryOriginResourceId;
+            TransitRouterRouteEntryOriginResourceType = transitRouterRouteEntryOriginResourceType;
+            TransitRouterRouteEntryPrefixListId = transitRouterRouteEntryPrefixListId;
+            TransitRouterRouteEntryTag = transitRouterRouteEntryTag;
             TransitRouterRouteEntryType = transitRouterRouteEntryType;
         }
     }

@@ -71,7 +71,7 @@ namespace Pulumi.AliCloud.EipAnycast
         public Output<int> Bandwidth { get; private set; } = null!;
 
         /// <summary>
-        /// Anycast EIP instance creation time.
+        /// (String) Anycast EIP instance creation time.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -83,13 +83,13 @@ namespace Pulumi.AliCloud.EipAnycast
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// The billing method of Anycast EIP instance. "PayByBandwidth": refers to the method of billing based on traffic.
+        /// The billing method of Anycast EIP instance. "PayByBandwidth": refers to the method of billing based on traffic. Default Value: `PayByTraffic`.
         /// </summary>
         [Output("internetChargeType")]
         public Output<string?> InternetChargeType { get; private set; } = null!;
 
         /// <summary>
-        /// The payment model of Anycast EIP instance. "PayAsYouGo": Refers to the post-paid mode
+        /// The payment model of Anycast EIP instance. "PayAsYouGo": Refers to the post-paid mode. Default Value: `PayAsYouGo`. Valid values: `PayAsYouGo`.
         /// </summary>
         [Output("paymentType")]
         public Output<string?> PaymentType { get; private set; } = null!;
@@ -107,7 +107,7 @@ namespace Pulumi.AliCloud.EipAnycast
         public Output<string> ServiceLocation { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -183,13 +183,13 @@ namespace Pulumi.AliCloud.EipAnycast
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The billing method of Anycast EIP instance. "PayByBandwidth": refers to the method of billing based on traffic.
+        /// The billing method of Anycast EIP instance. "PayByBandwidth": refers to the method of billing based on traffic. Default Value: `PayByTraffic`.
         /// </summary>
         [Input("internetChargeType")]
         public Input<string>? InternetChargeType { get; set; }
 
         /// <summary>
-        /// The payment model of Anycast EIP instance. "PayAsYouGo": Refers to the post-paid mode
+        /// The payment model of Anycast EIP instance. "PayAsYouGo": Refers to the post-paid mode. Default Value: `PayAsYouGo`. Valid values: `PayAsYouGo`.
         /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
@@ -239,7 +239,7 @@ namespace Pulumi.AliCloud.EipAnycast
         public Input<int>? Bandwidth { get; set; }
 
         /// <summary>
-        /// Anycast EIP instance creation time.
+        /// (String) Anycast EIP instance creation time.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -251,13 +251,13 @@ namespace Pulumi.AliCloud.EipAnycast
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The billing method of Anycast EIP instance. "PayByBandwidth": refers to the method of billing based on traffic.
+        /// The billing method of Anycast EIP instance. "PayByBandwidth": refers to the method of billing based on traffic. Default Value: `PayByTraffic`.
         /// </summary>
         [Input("internetChargeType")]
         public Input<string>? InternetChargeType { get; set; }
 
         /// <summary>
-        /// The payment model of Anycast EIP instance. "PayAsYouGo": Refers to the post-paid mode
+        /// The payment model of Anycast EIP instance. "PayAsYouGo": Refers to the post-paid mode. Default Value: `PayAsYouGo`. Valid values: `PayAsYouGo`.
         /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
@@ -275,7 +275,7 @@ namespace Pulumi.AliCloud.EipAnycast
         public Input<string>? ServiceLocation { get; set; }
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

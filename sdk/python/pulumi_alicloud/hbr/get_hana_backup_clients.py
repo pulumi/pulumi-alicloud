@@ -63,7 +63,7 @@ class GetHanaBackupClientsResult:
     @pulumi.getter(name="clientId")
     def client_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the backup client.
+        (String) The ID of the backup client.
         """
         return pulumi.get(self, "client_id")
 
@@ -71,7 +71,7 @@ class GetHanaBackupClientsResult:
     @pulumi.getter(name="clusterId")
     def cluster_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the SAP HANA instance.
+        (String) The ID of the SAP HANA instance.
         """
         return pulumi.get(self, "cluster_id")
 
@@ -79,7 +79,7 @@ class GetHanaBackupClientsResult:
     @pulumi.getter(name="hanaBackupClients")
     def hana_backup_clients(self) -> Sequence['outputs.GetHanaBackupClientsHanaBackupClientResult']:
         """
-        A list of Hana Backup Clients. Each element contains the following attributes:
+        A list of Hana Backup Clients.
         """
         return pulumi.get(self, "hana_backup_clients")
 
@@ -115,7 +115,7 @@ class GetHanaBackupClientsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the backup client.
+        (String) The status of the backup client.
         """
         return pulumi.get(self, "status")
 
@@ -123,7 +123,7 @@ class GetHanaBackupClientsResult:
     @pulumi.getter(name="vaultId")
     def vault_id(self) -> _builtins.str:
         """
-        The ID of the backup vault.
+        (String) The ID of the backup vault.
         """
         return pulumi.get(self, "vault_id")
 
@@ -158,7 +158,7 @@ def get_hana_backup_clients(client_id: Optional[_builtins.str] = None,
     """
     This data source provides the Hybrid Backup Recovery (HBR) Hana Backup Clients of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in 1.198.0+
+    > **NOTE:** Available since v1.198.0.
 
     ## Example Usage
 
@@ -216,7 +216,7 @@ def get_hana_backup_clients_output(client_id: pulumi.Input[Optional[_builtins.st
     """
     This data source provides the Hybrid Backup Recovery (HBR) Hana Backup Clients of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in 1.198.0+
+    > **NOTE:** Available since v1.198.0.
 
     ## Example Usage
 

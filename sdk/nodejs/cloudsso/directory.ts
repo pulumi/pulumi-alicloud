@@ -76,11 +76,11 @@ export class Directory extends pulumi.CustomResource {
     }
 
     /**
-     * CreateTime
+     * (String) CreateTime
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
-     * Directory Global Acceleration activation status
+     * Directory Global Acceleration activation status. Valid values: `Disabled`, `Enabled`.
      */
     declare public readonly directoryGlobalAccessStatus: pulumi.Output<string>;
     /**
@@ -96,7 +96,7 @@ export class Directory extends pulumi.CustomResource {
      */
     declare public readonly mfaAuthenticationSettingInfo: pulumi.Output<outputs.cloudsso.DirectoryMfaAuthenticationSettingInfo>;
     /**
-     * MFA Authentication Status
+     * MFA Authentication Status. Valid values: `Enabled`, `Disabled`.
      */
     declare public readonly mfaAuthenticationStatus: pulumi.Output<string>;
     /**
@@ -112,7 +112,7 @@ export class Directory extends pulumi.CustomResource {
      */
     declare public readonly samlServiceProvider: pulumi.Output<outputs.cloudsso.DirectorySamlServiceProvider>;
     /**
-     * SCIM Synchronization Status
+     * SCIM Synchronization Status. Valid values: `Enabled`, `Disabled`.
      */
     declare public readonly scimSynchronizationStatus: pulumi.Output<string>;
     /**
@@ -168,11 +168,11 @@ export class Directory extends pulumi.CustomResource {
  */
 export interface DirectoryState {
     /**
-     * CreateTime
+     * (String) CreateTime
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
-     * Directory Global Acceleration activation status
+     * Directory Global Acceleration activation status. Valid values: `Disabled`, `Enabled`.
      */
     directoryGlobalAccessStatus?: pulumi.Input<string | undefined>;
     /**
@@ -188,7 +188,7 @@ export interface DirectoryState {
      */
     mfaAuthenticationSettingInfo?: pulumi.Input<inputs.cloudsso.DirectoryMfaAuthenticationSettingInfo | undefined>;
     /**
-     * MFA Authentication Status
+     * MFA Authentication Status. Valid values: `Enabled`, `Disabled`.
      */
     mfaAuthenticationStatus?: pulumi.Input<string | undefined>;
     /**
@@ -204,7 +204,7 @@ export interface DirectoryState {
      */
     samlServiceProvider?: pulumi.Input<inputs.cloudsso.DirectorySamlServiceProvider | undefined>;
     /**
-     * SCIM Synchronization Status
+     * SCIM Synchronization Status. Valid values: `Enabled`, `Disabled`.
      */
     scimSynchronizationStatus?: pulumi.Input<string | undefined>;
     /**
@@ -218,7 +218,7 @@ export interface DirectoryState {
  */
 export interface DirectoryArgs {
     /**
-     * Directory Global Acceleration activation status
+     * Directory Global Acceleration activation status. Valid values: `Disabled`, `Enabled`.
      */
     directoryGlobalAccessStatus?: pulumi.Input<string | undefined>;
     /**
@@ -234,7 +234,7 @@ export interface DirectoryArgs {
      */
     mfaAuthenticationSettingInfo?: pulumi.Input<inputs.cloudsso.DirectoryMfaAuthenticationSettingInfo | undefined>;
     /**
-     * MFA Authentication Status
+     * MFA Authentication Status. Valid values: `Enabled`, `Disabled`.
      */
     mfaAuthenticationStatus?: pulumi.Input<string | undefined>;
     /**
@@ -250,7 +250,7 @@ export interface DirectoryArgs {
      */
     samlServiceProvider?: pulumi.Input<inputs.cloudsso.DirectorySamlServiceProvider | undefined>;
     /**
-     * SCIM Synchronization Status
+     * SCIM Synchronization Status. Valid values: `Enabled`, `Disabled`.
      */
     scimSynchronizationStatus?: pulumi.Input<string | undefined>;
     /**

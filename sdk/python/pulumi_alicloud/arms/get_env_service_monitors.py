@@ -54,7 +54,7 @@ class GetEnvServiceMonitorsResult:
     @pulumi.getter(name="environmentId")
     def environment_id(self) -> _builtins.str:
         """
-        The environment ID.
+        (String) The environment ID.
         """
         return pulumi.get(self, "environment_id")
 
@@ -75,7 +75,7 @@ class GetEnvServiceMonitorsResult:
     @pulumi.getter
     def monitors(self) -> Sequence['outputs.GetEnvServiceMonitorsMonitorResult']:
         """
-        A list of ARMS Env Service Monitors. Each element contains the following attributes:
+        A list of ARMS Env Service Monitors.
         """
         return pulumi.get(self, "monitors")
 
@@ -88,7 +88,7 @@ class GetEnvServiceMonitorsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of ARMS Env Service Monitor names.
+        (List) A list of ARMS Env Service Monitor names.
         """
         return pulumi.get(self, "names")
 

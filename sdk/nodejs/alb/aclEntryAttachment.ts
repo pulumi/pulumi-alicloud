@@ -132,7 +132,7 @@ export class AclEntryAttachment extends pulumi.CustomResource {
      */
     declare public readonly entry: pulumi.Output<string | undefined>;
     /**
-     * The status of the resource. Only exported when `entry` is set. When `entries` is set, the status of each entry is exported in its `entries` block.
+     * (String) The status of the resource. Only exported when `entry` is set. When `entries` is set, the status of each entry is exported in its `entries` block.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -193,7 +193,7 @@ export interface AclEntryAttachmentState {
      */
     entry?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource. Only exported when `entry` is set. When `entries` is set, the status of each entry is exported in its `entries` block.
+     * (String) The status of the resource. Only exported when `entry` is set. When `entries` is set, the status of each entry is exported in its `entries` block.
      */
     status?: pulumi.Input<string | undefined>;
 }

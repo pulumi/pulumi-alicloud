@@ -157,7 +157,7 @@ namespace Pulumi.AliCloud.starRocks
         public Output<string> ClusterZoneId { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the instance.
+        /// (String) The creation time of the instance.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -236,7 +236,7 @@ namespace Pulumi.AliCloud.starRocks
         public Output<string?> PromotionOptionNo { get; private set; } = null!;
 
         /// <summary>
-        /// The region ID of the instance.
+        /// (String) The region ID of the instance.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
@@ -257,7 +257,7 @@ namespace Pulumi.AliCloud.starRocks
         public Output<string> RunMode { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the instance.
+        /// (String) The status of the instance.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -541,7 +541,7 @@ namespace Pulumi.AliCloud.starRocks
         public Input<string>? ClusterZoneId { get; set; }
 
         /// <summary>
-        /// The creation time of the instance.
+        /// (String) The creation time of the instance.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -632,7 +632,7 @@ namespace Pulumi.AliCloud.starRocks
         public Input<string>? PromotionOptionNo { get; set; }
 
         /// <summary>
-        /// The region ID of the instance.
+        /// (String) The region ID of the instance.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
@@ -653,7 +653,7 @@ namespace Pulumi.AliCloud.starRocks
         public Input<string>? RunMode { get; set; }
 
         /// <summary>
-        /// The status of the instance.
+        /// (String) The status of the instance.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

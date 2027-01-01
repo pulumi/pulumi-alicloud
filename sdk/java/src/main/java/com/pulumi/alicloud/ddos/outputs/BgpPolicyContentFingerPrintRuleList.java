@@ -49,7 +49,7 @@ public final class BgpPolicyContentFingerPrintRuleList {
      */
     private @Nullable Integer offset;
     /**
-     * @return Load match, hexadecimal string; Similar to &#39;abcd&#39;.
+     * @return Load match, hexadecimal string; Similar to `abcd`.
      * 
      */
     private @Nullable String payloadBytes;
@@ -130,7 +130,7 @@ public final class BgpPolicyContentFingerPrintRuleList {
         return Optional.ofNullable(this.offset);
     }
     /**
-     * @return Load match, hexadecimal string; Similar to &#39;abcd&#39;.
+     * @return Load match, hexadecimal string; Similar to `abcd`.
      * 
      */
     public Optional<String> payloadBytes() {

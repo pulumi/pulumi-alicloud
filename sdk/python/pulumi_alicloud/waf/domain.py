@@ -44,23 +44,21 @@ class DomainArgs:
         :param pulumi.Input[_builtins.str] instance_id: The ID of the WAF instance.
         :param pulumi.Input[_builtins.str] is_access_product: Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: `On` and `Off`. Default to `Off`.
         :param pulumi.Input[_builtins.str] cluster_type: The type of the WAF cluster. Valid values: `PhysicalCluster` and `VirtualCluster`. Default to `PhysicalCluster`.
-        :param pulumi.Input[_builtins.int] connection_time: The connection timeout for WAF exclusive clusters. Unit: seconds.
-        :param pulumi.Input[_builtins.str] domain: Field `domain` has been deprecated from version 1.94.0. Use `domain_name` instead.
+        :param pulumi.Input[_builtins.int] connection_time: The connection timeout for WAF exclusive clusters. Unit: seconds. Default Value: `5`.
+        :param pulumi.Input[_builtins.str] domain: Field `domain` has been deprecated from version 1.94.0. Use `domain_name` instead. This parameter conflicts with `domain_name`.
         :param pulumi.Input[_builtins.str] domain_name: The domain that you want to add to WAF. The `domain_name` is required when the value of the `domain`  is Empty.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] http2_ports: List of the HTTP 2.0 ports.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] http_ports: List of the HTTP ports.
-        :param pulumi.Input[_builtins.str] http_to_user_ip: Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server.
+        :param pulumi.Input[_builtins.str] http_to_user_ip: Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server. Default Value: `Off`. Valid values: `Off`, `On`.
                By default, port 80 is used to forward the requests to the origin server. Valid values: `On` and `Off`. Default to `Off`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] https_ports: List of the HTTPS ports.
-        :param pulumi.Input[_builtins.str] https_redirect: Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: "On" and `Off`. Default to `Off`.
+        :param pulumi.Input[_builtins.str] https_redirect: Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: `On` and `Off`. Default to `Off`.
         :param pulumi.Input[_builtins.str] load_balancing: The load balancing algorithm that is used to forward requests to the origin. Valid values: `IpHash` and `RoundRobin`. Default to `IpHash`.
-        :param pulumi.Input[Sequence[pulumi.Input['DomainLogHeaderArgs']]] log_headers: The key-value pair that is used to mark the traffic that flows through WAF to the domain. Each item contains two field:
-               * key: The key of label
-               * value: The value of label
-        :param pulumi.Input[_builtins.int] read_time: The read timeout of a WAF exclusive cluster. Unit: seconds.
+        :param pulumi.Input[Sequence[pulumi.Input['DomainLogHeaderArgs']]] log_headers: The key-value pair that is used to mark the traffic that flows through WAF to the domain. Each item contains two field. See `log_headers` below.
+        :param pulumi.Input[_builtins.int] read_time: The read timeout of a WAF exclusive cluster. Unit: seconds. Default Value: `120`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the queried domain belongs in Resource Management. By default, no value is specified, indicating that the domain belongs to the default resource group.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] source_ips: List of the IP address or domain of the origin server to which the specified domain points.
-        :param pulumi.Input[_builtins.int] write_time: The timeout period for a WAF exclusive cluster write connection. Unit: seconds.
+        :param pulumi.Input[_builtins.int] write_time: The timeout period for a WAF exclusive cluster write connection. Unit: seconds. Default Value: `120`.
         """
         pulumi.set(__self__, "instance_id", instance_id)
         pulumi.set(__self__, "is_access_product", is_access_product)
@@ -138,7 +136,7 @@ class DomainArgs:
     @pulumi.getter(name="connectionTime")
     def connection_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The connection timeout for WAF exclusive clusters. Unit: seconds.
+        The connection timeout for WAF exclusive clusters. Unit: seconds. Default Value: `5`.
         """
         return pulumi.get(self, "connection_time")
 
@@ -151,7 +149,7 @@ class DomainArgs:
     @_utilities.deprecated("""Field 'domain' has been deprecated from version 1.94.0. Use 'domain_name' instead.""")
     def domain(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Field `domain` has been deprecated from version 1.94.0. Use `domain_name` instead.
+        Field `domain` has been deprecated from version 1.94.0. Use `domain_name` instead. This parameter conflicts with `domain_name`.
         """
         return pulumi.get(self, "domain")
 
@@ -199,7 +197,7 @@ class DomainArgs:
     @pulumi.getter(name="httpToUserIp")
     def http_to_user_ip(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server.
+        Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server. Default Value: `Off`. Valid values: `Off`, `On`.
         By default, port 80 is used to forward the requests to the origin server. Valid values: `On` and `Off`. Default to `Off`.
         """
         return pulumi.get(self, "http_to_user_ip")
@@ -224,7 +222,7 @@ class DomainArgs:
     @pulumi.getter(name="httpsRedirect")
     def https_redirect(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: "On" and `Off`. Default to `Off`.
+        Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: `On` and `Off`. Default to `Off`.
         """
         return pulumi.get(self, "https_redirect")
 
@@ -248,9 +246,7 @@ class DomainArgs:
     @pulumi.getter(name="logHeaders")
     def log_headers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['DomainLogHeaderArgs']]]]:
         """
-        The key-value pair that is used to mark the traffic that flows through WAF to the domain. Each item contains two field:
-        * key: The key of label
-        * value: The value of label
+        The key-value pair that is used to mark the traffic that flows through WAF to the domain. Each item contains two field. See `log_headers` below.
         """
         return pulumi.get(self, "log_headers")
 
@@ -262,7 +258,7 @@ class DomainArgs:
     @pulumi.getter(name="readTime")
     def read_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The read timeout of a WAF exclusive cluster. Unit: seconds.
+        The read timeout of a WAF exclusive cluster. Unit: seconds. Default Value: `120`.
         """
         return pulumi.get(self, "read_time")
 
@@ -298,7 +294,7 @@ class DomainArgs:
     @pulumi.getter(name="writeTime")
     def write_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The timeout period for a WAF exclusive cluster write connection. Unit: seconds.
+        The timeout period for a WAF exclusive cluster write connection. Unit: seconds. Default Value: `120`.
         """
         return pulumi.get(self, "write_time")
 
@@ -332,26 +328,24 @@ class _DomainState:
         Input properties used for looking up and filtering Domain resources.
 
         :param pulumi.Input[_builtins.str] cluster_type: The type of the WAF cluster. Valid values: `PhysicalCluster` and `VirtualCluster`. Default to `PhysicalCluster`.
-        :param pulumi.Input[_builtins.str] cname: The CNAME record assigned by the WAF instance to the specified domain.
-        :param pulumi.Input[_builtins.int] connection_time: The connection timeout for WAF exclusive clusters. Unit: seconds.
-        :param pulumi.Input[_builtins.str] domain: Field `domain` has been deprecated from version 1.94.0. Use `domain_name` instead.
+        :param pulumi.Input[_builtins.str] cname: (String) The CNAME record assigned by the WAF instance to the specified domain.
+        :param pulumi.Input[_builtins.int] connection_time: The connection timeout for WAF exclusive clusters. Unit: seconds. Default Value: `5`.
+        :param pulumi.Input[_builtins.str] domain: Field `domain` has been deprecated from version 1.94.0. Use `domain_name` instead. This parameter conflicts with `domain_name`.
         :param pulumi.Input[_builtins.str] domain_name: The domain that you want to add to WAF. The `domain_name` is required when the value of the `domain`  is Empty.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] http2_ports: List of the HTTP 2.0 ports.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] http_ports: List of the HTTP ports.
-        :param pulumi.Input[_builtins.str] http_to_user_ip: Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server.
+        :param pulumi.Input[_builtins.str] http_to_user_ip: Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server. Default Value: `Off`. Valid values: `Off`, `On`.
                By default, port 80 is used to forward the requests to the origin server. Valid values: `On` and `Off`. Default to `Off`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] https_ports: List of the HTTPS ports.
-        :param pulumi.Input[_builtins.str] https_redirect: Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: "On" and `Off`. Default to `Off`.
+        :param pulumi.Input[_builtins.str] https_redirect: Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: `On` and `Off`. Default to `Off`.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the WAF instance.
         :param pulumi.Input[_builtins.str] is_access_product: Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: `On` and `Off`. Default to `Off`.
         :param pulumi.Input[_builtins.str] load_balancing: The load balancing algorithm that is used to forward requests to the origin. Valid values: `IpHash` and `RoundRobin`. Default to `IpHash`.
-        :param pulumi.Input[Sequence[pulumi.Input['DomainLogHeaderArgs']]] log_headers: The key-value pair that is used to mark the traffic that flows through WAF to the domain. Each item contains two field:
-               * key: The key of label
-               * value: The value of label
-        :param pulumi.Input[_builtins.int] read_time: The read timeout of a WAF exclusive cluster. Unit: seconds.
+        :param pulumi.Input[Sequence[pulumi.Input['DomainLogHeaderArgs']]] log_headers: The key-value pair that is used to mark the traffic that flows through WAF to the domain. Each item contains two field. See `log_headers` below.
+        :param pulumi.Input[_builtins.int] read_time: The read timeout of a WAF exclusive cluster. Unit: seconds. Default Value: `120`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the queried domain belongs in Resource Management. By default, no value is specified, indicating that the domain belongs to the default resource group.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] source_ips: List of the IP address or domain of the origin server to which the specified domain points.
-        :param pulumi.Input[_builtins.int] write_time: The timeout period for a WAF exclusive cluster write connection. Unit: seconds.
+        :param pulumi.Input[_builtins.int] write_time: The timeout period for a WAF exclusive cluster write connection. Unit: seconds. Default Value: `120`.
         """
         if cluster_type is not None:
             pulumi.set(__self__, "cluster_type", cluster_type)
@@ -409,7 +403,7 @@ class _DomainState:
     @pulumi.getter
     def cname(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The CNAME record assigned by the WAF instance to the specified domain.
+        (String) The CNAME record assigned by the WAF instance to the specified domain.
         """
         return pulumi.get(self, "cname")
 
@@ -421,7 +415,7 @@ class _DomainState:
     @pulumi.getter(name="connectionTime")
     def connection_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The connection timeout for WAF exclusive clusters. Unit: seconds.
+        The connection timeout for WAF exclusive clusters. Unit: seconds. Default Value: `5`.
         """
         return pulumi.get(self, "connection_time")
 
@@ -434,7 +428,7 @@ class _DomainState:
     @_utilities.deprecated("""Field 'domain' has been deprecated from version 1.94.0. Use 'domain_name' instead.""")
     def domain(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Field `domain` has been deprecated from version 1.94.0. Use `domain_name` instead.
+        Field `domain` has been deprecated from version 1.94.0. Use `domain_name` instead. This parameter conflicts with `domain_name`.
         """
         return pulumi.get(self, "domain")
 
@@ -482,7 +476,7 @@ class _DomainState:
     @pulumi.getter(name="httpToUserIp")
     def http_to_user_ip(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server.
+        Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server. Default Value: `Off`. Valid values: `Off`, `On`.
         By default, port 80 is used to forward the requests to the origin server. Valid values: `On` and `Off`. Default to `Off`.
         """
         return pulumi.get(self, "http_to_user_ip")
@@ -507,7 +501,7 @@ class _DomainState:
     @pulumi.getter(name="httpsRedirect")
     def https_redirect(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: "On" and `Off`. Default to `Off`.
+        Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: `On` and `Off`. Default to `Off`.
         """
         return pulumi.get(self, "https_redirect")
 
@@ -555,9 +549,7 @@ class _DomainState:
     @pulumi.getter(name="logHeaders")
     def log_headers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['DomainLogHeaderArgs']]]]:
         """
-        The key-value pair that is used to mark the traffic that flows through WAF to the domain. Each item contains two field:
-        * key: The key of label
-        * value: The value of label
+        The key-value pair that is used to mark the traffic that flows through WAF to the domain. Each item contains two field. See `log_headers` below.
         """
         return pulumi.get(self, "log_headers")
 
@@ -569,7 +561,7 @@ class _DomainState:
     @pulumi.getter(name="readTime")
     def read_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The read timeout of a WAF exclusive cluster. Unit: seconds.
+        The read timeout of a WAF exclusive cluster. Unit: seconds. Default Value: `120`.
         """
         return pulumi.get(self, "read_time")
 
@@ -605,7 +597,7 @@ class _DomainState:
     @pulumi.getter(name="writeTime")
     def write_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The timeout period for a WAF exclusive cluster write connection. Unit: seconds.
+        The timeout period for a WAF exclusive cluster write connection. Unit: seconds. Default Value: `120`.
         """
         return pulumi.get(self, "write_time")
 
@@ -685,25 +677,23 @@ class Domain(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] cluster_type: The type of the WAF cluster. Valid values: `PhysicalCluster` and `VirtualCluster`. Default to `PhysicalCluster`.
-        :param pulumi.Input[_builtins.int] connection_time: The connection timeout for WAF exclusive clusters. Unit: seconds.
-        :param pulumi.Input[_builtins.str] domain: Field `domain` has been deprecated from version 1.94.0. Use `domain_name` instead.
+        :param pulumi.Input[_builtins.int] connection_time: The connection timeout for WAF exclusive clusters. Unit: seconds. Default Value: `5`.
+        :param pulumi.Input[_builtins.str] domain: Field `domain` has been deprecated from version 1.94.0. Use `domain_name` instead. This parameter conflicts with `domain_name`.
         :param pulumi.Input[_builtins.str] domain_name: The domain that you want to add to WAF. The `domain_name` is required when the value of the `domain`  is Empty.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] http2_ports: List of the HTTP 2.0 ports.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] http_ports: List of the HTTP ports.
-        :param pulumi.Input[_builtins.str] http_to_user_ip: Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server.
+        :param pulumi.Input[_builtins.str] http_to_user_ip: Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server. Default Value: `Off`. Valid values: `Off`, `On`.
                By default, port 80 is used to forward the requests to the origin server. Valid values: `On` and `Off`. Default to `Off`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] https_ports: List of the HTTPS ports.
-        :param pulumi.Input[_builtins.str] https_redirect: Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: "On" and `Off`. Default to `Off`.
+        :param pulumi.Input[_builtins.str] https_redirect: Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: `On` and `Off`. Default to `Off`.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the WAF instance.
         :param pulumi.Input[_builtins.str] is_access_product: Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: `On` and `Off`. Default to `Off`.
         :param pulumi.Input[_builtins.str] load_balancing: The load balancing algorithm that is used to forward requests to the origin. Valid values: `IpHash` and `RoundRobin`. Default to `IpHash`.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['DomainLogHeaderArgs', 'DomainLogHeaderArgsDict', 'outputs.DomainLogHeader']]]] log_headers: The key-value pair that is used to mark the traffic that flows through WAF to the domain. Each item contains two field:
-               * key: The key of label
-               * value: The value of label
-        :param pulumi.Input[_builtins.int] read_time: The read timeout of a WAF exclusive cluster. Unit: seconds.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['DomainLogHeaderArgs', 'DomainLogHeaderArgsDict', 'outputs.DomainLogHeader']]]] log_headers: The key-value pair that is used to mark the traffic that flows through WAF to the domain. Each item contains two field. See `log_headers` below.
+        :param pulumi.Input[_builtins.int] read_time: The read timeout of a WAF exclusive cluster. Unit: seconds. Default Value: `120`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the queried domain belongs in Resource Management. By default, no value is specified, indicating that the domain belongs to the default resource group.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] source_ips: List of the IP address or domain of the origin server to which the specified domain points.
-        :param pulumi.Input[_builtins.int] write_time: The timeout period for a WAF exclusive cluster write connection. Unit: seconds.
+        :param pulumi.Input[_builtins.int] write_time: The timeout period for a WAF exclusive cluster write connection. Unit: seconds. Default Value: `120`.
         """
         ...
     @overload
@@ -854,26 +844,24 @@ class Domain(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] cluster_type: The type of the WAF cluster. Valid values: `PhysicalCluster` and `VirtualCluster`. Default to `PhysicalCluster`.
-        :param pulumi.Input[_builtins.str] cname: The CNAME record assigned by the WAF instance to the specified domain.
-        :param pulumi.Input[_builtins.int] connection_time: The connection timeout for WAF exclusive clusters. Unit: seconds.
-        :param pulumi.Input[_builtins.str] domain: Field `domain` has been deprecated from version 1.94.0. Use `domain_name` instead.
+        :param pulumi.Input[_builtins.str] cname: (String) The CNAME record assigned by the WAF instance to the specified domain.
+        :param pulumi.Input[_builtins.int] connection_time: The connection timeout for WAF exclusive clusters. Unit: seconds. Default Value: `5`.
+        :param pulumi.Input[_builtins.str] domain: Field `domain` has been deprecated from version 1.94.0. Use `domain_name` instead. This parameter conflicts with `domain_name`.
         :param pulumi.Input[_builtins.str] domain_name: The domain that you want to add to WAF. The `domain_name` is required when the value of the `domain`  is Empty.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] http2_ports: List of the HTTP 2.0 ports.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] http_ports: List of the HTTP ports.
-        :param pulumi.Input[_builtins.str] http_to_user_ip: Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server.
+        :param pulumi.Input[_builtins.str] http_to_user_ip: Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server. Default Value: `Off`. Valid values: `Off`, `On`.
                By default, port 80 is used to forward the requests to the origin server. Valid values: `On` and `Off`. Default to `Off`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] https_ports: List of the HTTPS ports.
-        :param pulumi.Input[_builtins.str] https_redirect: Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: "On" and `Off`. Default to `Off`.
+        :param pulumi.Input[_builtins.str] https_redirect: Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: `On` and `Off`. Default to `Off`.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the WAF instance.
         :param pulumi.Input[_builtins.str] is_access_product: Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: `On` and `Off`. Default to `Off`.
         :param pulumi.Input[_builtins.str] load_balancing: The load balancing algorithm that is used to forward requests to the origin. Valid values: `IpHash` and `RoundRobin`. Default to `IpHash`.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['DomainLogHeaderArgs', 'DomainLogHeaderArgsDict', 'outputs.DomainLogHeader']]]] log_headers: The key-value pair that is used to mark the traffic that flows through WAF to the domain. Each item contains two field:
-               * key: The key of label
-               * value: The value of label
-        :param pulumi.Input[_builtins.int] read_time: The read timeout of a WAF exclusive cluster. Unit: seconds.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['DomainLogHeaderArgs', 'DomainLogHeaderArgsDict', 'outputs.DomainLogHeader']]]] log_headers: The key-value pair that is used to mark the traffic that flows through WAF to the domain. Each item contains two field. See `log_headers` below.
+        :param pulumi.Input[_builtins.int] read_time: The read timeout of a WAF exclusive cluster. Unit: seconds. Default Value: `120`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the queried domain belongs in Resource Management. By default, no value is specified, indicating that the domain belongs to the default resource group.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] source_ips: List of the IP address or domain of the origin server to which the specified domain points.
-        :param pulumi.Input[_builtins.int] write_time: The timeout period for a WAF exclusive cluster write connection. Unit: seconds.
+        :param pulumi.Input[_builtins.int] write_time: The timeout period for a WAF exclusive cluster write connection. Unit: seconds. Default Value: `120`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -953,7 +941,7 @@ class Domain(pulumi.CustomResource):
     @pulumi.getter
     def cname(self) -> pulumi.Output[_builtins.str]:
         """
-        The CNAME record assigned by the WAF instance to the specified domain.
+        (String) The CNAME record assigned by the WAF instance to the specified domain.
         """
         return pulumi.get(self, "cname")
 
@@ -961,7 +949,7 @@ class Domain(pulumi.CustomResource):
     @pulumi.getter(name="connectionTime")
     def connection_time(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The connection timeout for WAF exclusive clusters. Unit: seconds.
+        The connection timeout for WAF exclusive clusters. Unit: seconds. Default Value: `5`.
         """
         return pulumi.get(self, "connection_time")
 
@@ -970,7 +958,7 @@ class Domain(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'domain' has been deprecated from version 1.94.0. Use 'domain_name' instead.""")
     def domain(self) -> pulumi.Output[_builtins.str]:
         """
-        Field `domain` has been deprecated from version 1.94.0. Use `domain_name` instead.
+        Field `domain` has been deprecated from version 1.94.0. Use `domain_name` instead. This parameter conflicts with `domain_name`.
         """
         return pulumi.get(self, "domain")
 
@@ -1002,7 +990,7 @@ class Domain(pulumi.CustomResource):
     @pulumi.getter(name="httpToUserIp")
     def http_to_user_ip(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server.
+        Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server. Default Value: `Off`. Valid values: `Off`, `On`.
         By default, port 80 is used to forward the requests to the origin server. Valid values: `On` and `Off`. Default to `Off`.
         """
         return pulumi.get(self, "http_to_user_ip")
@@ -1019,7 +1007,7 @@ class Domain(pulumi.CustomResource):
     @pulumi.getter(name="httpsRedirect")
     def https_redirect(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: "On" and `Off`. Default to `Off`.
+        Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: `On` and `Off`. Default to `Off`.
         """
         return pulumi.get(self, "https_redirect")
 
@@ -1051,9 +1039,7 @@ class Domain(pulumi.CustomResource):
     @pulumi.getter(name="logHeaders")
     def log_headers(self) -> pulumi.Output[Optional[Sequence['outputs.DomainLogHeader']]]:
         """
-        The key-value pair that is used to mark the traffic that flows through WAF to the domain. Each item contains two field:
-        * key: The key of label
-        * value: The value of label
+        The key-value pair that is used to mark the traffic that flows through WAF to the domain. Each item contains two field. See `log_headers` below.
         """
         return pulumi.get(self, "log_headers")
 
@@ -1061,7 +1047,7 @@ class Domain(pulumi.CustomResource):
     @pulumi.getter(name="readTime")
     def read_time(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The read timeout of a WAF exclusive cluster. Unit: seconds.
+        The read timeout of a WAF exclusive cluster. Unit: seconds. Default Value: `120`.
         """
         return pulumi.get(self, "read_time")
 
@@ -1085,7 +1071,7 @@ class Domain(pulumi.CustomResource):
     @pulumi.getter(name="writeTime")
     def write_time(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The timeout period for a WAF exclusive cluster write connection. Unit: seconds.
+        The timeout period for a WAF exclusive cluster write connection. Unit: seconds. Default Value: `120`.
         """
         return pulumi.get(self, "write_time")
 

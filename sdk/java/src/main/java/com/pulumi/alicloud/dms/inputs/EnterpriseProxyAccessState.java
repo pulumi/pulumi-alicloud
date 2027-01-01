@@ -16,14 +16,14 @@ public final class EnterpriseProxyAccessState extends com.pulumi.resources.Resou
     public static final EnterpriseProxyAccessState Empty = new EnterpriseProxyAccessState();
 
     /**
-     * The authorized account of the security agent.
+     * (String) The authorized account of the security agent.
      * 
      */
     @Import(name="accessId")
     private @Nullable Output<String> accessId;
 
     /**
-     * @return The authorized account of the security agent.
+     * @return (String) The authorized account of the security agent.
      * 
      */
     public Optional<Output<String>> accessId() {
@@ -31,23 +31,31 @@ public final class EnterpriseProxyAccessState extends com.pulumi.resources.Resou
     }
 
     /**
-     * Secure access agent authorization password.
+     * (Sensitive, String) Secure access agent authorization password.
      * 
      */
     @Import(name="accessSecret")
     private @Nullable Output<String> accessSecret;
 
     /**
-     * @return Secure access agent authorization password.
+     * @return (Sensitive, String) Secure access agent authorization password.
      * 
      */
     public Optional<Output<String>> accessSecret() {
         return Optional.ofNullable(this.accessSecret);
     }
 
+    /**
+     * (String) The authorization time of the security access agent permission.
+     * 
+     */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
+    /**
+     * @return (String) The authorization time of the security access agent permission.
+     * 
+     */
     public Optional<Output<String>> createTime() {
         return Optional.ofNullable(this.createTime);
     }
@@ -83,14 +91,14 @@ public final class EnterpriseProxyAccessState extends com.pulumi.resources.Resou
     }
 
     /**
-     * The ID of the instance.
+     * (String) The ID of the instance.
      * 
      */
     @Import(name="instanceId")
     private @Nullable Output<String> instanceId;
 
     /**
-     * @return The ID of the instance.
+     * @return (String) The ID of the instance.
      * 
      */
     public Optional<Output<String>> instanceId() {
@@ -98,7 +106,7 @@ public final class EnterpriseProxyAccessState extends com.pulumi.resources.Resou
     }
 
     /**
-     * The source information of the security access agent permission is enabled, and the return value is as follows:
+     * (String) The source information of the security access agent permission is enabled, and the return value is as follows:
      * * **Owner Authorization**: The UID of the owner in parentheses.
      * * **Work Order Authorization**: The ticket number in parentheses is the number of the user to apply for permission.
      * 
@@ -107,7 +115,7 @@ public final class EnterpriseProxyAccessState extends com.pulumi.resources.Resou
     private @Nullable Output<String> originInfo;
 
     /**
-     * @return The source information of the security access agent permission is enabled, and the return value is as follows:
+     * @return (String) The source information of the security access agent permission is enabled, and the return value is as follows:
      * * **Owner Authorization**: The UID of the owner in parentheses.
      * * **Work Order Authorization**: The ticket number in parentheses is the number of the user to apply for permission.
      * 
@@ -117,14 +125,14 @@ public final class EnterpriseProxyAccessState extends com.pulumi.resources.Resou
     }
 
     /**
-     * Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
+     * (Optional, String) Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
      * 
      */
     @Import(name="proxyAccessId")
     private @Nullable Output<String> proxyAccessId;
 
     /**
-     * @return Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
+     * @return (Optional, String) Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
      * 
      */
     public Optional<Output<String>> proxyAccessId() {
@@ -162,14 +170,14 @@ public final class EnterpriseProxyAccessState extends com.pulumi.resources.Resou
     }
 
     /**
-     * User nickname.
+     * (String) User nickname.
      * 
      */
     @Import(name="userName")
     private @Nullable Output<String> userName;
 
     /**
-     * @return User nickname.
+     * @return (String) User nickname.
      * 
      */
     public Optional<Output<String>> userName() {
@@ -177,14 +185,14 @@ public final class EnterpriseProxyAccessState extends com.pulumi.resources.Resou
     }
 
     /**
-     * User UID.
+     * (String) User UID.
      * 
      */
     @Import(name="userUid")
     private @Nullable Output<String> userUid;
 
     /**
-     * @return User UID.
+     * @return (String) User UID.
      * 
      */
     public Optional<Output<String>> userUid() {
@@ -227,7 +235,7 @@ public final class EnterpriseProxyAccessState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param accessId The authorized account of the security agent.
+         * @param accessId (String) The authorized account of the security agent.
          * 
          * @return builder
          * 
@@ -238,7 +246,7 @@ public final class EnterpriseProxyAccessState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param accessId The authorized account of the security agent.
+         * @param accessId (String) The authorized account of the security agent.
          * 
          * @return builder
          * 
@@ -248,7 +256,7 @@ public final class EnterpriseProxyAccessState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param accessSecret Secure access agent authorization password.
+         * @param accessSecret (Sensitive, String) Secure access agent authorization password.
          * 
          * @return builder
          * 
@@ -259,7 +267,7 @@ public final class EnterpriseProxyAccessState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param accessSecret Secure access agent authorization password.
+         * @param accessSecret (Sensitive, String) Secure access agent authorization password.
          * 
          * @return builder
          * 
@@ -268,11 +276,23 @@ public final class EnterpriseProxyAccessState extends com.pulumi.resources.Resou
             return accessSecret(Output.of(accessSecret));
         }
 
+        /**
+         * @param createTime (String) The authorization time of the security access agent permission.
+         * 
+         * @return builder
+         * 
+         */
         public Builder createTime(@Nullable Output<String> createTime) {
             $.createTime = createTime;
             return this;
         }
 
+        /**
+         * @param createTime (String) The authorization time of the security access agent permission.
+         * 
+         * @return builder
+         * 
+         */
         public Builder createTime(String createTime) {
             return createTime(Output.of(createTime));
         }
@@ -320,7 +340,7 @@ public final class EnterpriseProxyAccessState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param instanceId The ID of the instance.
+         * @param instanceId (String) The ID of the instance.
          * 
          * @return builder
          * 
@@ -331,7 +351,7 @@ public final class EnterpriseProxyAccessState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param instanceId The ID of the instance.
+         * @param instanceId (String) The ID of the instance.
          * 
          * @return builder
          * 
@@ -341,7 +361,7 @@ public final class EnterpriseProxyAccessState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param originInfo The source information of the security access agent permission is enabled, and the return value is as follows:
+         * @param originInfo (String) The source information of the security access agent permission is enabled, and the return value is as follows:
          * * **Owner Authorization**: The UID of the owner in parentheses.
          * * **Work Order Authorization**: The ticket number in parentheses is the number of the user to apply for permission.
          * 
@@ -354,7 +374,7 @@ public final class EnterpriseProxyAccessState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param originInfo The source information of the security access agent permission is enabled, and the return value is as follows:
+         * @param originInfo (String) The source information of the security access agent permission is enabled, and the return value is as follows:
          * * **Owner Authorization**: The UID of the owner in parentheses.
          * * **Work Order Authorization**: The ticket number in parentheses is the number of the user to apply for permission.
          * 
@@ -366,7 +386,7 @@ public final class EnterpriseProxyAccessState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param proxyAccessId Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
+         * @param proxyAccessId (Optional, String) Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
          * 
          * @return builder
          * 
@@ -377,7 +397,7 @@ public final class EnterpriseProxyAccessState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param proxyAccessId Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
+         * @param proxyAccessId (Optional, String) Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
          * 
          * @return builder
          * 
@@ -429,7 +449,7 @@ public final class EnterpriseProxyAccessState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param userName User nickname.
+         * @param userName (String) User nickname.
          * 
          * @return builder
          * 
@@ -440,7 +460,7 @@ public final class EnterpriseProxyAccessState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param userName User nickname.
+         * @param userName (String) User nickname.
          * 
          * @return builder
          * 
@@ -450,7 +470,7 @@ public final class EnterpriseProxyAccessState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param userUid User UID.
+         * @param userUid (String) User UID.
          * 
          * @return builder
          * 
@@ -461,7 +481,7 @@ public final class EnterpriseProxyAccessState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param userUid User UID.
+         * @param userUid (String) User UID.
          * 
          * @return builder
          * 

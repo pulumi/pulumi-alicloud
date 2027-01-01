@@ -241,7 +241,9 @@ func (o ChainChainConfigNodeArrayOutput) Index(i pulumi.IntInput) ChainChainConf
 }
 
 type ChainChainConfigNodeNodeConfig struct {
-	// Blocking rules for scanning nodes in delivery chain nodes. See `denyPolicy` below. **Note:** When `nodeName` is `VULNERABILITY_SCANNING`, the parameters in `denyPolicy` need to be filled in.
+	// Blocking rules for scanning nodes in delivery chain nodes. See `denyPolicy` below.
+	//
+	// > **NOTE:** When `nodeName` is `VULNERABILITY_SCANNING`, the parameters in `denyPolicy` need to be filled in.
 	DenyPolicies []ChainChainConfigNodeNodeConfigDenyPolicy `pulumi:"denyPolicies"`
 }
 
@@ -257,7 +259,9 @@ type ChainChainConfigNodeNodeConfigInput interface {
 }
 
 type ChainChainConfigNodeNodeConfigArgs struct {
-	// Blocking rules for scanning nodes in delivery chain nodes. See `denyPolicy` below. **Note:** When `nodeName` is `VULNERABILITY_SCANNING`, the parameters in `denyPolicy` need to be filled in.
+	// Blocking rules for scanning nodes in delivery chain nodes. See `denyPolicy` below.
+	//
+	// > **NOTE:** When `nodeName` is `VULNERABILITY_SCANNING`, the parameters in `denyPolicy` need to be filled in.
 	DenyPolicies ChainChainConfigNodeNodeConfigDenyPolicyArrayInput `pulumi:"denyPolicies"`
 }
 
@@ -312,7 +316,9 @@ func (o ChainChainConfigNodeNodeConfigOutput) ToChainChainConfigNodeNodeConfigOu
 	return o
 }
 
-// Blocking rules for scanning nodes in delivery chain nodes. See `denyPolicy` below. **Note:** When `nodeName` is `VULNERABILITY_SCANNING`, the parameters in `denyPolicy` need to be filled in.
+// Blocking rules for scanning nodes in delivery chain nodes. See `denyPolicy` below.
+//
+// > **NOTE:** When `nodeName` is `VULNERABILITY_SCANNING`, the parameters in `denyPolicy` need to be filled in.
 func (o ChainChainConfigNodeNodeConfigOutput) DenyPolicies() ChainChainConfigNodeNodeConfigDenyPolicyArrayOutput {
 	return o.ApplyT(func(v ChainChainConfigNodeNodeConfig) []ChainChainConfigNodeNodeConfigDenyPolicy {
 		return v.DenyPolicies
@@ -876,12 +882,20 @@ func (o InternetEndpointEntryArrayOutput) Index(i pulumi.IntInput) InternetEndpo
 }
 
 type RegistryEnterpriseInstanceInstanceEndpoint struct {
+	// (Bool, Available since v2.3.0) Whether ACL is enabled for the endpoint. It is only returned for the `internet` endpoint type.
+	AclEnable *bool `pulumi:"aclEnable"`
+	// (List, Available since v2.3.0) The ACL entries of the endpoint. It is only returned after the ACL is configured.
+	AclEntries []RegistryEnterpriseInstanceInstanceEndpointAclEntry `pulumi:"aclEntries"`
 	// Domain List
 	Domains []RegistryEnterpriseInstanceInstanceEndpointDomain `pulumi:"domains"`
-	// enable
+	// (Bool) enable
 	Enable *bool `pulumi:"enable"`
-	// Network Access Endpoint Type
+	// (String) Network Access Endpoint Type
 	EndpointType *string `pulumi:"endpointType"`
+	// (List, Available since v2.3.0) The VPCs linked to the endpoint.
+	LinkedVpcs []RegistryEnterpriseInstanceInstanceEndpointLinkedVpc `pulumi:"linkedVpcs"`
+	// (String, Available since v2.3.0) The status of the endpoint, e.g. `RUNNING`. It may be empty for newly created instances.
+	Status *string `pulumi:"status"`
 }
 
 // RegistryEnterpriseInstanceInstanceEndpointInput is an input type that accepts RegistryEnterpriseInstanceInstanceEndpointArgs and RegistryEnterpriseInstanceInstanceEndpointOutput values.
@@ -896,12 +910,20 @@ type RegistryEnterpriseInstanceInstanceEndpointInput interface {
 }
 
 type RegistryEnterpriseInstanceInstanceEndpointArgs struct {
+	// (Bool, Available since v2.3.0) Whether ACL is enabled for the endpoint. It is only returned for the `internet` endpoint type.
+	AclEnable pulumi.BoolPtrInput `pulumi:"aclEnable"`
+	// (List, Available since v2.3.0) The ACL entries of the endpoint. It is only returned after the ACL is configured.
+	AclEntries RegistryEnterpriseInstanceInstanceEndpointAclEntryArrayInput `pulumi:"aclEntries"`
 	// Domain List
 	Domains RegistryEnterpriseInstanceInstanceEndpointDomainArrayInput `pulumi:"domains"`
-	// enable
+	// (Bool) enable
 	Enable pulumi.BoolPtrInput `pulumi:"enable"`
-	// Network Access Endpoint Type
+	// (String) Network Access Endpoint Type
 	EndpointType pulumi.StringPtrInput `pulumi:"endpointType"`
+	// (List, Available since v2.3.0) The VPCs linked to the endpoint.
+	LinkedVpcs RegistryEnterpriseInstanceInstanceEndpointLinkedVpcArrayInput `pulumi:"linkedVpcs"`
+	// (String, Available since v2.3.0) The status of the endpoint, e.g. `RUNNING`. It may be empty for newly created instances.
+	Status pulumi.StringPtrInput `pulumi:"status"`
 }
 
 func (RegistryEnterpriseInstanceInstanceEndpointArgs) ElementType() reflect.Type {
@@ -955,6 +977,18 @@ func (o RegistryEnterpriseInstanceInstanceEndpointOutput) ToRegistryEnterpriseIn
 	return o
 }
 
+// (Bool, Available since v2.3.0) Whether ACL is enabled for the endpoint. It is only returned for the `internet` endpoint type.
+func (o RegistryEnterpriseInstanceInstanceEndpointOutput) AclEnable() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v RegistryEnterpriseInstanceInstanceEndpoint) *bool { return v.AclEnable }).(pulumi.BoolPtrOutput)
+}
+
+// (List, Available since v2.3.0) The ACL entries of the endpoint. It is only returned after the ACL is configured.
+func (o RegistryEnterpriseInstanceInstanceEndpointOutput) AclEntries() RegistryEnterpriseInstanceInstanceEndpointAclEntryArrayOutput {
+	return o.ApplyT(func(v RegistryEnterpriseInstanceInstanceEndpoint) []RegistryEnterpriseInstanceInstanceEndpointAclEntry {
+		return v.AclEntries
+	}).(RegistryEnterpriseInstanceInstanceEndpointAclEntryArrayOutput)
+}
+
 // Domain List
 func (o RegistryEnterpriseInstanceInstanceEndpointOutput) Domains() RegistryEnterpriseInstanceInstanceEndpointDomainArrayOutput {
 	return o.ApplyT(func(v RegistryEnterpriseInstanceInstanceEndpoint) []RegistryEnterpriseInstanceInstanceEndpointDomain {
@@ -962,14 +996,26 @@ func (o RegistryEnterpriseInstanceInstanceEndpointOutput) Domains() RegistryEnte
 	}).(RegistryEnterpriseInstanceInstanceEndpointDomainArrayOutput)
 }
 
-// enable
+// (Bool) enable
 func (o RegistryEnterpriseInstanceInstanceEndpointOutput) Enable() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v RegistryEnterpriseInstanceInstanceEndpoint) *bool { return v.Enable }).(pulumi.BoolPtrOutput)
 }
 
-// Network Access Endpoint Type
+// (String) Network Access Endpoint Type
 func (o RegistryEnterpriseInstanceInstanceEndpointOutput) EndpointType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RegistryEnterpriseInstanceInstanceEndpoint) *string { return v.EndpointType }).(pulumi.StringPtrOutput)
+}
+
+// (List, Available since v2.3.0) The VPCs linked to the endpoint.
+func (o RegistryEnterpriseInstanceInstanceEndpointOutput) LinkedVpcs() RegistryEnterpriseInstanceInstanceEndpointLinkedVpcArrayOutput {
+	return o.ApplyT(func(v RegistryEnterpriseInstanceInstanceEndpoint) []RegistryEnterpriseInstanceInstanceEndpointLinkedVpc {
+		return v.LinkedVpcs
+	}).(RegistryEnterpriseInstanceInstanceEndpointLinkedVpcArrayOutput)
+}
+
+// (String, Available since v2.3.0) The status of the endpoint, e.g. `RUNNING`. It may be empty for newly created instances.
+func (o RegistryEnterpriseInstanceInstanceEndpointOutput) Status() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RegistryEnterpriseInstanceInstanceEndpoint) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
 type RegistryEnterpriseInstanceInstanceEndpointArrayOutput struct{ *pulumi.OutputState }
@@ -992,10 +1038,107 @@ func (o RegistryEnterpriseInstanceInstanceEndpointArrayOutput) Index(i pulumi.In
 	}).(RegistryEnterpriseInstanceInstanceEndpointOutput)
 }
 
+type RegistryEnterpriseInstanceInstanceEndpointAclEntry struct {
+	// (String) The ACL entry, e.g. an IP address or CIDR block.
+	Entry *string `pulumi:"entry"`
+}
+
+// RegistryEnterpriseInstanceInstanceEndpointAclEntryInput is an input type that accepts RegistryEnterpriseInstanceInstanceEndpointAclEntryArgs and RegistryEnterpriseInstanceInstanceEndpointAclEntryOutput values.
+// You can construct a concrete instance of `RegistryEnterpriseInstanceInstanceEndpointAclEntryInput` via:
+//
+//	RegistryEnterpriseInstanceInstanceEndpointAclEntryArgs{...}
+type RegistryEnterpriseInstanceInstanceEndpointAclEntryInput interface {
+	pulumi.Input
+
+	ToRegistryEnterpriseInstanceInstanceEndpointAclEntryOutput() RegistryEnterpriseInstanceInstanceEndpointAclEntryOutput
+	ToRegistryEnterpriseInstanceInstanceEndpointAclEntryOutputWithContext(context.Context) RegistryEnterpriseInstanceInstanceEndpointAclEntryOutput
+}
+
+type RegistryEnterpriseInstanceInstanceEndpointAclEntryArgs struct {
+	// (String) The ACL entry, e.g. an IP address or CIDR block.
+	Entry pulumi.StringPtrInput `pulumi:"entry"`
+}
+
+func (RegistryEnterpriseInstanceInstanceEndpointAclEntryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RegistryEnterpriseInstanceInstanceEndpointAclEntry)(nil)).Elem()
+}
+
+func (i RegistryEnterpriseInstanceInstanceEndpointAclEntryArgs) ToRegistryEnterpriseInstanceInstanceEndpointAclEntryOutput() RegistryEnterpriseInstanceInstanceEndpointAclEntryOutput {
+	return i.ToRegistryEnterpriseInstanceInstanceEndpointAclEntryOutputWithContext(context.Background())
+}
+
+func (i RegistryEnterpriseInstanceInstanceEndpointAclEntryArgs) ToRegistryEnterpriseInstanceInstanceEndpointAclEntryOutputWithContext(ctx context.Context) RegistryEnterpriseInstanceInstanceEndpointAclEntryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RegistryEnterpriseInstanceInstanceEndpointAclEntryOutput)
+}
+
+// RegistryEnterpriseInstanceInstanceEndpointAclEntryArrayInput is an input type that accepts RegistryEnterpriseInstanceInstanceEndpointAclEntryArray and RegistryEnterpriseInstanceInstanceEndpointAclEntryArrayOutput values.
+// You can construct a concrete instance of `RegistryEnterpriseInstanceInstanceEndpointAclEntryArrayInput` via:
+//
+//	RegistryEnterpriseInstanceInstanceEndpointAclEntryArray{ RegistryEnterpriseInstanceInstanceEndpointAclEntryArgs{...} }
+type RegistryEnterpriseInstanceInstanceEndpointAclEntryArrayInput interface {
+	pulumi.Input
+
+	ToRegistryEnterpriseInstanceInstanceEndpointAclEntryArrayOutput() RegistryEnterpriseInstanceInstanceEndpointAclEntryArrayOutput
+	ToRegistryEnterpriseInstanceInstanceEndpointAclEntryArrayOutputWithContext(context.Context) RegistryEnterpriseInstanceInstanceEndpointAclEntryArrayOutput
+}
+
+type RegistryEnterpriseInstanceInstanceEndpointAclEntryArray []RegistryEnterpriseInstanceInstanceEndpointAclEntryInput
+
+func (RegistryEnterpriseInstanceInstanceEndpointAclEntryArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]RegistryEnterpriseInstanceInstanceEndpointAclEntry)(nil)).Elem()
+}
+
+func (i RegistryEnterpriseInstanceInstanceEndpointAclEntryArray) ToRegistryEnterpriseInstanceInstanceEndpointAclEntryArrayOutput() RegistryEnterpriseInstanceInstanceEndpointAclEntryArrayOutput {
+	return i.ToRegistryEnterpriseInstanceInstanceEndpointAclEntryArrayOutputWithContext(context.Background())
+}
+
+func (i RegistryEnterpriseInstanceInstanceEndpointAclEntryArray) ToRegistryEnterpriseInstanceInstanceEndpointAclEntryArrayOutputWithContext(ctx context.Context) RegistryEnterpriseInstanceInstanceEndpointAclEntryArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RegistryEnterpriseInstanceInstanceEndpointAclEntryArrayOutput)
+}
+
+type RegistryEnterpriseInstanceInstanceEndpointAclEntryOutput struct{ *pulumi.OutputState }
+
+func (RegistryEnterpriseInstanceInstanceEndpointAclEntryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RegistryEnterpriseInstanceInstanceEndpointAclEntry)(nil)).Elem()
+}
+
+func (o RegistryEnterpriseInstanceInstanceEndpointAclEntryOutput) ToRegistryEnterpriseInstanceInstanceEndpointAclEntryOutput() RegistryEnterpriseInstanceInstanceEndpointAclEntryOutput {
+	return o
+}
+
+func (o RegistryEnterpriseInstanceInstanceEndpointAclEntryOutput) ToRegistryEnterpriseInstanceInstanceEndpointAclEntryOutputWithContext(ctx context.Context) RegistryEnterpriseInstanceInstanceEndpointAclEntryOutput {
+	return o
+}
+
+// (String) The ACL entry, e.g. an IP address or CIDR block.
+func (o RegistryEnterpriseInstanceInstanceEndpointAclEntryOutput) Entry() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RegistryEnterpriseInstanceInstanceEndpointAclEntry) *string { return v.Entry }).(pulumi.StringPtrOutput)
+}
+
+type RegistryEnterpriseInstanceInstanceEndpointAclEntryArrayOutput struct{ *pulumi.OutputState }
+
+func (RegistryEnterpriseInstanceInstanceEndpointAclEntryArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]RegistryEnterpriseInstanceInstanceEndpointAclEntry)(nil)).Elem()
+}
+
+func (o RegistryEnterpriseInstanceInstanceEndpointAclEntryArrayOutput) ToRegistryEnterpriseInstanceInstanceEndpointAclEntryArrayOutput() RegistryEnterpriseInstanceInstanceEndpointAclEntryArrayOutput {
+	return o
+}
+
+func (o RegistryEnterpriseInstanceInstanceEndpointAclEntryArrayOutput) ToRegistryEnterpriseInstanceInstanceEndpointAclEntryArrayOutputWithContext(ctx context.Context) RegistryEnterpriseInstanceInstanceEndpointAclEntryArrayOutput {
+	return o
+}
+
+func (o RegistryEnterpriseInstanceInstanceEndpointAclEntryArrayOutput) Index(i pulumi.IntInput) RegistryEnterpriseInstanceInstanceEndpointAclEntryOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) RegistryEnterpriseInstanceInstanceEndpointAclEntry {
+		return vs[0].([]RegistryEnterpriseInstanceInstanceEndpointAclEntry)[vs[1].(int)]
+	}).(RegistryEnterpriseInstanceInstanceEndpointAclEntryOutput)
+}
+
 type RegistryEnterpriseInstanceInstanceEndpointDomain struct {
-	// Domain
+	// (String) Domain
 	Domain *string `pulumi:"domain"`
-	// Domain Type
+	// (String) Domain Type
 	Type *string `pulumi:"type"`
 }
 
@@ -1011,9 +1154,9 @@ type RegistryEnterpriseInstanceInstanceEndpointDomainInput interface {
 }
 
 type RegistryEnterpriseInstanceInstanceEndpointDomainArgs struct {
-	// Domain
+	// (String) Domain
 	Domain pulumi.StringPtrInput `pulumi:"domain"`
-	// Domain Type
+	// (String) Domain Type
 	Type pulumi.StringPtrInput `pulumi:"type"`
 }
 
@@ -1068,12 +1211,12 @@ func (o RegistryEnterpriseInstanceInstanceEndpointDomainOutput) ToRegistryEnterp
 	return o
 }
 
-// Domain
+// (String) Domain
 func (o RegistryEnterpriseInstanceInstanceEndpointDomainOutput) Domain() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RegistryEnterpriseInstanceInstanceEndpointDomain) *string { return v.Domain }).(pulumi.StringPtrOutput)
 }
 
-// Domain Type
+// (String) Domain Type
 func (o RegistryEnterpriseInstanceInstanceEndpointDomainOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RegistryEnterpriseInstanceInstanceEndpointDomain) *string { return v.Type }).(pulumi.StringPtrOutput)
 }
@@ -1098,12 +1241,109 @@ func (o RegistryEnterpriseInstanceInstanceEndpointDomainArrayOutput) Index(i pul
 	}).(RegistryEnterpriseInstanceInstanceEndpointDomainOutput)
 }
 
+type RegistryEnterpriseInstanceInstanceEndpointLinkedVpc struct {
+	// (String) The ID of the linked VPC.
+	VpcId *string `pulumi:"vpcId"`
+}
+
+// RegistryEnterpriseInstanceInstanceEndpointLinkedVpcInput is an input type that accepts RegistryEnterpriseInstanceInstanceEndpointLinkedVpcArgs and RegistryEnterpriseInstanceInstanceEndpointLinkedVpcOutput values.
+// You can construct a concrete instance of `RegistryEnterpriseInstanceInstanceEndpointLinkedVpcInput` via:
+//
+//	RegistryEnterpriseInstanceInstanceEndpointLinkedVpcArgs{...}
+type RegistryEnterpriseInstanceInstanceEndpointLinkedVpcInput interface {
+	pulumi.Input
+
+	ToRegistryEnterpriseInstanceInstanceEndpointLinkedVpcOutput() RegistryEnterpriseInstanceInstanceEndpointLinkedVpcOutput
+	ToRegistryEnterpriseInstanceInstanceEndpointLinkedVpcOutputWithContext(context.Context) RegistryEnterpriseInstanceInstanceEndpointLinkedVpcOutput
+}
+
+type RegistryEnterpriseInstanceInstanceEndpointLinkedVpcArgs struct {
+	// (String) The ID of the linked VPC.
+	VpcId pulumi.StringPtrInput `pulumi:"vpcId"`
+}
+
+func (RegistryEnterpriseInstanceInstanceEndpointLinkedVpcArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RegistryEnterpriseInstanceInstanceEndpointLinkedVpc)(nil)).Elem()
+}
+
+func (i RegistryEnterpriseInstanceInstanceEndpointLinkedVpcArgs) ToRegistryEnterpriseInstanceInstanceEndpointLinkedVpcOutput() RegistryEnterpriseInstanceInstanceEndpointLinkedVpcOutput {
+	return i.ToRegistryEnterpriseInstanceInstanceEndpointLinkedVpcOutputWithContext(context.Background())
+}
+
+func (i RegistryEnterpriseInstanceInstanceEndpointLinkedVpcArgs) ToRegistryEnterpriseInstanceInstanceEndpointLinkedVpcOutputWithContext(ctx context.Context) RegistryEnterpriseInstanceInstanceEndpointLinkedVpcOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RegistryEnterpriseInstanceInstanceEndpointLinkedVpcOutput)
+}
+
+// RegistryEnterpriseInstanceInstanceEndpointLinkedVpcArrayInput is an input type that accepts RegistryEnterpriseInstanceInstanceEndpointLinkedVpcArray and RegistryEnterpriseInstanceInstanceEndpointLinkedVpcArrayOutput values.
+// You can construct a concrete instance of `RegistryEnterpriseInstanceInstanceEndpointLinkedVpcArrayInput` via:
+//
+//	RegistryEnterpriseInstanceInstanceEndpointLinkedVpcArray{ RegistryEnterpriseInstanceInstanceEndpointLinkedVpcArgs{...} }
+type RegistryEnterpriseInstanceInstanceEndpointLinkedVpcArrayInput interface {
+	pulumi.Input
+
+	ToRegistryEnterpriseInstanceInstanceEndpointLinkedVpcArrayOutput() RegistryEnterpriseInstanceInstanceEndpointLinkedVpcArrayOutput
+	ToRegistryEnterpriseInstanceInstanceEndpointLinkedVpcArrayOutputWithContext(context.Context) RegistryEnterpriseInstanceInstanceEndpointLinkedVpcArrayOutput
+}
+
+type RegistryEnterpriseInstanceInstanceEndpointLinkedVpcArray []RegistryEnterpriseInstanceInstanceEndpointLinkedVpcInput
+
+func (RegistryEnterpriseInstanceInstanceEndpointLinkedVpcArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]RegistryEnterpriseInstanceInstanceEndpointLinkedVpc)(nil)).Elem()
+}
+
+func (i RegistryEnterpriseInstanceInstanceEndpointLinkedVpcArray) ToRegistryEnterpriseInstanceInstanceEndpointLinkedVpcArrayOutput() RegistryEnterpriseInstanceInstanceEndpointLinkedVpcArrayOutput {
+	return i.ToRegistryEnterpriseInstanceInstanceEndpointLinkedVpcArrayOutputWithContext(context.Background())
+}
+
+func (i RegistryEnterpriseInstanceInstanceEndpointLinkedVpcArray) ToRegistryEnterpriseInstanceInstanceEndpointLinkedVpcArrayOutputWithContext(ctx context.Context) RegistryEnterpriseInstanceInstanceEndpointLinkedVpcArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RegistryEnterpriseInstanceInstanceEndpointLinkedVpcArrayOutput)
+}
+
+type RegistryEnterpriseInstanceInstanceEndpointLinkedVpcOutput struct{ *pulumi.OutputState }
+
+func (RegistryEnterpriseInstanceInstanceEndpointLinkedVpcOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RegistryEnterpriseInstanceInstanceEndpointLinkedVpc)(nil)).Elem()
+}
+
+func (o RegistryEnterpriseInstanceInstanceEndpointLinkedVpcOutput) ToRegistryEnterpriseInstanceInstanceEndpointLinkedVpcOutput() RegistryEnterpriseInstanceInstanceEndpointLinkedVpcOutput {
+	return o
+}
+
+func (o RegistryEnterpriseInstanceInstanceEndpointLinkedVpcOutput) ToRegistryEnterpriseInstanceInstanceEndpointLinkedVpcOutputWithContext(ctx context.Context) RegistryEnterpriseInstanceInstanceEndpointLinkedVpcOutput {
+	return o
+}
+
+// (String) The ID of the linked VPC.
+func (o RegistryEnterpriseInstanceInstanceEndpointLinkedVpcOutput) VpcId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RegistryEnterpriseInstanceInstanceEndpointLinkedVpc) *string { return v.VpcId }).(pulumi.StringPtrOutput)
+}
+
+type RegistryEnterpriseInstanceInstanceEndpointLinkedVpcArrayOutput struct{ *pulumi.OutputState }
+
+func (RegistryEnterpriseInstanceInstanceEndpointLinkedVpcArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]RegistryEnterpriseInstanceInstanceEndpointLinkedVpc)(nil)).Elem()
+}
+
+func (o RegistryEnterpriseInstanceInstanceEndpointLinkedVpcArrayOutput) ToRegistryEnterpriseInstanceInstanceEndpointLinkedVpcArrayOutput() RegistryEnterpriseInstanceInstanceEndpointLinkedVpcArrayOutput {
+	return o
+}
+
+func (o RegistryEnterpriseInstanceInstanceEndpointLinkedVpcArrayOutput) ToRegistryEnterpriseInstanceInstanceEndpointLinkedVpcArrayOutputWithContext(ctx context.Context) RegistryEnterpriseInstanceInstanceEndpointLinkedVpcArrayOutput {
+	return o
+}
+
+func (o RegistryEnterpriseInstanceInstanceEndpointLinkedVpcArrayOutput) Index(i pulumi.IntInput) RegistryEnterpriseInstanceInstanceEndpointLinkedVpcOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) RegistryEnterpriseInstanceInstanceEndpointLinkedVpc {
+		return vs[0].([]RegistryEnterpriseInstanceInstanceEndpointLinkedVpc)[vs[1].(int)]
+	}).(RegistryEnterpriseInstanceInstanceEndpointLinkedVpcOutput)
+}
+
 type RepoDomainList struct {
-	// Domain of internal endpoint, only in some regions.
+	// (String) Domain of internal endpoint, only in some regions.
 	Internal *string `pulumi:"internal"`
-	// Domain of public endpoint.
+	// (String) Domain of public endpoint.
 	Public *string `pulumi:"public"`
-	// Domain of vpc endpoint.
+	// (String) Domain of vpc endpoint.
 	Vpc *string `pulumi:"vpc"`
 }
 
@@ -1119,11 +1359,11 @@ type RepoDomainListInput interface {
 }
 
 type RepoDomainListArgs struct {
-	// Domain of internal endpoint, only in some regions.
+	// (String) Domain of internal endpoint, only in some regions.
 	Internal pulumi.StringPtrInput `pulumi:"internal"`
-	// Domain of public endpoint.
+	// (String) Domain of public endpoint.
 	Public pulumi.StringPtrInput `pulumi:"public"`
-	// Domain of vpc endpoint.
+	// (String) Domain of vpc endpoint.
 	Vpc pulumi.StringPtrInput `pulumi:"vpc"`
 }
 
@@ -1178,17 +1418,17 @@ func (o RepoDomainListOutput) ToRepoDomainListOutputWithContext(ctx context.Cont
 	return o
 }
 
-// Domain of internal endpoint, only in some regions.
+// (String) Domain of internal endpoint, only in some regions.
 func (o RepoDomainListOutput) Internal() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RepoDomainList) *string { return v.Internal }).(pulumi.StringPtrOutput)
 }
 
-// Domain of public endpoint.
+// (String) Domain of public endpoint.
 func (o RepoDomainListOutput) Public() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RepoDomainList) *string { return v.Public }).(pulumi.StringPtrOutput)
 }
 
-// Domain of vpc endpoint.
+// (String) Domain of vpc endpoint.
 func (o RepoDomainListOutput) Vpc() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RepoDomainList) *string { return v.Vpc }).(pulumi.StringPtrOutput)
 }
@@ -1329,33 +1569,33 @@ func (o StorageDomainRoutingRuleRouteArrayOutput) Index(i pulumi.IntInput) Stora
 }
 
 type GetArtifactLifecycleRulesRule struct {
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	ArtifactLifecycleRuleId string `pulumi:"artifactLifecycleRuleId"`
-	// Whether to execute automatically.
+	// (Bool) Whether to execute automatically.
 	Auto bool `pulumi:"auto"`
-	// Creation time.
+	// (Int) Creation time.
 	CreateTime int `pulumi:"createTime"`
-	// Activate the delete tag function.
+	// (Bool) Activate the delete tag function.
 	EnableDeleteTag bool `pulumi:"enableDeleteTag"`
-	// Open garbage collection.
+	// (Bool) Open garbage collection.
 	EnableDeleteUntaggedManifest bool `pulumi:"enableDeleteUntaggedManifest"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id string `pulumi:"id"`
 	// Instance ID
 	InstanceId string `pulumi:"instanceId"`
-	// Change time.
+	// (Int) Change time.
 	ModifiedTime int `pulumi:"modifiedTime"`
-	// Namespace name.
+	// (String) Namespace name.
 	NamespaceName string `pulumi:"namespaceName"`
-	// Repository Name.
+	// (String) Repository Name.
 	RepoName string `pulumi:"repoName"`
-	// Number of Retention Tags.
+	// (Int) Number of Retention Tags.
 	RetentionTagCount int `pulumi:"retentionTagCount"`
-	// Execution cycle.
+	// (String) Execution cycle.
 	ScheduleTime string `pulumi:"scheduleTime"`
-	// Scope of cleaning.
+	// (String) Scope of cleaning.
 	Scope string `pulumi:"scope"`
-	// Retain regular expressions for mirrored versions.
+	// (String) Retain regular expressions for mirrored versions.
 	TagRegexp string `pulumi:"tagRegexp"`
 }
 
@@ -1371,33 +1611,33 @@ type GetArtifactLifecycleRulesRuleInput interface {
 }
 
 type GetArtifactLifecycleRulesRuleArgs struct {
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	ArtifactLifecycleRuleId pulumi.StringInput `pulumi:"artifactLifecycleRuleId"`
-	// Whether to execute automatically.
+	// (Bool) Whether to execute automatically.
 	Auto pulumi.BoolInput `pulumi:"auto"`
-	// Creation time.
+	// (Int) Creation time.
 	CreateTime pulumi.IntInput `pulumi:"createTime"`
-	// Activate the delete tag function.
+	// (Bool) Activate the delete tag function.
 	EnableDeleteTag pulumi.BoolInput `pulumi:"enableDeleteTag"`
-	// Open garbage collection.
+	// (Bool) Open garbage collection.
 	EnableDeleteUntaggedManifest pulumi.BoolInput `pulumi:"enableDeleteUntaggedManifest"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id pulumi.StringInput `pulumi:"id"`
 	// Instance ID
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// Change time.
+	// (Int) Change time.
 	ModifiedTime pulumi.IntInput `pulumi:"modifiedTime"`
-	// Namespace name.
+	// (String) Namespace name.
 	NamespaceName pulumi.StringInput `pulumi:"namespaceName"`
-	// Repository Name.
+	// (String) Repository Name.
 	RepoName pulumi.StringInput `pulumi:"repoName"`
-	// Number of Retention Tags.
+	// (Int) Number of Retention Tags.
 	RetentionTagCount pulumi.IntInput `pulumi:"retentionTagCount"`
-	// Execution cycle.
+	// (String) Execution cycle.
 	ScheduleTime pulumi.StringInput `pulumi:"scheduleTime"`
-	// Scope of cleaning.
+	// (String) Scope of cleaning.
 	Scope pulumi.StringInput `pulumi:"scope"`
-	// Retain regular expressions for mirrored versions.
+	// (String) Retain regular expressions for mirrored versions.
 	TagRegexp pulumi.StringInput `pulumi:"tagRegexp"`
 }
 
@@ -1452,32 +1692,32 @@ func (o GetArtifactLifecycleRulesRuleOutput) ToGetArtifactLifecycleRulesRuleOutp
 	return o
 }
 
-// The first ID of the resource.
+// (String) The first ID of the resource.
 func (o GetArtifactLifecycleRulesRuleOutput) ArtifactLifecycleRuleId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetArtifactLifecycleRulesRule) string { return v.ArtifactLifecycleRuleId }).(pulumi.StringOutput)
 }
 
-// Whether to execute automatically.
+// (Bool) Whether to execute automatically.
 func (o GetArtifactLifecycleRulesRuleOutput) Auto() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetArtifactLifecycleRulesRule) bool { return v.Auto }).(pulumi.BoolOutput)
 }
 
-// Creation time.
+// (Int) Creation time.
 func (o GetArtifactLifecycleRulesRuleOutput) CreateTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetArtifactLifecycleRulesRule) int { return v.CreateTime }).(pulumi.IntOutput)
 }
 
-// Activate the delete tag function.
+// (Bool) Activate the delete tag function.
 func (o GetArtifactLifecycleRulesRuleOutput) EnableDeleteTag() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetArtifactLifecycleRulesRule) bool { return v.EnableDeleteTag }).(pulumi.BoolOutput)
 }
 
-// Open garbage collection.
+// (Bool) Open garbage collection.
 func (o GetArtifactLifecycleRulesRuleOutput) EnableDeleteUntaggedManifest() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetArtifactLifecycleRulesRule) bool { return v.EnableDeleteUntaggedManifest }).(pulumi.BoolOutput)
 }
 
-// The ID of the resource supplied above.
+// (String) The ID of the resource supplied above.
 func (o GetArtifactLifecycleRulesRuleOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetArtifactLifecycleRulesRule) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -1487,37 +1727,37 @@ func (o GetArtifactLifecycleRulesRuleOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetArtifactLifecycleRulesRule) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// Change time.
+// (Int) Change time.
 func (o GetArtifactLifecycleRulesRuleOutput) ModifiedTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetArtifactLifecycleRulesRule) int { return v.ModifiedTime }).(pulumi.IntOutput)
 }
 
-// Namespace name.
+// (String) Namespace name.
 func (o GetArtifactLifecycleRulesRuleOutput) NamespaceName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetArtifactLifecycleRulesRule) string { return v.NamespaceName }).(pulumi.StringOutput)
 }
 
-// Repository Name.
+// (String) Repository Name.
 func (o GetArtifactLifecycleRulesRuleOutput) RepoName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetArtifactLifecycleRulesRule) string { return v.RepoName }).(pulumi.StringOutput)
 }
 
-// Number of Retention Tags.
+// (Int) Number of Retention Tags.
 func (o GetArtifactLifecycleRulesRuleOutput) RetentionTagCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetArtifactLifecycleRulesRule) int { return v.RetentionTagCount }).(pulumi.IntOutput)
 }
 
-// Execution cycle.
+// (String) Execution cycle.
 func (o GetArtifactLifecycleRulesRuleOutput) ScheduleTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetArtifactLifecycleRulesRule) string { return v.ScheduleTime }).(pulumi.StringOutput)
 }
 
-// Scope of cleaning.
+// (String) Scope of cleaning.
 func (o GetArtifactLifecycleRulesRuleOutput) Scope() pulumi.StringOutput {
 	return o.ApplyT(func(v GetArtifactLifecycleRulesRule) string { return v.Scope }).(pulumi.StringOutput)
 }
 
-// Retain regular expressions for mirrored versions.
+// (String) Retain regular expressions for mirrored versions.
 func (o GetArtifactLifecycleRulesRuleOutput) TagRegexp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetArtifactLifecycleRulesRule) string { return v.TagRegexp }).(pulumi.StringOutput)
 }
@@ -1543,39 +1783,39 @@ func (o GetArtifactLifecycleRulesRuleArrayOutput) Index(i pulumi.IntInput) GetAr
 }
 
 type GetArtifactSubscriptionRulesRule struct {
-	// Whether to enable acceleration.
+	// (Bool) Whether to enable acceleration.
 	Accelerate bool `pulumi:"accelerate"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	ArtifactSubscriptionRuleId string `pulumi:"artifactSubscriptionRuleId"`
-	// Creation time.
+	// (String) Creation time.
 	CreateTime string `pulumi:"createTime"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id string `pulumi:"id"`
 	// Instance ID
 	InstanceId string `pulumi:"instanceId"`
-	// Modification time.
+	// (String) Modification time.
 	ModifiedTime string `pulumi:"modifiedTime"`
 	// Namespace name
 	NamespaceName string `pulumi:"namespaceName"`
-	// Whether to override existing tags.
+	// (Bool) Whether to override existing tags.
 	Override bool `pulumi:"override"`
-	// Subscription platform list.
+	// (List) Subscription platform list.
 	Platforms []string `pulumi:"platforms"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The region ID of the resource.
+	// (String) The region ID of the resource.
 	RegionId string `pulumi:"regionId"`
 	// Repository name
 	RepoName string `pulumi:"repoName"`
-	// Source domain.
+	// (String) Source domain.
 	SourceDomain string `pulumi:"sourceDomain"`
-	// Source namespace name.
+	// (String) Source namespace name.
 	SourceNamespaceName string `pulumi:"sourceNamespaceName"`
-	// Source image registry provider, e.
+	// (String) Source image registry provider, e.
 	SourceProvider string `pulumi:"sourceProvider"`
-	// Source repository name.
+	// (String) Source repository name.
 	SourceRepoName string `pulumi:"sourceRepoName"`
-	// Number of tags to subscribe.
+	// (Int) Number of tags to subscribe.
 	TagCount int `pulumi:"tagCount"`
-	// Regular expression for subscribing tags.
+	// (String) Regular expression for subscribing tags.
 	TagRegexp string `pulumi:"tagRegexp"`
 }
 
@@ -1591,39 +1831,39 @@ type GetArtifactSubscriptionRulesRuleInput interface {
 }
 
 type GetArtifactSubscriptionRulesRuleArgs struct {
-	// Whether to enable acceleration.
+	// (Bool) Whether to enable acceleration.
 	Accelerate pulumi.BoolInput `pulumi:"accelerate"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	ArtifactSubscriptionRuleId pulumi.StringInput `pulumi:"artifactSubscriptionRuleId"`
-	// Creation time.
+	// (String) Creation time.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id pulumi.StringInput `pulumi:"id"`
 	// Instance ID
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// Modification time.
+	// (String) Modification time.
 	ModifiedTime pulumi.StringInput `pulumi:"modifiedTime"`
 	// Namespace name
 	NamespaceName pulumi.StringInput `pulumi:"namespaceName"`
-	// Whether to override existing tags.
+	// (Bool) Whether to override existing tags.
 	Override pulumi.BoolInput `pulumi:"override"`
-	// Subscription platform list.
+	// (List) Subscription platform list.
 	Platforms pulumi.StringArrayInput `pulumi:"platforms"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The region ID of the resource.
+	// (String) The region ID of the resource.
 	RegionId pulumi.StringInput `pulumi:"regionId"`
 	// Repository name
 	RepoName pulumi.StringInput `pulumi:"repoName"`
-	// Source domain.
+	// (String) Source domain.
 	SourceDomain pulumi.StringInput `pulumi:"sourceDomain"`
-	// Source namespace name.
+	// (String) Source namespace name.
 	SourceNamespaceName pulumi.StringInput `pulumi:"sourceNamespaceName"`
-	// Source image registry provider, e.
+	// (String) Source image registry provider, e.
 	SourceProvider pulumi.StringInput `pulumi:"sourceProvider"`
-	// Source repository name.
+	// (String) Source repository name.
 	SourceRepoName pulumi.StringInput `pulumi:"sourceRepoName"`
-	// Number of tags to subscribe.
+	// (Int) Number of tags to subscribe.
 	TagCount pulumi.IntInput `pulumi:"tagCount"`
-	// Regular expression for subscribing tags.
+	// (String) Regular expression for subscribing tags.
 	TagRegexp pulumi.StringInput `pulumi:"tagRegexp"`
 }
 
@@ -1678,22 +1918,22 @@ func (o GetArtifactSubscriptionRulesRuleOutput) ToGetArtifactSubscriptionRulesRu
 	return o
 }
 
-// Whether to enable acceleration.
+// (Bool) Whether to enable acceleration.
 func (o GetArtifactSubscriptionRulesRuleOutput) Accelerate() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetArtifactSubscriptionRulesRule) bool { return v.Accelerate }).(pulumi.BoolOutput)
 }
 
-// The first ID of the resource.
+// (String) The first ID of the resource.
 func (o GetArtifactSubscriptionRulesRuleOutput) ArtifactSubscriptionRuleId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetArtifactSubscriptionRulesRule) string { return v.ArtifactSubscriptionRuleId }).(pulumi.StringOutput)
 }
 
-// Creation time.
+// (String) Creation time.
 func (o GetArtifactSubscriptionRulesRuleOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetArtifactSubscriptionRulesRule) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The ID of the resource supplied above.
+// (String) The ID of the resource supplied above.
 func (o GetArtifactSubscriptionRulesRuleOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetArtifactSubscriptionRulesRule) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -1703,7 +1943,7 @@ func (o GetArtifactSubscriptionRulesRuleOutput) InstanceId() pulumi.StringOutput
 	return o.ApplyT(func(v GetArtifactSubscriptionRulesRule) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// Modification time.
+// (String) Modification time.
 func (o GetArtifactSubscriptionRulesRuleOutput) ModifiedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetArtifactSubscriptionRulesRule) string { return v.ModifiedTime }).(pulumi.StringOutput)
 }
@@ -1713,17 +1953,17 @@ func (o GetArtifactSubscriptionRulesRuleOutput) NamespaceName() pulumi.StringOut
 	return o.ApplyT(func(v GetArtifactSubscriptionRulesRule) string { return v.NamespaceName }).(pulumi.StringOutput)
 }
 
-// Whether to override existing tags.
+// (Bool) Whether to override existing tags.
 func (o GetArtifactSubscriptionRulesRuleOutput) Override() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetArtifactSubscriptionRulesRule) bool { return v.Override }).(pulumi.BoolOutput)
 }
 
-// Subscription platform list.
+// (List) Subscription platform list.
 func (o GetArtifactSubscriptionRulesRuleOutput) Platforms() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetArtifactSubscriptionRulesRule) []string { return v.Platforms }).(pulumi.StringArrayOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The region ID of the resource.
+// (String) The region ID of the resource.
 func (o GetArtifactSubscriptionRulesRuleOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetArtifactSubscriptionRulesRule) string { return v.RegionId }).(pulumi.StringOutput)
 }
@@ -1733,32 +1973,32 @@ func (o GetArtifactSubscriptionRulesRuleOutput) RepoName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetArtifactSubscriptionRulesRule) string { return v.RepoName }).(pulumi.StringOutput)
 }
 
-// Source domain.
+// (String) Source domain.
 func (o GetArtifactSubscriptionRulesRuleOutput) SourceDomain() pulumi.StringOutput {
 	return o.ApplyT(func(v GetArtifactSubscriptionRulesRule) string { return v.SourceDomain }).(pulumi.StringOutput)
 }
 
-// Source namespace name.
+// (String) Source namespace name.
 func (o GetArtifactSubscriptionRulesRuleOutput) SourceNamespaceName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetArtifactSubscriptionRulesRule) string { return v.SourceNamespaceName }).(pulumi.StringOutput)
 }
 
-// Source image registry provider, e.
+// (String) Source image registry provider, e.
 func (o GetArtifactSubscriptionRulesRuleOutput) SourceProvider() pulumi.StringOutput {
 	return o.ApplyT(func(v GetArtifactSubscriptionRulesRule) string { return v.SourceProvider }).(pulumi.StringOutput)
 }
 
-// Source repository name.
+// (String) Source repository name.
 func (o GetArtifactSubscriptionRulesRuleOutput) SourceRepoName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetArtifactSubscriptionRulesRule) string { return v.SourceRepoName }).(pulumi.StringOutput)
 }
 
-// Number of tags to subscribe.
+// (Int) Number of tags to subscribe.
 func (o GetArtifactSubscriptionRulesRuleOutput) TagCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetArtifactSubscriptionRulesRule) int { return v.TagCount }).(pulumi.IntOutput)
 }
 
-// Regular expression for subscribing tags.
+// (String) Regular expression for subscribing tags.
 func (o GetArtifactSubscriptionRulesRuleOutput) TagRegexp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetArtifactSubscriptionRulesRule) string { return v.TagRegexp }).(pulumi.StringOutput)
 }
@@ -1786,23 +2026,23 @@ func (o GetArtifactSubscriptionRulesRuleArrayOutput) Index(i pulumi.IntInput) Ge
 type GetChainsChain struct {
 	// The configuration of delivery chain.
 	ChainConfigs []GetChainsChainChainConfig `pulumi:"chainConfigs"`
-	// The ID of delivery chain.
+	// (String) The ID of delivery chain.
 	ChainId string `pulumi:"chainId"`
-	// The name of delivery chain.
+	// (String) The name of delivery chain.
 	ChainName string `pulumi:"chainName"`
-	// The creation time of delivery chain.
+	// (String) The creation time of delivery chain.
 	CreateTime string `pulumi:"createTime"`
-	// The description of delivery chain.
+	// (String) The description of delivery chain.
 	Description string `pulumi:"description"`
-	// The resource ID of the delivery chain. The value formats as `<instance_id>:<chain_id>`.
+	// (String) The resource ID of the delivery chain. The value formats as `<instance_id>:<chain_id>`.
 	Id string `pulumi:"id"`
 	// The ID of CR Enterprise Edition instance.
 	InstanceId string `pulumi:"instanceId"`
-	// The modification time of delivery chain description.
+	// (String) The modification time of delivery chain description.
 	ModifiedTime string `pulumi:"modifiedTime"`
-	// Delivery chain scope ID.
+	// (String) Delivery chain scope ID.
 	ScopeId string `pulumi:"scopeId"`
-	// Delivery chain scope type.
+	// (String) Delivery chain scope type.
 	ScopeType string `pulumi:"scopeType"`
 }
 
@@ -1820,23 +2060,23 @@ type GetChainsChainInput interface {
 type GetChainsChainArgs struct {
 	// The configuration of delivery chain.
 	ChainConfigs GetChainsChainChainConfigArrayInput `pulumi:"chainConfigs"`
-	// The ID of delivery chain.
+	// (String) The ID of delivery chain.
 	ChainId pulumi.StringInput `pulumi:"chainId"`
-	// The name of delivery chain.
+	// (String) The name of delivery chain.
 	ChainName pulumi.StringInput `pulumi:"chainName"`
-	// The creation time of delivery chain.
+	// (String) The creation time of delivery chain.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The description of delivery chain.
+	// (String) The description of delivery chain.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The resource ID of the delivery chain. The value formats as `<instance_id>:<chain_id>`.
+	// (String) The resource ID of the delivery chain. The value formats as `<instance_id>:<chain_id>`.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The ID of CR Enterprise Edition instance.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// The modification time of delivery chain description.
+	// (String) The modification time of delivery chain description.
 	ModifiedTime pulumi.StringInput `pulumi:"modifiedTime"`
-	// Delivery chain scope ID.
+	// (String) Delivery chain scope ID.
 	ScopeId pulumi.StringInput `pulumi:"scopeId"`
-	// Delivery chain scope type.
+	// (String) Delivery chain scope type.
 	ScopeType pulumi.StringInput `pulumi:"scopeType"`
 }
 
@@ -1896,27 +2136,27 @@ func (o GetChainsChainOutput) ChainConfigs() GetChainsChainChainConfigArrayOutpu
 	return o.ApplyT(func(v GetChainsChain) []GetChainsChainChainConfig { return v.ChainConfigs }).(GetChainsChainChainConfigArrayOutput)
 }
 
-// The ID of delivery chain.
+// (String) The ID of delivery chain.
 func (o GetChainsChainOutput) ChainId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetChainsChain) string { return v.ChainId }).(pulumi.StringOutput)
 }
 
-// The name of delivery chain.
+// (String) The name of delivery chain.
 func (o GetChainsChainOutput) ChainName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetChainsChain) string { return v.ChainName }).(pulumi.StringOutput)
 }
 
-// The creation time of delivery chain.
+// (String) The creation time of delivery chain.
 func (o GetChainsChainOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetChainsChain) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The description of delivery chain.
+// (String) The description of delivery chain.
 func (o GetChainsChainOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetChainsChain) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The resource ID of the delivery chain. The value formats as `<instance_id>:<chain_id>`.
+// (String) The resource ID of the delivery chain. The value formats as `<instance_id>:<chain_id>`.
 func (o GetChainsChainOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetChainsChain) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -1926,17 +2166,17 @@ func (o GetChainsChainOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetChainsChain) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The modification time of delivery chain description.
+// (String) The modification time of delivery chain description.
 func (o GetChainsChainOutput) ModifiedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetChainsChain) string { return v.ModifiedTime }).(pulumi.StringOutput)
 }
 
-// Delivery chain scope ID.
+// (String) Delivery chain scope ID.
 func (o GetChainsChainOutput) ScopeId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetChainsChain) string { return v.ScopeId }).(pulumi.StringOutput)
 }
 
-// Delivery chain scope type.
+// (String) Delivery chain scope type.
 func (o GetChainsChainOutput) ScopeType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetChainsChain) string { return v.ScopeType }).(pulumi.StringOutput)
 }
@@ -2068,11 +2308,11 @@ func (o GetChainsChainChainConfigArrayOutput) Index(i pulumi.IntInput) GetChains
 }
 
 type GetChainsChainChainConfigNode struct {
-	// Whether to enable the delivery chain node. Valid values: `true`, `false`.
+	// (Bool) Whether to enable the delivery chain node. Valid values: `true`, `false`.
 	Enable bool `pulumi:"enable"`
 	// The configuration of delivery chain node.
 	NodeConfigs []GetChainsChainChainConfigNodeNodeConfig `pulumi:"nodeConfigs"`
-	// The name of delivery chain node.
+	// (String) The name of delivery chain node.
 	NodeName string `pulumi:"nodeName"`
 }
 
@@ -2088,11 +2328,11 @@ type GetChainsChainChainConfigNodeInput interface {
 }
 
 type GetChainsChainChainConfigNodeArgs struct {
-	// Whether to enable the delivery chain node. Valid values: `true`, `false`.
+	// (Bool) Whether to enable the delivery chain node. Valid values: `true`, `false`.
 	Enable pulumi.BoolInput `pulumi:"enable"`
 	// The configuration of delivery chain node.
 	NodeConfigs GetChainsChainChainConfigNodeNodeConfigArrayInput `pulumi:"nodeConfigs"`
-	// The name of delivery chain node.
+	// (String) The name of delivery chain node.
 	NodeName pulumi.StringInput `pulumi:"nodeName"`
 }
 
@@ -2147,7 +2387,7 @@ func (o GetChainsChainChainConfigNodeOutput) ToGetChainsChainChainConfigNodeOutp
 	return o
 }
 
-// Whether to enable the delivery chain node. Valid values: `true`, `false`.
+// (Bool) Whether to enable the delivery chain node. Valid values: `true`, `false`.
 func (o GetChainsChainChainConfigNodeOutput) Enable() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetChainsChainChainConfigNode) bool { return v.Enable }).(pulumi.BoolOutput)
 }
@@ -2157,7 +2397,7 @@ func (o GetChainsChainChainConfigNodeOutput) NodeConfigs() GetChainsChainChainCo
 	return o.ApplyT(func(v GetChainsChainChainConfigNode) []GetChainsChainChainConfigNodeNodeConfig { return v.NodeConfigs }).(GetChainsChainChainConfigNodeNodeConfigArrayOutput)
 }
 
-// The name of delivery chain node.
+// (String) The name of delivery chain node.
 func (o GetChainsChainChainConfigNodeOutput) NodeName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetChainsChainChainConfigNode) string { return v.NodeName }).(pulumi.StringOutput)
 }
@@ -2183,7 +2423,7 @@ func (o GetChainsChainChainConfigNodeArrayOutput) Index(i pulumi.IntInput) GetCh
 }
 
 type GetChainsChainChainConfigNodeNodeConfig struct {
-	// Blocking rules for scanning nodes in delivery chain nodes. **Note:** When `nodeName` is `VULNERABILITY_SCANNING`, the parameters in `denyPolicy` need to be filled in.
+	// Blocking rules for scanning nodes in delivery chain nodes.
 	DenyPolicies []GetChainsChainChainConfigNodeNodeConfigDenyPolicy `pulumi:"denyPolicies"`
 }
 
@@ -2199,7 +2439,7 @@ type GetChainsChainChainConfigNodeNodeConfigInput interface {
 }
 
 type GetChainsChainChainConfigNodeNodeConfigArgs struct {
-	// Blocking rules for scanning nodes in delivery chain nodes. **Note:** When `nodeName` is `VULNERABILITY_SCANNING`, the parameters in `denyPolicy` need to be filled in.
+	// Blocking rules for scanning nodes in delivery chain nodes.
 	DenyPolicies GetChainsChainChainConfigNodeNodeConfigDenyPolicyArrayInput `pulumi:"denyPolicies"`
 }
 
@@ -2254,7 +2494,7 @@ func (o GetChainsChainChainConfigNodeNodeConfigOutput) ToGetChainsChainChainConf
 	return o
 }
 
-// Blocking rules for scanning nodes in delivery chain nodes. **Note:** When `nodeName` is `VULNERABILITY_SCANNING`, the parameters in `denyPolicy` need to be filled in.
+// Blocking rules for scanning nodes in delivery chain nodes.
 func (o GetChainsChainChainConfigNodeNodeConfigOutput) DenyPolicies() GetChainsChainChainConfigNodeNodeConfigDenyPolicyArrayOutput {
 	return o.ApplyT(func(v GetChainsChainChainConfigNodeNodeConfig) []GetChainsChainChainConfigNodeNodeConfigDenyPolicy {
 		return v.DenyPolicies
@@ -2282,13 +2522,13 @@ func (o GetChainsChainChainConfigNodeNodeConfigArrayOutput) Index(i pulumi.IntIn
 }
 
 type GetChainsChainChainConfigNodeNodeConfigDenyPolicy struct {
-	// The action of trigger blocking. Valid values: `BLOCK`, `BLOCK_RETAG`, `BLOCK_DELETE_TAG`. While `Block` means block the delivery chain from continuing to execute, `BLOCK_RETAG` means block overwriting push image tag, `BLOCK_DELETE_TAG` means block deletion of mirror tags.
+	// (Optional, String) The action of trigger blocking. Valid values: `BLOCK`, `BLOCK_RETAG`, `BLOCK_DELETE_TAG`. While `Block` means block the delivery chain from continuing to execute, `BLOCK_RETAG` means block overwriting push image tag, `BLOCK_DELETE_TAG` means block deletion of mirror tags.
 	Action *string `pulumi:"action"`
-	// The count of scanning vulnerabilities that triggers blocking.
+	// (String) The count of scanning vulnerabilities that triggers blocking.
 	IssueCount string `pulumi:"issueCount"`
-	// The level of scanning vulnerability that triggers blocking. Valid values: `LOW`, `MEDIUM`, `HIGH`, `UNKNOWN`.
+	// (String) The level of scanning vulnerability that triggers blocking. Valid values: `LOW`, `MEDIUM`, `HIGH`, `UNKNOWN`.
 	IssueLevel string `pulumi:"issueLevel"`
-	// The logic of trigger blocking. Valid values: `AND`, `OR`.
+	// (String) The logic of trigger blocking. Valid values: `AND`, `OR`.
 	Logic string `pulumi:"logic"`
 }
 
@@ -2304,13 +2544,13 @@ type GetChainsChainChainConfigNodeNodeConfigDenyPolicyInput interface {
 }
 
 type GetChainsChainChainConfigNodeNodeConfigDenyPolicyArgs struct {
-	// The action of trigger blocking. Valid values: `BLOCK`, `BLOCK_RETAG`, `BLOCK_DELETE_TAG`. While `Block` means block the delivery chain from continuing to execute, `BLOCK_RETAG` means block overwriting push image tag, `BLOCK_DELETE_TAG` means block deletion of mirror tags.
+	// (Optional, String) The action of trigger blocking. Valid values: `BLOCK`, `BLOCK_RETAG`, `BLOCK_DELETE_TAG`. While `Block` means block the delivery chain from continuing to execute, `BLOCK_RETAG` means block overwriting push image tag, `BLOCK_DELETE_TAG` means block deletion of mirror tags.
 	Action pulumi.StringPtrInput `pulumi:"action"`
-	// The count of scanning vulnerabilities that triggers blocking.
+	// (String) The count of scanning vulnerabilities that triggers blocking.
 	IssueCount pulumi.StringInput `pulumi:"issueCount"`
-	// The level of scanning vulnerability that triggers blocking. Valid values: `LOW`, `MEDIUM`, `HIGH`, `UNKNOWN`.
+	// (String) The level of scanning vulnerability that triggers blocking. Valid values: `LOW`, `MEDIUM`, `HIGH`, `UNKNOWN`.
 	IssueLevel pulumi.StringInput `pulumi:"issueLevel"`
-	// The logic of trigger blocking. Valid values: `AND`, `OR`.
+	// (String) The logic of trigger blocking. Valid values: `AND`, `OR`.
 	Logic pulumi.StringInput `pulumi:"logic"`
 }
 
@@ -2365,22 +2605,22 @@ func (o GetChainsChainChainConfigNodeNodeConfigDenyPolicyOutput) ToGetChainsChai
 	return o
 }
 
-// The action of trigger blocking. Valid values: `BLOCK`, `BLOCK_RETAG`, `BLOCK_DELETE_TAG`. While `Block` means block the delivery chain from continuing to execute, `BLOCK_RETAG` means block overwriting push image tag, `BLOCK_DELETE_TAG` means block deletion of mirror tags.
+// (Optional, String) The action of trigger blocking. Valid values: `BLOCK`, `BLOCK_RETAG`, `BLOCK_DELETE_TAG`. While `Block` means block the delivery chain from continuing to execute, `BLOCK_RETAG` means block overwriting push image tag, `BLOCK_DELETE_TAG` means block deletion of mirror tags.
 func (o GetChainsChainChainConfigNodeNodeConfigDenyPolicyOutput) Action() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetChainsChainChainConfigNodeNodeConfigDenyPolicy) *string { return v.Action }).(pulumi.StringPtrOutput)
 }
 
-// The count of scanning vulnerabilities that triggers blocking.
+// (String) The count of scanning vulnerabilities that triggers blocking.
 func (o GetChainsChainChainConfigNodeNodeConfigDenyPolicyOutput) IssueCount() pulumi.StringOutput {
 	return o.ApplyT(func(v GetChainsChainChainConfigNodeNodeConfigDenyPolicy) string { return v.IssueCount }).(pulumi.StringOutput)
 }
 
-// The level of scanning vulnerability that triggers blocking. Valid values: `LOW`, `MEDIUM`, `HIGH`, `UNKNOWN`.
+// (String) The level of scanning vulnerability that triggers blocking. Valid values: `LOW`, `MEDIUM`, `HIGH`, `UNKNOWN`.
 func (o GetChainsChainChainConfigNodeNodeConfigDenyPolicyOutput) IssueLevel() pulumi.StringOutput {
 	return o.ApplyT(func(v GetChainsChainChainConfigNodeNodeConfigDenyPolicy) string { return v.IssueLevel }).(pulumi.StringOutput)
 }
 
-// The logic of trigger blocking. Valid values: `AND`, `OR`.
+// (String) The logic of trigger blocking. Valid values: `AND`, `OR`.
 func (o GetChainsChainChainConfigNodeNodeConfigDenyPolicyOutput) Logic() pulumi.StringOutput {
 	return o.ApplyT(func(v GetChainsChainChainConfigNodeNodeConfigDenyPolicy) string { return v.Logic }).(pulumi.StringOutput)
 }
@@ -2512,7 +2752,7 @@ func (o GetChainsChainChainConfigRouterArrayOutput) Index(i pulumi.IntInput) Get
 }
 
 type GetChainsChainChainConfigRouterFrom struct {
-	// The name of delivery chain node.
+	// (String) The name of delivery chain node.
 	NodeName string `pulumi:"nodeName"`
 }
 
@@ -2528,7 +2768,7 @@ type GetChainsChainChainConfigRouterFromInput interface {
 }
 
 type GetChainsChainChainConfigRouterFromArgs struct {
-	// The name of delivery chain node.
+	// (String) The name of delivery chain node.
 	NodeName pulumi.StringInput `pulumi:"nodeName"`
 }
 
@@ -2583,7 +2823,7 @@ func (o GetChainsChainChainConfigRouterFromOutput) ToGetChainsChainChainConfigRo
 	return o
 }
 
-// The name of delivery chain node.
+// (String) The name of delivery chain node.
 func (o GetChainsChainChainConfigRouterFromOutput) NodeName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetChainsChainChainConfigRouterFrom) string { return v.NodeName }).(pulumi.StringOutput)
 }
@@ -2609,7 +2849,7 @@ func (o GetChainsChainChainConfigRouterFromArrayOutput) Index(i pulumi.IntInput)
 }
 
 type GetChainsChainChainConfigRouterTo struct {
-	// The name of delivery chain node.
+	// (String) The name of delivery chain node.
 	NodeName string `pulumi:"nodeName"`
 }
 
@@ -2625,7 +2865,7 @@ type GetChainsChainChainConfigRouterToInput interface {
 }
 
 type GetChainsChainChainConfigRouterToArgs struct {
-	// The name of delivery chain node.
+	// (String) The name of delivery chain node.
 	NodeName pulumi.StringInput `pulumi:"nodeName"`
 }
 
@@ -2680,7 +2920,7 @@ func (o GetChainsChainChainConfigRouterToOutput) ToGetChainsChainChainConfigRout
 	return o
 }
 
-// The name of delivery chain node.
+// (String) The name of delivery chain node.
 func (o GetChainsChainChainConfigRouterToOutput) NodeName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetChainsChainChainConfigRouterTo) string { return v.NodeName }).(pulumi.StringOutput)
 }
@@ -2706,17 +2946,17 @@ func (o GetChainsChainChainConfigRouterToArrayOutput) Index(i pulumi.IntInput) G
 }
 
 type GetChartNamespacesNamespace struct {
-	// Indicates whether a repository is automatically created when an image is pushed to the namespace.
+	// (Bool) Indicates whether a repository is automatically created when an image is pushed to the namespace.
 	AutoCreateRepo bool `pulumi:"autoCreateRepo"`
-	// The ID of the namespace.
+	// (String) The ID of the namespace.
 	ChartNamespaceId string `pulumi:"chartNamespaceId"`
-	// The default repository type. Valid values: `PUBLIC`,`PRIVATE`.
+	// (String) The default repository type. Valid values: `PUBLIC`,`PRIVATE`.
 	DefaultRepoType string `pulumi:"defaultRepoType"`
-	// The ID of the Chart Namespace.
+	// (String) The ID of the Chart Namespace.
 	Id string `pulumi:"id"`
-	// The ID of the namespace.
+	// The ID of the Container Registry instance.
 	InstanceId string `pulumi:"instanceId"`
-	// The name of the namespace.
+	// (String) The name of the namespace.
 	NamespaceName string `pulumi:"namespaceName"`
 }
 
@@ -2732,17 +2972,17 @@ type GetChartNamespacesNamespaceInput interface {
 }
 
 type GetChartNamespacesNamespaceArgs struct {
-	// Indicates whether a repository is automatically created when an image is pushed to the namespace.
+	// (Bool) Indicates whether a repository is automatically created when an image is pushed to the namespace.
 	AutoCreateRepo pulumi.BoolInput `pulumi:"autoCreateRepo"`
-	// The ID of the namespace.
+	// (String) The ID of the namespace.
 	ChartNamespaceId pulumi.StringInput `pulumi:"chartNamespaceId"`
-	// The default repository type. Valid values: `PUBLIC`,`PRIVATE`.
+	// (String) The default repository type. Valid values: `PUBLIC`,`PRIVATE`.
 	DefaultRepoType pulumi.StringInput `pulumi:"defaultRepoType"`
-	// The ID of the Chart Namespace.
+	// (String) The ID of the Chart Namespace.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of the namespace.
+	// The ID of the Container Registry instance.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// The name of the namespace.
+	// (String) The name of the namespace.
 	NamespaceName pulumi.StringInput `pulumi:"namespaceName"`
 }
 
@@ -2797,32 +3037,32 @@ func (o GetChartNamespacesNamespaceOutput) ToGetChartNamespacesNamespaceOutputWi
 	return o
 }
 
-// Indicates whether a repository is automatically created when an image is pushed to the namespace.
+// (Bool) Indicates whether a repository is automatically created when an image is pushed to the namespace.
 func (o GetChartNamespacesNamespaceOutput) AutoCreateRepo() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetChartNamespacesNamespace) bool { return v.AutoCreateRepo }).(pulumi.BoolOutput)
 }
 
-// The ID of the namespace.
+// (String) The ID of the namespace.
 func (o GetChartNamespacesNamespaceOutput) ChartNamespaceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetChartNamespacesNamespace) string { return v.ChartNamespaceId }).(pulumi.StringOutput)
 }
 
-// The default repository type. Valid values: `PUBLIC`,`PRIVATE`.
+// (String) The default repository type. Valid values: `PUBLIC`,`PRIVATE`.
 func (o GetChartNamespacesNamespaceOutput) DefaultRepoType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetChartNamespacesNamespace) string { return v.DefaultRepoType }).(pulumi.StringOutput)
 }
 
-// The ID of the Chart Namespace.
+// (String) The ID of the Chart Namespace.
 func (o GetChartNamespacesNamespaceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetChartNamespacesNamespace) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the namespace.
+// The ID of the Container Registry instance.
 func (o GetChartNamespacesNamespaceOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetChartNamespacesNamespace) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The name of the namespace.
+// (String) The name of the namespace.
 func (o GetChartNamespacesNamespaceOutput) NamespaceName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetChartNamespacesNamespace) string { return v.NamespaceName }).(pulumi.StringOutput)
 }
@@ -2848,21 +3088,21 @@ func (o GetChartNamespacesNamespaceArrayOutput) Index(i pulumi.IntInput) GetChar
 }
 
 type GetChartRepositoriesRepository struct {
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	ChartRepositoryId string `pulumi:"chartRepositoryId"`
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime string `pulumi:"createTime"`
-	// The ID of the Chart Repository.
+	// (String) The ID of the Chart Repository.
 	Id string `pulumi:"id"`
-	// The ID of the Container Registry instance.
+	// InstanceId.
 	InstanceId string `pulumi:"instanceId"`
-	// The name of the repository.
+	// (String) The name of the repository.
 	RepoName string `pulumi:"repoName"`
-	// The namespace to which the repository belongs.
+	// (String) The namespace to which the repository belongs.
 	RepoNamespaceName string `pulumi:"repoNamespaceName"`
-	// The type of the repository. Valid values: `PUBLIC`,`PRIVATE`.
+	// (String) The type of the repository. Valid values: `PUBLIC`,`PRIVATE`.
 	RepoType string `pulumi:"repoType"`
-	// The summary about the repository.
+	// (String) The summary about the repository.
 	Summary string `pulumi:"summary"`
 }
 
@@ -2878,21 +3118,21 @@ type GetChartRepositoriesRepositoryInput interface {
 }
 
 type GetChartRepositoriesRepositoryArgs struct {
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	ChartRepositoryId pulumi.StringInput `pulumi:"chartRepositoryId"`
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The ID of the Chart Repository.
+	// (String) The ID of the Chart Repository.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of the Container Registry instance.
+	// InstanceId.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// The name of the repository.
+	// (String) The name of the repository.
 	RepoName pulumi.StringInput `pulumi:"repoName"`
-	// The namespace to which the repository belongs.
+	// (String) The namespace to which the repository belongs.
 	RepoNamespaceName pulumi.StringInput `pulumi:"repoNamespaceName"`
-	// The type of the repository. Valid values: `PUBLIC`,`PRIVATE`.
+	// (String) The type of the repository. Valid values: `PUBLIC`,`PRIVATE`.
 	RepoType pulumi.StringInput `pulumi:"repoType"`
-	// The summary about the repository.
+	// (String) The summary about the repository.
 	Summary pulumi.StringInput `pulumi:"summary"`
 }
 
@@ -2947,42 +3187,42 @@ func (o GetChartRepositoriesRepositoryOutput) ToGetChartRepositoriesRepositoryOu
 	return o
 }
 
-// The first ID of the resource.
+// (String) The first ID of the resource.
 func (o GetChartRepositoriesRepositoryOutput) ChartRepositoryId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetChartRepositoriesRepository) string { return v.ChartRepositoryId }).(pulumi.StringOutput)
 }
 
-// The creation time of the resource.
+// (String) The creation time of the resource.
 func (o GetChartRepositoriesRepositoryOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetChartRepositoriesRepository) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The ID of the Chart Repository.
+// (String) The ID of the Chart Repository.
 func (o GetChartRepositoriesRepositoryOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetChartRepositoriesRepository) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the Container Registry instance.
+// InstanceId.
 func (o GetChartRepositoriesRepositoryOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetChartRepositoriesRepository) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The name of the repository.
+// (String) The name of the repository.
 func (o GetChartRepositoriesRepositoryOutput) RepoName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetChartRepositoriesRepository) string { return v.RepoName }).(pulumi.StringOutput)
 }
 
-// The namespace to which the repository belongs.
+// (String) The namespace to which the repository belongs.
 func (o GetChartRepositoriesRepositoryOutput) RepoNamespaceName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetChartRepositoriesRepository) string { return v.RepoNamespaceName }).(pulumi.StringOutput)
 }
 
-// The type of the repository. Valid values: `PUBLIC`,`PRIVATE`.
+// (String) The type of the repository. Valid values: `PUBLIC`,`PRIVATE`.
 func (o GetChartRepositoriesRepositoryOutput) RepoType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetChartRepositoriesRepository) string { return v.RepoType }).(pulumi.StringOutput)
 }
 
-// The summary about the repository.
+// (String) The summary about the repository.
 func (o GetChartRepositoriesRepositoryOutput) Summary() pulumi.StringOutput {
 	return o.ApplyT(func(v GetChartRepositoriesRepository) string { return v.Summary }).(pulumi.StringOutput)
 }
@@ -3008,13 +3248,13 @@ func (o GetChartRepositoriesRepositoryArrayOutput) Index(i pulumi.IntInput) GetC
 }
 
 type GetEndpointAclPoliciesPolicy struct {
-	// The description of the entry.
+	// (String) The description of the entry.
 	Description string `pulumi:"description"`
 	// The type of endpoint. Valid values: `internet`, `Internet`. The value is normalized to lowercase `internet` in the attributes.
 	EndpointType string `pulumi:"endpointType"`
-	// The IP segment that allowed to access.
+	// (String) The IP segment that allowed to access.
 	Entry string `pulumi:"entry"`
-	// The ID of the Endpoint Acl Policy.
+	// (String) The ID of the Endpoint Acl Policy.
 	Id string `pulumi:"id"`
 	// The ID of the CR Instance.
 	InstanceId string `pulumi:"instanceId"`
@@ -3032,13 +3272,13 @@ type GetEndpointAclPoliciesPolicyInput interface {
 }
 
 type GetEndpointAclPoliciesPolicyArgs struct {
-	// The description of the entry.
+	// (String) The description of the entry.
 	Description pulumi.StringInput `pulumi:"description"`
 	// The type of endpoint. Valid values: `internet`, `Internet`. The value is normalized to lowercase `internet` in the attributes.
 	EndpointType pulumi.StringInput `pulumi:"endpointType"`
-	// The IP segment that allowed to access.
+	// (String) The IP segment that allowed to access.
 	Entry pulumi.StringInput `pulumi:"entry"`
-	// The ID of the Endpoint Acl Policy.
+	// (String) The ID of the Endpoint Acl Policy.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The ID of the CR Instance.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
@@ -3095,7 +3335,7 @@ func (o GetEndpointAclPoliciesPolicyOutput) ToGetEndpointAclPoliciesPolicyOutput
 	return o
 }
 
-// The description of the entry.
+// (String) The description of the entry.
 func (o GetEndpointAclPoliciesPolicyOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEndpointAclPoliciesPolicy) string { return v.Description }).(pulumi.StringOutput)
 }
@@ -3105,12 +3345,12 @@ func (o GetEndpointAclPoliciesPolicyOutput) EndpointType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEndpointAclPoliciesPolicy) string { return v.EndpointType }).(pulumi.StringOutput)
 }
 
-// The IP segment that allowed to access.
+// (String) The IP segment that allowed to access.
 func (o GetEndpointAclPoliciesPolicyOutput) Entry() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEndpointAclPoliciesPolicy) string { return v.Entry }).(pulumi.StringOutput)
 }
 
-// The ID of the Endpoint Acl Policy.
+// (String) The ID of the Endpoint Acl Policy.
 func (o GetEndpointAclPoliciesPolicyOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEndpointAclPoliciesPolicy) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -3141,9 +3381,9 @@ func (o GetEndpointAclPoliciesPolicyArrayOutput) Index(i pulumi.IntInput) GetEnd
 }
 
 type GetInternetEndpointEntry struct {
-	// The comment of the entry.
+	// (String) The comment of the entry.
 	Comment string `pulumi:"comment"`
-	// The CIDR-formatted IP address range that is allowed to access.
+	// (String) The CIDR-formatted IP address range that is allowed to access.
 	Entry string `pulumi:"entry"`
 }
 
@@ -3159,9 +3399,9 @@ type GetInternetEndpointEntryInput interface {
 }
 
 type GetInternetEndpointEntryArgs struct {
-	// The comment of the entry.
+	// (String) The comment of the entry.
 	Comment pulumi.StringInput `pulumi:"comment"`
-	// The CIDR-formatted IP address range that is allowed to access.
+	// (String) The CIDR-formatted IP address range that is allowed to access.
 	Entry pulumi.StringInput `pulumi:"entry"`
 }
 
@@ -3216,12 +3456,12 @@ func (o GetInternetEndpointEntryOutput) ToGetInternetEndpointEntryOutputWithCont
 	return o
 }
 
-// The comment of the entry.
+// (String) The comment of the entry.
 func (o GetInternetEndpointEntryOutput) Comment() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInternetEndpointEntry) string { return v.Comment }).(pulumi.StringOutput)
 }
 
-// The CIDR-formatted IP address range that is allowed to access.
+// (String) The CIDR-formatted IP address range that is allowed to access.
 func (o GetInternetEndpointEntryOutput) Entry() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInternetEndpointEntry) string { return v.Entry }).(pulumi.StringOutput)
 }
@@ -3247,11 +3487,11 @@ func (o GetInternetEndpointEntryArrayOutput) Index(i pulumi.IntInput) GetInterne
 }
 
 type GetNamespacesNamespace struct {
-	// Boolean, when it set to true, repositories are automatically created when pushing new images. If it set to false, you create repository for images before pushing.
+	// (Bool) Boolean, when it set to true, repositories are automatically created when pushing new images. If it set to false, you create repository for images before pushing.
 	AutoCreate bool `pulumi:"autoCreate"`
-	// `PUBLIC` or `PRIVATE`, default repository visibility in this namespace.
+	// (String) `PUBLIC` or `PRIVATE`, default repository visibility in this namespace.
 	DefaultVisibility string `pulumi:"defaultVisibility"`
-	// Name of Container Registry namespace.
+	// (String) Name of Container Registry namespace.
 	Name string `pulumi:"name"`
 }
 
@@ -3267,11 +3507,11 @@ type GetNamespacesNamespaceInput interface {
 }
 
 type GetNamespacesNamespaceArgs struct {
-	// Boolean, when it set to true, repositories are automatically created when pushing new images. If it set to false, you create repository for images before pushing.
+	// (Bool) Boolean, when it set to true, repositories are automatically created when pushing new images. If it set to false, you create repository for images before pushing.
 	AutoCreate pulumi.BoolInput `pulumi:"autoCreate"`
-	// `PUBLIC` or `PRIVATE`, default repository visibility in this namespace.
+	// (String) `PUBLIC` or `PRIVATE`, default repository visibility in this namespace.
 	DefaultVisibility pulumi.StringInput `pulumi:"defaultVisibility"`
-	// Name of Container Registry namespace.
+	// (String) Name of Container Registry namespace.
 	Name pulumi.StringInput `pulumi:"name"`
 }
 
@@ -3326,17 +3566,17 @@ func (o GetNamespacesNamespaceOutput) ToGetNamespacesNamespaceOutputWithContext(
 	return o
 }
 
-// Boolean, when it set to true, repositories are automatically created when pushing new images. If it set to false, you create repository for images before pushing.
+// (Bool) Boolean, when it set to true, repositories are automatically created when pushing new images. If it set to false, you create repository for images before pushing.
 func (o GetNamespacesNamespaceOutput) AutoCreate() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetNamespacesNamespace) bool { return v.AutoCreate }).(pulumi.BoolOutput)
 }
 
-// `PUBLIC` or `PRIVATE`, default repository visibility in this namespace.
+// (String) `PUBLIC` or `PRIVATE`, default repository visibility in this namespace.
 func (o GetNamespacesNamespaceOutput) DefaultVisibility() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNamespacesNamespace) string { return v.DefaultVisibility }).(pulumi.StringOutput)
 }
 
-// Name of Container Registry namespace.
+// (String) Name of Container Registry namespace.
 func (o GetNamespacesNamespaceOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNamespacesNamespace) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -3362,17 +3602,17 @@ func (o GetNamespacesNamespaceArrayOutput) Index(i pulumi.IntInput) GetNamespace
 }
 
 type GetReposRepo struct {
-	// A list of repository domain:
+	// A list of repository domain.
 	DomainLists []GetReposRepoDomainList `pulumi:"domainLists"`
-	// Name of container registry namespace.
+	// (String) Name of container registry namespace.
 	Name string `pulumi:"name"`
 	// Name of container registry namespace where the repositories are located in.
 	Namespace string `pulumi:"namespace"`
-	// `PUBLIC` or `PRIVATE`, repository's visibility.
+	// (String) `PUBLIC` or `PRIVATE`, repository's visibility.
 	RepoType string `pulumi:"repoType"`
-	// The repository general information.
+	// (String) The repository general information.
 	Summary string `pulumi:"summary"`
-	// A list of image tags belong to this repository. Each contains several attributes, see `Block Tag`.
+	// A list of image tags belong to this repository. Each contains several attributes.
 	Tags []GetReposRepoTag `pulumi:"tags"`
 }
 
@@ -3388,17 +3628,17 @@ type GetReposRepoInput interface {
 }
 
 type GetReposRepoArgs struct {
-	// A list of repository domain:
+	// A list of repository domain.
 	DomainLists GetReposRepoDomainListArrayInput `pulumi:"domainLists"`
-	// Name of container registry namespace.
+	// (String) Name of container registry namespace.
 	Name pulumi.StringInput `pulumi:"name"`
 	// Name of container registry namespace where the repositories are located in.
 	Namespace pulumi.StringInput `pulumi:"namespace"`
-	// `PUBLIC` or `PRIVATE`, repository's visibility.
+	// (String) `PUBLIC` or `PRIVATE`, repository's visibility.
 	RepoType pulumi.StringInput `pulumi:"repoType"`
-	// The repository general information.
+	// (String) The repository general information.
 	Summary pulumi.StringInput `pulumi:"summary"`
-	// A list of image tags belong to this repository. Each contains several attributes, see `Block Tag`.
+	// A list of image tags belong to this repository. Each contains several attributes.
 	Tags GetReposRepoTagArrayInput `pulumi:"tags"`
 }
 
@@ -3453,12 +3693,12 @@ func (o GetReposRepoOutput) ToGetReposRepoOutputWithContext(ctx context.Context)
 	return o
 }
 
-// A list of repository domain:
+// A list of repository domain.
 func (o GetReposRepoOutput) DomainLists() GetReposRepoDomainListArrayOutput {
 	return o.ApplyT(func(v GetReposRepo) []GetReposRepoDomainList { return v.DomainLists }).(GetReposRepoDomainListArrayOutput)
 }
 
-// Name of container registry namespace.
+// (String) Name of container registry namespace.
 func (o GetReposRepoOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetReposRepo) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -3468,17 +3708,17 @@ func (o GetReposRepoOutput) Namespace() pulumi.StringOutput {
 	return o.ApplyT(func(v GetReposRepo) string { return v.Namespace }).(pulumi.StringOutput)
 }
 
-// `PUBLIC` or `PRIVATE`, repository's visibility.
+// (String) `PUBLIC` or `PRIVATE`, repository's visibility.
 func (o GetReposRepoOutput) RepoType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetReposRepo) string { return v.RepoType }).(pulumi.StringOutput)
 }
 
-// The repository general information.
+// (String) The repository general information.
 func (o GetReposRepoOutput) Summary() pulumi.StringOutput {
 	return o.ApplyT(func(v GetReposRepo) string { return v.Summary }).(pulumi.StringOutput)
 }
 
-// A list of image tags belong to this repository. Each contains several attributes, see `Block Tag`.
+// A list of image tags belong to this repository. Each contains several attributes.
 func (o GetReposRepoOutput) Tags() GetReposRepoTagArrayOutput {
 	return o.ApplyT(func(v GetReposRepo) []GetReposRepoTag { return v.Tags }).(GetReposRepoTagArrayOutput)
 }
@@ -3504,11 +3744,11 @@ func (o GetReposRepoArrayOutput) Index(i pulumi.IntInput) GetReposRepoOutput {
 }
 
 type GetReposRepoDomainList struct {
-	// Domain of internal endpoint, only in some regions.
+	// (String) Domain of internal endpoint, only in some regions.
 	Internal string `pulumi:"internal"`
-	// Domain of public endpoint.
+	// (String) Domain of public endpoint.
 	Public string `pulumi:"public"`
-	// Domain of vpc endpoint.
+	// (String) Domain of vpc endpoint.
 	Vpc string `pulumi:"vpc"`
 }
 
@@ -3524,11 +3764,11 @@ type GetReposRepoDomainListInput interface {
 }
 
 type GetReposRepoDomainListArgs struct {
-	// Domain of internal endpoint, only in some regions.
+	// (String) Domain of internal endpoint, only in some regions.
 	Internal pulumi.StringInput `pulumi:"internal"`
-	// Domain of public endpoint.
+	// (String) Domain of public endpoint.
 	Public pulumi.StringInput `pulumi:"public"`
-	// Domain of vpc endpoint.
+	// (String) Domain of vpc endpoint.
 	Vpc pulumi.StringInput `pulumi:"vpc"`
 }
 
@@ -3583,17 +3823,17 @@ func (o GetReposRepoDomainListOutput) ToGetReposRepoDomainListOutputWithContext(
 	return o
 }
 
-// Domain of internal endpoint, only in some regions.
+// (String) Domain of internal endpoint, only in some regions.
 func (o GetReposRepoDomainListOutput) Internal() pulumi.StringOutput {
 	return o.ApplyT(func(v GetReposRepoDomainList) string { return v.Internal }).(pulumi.StringOutput)
 }
 
-// Domain of public endpoint.
+// (String) Domain of public endpoint.
 func (o GetReposRepoDomainListOutput) Public() pulumi.StringOutput {
 	return o.ApplyT(func(v GetReposRepoDomainList) string { return v.Public }).(pulumi.StringOutput)
 }
 
-// Domain of vpc endpoint.
+// (String) Domain of vpc endpoint.
 func (o GetReposRepoDomainListOutput) Vpc() pulumi.StringOutput {
 	return o.ApplyT(func(v GetReposRepoDomainList) string { return v.Vpc }).(pulumi.StringOutput)
 }
@@ -3619,19 +3859,19 @@ func (o GetReposRepoDomainListArrayOutput) Index(i pulumi.IntInput) GetReposRepo
 }
 
 type GetReposRepoTag struct {
-	// Digest of this image.
+	// (String) Digest of this image.
 	Digest string `pulumi:"digest"`
-	// Create time of this image, unix time in nanoseconds.
+	// (Int) Create time of this image, unix time in nanoseconds.
 	ImageCreate int `pulumi:"imageCreate"`
-	// Id of this image.
+	// (String) Id of this image.
 	ImageId string `pulumi:"imageId"`
-	// Status of this image, in bytes.
+	// (Int) Status of this image, in bytes.
 	ImageSize int `pulumi:"imageSize"`
-	// Last update time of this image, unix time in nanoseconds.
+	// (Int) Last update time of this image, unix time in nanoseconds.
 	ImageUpdate int `pulumi:"imageUpdate"`
-	// Status of this image.
+	// (String) Status of this image.
 	Status string `pulumi:"status"`
-	// Tag of this image.
+	// (String) Tag of this image.
 	Tag string `pulumi:"tag"`
 }
 
@@ -3647,19 +3887,19 @@ type GetReposRepoTagInput interface {
 }
 
 type GetReposRepoTagArgs struct {
-	// Digest of this image.
+	// (String) Digest of this image.
 	Digest pulumi.StringInput `pulumi:"digest"`
-	// Create time of this image, unix time in nanoseconds.
+	// (Int) Create time of this image, unix time in nanoseconds.
 	ImageCreate pulumi.IntInput `pulumi:"imageCreate"`
-	// Id of this image.
+	// (String) Id of this image.
 	ImageId pulumi.StringInput `pulumi:"imageId"`
-	// Status of this image, in bytes.
+	// (Int) Status of this image, in bytes.
 	ImageSize pulumi.IntInput `pulumi:"imageSize"`
-	// Last update time of this image, unix time in nanoseconds.
+	// (Int) Last update time of this image, unix time in nanoseconds.
 	ImageUpdate pulumi.IntInput `pulumi:"imageUpdate"`
-	// Status of this image.
+	// (String) Status of this image.
 	Status pulumi.StringInput `pulumi:"status"`
-	// Tag of this image.
+	// (String) Tag of this image.
 	Tag pulumi.StringInput `pulumi:"tag"`
 }
 
@@ -3714,37 +3954,37 @@ func (o GetReposRepoTagOutput) ToGetReposRepoTagOutputWithContext(ctx context.Co
 	return o
 }
 
-// Digest of this image.
+// (String) Digest of this image.
 func (o GetReposRepoTagOutput) Digest() pulumi.StringOutput {
 	return o.ApplyT(func(v GetReposRepoTag) string { return v.Digest }).(pulumi.StringOutput)
 }
 
-// Create time of this image, unix time in nanoseconds.
+// (Int) Create time of this image, unix time in nanoseconds.
 func (o GetReposRepoTagOutput) ImageCreate() pulumi.IntOutput {
 	return o.ApplyT(func(v GetReposRepoTag) int { return v.ImageCreate }).(pulumi.IntOutput)
 }
 
-// Id of this image.
+// (String) Id of this image.
 func (o GetReposRepoTagOutput) ImageId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetReposRepoTag) string { return v.ImageId }).(pulumi.StringOutput)
 }
 
-// Status of this image, in bytes.
+// (Int) Status of this image, in bytes.
 func (o GetReposRepoTagOutput) ImageSize() pulumi.IntOutput {
 	return o.ApplyT(func(v GetReposRepoTag) int { return v.ImageSize }).(pulumi.IntOutput)
 }
 
-// Last update time of this image, unix time in nanoseconds.
+// (Int) Last update time of this image, unix time in nanoseconds.
 func (o GetReposRepoTagOutput) ImageUpdate() pulumi.IntOutput {
 	return o.ApplyT(func(v GetReposRepoTag) int { return v.ImageUpdate }).(pulumi.IntOutput)
 }
 
-// Status of this image.
+// (String) Status of this image.
 func (o GetReposRepoTagOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetReposRepoTag) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// Tag of this image.
+// (String) Tag of this image.
 func (o GetReposRepoTagOutput) Tag() pulumi.StringOutput {
 	return o.ApplyT(func(v GetReposRepoTag) string { return v.Tag }).(pulumi.StringOutput)
 }
@@ -3770,13 +4010,13 @@ func (o GetReposRepoTagArrayOutput) Index(i pulumi.IntInput) GetReposRepoTagOutp
 }
 
 type GetVpcEndpointLinkedVpcsVpcEndpointLinkedVpc struct {
-	// Indicates whether the default policy is used to access the instance.
+	// (Bool) Indicates whether the default policy is used to access the instance.
 	DefaultAccess bool `pulumi:"defaultAccess"`
-	// The ID of the Vpc Endpoint Linked Vpc. It formats as `<instance_id>:<vpc_id>:<vswitch_id>:<module_name>`.
+	// (String) The ID of the Vpc Endpoint Linked Vpc. It formats as `<instance_id>:<vpc_id>:<vswitch_id>:<module_name>`.
 	Id string `pulumi:"id"`
 	// The ID of the instance.
 	InstanceId string `pulumi:"instanceId"`
-	// IP address.
+	// (String) IP address.
 	Ip string `pulumi:"ip"`
 	// The name of the module that you want to access. Valid Values:
 	// - `Registry`: the image repository.
@@ -3784,9 +4024,9 @@ type GetVpcEndpointLinkedVpcsVpcEndpointLinkedVpc struct {
 	ModuleName string `pulumi:"moduleName"`
 	// The status of the Vpc Endpoint Linked Vpc. Valid Values: `CREATING`, `RUNNING`.
 	Status string `pulumi:"status"`
-	// The ID of the VPC.
+	// (String) The ID of the VPC.
 	VpcId string `pulumi:"vpcId"`
-	// The ID of the vSwitch.
+	// (String) The ID of the vSwitch.
 	VswitchId string `pulumi:"vswitchId"`
 }
 
@@ -3802,13 +4042,13 @@ type GetVpcEndpointLinkedVpcsVpcEndpointLinkedVpcInput interface {
 }
 
 type GetVpcEndpointLinkedVpcsVpcEndpointLinkedVpcArgs struct {
-	// Indicates whether the default policy is used to access the instance.
+	// (Bool) Indicates whether the default policy is used to access the instance.
 	DefaultAccess pulumi.BoolInput `pulumi:"defaultAccess"`
-	// The ID of the Vpc Endpoint Linked Vpc. It formats as `<instance_id>:<vpc_id>:<vswitch_id>:<module_name>`.
+	// (String) The ID of the Vpc Endpoint Linked Vpc. It formats as `<instance_id>:<vpc_id>:<vswitch_id>:<module_name>`.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The ID of the instance.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// IP address.
+	// (String) IP address.
 	Ip pulumi.StringInput `pulumi:"ip"`
 	// The name of the module that you want to access. Valid Values:
 	// - `Registry`: the image repository.
@@ -3816,9 +4056,9 @@ type GetVpcEndpointLinkedVpcsVpcEndpointLinkedVpcArgs struct {
 	ModuleName pulumi.StringInput `pulumi:"moduleName"`
 	// The status of the Vpc Endpoint Linked Vpc. Valid Values: `CREATING`, `RUNNING`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The ID of the VPC.
+	// (String) The ID of the VPC.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
-	// The ID of the vSwitch.
+	// (String) The ID of the vSwitch.
 	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
 }
 
@@ -3873,12 +4113,12 @@ func (o GetVpcEndpointLinkedVpcsVpcEndpointLinkedVpcOutput) ToGetVpcEndpointLink
 	return o
 }
 
-// Indicates whether the default policy is used to access the instance.
+// (Bool) Indicates whether the default policy is used to access the instance.
 func (o GetVpcEndpointLinkedVpcsVpcEndpointLinkedVpcOutput) DefaultAccess() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetVpcEndpointLinkedVpcsVpcEndpointLinkedVpc) bool { return v.DefaultAccess }).(pulumi.BoolOutput)
 }
 
-// The ID of the Vpc Endpoint Linked Vpc. It formats as `<instance_id>:<vpc_id>:<vswitch_id>:<module_name>`.
+// (String) The ID of the Vpc Endpoint Linked Vpc. It formats as `<instance_id>:<vpc_id>:<vswitch_id>:<module_name>`.
 func (o GetVpcEndpointLinkedVpcsVpcEndpointLinkedVpcOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpcEndpointLinkedVpcsVpcEndpointLinkedVpc) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -3888,7 +4128,7 @@ func (o GetVpcEndpointLinkedVpcsVpcEndpointLinkedVpcOutput) InstanceId() pulumi.
 	return o.ApplyT(func(v GetVpcEndpointLinkedVpcsVpcEndpointLinkedVpc) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// IP address.
+// (String) IP address.
 func (o GetVpcEndpointLinkedVpcsVpcEndpointLinkedVpcOutput) Ip() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpcEndpointLinkedVpcsVpcEndpointLinkedVpc) string { return v.Ip }).(pulumi.StringOutput)
 }
@@ -3905,12 +4145,12 @@ func (o GetVpcEndpointLinkedVpcsVpcEndpointLinkedVpcOutput) Status() pulumi.Stri
 	return o.ApplyT(func(v GetVpcEndpointLinkedVpcsVpcEndpointLinkedVpc) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The ID of the VPC.
+// (String) The ID of the VPC.
 func (o GetVpcEndpointLinkedVpcsVpcEndpointLinkedVpcOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpcEndpointLinkedVpcsVpcEndpointLinkedVpc) string { return v.VpcId }).(pulumi.StringOutput)
 }
 
-// The ID of the vSwitch.
+// (String) The ID of the vSwitch.
 func (o GetVpcEndpointLinkedVpcsVpcEndpointLinkedVpcOutput) VswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpcEndpointLinkedVpcsVpcEndpointLinkedVpc) string { return v.VswitchId }).(pulumi.StringOutput)
 }
@@ -3954,8 +4194,12 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*InternetEndpointEntryArrayInput)(nil)).Elem(), InternetEndpointEntryArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RegistryEnterpriseInstanceInstanceEndpointInput)(nil)).Elem(), RegistryEnterpriseInstanceInstanceEndpointArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RegistryEnterpriseInstanceInstanceEndpointArrayInput)(nil)).Elem(), RegistryEnterpriseInstanceInstanceEndpointArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RegistryEnterpriseInstanceInstanceEndpointAclEntryInput)(nil)).Elem(), RegistryEnterpriseInstanceInstanceEndpointAclEntryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RegistryEnterpriseInstanceInstanceEndpointAclEntryArrayInput)(nil)).Elem(), RegistryEnterpriseInstanceInstanceEndpointAclEntryArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RegistryEnterpriseInstanceInstanceEndpointDomainInput)(nil)).Elem(), RegistryEnterpriseInstanceInstanceEndpointDomainArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RegistryEnterpriseInstanceInstanceEndpointDomainArrayInput)(nil)).Elem(), RegistryEnterpriseInstanceInstanceEndpointDomainArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RegistryEnterpriseInstanceInstanceEndpointLinkedVpcInput)(nil)).Elem(), RegistryEnterpriseInstanceInstanceEndpointLinkedVpcArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RegistryEnterpriseInstanceInstanceEndpointLinkedVpcArrayInput)(nil)).Elem(), RegistryEnterpriseInstanceInstanceEndpointLinkedVpcArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RepoDomainListInput)(nil)).Elem(), RepoDomainListArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RepoDomainListArrayInput)(nil)).Elem(), RepoDomainListArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*StorageDomainRoutingRuleRouteInput)(nil)).Elem(), StorageDomainRoutingRuleRouteArgs{})
@@ -4016,8 +4260,12 @@ func init() {
 	pulumi.RegisterOutputType(InternetEndpointEntryArrayOutput{})
 	pulumi.RegisterOutputType(RegistryEnterpriseInstanceInstanceEndpointOutput{})
 	pulumi.RegisterOutputType(RegistryEnterpriseInstanceInstanceEndpointArrayOutput{})
+	pulumi.RegisterOutputType(RegistryEnterpriseInstanceInstanceEndpointAclEntryOutput{})
+	pulumi.RegisterOutputType(RegistryEnterpriseInstanceInstanceEndpointAclEntryArrayOutput{})
 	pulumi.RegisterOutputType(RegistryEnterpriseInstanceInstanceEndpointDomainOutput{})
 	pulumi.RegisterOutputType(RegistryEnterpriseInstanceInstanceEndpointDomainArrayOutput{})
+	pulumi.RegisterOutputType(RegistryEnterpriseInstanceInstanceEndpointLinkedVpcOutput{})
+	pulumi.RegisterOutputType(RegistryEnterpriseInstanceInstanceEndpointLinkedVpcArrayOutput{})
 	pulumi.RegisterOutputType(RepoDomainListOutput{})
 	pulumi.RegisterOutputType(RepoDomainListArrayOutput{})
 	pulumi.RegisterOutputType(StorageDomainRoutingRuleRouteOutput{})

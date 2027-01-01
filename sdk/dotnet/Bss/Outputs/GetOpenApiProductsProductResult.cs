@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.Bss.Outputs
     public sealed class GetOpenApiProductsProductResult
     {
         /// <summary>
-        /// The ID of the product. The value is formulated as `&lt;product_code&gt;:&lt;product_type&gt;:&lt;subscription_type&gt;`.
+        /// (String) The ID of the product. The value is formulated as `&lt;product_code&gt;:&lt;product_type&gt;:&lt;subscription_type&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Product code.
+        /// (String) Product code.
         /// </summary>
         public readonly string ProductCode;
         /// <summary>
-        /// Product name.
+        /// (String) Product name.
         /// </summary>
         public readonly string ProductName;
         /// <summary>
-        /// Type of product.
+        /// (String) Type of product.
         /// </summary>
         public readonly string ProductType;
         /// <summary>
-        /// Subscription type. Value:
+        /// (String) Subscription type. Value:
         /// * Subscription: Prepaid.
         /// * PayAsYouGo: postpaid.
         /// </summary>

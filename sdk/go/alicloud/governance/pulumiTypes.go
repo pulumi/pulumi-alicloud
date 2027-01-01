@@ -124,7 +124,7 @@ type BaselineBaselineItem struct {
 	Config *string `pulumi:"config"`
 	// The baseline item name.
 	Name *string `pulumi:"name"`
-	// The baseline item version.
+	// The baseline item version. Valid values: `1.0`.
 	Version *string `pulumi:"version"`
 }
 
@@ -144,7 +144,7 @@ type BaselineBaselineItemArgs struct {
 	Config pulumi.StringPtrInput `pulumi:"config"`
 	// The baseline item name.
 	Name pulumi.StringPtrInput `pulumi:"name"`
-	// The baseline item version.
+	// The baseline item version. Valid values: `1.0`.
 	Version pulumi.StringPtrInput `pulumi:"version"`
 }
 
@@ -209,7 +209,7 @@ func (o BaselineBaselineItemOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v BaselineBaselineItem) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
 
-// The baseline item version.
+// The baseline item version. Valid values: `1.0`.
 func (o BaselineBaselineItemOutput) Version() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v BaselineBaselineItem) *string { return v.Version }).(pulumi.StringPtrOutput)
 }
@@ -234,12 +234,168 @@ func (o BaselineBaselineItemArrayOutput) Index(i pulumi.IntInput) BaselineBaseli
 	}).(BaselineBaselineItemOutput)
 }
 
+type ServiceActivationTimeouts struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create *string `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete *string `pulumi:"delete"`
+}
+
+// ServiceActivationTimeoutsInput is an input type that accepts ServiceActivationTimeoutsArgs and ServiceActivationTimeoutsOutput values.
+// You can construct a concrete instance of `ServiceActivationTimeoutsInput` via:
+//
+//	ServiceActivationTimeoutsArgs{...}
+type ServiceActivationTimeoutsInput interface {
+	pulumi.Input
+
+	ToServiceActivationTimeoutsOutput() ServiceActivationTimeoutsOutput
+	ToServiceActivationTimeoutsOutputWithContext(context.Context) ServiceActivationTimeoutsOutput
+}
+
+type ServiceActivationTimeoutsArgs struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete pulumi.StringPtrInput `pulumi:"delete"`
+}
+
+func (ServiceActivationTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ServiceActivationTimeouts)(nil)).Elem()
+}
+
+func (i ServiceActivationTimeoutsArgs) ToServiceActivationTimeoutsOutput() ServiceActivationTimeoutsOutput {
+	return i.ToServiceActivationTimeoutsOutputWithContext(context.Background())
+}
+
+func (i ServiceActivationTimeoutsArgs) ToServiceActivationTimeoutsOutputWithContext(ctx context.Context) ServiceActivationTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ServiceActivationTimeoutsOutput)
+}
+
+func (i ServiceActivationTimeoutsArgs) ToServiceActivationTimeoutsPtrOutput() ServiceActivationTimeoutsPtrOutput {
+	return i.ToServiceActivationTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i ServiceActivationTimeoutsArgs) ToServiceActivationTimeoutsPtrOutputWithContext(ctx context.Context) ServiceActivationTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ServiceActivationTimeoutsOutput).ToServiceActivationTimeoutsPtrOutputWithContext(ctx)
+}
+
+// ServiceActivationTimeoutsPtrInput is an input type that accepts ServiceActivationTimeoutsArgs, ServiceActivationTimeoutsPtr and ServiceActivationTimeoutsPtrOutput values.
+// You can construct a concrete instance of `ServiceActivationTimeoutsPtrInput` via:
+//
+//	        ServiceActivationTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type ServiceActivationTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToServiceActivationTimeoutsPtrOutput() ServiceActivationTimeoutsPtrOutput
+	ToServiceActivationTimeoutsPtrOutputWithContext(context.Context) ServiceActivationTimeoutsPtrOutput
+}
+
+type serviceActivationTimeoutsPtrType ServiceActivationTimeoutsArgs
+
+func ServiceActivationTimeoutsPtr(v *ServiceActivationTimeoutsArgs) ServiceActivationTimeoutsPtrInput {
+	return (*serviceActivationTimeoutsPtrType)(v)
+}
+
+func (*serviceActivationTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ServiceActivationTimeouts)(nil)).Elem()
+}
+
+func (i *serviceActivationTimeoutsPtrType) ToServiceActivationTimeoutsPtrOutput() ServiceActivationTimeoutsPtrOutput {
+	return i.ToServiceActivationTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *serviceActivationTimeoutsPtrType) ToServiceActivationTimeoutsPtrOutputWithContext(ctx context.Context) ServiceActivationTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ServiceActivationTimeoutsPtrOutput)
+}
+
+type ServiceActivationTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (ServiceActivationTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ServiceActivationTimeouts)(nil)).Elem()
+}
+
+func (o ServiceActivationTimeoutsOutput) ToServiceActivationTimeoutsOutput() ServiceActivationTimeoutsOutput {
+	return o
+}
+
+func (o ServiceActivationTimeoutsOutput) ToServiceActivationTimeoutsOutputWithContext(ctx context.Context) ServiceActivationTimeoutsOutput {
+	return o
+}
+
+func (o ServiceActivationTimeoutsOutput) ToServiceActivationTimeoutsPtrOutput() ServiceActivationTimeoutsPtrOutput {
+	return o.ToServiceActivationTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o ServiceActivationTimeoutsOutput) ToServiceActivationTimeoutsPtrOutputWithContext(ctx context.Context) ServiceActivationTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ServiceActivationTimeouts) *ServiceActivationTimeouts {
+		return &v
+	}).(ServiceActivationTimeoutsPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o ServiceActivationTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ServiceActivationTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o ServiceActivationTimeoutsOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ServiceActivationTimeouts) *string { return v.Delete }).(pulumi.StringPtrOutput)
+}
+
+type ServiceActivationTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (ServiceActivationTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ServiceActivationTimeouts)(nil)).Elem()
+}
+
+func (o ServiceActivationTimeoutsPtrOutput) ToServiceActivationTimeoutsPtrOutput() ServiceActivationTimeoutsPtrOutput {
+	return o
+}
+
+func (o ServiceActivationTimeoutsPtrOutput) ToServiceActivationTimeoutsPtrOutputWithContext(ctx context.Context) ServiceActivationTimeoutsPtrOutput {
+	return o
+}
+
+func (o ServiceActivationTimeoutsPtrOutput) Elem() ServiceActivationTimeoutsOutput {
+	return o.ApplyT(func(v *ServiceActivationTimeouts) ServiceActivationTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret ServiceActivationTimeouts
+		return ret
+	}).(ServiceActivationTimeoutsOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o ServiceActivationTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ServiceActivationTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o ServiceActivationTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ServiceActivationTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(pulumi.StringPtrOutput)
+}
+
 type GetBaselinesBaseline struct {
-	// Baseline ID
+	// (String) Baseline ID
 	BaselineId string `pulumi:"baselineId"`
-	// Baseline Name.
+	// (String) Baseline Name.
 	BaselineName string `pulumi:"baselineName"`
-	// Baseline Description.
+	// (String) Baseline Description.
 	Description string `pulumi:"description"`
 }
 
@@ -255,11 +411,11 @@ type GetBaselinesBaselineInput interface {
 }
 
 type GetBaselinesBaselineArgs struct {
-	// Baseline ID
+	// (String) Baseline ID
 	BaselineId pulumi.StringInput `pulumi:"baselineId"`
-	// Baseline Name.
+	// (String) Baseline Name.
 	BaselineName pulumi.StringInput `pulumi:"baselineName"`
-	// Baseline Description.
+	// (String) Baseline Description.
 	Description pulumi.StringInput `pulumi:"description"`
 }
 
@@ -314,17 +470,17 @@ func (o GetBaselinesBaselineOutput) ToGetBaselinesBaselineOutputWithContext(ctx 
 	return o
 }
 
-// Baseline ID
+// (String) Baseline ID
 func (o GetBaselinesBaselineOutput) BaselineId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBaselinesBaseline) string { return v.BaselineId }).(pulumi.StringOutput)
 }
 
-// Baseline Name.
+// (String) Baseline Name.
 func (o GetBaselinesBaselineOutput) BaselineName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBaselinesBaseline) string { return v.BaselineName }).(pulumi.StringOutput)
 }
 
-// Baseline Description.
+// (String) Baseline Description.
 func (o GetBaselinesBaselineOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBaselinesBaseline) string { return v.Description }).(pulumi.StringOutput)
 }
@@ -354,12 +510,16 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*AccountAccountTagArrayInput)(nil)).Elem(), AccountAccountTagArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*BaselineBaselineItemInput)(nil)).Elem(), BaselineBaselineItemArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*BaselineBaselineItemArrayInput)(nil)).Elem(), BaselineBaselineItemArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ServiceActivationTimeoutsInput)(nil)).Elem(), ServiceActivationTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ServiceActivationTimeoutsPtrInput)(nil)).Elem(), ServiceActivationTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetBaselinesBaselineInput)(nil)).Elem(), GetBaselinesBaselineArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetBaselinesBaselineArrayInput)(nil)).Elem(), GetBaselinesBaselineArray{})
 	pulumi.RegisterOutputType(AccountAccountTagOutput{})
 	pulumi.RegisterOutputType(AccountAccountTagArrayOutput{})
 	pulumi.RegisterOutputType(BaselineBaselineItemOutput{})
 	pulumi.RegisterOutputType(BaselineBaselineItemArrayOutput{})
+	pulumi.RegisterOutputType(ServiceActivationTimeoutsOutput{})
+	pulumi.RegisterOutputType(ServiceActivationTimeoutsPtrOutput{})
 	pulumi.RegisterOutputType(GetBaselinesBaselineOutput{})
 	pulumi.RegisterOutputType(GetBaselinesBaselineArrayOutput{})
 }

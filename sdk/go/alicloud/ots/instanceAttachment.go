@@ -100,7 +100,7 @@ type InstanceAttachment struct {
 
 	// The name of the OTS instance.
 	InstanceName pulumi.StringOutput `pulumi:"instanceName"`
-	// The ID of attaching VPC to instance.
+	// (String) The ID of attaching VPC to instance.
 	VpcId pulumi.StringOutput `pulumi:"vpcId"`
 	// The name of attaching VPC to instance. It can only contain letters and numbers, must start with a letter, and is limited to 3-16 characters in length.
 	VpcName pulumi.StringOutput `pulumi:"vpcName"`
@@ -149,7 +149,7 @@ func GetInstanceAttachment(ctx *pulumi.Context,
 type instanceAttachmentState struct {
 	// The name of the OTS instance.
 	InstanceName *string `pulumi:"instanceName"`
-	// The ID of attaching VPC to instance.
+	// (String) The ID of attaching VPC to instance.
 	VpcId *string `pulumi:"vpcId"`
 	// The name of attaching VPC to instance. It can only contain letters and numbers, must start with a letter, and is limited to 3-16 characters in length.
 	VpcName *string `pulumi:"vpcName"`
@@ -160,7 +160,7 @@ type instanceAttachmentState struct {
 type InstanceAttachmentState struct {
 	// The name of the OTS instance.
 	InstanceName pulumi.StringPtrInput
-	// The ID of attaching VPC to instance.
+	// (String) The ID of attaching VPC to instance.
 	VpcId pulumi.StringPtrInput
 	// The name of attaching VPC to instance. It can only contain letters and numbers, must start with a letter, and is limited to 3-16 characters in length.
 	VpcName pulumi.StringPtrInput
@@ -289,7 +289,7 @@ func (o InstanceAttachmentOutput) InstanceName() pulumi.StringOutput {
 	return o.ApplyT(func(v *InstanceAttachment) pulumi.StringOutput { return v.InstanceName }).(pulumi.StringOutput)
 }
 
-// The ID of attaching VPC to instance.
+// (String) The ID of attaching VPC to instance.
 func (o InstanceAttachmentOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v *InstanceAttachment) pulumi.StringOutput { return v.VpcId }).(pulumi.StringOutput)
 }

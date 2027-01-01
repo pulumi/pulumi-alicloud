@@ -124,7 +124,7 @@ namespace Pulumi.AliCloud.Oos
     public sealed class GetExecutionsArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// The category of template. Valid: `AlarmTrigger`, `EventTrigger`, `Other` and `TimerTrigger`.
+        /// The category of template. Valid: `AlarmTrigger`, `EventTrigger`, `Other` and `TimerTrigger`. Valid values: `AlarmTrigger`, `EventTrigger`, `Other`, `TimerTrigger`.
         /// </summary>
         [Input("category")]
         public string? Category { get; set; }
@@ -166,7 +166,7 @@ namespace Pulumi.AliCloud.Oos
         public bool? IncludeChildExecution { get; set; }
 
         /// <summary>
-        /// The mode of OOS Execution. Valid: `Automatic`, `Debug`.
+        /// The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default Value: `Automatic`. Valid values: `Automatic`, `Debug`.
         /// </summary>
         [Input("mode")]
         public string? Mode { get; set; }
@@ -214,7 +214,7 @@ namespace Pulumi.AliCloud.Oos
         public string? StartDateBefore { get; set; }
 
         /// <summary>
-        /// The Status of OOS Execution. Valid: `Cancelled`, `Failed`, `Queued`, `Running`, `Started`, `Success`, `Waiting`.
+        /// The Status of OOS Execution. Valid: `Cancelled`, `Failed`, `Queued`, `Running`, `Started`, `Success`, `Waiting`. Valid values: `Cancelled`, `Failed`, `Queued`, `Running`, `Started`, `Success`, `Waiting`.
         /// </summary>
         [Input("status")]
         public string? Status { get; set; }
@@ -246,7 +246,7 @@ namespace Pulumi.AliCloud.Oos
     public sealed class GetExecutionsInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// The category of template. Valid: `AlarmTrigger`, `EventTrigger`, `Other` and `TimerTrigger`.
+        /// The category of template. Valid: `AlarmTrigger`, `EventTrigger`, `Other` and `TimerTrigger`. Valid values: `AlarmTrigger`, `EventTrigger`, `Other`, `TimerTrigger`.
         /// </summary>
         [Input("category")]
         public Input<string>? Category { get; set; }
@@ -288,7 +288,7 @@ namespace Pulumi.AliCloud.Oos
         public Input<bool>? IncludeChildExecution { get; set; }
 
         /// <summary>
-        /// The mode of OOS Execution. Valid: `Automatic`, `Debug`.
+        /// The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default Value: `Automatic`. Valid values: `Automatic`, `Debug`.
         /// </summary>
         [Input("mode")]
         public Input<string>? Mode { get; set; }
@@ -336,7 +336,7 @@ namespace Pulumi.AliCloud.Oos
         public Input<string>? StartDateBefore { get; set; }
 
         /// <summary>
-        /// The Status of OOS Execution. Valid: `Cancelled`, `Failed`, `Queued`, `Running`, `Started`, `Success`, `Waiting`.
+        /// The Status of OOS Execution. Valid: `Cancelled`, `Failed`, `Queued`, `Running`, `Started`, `Success`, `Waiting`. Valid values: `Cancelled`, `Failed`, `Queued`, `Running`, `Started`, `Success`, `Waiting`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -370,20 +370,20 @@ namespace Pulumi.AliCloud.Oos
     public sealed class GetExecutionsResult
     {
         /// <summary>
-        /// The category of OOS Execution.
+        /// (String) The category of OOS Execution.
         /// </summary>
         public readonly string? Category;
         /// <summary>
-        /// The time when the execution was ended.
+        /// (String) The time when the execution was ended.
         /// </summary>
         public readonly string? EndDate;
         public readonly string? EndDateAfter;
         /// <summary>
-        /// The user who execute the template.
+        /// (String) The user who execute the template.
         /// </summary>
         public readonly string? ExecutedBy;
         /// <summary>
-        /// A list of OOS Executions. Each element contains the following attributes:
+        /// A list of OOS Executions.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetExecutionsExecutionResult> Executions;
         /// <summary>
@@ -391,21 +391,21 @@ namespace Pulumi.AliCloud.Oos
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of OOS Execution ids.
+        /// (List) A list of OOS Execution ids.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly bool? IncludeChildExecution;
         /// <summary>
-        /// The mode of OOS Execution.
+        /// (String) The mode of OOS Execution.
         /// </summary>
         public readonly string? Mode;
         public readonly string? OutputFile;
         /// <summary>
-        /// The id of parent OOS Execution.
+        /// (String) The id of parent OOS Execution.
         /// </summary>
         public readonly string? ParentExecutionId;
         /// <summary>
-        /// The role that executes the current template.
+        /// (String) The role that executes the current template.
         /// </summary>
         public readonly string? RamRole;
         public readonly string? SortField;
@@ -413,15 +413,15 @@ namespace Pulumi.AliCloud.Oos
         public readonly string? StartDateAfter;
         public readonly string? StartDateBefore;
         /// <summary>
-        /// The status of OOS Execution.
+        /// (String) The status of OOS Execution.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// (Available since v1.284.0) A mapping of tags assigned to the OOS Execution.
+        /// (Map, Available since v1.284.0) A mapping of tags assigned to the OOS Execution.
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
         /// <summary>
-        /// The name of execution template.
+        /// (String) The name of execution template.
         /// </summary>
         public readonly string? TemplateName;
 

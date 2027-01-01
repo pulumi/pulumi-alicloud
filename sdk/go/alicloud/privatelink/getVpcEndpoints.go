@@ -58,7 +58,7 @@ func GetVpcEndpoints(ctx *pulumi.Context, args *GetVpcEndpointsArgs, opts ...pul
 
 // A collection of arguments for invoking getVpcEndpoints.
 type GetVpcEndpointsArgs struct {
-	// The status of Connection.
+	// The status of Connection. Valid values: `Pending`, `Connecting`, `Connected`, `Disconnecting`, `Disconnected`, `Deleting`, `ServiceDeleted`.
 	ConnectionStatus *string `pulumi:"connectionStatus"`
 	// Default to `false`. Set it to `true` can output more details about resource attributes.
 	EnableDetails *bool `pulumi:"enableDetails"`
@@ -70,7 +70,7 @@ type GetVpcEndpointsArgs struct {
 	OutputFile *string `pulumi:"outputFile"`
 	// The name of the terminal node service associated with the terminal node.
 	ServiceName *string `pulumi:"serviceName"`
-	// The status of Vpc Endpoint.
+	// The status of Vpc Endpoint. Valid values: `Active`, `Creating`, `Deleted`, `Deleting`, `Inactive`, `Pending`.
 	Status *string `pulumi:"status"`
 	// Query the instance bound to the tag. The format of the incoming value is `json` string, including `TagKey` and `TagValue`. `TagKey` cannot be null, and `TagValue` can be empty. Format example `{"key1":"value1"}`.
 	Tags map[string]string `pulumi:"tags"`
@@ -82,27 +82,27 @@ type GetVpcEndpointsArgs struct {
 
 // A collection of values returned by getVpcEndpoints.
 type GetVpcEndpointsResult struct {
-	// The status of Connection.
+	// (String) The status of Connection.
 	ConnectionStatus *string `pulumi:"connectionStatus"`
 	EnableDetails    *bool   `pulumi:"enableDetails"`
-	// A list of Privatelink Vpc Endpoints. Each element contains the following attributes:
+	// A list of Privatelink Vpc Endpoints.
 	Endpoints []GetVpcEndpointsEndpoint `pulumi:"endpoints"`
 	// The provider-assigned unique ID for this managed resource.
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Vpc Endpoint names.
+	// (List) A list of Vpc Endpoint names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The name of the terminal node service associated with the terminal node.
+	// (String) The name of the terminal node service associated with the terminal node.
 	ServiceName *string `pulumi:"serviceName"`
-	// The status of Vpc Endpoint.
+	// (String) The status of Vpc Endpoint.
 	Status *string `pulumi:"status"`
-	// Tag tags of Vpc Endpoint.
+	// (Map) Tag tags of Vpc Endpoint.
 	Tags map[string]string `pulumi:"tags"`
-	// The name of Vpc Endpoint.
+	// (String) The name of Vpc Endpoint.
 	VpcEndpointName *string `pulumi:"vpcEndpointName"`
-	// The private network to which the terminal node belongs.
+	// (String) The private network to which the terminal node belongs.
 	VpcId *string `pulumi:"vpcId"`
 }
 
@@ -113,7 +113,7 @@ func GetVpcEndpointsOutput(ctx *pulumi.Context, args GetVpcEndpointsOutputArgs, 
 
 // A collection of arguments for invoking getVpcEndpoints.
 type GetVpcEndpointsOutputArgs struct {
-	// The status of Connection.
+	// The status of Connection. Valid values: `Pending`, `Connecting`, `Connected`, `Disconnecting`, `Disconnected`, `Deleting`, `ServiceDeleted`.
 	ConnectionStatus pulumi.StringPtrInput `pulumi:"connectionStatus"`
 	// Default to `false`. Set it to `true` can output more details about resource attributes.
 	EnableDetails pulumi.BoolPtrInput `pulumi:"enableDetails"`
@@ -125,7 +125,7 @@ type GetVpcEndpointsOutputArgs struct {
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
 	// The name of the terminal node service associated with the terminal node.
 	ServiceName pulumi.StringPtrInput `pulumi:"serviceName"`
-	// The status of Vpc Endpoint.
+	// The status of Vpc Endpoint. Valid values: `Active`, `Creating`, `Deleted`, `Deleting`, `Inactive`, `Pending`.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 	// Query the instance bound to the tag. The format of the incoming value is `json` string, including `TagKey` and `TagValue`. `TagKey` cannot be null, and `TagValue` can be empty. Format example `{"key1":"value1"}`.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
@@ -154,7 +154,7 @@ func (o GetVpcEndpointsResultOutput) ToGetVpcEndpointsResultOutputWithContext(ct
 	return o
 }
 
-// The status of Connection.
+// (String) The status of Connection.
 func (o GetVpcEndpointsResultOutput) ConnectionStatus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVpcEndpointsResult) *string { return v.ConnectionStatus }).(pulumi.StringPtrOutput)
 }
@@ -163,7 +163,7 @@ func (o GetVpcEndpointsResultOutput) EnableDetails() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetVpcEndpointsResult) *bool { return v.EnableDetails }).(pulumi.BoolPtrOutput)
 }
 
-// A list of Privatelink Vpc Endpoints. Each element contains the following attributes:
+// A list of Privatelink Vpc Endpoints.
 func (o GetVpcEndpointsResultOutput) Endpoints() GetVpcEndpointsEndpointArrayOutput {
 	return o.ApplyT(func(v GetVpcEndpointsResult) []GetVpcEndpointsEndpoint { return v.Endpoints }).(GetVpcEndpointsEndpointArrayOutput)
 }
@@ -181,7 +181,7 @@ func (o GetVpcEndpointsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVpcEndpointsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Vpc Endpoint names.
+// (List) A list of Vpc Endpoint names.
 func (o GetVpcEndpointsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetVpcEndpointsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -190,27 +190,27 @@ func (o GetVpcEndpointsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVpcEndpointsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The name of the terminal node service associated with the terminal node.
+// (String) The name of the terminal node service associated with the terminal node.
 func (o GetVpcEndpointsResultOutput) ServiceName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVpcEndpointsResult) *string { return v.ServiceName }).(pulumi.StringPtrOutput)
 }
 
-// The status of Vpc Endpoint.
+// (String) The status of Vpc Endpoint.
 func (o GetVpcEndpointsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVpcEndpointsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// Tag tags of Vpc Endpoint.
+// (Map) Tag tags of Vpc Endpoint.
 func (o GetVpcEndpointsResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetVpcEndpointsResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The name of Vpc Endpoint.
+// (String) The name of Vpc Endpoint.
 func (o GetVpcEndpointsResultOutput) VpcEndpointName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVpcEndpointsResult) *string { return v.VpcEndpointName }).(pulumi.StringPtrOutput)
 }
 
-// The private network to which the terminal node belongs.
+// (String) The private network to which the terminal node belongs.
 func (o GetVpcEndpointsResultOutput) VpcId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVpcEndpointsResult) *string { return v.VpcId }).(pulumi.StringPtrOutput)
 }

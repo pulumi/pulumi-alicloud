@@ -84,7 +84,7 @@ export interface GetTransitRouterMulticastDomainPeerMembersResult {
     readonly id: string;
     readonly ids: string[];
     /**
-     * A list of Transit Router Multicast Domain Peer Member Entries. Each element contains the following attributes:
+     * A list of Transit Router Multicast Domain Peer Member Entries.
      */
     readonly members: outputs.cen.GetTransitRouterMulticastDomainPeerMembersMember[];
     readonly outputFile?: string;
@@ -93,7 +93,7 @@ export interface GetTransitRouterMulticastDomainPeerMembersResult {
     readonly resourceType?: string;
     readonly transitRouterAttachmentId?: string;
     /**
-     * The ID of the multicast domain to which the multicast member belongs.
+     * (String) The ID of the multicast domain to which the multicast member belongs.
      */
     readonly transitRouterMulticastDomainId: string;
 }

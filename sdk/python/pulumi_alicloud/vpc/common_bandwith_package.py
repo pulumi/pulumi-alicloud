@@ -42,13 +42,13 @@ class CommonBandwithPackageArgs:
         :param pulumi.Input[_builtins.str] description: The description of the Internet Shared Bandwidth instance.
                The description must be 0 to 256 characters in length and cannot start with `http://` or `https://`.
         :param pulumi.Input[_builtins.str] force: Specifies whether to forcefully delete the Internet Shared Bandwidth instance. Valid values:
-        :param pulumi.Input[_builtins.str] internet_charge_type: Billing method of Internet Shared Bandwidth. Valid values:
+        :param pulumi.Input[_builtins.str] internet_charge_type: Billing method of Internet Shared Bandwidth. Valid values: `PayBy95`, `PayByBandwidth`, `PayByTraffic`, `PayByDominantTraffic`, `PayByOld95`.
                `PayByTraffic`: billed by primary traffic.
                
                - `PayByBandwidth` (default): Billing by bandwidth.
                - `PayBy95`: Billed as Enhanced 95.
                - `PayByDominantTraffic`: billed by primary traffic.
-        :param pulumi.Input[_builtins.str] isp: The line type. Valid values:
+        :param pulumi.Input[_builtins.str] isp: The line type. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`, `BGP_FinanceCloud`, `BGP_International`.
                
                - `BGP` (default) All regions support BGP (Multi-ISP).
                - `BGP_PRO` BGP (Multi-ISP) Pro lines are available in the China (Hong Kong), Singapore, Japan (Tokyo), Philippines (Manila), Malaysia (Kuala Lumpur), Indonesia (Jakarta), and Thailand (Bangkok) regions.
@@ -63,7 +63,7 @@ class CommonBandwithPackageArgs:
                - `ChinaMobile_L2`
                
                If your services are deployed in China East 1 Finance, this parameter is required and you must set the value to `BGP_FinanceCloud`.
-        :param pulumi.Input[_builtins.str] name: . Field 'name' has been deprecated from provider version 1.120.0. New field 'bandwidth_package_name' instead.
+        :param pulumi.Input[_builtins.str] name: . Field `name` has been deprecated from provider version 1.120.0. New field `bandwidth_package_name` instead.
         :param pulumi.Input[_builtins.int] ratio: The percentage of the minimum bandwidth commitment. The value is only `20`.
                
                This parameter is required when the value of `InternetChargeType` is `PayBy95`.
@@ -173,7 +173,7 @@ class CommonBandwithPackageArgs:
     @pulumi.getter(name="internetChargeType")
     def internet_charge_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Billing method of Internet Shared Bandwidth. Valid values:
+        Billing method of Internet Shared Bandwidth. Valid values: `PayBy95`, `PayByBandwidth`, `PayByTraffic`, `PayByDominantTraffic`, `PayByOld95`.
         `PayByTraffic`: billed by primary traffic.
 
         - `PayByBandwidth` (default): Billing by bandwidth.
@@ -190,7 +190,7 @@ class CommonBandwithPackageArgs:
     @pulumi.getter
     def isp(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The line type. Valid values:
+        The line type. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`, `BGP_FinanceCloud`, `BGP_International`.
 
         - `BGP` (default) All regions support BGP (Multi-ISP).
         - `BGP_PRO` BGP (Multi-ISP) Pro lines are available in the China (Hong Kong), Singapore, Japan (Tokyo), Philippines (Manila), Malaysia (Kuala Lumpur), Indonesia (Jakarta), and Thailand (Bangkok) regions.
@@ -217,7 +217,7 @@ class CommonBandwithPackageArgs:
     @_utilities.deprecated("""Field 'name' has been deprecated since provider version 1.120.0. New field 'bandwidth_package_name' instead.""")
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        . Field 'name' has been deprecated from provider version 1.120.0. New field 'bandwidth_package_name' instead.
+        . Field `name` has been deprecated from provider version 1.120.0. New field `bandwidth_package_name` instead.
         """
         return pulumi.get(self, "name")
 
@@ -320,18 +320,18 @@ class _CommonBandwithPackageState:
         :param pulumi.Input[_builtins.str] bandwidth: The maximum bandwidth of the Internet Shared Bandwidth instance. Unit: Mbit/s.
                Valid values: `1` to `1000`. Default value: `1`.
         :param pulumi.Input[_builtins.str] bandwidth_package_name: The description of the EIP bandwidth plan. The description must be 2 to 256 characters in length. It must start with a letter but cannot start with `http://` or `https://`.
-        :param pulumi.Input[_builtins.str] create_time: The creation time.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time.
         :param pulumi.Input[_builtins.bool] deletion_protection: Specifies whether to enable deletion protection. Valid values:
         :param pulumi.Input[_builtins.str] description: The description of the Internet Shared Bandwidth instance.
                The description must be 0 to 256 characters in length and cannot start with `http://` or `https://`.
         :param pulumi.Input[_builtins.str] force: Specifies whether to forcefully delete the Internet Shared Bandwidth instance. Valid values:
-        :param pulumi.Input[_builtins.str] internet_charge_type: Billing method of Internet Shared Bandwidth. Valid values:
+        :param pulumi.Input[_builtins.str] internet_charge_type: Billing method of Internet Shared Bandwidth. Valid values: `PayBy95`, `PayByBandwidth`, `PayByTraffic`, `PayByDominantTraffic`, `PayByOld95`.
                `PayByTraffic`: billed by primary traffic.
                
                - `PayByBandwidth` (default): Billing by bandwidth.
                - `PayBy95`: Billed as Enhanced 95.
                - `PayByDominantTraffic`: billed by primary traffic.
-        :param pulumi.Input[_builtins.str] isp: The line type. Valid values:
+        :param pulumi.Input[_builtins.str] isp: The line type. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`, `BGP_FinanceCloud`, `BGP_International`.
                
                - `BGP` (default) All regions support BGP (Multi-ISP).
                - `BGP_PRO` BGP (Multi-ISP) Pro lines are available in the China (Hong Kong), Singapore, Japan (Tokyo), Philippines (Manila), Malaysia (Kuala Lumpur), Indonesia (Jakarta), and Thailand (Bangkok) regions.
@@ -346,19 +346,19 @@ class _CommonBandwithPackageState:
                - `ChinaMobile_L2`
                
                If your services are deployed in China East 1 Finance, this parameter is required and you must set the value to `BGP_FinanceCloud`.
-        :param pulumi.Input[_builtins.str] name: . Field 'name' has been deprecated from provider version 1.120.0. New field 'bandwidth_package_name' instead.
-        :param pulumi.Input[_builtins.str] payment_type: The billing type of the Internet Shared Bandwidth instance. Valid values: `PayAsYouGo`, `Subscription`.
+        :param pulumi.Input[_builtins.str] name: . Field `name` has been deprecated from provider version 1.120.0. New field `bandwidth_package_name` instead.
+        :param pulumi.Input[_builtins.str] payment_type: (String) The billing type of the Internet Shared Bandwidth instance. Valid values: `PayAsYouGo`, `Subscription`.
         :param pulumi.Input[_builtins.int] ratio: The percentage of the minimum bandwidth commitment. The value is only `20`.
                
                This parameter is required when the value of `InternetChargeType` is `PayBy95`.
                
                > **NOTE:** This parameter is available only on the Alibaba Cloud China site.
-        :param pulumi.Input[_builtins.str] region_id: The pagination token that is used in the next request to retrieve a new page of results.
+        :param pulumi.Input[_builtins.str] region_id: (String) The pagination token that is used in the next request to retrieve a new page of results.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which you want to move the resource.
                
                > **NOTE:**   You can use resource groups to facilitate resource grouping and permission management for an Alibaba Cloud. For more information, see [What is resource management?](https://www.alibabacloud.com/help/en/doc-detail/94475.html)
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_protection_types: The edition of Anti-DDoS. If you do not set this parameter, Anti-DDoS Origin Basic is used. If you set the value to AntiDDoS_Enhanced, Anti-DDoS Pro(Premium) is used. It is valid when `internet_charge_type` is `PayBy95`.
-        :param pulumi.Input[_builtins.str] status: The status of the Internet Shared Bandwidth instance. Default value: `Available`.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Internet Shared Bandwidth instance. Default value: `Available`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
         :param pulumi.Input[_builtins.str] zone: The zone of the Internet Shared Bandwidth instance. This parameter is required if you create an Internet Shared Bandwidth instance for a cloud box.
                
@@ -431,7 +431,7 @@ class _CommonBandwithPackageState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time.
+        (String) The creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -480,7 +480,7 @@ class _CommonBandwithPackageState:
     @pulumi.getter(name="internetChargeType")
     def internet_charge_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Billing method of Internet Shared Bandwidth. Valid values:
+        Billing method of Internet Shared Bandwidth. Valid values: `PayBy95`, `PayByBandwidth`, `PayByTraffic`, `PayByDominantTraffic`, `PayByOld95`.
         `PayByTraffic`: billed by primary traffic.
 
         - `PayByBandwidth` (default): Billing by bandwidth.
@@ -497,7 +497,7 @@ class _CommonBandwithPackageState:
     @pulumi.getter
     def isp(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The line type. Valid values:
+        The line type. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`, `BGP_FinanceCloud`, `BGP_International`.
 
         - `BGP` (default) All regions support BGP (Multi-ISP).
         - `BGP_PRO` BGP (Multi-ISP) Pro lines are available in the China (Hong Kong), Singapore, Japan (Tokyo), Philippines (Manila), Malaysia (Kuala Lumpur), Indonesia (Jakarta), and Thailand (Bangkok) regions.
@@ -524,7 +524,7 @@ class _CommonBandwithPackageState:
     @_utilities.deprecated("""Field 'name' has been deprecated since provider version 1.120.0. New field 'bandwidth_package_name' instead.""")
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        . Field 'name' has been deprecated from provider version 1.120.0. New field 'bandwidth_package_name' instead.
+        . Field `name` has been deprecated from provider version 1.120.0. New field `bandwidth_package_name` instead.
         """
         return pulumi.get(self, "name")
 
@@ -536,7 +536,7 @@ class _CommonBandwithPackageState:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The billing type of the Internet Shared Bandwidth instance. Valid values: `PayAsYouGo`, `Subscription`.
+        (String) The billing type of the Internet Shared Bandwidth instance. Valid values: `PayAsYouGo`, `Subscription`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -564,7 +564,7 @@ class _CommonBandwithPackageState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The pagination token that is used in the next request to retrieve a new page of results.
+        (String) The pagination token that is used in the next request to retrieve a new page of results.
         """
         return pulumi.get(self, "region_id")
 
@@ -602,7 +602,7 @@ class _CommonBandwithPackageState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the Internet Shared Bandwidth instance. Default value: `Available`.
+        (String) The status of the Internet Shared Bandwidth instance. Default value: `Available`.
         """
         return pulumi.get(self, "status")
 
@@ -662,7 +662,7 @@ class CommonBandwithPackage(pulumi.CustomResource):
 
         > **NOTE:** Terraform will auto build common bandwidth package instance while it uses `vpc.CommonBandwithPackage` to build a common bandwidth package resource.
 
-        For additional details, see the documentation[https://help.aliyun.com/zh/internet-shared-bandwidth/user-guide/internet-shared-bandwidth-overview?spm=a2c4g.11186623.help-menu-55092.d_1_0.492c69ffKLbVqS].
+        For additional details, see [the documentation](https://www.alibabacloud.com/help/product/55092.html).
 
         For information about EIP Bandwidth Plan (CBWP) Common Bandwidth Package and how to use it, see [What is Common Bandwidth Package](https://www.alibabacloud.com/help/en/eip-bandwidth-plan).
 
@@ -718,13 +718,13 @@ class CommonBandwithPackage(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] description: The description of the Internet Shared Bandwidth instance.
                The description must be 0 to 256 characters in length and cannot start with `http://` or `https://`.
         :param pulumi.Input[_builtins.str] force: Specifies whether to forcefully delete the Internet Shared Bandwidth instance. Valid values:
-        :param pulumi.Input[_builtins.str] internet_charge_type: Billing method of Internet Shared Bandwidth. Valid values:
+        :param pulumi.Input[_builtins.str] internet_charge_type: Billing method of Internet Shared Bandwidth. Valid values: `PayBy95`, `PayByBandwidth`, `PayByTraffic`, `PayByDominantTraffic`, `PayByOld95`.
                `PayByTraffic`: billed by primary traffic.
                
                - `PayByBandwidth` (default): Billing by bandwidth.
                - `PayBy95`: Billed as Enhanced 95.
                - `PayByDominantTraffic`: billed by primary traffic.
-        :param pulumi.Input[_builtins.str] isp: The line type. Valid values:
+        :param pulumi.Input[_builtins.str] isp: The line type. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`, `BGP_FinanceCloud`, `BGP_International`.
                
                - `BGP` (default) All regions support BGP (Multi-ISP).
                - `BGP_PRO` BGP (Multi-ISP) Pro lines are available in the China (Hong Kong), Singapore, Japan (Tokyo), Philippines (Manila), Malaysia (Kuala Lumpur), Indonesia (Jakarta), and Thailand (Bangkok) regions.
@@ -739,7 +739,7 @@ class CommonBandwithPackage(pulumi.CustomResource):
                - `ChinaMobile_L2`
                
                If your services are deployed in China East 1 Finance, this parameter is required and you must set the value to `BGP_FinanceCloud`.
-        :param pulumi.Input[_builtins.str] name: . Field 'name' has been deprecated from provider version 1.120.0. New field 'bandwidth_package_name' instead.
+        :param pulumi.Input[_builtins.str] name: . Field `name` has been deprecated from provider version 1.120.0. New field `bandwidth_package_name` instead.
         :param pulumi.Input[_builtins.int] ratio: The percentage of the minimum bandwidth commitment. The value is only `20`.
                
                This parameter is required when the value of `InternetChargeType` is `PayBy95`.
@@ -765,7 +765,7 @@ class CommonBandwithPackage(pulumi.CustomResource):
 
         > **NOTE:** Terraform will auto build common bandwidth package instance while it uses `vpc.CommonBandwithPackage` to build a common bandwidth package resource.
 
-        For additional details, see the documentation[https://help.aliyun.com/zh/internet-shared-bandwidth/user-guide/internet-shared-bandwidth-overview?spm=a2c4g.11186623.help-menu-55092.d_1_0.492c69ffKLbVqS].
+        For additional details, see [the documentation](https://www.alibabacloud.com/help/product/55092.html).
 
         For information about EIP Bandwidth Plan (CBWP) Common Bandwidth Package and how to use it, see [What is Common Bandwidth Package](https://www.alibabacloud.com/help/en/eip-bandwidth-plan).
 
@@ -905,18 +905,18 @@ class CommonBandwithPackage(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] bandwidth: The maximum bandwidth of the Internet Shared Bandwidth instance. Unit: Mbit/s.
                Valid values: `1` to `1000`. Default value: `1`.
         :param pulumi.Input[_builtins.str] bandwidth_package_name: The description of the EIP bandwidth plan. The description must be 2 to 256 characters in length. It must start with a letter but cannot start with `http://` or `https://`.
-        :param pulumi.Input[_builtins.str] create_time: The creation time.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time.
         :param pulumi.Input[_builtins.bool] deletion_protection: Specifies whether to enable deletion protection. Valid values:
         :param pulumi.Input[_builtins.str] description: The description of the Internet Shared Bandwidth instance.
                The description must be 0 to 256 characters in length and cannot start with `http://` or `https://`.
         :param pulumi.Input[_builtins.str] force: Specifies whether to forcefully delete the Internet Shared Bandwidth instance. Valid values:
-        :param pulumi.Input[_builtins.str] internet_charge_type: Billing method of Internet Shared Bandwidth. Valid values:
+        :param pulumi.Input[_builtins.str] internet_charge_type: Billing method of Internet Shared Bandwidth. Valid values: `PayBy95`, `PayByBandwidth`, `PayByTraffic`, `PayByDominantTraffic`, `PayByOld95`.
                `PayByTraffic`: billed by primary traffic.
                
                - `PayByBandwidth` (default): Billing by bandwidth.
                - `PayBy95`: Billed as Enhanced 95.
                - `PayByDominantTraffic`: billed by primary traffic.
-        :param pulumi.Input[_builtins.str] isp: The line type. Valid values:
+        :param pulumi.Input[_builtins.str] isp: The line type. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`, `BGP_FinanceCloud`, `BGP_International`.
                
                - `BGP` (default) All regions support BGP (Multi-ISP).
                - `BGP_PRO` BGP (Multi-ISP) Pro lines are available in the China (Hong Kong), Singapore, Japan (Tokyo), Philippines (Manila), Malaysia (Kuala Lumpur), Indonesia (Jakarta), and Thailand (Bangkok) regions.
@@ -931,19 +931,19 @@ class CommonBandwithPackage(pulumi.CustomResource):
                - `ChinaMobile_L2`
                
                If your services are deployed in China East 1 Finance, this parameter is required and you must set the value to `BGP_FinanceCloud`.
-        :param pulumi.Input[_builtins.str] name: . Field 'name' has been deprecated from provider version 1.120.0. New field 'bandwidth_package_name' instead.
-        :param pulumi.Input[_builtins.str] payment_type: The billing type of the Internet Shared Bandwidth instance. Valid values: `PayAsYouGo`, `Subscription`.
+        :param pulumi.Input[_builtins.str] name: . Field `name` has been deprecated from provider version 1.120.0. New field `bandwidth_package_name` instead.
+        :param pulumi.Input[_builtins.str] payment_type: (String) The billing type of the Internet Shared Bandwidth instance. Valid values: `PayAsYouGo`, `Subscription`.
         :param pulumi.Input[_builtins.int] ratio: The percentage of the minimum bandwidth commitment. The value is only `20`.
                
                This parameter is required when the value of `InternetChargeType` is `PayBy95`.
                
                > **NOTE:** This parameter is available only on the Alibaba Cloud China site.
-        :param pulumi.Input[_builtins.str] region_id: The pagination token that is used in the next request to retrieve a new page of results.
+        :param pulumi.Input[_builtins.str] region_id: (String) The pagination token that is used in the next request to retrieve a new page of results.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which you want to move the resource.
                
                > **NOTE:**   You can use resource groups to facilitate resource grouping and permission management for an Alibaba Cloud. For more information, see [What is resource management?](https://www.alibabacloud.com/help/en/doc-detail/94475.html)
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_protection_types: The edition of Anti-DDoS. If you do not set this parameter, Anti-DDoS Origin Basic is used. If you set the value to AntiDDoS_Enhanced, Anti-DDoS Pro(Premium) is used. It is valid when `internet_charge_type` is `PayBy95`.
-        :param pulumi.Input[_builtins.str] status: The status of the Internet Shared Bandwidth instance. Default value: `Available`.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Internet Shared Bandwidth instance. Default value: `Available`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
         :param pulumi.Input[_builtins.str] zone: The zone of the Internet Shared Bandwidth instance. This parameter is required if you create an Internet Shared Bandwidth instance for a cloud box.
                
@@ -1033,7 +1033,7 @@ class CommonBandwithPackage(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time.
+        (String) The creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -1066,7 +1066,7 @@ class CommonBandwithPackage(pulumi.CustomResource):
     @pulumi.getter(name="internetChargeType")
     def internet_charge_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Billing method of Internet Shared Bandwidth. Valid values:
+        Billing method of Internet Shared Bandwidth. Valid values: `PayBy95`, `PayByBandwidth`, `PayByTraffic`, `PayByDominantTraffic`, `PayByOld95`.
         `PayByTraffic`: billed by primary traffic.
 
         - `PayByBandwidth` (default): Billing by bandwidth.
@@ -1079,7 +1079,7 @@ class CommonBandwithPackage(pulumi.CustomResource):
     @pulumi.getter
     def isp(self) -> pulumi.Output[_builtins.str]:
         """
-        The line type. Valid values:
+        The line type. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`, `BGP_FinanceCloud`, `BGP_International`.
 
         - `BGP` (default) All regions support BGP (Multi-ISP).
         - `BGP_PRO` BGP (Multi-ISP) Pro lines are available in the China (Hong Kong), Singapore, Japan (Tokyo), Philippines (Manila), Malaysia (Kuala Lumpur), Indonesia (Jakarta), and Thailand (Bangkok) regions.
@@ -1102,7 +1102,7 @@ class CommonBandwithPackage(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'name' has been deprecated since provider version 1.120.0. New field 'bandwidth_package_name' instead.""")
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        . Field 'name' has been deprecated from provider version 1.120.0. New field 'bandwidth_package_name' instead.
+        . Field `name` has been deprecated from provider version 1.120.0. New field `bandwidth_package_name` instead.
         """
         return pulumi.get(self, "name")
 
@@ -1110,7 +1110,7 @@ class CommonBandwithPackage(pulumi.CustomResource):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The billing type of the Internet Shared Bandwidth instance. Valid values: `PayAsYouGo`, `Subscription`.
+        (String) The billing type of the Internet Shared Bandwidth instance. Valid values: `PayAsYouGo`, `Subscription`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -1130,7 +1130,7 @@ class CommonBandwithPackage(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The pagination token that is used in the next request to retrieve a new page of results.
+        (String) The pagination token that is used in the next request to retrieve a new page of results.
         """
         return pulumi.get(self, "region_id")
 
@@ -1156,7 +1156,7 @@ class CommonBandwithPackage(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the Internet Shared Bandwidth instance. Default value: `Available`.
+        (String) The status of the Internet Shared Bandwidth instance. Default value: `Available`.
         """
         return pulumi.get(self, "status")
 

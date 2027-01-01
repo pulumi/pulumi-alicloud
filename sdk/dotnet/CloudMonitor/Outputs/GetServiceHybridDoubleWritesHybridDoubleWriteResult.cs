@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.CloudMonitor.Outputs
     public sealed class GetServiceHybridDoubleWritesHybridDoubleWriteResult
     {
         /// <summary>
-        /// The ID of the Hybrid Double Write. It formats as `&lt;source_namespace&gt;:&lt;source_user_id&gt;`.
+        /// (String) The ID of the Hybrid Double Write. It formats as `&lt;source_namespace&gt;:&lt;source_user_id&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>

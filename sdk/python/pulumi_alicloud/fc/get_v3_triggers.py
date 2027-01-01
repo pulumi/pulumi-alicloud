@@ -67,7 +67,7 @@ class GetV3TriggersResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Trigger IDs.
+        (List) A list of Trigger IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -80,7 +80,7 @@ class GetV3TriggersResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of name of Triggers.
+        (List) A list of name of Triggers.
         """
         return pulumi.get(self, "names")
 
@@ -93,7 +93,7 @@ class GetV3TriggersResult:
     @pulumi.getter
     def triggers(self) -> Sequence['outputs.GetV3TriggersTriggerResult']:
         """
-        A list of Trigger Entries. Each element contains the following attributes:
+        A list of Trigger Entries.
         """
         return pulumi.get(self, "triggers")
 

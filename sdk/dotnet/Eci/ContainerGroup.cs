@@ -193,6 +193,8 @@ namespace Pulumi.AliCloud.Eci
     /// ```sh
     /// $ pulumi import alicloud:eci/containerGroup:ContainerGroup example &lt;container_group_id&gt;
     /// ```
+    /// 
+    /// &gt; **NOTE:** `AcrRegistryInfo` (including `ArnService` and `ArnUser`) cannot be read back from the API, so it is not reconstructed on import. Configuring these role ARNs after import requires replacement of the container group; review the plan before applying.
     /// </summary>
     [AliCloudResourceType("alicloud:eci/containerGroup:ContainerGroup")]
     public partial class ContainerGroup : global::Pulumi.CustomResource
@@ -294,13 +296,13 @@ namespace Pulumi.AliCloud.Eci
         public Output<string> InstanceType { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.170.0) The Public IP of the container group.
+        /// (String, Available since v1.170.0) The Public IP of the container group.
         /// </summary>
         [Output("internetIp")]
         public Output<string> InternetIp { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.170.0) The Private IP of the container group.
+        /// (String, Available since v1.170.0) The Private IP of the container group.
         /// </summary>
         [Output("intranetIp")]
         public Output<string> IntranetIp { get; private set; } = null!;
@@ -324,7 +326,9 @@ namespace Pulumi.AliCloud.Eci
         public Output<string?> RamRoleName { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the resource group. **NOTE:** From version 1.208.0, `ResourceGroupId` can be modified.
+        /// The ID of the resource group.
+        /// 
+        /// &gt; **NOTE:** From version 1.208.0, `ResourceGroupId` can be modified.
         /// </summary>
         [Output("resourceGroupId")]
         public Output<string> ResourceGroupId { get; private set; } = null!;
@@ -360,7 +364,7 @@ namespace Pulumi.AliCloud.Eci
         public Output<string> SpotStrategy { get; private set; } = null!;
 
         /// <summary>
-        /// The status of container group.
+        /// (String) The status of container group.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -387,7 +391,8 @@ namespace Pulumi.AliCloud.Eci
 
         /// <summary>
         /// The ID of the VSwitch. Currently, container groups can only be deployed in VPC networks. The number of IP addresses in the VSwitch CIDR block determines the maximum number of container groups that can be created in the VSwitch. Before you can create an ECI instance, plan the CIDR block of the VSwitch.
-        /// **NOTE:** From version 1.208.0, You can specify up to 10 `VswitchId`. Separate multiple vSwitch IDs with commas (,), such as vsw-***,vsw-***.  attribute `VswitchId` updating diff will be ignored when you set multiple vSwitchIds, there is only one valid `VswitchId` exists in the set vSwitchIds.
+        /// 
+        /// &gt; **NOTE:** From version 1.208.0, You can specify up to 10 `VswitchId`. Separate multiple vSwitch IDs with commas (,), such as vsw-***,vsw-***.  attribute `VswitchId` updating diff will be ignored when you set multiple vSwitchIds, there is only one valid `VswitchId` exists in the set vSwitchIds.
         /// </summary>
         [Output("vswitchId")]
         public Output<string> VswitchId { get; private set; } = null!;
@@ -589,7 +594,9 @@ namespace Pulumi.AliCloud.Eci
         public Input<string>? RamRoleName { get; set; }
 
         /// <summary>
-        /// The ID of the resource group. **NOTE:** From version 1.208.0, `ResourceGroupId` can be modified.
+        /// The ID of the resource group.
+        /// 
+        /// &gt; **NOTE:** From version 1.208.0, `ResourceGroupId` can be modified.
         /// </summary>
         [Input("resourceGroupId")]
         public Input<string>? ResourceGroupId { get; set; }
@@ -658,7 +665,8 @@ namespace Pulumi.AliCloud.Eci
 
         /// <summary>
         /// The ID of the VSwitch. Currently, container groups can only be deployed in VPC networks. The number of IP addresses in the VSwitch CIDR block determines the maximum number of container groups that can be created in the VSwitch. Before you can create an ECI instance, plan the CIDR block of the VSwitch.
-        /// **NOTE:** From version 1.208.0, You can specify up to 10 `VswitchId`. Separate multiple vSwitch IDs with commas (,), such as vsw-***,vsw-***.  attribute `VswitchId` updating diff will be ignored when you set multiple vSwitchIds, there is only one valid `VswitchId` exists in the set vSwitchIds.
+        /// 
+        /// &gt; **NOTE:** From version 1.208.0, You can specify up to 10 `VswitchId`. Separate multiple vSwitch IDs with commas (,), such as vsw-***,vsw-***.  attribute `VswitchId` updating diff will be ignored when you set multiple vSwitchIds, there is only one valid `VswitchId` exists in the set vSwitchIds.
         /// </summary>
         [Input("vswitchId", required: true)]
         public Input<string> VswitchId { get; set; } = null!;
@@ -804,13 +812,13 @@ namespace Pulumi.AliCloud.Eci
         public Input<string>? InstanceType { get; set; }
 
         /// <summary>
-        /// (Available since v1.170.0) The Public IP of the container group.
+        /// (String, Available since v1.170.0) The Public IP of the container group.
         /// </summary>
         [Input("internetIp")]
         public Input<string>? InternetIp { get; set; }
 
         /// <summary>
-        /// (Available since v1.170.0) The Private IP of the container group.
+        /// (String, Available since v1.170.0) The Private IP of the container group.
         /// </summary>
         [Input("intranetIp")]
         public Input<string>? IntranetIp { get; set; }
@@ -834,7 +842,9 @@ namespace Pulumi.AliCloud.Eci
         public Input<string>? RamRoleName { get; set; }
 
         /// <summary>
-        /// The ID of the resource group. **NOTE:** From version 1.208.0, `ResourceGroupId` can be modified.
+        /// The ID of the resource group.
+        /// 
+        /// &gt; **NOTE:** From version 1.208.0, `ResourceGroupId` can be modified.
         /// </summary>
         [Input("resourceGroupId")]
         public Input<string>? ResourceGroupId { get; set; }
@@ -870,7 +880,7 @@ namespace Pulumi.AliCloud.Eci
         public Input<string>? SpotStrategy { get; set; }
 
         /// <summary>
-        /// The status of container group.
+        /// (String) The status of container group.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -909,7 +919,8 @@ namespace Pulumi.AliCloud.Eci
 
         /// <summary>
         /// The ID of the VSwitch. Currently, container groups can only be deployed in VPC networks. The number of IP addresses in the VSwitch CIDR block determines the maximum number of container groups that can be created in the VSwitch. Before you can create an ECI instance, plan the CIDR block of the VSwitch.
-        /// **NOTE:** From version 1.208.0, You can specify up to 10 `VswitchId`. Separate multiple vSwitch IDs with commas (,), such as vsw-***,vsw-***.  attribute `VswitchId` updating diff will be ignored when you set multiple vSwitchIds, there is only one valid `VswitchId` exists in the set vSwitchIds.
+        /// 
+        /// &gt; **NOTE:** From version 1.208.0, You can specify up to 10 `VswitchId`. Separate multiple vSwitch IDs with commas (,), such as vsw-***,vsw-***.  attribute `VswitchId` updating diff will be ignored when you set multiple vSwitchIds, there is only one valid `VswitchId` exists in the set vSwitchIds.
         /// </summary>
         [Input("vswitchId")]
         public Input<string>? VswitchId { get; set; }

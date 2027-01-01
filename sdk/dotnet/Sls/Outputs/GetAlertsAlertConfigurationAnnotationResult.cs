@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Sls.Outputs
     public sealed class GetAlertsAlertConfigurationAnnotationResult
     {
         /// <summary>
-        /// Field name.
+        /// (String) Field name.
         /// </summary>
         public readonly string Key;
         /// <summary>
-        /// Field value.
+        /// (String) Field value.
         /// </summary>
         public readonly string Value;
 

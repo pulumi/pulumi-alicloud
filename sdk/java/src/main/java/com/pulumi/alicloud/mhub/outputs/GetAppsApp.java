@@ -11,42 +11,42 @@ import java.util.Objects;
 @CustomType
 public final class GetAppsApp {
     /**
-     * @return Application AppKey, which uniquely identifies an application when requested by the interface
+     * @return (String) Application AppKey, which uniquely identifies an application when requested by the interface
      * 
      */
     private String appKey;
     /**
-     * @return The Name of the App.
+     * @return (String) The Name of the App.
      * 
      */
     private String appName;
     /**
-     * @return iOS application ID. Required when creating an iOS app. **NOTE:** Either `bundleId` or `packageName` must be set.
+     * @return (String) iOS application ID. Required when creating an iOS app.
      * 
      */
     private String bundleId;
     /**
-     * @return The CreateTime of the App.
+     * @return (String) The CreateTime of the App.
      * 
      */
     private String createTime;
     /**
-     * @return Base64 string of picture.
+     * @return (String) Base64 string of picture.
      * 
      */
     private String encodedIcon;
     /**
-     * @return The ID of the App.
+     * @return (String) The ID of the App.
      * 
      */
     private String id;
     /**
-     * @return The Industry ID of the app. For information about Industry and how to use it, MHUB[Industry](https://help.aliyun.com/document_detail/201638.html).
+     * @return (String) The Industry ID of the app. For information about Industry and how to use it, MHUB[Industry](https://help.aliyun.com/document_detail/201638.html).
      * 
      */
     private String industryId;
     /**
-     * @return Android App package name.  **NOTE:** Either `bundleId` or `packageName` must be set.
+     * @return (String) Android App package name.
      * 
      */
     private String packageName;
@@ -56,63 +56,63 @@ public final class GetAppsApp {
      */
     private String productId;
     /**
-     * @return The type of the App. Valid values: `Android` and `iOS`.
+     * @return (String) The type of the App. Valid values: `Android` and `iOS`.
      * 
      */
     private String type;
 
     private GetAppsApp() {}
     /**
-     * @return Application AppKey, which uniquely identifies an application when requested by the interface
+     * @return (String) Application AppKey, which uniquely identifies an application when requested by the interface
      * 
      */
     public String appKey() {
         return this.appKey;
     }
     /**
-     * @return The Name of the App.
+     * @return (String) The Name of the App.
      * 
      */
     public String appName() {
         return this.appName;
     }
     /**
-     * @return iOS application ID. Required when creating an iOS app. **NOTE:** Either `bundleId` or `packageName` must be set.
+     * @return (String) iOS application ID. Required when creating an iOS app.
      * 
      */
     public String bundleId() {
         return this.bundleId;
     }
     /**
-     * @return The CreateTime of the App.
+     * @return (String) The CreateTime of the App.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return Base64 string of picture.
+     * @return (String) Base64 string of picture.
      * 
      */
     public String encodedIcon() {
         return this.encodedIcon;
     }
     /**
-     * @return The ID of the App.
+     * @return (String) The ID of the App.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The Industry ID of the app. For information about Industry and how to use it, MHUB[Industry](https://help.aliyun.com/document_detail/201638.html).
+     * @return (String) The Industry ID of the app. For information about Industry and how to use it, MHUB[Industry](https://help.aliyun.com/document_detail/201638.html).
      * 
      */
     public String industryId() {
         return this.industryId;
     }
     /**
-     * @return Android App package name.  **NOTE:** Either `bundleId` or `packageName` must be set.
+     * @return (String) Android App package name.
      * 
      */
     public String packageName() {
@@ -126,7 +126,7 @@ public final class GetAppsApp {
         return this.productId;
     }
     /**
-     * @return The type of the App. Valid values: `Android` and `iOS`.
+     * @return (String) The type of the App. Valid values: `Android` and `iOS`.
      * 
      */
     public String type() {

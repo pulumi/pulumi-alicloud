@@ -12,12 +12,12 @@ import java.util.Objects;
 @CustomType
 public final class GetSecurityPoliciesPolicy {
     /**
-     * @return The supported cipher suites, which are determined by the TLS protocol version.
+     * @return (List) The supported cipher suites, which are determined by the TLS protocol version.
      * 
      */
     private List<String> ciphers;
     /**
-     * @return The ID of the Security Policy.
+     * @return (String) The ID of the Security Policy.
      * 
      */
     private String id;
@@ -27,36 +27,36 @@ public final class GetSecurityPoliciesPolicy {
      */
     private String resourceGroupId;
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     private String securityPolicyId;
     /**
-     * @return The name of the resource. The name must be 2 to 128 characters in length and must start with a letter. It can contain digits, periods (.), underscores (_), and hyphens (-).
+     * @return The name of the resource.
      * 
      */
     private String securityPolicyName;
     /**
-     * @return The status of the resource.
+     * @return The status of the resource. Valid values : `Available`, `Configuring`.
      * 
      */
     private String status;
     /**
-     * @return The TLS protocol versions that are supported. Valid values: TLSv1.0, TLSv1.1, TLSv1.2 and TLSv1.3.
+     * @return (List) The TLS protocol versions that are supported. Valid values: `TLSv1.0`, `TLSv1.1`, `TLSv1.2` and `TLSv1.3`.
      * 
      */
     private List<String> tlsVersions;
 
     private GetSecurityPoliciesPolicy() {}
     /**
-     * @return The supported cipher suites, which are determined by the TLS protocol version.
+     * @return (List) The supported cipher suites, which are determined by the TLS protocol version.
      * 
      */
     public List<String> ciphers() {
         return this.ciphers;
     }
     /**
-     * @return The ID of the Security Policy.
+     * @return (String) The ID of the Security Policy.
      * 
      */
     public String id() {
@@ -70,28 +70,28 @@ public final class GetSecurityPoliciesPolicy {
         return this.resourceGroupId;
     }
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public String securityPolicyId() {
         return this.securityPolicyId;
     }
     /**
-     * @return The name of the resource. The name must be 2 to 128 characters in length and must start with a letter. It can contain digits, periods (.), underscores (_), and hyphens (-).
+     * @return The name of the resource.
      * 
      */
     public String securityPolicyName() {
         return this.securityPolicyName;
     }
     /**
-     * @return The status of the resource.
+     * @return The status of the resource. Valid values : `Available`, `Configuring`.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The TLS protocol versions that are supported. Valid values: TLSv1.0, TLSv1.1, TLSv1.2 and TLSv1.3.
+     * @return (List) The TLS protocol versions that are supported. Valid values: `TLSv1.0`, `TLSv1.1`, `TLSv1.2` and `TLSv1.3`.
      * 
      */
     public List<String> tlsVersions() {

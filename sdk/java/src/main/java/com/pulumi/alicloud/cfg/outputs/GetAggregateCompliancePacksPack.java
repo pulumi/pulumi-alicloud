@@ -14,22 +14,22 @@ import java.util.Objects;
 @CustomType
 public final class GetAggregateCompliancePacksPack {
     /**
-     * @return The Aliyun User Id.
+     * @return (String) The Aliyun User Id.
      * 
      */
     private String accountId;
     /**
-     * @return The Aggregate Compliance Package Name.
+     * @return (String) The Aggregate Compliance Package Name.
      * 
      */
     private String aggregateCompliancePackName;
     /**
-     * @return The Aggregate Compliance Package Id.
+     * @return (String) The Aggregate Compliance Package Id.
      * 
      */
     private String aggregatorCompliancePackId;
     /**
-     * @return The template ID of the Compliance Package.
+     * @return (String) The template ID of the Compliance Package.
      * 
      */
     private String compliancePackTemplateId;
@@ -39,17 +39,17 @@ public final class GetAggregateCompliancePacksPack {
      */
     private List<GetAggregateCompliancePacksPackConfigRule> configRules;
     /**
-     * @return The description of aggregate compliance pack.
+     * @return (String) The description of aggregate compliance pack.
      * 
      */
     private String description;
     /**
-     * @return The ID of the Aggregate Compliance Pack.
+     * @return (String) The ID of the Aggregate Compliance Pack.
      * 
      */
     private String id;
     /**
-     * @return The Risk Level.
+     * @return (Int) The Risk Level.
      * 
      */
     private Integer riskLevel;
@@ -61,28 +61,28 @@ public final class GetAggregateCompliancePacksPack {
 
     private GetAggregateCompliancePacksPack() {}
     /**
-     * @return The Aliyun User Id.
+     * @return (String) The Aliyun User Id.
      * 
      */
     public String accountId() {
         return this.accountId;
     }
     /**
-     * @return The Aggregate Compliance Package Name.
+     * @return (String) The Aggregate Compliance Package Name.
      * 
      */
     public String aggregateCompliancePackName() {
         return this.aggregateCompliancePackName;
     }
     /**
-     * @return The Aggregate Compliance Package Id.
+     * @return (String) The Aggregate Compliance Package Id.
      * 
      */
     public String aggregatorCompliancePackId() {
         return this.aggregatorCompliancePackId;
     }
     /**
-     * @return The template ID of the Compliance Package.
+     * @return (String) The template ID of the Compliance Package.
      * 
      */
     public String compliancePackTemplateId() {
@@ -96,21 +96,21 @@ public final class GetAggregateCompliancePacksPack {
         return this.configRules;
     }
     /**
-     * @return The description of aggregate compliance pack.
+     * @return (String) The description of aggregate compliance pack.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of the Aggregate Compliance Pack.
+     * @return (String) The ID of the Aggregate Compliance Pack.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The Risk Level.
+     * @return (Int) The Risk Level.
      * 
      */
     public Integer riskLevel() {

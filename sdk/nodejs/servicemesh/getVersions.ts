@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides ASM available versions in the specified region.
  *
- * > **NOTE:** Available in v1.161.0+.
+ * > **NOTE:** Available since v1.161.0.
  *
  * ## Example Usage
  *
@@ -41,12 +41,12 @@ export function getVersions(args?: GetVersionsArgs, opts?: pulumi.InvokeOptions)
 export interface GetVersionsArgs {
     /**
      * The edition of the ASM instance. Valid values:
-     * - Default: Standard Edition
-     * - Pro: Professional Edition
+     * - `Default`: `Standard` Edition
+     * - `Pro`: Professional Edition
      */
     edition?: string;
     /**
-     * A list of ASM versions. Its element formats as `<edition>:<version>`.
+     * The ASM versions available for the ASM instance of the current edition. Its element formats as `<edition>:<version>`.
      */
     ids?: string[];
     /**
@@ -59,19 +59,28 @@ export interface GetVersionsArgs {
  * A collection of values returned by getVersions.
  */
 export interface GetVersionsResult {
+    /**
+     * (String) The edition of the ASM instance.
+     */
     readonly edition?: string;
     /**
      * The provider-assigned unique ID for this managed resource.
      */
     readonly id: string;
+    /**
+     * (List) A list of ASM versions. Its element formats as `<edition>:<version>`.
+     */
     readonly ids: string[];
     readonly outputFile?: string;
+    /**
+     * A list of Service Mesh Service Meshes.
+     */
     readonly versions: outputs.servicemesh.GetVersionsVersion[];
 }
 /**
  * This data source provides ASM available versions in the specified region.
  *
- * > **NOTE:** Available in v1.161.0+.
+ * > **NOTE:** Available since v1.161.0.
  *
  * ## Example Usage
  *
@@ -103,12 +112,12 @@ export function getVersionsOutput(args?: GetVersionsOutputArgs, opts?: pulumi.In
 export interface GetVersionsOutputArgs {
     /**
      * The edition of the ASM instance. Valid values:
-     * - Default: Standard Edition
-     * - Pro: Professional Edition
+     * - `Default`: `Standard` Edition
+     * - `Pro`: Professional Edition
      */
     edition?: pulumi.Input<string | undefined>;
     /**
-     * A list of ASM versions. Its element formats as `<edition>:<version>`.
+     * The ASM versions available for the ASM instance of the current edition. Its element formats as `<edition>:<version>`.
      */
     ids?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**

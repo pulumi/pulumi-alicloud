@@ -16,13 +16,13 @@ import javax.annotation.Nullable;
 @CustomType
 public final class InstancesResult {
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The certificate brand.
+     * @return (String) The certificate brand.
      * 
      */
     private @Nullable String brand;
     private @Nullable String certificateStatus;
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The type of the certificate.
+     * @return (String) The type of the certificate.
      * 
      */
     private @Nullable String certificateType;
@@ -33,36 +33,36 @@ public final class InstancesResult {
      */
     private String id;
     /**
-     * @return A list of Instance IDs.
+     * @return (List) A list of Instance IDs.
      * 
      */
     private List<String> ids;
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The instance type.
+     * @return (String) The instance type.
      * 
      */
     private @Nullable String instanceType;
     /**
-     * @return A list of Instance Entries. Each element contains the following attributes:
+     * @return A list of Instance Entries.
      * 
      */
     private List<InstancesInstance> instances;
     private @Nullable String keyword;
     private @Nullable String outputFile;
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The ID of the resource group.
+     * @return (String) The ID of the resource group.
      * 
      */
     private @Nullable String resourceGroupId;
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The instance status.
+     * @return (String) The instance status.
      * 
      */
     private @Nullable String status;
 
     private InstancesResult() {}
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The certificate brand.
+     * @return (String) The certificate brand.
      * 
      */
     public Optional<String> brand() {
@@ -72,7 +72,7 @@ public final class InstancesResult {
         return Optional.ofNullable(this.certificateStatus);
     }
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The type of the certificate.
+     * @return (String) The type of the certificate.
      * 
      */
     public Optional<String> certificateType() {
@@ -89,21 +89,21 @@ public final class InstancesResult {
         return this.id;
     }
     /**
-     * @return A list of Instance IDs.
+     * @return (List) A list of Instance IDs.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The instance type.
+     * @return (String) The instance type.
      * 
      */
     public Optional<String> instanceType() {
         return Optional.ofNullable(this.instanceType);
     }
     /**
-     * @return A list of Instance Entries. Each element contains the following attributes:
+     * @return A list of Instance Entries.
      * 
      */
     public List<InstancesInstance> instances() {
@@ -116,14 +116,14 @@ public final class InstancesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The ID of the resource group.
+     * @return (String) The ID of the resource group.
      * 
      */
     public Optional<String> resourceGroupId() {
         return Optional.ofNullable(this.resourceGroupId);
     }
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The instance status.
+     * @return (String) The instance status.
      * 
      */
     public Optional<String> status() {

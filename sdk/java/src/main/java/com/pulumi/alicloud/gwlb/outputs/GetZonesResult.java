@@ -21,13 +21,13 @@ public final class GetZonesResult {
      */
     private String id;
     /**
-     * @return A list of Zone IDs.
+     * @return (List) A list of Zone IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String outputFile;
     /**
-     * @return A list of Zone Entries. Each element contains the following attributes:
+     * @return A list of Zone Entries.
      * 
      */
     private List<GetZonesZone> zones;
@@ -44,7 +44,7 @@ public final class GetZonesResult {
         return this.id;
     }
     /**
-     * @return A list of Zone IDs.
+     * @return (List) A list of Zone IDs.
      * 
      */
     public List<String> ids() {
@@ -54,7 +54,7 @@ public final class GetZonesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of Zone Entries. Each element contains the following attributes:
+     * @return A list of Zone Entries.
      * 
      */
     public List<GetZonesZone> zones() {

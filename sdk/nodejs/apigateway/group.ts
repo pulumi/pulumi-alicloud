@@ -92,7 +92,7 @@ export class Group extends pulumi.CustomResource {
      */
     declare public readonly basePath: pulumi.Output<string>;
     /**
-     * The description of the api gateway group. Defaults to null.
+     * The description of the api gateway group. Defaults to `null`.
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
@@ -100,19 +100,19 @@ export class Group extends pulumi.CustomResource {
      */
     declare public readonly instanceId: pulumi.Output<string>;
     /**
-     * The name of the api gateway group. Defaults to null.
+     * The name of the api gateway group. Defaults to `null`.
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * (Available in 1.69.0+)	Second-level domain name automatically assigned to the API group.
+     * (String, Available in 1.69.0+) Second-level domain name automatically assigned to the API group.
      */
     declare public /*out*/ readonly subDomain: pulumi.Output<string>;
     /**
-     * user_log_config defines the config of user log of the group. See `userLogConfig` below.
+     * `userLogConfig` defines the config of user log of the group. See `userLogConfig` below.
      */
     declare public readonly userLogConfig: pulumi.Output<outputs.apigateway.GroupUserLogConfig | undefined>;
     /**
-     * (Available in 1.69.0+)	Second-level VPC domain name automatically assigned to the API group.
+     * (String, Available in 1.69.0+) Second-level VPC domain name automatically assigned to the API group.
      */
     declare public /*out*/ readonly vpcDomain: pulumi.Output<string>;
     /**
@@ -166,7 +166,7 @@ export interface GroupState {
      */
     basePath?: pulumi.Input<string | undefined>;
     /**
-     * The description of the api gateway group. Defaults to null.
+     * The description of the api gateway group. Defaults to `null`.
      */
     description?: pulumi.Input<string | undefined>;
     /**
@@ -174,19 +174,19 @@ export interface GroupState {
      */
     instanceId?: pulumi.Input<string | undefined>;
     /**
-     * The name of the api gateway group. Defaults to null.
+     * The name of the api gateway group. Defaults to `null`.
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * (Available in 1.69.0+)	Second-level domain name automatically assigned to the API group.
+     * (String, Available in 1.69.0+) Second-level domain name automatically assigned to the API group.
      */
     subDomain?: pulumi.Input<string | undefined>;
     /**
-     * user_log_config defines the config of user log of the group. See `userLogConfig` below.
+     * `userLogConfig` defines the config of user log of the group. See `userLogConfig` below.
      */
     userLogConfig?: pulumi.Input<inputs.apigateway.GroupUserLogConfig | undefined>;
     /**
-     * (Available in 1.69.0+)	Second-level VPC domain name automatically assigned to the API group.
+     * (String, Available in 1.69.0+) Second-level VPC domain name automatically assigned to the API group.
      */
     vpcDomain?: pulumi.Input<string | undefined>;
     /**
@@ -204,7 +204,7 @@ export interface GroupArgs {
      */
     basePath?: pulumi.Input<string | undefined>;
     /**
-     * The description of the api gateway group. Defaults to null.
+     * The description of the api gateway group. Defaults to `null`.
      */
     description?: pulumi.Input<string | undefined>;
     /**
@@ -212,11 +212,11 @@ export interface GroupArgs {
      */
     instanceId?: pulumi.Input<string | undefined>;
     /**
-     * The name of the api gateway group. Defaults to null.
+     * The name of the api gateway group. Defaults to `null`.
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * user_log_config defines the config of user log of the group. See `userLogConfig` below.
+     * `userLogConfig` defines the config of user log of the group. See `userLogConfig` below.
      */
     userLogConfig?: pulumi.Input<inputs.apigateway.GroupUserLogConfig | undefined>;
     /**

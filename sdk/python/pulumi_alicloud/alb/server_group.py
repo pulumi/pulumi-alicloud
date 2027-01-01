@@ -56,21 +56,21 @@ class ServerGroupArgs:
         :param pulumi.Input[_builtins.bool] ipv6_enabled: Enable Ipv6
         :param pulumi.Input[_builtins.str] protocol: The backend protocol. Valid values:
                
-               *   `HTTP`: allows you to associate an HTTPS, HTTP, or QUIC listener with the server group. This is the default value.
+               * `HTTP`: allows you to associate an HTTPS, HTTP, or QUIC listener with the server group. This is the default value.
                
-               *   `HTTPS`: allows you to associate HTTPS listeners with backend servers.
+               * `HTTPS`: allows you to associate HTTPS listeners with backend servers.
                
-               *   `gRPC`: allows you to associate an HTTPS or QUIC listener with the server group.
+               * `GRPC`: allows you to associate an HTTPS or QUIC listener with the server group.
                
                > **NOTE:**   You do not need to specify a backend protocol if you set `ServerGroupType` to `Fc`.
         :param pulumi.Input[_builtins.str] resource_group_id: Elegant interrupt configuration.
-        :param pulumi.Input[_builtins.str] scheduler: The scheduling algorithm. Valid values:
+        :param pulumi.Input[_builtins.str] scheduler: The scheduling algorithm. Valid values: `Wrr`, `Wlc`, `Sch`, `Uch`.
                
-               *   `Wrr` (default): The weighted round-robin algorithm is used. Backend servers that have higher weights receive more requests than those that have lower weights.
+               * `Wrr` (default): The weighted round-robin algorithm is used. Backend servers that have higher weights receive more requests than those that have lower weights.
                
-               *   `Wlc`: The weighted least connections algorithm is used. Requests are distributed based on the weights and the number of connections to backend servers. If two backend servers have the same weight, the backend server that has fewer connections is expected to receive more requests.
+               * `Wlc`: The weighted least connections algorithm is used. Requests are distributed based on the weights and the number of connections to backend servers. If two backend servers have the same weight, the backend server that has fewer connections is expected to receive more requests.
                
-               *   `Sch`: The consistent hashing algorithm is used. Requests from the same source IP address are distributed to the same backend server.
+               * `Sch`: The consistent hashing algorithm is used. Requests from the same source IP address are distributed to the same backend server.
                
                > **NOTE:**  This parameter takes effect when the `ServerGroupType` parameter is set to `Instance` or `Ip`.
         :param pulumi.Input[_builtins.str] server_group_type: The type of server group. Valid values:
@@ -80,8 +80,12 @@ class ServerGroupArgs:
                - `Fc`: allows you to add servers by specifying functions of Function Compute.
         :param pulumi.Input[Sequence[pulumi.Input['ServerGroupServerArgs']]] servers: List of servers. See `servers` below.
         :param pulumi.Input[_builtins.str] service_name: Only applicable to the ALB Ingress scenario, indicating the K8s Service name corresponding to the server group.
+               
+               > **NOTE:** ALB ignores an empty `ServiceName` in `UpdateServerGroupAttribute`. Because this attribute is `Computed`, removing `service_name` from an existing configuration retains the current value; configure a new non-empty value to change it. An explicit `service_name = ""` is rejected during planning.
         :param pulumi.Input['ServerGroupSlowStartConfigArgs'] slow_start_config: Slow start configuration. See `slow_start_config` below.
-        :param pulumi.Input['ServerGroupStickySessionConfigArgs'] sticky_session_config: The configuration of health checks See `sticky_session_config` below.
+        :param pulumi.Input['ServerGroupStickySessionConfigArgs'] sticky_session_config: The configuration of the session persistence. See `sticky_session_config` below.
+               
+               > **NOTE:**  This parameter takes effect when the `server_group_type` parameter is set to `Instance` or `Ip`. When the server group is created without this block, the Provider sends `StickySessionEnabled = false`. Because this attribute is `Computed`, removing the block from an existing configuration keeps the current value; set `sticky_session_enabled = false` to disable session persistence explicitly.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The creation time of the resource
         :param pulumi.Input['ServerGroupUchConfigArgs'] uch_config: Url consistency hash parameter configuration See `uch_config` below.
         :param pulumi.Input[_builtins.bool] upstream_keepalive_enabled: Specifies whether to enable persistent TCP connections.
@@ -220,11 +224,11 @@ class ServerGroupArgs:
         """
         The backend protocol. Valid values:
 
-        *   `HTTP`: allows you to associate an HTTPS, HTTP, or QUIC listener with the server group. This is the default value.
+        * `HTTP`: allows you to associate an HTTPS, HTTP, or QUIC listener with the server group. This is the default value.
 
-        *   `HTTPS`: allows you to associate HTTPS listeners with backend servers.
+        * `HTTPS`: allows you to associate HTTPS listeners with backend servers.
 
-        *   `gRPC`: allows you to associate an HTTPS or QUIC listener with the server group.
+        * `GRPC`: allows you to associate an HTTPS or QUIC listener with the server group.
 
         > **NOTE:**   You do not need to specify a backend protocol if you set `ServerGroupType` to `Fc`.
         """
@@ -250,13 +254,13 @@ class ServerGroupArgs:
     @pulumi.getter
     def scheduler(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The scheduling algorithm. Valid values:
+        The scheduling algorithm. Valid values: `Wrr`, `Wlc`, `Sch`, `Uch`.
 
-        *   `Wrr` (default): The weighted round-robin algorithm is used. Backend servers that have higher weights receive more requests than those that have lower weights.
+        * `Wrr` (default): The weighted round-robin algorithm is used. Backend servers that have higher weights receive more requests than those that have lower weights.
 
-        *   `Wlc`: The weighted least connections algorithm is used. Requests are distributed based on the weights and the number of connections to backend servers. If two backend servers have the same weight, the backend server that has fewer connections is expected to receive more requests.
+        * `Wlc`: The weighted least connections algorithm is used. Requests are distributed based on the weights and the number of connections to backend servers. If two backend servers have the same weight, the backend server that has fewer connections is expected to receive more requests.
 
-        *   `Sch`: The consistent hashing algorithm is used. Requests from the same source IP address are distributed to the same backend server.
+        * `Sch`: The consistent hashing algorithm is used. Requests from the same source IP address are distributed to the same backend server.
 
         > **NOTE:**  This parameter takes effect when the `ServerGroupType` parameter is set to `Instance` or `Ip`.
         """
@@ -299,6 +303,8 @@ class ServerGroupArgs:
     def service_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Only applicable to the ALB Ingress scenario, indicating the K8s Service name corresponding to the server group.
+
+        > **NOTE:** ALB ignores an empty `ServiceName` in `UpdateServerGroupAttribute`. Because this attribute is `Computed`, removing `service_name` from an existing configuration retains the current value; configure a new non-empty value to change it. An explicit `service_name = ""` is rejected during planning.
         """
         return pulumi.get(self, "service_name")
 
@@ -322,7 +328,9 @@ class ServerGroupArgs:
     @pulumi.getter(name="stickySessionConfig")
     def sticky_session_config(self) -> pulumi.Input[Optional['ServerGroupStickySessionConfigArgs']]:
         """
-        The configuration of health checks See `sticky_session_config` below.
+        The configuration of the session persistence. See `sticky_session_config` below.
+
+        > **NOTE:**  This parameter takes effect when the `server_group_type` parameter is set to `Instance` or `Ip`. When the server group is created without this block, the Provider sends `StickySessionEnabled = false`. Because this attribute is `Computed`, removing the block from an existing configuration keeps the current value; set `sticky_session_enabled = false` to disable session persistence explicitly.
         """
         return pulumi.get(self, "sticky_session_config")
 
@@ -409,7 +417,7 @@ class _ServerGroupState:
         Input properties used for looking up and filtering ServerGroup resources.
 
         :param pulumi.Input['ServerGroupConnectionDrainConfigArgs'] connection_drain_config: Elegant interrupt configuration. See `connection_drain_config` below.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
         :param pulumi.Input[_builtins.bool] cross_zone_enabled: Indicates whether cross-zone load balancing is enabled for the server group. Valid values:
         :param pulumi.Input[_builtins.bool] dry_run: Whether to PreCheck only this request. Value:
                true: Send a check request,
@@ -421,21 +429,21 @@ class _ServerGroupState:
         :param pulumi.Input[_builtins.bool] ipv6_enabled: Enable Ipv6
         :param pulumi.Input[_builtins.str] protocol: The backend protocol. Valid values:
                
-               *   `HTTP`: allows you to associate an HTTPS, HTTP, or QUIC listener with the server group. This is the default value.
+               * `HTTP`: allows you to associate an HTTPS, HTTP, or QUIC listener with the server group. This is the default value.
                
-               *   `HTTPS`: allows you to associate HTTPS listeners with backend servers.
+               * `HTTPS`: allows you to associate HTTPS listeners with backend servers.
                
-               *   `gRPC`: allows you to associate an HTTPS or QUIC listener with the server group.
+               * `GRPC`: allows you to associate an HTTPS or QUIC listener with the server group.
                
                > **NOTE:**   You do not need to specify a backend protocol if you set `ServerGroupType` to `Fc`.
         :param pulumi.Input[_builtins.str] resource_group_id: Elegant interrupt configuration.
-        :param pulumi.Input[_builtins.str] scheduler: The scheduling algorithm. Valid values:
+        :param pulumi.Input[_builtins.str] scheduler: The scheduling algorithm. Valid values: `Wrr`, `Wlc`, `Sch`, `Uch`.
                
-               *   `Wrr` (default): The weighted round-robin algorithm is used. Backend servers that have higher weights receive more requests than those that have lower weights.
+               * `Wrr` (default): The weighted round-robin algorithm is used. Backend servers that have higher weights receive more requests than those that have lower weights.
                
-               *   `Wlc`: The weighted least connections algorithm is used. Requests are distributed based on the weights and the number of connections to backend servers. If two backend servers have the same weight, the backend server that has fewer connections is expected to receive more requests.
+               * `Wlc`: The weighted least connections algorithm is used. Requests are distributed based on the weights and the number of connections to backend servers. If two backend servers have the same weight, the backend server that has fewer connections is expected to receive more requests.
                
-               *   `Sch`: The consistent hashing algorithm is used. Requests from the same source IP address are distributed to the same backend server.
+               * `Sch`: The consistent hashing algorithm is used. Requests from the same source IP address are distributed to the same backend server.
                
                > **NOTE:**  This parameter takes effect when the `ServerGroupType` parameter is set to `Instance` or `Ip`.
         :param pulumi.Input[_builtins.str] server_group_name: The name of the server group. The name must be 2 to 128 characters in length, and can contain letters, digits, periods (.), underscores (\\_), and hyphens (-). The name must start with a letter.
@@ -446,9 +454,13 @@ class _ServerGroupState:
                - `Fc`: allows you to add servers by specifying functions of Function Compute.
         :param pulumi.Input[Sequence[pulumi.Input['ServerGroupServerArgs']]] servers: List of servers. See `servers` below.
         :param pulumi.Input[_builtins.str] service_name: Only applicable to the ALB Ingress scenario, indicating the K8s Service name corresponding to the server group.
+               
+               > **NOTE:** ALB ignores an empty `ServiceName` in `UpdateServerGroupAttribute`. Because this attribute is `Computed`, removing `service_name` from an existing configuration retains the current value; configure a new non-empty value to change it. An explicit `service_name = ""` is rejected during planning.
         :param pulumi.Input['ServerGroupSlowStartConfigArgs'] slow_start_config: Slow start configuration. See `slow_start_config` below.
-        :param pulumi.Input[_builtins.str] status: The status of the resource
-        :param pulumi.Input['ServerGroupStickySessionConfigArgs'] sticky_session_config: The configuration of health checks See `sticky_session_config` below.
+        :param pulumi.Input[_builtins.str] status: (String) The addition status of the backend server. Value:
+        :param pulumi.Input['ServerGroupStickySessionConfigArgs'] sticky_session_config: The configuration of the session persistence. See `sticky_session_config` below.
+               
+               > **NOTE:**  This parameter takes effect when the `server_group_type` parameter is set to `Instance` or `Ip`. When the server group is created without this block, the Provider sends `StickySessionEnabled = false`. Because this attribute is `Computed`, removing the block from an existing configuration keeps the current value; set `sticky_session_enabled = false` to disable session persistence explicitly.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The creation time of the resource
         :param pulumi.Input['ServerGroupUchConfigArgs'] uch_config: Url consistency hash parameter configuration See `uch_config` below.
         :param pulumi.Input[_builtins.bool] upstream_keepalive_enabled: Specifies whether to enable persistent TCP connections.
@@ -515,7 +527,7 @@ class _ServerGroupState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -593,11 +605,11 @@ class _ServerGroupState:
         """
         The backend protocol. Valid values:
 
-        *   `HTTP`: allows you to associate an HTTPS, HTTP, or QUIC listener with the server group. This is the default value.
+        * `HTTP`: allows you to associate an HTTPS, HTTP, or QUIC listener with the server group. This is the default value.
 
-        *   `HTTPS`: allows you to associate HTTPS listeners with backend servers.
+        * `HTTPS`: allows you to associate HTTPS listeners with backend servers.
 
-        *   `gRPC`: allows you to associate an HTTPS or QUIC listener with the server group.
+        * `GRPC`: allows you to associate an HTTPS or QUIC listener with the server group.
 
         > **NOTE:**   You do not need to specify a backend protocol if you set `ServerGroupType` to `Fc`.
         """
@@ -623,13 +635,13 @@ class _ServerGroupState:
     @pulumi.getter
     def scheduler(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The scheduling algorithm. Valid values:
+        The scheduling algorithm. Valid values: `Wrr`, `Wlc`, `Sch`, `Uch`.
 
-        *   `Wrr` (default): The weighted round-robin algorithm is used. Backend servers that have higher weights receive more requests than those that have lower weights.
+        * `Wrr` (default): The weighted round-robin algorithm is used. Backend servers that have higher weights receive more requests than those that have lower weights.
 
-        *   `Wlc`: The weighted least connections algorithm is used. Requests are distributed based on the weights and the number of connections to backend servers. If two backend servers have the same weight, the backend server that has fewer connections is expected to receive more requests.
+        * `Wlc`: The weighted least connections algorithm is used. Requests are distributed based on the weights and the number of connections to backend servers. If two backend servers have the same weight, the backend server that has fewer connections is expected to receive more requests.
 
-        *   `Sch`: The consistent hashing algorithm is used. Requests from the same source IP address are distributed to the same backend server.
+        * `Sch`: The consistent hashing algorithm is used. Requests from the same source IP address are distributed to the same backend server.
 
         > **NOTE:**  This parameter takes effect when the `ServerGroupType` parameter is set to `Instance` or `Ip`.
         """
@@ -684,6 +696,8 @@ class _ServerGroupState:
     def service_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Only applicable to the ALB Ingress scenario, indicating the K8s Service name corresponding to the server group.
+
+        > **NOTE:** ALB ignores an empty `ServiceName` in `UpdateServerGroupAttribute`. Because this attribute is `Computed`, removing `service_name` from an existing configuration retains the current value; configure a new non-empty value to change it. An explicit `service_name = ""` is rejected during planning.
         """
         return pulumi.get(self, "service_name")
 
@@ -707,7 +721,7 @@ class _ServerGroupState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource
+        (String) The addition status of the backend server. Value:
         """
         return pulumi.get(self, "status")
 
@@ -719,7 +733,9 @@ class _ServerGroupState:
     @pulumi.getter(name="stickySessionConfig")
     def sticky_session_config(self) -> pulumi.Input[Optional['ServerGroupStickySessionConfigArgs']]:
         """
-        The configuration of health checks See `sticky_session_config` below.
+        The configuration of the session persistence. See `sticky_session_config` below.
+
+        > **NOTE:**  This parameter takes effect when the `server_group_type` parameter is set to `Instance` or `Ip`. When the server group is created without this block, the Provider sends `StickySessionEnabled = false`. Because this attribute is `Computed`, removing the block from an existing configuration keeps the current value; set `sticky_session_enabled = false` to disable session persistence explicitly.
         """
         return pulumi.get(self, "sticky_session_config")
 
@@ -824,31 +840,9 @@ class ServerGroup(pulumi.CustomResource):
         if name is None:
             name = "terraform-example"
         example = alicloud.resourcemanager.get_resource_groups()
-        example_get_zones = alicloud.get_zones(available_resource_creation="Instance")
-        example_get_instance_types = alicloud.ecs.get_instance_types(availability_zone=example_get_zones.zones[0].id,
-            cpu_core_count=1,
-            memory_size=float(2))
-        example_get_images = alicloud.ecs.get_images(name_regex="^ubuntu_18.*64",
-            owners="system")
         example_network = alicloud.vpc.Network("example",
             vpc_name=name,
             cidr_block="10.4.0.0/16")
-        example_switch = alicloud.vpc.Switch("example",
-            vswitch_name=name,
-            cidr_block="10.4.0.0/16",
-            vpc_id=example_network.id,
-            zone_id=example_get_zones.zones[0].id)
-        example_security_group = alicloud.ecs.SecurityGroup("example",
-            name=name,
-            description=name,
-            vpc_id=example_network.id)
-        example_instance = alicloud.ecs.Instance("example",
-            availability_zone=example_get_zones.zones[0].id,
-            instance_name=name,
-            image_id=example_get_images.images[0].id,
-            instance_type=example_get_instance_types.instance_types[0].id,
-            security_groups=[example_security_group.id],
-            vswitch_id=example_switch.id)
         example_server_group = alicloud.alb.ServerGroup("example",
             protocol="HTTP",
             vpc_id=example_network.id,
@@ -877,14 +871,6 @@ class ServerGroup(pulumi.CustomResource):
                 "healthy_threshold": 3,
                 "unhealthy_threshold": 3,
             },
-            servers=[{
-                "description": name,
-                "port": 80,
-                "server_id": example_instance.id,
-                "server_ip": example_instance.private_ip,
-                "server_type": "Ecs",
-                "weight": 10,
-            }],
             tags={
                 "Created": "TF",
             })
@@ -915,21 +901,21 @@ class ServerGroup(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] ipv6_enabled: Enable Ipv6
         :param pulumi.Input[_builtins.str] protocol: The backend protocol. Valid values:
                
-               *   `HTTP`: allows you to associate an HTTPS, HTTP, or QUIC listener with the server group. This is the default value.
+               * `HTTP`: allows you to associate an HTTPS, HTTP, or QUIC listener with the server group. This is the default value.
                
-               *   `HTTPS`: allows you to associate HTTPS listeners with backend servers.
+               * `HTTPS`: allows you to associate HTTPS listeners with backend servers.
                
-               *   `gRPC`: allows you to associate an HTTPS or QUIC listener with the server group.
+               * `GRPC`: allows you to associate an HTTPS or QUIC listener with the server group.
                
                > **NOTE:**   You do not need to specify a backend protocol if you set `ServerGroupType` to `Fc`.
         :param pulumi.Input[_builtins.str] resource_group_id: Elegant interrupt configuration.
-        :param pulumi.Input[_builtins.str] scheduler: The scheduling algorithm. Valid values:
+        :param pulumi.Input[_builtins.str] scheduler: The scheduling algorithm. Valid values: `Wrr`, `Wlc`, `Sch`, `Uch`.
                
-               *   `Wrr` (default): The weighted round-robin algorithm is used. Backend servers that have higher weights receive more requests than those that have lower weights.
+               * `Wrr` (default): The weighted round-robin algorithm is used. Backend servers that have higher weights receive more requests than those that have lower weights.
                
-               *   `Wlc`: The weighted least connections algorithm is used. Requests are distributed based on the weights and the number of connections to backend servers. If two backend servers have the same weight, the backend server that has fewer connections is expected to receive more requests.
+               * `Wlc`: The weighted least connections algorithm is used. Requests are distributed based on the weights and the number of connections to backend servers. If two backend servers have the same weight, the backend server that has fewer connections is expected to receive more requests.
                
-               *   `Sch`: The consistent hashing algorithm is used. Requests from the same source IP address are distributed to the same backend server.
+               * `Sch`: The consistent hashing algorithm is used. Requests from the same source IP address are distributed to the same backend server.
                
                > **NOTE:**  This parameter takes effect when the `ServerGroupType` parameter is set to `Instance` or `Ip`.
         :param pulumi.Input[_builtins.str] server_group_name: The name of the server group. The name must be 2 to 128 characters in length, and can contain letters, digits, periods (.), underscores (\\_), and hyphens (-). The name must start with a letter.
@@ -940,8 +926,12 @@ class ServerGroup(pulumi.CustomResource):
                - `Fc`: allows you to add servers by specifying functions of Function Compute.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ServerGroupServerArgs', 'ServerGroupServerArgsDict', 'outputs.ServerGroupServer']]]] servers: List of servers. See `servers` below.
         :param pulumi.Input[_builtins.str] service_name: Only applicable to the ALB Ingress scenario, indicating the K8s Service name corresponding to the server group.
+               
+               > **NOTE:** ALB ignores an empty `ServiceName` in `UpdateServerGroupAttribute`. Because this attribute is `Computed`, removing `service_name` from an existing configuration retains the current value; configure a new non-empty value to change it. An explicit `service_name = ""` is rejected during planning.
         :param pulumi.Input[Union['ServerGroupSlowStartConfigArgs', 'ServerGroupSlowStartConfigArgsDict', 'outputs.ServerGroupSlowStartConfig']] slow_start_config: Slow start configuration. See `slow_start_config` below.
-        :param pulumi.Input[Union['ServerGroupStickySessionConfigArgs', 'ServerGroupStickySessionConfigArgsDict', 'outputs.ServerGroupStickySessionConfig']] sticky_session_config: The configuration of health checks See `sticky_session_config` below.
+        :param pulumi.Input[Union['ServerGroupStickySessionConfigArgs', 'ServerGroupStickySessionConfigArgsDict', 'outputs.ServerGroupStickySessionConfig']] sticky_session_config: The configuration of the session persistence. See `sticky_session_config` below.
+               
+               > **NOTE:**  This parameter takes effect when the `server_group_type` parameter is set to `Instance` or `Ip`. When the server group is created without this block, the Provider sends `StickySessionEnabled = false`. Because this attribute is `Computed`, removing the block from an existing configuration keeps the current value; set `sticky_session_enabled = false` to disable session persistence explicitly.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The creation time of the resource
         :param pulumi.Input[Union['ServerGroupUchConfigArgs', 'ServerGroupUchConfigArgsDict', 'outputs.ServerGroupUchConfig']] uch_config: Url consistency hash parameter configuration See `uch_config` below.
         :param pulumi.Input[_builtins.bool] upstream_keepalive_enabled: Specifies whether to enable persistent TCP connections.
@@ -975,31 +965,9 @@ class ServerGroup(pulumi.CustomResource):
         if name is None:
             name = "terraform-example"
         example = alicloud.resourcemanager.get_resource_groups()
-        example_get_zones = alicloud.get_zones(available_resource_creation="Instance")
-        example_get_instance_types = alicloud.ecs.get_instance_types(availability_zone=example_get_zones.zones[0].id,
-            cpu_core_count=1,
-            memory_size=float(2))
-        example_get_images = alicloud.ecs.get_images(name_regex="^ubuntu_18.*64",
-            owners="system")
         example_network = alicloud.vpc.Network("example",
             vpc_name=name,
             cidr_block="10.4.0.0/16")
-        example_switch = alicloud.vpc.Switch("example",
-            vswitch_name=name,
-            cidr_block="10.4.0.0/16",
-            vpc_id=example_network.id,
-            zone_id=example_get_zones.zones[0].id)
-        example_security_group = alicloud.ecs.SecurityGroup("example",
-            name=name,
-            description=name,
-            vpc_id=example_network.id)
-        example_instance = alicloud.ecs.Instance("example",
-            availability_zone=example_get_zones.zones[0].id,
-            instance_name=name,
-            image_id=example_get_images.images[0].id,
-            instance_type=example_get_instance_types.instance_types[0].id,
-            security_groups=[example_security_group.id],
-            vswitch_id=example_switch.id)
         example_server_group = alicloud.alb.ServerGroup("example",
             protocol="HTTP",
             vpc_id=example_network.id,
@@ -1028,14 +996,6 @@ class ServerGroup(pulumi.CustomResource):
                 "healthy_threshold": 3,
                 "unhealthy_threshold": 3,
             },
-            servers=[{
-                "description": name,
-                "port": 80,
-                "server_id": example_instance.id,
-                "server_ip": example_instance.private_ip,
-                "server_type": "Ecs",
-                "weight": 10,
-            }],
             tags={
                 "Created": "TF",
             })
@@ -1159,7 +1119,7 @@ class ServerGroup(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union['ServerGroupConnectionDrainConfigArgs', 'ServerGroupConnectionDrainConfigArgsDict', 'outputs.ServerGroupConnectionDrainConfig']] connection_drain_config: Elegant interrupt configuration. See `connection_drain_config` below.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
         :param pulumi.Input[_builtins.bool] cross_zone_enabled: Indicates whether cross-zone load balancing is enabled for the server group. Valid values:
         :param pulumi.Input[_builtins.bool] dry_run: Whether to PreCheck only this request. Value:
                true: Send a check request,
@@ -1171,21 +1131,21 @@ class ServerGroup(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] ipv6_enabled: Enable Ipv6
         :param pulumi.Input[_builtins.str] protocol: The backend protocol. Valid values:
                
-               *   `HTTP`: allows you to associate an HTTPS, HTTP, or QUIC listener with the server group. This is the default value.
+               * `HTTP`: allows you to associate an HTTPS, HTTP, or QUIC listener with the server group. This is the default value.
                
-               *   `HTTPS`: allows you to associate HTTPS listeners with backend servers.
+               * `HTTPS`: allows you to associate HTTPS listeners with backend servers.
                
-               *   `gRPC`: allows you to associate an HTTPS or QUIC listener with the server group.
+               * `GRPC`: allows you to associate an HTTPS or QUIC listener with the server group.
                
                > **NOTE:**   You do not need to specify a backend protocol if you set `ServerGroupType` to `Fc`.
         :param pulumi.Input[_builtins.str] resource_group_id: Elegant interrupt configuration.
-        :param pulumi.Input[_builtins.str] scheduler: The scheduling algorithm. Valid values:
+        :param pulumi.Input[_builtins.str] scheduler: The scheduling algorithm. Valid values: `Wrr`, `Wlc`, `Sch`, `Uch`.
                
-               *   `Wrr` (default): The weighted round-robin algorithm is used. Backend servers that have higher weights receive more requests than those that have lower weights.
+               * `Wrr` (default): The weighted round-robin algorithm is used. Backend servers that have higher weights receive more requests than those that have lower weights.
                
-               *   `Wlc`: The weighted least connections algorithm is used. Requests are distributed based on the weights and the number of connections to backend servers. If two backend servers have the same weight, the backend server that has fewer connections is expected to receive more requests.
+               * `Wlc`: The weighted least connections algorithm is used. Requests are distributed based on the weights and the number of connections to backend servers. If two backend servers have the same weight, the backend server that has fewer connections is expected to receive more requests.
                
-               *   `Sch`: The consistent hashing algorithm is used. Requests from the same source IP address are distributed to the same backend server.
+               * `Sch`: The consistent hashing algorithm is used. Requests from the same source IP address are distributed to the same backend server.
                
                > **NOTE:**  This parameter takes effect when the `ServerGroupType` parameter is set to `Instance` or `Ip`.
         :param pulumi.Input[_builtins.str] server_group_name: The name of the server group. The name must be 2 to 128 characters in length, and can contain letters, digits, periods (.), underscores (\\_), and hyphens (-). The name must start with a letter.
@@ -1196,9 +1156,13 @@ class ServerGroup(pulumi.CustomResource):
                - `Fc`: allows you to add servers by specifying functions of Function Compute.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ServerGroupServerArgs', 'ServerGroupServerArgsDict', 'outputs.ServerGroupServer']]]] servers: List of servers. See `servers` below.
         :param pulumi.Input[_builtins.str] service_name: Only applicable to the ALB Ingress scenario, indicating the K8s Service name corresponding to the server group.
+               
+               > **NOTE:** ALB ignores an empty `ServiceName` in `UpdateServerGroupAttribute`. Because this attribute is `Computed`, removing `service_name` from an existing configuration retains the current value; configure a new non-empty value to change it. An explicit `service_name = ""` is rejected during planning.
         :param pulumi.Input[Union['ServerGroupSlowStartConfigArgs', 'ServerGroupSlowStartConfigArgsDict', 'outputs.ServerGroupSlowStartConfig']] slow_start_config: Slow start configuration. See `slow_start_config` below.
-        :param pulumi.Input[_builtins.str] status: The status of the resource
-        :param pulumi.Input[Union['ServerGroupStickySessionConfigArgs', 'ServerGroupStickySessionConfigArgsDict', 'outputs.ServerGroupStickySessionConfig']] sticky_session_config: The configuration of health checks See `sticky_session_config` below.
+        :param pulumi.Input[_builtins.str] status: (String) The addition status of the backend server. Value:
+        :param pulumi.Input[Union['ServerGroupStickySessionConfigArgs', 'ServerGroupStickySessionConfigArgsDict', 'outputs.ServerGroupStickySessionConfig']] sticky_session_config: The configuration of the session persistence. See `sticky_session_config` below.
+               
+               > **NOTE:**  This parameter takes effect when the `server_group_type` parameter is set to `Instance` or `Ip`. When the server group is created without this block, the Provider sends `StickySessionEnabled = false`. Because this attribute is `Computed`, removing the block from an existing configuration keeps the current value; set `sticky_session_enabled = false` to disable session persistence explicitly.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The creation time of the resource
         :param pulumi.Input[Union['ServerGroupUchConfigArgs', 'ServerGroupUchConfigArgsDict', 'outputs.ServerGroupUchConfig']] uch_config: Url consistency hash parameter configuration See `uch_config` below.
         :param pulumi.Input[_builtins.bool] upstream_keepalive_enabled: Specifies whether to enable persistent TCP connections.
@@ -1293,7 +1257,7 @@ class ServerGroup(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -1347,11 +1311,11 @@ class ServerGroup(pulumi.CustomResource):
         """
         The backend protocol. Valid values:
 
-        *   `HTTP`: allows you to associate an HTTPS, HTTP, or QUIC listener with the server group. This is the default value.
+        * `HTTP`: allows you to associate an HTTPS, HTTP, or QUIC listener with the server group. This is the default value.
 
-        *   `HTTPS`: allows you to associate HTTPS listeners with backend servers.
+        * `HTTPS`: allows you to associate HTTPS listeners with backend servers.
 
-        *   `gRPC`: allows you to associate an HTTPS or QUIC listener with the server group.
+        * `GRPC`: allows you to associate an HTTPS or QUIC listener with the server group.
 
         > **NOTE:**   You do not need to specify a backend protocol if you set `ServerGroupType` to `Fc`.
         """
@@ -1369,13 +1333,13 @@ class ServerGroup(pulumi.CustomResource):
     @pulumi.getter
     def scheduler(self) -> pulumi.Output[_builtins.str]:
         """
-        The scheduling algorithm. Valid values:
+        The scheduling algorithm. Valid values: `Wrr`, `Wlc`, `Sch`, `Uch`.
 
-        *   `Wrr` (default): The weighted round-robin algorithm is used. Backend servers that have higher weights receive more requests than those that have lower weights.
+        * `Wrr` (default): The weighted round-robin algorithm is used. Backend servers that have higher weights receive more requests than those that have lower weights.
 
-        *   `Wlc`: The weighted least connections algorithm is used. Requests are distributed based on the weights and the number of connections to backend servers. If two backend servers have the same weight, the backend server that has fewer connections is expected to receive more requests.
+        * `Wlc`: The weighted least connections algorithm is used. Requests are distributed based on the weights and the number of connections to backend servers. If two backend servers have the same weight, the backend server that has fewer connections is expected to receive more requests.
 
-        *   `Sch`: The consistent hashing algorithm is used. Requests from the same source IP address are distributed to the same backend server.
+        * `Sch`: The consistent hashing algorithm is used. Requests from the same source IP address are distributed to the same backend server.
 
         > **NOTE:**  This parameter takes effect when the `ServerGroupType` parameter is set to `Instance` or `Ip`.
         """
@@ -1411,9 +1375,11 @@ class ServerGroup(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="serviceName")
-    def service_name(self) -> pulumi.Output[Optional[_builtins.str]]:
+    def service_name(self) -> pulumi.Output[_builtins.str]:
         """
         Only applicable to the ALB Ingress scenario, indicating the K8s Service name corresponding to the server group.
+
+        > **NOTE:** ALB ignores an empty `ServiceName` in `UpdateServerGroupAttribute`. Because this attribute is `Computed`, removing `service_name` from an existing configuration retains the current value; configure a new non-empty value to change it. An explicit `service_name = ""` is rejected during planning.
         """
         return pulumi.get(self, "service_name")
 
@@ -1429,15 +1395,17 @@ class ServerGroup(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource
+        (String) The addition status of the backend server. Value:
         """
         return pulumi.get(self, "status")
 
     @_builtins.property
     @pulumi.getter(name="stickySessionConfig")
-    def sticky_session_config(self) -> pulumi.Output[Optional['outputs.ServerGroupStickySessionConfig']]:
+    def sticky_session_config(self) -> pulumi.Output['outputs.ServerGroupStickySessionConfig']:
         """
-        The configuration of health checks See `sticky_session_config` below.
+        The configuration of the session persistence. See `sticky_session_config` below.
+
+        > **NOTE:**  This parameter takes effect when the `server_group_type` parameter is set to `Instance` or `Ip`. When the server group is created without this block, the Provider sends `StickySessionEnabled = false`. Because this attribute is `Computed`, removing the block from an existing configuration keeps the current value; set `sticky_session_enabled = false` to disable session persistence explicitly.
         """
         return pulumi.get(self, "sticky_session_config")
 

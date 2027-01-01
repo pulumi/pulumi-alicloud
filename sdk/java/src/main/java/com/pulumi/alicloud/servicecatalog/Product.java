@@ -77,14 +77,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:servicecatalog/product:Product")
 public class Product extends com.pulumi.resources.CustomResource {
     /**
-     * The creation time of the product
+     * (String) The creation time of the product
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the product
+     * @return (String) The creation time of the product
      * 
      */
     public Output<String> createTime() {
@@ -119,14 +119,16 @@ public class Product extends com.pulumi.resources.CustomResource {
         return this.productName;
     }
     /**
-     * The type of the product
+     * The type of the product. Supported values:
+     * - `Ros`: Resource Orchestration Service (ROS).
      * 
      */
     @Export(name="productType", refs={String.class}, tree="[0]")
     private Output<String> productType;
 
     /**
-     * @return The type of the product
+     * @return The type of the product. Supported values:
+     * - `Ros`: Resource Orchestration Service (ROS).
      * 
      */
     public Output<String> productType() {

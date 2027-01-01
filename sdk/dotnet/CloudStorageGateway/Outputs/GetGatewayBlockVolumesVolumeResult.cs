@@ -14,39 +14,39 @@ namespace Pulumi.AliCloud.CloudStorageGateway.Outputs
     public sealed class GetGatewayBlockVolumesVolumeResult
     {
         /// <summary>
-        /// The IP ADDRESS.
+        /// (String) The IP ADDRESS.
         /// </summary>
         public readonly string Address;
         /// <summary>
-        /// The Block volume set mode to cache mode. Valid values: `Cache`, `WriteThrough`.
+        /// (String) The Block volume set mode to cache mode. Valid values: `Cache`, `WriteThrough`.
         /// </summary>
         public readonly string CacheMode;
         /// <summary>
-        /// Whether to enable iSCSI access of CHAP authentication, which currently supports both CHAP inbound authentication.  Default value: `False`.
+        /// (Bool) Whether to enable iSCSI access of CHAP authentication, which currently supports both CHAP inbound authentication.  Default value: `False`.
         /// </summary>
         public readonly bool ChapEnabled;
         /// <summary>
-        /// The Inbound CHAP user.**NOTE:** When the `ChapEnabled` is  `True` is,The `ChapInPassword` is valid.
+        /// (String) The Inbound CHAP user.
         /// </summary>
         public readonly string ChapInUser;
         /// <summary>
-        /// The Block volume storage allocation unit.  Valid values: `8192`, `16384`, `32768`, `65536`, `131072`. Default value: `32768`. Unit: `Byte`.
+        /// (Int) The Block volume storage allocation unit.  Valid values: `8192`, `16384`, `32768`, `65536`, `131072`. Default value: `32768`. Unit: `Byte`.
         /// </summary>
         public readonly int ChunkSize;
         /// <summary>
-        /// The cache disk ID.
+        /// (String) The cache disk ID.
         /// </summary>
         public readonly string DiskId;
         /// <summary>
-        /// The cache disk type.
+        /// (String) The cache disk type.
         /// </summary>
         public readonly string DiskType;
         /// <summary>
-        /// Whether to enable Volume.
+        /// (Bool) Whether to enable Volume.
         /// </summary>
         public readonly bool Enabled;
         /// <summary>
-        /// The Block volume name.  The name must be 1 to 32 characters in length, and can contain lowercase letters, numbers.
+        /// (String) The Block volume name.  The name must be 1 to 32 characters in length, and can contain lowercase letters, numbers.
         /// </summary>
         public readonly string GatewayBlockVolumeName;
         /// <summary>
@@ -54,65 +54,68 @@ namespace Pulumi.AliCloud.CloudStorageGateway.Outputs
         /// </summary>
         public readonly string GatewayId;
         /// <summary>
-        /// The ID of the Gateway Block Volume. The value formats as `&lt;gateway_id&gt;:&lt;index_id&gt;`.
+        /// (String) The ID of the Gateway Block Volume. The value formats as `&lt;gateway_id&gt;:&lt;index_id&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ID of the index.
+        /// (String) The ID of the index.
         /// </summary>
         public readonly string IndexId;
         /// <summary>
-        /// CThe Cache disk to local path. **NOTE:**  When the `CacheMode` is  `Cache` is,The `ChapInPassword` is valid.
+        /// (String) CThe Cache disk to local path.
         /// </summary>
         public readonly string LocalPath;
         /// <summary>
-        /// The Lun identifier.
+        /// (Int) The Lun identifier.
         /// </summary>
         public readonly int LunId;
         /// <summary>
-        /// The name of the OSS Bucket.
+        /// (String) The name of the OSS Bucket.
         /// </summary>
         public readonly string OssBucketName;
         /// <summary>
-        /// Whether to enable SSL access your OSS Buckets. Default value: `True`.
+        /// (Bool) Whether to enable SSL access your OSS Buckets. Default value: `True`.
         /// </summary>
         public readonly bool OssBucketSsl;
         /// <summary>
-        /// The endpoint of the OSS Bucket.
+        /// (String) The endpoint of the OSS Bucket.
         /// </summary>
         public readonly string OssEndpoint;
         /// <summary>
-        /// The Port.
+        /// (Int) The Port.
         /// </summary>
         public readonly int Port;
         /// <summary>
-        /// The Protocol.
+        /// (String) The Protocol.
         /// </summary>
         public readonly string Protocol;
         /// <summary>
-        /// The Volume size.
+        /// (Int) The Volume size.
         /// </summary>
         public readonly int Size;
         /// <summary>
-        /// The Buffer status.
+        /// (String) The Buffer status.
         /// </summary>
         public readonly string State;
         /// <summary>
-        /// The status of volume.
+        /// The status of volume. Valid values:
         /// </summary>
         public readonly int Status;
         /// <summary>
-        /// The target.
+        /// (String) The target.
         /// </summary>
         public readonly string Target;
         /// <summary>
-        /// The total amount of downloaded data. Unit: `B`.
+        /// (Int) The total amount of downloaded data. Unit: `B`.
         /// </summary>
         public readonly int TotalDownload;
         /// <summary>
-        /// The total amount of uploaded data. Unit: `B`.
+        /// (Int) The total amount of uploaded data. Unit: `B`.
         /// </summary>
         public readonly int TotalUpload;
+        /// <summary>
+        /// (Int) The state of volume.
+        /// </summary>
         public readonly int VolumeState;
 
         [OutputConstructor]

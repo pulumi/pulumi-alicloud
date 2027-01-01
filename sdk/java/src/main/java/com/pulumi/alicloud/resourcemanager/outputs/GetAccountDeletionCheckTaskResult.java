@@ -15,13 +15,13 @@ import java.util.Objects;
 @CustomType
 public final class GetAccountDeletionCheckTaskResult {
     /**
-     * @return The check items that you can choose to ignore for the member deletion. Each element contains the following attributes:
+     * @return The check items that you can choose to ignore for the member deletion.
      * 
      */
     private List<GetAccountDeletionCheckTaskAbandonAbleCheck> abandonAbleChecks;
     private String accountId;
     /**
-     * @return Indicates whether the member can be deleted.
+     * @return (Bool) Indicates whether the member can be deleted.
      * 
      */
     private Boolean allowDelete;
@@ -31,19 +31,19 @@ public final class GetAccountDeletionCheckTaskResult {
      */
     private String id;
     /**
-     * @return The reasons why the member cannot be deleted. Each element contains the following attributes:
+     * @return The reasons why the member cannot be deleted.
      * 
      */
     private List<GetAccountDeletionCheckTaskNotAllowReason> notAllowReasons;
     /**
-     * @return The status of the check.
+     * @return (String) The status of the check.
      * 
      */
     private String status;
 
     private GetAccountDeletionCheckTaskResult() {}
     /**
-     * @return The check items that you can choose to ignore for the member deletion. Each element contains the following attributes:
+     * @return The check items that you can choose to ignore for the member deletion.
      * 
      */
     public List<GetAccountDeletionCheckTaskAbandonAbleCheck> abandonAbleChecks() {
@@ -53,7 +53,7 @@ public final class GetAccountDeletionCheckTaskResult {
         return this.accountId;
     }
     /**
-     * @return Indicates whether the member can be deleted.
+     * @return (Bool) Indicates whether the member can be deleted.
      * 
      */
     public Boolean allowDelete() {
@@ -67,14 +67,14 @@ public final class GetAccountDeletionCheckTaskResult {
         return this.id;
     }
     /**
-     * @return The reasons why the member cannot be deleted. Each element contains the following attributes:
+     * @return The reasons why the member cannot be deleted.
      * 
      */
     public List<GetAccountDeletionCheckTaskNotAllowReason> notAllowReasons() {
         return this.notAllowReasons;
     }
     /**
-     * @return The status of the check.
+     * @return (String) The status of the check.
      * 
      */
     public String status() {

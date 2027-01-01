@@ -89,15 +89,15 @@ import (
 type V3FunctionVersion struct {
 	pulumi.CustomResourceState
 
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Description of the function version
 	Description pulumi.StringPtrOutput `pulumi:"description"`
 	// Function Name
 	FunctionName pulumi.StringOutput `pulumi:"functionName"`
-	// (Available since v1.234.0) Update time
+	// (String, Available since v1.234.0) Update time
 	LastModifiedTime pulumi.StringOutput `pulumi:"lastModifiedTime"`
-	// Function Version
+	// (String) Function Version
 	VersionId pulumi.StringOutput `pulumi:"versionId"`
 }
 
@@ -134,28 +134,28 @@ func GetV3FunctionVersion(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering V3FunctionVersion resources.
 type v3functionVersionState struct {
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime *string `pulumi:"createTime"`
 	// Description of the function version
 	Description *string `pulumi:"description"`
 	// Function Name
 	FunctionName *string `pulumi:"functionName"`
-	// (Available since v1.234.0) Update time
+	// (String, Available since v1.234.0) Update time
 	LastModifiedTime *string `pulumi:"lastModifiedTime"`
-	// Function Version
+	// (String) Function Version
 	VersionId *string `pulumi:"versionId"`
 }
 
 type V3FunctionVersionState struct {
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringPtrInput
 	// Description of the function version
 	Description pulumi.StringPtrInput
 	// Function Name
 	FunctionName pulumi.StringPtrInput
-	// (Available since v1.234.0) Update time
+	// (String, Available since v1.234.0) Update time
 	LastModifiedTime pulumi.StringPtrInput
-	// Function Version
+	// (String) Function Version
 	VersionId pulumi.StringPtrInput
 }
 
@@ -271,7 +271,7 @@ func (o V3FunctionVersionOutput) ToV3FunctionVersionOutputWithContext(ctx contex
 	return o
 }
 
-// The creation time of the resource
+// (String) The creation time of the resource
 func (o V3FunctionVersionOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *V3FunctionVersion) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -286,12 +286,12 @@ func (o V3FunctionVersionOutput) FunctionName() pulumi.StringOutput {
 	return o.ApplyT(func(v *V3FunctionVersion) pulumi.StringOutput { return v.FunctionName }).(pulumi.StringOutput)
 }
 
-// (Available since v1.234.0) Update time
+// (String, Available since v1.234.0) Update time
 func (o V3FunctionVersionOutput) LastModifiedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *V3FunctionVersion) pulumi.StringOutput { return v.LastModifiedTime }).(pulumi.StringOutput)
 }
 
-// Function Version
+// (String) Function Version
 func (o V3FunctionVersionOutput) VersionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *V3FunctionVersion) pulumi.StringOutput { return v.VersionId }).(pulumi.StringOutput)
 }

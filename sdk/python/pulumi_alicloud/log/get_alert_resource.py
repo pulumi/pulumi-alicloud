@@ -102,7 +102,7 @@ def get_alert_resource(lang: Optional[_builtins.str] = None,
 
     :param _builtins.str lang: The lang of alert center resource when type is user.
     :param _builtins.str project: The project of alert resource when type is project.
-    :param _builtins.str type: The type of alert resources, must be user or project, 'user' for init aliyuncloud account's alert center resource, including project named sls-alert-{uid}-{region} and some dashboards; 'project' for init project's alert resource, including logstore named internal-alert-history and alert dashboard.
+    :param _builtins.str type: The type of alert resources, must be user or project, `user` for init aliyuncloud account's alert center resource, including project named sls-alert-{uid}-{region} and some dashboards; `project` for init project's alert resource, including logstore named internal-alert-history and alert dashboard. Valid values: `user`, `project`.
     """
     __args__ = dict()
     __args__['lang'] = lang
@@ -142,7 +142,7 @@ def get_alert_resource_output(lang: pulumi.Input[Optional[_builtins.str]] = None
 
     :param _builtins.str lang: The lang of alert center resource when type is user.
     :param _builtins.str project: The project of alert resource when type is project.
-    :param _builtins.str type: The type of alert resources, must be user or project, 'user' for init aliyuncloud account's alert center resource, including project named sls-alert-{uid}-{region} and some dashboards; 'project' for init project's alert resource, including logstore named internal-alert-history and alert dashboard.
+    :param _builtins.str type: The type of alert resources, must be user or project, `user` for init aliyuncloud account's alert center resource, including project named sls-alert-{uid}-{region} and some dashboards; `project` for init project's alert resource, including logstore named internal-alert-history and alert dashboard. Valid values: `user`, `project`.
     """
     __args__ = dict()
     __args__['lang'] = lang

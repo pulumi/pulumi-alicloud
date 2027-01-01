@@ -120,20 +120,20 @@ namespace Pulumi.AliCloud.Ebs
         /// - 51200 Kbps: equal to 50 Mbps.
         /// - 102400 Kbps: equal to 100 Mbps.
         /// 
-        /// Default value: 10240.
+        /// Default value: `10240`.
         /// This parameter cannot be specified when the ChargeType value is PayAsYouGo The system value is 0, which indicates that the disk is dynamically allocated according to data write changes during asynchronous replication.
         /// </summary>
         [Output("bandwidth")]
         public Output<int?> Bandwidth { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the resource
+        /// (Int) The creation time of the resource
         /// </summary>
         [Output("createTime")]
         public Output<int> CreateTime { get; private set; } = null!;
 
         /// <summary>
-        /// The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with' http:// 'or' https.
+        /// The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with `http://` or `Https`.
         /// </summary>
         [Output("description")]
         public Output<string?> Description { get; private set; } = null!;
@@ -163,7 +163,7 @@ namespace Pulumi.AliCloud.Ebs
         public Output<string> DiskId { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with http:// or https. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
+        /// The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with `http://` or `Https`. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
         /// </summary>
         [Output("diskReplicaPairName")]
         public Output<string> DiskReplicaPairName { get; private set; } = null!;
@@ -173,20 +173,22 @@ namespace Pulumi.AliCloud.Ebs
         /// - true: Start data synchronization immediately.
         /// - false: Data Synchronization starts after the RPO time period.
         /// 
-        /// Default value: false.
+        /// Default value: `False`.
         /// </summary>
         [Output("oneShot")]
         public Output<bool?> OneShot { get; private set; } = null!;
 
         /// <summary>
-        /// . Field 'pair_name' has been deprecated from provider version 1.245.0. New field 'disk_replica_pair_name' instead.
+        /// . Field `PairName` has been deprecated from provider version 1.245.0. New field `DiskReplicaPairName` instead.
         /// </summary>
         [Output("pairName")]
         [Obsolete(@"Field 'pair_name' has been deprecated since provider version 1.245.0. New field 'disk_replica_pair_name' instead.")]
         public Output<string> PairName { get; private set; } = null!;
 
         /// <summary>
-        /// The payment type of the resource
+        /// The payment type of the resource. Supported values:
+        /// - `PREPAY`: Subscription.
+        /// - `POSTPAY`: Pay-as-you-go (default).
         /// </summary>
         [Output("paymentType")]
         public Output<string> PaymentType { get; private set; } = null!;
@@ -204,13 +206,13 @@ namespace Pulumi.AliCloud.Ebs
         /// - Week: Week.
         /// - Month: Month.
         /// 
-        /// Default value: Month.
+        /// Default value: `Month`.
         /// </summary>
         [Output("periodUnit")]
         public Output<string?> PeriodUnit { get; private set; } = null!;
 
         /// <summary>
-        /// The region ID  of the resource
+        /// (String) The region ID  of the resource
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
@@ -222,7 +224,7 @@ namespace Pulumi.AliCloud.Ebs
         public Output<string> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies whether to enable the reverse replication sub-feature. Valid values: true and false. Default value: true.
+        /// Specifies whether to enable the reverse replication sub-feature. Valid values: `True` and `False`. Default value: `True`.
         /// </summary>
         [Output("reverseReplicate")]
         public Output<bool?> ReverseReplicate { get; private set; } = null!;
@@ -240,7 +242,7 @@ namespace Pulumi.AliCloud.Ebs
         public Output<string> SourceZoneId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -306,14 +308,14 @@ namespace Pulumi.AliCloud.Ebs
         /// - 51200 Kbps: equal to 50 Mbps.
         /// - 102400 Kbps: equal to 100 Mbps.
         /// 
-        /// Default value: 10240.
+        /// Default value: `10240`.
         /// This parameter cannot be specified when the ChargeType value is PayAsYouGo The system value is 0, which indicates that the disk is dynamically allocated according to data write changes during asynchronous replication.
         /// </summary>
         [Input("bandwidth")]
         public Input<int>? Bandwidth { get; set; }
 
         /// <summary>
-        /// The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with' http:// 'or' https.
+        /// The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with `http://` or `Https`.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
@@ -343,7 +345,7 @@ namespace Pulumi.AliCloud.Ebs
         public Input<string> DiskId { get; set; } = null!;
 
         /// <summary>
-        /// The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with http:// or https. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
+        /// The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with `http://` or `Https`. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
         /// </summary>
         [Input("diskReplicaPairName")]
         public Input<string>? DiskReplicaPairName { get; set; }
@@ -353,20 +355,22 @@ namespace Pulumi.AliCloud.Ebs
         /// - true: Start data synchronization immediately.
         /// - false: Data Synchronization starts after the RPO time period.
         /// 
-        /// Default value: false.
+        /// Default value: `False`.
         /// </summary>
         [Input("oneShot")]
         public Input<bool>? OneShot { get; set; }
 
         /// <summary>
-        /// . Field 'pair_name' has been deprecated from provider version 1.245.0. New field 'disk_replica_pair_name' instead.
+        /// . Field `PairName` has been deprecated from provider version 1.245.0. New field `DiskReplicaPairName` instead.
         /// </summary>
         [Input("pairName")]
         [Obsolete(@"Field 'pair_name' has been deprecated since provider version 1.245.0. New field 'disk_replica_pair_name' instead.")]
         public Input<string>? PairName { get; set; }
 
         /// <summary>
-        /// The payment type of the resource
+        /// The payment type of the resource. Supported values:
+        /// - `PREPAY`: Subscription.
+        /// - `POSTPAY`: Pay-as-you-go (default).
         /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
@@ -384,7 +388,7 @@ namespace Pulumi.AliCloud.Ebs
         /// - Week: Week.
         /// - Month: Month.
         /// 
-        /// Default value: Month.
+        /// Default value: `Month`.
         /// </summary>
         [Input("periodUnit")]
         public Input<string>? PeriodUnit { get; set; }
@@ -396,7 +400,7 @@ namespace Pulumi.AliCloud.Ebs
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// Specifies whether to enable the reverse replication sub-feature. Valid values: true and false. Default value: true.
+        /// Specifies whether to enable the reverse replication sub-feature. Valid values: `True` and `False`. Default value: `True`.
         /// </summary>
         [Input("reverseReplicate")]
         public Input<bool>? ReverseReplicate { get; set; }
@@ -442,20 +446,20 @@ namespace Pulumi.AliCloud.Ebs
         /// - 51200 Kbps: equal to 50 Mbps.
         /// - 102400 Kbps: equal to 100 Mbps.
         /// 
-        /// Default value: 10240.
+        /// Default value: `10240`.
         /// This parameter cannot be specified when the ChargeType value is PayAsYouGo The system value is 0, which indicates that the disk is dynamically allocated according to data write changes during asynchronous replication.
         /// </summary>
         [Input("bandwidth")]
         public Input<int>? Bandwidth { get; set; }
 
         /// <summary>
-        /// The creation time of the resource
+        /// (Int) The creation time of the resource
         /// </summary>
         [Input("createTime")]
         public Input<int>? CreateTime { get; set; }
 
         /// <summary>
-        /// The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with' http:// 'or' https.
+        /// The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with `http://` or `Https`.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
@@ -485,7 +489,7 @@ namespace Pulumi.AliCloud.Ebs
         public Input<string>? DiskId { get; set; }
 
         /// <summary>
-        /// The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with http:// or https. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
+        /// The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with `http://` or `Https`. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
         /// </summary>
         [Input("diskReplicaPairName")]
         public Input<string>? DiskReplicaPairName { get; set; }
@@ -495,20 +499,22 @@ namespace Pulumi.AliCloud.Ebs
         /// - true: Start data synchronization immediately.
         /// - false: Data Synchronization starts after the RPO time period.
         /// 
-        /// Default value: false.
+        /// Default value: `False`.
         /// </summary>
         [Input("oneShot")]
         public Input<bool>? OneShot { get; set; }
 
         /// <summary>
-        /// . Field 'pair_name' has been deprecated from provider version 1.245.0. New field 'disk_replica_pair_name' instead.
+        /// . Field `PairName` has been deprecated from provider version 1.245.0. New field `DiskReplicaPairName` instead.
         /// </summary>
         [Input("pairName")]
         [Obsolete(@"Field 'pair_name' has been deprecated since provider version 1.245.0. New field 'disk_replica_pair_name' instead.")]
         public Input<string>? PairName { get; set; }
 
         /// <summary>
-        /// The payment type of the resource
+        /// The payment type of the resource. Supported values:
+        /// - `PREPAY`: Subscription.
+        /// - `POSTPAY`: Pay-as-you-go (default).
         /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
@@ -526,13 +532,13 @@ namespace Pulumi.AliCloud.Ebs
         /// - Week: Week.
         /// - Month: Month.
         /// 
-        /// Default value: Month.
+        /// Default value: `Month`.
         /// </summary>
         [Input("periodUnit")]
         public Input<string>? PeriodUnit { get; set; }
 
         /// <summary>
-        /// The region ID  of the resource
+        /// (String) The region ID  of the resource
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
@@ -544,7 +550,7 @@ namespace Pulumi.AliCloud.Ebs
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// Specifies whether to enable the reverse replication sub-feature. Valid values: true and false. Default value: true.
+        /// Specifies whether to enable the reverse replication sub-feature. Valid values: `True` and `False`. Default value: `True`.
         /// </summary>
         [Input("reverseReplicate")]
         public Input<bool>? ReverseReplicate { get; set; }
@@ -562,7 +568,7 @@ namespace Pulumi.AliCloud.Ebs
         public Input<string>? SourceZoneId { get; set; }
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

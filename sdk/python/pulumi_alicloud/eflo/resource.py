@@ -119,7 +119,7 @@ class _ResourceState:
         :param pulumi.Input[_builtins.str] cluster_id: Used to uniquely identify a computing cluster.
         :param pulumi.Input[_builtins.str] cluster_name: Represents the name of the compute cluster, usually including the model number.
         :param pulumi.Input['ResourceMachineTypesArgs'] machine_types: Generally refers to the type or instance type of a computing resource. See `machine_types` below.
-        :param pulumi.Input[_builtins.str] resource_id: The ID of the Resource.
+        :param pulumi.Input[_builtins.str] resource_id: (String) The ID of the Resource.
         :param pulumi.Input['ResourceUserAccessParamArgs'] user_access_param: Used to define the access parameters for the user. See `user_access_param` below.
         """
         if cluster_desc is not None:
@@ -187,7 +187,7 @@ class _ResourceState:
     @pulumi.getter(name="resourceId")
     def resource_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the Resource.
+        (String) The ID of the Resource.
         """
         return pulumi.get(self, "resource_id")
 
@@ -428,7 +428,7 @@ class Resource(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] cluster_id: Used to uniquely identify a computing cluster.
         :param pulumi.Input[_builtins.str] cluster_name: Represents the name of the compute cluster, usually including the model number.
         :param pulumi.Input[Union['ResourceMachineTypesArgs', 'ResourceMachineTypesArgsDict', 'outputs.ResourceMachineTypes']] machine_types: Generally refers to the type or instance type of a computing resource. See `machine_types` below.
-        :param pulumi.Input[_builtins.str] resource_id: The ID of the Resource.
+        :param pulumi.Input[_builtins.str] resource_id: (String) The ID of the Resource.
         :param pulumi.Input[Union['ResourceUserAccessParamArgs', 'ResourceUserAccessParamArgsDict', 'outputs.ResourceUserAccessParam']] user_access_param: Used to define the access parameters for the user. See `user_access_param` below.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -497,7 +497,7 @@ class Resource(pulumi.CustomResource):
     @pulumi.getter(name="resourceId")
     def resource_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the Resource.
+        (String) The ID of the Resource.
         """
         return pulumi.get(self, "resource_id")
 

@@ -38,7 +38,7 @@ namespace Pulumi.AliCloud.Slb
     /// {
     ///     var msServerGroup = AliCloud.GetZones.Invoke(new()
     ///     {
-    ///         AvailableDiskCategory = "cloud_efficiency",
+    ///         AvailableDiskCategory = "cloud_essd",
     ///         AvailableResourceCreation = "VSwitch",
     ///     });
     /// 
@@ -47,11 +47,12 @@ namespace Pulumi.AliCloud.Slb
     ///         AvailabilityZone = msServerGroup.Apply(getZonesResult =&gt; getZonesResult.Zones[0]?.Id),
     ///         CpuCoreCount = 2,
     ///         MemorySize = 8.0,
-    ///         InstanceTypeFamily = "ecs.g6",
+    ///         SystemDiskCategory = "cloud_essd",
     ///     });
     /// 
     ///     var image = AliCloud.Ecs.GetImages.Invoke(new()
     ///     {
+    ///         InstanceType = msServerGroupGetInstanceTypes.Apply(getInstanceTypesResult =&gt; getInstanceTypesResult.InstanceTypes[0]?.Id),
     ///         NameRegex = "^ubuntu_18.*64",
     ///         MostRecent = true,
     ///         Owners = "system",
@@ -96,7 +97,7 @@ namespace Pulumi.AliCloud.Slb
     ///             InternetMaxBandwidthOut = 10,
     ///             AvailabilityZone = msServerGroup.Apply(getZonesResult =&gt; getZonesResult.Zones[0]?.Id),
     ///             InstanceChargeType = "PostPaid",
-    ///             SystemDiskCategory = "cloud_efficiency",
+    ///             SystemDiskCategory = "cloud_essd",
     ///             VswitchId = mainSwitch.Id,
     ///         }));
     ///     }
@@ -135,6 +136,7 @@ namespace Pulumi.AliCloud.Slb
     ///                 Port = 100,
     ///                 Weight = 100,
     ///                 ServerType = "Master",
+    ///                 Description = "master-server",
     ///             },
     ///             new AliCloud.Slb.Inputs.MasterSlaveServerGroupServerArgs
     ///             {
@@ -142,6 +144,7 @@ namespace Pulumi.AliCloud.Slb
     ///                 Port = 100,
     ///                 Weight = 100,
     ///                 ServerType = "Slave",
+    ///                 Description = "slave-server",
     ///             },
     ///         },
     ///     });
@@ -182,7 +185,7 @@ namespace Pulumi.AliCloud.Slb
     public partial class MasterSlaveServerGroup : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to false.
+        /// Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to `False`.
         /// </summary>
         [Output("deleteProtectionValidation")]
         public Output<bool?> DeleteProtectionValidation { get; private set; } = null!;
@@ -200,7 +203,9 @@ namespace Pulumi.AliCloud.Slb
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// A list of ECS instances to be added. Only two ECS instances can be supported in one resource. See `Servers` below.
+        /// A list of backend servers (ECS instances, ENIs or ECI container groups) to be added. Only two servers can be supported in one resource. See `Servers` below.
+        /// 
+        /// &gt; **NOTE:** The parameter is immutable after resource creation. Changing any value in `Servers`, including `Description`, forces the master slave server group to be replaced (destroyed and recreated).
         /// </summary>
         [Output("servers")]
         public Output<ImmutableArray<Outputs.MasterSlaveServerGroupServer>> Servers { get; private set; } = null!;
@@ -252,7 +257,7 @@ namespace Pulumi.AliCloud.Slb
     public sealed class MasterSlaveServerGroupArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to false.
+        /// Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to `False`.
         /// </summary>
         [Input("deleteProtectionValidation")]
         public Input<bool>? DeleteProtectionValidation { get; set; }
@@ -273,7 +278,9 @@ namespace Pulumi.AliCloud.Slb
         private InputList<Inputs.MasterSlaveServerGroupServerArgs>? _servers;
 
         /// <summary>
-        /// A list of ECS instances to be added. Only two ECS instances can be supported in one resource. See `Servers` below.
+        /// A list of backend servers (ECS instances, ENIs or ECI container groups) to be added. Only two servers can be supported in one resource. See `Servers` below.
+        /// 
+        /// &gt; **NOTE:** The parameter is immutable after resource creation. Changing any value in `Servers`, including `Description`, forces the master slave server group to be replaced (destroyed and recreated).
         /// </summary>
         public InputList<Inputs.MasterSlaveServerGroupServerArgs> Servers
         {
@@ -290,7 +297,7 @@ namespace Pulumi.AliCloud.Slb
     public sealed class MasterSlaveServerGroupState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to false.
+        /// Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to `False`.
         /// </summary>
         [Input("deleteProtectionValidation")]
         public Input<bool>? DeleteProtectionValidation { get; set; }
@@ -311,7 +318,9 @@ namespace Pulumi.AliCloud.Slb
         private InputList<Inputs.MasterSlaveServerGroupServerGetArgs>? _servers;
 
         /// <summary>
-        /// A list of ECS instances to be added. Only two ECS instances can be supported in one resource. See `Servers` below.
+        /// A list of backend servers (ECS instances, ENIs or ECI container groups) to be added. Only two servers can be supported in one resource. See `Servers` below.
+        /// 
+        /// &gt; **NOTE:** The parameter is immutable after resource creation. Changing any value in `Servers`, including `Description`, forces the master slave server group to be replaced (destroyed and recreated).
         /// </summary>
         public InputList<Inputs.MasterSlaveServerGroupServerGetArgs> Servers
         {

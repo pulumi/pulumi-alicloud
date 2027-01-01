@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetKubernetesNodePoolsNodepoolLabel {
     /**
-     * @return The key of a taint.
+     * @return (String) The key of a taint.
      * 
      */
     private String key;
     /**
-     * @return The value of a taint.
+     * @return (String) The value of a taint.
      * 
      */
     private String value;
 
     private GetKubernetesNodePoolsNodepoolLabel() {}
     /**
-     * @return The key of a taint.
+     * @return (String) The key of a taint.
      * 
      */
     public String key() {
         return this.key;
     }
     /**
-     * @return The value of a taint.
+     * @return (String) The value of a taint.
      * 
      */
     public String value() {

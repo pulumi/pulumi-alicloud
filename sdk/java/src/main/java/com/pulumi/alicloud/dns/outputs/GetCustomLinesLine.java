@@ -13,17 +13,17 @@ import java.util.Objects;
 @CustomType
 public final class GetCustomLinesLine {
     /**
-     * @return The Custom line Code.
+     * @return (String) The Custom line Code.
      * 
      */
     private String code;
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     private String customLineId;
     /**
-     * @return Line name.
+     * @return (String) Line name.
      * 
      */
     private String customLineName;
@@ -33,7 +33,7 @@ public final class GetCustomLinesLine {
      */
     private String domainName;
     /**
-     * @return The ID of the Custom Line.
+     * @return (String) The ID of the Custom Line.
      * 
      */
     private String id;
@@ -45,21 +45,21 @@ public final class GetCustomLinesLine {
 
     private GetCustomLinesLine() {}
     /**
-     * @return The Custom line Code.
+     * @return (String) The Custom line Code.
      * 
      */
     public String code() {
         return this.code;
     }
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public String customLineId() {
         return this.customLineId;
     }
     /**
-     * @return Line name.
+     * @return (String) Line name.
      * 
      */
     public String customLineName() {
@@ -73,7 +73,7 @@ public final class GetCustomLinesLine {
         return this.domainName;
     }
     /**
-     * @return The ID of the Custom Line.
+     * @return (String) The ID of the Custom Line.
      * 
      */
     public String id() {

@@ -108,7 +108,7 @@ export class CycleTask extends pulumi.CustomResource {
      */
     declare public readonly firstDateStr: pulumi.Output<number>;
     /**
-     * Interval period.
+     * The interval between consecutive scan cycles. The unit is determined by `periodUnit` (`day` or `hour`).
      */
     declare public readonly intervalPeriod: pulumi.Output<number>;
     /**
@@ -133,16 +133,13 @@ export class CycleTask extends pulumi.CustomResource {
     declare public readonly targetStartTime: pulumi.Output<number>;
     /**
      * The task name.
-     * - **VIRUS_VUL_SCHEDULE_SCAN**: scans for viruses.
-     * - **IMAGE_SCAN**: Image scan.
-     * - **EMG_VUL_SCHEDULE_SCAN**: Emergency vulnerability scanning.
      */
     declare public readonly taskName: pulumi.Output<string>;
     /**
-     * The task type.
-     * - **VIRUS_VUL_SCHEDULE_SCAN**: scans for viruses.
-     * - **IMAGE_SCAN**: Image scan.
-     * - **EMG_VUL_SCHEDULE_SCAN**: Emergency vulnerability scanning.
+     * The task type. Supported values:
+     * - `VIRUS_VUL_SCHEDULE_SCAN`: Scans for viruses.
+     * - `IMAGE_SCAN`: Image scan.
+     * - `EMG_VUL_SCHEDULE_SCAN`: Emergency vulnerability scanning.
      */
     declare public readonly taskType: pulumi.Output<string>;
 
@@ -224,7 +221,7 @@ export interface CycleTaskState {
      */
     firstDateStr?: pulumi.Input<number | undefined>;
     /**
-     * Interval period.
+     * The interval between consecutive scan cycles. The unit is determined by `periodUnit` (`day` or `hour`).
      */
     intervalPeriod?: pulumi.Input<number | undefined>;
     /**
@@ -249,16 +246,13 @@ export interface CycleTaskState {
     targetStartTime?: pulumi.Input<number | undefined>;
     /**
      * The task name.
-     * - **VIRUS_VUL_SCHEDULE_SCAN**: scans for viruses.
-     * - **IMAGE_SCAN**: Image scan.
-     * - **EMG_VUL_SCHEDULE_SCAN**: Emergency vulnerability scanning.
      */
     taskName?: pulumi.Input<string | undefined>;
     /**
-     * The task type.
-     * - **VIRUS_VUL_SCHEDULE_SCAN**: scans for viruses.
-     * - **IMAGE_SCAN**: Image scan.
-     * - **EMG_VUL_SCHEDULE_SCAN**: Emergency vulnerability scanning.
+     * The task type. Supported values:
+     * - `VIRUS_VUL_SCHEDULE_SCAN`: Scans for viruses.
+     * - `IMAGE_SCAN`: Image scan.
+     * - `EMG_VUL_SCHEDULE_SCAN`: Emergency vulnerability scanning.
      */
     taskType?: pulumi.Input<string | undefined>;
 }
@@ -276,7 +270,7 @@ export interface CycleTaskArgs {
      */
     firstDateStr: pulumi.Input<number>;
     /**
-     * Interval period.
+     * The interval between consecutive scan cycles. The unit is determined by `periodUnit` (`day` or `hour`).
      */
     intervalPeriod: pulumi.Input<number>;
     /**
@@ -301,16 +295,13 @@ export interface CycleTaskArgs {
     targetStartTime: pulumi.Input<number>;
     /**
      * The task name.
-     * - **VIRUS_VUL_SCHEDULE_SCAN**: scans for viruses.
-     * - **IMAGE_SCAN**: Image scan.
-     * - **EMG_VUL_SCHEDULE_SCAN**: Emergency vulnerability scanning.
      */
     taskName: pulumi.Input<string>;
     /**
-     * The task type.
-     * - **VIRUS_VUL_SCHEDULE_SCAN**: scans for viruses.
-     * - **IMAGE_SCAN**: Image scan.
-     * - **EMG_VUL_SCHEDULE_SCAN**: Emergency vulnerability scanning.
+     * The task type. Supported values:
+     * - `VIRUS_VUL_SCHEDULE_SCAN`: Scans for viruses.
+     * - `IMAGE_SCAN`: Image scan.
+     * - `EMG_VUL_SCHEDULE_SCAN`: Emergency vulnerability scanning.
      */
     taskType: pulumi.Input<string>;
 }

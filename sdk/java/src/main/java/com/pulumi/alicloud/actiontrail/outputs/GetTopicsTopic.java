@@ -15,17 +15,17 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetTopicsTopic {
     /**
-     * @return whether the current topic is kafka compact topic or not.
+     * @return (Bool) whether the current topic is kafka compact topic or not.
      * 
      */
     private Boolean compactTopic;
     /**
-     * @return Time of creation.
+     * @return (String) Time of creation.
      * 
      */
     private String createTime;
     /**
-     * @return The ID of the topic, It is formatted to `&lt;instance_id&gt;:&lt;topic&gt;`.
+     * @return (String) The ID of the topic, It is formatted to `&lt;instance_id&gt;:&lt;topic&gt;`.
      * 
      */
     private String id;
@@ -35,27 +35,27 @@ public final class GetTopicsTopic {
      */
     private String instanceId;
     /**
-     * @return whether the current topic is kafka local topic or not.
+     * @return (Bool) whether the current topic is kafka local topic or not.
      * 
      */
     private Boolean localTopic;
     /**
-     * @return Partition number of the topic.
+     * @return (Int) Partition number of the topic.
      * 
      */
     private Integer partitionNum;
     /**
-     * @return Remark of the topic.
+     * @return (String) Remark of the topic.
      * 
      */
     private String remark;
     /**
-     * @return The current status code of the topic. There are three values to describe the topic status: 0 stands for the topic is in service, 1 stands for freezing and 2 stands for pause.
+     * @return (Int) The current status code of the topic. There are three values to describe the topic status: 0 stands for the topic is in service, 1 stands for freezing and 2 stands for pause.
      * 
      */
     private Integer status;
     /**
-     * @return The statusName of the topic.
+     * @return (String) The `statusName` of the topic.
      * 
      */
     private String statusName;
@@ -72,21 +72,21 @@ public final class GetTopicsTopic {
 
     private GetTopicsTopic() {}
     /**
-     * @return whether the current topic is kafka compact topic or not.
+     * @return (Bool) whether the current topic is kafka compact topic or not.
      * 
      */
     public Boolean compactTopic() {
         return this.compactTopic;
     }
     /**
-     * @return Time of creation.
+     * @return (String) Time of creation.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The ID of the topic, It is formatted to `&lt;instance_id&gt;:&lt;topic&gt;`.
+     * @return (String) The ID of the topic, It is formatted to `&lt;instance_id&gt;:&lt;topic&gt;`.
      * 
      */
     public String id() {
@@ -100,35 +100,35 @@ public final class GetTopicsTopic {
         return this.instanceId;
     }
     /**
-     * @return whether the current topic is kafka local topic or not.
+     * @return (Bool) whether the current topic is kafka local topic or not.
      * 
      */
     public Boolean localTopic() {
         return this.localTopic;
     }
     /**
-     * @return Partition number of the topic.
+     * @return (Int) Partition number of the topic.
      * 
      */
     public Integer partitionNum() {
         return this.partitionNum;
     }
     /**
-     * @return Remark of the topic.
+     * @return (String) Remark of the topic.
      * 
      */
     public String remark() {
         return this.remark;
     }
     /**
-     * @return The current status code of the topic. There are three values to describe the topic status: 0 stands for the topic is in service, 1 stands for freezing and 2 stands for pause.
+     * @return (Int) The current status code of the topic. There are three values to describe the topic status: 0 stands for the topic is in service, 1 stands for freezing and 2 stands for pause.
      * 
      */
     public Integer status() {
         return this.status;
     }
     /**
-     * @return The statusName of the topic.
+     * @return (String) The `statusName` of the topic.
      * 
      */
     public String statusName() {

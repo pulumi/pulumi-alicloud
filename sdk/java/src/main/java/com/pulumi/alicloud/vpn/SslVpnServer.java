@@ -172,28 +172,28 @@ public class SslVpnServer extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.compress);
     }
     /**
-     * The number of current connections.
+     * (Int) The number of current connections.
      * 
      */
     @Export(name="connections", refs={Integer.class}, tree="[0]")
     private Output<Integer> connections;
 
     /**
-     * @return The number of current connections.
+     * @return (Int) The number of current connections.
      * 
      */
     public Output<Integer> connections() {
         return this.connections;
     }
     /**
-     * The internet IP of the SSL-VPN server.
+     * (String) The internet IP of the SSL-VPN server.
      * 
      */
     @Export(name="internetIp", refs={String.class}, tree="[0]")
     private Output<String> internetIp;
 
     /**
-     * @return The internet IP of the SSL-VPN server.
+     * @return (String) The internet IP of the SSL-VPN server.
      * 
      */
     public Output<String> internetIp() {
@@ -214,14 +214,14 @@ public class SslVpnServer extends com.pulumi.resources.CustomResource {
         return this.localSubnet;
     }
     /**
-     * The maximum number of connections.
+     * (Int) The maximum number of connections.
      * 
      */
     @Export(name="maxConnections", refs={Integer.class}, tree="[0]")
     private Output<Integer> maxConnections;
 
     /**
-     * @return The maximum number of connections.
+     * @return (Int) The maximum number of connections.
      * 
      */
     public Output<Integer> maxConnections() {
@@ -256,14 +256,14 @@ public class SslVpnServer extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.port);
     }
     /**
-     * The protocol used by the SSL-VPN server. Valid value: UDP(default) |TCP
+     * The protocol used by the SSL-VPN server. Valid value: `UDP`(default) |TCP
      * 
      */
     @Export(name="protocol", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> protocol;
 
     /**
-     * @return The protocol used by the SSL-VPN server. Valid value: UDP(default) |TCP
+     * @return The protocol used by the SSL-VPN server. Valid value: `UDP`(default) |TCP
      * 
      */
     public Output<Optional<String>> protocol() {

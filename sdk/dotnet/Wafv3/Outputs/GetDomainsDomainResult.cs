@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Wafv3.Outputs
     public sealed class GetDomainsDomainResult
     {
         /// <summary>
-        /// The CNAME assigned by WAF to the domain name.
+        /// (String) The CNAME assigned by WAF to the domain name.
         /// </summary>
         public readonly string Cname;
         /// <summary>
@@ -22,11 +22,11 @@ namespace Pulumi.AliCloud.Wafv3.Outputs
         /// </summary>
         public readonly string Domain;
         /// <summary>
-        /// The numeric domain ID assigned by WAF. Populated only when `EnableDetails` is `True`.
+        /// (String) The numeric domain ID assigned by WAF. Populated only when `EnableDetails` is `True`.
         /// </summary>
         public readonly string DomainId;
         /// <summary>
-        /// The ID of the domain. It formats as `&lt;instance_id&gt;:&lt;domain&gt;`.
+        /// (String) The ID of the domain. It formats as `&lt;instance_id&gt;:&lt;domain&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -38,11 +38,11 @@ namespace Pulumi.AliCloud.Wafv3.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDomainsDomainRedirectResult> Redirects;
         /// <summary>
-        /// The ID of the resource group.
+        /// (String) The ID of the resource group.
         /// </summary>
         public readonly string ResourceManagerResourceGroupId;
         /// <summary>
-        /// The status of the domain.
+        /// (String) The status of the domain.
         /// </summary>
         public readonly string Status;
 

@@ -98,20 +98,20 @@ export interface GetVirtualBorderRoutersResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of Virtual Border Router names.
+     * (List) A list of Virtual Border Router names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * A list of Express Connect Virtual Border Routers. Each element contains the following attributes:
+     * A list of Express Connect Virtual Border Routers.
      */
     readonly routers: outputs.expressconnect.GetVirtualBorderRoutersRouter[];
     /**
-     * The VBR state.
+     * (String) The VBR state.
      */
     readonly status?: string;
     /**
-     * The tags of the Virtual Border Router.
+     * (Map) The tags of the Virtual Border Router.
      */
     readonly tags?: {[key: string]: string};
 }

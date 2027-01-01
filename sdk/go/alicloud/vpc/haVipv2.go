@@ -110,37 +110,37 @@ import (
 type HaVipv2 struct {
 	pulumi.CustomResourceState
 
-	// EIP bound to HaVip
+	// (List) EIP bound to HaVip
 	AssociatedEipAddresses pulumi.StringArrayOutput `pulumi:"associatedEipAddresses"`
-	// The type of the instance that is bound to the HaVip. Value:
+	// (Computed, String) The type of the instance that is bound to the HaVip. Value:
 	// - `EcsInstance`: ECS instance.
 	// - `NetworkInterface`: ENI instance.
 	AssociatedInstanceType pulumi.StringOutput `pulumi:"associatedInstanceType"`
-	// The ID of the ECS instance to be associated with the HAVIP.
+	// (Computed, List) The ID of the ECS instance to be associated with the HAVIP.
 	AssociatedInstances pulumi.StringArrayOutput `pulumi:"associatedInstances"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The description of the HAVIP. The description must be 1 to 255 characters in length and cannot start with `http://` or `https://`.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// The ID of the HaVip instance.
+	// (String) The ID of the HaVip instance.
 	HaVipId pulumi.StringOutput `pulumi:"haVipId"`
 	// The name of the HAVIP. The name must be 1 to 128 characters in length, and cannot start with `http://` or `https://`.
 	HaVipName pulumi.StringOutput `pulumi:"haVipName"`
-	// . Field 'havip_name' has been deprecated from provider version 1.259.0. New field 'ha_vip_name' instead.
+	// . Field `havipName` has been deprecated from provider version 1.259.0. New field `haVipName` instead.
 	//
 	// Deprecated: Field 'havip_name' has been deprecated from provider version 1.205.0. New field 'ha_vip_name' instead.
 	HavipName pulumi.StringOutput `pulumi:"havipName"`
 	// The IP address of the HAVIP. The specified IP address must be an idle IP address that falls within the CIDR block of the vSwitch. If this parameter is not set, an idle IP address from the CIDR block of the vSwitch is randomly assigned to the HAVIP.
 	IpAddress pulumi.StringOutput `pulumi:"ipAddress"`
-	// The primary instance ID bound to HaVip
+	// (Computed, String) The primary instance ID bound to HaVip
 	MasterInstanceId pulumi.StringOutput `pulumi:"masterInstanceId"`
 	// The ID of the resource group to which the HAVIP belongs.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
-	// The status of this resource instance.
+	// (String) The status of this resource instance.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The tags of HaVip.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
-	// The VPC ID to which the HaVip instance belongs
+	// (String) The VPC ID to which the HaVip instance belongs
 	VpcId pulumi.StringOutput `pulumi:"vpcId"`
 	// The switch ID to which the HaVip instance belongs
 	//
@@ -181,37 +181,37 @@ func GetHaVipv2(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering HaVipv2 resources.
 type haVipv2State struct {
-	// EIP bound to HaVip
+	// (List) EIP bound to HaVip
 	AssociatedEipAddresses []string `pulumi:"associatedEipAddresses"`
-	// The type of the instance that is bound to the HaVip. Value:
+	// (Computed, String) The type of the instance that is bound to the HaVip. Value:
 	// - `EcsInstance`: ECS instance.
 	// - `NetworkInterface`: ENI instance.
 	AssociatedInstanceType *string `pulumi:"associatedInstanceType"`
-	// The ID of the ECS instance to be associated with the HAVIP.
+	// (Computed, List) The ID of the ECS instance to be associated with the HAVIP.
 	AssociatedInstances []string `pulumi:"associatedInstances"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime *string `pulumi:"createTime"`
 	// The description of the HAVIP. The description must be 1 to 255 characters in length and cannot start with `http://` or `https://`.
 	Description *string `pulumi:"description"`
-	// The ID of the HaVip instance.
+	// (String) The ID of the HaVip instance.
 	HaVipId *string `pulumi:"haVipId"`
 	// The name of the HAVIP. The name must be 1 to 128 characters in length, and cannot start with `http://` or `https://`.
 	HaVipName *string `pulumi:"haVipName"`
-	// . Field 'havip_name' has been deprecated from provider version 1.259.0. New field 'ha_vip_name' instead.
+	// . Field `havipName` has been deprecated from provider version 1.259.0. New field `haVipName` instead.
 	//
 	// Deprecated: Field 'havip_name' has been deprecated from provider version 1.205.0. New field 'ha_vip_name' instead.
 	HavipName *string `pulumi:"havipName"`
 	// The IP address of the HAVIP. The specified IP address must be an idle IP address that falls within the CIDR block of the vSwitch. If this parameter is not set, an idle IP address from the CIDR block of the vSwitch is randomly assigned to the HAVIP.
 	IpAddress *string `pulumi:"ipAddress"`
-	// The primary instance ID bound to HaVip
+	// (Computed, String) The primary instance ID bound to HaVip
 	MasterInstanceId *string `pulumi:"masterInstanceId"`
 	// The ID of the resource group to which the HAVIP belongs.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The status of this resource instance.
+	// (String) The status of this resource instance.
 	Status *string `pulumi:"status"`
 	// The tags of HaVip.
 	Tags map[string]string `pulumi:"tags"`
-	// The VPC ID to which the HaVip instance belongs
+	// (String) The VPC ID to which the HaVip instance belongs
 	VpcId *string `pulumi:"vpcId"`
 	// The switch ID to which the HaVip instance belongs
 	//
@@ -220,37 +220,37 @@ type haVipv2State struct {
 }
 
 type HaVipv2State struct {
-	// EIP bound to HaVip
+	// (List) EIP bound to HaVip
 	AssociatedEipAddresses pulumi.StringArrayInput
-	// The type of the instance that is bound to the HaVip. Value:
+	// (Computed, String) The type of the instance that is bound to the HaVip. Value:
 	// - `EcsInstance`: ECS instance.
 	// - `NetworkInterface`: ENI instance.
 	AssociatedInstanceType pulumi.StringPtrInput
-	// The ID of the ECS instance to be associated with the HAVIP.
+	// (Computed, List) The ID of the ECS instance to be associated with the HAVIP.
 	AssociatedInstances pulumi.StringArrayInput
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringPtrInput
 	// The description of the HAVIP. The description must be 1 to 255 characters in length and cannot start with `http://` or `https://`.
 	Description pulumi.StringPtrInput
-	// The ID of the HaVip instance.
+	// (String) The ID of the HaVip instance.
 	HaVipId pulumi.StringPtrInput
 	// The name of the HAVIP. The name must be 1 to 128 characters in length, and cannot start with `http://` or `https://`.
 	HaVipName pulumi.StringPtrInput
-	// . Field 'havip_name' has been deprecated from provider version 1.259.0. New field 'ha_vip_name' instead.
+	// . Field `havipName` has been deprecated from provider version 1.259.0. New field `haVipName` instead.
 	//
 	// Deprecated: Field 'havip_name' has been deprecated from provider version 1.205.0. New field 'ha_vip_name' instead.
 	HavipName pulumi.StringPtrInput
 	// The IP address of the HAVIP. The specified IP address must be an idle IP address that falls within the CIDR block of the vSwitch. If this parameter is not set, an idle IP address from the CIDR block of the vSwitch is randomly assigned to the HAVIP.
 	IpAddress pulumi.StringPtrInput
-	// The primary instance ID bound to HaVip
+	// (Computed, String) The primary instance ID bound to HaVip
 	MasterInstanceId pulumi.StringPtrInput
 	// The ID of the resource group to which the HAVIP belongs.
 	ResourceGroupId pulumi.StringPtrInput
-	// The status of this resource instance.
+	// (String) The status of this resource instance.
 	Status pulumi.StringPtrInput
 	// The tags of HaVip.
 	Tags pulumi.StringMapInput
-	// The VPC ID to which the HaVip instance belongs
+	// (String) The VPC ID to which the HaVip instance belongs
 	VpcId pulumi.StringPtrInput
 	// The switch ID to which the HaVip instance belongs
 	//
@@ -273,7 +273,7 @@ type haVipv2Args struct {
 	Description *string `pulumi:"description"`
 	// The name of the HAVIP. The name must be 1 to 128 characters in length, and cannot start with `http://` or `https://`.
 	HaVipName *string `pulumi:"haVipName"`
-	// . Field 'havip_name' has been deprecated from provider version 1.259.0. New field 'ha_vip_name' instead.
+	// . Field `havipName` has been deprecated from provider version 1.259.0. New field `haVipName` instead.
 	//
 	// Deprecated: Field 'havip_name' has been deprecated from provider version 1.205.0. New field 'ha_vip_name' instead.
 	HavipName *string `pulumi:"havipName"`
@@ -295,7 +295,7 @@ type HaVipv2Args struct {
 	Description pulumi.StringPtrInput
 	// The name of the HAVIP. The name must be 1 to 128 characters in length, and cannot start with `http://` or `https://`.
 	HaVipName pulumi.StringPtrInput
-	// . Field 'havip_name' has been deprecated from provider version 1.259.0. New field 'ha_vip_name' instead.
+	// . Field `havipName` has been deprecated from provider version 1.259.0. New field `haVipName` instead.
 	//
 	// Deprecated: Field 'havip_name' has been deprecated from provider version 1.205.0. New field 'ha_vip_name' instead.
 	HavipName pulumi.StringPtrInput
@@ -398,24 +398,24 @@ func (o HaVipv2Output) ToHaVipv2OutputWithContext(ctx context.Context) HaVipv2Ou
 	return o
 }
 
-// EIP bound to HaVip
+// (List) EIP bound to HaVip
 func (o HaVipv2Output) AssociatedEipAddresses() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *HaVipv2) pulumi.StringArrayOutput { return v.AssociatedEipAddresses }).(pulumi.StringArrayOutput)
 }
 
-// The type of the instance that is bound to the HaVip. Value:
+// (Computed, String) The type of the instance that is bound to the HaVip. Value:
 // - `EcsInstance`: ECS instance.
 // - `NetworkInterface`: ENI instance.
 func (o HaVipv2Output) AssociatedInstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v *HaVipv2) pulumi.StringOutput { return v.AssociatedInstanceType }).(pulumi.StringOutput)
 }
 
-// The ID of the ECS instance to be associated with the HAVIP.
+// (Computed, List) The ID of the ECS instance to be associated with the HAVIP.
 func (o HaVipv2Output) AssociatedInstances() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *HaVipv2) pulumi.StringArrayOutput { return v.AssociatedInstances }).(pulumi.StringArrayOutput)
 }
 
-// The creation time of the resource
+// (String) The creation time of the resource
 func (o HaVipv2Output) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *HaVipv2) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -425,7 +425,7 @@ func (o HaVipv2Output) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *HaVipv2) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the HaVip instance.
+// (String) The ID of the HaVip instance.
 func (o HaVipv2Output) HaVipId() pulumi.StringOutput {
 	return o.ApplyT(func(v *HaVipv2) pulumi.StringOutput { return v.HaVipId }).(pulumi.StringOutput)
 }
@@ -435,7 +435,7 @@ func (o HaVipv2Output) HaVipName() pulumi.StringOutput {
 	return o.ApplyT(func(v *HaVipv2) pulumi.StringOutput { return v.HaVipName }).(pulumi.StringOutput)
 }
 
-// . Field 'havip_name' has been deprecated from provider version 1.259.0. New field 'ha_vip_name' instead.
+// . Field `havipName` has been deprecated from provider version 1.259.0. New field `haVipName` instead.
 //
 // Deprecated: Field 'havip_name' has been deprecated from provider version 1.205.0. New field 'ha_vip_name' instead.
 func (o HaVipv2Output) HavipName() pulumi.StringOutput {
@@ -447,7 +447,7 @@ func (o HaVipv2Output) IpAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v *HaVipv2) pulumi.StringOutput { return v.IpAddress }).(pulumi.StringOutput)
 }
 
-// The primary instance ID bound to HaVip
+// (Computed, String) The primary instance ID bound to HaVip
 func (o HaVipv2Output) MasterInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *HaVipv2) pulumi.StringOutput { return v.MasterInstanceId }).(pulumi.StringOutput)
 }
@@ -457,7 +457,7 @@ func (o HaVipv2Output) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *HaVipv2) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The status of this resource instance.
+// (String) The status of this resource instance.
 func (o HaVipv2Output) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *HaVipv2) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
@@ -467,7 +467,7 @@ func (o HaVipv2Output) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *HaVipv2) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The VPC ID to which the HaVip instance belongs
+// (String) The VPC ID to which the HaVip instance belongs
 func (o HaVipv2Output) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v *HaVipv2) pulumi.StringOutput { return v.VpcId }).(pulumi.StringOutput)
 }

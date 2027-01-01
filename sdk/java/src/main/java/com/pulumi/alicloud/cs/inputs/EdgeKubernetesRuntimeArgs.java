@@ -16,14 +16,14 @@ public final class EdgeKubernetesRuntimeArgs extends com.pulumi.resources.Resour
     public static final EdgeKubernetesRuntimeArgs Empty = new EdgeKubernetesRuntimeArgs();
 
     /**
-     * The name of the runtime. Supported runtimes can be queried by data source alicloud_cs_kubernetes_version.
+     * The name of the runtime. Supported runtimes can be queried by data source `alicloud.cs.getKubernetesVersion`.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return The name of the runtime. Supported runtimes can be queried by data source alicloud_cs_kubernetes_version.
+     * @return The name of the runtime. Supported runtimes can be queried by data source `alicloud.cs.getKubernetesVersion`.
      * 
      */
     public Optional<Output<String>> name() {
@@ -75,7 +75,7 @@ public final class EdgeKubernetesRuntimeArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param name The name of the runtime. Supported runtimes can be queried by data source alicloud_cs_kubernetes_version.
+         * @param name The name of the runtime. Supported runtimes can be queried by data source `alicloud.cs.getKubernetesVersion`.
          * 
          * @return builder
          * 
@@ -86,7 +86,7 @@ public final class EdgeKubernetesRuntimeArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param name The name of the runtime. Supported runtimes can be queried by data source alicloud_cs_kubernetes_version.
+         * @param name The name of the runtime. Supported runtimes can be queried by data source `alicloud.cs.getKubernetesVersion`.
          * 
          * @return builder
          * 

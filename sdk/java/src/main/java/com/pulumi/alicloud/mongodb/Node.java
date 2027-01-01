@@ -297,14 +297,14 @@ public class Node extends com.pulumi.resources.CustomResource {
         return this.nodeClass;
     }
     /**
-     * The first ID of the resource
+     * (String) The first ID of the resource
      * 
      */
     @Export(name="nodeId", refs={String.class}, tree="[0]")
     private Output<String> nodeId;
 
     /**
-     * @return The first ID of the resource
+     * @return (String) The first ID of the resource
      * 
      */
     public Output<String> nodeId() {
@@ -371,7 +371,7 @@ public class Node extends com.pulumi.resources.CustomResource {
     /**
      * The number of read-only nodes in the Shard.
      * 
-     * Value range: `0` to `5` (integer). Default value: **0 * *.
+     * Value range: `0` to `5` (integer). Default value: `0`.
      * 
      * &gt; **NOTE:**  This parameter is currently only supported by China Station.
      * 
@@ -382,7 +382,7 @@ public class Node extends com.pulumi.resources.CustomResource {
     /**
      * @return The number of read-only nodes in the Shard.
      * 
-     * Value range: `0` to `5` (integer). Default value: **0 * *.
+     * Value range: `0` to `5` (integer). Default value: `0`.
      * 
      * &gt; **NOTE:**  This parameter is currently only supported by China Station.
      * 
@@ -405,14 +405,14 @@ public class Node extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.shardDirect);
     }
     /**
-     * Running status of node in sharded cluster
+     * (String) Running status of node in sharded cluster
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Running status of node in sharded cluster
+     * @return (String) Running status of node in sharded cluster
      * 
      */
     public Output<String> status() {

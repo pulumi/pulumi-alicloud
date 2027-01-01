@@ -18,7 +18,7 @@ public final class ChatbotFunctions {
     /**
      * This data source provides the Chatbot Agents of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.203.0+.
+     * &gt; **NOTE:** Available since v1.203.0+.
      * 
      * ## Example Usage
      * 
@@ -61,7 +61,7 @@ public final class ChatbotFunctions {
     /**
      * This data source provides the Chatbot Agents of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.203.0+.
+     * &gt; **NOTE:** Available since v1.203.0+.
      * 
      * ## Example Usage
      * 
@@ -104,7 +104,7 @@ public final class ChatbotFunctions {
     /**
      * This data source provides the Chatbot Agents of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.203.0+.
+     * &gt; **NOTE:** Available since v1.203.0+.
      * 
      * ## Example Usage
      * 
@@ -147,7 +147,7 @@ public final class ChatbotFunctions {
     /**
      * This data source provides the Chatbot Agents of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.203.0+.
+     * &gt; **NOTE:** Available since v1.203.0+.
      * 
      * ## Example Usage
      * 
@@ -190,7 +190,7 @@ public final class ChatbotFunctions {
     /**
      * This data source provides the Chatbot Agents of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.203.0+.
+     * &gt; **NOTE:** Available since v1.203.0+.
      * 
      * ## Example Usage
      * 
@@ -233,7 +233,7 @@ public final class ChatbotFunctions {
     /**
      * This data source provides the Chatbot Agents of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.203.0+.
+     * &gt; **NOTE:** Available since v1.203.0+.
      * 
      * ## Example Usage
      * 
@@ -276,7 +276,7 @@ public final class ChatbotFunctions {
     /**
      * This data source provides the Chatbot Agents of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.203.0+.
+     * &gt; **NOTE:** Available since v1.203.0+.
      * 
      * ## Example Usage
      * 

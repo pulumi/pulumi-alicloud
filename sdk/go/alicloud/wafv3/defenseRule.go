@@ -121,13 +121,13 @@ type DefenseRule struct {
 	Config DefenseRuleConfigOutput `pulumi:"config"`
 	// Sources of protection. Value:
 	DefenseOrigin pulumi.StringPtrOutput `pulumi:"defenseOrigin"`
-	// The WAF protection scenario to be created.
+	// The WAF protection scenario to be created. Valid values: `ipBlacklist`, `customAcl`, `whitelist`, `regionBlock`, `cc`, `tamperproof`, `dlp`, `spikeThrottle`, `accountIdentifier`, `wafBase`, `wafCodec`.
 	//
 	// When the protection rule type `DefenseType` is set to `template`, the value is as follows:
 	DefenseScene pulumi.StringOutput `pulumi:"defenseScene"`
 	// The protection rule type. Value:
 	DefenseType pulumi.StringOutput `pulumi:"defenseType"`
-	// The modification time of the protection rule.
+	// (String) The modification time of the protection rule.
 	GmtModified pulumi.StringOutput `pulumi:"gmtModified"`
 	// The ID of the Web Application Firewall (WAF) instance.
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
@@ -135,7 +135,7 @@ type DefenseRule struct {
 	//
 	// > **NOTE:**  This parameter is required only when `DefenseType` is set to `resource`.
 	Resource pulumi.StringOutput `pulumi:"resource"`
-	// The protection rule ID.
+	// (Int) The protection rule ID.
 	RuleId pulumi.IntOutput `pulumi:"ruleId"`
 	// The rule name.
 	RuleName pulumi.StringOutput `pulumi:"ruleName"`
@@ -194,13 +194,13 @@ type defenseRuleState struct {
 	Config *DefenseRuleConfig `pulumi:"config"`
 	// Sources of protection. Value:
 	DefenseOrigin *string `pulumi:"defenseOrigin"`
-	// The WAF protection scenario to be created.
+	// The WAF protection scenario to be created. Valid values: `ipBlacklist`, `customAcl`, `whitelist`, `regionBlock`, `cc`, `tamperproof`, `dlp`, `spikeThrottle`, `accountIdentifier`, `wafBase`, `wafCodec`.
 	//
 	// When the protection rule type `DefenseType` is set to `template`, the value is as follows:
 	DefenseScene *string `pulumi:"defenseScene"`
 	// The protection rule type. Value:
 	DefenseType *string `pulumi:"defenseType"`
-	// The modification time of the protection rule.
+	// (String) The modification time of the protection rule.
 	GmtModified *string `pulumi:"gmtModified"`
 	// The ID of the Web Application Firewall (WAF) instance.
 	InstanceId *string `pulumi:"instanceId"`
@@ -208,7 +208,7 @@ type defenseRuleState struct {
 	//
 	// > **NOTE:**  This parameter is required only when `DefenseType` is set to `resource`.
 	Resource *string `pulumi:"resource"`
-	// The protection rule ID.
+	// (Int) The protection rule ID.
 	RuleId *int `pulumi:"ruleId"`
 	// The rule name.
 	RuleName *string `pulumi:"ruleName"`
@@ -226,13 +226,13 @@ type DefenseRuleState struct {
 	Config DefenseRuleConfigPtrInput
 	// Sources of protection. Value:
 	DefenseOrigin pulumi.StringPtrInput
-	// The WAF protection scenario to be created.
+	// The WAF protection scenario to be created. Valid values: `ipBlacklist`, `customAcl`, `whitelist`, `regionBlock`, `cc`, `tamperproof`, `dlp`, `spikeThrottle`, `accountIdentifier`, `wafBase`, `wafCodec`.
 	//
 	// When the protection rule type `DefenseType` is set to `template`, the value is as follows:
 	DefenseScene pulumi.StringPtrInput
 	// The protection rule type. Value:
 	DefenseType pulumi.StringPtrInput
-	// The modification time of the protection rule.
+	// (String) The modification time of the protection rule.
 	GmtModified pulumi.StringPtrInput
 	// The ID of the Web Application Firewall (WAF) instance.
 	InstanceId pulumi.StringPtrInput
@@ -240,7 +240,7 @@ type DefenseRuleState struct {
 	//
 	// > **NOTE:**  This parameter is required only when `DefenseType` is set to `resource`.
 	Resource pulumi.StringPtrInput
-	// The protection rule ID.
+	// (Int) The protection rule ID.
 	RuleId pulumi.IntPtrInput
 	// The rule name.
 	RuleName pulumi.StringPtrInput
@@ -268,7 +268,7 @@ type defenseRuleArgs struct {
 	Config DefenseRuleConfig `pulumi:"config"`
 	// Sources of protection. Value:
 	DefenseOrigin *string `pulumi:"defenseOrigin"`
-	// The WAF protection scenario to be created.
+	// The WAF protection scenario to be created. Valid values: `ipBlacklist`, `customAcl`, `whitelist`, `regionBlock`, `cc`, `tamperproof`, `dlp`, `spikeThrottle`, `accountIdentifier`, `wafBase`, `wafCodec`.
 	//
 	// When the protection rule type `DefenseType` is set to `template`, the value is as follows:
 	DefenseScene string `pulumi:"defenseScene"`
@@ -297,7 +297,7 @@ type DefenseRuleArgs struct {
 	Config DefenseRuleConfigInput
 	// Sources of protection. Value:
 	DefenseOrigin pulumi.StringPtrInput
-	// The WAF protection scenario to be created.
+	// The WAF protection scenario to be created. Valid values: `ipBlacklist`, `customAcl`, `whitelist`, `regionBlock`, `cc`, `tamperproof`, `dlp`, `spikeThrottle`, `accountIdentifier`, `wafBase`, `wafCodec`.
 	//
 	// When the protection rule type `DefenseType` is set to `template`, the value is as follows:
 	DefenseScene pulumi.StringInput
@@ -417,7 +417,7 @@ func (o DefenseRuleOutput) DefenseOrigin() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DefenseRule) pulumi.StringPtrOutput { return v.DefenseOrigin }).(pulumi.StringPtrOutput)
 }
 
-// The WAF protection scenario to be created.
+// The WAF protection scenario to be created. Valid values: `ipBlacklist`, `customAcl`, `whitelist`, `regionBlock`, `cc`, `tamperproof`, `dlp`, `spikeThrottle`, `accountIdentifier`, `wafBase`, `wafCodec`.
 //
 // When the protection rule type `DefenseType` is set to `template`, the value is as follows:
 func (o DefenseRuleOutput) DefenseScene() pulumi.StringOutput {
@@ -429,7 +429,7 @@ func (o DefenseRuleOutput) DefenseType() pulumi.StringOutput {
 	return o.ApplyT(func(v *DefenseRule) pulumi.StringOutput { return v.DefenseType }).(pulumi.StringOutput)
 }
 
-// The modification time of the protection rule.
+// (String) The modification time of the protection rule.
 func (o DefenseRuleOutput) GmtModified() pulumi.StringOutput {
 	return o.ApplyT(func(v *DefenseRule) pulumi.StringOutput { return v.GmtModified }).(pulumi.StringOutput)
 }
@@ -446,7 +446,7 @@ func (o DefenseRuleOutput) Resource() pulumi.StringOutput {
 	return o.ApplyT(func(v *DefenseRule) pulumi.StringOutput { return v.Resource }).(pulumi.StringOutput)
 }
 
-// The protection rule ID.
+// (Int) The protection rule ID.
 func (o DefenseRuleOutput) RuleId() pulumi.IntOutput {
 	return o.ApplyT(func(v *DefenseRule) pulumi.IntOutput { return v.RuleId }).(pulumi.IntOutput)
 }

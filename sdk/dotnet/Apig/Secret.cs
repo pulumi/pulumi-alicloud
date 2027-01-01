@@ -108,7 +108,7 @@ namespace Pulumi.AliCloud.Apig
     public partial class Secret : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The creation timestamp of the secret.
+        /// (Int) The creation timestamp of the secret.
         /// </summary>
         [Output("createTimestamp")]
         public Output<int> CreateTimestamp { get; private set; } = null!;
@@ -120,7 +120,9 @@ namespace Pulumi.AliCloud.Apig
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// The gateway type.
+        /// The gateway type. Supported values:
+        /// - `API`: API gateway.
+        /// - `AI`: AI gateway.
         /// </summary>
         [Output("gatewayType")]
         public Output<string> GatewayType { get; private set; } = null!;
@@ -138,7 +140,7 @@ namespace Pulumi.AliCloud.Apig
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// The reference count of the secret.
+        /// (Int) The reference count of the secret.
         /// </summary>
         [Output("referenceCount")]
         public Output<int> ReferenceCount { get; private set; } = null!;
@@ -156,13 +158,13 @@ namespace Pulumi.AliCloud.Apig
         public Output<string> SecretSource { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the secret.
+        /// (String) The status of the secret.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
-        /// The update timestamp of the secret.
+        /// (Int) The update timestamp of the secret.
         /// </summary>
         [Output("updateTimestamp")]
         public Output<int> UpdateTimestamp { get; private set; } = null!;
@@ -224,7 +226,9 @@ namespace Pulumi.AliCloud.Apig
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The gateway type.
+        /// The gateway type. Supported values:
+        /// - `API`: API gateway.
+        /// - `AI`: AI gateway.
         /// </summary>
         [Input("gatewayType", required: true)]
         public Input<string> GatewayType { get; set; } = null!;
@@ -272,7 +276,7 @@ namespace Pulumi.AliCloud.Apig
     public sealed class SecretState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The creation timestamp of the secret.
+        /// (Int) The creation timestamp of the secret.
         /// </summary>
         [Input("createTimestamp")]
         public Input<int>? CreateTimestamp { get; set; }
@@ -284,7 +288,9 @@ namespace Pulumi.AliCloud.Apig
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The gateway type.
+        /// The gateway type. Supported values:
+        /// - `API`: API gateway.
+        /// - `AI`: AI gateway.
         /// </summary>
         [Input("gatewayType")]
         public Input<string>? GatewayType { get; set; }
@@ -302,7 +308,7 @@ namespace Pulumi.AliCloud.Apig
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// The reference count of the secret.
+        /// (Int) The reference count of the secret.
         /// </summary>
         [Input("referenceCount")]
         public Input<int>? ReferenceCount { get; set; }
@@ -330,13 +336,13 @@ namespace Pulumi.AliCloud.Apig
         public Input<string>? SecretSource { get; set; }
 
         /// <summary>
-        /// The status of the secret.
+        /// (String) The status of the secret.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// The update timestamp of the secret.
+        /// (Int) The update timestamp of the secret.
         /// </summary>
         [Input("updateTimestamp")]
         public Input<int>? UpdateTimestamp { get; set; }

@@ -103,12 +103,10 @@ type PrivateZone struct {
 	// The ID of the CEN instance.
 	CenId pulumi.StringOutput `pulumi:"cenId"`
 	// The ID of the region where PrivateZone is deployed.
-	//
-	// ->**NOTE:** The resource `cen.PrivateZone` depends on the resource `cen.InstanceAttachment`.
 	HostRegionId pulumi.StringOutput `pulumi:"hostRegionId"`
 	// The ID of the VPC that is associated with PrivateZone.
 	HostVpcId pulumi.StringOutput `pulumi:"hostVpcId"`
-	// The status of the Private Zone.
+	// (String) The status of the Private Zone.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -159,12 +157,10 @@ type privateZoneState struct {
 	// The ID of the CEN instance.
 	CenId *string `pulumi:"cenId"`
 	// The ID of the region where PrivateZone is deployed.
-	//
-	// ->**NOTE:** The resource `cen.PrivateZone` depends on the resource `cen.InstanceAttachment`.
 	HostRegionId *string `pulumi:"hostRegionId"`
 	// The ID of the VPC that is associated with PrivateZone.
 	HostVpcId *string `pulumi:"hostVpcId"`
-	// The status of the Private Zone.
+	// (String) The status of the Private Zone.
 	Status *string `pulumi:"status"`
 }
 
@@ -174,12 +170,10 @@ type PrivateZoneState struct {
 	// The ID of the CEN instance.
 	CenId pulumi.StringPtrInput
 	// The ID of the region where PrivateZone is deployed.
-	//
-	// ->**NOTE:** The resource `cen.PrivateZone` depends on the resource `cen.InstanceAttachment`.
 	HostRegionId pulumi.StringPtrInput
 	// The ID of the VPC that is associated with PrivateZone.
 	HostVpcId pulumi.StringPtrInput
-	// The status of the Private Zone.
+	// (String) The status of the Private Zone.
 	Status pulumi.StringPtrInput
 }
 
@@ -199,8 +193,6 @@ type privateZoneArgs struct {
 	// The ID of the CEN instance.
 	CenId string `pulumi:"cenId"`
 	// The ID of the region where PrivateZone is deployed.
-	//
-	// ->**NOTE:** The resource `cen.PrivateZone` depends on the resource `cen.InstanceAttachment`.
 	HostRegionId string `pulumi:"hostRegionId"`
 	// The ID of the VPC that is associated with PrivateZone.
 	HostVpcId string `pulumi:"hostVpcId"`
@@ -213,8 +205,6 @@ type PrivateZoneArgs struct {
 	// The ID of the CEN instance.
 	CenId pulumi.StringInput
 	// The ID of the region where PrivateZone is deployed.
-	//
-	// ->**NOTE:** The resource `cen.PrivateZone` depends on the resource `cen.InstanceAttachment`.
 	HostRegionId pulumi.StringInput
 	// The ID of the VPC that is associated with PrivateZone.
 	HostVpcId pulumi.StringInput
@@ -318,8 +308,6 @@ func (o PrivateZoneOutput) CenId() pulumi.StringOutput {
 }
 
 // The ID of the region where PrivateZone is deployed.
-//
-// ->**NOTE:** The resource `cen.PrivateZone` depends on the resource `cen.InstanceAttachment`.
 func (o PrivateZoneOutput) HostRegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *PrivateZone) pulumi.StringOutput { return v.HostRegionId }).(pulumi.StringOutput)
 }
@@ -329,7 +317,7 @@ func (o PrivateZoneOutput) HostVpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v *PrivateZone) pulumi.StringOutput { return v.HostVpcId }).(pulumi.StringOutput)
 }
 
-// The status of the Private Zone.
+// (String) The status of the Private Zone.
 func (o PrivateZoneOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *PrivateZone) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

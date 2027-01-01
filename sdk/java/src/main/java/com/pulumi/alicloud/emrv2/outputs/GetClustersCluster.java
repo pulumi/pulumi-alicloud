@@ -14,7 +14,7 @@ import java.util.Objects;
 @CustomType
 public final class GetClustersCluster {
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     private String clusterId;
@@ -24,47 +24,47 @@ public final class GetClustersCluster {
      */
     private String clusterName;
     /**
-     * @return The state of the emr cluster.
+     * @return (String) The state of the emr cluster.
      * 
      */
     private String clusterState;
     /**
-     * @return The type of the emr cluster.
+     * @return (String) The type of the emr cluster.
      * 
      */
     private String clusterType;
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     private String createTime;
     /**
-     * @return The ecs default role belongs to this emr cluster.
+     * @return (String) The ecs default role belongs to this emr cluster.
      * 
      */
     private String emrDefaultRole;
     /**
-     * @return The end time of the resource.
+     * @return (String) The end time of the resource.
      * 
      */
     private String endTime;
     /**
-     * @return The expire time of the resource.
+     * @return (String) The expire time of the resource.
      * 
      */
     private String expireTime;
     /**
-     * @return The payment type of the emr cluster.
+     * @return (String) The payment type of the emr cluster.
      * 
      */
     private String paymentType;
     /**
-     * @return The ready time of the resource.
+     * @return (String) The ready time of the resource.
      * 
      */
     private String readyTime;
     /**
-     * @return The release version of the resource.
+     * @return (String) The release version of the resource.
      * 
      */
     private String releaseVersion;
@@ -74,7 +74,7 @@ public final class GetClustersCluster {
      */
     private String resourceGroupId;
     /**
-     * @return The cluster state change reason.
+     * @return (Map) The cluster state change reason.
      * 
      */
     private Map<String,String> stateChangeReason;
@@ -86,7 +86,7 @@ public final class GetClustersCluster {
 
     private GetClustersCluster() {}
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public String clusterId() {
@@ -100,63 +100,63 @@ public final class GetClustersCluster {
         return this.clusterName;
     }
     /**
-     * @return The state of the emr cluster.
+     * @return (String) The state of the emr cluster.
      * 
      */
     public String clusterState() {
         return this.clusterState;
     }
     /**
-     * @return The type of the emr cluster.
+     * @return (String) The type of the emr cluster.
      * 
      */
     public String clusterType() {
         return this.clusterType;
     }
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The ecs default role belongs to this emr cluster.
+     * @return (String) The ecs default role belongs to this emr cluster.
      * 
      */
     public String emrDefaultRole() {
         return this.emrDefaultRole;
     }
     /**
-     * @return The end time of the resource.
+     * @return (String) The end time of the resource.
      * 
      */
     public String endTime() {
         return this.endTime;
     }
     /**
-     * @return The expire time of the resource.
+     * @return (String) The expire time of the resource.
      * 
      */
     public String expireTime() {
         return this.expireTime;
     }
     /**
-     * @return The payment type of the emr cluster.
+     * @return (String) The payment type of the emr cluster.
      * 
      */
     public String paymentType() {
         return this.paymentType;
     }
     /**
-     * @return The ready time of the resource.
+     * @return (String) The ready time of the resource.
      * 
      */
     public String readyTime() {
         return this.readyTime;
     }
     /**
-     * @return The release version of the resource.
+     * @return (String) The release version of the resource.
      * 
      */
     public String releaseVersion() {
@@ -170,7 +170,7 @@ public final class GetClustersCluster {
         return this.resourceGroupId;
     }
     /**
-     * @return The cluster state change reason.
+     * @return (Map) The cluster state change reason.
      * 
      */
     public Map<String,String> stateChangeReason() {

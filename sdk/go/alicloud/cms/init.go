@@ -33,10 +33,20 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &AlarmContactGroup{}
 	case "alicloud:cms/alertRuleV2:AlertRuleV2":
 		r = &AlertRuleV2{}
+	case "alicloud:cms/alertWebhook:AlertWebhook":
+		r = &AlertWebhook{}
+	case "alicloud:cms/cloudResource:CloudResource":
+		r = &CloudResource{}
+	case "alicloud:cms/contact:Contact":
+		r = &Contact{}
+	case "alicloud:cms/contactGroup:ContactGroup":
+		r = &ContactGroup{}
 	case "alicloud:cms/dataset:Dataset":
 		r = &Dataset{}
 	case "alicloud:cms/dynamicTagGroup:DynamicTagGroup":
 		r = &DynamicTagGroup{}
+	case "alicloud:cms/entityStore:EntityStore":
+		r = &EntityStore{}
 	case "alicloud:cms/eventNotifyPolicy:EventNotifyPolicy":
 		r = &EventNotifyPolicy{}
 	case "alicloud:cms/eventRule:EventRule":
@@ -49,6 +59,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &HybridMonitorSlsTask{}
 	case "alicloud:cms/integrationPolicy:IntegrationPolicy":
 		r = &IntegrationPolicy{}
+	case "alicloud:cms/maintainWindow:MaintainWindow":
+		r = &MaintainWindow{}
 	case "alicloud:cms/metricRuleBlackList:MetricRuleBlackList":
 		r = &MetricRuleBlackList{}
 	case "alicloud:cms/metricRuleTemplate:MetricRuleTemplate":
@@ -67,6 +79,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &SiteMonitor{}
 	case "alicloud:cms/slsGroup:SlsGroup":
 		r = &SlsGroup{}
+	case "alicloud:cms/subscription:Subscription":
+		r = &Subscription{}
 	case "alicloud:cms/workspace:Workspace":
 		r = &Workspace{}
 	default:
@@ -114,12 +128,37 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"alicloud",
+		"cms/alertWebhook",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"cms/cloudResource",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"cms/contact",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"cms/contactGroup",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
 		"cms/dataset",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
 		"alicloud",
 		"cms/dynamicTagGroup",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"cms/entityStore",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
@@ -150,6 +189,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"alicloud",
 		"cms/integrationPolicy",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"cms/maintainWindow",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
@@ -195,6 +239,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"alicloud",
 		"cms/slsGroup",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"cms/subscription",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

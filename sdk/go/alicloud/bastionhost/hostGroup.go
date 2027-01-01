@@ -112,7 +112,7 @@ type HostGroup struct {
 
 	// Specify the New Host Group of Notes, Supports up to 500 Characters.
 	Comment pulumi.StringPtrOutput `pulumi:"comment"`
-	// Host Group ID.
+	// (String) Host Group ID.
 	HostGroupId pulumi.StringOutput `pulumi:"hostGroupId"`
 	// Specify the New Host Group Name, Supports up to 128 Characters.
 	HostGroupName pulumi.StringOutput `pulumi:"hostGroupName"`
@@ -158,7 +158,7 @@ func GetHostGroup(ctx *pulumi.Context,
 type hostGroupState struct {
 	// Specify the New Host Group of Notes, Supports up to 500 Characters.
 	Comment *string `pulumi:"comment"`
-	// Host Group ID.
+	// (String) Host Group ID.
 	HostGroupId *string `pulumi:"hostGroupId"`
 	// Specify the New Host Group Name, Supports up to 128 Characters.
 	HostGroupName *string `pulumi:"hostGroupName"`
@@ -169,7 +169,7 @@ type hostGroupState struct {
 type HostGroupState struct {
 	// Specify the New Host Group of Notes, Supports up to 500 Characters.
 	Comment pulumi.StringPtrInput
-	// Host Group ID.
+	// (String) Host Group ID.
 	HostGroupId pulumi.StringPtrInput
 	// Specify the New Host Group Name, Supports up to 128 Characters.
 	HostGroupName pulumi.StringPtrInput
@@ -298,7 +298,7 @@ func (o HostGroupOutput) Comment() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *HostGroup) pulumi.StringPtrOutput { return v.Comment }).(pulumi.StringPtrOutput)
 }
 
-// Host Group ID.
+// (String) Host Group ID.
 func (o HostGroupOutput) HostGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *HostGroup) pulumi.StringOutput { return v.HostGroupId }).(pulumi.StringOutput)
 }

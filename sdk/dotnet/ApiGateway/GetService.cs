@@ -16,7 +16,7 @@ namespace Pulumi.AliCloud.ApiGateway
         /// 
         /// For information about API Gateway and how to use it, see [What is API Gateway](https://www.alibabacloud.com/help/product/29462.htm).
         /// 
-        /// &gt; **NOTE:** Available in v1.96.0+
+        /// &gt; **NOTE:** Available since v1.96.0+
         /// 
         /// ## Example Usage
         /// 
@@ -44,7 +44,7 @@ namespace Pulumi.AliCloud.ApiGateway
         /// 
         /// For information about API Gateway and how to use it, see [What is API Gateway](https://www.alibabacloud.com/help/product/29462.htm).
         /// 
-        /// &gt; **NOTE:** Available in v1.96.0+
+        /// &gt; **NOTE:** Available since v1.96.0+
         /// 
         /// ## Example Usage
         /// 
@@ -72,7 +72,7 @@ namespace Pulumi.AliCloud.ApiGateway
         /// 
         /// For information about API Gateway and how to use it, see [What is API Gateway](https://www.alibabacloud.com/help/product/29462.htm).
         /// 
-        /// &gt; **NOTE:** Available in v1.96.0+
+        /// &gt; **NOTE:** Available since v1.96.0+
         /// 
         /// ## Example Usage
         /// 
@@ -100,7 +100,7 @@ namespace Pulumi.AliCloud.ApiGateway
     public sealed class GetServiceArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Setting the value to `On` to enable the service. If has been enabled, return the result. Valid values: "On" or "Off". Default to "Off".
+        /// Setting the value to `On` to enable the service. If has been enabled, return the result. Valid values: `On` or `Off`. Default to `Off`.
         /// 
         /// &gt; **NOTE:** Setting `enable = "On"` to open the API gateway service that means you have read and agreed the [API Gateway Terms of Service](https://help.aliyun.com/document_detail/35391.html). The service can not closed once it is opened.
         /// </summary>
@@ -116,7 +116,7 @@ namespace Pulumi.AliCloud.ApiGateway
     public sealed class GetServiceInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Setting the value to `On` to enable the service. If has been enabled, return the result. Valid values: "On" or "Off". Default to "Off".
+        /// Setting the value to `On` to enable the service. If has been enabled, return the result. Valid values: `On` or `Off`. Default to `Off`.
         /// 
         /// &gt; **NOTE:** Setting `enable = "On"` to open the API gateway service that means you have read and agreed the [API Gateway Terms of Service](https://help.aliyun.com/document_detail/35391.html). The service can not closed once it is opened.
         /// </summary>
@@ -139,7 +139,7 @@ namespace Pulumi.AliCloud.ApiGateway
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The current service enable status.
+        /// (String) The current service enable status.
         /// </summary>
         public readonly string Status;
 

@@ -13,7 +13,7 @@ namespace Pulumi.AliCloud.Sls.Inputs
     public sealed class CollectionPolicyDataConfigArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// This setting is valid only when the log type is a global log type—for example, when productCode is sls.
+        /// (String) This setting is valid only when the log type is a global log type—for example, when productCode is sls.
         /// </summary>
         [Input("dataProject")]
         public Input<string>? DataProject { get; set; }

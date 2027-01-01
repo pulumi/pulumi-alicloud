@@ -145,7 +145,7 @@ namespace Pulumi.AliCloud.Rds
         public Output<string> DbInstanceId { get; private set; } = null!;
 
         /// <summary>
-        /// The network type of the new database proxy connection address,This resource defaults to Public.
+        /// The network type of the new database proxy connection address,This resource defaults to `Public`. Valid values: `Public`.
         /// </summary>
         [Output("dbProxyConnectionStringNetType")]
         public Output<string> DbProxyConnectionStringNetType { get; private set; } = null!;
@@ -221,7 +221,7 @@ namespace Pulumi.AliCloud.Rds
         public Input<string> DbInstanceId { get; set; } = null!;
 
         /// <summary>
-        /// The network type of the new database proxy connection address,This resource defaults to Public.
+        /// The network type of the new database proxy connection address,This resource defaults to `Public`. Valid values: `Public`.
         /// </summary>
         [Input("dbProxyConnectionStringNetType", required: true)]
         public Input<string> DbProxyConnectionStringNetType { get; set; } = null!;
@@ -259,7 +259,7 @@ namespace Pulumi.AliCloud.Rds
         public Input<string>? DbInstanceId { get; set; }
 
         /// <summary>
-        /// The network type of the new database proxy connection address,This resource defaults to Public.
+        /// The network type of the new database proxy connection address,This resource defaults to `Public`. Valid values: `Public`.
         /// </summary>
         [Input("dbProxyConnectionStringNetType")]
         public Input<string>? DbProxyConnectionStringNetType { get; set; }

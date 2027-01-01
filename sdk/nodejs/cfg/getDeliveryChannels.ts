@@ -65,7 +65,7 @@ export interface GetDeliveryChannelsArgs {
  */
 export interface GetDeliveryChannelsResult {
     /**
-     * A list of Config Delivery Channels. Each element contains the following attributes:
+     * A list of Config Delivery Channels.
      */
     readonly channels: outputs.cfg.GetDeliveryChannelsChannel[];
     /**
@@ -73,17 +73,17 @@ export interface GetDeliveryChannelsResult {
      */
     readonly id: string;
     /**
-     * A list of Config Delivery Channel IDs.
+     * (List) A list of Config Delivery Channel IDs.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of Config Delivery Channel names.
+     * (List) A list of Config Delivery Channel names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The status of the delivery channel.
+     * (Int) The status of the delivery channel.
      */
     readonly status?: number;
 }

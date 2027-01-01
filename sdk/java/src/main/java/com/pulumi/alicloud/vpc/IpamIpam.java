@@ -83,14 +83,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:vpc/ipamIpam:IpamIpam")
 public class IpamIpam extends com.pulumi.resources.CustomResource {
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public Output<String> createTime() {
@@ -98,7 +98,7 @@ public class IpamIpam extends com.pulumi.resources.CustomResource {
     }
     /**
      * The description of IPAM.
-     * It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with &#39;http: // &#39;or &#39;https. If the description is not filled in, it is blank. The default value is blank.
+     * It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with `http://` or `https`. If the description is not filled in, it is blank. The default value is blank.
      * 
      */
     @Export(name="ipamDescription", refs={String.class}, tree="[0]")
@@ -106,7 +106,7 @@ public class IpamIpam extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The description of IPAM.
-     * It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with &#39;http: // &#39;or &#39;https. If the description is not filled in, it is blank. The default value is blank.
+     * It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with `http://` or `https`. If the description is not filled in, it is blank. The default value is blank.
      * 
      */
     public Output<Optional<String>> ipamDescription() {
@@ -141,42 +141,42 @@ public class IpamIpam extends com.pulumi.resources.CustomResource {
         return this.operatingRegionLists;
     }
     /**
-     * After an IPAM is created, the scope of the private network IPAM created by the system by default.
+     * (String) After an IPAM is created, the scope of the private network IPAM created by the system by default.
      * 
      */
     @Export(name="privateDefaultScopeId", refs={String.class}, tree="[0]")
     private Output<String> privateDefaultScopeId;
 
     /**
-     * @return After an IPAM is created, the scope of the private network IPAM created by the system by default.
+     * @return (String) After an IPAM is created, the scope of the private network IPAM created by the system by default.
      * 
      */
     public Output<String> privateDefaultScopeId() {
         return this.privateDefaultScopeId;
     }
     /**
-     * After an IPAM is created, the public network IPAM is created by default.
+     * (String) After an IPAM is created, the public network IPAM is created by default.
      * 
      */
     @Export(name="publicDefaultScopeId", refs={String.class}, tree="[0]")
     private Output<String> publicDefaultScopeId;
 
     /**
-     * @return After an IPAM is created, the public network IPAM is created by default.
+     * @return (String) After an IPAM is created, the public network IPAM is created by default.
      * 
      */
     public Output<String> publicDefaultScopeId() {
         return this.publicDefaultScopeId;
     }
     /**
-     * The region ID of the resource.
+     * (String) The region ID of the resource.
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return The region ID of the resource.
+     * @return (String) The region ID of the resource.
      * 
      */
     public Output<String> regionId() {
@@ -197,14 +197,14 @@ public class IpamIpam extends com.pulumi.resources.CustomResource {
         return this.resourceGroupId;
     }
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Output<String> status() {

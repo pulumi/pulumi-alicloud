@@ -78,6 +78,10 @@ export class EcsDeploymentSet extends pulumi.CustomResource {
     }
 
     /**
+     * The affinity level of the deployment set. Instances in the deployment set are distributed according to this affinity. Valid values: `1` to `10`. Defaults to `1` when omitted during creation. Removing this argument after creation retains the current remote value instead of resetting it to `1`. **NOTE:** This parameter can be set only when `strategy` is `Availability`.
+     */
+    declare public readonly affinity: pulumi.Output<number>;
+    /**
      * The name of the deployment set. The name must be `2` to `128` characters in length and can contain letters, digits, colons (:), underscores (_), and hyphens (-). It must start with a letter and cannot start with `http://` or `https://`.
      */
     declare public readonly deploymentSetName: pulumi.Output<string | undefined>;
@@ -86,17 +90,21 @@ export class EcsDeploymentSet extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * Field `domain` has been deprecated from provider version 1.243.0.
+     * Field `domain` has been deprecated from provider version 1.243.0. Valid values: `Default`.
      *
      * @deprecated Field `domain` has been deprecated from provider version 1.243.0.
      */
     declare public readonly domain: pulumi.Output<string>;
     /**
-     * Field `granularity` has been deprecated from provider version 1.243.0.
+     * Field `granularity` has been deprecated from provider version 1.243.0. Valid values: `Host`, `Sw`, `Rack`. Values read from the API are normalized to this legacy capitalization.
      *
      * @deprecated Field `granularity` has been deprecated from provider version 1.243.0.
      */
     declare public readonly granularity: pulumi.Output<string>;
+    /**
+     * The number of groups for the deployment set group high availability policy. Valid values: `1` to `7`. Defaults to `3`. **NOTE:** This parameter takes effect only when `strategy` is set to `AvailabilityGroup`.
+     */
+    declare public readonly groupCount: pulumi.Output<number>;
     /**
      * The emergency solution to use in the situation where instances in the deployment set cannot be evenly distributed to different zones due to resource insufficiency after the instances failover. Valid values:
      * - `CancelMembershipAndStart` - Removes the instances from the deployment set and starts the instances immediately after they are failed over.
@@ -107,6 +115,10 @@ export class EcsDeploymentSet extends pulumi.CustomResource {
      * The deployment strategy. Default value: `Availability`. Valid values: `Availability`, `AvailabilityGroup`, `LowLatency`.
      */
     declare public readonly strategy: pulumi.Output<string>;
+    /**
+     * The deployment type. Defaults to `host`. Valid values: `host` (physical machine), `sw` (switch), and `rack` (rack). **NOTE:** This parameter can be set only when `strategy` is `Availability`.
+     */
+    declare public readonly type: pulumi.Output<string>;
 
     /**
      * Create a EcsDeploymentSet resource with the given unique name, arguments, and options.
@@ -121,20 +133,26 @@ export class EcsDeploymentSet extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as EcsDeploymentSetState | undefined;
+            resourceInputs["affinity"] = state?.affinity;
             resourceInputs["deploymentSetName"] = state?.deploymentSetName;
             resourceInputs["description"] = state?.description;
             resourceInputs["domain"] = state?.domain;
             resourceInputs["granularity"] = state?.granularity;
+            resourceInputs["groupCount"] = state?.groupCount;
             resourceInputs["onUnableToRedeployFailedInstance"] = state?.onUnableToRedeployFailedInstance;
             resourceInputs["strategy"] = state?.strategy;
+            resourceInputs["type"] = state?.type;
         } else {
             const args = argsOrState as EcsDeploymentSetArgs | undefined;
+            resourceInputs["affinity"] = args?.affinity;
             resourceInputs["deploymentSetName"] = args?.deploymentSetName;
             resourceInputs["description"] = args?.description;
             resourceInputs["domain"] = args?.domain;
             resourceInputs["granularity"] = args?.granularity;
+            resourceInputs["groupCount"] = args?.groupCount;
             resourceInputs["onUnableToRedeployFailedInstance"] = args?.onUnableToRedeployFailedInstance;
             resourceInputs["strategy"] = args?.strategy;
+            resourceInputs["type"] = args?.type;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(EcsDeploymentSet.__pulumiType, name, resourceInputs, opts);
@@ -146,6 +164,10 @@ export class EcsDeploymentSet extends pulumi.CustomResource {
  */
 export interface EcsDeploymentSetState {
     /**
+     * The affinity level of the deployment set. Instances in the deployment set are distributed according to this affinity. Valid values: `1` to `10`. Defaults to `1` when omitted during creation. Removing this argument after creation retains the current remote value instead of resetting it to `1`. **NOTE:** This parameter can be set only when `strategy` is `Availability`.
+     */
+    affinity?: pulumi.Input<number | undefined>;
+    /**
      * The name of the deployment set. The name must be `2` to `128` characters in length and can contain letters, digits, colons (:), underscores (_), and hyphens (-). It must start with a letter and cannot start with `http://` or `https://`.
      */
     deploymentSetName?: pulumi.Input<string | undefined>;
@@ -154,17 +176,21 @@ export interface EcsDeploymentSetState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * Field `domain` has been deprecated from provider version 1.243.0.
+     * Field `domain` has been deprecated from provider version 1.243.0. Valid values: `Default`.
      *
      * @deprecated Field `domain` has been deprecated from provider version 1.243.0.
      */
     domain?: pulumi.Input<string | undefined>;
     /**
-     * Field `granularity` has been deprecated from provider version 1.243.0.
+     * Field `granularity` has been deprecated from provider version 1.243.0. Valid values: `Host`, `Sw`, `Rack`. Values read from the API are normalized to this legacy capitalization.
      *
      * @deprecated Field `granularity` has been deprecated from provider version 1.243.0.
      */
     granularity?: pulumi.Input<string | undefined>;
+    /**
+     * The number of groups for the deployment set group high availability policy. Valid values: `1` to `7`. Defaults to `3`. **NOTE:** This parameter takes effect only when `strategy` is set to `AvailabilityGroup`.
+     */
+    groupCount?: pulumi.Input<number | undefined>;
     /**
      * The emergency solution to use in the situation where instances in the deployment set cannot be evenly distributed to different zones due to resource insufficiency after the instances failover. Valid values:
      * - `CancelMembershipAndStart` - Removes the instances from the deployment set and starts the instances immediately after they are failed over.
@@ -175,6 +201,10 @@ export interface EcsDeploymentSetState {
      * The deployment strategy. Default value: `Availability`. Valid values: `Availability`, `AvailabilityGroup`, `LowLatency`.
      */
     strategy?: pulumi.Input<string | undefined>;
+    /**
+     * The deployment type. Defaults to `host`. Valid values: `host` (physical machine), `sw` (switch), and `rack` (rack). **NOTE:** This parameter can be set only when `strategy` is `Availability`.
+     */
+    type?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -182,6 +212,10 @@ export interface EcsDeploymentSetState {
  */
 export interface EcsDeploymentSetArgs {
     /**
+     * The affinity level of the deployment set. Instances in the deployment set are distributed according to this affinity. Valid values: `1` to `10`. Defaults to `1` when omitted during creation. Removing this argument after creation retains the current remote value instead of resetting it to `1`. **NOTE:** This parameter can be set only when `strategy` is `Availability`.
+     */
+    affinity?: pulumi.Input<number | undefined>;
+    /**
      * The name of the deployment set. The name must be `2` to `128` characters in length and can contain letters, digits, colons (:), underscores (_), and hyphens (-). It must start with a letter and cannot start with `http://` or `https://`.
      */
     deploymentSetName?: pulumi.Input<string | undefined>;
@@ -190,17 +224,21 @@ export interface EcsDeploymentSetArgs {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * Field `domain` has been deprecated from provider version 1.243.0.
+     * Field `domain` has been deprecated from provider version 1.243.0. Valid values: `Default`.
      *
      * @deprecated Field `domain` has been deprecated from provider version 1.243.0.
      */
     domain?: pulumi.Input<string | undefined>;
     /**
-     * Field `granularity` has been deprecated from provider version 1.243.0.
+     * Field `granularity` has been deprecated from provider version 1.243.0. Valid values: `Host`, `Sw`, `Rack`. Values read from the API are normalized to this legacy capitalization.
      *
      * @deprecated Field `granularity` has been deprecated from provider version 1.243.0.
      */
     granularity?: pulumi.Input<string | undefined>;
+    /**
+     * The number of groups for the deployment set group high availability policy. Valid values: `1` to `7`. Defaults to `3`. **NOTE:** This parameter takes effect only when `strategy` is set to `AvailabilityGroup`.
+     */
+    groupCount?: pulumi.Input<number | undefined>;
     /**
      * The emergency solution to use in the situation where instances in the deployment set cannot be evenly distributed to different zones due to resource insufficiency after the instances failover. Valid values:
      * - `CancelMembershipAndStart` - Removes the instances from the deployment set and starts the instances immediately after they are failed over.
@@ -211,4 +249,8 @@ export interface EcsDeploymentSetArgs {
      * The deployment strategy. Default value: `Availability`. Valid values: `Availability`, `AvailabilityGroup`, `LowLatency`.
      */
     strategy?: pulumi.Input<string | undefined>;
+    /**
+     * The deployment type. Defaults to `host`. Valid values: `host` (physical machine), `sw` (switch), and `rack` (rack). **NOTE:** This parameter can be set only when `strategy` is `Availability`.
+     */
+    type?: pulumi.Input<string | undefined>;
 }

@@ -32,7 +32,7 @@ public final class EventSourceV2SourceHttpEventParameters {
      */
     private @Nullable List<String> methods;
     /**
-     * @return The public network request URL.
+     * @return (List) The public network request URL.
      * 
      */
     private @Nullable List<String> publicWebHookUrls;
@@ -58,7 +58,7 @@ public final class EventSourceV2SourceHttpEventParameters {
      */
     private @Nullable String type;
     /**
-     * @return The intranet request URL.
+     * @return (List) The intranet request URL.
      * 
      */
     private @Nullable List<String> vpcWebHookUrls;
@@ -88,7 +88,7 @@ public final class EventSourceV2SourceHttpEventParameters {
         return this.methods == null ? List.of() : this.methods;
     }
     /**
-     * @return The public network request URL.
+     * @return (List) The public network request URL.
      * 
      */
     public List<String> publicWebHookUrls() {
@@ -122,7 +122,7 @@ public final class EventSourceV2SourceHttpEventParameters {
         return Optional.ofNullable(this.type);
     }
     /**
-     * @return The intranet request URL.
+     * @return (List) The intranet request URL.
      * 
      */
     public List<String> vpcWebHookUrls() {

@@ -449,7 +449,7 @@ public class Custom extends com.pulumi.resources.CustomResource {
     }
     /**
      * The maximum outbound public bandwidth for Custom for SQL Server, measured in Mbit/s.
-     * Valid values: 0 to 1024. Default value: 0.
+     * Valid values: `0` to `1024`. Default value: `0`.
      * 
      * &gt; **NOTE:** This parameter is immutable. Changing it after creation has no effect.
      * 
@@ -459,7 +459,7 @@ public class Custom extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The maximum outbound public bandwidth for Custom for SQL Server, measured in Mbit/s.
-     * Valid values: 0 to 1024. Default value: 0.
+     * Valid values: `0` to `1024`. Default value: `0`.
      * 
      * &gt; **NOTE:** This parameter is immutable. Changing it after creation has no effect.
      * 
@@ -576,14 +576,14 @@ public class Custom extends com.pulumi.resources.CustomResource {
         return this.privateIpAddress;
     }
     /**
-     * The region ID.
+     * (String) The region ID.
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return The region ID.
+     * @return (String) The region ID.
      * 
      */
     public Output<String> regionId() {
@@ -722,14 +722,14 @@ public class Custom extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.systemDisk);
     }
     /**
-     * The ID of the system disk attached to the Custom instance.
+     * (String) The ID of the system disk attached to the Custom instance.
      * 
      */
     @Export(name="systemDiskId", refs={String.class}, tree="[0]")
     private Output<String> systemDiskId;
 
     /**
-     * @return The ID of the system disk attached to the Custom instance.
+     * @return (String) The ID of the system disk attached to the Custom instance.
      * 
      */
     public Output<String> systemDiskId() {

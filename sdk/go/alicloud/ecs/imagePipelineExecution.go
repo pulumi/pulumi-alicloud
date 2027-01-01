@@ -119,7 +119,7 @@ import (
 type ImagePipelineExecution struct {
 	pulumi.CustomResourceState
 
-	// The time when the image build task was created.
+	// (String) The time when the image build task was created.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The ID of the image template.
 	ImagePipelineId pulumi.StringOutput `pulumi:"imagePipelineId"`
@@ -161,7 +161,7 @@ func GetImagePipelineExecution(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering ImagePipelineExecution resources.
 type imagePipelineExecutionState struct {
-	// The time when the image build task was created.
+	// (String) The time when the image build task was created.
 	CreateTime *string `pulumi:"createTime"`
 	// The ID of the image template.
 	ImagePipelineId *string `pulumi:"imagePipelineId"`
@@ -171,7 +171,7 @@ type imagePipelineExecutionState struct {
 }
 
 type ImagePipelineExecutionState struct {
-	// The time when the image build task was created.
+	// (String) The time when the image build task was created.
 	CreateTime pulumi.StringPtrInput
 	// The ID of the image template.
 	ImagePipelineId pulumi.StringPtrInput
@@ -294,7 +294,7 @@ func (o ImagePipelineExecutionOutput) ToImagePipelineExecutionOutputWithContext(
 	return o
 }
 
-// The time when the image build task was created.
+// (String) The time when the image build task was created.
 func (o ImagePipelineExecutionOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *ImagePipelineExecution) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }

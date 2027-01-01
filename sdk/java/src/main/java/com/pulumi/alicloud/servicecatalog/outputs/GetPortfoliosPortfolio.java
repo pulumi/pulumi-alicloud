@@ -11,86 +11,86 @@ import java.util.Objects;
 @CustomType
 public final class GetPortfoliosPortfolio {
     /**
-     * @return The creation time of the portfolio
+     * @return (String) The creation time of the portfolio
      * 
      */
     private String createTime;
     /**
-     * @return The description of the portfolio
+     * @return (String) The description of the portfolio
      * 
      */
     private String description;
     /**
-     * @return The ID of the portfolio
+     * @return (String) The ID of the portfolio
      * 
      */
     private String id;
     /**
-     * @return The ARN of the portfolio
+     * @return (String) The ARN of the portfolio
      * 
      */
     private String portfolioArn;
     /**
-     * @return The ID of the portfolio
+     * @return (String) The ID of the portfolio
      * 
      */
     private String portfolioId;
     /**
-     * @return The name of the portfolio
+     * @return (String) The name of the portfolio
      * 
      */
     private String portfolioName;
     /**
-     * @return The provider name of the portfolio
+     * @return (String) The provider name of the portfolio
      * 
      */
     private String providerName;
 
     private GetPortfoliosPortfolio() {}
     /**
-     * @return The creation time of the portfolio
+     * @return (String) The creation time of the portfolio
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The description of the portfolio
+     * @return (String) The description of the portfolio
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of the portfolio
+     * @return (String) The ID of the portfolio
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ARN of the portfolio
+     * @return (String) The ARN of the portfolio
      * 
      */
     public String portfolioArn() {
         return this.portfolioArn;
     }
     /**
-     * @return The ID of the portfolio
+     * @return (String) The ID of the portfolio
      * 
      */
     public String portfolioId() {
         return this.portfolioId;
     }
     /**
-     * @return The name of the portfolio
+     * @return (String) The name of the portfolio
      * 
      */
     public String portfolioName() {
         return this.portfolioName;
     }
     /**
-     * @return The provider name of the portfolio
+     * @return (String) The provider name of the portfolio
      * 
      */
     public String providerName() {

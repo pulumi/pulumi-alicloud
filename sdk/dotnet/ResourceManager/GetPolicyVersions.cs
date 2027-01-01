@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.ResourceManager
         /// <summary>
         /// This data source provides the Resource Manager Policy Versions of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:**  Available in 1.85.0+.
+        /// &gt; **NOTE:** Available since v1.85.0.
         /// 
         /// ## Example Usage
         /// 
@@ -28,7 +28,7 @@ namespace Pulumi.AliCloud.ResourceManager
         /// {
         ///     var @default = AliCloud.ResourceManager.GetPolicyVersions.Invoke(new()
         ///     {
-        ///         PolicyName = "tftest",
+        ///         PolicyName = "tf-example",
         ///         PolicyType = "Custom",
         ///     });
         /// 
@@ -45,7 +45,7 @@ namespace Pulumi.AliCloud.ResourceManager
         /// <summary>
         /// This data source provides the Resource Manager Policy Versions of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:**  Available in 1.85.0+.
+        /// &gt; **NOTE:** Available since v1.85.0.
         /// 
         /// ## Example Usage
         /// 
@@ -59,7 +59,7 @@ namespace Pulumi.AliCloud.ResourceManager
         /// {
         ///     var @default = AliCloud.ResourceManager.GetPolicyVersions.Invoke(new()
         ///     {
-        ///         PolicyName = "tftest",
+        ///         PolicyName = "tf-example",
         ///         PolicyType = "Custom",
         ///     });
         /// 
@@ -76,7 +76,7 @@ namespace Pulumi.AliCloud.ResourceManager
         /// <summary>
         /// This data source provides the Resource Manager Policy Versions of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:**  Available in 1.85.0+.
+        /// &gt; **NOTE:** Available since v1.85.0.
         /// 
         /// ## Example Usage
         /// 
@@ -90,7 +90,7 @@ namespace Pulumi.AliCloud.ResourceManager
         /// {
         ///     var @default = AliCloud.ResourceManager.GetPolicyVersions.Invoke(new()
         ///     {
-        ///         PolicyName = "tftest",
+        ///         PolicyName = "tf-example",
         ///         PolicyType = "Custom",
         ///     });
         /// 
@@ -204,14 +204,14 @@ namespace Pulumi.AliCloud.ResourceManager
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of policy version IDs.
+        /// (List) A list of policy version IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? OutputFile;
         public readonly string PolicyName;
         public readonly string PolicyType;
         /// <summary>
-        /// A list of policy versions. Each element contains the following attributes:
+        /// A list of policy versions.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetPolicyVersionsVersionResult> Versions;
 

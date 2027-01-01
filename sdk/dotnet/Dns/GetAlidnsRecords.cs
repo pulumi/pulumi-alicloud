@@ -166,7 +166,7 @@ namespace Pulumi.AliCloud.Dns
         public string? Lang { get; set; }
 
         /// <summary>
-        /// ISP line. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/dns/resolve-line-enumeration)
+        /// ISP line. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/dns/resolve-line-enumeration) Default Value: `Default`.
         /// </summary>
         [Input("line")]
         public string? Line { get; set; }
@@ -202,13 +202,13 @@ namespace Pulumi.AliCloud.Dns
         public string? SearchMode { get; set; }
 
         /// <summary>
-        /// Record status. Valid values: `ENABLE` and `DISABLE`.
+        /// Record status. Valid values: `ENABLE` and `DISABLE`. Default Value: `ENABLE`.
         /// </summary>
         [Input("status")]
         public string? Status { get; set; }
 
         /// <summary>
-        /// Record type. Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `REDIRECT_URL`, `FORWORD_URL` .
+        /// Record type. Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `CAA`, `REDIRECT_URL`, `FORWORD_URL`.
         /// </summary>
         [Input("type")]
         public string? Type { get; set; }
@@ -282,7 +282,7 @@ namespace Pulumi.AliCloud.Dns
         public Input<string>? Lang { get; set; }
 
         /// <summary>
-        /// ISP line. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/dns/resolve-line-enumeration)
+        /// ISP line. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/dns/resolve-line-enumeration) Default Value: `Default`.
         /// </summary>
         [Input("line")]
         public Input<string>? Line { get; set; }
@@ -318,13 +318,13 @@ namespace Pulumi.AliCloud.Dns
         public Input<string>? SearchMode { get; set; }
 
         /// <summary>
-        /// Record status. Valid values: `ENABLE` and `DISABLE`.
+        /// Record status. Valid values: `ENABLE` and `DISABLE`. Default Value: `ENABLE`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// Record type. Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `REDIRECT_URL`, `FORWORD_URL` .
+        /// Record type. Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `CAA`, `REDIRECT_URL`, `FORWORD_URL`.
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }
@@ -359,7 +359,7 @@ namespace Pulumi.AliCloud.Dns
     {
         public readonly string? Direction;
         /// <summary>
-        /// Name of the domain record belongs to.
+        /// (String) Name of the domain record belongs to.
         /// </summary>
         public readonly string DomainName;
         public readonly int? GroupId;
@@ -368,30 +368,30 @@ namespace Pulumi.AliCloud.Dns
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of record IDs.
+        /// (List) A list of record IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? KeyWord;
         public readonly string? Lang;
         /// <summary>
-        /// ISP line of the record.
+        /// (String) ISP line of the record.
         /// </summary>
         public readonly string? Line;
         public readonly string? OrderBy;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of records. Each element contains the following attributes:
+        /// A list of records.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAlidnsRecordsRecordResult> Records;
         public readonly string? RrKeyWord;
         public readonly string? RrRegex;
         public readonly string? SearchMode;
         /// <summary>
-        /// Status of the record.
+        /// (String) Status of the record.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// Type of the record.
+        /// (String) Type of the record.
         /// </summary>
         public readonly string? Type;
         public readonly string? TypeKeyWord;

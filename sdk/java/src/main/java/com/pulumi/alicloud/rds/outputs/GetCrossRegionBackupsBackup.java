@@ -13,45 +13,45 @@ import java.util.Objects;
 @CustomType
 public final class GetCrossRegionBackupsBackup {
     /**
-     * @return The time when the cross-region data backup file was generated.
+     * @return (String) The time when the cross-region data backup file was generated.
      * 
      */
     private String backupEndTime;
     /**
-     * @return The method that is used to generate the cross-region data backup file. Valid values:
+     * @return (String) The method that is used to generate the cross-region data backup file. Valid values:
      * `L` - logical backup.
      * `P` - physical backup.
      * 
      */
     private String backupMethod;
     /**
-     * @return The level at which the cross-region data backup file is generated.
+     * @return (String) The level at which the cross-region data backup file is generated.
      * `0` - instance-level backup.
      * `1` - database-level backup.
      * 
      */
     private String backupSetScale;
     /**
-     * @return TThe status of the cross-region data backup. Valid values:
+     * @return (Int) TThe status of the cross-region data backup. Valid values:
      * `0` - The cross-region data backup is successful.
      * `1` - The cross-region data backup failed.
      * 
      */
     private Integer backupSetStatus;
     /**
-     * @return The time when the cross-region data backup started.
+     * @return (String) The time when the cross-region data backup started.
      * 
      */
     private String backupStartTime;
     /**
-     * @return The type of the cross-region data backup. Valid values:F: full data backup
+     * @return (String) The type of the cross-region data backup. Valid values: `F` (full data backup).
      * `F` - full data backup.
      * `I` - incremental data backup.
      * 
      */
     private String backupType;
     /**
-     * @return The RDS edition of the instance. Valid values:
+     * @return (String) The RDS edition of the instance. Valid values:
      * `Basic` - Basic Edition.
      * `HighAvailability` - High-availability Edition.
      * `Finance` - Enterprise Edition. This edition is supported only by the China site (aliyun.com).
@@ -59,12 +59,12 @@ public final class GetCrossRegionBackupsBackup {
      */
     private String category;
     /**
-     * @return The point in time that is indicated by the data in the cross-region data backup file.
+     * @return (String) The point in time that is indicated by the data in the cross-region data backup file.
      * 
      */
     private String consistentTime;
     /**
-     * @return The external URL from which you can download the cross-region data backup file.
+     * @return (String) The external URL from which you can download the cross-region data backup file.
      * 
      */
     private String crossBackupDownloadLink;
@@ -74,76 +74,78 @@ public final class GetCrossRegionBackupsBackup {
      */
     private String crossBackupId;
     /**
-     * @return The ID of the destination region where the cross-region data backup file of the instance is stored.
+     * @return The ID of the destination region where the cross-region data backup file is stored.
+     * 
+     * &gt; **NOTE:** Note You must specify the `crossBackupId` parameter. Alternatively, you must specify the `startTime` and `endTime` parameters.
      * 
      */
     private String crossBackupRegion;
     /**
-     * @return The name of the compressed package that contains the cross-region data backup file.
+     * @return (String) The name of the compressed package that contains the cross-region data backup file.
      * 
      */
     private String crossBackupSetFile;
     /**
-     * @return The location where the cross-region data backup file is stored.
+     * @return (String) The location where the cross-region data backup file is stored.
      * 
      */
     private String crossBackupSetLocation;
     /**
-     * @return The size of the cross-region data backup file. Unit: bytes.
+     * @return (Int) The size of the cross-region data backup file. Unit: bytes.
      * 
      */
     private Integer crossBackupSetSize;
     /**
-     * @return The storage type.
+     * @return (String) The storage type.
      * 
      */
     private String dbInstanceStorageType;
     /**
-     * @return The engine of the database.
+     * @return (String) The engine of the database.
      * 
      */
     private String engine;
     /**
-     * @return The version of the database engine.
+     * @return (String) The version of the database engine.
      * 
      */
     private String engineVersion;
     /**
-     * @return The ID of the cross-region data backup file.
+     * @return (String) The ID of the cross-region data backup file.
      * 
      */
     private String id;
     /**
-     * @return The ID of the instance. This parameter is used to determine whether the instance that generates the cross-region data backup file is a primary or secondary instance.
+     * @return (Int) The ID of the instance. This parameter is used to determine whether the instance that generates the cross-region data backup file is a primary or secondary instance.
      * 
      */
     private Integer instanceId;
     /**
-     * @return The start time to which data can be restored. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+     * @return (String) The start time to which data can be restored. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
      * 
      */
     private String recoveryBeginTime;
     /**
-     * @return The end time to which data can be restored. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+     * @return (String) The end time to which data can be restored. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
      * 
      */
     private String recoveryEndTime;
     /**
-     * @return An array that consists of the regions to which the cross-region data backup file can be restored.
+     * @return (List) An array that consists of the regions to which the cross-region data backup file can be restored.
      * 
      */
     private List<String> restoreRegions;
 
     private GetCrossRegionBackupsBackup() {}
     /**
-     * @return The time when the cross-region data backup file was generated.
+     * @return (String) The time when the cross-region data backup file was generated.
      * 
      */
     public String backupEndTime() {
         return this.backupEndTime;
     }
     /**
-     * @return The method that is used to generate the cross-region data backup file. Valid values:
+     * @return (String) The method that is used to generate the cross-region data backup file. Valid values:
      * `L` - logical backup.
      * `P` - physical backup.
      * 
@@ -152,7 +154,7 @@ public final class GetCrossRegionBackupsBackup {
         return this.backupMethod;
     }
     /**
-     * @return The level at which the cross-region data backup file is generated.
+     * @return (String) The level at which the cross-region data backup file is generated.
      * `0` - instance-level backup.
      * `1` - database-level backup.
      * 
@@ -161,7 +163,7 @@ public final class GetCrossRegionBackupsBackup {
         return this.backupSetScale;
     }
     /**
-     * @return TThe status of the cross-region data backup. Valid values:
+     * @return (Int) TThe status of the cross-region data backup. Valid values:
      * `0` - The cross-region data backup is successful.
      * `1` - The cross-region data backup failed.
      * 
@@ -170,14 +172,14 @@ public final class GetCrossRegionBackupsBackup {
         return this.backupSetStatus;
     }
     /**
-     * @return The time when the cross-region data backup started.
+     * @return (String) The time when the cross-region data backup started.
      * 
      */
     public String backupStartTime() {
         return this.backupStartTime;
     }
     /**
-     * @return The type of the cross-region data backup. Valid values:F: full data backup
+     * @return (String) The type of the cross-region data backup. Valid values: `F` (full data backup).
      * `F` - full data backup.
      * `I` - incremental data backup.
      * 
@@ -186,7 +188,7 @@ public final class GetCrossRegionBackupsBackup {
         return this.backupType;
     }
     /**
-     * @return The RDS edition of the instance. Valid values:
+     * @return (String) The RDS edition of the instance. Valid values:
      * `Basic` - Basic Edition.
      * `HighAvailability` - High-availability Edition.
      * `Finance` - Enterprise Edition. This edition is supported only by the China site (aliyun.com).
@@ -196,14 +198,14 @@ public final class GetCrossRegionBackupsBackup {
         return this.category;
     }
     /**
-     * @return The point in time that is indicated by the data in the cross-region data backup file.
+     * @return (String) The point in time that is indicated by the data in the cross-region data backup file.
      * 
      */
     public String consistentTime() {
         return this.consistentTime;
     }
     /**
-     * @return The external URL from which you can download the cross-region data backup file.
+     * @return (String) The external URL from which you can download the cross-region data backup file.
      * 
      */
     public String crossBackupDownloadLink() {
@@ -217,84 +219,86 @@ public final class GetCrossRegionBackupsBackup {
         return this.crossBackupId;
     }
     /**
-     * @return The ID of the destination region where the cross-region data backup file of the instance is stored.
+     * @return The ID of the destination region where the cross-region data backup file is stored.
+     * 
+     * &gt; **NOTE:** Note You must specify the `crossBackupId` parameter. Alternatively, you must specify the `startTime` and `endTime` parameters.
      * 
      */
     public String crossBackupRegion() {
         return this.crossBackupRegion;
     }
     /**
-     * @return The name of the compressed package that contains the cross-region data backup file.
+     * @return (String) The name of the compressed package that contains the cross-region data backup file.
      * 
      */
     public String crossBackupSetFile() {
         return this.crossBackupSetFile;
     }
     /**
-     * @return The location where the cross-region data backup file is stored.
+     * @return (String) The location where the cross-region data backup file is stored.
      * 
      */
     public String crossBackupSetLocation() {
         return this.crossBackupSetLocation;
     }
     /**
-     * @return The size of the cross-region data backup file. Unit: bytes.
+     * @return (Int) The size of the cross-region data backup file. Unit: bytes.
      * 
      */
     public Integer crossBackupSetSize() {
         return this.crossBackupSetSize;
     }
     /**
-     * @return The storage type.
+     * @return (String) The storage type.
      * 
      */
     public String dbInstanceStorageType() {
         return this.dbInstanceStorageType;
     }
     /**
-     * @return The engine of the database.
+     * @return (String) The engine of the database.
      * 
      */
     public String engine() {
         return this.engine;
     }
     /**
-     * @return The version of the database engine.
+     * @return (String) The version of the database engine.
      * 
      */
     public String engineVersion() {
         return this.engineVersion;
     }
     /**
-     * @return The ID of the cross-region data backup file.
+     * @return (String) The ID of the cross-region data backup file.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ID of the instance. This parameter is used to determine whether the instance that generates the cross-region data backup file is a primary or secondary instance.
+     * @return (Int) The ID of the instance. This parameter is used to determine whether the instance that generates the cross-region data backup file is a primary or secondary instance.
      * 
      */
     public Integer instanceId() {
         return this.instanceId;
     }
     /**
-     * @return The start time to which data can be restored. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+     * @return (String) The start time to which data can be restored. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
      * 
      */
     public String recoveryBeginTime() {
         return this.recoveryBeginTime;
     }
     /**
-     * @return The end time to which data can be restored. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+     * @return (String) The end time to which data can be restored. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
      * 
      */
     public String recoveryEndTime() {
         return this.recoveryEndTime;
     }
     /**
-     * @return An array that consists of the regions to which the cross-region data backup file can be restored.
+     * @return (List) An array that consists of the regions to which the cross-region data backup file can be restored.
      * 
      */
     public List<String> restoreRegions() {

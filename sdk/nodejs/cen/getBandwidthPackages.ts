@@ -9,6 +9,8 @@ import * as utilities from "../utilities";
 /**
  * This data source provides CEN Bandwidth Packages available to the user.
  *
+ * > **NOTE:** Available since v1.18.0+
+ *
  * ## Example Usage
  *
  * ```typescript
@@ -60,7 +62,7 @@ export interface GetBandwidthPackagesArgs {
      */
     outputFile?: string;
     /**
-     * Status of the CEN Bandwidth Package in CEN instance, Valid value: `Idle` and `InUse`.
+     * Status of the CEN Bandwidth Package in CEN instance, Valid value: `Idle` and `InUse`. Valid values: `Idle`, `InUse`.
      */
     status?: string;
 }
@@ -74,31 +76,33 @@ export interface GetBandwidthPackagesResult {
      */
     readonly id: string;
     /**
-     * A list of specific CEN Bandwidth Package IDs.
+     * (List) A list of specific CEN Bandwidth Package IDs.
      */
     readonly ids: string[];
     readonly includeReservationData?: boolean;
     /**
-     * The ID of the CEN instance that are associated with the bandwidth package.
+     * (String) The ID of the CEN instance that are associated with the bandwidth package.
      */
     readonly instanceId?: string;
     readonly nameRegex?: string;
     /**
-     * (Available in 1.98.0+) - A list of CEN Bandwidth Package Names.
+     * (List, Available in 1.98.0+) - A list of CEN Bandwidth Package Names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * A list of CEN bandwidth package. Each element contains the following attributes:
+     * A list of CEN bandwidth package.
      */
     readonly packages: outputs.cen.GetBandwidthPackagesPackage[];
     /**
-     * Status of the CEN Bandwidth Package in CEN instance, including `Idle` and `InUse`.
+     * (String) Status of the CEN Bandwidth Package in CEN instance, including `Idle` and `InUse`.
      */
     readonly status?: string;
 }
 /**
  * This data source provides CEN Bandwidth Packages available to the user.
+ *
+ * > **NOTE:** Available since v1.18.0+
  *
  * ## Example Usage
  *
@@ -151,7 +155,7 @@ export interface GetBandwidthPackagesOutputArgs {
      */
     outputFile?: pulumi.Input<string | undefined>;
     /**
-     * Status of the CEN Bandwidth Package in CEN instance, Valid value: `Idle` and `InUse`.
+     * Status of the CEN Bandwidth Package in CEN instance, Valid value: `Idle` and `InUse`. Valid values: `Idle`, `InUse`.
      */
     status?: pulumi.Input<string | undefined>;
 }

@@ -13,6 +13,8 @@ import (
 
 // Provides a KMS Key resource.
 //
+// > **NOTE:** Destroying this resource schedules key deletion; it does not wait for permanent deletion after the waiting period. Before destroying or replacing a key, configure `pendingWindowInDays` (or the deprecated `deletionWindowInDays`). If deletion protection is enabled, first apply `deletionProtection = "Disabled"`. For details, see [ScheduleKeyDeletion](https://www.alibabacloud.com/help/en/kms/key-management-service/developer-reference/api-kms-2016-01-20-schedulekeydeletion).
+//
 // For information about KMS Key and how to use it, see [What is Key](https://www.alibabacloud.com/help/en/kms/developer-reference/api-createkey).
 //
 // > **NOTE:** Available since v1.85.0.
@@ -20,6 +22,8 @@ import (
 // ## Example Usage
 //
 // # Basic Usage
+//
+// This example requires an available default customer-managed key slot in the provider region. Each account can have one default customer-managed key per region. To create a key in an existing KMS instance, set `dkmsInstanceId` and check that the instance has available key quota. See [Manage keys](https://www.alibabacloud.com/help/en/kms/key-management-service/user-guide/manage-keys-2).
 //
 // ```go
 // package main
@@ -56,24 +60,28 @@ import (
 // ```sh
 // $ pulumi import alicloud:kms/key:Key example <id>
 // ```
+//
+// Import does not populate `pendingWindowInDays` or `deletionWindowInDays`. Before destroying or replacing an imported key, set one of these arguments in the configuration and apply it.
 type Key struct {
 	pulumi.CustomResourceState
 
-	// The ARN of the key.
+	// (String) The ARN of the key.
 	Arn pulumi.StringOutput `pulumi:"arn"`
 	// Specifies whether to enable automatic key rotation. Default value: `Disabled`. Valid values: `Enabled`, `Disabled`.
 	AutomaticRotation pulumi.StringOutput `pulumi:"automaticRotation"`
-	// The time when the CMK was created.
+	// (String) The time when the CMK was created.
 	CreationDate pulumi.StringOutput `pulumi:"creationDate"`
-	// The creator of the CMK.
+	// (String) The creator of the CMK.
 	Creator pulumi.StringOutput `pulumi:"creator"`
-	// The time at which the CMK is scheduled for deletion.
+	// (String) The time at which the CMK is scheduled for deletion.
 	DeleteDate pulumi.StringOutput `pulumi:"deleteDate"`
 	// Specifies whether to enable deletion protection. Default value: `Disabled`. Valid values: `Enabled`, `Disabled`.
 	DeletionProtection pulumi.StringOutput `pulumi:"deletionProtection"`
-	// The description of deletion protection. **NOTE:** `deletionProtectionDescription` takes effect only if `deletionProtection` is set to `Enabled`.
+	// The description of deletion protection.
+	//
+	// > **NOTE:** `deletionProtectionDescription` takes effect only if `deletionProtection` is set to `Enabled`.
 	DeletionProtectionDescription pulumi.StringPtrOutput `pulumi:"deletionProtectionDescription"`
-	// Field `deletionWindowInDays` has been deprecated from provider version 1.85.0. New field `pendingWindowInDays` instead.
+	// Field `deletionWindowInDays` has been deprecated from provider version 1.85.0. Use `pendingWindowInDays` instead. This argument conflicts with `pendingWindowInDays`; one of them must be configured before destroying or replacing the key.
 	//
 	// Deprecated: Field `deletionWindowInDays` has been deprecated from provider version 1.85.0. New field `pendingWindowInDays` instead.
 	DeletionWindowInDays pulumi.IntPtrOutput `pulumi:"deletionWindowInDays"`
@@ -81,7 +89,7 @@ type Key struct {
 	Description pulumi.StringPtrOutput `pulumi:"description"`
 	// The ID of the KMS instance. If specified, the key is created in the specified KMS instance; if omitted, a default key (master key) is created in the current region.
 	//
-	// **NOTE:** The two types of keys differ in capability: only keys in KMS instances support key policies (`policy`), and the valid values of `keySpec` and `rotationInterval` are determined by the key management type. For more information, see [CreateKey](https://www.alibabacloud.com/help/en/kms/developer-reference/api-createkey).
+	// > **NOTE:** The two types of keys differ in capability: only keys in KMS instances support key policies (`policy`), and the valid values of `keySpec` and `rotationInterval` are determined by the key management type. For more information, see [CreateKey](https://www.alibabacloud.com/help/en/kms/developer-reference/api-createkey).
 	DkmsInstanceId pulumi.StringOutput `pulumi:"dkmsInstanceId"`
 	// Field `isEnabled` has been deprecated from provider version 1.85.0. New field `status` instead.
 	//
@@ -95,41 +103,45 @@ type Key struct {
 	IsEnabled pulumi.BoolOutput `pulumi:"isEnabled"`
 	// The specification of the key. Default value: `Aliyun_AES_256`. Valid values: `Aliyun_AES_256`, `Aliyun_AES_128`, `Aliyun_AES_192`, `Aliyun_SM4`, `RSA_2048`, `RSA_3072`, `EC_P256`, `EC_P256K`, `EC_SM2`.
 	//
-	// **NOTE:** The valid values vary based on the key management type. For keys in KMS instances, the supported specifications are determined by the instance type.
+	// > **NOTE:** The valid values vary based on the key management type. For keys in KMS instances, the supported specifications are determined by the instance type.
 	KeySpec pulumi.StringOutput `pulumi:"keySpec"`
 	// Field `keyState` has been deprecated from provider version 1.123.1. New field `status` instead.
 	//
 	// Deprecated: Field `keyState` has been deprecated from provider version 1.123.1. New field `status` instead.
 	KeyState pulumi.StringOutput `pulumi:"keyState"`
-	// The usage of the key. Default value: `ENCRYPT/DECRYPT`. Valid values:
+	// The usage of the key. If omitted, KMS selects the default based on `keySpec`: `SIGN/VERIFY` for specifications that support signing, and `ENCRYPT/DECRYPT` otherwise. Valid values:
 	// - `ENCRYPT/DECRYPT`: Encrypts or decrypts data.
 	// - `SIGN/VERIFY`: Generates or verifies a digital signature.
 	KeyUsage pulumi.StringOutput `pulumi:"keyUsage"`
-	// The time when the last rotation was performed.
+	// (String) The time when the last rotation was performed.
 	LastRotationDate pulumi.StringOutput `pulumi:"lastRotationDate"`
-	// The time when the key material expires.
+	// (String) The time when the key material expires.
 	MaterialExpireTime pulumi.StringOutput `pulumi:"materialExpireTime"`
-	// The time when the next rotation will be performed.
+	// (String) The time when the next rotation will be performed.
 	NextRotationDate pulumi.StringOutput `pulumi:"nextRotationDate"`
-	// The key material origin. Default value: `Aliyun_KMS`. Valid values: `Aliyun_KMS`, `EXTERNAL`.
+	// The key material origin. Defaults to `Aliyun_KMS`. This default is selected by KMS when the argument is omitted. Valid values: `Aliyun_KMS`, `EXTERNAL`. For `EXTERNAL`, separately import key material before using the key; the key initially has the `PendingImport` state. Importing key material is different from using `pulumi import` to manage an existing key.
 	Origin pulumi.StringOutput `pulumi:"origin"`
-	// The number of days before the CMK is deleted. During this period, the CMK is in the PendingDeletion state. After this period ends, you cannot cancel the deletion. Unit: days. Valid values: `7` to `366`. **NOTE:** From version 1.184.0, `pendingWindowInDays` can be set to `366`.
+	// The waiting period before permanent key deletion, in days. Valid values: `7` to `366`. Configure this argument or the deprecated `deletionWindowInDays` before destroying or replacing the key; they conflict with each other and have no Provider default. This is a local deletion setting and is not recovered by import. During the waiting period, the key is in `PendingDeletion` and deletion can be cancelled through KMS. After permanent deletion, the key cannot be recovered.
+	//
+	// > **NOTE:** From version 1.184.0, `pendingWindowInDays` can be set to `366`.
 	PendingWindowInDays pulumi.IntPtrOutput `pulumi:"pendingWindowInDays"`
 	// The content of the key policy. The value is in the JSON format. The value can be up to 32,768 bytes in length. For more information, see [How to use it](https://www.alibabacloud.com/help/en/kms/developer-reference/api-setkeypolicy).
 	//
-	// **NOTE:** This parameter takes effect only on keys in KMS instances (`dkmsInstanceId` specified). Default keys do not support key policies, and this parameter does not take effect on them.
+	// > **NOTE:** This parameter takes effect only on keys in KMS instances (`dkmsInstanceId` specified). Default keys do not support key policies, and this parameter does not take effect on them.
 	Policy pulumi.StringOutput `pulumi:"policy"`
-	// The ID of the current primary key version of the symmetric CMK.
+	// (String) The ID of the current primary key version of the symmetric CMK.
 	PrimaryKeyVersion pulumi.StringOutput `pulumi:"primaryKeyVersion"`
 	// The protection level of the key. Default value: `SOFTWARE`. Valid values: `SOFTWARE`, `HSM`.
 	//
-	// **NOTE:** The default value does not take effect when `dkmsInstanceId` is specified. In this case, this parameter is ignored and the instance type determines the protection level: keys in a software key management instance are `SOFTWARE`, and keys in a hardware key management instance are `HSM`. For keys whose actual protection level is `HSM` (such as hardware instance keys), explicitly set `protectionLevel` to `HSM`. Otherwise, the configuration (default `SOFTWARE`) never matches the actual level and Terraform forces key recreation on every apply.
+	// > **NOTE:** The default value does not take effect when `dkmsInstanceId` is specified. In this case, this parameter is ignored and the instance type determines the protection level: keys in a software key management instance are `SOFTWARE`, and keys in a hardware key management instance are `HSM`. For keys whose actual protection level is `HSM` (such as hardware instance keys), explicitly set `protectionLevel` to `HSM`. Otherwise, the configuration (default `SOFTWARE`) never matches the actual level and Terraform forces key recreation on every apply.
 	ProtectionLevel pulumi.StringPtrOutput `pulumi:"protectionLevel"`
 	// The period of automatic key rotation. The following units are supported: d (day), h (hour), m (minute), and s (second). For example, you can use either 7d or 604800s to specify a seven-day interval.
 	//
-	// **NOTE:** This parameter is required if `automaticRotation` is set to `Enabled`, and takes effect only when the key management type supports automatic rotation: default keys support only a fixed period of 365 days, software-protected keys support 7 to 365 days, and hardware-protected keys do not support automatic rotation.
+	// > **NOTE:** This parameter is required if `automaticRotation` is set to `Enabled`, and takes effect only when the key management type supports automatic rotation: default keys support only a fixed period of 365 days, software-protected keys support 7 to 365 days, and hardware-protected keys do not support automatic rotation.
 	RotationInterval pulumi.StringPtrOutput `pulumi:"rotationInterval"`
-	// The status of key. Default value: `Enabled`. Valid values: `Enabled`, `Disabled`, `PendingDeletion`.
+	// The key status. Use `Enabled` or `Disabled` to enable or disable a key. If omitted, KMS determines the initial state: `Enabled` for KMS-generated key material, or `PendingImport` for `origin = "EXTERNAL"` until key material is imported.
+	//
+	// > **NOTE:** Although the Provider accepts `PendingDeletion` as a configuration value, setting it does not schedule deletion. Use resource destruction with a configured deletion waiting period instead. The Provider treats a key already in `PendingDeletion` as absent. To manage it again, cancel deletion in KMS and re-import the key. `PendingImport` is a returned state, not a configurable `status` value; setting `Enabled` does not import key material.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -165,21 +177,23 @@ func GetKey(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Key resources.
 type keyState struct {
-	// The ARN of the key.
+	// (String) The ARN of the key.
 	Arn *string `pulumi:"arn"`
 	// Specifies whether to enable automatic key rotation. Default value: `Disabled`. Valid values: `Enabled`, `Disabled`.
 	AutomaticRotation *string `pulumi:"automaticRotation"`
-	// The time when the CMK was created.
+	// (String) The time when the CMK was created.
 	CreationDate *string `pulumi:"creationDate"`
-	// The creator of the CMK.
+	// (String) The creator of the CMK.
 	Creator *string `pulumi:"creator"`
-	// The time at which the CMK is scheduled for deletion.
+	// (String) The time at which the CMK is scheduled for deletion.
 	DeleteDate *string `pulumi:"deleteDate"`
 	// Specifies whether to enable deletion protection. Default value: `Disabled`. Valid values: `Enabled`, `Disabled`.
 	DeletionProtection *string `pulumi:"deletionProtection"`
-	// The description of deletion protection. **NOTE:** `deletionProtectionDescription` takes effect only if `deletionProtection` is set to `Enabled`.
+	// The description of deletion protection.
+	//
+	// > **NOTE:** `deletionProtectionDescription` takes effect only if `deletionProtection` is set to `Enabled`.
 	DeletionProtectionDescription *string `pulumi:"deletionProtectionDescription"`
-	// Field `deletionWindowInDays` has been deprecated from provider version 1.85.0. New field `pendingWindowInDays` instead.
+	// Field `deletionWindowInDays` has been deprecated from provider version 1.85.0. Use `pendingWindowInDays` instead. This argument conflicts with `pendingWindowInDays`; one of them must be configured before destroying or replacing the key.
 	//
 	// Deprecated: Field `deletionWindowInDays` has been deprecated from provider version 1.85.0. New field `pendingWindowInDays` instead.
 	DeletionWindowInDays *int `pulumi:"deletionWindowInDays"`
@@ -187,7 +201,7 @@ type keyState struct {
 	Description *string `pulumi:"description"`
 	// The ID of the KMS instance. If specified, the key is created in the specified KMS instance; if omitted, a default key (master key) is created in the current region.
 	//
-	// **NOTE:** The two types of keys differ in capability: only keys in KMS instances support key policies (`policy`), and the valid values of `keySpec` and `rotationInterval` are determined by the key management type. For more information, see [CreateKey](https://www.alibabacloud.com/help/en/kms/developer-reference/api-createkey).
+	// > **NOTE:** The two types of keys differ in capability: only keys in KMS instances support key policies (`policy`), and the valid values of `keySpec` and `rotationInterval` are determined by the key management type. For more information, see [CreateKey](https://www.alibabacloud.com/help/en/kms/developer-reference/api-createkey).
 	DkmsInstanceId *string `pulumi:"dkmsInstanceId"`
 	// Field `isEnabled` has been deprecated from provider version 1.85.0. New field `status` instead.
 	//
@@ -201,62 +215,68 @@ type keyState struct {
 	IsEnabled *bool `pulumi:"isEnabled"`
 	// The specification of the key. Default value: `Aliyun_AES_256`. Valid values: `Aliyun_AES_256`, `Aliyun_AES_128`, `Aliyun_AES_192`, `Aliyun_SM4`, `RSA_2048`, `RSA_3072`, `EC_P256`, `EC_P256K`, `EC_SM2`.
 	//
-	// **NOTE:** The valid values vary based on the key management type. For keys in KMS instances, the supported specifications are determined by the instance type.
+	// > **NOTE:** The valid values vary based on the key management type. For keys in KMS instances, the supported specifications are determined by the instance type.
 	KeySpec *string `pulumi:"keySpec"`
 	// Field `keyState` has been deprecated from provider version 1.123.1. New field `status` instead.
 	//
 	// Deprecated: Field `keyState` has been deprecated from provider version 1.123.1. New field `status` instead.
 	KeyState *string `pulumi:"keyState"`
-	// The usage of the key. Default value: `ENCRYPT/DECRYPT`. Valid values:
+	// The usage of the key. If omitted, KMS selects the default based on `keySpec`: `SIGN/VERIFY` for specifications that support signing, and `ENCRYPT/DECRYPT` otherwise. Valid values:
 	// - `ENCRYPT/DECRYPT`: Encrypts or decrypts data.
 	// - `SIGN/VERIFY`: Generates or verifies a digital signature.
 	KeyUsage *string `pulumi:"keyUsage"`
-	// The time when the last rotation was performed.
+	// (String) The time when the last rotation was performed.
 	LastRotationDate *string `pulumi:"lastRotationDate"`
-	// The time when the key material expires.
+	// (String) The time when the key material expires.
 	MaterialExpireTime *string `pulumi:"materialExpireTime"`
-	// The time when the next rotation will be performed.
+	// (String) The time when the next rotation will be performed.
 	NextRotationDate *string `pulumi:"nextRotationDate"`
-	// The key material origin. Default value: `Aliyun_KMS`. Valid values: `Aliyun_KMS`, `EXTERNAL`.
+	// The key material origin. Defaults to `Aliyun_KMS`. This default is selected by KMS when the argument is omitted. Valid values: `Aliyun_KMS`, `EXTERNAL`. For `EXTERNAL`, separately import key material before using the key; the key initially has the `PendingImport` state. Importing key material is different from using `pulumi import` to manage an existing key.
 	Origin *string `pulumi:"origin"`
-	// The number of days before the CMK is deleted. During this period, the CMK is in the PendingDeletion state. After this period ends, you cannot cancel the deletion. Unit: days. Valid values: `7` to `366`. **NOTE:** From version 1.184.0, `pendingWindowInDays` can be set to `366`.
+	// The waiting period before permanent key deletion, in days. Valid values: `7` to `366`. Configure this argument or the deprecated `deletionWindowInDays` before destroying or replacing the key; they conflict with each other and have no Provider default. This is a local deletion setting and is not recovered by import. During the waiting period, the key is in `PendingDeletion` and deletion can be cancelled through KMS. After permanent deletion, the key cannot be recovered.
+	//
+	// > **NOTE:** From version 1.184.0, `pendingWindowInDays` can be set to `366`.
 	PendingWindowInDays *int `pulumi:"pendingWindowInDays"`
 	// The content of the key policy. The value is in the JSON format. The value can be up to 32,768 bytes in length. For more information, see [How to use it](https://www.alibabacloud.com/help/en/kms/developer-reference/api-setkeypolicy).
 	//
-	// **NOTE:** This parameter takes effect only on keys in KMS instances (`dkmsInstanceId` specified). Default keys do not support key policies, and this parameter does not take effect on them.
+	// > **NOTE:** This parameter takes effect only on keys in KMS instances (`dkmsInstanceId` specified). Default keys do not support key policies, and this parameter does not take effect on them.
 	Policy *string `pulumi:"policy"`
-	// The ID of the current primary key version of the symmetric CMK.
+	// (String) The ID of the current primary key version of the symmetric CMK.
 	PrimaryKeyVersion *string `pulumi:"primaryKeyVersion"`
 	// The protection level of the key. Default value: `SOFTWARE`. Valid values: `SOFTWARE`, `HSM`.
 	//
-	// **NOTE:** The default value does not take effect when `dkmsInstanceId` is specified. In this case, this parameter is ignored and the instance type determines the protection level: keys in a software key management instance are `SOFTWARE`, and keys in a hardware key management instance are `HSM`. For keys whose actual protection level is `HSM` (such as hardware instance keys), explicitly set `protectionLevel` to `HSM`. Otherwise, the configuration (default `SOFTWARE`) never matches the actual level and Terraform forces key recreation on every apply.
+	// > **NOTE:** The default value does not take effect when `dkmsInstanceId` is specified. In this case, this parameter is ignored and the instance type determines the protection level: keys in a software key management instance are `SOFTWARE`, and keys in a hardware key management instance are `HSM`. For keys whose actual protection level is `HSM` (such as hardware instance keys), explicitly set `protectionLevel` to `HSM`. Otherwise, the configuration (default `SOFTWARE`) never matches the actual level and Terraform forces key recreation on every apply.
 	ProtectionLevel *string `pulumi:"protectionLevel"`
 	// The period of automatic key rotation. The following units are supported: d (day), h (hour), m (minute), and s (second). For example, you can use either 7d or 604800s to specify a seven-day interval.
 	//
-	// **NOTE:** This parameter is required if `automaticRotation` is set to `Enabled`, and takes effect only when the key management type supports automatic rotation: default keys support only a fixed period of 365 days, software-protected keys support 7 to 365 days, and hardware-protected keys do not support automatic rotation.
+	// > **NOTE:** This parameter is required if `automaticRotation` is set to `Enabled`, and takes effect only when the key management type supports automatic rotation: default keys support only a fixed period of 365 days, software-protected keys support 7 to 365 days, and hardware-protected keys do not support automatic rotation.
 	RotationInterval *string `pulumi:"rotationInterval"`
-	// The status of key. Default value: `Enabled`. Valid values: `Enabled`, `Disabled`, `PendingDeletion`.
+	// The key status. Use `Enabled` or `Disabled` to enable or disable a key. If omitted, KMS determines the initial state: `Enabled` for KMS-generated key material, or `PendingImport` for `origin = "EXTERNAL"` until key material is imported.
+	//
+	// > **NOTE:** Although the Provider accepts `PendingDeletion` as a configuration value, setting it does not schedule deletion. Use resource destruction with a configured deletion waiting period instead. The Provider treats a key already in `PendingDeletion` as absent. To manage it again, cancel deletion in KMS and re-import the key. `PendingImport` is a returned state, not a configurable `status` value; setting `Enabled` does not import key material.
 	Status *string `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
 }
 
 type KeyState struct {
-	// The ARN of the key.
+	// (String) The ARN of the key.
 	Arn pulumi.StringPtrInput
 	// Specifies whether to enable automatic key rotation. Default value: `Disabled`. Valid values: `Enabled`, `Disabled`.
 	AutomaticRotation pulumi.StringPtrInput
-	// The time when the CMK was created.
+	// (String) The time when the CMK was created.
 	CreationDate pulumi.StringPtrInput
-	// The creator of the CMK.
+	// (String) The creator of the CMK.
 	Creator pulumi.StringPtrInput
-	// The time at which the CMK is scheduled for deletion.
+	// (String) The time at which the CMK is scheduled for deletion.
 	DeleteDate pulumi.StringPtrInput
 	// Specifies whether to enable deletion protection. Default value: `Disabled`. Valid values: `Enabled`, `Disabled`.
 	DeletionProtection pulumi.StringPtrInput
-	// The description of deletion protection. **NOTE:** `deletionProtectionDescription` takes effect only if `deletionProtection` is set to `Enabled`.
+	// The description of deletion protection.
+	//
+	// > **NOTE:** `deletionProtectionDescription` takes effect only if `deletionProtection` is set to `Enabled`.
 	DeletionProtectionDescription pulumi.StringPtrInput
-	// Field `deletionWindowInDays` has been deprecated from provider version 1.85.0. New field `pendingWindowInDays` instead.
+	// Field `deletionWindowInDays` has been deprecated from provider version 1.85.0. Use `pendingWindowInDays` instead. This argument conflicts with `pendingWindowInDays`; one of them must be configured before destroying or replacing the key.
 	//
 	// Deprecated: Field `deletionWindowInDays` has been deprecated from provider version 1.85.0. New field `pendingWindowInDays` instead.
 	DeletionWindowInDays pulumi.IntPtrInput
@@ -264,7 +284,7 @@ type KeyState struct {
 	Description pulumi.StringPtrInput
 	// The ID of the KMS instance. If specified, the key is created in the specified KMS instance; if omitted, a default key (master key) is created in the current region.
 	//
-	// **NOTE:** The two types of keys differ in capability: only keys in KMS instances support key policies (`policy`), and the valid values of `keySpec` and `rotationInterval` are determined by the key management type. For more information, see [CreateKey](https://www.alibabacloud.com/help/en/kms/developer-reference/api-createkey).
+	// > **NOTE:** The two types of keys differ in capability: only keys in KMS instances support key policies (`policy`), and the valid values of `keySpec` and `rotationInterval` are determined by the key management type. For more information, see [CreateKey](https://www.alibabacloud.com/help/en/kms/developer-reference/api-createkey).
 	DkmsInstanceId pulumi.StringPtrInput
 	// Field `isEnabled` has been deprecated from provider version 1.85.0. New field `status` instead.
 	//
@@ -278,41 +298,45 @@ type KeyState struct {
 	IsEnabled pulumi.BoolPtrInput
 	// The specification of the key. Default value: `Aliyun_AES_256`. Valid values: `Aliyun_AES_256`, `Aliyun_AES_128`, `Aliyun_AES_192`, `Aliyun_SM4`, `RSA_2048`, `RSA_3072`, `EC_P256`, `EC_P256K`, `EC_SM2`.
 	//
-	// **NOTE:** The valid values vary based on the key management type. For keys in KMS instances, the supported specifications are determined by the instance type.
+	// > **NOTE:** The valid values vary based on the key management type. For keys in KMS instances, the supported specifications are determined by the instance type.
 	KeySpec pulumi.StringPtrInput
 	// Field `keyState` has been deprecated from provider version 1.123.1. New field `status` instead.
 	//
 	// Deprecated: Field `keyState` has been deprecated from provider version 1.123.1. New field `status` instead.
 	KeyState pulumi.StringPtrInput
-	// The usage of the key. Default value: `ENCRYPT/DECRYPT`. Valid values:
+	// The usage of the key. If omitted, KMS selects the default based on `keySpec`: `SIGN/VERIFY` for specifications that support signing, and `ENCRYPT/DECRYPT` otherwise. Valid values:
 	// - `ENCRYPT/DECRYPT`: Encrypts or decrypts data.
 	// - `SIGN/VERIFY`: Generates or verifies a digital signature.
 	KeyUsage pulumi.StringPtrInput
-	// The time when the last rotation was performed.
+	// (String) The time when the last rotation was performed.
 	LastRotationDate pulumi.StringPtrInput
-	// The time when the key material expires.
+	// (String) The time when the key material expires.
 	MaterialExpireTime pulumi.StringPtrInput
-	// The time when the next rotation will be performed.
+	// (String) The time when the next rotation will be performed.
 	NextRotationDate pulumi.StringPtrInput
-	// The key material origin. Default value: `Aliyun_KMS`. Valid values: `Aliyun_KMS`, `EXTERNAL`.
+	// The key material origin. Defaults to `Aliyun_KMS`. This default is selected by KMS when the argument is omitted. Valid values: `Aliyun_KMS`, `EXTERNAL`. For `EXTERNAL`, separately import key material before using the key; the key initially has the `PendingImport` state. Importing key material is different from using `pulumi import` to manage an existing key.
 	Origin pulumi.StringPtrInput
-	// The number of days before the CMK is deleted. During this period, the CMK is in the PendingDeletion state. After this period ends, you cannot cancel the deletion. Unit: days. Valid values: `7` to `366`. **NOTE:** From version 1.184.0, `pendingWindowInDays` can be set to `366`.
+	// The waiting period before permanent key deletion, in days. Valid values: `7` to `366`. Configure this argument or the deprecated `deletionWindowInDays` before destroying or replacing the key; they conflict with each other and have no Provider default. This is a local deletion setting and is not recovered by import. During the waiting period, the key is in `PendingDeletion` and deletion can be cancelled through KMS. After permanent deletion, the key cannot be recovered.
+	//
+	// > **NOTE:** From version 1.184.0, `pendingWindowInDays` can be set to `366`.
 	PendingWindowInDays pulumi.IntPtrInput
 	// The content of the key policy. The value is in the JSON format. The value can be up to 32,768 bytes in length. For more information, see [How to use it](https://www.alibabacloud.com/help/en/kms/developer-reference/api-setkeypolicy).
 	//
-	// **NOTE:** This parameter takes effect only on keys in KMS instances (`dkmsInstanceId` specified). Default keys do not support key policies, and this parameter does not take effect on them.
+	// > **NOTE:** This parameter takes effect only on keys in KMS instances (`dkmsInstanceId` specified). Default keys do not support key policies, and this parameter does not take effect on them.
 	Policy pulumi.StringPtrInput
-	// The ID of the current primary key version of the symmetric CMK.
+	// (String) The ID of the current primary key version of the symmetric CMK.
 	PrimaryKeyVersion pulumi.StringPtrInput
 	// The protection level of the key. Default value: `SOFTWARE`. Valid values: `SOFTWARE`, `HSM`.
 	//
-	// **NOTE:** The default value does not take effect when `dkmsInstanceId` is specified. In this case, this parameter is ignored and the instance type determines the protection level: keys in a software key management instance are `SOFTWARE`, and keys in a hardware key management instance are `HSM`. For keys whose actual protection level is `HSM` (such as hardware instance keys), explicitly set `protectionLevel` to `HSM`. Otherwise, the configuration (default `SOFTWARE`) never matches the actual level and Terraform forces key recreation on every apply.
+	// > **NOTE:** The default value does not take effect when `dkmsInstanceId` is specified. In this case, this parameter is ignored and the instance type determines the protection level: keys in a software key management instance are `SOFTWARE`, and keys in a hardware key management instance are `HSM`. For keys whose actual protection level is `HSM` (such as hardware instance keys), explicitly set `protectionLevel` to `HSM`. Otherwise, the configuration (default `SOFTWARE`) never matches the actual level and Terraform forces key recreation on every apply.
 	ProtectionLevel pulumi.StringPtrInput
 	// The period of automatic key rotation. The following units are supported: d (day), h (hour), m (minute), and s (second). For example, you can use either 7d or 604800s to specify a seven-day interval.
 	//
-	// **NOTE:** This parameter is required if `automaticRotation` is set to `Enabled`, and takes effect only when the key management type supports automatic rotation: default keys support only a fixed period of 365 days, software-protected keys support 7 to 365 days, and hardware-protected keys do not support automatic rotation.
+	// > **NOTE:** This parameter is required if `automaticRotation` is set to `Enabled`, and takes effect only when the key management type supports automatic rotation: default keys support only a fixed period of 365 days, software-protected keys support 7 to 365 days, and hardware-protected keys do not support automatic rotation.
 	RotationInterval pulumi.StringPtrInput
-	// The status of key. Default value: `Enabled`. Valid values: `Enabled`, `Disabled`, `PendingDeletion`.
+	// The key status. Use `Enabled` or `Disabled` to enable or disable a key. If omitted, KMS determines the initial state: `Enabled` for KMS-generated key material, or `PendingImport` for `origin = "EXTERNAL"` until key material is imported.
+	//
+	// > **NOTE:** Although the Provider accepts `PendingDeletion` as a configuration value, setting it does not schedule deletion. Use resource destruction with a configured deletion waiting period instead. The Provider treats a key already in `PendingDeletion` as absent. To manage it again, cancel deletion in KMS and re-import the key. `PendingImport` is a returned state, not a configurable `status` value; setting `Enabled` does not import key material.
 	Status pulumi.StringPtrInput
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput
@@ -333,9 +357,11 @@ type keyArgs struct {
 	AutomaticRotation *string `pulumi:"automaticRotation"`
 	// Specifies whether to enable deletion protection. Default value: `Disabled`. Valid values: `Enabled`, `Disabled`.
 	DeletionProtection *string `pulumi:"deletionProtection"`
-	// The description of deletion protection. **NOTE:** `deletionProtectionDescription` takes effect only if `deletionProtection` is set to `Enabled`.
+	// The description of deletion protection.
+	//
+	// > **NOTE:** `deletionProtectionDescription` takes effect only if `deletionProtection` is set to `Enabled`.
 	DeletionProtectionDescription *string `pulumi:"deletionProtectionDescription"`
-	// Field `deletionWindowInDays` has been deprecated from provider version 1.85.0. New field `pendingWindowInDays` instead.
+	// Field `deletionWindowInDays` has been deprecated from provider version 1.85.0. Use `pendingWindowInDays` instead. This argument conflicts with `pendingWindowInDays`; one of them must be configured before destroying or replacing the key.
 	//
 	// Deprecated: Field `deletionWindowInDays` has been deprecated from provider version 1.85.0. New field `pendingWindowInDays` instead.
 	DeletionWindowInDays *int `pulumi:"deletionWindowInDays"`
@@ -343,7 +369,7 @@ type keyArgs struct {
 	Description *string `pulumi:"description"`
 	// The ID of the KMS instance. If specified, the key is created in the specified KMS instance; if omitted, a default key (master key) is created in the current region.
 	//
-	// **NOTE:** The two types of keys differ in capability: only keys in KMS instances support key policies (`policy`), and the valid values of `keySpec` and `rotationInterval` are determined by the key management type. For more information, see [CreateKey](https://www.alibabacloud.com/help/en/kms/developer-reference/api-createkey).
+	// > **NOTE:** The two types of keys differ in capability: only keys in KMS instances support key policies (`policy`), and the valid values of `keySpec` and `rotationInterval` are determined by the key management type. For more information, see [CreateKey](https://www.alibabacloud.com/help/en/kms/developer-reference/api-createkey).
 	DkmsInstanceId *string `pulumi:"dkmsInstanceId"`
 	// Field `isEnabled` has been deprecated from provider version 1.85.0. New field `status` instead.
 	//
@@ -357,33 +383,37 @@ type keyArgs struct {
 	IsEnabled *bool `pulumi:"isEnabled"`
 	// The specification of the key. Default value: `Aliyun_AES_256`. Valid values: `Aliyun_AES_256`, `Aliyun_AES_128`, `Aliyun_AES_192`, `Aliyun_SM4`, `RSA_2048`, `RSA_3072`, `EC_P256`, `EC_P256K`, `EC_SM2`.
 	//
-	// **NOTE:** The valid values vary based on the key management type. For keys in KMS instances, the supported specifications are determined by the instance type.
+	// > **NOTE:** The valid values vary based on the key management type. For keys in KMS instances, the supported specifications are determined by the instance type.
 	KeySpec *string `pulumi:"keySpec"`
 	// Field `keyState` has been deprecated from provider version 1.123.1. New field `status` instead.
 	//
 	// Deprecated: Field `keyState` has been deprecated from provider version 1.123.1. New field `status` instead.
 	KeyState *string `pulumi:"keyState"`
-	// The usage of the key. Default value: `ENCRYPT/DECRYPT`. Valid values:
+	// The usage of the key. If omitted, KMS selects the default based on `keySpec`: `SIGN/VERIFY` for specifications that support signing, and `ENCRYPT/DECRYPT` otherwise. Valid values:
 	// - `ENCRYPT/DECRYPT`: Encrypts or decrypts data.
 	// - `SIGN/VERIFY`: Generates or verifies a digital signature.
 	KeyUsage *string `pulumi:"keyUsage"`
-	// The key material origin. Default value: `Aliyun_KMS`. Valid values: `Aliyun_KMS`, `EXTERNAL`.
+	// The key material origin. Defaults to `Aliyun_KMS`. This default is selected by KMS when the argument is omitted. Valid values: `Aliyun_KMS`, `EXTERNAL`. For `EXTERNAL`, separately import key material before using the key; the key initially has the `PendingImport` state. Importing key material is different from using `pulumi import` to manage an existing key.
 	Origin *string `pulumi:"origin"`
-	// The number of days before the CMK is deleted. During this period, the CMK is in the PendingDeletion state. After this period ends, you cannot cancel the deletion. Unit: days. Valid values: `7` to `366`. **NOTE:** From version 1.184.0, `pendingWindowInDays` can be set to `366`.
+	// The waiting period before permanent key deletion, in days. Valid values: `7` to `366`. Configure this argument or the deprecated `deletionWindowInDays` before destroying or replacing the key; they conflict with each other and have no Provider default. This is a local deletion setting and is not recovered by import. During the waiting period, the key is in `PendingDeletion` and deletion can be cancelled through KMS. After permanent deletion, the key cannot be recovered.
+	//
+	// > **NOTE:** From version 1.184.0, `pendingWindowInDays` can be set to `366`.
 	PendingWindowInDays *int `pulumi:"pendingWindowInDays"`
 	// The content of the key policy. The value is in the JSON format. The value can be up to 32,768 bytes in length. For more information, see [How to use it](https://www.alibabacloud.com/help/en/kms/developer-reference/api-setkeypolicy).
 	//
-	// **NOTE:** This parameter takes effect only on keys in KMS instances (`dkmsInstanceId` specified). Default keys do not support key policies, and this parameter does not take effect on them.
+	// > **NOTE:** This parameter takes effect only on keys in KMS instances (`dkmsInstanceId` specified). Default keys do not support key policies, and this parameter does not take effect on them.
 	Policy *string `pulumi:"policy"`
 	// The protection level of the key. Default value: `SOFTWARE`. Valid values: `SOFTWARE`, `HSM`.
 	//
-	// **NOTE:** The default value does not take effect when `dkmsInstanceId` is specified. In this case, this parameter is ignored and the instance type determines the protection level: keys in a software key management instance are `SOFTWARE`, and keys in a hardware key management instance are `HSM`. For keys whose actual protection level is `HSM` (such as hardware instance keys), explicitly set `protectionLevel` to `HSM`. Otherwise, the configuration (default `SOFTWARE`) never matches the actual level and Terraform forces key recreation on every apply.
+	// > **NOTE:** The default value does not take effect when `dkmsInstanceId` is specified. In this case, this parameter is ignored and the instance type determines the protection level: keys in a software key management instance are `SOFTWARE`, and keys in a hardware key management instance are `HSM`. For keys whose actual protection level is `HSM` (such as hardware instance keys), explicitly set `protectionLevel` to `HSM`. Otherwise, the configuration (default `SOFTWARE`) never matches the actual level and Terraform forces key recreation on every apply.
 	ProtectionLevel *string `pulumi:"protectionLevel"`
 	// The period of automatic key rotation. The following units are supported: d (day), h (hour), m (minute), and s (second). For example, you can use either 7d or 604800s to specify a seven-day interval.
 	//
-	// **NOTE:** This parameter is required if `automaticRotation` is set to `Enabled`, and takes effect only when the key management type supports automatic rotation: default keys support only a fixed period of 365 days, software-protected keys support 7 to 365 days, and hardware-protected keys do not support automatic rotation.
+	// > **NOTE:** This parameter is required if `automaticRotation` is set to `Enabled`, and takes effect only when the key management type supports automatic rotation: default keys support only a fixed period of 365 days, software-protected keys support 7 to 365 days, and hardware-protected keys do not support automatic rotation.
 	RotationInterval *string `pulumi:"rotationInterval"`
-	// The status of key. Default value: `Enabled`. Valid values: `Enabled`, `Disabled`, `PendingDeletion`.
+	// The key status. Use `Enabled` or `Disabled` to enable or disable a key. If omitted, KMS determines the initial state: `Enabled` for KMS-generated key material, or `PendingImport` for `origin = "EXTERNAL"` until key material is imported.
+	//
+	// > **NOTE:** Although the Provider accepts `PendingDeletion` as a configuration value, setting it does not schedule deletion. Use resource destruction with a configured deletion waiting period instead. The Provider treats a key already in `PendingDeletion` as absent. To manage it again, cancel deletion in KMS and re-import the key. `PendingImport` is a returned state, not a configurable `status` value; setting `Enabled` does not import key material.
 	Status *string `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
@@ -395,9 +425,11 @@ type KeyArgs struct {
 	AutomaticRotation pulumi.StringPtrInput
 	// Specifies whether to enable deletion protection. Default value: `Disabled`. Valid values: `Enabled`, `Disabled`.
 	DeletionProtection pulumi.StringPtrInput
-	// The description of deletion protection. **NOTE:** `deletionProtectionDescription` takes effect only if `deletionProtection` is set to `Enabled`.
+	// The description of deletion protection.
+	//
+	// > **NOTE:** `deletionProtectionDescription` takes effect only if `deletionProtection` is set to `Enabled`.
 	DeletionProtectionDescription pulumi.StringPtrInput
-	// Field `deletionWindowInDays` has been deprecated from provider version 1.85.0. New field `pendingWindowInDays` instead.
+	// Field `deletionWindowInDays` has been deprecated from provider version 1.85.0. Use `pendingWindowInDays` instead. This argument conflicts with `pendingWindowInDays`; one of them must be configured before destroying or replacing the key.
 	//
 	// Deprecated: Field `deletionWindowInDays` has been deprecated from provider version 1.85.0. New field `pendingWindowInDays` instead.
 	DeletionWindowInDays pulumi.IntPtrInput
@@ -405,7 +437,7 @@ type KeyArgs struct {
 	Description pulumi.StringPtrInput
 	// The ID of the KMS instance. If specified, the key is created in the specified KMS instance; if omitted, a default key (master key) is created in the current region.
 	//
-	// **NOTE:** The two types of keys differ in capability: only keys in KMS instances support key policies (`policy`), and the valid values of `keySpec` and `rotationInterval` are determined by the key management type. For more information, see [CreateKey](https://www.alibabacloud.com/help/en/kms/developer-reference/api-createkey).
+	// > **NOTE:** The two types of keys differ in capability: only keys in KMS instances support key policies (`policy`), and the valid values of `keySpec` and `rotationInterval` are determined by the key management type. For more information, see [CreateKey](https://www.alibabacloud.com/help/en/kms/developer-reference/api-createkey).
 	DkmsInstanceId pulumi.StringPtrInput
 	// Field `isEnabled` has been deprecated from provider version 1.85.0. New field `status` instead.
 	//
@@ -419,33 +451,37 @@ type KeyArgs struct {
 	IsEnabled pulumi.BoolPtrInput
 	// The specification of the key. Default value: `Aliyun_AES_256`. Valid values: `Aliyun_AES_256`, `Aliyun_AES_128`, `Aliyun_AES_192`, `Aliyun_SM4`, `RSA_2048`, `RSA_3072`, `EC_P256`, `EC_P256K`, `EC_SM2`.
 	//
-	// **NOTE:** The valid values vary based on the key management type. For keys in KMS instances, the supported specifications are determined by the instance type.
+	// > **NOTE:** The valid values vary based on the key management type. For keys in KMS instances, the supported specifications are determined by the instance type.
 	KeySpec pulumi.StringPtrInput
 	// Field `keyState` has been deprecated from provider version 1.123.1. New field `status` instead.
 	//
 	// Deprecated: Field `keyState` has been deprecated from provider version 1.123.1. New field `status` instead.
 	KeyState pulumi.StringPtrInput
-	// The usage of the key. Default value: `ENCRYPT/DECRYPT`. Valid values:
+	// The usage of the key. If omitted, KMS selects the default based on `keySpec`: `SIGN/VERIFY` for specifications that support signing, and `ENCRYPT/DECRYPT` otherwise. Valid values:
 	// - `ENCRYPT/DECRYPT`: Encrypts or decrypts data.
 	// - `SIGN/VERIFY`: Generates or verifies a digital signature.
 	KeyUsage pulumi.StringPtrInput
-	// The key material origin. Default value: `Aliyun_KMS`. Valid values: `Aliyun_KMS`, `EXTERNAL`.
+	// The key material origin. Defaults to `Aliyun_KMS`. This default is selected by KMS when the argument is omitted. Valid values: `Aliyun_KMS`, `EXTERNAL`. For `EXTERNAL`, separately import key material before using the key; the key initially has the `PendingImport` state. Importing key material is different from using `pulumi import` to manage an existing key.
 	Origin pulumi.StringPtrInput
-	// The number of days before the CMK is deleted. During this period, the CMK is in the PendingDeletion state. After this period ends, you cannot cancel the deletion. Unit: days. Valid values: `7` to `366`. **NOTE:** From version 1.184.0, `pendingWindowInDays` can be set to `366`.
+	// The waiting period before permanent key deletion, in days. Valid values: `7` to `366`. Configure this argument or the deprecated `deletionWindowInDays` before destroying or replacing the key; they conflict with each other and have no Provider default. This is a local deletion setting and is not recovered by import. During the waiting period, the key is in `PendingDeletion` and deletion can be cancelled through KMS. After permanent deletion, the key cannot be recovered.
+	//
+	// > **NOTE:** From version 1.184.0, `pendingWindowInDays` can be set to `366`.
 	PendingWindowInDays pulumi.IntPtrInput
 	// The content of the key policy. The value is in the JSON format. The value can be up to 32,768 bytes in length. For more information, see [How to use it](https://www.alibabacloud.com/help/en/kms/developer-reference/api-setkeypolicy).
 	//
-	// **NOTE:** This parameter takes effect only on keys in KMS instances (`dkmsInstanceId` specified). Default keys do not support key policies, and this parameter does not take effect on them.
+	// > **NOTE:** This parameter takes effect only on keys in KMS instances (`dkmsInstanceId` specified). Default keys do not support key policies, and this parameter does not take effect on them.
 	Policy pulumi.StringPtrInput
 	// The protection level of the key. Default value: `SOFTWARE`. Valid values: `SOFTWARE`, `HSM`.
 	//
-	// **NOTE:** The default value does not take effect when `dkmsInstanceId` is specified. In this case, this parameter is ignored and the instance type determines the protection level: keys in a software key management instance are `SOFTWARE`, and keys in a hardware key management instance are `HSM`. For keys whose actual protection level is `HSM` (such as hardware instance keys), explicitly set `protectionLevel` to `HSM`. Otherwise, the configuration (default `SOFTWARE`) never matches the actual level and Terraform forces key recreation on every apply.
+	// > **NOTE:** The default value does not take effect when `dkmsInstanceId` is specified. In this case, this parameter is ignored and the instance type determines the protection level: keys in a software key management instance are `SOFTWARE`, and keys in a hardware key management instance are `HSM`. For keys whose actual protection level is `HSM` (such as hardware instance keys), explicitly set `protectionLevel` to `HSM`. Otherwise, the configuration (default `SOFTWARE`) never matches the actual level and Terraform forces key recreation on every apply.
 	ProtectionLevel pulumi.StringPtrInput
 	// The period of automatic key rotation. The following units are supported: d (day), h (hour), m (minute), and s (second). For example, you can use either 7d or 604800s to specify a seven-day interval.
 	//
-	// **NOTE:** This parameter is required if `automaticRotation` is set to `Enabled`, and takes effect only when the key management type supports automatic rotation: default keys support only a fixed period of 365 days, software-protected keys support 7 to 365 days, and hardware-protected keys do not support automatic rotation.
+	// > **NOTE:** This parameter is required if `automaticRotation` is set to `Enabled`, and takes effect only when the key management type supports automatic rotation: default keys support only a fixed period of 365 days, software-protected keys support 7 to 365 days, and hardware-protected keys do not support automatic rotation.
 	RotationInterval pulumi.StringPtrInput
-	// The status of key. Default value: `Enabled`. Valid values: `Enabled`, `Disabled`, `PendingDeletion`.
+	// The key status. Use `Enabled` or `Disabled` to enable or disable a key. If omitted, KMS determines the initial state: `Enabled` for KMS-generated key material, or `PendingImport` for `origin = "EXTERNAL"` until key material is imported.
+	//
+	// > **NOTE:** Although the Provider accepts `PendingDeletion` as a configuration value, setting it does not schedule deletion. Use resource destruction with a configured deletion waiting period instead. The Provider treats a key already in `PendingDeletion` as absent. To manage it again, cancel deletion in KMS and re-import the key. `PendingImport` is a returned state, not a configurable `status` value; setting `Enabled` does not import key material.
 	Status pulumi.StringPtrInput
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput
@@ -538,7 +574,7 @@ func (o KeyOutput) ToKeyOutputWithContext(ctx context.Context) KeyOutput {
 	return o
 }
 
-// The ARN of the key.
+// (String) The ARN of the key.
 func (o KeyOutput) Arn() pulumi.StringOutput {
 	return o.ApplyT(func(v *Key) pulumi.StringOutput { return v.Arn }).(pulumi.StringOutput)
 }
@@ -548,17 +584,17 @@ func (o KeyOutput) AutomaticRotation() pulumi.StringOutput {
 	return o.ApplyT(func(v *Key) pulumi.StringOutput { return v.AutomaticRotation }).(pulumi.StringOutput)
 }
 
-// The time when the CMK was created.
+// (String) The time when the CMK was created.
 func (o KeyOutput) CreationDate() pulumi.StringOutput {
 	return o.ApplyT(func(v *Key) pulumi.StringOutput { return v.CreationDate }).(pulumi.StringOutput)
 }
 
-// The creator of the CMK.
+// (String) The creator of the CMK.
 func (o KeyOutput) Creator() pulumi.StringOutput {
 	return o.ApplyT(func(v *Key) pulumi.StringOutput { return v.Creator }).(pulumi.StringOutput)
 }
 
-// The time at which the CMK is scheduled for deletion.
+// (String) The time at which the CMK is scheduled for deletion.
 func (o KeyOutput) DeleteDate() pulumi.StringOutput {
 	return o.ApplyT(func(v *Key) pulumi.StringOutput { return v.DeleteDate }).(pulumi.StringOutput)
 }
@@ -568,12 +604,14 @@ func (o KeyOutput) DeletionProtection() pulumi.StringOutput {
 	return o.ApplyT(func(v *Key) pulumi.StringOutput { return v.DeletionProtection }).(pulumi.StringOutput)
 }
 
-// The description of deletion protection. **NOTE:** `deletionProtectionDescription` takes effect only if `deletionProtection` is set to `Enabled`.
+// The description of deletion protection.
+//
+// > **NOTE:** `deletionProtectionDescription` takes effect only if `deletionProtection` is set to `Enabled`.
 func (o KeyOutput) DeletionProtectionDescription() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Key) pulumi.StringPtrOutput { return v.DeletionProtectionDescription }).(pulumi.StringPtrOutput)
 }
 
-// Field `deletionWindowInDays` has been deprecated from provider version 1.85.0. New field `pendingWindowInDays` instead.
+// Field `deletionWindowInDays` has been deprecated from provider version 1.85.0. Use `pendingWindowInDays` instead. This argument conflicts with `pendingWindowInDays`; one of them must be configured before destroying or replacing the key.
 //
 // Deprecated: Field `deletionWindowInDays` has been deprecated from provider version 1.85.0. New field `pendingWindowInDays` instead.
 func (o KeyOutput) DeletionWindowInDays() pulumi.IntPtrOutput {
@@ -587,7 +625,7 @@ func (o KeyOutput) Description() pulumi.StringPtrOutput {
 
 // The ID of the KMS instance. If specified, the key is created in the specified KMS instance; if omitted, a default key (master key) is created in the current region.
 //
-// **NOTE:** The two types of keys differ in capability: only keys in KMS instances support key policies (`policy`), and the valid values of `keySpec` and `rotationInterval` are determined by the key management type. For more information, see [CreateKey](https://www.alibabacloud.com/help/en/kms/developer-reference/api-createkey).
+// > **NOTE:** The two types of keys differ in capability: only keys in KMS instances support key policies (`policy`), and the valid values of `keySpec` and `rotationInterval` are determined by the key management type. For more information, see [CreateKey](https://www.alibabacloud.com/help/en/kms/developer-reference/api-createkey).
 func (o KeyOutput) DkmsInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Key) pulumi.StringOutput { return v.DkmsInstanceId }).(pulumi.StringOutput)
 }
@@ -607,7 +645,7 @@ func (o KeyOutput) IsEnabled() pulumi.BoolOutput {
 
 // The specification of the key. Default value: `Aliyun_AES_256`. Valid values: `Aliyun_AES_256`, `Aliyun_AES_128`, `Aliyun_AES_192`, `Aliyun_SM4`, `RSA_2048`, `RSA_3072`, `EC_P256`, `EC_P256K`, `EC_SM2`.
 //
-// **NOTE:** The valid values vary based on the key management type. For keys in KMS instances, the supported specifications are determined by the instance type.
+// > **NOTE:** The valid values vary based on the key management type. For keys in KMS instances, the supported specifications are determined by the instance type.
 func (o KeyOutput) KeySpec() pulumi.StringOutput {
 	return o.ApplyT(func(v *Key) pulumi.StringOutput { return v.KeySpec }).(pulumi.StringOutput)
 }
@@ -619,65 +657,69 @@ func (o KeyOutput) KeyState() pulumi.StringOutput {
 	return o.ApplyT(func(v *Key) pulumi.StringOutput { return v.KeyState }).(pulumi.StringOutput)
 }
 
-// The usage of the key. Default value: `ENCRYPT/DECRYPT`. Valid values:
+// The usage of the key. If omitted, KMS selects the default based on `keySpec`: `SIGN/VERIFY` for specifications that support signing, and `ENCRYPT/DECRYPT` otherwise. Valid values:
 // - `ENCRYPT/DECRYPT`: Encrypts or decrypts data.
 // - `SIGN/VERIFY`: Generates or verifies a digital signature.
 func (o KeyOutput) KeyUsage() pulumi.StringOutput {
 	return o.ApplyT(func(v *Key) pulumi.StringOutput { return v.KeyUsage }).(pulumi.StringOutput)
 }
 
-// The time when the last rotation was performed.
+// (String) The time when the last rotation was performed.
 func (o KeyOutput) LastRotationDate() pulumi.StringOutput {
 	return o.ApplyT(func(v *Key) pulumi.StringOutput { return v.LastRotationDate }).(pulumi.StringOutput)
 }
 
-// The time when the key material expires.
+// (String) The time when the key material expires.
 func (o KeyOutput) MaterialExpireTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Key) pulumi.StringOutput { return v.MaterialExpireTime }).(pulumi.StringOutput)
 }
 
-// The time when the next rotation will be performed.
+// (String) The time when the next rotation will be performed.
 func (o KeyOutput) NextRotationDate() pulumi.StringOutput {
 	return o.ApplyT(func(v *Key) pulumi.StringOutput { return v.NextRotationDate }).(pulumi.StringOutput)
 }
 
-// The key material origin. Default value: `Aliyun_KMS`. Valid values: `Aliyun_KMS`, `EXTERNAL`.
+// The key material origin. Defaults to `Aliyun_KMS`. This default is selected by KMS when the argument is omitted. Valid values: `Aliyun_KMS`, `EXTERNAL`. For `EXTERNAL`, separately import key material before using the key; the key initially has the `PendingImport` state. Importing key material is different from using `pulumi import` to manage an existing key.
 func (o KeyOutput) Origin() pulumi.StringOutput {
 	return o.ApplyT(func(v *Key) pulumi.StringOutput { return v.Origin }).(pulumi.StringOutput)
 }
 
-// The number of days before the CMK is deleted. During this period, the CMK is in the PendingDeletion state. After this period ends, you cannot cancel the deletion. Unit: days. Valid values: `7` to `366`. **NOTE:** From version 1.184.0, `pendingWindowInDays` can be set to `366`.
+// The waiting period before permanent key deletion, in days. Valid values: `7` to `366`. Configure this argument or the deprecated `deletionWindowInDays` before destroying or replacing the key; they conflict with each other and have no Provider default. This is a local deletion setting and is not recovered by import. During the waiting period, the key is in `PendingDeletion` and deletion can be cancelled through KMS. After permanent deletion, the key cannot be recovered.
+//
+// > **NOTE:** From version 1.184.0, `pendingWindowInDays` can be set to `366`.
 func (o KeyOutput) PendingWindowInDays() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Key) pulumi.IntPtrOutput { return v.PendingWindowInDays }).(pulumi.IntPtrOutput)
 }
 
 // The content of the key policy. The value is in the JSON format. The value can be up to 32,768 bytes in length. For more information, see [How to use it](https://www.alibabacloud.com/help/en/kms/developer-reference/api-setkeypolicy).
 //
-// **NOTE:** This parameter takes effect only on keys in KMS instances (`dkmsInstanceId` specified). Default keys do not support key policies, and this parameter does not take effect on them.
+// > **NOTE:** This parameter takes effect only on keys in KMS instances (`dkmsInstanceId` specified). Default keys do not support key policies, and this parameter does not take effect on them.
 func (o KeyOutput) Policy() pulumi.StringOutput {
 	return o.ApplyT(func(v *Key) pulumi.StringOutput { return v.Policy }).(pulumi.StringOutput)
 }
 
-// The ID of the current primary key version of the symmetric CMK.
+// (String) The ID of the current primary key version of the symmetric CMK.
 func (o KeyOutput) PrimaryKeyVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *Key) pulumi.StringOutput { return v.PrimaryKeyVersion }).(pulumi.StringOutput)
 }
 
 // The protection level of the key. Default value: `SOFTWARE`. Valid values: `SOFTWARE`, `HSM`.
 //
-// **NOTE:** The default value does not take effect when `dkmsInstanceId` is specified. In this case, this parameter is ignored and the instance type determines the protection level: keys in a software key management instance are `SOFTWARE`, and keys in a hardware key management instance are `HSM`. For keys whose actual protection level is `HSM` (such as hardware instance keys), explicitly set `protectionLevel` to `HSM`. Otherwise, the configuration (default `SOFTWARE`) never matches the actual level and Terraform forces key recreation on every apply.
+// > **NOTE:** The default value does not take effect when `dkmsInstanceId` is specified. In this case, this parameter is ignored and the instance type determines the protection level: keys in a software key management instance are `SOFTWARE`, and keys in a hardware key management instance are `HSM`. For keys whose actual protection level is `HSM` (such as hardware instance keys), explicitly set `protectionLevel` to `HSM`. Otherwise, the configuration (default `SOFTWARE`) never matches the actual level and Terraform forces key recreation on every apply.
 func (o KeyOutput) ProtectionLevel() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Key) pulumi.StringPtrOutput { return v.ProtectionLevel }).(pulumi.StringPtrOutput)
 }
 
 // The period of automatic key rotation. The following units are supported: d (day), h (hour), m (minute), and s (second). For example, you can use either 7d or 604800s to specify a seven-day interval.
 //
-// **NOTE:** This parameter is required if `automaticRotation` is set to `Enabled`, and takes effect only when the key management type supports automatic rotation: default keys support only a fixed period of 365 days, software-protected keys support 7 to 365 days, and hardware-protected keys do not support automatic rotation.
+// > **NOTE:** This parameter is required if `automaticRotation` is set to `Enabled`, and takes effect only when the key management type supports automatic rotation: default keys support only a fixed period of 365 days, software-protected keys support 7 to 365 days, and hardware-protected keys do not support automatic rotation.
 func (o KeyOutput) RotationInterval() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Key) pulumi.StringPtrOutput { return v.RotationInterval }).(pulumi.StringPtrOutput)
 }
 
-// The status of key. Default value: `Enabled`. Valid values: `Enabled`, `Disabled`, `PendingDeletion`.
+// The key status. Use `Enabled` or `Disabled` to enable or disable a key. If omitted, KMS determines the initial state: `Enabled` for KMS-generated key material, or `PendingImport` for `origin = "EXTERNAL"` until key material is imported.
+//
+// > **NOTE:** Although the Provider accepts `PendingDeletion` as a configuration value, setting it does not schedule deletion. Use resource destruction with a configured deletion waiting period instead. The Provider treats a key already in `PendingDeletion` as absent. To manage it again, cancel deletion in KMS and re-import the key. `PendingImport` is a returned state, not a configurable `status` value; setting `Enabled` does not import key material.
 func (o KeyOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Key) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

@@ -24,13 +24,13 @@ public final class GetZoneRecordsResult {
     private @Nullable String lang;
     private @Nullable String outputFile;
     /**
-     * @return A list of Zone Record. Each element contains the following attributes:
+     * @return A list of Zone Record.
      * 
      */
     private List<GetZoneRecordsRecord> records;
     private @Nullable String searchMode;
     /**
-     * @return The state of the Private Zone Record.
+     * @return (String) The state of the Private Zone Record.
      * 
      */
     private @Nullable String status;
@@ -59,7 +59,7 @@ public final class GetZoneRecordsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of Zone Record. Each element contains the following attributes:
+     * @return A list of Zone Record.
      * 
      */
     public List<GetZoneRecordsRecord> records() {
@@ -69,7 +69,7 @@ public final class GetZoneRecordsResult {
         return Optional.ofNullable(this.searchMode);
     }
     /**
-     * @return The state of the Private Zone Record.
+     * @return (String) The state of the Private Zone Record.
      * 
      */
     public Optional<String> status() {

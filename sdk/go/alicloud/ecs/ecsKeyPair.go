@@ -64,7 +64,13 @@ import (
 //
 // ## Import
 //
-// ECS Key Pair can be imported using the id, e.g.
+// ### Identity Schema
+//
+// #### Required
+//
+// * `keyPairName` (String) The name of the key pair.
+//
+// ECS Key Pair can be imported using the `id`, e.g.
 //
 // ```sh
 // $ pulumi import alicloud:ecs/ecsKeyPair:EcsKeyPair example <id>
@@ -72,9 +78,9 @@ import (
 type EcsKeyPair struct {
 	pulumi.CustomResourceState
 
-	// (Available since v1.237.0) The time when the key pair was created.
+	// (String, Available since v1.237.0) The time when the key pair was created.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
-	// The fingerprint of the key pair.
+	// (String) The fingerprint of the key pair.
 	FingerPrint pulumi.StringOutput `pulumi:"fingerPrint"`
 	// The key file.
 	KeyFile pulumi.StringPtrOutput `pulumi:"keyFile"`
@@ -126,9 +132,9 @@ func GetEcsKeyPair(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering EcsKeyPair resources.
 type ecsKeyPairState struct {
-	// (Available since v1.237.0) The time when the key pair was created.
+	// (String, Available since v1.237.0) The time when the key pair was created.
 	CreateTime *string `pulumi:"createTime"`
-	// The fingerprint of the key pair.
+	// (String) The fingerprint of the key pair.
 	FingerPrint *string `pulumi:"fingerPrint"`
 	// The key file.
 	KeyFile *string `pulumi:"keyFile"`
@@ -151,9 +157,9 @@ type ecsKeyPairState struct {
 }
 
 type EcsKeyPairState struct {
-	// (Available since v1.237.0) The time when the key pair was created.
+	// (String, Available since v1.237.0) The time when the key pair was created.
 	CreateTime pulumi.StringPtrInput
-	// The fingerprint of the key pair.
+	// (String) The fingerprint of the key pair.
 	FingerPrint pulumi.StringPtrInput
 	// The key file.
 	KeyFile pulumi.StringPtrInput
@@ -315,12 +321,12 @@ func (o EcsKeyPairOutput) ToEcsKeyPairOutputWithContext(ctx context.Context) Ecs
 	return o
 }
 
-// (Available since v1.237.0) The time when the key pair was created.
+// (String, Available since v1.237.0) The time when the key pair was created.
 func (o EcsKeyPairOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *EcsKeyPair) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The fingerprint of the key pair.
+// (String) The fingerprint of the key pair.
 func (o EcsKeyPairOutput) FingerPrint() pulumi.StringOutput {
 	return o.ApplyT(func(v *EcsKeyPair) pulumi.StringOutput { return v.FingerPrint }).(pulumi.StringOutput)
 }

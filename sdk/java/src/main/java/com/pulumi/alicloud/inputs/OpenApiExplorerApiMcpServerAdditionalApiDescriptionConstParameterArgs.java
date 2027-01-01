@@ -19,9 +19,11 @@ public final class OpenApiExplorerApiMcpServerAdditionalApiDescriptionConstParam
      * Parameter location. Currently, except for ROA-style body parameters (which support up to two levels), nested parameter configurations beyond two levels are not supported. If you need to configure a composite data structure, set the Value to a JSON object.
      * 
      * For RPC-style APIs, examples include:
+     * 
      * - Name: sets the Name parameter to a fixed value.
      * 
      * For ROA-style APIs, examples include:
+     * 
      * - Name: sets a query or path parameter named Name to a fixed value;
      * - body.Name: sets the Name field within the request body to a fixed value.
      * 
@@ -37,9 +39,11 @@ public final class OpenApiExplorerApiMcpServerAdditionalApiDescriptionConstParam
      * @return Parameter location. Currently, except for ROA-style body parameters (which support up to two levels), nested parameter configurations beyond two levels are not supported. If you need to configure a composite data structure, set the Value to a JSON object.
      * 
      * For RPC-style APIs, examples include:
+     * 
      * - Name: sets the Name parameter to a fixed value.
      * 
      * For ROA-style APIs, examples include:
+     * 
      * - Name: sets a query or path parameter named Name to a fixed value;
      * - body.Name: sets the Name field within the request body to a fixed value.
      * 
@@ -96,9 +100,11 @@ public final class OpenApiExplorerApiMcpServerAdditionalApiDescriptionConstParam
          * @param key Parameter location. Currently, except for ROA-style body parameters (which support up to two levels), nested parameter configurations beyond two levels are not supported. If you need to configure a composite data structure, set the Value to a JSON object.
          * 
          * For RPC-style APIs, examples include:
+         * 
          * - Name: sets the Name parameter to a fixed value.
          * 
          * For ROA-style APIs, examples include:
+         * 
          * - Name: sets a query or path parameter named Name to a fixed value;
          * - body.Name: sets the Name field within the request body to a fixed value.
          * 
@@ -118,9 +124,11 @@ public final class OpenApiExplorerApiMcpServerAdditionalApiDescriptionConstParam
          * @param key Parameter location. Currently, except for ROA-style body parameters (which support up to two levels), nested parameter configurations beyond two levels are not supported. If you need to configure a composite data structure, set the Value to a JSON object.
          * 
          * For RPC-style APIs, examples include:
+         * 
          * - Name: sets the Name parameter to a fixed value.
          * 
          * For ROA-style APIs, examples include:
+         * 
          * - Name: sets a query or path parameter named Name to a fixed value;
          * - body.Name: sets the Name field within the request body to a fixed value.
          * 

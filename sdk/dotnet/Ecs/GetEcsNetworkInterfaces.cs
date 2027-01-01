@@ -355,64 +355,64 @@ namespace Pulumi.AliCloud.Ecs
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// The instance id.
+        /// (String) The instance id.
         /// </summary>
         public readonly string? InstanceId;
         /// <summary>
-        /// A list of Ecs Network Interfaces. Each element contains the following attributes:
+        /// A list of Ecs Network Interfaces.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEcsNetworkInterfacesInterfaceResult> Interfaces;
         /// <summary>
-        /// The network interface name.
+        /// (String) The network interface name.
         /// </summary>
         [Obsolete(@"Field 'name' has been deprecated from provider version 1.123.1. New field 'network_interface_name' instead")]
         public readonly string? Name;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Network Interface names.
+        /// (List) A list of Network Interface names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         /// <summary>
-        /// The network interface name.
+        /// (String) The network interface name.
         /// </summary>
         public readonly string? NetworkInterfaceName;
         public readonly string? OutputFile;
         /// <summary>
-        /// The primary private IP address of the ENI.
+        /// (String) The primary private IP address of the ENI.
         /// </summary>
         public readonly string? PrimaryIpAddress;
         /// <summary>
-        /// The primary private IP address of the ENI.
+        /// (String) The primary private IP address of the ENI.
         /// </summary>
         [Obsolete(@"Field 'private_ip' has been deprecated from provider version 1.123.1. New field 'primary_ip_address' instead")]
         public readonly string? PrivateIp;
         /// <summary>
-        /// The resource group id.
+        /// (String) The resource group id.
         /// </summary>
         public readonly string? ResourceGroupId;
         public readonly string? SecurityGroupId;
         /// <summary>
-        /// Whether the user of the elastic network card is a cloud product or a virtual vendor.
+        /// (Bool) Whether the user of the elastic network card is a cloud product or a virtual vendor.
         /// </summary>
         public readonly bool? ServiceManaged;
         /// <summary>
-        /// The status of the ENI.
+        /// (String) The status of the ENI.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// The tags.
+        /// (Map) The tags.
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
         /// <summary>
-        /// The type of the ENI.
+        /// (String) The type of the ENI.
         /// </summary>
         public readonly string? Type;
         /// <summary>
-        /// The Vpc Id.
+        /// (String) The Vpc Id.
         /// </summary>
         public readonly string? VpcId;
         /// <summary>
-        /// The vswitch id.
+        /// (String) The vswitch id.
         /// </summary>
         public readonly string? VswitchId;
 

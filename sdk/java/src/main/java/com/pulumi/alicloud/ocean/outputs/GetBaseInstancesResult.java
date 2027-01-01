@@ -23,16 +23,40 @@ public final class GetBaseInstancesResult {
      */
     private String id;
     private List<String> ids;
+    /**
+     * @return (String) OceanBase cluster ID.
+     * 
+     */
     private @Nullable String instanceId;
+    /**
+     * @return (String) OceanBase cluster name.
+     * 
+     */
     private @Nullable String instanceName;
+    /**
+     * @return A list of Ocean Base Instances.
+     * 
+     */
     private List<GetBaseInstancesInstance> instances;
     private @Nullable String nameRegex;
+    /**
+     * @return (List) A list of Instance names.
+     * 
+     */
     private List<String> names;
     private @Nullable String outputFile;
     private @Nullable Integer pageNumber;
     private @Nullable Integer pageSize;
+    /**
+     * @return (String) The ID of the enterprise resource group to which the instance resides.
+     * 
+     */
     private @Nullable String resourceGroupId;
     private @Nullable String searchKey;
+    /**
+     * @return (String) The status of the resource.
+     * 
+     */
     private @Nullable String status;
 
     private GetBaseInstancesResult() {}
@@ -49,18 +73,34 @@ public final class GetBaseInstancesResult {
     public List<String> ids() {
         return this.ids;
     }
+    /**
+     * @return (String) OceanBase cluster ID.
+     * 
+     */
     public Optional<String> instanceId() {
         return Optional.ofNullable(this.instanceId);
     }
+    /**
+     * @return (String) OceanBase cluster name.
+     * 
+     */
     public Optional<String> instanceName() {
         return Optional.ofNullable(this.instanceName);
     }
+    /**
+     * @return A list of Ocean Base Instances.
+     * 
+     */
     public List<GetBaseInstancesInstance> instances() {
         return this.instances;
     }
     public Optional<String> nameRegex() {
         return Optional.ofNullable(this.nameRegex);
     }
+    /**
+     * @return (List) A list of Instance names.
+     * 
+     */
     public List<String> names() {
         return this.names;
     }
@@ -73,12 +113,20 @@ public final class GetBaseInstancesResult {
     public Optional<Integer> pageSize() {
         return Optional.ofNullable(this.pageSize);
     }
+    /**
+     * @return (String) The ID of the enterprise resource group to which the instance resides.
+     * 
+     */
     public Optional<String> resourceGroupId() {
         return Optional.ofNullable(this.resourceGroupId);
     }
     public Optional<String> searchKey() {
         return Optional.ofNullable(this.searchKey);
     }
+    /**
+     * @return (String) The status of the resource.
+     * 
+     */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }

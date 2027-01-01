@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.Apig.Outputs
     public sealed class GetGatewaysGatewayResult
     {
         /// <summary>
-        /// The source from which the gateway was created.
+        /// (String) The source from which the gateway was created.
         /// </summary>
         public readonly string CreateFrom;
         /// <summary>
-        /// Creation timestamp.
+        /// (Int) Creation timestamp.
         /// </summary>
         public readonly int CreateTime;
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. The list of environments associated with the gateway.
+        /// The list of environments associated with the gateway.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetGatewaysGatewayEnvironmentResult> Environments;
         /// <summary>
-        /// Timestamp indicating when the subscription expires.
+        /// (Int) Timestamp indicating when the subscription expires.
         /// </summary>
         public readonly int ExpireTime;
         /// <summary>
-        /// Gateway instance edition:.
+        /// (String) Gateway instance edition:.
         /// </summary>
         public readonly string GatewayEdition;
         /// <summary>
@@ -42,11 +42,11 @@ namespace Pulumi.AliCloud.Apig.Outputs
         /// </summary>
         public readonly string GatewayName;
         /// <summary>
-        /// The gateway type.
+        /// (String) The gateway type.
         /// </summary>
         public readonly string GatewayType;
         /// <summary>
-        /// The ID of the resource supplied above.
+        /// (String) The ID of the resource supplied above.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -54,7 +54,7 @@ namespace Pulumi.AliCloud.Apig.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetGatewaysGatewayLoadBalancerResult> LoadBalancers;
         /// <summary>
-        /// Payment type:.
+        /// (String) Payment type:.
         /// </summary>
         public readonly string PaymentType;
         /// <summary>
@@ -66,11 +66,11 @@ namespace Pulumi.AliCloud.Apig.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetGatewaysGatewaySecurityGroupResult> SecurityGroups;
         /// <summary>
-        /// Gateway specification:.
+        /// (String) Gateway specification:.
         /// </summary>
         public readonly string Spec;
         /// <summary>
-        /// Gateway status:.
+        /// (String) Load balancer status:.
         /// </summary>
         public readonly string Status;
         /// <summary>
@@ -82,15 +82,15 @@ namespace Pulumi.AliCloud.Apig.Outputs
         /// </summary>
         public readonly ImmutableDictionary<string, string> Tags;
         /// <summary>
-        /// The target version of the gateway instance.
+        /// (String) The target version of the gateway instance.
         /// </summary>
         public readonly string TargetVersion;
         /// <summary>
-        /// The timestamp when the resource was last updated.
+        /// (Int) The timestamp when the resource was last updated.
         /// </summary>
         public readonly int UpdateTime;
         /// <summary>
-        /// The current running version of the gateway instance.
+        /// (String) The current running version of the gateway instance.
         /// </summary>
         public readonly string Version;
         /// <summary>
@@ -98,7 +98,7 @@ namespace Pulumi.AliCloud.Apig.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetGatewaysGatewayVpcResult> Vpcs;
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. The vSwitch associated with the gateway.
+        /// The vSwitch associated with the gateway.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetGatewaysGatewayVswitchResult> Vswitches;
         /// <summary>

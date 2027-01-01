@@ -136,10 +136,10 @@ type GetSaslUsersResult struct {
 	Ids        []string `pulumi:"ids"`
 	InstanceId string   `pulumi:"instanceId"`
 	NameRegex  *string  `pulumi:"nameRegex"`
-	// A list of Sasl User names.
+	// (List) A list of Sasl User names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of Sasl Users. Each element contains the following attributes:
+	// A list of Sasl Users.
 	Users []GetSaslUsersUser `pulumi:"users"`
 }
 
@@ -196,7 +196,7 @@ func (o GetSaslUsersResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSaslUsersResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Sasl User names.
+// (List) A list of Sasl User names.
 func (o GetSaslUsersResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetSaslUsersResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -205,7 +205,7 @@ func (o GetSaslUsersResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSaslUsersResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of Sasl Users. Each element contains the following attributes:
+// A list of Sasl Users.
 func (o GetSaslUsersResultOutput) Users() GetSaslUsersUserArrayOutput {
 	return o.ApplyT(func(v GetSaslUsersResult) []GetSaslUsersUser { return v.Users }).(GetSaslUsersUserArrayOutput)
 }

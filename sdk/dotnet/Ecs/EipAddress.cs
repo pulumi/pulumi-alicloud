@@ -113,7 +113,7 @@ namespace Pulumi.AliCloud.Ecs
         public Output<string> Bandwidth { get; private set; } = null!;
 
         /// <summary>
-        /// The time when the EIP was created.
+        /// (String) The time when the EIP was created.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -143,7 +143,7 @@ namespace Pulumi.AliCloud.Ecs
         public Output<string> HighDefinitionMonitorLogStatus { get; private set; } = null!;
 
         /// <summary>
-        /// . Field 'instance_charge_type' has been deprecated from provider version 1.126.0. New field 'payment_type' instead.
+        /// . Field `InstanceChargeType` has been deprecated from provider version 1.126.0. New field `PaymentType` instead. Valid values: `Subscription`, `PayAsYouGo`, `PrePaid`, `PostPaid`.
         /// </summary>
         [Output("instanceChargeType")]
         [Obsolete(@"Field 'instance_charge_type' has been deprecated since provider version 1.126.0. New field 'payment_type' instead.")]
@@ -168,7 +168,7 @@ namespace Pulumi.AliCloud.Ecs
         public Output<string> IpAddress { get; private set; } = null!;
 
         /// <summary>
-        /// The line type. Valid values:
+        /// The line type. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`, `BGP_FinanceCloud`, `BGP_International`.
         /// - `BGP` (default): BGP (Multi-ISP) line The BGP (Multi-ISP) line is supported in all regions.
         /// - `BGP_PRO`: BGP (Multi-ISP) Pro line The BGP (Multi-ISP) Pro line is supported in the China (Hong Kong), Singapore, Malaysia (Kuala Lumpur), Philippines (Manila), Indonesia (Jakarta), and Thailand (Bangkok) regions.
         /// 
@@ -209,20 +209,20 @@ namespace Pulumi.AliCloud.Ecs
         public Output<string> Mode { get; private set; } = null!;
 
         /// <summary>
-        /// . Field 'name' has been deprecated from provider version 1.126.0. New field 'address_name' instead.
+        /// . Field `Name` has been deprecated from provider version 1.126.0. New field `AddressName` instead.
         /// </summary>
         [Output("name")]
         [Obsolete(@"Field 'name' has been deprecated since provider version 1.126.0. New field 'address_name' instead.")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// The network type. By default, this value is set to `Public`, which specifies the public network type.
+        /// The network type. By default, this value is set to `Public`, which specifies the public network type. Valid values: `Public`.
         /// </summary>
         [Output("netmode")]
         public Output<string> Netmode { get; private set; } = null!;
 
         /// <summary>
-        /// The billing method of the EIP. Valid values:
+        /// The billing method of the EIP. This parameter conflicts with `InstanceChargeType`. Valid values: `Subscription`, `PayAsYouGo`, `PrePaid`, `PostPaid`.
         /// - `Subscription`: subscription
         /// - `PayAsYouGo` (default): pay-as-you-go
         /// 
@@ -270,7 +270,7 @@ namespace Pulumi.AliCloud.Ecs
         public Output<ImmutableArray<string>> SecurityProtectionTypes { get; private set; } = null!;
 
         /// <summary>
-        /// The state of the EIP.
+        /// (String) The state of the EIP.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -399,7 +399,7 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? HighDefinitionMonitorLogStatus { get; set; }
 
         /// <summary>
-        /// . Field 'instance_charge_type' has been deprecated from provider version 1.126.0. New field 'payment_type' instead.
+        /// . Field `InstanceChargeType` has been deprecated from provider version 1.126.0. New field `PaymentType` instead. Valid values: `Subscription`, `PayAsYouGo`, `PrePaid`, `PostPaid`.
         /// </summary>
         [Input("instanceChargeType")]
         [Obsolete(@"Field 'instance_charge_type' has been deprecated since provider version 1.126.0. New field 'payment_type' instead.")]
@@ -424,7 +424,7 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? IpAddress { get; set; }
 
         /// <summary>
-        /// The line type. Valid values:
+        /// The line type. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`, `BGP_FinanceCloud`, `BGP_International`.
         /// - `BGP` (default): BGP (Multi-ISP) line The BGP (Multi-ISP) line is supported in all regions.
         /// - `BGP_PRO`: BGP (Multi-ISP) Pro line The BGP (Multi-ISP) Pro line is supported in the China (Hong Kong), Singapore, Malaysia (Kuala Lumpur), Philippines (Manila), Indonesia (Jakarta), and Thailand (Bangkok) regions.
         /// 
@@ -465,20 +465,20 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? Mode { get; set; }
 
         /// <summary>
-        /// . Field 'name' has been deprecated from provider version 1.126.0. New field 'address_name' instead.
+        /// . Field `Name` has been deprecated from provider version 1.126.0. New field `AddressName` instead.
         /// </summary>
         [Input("name")]
         [Obsolete(@"Field 'name' has been deprecated since provider version 1.126.0. New field 'address_name' instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// The network type. By default, this value is set to `Public`, which specifies the public network type.
+        /// The network type. By default, this value is set to `Public`, which specifies the public network type. Valid values: `Public`.
         /// </summary>
         [Input("netmode")]
         public Input<string>? Netmode { get; set; }
 
         /// <summary>
-        /// The billing method of the EIP. Valid values:
+        /// The billing method of the EIP. This parameter conflicts with `InstanceChargeType`. Valid values: `Subscription`, `PayAsYouGo`, `PrePaid`, `PostPaid`.
         /// - `Subscription`: subscription
         /// - `PayAsYouGo` (default): pay-as-you-go
         /// 
@@ -599,7 +599,7 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? Bandwidth { get; set; }
 
         /// <summary>
-        /// The time when the EIP was created.
+        /// (String) The time when the EIP was created.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -629,7 +629,7 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? HighDefinitionMonitorLogStatus { get; set; }
 
         /// <summary>
-        /// . Field 'instance_charge_type' has been deprecated from provider version 1.126.0. New field 'payment_type' instead.
+        /// . Field `InstanceChargeType` has been deprecated from provider version 1.126.0. New field `PaymentType` instead. Valid values: `Subscription`, `PayAsYouGo`, `PrePaid`, `PostPaid`.
         /// </summary>
         [Input("instanceChargeType")]
         [Obsolete(@"Field 'instance_charge_type' has been deprecated since provider version 1.126.0. New field 'payment_type' instead.")]
@@ -654,7 +654,7 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? IpAddress { get; set; }
 
         /// <summary>
-        /// The line type. Valid values:
+        /// The line type. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`, `BGP_FinanceCloud`, `BGP_International`.
         /// - `BGP` (default): BGP (Multi-ISP) line The BGP (Multi-ISP) line is supported in all regions.
         /// - `BGP_PRO`: BGP (Multi-ISP) Pro line The BGP (Multi-ISP) Pro line is supported in the China (Hong Kong), Singapore, Malaysia (Kuala Lumpur), Philippines (Manila), Indonesia (Jakarta), and Thailand (Bangkok) regions.
         /// 
@@ -695,20 +695,20 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? Mode { get; set; }
 
         /// <summary>
-        /// . Field 'name' has been deprecated from provider version 1.126.0. New field 'address_name' instead.
+        /// . Field `Name` has been deprecated from provider version 1.126.0. New field `AddressName` instead.
         /// </summary>
         [Input("name")]
         [Obsolete(@"Field 'name' has been deprecated since provider version 1.126.0. New field 'address_name' instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// The network type. By default, this value is set to `Public`, which specifies the public network type.
+        /// The network type. By default, this value is set to `Public`, which specifies the public network type. Valid values: `Public`.
         /// </summary>
         [Input("netmode")]
         public Input<string>? Netmode { get; set; }
 
         /// <summary>
-        /// The billing method of the EIP. Valid values:
+        /// The billing method of the EIP. This parameter conflicts with `InstanceChargeType`. Valid values: `Subscription`, `PayAsYouGo`, `PrePaid`, `PostPaid`.
         /// - `Subscription`: subscription
         /// - `PayAsYouGo` (default): pay-as-you-go
         /// 
@@ -762,7 +762,7 @@ namespace Pulumi.AliCloud.Ecs
         }
 
         /// <summary>
-        /// The state of the EIP.
+        /// (String) The state of the EIP.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

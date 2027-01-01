@@ -21,14 +21,14 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
     public static final ClusterArgs Empty = new ClusterArgs();
 
     /**
-     * Auto renew of dataCenter-1,`true` or `false`. System default to `false`, valid when payType = PrePaid.
+     * Auto renew of dataCenter-1,`true` or `false`. System default to `false`, valid when `payType` = PrePaid.
      * 
      */
     @Import(name="autoRenew")
     private @Nullable Output<Boolean> autoRenew;
 
     /**
-     * @return Auto renew of dataCenter-1,`true` or `false`. System default to `false`, valid when payType = PrePaid.
+     * @return Auto renew of dataCenter-1,`true` or `false`. System default to `false`, valid when `payType` = PrePaid.
      * 
      */
     public Optional<Output<Boolean>> autoRenew() {
@@ -36,14 +36,14 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Period of dataCenter-1 auto renew, if auto renew is `true`, one of `1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 60`, valid when payType = Subscription. Unit: month.
+     * Period of dataCenter-1 auto renew, if auto renew is `true`, one of `1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 60`, valid when `payType` = Subscription. Unit: month.
      * 
      */
     @Import(name="autoRenewPeriod")
     private @Nullable Output<Integer> autoRenewPeriod;
 
     /**
-     * @return Period of dataCenter-1 auto renew, if auto renew is `true`, one of `1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 60`, valid when payType = Subscription. Unit: month.
+     * @return Period of dataCenter-1 auto renew, if auto renew is `true`, one of `1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 60`, valid when `payType` = Subscription. Unit: month.
      * 
      */
     public Optional<Output<Integer>> autoRenewPeriod() {
@@ -100,23 +100,31 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The disk type of Cassandra dataCenter-1. Valid values are `cloudSsd`, `cloudEfficiency`, `localHddPro`, `localSsdPro`, localDisk size is fixed.
+     * The disk type of Cassandra dataCenter-1. Valid values are `cloudSsd`, `cloudEfficiency`, `localHddPro`, `localSsdPro`, `localDisk` size is fixed.
      * 
      */
     @Import(name="diskType")
     private @Nullable Output<String> diskType;
 
     /**
-     * @return The disk type of Cassandra dataCenter-1. Valid values are `cloudSsd`, `cloudEfficiency`, `localHddPro`, `localSsdPro`, localDisk size is fixed.
+     * @return The disk type of Cassandra dataCenter-1. Valid values are `cloudSsd`, `cloudEfficiency`, `localHddPro`, `localSsdPro`, `localDisk` size is fixed.
      * 
      */
     public Optional<Output<String>> diskType() {
         return Optional.ofNullable(this.diskType);
     }
 
+    /**
+     * Whether to enable public access. System default to `false`.
+     * 
+     */
     @Import(name="enablePublic")
     private @Nullable Output<Boolean> enablePublic;
 
+    /**
+     * @return Whether to enable public access. System default to `false`.
+     * 
+     */
     public Optional<Output<Boolean>> enablePublic() {
         return Optional.ofNullable(this.enablePublic);
     }
@@ -197,23 +205,31 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The node count of Cassandra dataCenter-1 default to 2.
+     * The node count of Cassandra dataCenter-1 default to `2`.
      * 
      */
     @Import(name="nodeCount", required=true)
     private Output<Integer> nodeCount;
 
     /**
-     * @return The node count of Cassandra dataCenter-1 default to 2.
+     * @return The node count of Cassandra dataCenter-1 default to `2`.
      * 
      */
     public Output<Integer> nodeCount() {
         return this.nodeCount;
     }
 
+    /**
+     * The password of the cluster account.
+     * 
+     */
     @Import(name="password")
     private @Nullable Output<String> password;
 
+    /**
+     * @return The password of the cluster account.
+     * 
+     */
     public Optional<Output<String>> password() {
         return Optional.ofNullable(this.password);
     }
@@ -233,16 +249,32 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
         return this.payType;
     }
 
+    /**
+     * The purchase period of the cluster, in months. Valid when `payType` is `Subscription`. Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`.
+     * 
+     */
     @Import(name="period")
     private @Nullable Output<Integer> period;
 
+    /**
+     * @return The purchase period of the cluster, in months. Valid when `payType` is `Subscription`. Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`.
+     * 
+     */
     public Optional<Output<Integer>> period() {
         return Optional.ofNullable(this.period);
     }
 
+    /**
+     * The unit of the purchase period. Valid values are `Month`, `Year`. Valid when `payType` = Subscription.
+     * 
+     */
     @Import(name="periodUnit")
     private @Nullable Output<String> periodUnit;
 
+    /**
+     * @return The unit of the purchase period. Valid values are `Month`, `Year`. Valid when `payType` = Subscription.
+     * 
+     */
     public Optional<Output<String>> periodUnit() {
         return Optional.ofNullable(this.periodUnit);
     }
@@ -282,14 +314,14 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The vswitchId of dataCenter-1, can not empty.
+     * The `vswitchId` of dataCenter-1, can not empty.
      * 
      */
     @Import(name="vswitchId", required=true)
     private Output<String> vswitchId;
 
     /**
-     * @return The vswitchId of dataCenter-1, can not empty.
+     * @return The `vswitchId` of dataCenter-1, can not empty.
      * 
      */
     public Output<String> vswitchId() {
@@ -297,14 +329,14 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The Zone to launch the Cassandra cluster. If vswitchId is not empty, this zoneId can be &#34;&#34; or consistent.
+     * The Zone to launch the Cassandra cluster. If `vswitchId` is not empty, this `zoneId` can be &#34;&#34; or consistent.
      * 
      */
     @Import(name="zoneId")
     private @Nullable Output<String> zoneId;
 
     /**
-     * @return The Zone to launch the Cassandra cluster. If vswitchId is not empty, this zoneId can be &#34;&#34; or consistent.
+     * @return The Zone to launch the Cassandra cluster. If `vswitchId` is not empty, this `zoneId` can be &#34;&#34; or consistent.
      * 
      */
     public Optional<Output<String>> zoneId() {
@@ -356,7 +388,7 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param autoRenew Auto renew of dataCenter-1,`true` or `false`. System default to `false`, valid when payType = PrePaid.
+         * @param autoRenew Auto renew of dataCenter-1,`true` or `false`. System default to `false`, valid when `payType` = PrePaid.
          * 
          * @return builder
          * 
@@ -367,7 +399,7 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param autoRenew Auto renew of dataCenter-1,`true` or `false`. System default to `false`, valid when payType = PrePaid.
+         * @param autoRenew Auto renew of dataCenter-1,`true` or `false`. System default to `false`, valid when `payType` = PrePaid.
          * 
          * @return builder
          * 
@@ -377,7 +409,7 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param autoRenewPeriod Period of dataCenter-1 auto renew, if auto renew is `true`, one of `1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 60`, valid when payType = Subscription. Unit: month.
+         * @param autoRenewPeriod Period of dataCenter-1 auto renew, if auto renew is `true`, one of `1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 60`, valid when `payType` = Subscription. Unit: month.
          * 
          * @return builder
          * 
@@ -388,7 +420,7 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param autoRenewPeriod Period of dataCenter-1 auto renew, if auto renew is `true`, one of `1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 60`, valid when payType = Subscription. Unit: month.
+         * @param autoRenewPeriod Period of dataCenter-1 auto renew, if auto renew is `true`, one of `1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 60`, valid when `payType` = Subscription. Unit: month.
          * 
          * @return builder
          * 
@@ -465,7 +497,7 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param diskType The disk type of Cassandra dataCenter-1. Valid values are `cloudSsd`, `cloudEfficiency`, `localHddPro`, `localSsdPro`, localDisk size is fixed.
+         * @param diskType The disk type of Cassandra dataCenter-1. Valid values are `cloudSsd`, `cloudEfficiency`, `localHddPro`, `localSsdPro`, `localDisk` size is fixed.
          * 
          * @return builder
          * 
@@ -476,7 +508,7 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param diskType The disk type of Cassandra dataCenter-1. Valid values are `cloudSsd`, `cloudEfficiency`, `localHddPro`, `localSsdPro`, localDisk size is fixed.
+         * @param diskType The disk type of Cassandra dataCenter-1. Valid values are `cloudSsd`, `cloudEfficiency`, `localHddPro`, `localSsdPro`, `localDisk` size is fixed.
          * 
          * @return builder
          * 
@@ -485,11 +517,23 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
             return diskType(Output.of(diskType));
         }
 
+        /**
+         * @param enablePublic Whether to enable public access. System default to `false`.
+         * 
+         * @return builder
+         * 
+         */
         public Builder enablePublic(@Nullable Output<Boolean> enablePublic) {
             $.enablePublic = enablePublic;
             return this;
         }
 
+        /**
+         * @param enablePublic Whether to enable public access. System default to `false`.
+         * 
+         * @return builder
+         * 
+         */
         public Builder enablePublic(Boolean enablePublic) {
             return enablePublic(Output.of(enablePublic));
         }
@@ -600,7 +644,7 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param nodeCount The node count of Cassandra dataCenter-1 default to 2.
+         * @param nodeCount The node count of Cassandra dataCenter-1 default to `2`.
          * 
          * @return builder
          * 
@@ -611,7 +655,7 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param nodeCount The node count of Cassandra dataCenter-1 default to 2.
+         * @param nodeCount The node count of Cassandra dataCenter-1 default to `2`.
          * 
          * @return builder
          * 
@@ -620,11 +664,23 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
             return nodeCount(Output.of(nodeCount));
         }
 
+        /**
+         * @param password The password of the cluster account.
+         * 
+         * @return builder
+         * 
+         */
         public Builder password(@Nullable Output<String> password) {
             $.password = password;
             return this;
         }
 
+        /**
+         * @param password The password of the cluster account.
+         * 
+         * @return builder
+         * 
+         */
         public Builder password(String password) {
             return password(Output.of(password));
         }
@@ -650,20 +706,44 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
             return payType(Output.of(payType));
         }
 
+        /**
+         * @param period The purchase period of the cluster, in months. Valid when `payType` is `Subscription`. Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`.
+         * 
+         * @return builder
+         * 
+         */
         public Builder period(@Nullable Output<Integer> period) {
             $.period = period;
             return this;
         }
 
+        /**
+         * @param period The purchase period of the cluster, in months. Valid when `payType` is `Subscription`. Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`.
+         * 
+         * @return builder
+         * 
+         */
         public Builder period(Integer period) {
             return period(Output.of(period));
         }
 
+        /**
+         * @param periodUnit The unit of the purchase period. Valid values are `Month`, `Year`. Valid when `payType` = Subscription.
+         * 
+         * @return builder
+         * 
+         */
         public Builder periodUnit(@Nullable Output<String> periodUnit) {
             $.periodUnit = periodUnit;
             return this;
         }
 
+        /**
+         * @param periodUnit The unit of the purchase period. Valid values are `Month`, `Year`. Valid when `payType` = Subscription.
+         * 
+         * @return builder
+         * 
+         */
         public Builder periodUnit(String periodUnit) {
             return periodUnit(Output.of(periodUnit));
         }
@@ -727,7 +807,7 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param vswitchId The vswitchId of dataCenter-1, can not empty.
+         * @param vswitchId The `vswitchId` of dataCenter-1, can not empty.
          * 
          * @return builder
          * 
@@ -738,7 +818,7 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param vswitchId The vswitchId of dataCenter-1, can not empty.
+         * @param vswitchId The `vswitchId` of dataCenter-1, can not empty.
          * 
          * @return builder
          * 
@@ -748,7 +828,7 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param zoneId The Zone to launch the Cassandra cluster. If vswitchId is not empty, this zoneId can be &#34;&#34; or consistent.
+         * @param zoneId The Zone to launch the Cassandra cluster. If `vswitchId` is not empty, this `zoneId` can be &#34;&#34; or consistent.
          * 
          * @return builder
          * 
@@ -759,7 +839,7 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param zoneId The Zone to launch the Cassandra cluster. If vswitchId is not empty, this zoneId can be &#34;&#34; or consistent.
+         * @param zoneId The Zone to launch the Cassandra cluster. If `vswitchId` is not empty, this `zoneId` can be &#34;&#34; or consistent.
          * 
          * @return builder
          * 

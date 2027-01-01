@@ -132,7 +132,7 @@ export class EcsKeyPairAttachment extends pulumi.CustomResource {
     /**
      * Field `keyName` has been deprecated from provider version 1.121.0. New field `keyPairName` instead.
      *
-     * > **WARNING:**  If `force` set to `true`, it it will reboot instances which attached with the key pair to make key pair effective immediately.
+     * > **WARNING:** If `force` is set to `true`, it will reboot instances attached with the key pair to make the key pair effective immediately.
      *
      * @deprecated Field `keyName` has been deprecated from provider version 1.121.0. New field `keyPairName` instead.
      */
@@ -189,7 +189,7 @@ export interface EcsKeyPairAttachmentState {
     /**
      * Field `keyName` has been deprecated from provider version 1.121.0. New field `keyPairName` instead.
      *
-     * > **WARNING:**  If `force` set to `true`, it it will reboot instances which attached with the key pair to make key pair effective immediately.
+     * > **WARNING:** If `force` is set to `true`, it will reboot instances attached with the key pair to make the key pair effective immediately.
      *
      * @deprecated Field `keyName` has been deprecated from provider version 1.121.0. New field `keyPairName` instead.
      */
@@ -215,7 +215,7 @@ export interface EcsKeyPairAttachmentArgs {
     /**
      * Field `keyName` has been deprecated from provider version 1.121.0. New field `keyPairName` instead.
      *
-     * > **WARNING:**  If `force` set to `true`, it it will reboot instances which attached with the key pair to make key pair effective immediately.
+     * > **WARNING:** If `force` is set to `true`, it will reboot instances attached with the key pair to make the key pair effective immediately.
      *
      * @deprecated Field `keyName` has been deprecated from provider version 1.121.0. New field `keyPairName` instead.
      */

@@ -15,22 +15,22 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetRouterVbrChildInstancesResult {
     /**
-     * @return The ID of the virtual border router instance.
+     * @return (String) The ID of the virtual border router instance.
      * 
      */
     private @Nullable String childInstanceId;
     /**
-     * @return The region of the child instance.
+     * @return (String) The region of the child instance.
      * 
      */
     private @Nullable String childInstanceRegionId;
     /**
-     * @return The type of the child instance.
+     * @return (String) The type of the child instance.
      * 
      */
     private @Nullable String childInstanceType;
     /**
-     * @return The ID of the Express Connect Router instance.
+     * @return (String) The ID of the Express Connect Router instance.
      * 
      */
     private String ecrId;
@@ -41,41 +41,41 @@ public final class GetRouterVbrChildInstancesResult {
     private String id;
     private List<String> ids;
     /**
-     * @return A list of Vbr Child Instances. Each element contains the following attributes:
+     * @return A list of Vbr Child Instances.
      * 
      */
     private List<GetRouterVbrChildInstancesInstance> instances;
     private @Nullable String outputFile;
     /**
-     * @return The deployment status of the associated instance.
+     * @return (String) The deployment status of the associated instance.
      * 
      */
     private @Nullable String status;
 
     private GetRouterVbrChildInstancesResult() {}
     /**
-     * @return The ID of the virtual border router instance.
+     * @return (String) The ID of the virtual border router instance.
      * 
      */
     public Optional<String> childInstanceId() {
         return Optional.ofNullable(this.childInstanceId);
     }
     /**
-     * @return The region of the child instance.
+     * @return (String) The region of the child instance.
      * 
      */
     public Optional<String> childInstanceRegionId() {
         return Optional.ofNullable(this.childInstanceRegionId);
     }
     /**
-     * @return The type of the child instance.
+     * @return (String) The type of the child instance.
      * 
      */
     public Optional<String> childInstanceType() {
         return Optional.ofNullable(this.childInstanceType);
     }
     /**
-     * @return The ID of the Express Connect Router instance.
+     * @return (String) The ID of the Express Connect Router instance.
      * 
      */
     public String ecrId() {
@@ -92,7 +92,7 @@ public final class GetRouterVbrChildInstancesResult {
         return this.ids;
     }
     /**
-     * @return A list of Vbr Child Instances. Each element contains the following attributes:
+     * @return A list of Vbr Child Instances.
      * 
      */
     public List<GetRouterVbrChildInstancesInstance> instances() {
@@ -102,7 +102,7 @@ public final class GetRouterVbrChildInstancesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The deployment status of the associated instance.
+     * @return (String) The deployment status of the associated instance.
      * 
      */
     public Optional<String> status() {

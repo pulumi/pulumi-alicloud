@@ -163,8 +163,18 @@ def get_prices(desire_attributes: Optional[Mapping[str, _builtins.str]] = None,
     ```
 
 
-    :param Mapping[str, _builtins.str] desire_attributes: This property represent the detailed configuration of the Resource which you are going to get price.  Give same content as DesireAttributes of the 'Resource' Resource when start Create operation. 'PaymentType' is necessary when in DesireAttributes.  Here is a probably example when you get the price of SLB LoadBalancer:```json{"LoadBalancerName": "cc-test","Bandwidth": 6,"PaymentType": "PayAsYouGo","AddressType": "internet","LoadBalancerSpec": "slb.s3.small","InternetChargeType": "paybybandwidth"} Only flat string values are supported. It conflicts with `desire_attributes_json`.
-    :param _builtins.str desire_attributes_json: The desired attributes in JSON format, which supports nested objects and arrays, such as the `SystemDisk` of an ECS instance. It has the same purpose as `desire_attributes` and conflicts with it. Here is a probably example when you get the price of an ECS instance:```json{"InstanceType": "ecs.g7.large", "SystemDisk": {"Category": "cloud_essd"}}
+    :param Mapping[str, _builtins.str] desire_attributes: This property represent the detailed configuration of the Resource which you are going to get price.  Give same content as DesireAttributes of the `Resource` Resource when start Create operation. `PaymentType` is necessary when in DesireAttributes.  Here is a probably example when you get the price of SLB LoadBalancer:
+           
+           ```json
+           {"LoadBalancerName": "cc-test","Bandwidth": 6,"PaymentType": "PayAsYouGo","AddressType": "internet","LoadBalancerSpec": "slb.s3.small","InternetChargeType": "paybybandwidth"}
+           ```
+           
+           Only flat string values are supported. It conflicts with `desire_attributes_json`.
+    :param _builtins.str desire_attributes_json: The desired attributes in JSON format, which supports nested objects and arrays, such as the `SystemDisk` of an ECS instance. It has the same purpose as `desire_attributes` and conflicts with it. Here is a probably example when you get the price of an ECS instance:
+           
+           ```json
+           {"InstanceType": "ecs.g7.large", "SystemDisk": {"Category": "cloud_essd"}}
+           ```
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str product: The product Code represents the product to be operated. Currently supported products and resources can be queried at the following link: [supported-services-and-resource-types](https://help.aliyun.com/zh/cloud-control-api/product-overview/supported-services-and-resource-types).
     :param _builtins.str resource_code: Resource Code, if there is a parent resource, split with `::`, such as VPC::VSwitch. The supported resource Code can be obtained from the following link: [supported-services-and-resource-types](https://help.aliyun.com/zh/cloud-control-api/product-overview/supported-services-and-resource-types).
@@ -242,8 +252,18 @@ def get_prices_output(desire_attributes: pulumi.Input[Optional[Mapping[str, pulu
     ```
 
 
-    :param Mapping[str, _builtins.str] desire_attributes: This property represent the detailed configuration of the Resource which you are going to get price.  Give same content as DesireAttributes of the 'Resource' Resource when start Create operation. 'PaymentType' is necessary when in DesireAttributes.  Here is a probably example when you get the price of SLB LoadBalancer:```json{"LoadBalancerName": "cc-test","Bandwidth": 6,"PaymentType": "PayAsYouGo","AddressType": "internet","LoadBalancerSpec": "slb.s3.small","InternetChargeType": "paybybandwidth"} Only flat string values are supported. It conflicts with `desire_attributes_json`.
-    :param _builtins.str desire_attributes_json: The desired attributes in JSON format, which supports nested objects and arrays, such as the `SystemDisk` of an ECS instance. It has the same purpose as `desire_attributes` and conflicts with it. Here is a probably example when you get the price of an ECS instance:```json{"InstanceType": "ecs.g7.large", "SystemDisk": {"Category": "cloud_essd"}}
+    :param Mapping[str, _builtins.str] desire_attributes: This property represent the detailed configuration of the Resource which you are going to get price.  Give same content as DesireAttributes of the `Resource` Resource when start Create operation. `PaymentType` is necessary when in DesireAttributes.  Here is a probably example when you get the price of SLB LoadBalancer:
+           
+           ```json
+           {"LoadBalancerName": "cc-test","Bandwidth": 6,"PaymentType": "PayAsYouGo","AddressType": "internet","LoadBalancerSpec": "slb.s3.small","InternetChargeType": "paybybandwidth"}
+           ```
+           
+           Only flat string values are supported. It conflicts with `desire_attributes_json`.
+    :param _builtins.str desire_attributes_json: The desired attributes in JSON format, which supports nested objects and arrays, such as the `SystemDisk` of an ECS instance. It has the same purpose as `desire_attributes` and conflicts with it. Here is a probably example when you get the price of an ECS instance:
+           
+           ```json
+           {"InstanceType": "ecs.g7.large", "SystemDisk": {"Category": "cloud_essd"}}
+           ```
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str product: The product Code represents the product to be operated. Currently supported products and resources can be queried at the following link: [supported-services-and-resource-types](https://help.aliyun.com/zh/cloud-control-api/product-overview/supported-services-and-resource-types).
     :param _builtins.str resource_code: Resource Code, if there is a parent resource, split with `::`, such as VPC::VSwitch. The supported resource Code can be obtained from the following link: [supported-services-and-resource-types](https://help.aliyun.com/zh/cloud-control-api/product-overview/supported-services-and-resource-types).

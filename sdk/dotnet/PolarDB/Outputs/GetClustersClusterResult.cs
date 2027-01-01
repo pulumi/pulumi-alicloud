@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.PolarDB.Outputs
     public sealed class GetClustersClusterResult
     {
         /// <summary>
-        /// Billing method. Value options: `PostPaid` for Pay-As-You-Go and `PrePaid` for subscription.
+        /// (String) Billing method. Value options: `PostPaid` for Pay-As-You-Go and `PrePaid` for subscription.
         /// </summary>
         public readonly string ChargeType;
         /// <summary>
-        /// PolarDB cluster connection string.
+        /// (String) The private connection string of the cluster endpoint. When the cluster endpoint has no private address, the private address of the primary endpoint is returned. It is empty when the cluster has no private address.
         /// </summary>
         public readonly string ConnectionString;
         /// <summary>
-        /// The CreateTime of the db_nodes.
+        /// (String) The `CreateTime` of the `DbNodes`.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The DbNodeClass of the db_nodes.
+        /// (String) The `DbNodeClass` of the `DbNodes`.
         /// </summary>
         public readonly string DbNodeClass;
         /// <summary>
-        /// The DBNodeNumber of the PolarDB cluster.
+        /// (Int) The DBNodeNumber of the PolarDB cluster.
         /// </summary>
         public readonly int DbNodeNumber;
         /// <summary>
@@ -38,51 +38,54 @@ namespace Pulumi.AliCloud.PolarDB.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetClustersClusterDbNodeResult> DbNodes;
         /// <summary>
-        /// Database type. Options are `MySQL`, `Oracle` and `PostgreSQL`. If no value is specified, all types are returned.
+        /// Database type. If no value is specified, all types are returned. Supported values:
+        /// - `MySQL`: PolarDB for MySQL.
+        /// - `PostgreSQL`: PolarDB for PostgreSQL.
+        /// - `Oracle`: PolarDB for Oracle.
         /// </summary>
         public readonly string DbType;
         /// <summary>
-        /// The DBVersion of the PolarDB cluster.
+        /// (String) The DBVersion of the PolarDB cluster.
         /// </summary>
         public readonly string DbVersion;
         /// <summary>
-        /// The DeleteLock of the PolarDB cluster.
+        /// (Int) The DeleteLock of the PolarDB cluster.
         /// </summary>
         public readonly int DeleteLock;
         /// <summary>
-        /// The description of the PolarDB cluster.
+        /// (String) The description of the PolarDB cluster.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The database engine of the cluster, example: POLARDB.
+        /// (String) The database engine of the cluster, example: POLARDB.
         /// </summary>
         public readonly string Engine;
         /// <summary>
-        /// Expiration time. Pay-As-You-Go clusters never expire.
+        /// (String) Expiration time. Pay-As-You-Go clusters never expire.
         /// </summary>
         public readonly string ExpireTime;
         /// <summary>
-        /// The expired of the PolarDB cluster.
+        /// (String) The expired of the PolarDB cluster.
         /// </summary>
         public readonly string Expired;
         /// <summary>
-        /// The ID of the PolarDB cluster.
+        /// (String) The ID of the PolarDB cluster.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The LockMode of the PolarDB cluster.
+        /// (String) The LockMode of the PolarDB cluster.
         /// </summary>
         public readonly string LockMode;
         /// <summary>
-        /// The DBClusterNetworkType of the PolarDB cluster.
+        /// (String) The DBClusterNetworkType of the PolarDB cluster.
         /// </summary>
         public readonly string NetworkType;
         /// <summary>
-        /// PolarDB cluster connection port.
+        /// (String) The port of the private connection string returned in `ConnectionString`.
         /// </summary>
         public readonly string Port;
         /// <summary>
-        /// The RegionId of the db_nodes.
+        /// (String) The `RegionId` of the `DbNodes`.
         /// </summary>
         public readonly string RegionId;
         /// <summary>
@@ -90,15 +93,15 @@ namespace Pulumi.AliCloud.PolarDB.Outputs
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The StorageUsed of the PolarDB cluster.
+        /// (Int) The StorageUsed of the PolarDB cluster.
         /// </summary>
         public readonly int StorageUsed;
         /// <summary>
-        /// ID of the VPC the cluster belongs to.
+        /// (String) ID of the VPC the cluster belongs to.
         /// </summary>
         public readonly string VpcId;
         /// <summary>
-        /// The ZoneId of the db_nodes.
+        /// (String) The `ZoneId` of the `DbNodes`.
         /// </summary>
         public readonly string ZoneId;
 

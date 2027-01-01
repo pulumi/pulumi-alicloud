@@ -16,6 +16,8 @@ namespace Pulumi.AliCloud.Ocean
     /// 
     /// &gt; **NOTE:** Available since v1.203.0.
     /// 
+    /// &gt; **NOTE:** Destroying a `Subscription` instance fails with an error since v2.1.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
+    /// 
     /// ## Example Usage
     /// 
     /// Basic Usage
@@ -103,35 +105,30 @@ namespace Pulumi.AliCloud.Ocean
 
         /// <summary>
         /// The backup retention policy after the cluster is deleted. The values are as follows:
-        /// - receive_all: Keep all backup sets;
-        /// - delete_all: delete all backup sets;
-        /// - receive_last: Keep the last backup set.
-        /// 
-        /// &gt; **NOTE:**   The default value is delete_all.
         /// </summary>
         [Output("backupRetainMode")]
         public Output<string?> BackupRetainMode { get; private set; } = null!;
 
         /// <summary>
-        /// The product code of the OceanBase cluster._oceanbasepre_public_cn: Domestic station cloud database package Year-to-month package._oceanbasepost_public_cn: The domestic station cloud database is paid by the hour._obpre_public_intl: International Station Cloud Database Package Monthly Package.
+        /// (String) The product code of the OceanBase cluster._oceanbasepre_public_cn: Domestic station cloud database package Year-to-month package._oceanbasepost_public_cn: The domestic station cloud database is paid by the hour._obpre_public_intl: International Station Cloud Database Package Monthly Package.
         /// </summary>
         [Output("commodityCode")]
         public Output<string> CommodityCode { get; private set; } = null!;
 
         /// <summary>
-        /// The number of CPU cores of the cluster.
+        /// (Computed, Int, Available since v1.230.0) The number of CPU cores of the cluster.
         /// </summary>
         [Output("cpu")]
         public Output<int> Cpu { get; private set; } = null!;
 
         /// <summary>
-        /// Cpu architecture, x86, arm. If no, the default value is x86
+        /// The CPU architecture. If not specified, the default value is `X86`. Valid values: `ARM`, `X86`.
         /// </summary>
         [Output("cpuArch")]
         public Output<string> CpuArch { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -151,7 +148,7 @@ namespace Pulumi.AliCloud.Ocean
         public Output<int> DiskSize { get; private set; } = null!;
 
         /// <summary>
-        /// The storage type of the cluster. Effective only in the standard cluster version (cloud disk).
+        /// The storage type of the cluster. Effective only in the standard cluster version (cloud disk). Valid values: `CloudEssdPl1`, `CloudEssdPl0`.
         /// 
         /// Two types are currently supported:
         /// - cloud_essd_pl1: cloud disk ESSD pl1.
@@ -214,8 +211,8 @@ namespace Pulumi.AliCloud.Ocean
 
         /// <summary>
         /// The payment method of the instance. Value range:
-        /// - Subscription: Package year and month. When you select this type of payment method, you must make sure that your account supports balance payment or credit payment. Otherwise, an InvalidPayMethod error message will be returned.
-        /// - PayAsYouGo (default): Pay-as-you-go (default hourly billing).
+        /// - `Subscription`: Package year and month. When you select this type of payment method, you must make sure that your account supports balance payment or credit payment. Otherwise, an InvalidPayMethod error message will be returned.
+        /// - `PayAsYouGo` (default): Pay-as-you-go (default hourly billing).
         /// </summary>
         [Output("paymentType")]
         public Output<string> PaymentType { get; private set; } = null!;
@@ -231,7 +228,7 @@ namespace Pulumi.AliCloud.Ocean
         /// 
         /// Package year and Month value range: Month.
         /// 
-        /// Default value: Month of the package, which is billed by volume. The default period is Hour.
+        /// Default value: `Month` of the package, which is billed by volume. The default period is Hour. Valid values: `Month`, `Hour`.
         /// </summary>
         [Output("periodUnit")]
         public Output<string?> PeriodUnit { get; private set; } = null!;
@@ -255,13 +252,13 @@ namespace Pulumi.AliCloud.Ocean
         public Output<string> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// Series of OceanBase cluster instances-normal (default): Standard cluster version (cloud disk)-normal_SSD: Standard cluster version (local disk)-history: history Library cluster version.
+        /// The series of the OceanBase cluster instances. Valid values: `Normal`, `NormalSsd`, `History`, `NormalKv`, `NormalHg`.
         /// </summary>
         [Output("series")]
         public Output<string> Series { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -346,17 +343,12 @@ namespace Pulumi.AliCloud.Ocean
 
         /// <summary>
         /// The backup retention policy after the cluster is deleted. The values are as follows:
-        /// - receive_all: Keep all backup sets;
-        /// - delete_all: delete all backup sets;
-        /// - receive_last: Keep the last backup set.
-        /// 
-        /// &gt; **NOTE:**   The default value is delete_all.
         /// </summary>
         [Input("backupRetainMode")]
         public Input<string>? BackupRetainMode { get; set; }
 
         /// <summary>
-        /// Cpu architecture, x86, arm. If no, the default value is x86
+        /// The CPU architecture. If not specified, the default value is `X86`. Valid values: `ARM`, `X86`.
         /// </summary>
         [Input("cpuArch")]
         public Input<string>? CpuArch { get; set; }
@@ -376,7 +368,7 @@ namespace Pulumi.AliCloud.Ocean
         public Input<int> DiskSize { get; set; } = null!;
 
         /// <summary>
-        /// The storage type of the cluster. Effective only in the standard cluster version (cloud disk).
+        /// The storage type of the cluster. Effective only in the standard cluster version (cloud disk). Valid values: `CloudEssdPl1`, `CloudEssdPl0`.
         /// 
         /// Two types are currently supported:
         /// - cloud_essd_pl1: cloud disk ESSD pl1.
@@ -439,8 +431,8 @@ namespace Pulumi.AliCloud.Ocean
 
         /// <summary>
         /// The payment method of the instance. Value range:
-        /// - Subscription: Package year and month. When you select this type of payment method, you must make sure that your account supports balance payment or credit payment. Otherwise, an InvalidPayMethod error message will be returned.
-        /// - PayAsYouGo (default): Pay-as-you-go (default hourly billing).
+        /// - `Subscription`: Package year and month. When you select this type of payment method, you must make sure that your account supports balance payment or credit payment. Otherwise, an InvalidPayMethod error message will be returned.
+        /// - `PayAsYouGo` (default): Pay-as-you-go (default hourly billing).
         /// </summary>
         [Input("paymentType", required: true)]
         public Input<string> PaymentType { get; set; } = null!;
@@ -456,7 +448,7 @@ namespace Pulumi.AliCloud.Ocean
         /// 
         /// Package year and Month value range: Month.
         /// 
-        /// Default value: Month of the package, which is billed by volume. The default period is Hour.
+        /// Default value: `Month` of the package, which is billed by volume. The default period is Hour. Valid values: `Month`, `Hour`.
         /// </summary>
         [Input("periodUnit")]
         public Input<string>? PeriodUnit { get; set; }
@@ -480,7 +472,7 @@ namespace Pulumi.AliCloud.Ocean
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// Series of OceanBase cluster instances-normal (default): Standard cluster version (cloud disk)-normal_SSD: Standard cluster version (local disk)-history: history Library cluster version.
+        /// The series of the OceanBase cluster instances. Valid values: `Normal`, `NormalSsd`, `History`, `NormalKv`, `NormalHg`.
         /// </summary>
         [Input("series", required: true)]
         public Input<string> Series { get; set; } = null!;
@@ -533,35 +525,30 @@ namespace Pulumi.AliCloud.Ocean
 
         /// <summary>
         /// The backup retention policy after the cluster is deleted. The values are as follows:
-        /// - receive_all: Keep all backup sets;
-        /// - delete_all: delete all backup sets;
-        /// - receive_last: Keep the last backup set.
-        /// 
-        /// &gt; **NOTE:**   The default value is delete_all.
         /// </summary>
         [Input("backupRetainMode")]
         public Input<string>? BackupRetainMode { get; set; }
 
         /// <summary>
-        /// The product code of the OceanBase cluster._oceanbasepre_public_cn: Domestic station cloud database package Year-to-month package._oceanbasepost_public_cn: The domestic station cloud database is paid by the hour._obpre_public_intl: International Station Cloud Database Package Monthly Package.
+        /// (String) The product code of the OceanBase cluster._oceanbasepre_public_cn: Domestic station cloud database package Year-to-month package._oceanbasepost_public_cn: The domestic station cloud database is paid by the hour._obpre_public_intl: International Station Cloud Database Package Monthly Package.
         /// </summary>
         [Input("commodityCode")]
         public Input<string>? CommodityCode { get; set; }
 
         /// <summary>
-        /// The number of CPU cores of the cluster.
+        /// (Computed, Int, Available since v1.230.0) The number of CPU cores of the cluster.
         /// </summary>
         [Input("cpu")]
         public Input<int>? Cpu { get; set; }
 
         /// <summary>
-        /// Cpu architecture, x86, arm. If no, the default value is x86
+        /// The CPU architecture. If not specified, the default value is `X86`. Valid values: `ARM`, `X86`.
         /// </summary>
         [Input("cpuArch")]
         public Input<string>? CpuArch { get; set; }
 
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -581,7 +568,7 @@ namespace Pulumi.AliCloud.Ocean
         public Input<int>? DiskSize { get; set; }
 
         /// <summary>
-        /// The storage type of the cluster. Effective only in the standard cluster version (cloud disk).
+        /// The storage type of the cluster. Effective only in the standard cluster version (cloud disk). Valid values: `CloudEssdPl1`, `CloudEssdPl0`.
         /// 
         /// Two types are currently supported:
         /// - cloud_essd_pl1: cloud disk ESSD pl1.
@@ -644,8 +631,8 @@ namespace Pulumi.AliCloud.Ocean
 
         /// <summary>
         /// The payment method of the instance. Value range:
-        /// - Subscription: Package year and month. When you select this type of payment method, you must make sure that your account supports balance payment or credit payment. Otherwise, an InvalidPayMethod error message will be returned.
-        /// - PayAsYouGo (default): Pay-as-you-go (default hourly billing).
+        /// - `Subscription`: Package year and month. When you select this type of payment method, you must make sure that your account supports balance payment or credit payment. Otherwise, an InvalidPayMethod error message will be returned.
+        /// - `PayAsYouGo` (default): Pay-as-you-go (default hourly billing).
         /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
@@ -661,7 +648,7 @@ namespace Pulumi.AliCloud.Ocean
         /// 
         /// Package year and Month value range: Month.
         /// 
-        /// Default value: Month of the package, which is billed by volume. The default period is Hour.
+        /// Default value: `Month` of the package, which is billed by volume. The default period is Hour. Valid values: `Month`, `Hour`.
         /// </summary>
         [Input("periodUnit")]
         public Input<string>? PeriodUnit { get; set; }
@@ -685,13 +672,13 @@ namespace Pulumi.AliCloud.Ocean
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// Series of OceanBase cluster instances-normal (default): Standard cluster version (cloud disk)-normal_SSD: Standard cluster version (local disk)-history: history Library cluster version.
+        /// The series of the OceanBase cluster instances. Valid values: `Normal`, `NormalSsd`, `History`, `NormalKv`, `NormalHg`.
         /// </summary>
         [Input("series")]
         public Input<string>? Series { get; set; }
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

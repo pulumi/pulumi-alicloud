@@ -48,7 +48,7 @@ namespace Pulumi.AliCloud.Ram
     /// RAM Security Preference can be imported using the id, e.g.
     /// 
     /// ```sh
-    /// $ terraform import alicloud_ram_security_preference.example 
+    /// $ terraform import alicloud_ram_security_preference.example
     /// ```
     /// </summary>
     [AliCloudResourceType("alicloud:ram/securityPreference:SecurityPreference")]
@@ -95,6 +95,12 @@ namespace Pulumi.AliCloud.Ram
         public Output<bool> AllowUserToManagePersonalDingTalk { get; private set; } = null!;
 
         /// <summary>
+        /// Whether to allow RAM users to manage their own service credentials (API keys). Valid values:
+        /// </summary>
+        [Output("allowUserToManageServiceCredentials")]
+        public Output<bool> AllowUserToManageServiceCredentials { get; private set; } = null!;
+
+        /// <summary>
         /// Whether to save the verification status of a RAM user after logging in using multi-factor authentication. The validity period is 7 days. Value:
         /// - true: Allow.
         /// - false (default): Not allowed.
@@ -124,8 +130,8 @@ namespace Pulumi.AliCloud.Ram
 
         /// <summary>
         /// The validity period of the logon session of RAM users.
-        /// Valid values: 1 to 24. Unit: hours.
-        /// Default value: 6.
+        /// Valid values: `1` to `24`. Unit: hours.
+        /// Default value: `6`.
         /// </summary>
         [Output("loginSessionDuration")]
         public Output<int> LoginSessionDuration { get; private set; } = null!;
@@ -256,6 +262,12 @@ namespace Pulumi.AliCloud.Ram
         public Input<bool>? AllowUserToManagePersonalDingTalk { get; set; }
 
         /// <summary>
+        /// Whether to allow RAM users to manage their own service credentials (API keys). Valid values:
+        /// </summary>
+        [Input("allowUserToManageServiceCredentials")]
+        public Input<bool>? AllowUserToManageServiceCredentials { get; set; }
+
+        /// <summary>
         /// Whether to save the verification status of a RAM user after logging in using multi-factor authentication. The validity period is 7 days. Value:
         /// - true: Allow.
         /// - false (default): Not allowed.
@@ -285,8 +297,8 @@ namespace Pulumi.AliCloud.Ram
 
         /// <summary>
         /// The validity period of the logon session of RAM users.
-        /// Valid values: 1 to 24. Unit: hours.
-        /// Default value: 6.
+        /// Valid values: `1` to `24`. Unit: hours.
+        /// Default value: `6`.
         /// </summary>
         [Input("loginSessionDuration")]
         public Input<int>? LoginSessionDuration { get; set; }
@@ -385,6 +397,12 @@ namespace Pulumi.AliCloud.Ram
         public Input<bool>? AllowUserToManagePersonalDingTalk { get; set; }
 
         /// <summary>
+        /// Whether to allow RAM users to manage their own service credentials (API keys). Valid values:
+        /// </summary>
+        [Input("allowUserToManageServiceCredentials")]
+        public Input<bool>? AllowUserToManageServiceCredentials { get; set; }
+
+        /// <summary>
         /// Whether to save the verification status of a RAM user after logging in using multi-factor authentication. The validity period is 7 days. Value:
         /// - true: Allow.
         /// - false (default): Not allowed.
@@ -414,8 +432,8 @@ namespace Pulumi.AliCloud.Ram
 
         /// <summary>
         /// The validity period of the logon session of RAM users.
-        /// Valid values: 1 to 24. Unit: hours.
-        /// Default value: 6.
+        /// Valid values: `1` to `24`. Unit: hours.
+        /// Default value: `6`.
         /// </summary>
         [Input("loginSessionDuration")]
         public Input<int>? LoginSessionDuration { get; set; }

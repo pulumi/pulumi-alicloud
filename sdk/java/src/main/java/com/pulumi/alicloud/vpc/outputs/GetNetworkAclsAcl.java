@@ -15,7 +15,7 @@ import java.util.Objects;
 @CustomType
 public final class GetNetworkAclsAcl {
     /**
-     * @return Description of network ACL information.
+     * @return (String) Description of the entry direction rule.
      * 
      */
     private String description;
@@ -25,7 +25,7 @@ public final class GetNetworkAclsAcl {
      */
     private List<GetNetworkAclsAclEgressAclEntry> egressAclEntries;
     /**
-     * @return The ID of the Network Acl.
+     * @return (String) The ID of the Network Acl.
      * 
      */
     private String id;
@@ -35,7 +35,7 @@ public final class GetNetworkAclsAcl {
      */
     private List<GetNetworkAclsAclIngressAclEntry> ingressAclEntries;
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     private String networkAclId;
@@ -50,7 +50,7 @@ public final class GetNetworkAclsAcl {
      */
     private List<GetNetworkAclsAclResource> resources;
     /**
-     * @return The state of the network ACL.
+     * @return The state of the network ACL. Valid values: `Available` and `Modifying`.
      * 
      */
     private String status;
@@ -62,7 +62,7 @@ public final class GetNetworkAclsAcl {
 
     private GetNetworkAclsAcl() {}
     /**
-     * @return Description of network ACL information.
+     * @return (String) Description of the entry direction rule.
      * 
      */
     public String description() {
@@ -76,7 +76,7 @@ public final class GetNetworkAclsAcl {
         return this.egressAclEntries;
     }
     /**
-     * @return The ID of the Network Acl.
+     * @return (String) The ID of the Network Acl.
      * 
      */
     public String id() {
@@ -90,7 +90,7 @@ public final class GetNetworkAclsAcl {
         return this.ingressAclEntries;
     }
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public String networkAclId() {
@@ -111,7 +111,7 @@ public final class GetNetworkAclsAcl {
         return this.resources;
     }
     /**
-     * @return The state of the network ACL.
+     * @return The state of the network ACL. Valid values: `Available` and `Modifying`.
      * 
      */
     public String status() {

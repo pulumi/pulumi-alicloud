@@ -66,7 +66,7 @@ class _EcsAutoSnapshotPolicyAttachmentState:
 
         :param pulumi.Input[_builtins.str] auto_snapshot_policy_id: The ID of the automatic snapshot policy that is applied to the cloud disk.
         :param pulumi.Input[_builtins.str] disk_id: The ID of the disk.
-        :param pulumi.Input[_builtins.str] region_id: (Available since v1.271.0) The ID of the region where the automatic snapshot policy and the cloud disk are located.
+        :param pulumi.Input[_builtins.str] region_id: (String, Available since v1.271.0) The ID of the region where the automatic snapshot policy and the cloud disk are located.
         """
         if auto_snapshot_policy_id is not None:
             pulumi.set(__self__, "auto_snapshot_policy_id", auto_snapshot_policy_id)
@@ -103,7 +103,7 @@ class _EcsAutoSnapshotPolicyAttachmentState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.271.0) The ID of the region where the automatic snapshot policy and the cloud disk are located.
+        (String, Available since v1.271.0) The ID of the region where the automatic snapshot policy and the cloud disk are located.
         """
         return pulumi.get(self, "region_id")
 
@@ -295,7 +295,7 @@ class EcsAutoSnapshotPolicyAttachment(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] auto_snapshot_policy_id: The ID of the automatic snapshot policy that is applied to the cloud disk.
         :param pulumi.Input[_builtins.str] disk_id: The ID of the disk.
-        :param pulumi.Input[_builtins.str] region_id: (Available since v1.271.0) The ID of the region where the automatic snapshot policy and the cloud disk are located.
+        :param pulumi.Input[_builtins.str] region_id: (String, Available since v1.271.0) The ID of the region where the automatic snapshot policy and the cloud disk are located.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -338,7 +338,7 @@ class EcsAutoSnapshotPolicyAttachment(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.271.0) The ID of the region where the automatic snapshot policy and the cloud disk are located.
+        (String, Available since v1.271.0) The ID of the region where the automatic snapshot policy and the cloud disk are located.
         """
         return pulumi.get(self, "region_id")
 

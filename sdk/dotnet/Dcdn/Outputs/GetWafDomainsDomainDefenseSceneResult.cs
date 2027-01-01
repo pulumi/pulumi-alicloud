@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Dcdn.Outputs
     public sealed class GetWafDomainsDomainDefenseSceneResult
     {
         /// <summary>
-        /// The type of protection policy.
+        /// (String) The type of protection policy.
         /// </summary>
         public readonly string DefenseScene;
         /// <summary>
-        /// The protection policy ID.
+        /// (String) The protection policy ID.
         /// </summary>
         public readonly string PolicyId;
 

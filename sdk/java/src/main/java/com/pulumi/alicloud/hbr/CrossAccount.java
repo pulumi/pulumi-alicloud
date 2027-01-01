@@ -35,6 +35,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
+ * import com.pulumi.alicloud.resourcemanager.ResourcemanagerFunctions;
+ * import com.pulumi.alicloud.resourcemanager.inputs.GetAccountsArgs;
  * import com.pulumi.alicloud.hbr.CrossAccount;
  * import com.pulumi.alicloud.hbr.CrossAccountArgs;
  * import java.util.ArrayList;
@@ -52,8 +54,11 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         final var config = ctx.config();
  *         final var name = config.get("name").orElse("terraform-example");
- *         var default_ = new CrossAccount("default", CrossAccountArgs.builder()
- *             .crossAccountUserId(1)
+ *         final var default = ResourcemanagerFunctions.getAccounts(GetAccountsArgs.builder()
+ *             .build());
+ * 
+ *         var defaultCrossAccount = new CrossAccount("defaultCrossAccount", CrossAccountArgs.builder()
+ *             .crossAccountUserId(default_.accounts()[0].id())
  *             .crossAccountRoleName(name)
  *             .alias(name)
  *             .build());
@@ -63,7 +68,9 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
- * 📚 Need more examples? VIEW MORE EXAMPLES
+ * Resource Directory Mode
+ * 
+ * The resource-directory mode does not require `crossAccountRoleName` or `alias`. The member account ID must belong to the configured resource directory.
  * 
  * ## Import
  * 
@@ -73,50 +80,70 @@ import javax.annotation.Nullable;
  * $ pulumi import alicloud:hbr/crossAccount:CrossAccount example &lt;cross_account_user_id&gt;:&lt;cross_account_role_name&gt;
  * ```
  * 
+ * For a resource-directory relationship, use `&lt;cross_account_user_id&gt;:` with the trailing colon preserved:
+ * 
+ * ```sh
+ * $ pulumi import alicloud:hbr/crossAccount:CrossAccount resource_directory &lt;cross_account_user_id&gt;:
+ * ```
+ * 
  */
 @ResourceType(type="alicloud:hbr/crossAccount:CrossAccount")
 public class CrossAccount extends com.pulumi.resources.CustomResource {
     /**
-     * Backup account alias
+     * Backup account alias. It is required when `crossAccountType` is `CROSS_ACCOUNT` and must not be set when `crossAccountType` is `CROSS_ACCOUNT_BY_RD`.
      * 
      */
     @Export(name="alias", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> alias;
 
     /**
-     * @return Backup account alias
+     * @return Backup account alias. It is required when `crossAccountType` is `CROSS_ACCOUNT` and must not be set when `crossAccountType` is `CROSS_ACCOUNT_BY_RD`.
      * 
      */
     public Output<Optional<String>> alias() {
         return Codegen.optional(this.alias);
     }
     /**
-     * Timestamp of the creation time
+     * (Int) Timestamp of the creation time
      * 
      */
     @Export(name="createTime", refs={Integer.class}, tree="[0]")
     private Output<Integer> createTime;
 
     /**
-     * @return Timestamp of the creation time
+     * @return (Int) Timestamp of the creation time
      * 
      */
     public Output<Integer> createTime() {
         return this.createTime;
     }
     /**
-     * The name of RAM role that the backup account authorizes the management account to manage its resources
+     * The name of the RAM role that the backup account authorizes the management account to manage its resources. It is required when `crossAccountType` is `CROSS_ACCOUNT` and must not be set when `crossAccountType` is `CROSS_ACCOUNT_BY_RD`.
      * 
      */
     @Export(name="crossAccountRoleName", refs={String.class}, tree="[0]")
     private Output<String> crossAccountRoleName;
 
     /**
-     * @return The name of RAM role that the backup account authorizes the management account to manage its resources
+     * @return The name of the RAM role that the backup account authorizes the management account to manage its resources. It is required when `crossAccountType` is `CROSS_ACCOUNT` and must not be set when `crossAccountType` is `CROSS_ACCOUNT_BY_RD`.
      * 
      */
     public Output<String> crossAccountRoleName() {
         return this.crossAccountRoleName;
+    }
+    /**
+     * The cross-account mode. Valid values: `CROSS_ACCOUNT` (RAM-role based) and `CROSS_ACCOUNT_BY_RD` (resource-directory based). Defaults to `CROSS_ACCOUNT`.
+     * 
+     */
+    @Export(name="crossAccountType", refs={String.class}, tree="[0]")
+    private Output<String> crossAccountType;
+
+    /**
+     * @return The cross-account mode. Valid values: `CROSS_ACCOUNT` (RAM-role based) and `CROSS_ACCOUNT_BY_RD` (resource-directory based). Defaults to `CROSS_ACCOUNT`.
+     * 
+     */
+    public Output<String> crossAccountType() {
+        return this.crossAccountType;
     }
     /**
      * The uid of the backup account.

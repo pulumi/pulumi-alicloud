@@ -24,6 +24,8 @@ import javax.annotation.Nullable;
  * 
  * &gt; **NOTE:** Available since v1.82.0.
  * 
+ * &gt; **NOTE:** The default resource group cannot be deleted. Before deleting another resource group, move or delete its cloud resources; this resource does not clean them up automatically. Deletion is asynchronous, so a successful Terraform destroy does not mean the service has permanently removed the group. See [Delete a resource group](https://www.alibabacloud.com/help/en/resource-management/resource-group/user-guide/delete-a-resource-group).
+ * 
  * ## Example Usage
  * 
  * Basic Usage
@@ -76,14 +78,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:resourcemanager/resourceGroup:ResourceGroup")
 public class ResourceGroup extends com.pulumi.resources.CustomResource {
     /**
-     * The ID of the Alibaba Cloud account to which the resource group belongs.
+     * (String) The ID of the Alibaba Cloud account to which the resource group belongs.
      * 
      */
     @Export(name="accountId", refs={String.class}, tree="[0]")
     private Output<String> accountId;
 
     /**
-     * @return The ID of the Alibaba Cloud account to which the resource group belongs.
+     * @return (String) The ID of the Alibaba Cloud account to which the resource group belongs.
      * 
      */
     public Output<String> accountId() {
@@ -104,7 +106,7 @@ public class ResourceGroup extends com.pulumi.resources.CustomResource {
         return this.displayName;
     }
     /**
-     * Field `name` has been deprecated from provider version 1.114.0. New field `resourceGroupName` instead.
+     * Field `name` has been deprecated from provider version 1.114.0. Use `resourceGroupName` instead. This argument conflicts with `resourceGroupName`; one of them is required when creating a resource group.
      * 
      * @deprecated Field `name` has been deprecated from provider version 1.114.0. New field `resourceGroupName` instead.
      * 
@@ -114,49 +116,49 @@ public class ResourceGroup extends com.pulumi.resources.CustomResource {
     private Output<String> name;
 
     /**
-     * @return Field `name` has been deprecated from provider version 1.114.0. New field `resourceGroupName` instead.
+     * @return Field `name` has been deprecated from provider version 1.114.0. Use `resourceGroupName` instead. This argument conflicts with `resourceGroupName`; one of them is required when creating a resource group.
      * 
      */
     public Output<String> name() {
         return this.name;
     }
     /**
-     * The status of the resource group in all regions.
+     * The status of the resource group in all regions. See `regionStatuses` below.
      * 
      */
     @Export(name="regionStatuses", refs={List.class,ResourceGroupRegionStatus.class}, tree="[0,1]")
     private Output<List<ResourceGroupRegionStatus>> regionStatuses;
 
     /**
-     * @return The status of the resource group in all regions.
+     * @return The status of the resource group in all regions. See `regionStatuses` below.
      * 
      */
     public Output<List<ResourceGroupRegionStatus>> regionStatuses() {
         return this.regionStatuses;
     }
     /**
-     * The unique identifier of the resource group. The identifier must be 3 to 50 characters in length and can contain letters, digits, and hyphens (-). The identifier must start with a letter.
+     * The unique identifier of the resource group. Specify exactly one of `resourceGroupName` and the deprecated `name` when creating a resource group; the arguments conflict with each other. Use `resourceGroupName` for new configurations. The identifier must be 2 to 50 characters in length and can contain letters, digits, and hyphens (-). The identifier must start with a letter.
      * 
      */
     @Export(name="resourceGroupName", refs={String.class}, tree="[0]")
     private Output<String> resourceGroupName;
 
     /**
-     * @return The unique identifier of the resource group. The identifier must be 3 to 50 characters in length and can contain letters, digits, and hyphens (-). The identifier must start with a letter.
+     * @return The unique identifier of the resource group. Specify exactly one of `resourceGroupName` and the deprecated `name` when creating a resource group; the arguments conflict with each other. Use `resourceGroupName` for new configurations. The identifier must be 2 to 50 characters in length and can contain letters, digits, and hyphens (-). The identifier must start with a letter.
      * 
      */
     public Output<String> resourceGroupName() {
         return this.resourceGroupName;
     }
     /**
-     * The status of the resource group.
+     * (String) The status of the resource group.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource group.
+     * @return (String) The status of the resource group.
      * 
      */
     public Output<String> status() {

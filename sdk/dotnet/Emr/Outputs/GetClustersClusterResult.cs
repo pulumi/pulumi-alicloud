@@ -18,19 +18,19 @@ namespace Pulumi.AliCloud.Emr.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetClustersClusterAccessInfoResult> AccessInfos;
         /// <summary>
-        /// Whether flexible expansion is allowed.
+        /// (Bool) Whether flexible expansion is allowed.
         /// </summary>
         public readonly bool AutoScalingAllowed;
         /// <summary>
-        /// Whether to allow expansion by load.
+        /// (Bool) Whether to allow expansion by load.
         /// </summary>
         public readonly bool AutoScalingByLoadAllowed;
         /// <summary>
-        /// Whether to enable elastic expansion.
+        /// (Bool) Whether to enable elastic expansion.
         /// </summary>
         public readonly bool AutoScalingEnable;
         /// <summary>
-        /// Whether to allow the use of elastic scaling bidding instances.
+        /// (Bool) Whether to allow the use of elastic scaling bidding instances.
         /// </summary>
         public readonly bool AutoScalingSpotWithLimitAllowed;
         /// <summary>
@@ -38,48 +38,51 @@ namespace Pulumi.AliCloud.Emr.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetClustersClusterBootstrapActionListResult> BootstrapActionLists;
         /// <summary>
-        /// The result of the boot operation.
+        /// (Bool) The result of the boot operation.
         /// </summary>
         public readonly bool BootstrapFailed;
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The ID of the associated cluster.
         /// </summary>
         public readonly string ClusterId;
         /// <summary>
-        /// The ClusterName.
+        /// The cluster name.
         /// </summary>
         public readonly string ClusterName;
         /// <summary>
-        /// Cluster tag, no need to pay attention.
+        /// (String) Cluster tag, no need to pay attention.
         /// </summary>
         public readonly string CreateResource;
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) Creation time.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// How to create a cluster.
+        /// How to create a cluster. Valid values: `ON-DEMAND`, `MANUAL`.
         /// </summary>
         public readonly string CreateType;
         /// <summary>
-        /// The hosting type of the cluster.
+        /// The hosting type of the cluster. Valid values: `HALF_MANAGED`, `MANAGED`.
         /// </summary>
         public readonly string DepositType;
         /// <summary>
-        /// High security cluster.
+        /// (Bool) High security cluster.
         /// </summary>
         public readonly bool EasEnable;
         /// <summary>
-        /// The expiration time of the cluster.
+        /// (String) Timeout time.
         /// </summary>
         public readonly string ExpiredTime;
         /// <summary>
-        /// Additional information for Stack.
+        /// (String) Additional information for Stack.
         /// </summary>
         public readonly string ExtraInfo;
+        /// <summary>
+        /// (Bool) Whether the cluster has an uncompleted order.
+        /// </summary>
         public readonly bool HasUncompletedOrder;
         /// <summary>
-        /// High availability cluster.
+        /// (Bool) High availability cluster.
         /// </summary>
         public readonly bool HighAvailabilityEnable;
         /// <summary>
@@ -90,33 +93,36 @@ namespace Pulumi.AliCloud.Emr.Outputs
         /// Machine pool information.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetClustersClusterHostPoolInfoResult> HostPoolInfos;
+        /// <summary>
+        /// (String) The ID of the Cluster.
+        /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ID of the image used to create the cluster.
+        /// (String) The ID of the image used to create the cluster.
         /// </summary>
         public readonly string ImageId;
         /// <summary>
-        /// Whether to use Hive local Metabase.
+        /// (Bool) Whether to use Hive local Metabase.
         /// </summary>
         public readonly bool LocalMetaDb;
         /// <summary>
-        /// The host type of the cluster. The default is ECS.
+        /// The host type of the cluster. The default is ECS. Valid values: `DOCKER`, `ECS`, `PYHSICAL_MACHINE`, `ECS_FROM_ECM_HOSTPOOL`.
         /// </summary>
         public readonly string MachineType;
         /// <summary>
-        /// Metadata type:
+        /// (String) Metadata type.
         /// </summary>
         public readonly string MetaStoreType;
         /// <summary>
-        /// Cluster network type.
+        /// (String) Cluster network type.
         /// </summary>
         public readonly string NetType;
         /// <summary>
-        /// The payment type of the resource.
+        /// (String) The payment type of the resource.
         /// </summary>
         public readonly string PaymentType;
         /// <summary>
-        /// The package year and month time of the machine group. The Valid Values : `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`.
+        /// (String) Package year and month time (days).
         /// </summary>
         public readonly int Period;
         /// <summary>
@@ -124,19 +130,19 @@ namespace Pulumi.AliCloud.Emr.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetClustersClusterRelateClusterInfoResult> RelateClusterInfos;
         /// <summary>
-        /// Whether to allow disk expansion:
+        /// (Bool) Whether to allow disk expansion.
         /// </summary>
         public readonly bool ResizeDiskEnable;
         /// <summary>
-        /// The time (in seconds) that has been running.
+        /// (Int) The time (in seconds) that has been running.
         /// </summary>
         public readonly int RunningTime;
         /// <summary>
-        /// The ID of the security group.
+        /// (String) The ID of the security group.
         /// </summary>
         public readonly string SecurityGroupId;
         /// <summary>
-        /// The name of the security group.
+        /// (String) The name of the security group.
         /// </summary>
         public readonly string SecurityGroupName;
         /// <summary>
@@ -144,31 +150,31 @@ namespace Pulumi.AliCloud.Emr.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetClustersClusterSoftwareInfoResult> SoftwareInfos;
         /// <summary>
-        /// Cluster startup time.
+        /// (String) Cluster startup time.
         /// </summary>
         public readonly string StartTime;
         /// <summary>
-        /// The cluster status.
+        /// (String) The status of the associated cluster.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// Cluster stop time.
+        /// (String) Cluster stop time.
         /// </summary>
         public readonly string StopTime;
         /// <summary>
-        /// A mapping of tags to assign to the resource.
+        /// (Map) A mapping of tags to assign to the resource.
         /// </summary>
         public readonly ImmutableDictionary<string, string> Tags;
         /// <summary>
-        /// Disk type.
+        /// (String) Disk type.
         /// </summary>
         public readonly string Type;
         /// <summary>
-        /// The EMR permission name used.
+        /// (String) The EMR permission name used.
         /// </summary>
         public readonly string UserDefinedEmrEcsRole;
         /// <summary>
-        /// The user ID.
+        /// (String) The user ID.
         /// </summary>
         public readonly string UserId;
         /// <summary>
@@ -176,11 +182,11 @@ namespace Pulumi.AliCloud.Emr.Outputs
         /// </summary>
         public readonly string VpcId;
         /// <summary>
-        /// The vswitch id.
+        /// (String) The vswitch id.
         /// </summary>
         public readonly string VswitchId;
         /// <summary>
-        /// The zone ID.
+        /// (String) The zone ID.
         /// </summary>
         public readonly string ZoneId;
 

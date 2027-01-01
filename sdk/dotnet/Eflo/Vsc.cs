@@ -68,7 +68,7 @@ namespace Pulumi.AliCloud.Eflo
         public Output<string> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the Vsc.
+        /// (String) The status of the Vsc.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -194,7 +194,7 @@ namespace Pulumi.AliCloud.Eflo
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The status of the Vsc.
+        /// (String) The status of the Vsc.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

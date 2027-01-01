@@ -10,13 +10,29 @@ import java.util.Objects;
 
 @CustomType
 public final class GetAclsAclEntryList {
+    /**
+     * @return (String) The comment of the entry.
+     * 
+     */
     private String comment;
+    /**
+     * @return (String) An IP address or CIDR block.
+     * 
+     */
     private String entry;
 
     private GetAclsAclEntryList() {}
+    /**
+     * @return (String) The comment of the entry.
+     * 
+     */
     public String comment() {
         return this.comment;
     }
+    /**
+     * @return (String) An IP address or CIDR block.
+     * 
+     */
     public String entry() {
         return this.entry;
     }

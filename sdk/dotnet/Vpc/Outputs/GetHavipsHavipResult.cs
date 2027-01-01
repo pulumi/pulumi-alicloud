@@ -14,47 +14,47 @@ namespace Pulumi.AliCloud.Vpc.Outputs
     public sealed class GetHavipsHavipResult
     {
         /// <summary>
-        /// EIP bound to HaVip.
+        /// (List) EIP bound to HaVip.
         /// </summary>
         public readonly ImmutableArray<string> AssociatedEipAddresses;
         /// <summary>
-        /// An ECS instance that is bound to HaVip.
+        /// (List) An ECS instance that is bound to HaVip.
         /// </summary>
         public readonly ImmutableArray<string> AssociatedInstances;
         /// <summary>
-        /// Dependence of a HaVip instance.
+        /// (String) Dependence of a HaVip instance.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The  ID of the resource.
+        /// (String) The  ID of the resource.
         /// </summary>
         public readonly string HavipId;
         /// <summary>
-        /// The name of the HaVip instance.
+        /// (String) The name of the HaVip instance.
         /// </summary>
         public readonly string HavipName;
         /// <summary>
-        /// The ID of the Ha Vip.
+        /// (String) The ID of the Ha Vip.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// IP address of private network.
+        /// (String) IP address of private network.
         /// </summary>
         public readonly string IpAddress;
         /// <summary>
-        /// The primary instance ID bound to HaVip.
+        /// (String) The primary instance ID bound to HaVip.
         /// </summary>
         public readonly string MasterInstanceId;
         /// <summary>
-        /// The status.
+        /// The status of HaVip instance. Valid value: `Available`, `InUse` and `Pending`. Valid values: `Available`, `InUse`, `Pending`.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The VPC ID to which the HaVip instance belongs.
+        /// (String) The VPC ID to which the HaVip instance belongs.
         /// </summary>
         public readonly string VpcId;
         /// <summary>
-        /// The vswitch id.
+        /// (String) The vswitch id.
         /// </summary>
         public readonly string VswitchId;
 

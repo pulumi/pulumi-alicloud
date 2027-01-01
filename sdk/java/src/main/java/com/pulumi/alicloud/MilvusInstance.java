@@ -190,28 +190,31 @@ public class MilvusInstance extends com.pulumi.resources.CustomResource {
         return this.components;
     }
     /**
-     * User-defined configuration
+     * The user-defined configuration of the instance, in YAML format. For example:
      * 
      */
     @Export(name="configuration", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> configuration;
 
     /**
-     * @return User-defined configuration
+     * @return {{% examples %}}
+     * The user-defined configuration of the instance, in YAML format. For example:
+     * 
+     * {{% /examples %}}
      * 
      */
     public Output<Optional<String>> configuration() {
         return Codegen.optional(this.configuration);
     }
     /**
-     * Instance creation time.
+     * (String) Instance creation time.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return Instance creation time.
+     * @return (String) Instance creation time.
      * 
      */
     public Output<String> createTime() {
@@ -260,14 +263,14 @@ public class MilvusInstance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.encrypted);
     }
     /**
-     * (Available since v1.294.0) The expiration time of the instance, which is returned by the package year and month cluster.
+     * (String, Available since v1.294.0) The expiration time of the instance, which is returned by the package year and month cluster.
      * 
      */
     @Export(name="expireTime", refs={String.class}, tree="[0]")
     private Output<String> expireTime;
 
     /**
-     * @return (Available since v1.294.0) The expiration time of the instance, which is returned by the package year and month cluster.
+     * @return (String, Available since v1.294.0) The expiration time of the instance, which is returned by the package year and month cluster.
      * 
      */
     public Output<String> expireTime() {
@@ -344,32 +347,32 @@ public class MilvusInstance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.loadReplicas);
     }
     /**
-     * Availability Zone mode. The default Single.
-     * - Single: Single zone.
-     * - Two: Dual Availability Zones.
+     * Availability zone mode. Supported values:
+     * - `Single`: Single zone (default).
+     * - `Two`: Dual availability zones.
      * 
      */
     @Export(name="multiZoneMode", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> multiZoneMode;
 
     /**
-     * @return Availability Zone mode. The default Single.
-     * - Single: Single zone.
-     * - Two: Dual Availability Zones.
+     * @return Availability zone mode. Supported values:
+     * - `Single`: Single zone (default).
+     * - `Two`: Dual availability zones.
      * 
      */
     public Output<Optional<String>> multiZoneMode() {
         return Codegen.optional(this.multiZoneMode);
     }
     /**
-     * (Available since v1.294.0) Alibaba Cloud Order Number.
+     * (String, Available since v1.294.0) Alibaba Cloud Order Number.
      * 
      */
     @Export(name="orderId", refs={String.class}, tree="[0]")
     private Output<String> orderId;
 
     /**
-     * @return (Available since v1.294.0) Alibaba Cloud Order Number.
+     * @return (String, Available since v1.294.0) Alibaba Cloud Order Number.
      * 
      */
     public Output<String> orderId() {
@@ -395,10 +398,6 @@ public class MilvusInstance extends com.pulumi.resources.CustomResource {
     }
     /**
      * Paid unit , Enumeration value:
-     * - Month: Month
-     * - Year: Year
-     * 
-     * &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
      * 
      */
     @Export(name="paymentDurationUnit", refs={String.class}, tree="[0]")
@@ -406,28 +405,24 @@ public class MilvusInstance extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Paid unit , Enumeration value:
-     * - Month: Month
-     * - Year: Year
-     * 
-     * &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
      * 
      */
     public Output<Optional<String>> paymentDurationUnit() {
         return Codegen.optional(this.paymentDurationUnit);
     }
     /**
-     * Payment Type ,Enumeration value:
-     * - PayAsYouGo: Pay by volume
-     * - Subscription: Package year package month
+     * Payment type. Supported values:
+     * - `PayAsYouGo`: Pay-as-you-go.
+     * - `Subscription`: Subscription (monthly or yearly).
      * 
      */
     @Export(name="paymentType", refs={String.class}, tree="[0]")
     private Output<String> paymentType;
 
     /**
-     * @return Payment Type ,Enumeration value:
-     * - PayAsYouGo: Pay by volume
-     * - Subscription: Package year package month
+     * @return Payment type. Supported values:
+     * - `PayAsYouGo`: Pay-as-you-go.
+     * - `Subscription`: Subscription (monthly or yearly).
      * 
      */
     public Output<String> paymentType() {
@@ -448,14 +443,14 @@ public class MilvusInstance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.promotionNo);
     }
     /**
-     * The regionId.
+     * (String) The regionId.
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return The regionId.
+     * @return (String) The regionId.
      * 
      */
     public Output<String> regionId() {
@@ -476,42 +471,42 @@ public class MilvusInstance extends com.pulumi.resources.CustomResource {
         return this.resourceGroupId;
     }
     /**
-     * (Available since v1.294.0) Instance running time.
+     * (Int, Available since v1.294.0) Instance running time.
      * 
      */
     @Export(name="runningTime", refs={Integer.class}, tree="[0]")
     private Output<Integer> runningTime;
 
     /**
-     * @return (Available since v1.294.0) Instance running time.
+     * @return (Int, Available since v1.294.0) Instance running time.
      * 
      */
     public Output<Integer> runningTime() {
         return this.runningTime;
     }
     /**
-     * (Available since v1.294.0) Configured Security Group id.
+     * (List, Available since v1.294.0) Configured Security Group id.
      * 
      */
     @Export(name="securityGroupIds", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> securityGroupIds;
 
     /**
-     * @return (Available since v1.294.0) Configured Security Group id.
+     * @return (List, Available since v1.294.0) Configured Security Group id.
      * 
      */
     public Output<List<String>> securityGroupIds() {
         return this.securityGroupIds;
     }
     /**
-     * Instance status.
+     * (String) Instance status.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Instance status.
+     * @return (String) Instance status.
      * 
      */
     public Output<String> status() {

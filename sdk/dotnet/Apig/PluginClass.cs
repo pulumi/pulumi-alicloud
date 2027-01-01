@@ -75,7 +75,7 @@ namespace Pulumi.AliCloud.Apig
         public Output<string> Description { get; private set; } = null!;
 
         /// <summary>
-        /// The document of the plugin class, which describes the functions and usage of the plugin in detail.
+        /// (String) The document of the plugin class, which describes the functions and usage of the plugin in detail.
         /// </summary>
         [Output("document")]
         public Output<string> Document { get; private set; } = null!;
@@ -103,7 +103,7 @@ namespace Pulumi.AliCloud.Apig
         public Output<string> PluginClassName { get; private set; } = null!;
 
         /// <summary>
-        /// The publish status of the plugin class. Only a plugin class in the `Success` status can be installed. Valid values:
+        /// (String) The publish status of the plugin class. Only a plugin class in the `Success` status can be installed. Valid values:
         /// - `Success`: The plugin class is published successfully.
         /// - `Failed`: The plugin class fails to be published.
         /// - `Publishing`: The plugin class is being published.
@@ -118,7 +118,7 @@ namespace Pulumi.AliCloud.Apig
         public Output<string?> SupportedMinGatewayVersion { get; private set; } = null!;
 
         /// <summary>
-        /// The type of the plugin class. Valid values:
+        /// (String) The type of the plugin class. Valid values:
         /// - `Auth`: The authentication and authorization plugin.
         /// - `FlowControl`: The traffic control plugin.
         /// - `FlowObservation`: The traffic observation plugin.
@@ -284,7 +284,7 @@ namespace Pulumi.AliCloud.Apig
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The document of the plugin class, which describes the functions and usage of the plugin in detail.
+        /// (String) The document of the plugin class, which describes the functions and usage of the plugin in detail.
         /// </summary>
         [Input("document")]
         public Input<string>? Document { get; set; }
@@ -312,7 +312,7 @@ namespace Pulumi.AliCloud.Apig
         public Input<string>? PluginClassName { get; set; }
 
         /// <summary>
-        /// The publish status of the plugin class. Only a plugin class in the `Success` status can be installed. Valid values:
+        /// (String) The publish status of the plugin class. Only a plugin class in the `Success` status can be installed. Valid values:
         /// - `Success`: The plugin class is published successfully.
         /// - `Failed`: The plugin class fails to be published.
         /// - `Publishing`: The plugin class is being published.
@@ -327,7 +327,7 @@ namespace Pulumi.AliCloud.Apig
         public Input<string>? SupportedMinGatewayVersion { get; set; }
 
         /// <summary>
-        /// The type of the plugin class. Valid values:
+        /// (String) The type of the plugin class. Valid values:
         /// - `Auth`: The authentication and authorization plugin.
         /// - `FlowControl`: The traffic control plugin.
         /// - `FlowObservation`: The traffic observation plugin.

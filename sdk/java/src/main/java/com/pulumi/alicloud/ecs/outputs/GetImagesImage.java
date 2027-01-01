@@ -22,22 +22,22 @@ public final class GetImagesImage {
      */
     private String architecture;
     /**
-     * @return The creation time.
+     * @return (String) The creation time.
      * 
      */
     private String creationTime;
     /**
-     * @return The description of the image.
+     * @return (String) The description of the image.
      * 
      */
     private String description;
     /**
-     * @return A `diskDeviceMappings` block as defined below. Description of the system with disks and snapshots under the image.
+     * @return A list of disk device mappings.
      * 
      */
     private List<GetImagesImageDiskDeviceMapping> diskDeviceMappings;
     /**
-     * @return The ID of the image.
+     * @return (String) The ID of the image.
      * 
      */
     private String id;
@@ -47,19 +47,27 @@ public final class GetImagesImage {
      */
     private String imageId;
     /**
-     * @return The alias of the image owner.
+     * @return (String) The alias of the image owner.
      * 
      */
     private String imageOwnerAlias;
     /**
-     * @return Version of the image.
+     * @return (String) Version of the image.
      * 
      */
     private String imageVersion;
+    /**
+     * @return (Bool) Whether the image is copied.
+     * 
+     */
     private Boolean isCopied;
+    /**
+     * @return (String) Whether the image is shared by the current user.
+     * 
+     */
     private String isSelfShared;
     /**
-     * @return Whether the user has subscribed to the terms of service for the image product corresponding to the ProductCode.
+     * @return (Bool) Whether the user has subscribed to the terms of service for the image product corresponding to the ProductCode.
      * 
      */
     private Boolean isSubscribed;
@@ -68,14 +76,18 @@ public final class GetImagesImage {
      * 
      */
     private Boolean isSupportIoOptimized;
+    /**
+     * @return (String) The name of the image.
+     * 
+     */
     private String name;
     /**
-     * @return The display Chinese name of the OS.
+     * @return (String) The display Chinese name of the OS.
      * 
      */
     private String osName;
     /**
-     * @return The english name of the OS.
+     * @return (String) The english name of the OS.
      * 
      */
     private String osNameEn;
@@ -84,22 +96,30 @@ public final class GetImagesImage {
      * 
      */
     private String osType;
+    /**
+     * @return (String) The platform of the image.
+     * 
+     */
     private String platform;
     /**
-     * @return The product code of the image on the image market.
+     * @return (String) The product code of the image on the image market.
      * 
      */
     private String productCode;
     /**
-     * @return Progress of image creation, presented in percentages.
+     * @return (String) Progress of image creation, presented in percentages.
      * 
      */
     private String progress;
     /**
-     * @return The size of the created disk.
+     * @return (String) The size of the created disk.
      * 
      */
     private Integer size;
+    /**
+     * @return (String) The state of the image.
+     * 
+     */
     private String state;
     /**
      * @return The status of the image. The following values are available, Separate multiple parameter values by using commas (,). Default value: `Available`. Valid values:
@@ -132,28 +152,28 @@ public final class GetImagesImage {
         return this.architecture;
     }
     /**
-     * @return The creation time.
+     * @return (String) The creation time.
      * 
      */
     public String creationTime() {
         return this.creationTime;
     }
     /**
-     * @return The description of the image.
+     * @return (String) The description of the image.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return A `diskDeviceMappings` block as defined below. Description of the system with disks and snapshots under the image.
+     * @return A list of disk device mappings.
      * 
      */
     public List<GetImagesImageDiskDeviceMapping> diskDeviceMappings() {
         return this.diskDeviceMappings;
     }
     /**
-     * @return The ID of the image.
+     * @return (String) The ID of the image.
      * 
      */
     public String id() {
@@ -167,27 +187,35 @@ public final class GetImagesImage {
         return this.imageId;
     }
     /**
-     * @return The alias of the image owner.
+     * @return (String) The alias of the image owner.
      * 
      */
     public String imageOwnerAlias() {
         return this.imageOwnerAlias;
     }
     /**
-     * @return Version of the image.
+     * @return (String) Version of the image.
      * 
      */
     public String imageVersion() {
         return this.imageVersion;
     }
+    /**
+     * @return (Bool) Whether the image is copied.
+     * 
+     */
     public Boolean isCopied() {
         return this.isCopied;
     }
+    /**
+     * @return (String) Whether the image is shared by the current user.
+     * 
+     */
     public String isSelfShared() {
         return this.isSelfShared;
     }
     /**
-     * @return Whether the user has subscribed to the terms of service for the image product corresponding to the ProductCode.
+     * @return (Bool) Whether the user has subscribed to the terms of service for the image product corresponding to the ProductCode.
      * 
      */
     public Boolean isSubscribed() {
@@ -200,18 +228,22 @@ public final class GetImagesImage {
     public Boolean isSupportIoOptimized() {
         return this.isSupportIoOptimized;
     }
+    /**
+     * @return (String) The name of the image.
+     * 
+     */
     public String name() {
         return this.name;
     }
     /**
-     * @return The display Chinese name of the OS.
+     * @return (String) The display Chinese name of the OS.
      * 
      */
     public String osName() {
         return this.osName;
     }
     /**
-     * @return The english name of the OS.
+     * @return (String) The english name of the OS.
      * 
      */
     public String osNameEn() {
@@ -224,30 +256,38 @@ public final class GetImagesImage {
     public String osType() {
         return this.osType;
     }
+    /**
+     * @return (String) The platform of the image.
+     * 
+     */
     public String platform() {
         return this.platform;
     }
     /**
-     * @return The product code of the image on the image market.
+     * @return (String) The product code of the image on the image market.
      * 
      */
     public String productCode() {
         return this.productCode;
     }
     /**
-     * @return Progress of image creation, presented in percentages.
+     * @return (String) Progress of image creation, presented in percentages.
      * 
      */
     public String progress() {
         return this.progress;
     }
     /**
-     * @return The size of the created disk.
+     * @return (String) The size of the created disk.
      * 
      */
     public Integer size() {
         return this.size;
     }
+    /**
+     * @return (String) The state of the image.
+     * 
+     */
     public String state() {
         return this.state;
     }

@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides Auto Snapshot Policies available to the user.
  *
- * > **NOTE**: Available in v1.153.0+.
+ * > **NOTE:** Available since v1.153.0+.
  *
  * ## Example Usage
  *
@@ -67,23 +67,23 @@ export interface GetAutoSnapshotPoliciesResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of Auto Snapshot Policy names.
+     * (List) A list of Auto Snapshot Policy names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * A list of Auto Snapshot Policies. Each element contains the following attributes:
+     * A list of Auto Snapshot Policies.
      */
     readonly policies: outputs.nas.GetAutoSnapshotPoliciesPolicy[];
     /**
-     * The status of the automatic snapshot policy.
+     * (String) The status of the automatic snapshot policy.
      */
     readonly status?: string;
 }
 /**
  * This data source provides Auto Snapshot Policies available to the user.
  *
- * > **NOTE**: Available in v1.153.0+.
+ * > **NOTE:** Available since v1.153.0+.
  *
  * ## Example Usage
  *

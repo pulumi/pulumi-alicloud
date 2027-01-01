@@ -70,7 +70,7 @@ namespace Pulumi.AliCloud.ThreatDetection
     /// Threat Detection Check Config can be imported using the id, e.g.
     /// 
     /// ```sh
-    /// $ terraform import alicloud_threat_detection_check_config.example 
+    /// $ terraform import alicloud_threat_detection_check_config.example
     /// ```
     /// </summary>
     [AliCloudResourceType("alicloud:threatdetection/checkConfig:CheckConfig")]

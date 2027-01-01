@@ -34,7 +34,7 @@ class DhcpOptionsSetArgs:
         """
         The set of arguments for constructing a DhcpOptionsSet resource.
 
-        :param pulumi.Input[Sequence[pulumi.Input['DhcpOptionsSetAssociateVpcArgs']]] associate_vpcs: Field 'associate_vpcs' has been deprecated from provider version 1.153.0 and it will be removed in the future version. Please use the new resource 'alicloud_vpc_dhcp_options_set_attachment' to attach DhcpOptionsSet and Vpc. See `associate_vpcs` below.
+        :param pulumi.Input[Sequence[pulumi.Input['DhcpOptionsSetAssociateVpcArgs']]] associate_vpcs: Field `associate_vpcs` has been deprecated from provider version 1.153.0 and it will be removed in the future version. Please use the new resource `vpc.DhcpOptionsSetAttachment` to attach DhcpOptionsSet and Vpc. See `associate_vpcs` below.
         :param pulumi.Input[_builtins.str] dhcp_options_set_description: The description can be blank or contain 1 to 256 characters. It must start with a letter or Chinese character but cannot start with http:// or https://.
         :param pulumi.Input[_builtins.str] dhcp_options_set_name: The name of the DHCP options set.
                The name must be 1 to 128 characters in length and can contain letters, digits, underscores (_), and hyphens (-). It must start with a letter.
@@ -44,11 +44,11 @@ class DhcpOptionsSetArgs:
                If no IP address is specified, the Elastic Compute Service (ECS) instance uses the IP addresses 100.100.2.136 and 100.100.2.138, which are provided by Alibaba Cloud by default.
         :param pulumi.Input[_builtins.bool] dry_run: Whether to PreCheck only this request, value:
         :param pulumi.Input[_builtins.str] ipv6_lease_time: The lease time of the IPv6 DHCP option set.
-               When the lease time is set to hours: Unit: h. Value range: 24h ~ 1176h,87600h ~ 175200h. Default value: 87600h.
-               When the lease time is set to day: Unit: d. Value range: 1d ~ 49d,3650d ~ 7300d. Default value: 1d.
+               When the lease time is set to hours: Unit: h. Value range: 24h ~ 1176h,87600h ~ 175200h. Default value: `87600h`.
+               When the lease time is set to day: Unit: d. Value range: 1d ~ 49d,3650d ~ 7300d. Default value: `1d`.
         :param pulumi.Input[_builtins.str] lease_time: The lease time of the IPv4 addresses for the DHCP options set.
-               If you use hours as the unit, valid values are 24h to 1176h and 87600h to 175200h. Default value: 87600h.
-               If you use days as the unit, valid values are 1d to 49d and 3650d to 7300d. Default value: 3650d.
+               If you use hours as the unit, valid values are 24h to 1176h and 87600h to 175200h. Default value: `87600h`.
+               If you use days as the unit, valid values are 1d to 49d and 3650d to 7300d. Default value: `3650d`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the DHCP options set belongs.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Tags of the current resource.
         """
@@ -81,7 +81,7 @@ class DhcpOptionsSetArgs:
     @_utilities.deprecated("""Field 'associate_vpcs' has been deprecated from provider version 1.153.0. Field 'associate_vpcs' has been deprecated from provider version 1.153.0 and it will be removed in the future version. Please use the new resource 'alicloud_vpc_dhcp_options_set_attachment' to attach DhcpOptionsSet and Vpc.""")
     def associate_vpcs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['DhcpOptionsSetAssociateVpcArgs']]]]:
         """
-        Field 'associate_vpcs' has been deprecated from provider version 1.153.0 and it will be removed in the future version. Please use the new resource 'alicloud_vpc_dhcp_options_set_attachment' to attach DhcpOptionsSet and Vpc. See `associate_vpcs` below.
+        Field `associate_vpcs` has been deprecated from provider version 1.153.0 and it will be removed in the future version. Please use the new resource `vpc.DhcpOptionsSetAttachment` to attach DhcpOptionsSet and Vpc. See `associate_vpcs` below.
         """
         return pulumi.get(self, "associate_vpcs")
 
@@ -157,8 +157,8 @@ class DhcpOptionsSetArgs:
     def ipv6_lease_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The lease time of the IPv6 DHCP option set.
-        When the lease time is set to hours: Unit: h. Value range: 24h ~ 1176h,87600h ~ 175200h. Default value: 87600h.
-        When the lease time is set to day: Unit: d. Value range: 1d ~ 49d,3650d ~ 7300d. Default value: 1d.
+        When the lease time is set to hours: Unit: h. Value range: 24h ~ 1176h,87600h ~ 175200h. Default value: `87600h`.
+        When the lease time is set to day: Unit: d. Value range: 1d ~ 49d,3650d ~ 7300d. Default value: `1d`.
         """
         return pulumi.get(self, "ipv6_lease_time")
 
@@ -171,8 +171,8 @@ class DhcpOptionsSetArgs:
     def lease_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The lease time of the IPv4 addresses for the DHCP options set.
-        If you use hours as the unit, valid values are 24h to 1176h and 87600h to 175200h. Default value: 87600h.
-        If you use days as the unit, valid values are 1d to 49d and 3650d to 7300d. Default value: 3650d.
+        If you use hours as the unit, valid values are 24h to 1176h and 87600h to 175200h. Default value: `87600h`.
+        If you use days as the unit, valid values are 1d to 49d and 3650d to 7300d. Default value: `3650d`.
         """
         return pulumi.get(self, "lease_time")
 
@@ -223,7 +223,7 @@ class _DhcpOptionsSetState:
         """
         Input properties used for looking up and filtering DhcpOptionsSet resources.
 
-        :param pulumi.Input[Sequence[pulumi.Input['DhcpOptionsSetAssociateVpcArgs']]] associate_vpcs: Field 'associate_vpcs' has been deprecated from provider version 1.153.0 and it will be removed in the future version. Please use the new resource 'alicloud_vpc_dhcp_options_set_attachment' to attach DhcpOptionsSet and Vpc. See `associate_vpcs` below.
+        :param pulumi.Input[Sequence[pulumi.Input['DhcpOptionsSetAssociateVpcArgs']]] associate_vpcs: Field `associate_vpcs` has been deprecated from provider version 1.153.0 and it will be removed in the future version. Please use the new resource `vpc.DhcpOptionsSetAttachment` to attach DhcpOptionsSet and Vpc. See `associate_vpcs` below.
         :param pulumi.Input[_builtins.str] dhcp_options_set_description: The description can be blank or contain 1 to 256 characters. It must start with a letter or Chinese character but cannot start with http:// or https://.
         :param pulumi.Input[_builtins.str] dhcp_options_set_name: The name of the DHCP options set.
                The name must be 1 to 128 characters in length and can contain letters, digits, underscores (_), and hyphens (-). It must start with a letter.
@@ -233,14 +233,14 @@ class _DhcpOptionsSetState:
                If no IP address is specified, the Elastic Compute Service (ECS) instance uses the IP addresses 100.100.2.136 and 100.100.2.138, which are provided by Alibaba Cloud by default.
         :param pulumi.Input[_builtins.bool] dry_run: Whether to PreCheck only this request, value:
         :param pulumi.Input[_builtins.str] ipv6_lease_time: The lease time of the IPv6 DHCP option set.
-               When the lease time is set to hours: Unit: h. Value range: 24h ~ 1176h,87600h ~ 175200h. Default value: 87600h.
-               When the lease time is set to day: Unit: d. Value range: 1d ~ 49d,3650d ~ 7300d. Default value: 1d.
+               When the lease time is set to hours: Unit: h. Value range: 24h ~ 1176h,87600h ~ 175200h. Default value: `87600h`.
+               When the lease time is set to day: Unit: d. Value range: 1d ~ 49d,3650d ~ 7300d. Default value: `1d`.
         :param pulumi.Input[_builtins.str] lease_time: The lease time of the IPv4 addresses for the DHCP options set.
-               If you use hours as the unit, valid values are 24h to 1176h and 87600h to 175200h. Default value: 87600h.
-               If you use days as the unit, valid values are 1d to 49d and 3650d to 7300d. Default value: 3650d.
-        :param pulumi.Input[_builtins.int] owner_id: The ID of the account to which the DHCP options set belongs.
+               If you use hours as the unit, valid values are 24h to 1176h and 87600h to 175200h. Default value: `87600h`.
+               If you use days as the unit, valid values are 1d to 49d and 3650d to 7300d. Default value: `3650d`.
+        :param pulumi.Input[_builtins.int] owner_id: (Int) The ID of the account to which the DHCP options set belongs.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the DHCP options set belongs.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Tags of the current resource.
         """
         if associate_vpcs is not None:
@@ -276,7 +276,7 @@ class _DhcpOptionsSetState:
     @_utilities.deprecated("""Field 'associate_vpcs' has been deprecated from provider version 1.153.0. Field 'associate_vpcs' has been deprecated from provider version 1.153.0 and it will be removed in the future version. Please use the new resource 'alicloud_vpc_dhcp_options_set_attachment' to attach DhcpOptionsSet and Vpc.""")
     def associate_vpcs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['DhcpOptionsSetAssociateVpcArgs']]]]:
         """
-        Field 'associate_vpcs' has been deprecated from provider version 1.153.0 and it will be removed in the future version. Please use the new resource 'alicloud_vpc_dhcp_options_set_attachment' to attach DhcpOptionsSet and Vpc. See `associate_vpcs` below.
+        Field `associate_vpcs` has been deprecated from provider version 1.153.0 and it will be removed in the future version. Please use the new resource `vpc.DhcpOptionsSetAttachment` to attach DhcpOptionsSet and Vpc. See `associate_vpcs` below.
         """
         return pulumi.get(self, "associate_vpcs")
 
@@ -352,8 +352,8 @@ class _DhcpOptionsSetState:
     def ipv6_lease_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The lease time of the IPv6 DHCP option set.
-        When the lease time is set to hours: Unit: h. Value range: 24h ~ 1176h,87600h ~ 175200h. Default value: 87600h.
-        When the lease time is set to day: Unit: d. Value range: 1d ~ 49d,3650d ~ 7300d. Default value: 1d.
+        When the lease time is set to hours: Unit: h. Value range: 24h ~ 1176h,87600h ~ 175200h. Default value: `87600h`.
+        When the lease time is set to day: Unit: d. Value range: 1d ~ 49d,3650d ~ 7300d. Default value: `1d`.
         """
         return pulumi.get(self, "ipv6_lease_time")
 
@@ -366,8 +366,8 @@ class _DhcpOptionsSetState:
     def lease_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The lease time of the IPv4 addresses for the DHCP options set.
-        If you use hours as the unit, valid values are 24h to 1176h and 87600h to 175200h. Default value: 87600h.
-        If you use days as the unit, valid values are 1d to 49d and 3650d to 7300d. Default value: 3650d.
+        If you use hours as the unit, valid values are 24h to 1176h and 87600h to 175200h. Default value: `87600h`.
+        If you use days as the unit, valid values are 1d to 49d and 3650d to 7300d. Default value: `3650d`.
         """
         return pulumi.get(self, "lease_time")
 
@@ -379,7 +379,7 @@ class _DhcpOptionsSetState:
     @pulumi.getter(name="ownerId")
     def owner_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The ID of the account to which the DHCP options set belongs.
+        (Int) The ID of the account to which the DHCP options set belongs.
         """
         return pulumi.get(self, "owner_id")
 
@@ -403,7 +403,7 @@ class _DhcpOptionsSetState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -485,7 +485,7 @@ class DhcpOptionsSet(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['DhcpOptionsSetAssociateVpcArgs', 'DhcpOptionsSetAssociateVpcArgsDict', 'outputs.DhcpOptionsSetAssociateVpc']]]] associate_vpcs: Field 'associate_vpcs' has been deprecated from provider version 1.153.0 and it will be removed in the future version. Please use the new resource 'alicloud_vpc_dhcp_options_set_attachment' to attach DhcpOptionsSet and Vpc. See `associate_vpcs` below.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['DhcpOptionsSetAssociateVpcArgs', 'DhcpOptionsSetAssociateVpcArgsDict', 'outputs.DhcpOptionsSetAssociateVpc']]]] associate_vpcs: Field `associate_vpcs` has been deprecated from provider version 1.153.0 and it will be removed in the future version. Please use the new resource `vpc.DhcpOptionsSetAttachment` to attach DhcpOptionsSet and Vpc. See `associate_vpcs` below.
         :param pulumi.Input[_builtins.str] dhcp_options_set_description: The description can be blank or contain 1 to 256 characters. It must start with a letter or Chinese character but cannot start with http:// or https://.
         :param pulumi.Input[_builtins.str] dhcp_options_set_name: The name of the DHCP options set.
                The name must be 1 to 128 characters in length and can contain letters, digits, underscores (_), and hyphens (-). It must start with a letter.
@@ -495,11 +495,11 @@ class DhcpOptionsSet(pulumi.CustomResource):
                If no IP address is specified, the Elastic Compute Service (ECS) instance uses the IP addresses 100.100.2.136 and 100.100.2.138, which are provided by Alibaba Cloud by default.
         :param pulumi.Input[_builtins.bool] dry_run: Whether to PreCheck only this request, value:
         :param pulumi.Input[_builtins.str] ipv6_lease_time: The lease time of the IPv6 DHCP option set.
-               When the lease time is set to hours: Unit: h. Value range: 24h ~ 1176h,87600h ~ 175200h. Default value: 87600h.
-               When the lease time is set to day: Unit: d. Value range: 1d ~ 49d,3650d ~ 7300d. Default value: 1d.
+               When the lease time is set to hours: Unit: h. Value range: 24h ~ 1176h,87600h ~ 175200h. Default value: `87600h`.
+               When the lease time is set to day: Unit: d. Value range: 1d ~ 49d,3650d ~ 7300d. Default value: `1d`.
         :param pulumi.Input[_builtins.str] lease_time: The lease time of the IPv4 addresses for the DHCP options set.
-               If you use hours as the unit, valid values are 24h to 1176h and 87600h to 175200h. Default value: 87600h.
-               If you use days as the unit, valid values are 1d to 49d and 3650d to 7300d. Default value: 3650d.
+               If you use hours as the unit, valid values are 24h to 1176h and 87600h to 175200h. Default value: `87600h`.
+               If you use days as the unit, valid values are 1d to 49d and 3650d to 7300d. Default value: `3650d`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the DHCP options set belongs.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Tags of the current resource.
         """
@@ -626,7 +626,7 @@ class DhcpOptionsSet(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['DhcpOptionsSetAssociateVpcArgs', 'DhcpOptionsSetAssociateVpcArgsDict', 'outputs.DhcpOptionsSetAssociateVpc']]]] associate_vpcs: Field 'associate_vpcs' has been deprecated from provider version 1.153.0 and it will be removed in the future version. Please use the new resource 'alicloud_vpc_dhcp_options_set_attachment' to attach DhcpOptionsSet and Vpc. See `associate_vpcs` below.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['DhcpOptionsSetAssociateVpcArgs', 'DhcpOptionsSetAssociateVpcArgsDict', 'outputs.DhcpOptionsSetAssociateVpc']]]] associate_vpcs: Field `associate_vpcs` has been deprecated from provider version 1.153.0 and it will be removed in the future version. Please use the new resource `vpc.DhcpOptionsSetAttachment` to attach DhcpOptionsSet and Vpc. See `associate_vpcs` below.
         :param pulumi.Input[_builtins.str] dhcp_options_set_description: The description can be blank or contain 1 to 256 characters. It must start with a letter or Chinese character but cannot start with http:// or https://.
         :param pulumi.Input[_builtins.str] dhcp_options_set_name: The name of the DHCP options set.
                The name must be 1 to 128 characters in length and can contain letters, digits, underscores (_), and hyphens (-). It must start with a letter.
@@ -636,14 +636,14 @@ class DhcpOptionsSet(pulumi.CustomResource):
                If no IP address is specified, the Elastic Compute Service (ECS) instance uses the IP addresses 100.100.2.136 and 100.100.2.138, which are provided by Alibaba Cloud by default.
         :param pulumi.Input[_builtins.bool] dry_run: Whether to PreCheck only this request, value:
         :param pulumi.Input[_builtins.str] ipv6_lease_time: The lease time of the IPv6 DHCP option set.
-               When the lease time is set to hours: Unit: h. Value range: 24h ~ 1176h,87600h ~ 175200h. Default value: 87600h.
-               When the lease time is set to day: Unit: d. Value range: 1d ~ 49d,3650d ~ 7300d. Default value: 1d.
+               When the lease time is set to hours: Unit: h. Value range: 24h ~ 1176h,87600h ~ 175200h. Default value: `87600h`.
+               When the lease time is set to day: Unit: d. Value range: 1d ~ 49d,3650d ~ 7300d. Default value: `1d`.
         :param pulumi.Input[_builtins.str] lease_time: The lease time of the IPv4 addresses for the DHCP options set.
-               If you use hours as the unit, valid values are 24h to 1176h and 87600h to 175200h. Default value: 87600h.
-               If you use days as the unit, valid values are 1d to 49d and 3650d to 7300d. Default value: 3650d.
-        :param pulumi.Input[_builtins.int] owner_id: The ID of the account to which the DHCP options set belongs.
+               If you use hours as the unit, valid values are 24h to 1176h and 87600h to 175200h. Default value: `87600h`.
+               If you use days as the unit, valid values are 1d to 49d and 3650d to 7300d. Default value: `3650d`.
+        :param pulumi.Input[_builtins.int] owner_id: (Int) The ID of the account to which the DHCP options set belongs.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the DHCP options set belongs.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Tags of the current resource.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -699,7 +699,7 @@ class DhcpOptionsSet(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'associate_vpcs' has been deprecated from provider version 1.153.0. Field 'associate_vpcs' has been deprecated from provider version 1.153.0 and it will be removed in the future version. Please use the new resource 'alicloud_vpc_dhcp_options_set_attachment' to attach DhcpOptionsSet and Vpc.""")
     def associate_vpcs(self) -> pulumi.Output[Sequence['outputs.DhcpOptionsSetAssociateVpc']]:
         """
-        Field 'associate_vpcs' has been deprecated from provider version 1.153.0 and it will be removed in the future version. Please use the new resource 'alicloud_vpc_dhcp_options_set_attachment' to attach DhcpOptionsSet and Vpc. See `associate_vpcs` below.
+        Field `associate_vpcs` has been deprecated from provider version 1.153.0 and it will be removed in the future version. Please use the new resource `vpc.DhcpOptionsSetAttachment` to attach DhcpOptionsSet and Vpc. See `associate_vpcs` below.
         """
         return pulumi.get(self, "associate_vpcs")
 
@@ -751,8 +751,8 @@ class DhcpOptionsSet(pulumi.CustomResource):
     def ipv6_lease_time(self) -> pulumi.Output[_builtins.str]:
         """
         The lease time of the IPv6 DHCP option set.
-        When the lease time is set to hours: Unit: h. Value range: 24h ~ 1176h,87600h ~ 175200h. Default value: 87600h.
-        When the lease time is set to day: Unit: d. Value range: 1d ~ 49d,3650d ~ 7300d. Default value: 1d.
+        When the lease time is set to hours: Unit: h. Value range: 24h ~ 1176h,87600h ~ 175200h. Default value: `87600h`.
+        When the lease time is set to day: Unit: d. Value range: 1d ~ 49d,3650d ~ 7300d. Default value: `1d`.
         """
         return pulumi.get(self, "ipv6_lease_time")
 
@@ -761,8 +761,8 @@ class DhcpOptionsSet(pulumi.CustomResource):
     def lease_time(self) -> pulumi.Output[_builtins.str]:
         """
         The lease time of the IPv4 addresses for the DHCP options set.
-        If you use hours as the unit, valid values are 24h to 1176h and 87600h to 175200h. Default value: 87600h.
-        If you use days as the unit, valid values are 1d to 49d and 3650d to 7300d. Default value: 3650d.
+        If you use hours as the unit, valid values are 24h to 1176h and 87600h to 175200h. Default value: `87600h`.
+        If you use days as the unit, valid values are 1d to 49d and 3650d to 7300d. Default value: `3650d`.
         """
         return pulumi.get(self, "lease_time")
 
@@ -770,7 +770,7 @@ class DhcpOptionsSet(pulumi.CustomResource):
     @pulumi.getter(name="ownerId")
     def owner_id(self) -> pulumi.Output[_builtins.int]:
         """
-        The ID of the account to which the DHCP options set belongs.
+        (Int) The ID of the account to which the DHCP options set belongs.
         """
         return pulumi.get(self, "owner_id")
 
@@ -786,7 +786,7 @@ class DhcpOptionsSet(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 

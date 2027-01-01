@@ -460,7 +460,7 @@ namespace Pulumi.AliCloud.Arms
     public sealed class GetDispatchRulesResult
     {
         /// <summary>
-        /// The name of the dispatch rule.
+        /// (String) The name of the dispatch rule.
         /// </summary>
         public readonly string? DispatchRuleName;
         public readonly bool? EnableDetails;
@@ -471,12 +471,12 @@ namespace Pulumi.AliCloud.Arms
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Dispatch Rule names.
+        /// (List) A list of Dispatch Rule names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of Arms Dispatch Rules. Each element contains the following attributes:
+        /// A list of Arms Dispatch Rules.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDispatchRulesRuleResult> Rules;
 

@@ -76,7 +76,7 @@ namespace Pulumi.AliCloud.CloudSso
     public partial class AccessConfiguration : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The ID of the Access Configuration.
+        /// (String) The ID of the Access Configuration.
         /// </summary>
         [Output("accessConfigurationId")]
         public Output<string> AccessConfigurationId { get; private set; } = null!;
@@ -102,7 +102,7 @@ namespace Pulumi.AliCloud.CloudSso
         /// <summary>
         /// This parameter is used to force deletion `PermissionPolicies`. Valid Value: `True`, `False`.
         /// 
-        /// * **NOTE:** The `PermissionPolicies` will be removed automatically when the resource is deleted, please operate with caution. If there are left more permission policies in the access configuration, please remove them before deleting the access configuration.
+        /// &gt; **NOTE:** The `PermissionPolicies` will be removed automatically when the resource is deleted, please operate with caution. If there are left more permission policies in the access configuration, please remove them before deleting the access configuration.
         /// </summary>
         [Output("forceRemovePermissionPolicies")]
         public Output<bool?> ForceRemovePermissionPolicies { get; private set; } = null!;
@@ -192,7 +192,7 @@ namespace Pulumi.AliCloud.CloudSso
         /// <summary>
         /// This parameter is used to force deletion `PermissionPolicies`. Valid Value: `True`, `False`.
         /// 
-        /// * **NOTE:** The `PermissionPolicies` will be removed automatically when the resource is deleted, please operate with caution. If there are left more permission policies in the access configuration, please remove them before deleting the access configuration.
+        /// &gt; **NOTE:** The `PermissionPolicies` will be removed automatically when the resource is deleted, please operate with caution. If there are left more permission policies in the access configuration, please remove them before deleting the access configuration.
         /// </summary>
         [Input("forceRemovePermissionPolicies")]
         public Input<bool>? ForceRemovePermissionPolicies { get; set; }
@@ -230,7 +230,7 @@ namespace Pulumi.AliCloud.CloudSso
     public sealed class AccessConfigurationState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ID of the Access Configuration.
+        /// (String) The ID of the Access Configuration.
         /// </summary>
         [Input("accessConfigurationId")]
         public Input<string>? AccessConfigurationId { get; set; }
@@ -256,7 +256,7 @@ namespace Pulumi.AliCloud.CloudSso
         /// <summary>
         /// This parameter is used to force deletion `PermissionPolicies`. Valid Value: `True`, `False`.
         /// 
-        /// * **NOTE:** The `PermissionPolicies` will be removed automatically when the resource is deleted, please operate with caution. If there are left more permission policies in the access configuration, please remove them before deleting the access configuration.
+        /// &gt; **NOTE:** The `PermissionPolicies` will be removed automatically when the resource is deleted, please operate with caution. If there are left more permission policies in the access configuration, please remove them before deleting the access configuration.
         /// </summary>
         [Input("forceRemovePermissionPolicies")]
         public Input<bool>? ForceRemovePermissionPolicies { get; set; }

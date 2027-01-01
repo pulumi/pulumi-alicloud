@@ -72,13 +72,13 @@ type GetProductsArgs struct {
 type GetProductsResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Product IDs.
+	// (List) A list of Product IDs.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of name of Products.
+	// (List) A list of name of Products.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of Product Entries. Each element contains the following attributes:
+	// A list of Product Entries.
 	Products []GetProductsProduct `pulumi:"products"`
 }
 
@@ -121,7 +121,7 @@ func (o GetProductsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProductsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Product IDs.
+// (List) A list of Product IDs.
 func (o GetProductsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetProductsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -130,7 +130,7 @@ func (o GetProductsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetProductsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of name of Products.
+// (List) A list of name of Products.
 func (o GetProductsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetProductsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -139,7 +139,7 @@ func (o GetProductsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetProductsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of Product Entries. Each element contains the following attributes:
+// A list of Product Entries.
 func (o GetProductsResultOutput) Products() GetProductsProductArrayOutput {
 	return o.ApplyT(func(v GetProductsResult) []GetProductsProduct { return v.Products }).(GetProductsProductArrayOutput)
 }

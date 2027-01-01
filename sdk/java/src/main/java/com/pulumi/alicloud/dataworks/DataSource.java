@@ -149,42 +149,42 @@ public class DataSource extends com.pulumi.resources.CustomResource {
         return this.connectionPropertiesMode;
     }
     /**
-     * The creation time of the resource
+     * (Int) The creation time of the resource
      * 
      */
     @Export(name="createTime", refs={Integer.class}, tree="[0]")
     private Output<Integer> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (Int) The creation time of the resource
      * 
      */
     public Output<Integer> createTime() {
         return this.createTime;
     }
     /**
-     * Creator of the data source
+     * (String) Creator of the data source
      * 
      */
     @Export(name="createUser", refs={String.class}, tree="[0]")
     private Output<String> createUser;
 
     /**
-     * @return Creator of the data source
+     * @return (String) Creator of the data source
      * 
      */
     public Output<String> createUser() {
         return this.createUser;
     }
     /**
-     * The first ID of the resource
+     * (Int) The first ID of the resource
      * 
      */
     @Export(name="dataSourceId", refs={Integer.class}, tree="[0]")
     private Output<Integer> dataSourceId;
 
     /**
-     * @return The first ID of the resource
+     * @return (Int) The first ID of the resource
      * 
      */
     public Output<Integer> dataSourceId() {
@@ -219,28 +219,28 @@ public class DataSource extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.description);
     }
     /**
-     * Modification time
+     * (Int) Modification time
      * 
      */
     @Export(name="modifyTime", refs={Integer.class}, tree="[0]")
     private Output<Integer> modifyTime;
 
     /**
-     * @return Modification time
+     * @return (Int) Modification time
      * 
      */
     public Output<Integer> modifyTime() {
         return this.modifyTime;
     }
     /**
-     * Modifier of the data source
+     * (String) Modifier of the data source
      * 
      */
     @Export(name="modifyUser", refs={String.class}, tree="[0]")
     private Output<String> modifyUser;
 
     /**
-     * @return Modifier of the data source
+     * @return (String) Modifier of the data source
      * 
      */
     public Output<String> modifyUser() {
@@ -261,14 +261,14 @@ public class DataSource extends com.pulumi.resources.CustomResource {
         return this.projectId;
     }
     /**
-     * Business Unique Key of Data Source
+     * (String) Business Unique Key of Data Source
      * 
      */
     @Export(name="qualifiedName", refs={String.class}, tree="[0]")
     private Output<String> qualifiedName;
 
     /**
-     * @return Business Unique Key of Data Source
+     * @return (String) Business Unique Key of Data Source
      * 
      */
     public Output<String> qualifiedName() {

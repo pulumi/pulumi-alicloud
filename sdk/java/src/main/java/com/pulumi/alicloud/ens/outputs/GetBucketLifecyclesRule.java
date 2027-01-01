@@ -17,17 +17,17 @@ public final class GetBucketLifecyclesRule {
      */
     private String bucketName;
     /**
-     * @return The number of days after the last update of the object before the lifecycle rule takes effect.
+     * @return (Int) The number of days after the last update of the object before the lifecycle rule takes effect.
      * 
      */
     private Integer expirationDays;
     /**
-     * @return The ID of the lifecycle rule, formatted as `&lt;bucket_name&gt;:&lt;rule_id&gt;`.
+     * @return (String) The ID of the lifecycle rule, formatted as `&lt;bucket_name&gt;:&lt;rule_id&gt;`.
      * 
      */
     private String id;
     /**
-     * @return The prefix that the rule applies to.
+     * @return (String) The prefix that the rule applies to.
      * 
      */
     private String prefix;
@@ -37,7 +37,7 @@ public final class GetBucketLifecyclesRule {
      */
     private String ruleId;
     /**
-     * @return The rule status. Valid values: `Enabled`, `Disabled`.
+     * @return (String) The rule status. Valid values: `Enabled`, `Disabled`.
      * 
      */
     private String status;
@@ -51,21 +51,21 @@ public final class GetBucketLifecyclesRule {
         return this.bucketName;
     }
     /**
-     * @return The number of days after the last update of the object before the lifecycle rule takes effect.
+     * @return (Int) The number of days after the last update of the object before the lifecycle rule takes effect.
      * 
      */
     public Integer expirationDays() {
         return this.expirationDays;
     }
     /**
-     * @return The ID of the lifecycle rule, formatted as `&lt;bucket_name&gt;:&lt;rule_id&gt;`.
+     * @return (String) The ID of the lifecycle rule, formatted as `&lt;bucket_name&gt;:&lt;rule_id&gt;`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The prefix that the rule applies to.
+     * @return (String) The prefix that the rule applies to.
      * 
      */
     public String prefix() {
@@ -79,7 +79,7 @@ public final class GetBucketLifecyclesRule {
         return this.ruleId;
     }
     /**
-     * @return The rule status. Valid values: `Enabled`, `Disabled`.
+     * @return (String) The rule status. Valid values: `Enabled`, `Disabled`.
      * 
      */
     public String status() {

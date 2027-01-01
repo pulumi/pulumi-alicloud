@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Eci.Outputs
     public sealed class GetContainerGroupsGroupInitContainerVolumeMountResult
     {
         /// <summary>
-        /// The directory of the mounted volume. Data under this directory will be overwritten by the data in the volume.
+        /// (String) The directory of the mounted volume. Data under this directory will be overwritten by the data in the volume.
         /// </summary>
         public readonly string MountPath;
         /// <summary>
-        /// The name of the volume. The name is the same as the volume you selected when you purchased the container.
+        /// (String) The name of the volume.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// Default value: `False`.
+        /// (Bool) Default value: `False`.
         /// </summary>
         public readonly bool ReadOnly;
 

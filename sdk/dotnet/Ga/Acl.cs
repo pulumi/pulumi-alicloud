@@ -58,14 +58,16 @@ namespace Pulumi.AliCloud.Ga
     public partial class Acl : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The entries of the Acl. See `AclEntries` below. **NOTE:** "Field `AclEntries` has been deprecated from provider version 1.190.0 and it will be removed in the future version. Please use the new resource `alicloud.ga.AclEntryAttachment`."
+        /// The entries of the Acl. See `AclEntries` below.
+        /// 
+        /// &gt; **NOTE:** "Field `AclEntries` has been deprecated from provider version 1.190.0 and it will be removed in the future version. Please use the new resource `alicloud.ga.AclEntryAttachment`."
         /// </summary>
         [Output("aclEntries")]
         [Obsolete(@"Field `AclEntries` has been deprecated from provider version 1.190.0 and it will be removed in the future version. Please use the new resource `alicloud.ga.AclEntryAttachment`.")]
         public Output<ImmutableArray<Outputs.AclAclEntry>> AclEntries { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the ACL. The name must be `2` to `128` characters in length, and can contain letters, digits, periods (.), hyphens (-) and underscores (_). It must start with a letter.
+        /// The name of the ACL. The name must be `1` to `128` characters in length, and can contain digits, periods (.), underscores (_), and hyphens (-). It must start with a letter or a Chinese character.
         /// </summary>
         [Output("aclName")]
         public Output<string?> AclName { get; private set; } = null!;
@@ -83,13 +85,15 @@ namespace Pulumi.AliCloud.Ga
         public Output<bool?> DryRun { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+        /// The ID of the resource group.
+        /// 
+        /// &gt; **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
         /// </summary>
         [Output("resourceGroupId")]
         public Output<string> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -150,7 +154,9 @@ namespace Pulumi.AliCloud.Ga
         private InputList<Inputs.AclAclEntryArgs>? _aclEntries;
 
         /// <summary>
-        /// The entries of the Acl. See `AclEntries` below. **NOTE:** "Field `AclEntries` has been deprecated from provider version 1.190.0 and it will be removed in the future version. Please use the new resource `alicloud.ga.AclEntryAttachment`."
+        /// The entries of the Acl. See `AclEntries` below.
+        /// 
+        /// &gt; **NOTE:** "Field `AclEntries` has been deprecated from provider version 1.190.0 and it will be removed in the future version. Please use the new resource `alicloud.ga.AclEntryAttachment`."
         /// </summary>
         [Obsolete(@"Field `AclEntries` has been deprecated from provider version 1.190.0 and it will be removed in the future version. Please use the new resource `alicloud.ga.AclEntryAttachment`.")]
         public InputList<Inputs.AclAclEntryArgs> AclEntries
@@ -160,7 +166,7 @@ namespace Pulumi.AliCloud.Ga
         }
 
         /// <summary>
-        /// The name of the ACL. The name must be `2` to `128` characters in length, and can contain letters, digits, periods (.), hyphens (-) and underscores (_). It must start with a letter.
+        /// The name of the ACL. The name must be `1` to `128` characters in length, and can contain digits, periods (.), underscores (_), and hyphens (-). It must start with a letter or a Chinese character.
         /// </summary>
         [Input("aclName")]
         public Input<string>? AclName { get; set; }
@@ -178,7 +184,9 @@ namespace Pulumi.AliCloud.Ga
         public Input<bool>? DryRun { get; set; }
 
         /// <summary>
-        /// The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+        /// The ID of the resource group.
+        /// 
+        /// &gt; **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
         /// </summary>
         [Input("resourceGroupId")]
         public Input<string>? ResourceGroupId { get; set; }
@@ -207,7 +215,9 @@ namespace Pulumi.AliCloud.Ga
         private InputList<Inputs.AclAclEntryGetArgs>? _aclEntries;
 
         /// <summary>
-        /// The entries of the Acl. See `AclEntries` below. **NOTE:** "Field `AclEntries` has been deprecated from provider version 1.190.0 and it will be removed in the future version. Please use the new resource `alicloud.ga.AclEntryAttachment`."
+        /// The entries of the Acl. See `AclEntries` below.
+        /// 
+        /// &gt; **NOTE:** "Field `AclEntries` has been deprecated from provider version 1.190.0 and it will be removed in the future version. Please use the new resource `alicloud.ga.AclEntryAttachment`."
         /// </summary>
         [Obsolete(@"Field `AclEntries` has been deprecated from provider version 1.190.0 and it will be removed in the future version. Please use the new resource `alicloud.ga.AclEntryAttachment`.")]
         public InputList<Inputs.AclAclEntryGetArgs> AclEntries
@@ -217,7 +227,7 @@ namespace Pulumi.AliCloud.Ga
         }
 
         /// <summary>
-        /// The name of the ACL. The name must be `2` to `128` characters in length, and can contain letters, digits, periods (.), hyphens (-) and underscores (_). It must start with a letter.
+        /// The name of the ACL. The name must be `1` to `128` characters in length, and can contain digits, periods (.), underscores (_), and hyphens (-). It must start with a letter or a Chinese character.
         /// </summary>
         [Input("aclName")]
         public Input<string>? AclName { get; set; }
@@ -235,13 +245,15 @@ namespace Pulumi.AliCloud.Ga
         public Input<bool>? DryRun { get; set; }
 
         /// <summary>
-        /// The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+        /// The ID of the resource group.
+        /// 
+        /// &gt; **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
         /// </summary>
         [Input("resourceGroupId")]
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

@@ -104,7 +104,7 @@ export class InterRegionTrafficQosPolicy extends pulumi.CustomResource {
      */
     declare public readonly interRegionTrafficQosPolicyName: pulumi.Output<string | undefined>;
     /**
-     * The status of the traffic scheduling policy.
+     * (String) The status of the traffic scheduling policy.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -172,7 +172,7 @@ export interface InterRegionTrafficQosPolicyState {
      */
     interRegionTrafficQosPolicyName?: pulumi.Input<string | undefined>;
     /**
-     * The status of the traffic scheduling policy.
+     * (String) The status of the traffic scheduling policy.
      */
     status?: pulumi.Input<string | undefined>;
     /**

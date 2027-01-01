@@ -17,12 +17,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetVirtualPhysicalConnectionsResult {
     /**
-     * @return The commercial status of the physical line. Value:-**Normal**: activated.-**Financialized**: Arrears locked.-**SecurityLocked**: locked for security reasons.
+     * @return (String) The commercial status of the physical line. Value:-**Normal**: activated.-**Financialized**: Arrears locked.-**SecurityLocked**: locked for security reasons.
      * 
      */
     private @Nullable String businessStatus;
     /**
-     * @return A list of Virtual Physical Connection Entries. Each element contains the following attributes:
+     * @return A list of Virtual Physical Connection Entries.
      * 
      */
     private List<GetVirtualPhysicalConnectionsConnection> connections;
@@ -32,46 +32,46 @@ public final class GetVirtualPhysicalConnectionsResult {
      */
     private String id;
     /**
-     * @return A list of Virtual Physical Connection IDs.
+     * @return (List) A list of Virtual Physical Connection IDs.
      * 
      */
     private List<String> ids;
     private @Nullable Boolean isConfirmed;
     private @Nullable String nameRegex;
     /**
-     * @return A list of name of Virtual Physical Connections.
+     * @return (List) A list of name of Virtual Physical Connections.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The ID of the instance of the physical connection.
+     * @return (String) The ID of the instance of the physical connection.
      * 
      */
     private @Nullable String parentPhysicalConnectionId;
     private @Nullable List<String> virtualPhysicalConnectionIds;
     /**
-     * @return The business status of the shared line. Value:-**Confirmed**: The shared line has been Confirmed to receive.-**UnConfirmed**: The shared line has not been confirmed to be received.-**Deleted**: The shared line has been Deleted.
+     * @return (String) The business status of the shared line. Value:-**Confirmed**: The shared line has been Confirmed to receive.-**UnConfirmed**: The shared line has not been confirmed to be received.-**Deleted**: The shared line has been Deleted.
      * 
      */
     private @Nullable String virtualPhysicalConnectionStatus;
     private @Nullable List<Integer> vlanIds;
     /**
-     * @return The ID of the Alibaba Cloud account (primary account) of the owner of the shared line.
+     * @return (String) The ID of the Alibaba Cloud account (primary account) of the owner of the shared line.
      * 
      */
     private @Nullable String vpconnAliUid;
 
     private GetVirtualPhysicalConnectionsResult() {}
     /**
-     * @return The commercial status of the physical line. Value:-**Normal**: activated.-**Financialized**: Arrears locked.-**SecurityLocked**: locked for security reasons.
+     * @return (String) The commercial status of the physical line. Value:-**Normal**: activated.-**Financialized**: Arrears locked.-**SecurityLocked**: locked for security reasons.
      * 
      */
     public Optional<String> businessStatus() {
         return Optional.ofNullable(this.businessStatus);
     }
     /**
-     * @return A list of Virtual Physical Connection Entries. Each element contains the following attributes:
+     * @return A list of Virtual Physical Connection Entries.
      * 
      */
     public List<GetVirtualPhysicalConnectionsConnection> connections() {
@@ -85,7 +85,7 @@ public final class GetVirtualPhysicalConnectionsResult {
         return this.id;
     }
     /**
-     * @return A list of Virtual Physical Connection IDs.
+     * @return (List) A list of Virtual Physical Connection IDs.
      * 
      */
     public List<String> ids() {
@@ -98,7 +98,7 @@ public final class GetVirtualPhysicalConnectionsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of name of Virtual Physical Connections.
+     * @return (List) A list of name of Virtual Physical Connections.
      * 
      */
     public List<String> names() {
@@ -108,7 +108,7 @@ public final class GetVirtualPhysicalConnectionsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The ID of the instance of the physical connection.
+     * @return (String) The ID of the instance of the physical connection.
      * 
      */
     public Optional<String> parentPhysicalConnectionId() {
@@ -118,7 +118,7 @@ public final class GetVirtualPhysicalConnectionsResult {
         return this.virtualPhysicalConnectionIds == null ? List.of() : this.virtualPhysicalConnectionIds;
     }
     /**
-     * @return The business status of the shared line. Value:-**Confirmed**: The shared line has been Confirmed to receive.-**UnConfirmed**: The shared line has not been confirmed to be received.-**Deleted**: The shared line has been Deleted.
+     * @return (String) The business status of the shared line. Value:-**Confirmed**: The shared line has been Confirmed to receive.-**UnConfirmed**: The shared line has not been confirmed to be received.-**Deleted**: The shared line has been Deleted.
      * 
      */
     public Optional<String> virtualPhysicalConnectionStatus() {
@@ -128,7 +128,7 @@ public final class GetVirtualPhysicalConnectionsResult {
         return this.vlanIds == null ? List.of() : this.vlanIds;
     }
     /**
-     * @return The ID of the Alibaba Cloud account (primary account) of the owner of the shared line.
+     * @return (String) The ID of the Alibaba Cloud account (primary account) of the owner of the shared line.
      * 
      */
     public Optional<String> vpconnAliUid() {

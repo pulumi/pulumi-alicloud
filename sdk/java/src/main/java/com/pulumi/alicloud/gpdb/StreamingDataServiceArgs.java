@@ -62,14 +62,14 @@ public final class StreamingDataServiceArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Resource Specifications
+     * The resource specification in CU (compute units). Valid values are `2`, `4`, `8` and `16`.
      * 
      */
     @Import(name="serviceSpec", required=true)
     private Output<String> serviceSpec;
 
     /**
-     * @return Resource Specifications
+     * @return The resource specification in CU (compute units). Valid values are `2`, `4`, `8` and `16`.
      * 
      */
     public Output<String> serviceSpec() {
@@ -167,7 +167,7 @@ public final class StreamingDataServiceArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param serviceSpec Resource Specifications
+         * @param serviceSpec The resource specification in CU (compute units). Valid values are `2`, `4`, `8` and `16`.
          * 
          * @return builder
          * 
@@ -178,7 +178,7 @@ public final class StreamingDataServiceArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param serviceSpec Resource Specifications
+         * @param serviceSpec The resource specification in CU (compute units). Valid values are `2`, `4`, `8` and `16`.
          * 
          * @return builder
          * 

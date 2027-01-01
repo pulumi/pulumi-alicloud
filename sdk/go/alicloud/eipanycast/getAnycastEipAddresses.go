@@ -13,7 +13,7 @@ import (
 
 // This data source provides the Eipanycast Anycast Eip Addresses of the current Alibaba Cloud user.
 //
-// > **NOTE:** Available in v1.113.0+.
+// > **NOTE:** Available since v1.113.0.
 //
 // ## Example Usage
 //
@@ -66,7 +66,7 @@ type GetAnycastEipAddressesArgs struct {
 	BusinessStatus *string `pulumi:"businessStatus"`
 	// A list of Anycast Eip Address IDs.
 	Ids []string `pulumi:"ids"`
-	// The billing method of Anycast EIP instance. `PayByBandwidth`: refers to the method of billing based on traffic.
+	// The billing method of Anycast EIP instance. `PayByBandwidth`: refers to the method of billing based on traffic. Default Value: `PayByTraffic`.
 	InternetChargeType *string `pulumi:"internetChargeType"`
 	// Anycast EIP instance IP address.
 	IpAddress *string `pulumi:"ipAddress"`
@@ -74,31 +74,40 @@ type GetAnycastEipAddressesArgs struct {
 	NameRegex *string `pulumi:"nameRegex"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
-	// The payment model of Anycast EIP instance. `PayAsYouGo`: Refers to the post-paid mode. Default value is `PayAsYouGo`.
+	// The payment model of Anycast EIP instance. `PayAsYouGo`: Refers to the post-paid mode. Default value is `PayAsYouGo`. Valid values: `PayAsYouGo`.
 	PaymentType *string `pulumi:"paymentType"`
 	// Anycast EIP instance access area. `international`: Refers to areas outside of Mainland China.
 	ServiceLocation *string `pulumi:"serviceLocation"`
-	// IP status。- `Associating`, `Unassociating`, `Allocated`, `Associated`, `Modifying`, `Releasing`, `Released`. Valid values: `Allocated`, `Associated`.
+	// IP status。- `Associating`, `Unassociating`, `Allocated`, `Associated`, `Modifying`, `Releasing`, `Released`. Valid values: `Allocated`, `Associated`, `Associating`, `Unassociating`.
 	Status *string `pulumi:"status"`
 }
 
 // A collection of values returned by getAnycastEipAddresses.
 type GetAnycastEipAddressesResult struct {
-	Addresses             []GetAnycastEipAddressesAddress `pulumi:"addresses"`
-	AnycastEipAddressName *string                         `pulumi:"anycastEipAddressName"`
-	BindInstanceIds       []string                        `pulumi:"bindInstanceIds"`
-	BusinessStatus        *string                         `pulumi:"businessStatus"`
+	// A list of Eipanycast Anycast Eip Addresses.
+	Addresses []GetAnycastEipAddressesAddress `pulumi:"addresses"`
+	// (String) Anycast EIP instance name.
+	AnycastEipAddressName *string  `pulumi:"anycastEipAddressName"`
+	BindInstanceIds       []string `pulumi:"bindInstanceIds"`
+	// (String) The business status of the Anycast EIP instance. -`Normal`: Normal state. -`FinancialLocked`: The status of arrears locked.
+	BusinessStatus *string `pulumi:"businessStatus"`
 	// The provider-assigned unique ID for this managed resource.
-	Id                 string   `pulumi:"id"`
-	Ids                []string `pulumi:"ids"`
-	InternetChargeType *string  `pulumi:"internetChargeType"`
-	IpAddress          *string  `pulumi:"ipAddress"`
-	NameRegex          *string  `pulumi:"nameRegex"`
-	Names              []string `pulumi:"names"`
-	OutputFile         *string  `pulumi:"outputFile"`
-	PaymentType        *string  `pulumi:"paymentType"`
-	ServiceLocation    *string  `pulumi:"serviceLocation"`
-	Status             *string  `pulumi:"status"`
+	Id  string   `pulumi:"id"`
+	Ids []string `pulumi:"ids"`
+	// (String) The billing method of Anycast EIP instance. `PayByBandwidth`: refers to the method of billing based on traffic.
+	InternetChargeType *string `pulumi:"internetChargeType"`
+	// (String) Anycast EIP instance IP address.
+	IpAddress *string `pulumi:"ipAddress"`
+	NameRegex *string `pulumi:"nameRegex"`
+	// (List) A list of Anycast Eip Address names.
+	Names      []string `pulumi:"names"`
+	OutputFile *string  `pulumi:"outputFile"`
+	// (String) The payment model of Anycast EIP instance. "PostPaid": Refers to the post-paid mode.
+	PaymentType *string `pulumi:"paymentType"`
+	// (String) Anycast EIP instance access area. "international": Refers to areas outside of Mainland China.
+	ServiceLocation *string `pulumi:"serviceLocation"`
+	// (String) IP status。- `Associating`, `Unassociating`, `Allocated`, `Associated`, `Modifying`, `Releasing`, `Released`.
+	Status *string `pulumi:"status"`
 }
 
 func GetAnycastEipAddressesOutput(ctx *pulumi.Context, args GetAnycastEipAddressesOutputArgs, opts ...pulumi.InvokeOption) GetAnycastEipAddressesResultOutput {
@@ -116,7 +125,7 @@ type GetAnycastEipAddressesOutputArgs struct {
 	BusinessStatus pulumi.StringPtrInput `pulumi:"businessStatus"`
 	// A list of Anycast Eip Address IDs.
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
-	// The billing method of Anycast EIP instance. `PayByBandwidth`: refers to the method of billing based on traffic.
+	// The billing method of Anycast EIP instance. `PayByBandwidth`: refers to the method of billing based on traffic. Default Value: `PayByTraffic`.
 	InternetChargeType pulumi.StringPtrInput `pulumi:"internetChargeType"`
 	// Anycast EIP instance IP address.
 	IpAddress pulumi.StringPtrInput `pulumi:"ipAddress"`
@@ -124,11 +133,11 @@ type GetAnycastEipAddressesOutputArgs struct {
 	NameRegex pulumi.StringPtrInput `pulumi:"nameRegex"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
-	// The payment model of Anycast EIP instance. `PayAsYouGo`: Refers to the post-paid mode. Default value is `PayAsYouGo`.
+	// The payment model of Anycast EIP instance. `PayAsYouGo`: Refers to the post-paid mode. Default value is `PayAsYouGo`. Valid values: `PayAsYouGo`.
 	PaymentType pulumi.StringPtrInput `pulumi:"paymentType"`
 	// Anycast EIP instance access area. `international`: Refers to areas outside of Mainland China.
 	ServiceLocation pulumi.StringPtrInput `pulumi:"serviceLocation"`
-	// IP status。- `Associating`, `Unassociating`, `Allocated`, `Associated`, `Modifying`, `Releasing`, `Released`. Valid values: `Allocated`, `Associated`.
+	// IP status。- `Associating`, `Unassociating`, `Allocated`, `Associated`, `Modifying`, `Releasing`, `Released`. Valid values: `Allocated`, `Associated`, `Associating`, `Unassociating`.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 }
 
@@ -151,10 +160,12 @@ func (o GetAnycastEipAddressesResultOutput) ToGetAnycastEipAddressesResultOutput
 	return o
 }
 
+// A list of Eipanycast Anycast Eip Addresses.
 func (o GetAnycastEipAddressesResultOutput) Addresses() GetAnycastEipAddressesAddressArrayOutput {
 	return o.ApplyT(func(v GetAnycastEipAddressesResult) []GetAnycastEipAddressesAddress { return v.Addresses }).(GetAnycastEipAddressesAddressArrayOutput)
 }
 
+// (String) Anycast EIP instance name.
 func (o GetAnycastEipAddressesResultOutput) AnycastEipAddressName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAnycastEipAddressesResult) *string { return v.AnycastEipAddressName }).(pulumi.StringPtrOutput)
 }
@@ -163,6 +174,7 @@ func (o GetAnycastEipAddressesResultOutput) BindInstanceIds() pulumi.StringArray
 	return o.ApplyT(func(v GetAnycastEipAddressesResult) []string { return v.BindInstanceIds }).(pulumi.StringArrayOutput)
 }
 
+// (String) The business status of the Anycast EIP instance. -`Normal`: Normal state. -`FinancialLocked`: The status of arrears locked.
 func (o GetAnycastEipAddressesResultOutput) BusinessStatus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAnycastEipAddressesResult) *string { return v.BusinessStatus }).(pulumi.StringPtrOutput)
 }
@@ -176,10 +188,12 @@ func (o GetAnycastEipAddressesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAnycastEipAddressesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
+// (String) The billing method of Anycast EIP instance. `PayByBandwidth`: refers to the method of billing based on traffic.
 func (o GetAnycastEipAddressesResultOutput) InternetChargeType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAnycastEipAddressesResult) *string { return v.InternetChargeType }).(pulumi.StringPtrOutput)
 }
 
+// (String) Anycast EIP instance IP address.
 func (o GetAnycastEipAddressesResultOutput) IpAddress() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAnycastEipAddressesResult) *string { return v.IpAddress }).(pulumi.StringPtrOutput)
 }
@@ -188,6 +202,7 @@ func (o GetAnycastEipAddressesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAnycastEipAddressesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
+// (List) A list of Anycast Eip Address names.
 func (o GetAnycastEipAddressesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAnycastEipAddressesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -196,14 +211,17 @@ func (o GetAnycastEipAddressesResultOutput) OutputFile() pulumi.StringPtrOutput 
 	return o.ApplyT(func(v GetAnycastEipAddressesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
+// (String) The payment model of Anycast EIP instance. "PostPaid": Refers to the post-paid mode.
 func (o GetAnycastEipAddressesResultOutput) PaymentType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAnycastEipAddressesResult) *string { return v.PaymentType }).(pulumi.StringPtrOutput)
 }
 
+// (String) Anycast EIP instance access area. "international": Refers to areas outside of Mainland China.
 func (o GetAnycastEipAddressesResultOutput) ServiceLocation() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAnycastEipAddressesResult) *string { return v.ServiceLocation }).(pulumi.StringPtrOutput)
 }
 
+// (String) IP status。- `Associating`, `Unassociating`, `Allocated`, `Associated`, `Modifying`, `Releasing`, `Released`.
 func (o GetAnycastEipAddressesResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAnycastEipAddressesResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

@@ -16,12 +16,12 @@ import javax.annotation.Nullable;
 public final class GetEndpointGroupIpAddressCidrBlocksResult {
     private @Nullable String acceleratorId;
     /**
-     * @return A list of Endpoint Group Ip Address Cidr Blocks. Each element contains the following attributes:
+     * @return A list of Endpoint Group Ip Address Cidr Blocks.
      * 
      */
     private List<GetEndpointGroupIpAddressCidrBlocksEndpointGroupIpAddressCidrBlock> endpointGroupIpAddressCidrBlocks;
     /**
-     * @return The region ID of the endpoint group.
+     * @return (String) The region ID of the endpoint group.
      * 
      */
     private String endpointGroupRegion;
@@ -37,14 +37,14 @@ public final class GetEndpointGroupIpAddressCidrBlocksResult {
         return Optional.ofNullable(this.acceleratorId);
     }
     /**
-     * @return A list of Endpoint Group Ip Address Cidr Blocks. Each element contains the following attributes:
+     * @return A list of Endpoint Group Ip Address Cidr Blocks.
      * 
      */
     public List<GetEndpointGroupIpAddressCidrBlocksEndpointGroupIpAddressCidrBlock> endpointGroupIpAddressCidrBlocks() {
         return this.endpointGroupIpAddressCidrBlocks;
     }
     /**
-     * @return The region ID of the endpoint group.
+     * @return (String) The region ID of the endpoint group.
      * 
      */
     public String endpointGroupRegion() {

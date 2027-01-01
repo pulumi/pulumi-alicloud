@@ -51,7 +51,7 @@ class GetAccountDeletionCheckTaskResult:
     @pulumi.getter(name="abandonAbleChecks")
     def abandon_able_checks(self) -> Sequence['outputs.GetAccountDeletionCheckTaskAbandonAbleCheckResult']:
         """
-        The check items that you can choose to ignore for the member deletion. Each element contains the following attributes:
+        The check items that you can choose to ignore for the member deletion.
         """
         return pulumi.get(self, "abandon_able_checks")
 
@@ -64,7 +64,7 @@ class GetAccountDeletionCheckTaskResult:
     @pulumi.getter(name="allowDelete")
     def allow_delete(self) -> _builtins.bool:
         """
-        Indicates whether the member can be deleted.
+        (Bool) Indicates whether the member can be deleted.
         """
         return pulumi.get(self, "allow_delete")
 
@@ -80,7 +80,7 @@ class GetAccountDeletionCheckTaskResult:
     @pulumi.getter(name="notAllowReasons")
     def not_allow_reasons(self) -> Sequence['outputs.GetAccountDeletionCheckTaskNotAllowReasonResult']:
         """
-        The reasons why the member cannot be deleted. Each element contains the following attributes:
+        The reasons why the member cannot be deleted.
         """
         return pulumi.get(self, "not_allow_reasons")
 
@@ -88,7 +88,7 @@ class GetAccountDeletionCheckTaskResult:
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the check.
+        (String) The status of the check.
         """
         return pulumi.get(self, "status")
 
@@ -114,7 +114,7 @@ def get_account_deletion_check_task(account_id: Optional[_builtins.str] = None,
 
     For information about Resource Manager Account Deletion Check Task and how to use it, see [What is Resource Manager Account Deletion Check Task](https://www.alibabacloud.com/help/en/resource-management/latest/check-account-delete).
 
-    > **NOTE:** Available in v1.187.0+.
+    > **NOTE:** Available since v1.187.0+.
 
     > **NOTE:** The member deletion feature is in invitational preview. You can contact the service manager of Alibaba Cloud to apply for a trial.
 
@@ -153,7 +153,7 @@ def get_account_deletion_check_task_output(account_id: pulumi.Input[Optional[_bu
 
     For information about Resource Manager Account Deletion Check Task and how to use it, see [What is Resource Manager Account Deletion Check Task](https://www.alibabacloud.com/help/en/resource-management/latest/check-account-delete).
 
-    > **NOTE:** Available in v1.187.0+.
+    > **NOTE:** Available since v1.187.0+.
 
     > **NOTE:** The member deletion feature is in invitational preview. You can contact the service manager of Alibaba Cloud to apply for a trial.
 

@@ -61,14 +61,14 @@ public final class NacosConfigState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The content of the configuration.
+     * The content of the configuration. Its format is specified by `type`, for example `TEXT`, `JSON`, or `XML`. A configuration is uniquely identified by `dataId` and `group` within the specified `namespaceId` and `instanceId`, so `content` must match the format declared for that `type`.
      * 
      */
     @Import(name="content")
     private @Nullable Output<String> content;
 
     /**
-     * @return The content of the configuration.
+     * @return The content of the configuration. Its format is specified by `type`, for example `TEXT`, `JSON`, or `XML`. A configuration is uniquely identified by `dataId` and `group` within the specified `namespaceId` and `instanceId`, so `content` must match the format declared for that `type`.
      * 
      */
     public Optional<Output<String>> content() {
@@ -106,14 +106,14 @@ public final class NacosConfigState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The encryption key.
+     * (String) The encryption key.
      * 
      */
     @Import(name="encryptedDataKey")
     private @Nullable Output<String> encryptedDataKey;
 
     /**
-     * @return The encryption key.
+     * @return (String) The encryption key.
      * 
      */
     public Optional<Output<String>> encryptedDataKey() {
@@ -151,14 +151,14 @@ public final class NacosConfigState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The id of Namespace. If you want to create a config under the `public` namespace, this parameter can be set to an empty string  *`&#34;&#34;`* or just not set this parameter.
+     * The id of Namespace. If you want to create a config under the `public` namespace, this parameter can be set to an empty string `&#34;&#34;` or just not set this parameter.
      * 
      */
     @Import(name="namespaceId")
     private @Nullable Output<String> namespaceId;
 
     /**
-     * @return The id of Namespace. If you want to create a config under the `public` namespace, this parameter can be set to an empty string  *`&#34;&#34;`* or just not set this parameter.
+     * @return The id of Namespace. If you want to create a config under the `public` namespace, this parameter can be set to an empty string `&#34;&#34;` or just not set this parameter.
      * 
      */
     public Optional<Output<String>> namespaceId() {
@@ -294,7 +294,7 @@ public final class NacosConfigState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param content The content of the configuration.
+         * @param content The content of the configuration. Its format is specified by `type`, for example `TEXT`, `JSON`, or `XML`. A configuration is uniquely identified by `dataId` and `group` within the specified `namespaceId` and `instanceId`, so `content` must match the format declared for that `type`.
          * 
          * @return builder
          * 
@@ -305,7 +305,7 @@ public final class NacosConfigState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param content The content of the configuration.
+         * @param content The content of the configuration. Its format is specified by `type`, for example `TEXT`, `JSON`, or `XML`. A configuration is uniquely identified by `dataId` and `group` within the specified `namespaceId` and `instanceId`, so `content` must match the format declared for that `type`.
          * 
          * @return builder
          * 
@@ -357,7 +357,7 @@ public final class NacosConfigState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param encryptedDataKey The encryption key.
+         * @param encryptedDataKey (String) The encryption key.
          * 
          * @return builder
          * 
@@ -368,7 +368,7 @@ public final class NacosConfigState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param encryptedDataKey The encryption key.
+         * @param encryptedDataKey (String) The encryption key.
          * 
          * @return builder
          * 
@@ -420,7 +420,7 @@ public final class NacosConfigState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param namespaceId The id of Namespace. If you want to create a config under the `public` namespace, this parameter can be set to an empty string  *`&#34;&#34;`* or just not set this parameter.
+         * @param namespaceId The id of Namespace. If you want to create a config under the `public` namespace, this parameter can be set to an empty string `&#34;&#34;` or just not set this parameter.
          * 
          * @return builder
          * 
@@ -431,7 +431,7 @@ public final class NacosConfigState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param namespaceId The id of Namespace. If you want to create a config under the `public` namespace, this parameter can be set to an empty string  *`&#34;&#34;`* or just not set this parameter.
+         * @param namespaceId The id of Namespace. If you want to create a config under the `public` namespace, this parameter can be set to an empty string `&#34;&#34;` or just not set this parameter.
          * 
          * @return builder
          * 

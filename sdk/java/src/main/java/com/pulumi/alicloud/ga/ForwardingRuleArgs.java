@@ -66,14 +66,14 @@ public final class ForwardingRuleArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Forwarding policy priority.
+     * Forwarding policy priority. Valid values: `1` to `10000`. A smaller value indicates a higher priority.
      * 
      */
     @Import(name="priority")
     private @Nullable Output<Integer> priority;
 
     /**
-     * @return Forwarding policy priority.
+     * @return Forwarding policy priority. Valid values: `1` to `10000`. A smaller value indicates a higher priority.
      * 
      */
     public Optional<Output<Integer>> priority() {
@@ -203,7 +203,7 @@ public final class ForwardingRuleArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param priority Forwarding policy priority.
+         * @param priority Forwarding policy priority. Valid values: `1` to `10000`. A smaller value indicates a higher priority.
          * 
          * @return builder
          * 
@@ -214,7 +214,7 @@ public final class ForwardingRuleArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param priority Forwarding policy priority.
+         * @param priority Forwarding policy priority. Valid values: `1` to `10000`. A smaller value indicates a higher priority.
          * 
          * @return builder
          * 

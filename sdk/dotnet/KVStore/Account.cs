@@ -124,7 +124,7 @@ namespace Pulumi.AliCloud.KVStore
         public Output<string?> AccountPasswordWo { get; private set; } = null!;
 
         /// <summary>
-        /// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `AccountPasswordWo` changes.
+        /// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `AccountPasswordWo` changes. This parameter must be specified together with `AccountPasswordWo`.
         /// </summary>
         [Output("accountPasswordWoVersion")]
         public Output<int?> AccountPasswordWoVersion { get; private set; } = null!;
@@ -140,7 +140,7 @@ namespace Pulumi.AliCloud.KVStore
         /// <summary>
         /// Privilege type of account.
         /// - Normal: Common privilege.
-        ///   Default to Normal.
+        ///   Default to `Normal`.
         /// </summary>
         [Output("accountType")]
         public Output<string> AccountType { get; private set; } = null!;
@@ -170,7 +170,7 @@ namespace Pulumi.AliCloud.KVStore
         public Output<ImmutableDictionary<string, string>?> KmsEncryptionContext { get; private set; } = null!;
 
         /// <summary>
-        /// The status of Tair (Redis OSS-Compatible) And Memcache (KVStore) Account.
+        /// (String) The status of Tair (Redis OSS-Compatible) And Memcache (KVStore) Account.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -269,7 +269,7 @@ namespace Pulumi.AliCloud.KVStore
         }
 
         /// <summary>
-        /// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `AccountPasswordWo` changes.
+        /// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `AccountPasswordWo` changes. This parameter must be specified together with `AccountPasswordWo`.
         /// </summary>
         [Input("accountPasswordWoVersion")]
         public Input<int>? AccountPasswordWoVersion { get; set; }
@@ -285,7 +285,7 @@ namespace Pulumi.AliCloud.KVStore
         /// <summary>
         /// Privilege type of account.
         /// - Normal: Common privilege.
-        ///   Default to Normal.
+        ///   Default to `Normal`.
         /// </summary>
         [Input("accountType")]
         public Input<string>? AccountType { get; set; }
@@ -371,7 +371,7 @@ namespace Pulumi.AliCloud.KVStore
         }
 
         /// <summary>
-        /// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `AccountPasswordWo` changes.
+        /// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `AccountPasswordWo` changes. This parameter must be specified together with `AccountPasswordWo`.
         /// </summary>
         [Input("accountPasswordWoVersion")]
         public Input<int>? AccountPasswordWoVersion { get; set; }
@@ -387,7 +387,7 @@ namespace Pulumi.AliCloud.KVStore
         /// <summary>
         /// Privilege type of account.
         /// - Normal: Common privilege.
-        ///   Default to Normal.
+        ///   Default to `Normal`.
         /// </summary>
         [Input("accountType")]
         public Input<string>? AccountType { get; set; }
@@ -423,7 +423,7 @@ namespace Pulumi.AliCloud.KVStore
         }
 
         /// <summary>
-        /// The status of Tair (Redis OSS-Compatible) And Memcache (KVStore) Account.
+        /// (String) The status of Tair (Redis OSS-Compatible) And Memcache (KVStore) Account.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

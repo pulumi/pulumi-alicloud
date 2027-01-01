@@ -13,19 +13,19 @@ namespace Pulumi.AliCloud.ServiceCatalog.Inputs
     public sealed class ProvisionedProductOutputArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Description of the output value defined in the template.
+        /// (String) Description of the output value defined in the template.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The name of the output value defined in the template.
+        /// (String) The name of the output value defined in the template.
         /// </summary>
         [Input("outputKey")]
         public Input<string>? OutputKey { get; set; }
 
         /// <summary>
-        /// The content of the output value defined in the template.
+        /// (String) The content of the output value defined in the template.
         /// </summary>
         [Input("outputValue")]
         public Input<string>? OutputValue { get; set; }

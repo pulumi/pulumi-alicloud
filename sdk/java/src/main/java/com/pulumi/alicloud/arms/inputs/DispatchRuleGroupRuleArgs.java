@@ -79,14 +79,14 @@ public final class DispatchRuleGroupRuleArgs extends com.pulumi.resources.Resour
     }
 
     /**
-     * The silence period of repeated alerts. All alerts are repeatedly sent at specified intervals until the alerts are cleared. The minimum value is 61. Default to 600.
+     * The silence period of repeated alerts. All alerts are repeatedly sent at specified intervals until the alerts are cleared. The minimum value is 61. Default to `600`.
      * 
      */
     @Import(name="repeatInterval")
     private @Nullable Output<Integer> repeatInterval;
 
     /**
-     * @return The silence period of repeated alerts. All alerts are repeatedly sent at specified intervals until the alerts are cleared. The minimum value is 61. Default to 600.
+     * @return The silence period of repeated alerts. All alerts are repeatedly sent at specified intervals until the alerts are cleared. The minimum value is 61. Default to `600`.
      * 
      */
     public Optional<Output<Integer>> repeatInterval() {
@@ -216,7 +216,7 @@ public final class DispatchRuleGroupRuleArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param repeatInterval The silence period of repeated alerts. All alerts are repeatedly sent at specified intervals until the alerts are cleared. The minimum value is 61. Default to 600.
+         * @param repeatInterval The silence period of repeated alerts. All alerts are repeatedly sent at specified intervals until the alerts are cleared. The minimum value is 61. Default to `600`.
          * 
          * @return builder
          * 
@@ -227,7 +227,7 @@ public final class DispatchRuleGroupRuleArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param repeatInterval The silence period of repeated alerts. All alerts are repeatedly sent at specified intervals until the alerts are cleared. The minimum value is 61. Default to 600.
+         * @param repeatInterval The silence period of repeated alerts. All alerts are repeatedly sent at specified intervals until the alerts are cleared. The minimum value is 61. Default to `600`.
          * 
          * @return builder
          * 

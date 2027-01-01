@@ -3,6 +3,7 @@
 
 package com.pulumi.alicloud.oss.inputs;
 
+import com.pulumi.alicloud.oss.inputs.BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerArgs;
 import com.pulumi.alicloud.oss.inputs.BucketReplicationSourceSelectionCriteriaSseKmsEncryptedObjectsArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
@@ -14,6 +15,21 @@ import javax.annotation.Nullable;
 public final class BucketReplicationSourceSelectionCriteriaArgs extends com.pulumi.resources.ResourceArgs {
 
     public static final BucketReplicationSourceSelectionCriteriaArgs Empty = new BucketReplicationSourceSelectionCriteriaArgs();
+
+    /**
+     * Specifies whether to replicate delete markers generated in the source bucket. See `incrementalDeleteMarker` below.
+     * 
+     */
+    @Import(name="incrementalDeleteMarker")
+    private @Nullable Output<BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerArgs> incrementalDeleteMarker;
+
+    /**
+     * @return Specifies whether to replicate delete markers generated in the source bucket. See `incrementalDeleteMarker` below.
+     * 
+     */
+    public Optional<Output<BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerArgs>> incrementalDeleteMarker() {
+        return Optional.ofNullable(this.incrementalDeleteMarker);
+    }
 
     /**
      * Filter source objects encrypted by using SSE-KMS. See `sseKmsEncryptedObjects` below.
@@ -33,6 +49,7 @@ public final class BucketReplicationSourceSelectionCriteriaArgs extends com.pulu
     private BucketReplicationSourceSelectionCriteriaArgs() {}
 
     private BucketReplicationSourceSelectionCriteriaArgs(BucketReplicationSourceSelectionCriteriaArgs $) {
+        this.incrementalDeleteMarker = $.incrementalDeleteMarker;
         this.sseKmsEncryptedObjects = $.sseKmsEncryptedObjects;
     }
 
@@ -52,6 +69,27 @@ public final class BucketReplicationSourceSelectionCriteriaArgs extends com.pulu
 
         public Builder(BucketReplicationSourceSelectionCriteriaArgs defaults) {
             $ = new BucketReplicationSourceSelectionCriteriaArgs(Objects.requireNonNull(defaults));
+        }
+
+        /**
+         * @param incrementalDeleteMarker Specifies whether to replicate delete markers generated in the source bucket. See `incrementalDeleteMarker` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder incrementalDeleteMarker(@Nullable Output<BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerArgs> incrementalDeleteMarker) {
+            $.incrementalDeleteMarker = incrementalDeleteMarker;
+            return this;
+        }
+
+        /**
+         * @param incrementalDeleteMarker Specifies whether to replicate delete markers generated in the source bucket. See `incrementalDeleteMarker` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder incrementalDeleteMarker(BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerArgs incrementalDeleteMarker) {
+            return incrementalDeleteMarker(Output.of(incrementalDeleteMarker));
         }
 
         /**

@@ -105,10 +105,10 @@ import (
 type Instance struct {
 	pulumi.CustomResourceState
 
-	// The number of instances created, with a minimum of 1 and a maximum of 100
+	// The number of instances created, with a minimum of 1 and a maximum of 100. Default Value: `1`.
 	Amount pulumi.IntPtrOutput `pulumi:"amount"`
 	// The automatic release time of the pay-as-you-go instance. According to the [ISO 8601] standard, UTC +0 time is used. The format is: 'yyyy-MM-ddTHH:mm:ssZ '.
-	// - If the second ('ss') value is not '00', it is automatically taken as the start of the current minute ('mm').
+	// - If the second (`ss`) value is not '00', it is automatically taken as the start of the current minute (`mm`).
 	// - The minimum release time is one hour after the current time.
 	AutoReleaseTime pulumi.StringPtrOutput `pulumi:"autoReleaseTime"`
 	// Whether to automatically renew the logo. The default value is false. This parameter is invalid when you pay by volume.
@@ -137,7 +137,7 @@ type Instance struct {
 	ForceStop pulumi.StringPtrOutput `pulumi:"forceStop"`
 	// The host name of the instance. Example value: test-HostName
 	HostName pulumi.StringOutput `pulumi:"hostName"`
-	// The image ID of the instance. The arm version card cannot be filled in. Other specifications are required. Example value: m-5si16wo6simkt267p8b7h * * * *
+	// The image ID of the instance. The arm version card cannot be filled in. Other specifications are required. Example value: m-5si16wo6simkt267p8b7h
 	ImageId pulumi.StringPtrOutput `pulumi:"imageId"`
 	// Whether the Payment type of the disk created with the instance is converted.
 	IncludeDataDisks pulumi.BoolPtrOutput `pulumi:"includeDataDisks"`
@@ -157,10 +157,7 @@ type Instance struct {
 	InternetChargeType pulumi.StringPtrOutput `pulumi:"internetChargeType"`
 	// Maximum public network bandwidth. The field type is Long, and the precision may be lost during serialization/deserialization. Please note that the value must not be greater than 9007199254740991
 	InternetMaxBandwidthOut pulumi.IntOutput `pulumi:"internetMaxBandwidthOut"`
-	// The IP type. Value:
-	// - ipv4 (default):IPv4
-	// - ipv6:IPv6
-	// - ipv4Andipv6:IPv4 and IPv6
+	// The IP type. Supported values:
 	IpType pulumi.StringPtrOutput `pulumi:"ipType"`
 	// The key pair name.
 	//
@@ -174,9 +171,9 @@ type Instance struct {
 	Password pulumi.StringPtrOutput `pulumi:"password"`
 	// Whether to use image preset password prompt: Password and KeyPairNamePasswordInherit must be passed
 	PasswordInherit pulumi.BoolPtrOutput `pulumi:"passwordInherit"`
-	// Instance payment method. Since v1.230.0, you can modify payment_type. Optional values:
-	// - Subscription: prepaid, annual and monthly
-	// - PayAsYouGo: Pay by volume
+	// Instance payment method. Since v1.230.0, you can modify `paymentType`. Optional values:
+	// - `Subscription`: prepaid, annual and monthly
+	// - `PayAsYouGo`: Pay by volume
 	PaymentType pulumi.StringOutput `pulumi:"paymentType"`
 	// The duration of the resource purchase. Value method:
 	// - If PeriodUnit is set to Day, Period can only be set to 3.
@@ -200,19 +197,22 @@ type Instance struct {
 	// - PriceLowPriority
 	// - PriceLowPriority (priority low price)
 	SchedulingPriceStrategy pulumi.StringPtrOutput `pulumi:"schedulingPriceStrategy"`
-	// Scheduling policy. Optional values:
-	// - Concentrate for node-level scheduling
-	// - For regional scheduling, Concentrate, Disperse
+	// Scheduling policy. Supported values:
+	// - `Concentrate`: Concentrate scheduling; required for node-level scheduling.
+	// - `Disperse`: Disperse scheduling; supported for regional scheduling.
 	SchedulingStrategy pulumi.StringPtrOutput `pulumi:"schedulingStrategy"`
 	// ID of the security group to which the instance belongs.
 	SecurityId pulumi.StringOutput `pulumi:"securityId"`
-	// The bidding strategy for pay-as-you-go instances. It takes effect when the value of the 'InstanceChargeType' parameter is set to 'PostPaid. Value range:
+	// The bidding strategy for pay-as-you-go instances. It takes effect when the value of the `InstanceChargeType` parameter is set to `PostPaid`. Valid values:
 	// - NoSpot: normal pay-as-you-go instance (default)
 	// - SpotAsPriceGo: The system automatically bids, following the actual price in the current market.
 	SpotStrategy pulumi.StringPtrOutput `pulumi:"spotStrategy"`
-	// Status of the instance
+	// The status of the instance. Supported values:
+	// - `Running`: Running.
+	// - `Stopped`: Stopped.
+	// - `Expired`: Expired.
 	Status pulumi.StringOutput `pulumi:"status"`
-	// System Disk Specification. SystemDisk is a non-required parameter when InstanceType is x86_pm,x86_bmi,x86_bm,pc_bmi, or arm_bmi. SystemDisk is a required parameter when instanceType is other specification families. See `systemDisk` below.
+	// System Disk Specification. SystemDisk is a non-required parameter when InstanceType is `x86Pm`,`x86Bmi`,`x86Bm`,`pcBmi`, or `armBmi`. SystemDisk is a required parameter when instanceType is other specification families. See `systemDisk` below.
 	SystemDisk InstanceSystemDiskPtrOutput `pulumi:"systemDisk"`
 	// The tag bound to the instance
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -270,10 +270,10 @@ func GetInstance(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Instance resources.
 type instanceState struct {
-	// The number of instances created, with a minimum of 1 and a maximum of 100
+	// The number of instances created, with a minimum of 1 and a maximum of 100. Default Value: `1`.
 	Amount *int `pulumi:"amount"`
 	// The automatic release time of the pay-as-you-go instance. According to the [ISO 8601] standard, UTC +0 time is used. The format is: 'yyyy-MM-ddTHH:mm:ssZ '.
-	// - If the second ('ss') value is not '00', it is automatically taken as the start of the current minute ('mm').
+	// - If the second (`ss`) value is not '00', it is automatically taken as the start of the current minute (`mm`).
 	// - The minimum release time is one hour after the current time.
 	AutoReleaseTime *string `pulumi:"autoReleaseTime"`
 	// Whether to automatically renew the logo. The default value is false. This parameter is invalid when you pay by volume.
@@ -302,7 +302,7 @@ type instanceState struct {
 	ForceStop *string `pulumi:"forceStop"`
 	// The host name of the instance. Example value: test-HostName
 	HostName *string `pulumi:"hostName"`
-	// The image ID of the instance. The arm version card cannot be filled in. Other specifications are required. Example value: m-5si16wo6simkt267p8b7h * * * *
+	// The image ID of the instance. The arm version card cannot be filled in. Other specifications are required. Example value: m-5si16wo6simkt267p8b7h
 	ImageId *string `pulumi:"imageId"`
 	// Whether the Payment type of the disk created with the instance is converted.
 	IncludeDataDisks *bool `pulumi:"includeDataDisks"`
@@ -322,10 +322,7 @@ type instanceState struct {
 	InternetChargeType *string `pulumi:"internetChargeType"`
 	// Maximum public network bandwidth. The field type is Long, and the precision may be lost during serialization/deserialization. Please note that the value must not be greater than 9007199254740991
 	InternetMaxBandwidthOut *int `pulumi:"internetMaxBandwidthOut"`
-	// The IP type. Value:
-	// - ipv4 (default):IPv4
-	// - ipv6:IPv6
-	// - ipv4Andipv6:IPv4 and IPv6
+	// The IP type. Supported values:
 	IpType *string `pulumi:"ipType"`
 	// The key pair name.
 	//
@@ -339,9 +336,9 @@ type instanceState struct {
 	Password *string `pulumi:"password"`
 	// Whether to use image preset password prompt: Password and KeyPairNamePasswordInherit must be passed
 	PasswordInherit *bool `pulumi:"passwordInherit"`
-	// Instance payment method. Since v1.230.0, you can modify payment_type. Optional values:
-	// - Subscription: prepaid, annual and monthly
-	// - PayAsYouGo: Pay by volume
+	// Instance payment method. Since v1.230.0, you can modify `paymentType`. Optional values:
+	// - `Subscription`: prepaid, annual and monthly
+	// - `PayAsYouGo`: Pay by volume
 	PaymentType *string `pulumi:"paymentType"`
 	// The duration of the resource purchase. Value method:
 	// - If PeriodUnit is set to Day, Period can only be set to 3.
@@ -365,19 +362,22 @@ type instanceState struct {
 	// - PriceLowPriority
 	// - PriceLowPriority (priority low price)
 	SchedulingPriceStrategy *string `pulumi:"schedulingPriceStrategy"`
-	// Scheduling policy. Optional values:
-	// - Concentrate for node-level scheduling
-	// - For regional scheduling, Concentrate, Disperse
+	// Scheduling policy. Supported values:
+	// - `Concentrate`: Concentrate scheduling; required for node-level scheduling.
+	// - `Disperse`: Disperse scheduling; supported for regional scheduling.
 	SchedulingStrategy *string `pulumi:"schedulingStrategy"`
 	// ID of the security group to which the instance belongs.
 	SecurityId *string `pulumi:"securityId"`
-	// The bidding strategy for pay-as-you-go instances. It takes effect when the value of the 'InstanceChargeType' parameter is set to 'PostPaid. Value range:
+	// The bidding strategy for pay-as-you-go instances. It takes effect when the value of the `InstanceChargeType` parameter is set to `PostPaid`. Valid values:
 	// - NoSpot: normal pay-as-you-go instance (default)
 	// - SpotAsPriceGo: The system automatically bids, following the actual price in the current market.
 	SpotStrategy *string `pulumi:"spotStrategy"`
-	// Status of the instance
+	// The status of the instance. Supported values:
+	// - `Running`: Running.
+	// - `Stopped`: Stopped.
+	// - `Expired`: Expired.
 	Status *string `pulumi:"status"`
-	// System Disk Specification. SystemDisk is a non-required parameter when InstanceType is x86_pm,x86_bmi,x86_bm,pc_bmi, or arm_bmi. SystemDisk is a required parameter when instanceType is other specification families. See `systemDisk` below.
+	// System Disk Specification. SystemDisk is a non-required parameter when InstanceType is `x86Pm`,`x86Bmi`,`x86Bm`,`pcBmi`, or `armBmi`. SystemDisk is a required parameter when instanceType is other specification families. See `systemDisk` below.
 	SystemDisk *InstanceSystemDisk `pulumi:"systemDisk"`
 	// The tag bound to the instance
 	Tags map[string]string `pulumi:"tags"`
@@ -390,10 +390,10 @@ type instanceState struct {
 }
 
 type InstanceState struct {
-	// The number of instances created, with a minimum of 1 and a maximum of 100
+	// The number of instances created, with a minimum of 1 and a maximum of 100. Default Value: `1`.
 	Amount pulumi.IntPtrInput
 	// The automatic release time of the pay-as-you-go instance. According to the [ISO 8601] standard, UTC +0 time is used. The format is: 'yyyy-MM-ddTHH:mm:ssZ '.
-	// - If the second ('ss') value is not '00', it is automatically taken as the start of the current minute ('mm').
+	// - If the second (`ss`) value is not '00', it is automatically taken as the start of the current minute (`mm`).
 	// - The minimum release time is one hour after the current time.
 	AutoReleaseTime pulumi.StringPtrInput
 	// Whether to automatically renew the logo. The default value is false. This parameter is invalid when you pay by volume.
@@ -422,7 +422,7 @@ type InstanceState struct {
 	ForceStop pulumi.StringPtrInput
 	// The host name of the instance. Example value: test-HostName
 	HostName pulumi.StringPtrInput
-	// The image ID of the instance. The arm version card cannot be filled in. Other specifications are required. Example value: m-5si16wo6simkt267p8b7h * * * *
+	// The image ID of the instance. The arm version card cannot be filled in. Other specifications are required. Example value: m-5si16wo6simkt267p8b7h
 	ImageId pulumi.StringPtrInput
 	// Whether the Payment type of the disk created with the instance is converted.
 	IncludeDataDisks pulumi.BoolPtrInput
@@ -442,10 +442,7 @@ type InstanceState struct {
 	InternetChargeType pulumi.StringPtrInput
 	// Maximum public network bandwidth. The field type is Long, and the precision may be lost during serialization/deserialization. Please note that the value must not be greater than 9007199254740991
 	InternetMaxBandwidthOut pulumi.IntPtrInput
-	// The IP type. Value:
-	// - ipv4 (default):IPv4
-	// - ipv6:IPv6
-	// - ipv4Andipv6:IPv4 and IPv6
+	// The IP type. Supported values:
 	IpType pulumi.StringPtrInput
 	// The key pair name.
 	//
@@ -459,9 +456,9 @@ type InstanceState struct {
 	Password pulumi.StringPtrInput
 	// Whether to use image preset password prompt: Password and KeyPairNamePasswordInherit must be passed
 	PasswordInherit pulumi.BoolPtrInput
-	// Instance payment method. Since v1.230.0, you can modify payment_type. Optional values:
-	// - Subscription: prepaid, annual and monthly
-	// - PayAsYouGo: Pay by volume
+	// Instance payment method. Since v1.230.0, you can modify `paymentType`. Optional values:
+	// - `Subscription`: prepaid, annual and monthly
+	// - `PayAsYouGo`: Pay by volume
 	PaymentType pulumi.StringPtrInput
 	// The duration of the resource purchase. Value method:
 	// - If PeriodUnit is set to Day, Period can only be set to 3.
@@ -485,19 +482,22 @@ type InstanceState struct {
 	// - PriceLowPriority
 	// - PriceLowPriority (priority low price)
 	SchedulingPriceStrategy pulumi.StringPtrInput
-	// Scheduling policy. Optional values:
-	// - Concentrate for node-level scheduling
-	// - For regional scheduling, Concentrate, Disperse
+	// Scheduling policy. Supported values:
+	// - `Concentrate`: Concentrate scheduling; required for node-level scheduling.
+	// - `Disperse`: Disperse scheduling; supported for regional scheduling.
 	SchedulingStrategy pulumi.StringPtrInput
 	// ID of the security group to which the instance belongs.
 	SecurityId pulumi.StringPtrInput
-	// The bidding strategy for pay-as-you-go instances. It takes effect when the value of the 'InstanceChargeType' parameter is set to 'PostPaid. Value range:
+	// The bidding strategy for pay-as-you-go instances. It takes effect when the value of the `InstanceChargeType` parameter is set to `PostPaid`. Valid values:
 	// - NoSpot: normal pay-as-you-go instance (default)
 	// - SpotAsPriceGo: The system automatically bids, following the actual price in the current market.
 	SpotStrategy pulumi.StringPtrInput
-	// Status of the instance
+	// The status of the instance. Supported values:
+	// - `Running`: Running.
+	// - `Stopped`: Stopped.
+	// - `Expired`: Expired.
 	Status pulumi.StringPtrInput
-	// System Disk Specification. SystemDisk is a non-required parameter when InstanceType is x86_pm,x86_bmi,x86_bm,pc_bmi, or arm_bmi. SystemDisk is a required parameter when instanceType is other specification families. See `systemDisk` below.
+	// System Disk Specification. SystemDisk is a non-required parameter when InstanceType is `x86Pm`,`x86Bmi`,`x86Bm`,`pcBmi`, or `armBmi`. SystemDisk is a required parameter when instanceType is other specification families. See `systemDisk` below.
 	SystemDisk InstanceSystemDiskPtrInput
 	// The tag bound to the instance
 	Tags pulumi.StringMapInput
@@ -520,10 +520,10 @@ func InstanceExists(ctx *pulumi.Context,
 }
 
 type instanceArgs struct {
-	// The number of instances created, with a minimum of 1 and a maximum of 100
+	// The number of instances created, with a minimum of 1 and a maximum of 100. Default Value: `1`.
 	Amount *int `pulumi:"amount"`
 	// The automatic release time of the pay-as-you-go instance. According to the [ISO 8601] standard, UTC +0 time is used. The format is: 'yyyy-MM-ddTHH:mm:ssZ '.
-	// - If the second ('ss') value is not '00', it is automatically taken as the start of the current minute ('mm').
+	// - If the second (`ss`) value is not '00', it is automatically taken as the start of the current minute (`mm`).
 	// - The minimum release time is one hour after the current time.
 	AutoReleaseTime *string `pulumi:"autoReleaseTime"`
 	// Whether to automatically renew the logo. The default value is false. This parameter is invalid when you pay by volume.
@@ -552,7 +552,7 @@ type instanceArgs struct {
 	ForceStop *string `pulumi:"forceStop"`
 	// The host name of the instance. Example value: test-HostName
 	HostName *string `pulumi:"hostName"`
-	// The image ID of the instance. The arm version card cannot be filled in. Other specifications are required. Example value: m-5si16wo6simkt267p8b7h * * * *
+	// The image ID of the instance. The arm version card cannot be filled in. Other specifications are required. Example value: m-5si16wo6simkt267p8b7h
 	ImageId *string `pulumi:"imageId"`
 	// Whether the Payment type of the disk created with the instance is converted.
 	IncludeDataDisks *bool `pulumi:"includeDataDisks"`
@@ -572,10 +572,7 @@ type instanceArgs struct {
 	InternetChargeType *string `pulumi:"internetChargeType"`
 	// Maximum public network bandwidth. The field type is Long, and the precision may be lost during serialization/deserialization. Please note that the value must not be greater than 9007199254740991
 	InternetMaxBandwidthOut *int `pulumi:"internetMaxBandwidthOut"`
-	// The IP type. Value:
-	// - ipv4 (default):IPv4
-	// - ipv6:IPv6
-	// - ipv4Andipv6:IPv4 and IPv6
+	// The IP type. Supported values:
 	IpType *string `pulumi:"ipType"`
 	// The key pair name.
 	//
@@ -589,9 +586,9 @@ type instanceArgs struct {
 	Password *string `pulumi:"password"`
 	// Whether to use image preset password prompt: Password and KeyPairNamePasswordInherit must be passed
 	PasswordInherit *bool `pulumi:"passwordInherit"`
-	// Instance payment method. Since v1.230.0, you can modify payment_type. Optional values:
-	// - Subscription: prepaid, annual and monthly
-	// - PayAsYouGo: Pay by volume
+	// Instance payment method. Since v1.230.0, you can modify `paymentType`. Optional values:
+	// - `Subscription`: prepaid, annual and monthly
+	// - `PayAsYouGo`: Pay by volume
 	PaymentType string `pulumi:"paymentType"`
 	// The duration of the resource purchase. Value method:
 	// - If PeriodUnit is set to Day, Period can only be set to 3.
@@ -615,19 +612,22 @@ type instanceArgs struct {
 	// - PriceLowPriority
 	// - PriceLowPriority (priority low price)
 	SchedulingPriceStrategy *string `pulumi:"schedulingPriceStrategy"`
-	// Scheduling policy. Optional values:
-	// - Concentrate for node-level scheduling
-	// - For regional scheduling, Concentrate, Disperse
+	// Scheduling policy. Supported values:
+	// - `Concentrate`: Concentrate scheduling; required for node-level scheduling.
+	// - `Disperse`: Disperse scheduling; supported for regional scheduling.
 	SchedulingStrategy *string `pulumi:"schedulingStrategy"`
 	// ID of the security group to which the instance belongs.
 	SecurityId *string `pulumi:"securityId"`
-	// The bidding strategy for pay-as-you-go instances. It takes effect when the value of the 'InstanceChargeType' parameter is set to 'PostPaid. Value range:
+	// The bidding strategy for pay-as-you-go instances. It takes effect when the value of the `InstanceChargeType` parameter is set to `PostPaid`. Valid values:
 	// - NoSpot: normal pay-as-you-go instance (default)
 	// - SpotAsPriceGo: The system automatically bids, following the actual price in the current market.
 	SpotStrategy *string `pulumi:"spotStrategy"`
-	// Status of the instance
+	// The status of the instance. Supported values:
+	// - `Running`: Running.
+	// - `Stopped`: Stopped.
+	// - `Expired`: Expired.
 	Status *string `pulumi:"status"`
-	// System Disk Specification. SystemDisk is a non-required parameter when InstanceType is x86_pm,x86_bmi,x86_bm,pc_bmi, or arm_bmi. SystemDisk is a required parameter when instanceType is other specification families. See `systemDisk` below.
+	// System Disk Specification. SystemDisk is a non-required parameter when InstanceType is `x86Pm`,`x86Bmi`,`x86Bm`,`pcBmi`, or `armBmi`. SystemDisk is a required parameter when instanceType is other specification families. See `systemDisk` below.
 	SystemDisk *InstanceSystemDisk `pulumi:"systemDisk"`
 	// The tag bound to the instance
 	Tags map[string]string `pulumi:"tags"`
@@ -641,10 +641,10 @@ type instanceArgs struct {
 
 // The set of arguments for constructing a Instance resource.
 type InstanceArgs struct {
-	// The number of instances created, with a minimum of 1 and a maximum of 100
+	// The number of instances created, with a minimum of 1 and a maximum of 100. Default Value: `1`.
 	Amount pulumi.IntPtrInput
 	// The automatic release time of the pay-as-you-go instance. According to the [ISO 8601] standard, UTC +0 time is used. The format is: 'yyyy-MM-ddTHH:mm:ssZ '.
-	// - If the second ('ss') value is not '00', it is automatically taken as the start of the current minute ('mm').
+	// - If the second (`ss`) value is not '00', it is automatically taken as the start of the current minute (`mm`).
 	// - The minimum release time is one hour after the current time.
 	AutoReleaseTime pulumi.StringPtrInput
 	// Whether to automatically renew the logo. The default value is false. This parameter is invalid when you pay by volume.
@@ -673,7 +673,7 @@ type InstanceArgs struct {
 	ForceStop pulumi.StringPtrInput
 	// The host name of the instance. Example value: test-HostName
 	HostName pulumi.StringPtrInput
-	// The image ID of the instance. The arm version card cannot be filled in. Other specifications are required. Example value: m-5si16wo6simkt267p8b7h * * * *
+	// The image ID of the instance. The arm version card cannot be filled in. Other specifications are required. Example value: m-5si16wo6simkt267p8b7h
 	ImageId pulumi.StringPtrInput
 	// Whether the Payment type of the disk created with the instance is converted.
 	IncludeDataDisks pulumi.BoolPtrInput
@@ -693,10 +693,7 @@ type InstanceArgs struct {
 	InternetChargeType pulumi.StringPtrInput
 	// Maximum public network bandwidth. The field type is Long, and the precision may be lost during serialization/deserialization. Please note that the value must not be greater than 9007199254740991
 	InternetMaxBandwidthOut pulumi.IntPtrInput
-	// The IP type. Value:
-	// - ipv4 (default):IPv4
-	// - ipv6:IPv6
-	// - ipv4Andipv6:IPv4 and IPv6
+	// The IP type. Supported values:
 	IpType pulumi.StringPtrInput
 	// The key pair name.
 	//
@@ -710,9 +707,9 @@ type InstanceArgs struct {
 	Password pulumi.StringPtrInput
 	// Whether to use image preset password prompt: Password and KeyPairNamePasswordInherit must be passed
 	PasswordInherit pulumi.BoolPtrInput
-	// Instance payment method. Since v1.230.0, you can modify payment_type. Optional values:
-	// - Subscription: prepaid, annual and monthly
-	// - PayAsYouGo: Pay by volume
+	// Instance payment method. Since v1.230.0, you can modify `paymentType`. Optional values:
+	// - `Subscription`: prepaid, annual and monthly
+	// - `PayAsYouGo`: Pay by volume
 	PaymentType pulumi.StringInput
 	// The duration of the resource purchase. Value method:
 	// - If PeriodUnit is set to Day, Period can only be set to 3.
@@ -736,19 +733,22 @@ type InstanceArgs struct {
 	// - PriceLowPriority
 	// - PriceLowPriority (priority low price)
 	SchedulingPriceStrategy pulumi.StringPtrInput
-	// Scheduling policy. Optional values:
-	// - Concentrate for node-level scheduling
-	// - For regional scheduling, Concentrate, Disperse
+	// Scheduling policy. Supported values:
+	// - `Concentrate`: Concentrate scheduling; required for node-level scheduling.
+	// - `Disperse`: Disperse scheduling; supported for regional scheduling.
 	SchedulingStrategy pulumi.StringPtrInput
 	// ID of the security group to which the instance belongs.
 	SecurityId pulumi.StringPtrInput
-	// The bidding strategy for pay-as-you-go instances. It takes effect when the value of the 'InstanceChargeType' parameter is set to 'PostPaid. Value range:
+	// The bidding strategy for pay-as-you-go instances. It takes effect when the value of the `InstanceChargeType` parameter is set to `PostPaid`. Valid values:
 	// - NoSpot: normal pay-as-you-go instance (default)
 	// - SpotAsPriceGo: The system automatically bids, following the actual price in the current market.
 	SpotStrategy pulumi.StringPtrInput
-	// Status of the instance
+	// The status of the instance. Supported values:
+	// - `Running`: Running.
+	// - `Stopped`: Stopped.
+	// - `Expired`: Expired.
 	Status pulumi.StringPtrInput
-	// System Disk Specification. SystemDisk is a non-required parameter when InstanceType is x86_pm,x86_bmi,x86_bm,pc_bmi, or arm_bmi. SystemDisk is a required parameter when instanceType is other specification families. See `systemDisk` below.
+	// System Disk Specification. SystemDisk is a non-required parameter when InstanceType is `x86Pm`,`x86Bmi`,`x86Bm`,`pcBmi`, or `armBmi`. SystemDisk is a required parameter when instanceType is other specification families. See `systemDisk` below.
 	SystemDisk InstanceSystemDiskPtrInput
 	// The tag bound to the instance
 	Tags pulumi.StringMapInput
@@ -847,13 +847,13 @@ func (o InstanceOutput) ToInstanceOutputWithContext(ctx context.Context) Instanc
 	return o
 }
 
-// The number of instances created, with a minimum of 1 and a maximum of 100
+// The number of instances created, with a minimum of 1 and a maximum of 100. Default Value: `1`.
 func (o InstanceOutput) Amount() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.IntPtrOutput { return v.Amount }).(pulumi.IntPtrOutput)
 }
 
 // The automatic release time of the pay-as-you-go instance. According to the [ISO 8601] standard, UTC +0 time is used. The format is: 'yyyy-MM-ddTHH:mm:ssZ '.
-// - If the second ('ss') value is not '00', it is automatically taken as the start of the current minute ('mm').
+// - If the second (`ss`) value is not '00', it is automatically taken as the start of the current minute (`mm`).
 // - The minimum release time is one hour after the current time.
 func (o InstanceOutput) AutoReleaseTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.AutoReleaseTime }).(pulumi.StringPtrOutput)
@@ -909,7 +909,7 @@ func (o InstanceOutput) HostName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.HostName }).(pulumi.StringOutput)
 }
 
-// The image ID of the instance. The arm version card cannot be filled in. Other specifications are required. Example value: m-5si16wo6simkt267p8b7h * * * *
+// The image ID of the instance. The arm version card cannot be filled in. Other specifications are required. Example value: m-5si16wo6simkt267p8b7h
 func (o InstanceOutput) ImageId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.ImageId }).(pulumi.StringPtrOutput)
 }
@@ -950,10 +950,7 @@ func (o InstanceOutput) InternetMaxBandwidthOut() pulumi.IntOutput {
 	return o.ApplyT(func(v *Instance) pulumi.IntOutput { return v.InternetMaxBandwidthOut }).(pulumi.IntOutput)
 }
 
-// The IP type. Value:
-// - ipv4 (default):IPv4
-// - ipv6:IPv6
-// - ipv4Andipv6:IPv4 and IPv6
+// The IP type. Supported values:
 func (o InstanceOutput) IpType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.IpType }).(pulumi.StringPtrOutput)
 }
@@ -985,9 +982,9 @@ func (o InstanceOutput) PasswordInherit() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.BoolPtrOutput { return v.PasswordInherit }).(pulumi.BoolPtrOutput)
 }
 
-// Instance payment method. Since v1.230.0, you can modify payment_type. Optional values:
-// - Subscription: prepaid, annual and monthly
-// - PayAsYouGo: Pay by volume
+// Instance payment method. Since v1.230.0, you can modify `paymentType`. Optional values:
+// - `Subscription`: prepaid, annual and monthly
+// - `PayAsYouGo`: Pay by volume
 func (o InstanceOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.PaymentType }).(pulumi.StringOutput)
 }
@@ -1032,9 +1029,9 @@ func (o InstanceOutput) SchedulingPriceStrategy() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.SchedulingPriceStrategy }).(pulumi.StringPtrOutput)
 }
 
-// Scheduling policy. Optional values:
-// - Concentrate for node-level scheduling
-// - For regional scheduling, Concentrate, Disperse
+// Scheduling policy. Supported values:
+// - `Concentrate`: Concentrate scheduling; required for node-level scheduling.
+// - `Disperse`: Disperse scheduling; supported for regional scheduling.
 func (o InstanceOutput) SchedulingStrategy() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.SchedulingStrategy }).(pulumi.StringPtrOutput)
 }
@@ -1044,19 +1041,22 @@ func (o InstanceOutput) SecurityId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.SecurityId }).(pulumi.StringOutput)
 }
 
-// The bidding strategy for pay-as-you-go instances. It takes effect when the value of the 'InstanceChargeType' parameter is set to 'PostPaid. Value range:
+// The bidding strategy for pay-as-you-go instances. It takes effect when the value of the `InstanceChargeType` parameter is set to `PostPaid`. Valid values:
 // - NoSpot: normal pay-as-you-go instance (default)
 // - SpotAsPriceGo: The system automatically bids, following the actual price in the current market.
 func (o InstanceOutput) SpotStrategy() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.SpotStrategy }).(pulumi.StringPtrOutput)
 }
 
-// Status of the instance
+// The status of the instance. Supported values:
+// - `Running`: Running.
+// - `Stopped`: Stopped.
+// - `Expired`: Expired.
 func (o InstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
 
-// System Disk Specification. SystemDisk is a non-required parameter when InstanceType is x86_pm,x86_bmi,x86_bm,pc_bmi, or arm_bmi. SystemDisk is a required parameter when instanceType is other specification families. See `systemDisk` below.
+// System Disk Specification. SystemDisk is a non-required parameter when InstanceType is `x86Pm`,`x86Bmi`,`x86Bm`,`pcBmi`, or `armBmi`. SystemDisk is a required parameter when instanceType is other specification families. See `systemDisk` below.
 func (o InstanceOutput) SystemDisk() InstanceSystemDiskPtrOutput {
 	return o.ApplyT(func(v *Instance) InstanceSystemDiskPtrOutput { return v.SystemDisk }).(InstanceSystemDiskPtrOutput)
 }

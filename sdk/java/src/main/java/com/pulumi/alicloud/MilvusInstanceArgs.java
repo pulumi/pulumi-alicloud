@@ -95,14 +95,17 @@ public final class MilvusInstanceArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * User-defined configuration
+     * The user-defined configuration of the instance, in YAML format. For example:
      * 
      */
     @Import(name="configuration")
     private @Nullable Output<String> configuration;
 
     /**
-     * @return User-defined configuration
+     * @return {{% examples %}}
+     * The user-defined configuration of the instance, in YAML format. For example:
+     * 
+     * {{% /examples %}}
      * 
      */
     public Optional<Output<String>> configuration() {
@@ -230,18 +233,18 @@ public final class MilvusInstanceArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Availability Zone mode. The default Single.
-     * - Single: Single zone.
-     * - Two: Dual Availability Zones.
+     * Availability zone mode. Supported values:
+     * - `Single`: Single zone (default).
+     * - `Two`: Dual availability zones.
      * 
      */
     @Import(name="multiZoneMode")
     private @Nullable Output<String> multiZoneMode;
 
     /**
-     * @return Availability Zone mode. The default Single.
-     * - Single: Single zone.
-     * - Two: Dual Availability Zones.
+     * @return Availability zone mode. Supported values:
+     * - `Single`: Single zone (default).
+     * - `Two`: Dual availability zones.
      * 
      */
     public Optional<Output<String>> multiZoneMode() {
@@ -269,10 +272,6 @@ public final class MilvusInstanceArgs extends com.pulumi.resources.ResourceArgs 
 
     /**
      * Paid unit , Enumeration value:
-     * - Month: Month
-     * - Year: Year
-     * 
-     * &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
      * 
      */
     @Import(name="paymentDurationUnit")
@@ -280,10 +279,6 @@ public final class MilvusInstanceArgs extends com.pulumi.resources.ResourceArgs 
 
     /**
      * @return Paid unit , Enumeration value:
-     * - Month: Month
-     * - Year: Year
-     * 
-     * &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
      * 
      */
     public Optional<Output<String>> paymentDurationUnit() {
@@ -291,18 +286,18 @@ public final class MilvusInstanceArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Payment Type ,Enumeration value:
-     * - PayAsYouGo: Pay by volume
-     * - Subscription: Package year package month
+     * Payment type. Supported values:
+     * - `PayAsYouGo`: Pay-as-you-go.
+     * - `Subscription`: Subscription (monthly or yearly).
      * 
      */
     @Import(name="paymentType", required=true)
     private Output<String> paymentType;
 
     /**
-     * @return Payment Type ,Enumeration value:
-     * - PayAsYouGo: Pay by volume
-     * - Subscription: Package year package month
+     * @return Payment type. Supported values:
+     * - `PayAsYouGo`: Pay-as-you-go.
+     * - `Subscription`: Subscription (monthly or yearly).
      * 
      */
     public Output<String> paymentType() {
@@ -556,7 +551,10 @@ public final class MilvusInstanceArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param configuration User-defined configuration
+         * @param configuration {{% examples %}}
+         * The user-defined configuration of the instance, in YAML format. For example:
+         * 
+         * {{% /examples %}}
          * 
          * @return builder
          * 
@@ -567,7 +565,10 @@ public final class MilvusInstanceArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param configuration User-defined configuration
+         * @param configuration {{% examples %}}
+         * The user-defined configuration of the instance, in YAML format. For example:
+         * 
+         * {{% /examples %}}
          * 
          * @return builder
          * 
@@ -745,9 +746,9 @@ public final class MilvusInstanceArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param multiZoneMode Availability Zone mode. The default Single.
-         * - Single: Single zone.
-         * - Two: Dual Availability Zones.
+         * @param multiZoneMode Availability zone mode. Supported values:
+         * - `Single`: Single zone (default).
+         * - `Two`: Dual availability zones.
          * 
          * @return builder
          * 
@@ -758,9 +759,9 @@ public final class MilvusInstanceArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param multiZoneMode Availability Zone mode. The default Single.
-         * - Single: Single zone.
-         * - Two: Dual Availability Zones.
+         * @param multiZoneMode Availability zone mode. Supported values:
+         * - `Single`: Single zone (default).
+         * - `Two`: Dual availability zones.
          * 
          * @return builder
          * 
@@ -796,10 +797,6 @@ public final class MilvusInstanceArgs extends com.pulumi.resources.ResourceArgs 
 
         /**
          * @param paymentDurationUnit Paid unit , Enumeration value:
-         * - Month: Month
-         * - Year: Year
-         * 
-         * &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
          * 
          * @return builder
          * 
@@ -811,10 +808,6 @@ public final class MilvusInstanceArgs extends com.pulumi.resources.ResourceArgs 
 
         /**
          * @param paymentDurationUnit Paid unit , Enumeration value:
-         * - Month: Month
-         * - Year: Year
-         * 
-         * &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
          * 
          * @return builder
          * 
@@ -824,9 +817,9 @@ public final class MilvusInstanceArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param paymentType Payment Type ,Enumeration value:
-         * - PayAsYouGo: Pay by volume
-         * - Subscription: Package year package month
+         * @param paymentType Payment type. Supported values:
+         * - `PayAsYouGo`: Pay-as-you-go.
+         * - `Subscription`: Subscription (monthly or yearly).
          * 
          * @return builder
          * 
@@ -837,9 +830,9 @@ public final class MilvusInstanceArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param paymentType Payment Type ,Enumeration value:
-         * - PayAsYouGo: Pay by volume
-         * - Subscription: Package year package month
+         * @param paymentType Payment type. Supported values:
+         * - `PayAsYouGo`: Pay-as-you-go.
+         * - `Subscription`: Subscription (monthly or yearly).
          * 
          * @return builder
          * 

@@ -32,14 +32,14 @@ public final class IntegrationExporterState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The ID of the Integration Exporter instance.
+     * (Int) The ID of the Integration Exporter instance.
      * 
      */
     @Import(name="instanceId")
     private @Nullable Output<Integer> instanceId;
 
     /**
-     * @return The ID of the Integration Exporter instance.
+     * @return (Int) The ID of the Integration Exporter instance.
      * 
      */
     public Optional<Output<Integer>> instanceId() {
@@ -47,14 +47,14 @@ public final class IntegrationExporterState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The type of prometheus integration.
+     * The type of prometheus integration. Supported values:
      * 
      */
     @Import(name="integrationType")
     private @Nullable Output<String> integrationType;
 
     /**
-     * @return The type of prometheus integration.
+     * @return The type of prometheus integration. Supported values:
      * 
      */
     public Optional<Output<String>> integrationType() {
@@ -125,7 +125,7 @@ public final class IntegrationExporterState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param instanceId The ID of the Integration Exporter instance.
+         * @param instanceId (Int) The ID of the Integration Exporter instance.
          * 
          * @return builder
          * 
@@ -136,7 +136,7 @@ public final class IntegrationExporterState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param instanceId The ID of the Integration Exporter instance.
+         * @param instanceId (Int) The ID of the Integration Exporter instance.
          * 
          * @return builder
          * 
@@ -146,7 +146,7 @@ public final class IntegrationExporterState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param integrationType The type of prometheus integration.
+         * @param integrationType The type of prometheus integration. Supported values:
          * 
          * @return builder
          * 
@@ -157,7 +157,7 @@ public final class IntegrationExporterState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param integrationType The type of prometheus integration.
+         * @param integrationType The type of prometheus integration. Supported values:
          * 
          * @return builder
          * 

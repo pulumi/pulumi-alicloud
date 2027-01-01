@@ -54,7 +54,7 @@ class GetClustersResult:
     @pulumi.getter
     def clusters(self) -> Sequence['outputs.GetClustersClusterResult']:
         """
-        A list of Cassandra clusters. Its every element contains the following attributes:
+        A list of Cassandra clusters.
         """
         return pulumi.get(self, "clusters")
 
@@ -70,7 +70,7 @@ class GetClustersResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        The list of Cassandra cluster ids.
+        (List) The list of Cassandra cluster ids.
         """
         return pulumi.get(self, "ids")
 
@@ -83,7 +83,7 @@ class GetClustersResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        The name list of Cassandra clusters.
+        (List) The name list of Cassandra clusters.
         """
         return pulumi.get(self, "names")
 
@@ -96,7 +96,7 @@ class GetClustersResult:
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        A mapping of tags to assign to the resource.
+        (Optional, Map) A mapping of tags to assign to the resource.
         """
         return pulumi.get(self, "tags")
 
@@ -125,7 +125,7 @@ def get_clusters(ids: Optional[Sequence[_builtins.str]] = None,
     The `cassandra_get_clusters` data source provides a collection of Cassandra clusters available in Alicloud account.
     Filters support regular expression for the cluster name, ids or tags.
 
-    > **NOTE:**  Available in 1.88.0+.
+    > **NOTE:** Available since v1.88.0.
 
     > **DEPRECATED:**  This data source has been [deprecated](https://www.alibabacloud.com/help/en/apsaradb-for-cassandra/latest/cassandra-delisting-notice) from version `1.220.0`.
 
@@ -169,7 +169,7 @@ def get_clusters_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builti
     The `cassandra_get_clusters` data source provides a collection of Cassandra clusters available in Alicloud account.
     Filters support regular expression for the cluster name, ids or tags.
 
-    > **NOTE:**  Available in 1.88.0+.
+    > **NOTE:** Available since v1.88.0.
 
     > **DEPRECATED:**  This data source has been [deprecated](https://www.alibabacloud.com/help/en/apsaradb-for-cassandra/latest/cassandra-delisting-notice) from version `1.220.0`.
 

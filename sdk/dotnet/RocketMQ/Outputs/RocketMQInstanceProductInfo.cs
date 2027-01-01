@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.RocketMQ.Outputs
     public sealed class RocketMQInstanceProductInfo
     {
         /// <summary>
-        /// is open auto scaling.
+        /// is open auto scaling. If not specified, the value on the server side is retained.
         /// </summary>
         public readonly bool? AutoScaling;
         /// <summary>
@@ -38,7 +38,7 @@ namespace Pulumi.AliCloud.RocketMQ.Outputs
         /// </summary>
         public readonly string? StorageSecretKey;
         /// <summary>
-        /// is support auto scaling.
+        /// (Bool) is support auto scaling.
         /// </summary>
         public readonly bool? SupportAutoScaling;
         /// <summary>

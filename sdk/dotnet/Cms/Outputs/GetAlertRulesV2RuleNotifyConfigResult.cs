@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Cms.Outputs
     public sealed class GetAlertRulesV2RuleNotifyConfigResult
     {
         /// <summary>
-        /// The days of the week on which notifications are sent, 1-7 (type=DIRECT_NOTIFY).
+        /// (List) The days of the week on which notifications are sent, 1-7 (type=DIRECT_NOTIFY).
         /// </summary>
         public readonly ImmutableArray<int> ActiveDays;
         /// <summary>
-        /// The daily end time of the effective notification period (HH:mm, type=DIRECT_NOTIFY).
+        /// (String) The daily end time of the effective notification period (HH:mm, type=DIRECT_NOTIFY).
         /// </summary>
         public readonly string ActiveEndTime;
         /// <summary>
-        /// The daily start time of the effective notification period (HH:mm, type=DIRECT_NOTIFY).
+        /// (String) The daily start time of the effective notification period (HH:mm, type=DIRECT_NOTIFY).
         /// </summary>
         public readonly string ActiveStartTime;
         /// <summary>
@@ -30,19 +30,19 @@ namespace Pulumi.AliCloud.Cms.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAlertRulesV2RuleNotifyConfigChannelResult> Channels;
         /// <summary>
-        /// List of notification policy IDs (type=NOTIFY_POLICY, up to 1 for the current business).
+        /// (List) List of notification policy IDs (type=NOTIFY_POLICY, up to 1 for the current business).
         /// </summary>
         public readonly ImmutableArray<string> NotifyStrategies;
         /// <summary>
-        /// The channel silence period in seconds (type=DIRECT_NOTIFY).
+        /// (Int) The channel silence period in seconds (type=DIRECT_NOTIFY).
         /// </summary>
         public readonly int SilenceTimeSecs;
         /// <summary>
-        /// The scheduling type.
+        /// (String) The scheduling type.
         /// </summary>
         public readonly string Type;
         /// <summary>
-        /// UTC time zone offset (type=DIRECT_NOTIFY).
+        /// (String) UTC time zone offset (type=DIRECT_NOTIFY).
         /// </summary>
         public readonly string UtcOffset;
 

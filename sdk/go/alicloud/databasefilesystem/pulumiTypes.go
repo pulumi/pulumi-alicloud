@@ -111,27 +111,27 @@ func (o InstanceEcsListArrayOutput) Index(i pulumi.IntInput) InstanceEcsListOutp
 }
 
 type GetAutoSnapShotPoliciesAutoSnapShotPolicy struct {
-	// The number of database file systems set by the automatic snapshot policy.
+	// (Int) The number of database file systems set by the automatic snapshot policy.
 	AppliedDbfsNumber int `pulumi:"appliedDbfsNumber"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime string `pulumi:"createTime"`
-	// The ID of the policy.
+	// (String) The ID of the policy.
 	Id string `pulumi:"id"`
-	// Last modification time of automatic snapshot policy
+	// (String) Last modification time of automatic snapshot policy
 	LastModified string `pulumi:"lastModified"`
-	// Automatic snapshot policy ID
+	// (String) Automatic snapshot policy ID
 	PolicyId string `pulumi:"policyId"`
-	// Automatic snapshot policy name
+	// (String) Automatic snapshot policy name
 	PolicyName string `pulumi:"policyName"`
-	// A collection of automatic snapshots performed on several days of the week.
+	// (List) A collection of automatic snapshots performed on several days of the week.
 	RepeatWeekdays []string `pulumi:"repeatWeekdays"`
-	// Automatic snapshot retention days
+	// (Int) Automatic snapshot retention days
 	RetentionDays int `pulumi:"retentionDays"`
-	// Automatic snapshot policy status
+	// (String) Automatic snapshot policy status
 	Status string `pulumi:"status"`
-	// Automatic snapshot policy status details
+	// (String) Automatic snapshot policy status details
 	StatusDetail string `pulumi:"statusDetail"`
-	// The set of times at which the snapshot is taken on the day the automatic snapshot is executed.
+	// (List) The set of times at which the snapshot is taken on the day the automatic snapshot is executed.
 	TimePoints []string `pulumi:"timePoints"`
 }
 
@@ -147,27 +147,27 @@ type GetAutoSnapShotPoliciesAutoSnapShotPolicyInput interface {
 }
 
 type GetAutoSnapShotPoliciesAutoSnapShotPolicyArgs struct {
-	// The number of database file systems set by the automatic snapshot policy.
+	// (Int) The number of database file systems set by the automatic snapshot policy.
 	AppliedDbfsNumber pulumi.IntInput `pulumi:"appliedDbfsNumber"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The ID of the policy.
+	// (String) The ID of the policy.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Last modification time of automatic snapshot policy
+	// (String) Last modification time of automatic snapshot policy
 	LastModified pulumi.StringInput `pulumi:"lastModified"`
-	// Automatic snapshot policy ID
+	// (String) Automatic snapshot policy ID
 	PolicyId pulumi.StringInput `pulumi:"policyId"`
-	// Automatic snapshot policy name
+	// (String) Automatic snapshot policy name
 	PolicyName pulumi.StringInput `pulumi:"policyName"`
-	// A collection of automatic snapshots performed on several days of the week.
+	// (List) A collection of automatic snapshots performed on several days of the week.
 	RepeatWeekdays pulumi.StringArrayInput `pulumi:"repeatWeekdays"`
-	// Automatic snapshot retention days
+	// (Int) Automatic snapshot retention days
 	RetentionDays pulumi.IntInput `pulumi:"retentionDays"`
-	// Automatic snapshot policy status
+	// (String) Automatic snapshot policy status
 	Status pulumi.StringInput `pulumi:"status"`
-	// Automatic snapshot policy status details
+	// (String) Automatic snapshot policy status details
 	StatusDetail pulumi.StringInput `pulumi:"statusDetail"`
-	// The set of times at which the snapshot is taken on the day the automatic snapshot is executed.
+	// (List) The set of times at which the snapshot is taken on the day the automatic snapshot is executed.
 	TimePoints pulumi.StringArrayInput `pulumi:"timePoints"`
 }
 
@@ -222,57 +222,57 @@ func (o GetAutoSnapShotPoliciesAutoSnapShotPolicyOutput) ToGetAutoSnapShotPolici
 	return o
 }
 
-// The number of database file systems set by the automatic snapshot policy.
+// (Int) The number of database file systems set by the automatic snapshot policy.
 func (o GetAutoSnapShotPoliciesAutoSnapShotPolicyOutput) AppliedDbfsNumber() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAutoSnapShotPoliciesAutoSnapShotPolicy) int { return v.AppliedDbfsNumber }).(pulumi.IntOutput)
 }
 
-// The creation time of the resource
+// (String) The creation time of the resource
 func (o GetAutoSnapShotPoliciesAutoSnapShotPolicyOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAutoSnapShotPoliciesAutoSnapShotPolicy) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The ID of the policy.
+// (String) The ID of the policy.
 func (o GetAutoSnapShotPoliciesAutoSnapShotPolicyOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAutoSnapShotPoliciesAutoSnapShotPolicy) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Last modification time of automatic snapshot policy
+// (String) Last modification time of automatic snapshot policy
 func (o GetAutoSnapShotPoliciesAutoSnapShotPolicyOutput) LastModified() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAutoSnapShotPoliciesAutoSnapShotPolicy) string { return v.LastModified }).(pulumi.StringOutput)
 }
 
-// Automatic snapshot policy ID
+// (String) Automatic snapshot policy ID
 func (o GetAutoSnapShotPoliciesAutoSnapShotPolicyOutput) PolicyId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAutoSnapShotPoliciesAutoSnapShotPolicy) string { return v.PolicyId }).(pulumi.StringOutput)
 }
 
-// Automatic snapshot policy name
+// (String) Automatic snapshot policy name
 func (o GetAutoSnapShotPoliciesAutoSnapShotPolicyOutput) PolicyName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAutoSnapShotPoliciesAutoSnapShotPolicy) string { return v.PolicyName }).(pulumi.StringOutput)
 }
 
-// A collection of automatic snapshots performed on several days of the week.
+// (List) A collection of automatic snapshots performed on several days of the week.
 func (o GetAutoSnapShotPoliciesAutoSnapShotPolicyOutput) RepeatWeekdays() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAutoSnapShotPoliciesAutoSnapShotPolicy) []string { return v.RepeatWeekdays }).(pulumi.StringArrayOutput)
 }
 
-// Automatic snapshot retention days
+// (Int) Automatic snapshot retention days
 func (o GetAutoSnapShotPoliciesAutoSnapShotPolicyOutput) RetentionDays() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAutoSnapShotPoliciesAutoSnapShotPolicy) int { return v.RetentionDays }).(pulumi.IntOutput)
 }
 
-// Automatic snapshot policy status
+// (String) Automatic snapshot policy status
 func (o GetAutoSnapShotPoliciesAutoSnapShotPolicyOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAutoSnapShotPoliciesAutoSnapShotPolicy) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// Automatic snapshot policy status details
+// (String) Automatic snapshot policy status details
 func (o GetAutoSnapShotPoliciesAutoSnapShotPolicyOutput) StatusDetail() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAutoSnapShotPoliciesAutoSnapShotPolicy) string { return v.StatusDetail }).(pulumi.StringOutput)
 }
 
-// The set of times at which the snapshot is taken on the day the automatic snapshot is executed.
+// (List) The set of times at which the snapshot is taken on the day the automatic snapshot is executed.
 func (o GetAutoSnapShotPoliciesAutoSnapShotPolicyOutput) TimePoints() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAutoSnapShotPoliciesAutoSnapShotPolicy) []string { return v.TimePoints }).(pulumi.StringArrayOutput)
 }
@@ -298,39 +298,39 @@ func (o GetAutoSnapShotPoliciesAutoSnapShotPolicyArrayOutput) Index(i pulumi.Int
 }
 
 type GetInstancesInstance struct {
-	// the number of nodes of the Database file system.
+	// (Int) the number of nodes of the Database file system.
 	AttachNodeNumber int `pulumi:"attachNodeNumber"`
-	// The type of the Database file system. Valid values: `standard`.
+	// (String) The type of the Database file system. Valid values: `standard`.
 	Category string `pulumi:"category"`
-	// The create time of the Database file system.
+	// (String) The create time of the Database file system.
 	CreateTime string `pulumi:"createTime"`
-	// The cluster ID of the Database file system.
+	// (String) The cluster ID of the Database file system.
 	DbfsClusterId string `pulumi:"dbfsClusterId"`
 	// The collection of ECS instances mounted to the Database file system.
 	EcsLists []GetInstancesInstanceEcsList `pulumi:"ecsLists"`
-	// Whether to create the Database file system in RAID way. Valid values : `true` anf `false`.
+	// (Bool) Whether to create the Database file system in RAID way. Valid values : `true` anf `false`.
 	EnableRaid bool `pulumi:"enableRaid"`
-	// Whether to encrypt the Database file system. Valid values: `true` and `false`.
+	// (Bool) Whether to encrypt the Database file system. Valid values: `true` and `false`.
 	Encryption bool `pulumi:"encryption"`
-	// The ID of the Instance.
+	// (String) The ID of the Instance.
 	Id string `pulumi:"id"`
-	// The ID of the Database File System
+	// (String) The ID of the Database File System
 	InstanceId string `pulumi:"instanceId"`
-	// The name of the Database file system.
+	// (String) The name of the Database file system.
 	InstanceName string `pulumi:"instanceName"`
-	// The KMS key ID of the Database file system used. This parameter is valid When `encryption` parameter is set to `true`.
+	// (String) The KMS key ID of the Database file system used. This parameter is valid When `encryption` parameter is set to `true`.
 	KmsKeyId string `pulumi:"kmsKeyId"`
-	// Thr payment type of the Database file system. Valid value: `PayAsYouGo`.
+	// (String) Thr payment type of the Database file system. Valid value: `PayAsYouGo`.
 	PaymentType string `pulumi:"paymentType"`
-	// The performance level of the Database file system. Valid values: `PL0`, `PL1`, `PL2`, `PL3`.
+	// (String) The performance level of the Database file system. Valid values: `PL0`, `PL1`, `PL2`, `PL3`.
 	PerformanceLevel string `pulumi:"performanceLevel"`
-	// The number of strip . When `enableRaid` parameter is set to `true` will transfer. This parameter is valid When `enableRaid` parameter is set to `true`.
+	// (String) The number of strip . When `enableRaid` parameter is set to `true` will transfer. This parameter is valid When `enableRaid` parameter is set to `true`.
 	RaidStripeUnitNumber string `pulumi:"raidStripeUnitNumber"`
-	// The size Of the Database file system. Unit: GiB.
+	// (Int) The size Of the Database file system. Unit: GiB.
 	Size int `pulumi:"size"`
-	// The status of the Database file system.
+	// Database file system state. Valid values: `attached`, `attaching`, `creating`, `deleted`, `deleting`, `detaching`, `resizing`, `snapshotting`, `unattached`, `upgrading`.
 	Status string `pulumi:"status"`
-	// The Zone ID of the Database file system.
+	// (String) The Zone ID of the Database file system.
 	ZoneId string `pulumi:"zoneId"`
 }
 
@@ -346,39 +346,39 @@ type GetInstancesInstanceInput interface {
 }
 
 type GetInstancesInstanceArgs struct {
-	// the number of nodes of the Database file system.
+	// (Int) the number of nodes of the Database file system.
 	AttachNodeNumber pulumi.IntInput `pulumi:"attachNodeNumber"`
-	// The type of the Database file system. Valid values: `standard`.
+	// (String) The type of the Database file system. Valid values: `standard`.
 	Category pulumi.StringInput `pulumi:"category"`
-	// The create time of the Database file system.
+	// (String) The create time of the Database file system.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The cluster ID of the Database file system.
+	// (String) The cluster ID of the Database file system.
 	DbfsClusterId pulumi.StringInput `pulumi:"dbfsClusterId"`
 	// The collection of ECS instances mounted to the Database file system.
 	EcsLists GetInstancesInstanceEcsListArrayInput `pulumi:"ecsLists"`
-	// Whether to create the Database file system in RAID way. Valid values : `true` anf `false`.
+	// (Bool) Whether to create the Database file system in RAID way. Valid values : `true` anf `false`.
 	EnableRaid pulumi.BoolInput `pulumi:"enableRaid"`
-	// Whether to encrypt the Database file system. Valid values: `true` and `false`.
+	// (Bool) Whether to encrypt the Database file system. Valid values: `true` and `false`.
 	Encryption pulumi.BoolInput `pulumi:"encryption"`
-	// The ID of the Instance.
+	// (String) The ID of the Instance.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of the Database File System
+	// (String) The ID of the Database File System
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// The name of the Database file system.
+	// (String) The name of the Database file system.
 	InstanceName pulumi.StringInput `pulumi:"instanceName"`
-	// The KMS key ID of the Database file system used. This parameter is valid When `encryption` parameter is set to `true`.
+	// (String) The KMS key ID of the Database file system used. This parameter is valid When `encryption` parameter is set to `true`.
 	KmsKeyId pulumi.StringInput `pulumi:"kmsKeyId"`
-	// Thr payment type of the Database file system. Valid value: `PayAsYouGo`.
+	// (String) Thr payment type of the Database file system. Valid value: `PayAsYouGo`.
 	PaymentType pulumi.StringInput `pulumi:"paymentType"`
-	// The performance level of the Database file system. Valid values: `PL0`, `PL1`, `PL2`, `PL3`.
+	// (String) The performance level of the Database file system. Valid values: `PL0`, `PL1`, `PL2`, `PL3`.
 	PerformanceLevel pulumi.StringInput `pulumi:"performanceLevel"`
-	// The number of strip . When `enableRaid` parameter is set to `true` will transfer. This parameter is valid When `enableRaid` parameter is set to `true`.
+	// (String) The number of strip . When `enableRaid` parameter is set to `true` will transfer. This parameter is valid When `enableRaid` parameter is set to `true`.
 	RaidStripeUnitNumber pulumi.StringInput `pulumi:"raidStripeUnitNumber"`
-	// The size Of the Database file system. Unit: GiB.
+	// (Int) The size Of the Database file system. Unit: GiB.
 	Size pulumi.IntInput `pulumi:"size"`
-	// The status of the Database file system.
+	// Database file system state. Valid values: `attached`, `attaching`, `creating`, `deleted`, `deleting`, `detaching`, `resizing`, `snapshotting`, `unattached`, `upgrading`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The Zone ID of the Database file system.
+	// (String) The Zone ID of the Database file system.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
 }
 
@@ -433,22 +433,22 @@ func (o GetInstancesInstanceOutput) ToGetInstancesInstanceOutputWithContext(ctx 
 	return o
 }
 
-// the number of nodes of the Database file system.
+// (Int) the number of nodes of the Database file system.
 func (o GetInstancesInstanceOutput) AttachNodeNumber() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstancesInstance) int { return v.AttachNodeNumber }).(pulumi.IntOutput)
 }
 
-// The type of the Database file system. Valid values: `standard`.
+// (String) The type of the Database file system. Valid values: `standard`.
 func (o GetInstancesInstanceOutput) Category() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Category }).(pulumi.StringOutput)
 }
 
-// The create time of the Database file system.
+// (String) The create time of the Database file system.
 func (o GetInstancesInstanceOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The cluster ID of the Database file system.
+// (String) The cluster ID of the Database file system.
 func (o GetInstancesInstanceOutput) DbfsClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.DbfsClusterId }).(pulumi.StringOutput)
 }
@@ -458,62 +458,62 @@ func (o GetInstancesInstanceOutput) EcsLists() GetInstancesInstanceEcsListArrayO
 	return o.ApplyT(func(v GetInstancesInstance) []GetInstancesInstanceEcsList { return v.EcsLists }).(GetInstancesInstanceEcsListArrayOutput)
 }
 
-// Whether to create the Database file system in RAID way. Valid values : `true` anf `false`.
+// (Bool) Whether to create the Database file system in RAID way. Valid values : `true` anf `false`.
 func (o GetInstancesInstanceOutput) EnableRaid() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetInstancesInstance) bool { return v.EnableRaid }).(pulumi.BoolOutput)
 }
 
-// Whether to encrypt the Database file system. Valid values: `true` and `false`.
+// (Bool) Whether to encrypt the Database file system. Valid values: `true` and `false`.
 func (o GetInstancesInstanceOutput) Encryption() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetInstancesInstance) bool { return v.Encryption }).(pulumi.BoolOutput)
 }
 
-// The ID of the Instance.
+// (String) The ID of the Instance.
 func (o GetInstancesInstanceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the Database File System
+// (String) The ID of the Database File System
 func (o GetInstancesInstanceOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The name of the Database file system.
+// (String) The name of the Database file system.
 func (o GetInstancesInstanceOutput) InstanceName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.InstanceName }).(pulumi.StringOutput)
 }
 
-// The KMS key ID of the Database file system used. This parameter is valid When `encryption` parameter is set to `true`.
+// (String) The KMS key ID of the Database file system used. This parameter is valid When `encryption` parameter is set to `true`.
 func (o GetInstancesInstanceOutput) KmsKeyId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.KmsKeyId }).(pulumi.StringOutput)
 }
 
-// Thr payment type of the Database file system. Valid value: `PayAsYouGo`.
+// (String) Thr payment type of the Database file system. Valid value: `PayAsYouGo`.
 func (o GetInstancesInstanceOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// The performance level of the Database file system. Valid values: `PL0`, `PL1`, `PL2`, `PL3`.
+// (String) The performance level of the Database file system. Valid values: `PL0`, `PL1`, `PL2`, `PL3`.
 func (o GetInstancesInstanceOutput) PerformanceLevel() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.PerformanceLevel }).(pulumi.StringOutput)
 }
 
-// The number of strip . When `enableRaid` parameter is set to `true` will transfer. This parameter is valid When `enableRaid` parameter is set to `true`.
+// (String) The number of strip . When `enableRaid` parameter is set to `true` will transfer. This parameter is valid When `enableRaid` parameter is set to `true`.
 func (o GetInstancesInstanceOutput) RaidStripeUnitNumber() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.RaidStripeUnitNumber }).(pulumi.StringOutput)
 }
 
-// The size Of the Database file system. Unit: GiB.
+// (Int) The size Of the Database file system. Unit: GiB.
 func (o GetInstancesInstanceOutput) Size() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstancesInstance) int { return v.Size }).(pulumi.IntOutput)
 }
 
-// The status of the Database file system.
+// Database file system state. Valid values: `attached`, `attaching`, `creating`, `deleted`, `deleting`, `detaching`, `resizing`, `snapshotting`, `unattached`, `upgrading`.
 func (o GetInstancesInstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The Zone ID of the Database file system.
+// (String) The Zone ID of the Database file system.
 func (o GetInstancesInstanceOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.ZoneId }).(pulumi.StringOutput)
 }
@@ -539,7 +539,7 @@ func (o GetInstancesInstanceArrayOutput) Index(i pulumi.IntInput) GetInstancesIn
 }
 
 type GetInstancesInstanceEcsList struct {
-	// The ID of the ECS instance.
+	// (String) The ID of the ECS instance.
 	EcsId string `pulumi:"ecsId"`
 }
 
@@ -555,7 +555,7 @@ type GetInstancesInstanceEcsListInput interface {
 }
 
 type GetInstancesInstanceEcsListArgs struct {
-	// The ID of the ECS instance.
+	// (String) The ID of the ECS instance.
 	EcsId pulumi.StringInput `pulumi:"ecsId"`
 }
 
@@ -610,7 +610,7 @@ func (o GetInstancesInstanceEcsListOutput) ToGetInstancesInstanceEcsListOutputWi
 	return o
 }
 
-// The ID of the ECS instance.
+// (String) The ID of the ECS instance.
 func (o GetInstancesInstanceEcsListOutput) EcsId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstanceEcsList) string { return v.EcsId }).(pulumi.StringOutput)
 }
@@ -636,33 +636,33 @@ func (o GetInstancesInstanceEcsListArrayOutput) Index(i pulumi.IntInput) GetInst
 }
 
 type GetSnapshotsSnapshot struct {
-	// The type of the Snapshot.
+	// (String) The type of the Snapshot.
 	Category string `pulumi:"category"`
-	// The creation time of the snapshot.
+	// (String) The creation time of the snapshot.
 	CreateTime string `pulumi:"createTime"`
-	// The description of the snapshot.
+	// (String) The description of the snapshot.
 	Description string `pulumi:"description"`
-	// The ID of the Snapshot.
+	// (String) The ID of the Snapshot.
 	Id string `pulumi:"id"`
-	// The ID of the database file system.
+	// (String) The ID of the database file system.
 	InstanceId string `pulumi:"instanceId"`
-	// The last modification time of the snapshot.
+	// (String) The last modification time of the snapshot.
 	LastModifiedTime string `pulumi:"lastModifiedTime"`
-	// The progress of the snapshot.
+	// (String) The progress of the snapshot.
 	Progress string `pulumi:"progress"`
-	// The remaining completion time of the snapshot being created, in seconds.
+	// (Int) The remaining completion time of the snapshot being created, in seconds.
 	RemainTime int `pulumi:"remainTime"`
-	// The retention days of the snapshot.
+	// (Int) The retention days of the snapshot.
 	RetentionDays int `pulumi:"retentionDays"`
-	// The ID of the snapshot.
+	// (String) The ID of the snapshot.
 	SnapshotId string `pulumi:"snapshotId"`
-	// The name of the snapshot.
+	// (String) The name of the snapshot.
 	SnapshotName string `pulumi:"snapshotName"`
-	// The creation of the snapshot.
+	// (String) The creation of the snapshot.
 	SnapshotType string `pulumi:"snapshotType"`
-	// Source database file system capacity.
+	// (Int) Source database file system capacity.
 	SourceFsSize int `pulumi:"sourceFsSize"`
-	// The status of the snapshot. Possible values: `progressing`, `accomplished`, `failed`.
+	// The status of the snapshot. Valid values: `accomplished`, `failed`, `progressing`.
 	Status string `pulumi:"status"`
 }
 
@@ -678,33 +678,33 @@ type GetSnapshotsSnapshotInput interface {
 }
 
 type GetSnapshotsSnapshotArgs struct {
-	// The type of the Snapshot.
+	// (String) The type of the Snapshot.
 	Category pulumi.StringInput `pulumi:"category"`
-	// The creation time of the snapshot.
+	// (String) The creation time of the snapshot.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The description of the snapshot.
+	// (String) The description of the snapshot.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the Snapshot.
+	// (String) The ID of the Snapshot.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of the database file system.
+	// (String) The ID of the database file system.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// The last modification time of the snapshot.
+	// (String) The last modification time of the snapshot.
 	LastModifiedTime pulumi.StringInput `pulumi:"lastModifiedTime"`
-	// The progress of the snapshot.
+	// (String) The progress of the snapshot.
 	Progress pulumi.StringInput `pulumi:"progress"`
-	// The remaining completion time of the snapshot being created, in seconds.
+	// (Int) The remaining completion time of the snapshot being created, in seconds.
 	RemainTime pulumi.IntInput `pulumi:"remainTime"`
-	// The retention days of the snapshot.
+	// (Int) The retention days of the snapshot.
 	RetentionDays pulumi.IntInput `pulumi:"retentionDays"`
-	// The ID of the snapshot.
+	// (String) The ID of the snapshot.
 	SnapshotId pulumi.StringInput `pulumi:"snapshotId"`
-	// The name of the snapshot.
+	// (String) The name of the snapshot.
 	SnapshotName pulumi.StringInput `pulumi:"snapshotName"`
-	// The creation of the snapshot.
+	// (String) The creation of the snapshot.
 	SnapshotType pulumi.StringInput `pulumi:"snapshotType"`
-	// Source database file system capacity.
+	// (Int) Source database file system capacity.
 	SourceFsSize pulumi.IntInput `pulumi:"sourceFsSize"`
-	// The status of the snapshot. Possible values: `progressing`, `accomplished`, `failed`.
+	// The status of the snapshot. Valid values: `accomplished`, `failed`, `progressing`.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -759,72 +759,72 @@ func (o GetSnapshotsSnapshotOutput) ToGetSnapshotsSnapshotOutputWithContext(ctx 
 	return o
 }
 
-// The type of the Snapshot.
+// (String) The type of the Snapshot.
 func (o GetSnapshotsSnapshotOutput) Category() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.Category }).(pulumi.StringOutput)
 }
 
-// The creation time of the snapshot.
+// (String) The creation time of the snapshot.
 func (o GetSnapshotsSnapshotOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The description of the snapshot.
+// (String) The description of the snapshot.
 func (o GetSnapshotsSnapshotOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the Snapshot.
+// (String) The ID of the Snapshot.
 func (o GetSnapshotsSnapshotOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the database file system.
+// (String) The ID of the database file system.
 func (o GetSnapshotsSnapshotOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The last modification time of the snapshot.
+// (String) The last modification time of the snapshot.
 func (o GetSnapshotsSnapshotOutput) LastModifiedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.LastModifiedTime }).(pulumi.StringOutput)
 }
 
-// The progress of the snapshot.
+// (String) The progress of the snapshot.
 func (o GetSnapshotsSnapshotOutput) Progress() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.Progress }).(pulumi.StringOutput)
 }
 
-// The remaining completion time of the snapshot being created, in seconds.
+// (Int) The remaining completion time of the snapshot being created, in seconds.
 func (o GetSnapshotsSnapshotOutput) RemainTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) int { return v.RemainTime }).(pulumi.IntOutput)
 }
 
-// The retention days of the snapshot.
+// (Int) The retention days of the snapshot.
 func (o GetSnapshotsSnapshotOutput) RetentionDays() pulumi.IntOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) int { return v.RetentionDays }).(pulumi.IntOutput)
 }
 
-// The ID of the snapshot.
+// (String) The ID of the snapshot.
 func (o GetSnapshotsSnapshotOutput) SnapshotId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.SnapshotId }).(pulumi.StringOutput)
 }
 
-// The name of the snapshot.
+// (String) The name of the snapshot.
 func (o GetSnapshotsSnapshotOutput) SnapshotName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.SnapshotName }).(pulumi.StringOutput)
 }
 
-// The creation of the snapshot.
+// (String) The creation of the snapshot.
 func (o GetSnapshotsSnapshotOutput) SnapshotType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.SnapshotType }).(pulumi.StringOutput)
 }
 
-// Source database file system capacity.
+// (Int) Source database file system capacity.
 func (o GetSnapshotsSnapshotOutput) SourceFsSize() pulumi.IntOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) int { return v.SourceFsSize }).(pulumi.IntOutput)
 }
 
-// The status of the snapshot. Possible values: `progressing`, `accomplished`, `failed`.
+// The status of the snapshot. Valid values: `accomplished`, `failed`, `progressing`.
 func (o GetSnapshotsSnapshotOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.Status }).(pulumi.StringOutput)
 }

@@ -102,7 +102,7 @@ type GetIpamIpamPoolAllocationsArgs struct {
 	Ids []string `pulumi:"ids"`
 	// The instance ID of the ipam pool allocation.
 	IpamPoolAllocationId *string `pulumi:"ipamPoolAllocationId"`
-	// The name of the ipam pool allocation.It must be 1 to 128 characters in length and cannot start with 'http:// 'or 'https.
+	// The name of the ipam pool allocation.It must be 1 to 128 characters in length and cannot start with `http://` or `https`.
 	IpamPoolAllocationName *string `pulumi:"ipamPoolAllocationName"`
 	// The ID of the IPAM Pool.
 	IpamPoolId string `pulumi:"ipamPoolId"`
@@ -114,22 +114,22 @@ type GetIpamIpamPoolAllocationsArgs struct {
 
 // A collection of values returned by getIpamIpamPoolAllocations.
 type GetIpamIpamPoolAllocationsResult struct {
-	// A list of Ipam Pool Allocation Entries. Each element contains the following attributes:
+	// A list of Ipam Pool Allocation Entries.
 	Allocations []GetIpamIpamPoolAllocationsAllocation `pulumi:"allocations"`
-	// The allocated address segment.
+	// (String) The allocated address segment.
 	Cidr *string `pulumi:"cidr"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Ipam Pool Allocation IDs.
+	// (List) A list of Ipam Pool Allocation IDs.
 	Ids []string `pulumi:"ids"`
-	// The instance ID of the ipam pool allocation.
+	// (String) The instance ID of the ipam pool allocation.
 	IpamPoolAllocationId *string `pulumi:"ipamPoolAllocationId"`
-	// The name of the ipam pool allocation.It must be 1 to 128 characters in length and cannot start with 'http:// 'or 'https.
+	// (String) The name of the ipam pool allocation.It must be 1 to 128 characters in length and cannot start with `http://` or `https`.
 	IpamPoolAllocationName *string `pulumi:"ipamPoolAllocationName"`
-	// The ID of the IPAM Pool.
+	// (String) The ID of the IPAM Pool.
 	IpamPoolId string  `pulumi:"ipamPoolId"`
 	NameRegex  *string `pulumi:"nameRegex"`
-	// A list of name of Ipam Pool Allocations.
+	// (List) A list of name of Ipam Pool Allocations.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
 }
@@ -147,7 +147,7 @@ type GetIpamIpamPoolAllocationsOutputArgs struct {
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
 	// The instance ID of the ipam pool allocation.
 	IpamPoolAllocationId pulumi.StringPtrInput `pulumi:"ipamPoolAllocationId"`
-	// The name of the ipam pool allocation.It must be 1 to 128 characters in length and cannot start with 'http:// 'or 'https.
+	// The name of the ipam pool allocation.It must be 1 to 128 characters in length and cannot start with `http://` or `https`.
 	IpamPoolAllocationName pulumi.StringPtrInput `pulumi:"ipamPoolAllocationName"`
 	// The ID of the IPAM Pool.
 	IpamPoolId pulumi.StringInput `pulumi:"ipamPoolId"`
@@ -176,12 +176,12 @@ func (o GetIpamIpamPoolAllocationsResultOutput) ToGetIpamIpamPoolAllocationsResu
 	return o
 }
 
-// A list of Ipam Pool Allocation Entries. Each element contains the following attributes:
+// A list of Ipam Pool Allocation Entries.
 func (o GetIpamIpamPoolAllocationsResultOutput) Allocations() GetIpamIpamPoolAllocationsAllocationArrayOutput {
 	return o.ApplyT(func(v GetIpamIpamPoolAllocationsResult) []GetIpamIpamPoolAllocationsAllocation { return v.Allocations }).(GetIpamIpamPoolAllocationsAllocationArrayOutput)
 }
 
-// The allocated address segment.
+// (String) The allocated address segment.
 func (o GetIpamIpamPoolAllocationsResultOutput) Cidr() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetIpamIpamPoolAllocationsResult) *string { return v.Cidr }).(pulumi.StringPtrOutput)
 }
@@ -191,22 +191,22 @@ func (o GetIpamIpamPoolAllocationsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpamIpamPoolAllocationsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Ipam Pool Allocation IDs.
+// (List) A list of Ipam Pool Allocation IDs.
 func (o GetIpamIpamPoolAllocationsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetIpamIpamPoolAllocationsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// The instance ID of the ipam pool allocation.
+// (String) The instance ID of the ipam pool allocation.
 func (o GetIpamIpamPoolAllocationsResultOutput) IpamPoolAllocationId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetIpamIpamPoolAllocationsResult) *string { return v.IpamPoolAllocationId }).(pulumi.StringPtrOutput)
 }
 
-// The name of the ipam pool allocation.It must be 1 to 128 characters in length and cannot start with 'http:// 'or 'https.
+// (String) The name of the ipam pool allocation.It must be 1 to 128 characters in length and cannot start with `http://` or `https`.
 func (o GetIpamIpamPoolAllocationsResultOutput) IpamPoolAllocationName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetIpamIpamPoolAllocationsResult) *string { return v.IpamPoolAllocationName }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the IPAM Pool.
+// (String) The ID of the IPAM Pool.
 func (o GetIpamIpamPoolAllocationsResultOutput) IpamPoolId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpamIpamPoolAllocationsResult) string { return v.IpamPoolId }).(pulumi.StringOutput)
 }
@@ -215,7 +215,7 @@ func (o GetIpamIpamPoolAllocationsResultOutput) NameRegex() pulumi.StringPtrOutp
 	return o.ApplyT(func(v GetIpamIpamPoolAllocationsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of name of Ipam Pool Allocations.
+// (List) A list of name of Ipam Pool Allocations.
 func (o GetIpamIpamPoolAllocationsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetIpamIpamPoolAllocationsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }

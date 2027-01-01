@@ -81,7 +81,7 @@ namespace Pulumi.AliCloud.Dns
         public Output<string?> Lang { get; private set; } = null!;
 
         /// <summary>
-        /// The resolution line of domain record. When the `Type` is `FORWORD_URL`, this parameter must be `Default`. Default value is `Default`. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/alibaba-cloud-dns/latest/adding-a-dns-record) or using alicloud.dns.getResolutionLines in data source to get the value.
+        /// The resolution line of domain record. When the `Type` is `FORWORD_URL`, this parameter must be `Default`. Default value is `Default`. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/alibaba-cloud-dns/latest/adding-a-dns-record) or using `alicloud.dns.getResolutionLines` in data source to get the value.
         /// </summary>
         [Output("line")]
         public Output<string?> Line { get; private set; } = null!;
@@ -99,13 +99,13 @@ namespace Pulumi.AliCloud.Dns
         public Output<string?> Remark { get; private set; } = null!;
 
         /// <summary>
-        /// Host record for the domain record. This HostRecord can have at most 253 characters, and each part split with `.` can have at most 63 characters, and must contain only alphanumeric characters or hyphens, such as `-`, `.`, `*`, `@`, and must not begin or end with `-`.
+        /// Host record for the domain record. This `HostRecord` can have at most 253 characters, and each part split with `.` can have at most 63 characters, and must contain only alphanumeric characters or hyphens, such as `-`, `.`, `*`, `@`, and must not begin or end with `-`.
         /// </summary>
         [Output("rr")]
         public Output<string> Rr { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the domain record. Valid values: `ENABLE`,`DISABLE`.
+        /// The status of the domain record. Valid values: `ENABLE`,`DISABLE`. Default Value: `ENABLE`.
         /// </summary>
         [Output("status")]
         public Output<string?> Status { get; private set; } = null!;
@@ -193,7 +193,7 @@ namespace Pulumi.AliCloud.Dns
         public Input<string>? Lang { get; set; }
 
         /// <summary>
-        /// The resolution line of domain record. When the `Type` is `FORWORD_URL`, this parameter must be `Default`. Default value is `Default`. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/alibaba-cloud-dns/latest/adding-a-dns-record) or using alicloud.dns.getResolutionLines in data source to get the value.
+        /// The resolution line of domain record. When the `Type` is `FORWORD_URL`, this parameter must be `Default`. Default value is `Default`. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/alibaba-cloud-dns/latest/adding-a-dns-record) or using `alicloud.dns.getResolutionLines` in data source to get the value.
         /// </summary>
         [Input("line")]
         public Input<string>? Line { get; set; }
@@ -211,13 +211,13 @@ namespace Pulumi.AliCloud.Dns
         public Input<string>? Remark { get; set; }
 
         /// <summary>
-        /// Host record for the domain record. This HostRecord can have at most 253 characters, and each part split with `.` can have at most 63 characters, and must contain only alphanumeric characters or hyphens, such as `-`, `.`, `*`, `@`, and must not begin or end with `-`.
+        /// Host record for the domain record. This `HostRecord` can have at most 253 characters, and each part split with `.` can have at most 63 characters, and must contain only alphanumeric characters or hyphens, such as `-`, `.`, `*`, `@`, and must not begin or end with `-`.
         /// </summary>
         [Input("rr", required: true)]
         public Input<string> Rr { get; set; } = null!;
 
         /// <summary>
-        /// The status of the domain record. Valid values: `ENABLE`,`DISABLE`.
+        /// The status of the domain record. Valid values: `ENABLE`,`DISABLE`. Default Value: `ENABLE`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -267,7 +267,7 @@ namespace Pulumi.AliCloud.Dns
         public Input<string>? Lang { get; set; }
 
         /// <summary>
-        /// The resolution line of domain record. When the `Type` is `FORWORD_URL`, this parameter must be `Default`. Default value is `Default`. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/alibaba-cloud-dns/latest/adding-a-dns-record) or using alicloud.dns.getResolutionLines in data source to get the value.
+        /// The resolution line of domain record. When the `Type` is `FORWORD_URL`, this parameter must be `Default`. Default value is `Default`. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/alibaba-cloud-dns/latest/adding-a-dns-record) or using `alicloud.dns.getResolutionLines` in data source to get the value.
         /// </summary>
         [Input("line")]
         public Input<string>? Line { get; set; }
@@ -285,13 +285,13 @@ namespace Pulumi.AliCloud.Dns
         public Input<string>? Remark { get; set; }
 
         /// <summary>
-        /// Host record for the domain record. This HostRecord can have at most 253 characters, and each part split with `.` can have at most 63 characters, and must contain only alphanumeric characters or hyphens, such as `-`, `.`, `*`, `@`, and must not begin or end with `-`.
+        /// Host record for the domain record. This `HostRecord` can have at most 253 characters, and each part split with `.` can have at most 63 characters, and must contain only alphanumeric characters or hyphens, such as `-`, `.`, `*`, `@`, and must not begin or end with `-`.
         /// </summary>
         [Input("rr")]
         public Input<string>? Rr { get; set; }
 
         /// <summary>
-        /// The status of the domain record. Valid values: `ENABLE`,`DISABLE`.
+        /// The status of the domain record. Valid values: `ENABLE`,`DISABLE`. Default Value: `ENABLE`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

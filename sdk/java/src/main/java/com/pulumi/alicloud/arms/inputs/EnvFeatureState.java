@@ -61,14 +61,14 @@ public final class EnvFeatureState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Namespace.
+     * (String) Namespace.
      * 
      */
     @Import(name="namespace")
     private @Nullable Output<String> namespace;
 
     /**
-     * @return Namespace.
+     * @return (String) Namespace.
      * 
      */
     public Optional<Output<String>> namespace() {
@@ -76,14 +76,14 @@ public final class EnvFeatureState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Status.
+     * (String) Status.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Status.
+     * @return (String) Status.
      * 
      */
     public Optional<Output<String>> status() {
@@ -182,7 +182,7 @@ public final class EnvFeatureState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param namespace Namespace.
+         * @param namespace (String) Namespace.
          * 
          * @return builder
          * 
@@ -193,7 +193,7 @@ public final class EnvFeatureState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param namespace Namespace.
+         * @param namespace (String) Namespace.
          * 
          * @return builder
          * 
@@ -203,7 +203,7 @@ public final class EnvFeatureState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Status.
+         * @param status (String) Status.
          * 
          * @return builder
          * 
@@ -214,7 +214,7 @@ public final class EnvFeatureState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Status.
+         * @param status (String) Status.
          * 
          * @return builder
          * 

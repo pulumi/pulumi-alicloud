@@ -19,14 +19,14 @@ public final class GetExecutionsArgs extends com.pulumi.resources.InvokeArgs {
     public static final GetExecutionsArgs Empty = new GetExecutionsArgs();
 
     /**
-     * The category of template. Valid: `AlarmTrigger`, `EventTrigger`, `Other` and `TimerTrigger`.
+     * The category of template. Valid: `AlarmTrigger`, `EventTrigger`, `Other` and `TimerTrigger`. Valid values: `AlarmTrigger`, `EventTrigger`, `Other`, `TimerTrigger`.
      * 
      */
     @Import(name="category")
     private @Nullable Output<String> category;
 
     /**
-     * @return The category of template. Valid: `AlarmTrigger`, `EventTrigger`, `Other` and `TimerTrigger`.
+     * @return The category of template. Valid: `AlarmTrigger`, `EventTrigger`, `Other` and `TimerTrigger`. Valid values: `AlarmTrigger`, `EventTrigger`, `Other`, `TimerTrigger`.
      * 
      */
     public Optional<Output<String>> category() {
@@ -109,14 +109,14 @@ public final class GetExecutionsArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * The mode of OOS Execution. Valid: `Automatic`, `Debug`.
+     * The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default Value: `Automatic`. Valid values: `Automatic`, `Debug`.
      * 
      */
     @Import(name="mode")
     private @Nullable Output<String> mode;
 
     /**
-     * @return The mode of OOS Execution. Valid: `Automatic`, `Debug`.
+     * @return The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default Value: `Automatic`. Valid values: `Automatic`, `Debug`.
      * 
      */
     public Optional<Output<String>> mode() {
@@ -229,14 +229,14 @@ public final class GetExecutionsArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * The Status of OOS Execution. Valid: `Cancelled`, `Failed`, `Queued`, `Running`, `Started`, `Success`, `Waiting`.
+     * The Status of OOS Execution. Valid: `Cancelled`, `Failed`, `Queued`, `Running`, `Started`, `Success`, `Waiting`. Valid values: `Cancelled`, `Failed`, `Queued`, `Running`, `Started`, `Success`, `Waiting`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The Status of OOS Execution. Valid: `Cancelled`, `Failed`, `Queued`, `Running`, `Started`, `Success`, `Waiting`.
+     * @return The Status of OOS Execution. Valid: `Cancelled`, `Failed`, `Queued`, `Running`, `Started`, `Success`, `Waiting`. Valid values: `Cancelled`, `Failed`, `Queued`, `Running`, `Started`, `Success`, `Waiting`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -314,7 +314,7 @@ public final class GetExecutionsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param category The category of template. Valid: `AlarmTrigger`, `EventTrigger`, `Other` and `TimerTrigger`.
+         * @param category The category of template. Valid: `AlarmTrigger`, `EventTrigger`, `Other` and `TimerTrigger`. Valid values: `AlarmTrigger`, `EventTrigger`, `Other`, `TimerTrigger`.
          * 
          * @return builder
          * 
@@ -325,7 +325,7 @@ public final class GetExecutionsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param category The category of template. Valid: `AlarmTrigger`, `EventTrigger`, `Other` and `TimerTrigger`.
+         * @param category The category of template. Valid: `AlarmTrigger`, `EventTrigger`, `Other` and `TimerTrigger`. Valid values: `AlarmTrigger`, `EventTrigger`, `Other`, `TimerTrigger`.
          * 
          * @return builder
          * 
@@ -450,7 +450,7 @@ public final class GetExecutionsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param mode The mode of OOS Execution. Valid: `Automatic`, `Debug`.
+         * @param mode The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default Value: `Automatic`. Valid values: `Automatic`, `Debug`.
          * 
          * @return builder
          * 
@@ -461,7 +461,7 @@ public final class GetExecutionsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param mode The mode of OOS Execution. Valid: `Automatic`, `Debug`.
+         * @param mode The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default Value: `Automatic`. Valid values: `Automatic`, `Debug`.
          * 
          * @return builder
          * 
@@ -618,7 +618,7 @@ public final class GetExecutionsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param status The Status of OOS Execution. Valid: `Cancelled`, `Failed`, `Queued`, `Running`, `Started`, `Success`, `Waiting`.
+         * @param status The Status of OOS Execution. Valid: `Cancelled`, `Failed`, `Queued`, `Running`, `Started`, `Success`, `Waiting`. Valid values: `Cancelled`, `Failed`, `Queued`, `Running`, `Started`, `Success`, `Waiting`.
          * 
          * @return builder
          * 
@@ -629,7 +629,7 @@ public final class GetExecutionsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param status The Status of OOS Execution. Valid: `Cancelled`, `Failed`, `Queued`, `Running`, `Started`, `Success`, `Waiting`.
+         * @param status The Status of OOS Execution. Valid: `Cancelled`, `Failed`, `Queued`, `Running`, `Started`, `Success`, `Waiting`. Valid values: `Cancelled`, `Failed`, `Queued`, `Running`, `Started`, `Success`, `Waiting`.
          * 
          * @return builder
          * 

@@ -146,11 +146,11 @@ export class ConsumerGroup extends pulumi.CustomResource {
      */
     declare public readonly consumerGroupId: pulumi.Output<string>;
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
-     * Delivery order.
+     * Delivery order. Valid values: `Concurrently`, `Orderly`.
      */
     declare public readonly deliveryOrderType: pulumi.Output<string | undefined>;
     /**
@@ -162,7 +162,7 @@ export class ConsumerGroup extends pulumi.CustomResource {
      */
     declare public readonly maxReceiveTps: pulumi.Output<number | undefined>;
     /**
-     * (Available since v1.247.0) The ID of the region in which the instance resides.
+     * (String, Available since v1.247.0) The ID of the region in which the instance resides.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
@@ -170,7 +170,7 @@ export class ConsumerGroup extends pulumi.CustomResource {
      */
     declare public readonly remark: pulumi.Output<string | undefined>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -235,11 +235,11 @@ export interface ConsumerGroupState {
      */
     consumerGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
-     * Delivery order.
+     * Delivery order. Valid values: `Concurrently`, `Orderly`.
      */
     deliveryOrderType?: pulumi.Input<string | undefined>;
     /**
@@ -251,7 +251,7 @@ export interface ConsumerGroupState {
      */
     maxReceiveTps?: pulumi.Input<number | undefined>;
     /**
-     * (Available since v1.247.0) The ID of the region in which the instance resides.
+     * (String, Available since v1.247.0) The ID of the region in which the instance resides.
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
@@ -259,7 +259,7 @@ export interface ConsumerGroupState {
      */
     remark?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -277,7 +277,7 @@ export interface ConsumerGroupArgs {
      */
     consumerGroupId: pulumi.Input<string>;
     /**
-     * Delivery order.
+     * Delivery order. Valid values: `Concurrently`, `Orderly`.
      */
     deliveryOrderType?: pulumi.Input<string | undefined>;
     /**

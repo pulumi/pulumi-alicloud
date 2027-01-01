@@ -59,6 +59,9 @@ class GetEcsInvocationsResult:
     @_builtins.property
     @pulumi.getter(name="commandId")
     def command_id(self) -> Optional[_builtins.str]:
+        """
+        (String) The ID of the command.
+        """
         return pulumi.get(self, "command_id")
 
     @_builtins.property
@@ -82,11 +85,17 @@ class GetEcsInvocationsResult:
     @_builtins.property
     @pulumi.getter
     def invocations(self) -> Sequence['outputs.GetEcsInvocationsInvocationResult']:
+        """
+        A list of Ecs Invocations.
+        """
         return pulumi.get(self, "invocations")
 
     @_builtins.property
     @pulumi.getter(name="invokeStatus")
     def invoke_status(self) -> Optional[_builtins.str]:
+        """
+        (String) The overall execution state of the command.
+        """
         return pulumi.get(self, "invoke_status")
 
     @_builtins.property
@@ -133,24 +142,12 @@ def get_ecs_invocations(command_id: Optional[_builtins.str] = None,
     """
     This data source provides the Ecs Invocations of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.168.0+.
-
-    ## Example Usage
-
-    Basic Usage
-
-    ```python
-    import pulumi
-    import pulumi_alicloud as alicloud
-
-    ids = alicloud.ecs.get_ecs_invocations(ids=["example-id"])
-    pulumi.export("ecsInvocationId1", ids.invocations[0].id)
-    ```
+    > **NOTE:** Available since v1.168.0.
 
 
     :param _builtins.str command_id: The execution ID of the command.
     :param _builtins.str content_encoding: The encoding mode of the CommandContent and Output response parameters. Valid values: `PlainText`, `Base64`.
-    :param Sequence[_builtins.str] ids: A list of Invocation IDs.
+    :param Sequence[_builtins.str] ids: A list of Invocation IDs. When `ids` is specified, each invocation is queried one by one to fetch its command output, and the returned invocations follow the order of the given `ids`; `page_number` has no effect in this case.
     :param _builtins.str invoke_status: The overall execution state of the command. The value of this parameter depends on the execution states on all the involved instances. Valid values: `Running`, `Finished`, `Failed`, `PartialFailed`, `Stopped`.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     """
@@ -186,24 +183,12 @@ def get_ecs_invocations_output(command_id: pulumi.Input[Optional[_builtins.str]]
     """
     This data source provides the Ecs Invocations of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.168.0+.
-
-    ## Example Usage
-
-    Basic Usage
-
-    ```python
-    import pulumi
-    import pulumi_alicloud as alicloud
-
-    ids = alicloud.ecs.get_ecs_invocations(ids=["example-id"])
-    pulumi.export("ecsInvocationId1", ids.invocations[0].id)
-    ```
+    > **NOTE:** Available since v1.168.0.
 
 
     :param _builtins.str command_id: The execution ID of the command.
     :param _builtins.str content_encoding: The encoding mode of the CommandContent and Output response parameters. Valid values: `PlainText`, `Base64`.
-    :param Sequence[_builtins.str] ids: A list of Invocation IDs.
+    :param Sequence[_builtins.str] ids: A list of Invocation IDs. When `ids` is specified, each invocation is queried one by one to fetch its command output, and the returned invocations follow the order of the given `ids`; `page_number` has no effect in this case.
     :param _builtins.str invoke_status: The overall execution state of the command. The value of this parameter depends on the execution states on all the involved instances. Valid values: `Running`, `Finished`, `Failed`, `PartialFailed`, `Stopped`.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     """

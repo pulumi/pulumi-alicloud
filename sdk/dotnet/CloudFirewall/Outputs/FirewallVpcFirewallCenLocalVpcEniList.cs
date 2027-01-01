@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.CloudFirewall.Outputs
     public sealed class FirewallVpcFirewallCenLocalVpcEniList
     {
         /// <summary>
-        /// The ID of the instance of the ENI in the VPC.
+        /// (String) The ID of the instance of the ENI in the VPC.
         /// </summary>
         public readonly string? EniId;
         /// <summary>
-        /// The private IP address of the ENI in the VPC.
+        /// (String) The private IP address of the ENI in the VPC.
         /// </summary>
         public readonly string? EniPrivateIpAddress;
 

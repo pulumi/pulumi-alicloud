@@ -12,12 +12,12 @@ import java.util.Objects;
 @CustomType
 public final class GetBaselineStrategiesStrategy {
     /**
-     * @return The ID of the baseline check policy.
+     * @return (String) The ID of the baseline check policy.
      * 
      */
     private String baselineStrategyId;
     /**
-     * @return Policy name.
+     * @return (String) Policy name.
      * 
      */
     private String baselineStrategyName;
@@ -27,12 +27,12 @@ public final class GetBaselineStrategiesStrategy {
      */
     private String customType;
     /**
-     * @return The detection period of the policy.
+     * @return (Int) The detection period of the policy.
      * 
      */
     private Integer cycleDays;
     /**
-     * @return The detection period of the policy. Value:
+     * @return (Int) The detection period of the policy. Value:
      * * **0**: 0:00~06:00
      * * **6**: 6:00~12:00
      * * *12**: 12:00~18:00
@@ -41,33 +41,41 @@ public final class GetBaselineStrategiesStrategy {
      */
     private Integer cycleStartTime;
     /**
-     * @return The baseline check policy execution end time.
+     * @return (String) The baseline check policy execution end time.
      * 
      */
     private String endTime;
     /**
-     * @return The ID of the baseline check policy.
+     * @return (String) The ID of the baseline check policy.
      * 
      */
     private String id;
+    /**
+     * @return (String) The risk sub type name of the baseline check policy.
+     * 
+     */
     private String riskSubTypeName;
     /**
-     * @return The baseline check policy start time.
+     * @return (String) The baseline check policy start time.
      * 
      */
     private String startTime;
+    /**
+     * @return (String) The target type of the baseline check policy.
+     * 
+     */
     private String targetType;
 
     private GetBaselineStrategiesStrategy() {}
     /**
-     * @return The ID of the baseline check policy.
+     * @return (String) The ID of the baseline check policy.
      * 
      */
     public String baselineStrategyId() {
         return this.baselineStrategyId;
     }
     /**
-     * @return Policy name.
+     * @return (String) Policy name.
      * 
      */
     public String baselineStrategyName() {
@@ -81,14 +89,14 @@ public final class GetBaselineStrategiesStrategy {
         return this.customType;
     }
     /**
-     * @return The detection period of the policy.
+     * @return (Int) The detection period of the policy.
      * 
      */
     public Integer cycleDays() {
         return this.cycleDays;
     }
     /**
-     * @return The detection period of the policy. Value:
+     * @return (Int) The detection period of the policy. Value:
      * * **0**: 0:00~06:00
      * * **6**: 6:00~12:00
      * * *12**: 12:00~18:00
@@ -99,29 +107,37 @@ public final class GetBaselineStrategiesStrategy {
         return this.cycleStartTime;
     }
     /**
-     * @return The baseline check policy execution end time.
+     * @return (String) The baseline check policy execution end time.
      * 
      */
     public String endTime() {
         return this.endTime;
     }
     /**
-     * @return The ID of the baseline check policy.
+     * @return (String) The ID of the baseline check policy.
      * 
      */
     public String id() {
         return this.id;
     }
+    /**
+     * @return (String) The risk sub type name of the baseline check policy.
+     * 
+     */
     public String riskSubTypeName() {
         return this.riskSubTypeName;
     }
     /**
-     * @return The baseline check policy start time.
+     * @return (String) The baseline check policy start time.
      * 
      */
     public String startTime() {
         return this.startTime;
     }
+    /**
+     * @return (String) The target type of the baseline check policy.
+     * 
+     */
     public String targetType() {
         return this.targetType;
     }

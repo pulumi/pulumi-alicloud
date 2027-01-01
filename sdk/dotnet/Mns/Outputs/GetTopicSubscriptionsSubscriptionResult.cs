@@ -14,27 +14,27 @@ namespace Pulumi.AliCloud.Mns.Outputs
     public sealed class GetTopicSubscriptionsSubscriptionResult
     {
         /// <summary>
-        /// Describe the terminal address of the message received in this subscription.
+        /// (String) Describe the terminal address of the message received in this subscription.
         /// </summary>
         public readonly string Endpoint;
         /// <summary>
-        /// A string to filter resulting messages of the topic by their message tag.
+        /// (String) A string to filter resulting messages of the topic by their message tag.
         /// </summary>
         public readonly string FilterTag;
         /// <summary>
-        /// The ID of the topic subscription. The value is set to `Name`.
+        /// (String) The ID of the topic subscription. The value is set to `Name`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The name of the subscription.
+        /// (String) The name of the subscription.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The NotifyContentFormat attribute of Subscription. This attribute specifies the content format of the messages pushed to users.
+        /// (String) The NotifyContentFormat attribute of Subscription. This attribute specifies the content format of the messages pushed to users.
         /// </summary>
         public readonly string NotifyContentFormat;
         /// <summary>
-        /// The NotifyStrategy attribute of Subscription. This attribute specifies the retry strategy when message sending fails.
+        /// (String) The NotifyStrategy attribute of Subscription. This attribute specifies the retry strategy when message sending fails.
         /// </summary>
         public readonly string NotifyStrategy;
         /// <summary>

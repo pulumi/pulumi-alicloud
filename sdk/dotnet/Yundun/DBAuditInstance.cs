@@ -14,6 +14,8 @@ namespace Pulumi.AliCloud.Yundun
     /// 
     /// &gt; **NOTE:** The endpoint of bssopenapi used only support "business.aliyuncs.com" at present.
     /// 
+    /// &gt; **NOTE:** Destroying a `Subscription` instance fails with an error since v2.1.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
+    /// 
     /// &gt; **NOTE:** Available since v1.62.0+.
     /// 
     /// &gt; **NOTE:** In order to destroy Cloud DBaudit instance , users are required to apply for white list first
@@ -84,7 +86,8 @@ namespace Pulumi.AliCloud.Yundun
         public Output<string> Description { get; private set; } = null!;
 
         /// <summary>
-        /// Duration for initially producing the instance. Valid values: [1~9], 12, 24, 36. At present, the provider does not support modify "period".
+        /// Duration for initially producing the instance. Valid values: `1~9`, 12, 24, 36. At present, the provider does not support modify "period".
+        /// 
         /// &gt; **NOTE:** The attribute `Period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
         /// </summary>
         [Output("period")]
@@ -167,7 +170,8 @@ namespace Pulumi.AliCloud.Yundun
         public Input<string> Description { get; set; } = null!;
 
         /// <summary>
-        /// Duration for initially producing the instance. Valid values: [1~9], 12, 24, 36. At present, the provider does not support modify "period".
+        /// Duration for initially producing the instance. Valid values: `1~9`, 12, 24, 36. At present, the provider does not support modify "period".
+        /// 
         /// &gt; **NOTE:** The attribute `Period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
         /// </summary>
         [Input("period", required: true)]
@@ -218,7 +222,8 @@ namespace Pulumi.AliCloud.Yundun
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// Duration for initially producing the instance. Valid values: [1~9], 12, 24, 36. At present, the provider does not support modify "period".
+        /// Duration for initially producing the instance. Valid values: `1~9`, 12, 24, 36. At present, the provider does not support modify "period".
+        /// 
         /// &gt; **NOTE:** The attribute `Period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
         /// </summary>
         [Input("period")]

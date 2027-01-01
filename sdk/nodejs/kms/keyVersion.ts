@@ -7,7 +7,7 @@ import * as utilities from "../utilities";
 /**
  * Provides a Alikms Key Version resource. For information about Alikms Key Version and how to use it, see [What is Resource Alikms Key Version](https://www.alibabacloud.com/help/doc-detail/133838.htm).
  *
- * > **NOTE:** Available in v1.85.0+.
+ * > **NOTE:** Available since v1.85.0.
  *
  * ## Example Usage
  *
@@ -77,7 +77,7 @@ export class KeyVersion extends pulumi.CustomResource {
      */
     declare public readonly keyId: pulumi.Output<string>;
     /**
-     * The id of the Alikms key version.
+     * (String) The id of the Alikms key version.
      */
     declare public /*out*/ readonly keyVersionId: pulumi.Output<string>;
 
@@ -120,7 +120,7 @@ export interface KeyVersionState {
      */
     keyId?: pulumi.Input<string | undefined>;
     /**
-     * The id of the Alikms key version.
+     * (String) The id of the Alikms key version.
      */
     keyVersionId?: pulumi.Input<string | undefined>;
 }

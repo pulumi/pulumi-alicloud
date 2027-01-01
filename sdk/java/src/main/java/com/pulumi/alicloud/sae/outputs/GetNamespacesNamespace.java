@@ -11,50 +11,50 @@ import java.util.Objects;
 @CustomType
 public final class GetNamespacesNamespace {
     /**
-     * @return The ID of the Namespace.
+     * @return (String) The ID of the Namespace.
      * 
      */
     private String id;
     /**
-     * @return The Description of Namespace.
+     * @return (String) The Description of Namespace.
      * 
      */
     private String namespaceDescription;
     /**
-     * @return The Id of Namespace.It can contain 2 to 32 characters.The value is in format {RegionId}:{namespace}.
+     * @return (String) The Id of Namespace.It can contain 2 to 32 characters.The value is in format {RegionId}:{namespace}.
      * 
      */
     private String namespaceId;
     /**
-     * @return The Name of Namespace.
+     * @return (String) The Name of Namespace.
      * 
      */
     private String namespaceName;
 
     private GetNamespacesNamespace() {}
     /**
-     * @return The ID of the Namespace.
+     * @return (String) The ID of the Namespace.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The Description of Namespace.
+     * @return (String) The Description of Namespace.
      * 
      */
     public String namespaceDescription() {
         return this.namespaceDescription;
     }
     /**
-     * @return The Id of Namespace.It can contain 2 to 32 characters.The value is in format {RegionId}:{namespace}.
+     * @return (String) The Id of Namespace.It can contain 2 to 32 characters.The value is in format {RegionId}:{namespace}.
      * 
      */
     public String namespaceId() {
         return this.namespaceId;
     }
     /**
-     * @return The Name of Namespace.
+     * @return (String) The Name of Namespace.
      * 
      */
     public String namespaceName() {

@@ -101,7 +101,9 @@ export class Database extends pulumi.CustomResource {
     }
 
     /**
-     * The name of the account that is authorized to access the database. **NOTE:** From version 1.265.0, `accountName` can be modified. However, only PolarDB for PostgreSQL (Compatible with Oracle) and PolarDB for PostgreSQL cluster can be modified.
+     * The name of the account that is authorized to access the database.
+     *
+     * > **NOTE:** From version 1.265.0, `accountName` can be modified. However, only PolarDB for PostgreSQL (Compatible with Oracle) and PolarDB for PostgreSQL cluster can be modified.
      */
     declare public readonly accountName: pulumi.Output<string>;
     /**
@@ -110,11 +112,13 @@ export class Database extends pulumi.CustomResource {
     declare public readonly characterSetName: pulumi.Output<string>;
     /**
      * The language that defines the collation rules in the database.
+     *
      * > **NOTE:** The locale must be compatible with the character set set set by `characterSetName`. This parameter is required for a PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL cluster. This parameter is optional for a PolarDB for MySQL cluster.
      */
     declare public readonly collate: pulumi.Output<string | undefined>;
     /**
      * The language that indicates the character type of the database.
+     *
      * > **NOTE:** The language must be compatible with the character set that is specified by `characterSetName`. The value that you specify must be the same as the value of `collate`. This parameter is required for PolarDB for PostgreSQL (Compatible with Oracle) clusters or PolarDB for PostgreSQL clusters. This parameter is optional for PolarDB for MySQL clusters.This parameter is required for a PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL cluster. This parameter is optional for a PolarDB for MySQL cluster.
      */
     declare public readonly ctype: pulumi.Output<string | undefined>;
@@ -133,7 +137,7 @@ export class Database extends pulumi.CustomResource {
      */
     declare public readonly dbName: pulumi.Output<string>;
     /**
-     * (Available since v1.265.0) The state of the database.
+     * (String, Available since v1.265.0) The state of the database.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -185,7 +189,9 @@ export class Database extends pulumi.CustomResource {
  */
 export interface DatabaseState {
     /**
-     * The name of the account that is authorized to access the database. **NOTE:** From version 1.265.0, `accountName` can be modified. However, only PolarDB for PostgreSQL (Compatible with Oracle) and PolarDB for PostgreSQL cluster can be modified.
+     * The name of the account that is authorized to access the database.
+     *
+     * > **NOTE:** From version 1.265.0, `accountName` can be modified. However, only PolarDB for PostgreSQL (Compatible with Oracle) and PolarDB for PostgreSQL cluster can be modified.
      */
     accountName?: pulumi.Input<string | undefined>;
     /**
@@ -194,11 +200,13 @@ export interface DatabaseState {
     characterSetName?: pulumi.Input<string | undefined>;
     /**
      * The language that defines the collation rules in the database.
+     *
      * > **NOTE:** The locale must be compatible with the character set set set by `characterSetName`. This parameter is required for a PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL cluster. This parameter is optional for a PolarDB for MySQL cluster.
      */
     collate?: pulumi.Input<string | undefined>;
     /**
      * The language that indicates the character type of the database.
+     *
      * > **NOTE:** The language must be compatible with the character set that is specified by `characterSetName`. The value that you specify must be the same as the value of `collate`. This parameter is required for PolarDB for PostgreSQL (Compatible with Oracle) clusters or PolarDB for PostgreSQL clusters. This parameter is optional for PolarDB for MySQL clusters.This parameter is required for a PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL cluster. This parameter is optional for a PolarDB for MySQL cluster.
      */
     ctype?: pulumi.Input<string | undefined>;
@@ -217,7 +225,7 @@ export interface DatabaseState {
      */
     dbName?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.265.0) The state of the database.
+     * (String, Available since v1.265.0) The state of the database.
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -227,7 +235,9 @@ export interface DatabaseState {
  */
 export interface DatabaseArgs {
     /**
-     * The name of the account that is authorized to access the database. **NOTE:** From version 1.265.0, `accountName` can be modified. However, only PolarDB for PostgreSQL (Compatible with Oracle) and PolarDB for PostgreSQL cluster can be modified.
+     * The name of the account that is authorized to access the database.
+     *
+     * > **NOTE:** From version 1.265.0, `accountName` can be modified. However, only PolarDB for PostgreSQL (Compatible with Oracle) and PolarDB for PostgreSQL cluster can be modified.
      */
     accountName?: pulumi.Input<string | undefined>;
     /**
@@ -236,11 +246,13 @@ export interface DatabaseArgs {
     characterSetName?: pulumi.Input<string | undefined>;
     /**
      * The language that defines the collation rules in the database.
+     *
      * > **NOTE:** The locale must be compatible with the character set set set by `characterSetName`. This parameter is required for a PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL cluster. This parameter is optional for a PolarDB for MySQL cluster.
      */
     collate?: pulumi.Input<string | undefined>;
     /**
      * The language that indicates the character type of the database.
+     *
      * > **NOTE:** The language must be compatible with the character set that is specified by `characterSetName`. The value that you specify must be the same as the value of `collate`. This parameter is required for PolarDB for PostgreSQL (Compatible with Oracle) clusters or PolarDB for PostgreSQL clusters. This parameter is optional for PolarDB for MySQL clusters.This parameter is required for a PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL cluster. This parameter is optional for a PolarDB for MySQL cluster.
      */
     ctype?: pulumi.Input<string | undefined>;

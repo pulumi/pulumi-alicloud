@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides a list of ONS Instances in an Alibaba Cloud account according to the specified filters.
  *
- * > **NOTE:** Available in 1.52.0+
+ * > **NOTE:** Available since v1.52.0.
  *
  * ## Example Usage
  *
@@ -84,32 +84,32 @@ export interface GetInstancesResult {
      */
     readonly id: string;
     /**
-     * A list of instance IDs.
+     * (List) A list of instance IDs.
      */
     readonly ids: string[];
     /**
-     * A list of instances. Each element contains the following attributes:
+     * A list of instances.
      */
     readonly instances: outputs.rocketmq.GetInstancesInstance[];
     readonly nameRegex?: string;
     /**
-     * A list of instance names.
+     * (List) A list of instance names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The status of the instance. Read [Fields in InstanceVO](https://www.alibabacloud.com/help/doc-detail/106351.html) for further details.
+     * (Int) The status of the instance. Read [Fields in InstanceVO](https://www.alibabacloud.com/help/doc-detail/106351.html) for further details.
      */
     readonly status?: number;
     /**
-     * A map of tags assigned to the Ons instance.
+     * (Map) A map of tags assigned to the Ons instance.
      */
     readonly tags?: {[key: string]: string};
 }
 /**
  * This data source provides a list of ONS Instances in an Alibaba Cloud account according to the specified filters.
  *
- * > **NOTE:** Available in 1.52.0+
+ * > **NOTE:** Available since v1.52.0.
  *
  * ## Example Usage
  *

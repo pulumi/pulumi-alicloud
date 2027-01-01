@@ -96,10 +96,12 @@ type ChartRepository struct {
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
 	// The name of the repository that you want to create.
 	RepoName pulumi.StringOutput `pulumi:"repoName"`
-	// The namespace to which the repository belongs.
+	// The name of the namespace.
 	RepoNamespaceName pulumi.StringOutput `pulumi:"repoNamespaceName"`
 	// The default repository type. Valid values: `PUBLIC`,`PRIVATE`.
 	RepoType pulumi.StringOutput `pulumi:"repoType"`
+	// (String, Available since v2.8.0) The ID of the resource group.
+	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
 	// The summary about the repository.
 	Summary pulumi.StringPtrOutput `pulumi:"summary"`
 }
@@ -147,10 +149,12 @@ type chartRepositoryState struct {
 	InstanceId *string `pulumi:"instanceId"`
 	// The name of the repository that you want to create.
 	RepoName *string `pulumi:"repoName"`
-	// The namespace to which the repository belongs.
+	// The name of the namespace.
 	RepoNamespaceName *string `pulumi:"repoNamespaceName"`
 	// The default repository type. Valid values: `PUBLIC`,`PRIVATE`.
 	RepoType *string `pulumi:"repoType"`
+	// (String, Available since v2.8.0) The ID of the resource group.
+	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// The summary about the repository.
 	Summary *string `pulumi:"summary"`
 }
@@ -160,10 +164,12 @@ type ChartRepositoryState struct {
 	InstanceId pulumi.StringPtrInput
 	// The name of the repository that you want to create.
 	RepoName pulumi.StringPtrInput
-	// The namespace to which the repository belongs.
+	// The name of the namespace.
 	RepoNamespaceName pulumi.StringPtrInput
 	// The default repository type. Valid values: `PUBLIC`,`PRIVATE`.
 	RepoType pulumi.StringPtrInput
+	// (String, Available since v2.8.0) The ID of the resource group.
+	ResourceGroupId pulumi.StringPtrInput
 	// The summary about the repository.
 	Summary pulumi.StringPtrInput
 }
@@ -183,7 +189,7 @@ type chartRepositoryArgs struct {
 	InstanceId string `pulumi:"instanceId"`
 	// The name of the repository that you want to create.
 	RepoName string `pulumi:"repoName"`
-	// The namespace to which the repository belongs.
+	// The name of the namespace.
 	RepoNamespaceName string `pulumi:"repoNamespaceName"`
 	// The default repository type. Valid values: `PUBLIC`,`PRIVATE`.
 	RepoType *string `pulumi:"repoType"`
@@ -197,7 +203,7 @@ type ChartRepositoryArgs struct {
 	InstanceId pulumi.StringInput
 	// The name of the repository that you want to create.
 	RepoName pulumi.StringInput
-	// The namespace to which the repository belongs.
+	// The name of the namespace.
 	RepoNamespaceName pulumi.StringInput
 	// The default repository type. Valid values: `PUBLIC`,`PRIVATE`.
 	RepoType pulumi.StringPtrInput
@@ -302,7 +308,7 @@ func (o ChartRepositoryOutput) RepoName() pulumi.StringOutput {
 	return o.ApplyT(func(v *ChartRepository) pulumi.StringOutput { return v.RepoName }).(pulumi.StringOutput)
 }
 
-// The namespace to which the repository belongs.
+// The name of the namespace.
 func (o ChartRepositoryOutput) RepoNamespaceName() pulumi.StringOutput {
 	return o.ApplyT(func(v *ChartRepository) pulumi.StringOutput { return v.RepoNamespaceName }).(pulumi.StringOutput)
 }
@@ -310,6 +316,11 @@ func (o ChartRepositoryOutput) RepoNamespaceName() pulumi.StringOutput {
 // The default repository type. Valid values: `PUBLIC`,`PRIVATE`.
 func (o ChartRepositoryOutput) RepoType() pulumi.StringOutput {
 	return o.ApplyT(func(v *ChartRepository) pulumi.StringOutput { return v.RepoType }).(pulumi.StringOutput)
+}
+
+// (String, Available since v2.8.0) The ID of the resource group.
+func (o ChartRepositoryOutput) ResourceGroupId() pulumi.StringOutput {
+	return o.ApplyT(func(v *ChartRepository) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
 // The summary about the repository.

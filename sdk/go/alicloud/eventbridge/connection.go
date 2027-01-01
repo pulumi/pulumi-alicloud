@@ -151,7 +151,7 @@ type Connection struct {
 	AuthParameters ConnectionAuthParametersPtrOutput `pulumi:"authParameters"`
 	// The name of the connection.
 	ConnectionName pulumi.StringOutput `pulumi:"connectionName"`
-	// The creation time of the Connection.
+	// (String) The creation time of the Connection.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The description of the connection.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
@@ -199,7 +199,7 @@ type connectionState struct {
 	AuthParameters *ConnectionAuthParameters `pulumi:"authParameters"`
 	// The name of the connection.
 	ConnectionName *string `pulumi:"connectionName"`
-	// The creation time of the Connection.
+	// (String) The creation time of the Connection.
 	CreateTime *string `pulumi:"createTime"`
 	// The description of the connection.
 	Description *string `pulumi:"description"`
@@ -212,7 +212,7 @@ type ConnectionState struct {
 	AuthParameters ConnectionAuthParametersPtrInput
 	// The name of the connection.
 	ConnectionName pulumi.StringPtrInput
-	// The creation time of the Connection.
+	// (String) The creation time of the Connection.
 	CreateTime pulumi.StringPtrInput
 	// The description of the connection.
 	Description pulumi.StringPtrInput
@@ -350,7 +350,7 @@ func (o ConnectionOutput) ConnectionName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Connection) pulumi.StringOutput { return v.ConnectionName }).(pulumi.StringOutput)
 }
 
-// The creation time of the Connection.
+// (String) The creation time of the Connection.
 func (o ConnectionOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Connection) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }

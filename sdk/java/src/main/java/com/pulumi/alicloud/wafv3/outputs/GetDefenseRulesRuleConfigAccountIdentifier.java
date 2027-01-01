@@ -12,62 +12,62 @@ import java.util.Objects;
 @CustomType
 public final class GetDefenseRulesRuleConfigAccountIdentifier {
     /**
-     * @return The authentication mode.
+     * @return (String) The authentication mode.
      * 
      */
     private String decodeType;
     /**
-     * @return Match field.
+     * @return (String) Match field.
      * 
      */
     private String key;
     /**
-     * @return The field that stores the decoded account information.
+     * @return (String) The field that stores the decoded account information.
      * 
      */
     private String position;
     /**
-     * @return The priority of the current extraction configuration.
+     * @return (Int) The priority of the current extraction configuration.
      * 
      */
     private Integer priority;
     /**
-     * @return The characteristics of the statistical object.
+     * @return (String) The characteristics of the statistical object.
      * 
      */
     private String subKey;
 
     private GetDefenseRulesRuleConfigAccountIdentifier() {}
     /**
-     * @return The authentication mode.
+     * @return (String) The authentication mode.
      * 
      */
     public String decodeType() {
         return this.decodeType;
     }
     /**
-     * @return Match field.
+     * @return (String) Match field.
      * 
      */
     public String key() {
         return this.key;
     }
     /**
-     * @return The field that stores the decoded account information.
+     * @return (String) The field that stores the decoded account information.
      * 
      */
     public String position() {
         return this.position;
     }
     /**
-     * @return The priority of the current extraction configuration.
+     * @return (Int) The priority of the current extraction configuration.
      * 
      */
     public Integer priority() {
         return this.priority;
     }
     /**
-     * @return The characteristics of the statistical object.
+     * @return (String) The characteristics of the statistical object.
      * 
      */
     public String subKey() {

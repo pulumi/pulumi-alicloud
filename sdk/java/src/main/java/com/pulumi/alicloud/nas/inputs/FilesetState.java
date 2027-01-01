@@ -17,14 +17,14 @@ public final class FilesetState extends com.pulumi.resources.ResourceArgs {
     public static final FilesetState Empty = new FilesetState();
 
     /**
-     * The time when Fileset was created.
+     * (String) The time when Fileset was created.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The time when Fileset was created.
+     * @return (String) The time when Fileset was created.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -111,14 +111,14 @@ public final class FilesetState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Fileset ID
+     * (String) Fileset ID
      * 
      */
     @Import(name="filesetId")
     private @Nullable Output<String> filesetId;
 
     /**
-     * @return Fileset ID
+     * @return (String) Fileset ID
      * 
      */
     public Optional<Output<String>> filesetId() {
@@ -126,14 +126,14 @@ public final class FilesetState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of Fileset. Includes:
+     * (String) The status of Fileset. Includes:
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of Fileset. Includes:
+     * @return (String) The status of Fileset. Includes:
      * 
      */
     public Optional<Output<String>> status() {
@@ -172,7 +172,7 @@ public final class FilesetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The time when Fileset was created.
+         * @param createTime (String) The time when Fileset was created.
          * 
          * @return builder
          * 
@@ -183,7 +183,7 @@ public final class FilesetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The time when Fileset was created.
+         * @param createTime (String) The time when Fileset was created.
          * 
          * @return builder
          * 
@@ -302,7 +302,7 @@ public final class FilesetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param filesetId Fileset ID
+         * @param filesetId (String) Fileset ID
          * 
          * @return builder
          * 
@@ -313,7 +313,7 @@ public final class FilesetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param filesetId Fileset ID
+         * @param filesetId (String) Fileset ID
          * 
          * @return builder
          * 
@@ -323,7 +323,7 @@ public final class FilesetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of Fileset. Includes:
+         * @param status (String) The status of Fileset. Includes:
          * 
          * @return builder
          * 
@@ -334,7 +334,7 @@ public final class FilesetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of Fileset. Includes:
+         * @param status (String) The status of Fileset. Includes:
          * 
          * @return builder
          * 

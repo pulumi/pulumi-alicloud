@@ -53,7 +53,7 @@ import (
 //						&ddos.BgpPolicyContentLayer4RuleListArgs{
 //							Method:  pulumi.String("hex"),
 //							Match:   pulumi.String("1"),
-//							Action:  pulumi.String("1"),
+//							Action:  pulumi.String("block"),
 //							Limited: pulumi.Int(0),
 //							ConditionLists: ddos.BgpPolicyContentLayer4RuleListConditionListArray{
 //								&ddos.BgpPolicyContentLayer4RuleListConditionListArgs{
@@ -95,7 +95,7 @@ type BgpPolicy struct {
 	Content BgpPolicyContentOutput `pulumi:"content"`
 	// The name of the resource
 	PolicyName pulumi.StringOutput `pulumi:"policyName"`
-	// Type
+	// The type of the policy, for example `l4`.
 	Type pulumi.StringOutput `pulumi:"type"`
 }
 
@@ -139,7 +139,7 @@ type bgpPolicyState struct {
 	Content *BgpPolicyContent `pulumi:"content"`
 	// The name of the resource
 	PolicyName *string `pulumi:"policyName"`
-	// Type
+	// The type of the policy, for example `l4`.
 	Type *string `pulumi:"type"`
 }
 
@@ -148,7 +148,7 @@ type BgpPolicyState struct {
 	Content BgpPolicyContentPtrInput
 	// The name of the resource
 	PolicyName pulumi.StringPtrInput
-	// Type
+	// The type of the policy, for example `l4`.
 	Type pulumi.StringPtrInput
 }
 
@@ -167,7 +167,7 @@ type bgpPolicyArgs struct {
 	Content *BgpPolicyContent `pulumi:"content"`
 	// The name of the resource
 	PolicyName string `pulumi:"policyName"`
-	// Type
+	// The type of the policy, for example `l4`.
 	Type string `pulumi:"type"`
 }
 
@@ -177,7 +177,7 @@ type BgpPolicyArgs struct {
 	Content BgpPolicyContentPtrInput
 	// The name of the resource
 	PolicyName pulumi.StringInput
-	// Type
+	// The type of the policy, for example `l4`.
 	Type pulumi.StringInput
 }
 
@@ -278,7 +278,7 @@ func (o BgpPolicyOutput) PolicyName() pulumi.StringOutput {
 	return o.ApplyT(func(v *BgpPolicy) pulumi.StringOutput { return v.PolicyName }).(pulumi.StringOutput)
 }
 
-// Type
+// The type of the policy, for example `l4`.
 func (o BgpPolicyOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v *BgpPolicy) pulumi.StringOutput { return v.Type }).(pulumi.StringOutput)
 }

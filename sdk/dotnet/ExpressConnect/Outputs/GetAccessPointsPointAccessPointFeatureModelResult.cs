@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.ExpressConnect.Outputs
     public sealed class GetAccessPointsPointAccessPointFeatureModelResult
     {
         /// <summary>
-        /// The Access Point Properties.
+        /// (String) The Access Point Properties.
         /// </summary>
         public readonly string FeatureKey;
         /// <summary>
-        /// The Access Point Characteristic Value.
+        /// (String) The Access Point Characteristic Value.
         /// </summary>
         public readonly string FeatureValue;
 

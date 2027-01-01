@@ -82,7 +82,7 @@ type BucketCnameToken struct {
 	Bucket pulumi.StringOutput `pulumi:"bucket"`
 	// The custom domain
 	Domain pulumi.StringOutput `pulumi:"domain"`
-	// Token used to verify domain ownership
+	// (String) Token used to verify domain ownership
 	Token pulumi.StringOutput `pulumi:"token"`
 }
 
@@ -126,7 +126,7 @@ type bucketCnameTokenState struct {
 	Bucket *string `pulumi:"bucket"`
 	// The custom domain
 	Domain *string `pulumi:"domain"`
-	// Token used to verify domain ownership
+	// (String) Token used to verify domain ownership
 	Token *string `pulumi:"token"`
 }
 
@@ -135,7 +135,7 @@ type BucketCnameTokenState struct {
 	Bucket pulumi.StringPtrInput
 	// The custom domain
 	Domain pulumi.StringPtrInput
-	// Token used to verify domain ownership
+	// (String) Token used to verify domain ownership
 	Token pulumi.StringPtrInput
 }
 
@@ -261,7 +261,7 @@ func (o BucketCnameTokenOutput) Domain() pulumi.StringOutput {
 	return o.ApplyT(func(v *BucketCnameToken) pulumi.StringOutput { return v.Domain }).(pulumi.StringOutput)
 }
 
-// Token used to verify domain ownership
+// (String) Token used to verify domain ownership
 func (o BucketCnameTokenOutput) Token() pulumi.StringOutput {
 	return o.ApplyT(func(v *BucketCnameToken) pulumi.StringOutput { return v.Token }).(pulumi.StringOutput)
 }

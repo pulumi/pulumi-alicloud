@@ -30,14 +30,14 @@ public final class BucketAccessMonitorArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * Specifies whether to enable access tracking for the bucket. Valid values: Enabled: enables access tracking. Disabled: disables access tracking.
+     * Specifies whether to enable access tracking for the bucket. Valid values: `Enabled`: enables access tracking. Disabled: disables access tracking.
      * 
      */
     @Import(name="status", required=true)
     private Output<String> status;
 
     /**
-     * @return Specifies whether to enable access tracking for the bucket. Valid values: Enabled: enables access tracking. Disabled: disables access tracking.
+     * @return Specifies whether to enable access tracking for the bucket. Valid values: `Enabled`: enables access tracking. Disabled: disables access tracking.
      * 
      */
     public Output<String> status() {
@@ -91,7 +91,7 @@ public final class BucketAccessMonitorArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param status Specifies whether to enable access tracking for the bucket. Valid values: Enabled: enables access tracking. Disabled: disables access tracking.
+         * @param status Specifies whether to enable access tracking for the bucket. Valid values: `Enabled`: enables access tracking. Disabled: disables access tracking.
          * 
          * @return builder
          * 
@@ -102,7 +102,7 @@ public final class BucketAccessMonitorArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param status Specifies whether to enable access tracking for the bucket. Valid values: Enabled: enables access tracking. Disabled: disables access tracking.
+         * @param status Specifies whether to enable access tracking for the bucket. Valid values: `Enabled`: enables access tracking. Disabled: disables access tracking.
          * 
          * @return builder
          * 

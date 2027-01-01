@@ -111,28 +111,28 @@ type OssExport struct {
 	BufferInterval pulumi.IntOutput `pulumi:"bufferInterval"`
 	// Automatically control the creation interval of delivery tasks and set the upper limit of an OSS object size (calculated in uncompressed), unit: `MB`.
 	BufferSize pulumi.IntOutput `pulumi:"bufferSize"`
-	// OSS data storage compression method, support: `none`, `snappy`, `zstd`, `gzip`. Among them, none means that the original data is not compressed, and snappy means that the data is compressed using the snappy algorithm, which can reduce the storage space usage of the `OSS Bucket`.
+	// OSS data storage compression method, support: `none`, `snappy`, `zstd`, `gzip`. Among them, none means that the original data is not compressed, and snappy means that the data is compressed using the snappy algorithm, which can reduce the storage space usage of the `OSS Bucket`. Valid values: `none`, `zstd`, `gzip`, `snappy`.
 	CompressType pulumi.StringOutput `pulumi:"compressType"`
-	// Configure columns when `contentType` is `parquet` or `orc`.
+	// Configure columns when `contentType` is `parquet` or `orc`. See `configColumns` below.
 	ConfigColumns OssExportConfigColumnArrayOutput `pulumi:"configColumns"`
-	// Storage format, only supports three types: `json`, `parquet`, `orc`, `csv`.
+	// Storage format, only supports three types: `json`, `parquet`, `orc`, `csv`. Valid values: `json`, `parquet`, `csv`, `orc`.
 	// **According to the different format, please select the following parameters**
 	ContentType pulumi.StringOutput `pulumi:"contentType"`
-	// Field configuration in csv content_type.
+	// Field configuration in csv `contentType`.
 	CsvConfigColumns pulumi.StringArrayOutput `pulumi:"csvConfigColumns"`
-	// Separator configuration in csv content_type.
+	// Separator configuration in csv `contentType`.
 	CsvConfigDelimiter pulumi.StringPtrOutput `pulumi:"csvConfigDelimiter"`
-	// escape in csv content_type.
+	// The escape character in csv `contentType`, used to escape the `csvConfigQuote` character when it occurs inside a quoted field. This argument exists only in the old OSS export interface. The new interface used by `sls.OssExportSink` has no escape field in the csv contentDetail, where `quote` is used to specify the custom escape character.
 	CsvConfigEscape pulumi.StringPtrOutput `pulumi:"csvConfigEscape"`
 	// Indicates whether to write the field name to the CSV file, the default value is `false`.
 	CsvConfigHeader pulumi.BoolPtrOutput `pulumi:"csvConfigHeader"`
-	// lineFeed in csv content_type.
+	// The line feed character in csv `contentType`. The provider sends an empty string when this argument is omitted, and the server treats the empty string as a valid value instead of applying the `\n` default. Set `csvConfigLinefeed = "\n"` explicitly if a newline is required.
 	CsvConfigLinefeed pulumi.StringPtrOutput `pulumi:"csvConfigLinefeed"`
-	// Invalid field content in csv content_type.
+	// Invalid field content in csv `contentType`.
 	CsvConfigNull pulumi.StringPtrOutput `pulumi:"csvConfigNull"`
-	// Escape character in csv content_type.
+	// The quote character in csv `contentType`, used to enclose fields that contain the `csvConfigDelimiter` or other special characters.
 	CsvConfigQuote pulumi.StringPtrOutput `pulumi:"csvConfigQuote"`
-	// The display name for oss export.
+	// The display name for oss export. Note: although this argument is marked as Optional in the schema, it is required on the server side. The SLS OSS export API rejects the delivery job if no display name is specified, so we recommend that you always set `displayName` explicitly. The corresponding `displayName` argument of the new resource `sls.OssExportSink` is declared as Required.
 	DisplayName pulumi.StringPtrOutput `pulumi:"displayName"`
 	// Delivery configuration name, it can only contain lowercase letters, numbers, dashes `-` and underscores `_`. It must start and end with lowercase letters or numbers, and the name must be 2 to 128 characters long.
 	ExportName pulumi.StringOutput `pulumi:"exportName"`
@@ -221,28 +221,28 @@ type ossExportState struct {
 	BufferInterval *int `pulumi:"bufferInterval"`
 	// Automatically control the creation interval of delivery tasks and set the upper limit of an OSS object size (calculated in uncompressed), unit: `MB`.
 	BufferSize *int `pulumi:"bufferSize"`
-	// OSS data storage compression method, support: `none`, `snappy`, `zstd`, `gzip`. Among them, none means that the original data is not compressed, and snappy means that the data is compressed using the snappy algorithm, which can reduce the storage space usage of the `OSS Bucket`.
+	// OSS data storage compression method, support: `none`, `snappy`, `zstd`, `gzip`. Among them, none means that the original data is not compressed, and snappy means that the data is compressed using the snappy algorithm, which can reduce the storage space usage of the `OSS Bucket`. Valid values: `none`, `zstd`, `gzip`, `snappy`.
 	CompressType *string `pulumi:"compressType"`
-	// Configure columns when `contentType` is `parquet` or `orc`.
+	// Configure columns when `contentType` is `parquet` or `orc`. See `configColumns` below.
 	ConfigColumns []OssExportConfigColumn `pulumi:"configColumns"`
-	// Storage format, only supports three types: `json`, `parquet`, `orc`, `csv`.
+	// Storage format, only supports three types: `json`, `parquet`, `orc`, `csv`. Valid values: `json`, `parquet`, `csv`, `orc`.
 	// **According to the different format, please select the following parameters**
 	ContentType *string `pulumi:"contentType"`
-	// Field configuration in csv content_type.
+	// Field configuration in csv `contentType`.
 	CsvConfigColumns []string `pulumi:"csvConfigColumns"`
-	// Separator configuration in csv content_type.
+	// Separator configuration in csv `contentType`.
 	CsvConfigDelimiter *string `pulumi:"csvConfigDelimiter"`
-	// escape in csv content_type.
+	// The escape character in csv `contentType`, used to escape the `csvConfigQuote` character when it occurs inside a quoted field. This argument exists only in the old OSS export interface. The new interface used by `sls.OssExportSink` has no escape field in the csv contentDetail, where `quote` is used to specify the custom escape character.
 	CsvConfigEscape *string `pulumi:"csvConfigEscape"`
 	// Indicates whether to write the field name to the CSV file, the default value is `false`.
 	CsvConfigHeader *bool `pulumi:"csvConfigHeader"`
-	// lineFeed in csv content_type.
+	// The line feed character in csv `contentType`. The provider sends an empty string when this argument is omitted, and the server treats the empty string as a valid value instead of applying the `\n` default. Set `csvConfigLinefeed = "\n"` explicitly if a newline is required.
 	CsvConfigLinefeed *string `pulumi:"csvConfigLinefeed"`
-	// Invalid field content in csv content_type.
+	// Invalid field content in csv `contentType`.
 	CsvConfigNull *string `pulumi:"csvConfigNull"`
-	// Escape character in csv content_type.
+	// The quote character in csv `contentType`, used to enclose fields that contain the `csvConfigDelimiter` or other special characters.
 	CsvConfigQuote *string `pulumi:"csvConfigQuote"`
-	// The display name for oss export.
+	// The display name for oss export. Note: although this argument is marked as Optional in the schema, it is required on the server side. The SLS OSS export API rejects the delivery job if no display name is specified, so we recommend that you always set `displayName` explicitly. The corresponding `displayName` argument of the new resource `sls.OssExportSink` is declared as Required.
 	DisplayName *string `pulumi:"displayName"`
 	// Delivery configuration name, it can only contain lowercase letters, numbers, dashes `-` and underscores `_`. It must start and end with lowercase letters or numbers, and the name must be 2 to 128 characters long.
 	ExportName *string `pulumi:"exportName"`
@@ -275,28 +275,28 @@ type OssExportState struct {
 	BufferInterval pulumi.IntPtrInput
 	// Automatically control the creation interval of delivery tasks and set the upper limit of an OSS object size (calculated in uncompressed), unit: `MB`.
 	BufferSize pulumi.IntPtrInput
-	// OSS data storage compression method, support: `none`, `snappy`, `zstd`, `gzip`. Among them, none means that the original data is not compressed, and snappy means that the data is compressed using the snappy algorithm, which can reduce the storage space usage of the `OSS Bucket`.
+	// OSS data storage compression method, support: `none`, `snappy`, `zstd`, `gzip`. Among them, none means that the original data is not compressed, and snappy means that the data is compressed using the snappy algorithm, which can reduce the storage space usage of the `OSS Bucket`. Valid values: `none`, `zstd`, `gzip`, `snappy`.
 	CompressType pulumi.StringPtrInput
-	// Configure columns when `contentType` is `parquet` or `orc`.
+	// Configure columns when `contentType` is `parquet` or `orc`. See `configColumns` below.
 	ConfigColumns OssExportConfigColumnArrayInput
-	// Storage format, only supports three types: `json`, `parquet`, `orc`, `csv`.
+	// Storage format, only supports three types: `json`, `parquet`, `orc`, `csv`. Valid values: `json`, `parquet`, `csv`, `orc`.
 	// **According to the different format, please select the following parameters**
 	ContentType pulumi.StringPtrInput
-	// Field configuration in csv content_type.
+	// Field configuration in csv `contentType`.
 	CsvConfigColumns pulumi.StringArrayInput
-	// Separator configuration in csv content_type.
+	// Separator configuration in csv `contentType`.
 	CsvConfigDelimiter pulumi.StringPtrInput
-	// escape in csv content_type.
+	// The escape character in csv `contentType`, used to escape the `csvConfigQuote` character when it occurs inside a quoted field. This argument exists only in the old OSS export interface. The new interface used by `sls.OssExportSink` has no escape field in the csv contentDetail, where `quote` is used to specify the custom escape character.
 	CsvConfigEscape pulumi.StringPtrInput
 	// Indicates whether to write the field name to the CSV file, the default value is `false`.
 	CsvConfigHeader pulumi.BoolPtrInput
-	// lineFeed in csv content_type.
+	// The line feed character in csv `contentType`. The provider sends an empty string when this argument is omitted, and the server treats the empty string as a valid value instead of applying the `\n` default. Set `csvConfigLinefeed = "\n"` explicitly if a newline is required.
 	CsvConfigLinefeed pulumi.StringPtrInput
-	// Invalid field content in csv content_type.
+	// Invalid field content in csv `contentType`.
 	CsvConfigNull pulumi.StringPtrInput
-	// Escape character in csv content_type.
+	// The quote character in csv `contentType`, used to enclose fields that contain the `csvConfigDelimiter` or other special characters.
 	CsvConfigQuote pulumi.StringPtrInput
-	// The display name for oss export.
+	// The display name for oss export. Note: although this argument is marked as Optional in the schema, it is required on the server side. The SLS OSS export API rejects the delivery job if no display name is specified, so we recommend that you always set `displayName` explicitly. The corresponding `displayName` argument of the new resource `sls.OssExportSink` is declared as Required.
 	DisplayName pulumi.StringPtrInput
 	// Delivery configuration name, it can only contain lowercase letters, numbers, dashes `-` and underscores `_`. It must start and end with lowercase letters or numbers, and the name must be 2 to 128 characters long.
 	ExportName pulumi.StringPtrInput
@@ -339,28 +339,28 @@ type ossExportArgs struct {
 	BufferInterval int `pulumi:"bufferInterval"`
 	// Automatically control the creation interval of delivery tasks and set the upper limit of an OSS object size (calculated in uncompressed), unit: `MB`.
 	BufferSize int `pulumi:"bufferSize"`
-	// OSS data storage compression method, support: `none`, `snappy`, `zstd`, `gzip`. Among them, none means that the original data is not compressed, and snappy means that the data is compressed using the snappy algorithm, which can reduce the storage space usage of the `OSS Bucket`.
+	// OSS data storage compression method, support: `none`, `snappy`, `zstd`, `gzip`. Among them, none means that the original data is not compressed, and snappy means that the data is compressed using the snappy algorithm, which can reduce the storage space usage of the `OSS Bucket`. Valid values: `none`, `zstd`, `gzip`, `snappy`.
 	CompressType *string `pulumi:"compressType"`
-	// Configure columns when `contentType` is `parquet` or `orc`.
+	// Configure columns when `contentType` is `parquet` or `orc`. See `configColumns` below.
 	ConfigColumns []OssExportConfigColumn `pulumi:"configColumns"`
-	// Storage format, only supports three types: `json`, `parquet`, `orc`, `csv`.
+	// Storage format, only supports three types: `json`, `parquet`, `orc`, `csv`. Valid values: `json`, `parquet`, `csv`, `orc`.
 	// **According to the different format, please select the following parameters**
 	ContentType string `pulumi:"contentType"`
-	// Field configuration in csv content_type.
+	// Field configuration in csv `contentType`.
 	CsvConfigColumns []string `pulumi:"csvConfigColumns"`
-	// Separator configuration in csv content_type.
+	// Separator configuration in csv `contentType`.
 	CsvConfigDelimiter *string `pulumi:"csvConfigDelimiter"`
-	// escape in csv content_type.
+	// The escape character in csv `contentType`, used to escape the `csvConfigQuote` character when it occurs inside a quoted field. This argument exists only in the old OSS export interface. The new interface used by `sls.OssExportSink` has no escape field in the csv contentDetail, where `quote` is used to specify the custom escape character.
 	CsvConfigEscape *string `pulumi:"csvConfigEscape"`
 	// Indicates whether to write the field name to the CSV file, the default value is `false`.
 	CsvConfigHeader *bool `pulumi:"csvConfigHeader"`
-	// lineFeed in csv content_type.
+	// The line feed character in csv `contentType`. The provider sends an empty string when this argument is omitted, and the server treats the empty string as a valid value instead of applying the `\n` default. Set `csvConfigLinefeed = "\n"` explicitly if a newline is required.
 	CsvConfigLinefeed *string `pulumi:"csvConfigLinefeed"`
-	// Invalid field content in csv content_type.
+	// Invalid field content in csv `contentType`.
 	CsvConfigNull *string `pulumi:"csvConfigNull"`
-	// Escape character in csv content_type.
+	// The quote character in csv `contentType`, used to enclose fields that contain the `csvConfigDelimiter` or other special characters.
 	CsvConfigQuote *string `pulumi:"csvConfigQuote"`
-	// The display name for oss export.
+	// The display name for oss export. Note: although this argument is marked as Optional in the schema, it is required on the server side. The SLS OSS export API rejects the delivery job if no display name is specified, so we recommend that you always set `displayName` explicitly. The corresponding `displayName` argument of the new resource `sls.OssExportSink` is declared as Required.
 	DisplayName *string `pulumi:"displayName"`
 	// Delivery configuration name, it can only contain lowercase letters, numbers, dashes `-` and underscores `_`. It must start and end with lowercase letters or numbers, and the name must be 2 to 128 characters long.
 	ExportName string `pulumi:"exportName"`
@@ -394,28 +394,28 @@ type OssExportArgs struct {
 	BufferInterval pulumi.IntInput
 	// Automatically control the creation interval of delivery tasks and set the upper limit of an OSS object size (calculated in uncompressed), unit: `MB`.
 	BufferSize pulumi.IntInput
-	// OSS data storage compression method, support: `none`, `snappy`, `zstd`, `gzip`. Among them, none means that the original data is not compressed, and snappy means that the data is compressed using the snappy algorithm, which can reduce the storage space usage of the `OSS Bucket`.
+	// OSS data storage compression method, support: `none`, `snappy`, `zstd`, `gzip`. Among them, none means that the original data is not compressed, and snappy means that the data is compressed using the snappy algorithm, which can reduce the storage space usage of the `OSS Bucket`. Valid values: `none`, `zstd`, `gzip`, `snappy`.
 	CompressType pulumi.StringPtrInput
-	// Configure columns when `contentType` is `parquet` or `orc`.
+	// Configure columns when `contentType` is `parquet` or `orc`. See `configColumns` below.
 	ConfigColumns OssExportConfigColumnArrayInput
-	// Storage format, only supports three types: `json`, `parquet`, `orc`, `csv`.
+	// Storage format, only supports three types: `json`, `parquet`, `orc`, `csv`. Valid values: `json`, `parquet`, `csv`, `orc`.
 	// **According to the different format, please select the following parameters**
 	ContentType pulumi.StringInput
-	// Field configuration in csv content_type.
+	// Field configuration in csv `contentType`.
 	CsvConfigColumns pulumi.StringArrayInput
-	// Separator configuration in csv content_type.
+	// Separator configuration in csv `contentType`.
 	CsvConfigDelimiter pulumi.StringPtrInput
-	// escape in csv content_type.
+	// The escape character in csv `contentType`, used to escape the `csvConfigQuote` character when it occurs inside a quoted field. This argument exists only in the old OSS export interface. The new interface used by `sls.OssExportSink` has no escape field in the csv contentDetail, where `quote` is used to specify the custom escape character.
 	CsvConfigEscape pulumi.StringPtrInput
 	// Indicates whether to write the field name to the CSV file, the default value is `false`.
 	CsvConfigHeader pulumi.BoolPtrInput
-	// lineFeed in csv content_type.
+	// The line feed character in csv `contentType`. The provider sends an empty string when this argument is omitted, and the server treats the empty string as a valid value instead of applying the `\n` default. Set `csvConfigLinefeed = "\n"` explicitly if a newline is required.
 	CsvConfigLinefeed pulumi.StringPtrInput
-	// Invalid field content in csv content_type.
+	// Invalid field content in csv `contentType`.
 	CsvConfigNull pulumi.StringPtrInput
-	// Escape character in csv content_type.
+	// The quote character in csv `contentType`, used to enclose fields that contain the `csvConfigDelimiter` or other special characters.
 	CsvConfigQuote pulumi.StringPtrInput
-	// The display name for oss export.
+	// The display name for oss export. Note: although this argument is marked as Optional in the schema, it is required on the server side. The SLS OSS export API rejects the delivery job if no display name is specified, so we recommend that you always set `displayName` explicitly. The corresponding `displayName` argument of the new resource `sls.OssExportSink` is declared as Required.
 	DisplayName pulumi.StringPtrInput
 	// Delivery configuration name, it can only contain lowercase letters, numbers, dashes `-` and underscores `_`. It must start and end with lowercase letters or numbers, and the name must be 2 to 128 characters long.
 	ExportName pulumi.StringInput
@@ -543,33 +543,33 @@ func (o OssExportOutput) BufferSize() pulumi.IntOutput {
 	return o.ApplyT(func(v *OssExport) pulumi.IntOutput { return v.BufferSize }).(pulumi.IntOutput)
 }
 
-// OSS data storage compression method, support: `none`, `snappy`, `zstd`, `gzip`. Among them, none means that the original data is not compressed, and snappy means that the data is compressed using the snappy algorithm, which can reduce the storage space usage of the `OSS Bucket`.
+// OSS data storage compression method, support: `none`, `snappy`, `zstd`, `gzip`. Among them, none means that the original data is not compressed, and snappy means that the data is compressed using the snappy algorithm, which can reduce the storage space usage of the `OSS Bucket`. Valid values: `none`, `zstd`, `gzip`, `snappy`.
 func (o OssExportOutput) CompressType() pulumi.StringOutput {
 	return o.ApplyT(func(v *OssExport) pulumi.StringOutput { return v.CompressType }).(pulumi.StringOutput)
 }
 
-// Configure columns when `contentType` is `parquet` or `orc`.
+// Configure columns when `contentType` is `parquet` or `orc`. See `configColumns` below.
 func (o OssExportOutput) ConfigColumns() OssExportConfigColumnArrayOutput {
 	return o.ApplyT(func(v *OssExport) OssExportConfigColumnArrayOutput { return v.ConfigColumns }).(OssExportConfigColumnArrayOutput)
 }
 
-// Storage format, only supports three types: `json`, `parquet`, `orc`, `csv`.
+// Storage format, only supports three types: `json`, `parquet`, `orc`, `csv`. Valid values: `json`, `parquet`, `csv`, `orc`.
 // **According to the different format, please select the following parameters**
 func (o OssExportOutput) ContentType() pulumi.StringOutput {
 	return o.ApplyT(func(v *OssExport) pulumi.StringOutput { return v.ContentType }).(pulumi.StringOutput)
 }
 
-// Field configuration in csv content_type.
+// Field configuration in csv `contentType`.
 func (o OssExportOutput) CsvConfigColumns() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *OssExport) pulumi.StringArrayOutput { return v.CsvConfigColumns }).(pulumi.StringArrayOutput)
 }
 
-// Separator configuration in csv content_type.
+// Separator configuration in csv `contentType`.
 func (o OssExportOutput) CsvConfigDelimiter() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OssExport) pulumi.StringPtrOutput { return v.CsvConfigDelimiter }).(pulumi.StringPtrOutput)
 }
 
-// escape in csv content_type.
+// The escape character in csv `contentType`, used to escape the `csvConfigQuote` character when it occurs inside a quoted field. This argument exists only in the old OSS export interface. The new interface used by `sls.OssExportSink` has no escape field in the csv contentDetail, where `quote` is used to specify the custom escape character.
 func (o OssExportOutput) CsvConfigEscape() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OssExport) pulumi.StringPtrOutput { return v.CsvConfigEscape }).(pulumi.StringPtrOutput)
 }
@@ -579,22 +579,22 @@ func (o OssExportOutput) CsvConfigHeader() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *OssExport) pulumi.BoolPtrOutput { return v.CsvConfigHeader }).(pulumi.BoolPtrOutput)
 }
 
-// lineFeed in csv content_type.
+// The line feed character in csv `contentType`. The provider sends an empty string when this argument is omitted, and the server treats the empty string as a valid value instead of applying the `\n` default. Set `csvConfigLinefeed = "\n"` explicitly if a newline is required.
 func (o OssExportOutput) CsvConfigLinefeed() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OssExport) pulumi.StringPtrOutput { return v.CsvConfigLinefeed }).(pulumi.StringPtrOutput)
 }
 
-// Invalid field content in csv content_type.
+// Invalid field content in csv `contentType`.
 func (o OssExportOutput) CsvConfigNull() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OssExport) pulumi.StringPtrOutput { return v.CsvConfigNull }).(pulumi.StringPtrOutput)
 }
 
-// Escape character in csv content_type.
+// The quote character in csv `contentType`, used to enclose fields that contain the `csvConfigDelimiter` or other special characters.
 func (o OssExportOutput) CsvConfigQuote() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OssExport) pulumi.StringPtrOutput { return v.CsvConfigQuote }).(pulumi.StringPtrOutput)
 }
 
-// The display name for oss export.
+// The display name for oss export. Note: although this argument is marked as Optional in the schema, it is required on the server side. The SLS OSS export API rejects the delivery job if no display name is specified, so we recommend that you always set `displayName` explicitly. The corresponding `displayName` argument of the new resource `sls.OssExportSink` is declared as Required.
 func (o OssExportOutput) DisplayName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OssExport) pulumi.StringPtrOutput { return v.DisplayName }).(pulumi.StringPtrOutput)
 }

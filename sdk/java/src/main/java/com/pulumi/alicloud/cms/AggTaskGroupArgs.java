@@ -19,14 +19,14 @@ public final class AggTaskGroupArgs extends com.pulumi.resources.ResourceArgs {
     public static final AggTaskGroupArgs Empty = new AggTaskGroupArgs();
 
     /**
-     * The configuration of the aggregation task group.
+     * The configuration of the aggregation task group, in YAML. It contains a `groups` list; each group has a `name`, an `interval` (for example `60s`) and a `rules` list, and each rule has a `record` (the name of the aggregated metric, for example `node_namespace_pod:kube_pod_info:`) and an `expr` (the Prometheus expression that produces it).
      * 
      */
     @Import(name="aggTaskGroupConfig", required=true)
     private Output<String> aggTaskGroupConfig;
 
     /**
-     * @return The configuration of the aggregation task group.
+     * @return The configuration of the aggregation task group, in YAML. It contains a `groups` list; each group has a `name`, an `interval` (for example `60s`) and a `rules` list, and each rule has a `record` (the name of the aggregated metric, for example `node_namespace_pod:kube_pod_info:`) and an `expr` (the Prometheus expression that produces it).
      * 
      */
     public Output<String> aggTaskGroupConfig() {
@@ -34,14 +34,16 @@ public final class AggTaskGroupArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The type of the aggregation task group configuration.
+     * The type of the aggregation task group configuration. Default value: `RecordingRuleYaml`. Supported values:
+     * - `RecordingRuleYaml`: Open source Prometheus RecordingRule format.
      * 
      */
     @Import(name="aggTaskGroupConfigType")
     private @Nullable Output<String> aggTaskGroupConfigType;
 
     /**
-     * @return The type of the aggregation task group configuration.
+     * @return The type of the aggregation task group configuration. Default value: `RecordingRuleYaml`. Supported values:
+     * - `RecordingRuleYaml`: Open source Prometheus RecordingRule format.
      * 
      */
     public Optional<Output<String>> aggTaskGroupConfigType() {
@@ -298,7 +300,7 @@ public final class AggTaskGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param aggTaskGroupConfig The configuration of the aggregation task group.
+         * @param aggTaskGroupConfig The configuration of the aggregation task group, in YAML. It contains a `groups` list; each group has a `name`, an `interval` (for example `60s`) and a `rules` list, and each rule has a `record` (the name of the aggregated metric, for example `node_namespace_pod:kube_pod_info:`) and an `expr` (the Prometheus expression that produces it).
          * 
          * @return builder
          * 
@@ -309,7 +311,7 @@ public final class AggTaskGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param aggTaskGroupConfig The configuration of the aggregation task group.
+         * @param aggTaskGroupConfig The configuration of the aggregation task group, in YAML. It contains a `groups` list; each group has a `name`, an `interval` (for example `60s`) and a `rules` list, and each rule has a `record` (the name of the aggregated metric, for example `node_namespace_pod:kube_pod_info:`) and an `expr` (the Prometheus expression that produces it).
          * 
          * @return builder
          * 
@@ -319,7 +321,8 @@ public final class AggTaskGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param aggTaskGroupConfigType The type of the aggregation task group configuration.
+         * @param aggTaskGroupConfigType The type of the aggregation task group configuration. Default value: `RecordingRuleYaml`. Supported values:
+         * - `RecordingRuleYaml`: Open source Prometheus RecordingRule format.
          * 
          * @return builder
          * 
@@ -330,7 +333,8 @@ public final class AggTaskGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param aggTaskGroupConfigType The type of the aggregation task group configuration.
+         * @param aggTaskGroupConfigType The type of the aggregation task group configuration. Default value: `RecordingRuleYaml`. Supported values:
+         * - `RecordingRuleYaml`: Open source Prometheus RecordingRule format.
          * 
          * @return builder
          * 

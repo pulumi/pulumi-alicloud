@@ -105,14 +105,14 @@ public class RoutineCodeDeployment extends com.pulumi.resources.CustomResource {
         return this.codeVersions;
     }
     /**
-     * The ID of the deployment record.
+     * (String) The ID of the deployment record.
      * 
      */
     @Export(name="deploymentId", refs={String.class}, tree="[0]")
     private Output<String> deploymentId;
 
     /**
-     * @return The ID of the deployment record.
+     * @return (String) The ID of the deployment record.
      * 
      */
     public Output<String> deploymentId() {

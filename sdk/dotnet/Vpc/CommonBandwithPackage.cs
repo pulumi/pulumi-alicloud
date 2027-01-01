@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Vpc
     /// 
     /// &gt; **NOTE:** Terraform will auto build common bandwidth package instance while it uses `alicloud.vpc.CommonBandwithPackage` to build a common bandwidth package resource.
     /// 
-    /// For additional details, see the documentation[https://help.aliyun.com/zh/internet-shared-bandwidth/user-guide/internet-shared-bandwidth-overview?spm=a2c4g.11186623.help-menu-55092.d_1_0.492c69ffKLbVqS].
+    /// For additional details, see [the documentation](https://www.alibabacloud.com/help/product/55092.html).
     /// 
     /// For information about EIP Bandwidth Plan (CBWP) Common Bandwidth Package and how to use it, see [What is Common Bandwidth Package](https://www.alibabacloud.com/help/en/eip-bandwidth-plan).
     /// 
@@ -90,7 +90,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> BandwidthPackageName { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time.
+        /// (String) The creation time.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -115,7 +115,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string?> Force { get; private set; } = null!;
 
         /// <summary>
-        /// Billing method of Internet Shared Bandwidth. Valid values:
+        /// Billing method of Internet Shared Bandwidth. Valid values: `PayBy95`, `PayByBandwidth`, `PayByTraffic`, `PayByDominantTraffic`, `PayByOld95`.
         /// `PayByTraffic`: billed by primary traffic.
         /// 
         /// - `PayByBandwidth` (default): Billing by bandwidth.
@@ -126,7 +126,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string?> InternetChargeType { get; private set; } = null!;
 
         /// <summary>
-        /// The line type. Valid values:
+        /// The line type. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`, `BGP_FinanceCloud`, `BGP_International`.
         /// 
         /// - `BGP` (default) All regions support BGP (Multi-ISP).
         /// - `BGP_PRO` BGP (Multi-ISP) Pro lines are available in the China (Hong Kong), Singapore, Japan (Tokyo), Philippines (Manila), Malaysia (Kuala Lumpur), Indonesia (Jakarta), and Thailand (Bangkok) regions.
@@ -146,14 +146,14 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> Isp { get; private set; } = null!;
 
         /// <summary>
-        /// . Field 'name' has been deprecated from provider version 1.120.0. New field 'bandwidth_package_name' instead.
+        /// . Field `Name` has been deprecated from provider version 1.120.0. New field `BandwidthPackageName` instead.
         /// </summary>
         [Output("name")]
         [Obsolete(@"Field 'name' has been deprecated since provider version 1.120.0. New field 'bandwidth_package_name' instead.")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// The billing type of the Internet Shared Bandwidth instance. Valid values: `PayAsYouGo`, `Subscription`.
+        /// (String) The billing type of the Internet Shared Bandwidth instance. Valid values: `PayAsYouGo`, `Subscription`.
         /// </summary>
         [Output("paymentType")]
         public Output<string> PaymentType { get; private set; } = null!;
@@ -169,7 +169,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<int> Ratio { get; private set; } = null!;
 
         /// <summary>
-        /// The pagination token that is used in the next request to retrieve a new page of results.
+        /// (String) The pagination token that is used in the next request to retrieve a new page of results.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
@@ -189,7 +189,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<ImmutableArray<string>> SecurityProtectionTypes { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the Internet Shared Bandwidth instance. Default value: `Available`.
+        /// (String) The status of the Internet Shared Bandwidth instance. Default value: `Available`.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -287,7 +287,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? Force { get; set; }
 
         /// <summary>
-        /// Billing method of Internet Shared Bandwidth. Valid values:
+        /// Billing method of Internet Shared Bandwidth. Valid values: `PayBy95`, `PayByBandwidth`, `PayByTraffic`, `PayByDominantTraffic`, `PayByOld95`.
         /// `PayByTraffic`: billed by primary traffic.
         /// 
         /// - `PayByBandwidth` (default): Billing by bandwidth.
@@ -298,7 +298,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? InternetChargeType { get; set; }
 
         /// <summary>
-        /// The line type. Valid values:
+        /// The line type. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`, `BGP_FinanceCloud`, `BGP_International`.
         /// 
         /// - `BGP` (default) All regions support BGP (Multi-ISP).
         /// - `BGP_PRO` BGP (Multi-ISP) Pro lines are available in the China (Hong Kong), Singapore, Japan (Tokyo), Philippines (Manila), Malaysia (Kuala Lumpur), Indonesia (Jakarta), and Thailand (Bangkok) regions.
@@ -318,7 +318,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? Isp { get; set; }
 
         /// <summary>
-        /// . Field 'name' has been deprecated from provider version 1.120.0. New field 'bandwidth_package_name' instead.
+        /// . Field `Name` has been deprecated from provider version 1.120.0. New field `BandwidthPackageName` instead.
         /// </summary>
         [Input("name")]
         [Obsolete(@"Field 'name' has been deprecated since provider version 1.120.0. New field 'bandwidth_package_name' instead.")]
@@ -396,7 +396,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? BandwidthPackageName { get; set; }
 
         /// <summary>
-        /// The creation time.
+        /// (String) The creation time.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -421,7 +421,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? Force { get; set; }
 
         /// <summary>
-        /// Billing method of Internet Shared Bandwidth. Valid values:
+        /// Billing method of Internet Shared Bandwidth. Valid values: `PayBy95`, `PayByBandwidth`, `PayByTraffic`, `PayByDominantTraffic`, `PayByOld95`.
         /// `PayByTraffic`: billed by primary traffic.
         /// 
         /// - `PayByBandwidth` (default): Billing by bandwidth.
@@ -432,7 +432,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? InternetChargeType { get; set; }
 
         /// <summary>
-        /// The line type. Valid values:
+        /// The line type. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`, `BGP_FinanceCloud`, `BGP_International`.
         /// 
         /// - `BGP` (default) All regions support BGP (Multi-ISP).
         /// - `BGP_PRO` BGP (Multi-ISP) Pro lines are available in the China (Hong Kong), Singapore, Japan (Tokyo), Philippines (Manila), Malaysia (Kuala Lumpur), Indonesia (Jakarta), and Thailand (Bangkok) regions.
@@ -452,14 +452,14 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? Isp { get; set; }
 
         /// <summary>
-        /// . Field 'name' has been deprecated from provider version 1.120.0. New field 'bandwidth_package_name' instead.
+        /// . Field `Name` has been deprecated from provider version 1.120.0. New field `BandwidthPackageName` instead.
         /// </summary>
         [Input("name")]
         [Obsolete(@"Field 'name' has been deprecated since provider version 1.120.0. New field 'bandwidth_package_name' instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// The billing type of the Internet Shared Bandwidth instance. Valid values: `PayAsYouGo`, `Subscription`.
+        /// (String) The billing type of the Internet Shared Bandwidth instance. Valid values: `PayAsYouGo`, `Subscription`.
         /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
@@ -475,7 +475,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<int>? Ratio { get; set; }
 
         /// <summary>
-        /// The pagination token that is used in the next request to retrieve a new page of results.
+        /// (String) The pagination token that is used in the next request to retrieve a new page of results.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
@@ -501,7 +501,7 @@ namespace Pulumi.AliCloud.Vpc
         }
 
         /// <summary>
-        /// The status of the Internet Shared Bandwidth instance. Default value: `Available`.
+        /// (String) The status of the Internet Shared Bandwidth instance. Default value: `Available`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

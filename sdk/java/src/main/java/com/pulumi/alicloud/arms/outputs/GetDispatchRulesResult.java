@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetDispatchRulesResult {
     /**
-     * @return The name of the dispatch rule.
+     * @return (String) The name of the dispatch rule.
      * 
      */
     private @Nullable String dispatchRuleName;
@@ -29,20 +29,20 @@ public final class GetDispatchRulesResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Dispatch Rule names.
+     * @return (List) A list of Dispatch Rule names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return A list of Arms Dispatch Rules. Each element contains the following attributes:
+     * @return A list of Arms Dispatch Rules.
      * 
      */
     private List<GetDispatchRulesRule> rules;
 
     private GetDispatchRulesResult() {}
     /**
-     * @return The name of the dispatch rule.
+     * @return (String) The name of the dispatch rule.
      * 
      */
     public Optional<String> dispatchRuleName() {
@@ -65,7 +65,7 @@ public final class GetDispatchRulesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Dispatch Rule names.
+     * @return (List) A list of Dispatch Rule names.
      * 
      */
     public List<String> names() {
@@ -75,7 +75,7 @@ public final class GetDispatchRulesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of Arms Dispatch Rules. Each element contains the following attributes:
+     * @return A list of Arms Dispatch Rules.
      * 
      */
     public List<GetDispatchRulesRule> rules() {

@@ -13,17 +13,17 @@ import java.util.Objects;
 @CustomType
 public final class GetAccountsAccount {
     /**
-     * @return Database description.
+     * @return (String) Database description.
      * 
      */
     private String accountDescription;
     /**
-     * @return Name of database account.
+     * @return (String) Name of database account.
      * 
      */
     private String accountName;
     /**
-     * @return Privilege type of account.
+     * @return (String) Privilege type of account.
      * 
      */
     private String accountType;
@@ -33,38 +33,38 @@ public final class GetAccountsAccount {
      */
     private List<GetAccountsAccountDatabasePrivilege> databasePrivileges;
     /**
-     * @return The ID of the Account.
+     * @return (String) The ID of the Account.
      * 
      */
     private String id;
     /**
-     * @return Whether the maximum number of databases managed by the account is exceeded.
+     * @return (String) Whether the maximum number of databases managed by the account is exceeded.
      * 
      */
     private String privExceeded;
     /**
-     * @return The status of the resource.
+     * @return The status of the resource. Valid values: `Available`, `Unavailable`.
      * 
      */
     private String status;
 
     private GetAccountsAccount() {}
     /**
-     * @return Database description.
+     * @return (String) Database description.
      * 
      */
     public String accountDescription() {
         return this.accountDescription;
     }
     /**
-     * @return Name of database account.
+     * @return (String) Name of database account.
      * 
      */
     public String accountName() {
         return this.accountName;
     }
     /**
-     * @return Privilege type of account.
+     * @return (String) Privilege type of account.
      * 
      */
     public String accountType() {
@@ -78,21 +78,21 @@ public final class GetAccountsAccount {
         return this.databasePrivileges;
     }
     /**
-     * @return The ID of the Account.
+     * @return (String) The ID of the Account.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Whether the maximum number of databases managed by the account is exceeded.
+     * @return (String) Whether the maximum number of databases managed by the account is exceeded.
      * 
      */
     public String privExceeded() {
         return this.privExceeded;
     }
     /**
-     * @return The status of the resource.
+     * @return The status of the resource. Valid values: `Available`, `Unavailable`.
      * 
      */
     public String status() {

@@ -13,31 +13,31 @@ namespace Pulumi.AliCloud.SelectDB.Inputs
     public sealed class DbInstanceSecurityIpListGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Security group name.
+        /// (String) Security group name.
         /// </summary>
         [Input("groupName")]
         public Input<string>? GroupName { get; set; }
 
         /// <summary>
-        /// The tag of Security group.
+        /// (String) The tag of Security group.
         /// </summary>
         [Input("groupTag")]
         public Input<string>? GroupTag { get; set; }
 
         /// <summary>
-        /// The network type of Security group.
+        /// (String) The network type of Security group.
         /// </summary>
         [Input("listNetType")]
         public Input<string>? ListNetType { get; set; }
 
         /// <summary>
-        /// The IP list of Security group. Each single IP value should be Separated by comma.
+        /// (String) The IP list of Security group. Each single IP value should be Separated by comma.
         /// </summary>
         [Input("securityIpList")]
         public Input<string>? SecurityIpList { get; set; }
 
         /// <summary>
-        /// The IP address type. Valid values: `Ipv4`, `Ipv6` (not supported).
+        /// (String) The IP address type. Valid values: `Ipv4`, `Ipv6` (not supported).
         /// </summary>
         [Input("securityIpType")]
         public Input<string>? SecurityIpType { get; set; }

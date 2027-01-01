@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetBucketInventoriesResult {
     /**
-     * @return The Bucket where the exported manifest file is stored.
+     * @return (String) The Bucket where the exported manifest file is stored.
      * 
      */
     private String bucket;
@@ -25,12 +25,12 @@ public final class GetBucketInventoriesResult {
      */
     private String id;
     /**
-     * @return A list of Bucket Inventory IDs.
+     * @return (List) A list of Bucket Inventory IDs.
      * 
      */
     private List<String> ids;
     /**
-     * @return A list of Bucket Inventory Entries. Each element contains the following attributes:
+     * @return A list of Bucket Inventory Entries.
      * 
      */
     private List<GetBucketInventoriesInventory> inventories;
@@ -38,7 +38,7 @@ public final class GetBucketInventoriesResult {
 
     private GetBucketInventoriesResult() {}
     /**
-     * @return The Bucket where the exported manifest file is stored.
+     * @return (String) The Bucket where the exported manifest file is stored.
      * 
      */
     public String bucket() {
@@ -52,14 +52,14 @@ public final class GetBucketInventoriesResult {
         return this.id;
     }
     /**
-     * @return A list of Bucket Inventory IDs.
+     * @return (List) A list of Bucket Inventory IDs.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return A list of Bucket Inventory Entries. Each element contains the following attributes:
+     * @return A list of Bucket Inventory Entries.
      * 
      */
     public List<GetBucketInventoriesInventory> inventories() {

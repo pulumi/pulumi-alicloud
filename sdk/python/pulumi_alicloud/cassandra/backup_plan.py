@@ -33,7 +33,7 @@ class BackupPlanArgs:
         :param pulumi.Input[_builtins.str] data_center_id: The ID of the data center for the backup in the cluster.
         :param pulumi.Input[_builtins.bool] active: Specifies whether to activate the backup plan. Valid values: `True`, `False`. Default value: `True`.
         :param pulumi.Input[_builtins.str] backup_period: The backup cycle. Valid values: `Friday`, `Monday`, `Saturday`, `Sunday`, `Thursday`, `Tuesday`, `Wednesday`.
-        :param pulumi.Input[_builtins.int] retention_period: The duration for which you want to retain the backup. Valid values: 1 to 30. Unit: days. Default value: `30`.
+        :param pulumi.Input[_builtins.int] retention_period: The duration for which you want to retain the backup. Valid values: `1` to `30`. Unit: days. Default value: `30`.
         """
         pulumi.set(__self__, "backup_time", backup_time)
         pulumi.set(__self__, "cluster_id", cluster_id)
@@ -109,7 +109,7 @@ class BackupPlanArgs:
     @pulumi.getter(name="retentionPeriod")
     def retention_period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The duration for which you want to retain the backup. Valid values: 1 to 30. Unit: days. Default value: `30`.
+        The duration for which you want to retain the backup. Valid values: `1` to `30`. Unit: days. Default value: `30`.
         """
         return pulumi.get(self, "retention_period")
 
@@ -135,7 +135,7 @@ class _BackupPlanState:
         :param pulumi.Input[_builtins.str] backup_time: The start time of the backup task each day. The time is displayed in UTC and denoted by Z.
         :param pulumi.Input[_builtins.str] cluster_id: The ID of the cluster for the backup.
         :param pulumi.Input[_builtins.str] data_center_id: The ID of the data center for the backup in the cluster.
-        :param pulumi.Input[_builtins.int] retention_period: The duration for which you want to retain the backup. Valid values: 1 to 30. Unit: days. Default value: `30`.
+        :param pulumi.Input[_builtins.int] retention_period: The duration for which you want to retain the backup. Valid values: `1` to `30`. Unit: days. Default value: `30`.
         """
         if active is not None:
             pulumi.set(__self__, "active", active)
@@ -214,7 +214,7 @@ class _BackupPlanState:
     @pulumi.getter(name="retentionPeriod")
     def retention_period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The duration for which you want to retain the backup. Valid values: 1 to 30. Unit: days. Default value: `30`.
+        The duration for which you want to retain the backup. Valid values: `1` to `30`. Unit: days. Default value: `30`.
         """
         return pulumi.get(self, "retention_period")
 
@@ -241,7 +241,7 @@ class BackupPlan(pulumi.CustomResource):
 
         For information about Cassandra Backup Plan and how to use it, see [What is Backup Plan](https://www.alibabacloud.com/help/doc-detail/157522.htm).
 
-        > **NOTE:** Available in v1.128.0+.
+        > **NOTE:** Available since v1.128.0.
 
         > **DEPRECATED:**  This resource has been [deprecated](https://www.alibabacloud.com/help/en/apsaradb-for-cassandra/latest/cassandra-delisting-notice) from version `1.220.0`.
 
@@ -261,7 +261,7 @@ class BackupPlan(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] backup_time: The start time of the backup task each day. The time is displayed in UTC and denoted by Z.
         :param pulumi.Input[_builtins.str] cluster_id: The ID of the cluster for the backup.
         :param pulumi.Input[_builtins.str] data_center_id: The ID of the data center for the backup in the cluster.
-        :param pulumi.Input[_builtins.int] retention_period: The duration for which you want to retain the backup. Valid values: 1 to 30. Unit: days. Default value: `30`.
+        :param pulumi.Input[_builtins.int] retention_period: The duration for which you want to retain the backup. Valid values: `1` to `30`. Unit: days. Default value: `30`.
         """
         ...
     @overload
@@ -274,7 +274,7 @@ class BackupPlan(pulumi.CustomResource):
 
         For information about Cassandra Backup Plan and how to use it, see [What is Backup Plan](https://www.alibabacloud.com/help/doc-detail/157522.htm).
 
-        > **NOTE:** Available in v1.128.0+.
+        > **NOTE:** Available since v1.128.0.
 
         > **DEPRECATED:**  This resource has been [deprecated](https://www.alibabacloud.com/help/en/apsaradb-for-cassandra/latest/cassandra-delisting-notice) from version `1.220.0`.
 
@@ -357,7 +357,7 @@ class BackupPlan(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] backup_time: The start time of the backup task each day. The time is displayed in UTC and denoted by Z.
         :param pulumi.Input[_builtins.str] cluster_id: The ID of the cluster for the backup.
         :param pulumi.Input[_builtins.str] data_center_id: The ID of the data center for the backup in the cluster.
-        :param pulumi.Input[_builtins.int] retention_period: The duration for which you want to retain the backup. Valid values: 1 to 30. Unit: days. Default value: `30`.
+        :param pulumi.Input[_builtins.int] retention_period: The duration for which you want to retain the backup. Valid values: `1` to `30`. Unit: days. Default value: `30`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -433,7 +433,7 @@ class BackupPlan(pulumi.CustomResource):
     @pulumi.getter(name="retentionPeriod")
     def retention_period(self) -> pulumi.Output[_builtins.int]:
         """
-        The duration for which you want to retain the backup. Valid values: 1 to 30. Unit: days. Default value: `30`.
+        The duration for which you want to retain the backup. Valid values: `1` to `30`. Unit: days. Default value: `30`.
         """
         return pulumi.get(self, "retention_period")
 

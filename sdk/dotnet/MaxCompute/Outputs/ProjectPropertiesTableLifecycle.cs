@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.MaxCompute.Outputs
     public sealed class ProjectPropertiesTableLifecycle
     {
         /// <summary>
-        /// Project type
+        /// (String) Project type
         /// </summary>
         public readonly string? Type;
         /// <summary>

@@ -46,7 +46,7 @@ class ClusterNetwork(dict):
         """
         :param _builtins.str vpc_id: VpcId to which the cluster belongs.
         :param Sequence[_builtins.str] vswitches: Switch to which the cluster belongs.
-        :param Sequence[_builtins.str] security_group_ids: Security group to which the cluster belongs.
+        :param Sequence[_builtins.str] security_group_ids: (List) Security group to which the cluster belongs.
         """
         pulumi.set(__self__, "vpc_id", vpc_id)
         pulumi.set(__self__, "vswitches", vswitches)
@@ -73,7 +73,7 @@ class ClusterNetwork(dict):
     @pulumi.getter(name="securityGroupIds")
     def security_group_ids(self) -> Optional[Sequence[_builtins.str]]:
         """
-        Security group to which the cluster belongs.
+        (List) Security group to which the cluster belongs.
         """
         return pulumi.get(self, "security_group_ids")
 

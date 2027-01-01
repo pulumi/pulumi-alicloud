@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Edas
         /// <summary>
         /// This data source provides a list of EDAS clusters in an Alibaba Cloud account according to the specified filters.
         /// 
-        /// &gt; **NOTE:** Available in 1.82.0+
+        /// &gt; **NOTE:** Available since v1.82.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -49,7 +49,7 @@ namespace Pulumi.AliCloud.Edas
         /// <summary>
         /// This data source provides a list of EDAS clusters in an Alibaba Cloud account according to the specified filters.
         /// 
-        /// &gt; **NOTE:** Available in 1.82.0+
+        /// &gt; **NOTE:** Available since v1.82.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -84,7 +84,7 @@ namespace Pulumi.AliCloud.Edas
         /// <summary>
         /// This data source provides a list of EDAS clusters in an Alibaba Cloud account according to the specified filters.
         /// 
-        /// &gt; **NOTE:** Available in 1.82.0+
+        /// &gt; **NOTE:** Available since v1.82.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -207,13 +207,13 @@ namespace Pulumi.AliCloud.Edas
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of cluster IDs.
+        /// (List) A list of cluster IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string LogicalRegionId;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of cluster names.
+        /// (List) A list of cluster names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;

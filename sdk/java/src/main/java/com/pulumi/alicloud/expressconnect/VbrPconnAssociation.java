@@ -109,14 +109,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:expressconnect/vbrPconnAssociation:VbrPconnAssociation")
 public class VbrPconnAssociation extends com.pulumi.resources.CustomResource {
     /**
-     * (Optional, ForceNew, Computed) The circuit code provided by the operator for the physical connection.
+     * (Computed, String) The circuit code provided by the operator for the physical connection.
      * 
      */
     @Export(name="circuitCode", refs={String.class}, tree="[0]")
     private Output<String> circuitCode;
 
     /**
-     * @return (Optional, ForceNew, Computed) The circuit code provided by the operator for the physical connection.
+     * @return (Computed, String) The circuit code provided by the operator for the physical connection.
      * 
      */
     public Output<String> circuitCode() {
@@ -247,14 +247,14 @@ public class VbrPconnAssociation extends com.pulumi.resources.CustomResource {
         return this.physicalConnectionId;
     }
     /**
-     * The status of the resource
+     * (String) The status of the resource
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public Output<String> status() {
@@ -275,7 +275,7 @@ public class VbrPconnAssociation extends com.pulumi.resources.CustomResource {
         return this.vbrId;
     }
     /**
-     * VLAN ID of the VBR. Valid values: **0 to 2999**.
+     * VLAN ID of the VBR. Valid values: `0` to `2999`.
      * 
      * &gt; **NOTE:**  only the owner of the physical connection can specify this parameter. The VLAN ID of two VBRs under the same physical connection cannot be the same.
      * 
@@ -284,7 +284,7 @@ public class VbrPconnAssociation extends com.pulumi.resources.CustomResource {
     private Output<Integer> vlanId;
 
     /**
-     * @return VLAN ID of the VBR. Valid values: **0 to 2999**.
+     * @return VLAN ID of the VBR. Valid values: `0` to `2999`.
      * 
      * &gt; **NOTE:**  only the owner of the physical connection can specify this parameter. The VLAN ID of two VBRs under the same physical connection cannot be the same.
      * 

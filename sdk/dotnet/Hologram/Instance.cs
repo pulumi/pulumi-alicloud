@@ -16,6 +16,8 @@ namespace Pulumi.AliCloud.Hologram
     /// 
     /// &gt; **NOTE:** Available since v1.213.0.
     /// 
+    /// &gt; **NOTE:** Destroying a `Subscription` instance fails with an error since v2.1.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
+    /// 
     /// ## Example Usage
     /// 
     /// Basic Usage
@@ -93,6 +95,7 @@ namespace Pulumi.AliCloud.Hologram
         /// Whether to pay automatically. The default value is true. Value:
         /// - true: automatic payment
         /// - false: only generate orders, not pay
+        /// 
         /// &gt; **NOTE:**  The default value is true. If the balance of your payment method is insufficient, you can set the parameter AutoPay to false, and an unpaid order will be generated. You can log in to the user Center to pay by yourself.
         /// </summary>
         [Output("autoPay")]
@@ -100,6 +103,7 @@ namespace Pulumi.AliCloud.Hologram
 
         /// <summary>
         /// Instance low-frequency storage space. Unit: GB.
+        /// 
         /// &gt; **NOTE:**  PayAsYouGo (PostPaid) instances ignore this parameter.
         /// </summary>
         [Output("coldStorageSize")]
@@ -113,13 +117,14 @@ namespace Pulumi.AliCloud.Hologram
         /// - 64 core 256 GB (number of compute nodes: 4)
         /// - 96 core 384 GB (number of computing nodes: 6)
         /// - 128 core 512 GB (number of compute nodes: 8)
+        /// 
         /// &gt; **NOTE:** Just fill in the audit number. Please submit a work order application for purchasing 1024 or above specifications. Shared instance types do not need to specify specifications. The specification of - 8 core 32GB (number of computing nodes: 1) is only for experience use and cannot be used for production.
         /// </summary>
         [Output("cpu")]
         public Output<int> Cpu { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -162,11 +167,11 @@ namespace Pulumi.AliCloud.Hologram
 
         /// <summary>
         /// The instance type. Value:
-        /// - Standard: Universal.
-        /// - Follower: Read-only slave instance.
-        /// - Warehouse: calculation group type.
-        /// - Shared: Shared.
-        /// - Serverless: (Available since v1.259.0) Serverless.
+        /// - `Standard`: Universal.
+        /// - `Follower`: Read-only slave instance.
+        /// - `Warehouse`: calculation group type.
+        /// - `Shared`: Shared.
+        /// - `Serverless`: (Available since v1.259.0) Serverless.
         /// </summary>
         [Output("instanceType")]
         public Output<string> InstanceType { get; private set; } = null!;
@@ -178,22 +183,23 @@ namespace Pulumi.AliCloud.Hologram
         public Output<string?> LeaderInstanceId { get; private set; } = null!;
 
         /// <summary>
-        /// The payment type of the resource.
+        /// The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
         /// </summary>
         [Output("paymentType")]
         public Output<string> PaymentType { get; private set; } = null!;
 
         /// <summary>
         /// Billing cycle. Value:
-        /// - Month: monthly billing
-        /// - Hour: hourly billing
+        /// - `Month`: monthly billing
+        /// - `Hour`: hourly billing
+        /// 
         /// &gt; **NOTE:**  Subscription instances (PrePaid) only supports Month. PayAsYouGo instances (PostPaid) only supports Hour. The Shared type is automatically set to Hour without specifying it.
         /// </summary>
         [Output("pricingCycle")]
         public Output<string?> PricingCycle { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.259.0) The region ID.
+        /// (String, Available since v1.259.0) The region ID.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
@@ -206,21 +212,23 @@ namespace Pulumi.AliCloud.Hologram
 
         /// <summary>
         /// Change matching type. Value:
-        /// - UPGRADE: UPGRADE
-        /// - DOWNGRADE: Downgrading
+        /// - `UPGRADE`: UPGRADE
+        /// - `DOWNGRADE`: Downgrading
+        /// 
         /// &gt; **NOTE:** The upgrade specification cannot be less than the original specification. A blank field indicates that the original specification remains unchanged. On this basis, at least one specification is larger than the original specification. The downgrading specification cannot be greater than the original specification. A blank field indicates that the original specification remains unchanged. On this basis, at least one specification is smaller than the original specification.
         /// </summary>
         [Output("scaleType")]
         public Output<string?> ScaleType { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource.
+        /// The status of the resource. Valid values: `Running`, `Allocating`, `Suspended`, `Creating`.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
         /// The standard storage space of the instance. Unit: GB.
+        /// 
         /// &gt; **NOTE:**  PayAsYouGo instances (PostPaid) ignore this parameter.
         /// </summary>
         [Output("storageSize")]
@@ -288,6 +296,7 @@ namespace Pulumi.AliCloud.Hologram
         /// Whether to pay automatically. The default value is true. Value:
         /// - true: automatic payment
         /// - false: only generate orders, not pay
+        /// 
         /// &gt; **NOTE:**  The default value is true. If the balance of your payment method is insufficient, you can set the parameter AutoPay to false, and an unpaid order will be generated. You can log in to the user Center to pay by yourself.
         /// </summary>
         [Input("autoPay")]
@@ -295,6 +304,7 @@ namespace Pulumi.AliCloud.Hologram
 
         /// <summary>
         /// Instance low-frequency storage space. Unit: GB.
+        /// 
         /// &gt; **NOTE:**  PayAsYouGo (PostPaid) instances ignore this parameter.
         /// </summary>
         [Input("coldStorageSize")]
@@ -308,6 +318,7 @@ namespace Pulumi.AliCloud.Hologram
         /// - 64 core 256 GB (number of compute nodes: 4)
         /// - 96 core 384 GB (number of computing nodes: 6)
         /// - 128 core 512 GB (number of compute nodes: 8)
+        /// 
         /// &gt; **NOTE:** Just fill in the audit number. Please submit a work order application for purchasing 1024 or above specifications. Shared instance types do not need to specify specifications. The specification of - 8 core 32GB (number of computing nodes: 1) is only for experience use and cannot be used for production.
         /// </summary>
         [Input("cpu")]
@@ -357,11 +368,11 @@ namespace Pulumi.AliCloud.Hologram
 
         /// <summary>
         /// The instance type. Value:
-        /// - Standard: Universal.
-        /// - Follower: Read-only slave instance.
-        /// - Warehouse: calculation group type.
-        /// - Shared: Shared.
-        /// - Serverless: (Available since v1.259.0) Serverless.
+        /// - `Standard`: Universal.
+        /// - `Follower`: Read-only slave instance.
+        /// - `Warehouse`: calculation group type.
+        /// - `Shared`: Shared.
+        /// - `Serverless`: (Available since v1.259.0) Serverless.
         /// </summary>
         [Input("instanceType", required: true)]
         public Input<string> InstanceType { get; set; } = null!;
@@ -373,15 +384,16 @@ namespace Pulumi.AliCloud.Hologram
         public Input<string>? LeaderInstanceId { get; set; }
 
         /// <summary>
-        /// The payment type of the resource.
+        /// The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
         /// </summary>
         [Input("paymentType", required: true)]
         public Input<string> PaymentType { get; set; } = null!;
 
         /// <summary>
         /// Billing cycle. Value:
-        /// - Month: monthly billing
-        /// - Hour: hourly billing
+        /// - `Month`: monthly billing
+        /// - `Hour`: hourly billing
+        /// 
         /// &gt; **NOTE:**  Subscription instances (PrePaid) only supports Month. PayAsYouGo instances (PostPaid) only supports Hour. The Shared type is automatically set to Hour without specifying it.
         /// </summary>
         [Input("pricingCycle")]
@@ -395,21 +407,23 @@ namespace Pulumi.AliCloud.Hologram
 
         /// <summary>
         /// Change matching type. Value:
-        /// - UPGRADE: UPGRADE
-        /// - DOWNGRADE: Downgrading
+        /// - `UPGRADE`: UPGRADE
+        /// - `DOWNGRADE`: Downgrading
+        /// 
         /// &gt; **NOTE:** The upgrade specification cannot be less than the original specification. A blank field indicates that the original specification remains unchanged. On this basis, at least one specification is larger than the original specification. The downgrading specification cannot be greater than the original specification. A blank field indicates that the original specification remains unchanged. On this basis, at least one specification is smaller than the original specification.
         /// </summary>
         [Input("scaleType")]
         public Input<string>? ScaleType { get; set; }
 
         /// <summary>
-        /// The status of the resource.
+        /// The status of the resource. Valid values: `Running`, `Allocating`, `Suspended`, `Creating`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
 
         /// <summary>
         /// The standard storage space of the instance. Unit: GB.
+        /// 
         /// &gt; **NOTE:**  PayAsYouGo instances (PostPaid) ignore this parameter.
         /// </summary>
         [Input("storageSize")]
@@ -445,6 +459,7 @@ namespace Pulumi.AliCloud.Hologram
         /// Whether to pay automatically. The default value is true. Value:
         /// - true: automatic payment
         /// - false: only generate orders, not pay
+        /// 
         /// &gt; **NOTE:**  The default value is true. If the balance of your payment method is insufficient, you can set the parameter AutoPay to false, and an unpaid order will be generated. You can log in to the user Center to pay by yourself.
         /// </summary>
         [Input("autoPay")]
@@ -452,6 +467,7 @@ namespace Pulumi.AliCloud.Hologram
 
         /// <summary>
         /// Instance low-frequency storage space. Unit: GB.
+        /// 
         /// &gt; **NOTE:**  PayAsYouGo (PostPaid) instances ignore this parameter.
         /// </summary>
         [Input("coldStorageSize")]
@@ -465,13 +481,14 @@ namespace Pulumi.AliCloud.Hologram
         /// - 64 core 256 GB (number of compute nodes: 4)
         /// - 96 core 384 GB (number of computing nodes: 6)
         /// - 128 core 512 GB (number of compute nodes: 8)
+        /// 
         /// &gt; **NOTE:** Just fill in the audit number. Please submit a work order application for purchasing 1024 or above specifications. Shared instance types do not need to specify specifications. The specification of - 8 core 32GB (number of computing nodes: 1) is only for experience use and cannot be used for production.
         /// </summary>
         [Input("cpu")]
         public Input<int>? Cpu { get; set; }
 
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -520,11 +537,11 @@ namespace Pulumi.AliCloud.Hologram
 
         /// <summary>
         /// The instance type. Value:
-        /// - Standard: Universal.
-        /// - Follower: Read-only slave instance.
-        /// - Warehouse: calculation group type.
-        /// - Shared: Shared.
-        /// - Serverless: (Available since v1.259.0) Serverless.
+        /// - `Standard`: Universal.
+        /// - `Follower`: Read-only slave instance.
+        /// - `Warehouse`: calculation group type.
+        /// - `Shared`: Shared.
+        /// - `Serverless`: (Available since v1.259.0) Serverless.
         /// </summary>
         [Input("instanceType")]
         public Input<string>? InstanceType { get; set; }
@@ -536,22 +553,23 @@ namespace Pulumi.AliCloud.Hologram
         public Input<string>? LeaderInstanceId { get; set; }
 
         /// <summary>
-        /// The payment type of the resource.
+        /// The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
         /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
 
         /// <summary>
         /// Billing cycle. Value:
-        /// - Month: monthly billing
-        /// - Hour: hourly billing
+        /// - `Month`: monthly billing
+        /// - `Hour`: hourly billing
+        /// 
         /// &gt; **NOTE:**  Subscription instances (PrePaid) only supports Month. PayAsYouGo instances (PostPaid) only supports Hour. The Shared type is automatically set to Hour without specifying it.
         /// </summary>
         [Input("pricingCycle")]
         public Input<string>? PricingCycle { get; set; }
 
         /// <summary>
-        /// (Available since v1.259.0) The region ID.
+        /// (String, Available since v1.259.0) The region ID.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
@@ -564,21 +582,23 @@ namespace Pulumi.AliCloud.Hologram
 
         /// <summary>
         /// Change matching type. Value:
-        /// - UPGRADE: UPGRADE
-        /// - DOWNGRADE: Downgrading
+        /// - `UPGRADE`: UPGRADE
+        /// - `DOWNGRADE`: Downgrading
+        /// 
         /// &gt; **NOTE:** The upgrade specification cannot be less than the original specification. A blank field indicates that the original specification remains unchanged. On this basis, at least one specification is larger than the original specification. The downgrading specification cannot be greater than the original specification. A blank field indicates that the original specification remains unchanged. On this basis, at least one specification is smaller than the original specification.
         /// </summary>
         [Input("scaleType")]
         public Input<string>? ScaleType { get; set; }
 
         /// <summary>
-        /// The status of the resource.
+        /// The status of the resource. Valid values: `Running`, `Allocating`, `Suspended`, `Creating`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
 
         /// <summary>
         /// The standard storage space of the instance. Unit: GB.
+        /// 
         /// &gt; **NOTE:**  PayAsYouGo instances (PostPaid) ignore this parameter.
         /// </summary>
         [Input("storageSize")]

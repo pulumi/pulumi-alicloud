@@ -130,16 +130,16 @@ export class DiskReplicaPair extends pulumi.CustomResource {
      * - 51200 Kbps: equal to 50 Mbps.
      * - 102400 Kbps: equal to 100 Mbps.
      *
-     * Default value: 10240.
+     * Default value: `10240`.
      * This parameter cannot be specified when the ChargeType value is PayAsYouGo The system value is 0, which indicates that the disk is dynamically allocated according to data write changes during asynchronous replication.
      */
     declare public readonly bandwidth: pulumi.Output<number | undefined>;
     /**
-     * The creation time of the resource
+     * (Int) The creation time of the resource
      */
     declare public /*out*/ readonly createTime: pulumi.Output<number>;
     /**
-     * The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with' http:// 'or' https.
+     * The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with `http://` or `https`.
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
@@ -159,7 +159,7 @@ export class DiskReplicaPair extends pulumi.CustomResource {
      */
     declare public readonly diskId: pulumi.Output<string>;
     /**
-     * The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with http:// or https. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
+     * The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with `http://` or `https`. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
      */
     declare public readonly diskReplicaPairName: pulumi.Output<string>;
     /**
@@ -167,17 +167,19 @@ export class DiskReplicaPair extends pulumi.CustomResource {
      * - true: Start data synchronization immediately.
      * - false: Data Synchronization starts after the RPO time period.
      *
-     * Default value: false.
+     * Default value: `false`.
      */
     declare public readonly oneShot: pulumi.Output<boolean | undefined>;
     /**
-     * . Field 'pair_name' has been deprecated from provider version 1.245.0. New field 'disk_replica_pair_name' instead.
+     * . Field `pairName` has been deprecated from provider version 1.245.0. New field `diskReplicaPairName` instead.
      *
      * @deprecated Field 'pair_name' has been deprecated since provider version 1.245.0. New field 'disk_replica_pair_name' instead.
      */
     declare public readonly pairName: pulumi.Output<string>;
     /**
-     * The payment type of the resource
+     * The payment type of the resource. Supported values:
+     * - `PREPAY`: Subscription.
+     * - `POSTPAY`: Pay-as-you-go (default).
      */
     declare public readonly paymentType: pulumi.Output<string>;
     /**
@@ -191,11 +193,11 @@ export class DiskReplicaPair extends pulumi.CustomResource {
      * - Week: Week.
      * - Month: Month.
      *
-     * Default value: Month.
+     * Default value: `Month`.
      */
     declare public readonly periodUnit: pulumi.Output<string | undefined>;
     /**
-     * The region ID  of the resource
+     * (String) The region ID  of the resource
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
@@ -203,7 +205,7 @@ export class DiskReplicaPair extends pulumi.CustomResource {
      */
     declare public readonly resourceGroupId: pulumi.Output<string>;
     /**
-     * Specifies whether to enable the reverse replication sub-feature. Valid values: true and false. Default value: true.
+     * Specifies whether to enable the reverse replication sub-feature. Valid values: `true` and `false`. Default value: `true`.
      */
     declare public readonly reverseReplicate: pulumi.Output<boolean | undefined>;
     /**
@@ -215,7 +217,7 @@ export class DiskReplicaPair extends pulumi.CustomResource {
      */
     declare public readonly sourceZoneId: pulumi.Output<string>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -312,16 +314,16 @@ export interface DiskReplicaPairState {
      * - 51200 Kbps: equal to 50 Mbps.
      * - 102400 Kbps: equal to 100 Mbps.
      *
-     * Default value: 10240.
+     * Default value: `10240`.
      * This parameter cannot be specified when the ChargeType value is PayAsYouGo The system value is 0, which indicates that the disk is dynamically allocated according to data write changes during asynchronous replication.
      */
     bandwidth?: pulumi.Input<number | undefined>;
     /**
-     * The creation time of the resource
+     * (Int) The creation time of the resource
      */
     createTime?: pulumi.Input<number | undefined>;
     /**
-     * The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with' http:// 'or' https.
+     * The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with `http://` or `https`.
      */
     description?: pulumi.Input<string | undefined>;
     /**
@@ -341,7 +343,7 @@ export interface DiskReplicaPairState {
      */
     diskId?: pulumi.Input<string | undefined>;
     /**
-     * The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with http:// or https. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
+     * The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with `http://` or `https`. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
      */
     diskReplicaPairName?: pulumi.Input<string | undefined>;
     /**
@@ -349,17 +351,19 @@ export interface DiskReplicaPairState {
      * - true: Start data synchronization immediately.
      * - false: Data Synchronization starts after the RPO time period.
      *
-     * Default value: false.
+     * Default value: `false`.
      */
     oneShot?: pulumi.Input<boolean | undefined>;
     /**
-     * . Field 'pair_name' has been deprecated from provider version 1.245.0. New field 'disk_replica_pair_name' instead.
+     * . Field `pairName` has been deprecated from provider version 1.245.0. New field `diskReplicaPairName` instead.
      *
      * @deprecated Field 'pair_name' has been deprecated since provider version 1.245.0. New field 'disk_replica_pair_name' instead.
      */
     pairName?: pulumi.Input<string | undefined>;
     /**
-     * The payment type of the resource
+     * The payment type of the resource. Supported values:
+     * - `PREPAY`: Subscription.
+     * - `POSTPAY`: Pay-as-you-go (default).
      */
     paymentType?: pulumi.Input<string | undefined>;
     /**
@@ -373,11 +377,11 @@ export interface DiskReplicaPairState {
      * - Week: Week.
      * - Month: Month.
      *
-     * Default value: Month.
+     * Default value: `Month`.
      */
     periodUnit?: pulumi.Input<string | undefined>;
     /**
-     * The region ID  of the resource
+     * (String) The region ID  of the resource
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
@@ -385,7 +389,7 @@ export interface DiskReplicaPairState {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to enable the reverse replication sub-feature. Valid values: true and false. Default value: true.
+     * Specifies whether to enable the reverse replication sub-feature. Valid values: `true` and `false`. Default value: `true`.
      */
     reverseReplicate?: pulumi.Input<boolean | undefined>;
     /**
@@ -397,7 +401,7 @@ export interface DiskReplicaPairState {
      */
     sourceZoneId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -419,12 +423,12 @@ export interface DiskReplicaPairArgs {
      * - 51200 Kbps: equal to 50 Mbps.
      * - 102400 Kbps: equal to 100 Mbps.
      *
-     * Default value: 10240.
+     * Default value: `10240`.
      * This parameter cannot be specified when the ChargeType value is PayAsYouGo The system value is 0, which indicates that the disk is dynamically allocated according to data write changes during asynchronous replication.
      */
     bandwidth?: pulumi.Input<number | undefined>;
     /**
-     * The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with' http:// 'or' https.
+     * The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with `http://` or `https`.
      */
     description?: pulumi.Input<string | undefined>;
     /**
@@ -444,7 +448,7 @@ export interface DiskReplicaPairArgs {
      */
     diskId: pulumi.Input<string>;
     /**
-     * The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with http:// or https. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
+     * The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with `http://` or `https`. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
      */
     diskReplicaPairName?: pulumi.Input<string | undefined>;
     /**
@@ -452,17 +456,19 @@ export interface DiskReplicaPairArgs {
      * - true: Start data synchronization immediately.
      * - false: Data Synchronization starts after the RPO time period.
      *
-     * Default value: false.
+     * Default value: `false`.
      */
     oneShot?: pulumi.Input<boolean | undefined>;
     /**
-     * . Field 'pair_name' has been deprecated from provider version 1.245.0. New field 'disk_replica_pair_name' instead.
+     * . Field `pairName` has been deprecated from provider version 1.245.0. New field `diskReplicaPairName` instead.
      *
      * @deprecated Field 'pair_name' has been deprecated since provider version 1.245.0. New field 'disk_replica_pair_name' instead.
      */
     pairName?: pulumi.Input<string | undefined>;
     /**
-     * The payment type of the resource
+     * The payment type of the resource. Supported values:
+     * - `PREPAY`: Subscription.
+     * - `POSTPAY`: Pay-as-you-go (default).
      */
     paymentType?: pulumi.Input<string | undefined>;
     /**
@@ -476,7 +482,7 @@ export interface DiskReplicaPairArgs {
      * - Week: Week.
      * - Month: Month.
      *
-     * Default value: Month.
+     * Default value: `Month`.
      */
     periodUnit?: pulumi.Input<string | undefined>;
     /**
@@ -484,7 +490,7 @@ export interface DiskReplicaPairArgs {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to enable the reverse replication sub-feature. Valid values: true and false. Default value: true.
+     * Specifies whether to enable the reverse replication sub-feature. Valid values: `true` and `false`. Default value: `true`.
      */
     reverseReplicate?: pulumi.Input<boolean | undefined>;
     /**

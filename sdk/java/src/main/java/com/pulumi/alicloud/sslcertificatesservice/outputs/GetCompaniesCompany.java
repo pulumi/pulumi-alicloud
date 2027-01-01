@@ -12,22 +12,22 @@ import java.util.Objects;
 @CustomType
 public final class GetCompaniesCompany {
     /**
-     * @return The city where the company is located.
+     * @return (String) The city where the company is located.
      * 
      */
     private String city;
     /**
-     * @return The address of the company.
+     * @return (String) The address of the company.
      * 
      */
     private String companyAddress;
     /**
-     * @return The code of the company.
+     * @return (String) The code of the company.
      * 
      */
     private String companyCode;
     /**
-     * @return The email address of the company.
+     * @return (String) The email address of the company.
      * 
      */
     private String companyEmail;
@@ -37,75 +37,75 @@ public final class GetCompaniesCompany {
      */
     private Integer companyId;
     /**
-     * @return The name of the company.
+     * @return (String) The name of the company.
      * 
      */
     private String companyName;
     /**
-     * @return The contact phone number of the company.
+     * @return (String) The contact phone number of the company.
      * 
      */
     private String companyPhone;
     /**
-     * @return The type of the company.
+     * @return (Int) The type of the company.
      * 
      */
     private Integer companyType;
     /**
-     * @return The country code of the company.
+     * @return (String) The country code of the company.
      * 
      */
     private String countryCode;
     /**
-     * @return The department of the company.
+     * @return (String) The department of the company.
      * 
      */
     private String department;
     /**
-     * @return The ID of the Company.
+     * @return (Int) The ID of the Company.
      * 
      */
     private Integer id;
     /**
-     * @return The natural language of the content within the request and response.
+     * @return (String) The natural language of the content within the request and response.
      * 
      */
     private String lang;
     /**
-     * @return The postal code of the company.
+     * @return (String) The postal code of the company.
      * 
      */
     private String postCode;
     /**
-     * @return The province where the company is located.
+     * @return (String) The province where the company is located.
      * 
      */
     private String province;
 
     private GetCompaniesCompany() {}
     /**
-     * @return The city where the company is located.
+     * @return (String) The city where the company is located.
      * 
      */
     public String city() {
         return this.city;
     }
     /**
-     * @return The address of the company.
+     * @return (String) The address of the company.
      * 
      */
     public String companyAddress() {
         return this.companyAddress;
     }
     /**
-     * @return The code of the company.
+     * @return (String) The code of the company.
      * 
      */
     public String companyCode() {
         return this.companyCode;
     }
     /**
-     * @return The email address of the company.
+     * @return (String) The email address of the company.
      * 
      */
     public String companyEmail() {
@@ -119,63 +119,63 @@ public final class GetCompaniesCompany {
         return this.companyId;
     }
     /**
-     * @return The name of the company.
+     * @return (String) The name of the company.
      * 
      */
     public String companyName() {
         return this.companyName;
     }
     /**
-     * @return The contact phone number of the company.
+     * @return (String) The contact phone number of the company.
      * 
      */
     public String companyPhone() {
         return this.companyPhone;
     }
     /**
-     * @return The type of the company.
+     * @return (Int) The type of the company.
      * 
      */
     public Integer companyType() {
         return this.companyType;
     }
     /**
-     * @return The country code of the company.
+     * @return (String) The country code of the company.
      * 
      */
     public String countryCode() {
         return this.countryCode;
     }
     /**
-     * @return The department of the company.
+     * @return (String) The department of the company.
      * 
      */
     public String department() {
         return this.department;
     }
     /**
-     * @return The ID of the Company.
+     * @return (Int) The ID of the Company.
      * 
      */
     public Integer id() {
         return this.id;
     }
     /**
-     * @return The natural language of the content within the request and response.
+     * @return (String) The natural language of the content within the request and response.
      * 
      */
     public String lang() {
         return this.lang;
     }
     /**
-     * @return The postal code of the company.
+     * @return (String) The postal code of the company.
      * 
      */
     public String postCode() {
         return this.postCode;
     }
     /**
-     * @return The province where the company is located.
+     * @return (String) The province where the company is located.
      * 
      */
     public String province() {

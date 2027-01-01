@@ -72,11 +72,11 @@ export interface GetIndustrialPidOrganizationsResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of Pid Organization names.
+     * (List) A list of Pid Organization names.
      */
     readonly names: string[];
     /**
-     * A list of Brain Industrial Pid Organizations. Each element contains the following attributes:
+     * A list of Brain Industrial Pid Organizations.
      */
     readonly organizations: outputs.brain.GetIndustrialPidOrganizationsOrganization[];
     readonly outputFile?: string;

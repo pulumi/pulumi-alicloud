@@ -114,6 +114,21 @@ public final class SecurityPreferenceArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
+     * Whether to allow RAM users to manage their own service credentials (API keys). Valid values:
+     * 
+     */
+    @Import(name="allowUserToManageServiceCredentials")
+    private @Nullable Output<Boolean> allowUserToManageServiceCredentials;
+
+    /**
+     * @return Whether to allow RAM users to manage their own service credentials (API keys). Valid values:
+     * 
+     */
+    public Optional<Output<Boolean>> allowUserToManageServiceCredentials() {
+        return Optional.ofNullable(this.allowUserToManageServiceCredentials);
+    }
+
+    /**
      * Whether to save the verification status of a RAM user after logging in using multi-factor authentication. The validity period is 7 days. Value:
      * - true: Allow.
      * - false (default): Not allowed.
@@ -184,8 +199,8 @@ public final class SecurityPreferenceArgs extends com.pulumi.resources.ResourceA
 
     /**
      * The validity period of the logon session of RAM users.
-     * Valid values: 1 to 24. Unit: hours.
-     * Default value: 6.
+     * Valid values: `1` to `24`. Unit: hours.
+     * Default value: `6`.
      * 
      */
     @Import(name="loginSessionDuration")
@@ -193,8 +208,8 @@ public final class SecurityPreferenceArgs extends com.pulumi.resources.ResourceA
 
     /**
      * @return The validity period of the logon session of RAM users.
-     * Valid values: 1 to 24. Unit: hours.
-     * Default value: 6.
+     * Valid values: `1` to `24`. Unit: hours.
+     * Default value: `6`.
      * 
      */
     public Optional<Output<Integer>> loginSessionDuration() {
@@ -302,6 +317,7 @@ public final class SecurityPreferenceArgs extends com.pulumi.resources.ResourceA
         this.allowUserToManageAccessKeys = $.allowUserToManageAccessKeys;
         this.allowUserToManageMfaDevices = $.allowUserToManageMfaDevices;
         this.allowUserToManagePersonalDingTalk = $.allowUserToManagePersonalDingTalk;
+        this.allowUserToManageServiceCredentials = $.allowUserToManageServiceCredentials;
         this.enableSaveMfaTicket = $.enableSaveMfaTicket;
         this.enforceMfaForLogin = $.enforceMfaForLogin;
         this.loginNetworkMasks = $.loginNetworkMasks;
@@ -457,6 +473,27 @@ public final class SecurityPreferenceArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
+         * @param allowUserToManageServiceCredentials Whether to allow RAM users to manage their own service credentials (API keys). Valid values:
+         * 
+         * @return builder
+         * 
+         */
+        public Builder allowUserToManageServiceCredentials(@Nullable Output<Boolean> allowUserToManageServiceCredentials) {
+            $.allowUserToManageServiceCredentials = allowUserToManageServiceCredentials;
+            return this;
+        }
+
+        /**
+         * @param allowUserToManageServiceCredentials Whether to allow RAM users to manage their own service credentials (API keys). Valid values:
+         * 
+         * @return builder
+         * 
+         */
+        public Builder allowUserToManageServiceCredentials(Boolean allowUserToManageServiceCredentials) {
+            return allowUserToManageServiceCredentials(Output.of(allowUserToManageServiceCredentials));
+        }
+
+        /**
          * @param enableSaveMfaTicket Whether to save the verification status of a RAM user after logging in using multi-factor authentication. The validity period is 7 days. Value:
          * - true: Allow.
          * - false (default): Not allowed.
@@ -545,8 +582,8 @@ public final class SecurityPreferenceArgs extends com.pulumi.resources.ResourceA
 
         /**
          * @param loginSessionDuration The validity period of the logon session of RAM users.
-         * Valid values: 1 to 24. Unit: hours.
-         * Default value: 6.
+         * Valid values: `1` to `24`. Unit: hours.
+         * Default value: `6`.
          * 
          * @return builder
          * 
@@ -558,8 +595,8 @@ public final class SecurityPreferenceArgs extends com.pulumi.resources.ResourceA
 
         /**
          * @param loginSessionDuration The validity period of the logon session of RAM users.
-         * Valid values: 1 to 24. Unit: hours.
-         * Default value: 6.
+         * Valid values: `1` to `24`. Unit: hours.
+         * Default value: `6`.
          * 
          * @return builder
          * 

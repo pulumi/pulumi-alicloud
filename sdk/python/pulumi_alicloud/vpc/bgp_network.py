@@ -83,7 +83,7 @@ class _BgpNetworkState:
 
         :param pulumi.Input[_builtins.str] dst_cidr_block: The CIDR block of the virtual private cloud (VPC) or vSwitch that you want to connect to a data center.
         :param pulumi.Input[_builtins.str] router_id: The region ID of the virtual border router (VBR) group.
-        :param pulumi.Input[_builtins.str] status: The state of the advertised BGP network.
+        :param pulumi.Input[_builtins.str] status: (String) The state of the advertised BGP network.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC.
         """
         if dst_cidr_block is not None:
@@ -123,7 +123,7 @@ class _BgpNetworkState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The state of the advertised BGP network.
+        (String) The state of the advertised BGP network.
         """
         return pulumi.get(self, "status")
 
@@ -324,7 +324,7 @@ class BgpNetwork(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] dst_cidr_block: The CIDR block of the virtual private cloud (VPC) or vSwitch that you want to connect to a data center.
         :param pulumi.Input[_builtins.str] router_id: The region ID of the virtual border router (VBR) group.
-        :param pulumi.Input[_builtins.str] status: The state of the advertised BGP network.
+        :param pulumi.Input[_builtins.str] status: (String) The state of the advertised BGP network.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -371,7 +371,7 @@ class BgpNetwork(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The state of the advertised BGP network.
+        (String) The state of the advertised BGP network.
         """
         return pulumi.get(self, "status")
 

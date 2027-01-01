@@ -18,14 +18,14 @@ public final class PublicIpAddressPoolArgs extends com.pulumi.resources.Resource
     public static final PublicIpAddressPoolArgs Empty = new PublicIpAddressPoolArgs();
 
     /**
-     * The name of the VPC Public IP address pool.
+     * The name of the VPC Public IP address pool. Valid values: `Default`, `CloudBox`.
      * 
      */
     @Import(name="bizType")
     private @Nullable Output<String> bizType;
 
     /**
-     * @return The name of the VPC Public IP address pool.
+     * @return The name of the VPC Public IP address pool. Valid values: `Default`, `CloudBox`.
      * 
      */
     public Optional<Output<String>> bizType() {
@@ -157,7 +157,7 @@ public final class PublicIpAddressPoolArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param bizType The name of the VPC Public IP address pool.
+         * @param bizType The name of the VPC Public IP address pool. Valid values: `Default`, `CloudBox`.
          * 
          * @return builder
          * 
@@ -168,7 +168,7 @@ public final class PublicIpAddressPoolArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param bizType The name of the VPC Public IP address pool.
+         * @param bizType The name of the VPC Public IP address pool. Valid values: `Default`, `CloudBox`.
          * 
          * @return builder
          * 

@@ -73,7 +73,7 @@ class GetOpenApiPricingModulesResult:
     @pulumi.getter
     def modules(self) -> Sequence['outputs.GetOpenApiPricingModulesModuleResult']:
         """
-        A list of Pricing Module Entries. Each element contains the following attributes:
+        A list of Pricing Module Entries.
         """
         return pulumi.get(self, "modules")
 
@@ -86,7 +86,7 @@ class GetOpenApiPricingModulesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of name of Pricing Modules.
+        (List) A list of name of Pricing Modules.
         """
         return pulumi.get(self, "names")
 
@@ -98,16 +98,25 @@ class GetOpenApiPricingModulesResult:
     @_builtins.property
     @pulumi.getter(name="productCode")
     def product_code(self) -> _builtins.str:
+        """
+        (String) The product code.
+        """
         return pulumi.get(self, "product_code")
 
     @_builtins.property
     @pulumi.getter(name="productType")
     def product_type(self) -> Optional[_builtins.str]:
+        """
+        (String) The product type.
+        """
         return pulumi.get(self, "product_type")
 
     @_builtins.property
     @pulumi.getter(name="subscriptionType")
     def subscription_type(self) -> _builtins.str:
+        """
+        (String) The subscription type.
+        """
         return pulumi.get(self, "subscription_type")
 
 
@@ -154,13 +163,14 @@ def get_open_api_pricing_modules(ids: Optional[Sequence[_builtins.str]] = None,
     ```
 
 
+    :param Sequence[_builtins.str] ids: A list of Price Module IDs.
     :param _builtins.str name_regex: A regex string to filter results by Property name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str product_code: The product code.
     :param _builtins.str product_type: The product type.
-    :param _builtins.str subscription_type: Subscription type. Value:
-           * Subscription: Prepaid.
-           * PayAsYouGo: postpaid.
+    :param _builtins.str subscription_type: Subscription type. Supported values:
+           - `Subscription`: Prepaid.
+           - `PayAsYouGo`: Postpaid.
     """
     __args__ = dict()
     __args__['ids'] = ids
@@ -208,13 +218,14 @@ def get_open_api_pricing_modules_output(ids: pulumi.Input[Optional[Sequence[pulu
     ```
 
 
+    :param Sequence[_builtins.str] ids: A list of Price Module IDs.
     :param _builtins.str name_regex: A regex string to filter results by Property name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str product_code: The product code.
     :param _builtins.str product_type: The product type.
-    :param _builtins.str subscription_type: Subscription type. Value:
-           * Subscription: Prepaid.
-           * PayAsYouGo: postpaid.
+    :param _builtins.str subscription_type: Subscription type. Supported values:
+           - `Subscription`: Prepaid.
+           - `PayAsYouGo`: Postpaid.
     """
     __args__ = dict()
     __args__['ids'] = ids

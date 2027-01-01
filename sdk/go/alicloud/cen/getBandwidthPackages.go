@@ -13,6 +13,8 @@ import (
 
 // This data source provides CEN Bandwidth Packages available to the user.
 //
+// > **NOTE:** Available since v1.18.0+
+//
 // ## Example Usage
 //
 // ```go
@@ -62,7 +64,7 @@ type GetBandwidthPackagesArgs struct {
 	NameRegex *string `pulumi:"nameRegex"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
-	// Status of the CEN Bandwidth Package in CEN instance, Valid value: `Idle` and `InUse`.
+	// Status of the CEN Bandwidth Package in CEN instance, Valid value: `Idle` and `InUse`. Valid values: `Idle`, `InUse`.
 	Status *string `pulumi:"status"`
 }
 
@@ -70,18 +72,18 @@ type GetBandwidthPackagesArgs struct {
 type GetBandwidthPackagesResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of specific CEN Bandwidth Package IDs.
+	// (List) A list of specific CEN Bandwidth Package IDs.
 	Ids                    []string `pulumi:"ids"`
 	IncludeReservationData *bool    `pulumi:"includeReservationData"`
-	// The ID of the CEN instance that are associated with the bandwidth package.
+	// (String) The ID of the CEN instance that are associated with the bandwidth package.
 	InstanceId *string `pulumi:"instanceId"`
 	NameRegex  *string `pulumi:"nameRegex"`
-	// (Available in 1.98.0+) - A list of CEN Bandwidth Package Names.
+	// (List, Available in 1.98.0+) - A list of CEN Bandwidth Package Names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of CEN bandwidth package. Each element contains the following attributes:
+	// A list of CEN bandwidth package.
 	Packages []GetBandwidthPackagesPackage `pulumi:"packages"`
-	// Status of the CEN Bandwidth Package in CEN instance, including `Idle` and `InUse`.
+	// (String) Status of the CEN Bandwidth Package in CEN instance, including `Idle` and `InUse`.
 	Status *string `pulumi:"status"`
 }
 
@@ -102,7 +104,7 @@ type GetBandwidthPackagesOutputArgs struct {
 	NameRegex pulumi.StringPtrInput `pulumi:"nameRegex"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
-	// Status of the CEN Bandwidth Package in CEN instance, Valid value: `Idle` and `InUse`.
+	// Status of the CEN Bandwidth Package in CEN instance, Valid value: `Idle` and `InUse`. Valid values: `Idle`, `InUse`.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 }
 
@@ -130,7 +132,7 @@ func (o GetBandwidthPackagesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBandwidthPackagesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of specific CEN Bandwidth Package IDs.
+// (List) A list of specific CEN Bandwidth Package IDs.
 func (o GetBandwidthPackagesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetBandwidthPackagesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -139,7 +141,7 @@ func (o GetBandwidthPackagesResultOutput) IncludeReservationData() pulumi.BoolPt
 	return o.ApplyT(func(v GetBandwidthPackagesResult) *bool { return v.IncludeReservationData }).(pulumi.BoolPtrOutput)
 }
 
-// The ID of the CEN instance that are associated with the bandwidth package.
+// (String) The ID of the CEN instance that are associated with the bandwidth package.
 func (o GetBandwidthPackagesResultOutput) InstanceId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetBandwidthPackagesResult) *string { return v.InstanceId }).(pulumi.StringPtrOutput)
 }
@@ -148,7 +150,7 @@ func (o GetBandwidthPackagesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetBandwidthPackagesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// (Available in 1.98.0+) - A list of CEN Bandwidth Package Names.
+// (List, Available in 1.98.0+) - A list of CEN Bandwidth Package Names.
 func (o GetBandwidthPackagesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetBandwidthPackagesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -157,12 +159,12 @@ func (o GetBandwidthPackagesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetBandwidthPackagesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of CEN bandwidth package. Each element contains the following attributes:
+// A list of CEN bandwidth package.
 func (o GetBandwidthPackagesResultOutput) Packages() GetBandwidthPackagesPackageArrayOutput {
 	return o.ApplyT(func(v GetBandwidthPackagesResult) []GetBandwidthPackagesPackage { return v.Packages }).(GetBandwidthPackagesPackageArrayOutput)
 }
 
-// Status of the CEN Bandwidth Package in CEN instance, including `Idle` and `InUse`.
+// (String) Status of the CEN Bandwidth Package in CEN instance, including `Idle` and `InUse`.
 func (o GetBandwidthPackagesResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetBandwidthPackagesResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

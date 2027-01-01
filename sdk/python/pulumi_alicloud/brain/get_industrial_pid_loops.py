@@ -81,7 +81,7 @@ class GetIndustrialPidLoopsResult:
     @pulumi.getter
     def loops(self) -> Sequence['outputs.GetIndustrialPidLoopsLoopResult']:
         """
-        A list of Brain Industrial Pid Loops. Each element contains the following attributes:
+        A list of Brain Industrial Pid Loops.
         """
         return pulumi.get(self, "loops")
 
@@ -94,7 +94,7 @@ class GetIndustrialPidLoopsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Pid Loop names.
+        (List) A list of Pid Loop names.
         """
         return pulumi.get(self, "names")
 
@@ -107,20 +107,23 @@ class GetIndustrialPidLoopsResult:
     @pulumi.getter(name="pidLoopName")
     def pid_loop_name(self) -> Optional[_builtins.str]:
         """
-        The name of Pid Loop.
+        (String) The name of Pid Loop.
         """
         return pulumi.get(self, "pid_loop_name")
 
     @_builtins.property
     @pulumi.getter(name="pidProjectId")
     def pid_project_id(self) -> _builtins.str:
+        """
+        (String) The pid project id of Pid Loop.
+        """
         return pulumi.get(self, "pid_project_id")
 
     @_builtins.property
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of Pid Loop.
+        (String) The status of Pid Loop.
         """
         return pulumi.get(self, "status")
 
@@ -173,12 +176,13 @@ def get_industrial_pid_loops(enable_details: Optional[_builtins.bool] = None,
     ```
 
 
+    :param _builtins.bool enable_details: Whether to detail the Pid Loops. Default to `false`. When it is set to `true`, the data source will query the Pid Loop details by `GetLoop`.
     :param Sequence[_builtins.str] ids: A list of Pid Loop IDs.
     :param _builtins.str name_regex: A regex string to filter results by Pid Loop name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str pid_loop_name: The name of Pid Loop.
     :param _builtins.str pid_project_id: The pid project id.
-    :param _builtins.str status: The status of Pid Loop.
+    :param _builtins.str status: The status of Pid Loop. Valid values: `0`, `1`.
     """
     __args__ = dict()
     __args__['enableDetails'] = enable_details
@@ -232,12 +236,13 @@ def get_industrial_pid_loops_output(enable_details: pulumi.Input[Optional[_built
     ```
 
 
+    :param _builtins.bool enable_details: Whether to detail the Pid Loops. Default to `false`. When it is set to `true`, the data source will query the Pid Loop details by `GetLoop`.
     :param Sequence[_builtins.str] ids: A list of Pid Loop IDs.
     :param _builtins.str name_regex: A regex string to filter results by Pid Loop name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str pid_loop_name: The name of Pid Loop.
     :param _builtins.str pid_project_id: The pid project id.
-    :param _builtins.str status: The status of Pid Loop.
+    :param _builtins.str status: The status of Pid Loop. Valid values: `0`, `1`.
     """
     __args__ = dict()
     __args__['enableDetails'] = enable_details

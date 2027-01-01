@@ -15,7 +15,7 @@ import (
 //
 // For information about Container Service (CS) and how to use it, see [What is Container Service (CS)](https://www.alibabacloud.com/help/en/product/85222.htm).
 //
-// > **NOTE:** Available in v1.113.0+
+// > **NOTE:** Available since v1.113.0+
 //
 // ## Example Usage
 //
@@ -68,7 +68,7 @@ type GetAckServiceResult struct {
 	Enable *string `pulumi:"enable"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// The current service enable status.
+	// (String) The current service enable status.
 	Status string `pulumi:"status"`
 	Type   string `pulumi:"type"`
 }
@@ -116,7 +116,7 @@ func (o GetAckServiceResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAckServiceResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The current service enable status.
+// (String) The current service enable status.
 func (o GetAckServiceResultOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAckServiceResult) string { return v.Status }).(pulumi.StringOutput)
 }

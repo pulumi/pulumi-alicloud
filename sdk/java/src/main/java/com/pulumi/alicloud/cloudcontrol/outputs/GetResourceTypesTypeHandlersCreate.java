@@ -12,14 +12,14 @@ import java.util.Objects;
 @CustomType
 public final class GetResourceTypesTypeHandlersCreate {
     /**
-     * @return The collection of required RAM permission information.
+     * @return (List) The collection of required RAM permission information.
      * 
      */
     private List<String> permissions;
 
     private GetResourceTypesTypeHandlersCreate() {}
     /**
-     * @return The collection of required RAM permission information.
+     * @return (List) The collection of required RAM permission information.
      * 
      */
     public List<String> permissions() {

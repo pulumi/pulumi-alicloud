@@ -102,7 +102,7 @@ type VpcNetworkAclAttachment struct {
 	ResourceId pulumi.StringOutput `pulumi:"resourceId"`
 	// The type of the associated resource. Valid values: `VSwitch`.
 	ResourceType pulumi.StringOutput `pulumi:"resourceType"`
-	// The status of the Network Acl Attachment.
+	// (String) The status of the Network Acl Attachment.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -151,7 +151,7 @@ type vpcNetworkAclAttachmentState struct {
 	ResourceId *string `pulumi:"resourceId"`
 	// The type of the associated resource. Valid values: `VSwitch`.
 	ResourceType *string `pulumi:"resourceType"`
-	// The status of the Network Acl Attachment.
+	// (String) The status of the Network Acl Attachment.
 	Status *string `pulumi:"status"`
 }
 
@@ -162,7 +162,7 @@ type VpcNetworkAclAttachmentState struct {
 	ResourceId pulumi.StringPtrInput
 	// The type of the associated resource. Valid values: `VSwitch`.
 	ResourceType pulumi.StringPtrInput
-	// The status of the Network Acl Attachment.
+	// (String) The status of the Network Acl Attachment.
 	Status pulumi.StringPtrInput
 }
 
@@ -297,7 +297,7 @@ func (o VpcNetworkAclAttachmentOutput) ResourceType() pulumi.StringOutput {
 	return o.ApplyT(func(v *VpcNetworkAclAttachment) pulumi.StringOutput { return v.ResourceType }).(pulumi.StringOutput)
 }
 
-// The status of the Network Acl Attachment.
+// (String) The status of the Network Acl Attachment.
 func (o VpcNetworkAclAttachmentOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *VpcNetworkAclAttachment) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

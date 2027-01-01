@@ -18,7 +18,7 @@ public final class LoadBalancerDeletionProtectionConfig {
      */
     private @Nullable Boolean enabled;
     /**
-     * @return Deletion Protection Turn-on Time Use Greenwich Mean Time, in the Format of Yyyy-MM-ddTHH: mm: SSZ
+     * @return (String) Deletion Protection Turn-on Time Use Greenwich Mean Time, in the Format of Yyyy-MM-ddTHH: mm: SSZ
      * 
      */
     private @Nullable String enabledTime;
@@ -32,7 +32,7 @@ public final class LoadBalancerDeletionProtectionConfig {
         return Optional.ofNullable(this.enabled);
     }
     /**
-     * @return Deletion Protection Turn-on Time Use Greenwich Mean Time, in the Format of Yyyy-MM-ddTHH: mm: SSZ
+     * @return (String) Deletion Protection Turn-on Time Use Greenwich Mean Time, in the Format of Yyyy-MM-ddTHH: mm: SSZ
      * 
      */
     public Optional<String> enabledTime() {

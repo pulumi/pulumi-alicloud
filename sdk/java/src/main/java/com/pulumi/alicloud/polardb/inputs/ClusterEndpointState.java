@@ -78,14 +78,14 @@ public final class ClusterEndpointState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The ID of the cluster endpoint.
+     * (String) The ID of the cluster endpoint.
      * 
      */
     @Import(name="dbEndpointId")
     private @Nullable Output<String> dbEndpointId;
 
     /**
-     * @return The ID of the cluster endpoint.
+     * @return (String) The ID of the cluster endpoint.
      * 
      */
     public Optional<Output<String>> dbEndpointId() {
@@ -108,14 +108,14 @@ public final class ClusterEndpointState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Type of endpoint.
+     * (String) Type of endpoint.
      * 
      */
     @Import(name="endpointType")
     private @Nullable Output<String> endpointType;
 
     /**
-     * @return Type of endpoint.
+     * @return (String) Type of endpoint.
      * 
      */
     public Optional<Output<String>> endpointType() {
@@ -123,14 +123,14 @@ public final class ClusterEndpointState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The network type of the endpoint address.
+     * The network type of the endpoint address. Valid values: `Public`, `Private`, `Inner`.
      * 
      */
     @Import(name="netType")
     private @Nullable Output<String> netType;
 
     /**
-     * @return The network type of the endpoint address.
+     * @return The network type of the endpoint address. Valid values: `Public`, `Private`, `Inner`.
      * 
      */
     public Optional<Output<String>> netType() {
@@ -153,14 +153,14 @@ public final class ClusterEndpointState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Port of the specified endpoint. Valid values: 3000 to 5999.
+     * Port of the specified endpoint. Valid values: `3000` to `5999`.
      * 
      */
     @Import(name="port")
     private @Nullable Output<String> port;
 
     /**
-     * @return Port of the specified endpoint. Valid values: 3000 to 5999.
+     * @return Port of the specified endpoint. Valid values: `3000` to `5999`.
      * 
      */
     public Optional<Output<String>> port() {
@@ -199,7 +199,8 @@ public final class ClusterEndpointState extends com.pulumi.resources.ResourceArg
 
     /**
      * Specifies whether automatic rotation of SSL certificates is enabled. Valid values: `Enable`,`Disable`.
-     * **NOTE:** For a PolarDB for MySQL cluster, this parameter is required, and only one connection string in each endpoint can enable the ssl, for other notes, see [Configure SSL encryption](https://www.alibabacloud.com/help/doc-detail/153182.htm).
+     * 
+     * &gt; **NOTE:** For a PolarDB for MySQL cluster, this parameter is required, and only one connection string in each endpoint can enable the ssl, for other notes, see [Configure SSL encryption](https://www.alibabacloud.com/help/doc-detail/153182.htm).
      * For a PolarDB for PostgreSQL cluster or a PolarDB-O cluster, this parameter is not required, by default, SSL encryption is enabled for all endpoints.
      * 
      */
@@ -208,7 +209,8 @@ public final class ClusterEndpointState extends com.pulumi.resources.ResourceArg
 
     /**
      * @return Specifies whether automatic rotation of SSL certificates is enabled. Valid values: `Enable`,`Disable`.
-     * **NOTE:** For a PolarDB for MySQL cluster, this parameter is required, and only one connection string in each endpoint can enable the ssl, for other notes, see [Configure SSL encryption](https://www.alibabacloud.com/help/doc-detail/153182.htm).
+     * 
+     * &gt; **NOTE:** For a PolarDB for MySQL cluster, this parameter is required, and only one connection string in each endpoint can enable the ssl, for other notes, see [Configure SSL encryption](https://www.alibabacloud.com/help/doc-detail/153182.htm).
      * For a PolarDB for PostgreSQL cluster or a PolarDB-O cluster, this parameter is not required, by default, SSL encryption is enabled for all endpoints.
      * 
      */
@@ -217,14 +219,14 @@ public final class ClusterEndpointState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The specifies SSL certificate download link.
+     * (String) The specifies SSL certificate download link.
      * 
      */
     @Import(name="sslCertificateUrl")
     private @Nullable Output<String> sslCertificateUrl;
 
     /**
-     * @return The specifies SSL certificate download link.
+     * @return (String) The specifies SSL certificate download link.
      * 
      */
     public Optional<Output<String>> sslCertificateUrl() {
@@ -232,14 +234,14 @@ public final class ClusterEndpointState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The SSL connection string.
+     * (String) The SSL connection string.
      * 
      */
     @Import(name="sslConnectionString")
     private @Nullable Output<String> sslConnectionString;
 
     /**
-     * @return The SSL connection string.
+     * @return (String) The SSL connection string.
      * 
      */
     public Optional<Output<String>> sslConnectionString() {
@@ -262,14 +264,14 @@ public final class ClusterEndpointState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The time when the SSL certificate expires. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+     * (String) The time when the SSL certificate expires. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
      * 
      */
     @Import(name="sslExpireTime")
     private @Nullable Output<String> sslExpireTime;
 
     /**
-     * @return The time when the SSL certificate expires. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+     * @return (String) The time when the SSL certificate expires. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
      * 
      */
     public Optional<Output<String>> sslExpireTime() {
@@ -401,7 +403,7 @@ public final class ClusterEndpointState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param dbEndpointId The ID of the cluster endpoint.
+         * @param dbEndpointId (String) The ID of the cluster endpoint.
          * 
          * @return builder
          * 
@@ -412,7 +414,7 @@ public final class ClusterEndpointState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param dbEndpointId The ID of the cluster endpoint.
+         * @param dbEndpointId (String) The ID of the cluster endpoint.
          * 
          * @return builder
          * 
@@ -443,7 +445,7 @@ public final class ClusterEndpointState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param endpointType Type of endpoint.
+         * @param endpointType (String) Type of endpoint.
          * 
          * @return builder
          * 
@@ -454,7 +456,7 @@ public final class ClusterEndpointState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param endpointType Type of endpoint.
+         * @param endpointType (String) Type of endpoint.
          * 
          * @return builder
          * 
@@ -464,7 +466,7 @@ public final class ClusterEndpointState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param netType The network type of the endpoint address.
+         * @param netType The network type of the endpoint address. Valid values: `Public`, `Private`, `Inner`.
          * 
          * @return builder
          * 
@@ -475,7 +477,7 @@ public final class ClusterEndpointState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param netType The network type of the endpoint address.
+         * @param netType The network type of the endpoint address. Valid values: `Public`, `Private`, `Inner`.
          * 
          * @return builder
          * 
@@ -516,7 +518,7 @@ public final class ClusterEndpointState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param port Port of the specified endpoint. Valid values: 3000 to 5999.
+         * @param port Port of the specified endpoint. Valid values: `3000` to `5999`.
          * 
          * @return builder
          * 
@@ -527,7 +529,7 @@ public final class ClusterEndpointState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param port Port of the specified endpoint. Valid values: 3000 to 5999.
+         * @param port Port of the specified endpoint. Valid values: `3000` to `5999`.
          * 
          * @return builder
          * 
@@ -580,7 +582,8 @@ public final class ClusterEndpointState extends com.pulumi.resources.ResourceArg
 
         /**
          * @param sslAutoRotate Specifies whether automatic rotation of SSL certificates is enabled. Valid values: `Enable`,`Disable`.
-         * **NOTE:** For a PolarDB for MySQL cluster, this parameter is required, and only one connection string in each endpoint can enable the ssl, for other notes, see [Configure SSL encryption](https://www.alibabacloud.com/help/doc-detail/153182.htm).
+         * 
+         * &gt; **NOTE:** For a PolarDB for MySQL cluster, this parameter is required, and only one connection string in each endpoint can enable the ssl, for other notes, see [Configure SSL encryption](https://www.alibabacloud.com/help/doc-detail/153182.htm).
          * For a PolarDB for PostgreSQL cluster or a PolarDB-O cluster, this parameter is not required, by default, SSL encryption is enabled for all endpoints.
          * 
          * @return builder
@@ -593,7 +596,8 @@ public final class ClusterEndpointState extends com.pulumi.resources.ResourceArg
 
         /**
          * @param sslAutoRotate Specifies whether automatic rotation of SSL certificates is enabled. Valid values: `Enable`,`Disable`.
-         * **NOTE:** For a PolarDB for MySQL cluster, this parameter is required, and only one connection string in each endpoint can enable the ssl, for other notes, see [Configure SSL encryption](https://www.alibabacloud.com/help/doc-detail/153182.htm).
+         * 
+         * &gt; **NOTE:** For a PolarDB for MySQL cluster, this parameter is required, and only one connection string in each endpoint can enable the ssl, for other notes, see [Configure SSL encryption](https://www.alibabacloud.com/help/doc-detail/153182.htm).
          * For a PolarDB for PostgreSQL cluster or a PolarDB-O cluster, this parameter is not required, by default, SSL encryption is enabled for all endpoints.
          * 
          * @return builder
@@ -604,7 +608,7 @@ public final class ClusterEndpointState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param sslCertificateUrl The specifies SSL certificate download link.
+         * @param sslCertificateUrl (String) The specifies SSL certificate download link.
          * 
          * @return builder
          * 
@@ -615,7 +619,7 @@ public final class ClusterEndpointState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param sslCertificateUrl The specifies SSL certificate download link.
+         * @param sslCertificateUrl (String) The specifies SSL certificate download link.
          * 
          * @return builder
          * 
@@ -625,7 +629,7 @@ public final class ClusterEndpointState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param sslConnectionString The SSL connection string.
+         * @param sslConnectionString (String) The SSL connection string.
          * 
          * @return builder
          * 
@@ -636,7 +640,7 @@ public final class ClusterEndpointState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param sslConnectionString The SSL connection string.
+         * @param sslConnectionString (String) The SSL connection string.
          * 
          * @return builder
          * 
@@ -667,7 +671,7 @@ public final class ClusterEndpointState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param sslExpireTime The time when the SSL certificate expires. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+         * @param sslExpireTime (String) The time when the SSL certificate expires. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
          * 
          * @return builder
          * 
@@ -678,7 +682,7 @@ public final class ClusterEndpointState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param sslExpireTime The time when the SSL certificate expires. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+         * @param sslExpireTime (String) The time when the SSL certificate expires. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
          * 
          * @return builder
          * 

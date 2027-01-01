@@ -7,7 +7,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Actiontrail Global Events Storage Region of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.201.0+.
+ * > **NOTE:** Available since v1.201.0+.
  *
  * ## Example Usage
  *
@@ -35,12 +35,15 @@ export interface GetGlobalEventsStorageRegionResult {
      * The provider-assigned unique ID for this managed resource.
      */
     readonly id: string;
+    /**
+     * (String) Global Events Storage Region.
+     */
     readonly storageRegion: string;
 }
 /**
  * This data source provides the Actiontrail Global Events Storage Region of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.201.0+.
+ * > **NOTE:** Available since v1.201.0+.
  *
  * ## Example Usage
  *

@@ -49,7 +49,7 @@ class _PrivateSrvNetworkAddressState:
         Input properties used for looking up and filtering PrivateSrvNetworkAddress resources.
 
         :param pulumi.Input[_builtins.str] db_instance_id: The instance ID.
-        :param pulumi.Input[_builtins.str] private_srv_connection_string_uri: Private network SRV highly available connection address
+        :param pulumi.Input[_builtins.str] private_srv_connection_string_uri: (String) Private network SRV highly available connection address
         """
         if db_instance_id is not None:
             pulumi.set(__self__, "db_instance_id", db_instance_id)
@@ -72,7 +72,7 @@ class _PrivateSrvNetworkAddressState:
     @pulumi.getter(name="privateSrvConnectionStringUri")
     def private_srv_connection_string_uri(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Private network SRV highly available connection address
+        (String) Private network SRV highly available connection address
         """
         return pulumi.get(self, "private_srv_connection_string_uri")
 
@@ -264,7 +264,7 @@ class PrivateSrvNetworkAddress(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] db_instance_id: The instance ID.
-        :param pulumi.Input[_builtins.str] private_srv_connection_string_uri: Private network SRV highly available connection address
+        :param pulumi.Input[_builtins.str] private_srv_connection_string_uri: (String) Private network SRV highly available connection address
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -296,7 +296,7 @@ class PrivateSrvNetworkAddress(pulumi.CustomResource):
     @pulumi.getter(name="privateSrvConnectionStringUri")
     def private_srv_connection_string_uri(self) -> pulumi.Output[_builtins.str]:
         """
-        Private network SRV highly available connection address
+        (String) Private network SRV highly available connection address
         """
         return pulumi.get(self, "private_srv_connection_string_uri")
 

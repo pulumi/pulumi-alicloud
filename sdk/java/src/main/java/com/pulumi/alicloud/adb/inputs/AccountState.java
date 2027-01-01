@@ -138,14 +138,14 @@ public final class AccountState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available since v1.273.0) The status of the account.
+     * (String, Available since v1.273.0) The status of the account.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return (Available since v1.273.0) The status of the account.
+     * @return (String, Available since v1.273.0) The status of the account.
      * 
      */
     public Optional<Output<String>> status() {
@@ -363,7 +363,7 @@ public final class AccountState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status (Available since v1.273.0) The status of the account.
+         * @param status (String, Available since v1.273.0) The status of the account.
          * 
          * @return builder
          * 
@@ -374,7 +374,7 @@ public final class AccountState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status (Available since v1.273.0) The status of the account.
+         * @param status (String, Available since v1.273.0) The status of the account.
          * 
          * @return builder
          * 

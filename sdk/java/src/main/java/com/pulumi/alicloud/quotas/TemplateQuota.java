@@ -207,9 +207,9 @@ public class TemplateQuota extends com.pulumi.resources.CustomResource {
     }
     /**
      * Type of quota. Value:
-     * - CommonQuota : Generic quota.
-     * - WhiteListLabel: Equity quota.
-     * - FlowControl:API rate quota.
+     * - `CommonQuota` : Generic quota.
+     * - `WhiteListLabel`: Equity quota.
+     * - `FlowControl`:API rate quota.
      * 
      */
     @Export(name="quotaCategory", refs={String.class}, tree="[0]")
@@ -217,9 +217,9 @@ public class TemplateQuota extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Type of quota. Value:
-     * - CommonQuota : Generic quota.
-     * - WhiteListLabel: Equity quota.
-     * - FlowControl:API rate quota.
+     * - `CommonQuota` : Generic quota.
+     * - `WhiteListLabel`: Equity quota.
+     * - `FlowControl`:API rate quota.
      * 
      */
     public Output<Optional<String>> quotaCategory() {

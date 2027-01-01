@@ -100,7 +100,7 @@ type Exchange struct {
 	AlternateExchange pulumi.StringPtrOutput `pulumi:"alternateExchange"`
 	// Specifies whether to automatically delete the exchange. Valid values:
 	AutoDeleteState pulumi.BoolOutput `pulumi:"autoDeleteState"`
-	// The time when the exchange was created. Unix timestamp, to millisecond level.
+	// (String) The time when the exchange was created. Unix timestamp, to millisecond level.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The name of the exchange that you want to create. The exchange name must meet the following conventions:
 	//
@@ -112,7 +112,7 @@ type Exchange struct {
 	// - `TOPIC`: This type is similar to the DIRECT type. It uses Routing Key pattern matching and string comparison to route messages to the bound Queue.
 	// - `FANOUT`: This type of routing rule is very simple. It routes all messages sent to the Exchange to all queues bound to it, which is equivalent to the broadcast function.
 	// - `HEADERS`: This type is similar to the DIRECT type. Headers Exchange uses the Headers attribute instead of Routing Key for route matching. When binding Headers Exchange and Queue, the Key-value pair of the bound attribute is set. When sending a message to Headers Exchange, the Headers attribute Key-value pair of the message is set, and the message is routed to the bound Queue by comparing the Headers attribute Key-value pair with the bound attribute Key-value pair.
-	// - `X_delayed_message`: By declaring this type of Exchange, you can customize the Header attribute x-delay of the message to specify the delivery delay time period, in milliseconds. Messages will be delivered to the corresponding Queue after the time period defined in the x-delay according to the routing rules. The routing rule depends on the Exchange route type specified in the x-delayed-type.
+	// - `X_DELAYED_MESSAGE`: By declaring this type of Exchange, you can customize the Header attribute x-delay of the message to specify the delivery delay time period, in milliseconds. Messages will be delivered to the corresponding Queue after the time period defined in the x-delay according to the routing rules. The routing rule depends on the Exchange route type specified in the x-delayed-type.
 	// - `X_CONSISTENT_HASH`: The x-consistent-hash Exchange allows you to Hash the Routing Key or Header value and use the consistent hashing algorithm to route messages to different queues.
 	ExchangeType pulumi.StringOutput `pulumi:"exchangeType"`
 	// The ID of the ApsaraMQ for RabbitMQ instance whose exchange you want to delete.
@@ -121,7 +121,7 @@ type Exchange struct {
 	Internal pulumi.BoolOutput `pulumi:"internal"`
 	// The name of the vhost to which the exchange that you want to create belongs.
 	VirtualHostName pulumi.StringOutput `pulumi:"virtualHostName"`
-	// RabbitMQ supports the x-delayed-message Exchange. By declaring this type of Exchange, you can customize the x-delay header attribute to specify the delay period for message delivery, measured in milliseconds. The message will be delivered to the corresponding Queue after the period defined in x-delay. The routing rules are determined by the type of Exchange specified in x-delayed-type.
+	// RabbitMQ supports the x-delayed-message Exchange. By declaring this type of Exchange, you can customize the x-delay header attribute to specify the delay period for message delivery, measured in milliseconds. The message will be delivered to the corresponding Queue after the period defined in x-delay. The routing rules are determined by the type of Exchange specified in x-delayed-type. Valid values: `DIRECT`, `TOPIC`, `FANOUT`, `HEADERS`, `X_JMS_TOPIC`.
 	XDelayedType pulumi.StringPtrOutput `pulumi:"xDelayedType"`
 }
 
@@ -177,7 +177,7 @@ type exchangeState struct {
 	AlternateExchange *string `pulumi:"alternateExchange"`
 	// Specifies whether to automatically delete the exchange. Valid values:
 	AutoDeleteState *bool `pulumi:"autoDeleteState"`
-	// The time when the exchange was created. Unix timestamp, to millisecond level.
+	// (String) The time when the exchange was created. Unix timestamp, to millisecond level.
 	CreateTime *string `pulumi:"createTime"`
 	// The name of the exchange that you want to create. The exchange name must meet the following conventions:
 	//
@@ -189,7 +189,7 @@ type exchangeState struct {
 	// - `TOPIC`: This type is similar to the DIRECT type. It uses Routing Key pattern matching and string comparison to route messages to the bound Queue.
 	// - `FANOUT`: This type of routing rule is very simple. It routes all messages sent to the Exchange to all queues bound to it, which is equivalent to the broadcast function.
 	// - `HEADERS`: This type is similar to the DIRECT type. Headers Exchange uses the Headers attribute instead of Routing Key for route matching. When binding Headers Exchange and Queue, the Key-value pair of the bound attribute is set. When sending a message to Headers Exchange, the Headers attribute Key-value pair of the message is set, and the message is routed to the bound Queue by comparing the Headers attribute Key-value pair with the bound attribute Key-value pair.
-	// - `X_delayed_message`: By declaring this type of Exchange, you can customize the Header attribute x-delay of the message to specify the delivery delay time period, in milliseconds. Messages will be delivered to the corresponding Queue after the time period defined in the x-delay according to the routing rules. The routing rule depends on the Exchange route type specified in the x-delayed-type.
+	// - `X_DELAYED_MESSAGE`: By declaring this type of Exchange, you can customize the Header attribute x-delay of the message to specify the delivery delay time period, in milliseconds. Messages will be delivered to the corresponding Queue after the time period defined in the x-delay according to the routing rules. The routing rule depends on the Exchange route type specified in the x-delayed-type.
 	// - `X_CONSISTENT_HASH`: The x-consistent-hash Exchange allows you to Hash the Routing Key or Header value and use the consistent hashing algorithm to route messages to different queues.
 	ExchangeType *string `pulumi:"exchangeType"`
 	// The ID of the ApsaraMQ for RabbitMQ instance whose exchange you want to delete.
@@ -198,7 +198,7 @@ type exchangeState struct {
 	Internal *bool `pulumi:"internal"`
 	// The name of the vhost to which the exchange that you want to create belongs.
 	VirtualHostName *string `pulumi:"virtualHostName"`
-	// RabbitMQ supports the x-delayed-message Exchange. By declaring this type of Exchange, you can customize the x-delay header attribute to specify the delay period for message delivery, measured in milliseconds. The message will be delivered to the corresponding Queue after the period defined in x-delay. The routing rules are determined by the type of Exchange specified in x-delayed-type.
+	// RabbitMQ supports the x-delayed-message Exchange. By declaring this type of Exchange, you can customize the x-delay header attribute to specify the delay period for message delivery, measured in milliseconds. The message will be delivered to the corresponding Queue after the period defined in x-delay. The routing rules are determined by the type of Exchange specified in x-delayed-type. Valid values: `DIRECT`, `TOPIC`, `FANOUT`, `HEADERS`, `X_JMS_TOPIC`.
 	XDelayedType *string `pulumi:"xDelayedType"`
 }
 
@@ -207,7 +207,7 @@ type ExchangeState struct {
 	AlternateExchange pulumi.StringPtrInput
 	// Specifies whether to automatically delete the exchange. Valid values:
 	AutoDeleteState pulumi.BoolPtrInput
-	// The time when the exchange was created. Unix timestamp, to millisecond level.
+	// (String) The time when the exchange was created. Unix timestamp, to millisecond level.
 	CreateTime pulumi.StringPtrInput
 	// The name of the exchange that you want to create. The exchange name must meet the following conventions:
 	//
@@ -219,7 +219,7 @@ type ExchangeState struct {
 	// - `TOPIC`: This type is similar to the DIRECT type. It uses Routing Key pattern matching and string comparison to route messages to the bound Queue.
 	// - `FANOUT`: This type of routing rule is very simple. It routes all messages sent to the Exchange to all queues bound to it, which is equivalent to the broadcast function.
 	// - `HEADERS`: This type is similar to the DIRECT type. Headers Exchange uses the Headers attribute instead of Routing Key for route matching. When binding Headers Exchange and Queue, the Key-value pair of the bound attribute is set. When sending a message to Headers Exchange, the Headers attribute Key-value pair of the message is set, and the message is routed to the bound Queue by comparing the Headers attribute Key-value pair with the bound attribute Key-value pair.
-	// - `X_delayed_message`: By declaring this type of Exchange, you can customize the Header attribute x-delay of the message to specify the delivery delay time period, in milliseconds. Messages will be delivered to the corresponding Queue after the time period defined in the x-delay according to the routing rules. The routing rule depends on the Exchange route type specified in the x-delayed-type.
+	// - `X_DELAYED_MESSAGE`: By declaring this type of Exchange, you can customize the Header attribute x-delay of the message to specify the delivery delay time period, in milliseconds. Messages will be delivered to the corresponding Queue after the time period defined in the x-delay according to the routing rules. The routing rule depends on the Exchange route type specified in the x-delayed-type.
 	// - `X_CONSISTENT_HASH`: The x-consistent-hash Exchange allows you to Hash the Routing Key or Header value and use the consistent hashing algorithm to route messages to different queues.
 	ExchangeType pulumi.StringPtrInput
 	// The ID of the ApsaraMQ for RabbitMQ instance whose exchange you want to delete.
@@ -228,7 +228,7 @@ type ExchangeState struct {
 	Internal pulumi.BoolPtrInput
 	// The name of the vhost to which the exchange that you want to create belongs.
 	VirtualHostName pulumi.StringPtrInput
-	// RabbitMQ supports the x-delayed-message Exchange. By declaring this type of Exchange, you can customize the x-delay header attribute to specify the delay period for message delivery, measured in milliseconds. The message will be delivered to the corresponding Queue after the period defined in x-delay. The routing rules are determined by the type of Exchange specified in x-delayed-type.
+	// RabbitMQ supports the x-delayed-message Exchange. By declaring this type of Exchange, you can customize the x-delay header attribute to specify the delay period for message delivery, measured in milliseconds. The message will be delivered to the corresponding Queue after the period defined in x-delay. The routing rules are determined by the type of Exchange specified in x-delayed-type. Valid values: `DIRECT`, `TOPIC`, `FANOUT`, `HEADERS`, `X_JMS_TOPIC`.
 	XDelayedType pulumi.StringPtrInput
 }
 
@@ -257,7 +257,7 @@ type exchangeArgs struct {
 	// - `TOPIC`: This type is similar to the DIRECT type. It uses Routing Key pattern matching and string comparison to route messages to the bound Queue.
 	// - `FANOUT`: This type of routing rule is very simple. It routes all messages sent to the Exchange to all queues bound to it, which is equivalent to the broadcast function.
 	// - `HEADERS`: This type is similar to the DIRECT type. Headers Exchange uses the Headers attribute instead of Routing Key for route matching. When binding Headers Exchange and Queue, the Key-value pair of the bound attribute is set. When sending a message to Headers Exchange, the Headers attribute Key-value pair of the message is set, and the message is routed to the bound Queue by comparing the Headers attribute Key-value pair with the bound attribute Key-value pair.
-	// - `X_delayed_message`: By declaring this type of Exchange, you can customize the Header attribute x-delay of the message to specify the delivery delay time period, in milliseconds. Messages will be delivered to the corresponding Queue after the time period defined in the x-delay according to the routing rules. The routing rule depends on the Exchange route type specified in the x-delayed-type.
+	// - `X_DELAYED_MESSAGE`: By declaring this type of Exchange, you can customize the Header attribute x-delay of the message to specify the delivery delay time period, in milliseconds. Messages will be delivered to the corresponding Queue after the time period defined in the x-delay according to the routing rules. The routing rule depends on the Exchange route type specified in the x-delayed-type.
 	// - `X_CONSISTENT_HASH`: The x-consistent-hash Exchange allows you to Hash the Routing Key or Header value and use the consistent hashing algorithm to route messages to different queues.
 	ExchangeType string `pulumi:"exchangeType"`
 	// The ID of the ApsaraMQ for RabbitMQ instance whose exchange you want to delete.
@@ -266,7 +266,7 @@ type exchangeArgs struct {
 	Internal bool `pulumi:"internal"`
 	// The name of the vhost to which the exchange that you want to create belongs.
 	VirtualHostName string `pulumi:"virtualHostName"`
-	// RabbitMQ supports the x-delayed-message Exchange. By declaring this type of Exchange, you can customize the x-delay header attribute to specify the delay period for message delivery, measured in milliseconds. The message will be delivered to the corresponding Queue after the period defined in x-delay. The routing rules are determined by the type of Exchange specified in x-delayed-type.
+	// RabbitMQ supports the x-delayed-message Exchange. By declaring this type of Exchange, you can customize the x-delay header attribute to specify the delay period for message delivery, measured in milliseconds. The message will be delivered to the corresponding Queue after the period defined in x-delay. The routing rules are determined by the type of Exchange specified in x-delayed-type. Valid values: `DIRECT`, `TOPIC`, `FANOUT`, `HEADERS`, `X_JMS_TOPIC`.
 	XDelayedType *string `pulumi:"xDelayedType"`
 }
 
@@ -286,7 +286,7 @@ type ExchangeArgs struct {
 	// - `TOPIC`: This type is similar to the DIRECT type. It uses Routing Key pattern matching and string comparison to route messages to the bound Queue.
 	// - `FANOUT`: This type of routing rule is very simple. It routes all messages sent to the Exchange to all queues bound to it, which is equivalent to the broadcast function.
 	// - `HEADERS`: This type is similar to the DIRECT type. Headers Exchange uses the Headers attribute instead of Routing Key for route matching. When binding Headers Exchange and Queue, the Key-value pair of the bound attribute is set. When sending a message to Headers Exchange, the Headers attribute Key-value pair of the message is set, and the message is routed to the bound Queue by comparing the Headers attribute Key-value pair with the bound attribute Key-value pair.
-	// - `X_delayed_message`: By declaring this type of Exchange, you can customize the Header attribute x-delay of the message to specify the delivery delay time period, in milliseconds. Messages will be delivered to the corresponding Queue after the time period defined in the x-delay according to the routing rules. The routing rule depends on the Exchange route type specified in the x-delayed-type.
+	// - `X_DELAYED_MESSAGE`: By declaring this type of Exchange, you can customize the Header attribute x-delay of the message to specify the delivery delay time period, in milliseconds. Messages will be delivered to the corresponding Queue after the time period defined in the x-delay according to the routing rules. The routing rule depends on the Exchange route type specified in the x-delayed-type.
 	// - `X_CONSISTENT_HASH`: The x-consistent-hash Exchange allows you to Hash the Routing Key or Header value and use the consistent hashing algorithm to route messages to different queues.
 	ExchangeType pulumi.StringInput
 	// The ID of the ApsaraMQ for RabbitMQ instance whose exchange you want to delete.
@@ -295,7 +295,7 @@ type ExchangeArgs struct {
 	Internal pulumi.BoolInput
 	// The name of the vhost to which the exchange that you want to create belongs.
 	VirtualHostName pulumi.StringInput
-	// RabbitMQ supports the x-delayed-message Exchange. By declaring this type of Exchange, you can customize the x-delay header attribute to specify the delay period for message delivery, measured in milliseconds. The message will be delivered to the corresponding Queue after the period defined in x-delay. The routing rules are determined by the type of Exchange specified in x-delayed-type.
+	// RabbitMQ supports the x-delayed-message Exchange. By declaring this type of Exchange, you can customize the x-delay header attribute to specify the delay period for message delivery, measured in milliseconds. The message will be delivered to the corresponding Queue after the period defined in x-delay. The routing rules are determined by the type of Exchange specified in x-delayed-type. Valid values: `DIRECT`, `TOPIC`, `FANOUT`, `HEADERS`, `X_JMS_TOPIC`.
 	XDelayedType pulumi.StringPtrInput
 }
 
@@ -396,7 +396,7 @@ func (o ExchangeOutput) AutoDeleteState() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Exchange) pulumi.BoolOutput { return v.AutoDeleteState }).(pulumi.BoolOutput)
 }
 
-// The time when the exchange was created. Unix timestamp, to millisecond level.
+// (String) The time when the exchange was created. Unix timestamp, to millisecond level.
 func (o ExchangeOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Exchange) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -414,7 +414,7 @@ func (o ExchangeOutput) ExchangeName() pulumi.StringOutput {
 // - `TOPIC`: This type is similar to the DIRECT type. It uses Routing Key pattern matching and string comparison to route messages to the bound Queue.
 // - `FANOUT`: This type of routing rule is very simple. It routes all messages sent to the Exchange to all queues bound to it, which is equivalent to the broadcast function.
 // - `HEADERS`: This type is similar to the DIRECT type. Headers Exchange uses the Headers attribute instead of Routing Key for route matching. When binding Headers Exchange and Queue, the Key-value pair of the bound attribute is set. When sending a message to Headers Exchange, the Headers attribute Key-value pair of the message is set, and the message is routed to the bound Queue by comparing the Headers attribute Key-value pair with the bound attribute Key-value pair.
-// - `X_delayed_message`: By declaring this type of Exchange, you can customize the Header attribute x-delay of the message to specify the delivery delay time period, in milliseconds. Messages will be delivered to the corresponding Queue after the time period defined in the x-delay according to the routing rules. The routing rule depends on the Exchange route type specified in the x-delayed-type.
+// - `X_DELAYED_MESSAGE`: By declaring this type of Exchange, you can customize the Header attribute x-delay of the message to specify the delivery delay time period, in milliseconds. Messages will be delivered to the corresponding Queue after the time period defined in the x-delay according to the routing rules. The routing rule depends on the Exchange route type specified in the x-delayed-type.
 // - `X_CONSISTENT_HASH`: The x-consistent-hash Exchange allows you to Hash the Routing Key or Header value and use the consistent hashing algorithm to route messages to different queues.
 func (o ExchangeOutput) ExchangeType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Exchange) pulumi.StringOutput { return v.ExchangeType }).(pulumi.StringOutput)
@@ -435,7 +435,7 @@ func (o ExchangeOutput) VirtualHostName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Exchange) pulumi.StringOutput { return v.VirtualHostName }).(pulumi.StringOutput)
 }
 
-// RabbitMQ supports the x-delayed-message Exchange. By declaring this type of Exchange, you can customize the x-delay header attribute to specify the delay period for message delivery, measured in milliseconds. The message will be delivered to the corresponding Queue after the period defined in x-delay. The routing rules are determined by the type of Exchange specified in x-delayed-type.
+// RabbitMQ supports the x-delayed-message Exchange. By declaring this type of Exchange, you can customize the x-delay header attribute to specify the delay period for message delivery, measured in milliseconds. The message will be delivered to the corresponding Queue after the period defined in x-delay. The routing rules are determined by the type of Exchange specified in x-delayed-type. Valid values: `DIRECT`, `TOPIC`, `FANOUT`, `HEADERS`, `X_JMS_TOPIC`.
 func (o ExchangeOutput) XDelayedType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Exchange) pulumi.StringPtrOutput { return v.XDelayedType }).(pulumi.StringPtrOutput)
 }

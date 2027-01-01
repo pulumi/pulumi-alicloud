@@ -12,26 +12,26 @@ import java.util.Objects;
 @CustomType
 public final class GetAlertsAlertConfigurationGroupConfiguration {
     /**
-     * @return The field used for grouping evaluation.When type is set to custom, fields must be set.
+     * @return (List) The field used for grouping evaluation.When type is set to custom, fields must be set.
      * 
      */
     private List<String> fields;
     /**
-     * @return Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
+     * @return (String) Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
      * 
      */
     private String type;
 
     private GetAlertsAlertConfigurationGroupConfiguration() {}
     /**
-     * @return The field used for grouping evaluation.When type is set to custom, fields must be set.
+     * @return (List) The field used for grouping evaluation.When type is set to custom, fields must be set.
      * 
      */
     public List<String> fields() {
         return this.fields;
     }
     /**
-     * @return Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
+     * @return (String) Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
      * 
      */
     public String type() {

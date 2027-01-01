@@ -118,11 +118,11 @@ type GetLoadBalancerUdpListenersResult struct {
 	EnableDetails *bool `pulumi:"enableDetails"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Load Balancer Udp Listener IDs.
+	// (List) A list of Load Balancer Udp Listener IDs.
 	Ids []string `pulumi:"ids"`
-	// A list of Load Balancer Udp Listener Entries. Each element contains the following attributes:
+	// A list of Load Balancer Udp Listener Entries.
 	Listeners []GetLoadBalancerUdpListenersListener `pulumi:"listeners"`
-	// The ID of the load balancer instance.
+	// (String) The ID of the load balancer instance.
 	LoadBalancerId string  `pulumi:"loadBalancerId"`
 	OutputFile     *string `pulumi:"outputFile"`
 }
@@ -172,17 +172,17 @@ func (o GetLoadBalancerUdpListenersResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancerUdpListenersResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Load Balancer Udp Listener IDs.
+// (List) A list of Load Balancer Udp Listener IDs.
 func (o GetLoadBalancerUdpListenersResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetLoadBalancerUdpListenersResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// A list of Load Balancer Udp Listener Entries. Each element contains the following attributes:
+// A list of Load Balancer Udp Listener Entries.
 func (o GetLoadBalancerUdpListenersResultOutput) Listeners() GetLoadBalancerUdpListenersListenerArrayOutput {
 	return o.ApplyT(func(v GetLoadBalancerUdpListenersResult) []GetLoadBalancerUdpListenersListener { return v.Listeners }).(GetLoadBalancerUdpListenersListenerArrayOutput)
 }
 
-// The ID of the load balancer instance.
+// (String) The ID of the load balancer instance.
 func (o GetLoadBalancerUdpListenersResultOutput) LoadBalancerId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancerUdpListenersResult) string { return v.LoadBalancerId }).(pulumi.StringOutput)
 }

@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Alb.Outputs
     public sealed class GetListenersListenerCertificateResult
     {
         /// <summary>
-        /// The ID of the Certificate.
+        /// (String) The ID of the Certificate.
         /// </summary>
         public readonly string CertificateId;
 

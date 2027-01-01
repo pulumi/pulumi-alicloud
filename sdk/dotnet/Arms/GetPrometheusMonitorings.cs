@@ -247,7 +247,7 @@ namespace Pulumi.AliCloud.Arms
     public sealed class GetPrometheusMonitoringsResult
     {
         /// <summary>
-        /// The ID of the Prometheus instance.
+        /// (String) The ID of the Prometheus instance.
         /// </summary>
         public readonly string ClusterId;
         /// <summary>
@@ -257,20 +257,20 @@ namespace Pulumi.AliCloud.Arms
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Prometheus Monitoring names.
+        /// (List) A list of Prometheus Monitoring names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of Prometheus Monitorings. Each element contains the following attributes:
+        /// A list of Prometheus Monitorings.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetPrometheusMonitoringsPrometheusMonitoringResult> PrometheusMonitorings;
         /// <summary>
-        /// The status of the monitoring configuration.
+        /// (String) The status of the monitoring configuration.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// The type of the monitoring configuration.
+        /// (String) The type of the monitoring configuration.
         /// </summary>
         public readonly string? Type;
 

@@ -15,17 +15,17 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetHttpsBasicConfigurationsResult {
     /**
-     * @return The ID of the Configuration.
+     * @return (String) The ID of the Configuration.
      * 
      */
     private @Nullable String configId;
     /**
-     * @return The type of the Configuration.
+     * @return (String) The type of the Configuration.
      * 
      */
     private @Nullable String configType;
     /**
-     * @return A list of Https Basic Configurations. Each element contains the following attributes:
+     * @return A list of Https Basic Configurations.
      * 
      */
     private List<GetHttpsBasicConfigurationsConfiguration> configurations;
@@ -37,13 +37,13 @@ public final class GetHttpsBasicConfigurationsResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Https Basic Configuration names.
+     * @return (List) A list of Https Basic Configuration names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return Rule name.
+     * @return (String) Rule name.
      * 
      */
     private @Nullable String ruleName;
@@ -51,21 +51,21 @@ public final class GetHttpsBasicConfigurationsResult {
 
     private GetHttpsBasicConfigurationsResult() {}
     /**
-     * @return The ID of the Configuration.
+     * @return (String) The ID of the Configuration.
      * 
      */
     public Optional<String> configId() {
         return Optional.ofNullable(this.configId);
     }
     /**
-     * @return The type of the Configuration.
+     * @return (String) The type of the Configuration.
      * 
      */
     public Optional<String> configType() {
         return Optional.ofNullable(this.configType);
     }
     /**
-     * @return A list of Https Basic Configurations. Each element contains the following attributes:
+     * @return A list of Https Basic Configurations.
      * 
      */
     public List<GetHttpsBasicConfigurationsConfiguration> configurations() {
@@ -85,7 +85,7 @@ public final class GetHttpsBasicConfigurationsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Https Basic Configuration names.
+     * @return (List) A list of Https Basic Configuration names.
      * 
      */
     public List<String> names() {
@@ -95,7 +95,7 @@ public final class GetHttpsBasicConfigurationsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return Rule name.
+     * @return (String) Rule name.
      * 
      */
     public Optional<String> ruleName() {

@@ -14,27 +14,27 @@ namespace Pulumi.AliCloud.Nas.Outputs
     public sealed class GetLogAnalysesAnalysisResult
     {
         /// <summary>
-        /// The ID of the file system for which log delivery is enabled.
+        /// (String) The ID of the file system for which log delivery is enabled.
         /// </summary>
         public readonly string FileSystemId;
         /// <summary>
-        /// The ID of the Log Analysis. It is the same as the file system ID.
+        /// (String) The ID of the Log Analysis. It is the same as the file system ID.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The name of the Logstore that receives NAS logs.
+        /// (String) The name of the Logstore that receives NAS logs.
         /// </summary>
         public readonly string Logstore;
         /// <summary>
-        /// The name of the project that receives NAS logs.
+        /// (String) The name of the project that receives NAS logs.
         /// </summary>
         public readonly string Project;
         /// <summary>
-        /// The Simple Log Service region of the log project.
+        /// (String) The Simple Log Service region of the log project.
         /// </summary>
         public readonly string Region;
         /// <summary>
-        /// The ARN of the service role used by NAS to deliver logs to Simple Log Service.
+        /// (String) The ARN of the service role used by NAS to deliver logs to Simple Log Service.
         /// </summary>
         public readonly string RoleArn;
 

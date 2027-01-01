@@ -80,29 +80,29 @@ type GetBasicEndpointsArgs struct {
 	NameRegex *string `pulumi:"nameRegex"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
-	// The status of the Global Accelerator Basic Endpoint. Valid Value: `init`, `active`, `updating`, `binding`, `unbinding`, `deleting`, `bound`.
+	// The status of the Global Accelerator Basic Endpoint. Valid Value: `init`, `active`, `updating`, `binding`, `unbinding`, `deleting`, `bound`. Valid values: `init`, `active`, `updating`, `binding`, `unbinding`, `deleting`, `bound`.
 	Status *string `pulumi:"status"`
 }
 
 // A collection of values returned by getBasicEndpoints.
 type GetBasicEndpointsResult struct {
-	// The ID of the Basic Endpoint Group.
+	// (String) The ID of the Basic Endpoint Group.
 	EndpointGroupId string `pulumi:"endpointGroupId"`
-	// The ID of the Basic Endpoint.
+	// (String) The ID of the Basic Endpoint.
 	EndpointId *string `pulumi:"endpointId"`
-	// The type of the Basic Endpoint.
+	// (String) The type of the Basic Endpoint.
 	EndpointType *string `pulumi:"endpointType"`
-	// A list of Global Accelerator Basic Endpoints. Each element contains the following attributes:
+	// A list of Global Accelerator Basic Endpoints.
 	Endpoints []GetBasicEndpointsEndpoint `pulumi:"endpoints"`
 	// The provider-assigned unique ID for this managed resource.
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	Name      *string  `pulumi:"name"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Global Accelerator Basic Endpoint names.
+	// (List) A list of Global Accelerator Basic Endpoint names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The status of the Basic Endpoint.
+	// (String) The status of the Basic Endpoint.
 	Status *string `pulumi:"status"`
 }
 
@@ -127,7 +127,7 @@ type GetBasicEndpointsOutputArgs struct {
 	NameRegex pulumi.StringPtrInput `pulumi:"nameRegex"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
-	// The status of the Global Accelerator Basic Endpoint. Valid Value: `init`, `active`, `updating`, `binding`, `unbinding`, `deleting`, `bound`.
+	// The status of the Global Accelerator Basic Endpoint. Valid Value: `init`, `active`, `updating`, `binding`, `unbinding`, `deleting`, `bound`. Valid values: `init`, `active`, `updating`, `binding`, `unbinding`, `deleting`, `bound`.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 }
 
@@ -150,22 +150,22 @@ func (o GetBasicEndpointsResultOutput) ToGetBasicEndpointsResultOutputWithContex
 	return o
 }
 
-// The ID of the Basic Endpoint Group.
+// (String) The ID of the Basic Endpoint Group.
 func (o GetBasicEndpointsResultOutput) EndpointGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBasicEndpointsResult) string { return v.EndpointGroupId }).(pulumi.StringOutput)
 }
 
-// The ID of the Basic Endpoint.
+// (String) The ID of the Basic Endpoint.
 func (o GetBasicEndpointsResultOutput) EndpointId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetBasicEndpointsResult) *string { return v.EndpointId }).(pulumi.StringPtrOutput)
 }
 
-// The type of the Basic Endpoint.
+// (String) The type of the Basic Endpoint.
 func (o GetBasicEndpointsResultOutput) EndpointType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetBasicEndpointsResult) *string { return v.EndpointType }).(pulumi.StringPtrOutput)
 }
 
-// A list of Global Accelerator Basic Endpoints. Each element contains the following attributes:
+// A list of Global Accelerator Basic Endpoints.
 func (o GetBasicEndpointsResultOutput) Endpoints() GetBasicEndpointsEndpointArrayOutput {
 	return o.ApplyT(func(v GetBasicEndpointsResult) []GetBasicEndpointsEndpoint { return v.Endpoints }).(GetBasicEndpointsEndpointArrayOutput)
 }
@@ -187,7 +187,7 @@ func (o GetBasicEndpointsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetBasicEndpointsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Global Accelerator Basic Endpoint names.
+// (List) A list of Global Accelerator Basic Endpoint names.
 func (o GetBasicEndpointsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetBasicEndpointsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -196,7 +196,7 @@ func (o GetBasicEndpointsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetBasicEndpointsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The status of the Basic Endpoint.
+// (String) The status of the Basic Endpoint.
 func (o GetBasicEndpointsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetBasicEndpointsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

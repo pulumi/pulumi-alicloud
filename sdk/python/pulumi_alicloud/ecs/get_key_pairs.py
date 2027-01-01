@@ -63,7 +63,7 @@ class GetKeyPairsResult:
     @pulumi.getter(name="fingerPrint")
     def finger_print(self) -> Optional[_builtins.str]:
         """
-        Finger print of the key pair.
+        (String) Finger print of the key pair.
         """
         return pulumi.get(self, "finger_print")
 
@@ -85,7 +85,7 @@ class GetKeyPairsResult:
     @_utilities.deprecated("""Field `key_pairs` has been deprecated from provider version 1.121.0. New field `pairs` instead.""")
     def key_pairs(self) -> Sequence['outputs.GetKeyPairsKeyPairResult']:
         """
-        A list of key pairs. Each element contains the following attributes:
+        (Deprecated) A list of key pairs.
         """
         return pulumi.get(self, "key_pairs")
 
@@ -98,7 +98,7 @@ class GetKeyPairsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of key pair names.
+        (List) A list of key pair names.
         """
         return pulumi.get(self, "names")
 
@@ -110,13 +110,16 @@ class GetKeyPairsResult:
     @_builtins.property
     @pulumi.getter
     def pairs(self) -> Sequence['outputs.GetKeyPairsPairResult']:
+        """
+        A list of key pairs.
+        """
         return pulumi.get(self, "pairs")
 
     @_builtins.property
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> Optional[_builtins.str]:
         """
-        The Id of resource group.
+        (String) The Id of resource group.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -124,7 +127,7 @@ class GetKeyPairsResult:
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        (Optional, Available in v1.66.0+) A mapping of tags to assign to the resource.
+        (Map) A map of tags assigned to the key pair.
         """
         return pulumi.get(self, "tags")
 

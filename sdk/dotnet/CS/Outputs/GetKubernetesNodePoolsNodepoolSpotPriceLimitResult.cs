@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.CS.Outputs
     public sealed class GetKubernetesNodePoolsNodepoolSpotPriceLimitResult
     {
         /// <summary>
-        /// The type of the preemptible instance.
+        /// (String) The type of the preemptible instance.
         /// </summary>
         public readonly string InstanceType;
         /// <summary>
-        /// The maximum price of a single instance.
+        /// (String) The maximum price of a single instance.
         /// </summary>
         public readonly string PriceLimit;
 

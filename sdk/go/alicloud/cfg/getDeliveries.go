@@ -69,16 +69,16 @@ type GetDeliveriesArgs struct {
 
 // A collection of values returned by getDeliveries.
 type GetDeliveriesResult struct {
-	// A list of Config Deliveries. Each element contains the following attributes:
+	// A list of Config Deliveries.
 	Deliveries []GetDeliveriesDelivery `pulumi:"deliveries"`
 	// The provider-assigned unique ID for this managed resource.
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Config Delivery names.
+	// (List) A list of Config Delivery names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The status of the delivery method. Valid values: `0`: The delivery method is disabled. `1`: The delivery destination is enabled.
+	// (Int) The status of the delivery method. Valid values: `0`: The delivery method is disabled. `1`: The delivery destination is enabled.
 	Status *int `pulumi:"status"`
 }
 
@@ -118,7 +118,7 @@ func (o GetDeliveriesResultOutput) ToGetDeliveriesResultOutputWithContext(ctx co
 	return o
 }
 
-// A list of Config Deliveries. Each element contains the following attributes:
+// A list of Config Deliveries.
 func (o GetDeliveriesResultOutput) Deliveries() GetDeliveriesDeliveryArrayOutput {
 	return o.ApplyT(func(v GetDeliveriesResult) []GetDeliveriesDelivery { return v.Deliveries }).(GetDeliveriesDeliveryArrayOutput)
 }
@@ -136,7 +136,7 @@ func (o GetDeliveriesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDeliveriesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Config Delivery names.
+// (List) A list of Config Delivery names.
 func (o GetDeliveriesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDeliveriesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -145,7 +145,7 @@ func (o GetDeliveriesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDeliveriesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The status of the delivery method. Valid values: `0`: The delivery method is disabled. `1`: The delivery destination is enabled.
+// (Int) The status of the delivery method. Valid values: `0`: The delivery method is disabled. `1`: The delivery destination is enabled.
 func (o GetDeliveriesResultOutput) Status() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetDeliveriesResult) *int { return v.Status }).(pulumi.IntPtrOutput)
 }

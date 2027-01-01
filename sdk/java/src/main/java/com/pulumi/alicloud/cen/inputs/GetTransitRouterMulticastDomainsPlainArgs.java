@@ -62,14 +62,14 @@ public final class GetTransitRouterMulticastDomainsPlainArgs extends com.pulumi.
     }
 
     /**
-     * The status of the multicast domain. Valid Value: `Active`.
+     * The status of the multicast domain. Valid Value: `Active`. Valid values: `Active`.
      * 
      */
     @Import(name="status")
     private @Nullable String status;
 
     /**
-     * @return The status of the multicast domain. Valid Value: `Active`.
+     * @return The status of the multicast domain. Valid Value: `Active`. Valid values: `Active`.
      * 
      */
     public Optional<String> status() {
@@ -179,7 +179,7 @@ public final class GetTransitRouterMulticastDomainsPlainArgs extends com.pulumi.
         }
 
         /**
-         * @param status The status of the multicast domain. Valid Value: `Active`.
+         * @param status The status of the multicast domain. Valid Value: `Active`. Valid values: `Active`.
          * 
          * @return builder
          * 

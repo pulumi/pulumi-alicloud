@@ -16,14 +16,14 @@ public final class SnapshotState extends com.pulumi.resources.ResourceArgs {
     public static final SnapshotState Empty = new SnapshotState();
 
     /**
-     * Instance creation timeIt is expressed in accordance with the ISO8601 standard and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.Example value: 2020-08-20 T14:52:28Z.
+     * (String) Instance creation timeIt is expressed in accordance with the ISO8601 standard and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.Example value: 2020-08-20 T14:52:28Z.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return Instance creation timeIt is expressed in accordance with the ISO8601 standard and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.Example value: 2020-08-20 T14:52:28Z.
+     * @return (String) Instance creation timeIt is expressed in accordance with the ISO8601 standard and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.Example value: 2020-08-20 T14:52:28Z.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -91,14 +91,14 @@ public final class SnapshotState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Snapshot Status. Valid values: creating, available, deleting, error.
+     * (String) Snapshot Status. Valid values: `creating`, `available`, `deleting`, `error`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Snapshot Status. Valid values: creating, available, deleting, error.
+     * @return (String) Snapshot Status. Valid values: `creating`, `available`, `deleting`, `error`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -135,7 +135,7 @@ public final class SnapshotState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime Instance creation timeIt is expressed in accordance with the ISO8601 standard and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.Example value: 2020-08-20 T14:52:28Z.
+         * @param createTime (String) Instance creation timeIt is expressed in accordance with the ISO8601 standard and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.Example value: 2020-08-20 T14:52:28Z.
          * 
          * @return builder
          * 
@@ -146,7 +146,7 @@ public final class SnapshotState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime Instance creation timeIt is expressed in accordance with the ISO8601 standard and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.Example value: 2020-08-20 T14:52:28Z.
+         * @param createTime (String) Instance creation timeIt is expressed in accordance with the ISO8601 standard and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.Example value: 2020-08-20 T14:52:28Z.
          * 
          * @return builder
          * 
@@ -240,7 +240,7 @@ public final class SnapshotState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Snapshot Status. Valid values: creating, available, deleting, error.
+         * @param status (String) Snapshot Status. Valid values: `creating`, `available`, `deleting`, `error`.
          * 
          * @return builder
          * 
@@ -251,7 +251,7 @@ public final class SnapshotState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Snapshot Status. Valid values: creating, available, deleting, error.
+         * @param status (String) Snapshot Status. Valid values: `creating`, `available`, `deleting`, `error`.
          * 
          * @return builder
          * 

@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetPolicyDocumentResult {
     /**
-     * @return Standard policy document rendered based on the arguments above.
+     * @return (String) Standard policy document rendered based on the arguments above.
      * 
      */
     private String document;
@@ -30,7 +30,7 @@ public final class GetPolicyDocumentResult {
 
     private GetPolicyDocumentResult() {}
     /**
-     * @return Standard policy document rendered based on the arguments above.
+     * @return (String) Standard policy document rendered based on the arguments above.
      * 
      */
     public String document() {

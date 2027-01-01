@@ -16,14 +16,14 @@ public final class TemplateQuotaDimensionArgs extends com.pulumi.resources.Resou
     public static final TemplateQuotaDimensionArgs Empty = new TemplateQuotaDimensionArgs();
 
     /**
-     * The Key of quota_dimensions.
+     * The Key of `quotaDimensions`.
      * 
      */
     @Import(name="key")
     private @Nullable Output<String> key;
 
     /**
-     * @return The Key of quota_dimensions.
+     * @return The Key of `quotaDimensions`.
      * 
      */
     public Optional<Output<String>> key() {
@@ -31,14 +31,14 @@ public final class TemplateQuotaDimensionArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * The Value of quota_dimensions.
+     * The Value of `quotaDimensions`.
      * 
      */
     @Import(name="value")
     private @Nullable Output<String> value;
 
     /**
-     * @return The Value of quota_dimensions.
+     * @return The Value of `quotaDimensions`.
      * 
      */
     public Optional<Output<String>> value() {
@@ -71,7 +71,7 @@ public final class TemplateQuotaDimensionArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param key The Key of quota_dimensions.
+         * @param key The Key of `quotaDimensions`.
          * 
          * @return builder
          * 
@@ -82,7 +82,7 @@ public final class TemplateQuotaDimensionArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param key The Key of quota_dimensions.
+         * @param key The Key of `quotaDimensions`.
          * 
          * @return builder
          * 
@@ -92,7 +92,7 @@ public final class TemplateQuotaDimensionArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param value The Value of quota_dimensions.
+         * @param value The Value of `quotaDimensions`.
          * 
          * @return builder
          * 
@@ -103,7 +103,7 @@ public final class TemplateQuotaDimensionArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param value The Value of quota_dimensions.
+         * @param value The Value of `quotaDimensions`.
          * 
          * @return builder
          * 

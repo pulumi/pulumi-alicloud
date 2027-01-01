@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.FC.Outputs
     public sealed class GetV3FunctionsFunctionLogConfigResult
     {
         /// <summary>
-        /// After this feature is enabled, you can view core metrics such as instance-level CPU usage, memory usage, instance network status, and the number of requests within an instance. false: The default value, which means that instance-level metrics are turned off. true: indicates that instance-level metrics are enabled.
+        /// (Bool) After this feature is enabled, you can view core metrics such as instance-level CPU usage, memory usage, instance network status, and the number of requests within an instance. false: The default value, which means that instance-level metrics are turned off. true: indicates that instance-level metrics are enabled.
         /// </summary>
         public readonly bool EnableInstanceMetrics;
         /// <summary>
-        /// After this function is enabled, you can view the time and memory consumed by a call to all functions under this service. false: indicates that request-level metrics are turned off. true: The default value, indicating that request-level metrics are enabled.
+        /// (Bool) After this function is enabled, you can view the time and memory consumed by a call to all functions under this service. false: indicates that request-level metrics are turned off. true: The default value, indicating that request-level metrics are enabled.
         /// </summary>
         public readonly bool EnableRequestMetrics;
         /// <summary>
-        /// Log Line First Matching Rules.
+        /// (String) Log Line First Matching Rules.
         /// </summary>
         public readonly string LogBeginRule;
         /// <summary>
-        /// The Logstore name of log service.
+        /// (String) The Logstore name of log service.
         /// </summary>
         public readonly string Logstore;
         /// <summary>
-        /// The name of the log service Project.
+        /// (String) The name of the log service Project.
         /// </summary>
         public readonly string Project;
 

@@ -51,7 +51,7 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         var foo = new Network("foo", NetworkArgs.builder()
- *             .vpcName("tf_test_foo12345")
+ *             .vpcName("tf_foo12345")
  *             .cidrBlock("172.16.0.0/12")
  *             .build());
  * 
@@ -61,8 +61,8 @@ import javax.annotation.Nullable;
  *             .routerId(foo.routerId())
  *             .role("InitiatingSide")
  *             .specification("Large.2")
- *             .name("test1")
- *             .description("test1")
+ *             .name("example1")
+ *             .description("example1")
  *             .build());
  * 
  *     }
@@ -143,21 +143,21 @@ public class RouterInterface extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.healthCheckTargetIp);
     }
     /**
-     * The billing method of the router interface. Valid values are &#34;PrePaid&#34; and &#34;PostPaid&#34;. Default to &#34;PostPaid&#34;. Router Interface doesn&#39;t support &#34;PrePaid&#34; when region and oppositeRegion are the same.
+     * The billing method of the router interface. Valid values are &#34;PrePaid&#34; and &#34;PostPaid&#34;. Default to `PostPaid`. Router Interface doesn&#39;t support &#34;PrePaid&#34; when region and `oppositeRegion` are the same.
      * 
      */
     @Export(name="instanceChargeType", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> instanceChargeType;
 
     /**
-     * @return The billing method of the router interface. Valid values are &#34;PrePaid&#34; and &#34;PostPaid&#34;. Default to &#34;PostPaid&#34;. Router Interface doesn&#39;t support &#34;PrePaid&#34; when region and oppositeRegion are the same.
+     * @return The billing method of the router interface. Valid values are &#34;PrePaid&#34; and &#34;PostPaid&#34;. Default to `PostPaid`. Router Interface doesn&#39;t support &#34;PrePaid&#34; when region and `oppositeRegion` are the same.
      * 
      */
     public Output<Optional<String>> instanceChargeType() {
         return Codegen.optional(this.instanceChargeType);
     }
     /**
-     * Name of the router interface. Length must be 2-80 characters long. Only Chinese characters, English letters, numbers, period (.), underline (_), or dash (-) are permitted.
+     * Name of the router interface. Length must be 2-128 characters long. Only Chinese characters, English letters, numbers, period (.), underline (_), or dash (-) are permitted.
      * If it is not specified, the default value is interface ID. The name cannot start with http:// and https://.
      * 
      */
@@ -165,7 +165,7 @@ public class RouterInterface extends com.pulumi.resources.CustomResource {
     private Output<String> name;
 
     /**
-     * @return Name of the router interface. Length must be 2-80 characters long. Only Chinese characters, English letters, numbers, period (.), underline (_), or dash (-) are permitted.
+     * @return Name of the router interface. Length must be 2-128 characters long. Only Chinese characters, English letters, numbers, period (.), underline (_), or dash (-) are permitted.
      * If it is not specified, the default value is interface ID. The name cannot start with http:// and https://.
      * 
      */
@@ -190,7 +190,7 @@ public class RouterInterface extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.oppositeAccessPointId);
     }
     /**
-     * It has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection&#39;s &#39;opposite_router_id&#39; instead.
+     * It has been deprecated from version 1.11.0. Use the `oppositeRouterId` of the `alicloud.vpc.RouterInterfaceConnection` resource instead.
      * 
      * @deprecated Attribute &#39;opposite_interface_id&#39; has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection&#39;s &#39;opposite_interface_id&#39; instead.
      * 
@@ -200,14 +200,14 @@ public class RouterInterface extends com.pulumi.resources.CustomResource {
     private Output<String> oppositeInterfaceId;
 
     /**
-     * @return It has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection&#39;s &#39;opposite_router_id&#39; instead.
+     * @return It has been deprecated from version 1.11.0. Use the `oppositeRouterId` of the `alicloud.vpc.RouterInterfaceConnection` resource instead.
      * 
      */
     public Output<String> oppositeInterfaceId() {
         return this.oppositeInterfaceId;
     }
     /**
-     * It has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection&#39;s &#39;opposite_interface_id&#39; instead.
+     * It has been deprecated from version 1.11.0. Use the `oppositeInterfaceId` of the `alicloud.vpc.RouterInterfaceConnection` resource instead.
      * 
      * @deprecated Attribute &#39;opposite_interface_owner_id&#39; has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection&#39;s &#39;opposite_interface_owner_id&#39; instead.
      * 
@@ -217,7 +217,7 @@ public class RouterInterface extends com.pulumi.resources.CustomResource {
     private Output<String> oppositeInterfaceOwnerId;
 
     /**
-     * @return It has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection&#39;s &#39;opposite_interface_id&#39; instead.
+     * @return It has been deprecated from version 1.11.0. Use the `oppositeInterfaceId` of the `alicloud.vpc.RouterInterfaceConnection` resource instead.
      * 
      */
     public Output<String> oppositeInterfaceOwnerId() {
@@ -238,7 +238,7 @@ public class RouterInterface extends com.pulumi.resources.CustomResource {
         return this.oppositeRegion;
     }
     /**
-     * It has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection&#39;s &#39;opposite_router_id&#39; instead.
+     * It has been deprecated from version 1.11.0. Use the `oppositeRouterId` of the `alicloud.vpc.RouterInterfaceConnection` resource instead.
      * 
      * @deprecated Attribute &#39;opposite_router_id&#39; has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection&#39;s &#39;opposite_router_id&#39; instead.
      * 
@@ -248,14 +248,14 @@ public class RouterInterface extends com.pulumi.resources.CustomResource {
     private Output<String> oppositeRouterId;
 
     /**
-     * @return It has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection&#39;s &#39;opposite_router_id&#39; instead.
+     * @return It has been deprecated from version 1.11.0. Use the `oppositeRouterId` of the `alicloud.vpc.RouterInterfaceConnection` resource instead.
      * 
      */
     public Output<String> oppositeRouterId() {
         return this.oppositeRouterId;
     }
     /**
-     * It has been deprecated from version 1.11.0. resource alicloud_router_interface_connection&#39;s &#39;opposite_router_type&#39; instead.
+     * It has been deprecated from version 1.11.0. Use the `oppositeRouterType` of the `alicloud.vpc.RouterInterfaceConnection` resource instead.
      * 
      * @deprecated Attribute &#39;opposite_router_type&#39; has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection&#39;s &#39;opposite_router_type&#39; instead.
      * 
@@ -265,14 +265,15 @@ public class RouterInterface extends com.pulumi.resources.CustomResource {
     private Output<String> oppositeRouterType;
 
     /**
-     * @return It has been deprecated from version 1.11.0. resource alicloud_router_interface_connection&#39;s &#39;opposite_router_type&#39; instead.
+     * @return It has been deprecated from version 1.11.0. Use the `oppositeRouterType` of the `alicloud.vpc.RouterInterfaceConnection` resource instead.
      * 
      */
     public Output<String> oppositeRouterType() {
         return this.oppositeRouterType;
     }
     /**
-     * The duration that you will buy the resource, in month. It is valid when `instanceChargeType` is `PrePaid`. Valid values: [1-9, 12, 24, 36]. At present, the provider does not support modify &#34;period&#34; and you can do that via web console.
+     * The duration that you will buy the resource, in month. It is valid when `instanceChargeType` is `PrePaid`. Valid values: `1-9`, `12`, `24`, `36`. At present, the provider does not support modify &#34;period&#34; and you can do that via web console.
+     * 
      * &gt; **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
      * 
      */
@@ -280,7 +281,8 @@ public class RouterInterface extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ Integer> period;
 
     /**
-     * @return The duration that you will buy the resource, in month. It is valid when `instanceChargeType` is `PrePaid`. Valid values: [1-9, 12, 24, 36]. At present, the provider does not support modify &#34;period&#34; and you can do that via web console.
+     * @return The duration that you will buy the resource, in month. It is valid when `instanceChargeType` is `PrePaid`. Valid values: `1-9`, `12`, `24`, `36`. At present, the provider does not support modify &#34;period&#34; and you can do that via web console.
+     * 
      * &gt; **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
      * 
      */
@@ -330,14 +332,14 @@ public class RouterInterface extends com.pulumi.resources.CustomResource {
         return this.routerType;
     }
     /**
-     * Specification of router interfaces. It is valid when `role` is `InitiatingSide`. Accepting side&#39;s role is default to set as &#39;Negative&#39;. For more about the specification, refer to [Router interface specification](https://www.alibabacloud.com/help/doc-detail/36037.htm).
+     * Specification of router interfaces. It is valid when `role` is `InitiatingSide`. The accepting side&#39;s role defaults to `Negative`. For more about the specification, refer to [Router interface specification](https://www.alibabacloud.com/help/doc-detail/36037.htm).
      * 
      */
     @Export(name="specification", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> specification;
 
     /**
-     * @return Specification of router interfaces. It is valid when `role` is `InitiatingSide`. Accepting side&#39;s role is default to set as &#39;Negative&#39;. For more about the specification, refer to [Router interface specification](https://www.alibabacloud.com/help/doc-detail/36037.htm).
+     * @return Specification of router interfaces. It is valid when `role` is `InitiatingSide`. The accepting side&#39;s role defaults to `Negative`. For more about the specification, refer to [Router interface specification](https://www.alibabacloud.com/help/doc-detail/36037.htm).
      * 
      */
     public Output<Optional<String>> specification() {

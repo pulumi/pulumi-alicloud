@@ -50,14 +50,14 @@ public final class AdConnectorOfficeSiteArgs extends com.pulumi.resources.Resour
     }
 
     /**
-     * The maximum public bandwidth value. Valid values: 0 to 200. If you do not specify this parameter or you set this parameter to 0, Internet access is disabled.
+     * The maximum public bandwidth value. Valid values: `0` to `200`. If you do not specify this parameter or you set this parameter to 0, Internet access is disabled.
      * 
      */
     @Import(name="bandwidth")
     private @Nullable Output<Integer> bandwidth;
 
     /**
-     * @return The maximum public bandwidth value. Valid values: 0 to 200. If you do not specify this parameter or you set this parameter to 0, Internet access is disabled.
+     * @return The maximum public bandwidth value. Valid values: `0` to `200`. If you do not specify this parameter or you set this parameter to 0, Internet access is disabled.
      * 
      */
     public Optional<Output<Integer>> bandwidth() {
@@ -110,7 +110,10 @@ public final class AdConnectorOfficeSiteArgs extends com.pulumi.resources.Resour
     }
 
     /**
-     * The method that you use to connect to cloud desktops. **Note:** The VPC connection method is provided by Alibaba Cloud PrivateLink. You are not charged for PrivateLink. When you set this parameter to VPC or Any, PrivateLink is automatically activated. Default value: `INTERNET`. Valid values:
+     * The method that you use to connect to cloud desktops.
+     * 
+     * &gt; **NOTE:** The VPC connection method is provided by Alibaba Cloud PrivateLink. You are not charged for PrivateLink. When you set this parameter to VPC or Any, PrivateLink is automatically activated. Default value: `INTERNET`. Valid values:
+     * 
      * - `INTERNET`: connects clients to cloud desktops only over the Internet.
      * - `VPC`: connects clients to cloud desktops only over a VPC.
      * - `ANY`: connects clients to cloud desktops over the Internet or a VPC. You can select a connection method when you use a client to connect to the cloud desktop.
@@ -120,7 +123,10 @@ public final class AdConnectorOfficeSiteArgs extends com.pulumi.resources.Resour
     private @Nullable Output<String> desktopAccessType;
 
     /**
-     * @return The method that you use to connect to cloud desktops. **Note:** The VPC connection method is provided by Alibaba Cloud PrivateLink. You are not charged for PrivateLink. When you set this parameter to VPC or Any, PrivateLink is automatically activated. Default value: `INTERNET`. Valid values:
+     * @return The method that you use to connect to cloud desktops.
+     * 
+     * &gt; **NOTE:** The VPC connection method is provided by Alibaba Cloud PrivateLink. You are not charged for PrivateLink. When you set this parameter to VPC or Any, PrivateLink is automatically activated. Default value: `INTERNET`. Valid values:
+     * 
      * - `INTERNET`: connects clients to cloud desktops only over the Internet.
      * - `VPC`: connects clients to cloud desktops only over a VPC.
      * - `ANY`: connects clients to cloud desktops over the Internet or a VPC. You can select a connection method when you use a client to connect to the cloud desktop.
@@ -191,14 +197,14 @@ public final class AdConnectorOfficeSiteArgs extends com.pulumi.resources.Resour
     }
 
     /**
-     * Specifies whether to grant the permissions of the local administrator to the desktop users. Default value: true.
+     * Specifies whether to grant the permissions of the local administrator to the desktop users. Default value: `true`.
      * 
      */
     @Import(name="enableAdminAccess")
     private @Nullable Output<Boolean> enableAdminAccess;
 
     /**
-     * @return Specifies whether to grant the permissions of the local administrator to the desktop users. Default value: true.
+     * @return Specifies whether to grant the permissions of the local administrator to the desktop users. Default value: `true`.
      * 
      */
     public Optional<Output<Boolean>> enableAdminAccess() {
@@ -395,7 +401,7 @@ public final class AdConnectorOfficeSiteArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param bandwidth The maximum public bandwidth value. Valid values: 0 to 200. If you do not specify this parameter or you set this parameter to 0, Internet access is disabled.
+         * @param bandwidth The maximum public bandwidth value. Valid values: `0` to `200`. If you do not specify this parameter or you set this parameter to 0, Internet access is disabled.
          * 
          * @return builder
          * 
@@ -406,7 +412,7 @@ public final class AdConnectorOfficeSiteArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param bandwidth The maximum public bandwidth value. Valid values: 0 to 200. If you do not specify this parameter or you set this parameter to 0, Internet access is disabled.
+         * @param bandwidth The maximum public bandwidth value. Valid values: `0` to `200`. If you do not specify this parameter or you set this parameter to 0, Internet access is disabled.
          * 
          * @return builder
          * 
@@ -479,7 +485,10 @@ public final class AdConnectorOfficeSiteArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param desktopAccessType The method that you use to connect to cloud desktops. **Note:** The VPC connection method is provided by Alibaba Cloud PrivateLink. You are not charged for PrivateLink. When you set this parameter to VPC or Any, PrivateLink is automatically activated. Default value: `INTERNET`. Valid values:
+         * @param desktopAccessType The method that you use to connect to cloud desktops.
+         * 
+         * &gt; **NOTE:** The VPC connection method is provided by Alibaba Cloud PrivateLink. You are not charged for PrivateLink. When you set this parameter to VPC or Any, PrivateLink is automatically activated. Default value: `INTERNET`. Valid values:
+         * 
          * - `INTERNET`: connects clients to cloud desktops only over the Internet.
          * - `VPC`: connects clients to cloud desktops only over a VPC.
          * - `ANY`: connects clients to cloud desktops over the Internet or a VPC. You can select a connection method when you use a client to connect to the cloud desktop.
@@ -493,7 +502,10 @@ public final class AdConnectorOfficeSiteArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param desktopAccessType The method that you use to connect to cloud desktops. **Note:** The VPC connection method is provided by Alibaba Cloud PrivateLink. You are not charged for PrivateLink. When you set this parameter to VPC or Any, PrivateLink is automatically activated. Default value: `INTERNET`. Valid values:
+         * @param desktopAccessType The method that you use to connect to cloud desktops.
+         * 
+         * &gt; **NOTE:** The VPC connection method is provided by Alibaba Cloud PrivateLink. You are not charged for PrivateLink. When you set this parameter to VPC or Any, PrivateLink is automatically activated. Default value: `INTERNET`. Valid values:
+         * 
          * - `INTERNET`: connects clients to cloud desktops only over the Internet.
          * - `VPC`: connects clients to cloud desktops only over a VPC.
          * - `ANY`: connects clients to cloud desktops over the Internet or a VPC. You can select a connection method when you use a client to connect to the cloud desktop.
@@ -600,7 +612,7 @@ public final class AdConnectorOfficeSiteArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param enableAdminAccess Specifies whether to grant the permissions of the local administrator to the desktop users. Default value: true.
+         * @param enableAdminAccess Specifies whether to grant the permissions of the local administrator to the desktop users. Default value: `true`.
          * 
          * @return builder
          * 
@@ -611,7 +623,7 @@ public final class AdConnectorOfficeSiteArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param enableAdminAccess Specifies whether to grant the permissions of the local administrator to the desktop users. Default value: true.
+         * @param enableAdminAccess Specifies whether to grant the permissions of the local administrator to the desktop users. Default value: `true`.
          * 
          * @return builder
          * 

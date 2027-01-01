@@ -24,9 +24,9 @@ import javax.annotation.Nullable;
  * Provides a Alicloud Function Compute Service resource. The resource is the base of launching Function and Trigger configuration.
  * For information about Service and how to use it, see [What is Function Compute](https://www.alibabacloud.com/help/en/fc/developer-reference/api-fc-open-2021-04-06-createservice).
  * 
- * &gt; **NOTE:** The resource requires a provider field &#39;account_id&#39;. See account_id.
+ * &gt; **NOTE:** The resource requires a provider field `accountId`. See the provider configuration.
  * 
- * &gt; **NOTE:** If you happen the error &#34;Argument &#39;internetAccess&#39; is not supported&#34;, you need to log on web console and click button &#34;Apply VPC Function&#34;
+ * &gt; **NOTE:** If you happen the error &#34;Argument `internetAccess` is not supported&#34;, you need to log on web console and click button &#34;Apply VPC Function&#34;
  * which is in the upper of [Function Service Web Console](https://fc.console.aliyun.com/) page.
  * 
  * &gt; **NOTE:** Currently not all regions support Function Compute Service.
@@ -67,42 +67,46 @@ public class Service extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.description);
     }
     /**
-     * Whether to allow the Service to access Internet. Default to &#34;true&#34;.
+     * Whether to allow the Service to access Internet. Default to `true`.
      * 
      */
     @Export(name="internetAccess", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> internetAccess;
 
     /**
-     * @return Whether to allow the Service to access Internet. Default to &#34;true&#34;.
+     * @return Whether to allow the Service to access Internet. Default to `true`.
      * 
      */
     public Output<Optional<Boolean>> internetAccess() {
         return Codegen.optional(this.internetAccess);
     }
     /**
-     * The date this resource was last modified.
+     * (String) The date this resource was last modified.
      * 
      */
     @Export(name="lastModified", refs={String.class}, tree="[0]")
     private Output<String> lastModified;
 
     /**
-     * @return The date this resource was last modified.
+     * @return (String) The date this resource was last modified.
      * 
      */
     public Output<String> lastModified() {
         return this.lastModified;
     }
     /**
-     * Provide this to store your Function Compute Service logs. Fields documented below. See [Create a Service](https://www.alibabacloud.com/help/doc-detail/51924.htm). `logConfig` requires the following: (**NOTE:** If both `project` and `logstore` are empty, logConfig is considered to be empty or unset.). See `logConfig` below.
+     * Provide this to store your Function Compute Service logs. Fields documented below. See [Create a Service](https://www.alibabacloud.com/help/doc-detail/51924.htm). `logConfig` requires the following: (
+     * 
+     * &gt; **NOTE:** If both `project` and `logstore` are empty, logConfig is considered to be empty or unset.). See `logConfig` below.
      * 
      */
     @Export(name="logConfig", refs={ServiceLogConfig.class}, tree="[0]")
     private Output</* @Nullable */ ServiceLogConfig> logConfig;
 
     /**
-     * @return Provide this to store your Function Compute Service logs. Fields documented below. See [Create a Service](https://www.alibabacloud.com/help/doc-detail/51924.htm). `logConfig` requires the following: (**NOTE:** If both `project` and `logstore` are empty, logConfig is considered to be empty or unset.). See `logConfig` below.
+     * @return Provide this to store your Function Compute Service logs. Fields documented below. See [Create a Service](https://www.alibabacloud.com/help/doc-detail/51924.htm). `logConfig` requires the following: (
+     * 
+     * &gt; **NOTE:** If both `project` and `logstore` are empty, logConfig is considered to be empty or unset.). See `logConfig` below.
      * 
      */
     public Output<Optional<ServiceLogConfig>> logConfig() {
@@ -179,14 +183,14 @@ public class Service extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.role);
     }
     /**
-     * The Function Compute Service ID.
+     * (String) The Function Compute Service ID.
      * 
      */
     @Export(name="serviceId", refs={String.class}, tree="[0]")
     private Output<String> serviceId;
 
     /**
-     * @return The Function Compute Service ID.
+     * @return (String) The Function Compute Service ID.
      * 
      */
     public Output<String> serviceId() {
@@ -207,42 +211,50 @@ public class Service extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.tags);
     }
     /**
-     * Provide this to allow your Function Compute to report tracing information. Fields documented below. See [Function Compute Tracing Config](https://help.aliyun.com/document_detail/189805.html). `tracingConfig` requires the following: (**NOTE:** If both `type` and `params` are empty, tracingConfig is considered to be empty or unset.). See `tracingConfig` below.
+     * Provide this to allow your Function Compute to report tracing information. Fields documented below. See [Function Compute Tracing Config](https://help.aliyun.com/document_detail/189805.html). `tracingConfig` requires the following: (
+     * 
+     * &gt; **NOTE:** If both `type` and `params` are empty, tracingConfig is considered to be empty or unset.). See `tracingConfig` below.
      * 
      */
     @Export(name="tracingConfig", refs={ServiceTracingConfig.class}, tree="[0]")
     private Output</* @Nullable */ ServiceTracingConfig> tracingConfig;
 
     /**
-     * @return Provide this to allow your Function Compute to report tracing information. Fields documented below. See [Function Compute Tracing Config](https://help.aliyun.com/document_detail/189805.html). `tracingConfig` requires the following: (**NOTE:** If both `type` and `params` are empty, tracingConfig is considered to be empty or unset.). See `tracingConfig` below.
+     * @return Provide this to allow your Function Compute to report tracing information. Fields documented below. See [Function Compute Tracing Config](https://help.aliyun.com/document_detail/189805.html). `tracingConfig` requires the following: (
+     * 
+     * &gt; **NOTE:** If both `type` and `params` are empty, tracingConfig is considered to be empty or unset.). See `tracingConfig` below.
      * 
      */
     public Output<Optional<ServiceTracingConfig>> tracingConfig() {
         return Codegen.optional(this.tracingConfig);
     }
     /**
-     * The latest published version of your Function Compute Service.
+     * (String) The latest published version of your Function Compute Service.
      * 
      */
     @Export(name="version", refs={String.class}, tree="[0]")
     private Output<String> version;
 
     /**
-     * @return The latest published version of your Function Compute Service.
+     * @return (String) The latest published version of your Function Compute Service.
      * 
      */
     public Output<String> version() {
         return this.version;
     }
     /**
-     * Provide this to allow your Function Compute Service to access your VPC. Fields documented below. See [Function Compute Service in VPC](https://www.alibabacloud.com/help/faq-detail/72959.htm). `vpcConfig` requires the following: (**NOTE:** If both `vswitchIds` and `securityGroupId` are empty, vpcConfig is considered to be empty or unset.). See `vpcConfig` below.
+     * Provide this to allow your Function Compute Service to access your VPC. Fields documented below. See [Function Compute Service in VPC](https://www.alibabacloud.com/help/faq-detail/72959.htm). `vpcConfig` requires the following: (
+     * 
+     * &gt; **NOTE:** If both `vswitchIds` and `securityGroupId` are empty, vpcConfig is considered to be empty or unset.). See `vpcConfig` below.
      * 
      */
     @Export(name="vpcConfig", refs={ServiceVpcConfig.class}, tree="[0]")
     private Output</* @Nullable */ ServiceVpcConfig> vpcConfig;
 
     /**
-     * @return Provide this to allow your Function Compute Service to access your VPC. Fields documented below. See [Function Compute Service in VPC](https://www.alibabacloud.com/help/faq-detail/72959.htm). `vpcConfig` requires the following: (**NOTE:** If both `vswitchIds` and `securityGroupId` are empty, vpcConfig is considered to be empty or unset.). See `vpcConfig` below.
+     * @return Provide this to allow your Function Compute Service to access your VPC. Fields documented below. See [Function Compute Service in VPC](https://www.alibabacloud.com/help/faq-detail/72959.htm). `vpcConfig` requires the following: (
+     * 
+     * &gt; **NOTE:** If both `vswitchIds` and `securityGroupId` are empty, vpcConfig is considered to be empty or unset.). See `vpcConfig` below.
      * 
      */
     public Output<Optional<ServiceVpcConfig>> vpcConfig() {

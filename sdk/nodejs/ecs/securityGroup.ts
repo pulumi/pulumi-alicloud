@@ -19,14 +19,7 @@ import * as utilities from "../utilities";
  *
  * Basic Usage
  *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as alicloud from "@pulumi/alicloud";
- *
- * const _default = new alicloud.ecs.SecurityGroup("default", {securityGroupName: "terraform-example"});
- * ```
- *
- * Basic Usage for VPC
+ * Create a basic security group in its own VPC. The group uses the default internal connectivity policy.
  *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
@@ -39,6 +32,23 @@ import * as utilities from "../utilities";
  * const defaultSecurityGroup = new alicloud.ecs.SecurityGroup("default", {
  *     securityGroupName: "terraform-example",
  *     vpcId: _default.id,
+ * });
+ * ```
+ *
+ * Isolate instances within a basic security group
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as alicloud from "@pulumi/alicloud";
+ *
+ * const _default = new alicloud.vpc.Network("default", {
+ *     vpcName: "terraform-example",
+ *     cidrBlock: "172.16.0.0/16",
+ * });
+ * const defaultSecurityGroup = new alicloud.ecs.SecurityGroup("default", {
+ *     securityGroupName: "terraform-example",
+ *     vpcId: _default.id,
+ *     innerAccessPolicy: "Drop",
  * });
  * ```
  *
@@ -97,7 +107,7 @@ export class SecurityGroup extends pulumi.CustomResource {
     }
 
     /**
-     * (Available since v1.239.0) The time when the security group was created.
+     * (String, Available since v1.239.0) The time when the security group was created.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -111,9 +121,11 @@ export class SecurityGroup extends pulumi.CustomResource {
      */
     declare public readonly innerAccess: pulumi.Output<boolean>;
     /**
-     * The internal access control policy of the security group. Valid values:
+     * The connectivity policy between instances in the security group. It conflicts with the deprecated `innerAccess` argument. When creating a basic (`normal`) security group with neither argument set, the service uses `Accept`. If omitted for an existing group, the current value is read from the service. Valid values:
      * - `Accept`: The internal interconnectivity policy.
      * - `Drop`: The internal isolation policy.
+     *
+     * > **NOTE:** This setting can be changed only for a basic (`normal`) security group. Advanced (`enterprise`) security groups use internal isolation and do not allow this policy to be changed.
      */
     declare public readonly innerAccessPolicy: pulumi.Output<string>;
     /**
@@ -123,7 +135,9 @@ export class SecurityGroup extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * The ID of the resource group to which the security group belongs. **NOTE:** From version 1.115.0, `resourceGroupId` can be modified.
+     * The ID of the resource group to which the security group belongs.
+     *
+     * > **NOTE:** From version 1.115.0, `resourceGroupId` can be modified.
      */
     declare public readonly resourceGroupId: pulumi.Output<string>;
     /**
@@ -134,6 +148,10 @@ export class SecurityGroup extends pulumi.CustomResource {
      * The type of the security group. Default value: `normal`. Valid values:
      */
     declare public readonly securityGroupType: pulumi.Output<string>;
+    /**
+     * (Bool, Available since 待发布) Indicates whether the security group is a system-managed security group. A value of `true` means the security group is used by a cloud product or a virtual carrier.
+     */
+    declare public /*out*/ readonly serviceManaged: pulumi.Output<boolean>;
     /**
      * A mapping of tags to assign to the resource.
      */
@@ -164,6 +182,7 @@ export class SecurityGroup extends pulumi.CustomResource {
             resourceInputs["resourceGroupId"] = state?.resourceGroupId;
             resourceInputs["securityGroupName"] = state?.securityGroupName;
             resourceInputs["securityGroupType"] = state?.securityGroupType;
+            resourceInputs["serviceManaged"] = state?.serviceManaged;
             resourceInputs["tags"] = state?.tags;
             resourceInputs["vpcId"] = state?.vpcId;
         } else {
@@ -178,6 +197,7 @@ export class SecurityGroup extends pulumi.CustomResource {
             resourceInputs["tags"] = args?.tags;
             resourceInputs["vpcId"] = args?.vpcId;
             resourceInputs["createTime"] = undefined /*out*/;
+            resourceInputs["serviceManaged"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(SecurityGroup.__pulumiType, name, resourceInputs, opts);
@@ -189,7 +209,7 @@ export class SecurityGroup extends pulumi.CustomResource {
  */
 export interface SecurityGroupState {
     /**
-     * (Available since v1.239.0) The time when the security group was created.
+     * (String, Available since v1.239.0) The time when the security group was created.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -203,9 +223,11 @@ export interface SecurityGroupState {
      */
     innerAccess?: pulumi.Input<boolean | undefined>;
     /**
-     * The internal access control policy of the security group. Valid values:
+     * The connectivity policy between instances in the security group. It conflicts with the deprecated `innerAccess` argument. When creating a basic (`normal`) security group with neither argument set, the service uses `Accept`. If omitted for an existing group, the current value is read from the service. Valid values:
      * - `Accept`: The internal interconnectivity policy.
      * - `Drop`: The internal isolation policy.
+     *
+     * > **NOTE:** This setting can be changed only for a basic (`normal`) security group. Advanced (`enterprise`) security groups use internal isolation and do not allow this policy to be changed.
      */
     innerAccessPolicy?: pulumi.Input<string | undefined>;
     /**
@@ -215,7 +237,9 @@ export interface SecurityGroupState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the resource group to which the security group belongs. **NOTE:** From version 1.115.0, `resourceGroupId` can be modified.
+     * The ID of the resource group to which the security group belongs.
+     *
+     * > **NOTE:** From version 1.115.0, `resourceGroupId` can be modified.
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
@@ -226,6 +250,10 @@ export interface SecurityGroupState {
      * The type of the security group. Default value: `normal`. Valid values:
      */
     securityGroupType?: pulumi.Input<string | undefined>;
+    /**
+     * (Bool, Available since 待发布) Indicates whether the security group is a system-managed security group. A value of `true` means the security group is used by a cloud product or a virtual carrier.
+     */
+    serviceManaged?: pulumi.Input<boolean | undefined>;
     /**
      * A mapping of tags to assign to the resource.
      */
@@ -251,9 +279,11 @@ export interface SecurityGroupArgs {
      */
     innerAccess?: pulumi.Input<boolean | undefined>;
     /**
-     * The internal access control policy of the security group. Valid values:
+     * The connectivity policy between instances in the security group. It conflicts with the deprecated `innerAccess` argument. When creating a basic (`normal`) security group with neither argument set, the service uses `Accept`. If omitted for an existing group, the current value is read from the service. Valid values:
      * - `Accept`: The internal interconnectivity policy.
      * - `Drop`: The internal isolation policy.
+     *
+     * > **NOTE:** This setting can be changed only for a basic (`normal`) security group. Advanced (`enterprise`) security groups use internal isolation and do not allow this policy to be changed.
      */
     innerAccessPolicy?: pulumi.Input<string | undefined>;
     /**
@@ -263,7 +293,9 @@ export interface SecurityGroupArgs {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the resource group to which the security group belongs. **NOTE:** From version 1.115.0, `resourceGroupId` can be modified.
+     * The ID of the resource group to which the security group belongs.
+     *
+     * > **NOTE:** From version 1.115.0, `resourceGroupId` can be modified.
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**

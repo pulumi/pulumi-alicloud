@@ -31,7 +31,7 @@ namespace Pulumi.AliCloud.Nas
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
     ///     var config = new Config();
-    ///     var name = config.Get("name") ?? "testacc";
+    ///     var name = config.Get("name") ?? "terraform-example";
     ///     var @default = AliCloud.Nas.GetZones.Invoke(new()
     ///     {
     ///         FileSystemType = "extreme",
@@ -96,7 +96,7 @@ namespace Pulumi.AliCloud.Nas
         public Output<string?> SnapshotName { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the snapshot.
+        /// (String) The status of the snapshot.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -206,7 +206,7 @@ namespace Pulumi.AliCloud.Nas
         public Input<string>? SnapshotName { get; set; }
 
         /// <summary>
-        /// The status of the snapshot.
+        /// (String) The status of the snapshot.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

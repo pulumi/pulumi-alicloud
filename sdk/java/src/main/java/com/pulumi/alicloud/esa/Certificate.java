@@ -136,14 +136,14 @@ public class Certificate extends com.pulumi.resources.CustomResource {
         return this.certificate;
     }
     /**
-     * Creation time.
+     * (String) Creation time.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return Creation time.
+     * @return (String) Creation time.
      * 
      */
     public Output<String> createTime() {
@@ -228,14 +228,14 @@ public class Certificate extends com.pulumi.resources.CustomResource {
         return this.siteId;
     }
     /**
-     * Certificate status.(within 30 days).- issued.- applying.- application failed.- canceled.
+     * (String) Certificate status.(within 30 days).- issued.- applying.- application failed.- canceled.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Certificate status.(within 30 days).- issued.- applying.- application failed.- canceled.
+     * @return (String) Certificate status.(within 30 days).- issued.- applying.- application failed.- canceled.
      * 
      */
     public Output<String> status() {

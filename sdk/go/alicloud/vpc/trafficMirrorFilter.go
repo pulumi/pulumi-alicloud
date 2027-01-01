@@ -40,35 +40,14 @@ import (
 //			if param := cfg.Get("name"); param != "" {
 //				name = param
 //			}
-//			default3iXhoa, err := resourcemanager.NewResourceGroup(ctx, "default3iXhoa", &resourcemanager.ResourceGroupArgs{
-//				DisplayName:       pulumi.String("testname03"),
-//				ResourceGroupName: pulumi.String(name),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			_, err = resourcemanager.NewResourceGroup(ctx, "defaultdNz2qk", &resourcemanager.ResourceGroupArgs{
-//				DisplayName:       pulumi.String("testname04"),
-//				ResourceGroupName: pulumi.Sprintf("%v1", name),
-//			})
+//			_default, err := resourcemanager.GetResourceGroups(ctx, &resourcemanager.GetResourceGroupsArgs{}, nil)
 //			if err != nil {
 //				return err
 //			}
 //			_, err = vpc.NewTrafficMirrorFilter(ctx, "default", &vpc.TrafficMirrorFilterArgs{
-//				TrafficMirrorFilterDescription: pulumi.String("test"),
 //				TrafficMirrorFilterName:        pulumi.String(name),
-//				ResourceGroupId:                default3iXhoa.ID(),
-//				EgressRules: vpc.TrafficMirrorFilterEgressRuleTypeArray{
-//					&vpc.TrafficMirrorFilterEgressRuleTypeArgs{
-//						Priority:             pulumi.Int(1),
-//						Protocol:             pulumi.String("TCP"),
-//						Action:               pulumi.String("accept"),
-//						DestinationCidrBlock: pulumi.String("32.0.0.0/4"),
-//						DestinationPortRange: pulumi.String("80/80"),
-//						SourceCidrBlock:      pulumi.String("16.0.0.0/4"),
-//						SourcePortRange:      pulumi.String("80/80"),
-//					},
-//				},
+//				TrafficMirrorFilterDescription: pulumi.String(name),
+//				ResourceGroupId:                pulumi.String(_default.Ids[1]),
 //				IngressRules: vpc.TrafficMirrorFilterIngressRuleTypeArray{
 //					&vpc.TrafficMirrorFilterIngressRuleTypeArgs{
 //						Priority:             pulumi.Int(1),
@@ -77,6 +56,17 @@ import (
 //						DestinationCidrBlock: pulumi.String("10.64.0.0/10"),
 //						DestinationPortRange: pulumi.String("80/80"),
 //						SourceCidrBlock:      pulumi.String("10.0.0.0/8"),
+//						SourcePortRange:      pulumi.String("80/80"),
+//					},
+//				},
+//				EgressRules: vpc.TrafficMirrorFilterEgressRuleTypeArray{
+//					&vpc.TrafficMirrorFilterEgressRuleTypeArgs{
+//						Priority:             pulumi.Int(1),
+//						Protocol:             pulumi.String("TCP"),
+//						Action:               pulumi.String("accept"),
+//						DestinationCidrBlock: pulumi.String("32.0.0.0/4"),
+//						DestinationPortRange: pulumi.String("80/80"),
+//						SourceCidrBlock:      pulumi.String("16.0.0.0/4"),
 //						SourcePortRange:      pulumi.String("80/80"),
 //					},
 //				},
@@ -102,19 +92,17 @@ import (
 type TrafficMirrorFilter struct {
 	pulumi.CustomResourceState
 
-	// Whether to PreCheck only this request. Value:
-	// - **true**: The check request is sent without creating traffic Image filter conditions. Check items include whether required parameters, request format, and business restrictions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.
-	// - **false** (default): Sends a normal request, returns a 2xx HTTP status code after passing the check, and directly creates a filter condition.
+	// Specifies whether to only perform a dry run for this request. Valid values:
 	DryRun pulumi.BoolPtrOutput `pulumi:"dryRun"`
-	// Information about the outbound rule. See the following `Block EgressRules`.
+	// The information about the outbound rules. See `egressRules` below.
 	EgressRules TrafficMirrorFilterEgressRuleTypeArrayOutput `pulumi:"egressRules"`
-	// Inward direction rule information. See the following `Block IngressRules`.
+	// The information about the inbound rules. See `ingressRules` below.
 	IngressRules TrafficMirrorFilterIngressRuleTypeArrayOutput `pulumi:"ingressRules"`
 	// The ID of the resource group to which the VPC belongs.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
-	// The status of the resource.
+	// (String) The status of the Traffic Mirror Filter.
 	Status pulumi.StringOutput `pulumi:"status"`
-	// The tags of this resource.
+	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
 	// The description of the TrafficMirrorFilter.
 	TrafficMirrorFilterDescription pulumi.StringPtrOutput `pulumi:"trafficMirrorFilterDescription"`
@@ -152,19 +140,17 @@ func GetTrafficMirrorFilter(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering TrafficMirrorFilter resources.
 type trafficMirrorFilterState struct {
-	// Whether to PreCheck only this request. Value:
-	// - **true**: The check request is sent without creating traffic Image filter conditions. Check items include whether required parameters, request format, and business restrictions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.
-	// - **false** (default): Sends a normal request, returns a 2xx HTTP status code after passing the check, and directly creates a filter condition.
+	// Specifies whether to only perform a dry run for this request. Valid values:
 	DryRun *bool `pulumi:"dryRun"`
-	// Information about the outbound rule. See the following `Block EgressRules`.
+	// The information about the outbound rules. See `egressRules` below.
 	EgressRules []TrafficMirrorFilterEgressRuleType `pulumi:"egressRules"`
-	// Inward direction rule information. See the following `Block IngressRules`.
+	// The information about the inbound rules. See `ingressRules` below.
 	IngressRules []TrafficMirrorFilterIngressRuleType `pulumi:"ingressRules"`
 	// The ID of the resource group to which the VPC belongs.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The status of the resource.
+	// (String) The status of the Traffic Mirror Filter.
 	Status *string `pulumi:"status"`
-	// The tags of this resource.
+	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
 	// The description of the TrafficMirrorFilter.
 	TrafficMirrorFilterDescription *string `pulumi:"trafficMirrorFilterDescription"`
@@ -173,19 +159,17 @@ type trafficMirrorFilterState struct {
 }
 
 type TrafficMirrorFilterState struct {
-	// Whether to PreCheck only this request. Value:
-	// - **true**: The check request is sent without creating traffic Image filter conditions. Check items include whether required parameters, request format, and business restrictions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.
-	// - **false** (default): Sends a normal request, returns a 2xx HTTP status code after passing the check, and directly creates a filter condition.
+	// Specifies whether to only perform a dry run for this request. Valid values:
 	DryRun pulumi.BoolPtrInput
-	// Information about the outbound rule. See the following `Block EgressRules`.
+	// The information about the outbound rules. See `egressRules` below.
 	EgressRules TrafficMirrorFilterEgressRuleTypeArrayInput
-	// Inward direction rule information. See the following `Block IngressRules`.
+	// The information about the inbound rules. See `ingressRules` below.
 	IngressRules TrafficMirrorFilterIngressRuleTypeArrayInput
 	// The ID of the resource group to which the VPC belongs.
 	ResourceGroupId pulumi.StringPtrInput
-	// The status of the resource.
+	// (String) The status of the Traffic Mirror Filter.
 	Status pulumi.StringPtrInput
-	// The tags of this resource.
+	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput
 	// The description of the TrafficMirrorFilter.
 	TrafficMirrorFilterDescription pulumi.StringPtrInput
@@ -204,17 +188,15 @@ func TrafficMirrorFilterExists(ctx *pulumi.Context,
 }
 
 type trafficMirrorFilterArgs struct {
-	// Whether to PreCheck only this request. Value:
-	// - **true**: The check request is sent without creating traffic Image filter conditions. Check items include whether required parameters, request format, and business restrictions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.
-	// - **false** (default): Sends a normal request, returns a 2xx HTTP status code after passing the check, and directly creates a filter condition.
+	// Specifies whether to only perform a dry run for this request. Valid values:
 	DryRun *bool `pulumi:"dryRun"`
-	// Information about the outbound rule. See the following `Block EgressRules`.
+	// The information about the outbound rules. See `egressRules` below.
 	EgressRules []TrafficMirrorFilterEgressRuleType `pulumi:"egressRules"`
-	// Inward direction rule information. See the following `Block IngressRules`.
+	// The information about the inbound rules. See `ingressRules` below.
 	IngressRules []TrafficMirrorFilterIngressRuleType `pulumi:"ingressRules"`
 	// The ID of the resource group to which the VPC belongs.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The tags of this resource.
+	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
 	// The description of the TrafficMirrorFilter.
 	TrafficMirrorFilterDescription *string `pulumi:"trafficMirrorFilterDescription"`
@@ -224,17 +206,15 @@ type trafficMirrorFilterArgs struct {
 
 // The set of arguments for constructing a TrafficMirrorFilter resource.
 type TrafficMirrorFilterArgs struct {
-	// Whether to PreCheck only this request. Value:
-	// - **true**: The check request is sent without creating traffic Image filter conditions. Check items include whether required parameters, request format, and business restrictions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.
-	// - **false** (default): Sends a normal request, returns a 2xx HTTP status code after passing the check, and directly creates a filter condition.
+	// Specifies whether to only perform a dry run for this request. Valid values:
 	DryRun pulumi.BoolPtrInput
-	// Information about the outbound rule. See the following `Block EgressRules`.
+	// The information about the outbound rules. See `egressRules` below.
 	EgressRules TrafficMirrorFilterEgressRuleTypeArrayInput
-	// Inward direction rule information. See the following `Block IngressRules`.
+	// The information about the inbound rules. See `ingressRules` below.
 	IngressRules TrafficMirrorFilterIngressRuleTypeArrayInput
 	// The ID of the resource group to which the VPC belongs.
 	ResourceGroupId pulumi.StringPtrInput
-	// The tags of this resource.
+	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput
 	// The description of the TrafficMirrorFilter.
 	TrafficMirrorFilterDescription pulumi.StringPtrInput
@@ -329,19 +309,17 @@ func (o TrafficMirrorFilterOutput) ToTrafficMirrorFilterOutputWithContext(ctx co
 	return o
 }
 
-// Whether to PreCheck only this request. Value:
-// - **true**: The check request is sent without creating traffic Image filter conditions. Check items include whether required parameters, request format, and business restrictions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.
-// - **false** (default): Sends a normal request, returns a 2xx HTTP status code after passing the check, and directly creates a filter condition.
+// Specifies whether to only perform a dry run for this request. Valid values:
 func (o TrafficMirrorFilterOutput) DryRun() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *TrafficMirrorFilter) pulumi.BoolPtrOutput { return v.DryRun }).(pulumi.BoolPtrOutput)
 }
 
-// Information about the outbound rule. See the following `Block EgressRules`.
+// The information about the outbound rules. See `egressRules` below.
 func (o TrafficMirrorFilterOutput) EgressRules() TrafficMirrorFilterEgressRuleTypeArrayOutput {
 	return o.ApplyT(func(v *TrafficMirrorFilter) TrafficMirrorFilterEgressRuleTypeArrayOutput { return v.EgressRules }).(TrafficMirrorFilterEgressRuleTypeArrayOutput)
 }
 
-// Inward direction rule information. See the following `Block IngressRules`.
+// The information about the inbound rules. See `ingressRules` below.
 func (o TrafficMirrorFilterOutput) IngressRules() TrafficMirrorFilterIngressRuleTypeArrayOutput {
 	return o.ApplyT(func(v *TrafficMirrorFilter) TrafficMirrorFilterIngressRuleTypeArrayOutput { return v.IngressRules }).(TrafficMirrorFilterIngressRuleTypeArrayOutput)
 }
@@ -351,12 +329,12 @@ func (o TrafficMirrorFilterOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *TrafficMirrorFilter) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The status of the resource.
+// (String) The status of the Traffic Mirror Filter.
 func (o TrafficMirrorFilterOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *TrafficMirrorFilter) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
 
-// The tags of this resource.
+// A mapping of tags to assign to the resource.
 func (o TrafficMirrorFilterOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *TrafficMirrorFilter) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
 }

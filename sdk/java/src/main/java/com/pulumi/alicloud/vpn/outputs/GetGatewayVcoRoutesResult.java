@@ -26,17 +26,17 @@ public final class GetGatewayVcoRoutesResult {
     private @Nullable Integer pageSize;
     private @Nullable String routeEntryType;
     /**
-     * @return A list of Vpn Gateway Vco Routes. Each element contains the following attributes:
+     * @return A list of Vpn Gateway Vco Routes.
      * 
      */
     private List<GetGatewayVcoRoutesRoute> routes;
     /**
-     * @return The status of the vpn route entry.
+     * @return (String) The status of the vpn route entry.
      * 
      */
     private @Nullable String status;
     /**
-     * @return The id of the vpn connection.
+     * @return (String) The id of the vpn connection.
      * 
      */
     private String vpnConnectionId;
@@ -65,21 +65,21 @@ public final class GetGatewayVcoRoutesResult {
         return Optional.ofNullable(this.routeEntryType);
     }
     /**
-     * @return A list of Vpn Gateway Vco Routes. Each element contains the following attributes:
+     * @return A list of Vpn Gateway Vco Routes.
      * 
      */
     public List<GetGatewayVcoRoutesRoute> routes() {
         return this.routes;
     }
     /**
-     * @return The status of the vpn route entry.
+     * @return (String) The status of the vpn route entry.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return The id of the vpn connection.
+     * @return (String) The id of the vpn connection.
      * 
      */
     public String vpnConnectionId() {

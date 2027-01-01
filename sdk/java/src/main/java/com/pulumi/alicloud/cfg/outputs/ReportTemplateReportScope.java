@@ -20,7 +20,7 @@ public final class ReportTemplateReportScope {
      */
     private @Nullable String key;
     /**
-     * @return The matching logic. Currently, only In is supported.
+     * @return The matching logic. Currently, only In is supported. Valid values: `In`.
      * 
      */
     private @Nullable String matchType;
@@ -42,7 +42,7 @@ public final class ReportTemplateReportScope {
         return Optional.ofNullable(this.key);
     }
     /**
-     * @return The matching logic. Currently, only In is supported.
+     * @return The matching logic. Currently, only In is supported. Valid values: `In`.
      * 
      */
     public Optional<String> matchType() {

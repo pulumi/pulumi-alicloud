@@ -85,7 +85,7 @@ import (
 type Image struct {
 	pulumi.CustomResourceState
 
-	// The image creation time.
+	// (String) The image creation time.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Specifies whether to automatically release the instance after the image is packaged and uploaded. Only image builders are supported. Default value: `false`. Valid values:
 	DeleteAfterImageUpload pulumi.StringPtrOutput `pulumi:"deleteAfterImageUpload"`
@@ -93,7 +93,7 @@ type Image struct {
 	ImageName pulumi.StringOutput `pulumi:"imageName"`
 	// The ID of the instance.
 	InstanceId pulumi.StringPtrOutput `pulumi:"instanceId"`
-	// The state of the image.
+	// (String) The state of the image.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The region of the target OSS where the image is to be stored.
 	TargetOssRegionId pulumi.StringOutput `pulumi:"targetOssRegionId"`
@@ -132,7 +132,7 @@ func GetImage(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Image resources.
 type imageState struct {
-	// The image creation time.
+	// (String) The image creation time.
 	CreateTime *string `pulumi:"createTime"`
 	// Specifies whether to automatically release the instance after the image is packaged and uploaded. Only image builders are supported. Default value: `false`. Valid values:
 	DeleteAfterImageUpload *string `pulumi:"deleteAfterImageUpload"`
@@ -140,14 +140,14 @@ type imageState struct {
 	ImageName *string `pulumi:"imageName"`
 	// The ID of the instance.
 	InstanceId *string `pulumi:"instanceId"`
-	// The state of the image.
+	// (String) The state of the image.
 	Status *string `pulumi:"status"`
 	// The region of the target OSS where the image is to be stored.
 	TargetOssRegionId *string `pulumi:"targetOssRegionId"`
 }
 
 type ImageState struct {
-	// The image creation time.
+	// (String) The image creation time.
 	CreateTime pulumi.StringPtrInput
 	// Specifies whether to automatically release the instance after the image is packaged and uploaded. Only image builders are supported. Default value: `false`. Valid values:
 	DeleteAfterImageUpload pulumi.StringPtrInput
@@ -155,7 +155,7 @@ type ImageState struct {
 	ImageName pulumi.StringPtrInput
 	// The ID of the instance.
 	InstanceId pulumi.StringPtrInput
-	// The state of the image.
+	// (String) The state of the image.
 	Status pulumi.StringPtrInput
 	// The region of the target OSS where the image is to be stored.
 	TargetOssRegionId pulumi.StringPtrInput
@@ -281,7 +281,7 @@ func (o ImageOutput) ToImageOutputWithContext(ctx context.Context) ImageOutput {
 	return o
 }
 
-// The image creation time.
+// (String) The image creation time.
 func (o ImageOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Image) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -301,7 +301,7 @@ func (o ImageOutput) InstanceId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Image) pulumi.StringPtrOutput { return v.InstanceId }).(pulumi.StringPtrOutput)
 }
 
-// The state of the image.
+// (String) The state of the image.
 func (o ImageOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Image) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

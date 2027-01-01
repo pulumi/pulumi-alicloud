@@ -66,7 +66,7 @@ class _InstanceAttachmentState:
 
         :param pulumi.Input[_builtins.str] ecs_id: The ID of the ECS instance.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the Database File System.
-        :param pulumi.Input[_builtins.str] status: The status of Instance Attachment.
+        :param pulumi.Input[_builtins.str] status: (String) The status of Instance Attachment.
         """
         if ecs_id is not None:
             pulumi.set(__self__, "ecs_id", ecs_id)
@@ -103,7 +103,7 @@ class _InstanceAttachmentState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of Instance Attachment.
+        (String) The status of Instance Attachment.
         """
         return pulumi.get(self, "status")
 
@@ -122,11 +122,11 @@ class InstanceAttachment(pulumi.CustomResource):
                  instance_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        > **NOTE:** This resource has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS](https://help.aliyun.com/en/dbfs/).
+        > **DEPRECATED:** This resource has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS API documentation](https://next.api.alibabacloud.com/product/DBFS).
 
         Provides a Database File System (DBFS) Instance Attachment resource.
 
-        For information about Database File System (DBFS) Instance Attachment and how to use it, see [What is Snapshot](https://help.aliyun.com/zh/dbfs/developer-reference/api-dbfs-2020-04-18-attachdbfs).
+        For information about Database File System (DBFS) Instance Attachment and how to use it, see [AttachDbfs API](https://next.api.alibabacloud.com/document/DBFS/2020-04-18/AttachDbfs).
 
         > **NOTE:** Available since v1.156.0.
 
@@ -194,11 +194,11 @@ class InstanceAttachment(pulumi.CustomResource):
                  args: InstanceAttachmentArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        > **NOTE:** This resource has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS](https://help.aliyun.com/en/dbfs/).
+        > **DEPRECATED:** This resource has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS API documentation](https://next.api.alibabacloud.com/product/DBFS).
 
         Provides a Database File System (DBFS) Instance Attachment resource.
 
-        For information about Database File System (DBFS) Instance Attachment and how to use it, see [What is Snapshot](https://help.aliyun.com/zh/dbfs/developer-reference/api-dbfs-2020-04-18-attachdbfs).
+        For information about Database File System (DBFS) Instance Attachment and how to use it, see [AttachDbfs API](https://next.api.alibabacloud.com/document/DBFS/2020-04-18/AttachDbfs).
 
         > **NOTE:** Available since v1.156.0.
 
@@ -309,7 +309,7 @@ class InstanceAttachment(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] ecs_id: The ID of the ECS instance.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the Database File System.
-        :param pulumi.Input[_builtins.str] status: The status of Instance Attachment.
+        :param pulumi.Input[_builtins.str] status: (String) The status of Instance Attachment.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -352,7 +352,7 @@ class InstanceAttachment(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of Instance Attachment.
+        (String) The status of Instance Attachment.
         """
         return pulumi.get(self, "status")
 

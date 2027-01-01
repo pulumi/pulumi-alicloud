@@ -108,7 +108,7 @@ export class VPCRouteEntry extends pulumi.CustomResource {
      */
     declare public readonly nexthopId: pulumi.Output<string>;
     /**
-     * The type of the next hop of the custom route entry. Valid values:
+     * The type of the next hop of the custom route entry. Valid values: `HaVip`, `RouterInterface`, `NetworkInterface`, `VpnGateway`, `IPv6Gateway`, `NatGateway`, `Attachment`, `VpcPeer`, `Ipv4Gateway`, `GatewayEndpoint`, `Ecr`, `GatewayLoadBalancerEndpoint`, `Instance`.
      * - `Instance` (default): The ECS Instance.
      * - `HaVip`: a highly available virtual IP address.
      * - `RouterInterface`: indicates the router interface.
@@ -137,7 +137,7 @@ export class VPCRouteEntry extends pulumi.CustomResource {
      */
     declare public readonly routeTableId: pulumi.Output<string>;
     /**
-     * The status of the route entry.
+     * (String) The status of the route entry.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -207,7 +207,7 @@ export interface VPCRouteEntryState {
      */
     nexthopId?: pulumi.Input<string | undefined>;
     /**
-     * The type of the next hop of the custom route entry. Valid values:
+     * The type of the next hop of the custom route entry. Valid values: `HaVip`, `RouterInterface`, `NetworkInterface`, `VpnGateway`, `IPv6Gateway`, `NatGateway`, `Attachment`, `VpcPeer`, `Ipv4Gateway`, `GatewayEndpoint`, `Ecr`, `GatewayLoadBalancerEndpoint`, `Instance`.
      * - `Instance` (default): The ECS Instance.
      * - `HaVip`: a highly available virtual IP address.
      * - `RouterInterface`: indicates the router interface.
@@ -236,7 +236,7 @@ export interface VPCRouteEntryState {
      */
     routeTableId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the route entry.
+     * (String) The status of the route entry.
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -262,7 +262,7 @@ export interface VPCRouteEntryArgs {
      */
     nexthopId?: pulumi.Input<string | undefined>;
     /**
-     * The type of the next hop of the custom route entry. Valid values:
+     * The type of the next hop of the custom route entry. Valid values: `HaVip`, `RouterInterface`, `NetworkInterface`, `VpnGateway`, `IPv6Gateway`, `NatGateway`, `Attachment`, `VpcPeer`, `Ipv4Gateway`, `GatewayEndpoint`, `Ecr`, `GatewayLoadBalancerEndpoint`, `Instance`.
      * - `Instance` (default): The ECS Instance.
      * - `HaVip`: a highly available virtual IP address.
      * - `RouterInterface`: indicates the router interface.

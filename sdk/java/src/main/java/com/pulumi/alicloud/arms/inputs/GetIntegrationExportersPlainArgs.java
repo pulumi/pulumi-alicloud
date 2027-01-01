@@ -47,14 +47,14 @@ public final class GetIntegrationExportersPlainArgs extends com.pulumi.resources
     }
 
     /**
-     * The type of prometheus integration.
+     * The type of prometheus integration. Supported values:
      * 
      */
     @Import(name="integrationType", required=true)
     private String integrationType;
 
     /**
-     * @return The type of prometheus integration.
+     * @return The type of prometheus integration. Supported values:
      * 
      */
     public String integrationType() {
@@ -136,7 +136,7 @@ public final class GetIntegrationExportersPlainArgs extends com.pulumi.resources
         }
 
         /**
-         * @param integrationType The type of prometheus integration.
+         * @param integrationType The type of prometheus integration. Supported values:
          * 
          * @return builder
          * 

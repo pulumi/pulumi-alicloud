@@ -13,7 +13,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ServiceMeshNetwork {
     /**
-     * @return Security group ID
+     * @return (String) Security group ID
      * 
      */
     private @Nullable String securityGroupId;
@@ -30,7 +30,7 @@ public final class ServiceMeshNetwork {
 
     private ServiceMeshNetwork() {}
     /**
-     * @return Security group ID
+     * @return (String) Security group ID
      * 
      */
     public Optional<String> securityGroupId() {

@@ -11,86 +11,86 @@ import java.util.Objects;
 @CustomType
 public final class GetPolicyGroupsGroupAuthorizeSecurityPolicyRule {
     /**
-     * @return The cidrip of security rules.
+     * @return (String) The cidrip of security rules.
      * 
      */
     private String cidrIp;
     /**
-     * @return The description of security rules.
+     * @return (String) The description of security rules.
      * 
      */
     private String description;
     /**
-     * @return The ip protocol of security rules.
+     * @return (String) The ip protocol of security rules.
      * 
      */
     private String ipProtocol;
     /**
-     * @return The policy of security rules.
+     * @return (String) The policy of security rules.
      * 
      */
     private String policy;
     /**
-     * @return The port range of security rules.
+     * @return (String) The port range of security rules.
      * 
      */
     private String portRange;
     /**
-     * @return The priority of security rules.
+     * @return (String) The priority of security rules.
      * 
      */
     private String priority;
     /**
-     * @return The type of security rules.
+     * @return (String) The type of security rules.
      * 
      */
     private String type;
 
     private GetPolicyGroupsGroupAuthorizeSecurityPolicyRule() {}
     /**
-     * @return The cidrip of security rules.
+     * @return (String) The cidrip of security rules.
      * 
      */
     public String cidrIp() {
         return this.cidrIp;
     }
     /**
-     * @return The description of security rules.
+     * @return (String) The description of security rules.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ip protocol of security rules.
+     * @return (String) The ip protocol of security rules.
      * 
      */
     public String ipProtocol() {
         return this.ipProtocol;
     }
     /**
-     * @return The policy of security rules.
+     * @return (String) The policy of security rules.
      * 
      */
     public String policy() {
         return this.policy;
     }
     /**
-     * @return The port range of security rules.
+     * @return (String) The port range of security rules.
      * 
      */
     public String portRange() {
         return this.portRange;
     }
     /**
-     * @return The priority of security rules.
+     * @return (String) The priority of security rules.
      * 
      */
     public String priority() {
         return this.priority;
     }
     /**
-     * @return The type of security rules.
+     * @return (String) The type of security rules.
      * 
      */
     public String type() {

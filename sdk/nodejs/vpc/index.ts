@@ -435,6 +435,11 @@ export type PrefixList = import("./prefixList").PrefixList;
 export const PrefixList: typeof import("./prefixList").PrefixList = null as any;
 utilities.lazyLoad(exports, ["PrefixList"], () => require("./prefixList"));
 
+export { PrefixListEntryArgs, PrefixListEntryState } from "./prefixListEntry";
+export type PrefixListEntry = import("./prefixListEntry").PrefixListEntry;
+export const PrefixListEntry: typeof import("./prefixListEntry").PrefixListEntry = null as any;
+utilities.lazyLoad(exports, ["PrefixListEntry"], () => require("./prefixListEntry"));
+
 export { PublicIpAddressPoolArgs, PublicIpAddressPoolState } from "./publicIpAddressPool";
 export type PublicIpAddressPool = import("./publicIpAddressPool").PublicIpAddressPool;
 export const PublicIpAddressPool: typeof import("./publicIpAddressPool").PublicIpAddressPool = null as any;
@@ -617,6 +622,8 @@ const _module = {
                 return new PeerConnectionAccepter(name, <any>undefined, { urn })
             case "alicloud:vpc/prefixList:PrefixList":
                 return new PrefixList(name, <any>undefined, { urn })
+            case "alicloud:vpc/prefixListEntry:PrefixListEntry":
+                return new PrefixListEntry(name, <any>undefined, { urn })
             case "alicloud:vpc/publicIpAddressPool:PublicIpAddressPool":
                 return new PublicIpAddressPool(name, <any>undefined, { urn })
             case "alicloud:vpc/publicIpAddressPoolCidrBlock:PublicIpAddressPoolCidrBlock":
@@ -701,6 +708,7 @@ pulumi.runtime.registerResourceModule("alicloud", "vpc/networkInterfaceAttachmen
 pulumi.runtime.registerResourceModule("alicloud", "vpc/peerConnection", _module)
 pulumi.runtime.registerResourceModule("alicloud", "vpc/peerConnectionAccepter", _module)
 pulumi.runtime.registerResourceModule("alicloud", "vpc/prefixList", _module)
+pulumi.runtime.registerResourceModule("alicloud", "vpc/prefixListEntry", _module)
 pulumi.runtime.registerResourceModule("alicloud", "vpc/publicIpAddressPool", _module)
 pulumi.runtime.registerResourceModule("alicloud", "vpc/publicIpAddressPoolCidrBlock", _module)
 pulumi.runtime.registerResourceModule("alicloud", "vpc/routeEntry", _module)

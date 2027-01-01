@@ -13,25 +13,25 @@ namespace Pulumi.AliCloud.Lindorm.Inputs
     public sealed class InstanceV2EngineListNodeGroupArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Node Type
+        /// (String) Node Type
         /// </summary>
         [Input("category")]
         public Input<string>? Category { get; set; }
 
         /// <summary>
-        /// Number of CPU cores
+        /// (Int) Number of CPU cores
         /// </summary>
         [Input("cpuCoreCount")]
         public Input<int>? CpuCoreCount { get; set; }
 
         /// <summary>
-        /// Whether to mount  local cloud disks
+        /// (Bool) Whether to mount  local cloud disks
         /// </summary>
         [Input("enableAttachLocalDisk")]
         public Input<bool>? EnableAttachLocalDisk { get; set; }
 
         /// <summary>
-        /// Node memory size
+        /// (Int) Node memory size
         /// </summary>
         [Input("memorySizeGiB")]
         public Input<int>? MemorySizeGiB { get; set; }
@@ -102,13 +102,13 @@ namespace Pulumi.AliCloud.Lindorm.Inputs
         public Input<string> ResourceGroupName { get; set; } = null!;
 
         /// <summary>
-        /// Spec Id
+        /// (String) Spec Id
         /// </summary>
         [Input("specId")]
         public Input<string>? SpecId { get; set; }
 
         /// <summary>
-        /// Node Status
+        /// (String) Node Status
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

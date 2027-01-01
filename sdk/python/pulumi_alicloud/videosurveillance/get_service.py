@@ -54,7 +54,7 @@ class GetServiceResult:
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The current service enable status.
+        (String) The current service enable status.
         """
         return pulumi.get(self, "status")
 
@@ -75,9 +75,9 @@ def get_service(enable: Optional[_builtins.str] = None,
     """
     Using this data source can open Video Surveillance System service automatically. If the service has been opened, it will return opened.
 
-    For information about Video Surveillance System and how to use it, see [What is VS](https://help.aliyun.com/product/108765.html).
+    For information about Video Surveillance System and how to use it, see [What is VS](https://www.alibabacloud.com/help/product/108765.html).
 
-    > **NOTE:** Available in v1.116.0+
+    > **NOTE:** Available since v1.116.0.
 
     > **NOTE:** The Video Surveillance System service is not support in the international site.
 
@@ -109,9 +109,9 @@ def get_service_output(enable: pulumi.Input[Optional[_builtins.str]] = None,
     """
     Using this data source can open Video Surveillance System service automatically. If the service has been opened, it will return opened.
 
-    For information about Video Surveillance System and how to use it, see [What is VS](https://help.aliyun.com/product/108765.html).
+    For information about Video Surveillance System and how to use it, see [What is VS](https://www.alibabacloud.com/help/product/108765.html).
 
-    > **NOTE:** Available in v1.116.0+
+    > **NOTE:** Available since v1.116.0.
 
     > **NOTE:** The Video Surveillance System service is not support in the international site.
 

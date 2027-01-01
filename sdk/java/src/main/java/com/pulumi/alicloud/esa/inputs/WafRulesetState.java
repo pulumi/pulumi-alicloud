@@ -47,14 +47,14 @@ public final class WafRulesetState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * waf rule set id
+     * (Int) waf rule set id
      * 
      */
     @Import(name="rulesetId")
     private @Nullable Output<Integer> rulesetId;
 
     /**
-     * @return waf rule set id
+     * @return (Int) waf rule set id
      * 
      */
     public Optional<Output<Integer>> rulesetId() {
@@ -96,14 +96,14 @@ public final class WafRulesetState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Rule Set Status
+     * Rule Set Status. Valid values: `On`, `Off`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Rule Set Status
+     * @return Rule Set Status. Valid values: `On`, `Off`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -182,7 +182,7 @@ public final class WafRulesetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param rulesetId waf rule set id
+         * @param rulesetId (Int) waf rule set id
          * 
          * @return builder
          * 
@@ -193,7 +193,7 @@ public final class WafRulesetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param rulesetId waf rule set id
+         * @param rulesetId (Int) waf rule set id
          * 
          * @return builder
          * 
@@ -249,7 +249,7 @@ public final class WafRulesetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Rule Set Status
+         * @param status Rule Set Status. Valid values: `On`, `Off`.
          * 
          * @return builder
          * 
@@ -260,7 +260,7 @@ public final class WafRulesetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Rule Set Status
+         * @param status Rule Set Status. Valid values: `On`, `Off`.
          * 
          * @return builder
          * 

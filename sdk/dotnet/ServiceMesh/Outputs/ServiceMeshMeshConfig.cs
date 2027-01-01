@@ -46,7 +46,7 @@ namespace Pulumi.AliCloud.ServiceMesh.Outputs
         /// </summary>
         public readonly Outputs.ServiceMeshMeshConfigOpa? Opa;
         /// <summary>
-        /// Out to the traffic policy
+        /// Out to the traffic policy. Valid values: `ALLOW_ANY`, `REGISTRY_ONLY`.
         /// </summary>
         public readonly string? OutboundTrafficPolicy;
         /// <summary>

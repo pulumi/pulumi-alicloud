@@ -14,39 +14,39 @@ namespace Pulumi.AliCloud.Vpn.Outputs
     public sealed class GetConnectionsConnectionIkeConfigResult
     {
         /// <summary>
-        /// IKE auth Algorithm.
+        /// (String) IKE auth Algorithm.
         /// </summary>
         public readonly string? IkeAuthAlg;
         /// <summary>
-        /// IKE encript algorithm.
+        /// (String) IKE encript algorithm.
         /// </summary>
         public readonly string? IkeEncAlg;
         /// <summary>
-        /// IKE lifetime.
+        /// (Int) IKE lifetime.
         /// </summary>
         public readonly int? IkeLifetime;
         /// <summary>
-        /// The identification of the VPN gateway.
+        /// (Optional, String) The identification of the VPN gateway.
         /// </summary>
         public readonly string? IkeLocalId;
         /// <summary>
-        /// IKE Mode.
+        /// (String) IKE Mode.
         /// </summary>
         public readonly string? IkeMode;
         /// <summary>
-        /// DH Group.
+        /// (String) DH Group.
         /// </summary>
         public readonly string? IkePfs;
         /// <summary>
-        /// The identification of the customer gateway.
+        /// (Optional, String) The identification of the customer gateway.
         /// </summary>
         public readonly string? IkeRemoteId;
         /// <summary>
-        /// IKE Version.
+        /// (String) IKE Version.
         /// </summary>
         public readonly string? IkeVersion;
         /// <summary>
-        /// Preshared secret key.
+        /// (String) Preshared secret key.
         /// </summary>
         public readonly string? Psk;
 

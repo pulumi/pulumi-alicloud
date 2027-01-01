@@ -22,7 +22,7 @@ namespace Pulumi.AliCloud.Apig.Outputs
         /// </summary>
         public readonly bool? IgnoreUriCase;
         /// <summary>
-        /// The request method. Valid values: GET, HEAD, POST, PUT, DELETE, CONNECT, OPTION, TRACE, and PATCH.
+        /// The request method. Valid values: `GET`, `HEAD`, `POST`, `PUT`, `DELETE`, `CONNECT`, `OPTION`, `TRACE`, and `PATCH`.
         /// </summary>
         public readonly ImmutableArray<string> Methods;
         /// <summary>

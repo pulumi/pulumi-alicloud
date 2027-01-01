@@ -156,7 +156,7 @@ namespace Pulumi.AliCloud.CS
         /// </summary>
         public readonly ImmutableArray<Outputs.GetKubernetesPermissionPermissionResult> Permissions;
         /// <summary>
-        /// The ID of the RAM user. If you want to query the permissions of a RAM role, specify the ID of the RAM role.
+        /// (String) The ID of the RAM user. If you want to query the permissions of a RAM role, specify the ID of the RAM role.
         /// </summary>
         public readonly string Uid;
 

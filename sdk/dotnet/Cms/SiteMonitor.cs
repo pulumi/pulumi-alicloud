@@ -123,7 +123,7 @@ namespace Pulumi.AliCloud.Cms
         public Output<ImmutableArray<string>> AlertIds { get; private set; } = null!;
 
         /// <summary>
-        /// (Deprecated since v1.262.0) Field `CreateTime` has been deprecated from provider version 1.262.0.
+        /// (Deprecated since v1.262.0, String) Field `CreateTime` has been deprecated from provider version 1.262.0.
         /// </summary>
         [Output("createTime")]
         [Obsolete(@"Field `CreateTime` has been deprecated from provider version 1.262.0.")]
@@ -136,7 +136,9 @@ namespace Pulumi.AliCloud.Cms
         public Output<Outputs.SiteMonitorCustomSchedule?> CustomSchedule { get; private set; } = null!;
 
         /// <summary>
-        /// The monitoring interval of the site monitoring task. Unit: minutes. Valid values: `1`, `5`, `15`, `30` and `60`. Default value: `1`. **NOTE:** From version 1.207.0, `Interval` can be set to `30`, `60`.
+        /// The monitoring interval of the site monitoring task. Unit: minutes. Valid values: `1`, `5`, `15`, `30` and `60`. Default value: `1`.
+        /// 
+        /// &gt; **NOTE:** From version 1.207.0, `Interval` can be set to `30`, `60`.
         /// </summary>
         [Output("interval")]
         public Output<string> Interval { get; private set; } = null!;
@@ -173,7 +175,7 @@ namespace Pulumi.AliCloud.Cms
         public Output<string> TaskName { get; private set; } = null!;
 
         /// <summary>
-        /// (Deprecated since v1.262.0) Field `TaskState` has been deprecated from provider version 1.262.0. New field `Status` instead.
+        /// (Deprecated since v1.262.0, String) Field `TaskState` has been deprecated from provider version 1.262.0. New field `Status` instead.
         /// </summary>
         [Output("taskState")]
         [Obsolete(@"Field `TaskState` has been deprecated from provider version 1.262.0. New field `Status` instead.")]
@@ -186,7 +188,7 @@ namespace Pulumi.AliCloud.Cms
         public Output<string> TaskType { get; private set; } = null!;
 
         /// <summary>
-        /// (Deprecated since v1.262.0) Field `UpdateTime` has been deprecated from provider version 1.262.0.
+        /// (Deprecated since v1.262.0, String) Field `UpdateTime` has been deprecated from provider version 1.262.0.
         /// </summary>
         [Output("updateTime")]
         [Obsolete(@"Field `UpdateTime` has been deprecated from provider version 1.262.0.")]
@@ -270,7 +272,9 @@ namespace Pulumi.AliCloud.Cms
         public Input<Inputs.SiteMonitorCustomScheduleArgs>? CustomSchedule { get; set; }
 
         /// <summary>
-        /// The monitoring interval of the site monitoring task. Unit: minutes. Valid values: `1`, `5`, `15`, `30` and `60`. Default value: `1`. **NOTE:** From version 1.207.0, `Interval` can be set to `30`, `60`.
+        /// The monitoring interval of the site monitoring task. Unit: minutes. Valid values: `1`, `5`, `15`, `30` and `60`. Default value: `1`.
+        /// 
+        /// &gt; **NOTE:** From version 1.207.0, `Interval` can be set to `30`, `60`.
         /// </summary>
         [Input("interval")]
         public Input<string>? Interval { get; set; }
@@ -352,7 +356,7 @@ namespace Pulumi.AliCloud.Cms
         }
 
         /// <summary>
-        /// (Deprecated since v1.262.0) Field `CreateTime` has been deprecated from provider version 1.262.0.
+        /// (Deprecated since v1.262.0, String) Field `CreateTime` has been deprecated from provider version 1.262.0.
         /// </summary>
         [Input("createTime")]
         [Obsolete(@"Field `CreateTime` has been deprecated from provider version 1.262.0.")]
@@ -365,7 +369,9 @@ namespace Pulumi.AliCloud.Cms
         public Input<Inputs.SiteMonitorCustomScheduleGetArgs>? CustomSchedule { get; set; }
 
         /// <summary>
-        /// The monitoring interval of the site monitoring task. Unit: minutes. Valid values: `1`, `5`, `15`, `30` and `60`. Default value: `1`. **NOTE:** From version 1.207.0, `Interval` can be set to `30`, `60`.
+        /// The monitoring interval of the site monitoring task. Unit: minutes. Valid values: `1`, `5`, `15`, `30` and `60`. Default value: `1`.
+        /// 
+        /// &gt; **NOTE:** From version 1.207.0, `Interval` can be set to `30`, `60`.
         /// </summary>
         [Input("interval")]
         public Input<string>? Interval { get; set; }
@@ -408,7 +414,7 @@ namespace Pulumi.AliCloud.Cms
         public Input<string>? TaskName { get; set; }
 
         /// <summary>
-        /// (Deprecated since v1.262.0) Field `TaskState` has been deprecated from provider version 1.262.0. New field `Status` instead.
+        /// (Deprecated since v1.262.0, String) Field `TaskState` has been deprecated from provider version 1.262.0. New field `Status` instead.
         /// </summary>
         [Input("taskState")]
         [Obsolete(@"Field `TaskState` has been deprecated from provider version 1.262.0. New field `Status` instead.")]
@@ -421,7 +427,7 @@ namespace Pulumi.AliCloud.Cms
         public Input<string>? TaskType { get; set; }
 
         /// <summary>
-        /// (Deprecated since v1.262.0) Field `UpdateTime` has been deprecated from provider version 1.262.0.
+        /// (Deprecated since v1.262.0, String) Field `UpdateTime` has been deprecated from provider version 1.262.0.
         /// </summary>
         [Input("updateTime")]
         [Obsolete(@"Field `UpdateTime` has been deprecated from provider version 1.262.0.")]

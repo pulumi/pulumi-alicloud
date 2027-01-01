@@ -141,14 +141,14 @@ public class ProjectMember extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.roles);
     }
     /**
-     * The status of the user in project
+     * (String) The status of the user in project
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the user in project
+     * @return (String) The status of the user in project
      * 
      */
     public Output<String> status() {

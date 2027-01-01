@@ -362,12 +362,12 @@ namespace Pulumi.AliCloud.ActionTrail
         public readonly string InstanceId;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Sasl User names.
+        /// (List) A list of Sasl User names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of Sasl Users. Each element contains the following attributes:
+        /// A list of Sasl Users.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetSaslUsersUserResult> Users;
 

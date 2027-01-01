@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the CR Vpc Endpoint Linked Vpcs of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.199.0+.
+ * > **NOTE:** Available since v1.199.0+.
  *
  * ## Example Usage
  *
@@ -76,27 +76,27 @@ export interface GetVpcEndpointLinkedVpcsResult {
     readonly id: string;
     readonly ids: string[];
     /**
-     * The ID of the instance.
+     * (String) The ID of the instance.
      */
     readonly instanceId: string;
     /**
-     * The name of the module that you want to access.
+     * (String) The name of the module that you want to access.
      */
     readonly moduleName: string;
     readonly outputFile?: string;
     /**
-     * The status of the Vpc Endpoint Linked Vpc.
+     * (String) The status of the Vpc Endpoint Linked Vpc.
      */
     readonly status?: string;
     /**
-     * A list of CR Vpc Endpoint Linked Vpcs. Each element contains the following attributes:
+     * A list of CR Vpc Endpoint Linked Vpcs.
      */
     readonly vpcEndpointLinkedVpcs: outputs.cr.GetVpcEndpointLinkedVpcsVpcEndpointLinkedVpc[];
 }
 /**
  * This data source provides the CR Vpc Endpoint Linked Vpcs of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.199.0+.
+ * > **NOTE:** Available since v1.199.0+.
  *
  * ## Example Usage
  *

@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Ecp.Outputs
     public sealed class GetZonesZoneResult
     {
         /// <summary>
-        /// String to filter results by zone id.
+        /// (String) String to filter results by zone id.
         /// </summary>
         public readonly string ZoneId;
 

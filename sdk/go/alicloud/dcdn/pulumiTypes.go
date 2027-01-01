@@ -124,7 +124,7 @@ type DomainSource struct {
 	Content *string `pulumi:"content"`
 	// The port number. Valid values: `443` and `80`. Default to `80`.
 	Port *int `pulumi:"port"`
-	// The priority of the origin if multiple origins are specified. Default to `20`.
+	// The priority of the origin if multiple origins are specified. Default to `20`. Valid values: `20`, `30`.
 	Priority *string `pulumi:"priority"`
 	// The type of the origin. Valid values:
 	Type *string `pulumi:"type"`
@@ -148,7 +148,7 @@ type DomainSourceArgs struct {
 	Content pulumi.StringPtrInput `pulumi:"content"`
 	// The port number. Valid values: `443` and `80`. Default to `80`.
 	Port pulumi.IntPtrInput `pulumi:"port"`
-	// The priority of the origin if multiple origins are specified. Default to `20`.
+	// The priority of the origin if multiple origins are specified. Default to `20`. Valid values: `20`, `30`.
 	Priority pulumi.StringPtrInput `pulumi:"priority"`
 	// The type of the origin. Valid values:
 	Type pulumi.StringPtrInput `pulumi:"type"`
@@ -217,7 +217,7 @@ func (o DomainSourceOutput) Port() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DomainSource) *int { return v.Port }).(pulumi.IntPtrOutput)
 }
 
-// The priority of the origin if multiple origins are specified. Default to `20`.
+// The priority of the origin if multiple origins are specified. Default to `20`. Valid values: `20`, `30`.
 func (o DomainSourceOutput) Priority() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DomainSource) *string { return v.Priority }).(pulumi.StringPtrOutput)
 }
@@ -253,77 +253,77 @@ func (o DomainSourceArrayOutput) Index(i pulumi.IntInput) DomainSourceOutput {
 }
 
 type ErEnvConf struct {
-	// The configuration of a presetCanaryAnhui environment. See `staging` below.
+	// The configuration of a presetCanaryAnhui environment. See `presetCanaryAnhui` below.
 	PresetCanaryAnhui *ErEnvConfPresetCanaryAnhui `pulumi:"presetCanaryAnhui"`
-	// The configuration of a presetCanaryBeijing environment. See `staging` below.
+	// The configuration of a presetCanaryBeijing environment. See `presetCanaryBeijing` below.
 	PresetCanaryBeijing *ErEnvConfPresetCanaryBeijing `pulumi:"presetCanaryBeijing"`
-	// The configuration of a presetCanaryChongqing environment. See `staging` below.
+	// The configuration of a presetCanaryChongqing environment. See `presetCanaryChongqing` below.
 	PresetCanaryChongqing *ErEnvConfPresetCanaryChongqing `pulumi:"presetCanaryChongqing"`
-	// The configuration of a presetCanaryFujian environment. See `staging` below.
+	// The configuration of a presetCanaryFujian environment. See `presetCanaryFujian` below.
 	PresetCanaryFujian *ErEnvConfPresetCanaryFujian `pulumi:"presetCanaryFujian"`
-	// The configuration of a presetCanaryGansu environment. See `staging` below.
+	// The configuration of a presetCanaryGansu environment. See `presetCanaryGansu` below.
 	PresetCanaryGansu *ErEnvConfPresetCanaryGansu `pulumi:"presetCanaryGansu"`
-	// The configuration of a presetCanaryGuangdong environment. See `staging` below.
+	// The configuration of a presetCanaryGuangdong environment. See `presetCanaryGuangdong` below.
 	PresetCanaryGuangdong *ErEnvConfPresetCanaryGuangdong `pulumi:"presetCanaryGuangdong"`
-	// The configuration of a presetCanaryGuangxi environment. See `staging` below.
+	// The configuration of a presetCanaryGuangxi environment. See `presetCanaryGuangxi` below.
 	PresetCanaryGuangxi *ErEnvConfPresetCanaryGuangxi `pulumi:"presetCanaryGuangxi"`
-	// The configuration of a presetCanaryGuizhou environment. See `staging` below.
+	// The configuration of a presetCanaryGuizhou environment. See `presetCanaryGuizhou` below.
 	PresetCanaryGuizhou *ErEnvConfPresetCanaryGuizhou `pulumi:"presetCanaryGuizhou"`
-	// The configuration of a presetCanaryHainan environment. See `staging` below.
+	// The configuration of a presetCanaryHainan environment. See `presetCanaryHainan` below.
 	PresetCanaryHainan *ErEnvConfPresetCanaryHainan `pulumi:"presetCanaryHainan"`
-	// The configuration of a presetCanaryHebei environment. See `staging` below.
+	// The configuration of a presetCanaryHebei environment. See `presetCanaryHebei` below.
 	PresetCanaryHebei *ErEnvConfPresetCanaryHebei `pulumi:"presetCanaryHebei"`
-	// The configuration of a presetCanaryHeilongjiang environment. See `staging` below.
+	// The configuration of a presetCanaryHeilongjiang environment. See `presetCanaryHeilongjiang` below.
 	PresetCanaryHeilongjiang *ErEnvConfPresetCanaryHeilongjiang `pulumi:"presetCanaryHeilongjiang"`
-	// The configuration of a presetCanaryHenan environment. See `staging` below.
+	// The configuration of a presetCanaryHenan environment. See `presetCanaryHenan` below.
 	PresetCanaryHenan *ErEnvConfPresetCanaryHenan `pulumi:"presetCanaryHenan"`
-	// The configuration of a presetCanaryHongKong environment. See `staging` below.
+	// The configuration of a presetCanaryHongKong environment. See `presetCanaryHongKong` below.
 	PresetCanaryHongKong *ErEnvConfPresetCanaryHongKong `pulumi:"presetCanaryHongKong"`
-	// The configuration of a presetCanaryHubei environment. See `staging` below.
+	// The configuration of a presetCanaryHubei environment. See `presetCanaryHubei` below.
 	PresetCanaryHubei *ErEnvConfPresetCanaryHubei `pulumi:"presetCanaryHubei"`
-	// The configuration of a presetCanaryHunan environment. See `staging` below.
+	// The configuration of a presetCanaryHunan environment. See `presetCanaryHunan` below.
 	PresetCanaryHunan *ErEnvConfPresetCanaryHunan `pulumi:"presetCanaryHunan"`
-	// The configuration of a presetCanaryJiangsu environment. See `staging` below.
+	// The configuration of a presetCanaryJiangsu environment. See `presetCanaryJiangsu` below.
 	PresetCanaryJiangsu *ErEnvConfPresetCanaryJiangsu `pulumi:"presetCanaryJiangsu"`
-	// The configuration of a presetCanaryJiangxi environment. See `staging` below.
+	// The configuration of a presetCanaryJiangxi environment. See `presetCanaryJiangxi` below.
 	PresetCanaryJiangxi *ErEnvConfPresetCanaryJiangxi `pulumi:"presetCanaryJiangxi"`
-	// The configuration of a presetCanaryJilin environment. See `staging` below.
+	// The configuration of a presetCanaryJilin environment. See `presetCanaryJilin` below.
 	PresetCanaryJilin *ErEnvConfPresetCanaryJilin `pulumi:"presetCanaryJilin"`
-	// The configuration of a presetCanaryLiaoning environment. See `staging` below.
+	// The configuration of a presetCanaryLiaoning environment. See `presetCanaryLiaoning` below.
 	PresetCanaryLiaoning *ErEnvConfPresetCanaryLiaoning `pulumi:"presetCanaryLiaoning"`
-	// The configuration of a presetCanaryMacau environment. See `staging` below.
+	// The configuration of a presetCanaryMacau environment. See `presetCanaryMacau` below.
 	PresetCanaryMacau *ErEnvConfPresetCanaryMacau `pulumi:"presetCanaryMacau"`
-	// The configuration of a presetCanaryNeimenggu environment. See `staging` below.
+	// The configuration of a presetCanaryNeimenggu environment. See `presetCanaryNeimenggu` below.
 	PresetCanaryNeimenggu *ErEnvConfPresetCanaryNeimenggu `pulumi:"presetCanaryNeimenggu"`
-	// The configuration of a presetCanaryNingxia environment. See `staging` below.
+	// The configuration of a presetCanaryNingxia environment. See `presetCanaryNingxia` below.
 	PresetCanaryNingxia *ErEnvConfPresetCanaryNingxia `pulumi:"presetCanaryNingxia"`
-	// The configuration of a presetCanaryOverseas environment. See `staging` below.
+	// The configuration of a presetCanaryOverseas environment. See `presetCanaryOverseas` below.
 	PresetCanaryOverseas *ErEnvConfPresetCanaryOverseas `pulumi:"presetCanaryOverseas"`
-	// The configuration of a presetCanaryQinghai environment. See `staging` below.
+	// The configuration of a presetCanaryQinghai environment. See `presetCanaryQinghai` below.
 	PresetCanaryQinghai *ErEnvConfPresetCanaryQinghai `pulumi:"presetCanaryQinghai"`
-	// The configuration of a presetCanaryShaanxi environment. See `staging` below.
+	// The configuration of a presetCanaryShaanxi environment. See `presetCanaryShaanxi` below.
 	PresetCanaryShaanxi *ErEnvConfPresetCanaryShaanxi `pulumi:"presetCanaryShaanxi"`
-	// The configuration of a presetCanaryShandong environment. See `staging` below.
+	// The configuration of a presetCanaryShandong environment. See `presetCanaryShandong` below.
 	PresetCanaryShandong *ErEnvConfPresetCanaryShandong `pulumi:"presetCanaryShandong"`
-	// The configuration of a presetCanaryShanghai environment. See `staging` below.
+	// The configuration of a presetCanaryShanghai environment. See `presetCanaryShanghai` below.
 	PresetCanaryShanghai *ErEnvConfPresetCanaryShanghai `pulumi:"presetCanaryShanghai"`
-	// The configuration of a presetCanaryShanxi environment. See `staging` below.
+	// The configuration of a presetCanaryShanxi environment. See `presetCanaryShanxi` below.
 	PresetCanaryShanxi *ErEnvConfPresetCanaryShanxi `pulumi:"presetCanaryShanxi"`
-	// The configuration of a presetCanarySichuan environment. See `staging` below.
+	// The configuration of a presetCanarySichuan environment. See `presetCanarySichuan` below.
 	PresetCanarySichuan *ErEnvConfPresetCanarySichuan `pulumi:"presetCanarySichuan"`
-	// The configuration of a presetCanaryTaiwan environment. See `staging` below.
+	// The configuration of a presetCanaryTaiwan environment. See `presetCanaryTaiwan` below.
 	PresetCanaryTaiwan *ErEnvConfPresetCanaryTaiwan `pulumi:"presetCanaryTaiwan"`
-	// The configuration of a presetCanaryTianjin environment. See `staging` below.
+	// The configuration of a presetCanaryTianjin environment. See `presetCanaryTianjin` below.
 	PresetCanaryTianjin *ErEnvConfPresetCanaryTianjin `pulumi:"presetCanaryTianjin"`
-	// The configuration of a presetCanaryXinjiang environment. See `staging` below.
+	// The configuration of a presetCanaryXinjiang environment. See `presetCanaryXinjiang` below.
 	PresetCanaryXinjiang *ErEnvConfPresetCanaryXinjiang `pulumi:"presetCanaryXinjiang"`
-	// The configuration of a presetCanaryXizang environment. See `staging` below.
+	// The configuration of a presetCanaryXizang environment. See `presetCanaryXizang` below.
 	PresetCanaryXizang *ErEnvConfPresetCanaryXizang `pulumi:"presetCanaryXizang"`
-	// The configuration of a presetCanaryYunnan environment. See `staging` below.
+	// The configuration of a presetCanaryYunnan environment. See `presetCanaryYunnan` below.
 	PresetCanaryYunnan *ErEnvConfPresetCanaryYunnan `pulumi:"presetCanaryYunnan"`
-	// The configuration of a presetCanaryZhejiang environment. See `staging` below.
+	// The configuration of a presetCanaryZhejiang environment. See `presetCanaryZhejiang` below.
 	PresetCanaryZhejiang *ErEnvConfPresetCanaryZhejiang `pulumi:"presetCanaryZhejiang"`
-	// The configuration of a production environment. See `staging` below.
+	// The configuration of a production environment. See `production` below.
 	Production *ErEnvConfProduction `pulumi:"production"`
 	// The configuration of a staging environment. See `staging` below.
 	Staging *ErEnvConfStaging `pulumi:"staging"`
@@ -341,77 +341,77 @@ type ErEnvConfInput interface {
 }
 
 type ErEnvConfArgs struct {
-	// The configuration of a presetCanaryAnhui environment. See `staging` below.
+	// The configuration of a presetCanaryAnhui environment. See `presetCanaryAnhui` below.
 	PresetCanaryAnhui ErEnvConfPresetCanaryAnhuiPtrInput `pulumi:"presetCanaryAnhui"`
-	// The configuration of a presetCanaryBeijing environment. See `staging` below.
+	// The configuration of a presetCanaryBeijing environment. See `presetCanaryBeijing` below.
 	PresetCanaryBeijing ErEnvConfPresetCanaryBeijingPtrInput `pulumi:"presetCanaryBeijing"`
-	// The configuration of a presetCanaryChongqing environment. See `staging` below.
+	// The configuration of a presetCanaryChongqing environment. See `presetCanaryChongqing` below.
 	PresetCanaryChongqing ErEnvConfPresetCanaryChongqingPtrInput `pulumi:"presetCanaryChongqing"`
-	// The configuration of a presetCanaryFujian environment. See `staging` below.
+	// The configuration of a presetCanaryFujian environment. See `presetCanaryFujian` below.
 	PresetCanaryFujian ErEnvConfPresetCanaryFujianPtrInput `pulumi:"presetCanaryFujian"`
-	// The configuration of a presetCanaryGansu environment. See `staging` below.
+	// The configuration of a presetCanaryGansu environment. See `presetCanaryGansu` below.
 	PresetCanaryGansu ErEnvConfPresetCanaryGansuPtrInput `pulumi:"presetCanaryGansu"`
-	// The configuration of a presetCanaryGuangdong environment. See `staging` below.
+	// The configuration of a presetCanaryGuangdong environment. See `presetCanaryGuangdong` below.
 	PresetCanaryGuangdong ErEnvConfPresetCanaryGuangdongPtrInput `pulumi:"presetCanaryGuangdong"`
-	// The configuration of a presetCanaryGuangxi environment. See `staging` below.
+	// The configuration of a presetCanaryGuangxi environment. See `presetCanaryGuangxi` below.
 	PresetCanaryGuangxi ErEnvConfPresetCanaryGuangxiPtrInput `pulumi:"presetCanaryGuangxi"`
-	// The configuration of a presetCanaryGuizhou environment. See `staging` below.
+	// The configuration of a presetCanaryGuizhou environment. See `presetCanaryGuizhou` below.
 	PresetCanaryGuizhou ErEnvConfPresetCanaryGuizhouPtrInput `pulumi:"presetCanaryGuizhou"`
-	// The configuration of a presetCanaryHainan environment. See `staging` below.
+	// The configuration of a presetCanaryHainan environment. See `presetCanaryHainan` below.
 	PresetCanaryHainan ErEnvConfPresetCanaryHainanPtrInput `pulumi:"presetCanaryHainan"`
-	// The configuration of a presetCanaryHebei environment. See `staging` below.
+	// The configuration of a presetCanaryHebei environment. See `presetCanaryHebei` below.
 	PresetCanaryHebei ErEnvConfPresetCanaryHebeiPtrInput `pulumi:"presetCanaryHebei"`
-	// The configuration of a presetCanaryHeilongjiang environment. See `staging` below.
+	// The configuration of a presetCanaryHeilongjiang environment. See `presetCanaryHeilongjiang` below.
 	PresetCanaryHeilongjiang ErEnvConfPresetCanaryHeilongjiangPtrInput `pulumi:"presetCanaryHeilongjiang"`
-	// The configuration of a presetCanaryHenan environment. See `staging` below.
+	// The configuration of a presetCanaryHenan environment. See `presetCanaryHenan` below.
 	PresetCanaryHenan ErEnvConfPresetCanaryHenanPtrInput `pulumi:"presetCanaryHenan"`
-	// The configuration of a presetCanaryHongKong environment. See `staging` below.
+	// The configuration of a presetCanaryHongKong environment. See `presetCanaryHongKong` below.
 	PresetCanaryHongKong ErEnvConfPresetCanaryHongKongPtrInput `pulumi:"presetCanaryHongKong"`
-	// The configuration of a presetCanaryHubei environment. See `staging` below.
+	// The configuration of a presetCanaryHubei environment. See `presetCanaryHubei` below.
 	PresetCanaryHubei ErEnvConfPresetCanaryHubeiPtrInput `pulumi:"presetCanaryHubei"`
-	// The configuration of a presetCanaryHunan environment. See `staging` below.
+	// The configuration of a presetCanaryHunan environment. See `presetCanaryHunan` below.
 	PresetCanaryHunan ErEnvConfPresetCanaryHunanPtrInput `pulumi:"presetCanaryHunan"`
-	// The configuration of a presetCanaryJiangsu environment. See `staging` below.
+	// The configuration of a presetCanaryJiangsu environment. See `presetCanaryJiangsu` below.
 	PresetCanaryJiangsu ErEnvConfPresetCanaryJiangsuPtrInput `pulumi:"presetCanaryJiangsu"`
-	// The configuration of a presetCanaryJiangxi environment. See `staging` below.
+	// The configuration of a presetCanaryJiangxi environment. See `presetCanaryJiangxi` below.
 	PresetCanaryJiangxi ErEnvConfPresetCanaryJiangxiPtrInput `pulumi:"presetCanaryJiangxi"`
-	// The configuration of a presetCanaryJilin environment. See `staging` below.
+	// The configuration of a presetCanaryJilin environment. See `presetCanaryJilin` below.
 	PresetCanaryJilin ErEnvConfPresetCanaryJilinPtrInput `pulumi:"presetCanaryJilin"`
-	// The configuration of a presetCanaryLiaoning environment. See `staging` below.
+	// The configuration of a presetCanaryLiaoning environment. See `presetCanaryLiaoning` below.
 	PresetCanaryLiaoning ErEnvConfPresetCanaryLiaoningPtrInput `pulumi:"presetCanaryLiaoning"`
-	// The configuration of a presetCanaryMacau environment. See `staging` below.
+	// The configuration of a presetCanaryMacau environment. See `presetCanaryMacau` below.
 	PresetCanaryMacau ErEnvConfPresetCanaryMacauPtrInput `pulumi:"presetCanaryMacau"`
-	// The configuration of a presetCanaryNeimenggu environment. See `staging` below.
+	// The configuration of a presetCanaryNeimenggu environment. See `presetCanaryNeimenggu` below.
 	PresetCanaryNeimenggu ErEnvConfPresetCanaryNeimengguPtrInput `pulumi:"presetCanaryNeimenggu"`
-	// The configuration of a presetCanaryNingxia environment. See `staging` below.
+	// The configuration of a presetCanaryNingxia environment. See `presetCanaryNingxia` below.
 	PresetCanaryNingxia ErEnvConfPresetCanaryNingxiaPtrInput `pulumi:"presetCanaryNingxia"`
-	// The configuration of a presetCanaryOverseas environment. See `staging` below.
+	// The configuration of a presetCanaryOverseas environment. See `presetCanaryOverseas` below.
 	PresetCanaryOverseas ErEnvConfPresetCanaryOverseasPtrInput `pulumi:"presetCanaryOverseas"`
-	// The configuration of a presetCanaryQinghai environment. See `staging` below.
+	// The configuration of a presetCanaryQinghai environment. See `presetCanaryQinghai` below.
 	PresetCanaryQinghai ErEnvConfPresetCanaryQinghaiPtrInput `pulumi:"presetCanaryQinghai"`
-	// The configuration of a presetCanaryShaanxi environment. See `staging` below.
+	// The configuration of a presetCanaryShaanxi environment. See `presetCanaryShaanxi` below.
 	PresetCanaryShaanxi ErEnvConfPresetCanaryShaanxiPtrInput `pulumi:"presetCanaryShaanxi"`
-	// The configuration of a presetCanaryShandong environment. See `staging` below.
+	// The configuration of a presetCanaryShandong environment. See `presetCanaryShandong` below.
 	PresetCanaryShandong ErEnvConfPresetCanaryShandongPtrInput `pulumi:"presetCanaryShandong"`
-	// The configuration of a presetCanaryShanghai environment. See `staging` below.
+	// The configuration of a presetCanaryShanghai environment. See `presetCanaryShanghai` below.
 	PresetCanaryShanghai ErEnvConfPresetCanaryShanghaiPtrInput `pulumi:"presetCanaryShanghai"`
-	// The configuration of a presetCanaryShanxi environment. See `staging` below.
+	// The configuration of a presetCanaryShanxi environment. See `presetCanaryShanxi` below.
 	PresetCanaryShanxi ErEnvConfPresetCanaryShanxiPtrInput `pulumi:"presetCanaryShanxi"`
-	// The configuration of a presetCanarySichuan environment. See `staging` below.
+	// The configuration of a presetCanarySichuan environment. See `presetCanarySichuan` below.
 	PresetCanarySichuan ErEnvConfPresetCanarySichuanPtrInput `pulumi:"presetCanarySichuan"`
-	// The configuration of a presetCanaryTaiwan environment. See `staging` below.
+	// The configuration of a presetCanaryTaiwan environment. See `presetCanaryTaiwan` below.
 	PresetCanaryTaiwan ErEnvConfPresetCanaryTaiwanPtrInput `pulumi:"presetCanaryTaiwan"`
-	// The configuration of a presetCanaryTianjin environment. See `staging` below.
+	// The configuration of a presetCanaryTianjin environment. See `presetCanaryTianjin` below.
 	PresetCanaryTianjin ErEnvConfPresetCanaryTianjinPtrInput `pulumi:"presetCanaryTianjin"`
-	// The configuration of a presetCanaryXinjiang environment. See `staging` below.
+	// The configuration of a presetCanaryXinjiang environment. See `presetCanaryXinjiang` below.
 	PresetCanaryXinjiang ErEnvConfPresetCanaryXinjiangPtrInput `pulumi:"presetCanaryXinjiang"`
-	// The configuration of a presetCanaryXizang environment. See `staging` below.
+	// The configuration of a presetCanaryXizang environment. See `presetCanaryXizang` below.
 	PresetCanaryXizang ErEnvConfPresetCanaryXizangPtrInput `pulumi:"presetCanaryXizang"`
-	// The configuration of a presetCanaryYunnan environment. See `staging` below.
+	// The configuration of a presetCanaryYunnan environment. See `presetCanaryYunnan` below.
 	PresetCanaryYunnan ErEnvConfPresetCanaryYunnanPtrInput `pulumi:"presetCanaryYunnan"`
-	// The configuration of a presetCanaryZhejiang environment. See `staging` below.
+	// The configuration of a presetCanaryZhejiang environment. See `presetCanaryZhejiang` below.
 	PresetCanaryZhejiang ErEnvConfPresetCanaryZhejiangPtrInput `pulumi:"presetCanaryZhejiang"`
-	// The configuration of a production environment. See `staging` below.
+	// The configuration of a production environment. See `production` below.
 	Production ErEnvConfProductionPtrInput `pulumi:"production"`
 	// The configuration of a staging environment. See `staging` below.
 	Staging ErEnvConfStagingPtrInput `pulumi:"staging"`
@@ -494,182 +494,182 @@ func (o ErEnvConfOutput) ToErEnvConfPtrOutputWithContext(ctx context.Context) Er
 	}).(ErEnvConfPtrOutput)
 }
 
-// The configuration of a presetCanaryAnhui environment. See `staging` below.
+// The configuration of a presetCanaryAnhui environment. See `presetCanaryAnhui` below.
 func (o ErEnvConfOutput) PresetCanaryAnhui() ErEnvConfPresetCanaryAnhuiPtrOutput {
 	return o.ApplyT(func(v ErEnvConf) *ErEnvConfPresetCanaryAnhui { return v.PresetCanaryAnhui }).(ErEnvConfPresetCanaryAnhuiPtrOutput)
 }
 
-// The configuration of a presetCanaryBeijing environment. See `staging` below.
+// The configuration of a presetCanaryBeijing environment. See `presetCanaryBeijing` below.
 func (o ErEnvConfOutput) PresetCanaryBeijing() ErEnvConfPresetCanaryBeijingPtrOutput {
 	return o.ApplyT(func(v ErEnvConf) *ErEnvConfPresetCanaryBeijing { return v.PresetCanaryBeijing }).(ErEnvConfPresetCanaryBeijingPtrOutput)
 }
 
-// The configuration of a presetCanaryChongqing environment. See `staging` below.
+// The configuration of a presetCanaryChongqing environment. See `presetCanaryChongqing` below.
 func (o ErEnvConfOutput) PresetCanaryChongqing() ErEnvConfPresetCanaryChongqingPtrOutput {
 	return o.ApplyT(func(v ErEnvConf) *ErEnvConfPresetCanaryChongqing { return v.PresetCanaryChongqing }).(ErEnvConfPresetCanaryChongqingPtrOutput)
 }
 
-// The configuration of a presetCanaryFujian environment. See `staging` below.
+// The configuration of a presetCanaryFujian environment. See `presetCanaryFujian` below.
 func (o ErEnvConfOutput) PresetCanaryFujian() ErEnvConfPresetCanaryFujianPtrOutput {
 	return o.ApplyT(func(v ErEnvConf) *ErEnvConfPresetCanaryFujian { return v.PresetCanaryFujian }).(ErEnvConfPresetCanaryFujianPtrOutput)
 }
 
-// The configuration of a presetCanaryGansu environment. See `staging` below.
+// The configuration of a presetCanaryGansu environment. See `presetCanaryGansu` below.
 func (o ErEnvConfOutput) PresetCanaryGansu() ErEnvConfPresetCanaryGansuPtrOutput {
 	return o.ApplyT(func(v ErEnvConf) *ErEnvConfPresetCanaryGansu { return v.PresetCanaryGansu }).(ErEnvConfPresetCanaryGansuPtrOutput)
 }
 
-// The configuration of a presetCanaryGuangdong environment. See `staging` below.
+// The configuration of a presetCanaryGuangdong environment. See `presetCanaryGuangdong` below.
 func (o ErEnvConfOutput) PresetCanaryGuangdong() ErEnvConfPresetCanaryGuangdongPtrOutput {
 	return o.ApplyT(func(v ErEnvConf) *ErEnvConfPresetCanaryGuangdong { return v.PresetCanaryGuangdong }).(ErEnvConfPresetCanaryGuangdongPtrOutput)
 }
 
-// The configuration of a presetCanaryGuangxi environment. See `staging` below.
+// The configuration of a presetCanaryGuangxi environment. See `presetCanaryGuangxi` below.
 func (o ErEnvConfOutput) PresetCanaryGuangxi() ErEnvConfPresetCanaryGuangxiPtrOutput {
 	return o.ApplyT(func(v ErEnvConf) *ErEnvConfPresetCanaryGuangxi { return v.PresetCanaryGuangxi }).(ErEnvConfPresetCanaryGuangxiPtrOutput)
 }
 
-// The configuration of a presetCanaryGuizhou environment. See `staging` below.
+// The configuration of a presetCanaryGuizhou environment. See `presetCanaryGuizhou` below.
 func (o ErEnvConfOutput) PresetCanaryGuizhou() ErEnvConfPresetCanaryGuizhouPtrOutput {
 	return o.ApplyT(func(v ErEnvConf) *ErEnvConfPresetCanaryGuizhou { return v.PresetCanaryGuizhou }).(ErEnvConfPresetCanaryGuizhouPtrOutput)
 }
 
-// The configuration of a presetCanaryHainan environment. See `staging` below.
+// The configuration of a presetCanaryHainan environment. See `presetCanaryHainan` below.
 func (o ErEnvConfOutput) PresetCanaryHainan() ErEnvConfPresetCanaryHainanPtrOutput {
 	return o.ApplyT(func(v ErEnvConf) *ErEnvConfPresetCanaryHainan { return v.PresetCanaryHainan }).(ErEnvConfPresetCanaryHainanPtrOutput)
 }
 
-// The configuration of a presetCanaryHebei environment. See `staging` below.
+// The configuration of a presetCanaryHebei environment. See `presetCanaryHebei` below.
 func (o ErEnvConfOutput) PresetCanaryHebei() ErEnvConfPresetCanaryHebeiPtrOutput {
 	return o.ApplyT(func(v ErEnvConf) *ErEnvConfPresetCanaryHebei { return v.PresetCanaryHebei }).(ErEnvConfPresetCanaryHebeiPtrOutput)
 }
 
-// The configuration of a presetCanaryHeilongjiang environment. See `staging` below.
+// The configuration of a presetCanaryHeilongjiang environment. See `presetCanaryHeilongjiang` below.
 func (o ErEnvConfOutput) PresetCanaryHeilongjiang() ErEnvConfPresetCanaryHeilongjiangPtrOutput {
 	return o.ApplyT(func(v ErEnvConf) *ErEnvConfPresetCanaryHeilongjiang { return v.PresetCanaryHeilongjiang }).(ErEnvConfPresetCanaryHeilongjiangPtrOutput)
 }
 
-// The configuration of a presetCanaryHenan environment. See `staging` below.
+// The configuration of a presetCanaryHenan environment. See `presetCanaryHenan` below.
 func (o ErEnvConfOutput) PresetCanaryHenan() ErEnvConfPresetCanaryHenanPtrOutput {
 	return o.ApplyT(func(v ErEnvConf) *ErEnvConfPresetCanaryHenan { return v.PresetCanaryHenan }).(ErEnvConfPresetCanaryHenanPtrOutput)
 }
 
-// The configuration of a presetCanaryHongKong environment. See `staging` below.
+// The configuration of a presetCanaryHongKong environment. See `presetCanaryHongKong` below.
 func (o ErEnvConfOutput) PresetCanaryHongKong() ErEnvConfPresetCanaryHongKongPtrOutput {
 	return o.ApplyT(func(v ErEnvConf) *ErEnvConfPresetCanaryHongKong { return v.PresetCanaryHongKong }).(ErEnvConfPresetCanaryHongKongPtrOutput)
 }
 
-// The configuration of a presetCanaryHubei environment. See `staging` below.
+// The configuration of a presetCanaryHubei environment. See `presetCanaryHubei` below.
 func (o ErEnvConfOutput) PresetCanaryHubei() ErEnvConfPresetCanaryHubeiPtrOutput {
 	return o.ApplyT(func(v ErEnvConf) *ErEnvConfPresetCanaryHubei { return v.PresetCanaryHubei }).(ErEnvConfPresetCanaryHubeiPtrOutput)
 }
 
-// The configuration of a presetCanaryHunan environment. See `staging` below.
+// The configuration of a presetCanaryHunan environment. See `presetCanaryHunan` below.
 func (o ErEnvConfOutput) PresetCanaryHunan() ErEnvConfPresetCanaryHunanPtrOutput {
 	return o.ApplyT(func(v ErEnvConf) *ErEnvConfPresetCanaryHunan { return v.PresetCanaryHunan }).(ErEnvConfPresetCanaryHunanPtrOutput)
 }
 
-// The configuration of a presetCanaryJiangsu environment. See `staging` below.
+// The configuration of a presetCanaryJiangsu environment. See `presetCanaryJiangsu` below.
 func (o ErEnvConfOutput) PresetCanaryJiangsu() ErEnvConfPresetCanaryJiangsuPtrOutput {
 	return o.ApplyT(func(v ErEnvConf) *ErEnvConfPresetCanaryJiangsu { return v.PresetCanaryJiangsu }).(ErEnvConfPresetCanaryJiangsuPtrOutput)
 }
 
-// The configuration of a presetCanaryJiangxi environment. See `staging` below.
+// The configuration of a presetCanaryJiangxi environment. See `presetCanaryJiangxi` below.
 func (o ErEnvConfOutput) PresetCanaryJiangxi() ErEnvConfPresetCanaryJiangxiPtrOutput {
 	return o.ApplyT(func(v ErEnvConf) *ErEnvConfPresetCanaryJiangxi { return v.PresetCanaryJiangxi }).(ErEnvConfPresetCanaryJiangxiPtrOutput)
 }
 
-// The configuration of a presetCanaryJilin environment. See `staging` below.
+// The configuration of a presetCanaryJilin environment. See `presetCanaryJilin` below.
 func (o ErEnvConfOutput) PresetCanaryJilin() ErEnvConfPresetCanaryJilinPtrOutput {
 	return o.ApplyT(func(v ErEnvConf) *ErEnvConfPresetCanaryJilin { return v.PresetCanaryJilin }).(ErEnvConfPresetCanaryJilinPtrOutput)
 }
 
-// The configuration of a presetCanaryLiaoning environment. See `staging` below.
+// The configuration of a presetCanaryLiaoning environment. See `presetCanaryLiaoning` below.
 func (o ErEnvConfOutput) PresetCanaryLiaoning() ErEnvConfPresetCanaryLiaoningPtrOutput {
 	return o.ApplyT(func(v ErEnvConf) *ErEnvConfPresetCanaryLiaoning { return v.PresetCanaryLiaoning }).(ErEnvConfPresetCanaryLiaoningPtrOutput)
 }
 
-// The configuration of a presetCanaryMacau environment. See `staging` below.
+// The configuration of a presetCanaryMacau environment. See `presetCanaryMacau` below.
 func (o ErEnvConfOutput) PresetCanaryMacau() ErEnvConfPresetCanaryMacauPtrOutput {
 	return o.ApplyT(func(v ErEnvConf) *ErEnvConfPresetCanaryMacau { return v.PresetCanaryMacau }).(ErEnvConfPresetCanaryMacauPtrOutput)
 }
 
-// The configuration of a presetCanaryNeimenggu environment. See `staging` below.
+// The configuration of a presetCanaryNeimenggu environment. See `presetCanaryNeimenggu` below.
 func (o ErEnvConfOutput) PresetCanaryNeimenggu() ErEnvConfPresetCanaryNeimengguPtrOutput {
 	return o.ApplyT(func(v ErEnvConf) *ErEnvConfPresetCanaryNeimenggu { return v.PresetCanaryNeimenggu }).(ErEnvConfPresetCanaryNeimengguPtrOutput)
 }
 
-// The configuration of a presetCanaryNingxia environment. See `staging` below.
+// The configuration of a presetCanaryNingxia environment. See `presetCanaryNingxia` below.
 func (o ErEnvConfOutput) PresetCanaryNingxia() ErEnvConfPresetCanaryNingxiaPtrOutput {
 	return o.ApplyT(func(v ErEnvConf) *ErEnvConfPresetCanaryNingxia { return v.PresetCanaryNingxia }).(ErEnvConfPresetCanaryNingxiaPtrOutput)
 }
 
-// The configuration of a presetCanaryOverseas environment. See `staging` below.
+// The configuration of a presetCanaryOverseas environment. See `presetCanaryOverseas` below.
 func (o ErEnvConfOutput) PresetCanaryOverseas() ErEnvConfPresetCanaryOverseasPtrOutput {
 	return o.ApplyT(func(v ErEnvConf) *ErEnvConfPresetCanaryOverseas { return v.PresetCanaryOverseas }).(ErEnvConfPresetCanaryOverseasPtrOutput)
 }
 
-// The configuration of a presetCanaryQinghai environment. See `staging` below.
+// The configuration of a presetCanaryQinghai environment. See `presetCanaryQinghai` below.
 func (o ErEnvConfOutput) PresetCanaryQinghai() ErEnvConfPresetCanaryQinghaiPtrOutput {
 	return o.ApplyT(func(v ErEnvConf) *ErEnvConfPresetCanaryQinghai { return v.PresetCanaryQinghai }).(ErEnvConfPresetCanaryQinghaiPtrOutput)
 }
 
-// The configuration of a presetCanaryShaanxi environment. See `staging` below.
+// The configuration of a presetCanaryShaanxi environment. See `presetCanaryShaanxi` below.
 func (o ErEnvConfOutput) PresetCanaryShaanxi() ErEnvConfPresetCanaryShaanxiPtrOutput {
 	return o.ApplyT(func(v ErEnvConf) *ErEnvConfPresetCanaryShaanxi { return v.PresetCanaryShaanxi }).(ErEnvConfPresetCanaryShaanxiPtrOutput)
 }
 
-// The configuration of a presetCanaryShandong environment. See `staging` below.
+// The configuration of a presetCanaryShandong environment. See `presetCanaryShandong` below.
 func (o ErEnvConfOutput) PresetCanaryShandong() ErEnvConfPresetCanaryShandongPtrOutput {
 	return o.ApplyT(func(v ErEnvConf) *ErEnvConfPresetCanaryShandong { return v.PresetCanaryShandong }).(ErEnvConfPresetCanaryShandongPtrOutput)
 }
 
-// The configuration of a presetCanaryShanghai environment. See `staging` below.
+// The configuration of a presetCanaryShanghai environment. See `presetCanaryShanghai` below.
 func (o ErEnvConfOutput) PresetCanaryShanghai() ErEnvConfPresetCanaryShanghaiPtrOutput {
 	return o.ApplyT(func(v ErEnvConf) *ErEnvConfPresetCanaryShanghai { return v.PresetCanaryShanghai }).(ErEnvConfPresetCanaryShanghaiPtrOutput)
 }
 
-// The configuration of a presetCanaryShanxi environment. See `staging` below.
+// The configuration of a presetCanaryShanxi environment. See `presetCanaryShanxi` below.
 func (o ErEnvConfOutput) PresetCanaryShanxi() ErEnvConfPresetCanaryShanxiPtrOutput {
 	return o.ApplyT(func(v ErEnvConf) *ErEnvConfPresetCanaryShanxi { return v.PresetCanaryShanxi }).(ErEnvConfPresetCanaryShanxiPtrOutput)
 }
 
-// The configuration of a presetCanarySichuan environment. See `staging` below.
+// The configuration of a presetCanarySichuan environment. See `presetCanarySichuan` below.
 func (o ErEnvConfOutput) PresetCanarySichuan() ErEnvConfPresetCanarySichuanPtrOutput {
 	return o.ApplyT(func(v ErEnvConf) *ErEnvConfPresetCanarySichuan { return v.PresetCanarySichuan }).(ErEnvConfPresetCanarySichuanPtrOutput)
 }
 
-// The configuration of a presetCanaryTaiwan environment. See `staging` below.
+// The configuration of a presetCanaryTaiwan environment. See `presetCanaryTaiwan` below.
 func (o ErEnvConfOutput) PresetCanaryTaiwan() ErEnvConfPresetCanaryTaiwanPtrOutput {
 	return o.ApplyT(func(v ErEnvConf) *ErEnvConfPresetCanaryTaiwan { return v.PresetCanaryTaiwan }).(ErEnvConfPresetCanaryTaiwanPtrOutput)
 }
 
-// The configuration of a presetCanaryTianjin environment. See `staging` below.
+// The configuration of a presetCanaryTianjin environment. See `presetCanaryTianjin` below.
 func (o ErEnvConfOutput) PresetCanaryTianjin() ErEnvConfPresetCanaryTianjinPtrOutput {
 	return o.ApplyT(func(v ErEnvConf) *ErEnvConfPresetCanaryTianjin { return v.PresetCanaryTianjin }).(ErEnvConfPresetCanaryTianjinPtrOutput)
 }
 
-// The configuration of a presetCanaryXinjiang environment. See `staging` below.
+// The configuration of a presetCanaryXinjiang environment. See `presetCanaryXinjiang` below.
 func (o ErEnvConfOutput) PresetCanaryXinjiang() ErEnvConfPresetCanaryXinjiangPtrOutput {
 	return o.ApplyT(func(v ErEnvConf) *ErEnvConfPresetCanaryXinjiang { return v.PresetCanaryXinjiang }).(ErEnvConfPresetCanaryXinjiangPtrOutput)
 }
 
-// The configuration of a presetCanaryXizang environment. See `staging` below.
+// The configuration of a presetCanaryXizang environment. See `presetCanaryXizang` below.
 func (o ErEnvConfOutput) PresetCanaryXizang() ErEnvConfPresetCanaryXizangPtrOutput {
 	return o.ApplyT(func(v ErEnvConf) *ErEnvConfPresetCanaryXizang { return v.PresetCanaryXizang }).(ErEnvConfPresetCanaryXizangPtrOutput)
 }
 
-// The configuration of a presetCanaryYunnan environment. See `staging` below.
+// The configuration of a presetCanaryYunnan environment. See `presetCanaryYunnan` below.
 func (o ErEnvConfOutput) PresetCanaryYunnan() ErEnvConfPresetCanaryYunnanPtrOutput {
 	return o.ApplyT(func(v ErEnvConf) *ErEnvConfPresetCanaryYunnan { return v.PresetCanaryYunnan }).(ErEnvConfPresetCanaryYunnanPtrOutput)
 }
 
-// The configuration of a presetCanaryZhejiang environment. See `staging` below.
+// The configuration of a presetCanaryZhejiang environment. See `presetCanaryZhejiang` below.
 func (o ErEnvConfOutput) PresetCanaryZhejiang() ErEnvConfPresetCanaryZhejiangPtrOutput {
 	return o.ApplyT(func(v ErEnvConf) *ErEnvConfPresetCanaryZhejiang { return v.PresetCanaryZhejiang }).(ErEnvConfPresetCanaryZhejiangPtrOutput)
 }
 
-// The configuration of a production environment. See `staging` below.
+// The configuration of a production environment. See `production` below.
 func (o ErEnvConfOutput) Production() ErEnvConfProductionPtrOutput {
 	return o.ApplyT(func(v ErEnvConf) *ErEnvConfProduction { return v.Production }).(ErEnvConfProductionPtrOutput)
 }
@@ -703,7 +703,7 @@ func (o ErEnvConfPtrOutput) Elem() ErEnvConfOutput {
 	}).(ErEnvConfOutput)
 }
 
-// The configuration of a presetCanaryAnhui environment. See `staging` below.
+// The configuration of a presetCanaryAnhui environment. See `presetCanaryAnhui` below.
 func (o ErEnvConfPtrOutput) PresetCanaryAnhui() ErEnvConfPresetCanaryAnhuiPtrOutput {
 	return o.ApplyT(func(v *ErEnvConf) *ErEnvConfPresetCanaryAnhui {
 		if v == nil {
@@ -713,7 +713,7 @@ func (o ErEnvConfPtrOutput) PresetCanaryAnhui() ErEnvConfPresetCanaryAnhuiPtrOut
 	}).(ErEnvConfPresetCanaryAnhuiPtrOutput)
 }
 
-// The configuration of a presetCanaryBeijing environment. See `staging` below.
+// The configuration of a presetCanaryBeijing environment. See `presetCanaryBeijing` below.
 func (o ErEnvConfPtrOutput) PresetCanaryBeijing() ErEnvConfPresetCanaryBeijingPtrOutput {
 	return o.ApplyT(func(v *ErEnvConf) *ErEnvConfPresetCanaryBeijing {
 		if v == nil {
@@ -723,7 +723,7 @@ func (o ErEnvConfPtrOutput) PresetCanaryBeijing() ErEnvConfPresetCanaryBeijingPt
 	}).(ErEnvConfPresetCanaryBeijingPtrOutput)
 }
 
-// The configuration of a presetCanaryChongqing environment. See `staging` below.
+// The configuration of a presetCanaryChongqing environment. See `presetCanaryChongqing` below.
 func (o ErEnvConfPtrOutput) PresetCanaryChongqing() ErEnvConfPresetCanaryChongqingPtrOutput {
 	return o.ApplyT(func(v *ErEnvConf) *ErEnvConfPresetCanaryChongqing {
 		if v == nil {
@@ -733,7 +733,7 @@ func (o ErEnvConfPtrOutput) PresetCanaryChongqing() ErEnvConfPresetCanaryChongqi
 	}).(ErEnvConfPresetCanaryChongqingPtrOutput)
 }
 
-// The configuration of a presetCanaryFujian environment. See `staging` below.
+// The configuration of a presetCanaryFujian environment. See `presetCanaryFujian` below.
 func (o ErEnvConfPtrOutput) PresetCanaryFujian() ErEnvConfPresetCanaryFujianPtrOutput {
 	return o.ApplyT(func(v *ErEnvConf) *ErEnvConfPresetCanaryFujian {
 		if v == nil {
@@ -743,7 +743,7 @@ func (o ErEnvConfPtrOutput) PresetCanaryFujian() ErEnvConfPresetCanaryFujianPtrO
 	}).(ErEnvConfPresetCanaryFujianPtrOutput)
 }
 
-// The configuration of a presetCanaryGansu environment. See `staging` below.
+// The configuration of a presetCanaryGansu environment. See `presetCanaryGansu` below.
 func (o ErEnvConfPtrOutput) PresetCanaryGansu() ErEnvConfPresetCanaryGansuPtrOutput {
 	return o.ApplyT(func(v *ErEnvConf) *ErEnvConfPresetCanaryGansu {
 		if v == nil {
@@ -753,7 +753,7 @@ func (o ErEnvConfPtrOutput) PresetCanaryGansu() ErEnvConfPresetCanaryGansuPtrOut
 	}).(ErEnvConfPresetCanaryGansuPtrOutput)
 }
 
-// The configuration of a presetCanaryGuangdong environment. See `staging` below.
+// The configuration of a presetCanaryGuangdong environment. See `presetCanaryGuangdong` below.
 func (o ErEnvConfPtrOutput) PresetCanaryGuangdong() ErEnvConfPresetCanaryGuangdongPtrOutput {
 	return o.ApplyT(func(v *ErEnvConf) *ErEnvConfPresetCanaryGuangdong {
 		if v == nil {
@@ -763,7 +763,7 @@ func (o ErEnvConfPtrOutput) PresetCanaryGuangdong() ErEnvConfPresetCanaryGuangdo
 	}).(ErEnvConfPresetCanaryGuangdongPtrOutput)
 }
 
-// The configuration of a presetCanaryGuangxi environment. See `staging` below.
+// The configuration of a presetCanaryGuangxi environment. See `presetCanaryGuangxi` below.
 func (o ErEnvConfPtrOutput) PresetCanaryGuangxi() ErEnvConfPresetCanaryGuangxiPtrOutput {
 	return o.ApplyT(func(v *ErEnvConf) *ErEnvConfPresetCanaryGuangxi {
 		if v == nil {
@@ -773,7 +773,7 @@ func (o ErEnvConfPtrOutput) PresetCanaryGuangxi() ErEnvConfPresetCanaryGuangxiPt
 	}).(ErEnvConfPresetCanaryGuangxiPtrOutput)
 }
 
-// The configuration of a presetCanaryGuizhou environment. See `staging` below.
+// The configuration of a presetCanaryGuizhou environment. See `presetCanaryGuizhou` below.
 func (o ErEnvConfPtrOutput) PresetCanaryGuizhou() ErEnvConfPresetCanaryGuizhouPtrOutput {
 	return o.ApplyT(func(v *ErEnvConf) *ErEnvConfPresetCanaryGuizhou {
 		if v == nil {
@@ -783,7 +783,7 @@ func (o ErEnvConfPtrOutput) PresetCanaryGuizhou() ErEnvConfPresetCanaryGuizhouPt
 	}).(ErEnvConfPresetCanaryGuizhouPtrOutput)
 }
 
-// The configuration of a presetCanaryHainan environment. See `staging` below.
+// The configuration of a presetCanaryHainan environment. See `presetCanaryHainan` below.
 func (o ErEnvConfPtrOutput) PresetCanaryHainan() ErEnvConfPresetCanaryHainanPtrOutput {
 	return o.ApplyT(func(v *ErEnvConf) *ErEnvConfPresetCanaryHainan {
 		if v == nil {
@@ -793,7 +793,7 @@ func (o ErEnvConfPtrOutput) PresetCanaryHainan() ErEnvConfPresetCanaryHainanPtrO
 	}).(ErEnvConfPresetCanaryHainanPtrOutput)
 }
 
-// The configuration of a presetCanaryHebei environment. See `staging` below.
+// The configuration of a presetCanaryHebei environment. See `presetCanaryHebei` below.
 func (o ErEnvConfPtrOutput) PresetCanaryHebei() ErEnvConfPresetCanaryHebeiPtrOutput {
 	return o.ApplyT(func(v *ErEnvConf) *ErEnvConfPresetCanaryHebei {
 		if v == nil {
@@ -803,7 +803,7 @@ func (o ErEnvConfPtrOutput) PresetCanaryHebei() ErEnvConfPresetCanaryHebeiPtrOut
 	}).(ErEnvConfPresetCanaryHebeiPtrOutput)
 }
 
-// The configuration of a presetCanaryHeilongjiang environment. See `staging` below.
+// The configuration of a presetCanaryHeilongjiang environment. See `presetCanaryHeilongjiang` below.
 func (o ErEnvConfPtrOutput) PresetCanaryHeilongjiang() ErEnvConfPresetCanaryHeilongjiangPtrOutput {
 	return o.ApplyT(func(v *ErEnvConf) *ErEnvConfPresetCanaryHeilongjiang {
 		if v == nil {
@@ -813,7 +813,7 @@ func (o ErEnvConfPtrOutput) PresetCanaryHeilongjiang() ErEnvConfPresetCanaryHeil
 	}).(ErEnvConfPresetCanaryHeilongjiangPtrOutput)
 }
 
-// The configuration of a presetCanaryHenan environment. See `staging` below.
+// The configuration of a presetCanaryHenan environment. See `presetCanaryHenan` below.
 func (o ErEnvConfPtrOutput) PresetCanaryHenan() ErEnvConfPresetCanaryHenanPtrOutput {
 	return o.ApplyT(func(v *ErEnvConf) *ErEnvConfPresetCanaryHenan {
 		if v == nil {
@@ -823,7 +823,7 @@ func (o ErEnvConfPtrOutput) PresetCanaryHenan() ErEnvConfPresetCanaryHenanPtrOut
 	}).(ErEnvConfPresetCanaryHenanPtrOutput)
 }
 
-// The configuration of a presetCanaryHongKong environment. See `staging` below.
+// The configuration of a presetCanaryHongKong environment. See `presetCanaryHongKong` below.
 func (o ErEnvConfPtrOutput) PresetCanaryHongKong() ErEnvConfPresetCanaryHongKongPtrOutput {
 	return o.ApplyT(func(v *ErEnvConf) *ErEnvConfPresetCanaryHongKong {
 		if v == nil {
@@ -833,7 +833,7 @@ func (o ErEnvConfPtrOutput) PresetCanaryHongKong() ErEnvConfPresetCanaryHongKong
 	}).(ErEnvConfPresetCanaryHongKongPtrOutput)
 }
 
-// The configuration of a presetCanaryHubei environment. See `staging` below.
+// The configuration of a presetCanaryHubei environment. See `presetCanaryHubei` below.
 func (o ErEnvConfPtrOutput) PresetCanaryHubei() ErEnvConfPresetCanaryHubeiPtrOutput {
 	return o.ApplyT(func(v *ErEnvConf) *ErEnvConfPresetCanaryHubei {
 		if v == nil {
@@ -843,7 +843,7 @@ func (o ErEnvConfPtrOutput) PresetCanaryHubei() ErEnvConfPresetCanaryHubeiPtrOut
 	}).(ErEnvConfPresetCanaryHubeiPtrOutput)
 }
 
-// The configuration of a presetCanaryHunan environment. See `staging` below.
+// The configuration of a presetCanaryHunan environment. See `presetCanaryHunan` below.
 func (o ErEnvConfPtrOutput) PresetCanaryHunan() ErEnvConfPresetCanaryHunanPtrOutput {
 	return o.ApplyT(func(v *ErEnvConf) *ErEnvConfPresetCanaryHunan {
 		if v == nil {
@@ -853,7 +853,7 @@ func (o ErEnvConfPtrOutput) PresetCanaryHunan() ErEnvConfPresetCanaryHunanPtrOut
 	}).(ErEnvConfPresetCanaryHunanPtrOutput)
 }
 
-// The configuration of a presetCanaryJiangsu environment. See `staging` below.
+// The configuration of a presetCanaryJiangsu environment. See `presetCanaryJiangsu` below.
 func (o ErEnvConfPtrOutput) PresetCanaryJiangsu() ErEnvConfPresetCanaryJiangsuPtrOutput {
 	return o.ApplyT(func(v *ErEnvConf) *ErEnvConfPresetCanaryJiangsu {
 		if v == nil {
@@ -863,7 +863,7 @@ func (o ErEnvConfPtrOutput) PresetCanaryJiangsu() ErEnvConfPresetCanaryJiangsuPt
 	}).(ErEnvConfPresetCanaryJiangsuPtrOutput)
 }
 
-// The configuration of a presetCanaryJiangxi environment. See `staging` below.
+// The configuration of a presetCanaryJiangxi environment. See `presetCanaryJiangxi` below.
 func (o ErEnvConfPtrOutput) PresetCanaryJiangxi() ErEnvConfPresetCanaryJiangxiPtrOutput {
 	return o.ApplyT(func(v *ErEnvConf) *ErEnvConfPresetCanaryJiangxi {
 		if v == nil {
@@ -873,7 +873,7 @@ func (o ErEnvConfPtrOutput) PresetCanaryJiangxi() ErEnvConfPresetCanaryJiangxiPt
 	}).(ErEnvConfPresetCanaryJiangxiPtrOutput)
 }
 
-// The configuration of a presetCanaryJilin environment. See `staging` below.
+// The configuration of a presetCanaryJilin environment. See `presetCanaryJilin` below.
 func (o ErEnvConfPtrOutput) PresetCanaryJilin() ErEnvConfPresetCanaryJilinPtrOutput {
 	return o.ApplyT(func(v *ErEnvConf) *ErEnvConfPresetCanaryJilin {
 		if v == nil {
@@ -883,7 +883,7 @@ func (o ErEnvConfPtrOutput) PresetCanaryJilin() ErEnvConfPresetCanaryJilinPtrOut
 	}).(ErEnvConfPresetCanaryJilinPtrOutput)
 }
 
-// The configuration of a presetCanaryLiaoning environment. See `staging` below.
+// The configuration of a presetCanaryLiaoning environment. See `presetCanaryLiaoning` below.
 func (o ErEnvConfPtrOutput) PresetCanaryLiaoning() ErEnvConfPresetCanaryLiaoningPtrOutput {
 	return o.ApplyT(func(v *ErEnvConf) *ErEnvConfPresetCanaryLiaoning {
 		if v == nil {
@@ -893,7 +893,7 @@ func (o ErEnvConfPtrOutput) PresetCanaryLiaoning() ErEnvConfPresetCanaryLiaoning
 	}).(ErEnvConfPresetCanaryLiaoningPtrOutput)
 }
 
-// The configuration of a presetCanaryMacau environment. See `staging` below.
+// The configuration of a presetCanaryMacau environment. See `presetCanaryMacau` below.
 func (o ErEnvConfPtrOutput) PresetCanaryMacau() ErEnvConfPresetCanaryMacauPtrOutput {
 	return o.ApplyT(func(v *ErEnvConf) *ErEnvConfPresetCanaryMacau {
 		if v == nil {
@@ -903,7 +903,7 @@ func (o ErEnvConfPtrOutput) PresetCanaryMacau() ErEnvConfPresetCanaryMacauPtrOut
 	}).(ErEnvConfPresetCanaryMacauPtrOutput)
 }
 
-// The configuration of a presetCanaryNeimenggu environment. See `staging` below.
+// The configuration of a presetCanaryNeimenggu environment. See `presetCanaryNeimenggu` below.
 func (o ErEnvConfPtrOutput) PresetCanaryNeimenggu() ErEnvConfPresetCanaryNeimengguPtrOutput {
 	return o.ApplyT(func(v *ErEnvConf) *ErEnvConfPresetCanaryNeimenggu {
 		if v == nil {
@@ -913,7 +913,7 @@ func (o ErEnvConfPtrOutput) PresetCanaryNeimenggu() ErEnvConfPresetCanaryNeimeng
 	}).(ErEnvConfPresetCanaryNeimengguPtrOutput)
 }
 
-// The configuration of a presetCanaryNingxia environment. See `staging` below.
+// The configuration of a presetCanaryNingxia environment. See `presetCanaryNingxia` below.
 func (o ErEnvConfPtrOutput) PresetCanaryNingxia() ErEnvConfPresetCanaryNingxiaPtrOutput {
 	return o.ApplyT(func(v *ErEnvConf) *ErEnvConfPresetCanaryNingxia {
 		if v == nil {
@@ -923,7 +923,7 @@ func (o ErEnvConfPtrOutput) PresetCanaryNingxia() ErEnvConfPresetCanaryNingxiaPt
 	}).(ErEnvConfPresetCanaryNingxiaPtrOutput)
 }
 
-// The configuration of a presetCanaryOverseas environment. See `staging` below.
+// The configuration of a presetCanaryOverseas environment. See `presetCanaryOverseas` below.
 func (o ErEnvConfPtrOutput) PresetCanaryOverseas() ErEnvConfPresetCanaryOverseasPtrOutput {
 	return o.ApplyT(func(v *ErEnvConf) *ErEnvConfPresetCanaryOverseas {
 		if v == nil {
@@ -933,7 +933,7 @@ func (o ErEnvConfPtrOutput) PresetCanaryOverseas() ErEnvConfPresetCanaryOverseas
 	}).(ErEnvConfPresetCanaryOverseasPtrOutput)
 }
 
-// The configuration of a presetCanaryQinghai environment. See `staging` below.
+// The configuration of a presetCanaryQinghai environment. See `presetCanaryQinghai` below.
 func (o ErEnvConfPtrOutput) PresetCanaryQinghai() ErEnvConfPresetCanaryQinghaiPtrOutput {
 	return o.ApplyT(func(v *ErEnvConf) *ErEnvConfPresetCanaryQinghai {
 		if v == nil {
@@ -943,7 +943,7 @@ func (o ErEnvConfPtrOutput) PresetCanaryQinghai() ErEnvConfPresetCanaryQinghaiPt
 	}).(ErEnvConfPresetCanaryQinghaiPtrOutput)
 }
 
-// The configuration of a presetCanaryShaanxi environment. See `staging` below.
+// The configuration of a presetCanaryShaanxi environment. See `presetCanaryShaanxi` below.
 func (o ErEnvConfPtrOutput) PresetCanaryShaanxi() ErEnvConfPresetCanaryShaanxiPtrOutput {
 	return o.ApplyT(func(v *ErEnvConf) *ErEnvConfPresetCanaryShaanxi {
 		if v == nil {
@@ -953,7 +953,7 @@ func (o ErEnvConfPtrOutput) PresetCanaryShaanxi() ErEnvConfPresetCanaryShaanxiPt
 	}).(ErEnvConfPresetCanaryShaanxiPtrOutput)
 }
 
-// The configuration of a presetCanaryShandong environment. See `staging` below.
+// The configuration of a presetCanaryShandong environment. See `presetCanaryShandong` below.
 func (o ErEnvConfPtrOutput) PresetCanaryShandong() ErEnvConfPresetCanaryShandongPtrOutput {
 	return o.ApplyT(func(v *ErEnvConf) *ErEnvConfPresetCanaryShandong {
 		if v == nil {
@@ -963,7 +963,7 @@ func (o ErEnvConfPtrOutput) PresetCanaryShandong() ErEnvConfPresetCanaryShandong
 	}).(ErEnvConfPresetCanaryShandongPtrOutput)
 }
 
-// The configuration of a presetCanaryShanghai environment. See `staging` below.
+// The configuration of a presetCanaryShanghai environment. See `presetCanaryShanghai` below.
 func (o ErEnvConfPtrOutput) PresetCanaryShanghai() ErEnvConfPresetCanaryShanghaiPtrOutput {
 	return o.ApplyT(func(v *ErEnvConf) *ErEnvConfPresetCanaryShanghai {
 		if v == nil {
@@ -973,7 +973,7 @@ func (o ErEnvConfPtrOutput) PresetCanaryShanghai() ErEnvConfPresetCanaryShanghai
 	}).(ErEnvConfPresetCanaryShanghaiPtrOutput)
 }
 
-// The configuration of a presetCanaryShanxi environment. See `staging` below.
+// The configuration of a presetCanaryShanxi environment. See `presetCanaryShanxi` below.
 func (o ErEnvConfPtrOutput) PresetCanaryShanxi() ErEnvConfPresetCanaryShanxiPtrOutput {
 	return o.ApplyT(func(v *ErEnvConf) *ErEnvConfPresetCanaryShanxi {
 		if v == nil {
@@ -983,7 +983,7 @@ func (o ErEnvConfPtrOutput) PresetCanaryShanxi() ErEnvConfPresetCanaryShanxiPtrO
 	}).(ErEnvConfPresetCanaryShanxiPtrOutput)
 }
 
-// The configuration of a presetCanarySichuan environment. See `staging` below.
+// The configuration of a presetCanarySichuan environment. See `presetCanarySichuan` below.
 func (o ErEnvConfPtrOutput) PresetCanarySichuan() ErEnvConfPresetCanarySichuanPtrOutput {
 	return o.ApplyT(func(v *ErEnvConf) *ErEnvConfPresetCanarySichuan {
 		if v == nil {
@@ -993,7 +993,7 @@ func (o ErEnvConfPtrOutput) PresetCanarySichuan() ErEnvConfPresetCanarySichuanPt
 	}).(ErEnvConfPresetCanarySichuanPtrOutput)
 }
 
-// The configuration of a presetCanaryTaiwan environment. See `staging` below.
+// The configuration of a presetCanaryTaiwan environment. See `presetCanaryTaiwan` below.
 func (o ErEnvConfPtrOutput) PresetCanaryTaiwan() ErEnvConfPresetCanaryTaiwanPtrOutput {
 	return o.ApplyT(func(v *ErEnvConf) *ErEnvConfPresetCanaryTaiwan {
 		if v == nil {
@@ -1003,7 +1003,7 @@ func (o ErEnvConfPtrOutput) PresetCanaryTaiwan() ErEnvConfPresetCanaryTaiwanPtrO
 	}).(ErEnvConfPresetCanaryTaiwanPtrOutput)
 }
 
-// The configuration of a presetCanaryTianjin environment. See `staging` below.
+// The configuration of a presetCanaryTianjin environment. See `presetCanaryTianjin` below.
 func (o ErEnvConfPtrOutput) PresetCanaryTianjin() ErEnvConfPresetCanaryTianjinPtrOutput {
 	return o.ApplyT(func(v *ErEnvConf) *ErEnvConfPresetCanaryTianjin {
 		if v == nil {
@@ -1013,7 +1013,7 @@ func (o ErEnvConfPtrOutput) PresetCanaryTianjin() ErEnvConfPresetCanaryTianjinPt
 	}).(ErEnvConfPresetCanaryTianjinPtrOutput)
 }
 
-// The configuration of a presetCanaryXinjiang environment. See `staging` below.
+// The configuration of a presetCanaryXinjiang environment. See `presetCanaryXinjiang` below.
 func (o ErEnvConfPtrOutput) PresetCanaryXinjiang() ErEnvConfPresetCanaryXinjiangPtrOutput {
 	return o.ApplyT(func(v *ErEnvConf) *ErEnvConfPresetCanaryXinjiang {
 		if v == nil {
@@ -1023,7 +1023,7 @@ func (o ErEnvConfPtrOutput) PresetCanaryXinjiang() ErEnvConfPresetCanaryXinjiang
 	}).(ErEnvConfPresetCanaryXinjiangPtrOutput)
 }
 
-// The configuration of a presetCanaryXizang environment. See `staging` below.
+// The configuration of a presetCanaryXizang environment. See `presetCanaryXizang` below.
 func (o ErEnvConfPtrOutput) PresetCanaryXizang() ErEnvConfPresetCanaryXizangPtrOutput {
 	return o.ApplyT(func(v *ErEnvConf) *ErEnvConfPresetCanaryXizang {
 		if v == nil {
@@ -1033,7 +1033,7 @@ func (o ErEnvConfPtrOutput) PresetCanaryXizang() ErEnvConfPresetCanaryXizangPtrO
 	}).(ErEnvConfPresetCanaryXizangPtrOutput)
 }
 
-// The configuration of a presetCanaryYunnan environment. See `staging` below.
+// The configuration of a presetCanaryYunnan environment. See `presetCanaryYunnan` below.
 func (o ErEnvConfPtrOutput) PresetCanaryYunnan() ErEnvConfPresetCanaryYunnanPtrOutput {
 	return o.ApplyT(func(v *ErEnvConf) *ErEnvConfPresetCanaryYunnan {
 		if v == nil {
@@ -1043,7 +1043,7 @@ func (o ErEnvConfPtrOutput) PresetCanaryYunnan() ErEnvConfPresetCanaryYunnanPtrO
 	}).(ErEnvConfPresetCanaryYunnanPtrOutput)
 }
 
-// The configuration of a presetCanaryZhejiang environment. See `staging` below.
+// The configuration of a presetCanaryZhejiang environment. See `presetCanaryZhejiang` below.
 func (o ErEnvConfPtrOutput) PresetCanaryZhejiang() ErEnvConfPresetCanaryZhejiangPtrOutput {
 	return o.ApplyT(func(v *ErEnvConf) *ErEnvConfPresetCanaryZhejiang {
 		if v == nil {
@@ -1053,7 +1053,7 @@ func (o ErEnvConfPtrOutput) PresetCanaryZhejiang() ErEnvConfPresetCanaryZhejiang
 	}).(ErEnvConfPresetCanaryZhejiangPtrOutput)
 }
 
-// The configuration of a production environment. See `staging` below.
+// The configuration of a production environment. See `production` below.
 func (o ErEnvConfPtrOutput) Production() ErEnvConfProductionPtrOutput {
 	return o.ApplyT(func(v *ErEnvConf) *ErEnvConfProduction {
 		if v == nil {
@@ -7555,7 +7555,7 @@ type IpaDomainSource struct {
 	Port int `pulumi:"port"`
 	// The priority of the origin server. Valid values: `20` and `30`. Default value: `20`. A value of 20 specifies that the origin is a primary origin. A value of 30 specifies that the origin is a secondary origin.
 	Priority string `pulumi:"priority"`
-	// The type of the origin server. Valid values: `ipaddr`, `domain`, `oss`.
+	// The type of the origin server. Valid values: `domain`, `ipaddr`.
 	Type string `pulumi:"type"`
 	// The weight of the origin server. You must specify a value that is less than `100`. Default value: `10`.
 	Weight int `pulumi:"weight"`
@@ -7579,7 +7579,7 @@ type IpaDomainSourceArgs struct {
 	Port pulumi.IntInput `pulumi:"port"`
 	// The priority of the origin server. Valid values: `20` and `30`. Default value: `20`. A value of 20 specifies that the origin is a primary origin. A value of 30 specifies that the origin is a secondary origin.
 	Priority pulumi.StringInput `pulumi:"priority"`
-	// The type of the origin server. Valid values: `ipaddr`, `domain`, `oss`.
+	// The type of the origin server. Valid values: `domain`, `ipaddr`.
 	Type pulumi.StringInput `pulumi:"type"`
 	// The weight of the origin server. You must specify a value that is less than `100`. Default value: `10`.
 	Weight pulumi.IntInput `pulumi:"weight"`
@@ -7651,7 +7651,7 @@ func (o IpaDomainSourceOutput) Priority() pulumi.StringOutput {
 	return o.ApplyT(func(v IpaDomainSource) string { return v.Priority }).(pulumi.StringOutput)
 }
 
-// The type of the origin server. Valid values: `ipaddr`, `domain`, `oss`.
+// The type of the origin server. Valid values: `domain`, `ipaddr`.
 func (o IpaDomainSourceOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v IpaDomainSource) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -7812,11 +7812,11 @@ type WafRuleRateLimit struct {
 	Status *WafRuleRateLimitStatus `pulumi:"status"`
 	// The subfield of the target field. If you set `target` to `Header`, `Query String Parameter`, or `Cookie Name`, you must configure `subKey`.
 	SubKey *string `pulumi:"subKey"`
-	// The statistical field for frequency control. Currently, `IP`, `Header`, `Query String Parameter`, `Cookie Name`, `Session` is supported.
+	// The statistical field for frequency control. Currently, `IP`, `Header`, `Query String Parameter`, `Cookie Name`, `Session` is supported. Valid values: `IP`, `Header`, `Query String Parameter`, `Cookie Name`, `Session`.
 	Target *string `pulumi:"target"`
-	// The trigger threshold of rate limiting. Valid values: 2 to 500000. Unit: requests.
+	// The trigger threshold of rate limiting. Valid values: `2` to `500000`. Unit: requests.
 	Threshold *int `pulumi:"threshold"`
-	// The validity period of the blacklist. Valid values: 60 to 86400. Unit: seconds.
+	// The validity period of the blacklist. Valid values: `60` to `86400`. Unit: seconds.
 	Ttl *int `pulumi:"ttl"`
 }
 
@@ -7838,11 +7838,11 @@ type WafRuleRateLimitArgs struct {
 	Status WafRuleRateLimitStatusPtrInput `pulumi:"status"`
 	// The subfield of the target field. If you set `target` to `Header`, `Query String Parameter`, or `Cookie Name`, you must configure `subKey`.
 	SubKey pulumi.StringPtrInput `pulumi:"subKey"`
-	// The statistical field for frequency control. Currently, `IP`, `Header`, `Query String Parameter`, `Cookie Name`, `Session` is supported.
+	// The statistical field for frequency control. Currently, `IP`, `Header`, `Query String Parameter`, `Cookie Name`, `Session` is supported. Valid values: `IP`, `Header`, `Query String Parameter`, `Cookie Name`, `Session`.
 	Target pulumi.StringPtrInput `pulumi:"target"`
-	// The trigger threshold of rate limiting. Valid values: 2 to 500000. Unit: requests.
+	// The trigger threshold of rate limiting. Valid values: `2` to `500000`. Unit: requests.
 	Threshold pulumi.IntPtrInput `pulumi:"threshold"`
-	// The validity period of the blacklist. Valid values: 60 to 86400. Unit: seconds.
+	// The validity period of the blacklist. Valid values: `60` to `86400`. Unit: seconds.
 	Ttl pulumi.IntPtrInput `pulumi:"ttl"`
 }
 
@@ -7938,17 +7938,17 @@ func (o WafRuleRateLimitOutput) SubKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v WafRuleRateLimit) *string { return v.SubKey }).(pulumi.StringPtrOutput)
 }
 
-// The statistical field for frequency control. Currently, `IP`, `Header`, `Query String Parameter`, `Cookie Name`, `Session` is supported.
+// The statistical field for frequency control. Currently, `IP`, `Header`, `Query String Parameter`, `Cookie Name`, `Session` is supported. Valid values: `IP`, `Header`, `Query String Parameter`, `Cookie Name`, `Session`.
 func (o WafRuleRateLimitOutput) Target() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v WafRuleRateLimit) *string { return v.Target }).(pulumi.StringPtrOutput)
 }
 
-// The trigger threshold of rate limiting. Valid values: 2 to 500000. Unit: requests.
+// The trigger threshold of rate limiting. Valid values: `2` to `500000`. Unit: requests.
 func (o WafRuleRateLimitOutput) Threshold() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v WafRuleRateLimit) *int { return v.Threshold }).(pulumi.IntPtrOutput)
 }
 
-// The validity period of the blacklist. Valid values: 60 to 86400. Unit: seconds.
+// The validity period of the blacklist. Valid values: `60` to `86400`. Unit: seconds.
 func (o WafRuleRateLimitOutput) Ttl() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v WafRuleRateLimit) *int { return v.Ttl }).(pulumi.IntPtrOutput)
 }
@@ -8007,7 +8007,7 @@ func (o WafRuleRateLimitPtrOutput) SubKey() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// The statistical field for frequency control. Currently, `IP`, `Header`, `Query String Parameter`, `Cookie Name`, `Session` is supported.
+// The statistical field for frequency control. Currently, `IP`, `Header`, `Query String Parameter`, `Cookie Name`, `Session` is supported. Valid values: `IP`, `Header`, `Query String Parameter`, `Cookie Name`, `Session`.
 func (o WafRuleRateLimitPtrOutput) Target() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *WafRuleRateLimit) *string {
 		if v == nil {
@@ -8017,7 +8017,7 @@ func (o WafRuleRateLimitPtrOutput) Target() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// The trigger threshold of rate limiting. Valid values: 2 to 500000. Unit: requests.
+// The trigger threshold of rate limiting. Valid values: `2` to `500000`. Unit: requests.
 func (o WafRuleRateLimitPtrOutput) Threshold() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *WafRuleRateLimit) *int {
 		if v == nil {
@@ -8027,7 +8027,7 @@ func (o WafRuleRateLimitPtrOutput) Threshold() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// The validity period of the blacklist. Valid values: 60 to 86400. Unit: seconds.
+// The validity period of the blacklist. Valid values: `60` to `86400`. Unit: seconds.
 func (o WafRuleRateLimitPtrOutput) Ttl() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *WafRuleRateLimit) *int {
 		if v == nil {
@@ -8040,9 +8040,9 @@ func (o WafRuleRateLimitPtrOutput) Ttl() pulumi.IntPtrOutput {
 type WafRuleRateLimitStatus struct {
 	// The HTTP status code returned.
 	Code *string `pulumi:"code"`
-	// The number of times that the HTTP status code that was returned. Valid values: 2 to 50000. You can configure only one of the `ratio` and `count` fields.
+	// The number of times that the HTTP status code that was returned. Valid values: `2` to `50000`. You can configure only one of the `ratio` and `count` fields.
 	Count *int `pulumi:"count"`
-	// The percentage of HTTP status codes. Valid values: 1 to 100. You can configure only one of the `ratio` and `count` fields.
+	// The percentage of HTTP status codes. Valid values: `1` to `100`. You can configure only one of the `ratio` and `count` fields.
 	Ratio *int `pulumi:"ratio"`
 }
 
@@ -8060,9 +8060,9 @@ type WafRuleRateLimitStatusInput interface {
 type WafRuleRateLimitStatusArgs struct {
 	// The HTTP status code returned.
 	Code pulumi.StringPtrInput `pulumi:"code"`
-	// The number of times that the HTTP status code that was returned. Valid values: 2 to 50000. You can configure only one of the `ratio` and `count` fields.
+	// The number of times that the HTTP status code that was returned. Valid values: `2` to `50000`. You can configure only one of the `ratio` and `count` fields.
 	Count pulumi.IntPtrInput `pulumi:"count"`
-	// The percentage of HTTP status codes. Valid values: 1 to 100. You can configure only one of the `ratio` and `count` fields.
+	// The percentage of HTTP status codes. Valid values: `1` to `100`. You can configure only one of the `ratio` and `count` fields.
 	Ratio pulumi.IntPtrInput `pulumi:"ratio"`
 }
 
@@ -8148,12 +8148,12 @@ func (o WafRuleRateLimitStatusOutput) Code() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v WafRuleRateLimitStatus) *string { return v.Code }).(pulumi.StringPtrOutput)
 }
 
-// The number of times that the HTTP status code that was returned. Valid values: 2 to 50000. You can configure only one of the `ratio` and `count` fields.
+// The number of times that the HTTP status code that was returned. Valid values: `2` to `50000`. You can configure only one of the `ratio` and `count` fields.
 func (o WafRuleRateLimitStatusOutput) Count() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v WafRuleRateLimitStatus) *int { return v.Count }).(pulumi.IntPtrOutput)
 }
 
-// The percentage of HTTP status codes. Valid values: 1 to 100. You can configure only one of the `ratio` and `count` fields.
+// The percentage of HTTP status codes. Valid values: `1` to `100`. You can configure only one of the `ratio` and `count` fields.
 func (o WafRuleRateLimitStatusOutput) Ratio() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v WafRuleRateLimitStatus) *int { return v.Ratio }).(pulumi.IntPtrOutput)
 }
@@ -8192,7 +8192,7 @@ func (o WafRuleRateLimitStatusPtrOutput) Code() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// The number of times that the HTTP status code that was returned. Valid values: 2 to 50000. You can configure only one of the `ratio` and `count` fields.
+// The number of times that the HTTP status code that was returned. Valid values: `2` to `50000`. You can configure only one of the `ratio` and `count` fields.
 func (o WafRuleRateLimitStatusPtrOutput) Count() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *WafRuleRateLimitStatus) *int {
 		if v == nil {
@@ -8202,7 +8202,7 @@ func (o WafRuleRateLimitStatusPtrOutput) Count() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// The percentage of HTTP status codes. Valid values: 1 to 100. You can configure only one of the `ratio` and `count` fields.
+// The percentage of HTTP status codes. Valid values: `1` to `100`. You can configure only one of the `ratio` and `count` fields.
 func (o WafRuleRateLimitStatusPtrOutput) Ratio() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *WafRuleRateLimitStatus) *int {
 		if v == nil {
@@ -8213,29 +8213,29 @@ func (o WafRuleRateLimitStatusPtrOutput) Ratio() pulumi.IntPtrOutput {
 }
 
 type GetDomainsDomain struct {
-	// Indicates the name of the certificate.
+	// (String) Indicates the name of the certificate.
 	CertName string `pulumi:"certName"`
-	// The canonical name (CNAME) of the accelerated domain.
+	// (String) The canonical name (CNAME) of the accelerated domain.
 	Cname string `pulumi:"cname"`
-	// The reason that causes the review failure.
+	// (String) The reason that causes the review failure.
 	Description string `pulumi:"description"`
-	// The name of the DCDN Domain.
+	// (String) The name of the DCDN Domain.
 	DomainName string `pulumi:"domainName"`
-	// The time when the accelerated domain was last modified.
+	// (String) The time when the accelerated domain was last modified.
 	GmtModified string `pulumi:"gmtModified"`
-	// The ID of the DCDN Domain.
+	// (String) The ID of the DCDN Domain.
 	Id string `pulumi:"id"`
 	// The ID of the resource group.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// The acceleration region.
+	// (String) The acceleration region.
 	Scope string `pulumi:"scope"`
 	// The origin information.
 	Sources []GetDomainsDomainSource `pulumi:"sources"`
-	// Indicates whether the SSL certificate is enabled.
+	// (String) Indicates whether the SSL certificate is enabled.
 	SslProtocol string `pulumi:"sslProtocol"`
-	// Indicates the public key of the certificate.
+	// (String) Indicates the public key of the certificate.
 	SslPub string `pulumi:"sslPub"`
-	// The status of DCDN Domain.
+	// The status of DCDN Domain. Valid values: `checkFailed`, `checking`, `configureFailed`, `configuring`, `offline`, `online`.
 	Status string `pulumi:"status"`
 }
 
@@ -8251,29 +8251,29 @@ type GetDomainsDomainInput interface {
 }
 
 type GetDomainsDomainArgs struct {
-	// Indicates the name of the certificate.
+	// (String) Indicates the name of the certificate.
 	CertName pulumi.StringInput `pulumi:"certName"`
-	// The canonical name (CNAME) of the accelerated domain.
+	// (String) The canonical name (CNAME) of the accelerated domain.
 	Cname pulumi.StringInput `pulumi:"cname"`
-	// The reason that causes the review failure.
+	// (String) The reason that causes the review failure.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The name of the DCDN Domain.
+	// (String) The name of the DCDN Domain.
 	DomainName pulumi.StringInput `pulumi:"domainName"`
-	// The time when the accelerated domain was last modified.
+	// (String) The time when the accelerated domain was last modified.
 	GmtModified pulumi.StringInput `pulumi:"gmtModified"`
-	// The ID of the DCDN Domain.
+	// (String) The ID of the DCDN Domain.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// The acceleration region.
+	// (String) The acceleration region.
 	Scope pulumi.StringInput `pulumi:"scope"`
 	// The origin information.
 	Sources GetDomainsDomainSourceArrayInput `pulumi:"sources"`
-	// Indicates whether the SSL certificate is enabled.
+	// (String) Indicates whether the SSL certificate is enabled.
 	SslProtocol pulumi.StringInput `pulumi:"sslProtocol"`
-	// Indicates the public key of the certificate.
+	// (String) Indicates the public key of the certificate.
 	SslPub pulumi.StringInput `pulumi:"sslPub"`
-	// The status of DCDN Domain.
+	// The status of DCDN Domain. Valid values: `checkFailed`, `checking`, `configureFailed`, `configuring`, `offline`, `online`.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -8328,32 +8328,32 @@ func (o GetDomainsDomainOutput) ToGetDomainsDomainOutputWithContext(ctx context.
 	return o
 }
 
-// Indicates the name of the certificate.
+// (String) Indicates the name of the certificate.
 func (o GetDomainsDomainOutput) CertName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.CertName }).(pulumi.StringOutput)
 }
 
-// The canonical name (CNAME) of the accelerated domain.
+// (String) The canonical name (CNAME) of the accelerated domain.
 func (o GetDomainsDomainOutput) Cname() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.Cname }).(pulumi.StringOutput)
 }
 
-// The reason that causes the review failure.
+// (String) The reason that causes the review failure.
 func (o GetDomainsDomainOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The name of the DCDN Domain.
+// (String) The name of the DCDN Domain.
 func (o GetDomainsDomainOutput) DomainName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.DomainName }).(pulumi.StringOutput)
 }
 
-// The time when the accelerated domain was last modified.
+// (String) The time when the accelerated domain was last modified.
 func (o GetDomainsDomainOutput) GmtModified() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.GmtModified }).(pulumi.StringOutput)
 }
 
-// The ID of the DCDN Domain.
+// (String) The ID of the DCDN Domain.
 func (o GetDomainsDomainOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -8363,7 +8363,7 @@ func (o GetDomainsDomainOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The acceleration region.
+// (String) The acceleration region.
 func (o GetDomainsDomainOutput) Scope() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.Scope }).(pulumi.StringOutput)
 }
@@ -8373,17 +8373,17 @@ func (o GetDomainsDomainOutput) Sources() GetDomainsDomainSourceArrayOutput {
 	return o.ApplyT(func(v GetDomainsDomain) []GetDomainsDomainSource { return v.Sources }).(GetDomainsDomainSourceArrayOutput)
 }
 
-// Indicates whether the SSL certificate is enabled.
+// (String) Indicates whether the SSL certificate is enabled.
 func (o GetDomainsDomainOutput) SslProtocol() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.SslProtocol }).(pulumi.StringOutput)
 }
 
-// Indicates the public key of the certificate.
+// (String) Indicates the public key of the certificate.
 func (o GetDomainsDomainOutput) SslPub() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.SslPub }).(pulumi.StringOutput)
 }
 
-// The status of DCDN Domain.
+// The status of DCDN Domain. Valid values: `checkFailed`, `checking`, `configureFailed`, `configuring`, `offline`, `online`.
 func (o GetDomainsDomainOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -8409,17 +8409,17 @@ func (o GetDomainsDomainArrayOutput) Index(i pulumi.IntInput) GetDomainsDomainOu
 }
 
 type GetDomainsDomainSource struct {
-	// The origin address.
+	// (String) The origin address.
 	Content string `pulumi:"content"`
-	// The status of the origin.
+	// (String) The status of the origin.
 	Enabled string `pulumi:"enabled"`
-	// The port number.
+	// (Int) The port number.
 	Port int `pulumi:"port"`
-	// The priority of the origin if multiple origins are specified.
+	// (String) The priority of the origin if multiple origins are specified.
 	Priority string `pulumi:"priority"`
-	// The type of the origin. Valid values:
+	// (String) The type of the origin. Valid values:
 	Type string `pulumi:"type"`
-	// The weight of the origin if multiple origins are specified.
+	// (String) The weight of the origin if multiple origins are specified.
 	Weight string `pulumi:"weight"`
 }
 
@@ -8435,17 +8435,17 @@ type GetDomainsDomainSourceInput interface {
 }
 
 type GetDomainsDomainSourceArgs struct {
-	// The origin address.
+	// (String) The origin address.
 	Content pulumi.StringInput `pulumi:"content"`
-	// The status of the origin.
+	// (String) The status of the origin.
 	Enabled pulumi.StringInput `pulumi:"enabled"`
-	// The port number.
+	// (Int) The port number.
 	Port pulumi.IntInput `pulumi:"port"`
-	// The priority of the origin if multiple origins are specified.
+	// (String) The priority of the origin if multiple origins are specified.
 	Priority pulumi.StringInput `pulumi:"priority"`
-	// The type of the origin. Valid values:
+	// (String) The type of the origin. Valid values:
 	Type pulumi.StringInput `pulumi:"type"`
-	// The weight of the origin if multiple origins are specified.
+	// (String) The weight of the origin if multiple origins are specified.
 	Weight pulumi.StringInput `pulumi:"weight"`
 }
 
@@ -8500,32 +8500,32 @@ func (o GetDomainsDomainSourceOutput) ToGetDomainsDomainSourceOutputWithContext(
 	return o
 }
 
-// The origin address.
+// (String) The origin address.
 func (o GetDomainsDomainSourceOutput) Content() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomainSource) string { return v.Content }).(pulumi.StringOutput)
 }
 
-// The status of the origin.
+// (String) The status of the origin.
 func (o GetDomainsDomainSourceOutput) Enabled() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomainSource) string { return v.Enabled }).(pulumi.StringOutput)
 }
 
-// The port number.
+// (Int) The port number.
 func (o GetDomainsDomainSourceOutput) Port() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDomainsDomainSource) int { return v.Port }).(pulumi.IntOutput)
 }
 
-// The priority of the origin if multiple origins are specified.
+// (String) The priority of the origin if multiple origins are specified.
 func (o GetDomainsDomainSourceOutput) Priority() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomainSource) string { return v.Priority }).(pulumi.StringOutput)
 }
 
-// The type of the origin. Valid values:
+// (String) The type of the origin. Valid values:
 func (o GetDomainsDomainSourceOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomainSource) string { return v.Type }).(pulumi.StringOutput)
 }
 
-// The weight of the origin if multiple origins are specified.
+// (String) The weight of the origin if multiple origins are specified.
 func (o GetDomainsDomainSourceOutput) Weight() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomainSource) string { return v.Weight }).(pulumi.StringOutput)
 }
@@ -8551,27 +8551,27 @@ func (o GetDomainsDomainSourceArrayOutput) Index(i pulumi.IntInput) GetDomainsDo
 }
 
 type GetIpaDomainsDomain struct {
-	// CertName.
+	// (String) CertName.
 	CertName string `pulumi:"certName"`
-	// The CNAME assigned to the domain name.
+	// (String) The CNAME assigned to the domain name.
 	Cname string `pulumi:"cname"`
-	// The time when the accelerated domain name was created.
+	// (String) The time when the accelerated domain name was created.
 	CreateTime string `pulumi:"createTime"`
-	// The description.
+	// (String) The description.
 	Description string `pulumi:"description"`
 	// The name of the Domain.
 	DomainName string `pulumi:"domainName"`
-	// The ID of the Ipa Domain.
+	// (String) The ID of the Ipa Domain.
 	Id string `pulumi:"id"`
-	// The ID of the resource group.
+	// (String) The ID of the resource group.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// The accelerated region.
+	// (String) The accelerated region.
 	Scope string `pulumi:"scope"`
 	// The information about the origin server.
 	Sources []GetIpaDomainsDomainSource `pulumi:"sources"`
-	// Indicates whether the Security Socket Layer (SSL) certificate is enabled.
+	// (String) Indicates whether the Security Socket Layer (SSL) certificate is enabled.
 	SslProtocol string `pulumi:"sslProtocol"`
-	// Indicates the public key of the certificate if the HTTPS protocol is enabled.
+	// (String) Indicates the public key of the certificate if the HTTPS protocol is enabled.
 	SslPub string `pulumi:"sslPub"`
 	// The status of the accelerated domain name. Valid values: `checkFailed`, `checking`, `configureFailed`, `configuring`, `offline`, `online`.
 	Status string `pulumi:"status"`
@@ -8589,27 +8589,27 @@ type GetIpaDomainsDomainInput interface {
 }
 
 type GetIpaDomainsDomainArgs struct {
-	// CertName.
+	// (String) CertName.
 	CertName pulumi.StringInput `pulumi:"certName"`
-	// The CNAME assigned to the domain name.
+	// (String) The CNAME assigned to the domain name.
 	Cname pulumi.StringInput `pulumi:"cname"`
-	// The time when the accelerated domain name was created.
+	// (String) The time when the accelerated domain name was created.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The description.
+	// (String) The description.
 	Description pulumi.StringInput `pulumi:"description"`
 	// The name of the Domain.
 	DomainName pulumi.StringInput `pulumi:"domainName"`
-	// The ID of the Ipa Domain.
+	// (String) The ID of the Ipa Domain.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of the resource group.
+	// (String) The ID of the resource group.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// The accelerated region.
+	// (String) The accelerated region.
 	Scope pulumi.StringInput `pulumi:"scope"`
 	// The information about the origin server.
 	Sources GetIpaDomainsDomainSourceArrayInput `pulumi:"sources"`
-	// Indicates whether the Security Socket Layer (SSL) certificate is enabled.
+	// (String) Indicates whether the Security Socket Layer (SSL) certificate is enabled.
 	SslProtocol pulumi.StringInput `pulumi:"sslProtocol"`
-	// Indicates the public key of the certificate if the HTTPS protocol is enabled.
+	// (String) Indicates the public key of the certificate if the HTTPS protocol is enabled.
 	SslPub pulumi.StringInput `pulumi:"sslPub"`
 	// The status of the accelerated domain name. Valid values: `checkFailed`, `checking`, `configureFailed`, `configuring`, `offline`, `online`.
 	Status pulumi.StringInput `pulumi:"status"`
@@ -8666,22 +8666,22 @@ func (o GetIpaDomainsDomainOutput) ToGetIpaDomainsDomainOutputWithContext(ctx co
 	return o
 }
 
-// CertName.
+// (String) CertName.
 func (o GetIpaDomainsDomainOutput) CertName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpaDomainsDomain) string { return v.CertName }).(pulumi.StringOutput)
 }
 
-// The CNAME assigned to the domain name.
+// (String) The CNAME assigned to the domain name.
 func (o GetIpaDomainsDomainOutput) Cname() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpaDomainsDomain) string { return v.Cname }).(pulumi.StringOutput)
 }
 
-// The time when the accelerated domain name was created.
+// (String) The time when the accelerated domain name was created.
 func (o GetIpaDomainsDomainOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpaDomainsDomain) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The description.
+// (String) The description.
 func (o GetIpaDomainsDomainOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpaDomainsDomain) string { return v.Description }).(pulumi.StringOutput)
 }
@@ -8691,17 +8691,17 @@ func (o GetIpaDomainsDomainOutput) DomainName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpaDomainsDomain) string { return v.DomainName }).(pulumi.StringOutput)
 }
 
-// The ID of the Ipa Domain.
+// (String) The ID of the Ipa Domain.
 func (o GetIpaDomainsDomainOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpaDomainsDomain) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the resource group.
+// (String) The ID of the resource group.
 func (o GetIpaDomainsDomainOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpaDomainsDomain) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The accelerated region.
+// (String) The accelerated region.
 func (o GetIpaDomainsDomainOutput) Scope() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpaDomainsDomain) string { return v.Scope }).(pulumi.StringOutput)
 }
@@ -8711,12 +8711,12 @@ func (o GetIpaDomainsDomainOutput) Sources() GetIpaDomainsDomainSourceArrayOutpu
 	return o.ApplyT(func(v GetIpaDomainsDomain) []GetIpaDomainsDomainSource { return v.Sources }).(GetIpaDomainsDomainSourceArrayOutput)
 }
 
-// Indicates whether the Security Socket Layer (SSL) certificate is enabled.
+// (String) Indicates whether the Security Socket Layer (SSL) certificate is enabled.
 func (o GetIpaDomainsDomainOutput) SslProtocol() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpaDomainsDomain) string { return v.SslProtocol }).(pulumi.StringOutput)
 }
 
-// Indicates the public key of the certificate if the HTTPS protocol is enabled.
+// (String) Indicates the public key of the certificate if the HTTPS protocol is enabled.
 func (o GetIpaDomainsDomainOutput) SslPub() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpaDomainsDomain) string { return v.SslPub }).(pulumi.StringOutput)
 }
@@ -8747,15 +8747,15 @@ func (o GetIpaDomainsDomainArrayOutput) Index(i pulumi.IntInput) GetIpaDomainsDo
 }
 
 type GetIpaDomainsDomainSource struct {
-	// The address of the origin server.
+	// (String) The address of the origin server.
 	Content string `pulumi:"content"`
-	// The custom port.
+	// (Int) The custom port.
 	Port int `pulumi:"port"`
-	// The priority of the origin server if multiple origin servers are specified.
+	// (String) The priority of the origin server if multiple origin servers are specified.
 	Priority string `pulumi:"priority"`
-	// The type of the origin server.
+	// (String) The type of the origin server.
 	Type string `pulumi:"type"`
-	// The weight of the origin server if multiple origin servers are specified.
+	// (Int) The weight of the origin server if multiple origin servers are specified.
 	Weight int `pulumi:"weight"`
 }
 
@@ -8771,15 +8771,15 @@ type GetIpaDomainsDomainSourceInput interface {
 }
 
 type GetIpaDomainsDomainSourceArgs struct {
-	// The address of the origin server.
+	// (String) The address of the origin server.
 	Content pulumi.StringInput `pulumi:"content"`
-	// The custom port.
+	// (Int) The custom port.
 	Port pulumi.IntInput `pulumi:"port"`
-	// The priority of the origin server if multiple origin servers are specified.
+	// (String) The priority of the origin server if multiple origin servers are specified.
 	Priority pulumi.StringInput `pulumi:"priority"`
-	// The type of the origin server.
+	// (String) The type of the origin server.
 	Type pulumi.StringInput `pulumi:"type"`
-	// The weight of the origin server if multiple origin servers are specified.
+	// (Int) The weight of the origin server if multiple origin servers are specified.
 	Weight pulumi.IntInput `pulumi:"weight"`
 }
 
@@ -8834,27 +8834,27 @@ func (o GetIpaDomainsDomainSourceOutput) ToGetIpaDomainsDomainSourceOutputWithCo
 	return o
 }
 
-// The address of the origin server.
+// (String) The address of the origin server.
 func (o GetIpaDomainsDomainSourceOutput) Content() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpaDomainsDomainSource) string { return v.Content }).(pulumi.StringOutput)
 }
 
-// The custom port.
+// (Int) The custom port.
 func (o GetIpaDomainsDomainSourceOutput) Port() pulumi.IntOutput {
 	return o.ApplyT(func(v GetIpaDomainsDomainSource) int { return v.Port }).(pulumi.IntOutput)
 }
 
-// The priority of the origin server if multiple origin servers are specified.
+// (String) The priority of the origin server if multiple origin servers are specified.
 func (o GetIpaDomainsDomainSourceOutput) Priority() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpaDomainsDomainSource) string { return v.Priority }).(pulumi.StringOutput)
 }
 
-// The type of the origin server.
+// (String) The type of the origin server.
 func (o GetIpaDomainsDomainSourceOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpaDomainsDomainSource) string { return v.Type }).(pulumi.StringOutput)
 }
 
-// The weight of the origin server if multiple origin servers are specified.
+// (Int) The weight of the origin server if multiple origin servers are specified.
 func (o GetIpaDomainsDomainSourceOutput) Weight() pulumi.IntOutput {
 	return o.ApplyT(func(v GetIpaDomainsDomainSource) int { return v.Weight }).(pulumi.IntOutput)
 }
@@ -8880,13 +8880,13 @@ func (o GetIpaDomainsDomainSourceArrayOutput) Index(i pulumi.IntInput) GetIpaDom
 }
 
 type GetWafDomainsDomain struct {
-	// The client ip tag.
+	// (String) The client ip tag.
 	ClientIpTag string `pulumi:"clientIpTag"`
 	// Protection policy type.
 	DefenseScenes []GetWafDomainsDomainDefenseScene `pulumi:"defenseScenes"`
-	// The accelerated domain name.
+	// (String) The accelerated domain name.
 	DomainName string `pulumi:"domainName"`
-	// The ID of the Waf Domain.
+	// (String) The ID of the Waf Domain.
 	Id string `pulumi:"id"`
 }
 
@@ -8902,13 +8902,13 @@ type GetWafDomainsDomainInput interface {
 }
 
 type GetWafDomainsDomainArgs struct {
-	// The client ip tag.
+	// (String) The client ip tag.
 	ClientIpTag pulumi.StringInput `pulumi:"clientIpTag"`
 	// Protection policy type.
 	DefenseScenes GetWafDomainsDomainDefenseSceneArrayInput `pulumi:"defenseScenes"`
-	// The accelerated domain name.
+	// (String) The accelerated domain name.
 	DomainName pulumi.StringInput `pulumi:"domainName"`
-	// The ID of the Waf Domain.
+	// (String) The ID of the Waf Domain.
 	Id pulumi.StringInput `pulumi:"id"`
 }
 
@@ -8963,7 +8963,7 @@ func (o GetWafDomainsDomainOutput) ToGetWafDomainsDomainOutputWithContext(ctx co
 	return o
 }
 
-// The client ip tag.
+// (String) The client ip tag.
 func (o GetWafDomainsDomainOutput) ClientIpTag() pulumi.StringOutput {
 	return o.ApplyT(func(v GetWafDomainsDomain) string { return v.ClientIpTag }).(pulumi.StringOutput)
 }
@@ -8973,12 +8973,12 @@ func (o GetWafDomainsDomainOutput) DefenseScenes() GetWafDomainsDomainDefenseSce
 	return o.ApplyT(func(v GetWafDomainsDomain) []GetWafDomainsDomainDefenseScene { return v.DefenseScenes }).(GetWafDomainsDomainDefenseSceneArrayOutput)
 }
 
-// The accelerated domain name.
+// (String) The accelerated domain name.
 func (o GetWafDomainsDomainOutput) DomainName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetWafDomainsDomain) string { return v.DomainName }).(pulumi.StringOutput)
 }
 
-// The ID of the Waf Domain.
+// (String) The ID of the Waf Domain.
 func (o GetWafDomainsDomainOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetWafDomainsDomain) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -9004,9 +9004,9 @@ func (o GetWafDomainsDomainArrayOutput) Index(i pulumi.IntInput) GetWafDomainsDo
 }
 
 type GetWafDomainsDomainDefenseScene struct {
-	// The type of protection policy.
+	// (String) The type of protection policy.
 	DefenseScene string `pulumi:"defenseScene"`
-	// The protection policy ID.
+	// (String) The protection policy ID.
 	PolicyId string `pulumi:"policyId"`
 }
 
@@ -9022,9 +9022,9 @@ type GetWafDomainsDomainDefenseSceneInput interface {
 }
 
 type GetWafDomainsDomainDefenseSceneArgs struct {
-	// The type of protection policy.
+	// (String) The type of protection policy.
 	DefenseScene pulumi.StringInput `pulumi:"defenseScene"`
-	// The protection policy ID.
+	// (String) The protection policy ID.
 	PolicyId pulumi.StringInput `pulumi:"policyId"`
 }
 
@@ -9079,12 +9079,12 @@ func (o GetWafDomainsDomainDefenseSceneOutput) ToGetWafDomainsDomainDefenseScene
 	return o
 }
 
-// The type of protection policy.
+// (String) The type of protection policy.
 func (o GetWafDomainsDomainDefenseSceneOutput) DefenseScene() pulumi.StringOutput {
 	return o.ApplyT(func(v GetWafDomainsDomainDefenseScene) string { return v.DefenseScene }).(pulumi.StringOutput)
 }
 
-// The protection policy ID.
+// (String) The protection policy ID.
 func (o GetWafDomainsDomainDefenseSceneOutput) PolicyId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetWafDomainsDomainDefenseScene) string { return v.PolicyId }).(pulumi.StringOutput)
 }
@@ -9110,21 +9110,21 @@ func (o GetWafDomainsDomainDefenseSceneArrayOutput) Index(i pulumi.IntInput) Get
 }
 
 type GetWafPoliciesPolicy struct {
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	DcdnWafPolicyId string `pulumi:"dcdnWafPolicyId"`
-	// The type of protection policy.
+	// (String) The type of protection policy.
 	DefenseScene string `pulumi:"defenseScene"`
-	// The number of domain names that use this protection policy.
+	// (Int) The number of domain names that use this protection policy.
 	DomainCount int `pulumi:"domainCount"`
-	// The time when the protection policy was modified.
+	// (String) The time when the protection policy was modified.
 	GmtModified string `pulumi:"gmtModified"`
-	// The ID of the Waf Policy.
+	// (String) The ID of the Waf Policy.
 	Id string `pulumi:"id"`
-	// The name of the protection policy.
+	// (String) The name of the protection policy.
 	PolicyName string `pulumi:"policyName"`
-	// The type of the protection policy.
+	// (String) The type of the protection policy.
 	PolicyType string `pulumi:"policyType"`
-	// The number of protection rules in this protection policy.
+	// (String) The number of protection rules in this protection policy.
 	RuleCount string `pulumi:"ruleCount"`
 	// The status of the resource. Valid values: `on`, `off`.
 	Status string `pulumi:"status"`
@@ -9142,21 +9142,21 @@ type GetWafPoliciesPolicyInput interface {
 }
 
 type GetWafPoliciesPolicyArgs struct {
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	DcdnWafPolicyId pulumi.StringInput `pulumi:"dcdnWafPolicyId"`
-	// The type of protection policy.
+	// (String) The type of protection policy.
 	DefenseScene pulumi.StringInput `pulumi:"defenseScene"`
-	// The number of domain names that use this protection policy.
+	// (Int) The number of domain names that use this protection policy.
 	DomainCount pulumi.IntInput `pulumi:"domainCount"`
-	// The time when the protection policy was modified.
+	// (String) The time when the protection policy was modified.
 	GmtModified pulumi.StringInput `pulumi:"gmtModified"`
-	// The ID of the Waf Policy.
+	// (String) The ID of the Waf Policy.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The name of the protection policy.
+	// (String) The name of the protection policy.
 	PolicyName pulumi.StringInput `pulumi:"policyName"`
-	// The type of the protection policy.
+	// (String) The type of the protection policy.
 	PolicyType pulumi.StringInput `pulumi:"policyType"`
-	// The number of protection rules in this protection policy.
+	// (String) The number of protection rules in this protection policy.
 	RuleCount pulumi.StringInput `pulumi:"ruleCount"`
 	// The status of the resource. Valid values: `on`, `off`.
 	Status pulumi.StringInput `pulumi:"status"`
@@ -9213,42 +9213,42 @@ func (o GetWafPoliciesPolicyOutput) ToGetWafPoliciesPolicyOutputWithContext(ctx 
 	return o
 }
 
-// The first ID of the resource.
+// (String) The first ID of the resource.
 func (o GetWafPoliciesPolicyOutput) DcdnWafPolicyId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetWafPoliciesPolicy) string { return v.DcdnWafPolicyId }).(pulumi.StringOutput)
 }
 
-// The type of protection policy.
+// (String) The type of protection policy.
 func (o GetWafPoliciesPolicyOutput) DefenseScene() pulumi.StringOutput {
 	return o.ApplyT(func(v GetWafPoliciesPolicy) string { return v.DefenseScene }).(pulumi.StringOutput)
 }
 
-// The number of domain names that use this protection policy.
+// (Int) The number of domain names that use this protection policy.
 func (o GetWafPoliciesPolicyOutput) DomainCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetWafPoliciesPolicy) int { return v.DomainCount }).(pulumi.IntOutput)
 }
 
-// The time when the protection policy was modified.
+// (String) The time when the protection policy was modified.
 func (o GetWafPoliciesPolicyOutput) GmtModified() pulumi.StringOutput {
 	return o.ApplyT(func(v GetWafPoliciesPolicy) string { return v.GmtModified }).(pulumi.StringOutput)
 }
 
-// The ID of the Waf Policy.
+// (String) The ID of the Waf Policy.
 func (o GetWafPoliciesPolicyOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetWafPoliciesPolicy) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The name of the protection policy.
+// (String) The name of the protection policy.
 func (o GetWafPoliciesPolicyOutput) PolicyName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetWafPoliciesPolicy) string { return v.PolicyName }).(pulumi.StringOutput)
 }
 
-// The type of the protection policy.
+// (String) The type of the protection policy.
 func (o GetWafPoliciesPolicyOutput) PolicyType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetWafPoliciesPolicy) string { return v.PolicyType }).(pulumi.StringOutput)
 }
 
-// The number of protection rules in this protection policy.
+// (String) The number of protection rules in this protection policy.
 func (o GetWafPoliciesPolicyOutput) RuleCount() pulumi.StringOutput {
 	return o.ApplyT(func(v GetWafPoliciesPolicy) string { return v.RuleCount }).(pulumi.StringOutput)
 }
@@ -9279,43 +9279,43 @@ func (o GetWafPoliciesPolicyArrayOutput) Index(i pulumi.IntInput) GetWafPolicies
 }
 
 type GetWafRulesWafRule struct {
-	// Specifies the action of the rule.
+	// (String) Specifies the action of the rule.
 	Action string `pulumi:"action"`
-	// Whether to turn on Frequency Control, on/off
+	// (String) Whether to turn on Frequency Control, on/off
 	CcStatus string `pulumi:"ccStatus"`
-	// The blocked regions in the Chinese mainland, separated by commas (,).
+	// (String) The blocked regions in the Chinese mainland, separated by commas (,).
 	CnRegionList string `pulumi:"cnRegionList"`
 	// The trigger condition of the rule.
 	Conditions []GetWafRulesWafRuleCondition `pulumi:"conditions"`
-	// The type of protection policy. The following scenarios are supported:-waf_group:Web basic protection-custom_acl: Custom protection policy-whitelist: whitelist
+	// (String) The type of protection policy. The following scenarios are supported:-`wafGroup`:Web basic protection-`customAcl`: Custom protection policy-whitelist: whitelist
 	DefenseScene string `pulumi:"defenseScene"`
-	// The effective range of the frequency control blacklist.
+	// (String) The effective range of the frequency control blacklist.
 	Effect string `pulumi:"effect"`
-	// Revised the time. The date format is based on ISO8601 notation and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.
+	// (String) Revised the time. The date format is based on ISO8601 notation and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.
 	GmtModified string `pulumi:"gmtModified"`
-	// The ID of the Waf Rule.
+	// (String) The ID of the Waf Rule.
 	Id string `pulumi:"id"`
-	// The effective range of the frequency control blacklist.
+	// (String) The effective range of the frequency control blacklist.
 	OtherRegionList string `pulumi:"otherRegionList"`
-	// The protection policy ID.
+	// (String) The protection policy ID.
 	PolicyId string `pulumi:"policyId"`
 	// The rules of rate limiting.
 	RateLimits []GetWafRulesWafRuleRateLimit `pulumi:"rateLimits"`
-	// The regular expression.
+	// (List) The regular expression.
 	RegularRules []string `pulumi:"regularRules"`
-	// The type of the regular expression. If the value of the tags field contains waf_group, you can specify this field.
+	// (List) The type of the regular expression. If the value of the tags field contains `wafGroup`, you can specify this field.
 	RegularTypes []string `pulumi:"regularTypes"`
-	// Filter by IP address.
+	// (List) Filter by IP address.
 	RemoteAddrs []string `pulumi:"remoteAddrs"`
-	// The name of the protection rule.
+	// (String) The name of the protection rule.
 	RuleName string `pulumi:"ruleName"`
-	// List of protection scenarios
+	// (List) List of protection scenarios
 	Scenes []string `pulumi:"scenes"`
 	// The information about the HTTP status code.
 	Status string `pulumi:"status"`
-	// The id of the waf rule group.
+	// (String) The id of the waf rule group.
 	WafGroupIds string `pulumi:"wafGroupIds"`
-	// The first ID of the resource
+	// (String) The first ID of the resource
 	WafRuleId string `pulumi:"wafRuleId"`
 }
 
@@ -9331,43 +9331,43 @@ type GetWafRulesWafRuleInput interface {
 }
 
 type GetWafRulesWafRuleArgs struct {
-	// Specifies the action of the rule.
+	// (String) Specifies the action of the rule.
 	Action pulumi.StringInput `pulumi:"action"`
-	// Whether to turn on Frequency Control, on/off
+	// (String) Whether to turn on Frequency Control, on/off
 	CcStatus pulumi.StringInput `pulumi:"ccStatus"`
-	// The blocked regions in the Chinese mainland, separated by commas (,).
+	// (String) The blocked regions in the Chinese mainland, separated by commas (,).
 	CnRegionList pulumi.StringInput `pulumi:"cnRegionList"`
 	// The trigger condition of the rule.
 	Conditions GetWafRulesWafRuleConditionArrayInput `pulumi:"conditions"`
-	// The type of protection policy. The following scenarios are supported:-waf_group:Web basic protection-custom_acl: Custom protection policy-whitelist: whitelist
+	// (String) The type of protection policy. The following scenarios are supported:-`wafGroup`:Web basic protection-`customAcl`: Custom protection policy-whitelist: whitelist
 	DefenseScene pulumi.StringInput `pulumi:"defenseScene"`
-	// The effective range of the frequency control blacklist.
+	// (String) The effective range of the frequency control blacklist.
 	Effect pulumi.StringInput `pulumi:"effect"`
-	// Revised the time. The date format is based on ISO8601 notation and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.
+	// (String) Revised the time. The date format is based on ISO8601 notation and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.
 	GmtModified pulumi.StringInput `pulumi:"gmtModified"`
-	// The ID of the Waf Rule.
+	// (String) The ID of the Waf Rule.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The effective range of the frequency control blacklist.
+	// (String) The effective range of the frequency control blacklist.
 	OtherRegionList pulumi.StringInput `pulumi:"otherRegionList"`
-	// The protection policy ID.
+	// (String) The protection policy ID.
 	PolicyId pulumi.StringInput `pulumi:"policyId"`
 	// The rules of rate limiting.
 	RateLimits GetWafRulesWafRuleRateLimitArrayInput `pulumi:"rateLimits"`
-	// The regular expression.
+	// (List) The regular expression.
 	RegularRules pulumi.StringArrayInput `pulumi:"regularRules"`
-	// The type of the regular expression. If the value of the tags field contains waf_group, you can specify this field.
+	// (List) The type of the regular expression. If the value of the tags field contains `wafGroup`, you can specify this field.
 	RegularTypes pulumi.StringArrayInput `pulumi:"regularTypes"`
-	// Filter by IP address.
+	// (List) Filter by IP address.
 	RemoteAddrs pulumi.StringArrayInput `pulumi:"remoteAddrs"`
-	// The name of the protection rule.
+	// (String) The name of the protection rule.
 	RuleName pulumi.StringInput `pulumi:"ruleName"`
-	// List of protection scenarios
+	// (List) List of protection scenarios
 	Scenes pulumi.StringArrayInput `pulumi:"scenes"`
 	// The information about the HTTP status code.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The id of the waf rule group.
+	// (String) The id of the waf rule group.
 	WafGroupIds pulumi.StringInput `pulumi:"wafGroupIds"`
-	// The first ID of the resource
+	// (String) The first ID of the resource
 	WafRuleId pulumi.StringInput `pulumi:"wafRuleId"`
 }
 
@@ -9422,17 +9422,17 @@ func (o GetWafRulesWafRuleOutput) ToGetWafRulesWafRuleOutputWithContext(ctx cont
 	return o
 }
 
-// Specifies the action of the rule.
+// (String) Specifies the action of the rule.
 func (o GetWafRulesWafRuleOutput) Action() pulumi.StringOutput {
 	return o.ApplyT(func(v GetWafRulesWafRule) string { return v.Action }).(pulumi.StringOutput)
 }
 
-// Whether to turn on Frequency Control, on/off
+// (String) Whether to turn on Frequency Control, on/off
 func (o GetWafRulesWafRuleOutput) CcStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetWafRulesWafRule) string { return v.CcStatus }).(pulumi.StringOutput)
 }
 
-// The blocked regions in the Chinese mainland, separated by commas (,).
+// (String) The blocked regions in the Chinese mainland, separated by commas (,).
 func (o GetWafRulesWafRuleOutput) CnRegionList() pulumi.StringOutput {
 	return o.ApplyT(func(v GetWafRulesWafRule) string { return v.CnRegionList }).(pulumi.StringOutput)
 }
@@ -9442,32 +9442,32 @@ func (o GetWafRulesWafRuleOutput) Conditions() GetWafRulesWafRuleConditionArrayO
 	return o.ApplyT(func(v GetWafRulesWafRule) []GetWafRulesWafRuleCondition { return v.Conditions }).(GetWafRulesWafRuleConditionArrayOutput)
 }
 
-// The type of protection policy. The following scenarios are supported:-waf_group:Web basic protection-custom_acl: Custom protection policy-whitelist: whitelist
+// (String) The type of protection policy. The following scenarios are supported:-`wafGroup`:Web basic protection-`customAcl`: Custom protection policy-whitelist: whitelist
 func (o GetWafRulesWafRuleOutput) DefenseScene() pulumi.StringOutput {
 	return o.ApplyT(func(v GetWafRulesWafRule) string { return v.DefenseScene }).(pulumi.StringOutput)
 }
 
-// The effective range of the frequency control blacklist.
+// (String) The effective range of the frequency control blacklist.
 func (o GetWafRulesWafRuleOutput) Effect() pulumi.StringOutput {
 	return o.ApplyT(func(v GetWafRulesWafRule) string { return v.Effect }).(pulumi.StringOutput)
 }
 
-// Revised the time. The date format is based on ISO8601 notation and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.
+// (String) Revised the time. The date format is based on ISO8601 notation and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.
 func (o GetWafRulesWafRuleOutput) GmtModified() pulumi.StringOutput {
 	return o.ApplyT(func(v GetWafRulesWafRule) string { return v.GmtModified }).(pulumi.StringOutput)
 }
 
-// The ID of the Waf Rule.
+// (String) The ID of the Waf Rule.
 func (o GetWafRulesWafRuleOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetWafRulesWafRule) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The effective range of the frequency control blacklist.
+// (String) The effective range of the frequency control blacklist.
 func (o GetWafRulesWafRuleOutput) OtherRegionList() pulumi.StringOutput {
 	return o.ApplyT(func(v GetWafRulesWafRule) string { return v.OtherRegionList }).(pulumi.StringOutput)
 }
 
-// The protection policy ID.
+// (String) The protection policy ID.
 func (o GetWafRulesWafRuleOutput) PolicyId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetWafRulesWafRule) string { return v.PolicyId }).(pulumi.StringOutput)
 }
@@ -9477,27 +9477,27 @@ func (o GetWafRulesWafRuleOutput) RateLimits() GetWafRulesWafRuleRateLimitArrayO
 	return o.ApplyT(func(v GetWafRulesWafRule) []GetWafRulesWafRuleRateLimit { return v.RateLimits }).(GetWafRulesWafRuleRateLimitArrayOutput)
 }
 
-// The regular expression.
+// (List) The regular expression.
 func (o GetWafRulesWafRuleOutput) RegularRules() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetWafRulesWafRule) []string { return v.RegularRules }).(pulumi.StringArrayOutput)
 }
 
-// The type of the regular expression. If the value of the tags field contains waf_group, you can specify this field.
+// (List) The type of the regular expression. If the value of the tags field contains `wafGroup`, you can specify this field.
 func (o GetWafRulesWafRuleOutput) RegularTypes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetWafRulesWafRule) []string { return v.RegularTypes }).(pulumi.StringArrayOutput)
 }
 
-// Filter by IP address.
+// (List) Filter by IP address.
 func (o GetWafRulesWafRuleOutput) RemoteAddrs() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetWafRulesWafRule) []string { return v.RemoteAddrs }).(pulumi.StringArrayOutput)
 }
 
-// The name of the protection rule.
+// (String) The name of the protection rule.
 func (o GetWafRulesWafRuleOutput) RuleName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetWafRulesWafRule) string { return v.RuleName }).(pulumi.StringOutput)
 }
 
-// List of protection scenarios
+// (List) List of protection scenarios
 func (o GetWafRulesWafRuleOutput) Scenes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetWafRulesWafRule) []string { return v.Scenes }).(pulumi.StringArrayOutput)
 }
@@ -9507,12 +9507,12 @@ func (o GetWafRulesWafRuleOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetWafRulesWafRule) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The id of the waf rule group.
+// (String) The id of the waf rule group.
 func (o GetWafRulesWafRuleOutput) WafGroupIds() pulumi.StringOutput {
 	return o.ApplyT(func(v GetWafRulesWafRule) string { return v.WafGroupIds }).(pulumi.StringOutput)
 }
 
-// The first ID of the resource
+// (String) The first ID of the resource
 func (o GetWafRulesWafRuleOutput) WafRuleId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetWafRulesWafRule) string { return v.WafRuleId }).(pulumi.StringOutput)
 }
@@ -9538,13 +9538,13 @@ func (o GetWafRulesWafRuleArrayOutput) Index(i pulumi.IntInput) GetWafRulesWafRu
 }
 
 type GetWafRulesWafRuleCondition struct {
-	// The match field.
+	// (String) The match field.
 	Key string `pulumi:"key"`
-	// The logical symbol.
+	// (String) The logical symbol.
 	OpValue string `pulumi:"opValue"`
-	// The subfield of the target field.
+	// (String) The subfield of the target field.
 	SubKey string `pulumi:"subKey"`
-	// The match content. Separate multiple values with commas (,).
+	// (String) The match content. Separate multiple values with commas (,).
 	Values string `pulumi:"values"`
 }
 
@@ -9560,13 +9560,13 @@ type GetWafRulesWafRuleConditionInput interface {
 }
 
 type GetWafRulesWafRuleConditionArgs struct {
-	// The match field.
+	// (String) The match field.
 	Key pulumi.StringInput `pulumi:"key"`
-	// The logical symbol.
+	// (String) The logical symbol.
 	OpValue pulumi.StringInput `pulumi:"opValue"`
-	// The subfield of the target field.
+	// (String) The subfield of the target field.
 	SubKey pulumi.StringInput `pulumi:"subKey"`
-	// The match content. Separate multiple values with commas (,).
+	// (String) The match content. Separate multiple values with commas (,).
 	Values pulumi.StringInput `pulumi:"values"`
 }
 
@@ -9621,22 +9621,22 @@ func (o GetWafRulesWafRuleConditionOutput) ToGetWafRulesWafRuleConditionOutputWi
 	return o
 }
 
-// The match field.
+// (String) The match field.
 func (o GetWafRulesWafRuleConditionOutput) Key() pulumi.StringOutput {
 	return o.ApplyT(func(v GetWafRulesWafRuleCondition) string { return v.Key }).(pulumi.StringOutput)
 }
 
-// The logical symbol.
+// (String) The logical symbol.
 func (o GetWafRulesWafRuleConditionOutput) OpValue() pulumi.StringOutput {
 	return o.ApplyT(func(v GetWafRulesWafRuleCondition) string { return v.OpValue }).(pulumi.StringOutput)
 }
 
-// The subfield of the target field.
+// (String) The subfield of the target field.
 func (o GetWafRulesWafRuleConditionOutput) SubKey() pulumi.StringOutput {
 	return o.ApplyT(func(v GetWafRulesWafRuleCondition) string { return v.SubKey }).(pulumi.StringOutput)
 }
 
-// The match content. Separate multiple values with commas (,).
+// (String) The match content. Separate multiple values with commas (,).
 func (o GetWafRulesWafRuleConditionOutput) Values() pulumi.StringOutput {
 	return o.ApplyT(func(v GetWafRulesWafRuleCondition) string { return v.Values }).(pulumi.StringOutput)
 }
@@ -9662,17 +9662,17 @@ func (o GetWafRulesWafRuleConditionArrayOutput) Index(i pulumi.IntInput) GetWafR
 }
 
 type GetWafRulesWafRuleRateLimit struct {
-	// The statistical interval. Valid values: 5 to 1800. Unit: seconds.
+	// (Int) The statistical interval. Valid values: `5` to `1800`. Unit: seconds.
 	Interval int `pulumi:"interval"`
 	// The information about the HTTP status code.
 	Statuses []GetWafRulesWafRuleRateLimitStatus `pulumi:"statuses"`
-	// The subfield of the target field.
+	// (String) The subfield of the target field.
 	SubKey string `pulumi:"subKey"`
-	// The statistical field for frequency control.
+	// (String) The statistical field for frequency control.
 	Target string `pulumi:"target"`
-	// The trigger threshold of rate limiting. Valid values: 2 to 500000. Unit: requests.
+	// (Int) The trigger threshold of rate limiting. Valid values: `2` to `500000`. Unit: requests.
 	Threshold int `pulumi:"threshold"`
-	// The validity period of the blacklist. Valid values: 60 to 86400. Unit: seconds.
+	// (Int) The validity period of the blacklist. Valid values: `60` to `86400`. Unit: seconds.
 	Ttl int `pulumi:"ttl"`
 }
 
@@ -9688,17 +9688,17 @@ type GetWafRulesWafRuleRateLimitInput interface {
 }
 
 type GetWafRulesWafRuleRateLimitArgs struct {
-	// The statistical interval. Valid values: 5 to 1800. Unit: seconds.
+	// (Int) The statistical interval. Valid values: `5` to `1800`. Unit: seconds.
 	Interval pulumi.IntInput `pulumi:"interval"`
 	// The information about the HTTP status code.
 	Statuses GetWafRulesWafRuleRateLimitStatusArrayInput `pulumi:"statuses"`
-	// The subfield of the target field.
+	// (String) The subfield of the target field.
 	SubKey pulumi.StringInput `pulumi:"subKey"`
-	// The statistical field for frequency control.
+	// (String) The statistical field for frequency control.
 	Target pulumi.StringInput `pulumi:"target"`
-	// The trigger threshold of rate limiting. Valid values: 2 to 500000. Unit: requests.
+	// (Int) The trigger threshold of rate limiting. Valid values: `2` to `500000`. Unit: requests.
 	Threshold pulumi.IntInput `pulumi:"threshold"`
-	// The validity period of the blacklist. Valid values: 60 to 86400. Unit: seconds.
+	// (Int) The validity period of the blacklist. Valid values: `60` to `86400`. Unit: seconds.
 	Ttl pulumi.IntInput `pulumi:"ttl"`
 }
 
@@ -9753,7 +9753,7 @@ func (o GetWafRulesWafRuleRateLimitOutput) ToGetWafRulesWafRuleRateLimitOutputWi
 	return o
 }
 
-// The statistical interval. Valid values: 5 to 1800. Unit: seconds.
+// (Int) The statistical interval. Valid values: `5` to `1800`. Unit: seconds.
 func (o GetWafRulesWafRuleRateLimitOutput) Interval() pulumi.IntOutput {
 	return o.ApplyT(func(v GetWafRulesWafRuleRateLimit) int { return v.Interval }).(pulumi.IntOutput)
 }
@@ -9763,22 +9763,22 @@ func (o GetWafRulesWafRuleRateLimitOutput) Statuses() GetWafRulesWafRuleRateLimi
 	return o.ApplyT(func(v GetWafRulesWafRuleRateLimit) []GetWafRulesWafRuleRateLimitStatus { return v.Statuses }).(GetWafRulesWafRuleRateLimitStatusArrayOutput)
 }
 
-// The subfield of the target field.
+// (String) The subfield of the target field.
 func (o GetWafRulesWafRuleRateLimitOutput) SubKey() pulumi.StringOutput {
 	return o.ApplyT(func(v GetWafRulesWafRuleRateLimit) string { return v.SubKey }).(pulumi.StringOutput)
 }
 
-// The statistical field for frequency control.
+// (String) The statistical field for frequency control.
 func (o GetWafRulesWafRuleRateLimitOutput) Target() pulumi.StringOutput {
 	return o.ApplyT(func(v GetWafRulesWafRuleRateLimit) string { return v.Target }).(pulumi.StringOutput)
 }
 
-// The trigger threshold of rate limiting. Valid values: 2 to 500000. Unit: requests.
+// (Int) The trigger threshold of rate limiting. Valid values: `2` to `500000`. Unit: requests.
 func (o GetWafRulesWafRuleRateLimitOutput) Threshold() pulumi.IntOutput {
 	return o.ApplyT(func(v GetWafRulesWafRuleRateLimit) int { return v.Threshold }).(pulumi.IntOutput)
 }
 
-// The validity period of the blacklist. Valid values: 60 to 86400. Unit: seconds.
+// (Int) The validity period of the blacklist. Valid values: `60` to `86400`. Unit: seconds.
 func (o GetWafRulesWafRuleRateLimitOutput) Ttl() pulumi.IntOutput {
 	return o.ApplyT(func(v GetWafRulesWafRuleRateLimit) int { return v.Ttl }).(pulumi.IntOutput)
 }
@@ -9804,11 +9804,11 @@ func (o GetWafRulesWafRuleRateLimitArrayOutput) Index(i pulumi.IntInput) GetWafR
 }
 
 type GetWafRulesWafRuleRateLimitStatus struct {
-	// The HTTP status code returned.
+	// (String) The HTTP status code returned.
 	Code string `pulumi:"code"`
-	// The number of times that the HTTP status code that was returned.
+	// (Int) The number of times that the HTTP status code that was returned.
 	Count int `pulumi:"count"`
-	// The percentage of HTTP status codes.
+	// (Int) The percentage of HTTP status codes.
 	Ratio int `pulumi:"ratio"`
 }
 
@@ -9824,11 +9824,11 @@ type GetWafRulesWafRuleRateLimitStatusInput interface {
 }
 
 type GetWafRulesWafRuleRateLimitStatusArgs struct {
-	// The HTTP status code returned.
+	// (String) The HTTP status code returned.
 	Code pulumi.StringInput `pulumi:"code"`
-	// The number of times that the HTTP status code that was returned.
+	// (Int) The number of times that the HTTP status code that was returned.
 	Count pulumi.IntInput `pulumi:"count"`
-	// The percentage of HTTP status codes.
+	// (Int) The percentage of HTTP status codes.
 	Ratio pulumi.IntInput `pulumi:"ratio"`
 }
 
@@ -9883,17 +9883,17 @@ func (o GetWafRulesWafRuleRateLimitStatusOutput) ToGetWafRulesWafRuleRateLimitSt
 	return o
 }
 
-// The HTTP status code returned.
+// (String) The HTTP status code returned.
 func (o GetWafRulesWafRuleRateLimitStatusOutput) Code() pulumi.StringOutput {
 	return o.ApplyT(func(v GetWafRulesWafRuleRateLimitStatus) string { return v.Code }).(pulumi.StringOutput)
 }
 
-// The number of times that the HTTP status code that was returned.
+// (Int) The number of times that the HTTP status code that was returned.
 func (o GetWafRulesWafRuleRateLimitStatusOutput) Count() pulumi.IntOutput {
 	return o.ApplyT(func(v GetWafRulesWafRuleRateLimitStatus) int { return v.Count }).(pulumi.IntOutput)
 }
 
-// The percentage of HTTP status codes.
+// (Int) The percentage of HTTP status codes.
 func (o GetWafRulesWafRuleRateLimitStatusOutput) Ratio() pulumi.IntOutput {
 	return o.ApplyT(func(v GetWafRulesWafRuleRateLimitStatus) int { return v.Ratio }).(pulumi.IntOutput)
 }

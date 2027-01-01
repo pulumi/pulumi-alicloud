@@ -100,7 +100,7 @@ namespace Pulumi.AliCloud.Sls
         public Output<Outputs.EtlConfiguration> Configuration { get; private set; } = null!;
 
         /// <summary>
-        /// The time when the task was created.
+        /// (Int) The time when the task was created.
         /// </summary>
         [Output("createTime")]
         public Output<int> CreateTime { get; private set; } = null!;
@@ -134,7 +134,7 @@ namespace Pulumi.AliCloud.Sls
         public Output<string> Project { get; private set; } = null!;
 
         /// <summary>
-        /// Task status.
+        /// (String) Task status.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -234,7 +234,7 @@ namespace Pulumi.AliCloud.Sls
         public Input<Inputs.EtlConfigurationGetArgs>? Configuration { get; set; }
 
         /// <summary>
-        /// The time when the task was created.
+        /// (Int) The time when the task was created.
         /// </summary>
         [Input("createTime")]
         public Input<int>? CreateTime { get; set; }
@@ -268,7 +268,7 @@ namespace Pulumi.AliCloud.Sls
         public Input<string>? Project { get; set; }
 
         /// <summary>
-        /// Task status.
+        /// (String) Task status.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

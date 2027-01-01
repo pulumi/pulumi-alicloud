@@ -101,7 +101,7 @@ class _AclAttachmentState:
         :param pulumi.Input[_builtins.str] acl_type: The type of the ACL. Valid values:
         :param pulumi.Input[_builtins.bool] dry_run: The dry run.
         :param pulumi.Input[_builtins.str] listener_id: The ID of the listener.
-        :param pulumi.Input[_builtins.str] status: The status of the Acl Attachment.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Acl Attachment.
         """
         if acl_id is not None:
             pulumi.set(__self__, "acl_id", acl_id)
@@ -166,7 +166,7 @@ class _AclAttachmentState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the Acl Attachment.
+        (String) The status of the Acl Attachment.
         """
         return pulumi.get(self, "status")
 
@@ -382,7 +382,7 @@ class AclAttachment(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] acl_type: The type of the ACL. Valid values:
         :param pulumi.Input[_builtins.bool] dry_run: The dry run.
         :param pulumi.Input[_builtins.str] listener_id: The ID of the listener.
-        :param pulumi.Input[_builtins.str] status: The status of the Acl Attachment.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Acl Attachment.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -447,7 +447,7 @@ class AclAttachment(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the Acl Attachment.
+        (String) The status of the Acl Attachment.
         """
         return pulumi.get(self, "status")
 

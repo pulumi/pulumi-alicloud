@@ -19,7 +19,7 @@ import javax.annotation.Nullable;
  * 
  * For information about File Storage (NAS) Recycle Bin and how to use it, see [What is Recycle Bin](https://www.alibabacloud.com/help/en/doc-detail/264185.html).
  * 
- * &gt; **NOTE:** Available in v1.155.0+.
+ * &gt; **NOTE:** Available since v1.155.0+.
  * 
  * ## Example Usage
  * 
@@ -115,14 +115,14 @@ public class RecycleBin extends com.pulumi.resources.CustomResource {
         return this.reservedDays;
     }
     /**
-     * The status of the recycle bin.
+     * (String) The status of the recycle bin.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the recycle bin.
+     * @return (String) The status of the recycle bin.
      * 
      */
     public Output<String> status() {

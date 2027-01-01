@@ -64,11 +64,11 @@ func GetInstanceTypes(ctx *pulumi.Context, args *GetInstanceTypesArgs, opts ...p
 
 // A collection of arguments for invoking getInstanceTypes.
 type GetInstanceTypesArgs struct {
-	// The charge type of create hbase cluster instance, `PrePaid` or `PostPaid`.
+	// The charge type of create hbase cluster instance, `PrePaid` or `PostPaid`. Default Value: `PostPaid`.
 	ChargeType *string `pulumi:"chargeType"`
-	// The disk type, `cloudSsd`, `cloudEssdPl1`, `cloudEfficiency`, `localHddPro`, `localSsdPro`.
+	// The disk type, `cloudSsd`, `cloudEssdPl1`, `cloudEfficiency`, `localHddPro`, `localSsdPro`. Valid values: `cloudSsd`, `cloudEssdPl1`, `cloudEfficiency`, `localHddPro`, `localSsdPro`.
 	DiskType *string `pulumi:"diskType"`
-	// The engine name, `singlehbase`, `hbase`, `hbaseue`, `bds`.
+	// The engine name, `singlehbase`, `hbase`, `hbaseue`, `bds`. Valid values: `singlehbase`, `hbase`, `hbaseue`, `bds`.
 	Engine *string `pulumi:"engine"`
 	// The hbase instance type of create hbase cluster instance.
 	InstanceType *string `pulumi:"instanceType"`
@@ -85,24 +85,24 @@ type GetInstanceTypesArgs struct {
 // A collection of values returned by getInstanceTypes.
 type GetInstanceTypesResult struct {
 	ChargeType *string `pulumi:"chargeType"`
-	// (Available in 1.115.0+) A list of core instance types. Each element contains the following attributes:
+	// (Available in 1.115.0+) A list of core instance types.
 	CoreInstanceTypes []GetInstanceTypesCoreInstanceType `pulumi:"coreInstanceTypes"`
 	DiskType          *string                            `pulumi:"diskType"`
-	// Name of the engine.
+	// (String) Name of the engine.
 	Engine *string `pulumi:"engine"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of instance types type IDs.
+	// (List) A list of instance types type IDs.
 	Ids []string `pulumi:"ids"`
-	// Name of the instance type.
+	// (String) Name of the instance type.
 	InstanceType *string `pulumi:"instanceType"`
-	// (Available in 1.115.0+) A list of master instance types. Each element contains the following attributes:
+	// (Available in 1.115.0+) A list of master instance types.
 	MasterInstanceTypes []GetInstanceTypesMasterInstanceType `pulumi:"masterInstanceTypes"`
 	OutputFile          *string                              `pulumi:"outputFile"`
 	RegionId            *string                              `pulumi:"regionId"`
-	// (Deprecated) A list of instance types. Each element contains the following attributes:
+	// A list of instance types.
 	Types []GetInstanceTypesType `pulumi:"types"`
-	// The version of the engine.
+	// (String) The version of the engine.
 	Version *string `pulumi:"version"`
 	ZoneId  *string `pulumi:"zoneId"`
 }
@@ -114,11 +114,11 @@ func GetInstanceTypesOutput(ctx *pulumi.Context, args GetInstanceTypesOutputArgs
 
 // A collection of arguments for invoking getInstanceTypes.
 type GetInstanceTypesOutputArgs struct {
-	// The charge type of create hbase cluster instance, `PrePaid` or `PostPaid`.
+	// The charge type of create hbase cluster instance, `PrePaid` or `PostPaid`. Default Value: `PostPaid`.
 	ChargeType pulumi.StringPtrInput `pulumi:"chargeType"`
-	// The disk type, `cloudSsd`, `cloudEssdPl1`, `cloudEfficiency`, `localHddPro`, `localSsdPro`.
+	// The disk type, `cloudSsd`, `cloudEssdPl1`, `cloudEfficiency`, `localHddPro`, `localSsdPro`. Valid values: `cloudSsd`, `cloudEssdPl1`, `cloudEfficiency`, `localHddPro`, `localSsdPro`.
 	DiskType pulumi.StringPtrInput `pulumi:"diskType"`
-	// The engine name, `singlehbase`, `hbase`, `hbaseue`, `bds`.
+	// The engine name, `singlehbase`, `hbase`, `hbaseue`, `bds`. Valid values: `singlehbase`, `hbase`, `hbaseue`, `bds`.
 	Engine pulumi.StringPtrInput `pulumi:"engine"`
 	// The hbase instance type of create hbase cluster instance.
 	InstanceType pulumi.StringPtrInput `pulumi:"instanceType"`
@@ -155,7 +155,7 @@ func (o GetInstanceTypesResultOutput) ChargeType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstanceTypesResult) *string { return v.ChargeType }).(pulumi.StringPtrOutput)
 }
 
-// (Available in 1.115.0+) A list of core instance types. Each element contains the following attributes:
+// (Available in 1.115.0+) A list of core instance types.
 func (o GetInstanceTypesResultOutput) CoreInstanceTypes() GetInstanceTypesCoreInstanceTypeArrayOutput {
 	return o.ApplyT(func(v GetInstanceTypesResult) []GetInstanceTypesCoreInstanceType { return v.CoreInstanceTypes }).(GetInstanceTypesCoreInstanceTypeArrayOutput)
 }
@@ -164,7 +164,7 @@ func (o GetInstanceTypesResultOutput) DiskType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstanceTypesResult) *string { return v.DiskType }).(pulumi.StringPtrOutput)
 }
 
-// Name of the engine.
+// (String) Name of the engine.
 func (o GetInstanceTypesResultOutput) Engine() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstanceTypesResult) *string { return v.Engine }).(pulumi.StringPtrOutput)
 }
@@ -174,17 +174,17 @@ func (o GetInstanceTypesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceTypesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of instance types type IDs.
+// (List) A list of instance types type IDs.
 func (o GetInstanceTypesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetInstanceTypesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// Name of the instance type.
+// (String) Name of the instance type.
 func (o GetInstanceTypesResultOutput) InstanceType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstanceTypesResult) *string { return v.InstanceType }).(pulumi.StringPtrOutput)
 }
 
-// (Available in 1.115.0+) A list of master instance types. Each element contains the following attributes:
+// (Available in 1.115.0+) A list of master instance types.
 func (o GetInstanceTypesResultOutput) MasterInstanceTypes() GetInstanceTypesMasterInstanceTypeArrayOutput {
 	return o.ApplyT(func(v GetInstanceTypesResult) []GetInstanceTypesMasterInstanceType { return v.MasterInstanceTypes }).(GetInstanceTypesMasterInstanceTypeArrayOutput)
 }
@@ -197,12 +197,12 @@ func (o GetInstanceTypesResultOutput) RegionId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstanceTypesResult) *string { return v.RegionId }).(pulumi.StringPtrOutput)
 }
 
-// (Deprecated) A list of instance types. Each element contains the following attributes:
+// A list of instance types.
 func (o GetInstanceTypesResultOutput) Types() GetInstanceTypesTypeArrayOutput {
 	return o.ApplyT(func(v GetInstanceTypesResult) []GetInstanceTypesType { return v.Types }).(GetInstanceTypesTypeArrayOutput)
 }
 
-// The version of the engine.
+// (String) The version of the engine.
 func (o GetInstanceTypesResultOutput) Version() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstanceTypesResult) *string { return v.Version }).(pulumi.StringPtrOutput)
 }

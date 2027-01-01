@@ -16,14 +16,14 @@ public final class RuleRuleActionRedirectConfigArgs extends com.pulumi.resources
     public static final RuleRuleActionRedirectConfigArgs Empty = new RuleRuleActionRedirectConfigArgs();
 
     /**
-     * The host name of the destination to which requests are redirected within ALB. The host name must be 3 to 128 characters in length, and can contain letters, digits, hyphens (-), periods (.), asterisks (*), and question marks (?). The host name must contain at least one period (.), and cannot start or end with a period (.). The rightmost domain label can contain only letters, asterisks (*) and question marks (?) and cannot contain digits or hyphens (-). Other domain labels cannot start or end with a hyphen (-). You can include asterisks (*) and question marks (?) anywhere in a domain label. Default value: ${host}. You cannot use this value with other characters at the same time.
+     * The host name of the destination to which requests are redirected within ALB. The host name must be 3 to 128 characters in length, and can contain letters, digits, hyphens (-), periods (.), asterisks (*), and question marks (?). The host name must contain at least one period (.), and cannot start or end with a period (.). The rightmost domain label can contain only letters, asterisks (*) and question marks (?) and cannot contain digits or hyphens (-). Other domain labels cannot start or end with a hyphen (-). You can include asterisks (*) and question marks (?) anywhere in a domain label. Default value: `${host}`. You cannot use this value with other characters at the same time.
      * 
      */
     @Import(name="host")
     private @Nullable Output<String> host;
 
     /**
-     * @return The host name of the destination to which requests are redirected within ALB. The host name must be 3 to 128 characters in length, and can contain letters, digits, hyphens (-), periods (.), asterisks (*), and question marks (?). The host name must contain at least one period (.), and cannot start or end with a period (.). The rightmost domain label can contain only letters, asterisks (*) and question marks (?) and cannot contain digits or hyphens (-). Other domain labels cannot start or end with a hyphen (-). You can include asterisks (*) and question marks (?) anywhere in a domain label. Default value: ${host}. You cannot use this value with other characters at the same time.
+     * @return The host name of the destination to which requests are redirected within ALB. The host name must be 3 to 128 characters in length, and can contain letters, digits, hyphens (-), periods (.), asterisks (*), and question marks (?). The host name must contain at least one period (.), and cannot start or end with a period (.). The rightmost domain label can contain only letters, asterisks (*) and question marks (?) and cannot contain digits or hyphens (-). Other domain labels cannot start or end with a hyphen (-). You can include asterisks (*) and question marks (?) anywhere in a domain label. Default value: `${host}`. You cannot use this value with other characters at the same time.
      * 
      */
     public Optional<Output<String>> host() {
@@ -46,14 +46,14 @@ public final class RuleRuleActionRedirectConfigArgs extends com.pulumi.resources
     }
 
     /**
-     * The path to which requests are to be redirected within ALB. The path must be 1 to 128 characters in length, and start with a forward slash (/). The path can contain letters, digits, asterisks (*), question marks (?)and the following special characters: $ - _ . + / &amp; ~ {@literal @} :. It cannot contain the following special characters: &#34; % # ; ! ( ) [ ] ^ , ”. The path is case-sensitive. Default value: ${path}. This value can be used only once. You can use it with a valid string.
+     * The path to which requests are to be redirected within ALB. The path must be 1 to 128 characters in length, and start with a forward slash (/). The path can contain letters, digits, asterisks (*), question marks (?)and the following special characters: `$ - _ . + / &amp; ~ {@literal @} :`. It cannot contain the following special characters: &#34; % # ; ! ( ) [ ] ^ , ”. The path is case-sensitive. Default value: `${path}`. This value can be used only once. You can use it with a valid string.
      * 
      */
     @Import(name="path")
     private @Nullable Output<String> path;
 
     /**
-     * @return The path to which requests are to be redirected within ALB. The path must be 1 to 128 characters in length, and start with a forward slash (/). The path can contain letters, digits, asterisks (*), question marks (?)and the following special characters: $ - _ . + / &amp; ~ {@literal @} :. It cannot contain the following special characters: &#34; % # ; ! ( ) [ ] ^ , ”. The path is case-sensitive. Default value: ${path}. This value can be used only once. You can use it with a valid string.
+     * @return The path to which requests are to be redirected within ALB. The path must be 1 to 128 characters in length, and start with a forward slash (/). The path can contain letters, digits, asterisks (*), question marks (?)and the following special characters: `$ - _ . + / &amp; ~ {@literal @} :`. It cannot contain the following special characters: &#34; % # ; ! ( ) [ ] ^ , ”. The path is case-sensitive. Default value: `${path}`. This value can be used only once. You can use it with a valid string.
      * 
      */
     public Optional<Output<String>> path() {
@@ -61,14 +61,14 @@ public final class RuleRuleActionRedirectConfigArgs extends com.pulumi.resources
     }
 
     /**
-     * The port of the destination to which requests are redirected. Valid values: `1` to `63335`. Default value: ${port}. You cannot use this value together with other characters at the same time.
+     * The port of the destination to which requests are redirected. Valid values: `1` to `63335`. Default value: `${port}`. You cannot use this value together with other characters at the same time.
      * 
      */
     @Import(name="port")
     private @Nullable Output<String> port;
 
     /**
-     * @return The port of the destination to which requests are redirected. Valid values: `1` to `63335`. Default value: ${port}. You cannot use this value together with other characters at the same time.
+     * @return The port of the destination to which requests are redirected. Valid values: `1` to `63335`. Default value: `${port}`. You cannot use this value together with other characters at the same time.
      * 
      */
     public Optional<Output<String>> port() {
@@ -76,7 +76,7 @@ public final class RuleRuleActionRedirectConfigArgs extends com.pulumi.resources
     }
 
     /**
-     * The protocol of the requests to be redirected. Valid values: `HTTP` and `HTTPS`. Default value: `${protocol}`. You cannot use this value together with other characters at the same time.
+     * The protocol of the requests to be redirected. Valid values: `${protocol}`, `HTTP`, `HTTPS`. Default value: `${protocol}`. You cannot use this value together with other characters at the same time.
      * 
      * &gt; **NOTE:** HTTPS listeners can redirect only HTTPS requests.
      * 
@@ -85,7 +85,7 @@ public final class RuleRuleActionRedirectConfigArgs extends com.pulumi.resources
     private @Nullable Output<String> protocol;
 
     /**
-     * @return The protocol of the requests to be redirected. Valid values: `HTTP` and `HTTPS`. Default value: `${protocol}`. You cannot use this value together with other characters at the same time.
+     * @return The protocol of the requests to be redirected. Valid values: `${protocol}`, `HTTP`, `HTTPS`. Default value: `${protocol}`. You cannot use this value together with other characters at the same time.
      * 
      * &gt; **NOTE:** HTTPS listeners can redirect only HTTPS requests.
      * 
@@ -95,14 +95,14 @@ public final class RuleRuleActionRedirectConfigArgs extends com.pulumi.resources
     }
 
     /**
-     * The query string of the request to be redirected within ALB. The query string must be 1 to 128 characters in length, can contain letters and printable characters. It cannot contain the following special characters: # [ ] { } &#92; | &lt; &gt; &amp;. Default value: ${query}. This value can be used only once. You can use it with a valid string.
+     * The query string of the request to be redirected within ALB. The query string must be 1 to 128 characters in length, can contain letters and printable characters. It cannot contain the following special characters: # [ ] { } &#92; | &lt; &gt; &amp;. Default value: `${query}`. This value can be used only once. You can use it with a valid string.
      * 
      */
     @Import(name="query")
     private @Nullable Output<String> query;
 
     /**
-     * @return The query string of the request to be redirected within ALB. The query string must be 1 to 128 characters in length, can contain letters and printable characters. It cannot contain the following special characters: # [ ] { } &#92; | &lt; &gt; &amp;. Default value: ${query}. This value can be used only once. You can use it with a valid string.
+     * @return The query string of the request to be redirected within ALB. The query string must be 1 to 128 characters in length, can contain letters and printable characters. It cannot contain the following special characters: # [ ] { } &#92; | &lt; &gt; &amp;. Default value: `${query}`. This value can be used only once. You can use it with a valid string.
      * 
      */
     public Optional<Output<String>> query() {
@@ -139,7 +139,7 @@ public final class RuleRuleActionRedirectConfigArgs extends com.pulumi.resources
         }
 
         /**
-         * @param host The host name of the destination to which requests are redirected within ALB. The host name must be 3 to 128 characters in length, and can contain letters, digits, hyphens (-), periods (.), asterisks (*), and question marks (?). The host name must contain at least one period (.), and cannot start or end with a period (.). The rightmost domain label can contain only letters, asterisks (*) and question marks (?) and cannot contain digits or hyphens (-). Other domain labels cannot start or end with a hyphen (-). You can include asterisks (*) and question marks (?) anywhere in a domain label. Default value: ${host}. You cannot use this value with other characters at the same time.
+         * @param host The host name of the destination to which requests are redirected within ALB. The host name must be 3 to 128 characters in length, and can contain letters, digits, hyphens (-), periods (.), asterisks (*), and question marks (?). The host name must contain at least one period (.), and cannot start or end with a period (.). The rightmost domain label can contain only letters, asterisks (*) and question marks (?) and cannot contain digits or hyphens (-). Other domain labels cannot start or end with a hyphen (-). You can include asterisks (*) and question marks (?) anywhere in a domain label. Default value: `${host}`. You cannot use this value with other characters at the same time.
          * 
          * @return builder
          * 
@@ -150,7 +150,7 @@ public final class RuleRuleActionRedirectConfigArgs extends com.pulumi.resources
         }
 
         /**
-         * @param host The host name of the destination to which requests are redirected within ALB. The host name must be 3 to 128 characters in length, and can contain letters, digits, hyphens (-), periods (.), asterisks (*), and question marks (?). The host name must contain at least one period (.), and cannot start or end with a period (.). The rightmost domain label can contain only letters, asterisks (*) and question marks (?) and cannot contain digits or hyphens (-). Other domain labels cannot start or end with a hyphen (-). You can include asterisks (*) and question marks (?) anywhere in a domain label. Default value: ${host}. You cannot use this value with other characters at the same time.
+         * @param host The host name of the destination to which requests are redirected within ALB. The host name must be 3 to 128 characters in length, and can contain letters, digits, hyphens (-), periods (.), asterisks (*), and question marks (?). The host name must contain at least one period (.), and cannot start or end with a period (.). The rightmost domain label can contain only letters, asterisks (*) and question marks (?) and cannot contain digits or hyphens (-). Other domain labels cannot start or end with a hyphen (-). You can include asterisks (*) and question marks (?) anywhere in a domain label. Default value: `${host}`. You cannot use this value with other characters at the same time.
          * 
          * @return builder
          * 
@@ -181,7 +181,7 @@ public final class RuleRuleActionRedirectConfigArgs extends com.pulumi.resources
         }
 
         /**
-         * @param path The path to which requests are to be redirected within ALB. The path must be 1 to 128 characters in length, and start with a forward slash (/). The path can contain letters, digits, asterisks (*), question marks (?)and the following special characters: $ - _ . + / &amp; ~ {@literal @} :. It cannot contain the following special characters: &#34; % # ; ! ( ) [ ] ^ , ”. The path is case-sensitive. Default value: ${path}. This value can be used only once. You can use it with a valid string.
+         * @param path The path to which requests are to be redirected within ALB. The path must be 1 to 128 characters in length, and start with a forward slash (/). The path can contain letters, digits, asterisks (*), question marks (?)and the following special characters: `$ - _ . + / &amp; ~ {@literal @} :`. It cannot contain the following special characters: &#34; % # ; ! ( ) [ ] ^ , ”. The path is case-sensitive. Default value: `${path}`. This value can be used only once. You can use it with a valid string.
          * 
          * @return builder
          * 
@@ -192,7 +192,7 @@ public final class RuleRuleActionRedirectConfigArgs extends com.pulumi.resources
         }
 
         /**
-         * @param path The path to which requests are to be redirected within ALB. The path must be 1 to 128 characters in length, and start with a forward slash (/). The path can contain letters, digits, asterisks (*), question marks (?)and the following special characters: $ - _ . + / &amp; ~ {@literal @} :. It cannot contain the following special characters: &#34; % # ; ! ( ) [ ] ^ , ”. The path is case-sensitive. Default value: ${path}. This value can be used only once. You can use it with a valid string.
+         * @param path The path to which requests are to be redirected within ALB. The path must be 1 to 128 characters in length, and start with a forward slash (/). The path can contain letters, digits, asterisks (*), question marks (?)and the following special characters: `$ - _ . + / &amp; ~ {@literal @} :`. It cannot contain the following special characters: &#34; % # ; ! ( ) [ ] ^ , ”. The path is case-sensitive. Default value: `${path}`. This value can be used only once. You can use it with a valid string.
          * 
          * @return builder
          * 
@@ -202,7 +202,7 @@ public final class RuleRuleActionRedirectConfigArgs extends com.pulumi.resources
         }
 
         /**
-         * @param port The port of the destination to which requests are redirected. Valid values: `1` to `63335`. Default value: ${port}. You cannot use this value together with other characters at the same time.
+         * @param port The port of the destination to which requests are redirected. Valid values: `1` to `63335`. Default value: `${port}`. You cannot use this value together with other characters at the same time.
          * 
          * @return builder
          * 
@@ -213,7 +213,7 @@ public final class RuleRuleActionRedirectConfigArgs extends com.pulumi.resources
         }
 
         /**
-         * @param port The port of the destination to which requests are redirected. Valid values: `1` to `63335`. Default value: ${port}. You cannot use this value together with other characters at the same time.
+         * @param port The port of the destination to which requests are redirected. Valid values: `1` to `63335`. Default value: `${port}`. You cannot use this value together with other characters at the same time.
          * 
          * @return builder
          * 
@@ -223,7 +223,7 @@ public final class RuleRuleActionRedirectConfigArgs extends com.pulumi.resources
         }
 
         /**
-         * @param protocol The protocol of the requests to be redirected. Valid values: `HTTP` and `HTTPS`. Default value: `${protocol}`. You cannot use this value together with other characters at the same time.
+         * @param protocol The protocol of the requests to be redirected. Valid values: `${protocol}`, `HTTP`, `HTTPS`. Default value: `${protocol}`. You cannot use this value together with other characters at the same time.
          * 
          * &gt; **NOTE:** HTTPS listeners can redirect only HTTPS requests.
          * 
@@ -236,7 +236,7 @@ public final class RuleRuleActionRedirectConfigArgs extends com.pulumi.resources
         }
 
         /**
-         * @param protocol The protocol of the requests to be redirected. Valid values: `HTTP` and `HTTPS`. Default value: `${protocol}`. You cannot use this value together with other characters at the same time.
+         * @param protocol The protocol of the requests to be redirected. Valid values: `${protocol}`, `HTTP`, `HTTPS`. Default value: `${protocol}`. You cannot use this value together with other characters at the same time.
          * 
          * &gt; **NOTE:** HTTPS listeners can redirect only HTTPS requests.
          * 
@@ -248,7 +248,7 @@ public final class RuleRuleActionRedirectConfigArgs extends com.pulumi.resources
         }
 
         /**
-         * @param query The query string of the request to be redirected within ALB. The query string must be 1 to 128 characters in length, can contain letters and printable characters. It cannot contain the following special characters: # [ ] { } &#92; | &lt; &gt; &amp;. Default value: ${query}. This value can be used only once. You can use it with a valid string.
+         * @param query The query string of the request to be redirected within ALB. The query string must be 1 to 128 characters in length, can contain letters and printable characters. It cannot contain the following special characters: # [ ] { } &#92; | &lt; &gt; &amp;. Default value: `${query}`. This value can be used only once. You can use it with a valid string.
          * 
          * @return builder
          * 
@@ -259,7 +259,7 @@ public final class RuleRuleActionRedirectConfigArgs extends com.pulumi.resources
         }
 
         /**
-         * @param query The query string of the request to be redirected within ALB. The query string must be 1 to 128 characters in length, can contain letters and printable characters. It cannot contain the following special characters: # [ ] { } &#92; | &lt; &gt; &amp;. Default value: ${query}. This value can be used only once. You can use it with a valid string.
+         * @param query The query string of the request to be redirected within ALB. The query string must be 1 to 128 characters in length, can contain letters and printable characters. It cannot contain the following special characters: # [ ] { } &#92; | &lt; &gt; &amp;. Default value: `${query}`. This value can be used only once. You can use it with a valid string.
          * 
          * @return builder
          * 

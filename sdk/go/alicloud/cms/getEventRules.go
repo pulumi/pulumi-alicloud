@@ -13,45 +13,7 @@ import (
 
 // This data source provides the Cms Event Rules of the current Alibaba Cloud user.
 //
-// > **NOTE:** Available in v1.182.0+.
-//
-// ## Example Usage
-//
-// # Basic Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/cms"
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			ids, err := cms.GetEventRules(ctx, &cms.GetEventRulesArgs{
-//				Ids: []string{
-//					"example_id",
-//				},
-//			}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			ctx.Export("cmsEventRuleId1", ids.Rules[0].Id)
-//			nameRegex, err := cms.GetEventRules(ctx, &cms.GetEventRulesArgs{
-//				NameRegex: pulumi.StringRef("^my-EventRule"),
-//			}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			ctx.Export("cmsEventRuleId2", nameRegex.Rules[0].Id)
-//			return nil
-//		})
-//	}
-//
-// ```
+// > **NOTE:** Available since v1.182.0+.
 func GetEventRules(ctx *pulumi.Context, args *GetEventRulesArgs, opts ...pulumi.InvokeOption) (*GetEventRulesResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetEventRulesResult
@@ -81,16 +43,19 @@ type GetEventRulesArgs struct {
 // A collection of values returned by getEventRules.
 type GetEventRulesResult struct {
 	// The provider-assigned unique ID for this managed resource.
-	Id         string              `pulumi:"id"`
-	Ids        []string            `pulumi:"ids"`
-	NamePrefix *string             `pulumi:"namePrefix"`
-	NameRegex  *string             `pulumi:"nameRegex"`
-	Names      []string            `pulumi:"names"`
-	OutputFile *string             `pulumi:"outputFile"`
-	PageNumber *int                `pulumi:"pageNumber"`
-	PageSize   *int                `pulumi:"pageSize"`
-	Rules      []GetEventRulesRule `pulumi:"rules"`
-	Status     *string             `pulumi:"status"`
+	Id         string   `pulumi:"id"`
+	Ids        []string `pulumi:"ids"`
+	NamePrefix *string  `pulumi:"namePrefix"`
+	NameRegex  *string  `pulumi:"nameRegex"`
+	// (List) A list of Event Rule names.
+	Names      []string `pulumi:"names"`
+	OutputFile *string  `pulumi:"outputFile"`
+	PageNumber *int     `pulumi:"pageNumber"`
+	PageSize   *int     `pulumi:"pageSize"`
+	// A list of Cms Event Rules.
+	Rules []GetEventRulesRule `pulumi:"rules"`
+	// (String) The status of the resource.
+	Status *string `pulumi:"status"`
 }
 
 func GetEventRulesOutput(ctx *pulumi.Context, args GetEventRulesOutputArgs, opts ...pulumi.InvokeOption) GetEventRulesResultOutput {
@@ -150,6 +115,7 @@ func (o GetEventRulesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEventRulesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
+// (List) A list of Event Rule names.
 func (o GetEventRulesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEventRulesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -166,10 +132,12 @@ func (o GetEventRulesResultOutput) PageSize() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetEventRulesResult) *int { return v.PageSize }).(pulumi.IntPtrOutput)
 }
 
+// A list of Cms Event Rules.
 func (o GetEventRulesResultOutput) Rules() GetEventRulesRuleArrayOutput {
 	return o.ApplyT(func(v GetEventRulesResult) []GetEventRulesRule { return v.Rules }).(GetEventRulesRuleArrayOutput)
 }
 
+// (String) The status of the resource.
 func (o GetEventRulesResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEventRulesResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

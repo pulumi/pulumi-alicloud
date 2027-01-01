@@ -18,14 +18,14 @@ public final class ParameterGroupState extends com.pulumi.resources.ResourceArgs
     public static final ParameterGroupState Empty = new ParameterGroupState();
 
     /**
-     * The time when the parameter template was created. The time is in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+     * (String) The time when the parameter template was created. The time is in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The time when the parameter template was created. The time is in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+     * @return (String) The time when the parameter template was created. The time is in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -33,14 +33,16 @@ public final class ParameterGroupState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The type of the database engine. Only `MySQL` is supported.
+     * The type of the database engine. Supported values:
+     * - `MySQL`: PolarDB for MySQL.
      * 
      */
     @Import(name="dbType")
     private @Nullable Output<String> dbType;
 
     /**
-     * @return The type of the database engine. Only `MySQL` is supported.
+     * @return The type of the database engine. Supported values:
+     * - `MySQL`: PolarDB for MySQL.
      * 
      */
     public Optional<Output<String>> dbType() {
@@ -48,20 +50,20 @@ public final class ParameterGroupState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The version of the database engine. Valid values:
-     * - **5.6**
-     * - **5.7**
-     * - **8.0**
+     * The version of the database engine. Supported values:
+     * - `5.6`: Version 5.6.
+     * - `5.7`: Version 5.7.
+     * - `8.0`: Version 8.0.
      * 
      */
     @Import(name="dbVersion")
     private @Nullable Output<String> dbVersion;
 
     /**
-     * @return The version of the database engine. Valid values:
-     * - **5.6**
-     * - **5.7**
-     * - **8.0**
+     * @return The version of the database engine. Supported values:
+     * - `5.6`: Version 5.6.
+     * - `5.7`: Version 5.7.
+     * - `8.0`: Version 8.0.
      * 
      */
     public Optional<Output<String>> dbVersion() {
@@ -84,7 +86,7 @@ public final class ParameterGroupState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * . Field &#39;name&#39; has been deprecated from provider version 1.263.0. New field &#39;parameter_group_name&#39; instead.
+     * . Field `name` has been deprecated from provider version 1.263.0. New field `parameterGroupName` instead.
      * 
      * @deprecated Field &#39;name&#39; has been deprecated since provider version 1.263.0. New field &#39;parameter_group_name&#39; instead.
      * 
@@ -94,7 +96,7 @@ public final class ParameterGroupState extends com.pulumi.resources.ResourceArgs
     private @Nullable Output<String> name;
 
     /**
-     * @return . Field &#39;name&#39; has been deprecated from provider version 1.263.0. New field &#39;parameter_group_name&#39; instead.
+     * @return . Field `name` has been deprecated from provider version 1.263.0. New field `parameterGroupName` instead.
      * 
      * @deprecated Field &#39;name&#39; has been deprecated since provider version 1.263.0. New field &#39;parameter_group_name&#39; instead.
      * 
@@ -132,8 +134,6 @@ public final class ParameterGroupState extends com.pulumi.resources.ResourceArgs
      * 
      * &gt; **NOTE:**  You can view all parameter details for the target database engine version database cluster through the [DescribeParameterTemplates](https://next.api.alibabacloud.com/document/polardb/2017-08-01/DescribeParameterTemplates), including parameter name, value.
      * 
-     * The following arguments will be discarded. Please use new fields as soon as possible:
-     * 
      */
     @Import(name="parameters")
     private @Nullable Output<List<ParameterGroupParameterArgs>> parameters;
@@ -143,11 +143,28 @@ public final class ParameterGroupState extends com.pulumi.resources.ResourceArgs
      * 
      * &gt; **NOTE:**  You can view all parameter details for the target database engine version database cluster through the [DescribeParameterTemplates](https://next.api.alibabacloud.com/document/polardb/2017-08-01/DescribeParameterTemplates), including parameter name, value.
      * 
-     * The following arguments will be discarded. Please use new fields as soon as possible:
-     * 
      */
     public Optional<Output<List<ParameterGroupParameterArgs>>> parameters() {
         return Optional.ofNullable(this.parameters);
+    }
+
+    /**
+     * The ID of the resource group in which to create the parameter template. You can use the ID of an `alicloud.resourcemanager.ResourceGroup` resource, for example, `alicloud_resource_manager_resource_group.example.id`. This argument is only used when creating the parameter template. The PolarDB API does not return it, so it cannot be read back or used to detect drift, and importing an existing parameter template does not restore it. Configuring it for an imported parameter template forces a replacement.
+     * 
+     * The following arguments will be discarded. Please use new fields as soon as possible:
+     * 
+     */
+    @Import(name="resourceGroupId")
+    private @Nullable Output<String> resourceGroupId;
+
+    /**
+     * @return The ID of the resource group in which to create the parameter template. You can use the ID of an `alicloud.resourcemanager.ResourceGroup` resource, for example, `alicloud_resource_manager_resource_group.example.id`. This argument is only used when creating the parameter template. The PolarDB API does not return it, so it cannot be read back or used to detect drift, and importing an existing parameter template does not restore it. Configuring it for an imported parameter template forces a replacement.
+     * 
+     * The following arguments will be discarded. Please use new fields as soon as possible:
+     * 
+     */
+    public Optional<Output<String>> resourceGroupId() {
+        return Optional.ofNullable(this.resourceGroupId);
     }
 
     private ParameterGroupState() {}
@@ -160,6 +177,7 @@ public final class ParameterGroupState extends com.pulumi.resources.ResourceArgs
         this.name = $.name;
         this.parameterGroupName = $.parameterGroupName;
         this.parameters = $.parameters;
+        this.resourceGroupId = $.resourceGroupId;
     }
 
     public static Builder builder() {
@@ -181,7 +199,7 @@ public final class ParameterGroupState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param createTime The time when the parameter template was created. The time is in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+         * @param createTime (String) The time when the parameter template was created. The time is in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
          * 
          * @return builder
          * 
@@ -192,7 +210,7 @@ public final class ParameterGroupState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param createTime The time when the parameter template was created. The time is in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+         * @param createTime (String) The time when the parameter template was created. The time is in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
          * 
          * @return builder
          * 
@@ -202,7 +220,8 @@ public final class ParameterGroupState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param dbType The type of the database engine. Only `MySQL` is supported.
+         * @param dbType The type of the database engine. Supported values:
+         * - `MySQL`: PolarDB for MySQL.
          * 
          * @return builder
          * 
@@ -213,7 +232,8 @@ public final class ParameterGroupState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param dbType The type of the database engine. Only `MySQL` is supported.
+         * @param dbType The type of the database engine. Supported values:
+         * - `MySQL`: PolarDB for MySQL.
          * 
          * @return builder
          * 
@@ -223,10 +243,10 @@ public final class ParameterGroupState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param dbVersion The version of the database engine. Valid values:
-         * - **5.6**
-         * - **5.7**
-         * - **8.0**
+         * @param dbVersion The version of the database engine. Supported values:
+         * - `5.6`: Version 5.6.
+         * - `5.7`: Version 5.7.
+         * - `8.0`: Version 8.0.
          * 
          * @return builder
          * 
@@ -237,10 +257,10 @@ public final class ParameterGroupState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param dbVersion The version of the database engine. Valid values:
-         * - **5.6**
-         * - **5.7**
-         * - **8.0**
+         * @param dbVersion The version of the database engine. Supported values:
+         * - `5.6`: Version 5.6.
+         * - `5.7`: Version 5.7.
+         * - `8.0`: Version 8.0.
          * 
          * @return builder
          * 
@@ -271,7 +291,7 @@ public final class ParameterGroupState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param name . Field &#39;name&#39; has been deprecated from provider version 1.263.0. New field &#39;parameter_group_name&#39; instead.
+         * @param name . Field `name` has been deprecated from provider version 1.263.0. New field `parameterGroupName` instead.
          * 
          * @return builder
          * 
@@ -285,7 +305,7 @@ public final class ParameterGroupState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param name . Field &#39;name&#39; has been deprecated from provider version 1.263.0. New field &#39;parameter_group_name&#39; instead.
+         * @param name . Field `name` has been deprecated from provider version 1.263.0. New field `parameterGroupName` instead.
          * 
          * @return builder
          * 
@@ -331,8 +351,6 @@ public final class ParameterGroupState extends com.pulumi.resources.ResourceArgs
          * 
          * &gt; **NOTE:**  You can view all parameter details for the target database engine version database cluster through the [DescribeParameterTemplates](https://next.api.alibabacloud.com/document/polardb/2017-08-01/DescribeParameterTemplates), including parameter name, value.
          * 
-         * The following arguments will be discarded. Please use new fields as soon as possible:
-         * 
          * @return builder
          * 
          */
@@ -346,8 +364,6 @@ public final class ParameterGroupState extends com.pulumi.resources.ResourceArgs
          * 
          * &gt; **NOTE:**  You can view all parameter details for the target database engine version database cluster through the [DescribeParameterTemplates](https://next.api.alibabacloud.com/document/polardb/2017-08-01/DescribeParameterTemplates), including parameter name, value.
          * 
-         * The following arguments will be discarded. Please use new fields as soon as possible:
-         * 
          * @return builder
          * 
          */
@@ -360,13 +376,36 @@ public final class ParameterGroupState extends com.pulumi.resources.ResourceArgs
          * 
          * &gt; **NOTE:**  You can view all parameter details for the target database engine version database cluster through the [DescribeParameterTemplates](https://next.api.alibabacloud.com/document/polardb/2017-08-01/DescribeParameterTemplates), including parameter name, value.
          * 
-         * The following arguments will be discarded. Please use new fields as soon as possible:
-         * 
          * @return builder
          * 
          */
         public Builder parameters(ParameterGroupParameterArgs... parameters) {
             return parameters(List.of(parameters));
+        }
+
+        /**
+         * @param resourceGroupId The ID of the resource group in which to create the parameter template. You can use the ID of an `alicloud.resourcemanager.ResourceGroup` resource, for example, `alicloud_resource_manager_resource_group.example.id`. This argument is only used when creating the parameter template. The PolarDB API does not return it, so it cannot be read back or used to detect drift, and importing an existing parameter template does not restore it. Configuring it for an imported parameter template forces a replacement.
+         * 
+         * The following arguments will be discarded. Please use new fields as soon as possible:
+         * 
+         * @return builder
+         * 
+         */
+        public Builder resourceGroupId(@Nullable Output<String> resourceGroupId) {
+            $.resourceGroupId = resourceGroupId;
+            return this;
+        }
+
+        /**
+         * @param resourceGroupId The ID of the resource group in which to create the parameter template. You can use the ID of an `alicloud.resourcemanager.ResourceGroup` resource, for example, `alicloud_resource_manager_resource_group.example.id`. This argument is only used when creating the parameter template. The PolarDB API does not return it, so it cannot be read back or used to detect drift, and importing an existing parameter template does not restore it. Configuring it for an imported parameter template forces a replacement.
+         * 
+         * The following arguments will be discarded. Please use new fields as soon as possible:
+         * 
+         * @return builder
+         * 
+         */
+        public Builder resourceGroupId(String resourceGroupId) {
+            return resourceGroupId(Output.of(resourceGroupId));
         }
 
         public ParameterGroupState build() {

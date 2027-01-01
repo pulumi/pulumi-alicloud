@@ -142,7 +142,7 @@ type NodeGroup struct {
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	AutoRenew pulumi.BoolPtrOutput `pulumi:"autoRenew"`
-	// The creation time of the node group.
+	// (String) The creation time of the node group.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Number of CUs. CU (Compute Unit) is the basic unit of service measurement, where 1 CU = 1 vCPU + 4 GiB memory. When SpecType is memory-optimized, 1 CU = 1 vCPU + 8 GiB memory.
 	Cu pulumi.IntPtrOutput `pulumi:"cu"`
@@ -164,7 +164,7 @@ type NodeGroup struct {
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
 	// Node group local SSD instance specification. This value is only relevant when based on ECS instances and SpecType is set to local SSD/large-scale storage.
 	LocalStorageInstanceType pulumi.StringPtrOutput `pulumi:"localStorageInstanceType"`
-	// The ID of the node group.
+	// (String) The ID of the node group.
 	NodeGroupId pulumi.StringOutput `pulumi:"nodeGroupId"`
 	// The name of the node group.
 	NodeGroupName pulumi.StringPtrOutput `pulumi:"nodeGroupName"`
@@ -184,7 +184,7 @@ type NodeGroup struct {
 	//
 	// > **NOTE:** This parameter only applies during resource creation, update. If modified in isolation without other property changes, Terraform will not trigger any action.
 	PromotionOptionNo pulumi.StringPtrOutput `pulumi:"promotionOptionNo"`
-	// The region ID of the node group.
+	// (String) The region ID of the node group.
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
 	// Number of nodes.
 	ResidentNodeNumber pulumi.IntPtrOutput `pulumi:"residentNodeNumber"`
@@ -195,7 +195,7 @@ type NodeGroup struct {
 	// - ramEnhanced: Memory-enhanced type.
 	// - networkEnhanced: Network-enhanced type.
 	SpecType pulumi.StringPtrOutput `pulumi:"specType"`
-	// Node group status, including the following values:_FAILED: Creation failed._CONFIG: Modifying configuration._TIMEZONE: Modifying timezone._SCALING_OUT: Elastic scaling out._SCALING_IN: Elastic scaling in._OUT: Scaling out._IN: Scaling in._UP: Scaling up (upgrading configuration)._DOWN: Scaling down (downgrading configuration)._PUBLIC_NETWORK: Enabling public network._PUBLIC_NETWORK: Disabling public network._AZ: Switching availability zones.
+	// (String) Node group status, including the following values:_FAILED: Creation failed._CONFIG: Modifying configuration._TIMEZONE: Modifying timezone._SCALING_OUT: Elastic scaling out._SCALING_IN: Elastic scaling in._OUT: Scaling out._IN: Scaling in._UP: Scaling up (upgrading configuration)._DOWN: Scaling down (downgrading configuration)._PUBLIC_NETWORK: Enabling public network._PUBLIC_NETWORK: Disabling public network._AZ: Switching availability zones.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// Performance levels of the cloud disk. Includes the following values:
 	// - pl0: Maximum random read/write IOPS of a single disk is 10,000.
@@ -241,7 +241,7 @@ type nodeGroupState struct {
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	AutoRenew *bool `pulumi:"autoRenew"`
-	// The creation time of the node group.
+	// (String) The creation time of the node group.
 	CreateTime *string `pulumi:"createTime"`
 	// Number of CUs. CU (Compute Unit) is the basic unit of service measurement, where 1 CU = 1 vCPU + 4 GiB memory. When SpecType is memory-optimized, 1 CU = 1 vCPU + 8 GiB memory.
 	Cu *int `pulumi:"cu"`
@@ -263,7 +263,7 @@ type nodeGroupState struct {
 	InstanceId *string `pulumi:"instanceId"`
 	// Node group local SSD instance specification. This value is only relevant when based on ECS instances and SpecType is set to local SSD/large-scale storage.
 	LocalStorageInstanceType *string `pulumi:"localStorageInstanceType"`
-	// The ID of the node group.
+	// (String) The ID of the node group.
 	NodeGroupId *string `pulumi:"nodeGroupId"`
 	// The name of the node group.
 	NodeGroupName *string `pulumi:"nodeGroupName"`
@@ -283,7 +283,7 @@ type nodeGroupState struct {
 	//
 	// > **NOTE:** This parameter only applies during resource creation, update. If modified in isolation without other property changes, Terraform will not trigger any action.
 	PromotionOptionNo *string `pulumi:"promotionOptionNo"`
-	// The region ID of the node group.
+	// (String) The region ID of the node group.
 	RegionId *string `pulumi:"regionId"`
 	// Number of nodes.
 	ResidentNodeNumber *int `pulumi:"residentNodeNumber"`
@@ -294,7 +294,7 @@ type nodeGroupState struct {
 	// - ramEnhanced: Memory-enhanced type.
 	// - networkEnhanced: Network-enhanced type.
 	SpecType *string `pulumi:"specType"`
-	// Node group status, including the following values:_FAILED: Creation failed._CONFIG: Modifying configuration._TIMEZONE: Modifying timezone._SCALING_OUT: Elastic scaling out._SCALING_IN: Elastic scaling in._OUT: Scaling out._IN: Scaling in._UP: Scaling up (upgrading configuration)._DOWN: Scaling down (downgrading configuration)._PUBLIC_NETWORK: Enabling public network._PUBLIC_NETWORK: Disabling public network._AZ: Switching availability zones.
+	// (String) Node group status, including the following values:_FAILED: Creation failed._CONFIG: Modifying configuration._TIMEZONE: Modifying timezone._SCALING_OUT: Elastic scaling out._SCALING_IN: Elastic scaling in._OUT: Scaling out._IN: Scaling in._UP: Scaling up (upgrading configuration)._DOWN: Scaling down (downgrading configuration)._PUBLIC_NETWORK: Enabling public network._PUBLIC_NETWORK: Disabling public network._AZ: Switching availability zones.
 	Status *string `pulumi:"status"`
 	// Performance levels of the cloud disk. Includes the following values:
 	// - pl0: Maximum random read/write IOPS of a single disk is 10,000.
@@ -311,7 +311,7 @@ type NodeGroupState struct {
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	AutoRenew pulumi.BoolPtrInput
-	// The creation time of the node group.
+	// (String) The creation time of the node group.
 	CreateTime pulumi.StringPtrInput
 	// Number of CUs. CU (Compute Unit) is the basic unit of service measurement, where 1 CU = 1 vCPU + 4 GiB memory. When SpecType is memory-optimized, 1 CU = 1 vCPU + 8 GiB memory.
 	Cu pulumi.IntPtrInput
@@ -333,7 +333,7 @@ type NodeGroupState struct {
 	InstanceId pulumi.StringPtrInput
 	// Node group local SSD instance specification. This value is only relevant when based on ECS instances and SpecType is set to local SSD/large-scale storage.
 	LocalStorageInstanceType pulumi.StringPtrInput
-	// The ID of the node group.
+	// (String) The ID of the node group.
 	NodeGroupId pulumi.StringPtrInput
 	// The name of the node group.
 	NodeGroupName pulumi.StringPtrInput
@@ -353,7 +353,7 @@ type NodeGroupState struct {
 	//
 	// > **NOTE:** This parameter only applies during resource creation, update. If modified in isolation without other property changes, Terraform will not trigger any action.
 	PromotionOptionNo pulumi.StringPtrInput
-	// The region ID of the node group.
+	// (String) The region ID of the node group.
 	RegionId pulumi.StringPtrInput
 	// Number of nodes.
 	ResidentNodeNumber pulumi.IntPtrInput
@@ -364,7 +364,7 @@ type NodeGroupState struct {
 	// - ramEnhanced: Memory-enhanced type.
 	// - networkEnhanced: Network-enhanced type.
 	SpecType pulumi.StringPtrInput
-	// Node group status, including the following values:_FAILED: Creation failed._CONFIG: Modifying configuration._TIMEZONE: Modifying timezone._SCALING_OUT: Elastic scaling out._SCALING_IN: Elastic scaling in._OUT: Scaling out._IN: Scaling in._UP: Scaling up (upgrading configuration)._DOWN: Scaling down (downgrading configuration)._PUBLIC_NETWORK: Enabling public network._PUBLIC_NETWORK: Disabling public network._AZ: Switching availability zones.
+	// (String) Node group status, including the following values:_FAILED: Creation failed._CONFIG: Modifying configuration._TIMEZONE: Modifying timezone._SCALING_OUT: Elastic scaling out._SCALING_IN: Elastic scaling in._OUT: Scaling out._IN: Scaling in._UP: Scaling up (upgrading configuration)._DOWN: Scaling down (downgrading configuration)._PUBLIC_NETWORK: Enabling public network._PUBLIC_NETWORK: Disabling public network._AZ: Switching availability zones.
 	Status pulumi.StringPtrInput
 	// Performance levels of the cloud disk. Includes the following values:
 	// - pl0: Maximum random read/write IOPS of a single disk is 10,000.
@@ -605,7 +605,7 @@ func (o NodeGroupOutput) AutoRenew() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *NodeGroup) pulumi.BoolPtrOutput { return v.AutoRenew }).(pulumi.BoolPtrOutput)
 }
 
-// The creation time of the node group.
+// (String) The creation time of the node group.
 func (o NodeGroupOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *NodeGroup) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -651,7 +651,7 @@ func (o NodeGroupOutput) LocalStorageInstanceType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *NodeGroup) pulumi.StringPtrOutput { return v.LocalStorageInstanceType }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the node group.
+// (String) The ID of the node group.
 func (o NodeGroupOutput) NodeGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *NodeGroup) pulumi.StringOutput { return v.NodeGroupId }).(pulumi.StringOutput)
 }
@@ -686,7 +686,7 @@ func (o NodeGroupOutput) PromotionOptionNo() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *NodeGroup) pulumi.StringPtrOutput { return v.PromotionOptionNo }).(pulumi.StringPtrOutput)
 }
 
-// The region ID of the node group.
+// (String) The region ID of the node group.
 func (o NodeGroupOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *NodeGroup) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }
@@ -706,7 +706,7 @@ func (o NodeGroupOutput) SpecType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *NodeGroup) pulumi.StringPtrOutput { return v.SpecType }).(pulumi.StringPtrOutput)
 }
 
-// Node group status, including the following values:_FAILED: Creation failed._CONFIG: Modifying configuration._TIMEZONE: Modifying timezone._SCALING_OUT: Elastic scaling out._SCALING_IN: Elastic scaling in._OUT: Scaling out._IN: Scaling in._UP: Scaling up (upgrading configuration)._DOWN: Scaling down (downgrading configuration)._PUBLIC_NETWORK: Enabling public network._PUBLIC_NETWORK: Disabling public network._AZ: Switching availability zones.
+// (String) Node group status, including the following values:_FAILED: Creation failed._CONFIG: Modifying configuration._TIMEZONE: Modifying timezone._SCALING_OUT: Elastic scaling out._SCALING_IN: Elastic scaling in._OUT: Scaling out._IN: Scaling in._UP: Scaling up (upgrading configuration)._DOWN: Scaling down (downgrading configuration)._PUBLIC_NETWORK: Enabling public network._PUBLIC_NETWORK: Disabling public network._AZ: Switching availability zones.
 func (o NodeGroupOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *NodeGroup) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

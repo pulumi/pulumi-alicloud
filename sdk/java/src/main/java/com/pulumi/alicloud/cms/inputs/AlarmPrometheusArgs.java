@@ -48,14 +48,18 @@ public final class AlarmPrometheusArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The PromQL query statement. **Note:** The data obtained by using the PromQL query statement is the monitoring data. You must include the alert threshold in this statement.
+     * The PromQL query statement.
+     * 
+     * &gt; **NOTE:** The data obtained by using the PromQL query statement is the monitoring data. You must include the alert threshold in this statement.
      * 
      */
     @Import(name="promQl")
     private @Nullable Output<String> promQl;
 
     /**
-     * @return The PromQL query statement. **Note:** The data obtained by using the PromQL query statement is the monitoring data. You must include the alert threshold in this statement.
+     * @return The PromQL query statement.
+     * 
+     * &gt; **NOTE:** The data obtained by using the PromQL query statement is the monitoring data. You must include the alert threshold in this statement.
      * 
      */
     public Optional<Output<String>> promQl() {
@@ -147,7 +151,9 @@ public final class AlarmPrometheusArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param promQl The PromQL query statement. **Note:** The data obtained by using the PromQL query statement is the monitoring data. You must include the alert threshold in this statement.
+         * @param promQl The PromQL query statement.
+         * 
+         * &gt; **NOTE:** The data obtained by using the PromQL query statement is the monitoring data. You must include the alert threshold in this statement.
          * 
          * @return builder
          * 
@@ -158,7 +164,9 @@ public final class AlarmPrometheusArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param promQl The PromQL query statement. **Note:** The data obtained by using the PromQL query statement is the monitoring data. You must include the alert threshold in this statement.
+         * @param promQl The PromQL query statement.
+         * 
+         * &gt; **NOTE:** The data obtained by using the PromQL query statement is the monitoring data. You must include the alert threshold in this statement.
          * 
          * @return builder
          * 

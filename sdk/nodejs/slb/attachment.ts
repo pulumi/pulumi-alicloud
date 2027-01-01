@@ -121,7 +121,7 @@ export class Attachment extends pulumi.CustomResource {
      */
     declare public readonly backendServers: pulumi.Output<string>;
     /**
-     * Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to false.
+     * Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to `false`.
      */
     declare public readonly deleteProtectionValidation: pulumi.Output<boolean | undefined>;
     /**
@@ -133,11 +133,11 @@ export class Attachment extends pulumi.CustomResource {
      */
     declare public readonly loadBalancerId: pulumi.Output<string>;
     /**
-     * Type of the instances. Valid value ecs, eni. Default to ecs.
+     * Type of the instances. Valid value ecs, eni. Default to `ecs`. Valid values: `eni`, `ecs`.
      */
     declare public readonly serverType: pulumi.Output<string | undefined>;
     /**
-     * Weight of the instances. Valid value range: [0-100]. Default to 100.
+     * Weight of the instances. Valid value range: [0-100]. Default to `100`.
      */
     declare public readonly weight: pulumi.Output<number | undefined>;
 
@@ -189,7 +189,7 @@ export interface AttachmentState {
      */
     backendServers?: pulumi.Input<string | undefined>;
     /**
-     * Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to false.
+     * Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to `false`.
      */
     deleteProtectionValidation?: pulumi.Input<boolean | undefined>;
     /**
@@ -201,11 +201,11 @@ export interface AttachmentState {
      */
     loadBalancerId?: pulumi.Input<string | undefined>;
     /**
-     * Type of the instances. Valid value ecs, eni. Default to ecs.
+     * Type of the instances. Valid value ecs, eni. Default to `ecs`. Valid values: `eni`, `ecs`.
      */
     serverType?: pulumi.Input<string | undefined>;
     /**
-     * Weight of the instances. Valid value range: [0-100]. Default to 100.
+     * Weight of the instances. Valid value range: [0-100]. Default to `100`.
      */
     weight?: pulumi.Input<number | undefined>;
 }
@@ -219,7 +219,7 @@ export interface AttachmentArgs {
      */
     backendServers?: pulumi.Input<string | undefined>;
     /**
-     * Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to false.
+     * Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to `false`.
      */
     deleteProtectionValidation?: pulumi.Input<boolean | undefined>;
     /**
@@ -231,11 +231,11 @@ export interface AttachmentArgs {
      */
     loadBalancerId: pulumi.Input<string>;
     /**
-     * Type of the instances. Valid value ecs, eni. Default to ecs.
+     * Type of the instances. Valid value ecs, eni. Default to `ecs`. Valid values: `eni`, `ecs`.
      */
     serverType?: pulumi.Input<string | undefined>;
     /**
-     * Weight of the instances. Valid value range: [0-100]. Default to 100.
+     * Weight of the instances. Valid value range: [0-100]. Default to `100`.
      */
     weight?: pulumi.Input<number | undefined>;
 }

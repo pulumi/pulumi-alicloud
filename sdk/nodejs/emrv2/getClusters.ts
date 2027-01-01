@@ -191,7 +191,7 @@ export interface GetClustersArgs {
      */
     ids?: string[];
     /**
-     * The max results is used to list clusters for next page.
+     * The max results is used to list clusters for next page. Default Value: `50`.
      */
     maxResults?: number;
     /**
@@ -225,13 +225,13 @@ export interface GetClustersArgs {
  */
 export interface GetClustersResult {
     /**
-     * The name of the emr cluster.
+     * (String) The name of the emr cluster.
      */
     readonly clusterName?: string;
     readonly clusterStates?: string[];
     readonly clusterTypes?: string[];
     /**
-     * A list of Emr Clusters. Each element contains the following attributes:
+     * A list of Emr Clusters.
      */
     readonly clusters: outputs.emrv2.GetClustersCluster[];
     /**
@@ -239,20 +239,20 @@ export interface GetClustersResult {
      */
     readonly id: string;
     /**
-     * A list of Cluster IDS.
+     * (List) A list of Cluster IDS.
      */
     readonly ids: string[];
     readonly maxResults?: number;
     readonly nameRegex?: string;
     /**
-     * A list of Cluster names.
+     * (List) A list of Cluster names.
      */
     readonly names: string[];
     readonly nextToken?: string;
     readonly outputFile?: string;
     readonly paymentTypes?: string[];
     /**
-     * The resource group id of the resource.
+     * (String) The resource group id of the resource.
      */
     readonly resourceGroupId?: string;
     /**
@@ -449,7 +449,7 @@ export interface GetClustersOutputArgs {
      */
     ids?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The max results is used to list clusters for next page.
+     * The max results is used to list clusters for next page. Default Value: `50`.
      */
     maxResults?: pulumi.Input<number | undefined>;
     /**

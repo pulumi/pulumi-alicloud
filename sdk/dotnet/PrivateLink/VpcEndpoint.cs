@@ -93,6 +93,66 @@ namespace Pulumi.AliCloud.PrivateLink
     /// });
     /// ```
     /// 
+    /// Usage with Vpc Endpoint Zone
+    /// 
+    /// The `alicloud.privatelink.VpcEndpoint` and `alicloud.privatelink.VpcEndpointZone` resources are separate. You can use them together to add a zone to a VPC endpoint. The following example creates a VPC endpoint and then adds a zone to it by referencing the endpoint ID, a vSwitch in the same zone, and the zone ID.
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using AliCloud = Pulumi.AliCloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var config = new Config();
+    ///     var name = config.Get("name") ?? "terraform-example";
+    ///     var example = AliCloud.GetZones.Invoke(new()
+    ///     {
+    ///         AvailableResourceCreation = "VSwitch",
+    ///     });
+    /// 
+    ///     var exampleNetwork = new AliCloud.Vpc.Network("example", new()
+    ///     {
+    ///         VpcName = name,
+    ///         CidrBlock = "10.0.0.0/8",
+    ///     });
+    /// 
+    ///     var exampleSwitch = new AliCloud.Vpc.Switch("example", new()
+    ///     {
+    ///         VswitchName = name,
+    ///         CidrBlock = "10.1.0.0/16",
+    ///         VpcId = exampleNetwork.Id,
+    ///         ZoneId = example.Apply(getZonesResult =&gt; getZonesResult.Zones[0]?.Id),
+    ///     });
+    /// 
+    ///     var exampleSecurityGroup = new AliCloud.Ecs.SecurityGroup("example", new()
+    ///     {
+    ///         Name = name,
+    ///         VpcId = exampleNetwork.Id,
+    ///     });
+    /// 
+    ///     var exampleVpcEndpoint = new AliCloud.PrivateLink.VpcEndpoint("example", new()
+    ///     {
+    ///         ServiceId = "epsrv-k1apjysze8u1l9t6uyg9",
+    ///         SecurityGroupIds = new[]
+    ///         {
+    ///             exampleSecurityGroup.Id,
+    ///         },
+    ///         VpcId = exampleNetwork.Id,
+    ///         VpcEndpointName = name,
+    ///     });
+    /// 
+    ///     var exampleVpcEndpointZone = new AliCloud.PrivateLink.VpcEndpointZone("example", new()
+    ///     {
+    ///         EndpointId = exampleVpcEndpoint.Id,
+    ///         VswitchId = exampleSwitch.Id,
+    ///         ZoneId = example.Apply(getZonesResult =&gt; getZonesResult.Zones[0]?.Id),
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
     /// 📚 Need more examples? VIEW MORE EXAMPLES
     /// 
     /// ## Import
@@ -107,7 +167,7 @@ namespace Pulumi.AliCloud.PrivateLink
     public partial class VpcEndpoint : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The IP address version. Valid values:
+        /// The IP address version. Valid values: `IPv4`, `DualStack`, `IPv6`.
         /// - `IPv4` (default): IPv4.
         /// - `DualStack`: dual-stack.
         /// </summary>
@@ -115,19 +175,19 @@ namespace Pulumi.AliCloud.PrivateLink
         public Output<string> AddressIpVersion { get; private set; } = null!;
 
         /// <summary>
-        /// The bandwidth of the endpoint connection.  1024 to 10240. Unit: Mbit/s.
+        /// (Int) The bandwidth of the endpoint connection.  1024 to 10240. Unit: Mbit/s.
         /// </summary>
         [Output("bandwidth")]
         public Output<int> Bandwidth { get; private set; } = null!;
 
         /// <summary>
-        /// The state of the endpoint connection.
+        /// (String) The state of the endpoint connection.
         /// </summary>
         [Output("connectionStatus")]
         public Output<string> ConnectionStatus { get; private set; } = null!;
 
         /// <summary>
-        /// The time when the endpoint was created.
+        /// (String) The time when the endpoint was created.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -145,7 +205,7 @@ namespace Pulumi.AliCloud.PrivateLink
         public Output<bool?> DryRun { get; private set; } = null!;
 
         /// <summary>
-        /// The service state of the endpoint.
+        /// (String) The service state of the endpoint.
         /// </summary>
         [Output("endpointBusinessStatus")]
         public Output<string> EndpointBusinessStatus { get; private set; } = null!;
@@ -157,7 +217,7 @@ namespace Pulumi.AliCloud.PrivateLink
         public Output<string?> EndpointDescription { get; private set; } = null!;
 
         /// <summary>
-        /// The domain name of the endpoint.
+        /// (String) The domain name of the endpoint.
         /// </summary>
         [Output("endpointDomain")]
         public Output<string> EndpointDomain { get; private set; } = null!;
@@ -165,6 +225,7 @@ namespace Pulumi.AliCloud.PrivateLink
         /// <summary>
         /// The type of the endpoint. Valid values:
         /// - `Interface`: an interface endpoint. You can add Application Load Balancer (ALB), Classic Load Balancer (CLB), and Network Load Balancer (NLB) instances as service resources.
+        /// - `Reverse`: a reverse endpoint. You can add a VPC NAT gateway as a service resource. Reverse endpoints are supported only for services provided by Alibaba Cloud and ecosystem partners and cannot be self-created.
         /// - `GatewayLoadBalancer`: a Gateway Load Balancer endpoint. You can add a Gateway Load Balancer (GWLB) as a service resource.
         /// </summary>
         [Output("endpointType")]
@@ -183,7 +244,7 @@ namespace Pulumi.AliCloud.PrivateLink
         public Output<bool?> ProtectedEnabled { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.239.0) The region ID of the endpoint.
+        /// (String, Available since v1.239.0) The region ID of the endpoint.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
@@ -221,7 +282,7 @@ namespace Pulumi.AliCloud.PrivateLink
         public Output<string> ServiceRegionId { get; private set; } = null!;
 
         /// <summary>
-        /// The state of the endpoint.
+        /// (String) The state of the endpoint.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -297,7 +358,7 @@ namespace Pulumi.AliCloud.PrivateLink
     public sealed class VpcEndpointArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The IP address version. Valid values:
+        /// The IP address version. Valid values: `IPv4`, `DualStack`, `IPv6`.
         /// - `IPv4` (default): IPv4.
         /// - `DualStack`: dual-stack.
         /// </summary>
@@ -325,6 +386,7 @@ namespace Pulumi.AliCloud.PrivateLink
         /// <summary>
         /// The type of the endpoint. Valid values:
         /// - `Interface`: an interface endpoint. You can add Application Load Balancer (ALB), Classic Load Balancer (CLB), and Network Load Balancer (NLB) instances as service resources.
+        /// - `Reverse`: a reverse endpoint. You can add a VPC NAT gateway as a service resource. Reverse endpoints are supported only for services provided by Alibaba Cloud and ecosystem partners and cannot be self-created.
         /// - `GatewayLoadBalancer`: a Gateway Load Balancer endpoint. You can add a Gateway Load Balancer (GWLB) as a service resource.
         /// </summary>
         [Input("endpointType")]
@@ -419,7 +481,7 @@ namespace Pulumi.AliCloud.PrivateLink
     public sealed class VpcEndpointState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The IP address version. Valid values:
+        /// The IP address version. Valid values: `IPv4`, `DualStack`, `IPv6`.
         /// - `IPv4` (default): IPv4.
         /// - `DualStack`: dual-stack.
         /// </summary>
@@ -427,19 +489,19 @@ namespace Pulumi.AliCloud.PrivateLink
         public Input<string>? AddressIpVersion { get; set; }
 
         /// <summary>
-        /// The bandwidth of the endpoint connection.  1024 to 10240. Unit: Mbit/s.
+        /// (Int) The bandwidth of the endpoint connection.  1024 to 10240. Unit: Mbit/s.
         /// </summary>
         [Input("bandwidth")]
         public Input<int>? Bandwidth { get; set; }
 
         /// <summary>
-        /// The state of the endpoint connection.
+        /// (String) The state of the endpoint connection.
         /// </summary>
         [Input("connectionStatus")]
         public Input<string>? ConnectionStatus { get; set; }
 
         /// <summary>
-        /// The time when the endpoint was created.
+        /// (String) The time when the endpoint was created.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -457,7 +519,7 @@ namespace Pulumi.AliCloud.PrivateLink
         public Input<bool>? DryRun { get; set; }
 
         /// <summary>
-        /// The service state of the endpoint.
+        /// (String) The service state of the endpoint.
         /// </summary>
         [Input("endpointBusinessStatus")]
         public Input<string>? EndpointBusinessStatus { get; set; }
@@ -469,7 +531,7 @@ namespace Pulumi.AliCloud.PrivateLink
         public Input<string>? EndpointDescription { get; set; }
 
         /// <summary>
-        /// The domain name of the endpoint.
+        /// (String) The domain name of the endpoint.
         /// </summary>
         [Input("endpointDomain")]
         public Input<string>? EndpointDomain { get; set; }
@@ -477,6 +539,7 @@ namespace Pulumi.AliCloud.PrivateLink
         /// <summary>
         /// The type of the endpoint. Valid values:
         /// - `Interface`: an interface endpoint. You can add Application Load Balancer (ALB), Classic Load Balancer (CLB), and Network Load Balancer (NLB) instances as service resources.
+        /// - `Reverse`: a reverse endpoint. You can add a VPC NAT gateway as a service resource. Reverse endpoints are supported only for services provided by Alibaba Cloud and ecosystem partners and cannot be self-created.
         /// - `GatewayLoadBalancer`: a Gateway Load Balancer endpoint. You can add a Gateway Load Balancer (GWLB) as a service resource.
         /// </summary>
         [Input("endpointType")]
@@ -495,7 +558,7 @@ namespace Pulumi.AliCloud.PrivateLink
         public Input<bool>? ProtectedEnabled { get; set; }
 
         /// <summary>
-        /// (Available since v1.239.0) The region ID of the endpoint.
+        /// (String, Available since v1.239.0) The region ID of the endpoint.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
@@ -539,7 +602,7 @@ namespace Pulumi.AliCloud.PrivateLink
         public Input<string>? ServiceRegionId { get; set; }
 
         /// <summary>
-        /// The state of the endpoint.
+        /// (String) The state of the endpoint.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

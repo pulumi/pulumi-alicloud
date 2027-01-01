@@ -89,35 +89,35 @@ public class Zone extends com.pulumi.resources.CustomResource {
         return this.dnsGroup;
     }
     /**
-     * Whether the Private Zone is ptr.
+     * (Bool) Whether the Private Zone is ptr.
      * 
      */
     @Export(name="isPtr", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> isPtr;
 
     /**
-     * @return Whether the Private Zone is ptr.
+     * @return (Bool) Whether the Private Zone is ptr.
      * 
      */
     public Output<Boolean> isPtr() {
         return this.isPtr;
     }
     /**
-     * The language. Valid values: &#34;zh&#34;, &#34;en&#34;, &#34;jp&#34;.
+     * The language. Valid values: `zh`, `en`, `jp`.
      * 
      */
     @Export(name="lang", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> lang;
 
     /**
-     * @return The language. Valid values: &#34;zh&#34;, &#34;en&#34;, &#34;jp&#34;.
+     * @return The language. Valid values: `zh`, `en`, `jp`.
      * 
      */
     public Output<Optional<String>> lang() {
         return Codegen.optional(this.lang);
     }
     /**
-     * The name of the Private Zone. The `name` has been deprecated from provider version 1.107.0. Please use &#39;zone_name&#39; instead.
+     * The name of the Private Zone. The `name` has been deprecated from provider version 1.107.0. Please use `zoneName` instead.
      * 
      * @deprecated Field &#39;name&#39; has been deprecated from version 1.107.0. Use &#39;zone_name&#39; instead.
      * 
@@ -127,7 +127,7 @@ public class Zone extends com.pulumi.resources.CustomResource {
     private Output<String> name;
 
     /**
-     * @return The name of the Private Zone. The `name` has been deprecated from provider version 1.107.0. Please use &#39;zone_name&#39; instead.
+     * @return The name of the Private Zone. The `name` has been deprecated from provider version 1.107.0. Please use `zoneName` instead.
      * 
      */
     public Output<String> name() {
@@ -136,8 +136,8 @@ public class Zone extends com.pulumi.resources.CustomResource {
     /**
      * The recursive DNS proxy. Valid values:
      * - ZONE: indicates that the recursive DNS proxy is disabled.
-     * - RECORD: indicates that the recursive DNS proxy is enabled.
-     *   Default to &#34;ZONE&#34;.
+     * - `RECORD`: indicates that the recursive DNS proxy is enabled.
+     *   Default to `ZONE`.
      * 
      */
     @Export(name="proxyPattern", refs={String.class}, tree="[0]")
@@ -146,22 +146,22 @@ public class Zone extends com.pulumi.resources.CustomResource {
     /**
      * @return The recursive DNS proxy. Valid values:
      * - ZONE: indicates that the recursive DNS proxy is disabled.
-     * - RECORD: indicates that the recursive DNS proxy is enabled.
-     *   Default to &#34;ZONE&#34;.
+     * - `RECORD`: indicates that the recursive DNS proxy is enabled.
+     *   Default to `ZONE`.
      * 
      */
     public Output<Optional<String>> proxyPattern() {
         return Codegen.optional(this.proxyPattern);
     }
     /**
-     * The count of the Private Zone Record.
+     * (Int) The count of the Private Zone Record.
      * 
      */
     @Export(name="recordCount", refs={Integer.class}, tree="[0]")
     private Output<Integer> recordCount;
 
     /**
-     * @return The count of the Private Zone Record.
+     * @return (Int) The count of the Private Zone Record.
      * 
      */
     public Output<Integer> recordCount() {
@@ -196,14 +196,18 @@ public class Zone extends com.pulumi.resources.CustomResource {
         return this.resourceGroupId;
     }
     /**
-     * The status of the host synchronization task. Valid values:  `ON`,`OFF`. **NOTE:** You can update the `syncStatus` to enable/disable the host synchronization task.
+     * The status of the host synchronization task. Valid values:  `ON`,`OFF`.
+     * 
+     * &gt; **NOTE:** You can update the `syncStatus` to enable/disable the host synchronization task.
      * 
      */
     @Export(name="syncStatus", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> syncStatus;
 
     /**
-     * @return The status of the host synchronization task. Valid values:  `ON`,`OFF`. **NOTE:** You can update the `syncStatus` to enable/disable the host synchronization task.
+     * @return The status of the host synchronization task. Valid values:  `ON`,`OFF`.
+     * 
+     * &gt; **NOTE:** You can update the `syncStatus` to enable/disable the host synchronization task.
      * 
      */
     public Output<Optional<String>> syncStatus() {
@@ -252,14 +256,14 @@ public class Zone extends com.pulumi.resources.CustomResource {
         return this.userInfos;
     }
     /**
-     * The zoneName of the Private Zone. The `zoneName` is required when the value of the `name`  is Empty.
+     * The `zoneName` of the Private Zone. The `zoneName` is required when the value of the `name`  is Empty.
      * 
      */
     @Export(name="zoneName", refs={String.class}, tree="[0]")
     private Output<String> zoneName;
 
     /**
-     * @return The zoneName of the Private Zone. The `zoneName` is required when the value of the `name`  is Empty.
+     * @return The `zoneName` of the Private Zone. The `zoneName` is required when the value of the `name`  is Empty.
      * 
      */
     public Output<String> zoneName() {

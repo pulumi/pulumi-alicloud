@@ -16,14 +16,14 @@ public final class ServiceServiceState extends com.pulumi.resources.ResourceArgs
     public static final ServiceServiceState Empty = new ServiceServiceState();
 
     /**
-     * The status of the Service.
+     * (String) The status of the Service.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the Service.
+     * @return (String) The status of the Service.
      * 
      */
     public Optional<Output<String>> status() {
@@ -55,7 +55,7 @@ public final class ServiceServiceState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param status The status of the Service.
+         * @param status (String) The status of the Service.
          * 
          * @return builder
          * 
@@ -66,7 +66,7 @@ public final class ServiceServiceState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param status The status of the Service.
+         * @param status (String) The status of the Service.
          * 
          * @return builder
          * 

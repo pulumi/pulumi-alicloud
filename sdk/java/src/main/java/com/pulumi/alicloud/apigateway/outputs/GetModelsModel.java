@@ -11,12 +11,12 @@ import java.util.Objects;
 @CustomType
 public final class GetModelsModel {
     /**
-     * @return The creation time of the model.
+     * @return (String) The creation time of the model.
      * 
      */
     private String createTime;
     /**
-     * @return The description of the model.
+     * @return (String) The description of the model.
      * 
      */
     private String description;
@@ -26,12 +26,12 @@ public final class GetModelsModel {
      */
     private String groupId;
     /**
-     * @return The ID of the Api Gateway Model.
+     * @return (String) The ID of the Api Gateway Model.
      * 
      */
     private String id;
     /**
-     * @return The id of the model.
+     * @return (String) The id of the model.
      * 
      */
     private String modelId;
@@ -41,31 +41,31 @@ public final class GetModelsModel {
      */
     private String modelName;
     /**
-     * @return The reference of the model.
+     * @return (String) The reference of the model.
      * 
      */
     private String modelRef;
     /**
-     * @return The modified time of the model.
+     * @return (String) The modified time of the model.
      * 
      */
     private String modifiedTime;
     /**
-     * @return The schema of the model.
+     * @return (String) The schema of the model.
      * 
      */
     private String schema;
 
     private GetModelsModel() {}
     /**
-     * @return The creation time of the model.
+     * @return (String) The creation time of the model.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The description of the model.
+     * @return (String) The description of the model.
      * 
      */
     public String description() {
@@ -79,14 +79,14 @@ public final class GetModelsModel {
         return this.groupId;
     }
     /**
-     * @return The ID of the Api Gateway Model.
+     * @return (String) The ID of the Api Gateway Model.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The id of the model.
+     * @return (String) The id of the model.
      * 
      */
     public String modelId() {
@@ -100,21 +100,21 @@ public final class GetModelsModel {
         return this.modelName;
     }
     /**
-     * @return The reference of the model.
+     * @return (String) The reference of the model.
      * 
      */
     public String modelRef() {
         return this.modelRef;
     }
     /**
-     * @return The modified time of the model.
+     * @return (String) The modified time of the model.
      * 
      */
     public String modifiedTime() {
         return this.modifiedTime;
     }
     /**
-     * @return The schema of the model.
+     * @return (String) The schema of the model.
      * 
      */
     public String schema() {

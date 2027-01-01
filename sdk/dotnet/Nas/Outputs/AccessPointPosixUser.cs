@@ -18,7 +18,7 @@ namespace Pulumi.AliCloud.Nas.Outputs
         /// </summary>
         public readonly int? PosixGroupId;
         /// <summary>
-        /// The ID of the second user group.
+        /// (List) The ID of the second user group.
         /// </summary>
         public readonly ImmutableArray<int> PosixSecondaryGroupIds;
         /// <summary>

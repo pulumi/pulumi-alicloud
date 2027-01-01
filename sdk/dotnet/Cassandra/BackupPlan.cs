@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Cassandra
     /// 
     /// For information about Cassandra Backup Plan and how to use it, see [What is Backup Plan](https://www.alibabacloud.com/help/doc-detail/157522.htm).
     /// 
-    /// &gt; **NOTE:** Available in v1.128.0+.
+    /// &gt; **NOTE:** Available since v1.128.0.
     /// 
     /// &gt; **DEPRECATED:**  This resource has been [deprecated](https://www.alibabacloud.com/help/en/apsaradb-for-cassandra/latest/cassandra-delisting-notice) from version `1.220.0`.
     /// 
@@ -60,7 +60,7 @@ namespace Pulumi.AliCloud.Cassandra
         public Output<string> DataCenterId { get; private set; } = null!;
 
         /// <summary>
-        /// The duration for which you want to retain the backup. Valid values: 1 to 30. Unit: days. Default value: `30`.
+        /// The duration for which you want to retain the backup. Valid values: `1` to `30`. Unit: days. Default value: `30`.
         /// </summary>
         [Output("retentionPeriod")]
         public Output<int> RetentionPeriod { get; private set; } = null!;
@@ -142,7 +142,7 @@ namespace Pulumi.AliCloud.Cassandra
         public Input<string> DataCenterId { get; set; } = null!;
 
         /// <summary>
-        /// The duration for which you want to retain the backup. Valid values: 1 to 30. Unit: days. Default value: `30`.
+        /// The duration for which you want to retain the backup. Valid values: `1` to `30`. Unit: days. Default value: `30`.
         /// </summary>
         [Input("retentionPeriod")]
         public Input<int>? RetentionPeriod { get; set; }
@@ -186,7 +186,7 @@ namespace Pulumi.AliCloud.Cassandra
         public Input<string>? DataCenterId { get; set; }
 
         /// <summary>
-        /// The duration for which you want to retain the backup. Valid values: 1 to 30. Unit: days. Default value: `30`.
+        /// The duration for which you want to retain the backup. Valid values: `1` to `30`. Unit: days. Default value: `30`.
         /// </summary>
         [Input("retentionPeriod")]
         public Input<int>? RetentionPeriod { get; set; }

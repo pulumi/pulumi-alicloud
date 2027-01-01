@@ -99,7 +99,7 @@ namespace Pulumi.AliCloud.Ehpc
         public Output<string?> PackagePath { get; private set; } = null!;
 
         /// <summary>
-        /// The Job Priority.
+        /// The job priority. Valid values: `0` to `9`. A larger value indicates a higher priority. Default value: `0`.
         /// </summary>
         [Output("priority")]
         public Output<int?> Priority { get; private set; } = null!;
@@ -147,7 +147,7 @@ namespace Pulumi.AliCloud.Ehpc
         public Output<int?> Thread { get; private set; } = null!;
 
         /// <summary>
-        /// The Job of the Environment Variable.
+        /// The environment variables of the job, in JSON array format. The variables can be accessed in the job execution file. Each element is an object with the keys `Name` and `Value`. For example, `[{"Name":"ENV_NAME","Value":"ENV_VALUE"}]`.
         /// </summary>
         [Output("variables")]
         public Output<string?> Variables { get; private set; } = null!;
@@ -247,7 +247,7 @@ namespace Pulumi.AliCloud.Ehpc
         public Input<string>? PackagePath { get; set; }
 
         /// <summary>
-        /// The Job Priority.
+        /// The job priority. Valid values: `0` to `9`. A larger value indicates a higher priority. Default value: `0`.
         /// </summary>
         [Input("priority")]
         public Input<int>? Priority { get; set; }
@@ -295,7 +295,7 @@ namespace Pulumi.AliCloud.Ehpc
         public Input<int>? Thread { get; set; }
 
         /// <summary>
-        /// The Job of the Environment Variable.
+        /// The environment variables of the job, in JSON array format. The variables can be accessed in the job execution file. Each element is an object with the keys `Name` and `Value`. For example, `[{"Name":"ENV_NAME","Value":"ENV_VALUE"}]`.
         /// </summary>
         [Input("variables")]
         public Input<string>? Variables { get; set; }
@@ -357,7 +357,7 @@ namespace Pulumi.AliCloud.Ehpc
         public Input<string>? PackagePath { get; set; }
 
         /// <summary>
-        /// The Job Priority.
+        /// The job priority. Valid values: `0` to `9`. A larger value indicates a higher priority. Default value: `0`.
         /// </summary>
         [Input("priority")]
         public Input<int>? Priority { get; set; }
@@ -405,7 +405,7 @@ namespace Pulumi.AliCloud.Ehpc
         public Input<int>? Thread { get; set; }
 
         /// <summary>
-        /// The Job of the Environment Variable.
+        /// The environment variables of the job, in JSON array format. The variables can be accessed in the job execution file. Each element is an object with the keys `Name` and `Value`. For example, `[{"Name":"ENV_NAME","Value":"ENV_VALUE"}]`.
         /// </summary>
         [Input("variables")]
         public Input<string>? Variables { get; set; }

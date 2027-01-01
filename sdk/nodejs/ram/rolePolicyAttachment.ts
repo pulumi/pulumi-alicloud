@@ -23,21 +23,21 @@ import * as utilities from "../utilities";
  * // Create a RAM Role Policy attachment.
  * const role = new alicloud.ram.Role("role", {
  *     roleName: "roleName",
- *     assumeRolePolicyDocument: `    {
- *       \\"Statement\\": [
- *         {
- *           \\"Action\\": \\"sts:AssumeRole\\",
- *           \\"Effect\\": \\"Allow\\",
- *           \\"Principal\\": {
- *             \\"Service\\": [
- *               \\"apigateway.aliyuncs.com\\", 
- *               \\"ecs.aliyuncs.com\\"
- *             ]
- *           }
- *         }
- *       ],
- *       \\"Version\\": \\"1\\"
+ *     assumeRolePolicyDocument: `{
+ *   \\"Statement\\": [
+ *     {
+ *       \\"Action\\": \\"sts:AssumeRole\\",
+ *       \\"Effect\\": \\"Allow\\",
+ *       \\"Principal\\": {
+ *         \\"Service\\": [
+ *           \\"apigateway.aliyuncs.com\\",
+ *           \\"ecs.aliyuncs.com\\"
+ *         ]
+ *       }
  *     }
+ *   ],
+ *   \\"Version\\": \\"1\\"
+ * }
  * `,
  *     description: "this is a role test.",
  * });
@@ -47,22 +47,22 @@ import * as utilities from "../utilities";
  * });
  * const policy = new alicloud.ram.Policy("policy", {
  *     policyName: `tf-example-${_default.result}`,
- *     policyDocument: `  {
- *     \\"Statement\\": [
- *       {
- *         \\"Action\\": [
- *           \\"oss:ListObjects\\",
- *           \\"oss:GetObject\\"
- *         ],
- *         \\"Effect\\": \\"Allow\\",
- *         \\"Resource\\": [
- *           \\"acs:oss:*:*:mybucket\\",
- *           \\"acs:oss:*:*:mybucket/*\\"
- *         ]
- *       }
- *     ],
- *       \\"Version\\": \\"1\\"
- *   }
+ *     policyDocument: `{
+ *   \\"Statement\\": [
+ *     {
+ *       \\"Action\\": [
+ *         \\"oss:ListObjects\\",
+ *         \\"oss:GetObject\\"
+ *       ],
+ *       \\"Effect\\": \\"Allow\\",
+ *       \\"Resource\\": [
+ *         \\"acs:oss:*:*:mybucket\\",
+ *         \\"acs:oss:*:*:mybucket/*\\"
+ *       ]
+ *     }
+ *   ],
+ *     \\"Version\\": \\"1\\"
+ * }
  * `,
  *     description: "this is a policy test",
  * });
@@ -127,7 +127,7 @@ export class RolePolicyAttachment extends pulumi.CustomResource {
      */
     declare public readonly policyName: pulumi.Output<string>;
     /**
-     * Policy type.
+     * Policy type. Valid values: `System`, `Custom`.
      * - Custom: Custom policy.
      * - System: System policy.
      */
@@ -182,7 +182,7 @@ export interface RolePolicyAttachmentState {
      */
     policyName?: pulumi.Input<string | undefined>;
     /**
-     * Policy type.
+     * Policy type. Valid values: `System`, `Custom`.
      * - Custom: Custom policy.
      * - System: System policy.
      */
@@ -202,7 +202,7 @@ export interface RolePolicyAttachmentArgs {
      */
     policyName: pulumi.Input<string>;
     /**
-     * Policy type.
+     * Policy type. Valid values: `System`, `Custom`.
      * - Custom: Custom policy.
      * - System: System policy.
      */

@@ -223,14 +223,14 @@ class PolicyAttachment(pulumi.CustomResource):
         example_user = alicloud.ram.User("example", name=name)
         example_policy = alicloud.resourcemanager.Policy("example",
             policy_name=name,
-            policy_document=\"\"\"\\t\\t{
-        \\t\\t\\t\\"Statement\\": [{
-        \\t\\t\\t\\t\\"Action\\": [\\"oss:*\\"],
-        \\t\\t\\t\\t\\"Effect\\": \\"Allow\\",
-        \\t\\t\\t\\t\\"Resource\\": [\\"acs:oss:*:*:*\\"]
-        \\t\\t\\t}],
-        \\t\\t\\t\\"Version\\": \\"1\\"
-        \\t\\t}
+            policy_document=\"\"\"  {
+           \\"Statement\\": [{
+            \\"Action\\": [\\"oss:*\\"],
+            \\"Effect\\": \\"Allow\\",
+            \\"Resource\\": [\\"acs:oss:*:*:*\\"]
+           }],
+           \\"Version\\": \\"1\\"
+          }
         \"\"\")
         example = alicloud.resourcemanager.get_resource_groups(status="OK")
         # Get Alicloud Account Id
@@ -295,14 +295,14 @@ class PolicyAttachment(pulumi.CustomResource):
         example_user = alicloud.ram.User("example", name=name)
         example_policy = alicloud.resourcemanager.Policy("example",
             policy_name=name,
-            policy_document=\"\"\"\\t\\t{
-        \\t\\t\\t\\"Statement\\": [{
-        \\t\\t\\t\\t\\"Action\\": [\\"oss:*\\"],
-        \\t\\t\\t\\t\\"Effect\\": \\"Allow\\",
-        \\t\\t\\t\\t\\"Resource\\": [\\"acs:oss:*:*:*\\"]
-        \\t\\t\\t}],
-        \\t\\t\\t\\"Version\\": \\"1\\"
-        \\t\\t}
+            policy_document=\"\"\"  {
+           \\"Statement\\": [{
+            \\"Action\\": [\\"oss:*\\"],
+            \\"Effect\\": \\"Allow\\",
+            \\"Resource\\": [\\"acs:oss:*:*:*\\"]
+           }],
+           \\"Version\\": \\"1\\"
+          }
         \"\"\")
         example = alicloud.resourcemanager.get_resource_groups(status="OK")
         # Get Alicloud Account Id

@@ -19,14 +19,14 @@ public final class FirewallVpcFirewallPeerVpcArgs extends com.pulumi.resources.R
     public static final FirewallVpcFirewallPeerVpcArgs Empty = new FirewallVpcFirewallPeerVpcArgs();
 
     /**
-     * The ID of the instance of the ENI in the peer VPC.
+     * (String) The ID of the instance of the ENI in the peer VPC.
      * 
      */
     @Import(name="eniId")
     private @Nullable Output<String> eniId;
 
     /**
-     * @return The ID of the instance of the ENI in the peer VPC.
+     * @return (String) The ID of the instance of the ENI in the peer VPC.
      * 
      */
     public Optional<Output<String>> eniId() {
@@ -34,14 +34,14 @@ public final class FirewallVpcFirewallPeerVpcArgs extends com.pulumi.resources.R
     }
 
     /**
-     * The private IP address of the elastic network card in the peer VPC.
+     * (String) The private IP address of the elastic network card in the peer VPC.
      * 
      */
     @Import(name="eniPrivateIpAddress")
     private @Nullable Output<String> eniPrivateIpAddress;
 
     /**
-     * @return The private IP address of the elastic network card in the peer VPC.
+     * @return (String) The private IP address of the elastic network card in the peer VPC.
      * 
      */
     public Optional<Output<String>> eniPrivateIpAddress() {
@@ -79,14 +79,14 @@ public final class FirewallVpcFirewallPeerVpcArgs extends com.pulumi.resources.R
     }
 
     /**
-     * The ID of the router interface in the peer VPC.
+     * (String) The ID of the router interface in the peer VPC.
      * 
      */
     @Import(name="routerInterfaceId")
     private @Nullable Output<String> routerInterfaceId;
 
     /**
-     * @return The ID of the router interface in the peer VPC.
+     * @return (String) The ID of the router interface in the peer VPC.
      * 
      */
     public Optional<Output<String>> routerInterfaceId() {
@@ -109,14 +109,14 @@ public final class FirewallVpcFirewallPeerVpcArgs extends com.pulumi.resources.R
     }
 
     /**
-     * The instance name of the peer VPC.
+     * (String) The instance name of the peer VPC.
      * 
      */
     @Import(name="vpcName")
     private @Nullable Output<String> vpcName;
 
     /**
-     * @return The instance name of the peer VPC.
+     * @return (String) The instance name of the peer VPC.
      * 
      */
     public Optional<Output<String>> vpcName() {
@@ -154,7 +154,7 @@ public final class FirewallVpcFirewallPeerVpcArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param eniId The ID of the instance of the ENI in the peer VPC.
+         * @param eniId (String) The ID of the instance of the ENI in the peer VPC.
          * 
          * @return builder
          * 
@@ -165,7 +165,7 @@ public final class FirewallVpcFirewallPeerVpcArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param eniId The ID of the instance of the ENI in the peer VPC.
+         * @param eniId (String) The ID of the instance of the ENI in the peer VPC.
          * 
          * @return builder
          * 
@@ -175,7 +175,7 @@ public final class FirewallVpcFirewallPeerVpcArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param eniPrivateIpAddress The private IP address of the elastic network card in the peer VPC.
+         * @param eniPrivateIpAddress (String) The private IP address of the elastic network card in the peer VPC.
          * 
          * @return builder
          * 
@@ -186,7 +186,7 @@ public final class FirewallVpcFirewallPeerVpcArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param eniPrivateIpAddress The private IP address of the elastic network card in the peer VPC.
+         * @param eniPrivateIpAddress (String) The private IP address of the elastic network card in the peer VPC.
          * 
          * @return builder
          * 
@@ -248,7 +248,7 @@ public final class FirewallVpcFirewallPeerVpcArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param routerInterfaceId The ID of the router interface in the peer VPC.
+         * @param routerInterfaceId (String) The ID of the router interface in the peer VPC.
          * 
          * @return builder
          * 
@@ -259,7 +259,7 @@ public final class FirewallVpcFirewallPeerVpcArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param routerInterfaceId The ID of the router interface in the peer VPC.
+         * @param routerInterfaceId (String) The ID of the router interface in the peer VPC.
          * 
          * @return builder
          * 
@@ -290,7 +290,7 @@ public final class FirewallVpcFirewallPeerVpcArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param vpcName The instance name of the peer VPC.
+         * @param vpcName (String) The instance name of the peer VPC.
          * 
          * @return builder
          * 
@@ -301,7 +301,7 @@ public final class FirewallVpcFirewallPeerVpcArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param vpcName The instance name of the peer VPC.
+         * @param vpcName (String) The instance name of the peer VPC.
          * 
          * @return builder
          * 

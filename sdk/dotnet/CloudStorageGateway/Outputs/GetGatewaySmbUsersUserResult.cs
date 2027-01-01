@@ -18,11 +18,11 @@ namespace Pulumi.AliCloud.CloudStorageGateway.Outputs
         /// </summary>
         public readonly string GatewayId;
         /// <summary>
-        /// The ID of the Gateway SMB User.
+        /// (String) The ID of the Gateway SMB User.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The username of the Gateway SMB User.
+        /// (String) The username of the Gateway SMB User.
         /// </summary>
         public readonly string Username;
 

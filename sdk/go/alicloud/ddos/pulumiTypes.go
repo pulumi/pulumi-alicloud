@@ -24,7 +24,7 @@ type BgpPolicyContent struct {
 	EnableIntelligence *bool `pulumi:"enableIntelligence"`
 	// Fingerprint Rules. See `fingerPrintRuleList` below.
 	FingerPrintRuleLists []BgpPolicyContentFingerPrintRuleList `pulumi:"fingerPrintRuleLists"`
-	// Smart mode. Valid values: weak, hard, and default.
+	// Smart mode. Valid values: `weak`, `hard`, and `default`.
 	IntelligenceLevel *string `pulumi:"intelligenceLevel"`
 	// L4 protection rules. See `layer4RuleList` below.
 	Layer4RuleLists []BgpPolicyContentLayer4RuleList `pulumi:"layer4RuleLists"`
@@ -66,7 +66,7 @@ type BgpPolicyContentArgs struct {
 	EnableIntelligence pulumi.BoolPtrInput `pulumi:"enableIntelligence"`
 	// Fingerprint Rules. See `fingerPrintRuleList` below.
 	FingerPrintRuleLists BgpPolicyContentFingerPrintRuleListArrayInput `pulumi:"fingerPrintRuleLists"`
-	// Smart mode. Valid values: weak, hard, and default.
+	// Smart mode. Valid values: `weak`, `hard`, and `default`.
 	IntelligenceLevel pulumi.StringPtrInput `pulumi:"intelligenceLevel"`
 	// L4 protection rules. See `layer4RuleList` below.
 	Layer4RuleLists BgpPolicyContentLayer4RuleListArrayInput `pulumi:"layer4RuleLists"`
@@ -188,7 +188,7 @@ func (o BgpPolicyContentOutput) FingerPrintRuleLists() BgpPolicyContentFingerPri
 	return o.ApplyT(func(v BgpPolicyContent) []BgpPolicyContentFingerPrintRuleList { return v.FingerPrintRuleLists }).(BgpPolicyContentFingerPrintRuleListArrayOutput)
 }
 
-// Smart mode. Valid values: weak, hard, and default.
+// Smart mode. Valid values: `weak`, `hard`, and `default`.
 func (o BgpPolicyContentOutput) IntelligenceLevel() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v BgpPolicyContent) *string { return v.IntelligenceLevel }).(pulumi.StringPtrOutput)
 }
@@ -307,7 +307,7 @@ func (o BgpPolicyContentPtrOutput) FingerPrintRuleLists() BgpPolicyContentFinger
 	}).(BgpPolicyContentFingerPrintRuleListArrayOutput)
 }
 
-// Smart mode. Valid values: weak, hard, and default.
+// Smart mode. Valid values: `weak`, `hard`, and `default`.
 func (o BgpPolicyContentPtrOutput) IntelligenceLevel() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *BgpPolicyContent) *string {
 		if v == nil {
@@ -412,7 +412,7 @@ type BgpPolicyContentFingerPrintRuleList struct {
 	MinPktLen int `pulumi:"minPktLen"`
 	// Offset.
 	Offset *int `pulumi:"offset"`
-	// Load match, hexadecimal string; Similar to 'abcd'.
+	// Load match, hexadecimal string; Similar to `abcd`.
 	PayloadBytes *string `pulumi:"payloadBytes"`
 	// Protocol, tcp or udp.
 	Protocol string `pulumi:"protocol"`
@@ -452,7 +452,7 @@ type BgpPolicyContentFingerPrintRuleListArgs struct {
 	MinPktLen pulumi.IntInput `pulumi:"minPktLen"`
 	// Offset.
 	Offset pulumi.IntPtrInput `pulumi:"offset"`
-	// Load match, hexadecimal string; Similar to 'abcd'.
+	// Load match, hexadecimal string; Similar to `abcd`.
 	PayloadBytes pulumi.StringPtrInput `pulumi:"payloadBytes"`
 	// Protocol, tcp or udp.
 	Protocol pulumi.StringInput `pulumi:"protocol"`
@@ -552,7 +552,7 @@ func (o BgpPolicyContentFingerPrintRuleListOutput) Offset() pulumi.IntPtrOutput 
 	return o.ApplyT(func(v BgpPolicyContentFingerPrintRuleList) *int { return v.Offset }).(pulumi.IntPtrOutput)
 }
 
-// Load match, hexadecimal string; Similar to 'abcd'.
+// Load match, hexadecimal string; Similar to `abcd`.
 func (o BgpPolicyContentFingerPrintRuleListOutput) PayloadBytes() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v BgpPolicyContentFingerPrintRuleList) *string { return v.PayloadBytes }).(pulumi.StringPtrOutput)
 }
@@ -603,7 +603,7 @@ func (o BgpPolicyContentFingerPrintRuleListArrayOutput) Index(i pulumi.IntInput)
 }
 
 type BgpPolicyContentLayer4RuleList struct {
-	// 1 for observation 2 for blocking.
+	// The action of the layer 4 rule. Valid values: `observe` and `block`.
 	Action string `pulumi:"action"`
 	// Matching Condition. See `conditionList` below.
 	ConditionLists []BgpPolicyContentLayer4RuleListConditionList `pulumi:"conditionLists"`
@@ -631,7 +631,7 @@ type BgpPolicyContentLayer4RuleListInput interface {
 }
 
 type BgpPolicyContentLayer4RuleListArgs struct {
-	// 1 for observation 2 for blocking.
+	// The action of the layer 4 rule. Valid values: `observe` and `block`.
 	Action pulumi.StringInput `pulumi:"action"`
 	// Matching Condition. See `conditionList` below.
 	ConditionLists BgpPolicyContentLayer4RuleListConditionListArrayInput `pulumi:"conditionLists"`
@@ -698,7 +698,7 @@ func (o BgpPolicyContentLayer4RuleListOutput) ToBgpPolicyContentLayer4RuleListOu
 	return o
 }
 
-// 1 for observation 2 for blocking.
+// The action of the layer 4 rule. Valid values: `observe` and `block`.
 func (o BgpPolicyContentLayer4RuleListOutput) Action() pulumi.StringOutput {
 	return o.ApplyT(func(v BgpPolicyContentLayer4RuleList) string { return v.Action }).(pulumi.StringOutput)
 }
@@ -1037,7 +1037,7 @@ type BgpPolicyContentSourceBlockList struct {
 	EverySeconds int `pulumi:"everySeconds"`
 	// The number of times the speed limit is exceeded in a statistical period ranges from 1 to 1200.
 	ExceedLimitTimes int `pulumi:"exceedLimitTimes"`
-	// Type
+	// The type of the policy, for example `l4`.
 	Type int `pulumi:"type"`
 }
 
@@ -1059,7 +1059,7 @@ type BgpPolicyContentSourceBlockListArgs struct {
 	EverySeconds pulumi.IntInput `pulumi:"everySeconds"`
 	// The number of times the speed limit is exceeded in a statistical period ranges from 1 to 1200.
 	ExceedLimitTimes pulumi.IntInput `pulumi:"exceedLimitTimes"`
-	// Type
+	// The type of the policy, for example `l4`.
 	Type pulumi.IntInput `pulumi:"type"`
 }
 
@@ -1129,7 +1129,7 @@ func (o BgpPolicyContentSourceBlockListOutput) ExceedLimitTimes() pulumi.IntOutp
 	return o.ApplyT(func(v BgpPolicyContentSourceBlockList) int { return v.ExceedLimitTimes }).(pulumi.IntOutput)
 }
 
-// Type
+// The type of the policy, for example `l4`.
 func (o BgpPolicyContentSourceBlockListOutput) Type() pulumi.IntOutput {
 	return o.ApplyT(func(v BgpPolicyContentSourceBlockList) int { return v.Type }).(pulumi.IntOutput)
 }
@@ -2662,7 +2662,9 @@ func (o PortConfigPtrOutput) PersistenceTimeout() pulumi.IntPtrOutput {
 type SchedulerRuleRule struct {
 	// The priority of the rule.
 	Priority *int `pulumi:"priority"`
-	// The region where the interaction resource that is used in the scheduling rule is deployed. **NOTE:** This parameter is returned only if the RuleType parameter is set to 2.
+	// The region where the interaction resource that is used in the scheduling rule is deployed.
+	//
+	// > **NOTE:** This parameter is returned only if the RuleType parameter is set to 2.
 	RegionId *string `pulumi:"regionId"`
 	// The status of the scheduling rule.
 	Status *int `pulumi:"status"`
@@ -2694,7 +2696,9 @@ type SchedulerRuleRuleInput interface {
 type SchedulerRuleRuleArgs struct {
 	// The priority of the rule.
 	Priority pulumi.IntPtrInput `pulumi:"priority"`
-	// The region where the interaction resource that is used in the scheduling rule is deployed. **NOTE:** This parameter is returned only if the RuleType parameter is set to 2.
+	// The region where the interaction resource that is used in the scheduling rule is deployed.
+	//
+	// > **NOTE:** This parameter is returned only if the RuleType parameter is set to 2.
 	RegionId pulumi.StringPtrInput `pulumi:"regionId"`
 	// The status of the scheduling rule.
 	Status pulumi.IntPtrInput `pulumi:"status"`
@@ -2768,7 +2772,9 @@ func (o SchedulerRuleRuleOutput) Priority() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v SchedulerRuleRule) *int { return v.Priority }).(pulumi.IntPtrOutput)
 }
 
-// The region where the interaction resource that is used in the scheduling rule is deployed. **NOTE:** This parameter is returned only if the RuleType parameter is set to 2.
+// The region where the interaction resource that is used in the scheduling rule is deployed.
+//
+// > **NOTE:** This parameter is returned only if the RuleType parameter is set to 2.
 func (o SchedulerRuleRuleOutput) RegionId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SchedulerRuleRule) *string { return v.RegionId }).(pulumi.StringPtrOutput)
 }
@@ -2820,23 +2826,23 @@ func (o SchedulerRuleRuleArrayOutput) Index(i pulumi.IntInput) SchedulerRuleRule
 }
 
 type GetDdosBgpInstancesInstance struct {
-	// The instance's elastic defend bandwidth.
+	// (Int) The instance's elastic defend bandwidth.
 	Bandwidth int `pulumi:"bandwidth"`
-	// The instance's base defend bandwidth.
+	// (Int) The instance's base defend bandwidth.
 	BaseBandwidth int `pulumi:"baseBandwidth"`
-	// The instance's id.
+	// (String) The instance's id.
 	Id string `pulumi:"id"`
-	// The instance's count of ip config.
+	// (Int) The instance's count of ip config.
 	IpCount int `pulumi:"ipCount"`
-	// The instance's IP version.
+	// (String) The instance's IP version.
 	IpType string `pulumi:"ipType"`
-	// The instance's remark.
+	// (String) The instance's remark.
 	Name string `pulumi:"name"`
-	// Normal defend bandwidth of the instance. The unit is Gbps.
+	// (Int) Normal defend bandwidth of the instance. The unit is Gbps.
 	NormalBandwidth int `pulumi:"normalBandwidth"`
-	// The instance's region.
+	// (String) The instance's region.
 	Region string `pulumi:"region"`
-	// The instance's type.
+	// (String) The instance's type.
 	Type string `pulumi:"type"`
 }
 
@@ -2852,23 +2858,23 @@ type GetDdosBgpInstancesInstanceInput interface {
 }
 
 type GetDdosBgpInstancesInstanceArgs struct {
-	// The instance's elastic defend bandwidth.
+	// (Int) The instance's elastic defend bandwidth.
 	Bandwidth pulumi.IntInput `pulumi:"bandwidth"`
-	// The instance's base defend bandwidth.
+	// (Int) The instance's base defend bandwidth.
 	BaseBandwidth pulumi.IntInput `pulumi:"baseBandwidth"`
-	// The instance's id.
+	// (String) The instance's id.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The instance's count of ip config.
+	// (Int) The instance's count of ip config.
 	IpCount pulumi.IntInput `pulumi:"ipCount"`
-	// The instance's IP version.
+	// (String) The instance's IP version.
 	IpType pulumi.StringInput `pulumi:"ipType"`
-	// The instance's remark.
+	// (String) The instance's remark.
 	Name pulumi.StringInput `pulumi:"name"`
-	// Normal defend bandwidth of the instance. The unit is Gbps.
+	// (Int) Normal defend bandwidth of the instance. The unit is Gbps.
 	NormalBandwidth pulumi.IntInput `pulumi:"normalBandwidth"`
-	// The instance's region.
+	// (String) The instance's region.
 	Region pulumi.StringInput `pulumi:"region"`
-	// The instance's type.
+	// (String) The instance's type.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -2923,47 +2929,47 @@ func (o GetDdosBgpInstancesInstanceOutput) ToGetDdosBgpInstancesInstanceOutputWi
 	return o
 }
 
-// The instance's elastic defend bandwidth.
+// (Int) The instance's elastic defend bandwidth.
 func (o GetDdosBgpInstancesInstanceOutput) Bandwidth() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDdosBgpInstancesInstance) int { return v.Bandwidth }).(pulumi.IntOutput)
 }
 
-// The instance's base defend bandwidth.
+// (Int) The instance's base defend bandwidth.
 func (o GetDdosBgpInstancesInstanceOutput) BaseBandwidth() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDdosBgpInstancesInstance) int { return v.BaseBandwidth }).(pulumi.IntOutput)
 }
 
-// The instance's id.
+// (String) The instance's id.
 func (o GetDdosBgpInstancesInstanceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDdosBgpInstancesInstance) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The instance's count of ip config.
+// (Int) The instance's count of ip config.
 func (o GetDdosBgpInstancesInstanceOutput) IpCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDdosBgpInstancesInstance) int { return v.IpCount }).(pulumi.IntOutput)
 }
 
-// The instance's IP version.
+// (String) The instance's IP version.
 func (o GetDdosBgpInstancesInstanceOutput) IpType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDdosBgpInstancesInstance) string { return v.IpType }).(pulumi.StringOutput)
 }
 
-// The instance's remark.
+// (String) The instance's remark.
 func (o GetDdosBgpInstancesInstanceOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDdosBgpInstancesInstance) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// Normal defend bandwidth of the instance. The unit is Gbps.
+// (Int) Normal defend bandwidth of the instance. The unit is Gbps.
 func (o GetDdosBgpInstancesInstanceOutput) NormalBandwidth() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDdosBgpInstancesInstance) int { return v.NormalBandwidth }).(pulumi.IntOutput)
 }
 
-// The instance's region.
+// (String) The instance's region.
 func (o GetDdosBgpInstancesInstanceOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDdosBgpInstancesInstance) string { return v.Region }).(pulumi.StringOutput)
 }
 
-// The instance's type.
+// (String) The instance's type.
 func (o GetDdosBgpInstancesInstanceOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDdosBgpInstancesInstance) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -2989,15 +2995,15 @@ func (o GetDdosBgpInstancesInstanceArrayOutput) Index(i pulumi.IntInput) GetDdos
 }
 
 type GetDdosBgpIpsIp struct {
-	// The ID of the Ip. The value formats as `<instance_id>:<ip>`.
+	// (String) The ID of the Ip. The value formats as `<instance_id>:<ip>`.
 	Id string `pulumi:"id"`
 	// The ID of the native protection enterprise instance to be operated.
 	InstanceId string `pulumi:"instanceId"`
-	// The IP address.
+	// (String) The IP address.
 	Ip string `pulumi:"ip"`
-	// The type of cloud asset to which the IP address belongs.
+	// (String) The type of cloud asset to which the IP address belongs.
 	Product string `pulumi:"product"`
-	// The current state of the IP address.
+	// The current state of the IP address. Valid Value:
 	Status string `pulumi:"status"`
 }
 
@@ -3013,15 +3019,15 @@ type GetDdosBgpIpsIpInput interface {
 }
 
 type GetDdosBgpIpsIpArgs struct {
-	// The ID of the Ip. The value formats as `<instance_id>:<ip>`.
+	// (String) The ID of the Ip. The value formats as `<instance_id>:<ip>`.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The ID of the native protection enterprise instance to be operated.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// The IP address.
+	// (String) The IP address.
 	Ip pulumi.StringInput `pulumi:"ip"`
-	// The type of cloud asset to which the IP address belongs.
+	// (String) The type of cloud asset to which the IP address belongs.
 	Product pulumi.StringInput `pulumi:"product"`
-	// The current state of the IP address.
+	// The current state of the IP address. Valid Value:
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -3076,7 +3082,7 @@ func (o GetDdosBgpIpsIpOutput) ToGetDdosBgpIpsIpOutputWithContext(ctx context.Co
 	return o
 }
 
-// The ID of the Ip. The value formats as `<instance_id>:<ip>`.
+// (String) The ID of the Ip. The value formats as `<instance_id>:<ip>`.
 func (o GetDdosBgpIpsIpOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDdosBgpIpsIp) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -3086,17 +3092,17 @@ func (o GetDdosBgpIpsIpOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDdosBgpIpsIp) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The IP address.
+// (String) The IP address.
 func (o GetDdosBgpIpsIpOutput) Ip() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDdosBgpIpsIp) string { return v.Ip }).(pulumi.StringOutput)
 }
 
-// The type of cloud asset to which the IP address belongs.
+// (String) The type of cloud asset to which the IP address belongs.
 func (o GetDdosBgpIpsIpOutput) Product() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDdosBgpIpsIp) string { return v.Product }).(pulumi.StringOutput)
 }
 
-// The current state of the IP address.
+// The current state of the IP address. Valid Value:
 func (o GetDdosBgpIpsIpOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDdosBgpIpsIp) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -3122,41 +3128,41 @@ func (o GetDdosBgpIpsIpArrayOutput) Index(i pulumi.IntInput) GetDdosBgpIpsIpOutp
 }
 
 type GetDdosCooDomainResourcesResource struct {
-	// The IP addresses in the blacklist for the domain name.
+	// (List) The IP addresses in the blacklist for the domain name.
 	BlackLists []string `pulumi:"blackLists"`
-	// Whether frequency control guard (CC guard) is enabled. Values: `True`: Opened, `False`: Not enabled.
+	// (Bool) Whether frequency control guard (CC guard) is enabled. Values: `True`: Opened, `False`: Not enabled.
 	CcEnabled bool `pulumi:"ccEnabled"`
-	// Whether custom frequency control guard (CC guard) is enabled. Values: `True`: Opened, `False`: Not enabled.
+	// (Bool) Whether custom frequency control guard (CC guard) is enabled. Values: `True`: Opened, `False`: Not enabled.
 	CcRuleEnabled bool `pulumi:"ccRuleEnabled"`
-	// The mode of the Frequency Control policy.
+	// (String) The mode of the Frequency Control policy.
 	CcTemplate string `pulumi:"ccTemplate"`
-	// The name of the certificate.
+	// (String) The name of the certificate.
 	CertName string `pulumi:"certName"`
-	// The domain name of the website that you want to add to the instance.
+	// (String) The domain name of the website that you want to add to the instance.
 	Domain string `pulumi:"domain"`
-	// Whether Http2.0 is enabled.
+	// (Bool) Whether Http2.0 is enabled.
 	Http2Enable bool `pulumi:"http2Enable"`
-	// The advanced HTTPS settings.
+	// (String) The advanced HTTPS settings.
 	HttpsExt string `pulumi:"httpsExt"`
-	// The ID of the Domain Resource.
+	// (String) The ID of the Domain Resource.
 	Id string `pulumi:"id"`
 	// A ID list of Ddoscoo instance.
 	InstanceIds []string `pulumi:"instanceIds"`
-	// The type of backload algorithm.
+	// (String) The type of backload algorithm.
 	PolicyMode string `pulumi:"policyMode"`
-	// Whether the website service forwarding rules have been turned on.
+	// (Bool) Whether the website service forwarding rules have been turned on.
 	ProxyEnabled bool `pulumi:"proxyEnabled"`
 	// Protocol type and port number information.
 	ProxyTypes []GetDdosCooDomainResourcesResourceProxyType `pulumi:"proxyTypes"`
-	// Server address information of the source station.
+	// (List) Server address information of the source station.
 	RealServers []string `pulumi:"realServers"`
-	// Server address type.
+	// (Int) Server address type.
 	RsType int `pulumi:"rsType"`
-	// The type of the cipher suite.
+	// (String) The type of the cipher suite.
 	SslCiphers string `pulumi:"sslCiphers"`
-	// The version of the TLS protocol.
+	// (String) The version of the TLS protocol.
 	SslProtocols string `pulumi:"sslProtocols"`
-	// The IP addresses in the whitelist for the domain name.
+	// (List) The IP addresses in the whitelist for the domain name.
 	WhiteLists []string `pulumi:"whiteLists"`
 }
 
@@ -3172,41 +3178,41 @@ type GetDdosCooDomainResourcesResourceInput interface {
 }
 
 type GetDdosCooDomainResourcesResourceArgs struct {
-	// The IP addresses in the blacklist for the domain name.
+	// (List) The IP addresses in the blacklist for the domain name.
 	BlackLists pulumi.StringArrayInput `pulumi:"blackLists"`
-	// Whether frequency control guard (CC guard) is enabled. Values: `True`: Opened, `False`: Not enabled.
+	// (Bool) Whether frequency control guard (CC guard) is enabled. Values: `True`: Opened, `False`: Not enabled.
 	CcEnabled pulumi.BoolInput `pulumi:"ccEnabled"`
-	// Whether custom frequency control guard (CC guard) is enabled. Values: `True`: Opened, `False`: Not enabled.
+	// (Bool) Whether custom frequency control guard (CC guard) is enabled. Values: `True`: Opened, `False`: Not enabled.
 	CcRuleEnabled pulumi.BoolInput `pulumi:"ccRuleEnabled"`
-	// The mode of the Frequency Control policy.
+	// (String) The mode of the Frequency Control policy.
 	CcTemplate pulumi.StringInput `pulumi:"ccTemplate"`
-	// The name of the certificate.
+	// (String) The name of the certificate.
 	CertName pulumi.StringInput `pulumi:"certName"`
-	// The domain name of the website that you want to add to the instance.
+	// (String) The domain name of the website that you want to add to the instance.
 	Domain pulumi.StringInput `pulumi:"domain"`
-	// Whether Http2.0 is enabled.
+	// (Bool) Whether Http2.0 is enabled.
 	Http2Enable pulumi.BoolInput `pulumi:"http2Enable"`
-	// The advanced HTTPS settings.
+	// (String) The advanced HTTPS settings.
 	HttpsExt pulumi.StringInput `pulumi:"httpsExt"`
-	// The ID of the Domain Resource.
+	// (String) The ID of the Domain Resource.
 	Id pulumi.StringInput `pulumi:"id"`
 	// A ID list of Ddoscoo instance.
 	InstanceIds pulumi.StringArrayInput `pulumi:"instanceIds"`
-	// The type of backload algorithm.
+	// (String) The type of backload algorithm.
 	PolicyMode pulumi.StringInput `pulumi:"policyMode"`
-	// Whether the website service forwarding rules have been turned on.
+	// (Bool) Whether the website service forwarding rules have been turned on.
 	ProxyEnabled pulumi.BoolInput `pulumi:"proxyEnabled"`
 	// Protocol type and port number information.
 	ProxyTypes GetDdosCooDomainResourcesResourceProxyTypeArrayInput `pulumi:"proxyTypes"`
-	// Server address information of the source station.
+	// (List) Server address information of the source station.
 	RealServers pulumi.StringArrayInput `pulumi:"realServers"`
-	// Server address type.
+	// (Int) Server address type.
 	RsType pulumi.IntInput `pulumi:"rsType"`
-	// The type of the cipher suite.
+	// (String) The type of the cipher suite.
 	SslCiphers pulumi.StringInput `pulumi:"sslCiphers"`
-	// The version of the TLS protocol.
+	// (String) The version of the TLS protocol.
 	SslProtocols pulumi.StringInput `pulumi:"sslProtocols"`
-	// The IP addresses in the whitelist for the domain name.
+	// (List) The IP addresses in the whitelist for the domain name.
 	WhiteLists pulumi.StringArrayInput `pulumi:"whiteLists"`
 }
 
@@ -3261,47 +3267,47 @@ func (o GetDdosCooDomainResourcesResourceOutput) ToGetDdosCooDomainResourcesReso
 	return o
 }
 
-// The IP addresses in the blacklist for the domain name.
+// (List) The IP addresses in the blacklist for the domain name.
 func (o GetDdosCooDomainResourcesResourceOutput) BlackLists() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDdosCooDomainResourcesResource) []string { return v.BlackLists }).(pulumi.StringArrayOutput)
 }
 
-// Whether frequency control guard (CC guard) is enabled. Values: `True`: Opened, `False`: Not enabled.
+// (Bool) Whether frequency control guard (CC guard) is enabled. Values: `True`: Opened, `False`: Not enabled.
 func (o GetDdosCooDomainResourcesResourceOutput) CcEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetDdosCooDomainResourcesResource) bool { return v.CcEnabled }).(pulumi.BoolOutput)
 }
 
-// Whether custom frequency control guard (CC guard) is enabled. Values: `True`: Opened, `False`: Not enabled.
+// (Bool) Whether custom frequency control guard (CC guard) is enabled. Values: `True`: Opened, `False`: Not enabled.
 func (o GetDdosCooDomainResourcesResourceOutput) CcRuleEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetDdosCooDomainResourcesResource) bool { return v.CcRuleEnabled }).(pulumi.BoolOutput)
 }
 
-// The mode of the Frequency Control policy.
+// (String) The mode of the Frequency Control policy.
 func (o GetDdosCooDomainResourcesResourceOutput) CcTemplate() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDdosCooDomainResourcesResource) string { return v.CcTemplate }).(pulumi.StringOutput)
 }
 
-// The name of the certificate.
+// (String) The name of the certificate.
 func (o GetDdosCooDomainResourcesResourceOutput) CertName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDdosCooDomainResourcesResource) string { return v.CertName }).(pulumi.StringOutput)
 }
 
-// The domain name of the website that you want to add to the instance.
+// (String) The domain name of the website that you want to add to the instance.
 func (o GetDdosCooDomainResourcesResourceOutput) Domain() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDdosCooDomainResourcesResource) string { return v.Domain }).(pulumi.StringOutput)
 }
 
-// Whether Http2.0 is enabled.
+// (Bool) Whether Http2.0 is enabled.
 func (o GetDdosCooDomainResourcesResourceOutput) Http2Enable() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetDdosCooDomainResourcesResource) bool { return v.Http2Enable }).(pulumi.BoolOutput)
 }
 
-// The advanced HTTPS settings.
+// (String) The advanced HTTPS settings.
 func (o GetDdosCooDomainResourcesResourceOutput) HttpsExt() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDdosCooDomainResourcesResource) string { return v.HttpsExt }).(pulumi.StringOutput)
 }
 
-// The ID of the Domain Resource.
+// (String) The ID of the Domain Resource.
 func (o GetDdosCooDomainResourcesResourceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDdosCooDomainResourcesResource) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -3311,12 +3317,12 @@ func (o GetDdosCooDomainResourcesResourceOutput) InstanceIds() pulumi.StringArra
 	return o.ApplyT(func(v GetDdosCooDomainResourcesResource) []string { return v.InstanceIds }).(pulumi.StringArrayOutput)
 }
 
-// The type of backload algorithm.
+// (String) The type of backload algorithm.
 func (o GetDdosCooDomainResourcesResourceOutput) PolicyMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDdosCooDomainResourcesResource) string { return v.PolicyMode }).(pulumi.StringOutput)
 }
 
-// Whether the website service forwarding rules have been turned on.
+// (Bool) Whether the website service forwarding rules have been turned on.
 func (o GetDdosCooDomainResourcesResourceOutput) ProxyEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetDdosCooDomainResourcesResource) bool { return v.ProxyEnabled }).(pulumi.BoolOutput)
 }
@@ -3328,27 +3334,27 @@ func (o GetDdosCooDomainResourcesResourceOutput) ProxyTypes() GetDdosCooDomainRe
 	}).(GetDdosCooDomainResourcesResourceProxyTypeArrayOutput)
 }
 
-// Server address information of the source station.
+// (List) Server address information of the source station.
 func (o GetDdosCooDomainResourcesResourceOutput) RealServers() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDdosCooDomainResourcesResource) []string { return v.RealServers }).(pulumi.StringArrayOutput)
 }
 
-// Server address type.
+// (Int) Server address type.
 func (o GetDdosCooDomainResourcesResourceOutput) RsType() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDdosCooDomainResourcesResource) int { return v.RsType }).(pulumi.IntOutput)
 }
 
-// The type of the cipher suite.
+// (String) The type of the cipher suite.
 func (o GetDdosCooDomainResourcesResourceOutput) SslCiphers() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDdosCooDomainResourcesResource) string { return v.SslCiphers }).(pulumi.StringOutput)
 }
 
-// The version of the TLS protocol.
+// (String) The version of the TLS protocol.
 func (o GetDdosCooDomainResourcesResourceOutput) SslProtocols() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDdosCooDomainResourcesResource) string { return v.SslProtocols }).(pulumi.StringOutput)
 }
 
-// The IP addresses in the whitelist for the domain name.
+// (List) The IP addresses in the whitelist for the domain name.
 func (o GetDdosCooDomainResourcesResourceOutput) WhiteLists() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDdosCooDomainResourcesResource) []string { return v.WhiteLists }).(pulumi.StringArrayOutput)
 }
@@ -3374,9 +3380,9 @@ func (o GetDdosCooDomainResourcesResourceArrayOutput) Index(i pulumi.IntInput) G
 }
 
 type GetDdosCooDomainResourcesResourceProxyType struct {
-	// The forwarding port.
+	// (List) The forwarding port.
 	ProxyPorts []int `pulumi:"proxyPorts"`
-	// Protocol type.
+	// (String) Protocol type.
 	ProxyType string `pulumi:"proxyType"`
 }
 
@@ -3392,9 +3398,9 @@ type GetDdosCooDomainResourcesResourceProxyTypeInput interface {
 }
 
 type GetDdosCooDomainResourcesResourceProxyTypeArgs struct {
-	// The forwarding port.
+	// (List) The forwarding port.
 	ProxyPorts pulumi.IntArrayInput `pulumi:"proxyPorts"`
-	// Protocol type.
+	// (String) Protocol type.
 	ProxyType pulumi.StringInput `pulumi:"proxyType"`
 }
 
@@ -3449,12 +3455,12 @@ func (o GetDdosCooDomainResourcesResourceProxyTypeOutput) ToGetDdosCooDomainReso
 	return o
 }
 
-// The forwarding port.
+// (List) The forwarding port.
 func (o GetDdosCooDomainResourcesResourceProxyTypeOutput) ProxyPorts() pulumi.IntArrayOutput {
 	return o.ApplyT(func(v GetDdosCooDomainResourcesResourceProxyType) []int { return v.ProxyPorts }).(pulumi.IntArrayOutput)
 }
 
-// Protocol type.
+// (String) Protocol type.
 func (o GetDdosCooDomainResourcesResourceProxyTypeOutput) ProxyType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDdosCooDomainResourcesResourceProxyType) string { return v.ProxyType }).(pulumi.StringOutput)
 }
@@ -3480,37 +3486,37 @@ func (o GetDdosCooDomainResourcesResourceProxyTypeArrayOutput) Index(i pulumi.In
 }
 
 type GetDdosCooInstancesInstance struct {
-	// The instance's elastic defend bandwidth.
+	// (Int) The instance's elastic defend bandwidth.
 	Bandwidth int `pulumi:"bandwidth"`
-	// The instance's base defend bandwidth.
+	// (Int) The instance's base defend bandwidth.
 	BaseBandwidth int `pulumi:"baseBandwidth"`
-	// The creation time of the instance.
+	// (Int) The creation time of the instance.
 	CreateTime int `pulumi:"createTime"`
-	// The debt status of the instance.
+	// (Int) The debt status of the instance.
 	DebtStatus int `pulumi:"debtStatus"`
-	// The instance's count of domain retransmission config.
+	// (Int) The instance's count of domain retransmission config.
 	DomainCount int `pulumi:"domainCount"`
-	// The edition of the instance.
+	// (Int) The edition of the instance.
 	Edition int `pulumi:"edition"`
-	// The enabled of the instance.
+	// (Int) The enabled of the instance.
 	Enabled int `pulumi:"enabled"`
-	// The expiry time of the instance.
+	// (Int) The expiry time of the instance.
 	ExpireTime int `pulumi:"expireTime"`
-	// The instance's id.
+	// (String) The instance's id.
 	Id string `pulumi:"id"`
-	// The ip mode of the instance.
+	// (String) The ip mode of the instance.
 	IpMode string `pulumi:"ipMode"`
-	// The ip version of the instance.
+	// (String) The ip version of the instance.
 	IpVersion string `pulumi:"ipVersion"`
-	// The instance's remark.
+	// (String) The instance's remark.
 	Name string `pulumi:"name"`
-	// The instance's count of port retransmission config.
+	// (Int) The instance's count of port retransmission config.
 	PortCount int `pulumi:"portCount"`
-	// The remark of the instance.
+	// (String) The remark of the instance.
 	Remark string `pulumi:"remark"`
-	// The instance's business bandwidth.
+	// (Int) The instance's business bandwidth.
 	ServiceBandwidth int `pulumi:"serviceBandwidth"`
-	// The status of the instance.
+	// (Int) The status of the instance.
 	Status int `pulumi:"status"`
 }
 
@@ -3526,37 +3532,37 @@ type GetDdosCooInstancesInstanceInput interface {
 }
 
 type GetDdosCooInstancesInstanceArgs struct {
-	// The instance's elastic defend bandwidth.
+	// (Int) The instance's elastic defend bandwidth.
 	Bandwidth pulumi.IntInput `pulumi:"bandwidth"`
-	// The instance's base defend bandwidth.
+	// (Int) The instance's base defend bandwidth.
 	BaseBandwidth pulumi.IntInput `pulumi:"baseBandwidth"`
-	// The creation time of the instance.
+	// (Int) The creation time of the instance.
 	CreateTime pulumi.IntInput `pulumi:"createTime"`
-	// The debt status of the instance.
+	// (Int) The debt status of the instance.
 	DebtStatus pulumi.IntInput `pulumi:"debtStatus"`
-	// The instance's count of domain retransmission config.
+	// (Int) The instance's count of domain retransmission config.
 	DomainCount pulumi.IntInput `pulumi:"domainCount"`
-	// The edition of the instance.
+	// (Int) The edition of the instance.
 	Edition pulumi.IntInput `pulumi:"edition"`
-	// The enabled of the instance.
+	// (Int) The enabled of the instance.
 	Enabled pulumi.IntInput `pulumi:"enabled"`
-	// The expiry time of the instance.
+	// (Int) The expiry time of the instance.
 	ExpireTime pulumi.IntInput `pulumi:"expireTime"`
-	// The instance's id.
+	// (String) The instance's id.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ip mode of the instance.
+	// (String) The ip mode of the instance.
 	IpMode pulumi.StringInput `pulumi:"ipMode"`
-	// The ip version of the instance.
+	// (String) The ip version of the instance.
 	IpVersion pulumi.StringInput `pulumi:"ipVersion"`
-	// The instance's remark.
+	// (String) The instance's remark.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The instance's count of port retransmission config.
+	// (Int) The instance's count of port retransmission config.
 	PortCount pulumi.IntInput `pulumi:"portCount"`
-	// The remark of the instance.
+	// (String) The remark of the instance.
 	Remark pulumi.StringInput `pulumi:"remark"`
-	// The instance's business bandwidth.
+	// (Int) The instance's business bandwidth.
 	ServiceBandwidth pulumi.IntInput `pulumi:"serviceBandwidth"`
-	// The status of the instance.
+	// (Int) The status of the instance.
 	Status pulumi.IntInput `pulumi:"status"`
 }
 
@@ -3611,82 +3617,82 @@ func (o GetDdosCooInstancesInstanceOutput) ToGetDdosCooInstancesInstanceOutputWi
 	return o
 }
 
-// The instance's elastic defend bandwidth.
+// (Int) The instance's elastic defend bandwidth.
 func (o GetDdosCooInstancesInstanceOutput) Bandwidth() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDdosCooInstancesInstance) int { return v.Bandwidth }).(pulumi.IntOutput)
 }
 
-// The instance's base defend bandwidth.
+// (Int) The instance's base defend bandwidth.
 func (o GetDdosCooInstancesInstanceOutput) BaseBandwidth() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDdosCooInstancesInstance) int { return v.BaseBandwidth }).(pulumi.IntOutput)
 }
 
-// The creation time of the instance.
+// (Int) The creation time of the instance.
 func (o GetDdosCooInstancesInstanceOutput) CreateTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDdosCooInstancesInstance) int { return v.CreateTime }).(pulumi.IntOutput)
 }
 
-// The debt status of the instance.
+// (Int) The debt status of the instance.
 func (o GetDdosCooInstancesInstanceOutput) DebtStatus() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDdosCooInstancesInstance) int { return v.DebtStatus }).(pulumi.IntOutput)
 }
 
-// The instance's count of domain retransmission config.
+// (Int) The instance's count of domain retransmission config.
 func (o GetDdosCooInstancesInstanceOutput) DomainCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDdosCooInstancesInstance) int { return v.DomainCount }).(pulumi.IntOutput)
 }
 
-// The edition of the instance.
+// (Int) The edition of the instance.
 func (o GetDdosCooInstancesInstanceOutput) Edition() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDdosCooInstancesInstance) int { return v.Edition }).(pulumi.IntOutput)
 }
 
-// The enabled of the instance.
+// (Int) The enabled of the instance.
 func (o GetDdosCooInstancesInstanceOutput) Enabled() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDdosCooInstancesInstance) int { return v.Enabled }).(pulumi.IntOutput)
 }
 
-// The expiry time of the instance.
+// (Int) The expiry time of the instance.
 func (o GetDdosCooInstancesInstanceOutput) ExpireTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDdosCooInstancesInstance) int { return v.ExpireTime }).(pulumi.IntOutput)
 }
 
-// The instance's id.
+// (String) The instance's id.
 func (o GetDdosCooInstancesInstanceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDdosCooInstancesInstance) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ip mode of the instance.
+// (String) The ip mode of the instance.
 func (o GetDdosCooInstancesInstanceOutput) IpMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDdosCooInstancesInstance) string { return v.IpMode }).(pulumi.StringOutput)
 }
 
-// The ip version of the instance.
+// (String) The ip version of the instance.
 func (o GetDdosCooInstancesInstanceOutput) IpVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDdosCooInstancesInstance) string { return v.IpVersion }).(pulumi.StringOutput)
 }
 
-// The instance's remark.
+// (String) The instance's remark.
 func (o GetDdosCooInstancesInstanceOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDdosCooInstancesInstance) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The instance's count of port retransmission config.
+// (Int) The instance's count of port retransmission config.
 func (o GetDdosCooInstancesInstanceOutput) PortCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDdosCooInstancesInstance) int { return v.PortCount }).(pulumi.IntOutput)
 }
 
-// The remark of the instance.
+// (String) The remark of the instance.
 func (o GetDdosCooInstancesInstanceOutput) Remark() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDdosCooInstancesInstance) string { return v.Remark }).(pulumi.StringOutput)
 }
 
-// The instance's business bandwidth.
+// (Int) The instance's business bandwidth.
 func (o GetDdosCooInstancesInstanceOutput) ServiceBandwidth() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDdosCooInstancesInstance) int { return v.ServiceBandwidth }).(pulumi.IntOutput)
 }
 
-// The status of the instance.
+// (Int) The status of the instance.
 func (o GetDdosCooInstancesInstanceOutput) Status() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDdosCooInstancesInstance) int { return v.Status }).(pulumi.IntOutput)
 }
@@ -3712,17 +3718,17 @@ func (o GetDdosCooInstancesInstanceArrayOutput) Index(i pulumi.IntInput) GetDdos
 }
 
 type GetDdosCooPortsPort struct {
-	// The source station port.
+	// (String) The source station port.
 	BackendPort string `pulumi:"backendPort"`
 	// The forwarding port.
 	FrontendPort string `pulumi:"frontendPort"`
 	// The forwarding protocol. Valid values `tcp` and `udp`.
 	FrontendProtocol string `pulumi:"frontendProtocol"`
-	// The ID of the Port.
+	// (String) The ID of the Port.
 	Id string `pulumi:"id"`
 	// The DdosCoo instance ID.
 	InstanceId string `pulumi:"instanceId"`
-	// List of source IP addresses.
+	// (List) List of source IP addresses.
 	RealServers []string `pulumi:"realServers"`
 }
 
@@ -3738,17 +3744,17 @@ type GetDdosCooPortsPortInput interface {
 }
 
 type GetDdosCooPortsPortArgs struct {
-	// The source station port.
+	// (String) The source station port.
 	BackendPort pulumi.StringInput `pulumi:"backendPort"`
 	// The forwarding port.
 	FrontendPort pulumi.StringInput `pulumi:"frontendPort"`
 	// The forwarding protocol. Valid values `tcp` and `udp`.
 	FrontendProtocol pulumi.StringInput `pulumi:"frontendProtocol"`
-	// The ID of the Port.
+	// (String) The ID of the Port.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The DdosCoo instance ID.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// List of source IP addresses.
+	// (List) List of source IP addresses.
 	RealServers pulumi.StringArrayInput `pulumi:"realServers"`
 }
 
@@ -3803,7 +3809,7 @@ func (o GetDdosCooPortsPortOutput) ToGetDdosCooPortsPortOutputWithContext(ctx co
 	return o
 }
 
-// The source station port.
+// (String) The source station port.
 func (o GetDdosCooPortsPortOutput) BackendPort() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDdosCooPortsPort) string { return v.BackendPort }).(pulumi.StringOutput)
 }
@@ -3818,7 +3824,7 @@ func (o GetDdosCooPortsPortOutput) FrontendProtocol() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDdosCooPortsPort) string { return v.FrontendProtocol }).(pulumi.StringOutput)
 }
 
-// The ID of the Port.
+// (String) The ID of the Port.
 func (o GetDdosCooPortsPortOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDdosCooPortsPort) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -3828,7 +3834,7 @@ func (o GetDdosCooPortsPortOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDdosCooPortsPort) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// List of source IP addresses.
+// (List) List of source IP addresses.
 func (o GetDdosCooPortsPortOutput) RealServers() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDdosCooPortsPort) []string { return v.RealServers }).(pulumi.StringArrayOutput)
 }

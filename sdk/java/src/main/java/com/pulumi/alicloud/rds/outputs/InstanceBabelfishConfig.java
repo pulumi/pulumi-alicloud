@@ -26,7 +26,7 @@ public final class InstanceBabelfishConfig {
      */
     private String masterUsername;
     /**
-     * @return The migration mode of the instance. Valid values: **single-db** and **multi-db**.
+     * @return The migration mode of the instance. Valid values: `multi-db`, `single-db`.
      * 
      */
     private String migrationMode;
@@ -54,7 +54,7 @@ public final class InstanceBabelfishConfig {
         return this.masterUsername;
     }
     /**
-     * @return The migration mode of the instance. Valid values: **single-db** and **multi-db**.
+     * @return The migration mode of the instance. Valid values: `multi-db`, `single-db`.
      * 
      */
     public String migrationMode() {

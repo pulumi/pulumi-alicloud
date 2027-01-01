@@ -17,7 +17,7 @@ public final class DbInstanceEndpointNodeItem {
      */
     private String nodeId;
     /**
-     * @return The weight of the node. Read requests are distributed based on the weight.Valid values: 0 to 100.
+     * @return The weight of the node. Read requests are distributed based on the weight.Valid values: `0` to `100`.
      * 
      */
     private Integer weight;
@@ -31,7 +31,7 @@ public final class DbInstanceEndpointNodeItem {
         return this.nodeId;
     }
     /**
-     * @return The weight of the node. Read requests are distributed based on the weight.Valid values: 0 to 100.
+     * @return The weight of the node. Read requests are distributed based on the weight.Valid values: `0` to `100`.
      * 
      */
     public Integer weight() {

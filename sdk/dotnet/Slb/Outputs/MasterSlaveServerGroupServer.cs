@@ -14,28 +14,34 @@ namespace Pulumi.AliCloud.Slb.Outputs
     public sealed class MasterSlaveServerGroupServer
     {
         /// <summary>
+        /// The description of the backend server. It must be 1 to 80 characters in length and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.) and underscores (_). Available since v2.4.0.
+        /// </summary>
+        public readonly string? Description;
+        /// <summary>
         /// The port used by the backend server. Valid value range: [1-65535].
         /// </summary>
         public readonly int Port;
         /// <summary>
-        /// A list backend server ID (ECS instance ID).
+        /// A backend server ID (ECS instance ID, ENI ID or ECI container group ID).
         /// </summary>
         public readonly string ServerId;
         /// <summary>
-        /// The server type of the backend server. Valid value Master, Slave.
+        /// The server type of the backend server. Valid value Master, Slave. Valid values: `Master`, `Slave`.
         /// </summary>
         public readonly string? ServerType;
         /// <summary>
-        /// Type of the backend server. Valid value ecs, eni. Default to eni.
+        /// Type of the backend server. Valid value ecs, eni, eci. Default to `Ecs`. Valid values: `Eni`, `Ecs`, `Eci`.
         /// </summary>
         public readonly string? Type;
         /// <summary>
-        /// Weight of the backend server. Valid value range: [0-100]. Default to 100.
+        /// Weight of the backend server. Valid value range: [0-100]. Default to `100`.
         /// </summary>
         public readonly int? Weight;
 
         [OutputConstructor]
         private MasterSlaveServerGroupServer(
+            string? description,
+
             int port,
 
             string serverId,
@@ -46,6 +52,7 @@ namespace Pulumi.AliCloud.Slb.Outputs
 
             int? weight)
         {
+            Description = description;
             Port = port;
             ServerId = serverId;
             ServerType = serverType;

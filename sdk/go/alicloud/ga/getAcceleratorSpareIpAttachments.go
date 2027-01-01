@@ -71,15 +71,15 @@ type GetAcceleratorSpareIpAttachmentsArgs struct {
 
 // A collection of values returned by getAcceleratorSpareIpAttachments.
 type GetAcceleratorSpareIpAttachmentsResult struct {
-	// The ID of the global acceleration instance.
+	// (String) The ID of the global acceleration instance.
 	AcceleratorId string `pulumi:"acceleratorId"`
-	// A list of Ga Accelerator Spare Ip Attachments. Each element contains the following attributes:
+	// A list of Ga Accelerator Spare Ip Attachments.
 	Attachments []GetAcceleratorSpareIpAttachmentsAttachment `pulumi:"attachments"`
 	// The provider-assigned unique ID for this managed resource.
 	Id         string   `pulumi:"id"`
 	Ids        []string `pulumi:"ids"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The status of the standby CNAME IP address. Valid values: `active`, `inuse`.
+	// (String) The status of the standby CNAME IP address. Valid values: `active`, `inuse`.
 	Status *string `pulumi:"status"`
 }
 
@@ -119,12 +119,12 @@ func (o GetAcceleratorSpareIpAttachmentsResultOutput) ToGetAcceleratorSpareIpAtt
 	return o
 }
 
-// The ID of the global acceleration instance.
+// (String) The ID of the global acceleration instance.
 func (o GetAcceleratorSpareIpAttachmentsResultOutput) AcceleratorId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAcceleratorSpareIpAttachmentsResult) string { return v.AcceleratorId }).(pulumi.StringOutput)
 }
 
-// A list of Ga Accelerator Spare Ip Attachments. Each element contains the following attributes:
+// A list of Ga Accelerator Spare Ip Attachments.
 func (o GetAcceleratorSpareIpAttachmentsResultOutput) Attachments() GetAcceleratorSpareIpAttachmentsAttachmentArrayOutput {
 	return o.ApplyT(func(v GetAcceleratorSpareIpAttachmentsResult) []GetAcceleratorSpareIpAttachmentsAttachment {
 		return v.Attachments
@@ -144,7 +144,7 @@ func (o GetAcceleratorSpareIpAttachmentsResultOutput) OutputFile() pulumi.String
 	return o.ApplyT(func(v GetAcceleratorSpareIpAttachmentsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The status of the standby CNAME IP address. Valid values: `active`, `inuse`.
+// (String) The status of the standby CNAME IP address. Valid values: `active`, `inuse`.
 func (o GetAcceleratorSpareIpAttachmentsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAcceleratorSpareIpAttachmentsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

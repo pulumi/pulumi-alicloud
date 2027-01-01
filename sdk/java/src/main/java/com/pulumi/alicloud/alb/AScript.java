@@ -265,42 +265,42 @@ public class AScript extends com.pulumi.resources.CustomResource {
         return this.listenerId;
     }
     /**
-     * Script execution location.
+     * Script execution location. Valid values: `RequestHead`, `RequestFoot`, `ResponseHead`.
      * 
      */
     @Export(name="position", refs={String.class}, tree="[0]")
     private Output<String> position;
 
     /**
-     * @return Script execution location.
+     * @return Script execution location. Valid values: `RequestHead`, `RequestFoot`, `ResponseHead`.
      * 
      */
     public Output<String> position() {
         return this.position;
     }
     /**
-     * AScript script content.
+     * The content of the AScript script to run at the specified `position`, in plain text. For example, `if and(match_re($uri, &#39;^/1.txt$&#39;), $arg_type) { rewrite(concat(&#39;/1.&#39;, $arg_type), &#39;break&#39;) }`.
      * 
      */
     @Export(name="scriptContent", refs={String.class}, tree="[0]")
     private Output<String> scriptContent;
 
     /**
-     * @return AScript script content.
+     * @return The content of the AScript script to run at the specified `position`, in plain text. For example, `if and(match_re($uri, &#39;^/1.txt$&#39;), $arg_type) { rewrite(concat(&#39;/1.&#39;, $arg_type), &#39;break&#39;) }`.
      * 
      */
     public Output<String> scriptContent() {
         return this.scriptContent;
     }
     /**
-     * Script status
+     * (String) Script status
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Script status
+     * @return (String) Script status
      * 
      */
     public Output<String> status() {

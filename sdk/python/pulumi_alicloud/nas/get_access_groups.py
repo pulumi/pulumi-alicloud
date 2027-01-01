@@ -69,7 +69,7 @@ class GetAccessGroupsResult:
     @pulumi.getter(name="accessGroupName")
     def access_group_name(self) -> Optional[_builtins.str]:
         """
-        (Available in 1.95.0+) The name of the AccessGroup.
+        (String, Available in 1.95.0+) The name of the AccessGroup.
         """
         return pulumi.get(self, "access_group_name")
 
@@ -77,7 +77,7 @@ class GetAccessGroupsResult:
     @pulumi.getter(name="accessGroupType")
     def access_group_type(self) -> Optional[_builtins.str]:
         """
-        (Available in 1.95.0+) The type of the AccessGroup.
+        (String, Available in 1.95.0+) The type of the AccessGroup.
         """
         return pulumi.get(self, "access_group_type")
 
@@ -85,7 +85,7 @@ class GetAccessGroupsResult:
     @pulumi.getter
     def description(self) -> Optional[_builtins.str]:
         """
-        Description of the AccessGroup.
+        (String) Description of the AccessGroup.
         """
         return pulumi.get(self, "description")
 
@@ -98,7 +98,7 @@ class GetAccessGroupsResult:
     @pulumi.getter
     def groups(self) -> Sequence['outputs.GetAccessGroupsGroupResult']:
         """
-        A list of AccessGroups. Each element contains the following attributes:
+        A list of AccessGroups.
         """
         return pulumi.get(self, "groups")
 
@@ -114,7 +114,7 @@ class GetAccessGroupsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of AccessGroup IDs, the value is set to `names`. After version 1.95.0 the item value as `<access_group_id>:<file_system_type>`.
+        (List) A list of AccessGroup IDs, the value is set to `names`. After version 1.95.0 the item value as `<access_group_id>:<file_system_type>`.
         """
         return pulumi.get(self, "ids")
 
@@ -127,7 +127,7 @@ class GetAccessGroupsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of AccessGroup names.
+        (List) A list of AccessGroup names.
         """
         return pulumi.get(self, "names")
 
@@ -141,7 +141,7 @@ class GetAccessGroupsResult:
     @_utilities.deprecated("""Field 'type' has been deprecated from provider version 1.95.0. New field 'access_group_type' replaces it.""")
     def type(self) -> Optional[_builtins.str]:
         """
-        (Deprecated in v1.95.0+) AccessGroupType of the AccessGroup. The Field replace by `access_group_type` after version 1.95.0.
+        (String) AccessGroupType of the AccessGroup. It is the same as `access_group_type` since version 1.95.0.
         """
         return pulumi.get(self, "type")
 
@@ -205,7 +205,7 @@ def get_access_groups(access_group_name: Optional[_builtins.str] = None,
     :param _builtins.str name_regex: A regex string to filter AccessGroups by name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str type: Field `type` has been deprecated from version 1.95.0. Use `access_group_type` instead.
-    :param _builtins.bool useutc_date_time: Specifies whether the time to return is in UTC. Valid values: true and false.
+    :param _builtins.bool useutc_date_time: Specifies whether the time to return is in UTC. Valid values: `true` and `false`.
     """
     __args__ = dict()
     __args__['accessGroupName'] = access_group_name
@@ -266,7 +266,7 @@ def get_access_groups_output(access_group_name: pulumi.Input[Optional[_builtins.
     :param _builtins.str name_regex: A regex string to filter AccessGroups by name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str type: Field `type` has been deprecated from version 1.95.0. Use `access_group_type` instead.
-    :param _builtins.bool useutc_date_time: Specifies whether the time to return is in UTC. Valid values: true and false.
+    :param _builtins.bool useutc_date_time: Specifies whether the time to return is in UTC. Valid values: `true` and `false`.
     """
     __args__ = dict()
     __args__['accessGroupName'] = access_group_name

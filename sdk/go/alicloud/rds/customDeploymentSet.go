@@ -75,24 +75,24 @@ type CustomDeploymentSet struct {
 	Description pulumi.StringPtrOutput `pulumi:"description"`
 	// Set the number of groups for the deployment set group high availability policy. Value range: 1~7.
 	//
-	// Default value: 3
+	// Default value: `3`
 	//
-	// > **NOTE:**  This parameter takes effect only when 'Strategy = AvailabilityGroup.
+	// > **NOTE:**  This parameter takes effect only when `Strategy = AvailabilityGroup`.
 	GroupCount pulumi.IntPtrOutput `pulumi:"groupCount"`
 	// After the instance in the deployment set is down and migrated, there is no emergency solution for the scattered instance inventory. Value range:
 	// - `CancelMembershipAndStart`: removes the instance from the deployment set and starts the instance immediately after the instance is down and migrated.
 	// - `KeepStopped`: The deployment set of the instance is maintained. The instance remains in the stopped state.
 	//
-	// Default value: CancelMembershipAndStart.
+	// Default value: `CancelMembershipAndStart`.
 	OnUnableToRedeployFailedInstance pulumi.StringPtrOutput `pulumi:"onUnableToRedeployFailedInstance"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringOutput `pulumi:"status"`
 	// Deployment strategy. Value range:
 	// - `Availability`: High Availability policy.
 	// - `AvailabilityGroup`: the high availability policy of the deployment set group.
 	// - `LowLatency`: Network low latency policy.
 	//
-	// Default value: Availability.
+	// Default value: `Availability`.
 	Strategy pulumi.StringOutput `pulumi:"strategy"`
 }
 
@@ -132,24 +132,24 @@ type customDeploymentSetState struct {
 	Description *string `pulumi:"description"`
 	// Set the number of groups for the deployment set group high availability policy. Value range: 1~7.
 	//
-	// Default value: 3
+	// Default value: `3`
 	//
-	// > **NOTE:**  This parameter takes effect only when 'Strategy = AvailabilityGroup.
+	// > **NOTE:**  This parameter takes effect only when `Strategy = AvailabilityGroup`.
 	GroupCount *int `pulumi:"groupCount"`
 	// After the instance in the deployment set is down and migrated, there is no emergency solution for the scattered instance inventory. Value range:
 	// - `CancelMembershipAndStart`: removes the instance from the deployment set and starts the instance immediately after the instance is down and migrated.
 	// - `KeepStopped`: The deployment set of the instance is maintained. The instance remains in the stopped state.
 	//
-	// Default value: CancelMembershipAndStart.
+	// Default value: `CancelMembershipAndStart`.
 	OnUnableToRedeployFailedInstance *string `pulumi:"onUnableToRedeployFailedInstance"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status *string `pulumi:"status"`
 	// Deployment strategy. Value range:
 	// - `Availability`: High Availability policy.
 	// - `AvailabilityGroup`: the high availability policy of the deployment set group.
 	// - `LowLatency`: Network low latency policy.
 	//
-	// Default value: Availability.
+	// Default value: `Availability`.
 	Strategy *string `pulumi:"strategy"`
 }
 
@@ -160,24 +160,24 @@ type CustomDeploymentSetState struct {
 	Description pulumi.StringPtrInput
 	// Set the number of groups for the deployment set group high availability policy. Value range: 1~7.
 	//
-	// Default value: 3
+	// Default value: `3`
 	//
-	// > **NOTE:**  This parameter takes effect only when 'Strategy = AvailabilityGroup.
+	// > **NOTE:**  This parameter takes effect only when `Strategy = AvailabilityGroup`.
 	GroupCount pulumi.IntPtrInput
 	// After the instance in the deployment set is down and migrated, there is no emergency solution for the scattered instance inventory. Value range:
 	// - `CancelMembershipAndStart`: removes the instance from the deployment set and starts the instance immediately after the instance is down and migrated.
 	// - `KeepStopped`: The deployment set of the instance is maintained. The instance remains in the stopped state.
 	//
-	// Default value: CancelMembershipAndStart.
+	// Default value: `CancelMembershipAndStart`.
 	OnUnableToRedeployFailedInstance pulumi.StringPtrInput
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringPtrInput
 	// Deployment strategy. Value range:
 	// - `Availability`: High Availability policy.
 	// - `AvailabilityGroup`: the high availability policy of the deployment set group.
 	// - `LowLatency`: Network low latency policy.
 	//
-	// Default value: Availability.
+	// Default value: `Availability`.
 	Strategy pulumi.StringPtrInput
 }
 
@@ -198,22 +198,22 @@ type customDeploymentSetArgs struct {
 	Description *string `pulumi:"description"`
 	// Set the number of groups for the deployment set group high availability policy. Value range: 1~7.
 	//
-	// Default value: 3
+	// Default value: `3`
 	//
-	// > **NOTE:**  This parameter takes effect only when 'Strategy = AvailabilityGroup.
+	// > **NOTE:**  This parameter takes effect only when `Strategy = AvailabilityGroup`.
 	GroupCount *int `pulumi:"groupCount"`
 	// After the instance in the deployment set is down and migrated, there is no emergency solution for the scattered instance inventory. Value range:
 	// - `CancelMembershipAndStart`: removes the instance from the deployment set and starts the instance immediately after the instance is down and migrated.
 	// - `KeepStopped`: The deployment set of the instance is maintained. The instance remains in the stopped state.
 	//
-	// Default value: CancelMembershipAndStart.
+	// Default value: `CancelMembershipAndStart`.
 	OnUnableToRedeployFailedInstance *string `pulumi:"onUnableToRedeployFailedInstance"`
 	// Deployment strategy. Value range:
 	// - `Availability`: High Availability policy.
 	// - `AvailabilityGroup`: the high availability policy of the deployment set group.
 	// - `LowLatency`: Network low latency policy.
 	//
-	// Default value: Availability.
+	// Default value: `Availability`.
 	Strategy *string `pulumi:"strategy"`
 }
 
@@ -225,22 +225,22 @@ type CustomDeploymentSetArgs struct {
 	Description pulumi.StringPtrInput
 	// Set the number of groups for the deployment set group high availability policy. Value range: 1~7.
 	//
-	// Default value: 3
+	// Default value: `3`
 	//
-	// > **NOTE:**  This parameter takes effect only when 'Strategy = AvailabilityGroup.
+	// > **NOTE:**  This parameter takes effect only when `Strategy = AvailabilityGroup`.
 	GroupCount pulumi.IntPtrInput
 	// After the instance in the deployment set is down and migrated, there is no emergency solution for the scattered instance inventory. Value range:
 	// - `CancelMembershipAndStart`: removes the instance from the deployment set and starts the instance immediately after the instance is down and migrated.
 	// - `KeepStopped`: The deployment set of the instance is maintained. The instance remains in the stopped state.
 	//
-	// Default value: CancelMembershipAndStart.
+	// Default value: `CancelMembershipAndStart`.
 	OnUnableToRedeployFailedInstance pulumi.StringPtrInput
 	// Deployment strategy. Value range:
 	// - `Availability`: High Availability policy.
 	// - `AvailabilityGroup`: the high availability policy of the deployment set group.
 	// - `LowLatency`: Network low latency policy.
 	//
-	// Default value: Availability.
+	// Default value: `Availability`.
 	Strategy pulumi.StringPtrInput
 }
 
@@ -343,9 +343,9 @@ func (o CustomDeploymentSetOutput) Description() pulumi.StringPtrOutput {
 
 // Set the number of groups for the deployment set group high availability policy. Value range: 1~7.
 //
-// Default value: 3
+// Default value: `3`
 //
-// > **NOTE:**  This parameter takes effect only when 'Strategy = AvailabilityGroup.
+// > **NOTE:**  This parameter takes effect only when `Strategy = AvailabilityGroup`.
 func (o CustomDeploymentSetOutput) GroupCount() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *CustomDeploymentSet) pulumi.IntPtrOutput { return v.GroupCount }).(pulumi.IntPtrOutput)
 }
@@ -354,12 +354,12 @@ func (o CustomDeploymentSetOutput) GroupCount() pulumi.IntPtrOutput {
 // - `CancelMembershipAndStart`: removes the instance from the deployment set and starts the instance immediately after the instance is down and migrated.
 // - `KeepStopped`: The deployment set of the instance is maintained. The instance remains in the stopped state.
 //
-// Default value: CancelMembershipAndStart.
+// Default value: `CancelMembershipAndStart`.
 func (o CustomDeploymentSetOutput) OnUnableToRedeployFailedInstance() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *CustomDeploymentSet) pulumi.StringPtrOutput { return v.OnUnableToRedeployFailedInstance }).(pulumi.StringPtrOutput)
 }
 
-// The status of the resource
+// (String) The status of the resource
 func (o CustomDeploymentSetOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *CustomDeploymentSet) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
@@ -369,7 +369,7 @@ func (o CustomDeploymentSetOutput) Status() pulumi.StringOutput {
 // - `AvailabilityGroup`: the high availability policy of the deployment set group.
 // - `LowLatency`: Network low latency policy.
 //
-// Default value: Availability.
+// Default value: `Availability`.
 func (o CustomDeploymentSetOutput) Strategy() pulumi.StringOutput {
 	return o.ApplyT(func(v *CustomDeploymentSet) pulumi.StringOutput { return v.Strategy }).(pulumi.StringOutput)
 }

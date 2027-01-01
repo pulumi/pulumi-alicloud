@@ -14,39 +14,39 @@ namespace Pulumi.AliCloud.Alb.Outputs
     public sealed class GetHealthCheckTemplatesTemplateResult
     {
         /// <summary>
-        /// The HTTP status code that indicates a successful health check.
+        /// (List) The HTTP status code that indicates a successful health check.
         /// </summary>
         public readonly ImmutableArray<string> HealthCheckCodes;
         /// <summary>
-        /// The number of the port that is used for health checks.  Valid values: `0` to `65535`.  Default value:`  0 `. This default value indicates that the backend server is used for health checks.
+        /// (Int) The number of the port that is used for health checks.  Valid values: `0` to `65535`.  Default value:`0`. This default value indicates that the backend server is used for health checks.
         /// </summary>
         public readonly int HealthCheckConnectPort;
         /// <summary>
-        /// The domain name that is used for health checks. Default value:  `$SERVER_IP`. The domain name must be 1 to 80 characters in length.
+        /// (String) The domain name that is used for health checks. Default value:  `$SERVER_IP`. The domain name must be 1 to 80 characters in length.
         /// </summary>
         public readonly string HealthCheckHost;
         /// <summary>
-        /// The version of the HTTP protocol.  Valid values: `HTTP1.0` and `HTTP1.1`.  Default value: `HTTP1.1`.
+        /// (String) The version of the HTTP protocol.  Valid values: `HTTP1.0` and `HTTP1.1`.  Default value: `HTTP1.1`.
         /// </summary>
         public readonly string HealthCheckHttpVersion;
         /// <summary>
-        /// The time interval between two consecutive health checks.  Valid values: `1` to `50`. Unit: seconds.  Default value: `2`.
+        /// (Int) The time interval between two consecutive health checks.  Valid values: `1` to `50`. Unit: seconds.  Default value: `2`.
         /// </summary>
         public readonly int HealthCheckInterval;
         /// <summary>
-        /// The health check method.  Valid values: `GET` and `HEAD`.  Default value: `HEAD`.
+        /// (String) The health check method.  Valid values: `GET` and `HEAD`.  Default value: `HEAD`.
         /// </summary>
         public readonly string HealthCheckMethod;
         /// <summary>
-        /// The URL that is used for health checks.  The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&amp;). The URL can also contain the following extended characters: `  _ ; ~ ! ( )* [ ] @ $ ^ : ' , +. The URL must start with a forward slash (/) `.
+        /// (String) The URL that is used for health checks.  The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&amp;). The URL can also contain the following extended characters: `_ ; ~ ! ( ) * [ ] @ $ ^ : ' , +`. The URL must start with a forward slash (/).
         /// </summary>
         public readonly string HealthCheckPath;
         /// <summary>
-        /// The protocol that is used for health checks.  Valid values: HTTP and TCP.  Default value: HTTP.
+        /// (String) The protocol that is used for health checks.  Valid values: `HTTP` and `TCP`.  Default value: `HTTP`.
         /// </summary>
         public readonly string HealthCheckProtocol;
         /// <summary>
-        /// The ID of the resource.
+        /// (String) The ID of the resource.
         /// </summary>
         public readonly string HealthCheckTemplateId;
         /// <summary>
@@ -54,19 +54,19 @@ namespace Pulumi.AliCloud.Alb.Outputs
         /// </summary>
         public readonly string HealthCheckTemplateName;
         /// <summary>
-        /// The timeout period of a health check response. If the backend Elastic Compute Service (ECS) instance does not send an expected response within the specified period of time, the health check fails.  Valid values: `1` to `300`. Unit: seconds.  Default value: `5`.
+        /// (Int) The timeout period of a health check response. If the backend Elastic Compute Service (ECS) instance does not send an expected response within the specified period of time, the health check fails.  Valid values: `1` to `300`. Unit: seconds.  Default value: `5`.
         /// </summary>
         public readonly int HealthCheckTimeout;
         /// <summary>
-        /// The number of times that an unhealthy backend server must consecutively pass health checks before it is declared healthy (from fail to success). Valid values: `2` to `10`.  Default value: `3`. Unit: seconds.
+        /// (Int) The number of times that an unhealthy backend server must consecutively pass health checks before it is declared healthy (from fail to success). Valid values: `2` to `10`.  Default value: `3`. Unit: seconds.
         /// </summary>
         public readonly int HealthyThreshold;
         /// <summary>
-        /// The ID of the Health Check Template.
+        /// (String) The ID of the Health Check Template.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The number of times that an healthy backend server must consecutively fail health checks before it is declared unhealthy (from success to fail). Valid values: `2` to `10`.  Default value: `3`. Unit: seconds.
+        /// (Int) The number of times that an healthy backend server must consecutively fail health checks before it is declared unhealthy (from success to fail). Valid values: `2` to `10`.  Default value: `3`. Unit: seconds.
         /// </summary>
         public readonly int UnhealthyThreshold;
 

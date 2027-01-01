@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.Ram.Outputs
     public sealed class GetRolePolicyAttachmentsAttachmentResult
     {
         /// <summary>
-        /// The time when the role was attached to the policy.
+        /// (String) The time when the role was attached to the policy.
         /// </summary>
         public readonly string AttachDate;
         /// <summary>
-        /// The policy description.
+        /// (String) The policy description.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of the resource supplied above. The value is formulated as `role:&lt;policy_name&gt;:&lt;policy_type&gt;:&lt;role_name&gt;`.
+        /// (String) The ID of the resource supplied above. The value is formulated as `role:&lt;policy_name&gt;:&lt;policy_type&gt;:&lt;role_name&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The name of the policy.
+        /// (String) The name of the policy.
         /// </summary>
         public readonly string PolicyName;
         /// <summary>
-        /// Policy type.- Custom: Custom policy.- System: System policy.
+        /// (String) Policy type.- Custom: Custom policy.- System: System policy.
         /// </summary>
         public readonly string PolicyType;
 

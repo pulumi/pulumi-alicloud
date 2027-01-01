@@ -105,7 +105,7 @@ type ServiceMetricAlarmRule struct {
 	//
 	// > **NOTE:**  An alarm contact group is a collection of one or more alarm contacts. For information about how to create alarm contacts and alarm contact groups, see [PutContact](https://help.aliyun.com/document_detail/114923.html) and [PutContactGroup](https://help.aliyun.com/document_detail/114929.html).
 	ContactGroups pulumi.StringOutput `pulumi:"contactGroups"`
-	// The monitoring dimensions for the specified resource.
+	// (String) The monitoring dimensions for the specified resource.
 	Dimensions pulumi.StringOutput `pulumi:"dimensions"`
 	// The time range during which the alert rule is effective.
 	EffectiveInterval pulumi.StringOutput `pulumi:"effectiveInterval"`
@@ -138,10 +138,10 @@ type ServiceMetricAlarmRule struct {
 	//
 	// > **NOTE:**  When you create a Prometheus alert rule for Enterprise Cloud Monitoring, this parameter must be set to `acsPrometheus`.
 	Namespace pulumi.StringOutput `pulumi:"namespace"`
-	// The policy to apply when no monitoring data is available. Valid values:
+	// The policy to apply when no monitoring data is available. Valid values: `KEEP_LAST_STATE`, `INSUFFICIENT_DATA`, `OK`.
 	// - KEEP_LAST_STATE (default): No action is taken.
-	// - INSUFFICIENT_DATA: The alert status is set to "Insufficient Data."
-	// - OK: The alert status is set to "OK."
+	// - `INSUFFICIENT_DATA`: The alert status is set to "Insufficient Data."
+	// - `OK`: The alert status is set to "OK."
 	NoDataPolicy pulumi.StringOutput `pulumi:"noDataPolicy"`
 	// The time range during which the alarm rule is inactive.
 	NoEffectiveInterval pulumi.StringOutput `pulumi:"noEffectiveInterval"`
@@ -165,11 +165,11 @@ type ServiceMetricAlarmRule struct {
 	RuleName pulumi.StringOutput `pulumi:"ruleName"`
 	// Specifies whether to send recovery notifications.
 	SendOk pulumi.BoolOutput `pulumi:"sendOk"`
-	// Channel silence period. Unit: seconds. Default value: 86400.
+	// Channel silence period. Unit: seconds. Default value: `86400`.
 	//
 	// > **NOTE:**  The channel silence period specifies how long to wait before resending an alarm notification if the alarm condition has not returned to normal after the initial alarm.
 	SilenceTime pulumi.StringOutput `pulumi:"silenceTime"`
-	// The type of the alarm rule.
+	// (String) The type of the alarm rule.
 	SourceType pulumi.StringOutput `pulumi:"sourceType"`
 	// The enabled status of the alarm rule. Valid values:
 	// - true: enabled.
@@ -238,7 +238,7 @@ type serviceMetricAlarmRuleState struct {
 	//
 	// > **NOTE:**  An alarm contact group is a collection of one or more alarm contacts. For information about how to create alarm contacts and alarm contact groups, see [PutContact](https://help.aliyun.com/document_detail/114923.html) and [PutContactGroup](https://help.aliyun.com/document_detail/114929.html).
 	ContactGroups *string `pulumi:"contactGroups"`
-	// The monitoring dimensions for the specified resource.
+	// (String) The monitoring dimensions for the specified resource.
 	Dimensions *string `pulumi:"dimensions"`
 	// The time range during which the alert rule is effective.
 	EffectiveInterval *string `pulumi:"effectiveInterval"`
@@ -271,10 +271,10 @@ type serviceMetricAlarmRuleState struct {
 	//
 	// > **NOTE:**  When you create a Prometheus alert rule for Enterprise Cloud Monitoring, this parameter must be set to `acsPrometheus`.
 	Namespace *string `pulumi:"namespace"`
-	// The policy to apply when no monitoring data is available. Valid values:
+	// The policy to apply when no monitoring data is available. Valid values: `KEEP_LAST_STATE`, `INSUFFICIENT_DATA`, `OK`.
 	// - KEEP_LAST_STATE (default): No action is taken.
-	// - INSUFFICIENT_DATA: The alert status is set to "Insufficient Data."
-	// - OK: The alert status is set to "OK."
+	// - `INSUFFICIENT_DATA`: The alert status is set to "Insufficient Data."
+	// - `OK`: The alert status is set to "OK."
 	NoDataPolicy *string `pulumi:"noDataPolicy"`
 	// The time range during which the alarm rule is inactive.
 	NoEffectiveInterval *string `pulumi:"noEffectiveInterval"`
@@ -298,11 +298,11 @@ type serviceMetricAlarmRuleState struct {
 	RuleName *string `pulumi:"ruleName"`
 	// Specifies whether to send recovery notifications.
 	SendOk *bool `pulumi:"sendOk"`
-	// Channel silence period. Unit: seconds. Default value: 86400.
+	// Channel silence period. Unit: seconds. Default value: `86400`.
 	//
 	// > **NOTE:**  The channel silence period specifies how long to wait before resending an alarm notification if the alarm condition has not returned to normal after the initial alarm.
 	SilenceTime *string `pulumi:"silenceTime"`
-	// The type of the alarm rule.
+	// (String) The type of the alarm rule.
 	SourceType *string `pulumi:"sourceType"`
 	// The enabled status of the alarm rule. Valid values:
 	// - true: enabled.
@@ -324,7 +324,7 @@ type ServiceMetricAlarmRuleState struct {
 	//
 	// > **NOTE:**  An alarm contact group is a collection of one or more alarm contacts. For information about how to create alarm contacts and alarm contact groups, see [PutContact](https://help.aliyun.com/document_detail/114923.html) and [PutContactGroup](https://help.aliyun.com/document_detail/114929.html).
 	ContactGroups pulumi.StringPtrInput
-	// The monitoring dimensions for the specified resource.
+	// (String) The monitoring dimensions for the specified resource.
 	Dimensions pulumi.StringPtrInput
 	// The time range during which the alert rule is effective.
 	EffectiveInterval pulumi.StringPtrInput
@@ -357,10 +357,10 @@ type ServiceMetricAlarmRuleState struct {
 	//
 	// > **NOTE:**  When you create a Prometheus alert rule for Enterprise Cloud Monitoring, this parameter must be set to `acsPrometheus`.
 	Namespace pulumi.StringPtrInput
-	// The policy to apply when no monitoring data is available. Valid values:
+	// The policy to apply when no monitoring data is available. Valid values: `KEEP_LAST_STATE`, `INSUFFICIENT_DATA`, `OK`.
 	// - KEEP_LAST_STATE (default): No action is taken.
-	// - INSUFFICIENT_DATA: The alert status is set to "Insufficient Data."
-	// - OK: The alert status is set to "OK."
+	// - `INSUFFICIENT_DATA`: The alert status is set to "Insufficient Data."
+	// - `OK`: The alert status is set to "OK."
 	NoDataPolicy pulumi.StringPtrInput
 	// The time range during which the alarm rule is inactive.
 	NoEffectiveInterval pulumi.StringPtrInput
@@ -384,11 +384,11 @@ type ServiceMetricAlarmRuleState struct {
 	RuleName pulumi.StringPtrInput
 	// Specifies whether to send recovery notifications.
 	SendOk pulumi.BoolPtrInput
-	// Channel silence period. Unit: seconds. Default value: 86400.
+	// Channel silence period. Unit: seconds. Default value: `86400`.
 	//
 	// > **NOTE:**  The channel silence period specifies how long to wait before resending an alarm notification if the alarm condition has not returned to normal after the initial alarm.
 	SilenceTime pulumi.StringPtrInput
-	// The type of the alarm rule.
+	// (String) The type of the alarm rule.
 	SourceType pulumi.StringPtrInput
 	// The enabled status of the alarm rule. Valid values:
 	// - true: enabled.
@@ -451,10 +451,10 @@ type serviceMetricAlarmRuleArgs struct {
 	//
 	// > **NOTE:**  When you create a Prometheus alert rule for Enterprise Cloud Monitoring, this parameter must be set to `acsPrometheus`.
 	Namespace string `pulumi:"namespace"`
-	// The policy to apply when no monitoring data is available. Valid values:
+	// The policy to apply when no monitoring data is available. Valid values: `KEEP_LAST_STATE`, `INSUFFICIENT_DATA`, `OK`.
 	// - KEEP_LAST_STATE (default): No action is taken.
-	// - INSUFFICIENT_DATA: The alert status is set to "Insufficient Data."
-	// - OK: The alert status is set to "OK."
+	// - `INSUFFICIENT_DATA`: The alert status is set to "Insufficient Data."
+	// - `OK`: The alert status is set to "OK."
 	NoDataPolicy *string `pulumi:"noDataPolicy"`
 	// The time range during which the alarm rule is inactive.
 	NoEffectiveInterval *string `pulumi:"noEffectiveInterval"`
@@ -478,7 +478,7 @@ type serviceMetricAlarmRuleArgs struct {
 	RuleName string `pulumi:"ruleName"`
 	// Specifies whether to send recovery notifications.
 	SendOk *bool `pulumi:"sendOk"`
-	// Channel silence period. Unit: seconds. Default value: 86400.
+	// Channel silence period. Unit: seconds. Default value: `86400`.
 	//
 	// > **NOTE:**  The channel silence period specifies how long to wait before resending an alarm notification if the alarm condition has not returned to normal after the initial alarm.
 	SilenceTime *string `pulumi:"silenceTime"`
@@ -534,10 +534,10 @@ type ServiceMetricAlarmRuleArgs struct {
 	//
 	// > **NOTE:**  When you create a Prometheus alert rule for Enterprise Cloud Monitoring, this parameter must be set to `acsPrometheus`.
 	Namespace pulumi.StringInput
-	// The policy to apply when no monitoring data is available. Valid values:
+	// The policy to apply when no monitoring data is available. Valid values: `KEEP_LAST_STATE`, `INSUFFICIENT_DATA`, `OK`.
 	// - KEEP_LAST_STATE (default): No action is taken.
-	// - INSUFFICIENT_DATA: The alert status is set to "Insufficient Data."
-	// - OK: The alert status is set to "OK."
+	// - `INSUFFICIENT_DATA`: The alert status is set to "Insufficient Data."
+	// - `OK`: The alert status is set to "OK."
 	NoDataPolicy pulumi.StringPtrInput
 	// The time range during which the alarm rule is inactive.
 	NoEffectiveInterval pulumi.StringPtrInput
@@ -561,7 +561,7 @@ type ServiceMetricAlarmRuleArgs struct {
 	RuleName pulumi.StringInput
 	// Specifies whether to send recovery notifications.
 	SendOk pulumi.BoolPtrInput
-	// Channel silence period. Unit: seconds. Default value: 86400.
+	// Channel silence period. Unit: seconds. Default value: `86400`.
 	//
 	// > **NOTE:**  The channel silence period specifies how long to wait before resending an alarm notification if the alarm condition has not returned to normal after the initial alarm.
 	SilenceTime pulumi.StringPtrInput
@@ -679,7 +679,7 @@ func (o ServiceMetricAlarmRuleOutput) ContactGroups() pulumi.StringOutput {
 	return o.ApplyT(func(v *ServiceMetricAlarmRule) pulumi.StringOutput { return v.ContactGroups }).(pulumi.StringOutput)
 }
 
-// The monitoring dimensions for the specified resource.
+// (String) The monitoring dimensions for the specified resource.
 func (o ServiceMetricAlarmRuleOutput) Dimensions() pulumi.StringOutput {
 	return o.ApplyT(func(v *ServiceMetricAlarmRule) pulumi.StringOutput { return v.Dimensions }).(pulumi.StringOutput)
 }
@@ -739,10 +739,10 @@ func (o ServiceMetricAlarmRuleOutput) Namespace() pulumi.StringOutput {
 	return o.ApplyT(func(v *ServiceMetricAlarmRule) pulumi.StringOutput { return v.Namespace }).(pulumi.StringOutput)
 }
 
-// The policy to apply when no monitoring data is available. Valid values:
+// The policy to apply when no monitoring data is available. Valid values: `KEEP_LAST_STATE`, `INSUFFICIENT_DATA`, `OK`.
 // - KEEP_LAST_STATE (default): No action is taken.
-// - INSUFFICIENT_DATA: The alert status is set to "Insufficient Data."
-// - OK: The alert status is set to "OK."
+// - `INSUFFICIENT_DATA`: The alert status is set to "Insufficient Data."
+// - `OK`: The alert status is set to "OK."
 func (o ServiceMetricAlarmRuleOutput) NoDataPolicy() pulumi.StringOutput {
 	return o.ApplyT(func(v *ServiceMetricAlarmRule) pulumi.StringOutput { return v.NoDataPolicy }).(pulumi.StringOutput)
 }
@@ -787,14 +787,14 @@ func (o ServiceMetricAlarmRuleOutput) SendOk() pulumi.BoolOutput {
 	return o.ApplyT(func(v *ServiceMetricAlarmRule) pulumi.BoolOutput { return v.SendOk }).(pulumi.BoolOutput)
 }
 
-// Channel silence period. Unit: seconds. Default value: 86400.
+// Channel silence period. Unit: seconds. Default value: `86400`.
 //
 // > **NOTE:**  The channel silence period specifies how long to wait before resending an alarm notification if the alarm condition has not returned to normal after the initial alarm.
 func (o ServiceMetricAlarmRuleOutput) SilenceTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *ServiceMetricAlarmRule) pulumi.StringOutput { return v.SilenceTime }).(pulumi.StringOutput)
 }
 
-// The type of the alarm rule.
+// (String) The type of the alarm rule.
 func (o ServiceMetricAlarmRuleOutput) SourceType() pulumi.StringOutput {
 	return o.ApplyT(func(v *ServiceMetricAlarmRule) pulumi.StringOutput { return v.SourceType }).(pulumi.StringOutput)
 }

@@ -14,21 +14,21 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type GetBackupPlansPlan struct {
-	// Specifies whether to activate the backup plan.
+	// (Bool) Specifies whether to activate the backup plan.
 	Active bool `pulumi:"active"`
-	// The backup cycle. Valid values: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, and Sunday.
+	// (String) The backup cycle. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, and `Sunday`.
 	BackupPeriod string `pulumi:"backupPeriod"`
-	// The start time of the backup task each day. The time is displayed in UTC and denoted by Z.
+	// (String) The start time of the backup task each day. The time is displayed in UTC and denoted by Z.
 	BackupTime string `pulumi:"backupTime"`
 	// The ID of the cluster for the backup.
 	ClusterId string `pulumi:"clusterId"`
-	// The time when the backup plan was created.
+	// (String) The time when the backup plan was created.
 	CreateTime string `pulumi:"createTime"`
-	// The ID of the data center for the backup in the cluster.
+	// (String) The ID of the data center for the backup in the cluster.
 	DataCenterId string `pulumi:"dataCenterId"`
-	// The ID of the Backup Plan.
+	// (String) The ID of the Backup Plan.
 	Id string `pulumi:"id"`
-	// The duration for which you want to retain the backup. Valid values: 1 to 30. Unit: days.
+	// (Int) The duration for which you want to retain the backup. Valid values: `1` to `30`. Unit: days.
 	RetentionPeriod int `pulumi:"retentionPeriod"`
 }
 
@@ -44,21 +44,21 @@ type GetBackupPlansPlanInput interface {
 }
 
 type GetBackupPlansPlanArgs struct {
-	// Specifies whether to activate the backup plan.
+	// (Bool) Specifies whether to activate the backup plan.
 	Active pulumi.BoolInput `pulumi:"active"`
-	// The backup cycle. Valid values: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, and Sunday.
+	// (String) The backup cycle. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, and `Sunday`.
 	BackupPeriod pulumi.StringInput `pulumi:"backupPeriod"`
-	// The start time of the backup task each day. The time is displayed in UTC and denoted by Z.
+	// (String) The start time of the backup task each day. The time is displayed in UTC and denoted by Z.
 	BackupTime pulumi.StringInput `pulumi:"backupTime"`
 	// The ID of the cluster for the backup.
 	ClusterId pulumi.StringInput `pulumi:"clusterId"`
-	// The time when the backup plan was created.
+	// (String) The time when the backup plan was created.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The ID of the data center for the backup in the cluster.
+	// (String) The ID of the data center for the backup in the cluster.
 	DataCenterId pulumi.StringInput `pulumi:"dataCenterId"`
-	// The ID of the Backup Plan.
+	// (String) The ID of the Backup Plan.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The duration for which you want to retain the backup. Valid values: 1 to 30. Unit: days.
+	// (Int) The duration for which you want to retain the backup. Valid values: `1` to `30`. Unit: days.
 	RetentionPeriod pulumi.IntInput `pulumi:"retentionPeriod"`
 }
 
@@ -113,17 +113,17 @@ func (o GetBackupPlansPlanOutput) ToGetBackupPlansPlanOutputWithContext(ctx cont
 	return o
 }
 
-// Specifies whether to activate the backup plan.
+// (Bool) Specifies whether to activate the backup plan.
 func (o GetBackupPlansPlanOutput) Active() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetBackupPlansPlan) bool { return v.Active }).(pulumi.BoolOutput)
 }
 
-// The backup cycle. Valid values: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, and Sunday.
+// (String) The backup cycle. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, and `Sunday`.
 func (o GetBackupPlansPlanOutput) BackupPeriod() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupPlansPlan) string { return v.BackupPeriod }).(pulumi.StringOutput)
 }
 
-// The start time of the backup task each day. The time is displayed in UTC and denoted by Z.
+// (String) The start time of the backup task each day. The time is displayed in UTC and denoted by Z.
 func (o GetBackupPlansPlanOutput) BackupTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupPlansPlan) string { return v.BackupTime }).(pulumi.StringOutput)
 }
@@ -133,22 +133,22 @@ func (o GetBackupPlansPlanOutput) ClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupPlansPlan) string { return v.ClusterId }).(pulumi.StringOutput)
 }
 
-// The time when the backup plan was created.
+// (String) The time when the backup plan was created.
 func (o GetBackupPlansPlanOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupPlansPlan) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The ID of the data center for the backup in the cluster.
+// (String) The ID of the data center for the backup in the cluster.
 func (o GetBackupPlansPlanOutput) DataCenterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupPlansPlan) string { return v.DataCenterId }).(pulumi.StringOutput)
 }
 
-// The ID of the Backup Plan.
+// (String) The ID of the Backup Plan.
 func (o GetBackupPlansPlanOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupPlansPlan) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The duration for which you want to retain the backup. Valid values: 1 to 30. Unit: days.
+// (Int) The duration for which you want to retain the backup. Valid values: `1` to `30`. Unit: days.
 func (o GetBackupPlansPlanOutput) RetentionPeriod() pulumi.IntOutput {
 	return o.ApplyT(func(v GetBackupPlansPlan) int { return v.RetentionPeriod }).(pulumi.IntOutput)
 }
@@ -174,26 +174,27 @@ func (o GetBackupPlansPlanArrayOutput) Index(i pulumi.IntInput) GetBackupPlansPl
 }
 
 type GetClustersCluster struct {
-	// The ID of the Cassandra cluster.
+	// (String) The ID of the Cassandra cluster.
 	ClusterId string `pulumi:"clusterId"`
-	// The name of the Cassandra cluster.
+	// (String) The name of the Cassandra cluster.
 	ClusterName string `pulumi:"clusterName"`
+	// (String) The created time of the cluster.
 	CreatedTime string `pulumi:"createdTime"`
-	// The count of data centers
+	// (Int) The count of data centers
 	DataCenterCount int `pulumi:"dataCenterCount"`
-	// The expire time of the cluster.
+	// (String) The expire time of the cluster.
 	ExpireTime string `pulumi:"expireTime"`
-	// The ID of the Cassandra cluster.
+	// (String) The ID of the Cassandra cluster.
 	Id string `pulumi:"id"`
-	// The lock mode of the cluster.
+	// (String) The lock mode of the cluster.
 	LockMode string `pulumi:"lockMode"`
-	// The major version of the cluster.
+	// (String) The major version of the cluster.
 	MajorVersion string `pulumi:"majorVersion"`
-	// The minor version of the cluster.
+	// (String) The minor version of the cluster.
 	MinorVersion string `pulumi:"minorVersion"`
-	// Billing method. Value options are `Subscription` for Pay-As-You-Go and `PayAsYouGo` for yearly or monthly subscription.
+	// (String) Billing method. Value options are `Subscription` for Pay-As-You-Go and `PayAsYouGo` for yearly or monthly subscription.
 	PayType string `pulumi:"payType"`
-	// Status of the cluster.
+	// (String) Status of the cluster.
 	Status string `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
@@ -211,26 +212,27 @@ type GetClustersClusterInput interface {
 }
 
 type GetClustersClusterArgs struct {
-	// The ID of the Cassandra cluster.
+	// (String) The ID of the Cassandra cluster.
 	ClusterId pulumi.StringInput `pulumi:"clusterId"`
-	// The name of the Cassandra cluster.
+	// (String) The name of the Cassandra cluster.
 	ClusterName pulumi.StringInput `pulumi:"clusterName"`
+	// (String) The created time of the cluster.
 	CreatedTime pulumi.StringInput `pulumi:"createdTime"`
-	// The count of data centers
+	// (Int) The count of data centers
 	DataCenterCount pulumi.IntInput `pulumi:"dataCenterCount"`
-	// The expire time of the cluster.
+	// (String) The expire time of the cluster.
 	ExpireTime pulumi.StringInput `pulumi:"expireTime"`
-	// The ID of the Cassandra cluster.
+	// (String) The ID of the Cassandra cluster.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The lock mode of the cluster.
+	// (String) The lock mode of the cluster.
 	LockMode pulumi.StringInput `pulumi:"lockMode"`
-	// The major version of the cluster.
+	// (String) The major version of the cluster.
 	MajorVersion pulumi.StringInput `pulumi:"majorVersion"`
-	// The minor version of the cluster.
+	// (String) The minor version of the cluster.
 	MinorVersion pulumi.StringInput `pulumi:"minorVersion"`
-	// Billing method. Value options are `Subscription` for Pay-As-You-Go and `PayAsYouGo` for yearly or monthly subscription.
+	// (String) Billing method. Value options are `Subscription` for Pay-As-You-Go and `PayAsYouGo` for yearly or monthly subscription.
 	PayType pulumi.StringInput `pulumi:"payType"`
-	// Status of the cluster.
+	// (String) Status of the cluster.
 	Status pulumi.StringInput `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
@@ -287,56 +289,57 @@ func (o GetClustersClusterOutput) ToGetClustersClusterOutputWithContext(ctx cont
 	return o
 }
 
-// The ID of the Cassandra cluster.
+// (String) The ID of the Cassandra cluster.
 func (o GetClustersClusterOutput) ClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.ClusterId }).(pulumi.StringOutput)
 }
 
-// The name of the Cassandra cluster.
+// (String) The name of the Cassandra cluster.
 func (o GetClustersClusterOutput) ClusterName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.ClusterName }).(pulumi.StringOutput)
 }
 
+// (String) The created time of the cluster.
 func (o GetClustersClusterOutput) CreatedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.CreatedTime }).(pulumi.StringOutput)
 }
 
-// The count of data centers
+// (Int) The count of data centers
 func (o GetClustersClusterOutput) DataCenterCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetClustersCluster) int { return v.DataCenterCount }).(pulumi.IntOutput)
 }
 
-// The expire time of the cluster.
+// (String) The expire time of the cluster.
 func (o GetClustersClusterOutput) ExpireTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.ExpireTime }).(pulumi.StringOutput)
 }
 
-// The ID of the Cassandra cluster.
+// (String) The ID of the Cassandra cluster.
 func (o GetClustersClusterOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The lock mode of the cluster.
+// (String) The lock mode of the cluster.
 func (o GetClustersClusterOutput) LockMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.LockMode }).(pulumi.StringOutput)
 }
 
-// The major version of the cluster.
+// (String) The major version of the cluster.
 func (o GetClustersClusterOutput) MajorVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.MajorVersion }).(pulumi.StringOutput)
 }
 
-// The minor version of the cluster.
+// (String) The minor version of the cluster.
 func (o GetClustersClusterOutput) MinorVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.MinorVersion }).(pulumi.StringOutput)
 }
 
-// Billing method. Value options are `Subscription` for Pay-As-You-Go and `PayAsYouGo` for yearly or monthly subscription.
+// (String) Billing method. Value options are `Subscription` for Pay-As-You-Go and `PayAsYouGo` for yearly or monthly subscription.
 func (o GetClustersClusterOutput) PayType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.PayType }).(pulumi.StringOutput)
 }
 
-// Status of the cluster.
+// (String) Status of the cluster.
 func (o GetClustersClusterOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -369,34 +372,35 @@ func (o GetClustersClusterArrayOutput) Index(i pulumi.IntInput) GetClustersClust
 type GetDataCentersCenter struct {
 	// The cluster id of dataCenters belongs to.
 	ClusterId string `pulumi:"clusterId"`
-	// The commodity ID of the Cassandra dataCenter.
+	// (String) The commodity ID of the Cassandra dataCenter.
 	CommodityInstance string `pulumi:"commodityInstance"`
-	CreatedTime       string `pulumi:"createdTime"`
-	// The id of the Cassandra dataCenter.
+	// (String) The created time of the dataCenter.
+	CreatedTime string `pulumi:"createdTime"`
+	// (String) The id of the Cassandra dataCenter.
 	DataCenterId string `pulumi:"dataCenterId"`
-	// The name of the Cassandra dataCenter.
+	// (String) The name of the Cassandra dataCenter.
 	DataCenterName string `pulumi:"dataCenterName"`
-	// One node disk size, unit:GB.
+	// (Int) One node disk size, unit:GB.
 	DiskSize int `pulumi:"diskSize"`
-	// Cloud_ssd or cloud_efficiency.
+	// (String) `cloudSsd` or `cloudEfficiency`.
 	DiskType string `pulumi:"diskType"`
-	// The expire time of the dataCenter.
+	// (String) The expire time of the dataCenter.
 	ExpireTime string `pulumi:"expireTime"`
-	// The instance type of the Cassandra dataCenter, eg: cassandra.c.large.
+	// (String) The instance type of the Cassandra dataCenter, eg: cassandra.c.large.
 	InstanceType string `pulumi:"instanceType"`
-	// The lock mode of the dataCenter.
+	// (String) The lock mode of the dataCenter.
 	LockMode string `pulumi:"lockMode"`
-	// The node count of dataCenter.
+	// (Int) The node count of dataCenter.
 	NodeCount int `pulumi:"nodeCount"`
-	// Billing method. Value options are `Subscription` for Pay-As-You-Go and `PayAsYouGo` for yearly or monthly subscription.
+	// (String) Billing method. Value options are `Subscription` for Pay-As-You-Go and `PayAsYouGo` for yearly or monthly subscription.
 	PayType string `pulumi:"payType"`
-	// Status of the dataCenter.
+	// (String) Status of the dataCenter.
 	Status string `pulumi:"status"`
-	// VPC ID the dataCenter belongs to.
+	// (String) VPC ID the dataCenter belongs to.
 	VpcId string `pulumi:"vpcId"`
-	// VSwitch ID the dataCenter belongs to.
+	// (String) VSwitch ID the dataCenter belongs to.
 	VswitchId string `pulumi:"vswitchId"`
-	// Zone ID the dataCenter belongs to.
+	// (String) Zone ID the dataCenter belongs to.
 	ZoneId string `pulumi:"zoneId"`
 }
 
@@ -414,34 +418,35 @@ type GetDataCentersCenterInput interface {
 type GetDataCentersCenterArgs struct {
 	// The cluster id of dataCenters belongs to.
 	ClusterId pulumi.StringInput `pulumi:"clusterId"`
-	// The commodity ID of the Cassandra dataCenter.
+	// (String) The commodity ID of the Cassandra dataCenter.
 	CommodityInstance pulumi.StringInput `pulumi:"commodityInstance"`
-	CreatedTime       pulumi.StringInput `pulumi:"createdTime"`
-	// The id of the Cassandra dataCenter.
+	// (String) The created time of the dataCenter.
+	CreatedTime pulumi.StringInput `pulumi:"createdTime"`
+	// (String) The id of the Cassandra dataCenter.
 	DataCenterId pulumi.StringInput `pulumi:"dataCenterId"`
-	// The name of the Cassandra dataCenter.
+	// (String) The name of the Cassandra dataCenter.
 	DataCenterName pulumi.StringInput `pulumi:"dataCenterName"`
-	// One node disk size, unit:GB.
+	// (Int) One node disk size, unit:GB.
 	DiskSize pulumi.IntInput `pulumi:"diskSize"`
-	// Cloud_ssd or cloud_efficiency.
+	// (String) `cloudSsd` or `cloudEfficiency`.
 	DiskType pulumi.StringInput `pulumi:"diskType"`
-	// The expire time of the dataCenter.
+	// (String) The expire time of the dataCenter.
 	ExpireTime pulumi.StringInput `pulumi:"expireTime"`
-	// The instance type of the Cassandra dataCenter, eg: cassandra.c.large.
+	// (String) The instance type of the Cassandra dataCenter, eg: cassandra.c.large.
 	InstanceType pulumi.StringInput `pulumi:"instanceType"`
-	// The lock mode of the dataCenter.
+	// (String) The lock mode of the dataCenter.
 	LockMode pulumi.StringInput `pulumi:"lockMode"`
-	// The node count of dataCenter.
+	// (Int) The node count of dataCenter.
 	NodeCount pulumi.IntInput `pulumi:"nodeCount"`
-	// Billing method. Value options are `Subscription` for Pay-As-You-Go and `PayAsYouGo` for yearly or monthly subscription.
+	// (String) Billing method. Value options are `Subscription` for Pay-As-You-Go and `PayAsYouGo` for yearly or monthly subscription.
 	PayType pulumi.StringInput `pulumi:"payType"`
-	// Status of the dataCenter.
+	// (String) Status of the dataCenter.
 	Status pulumi.StringInput `pulumi:"status"`
-	// VPC ID the dataCenter belongs to.
+	// (String) VPC ID the dataCenter belongs to.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
-	// VSwitch ID the dataCenter belongs to.
+	// (String) VSwitch ID the dataCenter belongs to.
 	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
-	// Zone ID the dataCenter belongs to.
+	// (String) Zone ID the dataCenter belongs to.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
 }
 
@@ -501,76 +506,77 @@ func (o GetDataCentersCenterOutput) ClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDataCentersCenter) string { return v.ClusterId }).(pulumi.StringOutput)
 }
 
-// The commodity ID of the Cassandra dataCenter.
+// (String) The commodity ID of the Cassandra dataCenter.
 func (o GetDataCentersCenterOutput) CommodityInstance() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDataCentersCenter) string { return v.CommodityInstance }).(pulumi.StringOutput)
 }
 
+// (String) The created time of the dataCenter.
 func (o GetDataCentersCenterOutput) CreatedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDataCentersCenter) string { return v.CreatedTime }).(pulumi.StringOutput)
 }
 
-// The id of the Cassandra dataCenter.
+// (String) The id of the Cassandra dataCenter.
 func (o GetDataCentersCenterOutput) DataCenterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDataCentersCenter) string { return v.DataCenterId }).(pulumi.StringOutput)
 }
 
-// The name of the Cassandra dataCenter.
+// (String) The name of the Cassandra dataCenter.
 func (o GetDataCentersCenterOutput) DataCenterName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDataCentersCenter) string { return v.DataCenterName }).(pulumi.StringOutput)
 }
 
-// One node disk size, unit:GB.
+// (Int) One node disk size, unit:GB.
 func (o GetDataCentersCenterOutput) DiskSize() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDataCentersCenter) int { return v.DiskSize }).(pulumi.IntOutput)
 }
 
-// Cloud_ssd or cloud_efficiency.
+// (String) `cloudSsd` or `cloudEfficiency`.
 func (o GetDataCentersCenterOutput) DiskType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDataCentersCenter) string { return v.DiskType }).(pulumi.StringOutput)
 }
 
-// The expire time of the dataCenter.
+// (String) The expire time of the dataCenter.
 func (o GetDataCentersCenterOutput) ExpireTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDataCentersCenter) string { return v.ExpireTime }).(pulumi.StringOutput)
 }
 
-// The instance type of the Cassandra dataCenter, eg: cassandra.c.large.
+// (String) The instance type of the Cassandra dataCenter, eg: cassandra.c.large.
 func (o GetDataCentersCenterOutput) InstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDataCentersCenter) string { return v.InstanceType }).(pulumi.StringOutput)
 }
 
-// The lock mode of the dataCenter.
+// (String) The lock mode of the dataCenter.
 func (o GetDataCentersCenterOutput) LockMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDataCentersCenter) string { return v.LockMode }).(pulumi.StringOutput)
 }
 
-// The node count of dataCenter.
+// (Int) The node count of dataCenter.
 func (o GetDataCentersCenterOutput) NodeCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDataCentersCenter) int { return v.NodeCount }).(pulumi.IntOutput)
 }
 
-// Billing method. Value options are `Subscription` for Pay-As-You-Go and `PayAsYouGo` for yearly or monthly subscription.
+// (String) Billing method. Value options are `Subscription` for Pay-As-You-Go and `PayAsYouGo` for yearly or monthly subscription.
 func (o GetDataCentersCenterOutput) PayType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDataCentersCenter) string { return v.PayType }).(pulumi.StringOutput)
 }
 
-// Status of the dataCenter.
+// (String) Status of the dataCenter.
 func (o GetDataCentersCenterOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDataCentersCenter) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// VPC ID the dataCenter belongs to.
+// (String) VPC ID the dataCenter belongs to.
 func (o GetDataCentersCenterOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDataCentersCenter) string { return v.VpcId }).(pulumi.StringOutput)
 }
 
-// VSwitch ID the dataCenter belongs to.
+// (String) VSwitch ID the dataCenter belongs to.
 func (o GetDataCentersCenterOutput) VswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDataCentersCenter) string { return v.VswitchId }).(pulumi.StringOutput)
 }
 
-// Zone ID the dataCenter belongs to.
+// (String) Zone ID the dataCenter belongs to.
 func (o GetDataCentersCenterOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDataCentersCenter) string { return v.ZoneId }).(pulumi.StringOutput)
 }
@@ -596,9 +602,9 @@ func (o GetDataCentersCenterArrayOutput) Index(i pulumi.IntInput) GetDataCenters
 }
 
 type GetZonesZone struct {
-	// ID of the zone.
+	// (String) ID of the zone.
 	Id string `pulumi:"id"`
-	// A list of zone ids in which the multi zone.
+	// (List) A list of zone ids in which the multi zone.
 	MultiZoneIds []string `pulumi:"multiZoneIds"`
 }
 
@@ -614,9 +620,9 @@ type GetZonesZoneInput interface {
 }
 
 type GetZonesZoneArgs struct {
-	// ID of the zone.
+	// (String) ID of the zone.
 	Id pulumi.StringInput `pulumi:"id"`
-	// A list of zone ids in which the multi zone.
+	// (List) A list of zone ids in which the multi zone.
 	MultiZoneIds pulumi.StringArrayInput `pulumi:"multiZoneIds"`
 }
 
@@ -671,12 +677,12 @@ func (o GetZonesZoneOutput) ToGetZonesZoneOutputWithContext(ctx context.Context)
 	return o
 }
 
-// ID of the zone.
+// (String) ID of the zone.
 func (o GetZonesZoneOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZonesZone) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of zone ids in which the multi zone.
+// (List) A list of zone ids in which the multi zone.
 func (o GetZonesZoneOutput) MultiZoneIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetZonesZone) []string { return v.MultiZoneIds }).(pulumi.StringArrayOutput)
 }

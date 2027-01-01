@@ -161,43 +161,45 @@ import (
 type Api struct {
 	pulumi.CustomResourceState
 
-	// The ID of the api of api gateway.
+	// (String) The ID of the api of api gateway.
 	ApiId pulumi.StringOutput `pulumi:"apiId"`
 	// The App Code authentication type, only valid when `authType` is `APP`. Valid values: `DISABLE`, `HEADER` and `HEADER_QUERY`. If not set, the default value `DEFAULT` is used.
 	AppCodeAuthType pulumi.StringOutput `pulumi:"appCodeAuthType"`
-	// The authorization Type including APP and ANONYMOUS. Defaults to null.
+	// The authorization Type including APP and ANONYMOUS. Defaults to `null`.
 	AuthType pulumi.StringOutput `pulumi:"authType"`
 	// Specifies whether to enable the backend service. When set to `true`, the `backendId` will be sent to the API.
 	BackendEnabled pulumi.BoolPtrOutput `pulumi:"backendEnabled"`
 	// The ID of the API Gateway Backend. When specified, the API references an existing backend created by `apigateway.Backend`.
 	BackendId pulumi.StringPtrOutput `pulumi:"backendId"`
-	// constant_parameters defines the constant parameters of the api. See `constantParameters` below.
+	// `constantParameters` defines the constant parameters of the api. See `constantParameters` below.
 	ConstantParameters ApiConstantParameterArrayOutput `pulumi:"constantParameters"`
-	// The description of the api. Defaults to null.
+	// The description of the api. Defaults to `null`.
 	Description pulumi.StringOutput `pulumi:"description"`
-	// fc_service_config defines the config when serviceType selected 'FunctionCompute'. See `fcServiceConfig` below.
+	// Specifies whether to disable internet access to the API. If set to `true`, the API can only be called through the internal network. If set to `false`, the API can be called from both the internet and the internal network.
+	DisableInternet pulumi.BoolPtrOutput `pulumi:"disableInternet"`
+	// `fcServiceConfig` defines the config when `serviceType` selected `FunctionCompute`. See `fcServiceConfig` below.
 	FcServiceConfig ApiFcServiceConfigPtrOutput `pulumi:"fcServiceConfig"`
 	// Whether to prevent API replay attack. Default value: `false`.
 	ForceNonceCheck pulumi.BoolOutput `pulumi:"forceNonceCheck"`
-	// The api gateway that the api belongs to. Defaults to null.
+	// The api gateway that the api belongs to. Defaults to `null`.
 	GroupId pulumi.StringOutput `pulumi:"groupId"`
-	// http_service_config defines the config when serviceType selected 'HTTP'. See `httpServiceConfig` below.
+	// `httpServiceConfig` defines the config when `serviceType` selected `HTTP`. See `httpServiceConfig` below.
 	HttpServiceConfig ApiHttpServiceConfigPtrOutput `pulumi:"httpServiceConfig"`
-	// http_vpc_service_config defines the config when serviceType selected 'HTTP-VPC'. See `httpVpcServiceConfig` below.
+	// `httpVpcServiceConfig` defines the config when `serviceType` selected `HTTP-VPC`. See `httpVpcServiceConfig` below.
 	HttpVpcServiceConfig ApiHttpVpcServiceConfigPtrOutput `pulumi:"httpVpcServiceConfig"`
-	// http_service_config defines the config when serviceType selected 'MOCK'. See `mockServiceConfig` below.
+	// `httpServiceConfig` defines the config when `serviceType` selected `MOCK`. See `mockServiceConfig` below.
 	MockServiceConfig ApiMockServiceConfigPtrOutput `pulumi:"mockServiceConfig"`
-	// The name of the api gateway api. Defaults to null.
+	// The name of the api gateway api. Defaults to `null`.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// Request_config defines how users can send requests to your API. See `requestConfig` below.
+	// The `requestConfig` block defines how users can send requests to your API. See `requestConfig` below.
 	RequestConfig ApiRequestConfigOutput `pulumi:"requestConfig"`
-	// request_parameters defines the request parameters of the api. See `requestParameters` below.
+	// `requestParameters` defines the request parameters of the api. See `requestParameters` below.
 	RequestParameters ApiRequestParameterArrayOutput `pulumi:"requestParameters"`
-	// The type of backend service. Type including HTTP, VPC, FunctionCompute and MOCK. Defaults to null.
+	// The type of backend service. Valid values: `MOCK`, `HTTP-VPC`, `FunctionCompute`, `HTTP`.
 	ServiceType pulumi.StringOutput `pulumi:"serviceType"`
 	// Stages that the api need to be deployed. Valid values: `RELEASE`, `PRE`, `TEST`, or any custom stage name created via `apigateway.StageModel`.
 	StageNames pulumi.StringArrayOutput `pulumi:"stageNames"`
-	// system_parameters defines the system parameters of the api. See `systemParameters` below.
+	// `systemParameters` defines the system parameters of the api. See `systemParameters` below.
 	SystemParameters ApiSystemParameterArrayOutput `pulumi:"systemParameters"`
 }
 
@@ -246,84 +248,88 @@ func GetApi(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Api resources.
 type apiState struct {
-	// The ID of the api of api gateway.
+	// (String) The ID of the api of api gateway.
 	ApiId *string `pulumi:"apiId"`
 	// The App Code authentication type, only valid when `authType` is `APP`. Valid values: `DISABLE`, `HEADER` and `HEADER_QUERY`. If not set, the default value `DEFAULT` is used.
 	AppCodeAuthType *string `pulumi:"appCodeAuthType"`
-	// The authorization Type including APP and ANONYMOUS. Defaults to null.
+	// The authorization Type including APP and ANONYMOUS. Defaults to `null`.
 	AuthType *string `pulumi:"authType"`
 	// Specifies whether to enable the backend service. When set to `true`, the `backendId` will be sent to the API.
 	BackendEnabled *bool `pulumi:"backendEnabled"`
 	// The ID of the API Gateway Backend. When specified, the API references an existing backend created by `apigateway.Backend`.
 	BackendId *string `pulumi:"backendId"`
-	// constant_parameters defines the constant parameters of the api. See `constantParameters` below.
+	// `constantParameters` defines the constant parameters of the api. See `constantParameters` below.
 	ConstantParameters []ApiConstantParameter `pulumi:"constantParameters"`
-	// The description of the api. Defaults to null.
+	// The description of the api. Defaults to `null`.
 	Description *string `pulumi:"description"`
-	// fc_service_config defines the config when serviceType selected 'FunctionCompute'. See `fcServiceConfig` below.
+	// Specifies whether to disable internet access to the API. If set to `true`, the API can only be called through the internal network. If set to `false`, the API can be called from both the internet and the internal network.
+	DisableInternet *bool `pulumi:"disableInternet"`
+	// `fcServiceConfig` defines the config when `serviceType` selected `FunctionCompute`. See `fcServiceConfig` below.
 	FcServiceConfig *ApiFcServiceConfig `pulumi:"fcServiceConfig"`
 	// Whether to prevent API replay attack. Default value: `false`.
 	ForceNonceCheck *bool `pulumi:"forceNonceCheck"`
-	// The api gateway that the api belongs to. Defaults to null.
+	// The api gateway that the api belongs to. Defaults to `null`.
 	GroupId *string `pulumi:"groupId"`
-	// http_service_config defines the config when serviceType selected 'HTTP'. See `httpServiceConfig` below.
+	// `httpServiceConfig` defines the config when `serviceType` selected `HTTP`. See `httpServiceConfig` below.
 	HttpServiceConfig *ApiHttpServiceConfig `pulumi:"httpServiceConfig"`
-	// http_vpc_service_config defines the config when serviceType selected 'HTTP-VPC'. See `httpVpcServiceConfig` below.
+	// `httpVpcServiceConfig` defines the config when `serviceType` selected `HTTP-VPC`. See `httpVpcServiceConfig` below.
 	HttpVpcServiceConfig *ApiHttpVpcServiceConfig `pulumi:"httpVpcServiceConfig"`
-	// http_service_config defines the config when serviceType selected 'MOCK'. See `mockServiceConfig` below.
+	// `httpServiceConfig` defines the config when `serviceType` selected `MOCK`. See `mockServiceConfig` below.
 	MockServiceConfig *ApiMockServiceConfig `pulumi:"mockServiceConfig"`
-	// The name of the api gateway api. Defaults to null.
+	// The name of the api gateway api. Defaults to `null`.
 	Name *string `pulumi:"name"`
-	// Request_config defines how users can send requests to your API. See `requestConfig` below.
+	// The `requestConfig` block defines how users can send requests to your API. See `requestConfig` below.
 	RequestConfig *ApiRequestConfig `pulumi:"requestConfig"`
-	// request_parameters defines the request parameters of the api. See `requestParameters` below.
+	// `requestParameters` defines the request parameters of the api. See `requestParameters` below.
 	RequestParameters []ApiRequestParameter `pulumi:"requestParameters"`
-	// The type of backend service. Type including HTTP, VPC, FunctionCompute and MOCK. Defaults to null.
+	// The type of backend service. Valid values: `MOCK`, `HTTP-VPC`, `FunctionCompute`, `HTTP`.
 	ServiceType *string `pulumi:"serviceType"`
 	// Stages that the api need to be deployed. Valid values: `RELEASE`, `PRE`, `TEST`, or any custom stage name created via `apigateway.StageModel`.
 	StageNames []string `pulumi:"stageNames"`
-	// system_parameters defines the system parameters of the api. See `systemParameters` below.
+	// `systemParameters` defines the system parameters of the api. See `systemParameters` below.
 	SystemParameters []ApiSystemParameter `pulumi:"systemParameters"`
 }
 
 type ApiState struct {
-	// The ID of the api of api gateway.
+	// (String) The ID of the api of api gateway.
 	ApiId pulumi.StringPtrInput
 	// The App Code authentication type, only valid when `authType` is `APP`. Valid values: `DISABLE`, `HEADER` and `HEADER_QUERY`. If not set, the default value `DEFAULT` is used.
 	AppCodeAuthType pulumi.StringPtrInput
-	// The authorization Type including APP and ANONYMOUS. Defaults to null.
+	// The authorization Type including APP and ANONYMOUS. Defaults to `null`.
 	AuthType pulumi.StringPtrInput
 	// Specifies whether to enable the backend service. When set to `true`, the `backendId` will be sent to the API.
 	BackendEnabled pulumi.BoolPtrInput
 	// The ID of the API Gateway Backend. When specified, the API references an existing backend created by `apigateway.Backend`.
 	BackendId pulumi.StringPtrInput
-	// constant_parameters defines the constant parameters of the api. See `constantParameters` below.
+	// `constantParameters` defines the constant parameters of the api. See `constantParameters` below.
 	ConstantParameters ApiConstantParameterArrayInput
-	// The description of the api. Defaults to null.
+	// The description of the api. Defaults to `null`.
 	Description pulumi.StringPtrInput
-	// fc_service_config defines the config when serviceType selected 'FunctionCompute'. See `fcServiceConfig` below.
+	// Specifies whether to disable internet access to the API. If set to `true`, the API can only be called through the internal network. If set to `false`, the API can be called from both the internet and the internal network.
+	DisableInternet pulumi.BoolPtrInput
+	// `fcServiceConfig` defines the config when `serviceType` selected `FunctionCompute`. See `fcServiceConfig` below.
 	FcServiceConfig ApiFcServiceConfigPtrInput
 	// Whether to prevent API replay attack. Default value: `false`.
 	ForceNonceCheck pulumi.BoolPtrInput
-	// The api gateway that the api belongs to. Defaults to null.
+	// The api gateway that the api belongs to. Defaults to `null`.
 	GroupId pulumi.StringPtrInput
-	// http_service_config defines the config when serviceType selected 'HTTP'. See `httpServiceConfig` below.
+	// `httpServiceConfig` defines the config when `serviceType` selected `HTTP`. See `httpServiceConfig` below.
 	HttpServiceConfig ApiHttpServiceConfigPtrInput
-	// http_vpc_service_config defines the config when serviceType selected 'HTTP-VPC'. See `httpVpcServiceConfig` below.
+	// `httpVpcServiceConfig` defines the config when `serviceType` selected `HTTP-VPC`. See `httpVpcServiceConfig` below.
 	HttpVpcServiceConfig ApiHttpVpcServiceConfigPtrInput
-	// http_service_config defines the config when serviceType selected 'MOCK'. See `mockServiceConfig` below.
+	// `httpServiceConfig` defines the config when `serviceType` selected `MOCK`. See `mockServiceConfig` below.
 	MockServiceConfig ApiMockServiceConfigPtrInput
-	// The name of the api gateway api. Defaults to null.
+	// The name of the api gateway api. Defaults to `null`.
 	Name pulumi.StringPtrInput
-	// Request_config defines how users can send requests to your API. See `requestConfig` below.
+	// The `requestConfig` block defines how users can send requests to your API. See `requestConfig` below.
 	RequestConfig ApiRequestConfigPtrInput
-	// request_parameters defines the request parameters of the api. See `requestParameters` below.
+	// `requestParameters` defines the request parameters of the api. See `requestParameters` below.
 	RequestParameters ApiRequestParameterArrayInput
-	// The type of backend service. Type including HTTP, VPC, FunctionCompute and MOCK. Defaults to null.
+	// The type of backend service. Valid values: `MOCK`, `HTTP-VPC`, `FunctionCompute`, `HTTP`.
 	ServiceType pulumi.StringPtrInput
 	// Stages that the api need to be deployed. Valid values: `RELEASE`, `PRE`, `TEST`, or any custom stage name created via `apigateway.StageModel`.
 	StageNames pulumi.StringArrayInput
-	// system_parameters defines the system parameters of the api. See `systemParameters` below.
+	// `systemParameters` defines the system parameters of the api. See `systemParameters` below.
 	SystemParameters ApiSystemParameterArrayInput
 }
 
@@ -340,39 +346,41 @@ func ApiExists(ctx *pulumi.Context,
 type apiArgs struct {
 	// The App Code authentication type, only valid when `authType` is `APP`. Valid values: `DISABLE`, `HEADER` and `HEADER_QUERY`. If not set, the default value `DEFAULT` is used.
 	AppCodeAuthType *string `pulumi:"appCodeAuthType"`
-	// The authorization Type including APP and ANONYMOUS. Defaults to null.
+	// The authorization Type including APP and ANONYMOUS. Defaults to `null`.
 	AuthType string `pulumi:"authType"`
 	// Specifies whether to enable the backend service. When set to `true`, the `backendId` will be sent to the API.
 	BackendEnabled *bool `pulumi:"backendEnabled"`
 	// The ID of the API Gateway Backend. When specified, the API references an existing backend created by `apigateway.Backend`.
 	BackendId *string `pulumi:"backendId"`
-	// constant_parameters defines the constant parameters of the api. See `constantParameters` below.
+	// `constantParameters` defines the constant parameters of the api. See `constantParameters` below.
 	ConstantParameters []ApiConstantParameter `pulumi:"constantParameters"`
-	// The description of the api. Defaults to null.
+	// The description of the api. Defaults to `null`.
 	Description string `pulumi:"description"`
-	// fc_service_config defines the config when serviceType selected 'FunctionCompute'. See `fcServiceConfig` below.
+	// Specifies whether to disable internet access to the API. If set to `true`, the API can only be called through the internal network. If set to `false`, the API can be called from both the internet and the internal network.
+	DisableInternet *bool `pulumi:"disableInternet"`
+	// `fcServiceConfig` defines the config when `serviceType` selected `FunctionCompute`. See `fcServiceConfig` below.
 	FcServiceConfig *ApiFcServiceConfig `pulumi:"fcServiceConfig"`
 	// Whether to prevent API replay attack. Default value: `false`.
 	ForceNonceCheck *bool `pulumi:"forceNonceCheck"`
-	// The api gateway that the api belongs to. Defaults to null.
+	// The api gateway that the api belongs to. Defaults to `null`.
 	GroupId string `pulumi:"groupId"`
-	// http_service_config defines the config when serviceType selected 'HTTP'. See `httpServiceConfig` below.
+	// `httpServiceConfig` defines the config when `serviceType` selected `HTTP`. See `httpServiceConfig` below.
 	HttpServiceConfig *ApiHttpServiceConfig `pulumi:"httpServiceConfig"`
-	// http_vpc_service_config defines the config when serviceType selected 'HTTP-VPC'. See `httpVpcServiceConfig` below.
+	// `httpVpcServiceConfig` defines the config when `serviceType` selected `HTTP-VPC`. See `httpVpcServiceConfig` below.
 	HttpVpcServiceConfig *ApiHttpVpcServiceConfig `pulumi:"httpVpcServiceConfig"`
-	// http_service_config defines the config when serviceType selected 'MOCK'. See `mockServiceConfig` below.
+	// `httpServiceConfig` defines the config when `serviceType` selected `MOCK`. See `mockServiceConfig` below.
 	MockServiceConfig *ApiMockServiceConfig `pulumi:"mockServiceConfig"`
-	// The name of the api gateway api. Defaults to null.
+	// The name of the api gateway api. Defaults to `null`.
 	Name *string `pulumi:"name"`
-	// Request_config defines how users can send requests to your API. See `requestConfig` below.
+	// The `requestConfig` block defines how users can send requests to your API. See `requestConfig` below.
 	RequestConfig ApiRequestConfig `pulumi:"requestConfig"`
-	// request_parameters defines the request parameters of the api. See `requestParameters` below.
+	// `requestParameters` defines the request parameters of the api. See `requestParameters` below.
 	RequestParameters []ApiRequestParameter `pulumi:"requestParameters"`
-	// The type of backend service. Type including HTTP, VPC, FunctionCompute and MOCK. Defaults to null.
+	// The type of backend service. Valid values: `MOCK`, `HTTP-VPC`, `FunctionCompute`, `HTTP`.
 	ServiceType string `pulumi:"serviceType"`
 	// Stages that the api need to be deployed. Valid values: `RELEASE`, `PRE`, `TEST`, or any custom stage name created via `apigateway.StageModel`.
 	StageNames []string `pulumi:"stageNames"`
-	// system_parameters defines the system parameters of the api. See `systemParameters` below.
+	// `systemParameters` defines the system parameters of the api. See `systemParameters` below.
 	SystemParameters []ApiSystemParameter `pulumi:"systemParameters"`
 }
 
@@ -380,39 +388,41 @@ type apiArgs struct {
 type ApiArgs struct {
 	// The App Code authentication type, only valid when `authType` is `APP`. Valid values: `DISABLE`, `HEADER` and `HEADER_QUERY`. If not set, the default value `DEFAULT` is used.
 	AppCodeAuthType pulumi.StringPtrInput
-	// The authorization Type including APP and ANONYMOUS. Defaults to null.
+	// The authorization Type including APP and ANONYMOUS. Defaults to `null`.
 	AuthType pulumi.StringInput
 	// Specifies whether to enable the backend service. When set to `true`, the `backendId` will be sent to the API.
 	BackendEnabled pulumi.BoolPtrInput
 	// The ID of the API Gateway Backend. When specified, the API references an existing backend created by `apigateway.Backend`.
 	BackendId pulumi.StringPtrInput
-	// constant_parameters defines the constant parameters of the api. See `constantParameters` below.
+	// `constantParameters` defines the constant parameters of the api. See `constantParameters` below.
 	ConstantParameters ApiConstantParameterArrayInput
-	// The description of the api. Defaults to null.
+	// The description of the api. Defaults to `null`.
 	Description pulumi.StringInput
-	// fc_service_config defines the config when serviceType selected 'FunctionCompute'. See `fcServiceConfig` below.
+	// Specifies whether to disable internet access to the API. If set to `true`, the API can only be called through the internal network. If set to `false`, the API can be called from both the internet and the internal network.
+	DisableInternet pulumi.BoolPtrInput
+	// `fcServiceConfig` defines the config when `serviceType` selected `FunctionCompute`. See `fcServiceConfig` below.
 	FcServiceConfig ApiFcServiceConfigPtrInput
 	// Whether to prevent API replay attack. Default value: `false`.
 	ForceNonceCheck pulumi.BoolPtrInput
-	// The api gateway that the api belongs to. Defaults to null.
+	// The api gateway that the api belongs to. Defaults to `null`.
 	GroupId pulumi.StringInput
-	// http_service_config defines the config when serviceType selected 'HTTP'. See `httpServiceConfig` below.
+	// `httpServiceConfig` defines the config when `serviceType` selected `HTTP`. See `httpServiceConfig` below.
 	HttpServiceConfig ApiHttpServiceConfigPtrInput
-	// http_vpc_service_config defines the config when serviceType selected 'HTTP-VPC'. See `httpVpcServiceConfig` below.
+	// `httpVpcServiceConfig` defines the config when `serviceType` selected `HTTP-VPC`. See `httpVpcServiceConfig` below.
 	HttpVpcServiceConfig ApiHttpVpcServiceConfigPtrInput
-	// http_service_config defines the config when serviceType selected 'MOCK'. See `mockServiceConfig` below.
+	// `httpServiceConfig` defines the config when `serviceType` selected `MOCK`. See `mockServiceConfig` below.
 	MockServiceConfig ApiMockServiceConfigPtrInput
-	// The name of the api gateway api. Defaults to null.
+	// The name of the api gateway api. Defaults to `null`.
 	Name pulumi.StringPtrInput
-	// Request_config defines how users can send requests to your API. See `requestConfig` below.
+	// The `requestConfig` block defines how users can send requests to your API. See `requestConfig` below.
 	RequestConfig ApiRequestConfigInput
-	// request_parameters defines the request parameters of the api. See `requestParameters` below.
+	// `requestParameters` defines the request parameters of the api. See `requestParameters` below.
 	RequestParameters ApiRequestParameterArrayInput
-	// The type of backend service. Type including HTTP, VPC, FunctionCompute and MOCK. Defaults to null.
+	// The type of backend service. Valid values: `MOCK`, `HTTP-VPC`, `FunctionCompute`, `HTTP`.
 	ServiceType pulumi.StringInput
 	// Stages that the api need to be deployed. Valid values: `RELEASE`, `PRE`, `TEST`, or any custom stage name created via `apigateway.StageModel`.
 	StageNames pulumi.StringArrayInput
-	// system_parameters defines the system parameters of the api. See `systemParameters` below.
+	// `systemParameters` defines the system parameters of the api. See `systemParameters` below.
 	SystemParameters ApiSystemParameterArrayInput
 }
 
@@ -503,7 +513,7 @@ func (o ApiOutput) ToApiOutputWithContext(ctx context.Context) ApiOutput {
 	return o
 }
 
-// The ID of the api of api gateway.
+// (String) The ID of the api of api gateway.
 func (o ApiOutput) ApiId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Api) pulumi.StringOutput { return v.ApiId }).(pulumi.StringOutput)
 }
@@ -513,7 +523,7 @@ func (o ApiOutput) AppCodeAuthType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Api) pulumi.StringOutput { return v.AppCodeAuthType }).(pulumi.StringOutput)
 }
 
-// The authorization Type including APP and ANONYMOUS. Defaults to null.
+// The authorization Type including APP and ANONYMOUS. Defaults to `null`.
 func (o ApiOutput) AuthType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Api) pulumi.StringOutput { return v.AuthType }).(pulumi.StringOutput)
 }
@@ -528,17 +538,22 @@ func (o ApiOutput) BackendId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Api) pulumi.StringPtrOutput { return v.BackendId }).(pulumi.StringPtrOutput)
 }
 
-// constant_parameters defines the constant parameters of the api. See `constantParameters` below.
+// `constantParameters` defines the constant parameters of the api. See `constantParameters` below.
 func (o ApiOutput) ConstantParameters() ApiConstantParameterArrayOutput {
 	return o.ApplyT(func(v *Api) ApiConstantParameterArrayOutput { return v.ConstantParameters }).(ApiConstantParameterArrayOutput)
 }
 
-// The description of the api. Defaults to null.
+// The description of the api. Defaults to `null`.
 func (o ApiOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v *Api) pulumi.StringOutput { return v.Description }).(pulumi.StringOutput)
 }
 
-// fc_service_config defines the config when serviceType selected 'FunctionCompute'. See `fcServiceConfig` below.
+// Specifies whether to disable internet access to the API. If set to `true`, the API can only be called through the internal network. If set to `false`, the API can be called from both the internet and the internal network.
+func (o ApiOutput) DisableInternet() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *Api) pulumi.BoolPtrOutput { return v.DisableInternet }).(pulumi.BoolPtrOutput)
+}
+
+// `fcServiceConfig` defines the config when `serviceType` selected `FunctionCompute`. See `fcServiceConfig` below.
 func (o ApiOutput) FcServiceConfig() ApiFcServiceConfigPtrOutput {
 	return o.ApplyT(func(v *Api) ApiFcServiceConfigPtrOutput { return v.FcServiceConfig }).(ApiFcServiceConfigPtrOutput)
 }
@@ -548,42 +563,42 @@ func (o ApiOutput) ForceNonceCheck() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Api) pulumi.BoolOutput { return v.ForceNonceCheck }).(pulumi.BoolOutput)
 }
 
-// The api gateway that the api belongs to. Defaults to null.
+// The api gateway that the api belongs to. Defaults to `null`.
 func (o ApiOutput) GroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Api) pulumi.StringOutput { return v.GroupId }).(pulumi.StringOutput)
 }
 
-// http_service_config defines the config when serviceType selected 'HTTP'. See `httpServiceConfig` below.
+// `httpServiceConfig` defines the config when `serviceType` selected `HTTP`. See `httpServiceConfig` below.
 func (o ApiOutput) HttpServiceConfig() ApiHttpServiceConfigPtrOutput {
 	return o.ApplyT(func(v *Api) ApiHttpServiceConfigPtrOutput { return v.HttpServiceConfig }).(ApiHttpServiceConfigPtrOutput)
 }
 
-// http_vpc_service_config defines the config when serviceType selected 'HTTP-VPC'. See `httpVpcServiceConfig` below.
+// `httpVpcServiceConfig` defines the config when `serviceType` selected `HTTP-VPC`. See `httpVpcServiceConfig` below.
 func (o ApiOutput) HttpVpcServiceConfig() ApiHttpVpcServiceConfigPtrOutput {
 	return o.ApplyT(func(v *Api) ApiHttpVpcServiceConfigPtrOutput { return v.HttpVpcServiceConfig }).(ApiHttpVpcServiceConfigPtrOutput)
 }
 
-// http_service_config defines the config when serviceType selected 'MOCK'. See `mockServiceConfig` below.
+// `httpServiceConfig` defines the config when `serviceType` selected `MOCK`. See `mockServiceConfig` below.
 func (o ApiOutput) MockServiceConfig() ApiMockServiceConfigPtrOutput {
 	return o.ApplyT(func(v *Api) ApiMockServiceConfigPtrOutput { return v.MockServiceConfig }).(ApiMockServiceConfigPtrOutput)
 }
 
-// The name of the api gateway api. Defaults to null.
+// The name of the api gateway api. Defaults to `null`.
 func (o ApiOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *Api) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// Request_config defines how users can send requests to your API. See `requestConfig` below.
+// The `requestConfig` block defines how users can send requests to your API. See `requestConfig` below.
 func (o ApiOutput) RequestConfig() ApiRequestConfigOutput {
 	return o.ApplyT(func(v *Api) ApiRequestConfigOutput { return v.RequestConfig }).(ApiRequestConfigOutput)
 }
 
-// request_parameters defines the request parameters of the api. See `requestParameters` below.
+// `requestParameters` defines the request parameters of the api. See `requestParameters` below.
 func (o ApiOutput) RequestParameters() ApiRequestParameterArrayOutput {
 	return o.ApplyT(func(v *Api) ApiRequestParameterArrayOutput { return v.RequestParameters }).(ApiRequestParameterArrayOutput)
 }
 
-// The type of backend service. Type including HTTP, VPC, FunctionCompute and MOCK. Defaults to null.
+// The type of backend service. Valid values: `MOCK`, `HTTP-VPC`, `FunctionCompute`, `HTTP`.
 func (o ApiOutput) ServiceType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Api) pulumi.StringOutput { return v.ServiceType }).(pulumi.StringOutput)
 }
@@ -593,7 +608,7 @@ func (o ApiOutput) StageNames() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Api) pulumi.StringArrayOutput { return v.StageNames }).(pulumi.StringArrayOutput)
 }
 
-// system_parameters defines the system parameters of the api. See `systemParameters` below.
+// `systemParameters` defines the system parameters of the api. See `systemParameters` below.
 func (o ApiOutput) SystemParameters() ApiSystemParameterArrayOutput {
 	return o.ApplyT(func(v *Api) ApiSystemParameterArrayOutput { return v.SystemParameters }).(ApiSystemParameterArrayOutput)
 }

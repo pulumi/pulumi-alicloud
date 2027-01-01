@@ -195,14 +195,14 @@ public class DynamoTable extends com.pulumi.resources.CustomResource {
         return this.accountName;
     }
     /**
-     * The ARN of the table, if returned by the endpoint.
+     * (String) The ARN of the table, if returned by the endpoint.
      * 
      */
     @Export(name="arn", refs={String.class}, tree="[0]")
     private Output<String> arn;
 
     /**
-     * @return The ARN of the table, if returned by the endpoint.
+     * @return (String) The ARN of the table, if returned by the endpoint.
      * 
      */
     public Output<String> arn() {

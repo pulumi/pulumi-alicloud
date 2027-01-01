@@ -44,7 +44,7 @@ class GetFileCrc64ChecksumResult:
     @pulumi.getter
     def checksum(self) -> _builtins.str:
         """
-        the file checksum of crc64.
+        (String) the file checksum of crc64.
         """
         return pulumi.get(self, "checksum")
 
@@ -85,7 +85,7 @@ def get_file_crc64_checksum(filename: Optional[_builtins.str] = None,
     """
     This data source compute file crc64 checksum.
 
-    > **NOTE:** Available in 1.59.0+.
+    > **NOTE:** Available since v1.59.0+.
 
     ## Example Usage
 
@@ -99,6 +99,7 @@ def get_file_crc64_checksum(filename: Optional[_builtins.str] = None,
 
 
     :param _builtins.str filename: The name of the file to be computed crc64 checksum.
+    :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     """
     __args__ = dict()
     __args__['filename'] = filename
@@ -117,7 +118,7 @@ def get_file_crc64_checksum_output(filename: pulumi.Input[Optional[_builtins.str
     """
     This data source compute file crc64 checksum.
 
-    > **NOTE:** Available in 1.59.0+.
+    > **NOTE:** Available since v1.59.0+.
 
     ## Example Usage
 
@@ -131,6 +132,7 @@ def get_file_crc64_checksum_output(filename: pulumi.Input[Optional[_builtins.str
 
 
     :param _builtins.str filename: The name of the file to be computed crc64 checksum.
+    :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     """
     __args__ = dict()
     __args__['filename'] = filename

@@ -96,14 +96,14 @@ public final class WaitingRoomRuleState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The rule ID, which can be used to query a specific rule.
+     * (Int) The rule ID, which can be used to query a specific rule.
      * 
      */
     @Import(name="waitingRoomRuleId")
     private @Nullable Output<Integer> waitingRoomRuleId;
 
     /**
-     * @return The rule ID, which can be used to query a specific rule.
+     * @return (Int) The rule ID, which can be used to query a specific rule.
      * 
      */
     public Optional<Output<Integer>> waitingRoomRuleId() {
@@ -249,7 +249,7 @@ public final class WaitingRoomRuleState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param waitingRoomRuleId The rule ID, which can be used to query a specific rule.
+         * @param waitingRoomRuleId (Int) The rule ID, which can be used to query a specific rule.
          * 
          * @return builder
          * 
@@ -260,7 +260,7 @@ public final class WaitingRoomRuleState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param waitingRoomRuleId The rule ID, which can be used to query a specific rule.
+         * @param waitingRoomRuleId (Int) The rule ID, which can be used to query a specific rule.
          * 
          * @return builder
          * 

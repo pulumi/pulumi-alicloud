@@ -68,7 +68,7 @@ export interface GetV3FunctionsArgs {
  */
 export interface GetV3FunctionsResult {
     /**
-     * A list of Function Entries. Each element contains the following attributes:
+     * A list of Function Entries.
      */
     readonly functions: outputs.fc.GetV3FunctionsFunction[];
     /**
@@ -76,18 +76,18 @@ export interface GetV3FunctionsResult {
      */
     readonly id: string;
     /**
-     * A list of Function IDs.
+     * (List) A list of Function IDs.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of name of Functions.
+     * (List) A list of name of Functions.
      */
     readonly names: string[];
     readonly outputFile?: string;
     readonly prefix?: string;
     /**
-     * Resource Group ID
+     * (String) Resource Group ID
      */
     readonly resourceGroupId?: string;
 }

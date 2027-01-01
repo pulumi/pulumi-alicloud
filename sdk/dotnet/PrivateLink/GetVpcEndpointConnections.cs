@@ -193,26 +193,29 @@ namespace Pulumi.AliCloud.PrivateLink
     public sealed class GetVpcEndpointConnectionsResult
     {
         /// <summary>
-        /// A list of Privatelink Vpc Endpoint Connections. Each element contains the following attributes:
+        /// A list of Privatelink Vpc Endpoint Connections.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetVpcEndpointConnectionsConnectionResult> Connections;
         /// <summary>
-        /// The ID of the Vpc Endpoint.
+        /// (String) The ID of the Vpc Endpoint.
         /// </summary>
         public readonly string? EndpointId;
+        /// <summary>
+        /// (Int) The owner ID of the endpoint.
+        /// </summary>
         public readonly int? EndpointOwnerId;
         /// <summary>
         /// The provider-assigned unique ID for this managed resource.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Vpc Endpoint Connection IDs.
+        /// (List) A list of Vpc Endpoint Connection IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? OutputFile;
         public readonly string ServiceId;
         /// <summary>
-        /// The status of Vpc Endpoint Connection.
+        /// (String) The status of Vpc Endpoint Connection.
         /// </summary>
         public readonly string? Status;
 

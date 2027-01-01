@@ -13,17 +13,20 @@ namespace Pulumi.AliCloud.Cen.Outputs
     [OutputType]
     public sealed class GetTransitRouterRouteTableAssociationsAssociationResult
     {
+        /// <summary>
+        /// (String) The ID of the transit router attachment that is associated with the route table.
+        /// </summary>
         public readonly string Id;
         /// <summary>
-        /// ID of the transit router route table association.
+        /// (String) The ID of the next hop. The value corresponds to `ResourceType`, for example the ID of a VPC, VBR, transit router, or VPN connection.
         /// </summary>
         public readonly string ResourceId;
         /// <summary>
-        /// Type of the resource.
+        /// (String) The type of the next hop. Valid values: `VPC`, `VBR`, `TR`, `VPN`.
         /// </summary>
         public readonly string ResourceType;
         /// <summary>
-        /// The status of the route table, including `Active`, `Associating`, `Dissociating`.
+        /// The status of the association forwarding. Valid values: `Active`, `Associating`, `Dissociating`. The legacy values `Creating` and `Deleting` remain accepted for backward compatibility and never match an association.
         /// </summary>
         public readonly string Status;
         /// <summary>

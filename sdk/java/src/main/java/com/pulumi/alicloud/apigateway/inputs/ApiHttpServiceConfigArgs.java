@@ -48,14 +48,14 @@ public final class ApiHttpServiceConfigArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The content type category of backend service which supports values of &#39;DEFAULT&#39;,&#39;CUSTOM&#39; and &#39;CLIENT&#39;.
+     * The content type category of backend service which supports values of `DEFAULT`,`CUSTOM` and `CLIENT`.
      * 
      */
     @Import(name="contentTypeCategory")
     private @Nullable Output<String> contentTypeCategory;
 
     /**
-     * @return The content type category of backend service which supports values of &#39;DEFAULT&#39;,&#39;CUSTOM&#39; and &#39;CLIENT&#39;.
+     * @return The content type category of backend service which supports values of `DEFAULT`,`CUSTOM` and `CLIENT`.
      * 
      */
     public Optional<Output<String>> contentTypeCategory() {
@@ -195,7 +195,7 @@ public final class ApiHttpServiceConfigArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param contentTypeCategory The content type category of backend service which supports values of &#39;DEFAULT&#39;,&#39;CUSTOM&#39; and &#39;CLIENT&#39;.
+         * @param contentTypeCategory The content type category of backend service which supports values of `DEFAULT`,`CUSTOM` and `CLIENT`.
          * 
          * @return builder
          * 
@@ -206,7 +206,7 @@ public final class ApiHttpServiceConfigArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param contentTypeCategory The content type category of backend service which supports values of &#39;DEFAULT&#39;,&#39;CUSTOM&#39; and &#39;CLIENT&#39;.
+         * @param contentTypeCategory The content type category of backend service which supports values of `DEFAULT`,`CUSTOM` and `CLIENT`.
          * 
          * @return builder
          * 

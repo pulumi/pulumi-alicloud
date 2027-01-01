@@ -16,12 +16,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetIpaDomainsResult {
     /**
-     * @return The accelerated domain names.
+     * @return (String) The accelerated domain names.
      * 
      */
     private @Nullable String domainName;
     /**
-     * @return A list of Dcdn Ipa Domains. Each element contains the following attributes:
+     * @return A list of Dcdn Ipa Domains.
      * 
      */
     private List<GetIpaDomainsDomain> domains;
@@ -33,27 +33,27 @@ public final class GetIpaDomainsResult {
     private String id;
     private List<String> ids;
     /**
-     * @return A list of Dcdn Ipa Domain names.
+     * @return (List) A list of Dcdn Ipa Domain names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The status of the accelerated domain name.
+     * @return (String) The status of the accelerated domain name.
      * 
      */
     private @Nullable String status;
 
     private GetIpaDomainsResult() {}
     /**
-     * @return The accelerated domain names.
+     * @return (String) The accelerated domain names.
      * 
      */
     public Optional<String> domainName() {
         return Optional.ofNullable(this.domainName);
     }
     /**
-     * @return A list of Dcdn Ipa Domains. Each element contains the following attributes:
+     * @return A list of Dcdn Ipa Domains.
      * 
      */
     public List<GetIpaDomainsDomain> domains() {
@@ -73,7 +73,7 @@ public final class GetIpaDomainsResult {
         return this.ids;
     }
     /**
-     * @return A list of Dcdn Ipa Domain names.
+     * @return (List) A list of Dcdn Ipa Domain names.
      * 
      */
     public List<String> names() {
@@ -83,7 +83,7 @@ public final class GetIpaDomainsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The status of the accelerated domain name.
+     * @return (String) The status of the accelerated domain name.
      * 
      */
     public Optional<String> status() {

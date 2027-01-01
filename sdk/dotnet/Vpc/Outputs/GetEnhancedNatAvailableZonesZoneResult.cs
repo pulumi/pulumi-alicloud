@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Vpc.Outputs
     public sealed class GetEnhancedNatAvailableZonesZoneResult
     {
         /// <summary>
-        /// Name of the available zone.
+        /// (String) Name of the available zone.
         /// </summary>
         public readonly string LocalName;
         /// <summary>
-        /// The ID of the available zone.
+        /// (String) The ID of the available zone.
         /// </summary>
         public readonly string ZoneId;
 

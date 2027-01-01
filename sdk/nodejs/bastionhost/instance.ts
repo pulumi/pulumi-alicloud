@@ -198,7 +198,8 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly licenseCode: pulumi.Output<string>;
     /**
-     * Duration for initially producing the instance. Valid values: [1~9], 12, 24, 36. At present, the provider does not support modify "period".
+     * Duration for initially producing the instance. Valid values: `1~9`, 12, 24, 36. At present, the provider does not support modify "period".
+     *
      * > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
      */
     declare public readonly period: pulumi.Output<number | undefined>;
@@ -210,20 +211,19 @@ export class Instance extends pulumi.CustomResource {
      * The public IP address that you want to add to the whitelist.
      *
      * > **NOTE:** You can utilize the generic Terraform resource lifecycle configuration block with `adAuthServer` or `ldapAuthServer` to configure auth server, then ignore any changes to that `password` caused externally (e.g. Application Autoscaling).
-     * ```
-     * # ... ignore the change about ad_auth_server.0.password and ldap_auth_server.0.password in alicloud_bastionhost_instance
-     * lifecycle {
-     * ignore_changes = [ad_auth_server.0.password,ldap_auth_server.0.password]
-     * }
-     * ```
      */
     declare public readonly publicWhiteLists: pulumi.Output<string[] | undefined>;
     /**
-     * Automatic renewal period. Valid values: `1` to `9`, `12`, `24`, `36`. **NOTE:** The `renewPeriod` is required under the condition that `renewalStatus` is `AutoRenewal`. From version 1.193.0, `renewPeriod` can be modified.
+     * Automatic renewal period. Valid values: `1` to `9`, `12`, `24`, `36`.
+     *
+     * > **NOTE:** The `renewPeriod` is required under the condition that `renewalStatus` is `AutoRenewal`. From version 1.193.0, `renewPeriod` can be modified.
      */
     declare public readonly renewPeriod: pulumi.Output<number | undefined>;
     /**
-     * The unit of the auto-renewal period. Valid values:  **NOTE:** The `renewalPeriodUnit` is required under the condition that `renewalStatus` is `AutoRenewal`.
+     * The unit of the auto-renewal period. Valid values:
+     *
+     * > **NOTE:** The `renewalPeriodUnit` is required under the condition that `renewalStatus` is `AutoRenewal`.
+     *
      * - `M`: months.
      * - `Y`: years.
      */
@@ -238,7 +238,8 @@ export class Instance extends pulumi.CustomResource {
     declare public readonly resourceGroupId: pulumi.Output<string>;
     /**
      * security group IDs configured to Bastionhost.
-     * **NOTE:** There is a potential diff error because of the order of `securityGroupIds` values indefinite.
+     *
+     * > **NOTE:** There is a potential diff error because of the order of `securityGroupIds` values indefinite.
      * So, from version 1.160.0, `securityGroupIds` type has been updated as `set` from `list`,
      * and you can use tolist to convert it to a list.
      */
@@ -250,7 +251,7 @@ export class Instance extends pulumi.CustomResource {
     /**
      * The storage of Cloud Bastionhost instance. Valid values: `0` to `500`. Unit: TB.
      *
-     * ->**NOTE:** From version 1.251.0, `storage` can be modified.
+     * > **NOTE:** From version 1.251.0, `storage` can be modified.
      */
     declare public readonly storage: pulumi.Output<string>;
     /**
@@ -374,7 +375,8 @@ export interface InstanceState {
      */
     licenseCode?: pulumi.Input<string | undefined>;
     /**
-     * Duration for initially producing the instance. Valid values: [1~9], 12, 24, 36. At present, the provider does not support modify "period".
+     * Duration for initially producing the instance. Valid values: `1~9`, 12, 24, 36. At present, the provider does not support modify "period".
+     *
      * > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
      */
     period?: pulumi.Input<number | undefined>;
@@ -386,20 +388,19 @@ export interface InstanceState {
      * The public IP address that you want to add to the whitelist.
      *
      * > **NOTE:** You can utilize the generic Terraform resource lifecycle configuration block with `adAuthServer` or `ldapAuthServer` to configure auth server, then ignore any changes to that `password` caused externally (e.g. Application Autoscaling).
-     * ```
-     * # ... ignore the change about ad_auth_server.0.password and ldap_auth_server.0.password in alicloud_bastionhost_instance
-     * lifecycle {
-     * ignore_changes = [ad_auth_server.0.password,ldap_auth_server.0.password]
-     * }
-     * ```
      */
     publicWhiteLists?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Automatic renewal period. Valid values: `1` to `9`, `12`, `24`, `36`. **NOTE:** The `renewPeriod` is required under the condition that `renewalStatus` is `AutoRenewal`. From version 1.193.0, `renewPeriod` can be modified.
+     * Automatic renewal period. Valid values: `1` to `9`, `12`, `24`, `36`.
+     *
+     * > **NOTE:** The `renewPeriod` is required under the condition that `renewalStatus` is `AutoRenewal`. From version 1.193.0, `renewPeriod` can be modified.
      */
     renewPeriod?: pulumi.Input<number | undefined>;
     /**
-     * The unit of the auto-renewal period. Valid values:  **NOTE:** The `renewalPeriodUnit` is required under the condition that `renewalStatus` is `AutoRenewal`.
+     * The unit of the auto-renewal period. Valid values:
+     *
+     * > **NOTE:** The `renewalPeriodUnit` is required under the condition that `renewalStatus` is `AutoRenewal`.
+     *
      * - `M`: months.
      * - `Y`: years.
      */
@@ -414,7 +415,8 @@ export interface InstanceState {
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
      * security group IDs configured to Bastionhost.
-     * **NOTE:** There is a potential diff error because of the order of `securityGroupIds` values indefinite.
+     *
+     * > **NOTE:** There is a potential diff error because of the order of `securityGroupIds` values indefinite.
      * So, from version 1.160.0, `securityGroupIds` type has been updated as `set` from `list`,
      * and you can use tolist to convert it to a list.
      */
@@ -426,7 +428,7 @@ export interface InstanceState {
     /**
      * The storage of Cloud Bastionhost instance. Valid values: `0` to `500`. Unit: TB.
      *
-     * ->**NOTE:** From version 1.251.0, `storage` can be modified.
+     * > **NOTE:** From version 1.251.0, `storage` can be modified.
      */
     storage?: pulumi.Input<string | undefined>;
     /**
@@ -473,7 +475,8 @@ export interface InstanceArgs {
      */
     licenseCode: pulumi.Input<string>;
     /**
-     * Duration for initially producing the instance. Valid values: [1~9], 12, 24, 36. At present, the provider does not support modify "period".
+     * Duration for initially producing the instance. Valid values: `1~9`, 12, 24, 36. At present, the provider does not support modify "period".
+     *
      * > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
      */
     period?: pulumi.Input<number | undefined>;
@@ -485,20 +488,19 @@ export interface InstanceArgs {
      * The public IP address that you want to add to the whitelist.
      *
      * > **NOTE:** You can utilize the generic Terraform resource lifecycle configuration block with `adAuthServer` or `ldapAuthServer` to configure auth server, then ignore any changes to that `password` caused externally (e.g. Application Autoscaling).
-     * ```
-     * # ... ignore the change about ad_auth_server.0.password and ldap_auth_server.0.password in alicloud_bastionhost_instance
-     * lifecycle {
-     * ignore_changes = [ad_auth_server.0.password,ldap_auth_server.0.password]
-     * }
-     * ```
      */
     publicWhiteLists?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Automatic renewal period. Valid values: `1` to `9`, `12`, `24`, `36`. **NOTE:** The `renewPeriod` is required under the condition that `renewalStatus` is `AutoRenewal`. From version 1.193.0, `renewPeriod` can be modified.
+     * Automatic renewal period. Valid values: `1` to `9`, `12`, `24`, `36`.
+     *
+     * > **NOTE:** The `renewPeriod` is required under the condition that `renewalStatus` is `AutoRenewal`. From version 1.193.0, `renewPeriod` can be modified.
      */
     renewPeriod?: pulumi.Input<number | undefined>;
     /**
-     * The unit of the auto-renewal period. Valid values:  **NOTE:** The `renewalPeriodUnit` is required under the condition that `renewalStatus` is `AutoRenewal`.
+     * The unit of the auto-renewal period. Valid values:
+     *
+     * > **NOTE:** The `renewalPeriodUnit` is required under the condition that `renewalStatus` is `AutoRenewal`.
+     *
      * - `M`: months.
      * - `Y`: years.
      */
@@ -513,7 +515,8 @@ export interface InstanceArgs {
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
      * security group IDs configured to Bastionhost.
-     * **NOTE:** There is a potential diff error because of the order of `securityGroupIds` values indefinite.
+     *
+     * > **NOTE:** There is a potential diff error because of the order of `securityGroupIds` values indefinite.
      * So, from version 1.160.0, `securityGroupIds` type has been updated as `set` from `list`,
      * and you can use tolist to convert it to a list.
      */
@@ -525,7 +528,7 @@ export interface InstanceArgs {
     /**
      * The storage of Cloud Bastionhost instance. Valid values: `0` to `500`. Unit: TB.
      *
-     * ->**NOTE:** From version 1.251.0, `storage` can be modified.
+     * > **NOTE:** From version 1.251.0, `storage` can be modified.
      */
     storage: pulumi.Input<string>;
     /**

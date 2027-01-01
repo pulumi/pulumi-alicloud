@@ -125,7 +125,7 @@ class _EtlState:
         Input properties used for looking up and filtering Etl resources.
 
         :param pulumi.Input['EtlConfigurationArgs'] configuration: Detailed configuration of the data processing task.   See `configuration` below.
-        :param pulumi.Input[_builtins.int] create_time: The time when the task was created.
+        :param pulumi.Input[_builtins.int] create_time: (Int) The time when the task was created.
         :param pulumi.Input[_builtins.str] description: Description of the data processing task.
         :param pulumi.Input[_builtins.str] display_name: The display name of the data processing task.
         :param pulumi.Input[_builtins.str] job_name: The job name. Naming rules are as follows:
@@ -134,7 +134,7 @@ class _EtlState:
                - Must start and end with a lowercase letter or digit.
                - Must be 2 to 64 characters in length.
         :param pulumi.Input[_builtins.str] project: Project name.
-        :param pulumi.Input[_builtins.str] status: Task status.
+        :param pulumi.Input[_builtins.str] status: (String) Task status.
         """
         if configuration is not None:
             pulumi.set(__self__, "configuration", configuration)
@@ -167,7 +167,7 @@ class _EtlState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The time when the task was created.
+        (Int) The time when the task was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -231,7 +231,7 @@ class _EtlState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Task status.
+        (String) Task status.
         """
         return pulumi.get(self, "status")
 
@@ -463,7 +463,7 @@ class Etl(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union['EtlConfigurationArgs', 'EtlConfigurationArgsDict', 'outputs.EtlConfiguration']] configuration: Detailed configuration of the data processing task.   See `configuration` below.
-        :param pulumi.Input[_builtins.int] create_time: The time when the task was created.
+        :param pulumi.Input[_builtins.int] create_time: (Int) The time when the task was created.
         :param pulumi.Input[_builtins.str] description: Description of the data processing task.
         :param pulumi.Input[_builtins.str] display_name: The display name of the data processing task.
         :param pulumi.Input[_builtins.str] job_name: The job name. Naming rules are as follows:
@@ -472,7 +472,7 @@ class Etl(pulumi.CustomResource):
                - Must start and end with a lowercase letter or digit.
                - Must be 2 to 64 characters in length.
         :param pulumi.Input[_builtins.str] project: Project name.
-        :param pulumi.Input[_builtins.str] status: Task status.
+        :param pulumi.Input[_builtins.str] status: (String) Task status.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -519,7 +519,7 @@ class Etl(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.int]:
         """
-        The time when the task was created.
+        (Int) The time when the task was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -563,7 +563,7 @@ class Etl(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Task status.
+        (String) Task status.
         """
         return pulumi.get(self, "status")
 

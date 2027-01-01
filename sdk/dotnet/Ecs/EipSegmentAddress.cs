@@ -67,7 +67,7 @@ namespace Pulumi.AliCloud.Ecs
         public Output<string?> Bandwidth { get; private set; } = null!;
 
         /// <summary>
-        /// The time when the contiguous Elastic IP address group was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        /// (String) The time when the contiguous Elastic IP address group was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -107,7 +107,7 @@ namespace Pulumi.AliCloud.Ecs
         public Output<string?> Isp { get; private set; } = null!;
 
         /// <summary>
-        /// The network type. Set the value to `Public`, which specifies the public network type.
+        /// The network type. Set the value to `Public`, which specifies the public network type. Valid values: `Public`.
         /// </summary>
         [Output("netmode")]
         public Output<string?> Netmode { get; private set; } = null!;
@@ -119,13 +119,13 @@ namespace Pulumi.AliCloud.Ecs
         public Output<string?> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the contiguous Elastic IP address group.
+        /// (String) The name of the contiguous Elastic IP address group.
         /// </summary>
         [Output("segmentAddressName")]
         public Output<string> SegmentAddressName { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -228,7 +228,7 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? Isp { get; set; }
 
         /// <summary>
-        /// The network type. Set the value to `Public`, which specifies the public network type.
+        /// The network type. Set the value to `Public`, which specifies the public network type. Valid values: `Public`.
         /// </summary>
         [Input("netmode")]
         public Input<string>? Netmode { get; set; }
@@ -265,7 +265,7 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? Bandwidth { get; set; }
 
         /// <summary>
-        /// The time when the contiguous Elastic IP address group was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        /// (String) The time when the contiguous Elastic IP address group was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -305,7 +305,7 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? Isp { get; set; }
 
         /// <summary>
-        /// The network type. Set the value to `Public`, which specifies the public network type.
+        /// The network type. Set the value to `Public`, which specifies the public network type. Valid values: `Public`.
         /// </summary>
         [Input("netmode")]
         public Input<string>? Netmode { get; set; }
@@ -317,13 +317,13 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The name of the contiguous Elastic IP address group.
+        /// (String) The name of the contiguous Elastic IP address group.
         /// </summary>
         [Input("segmentAddressName")]
         public Input<string>? SegmentAddressName { get; set; }
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

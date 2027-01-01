@@ -57,10 +57,8 @@ class ConnectionArgs:
         :param pulumi.Input['ConnectionHealthCheckConfigArgs'] health_check_config: Health Check information. See `health_check_config` below.
         :param pulumi.Input['ConnectionIkeConfigArgs'] ike_config: The configuration of Phase 1 negotiations. See `ike_config` below.
         :param pulumi.Input['ConnectionIpsecConfigArgs'] ipsec_config: IPsec configuration. See `ipsec_config` below.
-        :param pulumi.Input[_builtins.str] name: . Field 'name' has been deprecated from provider version 1.216.0. New field 'vpn_connection_name' instead.
-        :param pulumi.Input[_builtins.str] network_type: The network type of the IPsec connection. Value:
-               - **public**: public network, indicating that the IPsec connection establishes an encrypted communication channel through the public network.
-               - **private**: private network, indicating that the IPsec connection establishes an encrypted communication channel through the private network.
+        :param pulumi.Input[_builtins.str] name: . Field `name` has been deprecated from provider version 1.216.0. New field `vpn_connection_name` instead.
+        :param pulumi.Input[_builtins.str] network_type: The network type of the IPsec connection. Supported values:
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Tags.
         :param pulumi.Input[Sequence[pulumi.Input['ConnectionTunnelOptionsSpecificationArgs']]] tunnel_options_specifications: The tunnel options of IPsec. See `tunnel_options_specification` below.
         :param pulumi.Input[_builtins.str] vpn_connection_name: The name of the IPsec-VPN connection.
@@ -265,7 +263,7 @@ class ConnectionArgs:
     @_utilities.deprecated("""Field 'name' has been deprecated since provider version 1.216.0. New field 'vpn_connection_name' instead.""")
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        . Field 'name' has been deprecated from provider version 1.216.0. New field 'vpn_connection_name' instead.
+        . Field `name` has been deprecated from provider version 1.216.0. New field `vpn_connection_name` instead.
         """
         return pulumi.get(self, "name")
 
@@ -277,9 +275,7 @@ class ConnectionArgs:
     @pulumi.getter(name="networkType")
     def network_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The network type of the IPsec connection. Value:
-        - **public**: public network, indicating that the IPsec connection establishes an encrypted communication channel through the public network.
-        - **private**: private network, indicating that the IPsec connection establishes an encrypted communication channel through the private network.
+        The network type of the IPsec connection. Supported values:
         """
         return pulumi.get(self, "network_type")
 
@@ -355,7 +351,7 @@ class _ConnectionState:
                - **true**: Automatically configure routes.
                - **false**: does not automatically configure routes.
         :param pulumi.Input['ConnectionBgpConfigArgs'] bgp_config: vpnBgp configuration. See `bgp_config` below.
-        :param pulumi.Input[_builtins.int] create_time: The time when the IPsec-VPN connection was created.
+        :param pulumi.Input[_builtins.int] create_time: (Int) The time when the IPsec-VPN connection was created.
         :param pulumi.Input[_builtins.str] customer_gateway_id: The ID of the customer gateway.
         :param pulumi.Input[_builtins.bool] effect_immediately: Indicates whether IPsec-VPN negotiations are initiated immediately. Valid values.
         :param pulumi.Input[_builtins.bool] enable_dpd: Wether enable Dpd detection.
@@ -365,13 +361,11 @@ class _ConnectionState:
         :param pulumi.Input['ConnectionIkeConfigArgs'] ike_config: The configuration of Phase 1 negotiations. See `ike_config` below.
         :param pulumi.Input['ConnectionIpsecConfigArgs'] ipsec_config: IPsec configuration. See `ipsec_config` below.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] local_subnets: The CIDR block of the VPC to be connected with the local data center. This parameter is used for phase-two negotiation.
-        :param pulumi.Input[_builtins.str] name: . Field 'name' has been deprecated from provider version 1.216.0. New field 'vpn_connection_name' instead.
-        :param pulumi.Input[_builtins.str] network_type: The network type of the IPsec connection. Value:
-               - **public**: public network, indicating that the IPsec connection establishes an encrypted communication channel through the public network.
-               - **private**: private network, indicating that the IPsec connection establishes an encrypted communication channel through the private network.
+        :param pulumi.Input[_builtins.str] name: . Field `name` has been deprecated from provider version 1.216.0. New field `vpn_connection_name` instead.
+        :param pulumi.Input[_builtins.str] network_type: The network type of the IPsec connection. Supported values:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] remote_subnets: The CIDR block of the local data center. This parameter is used for phase-two negotiation.
-        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
-        :param pulumi.Input[_builtins.str] status: The negotiation status of Tunnel.
+        :param pulumi.Input[_builtins.str] resource_group_id: (String) The ID of the resource group.
+        :param pulumi.Input[_builtins.str] status: (String) The negotiation status of Tunnel.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Tags.
         :param pulumi.Input[Sequence[pulumi.Input['ConnectionTunnelOptionsSpecificationArgs']]] tunnel_options_specifications: The tunnel options of IPsec. See `tunnel_options_specification` below.
         :param pulumi.Input[_builtins.str] vpn_connection_name: The name of the IPsec-VPN connection.
@@ -453,7 +447,7 @@ class _ConnectionState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The time when the IPsec-VPN connection was created.
+        (Int) The time when the IPsec-VPN connection was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -574,7 +568,7 @@ class _ConnectionState:
     @_utilities.deprecated("""Field 'name' has been deprecated since provider version 1.216.0. New field 'vpn_connection_name' instead.""")
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        . Field 'name' has been deprecated from provider version 1.216.0. New field 'vpn_connection_name' instead.
+        . Field `name` has been deprecated from provider version 1.216.0. New field `vpn_connection_name` instead.
         """
         return pulumi.get(self, "name")
 
@@ -586,9 +580,7 @@ class _ConnectionState:
     @pulumi.getter(name="networkType")
     def network_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The network type of the IPsec connection. Value:
-        - **public**: public network, indicating that the IPsec connection establishes an encrypted communication channel through the public network.
-        - **private**: private network, indicating that the IPsec connection establishes an encrypted communication channel through the private network.
+        The network type of the IPsec connection. Supported values:
         """
         return pulumi.get(self, "network_type")
 
@@ -612,7 +604,7 @@ class _ConnectionState:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the resource group.
+        (String) The ID of the resource group.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -624,7 +616,7 @@ class _ConnectionState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The negotiation status of Tunnel.
+        (String) The negotiation status of Tunnel.
         """
         return pulumi.get(self, "status")
 
@@ -861,10 +853,8 @@ class Connection(pulumi.CustomResource):
         :param pulumi.Input[Union['ConnectionIkeConfigArgs', 'ConnectionIkeConfigArgsDict', 'outputs.ConnectionIkeConfig']] ike_config: The configuration of Phase 1 negotiations. See `ike_config` below.
         :param pulumi.Input[Union['ConnectionIpsecConfigArgs', 'ConnectionIpsecConfigArgsDict', 'outputs.ConnectionIpsecConfig']] ipsec_config: IPsec configuration. See `ipsec_config` below.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] local_subnets: The CIDR block of the VPC to be connected with the local data center. This parameter is used for phase-two negotiation.
-        :param pulumi.Input[_builtins.str] name: . Field 'name' has been deprecated from provider version 1.216.0. New field 'vpn_connection_name' instead.
-        :param pulumi.Input[_builtins.str] network_type: The network type of the IPsec connection. Value:
-               - **public**: public network, indicating that the IPsec connection establishes an encrypted communication channel through the public network.
-               - **private**: private network, indicating that the IPsec connection establishes an encrypted communication channel through the private network.
+        :param pulumi.Input[_builtins.str] name: . Field `name` has been deprecated from provider version 1.216.0. New field `vpn_connection_name` instead.
+        :param pulumi.Input[_builtins.str] network_type: The network type of the IPsec connection. Supported values:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] remote_subnets: The CIDR block of the local data center. This parameter is used for phase-two negotiation.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Tags.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ConnectionTunnelOptionsSpecificationArgs', 'ConnectionTunnelOptionsSpecificationArgsDict', 'outputs.ConnectionTunnelOptionsSpecification']]]] tunnel_options_specifications: The tunnel options of IPsec. See `tunnel_options_specification` below.
@@ -1128,7 +1118,7 @@ class Connection(pulumi.CustomResource):
                - **true**: Automatically configure routes.
                - **false**: does not automatically configure routes.
         :param pulumi.Input[Union['ConnectionBgpConfigArgs', 'ConnectionBgpConfigArgsDict', 'outputs.ConnectionBgpConfig']] bgp_config: vpnBgp configuration. See `bgp_config` below.
-        :param pulumi.Input[_builtins.int] create_time: The time when the IPsec-VPN connection was created.
+        :param pulumi.Input[_builtins.int] create_time: (Int) The time when the IPsec-VPN connection was created.
         :param pulumi.Input[_builtins.str] customer_gateway_id: The ID of the customer gateway.
         :param pulumi.Input[_builtins.bool] effect_immediately: Indicates whether IPsec-VPN negotiations are initiated immediately. Valid values.
         :param pulumi.Input[_builtins.bool] enable_dpd: Wether enable Dpd detection.
@@ -1138,13 +1128,11 @@ class Connection(pulumi.CustomResource):
         :param pulumi.Input[Union['ConnectionIkeConfigArgs', 'ConnectionIkeConfigArgsDict', 'outputs.ConnectionIkeConfig']] ike_config: The configuration of Phase 1 negotiations. See `ike_config` below.
         :param pulumi.Input[Union['ConnectionIpsecConfigArgs', 'ConnectionIpsecConfigArgsDict', 'outputs.ConnectionIpsecConfig']] ipsec_config: IPsec configuration. See `ipsec_config` below.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] local_subnets: The CIDR block of the VPC to be connected with the local data center. This parameter is used for phase-two negotiation.
-        :param pulumi.Input[_builtins.str] name: . Field 'name' has been deprecated from provider version 1.216.0. New field 'vpn_connection_name' instead.
-        :param pulumi.Input[_builtins.str] network_type: The network type of the IPsec connection. Value:
-               - **public**: public network, indicating that the IPsec connection establishes an encrypted communication channel through the public network.
-               - **private**: private network, indicating that the IPsec connection establishes an encrypted communication channel through the private network.
+        :param pulumi.Input[_builtins.str] name: . Field `name` has been deprecated from provider version 1.216.0. New field `vpn_connection_name` instead.
+        :param pulumi.Input[_builtins.str] network_type: The network type of the IPsec connection. Supported values:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] remote_subnets: The CIDR block of the local data center. This parameter is used for phase-two negotiation.
-        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
-        :param pulumi.Input[_builtins.str] status: The negotiation status of Tunnel.
+        :param pulumi.Input[_builtins.str] resource_group_id: (String) The ID of the resource group.
+        :param pulumi.Input[_builtins.str] status: (String) The negotiation status of Tunnel.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Tags.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ConnectionTunnelOptionsSpecificationArgs', 'ConnectionTunnelOptionsSpecificationArgsDict', 'outputs.ConnectionTunnelOptionsSpecification']]]] tunnel_options_specifications: The tunnel options of IPsec. See `tunnel_options_specification` below.
         :param pulumi.Input[_builtins.str] vpn_connection_name: The name of the IPsec-VPN connection.
@@ -1247,7 +1235,7 @@ class Connection(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.int]:
         """
-        The time when the IPsec-VPN connection was created.
+        (Int) The time when the IPsec-VPN connection was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -1328,7 +1316,7 @@ class Connection(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'name' has been deprecated since provider version 1.216.0. New field 'vpn_connection_name' instead.""")
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        . Field 'name' has been deprecated from provider version 1.216.0. New field 'vpn_connection_name' instead.
+        . Field `name` has been deprecated from provider version 1.216.0. New field `vpn_connection_name` instead.
         """
         return pulumi.get(self, "name")
 
@@ -1336,9 +1324,7 @@ class Connection(pulumi.CustomResource):
     @pulumi.getter(name="networkType")
     def network_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The network type of the IPsec connection. Value:
-        - **public**: public network, indicating that the IPsec connection establishes an encrypted communication channel through the public network.
-        - **private**: private network, indicating that the IPsec connection establishes an encrypted communication channel through the private network.
+        The network type of the IPsec connection. Supported values:
         """
         return pulumi.get(self, "network_type")
 
@@ -1354,7 +1340,7 @@ class Connection(pulumi.CustomResource):
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the resource group.
+        (String) The ID of the resource group.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -1362,7 +1348,7 @@ class Connection(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The negotiation status of Tunnel.
+        (String) The negotiation status of Tunnel.
         """
         return pulumi.get(self, "status")
 

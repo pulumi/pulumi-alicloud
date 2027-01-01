@@ -87,7 +87,7 @@ export class GrafanaWorkspace extends pulumi.CustomResource {
     /**
      * Value Description:
      * GrafanaWorkspaceEdition is standard, this parameter is invalid.
-     * GrafanaWorkspaceEdition is personal_edition. This parameter is invalid. Default value: 1.
+     * GrafanaWorkspaceEdition is personal_edition. This parameter is invalid. Default value: `1`.
      * The value of GrafanaWorkspaceEdition is experts_edition. The values are respectively 10, 30, and 50. The default value is 10.
      * The value of GrafanaWorkspaceEdition is advanced_edition. This parameter is invalid. The default value is 100.
      */
@@ -100,12 +100,12 @@ export class GrafanaWorkspace extends pulumi.CustomResource {
     declare public readonly aliyunLang: pulumi.Output<string | undefined>;
     /**
      * Whether to automatically renew. Value range:
-     * - true: Automatic renewal. Default value: true.
+     * - true: Automatic renewal. Default value: `true`.
      * - false: Do not renew automatically.
      */
     declare public readonly autoRenew: pulumi.Output<boolean | undefined>;
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -123,7 +123,7 @@ export class GrafanaWorkspace extends pulumi.CustomResource {
     /**
      * The time of the instance package. Valid values:
      * - PricingCycle is Month, indicating monthly payment. The value range is 1 to 9.
-     * - PricingCycle is set to Year, indicating annual payment. The value range is 1 to 3. Default value: 1.
+     * - PricingCycle is set to Year, indicating annual payment. The value range is 1 to 3. Default value: `1`.
      */
     declare public readonly duration: pulumi.Output<string | undefined>;
     /**
@@ -131,8 +131,8 @@ export class GrafanaWorkspace extends pulumi.CustomResource {
      */
     declare public readonly grafanaVersion: pulumi.Output<string | undefined>;
     /**
-     * The edition. **Valid values:**
-     * - standard: ` Beta Edition(For internal testing only)  `
+     * The edition. Valid values:
+     * - standard: `Beta Edition(For internal testing only)`
      * - personal_edition: Developer Edition
      * - experts_edition: Pro Edition
      * - advanced_edition: Advanced Edition
@@ -143,7 +143,7 @@ export class GrafanaWorkspace extends pulumi.CustomResource {
      */
     declare public readonly grafanaWorkspaceName: pulumi.Output<string>;
     /**
-     * The password of the instance. It is 8 to 30 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be:()'~! @#$%^& *-_+ =
+     * The password of the instance. It is 8 to 30 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be: `( ) ' ~ ! @ # $ % ^ & * - _ + =`.
      */
     declare public readonly password: pulumi.Output<string | undefined>;
     /**
@@ -151,7 +151,7 @@ export class GrafanaWorkspace extends pulumi.CustomResource {
      */
     declare public readonly pricingCycle: pulumi.Output<string | undefined>;
     /**
-     * The region ID of the resource
+     * (String) The region ID of the resource
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
@@ -159,7 +159,7 @@ export class GrafanaWorkspace extends pulumi.CustomResource {
      */
     declare public readonly resourceGroupId: pulumi.Output<string>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -230,7 +230,7 @@ export interface GrafanaWorkspaceState {
     /**
      * Value Description:
      * GrafanaWorkspaceEdition is standard, this parameter is invalid.
-     * GrafanaWorkspaceEdition is personal_edition. This parameter is invalid. Default value: 1.
+     * GrafanaWorkspaceEdition is personal_edition. This parameter is invalid. Default value: `1`.
      * The value of GrafanaWorkspaceEdition is experts_edition. The values are respectively 10, 30, and 50. The default value is 10.
      * The value of GrafanaWorkspaceEdition is advanced_edition. This parameter is invalid. The default value is 100.
      */
@@ -243,12 +243,12 @@ export interface GrafanaWorkspaceState {
     aliyunLang?: pulumi.Input<string | undefined>;
     /**
      * Whether to automatically renew. Value range:
-     * - true: Automatic renewal. Default value: true.
+     * - true: Automatic renewal. Default value: `true`.
      * - false: Do not renew automatically.
      */
     autoRenew?: pulumi.Input<boolean | undefined>;
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -266,7 +266,7 @@ export interface GrafanaWorkspaceState {
     /**
      * The time of the instance package. Valid values:
      * - PricingCycle is Month, indicating monthly payment. The value range is 1 to 9.
-     * - PricingCycle is set to Year, indicating annual payment. The value range is 1 to 3. Default value: 1.
+     * - PricingCycle is set to Year, indicating annual payment. The value range is 1 to 3. Default value: `1`.
      */
     duration?: pulumi.Input<string | undefined>;
     /**
@@ -274,8 +274,8 @@ export interface GrafanaWorkspaceState {
      */
     grafanaVersion?: pulumi.Input<string | undefined>;
     /**
-     * The edition. **Valid values:**
-     * - standard: ` Beta Edition(For internal testing only)  `
+     * The edition. Valid values:
+     * - standard: `Beta Edition(For internal testing only)`
      * - personal_edition: Developer Edition
      * - experts_edition: Pro Edition
      * - advanced_edition: Advanced Edition
@@ -286,7 +286,7 @@ export interface GrafanaWorkspaceState {
      */
     grafanaWorkspaceName?: pulumi.Input<string | undefined>;
     /**
-     * The password of the instance. It is 8 to 30 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be:()'~! @#$%^& *-_+ =
+     * The password of the instance. It is 8 to 30 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be: `( ) ' ~ ! @ # $ % ^ & * - _ + =`.
      */
     password?: pulumi.Input<string | undefined>;
     /**
@@ -294,7 +294,7 @@ export interface GrafanaWorkspaceState {
      */
     pricingCycle?: pulumi.Input<string | undefined>;
     /**
-     * The region ID of the resource
+     * (String) The region ID of the resource
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
@@ -302,7 +302,7 @@ export interface GrafanaWorkspaceState {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -318,7 +318,7 @@ export interface GrafanaWorkspaceArgs {
     /**
      * Value Description:
      * GrafanaWorkspaceEdition is standard, this parameter is invalid.
-     * GrafanaWorkspaceEdition is personal_edition. This parameter is invalid. Default value: 1.
+     * GrafanaWorkspaceEdition is personal_edition. This parameter is invalid. Default value: `1`.
      * The value of GrafanaWorkspaceEdition is experts_edition. The values are respectively 10, 30, and 50. The default value is 10.
      * The value of GrafanaWorkspaceEdition is advanced_edition. This parameter is invalid. The default value is 100.
      */
@@ -331,7 +331,7 @@ export interface GrafanaWorkspaceArgs {
     aliyunLang?: pulumi.Input<string | undefined>;
     /**
      * Whether to automatically renew. Value range:
-     * - true: Automatic renewal. Default value: true.
+     * - true: Automatic renewal. Default value: `true`.
      * - false: Do not renew automatically.
      */
     autoRenew?: pulumi.Input<boolean | undefined>;
@@ -350,7 +350,7 @@ export interface GrafanaWorkspaceArgs {
     /**
      * The time of the instance package. Valid values:
      * - PricingCycle is Month, indicating monthly payment. The value range is 1 to 9.
-     * - PricingCycle is set to Year, indicating annual payment. The value range is 1 to 3. Default value: 1.
+     * - PricingCycle is set to Year, indicating annual payment. The value range is 1 to 3. Default value: `1`.
      */
     duration?: pulumi.Input<string | undefined>;
     /**
@@ -358,8 +358,8 @@ export interface GrafanaWorkspaceArgs {
      */
     grafanaVersion?: pulumi.Input<string | undefined>;
     /**
-     * The edition. **Valid values:**
-     * - standard: ` Beta Edition(For internal testing only)  `
+     * The edition. Valid values:
+     * - standard: `Beta Edition(For internal testing only)`
      * - personal_edition: Developer Edition
      * - experts_edition: Pro Edition
      * - advanced_edition: Advanced Edition
@@ -370,7 +370,7 @@ export interface GrafanaWorkspaceArgs {
      */
     grafanaWorkspaceName: pulumi.Input<string>;
     /**
-     * The password of the instance. It is 8 to 30 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be:()'~! @#$%^& *-_+ =
+     * The password of the instance. It is 8 to 30 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be: `( ) ' ~ ! @ # $ % ^ & * - _ + =`.
      */
     password?: pulumi.Input<string | undefined>;
     /**

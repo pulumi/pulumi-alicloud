@@ -32,14 +32,14 @@ public final class NamespaceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * `PUBLIC` or `PRIVATE`, default repository visibility in this namespace.
+     * `PUBLIC` or `PRIVATE`, default repository visibility in this namespace. Valid values: `PUBLIC`, `PRIVATE`.
      * 
      */
     @Import(name="defaultVisibility")
     private @Nullable Output<String> defaultVisibility;
 
     /**
-     * @return `PUBLIC` or `PRIVATE`, default repository visibility in this namespace.
+     * @return `PUBLIC` or `PRIVATE`, default repository visibility in this namespace. Valid values: `PUBLIC`, `PRIVATE`.
      * 
      */
     public Optional<Output<String>> defaultVisibility() {
@@ -109,7 +109,7 @@ public final class NamespaceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param defaultVisibility `PUBLIC` or `PRIVATE`, default repository visibility in this namespace.
+         * @param defaultVisibility `PUBLIC` or `PRIVATE`, default repository visibility in this namespace. Valid values: `PUBLIC`, `PRIVATE`.
          * 
          * @return builder
          * 
@@ -120,7 +120,7 @@ public final class NamespaceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param defaultVisibility `PUBLIC` or `PRIVATE`, default repository visibility in this namespace.
+         * @param defaultVisibility `PUBLIC` or `PRIVATE`, default repository visibility in this namespace. Valid values: `PUBLIC`, `PRIVATE`.
          * 
          * @return builder
          * 

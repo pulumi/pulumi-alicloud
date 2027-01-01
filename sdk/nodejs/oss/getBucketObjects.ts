@@ -9,6 +9,8 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the objects of an OSS bucket.
  *
+ * > **NOTE:** Available since v1.17.0.
+ *
  * ## Example Usage
  *
  * ```typescript
@@ -66,13 +68,15 @@ export interface GetBucketObjectsResult {
     readonly keyPrefix?: string;
     readonly keyRegex?: string;
     /**
-     * A list of bucket objects. Each element contains the following attributes:
+     * A list of bucket objects.
      */
     readonly objects: outputs.oss.GetBucketObjectsObject[];
     readonly outputFile?: string;
 }
 /**
  * This data source provides the objects of an OSS bucket.
+ *
+ * > **NOTE:** Available since v1.17.0.
  *
  * ## Example Usage
  *

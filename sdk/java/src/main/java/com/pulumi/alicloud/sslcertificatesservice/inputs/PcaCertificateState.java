@@ -289,14 +289,14 @@ public final class PcaCertificateState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The current CA status.
+     * (String) The current CA status.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The current CA status.
+     * @return (String) The current CA status.
      * 
      */
     public Optional<Output<String>> status() {
@@ -750,7 +750,7 @@ public final class PcaCertificateState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param status The current CA status.
+         * @param status (String) The current CA status.
          * 
          * @return builder
          * 
@@ -761,7 +761,7 @@ public final class PcaCertificateState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param status The current CA status.
+         * @param status (String) The current CA status.
          * 
          * @return builder
          * 

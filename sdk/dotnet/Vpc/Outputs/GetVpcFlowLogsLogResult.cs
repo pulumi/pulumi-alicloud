@@ -18,7 +18,7 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The flow log ID.
+        /// (String) The flow log ID.
         /// </summary>
         public readonly string FlowLogId;
         /// <summary>
@@ -26,7 +26,7 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly string FlowLogName;
         /// <summary>
-        /// The ID of the Flow Log.
+        /// (String) The ID of the Flow Log.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -42,15 +42,15 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly string ResourceId;
         /// <summary>
-        /// The resource type.
+        /// The resource type. Valid values: `NetworkInterface`, `VPC`, `VSwitch`.
         /// </summary>
         public readonly string ResourceType;
         /// <summary>
-        /// The status of flow log.
+        /// The status of  flow log. Valid values: `Active`, `Inactive`.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The traffic type.
+        /// The traffic type. Valid values: `All`, `Allow`, `Drop`.
         /// </summary>
         public readonly string TrafficType;
 

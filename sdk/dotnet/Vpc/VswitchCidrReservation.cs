@@ -76,7 +76,7 @@ namespace Pulumi.AliCloud.Vpc
     public partial class VswitchCidrReservation : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Reserved network segment CIdrBlock.
+        /// Reserved network segment CIdrBlock. Exactly one of `CidrReservationCidr` and `CidrReservationMask` must be specified.
         /// </summary>
         [Output("cidrReservationCidr")]
         public Output<string> CidrReservationCidr { get; private set; } = null!;
@@ -94,13 +94,13 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string?> CidrReservationMask { get; private set; } = null!;
 
         /// <summary>
-        /// Reserved CIDR Block Type.Valid values: `Prefix`. Default value: Prefix.
+        /// Reserved CIDR Block Type.Valid values: `Prefix`. Default value: `Prefix`.
         /// </summary>
         [Output("cidrReservationType")]
         public Output<string> CidrReservationType { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -112,19 +112,19 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> IpVersion { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
-        /// The id of the vpc instance to which the reserved CIDR block belongs.
+        /// (String) The id of the vpc instance to which the reserved CIDR block belongs.
         /// </summary>
         [Output("vpcId")]
         public Output<string> VpcId { get; private set; } = null!;
 
         /// <summary>
-        /// The resource attribute field of the resource ID.
+        /// (String) The resource attribute field of the resource ID.
         /// </summary>
         [Output("vswitchCidrReservationId")]
         public Output<string> VswitchCidrReservationId { get; private set; } = null!;
@@ -188,7 +188,7 @@ namespace Pulumi.AliCloud.Vpc
     public sealed class VswitchCidrReservationArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Reserved network segment CIdrBlock.
+        /// Reserved network segment CIdrBlock. Exactly one of `CidrReservationCidr` and `CidrReservationMask` must be specified.
         /// </summary>
         [Input("cidrReservationCidr")]
         public Input<string>? CidrReservationCidr { get; set; }
@@ -206,7 +206,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? CidrReservationMask { get; set; }
 
         /// <summary>
-        /// Reserved CIDR Block Type.Valid values: `Prefix`. Default value: Prefix.
+        /// Reserved CIDR Block Type.Valid values: `Prefix`. Default value: `Prefix`.
         /// </summary>
         [Input("cidrReservationType")]
         public Input<string>? CidrReservationType { get; set; }
@@ -238,7 +238,7 @@ namespace Pulumi.AliCloud.Vpc
     public sealed class VswitchCidrReservationState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Reserved network segment CIdrBlock.
+        /// Reserved network segment CIdrBlock. Exactly one of `CidrReservationCidr` and `CidrReservationMask` must be specified.
         /// </summary>
         [Input("cidrReservationCidr")]
         public Input<string>? CidrReservationCidr { get; set; }
@@ -256,13 +256,13 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? CidrReservationMask { get; set; }
 
         /// <summary>
-        /// Reserved CIDR Block Type.Valid values: `Prefix`. Default value: Prefix.
+        /// Reserved CIDR Block Type.Valid values: `Prefix`. Default value: `Prefix`.
         /// </summary>
         [Input("cidrReservationType")]
         public Input<string>? CidrReservationType { get; set; }
 
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -274,19 +274,19 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? IpVersion { get; set; }
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// The id of the vpc instance to which the reserved CIDR block belongs.
+        /// (String) The id of the vpc instance to which the reserved CIDR block belongs.
         /// </summary>
         [Input("vpcId")]
         public Input<string>? VpcId { get; set; }
 
         /// <summary>
-        /// The resource attribute field of the resource ID.
+        /// (String) The resource attribute field of the resource ID.
         /// </summary>
         [Input("vswitchCidrReservationId")]
         public Input<string>? VswitchCidrReservationId { get; set; }

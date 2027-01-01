@@ -20,9 +20,21 @@ public final class GetGtmInstancesResult {
      */
     private String id;
     private List<String> ids;
+    /**
+     * @return A list of Alidns Gtm Instances.
+     * 
+     */
     private List<GetGtmInstancesInstance> instances;
     private @Nullable String lang;
+    /**
+     * @return (String) File name where to save data source results (after running `pulumi preview`).
+     * 
+     */
     private String outputFile;
+    /**
+     * @return (String) The ID of the resource group.
+     * 
+     */
     private @Nullable String resourceGroupId;
 
     private GetGtmInstancesResult() {}
@@ -36,15 +48,27 @@ public final class GetGtmInstancesResult {
     public List<String> ids() {
         return this.ids;
     }
+    /**
+     * @return A list of Alidns Gtm Instances.
+     * 
+     */
     public List<GetGtmInstancesInstance> instances() {
         return this.instances;
     }
     public Optional<String> lang() {
         return Optional.ofNullable(this.lang);
     }
+    /**
+     * @return (String) File name where to save data source results (after running `pulumi preview`).
+     * 
+     */
     public String outputFile() {
         return this.outputFile;
     }
+    /**
+     * @return (String) The ID of the resource group.
+     * 
+     */
     public Optional<String> resourceGroupId() {
         return Optional.ofNullable(this.resourceGroupId);
     }

@@ -14,24 +14,30 @@ namespace Pulumi.AliCloud.Slb.Outputs
     public sealed class GetMasterSlaveServerGroupsGroupServerResult
     {
         /// <summary>
-        /// ID of the attached ECS instance.
+        /// (String) The description of the backend server. Available since v2.4.0.
+        /// </summary>
+        public readonly string Description;
+        /// <summary>
+        /// (String) ID of the attached ECS instance.
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// The port used by the master slave server group.
+        /// (Int) The port used by the master slave server group.
         /// </summary>
         public readonly int Port;
         /// <summary>
-        /// The server type of the attached ECS instance.
+        /// (String) The server type of the attached ECS instance.
         /// </summary>
         public readonly string ServerType;
         /// <summary>
-        /// Weight associated to the ECS instance.
+        /// (Int) Weight associated to the ECS instance.
         /// </summary>
         public readonly int Weight;
 
         [OutputConstructor]
         private GetMasterSlaveServerGroupsGroupServerResult(
+            string description,
+
             string instanceId,
 
             int port,
@@ -40,6 +46,7 @@ namespace Pulumi.AliCloud.Slb.Outputs
 
             int weight)
         {
+            Description = description;
             InstanceId = instanceId;
             Port = port;
             ServerType = serverType;

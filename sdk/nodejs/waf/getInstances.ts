@@ -75,18 +75,18 @@ export interface GetInstancesResult {
      */
     readonly id: string;
     /**
-     * (Optional) A list of WAF instance IDs.
+     * (Optional, List) A list of WAF instance IDs.
      */
     readonly ids: string[];
     readonly instanceSource?: string;
     /**
-     * A list of WAF instances. Each element contains the following attributes:
+     * A list of WAF instances.
      */
     readonly instances: outputs.waf.GetInstancesInstance[];
     readonly outputFile?: string;
     readonly resourceGroupId?: string;
     /**
-     * Indicates whether the WAF instance has expired.
+     * (Int) Indicates whether the WAF instance has expired.
      */
     readonly status?: number;
 }

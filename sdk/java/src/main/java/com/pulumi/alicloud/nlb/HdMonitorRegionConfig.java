@@ -102,14 +102,14 @@ public class HdMonitorRegionConfig extends com.pulumi.resources.CustomResource {
         return this.metricStore;
     }
     /**
-     * The ID of the region in which the resource resides.
+     * (String) The ID of the region in which the resource resides.
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return The ID of the region in which the resource resides.
+     * @return (String) The ID of the region in which the resource resides.
      * 
      */
     public Output<String> regionId() {

@@ -84,14 +84,14 @@ public final class StarRocksInstanceState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The creation time of the instance.
+     * (String) The creation time of the instance.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the instance.
+     * @return (String) The creation time of the instance.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -278,14 +278,14 @@ public final class StarRocksInstanceState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The region ID of the instance.
+     * (String) The region ID of the instance.
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return The region ID of the instance.
+     * @return (String) The region ID of the instance.
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -329,14 +329,14 @@ public final class StarRocksInstanceState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The status of the instance.
+     * (String) The status of the instance.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the instance.
+     * @return (String) The status of the instance.
      * 
      */
     public Optional<Output<String>> status() {
@@ -545,7 +545,7 @@ public final class StarRocksInstanceState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param createTime The creation time of the instance.
+         * @param createTime (String) The creation time of the instance.
          * 
          * @return builder
          * 
@@ -556,7 +556,7 @@ public final class StarRocksInstanceState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param createTime The creation time of the instance.
+         * @param createTime (String) The creation time of the instance.
          * 
          * @return builder
          * 
@@ -831,7 +831,7 @@ public final class StarRocksInstanceState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param regionId The region ID of the instance.
+         * @param regionId (String) The region ID of the instance.
          * 
          * @return builder
          * 
@@ -842,7 +842,7 @@ public final class StarRocksInstanceState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param regionId The region ID of the instance.
+         * @param regionId (String) The region ID of the instance.
          * 
          * @return builder
          * 
@@ -900,7 +900,7 @@ public final class StarRocksInstanceState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param status The status of the instance.
+         * @param status (String) The status of the instance.
          * 
          * @return builder
          * 
@@ -911,7 +911,7 @@ public final class StarRocksInstanceState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param status The status of the instance.
+         * @param status (String) The status of the instance.
          * 
          * @return builder
          * 

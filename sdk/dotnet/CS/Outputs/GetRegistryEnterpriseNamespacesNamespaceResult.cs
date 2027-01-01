@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.CS.Outputs
     public sealed class GetRegistryEnterpriseNamespacesNamespaceResult
     {
         /// <summary>
-        /// Boolean, when it set to true, repositories are automatically created when pushing new images. If it set to false, you create repository for images before pushing.
+        /// (Bool) Boolean, when it set to true, repositories are automatically created when pushing new images. If it set to false, you create repository for images before pushing.
         /// </summary>
         public readonly bool AutoCreate;
         /// <summary>
-        /// `PUBLIC` or `PRIVATE`, default repository visibility in this namespace.
+        /// (String) `PUBLIC` or `PRIVATE`, default repository visibility in this namespace.
         /// </summary>
         public readonly string DefaultVisibility;
         /// <summary>
-        /// ID of Container Registry Enterprise Edition namespace. It formats as `&lt;instance_id&gt;:&lt;namespace_name&gt;`. Before 1.161.0, it is a namespace uuid.
+        /// (String) ID of Container Registry Enterprise Edition namespace. It formats as `&lt;instance_id&gt;:&lt;namespace_name&gt;`. Before 1.161.0, it is a namespace uuid.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -30,15 +30,15 @@ namespace Pulumi.AliCloud.CS.Outputs
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// Name of Container Registry Enterprise Edition namespace.
+        /// (String) Name of Container Registry Enterprise Edition namespace.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// Container Registry Enterprise Edition namespace id. It is a uuid.
+        /// (String) Container Registry Enterprise Edition namespace id. It is a uuid.
         /// </summary>
         public readonly string NamespaceId;
         /// <summary>
-        /// Name of Container Registry Enterprise Edition namespace.
+        /// (String) Name of Container Registry Enterprise Edition namespace.
         /// </summary>
         public readonly string NamespaceName;
 

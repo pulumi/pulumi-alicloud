@@ -49,33 +49,33 @@ class GetBackupPlansPlanResult(dict):
                  source_endpoint_user_name: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str backup_gateway_id: The ID of the backup gateway.
-        :param _builtins.str backup_method: The Backup method.
-        :param _builtins.str backup_objects: The backup object.
-        :param _builtins.str backup_period: Full backup cycle.
-        :param _builtins.str backup_plan_id: The first ID of the resource.
+        :param _builtins.str backup_gateway_id: (String) The ID of the backup gateway.
+        :param _builtins.str backup_method: (String) The Backup method.
+        :param _builtins.str backup_objects: (String) The backup object.
+        :param _builtins.str backup_period: (String) Full backup cycle.
+        :param _builtins.str backup_plan_id: (String) The first ID of the resource.
         :param _builtins.str backup_plan_name: The name of the resource.
-        :param _builtins.int backup_retention_period: The retention time of backup data.
-        :param _builtins.str backup_start_time: The start time of full Backup.
-        :param _builtins.str backup_storage_type: Built-in storage type.
-        :param _builtins.str cross_aliyun_id: The UID that is backed up across Alibaba cloud accounts.
-        :param _builtins.str cross_role_name: The name of the RAM role that is backed up across Alibaba cloud accounts.
-        :param _builtins.str database_type: The database type.
-        :param _builtins.int duplication_archive_period: The storage time for conversion to archive cold standby is 365 days by default.
-        :param _builtins.int duplication_infrequent_access_period: The storage time is converted to low-frequency access. The default time is 180 days.
-        :param _builtins.bool enable_backup_log: Whether to enable incremental log Backup.
-        :param _builtins.str id: The ID of the Backup Plan.
-        :param _builtins.str instance_class: The Instance class.
-        :param _builtins.str oss_bucket_name: The OSS Bucket name.
-        :param _builtins.str payment_type: The payment type of the resource.
-        :param _builtins.str resource_group_id: The ID of the resource group.
-        :param _builtins.str source_endpoint_database_name: The name of the database.
-        :param _builtins.str source_endpoint_instance_id: The ID of the database instance.
-        :param _builtins.str source_endpoint_instance_type: The location of the database.
-        :param _builtins.str source_endpoint_region: The region of the database.
-        :param _builtins.str source_endpoint_sid: The Oracle SID name.
-        :param _builtins.str source_endpoint_user_name: The source endpoint username.
-        :param _builtins.str status: The status of the resource.
+        :param _builtins.int backup_retention_period: (Int) The retention time of backup data.
+        :param _builtins.str backup_start_time: (String) The start time of full Backup.
+        :param _builtins.str backup_storage_type: (String) Built-in storage type.
+        :param _builtins.str cross_aliyun_id: (String) The UID that is backed up across Alibaba cloud accounts.
+        :param _builtins.str cross_role_name: (String) The name of the RAM role that is backed up across Alibaba cloud accounts.
+        :param _builtins.str database_type: (String) The database type.
+        :param _builtins.int duplication_archive_period: (Int) The storage time for conversion to archive cold standby is 365 days by default.
+        :param _builtins.int duplication_infrequent_access_period: (Int) The storage time is converted to low-frequency access. The default time is 180 days.
+        :param _builtins.bool enable_backup_log: (Bool) Whether to enable incremental log Backup.
+        :param _builtins.str id: (String) The ID of the Backup Plan.
+        :param _builtins.str instance_class: (String) The Instance class.
+        :param _builtins.str oss_bucket_name: (String) The OSS Bucket name.
+        :param _builtins.str payment_type: (String) The payment type of the resource.
+        :param _builtins.str resource_group_id: (String) The ID of the resource group.
+        :param _builtins.str source_endpoint_database_name: (String) The name of the database.
+        :param _builtins.str source_endpoint_instance_id: (String) The ID of the database instance.
+        :param _builtins.str source_endpoint_instance_type: (String) The location of the database.
+        :param _builtins.str source_endpoint_region: (String) The region of the database.
+        :param _builtins.str source_endpoint_sid: (String) The Oracle SID name.
+        :param _builtins.str source_endpoint_user_name: (String) The source endpoint username.
+        :param _builtins.str status: The status of the resource. Valid values: `check_pass`, `init`, `locked`, `pause`, `running`, `stop`, `wait`.
         """
         pulumi.set(__self__, "backup_gateway_id", backup_gateway_id)
         pulumi.set(__self__, "backup_method", backup_method)
@@ -109,7 +109,7 @@ class GetBackupPlansPlanResult(dict):
     @pulumi.getter(name="backupGatewayId")
     def backup_gateway_id(self) -> _builtins.str:
         """
-        The ID of the backup gateway.
+        (String) The ID of the backup gateway.
         """
         return pulumi.get(self, "backup_gateway_id")
 
@@ -117,7 +117,7 @@ class GetBackupPlansPlanResult(dict):
     @pulumi.getter(name="backupMethod")
     def backup_method(self) -> _builtins.str:
         """
-        The Backup method.
+        (String) The Backup method.
         """
         return pulumi.get(self, "backup_method")
 
@@ -125,7 +125,7 @@ class GetBackupPlansPlanResult(dict):
     @pulumi.getter(name="backupObjects")
     def backup_objects(self) -> _builtins.str:
         """
-        The backup object.
+        (String) The backup object.
         """
         return pulumi.get(self, "backup_objects")
 
@@ -133,7 +133,7 @@ class GetBackupPlansPlanResult(dict):
     @pulumi.getter(name="backupPeriod")
     def backup_period(self) -> _builtins.str:
         """
-        Full backup cycle.
+        (String) Full backup cycle.
         """
         return pulumi.get(self, "backup_period")
 
@@ -141,7 +141,7 @@ class GetBackupPlansPlanResult(dict):
     @pulumi.getter(name="backupPlanId")
     def backup_plan_id(self) -> _builtins.str:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "backup_plan_id")
 
@@ -157,7 +157,7 @@ class GetBackupPlansPlanResult(dict):
     @pulumi.getter(name="backupRetentionPeriod")
     def backup_retention_period(self) -> _builtins.int:
         """
-        The retention time of backup data.
+        (Int) The retention time of backup data.
         """
         return pulumi.get(self, "backup_retention_period")
 
@@ -165,7 +165,7 @@ class GetBackupPlansPlanResult(dict):
     @pulumi.getter(name="backupStartTime")
     def backup_start_time(self) -> _builtins.str:
         """
-        The start time of full Backup.
+        (String) The start time of full Backup.
         """
         return pulumi.get(self, "backup_start_time")
 
@@ -173,7 +173,7 @@ class GetBackupPlansPlanResult(dict):
     @pulumi.getter(name="backupStorageType")
     def backup_storage_type(self) -> _builtins.str:
         """
-        Built-in storage type.
+        (String) Built-in storage type.
         """
         return pulumi.get(self, "backup_storage_type")
 
@@ -181,7 +181,7 @@ class GetBackupPlansPlanResult(dict):
     @pulumi.getter(name="crossAliyunId")
     def cross_aliyun_id(self) -> _builtins.str:
         """
-        The UID that is backed up across Alibaba cloud accounts.
+        (String) The UID that is backed up across Alibaba cloud accounts.
         """
         return pulumi.get(self, "cross_aliyun_id")
 
@@ -189,7 +189,7 @@ class GetBackupPlansPlanResult(dict):
     @pulumi.getter(name="crossRoleName")
     def cross_role_name(self) -> _builtins.str:
         """
-        The name of the RAM role that is backed up across Alibaba cloud accounts.
+        (String) The name of the RAM role that is backed up across Alibaba cloud accounts.
         """
         return pulumi.get(self, "cross_role_name")
 
@@ -197,7 +197,7 @@ class GetBackupPlansPlanResult(dict):
     @pulumi.getter(name="databaseType")
     def database_type(self) -> _builtins.str:
         """
-        The database type.
+        (String) The database type.
         """
         return pulumi.get(self, "database_type")
 
@@ -205,7 +205,7 @@ class GetBackupPlansPlanResult(dict):
     @pulumi.getter(name="duplicationArchivePeriod")
     def duplication_archive_period(self) -> _builtins.int:
         """
-        The storage time for conversion to archive cold standby is 365 days by default.
+        (Int) The storage time for conversion to archive cold standby is 365 days by default.
         """
         return pulumi.get(self, "duplication_archive_period")
 
@@ -213,7 +213,7 @@ class GetBackupPlansPlanResult(dict):
     @pulumi.getter(name="duplicationInfrequentAccessPeriod")
     def duplication_infrequent_access_period(self) -> _builtins.int:
         """
-        The storage time is converted to low-frequency access. The default time is 180 days.
+        (Int) The storage time is converted to low-frequency access. The default time is 180 days.
         """
         return pulumi.get(self, "duplication_infrequent_access_period")
 
@@ -221,7 +221,7 @@ class GetBackupPlansPlanResult(dict):
     @pulumi.getter(name="enableBackupLog")
     def enable_backup_log(self) -> _builtins.bool:
         """
-        Whether to enable incremental log Backup.
+        (Bool) Whether to enable incremental log Backup.
         """
         return pulumi.get(self, "enable_backup_log")
 
@@ -229,7 +229,7 @@ class GetBackupPlansPlanResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Backup Plan.
+        (String) The ID of the Backup Plan.
         """
         return pulumi.get(self, "id")
 
@@ -237,7 +237,7 @@ class GetBackupPlansPlanResult(dict):
     @pulumi.getter(name="instanceClass")
     def instance_class(self) -> _builtins.str:
         """
-        The Instance class.
+        (String) The Instance class.
         """
         return pulumi.get(self, "instance_class")
 
@@ -245,7 +245,7 @@ class GetBackupPlansPlanResult(dict):
     @pulumi.getter(name="ossBucketName")
     def oss_bucket_name(self) -> _builtins.str:
         """
-        The OSS Bucket name.
+        (String) The OSS Bucket name.
         """
         return pulumi.get(self, "oss_bucket_name")
 
@@ -253,7 +253,7 @@ class GetBackupPlansPlanResult(dict):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> _builtins.str:
         """
-        The payment type of the resource.
+        (String) The payment type of the resource.
         """
         return pulumi.get(self, "payment_type")
 
@@ -261,7 +261,7 @@ class GetBackupPlansPlanResult(dict):
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> _builtins.str:
         """
-        The ID of the resource group.
+        (String) The ID of the resource group.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -269,7 +269,7 @@ class GetBackupPlansPlanResult(dict):
     @pulumi.getter(name="sourceEndpointDatabaseName")
     def source_endpoint_database_name(self) -> _builtins.str:
         """
-        The name of the database.
+        (String) The name of the database.
         """
         return pulumi.get(self, "source_endpoint_database_name")
 
@@ -277,7 +277,7 @@ class GetBackupPlansPlanResult(dict):
     @pulumi.getter(name="sourceEndpointInstanceId")
     def source_endpoint_instance_id(self) -> _builtins.str:
         """
-        The ID of the database instance.
+        (String) The ID of the database instance.
         """
         return pulumi.get(self, "source_endpoint_instance_id")
 
@@ -285,7 +285,7 @@ class GetBackupPlansPlanResult(dict):
     @pulumi.getter(name="sourceEndpointInstanceType")
     def source_endpoint_instance_type(self) -> _builtins.str:
         """
-        The location of the database.
+        (String) The location of the database.
         """
         return pulumi.get(self, "source_endpoint_instance_type")
 
@@ -293,7 +293,7 @@ class GetBackupPlansPlanResult(dict):
     @pulumi.getter(name="sourceEndpointRegion")
     def source_endpoint_region(self) -> _builtins.str:
         """
-        The region of the database.
+        (String) The region of the database.
         """
         return pulumi.get(self, "source_endpoint_region")
 
@@ -301,7 +301,7 @@ class GetBackupPlansPlanResult(dict):
     @pulumi.getter(name="sourceEndpointSid")
     def source_endpoint_sid(self) -> _builtins.str:
         """
-        The Oracle SID name.
+        (String) The Oracle SID name.
         """
         return pulumi.get(self, "source_endpoint_sid")
 
@@ -309,7 +309,7 @@ class GetBackupPlansPlanResult(dict):
     @pulumi.getter(name="sourceEndpointUserName")
     def source_endpoint_user_name(self) -> _builtins.str:
         """
-        The source endpoint username.
+        (String) The source endpoint username.
         """
         return pulumi.get(self, "source_endpoint_user_name")
 
@@ -317,7 +317,7 @@ class GetBackupPlansPlanResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the resource.
+        The status of the resource. Valid values: `check_pass`, `init`, `locked`, `pause`, `running`, `stop`, `wait`.
         """
         return pulumi.get(self, "status")
 

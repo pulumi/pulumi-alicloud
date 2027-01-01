@@ -23,14 +23,14 @@ public final class WafRuleConfigActionsResponseArgs extends com.pulumi.resources
     }
 
     /**
-     * The internal unique ID of the WAF rule.
+     * (Int) The internal unique ID of the WAF rule.
      * 
      */
     @Import(name="id")
     private @Nullable Output<Integer> id;
 
     /**
-     * @return The internal unique ID of the WAF rule.
+     * @return (Int) The internal unique ID of the WAF rule.
      * 
      */
     public Optional<Output<Integer>> id() {
@@ -72,7 +72,7 @@ public final class WafRuleConfigActionsResponseArgs extends com.pulumi.resources
         }
 
         /**
-         * @param id The internal unique ID of the WAF rule.
+         * @param id (Int) The internal unique ID of the WAF rule.
          * 
          * @return builder
          * 
@@ -83,7 +83,7 @@ public final class WafRuleConfigActionsResponseArgs extends com.pulumi.resources
         }
 
         /**
-         * @param id The internal unique ID of the WAF rule.
+         * @param id (Int) The internal unique ID of the WAF rule.
          * 
          * @return builder
          * 

@@ -17,14 +17,14 @@ public final class BackupState extends com.pulumi.resources.ResourceArgs {
     public static final BackupState Empty = new BackupState();
 
     /**
-     * Backup DB Names.
+     * (String) Backup DB Names.
      * 
      */
     @Import(name="backupDbNames")
     private @Nullable Output<String> backupDbNames;
 
     /**
-     * @return Backup DB Names.
+     * @return (String) Backup DB Names.
      * 
      */
     public Optional<Output<String>> backupDbNames() {
@@ -32,14 +32,14 @@ public final class BackupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Backup Download URL.
+     * (String) Backup Download URL.
      * 
      */
     @Import(name="backupDownloadUrl")
     private @Nullable Output<String> backupDownloadUrl;
 
     /**
-     * @return Backup Download URL.
+     * @return (String) Backup Download URL.
      * 
      */
     public Optional<Output<String>> backupDownloadUrl() {
@@ -47,14 +47,14 @@ public final class BackupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The end time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
+     * (String) The end time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
      * 
      */
     @Import(name="backupEndTime")
     private @Nullable Output<String> backupEndTime;
 
     /**
-     * @return The end time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
+     * @return (String) The end time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
      * 
      */
     public Optional<Output<String>> backupEndTime() {
@@ -62,14 +62,14 @@ public final class BackupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Backup Id.
+     * (String) Backup Id.
      * 
      */
     @Import(name="backupId")
     private @Nullable Output<String> backupId;
 
     /**
-     * @return Backup Id.
+     * @return (String) Backup Id.
      * 
      */
     public Optional<Output<String>> backupId() {
@@ -77,14 +77,14 @@ public final class BackupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Backup Intranet DownloadURL.
+     * (String) Backup Intranet DownloadURL.
      * 
      */
     @Import(name="backupIntranetDownloadUrl")
     private @Nullable Output<String> backupIntranetDownloadUrl;
 
     /**
-     * @return Backup Intranet DownloadURL.
+     * @return (String) Backup Intranet DownloadURL.
      * 
      */
     public Optional<Output<String>> backupIntranetDownloadUrl() {
@@ -92,14 +92,14 @@ public final class BackupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The backup task ID.
+     * (String) The backup task ID.
      * 
      */
     @Import(name="backupJobId")
     private @Nullable Output<String> backupJobId;
 
     /**
-     * @return The backup task ID.
+     * @return (String) The backup task ID.
      * 
      */
     public Optional<Output<String>> backupJobId() {
@@ -122,14 +122,14 @@ public final class BackupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Backup Mode. Valid values: `Automated`, `Manual`.
+     * (String) Backup Mode. Valid values: `Automated`, `Manual`.
      * 
      */
     @Import(name="backupMode")
     private @Nullable Output<String> backupMode;
 
     /**
-     * @return Backup Mode. Valid values: `Automated`, `Manual`.
+     * @return (String) Backup Mode. Valid values: `Automated`, `Manual`.
      * 
      */
     public Optional<Output<String>> backupMode() {
@@ -152,14 +152,14 @@ public final class BackupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Backup Size in Bytes.
+     * (Int) Backup Size in Bytes.
      * 
      */
     @Import(name="backupSize")
     private @Nullable Output<Integer> backupSize;
 
     /**
-     * @return Backup Size in Bytes.
+     * @return (Int) Backup Size in Bytes.
      * 
      */
     public Optional<Output<Integer>> backupSize() {
@@ -167,14 +167,14 @@ public final class BackupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The start time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
+     * (String) The start time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
      * 
      */
     @Import(name="backupStartTime")
     private @Nullable Output<String> backupStartTime;
 
     /**
-     * @return The start time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
+     * @return (String) The start time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
      * 
      */
     public Optional<Output<String>> backupStartTime() {
@@ -182,14 +182,14 @@ public final class BackupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Backup Type. Valid values: `FullBackup`, `IncrementalBackup`.
+     * (String) Backup Type. Valid values: `FullBackup`, `IncrementalBackup`.
      * 
      */
     @Import(name="backupType")
     private @Nullable Output<String> backupType;
 
     /**
-     * @return Backup Type. Valid values: `FullBackup`, `IncrementalBackup`.
+     * @return (String) Backup Type. Valid values: `FullBackup`, `IncrementalBackup`.
      * 
      */
     public Optional<Output<String>> backupType() {
@@ -212,14 +212,14 @@ public final class BackupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the resource. Valid values: `Success`, `Failed`.
+     * (String) The status of the resource. Valid values: `Success`, `Failed`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource. Valid values: `Success`, `Failed`.
+     * @return (String) The status of the resource. Valid values: `Success`, `Failed`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -264,7 +264,7 @@ public final class BackupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param backupDbNames Backup DB Names.
+         * @param backupDbNames (String) Backup DB Names.
          * 
          * @return builder
          * 
@@ -275,7 +275,7 @@ public final class BackupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param backupDbNames Backup DB Names.
+         * @param backupDbNames (String) Backup DB Names.
          * 
          * @return builder
          * 
@@ -285,7 +285,7 @@ public final class BackupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param backupDownloadUrl Backup Download URL.
+         * @param backupDownloadUrl (String) Backup Download URL.
          * 
          * @return builder
          * 
@@ -296,7 +296,7 @@ public final class BackupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param backupDownloadUrl Backup Download URL.
+         * @param backupDownloadUrl (String) Backup Download URL.
          * 
          * @return builder
          * 
@@ -306,7 +306,7 @@ public final class BackupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param backupEndTime The end time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
+         * @param backupEndTime (String) The end time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
          * 
          * @return builder
          * 
@@ -317,7 +317,7 @@ public final class BackupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param backupEndTime The end time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
+         * @param backupEndTime (String) The end time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
          * 
          * @return builder
          * 
@@ -327,7 +327,7 @@ public final class BackupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param backupId Backup Id.
+         * @param backupId (String) Backup Id.
          * 
          * @return builder
          * 
@@ -338,7 +338,7 @@ public final class BackupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param backupId Backup Id.
+         * @param backupId (String) Backup Id.
          * 
          * @return builder
          * 
@@ -348,7 +348,7 @@ public final class BackupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param backupIntranetDownloadUrl Backup Intranet DownloadURL.
+         * @param backupIntranetDownloadUrl (String) Backup Intranet DownloadURL.
          * 
          * @return builder
          * 
@@ -359,7 +359,7 @@ public final class BackupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param backupIntranetDownloadUrl Backup Intranet DownloadURL.
+         * @param backupIntranetDownloadUrl (String) Backup Intranet DownloadURL.
          * 
          * @return builder
          * 
@@ -369,7 +369,7 @@ public final class BackupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param backupJobId The backup task ID.
+         * @param backupJobId (String) The backup task ID.
          * 
          * @return builder
          * 
@@ -380,7 +380,7 @@ public final class BackupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param backupJobId The backup task ID.
+         * @param backupJobId (String) The backup task ID.
          * 
          * @return builder
          * 
@@ -411,7 +411,7 @@ public final class BackupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param backupMode Backup Mode. Valid values: `Automated`, `Manual`.
+         * @param backupMode (String) Backup Mode. Valid values: `Automated`, `Manual`.
          * 
          * @return builder
          * 
@@ -422,7 +422,7 @@ public final class BackupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param backupMode Backup Mode. Valid values: `Automated`, `Manual`.
+         * @param backupMode (String) Backup Mode. Valid values: `Automated`, `Manual`.
          * 
          * @return builder
          * 
@@ -453,7 +453,7 @@ public final class BackupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param backupSize Backup Size in Bytes.
+         * @param backupSize (Int) Backup Size in Bytes.
          * 
          * @return builder
          * 
@@ -464,7 +464,7 @@ public final class BackupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param backupSize Backup Size in Bytes.
+         * @param backupSize (Int) Backup Size in Bytes.
          * 
          * @return builder
          * 
@@ -474,7 +474,7 @@ public final class BackupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param backupStartTime The start time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
+         * @param backupStartTime (String) The start time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
          * 
          * @return builder
          * 
@@ -485,7 +485,7 @@ public final class BackupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param backupStartTime The start time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
+         * @param backupStartTime (String) The start time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
          * 
          * @return builder
          * 
@@ -495,7 +495,7 @@ public final class BackupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param backupType Backup Type. Valid values: `FullBackup`, `IncrementalBackup`.
+         * @param backupType (String) Backup Type. Valid values: `FullBackup`, `IncrementalBackup`.
          * 
          * @return builder
          * 
@@ -506,7 +506,7 @@ public final class BackupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param backupType Backup Type. Valid values: `FullBackup`, `IncrementalBackup`.
+         * @param backupType (String) Backup Type. Valid values: `FullBackup`, `IncrementalBackup`.
          * 
          * @return builder
          * 
@@ -537,7 +537,7 @@ public final class BackupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the resource. Valid values: `Success`, `Failed`.
+         * @param status (String) The status of the resource. Valid values: `Success`, `Failed`.
          * 
          * @return builder
          * 
@@ -548,7 +548,7 @@ public final class BackupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the resource. Valid values: `Success`, `Failed`.
+         * @param status (String) The status of the resource. Valid values: `Success`, `Failed`.
          * 
          * @return builder
          * 

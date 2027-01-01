@@ -337,16 +337,16 @@ namespace Pulumi.AliCloud.ExpressConnect
     public sealed class GetRouterVpcAssociationsResult
     {
         /// <summary>
-        /// The ID of the association between the Express Connect Router and the VPC.
+        /// (String) The ID of the association between the Express Connect Router and the VPC.
         /// </summary>
         public readonly string? AssociationId;
         public readonly string? AssociationRegionId;
         /// <summary>
-        /// A list of Vpc Associations. Each element contains the following attributes:
+        /// A list of Vpc Associations.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetRouterVpcAssociationsAssociationResult> Associations;
         /// <summary>
-        /// The ID of the Express Connect Router instance.
+        /// (String) The ID of the Express Connect Router instance.
         /// </summary>
         public readonly string EcrId;
         /// <summary>
@@ -356,11 +356,11 @@ namespace Pulumi.AliCloud.ExpressConnect
         public readonly ImmutableArray<string> Ids;
         public readonly string? OutputFile;
         /// <summary>
-        /// The status of the association.
+        /// (String) The status of the association.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// The ID of the VPC instance.
+        /// (String) The ID of the VPC instance.
         /// </summary>
         public readonly string? VpcId;
 

@@ -16,17 +16,17 @@ import java.util.Objects;
 @CustomType
 public final class GetApplicationsApplication {
     /**
-     * @return The ARN of the RAM role required when pulling images across accounts.
+     * @return (String) The ARN of the RAM role required when pulling images across accounts.
      * 
      */
     private String acrAssumeRoleArn;
     /**
-     * @return The ID of the ACR EE instance.
+     * @return (String) The ID of the ACR EE instance.
      * 
      */
     private String acrInstanceId;
     /**
-     * @return Application description information. No more than 1024 characters.
+     * @return (String) Application description information. No more than 1024 characters.
      * 
      */
     private String appDescription;
@@ -36,87 +36,87 @@ public final class GetApplicationsApplication {
      */
     private String appName;
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     private String applicationId;
     /**
-     * @return Mirror start command. The command must be an executable object in the container. For example: sleep. Setting this command will cause the original startup command of the mirror to become invalid.
+     * @return (String) Mirror start command. The command must be an executable object in the container. For example: sleep. Setting this command will cause the original startup command of the mirror to become invalid.
      * 
      */
     private String command;
     /**
-     * @return Mirror startup command parameters. The parameters required for the above start command. For example: 1d.
+     * @return (String) Mirror startup command parameters. The parameters required for the above start command. For example: 1d.
      * 
      */
     private String commandArgs;
     /**
-     * @return ConfigMap mount description.
+     * @return (String) ConfigMap mount description.
      * 
      */
     private String configMapMountDesc;
     /**
-     * @return The CPU required for each instance, in millicores, cannot be 0.
+     * @return (Int) The CPU required for each instance, in millicores, cannot be 0.
      * 
      */
     private Integer cpu;
     /**
-     * @return Indicates That the Application of the Creation Time.
+     * @return (String) Indicates That the Application of the Creation Time.
      * 
      */
     private String createTime;
     /**
-     * @return Custom host mapping in the container. For example: [{&#34;hostName&#34;:&#34;samplehost&#34;,&#34;ip&#34;:&#34;127.0.0.1&#34;}].
+     * @return (String) Custom host mapping in the container. For example: [{&#34;hostName&#34;:&#34;samplehost&#34;,&#34;ip&#34;:&#34;127.0.0.1&#34;}].
      * 
      */
     private String customHostAlias;
     /**
-     * @return The operating environment used by the Pandora application.
+     * @return (String) The operating environment used by the Pandora application.
      * 
      */
     private String edasContainerVersion;
     /**
-     * @return The virtual switch where the elastic network card of the application instance is located. The switch must be located in the aforementioned VPC. The switch also has a binding relationship with the SAE namespace. If it is left blank, the default is the vSwitch ID bound to the namespace.
+     * @return (String) The virtual switch where the elastic network card of the application instance is located. The switch must be located in the aforementioned VPC. The switch also has a binding relationship with the SAE namespace. If it is left blank, the default is the vSwitch ID bound to the namespace.
      * 
      */
     private String envs;
     /**
-     * @return The ID of the Application.
+     * @return (String) The ID of the Application.
      * 
      */
     private String id;
     /**
-     * @return Mirror address. Only Image type applications can configure the mirror address.
+     * @return (String) Mirror address. Only Image type applications can configure the mirror address.
      * 
      */
     private String imageUrl;
     /**
-     * @return The JAR package starts application parameters. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS &#34;$package_path&#34; $JarStartArgs.
+     * @return (String) The JAR package starts application parameters. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS &#34;$`packagePath`&#34; $JarStartArgs.
      * 
      */
     private String jarStartArgs;
     /**
-     * @return The JAR package starts the application option. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS &#34;$package_path&#34; $JarStartArgs.
+     * @return (String) The JAR package starts the application option. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS &#34;$`packagePath`&#34; $JarStartArgs.
      * 
      */
     private String jarStartOptions;
     /**
-     * @return The JDK version that the deployment package depends on. Image type applications are not supported.
+     * @return (String) The JDK version that the deployment package depends on. Image type applications are not supported.
      * 
      */
     private String jdk;
     /**
-     * @return Container health check. Containers that fail the health check will be shut down and restored. Currently, only the method of issuing commands in the container is supported.
+     * @return (String) Container health check. Containers that fail the health check will be shut down and restored. Currently, only the method of issuing commands in the container is supported.
      * 
      */
     private String liveness;
     /**
-     * @return The memory required for each instance, in MB, cannot be 0. One-to-one correspondence with CPU.
+     * @return (Int) The memory required for each instance, in MB, cannot be 0. One-to-one correspondence with CPU.
      * 
      */
     private Integer memory;
     /**
-     * @return The Minimum Available Instance. On the Change Had Promised during the Available Number of Instances to Be.
+     * @return (Int) The Minimum Available Instance. On the Change Had Promised during the Available Number of Instances to Be.
      * 
      */
     private Integer minReadyInstances;
@@ -126,7 +126,7 @@ public final class GetApplicationsApplication {
      */
     private List<GetApplicationsApplicationMountDesc> mountDescs;
     /**
-     * @return Mount point of NAS in application VPC.
+     * @return (String) Mount point of NAS in application VPC.
      * 
      */
     private String mountHost;
@@ -136,22 +136,22 @@ public final class GetApplicationsApplication {
      */
     private String namespaceId;
     /**
-     * @return ID of the mounted NAS, Must be in the same region as the cluster. It must have an available mount point creation quota, or its mount point must be on a switch in the VPC. If it is not filled in and the mountDescs field is present, a NAS will be automatically purchased and mounted on the switch in the VPC by default.
+     * @return (String) ID of the mounted NAS, Must be in the same region as the cluster. It must have an available mount point creation quota, or its mount point must be on a switch in the VPC. If it is not filled in and the mountDescs field is present, a NAS will be automatically purchased and mounted on the switch in the VPC by default.
      * 
      */
     private String nasId;
     /**
-     * @return OSS AccessKey ID.
+     * @return (String) OSS AccessKey ID.
      * 
      */
     private String ossAkId;
     /**
-     * @return OSS  AccessKey Secret.
+     * @return (String) OSS  AccessKey Secret.
      * 
      */
     private String ossAkSecret;
     /**
-     * @return OSS mount description information.
+     * @return (String) OSS mount description information.
      * 
      */
     private String ossMountDescs;
@@ -161,132 +161,148 @@ public final class GetApplicationsApplication {
      */
     private List<GetApplicationsApplicationOssMountDetail> ossMountDetails;
     /**
-     * @return Application package type. Support FatJar, War and Image.
+     * @return (String) Application package type. Support FatJar, War and Image.
      * 
      */
     private String packageType;
     /**
-     * @return Deployment package address. Only FatJar or War type applications can configure the deployment package address.
+     * @return (String) Deployment package address. Only FatJar or War type applications can configure the deployment package address.
      * 
      */
     private String packageUrl;
     /**
-     * @return The version number of the deployment package. Required when the Package Type is War and FatJar.
+     * @return (String) The version number of the deployment package. Required when the Package Type is War and FatJar.
      * 
      */
     private String packageVersion;
     /**
-     * @return The PHP application monitors the mount path, and you need to ensure that the PHP server will load the configuration file of this path. You don&#39;t need to pay attention to the configuration content, SAE will automatically render the correct configuration file.
+     * @return (String) The PHP application monitors the mount path, and you need to ensure that the PHP server will load the configuration file of this path. You don&#39;t need to pay attention to the configuration content, SAE will automatically render the correct configuration file.
      * 
      */
     private String phpArmsConfigLocation;
     /**
-     * @return PHP configuration file content.
+     * @return (String) PHP configuration file content.
      * 
      */
     private String phpConfig;
     /**
-     * @return PHP application startup configuration mount path, you need to ensure that the PHP server will start using this configuration file.
+     * @return (String) PHP application startup configuration mount path, you need to ensure that the PHP server will start using this configuration file.
      * 
      */
     private String phpConfigLocation;
     /**
-     * @return Execute the script after startup, the format is like: {&#34;exec&#34;:{&#34;command&#34;:[&#34;cat&#34;,&#34;/etc/group&#34;]}}.
+     * @return (String) Execute the script after startup, the format is like: {&#34;exec&#34;:{&#34;command&#34;:[&#34;cat&#34;,&#34;/etc/group&#34;]}}.
      * 
      */
     private String postStart;
     /**
-     * @return Execute the script before stopping, the format is like: {&#34;exec&#34;:{&#34;command&#34;:[&#34;cat&#34;,&#34;/etc/group&#34;]}}.
+     * @return (String) Execute the script before stopping, the format is like: {&#34;exec&#34;:{&#34;command&#34;:[&#34;cat&#34;,&#34;/etc/group&#34;]}}.
      * 
      */
     private String preStop;
     /**
-     * @return Application startup status checks, containers that fail multiple health checks will be shut down and restarted. Containers that do not pass the health check will not receive SLB traffic. For example: {&#34;exec&#34;:{&#34;command&#34;:[&#34;sh&#34;,&#34;-c&#34;,&#34;cat /home/admin/start.sh&#34;]},&#34;initialDelaySeconds&#34;:30,&#34;periodSeconds&#34;:30,&#34;timeoutSeconds &#34;:2}.
+     * @return (String) Application startup status checks, containers that fail multiple health checks will be shut down and restarted. Containers that do not pass the health check will not receive SLB traffic. For example: {&#34;exec&#34;:{&#34;command&#34;:[&#34;sh&#34;,&#34;-c&#34;,&#34;cat /home/admin/start.sh&#34;]},&#34;initialDelaySeconds&#34;:30,&#34;periodSeconds&#34;:30,&#34;timeoutSeconds &#34;:2}.
      * 
      */
     private String readiness;
+    /**
+     * @return (String) The region ID.
+     * 
+     */
     private String regionId;
     /**
-     * @return Initial number of instances.
+     * @return (Int) Initial number of instances.
      * 
      */
     private Integer replicas;
+    /**
+     * @return (String) The repo name.
+     * 
+     */
     private String repoName;
+    /**
+     * @return (String) The repo namespace.
+     * 
+     */
     private String repoNamespace;
+    /**
+     * @return (String) The repo origin type.
+     * 
+     */
     private String repoOriginType;
     /**
-     * @return Security group ID.
+     * @return (String) Security group ID.
      * 
      */
     private String securityGroupId;
     /**
-     * @return SLS  configuration.
+     * @return (String) SLS  configuration.
      * 
      */
     private String slsConfigs;
     /**
-     * @return The status of the resource.
+     * @return The status of the resource. Valid values: `RUNNING`, `STOPPED`,`UNKNOWN`.
      * 
      */
     private String status;
     /**
-     * @return A mapping of tags to assign to the resource.
+     * @return (Map) A mapping of tags to assign to the resource.
      * 
      */
     private Map<String,String> tags;
     /**
-     * @return Graceful offline timeout, the default is 30, the unit is seconds. The value range is 1~60.
+     * @return (Int) Graceful offline timeout, the default is 30, the unit is seconds. The value range is 1~60.
      * 
      */
     private Integer terminationGracePeriodSeconds;
     /**
-     * @return Time zone, the default value is Asia/Shanghai.
+     * @return (String) Time zone, the default value is Asia/Shanghai.
      * 
      */
     private String timezone;
     /**
-     * @return Tomcat file configuration, set to &#34;&#34; or &#34;{}&#34; means to delete the configuration:  useDefaultConfig: Whether to use a custom configuration, if it is true, it means that the custom configuration is not used; if it is false, it means that the custom configuration is used. If you do not use custom configuration, the following parameter configuration will not take effect.  contextInputType: Select the access path of the application.  war: No need to fill in the custom path, the access path of the application is the WAR package name. root: No need to fill in the custom path, the access path of the application is /. custom: You need to fill in the custom path in the custom path below. contextPath: custom path, this parameter only needs to be configured when the contextInputType type is custom.  httpPort: The port range is 1024~65535. Ports less than 1024 need Root permission to operate. Because the container is configured with Admin permissions, please fill in a port greater than 1024. If not configured, the default is 8080. maxThreads: Configure the number of connections in the connection pool, the default size is 400. uriEncoding: Tomcat encoding format, including UTF-8, ISO-8859-1, GBK and GB2312. If not set, the default is ISO-8859-1. useBodyEncoding: Whether to use BodyEncoding for URL.
+     * @return (String) Tomcat file configuration, set to &#34;&#34; or &#34;{}&#34; means to delete the configuration:  useDefaultConfig: Whether to use a custom configuration, if it is true, it means that the custom configuration is not used; if it is false, it means that the custom configuration is used. If you do not use custom configuration, the following parameter configuration will not take effect.  contextInputType: Select the access path of the application.  war: No need to fill in the custom path, the access path of the application is the WAR package name. root: No need to fill in the custom path, the access path of the application is /. custom: You need to fill in the custom path in the custom path below. contextPath: custom path, this parameter only needs to be configured when the contextInputType type is custom.  httpPort: The port range is 1024~65535. Ports less than 1024 need Root permission to operate. Because the container is configured with Admin permissions, please fill in a port greater than 1024. If not configured, the default is 8080. maxThreads: Configure the number of connections in the connection pool, the default size is 400. uriEncoding: Tomcat encoding format, including UTF-8, ISO-8859-1, GBK and GB2312. If not set, the default is ISO-8859-1. useBodyEncoding: Whether to use BodyEncoding for URL.
      * 
      */
     private String tomcatConfig;
     /**
-     * @return The VPC corresponding to the SAE namespace. In SAE, a namespace can only correspond to one VPC and cannot be modified. Creating a SAE application in the namespace for the first time will form a binding relationship. Multiple namespaces can correspond to a VPC. If you leave it blank, it will default to the VPC ID bound to the namespace.
+     * @return (String) The VPC corresponding to the SAE namespace. In SAE, a namespace can only correspond to one VPC and cannot be modified. Creating a SAE application in the namespace for the first time will form a binding relationship. Multiple namespaces can correspond to a VPC. If you leave it blank, the VPC ID bound to the namespace is used.
      * 
      */
     private String vpcId;
     /**
-     * @return The vswitch id.
+     * @return (String) The vswitch id.
      * 
      */
     private String vswitchId;
     /**
-     * @return WAR package launch application option. Application default startup command: java $JAVA_OPTS $CATALINA_OPTS [-Options] org.apache.catalina.startup.Bootstrap &#34;${@literal @}&#34; start.
+     * @return (String) WAR package launch application option. Application default startup command: java $JAVA_OPTS $CATALINA_OPTS [-Options] org.apache.catalina.startup.Bootstrap &#34;${@literal @}&#34; start.
      * 
      */
     private String warStartOptions;
     /**
-     * @return The version of tomcat that the deployment package depends on. Image type applications are not supported.
+     * @return (String) The version of tomcat that the deployment package depends on. Image type applications are not supported.
      * 
      */
     private String webContainer;
 
     private GetApplicationsApplication() {}
     /**
-     * @return The ARN of the RAM role required when pulling images across accounts.
+     * @return (String) The ARN of the RAM role required when pulling images across accounts.
      * 
      */
     public String acrAssumeRoleArn() {
         return this.acrAssumeRoleArn;
     }
     /**
-     * @return The ID of the ACR EE instance.
+     * @return (String) The ID of the ACR EE instance.
      * 
      */
     public String acrInstanceId() {
         return this.acrInstanceId;
     }
     /**
-     * @return Application description information. No more than 1024 characters.
+     * @return (String) Application description information. No more than 1024 characters.
      * 
      */
     public String appDescription() {
@@ -300,119 +316,119 @@ public final class GetApplicationsApplication {
         return this.appName;
     }
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public String applicationId() {
         return this.applicationId;
     }
     /**
-     * @return Mirror start command. The command must be an executable object in the container. For example: sleep. Setting this command will cause the original startup command of the mirror to become invalid.
+     * @return (String) Mirror start command. The command must be an executable object in the container. For example: sleep. Setting this command will cause the original startup command of the mirror to become invalid.
      * 
      */
     public String command() {
         return this.command;
     }
     /**
-     * @return Mirror startup command parameters. The parameters required for the above start command. For example: 1d.
+     * @return (String) Mirror startup command parameters. The parameters required for the above start command. For example: 1d.
      * 
      */
     public String commandArgs() {
         return this.commandArgs;
     }
     /**
-     * @return ConfigMap mount description.
+     * @return (String) ConfigMap mount description.
      * 
      */
     public String configMapMountDesc() {
         return this.configMapMountDesc;
     }
     /**
-     * @return The CPU required for each instance, in millicores, cannot be 0.
+     * @return (Int) The CPU required for each instance, in millicores, cannot be 0.
      * 
      */
     public Integer cpu() {
         return this.cpu;
     }
     /**
-     * @return Indicates That the Application of the Creation Time.
+     * @return (String) Indicates That the Application of the Creation Time.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return Custom host mapping in the container. For example: [{&#34;hostName&#34;:&#34;samplehost&#34;,&#34;ip&#34;:&#34;127.0.0.1&#34;}].
+     * @return (String) Custom host mapping in the container. For example: [{&#34;hostName&#34;:&#34;samplehost&#34;,&#34;ip&#34;:&#34;127.0.0.1&#34;}].
      * 
      */
     public String customHostAlias() {
         return this.customHostAlias;
     }
     /**
-     * @return The operating environment used by the Pandora application.
+     * @return (String) The operating environment used by the Pandora application.
      * 
      */
     public String edasContainerVersion() {
         return this.edasContainerVersion;
     }
     /**
-     * @return The virtual switch where the elastic network card of the application instance is located. The switch must be located in the aforementioned VPC. The switch also has a binding relationship with the SAE namespace. If it is left blank, the default is the vSwitch ID bound to the namespace.
+     * @return (String) The virtual switch where the elastic network card of the application instance is located. The switch must be located in the aforementioned VPC. The switch also has a binding relationship with the SAE namespace. If it is left blank, the default is the vSwitch ID bound to the namespace.
      * 
      */
     public String envs() {
         return this.envs;
     }
     /**
-     * @return The ID of the Application.
+     * @return (String) The ID of the Application.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Mirror address. Only Image type applications can configure the mirror address.
+     * @return (String) Mirror address. Only Image type applications can configure the mirror address.
      * 
      */
     public String imageUrl() {
         return this.imageUrl;
     }
     /**
-     * @return The JAR package starts application parameters. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS &#34;$package_path&#34; $JarStartArgs.
+     * @return (String) The JAR package starts application parameters. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS &#34;$`packagePath`&#34; $JarStartArgs.
      * 
      */
     public String jarStartArgs() {
         return this.jarStartArgs;
     }
     /**
-     * @return The JAR package starts the application option. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS &#34;$package_path&#34; $JarStartArgs.
+     * @return (String) The JAR package starts the application option. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS &#34;$`packagePath`&#34; $JarStartArgs.
      * 
      */
     public String jarStartOptions() {
         return this.jarStartOptions;
     }
     /**
-     * @return The JDK version that the deployment package depends on. Image type applications are not supported.
+     * @return (String) The JDK version that the deployment package depends on. Image type applications are not supported.
      * 
      */
     public String jdk() {
         return this.jdk;
     }
     /**
-     * @return Container health check. Containers that fail the health check will be shut down and restored. Currently, only the method of issuing commands in the container is supported.
+     * @return (String) Container health check. Containers that fail the health check will be shut down and restored. Currently, only the method of issuing commands in the container is supported.
      * 
      */
     public String liveness() {
         return this.liveness;
     }
     /**
-     * @return The memory required for each instance, in MB, cannot be 0. One-to-one correspondence with CPU.
+     * @return (Int) The memory required for each instance, in MB, cannot be 0. One-to-one correspondence with CPU.
      * 
      */
     public Integer memory() {
         return this.memory;
     }
     /**
-     * @return The Minimum Available Instance. On the Change Had Promised during the Available Number of Instances to Be.
+     * @return (Int) The Minimum Available Instance. On the Change Had Promised during the Available Number of Instances to Be.
      * 
      */
     public Integer minReadyInstances() {
@@ -426,7 +442,7 @@ public final class GetApplicationsApplication {
         return this.mountDescs;
     }
     /**
-     * @return Mount point of NAS in application VPC.
+     * @return (String) Mount point of NAS in application VPC.
      * 
      */
     public String mountHost() {
@@ -440,28 +456,28 @@ public final class GetApplicationsApplication {
         return this.namespaceId;
     }
     /**
-     * @return ID of the mounted NAS, Must be in the same region as the cluster. It must have an available mount point creation quota, or its mount point must be on a switch in the VPC. If it is not filled in and the mountDescs field is present, a NAS will be automatically purchased and mounted on the switch in the VPC by default.
+     * @return (String) ID of the mounted NAS, Must be in the same region as the cluster. It must have an available mount point creation quota, or its mount point must be on a switch in the VPC. If it is not filled in and the mountDescs field is present, a NAS will be automatically purchased and mounted on the switch in the VPC by default.
      * 
      */
     public String nasId() {
         return this.nasId;
     }
     /**
-     * @return OSS AccessKey ID.
+     * @return (String) OSS AccessKey ID.
      * 
      */
     public String ossAkId() {
         return this.ossAkId;
     }
     /**
-     * @return OSS  AccessKey Secret.
+     * @return (String) OSS  AccessKey Secret.
      * 
      */
     public String ossAkSecret() {
         return this.ossAkSecret;
     }
     /**
-     * @return OSS mount description information.
+     * @return (String) OSS mount description information.
      * 
      */
     public String ossMountDescs() {
@@ -475,159 +491,175 @@ public final class GetApplicationsApplication {
         return this.ossMountDetails;
     }
     /**
-     * @return Application package type. Support FatJar, War and Image.
+     * @return (String) Application package type. Support FatJar, War and Image.
      * 
      */
     public String packageType() {
         return this.packageType;
     }
     /**
-     * @return Deployment package address. Only FatJar or War type applications can configure the deployment package address.
+     * @return (String) Deployment package address. Only FatJar or War type applications can configure the deployment package address.
      * 
      */
     public String packageUrl() {
         return this.packageUrl;
     }
     /**
-     * @return The version number of the deployment package. Required when the Package Type is War and FatJar.
+     * @return (String) The version number of the deployment package. Required when the Package Type is War and FatJar.
      * 
      */
     public String packageVersion() {
         return this.packageVersion;
     }
     /**
-     * @return The PHP application monitors the mount path, and you need to ensure that the PHP server will load the configuration file of this path. You don&#39;t need to pay attention to the configuration content, SAE will automatically render the correct configuration file.
+     * @return (String) The PHP application monitors the mount path, and you need to ensure that the PHP server will load the configuration file of this path. You don&#39;t need to pay attention to the configuration content, SAE will automatically render the correct configuration file.
      * 
      */
     public String phpArmsConfigLocation() {
         return this.phpArmsConfigLocation;
     }
     /**
-     * @return PHP configuration file content.
+     * @return (String) PHP configuration file content.
      * 
      */
     public String phpConfig() {
         return this.phpConfig;
     }
     /**
-     * @return PHP application startup configuration mount path, you need to ensure that the PHP server will start using this configuration file.
+     * @return (String) PHP application startup configuration mount path, you need to ensure that the PHP server will start using this configuration file.
      * 
      */
     public String phpConfigLocation() {
         return this.phpConfigLocation;
     }
     /**
-     * @return Execute the script after startup, the format is like: {&#34;exec&#34;:{&#34;command&#34;:[&#34;cat&#34;,&#34;/etc/group&#34;]}}.
+     * @return (String) Execute the script after startup, the format is like: {&#34;exec&#34;:{&#34;command&#34;:[&#34;cat&#34;,&#34;/etc/group&#34;]}}.
      * 
      */
     public String postStart() {
         return this.postStart;
     }
     /**
-     * @return Execute the script before stopping, the format is like: {&#34;exec&#34;:{&#34;command&#34;:[&#34;cat&#34;,&#34;/etc/group&#34;]}}.
+     * @return (String) Execute the script before stopping, the format is like: {&#34;exec&#34;:{&#34;command&#34;:[&#34;cat&#34;,&#34;/etc/group&#34;]}}.
      * 
      */
     public String preStop() {
         return this.preStop;
     }
     /**
-     * @return Application startup status checks, containers that fail multiple health checks will be shut down and restarted. Containers that do not pass the health check will not receive SLB traffic. For example: {&#34;exec&#34;:{&#34;command&#34;:[&#34;sh&#34;,&#34;-c&#34;,&#34;cat /home/admin/start.sh&#34;]},&#34;initialDelaySeconds&#34;:30,&#34;periodSeconds&#34;:30,&#34;timeoutSeconds &#34;:2}.
+     * @return (String) Application startup status checks, containers that fail multiple health checks will be shut down and restarted. Containers that do not pass the health check will not receive SLB traffic. For example: {&#34;exec&#34;:{&#34;command&#34;:[&#34;sh&#34;,&#34;-c&#34;,&#34;cat /home/admin/start.sh&#34;]},&#34;initialDelaySeconds&#34;:30,&#34;periodSeconds&#34;:30,&#34;timeoutSeconds &#34;:2}.
      * 
      */
     public String readiness() {
         return this.readiness;
     }
+    /**
+     * @return (String) The region ID.
+     * 
+     */
     public String regionId() {
         return this.regionId;
     }
     /**
-     * @return Initial number of instances.
+     * @return (Int) Initial number of instances.
      * 
      */
     public Integer replicas() {
         return this.replicas;
     }
+    /**
+     * @return (String) The repo name.
+     * 
+     */
     public String repoName() {
         return this.repoName;
     }
+    /**
+     * @return (String) The repo namespace.
+     * 
+     */
     public String repoNamespace() {
         return this.repoNamespace;
     }
+    /**
+     * @return (String) The repo origin type.
+     * 
+     */
     public String repoOriginType() {
         return this.repoOriginType;
     }
     /**
-     * @return Security group ID.
+     * @return (String) Security group ID.
      * 
      */
     public String securityGroupId() {
         return this.securityGroupId;
     }
     /**
-     * @return SLS  configuration.
+     * @return (String) SLS  configuration.
      * 
      */
     public String slsConfigs() {
         return this.slsConfigs;
     }
     /**
-     * @return The status of the resource.
+     * @return The status of the resource. Valid values: `RUNNING`, `STOPPED`,`UNKNOWN`.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return A mapping of tags to assign to the resource.
+     * @return (Map) A mapping of tags to assign to the resource.
      * 
      */
     public Map<String,String> tags() {
         return this.tags;
     }
     /**
-     * @return Graceful offline timeout, the default is 30, the unit is seconds. The value range is 1~60.
+     * @return (Int) Graceful offline timeout, the default is 30, the unit is seconds. The value range is 1~60.
      * 
      */
     public Integer terminationGracePeriodSeconds() {
         return this.terminationGracePeriodSeconds;
     }
     /**
-     * @return Time zone, the default value is Asia/Shanghai.
+     * @return (String) Time zone, the default value is Asia/Shanghai.
      * 
      */
     public String timezone() {
         return this.timezone;
     }
     /**
-     * @return Tomcat file configuration, set to &#34;&#34; or &#34;{}&#34; means to delete the configuration:  useDefaultConfig: Whether to use a custom configuration, if it is true, it means that the custom configuration is not used; if it is false, it means that the custom configuration is used. If you do not use custom configuration, the following parameter configuration will not take effect.  contextInputType: Select the access path of the application.  war: No need to fill in the custom path, the access path of the application is the WAR package name. root: No need to fill in the custom path, the access path of the application is /. custom: You need to fill in the custom path in the custom path below. contextPath: custom path, this parameter only needs to be configured when the contextInputType type is custom.  httpPort: The port range is 1024~65535. Ports less than 1024 need Root permission to operate. Because the container is configured with Admin permissions, please fill in a port greater than 1024. If not configured, the default is 8080. maxThreads: Configure the number of connections in the connection pool, the default size is 400. uriEncoding: Tomcat encoding format, including UTF-8, ISO-8859-1, GBK and GB2312. If not set, the default is ISO-8859-1. useBodyEncoding: Whether to use BodyEncoding for URL.
+     * @return (String) Tomcat file configuration, set to &#34;&#34; or &#34;{}&#34; means to delete the configuration:  useDefaultConfig: Whether to use a custom configuration, if it is true, it means that the custom configuration is not used; if it is false, it means that the custom configuration is used. If you do not use custom configuration, the following parameter configuration will not take effect.  contextInputType: Select the access path of the application.  war: No need to fill in the custom path, the access path of the application is the WAR package name. root: No need to fill in the custom path, the access path of the application is /. custom: You need to fill in the custom path in the custom path below. contextPath: custom path, this parameter only needs to be configured when the contextInputType type is custom.  httpPort: The port range is 1024~65535. Ports less than 1024 need Root permission to operate. Because the container is configured with Admin permissions, please fill in a port greater than 1024. If not configured, the default is 8080. maxThreads: Configure the number of connections in the connection pool, the default size is 400. uriEncoding: Tomcat encoding format, including UTF-8, ISO-8859-1, GBK and GB2312. If not set, the default is ISO-8859-1. useBodyEncoding: Whether to use BodyEncoding for URL.
      * 
      */
     public String tomcatConfig() {
         return this.tomcatConfig;
     }
     /**
-     * @return The VPC corresponding to the SAE namespace. In SAE, a namespace can only correspond to one VPC and cannot be modified. Creating a SAE application in the namespace for the first time will form a binding relationship. Multiple namespaces can correspond to a VPC. If you leave it blank, it will default to the VPC ID bound to the namespace.
+     * @return (String) The VPC corresponding to the SAE namespace. In SAE, a namespace can only correspond to one VPC and cannot be modified. Creating a SAE application in the namespace for the first time will form a binding relationship. Multiple namespaces can correspond to a VPC. If you leave it blank, the VPC ID bound to the namespace is used.
      * 
      */
     public String vpcId() {
         return this.vpcId;
     }
     /**
-     * @return The vswitch id.
+     * @return (String) The vswitch id.
      * 
      */
     public String vswitchId() {
         return this.vswitchId;
     }
     /**
-     * @return WAR package launch application option. Application default startup command: java $JAVA_OPTS $CATALINA_OPTS [-Options] org.apache.catalina.startup.Bootstrap &#34;${@literal @}&#34; start.
+     * @return (String) WAR package launch application option. Application default startup command: java $JAVA_OPTS $CATALINA_OPTS [-Options] org.apache.catalina.startup.Bootstrap &#34;${@literal @}&#34; start.
      * 
      */
     public String warStartOptions() {
         return this.warStartOptions;
     }
     /**
-     * @return The version of tomcat that the deployment package depends on. Image type applications are not supported.
+     * @return (String) The version of tomcat that the deployment package depends on. Image type applications are not supported.
      * 
      */
     public String webContainer() {

@@ -12,86 +12,86 @@ import java.util.Objects;
 @CustomType
 public final class GetContainerGroupsGroupEvent {
     /**
-     * @return The number of events.
+     * @return (Int) The number of events.
      * 
      */
     private Integer count;
     /**
-     * @return The time when the event started.
+     * @return (String) The time when the event started.
      * 
      */
     private String firstTimestamp;
     /**
-     * @return The time when the event ended.
+     * @return (String) The time when the event ended.
      * 
      */
     private String lastTimestamp;
     /**
-     * @return The content of the event.
+     * @return (String) The content of the event.
      * 
      */
     private String message;
     /**
-     * @return The name of the object to which the event belongs.
+     * @return (String) The name of the volume.
      * 
      */
     private String name;
     /**
-     * @return The name of the event.
+     * @return (String) The name of the event.
      * 
      */
     private String reason;
     /**
-     * @return The type of the event. Valid values: Normal and Warning.
+     * @return (String) The type of the volume. Currently, the following types of volumes are supported: EmptyDirVolume, NFSVolume, ConfigFileVolume, and FlexVolume.
      * 
      */
     private String type;
 
     private GetContainerGroupsGroupEvent() {}
     /**
-     * @return The number of events.
+     * @return (Int) The number of events.
      * 
      */
     public Integer count() {
         return this.count;
     }
     /**
-     * @return The time when the event started.
+     * @return (String) The time when the event started.
      * 
      */
     public String firstTimestamp() {
         return this.firstTimestamp;
     }
     /**
-     * @return The time when the event ended.
+     * @return (String) The time when the event ended.
      * 
      */
     public String lastTimestamp() {
         return this.lastTimestamp;
     }
     /**
-     * @return The content of the event.
+     * @return (String) The content of the event.
      * 
      */
     public String message() {
         return this.message;
     }
     /**
-     * @return The name of the object to which the event belongs.
+     * @return (String) The name of the volume.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return The name of the event.
+     * @return (String) The name of the event.
      * 
      */
     public String reason() {
         return this.reason;
     }
     /**
-     * @return The type of the event. Valid values: Normal and Warning.
+     * @return (String) The type of the volume. Currently, the following types of volumes are supported: EmptyDirVolume, NFSVolume, ConfigFileVolume, and FlexVolume.
      * 
      */
     public String type() {

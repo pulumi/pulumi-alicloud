@@ -99,7 +99,7 @@ export class ApiDestination extends pulumi.CustomResource {
      */
     declare public readonly connectionName: pulumi.Output<string>;
     /**
-     * The creation time of the Api Destination.
+     * (Int) The creation time of the Api Destination.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<number>;
     /**
@@ -164,7 +164,7 @@ export interface ApiDestinationState {
      */
     connectionName?: pulumi.Input<string | undefined>;
     /**
-     * The creation time of the Api Destination.
+     * (Int) The creation time of the Api Destination.
      */
     createTime?: pulumi.Input<number | undefined>;
     /**

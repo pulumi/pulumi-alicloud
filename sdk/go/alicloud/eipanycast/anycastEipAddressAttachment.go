@@ -108,7 +108,7 @@ import (
 //
 // # Multiple Usage
 //
-// > **NOTE:**  Anycast EIP supports binding cloud resource instances in multiple regions. Only one cloud resource instance is supported as the default origin station, and the rest are normal origin stations. When no access point is specified or an access point is added, the access request is forwarded to the default origin by default.  If you are bound for the first time, the Default value of the binding mode is **Default * *. /li> li> If you are not binding for the first time, you can set the binding mode to **Default**, and the new Default origin will take effect. The original Default origin will be changed to a common origin.
+// > **NOTE:**  Anycast EIP supports binding cloud resource instances in multiple regions. Only one cloud resource instance is supported as the default origin station, and the rest are normal origin stations. When no access point is specified or an access point is added, the access request is forwarded to the default origin by default.  If you are bound for the first time, the Default value of the binding mode is **Default**. /li> li> If you are not binding for the first time, you can set the binding mode to **Default**, and the new Default origin will take effect. The original Default origin will be changed to a common origin.
 //
 // ```go
 // package main
@@ -295,24 +295,24 @@ type AnycastEipAddressAttachment struct {
 	// The ID of the Anycast EIP instance.
 	AnycastId pulumi.StringOutput `pulumi:"anycastId"`
 	// Binding mode, value:
-	// - **Default**: The Default mode. The cloud resource instance to be bound is set as the Default origin.
-	// - **Normal**: In Normal mode, the cloud resource instance to be bound is set to the common source station.
+	// - `Default`: The Default mode. The cloud resource instance to be bound is set as the Default origin.
+	// - `Normal`: In Normal mode, the cloud resource instance to be bound is set to the common source station.
 	AssociationMode pulumi.StringOutput `pulumi:"associationMode"`
 	// The ID of the cloud resource instance to be bound.
 	BindInstanceId pulumi.StringOutput `pulumi:"bindInstanceId"`
 	// The region ID of the cloud resource instance to be bound.You can only bind cloud resource instances in some regions. You can call the describeanystserverregions operation to obtain the region ID of the cloud resource instances that can be bound.
 	BindInstanceRegionId pulumi.StringOutput `pulumi:"bindInstanceRegionId"`
 	// The type of the cloud resource instance to be bound. Value:
-	// - **SlbInstance**: a private network SLB instance.
-	// - **NetworkInterface**: ENI.
+	// - `SlbInstance`: a private network SLB instance.
+	// - `NetworkInterface`: ENI.
 	BindInstanceType pulumi.StringOutput `pulumi:"bindInstanceType"`
-	// Binding time.Time is expressed according to ISO8601 standard and UTC time is used. The format is: 'YYYY-MM-DDThh:mm:ssZ'.
+	// (String) Binding time.Time is expressed according to ISO8601 standard and UTC time is used. The format is: 'YYYY-MM-DDThh:mm:ssZ'.
 	BindTime pulumi.StringOutput `pulumi:"bindTime"`
 	// The access point information of the associated access area when the cloud resource instance is bound.If you are binding for the first time, this parameter does not need to be configured, and the system automatically associates all access areas. See `popLocations` below.
 	PopLocations AnycastEipAddressAttachmentPopLocationArrayOutput `pulumi:"popLocations"`
 	// The secondary private IP address of the elastic network card to be bound.This parameter takes effect only when **BindInstanceType** is set to **NetworkInterface. When you do not enter, this parameter is the primary private IP of the ENI by default.
 	PrivateIpAddress pulumi.StringPtrOutput `pulumi:"privateIpAddress"`
-	// The status of the bound cloud resource instance. Value:BINDING: BINDING.Bound: Bound.UNBINDING: UNBINDING.DELETED: DELETED.MODIFYING: being modified.
+	// (String) The status of the bound cloud resource instance. Value:BINDING: BINDING.Bound: Bound.UNBINDING: UNBINDING.DELETED: DELETED.MODIFYING: being modified.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -361,24 +361,24 @@ type anycastEipAddressAttachmentState struct {
 	// The ID of the Anycast EIP instance.
 	AnycastId *string `pulumi:"anycastId"`
 	// Binding mode, value:
-	// - **Default**: The Default mode. The cloud resource instance to be bound is set as the Default origin.
-	// - **Normal**: In Normal mode, the cloud resource instance to be bound is set to the common source station.
+	// - `Default`: The Default mode. The cloud resource instance to be bound is set as the Default origin.
+	// - `Normal`: In Normal mode, the cloud resource instance to be bound is set to the common source station.
 	AssociationMode *string `pulumi:"associationMode"`
 	// The ID of the cloud resource instance to be bound.
 	BindInstanceId *string `pulumi:"bindInstanceId"`
 	// The region ID of the cloud resource instance to be bound.You can only bind cloud resource instances in some regions. You can call the describeanystserverregions operation to obtain the region ID of the cloud resource instances that can be bound.
 	BindInstanceRegionId *string `pulumi:"bindInstanceRegionId"`
 	// The type of the cloud resource instance to be bound. Value:
-	// - **SlbInstance**: a private network SLB instance.
-	// - **NetworkInterface**: ENI.
+	// - `SlbInstance`: a private network SLB instance.
+	// - `NetworkInterface`: ENI.
 	BindInstanceType *string `pulumi:"bindInstanceType"`
-	// Binding time.Time is expressed according to ISO8601 standard and UTC time is used. The format is: 'YYYY-MM-DDThh:mm:ssZ'.
+	// (String) Binding time.Time is expressed according to ISO8601 standard and UTC time is used. The format is: 'YYYY-MM-DDThh:mm:ssZ'.
 	BindTime *string `pulumi:"bindTime"`
 	// The access point information of the associated access area when the cloud resource instance is bound.If you are binding for the first time, this parameter does not need to be configured, and the system automatically associates all access areas. See `popLocations` below.
 	PopLocations []AnycastEipAddressAttachmentPopLocation `pulumi:"popLocations"`
 	// The secondary private IP address of the elastic network card to be bound.This parameter takes effect only when **BindInstanceType** is set to **NetworkInterface. When you do not enter, this parameter is the primary private IP of the ENI by default.
 	PrivateIpAddress *string `pulumi:"privateIpAddress"`
-	// The status of the bound cloud resource instance. Value:BINDING: BINDING.Bound: Bound.UNBINDING: UNBINDING.DELETED: DELETED.MODIFYING: being modified.
+	// (String) The status of the bound cloud resource instance. Value:BINDING: BINDING.Bound: Bound.UNBINDING: UNBINDING.DELETED: DELETED.MODIFYING: being modified.
 	Status *string `pulumi:"status"`
 }
 
@@ -386,24 +386,24 @@ type AnycastEipAddressAttachmentState struct {
 	// The ID of the Anycast EIP instance.
 	AnycastId pulumi.StringPtrInput
 	// Binding mode, value:
-	// - **Default**: The Default mode. The cloud resource instance to be bound is set as the Default origin.
-	// - **Normal**: In Normal mode, the cloud resource instance to be bound is set to the common source station.
+	// - `Default`: The Default mode. The cloud resource instance to be bound is set as the Default origin.
+	// - `Normal`: In Normal mode, the cloud resource instance to be bound is set to the common source station.
 	AssociationMode pulumi.StringPtrInput
 	// The ID of the cloud resource instance to be bound.
 	BindInstanceId pulumi.StringPtrInput
 	// The region ID of the cloud resource instance to be bound.You can only bind cloud resource instances in some regions. You can call the describeanystserverregions operation to obtain the region ID of the cloud resource instances that can be bound.
 	BindInstanceRegionId pulumi.StringPtrInput
 	// The type of the cloud resource instance to be bound. Value:
-	// - **SlbInstance**: a private network SLB instance.
-	// - **NetworkInterface**: ENI.
+	// - `SlbInstance`: a private network SLB instance.
+	// - `NetworkInterface`: ENI.
 	BindInstanceType pulumi.StringPtrInput
-	// Binding time.Time is expressed according to ISO8601 standard and UTC time is used. The format is: 'YYYY-MM-DDThh:mm:ssZ'.
+	// (String) Binding time.Time is expressed according to ISO8601 standard and UTC time is used. The format is: 'YYYY-MM-DDThh:mm:ssZ'.
 	BindTime pulumi.StringPtrInput
 	// The access point information of the associated access area when the cloud resource instance is bound.If you are binding for the first time, this parameter does not need to be configured, and the system automatically associates all access areas. See `popLocations` below.
 	PopLocations AnycastEipAddressAttachmentPopLocationArrayInput
 	// The secondary private IP address of the elastic network card to be bound.This parameter takes effect only when **BindInstanceType** is set to **NetworkInterface. When you do not enter, this parameter is the primary private IP of the ENI by default.
 	PrivateIpAddress pulumi.StringPtrInput
-	// The status of the bound cloud resource instance. Value:BINDING: BINDING.Bound: Bound.UNBINDING: UNBINDING.DELETED: DELETED.MODIFYING: being modified.
+	// (String) The status of the bound cloud resource instance. Value:BINDING: BINDING.Bound: Bound.UNBINDING: UNBINDING.DELETED: DELETED.MODIFYING: being modified.
 	Status pulumi.StringPtrInput
 }
 
@@ -421,16 +421,16 @@ type anycastEipAddressAttachmentArgs struct {
 	// The ID of the Anycast EIP instance.
 	AnycastId string `pulumi:"anycastId"`
 	// Binding mode, value:
-	// - **Default**: The Default mode. The cloud resource instance to be bound is set as the Default origin.
-	// - **Normal**: In Normal mode, the cloud resource instance to be bound is set to the common source station.
+	// - `Default`: The Default mode. The cloud resource instance to be bound is set as the Default origin.
+	// - `Normal`: In Normal mode, the cloud resource instance to be bound is set to the common source station.
 	AssociationMode *string `pulumi:"associationMode"`
 	// The ID of the cloud resource instance to be bound.
 	BindInstanceId string `pulumi:"bindInstanceId"`
 	// The region ID of the cloud resource instance to be bound.You can only bind cloud resource instances in some regions. You can call the describeanystserverregions operation to obtain the region ID of the cloud resource instances that can be bound.
 	BindInstanceRegionId string `pulumi:"bindInstanceRegionId"`
 	// The type of the cloud resource instance to be bound. Value:
-	// - **SlbInstance**: a private network SLB instance.
-	// - **NetworkInterface**: ENI.
+	// - `SlbInstance`: a private network SLB instance.
+	// - `NetworkInterface`: ENI.
 	BindInstanceType string `pulumi:"bindInstanceType"`
 	// The access point information of the associated access area when the cloud resource instance is bound.If you are binding for the first time, this parameter does not need to be configured, and the system automatically associates all access areas. See `popLocations` below.
 	PopLocations []AnycastEipAddressAttachmentPopLocation `pulumi:"popLocations"`
@@ -443,16 +443,16 @@ type AnycastEipAddressAttachmentArgs struct {
 	// The ID of the Anycast EIP instance.
 	AnycastId pulumi.StringInput
 	// Binding mode, value:
-	// - **Default**: The Default mode. The cloud resource instance to be bound is set as the Default origin.
-	// - **Normal**: In Normal mode, the cloud resource instance to be bound is set to the common source station.
+	// - `Default`: The Default mode. The cloud resource instance to be bound is set as the Default origin.
+	// - `Normal`: In Normal mode, the cloud resource instance to be bound is set to the common source station.
 	AssociationMode pulumi.StringPtrInput
 	// The ID of the cloud resource instance to be bound.
 	BindInstanceId pulumi.StringInput
 	// The region ID of the cloud resource instance to be bound.You can only bind cloud resource instances in some regions. You can call the describeanystserverregions operation to obtain the region ID of the cloud resource instances that can be bound.
 	BindInstanceRegionId pulumi.StringInput
 	// The type of the cloud resource instance to be bound. Value:
-	// - **SlbInstance**: a private network SLB instance.
-	// - **NetworkInterface**: ENI.
+	// - `SlbInstance`: a private network SLB instance.
+	// - `NetworkInterface`: ENI.
 	BindInstanceType pulumi.StringInput
 	// The access point information of the associated access area when the cloud resource instance is bound.If you are binding for the first time, this parameter does not need to be configured, and the system automatically associates all access areas. See `popLocations` below.
 	PopLocations AnycastEipAddressAttachmentPopLocationArrayInput
@@ -553,8 +553,8 @@ func (o AnycastEipAddressAttachmentOutput) AnycastId() pulumi.StringOutput {
 }
 
 // Binding mode, value:
-// - **Default**: The Default mode. The cloud resource instance to be bound is set as the Default origin.
-// - **Normal**: In Normal mode, the cloud resource instance to be bound is set to the common source station.
+// - `Default`: The Default mode. The cloud resource instance to be bound is set as the Default origin.
+// - `Normal`: In Normal mode, the cloud resource instance to be bound is set to the common source station.
 func (o AnycastEipAddressAttachmentOutput) AssociationMode() pulumi.StringOutput {
 	return o.ApplyT(func(v *AnycastEipAddressAttachment) pulumi.StringOutput { return v.AssociationMode }).(pulumi.StringOutput)
 }
@@ -570,13 +570,13 @@ func (o AnycastEipAddressAttachmentOutput) BindInstanceRegionId() pulumi.StringO
 }
 
 // The type of the cloud resource instance to be bound. Value:
-// - **SlbInstance**: a private network SLB instance.
-// - **NetworkInterface**: ENI.
+// - `SlbInstance`: a private network SLB instance.
+// - `NetworkInterface`: ENI.
 func (o AnycastEipAddressAttachmentOutput) BindInstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v *AnycastEipAddressAttachment) pulumi.StringOutput { return v.BindInstanceType }).(pulumi.StringOutput)
 }
 
-// Binding time.Time is expressed according to ISO8601 standard and UTC time is used. The format is: 'YYYY-MM-DDThh:mm:ssZ'.
+// (String) Binding time.Time is expressed according to ISO8601 standard and UTC time is used. The format is: 'YYYY-MM-DDThh:mm:ssZ'.
 func (o AnycastEipAddressAttachmentOutput) BindTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *AnycastEipAddressAttachment) pulumi.StringOutput { return v.BindTime }).(pulumi.StringOutput)
 }
@@ -593,7 +593,7 @@ func (o AnycastEipAddressAttachmentOutput) PrivateIpAddress() pulumi.StringPtrOu
 	return o.ApplyT(func(v *AnycastEipAddressAttachment) pulumi.StringPtrOutput { return v.PrivateIpAddress }).(pulumi.StringPtrOutput)
 }
 
-// The status of the bound cloud resource instance. Value:BINDING: BINDING.Bound: Bound.UNBINDING: UNBINDING.DELETED: DELETED.MODIFYING: being modified.
+// (String) The status of the bound cloud resource instance. Value:BINDING: BINDING.Bound: Bound.UNBINDING: UNBINDING.DELETED: DELETED.MODIFYING: being modified.
 func (o AnycastEipAddressAttachmentOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *AnycastEipAddressAttachment) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

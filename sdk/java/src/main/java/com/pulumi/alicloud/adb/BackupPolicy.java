@@ -88,6 +88,7 @@ import javax.annotation.Nullable;
  * }
  * }
  * </pre>
+ * 
  * ### Removing alicloud.adb.Cluster from your configuration
  * 
  * The alicloud.adb.BackupPolicy resource allows you to manage your adb cluster policy, but Terraform cannot destroy it. Removing this resource from your configuration will remove it from your statefile and management, but will not destroy the cluster policy. You can resume managing the cluster via the adb Console.
@@ -106,14 +107,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:adb/backupPolicy:BackupPolicy")
 public class BackupPolicy extends com.pulumi.resources.CustomResource {
     /**
-     * Cluster backup retention days, Fixed for 7 days, not modified.
+     * (String) Cluster backup retention days, Fixed for 7 days, not modified.
      * 
      */
     @Export(name="backupRetentionPeriod", refs={String.class}, tree="[0]")
     private Output<String> backupRetentionPeriod;
 
     /**
-     * @return Cluster backup retention days, Fixed for 7 days, not modified.
+     * @return (String) Cluster backup retention days, Fixed for 7 days, not modified.
      * 
      */
     public Output<String> backupRetentionPeriod() {
@@ -134,14 +135,14 @@ public class BackupPolicy extends com.pulumi.resources.CustomResource {
         return this.dbClusterId;
     }
     /**
-     * ADB Cluster backup period. Valid values: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday].
+     * ADB Cluster backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
      * 
      */
     @Export(name="preferredBackupPeriods", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> preferredBackupPeriods;
 
     /**
-     * @return ADB Cluster backup period. Valid values: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday].
+     * @return ADB Cluster backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
      * 
      */
     public Output<List<String>> preferredBackupPeriods() {

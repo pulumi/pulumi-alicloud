@@ -15,12 +15,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetRouteMapsResult {
     /**
-     * @return The ID of the CEN instance.
+     * @return (String) The ID of the CEN instance.
      * 
      */
     private String cenId;
     /**
-     * @return The ID of the region to which the CEN instance belongs.
+     * @return (String) The ID of the region to which the CEN instance belongs.
      * 
      */
     private @Nullable String cenRegionId;
@@ -31,37 +31,37 @@ public final class GetRouteMapsResult {
      */
     private String id;
     /**
-     * @return A list of CEN route map IDs. Each item formats as `&lt;cen_id&gt;:&lt;route_map_id&gt;`. Before 1.161.0, its element is `routeMapId`.
+     * @return (List) A list of CEN route map IDs. Each item formats as `&lt;cen_id&gt;:&lt;route_map_id&gt;`. Before 1.161.0, its element is `routeMapId`.
      * 
      */
     private List<String> ids;
     /**
-     * @return A list of CEN instances. Each element contains the following attributes:
+     * @return A list of CEN instances.
      * 
      */
     private List<GetRouteMapsMap> maps;
     private @Nullable String outputFile;
     /**
-     * @return The status of the route map.
+     * @return (String) The status of the route map.
      * 
      */
     private @Nullable String status;
     /**
-     * @return The direction in which the route map is applied.
+     * @return (String) The direction in which the route map is applied.
      * 
      */
     private @Nullable String transmitDirection;
 
     private GetRouteMapsResult() {}
     /**
-     * @return The ID of the CEN instance.
+     * @return (String) The ID of the CEN instance.
      * 
      */
     public String cenId() {
         return this.cenId;
     }
     /**
-     * @return The ID of the region to which the CEN instance belongs.
+     * @return (String) The ID of the region to which the CEN instance belongs.
      * 
      */
     public Optional<String> cenRegionId() {
@@ -78,14 +78,14 @@ public final class GetRouteMapsResult {
         return this.id;
     }
     /**
-     * @return A list of CEN route map IDs. Each item formats as `&lt;cen_id&gt;:&lt;route_map_id&gt;`. Before 1.161.0, its element is `routeMapId`.
+     * @return (List) A list of CEN route map IDs. Each item formats as `&lt;cen_id&gt;:&lt;route_map_id&gt;`. Before 1.161.0, its element is `routeMapId`.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return A list of CEN instances. Each element contains the following attributes:
+     * @return A list of CEN instances.
      * 
      */
     public List<GetRouteMapsMap> maps() {
@@ -95,14 +95,14 @@ public final class GetRouteMapsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The status of the route map.
+     * @return (String) The status of the route map.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return The direction in which the route map is applied.
+     * @return (String) The direction in which the route map is applied.
      * 
      */
     public Optional<String> transmitDirection() {

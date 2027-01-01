@@ -82,8 +82,6 @@ type InstanceAttachment struct {
 	pulumi.CustomResourceState
 
 	// The account ID to which the CEN instance belongs.
-	//
-	// ->**NOTE:** Ensure that the child instance is not used in Express Connect.
 	CenOwnerId pulumi.IntPtrOutput `pulumi:"cenOwnerId"`
 	// The ID of the child instance to attach.
 	ChildInstanceId pulumi.StringOutput `pulumi:"childInstanceId"`
@@ -95,7 +93,7 @@ type InstanceAttachment struct {
 	ChildInstanceType pulumi.StringOutput `pulumi:"childInstanceType"`
 	// The ID of the CEN.
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
-	// The associating status of the network.
+	// (String) The associating status of the network.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -142,8 +140,6 @@ func GetInstanceAttachment(ctx *pulumi.Context,
 // Input properties used for looking up and filtering InstanceAttachment resources.
 type instanceAttachmentState struct {
 	// The account ID to which the CEN instance belongs.
-	//
-	// ->**NOTE:** Ensure that the child instance is not used in Express Connect.
 	CenOwnerId *int `pulumi:"cenOwnerId"`
 	// The ID of the child instance to attach.
 	ChildInstanceId *string `pulumi:"childInstanceId"`
@@ -155,14 +151,12 @@ type instanceAttachmentState struct {
 	ChildInstanceType *string `pulumi:"childInstanceType"`
 	// The ID of the CEN.
 	InstanceId *string `pulumi:"instanceId"`
-	// The associating status of the network.
+	// (String) The associating status of the network.
 	Status *string `pulumi:"status"`
 }
 
 type InstanceAttachmentState struct {
 	// The account ID to which the CEN instance belongs.
-	//
-	// ->**NOTE:** Ensure that the child instance is not used in Express Connect.
 	CenOwnerId pulumi.IntPtrInput
 	// The ID of the child instance to attach.
 	ChildInstanceId pulumi.StringPtrInput
@@ -174,7 +168,7 @@ type InstanceAttachmentState struct {
 	ChildInstanceType pulumi.StringPtrInput
 	// The ID of the CEN.
 	InstanceId pulumi.StringPtrInput
-	// The associating status of the network.
+	// (String) The associating status of the network.
 	Status pulumi.StringPtrInput
 }
 
@@ -190,8 +184,6 @@ func InstanceAttachmentExists(ctx *pulumi.Context,
 
 type instanceAttachmentArgs struct {
 	// The account ID to which the CEN instance belongs.
-	//
-	// ->**NOTE:** Ensure that the child instance is not used in Express Connect.
 	CenOwnerId *int `pulumi:"cenOwnerId"`
 	// The ID of the child instance to attach.
 	ChildInstanceId string `pulumi:"childInstanceId"`
@@ -208,8 +200,6 @@ type instanceAttachmentArgs struct {
 // The set of arguments for constructing a InstanceAttachment resource.
 type InstanceAttachmentArgs struct {
 	// The account ID to which the CEN instance belongs.
-	//
-	// ->**NOTE:** Ensure that the child instance is not used in Express Connect.
 	CenOwnerId pulumi.IntPtrInput
 	// The ID of the child instance to attach.
 	ChildInstanceId pulumi.StringInput
@@ -311,8 +301,6 @@ func (o InstanceAttachmentOutput) ToInstanceAttachmentOutputWithContext(ctx cont
 }
 
 // The account ID to which the CEN instance belongs.
-//
-// ->**NOTE:** Ensure that the child instance is not used in Express Connect.
 func (o InstanceAttachmentOutput) CenOwnerId() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *InstanceAttachment) pulumi.IntPtrOutput { return v.CenOwnerId }).(pulumi.IntPtrOutput)
 }
@@ -342,7 +330,7 @@ func (o InstanceAttachmentOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *InstanceAttachment) pulumi.StringOutput { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The associating status of the network.
+// (String) The associating status of the network.
 func (o InstanceAttachmentOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *InstanceAttachment) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

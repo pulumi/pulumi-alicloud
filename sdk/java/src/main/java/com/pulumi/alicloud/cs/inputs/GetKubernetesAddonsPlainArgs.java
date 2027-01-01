@@ -32,14 +32,14 @@ public final class GetKubernetesAddonsPlainArgs extends com.pulumi.resources.Inv
     }
 
     /**
-     * A list of addon IDs. The id of addon consists of the cluster id and the addon name, with the structure &lt;cluster_ud&gt;:&lt;addon_name&gt;.
+     * A list of addon IDs. The id of addon consists of the cluster id and the addon name, with the structure `&lt;cluster_ud&gt;:&lt;addon_name&gt;`.
      * 
      */
     @Import(name="ids")
     private @Nullable List<String> ids;
 
     /**
-     * @return A list of addon IDs. The id of addon consists of the cluster id and the addon name, with the structure &lt;cluster_ud&gt;:&lt;addon_name&gt;.
+     * @return A list of addon IDs. The id of addon consists of the cluster id and the addon name, with the structure `&lt;cluster_ud&gt;:&lt;addon_name&gt;`.
      * 
      */
     public Optional<List<String>> ids() {
@@ -99,7 +99,7 @@ public final class GetKubernetesAddonsPlainArgs extends com.pulumi.resources.Inv
         }
 
         /**
-         * @param ids A list of addon IDs. The id of addon consists of the cluster id and the addon name, with the structure &lt;cluster_ud&gt;:&lt;addon_name&gt;.
+         * @param ids A list of addon IDs. The id of addon consists of the cluster id and the addon name, with the structure `&lt;cluster_ud&gt;:&lt;addon_name&gt;`.
          * 
          * @return builder
          * 
@@ -110,7 +110,7 @@ public final class GetKubernetesAddonsPlainArgs extends com.pulumi.resources.Inv
         }
 
         /**
-         * @param ids A list of addon IDs. The id of addon consists of the cluster id and the addon name, with the structure &lt;cluster_ud&gt;:&lt;addon_name&gt;.
+         * @param ids A list of addon IDs. The id of addon consists of the cluster id and the addon name, with the structure `&lt;cluster_ud&gt;:&lt;addon_name&gt;`.
          * 
          * @return builder
          * 

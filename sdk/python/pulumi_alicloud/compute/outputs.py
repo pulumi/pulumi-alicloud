@@ -156,7 +156,7 @@ class GetNestServiceInstancesFilterResult(dict):
                  name: Optional[_builtins.str] = None,
                  values: Optional[Sequence[_builtins.str]] = None):
         """
-        :param _builtins.str name: The name of the service.
+        :param _builtins.str name: The name of the filter. Valid Values: `Name`, `ServiceInstanceName`, `ServiceInstanceId`, `ServiceId`, `Version`, `Status`, `DeployType`, `ServiceType`, `OperationStartTimeBefore`, `OperationStartTimeAfter`, `OperationEndTimeBefore`, `OperationEndTimeAfter`, `OperatedServiceInstanceId`, `OperationServiceInstanceId`, `EnableInstanceOps`.
         :param Sequence[_builtins.str] values: Set of values that are accepted for the given field.
         """
         if name is not None:
@@ -168,7 +168,7 @@ class GetNestServiceInstancesFilterResult(dict):
     @pulumi.getter
     def name(self) -> Optional[_builtins.str]:
         """
-        The name of the service.
+        The name of the filter. Valid Values: `Name`, `ServiceInstanceName`, `ServiceInstanceId`, `ServiceId`, `Version`, `Status`, `DeployType`, `ServiceType`, `OperationStartTimeBefore`, `OperationStartTimeAfter`, `OperationEndTimeBefore`, `OperationEndTimeAfter`, `OperatedServiceInstanceId`, `OperationServiceInstanceId`, `EnableInstanceOps`.
         """
         return pulumi.get(self, "name")
 
@@ -199,20 +199,20 @@ class GetNestServiceInstancesServiceInstanceResult(dict):
                  tags: Mapping[str, _builtins.str],
                  template_name: _builtins.str):
         """
-        :param _builtins.bool enable_instance_ops: Whether the service instance has the O&M function.
-        :param _builtins.str id: The ID of the Service Instance.
-        :param _builtins.str operated_service_instance_id: The ID of the imported service instance.
-        :param _builtins.str operation_end_time: The end time of O&M.
-        :param _builtins.str operation_start_time: The start time of O&M.
-        :param _builtins.str parameters: The parameters entered by the deployment service instance.
-        :param _builtins.str resources: The list of imported resources.
-        :param _builtins.str service_instance_id: The ID of the Service Instance.
-        :param _builtins.str service_instance_name: The name of the Service Instance.
+        :param _builtins.bool enable_instance_ops: (Bool) Whether the service instance has the O&M function.
+        :param _builtins.str id: (String) The ID of the Service Instance.
+        :param _builtins.str operated_service_instance_id: (String) The ID of the imported service instance.
+        :param _builtins.str operation_end_time: (String) The end time of O&M.
+        :param _builtins.str operation_start_time: (String) The start time of O&M.
+        :param _builtins.str parameters: (String) The parameters entered by the deployment service instance.
+        :param _builtins.str resources: (String) The list of imported resources.
+        :param _builtins.str service_instance_id: (String) The ID of the Service Instance.
+        :param _builtins.str service_instance_name: (String) The name of the Service Instance.
         :param Sequence['GetNestServiceInstancesServiceInstanceServiceArgs'] services: Service details.
-        :param _builtins.str source: The source of the Service Instance.
+        :param _builtins.str source: (String) The source of the Service Instance.
         :param _builtins.str status: The status of the Service Instance. Valid Values: `Created`, `Deploying`, `DeployedFailed`, `Deployed`, `Upgrading`, `Deleting`, `Deleted`, `DeletedFailed`.
         :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
-        :param _builtins.str template_name: The name of the template.
+        :param _builtins.str template_name: (String) The name of the template.
         """
         pulumi.set(__self__, "enable_instance_ops", enable_instance_ops)
         pulumi.set(__self__, "id", id)
@@ -233,7 +233,7 @@ class GetNestServiceInstancesServiceInstanceResult(dict):
     @pulumi.getter(name="enableInstanceOps")
     def enable_instance_ops(self) -> _builtins.bool:
         """
-        Whether the service instance has the O&M function.
+        (Bool) Whether the service instance has the O&M function.
         """
         return pulumi.get(self, "enable_instance_ops")
 
@@ -241,7 +241,7 @@ class GetNestServiceInstancesServiceInstanceResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Service Instance.
+        (String) The ID of the Service Instance.
         """
         return pulumi.get(self, "id")
 
@@ -249,7 +249,7 @@ class GetNestServiceInstancesServiceInstanceResult(dict):
     @pulumi.getter(name="operatedServiceInstanceId")
     def operated_service_instance_id(self) -> _builtins.str:
         """
-        The ID of the imported service instance.
+        (String) The ID of the imported service instance.
         """
         return pulumi.get(self, "operated_service_instance_id")
 
@@ -257,7 +257,7 @@ class GetNestServiceInstancesServiceInstanceResult(dict):
     @pulumi.getter(name="operationEndTime")
     def operation_end_time(self) -> _builtins.str:
         """
-        The end time of O&M.
+        (String) The end time of O&M.
         """
         return pulumi.get(self, "operation_end_time")
 
@@ -265,7 +265,7 @@ class GetNestServiceInstancesServiceInstanceResult(dict):
     @pulumi.getter(name="operationStartTime")
     def operation_start_time(self) -> _builtins.str:
         """
-        The start time of O&M.
+        (String) The start time of O&M.
         """
         return pulumi.get(self, "operation_start_time")
 
@@ -273,7 +273,7 @@ class GetNestServiceInstancesServiceInstanceResult(dict):
     @pulumi.getter
     def parameters(self) -> _builtins.str:
         """
-        The parameters entered by the deployment service instance.
+        (String) The parameters entered by the deployment service instance.
         """
         return pulumi.get(self, "parameters")
 
@@ -281,7 +281,7 @@ class GetNestServiceInstancesServiceInstanceResult(dict):
     @pulumi.getter
     def resources(self) -> _builtins.str:
         """
-        The list of imported resources.
+        (String) The list of imported resources.
         """
         return pulumi.get(self, "resources")
 
@@ -289,7 +289,7 @@ class GetNestServiceInstancesServiceInstanceResult(dict):
     @pulumi.getter(name="serviceInstanceId")
     def service_instance_id(self) -> _builtins.str:
         """
-        The ID of the Service Instance.
+        (String) The ID of the Service Instance.
         """
         return pulumi.get(self, "service_instance_id")
 
@@ -297,7 +297,7 @@ class GetNestServiceInstancesServiceInstanceResult(dict):
     @pulumi.getter(name="serviceInstanceName")
     def service_instance_name(self) -> _builtins.str:
         """
-        The name of the Service Instance.
+        (String) The name of the Service Instance.
         """
         return pulumi.get(self, "service_instance_name")
 
@@ -313,7 +313,7 @@ class GetNestServiceInstancesServiceInstanceResult(dict):
     @pulumi.getter
     def source(self) -> _builtins.str:
         """
-        The source of the Service Instance.
+        (String) The source of the Service Instance.
         """
         return pulumi.get(self, "source")
 
@@ -337,7 +337,7 @@ class GetNestServiceInstancesServiceInstanceResult(dict):
     @pulumi.getter(name="templateName")
     def template_name(self) -> _builtins.str:
         """
-        The name of the template.
+        (String) The name of the template.
         """
         return pulumi.get(self, "template_name")
 
@@ -356,16 +356,16 @@ class GetNestServiceInstancesServiceInstanceServiceResult(dict):
                  version: _builtins.str,
                  version_name: _builtins.str):
         """
-        :param _builtins.str deploy_type: The type of the deployment.
-        :param _builtins.str publish_time: The time of publish.
-        :param _builtins.str service_id: The id of the service.
+        :param _builtins.str deploy_type: (String) The type of the deployment.
+        :param _builtins.str publish_time: (String) The time of publish.
+        :param _builtins.str service_id: (String) The id of the service.
         :param Sequence['GetNestServiceInstancesServiceInstanceServiceServiceInfoArgs'] service_infos: Service information.
-        :param _builtins.str service_type: The type of the service.
+        :param _builtins.str service_type: (String) The type of the service.
         :param _builtins.str status: The status of the Service Instance. Valid Values: `Created`, `Deploying`, `DeployedFailed`, `Deployed`, `Upgrading`, `Deleting`, `Deleted`, `DeletedFailed`.
-        :param _builtins.str supplier_name: The name of the supplier.
-        :param _builtins.str supplier_url: The url of the supplier.
-        :param _builtins.str version: The version of the service.
-        :param _builtins.str version_name: The version name of the service.
+        :param _builtins.str supplier_name: (String) The name of the supplier.
+        :param _builtins.str supplier_url: (String) The url of the supplier.
+        :param _builtins.str version: (String) The version of the service.
+        :param _builtins.str version_name: (String) The version name of the service.
         """
         pulumi.set(__self__, "deploy_type", deploy_type)
         pulumi.set(__self__, "publish_time", publish_time)
@@ -382,7 +382,7 @@ class GetNestServiceInstancesServiceInstanceServiceResult(dict):
     @pulumi.getter(name="deployType")
     def deploy_type(self) -> _builtins.str:
         """
-        The type of the deployment.
+        (String) The type of the deployment.
         """
         return pulumi.get(self, "deploy_type")
 
@@ -390,7 +390,7 @@ class GetNestServiceInstancesServiceInstanceServiceResult(dict):
     @pulumi.getter(name="publishTime")
     def publish_time(self) -> _builtins.str:
         """
-        The time of publish.
+        (String) The time of publish.
         """
         return pulumi.get(self, "publish_time")
 
@@ -398,7 +398,7 @@ class GetNestServiceInstancesServiceInstanceServiceResult(dict):
     @pulumi.getter(name="serviceId")
     def service_id(self) -> _builtins.str:
         """
-        The id of the service.
+        (String) The id of the service.
         """
         return pulumi.get(self, "service_id")
 
@@ -414,7 +414,7 @@ class GetNestServiceInstancesServiceInstanceServiceResult(dict):
     @pulumi.getter(name="serviceType")
     def service_type(self) -> _builtins.str:
         """
-        The type of the service.
+        (String) The type of the service.
         """
         return pulumi.get(self, "service_type")
 
@@ -430,7 +430,7 @@ class GetNestServiceInstancesServiceInstanceServiceResult(dict):
     @pulumi.getter(name="supplierName")
     def supplier_name(self) -> _builtins.str:
         """
-        The name of the supplier.
+        (String) The name of the supplier.
         """
         return pulumi.get(self, "supplier_name")
 
@@ -438,7 +438,7 @@ class GetNestServiceInstancesServiceInstanceServiceResult(dict):
     @pulumi.getter(name="supplierUrl")
     def supplier_url(self) -> _builtins.str:
         """
-        The url of the supplier.
+        (String) The url of the supplier.
         """
         return pulumi.get(self, "supplier_url")
 
@@ -446,7 +446,7 @@ class GetNestServiceInstancesServiceInstanceServiceResult(dict):
     @pulumi.getter
     def version(self) -> _builtins.str:
         """
-        The version of the service.
+        (String) The version of the service.
         """
         return pulumi.get(self, "version")
 
@@ -454,7 +454,7 @@ class GetNestServiceInstancesServiceInstanceServiceResult(dict):
     @pulumi.getter(name="versionName")
     def version_name(self) -> _builtins.str:
         """
-        The version name of the service.
+        (String) The version name of the service.
         """
         return pulumi.get(self, "version_name")
 
@@ -467,10 +467,10 @@ class GetNestServiceInstancesServiceInstanceServiceServiceInfoResult(dict):
                  name: _builtins.str,
                  short_description: _builtins.str):
         """
-        :param _builtins.str image: The image of the service.
-        :param _builtins.str locale: The locale of the service.
-        :param _builtins.str name: The name of the service.
-        :param _builtins.str short_description: The short description of the service.
+        :param _builtins.str image: (String) The image of the service.
+        :param _builtins.str locale: (String) The locale of the service.
+        :param _builtins.str name: (String) The name of the service.
+        :param _builtins.str short_description: (String) The short description of the service.
         """
         pulumi.set(__self__, "image", image)
         pulumi.set(__self__, "locale", locale)
@@ -481,7 +481,7 @@ class GetNestServiceInstancesServiceInstanceServiceServiceInfoResult(dict):
     @pulumi.getter
     def image(self) -> _builtins.str:
         """
-        The image of the service.
+        (String) The image of the service.
         """
         return pulumi.get(self, "image")
 
@@ -489,7 +489,7 @@ class GetNestServiceInstancesServiceInstanceServiceServiceInfoResult(dict):
     @pulumi.getter
     def locale(self) -> _builtins.str:
         """
-        The locale of the service.
+        (String) The locale of the service.
         """
         return pulumi.get(self, "locale")
 
@@ -497,7 +497,7 @@ class GetNestServiceInstancesServiceInstanceServiceServiceInfoResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The name of the service.
+        (String) The name of the service.
         """
         return pulumi.get(self, "name")
 
@@ -505,7 +505,7 @@ class GetNestServiceInstancesServiceInstanceServiceServiceInfoResult(dict):
     @pulumi.getter(name="shortDescription")
     def short_description(self) -> _builtins.str:
         """
-        The short description of the service.
+        (String) The short description of the service.
         """
         return pulumi.get(self, "short_description")
 

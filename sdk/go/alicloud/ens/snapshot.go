@@ -76,7 +76,7 @@ import (
 type Snapshot struct {
 	pulumi.CustomResourceState
 
-	// Instance creation timeIt is expressed in accordance with the ISO8601 standard and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.Example value: 2020-08-20 T14:52:28Z.
+	// (String) Instance creation timeIt is expressed in accordance with the ISO8601 standard and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.Example value: 2020-08-20 T14:52:28Z.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Snapshot Description Information.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
@@ -86,7 +86,7 @@ type Snapshot struct {
 	EnsRegionId pulumi.StringOutput `pulumi:"ensRegionId"`
 	// Name of the snapshot instance.
 	SnapshotName pulumi.StringPtrOutput `pulumi:"snapshotName"`
-	// Snapshot Status. Valid values: creating, available, deleting, error.
+	// (String) Snapshot Status. Valid values: `creating`, `available`, `deleting`, `error`.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -126,7 +126,7 @@ func GetSnapshot(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Snapshot resources.
 type snapshotState struct {
-	// Instance creation timeIt is expressed in accordance with the ISO8601 standard and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.Example value: 2020-08-20 T14:52:28Z.
+	// (String) Instance creation timeIt is expressed in accordance with the ISO8601 standard and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.Example value: 2020-08-20 T14:52:28Z.
 	CreateTime *string `pulumi:"createTime"`
 	// Snapshot Description Information.
 	Description *string `pulumi:"description"`
@@ -136,12 +136,12 @@ type snapshotState struct {
 	EnsRegionId *string `pulumi:"ensRegionId"`
 	// Name of the snapshot instance.
 	SnapshotName *string `pulumi:"snapshotName"`
-	// Snapshot Status. Valid values: creating, available, deleting, error.
+	// (String) Snapshot Status. Valid values: `creating`, `available`, `deleting`, `error`.
 	Status *string `pulumi:"status"`
 }
 
 type SnapshotState struct {
-	// Instance creation timeIt is expressed in accordance with the ISO8601 standard and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.Example value: 2020-08-20 T14:52:28Z.
+	// (String) Instance creation timeIt is expressed in accordance with the ISO8601 standard and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.Example value: 2020-08-20 T14:52:28Z.
 	CreateTime pulumi.StringPtrInput
 	// Snapshot Description Information.
 	Description pulumi.StringPtrInput
@@ -151,7 +151,7 @@ type SnapshotState struct {
 	EnsRegionId pulumi.StringPtrInput
 	// Name of the snapshot instance.
 	SnapshotName pulumi.StringPtrInput
-	// Snapshot Status. Valid values: creating, available, deleting, error.
+	// (String) Snapshot Status. Valid values: `creating`, `available`, `deleting`, `error`.
 	Status pulumi.StringPtrInput
 }
 
@@ -275,7 +275,7 @@ func (o SnapshotOutput) ToSnapshotOutputWithContext(ctx context.Context) Snapsho
 	return o
 }
 
-// Instance creation timeIt is expressed in accordance with the ISO8601 standard and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.Example value: 2020-08-20 T14:52:28Z.
+// (String) Instance creation timeIt is expressed in accordance with the ISO8601 standard and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.Example value: 2020-08-20 T14:52:28Z.
 func (o SnapshotOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Snapshot) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -300,7 +300,7 @@ func (o SnapshotOutput) SnapshotName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Snapshot) pulumi.StringPtrOutput { return v.SnapshotName }).(pulumi.StringPtrOutput)
 }
 
-// Snapshot Status. Valid values: creating, available, deleting, error.
+// (String) Snapshot Status. Valid values: `creating`, `available`, `deleting`, `error`.
 func (o SnapshotOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Snapshot) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

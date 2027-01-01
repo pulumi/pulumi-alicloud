@@ -32,14 +32,14 @@ public final class LoadBalancerDeletionProtectionConfigArgs extends com.pulumi.r
     }
 
     /**
-     * Opening time of the configuration read-only mode.
+     * (String) Opening time of the configuration read-only mode.
      * 
      */
     @Import(name="enabledTime")
     private @Nullable Output<String> enabledTime;
 
     /**
-     * @return Opening time of the configuration read-only mode.
+     * @return (String) Opening time of the configuration read-only mode.
      * 
      */
     public Optional<Output<String>> enabledTime() {
@@ -113,7 +113,7 @@ public final class LoadBalancerDeletionProtectionConfigArgs extends com.pulumi.r
         }
 
         /**
-         * @param enabledTime Opening time of the configuration read-only mode.
+         * @param enabledTime (String) Opening time of the configuration read-only mode.
          * 
          * @return builder
          * 
@@ -124,7 +124,7 @@ public final class LoadBalancerDeletionProtectionConfigArgs extends com.pulumi.r
         }
 
         /**
-         * @param enabledTime Opening time of the configuration read-only mode.
+         * @param enabledTime (String) Opening time of the configuration read-only mode.
          * 
          * @return builder
          * 

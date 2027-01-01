@@ -13,17 +13,17 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ApiRequestConfig {
     /**
-     * @return The body format of the api, which support the values of &#39;STREAM&#39; and &#39;FORM&#39;.
+     * @return The body format of the api, which support the values of `STREAM` and `FORM`.
      * 
      */
     private @Nullable String bodyFormat;
     /**
-     * @return The method of the api, including &#39;GET&#39;,&#39;POST&#39;,&#39;PUT&#39; etc.
+     * @return The method of the api, including `GET`,`POST`,`PUT` etc.
      * 
      */
     private String method;
     /**
-     * @return The mode of the parameters between request parameters and service parameters, which support the values of &#39;MAPPING&#39; and &#39;PASSTHROUGH&#39;.
+     * @return The mode of the parameters between request parameters and service parameters, which support the values of `MAPPING` and `PASSTHROUGH`.
      * 
      */
     private String mode;
@@ -33,28 +33,28 @@ public final class ApiRequestConfig {
      */
     private String path;
     /**
-     * @return The protocol of api which supports values of &#39;HTTP&#39;,&#39;HTTPS&#39; or &#39;HTTP,HTTPS&#39;.
+     * @return The protocol of api which supports values of `HTTP`,`HTTPS` or &#39;HTTP,HTTPS&#39;.
      * 
      */
     private String protocol;
 
     private ApiRequestConfig() {}
     /**
-     * @return The body format of the api, which support the values of &#39;STREAM&#39; and &#39;FORM&#39;.
+     * @return The body format of the api, which support the values of `STREAM` and `FORM`.
      * 
      */
     public Optional<String> bodyFormat() {
         return Optional.ofNullable(this.bodyFormat);
     }
     /**
-     * @return The method of the api, including &#39;GET&#39;,&#39;POST&#39;,&#39;PUT&#39; etc.
+     * @return The method of the api, including `GET`,`POST`,`PUT` etc.
      * 
      */
     public String method() {
         return this.method;
     }
     /**
-     * @return The mode of the parameters between request parameters and service parameters, which support the values of &#39;MAPPING&#39; and &#39;PASSTHROUGH&#39;.
+     * @return The mode of the parameters between request parameters and service parameters, which support the values of `MAPPING` and `PASSTHROUGH`.
      * 
      */
     public String mode() {
@@ -68,7 +68,7 @@ public final class ApiRequestConfig {
         return this.path;
     }
     /**
-     * @return The protocol of api which supports values of &#39;HTTP&#39;,&#39;HTTPS&#39; or &#39;HTTP,HTTPS&#39;.
+     * @return The protocol of api which supports values of `HTTP`,`HTTPS` or &#39;HTTP,HTTPS&#39;.
      * 
      */
     public String protocol() {

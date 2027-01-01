@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.AliCloud.ResourceManager
 {
     /// <summary>
-    /// Provides a Resource Manager Policy resource.\
+    /// Provides a Resource Manager Policy resource.
     /// For information about Resource Manager Policy and how to use it, see [What is Resource Manager Policy](https://www.alibabacloud.com/help/en/doc-detail/93732.htm).
     /// 
     /// &gt; **NOTE:** Available since v1.83.0.
@@ -32,14 +32,14 @@ namespace Pulumi.AliCloud.ResourceManager
     ///     var example = new AliCloud.ResourceManager.Policy("example", new()
     ///     {
     ///         PolicyName = name,
-    ///         PolicyDocument = @"\t\t{
-    /// \t\t\t\""Statement\"": [{
-    /// \t\t\t\t\""Action\"": [\""oss:*\""],
-    /// \t\t\t\t\""Effect\"": \""Allow\"",
-    /// \t\t\t\t\""Resource\"": [\""acs:oss:*:*:*\""]
-    /// \t\t\t}],
-    /// \t\t\t\""Version\"": \""1\""
-    /// \t\t}
+    ///         PolicyDocument = @"  {
+    ///    \""Statement\"": [{
+    ///     \""Action\"": [\""oss:*\""],
+    ///     \""Effect\"": \""Allow\"",
+    ///     \""Resource\"": [\""acs:oss:*:*:*\""]
+    ///    }],
+    ///    \""Version\"": \""1\""
+    ///   }
     /// ",
     ///     });
     /// 
@@ -60,7 +60,7 @@ namespace Pulumi.AliCloud.ResourceManager
     public partial class Policy : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The version of the policy. Default to v1.
+        /// The version of the policy. Default to `V1`.
         /// </summary>
         [Output("defaultVersion")]
         [Obsolete(@"Field 'default_version' has been deprecated from provider version 1.90.0")]
@@ -85,7 +85,7 @@ namespace Pulumi.AliCloud.ResourceManager
         public Output<string> PolicyName { get; private set; } = null!;
 
         /// <summary>
-        /// The type of the policy. Valid values: `Custom`, `System`.
+        /// (String) The type of the policy. Valid values: `Custom`, `System`.
         /// </summary>
         [Output("policyType")]
         public Output<string> PolicyType { get; private set; } = null!;
@@ -137,7 +137,7 @@ namespace Pulumi.AliCloud.ResourceManager
     public sealed class PolicyArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The version of the policy. Default to v1.
+        /// The version of the policy. Default to `V1`.
         /// </summary>
         [Input("defaultVersion")]
         [Obsolete(@"Field 'default_version' has been deprecated from provider version 1.90.0")]
@@ -170,7 +170,7 @@ namespace Pulumi.AliCloud.ResourceManager
     public sealed class PolicyState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The version of the policy. Default to v1.
+        /// The version of the policy. Default to `V1`.
         /// </summary>
         [Input("defaultVersion")]
         [Obsolete(@"Field 'default_version' has been deprecated from provider version 1.90.0")]
@@ -195,7 +195,7 @@ namespace Pulumi.AliCloud.ResourceManager
         public Input<string>? PolicyName { get; set; }
 
         /// <summary>
-        /// The type of the policy. Valid values: `Custom`, `System`.
+        /// (String) The type of the policy. Valid values: `Custom`, `System`.
         /// </summary>
         [Input("policyType")]
         public Input<string>? PolicyType { get; set; }

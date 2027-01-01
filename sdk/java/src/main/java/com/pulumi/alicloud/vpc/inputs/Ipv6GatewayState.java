@@ -17,14 +17,14 @@ public final class Ipv6GatewayState extends com.pulumi.resources.ResourceArgs {
     public static final Ipv6GatewayState Empty = new Ipv6GatewayState();
 
     /**
-     * The status of the IPv6 gateway.
+     * (String) The status of the IPv6 gateway.
      * 
      */
     @Import(name="businessStatus")
     private @Nullable Output<String> businessStatus;
 
     /**
-     * @return The status of the IPv6 gateway.
+     * @return (String) The status of the IPv6 gateway.
      * 
      */
     public Optional<Output<String>> businessStatus() {
@@ -32,14 +32,14 @@ public final class Ipv6GatewayState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -47,14 +47,14 @@ public final class Ipv6GatewayState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The description of the IPv6 gateway. The description must be 2 to 256 characters in length. It cannot start with http:// or https://.
+     * The description of the IPv6 gateway. The description must be 0 to 256 characters in length and cannot start with `http://` or `https://`.
      * 
      */
     @Import(name="description")
     private @Nullable Output<String> description;
 
     /**
-     * @return The description of the IPv6 gateway. The description must be 2 to 256 characters in length. It cannot start with http:// or https://.
+     * @return The description of the IPv6 gateway. The description must be 0 to 256 characters in length and cannot start with `http://` or `https://`.
      * 
      */
     public Optional<Output<String>> description() {
@@ -62,14 +62,14 @@ public final class Ipv6GatewayState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The expiration time of IPv6 gateway.
+     * (String) The expiration time of IPv6 gateway.
      * 
      */
     @Import(name="expiredTime")
     private @Nullable Output<String> expiredTime;
 
     /**
-     * @return The expiration time of IPv6 gateway.
+     * @return (String) The expiration time of IPv6 gateway.
      * 
      */
     public Optional<Output<String>> expiredTime() {
@@ -77,14 +77,14 @@ public final class Ipv6GatewayState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The charge type of IPv6 gateway.
+     * (String) The charge type of IPv6 gateway.
      * 
      */
     @Import(name="instanceChargeType")
     private @Nullable Output<String> instanceChargeType;
 
     /**
-     * @return The charge type of IPv6 gateway.
+     * @return (String) The charge type of IPv6 gateway.
      * 
      */
     public Optional<Output<String>> instanceChargeType() {
@@ -92,14 +92,14 @@ public final class Ipv6GatewayState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Resource primary key attribute field.
+     * (String) Resource primary key attribute field.
      * 
      */
     @Import(name="ipv6GatewayId")
     private @Nullable Output<String> ipv6GatewayId;
 
     /**
-     * @return Resource primary key attribute field.
+     * @return (String) Resource primary key attribute field.
      * 
      */
     public Optional<Output<String>> ipv6GatewayId() {
@@ -107,14 +107,14 @@ public final class Ipv6GatewayState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name of the IPv6 gateway. The name must be 2 to 128 characters in length, and can contain letters, digits, underscores (_), and hyphens (-). The name must start with a letter but cannot start with http:// or https://.
+     * The name of the IPv6 gateway. The name must be 0 to 128 characters in length and cannot start with `http://` or `https://`.
      * 
      */
     @Import(name="ipv6GatewayName")
     private @Nullable Output<String> ipv6GatewayName;
 
     /**
-     * @return The name of the IPv6 gateway. The name must be 2 to 128 characters in length, and can contain letters, digits, underscores (_), and hyphens (-). The name must start with a letter but cannot start with http:// or https://.
+     * @return The name of the IPv6 gateway. The name must be 0 to 128 characters in length and cannot start with `http://` or `https://`.
      * 
      */
     public Optional<Output<String>> ipv6GatewayName() {
@@ -158,14 +158,14 @@ public final class Ipv6GatewayState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the resource. Valid values: Available, Pending and Deleting.
+     * (String) The status of the resource. Valid values: `Available`, `Pending` and `Deleting`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource. Valid values: Available, Pending and Deleting.
+     * @return (String) The status of the resource. Valid values: `Available`, `Pending` and `Deleting`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -238,7 +238,7 @@ public final class Ipv6GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param businessStatus The status of the IPv6 gateway.
+         * @param businessStatus (String) The status of the IPv6 gateway.
          * 
          * @return builder
          * 
@@ -249,7 +249,7 @@ public final class Ipv6GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param businessStatus The status of the IPv6 gateway.
+         * @param businessStatus (String) The status of the IPv6 gateway.
          * 
          * @return builder
          * 
@@ -259,7 +259,7 @@ public final class Ipv6GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the resource.
+         * @param createTime (String) The creation time of the resource.
          * 
          * @return builder
          * 
@@ -270,7 +270,7 @@ public final class Ipv6GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the resource.
+         * @param createTime (String) The creation time of the resource.
          * 
          * @return builder
          * 
@@ -280,7 +280,7 @@ public final class Ipv6GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param description The description of the IPv6 gateway. The description must be 2 to 256 characters in length. It cannot start with http:// or https://.
+         * @param description The description of the IPv6 gateway. The description must be 0 to 256 characters in length and cannot start with `http://` or `https://`.
          * 
          * @return builder
          * 
@@ -291,7 +291,7 @@ public final class Ipv6GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param description The description of the IPv6 gateway. The description must be 2 to 256 characters in length. It cannot start with http:// or https://.
+         * @param description The description of the IPv6 gateway. The description must be 0 to 256 characters in length and cannot start with `http://` or `https://`.
          * 
          * @return builder
          * 
@@ -301,7 +301,7 @@ public final class Ipv6GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param expiredTime The expiration time of IPv6 gateway.
+         * @param expiredTime (String) The expiration time of IPv6 gateway.
          * 
          * @return builder
          * 
@@ -312,7 +312,7 @@ public final class Ipv6GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param expiredTime The expiration time of IPv6 gateway.
+         * @param expiredTime (String) The expiration time of IPv6 gateway.
          * 
          * @return builder
          * 
@@ -322,7 +322,7 @@ public final class Ipv6GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param instanceChargeType The charge type of IPv6 gateway.
+         * @param instanceChargeType (String) The charge type of IPv6 gateway.
          * 
          * @return builder
          * 
@@ -333,7 +333,7 @@ public final class Ipv6GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param instanceChargeType The charge type of IPv6 gateway.
+         * @param instanceChargeType (String) The charge type of IPv6 gateway.
          * 
          * @return builder
          * 
@@ -343,7 +343,7 @@ public final class Ipv6GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ipv6GatewayId Resource primary key attribute field.
+         * @param ipv6GatewayId (String) Resource primary key attribute field.
          * 
          * @return builder
          * 
@@ -354,7 +354,7 @@ public final class Ipv6GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ipv6GatewayId Resource primary key attribute field.
+         * @param ipv6GatewayId (String) Resource primary key attribute field.
          * 
          * @return builder
          * 
@@ -364,7 +364,7 @@ public final class Ipv6GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ipv6GatewayName The name of the IPv6 gateway. The name must be 2 to 128 characters in length, and can contain letters, digits, underscores (_), and hyphens (-). The name must start with a letter but cannot start with http:// or https://.
+         * @param ipv6GatewayName The name of the IPv6 gateway. The name must be 0 to 128 characters in length and cannot start with `http://` or `https://`.
          * 
          * @return builder
          * 
@@ -375,7 +375,7 @@ public final class Ipv6GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ipv6GatewayName The name of the IPv6 gateway. The name must be 2 to 128 characters in length, and can contain letters, digits, underscores (_), and hyphens (-). The name must start with a letter but cannot start with http:// or https://.
+         * @param ipv6GatewayName The name of the IPv6 gateway. The name must be 0 to 128 characters in length and cannot start with `http://` or `https://`.
          * 
          * @return builder
          * 
@@ -433,7 +433,7 @@ public final class Ipv6GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the resource. Valid values: Available, Pending and Deleting.
+         * @param status (String) The status of the resource. Valid values: `Available`, `Pending` and `Deleting`.
          * 
          * @return builder
          * 
@@ -444,7 +444,7 @@ public final class Ipv6GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the resource. Valid values: Available, Pending and Deleting.
+         * @param status (String) The status of the resource. Valid values: `Available`, `Pending` and `Deleting`.
          * 
          * @return builder
          * 

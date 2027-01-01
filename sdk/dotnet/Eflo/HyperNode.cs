@@ -73,7 +73,7 @@ namespace Pulumi.AliCloud.Eflo
         public Output<string?> ClusterId { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -125,13 +125,13 @@ namespace Pulumi.AliCloud.Eflo
         public Output<int?> PaymentDuration { get; private set; } = null!;
 
         /// <summary>
-        /// The payment type of the resource
+        /// The payment type of the resource. Valid values: `Subscription`.
         /// </summary>
         [Output("paymentType")]
         public Output<string> PaymentType { get; private set; } = null!;
 
         /// <summary>
-        /// The region ID of the resource
+        /// (String) The region ID of the resource
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
@@ -143,7 +143,7 @@ namespace Pulumi.AliCloud.Eflo
         public Output<int?> RenewalDuration { get; private set; } = null!;
 
         /// <summary>
-        /// Automatic renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. The default ManualRenewal.
+        /// Automatic renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. The default ManualRenewal. Valid values: `AutoRenewal`, `ManualRenewal`.
         /// </summary>
         [Output("renewalStatus")]
         public Output<string> RenewalStatus { get; private set; } = null!;
@@ -169,7 +169,7 @@ namespace Pulumi.AliCloud.Eflo
         public Output<string?> StageNum { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -323,7 +323,7 @@ namespace Pulumi.AliCloud.Eflo
         public Input<int>? PaymentDuration { get; set; }
 
         /// <summary>
-        /// The payment type of the resource
+        /// The payment type of the resource. Valid values: `Subscription`.
         /// </summary>
         [Input("paymentType", required: true)]
         public Input<string> PaymentType { get; set; } = null!;
@@ -335,7 +335,7 @@ namespace Pulumi.AliCloud.Eflo
         public Input<int>? RenewalDuration { get; set; }
 
         /// <summary>
-        /// Automatic renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. The default ManualRenewal.
+        /// Automatic renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. The default ManualRenewal. Valid values: `AutoRenewal`, `ManualRenewal`.
         /// </summary>
         [Input("renewalStatus")]
         public Input<string>? RenewalStatus { get; set; }
@@ -411,7 +411,7 @@ namespace Pulumi.AliCloud.Eflo
         public Input<string>? ClusterId { get; set; }
 
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -479,13 +479,13 @@ namespace Pulumi.AliCloud.Eflo
         public Input<int>? PaymentDuration { get; set; }
 
         /// <summary>
-        /// The payment type of the resource
+        /// The payment type of the resource. Valid values: `Subscription`.
         /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
 
         /// <summary>
-        /// The region ID of the resource
+        /// (String) The region ID of the resource
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
@@ -497,7 +497,7 @@ namespace Pulumi.AliCloud.Eflo
         public Input<int>? RenewalDuration { get; set; }
 
         /// <summary>
-        /// Automatic renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. The default ManualRenewal.
+        /// Automatic renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. The default ManualRenewal. Valid values: `AutoRenewal`, `ManualRenewal`.
         /// </summary>
         [Input("renewalStatus")]
         public Input<string>? RenewalStatus { get; set; }
@@ -523,7 +523,7 @@ namespace Pulumi.AliCloud.Eflo
         public Input<string>? StageNum { get; set; }
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

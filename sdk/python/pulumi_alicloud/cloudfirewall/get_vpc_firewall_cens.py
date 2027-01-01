@@ -72,7 +72,7 @@ class GetVpcFirewallCensResult:
     @pulumi.getter(name="cenId")
     def cen_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the CEN instance.
+        (String) The ID of the CEN instance.
         """
         return pulumi.get(self, "cen_id")
 
@@ -80,7 +80,7 @@ class GetVpcFirewallCensResult:
     @pulumi.getter
     def cens(self) -> Sequence['outputs.GetVpcFirewallCensCenResult']:
         """
-        A list of Vpc Firewall Cen Entries. Each element contains the following attributes:
+        A list of Vpc Firewall Cen Entries.
         """
         return pulumi.get(self, "cens")
 
@@ -96,7 +96,7 @@ class GetVpcFirewallCensResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Vpc Firewall Cen IDs.
+        (List) A list of Vpc Firewall Cen IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -108,16 +108,13 @@ class GetVpcFirewallCensResult:
     @_builtins.property
     @pulumi.getter(name="memberUid")
     def member_uid(self) -> Optional[_builtins.str]:
-        """
-        The UID of the member account (other Alibaba Cloud account) of the current Alibaba cloud account.
-        """
         return pulumi.get(self, "member_uid")
 
     @_builtins.property
     @pulumi.getter(name="networkInstanceId")
     def network_instance_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the VPC instance that created the VPC firewall.
+        (String) The ID of the VPC instance that created the VPC firewall.
         """
         return pulumi.get(self, "network_instance_id")
 
@@ -140,7 +137,7 @@ class GetVpcFirewallCensResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        Firewall switch status
+        (String) Firewall switch status
         """
         return pulumi.get(self, "status")
 
@@ -148,7 +145,7 @@ class GetVpcFirewallCensResult:
     @pulumi.getter(name="vpcFirewallId")
     def vpc_firewall_id(self) -> Optional[_builtins.str]:
         """
-        VPC firewall ID
+        (String) VPC firewall ID
         """
         return pulumi.get(self, "vpc_firewall_id")
 
@@ -156,7 +153,7 @@ class GetVpcFirewallCensResult:
     @pulumi.getter(name="vpcFirewallName")
     def vpc_firewall_name(self) -> Optional[_builtins.str]:
         """
-        The name of the VPC firewall instance.
+        (String) The name of the VPC firewall instance.
         """
         return pulumi.get(self, "vpc_firewall_name")
 
@@ -209,7 +206,7 @@ def get_vpc_firewall_cens(cen_id: Optional[_builtins.str] = None,
         cen_id="cen-cjok7uyb5w2b27573v",
         member_uid="1415189284827022",
         status="closed",
-        vpc_firewall_name="tf-test")
+        vpc_firewall_name="tf-example")
     pulumi.export("alicloudCloudFirewallVpcFirewallCenExampleId", default.cens[0].id)
     ```
 
@@ -280,7 +277,7 @@ def get_vpc_firewall_cens_output(cen_id: pulumi.Input[Optional[_builtins.str]] =
         cen_id="cen-cjok7uyb5w2b27573v",
         member_uid="1415189284827022",
         status="closed",
-        vpc_firewall_name="tf-test")
+        vpc_firewall_name="tf-example")
     pulumi.export("alicloudCloudFirewallVpcFirewallCenExampleId", default.cens[0].id)
     ```
 

@@ -14,47 +14,47 @@ namespace Pulumi.AliCloud.DatabaseFilesystem.Outputs
     public sealed class GetAutoSnapShotPoliciesAutoSnapShotPolicyResult
     {
         /// <summary>
-        /// The number of database file systems set by the automatic snapshot policy.
+        /// (Int) The number of database file systems set by the automatic snapshot policy.
         /// </summary>
         public readonly int AppliedDbfsNumber;
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The ID of the policy.
+        /// (String) The ID of the policy.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Last modification time of automatic snapshot policy
+        /// (String) Last modification time of automatic snapshot policy
         /// </summary>
         public readonly string LastModified;
         /// <summary>
-        /// Automatic snapshot policy ID
+        /// (String) Automatic snapshot policy ID
         /// </summary>
         public readonly string PolicyId;
         /// <summary>
-        /// Automatic snapshot policy name
+        /// (String) Automatic snapshot policy name
         /// </summary>
         public readonly string PolicyName;
         /// <summary>
-        /// A collection of automatic snapshots performed on several days of the week.
+        /// (List) A collection of automatic snapshots performed on several days of the week.
         /// </summary>
         public readonly ImmutableArray<string> RepeatWeekdays;
         /// <summary>
-        /// Automatic snapshot retention days
+        /// (Int) Automatic snapshot retention days
         /// </summary>
         public readonly int RetentionDays;
         /// <summary>
-        /// Automatic snapshot policy status
+        /// (String) Automatic snapshot policy status
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// Automatic snapshot policy status details
+        /// (String) Automatic snapshot policy status details
         /// </summary>
         public readonly string StatusDetail;
         /// <summary>
-        /// The set of times at which the snapshot is taken on the day the automatic snapshot is executed.
+        /// (List) The set of times at which the snapshot is taken on the day the automatic snapshot is executed.
         /// </summary>
         public readonly ImmutableArray<string> TimePoints;
 

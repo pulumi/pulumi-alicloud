@@ -54,7 +54,7 @@ class GetPrivateZonesResult:
     @pulumi.getter(name="cenId")
     def cen_id(self) -> _builtins.str:
         """
-        The ID of the CEN instance.
+        (String) The ID of the CEN instance.
         """
         return pulumi.get(self, "cen_id")
 
@@ -62,7 +62,7 @@ class GetPrivateZonesResult:
     @pulumi.getter(name="hostRegionId")
     def host_region_id(self) -> Optional[_builtins.str]:
         """
-        The service region. The service region is the target region of the PrivateZone service accessed through CEN.
+        (String) The service region. The service region is the target region of the PrivateZone service accessed through CEN.
         """
         return pulumi.get(self, "host_region_id")
 
@@ -78,8 +78,7 @@ class GetPrivateZonesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of CEN private zone IDs. Each element format as `<cen_id>:<access_region_id>`.
-        **NOTE:** Before 1.162.0, each element same as `access_region_id`.
+        (List) A list of CEN private zone IDs. Each element format as `<cen_id>:<access_region_id>`.
         """
         return pulumi.get(self, "ids")
 
@@ -92,7 +91,7 @@ class GetPrivateZonesResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the PrivateZone service.
+        (String) The status of the PrivateZone service.
         """
         return pulumi.get(self, "status")
 
@@ -100,7 +99,7 @@ class GetPrivateZonesResult:
     @pulumi.getter
     def zones(self) -> Sequence['outputs.GetPrivateZonesZoneResult']:
         """
-        A list of CEN private zones. Each element contains the following attributes:
+        A list of CEN private zones.
         """
         return pulumi.get(self, "zones")
 
@@ -129,7 +128,7 @@ def get_private_zones(cen_id: Optional[_builtins.str] = None,
     """
     This data source provides CEN Private Zones available to the user.
 
-    > **NOTE:** Available in v1.88.0+.
+    > **NOTE:** Available since v1.88.0+.
 
     ## Example Usage
 
@@ -145,12 +144,12 @@ def get_private_zones(cen_id: Optional[_builtins.str] = None,
 
 
     :param _builtins.str cen_id: The ID of the CEN instance.
-    :param _builtins.str host_region_id: The service region. The service region is the target region of the PrivateZone service accessed through CEN.
+    :param _builtins.str host_region_id: The service region is the target region of the PrivateZone service accessed through CEN.
     :param Sequence[_builtins.str] ids: A list of CEN private zone IDs. Each element format as `<cen_id>:<access_region_id>`.
-           **NOTE:** Before 1.162.0, each element same as `access_region_id`.
-           * ` host_region_id  ` - (Optional) The service region is the target region of the PrivateZone service accessed through CEN.
+           
+           > **NOTE:** Before 1.162.0, each element same as `access_region_id`.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str status: The status of the PrivateZone service, including `Creating`, `Active` and `Deleting`.
+    :param _builtins.str status: The status of the PrivateZone service, including `Creating`, `Active` and `Deleting`. Valid values: `Active`, `Creating`, `Deleting`.
     """
     __args__ = dict()
     __args__['cenId'] = cen_id
@@ -178,7 +177,7 @@ def get_private_zones_output(cen_id: pulumi.Input[Optional[_builtins.str]] = Non
     """
     This data source provides CEN Private Zones available to the user.
 
-    > **NOTE:** Available in v1.88.0+.
+    > **NOTE:** Available since v1.88.0+.
 
     ## Example Usage
 
@@ -194,12 +193,12 @@ def get_private_zones_output(cen_id: pulumi.Input[Optional[_builtins.str]] = Non
 
 
     :param _builtins.str cen_id: The ID of the CEN instance.
-    :param _builtins.str host_region_id: The service region. The service region is the target region of the PrivateZone service accessed through CEN.
+    :param _builtins.str host_region_id: The service region is the target region of the PrivateZone service accessed through CEN.
     :param Sequence[_builtins.str] ids: A list of CEN private zone IDs. Each element format as `<cen_id>:<access_region_id>`.
-           **NOTE:** Before 1.162.0, each element same as `access_region_id`.
-           * ` host_region_id  ` - (Optional) The service region is the target region of the PrivateZone service accessed through CEN.
+           
+           > **NOTE:** Before 1.162.0, each element same as `access_region_id`.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str status: The status of the PrivateZone service, including `Creating`, `Active` and `Deleting`.
+    :param _builtins.str status: The status of the PrivateZone service, including `Creating`, `Active` and `Deleting`. Valid values: `Active`, `Creating`, `Deleting`.
     """
     __args__ = dict()
     __args__['cenId'] = cen_id

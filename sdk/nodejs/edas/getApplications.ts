@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides a list of EDAS application in an Alibaba Cloud account according to the specified filters.
  *
- * > **NOTE:** Available in 1.82.0+
+ * > **NOTE:** Available since v1.82.0+.
  *
  * ## Example Usage
  *
@@ -65,12 +65,12 @@ export interface GetApplicationsResult {
      */
     readonly id: string;
     /**
-     * A list of application IDs.
+     * (List) A list of application IDs.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of applications names.
+     * (List) A list of applications names.
      */
     readonly names: string[];
     readonly outputFile?: string;
@@ -78,7 +78,7 @@ export interface GetApplicationsResult {
 /**
  * This data source provides a list of EDAS application in an Alibaba Cloud account according to the specified filters.
  *
- * > **NOTE:** Available in 1.82.0+
+ * > **NOTE:** Available since v1.82.0+.
  *
  * ## Example Usage
  *

@@ -53,7 +53,7 @@ class GetServiceResult:
     @pulumi.getter(name="changingAffectTime")
     def changing_affect_time(self) -> _builtins.str:
         """
-        The time when the metering method for the next cycle takes effect. The time is displayed in GMT.
+        (String) The time when the metering method for the next cycle takes effect. The time is displayed in GMT.
         """
         return pulumi.get(self, "changing_affect_time")
 
@@ -61,7 +61,7 @@ class GetServiceResult:
     @pulumi.getter(name="changingChargeType")
     def changing_charge_type(self) -> _builtins.str:
         """
-        The metering method for the next cycle.
+        (String) The metering method for the next cycle.
         """
         return pulumi.get(self, "changing_charge_type")
 
@@ -82,7 +82,7 @@ class GetServiceResult:
     @pulumi.getter(name="internetChargeType")
     def internet_charge_type(self) -> Optional[_builtins.str]:
         """
-        The current billing method of the opened service, read back from the CDN service.
+        (String) The current billing method of the opened service, read back from the CDN service.
         """
         return pulumi.get(self, "internet_charge_type")
 
@@ -90,7 +90,7 @@ class GetServiceResult:
     @pulumi.getter(name="openingTime")
     def opening_time(self) -> _builtins.str:
         """
-        The time when the CDN service was activated. The time follows the ISO 8601 standard in the yyyy-MM-ddThh:mmZ format.
+        (String) The time when the CDN service was activated. The time follows the ISO 8601 standard in the yyyy-MM-ddThh:mmZ format.
         """
         return pulumi.get(self, "opening_time")
 
@@ -98,7 +98,7 @@ class GetServiceResult:
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The current service enable status.
+        (String) The current service enable status.
         """
         return pulumi.get(self, "status")
 

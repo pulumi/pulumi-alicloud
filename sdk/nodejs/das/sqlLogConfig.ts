@@ -89,7 +89,7 @@ export class SqlLogConfig extends pulumi.CustomResource {
     }
 
     /**
-     * The retention period of cold SQL audit logs. Calculated as `retention - hotRetention`.
+     * (Int) The retention period of cold SQL audit logs. Calculated as `retention - hotRetention`.
      */
     declare public /*out*/ readonly coldRetention: pulumi.Output<number>;
     /**
@@ -105,7 +105,7 @@ export class SqlLogConfig extends pulumi.CustomResource {
      */
     declare public readonly instanceId: pulumi.Output<string>;
     /**
-     * The configuration of log filters.
+     * (String) The configuration of log filters.
      */
     declare public /*out*/ readonly logFilter: pulumi.Output<string>;
     /**
@@ -117,11 +117,11 @@ export class SqlLogConfig extends pulumi.CustomResource {
      */
     declare public readonly retention: pulumi.Output<number>;
     /**
-     * The visible start time of SQL audit logs.
+     * (Int) The visible start time of SQL audit logs.
      */
     declare public /*out*/ readonly sqlLogVisibleTime: pulumi.Output<number>;
     /**
-     * The current version of SQL audit logs.
+     * (String) The current version of SQL audit logs.
      */
     declare public /*out*/ readonly version: pulumi.Output<string>;
 
@@ -172,7 +172,7 @@ export class SqlLogConfig extends pulumi.CustomResource {
  */
 export interface SqlLogConfigState {
     /**
-     * The retention period of cold SQL audit logs. Calculated as `retention - hotRetention`.
+     * (Int) The retention period of cold SQL audit logs. Calculated as `retention - hotRetention`.
      */
     coldRetention?: pulumi.Input<number | undefined>;
     /**
@@ -188,7 +188,7 @@ export interface SqlLogConfigState {
      */
     instanceId?: pulumi.Input<string | undefined>;
     /**
-     * The configuration of log filters.
+     * (String) The configuration of log filters.
      */
     logFilter?: pulumi.Input<string | undefined>;
     /**
@@ -200,11 +200,11 @@ export interface SqlLogConfigState {
      */
     retention?: pulumi.Input<number | undefined>;
     /**
-     * The visible start time of SQL audit logs.
+     * (Int) The visible start time of SQL audit logs.
      */
     sqlLogVisibleTime?: pulumi.Input<number | undefined>;
     /**
-     * The current version of SQL audit logs.
+     * (String) The current version of SQL audit logs.
      */
     version?: pulumi.Input<string | undefined>;
 }

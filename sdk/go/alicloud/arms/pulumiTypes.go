@@ -22,7 +22,7 @@ type DispatchRuleGroupRule struct {
 	GroupWaitTime int `pulumi:"groupWaitTime"`
 	// The fields that are used to group events. Events with the same field content are assigned to a group. Alerts with the same specified grouping field are sent to the handler in separate notifications.
 	GroupingFields []string `pulumi:"groupingFields"`
-	// The silence period of repeated alerts. All alerts are repeatedly sent at specified intervals until the alerts are cleared. The minimum value is 61. Default to 600.
+	// The silence period of repeated alerts. All alerts are repeatedly sent at specified intervals until the alerts are cleared. The minimum value is 61. Default to `600`.
 	RepeatInterval *int `pulumi:"repeatInterval"`
 }
 
@@ -46,7 +46,7 @@ type DispatchRuleGroupRuleArgs struct {
 	GroupWaitTime pulumi.IntInput `pulumi:"groupWaitTime"`
 	// The fields that are used to group events. Events with the same field content are assigned to a group. Alerts with the same specified grouping field are sent to the handler in separate notifications.
 	GroupingFields pulumi.StringArrayInput `pulumi:"groupingFields"`
-	// The silence period of repeated alerts. All alerts are repeatedly sent at specified intervals until the alerts are cleared. The minimum value is 61. Default to 600.
+	// The silence period of repeated alerts. All alerts are repeatedly sent at specified intervals until the alerts are cleared. The minimum value is 61. Default to `600`.
 	RepeatInterval pulumi.IntPtrInput `pulumi:"repeatInterval"`
 }
 
@@ -121,7 +121,7 @@ func (o DispatchRuleGroupRuleOutput) GroupingFields() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v DispatchRuleGroupRule) []string { return v.GroupingFields }).(pulumi.StringArrayOutput)
 }
 
-// The silence period of repeated alerts. All alerts are repeatedly sent at specified intervals until the alerts are cleared. The minimum value is 61. Default to 600.
+// The silence period of repeated alerts. All alerts are repeatedly sent at specified intervals until the alerts are cleared. The minimum value is 61. Default to `600`.
 func (o DispatchRuleGroupRuleOutput) RepeatInterval() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DispatchRuleGroupRule) *int { return v.RepeatInterval }).(pulumi.IntPtrOutput)
 }
@@ -496,7 +496,7 @@ func (o DispatchRuleLabelMatchExpressionGridLabelMatchExpressionGroupLabelMatchE
 }
 
 type DispatchRuleNotifyRule struct {
-	// The notification method. Valid values: dingTalk, sms, webhook, email, and wechat.
+	// The notification method. Valid values: `dingTalk`, `sms`, `webhook`, `email`, and `wechat`.
 	NotifyChannels []string `pulumi:"notifyChannels"`
 	// End time of notification.
 	NotifyEndTime string `pulumi:"notifyEndTime"`
@@ -518,7 +518,7 @@ type DispatchRuleNotifyRuleInput interface {
 }
 
 type DispatchRuleNotifyRuleArgs struct {
-	// The notification method. Valid values: dingTalk, sms, webhook, email, and wechat.
+	// The notification method. Valid values: `dingTalk`, `sms`, `webhook`, `email`, and `wechat`.
 	NotifyChannels pulumi.StringArrayInput `pulumi:"notifyChannels"`
 	// End time of notification.
 	NotifyEndTime pulumi.StringInput `pulumi:"notifyEndTime"`
@@ -579,7 +579,7 @@ func (o DispatchRuleNotifyRuleOutput) ToDispatchRuleNotifyRuleOutputWithContext(
 	return o
 }
 
-// The notification method. Valid values: dingTalk, sms, webhook, email, and wechat.
+// The notification method. Valid values: `dingTalk`, `sms`, `webhook`, `email`, and `wechat`.
 func (o DispatchRuleNotifyRuleOutput) NotifyChannels() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v DispatchRuleNotifyRule) []string { return v.NotifyChannels }).(pulumi.StringArrayOutput)
 }
@@ -624,7 +624,7 @@ type DispatchRuleNotifyRuleNotifyObject struct {
 	Name string `pulumi:"name"`
 	// The ID of the contact or contact group.
 	NotifyObjectId string `pulumi:"notifyObjectId"`
-	// The type of the alert contact. Valid values: ARMS_ROBOT: robot. ARMS_CONTACT: contact. ARMS_CONTACT_GROUP: contact group.
+	// The type of the alert contact. Valid values: `ARMS_CONTACT`, `ARMS_CONTACT_GROUP`, `ARMS_ROBOT`. ARMS_CONTACT: contact. ARMS_CONTACT_GROUP: contact group.
 	NotifyType string `pulumi:"notifyType"`
 }
 
@@ -644,7 +644,7 @@ type DispatchRuleNotifyRuleNotifyObjectArgs struct {
 	Name pulumi.StringInput `pulumi:"name"`
 	// The ID of the contact or contact group.
 	NotifyObjectId pulumi.StringInput `pulumi:"notifyObjectId"`
-	// The type of the alert contact. Valid values: ARMS_ROBOT: robot. ARMS_CONTACT: contact. ARMS_CONTACT_GROUP: contact group.
+	// The type of the alert contact. Valid values: `ARMS_CONTACT`, `ARMS_CONTACT_GROUP`, `ARMS_ROBOT`. ARMS_CONTACT: contact. ARMS_CONTACT_GROUP: contact group.
 	NotifyType pulumi.StringInput `pulumi:"notifyType"`
 }
 
@@ -709,7 +709,7 @@ func (o DispatchRuleNotifyRuleNotifyObjectOutput) NotifyObjectId() pulumi.String
 	return o.ApplyT(func(v DispatchRuleNotifyRuleNotifyObject) string { return v.NotifyObjectId }).(pulumi.StringOutput)
 }
 
-// The type of the alert contact. Valid values: ARMS_ROBOT: robot. ARMS_CONTACT: contact. ARMS_CONTACT_GROUP: contact group.
+// The type of the alert contact. Valid values: `ARMS_CONTACT`, `ARMS_CONTACT_GROUP`, `ARMS_ROBOT`. ARMS_CONTACT: contact. ARMS_CONTACT_GROUP: contact group.
 func (o DispatchRuleNotifyRuleNotifyObjectOutput) NotifyType() pulumi.StringOutput {
 	return o.ApplyT(func(v DispatchRuleNotifyRuleNotifyObject) string { return v.NotifyType }).(pulumi.StringOutput)
 }
@@ -901,6 +901,1004 @@ func (o DispatchRuleNotifyTemplateArrayOutput) Index(i pulumi.IntInput) Dispatch
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) DispatchRuleNotifyTemplate {
 		return vs[0].([]DispatchRuleNotifyTemplate)[vs[1].(int)]
 	}).(DispatchRuleNotifyTemplateOutput)
+}
+
+type NotificationPolicyGroupRule struct {
+	// The group interval, in seconds. Defaults to `30`. Available since v2.2.0.
+	GroupInterval *int `pulumi:"groupInterval"`
+	// The group wait time, in seconds. Defaults to `5`. Available since v2.2.0.
+	GroupWait *int `pulumi:"groupWait"`
+	// The grouping fields. An empty list is sent as an empty grouping array; omit the entire `groupRule` block to use the service's `alertname` grouping. Available since v2.2.0.
+	GroupingFields []string `pulumi:"groupingFields"`
+}
+
+// NotificationPolicyGroupRuleInput is an input type that accepts NotificationPolicyGroupRuleArgs and NotificationPolicyGroupRuleOutput values.
+// You can construct a concrete instance of `NotificationPolicyGroupRuleInput` via:
+//
+//	NotificationPolicyGroupRuleArgs{...}
+type NotificationPolicyGroupRuleInput interface {
+	pulumi.Input
+
+	ToNotificationPolicyGroupRuleOutput() NotificationPolicyGroupRuleOutput
+	ToNotificationPolicyGroupRuleOutputWithContext(context.Context) NotificationPolicyGroupRuleOutput
+}
+
+type NotificationPolicyGroupRuleArgs struct {
+	// The group interval, in seconds. Defaults to `30`. Available since v2.2.0.
+	GroupInterval pulumi.IntPtrInput `pulumi:"groupInterval"`
+	// The group wait time, in seconds. Defaults to `5`. Available since v2.2.0.
+	GroupWait pulumi.IntPtrInput `pulumi:"groupWait"`
+	// The grouping fields. An empty list is sent as an empty grouping array; omit the entire `groupRule` block to use the service's `alertname` grouping. Available since v2.2.0.
+	GroupingFields pulumi.StringArrayInput `pulumi:"groupingFields"`
+}
+
+func (NotificationPolicyGroupRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationPolicyGroupRule)(nil)).Elem()
+}
+
+func (i NotificationPolicyGroupRuleArgs) ToNotificationPolicyGroupRuleOutput() NotificationPolicyGroupRuleOutput {
+	return i.ToNotificationPolicyGroupRuleOutputWithContext(context.Background())
+}
+
+func (i NotificationPolicyGroupRuleArgs) ToNotificationPolicyGroupRuleOutputWithContext(ctx context.Context) NotificationPolicyGroupRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationPolicyGroupRuleOutput)
+}
+
+func (i NotificationPolicyGroupRuleArgs) ToNotificationPolicyGroupRulePtrOutput() NotificationPolicyGroupRulePtrOutput {
+	return i.ToNotificationPolicyGroupRulePtrOutputWithContext(context.Background())
+}
+
+func (i NotificationPolicyGroupRuleArgs) ToNotificationPolicyGroupRulePtrOutputWithContext(ctx context.Context) NotificationPolicyGroupRulePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationPolicyGroupRuleOutput).ToNotificationPolicyGroupRulePtrOutputWithContext(ctx)
+}
+
+// NotificationPolicyGroupRulePtrInput is an input type that accepts NotificationPolicyGroupRuleArgs, NotificationPolicyGroupRulePtr and NotificationPolicyGroupRulePtrOutput values.
+// You can construct a concrete instance of `NotificationPolicyGroupRulePtrInput` via:
+//
+//	        NotificationPolicyGroupRuleArgs{...}
+//
+//	or:
+//
+//	        nil
+type NotificationPolicyGroupRulePtrInput interface {
+	pulumi.Input
+
+	ToNotificationPolicyGroupRulePtrOutput() NotificationPolicyGroupRulePtrOutput
+	ToNotificationPolicyGroupRulePtrOutputWithContext(context.Context) NotificationPolicyGroupRulePtrOutput
+}
+
+type notificationPolicyGroupRulePtrType NotificationPolicyGroupRuleArgs
+
+func NotificationPolicyGroupRulePtr(v *NotificationPolicyGroupRuleArgs) NotificationPolicyGroupRulePtrInput {
+	return (*notificationPolicyGroupRulePtrType)(v)
+}
+
+func (*notificationPolicyGroupRulePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotificationPolicyGroupRule)(nil)).Elem()
+}
+
+func (i *notificationPolicyGroupRulePtrType) ToNotificationPolicyGroupRulePtrOutput() NotificationPolicyGroupRulePtrOutput {
+	return i.ToNotificationPolicyGroupRulePtrOutputWithContext(context.Background())
+}
+
+func (i *notificationPolicyGroupRulePtrType) ToNotificationPolicyGroupRulePtrOutputWithContext(ctx context.Context) NotificationPolicyGroupRulePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationPolicyGroupRulePtrOutput)
+}
+
+type NotificationPolicyGroupRuleOutput struct{ *pulumi.OutputState }
+
+func (NotificationPolicyGroupRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationPolicyGroupRule)(nil)).Elem()
+}
+
+func (o NotificationPolicyGroupRuleOutput) ToNotificationPolicyGroupRuleOutput() NotificationPolicyGroupRuleOutput {
+	return o
+}
+
+func (o NotificationPolicyGroupRuleOutput) ToNotificationPolicyGroupRuleOutputWithContext(ctx context.Context) NotificationPolicyGroupRuleOutput {
+	return o
+}
+
+func (o NotificationPolicyGroupRuleOutput) ToNotificationPolicyGroupRulePtrOutput() NotificationPolicyGroupRulePtrOutput {
+	return o.ToNotificationPolicyGroupRulePtrOutputWithContext(context.Background())
+}
+
+func (o NotificationPolicyGroupRuleOutput) ToNotificationPolicyGroupRulePtrOutputWithContext(ctx context.Context) NotificationPolicyGroupRulePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NotificationPolicyGroupRule) *NotificationPolicyGroupRule {
+		return &v
+	}).(NotificationPolicyGroupRulePtrOutput)
+}
+
+// The group interval, in seconds. Defaults to `30`. Available since v2.2.0.
+func (o NotificationPolicyGroupRuleOutput) GroupInterval() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v NotificationPolicyGroupRule) *int { return v.GroupInterval }).(pulumi.IntPtrOutput)
+}
+
+// The group wait time, in seconds. Defaults to `5`. Available since v2.2.0.
+func (o NotificationPolicyGroupRuleOutput) GroupWait() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v NotificationPolicyGroupRule) *int { return v.GroupWait }).(pulumi.IntPtrOutput)
+}
+
+// The grouping fields. An empty list is sent as an empty grouping array; omit the entire `groupRule` block to use the service's `alertname` grouping. Available since v2.2.0.
+func (o NotificationPolicyGroupRuleOutput) GroupingFields() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v NotificationPolicyGroupRule) []string { return v.GroupingFields }).(pulumi.StringArrayOutput)
+}
+
+type NotificationPolicyGroupRulePtrOutput struct{ *pulumi.OutputState }
+
+func (NotificationPolicyGroupRulePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotificationPolicyGroupRule)(nil)).Elem()
+}
+
+func (o NotificationPolicyGroupRulePtrOutput) ToNotificationPolicyGroupRulePtrOutput() NotificationPolicyGroupRulePtrOutput {
+	return o
+}
+
+func (o NotificationPolicyGroupRulePtrOutput) ToNotificationPolicyGroupRulePtrOutputWithContext(ctx context.Context) NotificationPolicyGroupRulePtrOutput {
+	return o
+}
+
+func (o NotificationPolicyGroupRulePtrOutput) Elem() NotificationPolicyGroupRuleOutput {
+	return o.ApplyT(func(v *NotificationPolicyGroupRule) NotificationPolicyGroupRule {
+		if v != nil {
+			return *v
+		}
+		var ret NotificationPolicyGroupRule
+		return ret
+	}).(NotificationPolicyGroupRuleOutput)
+}
+
+// The group interval, in seconds. Defaults to `30`. Available since v2.2.0.
+func (o NotificationPolicyGroupRulePtrOutput) GroupInterval() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *NotificationPolicyGroupRule) *int {
+		if v == nil {
+			return nil
+		}
+		return v.GroupInterval
+	}).(pulumi.IntPtrOutput)
+}
+
+// The group wait time, in seconds. Defaults to `5`. Available since v2.2.0.
+func (o NotificationPolicyGroupRulePtrOutput) GroupWait() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *NotificationPolicyGroupRule) *int {
+		if v == nil {
+			return nil
+		}
+		return v.GroupWait
+	}).(pulumi.IntPtrOutput)
+}
+
+// The grouping fields. An empty list is sent as an empty grouping array; omit the entire `groupRule` block to use the service's `alertname` grouping. Available since v2.2.0.
+func (o NotificationPolicyGroupRulePtrOutput) GroupingFields() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *NotificationPolicyGroupRule) []string {
+		if v == nil {
+			return nil
+		}
+		return v.GroupingFields
+	}).(pulumi.StringArrayOutput)
+}
+
+type NotificationPolicyMatchingRule struct {
+	// The matching conditions. See `matchingConditions` below. Available since v2.2.0.
+	MatchingConditions []NotificationPolicyMatchingRuleMatchingCondition `pulumi:"matchingConditions"`
+}
+
+// NotificationPolicyMatchingRuleInput is an input type that accepts NotificationPolicyMatchingRuleArgs and NotificationPolicyMatchingRuleOutput values.
+// You can construct a concrete instance of `NotificationPolicyMatchingRuleInput` via:
+//
+//	NotificationPolicyMatchingRuleArgs{...}
+type NotificationPolicyMatchingRuleInput interface {
+	pulumi.Input
+
+	ToNotificationPolicyMatchingRuleOutput() NotificationPolicyMatchingRuleOutput
+	ToNotificationPolicyMatchingRuleOutputWithContext(context.Context) NotificationPolicyMatchingRuleOutput
+}
+
+type NotificationPolicyMatchingRuleArgs struct {
+	// The matching conditions. See `matchingConditions` below. Available since v2.2.0.
+	MatchingConditions NotificationPolicyMatchingRuleMatchingConditionArrayInput `pulumi:"matchingConditions"`
+}
+
+func (NotificationPolicyMatchingRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationPolicyMatchingRule)(nil)).Elem()
+}
+
+func (i NotificationPolicyMatchingRuleArgs) ToNotificationPolicyMatchingRuleOutput() NotificationPolicyMatchingRuleOutput {
+	return i.ToNotificationPolicyMatchingRuleOutputWithContext(context.Background())
+}
+
+func (i NotificationPolicyMatchingRuleArgs) ToNotificationPolicyMatchingRuleOutputWithContext(ctx context.Context) NotificationPolicyMatchingRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationPolicyMatchingRuleOutput)
+}
+
+// NotificationPolicyMatchingRuleArrayInput is an input type that accepts NotificationPolicyMatchingRuleArray and NotificationPolicyMatchingRuleArrayOutput values.
+// You can construct a concrete instance of `NotificationPolicyMatchingRuleArrayInput` via:
+//
+//	NotificationPolicyMatchingRuleArray{ NotificationPolicyMatchingRuleArgs{...} }
+type NotificationPolicyMatchingRuleArrayInput interface {
+	pulumi.Input
+
+	ToNotificationPolicyMatchingRuleArrayOutput() NotificationPolicyMatchingRuleArrayOutput
+	ToNotificationPolicyMatchingRuleArrayOutputWithContext(context.Context) NotificationPolicyMatchingRuleArrayOutput
+}
+
+type NotificationPolicyMatchingRuleArray []NotificationPolicyMatchingRuleInput
+
+func (NotificationPolicyMatchingRuleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationPolicyMatchingRule)(nil)).Elem()
+}
+
+func (i NotificationPolicyMatchingRuleArray) ToNotificationPolicyMatchingRuleArrayOutput() NotificationPolicyMatchingRuleArrayOutput {
+	return i.ToNotificationPolicyMatchingRuleArrayOutputWithContext(context.Background())
+}
+
+func (i NotificationPolicyMatchingRuleArray) ToNotificationPolicyMatchingRuleArrayOutputWithContext(ctx context.Context) NotificationPolicyMatchingRuleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationPolicyMatchingRuleArrayOutput)
+}
+
+type NotificationPolicyMatchingRuleOutput struct{ *pulumi.OutputState }
+
+func (NotificationPolicyMatchingRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationPolicyMatchingRule)(nil)).Elem()
+}
+
+func (o NotificationPolicyMatchingRuleOutput) ToNotificationPolicyMatchingRuleOutput() NotificationPolicyMatchingRuleOutput {
+	return o
+}
+
+func (o NotificationPolicyMatchingRuleOutput) ToNotificationPolicyMatchingRuleOutputWithContext(ctx context.Context) NotificationPolicyMatchingRuleOutput {
+	return o
+}
+
+// The matching conditions. See `matchingConditions` below. Available since v2.2.0.
+func (o NotificationPolicyMatchingRuleOutput) MatchingConditions() NotificationPolicyMatchingRuleMatchingConditionArrayOutput {
+	return o.ApplyT(func(v NotificationPolicyMatchingRule) []NotificationPolicyMatchingRuleMatchingCondition {
+		return v.MatchingConditions
+	}).(NotificationPolicyMatchingRuleMatchingConditionArrayOutput)
+}
+
+type NotificationPolicyMatchingRuleArrayOutput struct{ *pulumi.OutputState }
+
+func (NotificationPolicyMatchingRuleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationPolicyMatchingRule)(nil)).Elem()
+}
+
+func (o NotificationPolicyMatchingRuleArrayOutput) ToNotificationPolicyMatchingRuleArrayOutput() NotificationPolicyMatchingRuleArrayOutput {
+	return o
+}
+
+func (o NotificationPolicyMatchingRuleArrayOutput) ToNotificationPolicyMatchingRuleArrayOutputWithContext(ctx context.Context) NotificationPolicyMatchingRuleArrayOutput {
+	return o
+}
+
+func (o NotificationPolicyMatchingRuleArrayOutput) Index(i pulumi.IntInput) NotificationPolicyMatchingRuleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) NotificationPolicyMatchingRule {
+		return vs[0].([]NotificationPolicyMatchingRule)[vs[1].(int)]
+	}).(NotificationPolicyMatchingRuleOutput)
+}
+
+type NotificationPolicyMatchingRuleMatchingCondition struct {
+	// The key of the matching condition. Available since v2.2.0.
+	Key string `pulumi:"key"`
+	// The operator of the matching condition. Valid values: `eq`, `neq`, `in`, `nin`, `re`, `nre`. Available since v2.2.0.
+	Operator string `pulumi:"operator"`
+	// The value of the matching condition. Available since v2.2.0.
+	Value string `pulumi:"value"`
+}
+
+// NotificationPolicyMatchingRuleMatchingConditionInput is an input type that accepts NotificationPolicyMatchingRuleMatchingConditionArgs and NotificationPolicyMatchingRuleMatchingConditionOutput values.
+// You can construct a concrete instance of `NotificationPolicyMatchingRuleMatchingConditionInput` via:
+//
+//	NotificationPolicyMatchingRuleMatchingConditionArgs{...}
+type NotificationPolicyMatchingRuleMatchingConditionInput interface {
+	pulumi.Input
+
+	ToNotificationPolicyMatchingRuleMatchingConditionOutput() NotificationPolicyMatchingRuleMatchingConditionOutput
+	ToNotificationPolicyMatchingRuleMatchingConditionOutputWithContext(context.Context) NotificationPolicyMatchingRuleMatchingConditionOutput
+}
+
+type NotificationPolicyMatchingRuleMatchingConditionArgs struct {
+	// The key of the matching condition. Available since v2.2.0.
+	Key pulumi.StringInput `pulumi:"key"`
+	// The operator of the matching condition. Valid values: `eq`, `neq`, `in`, `nin`, `re`, `nre`. Available since v2.2.0.
+	Operator pulumi.StringInput `pulumi:"operator"`
+	// The value of the matching condition. Available since v2.2.0.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (NotificationPolicyMatchingRuleMatchingConditionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationPolicyMatchingRuleMatchingCondition)(nil)).Elem()
+}
+
+func (i NotificationPolicyMatchingRuleMatchingConditionArgs) ToNotificationPolicyMatchingRuleMatchingConditionOutput() NotificationPolicyMatchingRuleMatchingConditionOutput {
+	return i.ToNotificationPolicyMatchingRuleMatchingConditionOutputWithContext(context.Background())
+}
+
+func (i NotificationPolicyMatchingRuleMatchingConditionArgs) ToNotificationPolicyMatchingRuleMatchingConditionOutputWithContext(ctx context.Context) NotificationPolicyMatchingRuleMatchingConditionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationPolicyMatchingRuleMatchingConditionOutput)
+}
+
+// NotificationPolicyMatchingRuleMatchingConditionArrayInput is an input type that accepts NotificationPolicyMatchingRuleMatchingConditionArray and NotificationPolicyMatchingRuleMatchingConditionArrayOutput values.
+// You can construct a concrete instance of `NotificationPolicyMatchingRuleMatchingConditionArrayInput` via:
+//
+//	NotificationPolicyMatchingRuleMatchingConditionArray{ NotificationPolicyMatchingRuleMatchingConditionArgs{...} }
+type NotificationPolicyMatchingRuleMatchingConditionArrayInput interface {
+	pulumi.Input
+
+	ToNotificationPolicyMatchingRuleMatchingConditionArrayOutput() NotificationPolicyMatchingRuleMatchingConditionArrayOutput
+	ToNotificationPolicyMatchingRuleMatchingConditionArrayOutputWithContext(context.Context) NotificationPolicyMatchingRuleMatchingConditionArrayOutput
+}
+
+type NotificationPolicyMatchingRuleMatchingConditionArray []NotificationPolicyMatchingRuleMatchingConditionInput
+
+func (NotificationPolicyMatchingRuleMatchingConditionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationPolicyMatchingRuleMatchingCondition)(nil)).Elem()
+}
+
+func (i NotificationPolicyMatchingRuleMatchingConditionArray) ToNotificationPolicyMatchingRuleMatchingConditionArrayOutput() NotificationPolicyMatchingRuleMatchingConditionArrayOutput {
+	return i.ToNotificationPolicyMatchingRuleMatchingConditionArrayOutputWithContext(context.Background())
+}
+
+func (i NotificationPolicyMatchingRuleMatchingConditionArray) ToNotificationPolicyMatchingRuleMatchingConditionArrayOutputWithContext(ctx context.Context) NotificationPolicyMatchingRuleMatchingConditionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationPolicyMatchingRuleMatchingConditionArrayOutput)
+}
+
+type NotificationPolicyMatchingRuleMatchingConditionOutput struct{ *pulumi.OutputState }
+
+func (NotificationPolicyMatchingRuleMatchingConditionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationPolicyMatchingRuleMatchingCondition)(nil)).Elem()
+}
+
+func (o NotificationPolicyMatchingRuleMatchingConditionOutput) ToNotificationPolicyMatchingRuleMatchingConditionOutput() NotificationPolicyMatchingRuleMatchingConditionOutput {
+	return o
+}
+
+func (o NotificationPolicyMatchingRuleMatchingConditionOutput) ToNotificationPolicyMatchingRuleMatchingConditionOutputWithContext(ctx context.Context) NotificationPolicyMatchingRuleMatchingConditionOutput {
+	return o
+}
+
+// The key of the matching condition. Available since v2.2.0.
+func (o NotificationPolicyMatchingRuleMatchingConditionOutput) Key() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationPolicyMatchingRuleMatchingCondition) string { return v.Key }).(pulumi.StringOutput)
+}
+
+// The operator of the matching condition. Valid values: `eq`, `neq`, `in`, `nin`, `re`, `nre`. Available since v2.2.0.
+func (o NotificationPolicyMatchingRuleMatchingConditionOutput) Operator() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationPolicyMatchingRuleMatchingCondition) string { return v.Operator }).(pulumi.StringOutput)
+}
+
+// The value of the matching condition. Available since v2.2.0.
+func (o NotificationPolicyMatchingRuleMatchingConditionOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationPolicyMatchingRuleMatchingCondition) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type NotificationPolicyMatchingRuleMatchingConditionArrayOutput struct{ *pulumi.OutputState }
+
+func (NotificationPolicyMatchingRuleMatchingConditionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationPolicyMatchingRuleMatchingCondition)(nil)).Elem()
+}
+
+func (o NotificationPolicyMatchingRuleMatchingConditionArrayOutput) ToNotificationPolicyMatchingRuleMatchingConditionArrayOutput() NotificationPolicyMatchingRuleMatchingConditionArrayOutput {
+	return o
+}
+
+func (o NotificationPolicyMatchingRuleMatchingConditionArrayOutput) ToNotificationPolicyMatchingRuleMatchingConditionArrayOutputWithContext(ctx context.Context) NotificationPolicyMatchingRuleMatchingConditionArrayOutput {
+	return o
+}
+
+func (o NotificationPolicyMatchingRuleMatchingConditionArrayOutput) Index(i pulumi.IntInput) NotificationPolicyMatchingRuleMatchingConditionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) NotificationPolicyMatchingRuleMatchingCondition {
+		return vs[0].([]NotificationPolicyMatchingRuleMatchingCondition)[vs[1].(int)]
+	}).(NotificationPolicyMatchingRuleMatchingConditionOutput)
+}
+
+type NotificationPolicyNotifyRule struct {
+	// The notification channels. Valid values: `dingTalk`, `email`, `sms`, `tts`, `webhook`. Available since v2.2.0.
+	NotifyChannels []string `pulumi:"notifyChannels"`
+	// The end time of the notification window, in `HH:mm` format. Available since v2.2.0.
+	NotifyEndTime *string `pulumi:"notifyEndTime"`
+	// The notification objects. See `notifyObjects` below. Available since v2.2.0.
+	NotifyObjects []NotificationPolicyNotifyRuleNotifyObject `pulumi:"notifyObjects"`
+	// The start time of the notification window, in `HH:mm` format. Available since v2.2.0.
+	NotifyStartTime *string `pulumi:"notifyStartTime"`
+}
+
+// NotificationPolicyNotifyRuleInput is an input type that accepts NotificationPolicyNotifyRuleArgs and NotificationPolicyNotifyRuleOutput values.
+// You can construct a concrete instance of `NotificationPolicyNotifyRuleInput` via:
+//
+//	NotificationPolicyNotifyRuleArgs{...}
+type NotificationPolicyNotifyRuleInput interface {
+	pulumi.Input
+
+	ToNotificationPolicyNotifyRuleOutput() NotificationPolicyNotifyRuleOutput
+	ToNotificationPolicyNotifyRuleOutputWithContext(context.Context) NotificationPolicyNotifyRuleOutput
+}
+
+type NotificationPolicyNotifyRuleArgs struct {
+	// The notification channels. Valid values: `dingTalk`, `email`, `sms`, `tts`, `webhook`. Available since v2.2.0.
+	NotifyChannels pulumi.StringArrayInput `pulumi:"notifyChannels"`
+	// The end time of the notification window, in `HH:mm` format. Available since v2.2.0.
+	NotifyEndTime pulumi.StringPtrInput `pulumi:"notifyEndTime"`
+	// The notification objects. See `notifyObjects` below. Available since v2.2.0.
+	NotifyObjects NotificationPolicyNotifyRuleNotifyObjectArrayInput `pulumi:"notifyObjects"`
+	// The start time of the notification window, in `HH:mm` format. Available since v2.2.0.
+	NotifyStartTime pulumi.StringPtrInput `pulumi:"notifyStartTime"`
+}
+
+func (NotificationPolicyNotifyRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationPolicyNotifyRule)(nil)).Elem()
+}
+
+func (i NotificationPolicyNotifyRuleArgs) ToNotificationPolicyNotifyRuleOutput() NotificationPolicyNotifyRuleOutput {
+	return i.ToNotificationPolicyNotifyRuleOutputWithContext(context.Background())
+}
+
+func (i NotificationPolicyNotifyRuleArgs) ToNotificationPolicyNotifyRuleOutputWithContext(ctx context.Context) NotificationPolicyNotifyRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationPolicyNotifyRuleOutput)
+}
+
+func (i NotificationPolicyNotifyRuleArgs) ToNotificationPolicyNotifyRulePtrOutput() NotificationPolicyNotifyRulePtrOutput {
+	return i.ToNotificationPolicyNotifyRulePtrOutputWithContext(context.Background())
+}
+
+func (i NotificationPolicyNotifyRuleArgs) ToNotificationPolicyNotifyRulePtrOutputWithContext(ctx context.Context) NotificationPolicyNotifyRulePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationPolicyNotifyRuleOutput).ToNotificationPolicyNotifyRulePtrOutputWithContext(ctx)
+}
+
+// NotificationPolicyNotifyRulePtrInput is an input type that accepts NotificationPolicyNotifyRuleArgs, NotificationPolicyNotifyRulePtr and NotificationPolicyNotifyRulePtrOutput values.
+// You can construct a concrete instance of `NotificationPolicyNotifyRulePtrInput` via:
+//
+//	        NotificationPolicyNotifyRuleArgs{...}
+//
+//	or:
+//
+//	        nil
+type NotificationPolicyNotifyRulePtrInput interface {
+	pulumi.Input
+
+	ToNotificationPolicyNotifyRulePtrOutput() NotificationPolicyNotifyRulePtrOutput
+	ToNotificationPolicyNotifyRulePtrOutputWithContext(context.Context) NotificationPolicyNotifyRulePtrOutput
+}
+
+type notificationPolicyNotifyRulePtrType NotificationPolicyNotifyRuleArgs
+
+func NotificationPolicyNotifyRulePtr(v *NotificationPolicyNotifyRuleArgs) NotificationPolicyNotifyRulePtrInput {
+	return (*notificationPolicyNotifyRulePtrType)(v)
+}
+
+func (*notificationPolicyNotifyRulePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotificationPolicyNotifyRule)(nil)).Elem()
+}
+
+func (i *notificationPolicyNotifyRulePtrType) ToNotificationPolicyNotifyRulePtrOutput() NotificationPolicyNotifyRulePtrOutput {
+	return i.ToNotificationPolicyNotifyRulePtrOutputWithContext(context.Background())
+}
+
+func (i *notificationPolicyNotifyRulePtrType) ToNotificationPolicyNotifyRulePtrOutputWithContext(ctx context.Context) NotificationPolicyNotifyRulePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationPolicyNotifyRulePtrOutput)
+}
+
+type NotificationPolicyNotifyRuleOutput struct{ *pulumi.OutputState }
+
+func (NotificationPolicyNotifyRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationPolicyNotifyRule)(nil)).Elem()
+}
+
+func (o NotificationPolicyNotifyRuleOutput) ToNotificationPolicyNotifyRuleOutput() NotificationPolicyNotifyRuleOutput {
+	return o
+}
+
+func (o NotificationPolicyNotifyRuleOutput) ToNotificationPolicyNotifyRuleOutputWithContext(ctx context.Context) NotificationPolicyNotifyRuleOutput {
+	return o
+}
+
+func (o NotificationPolicyNotifyRuleOutput) ToNotificationPolicyNotifyRulePtrOutput() NotificationPolicyNotifyRulePtrOutput {
+	return o.ToNotificationPolicyNotifyRulePtrOutputWithContext(context.Background())
+}
+
+func (o NotificationPolicyNotifyRuleOutput) ToNotificationPolicyNotifyRulePtrOutputWithContext(ctx context.Context) NotificationPolicyNotifyRulePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NotificationPolicyNotifyRule) *NotificationPolicyNotifyRule {
+		return &v
+	}).(NotificationPolicyNotifyRulePtrOutput)
+}
+
+// The notification channels. Valid values: `dingTalk`, `email`, `sms`, `tts`, `webhook`. Available since v2.2.0.
+func (o NotificationPolicyNotifyRuleOutput) NotifyChannels() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v NotificationPolicyNotifyRule) []string { return v.NotifyChannels }).(pulumi.StringArrayOutput)
+}
+
+// The end time of the notification window, in `HH:mm` format. Available since v2.2.0.
+func (o NotificationPolicyNotifyRuleOutput) NotifyEndTime() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationPolicyNotifyRule) *string { return v.NotifyEndTime }).(pulumi.StringPtrOutput)
+}
+
+// The notification objects. See `notifyObjects` below. Available since v2.2.0.
+func (o NotificationPolicyNotifyRuleOutput) NotifyObjects() NotificationPolicyNotifyRuleNotifyObjectArrayOutput {
+	return o.ApplyT(func(v NotificationPolicyNotifyRule) []NotificationPolicyNotifyRuleNotifyObject {
+		return v.NotifyObjects
+	}).(NotificationPolicyNotifyRuleNotifyObjectArrayOutput)
+}
+
+// The start time of the notification window, in `HH:mm` format. Available since v2.2.0.
+func (o NotificationPolicyNotifyRuleOutput) NotifyStartTime() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationPolicyNotifyRule) *string { return v.NotifyStartTime }).(pulumi.StringPtrOutput)
+}
+
+type NotificationPolicyNotifyRulePtrOutput struct{ *pulumi.OutputState }
+
+func (NotificationPolicyNotifyRulePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotificationPolicyNotifyRule)(nil)).Elem()
+}
+
+func (o NotificationPolicyNotifyRulePtrOutput) ToNotificationPolicyNotifyRulePtrOutput() NotificationPolicyNotifyRulePtrOutput {
+	return o
+}
+
+func (o NotificationPolicyNotifyRulePtrOutput) ToNotificationPolicyNotifyRulePtrOutputWithContext(ctx context.Context) NotificationPolicyNotifyRulePtrOutput {
+	return o
+}
+
+func (o NotificationPolicyNotifyRulePtrOutput) Elem() NotificationPolicyNotifyRuleOutput {
+	return o.ApplyT(func(v *NotificationPolicyNotifyRule) NotificationPolicyNotifyRule {
+		if v != nil {
+			return *v
+		}
+		var ret NotificationPolicyNotifyRule
+		return ret
+	}).(NotificationPolicyNotifyRuleOutput)
+}
+
+// The notification channels. Valid values: `dingTalk`, `email`, `sms`, `tts`, `webhook`. Available since v2.2.0.
+func (o NotificationPolicyNotifyRulePtrOutput) NotifyChannels() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *NotificationPolicyNotifyRule) []string {
+		if v == nil {
+			return nil
+		}
+		return v.NotifyChannels
+	}).(pulumi.StringArrayOutput)
+}
+
+// The end time of the notification window, in `HH:mm` format. Available since v2.2.0.
+func (o NotificationPolicyNotifyRulePtrOutput) NotifyEndTime() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationPolicyNotifyRule) *string {
+		if v == nil {
+			return nil
+		}
+		return v.NotifyEndTime
+	}).(pulumi.StringPtrOutput)
+}
+
+// The notification objects. See `notifyObjects` below. Available since v2.2.0.
+func (o NotificationPolicyNotifyRulePtrOutput) NotifyObjects() NotificationPolicyNotifyRuleNotifyObjectArrayOutput {
+	return o.ApplyT(func(v *NotificationPolicyNotifyRule) []NotificationPolicyNotifyRuleNotifyObject {
+		if v == nil {
+			return nil
+		}
+		return v.NotifyObjects
+	}).(NotificationPolicyNotifyRuleNotifyObjectArrayOutput)
+}
+
+// The start time of the notification window, in `HH:mm` format. Available since v2.2.0.
+func (o NotificationPolicyNotifyRulePtrOutput) NotifyStartTime() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationPolicyNotifyRule) *string {
+		if v == nil {
+			return nil
+		}
+		return v.NotifyStartTime
+	}).(pulumi.StringPtrOutput)
+}
+
+type NotificationPolicyNotifyRuleNotifyObject struct {
+	// The notification channels of the notification object (when the object is a contact). When omitted, the effective channels are returned in state. Valid values: `email`, `sms`, `tts`. Available since v2.2.0.
+	NotifyChannels []string `pulumi:"notifyChannels"`
+	// The ID of the notification object. Available since v2.2.0.
+	NotifyObjectId *int `pulumi:"notifyObjectId"`
+	// The name of the notification object. Available since v2.2.0.
+	NotifyObjectName *string `pulumi:"notifyObjectName"`
+	// The type of the notification object. Valid values: `CONTACT`, `CONTACT_GROUP`, `ARMS_CONTACT`, `ARMS_CONTACT_GROUP`, `DING_ROBOT_GROUP`, `CONTACT_SCHEDULE`. Available since v2.2.0.
+	NotifyObjectType *string `pulumi:"notifyObjectType"`
+}
+
+// NotificationPolicyNotifyRuleNotifyObjectInput is an input type that accepts NotificationPolicyNotifyRuleNotifyObjectArgs and NotificationPolicyNotifyRuleNotifyObjectOutput values.
+// You can construct a concrete instance of `NotificationPolicyNotifyRuleNotifyObjectInput` via:
+//
+//	NotificationPolicyNotifyRuleNotifyObjectArgs{...}
+type NotificationPolicyNotifyRuleNotifyObjectInput interface {
+	pulumi.Input
+
+	ToNotificationPolicyNotifyRuleNotifyObjectOutput() NotificationPolicyNotifyRuleNotifyObjectOutput
+	ToNotificationPolicyNotifyRuleNotifyObjectOutputWithContext(context.Context) NotificationPolicyNotifyRuleNotifyObjectOutput
+}
+
+type NotificationPolicyNotifyRuleNotifyObjectArgs struct {
+	// The notification channels of the notification object (when the object is a contact). When omitted, the effective channels are returned in state. Valid values: `email`, `sms`, `tts`. Available since v2.2.0.
+	NotifyChannels pulumi.StringArrayInput `pulumi:"notifyChannels"`
+	// The ID of the notification object. Available since v2.2.0.
+	NotifyObjectId pulumi.IntPtrInput `pulumi:"notifyObjectId"`
+	// The name of the notification object. Available since v2.2.0.
+	NotifyObjectName pulumi.StringPtrInput `pulumi:"notifyObjectName"`
+	// The type of the notification object. Valid values: `CONTACT`, `CONTACT_GROUP`, `ARMS_CONTACT`, `ARMS_CONTACT_GROUP`, `DING_ROBOT_GROUP`, `CONTACT_SCHEDULE`. Available since v2.2.0.
+	NotifyObjectType pulumi.StringPtrInput `pulumi:"notifyObjectType"`
+}
+
+func (NotificationPolicyNotifyRuleNotifyObjectArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationPolicyNotifyRuleNotifyObject)(nil)).Elem()
+}
+
+func (i NotificationPolicyNotifyRuleNotifyObjectArgs) ToNotificationPolicyNotifyRuleNotifyObjectOutput() NotificationPolicyNotifyRuleNotifyObjectOutput {
+	return i.ToNotificationPolicyNotifyRuleNotifyObjectOutputWithContext(context.Background())
+}
+
+func (i NotificationPolicyNotifyRuleNotifyObjectArgs) ToNotificationPolicyNotifyRuleNotifyObjectOutputWithContext(ctx context.Context) NotificationPolicyNotifyRuleNotifyObjectOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationPolicyNotifyRuleNotifyObjectOutput)
+}
+
+// NotificationPolicyNotifyRuleNotifyObjectArrayInput is an input type that accepts NotificationPolicyNotifyRuleNotifyObjectArray and NotificationPolicyNotifyRuleNotifyObjectArrayOutput values.
+// You can construct a concrete instance of `NotificationPolicyNotifyRuleNotifyObjectArrayInput` via:
+//
+//	NotificationPolicyNotifyRuleNotifyObjectArray{ NotificationPolicyNotifyRuleNotifyObjectArgs{...} }
+type NotificationPolicyNotifyRuleNotifyObjectArrayInput interface {
+	pulumi.Input
+
+	ToNotificationPolicyNotifyRuleNotifyObjectArrayOutput() NotificationPolicyNotifyRuleNotifyObjectArrayOutput
+	ToNotificationPolicyNotifyRuleNotifyObjectArrayOutputWithContext(context.Context) NotificationPolicyNotifyRuleNotifyObjectArrayOutput
+}
+
+type NotificationPolicyNotifyRuleNotifyObjectArray []NotificationPolicyNotifyRuleNotifyObjectInput
+
+func (NotificationPolicyNotifyRuleNotifyObjectArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationPolicyNotifyRuleNotifyObject)(nil)).Elem()
+}
+
+func (i NotificationPolicyNotifyRuleNotifyObjectArray) ToNotificationPolicyNotifyRuleNotifyObjectArrayOutput() NotificationPolicyNotifyRuleNotifyObjectArrayOutput {
+	return i.ToNotificationPolicyNotifyRuleNotifyObjectArrayOutputWithContext(context.Background())
+}
+
+func (i NotificationPolicyNotifyRuleNotifyObjectArray) ToNotificationPolicyNotifyRuleNotifyObjectArrayOutputWithContext(ctx context.Context) NotificationPolicyNotifyRuleNotifyObjectArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationPolicyNotifyRuleNotifyObjectArrayOutput)
+}
+
+type NotificationPolicyNotifyRuleNotifyObjectOutput struct{ *pulumi.OutputState }
+
+func (NotificationPolicyNotifyRuleNotifyObjectOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationPolicyNotifyRuleNotifyObject)(nil)).Elem()
+}
+
+func (o NotificationPolicyNotifyRuleNotifyObjectOutput) ToNotificationPolicyNotifyRuleNotifyObjectOutput() NotificationPolicyNotifyRuleNotifyObjectOutput {
+	return o
+}
+
+func (o NotificationPolicyNotifyRuleNotifyObjectOutput) ToNotificationPolicyNotifyRuleNotifyObjectOutputWithContext(ctx context.Context) NotificationPolicyNotifyRuleNotifyObjectOutput {
+	return o
+}
+
+// The notification channels of the notification object (when the object is a contact). When omitted, the effective channels are returned in state. Valid values: `email`, `sms`, `tts`. Available since v2.2.0.
+func (o NotificationPolicyNotifyRuleNotifyObjectOutput) NotifyChannels() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v NotificationPolicyNotifyRuleNotifyObject) []string { return v.NotifyChannels }).(pulumi.StringArrayOutput)
+}
+
+// The ID of the notification object. Available since v2.2.0.
+func (o NotificationPolicyNotifyRuleNotifyObjectOutput) NotifyObjectId() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v NotificationPolicyNotifyRuleNotifyObject) *int { return v.NotifyObjectId }).(pulumi.IntPtrOutput)
+}
+
+// The name of the notification object. Available since v2.2.0.
+func (o NotificationPolicyNotifyRuleNotifyObjectOutput) NotifyObjectName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationPolicyNotifyRuleNotifyObject) *string { return v.NotifyObjectName }).(pulumi.StringPtrOutput)
+}
+
+// The type of the notification object. Valid values: `CONTACT`, `CONTACT_GROUP`, `ARMS_CONTACT`, `ARMS_CONTACT_GROUP`, `DING_ROBOT_GROUP`, `CONTACT_SCHEDULE`. Available since v2.2.0.
+func (o NotificationPolicyNotifyRuleNotifyObjectOutput) NotifyObjectType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationPolicyNotifyRuleNotifyObject) *string { return v.NotifyObjectType }).(pulumi.StringPtrOutput)
+}
+
+type NotificationPolicyNotifyRuleNotifyObjectArrayOutput struct{ *pulumi.OutputState }
+
+func (NotificationPolicyNotifyRuleNotifyObjectArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationPolicyNotifyRuleNotifyObject)(nil)).Elem()
+}
+
+func (o NotificationPolicyNotifyRuleNotifyObjectArrayOutput) ToNotificationPolicyNotifyRuleNotifyObjectArrayOutput() NotificationPolicyNotifyRuleNotifyObjectArrayOutput {
+	return o
+}
+
+func (o NotificationPolicyNotifyRuleNotifyObjectArrayOutput) ToNotificationPolicyNotifyRuleNotifyObjectArrayOutputWithContext(ctx context.Context) NotificationPolicyNotifyRuleNotifyObjectArrayOutput {
+	return o
+}
+
+func (o NotificationPolicyNotifyRuleNotifyObjectArrayOutput) Index(i pulumi.IntInput) NotificationPolicyNotifyRuleNotifyObjectOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) NotificationPolicyNotifyRuleNotifyObject {
+		return vs[0].([]NotificationPolicyNotifyRuleNotifyObject)[vs[1].(int)]
+	}).(NotificationPolicyNotifyRuleNotifyObjectOutput)
+}
+
+type NotificationPolicyNotifyTemplate struct {
+	// The content of the email alert notification. Available since v2.2.0.
+	EmailContent *string `pulumi:"emailContent"`
+	// The content of the email recovery notification. Available since v2.2.0.
+	EmailRecoverContent *string `pulumi:"emailRecoverContent"`
+	// The title of the email recovery notification. Available since v2.2.0.
+	EmailRecoverTitle *string `pulumi:"emailRecoverTitle"`
+	// The title of the email alert notification. Available since v2.2.0.
+	EmailTitle *string `pulumi:"emailTitle"`
+	// The content of the robot alert notification. Available since v2.2.0.
+	RobotContent *string `pulumi:"robotContent"`
+	// The content of the SMS alert notification. Available since v2.2.0.
+	SmsContent *string `pulumi:"smsContent"`
+	// The content of the SMS recovery notification. Available since v2.2.0.
+	SmsRecoverContent *string `pulumi:"smsRecoverContent"`
+	// The content of the TTS alert notification. Available since v2.2.0.
+	TtsContent *string `pulumi:"ttsContent"`
+	// The content of the TTS recovery notification. Available since v2.2.0.
+	TtsRecoverContent *string `pulumi:"ttsRecoverContent"`
+}
+
+// NotificationPolicyNotifyTemplateInput is an input type that accepts NotificationPolicyNotifyTemplateArgs and NotificationPolicyNotifyTemplateOutput values.
+// You can construct a concrete instance of `NotificationPolicyNotifyTemplateInput` via:
+//
+//	NotificationPolicyNotifyTemplateArgs{...}
+type NotificationPolicyNotifyTemplateInput interface {
+	pulumi.Input
+
+	ToNotificationPolicyNotifyTemplateOutput() NotificationPolicyNotifyTemplateOutput
+	ToNotificationPolicyNotifyTemplateOutputWithContext(context.Context) NotificationPolicyNotifyTemplateOutput
+}
+
+type NotificationPolicyNotifyTemplateArgs struct {
+	// The content of the email alert notification. Available since v2.2.0.
+	EmailContent pulumi.StringPtrInput `pulumi:"emailContent"`
+	// The content of the email recovery notification. Available since v2.2.0.
+	EmailRecoverContent pulumi.StringPtrInput `pulumi:"emailRecoverContent"`
+	// The title of the email recovery notification. Available since v2.2.0.
+	EmailRecoverTitle pulumi.StringPtrInput `pulumi:"emailRecoverTitle"`
+	// The title of the email alert notification. Available since v2.2.0.
+	EmailTitle pulumi.StringPtrInput `pulumi:"emailTitle"`
+	// The content of the robot alert notification. Available since v2.2.0.
+	RobotContent pulumi.StringPtrInput `pulumi:"robotContent"`
+	// The content of the SMS alert notification. Available since v2.2.0.
+	SmsContent pulumi.StringPtrInput `pulumi:"smsContent"`
+	// The content of the SMS recovery notification. Available since v2.2.0.
+	SmsRecoverContent pulumi.StringPtrInput `pulumi:"smsRecoverContent"`
+	// The content of the TTS alert notification. Available since v2.2.0.
+	TtsContent pulumi.StringPtrInput `pulumi:"ttsContent"`
+	// The content of the TTS recovery notification. Available since v2.2.0.
+	TtsRecoverContent pulumi.StringPtrInput `pulumi:"ttsRecoverContent"`
+}
+
+func (NotificationPolicyNotifyTemplateArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationPolicyNotifyTemplate)(nil)).Elem()
+}
+
+func (i NotificationPolicyNotifyTemplateArgs) ToNotificationPolicyNotifyTemplateOutput() NotificationPolicyNotifyTemplateOutput {
+	return i.ToNotificationPolicyNotifyTemplateOutputWithContext(context.Background())
+}
+
+func (i NotificationPolicyNotifyTemplateArgs) ToNotificationPolicyNotifyTemplateOutputWithContext(ctx context.Context) NotificationPolicyNotifyTemplateOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationPolicyNotifyTemplateOutput)
+}
+
+func (i NotificationPolicyNotifyTemplateArgs) ToNotificationPolicyNotifyTemplatePtrOutput() NotificationPolicyNotifyTemplatePtrOutput {
+	return i.ToNotificationPolicyNotifyTemplatePtrOutputWithContext(context.Background())
+}
+
+func (i NotificationPolicyNotifyTemplateArgs) ToNotificationPolicyNotifyTemplatePtrOutputWithContext(ctx context.Context) NotificationPolicyNotifyTemplatePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationPolicyNotifyTemplateOutput).ToNotificationPolicyNotifyTemplatePtrOutputWithContext(ctx)
+}
+
+// NotificationPolicyNotifyTemplatePtrInput is an input type that accepts NotificationPolicyNotifyTemplateArgs, NotificationPolicyNotifyTemplatePtr and NotificationPolicyNotifyTemplatePtrOutput values.
+// You can construct a concrete instance of `NotificationPolicyNotifyTemplatePtrInput` via:
+//
+//	        NotificationPolicyNotifyTemplateArgs{...}
+//
+//	or:
+//
+//	        nil
+type NotificationPolicyNotifyTemplatePtrInput interface {
+	pulumi.Input
+
+	ToNotificationPolicyNotifyTemplatePtrOutput() NotificationPolicyNotifyTemplatePtrOutput
+	ToNotificationPolicyNotifyTemplatePtrOutputWithContext(context.Context) NotificationPolicyNotifyTemplatePtrOutput
+}
+
+type notificationPolicyNotifyTemplatePtrType NotificationPolicyNotifyTemplateArgs
+
+func NotificationPolicyNotifyTemplatePtr(v *NotificationPolicyNotifyTemplateArgs) NotificationPolicyNotifyTemplatePtrInput {
+	return (*notificationPolicyNotifyTemplatePtrType)(v)
+}
+
+func (*notificationPolicyNotifyTemplatePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotificationPolicyNotifyTemplate)(nil)).Elem()
+}
+
+func (i *notificationPolicyNotifyTemplatePtrType) ToNotificationPolicyNotifyTemplatePtrOutput() NotificationPolicyNotifyTemplatePtrOutput {
+	return i.ToNotificationPolicyNotifyTemplatePtrOutputWithContext(context.Background())
+}
+
+func (i *notificationPolicyNotifyTemplatePtrType) ToNotificationPolicyNotifyTemplatePtrOutputWithContext(ctx context.Context) NotificationPolicyNotifyTemplatePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationPolicyNotifyTemplatePtrOutput)
+}
+
+type NotificationPolicyNotifyTemplateOutput struct{ *pulumi.OutputState }
+
+func (NotificationPolicyNotifyTemplateOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationPolicyNotifyTemplate)(nil)).Elem()
+}
+
+func (o NotificationPolicyNotifyTemplateOutput) ToNotificationPolicyNotifyTemplateOutput() NotificationPolicyNotifyTemplateOutput {
+	return o
+}
+
+func (o NotificationPolicyNotifyTemplateOutput) ToNotificationPolicyNotifyTemplateOutputWithContext(ctx context.Context) NotificationPolicyNotifyTemplateOutput {
+	return o
+}
+
+func (o NotificationPolicyNotifyTemplateOutput) ToNotificationPolicyNotifyTemplatePtrOutput() NotificationPolicyNotifyTemplatePtrOutput {
+	return o.ToNotificationPolicyNotifyTemplatePtrOutputWithContext(context.Background())
+}
+
+func (o NotificationPolicyNotifyTemplateOutput) ToNotificationPolicyNotifyTemplatePtrOutputWithContext(ctx context.Context) NotificationPolicyNotifyTemplatePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NotificationPolicyNotifyTemplate) *NotificationPolicyNotifyTemplate {
+		return &v
+	}).(NotificationPolicyNotifyTemplatePtrOutput)
+}
+
+// The content of the email alert notification. Available since v2.2.0.
+func (o NotificationPolicyNotifyTemplateOutput) EmailContent() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationPolicyNotifyTemplate) *string { return v.EmailContent }).(pulumi.StringPtrOutput)
+}
+
+// The content of the email recovery notification. Available since v2.2.0.
+func (o NotificationPolicyNotifyTemplateOutput) EmailRecoverContent() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationPolicyNotifyTemplate) *string { return v.EmailRecoverContent }).(pulumi.StringPtrOutput)
+}
+
+// The title of the email recovery notification. Available since v2.2.0.
+func (o NotificationPolicyNotifyTemplateOutput) EmailRecoverTitle() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationPolicyNotifyTemplate) *string { return v.EmailRecoverTitle }).(pulumi.StringPtrOutput)
+}
+
+// The title of the email alert notification. Available since v2.2.0.
+func (o NotificationPolicyNotifyTemplateOutput) EmailTitle() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationPolicyNotifyTemplate) *string { return v.EmailTitle }).(pulumi.StringPtrOutput)
+}
+
+// The content of the robot alert notification. Available since v2.2.0.
+func (o NotificationPolicyNotifyTemplateOutput) RobotContent() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationPolicyNotifyTemplate) *string { return v.RobotContent }).(pulumi.StringPtrOutput)
+}
+
+// The content of the SMS alert notification. Available since v2.2.0.
+func (o NotificationPolicyNotifyTemplateOutput) SmsContent() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationPolicyNotifyTemplate) *string { return v.SmsContent }).(pulumi.StringPtrOutput)
+}
+
+// The content of the SMS recovery notification. Available since v2.2.0.
+func (o NotificationPolicyNotifyTemplateOutput) SmsRecoverContent() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationPolicyNotifyTemplate) *string { return v.SmsRecoverContent }).(pulumi.StringPtrOutput)
+}
+
+// The content of the TTS alert notification. Available since v2.2.0.
+func (o NotificationPolicyNotifyTemplateOutput) TtsContent() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationPolicyNotifyTemplate) *string { return v.TtsContent }).(pulumi.StringPtrOutput)
+}
+
+// The content of the TTS recovery notification. Available since v2.2.0.
+func (o NotificationPolicyNotifyTemplateOutput) TtsRecoverContent() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationPolicyNotifyTemplate) *string { return v.TtsRecoverContent }).(pulumi.StringPtrOutput)
+}
+
+type NotificationPolicyNotifyTemplatePtrOutput struct{ *pulumi.OutputState }
+
+func (NotificationPolicyNotifyTemplatePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotificationPolicyNotifyTemplate)(nil)).Elem()
+}
+
+func (o NotificationPolicyNotifyTemplatePtrOutput) ToNotificationPolicyNotifyTemplatePtrOutput() NotificationPolicyNotifyTemplatePtrOutput {
+	return o
+}
+
+func (o NotificationPolicyNotifyTemplatePtrOutput) ToNotificationPolicyNotifyTemplatePtrOutputWithContext(ctx context.Context) NotificationPolicyNotifyTemplatePtrOutput {
+	return o
+}
+
+func (o NotificationPolicyNotifyTemplatePtrOutput) Elem() NotificationPolicyNotifyTemplateOutput {
+	return o.ApplyT(func(v *NotificationPolicyNotifyTemplate) NotificationPolicyNotifyTemplate {
+		if v != nil {
+			return *v
+		}
+		var ret NotificationPolicyNotifyTemplate
+		return ret
+	}).(NotificationPolicyNotifyTemplateOutput)
+}
+
+// The content of the email alert notification. Available since v2.2.0.
+func (o NotificationPolicyNotifyTemplatePtrOutput) EmailContent() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationPolicyNotifyTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.EmailContent
+	}).(pulumi.StringPtrOutput)
+}
+
+// The content of the email recovery notification. Available since v2.2.0.
+func (o NotificationPolicyNotifyTemplatePtrOutput) EmailRecoverContent() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationPolicyNotifyTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.EmailRecoverContent
+	}).(pulumi.StringPtrOutput)
+}
+
+// The title of the email recovery notification. Available since v2.2.0.
+func (o NotificationPolicyNotifyTemplatePtrOutput) EmailRecoverTitle() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationPolicyNotifyTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.EmailRecoverTitle
+	}).(pulumi.StringPtrOutput)
+}
+
+// The title of the email alert notification. Available since v2.2.0.
+func (o NotificationPolicyNotifyTemplatePtrOutput) EmailTitle() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationPolicyNotifyTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.EmailTitle
+	}).(pulumi.StringPtrOutput)
+}
+
+// The content of the robot alert notification. Available since v2.2.0.
+func (o NotificationPolicyNotifyTemplatePtrOutput) RobotContent() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationPolicyNotifyTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.RobotContent
+	}).(pulumi.StringPtrOutput)
+}
+
+// The content of the SMS alert notification. Available since v2.2.0.
+func (o NotificationPolicyNotifyTemplatePtrOutput) SmsContent() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationPolicyNotifyTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SmsContent
+	}).(pulumi.StringPtrOutput)
+}
+
+// The content of the SMS recovery notification. Available since v2.2.0.
+func (o NotificationPolicyNotifyTemplatePtrOutput) SmsRecoverContent() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationPolicyNotifyTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SmsRecoverContent
+	}).(pulumi.StringPtrOutput)
+}
+
+// The content of the TTS alert notification. Available since v2.2.0.
+func (o NotificationPolicyNotifyTemplatePtrOutput) TtsContent() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationPolicyNotifyTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.TtsContent
+	}).(pulumi.StringPtrOutput)
+}
+
+// The content of the TTS recovery notification. Available since v2.2.0.
+func (o NotificationPolicyNotifyTemplatePtrOutput) TtsRecoverContent() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationPolicyNotifyTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.TtsRecoverContent
+	}).(pulumi.StringPtrOutput)
 }
 
 type PrometheusAlertRuleAnnotation struct {
@@ -1118,7 +2116,7 @@ func (o PrometheusAlertRuleLabelArrayOutput) Index(i pulumi.IntInput) Prometheus
 type SyntheticTaskAvailableAssertion struct {
 	// Expected value.
 	Expect string `pulumi:"expect"`
-	// Condition: gt: greater than; gte: greater than or equal to; lt: less than; te: less than or equal to; eq: equal to; neq: not equal to; ctn: contains; nctn: does not contain; exist: exists; n_exist: does not exist; belong: belongs to; reg_match: regular matching.
+	// Condition: gt: greater than; gte: greater than or equal to; lt: less than; te: less than or equal to; eq: equal to; neq: not equal to; ctn: contains; nctn: does not contain; exist: exists; `nExist`: does not exist; belong: belongs to; `regMatch`: regular matching.
 	Operator string `pulumi:"operator"`
 	// Check the target. If the target is HttpResCode, HttpResBody, or httpressetime, you do not need to specify the target. If the target is HttpResHead, you need to specify the key in the header. If the target is HttpResHead, you need to use jsonPath.
 	Target *string `pulumi:"target"`
@@ -1140,7 +2138,7 @@ type SyntheticTaskAvailableAssertionInput interface {
 type SyntheticTaskAvailableAssertionArgs struct {
 	// Expected value.
 	Expect pulumi.StringInput `pulumi:"expect"`
-	// Condition: gt: greater than; gte: greater than or equal to; lt: less than; te: less than or equal to; eq: equal to; neq: not equal to; ctn: contains; nctn: does not contain; exist: exists; n_exist: does not exist; belong: belongs to; reg_match: regular matching.
+	// Condition: gt: greater than; gte: greater than or equal to; lt: less than; te: less than or equal to; eq: equal to; neq: not equal to; ctn: contains; nctn: does not contain; exist: exists; `nExist`: does not exist; belong: belongs to; `regMatch`: regular matching.
 	Operator pulumi.StringInput `pulumi:"operator"`
 	// Check the target. If the target is HttpResCode, HttpResBody, or httpressetime, you do not need to specify the target. If the target is HttpResHead, you need to specify the key in the header. If the target is HttpResHead, you need to use jsonPath.
 	Target pulumi.StringPtrInput `pulumi:"target"`
@@ -1204,7 +2202,7 @@ func (o SyntheticTaskAvailableAssertionOutput) Expect() pulumi.StringOutput {
 	return o.ApplyT(func(v SyntheticTaskAvailableAssertion) string { return v.Expect }).(pulumi.StringOutput)
 }
 
-// Condition: gt: greater than; gte: greater than or equal to; lt: less than; te: less than or equal to; eq: equal to; neq: not equal to; ctn: contains; nctn: does not contain; exist: exists; n_exist: does not exist; belong: belongs to; reg_match: regular matching.
+// Condition: gt: greater than; gte: greater than or equal to; lt: less than; te: less than or equal to; eq: equal to; neq: not equal to; ctn: contains; nctn: does not contain; exist: exists; `nExist`: does not exist; belong: belongs to; `regMatch`: regular matching.
 func (o SyntheticTaskAvailableAssertionOutput) Operator() pulumi.StringOutput {
 	return o.ApplyT(func(v SyntheticTaskAvailableAssertion) string { return v.Operator }).(pulumi.StringOutput)
 }
@@ -2725,7 +3723,7 @@ type SyntheticTaskMonitorConfFileDownload struct {
 	// - 1: Validation string
 	// - 2:MD5 validation.
 	VerifyWay *int `pulumi:"verifyWay"`
-	// DNS hijack whitelist. Match rules support IP, IP wildcard, subnet mask, and CNAME. Multiple match rules can be filled in. Multiple match rules are separated by vertical bars (|). For example, www.aliyun.com:203.0.3.55 | 203.3.44.67 indicates that all other IP addresses under the www.aliyun.com domain except 203.0.3.55 and 203.3.44.67 are hijacked.
+	// DNS hijack whitelist. Match rules support IP, IP wildcard, subnet mask, and CNAME. Multiple match rules can be filled in. Multiple match rules are separated by vertical bars (|). For example, <www.aliyun.com:203.0.3.55> | 203.3.44.67 indicates that all other IP addresses under the <www.aliyun.com> domain except 203.0.3.55 and 203.3.44.67 are hijacked.
 	WhiteList *string `pulumi:"whiteList"`
 }
 
@@ -2785,7 +3783,7 @@ type SyntheticTaskMonitorConfFileDownloadArgs struct {
 	// - 1: Validation string
 	// - 2:MD5 validation.
 	VerifyWay pulumi.IntPtrInput `pulumi:"verifyWay"`
-	// DNS hijack whitelist. Match rules support IP, IP wildcard, subnet mask, and CNAME. Multiple match rules can be filled in. Multiple match rules are separated by vertical bars (|). For example, www.aliyun.com:203.0.3.55 | 203.3.44.67 indicates that all other IP addresses under the www.aliyun.com domain except 203.0.3.55 and 203.3.44.67 are hijacked.
+	// DNS hijack whitelist. Match rules support IP, IP wildcard, subnet mask, and CNAME. Multiple match rules can be filled in. Multiple match rules are separated by vertical bars (|). For example, <www.aliyun.com:203.0.3.55> | 203.3.44.67 indicates that all other IP addresses under the <www.aliyun.com> domain except 203.0.3.55 and 203.3.44.67 are hijacked.
 	WhiteList pulumi.StringPtrInput `pulumi:"whiteList"`
 }
 
@@ -2961,7 +3959,7 @@ func (o SyntheticTaskMonitorConfFileDownloadOutput) VerifyWay() pulumi.IntPtrOut
 	return o.ApplyT(func(v SyntheticTaskMonitorConfFileDownload) *int { return v.VerifyWay }).(pulumi.IntPtrOutput)
 }
 
-// DNS hijack whitelist. Match rules support IP, IP wildcard, subnet mask, and CNAME. Multiple match rules can be filled in. Multiple match rules are separated by vertical bars (|). For example, www.aliyun.com:203.0.3.55 | 203.3.44.67 indicates that all other IP addresses under the www.aliyun.com domain except 203.0.3.55 and 203.3.44.67 are hijacked.
+// DNS hijack whitelist. Match rules support IP, IP wildcard, subnet mask, and CNAME. Multiple match rules can be filled in. Multiple match rules are separated by vertical bars (|). For example, <www.aliyun.com:203.0.3.55> | 203.3.44.67 indicates that all other IP addresses under the <www.aliyun.com> domain except 203.0.3.55 and 203.3.44.67 are hijacked.
 func (o SyntheticTaskMonitorConfFileDownloadOutput) WhiteList() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SyntheticTaskMonitorConfFileDownload) *string { return v.WhiteList }).(pulumi.StringPtrOutput)
 }
@@ -3170,7 +4168,7 @@ func (o SyntheticTaskMonitorConfFileDownloadPtrOutput) VerifyWay() pulumi.IntPtr
 	}).(pulumi.IntPtrOutput)
 }
 
-// DNS hijack whitelist. Match rules support IP, IP wildcard, subnet mask, and CNAME. Multiple match rules can be filled in. Multiple match rules are separated by vertical bars (|). For example, www.aliyun.com:203.0.3.55 | 203.3.44.67 indicates that all other IP addresses under the www.aliyun.com domain except 203.0.3.55 and 203.3.44.67 are hijacked.
+// DNS hijack whitelist. Match rules support IP, IP wildcard, subnet mask, and CNAME. Multiple match rules can be filled in. Multiple match rules are separated by vertical bars (|). For example, <www.aliyun.com:203.0.3.55> | 203.3.44.67 indicates that all other IP addresses under the <www.aliyun.com> domain except 203.0.3.55 and 203.3.44.67 are hijacked.
 func (o SyntheticTaskMonitorConfFileDownloadPtrOutput) WhiteList() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *SyntheticTaskMonitorConfFileDownload) *string {
 		if v == nil {
@@ -3970,7 +4968,7 @@ type SyntheticTaskMonitorConfStream struct {
 	StreamType *int `pulumi:"streamType"`
 	// The target URL.
 	TargetUrl *string `pulumi:"targetUrl"`
-	// DNS hijack whitelist. Match rules support IP, IP wildcard, subnet mask, and CNAME. Multiple match rules can be filled in. Multiple match rules are separated by vertical bars (|). For example, www.aliyun.com:203.0.3.55 | 203.3.44.67 indicates that all other IP addresses under the www.aliyun.com domain except 203.0.3.55 and 203.3.44.67 are hijacked.
+	// DNS hijack whitelist. Match rules support IP, IP wildcard, subnet mask, and CNAME. Multiple match rules can be filled in. Multiple match rules are separated by vertical bars (|). For example, <www.aliyun.com:203.0.3.55> | 203.3.44.67 indicates that all other IP addresses under the <www.aliyun.com> domain except 203.0.3.55 and 203.3.44.67 are hijacked.
 	WhiteList *string `pulumi:"whiteList"`
 }
 
@@ -4002,7 +5000,7 @@ type SyntheticTaskMonitorConfStreamArgs struct {
 	StreamType pulumi.IntPtrInput `pulumi:"streamType"`
 	// The target URL.
 	TargetUrl pulumi.StringPtrInput `pulumi:"targetUrl"`
-	// DNS hijack whitelist. Match rules support IP, IP wildcard, subnet mask, and CNAME. Multiple match rules can be filled in. Multiple match rules are separated by vertical bars (|). For example, www.aliyun.com:203.0.3.55 | 203.3.44.67 indicates that all other IP addresses under the www.aliyun.com domain except 203.0.3.55 and 203.3.44.67 are hijacked.
+	// DNS hijack whitelist. Match rules support IP, IP wildcard, subnet mask, and CNAME. Multiple match rules can be filled in. Multiple match rules are separated by vertical bars (|). For example, <www.aliyun.com:203.0.3.55> | 203.3.44.67 indicates that all other IP addresses under the <www.aliyun.com> domain except 203.0.3.55 and 203.3.44.67 are hijacked.
 	WhiteList pulumi.StringPtrInput `pulumi:"whiteList"`
 }
 
@@ -4117,7 +5115,7 @@ func (o SyntheticTaskMonitorConfStreamOutput) TargetUrl() pulumi.StringPtrOutput
 	return o.ApplyT(func(v SyntheticTaskMonitorConfStream) *string { return v.TargetUrl }).(pulumi.StringPtrOutput)
 }
 
-// DNS hijack whitelist. Match rules support IP, IP wildcard, subnet mask, and CNAME. Multiple match rules can be filled in. Multiple match rules are separated by vertical bars (|). For example, www.aliyun.com:203.0.3.55 | 203.3.44.67 indicates that all other IP addresses under the www.aliyun.com domain except 203.0.3.55 and 203.3.44.67 are hijacked.
+// DNS hijack whitelist. Match rules support IP, IP wildcard, subnet mask, and CNAME. Multiple match rules can be filled in. Multiple match rules are separated by vertical bars (|). For example, <www.aliyun.com:203.0.3.55> | 203.3.44.67 indicates that all other IP addresses under the <www.aliyun.com> domain except 203.0.3.55 and 203.3.44.67 are hijacked.
 func (o SyntheticTaskMonitorConfStreamOutput) WhiteList() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SyntheticTaskMonitorConfStream) *string { return v.WhiteList }).(pulumi.StringPtrOutput)
 }
@@ -4210,7 +5208,7 @@ func (o SyntheticTaskMonitorConfStreamPtrOutput) TargetUrl() pulumi.StringPtrOut
 	}).(pulumi.StringPtrOutput)
 }
 
-// DNS hijack whitelist. Match rules support IP, IP wildcard, subnet mask, and CNAME. Multiple match rules can be filled in. Multiple match rules are separated by vertical bars (|). For example, www.aliyun.com:203.0.3.55 | 203.3.44.67 indicates that all other IP addresses under the www.aliyun.com domain except 203.0.3.55 and 203.3.44.67 are hijacked.
+// DNS hijack whitelist. Match rules support IP, IP wildcard, subnet mask, and CNAME. Multiple match rules can be filled in. Multiple match rules are separated by vertical bars (|). For example, <www.aliyun.com:203.0.3.55> | 203.3.44.67 indicates that all other IP addresses under the <www.aliyun.com> domain except 203.0.3.55 and 203.3.44.67 are hijacked.
 func (o SyntheticTaskMonitorConfStreamPtrOutput) WhiteList() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *SyntheticTaskMonitorConfStream) *string {
 		if v == nil {
@@ -4238,7 +5236,7 @@ type SyntheticTaskMonitorConfWebsite struct {
 	DisableCache *int `pulumi:"disableCache"`
 	// The Accept-Encoding field is used to determine whether to Accept compressed files. 0-do not disable, 1-disable, the default is 0.
 	DisableCompression *int `pulumi:"disableCompression"`
-	// When a domain name (such as www.aliyun.com) is resolved, if the resolved IP address or CNAME is not in the DNS hijacking white list, the user will fail to access or return a target IP address that is not Aliyun. If the IP or CNAME in the resolution result is in the DNS white list, it will be determined that DNS hijacking has not occurred.  Fill in the format: Domain name: matching rules. Match rules support IP, IP wildcard, subnet mask, and CNAME. Multiple match rules can be filled in. Multiple match rules are separated by vertical bars (|). For example, www.aliyun.com:203.0.3.55 | 203.3.44.67 indicates that all other IP addresses under the www.aliyun.com domain except 203.0.3.55 and 203.3.44.67 are hijacked.
+	// When a domain name (such as <www.aliyun.com>) is resolved, if the resolved IP address or CNAME is not in the DNS hijacking white list, the user will fail to access or return a target IP address that is not Aliyun. If the IP or CNAME in the resolution result is in the DNS white list, it will be determined that DNS hijacking has not occurred.  Fill in the format: Domain name: matching rules. Match rules support IP, IP wildcard, subnet mask, and CNAME. Multiple match rules can be filled in. Multiple match rules are separated by vertical bars (|). For example, <www.aliyun.com:203.0.3.55> | 203.3.44.67 indicates that all other IP addresses under the <www.aliyun.com> domain except 203.0.3.55 and 203.3.44.67 are hijacked.
 	DnsHijackWhitelist *string `pulumi:"dnsHijackWhitelist"`
 	// If an element configured in the element blacklist appears during page loading, the element is not requested to be loaded.
 	ElementBlacklist *string `pulumi:"elementBlacklist"`
@@ -4252,7 +5250,7 @@ type SyntheticTaskMonitorConfWebsite struct {
 	IgnoreCertificateError *int `pulumi:"ignoreCertificateError"`
 	// Monitoring timeout, in ms. Not required, 20000 by default.
 	MonitorTimeout *int `pulumi:"monitorTimeout"`
-	// Monitoring the page appears to be tampered with elements other than the domain settings that belong to the page. Common manifestations are pop-up advertisements, floating advertisements, jumps, etc.  Fill in the format: Domain name: Element. You can fill multiple elements separated by a vertical bar (|). For example, www.aliyun.com:|/cc/bb/a.gif |/vv/bb/cc.jpg indicates that all the other elements of the www.aliyun.com domain name except the basic document,/cc/bb/a.gif, and/vv/bb/cc.jpg are tampered.
+	// Monitoring the page appears to be tampered with elements other than the domain settings that belong to the page. Common manifestations are pop-up advertisements, floating advertisements, jumps, etc.  Fill in the format: Domain name: Element. You can fill multiple elements separated by a vertical bar (|). For example, <www.aliyun.com:|/cc/bb/a.gif> |/vv/bb/cc.jpg indicates that all the other elements of the <www.aliyun.com> domain name except the basic document,/cc/bb/a.gif, and/vv/bb/cc.jpg are tampered.
 	PageTamper *string `pulumi:"pageTamper"`
 	// When redirection occurs, whether to continue browsing, 0-No, 1-Yes, the default is 1.
 	Redirection *int `pulumi:"redirection"`
@@ -4297,7 +5295,7 @@ type SyntheticTaskMonitorConfWebsiteArgs struct {
 	DisableCache pulumi.IntPtrInput `pulumi:"disableCache"`
 	// The Accept-Encoding field is used to determine whether to Accept compressed files. 0-do not disable, 1-disable, the default is 0.
 	DisableCompression pulumi.IntPtrInput `pulumi:"disableCompression"`
-	// When a domain name (such as www.aliyun.com) is resolved, if the resolved IP address or CNAME is not in the DNS hijacking white list, the user will fail to access or return a target IP address that is not Aliyun. If the IP or CNAME in the resolution result is in the DNS white list, it will be determined that DNS hijacking has not occurred.  Fill in the format: Domain name: matching rules. Match rules support IP, IP wildcard, subnet mask, and CNAME. Multiple match rules can be filled in. Multiple match rules are separated by vertical bars (|). For example, www.aliyun.com:203.0.3.55 | 203.3.44.67 indicates that all other IP addresses under the www.aliyun.com domain except 203.0.3.55 and 203.3.44.67 are hijacked.
+	// When a domain name (such as <www.aliyun.com>) is resolved, if the resolved IP address or CNAME is not in the DNS hijacking white list, the user will fail to access or return a target IP address that is not Aliyun. If the IP or CNAME in the resolution result is in the DNS white list, it will be determined that DNS hijacking has not occurred.  Fill in the format: Domain name: matching rules. Match rules support IP, IP wildcard, subnet mask, and CNAME. Multiple match rules can be filled in. Multiple match rules are separated by vertical bars (|). For example, <www.aliyun.com:203.0.3.55> | 203.3.44.67 indicates that all other IP addresses under the <www.aliyun.com> domain except 203.0.3.55 and 203.3.44.67 are hijacked.
 	DnsHijackWhitelist pulumi.StringPtrInput `pulumi:"dnsHijackWhitelist"`
 	// If an element configured in the element blacklist appears during page loading, the element is not requested to be loaded.
 	ElementBlacklist pulumi.StringPtrInput `pulumi:"elementBlacklist"`
@@ -4311,7 +5309,7 @@ type SyntheticTaskMonitorConfWebsiteArgs struct {
 	IgnoreCertificateError pulumi.IntPtrInput `pulumi:"ignoreCertificateError"`
 	// Monitoring timeout, in ms. Not required, 20000 by default.
 	MonitorTimeout pulumi.IntPtrInput `pulumi:"monitorTimeout"`
-	// Monitoring the page appears to be tampered with elements other than the domain settings that belong to the page. Common manifestations are pop-up advertisements, floating advertisements, jumps, etc.  Fill in the format: Domain name: Element. You can fill multiple elements separated by a vertical bar (|). For example, www.aliyun.com:|/cc/bb/a.gif |/vv/bb/cc.jpg indicates that all the other elements of the www.aliyun.com domain name except the basic document,/cc/bb/a.gif, and/vv/bb/cc.jpg are tampered.
+	// Monitoring the page appears to be tampered with elements other than the domain settings that belong to the page. Common manifestations are pop-up advertisements, floating advertisements, jumps, etc.  Fill in the format: Domain name: Element. You can fill multiple elements separated by a vertical bar (|). For example, <www.aliyun.com:|/cc/bb/a.gif> |/vv/bb/cc.jpg indicates that all the other elements of the <www.aliyun.com> domain name except the basic document,/cc/bb/a.gif, and/vv/bb/cc.jpg are tampered.
 	PageTamper pulumi.StringPtrInput `pulumi:"pageTamper"`
 	// When redirection occurs, whether to continue browsing, 0-No, 1-Yes, the default is 1.
 	Redirection pulumi.IntPtrInput `pulumi:"redirection"`
@@ -4436,7 +5434,7 @@ func (o SyntheticTaskMonitorConfWebsiteOutput) DisableCompression() pulumi.IntPt
 	return o.ApplyT(func(v SyntheticTaskMonitorConfWebsite) *int { return v.DisableCompression }).(pulumi.IntPtrOutput)
 }
 
-// When a domain name (such as www.aliyun.com) is resolved, if the resolved IP address or CNAME is not in the DNS hijacking white list, the user will fail to access or return a target IP address that is not Aliyun. If the IP or CNAME in the resolution result is in the DNS white list, it will be determined that DNS hijacking has not occurred.  Fill in the format: Domain name: matching rules. Match rules support IP, IP wildcard, subnet mask, and CNAME. Multiple match rules can be filled in. Multiple match rules are separated by vertical bars (|). For example, www.aliyun.com:203.0.3.55 | 203.3.44.67 indicates that all other IP addresses under the www.aliyun.com domain except 203.0.3.55 and 203.3.44.67 are hijacked.
+// When a domain name (such as <www.aliyun.com>) is resolved, if the resolved IP address or CNAME is not in the DNS hijacking white list, the user will fail to access or return a target IP address that is not Aliyun. If the IP or CNAME in the resolution result is in the DNS white list, it will be determined that DNS hijacking has not occurred.  Fill in the format: Domain name: matching rules. Match rules support IP, IP wildcard, subnet mask, and CNAME. Multiple match rules can be filled in. Multiple match rules are separated by vertical bars (|). For example, <www.aliyun.com:203.0.3.55> | 203.3.44.67 indicates that all other IP addresses under the <www.aliyun.com> domain except 203.0.3.55 and 203.3.44.67 are hijacked.
 func (o SyntheticTaskMonitorConfWebsiteOutput) DnsHijackWhitelist() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SyntheticTaskMonitorConfWebsite) *string { return v.DnsHijackWhitelist }).(pulumi.StringPtrOutput)
 }
@@ -4471,7 +5469,7 @@ func (o SyntheticTaskMonitorConfWebsiteOutput) MonitorTimeout() pulumi.IntPtrOut
 	return o.ApplyT(func(v SyntheticTaskMonitorConfWebsite) *int { return v.MonitorTimeout }).(pulumi.IntPtrOutput)
 }
 
-// Monitoring the page appears to be tampered with elements other than the domain settings that belong to the page. Common manifestations are pop-up advertisements, floating advertisements, jumps, etc.  Fill in the format: Domain name: Element. You can fill multiple elements separated by a vertical bar (|). For example, www.aliyun.com:|/cc/bb/a.gif |/vv/bb/cc.jpg indicates that all the other elements of the www.aliyun.com domain name except the basic document,/cc/bb/a.gif, and/vv/bb/cc.jpg are tampered.
+// Monitoring the page appears to be tampered with elements other than the domain settings that belong to the page. Common manifestations are pop-up advertisements, floating advertisements, jumps, etc.  Fill in the format: Domain name: Element. You can fill multiple elements separated by a vertical bar (|). For example, <www.aliyun.com:|/cc/bb/a.gif> |/vv/bb/cc.jpg indicates that all the other elements of the <www.aliyun.com> domain name except the basic document,/cc/bb/a.gif, and/vv/bb/cc.jpg are tampered.
 func (o SyntheticTaskMonitorConfWebsiteOutput) PageTamper() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SyntheticTaskMonitorConfWebsite) *string { return v.PageTamper }).(pulumi.StringPtrOutput)
 }
@@ -4587,7 +5585,7 @@ func (o SyntheticTaskMonitorConfWebsitePtrOutput) DisableCompression() pulumi.In
 	}).(pulumi.IntPtrOutput)
 }
 
-// When a domain name (such as www.aliyun.com) is resolved, if the resolved IP address or CNAME is not in the DNS hijacking white list, the user will fail to access or return a target IP address that is not Aliyun. If the IP or CNAME in the resolution result is in the DNS white list, it will be determined that DNS hijacking has not occurred.  Fill in the format: Domain name: matching rules. Match rules support IP, IP wildcard, subnet mask, and CNAME. Multiple match rules can be filled in. Multiple match rules are separated by vertical bars (|). For example, www.aliyun.com:203.0.3.55 | 203.3.44.67 indicates that all other IP addresses under the www.aliyun.com domain except 203.0.3.55 and 203.3.44.67 are hijacked.
+// When a domain name (such as <www.aliyun.com>) is resolved, if the resolved IP address or CNAME is not in the DNS hijacking white list, the user will fail to access or return a target IP address that is not Aliyun. If the IP or CNAME in the resolution result is in the DNS white list, it will be determined that DNS hijacking has not occurred.  Fill in the format: Domain name: matching rules. Match rules support IP, IP wildcard, subnet mask, and CNAME. Multiple match rules can be filled in. Multiple match rules are separated by vertical bars (|). For example, <www.aliyun.com:203.0.3.55> | 203.3.44.67 indicates that all other IP addresses under the <www.aliyun.com> domain except 203.0.3.55 and 203.3.44.67 are hijacked.
 func (o SyntheticTaskMonitorConfWebsitePtrOutput) DnsHijackWhitelist() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *SyntheticTaskMonitorConfWebsite) *string {
 		if v == nil {
@@ -4657,7 +5655,7 @@ func (o SyntheticTaskMonitorConfWebsitePtrOutput) MonitorTimeout() pulumi.IntPtr
 	}).(pulumi.IntPtrOutput)
 }
 
-// Monitoring the page appears to be tampered with elements other than the domain settings that belong to the page. Common manifestations are pop-up advertisements, floating advertisements, jumps, etc.  Fill in the format: Domain name: Element. You can fill multiple elements separated by a vertical bar (|). For example, www.aliyun.com:|/cc/bb/a.gif |/vv/bb/cc.jpg indicates that all the other elements of the www.aliyun.com domain name except the basic document,/cc/bb/a.gif, and/vv/bb/cc.jpg are tampered.
+// Monitoring the page appears to be tampered with elements other than the domain settings that belong to the page. Common manifestations are pop-up advertisements, floating advertisements, jumps, etc.  Fill in the format: Domain name: Element. You can fill multiple elements separated by a vertical bar (|). For example, <www.aliyun.com:|/cc/bb/a.gif> |/vv/bb/cc.jpg indicates that all the other elements of the <www.aliyun.com> domain name except the basic document,/cc/bb/a.gif, and/vv/bb/cc.jpg are tampered.
 func (o SyntheticTaskMonitorConfWebsitePtrOutput) PageTamper() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *SyntheticTaskMonitorConfWebsite) *string {
 		if v == nil {
@@ -4728,27 +5726,27 @@ func (o SyntheticTaskMonitorConfWebsitePtrOutput) WaitCompletionTime() pulumi.In
 }
 
 type GetAddonReleasesRelease struct {
-	// The name of the add-on.
+	// (String) The name of the add-on.
 	AddonName string `pulumi:"addonName"`
-	// The name of the Addon Release.
+	// (String) The name of the Addon Release.
 	AddonReleaseName string `pulumi:"addonReleaseName"`
-	// The version of the add-on.
+	// (String) The version of the add-on.
 	AddonVersion string `pulumi:"addonVersion"`
-	// The number of alert rules.
+	// (Int) The number of alert rules.
 	AlertRuleCount int `pulumi:"alertRuleCount"`
-	// The language.
+	// (String) The language.
 	AliyunLang string `pulumi:"aliyunLang"`
-	// The time when the add-on was created.
+	// (String) The time when the add-on was created.
 	CreateTime string `pulumi:"createTime"`
-	// The number of dashboards.
+	// (Int) The number of dashboards.
 	DashboardCount int `pulumi:"dashboardCount"`
 	// The environment ID.
 	EnvironmentId string `pulumi:"environmentId"`
-	// The number of exporters.
+	// (Int) The number of exporters.
 	ExporterCount int `pulumi:"exporterCount"`
-	// The ID of the Addon Release. It formats as `<environment_id>:<addon_release_name>`.
+	// (String) The ID of the Addon Release. It formats as `<environment_id>:<addon_release_name>`.
 	Id string `pulumi:"id"`
-	// The region ID.
+	// (String) The region ID.
 	RegionId string `pulumi:"regionId"`
 }
 
@@ -4764,27 +5762,27 @@ type GetAddonReleasesReleaseInput interface {
 }
 
 type GetAddonReleasesReleaseArgs struct {
-	// The name of the add-on.
+	// (String) The name of the add-on.
 	AddonName pulumi.StringInput `pulumi:"addonName"`
-	// The name of the Addon Release.
+	// (String) The name of the Addon Release.
 	AddonReleaseName pulumi.StringInput `pulumi:"addonReleaseName"`
-	// The version of the add-on.
+	// (String) The version of the add-on.
 	AddonVersion pulumi.StringInput `pulumi:"addonVersion"`
-	// The number of alert rules.
+	// (Int) The number of alert rules.
 	AlertRuleCount pulumi.IntInput `pulumi:"alertRuleCount"`
-	// The language.
+	// (String) The language.
 	AliyunLang pulumi.StringInput `pulumi:"aliyunLang"`
-	// The time when the add-on was created.
+	// (String) The time when the add-on was created.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The number of dashboards.
+	// (Int) The number of dashboards.
 	DashboardCount pulumi.IntInput `pulumi:"dashboardCount"`
 	// The environment ID.
 	EnvironmentId pulumi.StringInput `pulumi:"environmentId"`
-	// The number of exporters.
+	// (Int) The number of exporters.
 	ExporterCount pulumi.IntInput `pulumi:"exporterCount"`
-	// The ID of the Addon Release. It formats as `<environment_id>:<addon_release_name>`.
+	// (String) The ID of the Addon Release. It formats as `<environment_id>:<addon_release_name>`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The region ID.
+	// (String) The region ID.
 	RegionId pulumi.StringInput `pulumi:"regionId"`
 }
 
@@ -4839,37 +5837,37 @@ func (o GetAddonReleasesReleaseOutput) ToGetAddonReleasesReleaseOutputWithContex
 	return o
 }
 
-// The name of the add-on.
+// (String) The name of the add-on.
 func (o GetAddonReleasesReleaseOutput) AddonName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAddonReleasesRelease) string { return v.AddonName }).(pulumi.StringOutput)
 }
 
-// The name of the Addon Release.
+// (String) The name of the Addon Release.
 func (o GetAddonReleasesReleaseOutput) AddonReleaseName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAddonReleasesRelease) string { return v.AddonReleaseName }).(pulumi.StringOutput)
 }
 
-// The version of the add-on.
+// (String) The version of the add-on.
 func (o GetAddonReleasesReleaseOutput) AddonVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAddonReleasesRelease) string { return v.AddonVersion }).(pulumi.StringOutput)
 }
 
-// The number of alert rules.
+// (Int) The number of alert rules.
 func (o GetAddonReleasesReleaseOutput) AlertRuleCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAddonReleasesRelease) int { return v.AlertRuleCount }).(pulumi.IntOutput)
 }
 
-// The language.
+// (String) The language.
 func (o GetAddonReleasesReleaseOutput) AliyunLang() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAddonReleasesRelease) string { return v.AliyunLang }).(pulumi.StringOutput)
 }
 
-// The time when the add-on was created.
+// (String) The time when the add-on was created.
 func (o GetAddonReleasesReleaseOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAddonReleasesRelease) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The number of dashboards.
+// (Int) The number of dashboards.
 func (o GetAddonReleasesReleaseOutput) DashboardCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAddonReleasesRelease) int { return v.DashboardCount }).(pulumi.IntOutput)
 }
@@ -4879,17 +5877,17 @@ func (o GetAddonReleasesReleaseOutput) EnvironmentId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAddonReleasesRelease) string { return v.EnvironmentId }).(pulumi.StringOutput)
 }
 
-// The number of exporters.
+// (Int) The number of exporters.
 func (o GetAddonReleasesReleaseOutput) ExporterCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAddonReleasesRelease) int { return v.ExporterCount }).(pulumi.IntOutput)
 }
 
-// The ID of the Addon Release. It formats as `<environment_id>:<addon_release_name>`.
+// (String) The ID of the Addon Release. It formats as `<environment_id>:<addon_release_name>`.
 func (o GetAddonReleasesReleaseOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAddonReleasesRelease) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The region ID.
+// (String) The region ID.
 func (o GetAddonReleasesReleaseOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAddonReleasesRelease) string { return v.RegionId }).(pulumi.StringOutput)
 }
@@ -4915,15 +5913,15 @@ func (o GetAddonReleasesReleaseArrayOutput) Index(i pulumi.IntInput) GetAddonRel
 }
 
 type GetAlertContactGroupsGroup struct {
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	AlertContactGroupId string `pulumi:"alertContactGroupId"`
 	// The name of the resource.
 	AlertContactGroupName string `pulumi:"alertContactGroupName"`
-	// contact ids.
+	// (List) contact ids.
 	ContactIds []string `pulumi:"contactIds"`
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime string `pulumi:"createTime"`
-	// The ID of the Alert Contact Group.
+	// (String) The ID of the Alert Contact Group.
 	Id string `pulumi:"id"`
 }
 
@@ -4939,15 +5937,15 @@ type GetAlertContactGroupsGroupInput interface {
 }
 
 type GetAlertContactGroupsGroupArgs struct {
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	AlertContactGroupId pulumi.StringInput `pulumi:"alertContactGroupId"`
 	// The name of the resource.
 	AlertContactGroupName pulumi.StringInput `pulumi:"alertContactGroupName"`
-	// contact ids.
+	// (List) contact ids.
 	ContactIds pulumi.StringArrayInput `pulumi:"contactIds"`
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The ID of the Alert Contact Group.
+	// (String) The ID of the Alert Contact Group.
 	Id pulumi.StringInput `pulumi:"id"`
 }
 
@@ -5002,7 +6000,7 @@ func (o GetAlertContactGroupsGroupOutput) ToGetAlertContactGroupsGroupOutputWith
 	return o
 }
 
-// The first ID of the resource.
+// (String) The first ID of the resource.
 func (o GetAlertContactGroupsGroupOutput) AlertContactGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertContactGroupsGroup) string { return v.AlertContactGroupId }).(pulumi.StringOutput)
 }
@@ -5012,17 +6010,17 @@ func (o GetAlertContactGroupsGroupOutput) AlertContactGroupName() pulumi.StringO
 	return o.ApplyT(func(v GetAlertContactGroupsGroup) string { return v.AlertContactGroupName }).(pulumi.StringOutput)
 }
 
-// contact ids.
+// (List) contact ids.
 func (o GetAlertContactGroupsGroupOutput) ContactIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAlertContactGroupsGroup) []string { return v.ContactIds }).(pulumi.StringArrayOutput)
 }
 
-// The creation time of the resource.
+// (String) The creation time of the resource.
 func (o GetAlertContactGroupsGroupOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertContactGroupsGroup) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The ID of the Alert Contact Group.
+// (String) The ID of the Alert Contact Group.
 func (o GetAlertContactGroupsGroupOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertContactGroupsGroup) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -5048,23 +6046,23 @@ func (o GetAlertContactGroupsGroupArrayOutput) Index(i pulumi.IntInput) GetAlert
 }
 
 type GetAlertContactsContact struct {
-	// Contact ID.
+	// (String) Contact ID.
 	AlertContactId string `pulumi:"alertContactId"`
 	// The name of the alert contact.
 	AlertContactName string `pulumi:"alertContactName"`
-	// The Creation Time Timestamp.
+	// (String) The Creation Time Timestamp.
 	CreateTime string `pulumi:"createTime"`
-	// The webhook URL of the DingTalk chatbot.
+	// (String) The webhook URL of the DingTalk chatbot.
 	DingRobotWebhookUrl string `pulumi:"dingRobotWebhookUrl"`
 	// The email address of the alert contact.
 	Email string `pulumi:"email"`
-	// The ID of the Alert Contact.
+	// (String) The ID of the Alert Contact.
 	Id string `pulumi:"id"`
 	// The mobile number of the alert contact.
 	PhoneNum string `pulumi:"phoneNum"`
-	// Specifies whether the alert contact receives system notifications.
+	// (Bool) Specifies whether the alert contact receives system notifications.
 	SystemNoc bool `pulumi:"systemNoc"`
-	// Webhook Information.
+	// (String) Webhook Information.
 	Webhook string `pulumi:"webhook"`
 }
 
@@ -5080,23 +6078,23 @@ type GetAlertContactsContactInput interface {
 }
 
 type GetAlertContactsContactArgs struct {
-	// Contact ID.
+	// (String) Contact ID.
 	AlertContactId pulumi.StringInput `pulumi:"alertContactId"`
 	// The name of the alert contact.
 	AlertContactName pulumi.StringInput `pulumi:"alertContactName"`
-	// The Creation Time Timestamp.
+	// (String) The Creation Time Timestamp.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The webhook URL of the DingTalk chatbot.
+	// (String) The webhook URL of the DingTalk chatbot.
 	DingRobotWebhookUrl pulumi.StringInput `pulumi:"dingRobotWebhookUrl"`
 	// The email address of the alert contact.
 	Email pulumi.StringInput `pulumi:"email"`
-	// The ID of the Alert Contact.
+	// (String) The ID of the Alert Contact.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The mobile number of the alert contact.
 	PhoneNum pulumi.StringInput `pulumi:"phoneNum"`
-	// Specifies whether the alert contact receives system notifications.
+	// (Bool) Specifies whether the alert contact receives system notifications.
 	SystemNoc pulumi.BoolInput `pulumi:"systemNoc"`
-	// Webhook Information.
+	// (String) Webhook Information.
 	Webhook pulumi.StringInput `pulumi:"webhook"`
 }
 
@@ -5151,7 +6149,7 @@ func (o GetAlertContactsContactOutput) ToGetAlertContactsContactOutputWithContex
 	return o
 }
 
-// Contact ID.
+// (String) Contact ID.
 func (o GetAlertContactsContactOutput) AlertContactId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertContactsContact) string { return v.AlertContactId }).(pulumi.StringOutput)
 }
@@ -5161,12 +6159,12 @@ func (o GetAlertContactsContactOutput) AlertContactName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertContactsContact) string { return v.AlertContactName }).(pulumi.StringOutput)
 }
 
-// The Creation Time Timestamp.
+// (String) The Creation Time Timestamp.
 func (o GetAlertContactsContactOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertContactsContact) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The webhook URL of the DingTalk chatbot.
+// (String) The webhook URL of the DingTalk chatbot.
 func (o GetAlertContactsContactOutput) DingRobotWebhookUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertContactsContact) string { return v.DingRobotWebhookUrl }).(pulumi.StringOutput)
 }
@@ -5176,7 +6174,7 @@ func (o GetAlertContactsContactOutput) Email() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertContactsContact) string { return v.Email }).(pulumi.StringOutput)
 }
 
-// The ID of the Alert Contact.
+// (String) The ID of the Alert Contact.
 func (o GetAlertContactsContactOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertContactsContact) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -5186,12 +6184,12 @@ func (o GetAlertContactsContactOutput) PhoneNum() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertContactsContact) string { return v.PhoneNum }).(pulumi.StringOutput)
 }
 
-// Specifies whether the alert contact receives system notifications.
+// (Bool) Specifies whether the alert contact receives system notifications.
 func (o GetAlertContactsContactOutput) SystemNoc() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetAlertContactsContact) bool { return v.SystemNoc }).(pulumi.BoolOutput)
 }
 
-// Webhook Information.
+// (String) Webhook Information.
 func (o GetAlertContactsContactOutput) Webhook() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertContactsContact) string { return v.Webhook }).(pulumi.StringOutput)
 }
@@ -5217,21 +6215,21 @@ func (o GetAlertContactsContactArrayOutput) Index(i pulumi.IntInput) GetAlertCon
 }
 
 type GetAlertRobotsRobot struct {
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime string `pulumi:"createTime"`
-	// Specifies whether the alert robot receives daily notifications.
+	// (String) Specifies whether the alert robot receives daily notifications.
 	DailyNoc string `pulumi:"dailyNoc"`
-	// The time of the daily notification.
+	// (String) The time of the daily notification.
 	DailyNocTime string `pulumi:"dailyNocTime"`
-	// The ID of the Alert Robot.
+	// (String) The ID of the Alert Robot.
 	Id string `pulumi:"id"`
-	// The webhook url of the robot.
+	// (String) The webhook url of the robot.
 	RobotAddr string `pulumi:"robotAddr"`
-	// The id of the robot.
+	// (String) The id of the robot.
 	RobotId string `pulumi:"robotId"`
-	// The name of the robot.
+	// (String) The name of the robot.
 	RobotName string `pulumi:"robotName"`
-	// The robot type.
+	// The robot type. Supported values:
 	RobotType string `pulumi:"robotType"`
 }
 
@@ -5247,21 +6245,21 @@ type GetAlertRobotsRobotInput interface {
 }
 
 type GetAlertRobotsRobotArgs struct {
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// Specifies whether the alert robot receives daily notifications.
+	// (String) Specifies whether the alert robot receives daily notifications.
 	DailyNoc pulumi.StringInput `pulumi:"dailyNoc"`
-	// The time of the daily notification.
+	// (String) The time of the daily notification.
 	DailyNocTime pulumi.StringInput `pulumi:"dailyNocTime"`
-	// The ID of the Alert Robot.
+	// (String) The ID of the Alert Robot.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The webhook url of the robot.
+	// (String) The webhook url of the robot.
 	RobotAddr pulumi.StringInput `pulumi:"robotAddr"`
-	// The id of the robot.
+	// (String) The id of the robot.
 	RobotId pulumi.StringInput `pulumi:"robotId"`
-	// The name of the robot.
+	// (String) The name of the robot.
 	RobotName pulumi.StringInput `pulumi:"robotName"`
-	// The robot type.
+	// The robot type. Supported values:
 	RobotType pulumi.StringInput `pulumi:"robotType"`
 }
 
@@ -5316,42 +6314,42 @@ func (o GetAlertRobotsRobotOutput) ToGetAlertRobotsRobotOutputWithContext(ctx co
 	return o
 }
 
-// The creation time of the resource.
+// (String) The creation time of the resource.
 func (o GetAlertRobotsRobotOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRobotsRobot) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// Specifies whether the alert robot receives daily notifications.
+// (String) Specifies whether the alert robot receives daily notifications.
 func (o GetAlertRobotsRobotOutput) DailyNoc() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRobotsRobot) string { return v.DailyNoc }).(pulumi.StringOutput)
 }
 
-// The time of the daily notification.
+// (String) The time of the daily notification.
 func (o GetAlertRobotsRobotOutput) DailyNocTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRobotsRobot) string { return v.DailyNocTime }).(pulumi.StringOutput)
 }
 
-// The ID of the Alert Robot.
+// (String) The ID of the Alert Robot.
 func (o GetAlertRobotsRobotOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRobotsRobot) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The webhook url of the robot.
+// (String) The webhook url of the robot.
 func (o GetAlertRobotsRobotOutput) RobotAddr() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRobotsRobot) string { return v.RobotAddr }).(pulumi.StringOutput)
 }
 
-// The id of the robot.
+// (String) The id of the robot.
 func (o GetAlertRobotsRobotOutput) RobotId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRobotsRobot) string { return v.RobotId }).(pulumi.StringOutput)
 }
 
-// The name of the robot.
+// (String) The name of the robot.
 func (o GetAlertRobotsRobotOutput) RobotName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRobotsRobot) string { return v.RobotName }).(pulumi.StringOutput)
 }
 
-// The robot type.
+// The robot type. Supported values:
 func (o GetAlertRobotsRobotOutput) RobotType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRobotsRobot) string { return v.RobotType }).(pulumi.StringOutput)
 }
@@ -5377,13 +6375,13 @@ func (o GetAlertRobotsRobotArrayOutput) Index(i pulumi.IntInput) GetAlertRobotsR
 }
 
 type GetDispatchRulesRule struct {
-	// Dispatch rule ID.
+	// (String) Dispatch rule ID.
 	DispatchRuleId string `pulumi:"dispatchRuleId"`
 	// The name of the dispatch rule.
 	DispatchRuleName string `pulumi:"dispatchRuleName"`
 	// Sets the event group.
 	GroupRules []GetDispatchRulesRuleGroupRule `pulumi:"groupRules"`
-	// The ID of the Dispatch Rule.
+	// (String) The ID of the Dispatch Rule.
 	Id string `pulumi:"id"`
 	// Sets the dispatch rule.
 	LabelMatchExpressionGrids []GetDispatchRulesRuleLabelMatchExpressionGrid `pulumi:"labelMatchExpressionGrids"`
@@ -5391,7 +6389,7 @@ type GetDispatchRulesRule struct {
 	NotifyRules []GetDispatchRulesRuleNotifyRule `pulumi:"notifyRules"`
 	// (Available since v1.238.0) The notification method.
 	NotifyTemplates []GetDispatchRulesRuleNotifyTemplate `pulumi:"notifyTemplates"`
-	// The resource status of Alert Dispatch Rule.
+	// (String) The resource status of Alert Dispatch Rule.
 	Status string `pulumi:"status"`
 }
 
@@ -5407,13 +6405,13 @@ type GetDispatchRulesRuleInput interface {
 }
 
 type GetDispatchRulesRuleArgs struct {
-	// Dispatch rule ID.
+	// (String) Dispatch rule ID.
 	DispatchRuleId pulumi.StringInput `pulumi:"dispatchRuleId"`
 	// The name of the dispatch rule.
 	DispatchRuleName pulumi.StringInput `pulumi:"dispatchRuleName"`
 	// Sets the event group.
 	GroupRules GetDispatchRulesRuleGroupRuleArrayInput `pulumi:"groupRules"`
-	// The ID of the Dispatch Rule.
+	// (String) The ID of the Dispatch Rule.
 	Id pulumi.StringInput `pulumi:"id"`
 	// Sets the dispatch rule.
 	LabelMatchExpressionGrids GetDispatchRulesRuleLabelMatchExpressionGridArrayInput `pulumi:"labelMatchExpressionGrids"`
@@ -5421,7 +6419,7 @@ type GetDispatchRulesRuleArgs struct {
 	NotifyRules GetDispatchRulesRuleNotifyRuleArrayInput `pulumi:"notifyRules"`
 	// (Available since v1.238.0) The notification method.
 	NotifyTemplates GetDispatchRulesRuleNotifyTemplateArrayInput `pulumi:"notifyTemplates"`
-	// The resource status of Alert Dispatch Rule.
+	// (String) The resource status of Alert Dispatch Rule.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -5476,7 +6474,7 @@ func (o GetDispatchRulesRuleOutput) ToGetDispatchRulesRuleOutputWithContext(ctx 
 	return o
 }
 
-// Dispatch rule ID.
+// (String) Dispatch rule ID.
 func (o GetDispatchRulesRuleOutput) DispatchRuleId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDispatchRulesRule) string { return v.DispatchRuleId }).(pulumi.StringOutput)
 }
@@ -5491,7 +6489,7 @@ func (o GetDispatchRulesRuleOutput) GroupRules() GetDispatchRulesRuleGroupRuleAr
 	return o.ApplyT(func(v GetDispatchRulesRule) []GetDispatchRulesRuleGroupRule { return v.GroupRules }).(GetDispatchRulesRuleGroupRuleArrayOutput)
 }
 
-// The ID of the Dispatch Rule.
+// (String) The ID of the Dispatch Rule.
 func (o GetDispatchRulesRuleOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDispatchRulesRule) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -5513,7 +6511,7 @@ func (o GetDispatchRulesRuleOutput) NotifyTemplates() GetDispatchRulesRuleNotify
 	return o.ApplyT(func(v GetDispatchRulesRule) []GetDispatchRulesRuleNotifyTemplate { return v.NotifyTemplates }).(GetDispatchRulesRuleNotifyTemplateArrayOutput)
 }
 
-// The resource status of Alert Dispatch Rule.
+// (String) The resource status of Alert Dispatch Rule.
 func (o GetDispatchRulesRuleOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDispatchRulesRule) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -5539,13 +6537,13 @@ func (o GetDispatchRulesRuleArrayOutput) Index(i pulumi.IntInput) GetDispatchRul
 }
 
 type GetDispatchRulesRuleGroupRule struct {
-	// The duration for which the system waits after the first alert is sent. After the duration, all alerts are sent in a single notification to the handler.
+	// (Int) The duration for which the system waits after the first alert is sent. After the duration, all alerts are sent in a single notification to the handler.
 	GroupInterval int `pulumi:"groupInterval"`
-	// The duration for which the system waits after the first alert is sent. After the duration, all alerts are sent in a single notification to the handler.
+	// (Int) The duration for which the system waits after the first alert is sent. After the duration, all alerts are sent in a single notification to the handler.
 	GroupWaitTime int `pulumi:"groupWaitTime"`
-	// The fields that are used to group events. Events with the same field content are assigned to a group. Alerts with the same specified grouping field are sent to the handler in separate notifications.
+	// (List) The fields that are used to group events. Events with the same field content are assigned to a group. Alerts with the same specified grouping field are sent to the handler in separate notifications.
 	GroupingFields []string `pulumi:"groupingFields"`
-	// The silence period of repeated alerts. All alerts are repeatedly sent at specified intervals until the alerts are cleared. The minimum value is 61. Default to 600.
+	// (Int) The silence period of repeated alerts. All alerts are repeatedly sent at specified intervals until the alerts are cleared. The minimum value is 61. Default to `600`.
 	RepeatInterval int `pulumi:"repeatInterval"`
 }
 
@@ -5561,13 +6559,13 @@ type GetDispatchRulesRuleGroupRuleInput interface {
 }
 
 type GetDispatchRulesRuleGroupRuleArgs struct {
-	// The duration for which the system waits after the first alert is sent. After the duration, all alerts are sent in a single notification to the handler.
+	// (Int) The duration for which the system waits after the first alert is sent. After the duration, all alerts are sent in a single notification to the handler.
 	GroupInterval pulumi.IntInput `pulumi:"groupInterval"`
-	// The duration for which the system waits after the first alert is sent. After the duration, all alerts are sent in a single notification to the handler.
+	// (Int) The duration for which the system waits after the first alert is sent. After the duration, all alerts are sent in a single notification to the handler.
 	GroupWaitTime pulumi.IntInput `pulumi:"groupWaitTime"`
-	// The fields that are used to group events. Events with the same field content are assigned to a group. Alerts with the same specified grouping field are sent to the handler in separate notifications.
+	// (List) The fields that are used to group events. Events with the same field content are assigned to a group. Alerts with the same specified grouping field are sent to the handler in separate notifications.
 	GroupingFields pulumi.StringArrayInput `pulumi:"groupingFields"`
-	// The silence period of repeated alerts. All alerts are repeatedly sent at specified intervals until the alerts are cleared. The minimum value is 61. Default to 600.
+	// (Int) The silence period of repeated alerts. All alerts are repeatedly sent at specified intervals until the alerts are cleared. The minimum value is 61. Default to `600`.
 	RepeatInterval pulumi.IntInput `pulumi:"repeatInterval"`
 }
 
@@ -5622,22 +6620,22 @@ func (o GetDispatchRulesRuleGroupRuleOutput) ToGetDispatchRulesRuleGroupRuleOutp
 	return o
 }
 
-// The duration for which the system waits after the first alert is sent. After the duration, all alerts are sent in a single notification to the handler.
+// (Int) The duration for which the system waits after the first alert is sent. After the duration, all alerts are sent in a single notification to the handler.
 func (o GetDispatchRulesRuleGroupRuleOutput) GroupInterval() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDispatchRulesRuleGroupRule) int { return v.GroupInterval }).(pulumi.IntOutput)
 }
 
-// The duration for which the system waits after the first alert is sent. After the duration, all alerts are sent in a single notification to the handler.
+// (Int) The duration for which the system waits after the first alert is sent. After the duration, all alerts are sent in a single notification to the handler.
 func (o GetDispatchRulesRuleGroupRuleOutput) GroupWaitTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDispatchRulesRuleGroupRule) int { return v.GroupWaitTime }).(pulumi.IntOutput)
 }
 
-// The fields that are used to group events. Events with the same field content are assigned to a group. Alerts with the same specified grouping field are sent to the handler in separate notifications.
+// (List) The fields that are used to group events. Events with the same field content are assigned to a group. Alerts with the same specified grouping field are sent to the handler in separate notifications.
 func (o GetDispatchRulesRuleGroupRuleOutput) GroupingFields() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDispatchRulesRuleGroupRule) []string { return v.GroupingFields }).(pulumi.StringArrayOutput)
 }
 
-// The silence period of repeated alerts. All alerts are repeatedly sent at specified intervals until the alerts are cleared. The minimum value is 61. Default to 600.
+// (Int) The silence period of repeated alerts. All alerts are repeatedly sent at specified intervals until the alerts are cleared. The minimum value is 61. Default to `600`.
 func (o GetDispatchRulesRuleGroupRuleOutput) RepeatInterval() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDispatchRulesRuleGroupRule) int { return v.RepeatInterval }).(pulumi.IntOutput)
 }
@@ -5861,11 +6859,11 @@ func (o GetDispatchRulesRuleLabelMatchExpressionGridLabelMatchExpressionGroupArr
 }
 
 type GetDispatchRulesRuleLabelMatchExpressionGridLabelMatchExpressionGroupLabelMatchExpression struct {
-	// The key of the tag of the dispatch rule.
+	// (String) The key of the tag of the dispatch rule.
 	Key string `pulumi:"key"`
-	// The operator used in the dispatch rule.
+	// (String) The operator used in the dispatch rule.
 	Operator string `pulumi:"operator"`
-	// The value of the tag.
+	// (String) The value of the tag.
 	Value string `pulumi:"value"`
 }
 
@@ -5881,11 +6879,11 @@ type GetDispatchRulesRuleLabelMatchExpressionGridLabelMatchExpressionGroupLabelM
 }
 
 type GetDispatchRulesRuleLabelMatchExpressionGridLabelMatchExpressionGroupLabelMatchExpressionArgs struct {
-	// The key of the tag of the dispatch rule.
+	// (String) The key of the tag of the dispatch rule.
 	Key pulumi.StringInput `pulumi:"key"`
-	// The operator used in the dispatch rule.
+	// (String) The operator used in the dispatch rule.
 	Operator pulumi.StringInput `pulumi:"operator"`
-	// The value of the tag.
+	// (String) The value of the tag.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -5940,21 +6938,21 @@ func (o GetDispatchRulesRuleLabelMatchExpressionGridLabelMatchExpressionGroupLab
 	return o
 }
 
-// The key of the tag of the dispatch rule.
+// (String) The key of the tag of the dispatch rule.
 func (o GetDispatchRulesRuleLabelMatchExpressionGridLabelMatchExpressionGroupLabelMatchExpressionOutput) Key() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDispatchRulesRuleLabelMatchExpressionGridLabelMatchExpressionGroupLabelMatchExpression) string {
 		return v.Key
 	}).(pulumi.StringOutput)
 }
 
-// The operator used in the dispatch rule.
+// (String) The operator used in the dispatch rule.
 func (o GetDispatchRulesRuleLabelMatchExpressionGridLabelMatchExpressionGroupLabelMatchExpressionOutput) Operator() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDispatchRulesRuleLabelMatchExpressionGridLabelMatchExpressionGroupLabelMatchExpression) string {
 		return v.Operator
 	}).(pulumi.StringOutput)
 }
 
-// The value of the tag.
+// (String) The value of the tag.
 func (o GetDispatchRulesRuleLabelMatchExpressionGridLabelMatchExpressionGroupLabelMatchExpressionOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDispatchRulesRuleLabelMatchExpressionGridLabelMatchExpressionGroupLabelMatchExpression) string {
 		return v.Value
@@ -5982,13 +6980,13 @@ func (o GetDispatchRulesRuleLabelMatchExpressionGridLabelMatchExpressionGroupLab
 }
 
 type GetDispatchRulesRuleNotifyRule struct {
-	// A list of notification methods.
+	// (List) A list of notification methods.
 	NotifyChannels []string `pulumi:"notifyChannels"`
-	// (Available since v1.237.0) End time of notification.
+	// (String, Available since v1.237.0) End time of notification.
 	NotifyEndTime string `pulumi:"notifyEndTime"`
 	// Sets the notification object.
 	NotifyObjects []GetDispatchRulesRuleNotifyRuleNotifyObject `pulumi:"notifyObjects"`
-	// (Available since v1.237.0) Start time of notification.
+	// (String, Available since v1.237.0) Start time of notification.
 	NotifyStartTime string `pulumi:"notifyStartTime"`
 }
 
@@ -6004,13 +7002,13 @@ type GetDispatchRulesRuleNotifyRuleInput interface {
 }
 
 type GetDispatchRulesRuleNotifyRuleArgs struct {
-	// A list of notification methods.
+	// (List) A list of notification methods.
 	NotifyChannels pulumi.StringArrayInput `pulumi:"notifyChannels"`
-	// (Available since v1.237.0) End time of notification.
+	// (String, Available since v1.237.0) End time of notification.
 	NotifyEndTime pulumi.StringInput `pulumi:"notifyEndTime"`
 	// Sets the notification object.
 	NotifyObjects GetDispatchRulesRuleNotifyRuleNotifyObjectArrayInput `pulumi:"notifyObjects"`
-	// (Available since v1.237.0) Start time of notification.
+	// (String, Available since v1.237.0) Start time of notification.
 	NotifyStartTime pulumi.StringInput `pulumi:"notifyStartTime"`
 }
 
@@ -6065,12 +7063,12 @@ func (o GetDispatchRulesRuleNotifyRuleOutput) ToGetDispatchRulesRuleNotifyRuleOu
 	return o
 }
 
-// A list of notification methods.
+// (List) A list of notification methods.
 func (o GetDispatchRulesRuleNotifyRuleOutput) NotifyChannels() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDispatchRulesRuleNotifyRule) []string { return v.NotifyChannels }).(pulumi.StringArrayOutput)
 }
 
-// (Available since v1.237.0) End time of notification.
+// (String, Available since v1.237.0) End time of notification.
 func (o GetDispatchRulesRuleNotifyRuleOutput) NotifyEndTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDispatchRulesRuleNotifyRule) string { return v.NotifyEndTime }).(pulumi.StringOutput)
 }
@@ -6082,7 +7080,7 @@ func (o GetDispatchRulesRuleNotifyRuleOutput) NotifyObjects() GetDispatchRulesRu
 	}).(GetDispatchRulesRuleNotifyRuleNotifyObjectArrayOutput)
 }
 
-// (Available since v1.237.0) Start time of notification.
+// (String, Available since v1.237.0) Start time of notification.
 func (o GetDispatchRulesRuleNotifyRuleOutput) NotifyStartTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDispatchRulesRuleNotifyRule) string { return v.NotifyStartTime }).(pulumi.StringOutput)
 }
@@ -6108,11 +7106,11 @@ func (o GetDispatchRulesRuleNotifyRuleArrayOutput) Index(i pulumi.IntInput) GetD
 }
 
 type GetDispatchRulesRuleNotifyRuleNotifyObject struct {
-	// The name of the contact or contact group.
+	// (String) The name of the contact or contact group.
 	Name string `pulumi:"name"`
-	// The ID of the contact or contact group.
+	// (String) The ID of the contact or contact group.
 	NotifyObjectId string `pulumi:"notifyObjectId"`
-	// The type of the alert contact.
+	// (String) The type of the alert contact.
 	NotifyType string `pulumi:"notifyType"`
 }
 
@@ -6128,11 +7126,11 @@ type GetDispatchRulesRuleNotifyRuleNotifyObjectInput interface {
 }
 
 type GetDispatchRulesRuleNotifyRuleNotifyObjectArgs struct {
-	// The name of the contact or contact group.
+	// (String) The name of the contact or contact group.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The ID of the contact or contact group.
+	// (String) The ID of the contact or contact group.
 	NotifyObjectId pulumi.StringInput `pulumi:"notifyObjectId"`
-	// The type of the alert contact.
+	// (String) The type of the alert contact.
 	NotifyType pulumi.StringInput `pulumi:"notifyType"`
 }
 
@@ -6187,17 +7185,17 @@ func (o GetDispatchRulesRuleNotifyRuleNotifyObjectOutput) ToGetDispatchRulesRule
 	return o
 }
 
-// The name of the contact or contact group.
+// (String) The name of the contact or contact group.
 func (o GetDispatchRulesRuleNotifyRuleNotifyObjectOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDispatchRulesRuleNotifyRuleNotifyObject) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The ID of the contact or contact group.
+// (String) The ID of the contact or contact group.
 func (o GetDispatchRulesRuleNotifyRuleNotifyObjectOutput) NotifyObjectId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDispatchRulesRuleNotifyRuleNotifyObject) string { return v.NotifyObjectId }).(pulumi.StringOutput)
 }
 
-// The type of the alert contact.
+// (String) The type of the alert contact.
 func (o GetDispatchRulesRuleNotifyRuleNotifyObjectOutput) NotifyType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDispatchRulesRuleNotifyRuleNotifyObject) string { return v.NotifyType }).(pulumi.StringOutput)
 }
@@ -6223,23 +7221,23 @@ func (o GetDispatchRulesRuleNotifyRuleNotifyObjectArrayOutput) Index(i pulumi.In
 }
 
 type GetDispatchRulesRuleNotifyTemplate struct {
-	// The content of the email.
+	// (String) The content of the email.
 	EmailContent string `pulumi:"emailContent"`
-	// The content of the email.
+	// (String) The content of the email.
 	EmailRecoverContent string `pulumi:"emailRecoverContent"`
-	// The title of the email.
+	// (String) The title of the email.
 	EmailRecoverTitle string `pulumi:"emailRecoverTitle"`
-	// The title of the email.
+	// (String) The title of the email.
 	EmailTitle string `pulumi:"emailTitle"`
-	// The content of the robot.
+	// (String) The content of the robot.
 	RobotContent string `pulumi:"robotContent"`
-	// The content of the SMS.
+	// (String) The content of the SMS.
 	SmsContent string `pulumi:"smsContent"`
-	// The content of the SMS.
+	// (String) The content of the SMS.
 	SmsRecoverContent string `pulumi:"smsRecoverContent"`
-	// The content of the TTS.
+	// (String) The content of the TTS.
 	TtsContent string `pulumi:"ttsContent"`
-	// The content of the TTS.
+	// (String) The content of the TTS.
 	TtsRecoverContent string `pulumi:"ttsRecoverContent"`
 }
 
@@ -6255,23 +7253,23 @@ type GetDispatchRulesRuleNotifyTemplateInput interface {
 }
 
 type GetDispatchRulesRuleNotifyTemplateArgs struct {
-	// The content of the email.
+	// (String) The content of the email.
 	EmailContent pulumi.StringInput `pulumi:"emailContent"`
-	// The content of the email.
+	// (String) The content of the email.
 	EmailRecoverContent pulumi.StringInput `pulumi:"emailRecoverContent"`
-	// The title of the email.
+	// (String) The title of the email.
 	EmailRecoverTitle pulumi.StringInput `pulumi:"emailRecoverTitle"`
-	// The title of the email.
+	// (String) The title of the email.
 	EmailTitle pulumi.StringInput `pulumi:"emailTitle"`
-	// The content of the robot.
+	// (String) The content of the robot.
 	RobotContent pulumi.StringInput `pulumi:"robotContent"`
-	// The content of the SMS.
+	// (String) The content of the SMS.
 	SmsContent pulumi.StringInput `pulumi:"smsContent"`
-	// The content of the SMS.
+	// (String) The content of the SMS.
 	SmsRecoverContent pulumi.StringInput `pulumi:"smsRecoverContent"`
-	// The content of the TTS.
+	// (String) The content of the TTS.
 	TtsContent pulumi.StringInput `pulumi:"ttsContent"`
-	// The content of the TTS.
+	// (String) The content of the TTS.
 	TtsRecoverContent pulumi.StringInput `pulumi:"ttsRecoverContent"`
 }
 
@@ -6326,47 +7324,47 @@ func (o GetDispatchRulesRuleNotifyTemplateOutput) ToGetDispatchRulesRuleNotifyTe
 	return o
 }
 
-// The content of the email.
+// (String) The content of the email.
 func (o GetDispatchRulesRuleNotifyTemplateOutput) EmailContent() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDispatchRulesRuleNotifyTemplate) string { return v.EmailContent }).(pulumi.StringOutput)
 }
 
-// The content of the email.
+// (String) The content of the email.
 func (o GetDispatchRulesRuleNotifyTemplateOutput) EmailRecoverContent() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDispatchRulesRuleNotifyTemplate) string { return v.EmailRecoverContent }).(pulumi.StringOutput)
 }
 
-// The title of the email.
+// (String) The title of the email.
 func (o GetDispatchRulesRuleNotifyTemplateOutput) EmailRecoverTitle() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDispatchRulesRuleNotifyTemplate) string { return v.EmailRecoverTitle }).(pulumi.StringOutput)
 }
 
-// The title of the email.
+// (String) The title of the email.
 func (o GetDispatchRulesRuleNotifyTemplateOutput) EmailTitle() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDispatchRulesRuleNotifyTemplate) string { return v.EmailTitle }).(pulumi.StringOutput)
 }
 
-// The content of the robot.
+// (String) The content of the robot.
 func (o GetDispatchRulesRuleNotifyTemplateOutput) RobotContent() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDispatchRulesRuleNotifyTemplate) string { return v.RobotContent }).(pulumi.StringOutput)
 }
 
-// The content of the SMS.
+// (String) The content of the SMS.
 func (o GetDispatchRulesRuleNotifyTemplateOutput) SmsContent() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDispatchRulesRuleNotifyTemplate) string { return v.SmsContent }).(pulumi.StringOutput)
 }
 
-// The content of the SMS.
+// (String) The content of the SMS.
 func (o GetDispatchRulesRuleNotifyTemplateOutput) SmsRecoverContent() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDispatchRulesRuleNotifyTemplate) string { return v.SmsRecoverContent }).(pulumi.StringOutput)
 }
 
-// The content of the TTS.
+// (String) The content of the TTS.
 func (o GetDispatchRulesRuleNotifyTemplateOutput) TtsContent() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDispatchRulesRuleNotifyTemplate) string { return v.TtsContent }).(pulumi.StringOutput)
 }
 
-// The content of the TTS.
+// (String) The content of the TTS.
 func (o GetDispatchRulesRuleNotifyTemplateOutput) TtsRecoverContent() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDispatchRulesRuleNotifyTemplate) string { return v.TtsRecoverContent }).(pulumi.StringOutput)
 }
@@ -6392,17 +7390,17 @@ func (o GetDispatchRulesRuleNotifyTemplateArrayOutput) Index(i pulumi.IntInput) 
 }
 
 type GetEnvCustomJobsJob struct {
-	// The YAML configuration string.
+	// (String) The YAML configuration string.
 	ConfigYaml string `pulumi:"configYaml"`
-	// The name of the custom job.
+	// (String) The name of the custom job.
 	EnvCustomJobName string `pulumi:"envCustomJobName"`
 	// The ID of the environment instance.
 	EnvironmentId string `pulumi:"environmentId"`
-	// The ID of the custom job. It formats as `<environment_id>:<env_custom_job_name>`.
+	// (String) The ID of the custom job. It formats as `<environment_id>:<env_custom_job_name>`.
 	Id string `pulumi:"id"`
-	// The region ID.
+	// (String) The region ID.
 	RegionId string `pulumi:"regionId"`
-	// The status of the custom job.
+	// (String) The status of the custom job.
 	Status string `pulumi:"status"`
 }
 
@@ -6418,17 +7416,17 @@ type GetEnvCustomJobsJobInput interface {
 }
 
 type GetEnvCustomJobsJobArgs struct {
-	// The YAML configuration string.
+	// (String) The YAML configuration string.
 	ConfigYaml pulumi.StringInput `pulumi:"configYaml"`
-	// The name of the custom job.
+	// (String) The name of the custom job.
 	EnvCustomJobName pulumi.StringInput `pulumi:"envCustomJobName"`
 	// The ID of the environment instance.
 	EnvironmentId pulumi.StringInput `pulumi:"environmentId"`
-	// The ID of the custom job. It formats as `<environment_id>:<env_custom_job_name>`.
+	// (String) The ID of the custom job. It formats as `<environment_id>:<env_custom_job_name>`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The region ID.
+	// (String) The region ID.
 	RegionId pulumi.StringInput `pulumi:"regionId"`
-	// The status of the custom job.
+	// (String) The status of the custom job.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -6483,12 +7481,12 @@ func (o GetEnvCustomJobsJobOutput) ToGetEnvCustomJobsJobOutputWithContext(ctx co
 	return o
 }
 
-// The YAML configuration string.
+// (String) The YAML configuration string.
 func (o GetEnvCustomJobsJobOutput) ConfigYaml() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnvCustomJobsJob) string { return v.ConfigYaml }).(pulumi.StringOutput)
 }
 
-// The name of the custom job.
+// (String) The name of the custom job.
 func (o GetEnvCustomJobsJobOutput) EnvCustomJobName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnvCustomJobsJob) string { return v.EnvCustomJobName }).(pulumi.StringOutput)
 }
@@ -6498,17 +7496,17 @@ func (o GetEnvCustomJobsJobOutput) EnvironmentId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnvCustomJobsJob) string { return v.EnvironmentId }).(pulumi.StringOutput)
 }
 
-// The ID of the custom job. It formats as `<environment_id>:<env_custom_job_name>`.
+// (String) The ID of the custom job. It formats as `<environment_id>:<env_custom_job_name>`.
 func (o GetEnvCustomJobsJobOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnvCustomJobsJob) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The region ID.
+// (String) The region ID.
 func (o GetEnvCustomJobsJobOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnvCustomJobsJob) string { return v.RegionId }).(pulumi.StringOutput)
 }
 
-// The status of the custom job.
+// (String) The status of the custom job.
 func (o GetEnvCustomJobsJobOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnvCustomJobsJob) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -6534,17 +7532,17 @@ func (o GetEnvCustomJobsJobArrayOutput) Index(i pulumi.IntInput) GetEnvCustomJob
 }
 
 type GetEnvFeaturesFeature struct {
-	// The language.
+	// (String) The language.
 	AliyunLang string `pulumi:"aliyunLang"`
-	// The name of the feature.
+	// (String) The name of the feature.
 	EnvFeatureName string `pulumi:"envFeatureName"`
 	// The ID of the environment instance.
 	EnvironmentId string `pulumi:"environmentId"`
-	// The version of the feature.
+	// (String) The version of the feature.
 	FeatureVersion string `pulumi:"featureVersion"`
-	// The ID of the Env Feature. It formats as `<environment_id>:<env_feature_name>`.
+	// (String) The ID of the Env Feature. It formats as `<environment_id>:<env_feature_name>`.
 	Id string `pulumi:"id"`
-	// The status of the feature.
+	// (String) The status of the feature.
 	Status string `pulumi:"status"`
 }
 
@@ -6560,17 +7558,17 @@ type GetEnvFeaturesFeatureInput interface {
 }
 
 type GetEnvFeaturesFeatureArgs struct {
-	// The language.
+	// (String) The language.
 	AliyunLang pulumi.StringInput `pulumi:"aliyunLang"`
-	// The name of the feature.
+	// (String) The name of the feature.
 	EnvFeatureName pulumi.StringInput `pulumi:"envFeatureName"`
 	// The ID of the environment instance.
 	EnvironmentId pulumi.StringInput `pulumi:"environmentId"`
-	// The version of the feature.
+	// (String) The version of the feature.
 	FeatureVersion pulumi.StringInput `pulumi:"featureVersion"`
-	// The ID of the Env Feature. It formats as `<environment_id>:<env_feature_name>`.
+	// (String) The ID of the Env Feature. It formats as `<environment_id>:<env_feature_name>`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The status of the feature.
+	// (String) The status of the feature.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -6625,12 +7623,12 @@ func (o GetEnvFeaturesFeatureOutput) ToGetEnvFeaturesFeatureOutputWithContext(ct
 	return o
 }
 
-// The language.
+// (String) The language.
 func (o GetEnvFeaturesFeatureOutput) AliyunLang() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnvFeaturesFeature) string { return v.AliyunLang }).(pulumi.StringOutput)
 }
 
-// The name of the feature.
+// (String) The name of the feature.
 func (o GetEnvFeaturesFeatureOutput) EnvFeatureName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnvFeaturesFeature) string { return v.EnvFeatureName }).(pulumi.StringOutput)
 }
@@ -6640,17 +7638,17 @@ func (o GetEnvFeaturesFeatureOutput) EnvironmentId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnvFeaturesFeature) string { return v.EnvironmentId }).(pulumi.StringOutput)
 }
 
-// The version of the feature.
+// (String) The version of the feature.
 func (o GetEnvFeaturesFeatureOutput) FeatureVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnvFeaturesFeature) string { return v.FeatureVersion }).(pulumi.StringOutput)
 }
 
-// The ID of the Env Feature. It formats as `<environment_id>:<env_feature_name>`.
+// (String) The ID of the Env Feature. It formats as `<environment_id>:<env_feature_name>`.
 func (o GetEnvFeaturesFeatureOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnvFeaturesFeature) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The status of the feature.
+// (String) The status of the feature.
 func (o GetEnvFeaturesFeatureOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnvFeaturesFeature) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -6676,19 +7674,19 @@ func (o GetEnvFeaturesFeatureArrayOutput) Index(i pulumi.IntInput) GetEnvFeature
 }
 
 type GetEnvPodMonitorsMonitor struct {
-	// The YAML configuration string.
+	// (String) The YAML configuration string.
 	ConfigYaml string `pulumi:"configYaml"`
-	// The name of the PodMonitor.
+	// (String) The name of the PodMonitor.
 	EnvPodMonitorName string `pulumi:"envPodMonitorName"`
 	// The environment ID.
 	EnvironmentId string `pulumi:"environmentId"`
-	// The ID of the PodMonitor. It formats as `<environment_id>:<namespace>:<env_pod_monitor_name>`.
+	// (String) The ID of the PodMonitor. It formats as `<environment_id>:<namespace>:<env_pod_monitor_name>`.
 	Id string `pulumi:"id"`
-	// The namespace.
+	// (String) The namespace.
 	Namespace string `pulumi:"namespace"`
-	// The region ID.
+	// (String) The region ID.
 	RegionId string `pulumi:"regionId"`
-	// The status of the PodMonitor.
+	// (String) The status of the PodMonitor.
 	Status string `pulumi:"status"`
 }
 
@@ -6704,19 +7702,19 @@ type GetEnvPodMonitorsMonitorInput interface {
 }
 
 type GetEnvPodMonitorsMonitorArgs struct {
-	// The YAML configuration string.
+	// (String) The YAML configuration string.
 	ConfigYaml pulumi.StringInput `pulumi:"configYaml"`
-	// The name of the PodMonitor.
+	// (String) The name of the PodMonitor.
 	EnvPodMonitorName pulumi.StringInput `pulumi:"envPodMonitorName"`
 	// The environment ID.
 	EnvironmentId pulumi.StringInput `pulumi:"environmentId"`
-	// The ID of the PodMonitor. It formats as `<environment_id>:<namespace>:<env_pod_monitor_name>`.
+	// (String) The ID of the PodMonitor. It formats as `<environment_id>:<namespace>:<env_pod_monitor_name>`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The namespace.
+	// (String) The namespace.
 	Namespace pulumi.StringInput `pulumi:"namespace"`
-	// The region ID.
+	// (String) The region ID.
 	RegionId pulumi.StringInput `pulumi:"regionId"`
-	// The status of the PodMonitor.
+	// (String) The status of the PodMonitor.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -6771,12 +7769,12 @@ func (o GetEnvPodMonitorsMonitorOutput) ToGetEnvPodMonitorsMonitorOutputWithCont
 	return o
 }
 
-// The YAML configuration string.
+// (String) The YAML configuration string.
 func (o GetEnvPodMonitorsMonitorOutput) ConfigYaml() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnvPodMonitorsMonitor) string { return v.ConfigYaml }).(pulumi.StringOutput)
 }
 
-// The name of the PodMonitor.
+// (String) The name of the PodMonitor.
 func (o GetEnvPodMonitorsMonitorOutput) EnvPodMonitorName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnvPodMonitorsMonitor) string { return v.EnvPodMonitorName }).(pulumi.StringOutput)
 }
@@ -6786,22 +7784,22 @@ func (o GetEnvPodMonitorsMonitorOutput) EnvironmentId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnvPodMonitorsMonitor) string { return v.EnvironmentId }).(pulumi.StringOutput)
 }
 
-// The ID of the PodMonitor. It formats as `<environment_id>:<namespace>:<env_pod_monitor_name>`.
+// (String) The ID of the PodMonitor. It formats as `<environment_id>:<namespace>:<env_pod_monitor_name>`.
 func (o GetEnvPodMonitorsMonitorOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnvPodMonitorsMonitor) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The namespace.
+// (String) The namespace.
 func (o GetEnvPodMonitorsMonitorOutput) Namespace() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnvPodMonitorsMonitor) string { return v.Namespace }).(pulumi.StringOutput)
 }
 
-// The region ID.
+// (String) The region ID.
 func (o GetEnvPodMonitorsMonitorOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnvPodMonitorsMonitor) string { return v.RegionId }).(pulumi.StringOutput)
 }
 
-// The status of the PodMonitor.
+// (String) The status of the PodMonitor.
 func (o GetEnvPodMonitorsMonitorOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnvPodMonitorsMonitor) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -6827,19 +7825,19 @@ func (o GetEnvPodMonitorsMonitorArrayOutput) Index(i pulumi.IntInput) GetEnvPodM
 }
 
 type GetEnvServiceMonitorsMonitor struct {
-	// The YAML configuration string.
+	// (String) The YAML configuration string.
 	ConfigYaml string `pulumi:"configYaml"`
-	// The name of the ServiceMonitor.
+	// (String) The name of the ServiceMonitor.
 	EnvServiceMonitorName string `pulumi:"envServiceMonitorName"`
 	// The environment ID.
 	EnvironmentId string `pulumi:"environmentId"`
-	// The ID of the ServiceMonitor. It formats as `<environment_id>:<namespace>:<env_service_monitor_name>`.
+	// (String) The ID of the ServiceMonitor. It formats as `<environment_id>:<namespace>:<env_service_monitor_name>`.
 	Id string `pulumi:"id"`
-	// The namespace.
+	// (String) The namespace.
 	Namespace string `pulumi:"namespace"`
-	// The region ID.
+	// (String) The region ID.
 	RegionId string `pulumi:"regionId"`
-	// The status of the ServiceMonitor.
+	// (String) The status of the ServiceMonitor.
 	Status string `pulumi:"status"`
 }
 
@@ -6855,19 +7853,19 @@ type GetEnvServiceMonitorsMonitorInput interface {
 }
 
 type GetEnvServiceMonitorsMonitorArgs struct {
-	// The YAML configuration string.
+	// (String) The YAML configuration string.
 	ConfigYaml pulumi.StringInput `pulumi:"configYaml"`
-	// The name of the ServiceMonitor.
+	// (String) The name of the ServiceMonitor.
 	EnvServiceMonitorName pulumi.StringInput `pulumi:"envServiceMonitorName"`
 	// The environment ID.
 	EnvironmentId pulumi.StringInput `pulumi:"environmentId"`
-	// The ID of the ServiceMonitor. It formats as `<environment_id>:<namespace>:<env_service_monitor_name>`.
+	// (String) The ID of the ServiceMonitor. It formats as `<environment_id>:<namespace>:<env_service_monitor_name>`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The namespace.
+	// (String) The namespace.
 	Namespace pulumi.StringInput `pulumi:"namespace"`
-	// The region ID.
+	// (String) The region ID.
 	RegionId pulumi.StringInput `pulumi:"regionId"`
-	// The status of the ServiceMonitor.
+	// (String) The status of the ServiceMonitor.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -6922,12 +7920,12 @@ func (o GetEnvServiceMonitorsMonitorOutput) ToGetEnvServiceMonitorsMonitorOutput
 	return o
 }
 
-// The YAML configuration string.
+// (String) The YAML configuration string.
 func (o GetEnvServiceMonitorsMonitorOutput) ConfigYaml() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnvServiceMonitorsMonitor) string { return v.ConfigYaml }).(pulumi.StringOutput)
 }
 
-// The name of the ServiceMonitor.
+// (String) The name of the ServiceMonitor.
 func (o GetEnvServiceMonitorsMonitorOutput) EnvServiceMonitorName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnvServiceMonitorsMonitor) string { return v.EnvServiceMonitorName }).(pulumi.StringOutput)
 }
@@ -6937,22 +7935,22 @@ func (o GetEnvServiceMonitorsMonitorOutput) EnvironmentId() pulumi.StringOutput 
 	return o.ApplyT(func(v GetEnvServiceMonitorsMonitor) string { return v.EnvironmentId }).(pulumi.StringOutput)
 }
 
-// The ID of the ServiceMonitor. It formats as `<environment_id>:<namespace>:<env_service_monitor_name>`.
+// (String) The ID of the ServiceMonitor. It formats as `<environment_id>:<namespace>:<env_service_monitor_name>`.
 func (o GetEnvServiceMonitorsMonitorOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnvServiceMonitorsMonitor) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The namespace.
+// (String) The namespace.
 func (o GetEnvServiceMonitorsMonitorOutput) Namespace() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnvServiceMonitorsMonitor) string { return v.Namespace }).(pulumi.StringOutput)
 }
 
-// The region ID.
+// (String) The region ID.
 func (o GetEnvServiceMonitorsMonitorOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnvServiceMonitorsMonitor) string { return v.RegionId }).(pulumi.StringOutput)
 }
 
-// The status of the ServiceMonitor.
+// (String) The status of the ServiceMonitor.
 func (o GetEnvServiceMonitorsMonitorOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnvServiceMonitorsMonitor) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -6978,35 +7976,35 @@ func (o GetEnvServiceMonitorsMonitorArrayOutput) Index(i pulumi.IntInput) GetEnv
 }
 
 type GetEnvironmentsEnvironment struct {
-	// The ID of the resource bound to the environment instance.
+	// (String) The ID of the resource bound to the environment instance.
 	BindResourceId string `pulumi:"bindResourceId"`
-	// The resource type.
+	// (String) The resource type.
 	BindResourceType string `pulumi:"bindResourceType"`
-	// The CIDR block that is bound to the VPC.
+	// (String) The CIDR block that is bound to the VPC.
 	BindVpcCidr string `pulumi:"bindVpcCidr"`
-	// The ID of the environment instance.
+	// (String) The ID of the environment instance.
 	EnvironmentId string `pulumi:"environmentId"`
-	// The name of the environment instance.
+	// (String) The name of the environment instance.
 	EnvironmentName string `pulumi:"environmentName"`
 	// The environment type. Valid values: `CS`, `ECS`, `Cloud`.
 	EnvironmentType string `pulumi:"environmentType"`
-	// The unique ID of the Grafana data source.
+	// (String) The unique ID of the Grafana data source.
 	GrafanaDatasourceUid string `pulumi:"grafanaDatasourceUid"`
-	// The unique ID of the Grafana directory.
+	// (String) The unique ID of the Grafana directory.
 	GrafanaFolderUid string `pulumi:"grafanaFolderUid"`
-	// The ID of the environment instance.
+	// (String) The ID of the environment instance.
 	Id string `pulumi:"id"`
-	// Indicates whether agents or exporters are managed.
+	// (String) Indicates whether agents or exporters are managed.
 	ManagedType string `pulumi:"managedType"`
-	// The ID of the Prometheus instance.
+	// (String) The ID of the Prometheus instance.
 	PrometheusInstanceId string `pulumi:"prometheusInstanceId"`
-	// The region ID.
+	// (String) The region ID.
 	RegionId string `pulumi:"regionId"`
 	// The ID of the resource group.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
-	// The user ID.
+	// (String) The user ID.
 	UserId string `pulumi:"userId"`
 }
 
@@ -7022,35 +8020,35 @@ type GetEnvironmentsEnvironmentInput interface {
 }
 
 type GetEnvironmentsEnvironmentArgs struct {
-	// The ID of the resource bound to the environment instance.
+	// (String) The ID of the resource bound to the environment instance.
 	BindResourceId pulumi.StringInput `pulumi:"bindResourceId"`
-	// The resource type.
+	// (String) The resource type.
 	BindResourceType pulumi.StringInput `pulumi:"bindResourceType"`
-	// The CIDR block that is bound to the VPC.
+	// (String) The CIDR block that is bound to the VPC.
 	BindVpcCidr pulumi.StringInput `pulumi:"bindVpcCidr"`
-	// The ID of the environment instance.
+	// (String) The ID of the environment instance.
 	EnvironmentId pulumi.StringInput `pulumi:"environmentId"`
-	// The name of the environment instance.
+	// (String) The name of the environment instance.
 	EnvironmentName pulumi.StringInput `pulumi:"environmentName"`
 	// The environment type. Valid values: `CS`, `ECS`, `Cloud`.
 	EnvironmentType pulumi.StringInput `pulumi:"environmentType"`
-	// The unique ID of the Grafana data source.
+	// (String) The unique ID of the Grafana data source.
 	GrafanaDatasourceUid pulumi.StringInput `pulumi:"grafanaDatasourceUid"`
-	// The unique ID of the Grafana directory.
+	// (String) The unique ID of the Grafana directory.
 	GrafanaFolderUid pulumi.StringInput `pulumi:"grafanaFolderUid"`
-	// The ID of the environment instance.
+	// (String) The ID of the environment instance.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Indicates whether agents or exporters are managed.
+	// (String) Indicates whether agents or exporters are managed.
 	ManagedType pulumi.StringInput `pulumi:"managedType"`
-	// The ID of the Prometheus instance.
+	// (String) The ID of the Prometheus instance.
 	PrometheusInstanceId pulumi.StringInput `pulumi:"prometheusInstanceId"`
-	// The region ID.
+	// (String) The region ID.
 	RegionId pulumi.StringInput `pulumi:"regionId"`
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
-	// The user ID.
+	// (String) The user ID.
 	UserId pulumi.StringInput `pulumi:"userId"`
 }
 
@@ -7105,27 +8103,27 @@ func (o GetEnvironmentsEnvironmentOutput) ToGetEnvironmentsEnvironmentOutputWith
 	return o
 }
 
-// The ID of the resource bound to the environment instance.
+// (String) The ID of the resource bound to the environment instance.
 func (o GetEnvironmentsEnvironmentOutput) BindResourceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnvironmentsEnvironment) string { return v.BindResourceId }).(pulumi.StringOutput)
 }
 
-// The resource type.
+// (String) The resource type.
 func (o GetEnvironmentsEnvironmentOutput) BindResourceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnvironmentsEnvironment) string { return v.BindResourceType }).(pulumi.StringOutput)
 }
 
-// The CIDR block that is bound to the VPC.
+// (String) The CIDR block that is bound to the VPC.
 func (o GetEnvironmentsEnvironmentOutput) BindVpcCidr() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnvironmentsEnvironment) string { return v.BindVpcCidr }).(pulumi.StringOutput)
 }
 
-// The ID of the environment instance.
+// (String) The ID of the environment instance.
 func (o GetEnvironmentsEnvironmentOutput) EnvironmentId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnvironmentsEnvironment) string { return v.EnvironmentId }).(pulumi.StringOutput)
 }
 
-// The name of the environment instance.
+// (String) The name of the environment instance.
 func (o GetEnvironmentsEnvironmentOutput) EnvironmentName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnvironmentsEnvironment) string { return v.EnvironmentName }).(pulumi.StringOutput)
 }
@@ -7135,32 +8133,32 @@ func (o GetEnvironmentsEnvironmentOutput) EnvironmentType() pulumi.StringOutput 
 	return o.ApplyT(func(v GetEnvironmentsEnvironment) string { return v.EnvironmentType }).(pulumi.StringOutput)
 }
 
-// The unique ID of the Grafana data source.
+// (String) The unique ID of the Grafana data source.
 func (o GetEnvironmentsEnvironmentOutput) GrafanaDatasourceUid() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnvironmentsEnvironment) string { return v.GrafanaDatasourceUid }).(pulumi.StringOutput)
 }
 
-// The unique ID of the Grafana directory.
+// (String) The unique ID of the Grafana directory.
 func (o GetEnvironmentsEnvironmentOutput) GrafanaFolderUid() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnvironmentsEnvironment) string { return v.GrafanaFolderUid }).(pulumi.StringOutput)
 }
 
-// The ID of the environment instance.
+// (String) The ID of the environment instance.
 func (o GetEnvironmentsEnvironmentOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnvironmentsEnvironment) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Indicates whether agents or exporters are managed.
+// (String) Indicates whether agents or exporters are managed.
 func (o GetEnvironmentsEnvironmentOutput) ManagedType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnvironmentsEnvironment) string { return v.ManagedType }).(pulumi.StringOutput)
 }
 
-// The ID of the Prometheus instance.
+// (String) The ID of the Prometheus instance.
 func (o GetEnvironmentsEnvironmentOutput) PrometheusInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnvironmentsEnvironment) string { return v.PrometheusInstanceId }).(pulumi.StringOutput)
 }
 
-// The region ID.
+// (String) The region ID.
 func (o GetEnvironmentsEnvironmentOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnvironmentsEnvironment) string { return v.RegionId }).(pulumi.StringOutput)
 }
@@ -7175,7 +8173,7 @@ func (o GetEnvironmentsEnvironmentOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetEnvironmentsEnvironment) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The user ID.
+// (String) The user ID.
 func (o GetEnvironmentsEnvironmentOutput) UserId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnvironmentsEnvironment) string { return v.UserId }).(pulumi.StringOutput)
 }
@@ -7203,21 +8201,21 @@ func (o GetEnvironmentsEnvironmentArrayOutput) Index(i pulumi.IntInput) GetEnvir
 type GetIntegrationExportersIntegrationExporter struct {
 	// The ID of the Prometheus instance.
 	ClusterId string `pulumi:"clusterId"`
-	// Integration Exporter Type.
+	// (String) Integration Exporter Type.
 	ExporterType string `pulumi:"exporterType"`
-	// The ID of the Integration Exporter. It formats as `<cluster_id>:<integration_type>:<instance_id>`.
+	// (String) The ID of the Integration Exporter. It formats as `<cluster_id>:<integration_type>:<instance_id>`.
 	Id string `pulumi:"id"`
-	// The ID of the Integration Exporter instance.
+	// (Int) The ID of the Integration Exporter instance.
 	InstanceId int `pulumi:"instanceId"`
-	// The name of the instance.
+	// (String) The name of the instance.
 	InstanceName string `pulumi:"instanceName"`
-	// The type of prometheus integration.
+	// The type of prometheus integration. Supported values:
 	IntegrationType string `pulumi:"integrationType"`
-	// Exporter configuration parameter json string.
+	// (String) Exporter configuration parameter json string.
 	Param string `pulumi:"param"`
-	// Monitor the target address.
+	// (String) Monitor the target address.
 	Target string `pulumi:"target"`
-	// The version information.
+	// (String) The version information.
 	Version string `pulumi:"version"`
 }
 
@@ -7235,21 +8233,21 @@ type GetIntegrationExportersIntegrationExporterInput interface {
 type GetIntegrationExportersIntegrationExporterArgs struct {
 	// The ID of the Prometheus instance.
 	ClusterId pulumi.StringInput `pulumi:"clusterId"`
-	// Integration Exporter Type.
+	// (String) Integration Exporter Type.
 	ExporterType pulumi.StringInput `pulumi:"exporterType"`
-	// The ID of the Integration Exporter. It formats as `<cluster_id>:<integration_type>:<instance_id>`.
+	// (String) The ID of the Integration Exporter. It formats as `<cluster_id>:<integration_type>:<instance_id>`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of the Integration Exporter instance.
+	// (Int) The ID of the Integration Exporter instance.
 	InstanceId pulumi.IntInput `pulumi:"instanceId"`
-	// The name of the instance.
+	// (String) The name of the instance.
 	InstanceName pulumi.StringInput `pulumi:"instanceName"`
-	// The type of prometheus integration.
+	// The type of prometheus integration. Supported values:
 	IntegrationType pulumi.StringInput `pulumi:"integrationType"`
-	// Exporter configuration parameter json string.
+	// (String) Exporter configuration parameter json string.
 	Param pulumi.StringInput `pulumi:"param"`
-	// Monitor the target address.
+	// (String) Monitor the target address.
 	Target pulumi.StringInput `pulumi:"target"`
-	// The version information.
+	// (String) The version information.
 	Version pulumi.StringInput `pulumi:"version"`
 }
 
@@ -7309,42 +8307,42 @@ func (o GetIntegrationExportersIntegrationExporterOutput) ClusterId() pulumi.Str
 	return o.ApplyT(func(v GetIntegrationExportersIntegrationExporter) string { return v.ClusterId }).(pulumi.StringOutput)
 }
 
-// Integration Exporter Type.
+// (String) Integration Exporter Type.
 func (o GetIntegrationExportersIntegrationExporterOutput) ExporterType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIntegrationExportersIntegrationExporter) string { return v.ExporterType }).(pulumi.StringOutput)
 }
 
-// The ID of the Integration Exporter. It formats as `<cluster_id>:<integration_type>:<instance_id>`.
+// (String) The ID of the Integration Exporter. It formats as `<cluster_id>:<integration_type>:<instance_id>`.
 func (o GetIntegrationExportersIntegrationExporterOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIntegrationExportersIntegrationExporter) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the Integration Exporter instance.
+// (Int) The ID of the Integration Exporter instance.
 func (o GetIntegrationExportersIntegrationExporterOutput) InstanceId() pulumi.IntOutput {
 	return o.ApplyT(func(v GetIntegrationExportersIntegrationExporter) int { return v.InstanceId }).(pulumi.IntOutput)
 }
 
-// The name of the instance.
+// (String) The name of the instance.
 func (o GetIntegrationExportersIntegrationExporterOutput) InstanceName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIntegrationExportersIntegrationExporter) string { return v.InstanceName }).(pulumi.StringOutput)
 }
 
-// The type of prometheus integration.
+// The type of prometheus integration. Supported values:
 func (o GetIntegrationExportersIntegrationExporterOutput) IntegrationType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIntegrationExportersIntegrationExporter) string { return v.IntegrationType }).(pulumi.StringOutput)
 }
 
-// Exporter configuration parameter json string.
+// (String) Exporter configuration parameter json string.
 func (o GetIntegrationExportersIntegrationExporterOutput) Param() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIntegrationExportersIntegrationExporter) string { return v.Param }).(pulumi.StringOutput)
 }
 
-// Monitor the target address.
+// (String) Monitor the target address.
 func (o GetIntegrationExportersIntegrationExporterOutput) Target() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIntegrationExportersIntegrationExporter) string { return v.Target }).(pulumi.StringOutput)
 }
 
-// The version information.
+// (String) The version information.
 func (o GetIntegrationExportersIntegrationExporterOutput) Version() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIntegrationExportersIntegrationExporter) string { return v.Version }).(pulumi.StringOutput)
 }
@@ -7370,45 +8368,45 @@ func (o GetIntegrationExportersIntegrationExporterArrayOutput) Index(i pulumi.In
 }
 
 type GetPrometheisPromethei struct {
-	// The token used to access the data source.
+	// (String) The token used to access the data source.
 	AuthToken string `pulumi:"authToken"`
-	// The ID of the cluster.
+	// (String) The ID of the cluster.
 	ClusterId string `pulumi:"clusterId"`
-	// The name of the cluster.
+	// (String) The name of the cluster.
 	ClusterName string `pulumi:"clusterName"`
-	// The type of the cluster.
+	// (String) The type of the cluster.
 	ClusterType string `pulumi:"clusterType"`
-	// The ID of the Grafana workspace.
+	// (String) The ID of the Grafana workspace.
 	GrafanaInstanceId string `pulumi:"grafanaInstanceId"`
-	// Http api public network address.
+	// (String) Http api public network address.
 	HttpApiInterUrl string `pulumi:"httpApiInterUrl"`
-	// Http api intranet address.
+	// (String) Http api intranet address.
 	HttpApiIntraUrl string `pulumi:"httpApiIntraUrl"`
-	// The ID of the Prometheus.
+	// (String) The ID of the Prometheus.
 	Id string `pulumi:"id"`
-	// PushGateway public network Url.
+	// (String) PushGateway public network Url.
 	PushGateWayInterUrl string `pulumi:"pushGateWayInterUrl"`
-	// PushGateway intranet Url.
+	// (String) PushGateway intranet Url.
 	PushGateWayIntraUrl string `pulumi:"pushGateWayIntraUrl"`
-	// Public Url of remoteRead.
+	// (String) Public Url of remoteRead.
 	RemoteReadInterUrl string `pulumi:"remoteReadInterUrl"`
-	// RemoteRead intranet Url.
+	// (String) RemoteRead intranet Url.
 	RemoteReadIntraUrl string `pulumi:"remoteReadIntraUrl"`
-	// RemoteWrite public Url.
+	// (String) RemoteWrite public Url.
 	RemoteWriteInterUrl string `pulumi:"remoteWriteInterUrl"`
-	// RemoteWrite Intranet Url.
+	// (String) RemoteWrite Intranet Url.
 	RemoteWriteIntraUrl string `pulumi:"remoteWriteIntraUrl"`
 	// The ID of the resource group.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// The ID of the security group.
+	// (String) The ID of the security group.
 	SecurityGroupId string `pulumi:"securityGroupId"`
-	// The child instance json string of the globalView instance.
+	// (String) The child instance json string of the globalView instance.
 	SubClustersJson string `pulumi:"subClustersJson"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
-	// The ID of the VPC.
+	// (String) The ID of the VPC.
 	VpcId string `pulumi:"vpcId"`
-	// The ID of the vSwitch.
+	// (String) The ID of the vSwitch.
 	VswitchId string `pulumi:"vswitchId"`
 }
 
@@ -7424,45 +8422,45 @@ type GetPrometheisPrometheiInput interface {
 }
 
 type GetPrometheisPrometheiArgs struct {
-	// The token used to access the data source.
+	// (String) The token used to access the data source.
 	AuthToken pulumi.StringInput `pulumi:"authToken"`
-	// The ID of the cluster.
+	// (String) The ID of the cluster.
 	ClusterId pulumi.StringInput `pulumi:"clusterId"`
-	// The name of the cluster.
+	// (String) The name of the cluster.
 	ClusterName pulumi.StringInput `pulumi:"clusterName"`
-	// The type of the cluster.
+	// (String) The type of the cluster.
 	ClusterType pulumi.StringInput `pulumi:"clusterType"`
-	// The ID of the Grafana workspace.
+	// (String) The ID of the Grafana workspace.
 	GrafanaInstanceId pulumi.StringInput `pulumi:"grafanaInstanceId"`
-	// Http api public network address.
+	// (String) Http api public network address.
 	HttpApiInterUrl pulumi.StringInput `pulumi:"httpApiInterUrl"`
-	// Http api intranet address.
+	// (String) Http api intranet address.
 	HttpApiIntraUrl pulumi.StringInput `pulumi:"httpApiIntraUrl"`
-	// The ID of the Prometheus.
+	// (String) The ID of the Prometheus.
 	Id pulumi.StringInput `pulumi:"id"`
-	// PushGateway public network Url.
+	// (String) PushGateway public network Url.
 	PushGateWayInterUrl pulumi.StringInput `pulumi:"pushGateWayInterUrl"`
-	// PushGateway intranet Url.
+	// (String) PushGateway intranet Url.
 	PushGateWayIntraUrl pulumi.StringInput `pulumi:"pushGateWayIntraUrl"`
-	// Public Url of remoteRead.
+	// (String) Public Url of remoteRead.
 	RemoteReadInterUrl pulumi.StringInput `pulumi:"remoteReadInterUrl"`
-	// RemoteRead intranet Url.
+	// (String) RemoteRead intranet Url.
 	RemoteReadIntraUrl pulumi.StringInput `pulumi:"remoteReadIntraUrl"`
-	// RemoteWrite public Url.
+	// (String) RemoteWrite public Url.
 	RemoteWriteInterUrl pulumi.StringInput `pulumi:"remoteWriteInterUrl"`
-	// RemoteWrite Intranet Url.
+	// (String) RemoteWrite Intranet Url.
 	RemoteWriteIntraUrl pulumi.StringInput `pulumi:"remoteWriteIntraUrl"`
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// The ID of the security group.
+	// (String) The ID of the security group.
 	SecurityGroupId pulumi.StringInput `pulumi:"securityGroupId"`
-	// The child instance json string of the globalView instance.
+	// (String) The child instance json string of the globalView instance.
 	SubClustersJson pulumi.StringInput `pulumi:"subClustersJson"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
-	// The ID of the VPC.
+	// (String) The ID of the VPC.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
-	// The ID of the vSwitch.
+	// (String) The ID of the vSwitch.
 	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
 }
 
@@ -7517,72 +8515,72 @@ func (o GetPrometheisPrometheiOutput) ToGetPrometheisPrometheiOutputWithContext(
 	return o
 }
 
-// The token used to access the data source.
+// (String) The token used to access the data source.
 func (o GetPrometheisPrometheiOutput) AuthToken() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrometheisPromethei) string { return v.AuthToken }).(pulumi.StringOutput)
 }
 
-// The ID of the cluster.
+// (String) The ID of the cluster.
 func (o GetPrometheisPrometheiOutput) ClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrometheisPromethei) string { return v.ClusterId }).(pulumi.StringOutput)
 }
 
-// The name of the cluster.
+// (String) The name of the cluster.
 func (o GetPrometheisPrometheiOutput) ClusterName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrometheisPromethei) string { return v.ClusterName }).(pulumi.StringOutput)
 }
 
-// The type of the cluster.
+// (String) The type of the cluster.
 func (o GetPrometheisPrometheiOutput) ClusterType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrometheisPromethei) string { return v.ClusterType }).(pulumi.StringOutput)
 }
 
-// The ID of the Grafana workspace.
+// (String) The ID of the Grafana workspace.
 func (o GetPrometheisPrometheiOutput) GrafanaInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrometheisPromethei) string { return v.GrafanaInstanceId }).(pulumi.StringOutput)
 }
 
-// Http api public network address.
+// (String) Http api public network address.
 func (o GetPrometheisPrometheiOutput) HttpApiInterUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrometheisPromethei) string { return v.HttpApiInterUrl }).(pulumi.StringOutput)
 }
 
-// Http api intranet address.
+// (String) Http api intranet address.
 func (o GetPrometheisPrometheiOutput) HttpApiIntraUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrometheisPromethei) string { return v.HttpApiIntraUrl }).(pulumi.StringOutput)
 }
 
-// The ID of the Prometheus.
+// (String) The ID of the Prometheus.
 func (o GetPrometheisPrometheiOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrometheisPromethei) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// PushGateway public network Url.
+// (String) PushGateway public network Url.
 func (o GetPrometheisPrometheiOutput) PushGateWayInterUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrometheisPromethei) string { return v.PushGateWayInterUrl }).(pulumi.StringOutput)
 }
 
-// PushGateway intranet Url.
+// (String) PushGateway intranet Url.
 func (o GetPrometheisPrometheiOutput) PushGateWayIntraUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrometheisPromethei) string { return v.PushGateWayIntraUrl }).(pulumi.StringOutput)
 }
 
-// Public Url of remoteRead.
+// (String) Public Url of remoteRead.
 func (o GetPrometheisPrometheiOutput) RemoteReadInterUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrometheisPromethei) string { return v.RemoteReadInterUrl }).(pulumi.StringOutput)
 }
 
-// RemoteRead intranet Url.
+// (String) RemoteRead intranet Url.
 func (o GetPrometheisPrometheiOutput) RemoteReadIntraUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrometheisPromethei) string { return v.RemoteReadIntraUrl }).(pulumi.StringOutput)
 }
 
-// RemoteWrite public Url.
+// (String) RemoteWrite public Url.
 func (o GetPrometheisPrometheiOutput) RemoteWriteInterUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrometheisPromethei) string { return v.RemoteWriteInterUrl }).(pulumi.StringOutput)
 }
 
-// RemoteWrite Intranet Url.
+// (String) RemoteWrite Intranet Url.
 func (o GetPrometheisPrometheiOutput) RemoteWriteIntraUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrometheisPromethei) string { return v.RemoteWriteIntraUrl }).(pulumi.StringOutput)
 }
@@ -7592,12 +8590,12 @@ func (o GetPrometheisPrometheiOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrometheisPromethei) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The ID of the security group.
+// (String) The ID of the security group.
 func (o GetPrometheisPrometheiOutput) SecurityGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrometheisPromethei) string { return v.SecurityGroupId }).(pulumi.StringOutput)
 }
 
-// The child instance json string of the globalView instance.
+// (String) The child instance json string of the globalView instance.
 func (o GetPrometheisPrometheiOutput) SubClustersJson() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrometheisPromethei) string { return v.SubClustersJson }).(pulumi.StringOutput)
 }
@@ -7607,12 +8605,12 @@ func (o GetPrometheisPrometheiOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetPrometheisPromethei) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The ID of the VPC.
+// (String) The ID of the VPC.
 func (o GetPrometheisPrometheiOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrometheisPromethei) string { return v.VpcId }).(pulumi.StringOutput)
 }
 
-// The ID of the vSwitch.
+// (String) The ID of the vSwitch.
 func (o GetPrometheisPrometheiOutput) VswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrometheisPromethei) string { return v.VswitchId }).(pulumi.StringOutput)
 }
@@ -7642,23 +8640,23 @@ type GetPrometheusAlertRulesRule struct {
 	Annotations []GetPrometheusAlertRulesRuleAnnotation `pulumi:"annotations"`
 	// The ID of the cluster.
 	ClusterId string `pulumi:"clusterId"`
-	// The ID of the notification policy. This parameter is required when the `notifyType` parameter is set to `DISPATCH_RULE`.
+	// (String) The ID of the notification policy. This parameter is required when the `notifyType` parameter is set to `DISPATCH_RULE`.
 	DispatchRuleId string `pulumi:"dispatchRuleId"`
-	// The duration of the alert.
+	// (String) The duration of the alert.
 	Duration string `pulumi:"duration"`
-	// The alert rule expression that follows the PromQL syntax..
+	// (String) The alert rule expression that follows the PromQL syntax..
 	Expression string `pulumi:"expression"`
-	// The ID of the Prometheus Alert Rule.
+	// (String) The ID of the Prometheus Alert Rule.
 	Id string `pulumi:"id"`
 	// The labels of the resource.
 	Labels []GetPrometheusAlertRulesRuleLabel `pulumi:"labels"`
-	// The message of the alert notification.
+	// (String) The message of the alert notification.
 	Message string `pulumi:"message"`
-	// The method of sending the alert notification. Valid values: `ALERT_MANAGER`, `DISPATCH_RULE`.
+	// (String) The method of sending the alert notification. Valid values: `ALERT_MANAGER`, `DISPATCH_RULE`.
 	NotifyType string `pulumi:"notifyType"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	PrometheusAlertRuleId string `pulumi:"prometheusAlertRuleId"`
-	// The name of the resource.
+	// (String) The name of the resource.
 	PrometheusAlertRuleName string `pulumi:"prometheusAlertRuleName"`
 	// The status of the resource. Valid values: `0`, `1`.
 	Status int `pulumi:"status"`
@@ -7682,23 +8680,23 @@ type GetPrometheusAlertRulesRuleArgs struct {
 	Annotations GetPrometheusAlertRulesRuleAnnotationArrayInput `pulumi:"annotations"`
 	// The ID of the cluster.
 	ClusterId pulumi.StringInput `pulumi:"clusterId"`
-	// The ID of the notification policy. This parameter is required when the `notifyType` parameter is set to `DISPATCH_RULE`.
+	// (String) The ID of the notification policy. This parameter is required when the `notifyType` parameter is set to `DISPATCH_RULE`.
 	DispatchRuleId pulumi.StringInput `pulumi:"dispatchRuleId"`
-	// The duration of the alert.
+	// (String) The duration of the alert.
 	Duration pulumi.StringInput `pulumi:"duration"`
-	// The alert rule expression that follows the PromQL syntax..
+	// (String) The alert rule expression that follows the PromQL syntax..
 	Expression pulumi.StringInput `pulumi:"expression"`
-	// The ID of the Prometheus Alert Rule.
+	// (String) The ID of the Prometheus Alert Rule.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The labels of the resource.
 	Labels GetPrometheusAlertRulesRuleLabelArrayInput `pulumi:"labels"`
-	// The message of the alert notification.
+	// (String) The message of the alert notification.
 	Message pulumi.StringInput `pulumi:"message"`
-	// The method of sending the alert notification. Valid values: `ALERT_MANAGER`, `DISPATCH_RULE`.
+	// (String) The method of sending the alert notification. Valid values: `ALERT_MANAGER`, `DISPATCH_RULE`.
 	NotifyType pulumi.StringInput `pulumi:"notifyType"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	PrometheusAlertRuleId pulumi.StringInput `pulumi:"prometheusAlertRuleId"`
-	// The name of the resource.
+	// (String) The name of the resource.
 	PrometheusAlertRuleName pulumi.StringInput `pulumi:"prometheusAlertRuleName"`
 	// The status of the resource. Valid values: `0`, `1`.
 	Status pulumi.IntInput `pulumi:"status"`
@@ -7767,22 +8765,22 @@ func (o GetPrometheusAlertRulesRuleOutput) ClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrometheusAlertRulesRule) string { return v.ClusterId }).(pulumi.StringOutput)
 }
 
-// The ID of the notification policy. This parameter is required when the `notifyType` parameter is set to `DISPATCH_RULE`.
+// (String) The ID of the notification policy. This parameter is required when the `notifyType` parameter is set to `DISPATCH_RULE`.
 func (o GetPrometheusAlertRulesRuleOutput) DispatchRuleId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrometheusAlertRulesRule) string { return v.DispatchRuleId }).(pulumi.StringOutput)
 }
 
-// The duration of the alert.
+// (String) The duration of the alert.
 func (o GetPrometheusAlertRulesRuleOutput) Duration() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrometheusAlertRulesRule) string { return v.Duration }).(pulumi.StringOutput)
 }
 
-// The alert rule expression that follows the PromQL syntax..
+// (String) The alert rule expression that follows the PromQL syntax..
 func (o GetPrometheusAlertRulesRuleOutput) Expression() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrometheusAlertRulesRule) string { return v.Expression }).(pulumi.StringOutput)
 }
 
-// The ID of the Prometheus Alert Rule.
+// (String) The ID of the Prometheus Alert Rule.
 func (o GetPrometheusAlertRulesRuleOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrometheusAlertRulesRule) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -7792,22 +8790,22 @@ func (o GetPrometheusAlertRulesRuleOutput) Labels() GetPrometheusAlertRulesRuleL
 	return o.ApplyT(func(v GetPrometheusAlertRulesRule) []GetPrometheusAlertRulesRuleLabel { return v.Labels }).(GetPrometheusAlertRulesRuleLabelArrayOutput)
 }
 
-// The message of the alert notification.
+// (String) The message of the alert notification.
 func (o GetPrometheusAlertRulesRuleOutput) Message() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrometheusAlertRulesRule) string { return v.Message }).(pulumi.StringOutput)
 }
 
-// The method of sending the alert notification. Valid values: `ALERT_MANAGER`, `DISPATCH_RULE`.
+// (String) The method of sending the alert notification. Valid values: `ALERT_MANAGER`, `DISPATCH_RULE`.
 func (o GetPrometheusAlertRulesRuleOutput) NotifyType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrometheusAlertRulesRule) string { return v.NotifyType }).(pulumi.StringOutput)
 }
 
-// The first ID of the resource.
+// (String) The first ID of the resource.
 func (o GetPrometheusAlertRulesRuleOutput) PrometheusAlertRuleId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrometheusAlertRulesRule) string { return v.PrometheusAlertRuleId }).(pulumi.StringOutput)
 }
 
-// The name of the resource.
+// (String) The name of the resource.
 func (o GetPrometheusAlertRulesRuleOutput) PrometheusAlertRuleName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrometheusAlertRulesRule) string { return v.PrometheusAlertRuleName }).(pulumi.StringOutput)
 }
@@ -7843,9 +8841,9 @@ func (o GetPrometheusAlertRulesRuleArrayOutput) Index(i pulumi.IntInput) GetProm
 }
 
 type GetPrometheusAlertRulesRuleAnnotation struct {
-	// The value of the annotation.
+	// (String) The name of the label.
 	Name string `pulumi:"name"`
-	// The name of the annotation name.
+	// (String) The value of the label.
 	Value string `pulumi:"value"`
 }
 
@@ -7861,9 +8859,9 @@ type GetPrometheusAlertRulesRuleAnnotationInput interface {
 }
 
 type GetPrometheusAlertRulesRuleAnnotationArgs struct {
-	// The value of the annotation.
+	// (String) The name of the label.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The name of the annotation name.
+	// (String) The value of the label.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -7918,12 +8916,12 @@ func (o GetPrometheusAlertRulesRuleAnnotationOutput) ToGetPrometheusAlertRulesRu
 	return o
 }
 
-// The value of the annotation.
+// (String) The name of the label.
 func (o GetPrometheusAlertRulesRuleAnnotationOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrometheusAlertRulesRuleAnnotation) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The name of the annotation name.
+// (String) The value of the label.
 func (o GetPrometheusAlertRulesRuleAnnotationOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrometheusAlertRulesRuleAnnotation) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -7949,9 +8947,9 @@ func (o GetPrometheusAlertRulesRuleAnnotationArrayOutput) Index(i pulumi.IntInpu
 }
 
 type GetPrometheusAlertRulesRuleLabel struct {
-	// The name of the label.
+	// (String) The name of the label.
 	Name string `pulumi:"name"`
-	// The value of the label.
+	// (String) The value of the label.
 	Value string `pulumi:"value"`
 }
 
@@ -7967,9 +8965,9 @@ type GetPrometheusAlertRulesRuleLabelInput interface {
 }
 
 type GetPrometheusAlertRulesRuleLabelArgs struct {
-	// The name of the label.
+	// (String) The name of the label.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The value of the label.
+	// (String) The value of the label.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -8024,12 +9022,12 @@ func (o GetPrometheusAlertRulesRuleLabelOutput) ToGetPrometheusAlertRulesRuleLab
 	return o
 }
 
-// The name of the label.
+// (String) The name of the label.
 func (o GetPrometheusAlertRulesRuleLabelOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrometheusAlertRulesRuleLabel) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The value of the label.
+// (String) The value of the label.
 func (o GetPrometheusAlertRulesRuleLabelOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrometheusAlertRulesRuleLabel) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -8057,11 +9055,11 @@ func (o GetPrometheusAlertRulesRuleLabelArrayOutput) Index(i pulumi.IntInput) Ge
 type GetPrometheusMonitoringsPrometheusMonitoring struct {
 	// The ID of the Prometheus instance.
 	ClusterId string `pulumi:"clusterId"`
-	// The monitoring configuration. The value is a YAML string.
+	// (String) The monitoring configuration. The value is a YAML string.
 	ConfigYaml string `pulumi:"configYaml"`
-	// The ID of the Prometheus Monitoring. It formats as `<cluster_id>:<monitoring_name>:<type>`.
+	// (String) The ID of the Prometheus Monitoring. It formats as `<cluster_id>:<monitoring_name>:<type>`.
 	Id string `pulumi:"id"`
-	// The name of the monitoring configuration.
+	// (String) The name of the monitoring configuration.
 	MonitoringName string `pulumi:"monitoringName"`
 	// The status of the monitoring configuration. Valid values: `run`, `stop`.
 	Status string `pulumi:"status"`
@@ -8083,11 +9081,11 @@ type GetPrometheusMonitoringsPrometheusMonitoringInput interface {
 type GetPrometheusMonitoringsPrometheusMonitoringArgs struct {
 	// The ID of the Prometheus instance.
 	ClusterId pulumi.StringInput `pulumi:"clusterId"`
-	// The monitoring configuration. The value is a YAML string.
+	// (String) The monitoring configuration. The value is a YAML string.
 	ConfigYaml pulumi.StringInput `pulumi:"configYaml"`
-	// The ID of the Prometheus Monitoring. It formats as `<cluster_id>:<monitoring_name>:<type>`.
+	// (String) The ID of the Prometheus Monitoring. It formats as `<cluster_id>:<monitoring_name>:<type>`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The name of the monitoring configuration.
+	// (String) The name of the monitoring configuration.
 	MonitoringName pulumi.StringInput `pulumi:"monitoringName"`
 	// The status of the monitoring configuration. Valid values: `run`, `stop`.
 	Status pulumi.StringInput `pulumi:"status"`
@@ -8151,17 +9149,17 @@ func (o GetPrometheusMonitoringsPrometheusMonitoringOutput) ClusterId() pulumi.S
 	return o.ApplyT(func(v GetPrometheusMonitoringsPrometheusMonitoring) string { return v.ClusterId }).(pulumi.StringOutput)
 }
 
-// The monitoring configuration. The value is a YAML string.
+// (String) The monitoring configuration. The value is a YAML string.
 func (o GetPrometheusMonitoringsPrometheusMonitoringOutput) ConfigYaml() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrometheusMonitoringsPrometheusMonitoring) string { return v.ConfigYaml }).(pulumi.StringOutput)
 }
 
-// The ID of the Prometheus Monitoring. It formats as `<cluster_id>:<monitoring_name>:<type>`.
+// (String) The ID of the Prometheus Monitoring. It formats as `<cluster_id>:<monitoring_name>:<type>`.
 func (o GetPrometheusMonitoringsPrometheusMonitoringOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrometheusMonitoringsPrometheusMonitoring) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The name of the monitoring configuration.
+// (String) The name of the monitoring configuration.
 func (o GetPrometheusMonitoringsPrometheusMonitoringOutput) MonitoringName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrometheusMonitoringsPrometheusMonitoring) string { return v.MonitoringName }).(pulumi.StringOutput)
 }
@@ -8197,45 +9195,45 @@ func (o GetPrometheusMonitoringsPrometheusMonitoringArrayOutput) Index(i pulumi.
 }
 
 type GetPrometheusPromethei struct {
-	// (Available since v1.214.0) The authorization token. **Note:** `authToken` takes effect only if `enableDetails` is set to `true`.
+	// (String, Available since v1.214.0) The authorization token.
 	AuthToken string `pulumi:"authToken"`
-	// The ID of the cluster.
+	// (String) The ID of the cluster.
 	ClusterId string `pulumi:"clusterId"`
-	// The name of the cluster.
+	// (String) The name of the cluster.
 	ClusterName string `pulumi:"clusterName"`
-	// The type of the cluster.
+	// (String) The type of the cluster.
 	ClusterType string `pulumi:"clusterType"`
-	// The ID of the Grafana workspace.
+	// (String) The ID of the Grafana workspace.
 	GrafanaInstanceId string `pulumi:"grafanaInstanceId"`
-	// (Available since v1.214.0) The public URL for the HTTP API. **Note:** `httpApiInterUrl` takes effect only if `enableDetails` is set to `true`.
+	// (String, Available since v1.214.0) The public URL for the HTTP API.
 	HttpApiInterUrl string `pulumi:"httpApiInterUrl"`
-	// (Available since v1.214.0) The internal URL for the HTTP API. **Note:** `httpApiIntraUrl` takes effect only if `enableDetails` is set to `true`.
+	// (String, Available since v1.214.0) The internal URL for the HTTP API.
 	HttpApiIntraUrl string `pulumi:"httpApiIntraUrl"`
-	// The ID of the Prometheus.
+	// (String) The ID of the Prometheus.
 	Id string `pulumi:"id"`
-	// (Available since v1.214.0) The public URL for Pushgateway. **Note:** `pushGateWayInterUrl` takes effect only if `enableDetails` is set to `true`.
+	// (String, Available since v1.214.0) The public URL for Pushgateway.
 	PushGateWayInterUrl string `pulumi:"pushGateWayInterUrl"`
-	// (Available since v1.214.0) The internal URL for Pushgateway. **Note:** `pushGateWayIntraUrl` takes effect only if `enableDetails` is set to `true`.
+	// (String, Available since v1.214.0) The internal URL for Pushgateway.
 	PushGateWayIntraUrl string `pulumi:"pushGateWayIntraUrl"`
-	// (Available since v1.214.0) The public URL for remote read. **Note:** `remoteReadInterUrl` takes effect only if `enableDetails` is set to `true`.
+	// (String, Available since v1.214.0) The public URL for remote read.
 	RemoteReadInterUrl string `pulumi:"remoteReadInterUrl"`
-	// (Available since v1.214.0) The internal URL for remote read. **Note:** `remoteReadIntraUrl` takes effect only if `enableDetails` is set to `true`.
+	// (String, Available since v1.214.0) The internal URL for remote read.
 	RemoteReadIntraUrl string `pulumi:"remoteReadIntraUrl"`
-	// (Available since v1.214.0) The public URL for remote write. **Note:** `remoteWriteInterUrl` takes effect only if `enableDetails` is set to `true`.
+	// (String, Available since v1.214.0) The public URL for remote write.
 	RemoteWriteInterUrl string `pulumi:"remoteWriteInterUrl"`
-	// (Available since v1.214.0) The internal URL for remote write. **Note:** `remoteWriteIntraUrl` takes effect only if `enableDetails` is set to `true`.
+	// (String, Available since v1.214.0) The internal URL for remote write.
 	RemoteWriteIntraUrl string `pulumi:"remoteWriteIntraUrl"`
 	// The ID of the resource group.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// The ID of the security group.
+	// (String) The ID of the security group.
 	SecurityGroupId string `pulumi:"securityGroupId"`
-	// The child instance json string of the globalView instance.
+	// (String) The child instance json string of the globalView instance.
 	SubClustersJson string `pulumi:"subClustersJson"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
-	// The ID of the VPC.
+	// (String) The ID of the VPC.
 	VpcId string `pulumi:"vpcId"`
-	// The ID of the VSwitch.
+	// (String) The ID of the VSwitch.
 	VswitchId string `pulumi:"vswitchId"`
 }
 
@@ -8251,45 +9249,45 @@ type GetPrometheusPrometheiInput interface {
 }
 
 type GetPrometheusPrometheiArgs struct {
-	// (Available since v1.214.0) The authorization token. **Note:** `authToken` takes effect only if `enableDetails` is set to `true`.
+	// (String, Available since v1.214.0) The authorization token.
 	AuthToken pulumi.StringInput `pulumi:"authToken"`
-	// The ID of the cluster.
+	// (String) The ID of the cluster.
 	ClusterId pulumi.StringInput `pulumi:"clusterId"`
-	// The name of the cluster.
+	// (String) The name of the cluster.
 	ClusterName pulumi.StringInput `pulumi:"clusterName"`
-	// The type of the cluster.
+	// (String) The type of the cluster.
 	ClusterType pulumi.StringInput `pulumi:"clusterType"`
-	// The ID of the Grafana workspace.
+	// (String) The ID of the Grafana workspace.
 	GrafanaInstanceId pulumi.StringInput `pulumi:"grafanaInstanceId"`
-	// (Available since v1.214.0) The public URL for the HTTP API. **Note:** `httpApiInterUrl` takes effect only if `enableDetails` is set to `true`.
+	// (String, Available since v1.214.0) The public URL for the HTTP API.
 	HttpApiInterUrl pulumi.StringInput `pulumi:"httpApiInterUrl"`
-	// (Available since v1.214.0) The internal URL for the HTTP API. **Note:** `httpApiIntraUrl` takes effect only if `enableDetails` is set to `true`.
+	// (String, Available since v1.214.0) The internal URL for the HTTP API.
 	HttpApiIntraUrl pulumi.StringInput `pulumi:"httpApiIntraUrl"`
-	// The ID of the Prometheus.
+	// (String) The ID of the Prometheus.
 	Id pulumi.StringInput `pulumi:"id"`
-	// (Available since v1.214.0) The public URL for Pushgateway. **Note:** `pushGateWayInterUrl` takes effect only if `enableDetails` is set to `true`.
+	// (String, Available since v1.214.0) The public URL for Pushgateway.
 	PushGateWayInterUrl pulumi.StringInput `pulumi:"pushGateWayInterUrl"`
-	// (Available since v1.214.0) The internal URL for Pushgateway. **Note:** `pushGateWayIntraUrl` takes effect only if `enableDetails` is set to `true`.
+	// (String, Available since v1.214.0) The internal URL for Pushgateway.
 	PushGateWayIntraUrl pulumi.StringInput `pulumi:"pushGateWayIntraUrl"`
-	// (Available since v1.214.0) The public URL for remote read. **Note:** `remoteReadInterUrl` takes effect only if `enableDetails` is set to `true`.
+	// (String, Available since v1.214.0) The public URL for remote read.
 	RemoteReadInterUrl pulumi.StringInput `pulumi:"remoteReadInterUrl"`
-	// (Available since v1.214.0) The internal URL for remote read. **Note:** `remoteReadIntraUrl` takes effect only if `enableDetails` is set to `true`.
+	// (String, Available since v1.214.0) The internal URL for remote read.
 	RemoteReadIntraUrl pulumi.StringInput `pulumi:"remoteReadIntraUrl"`
-	// (Available since v1.214.0) The public URL for remote write. **Note:** `remoteWriteInterUrl` takes effect only if `enableDetails` is set to `true`.
+	// (String, Available since v1.214.0) The public URL for remote write.
 	RemoteWriteInterUrl pulumi.StringInput `pulumi:"remoteWriteInterUrl"`
-	// (Available since v1.214.0) The internal URL for remote write. **Note:** `remoteWriteIntraUrl` takes effect only if `enableDetails` is set to `true`.
+	// (String, Available since v1.214.0) The internal URL for remote write.
 	RemoteWriteIntraUrl pulumi.StringInput `pulumi:"remoteWriteIntraUrl"`
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// The ID of the security group.
+	// (String) The ID of the security group.
 	SecurityGroupId pulumi.StringInput `pulumi:"securityGroupId"`
-	// The child instance json string of the globalView instance.
+	// (String) The child instance json string of the globalView instance.
 	SubClustersJson pulumi.StringInput `pulumi:"subClustersJson"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
-	// The ID of the VPC.
+	// (String) The ID of the VPC.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
-	// The ID of the VSwitch.
+	// (String) The ID of the VSwitch.
 	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
 }
 
@@ -8344,72 +9342,72 @@ func (o GetPrometheusPrometheiOutput) ToGetPrometheusPrometheiOutputWithContext(
 	return o
 }
 
-// (Available since v1.214.0) The authorization token. **Note:** `authToken` takes effect only if `enableDetails` is set to `true`.
+// (String, Available since v1.214.0) The authorization token.
 func (o GetPrometheusPrometheiOutput) AuthToken() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrometheusPromethei) string { return v.AuthToken }).(pulumi.StringOutput)
 }
 
-// The ID of the cluster.
+// (String) The ID of the cluster.
 func (o GetPrometheusPrometheiOutput) ClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrometheusPromethei) string { return v.ClusterId }).(pulumi.StringOutput)
 }
 
-// The name of the cluster.
+// (String) The name of the cluster.
 func (o GetPrometheusPrometheiOutput) ClusterName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrometheusPromethei) string { return v.ClusterName }).(pulumi.StringOutput)
 }
 
-// The type of the cluster.
+// (String) The type of the cluster.
 func (o GetPrometheusPrometheiOutput) ClusterType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrometheusPromethei) string { return v.ClusterType }).(pulumi.StringOutput)
 }
 
-// The ID of the Grafana workspace.
+// (String) The ID of the Grafana workspace.
 func (o GetPrometheusPrometheiOutput) GrafanaInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrometheusPromethei) string { return v.GrafanaInstanceId }).(pulumi.StringOutput)
 }
 
-// (Available since v1.214.0) The public URL for the HTTP API. **Note:** `httpApiInterUrl` takes effect only if `enableDetails` is set to `true`.
+// (String, Available since v1.214.0) The public URL for the HTTP API.
 func (o GetPrometheusPrometheiOutput) HttpApiInterUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrometheusPromethei) string { return v.HttpApiInterUrl }).(pulumi.StringOutput)
 }
 
-// (Available since v1.214.0) The internal URL for the HTTP API. **Note:** `httpApiIntraUrl` takes effect only if `enableDetails` is set to `true`.
+// (String, Available since v1.214.0) The internal URL for the HTTP API.
 func (o GetPrometheusPrometheiOutput) HttpApiIntraUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrometheusPromethei) string { return v.HttpApiIntraUrl }).(pulumi.StringOutput)
 }
 
-// The ID of the Prometheus.
+// (String) The ID of the Prometheus.
 func (o GetPrometheusPrometheiOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrometheusPromethei) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// (Available since v1.214.0) The public URL for Pushgateway. **Note:** `pushGateWayInterUrl` takes effect only if `enableDetails` is set to `true`.
+// (String, Available since v1.214.0) The public URL for Pushgateway.
 func (o GetPrometheusPrometheiOutput) PushGateWayInterUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrometheusPromethei) string { return v.PushGateWayInterUrl }).(pulumi.StringOutput)
 }
 
-// (Available since v1.214.0) The internal URL for Pushgateway. **Note:** `pushGateWayIntraUrl` takes effect only if `enableDetails` is set to `true`.
+// (String, Available since v1.214.0) The internal URL for Pushgateway.
 func (o GetPrometheusPrometheiOutput) PushGateWayIntraUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrometheusPromethei) string { return v.PushGateWayIntraUrl }).(pulumi.StringOutput)
 }
 
-// (Available since v1.214.0) The public URL for remote read. **Note:** `remoteReadInterUrl` takes effect only if `enableDetails` is set to `true`.
+// (String, Available since v1.214.0) The public URL for remote read.
 func (o GetPrometheusPrometheiOutput) RemoteReadInterUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrometheusPromethei) string { return v.RemoteReadInterUrl }).(pulumi.StringOutput)
 }
 
-// (Available since v1.214.0) The internal URL for remote read. **Note:** `remoteReadIntraUrl` takes effect only if `enableDetails` is set to `true`.
+// (String, Available since v1.214.0) The internal URL for remote read.
 func (o GetPrometheusPrometheiOutput) RemoteReadIntraUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrometheusPromethei) string { return v.RemoteReadIntraUrl }).(pulumi.StringOutput)
 }
 
-// (Available since v1.214.0) The public URL for remote write. **Note:** `remoteWriteInterUrl` takes effect only if `enableDetails` is set to `true`.
+// (String, Available since v1.214.0) The public URL for remote write.
 func (o GetPrometheusPrometheiOutput) RemoteWriteInterUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrometheusPromethei) string { return v.RemoteWriteInterUrl }).(pulumi.StringOutput)
 }
 
-// (Available since v1.214.0) The internal URL for remote write. **Note:** `remoteWriteIntraUrl` takes effect only if `enableDetails` is set to `true`.
+// (String, Available since v1.214.0) The internal URL for remote write.
 func (o GetPrometheusPrometheiOutput) RemoteWriteIntraUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrometheusPromethei) string { return v.RemoteWriteIntraUrl }).(pulumi.StringOutput)
 }
@@ -8419,12 +9417,12 @@ func (o GetPrometheusPrometheiOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrometheusPromethei) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The ID of the security group.
+// (String) The ID of the security group.
 func (o GetPrometheusPrometheiOutput) SecurityGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrometheusPromethei) string { return v.SecurityGroupId }).(pulumi.StringOutput)
 }
 
-// The child instance json string of the globalView instance.
+// (String) The child instance json string of the globalView instance.
 func (o GetPrometheusPrometheiOutput) SubClustersJson() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrometheusPromethei) string { return v.SubClustersJson }).(pulumi.StringOutput)
 }
@@ -8434,12 +9432,12 @@ func (o GetPrometheusPrometheiOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetPrometheusPromethei) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The ID of the VPC.
+// (String) The ID of the VPC.
 func (o GetPrometheusPrometheiOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrometheusPromethei) string { return v.VpcId }).(pulumi.StringOutput)
 }
 
-// The ID of the VSwitch.
+// (String) The ID of the VSwitch.
 func (o GetPrometheusPrometheiOutput) VswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrometheusPromethei) string { return v.VswitchId }).(pulumi.StringOutput)
 }
@@ -8467,11 +9465,11 @@ func (o GetPrometheusPrometheiArrayOutput) Index(i pulumi.IntInput) GetPrometheu
 type GetRemoteWritesRemoteWrite struct {
 	// The ID of the Prometheus instance.
 	ClusterId string `pulumi:"clusterId"`
-	// The ID of the Remote Write. It formats as `<cluster_id>:<remote_write_name>`.
+	// (String) The ID of the Remote Write. It formats as `<cluster_id>:<remote_write_name>`.
 	Id string `pulumi:"id"`
-	// The name of the Remote Write configuration item.
+	// (String) The name of the Remote Write configuration item.
 	RemoteWriteName string `pulumi:"remoteWriteName"`
-	// The details of the Remote Write configuration item. The value is in the YAML format.
+	// (String) The details of the Remote Write configuration item. The value is in the YAML format.
 	RemoteWriteYaml string `pulumi:"remoteWriteYaml"`
 }
 
@@ -8489,11 +9487,11 @@ type GetRemoteWritesRemoteWriteInput interface {
 type GetRemoteWritesRemoteWriteArgs struct {
 	// The ID of the Prometheus instance.
 	ClusterId pulumi.StringInput `pulumi:"clusterId"`
-	// The ID of the Remote Write. It formats as `<cluster_id>:<remote_write_name>`.
+	// (String) The ID of the Remote Write. It formats as `<cluster_id>:<remote_write_name>`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The name of the Remote Write configuration item.
+	// (String) The name of the Remote Write configuration item.
 	RemoteWriteName pulumi.StringInput `pulumi:"remoteWriteName"`
-	// The details of the Remote Write configuration item. The value is in the YAML format.
+	// (String) The details of the Remote Write configuration item. The value is in the YAML format.
 	RemoteWriteYaml pulumi.StringInput `pulumi:"remoteWriteYaml"`
 }
 
@@ -8553,17 +9551,17 @@ func (o GetRemoteWritesRemoteWriteOutput) ClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRemoteWritesRemoteWrite) string { return v.ClusterId }).(pulumi.StringOutput)
 }
 
-// The ID of the Remote Write. It formats as `<cluster_id>:<remote_write_name>`.
+// (String) The ID of the Remote Write. It formats as `<cluster_id>:<remote_write_name>`.
 func (o GetRemoteWritesRemoteWriteOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRemoteWritesRemoteWrite) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The name of the Remote Write configuration item.
+// (String) The name of the Remote Write configuration item.
 func (o GetRemoteWritesRemoteWriteOutput) RemoteWriteName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRemoteWritesRemoteWrite) string { return v.RemoteWriteName }).(pulumi.StringOutput)
 }
 
-// The details of the Remote Write configuration item. The value is in the YAML format.
+// (String) The details of the Remote Write configuration item. The value is in the YAML format.
 func (o GetRemoteWritesRemoteWriteOutput) RemoteWriteYaml() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRemoteWritesRemoteWrite) string { return v.RemoteWriteYaml }).(pulumi.StringOutput)
 }
@@ -8603,6 +9601,18 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*DispatchRuleNotifyRuleNotifyObjectArrayInput)(nil)).Elem(), DispatchRuleNotifyRuleNotifyObjectArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DispatchRuleNotifyTemplateInput)(nil)).Elem(), DispatchRuleNotifyTemplateArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DispatchRuleNotifyTemplateArrayInput)(nil)).Elem(), DispatchRuleNotifyTemplateArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationPolicyGroupRuleInput)(nil)).Elem(), NotificationPolicyGroupRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationPolicyGroupRulePtrInput)(nil)).Elem(), NotificationPolicyGroupRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationPolicyMatchingRuleInput)(nil)).Elem(), NotificationPolicyMatchingRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationPolicyMatchingRuleArrayInput)(nil)).Elem(), NotificationPolicyMatchingRuleArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationPolicyMatchingRuleMatchingConditionInput)(nil)).Elem(), NotificationPolicyMatchingRuleMatchingConditionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationPolicyMatchingRuleMatchingConditionArrayInput)(nil)).Elem(), NotificationPolicyMatchingRuleMatchingConditionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationPolicyNotifyRuleInput)(nil)).Elem(), NotificationPolicyNotifyRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationPolicyNotifyRulePtrInput)(nil)).Elem(), NotificationPolicyNotifyRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationPolicyNotifyRuleNotifyObjectInput)(nil)).Elem(), NotificationPolicyNotifyRuleNotifyObjectArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationPolicyNotifyRuleNotifyObjectArrayInput)(nil)).Elem(), NotificationPolicyNotifyRuleNotifyObjectArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationPolicyNotifyTemplateInput)(nil)).Elem(), NotificationPolicyNotifyTemplateArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationPolicyNotifyTemplatePtrInput)(nil)).Elem(), NotificationPolicyNotifyTemplateArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PrometheusAlertRuleAnnotationInput)(nil)).Elem(), PrometheusAlertRuleAnnotationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PrometheusAlertRuleAnnotationArrayInput)(nil)).Elem(), PrometheusAlertRuleAnnotationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PrometheusAlertRuleLabelInput)(nil)).Elem(), PrometheusAlertRuleLabelArgs{})
@@ -8701,6 +9711,18 @@ func init() {
 	pulumi.RegisterOutputType(DispatchRuleNotifyRuleNotifyObjectArrayOutput{})
 	pulumi.RegisterOutputType(DispatchRuleNotifyTemplateOutput{})
 	pulumi.RegisterOutputType(DispatchRuleNotifyTemplateArrayOutput{})
+	pulumi.RegisterOutputType(NotificationPolicyGroupRuleOutput{})
+	pulumi.RegisterOutputType(NotificationPolicyGroupRulePtrOutput{})
+	pulumi.RegisterOutputType(NotificationPolicyMatchingRuleOutput{})
+	pulumi.RegisterOutputType(NotificationPolicyMatchingRuleArrayOutput{})
+	pulumi.RegisterOutputType(NotificationPolicyMatchingRuleMatchingConditionOutput{})
+	pulumi.RegisterOutputType(NotificationPolicyMatchingRuleMatchingConditionArrayOutput{})
+	pulumi.RegisterOutputType(NotificationPolicyNotifyRuleOutput{})
+	pulumi.RegisterOutputType(NotificationPolicyNotifyRulePtrOutput{})
+	pulumi.RegisterOutputType(NotificationPolicyNotifyRuleNotifyObjectOutput{})
+	pulumi.RegisterOutputType(NotificationPolicyNotifyRuleNotifyObjectArrayOutput{})
+	pulumi.RegisterOutputType(NotificationPolicyNotifyTemplateOutput{})
+	pulumi.RegisterOutputType(NotificationPolicyNotifyTemplatePtrOutput{})
 	pulumi.RegisterOutputType(PrometheusAlertRuleAnnotationOutput{})
 	pulumi.RegisterOutputType(PrometheusAlertRuleAnnotationArrayOutput{})
 	pulumi.RegisterOutputType(PrometheusAlertRuleLabelOutput{})

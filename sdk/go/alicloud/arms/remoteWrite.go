@@ -138,7 +138,7 @@ type RemoteWrite struct {
 
 	// The ID of the Prometheus instance.
 	ClusterId pulumi.StringOutput `pulumi:"clusterId"`
-	// The name of the Remote Write configuration item.
+	// (String) The name of the Remote Write configuration item.
 	RemoteWriteName pulumi.StringOutput `pulumi:"remoteWriteName"`
 	// The details of the Remote Write configuration item. Specify the value in the YAML format.
 	RemoteWriteYaml pulumi.StringOutput `pulumi:"remoteWriteYaml"`
@@ -182,7 +182,7 @@ func GetRemoteWrite(ctx *pulumi.Context,
 type remoteWriteState struct {
 	// The ID of the Prometheus instance.
 	ClusterId *string `pulumi:"clusterId"`
-	// The name of the Remote Write configuration item.
+	// (String) The name of the Remote Write configuration item.
 	RemoteWriteName *string `pulumi:"remoteWriteName"`
 	// The details of the Remote Write configuration item. Specify the value in the YAML format.
 	RemoteWriteYaml *string `pulumi:"remoteWriteYaml"`
@@ -191,7 +191,7 @@ type remoteWriteState struct {
 type RemoteWriteState struct {
 	// The ID of the Prometheus instance.
 	ClusterId pulumi.StringPtrInput
-	// The name of the Remote Write configuration item.
+	// (String) The name of the Remote Write configuration item.
 	RemoteWriteName pulumi.StringPtrInput
 	// The details of the Remote Write configuration item. Specify the value in the YAML format.
 	RemoteWriteYaml pulumi.StringPtrInput
@@ -314,7 +314,7 @@ func (o RemoteWriteOutput) ClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v *RemoteWrite) pulumi.StringOutput { return v.ClusterId }).(pulumi.StringOutput)
 }
 
-// The name of the Remote Write configuration item.
+// (String) The name of the Remote Write configuration item.
 func (o RemoteWriteOutput) RemoteWriteName() pulumi.StringOutput {
 	return o.ApplyT(func(v *RemoteWrite) pulumi.StringOutput { return v.RemoteWriteName }).(pulumi.StringOutput)
 }

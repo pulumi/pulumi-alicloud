@@ -115,7 +115,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Output<string?> AccessPointId { get; private set; } = null!;
 
         /// <summary>
-        /// . Field 'name' has been deprecated from provider version 1.263.0.
+        /// . Field `Name` has been deprecated from provider version 1.263.0.
         /// </summary>
         [Output("autoPay")]
         [Obsolete(@"Field 'auto_pay' has been deprecated since provider version 1.263.0.")]
@@ -128,31 +128,31 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Output<bool?> AutoRenew { get; private set; } = null!;
 
         /// <summary>
-        /// The bandwidth of the router interface
+        /// (Int) The bandwidth of the router interface
         /// </summary>
         [Output("bandwidth")]
         public Output<int> Bandwidth { get; private set; } = null!;
 
         /// <summary>
-        /// The service status of the router interface.
+        /// (String) The service status of the router interface.
         /// </summary>
         [Output("businessStatus")]
         public Output<string> BusinessStatus { get; private set; } = null!;
 
         /// <summary>
-        /// Time the connection was established
+        /// (String) Time the connection was established
         /// </summary>
         [Output("connectedTime")]
         public Output<string> ConnectedTime { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
 
         /// <summary>
-        /// CrossBorder
+        /// (Bool) CrossBorder
         /// </summary>
         [Output("crossBorder")]
         public Output<bool> CrossBorder { get; private set; } = null!;
@@ -170,7 +170,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// End Time of Prepaid
+        /// (String) End Time of Prepaid
         /// </summary>
         [Output("endTime")]
         public Output<string> EndTime { get; private set; } = null!;
@@ -182,7 +182,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Output<bool?> FastLinkMode { get; private set; } = null!;
 
         /// <summary>
-        /// Whether there is renewal data
+        /// (String) Whether there is renewal data
         /// </summary>
         [Output("hasReservationData")]
         public Output<string> HasReservationData { get; private set; } = null!;
@@ -218,19 +218,19 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Output<string?> OppositeAccessPointId { get; private set; } = null!;
 
         /// <summary>
-        /// opposite bandwidth
+        /// (Int) opposite bandwidth
         /// </summary>
         [Output("oppositeBandwidth")]
         public Output<int> OppositeBandwidth { get; private set; } = null!;
 
         /// <summary>
-        /// The service status of the router interface on the opposite end of the connection.
+        /// (String) The service status of the router interface on the opposite end of the connection.
         /// </summary>
         [Output("oppositeInterfaceBusinessStatus")]
         public Output<string> OppositeInterfaceBusinessStatus { get; private set; } = null!;
 
         /// <summary>
-        /// . Field 'router_table_id' has been deprecated from provider version 1.263.0.
+        /// . Field `RouterTableId` has been deprecated from provider version 1.263.0.
         /// </summary>
         [Output("oppositeInterfaceId")]
         [Obsolete(@"Field 'opposite_interface_id' has been deprecated since provider version 1.263.0.")]
@@ -243,13 +243,13 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Output<string?> OppositeInterfaceOwnerId { get; private set; } = null!;
 
         /// <summary>
-        /// Specifications of the interface of the peer router.
+        /// (String) Specifications of the interface of the peer router.
         /// </summary>
         [Output("oppositeInterfaceSpec")]
         public Output<string> OppositeInterfaceSpec { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the router interface on the peer of the connection.
+        /// (String) The status of the router interface on the peer of the connection.
         /// </summary>
         [Output("oppositeInterfaceStatus")]
         public Output<string> OppositeInterfaceStatus { get; private set; } = null!;
@@ -268,30 +268,28 @@ namespace Pulumi.AliCloud.ExpressConnect
 
         /// <summary>
         /// The router type associated with the peer router interface. Valid values:
-        /// - VRouter: VPC router.
-        /// - VBR: Virtual Border Router.
+        /// - `VRouter`: VPC router.
+        /// - `VBR`: Virtual Border Router.
         /// </summary>
         [Output("oppositeRouterType")]
         public Output<string> OppositeRouterType { get; private set; } = null!;
 
         /// <summary>
-        /// The peer VPC ID
+        /// (String) The peer VPC ID
         /// </summary>
         [Output("oppositeVpcInstanceId")]
         public Output<string> OppositeVpcInstanceId { get; private set; } = null!;
 
         /// <summary>
         /// The payment method of the router interface. Valid values:
-        /// - Subscription : PrePaid.
-        /// - PayAsYouGo : PostPaid.
+        /// - `Subscription` : PrePaid.
+        /// - `PayAsYouGo` : PostPaid.
         /// </summary>
         [Output("paymentType")]
         public Output<string> PaymentType { get; private set; } = null!;
 
         /// <summary>
-        /// Purchase duration, value:
-        /// - When you choose to pay on a monthly basis, the value range is **1 to 9**.
-        /// - When you choose to pay per year, the value range is **1 to 3**.
+        /// The purchase duration. Valid values: `1` to `9` when paying monthly, or `1` to `3` when paying yearly.
         /// 
         /// &gt; **NOTE:**  `Period` is required when the value of the parameter `PaymentType` is `Subscription`.
         /// 
@@ -313,25 +311,25 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Output<string?> PricingCycle { get; private set; } = null!;
 
         /// <summary>
-        /// ReservationActiveTime
+        /// (String) ReservationActiveTime
         /// </summary>
         [Output("reservationActiveTime")]
         public Output<string> ReservationActiveTime { get; private set; } = null!;
 
         /// <summary>
-        /// Renew Bandwidth
+        /// (String) Renew Bandwidth
         /// </summary>
         [Output("reservationBandwidth")]
         public Output<string> ReservationBandwidth { get; private set; } = null!;
 
         /// <summary>
-        /// Payment Type for Renewal
+        /// (String) Payment Type for Renewal
         /// </summary>
         [Output("reservationInternetChargeType")]
         public Output<string> ReservationInternetChargeType { get; private set; } = null!;
 
         /// <summary>
-        /// Renewal Order Type
+        /// (String) Renewal Order Type
         /// </summary>
         [Output("reservationOrderType")]
         public Output<string> ReservationOrderType { get; private set; } = null!;
@@ -344,8 +342,8 @@ namespace Pulumi.AliCloud.ExpressConnect
 
         /// <summary>
         /// The role of the router interface. Valid values:
-        /// - InitiatingSide : the initiator of the connection.
-        /// - AcceptingSide : Connect to the receiving end.
+        /// - `InitiatingSide` : the initiator of the connection.
+        /// - `AcceptingSide` : Connect to the receiving end.
         /// </summary>
         [Output("role")]
         public Output<string> Role { get; private set; } = null!;
@@ -357,7 +355,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Output<string> RouterId { get; private set; } = null!;
 
         /// <summary>
-        /// The first ID of the resource
+        /// (String) The first ID of the resource
         /// </summary>
         [Output("routerInterfaceId")]
         public Output<string> RouterInterfaceId { get; private set; } = null!;
@@ -370,26 +368,27 @@ namespace Pulumi.AliCloud.ExpressConnect
 
         /// <summary>
         /// The type of the router where the routing table resides. Valid values:
-        /// - VRouter:VPC router
-        /// - VBR: Border Router
+        /// - `VRouter`:VPC router
+        /// - `VBR`: Border Router
         /// </summary>
         [Output("routerType")]
         public Output<string> RouterType { get; private set; } = null!;
 
         /// <summary>
         /// The specification of the router interface. The available specifications and corresponding bandwidth values are as follows:
-        /// - Mini.2: 2 Mbps
-        /// - Mini.5: 5 Mbps
-        /// - Small.1: 10 Mbps
-        /// - Small.2: 20 Mbps
-        /// - Small.5: 50 Mbps
-        /// - Middle.1: 100 Mbps
-        /// - Middle.2: 200 Mbps
-        /// - Middle.5: 500 Mbps
-        /// - Large.1: 1000 Mbps
-        /// - Large.2: 2000 Mbps
-        /// - Large.5: 5000 Mbps
-        /// - Xlarge.1: 10000 Mbps
+        /// - `Mini.2`: 2 Mbps
+        /// - `Mini.5`: 5 Mbps
+        /// - `Small.1`: 10 Mbps
+        /// - `Small.2`: 20 Mbps
+        /// - `Small.5`: 50 Mbps
+        /// - `Middle.1`: 100 Mbps
+        /// - `Middle.2`: 200 Mbps
+        /// - `Middle.5`: 500 Mbps
+        /// - `Large.1`: 1000 Mbps
+        /// - `Large.2`: 2000 Mbps
+        /// - `Large.5`: 5000 Mbps
+        /// - `Xlarge.1`: 10000 Mbps
+        /// - `Negative`
         /// 
         /// When the Role is AcceptingSide (connecting to the receiving end), the Spec value is Negative, which means that the specification is not involved in creating the receiving end router interface.
         /// </summary>
@@ -398,16 +397,16 @@ namespace Pulumi.AliCloud.ExpressConnect
 
         /// <summary>
         /// Resource attribute fields that represent the status of the resource. Value range:
-        /// - Idle : Initialize.
-        /// - Connecting : the initiator is in the process of Connecting.
-        /// - AcceptingConnecting : the receiving end is being connected.
-        /// - Activating : Restoring.
-        /// - Active : Normal.
-        /// - Modifying : Modifying.
-        /// - Deactivating : Freezing.
-        /// - Inactive : Frozen.
-        /// - Deleting : Deleting.
-        /// - Deleted : Deleted.
+        /// - `Idle` : Initialize.
+        /// - `Connecting` : the initiator is in the process of Connecting.
+        /// - `AcceptingConnecting` : the receiving end is being connected.
+        /// - `Activating` : Restoring.
+        /// - `Active` : Normal.
+        /// - `Modifying` : Modifying.
+        /// - `Deactivating` : Freezing.
+        /// - `Inactive` : Frozen.
+        /// - `Deleting` : Deleting.
+        /// - `Deleted` : Deleted.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -421,7 +420,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// ID of the local VPC in the peering connection
+        /// (String) ID of the local VPC in the peering connection
         /// </summary>
         [Output("vpcInstanceId")]
         public Output<string> VpcInstanceId { get; private set; } = null!;
@@ -479,7 +478,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Input<string>? AccessPointId { get; set; }
 
         /// <summary>
-        /// . Field 'name' has been deprecated from provider version 1.263.0.
+        /// . Field `Name` has been deprecated from provider version 1.263.0.
         /// </summary>
         [Input("autoPay")]
         [Obsolete(@"Field 'auto_pay' has been deprecated since provider version 1.263.0.")]
@@ -540,7 +539,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Input<string>? OppositeAccessPointId { get; set; }
 
         /// <summary>
-        /// . Field 'router_table_id' has been deprecated from provider version 1.263.0.
+        /// . Field `RouterTableId` has been deprecated from provider version 1.263.0.
         /// </summary>
         [Input("oppositeInterfaceId")]
         [Obsolete(@"Field 'opposite_interface_id' has been deprecated since provider version 1.263.0.")]
@@ -566,24 +565,22 @@ namespace Pulumi.AliCloud.ExpressConnect
 
         /// <summary>
         /// The router type associated with the peer router interface. Valid values:
-        /// - VRouter: VPC router.
-        /// - VBR: Virtual Border Router.
+        /// - `VRouter`: VPC router.
+        /// - `VBR`: Virtual Border Router.
         /// </summary>
         [Input("oppositeRouterType")]
         public Input<string>? OppositeRouterType { get; set; }
 
         /// <summary>
         /// The payment method of the router interface. Valid values:
-        /// - Subscription : PrePaid.
-        /// - PayAsYouGo : PostPaid.
+        /// - `Subscription` : PrePaid.
+        /// - `PayAsYouGo` : PostPaid.
         /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
 
         /// <summary>
-        /// Purchase duration, value:
-        /// - When you choose to pay on a monthly basis, the value range is **1 to 9**.
-        /// - When you choose to pay per year, the value range is **1 to 3**.
+        /// The purchase duration. Valid values: `1` to `9` when paying monthly, or `1` to `3` when paying yearly.
         /// 
         /// &gt; **NOTE:**  `Period` is required when the value of the parameter `PaymentType` is `Subscription`.
         /// 
@@ -612,8 +609,8 @@ namespace Pulumi.AliCloud.ExpressConnect
 
         /// <summary>
         /// The role of the router interface. Valid values:
-        /// - InitiatingSide : the initiator of the connection.
-        /// - AcceptingSide : Connect to the receiving end.
+        /// - `InitiatingSide` : the initiator of the connection.
+        /// - `AcceptingSide` : Connect to the receiving end.
         /// </summary>
         [Input("role", required: true)]
         public Input<string> Role { get; set; } = null!;
@@ -632,26 +629,27 @@ namespace Pulumi.AliCloud.ExpressConnect
 
         /// <summary>
         /// The type of the router where the routing table resides. Valid values:
-        /// - VRouter:VPC router
-        /// - VBR: Border Router
+        /// - `VRouter`:VPC router
+        /// - `VBR`: Border Router
         /// </summary>
         [Input("routerType", required: true)]
         public Input<string> RouterType { get; set; } = null!;
 
         /// <summary>
         /// The specification of the router interface. The available specifications and corresponding bandwidth values are as follows:
-        /// - Mini.2: 2 Mbps
-        /// - Mini.5: 5 Mbps
-        /// - Small.1: 10 Mbps
-        /// - Small.2: 20 Mbps
-        /// - Small.5: 50 Mbps
-        /// - Middle.1: 100 Mbps
-        /// - Middle.2: 200 Mbps
-        /// - Middle.5: 500 Mbps
-        /// - Large.1: 1000 Mbps
-        /// - Large.2: 2000 Mbps
-        /// - Large.5: 5000 Mbps
-        /// - Xlarge.1: 10000 Mbps
+        /// - `Mini.2`: 2 Mbps
+        /// - `Mini.5`: 5 Mbps
+        /// - `Small.1`: 10 Mbps
+        /// - `Small.2`: 20 Mbps
+        /// - `Small.5`: 50 Mbps
+        /// - `Middle.1`: 100 Mbps
+        /// - `Middle.2`: 200 Mbps
+        /// - `Middle.5`: 500 Mbps
+        /// - `Large.1`: 1000 Mbps
+        /// - `Large.2`: 2000 Mbps
+        /// - `Large.5`: 5000 Mbps
+        /// - `Xlarge.1`: 10000 Mbps
+        /// - `Negative`
         /// 
         /// When the Role is AcceptingSide (connecting to the receiving end), the Spec value is Negative, which means that the specification is not involved in creating the receiving end router interface.
         /// </summary>
@@ -660,16 +658,16 @@ namespace Pulumi.AliCloud.ExpressConnect
 
         /// <summary>
         /// Resource attribute fields that represent the status of the resource. Value range:
-        /// - Idle : Initialize.
-        /// - Connecting : the initiator is in the process of Connecting.
-        /// - AcceptingConnecting : the receiving end is being connected.
-        /// - Activating : Restoring.
-        /// - Active : Normal.
-        /// - Modifying : Modifying.
-        /// - Deactivating : Freezing.
-        /// - Inactive : Frozen.
-        /// - Deleting : Deleting.
-        /// - Deleted : Deleted.
+        /// - `Idle` : Initialize.
+        /// - `Connecting` : the initiator is in the process of Connecting.
+        /// - `AcceptingConnecting` : the receiving end is being connected.
+        /// - `Activating` : Restoring.
+        /// - `Active` : Normal.
+        /// - `Modifying` : Modifying.
+        /// - `Deactivating` : Freezing.
+        /// - `Inactive` : Frozen.
+        /// - `Deleting` : Deleting.
+        /// - `Deleted` : Deleted.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -703,7 +701,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Input<string>? AccessPointId { get; set; }
 
         /// <summary>
-        /// . Field 'name' has been deprecated from provider version 1.263.0.
+        /// . Field `Name` has been deprecated from provider version 1.263.0.
         /// </summary>
         [Input("autoPay")]
         [Obsolete(@"Field 'auto_pay' has been deprecated since provider version 1.263.0.")]
@@ -716,31 +714,31 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Input<bool>? AutoRenew { get; set; }
 
         /// <summary>
-        /// The bandwidth of the router interface
+        /// (Int) The bandwidth of the router interface
         /// </summary>
         [Input("bandwidth")]
         public Input<int>? Bandwidth { get; set; }
 
         /// <summary>
-        /// The service status of the router interface.
+        /// (String) The service status of the router interface.
         /// </summary>
         [Input("businessStatus")]
         public Input<string>? BusinessStatus { get; set; }
 
         /// <summary>
-        /// Time the connection was established
+        /// (String) Time the connection was established
         /// </summary>
         [Input("connectedTime")]
         public Input<string>? ConnectedTime { get; set; }
 
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
 
         /// <summary>
-        /// CrossBorder
+        /// (Bool) CrossBorder
         /// </summary>
         [Input("crossBorder")]
         public Input<bool>? CrossBorder { get; set; }
@@ -758,7 +756,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// End Time of Prepaid
+        /// (String) End Time of Prepaid
         /// </summary>
         [Input("endTime")]
         public Input<string>? EndTime { get; set; }
@@ -770,7 +768,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Input<bool>? FastLinkMode { get; set; }
 
         /// <summary>
-        /// Whether there is renewal data
+        /// (String) Whether there is renewal data
         /// </summary>
         [Input("hasReservationData")]
         public Input<string>? HasReservationData { get; set; }
@@ -806,19 +804,19 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Input<string>? OppositeAccessPointId { get; set; }
 
         /// <summary>
-        /// opposite bandwidth
+        /// (Int) opposite bandwidth
         /// </summary>
         [Input("oppositeBandwidth")]
         public Input<int>? OppositeBandwidth { get; set; }
 
         /// <summary>
-        /// The service status of the router interface on the opposite end of the connection.
+        /// (String) The service status of the router interface on the opposite end of the connection.
         /// </summary>
         [Input("oppositeInterfaceBusinessStatus")]
         public Input<string>? OppositeInterfaceBusinessStatus { get; set; }
 
         /// <summary>
-        /// . Field 'router_table_id' has been deprecated from provider version 1.263.0.
+        /// . Field `RouterTableId` has been deprecated from provider version 1.263.0.
         /// </summary>
         [Input("oppositeInterfaceId")]
         [Obsolete(@"Field 'opposite_interface_id' has been deprecated since provider version 1.263.0.")]
@@ -831,13 +829,13 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Input<string>? OppositeInterfaceOwnerId { get; set; }
 
         /// <summary>
-        /// Specifications of the interface of the peer router.
+        /// (String) Specifications of the interface of the peer router.
         /// </summary>
         [Input("oppositeInterfaceSpec")]
         public Input<string>? OppositeInterfaceSpec { get; set; }
 
         /// <summary>
-        /// The status of the router interface on the peer of the connection.
+        /// (String) The status of the router interface on the peer of the connection.
         /// </summary>
         [Input("oppositeInterfaceStatus")]
         public Input<string>? OppositeInterfaceStatus { get; set; }
@@ -856,30 +854,28 @@ namespace Pulumi.AliCloud.ExpressConnect
 
         /// <summary>
         /// The router type associated with the peer router interface. Valid values:
-        /// - VRouter: VPC router.
-        /// - VBR: Virtual Border Router.
+        /// - `VRouter`: VPC router.
+        /// - `VBR`: Virtual Border Router.
         /// </summary>
         [Input("oppositeRouterType")]
         public Input<string>? OppositeRouterType { get; set; }
 
         /// <summary>
-        /// The peer VPC ID
+        /// (String) The peer VPC ID
         /// </summary>
         [Input("oppositeVpcInstanceId")]
         public Input<string>? OppositeVpcInstanceId { get; set; }
 
         /// <summary>
         /// The payment method of the router interface. Valid values:
-        /// - Subscription : PrePaid.
-        /// - PayAsYouGo : PostPaid.
+        /// - `Subscription` : PrePaid.
+        /// - `PayAsYouGo` : PostPaid.
         /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
 
         /// <summary>
-        /// Purchase duration, value:
-        /// - When you choose to pay on a monthly basis, the value range is **1 to 9**.
-        /// - When you choose to pay per year, the value range is **1 to 3**.
+        /// The purchase duration. Valid values: `1` to `9` when paying monthly, or `1` to `3` when paying yearly.
         /// 
         /// &gt; **NOTE:**  `Period` is required when the value of the parameter `PaymentType` is `Subscription`.
         /// 
@@ -901,25 +897,25 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Input<string>? PricingCycle { get; set; }
 
         /// <summary>
-        /// ReservationActiveTime
+        /// (String) ReservationActiveTime
         /// </summary>
         [Input("reservationActiveTime")]
         public Input<string>? ReservationActiveTime { get; set; }
 
         /// <summary>
-        /// Renew Bandwidth
+        /// (String) Renew Bandwidth
         /// </summary>
         [Input("reservationBandwidth")]
         public Input<string>? ReservationBandwidth { get; set; }
 
         /// <summary>
-        /// Payment Type for Renewal
+        /// (String) Payment Type for Renewal
         /// </summary>
         [Input("reservationInternetChargeType")]
         public Input<string>? ReservationInternetChargeType { get; set; }
 
         /// <summary>
-        /// Renewal Order Type
+        /// (String) Renewal Order Type
         /// </summary>
         [Input("reservationOrderType")]
         public Input<string>? ReservationOrderType { get; set; }
@@ -932,8 +928,8 @@ namespace Pulumi.AliCloud.ExpressConnect
 
         /// <summary>
         /// The role of the router interface. Valid values:
-        /// - InitiatingSide : the initiator of the connection.
-        /// - AcceptingSide : Connect to the receiving end.
+        /// - `InitiatingSide` : the initiator of the connection.
+        /// - `AcceptingSide` : Connect to the receiving end.
         /// </summary>
         [Input("role")]
         public Input<string>? Role { get; set; }
@@ -945,7 +941,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Input<string>? RouterId { get; set; }
 
         /// <summary>
-        /// The first ID of the resource
+        /// (String) The first ID of the resource
         /// </summary>
         [Input("routerInterfaceId")]
         public Input<string>? RouterInterfaceId { get; set; }
@@ -958,26 +954,27 @@ namespace Pulumi.AliCloud.ExpressConnect
 
         /// <summary>
         /// The type of the router where the routing table resides. Valid values:
-        /// - VRouter:VPC router
-        /// - VBR: Border Router
+        /// - `VRouter`:VPC router
+        /// - `VBR`: Border Router
         /// </summary>
         [Input("routerType")]
         public Input<string>? RouterType { get; set; }
 
         /// <summary>
         /// The specification of the router interface. The available specifications and corresponding bandwidth values are as follows:
-        /// - Mini.2: 2 Mbps
-        /// - Mini.5: 5 Mbps
-        /// - Small.1: 10 Mbps
-        /// - Small.2: 20 Mbps
-        /// - Small.5: 50 Mbps
-        /// - Middle.1: 100 Mbps
-        /// - Middle.2: 200 Mbps
-        /// - Middle.5: 500 Mbps
-        /// - Large.1: 1000 Mbps
-        /// - Large.2: 2000 Mbps
-        /// - Large.5: 5000 Mbps
-        /// - Xlarge.1: 10000 Mbps
+        /// - `Mini.2`: 2 Mbps
+        /// - `Mini.5`: 5 Mbps
+        /// - `Small.1`: 10 Mbps
+        /// - `Small.2`: 20 Mbps
+        /// - `Small.5`: 50 Mbps
+        /// - `Middle.1`: 100 Mbps
+        /// - `Middle.2`: 200 Mbps
+        /// - `Middle.5`: 500 Mbps
+        /// - `Large.1`: 1000 Mbps
+        /// - `Large.2`: 2000 Mbps
+        /// - `Large.5`: 5000 Mbps
+        /// - `Xlarge.1`: 10000 Mbps
+        /// - `Negative`
         /// 
         /// When the Role is AcceptingSide (connecting to the receiving end), the Spec value is Negative, which means that the specification is not involved in creating the receiving end router interface.
         /// </summary>
@@ -986,16 +983,16 @@ namespace Pulumi.AliCloud.ExpressConnect
 
         /// <summary>
         /// Resource attribute fields that represent the status of the resource. Value range:
-        /// - Idle : Initialize.
-        /// - Connecting : the initiator is in the process of Connecting.
-        /// - AcceptingConnecting : the receiving end is being connected.
-        /// - Activating : Restoring.
-        /// - Active : Normal.
-        /// - Modifying : Modifying.
-        /// - Deactivating : Freezing.
-        /// - Inactive : Frozen.
-        /// - Deleting : Deleting.
-        /// - Deleted : Deleted.
+        /// - `Idle` : Initialize.
+        /// - `Connecting` : the initiator is in the process of Connecting.
+        /// - `AcceptingConnecting` : the receiving end is being connected.
+        /// - `Activating` : Restoring.
+        /// - `Active` : Normal.
+        /// - `Modifying` : Modifying.
+        /// - `Deactivating` : Freezing.
+        /// - `Inactive` : Frozen.
+        /// - `Deleting` : Deleting.
+        /// - `Deleted` : Deleted.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -1015,7 +1012,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         }
 
         /// <summary>
-        /// ID of the local VPC in the peering connection
+        /// (String) ID of the local VPC in the peering connection
         /// </summary>
         [Input("vpcInstanceId")]
         public Input<string>? VpcInstanceId { get; set; }

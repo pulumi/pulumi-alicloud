@@ -176,7 +176,7 @@ namespace Pulumi.AliCloud.Gwlb
         public Output<string> LoadBalancerId { get; private set; } = null!;
 
         /// <summary>
-        /// The region ID.
+        /// (String) The region ID.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
@@ -188,7 +188,7 @@ namespace Pulumi.AliCloud.Gwlb
         public Output<string> ServerGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the listener.
+        /// (String) The status of the listener.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -324,7 +324,7 @@ namespace Pulumi.AliCloud.Gwlb
         public Input<string>? LoadBalancerId { get; set; }
 
         /// <summary>
-        /// The region ID.
+        /// (String) The region ID.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
@@ -336,7 +336,7 @@ namespace Pulumi.AliCloud.Gwlb
         public Input<string>? ServerGroupId { get; set; }
 
         /// <summary>
-        /// The status of the listener.
+        /// (String) The status of the listener.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

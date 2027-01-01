@@ -32,7 +32,7 @@ class CiphertextArgs:
         :param pulumi.Input[_builtins.str] plaintext: The plaintext to be encrypted which must be encoded in Base64. Exactly one of `plaintext` and `plaintext_wo` can be set.
         :param pulumi.Input[_builtins.str] plaintext_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                The write-only plaintext to be encrypted which must be encoded in Base64. It is only sent to the server when the resource is created and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `plaintext_wo_version`. Exactly one of `plaintext` and `plaintext_wo` can be set.
-        :param pulumi.Input[_builtins.int] plaintext_wo_version: The version of the write-only plaintext. The write-only plaintext is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `plaintext_wo` value.
+        :param pulumi.Input[_builtins.int] plaintext_wo_version: The version of the write-only plaintext. The write-only plaintext is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `plaintext_wo` value. This parameter must be specified together with `plaintext_wo`.
         """
         pulumi.set(__self__, "key_id", key_id)
         if encryption_context is not None:
@@ -97,7 +97,7 @@ class CiphertextArgs:
     @pulumi.getter(name="plaintextWoVersion")
     def plaintext_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The version of the write-only plaintext. The write-only plaintext is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `plaintext_wo` value.
+        The version of the write-only plaintext. The write-only plaintext is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `plaintext_wo` value. This parameter must be specified together with `plaintext_wo`.
         """
         return pulumi.get(self, "plaintext_wo_version")
 
@@ -118,13 +118,13 @@ class _CiphertextState:
         """
         Input properties used for looking up and filtering Ciphertext resources.
 
-        :param pulumi.Input[_builtins.str] ciphertext_blob: The ciphertext of the data key encrypted with the primary CMK version.
+        :param pulumi.Input[_builtins.str] ciphertext_blob: (String) The ciphertext of the data key encrypted with the primary CMK version.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] encryption_context: The Encryption context. If you specify this parameter here, it is also required when you call the Decrypt API operation. For more information, see [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm).
         :param pulumi.Input[_builtins.str] key_id: The globally unique ID of the CMK.
         :param pulumi.Input[_builtins.str] plaintext: The plaintext to be encrypted which must be encoded in Base64. Exactly one of `plaintext` and `plaintext_wo` can be set.
         :param pulumi.Input[_builtins.str] plaintext_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                The write-only plaintext to be encrypted which must be encoded in Base64. It is only sent to the server when the resource is created and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `plaintext_wo_version`. Exactly one of `plaintext` and `plaintext_wo` can be set.
-        :param pulumi.Input[_builtins.int] plaintext_wo_version: The version of the write-only plaintext. The write-only plaintext is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `plaintext_wo` value.
+        :param pulumi.Input[_builtins.int] plaintext_wo_version: The version of the write-only plaintext. The write-only plaintext is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `plaintext_wo` value. This parameter must be specified together with `plaintext_wo`.
         """
         if ciphertext_blob is not None:
             pulumi.set(__self__, "ciphertext_blob", ciphertext_blob)
@@ -143,7 +143,7 @@ class _CiphertextState:
     @pulumi.getter(name="ciphertextBlob")
     def ciphertext_blob(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ciphertext of the data key encrypted with the primary CMK version.
+        (String) The ciphertext of the data key encrypted with the primary CMK version.
         """
         return pulumi.get(self, "ciphertext_blob")
 
@@ -204,7 +204,7 @@ class _CiphertextState:
     @pulumi.getter(name="plaintextWoVersion")
     def plaintext_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The version of the write-only plaintext. The write-only plaintext is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `plaintext_wo` value.
+        The version of the write-only plaintext. The write-only plaintext is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `plaintext_wo` value. This parameter must be specified together with `plaintext_wo`.
         """
         return pulumi.get(self, "plaintext_wo_version")
 
@@ -232,7 +232,7 @@ class Ciphertext(pulumi.CustomResource):
 
         > **NOTE:** The `plaintext_wo` and `plaintext_wo_version` arguments require Terraform v1.11.0 or later. When `plaintext_wo` is in use, `plaintext` is empty in the state and plan.
 
-        > **NOTE**: Using this data provider will allow you to conceal secret data within your resource definitions but does not take care of protecting that data in all Terraform logging and state output. Please take care to secure your secret data beyond just the Terraform configuration.
+        > **NOTE:** Using this data provider will allow you to conceal secret data within your resource definitions but does not take care of protecting that data in all Terraform logging and state output. Please take care to secure your secret data beyond just the Terraform configuration.
 
         ## Example Usage
 
@@ -251,6 +251,14 @@ class Ciphertext(pulumi.CustomResource):
 
         📚 Need more examples? VIEW MORE EXAMPLES
 
+        ## Import
+
+        Kms Ciphertext can be imported using the id, e.g.
+
+        ```sh
+        $ pulumi import alicloud:kms/ciphertext:Ciphertext example <id>
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -259,7 +267,7 @@ class Ciphertext(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] plaintext: The plaintext to be encrypted which must be encoded in Base64. Exactly one of `plaintext` and `plaintext_wo` can be set.
         :param pulumi.Input[_builtins.str] plaintext_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                The write-only plaintext to be encrypted which must be encoded in Base64. It is only sent to the server when the resource is created and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `plaintext_wo_version`. Exactly one of `plaintext` and `plaintext_wo` can be set.
-        :param pulumi.Input[_builtins.int] plaintext_wo_version: The version of the write-only plaintext. The write-only plaintext is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `plaintext_wo` value.
+        :param pulumi.Input[_builtins.int] plaintext_wo_version: The version of the write-only plaintext. The write-only plaintext is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `plaintext_wo` value. This parameter must be specified together with `plaintext_wo`.
         """
         ...
     @overload
@@ -274,7 +282,7 @@ class Ciphertext(pulumi.CustomResource):
 
         > **NOTE:** The `plaintext_wo` and `plaintext_wo_version` arguments require Terraform v1.11.0 or later. When `plaintext_wo` is in use, `plaintext` is empty in the state and plan.
 
-        > **NOTE**: Using this data provider will allow you to conceal secret data within your resource definitions but does not take care of protecting that data in all Terraform logging and state output. Please take care to secure your secret data beyond just the Terraform configuration.
+        > **NOTE:** Using this data provider will allow you to conceal secret data within your resource definitions but does not take care of protecting that data in all Terraform logging and state output. Please take care to secure your secret data beyond just the Terraform configuration.
 
         ## Example Usage
 
@@ -292,6 +300,14 @@ class Ciphertext(pulumi.CustomResource):
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
+
+        ## Import
+
+        Kms Ciphertext can be imported using the id, e.g.
+
+        ```sh
+        $ pulumi import alicloud:kms/ciphertext:Ciphertext example <id>
+        ```
 
 
         :param str resource_name: The name of the resource.
@@ -356,13 +372,13 @@ class Ciphertext(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] ciphertext_blob: The ciphertext of the data key encrypted with the primary CMK version.
+        :param pulumi.Input[_builtins.str] ciphertext_blob: (String) The ciphertext of the data key encrypted with the primary CMK version.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] encryption_context: The Encryption context. If you specify this parameter here, it is also required when you call the Decrypt API operation. For more information, see [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm).
         :param pulumi.Input[_builtins.str] key_id: The globally unique ID of the CMK.
         :param pulumi.Input[_builtins.str] plaintext: The plaintext to be encrypted which must be encoded in Base64. Exactly one of `plaintext` and `plaintext_wo` can be set.
         :param pulumi.Input[_builtins.str] plaintext_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                The write-only plaintext to be encrypted which must be encoded in Base64. It is only sent to the server when the resource is created and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `plaintext_wo_version`. Exactly one of `plaintext` and `plaintext_wo` can be set.
-        :param pulumi.Input[_builtins.int] plaintext_wo_version: The version of the write-only plaintext. The write-only plaintext is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `plaintext_wo` value.
+        :param pulumi.Input[_builtins.int] plaintext_wo_version: The version of the write-only plaintext. The write-only plaintext is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `plaintext_wo` value. This parameter must be specified together with `plaintext_wo`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -398,7 +414,7 @@ class Ciphertext(pulumi.CustomResource):
     @pulumi.getter(name="ciphertextBlob")
     def ciphertext_blob(self) -> pulumi.Output[_builtins.str]:
         """
-        The ciphertext of the data key encrypted with the primary CMK version.
+        (String) The ciphertext of the data key encrypted with the primary CMK version.
         """
         return pulumi.get(self, "ciphertext_blob")
 
@@ -439,7 +455,7 @@ class Ciphertext(pulumi.CustomResource):
     @pulumi.getter(name="plaintextWoVersion")
     def plaintext_wo_version(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The version of the write-only plaintext. The write-only plaintext is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `plaintext_wo` value.
+        The version of the write-only plaintext. The write-only plaintext is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `plaintext_wo` value. This parameter must be specified together with `plaintext_wo`.
         """
         return pulumi.get(self, "plaintext_wo_version")
 

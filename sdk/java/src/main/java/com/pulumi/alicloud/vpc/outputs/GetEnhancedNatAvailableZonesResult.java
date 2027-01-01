@@ -20,13 +20,13 @@ public final class GetEnhancedNatAvailableZonesResult {
      */
     private String id;
     /**
-     * @return A list of available zones IDs by the enhanced NAT gateway.
+     * @return (List) A list of available zones IDs by the enhanced NAT gateway.
      * 
      */
     private List<String> ids;
     private @Nullable String outputFile;
     /**
-     * @return A list of available zones. Each element contains the following attributes:
+     * @return A list of available zones.
      * 
      */
     private List<GetEnhancedNatAvailableZonesZone> zones;
@@ -40,7 +40,7 @@ public final class GetEnhancedNatAvailableZonesResult {
         return this.id;
     }
     /**
-     * @return A list of available zones IDs by the enhanced NAT gateway.
+     * @return (List) A list of available zones IDs by the enhanced NAT gateway.
      * 
      */
     public List<String> ids() {
@@ -50,7 +50,7 @@ public final class GetEnhancedNatAvailableZonesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of available zones. Each element contains the following attributes:
+     * @return A list of available zones.
      * 
      */
     public List<GetEnhancedNatAvailableZonesZone> zones() {

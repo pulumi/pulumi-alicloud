@@ -109,14 +109,14 @@ public class BucketReferer extends com.pulumi.resources.CustomResource {
         return this.allowEmptyReferer;
     }
     /**
-     * Specifies whether to truncate the query string in the URL when the Referer is matched. Valid values: true, false.
+     * Specifies whether to truncate the query string in the URL when the Referer is matched. Valid values: `true`, `false`.
      * 
      */
     @Export(name="allowTruncateQueryString", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> allowTruncateQueryString;
 
     /**
-     * @return Specifies whether to truncate the query string in the URL when the Referer is matched. Valid values: true, false.
+     * @return Specifies whether to truncate the query string in the URL when the Referer is matched. Valid values: `true`, `false`.
      * 
      */
     public Output<Boolean> allowTruncateQueryString() {
@@ -165,14 +165,14 @@ public class BucketReferer extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.refererLists);
     }
     /**
-     * Specifies whether to truncate the path and parts that follow the path in the URL when the Referer is matched. Valid values: true, false. If TruncatePath is set to true, the value of AllowTruncateQueryString must be also true because the query string follows the path component. When the path is truncated, the query string is also truncated.
+     * Specifies whether to truncate the path and parts that follow the path in the URL when the Referer is matched. Valid values: `true`, `false`. If TruncatePath is set to true, the value of AllowTruncateQueryString must be also true because the query string follows the path component. When the path is truncated, the query string is also truncated.
      * 
      */
     @Export(name="truncatePath", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> truncatePath;
 
     /**
-     * @return Specifies whether to truncate the path and parts that follow the path in the URL when the Referer is matched. Valid values: true, false. If TruncatePath is set to true, the value of AllowTruncateQueryString must be also true because the query string follows the path component. When the path is truncated, the query string is also truncated.
+     * @return Specifies whether to truncate the path and parts that follow the path in the URL when the Referer is matched. Valid values: `true`, `false`. If TruncatePath is set to true, the value of AllowTruncateQueryString must be also true because the query string follows the path component. When the path is truncated, the query string is also truncated.
      * 
      */
     public Output<Optional<Boolean>> truncatePath() {

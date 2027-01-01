@@ -113,14 +113,14 @@ public class BucketPolicy extends com.pulumi.resources.CustomResource {
         return this.bucket;
     }
     /**
-     * Json-formatted authorization policies for buckets.
+     * The bucket authorization policy as a JSON string. Use `jsonencode` to encode a Terraform object or provide a JSON heredoc.
      * 
      */
     @Export(name="policy", refs={String.class}, tree="[0]")
     private Output<String> policy;
 
     /**
-     * @return Json-formatted authorization policies for buckets.
+     * @return The bucket authorization policy as a JSON string. Use `jsonencode` to encode a Terraform object or provide a JSON heredoc.
      * 
      */
     public Output<String> policy() {

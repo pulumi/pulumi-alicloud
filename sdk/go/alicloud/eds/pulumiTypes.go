@@ -119,6 +119,163 @@ func (o CustomPropertyPropertyValueArrayOutput) Index(i pulumi.IntInput) CustomP
 	}).(CustomPropertyPropertyValueOutput)
 }
 
+type DesktopDesktopTimer struct {
+	// Whether to allow the end user to configure the scheduled timer task. Default to `false`.
+	AllowClientSetting *bool `pulumi:"allowClientSetting"`
+	// The cron expression of the scheduled timer task. The cron expression uses UTC time. For example, to execute at 00:00 Beijing time every day, set the value to `0 0 16 ? * 1,2,3,4,5,6,7`.
+	CronExpression *string `pulumi:"cronExpression"`
+	// Whether to force the execution of the scheduled timer task.
+	Enforce *bool `pulumi:"enforce"`
+	// The time interval, in minutes.
+	Interval *int `pulumi:"interval"`
+	// The operation type of the scheduled timer task, only valid when `timerType` is `NoConnect`. Valid values: `Hibernate`, `Shutdown`.
+	//
+	// > **NOTE:** `desktopTimers` is a write-only field. Since the DescribeDesktops API does not return timer configurations, Terraform cannot detect drift on this field, and the field is ignored when importing. Removing the block stops Terraform from managing the timers: no update is sent, because `ModifyDesktopTimer` rejects a request that sets neither a timer type nor timer entries, so previously configured timers stay on the cloud desktop.
+	OperationType *string `pulumi:"operationType"`
+	// The reset type of the Desktop. Valid values: `RESET_TYPE_BOTH`, `RESET_TYPE_SYSTEM`.
+	ResetType *string `pulumi:"resetType"`
+	// The type of the scheduled timer task. Required when a `desktopTimers` block is configured. Valid values: `LoginAutoConnect`, `LogoutShutdown`, `NoConnect`, `NoOperationDisconnect`, `NoOperationReboot`, `NoOperationShutdown`, `TimerBoot`, `TimerReboot`, `TimerReset`, `TimerShutdown`.
+	TimerType *string `pulumi:"timerType"`
+}
+
+// DesktopDesktopTimerInput is an input type that accepts DesktopDesktopTimerArgs and DesktopDesktopTimerOutput values.
+// You can construct a concrete instance of `DesktopDesktopTimerInput` via:
+//
+//	DesktopDesktopTimerArgs{...}
+type DesktopDesktopTimerInput interface {
+	pulumi.Input
+
+	ToDesktopDesktopTimerOutput() DesktopDesktopTimerOutput
+	ToDesktopDesktopTimerOutputWithContext(context.Context) DesktopDesktopTimerOutput
+}
+
+type DesktopDesktopTimerArgs struct {
+	// Whether to allow the end user to configure the scheduled timer task. Default to `false`.
+	AllowClientSetting pulumi.BoolPtrInput `pulumi:"allowClientSetting"`
+	// The cron expression of the scheduled timer task. The cron expression uses UTC time. For example, to execute at 00:00 Beijing time every day, set the value to `0 0 16 ? * 1,2,3,4,5,6,7`.
+	CronExpression pulumi.StringPtrInput `pulumi:"cronExpression"`
+	// Whether to force the execution of the scheduled timer task.
+	Enforce pulumi.BoolPtrInput `pulumi:"enforce"`
+	// The time interval, in minutes.
+	Interval pulumi.IntPtrInput `pulumi:"interval"`
+	// The operation type of the scheduled timer task, only valid when `timerType` is `NoConnect`. Valid values: `Hibernate`, `Shutdown`.
+	//
+	// > **NOTE:** `desktopTimers` is a write-only field. Since the DescribeDesktops API does not return timer configurations, Terraform cannot detect drift on this field, and the field is ignored when importing. Removing the block stops Terraform from managing the timers: no update is sent, because `ModifyDesktopTimer` rejects a request that sets neither a timer type nor timer entries, so previously configured timers stay on the cloud desktop.
+	OperationType pulumi.StringPtrInput `pulumi:"operationType"`
+	// The reset type of the Desktop. Valid values: `RESET_TYPE_BOTH`, `RESET_TYPE_SYSTEM`.
+	ResetType pulumi.StringPtrInput `pulumi:"resetType"`
+	// The type of the scheduled timer task. Required when a `desktopTimers` block is configured. Valid values: `LoginAutoConnect`, `LogoutShutdown`, `NoConnect`, `NoOperationDisconnect`, `NoOperationReboot`, `NoOperationShutdown`, `TimerBoot`, `TimerReboot`, `TimerReset`, `TimerShutdown`.
+	TimerType pulumi.StringPtrInput `pulumi:"timerType"`
+}
+
+func (DesktopDesktopTimerArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DesktopDesktopTimer)(nil)).Elem()
+}
+
+func (i DesktopDesktopTimerArgs) ToDesktopDesktopTimerOutput() DesktopDesktopTimerOutput {
+	return i.ToDesktopDesktopTimerOutputWithContext(context.Background())
+}
+
+func (i DesktopDesktopTimerArgs) ToDesktopDesktopTimerOutputWithContext(ctx context.Context) DesktopDesktopTimerOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DesktopDesktopTimerOutput)
+}
+
+// DesktopDesktopTimerArrayInput is an input type that accepts DesktopDesktopTimerArray and DesktopDesktopTimerArrayOutput values.
+// You can construct a concrete instance of `DesktopDesktopTimerArrayInput` via:
+//
+//	DesktopDesktopTimerArray{ DesktopDesktopTimerArgs{...} }
+type DesktopDesktopTimerArrayInput interface {
+	pulumi.Input
+
+	ToDesktopDesktopTimerArrayOutput() DesktopDesktopTimerArrayOutput
+	ToDesktopDesktopTimerArrayOutputWithContext(context.Context) DesktopDesktopTimerArrayOutput
+}
+
+type DesktopDesktopTimerArray []DesktopDesktopTimerInput
+
+func (DesktopDesktopTimerArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DesktopDesktopTimer)(nil)).Elem()
+}
+
+func (i DesktopDesktopTimerArray) ToDesktopDesktopTimerArrayOutput() DesktopDesktopTimerArrayOutput {
+	return i.ToDesktopDesktopTimerArrayOutputWithContext(context.Background())
+}
+
+func (i DesktopDesktopTimerArray) ToDesktopDesktopTimerArrayOutputWithContext(ctx context.Context) DesktopDesktopTimerArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DesktopDesktopTimerArrayOutput)
+}
+
+type DesktopDesktopTimerOutput struct{ *pulumi.OutputState }
+
+func (DesktopDesktopTimerOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DesktopDesktopTimer)(nil)).Elem()
+}
+
+func (o DesktopDesktopTimerOutput) ToDesktopDesktopTimerOutput() DesktopDesktopTimerOutput {
+	return o
+}
+
+func (o DesktopDesktopTimerOutput) ToDesktopDesktopTimerOutputWithContext(ctx context.Context) DesktopDesktopTimerOutput {
+	return o
+}
+
+// Whether to allow the end user to configure the scheduled timer task. Default to `false`.
+func (o DesktopDesktopTimerOutput) AllowClientSetting() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DesktopDesktopTimer) *bool { return v.AllowClientSetting }).(pulumi.BoolPtrOutput)
+}
+
+// The cron expression of the scheduled timer task. The cron expression uses UTC time. For example, to execute at 00:00 Beijing time every day, set the value to `0 0 16 ? * 1,2,3,4,5,6,7`.
+func (o DesktopDesktopTimerOutput) CronExpression() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DesktopDesktopTimer) *string { return v.CronExpression }).(pulumi.StringPtrOutput)
+}
+
+// Whether to force the execution of the scheduled timer task.
+func (o DesktopDesktopTimerOutput) Enforce() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DesktopDesktopTimer) *bool { return v.Enforce }).(pulumi.BoolPtrOutput)
+}
+
+// The time interval, in minutes.
+func (o DesktopDesktopTimerOutput) Interval() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v DesktopDesktopTimer) *int { return v.Interval }).(pulumi.IntPtrOutput)
+}
+
+// The operation type of the scheduled timer task, only valid when `timerType` is `NoConnect`. Valid values: `Hibernate`, `Shutdown`.
+//
+// > **NOTE:** `desktopTimers` is a write-only field. Since the DescribeDesktops API does not return timer configurations, Terraform cannot detect drift on this field, and the field is ignored when importing. Removing the block stops Terraform from managing the timers: no update is sent, because `ModifyDesktopTimer` rejects a request that sets neither a timer type nor timer entries, so previously configured timers stay on the cloud desktop.
+func (o DesktopDesktopTimerOutput) OperationType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DesktopDesktopTimer) *string { return v.OperationType }).(pulumi.StringPtrOutput)
+}
+
+// The reset type of the Desktop. Valid values: `RESET_TYPE_BOTH`, `RESET_TYPE_SYSTEM`.
+func (o DesktopDesktopTimerOutput) ResetType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DesktopDesktopTimer) *string { return v.ResetType }).(pulumi.StringPtrOutput)
+}
+
+// The type of the scheduled timer task. Required when a `desktopTimers` block is configured. Valid values: `LoginAutoConnect`, `LogoutShutdown`, `NoConnect`, `NoOperationDisconnect`, `NoOperationReboot`, `NoOperationShutdown`, `TimerBoot`, `TimerReboot`, `TimerReset`, `TimerShutdown`.
+func (o DesktopDesktopTimerOutput) TimerType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DesktopDesktopTimer) *string { return v.TimerType }).(pulumi.StringPtrOutput)
+}
+
+type DesktopDesktopTimerArrayOutput struct{ *pulumi.OutputState }
+
+func (DesktopDesktopTimerArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DesktopDesktopTimer)(nil)).Elem()
+}
+
+func (o DesktopDesktopTimerArrayOutput) ToDesktopDesktopTimerArrayOutput() DesktopDesktopTimerArrayOutput {
+	return o
+}
+
+func (o DesktopDesktopTimerArrayOutput) ToDesktopDesktopTimerArrayOutputWithContext(ctx context.Context) DesktopDesktopTimerArrayOutput {
+	return o
+}
+
+func (o DesktopDesktopTimerArrayOutput) Index(i pulumi.IntInput) DesktopDesktopTimerOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) DesktopDesktopTimer {
+		return vs[0].([]DesktopDesktopTimer)[vs[1].(int)]
+	}).(DesktopDesktopTimerOutput)
+}
+
 type EcdPolicyGroupAuthorizeAccessPolicyRule struct {
 	// The cidrip of authorize access rule.
 	CidrIp *string `pulumi:"cidrIp"`
@@ -376,44 +533,277 @@ func (o EcdPolicyGroupAuthorizeSecurityPolicyRuleArrayOutput) Index(i pulumi.Int
 	}).(EcdPolicyGroupAuthorizeSecurityPolicyRuleOutput)
 }
 
+type EcdPolicyGroupClientType struct {
+	// The client type. Valid values: `android`, `html5`, `ios`, `macos`, `windows`.
+	ClientType *string `pulumi:"clientType"`
+	// Whether to allow the client type to access. Valid values: `off`, `on`.
+	//
+	// > **NOTE:** `clientTypes` manages only the client types listed in the configuration; types that are not listed are not sent to the API and are left to the service. `DescribePolicyGroups` returns every client type, but unconfigured entries are not written back to state, and entries that omit `status` are not read back either, so out-of-band changes to those values are not detected. `pulumi import` does not populate `clientTypes`; apply the configuration again to manage the client types. Removing all `clientTypes` blocks calls `ModifyPolicyGroup` without client-type parameters, which the API treats as allowing every client type.
+	Status *string `pulumi:"status"`
+}
+
+// EcdPolicyGroupClientTypeInput is an input type that accepts EcdPolicyGroupClientTypeArgs and EcdPolicyGroupClientTypeOutput values.
+// You can construct a concrete instance of `EcdPolicyGroupClientTypeInput` via:
+//
+//	EcdPolicyGroupClientTypeArgs{...}
+type EcdPolicyGroupClientTypeInput interface {
+	pulumi.Input
+
+	ToEcdPolicyGroupClientTypeOutput() EcdPolicyGroupClientTypeOutput
+	ToEcdPolicyGroupClientTypeOutputWithContext(context.Context) EcdPolicyGroupClientTypeOutput
+}
+
+type EcdPolicyGroupClientTypeArgs struct {
+	// The client type. Valid values: `android`, `html5`, `ios`, `macos`, `windows`.
+	ClientType pulumi.StringPtrInput `pulumi:"clientType"`
+	// Whether to allow the client type to access. Valid values: `off`, `on`.
+	//
+	// > **NOTE:** `clientTypes` manages only the client types listed in the configuration; types that are not listed are not sent to the API and are left to the service. `DescribePolicyGroups` returns every client type, but unconfigured entries are not written back to state, and entries that omit `status` are not read back either, so out-of-band changes to those values are not detected. `pulumi import` does not populate `clientTypes`; apply the configuration again to manage the client types. Removing all `clientTypes` blocks calls `ModifyPolicyGroup` without client-type parameters, which the API treats as allowing every client type.
+	Status pulumi.StringPtrInput `pulumi:"status"`
+}
+
+func (EcdPolicyGroupClientTypeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*EcdPolicyGroupClientType)(nil)).Elem()
+}
+
+func (i EcdPolicyGroupClientTypeArgs) ToEcdPolicyGroupClientTypeOutput() EcdPolicyGroupClientTypeOutput {
+	return i.ToEcdPolicyGroupClientTypeOutputWithContext(context.Background())
+}
+
+func (i EcdPolicyGroupClientTypeArgs) ToEcdPolicyGroupClientTypeOutputWithContext(ctx context.Context) EcdPolicyGroupClientTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EcdPolicyGroupClientTypeOutput)
+}
+
+// EcdPolicyGroupClientTypeArrayInput is an input type that accepts EcdPolicyGroupClientTypeArray and EcdPolicyGroupClientTypeArrayOutput values.
+// You can construct a concrete instance of `EcdPolicyGroupClientTypeArrayInput` via:
+//
+//	EcdPolicyGroupClientTypeArray{ EcdPolicyGroupClientTypeArgs{...} }
+type EcdPolicyGroupClientTypeArrayInput interface {
+	pulumi.Input
+
+	ToEcdPolicyGroupClientTypeArrayOutput() EcdPolicyGroupClientTypeArrayOutput
+	ToEcdPolicyGroupClientTypeArrayOutputWithContext(context.Context) EcdPolicyGroupClientTypeArrayOutput
+}
+
+type EcdPolicyGroupClientTypeArray []EcdPolicyGroupClientTypeInput
+
+func (EcdPolicyGroupClientTypeArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]EcdPolicyGroupClientType)(nil)).Elem()
+}
+
+func (i EcdPolicyGroupClientTypeArray) ToEcdPolicyGroupClientTypeArrayOutput() EcdPolicyGroupClientTypeArrayOutput {
+	return i.ToEcdPolicyGroupClientTypeArrayOutputWithContext(context.Background())
+}
+
+func (i EcdPolicyGroupClientTypeArray) ToEcdPolicyGroupClientTypeArrayOutputWithContext(ctx context.Context) EcdPolicyGroupClientTypeArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EcdPolicyGroupClientTypeArrayOutput)
+}
+
+type EcdPolicyGroupClientTypeOutput struct{ *pulumi.OutputState }
+
+func (EcdPolicyGroupClientTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*EcdPolicyGroupClientType)(nil)).Elem()
+}
+
+func (o EcdPolicyGroupClientTypeOutput) ToEcdPolicyGroupClientTypeOutput() EcdPolicyGroupClientTypeOutput {
+	return o
+}
+
+func (o EcdPolicyGroupClientTypeOutput) ToEcdPolicyGroupClientTypeOutputWithContext(ctx context.Context) EcdPolicyGroupClientTypeOutput {
+	return o
+}
+
+// The client type. Valid values: `android`, `html5`, `ios`, `macos`, `windows`.
+func (o EcdPolicyGroupClientTypeOutput) ClientType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EcdPolicyGroupClientType) *string { return v.ClientType }).(pulumi.StringPtrOutput)
+}
+
+// Whether to allow the client type to access. Valid values: `off`, `on`.
+//
+// > **NOTE:** `clientTypes` manages only the client types listed in the configuration; types that are not listed are not sent to the API and are left to the service. `DescribePolicyGroups` returns every client type, but unconfigured entries are not written back to state, and entries that omit `status` are not read back either, so out-of-band changes to those values are not detected. `pulumi import` does not populate `clientTypes`; apply the configuration again to manage the client types. Removing all `clientTypes` blocks calls `ModifyPolicyGroup` without client-type parameters, which the API treats as allowing every client type.
+func (o EcdPolicyGroupClientTypeOutput) Status() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EcdPolicyGroupClientType) *string { return v.Status }).(pulumi.StringPtrOutput)
+}
+
+type EcdPolicyGroupClientTypeArrayOutput struct{ *pulumi.OutputState }
+
+func (EcdPolicyGroupClientTypeArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]EcdPolicyGroupClientType)(nil)).Elem()
+}
+
+func (o EcdPolicyGroupClientTypeArrayOutput) ToEcdPolicyGroupClientTypeArrayOutput() EcdPolicyGroupClientTypeArrayOutput {
+	return o
+}
+
+func (o EcdPolicyGroupClientTypeArrayOutput) ToEcdPolicyGroupClientTypeArrayOutputWithContext(ctx context.Context) EcdPolicyGroupClientTypeArrayOutput {
+	return o
+}
+
+func (o EcdPolicyGroupClientTypeArrayOutput) Index(i pulumi.IntInput) EcdPolicyGroupClientTypeOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) EcdPolicyGroupClientType {
+		return vs[0].([]EcdPolicyGroupClientType)[vs[1].(int)]
+	}).(EcdPolicyGroupClientTypeOutput)
+}
+
+type EcdPolicyGroupDomainResolveRule struct {
+	// The description of the rule.
+	//
+	// > **NOTE:** `domainResolveRule` is effective only when `domainResolveRuleType` is `on`, and at least one rule block is required while the switch is `on`. An `on` switch without rule blocks, rule blocks together with `off`, rule blocks without the switch, and a rule block with an empty `domain` are all rejected at plan time. To remove the domain access control configuration, set `domainResolveRuleType` to `off` and drop the rule blocks in the same apply; `ModifyPolicyGroup` keeps omitted parameters, so dropping the blocks without disabling the switch does not clear the rules already stored on the server.
+	Description *string `pulumi:"description"`
+	// The domain. Must be non-empty when a rule block is configured. The domain supports the `*` wildcard, e.g. `*.example.com`.
+	Domain *string `pulumi:"domain"`
+	// The resolve policy. Valid values: `allow`, `block`.
+	Policy *string `pulumi:"policy"`
+}
+
+// EcdPolicyGroupDomainResolveRuleInput is an input type that accepts EcdPolicyGroupDomainResolveRuleArgs and EcdPolicyGroupDomainResolveRuleOutput values.
+// You can construct a concrete instance of `EcdPolicyGroupDomainResolveRuleInput` via:
+//
+//	EcdPolicyGroupDomainResolveRuleArgs{...}
+type EcdPolicyGroupDomainResolveRuleInput interface {
+	pulumi.Input
+
+	ToEcdPolicyGroupDomainResolveRuleOutput() EcdPolicyGroupDomainResolveRuleOutput
+	ToEcdPolicyGroupDomainResolveRuleOutputWithContext(context.Context) EcdPolicyGroupDomainResolveRuleOutput
+}
+
+type EcdPolicyGroupDomainResolveRuleArgs struct {
+	// The description of the rule.
+	//
+	// > **NOTE:** `domainResolveRule` is effective only when `domainResolveRuleType` is `on`, and at least one rule block is required while the switch is `on`. An `on` switch without rule blocks, rule blocks together with `off`, rule blocks without the switch, and a rule block with an empty `domain` are all rejected at plan time. To remove the domain access control configuration, set `domainResolveRuleType` to `off` and drop the rule blocks in the same apply; `ModifyPolicyGroup` keeps omitted parameters, so dropping the blocks without disabling the switch does not clear the rules already stored on the server.
+	Description pulumi.StringPtrInput `pulumi:"description"`
+	// The domain. Must be non-empty when a rule block is configured. The domain supports the `*` wildcard, e.g. `*.example.com`.
+	Domain pulumi.StringPtrInput `pulumi:"domain"`
+	// The resolve policy. Valid values: `allow`, `block`.
+	Policy pulumi.StringPtrInput `pulumi:"policy"`
+}
+
+func (EcdPolicyGroupDomainResolveRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*EcdPolicyGroupDomainResolveRule)(nil)).Elem()
+}
+
+func (i EcdPolicyGroupDomainResolveRuleArgs) ToEcdPolicyGroupDomainResolveRuleOutput() EcdPolicyGroupDomainResolveRuleOutput {
+	return i.ToEcdPolicyGroupDomainResolveRuleOutputWithContext(context.Background())
+}
+
+func (i EcdPolicyGroupDomainResolveRuleArgs) ToEcdPolicyGroupDomainResolveRuleOutputWithContext(ctx context.Context) EcdPolicyGroupDomainResolveRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EcdPolicyGroupDomainResolveRuleOutput)
+}
+
+// EcdPolicyGroupDomainResolveRuleArrayInput is an input type that accepts EcdPolicyGroupDomainResolveRuleArray and EcdPolicyGroupDomainResolveRuleArrayOutput values.
+// You can construct a concrete instance of `EcdPolicyGroupDomainResolveRuleArrayInput` via:
+//
+//	EcdPolicyGroupDomainResolveRuleArray{ EcdPolicyGroupDomainResolveRuleArgs{...} }
+type EcdPolicyGroupDomainResolveRuleArrayInput interface {
+	pulumi.Input
+
+	ToEcdPolicyGroupDomainResolveRuleArrayOutput() EcdPolicyGroupDomainResolveRuleArrayOutput
+	ToEcdPolicyGroupDomainResolveRuleArrayOutputWithContext(context.Context) EcdPolicyGroupDomainResolveRuleArrayOutput
+}
+
+type EcdPolicyGroupDomainResolveRuleArray []EcdPolicyGroupDomainResolveRuleInput
+
+func (EcdPolicyGroupDomainResolveRuleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]EcdPolicyGroupDomainResolveRule)(nil)).Elem()
+}
+
+func (i EcdPolicyGroupDomainResolveRuleArray) ToEcdPolicyGroupDomainResolveRuleArrayOutput() EcdPolicyGroupDomainResolveRuleArrayOutput {
+	return i.ToEcdPolicyGroupDomainResolveRuleArrayOutputWithContext(context.Background())
+}
+
+func (i EcdPolicyGroupDomainResolveRuleArray) ToEcdPolicyGroupDomainResolveRuleArrayOutputWithContext(ctx context.Context) EcdPolicyGroupDomainResolveRuleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EcdPolicyGroupDomainResolveRuleArrayOutput)
+}
+
+type EcdPolicyGroupDomainResolveRuleOutput struct{ *pulumi.OutputState }
+
+func (EcdPolicyGroupDomainResolveRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*EcdPolicyGroupDomainResolveRule)(nil)).Elem()
+}
+
+func (o EcdPolicyGroupDomainResolveRuleOutput) ToEcdPolicyGroupDomainResolveRuleOutput() EcdPolicyGroupDomainResolveRuleOutput {
+	return o
+}
+
+func (o EcdPolicyGroupDomainResolveRuleOutput) ToEcdPolicyGroupDomainResolveRuleOutputWithContext(ctx context.Context) EcdPolicyGroupDomainResolveRuleOutput {
+	return o
+}
+
+// The description of the rule.
+//
+// > **NOTE:** `domainResolveRule` is effective only when `domainResolveRuleType` is `on`, and at least one rule block is required while the switch is `on`. An `on` switch without rule blocks, rule blocks together with `off`, rule blocks without the switch, and a rule block with an empty `domain` are all rejected at plan time. To remove the domain access control configuration, set `domainResolveRuleType` to `off` and drop the rule blocks in the same apply; `ModifyPolicyGroup` keeps omitted parameters, so dropping the blocks without disabling the switch does not clear the rules already stored on the server.
+func (o EcdPolicyGroupDomainResolveRuleOutput) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EcdPolicyGroupDomainResolveRule) *string { return v.Description }).(pulumi.StringPtrOutput)
+}
+
+// The domain. Must be non-empty when a rule block is configured. The domain supports the `*` wildcard, e.g. `*.example.com`.
+func (o EcdPolicyGroupDomainResolveRuleOutput) Domain() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EcdPolicyGroupDomainResolveRule) *string { return v.Domain }).(pulumi.StringPtrOutput)
+}
+
+// The resolve policy. Valid values: `allow`, `block`.
+func (o EcdPolicyGroupDomainResolveRuleOutput) Policy() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EcdPolicyGroupDomainResolveRule) *string { return v.Policy }).(pulumi.StringPtrOutput)
+}
+
+type EcdPolicyGroupDomainResolveRuleArrayOutput struct{ *pulumi.OutputState }
+
+func (EcdPolicyGroupDomainResolveRuleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]EcdPolicyGroupDomainResolveRule)(nil)).Elem()
+}
+
+func (o EcdPolicyGroupDomainResolveRuleArrayOutput) ToEcdPolicyGroupDomainResolveRuleArrayOutput() EcdPolicyGroupDomainResolveRuleArrayOutput {
+	return o
+}
+
+func (o EcdPolicyGroupDomainResolveRuleArrayOutput) ToEcdPolicyGroupDomainResolveRuleArrayOutputWithContext(ctx context.Context) EcdPolicyGroupDomainResolveRuleArrayOutput {
+	return o
+}
+
+func (o EcdPolicyGroupDomainResolveRuleArrayOutput) Index(i pulumi.IntInput) EcdPolicyGroupDomainResolveRuleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) EcdPolicyGroupDomainResolveRule {
+		return vs[0].([]EcdPolicyGroupDomainResolveRule)[vs[1].(int)]
+	}).(EcdPolicyGroupDomainResolveRuleOutput)
+}
+
 type GetAdConnectorDirectoriesDirectory struct {
-	// The ID of the ad connector directory.
+	// (String) The ID of the ad connector directory.
 	AdConnectorDirectoryId string `pulumi:"adConnectorDirectoryId"`
 	// The AD connectors.
 	AdConnectors []GetAdConnectorDirectoriesDirectoryAdConnector `pulumi:"adConnectors"`
-	// The CreateTime of resource.
+	// (String) The CreateTime of resource.
 	CreateTime string `pulumi:"createTime"`
-	// The ID of the security group.
+	// (String) The ID of the security group.
 	CustomSecurityGroupId string `pulumi:"customSecurityGroupId"`
-	// The name of directory.
+	// (String) The name of directory.
 	DirectoryName string `pulumi:"directoryName"`
-	// The name of the domain.
+	// (String) The name of the domain.
 	DirectoryType string `pulumi:"directoryType"`
-	// The address of DNSAddress.
+	// (List) The address of DNSAddress.
 	DnsAddresses []string `pulumi:"dnsAddresses"`
-	// The username of DNS.
+	// (String) The username of DNS.
 	DnsUserName string `pulumi:"dnsUserName"`
-	// The name of the domain.
+	// (String) The name of the domain.
 	DomainName string `pulumi:"domainName"`
-	// domain admin user name.
+	// (String) domain admin user name.
 	DomainUserName string `pulumi:"domainUserName"`
-	// Whether to grant local administrator rights to users who use cloud desktops.
+	// (Bool) Whether to grant local administrator rights to users who use cloud desktops.
 	EnableAdminAccess bool `pulumi:"enableAdminAccess"`
-	// The ID of the Ad Connector Directory.
+	// (String) The ID of the Ad Connector Directory.
 	Id string `pulumi:"id"`
-	// Whether MFA authentication is enabled. After all AD users in this directory log on to the cloud desktop, enter the correct password and then enter the dynamic verification code generated by the MFA device.
+	// (Bool) Whether MFA authentication is enabled. After all AD users in this directory log on to the cloud desktop, enter the correct password and then enter the dynamic verification code generated by the MFA device.
 	MfaEnabled bool `pulumi:"mfaEnabled"`
-	// The status of directory.
+	// The status of directory. Valid values: `REGISTERING`, `REGISTERED`, `DEREGISTERING`, `NEEDCONFIGTRUST`, `CONFIGTRUSTFAILED`, `DEREGISTERED`, `ERROR`, `CONFIGTRUSTING`, `NEEDCONFIGUSER`.
 	Status string `pulumi:"status"`
-	// The Enterprise already has the DNS address of the AD subdomain.
+	// (List) The Enterprise already has the DNS address of the AD subdomain.
 	SubDnsAddresses []string `pulumi:"subDnsAddresses"`
-	// The Enterprise already has a fully qualified domain name (FQDN) of an AD subdomain, with both a host name and a domain name.
+	// (String) The Enterprise already has a fully qualified domain name (FQDN) of an AD subdomain, with both a host name and a domain name.
 	SubDomainName string `pulumi:"subDomainName"`
-	// The trust password.
+	// (String) The trust password.
 	TrustPassword string `pulumi:"trustPassword"`
-	// The ID of the vpc.
+	// (String) The ID of the vpc.
 	VpcId string `pulumi:"vpcId"`
-	// List of vSwitch IDs in the directory.
+	// (List) List of vSwitch IDs in the directory.
 	VswitchIds []string `pulumi:"vswitchIds"`
 }
 
@@ -429,43 +819,43 @@ type GetAdConnectorDirectoriesDirectoryInput interface {
 }
 
 type GetAdConnectorDirectoriesDirectoryArgs struct {
-	// The ID of the ad connector directory.
+	// (String) The ID of the ad connector directory.
 	AdConnectorDirectoryId pulumi.StringInput `pulumi:"adConnectorDirectoryId"`
 	// The AD connectors.
 	AdConnectors GetAdConnectorDirectoriesDirectoryAdConnectorArrayInput `pulumi:"adConnectors"`
-	// The CreateTime of resource.
+	// (String) The CreateTime of resource.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The ID of the security group.
+	// (String) The ID of the security group.
 	CustomSecurityGroupId pulumi.StringInput `pulumi:"customSecurityGroupId"`
-	// The name of directory.
+	// (String) The name of directory.
 	DirectoryName pulumi.StringInput `pulumi:"directoryName"`
-	// The name of the domain.
+	// (String) The name of the domain.
 	DirectoryType pulumi.StringInput `pulumi:"directoryType"`
-	// The address of DNSAddress.
+	// (List) The address of DNSAddress.
 	DnsAddresses pulumi.StringArrayInput `pulumi:"dnsAddresses"`
-	// The username of DNS.
+	// (String) The username of DNS.
 	DnsUserName pulumi.StringInput `pulumi:"dnsUserName"`
-	// The name of the domain.
+	// (String) The name of the domain.
 	DomainName pulumi.StringInput `pulumi:"domainName"`
-	// domain admin user name.
+	// (String) domain admin user name.
 	DomainUserName pulumi.StringInput `pulumi:"domainUserName"`
-	// Whether to grant local administrator rights to users who use cloud desktops.
+	// (Bool) Whether to grant local administrator rights to users who use cloud desktops.
 	EnableAdminAccess pulumi.BoolInput `pulumi:"enableAdminAccess"`
-	// The ID of the Ad Connector Directory.
+	// (String) The ID of the Ad Connector Directory.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Whether MFA authentication is enabled. After all AD users in this directory log on to the cloud desktop, enter the correct password and then enter the dynamic verification code generated by the MFA device.
+	// (Bool) Whether MFA authentication is enabled. After all AD users in this directory log on to the cloud desktop, enter the correct password and then enter the dynamic verification code generated by the MFA device.
 	MfaEnabled pulumi.BoolInput `pulumi:"mfaEnabled"`
-	// The status of directory.
+	// The status of directory. Valid values: `REGISTERING`, `REGISTERED`, `DEREGISTERING`, `NEEDCONFIGTRUST`, `CONFIGTRUSTFAILED`, `DEREGISTERED`, `ERROR`, `CONFIGTRUSTING`, `NEEDCONFIGUSER`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The Enterprise already has the DNS address of the AD subdomain.
+	// (List) The Enterprise already has the DNS address of the AD subdomain.
 	SubDnsAddresses pulumi.StringArrayInput `pulumi:"subDnsAddresses"`
-	// The Enterprise already has a fully qualified domain name (FQDN) of an AD subdomain, with both a host name and a domain name.
+	// (String) The Enterprise already has a fully qualified domain name (FQDN) of an AD subdomain, with both a host name and a domain name.
 	SubDomainName pulumi.StringInput `pulumi:"subDomainName"`
-	// The trust password.
+	// (String) The trust password.
 	TrustPassword pulumi.StringInput `pulumi:"trustPassword"`
-	// The ID of the vpc.
+	// (String) The ID of the vpc.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
-	// List of vSwitch IDs in the directory.
+	// (List) List of vSwitch IDs in the directory.
 	VswitchIds pulumi.StringArrayInput `pulumi:"vswitchIds"`
 }
 
@@ -520,7 +910,7 @@ func (o GetAdConnectorDirectoriesDirectoryOutput) ToGetAdConnectorDirectoriesDir
 	return o
 }
 
-// The ID of the ad connector directory.
+// (String) The ID of the ad connector directory.
 func (o GetAdConnectorDirectoriesDirectoryOutput) AdConnectorDirectoryId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAdConnectorDirectoriesDirectory) string { return v.AdConnectorDirectoryId }).(pulumi.StringOutput)
 }
@@ -532,87 +922,87 @@ func (o GetAdConnectorDirectoriesDirectoryOutput) AdConnectors() GetAdConnectorD
 	}).(GetAdConnectorDirectoriesDirectoryAdConnectorArrayOutput)
 }
 
-// The CreateTime of resource.
+// (String) The CreateTime of resource.
 func (o GetAdConnectorDirectoriesDirectoryOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAdConnectorDirectoriesDirectory) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The ID of the security group.
+// (String) The ID of the security group.
 func (o GetAdConnectorDirectoriesDirectoryOutput) CustomSecurityGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAdConnectorDirectoriesDirectory) string { return v.CustomSecurityGroupId }).(pulumi.StringOutput)
 }
 
-// The name of directory.
+// (String) The name of directory.
 func (o GetAdConnectorDirectoriesDirectoryOutput) DirectoryName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAdConnectorDirectoriesDirectory) string { return v.DirectoryName }).(pulumi.StringOutput)
 }
 
-// The name of the domain.
+// (String) The name of the domain.
 func (o GetAdConnectorDirectoriesDirectoryOutput) DirectoryType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAdConnectorDirectoriesDirectory) string { return v.DirectoryType }).(pulumi.StringOutput)
 }
 
-// The address of DNSAddress.
+// (List) The address of DNSAddress.
 func (o GetAdConnectorDirectoriesDirectoryOutput) DnsAddresses() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAdConnectorDirectoriesDirectory) []string { return v.DnsAddresses }).(pulumi.StringArrayOutput)
 }
 
-// The username of DNS.
+// (String) The username of DNS.
 func (o GetAdConnectorDirectoriesDirectoryOutput) DnsUserName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAdConnectorDirectoriesDirectory) string { return v.DnsUserName }).(pulumi.StringOutput)
 }
 
-// The name of the domain.
+// (String) The name of the domain.
 func (o GetAdConnectorDirectoriesDirectoryOutput) DomainName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAdConnectorDirectoriesDirectory) string { return v.DomainName }).(pulumi.StringOutput)
 }
 
-// domain admin user name.
+// (String) domain admin user name.
 func (o GetAdConnectorDirectoriesDirectoryOutput) DomainUserName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAdConnectorDirectoriesDirectory) string { return v.DomainUserName }).(pulumi.StringOutput)
 }
 
-// Whether to grant local administrator rights to users who use cloud desktops.
+// (Bool) Whether to grant local administrator rights to users who use cloud desktops.
 func (o GetAdConnectorDirectoriesDirectoryOutput) EnableAdminAccess() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetAdConnectorDirectoriesDirectory) bool { return v.EnableAdminAccess }).(pulumi.BoolOutput)
 }
 
-// The ID of the Ad Connector Directory.
+// (String) The ID of the Ad Connector Directory.
 func (o GetAdConnectorDirectoriesDirectoryOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAdConnectorDirectoriesDirectory) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Whether MFA authentication is enabled. After all AD users in this directory log on to the cloud desktop, enter the correct password and then enter the dynamic verification code generated by the MFA device.
+// (Bool) Whether MFA authentication is enabled. After all AD users in this directory log on to the cloud desktop, enter the correct password and then enter the dynamic verification code generated by the MFA device.
 func (o GetAdConnectorDirectoriesDirectoryOutput) MfaEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetAdConnectorDirectoriesDirectory) bool { return v.MfaEnabled }).(pulumi.BoolOutput)
 }
 
-// The status of directory.
+// The status of directory. Valid values: `REGISTERING`, `REGISTERED`, `DEREGISTERING`, `NEEDCONFIGTRUST`, `CONFIGTRUSTFAILED`, `DEREGISTERED`, `ERROR`, `CONFIGTRUSTING`, `NEEDCONFIGUSER`.
 func (o GetAdConnectorDirectoriesDirectoryOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAdConnectorDirectoriesDirectory) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The Enterprise already has the DNS address of the AD subdomain.
+// (List) The Enterprise already has the DNS address of the AD subdomain.
 func (o GetAdConnectorDirectoriesDirectoryOutput) SubDnsAddresses() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAdConnectorDirectoriesDirectory) []string { return v.SubDnsAddresses }).(pulumi.StringArrayOutput)
 }
 
-// The Enterprise already has a fully qualified domain name (FQDN) of an AD subdomain, with both a host name and a domain name.
+// (String) The Enterprise already has a fully qualified domain name (FQDN) of an AD subdomain, with both a host name and a domain name.
 func (o GetAdConnectorDirectoriesDirectoryOutput) SubDomainName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAdConnectorDirectoriesDirectory) string { return v.SubDomainName }).(pulumi.StringOutput)
 }
 
-// The trust password.
+// (String) The trust password.
 func (o GetAdConnectorDirectoriesDirectoryOutput) TrustPassword() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAdConnectorDirectoriesDirectory) string { return v.TrustPassword }).(pulumi.StringOutput)
 }
 
-// The ID of the vpc.
+// (String) The ID of the vpc.
 func (o GetAdConnectorDirectoriesDirectoryOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAdConnectorDirectoriesDirectory) string { return v.VpcId }).(pulumi.StringOutput)
 }
 
-// List of vSwitch IDs in the directory.
+// (List) List of vSwitch IDs in the directory.
 func (o GetAdConnectorDirectoriesDirectoryOutput) VswitchIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAdConnectorDirectoriesDirectory) []string { return v.VswitchIds }).(pulumi.StringArrayOutput)
 }
@@ -638,17 +1028,17 @@ func (o GetAdConnectorDirectoriesDirectoryArrayOutput) Index(i pulumi.IntInput) 
 }
 
 type GetAdConnectorDirectoriesDirectoryAdConnector struct {
-	// The address of AD connector.
+	// (String) The address of AD connector.
 	AdConnectorAddress string `pulumi:"adConnectorAddress"`
-	// The status of connector.
+	// (String) The status of connector.
 	ConnectorStatus string `pulumi:"connectorStatus"`
-	// The ID of the network interface.
+	// (String) The ID of the network interface.
 	NetworkInterfaceId string `pulumi:"networkInterfaceId"`
-	// The AD Connector specifications.
+	// (String) The AD Connector specifications.
 	Specification string `pulumi:"specification"`
-	// The AD Connector control trust password.
+	// (String) The AD Connector control trust password.
 	TrustKey string `pulumi:"trustKey"`
-	// The ID of vSwitch.
+	// (String) The ID of vSwitch.
 	VswitchId string `pulumi:"vswitchId"`
 }
 
@@ -664,17 +1054,17 @@ type GetAdConnectorDirectoriesDirectoryAdConnectorInput interface {
 }
 
 type GetAdConnectorDirectoriesDirectoryAdConnectorArgs struct {
-	// The address of AD connector.
+	// (String) The address of AD connector.
 	AdConnectorAddress pulumi.StringInput `pulumi:"adConnectorAddress"`
-	// The status of connector.
+	// (String) The status of connector.
 	ConnectorStatus pulumi.StringInput `pulumi:"connectorStatus"`
-	// The ID of the network interface.
+	// (String) The ID of the network interface.
 	NetworkInterfaceId pulumi.StringInput `pulumi:"networkInterfaceId"`
-	// The AD Connector specifications.
+	// (String) The AD Connector specifications.
 	Specification pulumi.StringInput `pulumi:"specification"`
-	// The AD Connector control trust password.
+	// (String) The AD Connector control trust password.
 	TrustKey pulumi.StringInput `pulumi:"trustKey"`
-	// The ID of vSwitch.
+	// (String) The ID of vSwitch.
 	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
 }
 
@@ -729,32 +1119,32 @@ func (o GetAdConnectorDirectoriesDirectoryAdConnectorOutput) ToGetAdConnectorDir
 	return o
 }
 
-// The address of AD connector.
+// (String) The address of AD connector.
 func (o GetAdConnectorDirectoriesDirectoryAdConnectorOutput) AdConnectorAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAdConnectorDirectoriesDirectoryAdConnector) string { return v.AdConnectorAddress }).(pulumi.StringOutput)
 }
 
-// The status of connector.
+// (String) The status of connector.
 func (o GetAdConnectorDirectoriesDirectoryAdConnectorOutput) ConnectorStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAdConnectorDirectoriesDirectoryAdConnector) string { return v.ConnectorStatus }).(pulumi.StringOutput)
 }
 
-// The ID of the network interface.
+// (String) The ID of the network interface.
 func (o GetAdConnectorDirectoriesDirectoryAdConnectorOutput) NetworkInterfaceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAdConnectorDirectoriesDirectoryAdConnector) string { return v.NetworkInterfaceId }).(pulumi.StringOutput)
 }
 
-// The AD Connector specifications.
+// (String) The AD Connector specifications.
 func (o GetAdConnectorDirectoriesDirectoryAdConnectorOutput) Specification() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAdConnectorDirectoriesDirectoryAdConnector) string { return v.Specification }).(pulumi.StringOutput)
 }
 
-// The AD Connector control trust password.
+// (String) The AD Connector control trust password.
 func (o GetAdConnectorDirectoriesDirectoryAdConnectorOutput) TrustKey() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAdConnectorDirectoriesDirectoryAdConnector) string { return v.TrustKey }).(pulumi.StringOutput)
 }
 
-// The ID of vSwitch.
+// (String) The ID of vSwitch.
 func (o GetAdConnectorDirectoriesDirectoryAdConnectorOutput) VswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAdConnectorDirectoriesDirectoryAdConnector) string { return v.VswitchId }).(pulumi.StringOutput)
 }
@@ -780,65 +1170,74 @@ func (o GetAdConnectorDirectoriesDirectoryAdConnectorArrayOutput) Index(i pulumi
 }
 
 type GetAdConnectorOfficeSitesSite struct {
-	// The Name of the ad connector office site.
+	// (String) The Name of the ad connector office site.
 	AdConnectorOfficeSiteName string `pulumi:"adConnectorOfficeSiteName"`
 	// AD Connector Collection of Information.
 	AdConnectors []GetAdConnectorOfficeSitesSiteAdConnector `pulumi:"adConnectors"`
-	// The Internet Bandwidth Peak. Possible Values: 0~200. If This Field Is Set to 0, Indicates That There Is No Open Internet Access.
+	// (Int) The Internet Bandwidth Peak. Possible Values: 0~200. If This Field Is Set to 0, Indicates That There Is No Open Internet Access.
 	Bandwidth int `pulumi:"bandwidth"`
-	// Cloud Enterprise Network Instance Id.
+	// (String) Cloud Enterprise Network Instance Id.
 	CenId string `pulumi:"cenId"`
-	// Workspace Corresponds to the Security Office Network of IPv4 Segment.
+	// (String) Workspace Corresponds to the Security Office Network of IPv4 Segment.
 	CidrBlock string `pulumi:"cidrBlock"`
-	// Workspace Creation Time.
+	// (String) Workspace Creation Time.
 	CreateTime string `pulumi:"createTime"`
-	// Security Group ID.
+	// (String) Security Group ID.
 	CustomSecurityGroupId string `pulumi:"customSecurityGroupId"`
-	// The method that is used to connect the client to cloud desktops.
+	// (String) The method that is used to connect the client to cloud desktops.
 	DesktopAccessType string `pulumi:"desktopAccessType"`
-	// The endpoint that is used to connect to cloud desktops over a VPC.
+	// (String) The endpoint that is used to connect to cloud desktops over a VPC.
 	DesktopVpcEndpoint string `pulumi:"desktopVpcEndpoint"`
-	// Enterprise Ad Corresponding DNS Address.
+	// (List) Enterprise Ad Corresponding DNS Address.
 	DnsAddresses []string `pulumi:"dnsAddresses"`
-	// The Easy-to-Use DNS Name.
+	// (String) The Easy-to-Use DNS Name.
 	DnsUserName string `pulumi:"dnsUserName"`
-	// Enterprise of Ad Domain Name.
+	// (String) Enterprise of Ad Domain Name.
 	DomainName string `pulumi:"domainName"`
-	// The Domain Administrator's Username.
+	// (String) The Domain Administrator's Username.
 	DomainUserName string `pulumi:"domainUserName"`
-	// Whether to Use Cloud Desktop User Empowerment of Local Administrator Permissions.
+	// (Bool) Whether to Use Cloud Desktop User Empowerment of Local Administrator Permissions.
 	EnableAdminAccess bool `pulumi:"enableAdminAccess"`
-	// Indicates whether the desktop communication feature is enabled for cloud desktops in the same workspace. After the feature is enabled, the cloud desktops in the same workspace can access each other.
+	// (Bool) Indicates whether the desktop communication feature is enabled for cloud desktops in the same workspace. After the feature is enabled, the cloud desktops in the same workspace can access each other.
 	EnableCrossDesktopAccess bool `pulumi:"enableCrossDesktopAccess"`
-	// Whether the Open Internet Access Function.
+	// (Bool) Whether the Open Internet Access Function.
 	EnableInternetAccess bool `pulumi:"enableInternetAccess"`
-	// NAS File System ID.
+	// (List) NAS File System ID.
 	FileSystemIds []string `pulumi:"fileSystemIds"`
-	// The ID of the Ad Connector Office Site.
+	// (String) The ID of the Ad Connector Office Site.
 	Id string `pulumi:"id"`
 	// Registered Log Information.
 	Logs []GetAdConnectorOfficeSitesSiteLog `pulumi:"logs"`
-	// Whether to Enable Multi-Factor Authentication MFA.
+	// (Bool) Whether to Enable Multi-Factor Authentication MFA.
 	MfaEnabled bool `pulumi:"mfaEnabled"`
-	// The ID of the Internet Access.
+	// (String) The ID of the Internet Access.
 	NetworkPackageId string `pulumi:"networkPackageId"`
-	// The ID of the Workspace.
+	// (String) The ID of the Workspace.
 	OfficeSiteId string `pulumi:"officeSiteId"`
-	// Workspace Account System Type. Possible Values: Simple: Convenient Account. AD_CONNECTOR: Enterprise Ad Account.
+	// (String) Workspace Account System Type. Possible Values: Simple: Convenient Account. AD_CONNECTOR: Enterprise Ad Account.
 	OfficeSiteType string `pulumi:"officeSiteType"`
-	// Whether to Enable Single Sign-on (SSO) for User-Based SSO.
+	// (Bool) Whether to Enable Single Sign-on (SSO) for User-Based SSO.
 	SsoEnabled bool `pulumi:"ssoEnabled"`
-	// The workspace status.
+	// The workspace status. Valid values:
+	// - `REGISTERING`: The workspace is being registered.
+	// - `REGISTERED`: The workspace is registered.
+	// - `DEREGISTERING`: The workspace is being deregistered.
+	// - `DEREGISTERED`: The workspace is deregistered.
+	// - `ERROR`: The configurations of the workspace are invalid.
+	// - `NEEDCONFIGTRUST`: The trust relationship needs to be configured.
+	// - `NEEDCONFIGUSER`: Users need to be configured.
+	// - `CONFIGTRUSTING`: The trust relationship is being configured.
+	// - `CONFIGTRUSTFAILED`: The trust relationship fails to be configured.
 	Status string `pulumi:"status"`
-	// Sub-Domain DNS Address.
+	// (List) Sub-Domain DNS Address.
 	SubDomainDnsAddresses []string `pulumi:"subDomainDnsAddresses"`
-	// The AD Domain DNS Name.
+	// (String) The AD Domain DNS Name.
 	SubDomainName string `pulumi:"subDomainName"`
-	// The AD Trust Password.
+	// (String) The AD Trust Password.
 	TrustPassword string `pulumi:"trustPassword"`
-	// Security Office VPC ID.
+	// (String) Security Office VPC ID.
 	VpcId string `pulumi:"vpcId"`
-	// The vswitch ids.
+	// (List) The vswitch ids.
 	VswitchIds []string `pulumi:"vswitchIds"`
 }
 
@@ -854,65 +1253,74 @@ type GetAdConnectorOfficeSitesSiteInput interface {
 }
 
 type GetAdConnectorOfficeSitesSiteArgs struct {
-	// The Name of the ad connector office site.
+	// (String) The Name of the ad connector office site.
 	AdConnectorOfficeSiteName pulumi.StringInput `pulumi:"adConnectorOfficeSiteName"`
 	// AD Connector Collection of Information.
 	AdConnectors GetAdConnectorOfficeSitesSiteAdConnectorArrayInput `pulumi:"adConnectors"`
-	// The Internet Bandwidth Peak. Possible Values: 0~200. If This Field Is Set to 0, Indicates That There Is No Open Internet Access.
+	// (Int) The Internet Bandwidth Peak. Possible Values: 0~200. If This Field Is Set to 0, Indicates That There Is No Open Internet Access.
 	Bandwidth pulumi.IntInput `pulumi:"bandwidth"`
-	// Cloud Enterprise Network Instance Id.
+	// (String) Cloud Enterprise Network Instance Id.
 	CenId pulumi.StringInput `pulumi:"cenId"`
-	// Workspace Corresponds to the Security Office Network of IPv4 Segment.
+	// (String) Workspace Corresponds to the Security Office Network of IPv4 Segment.
 	CidrBlock pulumi.StringInput `pulumi:"cidrBlock"`
-	// Workspace Creation Time.
+	// (String) Workspace Creation Time.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// Security Group ID.
+	// (String) Security Group ID.
 	CustomSecurityGroupId pulumi.StringInput `pulumi:"customSecurityGroupId"`
-	// The method that is used to connect the client to cloud desktops.
+	// (String) The method that is used to connect the client to cloud desktops.
 	DesktopAccessType pulumi.StringInput `pulumi:"desktopAccessType"`
-	// The endpoint that is used to connect to cloud desktops over a VPC.
+	// (String) The endpoint that is used to connect to cloud desktops over a VPC.
 	DesktopVpcEndpoint pulumi.StringInput `pulumi:"desktopVpcEndpoint"`
-	// Enterprise Ad Corresponding DNS Address.
+	// (List) Enterprise Ad Corresponding DNS Address.
 	DnsAddresses pulumi.StringArrayInput `pulumi:"dnsAddresses"`
-	// The Easy-to-Use DNS Name.
+	// (String) The Easy-to-Use DNS Name.
 	DnsUserName pulumi.StringInput `pulumi:"dnsUserName"`
-	// Enterprise of Ad Domain Name.
+	// (String) Enterprise of Ad Domain Name.
 	DomainName pulumi.StringInput `pulumi:"domainName"`
-	// The Domain Administrator's Username.
+	// (String) The Domain Administrator's Username.
 	DomainUserName pulumi.StringInput `pulumi:"domainUserName"`
-	// Whether to Use Cloud Desktop User Empowerment of Local Administrator Permissions.
+	// (Bool) Whether to Use Cloud Desktop User Empowerment of Local Administrator Permissions.
 	EnableAdminAccess pulumi.BoolInput `pulumi:"enableAdminAccess"`
-	// Indicates whether the desktop communication feature is enabled for cloud desktops in the same workspace. After the feature is enabled, the cloud desktops in the same workspace can access each other.
+	// (Bool) Indicates whether the desktop communication feature is enabled for cloud desktops in the same workspace. After the feature is enabled, the cloud desktops in the same workspace can access each other.
 	EnableCrossDesktopAccess pulumi.BoolInput `pulumi:"enableCrossDesktopAccess"`
-	// Whether the Open Internet Access Function.
+	// (Bool) Whether the Open Internet Access Function.
 	EnableInternetAccess pulumi.BoolInput `pulumi:"enableInternetAccess"`
-	// NAS File System ID.
+	// (List) NAS File System ID.
 	FileSystemIds pulumi.StringArrayInput `pulumi:"fileSystemIds"`
-	// The ID of the Ad Connector Office Site.
+	// (String) The ID of the Ad Connector Office Site.
 	Id pulumi.StringInput `pulumi:"id"`
 	// Registered Log Information.
 	Logs GetAdConnectorOfficeSitesSiteLogArrayInput `pulumi:"logs"`
-	// Whether to Enable Multi-Factor Authentication MFA.
+	// (Bool) Whether to Enable Multi-Factor Authentication MFA.
 	MfaEnabled pulumi.BoolInput `pulumi:"mfaEnabled"`
-	// The ID of the Internet Access.
+	// (String) The ID of the Internet Access.
 	NetworkPackageId pulumi.StringInput `pulumi:"networkPackageId"`
-	// The ID of the Workspace.
+	// (String) The ID of the Workspace.
 	OfficeSiteId pulumi.StringInput `pulumi:"officeSiteId"`
-	// Workspace Account System Type. Possible Values: Simple: Convenient Account. AD_CONNECTOR: Enterprise Ad Account.
+	// (String) Workspace Account System Type. Possible Values: Simple: Convenient Account. AD_CONNECTOR: Enterprise Ad Account.
 	OfficeSiteType pulumi.StringInput `pulumi:"officeSiteType"`
-	// Whether to Enable Single Sign-on (SSO) for User-Based SSO.
+	// (Bool) Whether to Enable Single Sign-on (SSO) for User-Based SSO.
 	SsoEnabled pulumi.BoolInput `pulumi:"ssoEnabled"`
-	// The workspace status.
+	// The workspace status. Valid values:
+	// - `REGISTERING`: The workspace is being registered.
+	// - `REGISTERED`: The workspace is registered.
+	// - `DEREGISTERING`: The workspace is being deregistered.
+	// - `DEREGISTERED`: The workspace is deregistered.
+	// - `ERROR`: The configurations of the workspace are invalid.
+	// - `NEEDCONFIGTRUST`: The trust relationship needs to be configured.
+	// - `NEEDCONFIGUSER`: Users need to be configured.
+	// - `CONFIGTRUSTING`: The trust relationship is being configured.
+	// - `CONFIGTRUSTFAILED`: The trust relationship fails to be configured.
 	Status pulumi.StringInput `pulumi:"status"`
-	// Sub-Domain DNS Address.
+	// (List) Sub-Domain DNS Address.
 	SubDomainDnsAddresses pulumi.StringArrayInput `pulumi:"subDomainDnsAddresses"`
-	// The AD Domain DNS Name.
+	// (String) The AD Domain DNS Name.
 	SubDomainName pulumi.StringInput `pulumi:"subDomainName"`
-	// The AD Trust Password.
+	// (String) The AD Trust Password.
 	TrustPassword pulumi.StringInput `pulumi:"trustPassword"`
-	// Security Office VPC ID.
+	// (String) Security Office VPC ID.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
-	// The vswitch ids.
+	// (List) The vswitch ids.
 	VswitchIds pulumi.StringArrayInput `pulumi:"vswitchIds"`
 }
 
@@ -967,7 +1375,7 @@ func (o GetAdConnectorOfficeSitesSiteOutput) ToGetAdConnectorOfficeSitesSiteOutp
 	return o
 }
 
-// The Name of the ad connector office site.
+// (String) The Name of the ad connector office site.
 func (o GetAdConnectorOfficeSitesSiteOutput) AdConnectorOfficeSiteName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAdConnectorOfficeSitesSite) string { return v.AdConnectorOfficeSiteName }).(pulumi.StringOutput)
 }
@@ -979,82 +1387,82 @@ func (o GetAdConnectorOfficeSitesSiteOutput) AdConnectors() GetAdConnectorOffice
 	}).(GetAdConnectorOfficeSitesSiteAdConnectorArrayOutput)
 }
 
-// The Internet Bandwidth Peak. Possible Values: 0~200. If This Field Is Set to 0, Indicates That There Is No Open Internet Access.
+// (Int) The Internet Bandwidth Peak. Possible Values: 0~200. If This Field Is Set to 0, Indicates That There Is No Open Internet Access.
 func (o GetAdConnectorOfficeSitesSiteOutput) Bandwidth() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAdConnectorOfficeSitesSite) int { return v.Bandwidth }).(pulumi.IntOutput)
 }
 
-// Cloud Enterprise Network Instance Id.
+// (String) Cloud Enterprise Network Instance Id.
 func (o GetAdConnectorOfficeSitesSiteOutput) CenId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAdConnectorOfficeSitesSite) string { return v.CenId }).(pulumi.StringOutput)
 }
 
-// Workspace Corresponds to the Security Office Network of IPv4 Segment.
+// (String) Workspace Corresponds to the Security Office Network of IPv4 Segment.
 func (o GetAdConnectorOfficeSitesSiteOutput) CidrBlock() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAdConnectorOfficeSitesSite) string { return v.CidrBlock }).(pulumi.StringOutput)
 }
 
-// Workspace Creation Time.
+// (String) Workspace Creation Time.
 func (o GetAdConnectorOfficeSitesSiteOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAdConnectorOfficeSitesSite) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// Security Group ID.
+// (String) Security Group ID.
 func (o GetAdConnectorOfficeSitesSiteOutput) CustomSecurityGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAdConnectorOfficeSitesSite) string { return v.CustomSecurityGroupId }).(pulumi.StringOutput)
 }
 
-// The method that is used to connect the client to cloud desktops.
+// (String) The method that is used to connect the client to cloud desktops.
 func (o GetAdConnectorOfficeSitesSiteOutput) DesktopAccessType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAdConnectorOfficeSitesSite) string { return v.DesktopAccessType }).(pulumi.StringOutput)
 }
 
-// The endpoint that is used to connect to cloud desktops over a VPC.
+// (String) The endpoint that is used to connect to cloud desktops over a VPC.
 func (o GetAdConnectorOfficeSitesSiteOutput) DesktopVpcEndpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAdConnectorOfficeSitesSite) string { return v.DesktopVpcEndpoint }).(pulumi.StringOutput)
 }
 
-// Enterprise Ad Corresponding DNS Address.
+// (List) Enterprise Ad Corresponding DNS Address.
 func (o GetAdConnectorOfficeSitesSiteOutput) DnsAddresses() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAdConnectorOfficeSitesSite) []string { return v.DnsAddresses }).(pulumi.StringArrayOutput)
 }
 
-// The Easy-to-Use DNS Name.
+// (String) The Easy-to-Use DNS Name.
 func (o GetAdConnectorOfficeSitesSiteOutput) DnsUserName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAdConnectorOfficeSitesSite) string { return v.DnsUserName }).(pulumi.StringOutput)
 }
 
-// Enterprise of Ad Domain Name.
+// (String) Enterprise of Ad Domain Name.
 func (o GetAdConnectorOfficeSitesSiteOutput) DomainName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAdConnectorOfficeSitesSite) string { return v.DomainName }).(pulumi.StringOutput)
 }
 
-// The Domain Administrator's Username.
+// (String) The Domain Administrator's Username.
 func (o GetAdConnectorOfficeSitesSiteOutput) DomainUserName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAdConnectorOfficeSitesSite) string { return v.DomainUserName }).(pulumi.StringOutput)
 }
 
-// Whether to Use Cloud Desktop User Empowerment of Local Administrator Permissions.
+// (Bool) Whether to Use Cloud Desktop User Empowerment of Local Administrator Permissions.
 func (o GetAdConnectorOfficeSitesSiteOutput) EnableAdminAccess() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetAdConnectorOfficeSitesSite) bool { return v.EnableAdminAccess }).(pulumi.BoolOutput)
 }
 
-// Indicates whether the desktop communication feature is enabled for cloud desktops in the same workspace. After the feature is enabled, the cloud desktops in the same workspace can access each other.
+// (Bool) Indicates whether the desktop communication feature is enabled for cloud desktops in the same workspace. After the feature is enabled, the cloud desktops in the same workspace can access each other.
 func (o GetAdConnectorOfficeSitesSiteOutput) EnableCrossDesktopAccess() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetAdConnectorOfficeSitesSite) bool { return v.EnableCrossDesktopAccess }).(pulumi.BoolOutput)
 }
 
-// Whether the Open Internet Access Function.
+// (Bool) Whether the Open Internet Access Function.
 func (o GetAdConnectorOfficeSitesSiteOutput) EnableInternetAccess() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetAdConnectorOfficeSitesSite) bool { return v.EnableInternetAccess }).(pulumi.BoolOutput)
 }
 
-// NAS File System ID.
+// (List) NAS File System ID.
 func (o GetAdConnectorOfficeSitesSiteOutput) FileSystemIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAdConnectorOfficeSitesSite) []string { return v.FileSystemIds }).(pulumi.StringArrayOutput)
 }
 
-// The ID of the Ad Connector Office Site.
+// (String) The ID of the Ad Connector Office Site.
 func (o GetAdConnectorOfficeSitesSiteOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAdConnectorOfficeSitesSite) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -1064,57 +1472,66 @@ func (o GetAdConnectorOfficeSitesSiteOutput) Logs() GetAdConnectorOfficeSitesSit
 	return o.ApplyT(func(v GetAdConnectorOfficeSitesSite) []GetAdConnectorOfficeSitesSiteLog { return v.Logs }).(GetAdConnectorOfficeSitesSiteLogArrayOutput)
 }
 
-// Whether to Enable Multi-Factor Authentication MFA.
+// (Bool) Whether to Enable Multi-Factor Authentication MFA.
 func (o GetAdConnectorOfficeSitesSiteOutput) MfaEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetAdConnectorOfficeSitesSite) bool { return v.MfaEnabled }).(pulumi.BoolOutput)
 }
 
-// The ID of the Internet Access.
+// (String) The ID of the Internet Access.
 func (o GetAdConnectorOfficeSitesSiteOutput) NetworkPackageId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAdConnectorOfficeSitesSite) string { return v.NetworkPackageId }).(pulumi.StringOutput)
 }
 
-// The ID of the Workspace.
+// (String) The ID of the Workspace.
 func (o GetAdConnectorOfficeSitesSiteOutput) OfficeSiteId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAdConnectorOfficeSitesSite) string { return v.OfficeSiteId }).(pulumi.StringOutput)
 }
 
-// Workspace Account System Type. Possible Values: Simple: Convenient Account. AD_CONNECTOR: Enterprise Ad Account.
+// (String) Workspace Account System Type. Possible Values: Simple: Convenient Account. AD_CONNECTOR: Enterprise Ad Account.
 func (o GetAdConnectorOfficeSitesSiteOutput) OfficeSiteType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAdConnectorOfficeSitesSite) string { return v.OfficeSiteType }).(pulumi.StringOutput)
 }
 
-// Whether to Enable Single Sign-on (SSO) for User-Based SSO.
+// (Bool) Whether to Enable Single Sign-on (SSO) for User-Based SSO.
 func (o GetAdConnectorOfficeSitesSiteOutput) SsoEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetAdConnectorOfficeSitesSite) bool { return v.SsoEnabled }).(pulumi.BoolOutput)
 }
 
-// The workspace status.
+// The workspace status. Valid values:
+// - `REGISTERING`: The workspace is being registered.
+// - `REGISTERED`: The workspace is registered.
+// - `DEREGISTERING`: The workspace is being deregistered.
+// - `DEREGISTERED`: The workspace is deregistered.
+// - `ERROR`: The configurations of the workspace are invalid.
+// - `NEEDCONFIGTRUST`: The trust relationship needs to be configured.
+// - `NEEDCONFIGUSER`: Users need to be configured.
+// - `CONFIGTRUSTING`: The trust relationship is being configured.
+// - `CONFIGTRUSTFAILED`: The trust relationship fails to be configured.
 func (o GetAdConnectorOfficeSitesSiteOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAdConnectorOfficeSitesSite) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// Sub-Domain DNS Address.
+// (List) Sub-Domain DNS Address.
 func (o GetAdConnectorOfficeSitesSiteOutput) SubDomainDnsAddresses() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAdConnectorOfficeSitesSite) []string { return v.SubDomainDnsAddresses }).(pulumi.StringArrayOutput)
 }
 
-// The AD Domain DNS Name.
+// (String) The AD Domain DNS Name.
 func (o GetAdConnectorOfficeSitesSiteOutput) SubDomainName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAdConnectorOfficeSitesSite) string { return v.SubDomainName }).(pulumi.StringOutput)
 }
 
-// The AD Trust Password.
+// (String) The AD Trust Password.
 func (o GetAdConnectorOfficeSitesSiteOutput) TrustPassword() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAdConnectorOfficeSitesSite) string { return v.TrustPassword }).(pulumi.StringOutput)
 }
 
-// Security Office VPC ID.
+// (String) Security Office VPC ID.
 func (o GetAdConnectorOfficeSitesSiteOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAdConnectorOfficeSitesSite) string { return v.VpcId }).(pulumi.StringOutput)
 }
 
-// The vswitch ids.
+// (List) The vswitch ids.
 func (o GetAdConnectorOfficeSitesSiteOutput) VswitchIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAdConnectorOfficeSitesSite) []string { return v.VswitchIds }).(pulumi.StringArrayOutput)
 }
@@ -1140,13 +1557,13 @@ func (o GetAdConnectorOfficeSitesSiteArrayOutput) Index(i pulumi.IntInput) GetAd
 }
 
 type GetAdConnectorOfficeSitesSiteAdConnector struct {
-	// AD Connector across Zones, Its Connection Addresses.
+	// (String) AD Connector across Zones, Its Connection Addresses.
 	AdConnectorAddress string `pulumi:"adConnectorAddress"`
-	// AD Connector of the State. Possible Values: Creating: in the Creation of. Connecting: Connection. Requires the User to Your Own Ad Configured on the Domain to Which. Running: Run. Expired: If You Are out-of-Date. CONNECT_ERROR: Connection Error.
+	// (String) AD Connector of the State. Possible Values: Creating: in the Creation of. Connecting: Connection. Requires the User to Your Own Ad Configured on the Domain to Which. Running: Run. Expired: If You Are out-of-Date. CONNECT_ERROR: Connection Error.
 	ConnectorStatus string `pulumi:"connectorStatus"`
-	// AD Connector Mount of the Card ID.
+	// (String) AD Connector Mount of the Card ID.
 	NetworkInterfaceId string `pulumi:"networkInterfaceId"`
-	// AD Connector in the Network Corresponding to the ID of the vSwitch in.
+	// (String) AD Connector in the Network Corresponding to the ID of the vSwitch in.
 	VswitchId string `pulumi:"vswitchId"`
 }
 
@@ -1162,13 +1579,13 @@ type GetAdConnectorOfficeSitesSiteAdConnectorInput interface {
 }
 
 type GetAdConnectorOfficeSitesSiteAdConnectorArgs struct {
-	// AD Connector across Zones, Its Connection Addresses.
+	// (String) AD Connector across Zones, Its Connection Addresses.
 	AdConnectorAddress pulumi.StringInput `pulumi:"adConnectorAddress"`
-	// AD Connector of the State. Possible Values: Creating: in the Creation of. Connecting: Connection. Requires the User to Your Own Ad Configured on the Domain to Which. Running: Run. Expired: If You Are out-of-Date. CONNECT_ERROR: Connection Error.
+	// (String) AD Connector of the State. Possible Values: Creating: in the Creation of. Connecting: Connection. Requires the User to Your Own Ad Configured on the Domain to Which. Running: Run. Expired: If You Are out-of-Date. CONNECT_ERROR: Connection Error.
 	ConnectorStatus pulumi.StringInput `pulumi:"connectorStatus"`
-	// AD Connector Mount of the Card ID.
+	// (String) AD Connector Mount of the Card ID.
 	NetworkInterfaceId pulumi.StringInput `pulumi:"networkInterfaceId"`
-	// AD Connector in the Network Corresponding to the ID of the vSwitch in.
+	// (String) AD Connector in the Network Corresponding to the ID of the vSwitch in.
 	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
 }
 
@@ -1223,22 +1640,22 @@ func (o GetAdConnectorOfficeSitesSiteAdConnectorOutput) ToGetAdConnectorOfficeSi
 	return o
 }
 
-// AD Connector across Zones, Its Connection Addresses.
+// (String) AD Connector across Zones, Its Connection Addresses.
 func (o GetAdConnectorOfficeSitesSiteAdConnectorOutput) AdConnectorAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAdConnectorOfficeSitesSiteAdConnector) string { return v.AdConnectorAddress }).(pulumi.StringOutput)
 }
 
-// AD Connector of the State. Possible Values: Creating: in the Creation of. Connecting: Connection. Requires the User to Your Own Ad Configured on the Domain to Which. Running: Run. Expired: If You Are out-of-Date. CONNECT_ERROR: Connection Error.
+// (String) AD Connector of the State. Possible Values: Creating: in the Creation of. Connecting: Connection. Requires the User to Your Own Ad Configured on the Domain to Which. Running: Run. Expired: If You Are out-of-Date. CONNECT_ERROR: Connection Error.
 func (o GetAdConnectorOfficeSitesSiteAdConnectorOutput) ConnectorStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAdConnectorOfficeSitesSiteAdConnector) string { return v.ConnectorStatus }).(pulumi.StringOutput)
 }
 
-// AD Connector Mount of the Card ID.
+// (String) AD Connector Mount of the Card ID.
 func (o GetAdConnectorOfficeSitesSiteAdConnectorOutput) NetworkInterfaceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAdConnectorOfficeSitesSiteAdConnector) string { return v.NetworkInterfaceId }).(pulumi.StringOutput)
 }
 
-// AD Connector in the Network Corresponding to the ID of the vSwitch in.
+// (String) AD Connector in the Network Corresponding to the ID of the vSwitch in.
 func (o GetAdConnectorOfficeSitesSiteAdConnectorOutput) VswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAdConnectorOfficeSitesSiteAdConnector) string { return v.VswitchId }).(pulumi.StringOutput)
 }
@@ -1264,13 +1681,13 @@ func (o GetAdConnectorOfficeSitesSiteAdConnectorArrayOutput) Index(i pulumi.IntI
 }
 
 type GetAdConnectorOfficeSitesSiteLog struct {
-	// Log Level. Possible Values: Info: Information Error: Error Warn: Warning.
+	// (String) Log Level. Possible Values: Info: Information Error: Error Warn: Warning.
 	Level string `pulumi:"level"`
-	// The Log Details.
+	// (String) The Log Details.
 	Message string `pulumi:"message"`
-	// Log Information Corresponding to the Step.
+	// (String) Log Information Corresponding to the Step.
 	Step string `pulumi:"step"`
-	// Log Print Time.
+	// (String) Log Print Time.
 	TimeStamp string `pulumi:"timeStamp"`
 }
 
@@ -1286,13 +1703,13 @@ type GetAdConnectorOfficeSitesSiteLogInput interface {
 }
 
 type GetAdConnectorOfficeSitesSiteLogArgs struct {
-	// Log Level. Possible Values: Info: Information Error: Error Warn: Warning.
+	// (String) Log Level. Possible Values: Info: Information Error: Error Warn: Warning.
 	Level pulumi.StringInput `pulumi:"level"`
-	// The Log Details.
+	// (String) The Log Details.
 	Message pulumi.StringInput `pulumi:"message"`
-	// Log Information Corresponding to the Step.
+	// (String) Log Information Corresponding to the Step.
 	Step pulumi.StringInput `pulumi:"step"`
-	// Log Print Time.
+	// (String) Log Print Time.
 	TimeStamp pulumi.StringInput `pulumi:"timeStamp"`
 }
 
@@ -1347,22 +1764,22 @@ func (o GetAdConnectorOfficeSitesSiteLogOutput) ToGetAdConnectorOfficeSitesSiteL
 	return o
 }
 
-// Log Level. Possible Values: Info: Information Error: Error Warn: Warning.
+// (String) Log Level. Possible Values: Info: Information Error: Error Warn: Warning.
 func (o GetAdConnectorOfficeSitesSiteLogOutput) Level() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAdConnectorOfficeSitesSiteLog) string { return v.Level }).(pulumi.StringOutput)
 }
 
-// The Log Details.
+// (String) The Log Details.
 func (o GetAdConnectorOfficeSitesSiteLogOutput) Message() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAdConnectorOfficeSitesSiteLog) string { return v.Message }).(pulumi.StringOutput)
 }
 
-// Log Information Corresponding to the Step.
+// (String) Log Information Corresponding to the Step.
 func (o GetAdConnectorOfficeSitesSiteLogOutput) Step() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAdConnectorOfficeSitesSiteLog) string { return v.Step }).(pulumi.StringOutput)
 }
 
-// Log Print Time.
+// (String) Log Print Time.
 func (o GetAdConnectorOfficeSitesSiteLogOutput) TimeStamp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAdConnectorOfficeSitesSiteLog) string { return v.TimeStamp }).(pulumi.StringOutput)
 }
@@ -1388,25 +1805,25 @@ func (o GetAdConnectorOfficeSitesSiteLogArrayOutput) Index(i pulumi.IntInput) Ge
 }
 
 type GetBundlesBundle struct {
-	// The bundle id of the bundle.
+	// A list of bundle IDs used to filter the results.
 	BundleId string `pulumi:"bundleId"`
-	// The name of the bundle.
+	// (String) The name of the bundle.
 	BundleName string `pulumi:"bundleName"`
 	// The bundle type of  the bundle. Valid values: `SYSTEM`,`CUSTOM`.
 	BundleType string `pulumi:"bundleType"`
-	// The description of the bundle.
+	// (String) The description of the bundle.
 	Description string `pulumi:"description"`
-	// The desktop type of the bundle.
+	// (String) The desktop type of the bundle.
 	DesktopType string `pulumi:"desktopType"`
 	// The desktop type attribute of the bundle.
 	DesktopTypeAttributes []GetBundlesBundleDesktopTypeAttribute `pulumi:"desktopTypeAttributes"`
 	// The disks of the bundle.
 	Disks []GetBundlesBundleDisk `pulumi:"disks"`
-	// The ID of the bundle.
+	// (String) The ID of the bundle.
 	Id string `pulumi:"id"`
-	// The image id attribute of the bundle.
+	// (String) The image id attribute of the bundle.
 	ImageId string `pulumi:"imageId"`
-	// The os type attribute of the bundle.
+	// (String) The os type attribute of the bundle.
 	OsType string `pulumi:"osType"`
 }
 
@@ -1422,25 +1839,25 @@ type GetBundlesBundleInput interface {
 }
 
 type GetBundlesBundleArgs struct {
-	// The bundle id of the bundle.
+	// A list of bundle IDs used to filter the results.
 	BundleId pulumi.StringInput `pulumi:"bundleId"`
-	// The name of the bundle.
+	// (String) The name of the bundle.
 	BundleName pulumi.StringInput `pulumi:"bundleName"`
 	// The bundle type of  the bundle. Valid values: `SYSTEM`,`CUSTOM`.
 	BundleType pulumi.StringInput `pulumi:"bundleType"`
-	// The description of the bundle.
+	// (String) The description of the bundle.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The desktop type of the bundle.
+	// (String) The desktop type of the bundle.
 	DesktopType pulumi.StringInput `pulumi:"desktopType"`
 	// The desktop type attribute of the bundle.
 	DesktopTypeAttributes GetBundlesBundleDesktopTypeAttributeArrayInput `pulumi:"desktopTypeAttributes"`
 	// The disks of the bundle.
 	Disks GetBundlesBundleDiskArrayInput `pulumi:"disks"`
-	// The ID of the bundle.
+	// (String) The ID of the bundle.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The image id attribute of the bundle.
+	// (String) The image id attribute of the bundle.
 	ImageId pulumi.StringInput `pulumi:"imageId"`
-	// The os type attribute of the bundle.
+	// (String) The os type attribute of the bundle.
 	OsType pulumi.StringInput `pulumi:"osType"`
 }
 
@@ -1495,12 +1912,12 @@ func (o GetBundlesBundleOutput) ToGetBundlesBundleOutputWithContext(ctx context.
 	return o
 }
 
-// The bundle id of the bundle.
+// A list of bundle IDs used to filter the results.
 func (o GetBundlesBundleOutput) BundleId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBundlesBundle) string { return v.BundleId }).(pulumi.StringOutput)
 }
 
-// The name of the bundle.
+// (String) The name of the bundle.
 func (o GetBundlesBundleOutput) BundleName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBundlesBundle) string { return v.BundleName }).(pulumi.StringOutput)
 }
@@ -1510,12 +1927,12 @@ func (o GetBundlesBundleOutput) BundleType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBundlesBundle) string { return v.BundleType }).(pulumi.StringOutput)
 }
 
-// The description of the bundle.
+// (String) The description of the bundle.
 func (o GetBundlesBundleOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBundlesBundle) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The desktop type of the bundle.
+// (String) The desktop type of the bundle.
 func (o GetBundlesBundleOutput) DesktopType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBundlesBundle) string { return v.DesktopType }).(pulumi.StringOutput)
 }
@@ -1530,17 +1947,17 @@ func (o GetBundlesBundleOutput) Disks() GetBundlesBundleDiskArrayOutput {
 	return o.ApplyT(func(v GetBundlesBundle) []GetBundlesBundleDisk { return v.Disks }).(GetBundlesBundleDiskArrayOutput)
 }
 
-// The ID of the bundle.
+// (String) The ID of the bundle.
 func (o GetBundlesBundleOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBundlesBundle) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The image id attribute of the bundle.
+// (String) The image id attribute of the bundle.
 func (o GetBundlesBundleOutput) ImageId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBundlesBundle) string { return v.ImageId }).(pulumi.StringOutput)
 }
 
-// The os type attribute of the bundle.
+// (String) The os type attribute of the bundle.
 func (o GetBundlesBundleOutput) OsType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBundlesBundle) string { return v.OsType }).(pulumi.StringOutput)
 }
@@ -1566,13 +1983,13 @@ func (o GetBundlesBundleArrayOutput) Index(i pulumi.IntInput) GetBundlesBundleOu
 }
 
 type GetBundlesBundleDesktopTypeAttribute struct {
-	// The cpu count attribute of the bundle.
+	// (Int) The cpu count attribute of the bundle.
 	CpuCount int `pulumi:"cpuCount"`
-	// The gpu count attribute of the bundle.
+	// (String) The gpu count attribute of the bundle.
 	GpuCount string `pulumi:"gpuCount"`
-	// The gpu spec attribute of the bundle.
+	// (String) The gpu spec attribute of the bundle.
 	GpuSpec string `pulumi:"gpuSpec"`
-	// The memory size attribute of the bundle.
+	// (String) The memory size attribute of the bundle.
 	MemorySize string `pulumi:"memorySize"`
 }
 
@@ -1588,13 +2005,13 @@ type GetBundlesBundleDesktopTypeAttributeInput interface {
 }
 
 type GetBundlesBundleDesktopTypeAttributeArgs struct {
-	// The cpu count attribute of the bundle.
+	// (Int) The cpu count attribute of the bundle.
 	CpuCount pulumi.IntInput `pulumi:"cpuCount"`
-	// The gpu count attribute of the bundle.
+	// (String) The gpu count attribute of the bundle.
 	GpuCount pulumi.StringInput `pulumi:"gpuCount"`
-	// The gpu spec attribute of the bundle.
+	// (String) The gpu spec attribute of the bundle.
 	GpuSpec pulumi.StringInput `pulumi:"gpuSpec"`
-	// The memory size attribute of the bundle.
+	// (String) The memory size attribute of the bundle.
 	MemorySize pulumi.StringInput `pulumi:"memorySize"`
 }
 
@@ -1649,22 +2066,22 @@ func (o GetBundlesBundleDesktopTypeAttributeOutput) ToGetBundlesBundleDesktopTyp
 	return o
 }
 
-// The cpu count attribute of the bundle.
+// (Int) The cpu count attribute of the bundle.
 func (o GetBundlesBundleDesktopTypeAttributeOutput) CpuCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetBundlesBundleDesktopTypeAttribute) int { return v.CpuCount }).(pulumi.IntOutput)
 }
 
-// The gpu count attribute of the bundle.
+// (String) The gpu count attribute of the bundle.
 func (o GetBundlesBundleDesktopTypeAttributeOutput) GpuCount() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBundlesBundleDesktopTypeAttribute) string { return v.GpuCount }).(pulumi.StringOutput)
 }
 
-// The gpu spec attribute of the bundle.
+// (String) The gpu spec attribute of the bundle.
 func (o GetBundlesBundleDesktopTypeAttributeOutput) GpuSpec() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBundlesBundleDesktopTypeAttribute) string { return v.GpuSpec }).(pulumi.StringOutput)
 }
 
-// The memory size attribute of the bundle.
+// (String) The memory size attribute of the bundle.
 func (o GetBundlesBundleDesktopTypeAttributeOutput) MemorySize() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBundlesBundleDesktopTypeAttribute) string { return v.MemorySize }).(pulumi.StringOutput)
 }
@@ -1690,9 +2107,9 @@ func (o GetBundlesBundleDesktopTypeAttributeArrayOutput) Index(i pulumi.IntInput
 }
 
 type GetBundlesBundleDisk struct {
-	// The disk size attribute of the bundle.
+	// (String) The disk size attribute of the bundle.
 	DiskSize string `pulumi:"diskSize"`
-	// The disk type attribute of the bundle.
+	// (String) The disk type attribute of the bundle.
 	DiskType string `pulumi:"diskType"`
 }
 
@@ -1708,9 +2125,9 @@ type GetBundlesBundleDiskInput interface {
 }
 
 type GetBundlesBundleDiskArgs struct {
-	// The disk size attribute of the bundle.
+	// (String) The disk size attribute of the bundle.
 	DiskSize pulumi.StringInput `pulumi:"diskSize"`
-	// The disk type attribute of the bundle.
+	// (String) The disk type attribute of the bundle.
 	DiskType pulumi.StringInput `pulumi:"diskType"`
 }
 
@@ -1765,12 +2182,12 @@ func (o GetBundlesBundleDiskOutput) ToGetBundlesBundleDiskOutputWithContext(ctx 
 	return o
 }
 
-// The disk size attribute of the bundle.
+// (String) The disk size attribute of the bundle.
 func (o GetBundlesBundleDiskOutput) DiskSize() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBundlesBundleDisk) string { return v.DiskSize }).(pulumi.StringOutput)
 }
 
-// The disk type attribute of the bundle.
+// (String) The disk type attribute of the bundle.
 func (o GetBundlesBundleDiskOutput) DiskType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBundlesBundleDisk) string { return v.DiskType }).(pulumi.StringOutput)
 }
@@ -1796,17 +2213,17 @@ func (o GetBundlesBundleDiskArrayOutput) Index(i pulumi.IntInput) GetBundlesBund
 }
 
 type GetCommandsCommand struct {
-	// The Contents of the Script to Base64 Encoded Transmission.
+	// (String) The Contents of the Script to Base64 Encoded Transmission.
 	CommandContent string `pulumi:"commandContent"`
 	// The Script Type. Valid values: `RunBatScript`, `RunPowerShellScript`.
 	CommandType string `pulumi:"commandType"`
-	// The Task of Creation Time.
+	// (String) The Task of Creation Time.
 	CreateTime string `pulumi:"createTime"`
-	// The ID of the Command.
+	// (String) The ID of the Command.
 	Id string `pulumi:"id"`
 	// The Implementation of the Target Cloud Desktop Collection.
 	InvokeDesktops []GetCommandsCommandInvokeDesktop `pulumi:"invokeDesktops"`
-	// The invoke id of the Command.
+	// (String) The invoke id of the Command.
 	InvokeId string `pulumi:"invokeId"`
 	// Script Is Executed in the Overall Implementation of the State. Valid values: `Pending`, `Failed`, `PartialFailed`, `Running`, `Stopped`, `Stopping`, `Finished`, `Success`.
 	Status string `pulumi:"status"`
@@ -1824,17 +2241,17 @@ type GetCommandsCommandInput interface {
 }
 
 type GetCommandsCommandArgs struct {
-	// The Contents of the Script to Base64 Encoded Transmission.
+	// (String) The Contents of the Script to Base64 Encoded Transmission.
 	CommandContent pulumi.StringInput `pulumi:"commandContent"`
 	// The Script Type. Valid values: `RunBatScript`, `RunPowerShellScript`.
 	CommandType pulumi.StringInput `pulumi:"commandType"`
-	// The Task of Creation Time.
+	// (String) The Task of Creation Time.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The ID of the Command.
+	// (String) The ID of the Command.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The Implementation of the Target Cloud Desktop Collection.
 	InvokeDesktops GetCommandsCommandInvokeDesktopArrayInput `pulumi:"invokeDesktops"`
-	// The invoke id of the Command.
+	// (String) The invoke id of the Command.
 	InvokeId pulumi.StringInput `pulumi:"invokeId"`
 	// Script Is Executed in the Overall Implementation of the State. Valid values: `Pending`, `Failed`, `PartialFailed`, `Running`, `Stopped`, `Stopping`, `Finished`, `Success`.
 	Status pulumi.StringInput `pulumi:"status"`
@@ -1891,7 +2308,7 @@ func (o GetCommandsCommandOutput) ToGetCommandsCommandOutputWithContext(ctx cont
 	return o
 }
 
-// The Contents of the Script to Base64 Encoded Transmission.
+// (String) The Contents of the Script to Base64 Encoded Transmission.
 func (o GetCommandsCommandOutput) CommandContent() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCommandsCommand) string { return v.CommandContent }).(pulumi.StringOutput)
 }
@@ -1901,12 +2318,12 @@ func (o GetCommandsCommandOutput) CommandType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCommandsCommand) string { return v.CommandType }).(pulumi.StringOutput)
 }
 
-// The Task of Creation Time.
+// (String) The Task of Creation Time.
 func (o GetCommandsCommandOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCommandsCommand) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The ID of the Command.
+// (String) The ID of the Command.
 func (o GetCommandsCommandOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCommandsCommand) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -1916,7 +2333,7 @@ func (o GetCommandsCommandOutput) InvokeDesktops() GetCommandsCommandInvokeDeskt
 	return o.ApplyT(func(v GetCommandsCommand) []GetCommandsCommandInvokeDesktop { return v.InvokeDesktops }).(GetCommandsCommandInvokeDesktopArrayOutput)
 }
 
-// The invoke id of the Command.
+// (String) The invoke id of the Command.
 func (o GetCommandsCommandOutput) InvokeId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCommandsCommand) string { return v.InvokeId }).(pulumi.StringOutput)
 }
@@ -1949,25 +2366,25 @@ func (o GetCommandsCommandArrayOutput) Index(i pulumi.IntInput) GetCommandsComma
 type GetCommandsCommandInvokeDesktop struct {
 	// The desktop id of the Desktop.
 	DesktopId string `pulumi:"desktopId"`
-	// Output Field Text Length Exceeds 24 KB of Truncated Discarded Text Length.
+	// (Int) Output Field Text Length Exceeds 24 KB of Truncated Discarded Text Length.
 	Dropped int `pulumi:"dropped"`
-	// Command of the Failure Or Perform the Reason for the Failure of the Code.
+	// (String) Command of the Failure Or Perform the Reason for the Failure of the Code.
 	ErrorCode string `pulumi:"errorCode"`
-	// Command of the Failure Or Perform the Reason for the Failure of the Details.
+	// (String) Command of the Failure Or Perform the Reason for the Failure of the Details.
 	ErrorInfo string `pulumi:"errorInfo"`
-	// Command of the Failure Or Perform the Reason for the Failure of the Details.
+	// (String) Command of the Failure Or Perform the Reason for the Failure of the Details.
 	ExitCode string `pulumi:"exitCode"`
-	// The Script Process until the End of Time.
+	// (String) The Script Process until the End of Time.
 	FinishTime string `pulumi:"finishTime"`
-	// A Single Cloud Desktop Script Progress Status.
+	// (String) A Single Cloud Desktop Script Progress Status.
 	InvocationStatus string `pulumi:"invocationStatus"`
-	// Script the Output of the Process.
+	// (String) Script the Output of the Process.
 	Output string `pulumi:"output"`
-	// Command in the Desktop Implementation.
+	// (Int) Command in the Desktop Implementation.
 	Repeats int `pulumi:"repeats"`
-	// The Script Process on the Desktop, in the Start Timing of the Execution.
+	// (String) The Script Process on the Desktop, in the Start Timing of the Execution.
 	StartTime string `pulumi:"startTime"`
-	// If You Use the invocation Indicates That the Call of the Time.
+	// (String) If You Use the invocation Indicates That the Call of the Time.
 	StopTime string `pulumi:"stopTime"`
 }
 
@@ -1985,25 +2402,25 @@ type GetCommandsCommandInvokeDesktopInput interface {
 type GetCommandsCommandInvokeDesktopArgs struct {
 	// The desktop id of the Desktop.
 	DesktopId pulumi.StringInput `pulumi:"desktopId"`
-	// Output Field Text Length Exceeds 24 KB of Truncated Discarded Text Length.
+	// (Int) Output Field Text Length Exceeds 24 KB of Truncated Discarded Text Length.
 	Dropped pulumi.IntInput `pulumi:"dropped"`
-	// Command of the Failure Or Perform the Reason for the Failure of the Code.
+	// (String) Command of the Failure Or Perform the Reason for the Failure of the Code.
 	ErrorCode pulumi.StringInput `pulumi:"errorCode"`
-	// Command of the Failure Or Perform the Reason for the Failure of the Details.
+	// (String) Command of the Failure Or Perform the Reason for the Failure of the Details.
 	ErrorInfo pulumi.StringInput `pulumi:"errorInfo"`
-	// Command of the Failure Or Perform the Reason for the Failure of the Details.
+	// (String) Command of the Failure Or Perform the Reason for the Failure of the Details.
 	ExitCode pulumi.StringInput `pulumi:"exitCode"`
-	// The Script Process until the End of Time.
+	// (String) The Script Process until the End of Time.
 	FinishTime pulumi.StringInput `pulumi:"finishTime"`
-	// A Single Cloud Desktop Script Progress Status.
+	// (String) A Single Cloud Desktop Script Progress Status.
 	InvocationStatus pulumi.StringInput `pulumi:"invocationStatus"`
-	// Script the Output of the Process.
+	// (String) Script the Output of the Process.
 	Output pulumi.StringInput `pulumi:"output"`
-	// Command in the Desktop Implementation.
+	// (Int) Command in the Desktop Implementation.
 	Repeats pulumi.IntInput `pulumi:"repeats"`
-	// The Script Process on the Desktop, in the Start Timing of the Execution.
+	// (String) The Script Process on the Desktop, in the Start Timing of the Execution.
 	StartTime pulumi.StringInput `pulumi:"startTime"`
-	// If You Use the invocation Indicates That the Call of the Time.
+	// (String) If You Use the invocation Indicates That the Call of the Time.
 	StopTime pulumi.StringInput `pulumi:"stopTime"`
 }
 
@@ -2063,52 +2480,52 @@ func (o GetCommandsCommandInvokeDesktopOutput) DesktopId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCommandsCommandInvokeDesktop) string { return v.DesktopId }).(pulumi.StringOutput)
 }
 
-// Output Field Text Length Exceeds 24 KB of Truncated Discarded Text Length.
+// (Int) Output Field Text Length Exceeds 24 KB of Truncated Discarded Text Length.
 func (o GetCommandsCommandInvokeDesktopOutput) Dropped() pulumi.IntOutput {
 	return o.ApplyT(func(v GetCommandsCommandInvokeDesktop) int { return v.Dropped }).(pulumi.IntOutput)
 }
 
-// Command of the Failure Or Perform the Reason for the Failure of the Code.
+// (String) Command of the Failure Or Perform the Reason for the Failure of the Code.
 func (o GetCommandsCommandInvokeDesktopOutput) ErrorCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCommandsCommandInvokeDesktop) string { return v.ErrorCode }).(pulumi.StringOutput)
 }
 
-// Command of the Failure Or Perform the Reason for the Failure of the Details.
+// (String) Command of the Failure Or Perform the Reason for the Failure of the Details.
 func (o GetCommandsCommandInvokeDesktopOutput) ErrorInfo() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCommandsCommandInvokeDesktop) string { return v.ErrorInfo }).(pulumi.StringOutput)
 }
 
-// Command of the Failure Or Perform the Reason for the Failure of the Details.
+// (String) Command of the Failure Or Perform the Reason for the Failure of the Details.
 func (o GetCommandsCommandInvokeDesktopOutput) ExitCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCommandsCommandInvokeDesktop) string { return v.ExitCode }).(pulumi.StringOutput)
 }
 
-// The Script Process until the End of Time.
+// (String) The Script Process until the End of Time.
 func (o GetCommandsCommandInvokeDesktopOutput) FinishTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCommandsCommandInvokeDesktop) string { return v.FinishTime }).(pulumi.StringOutput)
 }
 
-// A Single Cloud Desktop Script Progress Status.
+// (String) A Single Cloud Desktop Script Progress Status.
 func (o GetCommandsCommandInvokeDesktopOutput) InvocationStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCommandsCommandInvokeDesktop) string { return v.InvocationStatus }).(pulumi.StringOutput)
 }
 
-// Script the Output of the Process.
+// (String) Script the Output of the Process.
 func (o GetCommandsCommandInvokeDesktopOutput) Output() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCommandsCommandInvokeDesktop) string { return v.Output }).(pulumi.StringOutput)
 }
 
-// Command in the Desktop Implementation.
+// (Int) Command in the Desktop Implementation.
 func (o GetCommandsCommandInvokeDesktopOutput) Repeats() pulumi.IntOutput {
 	return o.ApplyT(func(v GetCommandsCommandInvokeDesktop) int { return v.Repeats }).(pulumi.IntOutput)
 }
 
-// The Script Process on the Desktop, in the Start Timing of the Execution.
+// (String) The Script Process on the Desktop, in the Start Timing of the Execution.
 func (o GetCommandsCommandInvokeDesktopOutput) StartTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCommandsCommandInvokeDesktop) string { return v.StartTime }).(pulumi.StringOutput)
 }
 
-// If You Use the invocation Indicates That the Call of the Time.
+// (String) If You Use the invocation Indicates That the Call of the Time.
 func (o GetCommandsCommandInvokeDesktopOutput) StopTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCommandsCommandInvokeDesktop) string { return v.StopTime }).(pulumi.StringOutput)
 }
@@ -2134,11 +2551,11 @@ func (o GetCommandsCommandInvokeDesktopArrayOutput) Index(i pulumi.IntInput) Get
 }
 
 type GetCustomPropertiesProperty struct {
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	CustomPropertyId string `pulumi:"customPropertyId"`
-	// The ID of the Custom Property.
+	// (String) The ID of the Custom Property.
 	Id string `pulumi:"id"`
-	// The Custom attribute key.
+	// (String) The Custom attribute key.
 	PropertyKey string `pulumi:"propertyKey"`
 	// Custom attribute sets the value of.
 	PropertyValues []GetCustomPropertiesPropertyPropertyValue `pulumi:"propertyValues"`
@@ -2156,11 +2573,11 @@ type GetCustomPropertiesPropertyInput interface {
 }
 
 type GetCustomPropertiesPropertyArgs struct {
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	CustomPropertyId pulumi.StringInput `pulumi:"customPropertyId"`
-	// The ID of the Custom Property.
+	// (String) The ID of the Custom Property.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The Custom attribute key.
+	// (String) The Custom attribute key.
 	PropertyKey pulumi.StringInput `pulumi:"propertyKey"`
 	// Custom attribute sets the value of.
 	PropertyValues GetCustomPropertiesPropertyPropertyValueArrayInput `pulumi:"propertyValues"`
@@ -2217,17 +2634,17 @@ func (o GetCustomPropertiesPropertyOutput) ToGetCustomPropertiesPropertyOutputWi
 	return o
 }
 
-// The first ID of the resource.
+// (String) The first ID of the resource.
 func (o GetCustomPropertiesPropertyOutput) CustomPropertyId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCustomPropertiesProperty) string { return v.CustomPropertyId }).(pulumi.StringOutput)
 }
 
-// The ID of the Custom Property.
+// (String) The ID of the Custom Property.
 func (o GetCustomPropertiesPropertyOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCustomPropertiesProperty) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The Custom attribute key.
+// (String) The Custom attribute key.
 func (o GetCustomPropertiesPropertyOutput) PropertyKey() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCustomPropertiesProperty) string { return v.PropertyKey }).(pulumi.StringOutput)
 }
@@ -2260,9 +2677,9 @@ func (o GetCustomPropertiesPropertyArrayOutput) Index(i pulumi.IntInput) GetCust
 }
 
 type GetCustomPropertiesPropertyPropertyValue struct {
-	// The value of an attribute.
+	// (String) The value of an attribute.
 	PropertyValue string `pulumi:"propertyValue"`
-	// The value of an attribute id.
+	// (String) The value of an attribute id.
 	PropertyValueId string `pulumi:"propertyValueId"`
 }
 
@@ -2278,9 +2695,9 @@ type GetCustomPropertiesPropertyPropertyValueInput interface {
 }
 
 type GetCustomPropertiesPropertyPropertyValueArgs struct {
-	// The value of an attribute.
+	// (String) The value of an attribute.
 	PropertyValue pulumi.StringInput `pulumi:"propertyValue"`
-	// The value of an attribute id.
+	// (String) The value of an attribute id.
 	PropertyValueId pulumi.StringInput `pulumi:"propertyValueId"`
 }
 
@@ -2335,12 +2752,12 @@ func (o GetCustomPropertiesPropertyPropertyValueOutput) ToGetCustomPropertiesPro
 	return o
 }
 
-// The value of an attribute.
+// (String) The value of an attribute.
 func (o GetCustomPropertiesPropertyPropertyValueOutput) PropertyValue() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCustomPropertiesPropertyPropertyValue) string { return v.PropertyValue }).(pulumi.StringOutput)
 }
 
-// The value of an attribute id.
+// (String) The value of an attribute id.
 func (o GetCustomPropertiesPropertyPropertyValueOutput) PropertyValueId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCustomPropertiesPropertyPropertyValue) string { return v.PropertyValueId }).(pulumi.StringOutput)
 }
@@ -2368,23 +2785,23 @@ func (o GetCustomPropertiesPropertyPropertyValueArrayOutput) Index(i pulumi.IntI
 type GetDesktopTypesType struct {
 	// The CPU cores.
 	CpuCount string `pulumi:"cpuCount"`
-	// The size of the data disk. Unit: GiB.
+	// (String) The size of the data disk. Unit: GiB.
 	DataDiskSize string `pulumi:"dataDiskSize"`
-	// Specification ID.
+	// (String) Specification ID.
 	DesktopTypeId string `pulumi:"desktopTypeId"`
 	// The GPU cores.
 	GpuCount float64 `pulumi:"gpuCount"`
-	// The GPU video memory.
+	// (String) The GPU video memory.
 	GpuSpec string `pulumi:"gpuSpec"`
-	// The ID of the Desktop Type.
+	// (String) The ID of the Desktop Type.
 	Id string `pulumi:"id"`
-	// The Specification family.
+	// The Specification family. Valid values: `eds.graphics`, `eds.hf`, `eds.general`, `ecd.graphics`, `ecd.performance`, `ecd.advanced`, `ecd.basic`.
 	InstanceTypeFamily string `pulumi:"instanceTypeFamily"`
 	// The Memory size. Unit: MiB.
 	MemorySize string `pulumi:"memorySize"`
-	// The status of the resource.
+	// The status of the resource. Valid values: `SUFFICIENT`.
 	Status string `pulumi:"status"`
-	// The size of the system disk. Unit: GiB.
+	// (String) The size of the system disk. Unit: GiB.
 	SystemDiskSize string `pulumi:"systemDiskSize"`
 }
 
@@ -2402,23 +2819,23 @@ type GetDesktopTypesTypeInput interface {
 type GetDesktopTypesTypeArgs struct {
 	// The CPU cores.
 	CpuCount pulumi.StringInput `pulumi:"cpuCount"`
-	// The size of the data disk. Unit: GiB.
+	// (String) The size of the data disk. Unit: GiB.
 	DataDiskSize pulumi.StringInput `pulumi:"dataDiskSize"`
-	// Specification ID.
+	// (String) Specification ID.
 	DesktopTypeId pulumi.StringInput `pulumi:"desktopTypeId"`
 	// The GPU cores.
 	GpuCount pulumi.Float64Input `pulumi:"gpuCount"`
-	// The GPU video memory.
+	// (String) The GPU video memory.
 	GpuSpec pulumi.StringInput `pulumi:"gpuSpec"`
-	// The ID of the Desktop Type.
+	// (String) The ID of the Desktop Type.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The Specification family.
+	// The Specification family. Valid values: `eds.graphics`, `eds.hf`, `eds.general`, `ecd.graphics`, `ecd.performance`, `ecd.advanced`, `ecd.basic`.
 	InstanceTypeFamily pulumi.StringInput `pulumi:"instanceTypeFamily"`
 	// The Memory size. Unit: MiB.
 	MemorySize pulumi.StringInput `pulumi:"memorySize"`
-	// The status of the resource.
+	// The status of the resource. Valid values: `SUFFICIENT`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The size of the system disk. Unit: GiB.
+	// (String) The size of the system disk. Unit: GiB.
 	SystemDiskSize pulumi.StringInput `pulumi:"systemDiskSize"`
 }
 
@@ -2478,12 +2895,12 @@ func (o GetDesktopTypesTypeOutput) CpuCount() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDesktopTypesType) string { return v.CpuCount }).(pulumi.StringOutput)
 }
 
-// The size of the data disk. Unit: GiB.
+// (String) The size of the data disk. Unit: GiB.
 func (o GetDesktopTypesTypeOutput) DataDiskSize() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDesktopTypesType) string { return v.DataDiskSize }).(pulumi.StringOutput)
 }
 
-// Specification ID.
+// (String) Specification ID.
 func (o GetDesktopTypesTypeOutput) DesktopTypeId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDesktopTypesType) string { return v.DesktopTypeId }).(pulumi.StringOutput)
 }
@@ -2493,17 +2910,17 @@ func (o GetDesktopTypesTypeOutput) GpuCount() pulumi.Float64Output {
 	return o.ApplyT(func(v GetDesktopTypesType) float64 { return v.GpuCount }).(pulumi.Float64Output)
 }
 
-// The GPU video memory.
+// (String) The GPU video memory.
 func (o GetDesktopTypesTypeOutput) GpuSpec() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDesktopTypesType) string { return v.GpuSpec }).(pulumi.StringOutput)
 }
 
-// The ID of the Desktop Type.
+// (String) The ID of the Desktop Type.
 func (o GetDesktopTypesTypeOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDesktopTypesType) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The Specification family.
+// The Specification family. Valid values: `eds.graphics`, `eds.hf`, `eds.general`, `ecd.graphics`, `ecd.performance`, `ecd.advanced`, `ecd.basic`.
 func (o GetDesktopTypesTypeOutput) InstanceTypeFamily() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDesktopTypesType) string { return v.InstanceTypeFamily }).(pulumi.StringOutput)
 }
@@ -2513,12 +2930,12 @@ func (o GetDesktopTypesTypeOutput) MemorySize() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDesktopTypesType) string { return v.MemorySize }).(pulumi.StringOutput)
 }
 
-// The status of the resource.
+// The status of the resource. Valid values: `SUFFICIENT`.
 func (o GetDesktopTypesTypeOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDesktopTypesType) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The size of the system disk. Unit: GiB.
+// (String) The size of the system disk. Unit: GiB.
 func (o GetDesktopTypesTypeOutput) SystemDiskSize() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDesktopTypesType) string { return v.SystemDiskSize }).(pulumi.StringOutput)
 }
@@ -2544,37 +2961,39 @@ func (o GetDesktopTypesTypeArrayOutput) Index(i pulumi.IntInput) GetDesktopTypes
 }
 
 type GetDesktopsDesktop struct {
-	// The number of CPUs.
+	// (Int) The number of CPUs.
 	Cpu int `pulumi:"cpu"`
-	// The creation time of the Desktop.
+	// (String) The creation time of the cloud desktop.
 	CreateTime string `pulumi:"createTime"`
-	// The desktop id of the Desktop.
+	// (String) The cloud desktop ID.
 	DesktopId string `pulumi:"desktopId"`
-	// The desktop name of the Desktop.
+	// The cloud desktop name.
 	DesktopName string `pulumi:"desktopName"`
-	// The desktop type of the Desktop.
+	// (String) The specifications of the cloud desktop.
 	DesktopType string `pulumi:"desktopType"`
-	// The directory id of the Desktop.
+	// (String) The directory ID.
 	DirectoryId string `pulumi:"directoryId"`
-	// The desktop end user id of the Desktop.
+	// (Available since v2.3.0) The disk information.
+	Disks []GetDesktopsDesktopDisk `pulumi:"disks"`
+	// The authorized users of the cloud desktop.
 	EndUserIds []string `pulumi:"endUserIds"`
-	// The expired time of the Desktop.
+	// (String) The expiration time of the subscription cloud desktop.
 	ExpiredTime string `pulumi:"expiredTime"`
-	// The ID of the Desktop.
+	// (String) The ID of the Desktop.
 	Id string `pulumi:"id"`
-	// The image id of the Desktop.
+	// (String) The image ID.
 	ImageId string `pulumi:"imageId"`
-	// The memory of the Desktop.
+	// (String) The memory size.
 	Memory string `pulumi:"memory"`
-	// The network interface id of the Desktop.
+	// (String) The ID of the secondary elastic network interface (ENI) created by the cloud desktop service for a RAM or AD user.
 	NetworkInterfaceId string `pulumi:"networkInterfaceId"`
-	// The payment type of the Desktop.
+	// (String) The billing method of the cloud desktop.
 	PaymentType string `pulumi:"paymentType"`
-	// The policy group id of the Desktop.
+	// The cloud desktop policy ID.
 	PolicyGroupId string `pulumi:"policyGroupId"`
-	// The status of the Desktop. Valid values: `Deleted`, `Expired`, `Pending`, `Running`, `Starting`, `Stopped`, `Stopping`.
+	// The cloud desktop status. Valid values: `Starting`, `Pending`, `Running`, `Rebuilding`, `Stopping`, `Stopped`, `Deleted`, `Expired`.
 	Status string `pulumi:"status"`
-	// The system disk size of the Desktop.
+	// (Int) The system disk size of the Desktop.
 	SystemDiskSize int `pulumi:"systemDiskSize"`
 }
 
@@ -2590,37 +3009,39 @@ type GetDesktopsDesktopInput interface {
 }
 
 type GetDesktopsDesktopArgs struct {
-	// The number of CPUs.
+	// (Int) The number of CPUs.
 	Cpu pulumi.IntInput `pulumi:"cpu"`
-	// The creation time of the Desktop.
+	// (String) The creation time of the cloud desktop.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The desktop id of the Desktop.
+	// (String) The cloud desktop ID.
 	DesktopId pulumi.StringInput `pulumi:"desktopId"`
-	// The desktop name of the Desktop.
+	// The cloud desktop name.
 	DesktopName pulumi.StringInput `pulumi:"desktopName"`
-	// The desktop type of the Desktop.
+	// (String) The specifications of the cloud desktop.
 	DesktopType pulumi.StringInput `pulumi:"desktopType"`
-	// The directory id of the Desktop.
+	// (String) The directory ID.
 	DirectoryId pulumi.StringInput `pulumi:"directoryId"`
-	// The desktop end user id of the Desktop.
+	// (Available since v2.3.0) The disk information.
+	Disks GetDesktopsDesktopDiskArrayInput `pulumi:"disks"`
+	// The authorized users of the cloud desktop.
 	EndUserIds pulumi.StringArrayInput `pulumi:"endUserIds"`
-	// The expired time of the Desktop.
+	// (String) The expiration time of the subscription cloud desktop.
 	ExpiredTime pulumi.StringInput `pulumi:"expiredTime"`
-	// The ID of the Desktop.
+	// (String) The ID of the Desktop.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The image id of the Desktop.
+	// (String) The image ID.
 	ImageId pulumi.StringInput `pulumi:"imageId"`
-	// The memory of the Desktop.
+	// (String) The memory size.
 	Memory pulumi.StringInput `pulumi:"memory"`
-	// The network interface id of the Desktop.
+	// (String) The ID of the secondary elastic network interface (ENI) created by the cloud desktop service for a RAM or AD user.
 	NetworkInterfaceId pulumi.StringInput `pulumi:"networkInterfaceId"`
-	// The payment type of the Desktop.
+	// (String) The billing method of the cloud desktop.
 	PaymentType pulumi.StringInput `pulumi:"paymentType"`
-	// The policy group id of the Desktop.
+	// The cloud desktop policy ID.
 	PolicyGroupId pulumi.StringInput `pulumi:"policyGroupId"`
-	// The status of the Desktop. Valid values: `Deleted`, `Expired`, `Pending`, `Running`, `Starting`, `Stopped`, `Stopping`.
+	// The cloud desktop status. Valid values: `Starting`, `Pending`, `Running`, `Rebuilding`, `Stopping`, `Stopped`, `Deleted`, `Expired`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The system disk size of the Desktop.
+	// (Int) The system disk size of the Desktop.
 	SystemDiskSize pulumi.IntInput `pulumi:"systemDiskSize"`
 }
 
@@ -2675,82 +3096,87 @@ func (o GetDesktopsDesktopOutput) ToGetDesktopsDesktopOutputWithContext(ctx cont
 	return o
 }
 
-// The number of CPUs.
+// (Int) The number of CPUs.
 func (o GetDesktopsDesktopOutput) Cpu() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDesktopsDesktop) int { return v.Cpu }).(pulumi.IntOutput)
 }
 
-// The creation time of the Desktop.
+// (String) The creation time of the cloud desktop.
 func (o GetDesktopsDesktopOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDesktopsDesktop) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The desktop id of the Desktop.
+// (String) The cloud desktop ID.
 func (o GetDesktopsDesktopOutput) DesktopId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDesktopsDesktop) string { return v.DesktopId }).(pulumi.StringOutput)
 }
 
-// The desktop name of the Desktop.
+// The cloud desktop name.
 func (o GetDesktopsDesktopOutput) DesktopName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDesktopsDesktop) string { return v.DesktopName }).(pulumi.StringOutput)
 }
 
-// The desktop type of the Desktop.
+// (String) The specifications of the cloud desktop.
 func (o GetDesktopsDesktopOutput) DesktopType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDesktopsDesktop) string { return v.DesktopType }).(pulumi.StringOutput)
 }
 
-// The directory id of the Desktop.
+// (String) The directory ID.
 func (o GetDesktopsDesktopOutput) DirectoryId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDesktopsDesktop) string { return v.DirectoryId }).(pulumi.StringOutput)
 }
 
-// The desktop end user id of the Desktop.
+// (Available since v2.3.0) The disk information.
+func (o GetDesktopsDesktopOutput) Disks() GetDesktopsDesktopDiskArrayOutput {
+	return o.ApplyT(func(v GetDesktopsDesktop) []GetDesktopsDesktopDisk { return v.Disks }).(GetDesktopsDesktopDiskArrayOutput)
+}
+
+// The authorized users of the cloud desktop.
 func (o GetDesktopsDesktopOutput) EndUserIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDesktopsDesktop) []string { return v.EndUserIds }).(pulumi.StringArrayOutput)
 }
 
-// The expired time of the Desktop.
+// (String) The expiration time of the subscription cloud desktop.
 func (o GetDesktopsDesktopOutput) ExpiredTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDesktopsDesktop) string { return v.ExpiredTime }).(pulumi.StringOutput)
 }
 
-// The ID of the Desktop.
+// (String) The ID of the Desktop.
 func (o GetDesktopsDesktopOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDesktopsDesktop) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The image id of the Desktop.
+// (String) The image ID.
 func (o GetDesktopsDesktopOutput) ImageId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDesktopsDesktop) string { return v.ImageId }).(pulumi.StringOutput)
 }
 
-// The memory of the Desktop.
+// (String) The memory size.
 func (o GetDesktopsDesktopOutput) Memory() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDesktopsDesktop) string { return v.Memory }).(pulumi.StringOutput)
 }
 
-// The network interface id of the Desktop.
+// (String) The ID of the secondary elastic network interface (ENI) created by the cloud desktop service for a RAM or AD user.
 func (o GetDesktopsDesktopOutput) NetworkInterfaceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDesktopsDesktop) string { return v.NetworkInterfaceId }).(pulumi.StringOutput)
 }
 
-// The payment type of the Desktop.
+// (String) The billing method of the cloud desktop.
 func (o GetDesktopsDesktopOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDesktopsDesktop) string { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// The policy group id of the Desktop.
+// The cloud desktop policy ID.
 func (o GetDesktopsDesktopOutput) PolicyGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDesktopsDesktop) string { return v.PolicyGroupId }).(pulumi.StringOutput)
 }
 
-// The status of the Desktop. Valid values: `Deleted`, `Expired`, `Pending`, `Running`, `Starting`, `Stopped`, `Stopping`.
+// The cloud desktop status. Valid values: `Starting`, `Pending`, `Running`, `Rebuilding`, `Stopping`, `Stopped`, `Deleted`, `Expired`.
 func (o GetDesktopsDesktopOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDesktopsDesktop) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The system disk size of the Desktop.
+// (Int) The system disk size of the Desktop.
 func (o GetDesktopsDesktopOutput) SystemDiskSize() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDesktopsDesktop) int { return v.SystemDiskSize }).(pulumi.IntOutput)
 }
@@ -2775,28 +3201,161 @@ func (o GetDesktopsDesktopArrayOutput) Index(i pulumi.IntInput) GetDesktopsDeskt
 	}).(GetDesktopsDesktopOutput)
 }
 
+type GetDesktopsDesktopDisk struct {
+	// (String) The disk category.
+	DiskCategory string `pulumi:"diskCategory"`
+	// (String) The disk ID.
+	DiskId string `pulumi:"diskId"`
+	// (Int) The disk size.
+	DiskSize int `pulumi:"diskSize"`
+	// (String) The disk type.
+	DiskType string `pulumi:"diskType"`
+	// (String) The performance level of the enhanced standard SSD cloud disk.
+	PerformanceLevel string `pulumi:"performanceLevel"`
+}
+
+// GetDesktopsDesktopDiskInput is an input type that accepts GetDesktopsDesktopDiskArgs and GetDesktopsDesktopDiskOutput values.
+// You can construct a concrete instance of `GetDesktopsDesktopDiskInput` via:
+//
+//	GetDesktopsDesktopDiskArgs{...}
+type GetDesktopsDesktopDiskInput interface {
+	pulumi.Input
+
+	ToGetDesktopsDesktopDiskOutput() GetDesktopsDesktopDiskOutput
+	ToGetDesktopsDesktopDiskOutputWithContext(context.Context) GetDesktopsDesktopDiskOutput
+}
+
+type GetDesktopsDesktopDiskArgs struct {
+	// (String) The disk category.
+	DiskCategory pulumi.StringInput `pulumi:"diskCategory"`
+	// (String) The disk ID.
+	DiskId pulumi.StringInput `pulumi:"diskId"`
+	// (Int) The disk size.
+	DiskSize pulumi.IntInput `pulumi:"diskSize"`
+	// (String) The disk type.
+	DiskType pulumi.StringInput `pulumi:"diskType"`
+	// (String) The performance level of the enhanced standard SSD cloud disk.
+	PerformanceLevel pulumi.StringInput `pulumi:"performanceLevel"`
+}
+
+func (GetDesktopsDesktopDiskArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDesktopsDesktopDisk)(nil)).Elem()
+}
+
+func (i GetDesktopsDesktopDiskArgs) ToGetDesktopsDesktopDiskOutput() GetDesktopsDesktopDiskOutput {
+	return i.ToGetDesktopsDesktopDiskOutputWithContext(context.Background())
+}
+
+func (i GetDesktopsDesktopDiskArgs) ToGetDesktopsDesktopDiskOutputWithContext(ctx context.Context) GetDesktopsDesktopDiskOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDesktopsDesktopDiskOutput)
+}
+
+// GetDesktopsDesktopDiskArrayInput is an input type that accepts GetDesktopsDesktopDiskArray and GetDesktopsDesktopDiskArrayOutput values.
+// You can construct a concrete instance of `GetDesktopsDesktopDiskArrayInput` via:
+//
+//	GetDesktopsDesktopDiskArray{ GetDesktopsDesktopDiskArgs{...} }
+type GetDesktopsDesktopDiskArrayInput interface {
+	pulumi.Input
+
+	ToGetDesktopsDesktopDiskArrayOutput() GetDesktopsDesktopDiskArrayOutput
+	ToGetDesktopsDesktopDiskArrayOutputWithContext(context.Context) GetDesktopsDesktopDiskArrayOutput
+}
+
+type GetDesktopsDesktopDiskArray []GetDesktopsDesktopDiskInput
+
+func (GetDesktopsDesktopDiskArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDesktopsDesktopDisk)(nil)).Elem()
+}
+
+func (i GetDesktopsDesktopDiskArray) ToGetDesktopsDesktopDiskArrayOutput() GetDesktopsDesktopDiskArrayOutput {
+	return i.ToGetDesktopsDesktopDiskArrayOutputWithContext(context.Background())
+}
+
+func (i GetDesktopsDesktopDiskArray) ToGetDesktopsDesktopDiskArrayOutputWithContext(ctx context.Context) GetDesktopsDesktopDiskArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDesktopsDesktopDiskArrayOutput)
+}
+
+type GetDesktopsDesktopDiskOutput struct{ *pulumi.OutputState }
+
+func (GetDesktopsDesktopDiskOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDesktopsDesktopDisk)(nil)).Elem()
+}
+
+func (o GetDesktopsDesktopDiskOutput) ToGetDesktopsDesktopDiskOutput() GetDesktopsDesktopDiskOutput {
+	return o
+}
+
+func (o GetDesktopsDesktopDiskOutput) ToGetDesktopsDesktopDiskOutputWithContext(ctx context.Context) GetDesktopsDesktopDiskOutput {
+	return o
+}
+
+// (String) The disk category.
+func (o GetDesktopsDesktopDiskOutput) DiskCategory() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDesktopsDesktopDisk) string { return v.DiskCategory }).(pulumi.StringOutput)
+}
+
+// (String) The disk ID.
+func (o GetDesktopsDesktopDiskOutput) DiskId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDesktopsDesktopDisk) string { return v.DiskId }).(pulumi.StringOutput)
+}
+
+// (Int) The disk size.
+func (o GetDesktopsDesktopDiskOutput) DiskSize() pulumi.IntOutput {
+	return o.ApplyT(func(v GetDesktopsDesktopDisk) int { return v.DiskSize }).(pulumi.IntOutput)
+}
+
+// (String) The disk type.
+func (o GetDesktopsDesktopDiskOutput) DiskType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDesktopsDesktopDisk) string { return v.DiskType }).(pulumi.StringOutput)
+}
+
+// (String) The performance level of the enhanced standard SSD cloud disk.
+func (o GetDesktopsDesktopDiskOutput) PerformanceLevel() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDesktopsDesktopDisk) string { return v.PerformanceLevel }).(pulumi.StringOutput)
+}
+
+type GetDesktopsDesktopDiskArrayOutput struct{ *pulumi.OutputState }
+
+func (GetDesktopsDesktopDiskArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDesktopsDesktopDisk)(nil)).Elem()
+}
+
+func (o GetDesktopsDesktopDiskArrayOutput) ToGetDesktopsDesktopDiskArrayOutput() GetDesktopsDesktopDiskArrayOutput {
+	return o
+}
+
+func (o GetDesktopsDesktopDiskArrayOutput) ToGetDesktopsDesktopDiskArrayOutputWithContext(ctx context.Context) GetDesktopsDesktopDiskArrayOutput {
+	return o
+}
+
+func (o GetDesktopsDesktopDiskArrayOutput) Index(i pulumi.IntInput) GetDesktopsDesktopDiskOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetDesktopsDesktopDisk {
+		return vs[0].([]GetDesktopsDesktopDisk)[vs[1].(int)]
+	}).(GetDesktopsDesktopDiskOutput)
+}
+
 type GetImagesImage struct {
-	// The creation time of the image.
+	// (String) The creation time of the image.
 	CreateTime string `pulumi:"createTime"`
-	// The size of data disk of the image.
+	// (Int) The size of data disk of the image.
 	DataDiskSize int `pulumi:"dataDiskSize"`
-	// The description of the image.
+	// (String) The description of the image.
 	Description string `pulumi:"description"`
-	// The Gpu Category of the image.
+	// (Bool) The Gpu Category of the image.
 	GpuCategory bool `pulumi:"gpuCategory"`
-	// The ID of the Image.
+	// (String) The ID of the Image.
 	Id string `pulumi:"id"`
-	// The image id of the image.
+	// (String) The image id of the image.
 	ImageId string `pulumi:"imageId"`
-	// The image name.
+	// (String) The image name.
 	ImageName string `pulumi:"imageName"`
 	// The image type of the image. Valid values: `SYSTEM`, `CUSTOM`.
 	ImageType string `pulumi:"imageType"`
-	// The os type of the image.
+	// The operating system type of the image. Valid values: `Windows` and `Linux`.
 	OsType string `pulumi:"osType"`
-	// The progress of the image.
+	// (String) The progress of the image.
 	Progress string `pulumi:"progress"`
-	// The size of the image.
+	// (Int) The size of the image.
 	Size int `pulumi:"size"`
 	// The status of the image. Valid values: `Creating`, `Available`, `CreateFailed`.
 	Status string `pulumi:"status"`
@@ -2814,27 +3373,27 @@ type GetImagesImageInput interface {
 }
 
 type GetImagesImageArgs struct {
-	// The creation time of the image.
+	// (String) The creation time of the image.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The size of data disk of the image.
+	// (Int) The size of data disk of the image.
 	DataDiskSize pulumi.IntInput `pulumi:"dataDiskSize"`
-	// The description of the image.
+	// (String) The description of the image.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The Gpu Category of the image.
+	// (Bool) The Gpu Category of the image.
 	GpuCategory pulumi.BoolInput `pulumi:"gpuCategory"`
-	// The ID of the Image.
+	// (String) The ID of the Image.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The image id of the image.
+	// (String) The image id of the image.
 	ImageId pulumi.StringInput `pulumi:"imageId"`
-	// The image name.
+	// (String) The image name.
 	ImageName pulumi.StringInput `pulumi:"imageName"`
 	// The image type of the image. Valid values: `SYSTEM`, `CUSTOM`.
 	ImageType pulumi.StringInput `pulumi:"imageType"`
-	// The os type of the image.
+	// The operating system type of the image. Valid values: `Windows` and `Linux`.
 	OsType pulumi.StringInput `pulumi:"osType"`
-	// The progress of the image.
+	// (String) The progress of the image.
 	Progress pulumi.StringInput `pulumi:"progress"`
-	// The size of the image.
+	// (Int) The size of the image.
 	Size pulumi.IntInput `pulumi:"size"`
 	// The status of the image. Valid values: `Creating`, `Available`, `CreateFailed`.
 	Status pulumi.StringInput `pulumi:"status"`
@@ -2891,37 +3450,37 @@ func (o GetImagesImageOutput) ToGetImagesImageOutputWithContext(ctx context.Cont
 	return o
 }
 
-// The creation time of the image.
+// (String) The creation time of the image.
 func (o GetImagesImageOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetImagesImage) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The size of data disk of the image.
+// (Int) The size of data disk of the image.
 func (o GetImagesImageOutput) DataDiskSize() pulumi.IntOutput {
 	return o.ApplyT(func(v GetImagesImage) int { return v.DataDiskSize }).(pulumi.IntOutput)
 }
 
-// The description of the image.
+// (String) The description of the image.
 func (o GetImagesImageOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetImagesImage) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The Gpu Category of the image.
+// (Bool) The Gpu Category of the image.
 func (o GetImagesImageOutput) GpuCategory() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetImagesImage) bool { return v.GpuCategory }).(pulumi.BoolOutput)
 }
 
-// The ID of the Image.
+// (String) The ID of the Image.
 func (o GetImagesImageOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetImagesImage) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The image id of the image.
+// (String) The image id of the image.
 func (o GetImagesImageOutput) ImageId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetImagesImage) string { return v.ImageId }).(pulumi.StringOutput)
 }
 
-// The image name.
+// (String) The image name.
 func (o GetImagesImageOutput) ImageName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetImagesImage) string { return v.ImageName }).(pulumi.StringOutput)
 }
@@ -2931,17 +3490,17 @@ func (o GetImagesImageOutput) ImageType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetImagesImage) string { return v.ImageType }).(pulumi.StringOutput)
 }
 
-// The os type of the image.
+// The operating system type of the image. Valid values: `Windows` and `Linux`.
 func (o GetImagesImageOutput) OsType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetImagesImage) string { return v.OsType }).(pulumi.StringOutput)
 }
 
-// The progress of the image.
+// (String) The progress of the image.
 func (o GetImagesImageOutput) Progress() pulumi.StringOutput {
 	return o.ApplyT(func(v GetImagesImage) string { return v.Progress }).(pulumi.StringOutput)
 }
 
-// The size of the image.
+// (Int) The size of the image.
 func (o GetImagesImageOutput) Size() pulumi.IntOutput {
 	return o.ApplyT(func(v GetImagesImage) int { return v.Size }).(pulumi.IntOutput)
 }
@@ -2972,37 +3531,37 @@ func (o GetImagesImageArrayOutput) Index(i pulumi.IntInput) GetImagesImageOutput
 }
 
 type GetNasFileSystemsSystem struct {
-	// The capacity of nas file system.
+	// (String) The capacity of nas file system.
 	Capacity string `pulumi:"capacity"`
-	// The create time of nas file system.
+	// (String) The create time of nas file system.
 	CreateTime string `pulumi:"createTime"`
-	// The description of nas file system.
+	// (String) The description of nas file system.
 	Description string `pulumi:"description"`
-	// The filesystem id of nas file system.
+	// (String) The filesystem id of nas file system.
 	FileSystemId string `pulumi:"fileSystemId"`
-	// The type of nas file system.
+	// (String) The type of nas file system.
 	FileSystemType string `pulumi:"fileSystemType"`
-	// The ID of the Nas File System.
+	// (String) The ID of the Nas File System.
 	Id string `pulumi:"id"`
-	// The size of metered.
+	// (String) The size of metered.
 	MeteredSize string `pulumi:"meteredSize"`
-	// The domain of mount target.
+	// (String) The domain of mount target.
 	MountTargetDomain string `pulumi:"mountTargetDomain"`
-	// The status of mount target. Valid values: `Pending`, `Active`, `Inactive`,`Deleting`,`Invalid`.
+	// (String) The status of mount target. Valid values: `Pending`, `Active`, `Inactive`,`Deleting`,`Invalid`.
 	MountTargetStatus string `pulumi:"mountTargetStatus"`
-	// The name of nas file system.
+	// (String) The name of nas file system.
 	NasFileSystemName string `pulumi:"nasFileSystemName"`
 	// The ID of office site.
 	OfficeSiteId string `pulumi:"officeSiteId"`
-	// The name of office site.
+	// (String) The name of office site.
 	OfficeSiteName string `pulumi:"officeSiteName"`
 	// The status of nas file system. Valid values: `Pending`, `Running`, `Stopped`,`Deleting`, `Deleted`, `Invalid`.
 	Status string `pulumi:"status"`
-	// The storage type of nas file system.
+	// (String) The storage type of nas file system.
 	StorageType string `pulumi:"storageType"`
-	// Whether to support Acl.
+	// (Bool) Whether to support Acl.
 	SupportAcl bool `pulumi:"supportAcl"`
-	// The zone id of nas file system.
+	// (String) The zone id of nas file system.
 	ZoneId string `pulumi:"zoneId"`
 }
 
@@ -3018,37 +3577,37 @@ type GetNasFileSystemsSystemInput interface {
 }
 
 type GetNasFileSystemsSystemArgs struct {
-	// The capacity of nas file system.
+	// (String) The capacity of nas file system.
 	Capacity pulumi.StringInput `pulumi:"capacity"`
-	// The create time of nas file system.
+	// (String) The create time of nas file system.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The description of nas file system.
+	// (String) The description of nas file system.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The filesystem id of nas file system.
+	// (String) The filesystem id of nas file system.
 	FileSystemId pulumi.StringInput `pulumi:"fileSystemId"`
-	// The type of nas file system.
+	// (String) The type of nas file system.
 	FileSystemType pulumi.StringInput `pulumi:"fileSystemType"`
-	// The ID of the Nas File System.
+	// (String) The ID of the Nas File System.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The size of metered.
+	// (String) The size of metered.
 	MeteredSize pulumi.StringInput `pulumi:"meteredSize"`
-	// The domain of mount target.
+	// (String) The domain of mount target.
 	MountTargetDomain pulumi.StringInput `pulumi:"mountTargetDomain"`
-	// The status of mount target. Valid values: `Pending`, `Active`, `Inactive`,`Deleting`,`Invalid`.
+	// (String) The status of mount target. Valid values: `Pending`, `Active`, `Inactive`,`Deleting`,`Invalid`.
 	MountTargetStatus pulumi.StringInput `pulumi:"mountTargetStatus"`
-	// The name of nas file system.
+	// (String) The name of nas file system.
 	NasFileSystemName pulumi.StringInput `pulumi:"nasFileSystemName"`
 	// The ID of office site.
 	OfficeSiteId pulumi.StringInput `pulumi:"officeSiteId"`
-	// The name of office site.
+	// (String) The name of office site.
 	OfficeSiteName pulumi.StringInput `pulumi:"officeSiteName"`
 	// The status of nas file system. Valid values: `Pending`, `Running`, `Stopped`,`Deleting`, `Deleted`, `Invalid`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The storage type of nas file system.
+	// (String) The storage type of nas file system.
 	StorageType pulumi.StringInput `pulumi:"storageType"`
-	// Whether to support Acl.
+	// (Bool) Whether to support Acl.
 	SupportAcl pulumi.BoolInput `pulumi:"supportAcl"`
-	// The zone id of nas file system.
+	// (String) The zone id of nas file system.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
 }
 
@@ -3103,52 +3662,52 @@ func (o GetNasFileSystemsSystemOutput) ToGetNasFileSystemsSystemOutputWithContex
 	return o
 }
 
-// The capacity of nas file system.
+// (String) The capacity of nas file system.
 func (o GetNasFileSystemsSystemOutput) Capacity() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNasFileSystemsSystem) string { return v.Capacity }).(pulumi.StringOutput)
 }
 
-// The create time of nas file system.
+// (String) The create time of nas file system.
 func (o GetNasFileSystemsSystemOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNasFileSystemsSystem) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The description of nas file system.
+// (String) The description of nas file system.
 func (o GetNasFileSystemsSystemOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNasFileSystemsSystem) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The filesystem id of nas file system.
+// (String) The filesystem id of nas file system.
 func (o GetNasFileSystemsSystemOutput) FileSystemId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNasFileSystemsSystem) string { return v.FileSystemId }).(pulumi.StringOutput)
 }
 
-// The type of nas file system.
+// (String) The type of nas file system.
 func (o GetNasFileSystemsSystemOutput) FileSystemType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNasFileSystemsSystem) string { return v.FileSystemType }).(pulumi.StringOutput)
 }
 
-// The ID of the Nas File System.
+// (String) The ID of the Nas File System.
 func (o GetNasFileSystemsSystemOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNasFileSystemsSystem) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The size of metered.
+// (String) The size of metered.
 func (o GetNasFileSystemsSystemOutput) MeteredSize() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNasFileSystemsSystem) string { return v.MeteredSize }).(pulumi.StringOutput)
 }
 
-// The domain of mount target.
+// (String) The domain of mount target.
 func (o GetNasFileSystemsSystemOutput) MountTargetDomain() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNasFileSystemsSystem) string { return v.MountTargetDomain }).(pulumi.StringOutput)
 }
 
-// The status of mount target. Valid values: `Pending`, `Active`, `Inactive`,`Deleting`,`Invalid`.
+// (String) The status of mount target. Valid values: `Pending`, `Active`, `Inactive`,`Deleting`,`Invalid`.
 func (o GetNasFileSystemsSystemOutput) MountTargetStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNasFileSystemsSystem) string { return v.MountTargetStatus }).(pulumi.StringOutput)
 }
 
-// The name of nas file system.
+// (String) The name of nas file system.
 func (o GetNasFileSystemsSystemOutput) NasFileSystemName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNasFileSystemsSystem) string { return v.NasFileSystemName }).(pulumi.StringOutput)
 }
@@ -3158,7 +3717,7 @@ func (o GetNasFileSystemsSystemOutput) OfficeSiteId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNasFileSystemsSystem) string { return v.OfficeSiteId }).(pulumi.StringOutput)
 }
 
-// The name of office site.
+// (String) The name of office site.
 func (o GetNasFileSystemsSystemOutput) OfficeSiteName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNasFileSystemsSystem) string { return v.OfficeSiteName }).(pulumi.StringOutput)
 }
@@ -3168,17 +3727,17 @@ func (o GetNasFileSystemsSystemOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNasFileSystemsSystem) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The storage type of nas file system.
+// (String) The storage type of nas file system.
 func (o GetNasFileSystemsSystemOutput) StorageType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNasFileSystemsSystem) string { return v.StorageType }).(pulumi.StringOutput)
 }
 
-// Whether to support Acl.
+// (Bool) Whether to support Acl.
 func (o GetNasFileSystemsSystemOutput) SupportAcl() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetNasFileSystemsSystem) bool { return v.SupportAcl }).(pulumi.BoolOutput)
 }
 
-// The zone id of nas file system.
+// (String) The zone id of nas file system.
 func (o GetNasFileSystemsSystemOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNasFileSystemsSystem) string { return v.ZoneId }).(pulumi.StringOutput)
 }
@@ -3204,23 +3763,23 @@ func (o GetNasFileSystemsSystemArrayOutput) Index(i pulumi.IntInput) GetNasFileS
 }
 
 type GetNetworkPackagesPackage struct {
-	// The bandwidth of package.
+	// (Int) The bandwidth of package.
 	Bandwidth int `pulumi:"bandwidth"`
-	// The creation time of network package.
+	// (String) The creation time of network package.
 	CreateTime string `pulumi:"createTime"`
-	// The public IP address list of the network packet.
+	// (List) The public IP address list of the network packet.
 	EipAddresses []string `pulumi:"eipAddresses"`
-	// The expired time of package.
+	// (String) The expired time of package.
 	ExpiredTime string `pulumi:"expiredTime"`
-	// The ID of the Network Package.
+	// (String) The ID of the Network Package.
 	Id string `pulumi:"id"`
-	// The internet charge type  of  package.
+	// (String) The internet charge type  of  package.
 	InternetChargeType string `pulumi:"internetChargeType"`
-	// The ID of network package.
+	// (String) The ID of network package.
 	NetworkPackageId string `pulumi:"networkPackageId"`
-	// The ID of office site.
+	// (String) The ID of office site.
 	OfficeSiteId string `pulumi:"officeSiteId"`
-	// The name of office site.
+	// (String) The name of office site.
 	OfficeSiteName string `pulumi:"officeSiteName"`
 	// The status of network package. Valid values: `Creating`, `InUse`, `Releasing`,`Released`.
 	Status string `pulumi:"status"`
@@ -3238,23 +3797,23 @@ type GetNetworkPackagesPackageInput interface {
 }
 
 type GetNetworkPackagesPackageArgs struct {
-	// The bandwidth of package.
+	// (Int) The bandwidth of package.
 	Bandwidth pulumi.IntInput `pulumi:"bandwidth"`
-	// The creation time of network package.
+	// (String) The creation time of network package.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The public IP address list of the network packet.
+	// (List) The public IP address list of the network packet.
 	EipAddresses pulumi.StringArrayInput `pulumi:"eipAddresses"`
-	// The expired time of package.
+	// (String) The expired time of package.
 	ExpiredTime pulumi.StringInput `pulumi:"expiredTime"`
-	// The ID of the Network Package.
+	// (String) The ID of the Network Package.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The internet charge type  of  package.
+	// (String) The internet charge type  of  package.
 	InternetChargeType pulumi.StringInput `pulumi:"internetChargeType"`
-	// The ID of network package.
+	// (String) The ID of network package.
 	NetworkPackageId pulumi.StringInput `pulumi:"networkPackageId"`
-	// The ID of office site.
+	// (String) The ID of office site.
 	OfficeSiteId pulumi.StringInput `pulumi:"officeSiteId"`
-	// The name of office site.
+	// (String) The name of office site.
 	OfficeSiteName pulumi.StringInput `pulumi:"officeSiteName"`
 	// The status of network package. Valid values: `Creating`, `InUse`, `Releasing`,`Released`.
 	Status pulumi.StringInput `pulumi:"status"`
@@ -3311,47 +3870,47 @@ func (o GetNetworkPackagesPackageOutput) ToGetNetworkPackagesPackageOutputWithCo
 	return o
 }
 
-// The bandwidth of package.
+// (Int) The bandwidth of package.
 func (o GetNetworkPackagesPackageOutput) Bandwidth() pulumi.IntOutput {
 	return o.ApplyT(func(v GetNetworkPackagesPackage) int { return v.Bandwidth }).(pulumi.IntOutput)
 }
 
-// The creation time of network package.
+// (String) The creation time of network package.
 func (o GetNetworkPackagesPackageOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkPackagesPackage) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The public IP address list of the network packet.
+// (List) The public IP address list of the network packet.
 func (o GetNetworkPackagesPackageOutput) EipAddresses() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetNetworkPackagesPackage) []string { return v.EipAddresses }).(pulumi.StringArrayOutput)
 }
 
-// The expired time of package.
+// (String) The expired time of package.
 func (o GetNetworkPackagesPackageOutput) ExpiredTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkPackagesPackage) string { return v.ExpiredTime }).(pulumi.StringOutput)
 }
 
-// The ID of the Network Package.
+// (String) The ID of the Network Package.
 func (o GetNetworkPackagesPackageOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkPackagesPackage) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The internet charge type  of  package.
+// (String) The internet charge type  of  package.
 func (o GetNetworkPackagesPackageOutput) InternetChargeType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkPackagesPackage) string { return v.InternetChargeType }).(pulumi.StringOutput)
 }
 
-// The ID of network package.
+// (String) The ID of network package.
 func (o GetNetworkPackagesPackageOutput) NetworkPackageId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkPackagesPackage) string { return v.NetworkPackageId }).(pulumi.StringOutput)
 }
 
-// The ID of office site.
+// (String) The ID of office site.
 func (o GetNetworkPackagesPackageOutput) OfficeSiteId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkPackagesPackage) string { return v.OfficeSiteId }).(pulumi.StringOutput)
 }
 
-// The name of office site.
+// (String) The name of office site.
 func (o GetNetworkPackagesPackageOutput) OfficeSiteName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkPackagesPackage) string { return v.OfficeSiteName }).(pulumi.StringOutput)
 }
@@ -3386,47 +3945,47 @@ type GetPolicyGroupsGroup struct {
 	AuthorizeAccessPolicyRules []GetPolicyGroupsGroupAuthorizeAccessPolicyRule `pulumi:"authorizeAccessPolicyRules"`
 	// The policy rule.
 	AuthorizeSecurityPolicyRules []GetPolicyGroupsGroupAuthorizeSecurityPolicyRule `pulumi:"authorizeSecurityPolicyRules"`
-	// Whether to enable local camera redirection. Valid values: `on`, `off`.
+	// (String, Available in 1.171.0+) Whether to enable local camera redirection. Valid values: `on`, `off`.
 	CameraRedirect string `pulumi:"cameraRedirect"`
-	// The clipboard policy.
+	// (String) The clipboard policy.
 	Clipboard string `pulumi:"clipboard"`
-	// The list of domain.
+	// (String) The list of domain.
 	DomainList string `pulumi:"domainList"`
-	// The count of eds.
+	// (Int) The count of eds.
 	EdsCount int `pulumi:"edsCount"`
-	// The access of html5.
+	// (String) The access of html5.
 	HtmlAccess string `pulumi:"htmlAccess"`
-	// The html5 file transfer.
+	// (String) The html5 file transfer.
 	HtmlFileTransfer string `pulumi:"htmlFileTransfer"`
-	// The ID of the Policy Group.
+	// (String) The ID of the Policy Group.
 	Id string `pulumi:"id"`
-	// Local drive redirect policy.
+	// (String) Local drive redirect policy.
 	LocalDrive string `pulumi:"localDrive"`
-	// The policy group id.
+	// (String) The policy group id.
 	PolicyGroupId string `pulumi:"policyGroupId"`
-	// The name of policy group.
+	// (String) The name of policy group.
 	PolicyGroupName string `pulumi:"policyGroupName"`
-	// The type of policy group.
+	// (String) The type of policy group.
 	PolicyGroupType string `pulumi:"policyGroupType"`
-	// Whether to enable screen recording. Valid values: `off`, `alltime`, `period`.
+	// (String, Available in 1.171.0+) Whether to enable screen recording. Valid values: `off`, `alltime`, `period`.
 	Recording string `pulumi:"recording"`
-	// The end time of recording.
+	// (String, Available in 1.171.0+) The end time of recording.
 	RecordingEndTime string `pulumi:"recordingEndTime"`
-	// The fps of recording. Valid values: `2`, `5`, `10`, `15`.
+	// (Int, Available in 1.171.0+) The fps of recording. Valid values: `2`, `5`, `10`, `15`.
 	RecordingFps int `pulumi:"recordingFps"`
-	// The start time of recording.
+	// (String, Available in 1.171.0+) The start time of recording.
 	RecordingStartTime string `pulumi:"recordingStartTime"`
-	// The status of policy.
+	// The status of policy. Valid values: `AVAILABLE`, `CREATING`.
 	Status string `pulumi:"status"`
-	// The usb redirect policy.
+	// (String) The usb redirect policy.
 	UsbRedirect string `pulumi:"usbRedirect"`
-	// The quality of visual.sae_ecdsae_nameecd_po
+	// (String) The quality of the visual display.
 	VisualQuality string `pulumi:"visualQuality"`
-	// The watermark policy.
+	// (String) The watermark policy.
 	Watermark string `pulumi:"watermark"`
-	// The watermark transparency.
+	// (String) The watermark transparency.
 	WatermarkTransparency string `pulumi:"watermarkTransparency"`
-	// The type of watemark.
+	// (String) The type of watemark.
 	WatermarkType string `pulumi:"watermarkType"`
 }
 
@@ -3446,47 +4005,47 @@ type GetPolicyGroupsGroupArgs struct {
 	AuthorizeAccessPolicyRules GetPolicyGroupsGroupAuthorizeAccessPolicyRuleArrayInput `pulumi:"authorizeAccessPolicyRules"`
 	// The policy rule.
 	AuthorizeSecurityPolicyRules GetPolicyGroupsGroupAuthorizeSecurityPolicyRuleArrayInput `pulumi:"authorizeSecurityPolicyRules"`
-	// Whether to enable local camera redirection. Valid values: `on`, `off`.
+	// (String, Available in 1.171.0+) Whether to enable local camera redirection. Valid values: `on`, `off`.
 	CameraRedirect pulumi.StringInput `pulumi:"cameraRedirect"`
-	// The clipboard policy.
+	// (String) The clipboard policy.
 	Clipboard pulumi.StringInput `pulumi:"clipboard"`
-	// The list of domain.
+	// (String) The list of domain.
 	DomainList pulumi.StringInput `pulumi:"domainList"`
-	// The count of eds.
+	// (Int) The count of eds.
 	EdsCount pulumi.IntInput `pulumi:"edsCount"`
-	// The access of html5.
+	// (String) The access of html5.
 	HtmlAccess pulumi.StringInput `pulumi:"htmlAccess"`
-	// The html5 file transfer.
+	// (String) The html5 file transfer.
 	HtmlFileTransfer pulumi.StringInput `pulumi:"htmlFileTransfer"`
-	// The ID of the Policy Group.
+	// (String) The ID of the Policy Group.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Local drive redirect policy.
+	// (String) Local drive redirect policy.
 	LocalDrive pulumi.StringInput `pulumi:"localDrive"`
-	// The policy group id.
+	// (String) The policy group id.
 	PolicyGroupId pulumi.StringInput `pulumi:"policyGroupId"`
-	// The name of policy group.
+	// (String) The name of policy group.
 	PolicyGroupName pulumi.StringInput `pulumi:"policyGroupName"`
-	// The type of policy group.
+	// (String) The type of policy group.
 	PolicyGroupType pulumi.StringInput `pulumi:"policyGroupType"`
-	// Whether to enable screen recording. Valid values: `off`, `alltime`, `period`.
+	// (String, Available in 1.171.0+) Whether to enable screen recording. Valid values: `off`, `alltime`, `period`.
 	Recording pulumi.StringInput `pulumi:"recording"`
-	// The end time of recording.
+	// (String, Available in 1.171.0+) The end time of recording.
 	RecordingEndTime pulumi.StringInput `pulumi:"recordingEndTime"`
-	// The fps of recording. Valid values: `2`, `5`, `10`, `15`.
+	// (Int, Available in 1.171.0+) The fps of recording. Valid values: `2`, `5`, `10`, `15`.
 	RecordingFps pulumi.IntInput `pulumi:"recordingFps"`
-	// The start time of recording.
+	// (String, Available in 1.171.0+) The start time of recording.
 	RecordingStartTime pulumi.StringInput `pulumi:"recordingStartTime"`
-	// The status of policy.
+	// The status of policy. Valid values: `AVAILABLE`, `CREATING`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The usb redirect policy.
+	// (String) The usb redirect policy.
 	UsbRedirect pulumi.StringInput `pulumi:"usbRedirect"`
-	// The quality of visual.sae_ecdsae_nameecd_po
+	// (String) The quality of the visual display.
 	VisualQuality pulumi.StringInput `pulumi:"visualQuality"`
-	// The watermark policy.
+	// (String) The watermark policy.
 	Watermark pulumi.StringInput `pulumi:"watermark"`
-	// The watermark transparency.
+	// (String) The watermark transparency.
 	WatermarkTransparency pulumi.StringInput `pulumi:"watermarkTransparency"`
-	// The type of watemark.
+	// (String) The type of watemark.
 	WatermarkType pulumi.StringInput `pulumi:"watermarkType"`
 }
 
@@ -3555,107 +4114,107 @@ func (o GetPolicyGroupsGroupOutput) AuthorizeSecurityPolicyRules() GetPolicyGrou
 	}).(GetPolicyGroupsGroupAuthorizeSecurityPolicyRuleArrayOutput)
 }
 
-// Whether to enable local camera redirection. Valid values: `on`, `off`.
+// (String, Available in 1.171.0+) Whether to enable local camera redirection. Valid values: `on`, `off`.
 func (o GetPolicyGroupsGroupOutput) CameraRedirect() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolicyGroupsGroup) string { return v.CameraRedirect }).(pulumi.StringOutput)
 }
 
-// The clipboard policy.
+// (String) The clipboard policy.
 func (o GetPolicyGroupsGroupOutput) Clipboard() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolicyGroupsGroup) string { return v.Clipboard }).(pulumi.StringOutput)
 }
 
-// The list of domain.
+// (String) The list of domain.
 func (o GetPolicyGroupsGroupOutput) DomainList() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolicyGroupsGroup) string { return v.DomainList }).(pulumi.StringOutput)
 }
 
-// The count of eds.
+// (Int) The count of eds.
 func (o GetPolicyGroupsGroupOutput) EdsCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetPolicyGroupsGroup) int { return v.EdsCount }).(pulumi.IntOutput)
 }
 
-// The access of html5.
+// (String) The access of html5.
 func (o GetPolicyGroupsGroupOutput) HtmlAccess() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolicyGroupsGroup) string { return v.HtmlAccess }).(pulumi.StringOutput)
 }
 
-// The html5 file transfer.
+// (String) The html5 file transfer.
 func (o GetPolicyGroupsGroupOutput) HtmlFileTransfer() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolicyGroupsGroup) string { return v.HtmlFileTransfer }).(pulumi.StringOutput)
 }
 
-// The ID of the Policy Group.
+// (String) The ID of the Policy Group.
 func (o GetPolicyGroupsGroupOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolicyGroupsGroup) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Local drive redirect policy.
+// (String) Local drive redirect policy.
 func (o GetPolicyGroupsGroupOutput) LocalDrive() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolicyGroupsGroup) string { return v.LocalDrive }).(pulumi.StringOutput)
 }
 
-// The policy group id.
+// (String) The policy group id.
 func (o GetPolicyGroupsGroupOutput) PolicyGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolicyGroupsGroup) string { return v.PolicyGroupId }).(pulumi.StringOutput)
 }
 
-// The name of policy group.
+// (String) The name of policy group.
 func (o GetPolicyGroupsGroupOutput) PolicyGroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolicyGroupsGroup) string { return v.PolicyGroupName }).(pulumi.StringOutput)
 }
 
-// The type of policy group.
+// (String) The type of policy group.
 func (o GetPolicyGroupsGroupOutput) PolicyGroupType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolicyGroupsGroup) string { return v.PolicyGroupType }).(pulumi.StringOutput)
 }
 
-// Whether to enable screen recording. Valid values: `off`, `alltime`, `period`.
+// (String, Available in 1.171.0+) Whether to enable screen recording. Valid values: `off`, `alltime`, `period`.
 func (o GetPolicyGroupsGroupOutput) Recording() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolicyGroupsGroup) string { return v.Recording }).(pulumi.StringOutput)
 }
 
-// The end time of recording.
+// (String, Available in 1.171.0+) The end time of recording.
 func (o GetPolicyGroupsGroupOutput) RecordingEndTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolicyGroupsGroup) string { return v.RecordingEndTime }).(pulumi.StringOutput)
 }
 
-// The fps of recording. Valid values: `2`, `5`, `10`, `15`.
+// (Int, Available in 1.171.0+) The fps of recording. Valid values: `2`, `5`, `10`, `15`.
 func (o GetPolicyGroupsGroupOutput) RecordingFps() pulumi.IntOutput {
 	return o.ApplyT(func(v GetPolicyGroupsGroup) int { return v.RecordingFps }).(pulumi.IntOutput)
 }
 
-// The start time of recording.
+// (String, Available in 1.171.0+) The start time of recording.
 func (o GetPolicyGroupsGroupOutput) RecordingStartTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolicyGroupsGroup) string { return v.RecordingStartTime }).(pulumi.StringOutput)
 }
 
-// The status of policy.
+// The status of policy. Valid values: `AVAILABLE`, `CREATING`.
 func (o GetPolicyGroupsGroupOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolicyGroupsGroup) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The usb redirect policy.
+// (String) The usb redirect policy.
 func (o GetPolicyGroupsGroupOutput) UsbRedirect() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolicyGroupsGroup) string { return v.UsbRedirect }).(pulumi.StringOutput)
 }
 
-// The quality of visual.sae_ecdsae_nameecd_po
+// (String) The quality of the visual display.
 func (o GetPolicyGroupsGroupOutput) VisualQuality() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolicyGroupsGroup) string { return v.VisualQuality }).(pulumi.StringOutput)
 }
 
-// The watermark policy.
+// (String) The watermark policy.
 func (o GetPolicyGroupsGroupOutput) Watermark() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolicyGroupsGroup) string { return v.Watermark }).(pulumi.StringOutput)
 }
 
-// The watermark transparency.
+// (String) The watermark transparency.
 func (o GetPolicyGroupsGroupOutput) WatermarkTransparency() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolicyGroupsGroup) string { return v.WatermarkTransparency }).(pulumi.StringOutput)
 }
 
-// The type of watemark.
+// (String) The type of watemark.
 func (o GetPolicyGroupsGroupOutput) WatermarkType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolicyGroupsGroup) string { return v.WatermarkType }).(pulumi.StringOutput)
 }
@@ -3681,9 +4240,9 @@ func (o GetPolicyGroupsGroupArrayOutput) Index(i pulumi.IntInput) GetPolicyGroup
 }
 
 type GetPolicyGroupsGroupAuthorizeAccessPolicyRule struct {
-	// The cidrip of authorize access rule..
+	// (String) The cidrip of security rules.
 	CidrIp string `pulumi:"cidrIp"`
-	// The description of authorize access rule.
+	// (String) The description of security rules.
 	Description string `pulumi:"description"`
 }
 
@@ -3699,9 +4258,9 @@ type GetPolicyGroupsGroupAuthorizeAccessPolicyRuleInput interface {
 }
 
 type GetPolicyGroupsGroupAuthorizeAccessPolicyRuleArgs struct {
-	// The cidrip of authorize access rule..
+	// (String) The cidrip of security rules.
 	CidrIp pulumi.StringInput `pulumi:"cidrIp"`
-	// The description of authorize access rule.
+	// (String) The description of security rules.
 	Description pulumi.StringInput `pulumi:"description"`
 }
 
@@ -3756,12 +4315,12 @@ func (o GetPolicyGroupsGroupAuthorizeAccessPolicyRuleOutput) ToGetPolicyGroupsGr
 	return o
 }
 
-// The cidrip of authorize access rule..
+// (String) The cidrip of security rules.
 func (o GetPolicyGroupsGroupAuthorizeAccessPolicyRuleOutput) CidrIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolicyGroupsGroupAuthorizeAccessPolicyRule) string { return v.CidrIp }).(pulumi.StringOutput)
 }
 
-// The description of authorize access rule.
+// (String) The description of security rules.
 func (o GetPolicyGroupsGroupAuthorizeAccessPolicyRuleOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolicyGroupsGroupAuthorizeAccessPolicyRule) string { return v.Description }).(pulumi.StringOutput)
 }
@@ -3787,19 +4346,19 @@ func (o GetPolicyGroupsGroupAuthorizeAccessPolicyRuleArrayOutput) Index(i pulumi
 }
 
 type GetPolicyGroupsGroupAuthorizeSecurityPolicyRule struct {
-	// The cidrip of security rules.
+	// (String) The cidrip of security rules.
 	CidrIp string `pulumi:"cidrIp"`
-	// The description of security rules.
+	// (String) The description of security rules.
 	Description string `pulumi:"description"`
-	// The ip protocol of security rules.
+	// (String) The ip protocol of security rules.
 	IpProtocol string `pulumi:"ipProtocol"`
-	// The policy of security rules.
+	// (String) The policy of security rules.
 	Policy string `pulumi:"policy"`
-	// The port range of security rules.
+	// (String) The port range of security rules.
 	PortRange string `pulumi:"portRange"`
-	// The priority of security rules.
+	// (String) The priority of security rules.
 	Priority string `pulumi:"priority"`
-	// The type of security rules.
+	// (String) The type of security rules.
 	Type string `pulumi:"type"`
 }
 
@@ -3815,19 +4374,19 @@ type GetPolicyGroupsGroupAuthorizeSecurityPolicyRuleInput interface {
 }
 
 type GetPolicyGroupsGroupAuthorizeSecurityPolicyRuleArgs struct {
-	// The cidrip of security rules.
+	// (String) The cidrip of security rules.
 	CidrIp pulumi.StringInput `pulumi:"cidrIp"`
-	// The description of security rules.
+	// (String) The description of security rules.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ip protocol of security rules.
+	// (String) The ip protocol of security rules.
 	IpProtocol pulumi.StringInput `pulumi:"ipProtocol"`
-	// The policy of security rules.
+	// (String) The policy of security rules.
 	Policy pulumi.StringInput `pulumi:"policy"`
-	// The port range of security rules.
+	// (String) The port range of security rules.
 	PortRange pulumi.StringInput `pulumi:"portRange"`
-	// The priority of security rules.
+	// (String) The priority of security rules.
 	Priority pulumi.StringInput `pulumi:"priority"`
-	// The type of security rules.
+	// (String) The type of security rules.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -3882,37 +4441,37 @@ func (o GetPolicyGroupsGroupAuthorizeSecurityPolicyRuleOutput) ToGetPolicyGroups
 	return o
 }
 
-// The cidrip of security rules.
+// (String) The cidrip of security rules.
 func (o GetPolicyGroupsGroupAuthorizeSecurityPolicyRuleOutput) CidrIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolicyGroupsGroupAuthorizeSecurityPolicyRule) string { return v.CidrIp }).(pulumi.StringOutput)
 }
 
-// The description of security rules.
+// (String) The description of security rules.
 func (o GetPolicyGroupsGroupAuthorizeSecurityPolicyRuleOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolicyGroupsGroupAuthorizeSecurityPolicyRule) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ip protocol of security rules.
+// (String) The ip protocol of security rules.
 func (o GetPolicyGroupsGroupAuthorizeSecurityPolicyRuleOutput) IpProtocol() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolicyGroupsGroupAuthorizeSecurityPolicyRule) string { return v.IpProtocol }).(pulumi.StringOutput)
 }
 
-// The policy of security rules.
+// (String) The policy of security rules.
 func (o GetPolicyGroupsGroupAuthorizeSecurityPolicyRuleOutput) Policy() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolicyGroupsGroupAuthorizeSecurityPolicyRule) string { return v.Policy }).(pulumi.StringOutput)
 }
 
-// The port range of security rules.
+// (String) The port range of security rules.
 func (o GetPolicyGroupsGroupAuthorizeSecurityPolicyRuleOutput) PortRange() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolicyGroupsGroupAuthorizeSecurityPolicyRule) string { return v.PortRange }).(pulumi.StringOutput)
 }
 
-// The priority of security rules.
+// (String) The priority of security rules.
 func (o GetPolicyGroupsGroupAuthorizeSecurityPolicyRuleOutput) Priority() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolicyGroupsGroupAuthorizeSecurityPolicyRule) string { return v.Priority }).(pulumi.StringOutput)
 }
 
-// The type of security rules.
+// (String) The type of security rules.
 func (o GetPolicyGroupsGroupAuthorizeSecurityPolicyRuleOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolicyGroupsGroupAuthorizeSecurityPolicyRule) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -3940,57 +4499,57 @@ func (o GetPolicyGroupsGroupAuthorizeSecurityPolicyRuleArrayOutput) Index(i pulu
 type GetRamDirectoriesDirectory struct {
 	// The AD connectors.
 	AdConnectors []GetRamDirectoriesDirectoryAdConnector `pulumi:"adConnectors"`
-	// The CreateTime of resource.
+	// (String) The CreateTime of resource.
 	CreateTime string `pulumi:"createTime"`
-	// The id of the custom security group.
+	// (String) The id of the custom security group.
 	CustomSecurityGroupId string `pulumi:"customSecurityGroupId"`
-	// The desktop access type.
+	// (String) The desktop access type.
 	DesktopAccessType string `pulumi:"desktopAccessType"`
-	// The desktop vpc endpoint.
+	// (String) The desktop vpc endpoint.
 	DesktopVpcEndpoint string `pulumi:"desktopVpcEndpoint"`
-	// The directory type.
+	// (String) The directory type.
 	DirectoryType string `pulumi:"directoryType"`
-	// The address of DNSAddress.
+	// (List) The address of DNSAddress.
 	DnsAddresses []string `pulumi:"dnsAddresses"`
-	// The username of DNS.
+	// (String) The username of DNS.
 	DnsUserName string `pulumi:"dnsUserName"`
-	// The name of the domain.
+	// (String) The name of the domain.
 	DomainName string `pulumi:"domainName"`
-	// The domain password.
+	// (String) The domain password.
 	DomainPassword string `pulumi:"domainPassword"`
-	// The username of the domain.
+	// (String) The username of the domain.
 	DomainUserName string `pulumi:"domainUserName"`
-	// Whether to enable admin access.
+	// (Bool) Whether to enable admin access.
 	EnableAdminAccess bool `pulumi:"enableAdminAccess"`
-	// Whether to enable cross desktop access.
+	// (Bool) Whether to enable cross desktop access.
 	EnableCrossDesktopAccess bool `pulumi:"enableCrossDesktopAccess"`
-	// Whether enable internet access.
+	// (Bool) Whether enable internet access.
 	EnableInternetAccess bool `pulumi:"enableInternetAccess"`
-	// The ids of filesystem.
+	// (List) The ids of filesystem.
 	FileSystemIds []string `pulumi:"fileSystemIds"`
-	// The ID of the Ram Directory.
+	// (String) The ID of the Ram Directory.
 	Id string `pulumi:"id"`
 	// The register log information.
 	Logs []GetRamDirectoriesDirectoryLog `pulumi:"logs"`
-	// Whether to enable MFA.
+	// (Bool) Whether to enable MFA.
 	MfaEnabled bool `pulumi:"mfaEnabled"`
-	// The ID of ram directory.
+	// (String) The ID of ram directory.
 	RamDirectoryId string `pulumi:"ramDirectoryId"`
-	// The name of directory.
+	// (String) The name of directory.
 	RamDirectoryName string `pulumi:"ramDirectoryName"`
-	// Whether to enable SSO.
+	// (Bool) Whether to enable SSO.
 	SsoEnabled bool `pulumi:"ssoEnabled"`
-	// The status of directory.
+	// The status of directory. Valid values: `REGISTERING`, `REGISTERED`, `DEREGISTERING`, `NEEDCONFIGTRUST`, `CONFIGTRUSTFAILED`, `DEREGISTERED`, `ERROR`, `CONFIGTRUSTING`, `NEEDCONFIGUSER`.
 	Status string `pulumi:"status"`
-	// The address of sub DNS.
+	// (List) The address of sub DNS.
 	SubDnsAddresses []string `pulumi:"subDnsAddresses"`
-	// The Name of the sub-domain.
+	// (String) The Name of the sub-domain.
 	SubDomainName string `pulumi:"subDomainName"`
-	// The trust password.
+	// (String) The trust password.
 	TrustPassword string `pulumi:"trustPassword"`
-	// The ID of the vpc.
+	// (String) The ID of the vpc.
 	VpcId string `pulumi:"vpcId"`
-	// List of vSwitch IDs in the directory.
+	// (List) List of vSwitch IDs in the directory.
 	VswitchIds []string `pulumi:"vswitchIds"`
 }
 
@@ -4008,57 +4567,57 @@ type GetRamDirectoriesDirectoryInput interface {
 type GetRamDirectoriesDirectoryArgs struct {
 	// The AD connectors.
 	AdConnectors GetRamDirectoriesDirectoryAdConnectorArrayInput `pulumi:"adConnectors"`
-	// The CreateTime of resource.
+	// (String) The CreateTime of resource.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The id of the custom security group.
+	// (String) The id of the custom security group.
 	CustomSecurityGroupId pulumi.StringInput `pulumi:"customSecurityGroupId"`
-	// The desktop access type.
+	// (String) The desktop access type.
 	DesktopAccessType pulumi.StringInput `pulumi:"desktopAccessType"`
-	// The desktop vpc endpoint.
+	// (String) The desktop vpc endpoint.
 	DesktopVpcEndpoint pulumi.StringInput `pulumi:"desktopVpcEndpoint"`
-	// The directory type.
+	// (String) The directory type.
 	DirectoryType pulumi.StringInput `pulumi:"directoryType"`
-	// The address of DNSAddress.
+	// (List) The address of DNSAddress.
 	DnsAddresses pulumi.StringArrayInput `pulumi:"dnsAddresses"`
-	// The username of DNS.
+	// (String) The username of DNS.
 	DnsUserName pulumi.StringInput `pulumi:"dnsUserName"`
-	// The name of the domain.
+	// (String) The name of the domain.
 	DomainName pulumi.StringInput `pulumi:"domainName"`
-	// The domain password.
+	// (String) The domain password.
 	DomainPassword pulumi.StringInput `pulumi:"domainPassword"`
-	// The username of the domain.
+	// (String) The username of the domain.
 	DomainUserName pulumi.StringInput `pulumi:"domainUserName"`
-	// Whether to enable admin access.
+	// (Bool) Whether to enable admin access.
 	EnableAdminAccess pulumi.BoolInput `pulumi:"enableAdminAccess"`
-	// Whether to enable cross desktop access.
+	// (Bool) Whether to enable cross desktop access.
 	EnableCrossDesktopAccess pulumi.BoolInput `pulumi:"enableCrossDesktopAccess"`
-	// Whether enable internet access.
+	// (Bool) Whether enable internet access.
 	EnableInternetAccess pulumi.BoolInput `pulumi:"enableInternetAccess"`
-	// The ids of filesystem.
+	// (List) The ids of filesystem.
 	FileSystemIds pulumi.StringArrayInput `pulumi:"fileSystemIds"`
-	// The ID of the Ram Directory.
+	// (String) The ID of the Ram Directory.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The register log information.
 	Logs GetRamDirectoriesDirectoryLogArrayInput `pulumi:"logs"`
-	// Whether to enable MFA.
+	// (Bool) Whether to enable MFA.
 	MfaEnabled pulumi.BoolInput `pulumi:"mfaEnabled"`
-	// The ID of ram directory.
+	// (String) The ID of ram directory.
 	RamDirectoryId pulumi.StringInput `pulumi:"ramDirectoryId"`
-	// The name of directory.
+	// (String) The name of directory.
 	RamDirectoryName pulumi.StringInput `pulumi:"ramDirectoryName"`
-	// Whether to enable SSO.
+	// (Bool) Whether to enable SSO.
 	SsoEnabled pulumi.BoolInput `pulumi:"ssoEnabled"`
-	// The status of directory.
+	// The status of directory. Valid values: `REGISTERING`, `REGISTERED`, `DEREGISTERING`, `NEEDCONFIGTRUST`, `CONFIGTRUSTFAILED`, `DEREGISTERED`, `ERROR`, `CONFIGTRUSTING`, `NEEDCONFIGUSER`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The address of sub DNS.
+	// (List) The address of sub DNS.
 	SubDnsAddresses pulumi.StringArrayInput `pulumi:"subDnsAddresses"`
-	// The Name of the sub-domain.
+	// (String) The Name of the sub-domain.
 	SubDomainName pulumi.StringInput `pulumi:"subDomainName"`
-	// The trust password.
+	// (String) The trust password.
 	TrustPassword pulumi.StringInput `pulumi:"trustPassword"`
-	// The ID of the vpc.
+	// (String) The ID of the vpc.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
-	// List of vSwitch IDs in the directory.
+	// (List) List of vSwitch IDs in the directory.
 	VswitchIds pulumi.StringArrayInput `pulumi:"vswitchIds"`
 }
 
@@ -4118,77 +4677,77 @@ func (o GetRamDirectoriesDirectoryOutput) AdConnectors() GetRamDirectoriesDirect
 	return o.ApplyT(func(v GetRamDirectoriesDirectory) []GetRamDirectoriesDirectoryAdConnector { return v.AdConnectors }).(GetRamDirectoriesDirectoryAdConnectorArrayOutput)
 }
 
-// The CreateTime of resource.
+// (String) The CreateTime of resource.
 func (o GetRamDirectoriesDirectoryOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRamDirectoriesDirectory) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The id of the custom security group.
+// (String) The id of the custom security group.
 func (o GetRamDirectoriesDirectoryOutput) CustomSecurityGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRamDirectoriesDirectory) string { return v.CustomSecurityGroupId }).(pulumi.StringOutput)
 }
 
-// The desktop access type.
+// (String) The desktop access type.
 func (o GetRamDirectoriesDirectoryOutput) DesktopAccessType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRamDirectoriesDirectory) string { return v.DesktopAccessType }).(pulumi.StringOutput)
 }
 
-// The desktop vpc endpoint.
+// (String) The desktop vpc endpoint.
 func (o GetRamDirectoriesDirectoryOutput) DesktopVpcEndpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRamDirectoriesDirectory) string { return v.DesktopVpcEndpoint }).(pulumi.StringOutput)
 }
 
-// The directory type.
+// (String) The directory type.
 func (o GetRamDirectoriesDirectoryOutput) DirectoryType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRamDirectoriesDirectory) string { return v.DirectoryType }).(pulumi.StringOutput)
 }
 
-// The address of DNSAddress.
+// (List) The address of DNSAddress.
 func (o GetRamDirectoriesDirectoryOutput) DnsAddresses() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRamDirectoriesDirectory) []string { return v.DnsAddresses }).(pulumi.StringArrayOutput)
 }
 
-// The username of DNS.
+// (String) The username of DNS.
 func (o GetRamDirectoriesDirectoryOutput) DnsUserName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRamDirectoriesDirectory) string { return v.DnsUserName }).(pulumi.StringOutput)
 }
 
-// The name of the domain.
+// (String) The name of the domain.
 func (o GetRamDirectoriesDirectoryOutput) DomainName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRamDirectoriesDirectory) string { return v.DomainName }).(pulumi.StringOutput)
 }
 
-// The domain password.
+// (String) The domain password.
 func (o GetRamDirectoriesDirectoryOutput) DomainPassword() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRamDirectoriesDirectory) string { return v.DomainPassword }).(pulumi.StringOutput)
 }
 
-// The username of the domain.
+// (String) The username of the domain.
 func (o GetRamDirectoriesDirectoryOutput) DomainUserName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRamDirectoriesDirectory) string { return v.DomainUserName }).(pulumi.StringOutput)
 }
 
-// Whether to enable admin access.
+// (Bool) Whether to enable admin access.
 func (o GetRamDirectoriesDirectoryOutput) EnableAdminAccess() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetRamDirectoriesDirectory) bool { return v.EnableAdminAccess }).(pulumi.BoolOutput)
 }
 
-// Whether to enable cross desktop access.
+// (Bool) Whether to enable cross desktop access.
 func (o GetRamDirectoriesDirectoryOutput) EnableCrossDesktopAccess() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetRamDirectoriesDirectory) bool { return v.EnableCrossDesktopAccess }).(pulumi.BoolOutput)
 }
 
-// Whether enable internet access.
+// (Bool) Whether enable internet access.
 func (o GetRamDirectoriesDirectoryOutput) EnableInternetAccess() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetRamDirectoriesDirectory) bool { return v.EnableInternetAccess }).(pulumi.BoolOutput)
 }
 
-// The ids of filesystem.
+// (List) The ids of filesystem.
 func (o GetRamDirectoriesDirectoryOutput) FileSystemIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRamDirectoriesDirectory) []string { return v.FileSystemIds }).(pulumi.StringArrayOutput)
 }
 
-// The ID of the Ram Directory.
+// (String) The ID of the Ram Directory.
 func (o GetRamDirectoriesDirectoryOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRamDirectoriesDirectory) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -4198,52 +4757,52 @@ func (o GetRamDirectoriesDirectoryOutput) Logs() GetRamDirectoriesDirectoryLogAr
 	return o.ApplyT(func(v GetRamDirectoriesDirectory) []GetRamDirectoriesDirectoryLog { return v.Logs }).(GetRamDirectoriesDirectoryLogArrayOutput)
 }
 
-// Whether to enable MFA.
+// (Bool) Whether to enable MFA.
 func (o GetRamDirectoriesDirectoryOutput) MfaEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetRamDirectoriesDirectory) bool { return v.MfaEnabled }).(pulumi.BoolOutput)
 }
 
-// The ID of ram directory.
+// (String) The ID of ram directory.
 func (o GetRamDirectoriesDirectoryOutput) RamDirectoryId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRamDirectoriesDirectory) string { return v.RamDirectoryId }).(pulumi.StringOutput)
 }
 
-// The name of directory.
+// (String) The name of directory.
 func (o GetRamDirectoriesDirectoryOutput) RamDirectoryName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRamDirectoriesDirectory) string { return v.RamDirectoryName }).(pulumi.StringOutput)
 }
 
-// Whether to enable SSO.
+// (Bool) Whether to enable SSO.
 func (o GetRamDirectoriesDirectoryOutput) SsoEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetRamDirectoriesDirectory) bool { return v.SsoEnabled }).(pulumi.BoolOutput)
 }
 
-// The status of directory.
+// The status of directory. Valid values: `REGISTERING`, `REGISTERED`, `DEREGISTERING`, `NEEDCONFIGTRUST`, `CONFIGTRUSTFAILED`, `DEREGISTERED`, `ERROR`, `CONFIGTRUSTING`, `NEEDCONFIGUSER`.
 func (o GetRamDirectoriesDirectoryOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRamDirectoriesDirectory) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The address of sub DNS.
+// (List) The address of sub DNS.
 func (o GetRamDirectoriesDirectoryOutput) SubDnsAddresses() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRamDirectoriesDirectory) []string { return v.SubDnsAddresses }).(pulumi.StringArrayOutput)
 }
 
-// The Name of the sub-domain.
+// (String) The Name of the sub-domain.
 func (o GetRamDirectoriesDirectoryOutput) SubDomainName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRamDirectoriesDirectory) string { return v.SubDomainName }).(pulumi.StringOutput)
 }
 
-// The trust password.
+// (String) The trust password.
 func (o GetRamDirectoriesDirectoryOutput) TrustPassword() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRamDirectoriesDirectory) string { return v.TrustPassword }).(pulumi.StringOutput)
 }
 
-// The ID of the vpc.
+// (String) The ID of the vpc.
 func (o GetRamDirectoriesDirectoryOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRamDirectoriesDirectory) string { return v.VpcId }).(pulumi.StringOutput)
 }
 
-// List of vSwitch IDs in the directory.
+// (List) List of vSwitch IDs in the directory.
 func (o GetRamDirectoriesDirectoryOutput) VswitchIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRamDirectoriesDirectory) []string { return v.VswitchIds }).(pulumi.StringArrayOutput)
 }
@@ -4269,13 +4828,13 @@ func (o GetRamDirectoriesDirectoryArrayOutput) Index(i pulumi.IntInput) GetRamDi
 }
 
 type GetRamDirectoriesDirectoryAdConnector struct {
-	// The address of AD connector.
+	// (String) The address of AD connector.
 	AdConnectorAddress string `pulumi:"adConnectorAddress"`
-	// The status of connector.
+	// (String) The status of connector.
 	ConnectorStatus string `pulumi:"connectorStatus"`
-	// The ID of the network interface.
+	// (String) The ID of the network interface.
 	NetworkInterfaceId string `pulumi:"networkInterfaceId"`
-	// The ID of vSwitch.
+	// (String) The ID of vSwitch.
 	VswitchId string `pulumi:"vswitchId"`
 }
 
@@ -4291,13 +4850,13 @@ type GetRamDirectoriesDirectoryAdConnectorInput interface {
 }
 
 type GetRamDirectoriesDirectoryAdConnectorArgs struct {
-	// The address of AD connector.
+	// (String) The address of AD connector.
 	AdConnectorAddress pulumi.StringInput `pulumi:"adConnectorAddress"`
-	// The status of connector.
+	// (String) The status of connector.
 	ConnectorStatus pulumi.StringInput `pulumi:"connectorStatus"`
-	// The ID of the network interface.
+	// (String) The ID of the network interface.
 	NetworkInterfaceId pulumi.StringInput `pulumi:"networkInterfaceId"`
-	// The ID of vSwitch.
+	// (String) The ID of vSwitch.
 	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
 }
 
@@ -4352,22 +4911,22 @@ func (o GetRamDirectoriesDirectoryAdConnectorOutput) ToGetRamDirectoriesDirector
 	return o
 }
 
-// The address of AD connector.
+// (String) The address of AD connector.
 func (o GetRamDirectoriesDirectoryAdConnectorOutput) AdConnectorAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRamDirectoriesDirectoryAdConnector) string { return v.AdConnectorAddress }).(pulumi.StringOutput)
 }
 
-// The status of connector.
+// (String) The status of connector.
 func (o GetRamDirectoriesDirectoryAdConnectorOutput) ConnectorStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRamDirectoriesDirectoryAdConnector) string { return v.ConnectorStatus }).(pulumi.StringOutput)
 }
 
-// The ID of the network interface.
+// (String) The ID of the network interface.
 func (o GetRamDirectoriesDirectoryAdConnectorOutput) NetworkInterfaceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRamDirectoriesDirectoryAdConnector) string { return v.NetworkInterfaceId }).(pulumi.StringOutput)
 }
 
-// The ID of vSwitch.
+// (String) The ID of vSwitch.
 func (o GetRamDirectoriesDirectoryAdConnectorOutput) VswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRamDirectoriesDirectoryAdConnector) string { return v.VswitchId }).(pulumi.StringOutput)
 }
@@ -4393,13 +4952,13 @@ func (o GetRamDirectoriesDirectoryAdConnectorArrayOutput) Index(i pulumi.IntInpu
 }
 
 type GetRamDirectoriesDirectoryLog struct {
-	// The level of log.
+	// (String) The level of log.
 	Level string `pulumi:"level"`
-	// The message of log.
+	// (String) The message of log.
 	Message string `pulumi:"message"`
-	// The step of log.
+	// (String) The step of log.
 	Step string `pulumi:"step"`
-	// The time stamp of log.
+	// (String) The time stamp of log.
 	TimeStamp string `pulumi:"timeStamp"`
 }
 
@@ -4415,13 +4974,13 @@ type GetRamDirectoriesDirectoryLogInput interface {
 }
 
 type GetRamDirectoriesDirectoryLogArgs struct {
-	// The level of log.
+	// (String) The level of log.
 	Level pulumi.StringInput `pulumi:"level"`
-	// The message of log.
+	// (String) The message of log.
 	Message pulumi.StringInput `pulumi:"message"`
-	// The step of log.
+	// (String) The step of log.
 	Step pulumi.StringInput `pulumi:"step"`
-	// The time stamp of log.
+	// (String) The time stamp of log.
 	TimeStamp pulumi.StringInput `pulumi:"timeStamp"`
 }
 
@@ -4476,22 +5035,22 @@ func (o GetRamDirectoriesDirectoryLogOutput) ToGetRamDirectoriesDirectoryLogOutp
 	return o
 }
 
-// The level of log.
+// (String) The level of log.
 func (o GetRamDirectoriesDirectoryLogOutput) Level() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRamDirectoriesDirectoryLog) string { return v.Level }).(pulumi.StringOutput)
 }
 
-// The message of log.
+// (String) The message of log.
 func (o GetRamDirectoriesDirectoryLogOutput) Message() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRamDirectoriesDirectoryLog) string { return v.Message }).(pulumi.StringOutput)
 }
 
-// The step of log.
+// (String) The step of log.
 func (o GetRamDirectoriesDirectoryLogOutput) Step() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRamDirectoriesDirectoryLog) string { return v.Step }).(pulumi.StringOutput)
 }
 
-// The time stamp of log.
+// (String) The time stamp of log.
 func (o GetRamDirectoriesDirectoryLogOutput) TimeStamp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRamDirectoriesDirectoryLog) string { return v.TimeStamp }).(pulumi.StringOutput)
 }
@@ -4517,69 +5076,69 @@ func (o GetRamDirectoriesDirectoryLogArrayOutput) Index(i pulumi.IntInput) GetRa
 }
 
 type GetSimpleOfficeSitesSite struct {
-	// The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new datasource alicloud_ecd_network_packages.
+	// (Deprecated from 1.142.0, Int) The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new datasource `eds.getNetworkPackages`.
 	//
 	// Deprecated: Field 'bandwidth' has been deprecated from provider version 1.142.0.
 	Bandwidth int `pulumi:"bandwidth"`
-	// Cloud Enterprise Network Instance Id.
+	// (String) Cloud Enterprise Network Instance Id.
 	CenId string `pulumi:"cenId"`
-	// Workspace Corresponds to the Security Office Network of IPv4 Segment.
+	// (String) Workspace Corresponds to the Security Office Network of IPv4 Segment.
 	CidrBlock string `pulumi:"cidrBlock"`
-	// Workspace Creation Time.
+	// (String) Workspace Creation Time.
 	CreateTime string `pulumi:"createTime"`
-	// Security Group ID.
+	// (String) Security Group ID.
 	CustomSecurityGroupId string `pulumi:"customSecurityGroupId"`
-	// Connect to the Cloud Desktop Allows the Use of the Access Mode of. Possible Values: the Internet: Only Allows the Client to Public Cloud Desktop. Virtual Private Cloud (VPC): Only Allows in the Virtual Private Cloud (VPC) in the Client to Connect to the Cloud Desktop. Any: Not by Way of Limitation. Use Client to Connect to the Cloud Desktop When It Is Possible to Choose the Connection.
+	// (String) Connect to the Cloud Desktop Allows the Use of the Access Mode of. Possible Values: the Internet: Only Allows the Client to Public Cloud Desktop. Virtual Private Cloud (VPC): Only Allows in the Virtual Private Cloud (VPC) in the Client to Connect to the Cloud Desktop. Any: Not by Way of Limitation. Use Client to Connect to the Cloud Desktop When It Is Possible to Choose the Connection.
 	DesktopAccessType string `pulumi:"desktopAccessType"`
-	// The Desktop Vpc Endpoint.
+	// (String) The Desktop Vpc Endpoint.
 	DesktopVpcEndpoint string `pulumi:"desktopVpcEndpoint"`
-	// Enterprise Ad Corresponding DNS Address.
+	// (List) Enterprise Ad Corresponding DNS Address.
 	DnsAddresses []string `pulumi:"dnsAddresses"`
-	// Easy-to-Use DNS Name.
+	// (String) Easy-to-Use DNS Name.
 	DnsUserName string `pulumi:"dnsUserName"`
-	// Enterprise of Ad Domain Name.
+	// (String) Enterprise of Ad Domain Name.
 	DomainName string `pulumi:"domainName"`
-	// Domain of the User Who Will Administer This Target Application Password.
+	// (String) Domain of the User Who Will Administer This Target Application Password.
 	DomainPassword string `pulumi:"domainPassword"`
-	// The Domain Administrator's Username.
+	// (String) The Domain Administrator's Username.
 	DomainUserName string `pulumi:"domainUserName"`
-	// Whether to Use Cloud Desktop User Empowerment of Local Administrator Permissions.
+	// (Bool) Whether to Use Cloud Desktop User Empowerment of Local Administrator Permissions.
 	EnableAdminAccess bool `pulumi:"enableAdminAccess"`
-	// Enable Cross-Desktop Access.
+	// (Bool) Enable Cross-Desktop Access.
 	EnableCrossDesktopAccess bool `pulumi:"enableCrossDesktopAccess"`
-	// Whether the Open Internet Access Function.
+	// (Deprecated from 1.142.0, Bool) Whether the Open Internet Access Function.
 	//
 	// Deprecated: Field 'enable_internet_access' has been deprecated from provider version 1.142.0.
 	EnableInternetAccess bool `pulumi:"enableInternetAccess"`
-	// NAS File System ID.
+	// (List) NAS File System ID.
 	FileSystemIds []string `pulumi:"fileSystemIds"`
-	// The ID of the Simple Office Site.
+	// (String) The ID of the Simple Office Site.
 	Id string `pulumi:"id"`
-	// Whether to Enable Multi-Factor Authentication MFA.
+	// (Bool) Whether to Enable Multi-Factor Authentication MFA.
 	MfaEnabled bool `pulumi:"mfaEnabled"`
-	// Internet Access ID.
+	// (String) Internet Access ID.
 	NetworkPackageId string `pulumi:"networkPackageId"`
-	// The Workspace ID.
+	// (String) The Workspace ID.
 	OfficeSiteId string `pulumi:"officeSiteId"`
-	// Workspace Account System Type. Possible Values: Simple: Convenient Account. AD_CONNECTOR: Enterprise Ad Account.
+	// (String) Workspace Account System Type. Possible Values: Simple: Convenient Account. AD_CONNECTOR: Enterprise Ad Account.
 	OfficeSiteType string `pulumi:"officeSiteType"`
-	// The simple office site name.
+	// (String) The simple office site name.
 	SimpleOfficeSiteName string `pulumi:"simpleOfficeSiteName"`
-	// Whether to Enable Single Sign-on (SSO) for User-Based SSO.
+	// (Bool) Whether to Enable Single Sign-on (SSO) for User-Based SSO.
 	SsoEnabled bool `pulumi:"ssoEnabled"`
-	// Whether to Enable Single Sign-on (SSO) for User-Based SSO.
+	// (Bool) Whether to Enable Single Sign-on (SSO) for User-Based SSO.
 	SsoStatus bool `pulumi:"ssoStatus"`
-	// Workspace State. Possible Values: Registering: Registered in the Registered: Registered.
+	// Workspace State. Valid values: `REGISTERED`,`REGISTERING`.
 	Status string `pulumi:"status"`
-	// AD Subdomain of the DNS Address.
+	// (List) AD Subdomain of the DNS Address.
 	SubDnsAddresses []string `pulumi:"subDnsAddresses"`
-	// AD Domain DNS Name.
+	// (String) AD Domain DNS Name.
 	SubDomainName string `pulumi:"subDomainName"`
-	// AD Trust Password.
+	// (String) AD Trust Password.
 	TrustPassword string `pulumi:"trustPassword"`
-	// Security Office VPC ID.
+	// (String) Security Office VPC ID.
 	VpcId string `pulumi:"vpcId"`
-	// The vswitch ids.
+	// (List) The vswitch ids.
 	VswitchIds []string `pulumi:"vswitchIds"`
 }
 
@@ -4595,69 +5154,69 @@ type GetSimpleOfficeSitesSiteInput interface {
 }
 
 type GetSimpleOfficeSitesSiteArgs struct {
-	// The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new datasource alicloud_ecd_network_packages.
+	// (Deprecated from 1.142.0, Int) The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new datasource `eds.getNetworkPackages`.
 	//
 	// Deprecated: Field 'bandwidth' has been deprecated from provider version 1.142.0.
 	Bandwidth pulumi.IntInput `pulumi:"bandwidth"`
-	// Cloud Enterprise Network Instance Id.
+	// (String) Cloud Enterprise Network Instance Id.
 	CenId pulumi.StringInput `pulumi:"cenId"`
-	// Workspace Corresponds to the Security Office Network of IPv4 Segment.
+	// (String) Workspace Corresponds to the Security Office Network of IPv4 Segment.
 	CidrBlock pulumi.StringInput `pulumi:"cidrBlock"`
-	// Workspace Creation Time.
+	// (String) Workspace Creation Time.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// Security Group ID.
+	// (String) Security Group ID.
 	CustomSecurityGroupId pulumi.StringInput `pulumi:"customSecurityGroupId"`
-	// Connect to the Cloud Desktop Allows the Use of the Access Mode of. Possible Values: the Internet: Only Allows the Client to Public Cloud Desktop. Virtual Private Cloud (VPC): Only Allows in the Virtual Private Cloud (VPC) in the Client to Connect to the Cloud Desktop. Any: Not by Way of Limitation. Use Client to Connect to the Cloud Desktop When It Is Possible to Choose the Connection.
+	// (String) Connect to the Cloud Desktop Allows the Use of the Access Mode of. Possible Values: the Internet: Only Allows the Client to Public Cloud Desktop. Virtual Private Cloud (VPC): Only Allows in the Virtual Private Cloud (VPC) in the Client to Connect to the Cloud Desktop. Any: Not by Way of Limitation. Use Client to Connect to the Cloud Desktop When It Is Possible to Choose the Connection.
 	DesktopAccessType pulumi.StringInput `pulumi:"desktopAccessType"`
-	// The Desktop Vpc Endpoint.
+	// (String) The Desktop Vpc Endpoint.
 	DesktopVpcEndpoint pulumi.StringInput `pulumi:"desktopVpcEndpoint"`
-	// Enterprise Ad Corresponding DNS Address.
+	// (List) Enterprise Ad Corresponding DNS Address.
 	DnsAddresses pulumi.StringArrayInput `pulumi:"dnsAddresses"`
-	// Easy-to-Use DNS Name.
+	// (String) Easy-to-Use DNS Name.
 	DnsUserName pulumi.StringInput `pulumi:"dnsUserName"`
-	// Enterprise of Ad Domain Name.
+	// (String) Enterprise of Ad Domain Name.
 	DomainName pulumi.StringInput `pulumi:"domainName"`
-	// Domain of the User Who Will Administer This Target Application Password.
+	// (String) Domain of the User Who Will Administer This Target Application Password.
 	DomainPassword pulumi.StringInput `pulumi:"domainPassword"`
-	// The Domain Administrator's Username.
+	// (String) The Domain Administrator's Username.
 	DomainUserName pulumi.StringInput `pulumi:"domainUserName"`
-	// Whether to Use Cloud Desktop User Empowerment of Local Administrator Permissions.
+	// (Bool) Whether to Use Cloud Desktop User Empowerment of Local Administrator Permissions.
 	EnableAdminAccess pulumi.BoolInput `pulumi:"enableAdminAccess"`
-	// Enable Cross-Desktop Access.
+	// (Bool) Enable Cross-Desktop Access.
 	EnableCrossDesktopAccess pulumi.BoolInput `pulumi:"enableCrossDesktopAccess"`
-	// Whether the Open Internet Access Function.
+	// (Deprecated from 1.142.0, Bool) Whether the Open Internet Access Function.
 	//
 	// Deprecated: Field 'enable_internet_access' has been deprecated from provider version 1.142.0.
 	EnableInternetAccess pulumi.BoolInput `pulumi:"enableInternetAccess"`
-	// NAS File System ID.
+	// (List) NAS File System ID.
 	FileSystemIds pulumi.StringArrayInput `pulumi:"fileSystemIds"`
-	// The ID of the Simple Office Site.
+	// (String) The ID of the Simple Office Site.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Whether to Enable Multi-Factor Authentication MFA.
+	// (Bool) Whether to Enable Multi-Factor Authentication MFA.
 	MfaEnabled pulumi.BoolInput `pulumi:"mfaEnabled"`
-	// Internet Access ID.
+	// (String) Internet Access ID.
 	NetworkPackageId pulumi.StringInput `pulumi:"networkPackageId"`
-	// The Workspace ID.
+	// (String) The Workspace ID.
 	OfficeSiteId pulumi.StringInput `pulumi:"officeSiteId"`
-	// Workspace Account System Type. Possible Values: Simple: Convenient Account. AD_CONNECTOR: Enterprise Ad Account.
+	// (String) Workspace Account System Type. Possible Values: Simple: Convenient Account. AD_CONNECTOR: Enterprise Ad Account.
 	OfficeSiteType pulumi.StringInput `pulumi:"officeSiteType"`
-	// The simple office site name.
+	// (String) The simple office site name.
 	SimpleOfficeSiteName pulumi.StringInput `pulumi:"simpleOfficeSiteName"`
-	// Whether to Enable Single Sign-on (SSO) for User-Based SSO.
+	// (Bool) Whether to Enable Single Sign-on (SSO) for User-Based SSO.
 	SsoEnabled pulumi.BoolInput `pulumi:"ssoEnabled"`
-	// Whether to Enable Single Sign-on (SSO) for User-Based SSO.
+	// (Bool) Whether to Enable Single Sign-on (SSO) for User-Based SSO.
 	SsoStatus pulumi.BoolInput `pulumi:"ssoStatus"`
-	// Workspace State. Possible Values: Registering: Registered in the Registered: Registered.
+	// Workspace State. Valid values: `REGISTERED`,`REGISTERING`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// AD Subdomain of the DNS Address.
+	// (List) AD Subdomain of the DNS Address.
 	SubDnsAddresses pulumi.StringArrayInput `pulumi:"subDnsAddresses"`
-	// AD Domain DNS Name.
+	// (String) AD Domain DNS Name.
 	SubDomainName pulumi.StringInput `pulumi:"subDomainName"`
-	// AD Trust Password.
+	// (String) AD Trust Password.
 	TrustPassword pulumi.StringInput `pulumi:"trustPassword"`
-	// Security Office VPC ID.
+	// (String) Security Office VPC ID.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
-	// The vswitch ids.
+	// (List) The vswitch ids.
 	VswitchIds pulumi.StringArrayInput `pulumi:"vswitchIds"`
 }
 
@@ -4712,156 +5271,156 @@ func (o GetSimpleOfficeSitesSiteOutput) ToGetSimpleOfficeSitesSiteOutputWithCont
 	return o
 }
 
-// The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new datasource alicloud_ecd_network_packages.
+// (Deprecated from 1.142.0, Int) The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new datasource `eds.getNetworkPackages`.
 //
 // Deprecated: Field 'bandwidth' has been deprecated from provider version 1.142.0.
 func (o GetSimpleOfficeSitesSiteOutput) Bandwidth() pulumi.IntOutput {
 	return o.ApplyT(func(v GetSimpleOfficeSitesSite) int { return v.Bandwidth }).(pulumi.IntOutput)
 }
 
-// Cloud Enterprise Network Instance Id.
+// (String) Cloud Enterprise Network Instance Id.
 func (o GetSimpleOfficeSitesSiteOutput) CenId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSimpleOfficeSitesSite) string { return v.CenId }).(pulumi.StringOutput)
 }
 
-// Workspace Corresponds to the Security Office Network of IPv4 Segment.
+// (String) Workspace Corresponds to the Security Office Network of IPv4 Segment.
 func (o GetSimpleOfficeSitesSiteOutput) CidrBlock() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSimpleOfficeSitesSite) string { return v.CidrBlock }).(pulumi.StringOutput)
 }
 
-// Workspace Creation Time.
+// (String) Workspace Creation Time.
 func (o GetSimpleOfficeSitesSiteOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSimpleOfficeSitesSite) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// Security Group ID.
+// (String) Security Group ID.
 func (o GetSimpleOfficeSitesSiteOutput) CustomSecurityGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSimpleOfficeSitesSite) string { return v.CustomSecurityGroupId }).(pulumi.StringOutput)
 }
 
-// Connect to the Cloud Desktop Allows the Use of the Access Mode of. Possible Values: the Internet: Only Allows the Client to Public Cloud Desktop. Virtual Private Cloud (VPC): Only Allows in the Virtual Private Cloud (VPC) in the Client to Connect to the Cloud Desktop. Any: Not by Way of Limitation. Use Client to Connect to the Cloud Desktop When It Is Possible to Choose the Connection.
+// (String) Connect to the Cloud Desktop Allows the Use of the Access Mode of. Possible Values: the Internet: Only Allows the Client to Public Cloud Desktop. Virtual Private Cloud (VPC): Only Allows in the Virtual Private Cloud (VPC) in the Client to Connect to the Cloud Desktop. Any: Not by Way of Limitation. Use Client to Connect to the Cloud Desktop When It Is Possible to Choose the Connection.
 func (o GetSimpleOfficeSitesSiteOutput) DesktopAccessType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSimpleOfficeSitesSite) string { return v.DesktopAccessType }).(pulumi.StringOutput)
 }
 
-// The Desktop Vpc Endpoint.
+// (String) The Desktop Vpc Endpoint.
 func (o GetSimpleOfficeSitesSiteOutput) DesktopVpcEndpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSimpleOfficeSitesSite) string { return v.DesktopVpcEndpoint }).(pulumi.StringOutput)
 }
 
-// Enterprise Ad Corresponding DNS Address.
+// (List) Enterprise Ad Corresponding DNS Address.
 func (o GetSimpleOfficeSitesSiteOutput) DnsAddresses() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetSimpleOfficeSitesSite) []string { return v.DnsAddresses }).(pulumi.StringArrayOutput)
 }
 
-// Easy-to-Use DNS Name.
+// (String) Easy-to-Use DNS Name.
 func (o GetSimpleOfficeSitesSiteOutput) DnsUserName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSimpleOfficeSitesSite) string { return v.DnsUserName }).(pulumi.StringOutput)
 }
 
-// Enterprise of Ad Domain Name.
+// (String) Enterprise of Ad Domain Name.
 func (o GetSimpleOfficeSitesSiteOutput) DomainName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSimpleOfficeSitesSite) string { return v.DomainName }).(pulumi.StringOutput)
 }
 
-// Domain of the User Who Will Administer This Target Application Password.
+// (String) Domain of the User Who Will Administer This Target Application Password.
 func (o GetSimpleOfficeSitesSiteOutput) DomainPassword() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSimpleOfficeSitesSite) string { return v.DomainPassword }).(pulumi.StringOutput)
 }
 
-// The Domain Administrator's Username.
+// (String) The Domain Administrator's Username.
 func (o GetSimpleOfficeSitesSiteOutput) DomainUserName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSimpleOfficeSitesSite) string { return v.DomainUserName }).(pulumi.StringOutput)
 }
 
-// Whether to Use Cloud Desktop User Empowerment of Local Administrator Permissions.
+// (Bool) Whether to Use Cloud Desktop User Empowerment of Local Administrator Permissions.
 func (o GetSimpleOfficeSitesSiteOutput) EnableAdminAccess() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetSimpleOfficeSitesSite) bool { return v.EnableAdminAccess }).(pulumi.BoolOutput)
 }
 
-// Enable Cross-Desktop Access.
+// (Bool) Enable Cross-Desktop Access.
 func (o GetSimpleOfficeSitesSiteOutput) EnableCrossDesktopAccess() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetSimpleOfficeSitesSite) bool { return v.EnableCrossDesktopAccess }).(pulumi.BoolOutput)
 }
 
-// Whether the Open Internet Access Function.
+// (Deprecated from 1.142.0, Bool) Whether the Open Internet Access Function.
 //
 // Deprecated: Field 'enable_internet_access' has been deprecated from provider version 1.142.0.
 func (o GetSimpleOfficeSitesSiteOutput) EnableInternetAccess() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetSimpleOfficeSitesSite) bool { return v.EnableInternetAccess }).(pulumi.BoolOutput)
 }
 
-// NAS File System ID.
+// (List) NAS File System ID.
 func (o GetSimpleOfficeSitesSiteOutput) FileSystemIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetSimpleOfficeSitesSite) []string { return v.FileSystemIds }).(pulumi.StringArrayOutput)
 }
 
-// The ID of the Simple Office Site.
+// (String) The ID of the Simple Office Site.
 func (o GetSimpleOfficeSitesSiteOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSimpleOfficeSitesSite) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Whether to Enable Multi-Factor Authentication MFA.
+// (Bool) Whether to Enable Multi-Factor Authentication MFA.
 func (o GetSimpleOfficeSitesSiteOutput) MfaEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetSimpleOfficeSitesSite) bool { return v.MfaEnabled }).(pulumi.BoolOutput)
 }
 
-// Internet Access ID.
+// (String) Internet Access ID.
 func (o GetSimpleOfficeSitesSiteOutput) NetworkPackageId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSimpleOfficeSitesSite) string { return v.NetworkPackageId }).(pulumi.StringOutput)
 }
 
-// The Workspace ID.
+// (String) The Workspace ID.
 func (o GetSimpleOfficeSitesSiteOutput) OfficeSiteId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSimpleOfficeSitesSite) string { return v.OfficeSiteId }).(pulumi.StringOutput)
 }
 
-// Workspace Account System Type. Possible Values: Simple: Convenient Account. AD_CONNECTOR: Enterprise Ad Account.
+// (String) Workspace Account System Type. Possible Values: Simple: Convenient Account. AD_CONNECTOR: Enterprise Ad Account.
 func (o GetSimpleOfficeSitesSiteOutput) OfficeSiteType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSimpleOfficeSitesSite) string { return v.OfficeSiteType }).(pulumi.StringOutput)
 }
 
-// The simple office site name.
+// (String) The simple office site name.
 func (o GetSimpleOfficeSitesSiteOutput) SimpleOfficeSiteName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSimpleOfficeSitesSite) string { return v.SimpleOfficeSiteName }).(pulumi.StringOutput)
 }
 
-// Whether to Enable Single Sign-on (SSO) for User-Based SSO.
+// (Bool) Whether to Enable Single Sign-on (SSO) for User-Based SSO.
 func (o GetSimpleOfficeSitesSiteOutput) SsoEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetSimpleOfficeSitesSite) bool { return v.SsoEnabled }).(pulumi.BoolOutput)
 }
 
-// Whether to Enable Single Sign-on (SSO) for User-Based SSO.
+// (Bool) Whether to Enable Single Sign-on (SSO) for User-Based SSO.
 func (o GetSimpleOfficeSitesSiteOutput) SsoStatus() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetSimpleOfficeSitesSite) bool { return v.SsoStatus }).(pulumi.BoolOutput)
 }
 
-// Workspace State. Possible Values: Registering: Registered in the Registered: Registered.
+// Workspace State. Valid values: `REGISTERED`,`REGISTERING`.
 func (o GetSimpleOfficeSitesSiteOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSimpleOfficeSitesSite) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// AD Subdomain of the DNS Address.
+// (List) AD Subdomain of the DNS Address.
 func (o GetSimpleOfficeSitesSiteOutput) SubDnsAddresses() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetSimpleOfficeSitesSite) []string { return v.SubDnsAddresses }).(pulumi.StringArrayOutput)
 }
 
-// AD Domain DNS Name.
+// (String) AD Domain DNS Name.
 func (o GetSimpleOfficeSitesSiteOutput) SubDomainName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSimpleOfficeSitesSite) string { return v.SubDomainName }).(pulumi.StringOutput)
 }
 
-// AD Trust Password.
+// (String) AD Trust Password.
 func (o GetSimpleOfficeSitesSiteOutput) TrustPassword() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSimpleOfficeSitesSite) string { return v.TrustPassword }).(pulumi.StringOutput)
 }
 
-// Security Office VPC ID.
+// (String) Security Office VPC ID.
 func (o GetSimpleOfficeSitesSiteOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSimpleOfficeSitesSite) string { return v.VpcId }).(pulumi.StringOutput)
 }
 
-// The vswitch ids.
+// (List) The vswitch ids.
 func (o GetSimpleOfficeSitesSiteOutput) VswitchIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetSimpleOfficeSitesSite) []string { return v.VswitchIds }).(pulumi.StringArrayOutput)
 }
@@ -4887,29 +5446,29 @@ func (o GetSimpleOfficeSitesSiteArrayOutput) Index(i pulumi.IntInput) GetSimpleO
 }
 
 type GetSnapshotsSnapshot struct {
-	// The time when the snapshot was created.
+	// (String) The time when the snapshot was created.
 	CreateTime string `pulumi:"createTime"`
-	// The description of the snapshot.
+	// (String) The description of the snapshot.
 	Description string `pulumi:"description"`
-	// The ID of the cloud desktop to which the snapshot belongs.
+	// The ID of the Desktop.
 	DesktopId string `pulumi:"desktopId"`
-	// The ID of the Snapshot.
+	// (String) The ID of the Snapshot.
 	Id string `pulumi:"id"`
-	// The progress of creating the snapshot.
+	// (String) The progress of creating the snapshot.
 	Progress string `pulumi:"progress"`
-	// The remaining time that is required to create the snapshot. Unit: seconds.
+	// (Int) The remaining time that is required to create the snapshot. Unit: seconds.
 	RemainTime int `pulumi:"remainTime"`
-	// The ID of the snapshot.
+	// The ID of the Snapshot.
 	SnapshotId string `pulumi:"snapshotId"`
-	// The name of the snapshot.
+	// (String) The name of the snapshot.
 	SnapshotName string `pulumi:"snapshotName"`
-	// The type of the snapshot.
+	// (String) The type of the snapshot.
 	SnapshotType string `pulumi:"snapshotType"`
-	// The capacity of the source disk. Unit: GiB.
+	// (String) The capacity of the source disk. Unit: GiB.
 	SourceDiskSize string `pulumi:"sourceDiskSize"`
-	// The type of the source disk.
+	// (String) The type of the source disk.
 	SourceDiskType string `pulumi:"sourceDiskType"`
-	// The status of the snapshot.
+	// (String) The status of the snapshot.
 	Status string `pulumi:"status"`
 }
 
@@ -4925,29 +5484,29 @@ type GetSnapshotsSnapshotInput interface {
 }
 
 type GetSnapshotsSnapshotArgs struct {
-	// The time when the snapshot was created.
+	// (String) The time when the snapshot was created.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The description of the snapshot.
+	// (String) The description of the snapshot.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the cloud desktop to which the snapshot belongs.
+	// The ID of the Desktop.
 	DesktopId pulumi.StringInput `pulumi:"desktopId"`
-	// The ID of the Snapshot.
+	// (String) The ID of the Snapshot.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The progress of creating the snapshot.
+	// (String) The progress of creating the snapshot.
 	Progress pulumi.StringInput `pulumi:"progress"`
-	// The remaining time that is required to create the snapshot. Unit: seconds.
+	// (Int) The remaining time that is required to create the snapshot. Unit: seconds.
 	RemainTime pulumi.IntInput `pulumi:"remainTime"`
-	// The ID of the snapshot.
+	// The ID of the Snapshot.
 	SnapshotId pulumi.StringInput `pulumi:"snapshotId"`
-	// The name of the snapshot.
+	// (String) The name of the snapshot.
 	SnapshotName pulumi.StringInput `pulumi:"snapshotName"`
-	// The type of the snapshot.
+	// (String) The type of the snapshot.
 	SnapshotType pulumi.StringInput `pulumi:"snapshotType"`
-	// The capacity of the source disk. Unit: GiB.
+	// (String) The capacity of the source disk. Unit: GiB.
 	SourceDiskSize pulumi.StringInput `pulumi:"sourceDiskSize"`
-	// The type of the source disk.
+	// (String) The type of the source disk.
 	SourceDiskType pulumi.StringInput `pulumi:"sourceDiskType"`
-	// The status of the snapshot.
+	// (String) The status of the snapshot.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -5002,62 +5561,62 @@ func (o GetSnapshotsSnapshotOutput) ToGetSnapshotsSnapshotOutputWithContext(ctx 
 	return o
 }
 
-// The time when the snapshot was created.
+// (String) The time when the snapshot was created.
 func (o GetSnapshotsSnapshotOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The description of the snapshot.
+// (String) The description of the snapshot.
 func (o GetSnapshotsSnapshotOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the cloud desktop to which the snapshot belongs.
+// The ID of the Desktop.
 func (o GetSnapshotsSnapshotOutput) DesktopId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.DesktopId }).(pulumi.StringOutput)
 }
 
-// The ID of the Snapshot.
+// (String) The ID of the Snapshot.
 func (o GetSnapshotsSnapshotOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The progress of creating the snapshot.
+// (String) The progress of creating the snapshot.
 func (o GetSnapshotsSnapshotOutput) Progress() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.Progress }).(pulumi.StringOutput)
 }
 
-// The remaining time that is required to create the snapshot. Unit: seconds.
+// (Int) The remaining time that is required to create the snapshot. Unit: seconds.
 func (o GetSnapshotsSnapshotOutput) RemainTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) int { return v.RemainTime }).(pulumi.IntOutput)
 }
 
-// The ID of the snapshot.
+// The ID of the Snapshot.
 func (o GetSnapshotsSnapshotOutput) SnapshotId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.SnapshotId }).(pulumi.StringOutput)
 }
 
-// The name of the snapshot.
+// (String) The name of the snapshot.
 func (o GetSnapshotsSnapshotOutput) SnapshotName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.SnapshotName }).(pulumi.StringOutput)
 }
 
-// The type of the snapshot.
+// (String) The type of the snapshot.
 func (o GetSnapshotsSnapshotOutput) SnapshotType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.SnapshotType }).(pulumi.StringOutput)
 }
 
-// The capacity of the source disk. Unit: GiB.
+// (String) The capacity of the source disk. Unit: GiB.
 func (o GetSnapshotsSnapshotOutput) SourceDiskSize() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.SourceDiskSize }).(pulumi.StringOutput)
 }
 
-// The type of the source disk.
+// (String) The type of the source disk.
 func (o GetSnapshotsSnapshotOutput) SourceDiskType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.SourceDiskType }).(pulumi.StringOutput)
 }
 
-// The status of the snapshot.
+// (String) The status of the snapshot.
 func (o GetSnapshotsSnapshotOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -5083,15 +5642,15 @@ func (o GetSnapshotsSnapshotArrayOutput) Index(i pulumi.IntInput) GetSnapshotsSn
 }
 
 type GetUsersUser struct {
-	// The email of the user email.
+	// (String) The email of the user email.
 	Email string `pulumi:"email"`
-	// The Username. The custom setting is composed of lowercase letters, numbers and underscores, and the length is 3~24 characters.
+	// (String) The Username. The custom setting is composed of lowercase letters, numbers and underscores, and the length is 3~24 characters.
 	EndUserId string `pulumi:"endUserId"`
-	// The ID of the user id.
+	// (String) The ID of the user id.
 	Id string `pulumi:"id"`
-	// The phone of the mobile phone number.
+	// (String) The phone of the mobile phone number.
 	Phone string `pulumi:"phone"`
-	// The status of the resource.
+	// The status of the resource. Valid values: `Unlocked`, `Locked`.
 	Status string `pulumi:"status"`
 }
 
@@ -5107,15 +5666,15 @@ type GetUsersUserInput interface {
 }
 
 type GetUsersUserArgs struct {
-	// The email of the user email.
+	// (String) The email of the user email.
 	Email pulumi.StringInput `pulumi:"email"`
-	// The Username. The custom setting is composed of lowercase letters, numbers and underscores, and the length is 3~24 characters.
+	// (String) The Username. The custom setting is composed of lowercase letters, numbers and underscores, and the length is 3~24 characters.
 	EndUserId pulumi.StringInput `pulumi:"endUserId"`
-	// The ID of the user id.
+	// (String) The ID of the user id.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The phone of the mobile phone number.
+	// (String) The phone of the mobile phone number.
 	Phone pulumi.StringInput `pulumi:"phone"`
-	// The status of the resource.
+	// The status of the resource. Valid values: `Unlocked`, `Locked`.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -5170,27 +5729,27 @@ func (o GetUsersUserOutput) ToGetUsersUserOutputWithContext(ctx context.Context)
 	return o
 }
 
-// The email of the user email.
+// (String) The email of the user email.
 func (o GetUsersUserOutput) Email() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUsersUser) string { return v.Email }).(pulumi.StringOutput)
 }
 
-// The Username. The custom setting is composed of lowercase letters, numbers and underscores, and the length is 3~24 characters.
+// (String) The Username. The custom setting is composed of lowercase letters, numbers and underscores, and the length is 3~24 characters.
 func (o GetUsersUserOutput) EndUserId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUsersUser) string { return v.EndUserId }).(pulumi.StringOutput)
 }
 
-// The ID of the user id.
+// (String) The ID of the user id.
 func (o GetUsersUserOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUsersUser) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The phone of the mobile phone number.
+// (String) The phone of the mobile phone number.
 func (o GetUsersUserOutput) Phone() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUsersUser) string { return v.Phone }).(pulumi.StringOutput)
 }
 
-// The status of the resource.
+// The status of the resource. Valid values: `Unlocked`, `Locked`.
 func (o GetUsersUserOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUsersUser) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -5216,7 +5775,7 @@ func (o GetUsersUserArrayOutput) Index(i pulumi.IntInput) GetUsersUserOutput {
 }
 
 type GetZonesZone struct {
-	// String to filter results by zone id.
+	// (String) String to filter results by zone id.
 	ZoneId string `pulumi:"zoneId"`
 }
 
@@ -5232,7 +5791,7 @@ type GetZonesZoneInput interface {
 }
 
 type GetZonesZoneArgs struct {
-	// String to filter results by zone id.
+	// (String) String to filter results by zone id.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
 }
 
@@ -5287,7 +5846,7 @@ func (o GetZonesZoneOutput) ToGetZonesZoneOutputWithContext(ctx context.Context)
 	return o
 }
 
-// String to filter results by zone id.
+// (String) String to filter results by zone id.
 func (o GetZonesZoneOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZonesZone) string { return v.ZoneId }).(pulumi.StringOutput)
 }
@@ -5315,10 +5874,16 @@ func (o GetZonesZoneArrayOutput) Index(i pulumi.IntInput) GetZonesZoneOutput {
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*CustomPropertyPropertyValueInput)(nil)).Elem(), CustomPropertyPropertyValueArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CustomPropertyPropertyValueArrayInput)(nil)).Elem(), CustomPropertyPropertyValueArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DesktopDesktopTimerInput)(nil)).Elem(), DesktopDesktopTimerArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DesktopDesktopTimerArrayInput)(nil)).Elem(), DesktopDesktopTimerArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*EcdPolicyGroupAuthorizeAccessPolicyRuleInput)(nil)).Elem(), EcdPolicyGroupAuthorizeAccessPolicyRuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*EcdPolicyGroupAuthorizeAccessPolicyRuleArrayInput)(nil)).Elem(), EcdPolicyGroupAuthorizeAccessPolicyRuleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*EcdPolicyGroupAuthorizeSecurityPolicyRuleInput)(nil)).Elem(), EcdPolicyGroupAuthorizeSecurityPolicyRuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*EcdPolicyGroupAuthorizeSecurityPolicyRuleArrayInput)(nil)).Elem(), EcdPolicyGroupAuthorizeSecurityPolicyRuleArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EcdPolicyGroupClientTypeInput)(nil)).Elem(), EcdPolicyGroupClientTypeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EcdPolicyGroupClientTypeArrayInput)(nil)).Elem(), EcdPolicyGroupClientTypeArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EcdPolicyGroupDomainResolveRuleInput)(nil)).Elem(), EcdPolicyGroupDomainResolveRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EcdPolicyGroupDomainResolveRuleArrayInput)(nil)).Elem(), EcdPolicyGroupDomainResolveRuleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAdConnectorDirectoriesDirectoryInput)(nil)).Elem(), GetAdConnectorDirectoriesDirectoryArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAdConnectorDirectoriesDirectoryArrayInput)(nil)).Elem(), GetAdConnectorDirectoriesDirectoryArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAdConnectorDirectoriesDirectoryAdConnectorInput)(nil)).Elem(), GetAdConnectorDirectoriesDirectoryAdConnectorArgs{})
@@ -5347,6 +5912,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDesktopTypesTypeArrayInput)(nil)).Elem(), GetDesktopTypesTypeArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDesktopsDesktopInput)(nil)).Elem(), GetDesktopsDesktopArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDesktopsDesktopArrayInput)(nil)).Elem(), GetDesktopsDesktopArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDesktopsDesktopDiskInput)(nil)).Elem(), GetDesktopsDesktopDiskArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDesktopsDesktopDiskArrayInput)(nil)).Elem(), GetDesktopsDesktopDiskArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetImagesImageInput)(nil)).Elem(), GetImagesImageArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetImagesImageArrayInput)(nil)).Elem(), GetImagesImageArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetNasFileSystemsSystemInput)(nil)).Elem(), GetNasFileSystemsSystemArgs{})
@@ -5375,10 +5942,16 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetZonesZoneArrayInput)(nil)).Elem(), GetZonesZoneArray{})
 	pulumi.RegisterOutputType(CustomPropertyPropertyValueOutput{})
 	pulumi.RegisterOutputType(CustomPropertyPropertyValueArrayOutput{})
+	pulumi.RegisterOutputType(DesktopDesktopTimerOutput{})
+	pulumi.RegisterOutputType(DesktopDesktopTimerArrayOutput{})
 	pulumi.RegisterOutputType(EcdPolicyGroupAuthorizeAccessPolicyRuleOutput{})
 	pulumi.RegisterOutputType(EcdPolicyGroupAuthorizeAccessPolicyRuleArrayOutput{})
 	pulumi.RegisterOutputType(EcdPolicyGroupAuthorizeSecurityPolicyRuleOutput{})
 	pulumi.RegisterOutputType(EcdPolicyGroupAuthorizeSecurityPolicyRuleArrayOutput{})
+	pulumi.RegisterOutputType(EcdPolicyGroupClientTypeOutput{})
+	pulumi.RegisterOutputType(EcdPolicyGroupClientTypeArrayOutput{})
+	pulumi.RegisterOutputType(EcdPolicyGroupDomainResolveRuleOutput{})
+	pulumi.RegisterOutputType(EcdPolicyGroupDomainResolveRuleArrayOutput{})
 	pulumi.RegisterOutputType(GetAdConnectorDirectoriesDirectoryOutput{})
 	pulumi.RegisterOutputType(GetAdConnectorDirectoriesDirectoryArrayOutput{})
 	pulumi.RegisterOutputType(GetAdConnectorDirectoriesDirectoryAdConnectorOutput{})
@@ -5407,6 +5980,8 @@ func init() {
 	pulumi.RegisterOutputType(GetDesktopTypesTypeArrayOutput{})
 	pulumi.RegisterOutputType(GetDesktopsDesktopOutput{})
 	pulumi.RegisterOutputType(GetDesktopsDesktopArrayOutput{})
+	pulumi.RegisterOutputType(GetDesktopsDesktopDiskOutput{})
+	pulumi.RegisterOutputType(GetDesktopsDesktopDiskArrayOutput{})
 	pulumi.RegisterOutputType(GetImagesImageOutput{})
 	pulumi.RegisterOutputType(GetImagesImageArrayOutput{})
 	pulumi.RegisterOutputType(GetNasFileSystemsSystemOutput{})

@@ -88,7 +88,7 @@ class _TransitRouterRouteTablePropagationState:
         :param pulumi.Input[_builtins.bool] dry_run: The dry run.
                
                > **NOTE:** The Zone of CEN has MasterZone and SlaveZone, first zone_id of zone_mapping need be MasterZone. We have a API to describeZones[API](https://help.aliyun.com/document_detail/261356.html)
-        :param pulumi.Input[_builtins.str] status: The associating status of the network.
+        :param pulumi.Input[_builtins.str] status: (String) The associating status of the network.
         :param pulumi.Input[_builtins.str] transit_router_attachment_id: The ID the transit router attachment.
         :param pulumi.Input[_builtins.str] transit_router_route_table_id: The ID of the transit router route table.
         """
@@ -119,7 +119,7 @@ class _TransitRouterRouteTablePropagationState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The associating status of the network.
+        (String) The associating status of the network.
         """
         return pulumi.get(self, "status")
 
@@ -227,10 +227,10 @@ class TransitRouterRouteTablePropagation(pulumi.CustomResource):
 
         ## Import
 
-        CEN transit router route table propagation can be imported using the id, e.g.
+        CEN transit router route table propagation can be imported using the id, which consists of transit_router_attachment_id and transit_router_route_table_id, e.g.
 
         ```sh
-        $ pulumi import alicloud:cen/transitRouterRouteTablePropagation:TransitRouterRouteTablePropagation default tr-********:tr-attach-********
+        $ pulumi import alicloud:cen/transitRouterRouteTablePropagation:TransitRouterRouteTablePropagation default <transit_router_attachment_id>:<transit_router_route_table_id>
         ```
 
 
@@ -313,10 +313,10 @@ class TransitRouterRouteTablePropagation(pulumi.CustomResource):
 
         ## Import
 
-        CEN transit router route table propagation can be imported using the id, e.g.
+        CEN transit router route table propagation can be imported using the id, which consists of transit_router_attachment_id and transit_router_route_table_id, e.g.
 
         ```sh
-        $ pulumi import alicloud:cen/transitRouterRouteTablePropagation:TransitRouterRouteTablePropagation default tr-********:tr-attach-********
+        $ pulumi import alicloud:cen/transitRouterRouteTablePropagation:TransitRouterRouteTablePropagation default <transit_router_attachment_id>:<transit_router_route_table_id>
         ```
 
 
@@ -379,7 +379,7 @@ class TransitRouterRouteTablePropagation(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] dry_run: The dry run.
                
                > **NOTE:** The Zone of CEN has MasterZone and SlaveZone, first zone_id of zone_mapping need be MasterZone. We have a API to describeZones[API](https://help.aliyun.com/document_detail/261356.html)
-        :param pulumi.Input[_builtins.str] status: The associating status of the network.
+        :param pulumi.Input[_builtins.str] status: (String) The associating status of the network.
         :param pulumi.Input[_builtins.str] transit_router_attachment_id: The ID the transit router attachment.
         :param pulumi.Input[_builtins.str] transit_router_route_table_id: The ID of the transit router route table.
         """
@@ -421,7 +421,7 @@ class TransitRouterRouteTablePropagation(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The associating status of the network.
+        (String) The associating status of the network.
         """
         return pulumi.get(self, "status")
 

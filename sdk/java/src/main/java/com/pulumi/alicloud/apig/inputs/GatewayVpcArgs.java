@@ -17,14 +17,14 @@ public final class GatewayVpcArgs extends com.pulumi.resources.ResourceArgs {
     public static final GatewayVpcArgs Empty = new GatewayVpcArgs();
 
     /**
-     * The name of the availability zone for the gateway.
+     * (String) The name of the availability zone for the gateway.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return The name of the availability zone for the gateway.
+     * @return (String) The name of the availability zone for the gateway.
      * 
      */
     public Optional<Output<String>> name() {
@@ -72,7 +72,7 @@ public final class GatewayVpcArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The name of the availability zone for the gateway.
+         * @param name (String) The name of the availability zone for the gateway.
          * 
          * @return builder
          * 
@@ -83,7 +83,7 @@ public final class GatewayVpcArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The name of the availability zone for the gateway.
+         * @param name (String) The name of the availability zone for the gateway.
          * 
          * @return builder
          * 

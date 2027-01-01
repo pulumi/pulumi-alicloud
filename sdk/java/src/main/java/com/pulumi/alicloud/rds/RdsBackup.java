@@ -36,6 +36,12 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
+ * import com.pulumi.alicloud.rds.RdsFunctions;
+ * import com.pulumi.alicloud.rds.inputs.GetZonesArgs;
+ * import com.pulumi.alicloud.vpc.Network;
+ * import com.pulumi.alicloud.vpc.NetworkArgs;
+ * import com.pulumi.alicloud.vpc.Switch;
+ * import com.pulumi.alicloud.vpc.SwitchArgs;
  * import com.pulumi.alicloud.rds.Instance;
  * import com.pulumi.alicloud.rds.InstanceArgs;
  * import com.pulumi.alicloud.rds.RdsBackup;
@@ -53,17 +59,43 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var example = new Instance("example", InstanceArgs.builder()
+ *         final var example = RdsFunctions.getZones(GetZonesArgs.builder()
  *             .engine("MySQL")
- *             .engineVersion("5.6")
- *             .instanceType("rds.mysql.t1.small")
- *             .instanceStorage(30)
+ *             .engineVersion("8.0")
+ *             .instanceChargeType("PostPaid")
+ *             .category("HighAvailability")
+ *             .dbInstanceStorageType("cloud_essd")
+ *             .build());
+ * 
+ *         var exampleNetwork = new Network("exampleNetwork", NetworkArgs.builder()
+ *             .vpcName("terraform-example")
+ *             .cidrBlock("172.16.0.0/16")
+ *             .build());
+ * 
+ *         var exampleSwitch = new Switch("exampleSwitch", SwitchArgs.builder()
+ *             .vpcId(exampleNetwork.id())
+ *             .cidrBlock("172.16.0.0/24")
+ *             .zoneId(example.zones()[0].id())
+ *             .vswitchName("terraform-example")
+ *             .build());
+ * 
+ *         var exampleInstance = new Instance("exampleInstance", InstanceArgs.builder()
+ *             .engine("MySQL")
+ *             .engineVersion("8.0")
+ *             .instanceType("mysql.x2.large.2c")
+ *             .instanceStorage(20)
  *             .instanceChargeType("Postpaid")
- *             .dbInstanceStorageType("local_ssd")
+ *             .instanceName("terraform-example")
+ *             .vswitchId(exampleSwitch.id())
+ *             .dbInstanceStorageType("cloud_essd")
+ *             .sqlCollectorStatus("Enabled")
+ *             .sqlCollectorConfigValue(30)
  *             .build());
  * 
  *         var exampleRdsBackup = new RdsBackup("exampleRdsBackup", RdsBackupArgs.builder()
- *             .dbInstanceId(example.id())
+ *             .dbInstanceId(exampleInstance.id())
+ *             .backupMethod("Snapshot")
+ *             .removeFromState(true)
  *             .build());
  * 
  *     }
@@ -85,18 +117,32 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:rds/rdsBackup:RdsBackup")
 public class RdsBackup extends com.pulumi.resources.CustomResource {
     /**
-     * The backup set ID.
+     * (String) The backup set ID.
      * 
      */
     @Export(name="backupId", refs={String.class}, tree="[0]")
     private Output<String> backupId;
 
     /**
-     * @return The backup set ID.
+     * @return (String) The backup set ID.
      * 
      */
     public Output<String> backupId() {
         return this.backupId;
+    }
+    /**
+     * (String, Available since v2.2.0) The backup job ID. This is a create-only attribute returned by the CreateBackup API. It cannot be recovered via Read or Import because DescribeBackups does not return this field.
+     * 
+     */
+    @Export(name="backupJobId", refs={String.class}, tree="[0]")
+    private Output<String> backupJobId;
+
+    /**
+     * @return (String, Available since v2.2.0) The backup job ID. This is a create-only attribute returned by the CreateBackup API. It cannot be recovered via Read or Import because DescribeBackups does not return this field.
+     * 
+     */
+    public Output<String> backupJobId() {
+        return this.backupJobId;
     }
     /**
      * The backup type. Valid values:
@@ -131,7 +177,7 @@ public class RdsBackup extends com.pulumi.resources.CustomResource {
         return this.backupMethod;
     }
     /**
-     * When the database engine is SQL Server, `BackupStrategy` is set to `db`, `BackupMethod` is `Physical`, and `BackupType` is `FullBackup`, you can specify the retention period for the backup set. Valid values: 7 to 730 days, or - 1 (permanent retention).
+     * When the database engine is SQL Server, `BackupStrategy` is set to `db`, `BackupMethod` is `Physical`, and `BackupType` is `FullBackup`, you can specify the retention period for the backup set. Valid values: `7` to `730` days, or - 1 (permanent retention).
      * 
      * &gt; **NOTE:** This parameter is immutable. Changing it after creation has no effect.
      * 
@@ -140,7 +186,7 @@ public class RdsBackup extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ Integer> backupRetentionPeriod;
 
     /**
-     * @return When the database engine is SQL Server, `BackupStrategy` is set to `db`, `BackupMethod` is `Physical`, and `BackupType` is `FullBackup`, you can specify the retention period for the backup set. Valid values: 7 to 730 days, or - 1 (permanent retention).
+     * @return When the database engine is SQL Server, `BackupStrategy` is set to `db`, `BackupMethod` is `Physical`, and `BackupType` is `FullBackup`, you can specify the retention period for the backup set. Valid values: `7` to `730` days, or - 1 (permanent retention).
      * 
      * &gt; **NOTE:** This parameter is immutable. Changing it after creation has no effect.
      * 
@@ -217,6 +263,218 @@ public class RdsBackup extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.dbName);
     }
     /**
+     * The expire time to extend the backup set to, in UTC format `yyyy-MM-ddTHH:mmZ`. Values with non-zero seconds are rejected at plan time: the API truncates them, which would leave a permanent diff. When set at creation, the provider calls ModifyBackupSetExpireTime right after the backup set is created; changing it afterwards updates the expire time in place. This parameter must be specified together with `backupRetentionPeriod`.
+     * 
+     * &gt; **NOTE:** This parameter is supported only when the database engine is SQL Server, `BackupStrategy` is `db`, `BackupMethod` is `Physical`, `BackupType` is `FullBackup` and the backup set is in the `Success` state, which also requires `backupRetentionPeriod` to be set. The provider rejects `expectExpireTime` at plan time when `backupRetentionPeriod` is not set.
+     * 
+     * &gt; **NOTE:** The specified time point cannot be earlier than the current expire time and cannot be more than 730 days later than it; the expire time can only be extended, never shortened. Use a fixed UTC time point at minute precision, as in the example below; expressions based on `timestamp()` are re-evaluated on every plan and never converge to a stable value.
+     * 
+     * &gt; **NOTE:** This attribute cannot be removed from the configuration once set. The API only supports extending the expire time.
+     * 
+     * SQL Server single-database physical full backup with a retention period and an extended expire time:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.rds.RdsFunctions;
+     * import com.pulumi.alicloud.rds.inputs.GetZonesArgs;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
+     * import com.pulumi.alicloud.rds.Instance;
+     * import com.pulumi.alicloud.rds.InstanceArgs;
+     * import com.pulumi.alicloud.rds.Database;
+     * import com.pulumi.alicloud.rds.DatabaseArgs;
+     * import com.pulumi.alicloud.rds.RdsBackup;
+     * import com.pulumi.alicloud.rds.RdsBackupArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = RdsFunctions.getZones(GetZonesArgs.builder()
+     *             .engine("SQLServer")
+     *             .engineVersion("2019_ent")
+     *             .instanceChargeType("PostPaid")
+     *             .category("AlwaysOn")
+     *             .dbInstanceStorageType("cloud_essd")
+     *             .build());
+     * 
+     *         var exampleNetwork = new Network("exampleNetwork", NetworkArgs.builder()
+     *             .vpcName("terraform-example")
+     *             .cidrBlock("172.16.0.0/16")
+     *             .build());
+     * 
+     *         var exampleSwitch = new Switch("exampleSwitch", SwitchArgs.builder()
+     *             .vpcId(exampleNetwork.id())
+     *             .cidrBlock("172.16.0.0/24")
+     *             .zoneId(example.zones()[0].id())
+     *             .vswitchName("terraform-example")
+     *             .build());
+     * 
+     *         var exampleInstance = new Instance("exampleInstance", InstanceArgs.builder()
+     *             .engine("SQLServer")
+     *             .engineVersion("2019_ent")
+     *             .dbInstanceStorageType("cloud_essd")
+     *             .instanceType("mssql.x4.medium.e2")
+     *             .instanceStorage(20)
+     *             .vswitchId(exampleSwitch.id())
+     *             .instanceName("terraform-example")
+     *             .category("AlwaysOn")
+     *             .sqlCollectorStatus("Enabled")
+     *             .sqlCollectorConfigValue(30)
+     *             .build());
+     * 
+     *         var exampleDatabase = new Database("exampleDatabase", DatabaseArgs.builder()
+     *             .instanceId(exampleInstance.id())
+     *             .dataBaseName("exampledb")
+     *             .characterSet("Chinese_PRC_CI_AS")
+     *             .build());
+     * 
+     *         // expect_expire_time only extends the expire time: the new point must be
+     *         // later than the current expire time and no more than 730 days beyond it.
+     *         // Use a fixed UTC time point inside that window; timestamp()-based
+     *         // expressions change on every plan and never converge.
+     *         var exampleRdsBackup = new RdsBackup("exampleRdsBackup", RdsBackupArgs.builder()
+     *             .dbInstanceId(exampleInstance.id())
+     *             .backupStrategy("db")
+     *             .backupMethod("Physical")
+     *             .backupType("FullBackup")
+     *             .backupRetentionPeriod(7)
+     *             .dbName(exampleDatabase.dataBaseName())
+     *             .expectExpireTime("2028-11-01T00:00Z")
+     *             .removeFromState(true)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    @Export(name="expectExpireTime", refs={String.class}, tree="[0]")
+    private Output<String> expectExpireTime;
+
+    /**
+     * @return The expire time to extend the backup set to, in UTC format `yyyy-MM-ddTHH:mmZ`. Values with non-zero seconds are rejected at plan time: the API truncates them, which would leave a permanent diff. When set at creation, the provider calls ModifyBackupSetExpireTime right after the backup set is created; changing it afterwards updates the expire time in place. This parameter must be specified together with `backupRetentionPeriod`.
+     * 
+     * &gt; **NOTE:** This parameter is supported only when the database engine is SQL Server, `BackupStrategy` is `db`, `BackupMethod` is `Physical`, `BackupType` is `FullBackup` and the backup set is in the `Success` state, which also requires `backupRetentionPeriod` to be set. The provider rejects `expectExpireTime` at plan time when `backupRetentionPeriod` is not set.
+     * 
+     * &gt; **NOTE:** The specified time point cannot be earlier than the current expire time and cannot be more than 730 days later than it; the expire time can only be extended, never shortened. Use a fixed UTC time point at minute precision, as in the example below; expressions based on `timestamp()` are re-evaluated on every plan and never converge to a stable value.
+     * 
+     * &gt; **NOTE:** This attribute cannot be removed from the configuration once set. The API only supports extending the expire time.
+     * 
+     * SQL Server single-database physical full backup with a retention period and an extended expire time:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.rds.RdsFunctions;
+     * import com.pulumi.alicloud.rds.inputs.GetZonesArgs;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
+     * import com.pulumi.alicloud.rds.Instance;
+     * import com.pulumi.alicloud.rds.InstanceArgs;
+     * import com.pulumi.alicloud.rds.Database;
+     * import com.pulumi.alicloud.rds.DatabaseArgs;
+     * import com.pulumi.alicloud.rds.RdsBackup;
+     * import com.pulumi.alicloud.rds.RdsBackupArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = RdsFunctions.getZones(GetZonesArgs.builder()
+     *             .engine("SQLServer")
+     *             .engineVersion("2019_ent")
+     *             .instanceChargeType("PostPaid")
+     *             .category("AlwaysOn")
+     *             .dbInstanceStorageType("cloud_essd")
+     *             .build());
+     * 
+     *         var exampleNetwork = new Network("exampleNetwork", NetworkArgs.builder()
+     *             .vpcName("terraform-example")
+     *             .cidrBlock("172.16.0.0/16")
+     *             .build());
+     * 
+     *         var exampleSwitch = new Switch("exampleSwitch", SwitchArgs.builder()
+     *             .vpcId(exampleNetwork.id())
+     *             .cidrBlock("172.16.0.0/24")
+     *             .zoneId(example.zones()[0].id())
+     *             .vswitchName("terraform-example")
+     *             .build());
+     * 
+     *         var exampleInstance = new Instance("exampleInstance", InstanceArgs.builder()
+     *             .engine("SQLServer")
+     *             .engineVersion("2019_ent")
+     *             .dbInstanceStorageType("cloud_essd")
+     *             .instanceType("mssql.x4.medium.e2")
+     *             .instanceStorage(20)
+     *             .vswitchId(exampleSwitch.id())
+     *             .instanceName("terraform-example")
+     *             .category("AlwaysOn")
+     *             .sqlCollectorStatus("Enabled")
+     *             .sqlCollectorConfigValue(30)
+     *             .build());
+     * 
+     *         var exampleDatabase = new Database("exampleDatabase", DatabaseArgs.builder()
+     *             .instanceId(exampleInstance.id())
+     *             .dataBaseName("exampledb")
+     *             .characterSet("Chinese_PRC_CI_AS")
+     *             .build());
+     * 
+     *         // expect_expire_time only extends the expire time: the new point must be
+     *         // later than the current expire time and no more than 730 days beyond it.
+     *         // Use a fixed UTC time point inside that window; timestamp()-based
+     *         // expressions change on every plan and never converge.
+     *         var exampleRdsBackup = new RdsBackup("exampleRdsBackup", RdsBackupArgs.builder()
+     *             .dbInstanceId(exampleInstance.id())
+     *             .backupStrategy("db")
+     *             .backupMethod("Physical")
+     *             .backupType("FullBackup")
+     *             .backupRetentionPeriod(7)
+     *             .dbName(exampleDatabase.dataBaseName())
+     *             .expectExpireTime("2028-11-01T00:00Z")
+     *             .removeFromState(true)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public Output<String> expectExpireTime() {
+        return this.expectExpireTime;
+    }
+    /**
      * Remove form state when resource cannot be deleted. Valid values: `true` and `false`.
      * 
      */
@@ -231,28 +489,28 @@ public class RdsBackup extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.removeFromState);
     }
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Output<String> status() {
         return this.status;
     }
     /**
-     * Indicates whether the backup can be deleted.
+     * (String) Indicates whether the backup can be deleted.
      * 
      */
     @Export(name="storeStatus", refs={String.class}, tree="[0]")
     private Output<String> storeStatus;
 
     /**
-     * @return Indicates whether the backup can be deleted.
+     * @return (String) Indicates whether the backup can be deleted.
      * 
      */
     public Output<String> storeStatus() {

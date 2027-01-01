@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Oss.Outputs
     public sealed class GetBucketInventoriesInventoryIncrementalInventoryResult
     {
         /// <summary>
-        /// Identification of whether the manifest feature is enabled.
+        /// (Bool) Incremental inventory enabled.
         /// </summary>
         public readonly bool IsEnabled;
         /// <summary>
-        /// Sets the configuration items included in the manifest results.
+        /// Configuration container for incremental manifest file properties.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetBucketInventoriesInventoryIncrementalInventoryOptionalFieldResult> OptionalFields;
         /// <summary>
-        /// Container for storing inventory export cycle information.
+        /// Incremental inventory export cycle container.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetBucketInventoriesInventoryIncrementalInventoryScheduleResult> Schedules;
 

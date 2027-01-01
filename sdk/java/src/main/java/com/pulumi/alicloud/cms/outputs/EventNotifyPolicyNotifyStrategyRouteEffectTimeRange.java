@@ -14,17 +14,17 @@ import javax.annotation.Nullable;
 @CustomType
 public final class EventNotifyPolicyNotifyStrategyRouteEffectTimeRange {
     /**
-     * @return The effective days of the week. Valid values: 0 to 6 (0 indicates Sunday and 6 indicates Saturday).
+     * @return The effective days of the week. Valid values: `0` to `6` (0 indicates Sunday and 6 indicates Saturday).
      * 
      */
     private @Nullable List<Integer> dayInWeeks;
     /**
-     * @return The end time in minutes. Valid values: 0 to 1439.
+     * @return The end time in minutes. Valid values: `0` to `1439`.
      * 
      */
     private @Nullable Integer endTimeInMinute;
     /**
-     * @return The start time in minutes. Valid values: 0 to 1438.
+     * @return The start time in minutes. Valid values: `0` to `1438`.
      * 
      */
     private @Nullable Integer startTimeInMinute;
@@ -36,21 +36,21 @@ public final class EventNotifyPolicyNotifyStrategyRouteEffectTimeRange {
 
     private EventNotifyPolicyNotifyStrategyRouteEffectTimeRange() {}
     /**
-     * @return The effective days of the week. Valid values: 0 to 6 (0 indicates Sunday and 6 indicates Saturday).
+     * @return The effective days of the week. Valid values: `0` to `6` (0 indicates Sunday and 6 indicates Saturday).
      * 
      */
     public List<Integer> dayInWeeks() {
         return this.dayInWeeks == null ? List.of() : this.dayInWeeks;
     }
     /**
-     * @return The end time in minutes. Valid values: 0 to 1439.
+     * @return The end time in minutes. Valid values: `0` to `1439`.
      * 
      */
     public Optional<Integer> endTimeInMinute() {
         return Optional.ofNullable(this.endTimeInMinute);
     }
     /**
-     * @return The start time in minutes. Valid values: 0 to 1438.
+     * @return The start time in minutes. Valid values: `0` to `1438`.
      * 
      */
     public Optional<Integer> startTimeInMinute() {

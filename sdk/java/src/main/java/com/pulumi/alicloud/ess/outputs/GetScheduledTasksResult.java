@@ -20,30 +20,30 @@ public final class GetScheduledTasksResult {
      */
     private String id;
     /**
-     * @return A list of scheduled task ids.
+     * @return (List) A list of scheduled task ids.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of scheduled task names.
+     * @return (List) A list of scheduled task names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The id of the scaling group to which the scheduled task belongs.
+     * @return (String) The id of the scaling group to which the scheduled task belongs.
      * 
      */
     private @Nullable String scalingGroupId;
     /**
-     * @return The operation to be performed when a scheduled task is triggered.
+     * @return (String) The operation to be performed when a scheduled task is triggered.
      * 
      */
     private @Nullable String scheduledAction;
     private @Nullable String scheduledTaskId;
     /**
-     * @return A list of scheduled tasks. Each element contains the following attributes:
+     * @return A list of scheduled tasks.
      * 
      */
     private List<GetScheduledTasksTask> tasks;
@@ -57,7 +57,7 @@ public final class GetScheduledTasksResult {
         return this.id;
     }
     /**
-     * @return A list of scheduled task ids.
+     * @return (List) A list of scheduled task ids.
      * 
      */
     public List<String> ids() {
@@ -67,7 +67,7 @@ public final class GetScheduledTasksResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of scheduled task names.
+     * @return (List) A list of scheduled task names.
      * 
      */
     public List<String> names() {
@@ -77,14 +77,14 @@ public final class GetScheduledTasksResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The id of the scaling group to which the scheduled task belongs.
+     * @return (String) The id of the scaling group to which the scheduled task belongs.
      * 
      */
     public Optional<String> scalingGroupId() {
         return Optional.ofNullable(this.scalingGroupId);
     }
     /**
-     * @return The operation to be performed when a scheduled task is triggered.
+     * @return (String) The operation to be performed when a scheduled task is triggered.
      * 
      */
     public Optional<String> scheduledAction() {
@@ -94,7 +94,7 @@ public final class GetScheduledTasksResult {
         return Optional.ofNullable(this.scheduledTaskId);
     }
     /**
-     * @return A list of scheduled tasks. Each element contains the following attributes:
+     * @return A list of scheduled tasks.
      * 
      */
     public List<GetScheduledTasksTask> tasks() {

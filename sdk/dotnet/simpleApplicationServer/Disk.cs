@@ -72,13 +72,13 @@ namespace Pulumi.AliCloud.simpleApplicationServer
     public partial class Disk : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the resource.
+        /// (String) The name of the resource.
         /// </summary>
         [Output("diskName")]
         public Output<string> DiskName { get; private set; } = null!;
@@ -96,7 +96,7 @@ namespace Pulumi.AliCloud.simpleApplicationServer
         public Output<string> InstanceId { get; private set; } = null!;
 
         /// <summary>
-        /// The region ID of the resource.
+        /// (String) The region ID of the resource.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
@@ -180,13 +180,13 @@ namespace Pulumi.AliCloud.simpleApplicationServer
     public sealed class DiskState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
 
         /// <summary>
-        /// The name of the resource.
+        /// (String) The name of the resource.
         /// </summary>
         [Input("diskName")]
         public Input<string>? DiskName { get; set; }
@@ -204,7 +204,7 @@ namespace Pulumi.AliCloud.simpleApplicationServer
         public Input<string>? InstanceId { get; set; }
 
         /// <summary>
-        /// The region ID of the resource.
+        /// (String) The region ID of the resource.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }

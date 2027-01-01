@@ -39,20 +39,20 @@ class GetSystemGroupsGroupResult(dict):
                  push_domain: _builtins.str,
                  stats: Sequence['outputs.GetSystemGroupsGroupStatResult']):
         """
-        :param _builtins.str app: The App Name of Group.
-        :param _builtins.str callback: The space within the device status update of the callback, need to start with http:// or https:// at the beginning.
-        :param _builtins.str create_time: The creation time of the Group.
-        :param _builtins.str description: The description of the Group.
-        :param _builtins.bool enabled: Whether to open Group.
-        :param _builtins.str gb_id: Space of national standard ID. **NOTE:** Available only in the national standard access space.
-        :param _builtins.str gb_ip: Space of national standard signaling server address. **NOTE:** Available only in the national standard access space.
-        :param _builtins.str group_id: The ID of Group.
-        :param _builtins.str group_name: The name of Group.
-        :param _builtins.str id: The ID of the Group.
-        :param _builtins.str in_protocol: The use of the access protocol support `gb28181`,`rtmp`(Real Time Messaging Protocol).
-        :param _builtins.str out_protocol: The use of space play Protocol multi-valued separate them with commas (,). Valid values: `flv`,`hls`, `rtmp`(Real Time Messaging Protocol).
-        :param _builtins.str play_domain: The domain name of plan streaming used by the group.
-        :param _builtins.str push_domain: The domain name of push streaming used by the group.
+        :param _builtins.str app: (String) The App Name of Group.
+        :param _builtins.str callback: (String) The space within the device status update of the callback, need to start with http:// or https:// at the beginning.
+        :param _builtins.str create_time: (String) The creation time of the Group.
+        :param _builtins.str description: (String) The description of the Group.
+        :param _builtins.bool enabled: (Bool) Whether to open Group.
+        :param _builtins.str gb_id: (String) Space of national standard ID.
+        :param _builtins.str gb_ip: (String) Space of national standard signaling server address.
+        :param _builtins.str group_id: (String) The ID of Group.
+        :param _builtins.str group_name: (String) The name of Group.
+        :param _builtins.str id: (String) The ID of the Group.
+        :param _builtins.str in_protocol: The use of the access protocol support gb28181, Real Time Messaging Protocol (rtmp). Valid values: `gb28181`, `rtmp`.
+        :param _builtins.str out_protocol: (String) The use of space play Protocol multi-valued separate them with commas (,). Valid values: `flv`,`hls`, `rtmp`(Real Time Messaging Protocol).
+        :param _builtins.str play_domain: (String) The domain name of plan streaming used by the group.
+        :param _builtins.str push_domain: (String) The domain name of push streaming used by the group.
         :param Sequence['GetSystemGroupsGroupStatArgs'] stats: The Device statistics of Group.
         """
         pulumi.set(__self__, "app", app)
@@ -75,7 +75,7 @@ class GetSystemGroupsGroupResult(dict):
     @pulumi.getter
     def app(self) -> _builtins.str:
         """
-        The App Name of Group.
+        (String) The App Name of Group.
         """
         return pulumi.get(self, "app")
 
@@ -83,7 +83,7 @@ class GetSystemGroupsGroupResult(dict):
     @pulumi.getter
     def callback(self) -> _builtins.str:
         """
-        The space within the device status update of the callback, need to start with http:// or https:// at the beginning.
+        (String) The space within the device status update of the callback, need to start with http:// or https:// at the beginning.
         """
         return pulumi.get(self, "callback")
 
@@ -91,7 +91,7 @@ class GetSystemGroupsGroupResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of the Group.
+        (String) The creation time of the Group.
         """
         return pulumi.get(self, "create_time")
 
@@ -99,7 +99,7 @@ class GetSystemGroupsGroupResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the Group.
+        (String) The description of the Group.
         """
         return pulumi.get(self, "description")
 
@@ -107,7 +107,7 @@ class GetSystemGroupsGroupResult(dict):
     @pulumi.getter
     def enabled(self) -> _builtins.bool:
         """
-        Whether to open Group.
+        (Bool) Whether to open Group.
         """
         return pulumi.get(self, "enabled")
 
@@ -115,7 +115,7 @@ class GetSystemGroupsGroupResult(dict):
     @pulumi.getter(name="gbId")
     def gb_id(self) -> _builtins.str:
         """
-        Space of national standard ID. **NOTE:** Available only in the national standard access space.
+        (String) Space of national standard ID.
         """
         return pulumi.get(self, "gb_id")
 
@@ -123,7 +123,7 @@ class GetSystemGroupsGroupResult(dict):
     @pulumi.getter(name="gbIp")
     def gb_ip(self) -> _builtins.str:
         """
-        Space of national standard signaling server address. **NOTE:** Available only in the national standard access space.
+        (String) Space of national standard signaling server address.
         """
         return pulumi.get(self, "gb_ip")
 
@@ -131,7 +131,7 @@ class GetSystemGroupsGroupResult(dict):
     @pulumi.getter(name="groupId")
     def group_id(self) -> _builtins.str:
         """
-        The ID of Group.
+        (String) The ID of Group.
         """
         return pulumi.get(self, "group_id")
 
@@ -139,7 +139,7 @@ class GetSystemGroupsGroupResult(dict):
     @pulumi.getter(name="groupName")
     def group_name(self) -> _builtins.str:
         """
-        The name of Group.
+        (String) The name of Group.
         """
         return pulumi.get(self, "group_name")
 
@@ -147,7 +147,7 @@ class GetSystemGroupsGroupResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Group.
+        (String) The ID of the Group.
         """
         return pulumi.get(self, "id")
 
@@ -155,7 +155,7 @@ class GetSystemGroupsGroupResult(dict):
     @pulumi.getter(name="inProtocol")
     def in_protocol(self) -> _builtins.str:
         """
-        The use of the access protocol support `gb28181`,`rtmp`(Real Time Messaging Protocol).
+        The use of the access protocol support gb28181, Real Time Messaging Protocol (rtmp). Valid values: `gb28181`, `rtmp`.
         """
         return pulumi.get(self, "in_protocol")
 
@@ -163,7 +163,7 @@ class GetSystemGroupsGroupResult(dict):
     @pulumi.getter(name="outProtocol")
     def out_protocol(self) -> _builtins.str:
         """
-        The use of space play Protocol multi-valued separate them with commas (,). Valid values: `flv`,`hls`, `rtmp`(Real Time Messaging Protocol).
+        (String) The use of space play Protocol multi-valued separate them with commas (,). Valid values: `flv`,`hls`, `rtmp`(Real Time Messaging Protocol).
         """
         return pulumi.get(self, "out_protocol")
 
@@ -171,7 +171,7 @@ class GetSystemGroupsGroupResult(dict):
     @pulumi.getter(name="playDomain")
     def play_domain(self) -> _builtins.str:
         """
-        The domain name of plan streaming used by the group.
+        (String) The domain name of plan streaming used by the group.
         """
         return pulumi.get(self, "play_domain")
 
@@ -179,7 +179,7 @@ class GetSystemGroupsGroupResult(dict):
     @pulumi.getter(name="pushDomain")
     def push_domain(self) -> _builtins.str:
         """
-        The domain name of push streaming used by the group.
+        (String) The domain name of push streaming used by the group.
         """
         return pulumi.get(self, "push_domain")
 
@@ -200,10 +200,10 @@ class GetSystemGroupsGroupStatResult(dict):
                  ipc_num: _builtins.str,
                  platform_num: _builtins.str):
         """
-        :param _builtins.str device_num: The total number of devices in the group.
-        :param _builtins.str ied_num: The total number of smart devices in the group.
-        :param _builtins.str ipc_num: The total number of cameras in the group.
-        :param _builtins.str platform_num: The total number of platforms in the group.
+        :param _builtins.str device_num: (String) The total number of devices in the group.
+        :param _builtins.str ied_num: (String) The total number of smart devices in the group.
+        :param _builtins.str ipc_num: (String) The total number of cameras in the group.
+        :param _builtins.str platform_num: (String) The total number of platforms in the group.
         """
         pulumi.set(__self__, "device_num", device_num)
         pulumi.set(__self__, "ied_num", ied_num)
@@ -214,7 +214,7 @@ class GetSystemGroupsGroupStatResult(dict):
     @pulumi.getter(name="deviceNum")
     def device_num(self) -> _builtins.str:
         """
-        The total number of devices in the group.
+        (String) The total number of devices in the group.
         """
         return pulumi.get(self, "device_num")
 
@@ -222,7 +222,7 @@ class GetSystemGroupsGroupStatResult(dict):
     @pulumi.getter(name="iedNum")
     def ied_num(self) -> _builtins.str:
         """
-        The total number of smart devices in the group.
+        (String) The total number of smart devices in the group.
         """
         return pulumi.get(self, "ied_num")
 
@@ -230,7 +230,7 @@ class GetSystemGroupsGroupStatResult(dict):
     @pulumi.getter(name="ipcNum")
     def ipc_num(self) -> _builtins.str:
         """
-        The total number of cameras in the group.
+        (String) The total number of cameras in the group.
         """
         return pulumi.get(self, "ipc_num")
 
@@ -238,7 +238,7 @@ class GetSystemGroupsGroupStatResult(dict):
     @pulumi.getter(name="platformNum")
     def platform_num(self) -> _builtins.str:
         """
-        The total number of platforms in the group.
+        (String) The total number of platforms in the group.
         """
         return pulumi.get(self, "platform_num")
 

@@ -63,6 +63,20 @@ class BastionHostInstanceAdAuthServer(dict):
                  name_mapping: Optional[_builtins.str] = None,
                  password: Optional[_builtins.str] = None,
                  standby_server: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str account: The username of the account that is used for the AD server.
+        :param _builtins.str base_dn: The Base distinguished name (DN).
+        :param _builtins.str domain: The domain on the AD server.
+        :param _builtins.bool is_ssl: Specifies whether to support SSL.
+        :param _builtins.int port: The port that is used to access the AD server.
+        :param _builtins.str server: The address of the AD server.
+        :param _builtins.str email_mapping: The field that is used to indicate the email address of a user on the AD server.
+        :param _builtins.str filter: The condition that is used to filter users.
+        :param _builtins.str mobile_mapping: The field that is used to indicate the mobile phone number of a user on the AD server.
+        :param _builtins.str name_mapping: The field that is used to indicate the name of a user on the AD server.
+        :param _builtins.str password: The password of the account that is used for the AD server.
+        :param _builtins.str standby_server: The address of the secondary AD server.
+        """
         pulumi.set(__self__, "account", account)
         pulumi.set(__self__, "base_dn", base_dn)
         pulumi.set(__self__, "domain", domain)
@@ -85,61 +99,97 @@ class BastionHostInstanceAdAuthServer(dict):
     @_builtins.property
     @pulumi.getter
     def account(self) -> _builtins.str:
+        """
+        The username of the account that is used for the AD server.
+        """
         return pulumi.get(self, "account")
 
     @_builtins.property
     @pulumi.getter(name="baseDn")
     def base_dn(self) -> _builtins.str:
+        """
+        The Base distinguished name (DN).
+        """
         return pulumi.get(self, "base_dn")
 
     @_builtins.property
     @pulumi.getter
     def domain(self) -> _builtins.str:
+        """
+        The domain on the AD server.
+        """
         return pulumi.get(self, "domain")
 
     @_builtins.property
     @pulumi.getter(name="isSsl")
     def is_ssl(self) -> _builtins.bool:
+        """
+        Specifies whether to support SSL.
+        """
         return pulumi.get(self, "is_ssl")
 
     @_builtins.property
     @pulumi.getter
     def port(self) -> _builtins.int:
+        """
+        The port that is used to access the AD server.
+        """
         return pulumi.get(self, "port")
 
     @_builtins.property
     @pulumi.getter
     def server(self) -> _builtins.str:
+        """
+        The address of the AD server.
+        """
         return pulumi.get(self, "server")
 
     @_builtins.property
     @pulumi.getter(name="emailMapping")
     def email_mapping(self) -> Optional[_builtins.str]:
+        """
+        The field that is used to indicate the email address of a user on the AD server.
+        """
         return pulumi.get(self, "email_mapping")
 
     @_builtins.property
     @pulumi.getter
     def filter(self) -> Optional[_builtins.str]:
+        """
+        The condition that is used to filter users.
+        """
         return pulumi.get(self, "filter")
 
     @_builtins.property
     @pulumi.getter(name="mobileMapping")
     def mobile_mapping(self) -> Optional[_builtins.str]:
+        """
+        The field that is used to indicate the mobile phone number of a user on the AD server.
+        """
         return pulumi.get(self, "mobile_mapping")
 
     @_builtins.property
     @pulumi.getter(name="nameMapping")
     def name_mapping(self) -> Optional[_builtins.str]:
+        """
+        The field that is used to indicate the name of a user on the AD server.
+        """
         return pulumi.get(self, "name_mapping")
 
     @_builtins.property
     @pulumi.getter
     def password(self) -> Optional[_builtins.str]:
+        """
+        The password of the account that is used for the AD server.
+        """
         return pulumi.get(self, "password")
 
     @_builtins.property
     @pulumi.getter(name="standbyServer")
     def standby_server(self) -> Optional[_builtins.str]:
+        """
+        The address of the secondary AD server.
+        """
         return pulumi.get(self, "standby_server")
 
 
@@ -187,6 +237,20 @@ class BastionHostInstanceLdapAuthServer(dict):
                  name_mapping: Optional[_builtins.str] = None,
                  password: Optional[_builtins.str] = None,
                  standby_server: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str account: The username of the account that is used for the LDAP server.
+        :param _builtins.str base_dn: The Base distinguished name (DN).
+        :param _builtins.int port: The port that is used to access the LDAP server.
+        :param _builtins.str server: The address of the LDAP server.
+        :param _builtins.str email_mapping: The field that is used to indicate the email address of a user on the LDAP server.
+        :param _builtins.str filter: The condition that is used to filter users.
+        :param _builtins.bool is_ssl: Specifies whether to support SSL.
+        :param _builtins.str login_name_mapping: The field that is used to indicate the logon name of a user on the LDAP server.
+        :param _builtins.str mobile_mapping: The field that is used to indicate the mobile phone number of a user on the LDAP server.
+        :param _builtins.str name_mapping: The field that are used to indicate the name of a user on the LDAP server.
+        :param _builtins.str password: The password of the account that is used for the LDAP server.
+        :param _builtins.str standby_server: The address of the secondary LDAP server.
+        """
         pulumi.set(__self__, "account", account)
         pulumi.set(__self__, "base_dn", base_dn)
         pulumi.set(__self__, "port", port)
@@ -211,61 +275,97 @@ class BastionHostInstanceLdapAuthServer(dict):
     @_builtins.property
     @pulumi.getter
     def account(self) -> _builtins.str:
+        """
+        The username of the account that is used for the LDAP server.
+        """
         return pulumi.get(self, "account")
 
     @_builtins.property
     @pulumi.getter(name="baseDn")
     def base_dn(self) -> _builtins.str:
+        """
+        The Base distinguished name (DN).
+        """
         return pulumi.get(self, "base_dn")
 
     @_builtins.property
     @pulumi.getter
     def port(self) -> _builtins.int:
+        """
+        The port that is used to access the LDAP server.
+        """
         return pulumi.get(self, "port")
 
     @_builtins.property
     @pulumi.getter
     def server(self) -> _builtins.str:
+        """
+        The address of the LDAP server.
+        """
         return pulumi.get(self, "server")
 
     @_builtins.property
     @pulumi.getter(name="emailMapping")
     def email_mapping(self) -> Optional[_builtins.str]:
+        """
+        The field that is used to indicate the email address of a user on the LDAP server.
+        """
         return pulumi.get(self, "email_mapping")
 
     @_builtins.property
     @pulumi.getter
     def filter(self) -> Optional[_builtins.str]:
+        """
+        The condition that is used to filter users.
+        """
         return pulumi.get(self, "filter")
 
     @_builtins.property
     @pulumi.getter(name="isSsl")
     def is_ssl(self) -> Optional[_builtins.bool]:
+        """
+        Specifies whether to support SSL.
+        """
         return pulumi.get(self, "is_ssl")
 
     @_builtins.property
     @pulumi.getter(name="loginNameMapping")
     def login_name_mapping(self) -> Optional[_builtins.str]:
+        """
+        The field that is used to indicate the logon name of a user on the LDAP server.
+        """
         return pulumi.get(self, "login_name_mapping")
 
     @_builtins.property
     @pulumi.getter(name="mobileMapping")
     def mobile_mapping(self) -> Optional[_builtins.str]:
+        """
+        The field that is used to indicate the mobile phone number of a user on the LDAP server.
+        """
         return pulumi.get(self, "mobile_mapping")
 
     @_builtins.property
     @pulumi.getter(name="nameMapping")
     def name_mapping(self) -> Optional[_builtins.str]:
+        """
+        The field that are used to indicate the name of a user on the LDAP server.
+        """
         return pulumi.get(self, "name_mapping")
 
     @_builtins.property
     @pulumi.getter
     def password(self) -> Optional[_builtins.str]:
+        """
+        The password of the account that is used for the LDAP server.
+        """
         return pulumi.get(self, "password")
 
     @_builtins.property
     @pulumi.getter(name="standbyServer")
     def standby_server(self) -> Optional[_builtins.str]:
+        """
+        The address of the secondary LDAP server.
+        """
         return pulumi.get(self, "standby_server")
 
 
@@ -370,6 +470,26 @@ class GetDBAuditInstanceInstanceResult(dict):
                  public_network_access: _builtins.bool,
                  user_vswitch_id: _builtins.str,
                  tags: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        :param _builtins.str description: (String) The instance's remark.
+        :param _builtins.str id: (String) The instance's id.
+        :param _builtins.str instance_status: (String) The instance's status.
+        :param _builtins.str license_code: (String) The instance's license code.
+        :param _builtins.str private_domain: (String) The instance's private domain name.
+        :param _builtins.str public_domain: (Optional, String) The instance's public domain name.
+        :param _builtins.bool public_network_access: (Bool) The instance's public network access configuration.
+        :param _builtins.str user_vswitch_id: (String) The instance's vSwitch ID.
+        :param Mapping[str, _builtins.str] tags: A map of tags assigned to the dbaudit instance. It must be in the format:
+               
+               ```python
+               import pulumi
+               import pulumi_alicloud as alicloud
+               
+               instance = alicloud.yundun.get_db_audit_instance(tags={
+                   "tagKey1": "tagValue1",
+               })
+               ```
+        """
         pulumi.set(__self__, "description", description)
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "instance_status", instance_status)
@@ -384,46 +504,82 @@ class GetDBAuditInstanceInstanceResult(dict):
     @_builtins.property
     @pulumi.getter
     def description(self) -> _builtins.str:
+        """
+        (String) The instance's remark.
+        """
         return pulumi.get(self, "description")
 
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
+        """
+        (String) The instance's id.
+        """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter(name="instanceStatus")
     def instance_status(self) -> _builtins.str:
+        """
+        (String) The instance's status.
+        """
         return pulumi.get(self, "instance_status")
 
     @_builtins.property
     @pulumi.getter(name="licenseCode")
     def license_code(self) -> _builtins.str:
+        """
+        (String) The instance's license code.
+        """
         return pulumi.get(self, "license_code")
 
     @_builtins.property
     @pulumi.getter(name="privateDomain")
     def private_domain(self) -> _builtins.str:
+        """
+        (String) The instance's private domain name.
+        """
         return pulumi.get(self, "private_domain")
 
     @_builtins.property
     @pulumi.getter(name="publicDomain")
     def public_domain(self) -> _builtins.str:
+        """
+        (Optional, String) The instance's public domain name.
+        """
         return pulumi.get(self, "public_domain")
 
     @_builtins.property
     @pulumi.getter(name="publicNetworkAccess")
     def public_network_access(self) -> _builtins.bool:
+        """
+        (Bool) The instance's public network access configuration.
+        """
         return pulumi.get(self, "public_network_access")
 
     @_builtins.property
     @pulumi.getter(name="userVswitchId")
     def user_vswitch_id(self) -> _builtins.str:
+        """
+        (String) The instance's vSwitch ID.
+        """
         return pulumi.get(self, "user_vswitch_id")
 
     @_builtins.property
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        A map of tags assigned to the dbaudit instance. It must be in the format:
+
+        ```python
+        import pulumi
+        import pulumi_alicloud as alicloud
+
+        instance = alicloud.yundun.get_db_audit_instance(tags={
+            "tagKey1": "tagValue1",
+        })
+        ```
+        """
         return pulumi.get(self, "tags")
 
 

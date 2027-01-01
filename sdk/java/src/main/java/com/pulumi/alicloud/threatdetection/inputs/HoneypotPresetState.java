@@ -32,14 +32,14 @@ public final class HoneypotPresetState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * Unique ID of honeypot Template
+     * (String) Unique ID of honeypot Template
      * 
      */
     @Import(name="honeypotPresetId")
     private @Nullable Output<String> honeypotPresetId;
 
     /**
-     * @return Unique ID of honeypot Template
+     * @return (String) Unique ID of honeypot Template
      * 
      */
     public Optional<Output<String>> honeypotPresetId() {
@@ -141,7 +141,7 @@ public final class HoneypotPresetState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param honeypotPresetId Unique ID of honeypot Template
+         * @param honeypotPresetId (String) Unique ID of honeypot Template
          * 
          * @return builder
          * 
@@ -152,7 +152,7 @@ public final class HoneypotPresetState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param honeypotPresetId Unique ID of honeypot Template
+         * @param honeypotPresetId (String) Unique ID of honeypot Template
          * 
          * @return builder
          * 

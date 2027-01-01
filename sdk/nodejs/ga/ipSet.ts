@@ -104,15 +104,18 @@ export class IpSet extends pulumi.CustomResource {
     declare public readonly acceleratorId: pulumi.Output<string>;
     /**
      * The bandwidth allocated to the acceleration region.
+     *
      * > **NOTE:** The minimum bandwidth of each accelerated region is 2Mbps. The total bandwidth of the acceleration region should be less than or equal to the bandwidth of the basic bandwidth package you purchased.
      */
     declare public readonly bandwidth: pulumi.Output<number | undefined>;
     /**
-     * The list of accelerated IP addresses in the acceleration region.
+     * (List) The list of accelerated IP addresses in the acceleration region.
      */
     declare public /*out*/ readonly ipAddressLists: pulumi.Output<string[]>;
     /**
-     * The IP protocol used by the GA instance. Default value: `IPv4`. Valid values: `IPv4`, `IPv6`, `DUAL_STACK`. **NOTE:** From version 1.220.0, `ipVersion` can be set to `DUAL_STACK`.
+     * The IP protocol used by the GA instance. Default value: `IPv4`. Valid values: `IPv4`, `IPv6`, `DUAL_STACK`.
+     *
+     * > **NOTE:** From version 1.220.0, `ipVersion` can be set to `DUAL_STACK`.
      */
     declare public readonly ipVersion: pulumi.Output<string>;
     /**
@@ -120,7 +123,7 @@ export class IpSet extends pulumi.CustomResource {
      */
     declare public readonly ispType: pulumi.Output<string | undefined>;
     /**
-     * The status of the acceleration region.
+     * (String) The status of the acceleration region.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -179,15 +182,18 @@ export interface IpSetState {
     acceleratorId?: pulumi.Input<string | undefined>;
     /**
      * The bandwidth allocated to the acceleration region.
+     *
      * > **NOTE:** The minimum bandwidth of each accelerated region is 2Mbps. The total bandwidth of the acceleration region should be less than or equal to the bandwidth of the basic bandwidth package you purchased.
      */
     bandwidth?: pulumi.Input<number | undefined>;
     /**
-     * The list of accelerated IP addresses in the acceleration region.
+     * (List) The list of accelerated IP addresses in the acceleration region.
      */
     ipAddressLists?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The IP protocol used by the GA instance. Default value: `IPv4`. Valid values: `IPv4`, `IPv6`, `DUAL_STACK`. **NOTE:** From version 1.220.0, `ipVersion` can be set to `DUAL_STACK`.
+     * The IP protocol used by the GA instance. Default value: `IPv4`. Valid values: `IPv4`, `IPv6`, `DUAL_STACK`.
+     *
+     * > **NOTE:** From version 1.220.0, `ipVersion` can be set to `DUAL_STACK`.
      */
     ipVersion?: pulumi.Input<string | undefined>;
     /**
@@ -195,7 +201,7 @@ export interface IpSetState {
      */
     ispType?: pulumi.Input<string | undefined>;
     /**
-     * The status of the acceleration region.
+     * (String) The status of the acceleration region.
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -214,11 +220,14 @@ export interface IpSetArgs {
     acceleratorId: pulumi.Input<string>;
     /**
      * The bandwidth allocated to the acceleration region.
+     *
      * > **NOTE:** The minimum bandwidth of each accelerated region is 2Mbps. The total bandwidth of the acceleration region should be less than or equal to the bandwidth of the basic bandwidth package you purchased.
      */
     bandwidth?: pulumi.Input<number | undefined>;
     /**
-     * The IP protocol used by the GA instance. Default value: `IPv4`. Valid values: `IPv4`, `IPv6`, `DUAL_STACK`. **NOTE:** From version 1.220.0, `ipVersion` can be set to `DUAL_STACK`.
+     * The IP protocol used by the GA instance. Default value: `IPv4`. Valid values: `IPv4`, `IPv6`, `DUAL_STACK`.
+     *
+     * > **NOTE:** From version 1.220.0, `ipVersion` can be set to `DUAL_STACK`.
      */
     ipVersion?: pulumi.Input<string | undefined>;
     /**

@@ -34,14 +34,18 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The auto renew period. Valid values: `1`,`3`, `6`, `12`, `24`, `36`. **NOTE:** The attribute `autoRenew` is valid when the attribute is `true`.
+     * The auto renew period. Valid values: `1`,`3`, `6`, `12`, `24`, `36`.
+     * 
+     * &gt; **NOTE:** The attribute `autoRenew` is valid when the attribute is `true`.
      * 
      */
     @Import(name="autoRenewPeriod")
     private @Nullable Output<Integer> autoRenewPeriod;
 
     /**
-     * @return The auto renew period. Valid values: `1`,`3`, `6`, `12`, `24`, `36`. **NOTE:** The attribute `autoRenew` is valid when the attribute is `true`.
+     * @return The auto renew period. Valid values: `1`,`3`, `6`, `12`, `24`, `36`.
+     * 
+     * &gt; **NOTE:** The attribute `autoRenew` is valid when the attribute is `true`.
      * 
      */
     public Optional<Output<Integer>> autoRenewPeriod() {
@@ -156,12 +160,16 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     /**
      * The status of the simple application server. Valid values: `Resetting`, `Running`, `Stopped`.
      * 
+     * &gt; **NOTE:** `Upgrading` is an intermediate state during a plan upgrade, not a configurable target value. Changing only `status` does not initiate an upgrade; change `planId` to upgrade the instance plan.
+     * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
      * @return The status of the simple application server. Valid values: `Resetting`, `Running`, `Stopped`.
+     * 
+     * &gt; **NOTE:** `Upgrading` is an intermediate state during a plan upgrade, not a configurable target value. Changing only `status` does not initiate an upgrade; change `planId` to upgrade the instance plan.
      * 
      */
     public Optional<Output<String>> status() {
@@ -223,7 +231,9 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param autoRenewPeriod The auto renew period. Valid values: `1`,`3`, `6`, `12`, `24`, `36`. **NOTE:** The attribute `autoRenew` is valid when the attribute is `true`.
+         * @param autoRenewPeriod The auto renew period. Valid values: `1`,`3`, `6`, `12`, `24`, `36`.
+         * 
+         * &gt; **NOTE:** The attribute `autoRenew` is valid when the attribute is `true`.
          * 
          * @return builder
          * 
@@ -234,7 +244,9 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param autoRenewPeriod The auto renew period. Valid values: `1`,`3`, `6`, `12`, `24`, `36`. **NOTE:** The attribute `autoRenew` is valid when the attribute is `true`.
+         * @param autoRenewPeriod The auto renew period. Valid values: `1`,`3`, `6`, `12`, `24`, `36`.
+         * 
+         * &gt; **NOTE:** The attribute `autoRenew` is valid when the attribute is `true`.
          * 
          * @return builder
          * 
@@ -393,6 +405,8 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         /**
          * @param status The status of the simple application server. Valid values: `Resetting`, `Running`, `Stopped`.
          * 
+         * &gt; **NOTE:** `Upgrading` is an intermediate state during a plan upgrade, not a configurable target value. Changing only `status` does not initiate an upgrade; change `planId` to upgrade the instance plan.
+         * 
          * @return builder
          * 
          */
@@ -403,6 +417,8 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param status The status of the simple application server. Valid values: `Resetting`, `Running`, `Stopped`.
+         * 
+         * &gt; **NOTE:** `Upgrading` is an intermediate state during a plan upgrade, not a configurable target value. Changing only `status` does not initiate an upgrade; change `planId` to upgrade the instance plan.
          * 
          * @return builder
          * 

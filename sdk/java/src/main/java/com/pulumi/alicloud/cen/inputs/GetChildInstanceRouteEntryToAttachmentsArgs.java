@@ -78,14 +78,16 @@ public final class GetChildInstanceRouteEntryToAttachmentsArgs extends com.pulum
     }
 
     /**
-     * ServiceType
+     * The route hosting type. Supported values:
+     * - `TR`: The route is hosted by a transit router.
      * 
      */
     @Import(name="serviceType")
     private @Nullable Output<String> serviceType;
 
     /**
-     * @return ServiceType
+     * @return The route hosting type. Supported values:
+     * - `TR`: The route is hosted by a transit router.
      * 
      */
     public Optional<Output<String>> serviceType() {
@@ -231,7 +233,8 @@ public final class GetChildInstanceRouteEntryToAttachmentsArgs extends com.pulum
         }
 
         /**
-         * @param serviceType ServiceType
+         * @param serviceType The route hosting type. Supported values:
+         * - `TR`: The route is hosted by a transit router.
          * 
          * @return builder
          * 
@@ -242,7 +245,8 @@ public final class GetChildInstanceRouteEntryToAttachmentsArgs extends com.pulum
         }
 
         /**
-         * @param serviceType ServiceType
+         * @param serviceType The route hosting type. Supported values:
+         * - `TR`: The route is hosted by a transit router.
          * 
          * @return builder
          * 

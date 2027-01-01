@@ -14,7 +14,9 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type ApplicationInfoDimension struct {
-	Key   *string `pulumi:"key"`
+	// The key of the dimension. You must configure `dimensions.N.key` and `dimensions.N.value` at the same time. The value range of N varies based on the number of dimensions that are supported by the related Alibaba Cloud service. You can call the [ListProductQuotaDimensions](https://next.api.aliyun.com/document/quotas/2020-05-10/ListProductQuotaDimensions) operation to query the dimensions that are supported by an Alibaba Cloud service. The number of elements in the returned array is N.
+	Key *string `pulumi:"key"`
+	// The value of the dimension. You must configure `dimensions.N.key` and `dimensions.N.value` at the same time. The value range of N varies based on the number of dimensions that are supported by the related Alibaba Cloud service. You can call the [ListProductQuotaDimensions](https://next.api.aliyun.com/document/quotas/2020-05-10/ListProductQuotaDimensions) operation to query the dimensions that are supported by an Alibaba Cloud service. The number of elements in the returned array is N.
 	Value *string `pulumi:"value"`
 }
 
@@ -30,7 +32,9 @@ type ApplicationInfoDimensionInput interface {
 }
 
 type ApplicationInfoDimensionArgs struct {
-	Key   pulumi.StringPtrInput `pulumi:"key"`
+	// The key of the dimension. You must configure `dimensions.N.key` and `dimensions.N.value` at the same time. The value range of N varies based on the number of dimensions that are supported by the related Alibaba Cloud service. You can call the [ListProductQuotaDimensions](https://next.api.aliyun.com/document/quotas/2020-05-10/ListProductQuotaDimensions) operation to query the dimensions that are supported by an Alibaba Cloud service. The number of elements in the returned array is N.
+	Key pulumi.StringPtrInput `pulumi:"key"`
+	// The value of the dimension. You must configure `dimensions.N.key` and `dimensions.N.value` at the same time. The value range of N varies based on the number of dimensions that are supported by the related Alibaba Cloud service. You can call the [ListProductQuotaDimensions](https://next.api.aliyun.com/document/quotas/2020-05-10/ListProductQuotaDimensions) operation to query the dimensions that are supported by an Alibaba Cloud service. The number of elements in the returned array is N.
 	Value pulumi.StringPtrInput `pulumi:"value"`
 }
 
@@ -85,10 +89,12 @@ func (o ApplicationInfoDimensionOutput) ToApplicationInfoDimensionOutputWithCont
 	return o
 }
 
+// The key of the dimension. You must configure `dimensions.N.key` and `dimensions.N.value` at the same time. The value range of N varies based on the number of dimensions that are supported by the related Alibaba Cloud service. You can call the [ListProductQuotaDimensions](https://next.api.aliyun.com/document/quotas/2020-05-10/ListProductQuotaDimensions) operation to query the dimensions that are supported by an Alibaba Cloud service. The number of elements in the returned array is N.
 func (o ApplicationInfoDimensionOutput) Key() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ApplicationInfoDimension) *string { return v.Key }).(pulumi.StringPtrOutput)
 }
 
+// The value of the dimension. You must configure `dimensions.N.key` and `dimensions.N.value` at the same time. The value range of N varies based on the number of dimensions that are supported by the related Alibaba Cloud service. You can call the [ListProductQuotaDimensions](https://next.api.aliyun.com/document/quotas/2020-05-10/ListProductQuotaDimensions) operation to query the dimensions that are supported by an Alibaba Cloud service. The number of elements in the returned array is N.
 func (o ApplicationInfoDimensionOutput) Value() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ApplicationInfoDimension) *string { return v.Value }).(pulumi.StringPtrOutput)
 }
@@ -114,9 +120,9 @@ func (o ApplicationInfoDimensionArrayOutput) Index(i pulumi.IntInput) Applicatio
 }
 
 type QuotaAlarmQuotaDimension struct {
-	// The Key of quota_dimensions.
+	// The Key of `quotaDimensions`.
 	Key *string `pulumi:"key"`
-	// The Value of quota_dimensions.
+	// The Value of `quotaDimensions`.
 	Value *string `pulumi:"value"`
 }
 
@@ -132,9 +138,9 @@ type QuotaAlarmQuotaDimensionInput interface {
 }
 
 type QuotaAlarmQuotaDimensionArgs struct {
-	// The Key of quota_dimensions.
+	// The Key of `quotaDimensions`.
 	Key pulumi.StringPtrInput `pulumi:"key"`
-	// The Value of quota_dimensions.
+	// The Value of `quotaDimensions`.
 	Value pulumi.StringPtrInput `pulumi:"value"`
 }
 
@@ -189,12 +195,12 @@ func (o QuotaAlarmQuotaDimensionOutput) ToQuotaAlarmQuotaDimensionOutputWithCont
 	return o
 }
 
-// The Key of quota_dimensions.
+// The Key of `quotaDimensions`.
 func (o QuotaAlarmQuotaDimensionOutput) Key() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v QuotaAlarmQuotaDimension) *string { return v.Key }).(pulumi.StringPtrOutput)
 }
 
-// The Value of quota_dimensions.
+// The Value of `quotaDimensions`.
 func (o QuotaAlarmQuotaDimensionOutput) Value() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v QuotaAlarmQuotaDimension) *string { return v.Value }).(pulumi.StringPtrOutput)
 }
@@ -432,13 +438,13 @@ func (o TemplateApplicationsDimensionArrayOutput) Index(i pulumi.IntInput) Templ
 }
 
 type TemplateApplicationsQuotaApplicationDetail struct {
-	// Alibaba Cloud account (primary account).
+	// (String) Alibaba Cloud account (primary account).
 	AliyunUid *string `pulumi:"aliyunUid"`
-	// The ID of the quota promotion request.
+	// (String) The ID of the quota promotion request.
 	ApplicationId *string `pulumi:"applicationId"`
-	// The approved quota value of the quota increase request.
+	// (Float) The approved quota value of the quota increase request.
 	ApproveValue *float64 `pulumi:"approveValue"`
-	// Approval comments on quota increase applications.
+	// (String) Approval comments on quota increase applications.
 	AuditReason *string `pulumi:"auditReason"`
 	// Quota dimension. See `dimensions` below.
 	Dimensions map[string]string `pulumi:"dimensions"`
@@ -446,24 +452,23 @@ type TemplateApplicationsQuotaApplicationDetail struct {
 	// - zh (default): Chinese.
 	// - en: English.
 	EnvLanguage *string `pulumi:"envLanguage"`
-	// Whether to send notification of quota application result. Value:
-	// - 0 (default): No.
-	// - 3: Yes.
+	// Whether to send notification of the quota application result. Supported values:
 	NoticeType *int `pulumi:"noticeType"`
-	// Quota calculation period.
+	// Quota calculation period. See `period` below.
 	Period *TemplateApplicationsQuotaApplicationDetailPeriod `pulumi:"period"`
-	// Quota ARN.
+	// (String) Quota ARN.
 	QuotaArn *string `pulumi:"quotaArn"`
-	// The quota description.
+	// (String) The quota description.
 	QuotaDescription *string `pulumi:"quotaDescription"`
-	// The quota name.
+	// (String) The quota name.
 	QuotaName *string `pulumi:"quotaName"`
-	// Quota unit.
+	// (String) Quota unit.
 	QuotaUnit *string `pulumi:"quotaUnit"`
 	// Reason for quota application.
+	//
 	// > **NOTE:**  The quota request is approved by the technical support of each cloud service. If you want to increase the chance of passing, please fill in a reasonable application value and detailed application reasons when applying for quota.
 	Reason *string `pulumi:"reason"`
-	// The approval status of the quota promotion application. Value:
+	// (String) The approval status of the quota promotion application. Value:
 	// - Disagree: reject.
 	// - Approve: approved.
 	// - Process: under review.
@@ -483,13 +488,13 @@ type TemplateApplicationsQuotaApplicationDetailInput interface {
 }
 
 type TemplateApplicationsQuotaApplicationDetailArgs struct {
-	// Alibaba Cloud account (primary account).
+	// (String) Alibaba Cloud account (primary account).
 	AliyunUid pulumi.StringPtrInput `pulumi:"aliyunUid"`
-	// The ID of the quota promotion request.
+	// (String) The ID of the quota promotion request.
 	ApplicationId pulumi.StringPtrInput `pulumi:"applicationId"`
-	// The approved quota value of the quota increase request.
+	// (Float) The approved quota value of the quota increase request.
 	ApproveValue pulumi.Float64PtrInput `pulumi:"approveValue"`
-	// Approval comments on quota increase applications.
+	// (String) Approval comments on quota increase applications.
 	AuditReason pulumi.StringPtrInput `pulumi:"auditReason"`
 	// Quota dimension. See `dimensions` below.
 	Dimensions pulumi.StringMapInput `pulumi:"dimensions"`
@@ -497,24 +502,23 @@ type TemplateApplicationsQuotaApplicationDetailArgs struct {
 	// - zh (default): Chinese.
 	// - en: English.
 	EnvLanguage pulumi.StringPtrInput `pulumi:"envLanguage"`
-	// Whether to send notification of quota application result. Value:
-	// - 0 (default): No.
-	// - 3: Yes.
+	// Whether to send notification of the quota application result. Supported values:
 	NoticeType pulumi.IntPtrInput `pulumi:"noticeType"`
-	// Quota calculation period.
+	// Quota calculation period. See `period` below.
 	Period TemplateApplicationsQuotaApplicationDetailPeriodPtrInput `pulumi:"period"`
-	// Quota ARN.
+	// (String) Quota ARN.
 	QuotaArn pulumi.StringPtrInput `pulumi:"quotaArn"`
-	// The quota description.
+	// (String) The quota description.
 	QuotaDescription pulumi.StringPtrInput `pulumi:"quotaDescription"`
-	// The quota name.
+	// (String) The quota name.
 	QuotaName pulumi.StringPtrInput `pulumi:"quotaName"`
-	// Quota unit.
+	// (String) Quota unit.
 	QuotaUnit pulumi.StringPtrInput `pulumi:"quotaUnit"`
 	// Reason for quota application.
+	//
 	// > **NOTE:**  The quota request is approved by the technical support of each cloud service. If you want to increase the chance of passing, please fill in a reasonable application value and detailed application reasons when applying for quota.
 	Reason pulumi.StringPtrInput `pulumi:"reason"`
-	// The approval status of the quota promotion application. Value:
+	// (String) The approval status of the quota promotion application. Value:
 	// - Disagree: reject.
 	// - Approve: approved.
 	// - Process: under review.
@@ -573,22 +577,22 @@ func (o TemplateApplicationsQuotaApplicationDetailOutput) ToTemplateApplications
 	return o
 }
 
-// Alibaba Cloud account (primary account).
+// (String) Alibaba Cloud account (primary account).
 func (o TemplateApplicationsQuotaApplicationDetailOutput) AliyunUid() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v TemplateApplicationsQuotaApplicationDetail) *string { return v.AliyunUid }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the quota promotion request.
+// (String) The ID of the quota promotion request.
 func (o TemplateApplicationsQuotaApplicationDetailOutput) ApplicationId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v TemplateApplicationsQuotaApplicationDetail) *string { return v.ApplicationId }).(pulumi.StringPtrOutput)
 }
 
-// The approved quota value of the quota increase request.
+// (Float) The approved quota value of the quota increase request.
 func (o TemplateApplicationsQuotaApplicationDetailOutput) ApproveValue() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v TemplateApplicationsQuotaApplicationDetail) *float64 { return v.ApproveValue }).(pulumi.Float64PtrOutput)
 }
 
-// Approval comments on quota increase applications.
+// (String) Approval comments on quota increase applications.
 func (o TemplateApplicationsQuotaApplicationDetailOutput) AuditReason() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v TemplateApplicationsQuotaApplicationDetail) *string { return v.AuditReason }).(pulumi.StringPtrOutput)
 }
@@ -605,47 +609,46 @@ func (o TemplateApplicationsQuotaApplicationDetailOutput) EnvLanguage() pulumi.S
 	return o.ApplyT(func(v TemplateApplicationsQuotaApplicationDetail) *string { return v.EnvLanguage }).(pulumi.StringPtrOutput)
 }
 
-// Whether to send notification of quota application result. Value:
-// - 0 (default): No.
-// - 3: Yes.
+// Whether to send notification of the quota application result. Supported values:
 func (o TemplateApplicationsQuotaApplicationDetailOutput) NoticeType() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v TemplateApplicationsQuotaApplicationDetail) *int { return v.NoticeType }).(pulumi.IntPtrOutput)
 }
 
-// Quota calculation period.
+// Quota calculation period. See `period` below.
 func (o TemplateApplicationsQuotaApplicationDetailOutput) Period() TemplateApplicationsQuotaApplicationDetailPeriodPtrOutput {
 	return o.ApplyT(func(v TemplateApplicationsQuotaApplicationDetail) *TemplateApplicationsQuotaApplicationDetailPeriod {
 		return v.Period
 	}).(TemplateApplicationsQuotaApplicationDetailPeriodPtrOutput)
 }
 
-// Quota ARN.
+// (String) Quota ARN.
 func (o TemplateApplicationsQuotaApplicationDetailOutput) QuotaArn() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v TemplateApplicationsQuotaApplicationDetail) *string { return v.QuotaArn }).(pulumi.StringPtrOutput)
 }
 
-// The quota description.
+// (String) The quota description.
 func (o TemplateApplicationsQuotaApplicationDetailOutput) QuotaDescription() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v TemplateApplicationsQuotaApplicationDetail) *string { return v.QuotaDescription }).(pulumi.StringPtrOutput)
 }
 
-// The quota name.
+// (String) The quota name.
 func (o TemplateApplicationsQuotaApplicationDetailOutput) QuotaName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v TemplateApplicationsQuotaApplicationDetail) *string { return v.QuotaName }).(pulumi.StringPtrOutput)
 }
 
-// Quota unit.
+// (String) Quota unit.
 func (o TemplateApplicationsQuotaApplicationDetailOutput) QuotaUnit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v TemplateApplicationsQuotaApplicationDetail) *string { return v.QuotaUnit }).(pulumi.StringPtrOutput)
 }
 
 // Reason for quota application.
+//
 // > **NOTE:**  The quota request is approved by the technical support of each cloud service. If you want to increase the chance of passing, please fill in a reasonable application value and detailed application reasons when applying for quota.
 func (o TemplateApplicationsQuotaApplicationDetailOutput) Reason() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v TemplateApplicationsQuotaApplicationDetail) *string { return v.Reason }).(pulumi.StringPtrOutput)
 }
 
-// The approval status of the quota promotion application. Value:
+// (String) The approval status of the quota promotion application. Value:
 // - Disagree: reject.
 // - Approve: approved.
 // - Process: under review.
@@ -675,9 +678,9 @@ func (o TemplateApplicationsQuotaApplicationDetailArrayOutput) Index(i pulumi.In
 }
 
 type TemplateApplicationsQuotaApplicationDetailPeriod struct {
-	// Quota calculation cycle unit.
+	// (String) Quota calculation cycle unit.
 	PeriodUnit *string `pulumi:"periodUnit"`
-	// The quota calculation period value.
+	// (Int) The quota calculation period value.
 	PeriodValue *int `pulumi:"periodValue"`
 }
 
@@ -693,9 +696,9 @@ type TemplateApplicationsQuotaApplicationDetailPeriodInput interface {
 }
 
 type TemplateApplicationsQuotaApplicationDetailPeriodArgs struct {
-	// Quota calculation cycle unit.
+	// (String) Quota calculation cycle unit.
 	PeriodUnit pulumi.StringPtrInput `pulumi:"periodUnit"`
-	// The quota calculation period value.
+	// (Int) The quota calculation period value.
 	PeriodValue pulumi.IntPtrInput `pulumi:"periodValue"`
 }
 
@@ -776,12 +779,12 @@ func (o TemplateApplicationsQuotaApplicationDetailPeriodOutput) ToTemplateApplic
 	}).(TemplateApplicationsQuotaApplicationDetailPeriodPtrOutput)
 }
 
-// Quota calculation cycle unit.
+// (String) Quota calculation cycle unit.
 func (o TemplateApplicationsQuotaApplicationDetailPeriodOutput) PeriodUnit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v TemplateApplicationsQuotaApplicationDetailPeriod) *string { return v.PeriodUnit }).(pulumi.StringPtrOutput)
 }
 
-// The quota calculation period value.
+// (Int) The quota calculation period value.
 func (o TemplateApplicationsQuotaApplicationDetailPeriodOutput) PeriodValue() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v TemplateApplicationsQuotaApplicationDetailPeriod) *int { return v.PeriodValue }).(pulumi.IntPtrOutput)
 }
@@ -810,7 +813,7 @@ func (o TemplateApplicationsQuotaApplicationDetailPeriodPtrOutput) Elem() Templa
 	}).(TemplateApplicationsQuotaApplicationDetailPeriodOutput)
 }
 
-// Quota calculation cycle unit.
+// (String) Quota calculation cycle unit.
 func (o TemplateApplicationsQuotaApplicationDetailPeriodPtrOutput) PeriodUnit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *TemplateApplicationsQuotaApplicationDetailPeriod) *string {
 		if v == nil {
@@ -820,7 +823,7 @@ func (o TemplateApplicationsQuotaApplicationDetailPeriodPtrOutput) PeriodUnit() 
 	}).(pulumi.StringPtrOutput)
 }
 
-// The quota calculation period value.
+// (Int) The quota calculation period value.
 func (o TemplateApplicationsQuotaApplicationDetailPeriodPtrOutput) PeriodValue() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *TemplateApplicationsQuotaApplicationDetailPeriod) *int {
 		if v == nil {
@@ -831,9 +834,9 @@ func (o TemplateApplicationsQuotaApplicationDetailPeriodPtrOutput) PeriodValue()
 }
 
 type TemplateQuotaDimension struct {
-	// The Key of quota_dimensions.
+	// The Key of `quotaDimensions`.
 	Key *string `pulumi:"key"`
-	// The Value of quota_dimensions.
+	// The Value of `quotaDimensions`.
 	Value *string `pulumi:"value"`
 }
 
@@ -849,9 +852,9 @@ type TemplateQuotaDimensionInput interface {
 }
 
 type TemplateQuotaDimensionArgs struct {
-	// The Key of quota_dimensions.
+	// The Key of `quotaDimensions`.
 	Key pulumi.StringPtrInput `pulumi:"key"`
-	// The Value of quota_dimensions.
+	// The Value of `quotaDimensions`.
 	Value pulumi.StringPtrInput `pulumi:"value"`
 }
 
@@ -906,12 +909,12 @@ func (o TemplateQuotaDimensionOutput) ToTemplateQuotaDimensionOutputWithContext(
 	return o
 }
 
-// The Key of quota_dimensions.
+// The Key of `quotaDimensions`.
 func (o TemplateQuotaDimensionOutput) Key() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v TemplateQuotaDimension) *string { return v.Key }).(pulumi.StringPtrOutput)
 }
 
-// The Value of quota_dimensions.
+// The Value of `quotaDimensions`.
 func (o TemplateQuotaDimensionOutput) Value() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v TemplateQuotaDimension) *string { return v.Value }).(pulumi.StringPtrOutput)
 }
@@ -937,22 +940,38 @@ func (o TemplateQuotaDimensionArrayOutput) Index(i pulumi.IntInput) TemplateQuot
 }
 
 type GetApplicationInfosApplication struct {
-	ApplicationId    string                                    `pulumi:"applicationId"`
-	ApproveValue     string                                    `pulumi:"approveValue"`
-	AuditReason      string                                    `pulumi:"auditReason"`
-	DesireValue      float64                                   `pulumi:"desireValue"`
-	Dimensions       []GetApplicationInfosApplicationDimension `pulumi:"dimensions"`
-	EffectiveTime    string                                    `pulumi:"effectiveTime"`
-	ExpireTime       string                                    `pulumi:"expireTime"`
-	Id               string                                    `pulumi:"id"`
-	NoticeType       int                                       `pulumi:"noticeType"`
-	ProductCode      string                                    `pulumi:"productCode"`
-	QuotaActionCode  string                                    `pulumi:"quotaActionCode"`
-	QuotaDescription string                                    `pulumi:"quotaDescription"`
-	QuotaName        string                                    `pulumi:"quotaName"`
-	QuotaUnit        string                                    `pulumi:"quotaUnit"`
-	Reason           string                                    `pulumi:"reason"`
-	Status           string                                    `pulumi:"status"`
+	// (String) The first ID of the resource.
+	ApplicationId string `pulumi:"applicationId"`
+	// (String) The approve value.
+	ApproveValue string `pulumi:"approveValue"`
+	// (String) The audit reason.
+	AuditReason string `pulumi:"auditReason"`
+	// (Float) The desire value of the quota application.
+	DesireValue float64 `pulumi:"desireValue"`
+	// The quota dimensions. See `dimensions` below.
+	Dimensions []GetApplicationInfosApplicationDimension `pulumi:"dimensions"`
+	// (String) The effective time.
+	EffectiveTime string `pulumi:"effectiveTime"`
+	// (String) The expire time.
+	ExpireTime string `pulumi:"expireTime"`
+	// (String) The ID of the Application Info.
+	Id string `pulumi:"id"`
+	// (Int) The notice type.
+	NoticeType int `pulumi:"noticeType"`
+	// The product code.
+	ProductCode string `pulumi:"productCode"`
+	// The ID of quota action.
+	QuotaActionCode string `pulumi:"quotaActionCode"`
+	// (String) The description of the quota.
+	QuotaDescription string `pulumi:"quotaDescription"`
+	// (String) The name of the quota.
+	QuotaName string `pulumi:"quotaName"`
+	// (String) The quota unit.
+	QuotaUnit string `pulumi:"quotaUnit"`
+	// (String) The reason of the quota application.
+	Reason string `pulumi:"reason"`
+	// The status of the quota application. Valid Values: `Agree`, `Disagree` and `Process`.
+	Status string `pulumi:"status"`
 }
 
 // GetApplicationInfosApplicationInput is an input type that accepts GetApplicationInfosApplicationArgs and GetApplicationInfosApplicationOutput values.
@@ -967,22 +986,38 @@ type GetApplicationInfosApplicationInput interface {
 }
 
 type GetApplicationInfosApplicationArgs struct {
-	ApplicationId    pulumi.StringInput                                `pulumi:"applicationId"`
-	ApproveValue     pulumi.StringInput                                `pulumi:"approveValue"`
-	AuditReason      pulumi.StringInput                                `pulumi:"auditReason"`
-	DesireValue      pulumi.Float64Input                               `pulumi:"desireValue"`
-	Dimensions       GetApplicationInfosApplicationDimensionArrayInput `pulumi:"dimensions"`
-	EffectiveTime    pulumi.StringInput                                `pulumi:"effectiveTime"`
-	ExpireTime       pulumi.StringInput                                `pulumi:"expireTime"`
-	Id               pulumi.StringInput                                `pulumi:"id"`
-	NoticeType       pulumi.IntInput                                   `pulumi:"noticeType"`
-	ProductCode      pulumi.StringInput                                `pulumi:"productCode"`
-	QuotaActionCode  pulumi.StringInput                                `pulumi:"quotaActionCode"`
-	QuotaDescription pulumi.StringInput                                `pulumi:"quotaDescription"`
-	QuotaName        pulumi.StringInput                                `pulumi:"quotaName"`
-	QuotaUnit        pulumi.StringInput                                `pulumi:"quotaUnit"`
-	Reason           pulumi.StringInput                                `pulumi:"reason"`
-	Status           pulumi.StringInput                                `pulumi:"status"`
+	// (String) The first ID of the resource.
+	ApplicationId pulumi.StringInput `pulumi:"applicationId"`
+	// (String) The approve value.
+	ApproveValue pulumi.StringInput `pulumi:"approveValue"`
+	// (String) The audit reason.
+	AuditReason pulumi.StringInput `pulumi:"auditReason"`
+	// (Float) The desire value of the quota application.
+	DesireValue pulumi.Float64Input `pulumi:"desireValue"`
+	// The quota dimensions. See `dimensions` below.
+	Dimensions GetApplicationInfosApplicationDimensionArrayInput `pulumi:"dimensions"`
+	// (String) The effective time.
+	EffectiveTime pulumi.StringInput `pulumi:"effectiveTime"`
+	// (String) The expire time.
+	ExpireTime pulumi.StringInput `pulumi:"expireTime"`
+	// (String) The ID of the Application Info.
+	Id pulumi.StringInput `pulumi:"id"`
+	// (Int) The notice type.
+	NoticeType pulumi.IntInput `pulumi:"noticeType"`
+	// The product code.
+	ProductCode pulumi.StringInput `pulumi:"productCode"`
+	// The ID of quota action.
+	QuotaActionCode pulumi.StringInput `pulumi:"quotaActionCode"`
+	// (String) The description of the quota.
+	QuotaDescription pulumi.StringInput `pulumi:"quotaDescription"`
+	// (String) The name of the quota.
+	QuotaName pulumi.StringInput `pulumi:"quotaName"`
+	// (String) The quota unit.
+	QuotaUnit pulumi.StringInput `pulumi:"quotaUnit"`
+	// (String) The reason of the quota application.
+	Reason pulumi.StringInput `pulumi:"reason"`
+	// The status of the quota application. Valid Values: `Agree`, `Disagree` and `Process`.
+	Status pulumi.StringInput `pulumi:"status"`
 }
 
 func (GetApplicationInfosApplicationArgs) ElementType() reflect.Type {
@@ -1036,66 +1071,82 @@ func (o GetApplicationInfosApplicationOutput) ToGetApplicationInfosApplicationOu
 	return o
 }
 
+// (String) The first ID of the resource.
 func (o GetApplicationInfosApplicationOutput) ApplicationId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationInfosApplication) string { return v.ApplicationId }).(pulumi.StringOutput)
 }
 
+// (String) The approve value.
 func (o GetApplicationInfosApplicationOutput) ApproveValue() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationInfosApplication) string { return v.ApproveValue }).(pulumi.StringOutput)
 }
 
+// (String) The audit reason.
 func (o GetApplicationInfosApplicationOutput) AuditReason() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationInfosApplication) string { return v.AuditReason }).(pulumi.StringOutput)
 }
 
+// (Float) The desire value of the quota application.
 func (o GetApplicationInfosApplicationOutput) DesireValue() pulumi.Float64Output {
 	return o.ApplyT(func(v GetApplicationInfosApplication) float64 { return v.DesireValue }).(pulumi.Float64Output)
 }
 
+// The quota dimensions. See `dimensions` below.
 func (o GetApplicationInfosApplicationOutput) Dimensions() GetApplicationInfosApplicationDimensionArrayOutput {
 	return o.ApplyT(func(v GetApplicationInfosApplication) []GetApplicationInfosApplicationDimension { return v.Dimensions }).(GetApplicationInfosApplicationDimensionArrayOutput)
 }
 
+// (String) The effective time.
 func (o GetApplicationInfosApplicationOutput) EffectiveTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationInfosApplication) string { return v.EffectiveTime }).(pulumi.StringOutput)
 }
 
+// (String) The expire time.
 func (o GetApplicationInfosApplicationOutput) ExpireTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationInfosApplication) string { return v.ExpireTime }).(pulumi.StringOutput)
 }
 
+// (String) The ID of the Application Info.
 func (o GetApplicationInfosApplicationOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationInfosApplication) string { return v.Id }).(pulumi.StringOutput)
 }
 
+// (Int) The notice type.
 func (o GetApplicationInfosApplicationOutput) NoticeType() pulumi.IntOutput {
 	return o.ApplyT(func(v GetApplicationInfosApplication) int { return v.NoticeType }).(pulumi.IntOutput)
 }
 
+// The product code.
 func (o GetApplicationInfosApplicationOutput) ProductCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationInfosApplication) string { return v.ProductCode }).(pulumi.StringOutput)
 }
 
+// The ID of quota action.
 func (o GetApplicationInfosApplicationOutput) QuotaActionCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationInfosApplication) string { return v.QuotaActionCode }).(pulumi.StringOutput)
 }
 
+// (String) The description of the quota.
 func (o GetApplicationInfosApplicationOutput) QuotaDescription() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationInfosApplication) string { return v.QuotaDescription }).(pulumi.StringOutput)
 }
 
+// (String) The name of the quota.
 func (o GetApplicationInfosApplicationOutput) QuotaName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationInfosApplication) string { return v.QuotaName }).(pulumi.StringOutput)
 }
 
+// (String) The quota unit.
 func (o GetApplicationInfosApplicationOutput) QuotaUnit() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationInfosApplication) string { return v.QuotaUnit }).(pulumi.StringOutput)
 }
 
+// (String) The reason of the quota application.
 func (o GetApplicationInfosApplicationOutput) Reason() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationInfosApplication) string { return v.Reason }).(pulumi.StringOutput)
 }
 
+// The status of the quota application. Valid Values: `Agree`, `Disagree` and `Process`.
 func (o GetApplicationInfosApplicationOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationInfosApplication) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -1121,7 +1172,9 @@ func (o GetApplicationInfosApplicationArrayOutput) Index(i pulumi.IntInput) GetA
 }
 
 type GetApplicationInfosApplicationDimension struct {
-	Key   string `pulumi:"key"`
+	// The key of dimensions.
+	Key string `pulumi:"key"`
+	// The value of dimensions.
 	Value string `pulumi:"value"`
 }
 
@@ -1137,7 +1190,9 @@ type GetApplicationInfosApplicationDimensionInput interface {
 }
 
 type GetApplicationInfosApplicationDimensionArgs struct {
-	Key   pulumi.StringInput `pulumi:"key"`
+	// The key of dimensions.
+	Key pulumi.StringInput `pulumi:"key"`
+	// The value of dimensions.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -1192,10 +1247,12 @@ func (o GetApplicationInfosApplicationDimensionOutput) ToGetApplicationInfosAppl
 	return o
 }
 
+// The key of dimensions.
 func (o GetApplicationInfosApplicationDimensionOutput) Key() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationInfosApplicationDimension) string { return v.Key }).(pulumi.StringOutput)
 }
 
+// The value of dimensions.
 func (o GetApplicationInfosApplicationDimensionOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationInfosApplicationDimension) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -1221,7 +1278,9 @@ func (o GetApplicationInfosApplicationDimensionArrayOutput) Index(i pulumi.IntIn
 }
 
 type GetApplicationInfosDimension struct {
-	Key   *string `pulumi:"key"`
+	// The key of dimensions.
+	Key *string `pulumi:"key"`
+	// The value of dimensions.
 	Value *string `pulumi:"value"`
 }
 
@@ -1237,7 +1296,9 @@ type GetApplicationInfosDimensionInput interface {
 }
 
 type GetApplicationInfosDimensionArgs struct {
-	Key   pulumi.StringPtrInput `pulumi:"key"`
+	// The key of dimensions.
+	Key pulumi.StringPtrInput `pulumi:"key"`
+	// The value of dimensions.
 	Value pulumi.StringPtrInput `pulumi:"value"`
 }
 
@@ -1292,10 +1353,12 @@ func (o GetApplicationInfosDimensionOutput) ToGetApplicationInfosDimensionOutput
 	return o
 }
 
+// The key of dimensions.
 func (o GetApplicationInfosDimensionOutput) Key() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetApplicationInfosDimension) *string { return v.Key }).(pulumi.StringPtrOutput)
 }
 
+// The value of dimensions.
 func (o GetApplicationInfosDimensionOutput) Value() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetApplicationInfosDimension) *string { return v.Value }).(pulumi.StringPtrOutput)
 }
@@ -1321,9 +1384,9 @@ func (o GetApplicationInfosDimensionArrayOutput) Index(i pulumi.IntInput) GetApp
 }
 
 type GetQuotaAlarmsAlarm struct {
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	AlarmId string `pulumi:"alarmId"`
-	// The ID of the Quota Alarm.
+	// (String) The ID of the Quota Alarm.
 	Id string `pulumi:"id"`
 	// The Product Code.
 	ProductCode string `pulumi:"productCode"`
@@ -1331,13 +1394,13 @@ type GetQuotaAlarmsAlarm struct {
 	QuotaActionCode string `pulumi:"quotaActionCode"`
 	// The name of Quota Alarm.
 	QuotaAlarmName string `pulumi:"quotaAlarmName"`
-	// The Quota Dimensions.
+	// The Quota Dimensions. See `quotaDimensions` below.
 	QuotaDimensions []GetQuotaAlarmsAlarmQuotaDimension `pulumi:"quotaDimensions"`
-	// The threshold of Quota Alarm.
+	// (Float) The threshold of Quota Alarm.
 	Threshold float64 `pulumi:"threshold"`
-	// The threshold percent of Quota Alarm.
+	// (Float) The threshold percent of Quota Alarm.
 	ThresholdPercent float64 `pulumi:"thresholdPercent"`
-	// The WebHook of Quota Alarm.
+	// (String) The WebHook of Quota Alarm.
 	WebHook string `pulumi:"webHook"`
 }
 
@@ -1353,9 +1416,9 @@ type GetQuotaAlarmsAlarmInput interface {
 }
 
 type GetQuotaAlarmsAlarmArgs struct {
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	AlarmId pulumi.StringInput `pulumi:"alarmId"`
-	// The ID of the Quota Alarm.
+	// (String) The ID of the Quota Alarm.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The Product Code.
 	ProductCode pulumi.StringInput `pulumi:"productCode"`
@@ -1363,13 +1426,13 @@ type GetQuotaAlarmsAlarmArgs struct {
 	QuotaActionCode pulumi.StringInput `pulumi:"quotaActionCode"`
 	// The name of Quota Alarm.
 	QuotaAlarmName pulumi.StringInput `pulumi:"quotaAlarmName"`
-	// The Quota Dimensions.
+	// The Quota Dimensions. See `quotaDimensions` below.
 	QuotaDimensions GetQuotaAlarmsAlarmQuotaDimensionArrayInput `pulumi:"quotaDimensions"`
-	// The threshold of Quota Alarm.
+	// (Float) The threshold of Quota Alarm.
 	Threshold pulumi.Float64Input `pulumi:"threshold"`
-	// The threshold percent of Quota Alarm.
+	// (Float) The threshold percent of Quota Alarm.
 	ThresholdPercent pulumi.Float64Input `pulumi:"thresholdPercent"`
-	// The WebHook of Quota Alarm.
+	// (String) The WebHook of Quota Alarm.
 	WebHook pulumi.StringInput `pulumi:"webHook"`
 }
 
@@ -1424,12 +1487,12 @@ func (o GetQuotaAlarmsAlarmOutput) ToGetQuotaAlarmsAlarmOutputWithContext(ctx co
 	return o
 }
 
-// The first ID of the resource.
+// (String) The first ID of the resource.
 func (o GetQuotaAlarmsAlarmOutput) AlarmId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetQuotaAlarmsAlarm) string { return v.AlarmId }).(pulumi.StringOutput)
 }
 
-// The ID of the Quota Alarm.
+// (String) The ID of the Quota Alarm.
 func (o GetQuotaAlarmsAlarmOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetQuotaAlarmsAlarm) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -1449,22 +1512,22 @@ func (o GetQuotaAlarmsAlarmOutput) QuotaAlarmName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetQuotaAlarmsAlarm) string { return v.QuotaAlarmName }).(pulumi.StringOutput)
 }
 
-// The Quota Dimensions.
+// The Quota Dimensions. See `quotaDimensions` below.
 func (o GetQuotaAlarmsAlarmOutput) QuotaDimensions() GetQuotaAlarmsAlarmQuotaDimensionArrayOutput {
 	return o.ApplyT(func(v GetQuotaAlarmsAlarm) []GetQuotaAlarmsAlarmQuotaDimension { return v.QuotaDimensions }).(GetQuotaAlarmsAlarmQuotaDimensionArrayOutput)
 }
 
-// The threshold of Quota Alarm.
+// (Float) The threshold of Quota Alarm.
 func (o GetQuotaAlarmsAlarmOutput) Threshold() pulumi.Float64Output {
 	return o.ApplyT(func(v GetQuotaAlarmsAlarm) float64 { return v.Threshold }).(pulumi.Float64Output)
 }
 
-// The threshold percent of Quota Alarm.
+// (Float) The threshold percent of Quota Alarm.
 func (o GetQuotaAlarmsAlarmOutput) ThresholdPercent() pulumi.Float64Output {
 	return o.ApplyT(func(v GetQuotaAlarmsAlarm) float64 { return v.ThresholdPercent }).(pulumi.Float64Output)
 }
 
-// The WebHook of Quota Alarm.
+// (String) The WebHook of Quota Alarm.
 func (o GetQuotaAlarmsAlarmOutput) WebHook() pulumi.StringOutput {
 	return o.ApplyT(func(v GetQuotaAlarmsAlarm) string { return v.WebHook }).(pulumi.StringOutput)
 }
@@ -1490,9 +1553,9 @@ func (o GetQuotaAlarmsAlarmArrayOutput) Index(i pulumi.IntInput) GetQuotaAlarmsA
 }
 
 type GetQuotaAlarmsAlarmQuotaDimension struct {
-	// The key of quota_dimensions.
+	// The key of `quotaDimensions`.
 	Key string `pulumi:"key"`
-	// The value of quota_dimensions.
+	// The value of `quotaDimensions`.
 	Value string `pulumi:"value"`
 }
 
@@ -1508,9 +1571,9 @@ type GetQuotaAlarmsAlarmQuotaDimensionInput interface {
 }
 
 type GetQuotaAlarmsAlarmQuotaDimensionArgs struct {
-	// The key of quota_dimensions.
+	// The key of `quotaDimensions`.
 	Key pulumi.StringInput `pulumi:"key"`
-	// The value of quota_dimensions.
+	// The value of `quotaDimensions`.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -1565,12 +1628,12 @@ func (o GetQuotaAlarmsAlarmQuotaDimensionOutput) ToGetQuotaAlarmsAlarmQuotaDimen
 	return o
 }
 
-// The key of quota_dimensions.
+// The key of `quotaDimensions`.
 func (o GetQuotaAlarmsAlarmQuotaDimensionOutput) Key() pulumi.StringOutput {
 	return o.ApplyT(func(v GetQuotaAlarmsAlarmQuotaDimension) string { return v.Key }).(pulumi.StringOutput)
 }
 
-// The value of quota_dimensions.
+// The value of `quotaDimensions`.
 func (o GetQuotaAlarmsAlarmQuotaDimensionOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetQuotaAlarmsAlarmQuotaDimension) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -1596,7 +1659,9 @@ func (o GetQuotaAlarmsAlarmQuotaDimensionArrayOutput) Index(i pulumi.IntInput) G
 }
 
 type GetQuotaAlarmsQuotaDimension struct {
-	Key   *string `pulumi:"key"`
+	// The key of `quotaDimensions`.
+	Key *string `pulumi:"key"`
+	// The value of `quotaDimensions`.
 	Value *string `pulumi:"value"`
 }
 
@@ -1612,7 +1677,9 @@ type GetQuotaAlarmsQuotaDimensionInput interface {
 }
 
 type GetQuotaAlarmsQuotaDimensionArgs struct {
-	Key   pulumi.StringPtrInput `pulumi:"key"`
+	// The key of `quotaDimensions`.
+	Key pulumi.StringPtrInput `pulumi:"key"`
+	// The value of `quotaDimensions`.
 	Value pulumi.StringPtrInput `pulumi:"value"`
 }
 
@@ -1667,10 +1734,12 @@ func (o GetQuotaAlarmsQuotaDimensionOutput) ToGetQuotaAlarmsQuotaDimensionOutput
 	return o
 }
 
+// The key of `quotaDimensions`.
 func (o GetQuotaAlarmsQuotaDimensionOutput) Key() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetQuotaAlarmsQuotaDimension) *string { return v.Key }).(pulumi.StringPtrOutput)
 }
 
+// The value of `quotaDimensions`.
 func (o GetQuotaAlarmsQuotaDimensionOutput) Value() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetQuotaAlarmsQuotaDimension) *string { return v.Value }).(pulumi.StringPtrOutput)
 }
@@ -1696,37 +1765,37 @@ func (o GetQuotaAlarmsQuotaDimensionArrayOutput) Index(i pulumi.IntInput) GetQuo
 }
 
 type GetQuotaApplicationsApplication struct {
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	ApplicationId string `pulumi:"applicationId"`
-	// The approve value.
+	// (String) The approve value.
 	ApproveValue string `pulumi:"approveValue"`
-	// The audit reason.
+	// (String) The audit reason.
 	AuditReason string `pulumi:"auditReason"`
-	// The desire value of the quota application.
+	// (Float) The desire value of the quota application.
 	DesireValue float64 `pulumi:"desireValue"`
-	// The quota dimensions.
+	// The quota dimensions. See `dimensions` below.
 	Dimensions []GetQuotaApplicationsApplicationDimension `pulumi:"dimensions"`
-	// The effective time.
+	// (String) The effective time.
 	EffectiveTime string `pulumi:"effectiveTime"`
-	// The expire time.
+	// (String) The expire time.
 	ExpireTime string `pulumi:"expireTime"`
-	// The ID of the Application Info.
+	// (String) The ID of the Application Info.
 	Id string `pulumi:"id"`
-	// The notice type.
+	// (Int) The notice type.
 	NoticeType int `pulumi:"noticeType"`
 	// The product code.
 	ProductCode string `pulumi:"productCode"`
-	// The ID of quota action..
+	// The ID of quota action.
 	QuotaActionCode string `pulumi:"quotaActionCode"`
-	// The description of the quota.
+	// (String) The description of the quota.
 	QuotaDescription string `pulumi:"quotaDescription"`
-	// The name of the quota.
+	// (String) The name of the quota.
 	QuotaName string `pulumi:"quotaName"`
-	// The quota unit.
+	// (String) The quota unit.
 	QuotaUnit string `pulumi:"quotaUnit"`
-	// The reason of the quota application.
+	// (String) The reason of the quota application.
 	Reason string `pulumi:"reason"`
-	// The status of the quota application.
+	// The status of the quota application. Valid Values: `Agree`, `Disagree` and `Process`.
 	Status string `pulumi:"status"`
 }
 
@@ -1742,37 +1811,37 @@ type GetQuotaApplicationsApplicationInput interface {
 }
 
 type GetQuotaApplicationsApplicationArgs struct {
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	ApplicationId pulumi.StringInput `pulumi:"applicationId"`
-	// The approve value.
+	// (String) The approve value.
 	ApproveValue pulumi.StringInput `pulumi:"approveValue"`
-	// The audit reason.
+	// (String) The audit reason.
 	AuditReason pulumi.StringInput `pulumi:"auditReason"`
-	// The desire value of the quota application.
+	// (Float) The desire value of the quota application.
 	DesireValue pulumi.Float64Input `pulumi:"desireValue"`
-	// The quota dimensions.
+	// The quota dimensions. See `dimensions` below.
 	Dimensions GetQuotaApplicationsApplicationDimensionArrayInput `pulumi:"dimensions"`
-	// The effective time.
+	// (String) The effective time.
 	EffectiveTime pulumi.StringInput `pulumi:"effectiveTime"`
-	// The expire time.
+	// (String) The expire time.
 	ExpireTime pulumi.StringInput `pulumi:"expireTime"`
-	// The ID of the Application Info.
+	// (String) The ID of the Application Info.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The notice type.
+	// (Int) The notice type.
 	NoticeType pulumi.IntInput `pulumi:"noticeType"`
 	// The product code.
 	ProductCode pulumi.StringInput `pulumi:"productCode"`
-	// The ID of quota action..
+	// The ID of quota action.
 	QuotaActionCode pulumi.StringInput `pulumi:"quotaActionCode"`
-	// The description of the quota.
+	// (String) The description of the quota.
 	QuotaDescription pulumi.StringInput `pulumi:"quotaDescription"`
-	// The name of the quota.
+	// (String) The name of the quota.
 	QuotaName pulumi.StringInput `pulumi:"quotaName"`
-	// The quota unit.
+	// (String) The quota unit.
 	QuotaUnit pulumi.StringInput `pulumi:"quotaUnit"`
-	// The reason of the quota application.
+	// (String) The reason of the quota application.
 	Reason pulumi.StringInput `pulumi:"reason"`
-	// The status of the quota application.
+	// The status of the quota application. Valid Values: `Agree`, `Disagree` and `Process`.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -1827,49 +1896,49 @@ func (o GetQuotaApplicationsApplicationOutput) ToGetQuotaApplicationsApplication
 	return o
 }
 
-// The first ID of the resource.
+// (String) The first ID of the resource.
 func (o GetQuotaApplicationsApplicationOutput) ApplicationId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetQuotaApplicationsApplication) string { return v.ApplicationId }).(pulumi.StringOutput)
 }
 
-// The approve value.
+// (String) The approve value.
 func (o GetQuotaApplicationsApplicationOutput) ApproveValue() pulumi.StringOutput {
 	return o.ApplyT(func(v GetQuotaApplicationsApplication) string { return v.ApproveValue }).(pulumi.StringOutput)
 }
 
-// The audit reason.
+// (String) The audit reason.
 func (o GetQuotaApplicationsApplicationOutput) AuditReason() pulumi.StringOutput {
 	return o.ApplyT(func(v GetQuotaApplicationsApplication) string { return v.AuditReason }).(pulumi.StringOutput)
 }
 
-// The desire value of the quota application.
+// (Float) The desire value of the quota application.
 func (o GetQuotaApplicationsApplicationOutput) DesireValue() pulumi.Float64Output {
 	return o.ApplyT(func(v GetQuotaApplicationsApplication) float64 { return v.DesireValue }).(pulumi.Float64Output)
 }
 
-// The quota dimensions.
+// The quota dimensions. See `dimensions` below.
 func (o GetQuotaApplicationsApplicationOutput) Dimensions() GetQuotaApplicationsApplicationDimensionArrayOutput {
 	return o.ApplyT(func(v GetQuotaApplicationsApplication) []GetQuotaApplicationsApplicationDimension {
 		return v.Dimensions
 	}).(GetQuotaApplicationsApplicationDimensionArrayOutput)
 }
 
-// The effective time.
+// (String) The effective time.
 func (o GetQuotaApplicationsApplicationOutput) EffectiveTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetQuotaApplicationsApplication) string { return v.EffectiveTime }).(pulumi.StringOutput)
 }
 
-// The expire time.
+// (String) The expire time.
 func (o GetQuotaApplicationsApplicationOutput) ExpireTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetQuotaApplicationsApplication) string { return v.ExpireTime }).(pulumi.StringOutput)
 }
 
-// The ID of the Application Info.
+// (String) The ID of the Application Info.
 func (o GetQuotaApplicationsApplicationOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetQuotaApplicationsApplication) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The notice type.
+// (Int) The notice type.
 func (o GetQuotaApplicationsApplicationOutput) NoticeType() pulumi.IntOutput {
 	return o.ApplyT(func(v GetQuotaApplicationsApplication) int { return v.NoticeType }).(pulumi.IntOutput)
 }
@@ -1879,32 +1948,32 @@ func (o GetQuotaApplicationsApplicationOutput) ProductCode() pulumi.StringOutput
 	return o.ApplyT(func(v GetQuotaApplicationsApplication) string { return v.ProductCode }).(pulumi.StringOutput)
 }
 
-// The ID of quota action..
+// The ID of quota action.
 func (o GetQuotaApplicationsApplicationOutput) QuotaActionCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetQuotaApplicationsApplication) string { return v.QuotaActionCode }).(pulumi.StringOutput)
 }
 
-// The description of the quota.
+// (String) The description of the quota.
 func (o GetQuotaApplicationsApplicationOutput) QuotaDescription() pulumi.StringOutput {
 	return o.ApplyT(func(v GetQuotaApplicationsApplication) string { return v.QuotaDescription }).(pulumi.StringOutput)
 }
 
-// The name of the quota.
+// (String) The name of the quota.
 func (o GetQuotaApplicationsApplicationOutput) QuotaName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetQuotaApplicationsApplication) string { return v.QuotaName }).(pulumi.StringOutput)
 }
 
-// The quota unit.
+// (String) The quota unit.
 func (o GetQuotaApplicationsApplicationOutput) QuotaUnit() pulumi.StringOutput {
 	return o.ApplyT(func(v GetQuotaApplicationsApplication) string { return v.QuotaUnit }).(pulumi.StringOutput)
 }
 
-// The reason of the quota application.
+// (String) The reason of the quota application.
 func (o GetQuotaApplicationsApplicationOutput) Reason() pulumi.StringOutput {
 	return o.ApplyT(func(v GetQuotaApplicationsApplication) string { return v.Reason }).(pulumi.StringOutput)
 }
 
-// The status of the quota application.
+// The status of the quota application. Valid Values: `Agree`, `Disagree` and `Process`.
 func (o GetQuotaApplicationsApplicationOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetQuotaApplicationsApplication) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -2036,7 +2105,9 @@ func (o GetQuotaApplicationsApplicationDimensionArrayOutput) Index(i pulumi.IntI
 }
 
 type GetQuotaApplicationsDimension struct {
-	Key   *string `pulumi:"key"`
+	// The key of dimensions.
+	Key *string `pulumi:"key"`
+	// The value of dimensions.
 	Value *string `pulumi:"value"`
 }
 
@@ -2052,7 +2123,9 @@ type GetQuotaApplicationsDimensionInput interface {
 }
 
 type GetQuotaApplicationsDimensionArgs struct {
-	Key   pulumi.StringPtrInput `pulumi:"key"`
+	// The key of dimensions.
+	Key pulumi.StringPtrInput `pulumi:"key"`
+	// The value of dimensions.
 	Value pulumi.StringPtrInput `pulumi:"value"`
 }
 
@@ -2107,10 +2180,12 @@ func (o GetQuotaApplicationsDimensionOutput) ToGetQuotaApplicationsDimensionOutp
 	return o
 }
 
+// The key of dimensions.
 func (o GetQuotaApplicationsDimensionOutput) Key() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetQuotaApplicationsDimension) *string { return v.Key }).(pulumi.StringPtrOutput)
 }
 
+// The value of dimensions.
 func (o GetQuotaApplicationsDimensionOutput) Value() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetQuotaApplicationsDimension) *string { return v.Value }).(pulumi.StringPtrOutput)
 }
@@ -2242,31 +2317,31 @@ func (o GetQuotasDimensionArrayOutput) Index(i pulumi.IntInput) GetQuotasDimensi
 }
 
 type GetQuotasQuota struct {
-	// Is the quota adjustable.
+	// (Bool) Is the quota adjustable.
 	Adjustable bool `pulumi:"adjustable"`
-	// The range of quota adjustment.
+	// (List) The range of quota adjustment.
 	ApplicableRanges []string `pulumi:"applicableRanges"`
-	// The type of quota.
+	// (String) The type of quota.
 	ApplicableType string `pulumi:"applicableType"`
-	// Show used quota.
+	// (Bool) Show used quota.
 	Consumable bool `pulumi:"consumable"`
-	// The ID of the Quota.
+	// (String) The ID of the Quota.
 	Id string `pulumi:"id"`
 	// The quota action code.
 	QuotaActionCode string `pulumi:"quotaActionCode"`
-	// The quota description.
+	// (String) The quota description.
 	QuotaDescription string `pulumi:"quotaDescription"`
-	// The quota name.
+	// (String) The quota name.
 	QuotaName string `pulumi:"quotaName"`
-	// The quota type.
+	// (String) The quota type.
 	QuotaType string `pulumi:"quotaType"`
-	// The quota unit.
+	// (String) The quota unit.
 	QuotaUnit string `pulumi:"quotaUnit"`
-	// TotalQuota.
+	// (Float) TotalQuota.
 	TotalQuota float64 `pulumi:"totalQuota"`
-	// The total of usage.
+	// (Float) The total of usage.
 	TotalUsage float64 `pulumi:"totalUsage"`
-	// The unadjustable detail.
+	// (String) The unadjustable detail.
 	UnadjustableDetail string `pulumi:"unadjustableDetail"`
 }
 
@@ -2282,31 +2357,31 @@ type GetQuotasQuotaInput interface {
 }
 
 type GetQuotasQuotaArgs struct {
-	// Is the quota adjustable.
+	// (Bool) Is the quota adjustable.
 	Adjustable pulumi.BoolInput `pulumi:"adjustable"`
-	// The range of quota adjustment.
+	// (List) The range of quota adjustment.
 	ApplicableRanges pulumi.StringArrayInput `pulumi:"applicableRanges"`
-	// The type of quota.
+	// (String) The type of quota.
 	ApplicableType pulumi.StringInput `pulumi:"applicableType"`
-	// Show used quota.
+	// (Bool) Show used quota.
 	Consumable pulumi.BoolInput `pulumi:"consumable"`
-	// The ID of the Quota.
+	// (String) The ID of the Quota.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The quota action code.
 	QuotaActionCode pulumi.StringInput `pulumi:"quotaActionCode"`
-	// The quota description.
+	// (String) The quota description.
 	QuotaDescription pulumi.StringInput `pulumi:"quotaDescription"`
-	// The quota name.
+	// (String) The quota name.
 	QuotaName pulumi.StringInput `pulumi:"quotaName"`
-	// The quota type.
+	// (String) The quota type.
 	QuotaType pulumi.StringInput `pulumi:"quotaType"`
-	// The quota unit.
+	// (String) The quota unit.
 	QuotaUnit pulumi.StringInput `pulumi:"quotaUnit"`
-	// TotalQuota.
+	// (Float) TotalQuota.
 	TotalQuota pulumi.Float64Input `pulumi:"totalQuota"`
-	// The total of usage.
+	// (Float) The total of usage.
 	TotalUsage pulumi.Float64Input `pulumi:"totalUsage"`
-	// The unadjustable detail.
+	// (String) The unadjustable detail.
 	UnadjustableDetail pulumi.StringInput `pulumi:"unadjustableDetail"`
 }
 
@@ -2361,27 +2436,27 @@ func (o GetQuotasQuotaOutput) ToGetQuotasQuotaOutputWithContext(ctx context.Cont
 	return o
 }
 
-// Is the quota adjustable.
+// (Bool) Is the quota adjustable.
 func (o GetQuotasQuotaOutput) Adjustable() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetQuotasQuota) bool { return v.Adjustable }).(pulumi.BoolOutput)
 }
 
-// The range of quota adjustment.
+// (List) The range of quota adjustment.
 func (o GetQuotasQuotaOutput) ApplicableRanges() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetQuotasQuota) []string { return v.ApplicableRanges }).(pulumi.StringArrayOutput)
 }
 
-// The type of quota.
+// (String) The type of quota.
 func (o GetQuotasQuotaOutput) ApplicableType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetQuotasQuota) string { return v.ApplicableType }).(pulumi.StringOutput)
 }
 
-// Show used quota.
+// (Bool) Show used quota.
 func (o GetQuotasQuotaOutput) Consumable() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetQuotasQuota) bool { return v.Consumable }).(pulumi.BoolOutput)
 }
 
-// The ID of the Quota.
+// (String) The ID of the Quota.
 func (o GetQuotasQuotaOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetQuotasQuota) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -2391,37 +2466,37 @@ func (o GetQuotasQuotaOutput) QuotaActionCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetQuotasQuota) string { return v.QuotaActionCode }).(pulumi.StringOutput)
 }
 
-// The quota description.
+// (String) The quota description.
 func (o GetQuotasQuotaOutput) QuotaDescription() pulumi.StringOutput {
 	return o.ApplyT(func(v GetQuotasQuota) string { return v.QuotaDescription }).(pulumi.StringOutput)
 }
 
-// The quota name.
+// (String) The quota name.
 func (o GetQuotasQuotaOutput) QuotaName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetQuotasQuota) string { return v.QuotaName }).(pulumi.StringOutput)
 }
 
-// The quota type.
+// (String) The quota type.
 func (o GetQuotasQuotaOutput) QuotaType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetQuotasQuota) string { return v.QuotaType }).(pulumi.StringOutput)
 }
 
-// The quota unit.
+// (String) The quota unit.
 func (o GetQuotasQuotaOutput) QuotaUnit() pulumi.StringOutput {
 	return o.ApplyT(func(v GetQuotasQuota) string { return v.QuotaUnit }).(pulumi.StringOutput)
 }
 
-// TotalQuota.
+// (Float) TotalQuota.
 func (o GetQuotasQuotaOutput) TotalQuota() pulumi.Float64Output {
 	return o.ApplyT(func(v GetQuotasQuota) float64 { return v.TotalQuota }).(pulumi.Float64Output)
 }
 
-// The total of usage.
+// (Float) The total of usage.
 func (o GetQuotasQuotaOutput) TotalUsage() pulumi.Float64Output {
 	return o.ApplyT(func(v GetQuotasQuota) float64 { return v.TotalUsage }).(pulumi.Float64Output)
 }
 
-// The unadjustable detail.
+// (String) The unadjustable detail.
 func (o GetQuotasQuotaOutput) UnadjustableDetail() pulumi.StringOutput {
 	return o.ApplyT(func(v GetQuotasQuota) string { return v.UnadjustableDetail }).(pulumi.StringOutput)
 }
@@ -2447,31 +2522,34 @@ func (o GetQuotasQuotaArrayOutput) Index(i pulumi.IntInput) GetQuotasQuotaOutput
 }
 
 type GetTemplateApplicationsApplication struct {
-	// The list of Alibaba Cloud accounts (primary accounts) of the resource directory members to which the quota is applied.> Only 50 members can apply for quota increase in batch at a time. For more information about the members of the resource directory, see Query the list of all members in the resource directory.
+	// (List) The list of Alibaba Cloud accounts (primary accounts) of the resource directory members to which the quota is applied.> Only 50 members can apply for quota increase in batch at a time. For more information about the members of the resource directory, see Query the list of all members in the resource directory.
 	AliyunUids []string `pulumi:"aliyunUids"`
-	// The UTC time of the quota increase application.
+	// (String) The UTC time of the quota increase application.
 	ApplyTime string `pulumi:"applyTime"`
 	// Quantity of requisitions in different approval statuses.
 	AuditStatusVos []GetTemplateApplicationsApplicationAuditStatusVo `pulumi:"auditStatusVos"`
 	// The ID of the quota application batch.
 	BatchQuotaApplicationId string `pulumi:"batchQuotaApplicationId"`
-	// The value of the quota request.> The quota request is approved by the technical support of each cloud service. If you want to increase the chance of passing, please fill in a reasonable application value and detailed application reasons when applying for quota.
+	// (Float) The value of the quota request.> The quota request is approved by the technical support of each cloud service. If you want to increase the chance of passing, please fill in a reasonable application value and detailed application reasons when applying for quota.
 	DesireValue float64 `pulumi:"desireValue"`
 	// Quota dimension.
 	Dimensions []GetTemplateApplicationsApplicationDimension `pulumi:"dimensions"`
-	// The UTC time when the quota takes effect. This parameter applies only to the equity quota (WhiteListLabel).> If the current account does not select the effective time, the default is the submission time.
+	// (String) The UTC time when the quota takes effect. This parameter applies only to the equity quota (WhiteListLabel).> If the current account does not select the effective time, the default is the submission time.
 	EffectiveTime string `pulumi:"effectiveTime"`
-	// The UTC time when the quota expires. This parameter applies only to the equity quota (WhiteListLabel).> If No Expiration Time is selected for the current account, the expiration time is 99 years from the effective time of the current quota.
+	// (String) The UTC time when the quota expires. This parameter applies only to the equity quota (WhiteListLabel).> If No Expiration Time is selected for the current account, the expiration time is 99 years from the effective time of the current quota.
 	ExpireTime string `pulumi:"expireTime"`
-	// The ID of the quota application batch.
+	// (String) The ID of the quota application batch.
 	Id string `pulumi:"id"`
 	// Cloud service name abbreviation.> For more information about cloud services that support quota centers, see Cloud services that support quota centers.
 	ProductCode string `pulumi:"productCode"`
 	// The quota ID.
 	QuotaActionCode string `pulumi:"quotaActionCode"`
-	// The quota type. Value: `CommonQuota`, `FlowControl` and `WhiteListLabel`.
+	// The quota type. Supported values:
+	// - `CommonQuota`: Common quota.
+	// - `FlowControl`: Flow control.
+	// - `WhiteListLabel`: Whitelist label.
 	QuotaCategory string `pulumi:"quotaCategory"`
-	// Reason for quota application.> The quota request is approved by the technical support of each cloud service. If you want to increase the chance of passing, please fill in a reasonable application value and detailed application reasons when applying for quota.
+	// (String) Reason for quota application.> The quota request is approved by the technical support of each cloud service. If you want to increase the chance of passing, please fill in a reasonable application value and detailed application reasons when applying for quota.
 	Reason string `pulumi:"reason"`
 }
 
@@ -2487,31 +2565,34 @@ type GetTemplateApplicationsApplicationInput interface {
 }
 
 type GetTemplateApplicationsApplicationArgs struct {
-	// The list of Alibaba Cloud accounts (primary accounts) of the resource directory members to which the quota is applied.> Only 50 members can apply for quota increase in batch at a time. For more information about the members of the resource directory, see Query the list of all members in the resource directory.
+	// (List) The list of Alibaba Cloud accounts (primary accounts) of the resource directory members to which the quota is applied.> Only 50 members can apply for quota increase in batch at a time. For more information about the members of the resource directory, see Query the list of all members in the resource directory.
 	AliyunUids pulumi.StringArrayInput `pulumi:"aliyunUids"`
-	// The UTC time of the quota increase application.
+	// (String) The UTC time of the quota increase application.
 	ApplyTime pulumi.StringInput `pulumi:"applyTime"`
 	// Quantity of requisitions in different approval statuses.
 	AuditStatusVos GetTemplateApplicationsApplicationAuditStatusVoArrayInput `pulumi:"auditStatusVos"`
 	// The ID of the quota application batch.
 	BatchQuotaApplicationId pulumi.StringInput `pulumi:"batchQuotaApplicationId"`
-	// The value of the quota request.> The quota request is approved by the technical support of each cloud service. If you want to increase the chance of passing, please fill in a reasonable application value and detailed application reasons when applying for quota.
+	// (Float) The value of the quota request.> The quota request is approved by the technical support of each cloud service. If you want to increase the chance of passing, please fill in a reasonable application value and detailed application reasons when applying for quota.
 	DesireValue pulumi.Float64Input `pulumi:"desireValue"`
 	// Quota dimension.
 	Dimensions GetTemplateApplicationsApplicationDimensionArrayInput `pulumi:"dimensions"`
-	// The UTC time when the quota takes effect. This parameter applies only to the equity quota (WhiteListLabel).> If the current account does not select the effective time, the default is the submission time.
+	// (String) The UTC time when the quota takes effect. This parameter applies only to the equity quota (WhiteListLabel).> If the current account does not select the effective time, the default is the submission time.
 	EffectiveTime pulumi.StringInput `pulumi:"effectiveTime"`
-	// The UTC time when the quota expires. This parameter applies only to the equity quota (WhiteListLabel).> If No Expiration Time is selected for the current account, the expiration time is 99 years from the effective time of the current quota.
+	// (String) The UTC time when the quota expires. This parameter applies only to the equity quota (WhiteListLabel).> If No Expiration Time is selected for the current account, the expiration time is 99 years from the effective time of the current quota.
 	ExpireTime pulumi.StringInput `pulumi:"expireTime"`
-	// The ID of the quota application batch.
+	// (String) The ID of the quota application batch.
 	Id pulumi.StringInput `pulumi:"id"`
 	// Cloud service name abbreviation.> For more information about cloud services that support quota centers, see Cloud services that support quota centers.
 	ProductCode pulumi.StringInput `pulumi:"productCode"`
 	// The quota ID.
 	QuotaActionCode pulumi.StringInput `pulumi:"quotaActionCode"`
-	// The quota type. Value: `CommonQuota`, `FlowControl` and `WhiteListLabel`.
+	// The quota type. Supported values:
+	// - `CommonQuota`: Common quota.
+	// - `FlowControl`: Flow control.
+	// - `WhiteListLabel`: Whitelist label.
 	QuotaCategory pulumi.StringInput `pulumi:"quotaCategory"`
-	// Reason for quota application.> The quota request is approved by the technical support of each cloud service. If you want to increase the chance of passing, please fill in a reasonable application value and detailed application reasons when applying for quota.
+	// (String) Reason for quota application.> The quota request is approved by the technical support of each cloud service. If you want to increase the chance of passing, please fill in a reasonable application value and detailed application reasons when applying for quota.
 	Reason pulumi.StringInput `pulumi:"reason"`
 }
 
@@ -2566,12 +2647,12 @@ func (o GetTemplateApplicationsApplicationOutput) ToGetTemplateApplicationsAppli
 	return o
 }
 
-// The list of Alibaba Cloud accounts (primary accounts) of the resource directory members to which the quota is applied.> Only 50 members can apply for quota increase in batch at a time. For more information about the members of the resource directory, see Query the list of all members in the resource directory.
+// (List) The list of Alibaba Cloud accounts (primary accounts) of the resource directory members to which the quota is applied.> Only 50 members can apply for quota increase in batch at a time. For more information about the members of the resource directory, see Query the list of all members in the resource directory.
 func (o GetTemplateApplicationsApplicationOutput) AliyunUids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetTemplateApplicationsApplication) []string { return v.AliyunUids }).(pulumi.StringArrayOutput)
 }
 
-// The UTC time of the quota increase application.
+// (String) The UTC time of the quota increase application.
 func (o GetTemplateApplicationsApplicationOutput) ApplyTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTemplateApplicationsApplication) string { return v.ApplyTime }).(pulumi.StringOutput)
 }
@@ -2588,7 +2669,7 @@ func (o GetTemplateApplicationsApplicationOutput) BatchQuotaApplicationId() pulu
 	return o.ApplyT(func(v GetTemplateApplicationsApplication) string { return v.BatchQuotaApplicationId }).(pulumi.StringOutput)
 }
 
-// The value of the quota request.> The quota request is approved by the technical support of each cloud service. If you want to increase the chance of passing, please fill in a reasonable application value and detailed application reasons when applying for quota.
+// (Float) The value of the quota request.> The quota request is approved by the technical support of each cloud service. If you want to increase the chance of passing, please fill in a reasonable application value and detailed application reasons when applying for quota.
 func (o GetTemplateApplicationsApplicationOutput) DesireValue() pulumi.Float64Output {
 	return o.ApplyT(func(v GetTemplateApplicationsApplication) float64 { return v.DesireValue }).(pulumi.Float64Output)
 }
@@ -2600,17 +2681,17 @@ func (o GetTemplateApplicationsApplicationOutput) Dimensions() GetTemplateApplic
 	}).(GetTemplateApplicationsApplicationDimensionArrayOutput)
 }
 
-// The UTC time when the quota takes effect. This parameter applies only to the equity quota (WhiteListLabel).> If the current account does not select the effective time, the default is the submission time.
+// (String) The UTC time when the quota takes effect. This parameter applies only to the equity quota (WhiteListLabel).> If the current account does not select the effective time, the default is the submission time.
 func (o GetTemplateApplicationsApplicationOutput) EffectiveTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTemplateApplicationsApplication) string { return v.EffectiveTime }).(pulumi.StringOutput)
 }
 
-// The UTC time when the quota expires. This parameter applies only to the equity quota (WhiteListLabel).> If No Expiration Time is selected for the current account, the expiration time is 99 years from the effective time of the current quota.
+// (String) The UTC time when the quota expires. This parameter applies only to the equity quota (WhiteListLabel).> If No Expiration Time is selected for the current account, the expiration time is 99 years from the effective time of the current quota.
 func (o GetTemplateApplicationsApplicationOutput) ExpireTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTemplateApplicationsApplication) string { return v.ExpireTime }).(pulumi.StringOutput)
 }
 
-// The ID of the quota application batch.
+// (String) The ID of the quota application batch.
 func (o GetTemplateApplicationsApplicationOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTemplateApplicationsApplication) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -2625,12 +2706,15 @@ func (o GetTemplateApplicationsApplicationOutput) QuotaActionCode() pulumi.Strin
 	return o.ApplyT(func(v GetTemplateApplicationsApplication) string { return v.QuotaActionCode }).(pulumi.StringOutput)
 }
 
-// The quota type. Value: `CommonQuota`, `FlowControl` and `WhiteListLabel`.
+// The quota type. Supported values:
+// - `CommonQuota`: Common quota.
+// - `FlowControl`: Flow control.
+// - `WhiteListLabel`: Whitelist label.
 func (o GetTemplateApplicationsApplicationOutput) QuotaCategory() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTemplateApplicationsApplication) string { return v.QuotaCategory }).(pulumi.StringOutput)
 }
 
-// Reason for quota application.> The quota request is approved by the technical support of each cloud service. If you want to increase the chance of passing, please fill in a reasonable application value and detailed application reasons when applying for quota.
+// (String) Reason for quota application.> The quota request is approved by the technical support of each cloud service. If you want to increase the chance of passing, please fill in a reasonable application value and detailed application reasons when applying for quota.
 func (o GetTemplateApplicationsApplicationOutput) Reason() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTemplateApplicationsApplication) string { return v.Reason }).(pulumi.StringOutput)
 }
@@ -2656,9 +2740,9 @@ func (o GetTemplateApplicationsApplicationArrayOutput) Index(i pulumi.IntInput) 
 }
 
 type GetTemplateApplicationsApplicationAuditStatusVo struct {
-	// Approval document quantity.
+	// (Int) Approval document quantity.
 	Count int `pulumi:"count"`
-	// The approval status of the quota promotion application. Value:-Disagree: reject.-Approve: approved.-Process: under review.-Cancel: Closed.
+	// (String) The approval status of the quota promotion application. Value:-Disagree: reject.-Approve: approved.-Process: under review.-Cancel: Closed.
 	Status string `pulumi:"status"`
 }
 
@@ -2674,9 +2758,9 @@ type GetTemplateApplicationsApplicationAuditStatusVoInput interface {
 }
 
 type GetTemplateApplicationsApplicationAuditStatusVoArgs struct {
-	// Approval document quantity.
+	// (Int) Approval document quantity.
 	Count pulumi.IntInput `pulumi:"count"`
-	// The approval status of the quota promotion application. Value:-Disagree: reject.-Approve: approved.-Process: under review.-Cancel: Closed.
+	// (String) The approval status of the quota promotion application. Value:-Disagree: reject.-Approve: approved.-Process: under review.-Cancel: Closed.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -2731,12 +2815,12 @@ func (o GetTemplateApplicationsApplicationAuditStatusVoOutput) ToGetTemplateAppl
 	return o
 }
 
-// Approval document quantity.
+// (Int) Approval document quantity.
 func (o GetTemplateApplicationsApplicationAuditStatusVoOutput) Count() pulumi.IntOutput {
 	return o.ApplyT(func(v GetTemplateApplicationsApplicationAuditStatusVo) int { return v.Count }).(pulumi.IntOutput)
 }
 
-// The approval status of the quota promotion application. Value:-Disagree: reject.-Approve: approved.-Process: under review.-Cancel: Closed.
+// (String) The approval status of the quota promotion application. Value:-Disagree: reject.-Approve: approved.-Process: under review.-Cancel: Closed.
 func (o GetTemplateApplicationsApplicationAuditStatusVoOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTemplateApplicationsApplicationAuditStatusVo) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -2762,9 +2846,9 @@ func (o GetTemplateApplicationsApplicationAuditStatusVoArrayOutput) Index(i pulu
 }
 
 type GetTemplateApplicationsApplicationDimension struct {
-	// Quota dimension Key.
+	// (String) Quota dimension Key.
 	Key string `pulumi:"key"`
-	// Quota dimension Value.
+	// (String) Quota dimension Value.
 	Value string `pulumi:"value"`
 }
 
@@ -2780,9 +2864,9 @@ type GetTemplateApplicationsApplicationDimensionInput interface {
 }
 
 type GetTemplateApplicationsApplicationDimensionArgs struct {
-	// Quota dimension Key.
+	// (String) Quota dimension Key.
 	Key pulumi.StringInput `pulumi:"key"`
-	// Quota dimension Value.
+	// (String) Quota dimension Value.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -2837,12 +2921,12 @@ func (o GetTemplateApplicationsApplicationDimensionOutput) ToGetTemplateApplicat
 	return o
 }
 
-// Quota dimension Key.
+// (String) Quota dimension Key.
 func (o GetTemplateApplicationsApplicationDimensionOutput) Key() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTemplateApplicationsApplicationDimension) string { return v.Key }).(pulumi.StringOutput)
 }
 
-// Quota dimension Value.
+// (String) Quota dimension Value.
 func (o GetTemplateApplicationsApplicationDimensionOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTemplateApplicationsApplicationDimension) string { return v.Value }).(pulumi.StringOutput)
 }

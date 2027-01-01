@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetProductsResult {
     /**
-     * @return The category id of the product.
+     * @return (Int) The category id of the product.
      * 
      */
     private @Nullable String categoryId;
@@ -26,7 +26,7 @@ public final class GetProductsResult {
      */
     private String id;
     /**
-     * @return A list of product codes.
+     * @return (List) A list of product codes.
      * 
      */
     private List<String> ids;
@@ -34,19 +34,19 @@ public final class GetProductsResult {
     private @Nullable String outputFile;
     private @Nullable String productType;
     /**
-     * @return A list of products. Each element contains the following attributes:
+     * @return A list of products.
      * 
      */
     private List<GetProductsProduct> products;
     private @Nullable String searchTerm;
     private @Nullable String sort;
     /**
-     * @return The suggested price of the product.
+     * @return (String) The suggested price of the product.
      * 
      */
     private @Nullable Double suggestedPrice;
     /**
-     * @return The supplier id of the product.
+     * @return (Int) The supplier id of the product.
      * 
      */
     private @Nullable String supplierId;
@@ -54,7 +54,7 @@ public final class GetProductsResult {
 
     private GetProductsResult() {}
     /**
-     * @return The category id of the product.
+     * @return (Int) The category id of the product.
      * 
      */
     public Optional<String> categoryId() {
@@ -68,7 +68,7 @@ public final class GetProductsResult {
         return this.id;
     }
     /**
-     * @return A list of product codes.
+     * @return (List) A list of product codes.
      * 
      */
     public List<String> ids() {
@@ -84,7 +84,7 @@ public final class GetProductsResult {
         return Optional.ofNullable(this.productType);
     }
     /**
-     * @return A list of products. Each element contains the following attributes:
+     * @return A list of products.
      * 
      */
     public List<GetProductsProduct> products() {
@@ -97,14 +97,14 @@ public final class GetProductsResult {
         return Optional.ofNullable(this.sort);
     }
     /**
-     * @return The suggested price of the product.
+     * @return (String) The suggested price of the product.
      * 
      */
     public Optional<Double> suggestedPrice() {
         return Optional.ofNullable(this.suggestedPrice);
     }
     /**
-     * @return The supplier id of the product.
+     * @return (Int) The supplier id of the product.
      * 
      */
     public Optional<String> supplierId() {

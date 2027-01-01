@@ -248,7 +248,7 @@ type SyntheticTask struct {
 	CustomPeriod SyntheticTaskCustomPeriodPtrOutput `pulumi:"customPeriod"`
 	// Frequency.
 	Frequency pulumi.StringOutput `pulumi:"frequency"`
-	// Classification of selected monitors.
+	// The classification of selected monitors. Supported values:
 	MonitorCategory pulumi.IntOutput `pulumi:"monitorCategory"`
 	// Monitoring configuration. See `monitorConf` below.
 	MonitorConf SyntheticTaskMonitorConfOutput `pulumi:"monitorConf"`
@@ -256,13 +256,23 @@ type SyntheticTask struct {
 	Monitors SyntheticTaskMonitorArrayOutput `pulumi:"monitors"`
 	// Describes which resource group the resource belongs.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
-	// task status.
+	// The task status. Supported values:
+	// - `CREATING`: The task is being created.
+	// - `RUNNING`: The task is running.
+	// - `PARTIAL_RUNNING`: The task is partially running.
+	// - `STOP`: The task is stopped.
+	// - `LIMIT_STOP`: The task is stopped due to a quota limit.
+	// - `EXCEPTION`: The task is abnormal.
+	// - `DELETE`: The task is deleted.
+	// - `DELETE_EXCEPTION`: Deletion failed.
+	//
+	// > **NOTE:** When `status` is updated, `RUNNING` starts the task and `STOP` stops the task.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The name of synthetic task.
 	SyntheticTaskName pulumi.StringOutput `pulumi:"syntheticTaskName"`
 	// The list of tags.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
-	// The type of synthetic task.
+	// The type of synthetic task. Supported values:
 	TaskType pulumi.IntOutput `pulumi:"taskType"`
 }
 
@@ -322,7 +332,7 @@ type syntheticTaskState struct {
 	CustomPeriod *SyntheticTaskCustomPeriod `pulumi:"customPeriod"`
 	// Frequency.
 	Frequency *string `pulumi:"frequency"`
-	// Classification of selected monitors.
+	// The classification of selected monitors. Supported values:
 	MonitorCategory *int `pulumi:"monitorCategory"`
 	// Monitoring configuration. See `monitorConf` below.
 	MonitorConf *SyntheticTaskMonitorConf `pulumi:"monitorConf"`
@@ -330,13 +340,23 @@ type syntheticTaskState struct {
 	Monitors []SyntheticTaskMonitor `pulumi:"monitors"`
 	// Describes which resource group the resource belongs.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// task status.
+	// The task status. Supported values:
+	// - `CREATING`: The task is being created.
+	// - `RUNNING`: The task is running.
+	// - `PARTIAL_RUNNING`: The task is partially running.
+	// - `STOP`: The task is stopped.
+	// - `LIMIT_STOP`: The task is stopped due to a quota limit.
+	// - `EXCEPTION`: The task is abnormal.
+	// - `DELETE`: The task is deleted.
+	// - `DELETE_EXCEPTION`: Deletion failed.
+	//
+	// > **NOTE:** When `status` is updated, `RUNNING` starts the task and `STOP` stops the task.
 	Status *string `pulumi:"status"`
 	// The name of synthetic task.
 	SyntheticTaskName *string `pulumi:"syntheticTaskName"`
 	// The list of tags.
 	Tags map[string]string `pulumi:"tags"`
-	// The type of synthetic task.
+	// The type of synthetic task. Supported values:
 	TaskType *int `pulumi:"taskType"`
 }
 
@@ -349,7 +369,7 @@ type SyntheticTaskState struct {
 	CustomPeriod SyntheticTaskCustomPeriodPtrInput
 	// Frequency.
 	Frequency pulumi.StringPtrInput
-	// Classification of selected monitors.
+	// The classification of selected monitors. Supported values:
 	MonitorCategory pulumi.IntPtrInput
 	// Monitoring configuration. See `monitorConf` below.
 	MonitorConf SyntheticTaskMonitorConfPtrInput
@@ -357,13 +377,23 @@ type SyntheticTaskState struct {
 	Monitors SyntheticTaskMonitorArrayInput
 	// Describes which resource group the resource belongs.
 	ResourceGroupId pulumi.StringPtrInput
-	// task status.
+	// The task status. Supported values:
+	// - `CREATING`: The task is being created.
+	// - `RUNNING`: The task is running.
+	// - `PARTIAL_RUNNING`: The task is partially running.
+	// - `STOP`: The task is stopped.
+	// - `LIMIT_STOP`: The task is stopped due to a quota limit.
+	// - `EXCEPTION`: The task is abnormal.
+	// - `DELETE`: The task is deleted.
+	// - `DELETE_EXCEPTION`: Deletion failed.
+	//
+	// > **NOTE:** When `status` is updated, `RUNNING` starts the task and `STOP` stops the task.
 	Status pulumi.StringPtrInput
 	// The name of synthetic task.
 	SyntheticTaskName pulumi.StringPtrInput
 	// The list of tags.
 	Tags pulumi.StringMapInput
-	// The type of synthetic task.
+	// The type of synthetic task. Supported values:
 	TaskType pulumi.IntPtrInput
 }
 
@@ -386,7 +416,7 @@ type syntheticTaskArgs struct {
 	CustomPeriod *SyntheticTaskCustomPeriod `pulumi:"customPeriod"`
 	// Frequency.
 	Frequency string `pulumi:"frequency"`
-	// Classification of selected monitors.
+	// The classification of selected monitors. Supported values:
 	MonitorCategory int `pulumi:"monitorCategory"`
 	// Monitoring configuration. See `monitorConf` below.
 	MonitorConf SyntheticTaskMonitorConf `pulumi:"monitorConf"`
@@ -394,13 +424,23 @@ type syntheticTaskArgs struct {
 	Monitors []SyntheticTaskMonitor `pulumi:"monitors"`
 	// Describes which resource group the resource belongs.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// task status.
+	// The task status. Supported values:
+	// - `CREATING`: The task is being created.
+	// - `RUNNING`: The task is running.
+	// - `PARTIAL_RUNNING`: The task is partially running.
+	// - `STOP`: The task is stopped.
+	// - `LIMIT_STOP`: The task is stopped due to a quota limit.
+	// - `EXCEPTION`: The task is abnormal.
+	// - `DELETE`: The task is deleted.
+	// - `DELETE_EXCEPTION`: Deletion failed.
+	//
+	// > **NOTE:** When `status` is updated, `RUNNING` starts the task and `STOP` stops the task.
 	Status *string `pulumi:"status"`
 	// The name of synthetic task.
 	SyntheticTaskName string `pulumi:"syntheticTaskName"`
 	// The list of tags.
 	Tags map[string]string `pulumi:"tags"`
-	// The type of synthetic task.
+	// The type of synthetic task. Supported values:
 	TaskType int `pulumi:"taskType"`
 }
 
@@ -414,7 +454,7 @@ type SyntheticTaskArgs struct {
 	CustomPeriod SyntheticTaskCustomPeriodPtrInput
 	// Frequency.
 	Frequency pulumi.StringInput
-	// Classification of selected monitors.
+	// The classification of selected monitors. Supported values:
 	MonitorCategory pulumi.IntInput
 	// Monitoring configuration. See `monitorConf` below.
 	MonitorConf SyntheticTaskMonitorConfInput
@@ -422,13 +462,23 @@ type SyntheticTaskArgs struct {
 	Monitors SyntheticTaskMonitorArrayInput
 	// Describes which resource group the resource belongs.
 	ResourceGroupId pulumi.StringPtrInput
-	// task status.
+	// The task status. Supported values:
+	// - `CREATING`: The task is being created.
+	// - `RUNNING`: The task is running.
+	// - `PARTIAL_RUNNING`: The task is partially running.
+	// - `STOP`: The task is stopped.
+	// - `LIMIT_STOP`: The task is stopped due to a quota limit.
+	// - `EXCEPTION`: The task is abnormal.
+	// - `DELETE`: The task is deleted.
+	// - `DELETE_EXCEPTION`: Deletion failed.
+	//
+	// > **NOTE:** When `status` is updated, `RUNNING` starts the task and `STOP` stops the task.
 	Status pulumi.StringPtrInput
 	// The name of synthetic task.
 	SyntheticTaskName pulumi.StringInput
 	// The list of tags.
 	Tags pulumi.StringMapInput
-	// The type of synthetic task.
+	// The type of synthetic task. Supported values:
 	TaskType pulumi.IntInput
 }
 
@@ -539,7 +589,7 @@ func (o SyntheticTaskOutput) Frequency() pulumi.StringOutput {
 	return o.ApplyT(func(v *SyntheticTask) pulumi.StringOutput { return v.Frequency }).(pulumi.StringOutput)
 }
 
-// Classification of selected monitors.
+// The classification of selected monitors. Supported values:
 func (o SyntheticTaskOutput) MonitorCategory() pulumi.IntOutput {
 	return o.ApplyT(func(v *SyntheticTask) pulumi.IntOutput { return v.MonitorCategory }).(pulumi.IntOutput)
 }
@@ -559,7 +609,17 @@ func (o SyntheticTaskOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *SyntheticTask) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// task status.
+// The task status. Supported values:
+// - `CREATING`: The task is being created.
+// - `RUNNING`: The task is running.
+// - `PARTIAL_RUNNING`: The task is partially running.
+// - `STOP`: The task is stopped.
+// - `LIMIT_STOP`: The task is stopped due to a quota limit.
+// - `EXCEPTION`: The task is abnormal.
+// - `DELETE`: The task is deleted.
+// - `DELETE_EXCEPTION`: Deletion failed.
+//
+// > **NOTE:** When `status` is updated, `RUNNING` starts the task and `STOP` stops the task.
 func (o SyntheticTaskOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *SyntheticTask) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
@@ -574,7 +634,7 @@ func (o SyntheticTaskOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *SyntheticTask) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The type of synthetic task.
+// The type of synthetic task. Supported values:
 func (o SyntheticTaskOutput) TaskType() pulumi.IntOutput {
 	return o.ApplyT(func(v *SyntheticTask) pulumi.IntOutput { return v.TaskType }).(pulumi.IntOutput)
 }

@@ -18,15 +18,15 @@ namespace Pulumi.AliCloud.Apig.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetRoutesRouteBackendResult> Backends;
         /// <summary>
-        /// Indicates whether the route is a built-in route.
+        /// (String) Indicates whether the route is a built-in route.
         /// </summary>
         public readonly string Builtin;
         /// <summary>
-        /// The creation time in UTC format: yyyy-MM-ddTHH:mm:ssZ.
+        /// (String) The creation time in UTC format: yyyy-MM-ddTHH:mm:ssZ.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The description of the route.
+        /// (String) The description of the route.
         /// </summary>
         public readonly string Description;
         /// <summary>
@@ -38,11 +38,11 @@ namespace Pulumi.AliCloud.Apig.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetRoutesRouteEnvironmentInfoResult> EnvironmentInfos;
         /// <summary>
-        /// The publishing status of the route on each gateway.
+        /// (Map) The publishing status of the route on each gateway.
         /// </summary>
         public readonly ImmutableDictionary<string, string> GatewayStatus;
         /// <summary>
-        /// The ID of the resource supplied above.
+        /// (String) The ID of the resource supplied above.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -50,7 +50,7 @@ namespace Pulumi.AliCloud.Apig.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetRoutesRouteMatchResult> Matches;
         /// <summary>
-        /// The route ID.
+        /// (String) The route ID.
         /// </summary>
         public readonly string RouteId;
         /// <summary>
@@ -58,11 +58,20 @@ namespace Pulumi.AliCloud.Apig.Outputs
         /// </summary>
         public readonly string RouteName;
         /// <summary>
-        /// The deployment status of the route.
+        /// The deployment status of the route. Supported values:
+        /// - `Deploying`: Deploying.
+        /// - `DeployedWithChanges`: Deployed with changes.
+        /// - `Undeploying`: Undeploying.
+        /// - `NotDeployed`: Not deployed.
+        /// - `Deployed`: Deployed.
+        /// - `UndeployFailed`: Undeploy failed.
+        /// - `DeployFailed`: Deploy failed.
+        /// 
+        /// &gt; **NOTE:** When `Status` is used as a filter, it is sent as the `deployStatuses` query parameter; the filter may accept only a subset of the status values returned in the response.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The update time in Greenwich Mean Time (GMT).
+        /// (String) The update time in Greenwich Mean Time (GMT).
         /// </summary>
         public readonly string UpdateTime;
 

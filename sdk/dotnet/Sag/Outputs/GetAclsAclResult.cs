@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Sag.Outputs
     public sealed class GetAclsAclResult
     {
         /// <summary>
-        /// The ID of the ACL. For example "acl-xxx".
+        /// (String) The ID of the ACL. For example "acl-xxx".
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The name of the Acl.
+        /// (String) The name of the Acl.
         /// </summary>
         public readonly string Name;
 

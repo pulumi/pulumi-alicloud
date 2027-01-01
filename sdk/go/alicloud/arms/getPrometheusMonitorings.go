@@ -82,20 +82,20 @@ type GetPrometheusMonitoringsArgs struct {
 
 // A collection of values returned by getPrometheusMonitorings.
 type GetPrometheusMonitoringsResult struct {
-	// The ID of the Prometheus instance.
+	// (String) The ID of the Prometheus instance.
 	ClusterId string `pulumi:"clusterId"`
 	// The provider-assigned unique ID for this managed resource.
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Prometheus Monitoring names.
+	// (List) A list of Prometheus Monitoring names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of Prometheus Monitorings. Each element contains the following attributes:
+	// A list of Prometheus Monitorings.
 	PrometheusMonitorings []GetPrometheusMonitoringsPrometheusMonitoring `pulumi:"prometheusMonitorings"`
-	// The status of the monitoring configuration.
+	// (String) The status of the monitoring configuration.
 	Status *string `pulumi:"status"`
-	// The type of the monitoring configuration.
+	// (String) The type of the monitoring configuration.
 	Type *string `pulumi:"type"`
 }
 
@@ -139,7 +139,7 @@ func (o GetPrometheusMonitoringsResultOutput) ToGetPrometheusMonitoringsResultOu
 	return o
 }
 
-// The ID of the Prometheus instance.
+// (String) The ID of the Prometheus instance.
 func (o GetPrometheusMonitoringsResultOutput) ClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrometheusMonitoringsResult) string { return v.ClusterId }).(pulumi.StringOutput)
 }
@@ -157,7 +157,7 @@ func (o GetPrometheusMonitoringsResultOutput) NameRegex() pulumi.StringPtrOutput
 	return o.ApplyT(func(v GetPrometheusMonitoringsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Prometheus Monitoring names.
+// (List) A list of Prometheus Monitoring names.
 func (o GetPrometheusMonitoringsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetPrometheusMonitoringsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -166,19 +166,19 @@ func (o GetPrometheusMonitoringsResultOutput) OutputFile() pulumi.StringPtrOutpu
 	return o.ApplyT(func(v GetPrometheusMonitoringsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of Prometheus Monitorings. Each element contains the following attributes:
+// A list of Prometheus Monitorings.
 func (o GetPrometheusMonitoringsResultOutput) PrometheusMonitorings() GetPrometheusMonitoringsPrometheusMonitoringArrayOutput {
 	return o.ApplyT(func(v GetPrometheusMonitoringsResult) []GetPrometheusMonitoringsPrometheusMonitoring {
 		return v.PrometheusMonitorings
 	}).(GetPrometheusMonitoringsPrometheusMonitoringArrayOutput)
 }
 
-// The status of the monitoring configuration.
+// (String) The status of the monitoring configuration.
 func (o GetPrometheusMonitoringsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetPrometheusMonitoringsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// The type of the monitoring configuration.
+// (String) The type of the monitoring configuration.
 func (o GetPrometheusMonitoringsResultOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetPrometheusMonitoringsResult) *string { return v.Type }).(pulumi.StringPtrOutput)
 }

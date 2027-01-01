@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Cms.Outputs
     public sealed class GetEventRulesRuleResult
     {
         /// <summary>
-        /// The description of the rule.
+        /// (String) The description of the rule.
         /// </summary>
         public readonly string Description;
         /// <summary>
@@ -22,27 +22,27 @@ namespace Pulumi.AliCloud.Cms.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEventRulesRuleEventPatternResult> EventPatterns;
         /// <summary>
-        /// The name of the event rule.
+        /// (String) The name of the event rule.
         /// </summary>
         public readonly string EventRuleName;
         /// <summary>
-        /// The type of event.
+        /// (String) The type of event.
         /// </summary>
         public readonly string EventType;
         /// <summary>
-        /// The ID of the application Group.
+        /// (String) The ID of the application Group.
         /// </summary>
         public readonly string GroupId;
         /// <summary>
-        /// The ID of the Event Rule. Its value is same as Event Rule Name.
+        /// (String) The ID of the Event Rule. Its value is same as Event Rule Name.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The mute period during which new alerts are not sent even if the trigger conditions are met.
+        /// (Int) The mute period during which new alerts are not sent even if the trigger conditions are met.
         /// </summary>
         public readonly int SilenceTime;
         /// <summary>
-        /// The status of the resource.
+        /// The status of the resource. Valid values: `DISABLED`, `ENABLED`.
         /// </summary>
         public readonly string Status;
 

@@ -228,9 +228,9 @@ type RouteTargetGroup struct {
 	pulumi.CustomResourceState
 
 	// The configuration mode of the route target group. Supported modes include:
-	// - **Active-Standby**: active-standby mode.
+	// - `Active-Standby`: active-standby mode.
 	ConfigMode pulumi.StringOutput `pulumi:"configMode"`
-	// The time when the route target group was created.
+	// (String) The time when the route target group was created.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The ID of the resource group to which the route target group belongs.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
@@ -243,10 +243,11 @@ type RouteTargetGroup struct {
 	// The member list of the route target group.
 	// **Note: The parameter is immutable after resource creation. In active-standby mode, member weight and type cannot be changed via UpdateRouteTargetGroup; switching active/standby uses a separate SwitchActiveRouteTarget operation.
 	// In active/standby mode, the following restrictions apply to route target group members:
+	//
 	// 1. The route target group must contain exactly two members.
 	// 2. The route target group members must belong to different zones. See `routeTargetMemberList` below.
 	RouteTargetMemberLists RouteTargetGroupRouteTargetMemberListArrayOutput `pulumi:"routeTargetMemberLists"`
-	// The status of the route target group. Valid values: `Pending`, `Available`.
+	// (String) The status of the route target group. Valid values: `Pending`, `Available`.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The tags of the route target group.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -294,9 +295,9 @@ func GetRouteTargetGroup(ctx *pulumi.Context,
 // Input properties used for looking up and filtering RouteTargetGroup resources.
 type routeTargetGroupState struct {
 	// The configuration mode of the route target group. Supported modes include:
-	// - **Active-Standby**: active-standby mode.
+	// - `Active-Standby`: active-standby mode.
 	ConfigMode *string `pulumi:"configMode"`
-	// The time when the route target group was created.
+	// (String) The time when the route target group was created.
 	CreateTime *string `pulumi:"createTime"`
 	// The ID of the resource group to which the route target group belongs.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
@@ -309,10 +310,11 @@ type routeTargetGroupState struct {
 	// The member list of the route target group.
 	// **Note: The parameter is immutable after resource creation. In active-standby mode, member weight and type cannot be changed via UpdateRouteTargetGroup; switching active/standby uses a separate SwitchActiveRouteTarget operation.
 	// In active/standby mode, the following restrictions apply to route target group members:
+	//
 	// 1. The route target group must contain exactly two members.
 	// 2. The route target group members must belong to different zones. See `routeTargetMemberList` below.
 	RouteTargetMemberLists []RouteTargetGroupRouteTargetMemberList `pulumi:"routeTargetMemberLists"`
-	// The status of the route target group. Valid values: `Pending`, `Available`.
+	// (String) The status of the route target group. Valid values: `Pending`, `Available`.
 	Status *string `pulumi:"status"`
 	// The tags of the route target group.
 	Tags map[string]string `pulumi:"tags"`
@@ -322,9 +324,9 @@ type routeTargetGroupState struct {
 
 type RouteTargetGroupState struct {
 	// The configuration mode of the route target group. Supported modes include:
-	// - **Active-Standby**: active-standby mode.
+	// - `Active-Standby`: active-standby mode.
 	ConfigMode pulumi.StringPtrInput
-	// The time when the route target group was created.
+	// (String) The time when the route target group was created.
 	CreateTime pulumi.StringPtrInput
 	// The ID of the resource group to which the route target group belongs.
 	ResourceGroupId pulumi.StringPtrInput
@@ -337,10 +339,11 @@ type RouteTargetGroupState struct {
 	// The member list of the route target group.
 	// **Note: The parameter is immutable after resource creation. In active-standby mode, member weight and type cannot be changed via UpdateRouteTargetGroup; switching active/standby uses a separate SwitchActiveRouteTarget operation.
 	// In active/standby mode, the following restrictions apply to route target group members:
+	//
 	// 1. The route target group must contain exactly two members.
 	// 2. The route target group members must belong to different zones. See `routeTargetMemberList` below.
 	RouteTargetMemberLists RouteTargetGroupRouteTargetMemberListArrayInput
-	// The status of the route target group. Valid values: `Pending`, `Available`.
+	// (String) The status of the route target group. Valid values: `Pending`, `Available`.
 	Status pulumi.StringPtrInput
 	// The tags of the route target group.
 	Tags pulumi.StringMapInput
@@ -360,7 +363,7 @@ func RouteTargetGroupExists(ctx *pulumi.Context,
 
 type routeTargetGroupArgs struct {
 	// The configuration mode of the route target group. Supported modes include:
-	// - **Active-Standby**: active-standby mode.
+	// - `Active-Standby`: active-standby mode.
 	ConfigMode string `pulumi:"configMode"`
 	// The ID of the resource group to which the route target group belongs.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
@@ -373,6 +376,7 @@ type routeTargetGroupArgs struct {
 	// The member list of the route target group.
 	// **Note: The parameter is immutable after resource creation. In active-standby mode, member weight and type cannot be changed via UpdateRouteTargetGroup; switching active/standby uses a separate SwitchActiveRouteTarget operation.
 	// In active/standby mode, the following restrictions apply to route target group members:
+	//
 	// 1. The route target group must contain exactly two members.
 	// 2. The route target group members must belong to different zones. See `routeTargetMemberList` below.
 	RouteTargetMemberLists []RouteTargetGroupRouteTargetMemberList `pulumi:"routeTargetMemberLists"`
@@ -385,7 +389,7 @@ type routeTargetGroupArgs struct {
 // The set of arguments for constructing a RouteTargetGroup resource.
 type RouteTargetGroupArgs struct {
 	// The configuration mode of the route target group. Supported modes include:
-	// - **Active-Standby**: active-standby mode.
+	// - `Active-Standby`: active-standby mode.
 	ConfigMode pulumi.StringInput
 	// The ID of the resource group to which the route target group belongs.
 	ResourceGroupId pulumi.StringPtrInput
@@ -398,6 +402,7 @@ type RouteTargetGroupArgs struct {
 	// The member list of the route target group.
 	// **Note: The parameter is immutable after resource creation. In active-standby mode, member weight and type cannot be changed via UpdateRouteTargetGroup; switching active/standby uses a separate SwitchActiveRouteTarget operation.
 	// In active/standby mode, the following restrictions apply to route target group members:
+	//
 	// 1. The route target group must contain exactly two members.
 	// 2. The route target group members must belong to different zones. See `routeTargetMemberList` below.
 	RouteTargetMemberLists RouteTargetGroupRouteTargetMemberListArrayInput
@@ -495,12 +500,12 @@ func (o RouteTargetGroupOutput) ToRouteTargetGroupOutputWithContext(ctx context.
 }
 
 // The configuration mode of the route target group. Supported modes include:
-// - **Active-Standby**: active-standby mode.
+// - `Active-Standby`: active-standby mode.
 func (o RouteTargetGroupOutput) ConfigMode() pulumi.StringOutput {
 	return o.ApplyT(func(v *RouteTargetGroup) pulumi.StringOutput { return v.ConfigMode }).(pulumi.StringOutput)
 }
 
-// The time when the route target group was created.
+// (String) The time when the route target group was created.
 func (o RouteTargetGroupOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *RouteTargetGroup) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -525,6 +530,7 @@ func (o RouteTargetGroupOutput) RouteTargetGroupName() pulumi.StringPtrOutput {
 // The member list of the route target group.
 // **Note: The parameter is immutable after resource creation. In active-standby mode, member weight and type cannot be changed via UpdateRouteTargetGroup; switching active/standby uses a separate SwitchActiveRouteTarget operation.
 // In active/standby mode, the following restrictions apply to route target group members:
+//
 // 1. The route target group must contain exactly two members.
 // 2. The route target group members must belong to different zones. See `routeTargetMemberList` below.
 func (o RouteTargetGroupOutput) RouteTargetMemberLists() RouteTargetGroupRouteTargetMemberListArrayOutput {
@@ -533,7 +539,7 @@ func (o RouteTargetGroupOutput) RouteTargetMemberLists() RouteTargetGroupRouteTa
 	}).(RouteTargetGroupRouteTargetMemberListArrayOutput)
 }
 
-// The status of the route target group. Valid values: `Pending`, `Available`.
+// (String) The status of the route target group. Valid values: `Pending`, `Available`.
 func (o RouteTargetGroupOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *RouteTargetGroup) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

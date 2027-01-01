@@ -135,15 +135,15 @@ class _FirewallVpcFirewallState:
         """
         Input properties used for looking up and filtering FirewallVpcFirewall resources.
 
-        :param pulumi.Input[_builtins.int] bandwidth: Bandwidth specifications for high-speed channels. Unit: Mbps.
-        :param pulumi.Input[_builtins.str] connect_type: The communication type of the VPC firewall.
+        :param pulumi.Input[_builtins.int] bandwidth: (Int) Bandwidth specifications for high-speed channels. Unit: Mbps.
+        :param pulumi.Input[_builtins.str] connect_type: (String) The communication type of the VPC firewall.
         :param pulumi.Input[_builtins.str] lang: The language type of the requested and received messages. Valid values:
         :param pulumi.Input['FirewallVpcFirewallLocalVpcArgs'] local_vpc: The details of the local VPC. See `local_vpc` below.
         :param pulumi.Input[_builtins.str] member_uid: The UID of the Alibaba Cloud member account.
         :param pulumi.Input['FirewallVpcFirewallPeerVpcArgs'] peer_vpc: The details of the peer VPC. See `peer_vpc` below.
-        :param pulumi.Input[_builtins.str] region_status: The region is open.
+        :param pulumi.Input[_builtins.str] region_status: (String) The region is open.
         :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values:
-        :param pulumi.Input[_builtins.str] vpc_firewall_id: The ID of the VPC firewall instance.
+        :param pulumi.Input[_builtins.str] vpc_firewall_id: (String) The ID of the VPC firewall instance.
         :param pulumi.Input[_builtins.str] vpc_firewall_name: The name of the VPC firewall instance.
         """
         if bandwidth is not None:
@@ -171,7 +171,7 @@ class _FirewallVpcFirewallState:
     @pulumi.getter
     def bandwidth(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Bandwidth specifications for high-speed channels. Unit: Mbps.
+        (Int) Bandwidth specifications for high-speed channels. Unit: Mbps.
         """
         return pulumi.get(self, "bandwidth")
 
@@ -183,7 +183,7 @@ class _FirewallVpcFirewallState:
     @pulumi.getter(name="connectType")
     def connect_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The communication type of the VPC firewall.
+        (String) The communication type of the VPC firewall.
         """
         return pulumi.get(self, "connect_type")
 
@@ -243,7 +243,7 @@ class _FirewallVpcFirewallState:
     @pulumi.getter(name="regionStatus")
     def region_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The region is open.
+        (String) The region is open.
         """
         return pulumi.get(self, "region_status")
 
@@ -267,7 +267,7 @@ class _FirewallVpcFirewallState:
     @pulumi.getter(name="vpcFirewallId")
     def vpc_firewall_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the VPC firewall instance.
+        (String) The ID of the VPC firewall instance.
         """
         return pulumi.get(self, "vpc_firewall_id")
 
@@ -501,15 +501,15 @@ class FirewallVpcFirewall(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.int] bandwidth: Bandwidth specifications for high-speed channels. Unit: Mbps.
-        :param pulumi.Input[_builtins.str] connect_type: The communication type of the VPC firewall.
+        :param pulumi.Input[_builtins.int] bandwidth: (Int) Bandwidth specifications for high-speed channels. Unit: Mbps.
+        :param pulumi.Input[_builtins.str] connect_type: (String) The communication type of the VPC firewall.
         :param pulumi.Input[_builtins.str] lang: The language type of the requested and received messages. Valid values:
         :param pulumi.Input[Union['FirewallVpcFirewallLocalVpcArgs', 'FirewallVpcFirewallLocalVpcArgsDict', 'outputs.FirewallVpcFirewallLocalVpc']] local_vpc: The details of the local VPC. See `local_vpc` below.
         :param pulumi.Input[_builtins.str] member_uid: The UID of the Alibaba Cloud member account.
         :param pulumi.Input[Union['FirewallVpcFirewallPeerVpcArgs', 'FirewallVpcFirewallPeerVpcArgsDict', 'outputs.FirewallVpcFirewallPeerVpc']] peer_vpc: The details of the peer VPC. See `peer_vpc` below.
-        :param pulumi.Input[_builtins.str] region_status: The region is open.
+        :param pulumi.Input[_builtins.str] region_status: (String) The region is open.
         :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values:
-        :param pulumi.Input[_builtins.str] vpc_firewall_id: The ID of the VPC firewall instance.
+        :param pulumi.Input[_builtins.str] vpc_firewall_id: (String) The ID of the VPC firewall instance.
         :param pulumi.Input[_builtins.str] vpc_firewall_name: The name of the VPC firewall instance.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -558,7 +558,7 @@ class FirewallVpcFirewall(pulumi.CustomResource):
     @pulumi.getter
     def bandwidth(self) -> pulumi.Output[_builtins.int]:
         """
-        Bandwidth specifications for high-speed channels. Unit: Mbps.
+        (Int) Bandwidth specifications for high-speed channels. Unit: Mbps.
         """
         return pulumi.get(self, "bandwidth")
 
@@ -566,7 +566,7 @@ class FirewallVpcFirewall(pulumi.CustomResource):
     @pulumi.getter(name="connectType")
     def connect_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The communication type of the VPC firewall.
+        (String) The communication type of the VPC firewall.
         """
         return pulumi.get(self, "connect_type")
 
@@ -606,7 +606,7 @@ class FirewallVpcFirewall(pulumi.CustomResource):
     @pulumi.getter(name="regionStatus")
     def region_status(self) -> pulumi.Output[_builtins.str]:
         """
-        The region is open.
+        (String) The region is open.
         """
         return pulumi.get(self, "region_status")
 
@@ -622,7 +622,7 @@ class FirewallVpcFirewall(pulumi.CustomResource):
     @pulumi.getter(name="vpcFirewallId")
     def vpc_firewall_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the VPC firewall instance.
+        (String) The ID of the VPC firewall instance.
         """
         return pulumi.get(self, "vpc_firewall_id")
 

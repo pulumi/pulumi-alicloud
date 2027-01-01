@@ -16,14 +16,14 @@ public final class SearchIndexSchemaIndexSortSorterArgs extends com.pulumi.resou
     public static final SearchIndexSchemaIndexSortSorterArgs Empty = new SearchIndexSchemaIndexSortSorterArgs();
 
     /**
-     * The name of the field that is used to sort data. only required if sorterType is FieldSort.
+     * The name of the field that is used to sort data. only required if `sorterType` is FieldSort.
      * 
      */
     @Import(name="fieldName")
     private @Nullable Output<String> fieldName;
 
     /**
-     * @return The name of the field that is used to sort data. only required if sorterType is FieldSort.
+     * @return The name of the field that is used to sort data. only required if `sorterType` is FieldSort.
      * 
      */
     public Optional<Output<String>> fieldName() {
@@ -31,14 +31,14 @@ public final class SearchIndexSchemaIndexSortSorterArgs extends com.pulumi.resou
     }
 
     /**
-     * The sorting method that is used when the field contains multiple values. valid values: `Min`, `Max`, `Avg`. only required if sorterType is FieldSort.
+     * The sorting method that is used when the field contains multiple values. valid values: `Min`, `Max`, `Avg`. only required if `sorterType` is FieldSort.
      * 
      */
     @Import(name="mode")
     private @Nullable Output<String> mode;
 
     /**
-     * @return The sorting method that is used when the field contains multiple values. valid values: `Min`, `Max`, `Avg`. only required if sorterType is FieldSort.
+     * @return The sorting method that is used when the field contains multiple values. valid values: `Min`, `Max`, `Avg`. only required if `sorterType` is FieldSort.
      * 
      */
     public Optional<Output<String>> mode() {
@@ -61,14 +61,14 @@ public final class SearchIndexSchemaIndexSortSorterArgs extends com.pulumi.resou
     }
 
     /**
-     * Data is sorted by Which fields or keys. valid values: `PrimaryKeySort`, `FieldSort`.
+     * Data is sorted by Which fields or keys. valid values: `PrimaryKeySort`, `FieldSort`. Default Value: `PrimaryKeySort`.
      * 
      */
     @Import(name="sorterType")
     private @Nullable Output<String> sorterType;
 
     /**
-     * @return Data is sorted by Which fields or keys. valid values: `PrimaryKeySort`, `FieldSort`.
+     * @return Data is sorted by Which fields or keys. valid values: `PrimaryKeySort`, `FieldSort`. Default Value: `PrimaryKeySort`.
      * 
      */
     public Optional<Output<String>> sorterType() {
@@ -103,7 +103,7 @@ public final class SearchIndexSchemaIndexSortSorterArgs extends com.pulumi.resou
         }
 
         /**
-         * @param fieldName The name of the field that is used to sort data. only required if sorterType is FieldSort.
+         * @param fieldName The name of the field that is used to sort data. only required if `sorterType` is FieldSort.
          * 
          * @return builder
          * 
@@ -114,7 +114,7 @@ public final class SearchIndexSchemaIndexSortSorterArgs extends com.pulumi.resou
         }
 
         /**
-         * @param fieldName The name of the field that is used to sort data. only required if sorterType is FieldSort.
+         * @param fieldName The name of the field that is used to sort data. only required if `sorterType` is FieldSort.
          * 
          * @return builder
          * 
@@ -124,7 +124,7 @@ public final class SearchIndexSchemaIndexSortSorterArgs extends com.pulumi.resou
         }
 
         /**
-         * @param mode The sorting method that is used when the field contains multiple values. valid values: `Min`, `Max`, `Avg`. only required if sorterType is FieldSort.
+         * @param mode The sorting method that is used when the field contains multiple values. valid values: `Min`, `Max`, `Avg`. only required if `sorterType` is FieldSort.
          * 
          * @return builder
          * 
@@ -135,7 +135,7 @@ public final class SearchIndexSchemaIndexSortSorterArgs extends com.pulumi.resou
         }
 
         /**
-         * @param mode The sorting method that is used when the field contains multiple values. valid values: `Min`, `Max`, `Avg`. only required if sorterType is FieldSort.
+         * @param mode The sorting method that is used when the field contains multiple values. valid values: `Min`, `Max`, `Avg`. only required if `sorterType` is FieldSort.
          * 
          * @return builder
          * 
@@ -166,7 +166,7 @@ public final class SearchIndexSchemaIndexSortSorterArgs extends com.pulumi.resou
         }
 
         /**
-         * @param sorterType Data is sorted by Which fields or keys. valid values: `PrimaryKeySort`, `FieldSort`.
+         * @param sorterType Data is sorted by Which fields or keys. valid values: `PrimaryKeySort`, `FieldSort`. Default Value: `PrimaryKeySort`.
          * 
          * @return builder
          * 
@@ -177,7 +177,7 @@ public final class SearchIndexSchemaIndexSortSorterArgs extends com.pulumi.resou
         }
 
         /**
-         * @param sorterType Data is sorted by Which fields or keys. valid values: `PrimaryKeySort`, `FieldSort`.
+         * @param sorterType Data is sorted by Which fields or keys. valid values: `PrimaryKeySort`, `FieldSort`. Default Value: `PrimaryKeySort`.
          * 
          * @return builder
          * 

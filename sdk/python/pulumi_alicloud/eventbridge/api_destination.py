@@ -101,7 +101,7 @@ class _ApiDestinationState:
 
         :param pulumi.Input[_builtins.str] api_destination_name: The name of the API destination.
         :param pulumi.Input[_builtins.str] connection_name: The name of the connection.
-        :param pulumi.Input[_builtins.int] create_time: The creation time of the Api Destination.
+        :param pulumi.Input[_builtins.int] create_time: (Int) The creation time of the Api Destination.
         :param pulumi.Input[_builtins.str] description: The description of the API destination.
         :param pulumi.Input['ApiDestinationHttpApiParametersArgs'] http_api_parameters: The parameters that are configured for the API destination. See `http_api_parameters` below.
         """
@@ -144,7 +144,7 @@ class _ApiDestinationState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The creation time of the Api Destination.
+        (Int) The creation time of the Api Destination.
         """
         return pulumi.get(self, "create_time")
 
@@ -360,7 +360,7 @@ class ApiDestination(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] api_destination_name: The name of the API destination.
         :param pulumi.Input[_builtins.str] connection_name: The name of the connection.
-        :param pulumi.Input[_builtins.int] create_time: The creation time of the Api Destination.
+        :param pulumi.Input[_builtins.int] create_time: (Int) The creation time of the Api Destination.
         :param pulumi.Input[_builtins.str] description: The description of the API destination.
         :param pulumi.Input[Union['ApiDestinationHttpApiParametersArgs', 'ApiDestinationHttpApiParametersArgsDict', 'outputs.ApiDestinationHttpApiParameters']] http_api_parameters: The parameters that are configured for the API destination. See `http_api_parameters` below.
         """
@@ -411,7 +411,7 @@ class ApiDestination(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.int]:
         """
-        The creation time of the Api Destination.
+        (Int) The creation time of the Api Destination.
         """
         return pulumi.get(self, "create_time")
 

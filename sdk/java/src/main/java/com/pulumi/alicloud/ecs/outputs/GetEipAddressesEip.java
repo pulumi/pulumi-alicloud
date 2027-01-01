@@ -12,33 +12,37 @@ import java.util.Objects;
 @CustomType
 public final class GetEipAddressesEip {
     /**
-     * @return The maximum bandwidth of the EIP. Unit: Mbit/s.
+     * @return (String) The maximum bandwidth of the EIP.
      * 
      */
     private String bandwidth;
+    /**
+     * @return (String) The time when the EIP was created.
+     * 
+     */
     private String creationTime;
     /**
-     * @return Indicates whether deletion protection is enabled.
+     * @return (Bool) Indicates whether deletion protection is enabled.
      * 
      */
     private Boolean deletionProtection;
     /**
-     * @return The ID of the Address.
+     * @return (String) The ID of the EIP.
      * 
      */
     private String id;
     /**
-     * @return The ID of the instance with which the EIP is associated.
+     * @return (String) The ID of the instance with which the EIP is associated.
      * 
      */
     private String instanceId;
     /**
-     * @return The type of the instance with which the EIP is associated.
+     * @return (String) The type of the instance with which the EIP is associated.
      * 
      */
     private String instanceType;
     /**
-     * @return The metering method of the EIP.
+     * @return (String) The metering method of the EIP.
      * 
      */
     private String internetChargeType;
@@ -48,52 +52,56 @@ public final class GetEipAddressesEip {
      */
     private String ipAddress;
     /**
-     * @return The status of the EIP. Valid values:  `Associating`: The EIP is being associated. `Unassociating`: The EIP is being disassociated. `InUse`: The EIP is allocated. `Available`:The EIP is available.
+     * @return The status of the EIP. Valid values:  `Associating`, `Available`, `InUse`, `Unassociating`. `Unassociating`: The EIP is being disassociated. `InUse`: The EIP is allocated. `Available`:The EIP is available.
      * 
      */
     private String status;
 
     private GetEipAddressesEip() {}
     /**
-     * @return The maximum bandwidth of the EIP. Unit: Mbit/s.
+     * @return (String) The maximum bandwidth of the EIP.
      * 
      */
     public String bandwidth() {
         return this.bandwidth;
     }
+    /**
+     * @return (String) The time when the EIP was created.
+     * 
+     */
     public String creationTime() {
         return this.creationTime;
     }
     /**
-     * @return Indicates whether deletion protection is enabled.
+     * @return (Bool) Indicates whether deletion protection is enabled.
      * 
      */
     public Boolean deletionProtection() {
         return this.deletionProtection;
     }
     /**
-     * @return The ID of the Address.
+     * @return (String) The ID of the EIP.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ID of the instance with which the EIP is associated.
+     * @return (String) The ID of the instance with which the EIP is associated.
      * 
      */
     public String instanceId() {
         return this.instanceId;
     }
     /**
-     * @return The type of the instance with which the EIP is associated.
+     * @return (String) The type of the instance with which the EIP is associated.
      * 
      */
     public String instanceType() {
         return this.instanceType;
     }
     /**
-     * @return The metering method of the EIP.
+     * @return (String) The metering method of the EIP.
      * 
      */
     public String internetChargeType() {
@@ -107,7 +115,7 @@ public final class GetEipAddressesEip {
         return this.ipAddress;
     }
     /**
-     * @return The status of the EIP. Valid values:  `Associating`: The EIP is being associated. `Unassociating`: The EIP is being disassociated. `InUse`: The EIP is allocated. `Available`:The EIP is available.
+     * @return The status of the EIP. Valid values:  `Associating`, `Available`, `InUse`, `Unassociating`. `Unassociating`: The EIP is being disassociated. `InUse`: The EIP is allocated. `Available`:The EIP is available.
      * 
      */
     public String status() {

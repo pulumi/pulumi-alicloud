@@ -70,7 +70,7 @@ type GetAlertRobotsArgs struct {
 	NameRegex *string `pulumi:"nameRegex"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
-	// The robot type.
+	// The robot type. Supported values:
 	RobotType *string `pulumi:"robotType"`
 }
 
@@ -79,15 +79,15 @@ type GetAlertRobotsResult struct {
 	AlertRobotName *string `pulumi:"alertRobotName"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Alert Robot IDs.
+	// (List) A list of Alert Robot IDs.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Alert Robot names.
+	// (List) A list of Alert Robot names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The type of the robot.
+	// (String) The type of the robot.
 	RobotType *string `pulumi:"robotType"`
-	// A list of Arms Alert Robots. Each element contains the following attributes:
+	// A list of Arms Alert Robots.
 	Robots []GetAlertRobotsRobot `pulumi:"robots"`
 }
 
@@ -106,7 +106,7 @@ type GetAlertRobotsOutputArgs struct {
 	NameRegex pulumi.StringPtrInput `pulumi:"nameRegex"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
-	// The robot type.
+	// The robot type. Supported values:
 	RobotType pulumi.StringPtrInput `pulumi:"robotType"`
 }
 
@@ -138,7 +138,7 @@ func (o GetAlertRobotsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRobotsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Alert Robot IDs.
+// (List) A list of Alert Robot IDs.
 func (o GetAlertRobotsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAlertRobotsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -147,7 +147,7 @@ func (o GetAlertRobotsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAlertRobotsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Alert Robot names.
+// (List) A list of Alert Robot names.
 func (o GetAlertRobotsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAlertRobotsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -156,12 +156,12 @@ func (o GetAlertRobotsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAlertRobotsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The type of the robot.
+// (String) The type of the robot.
 func (o GetAlertRobotsResultOutput) RobotType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAlertRobotsResult) *string { return v.RobotType }).(pulumi.StringPtrOutput)
 }
 
-// A list of Arms Alert Robots. Each element contains the following attributes:
+// A list of Arms Alert Robots.
 func (o GetAlertRobotsResultOutput) Robots() GetAlertRobotsRobotArrayOutput {
 	return o.ApplyT(func(v GetAlertRobotsResult) []GetAlertRobotsRobot { return v.Robots }).(GetAlertRobotsRobotArrayOutput)
 }

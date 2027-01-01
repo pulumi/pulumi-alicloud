@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetCheckItemConfigsConfigDescription {
     /**
-     * @return The type of the description of the check item. Valid value: `text`.
+     * @return (String) The type of the description of the check item. Valid value: `text`.
      * 
      */
     private String type;
     /**
-     * @return The content of the description for the check item when the Type parameter is text.
+     * @return (String) The content of the description for the check item when the Type parameter is text.
      * 
      */
     private String value;
 
     private GetCheckItemConfigsConfigDescription() {}
     /**
-     * @return The type of the description of the check item. Valid value: `text`.
+     * @return (String) The type of the description of the check item. Valid value: `text`.
      * 
      */
     public String type() {
         return this.type;
     }
     /**
-     * @return The content of the description for the check item when the Type parameter is text.
+     * @return (String) The content of the description for the check item when the Type parameter is text.
      * 
      */
     public String value() {

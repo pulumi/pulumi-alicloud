@@ -56,31 +56,19 @@ func GetInstanceClasses(ctx *pulumi.Context, args *GetInstanceClassesArgs, opts 
 
 // A collection of arguments for invoking getInstanceClasses.
 type GetInstanceClassesArgs struct {
-	// DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`, `serverlessBasic`, `serverlessStandard`, `serverlessHa`, `cluster`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm).
+	// DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`, `serverlessBasic`, `serverlessStandard`, `serverlessHa`, `cluster`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm). Valid values: `Basic`, `HighAvailability`, `AlwaysOn`, `Finance`, `serverlessBasic`, `serverlessStandard`, `serverlessHa`, `cluster`.
 	Category *string `pulumi:"category"`
 	// The commodity code of the instance. Valid values:
-	// * **bards**: The instance is a pay-as-you-go primary instance. This value is available on the China site (aliyun.com).
-	// * **rds**: The instance is a subscription primary instance. This value is available on the China site (aliyun.com).
-	// * **rords**: The instance is a pay-as-you-go read-only instance. This value is available on the China site (aliyun.com).
-	// * **rds_rordspre_public_cn**: The instance is a subscription read-only instance. This value is available on the China site (aliyun.com).
-	// * **bards_intl**: The instance is a pay-as-you-go primary instance. This value is available on the International site (alibabacloud.com).
-	// * **rds_intl**: The instance is a subscription primary instance. This value is available on the International site (alibabacloud.com).
-	// * **rords_intl**: The instance is a pay-as-you-go read-only instance. This value is available on the International site (alibabacloud.com).
-	// * **rds_rordspre_public_intl**: The instance is a subscription read-only instance. This value is available on the International site (alibabacloud.com).
-	// * **rds_serverless_public_cn**: The instance is a subscription serverless instance. This value is available on the China site (aliyun.com).
-	// * **rds_serverless_public_intl**: The instance is a subscription serverless instance. This value is available on the International site (alibabacloud.com).
-	//
-	// > **NOTE**: The field `dbInstanceId` will be ignored when `commodityCode` is not a read-only type.
 	CommodityCode *string `pulumi:"commodityCode"`
 	// The DB instance class type by the user.
 	DbInstanceClass *string `pulumi:"dbInstanceClass"`
 	// The ID of the instance.
 	//
-	// > **NOTE**: The field `dbInstanceId` will be ignored when `commodityCode` is not a read-only type.
+	// > **NOTE:** The field `dbInstanceId` will be ignored when `commodityCode` is not a read-only type.
 	DbInstanceId *string `pulumi:"dbInstanceId"`
-	// The DB instance storage space required by the user. Valid values: "cloudSsd", "localSsd", "cloudEssd", "cloudEssd2", "cloudEssd3", "generalEssd".
+	// The DB instance storage space required by the user. Valid values: `cloudSsd`, `localSsd`, `cloudEssd`, `cloudEssd2`, `cloudEssd3`, `generalEssd`.
 	DbInstanceStorageType *string `pulumi:"dbInstanceStorageType"`
-	// Database type. Valid values:"MySQL", "SQLServer", "PostgreSQL", "MariaDB". If not set, it will match all of engines.
+	// Database type. Valid values: `MariaDB`, `MySQL`, `PPAS`, `PostgreSQL`, `SQLServer`. If not set, it will match all of engines.
 	Engine *string `pulumi:"engine"`
 	// Database version required by the user. Value options can refer to the latest docs [detail info](https://www.alibabacloud.com/help/doc-detail/26228.htm) `EngineVersion`.
 	EngineVersion *string `pulumi:"engineVersion"`
@@ -90,9 +78,9 @@ type GetInstanceClassesArgs struct {
 	MultiZone *bool `pulumi:"multiZone"`
 	// File name where to save data source results (after running `pulumi up`).
 	OutputFile *string `pulumi:"outputFile"`
-	// Sort the results by specified fields. The supported value is' Price '. Modifying this field will trigger resource reconstruction.
+	// Sort the results by specified fields. The supported value is `Price`. Modifying this field will trigger resource reconstruction. Valid values: `Price`.
 	SortedBy *string `pulumi:"sortedBy"`
-	// It has been deprecated from version 1.134.0+ and using `dbInstanceStorageType` instead.
+	// It has been deprecated from version 1.134.0+ and using `dbInstanceStorageType` instead. Valid values: `cloudSsd`, `localSsd`, `cloudEssd`, `cloudEssd2`, `cloudEssd3`, `generalEssd`.
 	StorageType *string `pulumi:"storageType"`
 	// The Zone to launch the DB instance.
 	ZoneId *string `pulumi:"zoneId"`
@@ -109,10 +97,10 @@ type GetInstanceClassesResult struct {
 	EngineVersion         *string `pulumi:"engineVersion"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// (Available in 1.60.0+) A list of Rds instance class codes.
+	// (List, Available in 1.60.0+) A list of Rds instance class codes.
 	Ids                []string `pulumi:"ids"`
 	InstanceChargeType *string  `pulumi:"instanceChargeType"`
-	// A list of Rds available resource. Each element contains the following attributes:
+	// A list of Rds available resource.
 	InstanceClasses []GetInstanceClassesInstanceClass `pulumi:"instanceClasses"`
 	MultiZone       *bool                             `pulumi:"multiZone"`
 	OutputFile      *string                           `pulumi:"outputFile"`
@@ -128,31 +116,19 @@ func GetInstanceClassesOutput(ctx *pulumi.Context, args GetInstanceClassesOutput
 
 // A collection of arguments for invoking getInstanceClasses.
 type GetInstanceClassesOutputArgs struct {
-	// DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`, `serverlessBasic`, `serverlessStandard`, `serverlessHa`, `cluster`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm).
+	// DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`, `serverlessBasic`, `serverlessStandard`, `serverlessHa`, `cluster`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm). Valid values: `Basic`, `HighAvailability`, `AlwaysOn`, `Finance`, `serverlessBasic`, `serverlessStandard`, `serverlessHa`, `cluster`.
 	Category pulumi.StringPtrInput `pulumi:"category"`
 	// The commodity code of the instance. Valid values:
-	// * **bards**: The instance is a pay-as-you-go primary instance. This value is available on the China site (aliyun.com).
-	// * **rds**: The instance is a subscription primary instance. This value is available on the China site (aliyun.com).
-	// * **rords**: The instance is a pay-as-you-go read-only instance. This value is available on the China site (aliyun.com).
-	// * **rds_rordspre_public_cn**: The instance is a subscription read-only instance. This value is available on the China site (aliyun.com).
-	// * **bards_intl**: The instance is a pay-as-you-go primary instance. This value is available on the International site (alibabacloud.com).
-	// * **rds_intl**: The instance is a subscription primary instance. This value is available on the International site (alibabacloud.com).
-	// * **rords_intl**: The instance is a pay-as-you-go read-only instance. This value is available on the International site (alibabacloud.com).
-	// * **rds_rordspre_public_intl**: The instance is a subscription read-only instance. This value is available on the International site (alibabacloud.com).
-	// * **rds_serverless_public_cn**: The instance is a subscription serverless instance. This value is available on the China site (aliyun.com).
-	// * **rds_serverless_public_intl**: The instance is a subscription serverless instance. This value is available on the International site (alibabacloud.com).
-	//
-	// > **NOTE**: The field `dbInstanceId` will be ignored when `commodityCode` is not a read-only type.
 	CommodityCode pulumi.StringPtrInput `pulumi:"commodityCode"`
 	// The DB instance class type by the user.
 	DbInstanceClass pulumi.StringPtrInput `pulumi:"dbInstanceClass"`
 	// The ID of the instance.
 	//
-	// > **NOTE**: The field `dbInstanceId` will be ignored when `commodityCode` is not a read-only type.
+	// > **NOTE:** The field `dbInstanceId` will be ignored when `commodityCode` is not a read-only type.
 	DbInstanceId pulumi.StringPtrInput `pulumi:"dbInstanceId"`
-	// The DB instance storage space required by the user. Valid values: "cloudSsd", "localSsd", "cloudEssd", "cloudEssd2", "cloudEssd3", "generalEssd".
+	// The DB instance storage space required by the user. Valid values: `cloudSsd`, `localSsd`, `cloudEssd`, `cloudEssd2`, `cloudEssd3`, `generalEssd`.
 	DbInstanceStorageType pulumi.StringPtrInput `pulumi:"dbInstanceStorageType"`
-	// Database type. Valid values:"MySQL", "SQLServer", "PostgreSQL", "MariaDB". If not set, it will match all of engines.
+	// Database type. Valid values: `MariaDB`, `MySQL`, `PPAS`, `PostgreSQL`, `SQLServer`. If not set, it will match all of engines.
 	Engine pulumi.StringPtrInput `pulumi:"engine"`
 	// Database version required by the user. Value options can refer to the latest docs [detail info](https://www.alibabacloud.com/help/doc-detail/26228.htm) `EngineVersion`.
 	EngineVersion pulumi.StringPtrInput `pulumi:"engineVersion"`
@@ -162,9 +138,9 @@ type GetInstanceClassesOutputArgs struct {
 	MultiZone pulumi.BoolPtrInput `pulumi:"multiZone"`
 	// File name where to save data source results (after running `pulumi up`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
-	// Sort the results by specified fields. The supported value is' Price '. Modifying this field will trigger resource reconstruction.
+	// Sort the results by specified fields. The supported value is `Price`. Modifying this field will trigger resource reconstruction. Valid values: `Price`.
 	SortedBy pulumi.StringPtrInput `pulumi:"sortedBy"`
-	// It has been deprecated from version 1.134.0+ and using `dbInstanceStorageType` instead.
+	// It has been deprecated from version 1.134.0+ and using `dbInstanceStorageType` instead. Valid values: `cloudSsd`, `localSsd`, `cloudEssd`, `cloudEssd2`, `cloudEssd3`, `generalEssd`.
 	StorageType pulumi.StringPtrInput `pulumi:"storageType"`
 	// The Zone to launch the DB instance.
 	ZoneId pulumi.StringPtrInput `pulumi:"zoneId"`
@@ -222,7 +198,7 @@ func (o GetInstanceClassesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceClassesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// (Available in 1.60.0+) A list of Rds instance class codes.
+// (List, Available in 1.60.0+) A list of Rds instance class codes.
 func (o GetInstanceClassesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetInstanceClassesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -231,7 +207,7 @@ func (o GetInstanceClassesResultOutput) InstanceChargeType() pulumi.StringPtrOut
 	return o.ApplyT(func(v GetInstanceClassesResult) *string { return v.InstanceChargeType }).(pulumi.StringPtrOutput)
 }
 
-// A list of Rds available resource. Each element contains the following attributes:
+// A list of Rds available resource.
 func (o GetInstanceClassesResultOutput) InstanceClasses() GetInstanceClassesInstanceClassArrayOutput {
 	return o.ApplyT(func(v GetInstanceClassesResult) []GetInstanceClassesInstanceClass { return v.InstanceClasses }).(GetInstanceClassesInstanceClassArrayOutput)
 }

@@ -57,7 +57,7 @@ class GetV3FunctionsResult:
     @pulumi.getter
     def functions(self) -> Sequence['outputs.GetV3FunctionsFunctionResult']:
         """
-        A list of Function Entries. Each element contains the following attributes:
+        A list of Function Entries.
         """
         return pulumi.get(self, "functions")
 
@@ -73,7 +73,7 @@ class GetV3FunctionsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Function IDs.
+        (List) A list of Function IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -86,7 +86,7 @@ class GetV3FunctionsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of name of Functions.
+        (List) A list of name of Functions.
         """
         return pulumi.get(self, "names")
 
@@ -104,7 +104,7 @@ class GetV3FunctionsResult:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> Optional[_builtins.str]:
         """
-        Resource Group ID
+        (String) Resource Group ID
         """
         return pulumi.get(self, "resource_group_id")
 

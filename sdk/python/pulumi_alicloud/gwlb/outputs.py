@@ -112,8 +112,8 @@ class LoadBalancerZoneMappingLoadBalancerAddress(dict):
                  eni_id: Optional[_builtins.str] = None,
                  private_ipv4_address: Optional[_builtins.str] = None):
         """
-        :param _builtins.str eni_id: The ID of the elastic network interface (ENI) used by the GWLB instance.
-        :param _builtins.str private_ipv4_address: The private IPv4 address.
+        :param _builtins.str eni_id: (String) The ID of the elastic network interface (ENI) used by the GWLB instance.
+        :param _builtins.str private_ipv4_address: (String) The private IPv4 address.
         """
         if eni_id is not None:
             pulumi.set(__self__, "eni_id", eni_id)
@@ -124,7 +124,7 @@ class LoadBalancerZoneMappingLoadBalancerAddress(dict):
     @pulumi.getter(name="eniId")
     def eni_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the elastic network interface (ENI) used by the GWLB instance.
+        (String) The ID of the elastic network interface (ENI) used by the GWLB instance.
         """
         return pulumi.get(self, "eni_id")
 
@@ -132,7 +132,7 @@ class LoadBalancerZoneMappingLoadBalancerAddress(dict):
     @pulumi.getter(name="privateIpv4Address")
     def private_ipv4_address(self) -> Optional[_builtins.str]:
         """
-        The private IPv4 address.
+        (String) The private IPv4 address.
         """
         return pulumi.get(self, "private_ipv4_address")
 
@@ -228,10 +228,10 @@ class ServerGroupDrainingServer(dict):
                  server_type: Optional[_builtins.str] = None,
                  status: Optional[_builtins.str] = None):
         """
-        :param _builtins.str server_id: The backend server ID.
-        :param _builtins.str server_ip: The IP address of the backend server.
-        :param _builtins.str server_type: The type of the backend server. Valid values: `Ecs`, `Eni`, `Eci`, `Ip`.
-        :param _builtins.str status: Indicates the status of the backend server.
+        :param _builtins.str server_id: (String) The backend server ID.
+        :param _builtins.str server_ip: (String) The IP address of the backend server.
+        :param _builtins.str server_type: (String) The type of the backend server. Valid values: `Ecs`, `Eni`, `Eci`, `Ip`.
+        :param _builtins.str status: (String) The status of the backend server. Valid values: `Draining`, `Removing`.
         """
         if server_id is not None:
             pulumi.set(__self__, "server_id", server_id)
@@ -246,7 +246,7 @@ class ServerGroupDrainingServer(dict):
     @pulumi.getter(name="serverId")
     def server_id(self) -> Optional[_builtins.str]:
         """
-        The backend server ID.
+        (String) The backend server ID.
         """
         return pulumi.get(self, "server_id")
 
@@ -254,7 +254,7 @@ class ServerGroupDrainingServer(dict):
     @pulumi.getter(name="serverIp")
     def server_ip(self) -> Optional[_builtins.str]:
         """
-        The IP address of the backend server.
+        (String) The IP address of the backend server.
         """
         return pulumi.get(self, "server_ip")
 
@@ -262,7 +262,7 @@ class ServerGroupDrainingServer(dict):
     @pulumi.getter(name="serverType")
     def server_type(self) -> Optional[_builtins.str]:
         """
-        The type of the backend server. Valid values: `Ecs`, `Eni`, `Eci`, `Ip`.
+        (String) The type of the backend server. Valid values: `Ecs`, `Eni`, `Eci`, `Ip`.
         """
         return pulumi.get(self, "server_type")
 
@@ -270,7 +270,7 @@ class ServerGroupDrainingServer(dict):
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        Indicates the status of the backend server.
+        (String) The status of the backend server. Valid values: `Draining`, `Removing`.
         """
         return pulumi.get(self, "status")
 
@@ -350,7 +350,7 @@ class ServerGroupHealthCheckConfig(dict):
                Default value: `10`.
         :param _builtins.str health_check_path: The URL that is used for health checks.
                
-               The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&). The URL can also contain the following extended characters: \\_ ; ~ ! ( ) \\* \\[ ] @ $ ^ : ' , + =
+               The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&). The URL can also contain the following extended characters: `_ ; ~ ! ( ) * [ ] @ $ ^ : ' , + =`.
                
                The URL must start with a forward slash (/).
                
@@ -463,7 +463,7 @@ class ServerGroupHealthCheckConfig(dict):
         """
         The URL that is used for health checks.
 
-        The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&). The URL can also contain the following extended characters: \\_ ; ~ ! ( ) \\* \\[ ] @ $ ^ : ' , + =
+        The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&). The URL can also contain the following extended characters: `_ ; ~ ! ( ) * [ ] @ $ ^ : ' , + =`.
 
         The URL must start with a forward slash (/).
 
@@ -642,9 +642,9 @@ class GetZonesZoneResult(dict):
                  local_name: _builtins.str,
                  zone_id: _builtins.str):
         """
-        :param _builtins.str id: The zone ID.
-        :param _builtins.str local_name: The zone name.
-        :param _builtins.str zone_id: The zone ID.
+        :param _builtins.str id: (String) The zone ID.
+        :param _builtins.str local_name: (String) The zone name.
+        :param _builtins.str zone_id: (String) The zone ID.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "local_name", local_name)
@@ -654,7 +654,7 @@ class GetZonesZoneResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The zone ID.
+        (String) The zone ID.
         """
         return pulumi.get(self, "id")
 
@@ -662,7 +662,7 @@ class GetZonesZoneResult(dict):
     @pulumi.getter(name="localName")
     def local_name(self) -> _builtins.str:
         """
-        The zone name.
+        (String) The zone name.
         """
         return pulumi.get(self, "local_name")
 
@@ -670,7 +670,7 @@ class GetZonesZoneResult(dict):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> _builtins.str:
         """
-        The zone ID.
+        (String) The zone ID.
         """
         return pulumi.get(self, "zone_id")
 

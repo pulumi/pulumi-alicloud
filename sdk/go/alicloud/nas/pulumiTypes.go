@@ -16,7 +16,7 @@ var _ = internal.GetEnvOrDefault
 type AccessPointPosixUser struct {
 	// The ID of the Posix user group.
 	PosixGroupId *int `pulumi:"posixGroupId"`
-	// The ID of the second user group.
+	// (List) The ID of the second user group.
 	PosixSecondaryGroupIds []int `pulumi:"posixSecondaryGroupIds"`
 	// The Posix user ID.
 	PosixUserId *int `pulumi:"posixUserId"`
@@ -36,7 +36,7 @@ type AccessPointPosixUserInput interface {
 type AccessPointPosixUserArgs struct {
 	// The ID of the Posix user group.
 	PosixGroupId pulumi.IntPtrInput `pulumi:"posixGroupId"`
-	// The ID of the second user group.
+	// (List) The ID of the second user group.
 	PosixSecondaryGroupIds pulumi.IntArrayInput `pulumi:"posixSecondaryGroupIds"`
 	// The Posix user ID.
 	PosixUserId pulumi.IntPtrInput `pulumi:"posixUserId"`
@@ -124,7 +124,7 @@ func (o AccessPointPosixUserOutput) PosixGroupId() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v AccessPointPosixUser) *int { return v.PosixGroupId }).(pulumi.IntPtrOutput)
 }
 
-// The ID of the second user group.
+// (List) The ID of the second user group.
 func (o AccessPointPosixUserOutput) PosixSecondaryGroupIds() pulumi.IntArrayOutput {
 	return o.ApplyT(func(v AccessPointPosixUser) []int { return v.PosixSecondaryGroupIds }).(pulumi.IntArrayOutput)
 }
@@ -168,7 +168,7 @@ func (o AccessPointPosixUserPtrOutput) PosixGroupId() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// The ID of the second user group.
+// (List) The ID of the second user group.
 func (o AccessPointPosixUserPtrOutput) PosixSecondaryGroupIds() pulumi.IntArrayOutput {
 	return o.ApplyT(func(v *AccessPointPosixUser) []int {
 		if v == nil {
@@ -361,6 +361,216 @@ func (o AccessPointRootPathPermissionPtrOutput) Permission() pulumi.StringPtrOut
 		}
 		return v.Permission
 	}).(pulumi.StringPtrOutput)
+}
+
+type FileSystemAutoUpgradeConfig struct {
+	// The capacity usage threshold. Valid values: `1` to `99`. Unit: percent.
+	CapacityUsedRatio *int `pulumi:"capacityUsedRatio"`
+	// Whether to enable automatic capacity expansion.
+	Enabled *bool `pulumi:"enabled"`
+	// The capacity expansion step. Unit: GiB.
+	Step *int `pulumi:"step"`
+	// The duration threshold. Unit: minutes.
+	//
+	// > **NOTE:** Automatic capacity expansion is a modify-time feature: it is applied through the NAS ModifyFileSystem API after the file system has been created.
+	//
+	// > **NOTE:** This block is Optional and Computed. Removing the entire block from the configuration does **not** disable automatic capacity expansion or send a disable request to the server; the previous server value is retained as a computed value and the plan stays stable. To disable automatic capacity expansion, set `enabled = false` explicitly. When only `enabled` is configured, the other attributes (`capacityUsedRatio`, `step`, `time`) become computed and are read back from the server.
+	Time *int `pulumi:"time"`
+}
+
+// FileSystemAutoUpgradeConfigInput is an input type that accepts FileSystemAutoUpgradeConfigArgs and FileSystemAutoUpgradeConfigOutput values.
+// You can construct a concrete instance of `FileSystemAutoUpgradeConfigInput` via:
+//
+//	FileSystemAutoUpgradeConfigArgs{...}
+type FileSystemAutoUpgradeConfigInput interface {
+	pulumi.Input
+
+	ToFileSystemAutoUpgradeConfigOutput() FileSystemAutoUpgradeConfigOutput
+	ToFileSystemAutoUpgradeConfigOutputWithContext(context.Context) FileSystemAutoUpgradeConfigOutput
+}
+
+type FileSystemAutoUpgradeConfigArgs struct {
+	// The capacity usage threshold. Valid values: `1` to `99`. Unit: percent.
+	CapacityUsedRatio pulumi.IntPtrInput `pulumi:"capacityUsedRatio"`
+	// Whether to enable automatic capacity expansion.
+	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
+	// The capacity expansion step. Unit: GiB.
+	Step pulumi.IntPtrInput `pulumi:"step"`
+	// The duration threshold. Unit: minutes.
+	//
+	// > **NOTE:** Automatic capacity expansion is a modify-time feature: it is applied through the NAS ModifyFileSystem API after the file system has been created.
+	//
+	// > **NOTE:** This block is Optional and Computed. Removing the entire block from the configuration does **not** disable automatic capacity expansion or send a disable request to the server; the previous server value is retained as a computed value and the plan stays stable. To disable automatic capacity expansion, set `enabled = false` explicitly. When only `enabled` is configured, the other attributes (`capacityUsedRatio`, `step`, `time`) become computed and are read back from the server.
+	Time pulumi.IntPtrInput `pulumi:"time"`
+}
+
+func (FileSystemAutoUpgradeConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*FileSystemAutoUpgradeConfig)(nil)).Elem()
+}
+
+func (i FileSystemAutoUpgradeConfigArgs) ToFileSystemAutoUpgradeConfigOutput() FileSystemAutoUpgradeConfigOutput {
+	return i.ToFileSystemAutoUpgradeConfigOutputWithContext(context.Background())
+}
+
+func (i FileSystemAutoUpgradeConfigArgs) ToFileSystemAutoUpgradeConfigOutputWithContext(ctx context.Context) FileSystemAutoUpgradeConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FileSystemAutoUpgradeConfigOutput)
+}
+
+func (i FileSystemAutoUpgradeConfigArgs) ToFileSystemAutoUpgradeConfigPtrOutput() FileSystemAutoUpgradeConfigPtrOutput {
+	return i.ToFileSystemAutoUpgradeConfigPtrOutputWithContext(context.Background())
+}
+
+func (i FileSystemAutoUpgradeConfigArgs) ToFileSystemAutoUpgradeConfigPtrOutputWithContext(ctx context.Context) FileSystemAutoUpgradeConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FileSystemAutoUpgradeConfigOutput).ToFileSystemAutoUpgradeConfigPtrOutputWithContext(ctx)
+}
+
+// FileSystemAutoUpgradeConfigPtrInput is an input type that accepts FileSystemAutoUpgradeConfigArgs, FileSystemAutoUpgradeConfigPtr and FileSystemAutoUpgradeConfigPtrOutput values.
+// You can construct a concrete instance of `FileSystemAutoUpgradeConfigPtrInput` via:
+//
+//	        FileSystemAutoUpgradeConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type FileSystemAutoUpgradeConfigPtrInput interface {
+	pulumi.Input
+
+	ToFileSystemAutoUpgradeConfigPtrOutput() FileSystemAutoUpgradeConfigPtrOutput
+	ToFileSystemAutoUpgradeConfigPtrOutputWithContext(context.Context) FileSystemAutoUpgradeConfigPtrOutput
+}
+
+type fileSystemAutoUpgradeConfigPtrType FileSystemAutoUpgradeConfigArgs
+
+func FileSystemAutoUpgradeConfigPtr(v *FileSystemAutoUpgradeConfigArgs) FileSystemAutoUpgradeConfigPtrInput {
+	return (*fileSystemAutoUpgradeConfigPtrType)(v)
+}
+
+func (*fileSystemAutoUpgradeConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**FileSystemAutoUpgradeConfig)(nil)).Elem()
+}
+
+func (i *fileSystemAutoUpgradeConfigPtrType) ToFileSystemAutoUpgradeConfigPtrOutput() FileSystemAutoUpgradeConfigPtrOutput {
+	return i.ToFileSystemAutoUpgradeConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *fileSystemAutoUpgradeConfigPtrType) ToFileSystemAutoUpgradeConfigPtrOutputWithContext(ctx context.Context) FileSystemAutoUpgradeConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FileSystemAutoUpgradeConfigPtrOutput)
+}
+
+type FileSystemAutoUpgradeConfigOutput struct{ *pulumi.OutputState }
+
+func (FileSystemAutoUpgradeConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*FileSystemAutoUpgradeConfig)(nil)).Elem()
+}
+
+func (o FileSystemAutoUpgradeConfigOutput) ToFileSystemAutoUpgradeConfigOutput() FileSystemAutoUpgradeConfigOutput {
+	return o
+}
+
+func (o FileSystemAutoUpgradeConfigOutput) ToFileSystemAutoUpgradeConfigOutputWithContext(ctx context.Context) FileSystemAutoUpgradeConfigOutput {
+	return o
+}
+
+func (o FileSystemAutoUpgradeConfigOutput) ToFileSystemAutoUpgradeConfigPtrOutput() FileSystemAutoUpgradeConfigPtrOutput {
+	return o.ToFileSystemAutoUpgradeConfigPtrOutputWithContext(context.Background())
+}
+
+func (o FileSystemAutoUpgradeConfigOutput) ToFileSystemAutoUpgradeConfigPtrOutputWithContext(ctx context.Context) FileSystemAutoUpgradeConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v FileSystemAutoUpgradeConfig) *FileSystemAutoUpgradeConfig {
+		return &v
+	}).(FileSystemAutoUpgradeConfigPtrOutput)
+}
+
+// The capacity usage threshold. Valid values: `1` to `99`. Unit: percent.
+func (o FileSystemAutoUpgradeConfigOutput) CapacityUsedRatio() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v FileSystemAutoUpgradeConfig) *int { return v.CapacityUsedRatio }).(pulumi.IntPtrOutput)
+}
+
+// Whether to enable automatic capacity expansion.
+func (o FileSystemAutoUpgradeConfigOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v FileSystemAutoUpgradeConfig) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+// The capacity expansion step. Unit: GiB.
+func (o FileSystemAutoUpgradeConfigOutput) Step() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v FileSystemAutoUpgradeConfig) *int { return v.Step }).(pulumi.IntPtrOutput)
+}
+
+// The duration threshold. Unit: minutes.
+//
+// > **NOTE:** Automatic capacity expansion is a modify-time feature: it is applied through the NAS ModifyFileSystem API after the file system has been created.
+//
+// > **NOTE:** This block is Optional and Computed. Removing the entire block from the configuration does **not** disable automatic capacity expansion or send a disable request to the server; the previous server value is retained as a computed value and the plan stays stable. To disable automatic capacity expansion, set `enabled = false` explicitly. When only `enabled` is configured, the other attributes (`capacityUsedRatio`, `step`, `time`) become computed and are read back from the server.
+func (o FileSystemAutoUpgradeConfigOutput) Time() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v FileSystemAutoUpgradeConfig) *int { return v.Time }).(pulumi.IntPtrOutput)
+}
+
+type FileSystemAutoUpgradeConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (FileSystemAutoUpgradeConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**FileSystemAutoUpgradeConfig)(nil)).Elem()
+}
+
+func (o FileSystemAutoUpgradeConfigPtrOutput) ToFileSystemAutoUpgradeConfigPtrOutput() FileSystemAutoUpgradeConfigPtrOutput {
+	return o
+}
+
+func (o FileSystemAutoUpgradeConfigPtrOutput) ToFileSystemAutoUpgradeConfigPtrOutputWithContext(ctx context.Context) FileSystemAutoUpgradeConfigPtrOutput {
+	return o
+}
+
+func (o FileSystemAutoUpgradeConfigPtrOutput) Elem() FileSystemAutoUpgradeConfigOutput {
+	return o.ApplyT(func(v *FileSystemAutoUpgradeConfig) FileSystemAutoUpgradeConfig {
+		if v != nil {
+			return *v
+		}
+		var ret FileSystemAutoUpgradeConfig
+		return ret
+	}).(FileSystemAutoUpgradeConfigOutput)
+}
+
+// The capacity usage threshold. Valid values: `1` to `99`. Unit: percent.
+func (o FileSystemAutoUpgradeConfigPtrOutput) CapacityUsedRatio() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *FileSystemAutoUpgradeConfig) *int {
+		if v == nil {
+			return nil
+		}
+		return v.CapacityUsedRatio
+	}).(pulumi.IntPtrOutput)
+}
+
+// Whether to enable automatic capacity expansion.
+func (o FileSystemAutoUpgradeConfigPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *FileSystemAutoUpgradeConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// The capacity expansion step. Unit: GiB.
+func (o FileSystemAutoUpgradeConfigPtrOutput) Step() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *FileSystemAutoUpgradeConfig) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Step
+	}).(pulumi.IntPtrOutput)
+}
+
+// The duration threshold. Unit: minutes.
+//
+// > **NOTE:** Automatic capacity expansion is a modify-time feature: it is applied through the NAS ModifyFileSystem API after the file system has been created.
+//
+// > **NOTE:** This block is Optional and Computed. Removing the entire block from the configuration does **not** disable automatic capacity expansion or send a disable request to the server; the previous server value is retained as a computed value and the plan stays stable. To disable automatic capacity expansion, set `enabled = false` explicitly. When only `enabled` is configured, the other attributes (`capacityUsedRatio`, `step`, `time`) become computed and are read back from the server.
+func (o FileSystemAutoUpgradeConfigPtrOutput) Time() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *FileSystemAutoUpgradeConfig) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Time
+	}).(pulumi.IntPtrOutput)
 }
 
 type FileSystemNfsAcl struct {
@@ -654,13 +864,13 @@ func (o FileSystemOptionsPtrOutput) EnableOplock() pulumi.BoolPtrOutput {
 }
 
 type FileSystemRecycleBin struct {
-	// Recycle Bin open time
+	// (String) Recycle Bin open time
 	EnableTime *string `pulumi:"enableTime"`
 	// Retention time of files in the Recycle Bin. Unit: days.
 	ReservedDays *int `pulumi:"reservedDays"`
-	// Amount of low-frequency data stored in the recycle bin. Unit: Byte.
+	// (Int) Amount of low-frequency data stored in the recycle bin. Unit: Byte.
 	SecondarySize *int `pulumi:"secondarySize"`
-	// The amount of files stored in the Recycle Bin. Unit: Byte.
+	// (Int) The amount of files stored in the Recycle Bin. Unit: Byte.
 	Size *int `pulumi:"size"`
 	// Recycle Bin Status
 	Status *string `pulumi:"status"`
@@ -678,13 +888,13 @@ type FileSystemRecycleBinInput interface {
 }
 
 type FileSystemRecycleBinArgs struct {
-	// Recycle Bin open time
+	// (String) Recycle Bin open time
 	EnableTime pulumi.StringPtrInput `pulumi:"enableTime"`
 	// Retention time of files in the Recycle Bin. Unit: days.
 	ReservedDays pulumi.IntPtrInput `pulumi:"reservedDays"`
-	// Amount of low-frequency data stored in the recycle bin. Unit: Byte.
+	// (Int) Amount of low-frequency data stored in the recycle bin. Unit: Byte.
 	SecondarySize pulumi.IntPtrInput `pulumi:"secondarySize"`
-	// The amount of files stored in the Recycle Bin. Unit: Byte.
+	// (Int) The amount of files stored in the Recycle Bin. Unit: Byte.
 	Size pulumi.IntPtrInput `pulumi:"size"`
 	// Recycle Bin Status
 	Status pulumi.StringPtrInput `pulumi:"status"`
@@ -767,7 +977,7 @@ func (o FileSystemRecycleBinOutput) ToFileSystemRecycleBinPtrOutputWithContext(c
 	}).(FileSystemRecycleBinPtrOutput)
 }
 
-// Recycle Bin open time
+// (String) Recycle Bin open time
 func (o FileSystemRecycleBinOutput) EnableTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v FileSystemRecycleBin) *string { return v.EnableTime }).(pulumi.StringPtrOutput)
 }
@@ -777,12 +987,12 @@ func (o FileSystemRecycleBinOutput) ReservedDays() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v FileSystemRecycleBin) *int { return v.ReservedDays }).(pulumi.IntPtrOutput)
 }
 
-// Amount of low-frequency data stored in the recycle bin. Unit: Byte.
+// (Int) Amount of low-frequency data stored in the recycle bin. Unit: Byte.
 func (o FileSystemRecycleBinOutput) SecondarySize() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v FileSystemRecycleBin) *int { return v.SecondarySize }).(pulumi.IntPtrOutput)
 }
 
-// The amount of files stored in the Recycle Bin. Unit: Byte.
+// (Int) The amount of files stored in the Recycle Bin. Unit: Byte.
 func (o FileSystemRecycleBinOutput) Size() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v FileSystemRecycleBin) *int { return v.Size }).(pulumi.IntPtrOutput)
 }
@@ -816,7 +1026,7 @@ func (o FileSystemRecycleBinPtrOutput) Elem() FileSystemRecycleBinOutput {
 	}).(FileSystemRecycleBinOutput)
 }
 
-// Recycle Bin open time
+// (String) Recycle Bin open time
 func (o FileSystemRecycleBinPtrOutput) EnableTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *FileSystemRecycleBin) *string {
 		if v == nil {
@@ -836,7 +1046,7 @@ func (o FileSystemRecycleBinPtrOutput) ReservedDays() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// Amount of low-frequency data stored in the recycle bin. Unit: Byte.
+// (Int) Amount of low-frequency data stored in the recycle bin. Unit: Byte.
 func (o FileSystemRecycleBinPtrOutput) SecondarySize() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *FileSystemRecycleBin) *int {
 		if v == nil {
@@ -846,7 +1056,7 @@ func (o FileSystemRecycleBinPtrOutput) SecondarySize() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// The amount of files stored in the Recycle Bin. Unit: Byte.
+// (Int) The amount of files stored in the Recycle Bin. Unit: Byte.
 func (o FileSystemRecycleBinPtrOutput) Size() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *FileSystemRecycleBin) *int {
 		if v == nil {
@@ -1177,11 +1387,11 @@ type GetAccessGroupsGroup struct {
 	AccessGroupType string `pulumi:"accessGroupType"`
 	// Filter results by a specific Description.
 	Description string `pulumi:"description"`
-	// This ID of this AccessGroup. It is formatted to ``<access_group_id>:<file_system_type>``. Before version 1.95.0, the value is `accessGroupName`.
+	// (String) This ID of this AccessGroup. It is formatted as `<access_group_id>:<file_system_type>`. Before version 1.95.0, the value is `accessGroupName`.
 	Id string `pulumi:"id"`
-	// MountTargetCount block of the AccessGroup
+	// (Int) MountTargetCount block of the AccessGroup
 	MountTargetCount int `pulumi:"mountTargetCount"`
-	// RuleCount of the AccessGroup.
+	// (Int) RuleCount of the AccessGroup.
 	RuleCount int `pulumi:"ruleCount"`
 	// Field `type` has been deprecated from version 1.95.0. Use `accessGroupType` instead.
 	Type string `pulumi:"type"`
@@ -1205,11 +1415,11 @@ type GetAccessGroupsGroupArgs struct {
 	AccessGroupType pulumi.StringInput `pulumi:"accessGroupType"`
 	// Filter results by a specific Description.
 	Description pulumi.StringInput `pulumi:"description"`
-	// This ID of this AccessGroup. It is formatted to ``<access_group_id>:<file_system_type>``. Before version 1.95.0, the value is `accessGroupName`.
+	// (String) This ID of this AccessGroup. It is formatted as `<access_group_id>:<file_system_type>`. Before version 1.95.0, the value is `accessGroupName`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// MountTargetCount block of the AccessGroup
+	// (Int) MountTargetCount block of the AccessGroup
 	MountTargetCount pulumi.IntInput `pulumi:"mountTargetCount"`
-	// RuleCount of the AccessGroup.
+	// (Int) RuleCount of the AccessGroup.
 	RuleCount pulumi.IntInput `pulumi:"ruleCount"`
 	// Field `type` has been deprecated from version 1.95.0. Use `accessGroupType` instead.
 	Type pulumi.StringInput `pulumi:"type"`
@@ -1281,17 +1491,17 @@ func (o GetAccessGroupsGroupOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessGroupsGroup) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// This ID of this AccessGroup. It is formatted to “<access_group_id>:<file_system_type>“. Before version 1.95.0, the value is `accessGroupName`.
+// (String) This ID of this AccessGroup. It is formatted as `<access_group_id>:<file_system_type>`. Before version 1.95.0, the value is `accessGroupName`.
 func (o GetAccessGroupsGroupOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessGroupsGroup) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// MountTargetCount block of the AccessGroup
+// (Int) MountTargetCount block of the AccessGroup
 func (o GetAccessGroupsGroupOutput) MountTargetCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAccessGroupsGroup) int { return v.MountTargetCount }).(pulumi.IntOutput)
 }
 
-// RuleCount of the AccessGroup.
+// (Int) RuleCount of the AccessGroup.
 func (o GetAccessGroupsGroupOutput) RuleCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAccessGroupsGroup) int { return v.RuleCount }).(pulumi.IntOutput)
 }
@@ -1322,9 +1532,9 @@ func (o GetAccessGroupsGroupArrayOutput) Index(i pulumi.IntInput) GetAccessGroup
 }
 
 type GetAccessRulesRule struct {
-	// AccessRuleId of the AccessRule.
+	// (String) AccessRuleId of the AccessRule.
 	AccessRuleId string `pulumi:"accessRuleId"`
-	// Priority of the AccessRule.
+	// (Int) Priority of the AccessRule.
 	Priority int `pulumi:"priority"`
 	// Filter results by a specific RWAccess.
 	RwAccess string `pulumi:"rwAccess"`
@@ -1346,9 +1556,9 @@ type GetAccessRulesRuleInput interface {
 }
 
 type GetAccessRulesRuleArgs struct {
-	// AccessRuleId of the AccessRule.
+	// (String) AccessRuleId of the AccessRule.
 	AccessRuleId pulumi.StringInput `pulumi:"accessRuleId"`
-	// Priority of the AccessRule.
+	// (Int) Priority of the AccessRule.
 	Priority pulumi.IntInput `pulumi:"priority"`
 	// Filter results by a specific RWAccess.
 	RwAccess pulumi.StringInput `pulumi:"rwAccess"`
@@ -1409,12 +1619,12 @@ func (o GetAccessRulesRuleOutput) ToGetAccessRulesRuleOutputWithContext(ctx cont
 	return o
 }
 
-// AccessRuleId of the AccessRule.
+// (String) AccessRuleId of the AccessRule.
 func (o GetAccessRulesRuleOutput) AccessRuleId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessRulesRule) string { return v.AccessRuleId }).(pulumi.StringOutput)
 }
 
-// Priority of the AccessRule.
+// (Int) Priority of the AccessRule.
 func (o GetAccessRulesRuleOutput) Priority() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAccessRulesRule) int { return v.Priority }).(pulumi.IntOutput)
 }
@@ -1455,23 +1665,23 @@ func (o GetAccessRulesRuleArrayOutput) Index(i pulumi.IntInput) GetAccessRulesRu
 }
 
 type GetAutoSnapshotPoliciesPolicy struct {
-	// The ID of the automatic snapshot policy.
+	// (String) The ID of the automatic snapshot policy.
 	AutoSnapshotPolicyId string `pulumi:"autoSnapshotPolicyId"`
-	// The name of the automatic snapshot policy.
+	// (String) The name of the automatic snapshot policy.
 	AutoSnapshotPolicyName string `pulumi:"autoSnapshotPolicyName"`
-	// The time when the automatic snapshot policy was created.
+	// (String) The time when the automatic snapshot policy was created.
 	CreateTime string `pulumi:"createTime"`
-	// The number of file systems to which the automatic snapshot policy applies.
+	// (Int) The number of file systems to which the automatic snapshot policy applies.
 	FileSystemNums int `pulumi:"fileSystemNums"`
-	// ID of the Auto Snapshot Policy.
+	// (String) ID of the Auto Snapshot Policy.
 	Id string `pulumi:"id"`
-	// The day on which an auto snapshot was created.
+	// (List) The day on which an auto snapshot was created.
 	RepeatWeekdays []string `pulumi:"repeatWeekdays"`
-	// The number of days for which you want to retain auto snapshots.
+	// (Int) The number of days for which you want to retain auto snapshots.
 	RetentionDays int `pulumi:"retentionDays"`
 	// The status of the automatic snapshot policy. Valid values: `Creating`, `Available`.
 	Status string `pulumi:"status"`
-	// The point in time at which an auto snapshot was created. Unit: hours.
+	// (List) The point in time at which an auto snapshot was created. Unit: hours.
 	TimePoints []string `pulumi:"timePoints"`
 }
 
@@ -1487,23 +1697,23 @@ type GetAutoSnapshotPoliciesPolicyInput interface {
 }
 
 type GetAutoSnapshotPoliciesPolicyArgs struct {
-	// The ID of the automatic snapshot policy.
+	// (String) The ID of the automatic snapshot policy.
 	AutoSnapshotPolicyId pulumi.StringInput `pulumi:"autoSnapshotPolicyId"`
-	// The name of the automatic snapshot policy.
+	// (String) The name of the automatic snapshot policy.
 	AutoSnapshotPolicyName pulumi.StringInput `pulumi:"autoSnapshotPolicyName"`
-	// The time when the automatic snapshot policy was created.
+	// (String) The time when the automatic snapshot policy was created.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The number of file systems to which the automatic snapshot policy applies.
+	// (Int) The number of file systems to which the automatic snapshot policy applies.
 	FileSystemNums pulumi.IntInput `pulumi:"fileSystemNums"`
-	// ID of the Auto Snapshot Policy.
+	// (String) ID of the Auto Snapshot Policy.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The day on which an auto snapshot was created.
+	// (List) The day on which an auto snapshot was created.
 	RepeatWeekdays pulumi.StringArrayInput `pulumi:"repeatWeekdays"`
-	// The number of days for which you want to retain auto snapshots.
+	// (Int) The number of days for which you want to retain auto snapshots.
 	RetentionDays pulumi.IntInput `pulumi:"retentionDays"`
 	// The status of the automatic snapshot policy. Valid values: `Creating`, `Available`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The point in time at which an auto snapshot was created. Unit: hours.
+	// (List) The point in time at which an auto snapshot was created. Unit: hours.
 	TimePoints pulumi.StringArrayInput `pulumi:"timePoints"`
 }
 
@@ -1558,37 +1768,37 @@ func (o GetAutoSnapshotPoliciesPolicyOutput) ToGetAutoSnapshotPoliciesPolicyOutp
 	return o
 }
 
-// The ID of the automatic snapshot policy.
+// (String) The ID of the automatic snapshot policy.
 func (o GetAutoSnapshotPoliciesPolicyOutput) AutoSnapshotPolicyId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAutoSnapshotPoliciesPolicy) string { return v.AutoSnapshotPolicyId }).(pulumi.StringOutput)
 }
 
-// The name of the automatic snapshot policy.
+// (String) The name of the automatic snapshot policy.
 func (o GetAutoSnapshotPoliciesPolicyOutput) AutoSnapshotPolicyName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAutoSnapshotPoliciesPolicy) string { return v.AutoSnapshotPolicyName }).(pulumi.StringOutput)
 }
 
-// The time when the automatic snapshot policy was created.
+// (String) The time when the automatic snapshot policy was created.
 func (o GetAutoSnapshotPoliciesPolicyOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAutoSnapshotPoliciesPolicy) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The number of file systems to which the automatic snapshot policy applies.
+// (Int) The number of file systems to which the automatic snapshot policy applies.
 func (o GetAutoSnapshotPoliciesPolicyOutput) FileSystemNums() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAutoSnapshotPoliciesPolicy) int { return v.FileSystemNums }).(pulumi.IntOutput)
 }
 
-// ID of the Auto Snapshot Policy.
+// (String) ID of the Auto Snapshot Policy.
 func (o GetAutoSnapshotPoliciesPolicyOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAutoSnapshotPoliciesPolicy) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The day on which an auto snapshot was created.
+// (List) The day on which an auto snapshot was created.
 func (o GetAutoSnapshotPoliciesPolicyOutput) RepeatWeekdays() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAutoSnapshotPoliciesPolicy) []string { return v.RepeatWeekdays }).(pulumi.StringArrayOutput)
 }
 
-// The number of days for which you want to retain auto snapshots.
+// (Int) The number of days for which you want to retain auto snapshots.
 func (o GetAutoSnapshotPoliciesPolicyOutput) RetentionDays() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAutoSnapshotPoliciesPolicy) int { return v.RetentionDays }).(pulumi.IntOutput)
 }
@@ -1598,7 +1808,7 @@ func (o GetAutoSnapshotPoliciesPolicyOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAutoSnapshotPoliciesPolicy) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The point in time at which an auto snapshot was created. Unit: hours.
+// (List) The point in time at which an auto snapshot was created. Unit: hours.
 func (o GetAutoSnapshotPoliciesPolicyOutput) TimePoints() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAutoSnapshotPoliciesPolicy) []string { return v.TimePoints }).(pulumi.StringArrayOutput)
 }
@@ -1624,31 +1834,31 @@ func (o GetAutoSnapshotPoliciesPolicyArrayOutput) Index(i pulumi.IntInput) GetAu
 }
 
 type GetDataFlowsFlow struct {
-	// The time when Fileset was created. Executing the ISO8601 standard means that the return format is: 'yyyy-MM-ddTHH:mm:ssZ'.
+	// (String) The time when Fileset was created. Executing the ISO8601 standard means that the return format is: 'yyyy-MM-ddTHH:mm:ssZ'.
 	CreateTime string `pulumi:"createTime"`
-	// The ID of the Data Flow.
+	// (String) The ID of the Data Flow.
 	DataFlowId string `pulumi:"dataFlowId"`
-	// The Description of data flow.
+	// (String) The Description of data flow.
 	Description string `pulumi:"description"`
-	// Error message.
+	// (String) Error message.
 	ErrorMessage string `pulumi:"errorMessage"`
 	// The ID of the file system.
 	FileSystemId string `pulumi:"fileSystemId"`
-	// The path of Fileset in the CPFS file system.
+	// (String) The path of Fileset in the CPFS file system.
 	FileSystemPath string `pulumi:"fileSystemPath"`
-	// Description of automatic update.
+	// (String) Description of automatic update.
 	FsetDescription string `pulumi:"fsetDescription"`
-	// The ID of the Fileset.
+	// (String) The ID of the Fileset.
 	FsetId string `pulumi:"fsetId"`
-	// The resource ID of the data flow. The value formats as `<file_system_id>:<data_flow_id>`.
+	// (String) The resource ID of the data flow. The value formats as `<file_system_id>:<data_flow_id>`.
 	Id string `pulumi:"id"`
-	// The security protection type of the source storage.
+	// (String) The security protection type of the source storage.
 	SourceSecurityType string `pulumi:"sourceSecurityType"`
-	// The access path of the source store. Format: `<storage type>://<path>`.
+	// (String) The access path of the source store. Format: `<storage type>://<path>`.
 	SourceStorage string `pulumi:"sourceStorage"`
-	// The status of the Data flow.
+	// The status of the Data flow. Including: `Starting`, `Running`, `Updating`, `Deleting`, `Stopping`, `Stopped`, `Misconfigured`. Valid values: `Starting`, `Running`, `Stopped`, `Updating`, `Deleting`, `Stopping`, `Misconfigured`.
 	Status string `pulumi:"status"`
-	// The maximum transmission bandwidth of data flow, unit: `MB/s`.
+	// (Int) The maximum transmission bandwidth of data flow, unit: `MB/s`.
 	Throughput int `pulumi:"throughput"`
 }
 
@@ -1664,31 +1874,31 @@ type GetDataFlowsFlowInput interface {
 }
 
 type GetDataFlowsFlowArgs struct {
-	// The time when Fileset was created. Executing the ISO8601 standard means that the return format is: 'yyyy-MM-ddTHH:mm:ssZ'.
+	// (String) The time when Fileset was created. Executing the ISO8601 standard means that the return format is: 'yyyy-MM-ddTHH:mm:ssZ'.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The ID of the Data Flow.
+	// (String) The ID of the Data Flow.
 	DataFlowId pulumi.StringInput `pulumi:"dataFlowId"`
-	// The Description of data flow.
+	// (String) The Description of data flow.
 	Description pulumi.StringInput `pulumi:"description"`
-	// Error message.
+	// (String) Error message.
 	ErrorMessage pulumi.StringInput `pulumi:"errorMessage"`
 	// The ID of the file system.
 	FileSystemId pulumi.StringInput `pulumi:"fileSystemId"`
-	// The path of Fileset in the CPFS file system.
+	// (String) The path of Fileset in the CPFS file system.
 	FileSystemPath pulumi.StringInput `pulumi:"fileSystemPath"`
-	// Description of automatic update.
+	// (String) Description of automatic update.
 	FsetDescription pulumi.StringInput `pulumi:"fsetDescription"`
-	// The ID of the Fileset.
+	// (String) The ID of the Fileset.
 	FsetId pulumi.StringInput `pulumi:"fsetId"`
-	// The resource ID of the data flow. The value formats as `<file_system_id>:<data_flow_id>`.
+	// (String) The resource ID of the data flow. The value formats as `<file_system_id>:<data_flow_id>`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The security protection type of the source storage.
+	// (String) The security protection type of the source storage.
 	SourceSecurityType pulumi.StringInput `pulumi:"sourceSecurityType"`
-	// The access path of the source store. Format: `<storage type>://<path>`.
+	// (String) The access path of the source store. Format: `<storage type>://<path>`.
 	SourceStorage pulumi.StringInput `pulumi:"sourceStorage"`
-	// The status of the Data flow.
+	// The status of the Data flow. Including: `Starting`, `Running`, `Updating`, `Deleting`, `Stopping`, `Stopped`, `Misconfigured`. Valid values: `Starting`, `Running`, `Stopped`, `Updating`, `Deleting`, `Stopping`, `Misconfigured`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The maximum transmission bandwidth of data flow, unit: `MB/s`.
+	// (Int) The maximum transmission bandwidth of data flow, unit: `MB/s`.
 	Throughput pulumi.IntInput `pulumi:"throughput"`
 }
 
@@ -1743,22 +1953,22 @@ func (o GetDataFlowsFlowOutput) ToGetDataFlowsFlowOutputWithContext(ctx context.
 	return o
 }
 
-// The time when Fileset was created. Executing the ISO8601 standard means that the return format is: 'yyyy-MM-ddTHH:mm:ssZ'.
+// (String) The time when Fileset was created. Executing the ISO8601 standard means that the return format is: 'yyyy-MM-ddTHH:mm:ssZ'.
 func (o GetDataFlowsFlowOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDataFlowsFlow) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The ID of the Data Flow.
+// (String) The ID of the Data Flow.
 func (o GetDataFlowsFlowOutput) DataFlowId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDataFlowsFlow) string { return v.DataFlowId }).(pulumi.StringOutput)
 }
 
-// The Description of data flow.
+// (String) The Description of data flow.
 func (o GetDataFlowsFlowOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDataFlowsFlow) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// Error message.
+// (String) Error message.
 func (o GetDataFlowsFlowOutput) ErrorMessage() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDataFlowsFlow) string { return v.ErrorMessage }).(pulumi.StringOutput)
 }
@@ -1768,42 +1978,42 @@ func (o GetDataFlowsFlowOutput) FileSystemId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDataFlowsFlow) string { return v.FileSystemId }).(pulumi.StringOutput)
 }
 
-// The path of Fileset in the CPFS file system.
+// (String) The path of Fileset in the CPFS file system.
 func (o GetDataFlowsFlowOutput) FileSystemPath() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDataFlowsFlow) string { return v.FileSystemPath }).(pulumi.StringOutput)
 }
 
-// Description of automatic update.
+// (String) Description of automatic update.
 func (o GetDataFlowsFlowOutput) FsetDescription() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDataFlowsFlow) string { return v.FsetDescription }).(pulumi.StringOutput)
 }
 
-// The ID of the Fileset.
+// (String) The ID of the Fileset.
 func (o GetDataFlowsFlowOutput) FsetId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDataFlowsFlow) string { return v.FsetId }).(pulumi.StringOutput)
 }
 
-// The resource ID of the data flow. The value formats as `<file_system_id>:<data_flow_id>`.
+// (String) The resource ID of the data flow. The value formats as `<file_system_id>:<data_flow_id>`.
 func (o GetDataFlowsFlowOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDataFlowsFlow) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The security protection type of the source storage.
+// (String) The security protection type of the source storage.
 func (o GetDataFlowsFlowOutput) SourceSecurityType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDataFlowsFlow) string { return v.SourceSecurityType }).(pulumi.StringOutput)
 }
 
-// The access path of the source store. Format: `<storage type>://<path>`.
+// (String) The access path of the source store. Format: `<storage type>://<path>`.
 func (o GetDataFlowsFlowOutput) SourceStorage() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDataFlowsFlow) string { return v.SourceStorage }).(pulumi.StringOutput)
 }
 
-// The status of the Data flow.
+// The status of the Data flow. Including: `Starting`, `Running`, `Updating`, `Deleting`, `Stopping`, `Stopped`, `Misconfigured`. Valid values: `Starting`, `Running`, `Stopped`, `Updating`, `Deleting`, `Stopping`, `Misconfigured`.
 func (o GetDataFlowsFlowOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDataFlowsFlow) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The maximum transmission bandwidth of data flow, unit: `MB/s`.
+// (Int) The maximum transmission bandwidth of data flow, unit: `MB/s`.
 func (o GetDataFlowsFlowOutput) Throughput() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDataFlowsFlow) int { return v.Throughput }).(pulumi.IntOutput)
 }
@@ -1829,14 +2039,22 @@ func (o GetDataFlowsFlowArrayOutput) Index(i pulumi.IntInput) GetDataFlowsFlowOu
 }
 
 type GetFileSystemsSystem struct {
-	// (Optional, Available in v1.140.0+) The capacity of the file system.
+	// (List, Available since v2.1.0) The automatic capacity expansion configuration.
+	AutoUpgradeConfigs []GetFileSystemsSystemAutoUpgradeConfig `pulumi:"autoUpgradeConfigs"`
+	// (Computed, Int, Available since v2.7.0) The maximum throughput of the file system. Unit: MB/s. This parameter is returned only when the `fileSystemType` is `cpfs`.
+	Bandwidth int `pulumi:"bandwidth"`
+	// (Computed, Int, Available in v1.140.0+) The capacity of the file system.
 	Capacity int `pulumi:"capacity"`
-	// Time of creation.
+	// (Computed, String, Available since v2.7.0) The billing method of the file system. Valid values: `PayAsYouGo`, `Subscription`.
+	ChargeType string `pulumi:"chargeType"`
+	// (String) Time of creation.
 	CreateTime string `pulumi:"createTime"`
-	// Description of the FileSystem.
+	// (String) Description of the FileSystem.
 	Description string `pulumi:"description"`
-	// (Optional, Available in v1.121.2+) Whether the file system is encrypted. Valid values: `0` (The file system is not encrypted), `1` (The file system is encrypted with a managed secret key), `2` (User management key).
+	// (Computed, Int, Available in v1.121.2+) Whether the file system is encrypted. Valid values: `0` (The file system is not encrypted), `1` (The file system is encrypted with a managed secret key), `2` (User management key).
 	EncryptType int `pulumi:"encryptType"`
+	// (Computed, String, Available since v2.7.0) The expiration time of the file system. This parameter is empty for pay-as-you-go file systems.
+	ExpiredTime string `pulumi:"expiredTime"`
 	// The type of the file system. Filter file systems by the specified type. If not specified, all file system types are returned.
 	// Valid values:
 	// `standard`,
@@ -1844,25 +2062,39 @@ type GetFileSystemsSystem struct {
 	// `cpfs`,
 	// `cpfsse`.
 	FileSystemType string `pulumi:"fileSystemType"`
-	// ID of the FileSystem.
+	// (String) ID of the FileSystem.
 	Id string `pulumi:"id"`
-	// (Optional, Available in v1.140.0+) The id of the KMS key.
+	// (Computed, String, Available in v1.140.0+) The id of the KMS key.
 	KmsKeyId string `pulumi:"kmsKeyId"`
-	// MeteredSize of the FileSystem.
+	// (Int) MeteredSize of the FileSystem.
 	MeteredSize int `pulumi:"meteredSize"`
 	// The protocol type of the file system.
 	// Valid values:
 	// `NFS`,
 	// `SMB` (Available when the `fileSystemType` is `standard`).
 	ProtocolType string `pulumi:"protocolType"`
-	// ID of the region where the FileSystem is located.
+	// (Computed, String, Available since v2.7.0) The vswitch ID of the quorum node. This parameter is returned only when the `fileSystemType` is `cpfs`.
+	QuorumVswId string `pulumi:"quorumVswId"`
+	// (Computed, String, Available since v2.7.0) The redundancy type of the file system. Valid values: `LRS`, `ZRS`.
+	RedundancyType string `pulumi:"redundancyType"`
+	// (String) ID of the region where the FileSystem is located.
 	RegionId string `pulumi:"regionId"`
+	// (Computed, String, Available since v2.7.0) The ID of the resource group.
+	ResourceGroupId string `pulumi:"resourceGroupId"`
+	// (Computed, String, Available since v2.7.0) The status of the file system.
+	Status string `pulumi:"status"`
 	// The storage type of the file system.
 	// * Valid values:
 	// * `Performance` (Available when the `fileSystemType` is `standard`)
 	// * `Capacity` (Available when the `fileSystemType` is `standard`)
 	StorageType string `pulumi:"storageType"`
-	// (Optional, Available in v1.140.0+) The id of the zone. Each region consists of multiple isolated locations known as zones. Each zone has an independent power supply and network.
+	// (Computed, Map, Available since v2.7.0) The tags of the file system. Only the tags carried by the `DescribeFileSystems` response are returned; tags with the `aliyun`, `acs:`, `http://`, `https://` or `sae.do.not.delete` system prefixes are filtered out.
+	Tags map[string]string `pulumi:"tags"`
+	// (Computed, String, Available since v2.7.0) The version of the file system. This parameter is returned only when the `fileSystemType` is `cpfs`.
+	Version string `pulumi:"version"`
+	// (Computed, String, Available since v2.7.0) The ID of the VPC. This parameter is returned only when a mount target is created for the file system.
+	VpcId string `pulumi:"vpcId"`
+	// (Computed, String, Available in v1.140.0+) The id of the zone. Each region consists of multiple isolated locations known as zones. Each zone has an independent power supply and network.
 	ZoneId string `pulumi:"zoneId"`
 }
 
@@ -1878,14 +2110,22 @@ type GetFileSystemsSystemInput interface {
 }
 
 type GetFileSystemsSystemArgs struct {
-	// (Optional, Available in v1.140.0+) The capacity of the file system.
+	// (List, Available since v2.1.0) The automatic capacity expansion configuration.
+	AutoUpgradeConfigs GetFileSystemsSystemAutoUpgradeConfigArrayInput `pulumi:"autoUpgradeConfigs"`
+	// (Computed, Int, Available since v2.7.0) The maximum throughput of the file system. Unit: MB/s. This parameter is returned only when the `fileSystemType` is `cpfs`.
+	Bandwidth pulumi.IntInput `pulumi:"bandwidth"`
+	// (Computed, Int, Available in v1.140.0+) The capacity of the file system.
 	Capacity pulumi.IntInput `pulumi:"capacity"`
-	// Time of creation.
+	// (Computed, String, Available since v2.7.0) The billing method of the file system. Valid values: `PayAsYouGo`, `Subscription`.
+	ChargeType pulumi.StringInput `pulumi:"chargeType"`
+	// (String) Time of creation.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// Description of the FileSystem.
+	// (String) Description of the FileSystem.
 	Description pulumi.StringInput `pulumi:"description"`
-	// (Optional, Available in v1.121.2+) Whether the file system is encrypted. Valid values: `0` (The file system is not encrypted), `1` (The file system is encrypted with a managed secret key), `2` (User management key).
+	// (Computed, Int, Available in v1.121.2+) Whether the file system is encrypted. Valid values: `0` (The file system is not encrypted), `1` (The file system is encrypted with a managed secret key), `2` (User management key).
 	EncryptType pulumi.IntInput `pulumi:"encryptType"`
+	// (Computed, String, Available since v2.7.0) The expiration time of the file system. This parameter is empty for pay-as-you-go file systems.
+	ExpiredTime pulumi.StringInput `pulumi:"expiredTime"`
 	// The type of the file system. Filter file systems by the specified type. If not specified, all file system types are returned.
 	// Valid values:
 	// `standard`,
@@ -1893,25 +2133,39 @@ type GetFileSystemsSystemArgs struct {
 	// `cpfs`,
 	// `cpfsse`.
 	FileSystemType pulumi.StringInput `pulumi:"fileSystemType"`
-	// ID of the FileSystem.
+	// (String) ID of the FileSystem.
 	Id pulumi.StringInput `pulumi:"id"`
-	// (Optional, Available in v1.140.0+) The id of the KMS key.
+	// (Computed, String, Available in v1.140.0+) The id of the KMS key.
 	KmsKeyId pulumi.StringInput `pulumi:"kmsKeyId"`
-	// MeteredSize of the FileSystem.
+	// (Int) MeteredSize of the FileSystem.
 	MeteredSize pulumi.IntInput `pulumi:"meteredSize"`
 	// The protocol type of the file system.
 	// Valid values:
 	// `NFS`,
 	// `SMB` (Available when the `fileSystemType` is `standard`).
 	ProtocolType pulumi.StringInput `pulumi:"protocolType"`
-	// ID of the region where the FileSystem is located.
+	// (Computed, String, Available since v2.7.0) The vswitch ID of the quorum node. This parameter is returned only when the `fileSystemType` is `cpfs`.
+	QuorumVswId pulumi.StringInput `pulumi:"quorumVswId"`
+	// (Computed, String, Available since v2.7.0) The redundancy type of the file system. Valid values: `LRS`, `ZRS`.
+	RedundancyType pulumi.StringInput `pulumi:"redundancyType"`
+	// (String) ID of the region where the FileSystem is located.
 	RegionId pulumi.StringInput `pulumi:"regionId"`
+	// (Computed, String, Available since v2.7.0) The ID of the resource group.
+	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
+	// (Computed, String, Available since v2.7.0) The status of the file system.
+	Status pulumi.StringInput `pulumi:"status"`
 	// The storage type of the file system.
 	// * Valid values:
 	// * `Performance` (Available when the `fileSystemType` is `standard`)
 	// * `Capacity` (Available when the `fileSystemType` is `standard`)
 	StorageType pulumi.StringInput `pulumi:"storageType"`
-	// (Optional, Available in v1.140.0+) The id of the zone. Each region consists of multiple isolated locations known as zones. Each zone has an independent power supply and network.
+	// (Computed, Map, Available since v2.7.0) The tags of the file system. Only the tags carried by the `DescribeFileSystems` response are returned; tags with the `aliyun`, `acs:`, `http://`, `https://` or `sae.do.not.delete` system prefixes are filtered out.
+	Tags pulumi.StringMapInput `pulumi:"tags"`
+	// (Computed, String, Available since v2.7.0) The version of the file system. This parameter is returned only when the `fileSystemType` is `cpfs`.
+	Version pulumi.StringInput `pulumi:"version"`
+	// (Computed, String, Available since v2.7.0) The ID of the VPC. This parameter is returned only when a mount target is created for the file system.
+	VpcId pulumi.StringInput `pulumi:"vpcId"`
+	// (Computed, String, Available in v1.140.0+) The id of the zone. Each region consists of multiple isolated locations known as zones. Each zone has an independent power supply and network.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
 }
 
@@ -1966,24 +2220,44 @@ func (o GetFileSystemsSystemOutput) ToGetFileSystemsSystemOutputWithContext(ctx 
 	return o
 }
 
-// (Optional, Available in v1.140.0+) The capacity of the file system.
+// (List, Available since v2.1.0) The automatic capacity expansion configuration.
+func (o GetFileSystemsSystemOutput) AutoUpgradeConfigs() GetFileSystemsSystemAutoUpgradeConfigArrayOutput {
+	return o.ApplyT(func(v GetFileSystemsSystem) []GetFileSystemsSystemAutoUpgradeConfig { return v.AutoUpgradeConfigs }).(GetFileSystemsSystemAutoUpgradeConfigArrayOutput)
+}
+
+// (Computed, Int, Available since v2.7.0) The maximum throughput of the file system. Unit: MB/s. This parameter is returned only when the `fileSystemType` is `cpfs`.
+func (o GetFileSystemsSystemOutput) Bandwidth() pulumi.IntOutput {
+	return o.ApplyT(func(v GetFileSystemsSystem) int { return v.Bandwidth }).(pulumi.IntOutput)
+}
+
+// (Computed, Int, Available in v1.140.0+) The capacity of the file system.
 func (o GetFileSystemsSystemOutput) Capacity() pulumi.IntOutput {
 	return o.ApplyT(func(v GetFileSystemsSystem) int { return v.Capacity }).(pulumi.IntOutput)
 }
 
-// Time of creation.
+// (Computed, String, Available since v2.7.0) The billing method of the file system. Valid values: `PayAsYouGo`, `Subscription`.
+func (o GetFileSystemsSystemOutput) ChargeType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetFileSystemsSystem) string { return v.ChargeType }).(pulumi.StringOutput)
+}
+
+// (String) Time of creation.
 func (o GetFileSystemsSystemOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFileSystemsSystem) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// Description of the FileSystem.
+// (String) Description of the FileSystem.
 func (o GetFileSystemsSystemOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFileSystemsSystem) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// (Optional, Available in v1.121.2+) Whether the file system is encrypted. Valid values: `0` (The file system is not encrypted), `1` (The file system is encrypted with a managed secret key), `2` (User management key).
+// (Computed, Int, Available in v1.121.2+) Whether the file system is encrypted. Valid values: `0` (The file system is not encrypted), `1` (The file system is encrypted with a managed secret key), `2` (User management key).
 func (o GetFileSystemsSystemOutput) EncryptType() pulumi.IntOutput {
 	return o.ApplyT(func(v GetFileSystemsSystem) int { return v.EncryptType }).(pulumi.IntOutput)
+}
+
+// (Computed, String, Available since v2.7.0) The expiration time of the file system. This parameter is empty for pay-as-you-go file systems.
+func (o GetFileSystemsSystemOutput) ExpiredTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetFileSystemsSystem) string { return v.ExpiredTime }).(pulumi.StringOutput)
 }
 
 // The type of the file system. Filter file systems by the specified type. If not specified, all file system types are returned.
@@ -1996,17 +2270,17 @@ func (o GetFileSystemsSystemOutput) FileSystemType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFileSystemsSystem) string { return v.FileSystemType }).(pulumi.StringOutput)
 }
 
-// ID of the FileSystem.
+// (String) ID of the FileSystem.
 func (o GetFileSystemsSystemOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFileSystemsSystem) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// (Optional, Available in v1.140.0+) The id of the KMS key.
+// (Computed, String, Available in v1.140.0+) The id of the KMS key.
 func (o GetFileSystemsSystemOutput) KmsKeyId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFileSystemsSystem) string { return v.KmsKeyId }).(pulumi.StringOutput)
 }
 
-// MeteredSize of the FileSystem.
+// (Int) MeteredSize of the FileSystem.
 func (o GetFileSystemsSystemOutput) MeteredSize() pulumi.IntOutput {
 	return o.ApplyT(func(v GetFileSystemsSystem) int { return v.MeteredSize }).(pulumi.IntOutput)
 }
@@ -2019,9 +2293,29 @@ func (o GetFileSystemsSystemOutput) ProtocolType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFileSystemsSystem) string { return v.ProtocolType }).(pulumi.StringOutput)
 }
 
-// ID of the region where the FileSystem is located.
+// (Computed, String, Available since v2.7.0) The vswitch ID of the quorum node. This parameter is returned only when the `fileSystemType` is `cpfs`.
+func (o GetFileSystemsSystemOutput) QuorumVswId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetFileSystemsSystem) string { return v.QuorumVswId }).(pulumi.StringOutput)
+}
+
+// (Computed, String, Available since v2.7.0) The redundancy type of the file system. Valid values: `LRS`, `ZRS`.
+func (o GetFileSystemsSystemOutput) RedundancyType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetFileSystemsSystem) string { return v.RedundancyType }).(pulumi.StringOutput)
+}
+
+// (String) ID of the region where the FileSystem is located.
 func (o GetFileSystemsSystemOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFileSystemsSystem) string { return v.RegionId }).(pulumi.StringOutput)
+}
+
+// (Computed, String, Available since v2.7.0) The ID of the resource group.
+func (o GetFileSystemsSystemOutput) ResourceGroupId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetFileSystemsSystem) string { return v.ResourceGroupId }).(pulumi.StringOutput)
+}
+
+// (Computed, String, Available since v2.7.0) The status of the file system.
+func (o GetFileSystemsSystemOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetFileSystemsSystem) string { return v.Status }).(pulumi.StringOutput)
 }
 
 // The storage type of the file system.
@@ -2032,7 +2326,22 @@ func (o GetFileSystemsSystemOutput) StorageType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFileSystemsSystem) string { return v.StorageType }).(pulumi.StringOutput)
 }
 
-// (Optional, Available in v1.140.0+) The id of the zone. Each region consists of multiple isolated locations known as zones. Each zone has an independent power supply and network.
+// (Computed, Map, Available since v2.7.0) The tags of the file system. Only the tags carried by the `DescribeFileSystems` response are returned; tags with the `aliyun`, `acs:`, `http://`, `https://` or `sae.do.not.delete` system prefixes are filtered out.
+func (o GetFileSystemsSystemOutput) Tags() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetFileSystemsSystem) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
+}
+
+// (Computed, String, Available since v2.7.0) The version of the file system. This parameter is returned only when the `fileSystemType` is `cpfs`.
+func (o GetFileSystemsSystemOutput) Version() pulumi.StringOutput {
+	return o.ApplyT(func(v GetFileSystemsSystem) string { return v.Version }).(pulumi.StringOutput)
+}
+
+// (Computed, String, Available since v2.7.0) The ID of the VPC. This parameter is returned only when a mount target is created for the file system.
+func (o GetFileSystemsSystemOutput) VpcId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetFileSystemsSystem) string { return v.VpcId }).(pulumi.StringOutput)
+}
+
+// (Computed, String, Available in v1.140.0+) The id of the zone. Each region consists of multiple isolated locations known as zones. Each zone has an independent power supply and network.
 func (o GetFileSystemsSystemOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFileSystemsSystem) string { return v.ZoneId }).(pulumi.StringOutput)
 }
@@ -2057,22 +2366,146 @@ func (o GetFileSystemsSystemArrayOutput) Index(i pulumi.IntInput) GetFileSystems
 	}).(GetFileSystemsSystemOutput)
 }
 
+type GetFileSystemsSystemAutoUpgradeConfig struct {
+	// (Int, Available since v2.1.0) The capacity usage threshold. Unit: percent.
+	CapacityUsedRatio int `pulumi:"capacityUsedRatio"`
+	// (Bool, Available since v2.1.0) Whether automatic capacity expansion is enabled.
+	Enabled bool `pulumi:"enabled"`
+	// (Int, Available since v2.1.0) The capacity expansion step. Unit: GiB.
+	Step int `pulumi:"step"`
+	// (Int, Available since v2.1.0) The duration threshold. Unit: minutes.
+	Time int `pulumi:"time"`
+}
+
+// GetFileSystemsSystemAutoUpgradeConfigInput is an input type that accepts GetFileSystemsSystemAutoUpgradeConfigArgs and GetFileSystemsSystemAutoUpgradeConfigOutput values.
+// You can construct a concrete instance of `GetFileSystemsSystemAutoUpgradeConfigInput` via:
+//
+//	GetFileSystemsSystemAutoUpgradeConfigArgs{...}
+type GetFileSystemsSystemAutoUpgradeConfigInput interface {
+	pulumi.Input
+
+	ToGetFileSystemsSystemAutoUpgradeConfigOutput() GetFileSystemsSystemAutoUpgradeConfigOutput
+	ToGetFileSystemsSystemAutoUpgradeConfigOutputWithContext(context.Context) GetFileSystemsSystemAutoUpgradeConfigOutput
+}
+
+type GetFileSystemsSystemAutoUpgradeConfigArgs struct {
+	// (Int, Available since v2.1.0) The capacity usage threshold. Unit: percent.
+	CapacityUsedRatio pulumi.IntInput `pulumi:"capacityUsedRatio"`
+	// (Bool, Available since v2.1.0) Whether automatic capacity expansion is enabled.
+	Enabled pulumi.BoolInput `pulumi:"enabled"`
+	// (Int, Available since v2.1.0) The capacity expansion step. Unit: GiB.
+	Step pulumi.IntInput `pulumi:"step"`
+	// (Int, Available since v2.1.0) The duration threshold. Unit: minutes.
+	Time pulumi.IntInput `pulumi:"time"`
+}
+
+func (GetFileSystemsSystemAutoUpgradeConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetFileSystemsSystemAutoUpgradeConfig)(nil)).Elem()
+}
+
+func (i GetFileSystemsSystemAutoUpgradeConfigArgs) ToGetFileSystemsSystemAutoUpgradeConfigOutput() GetFileSystemsSystemAutoUpgradeConfigOutput {
+	return i.ToGetFileSystemsSystemAutoUpgradeConfigOutputWithContext(context.Background())
+}
+
+func (i GetFileSystemsSystemAutoUpgradeConfigArgs) ToGetFileSystemsSystemAutoUpgradeConfigOutputWithContext(ctx context.Context) GetFileSystemsSystemAutoUpgradeConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetFileSystemsSystemAutoUpgradeConfigOutput)
+}
+
+// GetFileSystemsSystemAutoUpgradeConfigArrayInput is an input type that accepts GetFileSystemsSystemAutoUpgradeConfigArray and GetFileSystemsSystemAutoUpgradeConfigArrayOutput values.
+// You can construct a concrete instance of `GetFileSystemsSystemAutoUpgradeConfigArrayInput` via:
+//
+//	GetFileSystemsSystemAutoUpgradeConfigArray{ GetFileSystemsSystemAutoUpgradeConfigArgs{...} }
+type GetFileSystemsSystemAutoUpgradeConfigArrayInput interface {
+	pulumi.Input
+
+	ToGetFileSystemsSystemAutoUpgradeConfigArrayOutput() GetFileSystemsSystemAutoUpgradeConfigArrayOutput
+	ToGetFileSystemsSystemAutoUpgradeConfigArrayOutputWithContext(context.Context) GetFileSystemsSystemAutoUpgradeConfigArrayOutput
+}
+
+type GetFileSystemsSystemAutoUpgradeConfigArray []GetFileSystemsSystemAutoUpgradeConfigInput
+
+func (GetFileSystemsSystemAutoUpgradeConfigArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetFileSystemsSystemAutoUpgradeConfig)(nil)).Elem()
+}
+
+func (i GetFileSystemsSystemAutoUpgradeConfigArray) ToGetFileSystemsSystemAutoUpgradeConfigArrayOutput() GetFileSystemsSystemAutoUpgradeConfigArrayOutput {
+	return i.ToGetFileSystemsSystemAutoUpgradeConfigArrayOutputWithContext(context.Background())
+}
+
+func (i GetFileSystemsSystemAutoUpgradeConfigArray) ToGetFileSystemsSystemAutoUpgradeConfigArrayOutputWithContext(ctx context.Context) GetFileSystemsSystemAutoUpgradeConfigArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetFileSystemsSystemAutoUpgradeConfigArrayOutput)
+}
+
+type GetFileSystemsSystemAutoUpgradeConfigOutput struct{ *pulumi.OutputState }
+
+func (GetFileSystemsSystemAutoUpgradeConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetFileSystemsSystemAutoUpgradeConfig)(nil)).Elem()
+}
+
+func (o GetFileSystemsSystemAutoUpgradeConfigOutput) ToGetFileSystemsSystemAutoUpgradeConfigOutput() GetFileSystemsSystemAutoUpgradeConfigOutput {
+	return o
+}
+
+func (o GetFileSystemsSystemAutoUpgradeConfigOutput) ToGetFileSystemsSystemAutoUpgradeConfigOutputWithContext(ctx context.Context) GetFileSystemsSystemAutoUpgradeConfigOutput {
+	return o
+}
+
+// (Int, Available since v2.1.0) The capacity usage threshold. Unit: percent.
+func (o GetFileSystemsSystemAutoUpgradeConfigOutput) CapacityUsedRatio() pulumi.IntOutput {
+	return o.ApplyT(func(v GetFileSystemsSystemAutoUpgradeConfig) int { return v.CapacityUsedRatio }).(pulumi.IntOutput)
+}
+
+// (Bool, Available since v2.1.0) Whether automatic capacity expansion is enabled.
+func (o GetFileSystemsSystemAutoUpgradeConfigOutput) Enabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetFileSystemsSystemAutoUpgradeConfig) bool { return v.Enabled }).(pulumi.BoolOutput)
+}
+
+// (Int, Available since v2.1.0) The capacity expansion step. Unit: GiB.
+func (o GetFileSystemsSystemAutoUpgradeConfigOutput) Step() pulumi.IntOutput {
+	return o.ApplyT(func(v GetFileSystemsSystemAutoUpgradeConfig) int { return v.Step }).(pulumi.IntOutput)
+}
+
+// (Int, Available since v2.1.0) The duration threshold. Unit: minutes.
+func (o GetFileSystemsSystemAutoUpgradeConfigOutput) Time() pulumi.IntOutput {
+	return o.ApplyT(func(v GetFileSystemsSystemAutoUpgradeConfig) int { return v.Time }).(pulumi.IntOutput)
+}
+
+type GetFileSystemsSystemAutoUpgradeConfigArrayOutput struct{ *pulumi.OutputState }
+
+func (GetFileSystemsSystemAutoUpgradeConfigArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetFileSystemsSystemAutoUpgradeConfig)(nil)).Elem()
+}
+
+func (o GetFileSystemsSystemAutoUpgradeConfigArrayOutput) ToGetFileSystemsSystemAutoUpgradeConfigArrayOutput() GetFileSystemsSystemAutoUpgradeConfigArrayOutput {
+	return o
+}
+
+func (o GetFileSystemsSystemAutoUpgradeConfigArrayOutput) ToGetFileSystemsSystemAutoUpgradeConfigArrayOutputWithContext(ctx context.Context) GetFileSystemsSystemAutoUpgradeConfigArrayOutput {
+	return o
+}
+
+func (o GetFileSystemsSystemAutoUpgradeConfigArrayOutput) Index(i pulumi.IntInput) GetFileSystemsSystemAutoUpgradeConfigOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetFileSystemsSystemAutoUpgradeConfig {
+		return vs[0].([]GetFileSystemsSystemAutoUpgradeConfig)[vs[1].(int)]
+	}).(GetFileSystemsSystemAutoUpgradeConfigOutput)
+}
+
 type GetFilesetsFileset struct {
-	// The time when Fileset was created.
+	// (String) The time when Fileset was created.
 	CreateTime string `pulumi:"createTime"`
-	// Description of Fileset.
+	// (String) Description of Fileset.
 	Description string `pulumi:"description"`
 	// The ID of the file system.
 	FileSystemId string `pulumi:"fileSystemId"`
-	// The path of Fileset.
+	// (String) The path of Fileset.
 	FileSystemPath string `pulumi:"fileSystemPath"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	FilesetId string `pulumi:"filesetId"`
-	// The ID of the Fileset.
+	// (String) The ID of the Fileset.
 	Id string `pulumi:"id"`
-	// The status of the fileset.
+	// The status of the fileset. Valid values: `CREATED`, `CREATING`, `RELEASED`, `RELEASING`.
 	Status string `pulumi:"status"`
-	// The latest update time of Fileset.
+	// (String) The latest update time of Fileset.
 	UpdateTime string `pulumi:"updateTime"`
 }
 
@@ -2088,21 +2521,21 @@ type GetFilesetsFilesetInput interface {
 }
 
 type GetFilesetsFilesetArgs struct {
-	// The time when Fileset was created.
+	// (String) The time when Fileset was created.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// Description of Fileset.
+	// (String) Description of Fileset.
 	Description pulumi.StringInput `pulumi:"description"`
 	// The ID of the file system.
 	FileSystemId pulumi.StringInput `pulumi:"fileSystemId"`
-	// The path of Fileset.
+	// (String) The path of Fileset.
 	FileSystemPath pulumi.StringInput `pulumi:"fileSystemPath"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	FilesetId pulumi.StringInput `pulumi:"filesetId"`
-	// The ID of the Fileset.
+	// (String) The ID of the Fileset.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The status of the fileset.
+	// The status of the fileset. Valid values: `CREATED`, `CREATING`, `RELEASED`, `RELEASING`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The latest update time of Fileset.
+	// (String) The latest update time of Fileset.
 	UpdateTime pulumi.StringInput `pulumi:"updateTime"`
 }
 
@@ -2157,12 +2590,12 @@ func (o GetFilesetsFilesetOutput) ToGetFilesetsFilesetOutputWithContext(ctx cont
 	return o
 }
 
-// The time when Fileset was created.
+// (String) The time when Fileset was created.
 func (o GetFilesetsFilesetOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFilesetsFileset) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// Description of Fileset.
+// (String) Description of Fileset.
 func (o GetFilesetsFilesetOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFilesetsFileset) string { return v.Description }).(pulumi.StringOutput)
 }
@@ -2172,27 +2605,27 @@ func (o GetFilesetsFilesetOutput) FileSystemId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFilesetsFileset) string { return v.FileSystemId }).(pulumi.StringOutput)
 }
 
-// The path of Fileset.
+// (String) The path of Fileset.
 func (o GetFilesetsFilesetOutput) FileSystemPath() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFilesetsFileset) string { return v.FileSystemPath }).(pulumi.StringOutput)
 }
 
-// The first ID of the resource.
+// (String) The first ID of the resource.
 func (o GetFilesetsFilesetOutput) FilesetId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFilesetsFileset) string { return v.FilesetId }).(pulumi.StringOutput)
 }
 
-// The ID of the Fileset.
+// (String) The ID of the Fileset.
 func (o GetFilesetsFilesetOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFilesetsFileset) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The status of the fileset.
+// The status of the fileset. Valid values: `CREATED`, `CREATING`, `RELEASED`, `RELEASING`.
 func (o GetFilesetsFilesetOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFilesetsFileset) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The latest update time of Fileset.
+// (String) The latest update time of Fileset.
 func (o GetFilesetsFilesetOutput) UpdateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFilesetsFileset) string { return v.UpdateTime }).(pulumi.StringOutput)
 }
@@ -2218,19 +2651,19 @@ func (o GetFilesetsFilesetArrayOutput) Index(i pulumi.IntInput) GetFilesetsFiles
 }
 
 type GetLifecyclePoliciesPolicy struct {
-	// The time when the lifecycle management policy was created.
+	// (String) The time when the lifecycle management policy was created.
 	CreateTime string `pulumi:"createTime"`
 	// The ID of the file system.
 	FileSystemId string `pulumi:"fileSystemId"`
-	// The ID of the Lifecycle Policy. Its value is same as Queue Name.
+	// (String) The ID of the Lifecycle Policy. Its value is same as Queue Name.
 	Id string `pulumi:"id"`
-	// The name of the lifecycle management policy.
+	// (String) The name of the lifecycle management policy.
 	LifecyclePolicyName string `pulumi:"lifecyclePolicyName"`
-	// The rules in the lifecycle management policy.
+	// (String) The rules in the lifecycle management policy.
 	LifecycleRuleName string `pulumi:"lifecycleRuleName"`
-	// The list of absolute paths for multiple directories. In this case, you can associate a lifecycle management policy with each directory.
+	// (List) The list of absolute paths for multiple directories. In this case, you can associate a lifecycle management policy with each directory.
 	Paths []string `pulumi:"paths"`
-	// The storage type of the data that is dumped to the IA storage medium.
+	// (String) The storage type of the data that is dumped to the IA storage medium.
 	StorageType string `pulumi:"storageType"`
 }
 
@@ -2246,19 +2679,19 @@ type GetLifecyclePoliciesPolicyInput interface {
 }
 
 type GetLifecyclePoliciesPolicyArgs struct {
-	// The time when the lifecycle management policy was created.
+	// (String) The time when the lifecycle management policy was created.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
 	// The ID of the file system.
 	FileSystemId pulumi.StringInput `pulumi:"fileSystemId"`
-	// The ID of the Lifecycle Policy. Its value is same as Queue Name.
+	// (String) The ID of the Lifecycle Policy. Its value is same as Queue Name.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The name of the lifecycle management policy.
+	// (String) The name of the lifecycle management policy.
 	LifecyclePolicyName pulumi.StringInput `pulumi:"lifecyclePolicyName"`
-	// The rules in the lifecycle management policy.
+	// (String) The rules in the lifecycle management policy.
 	LifecycleRuleName pulumi.StringInput `pulumi:"lifecycleRuleName"`
-	// The list of absolute paths for multiple directories. In this case, you can associate a lifecycle management policy with each directory.
+	// (List) The list of absolute paths for multiple directories. In this case, you can associate a lifecycle management policy with each directory.
 	Paths pulumi.StringArrayInput `pulumi:"paths"`
-	// The storage type of the data that is dumped to the IA storage medium.
+	// (String) The storage type of the data that is dumped to the IA storage medium.
 	StorageType pulumi.StringInput `pulumi:"storageType"`
 }
 
@@ -2313,7 +2746,7 @@ func (o GetLifecyclePoliciesPolicyOutput) ToGetLifecyclePoliciesPolicyOutputWith
 	return o
 }
 
-// The time when the lifecycle management policy was created.
+// (String) The time when the lifecycle management policy was created.
 func (o GetLifecyclePoliciesPolicyOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLifecyclePoliciesPolicy) string { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -2323,27 +2756,27 @@ func (o GetLifecyclePoliciesPolicyOutput) FileSystemId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLifecyclePoliciesPolicy) string { return v.FileSystemId }).(pulumi.StringOutput)
 }
 
-// The ID of the Lifecycle Policy. Its value is same as Queue Name.
+// (String) The ID of the Lifecycle Policy. Its value is same as Queue Name.
 func (o GetLifecyclePoliciesPolicyOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLifecyclePoliciesPolicy) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The name of the lifecycle management policy.
+// (String) The name of the lifecycle management policy.
 func (o GetLifecyclePoliciesPolicyOutput) LifecyclePolicyName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLifecyclePoliciesPolicy) string { return v.LifecyclePolicyName }).(pulumi.StringOutput)
 }
 
-// The rules in the lifecycle management policy.
+// (String) The rules in the lifecycle management policy.
 func (o GetLifecyclePoliciesPolicyOutput) LifecycleRuleName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLifecyclePoliciesPolicy) string { return v.LifecycleRuleName }).(pulumi.StringOutput)
 }
 
-// The list of absolute paths for multiple directories. In this case, you can associate a lifecycle management policy with each directory.
+// (List) The list of absolute paths for multiple directories. In this case, you can associate a lifecycle management policy with each directory.
 func (o GetLifecyclePoliciesPolicyOutput) Paths() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetLifecyclePoliciesPolicy) []string { return v.Paths }).(pulumi.StringArrayOutput)
 }
 
-// The storage type of the data that is dumped to the IA storage medium.
+// (String) The storage type of the data that is dumped to the IA storage medium.
 func (o GetLifecyclePoliciesPolicyOutput) StorageType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLifecyclePoliciesPolicy) string { return v.StorageType }).(pulumi.StringOutput)
 }
@@ -2369,17 +2802,17 @@ func (o GetLifecyclePoliciesPolicyArrayOutput) Index(i pulumi.IntInput) GetLifec
 }
 
 type GetLogAnalysesAnalysis struct {
-	// The ID of the file system for which log delivery is enabled.
+	// (String) The ID of the file system for which log delivery is enabled.
 	FileSystemId string `pulumi:"fileSystemId"`
-	// The ID of the Log Analysis. It is the same as the file system ID.
+	// (String) The ID of the Log Analysis. It is the same as the file system ID.
 	Id string `pulumi:"id"`
-	// The name of the Logstore that receives NAS logs.
+	// (String) The name of the Logstore that receives NAS logs.
 	Logstore string `pulumi:"logstore"`
-	// The name of the project that receives NAS logs.
+	// (String) The name of the project that receives NAS logs.
 	Project string `pulumi:"project"`
-	// The Simple Log Service region of the log project.
+	// (String) The Simple Log Service region of the log project.
 	Region string `pulumi:"region"`
-	// The ARN of the service role used by NAS to deliver logs to Simple Log Service.
+	// (String) The ARN of the service role used by NAS to deliver logs to Simple Log Service.
 	RoleArn string `pulumi:"roleArn"`
 }
 
@@ -2395,17 +2828,17 @@ type GetLogAnalysesAnalysisInput interface {
 }
 
 type GetLogAnalysesAnalysisArgs struct {
-	// The ID of the file system for which log delivery is enabled.
+	// (String) The ID of the file system for which log delivery is enabled.
 	FileSystemId pulumi.StringInput `pulumi:"fileSystemId"`
-	// The ID of the Log Analysis. It is the same as the file system ID.
+	// (String) The ID of the Log Analysis. It is the same as the file system ID.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The name of the Logstore that receives NAS logs.
+	// (String) The name of the Logstore that receives NAS logs.
 	Logstore pulumi.StringInput `pulumi:"logstore"`
-	// The name of the project that receives NAS logs.
+	// (String) The name of the project that receives NAS logs.
 	Project pulumi.StringInput `pulumi:"project"`
-	// The Simple Log Service region of the log project.
+	// (String) The Simple Log Service region of the log project.
 	Region pulumi.StringInput `pulumi:"region"`
-	// The ARN of the service role used by NAS to deliver logs to Simple Log Service.
+	// (String) The ARN of the service role used by NAS to deliver logs to Simple Log Service.
 	RoleArn pulumi.StringInput `pulumi:"roleArn"`
 }
 
@@ -2460,32 +2893,32 @@ func (o GetLogAnalysesAnalysisOutput) ToGetLogAnalysesAnalysisOutputWithContext(
 	return o
 }
 
-// The ID of the file system for which log delivery is enabled.
+// (String) The ID of the file system for which log delivery is enabled.
 func (o GetLogAnalysesAnalysisOutput) FileSystemId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLogAnalysesAnalysis) string { return v.FileSystemId }).(pulumi.StringOutput)
 }
 
-// The ID of the Log Analysis. It is the same as the file system ID.
+// (String) The ID of the Log Analysis. It is the same as the file system ID.
 func (o GetLogAnalysesAnalysisOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLogAnalysesAnalysis) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The name of the Logstore that receives NAS logs.
+// (String) The name of the Logstore that receives NAS logs.
 func (o GetLogAnalysesAnalysisOutput) Logstore() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLogAnalysesAnalysis) string { return v.Logstore }).(pulumi.StringOutput)
 }
 
-// The name of the project that receives NAS logs.
+// (String) The name of the project that receives NAS logs.
 func (o GetLogAnalysesAnalysisOutput) Project() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLogAnalysesAnalysis) string { return v.Project }).(pulumi.StringOutput)
 }
 
-// The Simple Log Service region of the log project.
+// (String) The Simple Log Service region of the log project.
 func (o GetLogAnalysesAnalysisOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLogAnalysesAnalysis) string { return v.Region }).(pulumi.StringOutput)
 }
 
-// The ARN of the service role used by NAS to deliver logs to Simple Log Service.
+// (String) The ARN of the service role used by NAS to deliver logs to Simple Log Service.
 func (o GetLogAnalysesAnalysisOutput) RoleArn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLogAnalysesAnalysis) string { return v.RoleArn }).(pulumi.StringOutput)
 }
@@ -2513,11 +2946,16 @@ func (o GetLogAnalysesAnalysisArrayOutput) Index(i pulumi.IntInput) GetLogAnalys
 type GetMountTargetsTarget struct {
 	// Filter results by a specific AccessGroupName.
 	AccessGroupName string `pulumi:"accessGroupName"`
-	// ID of the MountTargetDomain.
+	// (String) DualStackMountTargetDomain of The MountTarget, which is only available when the `ipVersion` is `DualStack`.
+	DualStackMountTargetDomain string `pulumi:"dualStackMountTargetDomain"`
+	// (String) ID of the MountTargetDomain.
 	Id string `pulumi:"id"`
+	// (String) IPVersion of The MountTarget. Valid values: `IPv4` and `DualStack`.
+	IpVersion string `pulumi:"ipVersion"`
 	// Field `mountTargetDomain` has been deprecated from provider version 1.53.0. New field `ids` replaces it.
 	MountTargetDomain string `pulumi:"mountTargetDomain"`
-	// Filter results by a specific NetworkType.
+	// Filter results by a specific network type. Supported values:
+	// - `Vpc`: Virtual Private Cloud.
 	NetworkType string `pulumi:"networkType"`
 	// Filter results by the status of mount target. Valid values: `Active`, `Inactive` and `Pending`.
 	Status string `pulumi:"status"`
@@ -2543,11 +2981,16 @@ type GetMountTargetsTargetInput interface {
 type GetMountTargetsTargetArgs struct {
 	// Filter results by a specific AccessGroupName.
 	AccessGroupName pulumi.StringInput `pulumi:"accessGroupName"`
-	// ID of the MountTargetDomain.
+	// (String) DualStackMountTargetDomain of The MountTarget, which is only available when the `ipVersion` is `DualStack`.
+	DualStackMountTargetDomain pulumi.StringInput `pulumi:"dualStackMountTargetDomain"`
+	// (String) ID of the MountTargetDomain.
 	Id pulumi.StringInput `pulumi:"id"`
+	// (String) IPVersion of The MountTarget. Valid values: `IPv4` and `DualStack`.
+	IpVersion pulumi.StringInput `pulumi:"ipVersion"`
 	// Field `mountTargetDomain` has been deprecated from provider version 1.53.0. New field `ids` replaces it.
 	MountTargetDomain pulumi.StringInput `pulumi:"mountTargetDomain"`
-	// Filter results by a specific NetworkType.
+	// Filter results by a specific network type. Supported values:
+	// - `Vpc`: Virtual Private Cloud.
 	NetworkType pulumi.StringInput `pulumi:"networkType"`
 	// Filter results by the status of mount target. Valid values: `Active`, `Inactive` and `Pending`.
 	Status pulumi.StringInput `pulumi:"status"`
@@ -2615,9 +3058,19 @@ func (o GetMountTargetsTargetOutput) AccessGroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMountTargetsTarget) string { return v.AccessGroupName }).(pulumi.StringOutput)
 }
 
-// ID of the MountTargetDomain.
+// (String) DualStackMountTargetDomain of The MountTarget, which is only available when the `ipVersion` is `DualStack`.
+func (o GetMountTargetsTargetOutput) DualStackMountTargetDomain() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMountTargetsTarget) string { return v.DualStackMountTargetDomain }).(pulumi.StringOutput)
+}
+
+// (String) ID of the MountTargetDomain.
 func (o GetMountTargetsTargetOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMountTargetsTarget) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// (String) IPVersion of The MountTarget. Valid values: `IPv4` and `DualStack`.
+func (o GetMountTargetsTargetOutput) IpVersion() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMountTargetsTarget) string { return v.IpVersion }).(pulumi.StringOutput)
 }
 
 // Field `mountTargetDomain` has been deprecated from provider version 1.53.0. New field `ids` replaces it.
@@ -2625,7 +3078,8 @@ func (o GetMountTargetsTargetOutput) MountTargetDomain() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMountTargetsTarget) string { return v.MountTargetDomain }).(pulumi.StringOutput)
 }
 
-// Filter results by a specific NetworkType.
+// Filter results by a specific network type. Supported values:
+// - `Vpc`: Virtual Private Cloud.
 func (o GetMountTargetsTargetOutput) NetworkType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMountTargetsTarget) string { return v.NetworkType }).(pulumi.StringOutput)
 }
@@ -2671,31 +3125,31 @@ func (o GetMountTargetsTargetArrayOutput) Index(i pulumi.IntInput) GetMountTarge
 }
 
 type GetSnapshotsSnapshot struct {
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime string `pulumi:"createTime"`
-	// The description of the snapshot.
+	// (String) The description of the snapshot.
 	Description string `pulumi:"description"`
-	// The type of the encryption.
+	// (Int) The type of the encryption.
 	EncryptType int `pulumi:"encryptType"`
-	// The ID of the Snapshot.
+	// (String) The ID of the Snapshot.
 	Id string `pulumi:"id"`
-	// The progress of the snapshot creation. The value of this parameter is expressed as a percentage.
+	// (String) The progress of the snapshot creation. The value of this parameter is expressed as a percentage.
 	Progress string `pulumi:"progress"`
-	// The remaining time that is required to create the snapshot. Unit: seconds.
+	// (Int) The remaining time that is required to create the snapshot. Unit: seconds.
 	RemainTime int `pulumi:"remainTime"`
-	// The retention period of the automatic snapshot. Unit: days.
+	// (Int) The retention period of the automatic snapshot. Unit: days.
 	RetentionDays int `pulumi:"retentionDays"`
-	// The ID of the resource.
+	// (String) The ID of the resource.
 	SnapshotId string `pulumi:"snapshotId"`
 	// The name of the snapshot.
 	SnapshotName string `pulumi:"snapshotName"`
-	// The ID of the source file system.
+	// (String) The ID of the source file system.
 	SourceFileSystemId string `pulumi:"sourceFileSystemId"`
-	// The capacity of the source file system. Unit: GiB.
+	// (String) The capacity of the source file system. Unit: GiB.
 	SourceFileSystemSize string `pulumi:"sourceFileSystemSize"`
-	// The version of the source file system.
+	// (String) The version of the source file system.
 	SourceFileSystemVersion string `pulumi:"sourceFileSystemVersion"`
-	// The status of the snapshot.
+	// Status. Valid values: `accomplished`, `failed`, `progressing`.
 	Status string `pulumi:"status"`
 }
 
@@ -2711,31 +3165,31 @@ type GetSnapshotsSnapshotInput interface {
 }
 
 type GetSnapshotsSnapshotArgs struct {
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The description of the snapshot.
+	// (String) The description of the snapshot.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The type of the encryption.
+	// (Int) The type of the encryption.
 	EncryptType pulumi.IntInput `pulumi:"encryptType"`
-	// The ID of the Snapshot.
+	// (String) The ID of the Snapshot.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The progress of the snapshot creation. The value of this parameter is expressed as a percentage.
+	// (String) The progress of the snapshot creation. The value of this parameter is expressed as a percentage.
 	Progress pulumi.StringInput `pulumi:"progress"`
-	// The remaining time that is required to create the snapshot. Unit: seconds.
+	// (Int) The remaining time that is required to create the snapshot. Unit: seconds.
 	RemainTime pulumi.IntInput `pulumi:"remainTime"`
-	// The retention period of the automatic snapshot. Unit: days.
+	// (Int) The retention period of the automatic snapshot. Unit: days.
 	RetentionDays pulumi.IntInput `pulumi:"retentionDays"`
-	// The ID of the resource.
+	// (String) The ID of the resource.
 	SnapshotId pulumi.StringInput `pulumi:"snapshotId"`
 	// The name of the snapshot.
 	SnapshotName pulumi.StringInput `pulumi:"snapshotName"`
-	// The ID of the source file system.
+	// (String) The ID of the source file system.
 	SourceFileSystemId pulumi.StringInput `pulumi:"sourceFileSystemId"`
-	// The capacity of the source file system. Unit: GiB.
+	// (String) The capacity of the source file system. Unit: GiB.
 	SourceFileSystemSize pulumi.StringInput `pulumi:"sourceFileSystemSize"`
-	// The version of the source file system.
+	// (String) The version of the source file system.
 	SourceFileSystemVersion pulumi.StringInput `pulumi:"sourceFileSystemVersion"`
-	// The status of the snapshot.
+	// Status. Valid values: `accomplished`, `failed`, `progressing`.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -2790,42 +3244,42 @@ func (o GetSnapshotsSnapshotOutput) ToGetSnapshotsSnapshotOutputWithContext(ctx 
 	return o
 }
 
-// The creation time of the resource.
+// (String) The creation time of the resource.
 func (o GetSnapshotsSnapshotOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The description of the snapshot.
+// (String) The description of the snapshot.
 func (o GetSnapshotsSnapshotOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The type of the encryption.
+// (Int) The type of the encryption.
 func (o GetSnapshotsSnapshotOutput) EncryptType() pulumi.IntOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) int { return v.EncryptType }).(pulumi.IntOutput)
 }
 
-// The ID of the Snapshot.
+// (String) The ID of the Snapshot.
 func (o GetSnapshotsSnapshotOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The progress of the snapshot creation. The value of this parameter is expressed as a percentage.
+// (String) The progress of the snapshot creation. The value of this parameter is expressed as a percentage.
 func (o GetSnapshotsSnapshotOutput) Progress() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.Progress }).(pulumi.StringOutput)
 }
 
-// The remaining time that is required to create the snapshot. Unit: seconds.
+// (Int) The remaining time that is required to create the snapshot. Unit: seconds.
 func (o GetSnapshotsSnapshotOutput) RemainTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) int { return v.RemainTime }).(pulumi.IntOutput)
 }
 
-// The retention period of the automatic snapshot. Unit: days.
+// (Int) The retention period of the automatic snapshot. Unit: days.
 func (o GetSnapshotsSnapshotOutput) RetentionDays() pulumi.IntOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) int { return v.RetentionDays }).(pulumi.IntOutput)
 }
 
-// The ID of the resource.
+// (String) The ID of the resource.
 func (o GetSnapshotsSnapshotOutput) SnapshotId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.SnapshotId }).(pulumi.StringOutput)
 }
@@ -2835,22 +3289,22 @@ func (o GetSnapshotsSnapshotOutput) SnapshotName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.SnapshotName }).(pulumi.StringOutput)
 }
 
-// The ID of the source file system.
+// (String) The ID of the source file system.
 func (o GetSnapshotsSnapshotOutput) SourceFileSystemId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.SourceFileSystemId }).(pulumi.StringOutput)
 }
 
-// The capacity of the source file system. Unit: GiB.
+// (String) The capacity of the source file system. Unit: GiB.
 func (o GetSnapshotsSnapshotOutput) SourceFileSystemSize() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.SourceFileSystemSize }).(pulumi.StringOutput)
 }
 
-// The version of the source file system.
+// (String) The version of the source file system.
 func (o GetSnapshotsSnapshotOutput) SourceFileSystemVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.SourceFileSystemVersion }).(pulumi.StringOutput)
 }
 
-// The status of the snapshot.
+// Status. Valid values: `accomplished`, `failed`, `progressing`.
 func (o GetSnapshotsSnapshotOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -2878,7 +3332,7 @@ func (o GetSnapshotsSnapshotArrayOutput) Index(i pulumi.IntInput) GetSnapshotsSn
 type GetZonesZone struct {
 	// A list of instance type information collection
 	InstanceTypes []GetZonesZoneInstanceType `pulumi:"instanceTypes"`
-	// String to filter results by zone id.
+	// (String) String to filter results by zone id.
 	ZoneId string `pulumi:"zoneId"`
 }
 
@@ -2896,7 +3350,7 @@ type GetZonesZoneInput interface {
 type GetZonesZoneArgs struct {
 	// A list of instance type information collection
 	InstanceTypes GetZonesZoneInstanceTypeArrayInput `pulumi:"instanceTypes"`
-	// String to filter results by zone id.
+	// (String) String to filter results by zone id.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
 }
 
@@ -2956,7 +3410,7 @@ func (o GetZonesZoneOutput) InstanceTypes() GetZonesZoneInstanceTypeArrayOutput 
 	return o.ApplyT(func(v GetZonesZone) []GetZonesZoneInstanceType { return v.InstanceTypes }).(GetZonesZoneInstanceTypeArrayOutput)
 }
 
-// String to filter results by zone id.
+// (String) String to filter results by zone id.
 func (o GetZonesZoneOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZonesZone) string { return v.ZoneId }).(pulumi.StringOutput)
 }
@@ -2982,9 +3436,9 @@ func (o GetZonesZoneArrayOutput) Index(i pulumi.IntInput) GetZonesZoneOutput {
 }
 
 type GetZonesZoneInstanceType struct {
-	// File transfer protocol type. Valid values:
+	// (String) File transfer protocol type. Valid values: `NFS`, `SMB` and `cpfs`.
 	ProtocolType string `pulumi:"protocolType"`
-	// The storage type of the nas zones. Valid values:
+	// (String) The storage type of the nas zones. Valid values: `Performance`, `Capacity`, `Standard`, `Advance`, `advance100` and `advance200`.
 	StorageType string `pulumi:"storageType"`
 }
 
@@ -3000,9 +3454,9 @@ type GetZonesZoneInstanceTypeInput interface {
 }
 
 type GetZonesZoneInstanceTypeArgs struct {
-	// File transfer protocol type. Valid values:
+	// (String) File transfer protocol type. Valid values: `NFS`, `SMB` and `cpfs`.
 	ProtocolType pulumi.StringInput `pulumi:"protocolType"`
-	// The storage type of the nas zones. Valid values:
+	// (String) The storage type of the nas zones. Valid values: `Performance`, `Capacity`, `Standard`, `Advance`, `advance100` and `advance200`.
 	StorageType pulumi.StringInput `pulumi:"storageType"`
 }
 
@@ -3057,12 +3511,12 @@ func (o GetZonesZoneInstanceTypeOutput) ToGetZonesZoneInstanceTypeOutputWithCont
 	return o
 }
 
-// File transfer protocol type. Valid values:
+// (String) File transfer protocol type. Valid values: `NFS`, `SMB` and `cpfs`.
 func (o GetZonesZoneInstanceTypeOutput) ProtocolType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZonesZoneInstanceType) string { return v.ProtocolType }).(pulumi.StringOutput)
 }
 
-// The storage type of the nas zones. Valid values:
+// (String) The storage type of the nas zones. Valid values: `Performance`, `Capacity`, `Standard`, `Advance`, `advance100` and `advance200`.
 func (o GetZonesZoneInstanceTypeOutput) StorageType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZonesZoneInstanceType) string { return v.StorageType }).(pulumi.StringOutput)
 }
@@ -3092,6 +3546,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*AccessPointPosixUserPtrInput)(nil)).Elem(), AccessPointPosixUserArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AccessPointRootPathPermissionInput)(nil)).Elem(), AccessPointRootPathPermissionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AccessPointRootPathPermissionPtrInput)(nil)).Elem(), AccessPointRootPathPermissionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FileSystemAutoUpgradeConfigInput)(nil)).Elem(), FileSystemAutoUpgradeConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FileSystemAutoUpgradeConfigPtrInput)(nil)).Elem(), FileSystemAutoUpgradeConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FileSystemNfsAclInput)(nil)).Elem(), FileSystemNfsAclArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FileSystemNfsAclPtrInput)(nil)).Elem(), FileSystemNfsAclArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FileSystemOptionsInput)(nil)).Elem(), FileSystemOptionsArgs{})
@@ -3110,6 +3566,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDataFlowsFlowArrayInput)(nil)).Elem(), GetDataFlowsFlowArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetFileSystemsSystemInput)(nil)).Elem(), GetFileSystemsSystemArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetFileSystemsSystemArrayInput)(nil)).Elem(), GetFileSystemsSystemArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetFileSystemsSystemAutoUpgradeConfigInput)(nil)).Elem(), GetFileSystemsSystemAutoUpgradeConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetFileSystemsSystemAutoUpgradeConfigArrayInput)(nil)).Elem(), GetFileSystemsSystemAutoUpgradeConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetFilesetsFilesetInput)(nil)).Elem(), GetFilesetsFilesetArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetFilesetsFilesetArrayInput)(nil)).Elem(), GetFilesetsFilesetArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetLifecyclePoliciesPolicyInput)(nil)).Elem(), GetLifecyclePoliciesPolicyArgs{})
@@ -3128,6 +3586,8 @@ func init() {
 	pulumi.RegisterOutputType(AccessPointPosixUserPtrOutput{})
 	pulumi.RegisterOutputType(AccessPointRootPathPermissionOutput{})
 	pulumi.RegisterOutputType(AccessPointRootPathPermissionPtrOutput{})
+	pulumi.RegisterOutputType(FileSystemAutoUpgradeConfigOutput{})
+	pulumi.RegisterOutputType(FileSystemAutoUpgradeConfigPtrOutput{})
 	pulumi.RegisterOutputType(FileSystemNfsAclOutput{})
 	pulumi.RegisterOutputType(FileSystemNfsAclPtrOutput{})
 	pulumi.RegisterOutputType(FileSystemOptionsOutput{})
@@ -3146,6 +3606,8 @@ func init() {
 	pulumi.RegisterOutputType(GetDataFlowsFlowArrayOutput{})
 	pulumi.RegisterOutputType(GetFileSystemsSystemOutput{})
 	pulumi.RegisterOutputType(GetFileSystemsSystemArrayOutput{})
+	pulumi.RegisterOutputType(GetFileSystemsSystemAutoUpgradeConfigOutput{})
+	pulumi.RegisterOutputType(GetFileSystemsSystemAutoUpgradeConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetFilesetsFilesetOutput{})
 	pulumi.RegisterOutputType(GetFilesetsFilesetArrayOutput{})
 	pulumi.RegisterOutputType(GetLifecyclePoliciesPolicyOutput{})

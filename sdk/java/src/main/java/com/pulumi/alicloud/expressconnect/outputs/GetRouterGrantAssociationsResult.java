@@ -15,13 +15,13 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetRouterGrantAssociationsResult {
     /**
-     * @return A list of Grant Associations. Each element contains the following attributes:
+     * @return A list of Grant Associations.
      * 
      */
     private List<GetRouterGrantAssociationsAssociation> associations;
     private @Nullable String callerType;
     /**
-     * @return The ID of the Express Connect Router instance.
+     * @return (String) The ID of the Express Connect Router instance.
      * 
      */
     private String ecrId;
@@ -32,17 +32,17 @@ public final class GetRouterGrantAssociationsResult {
     private String id;
     private List<String> ids;
     /**
-     * @return The ID of the authorized instance.
+     * @return (String) The ID of the authorized instance.
      * 
      */
     private @Nullable String instanceId;
     /**
-     * @return The ID of the region to which the authorized instance belongs.
+     * @return (String) The ID of the region to which the authorized instance belongs.
      * 
      */
     private @Nullable String instanceRegionId;
     /**
-     * @return The type of the network instance.
+     * @return (String) The type of the network instance.
      * 
      */
     private @Nullable String instanceType;
@@ -50,7 +50,7 @@ public final class GetRouterGrantAssociationsResult {
 
     private GetRouterGrantAssociationsResult() {}
     /**
-     * @return A list of Grant Associations. Each element contains the following attributes:
+     * @return A list of Grant Associations.
      * 
      */
     public List<GetRouterGrantAssociationsAssociation> associations() {
@@ -60,7 +60,7 @@ public final class GetRouterGrantAssociationsResult {
         return Optional.ofNullable(this.callerType);
     }
     /**
-     * @return The ID of the Express Connect Router instance.
+     * @return (String) The ID of the Express Connect Router instance.
      * 
      */
     public String ecrId() {
@@ -77,21 +77,21 @@ public final class GetRouterGrantAssociationsResult {
         return this.ids;
     }
     /**
-     * @return The ID of the authorized instance.
+     * @return (String) The ID of the authorized instance.
      * 
      */
     public Optional<String> instanceId() {
         return Optional.ofNullable(this.instanceId);
     }
     /**
-     * @return The ID of the region to which the authorized instance belongs.
+     * @return (String) The ID of the region to which the authorized instance belongs.
      * 
      */
     public Optional<String> instanceRegionId() {
         return Optional.ofNullable(this.instanceRegionId);
     }
     /**
-     * @return The type of the network instance.
+     * @return (String) The type of the network instance.
      * 
      */
     public Optional<String> instanceType() {

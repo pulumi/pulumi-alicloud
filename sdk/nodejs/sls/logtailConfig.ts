@@ -137,7 +137,7 @@ export class LogtailConfig extends pulumi.CustomResource {
      */
     declare public readonly inputDetail: pulumi.Output<string | undefined>;
     /**
-     * Method of log entry
+     * Method of log entry. Valid values: `plugin`, `file`.
      */
     declare public readonly inputType: pulumi.Output<string | undefined>;
     /**
@@ -220,7 +220,7 @@ export interface LogtailConfigState {
      */
     inputDetail?: pulumi.Input<string | undefined>;
     /**
-     * Method of log entry
+     * Method of log entry. Valid values: `plugin`, `file`.
      */
     inputType?: pulumi.Input<string | undefined>;
     /**
@@ -262,7 +262,7 @@ export interface LogtailConfigArgs {
      */
     inputDetail?: pulumi.Input<string | undefined>;
     /**
-     * Method of log entry
+     * Method of log entry. Valid values: `plugin`, `file`.
      */
     inputType?: pulumi.Input<string | undefined>;
     /**

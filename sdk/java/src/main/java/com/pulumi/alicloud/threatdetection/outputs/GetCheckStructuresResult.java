@@ -22,7 +22,7 @@ public final class GetCheckStructuresResult {
      */
     private String id;
     /**
-     * @return A list of Check Structure IDs.
+     * @return (List) A list of Check Structure IDs.
      * 
      */
     private List<String> ids;
@@ -30,7 +30,7 @@ public final class GetCheckStructuresResult {
     private @Nullable String outputFile;
     private @Nullable Integer pageSize;
     /**
-     * @return A list of Check Structure Entries. Each element contains the following attributes:
+     * @return A list of Check Structure Entries.
      * 
      */
     private List<GetCheckStructuresStructure> structures;
@@ -48,7 +48,7 @@ public final class GetCheckStructuresResult {
         return this.id;
     }
     /**
-     * @return A list of Check Structure IDs.
+     * @return (List) A list of Check Structure IDs.
      * 
      */
     public List<String> ids() {
@@ -64,7 +64,7 @@ public final class GetCheckStructuresResult {
         return Optional.ofNullable(this.pageSize);
     }
     /**
-     * @return A list of Check Structure Entries. Each element contains the following attributes:
+     * @return A list of Check Structure Entries.
      * 
      */
     public List<GetCheckStructuresStructure> structures() {

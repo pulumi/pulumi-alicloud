@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Cen
         /// <summary>
         /// This data source provides the Cen Inter Region Traffic Qos Policies of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.195.0+.
+        /// &gt; **NOTE:** Available since v1.195.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -59,7 +59,7 @@ namespace Pulumi.AliCloud.Cen
         /// <summary>
         /// This data source provides the Cen Inter Region Traffic Qos Policies of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.195.0+.
+        /// &gt; **NOTE:** Available since v1.195.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -104,7 +104,7 @@ namespace Pulumi.AliCloud.Cen
         /// <summary>
         /// This data source provides the Cen Inter Region Traffic Qos Policies of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.195.0+.
+        /// &gt; **NOTE:** Available since v1.195.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -175,7 +175,7 @@ namespace Pulumi.AliCloud.Cen
         public string? OutputFile { get; set; }
 
         /// <summary>
-        /// The status of the traffic scheduling policy. Valid Value: `Creating`, `Active`, `Modifying`, `Deleting`, `Deleted`.
+        /// The status of the traffic scheduling policy. Valid Value: `Creating`, `Active`, `Modifying`, `Deleting`, `Deleted`. Valid values: `Creating`, `Active`, `Modifying`, `Deleting`, `Deleted`.
         /// </summary>
         [Input("status")]
         public string? Status { get; set; }
@@ -243,7 +243,7 @@ namespace Pulumi.AliCloud.Cen
         public Input<string>? OutputFile { get; set; }
 
         /// <summary>
-        /// The status of the traffic scheduling policy. Valid Value: `Creating`, `Active`, `Modifying`, `Deleting`, `Deleted`.
+        /// The status of the traffic scheduling policy. Valid Value: `Creating`, `Active`, `Modifying`, `Deleting`, `Deleted`. Valid values: `Creating`, `Active`, `Modifying`, `Deleting`, `Deleted`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -295,27 +295,27 @@ namespace Pulumi.AliCloud.Cen
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Inter Region Traffic Qos Policy names.
+        /// (List) A list of Inter Region Traffic Qos Policy names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of Cen Inter Region Traffic Qos Policies. Each element contains the following attributes:
+        /// A list of Cen Inter Region Traffic Qos Policies.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetInterRegionTrafficQosPoliciesPolicyResult> Policies;
         /// <summary>
-        /// The status of the Inter Region Traffic Qos Policy.
+        /// (String) The status of the Inter Region Traffic Qos Policy.
         /// </summary>
         public readonly string? Status;
         public readonly string? TrafficQosPolicyDescription;
         public readonly string? TrafficQosPolicyId;
         public readonly string? TrafficQosPolicyName;
         /// <summary>
-        /// The ID of the inter-region connection.
+        /// (String) The ID of the inter-region connection.
         /// </summary>
         public readonly string TransitRouterAttachmentId;
         /// <summary>
-        /// The ID of the transit router.
+        /// (String) The ID of the transit router.
         /// </summary>
         public readonly string TransitRouterId;
 

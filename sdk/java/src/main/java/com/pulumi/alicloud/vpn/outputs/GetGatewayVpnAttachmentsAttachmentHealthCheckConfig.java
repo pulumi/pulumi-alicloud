@@ -13,32 +13,32 @@ import java.util.Objects;
 @CustomType
 public final class GetGatewayVpnAttachmentsAttachmentHealthCheckConfig {
     /**
-     * @return Target IP.
+     * @return (String) Target IP.
      * 
      */
     private String dip;
     /**
-     * @return Whether health check is enabled:-**false**: not enabled. -**true**: enabled.
+     * @return (Bool) Whether health check is enabled:-**false**: not enabled. -**true**: enabled.
      * 
      */
     private Boolean enable;
     /**
-     * @return The health check retry interval, in seconds.
+     * @return (Int) The health check retry interval, in seconds.
      * 
      */
     private Integer interval;
     /**
-     * @return Whether to revoke the published route when the health check fails- **revoke_route**(default): withdraws published routes.- **reserve_route**: does not withdraw published routes.
+     * @return (String) Whether to revoke the published route when the health check fails- `revokeRoute`(default): withdraws published routes.- `reserveRoute`: does not withdraw published routes.
      * 
      */
     private String policy;
     /**
-     * @return Number of retries for health check.
+     * @return (Int) Number of retries for health check.
      * 
      */
     private Integer retry;
     /**
-     * @return SOURCE IP.
+     * @return (String) SOURCE IP.
      * 
      */
     private String sip;
@@ -50,42 +50,42 @@ public final class GetGatewayVpnAttachmentsAttachmentHealthCheckConfig {
 
     private GetGatewayVpnAttachmentsAttachmentHealthCheckConfig() {}
     /**
-     * @return Target IP.
+     * @return (String) Target IP.
      * 
      */
     public String dip() {
         return this.dip;
     }
     /**
-     * @return Whether health check is enabled:-**false**: not enabled. -**true**: enabled.
+     * @return (Bool) Whether health check is enabled:-**false**: not enabled. -**true**: enabled.
      * 
      */
     public Boolean enable() {
         return this.enable;
     }
     /**
-     * @return The health check retry interval, in seconds.
+     * @return (Int) The health check retry interval, in seconds.
      * 
      */
     public Integer interval() {
         return this.interval;
     }
     /**
-     * @return Whether to revoke the published route when the health check fails- **revoke_route**(default): withdraws published routes.- **reserve_route**: does not withdraw published routes.
+     * @return (String) Whether to revoke the published route when the health check fails- `revokeRoute`(default): withdraws published routes.- `reserveRoute`: does not withdraw published routes.
      * 
      */
     public String policy() {
         return this.policy;
     }
     /**
-     * @return Number of retries for health check.
+     * @return (Int) Number of retries for health check.
      * 
      */
     public Integer retry() {
         return this.retry;
     }
     /**
-     * @return SOURCE IP.
+     * @return (String) SOURCE IP.
      * 
      */
     public String sip() {

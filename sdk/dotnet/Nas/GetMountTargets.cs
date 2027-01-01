@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Nas
         /// <summary>
         /// This data source provides MountTargets available to the user.
         /// 
-        /// &gt; **NOTE**: Available in 1.35.0+
+        /// &gt; **NOTE:** Available since v1.35.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -26,10 +26,65 @@ namespace Pulumi.AliCloud.Nas
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
+        ///     var @default = AliCloud.Nas.GetZones.Invoke(new()
+        ///     {
+        ///         FileSystemType = "extreme",
+        ///     });
+        /// 
+        ///     var countSize = @default.Apply(@default =&gt; @default.Apply(getZonesResult =&gt; getZonesResult.Zones).Length);
+        /// 
+        ///     var zoneId = Output.Tuple(@default, countSize, @default.Apply(getZonesResult =&gt; getZonesResult.Zones)[(countSize - 1).Apply(x =&gt; (int)x)]).Apply(values =&gt;
+        ///     {
+        ///         var @default = values.Item1;
+        ///         var countSize = values.Item2;
+        ///         var obj = values.Item3;
+        ///         return obj.ZoneId;
+        ///     });
+        /// 
+        ///     var exampleNetwork = new AliCloud.Vpc.Network("example", new()
+        ///     {
+        ///         VpcName = "terraform-example",
+        ///         CidrBlock = "172.17.3.0/24",
+        ///     });
+        /// 
+        ///     var exampleSwitch = new AliCloud.Vpc.Switch("example", new()
+        ///     {
+        ///         VswitchName = exampleNetwork.VpcName,
+        ///         CidrBlock = exampleNetwork.CidrBlock,
+        ///         VpcId = exampleNetwork.Id,
+        ///         ZoneId = zoneId,
+        ///     });
+        /// 
+        ///     var exampleFileSystem = new AliCloud.Nas.FileSystem("example", new()
+        ///     {
+        ///         ProtocolType = "NFS",
+        ///         StorageType = "advance",
+        ///         FileSystemType = "extreme",
+        ///         Capacity = 100,
+        ///         ZoneId = zoneId,
+        ///     });
+        /// 
+        ///     var exampleAccessGroup = new AliCloud.Nas.AccessGroup("example", new()
+        ///     {
+        ///         AccessGroupName = "access_group_xxx",
+        ///         AccessGroupType = "Vpc",
+        ///         Description = "test_access_group",
+        ///         FileSystemType = "extreme",
+        ///     });
+        /// 
+        ///     var exampleMountTarget = new AliCloud.Nas.MountTarget("example", new()
+        ///     {
+        ///         FileSystemId = exampleFileSystem.Id,
+        ///         AccessGroupName = exampleAccessGroup.AccessGroupName,
+        ///         VswitchId = exampleSwitch.Id,
+        ///         VpcId = exampleNetwork.Id,
+        ///         NetworkType = exampleAccessGroup.AccessGroupType,
+        ///     });
+        /// 
         ///     var example = AliCloud.Nas.GetMountTargets.Invoke(new()
         ///     {
-        ///         FileSystemId = "1a2sc4d",
-        ///         AccessGroupName = "tf-testAccNasConfig",
+        ///         FileSystemId = exampleFileSystem.Id,
+        ///         AccessGroupName = exampleMountTarget.AccessGroupName,
         ///     });
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
@@ -45,7 +100,7 @@ namespace Pulumi.AliCloud.Nas
         /// <summary>
         /// This data source provides MountTargets available to the user.
         /// 
-        /// &gt; **NOTE**: Available in 1.35.0+
+        /// &gt; **NOTE:** Available since v1.35.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -57,10 +112,65 @@ namespace Pulumi.AliCloud.Nas
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
+        ///     var @default = AliCloud.Nas.GetZones.Invoke(new()
+        ///     {
+        ///         FileSystemType = "extreme",
+        ///     });
+        /// 
+        ///     var countSize = @default.Apply(@default =&gt; @default.Apply(getZonesResult =&gt; getZonesResult.Zones).Length);
+        /// 
+        ///     var zoneId = Output.Tuple(@default, countSize, @default.Apply(getZonesResult =&gt; getZonesResult.Zones)[(countSize - 1).Apply(x =&gt; (int)x)]).Apply(values =&gt;
+        ///     {
+        ///         var @default = values.Item1;
+        ///         var countSize = values.Item2;
+        ///         var obj = values.Item3;
+        ///         return obj.ZoneId;
+        ///     });
+        /// 
+        ///     var exampleNetwork = new AliCloud.Vpc.Network("example", new()
+        ///     {
+        ///         VpcName = "terraform-example",
+        ///         CidrBlock = "172.17.3.0/24",
+        ///     });
+        /// 
+        ///     var exampleSwitch = new AliCloud.Vpc.Switch("example", new()
+        ///     {
+        ///         VswitchName = exampleNetwork.VpcName,
+        ///         CidrBlock = exampleNetwork.CidrBlock,
+        ///         VpcId = exampleNetwork.Id,
+        ///         ZoneId = zoneId,
+        ///     });
+        /// 
+        ///     var exampleFileSystem = new AliCloud.Nas.FileSystem("example", new()
+        ///     {
+        ///         ProtocolType = "NFS",
+        ///         StorageType = "advance",
+        ///         FileSystemType = "extreme",
+        ///         Capacity = 100,
+        ///         ZoneId = zoneId,
+        ///     });
+        /// 
+        ///     var exampleAccessGroup = new AliCloud.Nas.AccessGroup("example", new()
+        ///     {
+        ///         AccessGroupName = "access_group_xxx",
+        ///         AccessGroupType = "Vpc",
+        ///         Description = "test_access_group",
+        ///         FileSystemType = "extreme",
+        ///     });
+        /// 
+        ///     var exampleMountTarget = new AliCloud.Nas.MountTarget("example", new()
+        ///     {
+        ///         FileSystemId = exampleFileSystem.Id,
+        ///         AccessGroupName = exampleAccessGroup.AccessGroupName,
+        ///         VswitchId = exampleSwitch.Id,
+        ///         VpcId = exampleNetwork.Id,
+        ///         NetworkType = exampleAccessGroup.AccessGroupType,
+        ///     });
+        /// 
         ///     var example = AliCloud.Nas.GetMountTargets.Invoke(new()
         ///     {
-        ///         FileSystemId = "1a2sc4d",
-        ///         AccessGroupName = "tf-testAccNasConfig",
+        ///         FileSystemId = exampleFileSystem.Id,
+        ///         AccessGroupName = exampleMountTarget.AccessGroupName,
         ///     });
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
@@ -76,7 +186,7 @@ namespace Pulumi.AliCloud.Nas
         /// <summary>
         /// This data source provides MountTargets available to the user.
         /// 
-        /// &gt; **NOTE**: Available in 1.35.0+
+        /// &gt; **NOTE:** Available since v1.35.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -88,10 +198,65 @@ namespace Pulumi.AliCloud.Nas
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
+        ///     var @default = AliCloud.Nas.GetZones.Invoke(new()
+        ///     {
+        ///         FileSystemType = "extreme",
+        ///     });
+        /// 
+        ///     var countSize = @default.Apply(@default =&gt; @default.Apply(getZonesResult =&gt; getZonesResult.Zones).Length);
+        /// 
+        ///     var zoneId = Output.Tuple(@default, countSize, @default.Apply(getZonesResult =&gt; getZonesResult.Zones)[(countSize - 1).Apply(x =&gt; (int)x)]).Apply(values =&gt;
+        ///     {
+        ///         var @default = values.Item1;
+        ///         var countSize = values.Item2;
+        ///         var obj = values.Item3;
+        ///         return obj.ZoneId;
+        ///     });
+        /// 
+        ///     var exampleNetwork = new AliCloud.Vpc.Network("example", new()
+        ///     {
+        ///         VpcName = "terraform-example",
+        ///         CidrBlock = "172.17.3.0/24",
+        ///     });
+        /// 
+        ///     var exampleSwitch = new AliCloud.Vpc.Switch("example", new()
+        ///     {
+        ///         VswitchName = exampleNetwork.VpcName,
+        ///         CidrBlock = exampleNetwork.CidrBlock,
+        ///         VpcId = exampleNetwork.Id,
+        ///         ZoneId = zoneId,
+        ///     });
+        /// 
+        ///     var exampleFileSystem = new AliCloud.Nas.FileSystem("example", new()
+        ///     {
+        ///         ProtocolType = "NFS",
+        ///         StorageType = "advance",
+        ///         FileSystemType = "extreme",
+        ///         Capacity = 100,
+        ///         ZoneId = zoneId,
+        ///     });
+        /// 
+        ///     var exampleAccessGroup = new AliCloud.Nas.AccessGroup("example", new()
+        ///     {
+        ///         AccessGroupName = "access_group_xxx",
+        ///         AccessGroupType = "Vpc",
+        ///         Description = "test_access_group",
+        ///         FileSystemType = "extreme",
+        ///     });
+        /// 
+        ///     var exampleMountTarget = new AliCloud.Nas.MountTarget("example", new()
+        ///     {
+        ///         FileSystemId = exampleFileSystem.Id,
+        ///         AccessGroupName = exampleAccessGroup.AccessGroupName,
+        ///         VswitchId = exampleSwitch.Id,
+        ///         VpcId = exampleNetwork.Id,
+        ///         NetworkType = exampleAccessGroup.AccessGroupType,
+        ///     });
+        /// 
         ///     var example = AliCloud.Nas.GetMountTargets.Invoke(new()
         ///     {
-        ///         FileSystemId = "1a2sc4d",
-        ///         AccessGroupName = "tf-testAccNasConfig",
+        ///         FileSystemId = exampleFileSystem.Id,
+        ///         AccessGroupName = exampleMountTarget.AccessGroupName,
         ///     });
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
@@ -140,7 +305,8 @@ namespace Pulumi.AliCloud.Nas
         public string? MountTargetDomain { get; set; }
 
         /// <summary>
-        /// Filter results by a specific NetworkType.
+        /// Filter results by a specific network type. Supported values:
+        /// - `Vpc`: Virtual Private Cloud.
         /// </summary>
         [Input("networkType")]
         public string? NetworkType { get; set; }
@@ -216,7 +382,8 @@ namespace Pulumi.AliCloud.Nas
         public Input<string>? MountTargetDomain { get; set; }
 
         /// <summary>
-        /// Filter results by a specific NetworkType.
+        /// Filter results by a specific network type. Supported values:
+        /// - `Vpc`: Virtual Private Cloud.
         /// </summary>
         [Input("networkType")]
         public Input<string>? NetworkType { get; set; }
@@ -263,7 +430,7 @@ namespace Pulumi.AliCloud.Nas
     public sealed class GetMountTargetsResult
     {
         /// <summary>
-        /// AccessGroup of The MountTarget.
+        /// (String) AccessGroup of The MountTarget.
         /// </summary>
         public readonly string? AccessGroupName;
         public readonly string FileSystemId;
@@ -272,38 +439,38 @@ namespace Pulumi.AliCloud.Nas
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of MountTargetDomain.
+        /// (List) A list of MountTargetDomain.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// MountTargetDomain of the MountTarget.
+        /// (String) MountTargetDomain of the MountTarget.
         /// </summary>
         [Obsolete(@"Field 'mount_target_domain' has been deprecated from provider version 1.53.0. New field 'ids' replaces it.")]
         public readonly string? MountTargetDomain;
         /// <summary>
-        /// (Available 1.95.0+) NetworkType of The MountTarget.
+        /// (String, Available 1.95.0+) NetworkType of The MountTarget.
         /// </summary>
         public readonly string? NetworkType;
         public readonly string? OutputFile;
         /// <summary>
-        /// (Available 1.95.0+) The status of the mount target.
+        /// (String, Available 1.95.0+) The status of the mount target.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// A list of MountTargetDomains. Each element contains the following attributes:
+        /// A list of MountTargetDomains.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetMountTargetsTargetResult> Targets;
         /// <summary>
-        /// Field `Type` has been deprecated from provider version 1.95.0. New field `NetworkType` replaces it.
+        /// (String) Field `Type` has been deprecated from provider version 1.95.0. New field `NetworkType` replaces it.
         /// </summary>
         [Obsolete(@"Field 'type' has been deprecated from provider version 1.95.0. New field 'network_type' replaces it.")]
         public readonly string? Type;
         /// <summary>
-        /// VpcId of The MountTarget.
+        /// (String) VpcId of The MountTarget.
         /// </summary>
         public readonly string? VpcId;
         /// <summary>
-        /// VSwitchId of The MountTarget.
+        /// (String) VSwitchId of The MountTarget.
         /// </summary>
         public readonly string? VswitchId;
 

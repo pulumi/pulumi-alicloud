@@ -157,11 +157,15 @@ export class AccessStrategy extends pulumi.CustomResource {
      */
     declare public readonly defaultLatencyOptimization: pulumi.Output<string | undefined>;
     /**
-     * The load balancing policy of the primary address pool group. Valid values: `ALL_RR`, `RATIO`. **NOTE:** The `defaultLbaStrategy` is required under the condition that `strategyMode` is `GEO`.
+     * The load balancing policy of the primary address pool group. Valid values: `ALL_RR`, `RATIO`.
+     *
+     * > **NOTE:** The `defaultLbaStrategy` is required under the condition that `strategyMode` is `GEO`.
      */
     declare public readonly defaultLbaStrategy: pulumi.Output<string | undefined>;
     /**
-     * The maximum number of addresses returned by the primary address pool set. **NOTE:** The `defaultMaxReturnAddrNum` is required under the condition that `strategyMode` is `LATENCY`.
+     * The maximum number of addresses returned by the primary address pool set.
+     *
+     * > **NOTE:** The `defaultMaxReturnAddrNum` is required under the condition that `strategyMode` is `LATENCY`.
      */
     declare public readonly defaultMaxReturnAddrNum: pulumi.Output<number | undefined>;
     /**
@@ -201,7 +205,9 @@ export class AccessStrategy extends pulumi.CustomResource {
      */
     declare public readonly lang: pulumi.Output<string | undefined>;
     /**
-     * The source regions. See `lines` below for details. **NOTE:** The `lines` is required under the condition that `strategyMode` is `GEO`.
+     * The source regions. See `lines` below for details.
+     *
+     * > **NOTE:** The `lines` is required under the condition that `strategyMode` is `GEO`.
      */
     declare public readonly lines: pulumi.Output<outputs.dns.AccessStrategyLine[] | undefined>;
     /**
@@ -309,11 +315,15 @@ export interface AccessStrategyState {
      */
     defaultLatencyOptimization?: pulumi.Input<string | undefined>;
     /**
-     * The load balancing policy of the primary address pool group. Valid values: `ALL_RR`, `RATIO`. **NOTE:** The `defaultLbaStrategy` is required under the condition that `strategyMode` is `GEO`.
+     * The load balancing policy of the primary address pool group. Valid values: `ALL_RR`, `RATIO`.
+     *
+     * > **NOTE:** The `defaultLbaStrategy` is required under the condition that `strategyMode` is `GEO`.
      */
     defaultLbaStrategy?: pulumi.Input<string | undefined>;
     /**
-     * The maximum number of addresses returned by the primary address pool set. **NOTE:** The `defaultMaxReturnAddrNum` is required under the condition that `strategyMode` is `LATENCY`.
+     * The maximum number of addresses returned by the primary address pool set.
+     *
+     * > **NOTE:** The `defaultMaxReturnAddrNum` is required under the condition that `strategyMode` is `LATENCY`.
      */
     defaultMaxReturnAddrNum?: pulumi.Input<number | undefined>;
     /**
@@ -353,7 +363,9 @@ export interface AccessStrategyState {
      */
     lang?: pulumi.Input<string | undefined>;
     /**
-     * The source regions. See `lines` below for details. **NOTE:** The `lines` is required under the condition that `strategyMode` is `GEO`.
+     * The source regions. See `lines` below for details.
+     *
+     * > **NOTE:** The `lines` is required under the condition that `strategyMode` is `GEO`.
      */
     lines?: pulumi.Input<pulumi.Input<inputs.dns.AccessStrategyLine>[] | undefined>;
     /**
@@ -387,11 +399,15 @@ export interface AccessStrategyArgs {
      */
     defaultLatencyOptimization?: pulumi.Input<string | undefined>;
     /**
-     * The load balancing policy of the primary address pool group. Valid values: `ALL_RR`, `RATIO`. **NOTE:** The `defaultLbaStrategy` is required under the condition that `strategyMode` is `GEO`.
+     * The load balancing policy of the primary address pool group. Valid values: `ALL_RR`, `RATIO`.
+     *
+     * > **NOTE:** The `defaultLbaStrategy` is required under the condition that `strategyMode` is `GEO`.
      */
     defaultLbaStrategy?: pulumi.Input<string | undefined>;
     /**
-     * The maximum number of addresses returned by the primary address pool set. **NOTE:** The `defaultMaxReturnAddrNum` is required under the condition that `strategyMode` is `LATENCY`.
+     * The maximum number of addresses returned by the primary address pool set.
+     *
+     * > **NOTE:** The `defaultMaxReturnAddrNum` is required under the condition that `strategyMode` is `LATENCY`.
      */
     defaultMaxReturnAddrNum?: pulumi.Input<number | undefined>;
     /**
@@ -431,7 +447,9 @@ export interface AccessStrategyArgs {
      */
     lang?: pulumi.Input<string | undefined>;
     /**
-     * The source regions. See `lines` below for details. **NOTE:** The `lines` is required under the condition that `strategyMode` is `GEO`.
+     * The source regions. See `lines` below for details.
+     *
+     * > **NOTE:** The `lines` is required under the condition that `strategyMode` is `GEO`.
      */
     lines?: pulumi.Input<pulumi.Input<inputs.dns.AccessStrategyLine>[] | undefined>;
     /**

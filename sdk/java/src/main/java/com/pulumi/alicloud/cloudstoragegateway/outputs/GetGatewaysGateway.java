@@ -13,99 +13,107 @@ import java.util.Objects;
 @CustomType
 public final class GetGatewaysGateway {
     /**
-     * @return gateway .
+     * @return (String) gateway .
      * 
      */
     private String activatedTime;
+    /**
+     * @return (String) gateway buy url.
+     * 
+     */
     private String buyUrl;
     /**
-     * @return gateway category.
+     * @return (String) gateway category.
      * 
      */
     private String category;
     /**
-     * @return gateway created timestamp in second format.
+     * @return (String) gateway created timestamp in second format.
      * 
      */
     private String createTime;
     /**
-     * @return gateway description.
+     * @return (String) gateway description.
      * 
      */
     private String description;
     /**
-     * @return gateway ecs instance id.
+     * @return (String) gateway ecs instance id.
      * 
      */
     private String ecsInstanceId;
     /**
-     * @return gateway expiration status.
+     * @return (Int) gateway expiration status.
      * 
      */
     private Integer expireStatus;
     /**
-     * @return gateway expiration timestamp in second format.
+     * @return (String) gateway expiration timestamp in second format.
      * 
      */
     private String expiredTime;
     /**
-     * @return gateway class.
+     * @return (String) gateway class.
      * 
      */
     private String gatewayClass;
     /**
-     * @return gateway id.
+     * @return (String) gateway id.
      * 
      */
     private String gatewayId;
     /**
-     * @return gateway name.
+     * @return (String) gateway name.
      * 
      */
     private String gatewayName;
     /**
-     * @return gateway version.
+     * @return (String) gateway version.
      * 
      */
     private String gatewayVersion;
     /**
-     * @return The ID of the Gateway.
+     * @return (String) The ID of the Gateway.
      * 
      */
     private String id;
     /**
-     * @return gateway service ip.
+     * @return (String) gateway service ip.
      * 
      */
     private String innerIp;
     /**
-     * @return gateway public ip.
+     * @return (String) gateway public ip.
      * 
      */
     private String ip;
     /**
-     * @return whether subscription gateway is released after expiration or not.
+     * @return (Bool) whether subscription gateway is released after expiration or not.
      * 
      */
     private Boolean isReleaseAfterExpiration;
     /**
-     * @return gateway location.
+     * @return (String) gateway location.
      * 
      */
     private String location;
     /**
-     * @return gateway payment type. The Payment type of gateway. The valid value: `PayAsYouGo`, `Subscription`.
+     * @return (String) gateway payment type. The Payment type of gateway. The valid value: `PayAsYouGo`, `Subscription`.
      * 
      */
     private String paymentType;
     /**
-     * @return gateway public network bandwidth.
+     * @return (Int) gateway public network bandwidth.
      * 
      */
     private Integer publicNetworkBandwidth;
+    /**
+     * @return (String) gateway renew url.
+     * 
+     */
     private String renewUrl;
     /**
-     * @return gateway status.
+     * @return gateway status. Valid values: `Deactivated`, `Rebooting`, `Failed`, `Starting`, `Stopped`, `Unknown`, `Stopping`, `Activated`, `Deleting`, `Deploying`, `Initialized`, `Modifying`, `Running`, `Upgrading`.
      * 
      */
     private String status;
@@ -115,161 +123,169 @@ public final class GetGatewaysGateway {
      */
     private String storageBundleId;
     /**
-     * @return gateway task id.
+     * @return (String) gateway task id.
      * 
      */
     private String taskId;
     /**
-     * @return gateway type.
+     * @return (String) gateway type.
      * 
      */
     private String type;
     /**
-     * @return gateway vpc id.
+     * @return (String) gateway vpc id.
      * 
      */
     private String vpcId;
     /**
-     * @return The vswitch id.
+     * @return (String) The vswitch id.
      * 
      */
     private String vswitchId;
 
     private GetGatewaysGateway() {}
     /**
-     * @return gateway .
+     * @return (String) gateway .
      * 
      */
     public String activatedTime() {
         return this.activatedTime;
     }
+    /**
+     * @return (String) gateway buy url.
+     * 
+     */
     public String buyUrl() {
         return this.buyUrl;
     }
     /**
-     * @return gateway category.
+     * @return (String) gateway category.
      * 
      */
     public String category() {
         return this.category;
     }
     /**
-     * @return gateway created timestamp in second format.
+     * @return (String) gateway created timestamp in second format.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return gateway description.
+     * @return (String) gateway description.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return gateway ecs instance id.
+     * @return (String) gateway ecs instance id.
      * 
      */
     public String ecsInstanceId() {
         return this.ecsInstanceId;
     }
     /**
-     * @return gateway expiration status.
+     * @return (Int) gateway expiration status.
      * 
      */
     public Integer expireStatus() {
         return this.expireStatus;
     }
     /**
-     * @return gateway expiration timestamp in second format.
+     * @return (String) gateway expiration timestamp in second format.
      * 
      */
     public String expiredTime() {
         return this.expiredTime;
     }
     /**
-     * @return gateway class.
+     * @return (String) gateway class.
      * 
      */
     public String gatewayClass() {
         return this.gatewayClass;
     }
     /**
-     * @return gateway id.
+     * @return (String) gateway id.
      * 
      */
     public String gatewayId() {
         return this.gatewayId;
     }
     /**
-     * @return gateway name.
+     * @return (String) gateway name.
      * 
      */
     public String gatewayName() {
         return this.gatewayName;
     }
     /**
-     * @return gateway version.
+     * @return (String) gateway version.
      * 
      */
     public String gatewayVersion() {
         return this.gatewayVersion;
     }
     /**
-     * @return The ID of the Gateway.
+     * @return (String) The ID of the Gateway.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return gateway service ip.
+     * @return (String) gateway service ip.
      * 
      */
     public String innerIp() {
         return this.innerIp;
     }
     /**
-     * @return gateway public ip.
+     * @return (String) gateway public ip.
      * 
      */
     public String ip() {
         return this.ip;
     }
     /**
-     * @return whether subscription gateway is released after expiration or not.
+     * @return (Bool) whether subscription gateway is released after expiration or not.
      * 
      */
     public Boolean isReleaseAfterExpiration() {
         return this.isReleaseAfterExpiration;
     }
     /**
-     * @return gateway location.
+     * @return (String) gateway location.
      * 
      */
     public String location() {
         return this.location;
     }
     /**
-     * @return gateway payment type. The Payment type of gateway. The valid value: `PayAsYouGo`, `Subscription`.
+     * @return (String) gateway payment type. The Payment type of gateway. The valid value: `PayAsYouGo`, `Subscription`.
      * 
      */
     public String paymentType() {
         return this.paymentType;
     }
     /**
-     * @return gateway public network bandwidth.
+     * @return (Int) gateway public network bandwidth.
      * 
      */
     public Integer publicNetworkBandwidth() {
         return this.publicNetworkBandwidth;
     }
+    /**
+     * @return (String) gateway renew url.
+     * 
+     */
     public String renewUrl() {
         return this.renewUrl;
     }
     /**
-     * @return gateway status.
+     * @return gateway status. Valid values: `Deactivated`, `Rebooting`, `Failed`, `Starting`, `Stopped`, `Unknown`, `Stopping`, `Activated`, `Deleting`, `Deploying`, `Initialized`, `Modifying`, `Running`, `Upgrading`.
      * 
      */
     public String status() {
@@ -283,28 +299,28 @@ public final class GetGatewaysGateway {
         return this.storageBundleId;
     }
     /**
-     * @return gateway task id.
+     * @return (String) gateway task id.
      * 
      */
     public String taskId() {
         return this.taskId;
     }
     /**
-     * @return gateway type.
+     * @return (String) gateway type.
      * 
      */
     public String type() {
         return this.type;
     }
     /**
-     * @return gateway vpc id.
+     * @return (String) gateway vpc id.
      * 
      */
     public String vpcId() {
         return this.vpcId;
     }
     /**
-     * @return The vswitch id.
+     * @return (String) The vswitch id.
      * 
      */
     public String vswitchId() {

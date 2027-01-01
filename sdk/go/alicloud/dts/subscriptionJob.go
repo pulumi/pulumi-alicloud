@@ -69,6 +69,7 @@ import (
 //				InstanceChargeType:    pulumi.StringRef("PostPaid"),
 //				Category:              pulumi.StringRef("Basic"),
 //				DbInstanceStorageType: pulumi.StringRef("cloud_essd"),
+//				DbInstanceClass:       pulumi.StringRef("mysql.n2.medium.1"),
 //			}, nil)
 //			if err != nil {
 //				return err
@@ -90,8 +91,8 @@ import (
 //				return err
 //			}
 //			exampleSecurityGroup, err := ecs.NewSecurityGroup(ctx, "example", &ecs.SecurityGroupArgs{
-//				Name:  pulumi.String(name),
-//				VpcId: exampleNetwork.ID(),
+//				SecurityGroupName: pulumi.String(name),
+//				VpcId:             exampleNetwork.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -100,7 +101,7 @@ import (
 //				Engine:                pulumi.String("MySQL"),
 //				EngineVersion:         pulumi.String("8.0"),
 //				InstanceType:          pulumi.String(exampleGetInstanceClasses.InstanceClasses[0].InstanceClass),
-//				InstanceStorage:       rds.GetInstanceClassesInstanceClassStorageRangeArgs(exampleGetInstanceClasses.InstanceClasses[0].StorageRanges.Min),
+//				InstanceStorage:       pulumi.String(exampleGetInstanceClasses.InstanceClasses[0].StorageRanges[0].Min),
 //				InstanceChargeType:    pulumi.String("Postpaid"),
 //				InstanceName:          pulumi.String(name),
 //				VswitchId:             exampleSwitch.ID(),
@@ -115,15 +116,15 @@ import (
 //			}
 //			exampleRdsAccount, err := rds.NewRdsAccount(ctx, "example", &rds.RdsAccountArgs{
 //				DbInstanceId:    exampleInstance.ID(),
-//				AccountName:     pulumi.String("test_mysql"),
+//				AccountName:     pulumi.String("example_mysql"),
 //				AccountPassword: pulumi.String("N1cetest"),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			exampleDatabase, err := rds.NewDatabase(ctx, "example", &rds.DatabaseArgs{
-//				InstanceId: exampleInstance.ID(),
-//				Name:       pulumi.String(name),
+//				InstanceId:   exampleInstance.ID(),
+//				DataBaseName: pulumi.String(name),
 //			})
 //			if err != nil {
 //				return err
@@ -133,7 +134,7 @@ import (
 //				AccountName: exampleRdsAccount.AccountName,
 //				Privilege:   pulumi.String("ReadWrite"),
 //				DbNames: pulumi.StringArray{
-//					exampleDatabase.Name,
+//					exampleDatabase.DataBaseName,
 //				},
 //			})
 //			if err != nil {
@@ -146,14 +147,14 @@ import (
 //				SourceEndpointRegion:       pulumi.String(example.Regions[0].Id),
 //				SourceEndpointInstanceType: pulumi.String("RDS"),
 //				SourceEndpointInstanceId:   exampleInstance.ID(),
-//				SourceEndpointDatabaseName: exampleDatabase.Name,
+//				SourceEndpointDatabaseName: exampleDatabase.DataBaseName,
 //				SourceEndpointUserName:     exampleRdsAccount.AccountName,
 //				SourceEndpointPassword:     exampleRdsAccount.AccountPassword,
-//				DbList: exampleDatabase.Name.ApplyT(func(name string) (pulumi.String, error) {
+//				DbList: exampleDatabase.DataBaseName.ApplyT(func(dataBaseName string) (pulumi.String, error) {
 //					var _zero pulumi.String
 //					tmpJSON0, err := json.Marshal(map[string]map[string]interface{}{
-//						name: map[string]interface{}{
-//							"name": name,
+//						dataBaseName: map[string]interface{}{
+//							"name": dataBaseName,
 //							"all":  true,
 //						},
 //					})
@@ -181,11 +182,15 @@ import (
 //
 // ## Import
 //
-// DTS Subscription Job can be imported using the id, e.g.
+// DTS Subscription Job can be imported using its canonical `DtsJobId`, e.g.
 //
 // ```sh
-// $ pulumi import alicloud:dts/subscriptionJob:SubscriptionJob example <id>
+// $ pulumi import alicloud:dts/subscriptionJob:SubscriptionJob example <DtsJobId>
 // ```
+//
+// The import ID must exactly match `DtsJobId` returned by `DescribeDtsJobDetail`. A DTS instance ID (`DtsInstanceID`) is not a job ID, even if the detail API accepts it as a lookup key. Import rejects a different or missing job identity and does not automatically bind to another task.
+//
+// If existing state contains an instance ID, first back up the state and verify the intended job in DTS. Remove only the incorrect local state binding with `terraform state rm`, then explicitly import the verified `DtsJobId`. Do not delete the cloud job to correct its state binding. If the original job has been deleted or rebuilt, verify the replacement separately before importing it.
 type SubscriptionJob struct {
 	pulumi.CustomResourceState
 
@@ -241,15 +246,17 @@ type SubscriptionJob struct {
 	SourceEndpointOwnerId pulumi.StringPtrOutput `pulumi:"sourceEndpointOwnerId"`
 	// The password of source database instance account.
 	SourceEndpointPassword pulumi.StringPtrOutput `pulumi:"sourceEndpointPassword"`
-	// The port of source database.
+	// The port of source database. When the source database is a self-built database, this parameter is available and must be passed in.
 	SourceEndpointPort pulumi.StringPtrOutput `pulumi:"sourceEndpointPort"`
 	// The region of source database.
 	SourceEndpointRegion pulumi.StringOutput `pulumi:"sourceEndpointRegion"`
 	// Both the authorization roles. When the source instance and configure subscriptions task of the Alibaba Cloud account is not the same as the need to pass the parameter, to specify the source of the authorization roles, to allow configuration subscription task of the Alibaba Cloud account to access the source of the source instance information.
 	SourceEndpointRole pulumi.StringPtrOutput `pulumi:"sourceEndpointRole"`
+	// The connection method of the source instance. Valid values: `0` (an unencrypted connection), `1` (an SSL-secured connection). Only supported when the source endpoint is accessed as a cloud instance or as a self-managed database hosted on ECS. When `1` is configured and the source instance is an ApsaraDB RDS for MySQL instance, the SSL encryption feature of the source RDS instance must be enabled in advance, otherwise the task precheck fails and the task cannot be started.
+	SourceEndpointSsl pulumi.StringOutput `pulumi:"sourceEndpointSsl"`
 	// The username of source database instance account.
 	SourceEndpointUserName pulumi.StringPtrOutput `pulumi:"sourceEndpointUserName"`
-	// The status of the task. Valid values: `Normal`, `Abnormal`. When a task created, it is in this state of `NotStarted`. You can specify this state to `Normal` to start the job, and specify this state of `Abnormal` to stop the job. **Note: We treat the state `Starting` as the state of `Normal`, and consider the two states to be consistent on the user side.**
+	// The status of the task. Valid values: `Abnormal`, `Downgrade`, `Locked`, `Normal`, `NotStarted`, `PreCheckPass`, `PrecheckFailed`, `Prechecking`, `Retrying`, `Starting`, `Upgrade`. When a task created, it is in this state of `NotStarted`. You can specify this state to `Normal` to start the job, and specify this state of `Abnormal` to stop the job. **Note: We treat the state `Starting` as the state of `Normal`, and consider the two states to be consistent on the user side.**
 	Status pulumi.StringOutput `pulumi:"status"`
 	// Whether to subscribe the DDL type of data. Valid values: `true`, `false`.
 	SubscriptionDataTypeDdl pulumi.BoolOutput `pulumi:"subscriptionDataTypeDdl"`
@@ -363,15 +370,17 @@ type subscriptionJobState struct {
 	SourceEndpointOwnerId *string `pulumi:"sourceEndpointOwnerId"`
 	// The password of source database instance account.
 	SourceEndpointPassword *string `pulumi:"sourceEndpointPassword"`
-	// The port of source database.
+	// The port of source database. When the source database is a self-built database, this parameter is available and must be passed in.
 	SourceEndpointPort *string `pulumi:"sourceEndpointPort"`
 	// The region of source database.
 	SourceEndpointRegion *string `pulumi:"sourceEndpointRegion"`
 	// Both the authorization roles. When the source instance and configure subscriptions task of the Alibaba Cloud account is not the same as the need to pass the parameter, to specify the source of the authorization roles, to allow configuration subscription task of the Alibaba Cloud account to access the source of the source instance information.
 	SourceEndpointRole *string `pulumi:"sourceEndpointRole"`
+	// The connection method of the source instance. Valid values: `0` (an unencrypted connection), `1` (an SSL-secured connection). Only supported when the source endpoint is accessed as a cloud instance or as a self-managed database hosted on ECS. When `1` is configured and the source instance is an ApsaraDB RDS for MySQL instance, the SSL encryption feature of the source RDS instance must be enabled in advance, otherwise the task precheck fails and the task cannot be started.
+	SourceEndpointSsl *string `pulumi:"sourceEndpointSsl"`
 	// The username of source database instance account.
 	SourceEndpointUserName *string `pulumi:"sourceEndpointUserName"`
-	// The status of the task. Valid values: `Normal`, `Abnormal`. When a task created, it is in this state of `NotStarted`. You can specify this state to `Normal` to start the job, and specify this state of `Abnormal` to stop the job. **Note: We treat the state `Starting` as the state of `Normal`, and consider the two states to be consistent on the user side.**
+	// The status of the task. Valid values: `Abnormal`, `Downgrade`, `Locked`, `Normal`, `NotStarted`, `PreCheckPass`, `PrecheckFailed`, `Prechecking`, `Retrying`, `Starting`, `Upgrade`. When a task created, it is in this state of `NotStarted`. You can specify this state to `Normal` to start the job, and specify this state of `Abnormal` to stop the job. **Note: We treat the state `Starting` as the state of `Normal`, and consider the two states to be consistent on the user side.**
 	Status *string `pulumi:"status"`
 	// Whether to subscribe the DDL type of data. Valid values: `true`, `false`.
 	SubscriptionDataTypeDdl *bool `pulumi:"subscriptionDataTypeDdl"`
@@ -444,15 +453,17 @@ type SubscriptionJobState struct {
 	SourceEndpointOwnerId pulumi.StringPtrInput
 	// The password of source database instance account.
 	SourceEndpointPassword pulumi.StringPtrInput
-	// The port of source database.
+	// The port of source database. When the source database is a self-built database, this parameter is available and must be passed in.
 	SourceEndpointPort pulumi.StringPtrInput
 	// The region of source database.
 	SourceEndpointRegion pulumi.StringPtrInput
 	// Both the authorization roles. When the source instance and configure subscriptions task of the Alibaba Cloud account is not the same as the need to pass the parameter, to specify the source of the authorization roles, to allow configuration subscription task of the Alibaba Cloud account to access the source of the source instance information.
 	SourceEndpointRole pulumi.StringPtrInput
+	// The connection method of the source instance. Valid values: `0` (an unencrypted connection), `1` (an SSL-secured connection). Only supported when the source endpoint is accessed as a cloud instance or as a self-managed database hosted on ECS. When `1` is configured and the source instance is an ApsaraDB RDS for MySQL instance, the SSL encryption feature of the source RDS instance must be enabled in advance, otherwise the task precheck fails and the task cannot be started.
+	SourceEndpointSsl pulumi.StringPtrInput
 	// The username of source database instance account.
 	SourceEndpointUserName pulumi.StringPtrInput
-	// The status of the task. Valid values: `Normal`, `Abnormal`. When a task created, it is in this state of `NotStarted`. You can specify this state to `Normal` to start the job, and specify this state of `Abnormal` to stop the job. **Note: We treat the state `Starting` as the state of `Normal`, and consider the two states to be consistent on the user side.**
+	// The status of the task. Valid values: `Abnormal`, `Downgrade`, `Locked`, `Normal`, `NotStarted`, `PreCheckPass`, `PrecheckFailed`, `Prechecking`, `Retrying`, `Starting`, `Upgrade`. When a task created, it is in this state of `NotStarted`. You can specify this state to `Normal` to start the job, and specify this state of `Abnormal` to stop the job. **Note: We treat the state `Starting` as the state of `Normal`, and consider the two states to be consistent on the user side.**
 	Status pulumi.StringPtrInput
 	// Whether to subscribe the DDL type of data. Valid values: `true`, `false`.
 	SubscriptionDataTypeDdl pulumi.BoolPtrInput
@@ -535,15 +546,17 @@ type subscriptionJobArgs struct {
 	SourceEndpointOwnerId *string `pulumi:"sourceEndpointOwnerId"`
 	// The password of source database instance account.
 	SourceEndpointPassword *string `pulumi:"sourceEndpointPassword"`
-	// The port of source database.
+	// The port of source database. When the source database is a self-built database, this parameter is available and must be passed in.
 	SourceEndpointPort *string `pulumi:"sourceEndpointPort"`
 	// The region of source database.
 	SourceEndpointRegion string `pulumi:"sourceEndpointRegion"`
 	// Both the authorization roles. When the source instance and configure subscriptions task of the Alibaba Cloud account is not the same as the need to pass the parameter, to specify the source of the authorization roles, to allow configuration subscription task of the Alibaba Cloud account to access the source of the source instance information.
 	SourceEndpointRole *string `pulumi:"sourceEndpointRole"`
+	// The connection method of the source instance. Valid values: `0` (an unencrypted connection), `1` (an SSL-secured connection). Only supported when the source endpoint is accessed as a cloud instance or as a self-managed database hosted on ECS. When `1` is configured and the source instance is an ApsaraDB RDS for MySQL instance, the SSL encryption feature of the source RDS instance must be enabled in advance, otherwise the task precheck fails and the task cannot be started.
+	SourceEndpointSsl *string `pulumi:"sourceEndpointSsl"`
 	// The username of source database instance account.
 	SourceEndpointUserName *string `pulumi:"sourceEndpointUserName"`
-	// The status of the task. Valid values: `Normal`, `Abnormal`. When a task created, it is in this state of `NotStarted`. You can specify this state to `Normal` to start the job, and specify this state of `Abnormal` to stop the job. **Note: We treat the state `Starting` as the state of `Normal`, and consider the two states to be consistent on the user side.**
+	// The status of the task. Valid values: `Abnormal`, `Downgrade`, `Locked`, `Normal`, `NotStarted`, `PreCheckPass`, `PrecheckFailed`, `Prechecking`, `Retrying`, `Starting`, `Upgrade`. When a task created, it is in this state of `NotStarted`. You can specify this state to `Normal` to start the job, and specify this state of `Abnormal` to stop the job. **Note: We treat the state `Starting` as the state of `Normal`, and consider the two states to be consistent on the user side.**
 	Status *string `pulumi:"status"`
 	// Whether to subscribe the DDL type of data. Valid values: `true`, `false`.
 	SubscriptionDataTypeDdl *bool `pulumi:"subscriptionDataTypeDdl"`
@@ -617,15 +630,17 @@ type SubscriptionJobArgs struct {
 	SourceEndpointOwnerId pulumi.StringPtrInput
 	// The password of source database instance account.
 	SourceEndpointPassword pulumi.StringPtrInput
-	// The port of source database.
+	// The port of source database. When the source database is a self-built database, this parameter is available and must be passed in.
 	SourceEndpointPort pulumi.StringPtrInput
 	// The region of source database.
 	SourceEndpointRegion pulumi.StringInput
 	// Both the authorization roles. When the source instance and configure subscriptions task of the Alibaba Cloud account is not the same as the need to pass the parameter, to specify the source of the authorization roles, to allow configuration subscription task of the Alibaba Cloud account to access the source of the source instance information.
 	SourceEndpointRole pulumi.StringPtrInput
+	// The connection method of the source instance. Valid values: `0` (an unencrypted connection), `1` (an SSL-secured connection). Only supported when the source endpoint is accessed as a cloud instance or as a self-managed database hosted on ECS. When `1` is configured and the source instance is an ApsaraDB RDS for MySQL instance, the SSL encryption feature of the source RDS instance must be enabled in advance, otherwise the task precheck fails and the task cannot be started.
+	SourceEndpointSsl pulumi.StringPtrInput
 	// The username of source database instance account.
 	SourceEndpointUserName pulumi.StringPtrInput
-	// The status of the task. Valid values: `Normal`, `Abnormal`. When a task created, it is in this state of `NotStarted`. You can specify this state to `Normal` to start the job, and specify this state of `Abnormal` to stop the job. **Note: We treat the state `Starting` as the state of `Normal`, and consider the two states to be consistent on the user side.**
+	// The status of the task. Valid values: `Abnormal`, `Downgrade`, `Locked`, `Normal`, `NotStarted`, `PreCheckPass`, `PrecheckFailed`, `Prechecking`, `Retrying`, `Starting`, `Upgrade`. When a task created, it is in this state of `NotStarted`. You can specify this state to `Normal` to start the job, and specify this state of `Abnormal` to stop the job. **Note: We treat the state `Starting` as the state of `Normal`, and consider the two states to be consistent on the user side.**
 	Status pulumi.StringPtrInput
 	// Whether to subscribe the DDL type of data. Valid values: `true`, `false`.
 	SubscriptionDataTypeDdl pulumi.BoolPtrInput
@@ -862,7 +877,7 @@ func (o SubscriptionJobOutput) SourceEndpointPassword() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *SubscriptionJob) pulumi.StringPtrOutput { return v.SourceEndpointPassword }).(pulumi.StringPtrOutput)
 }
 
-// The port of source database.
+// The port of source database. When the source database is a self-built database, this parameter is available and must be passed in.
 func (o SubscriptionJobOutput) SourceEndpointPort() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *SubscriptionJob) pulumi.StringPtrOutput { return v.SourceEndpointPort }).(pulumi.StringPtrOutput)
 }
@@ -877,12 +892,17 @@ func (o SubscriptionJobOutput) SourceEndpointRole() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *SubscriptionJob) pulumi.StringPtrOutput { return v.SourceEndpointRole }).(pulumi.StringPtrOutput)
 }
 
+// The connection method of the source instance. Valid values: `0` (an unencrypted connection), `1` (an SSL-secured connection). Only supported when the source endpoint is accessed as a cloud instance or as a self-managed database hosted on ECS. When `1` is configured and the source instance is an ApsaraDB RDS for MySQL instance, the SSL encryption feature of the source RDS instance must be enabled in advance, otherwise the task precheck fails and the task cannot be started.
+func (o SubscriptionJobOutput) SourceEndpointSsl() pulumi.StringOutput {
+	return o.ApplyT(func(v *SubscriptionJob) pulumi.StringOutput { return v.SourceEndpointSsl }).(pulumi.StringOutput)
+}
+
 // The username of source database instance account.
 func (o SubscriptionJobOutput) SourceEndpointUserName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *SubscriptionJob) pulumi.StringPtrOutput { return v.SourceEndpointUserName }).(pulumi.StringPtrOutput)
 }
 
-// The status of the task. Valid values: `Normal`, `Abnormal`. When a task created, it is in this state of `NotStarted`. You can specify this state to `Normal` to start the job, and specify this state of `Abnormal` to stop the job. **Note: We treat the state `Starting` as the state of `Normal`, and consider the two states to be consistent on the user side.**
+// The status of the task. Valid values: `Abnormal`, `Downgrade`, `Locked`, `Normal`, `NotStarted`, `PreCheckPass`, `PrecheckFailed`, `Prechecking`, `Retrying`, `Starting`, `Upgrade`. When a task created, it is in this state of `NotStarted`. You can specify this state to `Normal` to start the job, and specify this state of `Abnormal` to stop the job. **Note: We treat the state `Starting` as the state of `Normal`, and consider the two states to be consistent on the user side.**
 func (o SubscriptionJobOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *SubscriptionJob) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

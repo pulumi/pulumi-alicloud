@@ -226,14 +226,18 @@ public class ExpressSyncShareAttachment extends com.pulumi.resources.CustomResou
         return this.gatewayId;
     }
     /**
-     * The name of the GatewayFileShare. **NOTE:** When GatewayFileShare is associated with a speed sync group, its reverse synchronization function will be turned off by default.
+     * The name of the GatewayFileShare.
+     * 
+     * &gt; **NOTE:** When GatewayFileShare is associated with a speed sync group, its reverse synchronization function will be turned off by default.
      * 
      */
     @Export(name="shareName", refs={String.class}, tree="[0]")
     private Output<String> shareName;
 
     /**
-     * @return The name of the GatewayFileShare. **NOTE:** When GatewayFileShare is associated with a speed sync group, its reverse synchronization function will be turned off by default.
+     * @return The name of the GatewayFileShare.
+     * 
+     * &gt; **NOTE:** When GatewayFileShare is associated with a speed sync group, its reverse synchronization function will be turned off by default.
      * 
      */
     public Output<String> shareName() {

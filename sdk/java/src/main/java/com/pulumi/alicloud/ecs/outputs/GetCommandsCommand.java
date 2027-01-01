@@ -14,12 +14,12 @@ import java.util.Objects;
 @CustomType
 public final class GetCommandsCommand {
     /**
-     * @return The Base64-encoded content of the command.
+     * @return (String) The Base64-encoded content of the command.
      * 
      */
     private String commandContent;
     /**
-     * @return The ID of the Command.
+     * @return (String) The ID of the Command.
      * 
      */
     private String commandId;
@@ -29,51 +29,51 @@ public final class GetCommandsCommand {
      */
     private String description;
     /**
-     * @return Specifies whether to use custom parameters in the command to be created.
+     * @return (Bool) Specifies whether to use custom parameters in the command to be created.
      * 
      */
     private Boolean enableParameter;
     /**
-     * @return The ID of the Command.
+     * @return (String) The ID of the Command.
      * 
      */
     private String id;
     /**
-     * @return The name of the command
+     * @return The name of the command.
      * 
      */
     private String name;
     /**
-     * @return A list of custom parameter names which are parsed from the command content specified when the command was being created.
+     * @return (List) A list of custom parameter names which are parsed from the command content specified when the command was being created.
      * 
      */
     private List<String> parameterNames;
     /**
-     * @return The timeout period that is specified for the command to be run on ECS instances.
+     * @return (Int) The timeout period that is specified for the command to be run on ECS instances.
      * 
      */
     private Integer timeout;
     /**
-     * @return The command type.
+     * @return The command type. Valid Values: `RunBatScript`, `RunPowerShellScript` and `RunShellScript`.
      * 
      */
     private String type;
     /**
-     * @return The execution path of the command in the ECS instance.
+     * @return (String) The execution path of the command in the ECS instance.
      * 
      */
     private String workingDir;
 
     private GetCommandsCommand() {}
     /**
-     * @return The Base64-encoded content of the command.
+     * @return (String) The Base64-encoded content of the command.
      * 
      */
     public String commandContent() {
         return this.commandContent;
     }
     /**
-     * @return The ID of the Command.
+     * @return (String) The ID of the Command.
      * 
      */
     public String commandId() {
@@ -87,49 +87,49 @@ public final class GetCommandsCommand {
         return this.description;
     }
     /**
-     * @return Specifies whether to use custom parameters in the command to be created.
+     * @return (Bool) Specifies whether to use custom parameters in the command to be created.
      * 
      */
     public Boolean enableParameter() {
         return this.enableParameter;
     }
     /**
-     * @return The ID of the Command.
+     * @return (String) The ID of the Command.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The name of the command
+     * @return The name of the command.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return A list of custom parameter names which are parsed from the command content specified when the command was being created.
+     * @return (List) A list of custom parameter names which are parsed from the command content specified when the command was being created.
      * 
      */
     public List<String> parameterNames() {
         return this.parameterNames;
     }
     /**
-     * @return The timeout period that is specified for the command to be run on ECS instances.
+     * @return (Int) The timeout period that is specified for the command to be run on ECS instances.
      * 
      */
     public Integer timeout() {
         return this.timeout;
     }
     /**
-     * @return The command type.
+     * @return The command type. Valid Values: `RunBatScript`, `RunPowerShellScript` and `RunShellScript`.
      * 
      */
     public String type() {
         return this.type;
     }
     /**
-     * @return The execution path of the command in the ECS instance.
+     * @return (String) The execution path of the command in the ECS instance.
      * 
      */
     public String workingDir() {

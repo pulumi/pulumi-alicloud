@@ -12,38 +12,38 @@ import java.util.Objects;
 @CustomType
 public final class GetV3FunctionsFunctionInvocationRestriction {
     /**
-     * @return Whether invocation is disabled.
+     * @return (Bool) Whether invocation is disabled.
      * 
      */
     private Boolean disable;
     /**
-     * @return Last time the function was Updated
+     * @return (String) Last modified time of invocation restriction.
      * 
      */
     private String lastModifiedTime;
     /**
-     * @return Disable Reason.
+     * @return (String) Disable Reason.
      * 
      */
     private String reason;
 
     private GetV3FunctionsFunctionInvocationRestriction() {}
     /**
-     * @return Whether invocation is disabled.
+     * @return (Bool) Whether invocation is disabled.
      * 
      */
     public Boolean disable() {
         return this.disable;
     }
     /**
-     * @return Last time the function was Updated
+     * @return (String) Last modified time of invocation restriction.
      * 
      */
     public String lastModifiedTime() {
         return this.lastModifiedTime;
     }
     /**
-     * @return Disable Reason.
+     * @return (String) Disable Reason.
      * 
      */
     public String reason() {

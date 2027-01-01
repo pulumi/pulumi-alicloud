@@ -99,7 +99,7 @@ export class InstanceCustomizedDomain extends pulumi.CustomResource {
      */
     declare public readonly certRegionId: pulumi.Output<string | undefined>;
     /**
-     * The creation time.
+     * (Int) The creation time.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<number>;
     /**
@@ -111,7 +111,7 @@ export class InstanceCustomizedDomain extends pulumi.CustomResource {
      */
     declare public readonly instanceId: pulumi.Output<string>;
     /**
-     * The modification time.
+     * (Int) The modification time.
      */
     declare public /*out*/ readonly modifiedTime: pulumi.Output<number>;
     /**
@@ -119,7 +119,7 @@ export class InstanceCustomizedDomain extends pulumi.CustomResource {
      */
     declare public readonly moduleName: pulumi.Output<string>;
     /**
-     * The region ID.
+     * (String) The region ID.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
 
@@ -185,7 +185,7 @@ export interface InstanceCustomizedDomainState {
      */
     certRegionId?: pulumi.Input<string | undefined>;
     /**
-     * The creation time.
+     * (Int) The creation time.
      */
     createTime?: pulumi.Input<number | undefined>;
     /**
@@ -197,7 +197,7 @@ export interface InstanceCustomizedDomainState {
      */
     instanceId?: pulumi.Input<string | undefined>;
     /**
-     * The modification time.
+     * (Int) The modification time.
      */
     modifiedTime?: pulumi.Input<number | undefined>;
     /**
@@ -205,7 +205,7 @@ export interface InstanceCustomizedDomainState {
      */
     moduleName?: pulumi.Input<string | undefined>;
     /**
-     * The region ID.
+     * (String) The region ID.
      */
     regionId?: pulumi.Input<string | undefined>;
 }

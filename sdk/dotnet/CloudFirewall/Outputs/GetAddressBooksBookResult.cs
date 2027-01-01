@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.CloudFirewall.Outputs
     public sealed class GetAddressBooksBookResult
     {
         /// <summary>
-        /// (Available since v1.286.0) The number of addresses in the Address Book.
+        /// (Int, Available since v1.286.0) The number of addresses in the Address Book.
         /// </summary>
         public readonly int AddressListCount;
         /// <summary>
-        /// The addresses in the Address Book.
+        /// (List) The addresses in the Address Book.
         /// </summary>
         public readonly ImmutableArray<string> AddressLists;
         /// <summary>
-        /// (Available since v1.286.0) The list of member account UIDs of the asset Address Book.
+        /// (List, Available since v1.286.0) The list of member account UIDs of the asset Address Book.
         /// </summary>
         public readonly ImmutableArray<int> AssetMemberUids;
         /// <summary>
@@ -30,11 +30,11 @@ namespace Pulumi.AliCloud.CloudFirewall.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAddressBooksBookAssetRegionResourceTypeResult> AssetRegionResourceTypes;
         /// <summary>
-        /// Whether you want to automatically add new matching tags of the ECS IP address to the Address Book.
+        /// (Int) Whether you want to automatically add new matching tags of the ECS IP address to the Address Book.
         /// </summary>
         public readonly int AutoAddTagEcs;
         /// <summary>
-        /// The description of the Address Book.
+        /// (String) The description of the Address Book.
         /// </summary>
         public readonly string Description;
         /// <summary>
@@ -42,28 +42,29 @@ namespace Pulumi.AliCloud.CloudFirewall.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAddressBooksBookEcsTagResult> EcsTags;
         /// <summary>
-        /// The name of the Address Book.
+        /// (String) The name of the Address Book.
         /// </summary>
         public readonly string GroupName;
         /// <summary>
         /// The type of the Address Book. Valid values: `Ip`, `Ipv6`, `Domain`, `Port`, `Tag`, `Asset`, `assetIpv6`.
-        /// **NOTE:** From version 1.213.1, `GroupType` can be set to `Ipv6`, `Domain`, `Port`. From version 1.286.0, `GroupType` can be set to `Asset`, `assetIpv6`.
+        /// 
+        /// &gt; **NOTE:** From version 1.213.1, `GroupType` can be set to `Ipv6`, `Domain`, `Port`. From version 1.286.0, `GroupType` can be set to `Asset`, `assetIpv6`.
         /// </summary>
         public readonly string GroupType;
         /// <summary>
-        /// The ID of the Address Book.
+        /// (String) The ID of the Address Book.
         /// </summary>
         public readonly string GroupUuid;
         /// <summary>
-        /// The ID of the Address Book.
+        /// (String) The ID of the Address Book.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// (Available since v1.286.0) The number of times that the Address Book is referenced.
+        /// (Int, Available since v1.286.0) The number of times that the Address Book is referenced.
         /// </summary>
         public readonly int ReferenceCount;
         /// <summary>
-        /// One or more tags for the relationship between.
+        /// (String) One or more tags for the relationship between.
         /// </summary>
         public readonly string TagRelation;
 

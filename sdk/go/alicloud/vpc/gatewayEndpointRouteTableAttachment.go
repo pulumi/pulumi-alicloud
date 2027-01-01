@@ -103,7 +103,7 @@ type GatewayEndpointRouteTableAttachment struct {
 	GatewayEndpointId pulumi.StringOutput `pulumi:"gatewayEndpointId"`
 	// Routing table ID.
 	RouteTableId pulumi.StringOutput `pulumi:"routeTableId"`
-	// Status of the gateway endpoint.
+	// (String) Status of the gateway endpoint.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -147,7 +147,7 @@ type gatewayEndpointRouteTableAttachmentState struct {
 	GatewayEndpointId *string `pulumi:"gatewayEndpointId"`
 	// Routing table ID.
 	RouteTableId *string `pulumi:"routeTableId"`
-	// Status of the gateway endpoint.
+	// (String) Status of the gateway endpoint.
 	Status *string `pulumi:"status"`
 }
 
@@ -156,7 +156,7 @@ type GatewayEndpointRouteTableAttachmentState struct {
 	GatewayEndpointId pulumi.StringPtrInput
 	// Routing table ID.
 	RouteTableId pulumi.StringPtrInput
-	// Status of the gateway endpoint.
+	// (String) Status of the gateway endpoint.
 	Status pulumi.StringPtrInput
 }
 
@@ -282,7 +282,7 @@ func (o GatewayEndpointRouteTableAttachmentOutput) RouteTableId() pulumi.StringO
 	return o.ApplyT(func(v *GatewayEndpointRouteTableAttachment) pulumi.StringOutput { return v.RouteTableId }).(pulumi.StringOutput)
 }
 
-// Status of the gateway endpoint.
+// (String) Status of the gateway endpoint.
 func (o GatewayEndpointRouteTableAttachmentOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *GatewayEndpointRouteTableAttachment) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

@@ -34,7 +34,7 @@ class EngineNamespaceArgs:
         :param pulumi.Input[_builtins.str] instance_id: The instance id of the cluster. It is formatted to `mse-cn-xxxxxxxxxxx`.Available since v1.232.0.
         :param pulumi.Input[_builtins.str] namespace_desc: The description of the namespace.
                
-               **NOTE:** You must set `cluster_id` or `instance_id` or both.
+               > **NOTE:** You must set `cluster_id` or `instance_id` or both.
         :param pulumi.Input[_builtins.str] namespace_id: The id of Namespace.
         """
         pulumi.set(__self__, "namespace_show_name", namespace_show_name)
@@ -103,7 +103,7 @@ class EngineNamespaceArgs:
         """
         The description of the namespace.
 
-        **NOTE:** You must set `cluster_id` or `instance_id` or both.
+        > **NOTE:** You must set `cluster_id` or `instance_id` or both.
         """
         return pulumi.get(self, "namespace_desc")
 
@@ -143,17 +143,17 @@ class _EngineNamespaceState:
 
         :param pulumi.Input[_builtins.str] accept_language: The language type of the returned information. Valid values: `zh`, `en`.
         :param pulumi.Input[_builtins.str] cluster_id: The id of the cluster.It is formatted to `mse-xxxxxxxx`.
-        :param pulumi.Input[_builtins.int] config_count: (Available since v1.279.1) The current number of configurations in the namespace.
+        :param pulumi.Input[_builtins.int] config_count: (Int, Available since v1.279.1) The current number of configurations in the namespace.
         :param pulumi.Input[_builtins.str] instance_id: The instance id of the cluster. It is formatted to `mse-cn-xxxxxxxxxxx`.Available since v1.232.0.
         :param pulumi.Input[_builtins.str] namespace_desc: The description of the namespace.
                
-               **NOTE:** You must set `cluster_id` or `instance_id` or both.
+               > **NOTE:** You must set `cluster_id` or `instance_id` or both.
         :param pulumi.Input[_builtins.str] namespace_id: The id of Namespace.
         :param pulumi.Input[_builtins.str] namespace_show_name: The name of the Engine Namespace.
-        :param pulumi.Input[_builtins.int] quota: (Available since v1.279.1) The maximum number of configurations allowed in the namespace.
-        :param pulumi.Input[_builtins.str] service_count: (Available since v1.279.1) The current number of services registered to the namespace.
-        :param pulumi.Input[_builtins.str] source_type: (Available since v1.279.1) The source type of the namespace.
-        :param pulumi.Input[_builtins.int] type: (Available since v1.279.1) The type of the namespace.
+        :param pulumi.Input[_builtins.int] quota: (Int, Available since v1.279.1) The maximum number of configurations allowed in the namespace.
+        :param pulumi.Input[_builtins.str] service_count: (String, Available since v1.279.1) The current number of services registered to the namespace.
+        :param pulumi.Input[_builtins.str] source_type: (String, Available since v1.279.1) The source type of the namespace.
+        :param pulumi.Input[_builtins.int] type: (Int, Available since v1.279.1) The type of the namespace.
         """
         if accept_language is not None:
             pulumi.set(__self__, "accept_language", accept_language)
@@ -206,7 +206,7 @@ class _EngineNamespaceState:
     @pulumi.getter(name="configCount")
     def config_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        (Available since v1.279.1) The current number of configurations in the namespace.
+        (Int, Available since v1.279.1) The current number of configurations in the namespace.
         """
         return pulumi.get(self, "config_count")
 
@@ -232,7 +232,7 @@ class _EngineNamespaceState:
         """
         The description of the namespace.
 
-        **NOTE:** You must set `cluster_id` or `instance_id` or both.
+        > **NOTE:** You must set `cluster_id` or `instance_id` or both.
         """
         return pulumi.get(self, "namespace_desc")
 
@@ -268,7 +268,7 @@ class _EngineNamespaceState:
     @pulumi.getter
     def quota(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        (Available since v1.279.1) The maximum number of configurations allowed in the namespace.
+        (Int, Available since v1.279.1) The maximum number of configurations allowed in the namespace.
         """
         return pulumi.get(self, "quota")
 
@@ -280,7 +280,7 @@ class _EngineNamespaceState:
     @pulumi.getter(name="serviceCount")
     def service_count(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.279.1) The current number of services registered to the namespace.
+        (String, Available since v1.279.1) The current number of services registered to the namespace.
         """
         return pulumi.get(self, "service_count")
 
@@ -292,7 +292,7 @@ class _EngineNamespaceState:
     @pulumi.getter(name="sourceType")
     def source_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.279.1) The source type of the namespace.
+        (String, Available since v1.279.1) The source type of the namespace.
         """
         return pulumi.get(self, "source_type")
 
@@ -304,7 +304,7 @@ class _EngineNamespaceState:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        (Available since v1.279.1) The type of the namespace.
+        (Int, Available since v1.279.1) The type of the namespace.
         """
         return pulumi.get(self, "type")
 
@@ -387,7 +387,7 @@ class EngineNamespace(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] instance_id: The instance id of the cluster. It is formatted to `mse-cn-xxxxxxxxxxx`.Available since v1.232.0.
         :param pulumi.Input[_builtins.str] namespace_desc: The description of the namespace.
                
-               **NOTE:** You must set `cluster_id` or `instance_id` or both.
+               > **NOTE:** You must set `cluster_id` or `instance_id` or both.
         :param pulumi.Input[_builtins.str] namespace_id: The id of Namespace.
         :param pulumi.Input[_builtins.str] namespace_show_name: The name of the Engine Namespace.
         """
@@ -524,17 +524,17 @@ class EngineNamespace(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] accept_language: The language type of the returned information. Valid values: `zh`, `en`.
         :param pulumi.Input[_builtins.str] cluster_id: The id of the cluster.It is formatted to `mse-xxxxxxxx`.
-        :param pulumi.Input[_builtins.int] config_count: (Available since v1.279.1) The current number of configurations in the namespace.
+        :param pulumi.Input[_builtins.int] config_count: (Int, Available since v1.279.1) The current number of configurations in the namespace.
         :param pulumi.Input[_builtins.str] instance_id: The instance id of the cluster. It is formatted to `mse-cn-xxxxxxxxxxx`.Available since v1.232.0.
         :param pulumi.Input[_builtins.str] namespace_desc: The description of the namespace.
                
-               **NOTE:** You must set `cluster_id` or `instance_id` or both.
+               > **NOTE:** You must set `cluster_id` or `instance_id` or both.
         :param pulumi.Input[_builtins.str] namespace_id: The id of Namespace.
         :param pulumi.Input[_builtins.str] namespace_show_name: The name of the Engine Namespace.
-        :param pulumi.Input[_builtins.int] quota: (Available since v1.279.1) The maximum number of configurations allowed in the namespace.
-        :param pulumi.Input[_builtins.str] service_count: (Available since v1.279.1) The current number of services registered to the namespace.
-        :param pulumi.Input[_builtins.str] source_type: (Available since v1.279.1) The source type of the namespace.
-        :param pulumi.Input[_builtins.int] type: (Available since v1.279.1) The type of the namespace.
+        :param pulumi.Input[_builtins.int] quota: (Int, Available since v1.279.1) The maximum number of configurations allowed in the namespace.
+        :param pulumi.Input[_builtins.str] service_count: (String, Available since v1.279.1) The current number of services registered to the namespace.
+        :param pulumi.Input[_builtins.str] source_type: (String, Available since v1.279.1) The source type of the namespace.
+        :param pulumi.Input[_builtins.int] type: (Int, Available since v1.279.1) The type of the namespace.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -601,7 +601,7 @@ class EngineNamespace(pulumi.CustomResource):
     @pulumi.getter(name="configCount")
     def config_count(self) -> pulumi.Output[_builtins.int]:
         """
-        (Available since v1.279.1) The current number of configurations in the namespace.
+        (Int, Available since v1.279.1) The current number of configurations in the namespace.
         """
         return pulumi.get(self, "config_count")
 
@@ -619,7 +619,7 @@ class EngineNamespace(pulumi.CustomResource):
         """
         The description of the namespace.
 
-        **NOTE:** You must set `cluster_id` or `instance_id` or both.
+        > **NOTE:** You must set `cluster_id` or `instance_id` or both.
         """
         return pulumi.get(self, "namespace_desc")
 
@@ -643,7 +643,7 @@ class EngineNamespace(pulumi.CustomResource):
     @pulumi.getter
     def quota(self) -> pulumi.Output[_builtins.int]:
         """
-        (Available since v1.279.1) The maximum number of configurations allowed in the namespace.
+        (Int, Available since v1.279.1) The maximum number of configurations allowed in the namespace.
         """
         return pulumi.get(self, "quota")
 
@@ -651,7 +651,7 @@ class EngineNamespace(pulumi.CustomResource):
     @pulumi.getter(name="serviceCount")
     def service_count(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.279.1) The current number of services registered to the namespace.
+        (String, Available since v1.279.1) The current number of services registered to the namespace.
         """
         return pulumi.get(self, "service_count")
 
@@ -659,7 +659,7 @@ class EngineNamespace(pulumi.CustomResource):
     @pulumi.getter(name="sourceType")
     def source_type(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.279.1) The source type of the namespace.
+        (String, Available since v1.279.1) The source type of the namespace.
         """
         return pulumi.get(self, "source_type")
 
@@ -667,7 +667,7 @@ class EngineNamespace(pulumi.CustomResource):
     @pulumi.getter
     def type(self) -> pulumi.Output[_builtins.int]:
         """
-        (Available since v1.279.1) The type of the namespace.
+        (Int, Available since v1.279.1) The type of the namespace.
         """
         return pulumi.get(self, "type")
 

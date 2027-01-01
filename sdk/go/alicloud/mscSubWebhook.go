@@ -79,7 +79,9 @@ type MscSubWebhook struct {
 
 	// The serverUrl of the Webhook. This url must start with `https://oapi.dingtalk.com/robot/send?access_token=`.
 	ServerUrl pulumi.StringOutput `pulumi:"serverUrl"`
-	// The name of the Webhook. **Note:** The name must be `2` to `12` characters in length, and can contain uppercase and lowercase letters.
+	// The name of the Webhook.
+	//
+	// > **NOTE:** The name must be `2` to `12` characters in length, and can contain uppercase and lowercase letters.
 	WebhookName pulumi.StringOutput `pulumi:"webhookName"`
 }
 
@@ -121,14 +123,18 @@ func GetMscSubWebhook(ctx *pulumi.Context,
 type mscSubWebhookState struct {
 	// The serverUrl of the Webhook. This url must start with `https://oapi.dingtalk.com/robot/send?access_token=`.
 	ServerUrl *string `pulumi:"serverUrl"`
-	// The name of the Webhook. **Note:** The name must be `2` to `12` characters in length, and can contain uppercase and lowercase letters.
+	// The name of the Webhook.
+	//
+	// > **NOTE:** The name must be `2` to `12` characters in length, and can contain uppercase and lowercase letters.
 	WebhookName *string `pulumi:"webhookName"`
 }
 
 type MscSubWebhookState struct {
 	// The serverUrl of the Webhook. This url must start with `https://oapi.dingtalk.com/robot/send?access_token=`.
 	ServerUrl pulumi.StringPtrInput
-	// The name of the Webhook. **Note:** The name must be `2` to `12` characters in length, and can contain uppercase and lowercase letters.
+	// The name of the Webhook.
+	//
+	// > **NOTE:** The name must be `2` to `12` characters in length, and can contain uppercase and lowercase letters.
 	WebhookName pulumi.StringPtrInput
 }
 
@@ -145,7 +151,9 @@ func MscSubWebhookExists(ctx *pulumi.Context,
 type mscSubWebhookArgs struct {
 	// The serverUrl of the Webhook. This url must start with `https://oapi.dingtalk.com/robot/send?access_token=`.
 	ServerUrl string `pulumi:"serverUrl"`
-	// The name of the Webhook. **Note:** The name must be `2` to `12` characters in length, and can contain uppercase and lowercase letters.
+	// The name of the Webhook.
+	//
+	// > **NOTE:** The name must be `2` to `12` characters in length, and can contain uppercase and lowercase letters.
 	WebhookName string `pulumi:"webhookName"`
 }
 
@@ -153,7 +161,9 @@ type mscSubWebhookArgs struct {
 type MscSubWebhookArgs struct {
 	// The serverUrl of the Webhook. This url must start with `https://oapi.dingtalk.com/robot/send?access_token=`.
 	ServerUrl pulumi.StringInput
-	// The name of the Webhook. **Note:** The name must be `2` to `12` characters in length, and can contain uppercase and lowercase letters.
+	// The name of the Webhook.
+	//
+	// > **NOTE:** The name must be `2` to `12` characters in length, and can contain uppercase and lowercase letters.
 	WebhookName pulumi.StringInput
 }
 
@@ -249,7 +259,9 @@ func (o MscSubWebhookOutput) ServerUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v *MscSubWebhook) pulumi.StringOutput { return v.ServerUrl }).(pulumi.StringOutput)
 }
 
-// The name of the Webhook. **Note:** The name must be `2` to `12` characters in length, and can contain uppercase and lowercase letters.
+// The name of the Webhook.
+//
+// > **NOTE:** The name must be `2` to `12` characters in length, and can contain uppercase and lowercase letters.
 func (o MscSubWebhookOutput) WebhookName() pulumi.StringOutput {
 	return o.ApplyT(func(v *MscSubWebhook) pulumi.StringOutput { return v.WebhookName }).(pulumi.StringOutput)
 }

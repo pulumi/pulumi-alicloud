@@ -412,7 +412,7 @@ namespace Pulumi.AliCloud.Alb
         public string? LoadBalancerBusinessStatus { get; set; }
 
         /// <summary>
-        /// Field `LoadBalancerBussinessStatus` has been deprecated from provider version 1.142.0. New field `LoadBalancerBusinessStatus` instead.
+        /// Field `LoadBalancerBussinessStatus` has been deprecated from provider version 1.142.0. New field `LoadBalancerBusinessStatus` instead. Valid values: `Abnormal`, `Normal`.
         /// </summary>
         [Input("loadBalancerBussinessStatus")]
         [Obsolete(@"Field 'load_balancer_bussiness_status' has been deprecated from provider version 1.142.0 and it will be removed in the future version. Please use the new attribute 'load_balancer_business_status' instead.")]
@@ -535,7 +535,7 @@ namespace Pulumi.AliCloud.Alb
         public Input<string>? LoadBalancerBusinessStatus { get; set; }
 
         /// <summary>
-        /// Field `LoadBalancerBussinessStatus` has been deprecated from provider version 1.142.0. New field `LoadBalancerBusinessStatus` instead.
+        /// Field `LoadBalancerBussinessStatus` has been deprecated from provider version 1.142.0. New field `LoadBalancerBusinessStatus` instead. Valid values: `Abnormal`, `Normal`.
         /// </summary>
         [Input("loadBalancerBussinessStatus")]
         [Obsolete(@"Field 'load_balancer_bussiness_status' has been deprecated from provider version 1.142.0 and it will be removed in the future version. Please use the new attribute 'load_balancer_business_status' instead.")]
@@ -630,11 +630,11 @@ namespace Pulumi.AliCloud.Alb
     public sealed class GetLoadBalancersResult
     {
         /// <summary>
-        /// The type of IP address that the ALB instance uses to provide services.
+        /// (String) The type of IP address that the ALB instance uses to provide services.
         /// </summary>
         public readonly string? AddressType;
         /// <summary>
-        /// A list of Alb Load Balancers. Each element contains the following attributes:
+        /// A list of Alb Load Balancers.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetLoadBalancersBalancerResult> Balancers;
         public readonly bool? EnableDetails;
@@ -644,44 +644,44 @@ namespace Pulumi.AliCloud.Alb
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// (Available since v1.142.0) Load Balancing of the Service Status.
+        /// (String, Available since v1.142.0) Load Balancing of the Service Status.
         /// </summary>
         public readonly string? LoadBalancerBusinessStatus;
         /// <summary>
-        /// (Deprecated since v1.142.0) Load Balancing of the Service Status. **NOTE:** Field `LoadBalancerBussinessStatus` has been deprecated from provider version 1.142.0. New field `LoadBalancerBusinessStatus` instead.
+        /// (Deprecated since v1.142.0, String) Load Balancing of the Service Status.
         /// </summary>
         [Obsolete(@"Field 'load_balancer_bussiness_status' has been deprecated from provider version 1.142.0 and it will be removed in the future version. Please use the new attribute 'load_balancer_business_status' instead.")]
         public readonly string? LoadBalancerBussinessStatus;
         public readonly ImmutableArray<string> LoadBalancerIds;
         /// <summary>
-        /// The name of the resource.
+        /// (String) The name of the resource.
         /// </summary>
         public readonly string? LoadBalancerName;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Load Balancer names.
+        /// (List) A list of Load Balancer names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The ID of the resource group.
+        /// (String) The ID of the resource group.
         /// </summary>
         public readonly string? ResourceGroupId;
         /// <summary>
-        /// (Available since v1.250.0) The zone status.
+        /// (String, Available since v1.250.0) The zone status.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// The tag of the resource.
+        /// (Map) The tag of the resource.
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
         /// <summary>
-        /// The ID of the virtual private cloud (VPC) where the ALB instance is deployed.
+        /// (String) The ID of the virtual private cloud (VPC) where the ALB instance is deployed.
         /// </summary>
         public readonly string? VpcId;
         public readonly ImmutableArray<string> VpcIds;
         /// <summary>
-        /// The ID of the zone to which the ALB instance belongs.
+        /// (String) The ID of the zone to which the ALB instance belongs.
         /// </summary>
         public readonly string? ZoneId;
 

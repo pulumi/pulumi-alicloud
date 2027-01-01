@@ -13,7 +13,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ClusterNetwork {
     /**
-     * @return Security group to which the cluster belongs.
+     * @return (List) Security group to which the cluster belongs.
      * 
      */
     private @Nullable List<String> securityGroupIds;
@@ -30,7 +30,7 @@ public final class ClusterNetwork {
 
     private ClusterNetwork() {}
     /**
-     * @return Security group to which the cluster belongs.
+     * @return (List) Security group to which the cluster belongs.
      * 
      */
     public List<String> securityGroupIds() {

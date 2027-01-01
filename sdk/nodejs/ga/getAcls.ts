@@ -75,11 +75,11 @@ export interface GetAclsArgs {
  */
 export interface GetAclsResult {
     /**
-     * The name of the acl.
+     * (String) The name of the acl.
      */
     readonly aclName?: string;
     /**
-     * A list of Ga Acls. Each element contains the following attributes:
+     * A list of Ga Acls.
      */
     readonly acls: outputs.ga.GetAclsAcl[];
     readonly enableDetails?: boolean;
@@ -90,12 +90,12 @@ export interface GetAclsResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of Acl names.
+     * (List) A list of Acl names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     readonly status?: string;
 }

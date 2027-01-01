@@ -147,17 +147,17 @@ import (
 type StreamingDataSource struct {
 	pulumi.CustomResourceState
 
-	// Creation time
+	// (String) Creation time
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
-	// The configurations of the data source.
+	// The data source configuration as a required JSON object with Kafka connection fields: `brokers` (string, comma-separated Kafka broker endpoints, for example `kafka-1:9092,kafka-2:9092`) and `topic` (string, the source topic name) identify and locate the source; the additional parsing controls are `format` (string, for example `delimited`) and `delimiter` (string, the field delimiter used with `delimited`). For example `{"brokers":"kafka-1:9092,kafka-2:9092","delimiter":"|","format":"delimited","topic":"example-topic"}`.
 	DataSourceConfig pulumi.StringOutput `pulumi:"dataSourceConfig"`
 	// The description of the data source.
 	DataSourceDescription pulumi.StringPtrOutput `pulumi:"dataSourceDescription"`
-	// The data source ID.
+	// (String) The data source ID.
 	DataSourceId pulumi.StringOutput `pulumi:"dataSourceId"`
 	// Data Source Name
 	DataSourceName pulumi.StringOutput `pulumi:"dataSourceName"`
-	// Data Source Type
+	// The data source type. Supported values:
 	DataSourceType pulumi.StringOutput `pulumi:"dataSourceType"`
 	// The instance ID.
 	//
@@ -165,7 +165,7 @@ type StreamingDataSource struct {
 	DbInstanceId pulumi.StringOutput `pulumi:"dbInstanceId"`
 	// The real-time data service ID.
 	ServiceId pulumi.IntOutput `pulumi:"serviceId"`
-	// Service Status:
+	// (String) Service Status:
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -214,17 +214,17 @@ func GetStreamingDataSource(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering StreamingDataSource resources.
 type streamingDataSourceState struct {
-	// Creation time
+	// (String) Creation time
 	CreateTime *string `pulumi:"createTime"`
-	// The configurations of the data source.
+	// The data source configuration as a required JSON object with Kafka connection fields: `brokers` (string, comma-separated Kafka broker endpoints, for example `kafka-1:9092,kafka-2:9092`) and `topic` (string, the source topic name) identify and locate the source; the additional parsing controls are `format` (string, for example `delimited`) and `delimiter` (string, the field delimiter used with `delimited`). For example `{"brokers":"kafka-1:9092,kafka-2:9092","delimiter":"|","format":"delimited","topic":"example-topic"}`.
 	DataSourceConfig *string `pulumi:"dataSourceConfig"`
 	// The description of the data source.
 	DataSourceDescription *string `pulumi:"dataSourceDescription"`
-	// The data source ID.
+	// (String) The data source ID.
 	DataSourceId *string `pulumi:"dataSourceId"`
 	// Data Source Name
 	DataSourceName *string `pulumi:"dataSourceName"`
-	// Data Source Type
+	// The data source type. Supported values:
 	DataSourceType *string `pulumi:"dataSourceType"`
 	// The instance ID.
 	//
@@ -232,22 +232,22 @@ type streamingDataSourceState struct {
 	DbInstanceId *string `pulumi:"dbInstanceId"`
 	// The real-time data service ID.
 	ServiceId *int `pulumi:"serviceId"`
-	// Service Status:
+	// (String) Service Status:
 	Status *string `pulumi:"status"`
 }
 
 type StreamingDataSourceState struct {
-	// Creation time
+	// (String) Creation time
 	CreateTime pulumi.StringPtrInput
-	// The configurations of the data source.
+	// The data source configuration as a required JSON object with Kafka connection fields: `brokers` (string, comma-separated Kafka broker endpoints, for example `kafka-1:9092,kafka-2:9092`) and `topic` (string, the source topic name) identify and locate the source; the additional parsing controls are `format` (string, for example `delimited`) and `delimiter` (string, the field delimiter used with `delimited`). For example `{"brokers":"kafka-1:9092,kafka-2:9092","delimiter":"|","format":"delimited","topic":"example-topic"}`.
 	DataSourceConfig pulumi.StringPtrInput
 	// The description of the data source.
 	DataSourceDescription pulumi.StringPtrInput
-	// The data source ID.
+	// (String) The data source ID.
 	DataSourceId pulumi.StringPtrInput
 	// Data Source Name
 	DataSourceName pulumi.StringPtrInput
-	// Data Source Type
+	// The data source type. Supported values:
 	DataSourceType pulumi.StringPtrInput
 	// The instance ID.
 	//
@@ -255,7 +255,7 @@ type StreamingDataSourceState struct {
 	DbInstanceId pulumi.StringPtrInput
 	// The real-time data service ID.
 	ServiceId pulumi.IntPtrInput
-	// Service Status:
+	// (String) Service Status:
 	Status pulumi.StringPtrInput
 }
 
@@ -270,13 +270,13 @@ func StreamingDataSourceExists(ctx *pulumi.Context,
 }
 
 type streamingDataSourceArgs struct {
-	// The configurations of the data source.
+	// The data source configuration as a required JSON object with Kafka connection fields: `brokers` (string, comma-separated Kafka broker endpoints, for example `kafka-1:9092,kafka-2:9092`) and `topic` (string, the source topic name) identify and locate the source; the additional parsing controls are `format` (string, for example `delimited`) and `delimiter` (string, the field delimiter used with `delimited`). For example `{"brokers":"kafka-1:9092,kafka-2:9092","delimiter":"|","format":"delimited","topic":"example-topic"}`.
 	DataSourceConfig string `pulumi:"dataSourceConfig"`
 	// The description of the data source.
 	DataSourceDescription *string `pulumi:"dataSourceDescription"`
 	// Data Source Name
 	DataSourceName string `pulumi:"dataSourceName"`
-	// Data Source Type
+	// The data source type. Supported values:
 	DataSourceType string `pulumi:"dataSourceType"`
 	// The instance ID.
 	//
@@ -288,13 +288,13 @@ type streamingDataSourceArgs struct {
 
 // The set of arguments for constructing a StreamingDataSource resource.
 type StreamingDataSourceArgs struct {
-	// The configurations of the data source.
+	// The data source configuration as a required JSON object with Kafka connection fields: `brokers` (string, comma-separated Kafka broker endpoints, for example `kafka-1:9092,kafka-2:9092`) and `topic` (string, the source topic name) identify and locate the source; the additional parsing controls are `format` (string, for example `delimited`) and `delimiter` (string, the field delimiter used with `delimited`). For example `{"brokers":"kafka-1:9092,kafka-2:9092","delimiter":"|","format":"delimited","topic":"example-topic"}`.
 	DataSourceConfig pulumi.StringInput
 	// The description of the data source.
 	DataSourceDescription pulumi.StringPtrInput
 	// Data Source Name
 	DataSourceName pulumi.StringInput
-	// Data Source Type
+	// The data source type. Supported values:
 	DataSourceType pulumi.StringInput
 	// The instance ID.
 	//
@@ -391,12 +391,12 @@ func (o StreamingDataSourceOutput) ToStreamingDataSourceOutputWithContext(ctx co
 	return o
 }
 
-// Creation time
+// (String) Creation time
 func (o StreamingDataSourceOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *StreamingDataSource) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The configurations of the data source.
+// The data source configuration as a required JSON object with Kafka connection fields: `brokers` (string, comma-separated Kafka broker endpoints, for example `kafka-1:9092,kafka-2:9092`) and `topic` (string, the source topic name) identify and locate the source; the additional parsing controls are `format` (string, for example `delimited`) and `delimiter` (string, the field delimiter used with `delimited`). For example `{"brokers":"kafka-1:9092,kafka-2:9092","delimiter":"|","format":"delimited","topic":"example-topic"}`.
 func (o StreamingDataSourceOutput) DataSourceConfig() pulumi.StringOutput {
 	return o.ApplyT(func(v *StreamingDataSource) pulumi.StringOutput { return v.DataSourceConfig }).(pulumi.StringOutput)
 }
@@ -406,7 +406,7 @@ func (o StreamingDataSourceOutput) DataSourceDescription() pulumi.StringPtrOutpu
 	return o.ApplyT(func(v *StreamingDataSource) pulumi.StringPtrOutput { return v.DataSourceDescription }).(pulumi.StringPtrOutput)
 }
 
-// The data source ID.
+// (String) The data source ID.
 func (o StreamingDataSourceOutput) DataSourceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *StreamingDataSource) pulumi.StringOutput { return v.DataSourceId }).(pulumi.StringOutput)
 }
@@ -416,7 +416,7 @@ func (o StreamingDataSourceOutput) DataSourceName() pulumi.StringOutput {
 	return o.ApplyT(func(v *StreamingDataSource) pulumi.StringOutput { return v.DataSourceName }).(pulumi.StringOutput)
 }
 
-// Data Source Type
+// The data source type. Supported values:
 func (o StreamingDataSourceOutput) DataSourceType() pulumi.StringOutput {
 	return o.ApplyT(func(v *StreamingDataSource) pulumi.StringOutput { return v.DataSourceType }).(pulumi.StringOutput)
 }
@@ -433,7 +433,7 @@ func (o StreamingDataSourceOutput) ServiceId() pulumi.IntOutput {
 	return o.ApplyT(func(v *StreamingDataSource) pulumi.IntOutput { return v.ServiceId }).(pulumi.IntOutput)
 }
 
-// Service Status:
+// (String) Service Status:
 func (o StreamingDataSourceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *StreamingDataSource) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

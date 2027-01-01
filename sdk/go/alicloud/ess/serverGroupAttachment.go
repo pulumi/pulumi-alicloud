@@ -166,11 +166,19 @@ import (
 // ```
 //
 // 📚 Need more examples? VIEW MORE EXAMPLES
+//
+// ## Import
+//
+// Ess Server Group Attachment can be imported using the id, e.g.
+//
+// ```sh
+// $ pulumi import alicloud:ess/serverGroupAttachment:ServerGroupAttachment example <id>
+// ```
 type ServerGroupAttachment struct {
 	pulumi.CustomResourceState
 
 	// If instances of scaling group are attached/removed from backend server when
-	// server group from scaling group. Default to false.
+	// server group from scaling group. Default to `false`.
 	ForceAttach pulumi.BoolPtrOutput `pulumi:"forceAttach"`
 	// The port will be used for Server Group backend server.
 	Port pulumi.IntPtrOutput `pulumi:"port"`
@@ -178,7 +186,8 @@ type ServerGroupAttachment struct {
 	ScalingGroupId pulumi.StringOutput `pulumi:"scalingGroupId"`
 	// ID of Server Group.
 	ServerGroupId pulumi.StringOutput `pulumi:"serverGroupId"`
-	// The type of server group N. Valid values: ALB, NLB, GWLB.
+	// The type of server group N. Valid values: `ALB`, `NLB`, `GWLB`.
+	//
 	// > **NOTE:** From version 1.279.0, `type` can be set to `GWLB`.
 	Type pulumi.StringOutput `pulumi:"type"`
 	// The weight of an ECS instance attached to the Server Group.
@@ -225,7 +234,7 @@ func GetServerGroupAttachment(ctx *pulumi.Context,
 // Input properties used for looking up and filtering ServerGroupAttachment resources.
 type serverGroupAttachmentState struct {
 	// If instances of scaling group are attached/removed from backend server when
-	// server group from scaling group. Default to false.
+	// server group from scaling group. Default to `false`.
 	ForceAttach *bool `pulumi:"forceAttach"`
 	// The port will be used for Server Group backend server.
 	Port *int `pulumi:"port"`
@@ -233,7 +242,8 @@ type serverGroupAttachmentState struct {
 	ScalingGroupId *string `pulumi:"scalingGroupId"`
 	// ID of Server Group.
 	ServerGroupId *string `pulumi:"serverGroupId"`
-	// The type of server group N. Valid values: ALB, NLB, GWLB.
+	// The type of server group N. Valid values: `ALB`, `NLB`, `GWLB`.
+	//
 	// > **NOTE:** From version 1.279.0, `type` can be set to `GWLB`.
 	Type *string `pulumi:"type"`
 	// The weight of an ECS instance attached to the Server Group.
@@ -242,7 +252,7 @@ type serverGroupAttachmentState struct {
 
 type ServerGroupAttachmentState struct {
 	// If instances of scaling group are attached/removed from backend server when
-	// server group from scaling group. Default to false.
+	// server group from scaling group. Default to `false`.
 	ForceAttach pulumi.BoolPtrInput
 	// The port will be used for Server Group backend server.
 	Port pulumi.IntPtrInput
@@ -250,7 +260,8 @@ type ServerGroupAttachmentState struct {
 	ScalingGroupId pulumi.StringPtrInput
 	// ID of Server Group.
 	ServerGroupId pulumi.StringPtrInput
-	// The type of server group N. Valid values: ALB, NLB, GWLB.
+	// The type of server group N. Valid values: `ALB`, `NLB`, `GWLB`.
+	//
 	// > **NOTE:** From version 1.279.0, `type` can be set to `GWLB`.
 	Type pulumi.StringPtrInput
 	// The weight of an ECS instance attached to the Server Group.
@@ -269,7 +280,7 @@ func ServerGroupAttachmentExists(ctx *pulumi.Context,
 
 type serverGroupAttachmentArgs struct {
 	// If instances of scaling group are attached/removed from backend server when
-	// server group from scaling group. Default to false.
+	// server group from scaling group. Default to `false`.
 	ForceAttach *bool `pulumi:"forceAttach"`
 	// The port will be used for Server Group backend server.
 	Port *int `pulumi:"port"`
@@ -277,7 +288,8 @@ type serverGroupAttachmentArgs struct {
 	ScalingGroupId string `pulumi:"scalingGroupId"`
 	// ID of Server Group.
 	ServerGroupId string `pulumi:"serverGroupId"`
-	// The type of server group N. Valid values: ALB, NLB, GWLB.
+	// The type of server group N. Valid values: `ALB`, `NLB`, `GWLB`.
+	//
 	// > **NOTE:** From version 1.279.0, `type` can be set to `GWLB`.
 	Type string `pulumi:"type"`
 	// The weight of an ECS instance attached to the Server Group.
@@ -287,7 +299,7 @@ type serverGroupAttachmentArgs struct {
 // The set of arguments for constructing a ServerGroupAttachment resource.
 type ServerGroupAttachmentArgs struct {
 	// If instances of scaling group are attached/removed from backend server when
-	// server group from scaling group. Default to false.
+	// server group from scaling group. Default to `false`.
 	ForceAttach pulumi.BoolPtrInput
 	// The port will be used for Server Group backend server.
 	Port pulumi.IntPtrInput
@@ -295,7 +307,8 @@ type ServerGroupAttachmentArgs struct {
 	ScalingGroupId pulumi.StringInput
 	// ID of Server Group.
 	ServerGroupId pulumi.StringInput
-	// The type of server group N. Valid values: ALB, NLB, GWLB.
+	// The type of server group N. Valid values: `ALB`, `NLB`, `GWLB`.
+	//
 	// > **NOTE:** From version 1.279.0, `type` can be set to `GWLB`.
 	Type pulumi.StringInput
 	// The weight of an ECS instance attached to the Server Group.
@@ -390,7 +403,7 @@ func (o ServerGroupAttachmentOutput) ToServerGroupAttachmentOutputWithContext(ct
 }
 
 // If instances of scaling group are attached/removed from backend server when
-// server group from scaling group. Default to false.
+// server group from scaling group. Default to `false`.
 func (o ServerGroupAttachmentOutput) ForceAttach() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *ServerGroupAttachment) pulumi.BoolPtrOutput { return v.ForceAttach }).(pulumi.BoolPtrOutput)
 }
@@ -410,7 +423,8 @@ func (o ServerGroupAttachmentOutput) ServerGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ServerGroupAttachment) pulumi.StringOutput { return v.ServerGroupId }).(pulumi.StringOutput)
 }
 
-// The type of server group N. Valid values: ALB, NLB, GWLB.
+// The type of server group N. Valid values: `ALB`, `NLB`, `GWLB`.
+//
 // > **NOTE:** From version 1.279.0, `type` can be set to `GWLB`.
 func (o ServerGroupAttachmentOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v *ServerGroupAttachment) pulumi.StringOutput { return v.Type }).(pulumi.StringOutput)

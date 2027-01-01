@@ -18,81 +18,6 @@ import (
 //
 // > **NOTE:** Available since v1.124.0.
 //
-// ## Example Usage
-//
-// # Basic Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/cfg"
-//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/resourcemanager"
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			cfg := config.New(ctx, "")
-//			name := "tf-example"
-//			if param := cfg.Get("name"); param != "" {
-//				name = param
-//			}
-//			_default, err := resourcemanager.GetAccounts(ctx, &resourcemanager.GetAccountsArgs{
-//				Status: pulumi.StringRef("CreateSuccess"),
-//			}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			last := len(_default.Accounts) - 1
-//			defaultAggregator, err := cfg.NewAggregator(ctx, "default", &cfg.AggregatorArgs{
-//				AggregatorAccounts: cfg.AggregatorAggregatorAccountArray{
-//					&cfg.AggregatorAggregatorAccountArgs{
-//						AccountId: last.ApplyT(func(last float64) (resourcemanager.GetAccountsAccount, error) {
-//							return _default.Accounts[last].(resourcemanager.GetAccountsAccount), nil
-//						}).(resourcemanager.GetAccountsAccountOutput).AccountId(),
-//						AccountName: last.ApplyT(func(last float64) (resourcemanager.GetAccountsAccount, error) {
-//							return _default.Accounts[last].(resourcemanager.GetAccountsAccount), nil
-//						}).(resourcemanager.GetAccountsAccountOutput).DisplayName(),
-//						AccountType: pulumi.String("ResourceDirectory"),
-//					},
-//				},
-//				AggregatorName: pulumi.String(name),
-//				Description:    pulumi.String(name),
-//				AggregatorType: pulumi.String("CUSTOM"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			_, err = cfg.NewAggregateConfigRule(ctx, "default", &cfg.AggregateConfigRuleArgs{
-//				AggregateConfigRuleName: pulumi.String("contains-tag"),
-//				AggregatorId:            defaultAggregator.ID(),
-//				ConfigRuleTriggerTypes:  pulumi.String("ConfigurationItemChangeNotification"),
-//				SourceOwner:             pulumi.String("ALIYUN"),
-//				SourceIdentifier:        pulumi.String("contains-tag"),
-//				RiskLevel:               pulumi.Int(1),
-//				ResourceTypesScopes: pulumi.StringArray{
-//					pulumi.String("ACS::ECS::Instance"),
-//				},
-//				InputParameters: pulumi.StringMap{
-//					"key":   pulumi.String("example"),
-//					"value": pulumi.String("example"),
-//				},
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
-//
-// 📚 Need more examples? VIEW MORE EXAMPLES
-//
 // ## Import
 //
 // Cloud Config Aggregate Config Rule can be imported using the id, which consists of aggregatorId and config_rule_id, e.g.
@@ -107,20 +32,21 @@ type AggregateConfigRule struct {
 	AggregateConfigRuleName pulumi.StringOutput `pulumi:"aggregateConfigRuleName"`
 	// The Aggregator Id.
 	AggregatorId pulumi.StringOutput `pulumi:"aggregatorId"`
-	// (Available since v1.141.0) The rule ID of Aggregate Config Rule.
+	// (String, Available since v1.141.0) The rule ID of Aggregate Config Rule.
 	ConfigRuleId pulumi.StringOutput `pulumi:"configRuleId"`
 	// The trigger type of the rule. Valid values:
 	// - `ConfigurationItemChangeNotification`: The rule is triggered by configuration changes.
 	// - `ScheduledNotification`: The rule is periodically triggered.
+	//
 	// > **NOTE:** Separate multiple trigger types with commas (,).
 	ConfigRuleTriggerTypes pulumi.StringOutput `pulumi:"configRuleTriggerTypes"`
 	// The description of the rule.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
 	// The rule monitors excluded resource IDs, multiple of which are separated by commas, only applies to rules created based on managed rules, , custom rule this field is empty.
 	ExcludeResourceIdsScope pulumi.StringPtrOutput `pulumi:"excludeResourceIdsScope"`
-	// The rule monitors excluded tags, only applies to rules created based on managed rules. See `excludeTagsScope` below for details.
+	// Tag key-value pairs used to exclude resources from evaluation. Applies only to managed rules. See `excludeTagsScope` below for details.
 	ExcludeTagsScopes AggregateConfigRuleExcludeTagsScopeArrayOutput `pulumi:"excludeTagsScopes"`
-	// The settings map of the input parameters for the rule.
+	// The input parameter names and values required by the selected rule template.
 	InputParameters pulumi.StringMapOutput `pulumi:"inputParameters"`
 	// The frequency of the compliance evaluations. Valid values:  `One_Hour`, `Three_Hours`, `Six_Hours`, `Twelve_Hours`, `TwentyFour_Hours`. System default value is `TwentyFour_Hours` and valid when the `configRuleTriggerTypes` is `ScheduledNotification`.
 	MaximumExecutionFrequency pulumi.StringOutput `pulumi:"maximumExecutionFrequency"`
@@ -128,13 +54,13 @@ type AggregateConfigRule struct {
 	RegionIdsScope pulumi.StringPtrOutput `pulumi:"regionIdsScope"`
 	// The rule monitors resource group IDs, separated by commas, only applies to rules created based on managed rules.
 	ResourceGroupIdsScope pulumi.StringPtrOutput `pulumi:"resourceGroupIdsScope"`
-	// Resource types to be evaluated. [Alibaba Cloud services that support Cloud Config.](https://www.alibabacloud.com/help/en/doc-detail/127411.htm)
+	// The resource types to evaluate, such as `["ACS::ECS::Instance"]`. [Alibaba Cloud services that support Cloud Config.](https://www.alibabacloud.com/help/en/doc-detail/127411.htm)
 	ResourceTypesScopes pulumi.StringArrayOutput `pulumi:"resourceTypesScopes"`
 	// The risk level of the resources that are not compliant with the rule. Valid values:  `1`: critical `2`: warning `3`: info.
 	RiskLevel pulumi.IntOutput `pulumi:"riskLevel"`
 	// The identifier of the rule. For a managed rule, the value is the identifier of the managed rule. For a custom rule, the value is the ARN of the custom rule. Using managed rules, refer to [List of Managed rules.](https://www.alibabacloud.com/help/en/doc-detail/127404.htm)
 	SourceIdentifier pulumi.StringOutput `pulumi:"sourceIdentifier"`
-	// Specifies whether you or Alibaba Cloud owns and manages the rule. Valid values: `CUSTOM_FC`: The rule is a custom rule and you own the rule. `ALIYUN`: The rule is a managed rule and Alibaba Cloud owns the rule.
+	// Specifies whether you or Alibaba Cloud owns and manages the rule. Valid values: `ALIYUN`, `CUSTOM_FC`. `ALIYUN`: The rule is a managed rule and Alibaba Cloud owns the rule.
 	SourceOwner pulumi.StringOutput `pulumi:"sourceOwner"`
 	// The rule status. The valid values: `ACTIVE`, `INACTIVE`.
 	Status pulumi.StringOutput `pulumi:"status"`
@@ -199,20 +125,21 @@ type aggregateConfigRuleState struct {
 	AggregateConfigRuleName *string `pulumi:"aggregateConfigRuleName"`
 	// The Aggregator Id.
 	AggregatorId *string `pulumi:"aggregatorId"`
-	// (Available since v1.141.0) The rule ID of Aggregate Config Rule.
+	// (String, Available since v1.141.0) The rule ID of Aggregate Config Rule.
 	ConfigRuleId *string `pulumi:"configRuleId"`
 	// The trigger type of the rule. Valid values:
 	// - `ConfigurationItemChangeNotification`: The rule is triggered by configuration changes.
 	// - `ScheduledNotification`: The rule is periodically triggered.
+	//
 	// > **NOTE:** Separate multiple trigger types with commas (,).
 	ConfigRuleTriggerTypes *string `pulumi:"configRuleTriggerTypes"`
 	// The description of the rule.
 	Description *string `pulumi:"description"`
 	// The rule monitors excluded resource IDs, multiple of which are separated by commas, only applies to rules created based on managed rules, , custom rule this field is empty.
 	ExcludeResourceIdsScope *string `pulumi:"excludeResourceIdsScope"`
-	// The rule monitors excluded tags, only applies to rules created based on managed rules. See `excludeTagsScope` below for details.
+	// Tag key-value pairs used to exclude resources from evaluation. Applies only to managed rules. See `excludeTagsScope` below for details.
 	ExcludeTagsScopes []AggregateConfigRuleExcludeTagsScope `pulumi:"excludeTagsScopes"`
-	// The settings map of the input parameters for the rule.
+	// The input parameter names and values required by the selected rule template.
 	InputParameters map[string]string `pulumi:"inputParameters"`
 	// The frequency of the compliance evaluations. Valid values:  `One_Hour`, `Three_Hours`, `Six_Hours`, `Twelve_Hours`, `TwentyFour_Hours`. System default value is `TwentyFour_Hours` and valid when the `configRuleTriggerTypes` is `ScheduledNotification`.
 	MaximumExecutionFrequency *string `pulumi:"maximumExecutionFrequency"`
@@ -220,13 +147,13 @@ type aggregateConfigRuleState struct {
 	RegionIdsScope *string `pulumi:"regionIdsScope"`
 	// The rule monitors resource group IDs, separated by commas, only applies to rules created based on managed rules.
 	ResourceGroupIdsScope *string `pulumi:"resourceGroupIdsScope"`
-	// Resource types to be evaluated. [Alibaba Cloud services that support Cloud Config.](https://www.alibabacloud.com/help/en/doc-detail/127411.htm)
+	// The resource types to evaluate, such as `["ACS::ECS::Instance"]`. [Alibaba Cloud services that support Cloud Config.](https://www.alibabacloud.com/help/en/doc-detail/127411.htm)
 	ResourceTypesScopes []string `pulumi:"resourceTypesScopes"`
 	// The risk level of the resources that are not compliant with the rule. Valid values:  `1`: critical `2`: warning `3`: info.
 	RiskLevel *int `pulumi:"riskLevel"`
 	// The identifier of the rule. For a managed rule, the value is the identifier of the managed rule. For a custom rule, the value is the ARN of the custom rule. Using managed rules, refer to [List of Managed rules.](https://www.alibabacloud.com/help/en/doc-detail/127404.htm)
 	SourceIdentifier *string `pulumi:"sourceIdentifier"`
-	// Specifies whether you or Alibaba Cloud owns and manages the rule. Valid values: `CUSTOM_FC`: The rule is a custom rule and you own the rule. `ALIYUN`: The rule is a managed rule and Alibaba Cloud owns the rule.
+	// Specifies whether you or Alibaba Cloud owns and manages the rule. Valid values: `ALIYUN`, `CUSTOM_FC`. `ALIYUN`: The rule is a managed rule and Alibaba Cloud owns the rule.
 	SourceOwner *string `pulumi:"sourceOwner"`
 	// The rule status. The valid values: `ACTIVE`, `INACTIVE`.
 	Status *string `pulumi:"status"`
@@ -241,20 +168,21 @@ type AggregateConfigRuleState struct {
 	AggregateConfigRuleName pulumi.StringPtrInput
 	// The Aggregator Id.
 	AggregatorId pulumi.StringPtrInput
-	// (Available since v1.141.0) The rule ID of Aggregate Config Rule.
+	// (String, Available since v1.141.0) The rule ID of Aggregate Config Rule.
 	ConfigRuleId pulumi.StringPtrInput
 	// The trigger type of the rule. Valid values:
 	// - `ConfigurationItemChangeNotification`: The rule is triggered by configuration changes.
 	// - `ScheduledNotification`: The rule is periodically triggered.
+	//
 	// > **NOTE:** Separate multiple trigger types with commas (,).
 	ConfigRuleTriggerTypes pulumi.StringPtrInput
 	// The description of the rule.
 	Description pulumi.StringPtrInput
 	// The rule monitors excluded resource IDs, multiple of which are separated by commas, only applies to rules created based on managed rules, , custom rule this field is empty.
 	ExcludeResourceIdsScope pulumi.StringPtrInput
-	// The rule monitors excluded tags, only applies to rules created based on managed rules. See `excludeTagsScope` below for details.
+	// Tag key-value pairs used to exclude resources from evaluation. Applies only to managed rules. See `excludeTagsScope` below for details.
 	ExcludeTagsScopes AggregateConfigRuleExcludeTagsScopeArrayInput
-	// The settings map of the input parameters for the rule.
+	// The input parameter names and values required by the selected rule template.
 	InputParameters pulumi.StringMapInput
 	// The frequency of the compliance evaluations. Valid values:  `One_Hour`, `Three_Hours`, `Six_Hours`, `Twelve_Hours`, `TwentyFour_Hours`. System default value is `TwentyFour_Hours` and valid when the `configRuleTriggerTypes` is `ScheduledNotification`.
 	MaximumExecutionFrequency pulumi.StringPtrInput
@@ -262,13 +190,13 @@ type AggregateConfigRuleState struct {
 	RegionIdsScope pulumi.StringPtrInput
 	// The rule monitors resource group IDs, separated by commas, only applies to rules created based on managed rules.
 	ResourceGroupIdsScope pulumi.StringPtrInput
-	// Resource types to be evaluated. [Alibaba Cloud services that support Cloud Config.](https://www.alibabacloud.com/help/en/doc-detail/127411.htm)
+	// The resource types to evaluate, such as `["ACS::ECS::Instance"]`. [Alibaba Cloud services that support Cloud Config.](https://www.alibabacloud.com/help/en/doc-detail/127411.htm)
 	ResourceTypesScopes pulumi.StringArrayInput
 	// The risk level of the resources that are not compliant with the rule. Valid values:  `1`: critical `2`: warning `3`: info.
 	RiskLevel pulumi.IntPtrInput
 	// The identifier of the rule. For a managed rule, the value is the identifier of the managed rule. For a custom rule, the value is the ARN of the custom rule. Using managed rules, refer to [List of Managed rules.](https://www.alibabacloud.com/help/en/doc-detail/127404.htm)
 	SourceIdentifier pulumi.StringPtrInput
-	// Specifies whether you or Alibaba Cloud owns and manages the rule. Valid values: `CUSTOM_FC`: The rule is a custom rule and you own the rule. `ALIYUN`: The rule is a managed rule and Alibaba Cloud owns the rule.
+	// Specifies whether you or Alibaba Cloud owns and manages the rule. Valid values: `ALIYUN`, `CUSTOM_FC`. `ALIYUN`: The rule is a managed rule and Alibaba Cloud owns the rule.
 	SourceOwner pulumi.StringPtrInput
 	// The rule status. The valid values: `ACTIVE`, `INACTIVE`.
 	Status pulumi.StringPtrInput
@@ -296,15 +224,16 @@ type aggregateConfigRuleArgs struct {
 	// The trigger type of the rule. Valid values:
 	// - `ConfigurationItemChangeNotification`: The rule is triggered by configuration changes.
 	// - `ScheduledNotification`: The rule is periodically triggered.
+	//
 	// > **NOTE:** Separate multiple trigger types with commas (,).
 	ConfigRuleTriggerTypes string `pulumi:"configRuleTriggerTypes"`
 	// The description of the rule.
 	Description *string `pulumi:"description"`
 	// The rule monitors excluded resource IDs, multiple of which are separated by commas, only applies to rules created based on managed rules, , custom rule this field is empty.
 	ExcludeResourceIdsScope *string `pulumi:"excludeResourceIdsScope"`
-	// The rule monitors excluded tags, only applies to rules created based on managed rules. See `excludeTagsScope` below for details.
+	// Tag key-value pairs used to exclude resources from evaluation. Applies only to managed rules. See `excludeTagsScope` below for details.
 	ExcludeTagsScopes []AggregateConfigRuleExcludeTagsScope `pulumi:"excludeTagsScopes"`
-	// The settings map of the input parameters for the rule.
+	// The input parameter names and values required by the selected rule template.
 	InputParameters map[string]string `pulumi:"inputParameters"`
 	// The frequency of the compliance evaluations. Valid values:  `One_Hour`, `Three_Hours`, `Six_Hours`, `Twelve_Hours`, `TwentyFour_Hours`. System default value is `TwentyFour_Hours` and valid when the `configRuleTriggerTypes` is `ScheduledNotification`.
 	MaximumExecutionFrequency *string `pulumi:"maximumExecutionFrequency"`
@@ -312,13 +241,13 @@ type aggregateConfigRuleArgs struct {
 	RegionIdsScope *string `pulumi:"regionIdsScope"`
 	// The rule monitors resource group IDs, separated by commas, only applies to rules created based on managed rules.
 	ResourceGroupIdsScope *string `pulumi:"resourceGroupIdsScope"`
-	// Resource types to be evaluated. [Alibaba Cloud services that support Cloud Config.](https://www.alibabacloud.com/help/en/doc-detail/127411.htm)
+	// The resource types to evaluate, such as `["ACS::ECS::Instance"]`. [Alibaba Cloud services that support Cloud Config.](https://www.alibabacloud.com/help/en/doc-detail/127411.htm)
 	ResourceTypesScopes []string `pulumi:"resourceTypesScopes"`
 	// The risk level of the resources that are not compliant with the rule. Valid values:  `1`: critical `2`: warning `3`: info.
 	RiskLevel int `pulumi:"riskLevel"`
 	// The identifier of the rule. For a managed rule, the value is the identifier of the managed rule. For a custom rule, the value is the ARN of the custom rule. Using managed rules, refer to [List of Managed rules.](https://www.alibabacloud.com/help/en/doc-detail/127404.htm)
 	SourceIdentifier string `pulumi:"sourceIdentifier"`
-	// Specifies whether you or Alibaba Cloud owns and manages the rule. Valid values: `CUSTOM_FC`: The rule is a custom rule and you own the rule. `ALIYUN`: The rule is a managed rule and Alibaba Cloud owns the rule.
+	// Specifies whether you or Alibaba Cloud owns and manages the rule. Valid values: `ALIYUN`, `CUSTOM_FC`. `ALIYUN`: The rule is a managed rule and Alibaba Cloud owns the rule.
 	SourceOwner string `pulumi:"sourceOwner"`
 	// The rule status. The valid values: `ACTIVE`, `INACTIVE`.
 	Status *string `pulumi:"status"`
@@ -337,15 +266,16 @@ type AggregateConfigRuleArgs struct {
 	// The trigger type of the rule. Valid values:
 	// - `ConfigurationItemChangeNotification`: The rule is triggered by configuration changes.
 	// - `ScheduledNotification`: The rule is periodically triggered.
+	//
 	// > **NOTE:** Separate multiple trigger types with commas (,).
 	ConfigRuleTriggerTypes pulumi.StringInput
 	// The description of the rule.
 	Description pulumi.StringPtrInput
 	// The rule monitors excluded resource IDs, multiple of which are separated by commas, only applies to rules created based on managed rules, , custom rule this field is empty.
 	ExcludeResourceIdsScope pulumi.StringPtrInput
-	// The rule monitors excluded tags, only applies to rules created based on managed rules. See `excludeTagsScope` below for details.
+	// Tag key-value pairs used to exclude resources from evaluation. Applies only to managed rules. See `excludeTagsScope` below for details.
 	ExcludeTagsScopes AggregateConfigRuleExcludeTagsScopeArrayInput
-	// The settings map of the input parameters for the rule.
+	// The input parameter names and values required by the selected rule template.
 	InputParameters pulumi.StringMapInput
 	// The frequency of the compliance evaluations. Valid values:  `One_Hour`, `Three_Hours`, `Six_Hours`, `Twelve_Hours`, `TwentyFour_Hours`. System default value is `TwentyFour_Hours` and valid when the `configRuleTriggerTypes` is `ScheduledNotification`.
 	MaximumExecutionFrequency pulumi.StringPtrInput
@@ -353,13 +283,13 @@ type AggregateConfigRuleArgs struct {
 	RegionIdsScope pulumi.StringPtrInput
 	// The rule monitors resource group IDs, separated by commas, only applies to rules created based on managed rules.
 	ResourceGroupIdsScope pulumi.StringPtrInput
-	// Resource types to be evaluated. [Alibaba Cloud services that support Cloud Config.](https://www.alibabacloud.com/help/en/doc-detail/127411.htm)
+	// The resource types to evaluate, such as `["ACS::ECS::Instance"]`. [Alibaba Cloud services that support Cloud Config.](https://www.alibabacloud.com/help/en/doc-detail/127411.htm)
 	ResourceTypesScopes pulumi.StringArrayInput
 	// The risk level of the resources that are not compliant with the rule. Valid values:  `1`: critical `2`: warning `3`: info.
 	RiskLevel pulumi.IntInput
 	// The identifier of the rule. For a managed rule, the value is the identifier of the managed rule. For a custom rule, the value is the ARN of the custom rule. Using managed rules, refer to [List of Managed rules.](https://www.alibabacloud.com/help/en/doc-detail/127404.htm)
 	SourceIdentifier pulumi.StringInput
-	// Specifies whether you or Alibaba Cloud owns and manages the rule. Valid values: `CUSTOM_FC`: The rule is a custom rule and you own the rule. `ALIYUN`: The rule is a managed rule and Alibaba Cloud owns the rule.
+	// Specifies whether you or Alibaba Cloud owns and manages the rule. Valid values: `ALIYUN`, `CUSTOM_FC`. `ALIYUN`: The rule is a managed rule and Alibaba Cloud owns the rule.
 	SourceOwner pulumi.StringInput
 	// The rule status. The valid values: `ACTIVE`, `INACTIVE`.
 	Status pulumi.StringPtrInput
@@ -466,7 +396,7 @@ func (o AggregateConfigRuleOutput) AggregatorId() pulumi.StringOutput {
 	return o.ApplyT(func(v *AggregateConfigRule) pulumi.StringOutput { return v.AggregatorId }).(pulumi.StringOutput)
 }
 
-// (Available since v1.141.0) The rule ID of Aggregate Config Rule.
+// (String, Available since v1.141.0) The rule ID of Aggregate Config Rule.
 func (o AggregateConfigRuleOutput) ConfigRuleId() pulumi.StringOutput {
 	return o.ApplyT(func(v *AggregateConfigRule) pulumi.StringOutput { return v.ConfigRuleId }).(pulumi.StringOutput)
 }
@@ -474,6 +404,7 @@ func (o AggregateConfigRuleOutput) ConfigRuleId() pulumi.StringOutput {
 // The trigger type of the rule. Valid values:
 // - `ConfigurationItemChangeNotification`: The rule is triggered by configuration changes.
 // - `ScheduledNotification`: The rule is periodically triggered.
+//
 // > **NOTE:** Separate multiple trigger types with commas (,).
 func (o AggregateConfigRuleOutput) ConfigRuleTriggerTypes() pulumi.StringOutput {
 	return o.ApplyT(func(v *AggregateConfigRule) pulumi.StringOutput { return v.ConfigRuleTriggerTypes }).(pulumi.StringOutput)
@@ -489,14 +420,14 @@ func (o AggregateConfigRuleOutput) ExcludeResourceIdsScope() pulumi.StringPtrOut
 	return o.ApplyT(func(v *AggregateConfigRule) pulumi.StringPtrOutput { return v.ExcludeResourceIdsScope }).(pulumi.StringPtrOutput)
 }
 
-// The rule monitors excluded tags, only applies to rules created based on managed rules. See `excludeTagsScope` below for details.
+// Tag key-value pairs used to exclude resources from evaluation. Applies only to managed rules. See `excludeTagsScope` below for details.
 func (o AggregateConfigRuleOutput) ExcludeTagsScopes() AggregateConfigRuleExcludeTagsScopeArrayOutput {
 	return o.ApplyT(func(v *AggregateConfigRule) AggregateConfigRuleExcludeTagsScopeArrayOutput {
 		return v.ExcludeTagsScopes
 	}).(AggregateConfigRuleExcludeTagsScopeArrayOutput)
 }
 
-// The settings map of the input parameters for the rule.
+// The input parameter names and values required by the selected rule template.
 func (o AggregateConfigRuleOutput) InputParameters() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *AggregateConfigRule) pulumi.StringMapOutput { return v.InputParameters }).(pulumi.StringMapOutput)
 }
@@ -516,7 +447,7 @@ func (o AggregateConfigRuleOutput) ResourceGroupIdsScope() pulumi.StringPtrOutpu
 	return o.ApplyT(func(v *AggregateConfigRule) pulumi.StringPtrOutput { return v.ResourceGroupIdsScope }).(pulumi.StringPtrOutput)
 }
 
-// Resource types to be evaluated. [Alibaba Cloud services that support Cloud Config.](https://www.alibabacloud.com/help/en/doc-detail/127411.htm)
+// The resource types to evaluate, such as `["ACS::ECS::Instance"]`. [Alibaba Cloud services that support Cloud Config.](https://www.alibabacloud.com/help/en/doc-detail/127411.htm)
 func (o AggregateConfigRuleOutput) ResourceTypesScopes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *AggregateConfigRule) pulumi.StringArrayOutput { return v.ResourceTypesScopes }).(pulumi.StringArrayOutput)
 }
@@ -531,7 +462,7 @@ func (o AggregateConfigRuleOutput) SourceIdentifier() pulumi.StringOutput {
 	return o.ApplyT(func(v *AggregateConfigRule) pulumi.StringOutput { return v.SourceIdentifier }).(pulumi.StringOutput)
 }
 
-// Specifies whether you or Alibaba Cloud owns and manages the rule. Valid values: `CUSTOM_FC`: The rule is a custom rule and you own the rule. `ALIYUN`: The rule is a managed rule and Alibaba Cloud owns the rule.
+// Specifies whether you or Alibaba Cloud owns and manages the rule. Valid values: `ALIYUN`, `CUSTOM_FC`. `ALIYUN`: The rule is a managed rule and Alibaba Cloud owns the rule.
 func (o AggregateConfigRuleOutput) SourceOwner() pulumi.StringOutput {
 	return o.ApplyT(func(v *AggregateConfigRule) pulumi.StringOutput { return v.SourceOwner }).(pulumi.StringOutput)
 }

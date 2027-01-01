@@ -11,12 +11,12 @@ import java.util.Objects;
 @CustomType
 public final class GetGlobalSecurityIpGroupsGroup {
     /**
-     * @return The name of the IP whitelist template.
+     * @return (String) The name of the IP whitelist template.
      * 
      */
     private String globalIpGroupName;
     /**
-     * @return The IP address in the whitelist template.
+     * @return (String) The IP address in the whitelist template.
      * 
      */
     private String globalIpList;
@@ -26,26 +26,26 @@ public final class GetGlobalSecurityIpGroupsGroup {
      */
     private String globalSecurityGroupId;
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     private String id;
     /**
-     * @return The region ID of the resource.
+     * @return (String) The region ID of the resource.
      * 
      */
     private String regionId;
 
     private GetGlobalSecurityIpGroupsGroup() {}
     /**
-     * @return The name of the IP whitelist template.
+     * @return (String) The name of the IP whitelist template.
      * 
      */
     public String globalIpGroupName() {
         return this.globalIpGroupName;
     }
     /**
-     * @return The IP address in the whitelist template.
+     * @return (String) The IP address in the whitelist template.
      * 
      */
     public String globalIpList() {
@@ -59,14 +59,14 @@ public final class GetGlobalSecurityIpGroupsGroup {
         return this.globalSecurityGroupId;
     }
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The region ID of the resource.
+     * @return (String) The region ID of the resource.
      * 
      */
     public String regionId() {

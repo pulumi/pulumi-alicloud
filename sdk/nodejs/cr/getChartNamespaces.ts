@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Cr Chart Namespaces of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.149.0+.
+ * > **NOTE:** Available since v1.149.0+.
  */
 export function getChartNamespaces(args: GetChartNamespacesArgs, opts?: pulumi.InvokeOptions): Promise<GetChartNamespacesResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -26,7 +26,7 @@ export function getChartNamespaces(args: GetChartNamespacesArgs, opts?: pulumi.I
  */
 export interface GetChartNamespacesArgs {
     /**
-     * A list of matched Container Registry Enterprise Edition namespaces.
+     * A list of Chart Namespace IDs.
      */
     ids?: string[];
     /**
@@ -51,17 +51,29 @@ export interface GetChartNamespacesResult {
      * The provider-assigned unique ID for this managed resource.
      */
     readonly id: string;
+    /**
+     * (List) A list of matched Container Registry Enterprise Edition namespaces.
+     */
     readonly ids: string[];
+    /**
+     * (String) The ID of the namespace.
+     */
     readonly instanceId: string;
     readonly nameRegex?: string;
+    /**
+     * (List) A list of namespace names.
+     */
     readonly names: string[];
+    /**
+     * A list of Cr Chart Namespaces.
+     */
     readonly namespaces: outputs.cr.GetChartNamespacesNamespace[];
     readonly outputFile?: string;
 }
 /**
  * This data source provides the Cr Chart Namespaces of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.149.0+.
+ * > **NOTE:** Available since v1.149.0+.
  */
 export function getChartNamespacesOutput(args: GetChartNamespacesOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetChartNamespacesResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -78,7 +90,7 @@ export function getChartNamespacesOutput(args: GetChartNamespacesOutputArgs, opt
  */
 export interface GetChartNamespacesOutputArgs {
     /**
-     * A list of matched Container Registry Enterprise Edition namespaces.
+     * A list of Chart Namespace IDs.
      */
     ids?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**

@@ -114,7 +114,7 @@ export class UserPolicyAttachment extends pulumi.CustomResource {
      */
     declare public readonly policyName: pulumi.Output<string>;
     /**
-     * Permission policy type.
+     * Permission policy type. Valid values: `System`, `Custom`.
      * - Custom: Custom policy.
      * - System: System policy.
      */
@@ -169,7 +169,7 @@ export interface UserPolicyAttachmentState {
      */
     policyName?: pulumi.Input<string | undefined>;
     /**
-     * Permission policy type.
+     * Permission policy type. Valid values: `System`, `Custom`.
      * - Custom: Custom policy.
      * - System: System policy.
      */
@@ -189,7 +189,7 @@ export interface UserPolicyAttachmentArgs {
      */
     policyName: pulumi.Input<string>;
     /**
-     * Permission policy type.
+     * Permission policy type. Valid values: `System`, `Custom`.
      * - Custom: Custom policy.
      * - System: System policy.
      */

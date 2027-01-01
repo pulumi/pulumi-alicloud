@@ -122,7 +122,7 @@ export class TransitRouterRouteEntry extends pulumi.CustomResource {
      */
     declare public readonly dryRun: pulumi.Output<boolean | undefined>;
     /**
-     * The associating status of the Transit Router.
+     * (String) The associating status of the Transit Router.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -134,7 +134,7 @@ export class TransitRouterRouteEntry extends pulumi.CustomResource {
      */
     declare public readonly transitRouterRouteEntryDestinationCidrBlock: pulumi.Output<string>;
     /**
-     * The ID of the route entry.
+     * (String) The ID of the route entry.
      */
     declare public /*out*/ readonly transitRouterRouteEntryId: pulumi.Output<string>;
     /**
@@ -214,7 +214,7 @@ export interface TransitRouterRouteEntryState {
      */
     dryRun?: pulumi.Input<boolean | undefined>;
     /**
-     * The associating status of the Transit Router.
+     * (String) The associating status of the Transit Router.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -226,7 +226,7 @@ export interface TransitRouterRouteEntryState {
      */
     transitRouterRouteEntryDestinationCidrBlock?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the route entry.
+     * (String) The ID of the route entry.
      */
     transitRouterRouteEntryId?: pulumi.Input<string | undefined>;
     /**

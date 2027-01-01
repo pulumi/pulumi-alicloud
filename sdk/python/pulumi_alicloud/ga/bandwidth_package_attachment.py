@@ -25,7 +25,9 @@ class BandwidthPackageAttachmentArgs:
         The set of arguments for constructing a BandwidthPackageAttachment resource.
 
         :param pulumi.Input[_builtins.str] accelerator_id: The ID of the Global Accelerator instance.
-        :param pulumi.Input[_builtins.str] bandwidth_package_id: The ID of the Bandwidth Package. **NOTE:** From version 1.192.0, `bandwidth_package_id` can be modified.
+        :param pulumi.Input[_builtins.str] bandwidth_package_id: The ID of the Bandwidth Package.
+               
+               > **NOTE:** From version 1.192.0, `bandwidth_package_id` can be modified.
         """
         pulumi.set(__self__, "accelerator_id", accelerator_id)
         pulumi.set(__self__, "bandwidth_package_id", bandwidth_package_id)
@@ -46,7 +48,9 @@ class BandwidthPackageAttachmentArgs:
     @pulumi.getter(name="bandwidthPackageId")
     def bandwidth_package_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The ID of the Bandwidth Package. **NOTE:** From version 1.192.0, `bandwidth_package_id` can be modified.
+        The ID of the Bandwidth Package.
+
+        > **NOTE:** From version 1.192.0, `bandwidth_package_id` can be modified.
         """
         return pulumi.get(self, "bandwidth_package_id")
 
@@ -66,9 +70,11 @@ class _BandwidthPackageAttachmentState:
         Input properties used for looking up and filtering BandwidthPackageAttachment resources.
 
         :param pulumi.Input[_builtins.str] accelerator_id: The ID of the Global Accelerator instance.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] accelerators: Accelerators bound with current Bandwidth Package.
-        :param pulumi.Input[_builtins.str] bandwidth_package_id: The ID of the Bandwidth Package. **NOTE:** From version 1.192.0, `bandwidth_package_id` can be modified.
-        :param pulumi.Input[_builtins.str] status: State of Bandwidth Package.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] accelerators: (List) Accelerators bound with current Bandwidth Package.
+        :param pulumi.Input[_builtins.str] bandwidth_package_id: The ID of the Bandwidth Package.
+               
+               > **NOTE:** From version 1.192.0, `bandwidth_package_id` can be modified.
+        :param pulumi.Input[_builtins.str] status: (String) State of Bandwidth Package.
         """
         if accelerator_id is not None:
             pulumi.set(__self__, "accelerator_id", accelerator_id)
@@ -95,7 +101,7 @@ class _BandwidthPackageAttachmentState:
     @pulumi.getter
     def accelerators(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Accelerators bound with current Bandwidth Package.
+        (List) Accelerators bound with current Bandwidth Package.
         """
         return pulumi.get(self, "accelerators")
 
@@ -107,7 +113,9 @@ class _BandwidthPackageAttachmentState:
     @pulumi.getter(name="bandwidthPackageId")
     def bandwidth_package_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the Bandwidth Package. **NOTE:** From version 1.192.0, `bandwidth_package_id` can be modified.
+        The ID of the Bandwidth Package.
+
+        > **NOTE:** From version 1.192.0, `bandwidth_package_id` can be modified.
         """
         return pulumi.get(self, "bandwidth_package_id")
 
@@ -119,7 +127,7 @@ class _BandwidthPackageAttachmentState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        State of Bandwidth Package.
+        (String) State of Bandwidth Package.
         """
         return pulumi.get(self, "status")
 
@@ -182,7 +190,9 @@ class BandwidthPackageAttachment(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] accelerator_id: The ID of the Global Accelerator instance.
-        :param pulumi.Input[_builtins.str] bandwidth_package_id: The ID of the Bandwidth Package. **NOTE:** From version 1.192.0, `bandwidth_package_id` can be modified.
+        :param pulumi.Input[_builtins.str] bandwidth_package_id: The ID of the Bandwidth Package.
+               
+               > **NOTE:** From version 1.192.0, `bandwidth_package_id` can be modified.
         """
         ...
     @overload
@@ -288,9 +298,11 @@ class BandwidthPackageAttachment(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] accelerator_id: The ID of the Global Accelerator instance.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] accelerators: Accelerators bound with current Bandwidth Package.
-        :param pulumi.Input[_builtins.str] bandwidth_package_id: The ID of the Bandwidth Package. **NOTE:** From version 1.192.0, `bandwidth_package_id` can be modified.
-        :param pulumi.Input[_builtins.str] status: State of Bandwidth Package.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] accelerators: (List) Accelerators bound with current Bandwidth Package.
+        :param pulumi.Input[_builtins.str] bandwidth_package_id: The ID of the Bandwidth Package.
+               
+               > **NOTE:** From version 1.192.0, `bandwidth_package_id` can be modified.
+        :param pulumi.Input[_builtins.str] status: (String) State of Bandwidth Package.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -328,7 +340,7 @@ class BandwidthPackageAttachment(pulumi.CustomResource):
     @pulumi.getter
     def accelerators(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        Accelerators bound with current Bandwidth Package.
+        (List) Accelerators bound with current Bandwidth Package.
         """
         return pulumi.get(self, "accelerators")
 
@@ -336,7 +348,9 @@ class BandwidthPackageAttachment(pulumi.CustomResource):
     @pulumi.getter(name="bandwidthPackageId")
     def bandwidth_package_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the Bandwidth Package. **NOTE:** From version 1.192.0, `bandwidth_package_id` can be modified.
+        The ID of the Bandwidth Package.
+
+        > **NOTE:** From version 1.192.0, `bandwidth_package_id` can be modified.
         """
         return pulumi.get(self, "bandwidth_package_id")
 
@@ -344,7 +358,7 @@ class BandwidthPackageAttachment(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        State of Bandwidth Package.
+        (String) State of Bandwidth Package.
         """
         return pulumi.get(self, "status")
 

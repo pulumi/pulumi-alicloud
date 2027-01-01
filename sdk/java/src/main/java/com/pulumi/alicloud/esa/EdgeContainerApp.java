@@ -86,14 +86,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:esa/edgeContainerApp:EdgeContainerApp")
 public class EdgeContainerApp extends com.pulumi.resources.CustomResource {
     /**
-     * The time when the application was created.
+     * (String) The time when the application was created.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The time when the application was created.
+     * @return (String) The time when the application was created.
      * 
      */
     public Output<String> createTime() {
@@ -114,14 +114,14 @@ public class EdgeContainerApp extends com.pulumi.resources.CustomResource {
         return this.edgeContainerAppName;
     }
     /**
-     * The number of consecutive successful health checks required for an application to be considered as healthy. Valid values: 1 to 10. Default value: 2.
+     * The number of consecutive successful health checks required for an application to be considered as healthy. Valid values: `1` to `10`. Default value: `2`.
      * 
      */
     @Export(name="healthCheckFailTimes", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> healthCheckFailTimes;
 
     /**
-     * @return The number of consecutive successful health checks required for an application to be considered as healthy. Valid values: 1 to 10. Default value: 2.
+     * @return The number of consecutive successful health checks required for an application to be considered as healthy. Valid values: `1` to `10`. Default value: `2`.
      * 
      */
     public Output<Optional<Integer>> healthCheckFailTimes() {
@@ -198,14 +198,14 @@ public class EdgeContainerApp extends com.pulumi.resources.CustomResource {
         return this.healthCheckMethod;
     }
     /**
-     * The URI used for health checks. The URI must be `1` to `80` characters in length. Default value: &#34;/&#34;.
+     * The URI used for health checks. The URI must be `1` to `80` characters in length. Default value: `/`.
      * 
      */
     @Export(name="healthCheckPort", refs={Integer.class}, tree="[0]")
     private Output<Integer> healthCheckPort;
 
     /**
-     * @return The URI used for health checks. The URI must be `1` to `80` characters in length. Default value: &#34;/&#34;.
+     * @return The URI used for health checks. The URI must be `1` to `80` characters in length. Default value: `/`.
      * 
      */
     public Output<Integer> healthCheckPort() {
@@ -226,28 +226,28 @@ public class EdgeContainerApp extends com.pulumi.resources.CustomResource {
         return this.healthCheckSuccTimes;
     }
     /**
-     * The port used for health checks. Valid values: 1 to 65535. Default value: 80.
+     * The port used for health checks. Valid values: `1` to `65535`. Default value: `80`.
      * 
      */
     @Export(name="healthCheckTimeout", refs={Integer.class}, tree="[0]")
     private Output<Integer> healthCheckTimeout;
 
     /**
-     * @return The port used for health checks. Valid values: 1 to 65535. Default value: 80.
+     * @return The port used for health checks. Valid values: `1` to `65535`. Default value: `80`.
      * 
      */
     public Output<Integer> healthCheckTimeout() {
         return this.healthCheckTimeout;
     }
     /**
-     * The remarks. This parameter is empty by default.
+     * The health check type. Supported values:
      * 
      */
     @Export(name="healthCheckType", refs={String.class}, tree="[0]")
     private Output<String> healthCheckType;
 
     /**
-     * @return The remarks. This parameter is empty by default.
+     * @return The health check type. Supported values:
      * 
      */
     public Output<String> healthCheckType() {
@@ -274,14 +274,14 @@ public class EdgeContainerApp extends com.pulumi.resources.CustomResource {
         return this.healthCheckUri;
     }
     /**
-     * The backend port, which is also the service port of the application. Valid values: 1 to 65535.
+     * The backend port, which is also the service port of the application. Valid values: `1` to `65535`.
      * 
      */
     @Export(name="remarks", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> remarks;
 
     /**
-     * @return The backend port, which is also the service port of the application. Valid values: 1 to 65535.
+     * @return The backend port, which is also the service port of the application. Valid values: `1` to `65535`.
      * 
      */
     public Output<Optional<String>> remarks() {
@@ -302,28 +302,28 @@ public class EdgeContainerApp extends com.pulumi.resources.CustomResource {
         return this.servicePort;
     }
     /**
-     * The status of the application.
+     * (String) The status of the application.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the application.
+     * @return (String) The status of the application.
      * 
      */
     public Output<String> status() {
         return this.status;
     }
     /**
-     * The server port. Valid values: 1 to 65535.
+     * The server port. Valid values: `1` to `65535`.
      * 
      */
     @Export(name="targetPort", refs={Integer.class}, tree="[0]")
     private Output<Integer> targetPort;
 
     /**
-     * @return The server port. Valid values: 1 to 65535.
+     * @return The server port. Valid values: `1` to `65535`.
      * 
      */
     public Output<Integer> targetPort() {

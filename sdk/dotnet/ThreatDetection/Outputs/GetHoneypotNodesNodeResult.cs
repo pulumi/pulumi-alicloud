@@ -14,16 +14,19 @@ namespace Pulumi.AliCloud.ThreatDetection.Outputs
     public sealed class GetHoneypotNodesNodeResult
     {
         /// <summary>
-        /// Whether to allow honeypot access to the external network. Value:-**true**: Allow-**false**: Disabled
+        /// (Bool) Whether to allow honeypot access to the external network. Value:-**true**: Allow-**false**: Disabled
         /// </summary>
         public readonly bool AllowHoneypotAccessInternet;
         /// <summary>
-        /// Number of probes available.
+        /// (Int) Number of probes available.
         /// </summary>
         public readonly int AvailableProbeNum;
+        /// <summary>
+        /// (String) The creation time of the honeypot management node.
+        /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The ID of the Honeypot management node.
+        /// (String) The ID of the Honeypot management node.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -35,9 +38,12 @@ namespace Pulumi.AliCloud.ThreatDetection.Outputs
         /// </summary>
         public readonly string NodeName;
         /// <summary>
-        /// Release the collection of network segments.
+        /// (List) Release the collection of network segments.
         /// </summary>
         public readonly ImmutableArray<string> SecurityGroupProbeIpLists;
+        /// <summary>
+        /// (Int) The status of the honeypot management node.
+        /// </summary>
         public readonly int Status;
 
         [OutputConstructor]

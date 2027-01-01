@@ -18,7 +18,9 @@ namespace Pulumi.AliCloud.Emrv2.Outputs
         /// </summary>
         public readonly Outputs.ClusterNodeGroupAckConfig? AckConfig;
         /// <summary>
-        /// Additional security Group IDS for Cluster, you can also specify this key for each node group. **NOTE:** From version 1.236.0, `AdditionalSecurityGroupIds` can be modified.
+        /// Additional security Group IDS for Cluster, you can also specify this key for each node group.
+        /// 
+        /// &gt; **NOTE:** From version 1.236.0, `AdditionalSecurityGroupIds` can be modified.
         /// </summary>
         public readonly ImmutableArray<string> AdditionalSecurityGroupIds;
         /// <summary>
@@ -26,7 +28,9 @@ namespace Pulumi.AliCloud.Emrv2.Outputs
         /// </summary>
         public readonly Outputs.ClusterNodeGroupAutoScalingPolicy? AutoScalingPolicy;
         /// <summary>
-        /// The detail cost optimized configuration of emr cluster. See `CostOptimizedConfig` below. **NOTE:** From version 1.236.0, `CostOptimizedConfig` can be modified.
+        /// The detail cost optimized configuration of emr cluster. See `CostOptimizedConfig` below.
+        /// 
+        /// &gt; **NOTE:** From version 1.236.0, `CostOptimizedConfig` can be modified.
         /// </summary>
         public readonly Outputs.ClusterNodeGroupCostOptimizedConfig? CostOptimizedConfig;
         /// <summary>
@@ -34,7 +38,9 @@ namespace Pulumi.AliCloud.Emrv2.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.ClusterNodeGroupDataDisk> DataDisks;
         /// <summary>
-        /// Deployment set strategy for this cluster node group. Supported value: NONE, CLUSTER or NODE_GROUP. **NOTE:** From version 1.236.0, `DeploymentSetStrategy` can be modified.
+        /// Deployment set strategy for this cluster node group. Supported value: NONE, CLUSTER or NODE_GROUP. Valid values: `NONE`, `CLUSTER`, `NODE_GROUP`.
+        /// 
+        /// &gt; **NOTE:** From version 1.236.0, `DeploymentSetStrategy` can be modified.
         /// </summary>
         public readonly string? DeploymentSetStrategy;
         /// <summary>
@@ -42,7 +48,9 @@ namespace Pulumi.AliCloud.Emrv2.Outputs
         /// </summary>
         public readonly bool? GracefulShutdown;
         /// <summary>
-        /// Host Ecs instance types. **NOTE:** From version 1.236.0, `InstanceTypes` can be modified.
+        /// Host Ecs instance types.
+        /// 
+        /// &gt; **NOTE:** From version 1.236.0, `InstanceTypes` can be modified.
         /// </summary>
         public readonly ImmutableArray<string> InstanceTypes;
         /// <summary>
@@ -54,11 +62,11 @@ namespace Pulumi.AliCloud.Emrv2.Outputs
         /// </summary>
         public readonly string NodeGroupName;
         /// <summary>
-        /// The node group type of emr cluster, supported value: MASTER, CORE or TASK. Node group type of GATEWAY is available since v1.219.0. Node group type of MASTER-EXTEND is available since v1.243.0.
+        /// The node group type of emr cluster, supported value: MASTER, CORE or TASK. Node group type of GATEWAY is available since v1.219.0. Node group type of MASTER-EXTEND is available since v1.243.0. Valid values: `MASTER`, `CORE`, `TASK`, `GATEWAY`, `MASTER-EXTEND`.
         /// </summary>
         public readonly string NodeGroupType;
         /// <summary>
-        /// Node resize strategy for this cluster node group. Supported value: PRIORITY, COST_OPTIMIZED.
+        /// Node resize strategy for this cluster node group. Supported value: PRIORITY, COST_OPTIMIZED. Valid values: `PRIORITY`, `COST_OPTIMIZED`.
         /// </summary>
         public readonly string? NodeResizeStrategy;
         /// <summary>
@@ -90,11 +98,15 @@ namespace Pulumi.AliCloud.Emrv2.Outputs
         /// </summary>
         public readonly Outputs.ClusterNodeGroupSystemDisk SystemDisk;
         /// <summary>
-        /// Global vSwitch ids, you can also specify it in node group. **NOTE:** From version 1.236.0, `VswitchIds` can be modified.
+        /// Global vSwitch ids, you can also specify it in node group.
+        /// 
+        /// &gt; **NOTE:** From version 1.236.0, `VswitchIds` can be modified.
         /// </summary>
         public readonly ImmutableArray<string> VswitchIds;
         /// <summary>
-        /// Whether the node has a public IP address enabled. **NOTE:** From version 1.236.0, `WithPublicIp` can be modified.
+        /// Whether the node has a public IP address enabled.
+        /// 
+        /// &gt; **NOTE:** From version 1.236.0, `WithPublicIp` can be modified.
         /// </summary>
         public readonly bool? WithPublicIp;
 

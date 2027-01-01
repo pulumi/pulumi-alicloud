@@ -78,7 +78,7 @@ export class SavedQuery extends pulumi.CustomResource {
     }
 
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -134,7 +134,7 @@ export class SavedQuery extends pulumi.CustomResource {
  */
 export interface SavedQueryState {
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**

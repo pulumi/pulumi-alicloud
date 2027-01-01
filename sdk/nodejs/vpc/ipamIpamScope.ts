@@ -85,7 +85,7 @@ export class IpamIpamScope extends pulumi.CustomResource {
     }
 
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -94,7 +94,7 @@ export class IpamIpamScope extends pulumi.CustomResource {
     declare public readonly ipamId: pulumi.Output<string>;
     /**
      * The description of the IPAM's scope of action.
-     * It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+     * It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
      */
     declare public readonly ipamScopeDescription: pulumi.Output<string | undefined>;
     /**
@@ -102,14 +102,11 @@ export class IpamIpamScope extends pulumi.CustomResource {
      */
     declare public readonly ipamScopeName: pulumi.Output<string | undefined>;
     /**
-     * IPAM scope of action type:
-     * `private`.
-     *
-     * > **NOTE:**  Currently, only the role scope of the private network is supported.
+     * The IPAM scope type. Supported values:
      */
     declare public readonly ipamScopeType: pulumi.Output<string | undefined>;
     /**
-     * The region ID of the resource.
+     * (String) The region ID of the resource.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
@@ -117,7 +114,7 @@ export class IpamIpamScope extends pulumi.CustomResource {
      */
     declare public readonly resourceGroupId: pulumi.Output<string>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -172,7 +169,7 @@ export class IpamIpamScope extends pulumi.CustomResource {
  */
 export interface IpamIpamScopeState {
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -181,7 +178,7 @@ export interface IpamIpamScopeState {
     ipamId?: pulumi.Input<string | undefined>;
     /**
      * The description of the IPAM's scope of action.
-     * It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+     * It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
      */
     ipamScopeDescription?: pulumi.Input<string | undefined>;
     /**
@@ -189,14 +186,11 @@ export interface IpamIpamScopeState {
      */
     ipamScopeName?: pulumi.Input<string | undefined>;
     /**
-     * IPAM scope of action type:
-     * `private`.
-     *
-     * > **NOTE:**  Currently, only the role scope of the private network is supported.
+     * The IPAM scope type. Supported values:
      */
     ipamScopeType?: pulumi.Input<string | undefined>;
     /**
-     * The region ID of the resource.
+     * (String) The region ID of the resource.
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
@@ -204,7 +198,7 @@ export interface IpamIpamScopeState {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -223,7 +217,7 @@ export interface IpamIpamScopeArgs {
     ipamId: pulumi.Input<string>;
     /**
      * The description of the IPAM's scope of action.
-     * It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+     * It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
      */
     ipamScopeDescription?: pulumi.Input<string | undefined>;
     /**
@@ -231,10 +225,7 @@ export interface IpamIpamScopeArgs {
      */
     ipamScopeName?: pulumi.Input<string | undefined>;
     /**
-     * IPAM scope of action type:
-     * `private`.
-     *
-     * > **NOTE:**  Currently, only the role scope of the private network is supported.
+     * The IPAM scope type. Supported values:
      */
     ipamScopeType?: pulumi.Input<string | undefined>;
     /**

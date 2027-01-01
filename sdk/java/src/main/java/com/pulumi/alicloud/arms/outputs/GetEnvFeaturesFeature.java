@@ -11,12 +11,12 @@ import java.util.Objects;
 @CustomType
 public final class GetEnvFeaturesFeature {
     /**
-     * @return The language.
+     * @return (String) The language.
      * 
      */
     private String aliyunLang;
     /**
-     * @return The name of the feature.
+     * @return (String) The name of the feature.
      * 
      */
     private String envFeatureName;
@@ -26,31 +26,31 @@ public final class GetEnvFeaturesFeature {
      */
     private String environmentId;
     /**
-     * @return The version of the feature.
+     * @return (String) The version of the feature.
      * 
      */
     private String featureVersion;
     /**
-     * @return The ID of the Env Feature. It formats as `&lt;environment_id&gt;:&lt;env_feature_name&gt;`.
+     * @return (String) The ID of the Env Feature. It formats as `&lt;environment_id&gt;:&lt;env_feature_name&gt;`.
      * 
      */
     private String id;
     /**
-     * @return The status of the feature.
+     * @return (String) The status of the feature.
      * 
      */
     private String status;
 
     private GetEnvFeaturesFeature() {}
     /**
-     * @return The language.
+     * @return (String) The language.
      * 
      */
     public String aliyunLang() {
         return this.aliyunLang;
     }
     /**
-     * @return The name of the feature.
+     * @return (String) The name of the feature.
      * 
      */
     public String envFeatureName() {
@@ -64,21 +64,21 @@ public final class GetEnvFeaturesFeature {
         return this.environmentId;
     }
     /**
-     * @return The version of the feature.
+     * @return (String) The version of the feature.
      * 
      */
     public String featureVersion() {
         return this.featureVersion;
     }
     /**
-     * @return The ID of the Env Feature. It formats as `&lt;environment_id&gt;:&lt;env_feature_name&gt;`.
+     * @return (String) The ID of the Env Feature. It formats as `&lt;environment_id&gt;:&lt;env_feature_name&gt;`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The status of the feature.
+     * @return (String) The status of the feature.
      * 
      */
     public String status() {

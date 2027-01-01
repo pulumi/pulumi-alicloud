@@ -16,14 +16,14 @@ public final class GetRegionsPlainArgs extends com.pulumi.resources.InvokeArgs {
     public static final GetRegionsPlainArgs Empty = new GetRegionsPlainArgs();
 
     /**
-     * Set to true to match only the region configured in the provider. Default value: `true`.
+     * Set to true to match only the region configured in the provider. Default value: `true`. It conflicts with `regionId`.
      * 
      */
     @Import(name="current")
     private @Nullable Boolean current;
 
     /**
-     * @return Set to true to match only the region configured in the provider. Default value: `true`.
+     * @return Set to true to match only the region configured in the provider. Default value: `true`. It conflicts with `regionId`.
      * 
      */
     public Optional<Boolean> current() {
@@ -46,14 +46,14 @@ public final class GetRegionsPlainArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * You can use specified regionId to find the region and available zones information that supports ClickHouse.
+     * You can use specified `regionId` to find the region and available zones information that supports ClickHouse. It conflicts with `current`.
      * 
      */
     @Import(name="regionId")
     private @Nullable String regionId;
 
     /**
-     * @return You can use specified regionId to find the region and available zones information that supports ClickHouse.
+     * @return You can use specified `regionId` to find the region and available zones information that supports ClickHouse. It conflicts with `current`.
      * 
      */
     public Optional<String> regionId() {
@@ -87,7 +87,7 @@ public final class GetRegionsPlainArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param current Set to true to match only the region configured in the provider. Default value: `true`.
+         * @param current Set to true to match only the region configured in the provider. Default value: `true`. It conflicts with `regionId`.
          * 
          * @return builder
          * 
@@ -109,7 +109,7 @@ public final class GetRegionsPlainArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param regionId You can use specified regionId to find the region and available zones information that supports ClickHouse.
+         * @param regionId You can use specified `regionId` to find the region and available zones information that supports ClickHouse. It conflicts with `current`.
          * 
          * @return builder
          * 

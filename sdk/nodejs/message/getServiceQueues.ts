@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Message Notification Service Queues of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.188.0+.
+ * > **NOTE:** Available since v1.188.0+.
  *
  * ## Example Usage
  *
@@ -75,25 +75,25 @@ export interface GetServiceQueuesResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of Queue names.
+     * (List) A list of Queue names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     readonly pageNumber?: number;
     readonly pageSize?: number;
     /**
-     * The name of the queue.
+     * (String) The name of the queue.
      */
     readonly queueName?: string;
     /**
-     * A list of Queues. Each element contains the following attributes:
+     * A list of Queues.
      */
     readonly queues: outputs.message.GetServiceQueuesQueue[];
 }
 /**
  * This data source provides the Message Notification Service Queues of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.188.0+.
+ * > **NOTE:** Available since v1.188.0+.
  *
  * ## Example Usage
  *

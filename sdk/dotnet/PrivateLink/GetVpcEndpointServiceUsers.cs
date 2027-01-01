@@ -28,14 +28,67 @@ namespace Pulumi.AliCloud.PrivateLink
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
+        ///     var current = AliCloud.GetAccount.Invoke();
+        /// 
+        ///     var exampleVpcEndpointService = new AliCloud.PrivateLink.VpcEndpointService("example", new()
+        ///     {
+        ///         ServiceDescription = "tf-example-privatelink-users",
+        ///         ConnectBandwidth = 103,
+        ///         AutoAcceptConnection = false,
+        ///     });
+        /// 
+        ///     var exampleVpcEndpointServiceUser = new AliCloud.PrivateLink.VpcEndpointServiceUser("example", new()
+        ///     {
+        ///         ServiceId = exampleVpcEndpointService.Id,
+        ///         UserArn = $"acs:ram:*:{current.Apply(getAccountResult =&gt; getAccountResult.Id)}:*",
+        ///     });
+        /// 
         ///     var example = AliCloud.PrivateLink.GetVpcEndpointServiceUsers.Invoke(new()
         ///     {
-        ///         ServiceId = "epsrv-gw81c6vxxxxxx",
+        ///         ServiceId = exampleVpcEndpointService.Id,
+        ///         UserId = exampleVpcEndpointServiceUser.UserId,
         ///     });
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
         ///         ["firstPrivatelinkVpcEndpointServiceUserId"] = example.Apply(getVpcEndpointServiceUsersResult =&gt; getVpcEndpointServiceUsersResult.Users[0]?.Id),
+        ///     };
+        /// });
+        /// ```
+        /// 
+        /// List only the ARN-form whitelist entries of the endpoint service:
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using AliCloud = Pulumi.AliCloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var exampleVpcEndpointService = new AliCloud.PrivateLink.VpcEndpointService("example", new()
+        ///     {
+        ///         ServiceDescription = "tf-example-privatelink-user-arns",
+        ///         ConnectBandwidth = 103,
+        ///         AutoAcceptConnection = false,
+        ///     });
+        /// 
+        ///     var exampleVpcEndpointServiceUser = new AliCloud.PrivateLink.VpcEndpointServiceUser("example", new()
+        ///     {
+        ///         ServiceId = exampleVpcEndpointService.Id,
+        ///         UserArn = "*",
+        ///     });
+        /// 
+        ///     var example = AliCloud.PrivateLink.GetVpcEndpointServiceUsers.Invoke(new()
+        ///     {
+        ///         ServiceId = exampleVpcEndpointService.Id,
+        ///         UserArn = exampleVpcEndpointServiceUser.UserArn,
+        ///         UserListType = "UserARNs",
+        ///     });
+        /// 
+        ///     return new Dictionary&lt;string, object?&gt;
+        ///     {
+        ///         ["firstPrivatelinkVpcEndpointServiceUserArn"] = example.Apply(getVpcEndpointServiceUsersResult =&gt; getVpcEndpointServiceUsersResult.Users[0]?.UserArn),
         ///     };
         /// });
         /// ```
@@ -60,14 +113,67 @@ namespace Pulumi.AliCloud.PrivateLink
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
+        ///     var current = AliCloud.GetAccount.Invoke();
+        /// 
+        ///     var exampleVpcEndpointService = new AliCloud.PrivateLink.VpcEndpointService("example", new()
+        ///     {
+        ///         ServiceDescription = "tf-example-privatelink-users",
+        ///         ConnectBandwidth = 103,
+        ///         AutoAcceptConnection = false,
+        ///     });
+        /// 
+        ///     var exampleVpcEndpointServiceUser = new AliCloud.PrivateLink.VpcEndpointServiceUser("example", new()
+        ///     {
+        ///         ServiceId = exampleVpcEndpointService.Id,
+        ///         UserArn = $"acs:ram:*:{current.Apply(getAccountResult =&gt; getAccountResult.Id)}:*",
+        ///     });
+        /// 
         ///     var example = AliCloud.PrivateLink.GetVpcEndpointServiceUsers.Invoke(new()
         ///     {
-        ///         ServiceId = "epsrv-gw81c6vxxxxxx",
+        ///         ServiceId = exampleVpcEndpointService.Id,
+        ///         UserId = exampleVpcEndpointServiceUser.UserId,
         ///     });
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
         ///         ["firstPrivatelinkVpcEndpointServiceUserId"] = example.Apply(getVpcEndpointServiceUsersResult =&gt; getVpcEndpointServiceUsersResult.Users[0]?.Id),
+        ///     };
+        /// });
+        /// ```
+        /// 
+        /// List only the ARN-form whitelist entries of the endpoint service:
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using AliCloud = Pulumi.AliCloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var exampleVpcEndpointService = new AliCloud.PrivateLink.VpcEndpointService("example", new()
+        ///     {
+        ///         ServiceDescription = "tf-example-privatelink-user-arns",
+        ///         ConnectBandwidth = 103,
+        ///         AutoAcceptConnection = false,
+        ///     });
+        /// 
+        ///     var exampleVpcEndpointServiceUser = new AliCloud.PrivateLink.VpcEndpointServiceUser("example", new()
+        ///     {
+        ///         ServiceId = exampleVpcEndpointService.Id,
+        ///         UserArn = "*",
+        ///     });
+        /// 
+        ///     var example = AliCloud.PrivateLink.GetVpcEndpointServiceUsers.Invoke(new()
+        ///     {
+        ///         ServiceId = exampleVpcEndpointService.Id,
+        ///         UserArn = exampleVpcEndpointServiceUser.UserArn,
+        ///         UserListType = "UserARNs",
+        ///     });
+        /// 
+        ///     return new Dictionary&lt;string, object?&gt;
+        ///     {
+        ///         ["firstPrivatelinkVpcEndpointServiceUserArn"] = example.Apply(getVpcEndpointServiceUsersResult =&gt; getVpcEndpointServiceUsersResult.Users[0]?.UserArn),
         ///     };
         /// });
         /// ```
@@ -92,14 +198,67 @@ namespace Pulumi.AliCloud.PrivateLink
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
+        ///     var current = AliCloud.GetAccount.Invoke();
+        /// 
+        ///     var exampleVpcEndpointService = new AliCloud.PrivateLink.VpcEndpointService("example", new()
+        ///     {
+        ///         ServiceDescription = "tf-example-privatelink-users",
+        ///         ConnectBandwidth = 103,
+        ///         AutoAcceptConnection = false,
+        ///     });
+        /// 
+        ///     var exampleVpcEndpointServiceUser = new AliCloud.PrivateLink.VpcEndpointServiceUser("example", new()
+        ///     {
+        ///         ServiceId = exampleVpcEndpointService.Id,
+        ///         UserArn = $"acs:ram:*:{current.Apply(getAccountResult =&gt; getAccountResult.Id)}:*",
+        ///     });
+        /// 
         ///     var example = AliCloud.PrivateLink.GetVpcEndpointServiceUsers.Invoke(new()
         ///     {
-        ///         ServiceId = "epsrv-gw81c6vxxxxxx",
+        ///         ServiceId = exampleVpcEndpointService.Id,
+        ///         UserId = exampleVpcEndpointServiceUser.UserId,
         ///     });
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
         ///         ["firstPrivatelinkVpcEndpointServiceUserId"] = example.Apply(getVpcEndpointServiceUsersResult =&gt; getVpcEndpointServiceUsersResult.Users[0]?.Id),
+        ///     };
+        /// });
+        /// ```
+        /// 
+        /// List only the ARN-form whitelist entries of the endpoint service:
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using AliCloud = Pulumi.AliCloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var exampleVpcEndpointService = new AliCloud.PrivateLink.VpcEndpointService("example", new()
+        ///     {
+        ///         ServiceDescription = "tf-example-privatelink-user-arns",
+        ///         ConnectBandwidth = 103,
+        ///         AutoAcceptConnection = false,
+        ///     });
+        /// 
+        ///     var exampleVpcEndpointServiceUser = new AliCloud.PrivateLink.VpcEndpointServiceUser("example", new()
+        ///     {
+        ///         ServiceId = exampleVpcEndpointService.Id,
+        ///         UserArn = "*",
+        ///     });
+        /// 
+        ///     var example = AliCloud.PrivateLink.GetVpcEndpointServiceUsers.Invoke(new()
+        ///     {
+        ///         ServiceId = exampleVpcEndpointService.Id,
+        ///         UserArn = exampleVpcEndpointServiceUser.UserArn,
+        ///         UserListType = "UserARNs",
+        ///     });
+        /// 
+        ///     return new Dictionary&lt;string, object?&gt;
+        ///     {
+        ///         ["firstPrivatelinkVpcEndpointServiceUserArn"] = example.Apply(getVpcEndpointServiceUsersResult =&gt; getVpcEndpointServiceUsersResult.Users[0]?.UserArn),
         ///     };
         /// });
         /// ```
@@ -124,10 +283,22 @@ namespace Pulumi.AliCloud.PrivateLink
         public string ServiceId { get; set; } = null!;
 
         /// <summary>
+        /// The whitelist in the format of ARN, such as `acs:ram:*:&lt;account_id&gt;:*` or `*`.
+        /// </summary>
+        [Input("userArn")]
+        public string? UserArn { get; set; }
+
+        /// <summary>
         /// The Id of Ram User.
         /// </summary>
         [Input("userId")]
         public string? UserId { get; set; }
+
+        /// <summary>
+        /// The view of the whitelist to query. Valid values: `Users` and `UserARNs`. When unset, both views are queried and the results are merged by `UserId`.
+        /// </summary>
+        [Input("userListType")]
+        public string? UserListType { get; set; }
 
         public GetVpcEndpointServiceUsersArgs()
         {
@@ -150,10 +321,22 @@ namespace Pulumi.AliCloud.PrivateLink
         public Input<string> ServiceId { get; set; } = null!;
 
         /// <summary>
+        /// The whitelist in the format of ARN, such as `acs:ram:*:&lt;account_id&gt;:*` or `*`.
+        /// </summary>
+        [Input("userArn")]
+        public Input<string>? UserArn { get; set; }
+
+        /// <summary>
         /// The Id of Ram User.
         /// </summary>
         [Input("userId")]
         public Input<string>? UserId { get; set; }
+
+        /// <summary>
+        /// The view of the whitelist to query. Valid values: `Users` and `UserARNs`. When unset, both views are queried and the results are merged by `UserId`.
+        /// </summary>
+        [Input("userListType")]
+        public Input<string>? UserListType { get; set; }
 
         public GetVpcEndpointServiceUsersInvokeArgs()
         {
@@ -170,17 +353,22 @@ namespace Pulumi.AliCloud.PrivateLink
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Vpc Endpoint Service User IDs.
+        /// (List) A list of Vpc Endpoint Service User IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? OutputFile;
         public readonly string ServiceId;
         /// <summary>
-        /// The Id of Ram User.
+        /// (String) The whitelist entry in the format of ARN. Entries added by `UserId` are projected to their account-level ARN `acs:ram:*:&lt;user_id&gt;:*`.
+        /// </summary>
+        public readonly string? UserArn;
+        /// <summary>
+        /// (String) The Id of Ram User. Empty for pure ARN entries such as `*`.
         /// </summary>
         public readonly string? UserId;
+        public readonly string? UserListType;
         /// <summary>
-        /// A list of Privatelink Vpc Endpoint Service Users. Each element contains the following attributes:
+        /// A list of Privatelink Vpc Endpoint Service Users.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetVpcEndpointServiceUsersUserResult> Users;
 
@@ -194,7 +382,11 @@ namespace Pulumi.AliCloud.PrivateLink
 
             string serviceId,
 
+            string? userArn,
+
             string? userId,
+
+            string? userListType,
 
             ImmutableArray<Outputs.GetVpcEndpointServiceUsersUserResult> users)
         {
@@ -202,7 +394,9 @@ namespace Pulumi.AliCloud.PrivateLink
             Ids = ids;
             OutputFile = outputFile;
             ServiceId = serviceId;
+            UserArn = userArn;
             UserId = userId;
+            UserListType = userListType;
             Users = users;
         }
     }

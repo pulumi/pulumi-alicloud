@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.ActionTrail.Outputs
     public sealed class GetHistoryDeliveryJobsJobJobStatusResult
     {
         /// <summary>
-        /// The region of the delivery job.
+        /// (String) The region of the delivery job.
         /// </summary>
         public readonly string Region;
         /// <summary>

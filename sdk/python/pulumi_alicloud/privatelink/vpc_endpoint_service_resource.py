@@ -22,6 +22,7 @@ class VpcEndpointServiceResourceInitArgs:
                  resource_id: pulumi.Input[_builtins.str],
                  resource_type: pulumi.Input[_builtins.str],
                  service_id: pulumi.Input[_builtins.str],
+                 auto_allocated_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  dry_run: pulumi.Input[Optional[_builtins.bool]] = None,
                  zone_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
@@ -30,12 +31,15 @@ class VpcEndpointServiceResourceInitArgs:
         :param pulumi.Input[_builtins.str] resource_id: The service resource ID.
         :param pulumi.Input[_builtins.str] resource_type: Service resource type, value:
         :param pulumi.Input[_builtins.str] service_id: The endpoint service ID.
+        :param pulumi.Input[_builtins.bool] auto_allocated_enabled: Specifies whether the service resource is automatically allocated. A zone must keep at least one automatically allocated service resource: disabling or detaching the last one while other service resources remain in the zone is rejected, so when several service resources in one zone are removed, keep the automatically allocated one for last. Removing this argument keeps the current server-side value unchanged. Valid values:
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to perform only a dry run, without performing the actual request. Valid values:
         :param pulumi.Input[_builtins.str] zone_id: The ID of the zone to which the service resource belongs. (valid when the resource type is nlb/alb).
         """
         pulumi.set(__self__, "resource_id", resource_id)
         pulumi.set(__self__, "resource_type", resource_type)
         pulumi.set(__self__, "service_id", service_id)
+        if auto_allocated_enabled is not None:
+            pulumi.set(__self__, "auto_allocated_enabled", auto_allocated_enabled)
         if dry_run is not None:
             pulumi.set(__self__, "dry_run", dry_run)
         if zone_id is not None:
@@ -78,6 +82,18 @@ class VpcEndpointServiceResourceInitArgs:
         pulumi.set(self, "service_id", value)
 
     @_builtins.property
+    @pulumi.getter(name="autoAllocatedEnabled")
+    def auto_allocated_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Specifies whether the service resource is automatically allocated. A zone must keep at least one automatically allocated service resource: disabling or detaching the last one while other service resources remain in the zone is rejected, so when several service resources in one zone are removed, keep the automatically allocated one for last. Removing this argument keeps the current server-side value unchanged. Valid values:
+        """
+        return pulumi.get(self, "auto_allocated_enabled")
+
+    @auto_allocated_enabled.setter
+    def auto_allocated_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "auto_allocated_enabled", value)
+
+    @_builtins.property
     @pulumi.getter(name="dryRun")
     def dry_run(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
@@ -105,34 +121,74 @@ class VpcEndpointServiceResourceInitArgs:
 @pulumi.input_type
 class _VpcEndpointServiceResourceState:
     def __init__(__self__, *,
+                 auto_allocated_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  dry_run: pulumi.Input[Optional[_builtins.bool]] = None,
+                 ip: pulumi.Input[Optional[_builtins.str]] = None,
                  region_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 related_deprecated_endpoint_count: pulumi.Input[Optional[_builtins.int]] = None,
+                 related_endpoint_count: pulumi.Input[Optional[_builtins.int]] = None,
                  resource_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 resource_support_ipv6: pulumi.Input[Optional[_builtins.bool]] = None,
                  resource_type: pulumi.Input[Optional[_builtins.str]] = None,
                  service_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 vswitch_id: pulumi.Input[Optional[_builtins.str]] = None,
                  zone_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering VpcEndpointServiceResource resources.
 
+        :param pulumi.Input[_builtins.bool] auto_allocated_enabled: Specifies whether the service resource is automatically allocated. A zone must keep at least one automatically allocated service resource: disabling or detaching the last one while other service resources remain in the zone is rejected, so when several service resources in one zone are removed, keep the automatically allocated one for last. Removing this argument keeps the current server-side value unchanged. Valid values:
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to perform only a dry run, without performing the actual request. Valid values:
-        :param pulumi.Input[_builtins.str] region_id: (Available since v1.235.0) The ID of the region where the service resource is deployed.
+        :param pulumi.Input[_builtins.str] ip: (String, Available since 待发布) The IP address of the service resource.
+        :param pulumi.Input[_builtins.str] region_id: (String, Available since v1.235.0) The ID of the region where the service resource is deployed.
+        :param pulumi.Input[_builtins.int] related_deprecated_endpoint_count: (Int, Available since 待发布) The number of endpoint connections, in a smooth migration, that are associated with the replaced service resource.
+        :param pulumi.Input[_builtins.int] related_endpoint_count: (Int, Available since 待发布) The number of endpoint connections associated with the service resource.
         :param pulumi.Input[_builtins.str] resource_id: The service resource ID.
+        :param pulumi.Input[_builtins.bool] resource_support_ipv6: (Bool, Available since 待发布) Whether the endpoint service supports IPv6.
         :param pulumi.Input[_builtins.str] resource_type: Service resource type, value:
         :param pulumi.Input[_builtins.str] service_id: The endpoint service ID.
+        :param pulumi.Input[_builtins.str] vpc_id: (String, Available since 待发布) The ID of the VPC to which the service resource belongs.
+        :param pulumi.Input[_builtins.str] vswitch_id: (String, Available since 待发布) The ID of the vSwitch to which the service resource belongs.
         :param pulumi.Input[_builtins.str] zone_id: The ID of the zone to which the service resource belongs. (valid when the resource type is nlb/alb).
         """
+        if auto_allocated_enabled is not None:
+            pulumi.set(__self__, "auto_allocated_enabled", auto_allocated_enabled)
         if dry_run is not None:
             pulumi.set(__self__, "dry_run", dry_run)
+        if ip is not None:
+            pulumi.set(__self__, "ip", ip)
         if region_id is not None:
             pulumi.set(__self__, "region_id", region_id)
+        if related_deprecated_endpoint_count is not None:
+            pulumi.set(__self__, "related_deprecated_endpoint_count", related_deprecated_endpoint_count)
+        if related_endpoint_count is not None:
+            pulumi.set(__self__, "related_endpoint_count", related_endpoint_count)
         if resource_id is not None:
             pulumi.set(__self__, "resource_id", resource_id)
+        if resource_support_ipv6 is not None:
+            pulumi.set(__self__, "resource_support_ipv6", resource_support_ipv6)
         if resource_type is not None:
             pulumi.set(__self__, "resource_type", resource_type)
         if service_id is not None:
             pulumi.set(__self__, "service_id", service_id)
+        if vpc_id is not None:
+            pulumi.set(__self__, "vpc_id", vpc_id)
+        if vswitch_id is not None:
+            pulumi.set(__self__, "vswitch_id", vswitch_id)
         if zone_id is not None:
             pulumi.set(__self__, "zone_id", zone_id)
+
+    @_builtins.property
+    @pulumi.getter(name="autoAllocatedEnabled")
+    def auto_allocated_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Specifies whether the service resource is automatically allocated. A zone must keep at least one automatically allocated service resource: disabling or detaching the last one while other service resources remain in the zone is rejected, so when several service resources in one zone are removed, keep the automatically allocated one for last. Removing this argument keeps the current server-side value unchanged. Valid values:
+        """
+        return pulumi.get(self, "auto_allocated_enabled")
+
+    @auto_allocated_enabled.setter
+    def auto_allocated_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "auto_allocated_enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="dryRun")
@@ -147,16 +203,52 @@ class _VpcEndpointServiceResourceState:
         pulumi.set(self, "dry_run", value)
 
     @_builtins.property
+    @pulumi.getter
+    def ip(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (String, Available since 待发布) The IP address of the service resource.
+        """
+        return pulumi.get(self, "ip")
+
+    @ip.setter
+    def ip(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "ip", value)
+
+    @_builtins.property
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.235.0) The ID of the region where the service resource is deployed.
+        (String, Available since v1.235.0) The ID of the region where the service resource is deployed.
         """
         return pulumi.get(self, "region_id")
 
     @region_id.setter
     def region_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "region_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="relatedDeprecatedEndpointCount")
+    def related_deprecated_endpoint_count(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        (Int, Available since 待发布) The number of endpoint connections, in a smooth migration, that are associated with the replaced service resource.
+        """
+        return pulumi.get(self, "related_deprecated_endpoint_count")
+
+    @related_deprecated_endpoint_count.setter
+    def related_deprecated_endpoint_count(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "related_deprecated_endpoint_count", value)
+
+    @_builtins.property
+    @pulumi.getter(name="relatedEndpointCount")
+    def related_endpoint_count(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        (Int, Available since 待发布) The number of endpoint connections associated with the service resource.
+        """
+        return pulumi.get(self, "related_endpoint_count")
+
+    @related_endpoint_count.setter
+    def related_endpoint_count(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "related_endpoint_count", value)
 
     @_builtins.property
     @pulumi.getter(name="resourceId")
@@ -169,6 +261,18 @@ class _VpcEndpointServiceResourceState:
     @resource_id.setter
     def resource_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "resource_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="resourceSupportIpv6")
+    def resource_support_ipv6(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        (Bool, Available since 待发布) Whether the endpoint service supports IPv6.
+        """
+        return pulumi.get(self, "resource_support_ipv6")
+
+    @resource_support_ipv6.setter
+    def resource_support_ipv6(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "resource_support_ipv6", value)
 
     @_builtins.property
     @pulumi.getter(name="resourceType")
@@ -195,6 +299,30 @@ class _VpcEndpointServiceResourceState:
         pulumi.set(self, "service_id", value)
 
     @_builtins.property
+    @pulumi.getter(name="vpcId")
+    def vpc_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (String, Available since 待发布) The ID of the VPC to which the service resource belongs.
+        """
+        return pulumi.get(self, "vpc_id")
+
+    @vpc_id.setter
+    def vpc_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "vpc_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="vswitchId")
+    def vswitch_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (String, Available since 待发布) The ID of the vSwitch to which the service resource belongs.
+        """
+        return pulumi.get(self, "vswitch_id")
+
+    @vswitch_id.setter
+    def vswitch_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "vswitch_id", value)
+
+    @_builtins.property
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -213,6 +341,7 @@ class VpcEndpointServiceResource(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 auto_allocated_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  dry_run: pulumi.Input[Optional[_builtins.bool]] = None,
                  resource_id: pulumi.Input[Optional[_builtins.str]] = None,
                  resource_type: pulumi.Input[Optional[_builtins.str]] = None,
@@ -260,7 +389,8 @@ class VpcEndpointServiceResource(pulumi.CustomResource):
             load_balancer_name=name,
             vswitch_id=example_switch.id,
             load_balancer_spec="slb.s2.small",
-            address_type="intranet")
+            address_type="intranet",
+            delete_protection="on")
         example_vpc_endpoint = alicloud.privatelink.VpcEndpoint("example",
             service_id=example_vpc_endpoint_service.id,
             security_group_ids=[example_security_group.id],
@@ -269,7 +399,8 @@ class VpcEndpointServiceResource(pulumi.CustomResource):
         example_vpc_endpoint_service_resource = alicloud.privatelink.VpcEndpointServiceResource("example",
             service_id=example_vpc_endpoint_service.id,
             resource_id=example_application_load_balancer.id,
-            resource_type="slb")
+            resource_type="slb",
+            auto_allocated_enabled=True)
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -285,6 +416,7 @@ class VpcEndpointServiceResource(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[_builtins.bool] auto_allocated_enabled: Specifies whether the service resource is automatically allocated. A zone must keep at least one automatically allocated service resource: disabling or detaching the last one while other service resources remain in the zone is rejected, so when several service resources in one zone are removed, keep the automatically allocated one for last. Removing this argument keeps the current server-side value unchanged. Valid values:
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to perform only a dry run, without performing the actual request. Valid values:
         :param pulumi.Input[_builtins.str] resource_id: The service resource ID.
         :param pulumi.Input[_builtins.str] resource_type: Service resource type, value:
@@ -338,7 +470,8 @@ class VpcEndpointServiceResource(pulumi.CustomResource):
             load_balancer_name=name,
             vswitch_id=example_switch.id,
             load_balancer_spec="slb.s2.small",
-            address_type="intranet")
+            address_type="intranet",
+            delete_protection="on")
         example_vpc_endpoint = alicloud.privatelink.VpcEndpoint("example",
             service_id=example_vpc_endpoint_service.id,
             security_group_ids=[example_security_group.id],
@@ -347,7 +480,8 @@ class VpcEndpointServiceResource(pulumi.CustomResource):
         example_vpc_endpoint_service_resource = alicloud.privatelink.VpcEndpointServiceResource("example",
             service_id=example_vpc_endpoint_service.id,
             resource_id=example_application_load_balancer.id,
-            resource_type="slb")
+            resource_type="slb",
+            auto_allocated_enabled=True)
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -376,6 +510,7 @@ class VpcEndpointServiceResource(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 auto_allocated_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  dry_run: pulumi.Input[Optional[_builtins.bool]] = None,
                  resource_id: pulumi.Input[Optional[_builtins.str]] = None,
                  resource_type: pulumi.Input[Optional[_builtins.str]] = None,
@@ -390,6 +525,7 @@ class VpcEndpointServiceResource(pulumi.CustomResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = VpcEndpointServiceResourceInitArgs.__new__(VpcEndpointServiceResourceInitArgs)
 
+            __props__.__dict__["auto_allocated_enabled"] = auto_allocated_enabled
             __props__.__dict__["dry_run"] = dry_run
             if resource_id is None and not opts.urn:
                 raise TypeError("Missing required property 'resource_id'")
@@ -401,7 +537,13 @@ class VpcEndpointServiceResource(pulumi.CustomResource):
                 raise TypeError("Missing required property 'service_id'")
             __props__.__dict__["service_id"] = service_id
             __props__.__dict__["zone_id"] = zone_id
+            __props__.__dict__["ip"] = None
             __props__.__dict__["region_id"] = None
+            __props__.__dict__["related_deprecated_endpoint_count"] = None
+            __props__.__dict__["related_endpoint_count"] = None
+            __props__.__dict__["resource_support_ipv6"] = None
+            __props__.__dict__["vpc_id"] = None
+            __props__.__dict__["vswitch_id"] = None
         super(VpcEndpointServiceResource, __self__).__init__(
             'alicloud:privatelink/vpcEndpointServiceResource:VpcEndpointServiceResource',
             resource_name,
@@ -412,11 +554,18 @@ class VpcEndpointServiceResource(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            auto_allocated_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             dry_run: pulumi.Input[Optional[_builtins.bool]] = None,
+            ip: pulumi.Input[Optional[_builtins.str]] = None,
             region_id: pulumi.Input[Optional[_builtins.str]] = None,
+            related_deprecated_endpoint_count: pulumi.Input[Optional[_builtins.int]] = None,
+            related_endpoint_count: pulumi.Input[Optional[_builtins.int]] = None,
             resource_id: pulumi.Input[Optional[_builtins.str]] = None,
+            resource_support_ipv6: pulumi.Input[Optional[_builtins.bool]] = None,
             resource_type: pulumi.Input[Optional[_builtins.str]] = None,
             service_id: pulumi.Input[Optional[_builtins.str]] = None,
+            vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
+            vswitch_id: pulumi.Input[Optional[_builtins.str]] = None,
             zone_id: pulumi.Input[Optional[_builtins.str]] = None) -> 'VpcEndpointServiceResource':
         """
         Get an existing VpcEndpointServiceResource resource's state with the given name, id, and optional extra
@@ -425,42 +574,78 @@ class VpcEndpointServiceResource(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[_builtins.bool] auto_allocated_enabled: Specifies whether the service resource is automatically allocated. A zone must keep at least one automatically allocated service resource: disabling or detaching the last one while other service resources remain in the zone is rejected, so when several service resources in one zone are removed, keep the automatically allocated one for last. Removing this argument keeps the current server-side value unchanged. Valid values:
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to perform only a dry run, without performing the actual request. Valid values:
-        :param pulumi.Input[_builtins.str] region_id: (Available since v1.235.0) The ID of the region where the service resource is deployed.
+        :param pulumi.Input[_builtins.str] ip: (String, Available since 待发布) The IP address of the service resource.
+        :param pulumi.Input[_builtins.str] region_id: (String, Available since v1.235.0) The ID of the region where the service resource is deployed.
+        :param pulumi.Input[_builtins.int] related_deprecated_endpoint_count: (Int, Available since 待发布) The number of endpoint connections, in a smooth migration, that are associated with the replaced service resource.
+        :param pulumi.Input[_builtins.int] related_endpoint_count: (Int, Available since 待发布) The number of endpoint connections associated with the service resource.
         :param pulumi.Input[_builtins.str] resource_id: The service resource ID.
+        :param pulumi.Input[_builtins.bool] resource_support_ipv6: (Bool, Available since 待发布) Whether the endpoint service supports IPv6.
         :param pulumi.Input[_builtins.str] resource_type: Service resource type, value:
         :param pulumi.Input[_builtins.str] service_id: The endpoint service ID.
+        :param pulumi.Input[_builtins.str] vpc_id: (String, Available since 待发布) The ID of the VPC to which the service resource belongs.
+        :param pulumi.Input[_builtins.str] vswitch_id: (String, Available since 待发布) The ID of the vSwitch to which the service resource belongs.
         :param pulumi.Input[_builtins.str] zone_id: The ID of the zone to which the service resource belongs. (valid when the resource type is nlb/alb).
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
         __props__ = _VpcEndpointServiceResourceState.__new__(_VpcEndpointServiceResourceState)
 
+        __props__.__dict__["auto_allocated_enabled"] = auto_allocated_enabled
         __props__.__dict__["dry_run"] = dry_run
+        __props__.__dict__["ip"] = ip
         __props__.__dict__["region_id"] = region_id
+        __props__.__dict__["related_deprecated_endpoint_count"] = related_deprecated_endpoint_count
+        __props__.__dict__["related_endpoint_count"] = related_endpoint_count
         __props__.__dict__["resource_id"] = resource_id
+        __props__.__dict__["resource_support_ipv6"] = resource_support_ipv6
         __props__.__dict__["resource_type"] = resource_type
         __props__.__dict__["service_id"] = service_id
+        __props__.__dict__["vpc_id"] = vpc_id
+        __props__.__dict__["vswitch_id"] = vswitch_id
         __props__.__dict__["zone_id"] = zone_id
         return VpcEndpointServiceResource(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            auto_allocated_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             dry_run: pulumi.Input[Optional[_builtins.bool]] = None,
+            ip: pulumi.Input[Optional[_builtins.str]] = None,
             region_id: pulumi.Input[Optional[_builtins.str]] = None,
+            related_deprecated_endpoint_count: pulumi.Input[Optional[_builtins.int]] = None,
+            related_endpoint_count: pulumi.Input[Optional[_builtins.int]] = None,
             resource_id: pulumi.Input[Optional[_builtins.str]] = None,
+            resource_support_ipv6: pulumi.Input[Optional[_builtins.bool]] = None,
             resource_type: pulumi.Input[Optional[_builtins.str]] = None,
             service_id: pulumi.Input[Optional[_builtins.str]] = None,
+            vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
+            vswitch_id: pulumi.Input[Optional[_builtins.str]] = None,
             zone_id: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
+        __props__["autoAllocatedEnabled"] = auto_allocated_enabled
         __props__["dryRun"] = dry_run
+        __props__["ip"] = ip
         __props__["regionId"] = region_id
+        __props__["relatedDeprecatedEndpointCount"] = related_deprecated_endpoint_count
+        __props__["relatedEndpointCount"] = related_endpoint_count
         __props__["resourceId"] = resource_id
+        __props__["resourceSupportIpv6"] = resource_support_ipv6
         __props__["resourceType"] = resource_type
         __props__["serviceId"] = service_id
+        __props__["vpcId"] = vpc_id
+        __props__["vswitchId"] = vswitch_id
         __props__["zoneId"] = zone_id
         return pulumi.runtime.exists_resource(None, 'alicloud:privatelink/vpcEndpointServiceResource:VpcEndpointServiceResource', id, __props__, opts or pulumi.ResourceOptions())
+
+    @_builtins.property
+    @pulumi.getter(name="autoAllocatedEnabled")
+    def auto_allocated_enabled(self) -> pulumi.Output[_builtins.bool]:
+        """
+        Specifies whether the service resource is automatically allocated. A zone must keep at least one automatically allocated service resource: disabling or detaching the last one while other service resources remain in the zone is rejected, so when several service resources in one zone are removed, keep the automatically allocated one for last. Removing this argument keeps the current server-side value unchanged. Valid values:
+        """
+        return pulumi.get(self, "auto_allocated_enabled")
 
     @_builtins.property
     @pulumi.getter(name="dryRun")
@@ -471,12 +656,36 @@ class VpcEndpointServiceResource(pulumi.CustomResource):
         return pulumi.get(self, "dry_run")
 
     @_builtins.property
+    @pulumi.getter
+    def ip(self) -> pulumi.Output[_builtins.str]:
+        """
+        (String, Available since 待发布) The IP address of the service resource.
+        """
+        return pulumi.get(self, "ip")
+
+    @_builtins.property
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.235.0) The ID of the region where the service resource is deployed.
+        (String, Available since v1.235.0) The ID of the region where the service resource is deployed.
         """
         return pulumi.get(self, "region_id")
+
+    @_builtins.property
+    @pulumi.getter(name="relatedDeprecatedEndpointCount")
+    def related_deprecated_endpoint_count(self) -> pulumi.Output[_builtins.int]:
+        """
+        (Int, Available since 待发布) The number of endpoint connections, in a smooth migration, that are associated with the replaced service resource.
+        """
+        return pulumi.get(self, "related_deprecated_endpoint_count")
+
+    @_builtins.property
+    @pulumi.getter(name="relatedEndpointCount")
+    def related_endpoint_count(self) -> pulumi.Output[_builtins.int]:
+        """
+        (Int, Available since 待发布) The number of endpoint connections associated with the service resource.
+        """
+        return pulumi.get(self, "related_endpoint_count")
 
     @_builtins.property
     @pulumi.getter(name="resourceId")
@@ -485,6 +694,14 @@ class VpcEndpointServiceResource(pulumi.CustomResource):
         The service resource ID.
         """
         return pulumi.get(self, "resource_id")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceSupportIpv6")
+    def resource_support_ipv6(self) -> pulumi.Output[_builtins.bool]:
+        """
+        (Bool, Available since 待发布) Whether the endpoint service supports IPv6.
+        """
+        return pulumi.get(self, "resource_support_ipv6")
 
     @_builtins.property
     @pulumi.getter(name="resourceType")
@@ -501,6 +718,22 @@ class VpcEndpointServiceResource(pulumi.CustomResource):
         The endpoint service ID.
         """
         return pulumi.get(self, "service_id")
+
+    @_builtins.property
+    @pulumi.getter(name="vpcId")
+    def vpc_id(self) -> pulumi.Output[_builtins.str]:
+        """
+        (String, Available since 待发布) The ID of the VPC to which the service resource belongs.
+        """
+        return pulumi.get(self, "vpc_id")
+
+    @_builtins.property
+    @pulumi.getter(name="vswitchId")
+    def vswitch_id(self) -> pulumi.Output[_builtins.str]:
+        """
+        (String, Available since 待发布) The ID of the vSwitch to which the service resource belongs.
+        """
+        return pulumi.get(self, "vswitch_id")
 
     @_builtins.property
     @pulumi.getter(name="zoneId")

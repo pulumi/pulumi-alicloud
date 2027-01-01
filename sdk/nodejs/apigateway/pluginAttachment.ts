@@ -82,6 +82,14 @@ import * as utilities from "../utilities";
  * ```
  *
  * 📚 Need more examples? VIEW MORE EXAMPLES
+ *
+ * ## Import
+ *
+ * Api Gateway Plugin Attachment can be imported using the id, e.g.
+ *
+ * ```sh
+ * $ pulumi import alicloud:apigateway/pluginAttachment:PluginAttachment example <id>
+ * ```
  */
 export class PluginAttachment extends pulumi.CustomResource {
     /**
@@ -123,7 +131,7 @@ export class PluginAttachment extends pulumi.CustomResource {
     }
 
     /**
-     * The apiId that plugin attaches to.
+     * The `apiId` that plugin attaches to.
      */
     declare public readonly apiId: pulumi.Output<string>;
     /**
@@ -135,7 +143,7 @@ export class PluginAttachment extends pulumi.CustomResource {
      */
     declare public readonly pluginId: pulumi.Output<string>;
     /**
-     * Stage that the plugin attaches to.
+     * Stage that the plugin attaches to. Valid values: `PRE`, `RELEASE`, `TEST`.
      */
     declare public readonly stageName: pulumi.Output<string>;
 
@@ -185,7 +193,7 @@ export class PluginAttachment extends pulumi.CustomResource {
  */
 export interface PluginAttachmentState {
     /**
-     * The apiId that plugin attaches to.
+     * The `apiId` that plugin attaches to.
      */
     apiId?: pulumi.Input<string | undefined>;
     /**
@@ -197,7 +205,7 @@ export interface PluginAttachmentState {
      */
     pluginId?: pulumi.Input<string | undefined>;
     /**
-     * Stage that the plugin attaches to.
+     * Stage that the plugin attaches to. Valid values: `PRE`, `RELEASE`, `TEST`.
      */
     stageName?: pulumi.Input<string | undefined>;
 }
@@ -207,7 +215,7 @@ export interface PluginAttachmentState {
  */
 export interface PluginAttachmentArgs {
     /**
-     * The apiId that plugin attaches to.
+     * The `apiId` that plugin attaches to.
      */
     apiId: pulumi.Input<string>;
     /**
@@ -219,7 +227,7 @@ export interface PluginAttachmentArgs {
      */
     pluginId: pulumi.Input<string>;
     /**
-     * Stage that the plugin attaches to.
+     * Stage that the plugin attaches to. Valid values: `PRE`, `RELEASE`, `TEST`.
      */
     stageName: pulumi.Input<string>;
 }

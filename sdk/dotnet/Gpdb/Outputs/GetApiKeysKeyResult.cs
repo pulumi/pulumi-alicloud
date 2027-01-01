@@ -14,27 +14,27 @@ namespace Pulumi.AliCloud.Gpdb.Outputs
     public sealed class GetApiKeysKeyResult
     {
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The description of the API key.
+        /// (String) The description of the API key.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of the resource supplied above.
+        /// (String) The ID of the resource supplied above.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ID of the API key.
+        /// (String) The ID of the API key.
         /// </summary>
         public readonly string KeyId;
         /// <summary>
-        /// The name of the API key.
+        /// (String) The name of the API key.
         /// </summary>
         public readonly string KeyName;
         /// <summary>
-        /// The prefix of the API key.
+        /// (String) The prefix of the API key.
         /// </summary>
         public readonly string KeyPrefix;
 

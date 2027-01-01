@@ -15,14 +15,14 @@ public final class SuspendProcessArgs extends com.pulumi.resources.ResourceArgs 
     public static final SuspendProcessArgs Empty = new SuspendProcessArgs();
 
     /**
-     * Activity type N that you want to suspend. Valid values are: `SCALE_OUT`,`SCALE_IN`,`HealthCheck`,`AlarmNotification` and `ScheduledAction`.
+     * Activity type N that you want to suspend. Valid values are: `ScaleOut`,`ScaleIn`,`HealthCheck`,`AlarmNotification` and `ScheduledAction`.
      * 
      */
     @Import(name="process", required=true)
     private Output<String> process;
 
     /**
-     * @return Activity type N that you want to suspend. Valid values are: `SCALE_OUT`,`SCALE_IN`,`HealthCheck`,`AlarmNotification` and `ScheduledAction`.
+     * @return Activity type N that you want to suspend. Valid values are: `ScaleOut`,`ScaleIn`,`HealthCheck`,`AlarmNotification` and `ScheduledAction`.
      * 
      */
     public Output<String> process() {
@@ -70,7 +70,7 @@ public final class SuspendProcessArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param process Activity type N that you want to suspend. Valid values are: `SCALE_OUT`,`SCALE_IN`,`HealthCheck`,`AlarmNotification` and `ScheduledAction`.
+         * @param process Activity type N that you want to suspend. Valid values are: `ScaleOut`,`ScaleIn`,`HealthCheck`,`AlarmNotification` and `ScheduledAction`.
          * 
          * @return builder
          * 
@@ -81,7 +81,7 @@ public final class SuspendProcessArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param process Activity type N that you want to suspend. Valid values are: `SCALE_OUT`,`SCALE_IN`,`HealthCheck`,`AlarmNotification` and `ScheduledAction`.
+         * @param process Activity type N that you want to suspend. Valid values are: `ScaleOut`,`ScaleIn`,`HealthCheck`,`AlarmNotification` and `ScheduledAction`.
          * 
          * @return builder
          * 

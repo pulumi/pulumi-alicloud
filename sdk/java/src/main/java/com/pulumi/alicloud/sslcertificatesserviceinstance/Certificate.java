@@ -83,28 +83,28 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:sslcertificatesserviceinstance/certificate:Certificate")
 public class Certificate extends com.pulumi.resources.CustomResource {
     /**
-     * The encryption algorithm of the certificate.
+     * (String) The encryption algorithm of the certificate.
      * 
      */
     @Export(name="algorithm", refs={String.class}, tree="[0]")
     private Output<String> algorithm;
 
     /**
-     * @return The encryption algorithm of the certificate.
+     * @return (String) The encryption algorithm of the certificate.
      * 
      */
     public Output<String> algorithm() {
         return this.algorithm;
     }
     /**
-     * The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
+     * (String) The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
      * 
      */
     @Export(name="certIdentifier", refs={String.class}, tree="[0]")
     private Output<String> certIdentifier;
 
     /**
-     * @return The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
+     * @return (String) The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
      * 
      */
     public Output<String> certIdentifier() {
@@ -125,210 +125,210 @@ public class Certificate extends com.pulumi.resources.CustomResource {
         return this.certificateId;
     }
     /**
-     * The name of the certificate.
+     * (String) The name of the certificate.
      * 
      */
     @Export(name="certificateName", refs={String.class}, tree="[0]")
     private Output<String> certificateName;
 
     /**
-     * @return The name of the certificate.
+     * @return (String) The name of the certificate.
      * 
      */
     public Output<String> certificateName() {
         return this.certificateName;
     }
     /**
-     * The source of the certificate. Valid values: `BUY`, `UPLOAD` and `TEST`.
+     * (String) The source of the certificate. Valid values: `BUY`, `UPLOAD` and `TEST`.
      * 
      */
     @Export(name="certificateSource", refs={String.class}, tree="[0]")
     private Output<String> certificateSource;
 
     /**
-     * @return The source of the certificate. Valid values: `BUY`, `UPLOAD` and `TEST`.
+     * @return (String) The source of the certificate. Valid values: `BUY`, `UPLOAD` and `TEST`.
      * 
      */
     public Output<String> certificateSource() {
         return this.certificateSource;
     }
     /**
-     * The status of the certificate. Valid values: `issued`, `revoked`, `willExpire` and `expired`.
+     * (String) The status of the certificate. Valid values: `issued`, `revoked`, `willExpire` and `expired`.
      * 
      */
     @Export(name="certificateStatus", refs={String.class}, tree="[0]")
     private Output<String> certificateStatus;
 
     /**
-     * @return The status of the certificate. Valid values: `issued`, `revoked`, `willExpire` and `expired`.
+     * @return (String) The status of the certificate. Valid values: `issued`, `revoked`, `willExpire` and `expired`.
      * 
      */
     public Output<String> certificateStatus() {
         return this.certificateStatus;
     }
     /**
-     * The common name of the certificate.
+     * (String) The common name of the certificate.
      * 
      */
     @Export(name="commonName", refs={String.class}, tree="[0]")
     private Output<String> commonName;
 
     /**
-     * @return The common name of the certificate.
+     * @return (String) The common name of the certificate.
      * 
      */
     public Output<String> commonName() {
         return this.commonName;
     }
     /**
-     * All domain names covered by the certificate, separated by commas.
+     * (String) All domain names covered by the certificate, separated by commas.
      * 
      */
     @Export(name="domain", refs={String.class}, tree="[0]")
     private Output<String> domain;
 
     /**
-     * @return All domain names covered by the certificate, separated by commas.
+     * @return (String) All domain names covered by the certificate, separated by commas.
      * 
      */
     public Output<String> domain() {
         return this.domain;
     }
     /**
-     * Indicates whether the private key of the certificate is held on the server side.
+     * (Bool) Indicates whether the private key of the certificate is held on the server side.
      * 
      */
     @Export(name="existPrivateKey", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> existPrivateKey;
 
     /**
-     * @return Indicates whether the private key of the certificate is held on the server side.
+     * @return (Bool) Indicates whether the private key of the certificate is held on the server side.
      * 
      */
     public Output<Boolean> existPrivateKey() {
         return this.existPrivateKey;
     }
     /**
-     * The public key fingerprint of the certificate.
+     * (String) The public key fingerprint of the certificate.
      * 
      */
     @Export(name="fingerPrint", refs={String.class}, tree="[0]")
     private Output<String> fingerPrint;
 
     /**
-     * @return The public key fingerprint of the certificate.
+     * @return (String) The public key fingerprint of the certificate.
      * 
      */
     public Output<String> fingerPrint() {
         return this.fingerPrint;
     }
     /**
-     * The ID of the certificate instance that issued this certificate.
+     * (String) The ID of the certificate instance that issued this certificate.
      * 
      */
     @Export(name="instanceId", refs={String.class}, tree="[0]")
     private Output<String> instanceId;
 
     /**
-     * @return The ID of the certificate instance that issued this certificate.
+     * @return (String) The ID of the certificate instance that issued this certificate.
      * 
      */
     public Output<String> instanceId() {
         return this.instanceId;
     }
     /**
-     * The certificate authority that issued the certificate.
+     * (String) The certificate authority that issued the certificate.
      * 
      */
     @Export(name="issuer", refs={String.class}, tree="[0]")
     private Output<String> issuer;
 
     /**
-     * @return The certificate authority that issued the certificate.
+     * @return (String) The certificate authority that issued the certificate.
      * 
      */
     public Output<String> issuer() {
         return this.issuer;
     }
     /**
-     * The key length of the certificate algorithm.
+     * (Int) The key length of the certificate algorithm.
      * 
      */
     @Export(name="keySize", refs={Integer.class}, tree="[0]")
     private Output<Integer> keySize;
 
     /**
-     * @return The key length of the certificate algorithm.
+     * @return (Int) The key length of the certificate algorithm.
      * 
      */
     public Output<Integer> keySize() {
         return this.keySize;
     }
     /**
-     * The end of the certificate validity period.
+     * (Int) The end of the certificate validity period.
      * 
      */
     @Export(name="notAfter", refs={Integer.class}, tree="[0]")
     private Output<Integer> notAfter;
 
     /**
-     * @return The end of the certificate validity period.
+     * @return (Int) The end of the certificate validity period.
      * 
      */
     public Output<Integer> notAfter() {
         return this.notAfter;
     }
     /**
-     * The start of the certificate validity period.
+     * (Int) The start of the certificate validity period.
      * 
      */
     @Export(name="notBefore", refs={Integer.class}, tree="[0]")
     private Output<Integer> notBefore;
 
     /**
-     * @return The start of the certificate validity period.
+     * @return (Int) The start of the certificate validity period.
      * 
      */
     public Output<Integer> notBefore() {
         return this.notBefore;
     }
     /**
-     * The serial number of the certificate.
+     * (String) The serial number of the certificate.
      * 
      */
     @Export(name="serial", refs={String.class}, tree="[0]")
     private Output<String> serial;
 
     /**
-     * @return The serial number of the certificate.
+     * @return (String) The serial number of the certificate.
      * 
      */
     public Output<String> serial() {
         return this.serial;
     }
     /**
-     * The subject alternative names of the certificate.
+     * (List) The subject alternative names of the certificate.
      * 
      */
     @Export(name="subjectAlternativeNames", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> subjectAlternativeNames;
 
     /**
-     * @return The subject alternative names of the certificate.
+     * @return (List) The subject alternative names of the certificate.
      * 
      */
     public Output<List<String>> subjectAlternativeNames() {
         return this.subjectAlternativeNames;
     }
     /**
-     * The Alibaba Cloud services the certificate is currently deployed to.
+     * (List) The Alibaba Cloud services the certificate is currently deployed to.
      * 
      */
     @Export(name="usingProductLists", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> usingProductLists;
 
     /**
-     * @return The Alibaba Cloud services the certificate is currently deployed to.
+     * @return (List) The Alibaba Cloud services the certificate is currently deployed to.
      * 
      */
     public Output<List<String>> usingProductLists() {

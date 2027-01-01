@@ -8,7 +8,9 @@ import com.pulumi.alicloud.cms.outputs.GetAlertRulesV2RuleArmsIntegrationConfig;
 import com.pulumi.alicloud.cms.outputs.GetAlertRulesV2RuleConditionConfig;
 import com.pulumi.alicloud.cms.outputs.GetAlertRulesV2RuleDatasourceConfig;
 import com.pulumi.alicloud.cms.outputs.GetAlertRulesV2RuleNotifyConfig;
+import com.pulumi.alicloud.cms.outputs.GetAlertRulesV2RuleObserveResourceConfig;
 import com.pulumi.alicloud.cms.outputs.GetAlertRulesV2RuleQueryConfig;
+import com.pulumi.alicloud.cms.outputs.GetAlertRulesV2RuleRcaConfig;
 import com.pulumi.alicloud.cms.outputs.GetAlertRulesV2RuleScheduleConfig;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
@@ -26,12 +28,12 @@ public final class GetAlertRulesV2Rule {
      */
     private List<GetAlertRulesV2RuleActionIntegrationConfig> actionIntegrationConfigs;
     /**
-     * @return The unique identifier of the alert rule, mapped to a UUID (system-generated).
+     * @return (String) The unique identifier of the alert rule, mapped to a UUID (system-generated).
      * 
      */
     private String alertRuleV2Id;
     /**
-     * @return Annotations.
+     * @return (Map) Annotations.
      * 
      */
     private Map<String,String> annotations;
@@ -41,47 +43,47 @@ public final class GetAlertRulesV2Rule {
      */
     private List<GetAlertRulesV2RuleArmsIntegrationConfig> armsIntegrationConfigs;
     /**
-     * @return Unified alert condition configuration.
+     * @return (List) Unified alert condition configuration. See `conditionConfig` below.
      * 
      */
     private List<GetAlertRulesV2RuleConditionConfig> conditionConfigs;
     /**
-     * @return The alert content template.
+     * @return (String) The alert content template.
      * 
      */
     private String contentTemplate;
     /**
-     * @return Creation time (read-only), in ISO 8601 format.
+     * @return (String) Creation time (read-only), in ISO 8601 format.
      * 
      */
     private String createdAt;
     /**
-     * @return Unified data source configuration.
+     * @return (List) Unified data source configuration. See `datasourceConfig` below.
      * 
      */
     private List<GetAlertRulesV2RuleDatasourceConfig> datasourceConfigs;
     /**
-     * @return Data source type (read-only, derived).
+     * @return (String) Data source type (read-only, derived).
      * 
      */
     private String datasourceType;
     /**
-     * @return The display name of the alert rule.
+     * @return (String) The display name of the alert rule.
      * 
      */
     private String displayName;
     /**
-     * @return Specifies whether the alert rule is enabled.
+     * @return (Bool) Specifies whether to enable ARMS integration.
      * 
      */
     private Boolean enabled;
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     private String id;
     /**
-     * @return Labels.
+     * @return (Map) Labels.
      * 
      */
     private Map<String,String> labels;
@@ -91,52 +93,62 @@ public final class GetAlertRulesV2Rule {
      */
     private List<GetAlertRulesV2RuleNotifyConfig> notifyConfigs;
     /**
-     * @return Notification policy ID (read-only, derived).
+     * @return (String) Notification policy ID (read-only, derived).
      * 
      */
     private String notifyStrategyId;
     /**
-     * @return Indicates whether the rule applies to all resources of this resource type (read-only, derived).
+     * @return (List, Available since 待发布) Observed resource configuration. See `observeResourceConfig` below.
+     * 
+     */
+    private List<GetAlertRulesV2RuleObserveResourceConfig> observeResourceConfigs;
+    /**
+     * @return (Bool) Indicates whether the rule applies to all resources of this resource type (read-only, derived).
      * 
      */
     private Boolean observeResourceGlobalScope;
     /**
-     * @return Observable resource type (read-only, derived).
+     * @return (String) Observable resource type (read-only, derived).
      * 
      */
     private String observeResourceType;
     /**
-     * @return The partition key.
+     * @return (String) The partition key.
      * 
      */
     private String partitionKey;
     /**
-     * @return Unified query configuration.
+     * @return (List) Unified query configuration. See `queryConfig` below.
      * 
      */
     private List<GetAlertRulesV2RuleQueryConfig> queryConfigs;
+    /**
+     * @return (List, Available since 待发布) Root-cause analysis configuration. See `rcaConfig` below.
+     * 
+     */
+    private List<GetAlertRulesV2RuleRcaConfig> rcaConfigs;
     /**
      * @return Unified scheduling configuration.
      * 
      */
     private List<GetAlertRulesV2RuleScheduleConfig> scheduleConfigs;
     /**
-     * @return The severity levels covered by this rule, separated by commas (read-only derived).
+     * @return (String) The severity levels covered by this rule, separated by commas (read-only derived).
      * 
      */
     private String severityLevels;
     /**
-     * @return Alert status (read-only).
+     * @return (String) Alert status (read-only).
      * 
      */
     private String status;
     /**
-     * @return The update time (read-only), in ISO 8601 format.
+     * @return (String) The update time (read-only), in ISO 8601 format.
      * 
      */
     private String updatedAt;
     /**
-     * @return Workspace.
+     * @return Workspace. The example creates a rule in the referenced CloudMonitor workspace and queries it by ID.
      * 
      */
     private String workspace;
@@ -150,14 +162,14 @@ public final class GetAlertRulesV2Rule {
         return this.actionIntegrationConfigs;
     }
     /**
-     * @return The unique identifier of the alert rule, mapped to a UUID (system-generated).
+     * @return (String) The unique identifier of the alert rule, mapped to a UUID (system-generated).
      * 
      */
     public String alertRuleV2Id() {
         return this.alertRuleV2Id;
     }
     /**
-     * @return Annotations.
+     * @return (Map) Annotations.
      * 
      */
     public Map<String,String> annotations() {
@@ -171,63 +183,63 @@ public final class GetAlertRulesV2Rule {
         return this.armsIntegrationConfigs;
     }
     /**
-     * @return Unified alert condition configuration.
+     * @return (List) Unified alert condition configuration. See `conditionConfig` below.
      * 
      */
     public List<GetAlertRulesV2RuleConditionConfig> conditionConfigs() {
         return this.conditionConfigs;
     }
     /**
-     * @return The alert content template.
+     * @return (String) The alert content template.
      * 
      */
     public String contentTemplate() {
         return this.contentTemplate;
     }
     /**
-     * @return Creation time (read-only), in ISO 8601 format.
+     * @return (String) Creation time (read-only), in ISO 8601 format.
      * 
      */
     public String createdAt() {
         return this.createdAt;
     }
     /**
-     * @return Unified data source configuration.
+     * @return (List) Unified data source configuration. See `datasourceConfig` below.
      * 
      */
     public List<GetAlertRulesV2RuleDatasourceConfig> datasourceConfigs() {
         return this.datasourceConfigs;
     }
     /**
-     * @return Data source type (read-only, derived).
+     * @return (String) Data source type (read-only, derived).
      * 
      */
     public String datasourceType() {
         return this.datasourceType;
     }
     /**
-     * @return The display name of the alert rule.
+     * @return (String) The display name of the alert rule.
      * 
      */
     public String displayName() {
         return this.displayName;
     }
     /**
-     * @return Specifies whether the alert rule is enabled.
+     * @return (Bool) Specifies whether to enable ARMS integration.
      * 
      */
     public Boolean enabled() {
         return this.enabled;
     }
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Labels.
+     * @return (Map) Labels.
      * 
      */
     public Map<String,String> labels() {
@@ -241,39 +253,53 @@ public final class GetAlertRulesV2Rule {
         return this.notifyConfigs;
     }
     /**
-     * @return Notification policy ID (read-only, derived).
+     * @return (String) Notification policy ID (read-only, derived).
      * 
      */
     public String notifyStrategyId() {
         return this.notifyStrategyId;
     }
     /**
-     * @return Indicates whether the rule applies to all resources of this resource type (read-only, derived).
+     * @return (List, Available since 待发布) Observed resource configuration. See `observeResourceConfig` below.
+     * 
+     */
+    public List<GetAlertRulesV2RuleObserveResourceConfig> observeResourceConfigs() {
+        return this.observeResourceConfigs;
+    }
+    /**
+     * @return (Bool) Indicates whether the rule applies to all resources of this resource type (read-only, derived).
      * 
      */
     public Boolean observeResourceGlobalScope() {
         return this.observeResourceGlobalScope;
     }
     /**
-     * @return Observable resource type (read-only, derived).
+     * @return (String) Observable resource type (read-only, derived).
      * 
      */
     public String observeResourceType() {
         return this.observeResourceType;
     }
     /**
-     * @return The partition key.
+     * @return (String) The partition key.
      * 
      */
     public String partitionKey() {
         return this.partitionKey;
     }
     /**
-     * @return Unified query configuration.
+     * @return (List) Unified query configuration. See `queryConfig` below.
      * 
      */
     public List<GetAlertRulesV2RuleQueryConfig> queryConfigs() {
         return this.queryConfigs;
+    }
+    /**
+     * @return (List, Available since 待发布) Root-cause analysis configuration. See `rcaConfig` below.
+     * 
+     */
+    public List<GetAlertRulesV2RuleRcaConfig> rcaConfigs() {
+        return this.rcaConfigs;
     }
     /**
      * @return Unified scheduling configuration.
@@ -283,28 +309,28 @@ public final class GetAlertRulesV2Rule {
         return this.scheduleConfigs;
     }
     /**
-     * @return The severity levels covered by this rule, separated by commas (read-only derived).
+     * @return (String) The severity levels covered by this rule, separated by commas (read-only derived).
      * 
      */
     public String severityLevels() {
         return this.severityLevels;
     }
     /**
-     * @return Alert status (read-only).
+     * @return (String) Alert status (read-only).
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The update time (read-only), in ISO 8601 format.
+     * @return (String) The update time (read-only), in ISO 8601 format.
      * 
      */
     public String updatedAt() {
         return this.updatedAt;
     }
     /**
-     * @return Workspace.
+     * @return Workspace. The example creates a rule in the referenced CloudMonitor workspace and queries it by ID.
      * 
      */
     public String workspace() {
@@ -335,10 +361,12 @@ public final class GetAlertRulesV2Rule {
         private Map<String,String> labels;
         private List<GetAlertRulesV2RuleNotifyConfig> notifyConfigs;
         private String notifyStrategyId;
+        private List<GetAlertRulesV2RuleObserveResourceConfig> observeResourceConfigs;
         private Boolean observeResourceGlobalScope;
         private String observeResourceType;
         private String partitionKey;
         private List<GetAlertRulesV2RuleQueryConfig> queryConfigs;
+        private List<GetAlertRulesV2RuleRcaConfig> rcaConfigs;
         private List<GetAlertRulesV2RuleScheduleConfig> scheduleConfigs;
         private String severityLevels;
         private String status;
@@ -362,10 +390,12 @@ public final class GetAlertRulesV2Rule {
     	      this.labels = defaults.labels;
     	      this.notifyConfigs = defaults.notifyConfigs;
     	      this.notifyStrategyId = defaults.notifyStrategyId;
+    	      this.observeResourceConfigs = defaults.observeResourceConfigs;
     	      this.observeResourceGlobalScope = defaults.observeResourceGlobalScope;
     	      this.observeResourceType = defaults.observeResourceType;
     	      this.partitionKey = defaults.partitionKey;
     	      this.queryConfigs = defaults.queryConfigs;
+    	      this.rcaConfigs = defaults.rcaConfigs;
     	      this.scheduleConfigs = defaults.scheduleConfigs;
     	      this.severityLevels = defaults.severityLevels;
     	      this.status = defaults.status;
@@ -509,6 +539,17 @@ public final class GetAlertRulesV2Rule {
             return this;
         }
         @CustomType.Setter
+        public Builder observeResourceConfigs(List<GetAlertRulesV2RuleObserveResourceConfig> observeResourceConfigs) {
+            if (observeResourceConfigs == null) {
+              throw new MissingRequiredPropertyException("GetAlertRulesV2Rule", "observeResourceConfigs");
+            }
+            this.observeResourceConfigs = observeResourceConfigs;
+            return this;
+        }
+        public Builder observeResourceConfigs(GetAlertRulesV2RuleObserveResourceConfig... observeResourceConfigs) {
+            return observeResourceConfigs(List.of(observeResourceConfigs));
+        }
+        @CustomType.Setter
         public Builder observeResourceGlobalScope(Boolean observeResourceGlobalScope) {
             if (observeResourceGlobalScope == null) {
               throw new MissingRequiredPropertyException("GetAlertRulesV2Rule", "observeResourceGlobalScope");
@@ -542,6 +583,17 @@ public final class GetAlertRulesV2Rule {
         }
         public Builder queryConfigs(GetAlertRulesV2RuleQueryConfig... queryConfigs) {
             return queryConfigs(List.of(queryConfigs));
+        }
+        @CustomType.Setter
+        public Builder rcaConfigs(List<GetAlertRulesV2RuleRcaConfig> rcaConfigs) {
+            if (rcaConfigs == null) {
+              throw new MissingRequiredPropertyException("GetAlertRulesV2Rule", "rcaConfigs");
+            }
+            this.rcaConfigs = rcaConfigs;
+            return this;
+        }
+        public Builder rcaConfigs(GetAlertRulesV2RuleRcaConfig... rcaConfigs) {
+            return rcaConfigs(List.of(rcaConfigs));
         }
         @CustomType.Setter
         public Builder scheduleConfigs(List<GetAlertRulesV2RuleScheduleConfig> scheduleConfigs) {
@@ -603,10 +655,12 @@ public final class GetAlertRulesV2Rule {
             _resultValue.labels = labels;
             _resultValue.notifyConfigs = notifyConfigs;
             _resultValue.notifyStrategyId = notifyStrategyId;
+            _resultValue.observeResourceConfigs = observeResourceConfigs;
             _resultValue.observeResourceGlobalScope = observeResourceGlobalScope;
             _resultValue.observeResourceType = observeResourceType;
             _resultValue.partitionKey = partitionKey;
             _resultValue.queryConfigs = queryConfigs;
+            _resultValue.rcaConfigs = rcaConfigs;
             _resultValue.scheduleConfigs = scheduleConfigs;
             _resultValue.severityLevels = severityLevels;
             _resultValue.status = status;

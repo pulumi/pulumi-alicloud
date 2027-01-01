@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Chatbot.Outputs
     public sealed class GetAgentsAgentResult
     {
         /// <summary>
-        /// The agent id.
+        /// (String) The agent id.
         /// </summary>
         public readonly string AgentId;
         /// <summary>
-        /// Service space signature, which is used when PAAS interface specifies the service space.
+        /// (String) Service space signature, which is used when PAAS interface specifies the service space.
         /// </summary>
         public readonly string AgentKey;
         /// <summary>
@@ -26,7 +26,7 @@ namespace Pulumi.AliCloud.Chatbot.Outputs
         /// </summary>
         public readonly string AgentName;
         /// <summary>
-        /// ID of the agent.
+        /// (String) ID of the agent.
         /// </summary>
         public readonly string Id;
 

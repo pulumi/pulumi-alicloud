@@ -100,7 +100,7 @@ class GetNatGatewaysResult:
     @pulumi.getter
     def gateways(self) -> Sequence['outputs.GetNatGatewaysGatewayResult']:
         """
-        A list of Nat gateways. Each element contains the following attributes:
+        A list of Nat gateways.
         """
         return pulumi.get(self, "gateways")
 
@@ -116,7 +116,7 @@ class GetNatGatewaysResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        (Optional) A list of Nat gateways IDs.
+        (Optional, List) A list of Nat gateways IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -129,7 +129,7 @@ class GetNatGatewaysResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Nat gateways names.
+        (List) A list of Nat gateways names.
         """
         return pulumi.get(self, "names")
 
@@ -137,7 +137,7 @@ class GetNatGatewaysResult:
     @pulumi.getter(name="natGatewayName")
     def nat_gateway_name(self) -> Optional[_builtins.str]:
         """
-        The name of the NAT gateway.
+        (String) The name of the NAT gateway.
         """
         return pulumi.get(self, "nat_gateway_name")
 
@@ -145,7 +145,7 @@ class GetNatGatewaysResult:
     @pulumi.getter(name="natType")
     def nat_type(self) -> Optional[_builtins.str]:
         """
-        The type of the NAT gateway.
+        (String) The type of the NAT gateway.
         """
         return pulumi.get(self, "nat_type")
 
@@ -168,7 +168,7 @@ class GetNatGatewaysResult:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> Optional[_builtins.str]:
         """
-        The billing method of the NAT gateway.
+        (String) The billing method of the NAT gateway.
         """
         return pulumi.get(self, "payment_type")
 
@@ -176,7 +176,7 @@ class GetNatGatewaysResult:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the resource group.
+        (String) The ID of the resource group.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -184,7 +184,7 @@ class GetNatGatewaysResult:
     @pulumi.getter
     def specification(self) -> Optional[_builtins.str]:
         """
-        The specification of the NAT gateway.
+        (String) The specification of the NAT gateway.
         """
         return pulumi.get(self, "specification")
 
@@ -192,7 +192,7 @@ class GetNatGatewaysResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the NAT gateway.
+        (String) The status of the NAT gateway.
         """
         return pulumi.get(self, "status")
 
@@ -200,7 +200,7 @@ class GetNatGatewaysResult:
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        The tags of NAT gateway.
+        (Map) The tags of NAT gateway.
         """
         return pulumi.get(self, "tags")
 
@@ -213,7 +213,7 @@ class GetNatGatewaysResult:
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the VPC.
+        (String) The ID of the VPC.
         """
         return pulumi.get(self, "vpc_id")
 

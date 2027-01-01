@@ -79,7 +79,7 @@ type Vswitch struct {
 
 	// The CIDR block of the vSwitch.
 	CidrBlock pulumi.StringOutput `pulumi:"cidrBlock"`
-	// The time when the VPC was created.
+	// (String) The time when the VPC was created.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The description of the vSwitch.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
@@ -87,7 +87,7 @@ type Vswitch struct {
 	EnsRegionId pulumi.StringOutput `pulumi:"ensRegionId"`
 	// The ID of the network to which the vSwitch that you want to create belongs.
 	NetworkId pulumi.StringOutput `pulumi:"networkId"`
-	// The status of the vSwitch.
+	// (String) The status of the vSwitch.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The name of the vSwitch.
 	VswitchName pulumi.StringPtrOutput `pulumi:"vswitchName"`
@@ -131,7 +131,7 @@ func GetVswitch(ctx *pulumi.Context,
 type vswitchState struct {
 	// The CIDR block of the vSwitch.
 	CidrBlock *string `pulumi:"cidrBlock"`
-	// The time when the VPC was created.
+	// (String) The time when the VPC was created.
 	CreateTime *string `pulumi:"createTime"`
 	// The description of the vSwitch.
 	Description *string `pulumi:"description"`
@@ -139,7 +139,7 @@ type vswitchState struct {
 	EnsRegionId *string `pulumi:"ensRegionId"`
 	// The ID of the network to which the vSwitch that you want to create belongs.
 	NetworkId *string `pulumi:"networkId"`
-	// The status of the vSwitch.
+	// (String) The status of the vSwitch.
 	Status *string `pulumi:"status"`
 	// The name of the vSwitch.
 	VswitchName *string `pulumi:"vswitchName"`
@@ -148,7 +148,7 @@ type vswitchState struct {
 type VswitchState struct {
 	// The CIDR block of the vSwitch.
 	CidrBlock pulumi.StringPtrInput
-	// The time when the VPC was created.
+	// (String) The time when the VPC was created.
 	CreateTime pulumi.StringPtrInput
 	// The description of the vSwitch.
 	Description pulumi.StringPtrInput
@@ -156,7 +156,7 @@ type VswitchState struct {
 	EnsRegionId pulumi.StringPtrInput
 	// The ID of the network to which the vSwitch that you want to create belongs.
 	NetworkId pulumi.StringPtrInput
-	// The status of the vSwitch.
+	// (String) The status of the vSwitch.
 	Status pulumi.StringPtrInput
 	// The name of the vSwitch.
 	VswitchName pulumi.StringPtrInput
@@ -291,7 +291,7 @@ func (o VswitchOutput) CidrBlock() pulumi.StringOutput {
 	return o.ApplyT(func(v *Vswitch) pulumi.StringOutput { return v.CidrBlock }).(pulumi.StringOutput)
 }
 
-// The time when the VPC was created.
+// (String) The time when the VPC was created.
 func (o VswitchOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Vswitch) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -311,7 +311,7 @@ func (o VswitchOutput) NetworkId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Vswitch) pulumi.StringOutput { return v.NetworkId }).(pulumi.StringOutput)
 }
 
-// The status of the vSwitch.
+// (String) The status of the vSwitch.
 func (o VswitchOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Vswitch) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

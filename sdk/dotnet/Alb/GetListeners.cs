@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Alb
         /// <summary>
         /// This data source provides the Application Load Balancer (ALB) Listeners of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.133.0+.
+        /// &gt; **NOTE:** Available since v1.133.0.
         /// 
         /// ## Example Usage
         /// 
@@ -49,7 +49,7 @@ namespace Pulumi.AliCloud.Alb
         /// <summary>
         /// This data source provides the Application Load Balancer (ALB) Listeners of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.133.0+.
+        /// &gt; **NOTE:** Available since v1.133.0.
         /// 
         /// ## Example Usage
         /// 
@@ -84,7 +84,7 @@ namespace Pulumi.AliCloud.Alb
         /// <summary>
         /// This data source provides the Application Load Balancer (ALB) Listeners of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.133.0+.
+        /// &gt; **NOTE:** Available since v1.133.0.
         /// 
         /// ## Example Usage
         /// 
@@ -175,7 +175,7 @@ namespace Pulumi.AliCloud.Alb
         public string? OutputFile { get; set; }
 
         /// <summary>
-        /// The state of the listener. Valid Values: `Running` Or `Stopped`. `Running`: The listener is running. `Stopped`: The listener is stopped.
+        /// The state of the listener. Valid Values: `Configuring`, `Provisioning`, `Running`, `Stopped`. `Running`: The listener is running. `Stopped`: The listener is stopped.
         /// </summary>
         [Input("status")]
         public string? Status { get; set; }
@@ -243,7 +243,7 @@ namespace Pulumi.AliCloud.Alb
         public Input<string>? OutputFile { get; set; }
 
         /// <summary>
-        /// The state of the listener. Valid Values: `Running` Or `Stopped`. `Running`: The listener is running. `Stopped`: The listener is stopped.
+        /// The state of the listener. Valid Values: `Configuring`, `Provisioning`, `Running`, `Stopped`. `Running`: The listener is running. `Stopped`: The listener is stopped.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -265,10 +265,19 @@ namespace Pulumi.AliCloud.Alb
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         public readonly ImmutableArray<string> ListenerIds;
+        /// <summary>
+        /// (String) Snooping Protocols. Valid Values: `HTTP`, `HTTPS` Or `QUIC`.
+        /// </summary>
         public readonly string? ListenerProtocol;
+        /// <summary>
+        /// A list of Alb Listeners.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetListenersListenerResult> Listeners;
         public readonly ImmutableArray<string> LoadBalancerIds;
         public readonly string? OutputFile;
+        /// <summary>
+        /// (String) The association status between the ACL and the listener.  Valid values: `Associating`, `Associated` Or `Dissociating`. `Associating`: The ACL is being associated with the listener. `Associated`: The ACL is associated with the listener. `Dissociating`: The ACL is being disassociated from the listener.
+        /// </summary>
         public readonly string? Status;
 
         [OutputConstructor]

@@ -138,15 +138,15 @@ type Attachment struct {
 
 	// The backend servers of the load balancer.
 	BackendServers pulumi.StringOutput `pulumi:"backendServers"`
-	// Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to false.
+	// Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to `false`.
 	DeleteProtectionValidation pulumi.BoolPtrOutput `pulumi:"deleteProtectionValidation"`
 	// A list of instance ids to added backend server in the SLB.
 	InstanceIds pulumi.StringArrayOutput `pulumi:"instanceIds"`
 	// ID of the load balancer.
 	LoadBalancerId pulumi.StringOutput `pulumi:"loadBalancerId"`
-	// Type of the instances. Valid value ecs, eni. Default to ecs.
+	// Type of the instances. Valid value ecs, eni. Default to `ecs`. Valid values: `eni`, `ecs`.
 	ServerType pulumi.StringPtrOutput `pulumi:"serverType"`
-	// Weight of the instances. Valid value range: [0-100]. Default to 100.
+	// Weight of the instances. Valid value range: [0-100]. Default to `100`.
 	Weight pulumi.IntPtrOutput `pulumi:"weight"`
 }
 
@@ -188,30 +188,30 @@ func GetAttachment(ctx *pulumi.Context,
 type attachmentState struct {
 	// The backend servers of the load balancer.
 	BackendServers *string `pulumi:"backendServers"`
-	// Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to false.
+	// Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to `false`.
 	DeleteProtectionValidation *bool `pulumi:"deleteProtectionValidation"`
 	// A list of instance ids to added backend server in the SLB.
 	InstanceIds []string `pulumi:"instanceIds"`
 	// ID of the load balancer.
 	LoadBalancerId *string `pulumi:"loadBalancerId"`
-	// Type of the instances. Valid value ecs, eni. Default to ecs.
+	// Type of the instances. Valid value ecs, eni. Default to `ecs`. Valid values: `eni`, `ecs`.
 	ServerType *string `pulumi:"serverType"`
-	// Weight of the instances. Valid value range: [0-100]. Default to 100.
+	// Weight of the instances. Valid value range: [0-100]. Default to `100`.
 	Weight *int `pulumi:"weight"`
 }
 
 type AttachmentState struct {
 	// The backend servers of the load balancer.
 	BackendServers pulumi.StringPtrInput
-	// Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to false.
+	// Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to `false`.
 	DeleteProtectionValidation pulumi.BoolPtrInput
 	// A list of instance ids to added backend server in the SLB.
 	InstanceIds pulumi.StringArrayInput
 	// ID of the load balancer.
 	LoadBalancerId pulumi.StringPtrInput
-	// Type of the instances. Valid value ecs, eni. Default to ecs.
+	// Type of the instances. Valid value ecs, eni. Default to `ecs`. Valid values: `eni`, `ecs`.
 	ServerType pulumi.StringPtrInput
-	// Weight of the instances. Valid value range: [0-100]. Default to 100.
+	// Weight of the instances. Valid value range: [0-100]. Default to `100`.
 	Weight pulumi.IntPtrInput
 }
 
@@ -228,15 +228,15 @@ func AttachmentExists(ctx *pulumi.Context,
 type attachmentArgs struct {
 	// The backend servers of the load balancer.
 	BackendServers *string `pulumi:"backendServers"`
-	// Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to false.
+	// Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to `false`.
 	DeleteProtectionValidation *bool `pulumi:"deleteProtectionValidation"`
 	// A list of instance ids to added backend server in the SLB.
 	InstanceIds []string `pulumi:"instanceIds"`
 	// ID of the load balancer.
 	LoadBalancerId string `pulumi:"loadBalancerId"`
-	// Type of the instances. Valid value ecs, eni. Default to ecs.
+	// Type of the instances. Valid value ecs, eni. Default to `ecs`. Valid values: `eni`, `ecs`.
 	ServerType *string `pulumi:"serverType"`
-	// Weight of the instances. Valid value range: [0-100]. Default to 100.
+	// Weight of the instances. Valid value range: [0-100]. Default to `100`.
 	Weight *int `pulumi:"weight"`
 }
 
@@ -244,15 +244,15 @@ type attachmentArgs struct {
 type AttachmentArgs struct {
 	// The backend servers of the load balancer.
 	BackendServers pulumi.StringPtrInput
-	// Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to false.
+	// Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to `false`.
 	DeleteProtectionValidation pulumi.BoolPtrInput
 	// A list of instance ids to added backend server in the SLB.
 	InstanceIds pulumi.StringArrayInput
 	// ID of the load balancer.
 	LoadBalancerId pulumi.StringInput
-	// Type of the instances. Valid value ecs, eni. Default to ecs.
+	// Type of the instances. Valid value ecs, eni. Default to `ecs`. Valid values: `eni`, `ecs`.
 	ServerType pulumi.StringPtrInput
-	// Weight of the instances. Valid value range: [0-100]. Default to 100.
+	// Weight of the instances. Valid value range: [0-100]. Default to `100`.
 	Weight pulumi.IntPtrInput
 }
 
@@ -348,7 +348,7 @@ func (o AttachmentOutput) BackendServers() pulumi.StringOutput {
 	return o.ApplyT(func(v *Attachment) pulumi.StringOutput { return v.BackendServers }).(pulumi.StringOutput)
 }
 
-// Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to false.
+// Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to `false`.
 func (o AttachmentOutput) DeleteProtectionValidation() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Attachment) pulumi.BoolPtrOutput { return v.DeleteProtectionValidation }).(pulumi.BoolPtrOutput)
 }
@@ -363,12 +363,12 @@ func (o AttachmentOutput) LoadBalancerId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Attachment) pulumi.StringOutput { return v.LoadBalancerId }).(pulumi.StringOutput)
 }
 
-// Type of the instances. Valid value ecs, eni. Default to ecs.
+// Type of the instances. Valid value ecs, eni. Default to `ecs`. Valid values: `eni`, `ecs`.
 func (o AttachmentOutput) ServerType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Attachment) pulumi.StringPtrOutput { return v.ServerType }).(pulumi.StringPtrOutput)
 }
 
-// Weight of the instances. Valid value range: [0-100]. Default to 100.
+// Weight of the instances. Valid value range: [0-100]. Default to `100`.
 func (o AttachmentOutput) Weight() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Attachment) pulumi.IntPtrOutput { return v.Weight }).(pulumi.IntPtrOutput)
 }

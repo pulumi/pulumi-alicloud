@@ -346,13 +346,13 @@ namespace Pulumi.AliCloud.Ecs
         public string? InstanceType { get; set; }
 
         /// <summary>
-        /// Filter the results based on their family name. For example: 'ecs.n4'.
+        /// Filter the results based on their family name. For example: `ecs.n4`.
         /// </summary>
         [Input("instanceTypeFamily")]
         public string? InstanceTypeFamily { get; set; }
 
         /// <summary>
-        /// If true, outdated instance types are included in the results. Default to false.
+        /// If true, outdated instance types are included in the results. Default to `False`.
         /// </summary>
         [Input("isOutdated")]
         public bool? IsOutdated { get; set; }
@@ -371,13 +371,17 @@ namespace Pulumi.AliCloud.Ecs
         public double? MemorySize { get; set; }
 
         /// <summary>
-        /// The minimum number of IPv6 addresses per ENI. **Note:** If an instance type supports fewer IPv6 addresses per ENI than the specified value, information about the instance type is not queried.
+        /// The minimum number of IPv6 addresses per ENI.
+        /// 
+        /// &gt; **NOTE:** If an instance type supports fewer IPv6 addresses per ENI than the specified value, information about the instance type is not queried.
         /// </summary>
         [Input("minimumEniIpv6AddressQuantity")]
         public int? MinimumEniIpv6AddressQuantity { get; set; }
 
         /// <summary>
-        /// The minimum expected IPv4 address upper limit of a single ENI when querying instance specifications. **Note:** If an instance type supports fewer IPv4 addresses per ENI than the specified value, information about the instance type is not queried.
+        /// The minimum expected IPv4 address upper limit of a single ENI when querying instance specifications.
+        /// 
+        /// &gt; **NOTE:** If an instance type supports fewer IPv4 addresses per ENI than the specified value, information about the instance type is not queried.
         /// </summary>
         [Input("minimumEniPrivateIpAddressQuantity")]
         public int? MinimumEniPrivateIpAddressQuantity { get; set; }
@@ -408,7 +412,8 @@ namespace Pulumi.AliCloud.Ecs
 
         /// <summary>
         /// Filter the results by system disk category. Valid values: `Cloud`, `EphemeralSsd`, `CloudEssd`, `CloudEfficiency`, `CloudSsd`, `CloudEssdEntry`, `CloudAuto`.
-        /// **NOTE**: Its default value `CloudEfficiency` has been removed from the version v1.150.0.
+        /// 
+        /// &gt; **NOTE:** Its default value `CloudEfficiency` has been removed from the version v1.150.0.
         /// </summary>
         [Input("systemDiskCategory")]
         public string? SystemDiskCategory { get; set; }
@@ -470,13 +475,13 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? InstanceType { get; set; }
 
         /// <summary>
-        /// Filter the results based on their family name. For example: 'ecs.n4'.
+        /// Filter the results based on their family name. For example: `ecs.n4`.
         /// </summary>
         [Input("instanceTypeFamily")]
         public Input<string>? InstanceTypeFamily { get; set; }
 
         /// <summary>
-        /// If true, outdated instance types are included in the results. Default to false.
+        /// If true, outdated instance types are included in the results. Default to `False`.
         /// </summary>
         [Input("isOutdated")]
         public Input<bool>? IsOutdated { get; set; }
@@ -495,13 +500,17 @@ namespace Pulumi.AliCloud.Ecs
         public Input<double>? MemorySize { get; set; }
 
         /// <summary>
-        /// The minimum number of IPv6 addresses per ENI. **Note:** If an instance type supports fewer IPv6 addresses per ENI than the specified value, information about the instance type is not queried.
+        /// The minimum number of IPv6 addresses per ENI.
+        /// 
+        /// &gt; **NOTE:** If an instance type supports fewer IPv6 addresses per ENI than the specified value, information about the instance type is not queried.
         /// </summary>
         [Input("minimumEniIpv6AddressQuantity")]
         public Input<int>? MinimumEniIpv6AddressQuantity { get; set; }
 
         /// <summary>
-        /// The minimum expected IPv4 address upper limit of a single ENI when querying instance specifications. **Note:** If an instance type supports fewer IPv4 addresses per ENI than the specified value, information about the instance type is not queried.
+        /// The minimum expected IPv4 address upper limit of a single ENI when querying instance specifications.
+        /// 
+        /// &gt; **NOTE:** If an instance type supports fewer IPv4 addresses per ENI than the specified value, information about the instance type is not queried.
         /// </summary>
         [Input("minimumEniPrivateIpAddressQuantity")]
         public Input<int>? MinimumEniPrivateIpAddressQuantity { get; set; }
@@ -532,7 +541,8 @@ namespace Pulumi.AliCloud.Ecs
 
         /// <summary>
         /// Filter the results by system disk category. Valid values: `Cloud`, `EphemeralSsd`, `CloudEssd`, `CloudEfficiency`, `CloudSsd`, `CloudEssdEntry`, `CloudAuto`.
-        /// **NOTE**: Its default value `CloudEfficiency` has been removed from the version v1.150.0.
+        /// 
+        /// &gt; **NOTE:** Its default value `CloudEfficiency` has been removed from the version v1.150.0.
         /// </summary>
         [Input("systemDiskCategory")]
         public Input<string>? SystemDiskCategory { get; set; }
@@ -549,11 +559,11 @@ namespace Pulumi.AliCloud.Ecs
     {
         public readonly string? AvailabilityZone;
         /// <summary>
-        /// Number of CPU cores.
+        /// (Int) Number of CPU cores.
         /// </summary>
         public readonly int? CpuCoreCount;
         /// <summary>
-        /// (Deprecated since v1.239.0) The maximum number of ENIs per instance. It sames as `EniQuantity`.
+        /// (Int) The maximum number of ENIs per instance. It sames as `EniQuantity`.
         /// </summary>
         public readonly int? EniAmount;
         public readonly int? GpuAmount;
@@ -563,7 +573,7 @@ namespace Pulumi.AliCloud.Ecs
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of instance type IDs.
+        /// (List) A list of instance type IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? ImageId;
@@ -571,13 +581,13 @@ namespace Pulumi.AliCloud.Ecs
         public readonly string? InstanceType;
         public readonly string? InstanceTypeFamily;
         /// <summary>
-        /// A list of image types. Each element contains the following attributes:
+        /// A list of image types.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetInstanceTypesInstanceTypeResult> InstanceTypes;
         public readonly bool? IsOutdated;
         public readonly string? KubernetesNodeRole;
         /// <summary>
-        /// Size of memory, measured in GB.
+        /// (Float) Size of memory, measured in GB.
         /// </summary>
         public readonly double? MemorySize;
         public readonly int? MinimumEniIpv6AddressQuantity;

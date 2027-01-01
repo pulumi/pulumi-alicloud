@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetPrometheusMonitoringsResult {
     /**
-     * @return The ID of the Prometheus instance.
+     * @return (String) The ID of the Prometheus instance.
      * 
      */
     private String clusterId;
@@ -27,30 +27,30 @@ public final class GetPrometheusMonitoringsResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Prometheus Monitoring names.
+     * @return (List) A list of Prometheus Monitoring names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return A list of Prometheus Monitorings. Each element contains the following attributes:
+     * @return A list of Prometheus Monitorings.
      * 
      */
     private List<GetPrometheusMonitoringsPrometheusMonitoring> prometheusMonitorings;
     /**
-     * @return The status of the monitoring configuration.
+     * @return (String) The status of the monitoring configuration.
      * 
      */
     private @Nullable String status;
     /**
-     * @return The type of the monitoring configuration.
+     * @return (String) The type of the monitoring configuration.
      * 
      */
     private @Nullable String type;
 
     private GetPrometheusMonitoringsResult() {}
     /**
-     * @return The ID of the Prometheus instance.
+     * @return (String) The ID of the Prometheus instance.
      * 
      */
     public String clusterId() {
@@ -70,7 +70,7 @@ public final class GetPrometheusMonitoringsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Prometheus Monitoring names.
+     * @return (List) A list of Prometheus Monitoring names.
      * 
      */
     public List<String> names() {
@@ -80,21 +80,21 @@ public final class GetPrometheusMonitoringsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of Prometheus Monitorings. Each element contains the following attributes:
+     * @return A list of Prometheus Monitorings.
      * 
      */
     public List<GetPrometheusMonitoringsPrometheusMonitoring> prometheusMonitorings() {
         return this.prometheusMonitorings;
     }
     /**
-     * @return The status of the monitoring configuration.
+     * @return (String) The status of the monitoring configuration.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return The type of the monitoring configuration.
+     * @return (String) The type of the monitoring configuration.
      * 
      */
     public Optional<String> type() {

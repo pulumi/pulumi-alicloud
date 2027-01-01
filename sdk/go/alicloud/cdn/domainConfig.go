@@ -89,7 +89,7 @@ import (
 // $ pulumi import alicloud:cdn/domainConfig:DomainConfig example <domain_name>:<function_name>:<config_id>
 // ```
 //
-// **NOTE:** Before provider version 1.132.0, CDN domain config can be imported using the id, e.g.
+// > **NOTE:** Before provider version 1.132.0, CDN domain config can be imported using the id, e.g.
 //
 // ```sh
 // $ pulumi import alicloud:cdn/domainConfig:DomainConfig example <domain_name>:<function_name>
@@ -97,7 +97,7 @@ import (
 type DomainConfig struct {
 	pulumi.CustomResourceState
 
-	// (Available since v1.132.0) The ID of the domain config function.
+	// (String, Available since v1.132.0) The ID of the domain config function.
 	ConfigId pulumi.StringOutput `pulumi:"configId"`
 	// Name of the accelerated domain. This name without suffix can have a string of 1 to 63 characters, must contain only alphanumeric characters or "-", and must not begin or end with "-", and "-" must not in the 3th and 4th character positions at the same time. Suffix `.sh` and `.tel` are not supported.
 	DomainName pulumi.StringOutput `pulumi:"domainName"`
@@ -107,7 +107,7 @@ type DomainConfig struct {
 	FunctionName pulumi.StringOutput `pulumi:"functionName"`
 	// By configuring the function condition (rule engine) in the domain name configuration function parameters, Rule conditions can be created (Rule conditions can match and filter user requests by identifying various parameters carried in user requests). After each rule condition is created, a corresponding ConfigId will be generated, and the ConfigId can be referenced by other functions as a ParentId parameter, in this way, the rule conditions can be combined with the functional configuration to form a more flexible configuration.
 	ParentId pulumi.StringOutput `pulumi:"parentId"`
-	// (Available since v1.132.0) The Status of the function.
+	// (String, Available since v1.132.0) The Status of the function.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -150,7 +150,7 @@ func GetDomainConfig(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering DomainConfig resources.
 type domainConfigState struct {
-	// (Available since v1.132.0) The ID of the domain config function.
+	// (String, Available since v1.132.0) The ID of the domain config function.
 	ConfigId *string `pulumi:"configId"`
 	// Name of the accelerated domain. This name without suffix can have a string of 1 to 63 characters, must contain only alphanumeric characters or "-", and must not begin or end with "-", and "-" must not in the 3th and 4th character positions at the same time. Suffix `.sh` and `.tel` are not supported.
 	DomainName *string `pulumi:"domainName"`
@@ -160,12 +160,12 @@ type domainConfigState struct {
 	FunctionName *string `pulumi:"functionName"`
 	// By configuring the function condition (rule engine) in the domain name configuration function parameters, Rule conditions can be created (Rule conditions can match and filter user requests by identifying various parameters carried in user requests). After each rule condition is created, a corresponding ConfigId will be generated, and the ConfigId can be referenced by other functions as a ParentId parameter, in this way, the rule conditions can be combined with the functional configuration to form a more flexible configuration.
 	ParentId *string `pulumi:"parentId"`
-	// (Available since v1.132.0) The Status of the function.
+	// (String, Available since v1.132.0) The Status of the function.
 	Status *string `pulumi:"status"`
 }
 
 type DomainConfigState struct {
-	// (Available since v1.132.0) The ID of the domain config function.
+	// (String, Available since v1.132.0) The ID of the domain config function.
 	ConfigId pulumi.StringPtrInput
 	// Name of the accelerated domain. This name without suffix can have a string of 1 to 63 characters, must contain only alphanumeric characters or "-", and must not begin or end with "-", and "-" must not in the 3th and 4th character positions at the same time. Suffix `.sh` and `.tel` are not supported.
 	DomainName pulumi.StringPtrInput
@@ -175,7 +175,7 @@ type DomainConfigState struct {
 	FunctionName pulumi.StringPtrInput
 	// By configuring the function condition (rule engine) in the domain name configuration function parameters, Rule conditions can be created (Rule conditions can match and filter user requests by identifying various parameters carried in user requests). After each rule condition is created, a corresponding ConfigId will be generated, and the ConfigId can be referenced by other functions as a ParentId parameter, in this way, the rule conditions can be combined with the functional configuration to form a more flexible configuration.
 	ParentId pulumi.StringPtrInput
-	// (Available since v1.132.0) The Status of the function.
+	// (String, Available since v1.132.0) The Status of the function.
 	Status pulumi.StringPtrInput
 }
 
@@ -299,7 +299,7 @@ func (o DomainConfigOutput) ToDomainConfigOutputWithContext(ctx context.Context)
 	return o
 }
 
-// (Available since v1.132.0) The ID of the domain config function.
+// (String, Available since v1.132.0) The ID of the domain config function.
 func (o DomainConfigOutput) ConfigId() pulumi.StringOutput {
 	return o.ApplyT(func(v *DomainConfig) pulumi.StringOutput { return v.ConfigId }).(pulumi.StringOutput)
 }
@@ -324,7 +324,7 @@ func (o DomainConfigOutput) ParentId() pulumi.StringOutput {
 	return o.ApplyT(func(v *DomainConfig) pulumi.StringOutput { return v.ParentId }).(pulumi.StringOutput)
 }
 
-// (Available since v1.132.0) The Status of the function.
+// (String, Available since v1.132.0) The Status of the function.
 func (o DomainConfigOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *DomainConfig) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

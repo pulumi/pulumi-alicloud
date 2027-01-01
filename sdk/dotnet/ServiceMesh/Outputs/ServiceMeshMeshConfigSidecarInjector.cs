@@ -42,7 +42,7 @@ namespace Pulumi.AliCloud.ServiceMesh.Outputs
         /// </summary>
         public readonly string? RequestMemory;
         /// <summary>
-        /// Other automatic injection Sidecar configuration (in YAML format)
+        /// (String) Other automatic injection Sidecar configuration (in YAML format)
         /// </summary>
         public readonly string? SidecarInjectorWebhookAsYaml;
 

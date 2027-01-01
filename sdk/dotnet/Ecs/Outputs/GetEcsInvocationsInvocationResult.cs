@@ -14,39 +14,39 @@ namespace Pulumi.AliCloud.Ecs.Outputs
     public sealed class GetEcsInvocationsInvocationResult
     {
         /// <summary>
-        /// The Base64-encoded command content.
+        /// (String) The Base64-encoded command content.
         /// </summary>
         public readonly string CommandContent;
         /// <summary>
-        /// The ID of the command.
+        /// The execution ID of the command.
         /// </summary>
         public readonly string CommandId;
         /// <summary>
-        /// The name of the command.
+        /// (String) The name of the command.
         /// </summary>
         public readonly string CommandName;
         /// <summary>
-        /// The type of the command.
+        /// (String) The type of the command.
         /// </summary>
         public readonly string CommandType;
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The schedule on which the recurring execution of the command takes place. For information about the value specifications, see [Cron expression](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/cron-expression).
+        /// (String) The schedule on which the recurring execution of the command takes place. For information about the value specifications, see [Cron expression](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/cron-expression).
         /// </summary>
         public readonly string Frequency;
         /// <summary>
-        /// The ID of the Invocation.
+        /// (String) The ID of the Invocation.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ID of the Invocation.
+        /// (String) The ID of the Invocation.
         /// </summary>
         public readonly string InvocationId;
         /// <summary>
-        /// The overall execution state of the command. The value of this parameter depends on the execution states on all the involved instances.
+        /// (String) The execution state on a single instance. Valid values: `Pending`, `Scheduled`, `Running`, `Success`, `Failed`, `Stopping`, `Stopped`, `PartialFailed`.
         /// </summary>
         public readonly string InvocationStatus;
         /// <summary>
@@ -54,23 +54,23 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEcsInvocationsInvocationInvokeInstanceResult> InvokeInstances;
         /// <summary>
-        /// The overall execution state of the command. **Note:** We recommend that you ignore this parameter and check the value of the `InvocationStatus` response parameter for the overall execution state.
+        /// The overall execution state of the command. The value of this parameter depends on the execution states on all the involved instances. Valid values: `Running`, `Finished`, `Failed`, `PartialFailed`, `Stopped`.
         /// </summary>
         public readonly string InvokeStatus;
         /// <summary>
-        /// The custom parameters in the command.
+        /// (String) The custom parameters in the command.
         /// </summary>
         public readonly string Parameters;
         /// <summary>
-        /// Indicates the execution mode of the command.
+        /// (String) Indicates the execution mode of the command.
         /// </summary>
         public readonly string RepeatMode;
         /// <summary>
-        /// Indicates whether the commands are to be automatically run.
+        /// (Bool) Indicates whether the commands are to be automatically run.
         /// </summary>
         public readonly bool Timed;
         /// <summary>
-        /// The username that was used to run the command on the instance.
+        /// (String) The username that was used to run the command on the instance.
         /// </summary>
         public readonly string Username;
 

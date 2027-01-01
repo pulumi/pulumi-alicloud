@@ -27,7 +27,7 @@ class ResourceRecordArgs:
         The set of arguments for constructing a ResourceRecord resource.
 
         :param pulumi.Input[_builtins.str] record_id: The record's id, should be unique.
-        :param pulumi.Input[_builtins.str] resource_name: The name defined in log_resource, log service have some internal resource, like sls.common.user, sls.common.user_group. More detail see [Resource Data Structure](https://www.alibabacloud.com/help/en/sls/developer-reference/data-structure-of-alert-resource-data).
+        :param pulumi.Input[_builtins.str] resource_name: The name defined in `log_resource`, log service have some internal resource, such as `sls.common.user` and `sls.common.user_group`. More detail see [Resource Data Structure](https://www.alibabacloud.com/help/en/sls/developer-reference/data-structure-of-alert-resource-data).
         :param pulumi.Input[_builtins.str] tag: The record's tag, can be used for search.
         :param pulumi.Input[_builtins.str] value: The json value of record. More detail see [Resource Data Structure](https://www.alibabacloud.com/help/en/sls/developer-reference/data-structure-of-alert-resource-data).
         """
@@ -52,7 +52,7 @@ class ResourceRecordArgs:
     @pulumi.getter(name="resourceName")
     def resource_name(self) -> pulumi.Input[_builtins.str]:
         """
-        The name defined in log_resource, log service have some internal resource, like sls.common.user, sls.common.user_group. More detail see [Resource Data Structure](https://www.alibabacloud.com/help/en/sls/developer-reference/data-structure-of-alert-resource-data).
+        The name defined in `log_resource`, log service have some internal resource, such as `sls.common.user` and `sls.common.user_group`. More detail see [Resource Data Structure](https://www.alibabacloud.com/help/en/sls/developer-reference/data-structure-of-alert-resource-data).
         """
         return pulumi.get(self, "resource_name")
 
@@ -96,7 +96,7 @@ class _ResourceRecordState:
         Input properties used for looking up and filtering ResourceRecord resources.
 
         :param pulumi.Input[_builtins.str] record_id: The record's id, should be unique.
-        :param pulumi.Input[_builtins.str] resource_name: The name defined in log_resource, log service have some internal resource, like sls.common.user, sls.common.user_group. More detail see [Resource Data Structure](https://www.alibabacloud.com/help/en/sls/developer-reference/data-structure-of-alert-resource-data).
+        :param pulumi.Input[_builtins.str] resource_name: The name defined in `log_resource`, log service have some internal resource, such as `sls.common.user` and `sls.common.user_group`. More detail see [Resource Data Structure](https://www.alibabacloud.com/help/en/sls/developer-reference/data-structure-of-alert-resource-data).
         :param pulumi.Input[_builtins.str] tag: The record's tag, can be used for search.
         :param pulumi.Input[_builtins.str] value: The json value of record. More detail see [Resource Data Structure](https://www.alibabacloud.com/help/en/sls/developer-reference/data-structure-of-alert-resource-data).
         """
@@ -125,7 +125,7 @@ class _ResourceRecordState:
     @pulumi.getter(name="resourceName")
     def resource_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name defined in log_resource, log service have some internal resource, like sls.common.user, sls.common.user_group. More detail see [Resource Data Structure](https://www.alibabacloud.com/help/en/sls/developer-reference/data-structure-of-alert-resource-data).
+        The name defined in `log_resource`, log service have some internal resource, such as `sls.common.user` and `sls.common.user_group`. More detail see [Resource Data Structure](https://www.alibabacloud.com/help/en/sls/developer-reference/data-structure-of-alert-resource-data).
         """
         return pulumi.get(self, "resource_name")
 
@@ -242,7 +242,7 @@ class ResourceRecord(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] record_id: The record's id, should be unique.
-        :param pulumi.Input[_builtins.str] resource_name_: The name defined in log_resource, log service have some internal resource, like sls.common.user, sls.common.user_group. More detail see [Resource Data Structure](https://www.alibabacloud.com/help/en/sls/developer-reference/data-structure-of-alert-resource-data).
+        :param pulumi.Input[_builtins.str] resource_name_: The name defined in `log_resource`, log service have some internal resource, such as `sls.common.user` and `sls.common.user_group`. More detail see [Resource Data Structure](https://www.alibabacloud.com/help/en/sls/developer-reference/data-structure-of-alert-resource-data).
         :param pulumi.Input[_builtins.str] tag: The record's tag, can be used for search.
         :param pulumi.Input[_builtins.str] value: The json value of record. More detail see [Resource Data Structure](https://www.alibabacloud.com/help/en/sls/developer-reference/data-structure-of-alert-resource-data).
         """
@@ -384,7 +384,7 @@ class ResourceRecord(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] record_id: The record's id, should be unique.
-        :param pulumi.Input[_builtins.str] resource_name_: The name defined in log_resource, log service have some internal resource, like sls.common.user, sls.common.user_group. More detail see [Resource Data Structure](https://www.alibabacloud.com/help/en/sls/developer-reference/data-structure-of-alert-resource-data).
+        :param pulumi.Input[_builtins.str] resource_name_: The name defined in `log_resource`, log service have some internal resource, such as `sls.common.user` and `sls.common.user_group`. More detail see [Resource Data Structure](https://www.alibabacloud.com/help/en/sls/developer-reference/data-structure-of-alert-resource-data).
         :param pulumi.Input[_builtins.str] tag: The record's tag, can be used for search.
         :param pulumi.Input[_builtins.str] value: The json value of record. More detail see [Resource Data Structure](https://www.alibabacloud.com/help/en/sls/developer-reference/data-structure-of-alert-resource-data).
         """
@@ -424,7 +424,7 @@ class ResourceRecord(pulumi.CustomResource):
     @pulumi.getter(name="resourceName")
     def resource_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name defined in log_resource, log service have some internal resource, like sls.common.user, sls.common.user_group. More detail see [Resource Data Structure](https://www.alibabacloud.com/help/en/sls/developer-reference/data-structure-of-alert-resource-data).
+        The name defined in `log_resource`, log service have some internal resource, such as `sls.common.user` and `sls.common.user_group`. More detail see [Resource Data Structure](https://www.alibabacloud.com/help/en/sls/developer-reference/data-structure-of-alert-resource-data).
         """
         return pulumi.get(self, "resource_name")
 

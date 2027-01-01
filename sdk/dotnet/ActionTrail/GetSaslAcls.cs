@@ -124,7 +124,7 @@ namespace Pulumi.AliCloud.ActionTrail
         public string AclResourceName { get; set; } = null!;
 
         /// <summary>
-        /// Get results for the specified resource type.
+        /// Get results for the specified resource type. Valid values: `Group`, `Topic`.
         /// </summary>
         [Input("aclResourceType", required: true)]
         public string AclResourceType { get; set; } = null!;
@@ -162,7 +162,7 @@ namespace Pulumi.AliCloud.ActionTrail
         public Input<string> AclResourceName { get; set; } = null!;
 
         /// <summary>
-        /// Get results for the specified resource type.
+        /// Get results for the specified resource type. Valid values: `Group`, `Topic`.
         /// </summary>
         [Input("aclResourceType", required: true)]
         public Input<string> AclResourceType { get; set; } = null!;
@@ -196,15 +196,15 @@ namespace Pulumi.AliCloud.ActionTrail
     public sealed class GetSaslAclsResult
     {
         /// <summary>
-        /// The resource name of the sasl acl.
+        /// (String) The resource name of the sasl acl.
         /// </summary>
         public readonly string AclResourceName;
         /// <summary>
-        /// The resource type of the sasl acl.
+        /// (String) The resource type of the sasl acl.
         /// </summary>
         public readonly string AclResourceType;
         /// <summary>
-        /// A list of sasl acls. Each element contains the following attributes:
+        /// A list of sasl acls.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetSaslAclsAclResult> Acls;
         /// <summary>
@@ -214,7 +214,7 @@ namespace Pulumi.AliCloud.ActionTrail
         public readonly string InstanceId;
         public readonly string? OutputFile;
         /// <summary>
-        /// The username of the sasl acl.
+        /// (String) The username of the sasl acl.
         /// </summary>
         public readonly string Username;
 

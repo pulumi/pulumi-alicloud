@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.AliCloud.DatabaseFilesystem
 {
     /// <summary>
-    /// &gt; **NOTE:** This resource has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS](https://help.aliyun.com/en/dbfs/).
+    /// &gt; **DEPRECATED:** This resource has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS](https://www.alibabacloud.com/help/en/dbfs/).
     /// 
     /// Provides a DBFS Dbfs Instance resource. An instance of a database file system is equivalent to a file system and can store data of file types.
     /// 
@@ -66,13 +66,13 @@ namespace Pulumi.AliCloud.DatabaseFilesystem
         public Output<string> AdvancedFeatures { get; private set; } = null!;
 
         /// <summary>
-        /// Category of database file system.
+        /// Category of database file system. Valid values: `Standard`, `Enterprise`.
         /// </summary>
         [Output("category")]
         public Output<string> Category { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -84,20 +84,22 @@ namespace Pulumi.AliCloud.DatabaseFilesystem
         public Output<bool?> DeleteSnapshot { get; private set; } = null!;
 
         /// <summary>
-        /// The collection of ECS instances mounted to the Database file system. See `EcsList` below.  **NOTE:** Field 'ecs_list' has been deprecated from provider version 1.156.0 and it will be removed in the future version. Please use the new resource 'alicloud_dbfs_instance_attachment' to attach ECS and DBFS. See `EcsList` below.
+        /// The collection of ECS instances mounted to the Database file system. See `EcsList` below.
+        /// 
+        /// &gt; **NOTE:** Field `EcsList` has been deprecated from provider version 1.156.0 and it will be removed in the future version. Please use the new resource `alicloud.databasefilesystem.InstanceAttachment` to attach ECS and DBFS. See `EcsList` below.
         /// </summary>
         [Output("ecsLists")]
         [Obsolete(@"Field 'ecs_list' has been deprecated from provider version 1.156.0 and it will be removed in the future version. Please use the new resource 'alicloud_dbfs_instance_attachment' to attach ECS and DBFS.")]
         public Output<ImmutableArray<Outputs.InstanceEcsList>> EcsLists { get; private set; } = null!;
 
         /// <summary>
-        /// Whether to create DBFS in RAID mode. If created in RAID mode, the capacity is at least 66GB.Valid values: true or false. Default value: false.
+        /// Whether to create DBFS in RAID mode. If created in RAID mode, the capacity is at least 66GB.Valid values: `True` or `False`. Default value: `False`.
         /// </summary>
         [Output("enableRaid")]
         public Output<bool?> EnableRaid { get; private set; } = null!;
 
         /// <summary>
-        /// Whether to encrypt DBFS.Valid values: true or false. Default value: false.
+        /// Whether to encrypt DBFS.Valid values: `True` or `False`. Default value: `False`.
         /// </summary>
         [Output("encryption")]
         public Output<bool?> Encryption { get; private set; } = null!;
@@ -109,7 +111,7 @@ namespace Pulumi.AliCloud.DatabaseFilesystem
         public Output<string> FsName { get; private set; } = null!;
 
         /// <summary>
-        /// . Field 'instance_name' has been deprecated from provider version 1.212.0. New field 'fs_name' instead.
+        /// . Field `InstanceName` has been deprecated from provider version 1.212.0. New field `FsName` instead.
         /// </summary>
         [Output("instanceName")]
         [Obsolete(@"Field 'instance_name' has been deprecated since provider version 1.212.0. New field 'fs_name' instead.")]
@@ -117,9 +119,9 @@ namespace Pulumi.AliCloud.DatabaseFilesystem
 
         /// <summary>
         /// Instance type. Value range:
-        /// - dbfs.small
-        /// - dbfs.medium
-        /// - dbfs.large (default)
+        /// - `dbfs.small`
+        /// - `dbfs.medium`
+        /// - `dbfs.large` (default)
         /// </summary>
         [Output("instanceType")]
         public Output<string?> InstanceType { get; private set; } = null!;
@@ -132,10 +134,10 @@ namespace Pulumi.AliCloud.DatabaseFilesystem
 
         /// <summary>
         /// When you create a DBFS instance, set the performance level of the DBFS instance. Value range:
-        /// - PL0: single disk maximum random read-write IOPS 10000
-        /// - PL1: highest random read-write IOPS 50000 per disk (default)
-        /// - PL2: single disk maximum random read-write IOPS 100000
-        /// - PL3: single disk maximum random read-write IOPS 1 million.
+        /// - `PL0`: single disk maximum random read-write IOPS 10000
+        /// - `PL1`: highest random read-write IOPS 50000 per disk (default)
+        /// - `PL2`: single disk maximum random read-write IOPS 100000
+        /// - `PL3`: single disk maximum random read-write IOPS 1 million.
         /// </summary>
         [Output("performanceLevel")]
         public Output<string> PerformanceLevel { get; private set; } = null!;
@@ -159,7 +161,7 @@ namespace Pulumi.AliCloud.DatabaseFilesystem
         public Output<string> SnapshotId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -174,9 +176,10 @@ namespace Pulumi.AliCloud.DatabaseFilesystem
 
         /// <summary>
         /// The usage scenario of DBFS. Value range:
-        /// - MySQL 5.7
-        /// - PostgreSQL
-        /// - MongoDB.
+        /// - `MySQL 5.7`
+        /// - `PostgreSQL`
+        /// - `MongoDB`.
+        /// - `DataCube`
         /// </summary>
         [Output("usedScene")]
         public Output<string?> UsedScene { get; private set; } = null!;
@@ -240,7 +243,7 @@ namespace Pulumi.AliCloud.DatabaseFilesystem
         public Input<string>? AdvancedFeatures { get; set; }
 
         /// <summary>
-        /// Category of database file system.
+        /// Category of database file system. Valid values: `Standard`, `Enterprise`.
         /// </summary>
         [Input("category", required: true)]
         public Input<string> Category { get; set; } = null!;
@@ -255,7 +258,9 @@ namespace Pulumi.AliCloud.DatabaseFilesystem
         private InputList<Inputs.InstanceEcsListArgs>? _ecsLists;
 
         /// <summary>
-        /// The collection of ECS instances mounted to the Database file system. See `EcsList` below.  **NOTE:** Field 'ecs_list' has been deprecated from provider version 1.156.0 and it will be removed in the future version. Please use the new resource 'alicloud_dbfs_instance_attachment' to attach ECS and DBFS. See `EcsList` below.
+        /// The collection of ECS instances mounted to the Database file system. See `EcsList` below.
+        /// 
+        /// &gt; **NOTE:** Field `EcsList` has been deprecated from provider version 1.156.0 and it will be removed in the future version. Please use the new resource `alicloud.databasefilesystem.InstanceAttachment` to attach ECS and DBFS. See `EcsList` below.
         /// </summary>
         [Obsolete(@"Field 'ecs_list' has been deprecated from provider version 1.156.0 and it will be removed in the future version. Please use the new resource 'alicloud_dbfs_instance_attachment' to attach ECS and DBFS.")]
         public InputList<Inputs.InstanceEcsListArgs> EcsLists
@@ -265,13 +270,13 @@ namespace Pulumi.AliCloud.DatabaseFilesystem
         }
 
         /// <summary>
-        /// Whether to create DBFS in RAID mode. If created in RAID mode, the capacity is at least 66GB.Valid values: true or false. Default value: false.
+        /// Whether to create DBFS in RAID mode. If created in RAID mode, the capacity is at least 66GB.Valid values: `True` or `False`. Default value: `False`.
         /// </summary>
         [Input("enableRaid")]
         public Input<bool>? EnableRaid { get; set; }
 
         /// <summary>
-        /// Whether to encrypt DBFS.Valid values: true or false. Default value: false.
+        /// Whether to encrypt DBFS.Valid values: `True` or `False`. Default value: `False`.
         /// </summary>
         [Input("encryption")]
         public Input<bool>? Encryption { get; set; }
@@ -283,7 +288,7 @@ namespace Pulumi.AliCloud.DatabaseFilesystem
         public Input<string>? FsName { get; set; }
 
         /// <summary>
-        /// . Field 'instance_name' has been deprecated from provider version 1.212.0. New field 'fs_name' instead.
+        /// . Field `InstanceName` has been deprecated from provider version 1.212.0. New field `FsName` instead.
         /// </summary>
         [Input("instanceName")]
         [Obsolete(@"Field 'instance_name' has been deprecated since provider version 1.212.0. New field 'fs_name' instead.")]
@@ -291,9 +296,9 @@ namespace Pulumi.AliCloud.DatabaseFilesystem
 
         /// <summary>
         /// Instance type. Value range:
-        /// - dbfs.small
-        /// - dbfs.medium
-        /// - dbfs.large (default)
+        /// - `dbfs.small`
+        /// - `dbfs.medium`
+        /// - `dbfs.large` (default)
         /// </summary>
         [Input("instanceType")]
         public Input<string>? InstanceType { get; set; }
@@ -306,10 +311,10 @@ namespace Pulumi.AliCloud.DatabaseFilesystem
 
         /// <summary>
         /// When you create a DBFS instance, set the performance level of the DBFS instance. Value range:
-        /// - PL0: single disk maximum random read-write IOPS 10000
-        /// - PL1: highest random read-write IOPS 50000 per disk (default)
-        /// - PL2: single disk maximum random read-write IOPS 100000
-        /// - PL3: single disk maximum random read-write IOPS 1 million.
+        /// - `PL0`: single disk maximum random read-write IOPS 10000
+        /// - `PL1`: highest random read-write IOPS 50000 per disk (default)
+        /// - `PL2`: single disk maximum random read-write IOPS 100000
+        /// - `PL3`: single disk maximum random read-write IOPS 1 million.
         /// </summary>
         [Input("performanceLevel")]
         public Input<string>? PerformanceLevel { get; set; }
@@ -348,9 +353,10 @@ namespace Pulumi.AliCloud.DatabaseFilesystem
 
         /// <summary>
         /// The usage scenario of DBFS. Value range:
-        /// - MySQL 5.7
-        /// - PostgreSQL
-        /// - MongoDB.
+        /// - `MySQL 5.7`
+        /// - `PostgreSQL`
+        /// - `MongoDB`.
+        /// - `DataCube`
         /// </summary>
         [Input("usedScene")]
         public Input<string>? UsedScene { get; set; }
@@ -376,13 +382,13 @@ namespace Pulumi.AliCloud.DatabaseFilesystem
         public Input<string>? AdvancedFeatures { get; set; }
 
         /// <summary>
-        /// Category of database file system.
+        /// Category of database file system. Valid values: `Standard`, `Enterprise`.
         /// </summary>
         [Input("category")]
         public Input<string>? Category { get; set; }
 
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -397,7 +403,9 @@ namespace Pulumi.AliCloud.DatabaseFilesystem
         private InputList<Inputs.InstanceEcsListGetArgs>? _ecsLists;
 
         /// <summary>
-        /// The collection of ECS instances mounted to the Database file system. See `EcsList` below.  **NOTE:** Field 'ecs_list' has been deprecated from provider version 1.156.0 and it will be removed in the future version. Please use the new resource 'alicloud_dbfs_instance_attachment' to attach ECS and DBFS. See `EcsList` below.
+        /// The collection of ECS instances mounted to the Database file system. See `EcsList` below.
+        /// 
+        /// &gt; **NOTE:** Field `EcsList` has been deprecated from provider version 1.156.0 and it will be removed in the future version. Please use the new resource `alicloud.databasefilesystem.InstanceAttachment` to attach ECS and DBFS. See `EcsList` below.
         /// </summary>
         [Obsolete(@"Field 'ecs_list' has been deprecated from provider version 1.156.0 and it will be removed in the future version. Please use the new resource 'alicloud_dbfs_instance_attachment' to attach ECS and DBFS.")]
         public InputList<Inputs.InstanceEcsListGetArgs> EcsLists
@@ -407,13 +415,13 @@ namespace Pulumi.AliCloud.DatabaseFilesystem
         }
 
         /// <summary>
-        /// Whether to create DBFS in RAID mode. If created in RAID mode, the capacity is at least 66GB.Valid values: true or false. Default value: false.
+        /// Whether to create DBFS in RAID mode. If created in RAID mode, the capacity is at least 66GB.Valid values: `True` or `False`. Default value: `False`.
         /// </summary>
         [Input("enableRaid")]
         public Input<bool>? EnableRaid { get; set; }
 
         /// <summary>
-        /// Whether to encrypt DBFS.Valid values: true or false. Default value: false.
+        /// Whether to encrypt DBFS.Valid values: `True` or `False`. Default value: `False`.
         /// </summary>
         [Input("encryption")]
         public Input<bool>? Encryption { get; set; }
@@ -425,7 +433,7 @@ namespace Pulumi.AliCloud.DatabaseFilesystem
         public Input<string>? FsName { get; set; }
 
         /// <summary>
-        /// . Field 'instance_name' has been deprecated from provider version 1.212.0. New field 'fs_name' instead.
+        /// . Field `InstanceName` has been deprecated from provider version 1.212.0. New field `FsName` instead.
         /// </summary>
         [Input("instanceName")]
         [Obsolete(@"Field 'instance_name' has been deprecated since provider version 1.212.0. New field 'fs_name' instead.")]
@@ -433,9 +441,9 @@ namespace Pulumi.AliCloud.DatabaseFilesystem
 
         /// <summary>
         /// Instance type. Value range:
-        /// - dbfs.small
-        /// - dbfs.medium
-        /// - dbfs.large (default)
+        /// - `dbfs.small`
+        /// - `dbfs.medium`
+        /// - `dbfs.large` (default)
         /// </summary>
         [Input("instanceType")]
         public Input<string>? InstanceType { get; set; }
@@ -448,10 +456,10 @@ namespace Pulumi.AliCloud.DatabaseFilesystem
 
         /// <summary>
         /// When you create a DBFS instance, set the performance level of the DBFS instance. Value range:
-        /// - PL0: single disk maximum random read-write IOPS 10000
-        /// - PL1: highest random read-write IOPS 50000 per disk (default)
-        /// - PL2: single disk maximum random read-write IOPS 100000
-        /// - PL3: single disk maximum random read-write IOPS 1 million.
+        /// - `PL0`: single disk maximum random read-write IOPS 10000
+        /// - `PL1`: highest random read-write IOPS 50000 per disk (default)
+        /// - `PL2`: single disk maximum random read-write IOPS 100000
+        /// - `PL3`: single disk maximum random read-write IOPS 1 million.
         /// </summary>
         [Input("performanceLevel")]
         public Input<string>? PerformanceLevel { get; set; }
@@ -475,7 +483,7 @@ namespace Pulumi.AliCloud.DatabaseFilesystem
         public Input<string>? SnapshotId { get; set; }
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -496,9 +504,10 @@ namespace Pulumi.AliCloud.DatabaseFilesystem
 
         /// <summary>
         /// The usage scenario of DBFS. Value range:
-        /// - MySQL 5.7
-        /// - PostgreSQL
-        /// - MongoDB.
+        /// - `MySQL 5.7`
+        /// - `PostgreSQL`
+        /// - `MongoDB`.
+        /// - `DataCube`
         /// </summary>
         [Input("usedScene")]
         public Input<string>? UsedScene { get; set; }

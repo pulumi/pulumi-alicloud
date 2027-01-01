@@ -14,31 +14,31 @@ namespace Pulumi.AliCloud.Eci.Outputs
     public sealed class GetVirtualNodesNodeEventResult
     {
         /// <summary>
-        /// The number of occurrences.
+        /// (Int) The number of occurrences.
         /// </summary>
         public readonly int Count;
         /// <summary>
-        /// The first presentation time stamp.
+        /// (String) The first presentation time stamp.
         /// </summary>
         public readonly string FirstTimestamp;
         /// <summary>
-        /// The most recent time stamp.
+        /// (String) The most recent time stamp.
         /// </summary>
         public readonly string LastTimestamp;
         /// <summary>
-        /// The event of the message body.
+        /// (String) The event of the message body.
         /// </summary>
         public readonly string Message;
         /// <summary>
-        /// The name of the event.
+        /// (String) The name of the event.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The causes of the incident.
+        /// (String) The causes of the incident.
         /// </summary>
         public readonly string Reason;
         /// <summary>
-        /// The Event type.
+        /// (String) The Event type.
         /// </summary>
         public readonly string Type;
 

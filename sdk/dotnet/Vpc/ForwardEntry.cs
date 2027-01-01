@@ -111,7 +111,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> ExternalPort { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.43.0) The id of the forward entry on the server.
+        /// (String, Available since v1.43.0) The id of the forward entry on the server.
         /// </summary>
         [Output("forwardEntryId")]
         public Output<string> ForwardEntryId { get; private set; } = null!;
@@ -163,7 +163,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<bool?> PortBreak { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.119.1) The status of forward entry.
+        /// (String, Available since v1.119.1) The status of forward entry.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -299,7 +299,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? ExternalPort { get; set; }
 
         /// <summary>
-        /// (Available since v1.43.0) The id of the forward entry on the server.
+        /// (String, Available since v1.43.0) The id of the forward entry on the server.
         /// </summary>
         [Input("forwardEntryId")]
         public Input<string>? ForwardEntryId { get; set; }
@@ -351,7 +351,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<bool>? PortBreak { get; set; }
 
         /// <summary>
-        /// (Available since v1.119.1) The status of forward entry.
+        /// (String, Available since v1.119.1) The status of forward entry.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

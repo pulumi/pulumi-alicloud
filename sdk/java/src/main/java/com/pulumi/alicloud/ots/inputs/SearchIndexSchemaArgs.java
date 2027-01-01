@@ -20,14 +20,14 @@ public final class SearchIndexSchemaArgs extends com.pulumi.resources.ResourceAr
     public static final SearchIndexSchemaArgs Empty = new SearchIndexSchemaArgs();
 
     /**
-     * A list of field schemas. See `fieldSchema` below.
+     * A list of field schemas. The Provider ignores field order when comparing the enclosing `schema` block. See `fieldSchema` below.
      * 
      */
     @Import(name="fieldSchemas", required=true)
     private Output<List<SearchIndexSchemaFieldSchemaArgs>> fieldSchemas;
 
     /**
-     * @return A list of field schemas. See `fieldSchema` below.
+     * @return A list of field schemas. The Provider ignores field order when comparing the enclosing `schema` block. See `fieldSchema` below.
      * 
      */
     public Output<List<SearchIndexSchemaFieldSchemaArgs>> fieldSchemas() {
@@ -91,7 +91,7 @@ public final class SearchIndexSchemaArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param fieldSchemas A list of field schemas. See `fieldSchema` below.
+         * @param fieldSchemas A list of field schemas. The Provider ignores field order when comparing the enclosing `schema` block. See `fieldSchema` below.
          * 
          * @return builder
          * 
@@ -102,7 +102,7 @@ public final class SearchIndexSchemaArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param fieldSchemas A list of field schemas. See `fieldSchema` below.
+         * @param fieldSchemas A list of field schemas. The Provider ignores field order when comparing the enclosing `schema` block. See `fieldSchema` below.
          * 
          * @return builder
          * 
@@ -112,7 +112,7 @@ public final class SearchIndexSchemaArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param fieldSchemas A list of field schemas. See `fieldSchema` below.
+         * @param fieldSchemas A list of field schemas. The Provider ignores field order when comparing the enclosing `schema` block. See `fieldSchema` below.
          * 
          * @return builder
          * 

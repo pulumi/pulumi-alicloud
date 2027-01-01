@@ -13,14 +13,60 @@ namespace Pulumi.AliCloud.Yundun.Outputs
     [OutputType]
     public sealed class GetDBAuditInstanceInstanceResult
     {
+        /// <summary>
+        /// (String) The instance's remark.
+        /// </summary>
         public readonly string Description;
+        /// <summary>
+        /// (String) The instance's id.
+        /// </summary>
         public readonly string Id;
+        /// <summary>
+        /// (String) The instance's status.
+        /// </summary>
         public readonly string InstanceStatus;
+        /// <summary>
+        /// (String) The instance's license code.
+        /// </summary>
         public readonly string LicenseCode;
+        /// <summary>
+        /// (String) The instance's private domain name.
+        /// </summary>
         public readonly string PrivateDomain;
+        /// <summary>
+        /// (Optional, String) The instance's public domain name.
+        /// </summary>
         public readonly string PublicDomain;
+        /// <summary>
+        /// (Bool) The instance's public network access configuration.
+        /// </summary>
         public readonly bool PublicNetworkAccess;
+        /// <summary>
+        /// A map of tags assigned to the dbaudit instance. It must be in the format:
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using AliCloud = Pulumi.AliCloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var instance = AliCloud.Yundun.GetDBAuditInstance.Invoke(new()
+        ///     {
+        ///         Tags = 
+        ///         {
+        ///             { "tagKey1", "tagValue1" },
+        ///         },
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
+        /// <summary>
+        /// (String) The instance's vSwitch ID.
+        /// </summary>
         public readonly string UserVswitchId;
 
         [OutputConstructor]

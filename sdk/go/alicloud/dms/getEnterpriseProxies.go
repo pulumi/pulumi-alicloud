@@ -13,7 +13,7 @@ import (
 
 // This data source provides the Dms Enterprise Proxies of the current Alibaba Cloud user.
 //
-// > **NOTE:** Available in v1.188.0+.
+// > **NOTE:** Available since v1.188.0+.
 //
 // ## Example Usage
 //
@@ -64,11 +64,12 @@ type GetEnterpriseProxiesArgs struct {
 // A collection of values returned by getEnterpriseProxies.
 type GetEnterpriseProxiesResult struct {
 	// The provider-assigned unique ID for this managed resource.
-	Id         string                      `pulumi:"id"`
-	Ids        []string                    `pulumi:"ids"`
-	OutputFile *string                     `pulumi:"outputFile"`
-	Proxies    []GetEnterpriseProxiesProxy `pulumi:"proxies"`
-	Tid        *string                     `pulumi:"tid"`
+	Id         string   `pulumi:"id"`
+	Ids        []string `pulumi:"ids"`
+	OutputFile *string  `pulumi:"outputFile"`
+	// A list of Dms Enterprise Proxies.
+	Proxies []GetEnterpriseProxiesProxy `pulumi:"proxies"`
+	Tid     *string                     `pulumi:"tid"`
 }
 
 func GetEnterpriseProxiesOutput(ctx *pulumi.Context, args GetEnterpriseProxiesOutputArgs, opts ...pulumi.InvokeOption) GetEnterpriseProxiesResultOutput {
@@ -118,6 +119,7 @@ func (o GetEnterpriseProxiesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEnterpriseProxiesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
+// A list of Dms Enterprise Proxies.
 func (o GetEnterpriseProxiesResultOutput) Proxies() GetEnterpriseProxiesProxyArrayOutput {
 	return o.ApplyT(func(v GetEnterpriseProxiesResult) []GetEnterpriseProxiesProxy { return v.Proxies }).(GetEnterpriseProxiesProxyArrayOutput)
 }

@@ -61,7 +61,7 @@ type LookupAlertResourceArgs struct {
 	Lang *string `pulumi:"lang"`
 	// The project of alert resource when type is project.
 	Project *string `pulumi:"project"`
-	// The type of alert resources, must be user or project, 'user' for init aliyuncloud account's alert center resource, including project named sls-alert-{uid}-{region} and some dashboards; 'project' for init project's alert resource, including logstore named internal-alert-history and alert dashboard.
+	// The type of alert resources, must be user or project, `user` for init aliyuncloud account's alert center resource, including project named sls-alert-{uid}-{region} and some dashboards; `project` for init project's alert resource, including logstore named internal-alert-history and alert dashboard. Valid values: `user`, `project`.
 	Type string `pulumi:"type"`
 }
 
@@ -85,7 +85,7 @@ type LookupAlertResourceOutputArgs struct {
 	Lang pulumi.StringPtrInput `pulumi:"lang"`
 	// The project of alert resource when type is project.
 	Project pulumi.StringPtrInput `pulumi:"project"`
-	// The type of alert resources, must be user or project, 'user' for init aliyuncloud account's alert center resource, including project named sls-alert-{uid}-{region} and some dashboards; 'project' for init project's alert resource, including logstore named internal-alert-history and alert dashboard.
+	// The type of alert resources, must be user or project, `user` for init aliyuncloud account's alert center resource, including project named sls-alert-{uid}-{region} and some dashboards; `project` for init project's alert resource, including logstore named internal-alert-history and alert dashboard. Valid values: `user`, `project`.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 

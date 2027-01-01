@@ -17,14 +17,14 @@ public final class LoginProfileState extends com.pulumi.resources.ResourceArgs {
     public static final LoginProfileState Empty = new LoginProfileState();
 
     /**
-     * Creation time.
+     * (String) Creation time.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return Creation time.
+     * @return (String) Creation time.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -128,7 +128,7 @@ public final class LoginProfileState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime Creation time.
+         * @param createTime (String) Creation time.
          * 
          * @return builder
          * 
@@ -139,7 +139,7 @@ public final class LoginProfileState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime Creation time.
+         * @param createTime (String) Creation time.
          * 
          * @return builder
          * 

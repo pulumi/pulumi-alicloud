@@ -13,13 +13,16 @@ namespace Pulumi.AliCloud.Dns.Outputs
     [OutputType]
     public sealed class GetResolutionLinesLineResult
     {
+        /// <summary>
+        /// (String) Line code.
+        /// </summary>
         public readonly string LineCode;
         /// <summary>
-        /// Line display name.
+        /// (String) Line display name.
         /// </summary>
         public readonly string LineDisplayName;
         /// <summary>
-        /// Line name.
+        /// (String) Line name.
         /// </summary>
         public readonly string LineName;
 

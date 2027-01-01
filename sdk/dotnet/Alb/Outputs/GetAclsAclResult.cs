@@ -18,7 +18,7 @@ namespace Pulumi.AliCloud.Alb.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAclsAclAclEntryResult> AclEntries;
         /// <summary>
-        /// Access Control Policy ID.
+        /// (String) Access Control Policy ID.
         /// </summary>
         public readonly string AclId;
         /// <summary>
@@ -26,11 +26,11 @@ namespace Pulumi.AliCloud.Alb.Outputs
         /// </summary>
         public readonly string AclName;
         /// <summary>
-        /// Address Protocol Version.
+        /// (String) Address Protocol Version.
         /// </summary>
         public readonly string AddressIpVersion;
         /// <summary>
-        /// The ID of the Acl.
+        /// (String) The ID of the Acl.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -38,7 +38,7 @@ namespace Pulumi.AliCloud.Alb.Outputs
         /// </summary>
         public readonly string ResourceGroupId;
         /// <summary>
-        /// The state of the ACL. Valid values:`Provisioning` , `Available` and `Configuring`. `Provisioning`: The ACL is being created. `Available`: The ACL is available. `Configuring`: The ACL is being configured.
+        /// The state of the ACL. Valid values:`Provisioning`,`Available`And`Configuring`.  `Provisioning`: The ACL is being created. `Available`: The ACL is available. `Configuring`: The ACL is being configured.
         /// </summary>
         public readonly string Status;
 

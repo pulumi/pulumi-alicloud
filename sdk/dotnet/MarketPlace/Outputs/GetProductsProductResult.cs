@@ -18,35 +18,35 @@ namespace Pulumi.AliCloud.MarketPlace.Outputs
         /// </summary>
         public readonly int CategoryId;
         /// <summary>
-        /// The code of the product.
+        /// (String) The code of the product.
         /// </summary>
         public readonly string Code;
         /// <summary>
-        /// The delivery date of the product.
+        /// (String) The delivery date of the product.
         /// </summary>
         public readonly string DeliveryDate;
         /// <summary>
-        /// The delivery way of the product.
+        /// (String) The delivery way of the product.
         /// </summary>
         public readonly string DeliveryWay;
         /// <summary>
-        /// The image URL of the product.
+        /// (String) The image URL of the product.
         /// </summary>
         public readonly string ImageUrl;
         /// <summary>
-        /// The name of the product.
+        /// (String) The name of the product.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The operation system of the product.
+        /// (String) The operation system of the product.
         /// </summary>
         public readonly string OperationSystem;
         /// <summary>
-        /// The rating information of the product.
+        /// (String) The rating information of the product.
         /// </summary>
         public readonly string Score;
         /// <summary>
-        /// The short description of the product.
+        /// (String) The short description of the product.
         /// </summary>
         public readonly string ShortDescription;
         /// <summary>
@@ -58,19 +58,19 @@ namespace Pulumi.AliCloud.MarketPlace.Outputs
         /// </summary>
         public readonly int SupplierId;
         /// <summary>
-        /// The supplier name of the product.
+        /// (String) The supplier name of the product.
         /// </summary>
         public readonly string SupplierName;
         /// <summary>
-        /// The tags of the product.
+        /// (String) The tags of the product.
         /// </summary>
         public readonly string Tags;
         /// <summary>
-        /// The detail page URL of the product.
+        /// (String) The detail page URL of the product.
         /// </summary>
         public readonly string TargetUrl;
         /// <summary>
-        /// The warranty date of the product.
+        /// (String) The warranty date of the product.
         /// </summary>
         public readonly string WarrantyDate;
 

@@ -19,7 +19,7 @@ import javax.annotation.Nullable;
 public final class GetSecurityGroupsResult {
     private @Nullable Boolean enableDetails;
     /**
-     * @return A list of Security Groups. Each element contains the following attributes:
+     * @return A list of Security Groups.
      * 
      */
     private List<GetSecurityGroupsGroup> groups;
@@ -29,13 +29,13 @@ public final class GetSecurityGroupsResult {
      */
     private String id;
     /**
-     * @return A list of Security Group IDs.
+     * @return (List) A list of Security Group IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Security Group names.
+     * @return (List) A list of Security Group names.
      * 
      */
     private List<String> names;
@@ -43,18 +43,18 @@ public final class GetSecurityGroupsResult {
     private @Nullable Integer pageNumber;
     private @Nullable Integer pageSize;
     /**
-     * @return The Id of resource group which the securityGroup belongs.
+     * @return (String) The Id of resource group which the `securityGroup` belongs.
      * 
      */
     private @Nullable String resourceGroupId;
     /**
-     * @return A map of tags assigned to the ECS instance.
+     * @return (Optional, Map) A map of tags assigned to the ECS instance.
      * 
      */
     private @Nullable Map<String,String> tags;
     private Integer totalCount;
     /**
-     * @return The ID of the VPC that owns the security group.
+     * @return (String) The ID of the VPC that owns the security group.
      * 
      */
     private @Nullable String vpcId;
@@ -64,7 +64,7 @@ public final class GetSecurityGroupsResult {
         return Optional.ofNullable(this.enableDetails);
     }
     /**
-     * @return A list of Security Groups. Each element contains the following attributes:
+     * @return A list of Security Groups.
      * 
      */
     public List<GetSecurityGroupsGroup> groups() {
@@ -78,7 +78,7 @@ public final class GetSecurityGroupsResult {
         return this.id;
     }
     /**
-     * @return A list of Security Group IDs.
+     * @return (List) A list of Security Group IDs.
      * 
      */
     public List<String> ids() {
@@ -88,7 +88,7 @@ public final class GetSecurityGroupsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Security Group names.
+     * @return (List) A list of Security Group names.
      * 
      */
     public List<String> names() {
@@ -104,14 +104,14 @@ public final class GetSecurityGroupsResult {
         return Optional.ofNullable(this.pageSize);
     }
     /**
-     * @return The Id of resource group which the securityGroup belongs.
+     * @return (String) The Id of resource group which the `securityGroup` belongs.
      * 
      */
     public Optional<String> resourceGroupId() {
         return Optional.ofNullable(this.resourceGroupId);
     }
     /**
-     * @return A map of tags assigned to the ECS instance.
+     * @return (Optional, Map) A map of tags assigned to the ECS instance.
      * 
      */
     public Map<String,String> tags() {
@@ -121,7 +121,7 @@ public final class GetSecurityGroupsResult {
         return this.totalCount;
     }
     /**
-     * @return The ID of the VPC that owns the security group.
+     * @return (String) The ID of the VPC that owns the security group.
      * 
      */
     public Optional<String> vpcId() {

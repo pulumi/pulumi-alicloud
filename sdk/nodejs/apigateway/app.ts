@@ -13,6 +13,8 @@ import * as utilities from "../utilities";
  *
  * > **NOTE:** Terraform will auto build api app while it uses `alicloud.apigateway.App` to build api app.
  *
+ * > **NOTE:** Reading `appKey`, `appSecret` and `appCode` requires the `apigateway:DescribeAppSecurity` permission. Accounts that only grant the app CRUD actions will fail on `pulumi preview` or `pulumi up` for existing apps after upgrading.
+ *
  * ## Example Usage
  *
  * Basic Usage
@@ -77,7 +79,19 @@ export class App extends pulumi.CustomResource {
     }
 
     /**
-     * The description of the app. Defaults to null.
+     * (Computed, Sensitive, String, Available since v2.7.0) The APPCode of the app, which can be used as an alternative credential to call APIs. It is stored in the Terraform state as sensitive data.
+     */
+    declare public /*out*/ readonly appCode: pulumi.Output<string>;
+    /**
+     * (Computed, String, Available since v2.7.0) The key of the app, used as the identity to call APIs.
+     */
+    declare public /*out*/ readonly appKey: pulumi.Output<string>;
+    /**
+     * (Computed, Sensitive, String, Available since v2.7.0) The secret of the app. It is stored in the Terraform state as sensitive data and is required together with `appKey` to call APIs.
+     */
+    declare public /*out*/ readonly appSecret: pulumi.Output<string>;
+    /**
+     * The description of the app. Defaults to `null`.
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
@@ -102,6 +116,9 @@ export class App extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as AppState | undefined;
+            resourceInputs["appCode"] = state?.appCode;
+            resourceInputs["appKey"] = state?.appKey;
+            resourceInputs["appSecret"] = state?.appSecret;
             resourceInputs["description"] = state?.description;
             resourceInputs["name"] = state?.name;
             resourceInputs["tags"] = state?.tags;
@@ -110,8 +127,13 @@ export class App extends pulumi.CustomResource {
             resourceInputs["description"] = args?.description;
             resourceInputs["name"] = args?.name;
             resourceInputs["tags"] = args?.tags;
+            resourceInputs["appCode"] = undefined /*out*/;
+            resourceInputs["appKey"] = undefined /*out*/;
+            resourceInputs["appSecret"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
+        const secretOpts = { additionalSecretOutputs: ["appCode", "appSecret"] };
+        opts = pulumi.mergeOptions(opts, secretOpts);
         super(App.__pulumiType, name, resourceInputs, opts);
     }
 }
@@ -121,7 +143,19 @@ export class App extends pulumi.CustomResource {
  */
 export interface AppState {
     /**
-     * The description of the app. Defaults to null.
+     * (Computed, Sensitive, String, Available since v2.7.0) The APPCode of the app, which can be used as an alternative credential to call APIs. It is stored in the Terraform state as sensitive data.
+     */
+    appCode?: pulumi.Input<string | undefined>;
+    /**
+     * (Computed, String, Available since v2.7.0) The key of the app, used as the identity to call APIs.
+     */
+    appKey?: pulumi.Input<string | undefined>;
+    /**
+     * (Computed, Sensitive, String, Available since v2.7.0) The secret of the app. It is stored in the Terraform state as sensitive data and is required together with `appKey` to call APIs.
+     */
+    appSecret?: pulumi.Input<string | undefined>;
+    /**
+     * The description of the app. Defaults to `null`.
      */
     description?: pulumi.Input<string | undefined>;
     /**
@@ -139,7 +173,7 @@ export interface AppState {
  */
 export interface AppArgs {
     /**
-     * The description of the app. Defaults to null.
+     * The description of the app. Defaults to `null`.
      */
     description?: pulumi.Input<string | undefined>;
     /**

@@ -39,17 +39,12 @@ class DiJobArgs:
         :param pulumi.Input[Sequence[pulumi.Input['DiJobDestinationDataSourceSettingArgs']]] destination_data_source_settings: Destination data source See `destination_data_source_settings` below.
         :param pulumi.Input[_builtins.str] destination_data_source_type: The type of the target data source. Enumerated values: Hologres and Hive.
         :param pulumi.Input[_builtins.str] job_name: Task Name.
-        :param pulumi.Input[_builtins.str] migration_type: Synchronization type, optional enumeration values are:
-               
-               Fulllandrealtimeincremental (full and real-time incremental)
-               
-               RealtimeIncremental
-               
-               Full
-               
-               Offflineincremental
-               
-               FullAndOfflineIncremental (full amount + offline increment)
+        :param pulumi.Input[_builtins.str] migration_type: Synchronization type. Supported values:
+               - `Fulllandrealtimeincremental`: Full and real-time incremental.
+               - `RealtimeIncremental`: Real-time incremental.
+               - `Full`: Full.
+               - `Offflineincremental`: Offline incremental.
+               - `FullAndOfflineIncremental`: Full amount plus offline incremental.
         :param pulumi.Input['DiJobResourceSettingsArgs'] resource_settings: Resource Group Properties See `resource_settings` below.
         :param pulumi.Input[Sequence[pulumi.Input['DiJobSourceDataSourceSettingArgs']]] source_data_source_settings: Source data source setting List See `source_data_source_settings` below.
         :param pulumi.Input[_builtins.str] source_data_source_type: The type of the source data source. The enumerated value is MySQL.
@@ -116,17 +111,12 @@ class DiJobArgs:
     @pulumi.getter(name="migrationType")
     def migration_type(self) -> pulumi.Input[_builtins.str]:
         """
-        Synchronization type, optional enumeration values are:
-
-        Fulllandrealtimeincremental (full and real-time incremental)
-
-        RealtimeIncremental
-
-        Full
-
-        Offflineincremental
-
-        FullAndOfflineIncremental (full amount + offline increment)
+        Synchronization type. Supported values:
+        - `Fulllandrealtimeincremental`: Full and real-time incremental.
+        - `RealtimeIncremental`: Real-time incremental.
+        - `Full`: Full.
+        - `Offflineincremental`: Offline incremental.
+        - `FullAndOfflineIncremental`: Full amount plus offline incremental.
         """
         return pulumi.get(self, "migration_type")
 
@@ -253,20 +243,15 @@ class _DiJobState:
         :param pulumi.Input[_builtins.str] description: Description of the integration task
         :param pulumi.Input[Sequence[pulumi.Input['DiJobDestinationDataSourceSettingArgs']]] destination_data_source_settings: Destination data source See `destination_data_source_settings` below.
         :param pulumi.Input[_builtins.str] destination_data_source_type: The type of the target data source. Enumerated values: Hologres and Hive.
-        :param pulumi.Input[_builtins.int] di_job_id: Integration Task Id
+        :param pulumi.Input[_builtins.int] di_job_id: (Int) Integration Task Id
         :param pulumi.Input[_builtins.str] job_name: Task Name.
         :param pulumi.Input['DiJobJobSettingsArgs'] job_settings: The dimension settings of the synchronization task, including the DDL processing policy, the source and destination column data type mapping policy, and the task runtime parameters. See `job_settings` below.
-        :param pulumi.Input[_builtins.str] migration_type: Synchronization type, optional enumeration values are:
-               
-               Fulllandrealtimeincremental (full and real-time incremental)
-               
-               RealtimeIncremental
-               
-               Full
-               
-               Offflineincremental
-               
-               FullAndOfflineIncremental (full amount + offline increment)
+        :param pulumi.Input[_builtins.str] migration_type: Synchronization type. Supported values:
+               - `Fulllandrealtimeincremental`: Full and real-time incremental.
+               - `RealtimeIncremental`: Real-time incremental.
+               - `Full`: Full.
+               - `Offflineincremental`: Offline incremental.
+               - `FullAndOfflineIncremental`: Full amount plus offline incremental.
         :param pulumi.Input[_builtins.int] project_id: Project Id
         :param pulumi.Input['DiJobResourceSettingsArgs'] resource_settings: Resource Group Properties See `resource_settings` below.
         :param pulumi.Input[Sequence[pulumi.Input['DiJobSourceDataSourceSettingArgs']]] source_data_source_settings: Source data source setting List See `source_data_source_settings` below.
@@ -341,7 +326,7 @@ class _DiJobState:
     @pulumi.getter(name="diJobId")
     def di_job_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Integration Task Id
+        (Int) Integration Task Id
         """
         return pulumi.get(self, "di_job_id")
 
@@ -377,17 +362,12 @@ class _DiJobState:
     @pulumi.getter(name="migrationType")
     def migration_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Synchronization type, optional enumeration values are:
-
-        Fulllandrealtimeincremental (full and real-time incremental)
-
-        RealtimeIncremental
-
-        Full
-
-        Offflineincremental
-
-        FullAndOfflineIncremental (full amount + offline increment)
+        Synchronization type. Supported values:
+        - `Fulllandrealtimeincremental`: Full and real-time incremental.
+        - `RealtimeIncremental`: Real-time incremental.
+        - `Full`: Full.
+        - `Offflineincremental`: Offline incremental.
+        - `FullAndOfflineIncremental`: Full amount plus offline incremental.
         """
         return pulumi.get(self, "migration_type")
 
@@ -616,17 +596,12 @@ class DiJob(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] destination_data_source_type: The type of the target data source. Enumerated values: Hologres and Hive.
         :param pulumi.Input[_builtins.str] job_name: Task Name.
         :param pulumi.Input[Union['DiJobJobSettingsArgs', 'DiJobJobSettingsArgsDict', 'outputs.DiJobJobSettings']] job_settings: The dimension settings of the synchronization task, including the DDL processing policy, the source and destination column data type mapping policy, and the task runtime parameters. See `job_settings` below.
-        :param pulumi.Input[_builtins.str] migration_type: Synchronization type, optional enumeration values are:
-               
-               Fulllandrealtimeincremental (full and real-time incremental)
-               
-               RealtimeIncremental
-               
-               Full
-               
-               Offflineincremental
-               
-               FullAndOfflineIncremental (full amount + offline increment)
+        :param pulumi.Input[_builtins.str] migration_type: Synchronization type. Supported values:
+               - `Fulllandrealtimeincremental`: Full and real-time incremental.
+               - `RealtimeIncremental`: Real-time incremental.
+               - `Full`: Full.
+               - `Offflineincremental`: Offline incremental.
+               - `FullAndOfflineIncremental`: Full amount plus offline incremental.
         :param pulumi.Input[_builtins.int] project_id: Project Id
         :param pulumi.Input[Union['DiJobResourceSettingsArgs', 'DiJobResourceSettingsArgsDict', 'outputs.DiJobResourceSettings']] resource_settings: Resource Group Properties See `resource_settings` below.
         :param pulumi.Input[Sequence[pulumi.Input[Union['DiJobSourceDataSourceSettingArgs', 'DiJobSourceDataSourceSettingArgsDict', 'outputs.DiJobSourceDataSourceSetting']]]] source_data_source_settings: Source data source setting List See `source_data_source_settings` below.
@@ -860,20 +835,15 @@ class DiJob(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] description: Description of the integration task
         :param pulumi.Input[Sequence[pulumi.Input[Union['DiJobDestinationDataSourceSettingArgs', 'DiJobDestinationDataSourceSettingArgsDict', 'outputs.DiJobDestinationDataSourceSetting']]]] destination_data_source_settings: Destination data source See `destination_data_source_settings` below.
         :param pulumi.Input[_builtins.str] destination_data_source_type: The type of the target data source. Enumerated values: Hologres and Hive.
-        :param pulumi.Input[_builtins.int] di_job_id: Integration Task Id
+        :param pulumi.Input[_builtins.int] di_job_id: (Int) Integration Task Id
         :param pulumi.Input[_builtins.str] job_name: Task Name.
         :param pulumi.Input[Union['DiJobJobSettingsArgs', 'DiJobJobSettingsArgsDict', 'outputs.DiJobJobSettings']] job_settings: The dimension settings of the synchronization task, including the DDL processing policy, the source and destination column data type mapping policy, and the task runtime parameters. See `job_settings` below.
-        :param pulumi.Input[_builtins.str] migration_type: Synchronization type, optional enumeration values are:
-               
-               Fulllandrealtimeincremental (full and real-time incremental)
-               
-               RealtimeIncremental
-               
-               Full
-               
-               Offflineincremental
-               
-               FullAndOfflineIncremental (full amount + offline increment)
+        :param pulumi.Input[_builtins.str] migration_type: Synchronization type. Supported values:
+               - `Fulllandrealtimeincremental`: Full and real-time incremental.
+               - `RealtimeIncremental`: Real-time incremental.
+               - `Full`: Full.
+               - `Offflineincremental`: Offline incremental.
+               - `FullAndOfflineIncremental`: Full amount plus offline incremental.
         :param pulumi.Input[_builtins.int] project_id: Project Id
         :param pulumi.Input[Union['DiJobResourceSettingsArgs', 'DiJobResourceSettingsArgsDict', 'outputs.DiJobResourceSettings']] resource_settings: Resource Group Properties See `resource_settings` below.
         :param pulumi.Input[Sequence[pulumi.Input[Union['DiJobSourceDataSourceSettingArgs', 'DiJobSourceDataSourceSettingArgsDict', 'outputs.DiJobSourceDataSourceSetting']]]] source_data_source_settings: Source data source setting List See `source_data_source_settings` below.
@@ -960,7 +930,7 @@ class DiJob(pulumi.CustomResource):
     @pulumi.getter(name="diJobId")
     def di_job_id(self) -> pulumi.Output[_builtins.int]:
         """
-        Integration Task Id
+        (Int) Integration Task Id
         """
         return pulumi.get(self, "di_job_id")
 
@@ -984,17 +954,12 @@ class DiJob(pulumi.CustomResource):
     @pulumi.getter(name="migrationType")
     def migration_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Synchronization type, optional enumeration values are:
-
-        Fulllandrealtimeincremental (full and real-time incremental)
-
-        RealtimeIncremental
-
-        Full
-
-        Offflineincremental
-
-        FullAndOfflineIncremental (full amount + offline increment)
+        Synchronization type. Supported values:
+        - `Fulllandrealtimeincremental`: Full and real-time incremental.
+        - `RealtimeIncremental`: Real-time incremental.
+        - `Full`: Full.
+        - `Offflineincremental`: Offline incremental.
+        - `FullAndOfflineIncremental`: Full amount plus offline incremental.
         """
         return pulumi.get(self, "migration_type")
 

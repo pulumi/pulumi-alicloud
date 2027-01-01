@@ -388,14 +388,14 @@ class GetHostAccountsAccountResult(dict):
                  private_key_fingerprint: _builtins.str,
                  protocol_name: _builtins.str):
         """
-        :param _builtins.bool has_password: Whether to set a new password.
-        :param _builtins.str host_account_id: Hosting account ID.
+        :param _builtins.bool has_password: (Bool) Whether to set a new password.
+        :param _builtins.str host_account_id: (String) Hosting account ID.
         :param _builtins.str host_account_name: Specify the new hosting account's name, support the longest 128 characters.
         :param _builtins.str host_id: Specifies the database where you want to create your hosting account's host ID.
-        :param _builtins.str id: The ID of the Host Account.
+        :param _builtins.str id: (String) The ID of the Host Account.
         :param _builtins.str instance_id: Specifies the database where you want to create your hosting account's host bastion host ID of.
-        :param _builtins.str private_key_fingerprint: The situation where the private keys of the fingerprint information.
-        :param _builtins.str protocol_name: Specify the new hosting account of the agreement name. Valid values: USING SSH and RDP.
+        :param _builtins.str private_key_fingerprint: (String) The situation where the private keys of the fingerprint information.
+        :param _builtins.str protocol_name: Specify the new hosting account of the agreement name. Valid values: `SSH` and `RDP`.
         """
         pulumi.set(__self__, "has_password", has_password)
         pulumi.set(__self__, "host_account_id", host_account_id)
@@ -410,7 +410,7 @@ class GetHostAccountsAccountResult(dict):
     @pulumi.getter(name="hasPassword")
     def has_password(self) -> _builtins.bool:
         """
-        Whether to set a new password.
+        (Bool) Whether to set a new password.
         """
         return pulumi.get(self, "has_password")
 
@@ -418,7 +418,7 @@ class GetHostAccountsAccountResult(dict):
     @pulumi.getter(name="hostAccountId")
     def host_account_id(self) -> _builtins.str:
         """
-        Hosting account ID.
+        (String) Hosting account ID.
         """
         return pulumi.get(self, "host_account_id")
 
@@ -442,7 +442,7 @@ class GetHostAccountsAccountResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Host Account.
+        (String) The ID of the Host Account.
         """
         return pulumi.get(self, "id")
 
@@ -458,7 +458,7 @@ class GetHostAccountsAccountResult(dict):
     @pulumi.getter(name="privateKeyFingerprint")
     def private_key_fingerprint(self) -> _builtins.str:
         """
-        The situation where the private keys of the fingerprint information.
+        (String) The situation where the private keys of the fingerprint information.
         """
         return pulumi.get(self, "private_key_fingerprint")
 
@@ -466,7 +466,7 @@ class GetHostAccountsAccountResult(dict):
     @pulumi.getter(name="protocolName")
     def protocol_name(self) -> _builtins.str:
         """
-        Specify the new hosting account of the agreement name. Valid values: USING SSH and RDP.
+        Specify the new hosting account of the agreement name. Valid values: `SSH` and `RDP`.
         """
         return pulumi.get(self, "protocol_name")
 
@@ -480,10 +480,10 @@ class GetHostGroupsGroupResult(dict):
                  id: _builtins.str,
                  instance_id: _builtins.str):
         """
-        :param _builtins.str comment: Specify the New Host Group of Notes, Supports up to 500 Characters.
-        :param _builtins.str host_group_id: Host Group ID.
+        :param _builtins.str comment: (String) Specify the New Host Group of Notes, Supports up to 500 Characters.
+        :param _builtins.str host_group_id: (String) Host Group ID.
         :param _builtins.str host_group_name: Specify the New Host Group Name, Supports up to 128 Characters.
-        :param _builtins.str id: The ID of the Host Group.
+        :param _builtins.str id: (String) The ID of the Host Group.
         :param _builtins.str instance_id: Specify the New Host Group Where the Bastion Host ID of.
         """
         pulumi.set(__self__, "comment", comment)
@@ -496,7 +496,7 @@ class GetHostGroupsGroupResult(dict):
     @pulumi.getter
     def comment(self) -> _builtins.str:
         """
-        Specify the New Host Group of Notes, Supports up to 500 Characters.
+        (String) Specify the New Host Group of Notes, Supports up to 500 Characters.
         """
         return pulumi.get(self, "comment")
 
@@ -504,7 +504,7 @@ class GetHostGroupsGroupResult(dict):
     @pulumi.getter(name="hostGroupId")
     def host_group_id(self) -> _builtins.str:
         """
-        Host Group ID.
+        (String) Host Group ID.
         """
         return pulumi.get(self, "host_group_id")
 
@@ -520,7 +520,7 @@ class GetHostGroupsGroupResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Host Group.
+        (String) The ID of the Host Group.
         """
         return pulumi.get(self, "id")
 
@@ -542,11 +542,11 @@ class GetHostShareKeysKeyResult(dict):
                  instance_id: _builtins.str,
                  private_key_finger_print: _builtins.str):
         """
-        :param _builtins.str host_share_key_id: The first ID of the resource.
-        :param _builtins.str host_share_key_name: The name of the host shared key.
-        :param _builtins.str id: The ID of the Host Share Key.
+        :param _builtins.str host_share_key_id: (String) The first ID of the resource.
+        :param _builtins.str host_share_key_name: (String) The name of the host shared key.
+        :param _builtins.str id: (String) The ID of the Host Share Key.
         :param _builtins.str instance_id: The ID of the Bastion instance.
-        :param _builtins.str private_key_finger_print: The fingerprint of the private key.
+        :param _builtins.str private_key_finger_print: (String) The fingerprint of the private key.
         """
         pulumi.set(__self__, "host_share_key_id", host_share_key_id)
         pulumi.set(__self__, "host_share_key_name", host_share_key_name)
@@ -558,7 +558,7 @@ class GetHostShareKeysKeyResult(dict):
     @pulumi.getter(name="hostShareKeyId")
     def host_share_key_id(self) -> _builtins.str:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "host_share_key_id")
 
@@ -566,7 +566,7 @@ class GetHostShareKeysKeyResult(dict):
     @pulumi.getter(name="hostShareKeyName")
     def host_share_key_name(self) -> _builtins.str:
         """
-        The name of the host shared key.
+        (String) The name of the host shared key.
         """
         return pulumi.get(self, "host_share_key_name")
 
@@ -574,7 +574,7 @@ class GetHostShareKeysKeyResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Host Share Key.
+        (String) The ID of the Host Share Key.
         """
         return pulumi.get(self, "id")
 
@@ -590,7 +590,7 @@ class GetHostShareKeysKeyResult(dict):
     @pulumi.getter(name="privateKeyFingerPrint")
     def private_key_finger_print(self) -> _builtins.str:
         """
-        The fingerprint of the private key.
+        (String) The fingerprint of the private key.
         """
         return pulumi.get(self, "private_key_finger_print")
 
@@ -611,17 +611,17 @@ class GetHostsHostResult(dict):
                  source: _builtins.str,
                  source_instance_id: _builtins.str):
         """
-        :param _builtins.str active_address_type: Specify the new create a host of address types. Valid values: Public: the IP address of a Public network Private: Private network address.
-        :param _builtins.str comment: Specify a host of notes, supports up to 500 characters.
-        :param _builtins.str host_id: The host ID.
+        :param _builtins.str active_address_type: (String) Specify the new create a host of address types. Valid values: `Public`: the IP address of a Public network Private: Private network address.
+        :param _builtins.str comment: (String) Specify a host of notes, supports up to 500 characters.
+        :param _builtins.str host_id: (String) The host ID.
         :param _builtins.str host_name: Specify the new create a host name of the supports up to 128 characters.
-        :param _builtins.str host_private_address: Specify the new create a host of the private network address, it is possible to use the domain name or IP ADDRESS.
-        :param _builtins.str host_public_address: Specify the new create a host of the IP address of a public network, it is possible to use the domain name or IP ADDRESS.
-        :param _builtins.str id: The ID of the Host.
+        :param _builtins.str host_private_address: (String) Specify the new create a host of the private network address, it is possible to use the domain name or IP ADDRESS.
+        :param _builtins.str host_public_address: (String) Specify the new create a host of the IP address of a public network, it is possible to use the domain name or IP ADDRESS.
+        :param _builtins.str id: (String) The ID of the Host.
         :param _builtins.str instance_id: Specify the new create a host where the Bastion host ID of.
-        :param _builtins.str os_type: Specify the new create the host's operating system. Valid values: Linux Windows.
+        :param _builtins.str os_type: Specify the new create the host's operating system. Valid values: `Linux`, `Windows`.
         :param Sequence['GetHostsHostProtocolArgs'] protocols: The host of the protocol information.
-        :param _builtins.str source: Specify the new create a host of source. Valid values: Local: localhost Ecs:ECS instance Rds:RDS exclusive cluster host.
+        :param _builtins.str source: Specify the new create a host of source. Valid values: `Ecs`, `Local`, `Rds`.
         :param _builtins.str source_instance_id: Specify the newly created ECS instance ID or dedicated cluster host ID.
         """
         pulumi.set(__self__, "active_address_type", active_address_type)
@@ -641,7 +641,7 @@ class GetHostsHostResult(dict):
     @pulumi.getter(name="activeAddressType")
     def active_address_type(self) -> _builtins.str:
         """
-        Specify the new create a host of address types. Valid values: Public: the IP address of a Public network Private: Private network address.
+        (String) Specify the new create a host of address types. Valid values: `Public`: the IP address of a Public network Private: Private network address.
         """
         return pulumi.get(self, "active_address_type")
 
@@ -649,7 +649,7 @@ class GetHostsHostResult(dict):
     @pulumi.getter
     def comment(self) -> _builtins.str:
         """
-        Specify a host of notes, supports up to 500 characters.
+        (String) Specify a host of notes, supports up to 500 characters.
         """
         return pulumi.get(self, "comment")
 
@@ -657,7 +657,7 @@ class GetHostsHostResult(dict):
     @pulumi.getter(name="hostId")
     def host_id(self) -> _builtins.str:
         """
-        The host ID.
+        (String) The host ID.
         """
         return pulumi.get(self, "host_id")
 
@@ -673,7 +673,7 @@ class GetHostsHostResult(dict):
     @pulumi.getter(name="hostPrivateAddress")
     def host_private_address(self) -> _builtins.str:
         """
-        Specify the new create a host of the private network address, it is possible to use the domain name or IP ADDRESS.
+        (String) Specify the new create a host of the private network address, it is possible to use the domain name or IP ADDRESS.
         """
         return pulumi.get(self, "host_private_address")
 
@@ -681,7 +681,7 @@ class GetHostsHostResult(dict):
     @pulumi.getter(name="hostPublicAddress")
     def host_public_address(self) -> _builtins.str:
         """
-        Specify the new create a host of the IP address of a public network, it is possible to use the domain name or IP ADDRESS.
+        (String) Specify the new create a host of the IP address of a public network, it is possible to use the domain name or IP ADDRESS.
         """
         return pulumi.get(self, "host_public_address")
 
@@ -689,7 +689,7 @@ class GetHostsHostResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Host.
+        (String) The ID of the Host.
         """
         return pulumi.get(self, "id")
 
@@ -705,7 +705,7 @@ class GetHostsHostResult(dict):
     @pulumi.getter(name="osType")
     def os_type(self) -> _builtins.str:
         """
-        Specify the new create the host's operating system. Valid values: Linux Windows.
+        Specify the new create the host's operating system. Valid values: `Linux`, `Windows`.
         """
         return pulumi.get(self, "os_type")
 
@@ -721,7 +721,7 @@ class GetHostsHostResult(dict):
     @pulumi.getter
     def source(self) -> _builtins.str:
         """
-        Specify the new create a host of source. Valid values: Local: localhost Ecs:ECS instance Rds:RDS exclusive cluster host.
+        Specify the new create a host of source. Valid values: `Ecs`, `Local`, `Rds`.
         """
         return pulumi.get(self, "source")
 
@@ -741,9 +741,9 @@ class GetHostsHostProtocolResult(dict):
                  port: _builtins.int,
                  protocol_name: _builtins.str):
         """
-        :param _builtins.str host_finger_print: Host fingerprint information, it is possible to uniquely identify a host.
-        :param _builtins.int port: Host the service port of the RDS.
-        :param _builtins.str protocol_name: The host uses the protocol name.
+        :param _builtins.str host_finger_print: (String) Host fingerprint information, it is possible to uniquely identify a host.
+        :param _builtins.int port: (Int) Host the service port of the RDS.
+        :param _builtins.str protocol_name: (String) The host uses the protocol name.
         """
         pulumi.set(__self__, "host_finger_print", host_finger_print)
         pulumi.set(__self__, "port", port)
@@ -753,7 +753,7 @@ class GetHostsHostProtocolResult(dict):
     @pulumi.getter(name="hostFingerPrint")
     def host_finger_print(self) -> _builtins.str:
         """
-        Host fingerprint information, it is possible to uniquely identify a host.
+        (String) Host fingerprint information, it is possible to uniquely identify a host.
         """
         return pulumi.get(self, "host_finger_print")
 
@@ -761,7 +761,7 @@ class GetHostsHostProtocolResult(dict):
     @pulumi.getter
     def port(self) -> _builtins.int:
         """
-        Host the service port of the RDS.
+        (Int) Host the service port of the RDS.
         """
         return pulumi.get(self, "port")
 
@@ -769,7 +769,7 @@ class GetHostsHostProtocolResult(dict):
     @pulumi.getter(name="protocolName")
     def protocol_name(self) -> _builtins.str:
         """
-        The host uses the protocol name.
+        (String) The host uses the protocol name.
         """
         return pulumi.get(self, "protocol_name")
 
@@ -790,18 +790,18 @@ class GetInstancesInstanceResult(dict):
                  tags: Mapping[str, _builtins.str],
                  user_vswitch_id: _builtins.str):
         """
-        :param _builtins.str bandwidth: The bandwidth of Cloud Bastionhost instance.
-        :param _builtins.str description: The instance's remark.
-        :param _builtins.str id: The instance's id.
-        :param _builtins.str instance_status: The instance's status.
-        :param _builtins.str license_code: The instance's license code.
-        :param _builtins.str private_domain: The instance's private domain name.
-        :param _builtins.str public_domain: The instance's public domain name.
-        :param _builtins.bool public_network_access: The instance's public network access configuration.
-        :param Sequence[_builtins.str] security_group_ids: The instance's security group configuration.
-        :param _builtins.str storage: The storage of Cloud Bastionhost instance in TB.
+        :param _builtins.str bandwidth: (String) The bandwidth of Cloud Bastionhost instance.
+        :param _builtins.str description: (String) The instance's remark.
+        :param _builtins.str id: (String) The instance's id.
+        :param _builtins.str instance_status: (String) The instance's status.
+        :param _builtins.str license_code: (String) The instance's license code.
+        :param _builtins.str private_domain: (String) The instance's private domain name.
+        :param _builtins.str public_domain: (String) The instance's public domain name.
+        :param _builtins.bool public_network_access: (Bool) The instance's public network access configuration.
+        :param Sequence[_builtins.str] security_group_ids: (List) The instance's security group configuration.
+        :param _builtins.str storage: (String) The storage of Cloud Bastionhost instance in TB.
         :param Mapping[str, _builtins.str] tags: A map of tags assigned to the bastionhost instance.
-        :param _builtins.str user_vswitch_id: The instance's vSwitch ID.
+        :param _builtins.str user_vswitch_id: (String) The instance's vSwitch ID.
         """
         pulumi.set(__self__, "bandwidth", bandwidth)
         pulumi.set(__self__, "description", description)
@@ -820,7 +820,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def bandwidth(self) -> _builtins.str:
         """
-        The bandwidth of Cloud Bastionhost instance.
+        (String) The bandwidth of Cloud Bastionhost instance.
         """
         return pulumi.get(self, "bandwidth")
 
@@ -828,7 +828,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The instance's remark.
+        (String) The instance's remark.
         """
         return pulumi.get(self, "description")
 
@@ -836,7 +836,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The instance's id.
+        (String) The instance's id.
         """
         return pulumi.get(self, "id")
 
@@ -844,7 +844,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="instanceStatus")
     def instance_status(self) -> _builtins.str:
         """
-        The instance's status.
+        (String) The instance's status.
         """
         return pulumi.get(self, "instance_status")
 
@@ -852,7 +852,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="licenseCode")
     def license_code(self) -> _builtins.str:
         """
-        The instance's license code.
+        (String) The instance's license code.
         """
         return pulumi.get(self, "license_code")
 
@@ -860,7 +860,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="privateDomain")
     def private_domain(self) -> _builtins.str:
         """
-        The instance's private domain name.
+        (String) The instance's private domain name.
         """
         return pulumi.get(self, "private_domain")
 
@@ -868,7 +868,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="publicDomain")
     def public_domain(self) -> _builtins.str:
         """
-        The instance's public domain name.
+        (String) The instance's public domain name.
         """
         return pulumi.get(self, "public_domain")
 
@@ -876,7 +876,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="publicNetworkAccess")
     def public_network_access(self) -> _builtins.bool:
         """
-        The instance's public network access configuration.
+        (Bool) The instance's public network access configuration.
         """
         return pulumi.get(self, "public_network_access")
 
@@ -884,7 +884,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="securityGroupIds")
     def security_group_ids(self) -> Sequence[_builtins.str]:
         """
-        The instance's security group configuration.
+        (List) The instance's security group configuration.
         """
         return pulumi.get(self, "security_group_ids")
 
@@ -892,7 +892,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def storage(self) -> _builtins.str:
         """
-        The storage of Cloud Bastionhost instance in TB.
+        (String) The storage of Cloud Bastionhost instance in TB.
         """
         return pulumi.get(self, "storage")
 
@@ -908,7 +908,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="userVswitchId")
     def user_vswitch_id(self) -> _builtins.str:
         """
-        The instance's vSwitch ID.
+        (String) The instance's vSwitch ID.
         """
         return pulumi.get(self, "user_vswitch_id")
 
@@ -922,10 +922,10 @@ class GetUserGroupsGroupResult(dict):
                  user_group_id: _builtins.str,
                  user_group_name: _builtins.str):
         """
-        :param _builtins.str comment: Specify the New Group of Remark Information. Supports up to 500 Characters.
-        :param _builtins.str id: The ID of the User Group.
+        :param _builtins.str comment: (String) Specify the New Group of Remark Information. Supports up to 500 Characters.
+        :param _builtins.str id: (String) The ID of the User Group.
         :param _builtins.str instance_id: Specify the New Group of the Bastion Host of Instance Id.
-        :param _builtins.str user_group_id: The User Group ID.
+        :param _builtins.str user_group_id: (String) The User Group ID.
         :param _builtins.str user_group_name: Specify the New Group Name. Supports up to 128 Characters.
         """
         pulumi.set(__self__, "comment", comment)
@@ -938,7 +938,7 @@ class GetUserGroupsGroupResult(dict):
     @pulumi.getter
     def comment(self) -> _builtins.str:
         """
-        Specify the New Group of Remark Information. Supports up to 500 Characters.
+        (String) Specify the New Group of Remark Information. Supports up to 500 Characters.
         """
         return pulumi.get(self, "comment")
 
@@ -946,7 +946,7 @@ class GetUserGroupsGroupResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the User Group.
+        (String) The ID of the User Group.
         """
         return pulumi.get(self, "id")
 
@@ -962,7 +962,7 @@ class GetUserGroupsGroupResult(dict):
     @pulumi.getter(name="userGroupId")
     def user_group_id(self) -> _builtins.str:
         """
-        The User Group ID.
+        (String) The User Group ID.
         """
         return pulumi.get(self, "user_group_id")
 
@@ -991,17 +991,17 @@ class GetUsersUserResult(dict):
                  user_id: _builtins.str,
                  user_name: _builtins.str):
         """
-        :param _builtins.str comment: Specify the New of the User That Created the Remark Information. Supports up to 500 Characters.
+        :param _builtins.str comment: (String) Specify the New of the User That Created the Remark Information. Supports up to 500 Characters.
         :param _builtins.str display_name: Specify the New Created the User's Display Name. Supports up to 128 Characters.
-        :param _builtins.str email: Specify the New User's Mailbox.
-        :param _builtins.str id: The ID of the User.
+        :param _builtins.str email: (String) Specify the New User's Mailbox.
+        :param _builtins.str id: (String) The ID of the User.
         :param _builtins.str instance_id: You Want to Query the User the Bastion Host ID of.
         :param _builtins.str mobile: Specify the New of the User That Created a Different Mobile Phone Number from Your.
-        :param _builtins.str mobile_country_code: Specify the New Create User Mobile Phone Number of the International Domain Name. The Default Value Is the CN Value: CN: Mainland China (+86) HK: hong Kong, China (+852) Mo: Macau, China (+853) TW: Taiwan, China (+886) ru: Russian (+7) SG: Singapore (+65) My: malaysia (+60) ID: Indonesia (+62) De: Germany (+49) AU: Australia (+61) US: United States (+1) AE: dubai (+971) JP: Japan (+81) Introducing the Long-Range GB: United Kingdom (+44) in: India (+91) KR: South Korea (+82) Ph: philippines (+63) Ch: Switzerland (+41) Se: Sweden (+46).
-        :param _builtins.str source: Specify the New of the User That Created the Source. Valid Values: Local: Local User RAM: Ram User.
+        :param _builtins.str mobile_country_code: (String) Specify the New Create User Mobile Phone Number of the International Domain Name. The Default Value Is the CN Value: CN: Mainland China (+86) HK: hong Kong, China (+852) Mo: Macau, China (+853) TW: Taiwan, China (+886) ru: Russian (+7) SG: Singapore (+65) My: malaysia (+60) ID: Indonesia (+62) De: Germany (+49) AU: Australia (+61) US: United States (+1) AE: dubai (+971) JP: Japan (+81) Introducing the Long-Range GB: United Kingdom (+44) in: India (+91) KR: South Korea (+82) Ph: philippines (+63) Ch: Switzerland (+41) Se: Sweden (+46).
+        :param _builtins.str source: Specify the New of the User That Created the Source. Valid Values: `Local`: Local User RAM: Ram User. Valid values: `Local`, `Ram`.
         :param _builtins.str source_user_id: Specify the Newly Created User Is Uniquely Identified. Indicates That the Parameter Is a Bastion Host Corresponding to the User with the Ram User's Unique Identifier. The Newly Created User Source Grant Permission to a RAM User (That Is, Source Used as a Ram), this Parameter Is Required. You Can Call Access Control of Listusers Interface from the Return Data Userid to Obtain the Parameters.
-        :param _builtins.str status: The status of the resource.
-        :param _builtins.str user_id: The User ID.
+        :param _builtins.str status: The status of the resource. Valid values: `Expired`, `Frozen`, `Normal`.
+        :param _builtins.str user_id: (String) The User ID.
         :param _builtins.str user_name: Specify the New User Name. This Parameter Is Only by Letters, Lowercase Letters, Numbers, and Underscores (_), Supports up to 128 Characters.
         """
         pulumi.set(__self__, "comment", comment)
@@ -1021,7 +1021,7 @@ class GetUsersUserResult(dict):
     @pulumi.getter
     def comment(self) -> _builtins.str:
         """
-        Specify the New of the User That Created the Remark Information. Supports up to 500 Characters.
+        (String) Specify the New of the User That Created the Remark Information. Supports up to 500 Characters.
         """
         return pulumi.get(self, "comment")
 
@@ -1037,7 +1037,7 @@ class GetUsersUserResult(dict):
     @pulumi.getter
     def email(self) -> _builtins.str:
         """
-        Specify the New User's Mailbox.
+        (String) Specify the New User's Mailbox.
         """
         return pulumi.get(self, "email")
 
@@ -1045,7 +1045,7 @@ class GetUsersUserResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the User.
+        (String) The ID of the User.
         """
         return pulumi.get(self, "id")
 
@@ -1069,7 +1069,7 @@ class GetUsersUserResult(dict):
     @pulumi.getter(name="mobileCountryCode")
     def mobile_country_code(self) -> _builtins.str:
         """
-        Specify the New Create User Mobile Phone Number of the International Domain Name. The Default Value Is the CN Value: CN: Mainland China (+86) HK: hong Kong, China (+852) Mo: Macau, China (+853) TW: Taiwan, China (+886) ru: Russian (+7) SG: Singapore (+65) My: malaysia (+60) ID: Indonesia (+62) De: Germany (+49) AU: Australia (+61) US: United States (+1) AE: dubai (+971) JP: Japan (+81) Introducing the Long-Range GB: United Kingdom (+44) in: India (+91) KR: South Korea (+82) Ph: philippines (+63) Ch: Switzerland (+41) Se: Sweden (+46).
+        (String) Specify the New Create User Mobile Phone Number of the International Domain Name. The Default Value Is the CN Value: CN: Mainland China (+86) HK: hong Kong, China (+852) Mo: Macau, China (+853) TW: Taiwan, China (+886) ru: Russian (+7) SG: Singapore (+65) My: malaysia (+60) ID: Indonesia (+62) De: Germany (+49) AU: Australia (+61) US: United States (+1) AE: dubai (+971) JP: Japan (+81) Introducing the Long-Range GB: United Kingdom (+44) in: India (+91) KR: South Korea (+82) Ph: philippines (+63) Ch: Switzerland (+41) Se: Sweden (+46).
         """
         return pulumi.get(self, "mobile_country_code")
 
@@ -1077,7 +1077,7 @@ class GetUsersUserResult(dict):
     @pulumi.getter
     def source(self) -> _builtins.str:
         """
-        Specify the New of the User That Created the Source. Valid Values: Local: Local User RAM: Ram User.
+        Specify the New of the User That Created the Source. Valid Values: `Local`: Local User RAM: Ram User. Valid values: `Local`, `Ram`.
         """
         return pulumi.get(self, "source")
 
@@ -1093,7 +1093,7 @@ class GetUsersUserResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the resource.
+        The status of the resource. Valid values: `Expired`, `Frozen`, `Normal`.
         """
         return pulumi.get(self, "status")
 
@@ -1101,7 +1101,7 @@ class GetUsersUserResult(dict):
     @pulumi.getter(name="userId")
     def user_id(self) -> _builtins.str:
         """
-        The User ID.
+        (String) The User ID.
         """
         return pulumi.get(self, "user_id")
 

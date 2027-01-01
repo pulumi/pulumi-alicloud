@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetDeployGroupsResult {
     /**
-     * @return The ID of the application that you want to deploy.
+     * @return (String) The ID of the application that you want to deploy.
      * 
      */
     private String appId;
@@ -31,7 +31,7 @@ public final class GetDeployGroupsResult {
     private String id;
     private @Nullable String nameRegex;
     /**
-     * @return A list of deploy group names.
+     * @return (List) A list of deploy group names.
      * 
      */
     private List<String> names;
@@ -39,7 +39,7 @@ public final class GetDeployGroupsResult {
 
     private GetDeployGroupsResult() {}
     /**
-     * @return The ID of the application that you want to deploy.
+     * @return (String) The ID of the application that you want to deploy.
      * 
      */
     public String appId() {
@@ -63,7 +63,7 @@ public final class GetDeployGroupsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of deploy group names.
+     * @return (List) A list of deploy group names.
      * 
      */
     public List<String> names() {

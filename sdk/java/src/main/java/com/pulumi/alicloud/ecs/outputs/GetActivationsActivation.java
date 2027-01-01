@@ -13,37 +13,37 @@ import java.util.Objects;
 @CustomType
 public final class GetActivationsActivation {
     /**
-     * @return The ID of the activation code.
+     * @return (String) The ID of the activation code.
      * 
      */
     private String activationId;
     /**
-     * @return The time when the activation code was created.
+     * @return (String) The time when the activation code was created.
      * 
      */
     private String createTime;
     /**
-     * @return The number of instances that have been logged out.
+     * @return (Int) The number of instances that have been logged out.
      * 
      */
     private Integer deregisteredCount;
     /**
-     * @return Description of the corresponding activation code.
+     * @return (String) Description of the corresponding activation code.
      * 
      */
     private String description;
     /**
-     * @return Indicates whether the activation code is disabled.
+     * @return (Bool) Indicates whether the activation code is disabled.
      * 
      */
     private Boolean disabled;
     /**
-     * @return The ID of the Activation.
+     * @return (String) The ID of the Activation.
      * 
      */
     private String id;
     /**
-     * @return The maximum number of times the activation code is used to register a managed instance.
+     * @return (Int) The maximum number of times the activation code is used to register a managed instance.
      * 
      */
     private Integer instanceCount;
@@ -53,66 +53,66 @@ public final class GetActivationsActivation {
      */
     private String instanceName;
     /**
-     * @return The IP address of the host that allows the activation code to be used.
+     * @return (String) The IP address of the host that allows the activation code to be used.
      * 
      */
     private String ipAddressRange;
     /**
-     * @return The number of instances that were registered.
+     * @return (Int) The number of instances that were registered.
      * 
      */
     private Integer registeredCount;
     /**
-     * @return The validity period of the activation code. Unit: hours.
+     * @return (Int) The validity period of the activation code. Unit: hours.
      * 
      */
     private Integer timeToLiveInHours;
 
     private GetActivationsActivation() {}
     /**
-     * @return The ID of the activation code.
+     * @return (String) The ID of the activation code.
      * 
      */
     public String activationId() {
         return this.activationId;
     }
     /**
-     * @return The time when the activation code was created.
+     * @return (String) The time when the activation code was created.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The number of instances that have been logged out.
+     * @return (Int) The number of instances that have been logged out.
      * 
      */
     public Integer deregisteredCount() {
         return this.deregisteredCount;
     }
     /**
-     * @return Description of the corresponding activation code.
+     * @return (String) Description of the corresponding activation code.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return Indicates whether the activation code is disabled.
+     * @return (Bool) Indicates whether the activation code is disabled.
      * 
      */
     public Boolean disabled() {
         return this.disabled;
     }
     /**
-     * @return The ID of the Activation.
+     * @return (String) The ID of the Activation.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The maximum number of times the activation code is used to register a managed instance.
+     * @return (Int) The maximum number of times the activation code is used to register a managed instance.
      * 
      */
     public Integer instanceCount() {
@@ -126,21 +126,21 @@ public final class GetActivationsActivation {
         return this.instanceName;
     }
     /**
-     * @return The IP address of the host that allows the activation code to be used.
+     * @return (String) The IP address of the host that allows the activation code to be used.
      * 
      */
     public String ipAddressRange() {
         return this.ipAddressRange;
     }
     /**
-     * @return The number of instances that were registered.
+     * @return (Int) The number of instances that were registered.
      * 
      */
     public Integer registeredCount() {
         return this.registeredCount;
     }
     /**
-     * @return The validity period of the activation code. Unit: hours.
+     * @return (Int) The validity period of the activation code. Unit: hours.
      * 
      */
     public Integer timeToLiveInHours() {

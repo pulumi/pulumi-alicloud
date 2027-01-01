@@ -67,7 +67,7 @@ namespace Pulumi.AliCloud.Nlb
         public Output<string> MetricStore { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the region in which the resource resides.
+        /// (String) The ID of the region in which the resource resides.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
@@ -151,7 +151,7 @@ namespace Pulumi.AliCloud.Nlb
         public Input<string>? MetricStore { get; set; }
 
         /// <summary>
-        /// The ID of the region in which the resource resides.
+        /// (String) The ID of the region in which the resource resides.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }

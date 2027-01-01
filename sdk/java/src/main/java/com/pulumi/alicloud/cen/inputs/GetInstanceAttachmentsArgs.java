@@ -77,14 +77,14 @@ public final class GetInstanceAttachmentsArgs extends com.pulumi.resources.Invok
     }
 
     /**
-     * The status of the Cen Child Instance Attachment. Valid value: `Attaching`, `Attached` and `Aetaching`.
+     * The status of the Cen Child Instance Attachment. Valid value: `Attaching`, `Attached` and `Aetaching`. Valid values: `Aetaching`, `Attached`, `Attaching`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the Cen Child Instance Attachment. Valid value: `Attaching`, `Attached` and `Aetaching`.
+     * @return The status of the Cen Child Instance Attachment. Valid value: `Attaching`, `Attached` and `Aetaching`. Valid values: `Aetaching`, `Attached`, `Attaching`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -204,7 +204,7 @@ public final class GetInstanceAttachmentsArgs extends com.pulumi.resources.Invok
         }
 
         /**
-         * @param status The status of the Cen Child Instance Attachment. Valid value: `Attaching`, `Attached` and `Aetaching`.
+         * @param status The status of the Cen Child Instance Attachment. Valid value: `Attaching`, `Attached` and `Aetaching`. Valid values: `Aetaching`, `Attached`, `Attaching`.
          * 
          * @return builder
          * 
@@ -215,7 +215,7 @@ public final class GetInstanceAttachmentsArgs extends com.pulumi.resources.Invok
         }
 
         /**
-         * @param status The status of the Cen Child Instance Attachment. Valid value: `Attaching`, `Attached` and `Aetaching`.
+         * @param status The status of the Cen Child Instance Attachment. Valid value: `Attaching`, `Attached` and `Aetaching`. Valid values: `Aetaching`, `Attached`, `Attaching`.
          * 
          * @return builder
          * 

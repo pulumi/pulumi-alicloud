@@ -68,7 +68,7 @@ namespace Pulumi.AliCloud.Esa
         public Output<string?> CodeDescription { get; private set; } = null!;
 
         /// <summary>
-        /// The time when the routine was created.
+        /// (String) The time when the routine was created.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -86,7 +86,13 @@ namespace Pulumi.AliCloud.Esa
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// The most recent committed code version of the routine.
+        /// Specifies whether the routine contains Assets files. If not set, the value returned by the service is used. Changing this property forces a new resource to be created.
+        /// </summary>
+        [Output("hasAssets")]
+        public Output<bool> HasAssets { get; private set; } = null!;
+
+        /// <summary>
+        /// (String) The most recent committed code version of the routine.
         /// </summary>
         [Output("latestCodeVersion")]
         public Output<string> LatestCodeVersion { get; private set; } = null!;
@@ -168,6 +174,12 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? Description { get; set; }
 
         /// <summary>
+        /// Specifies whether the routine contains Assets files. If not set, the value returned by the service is used. Changing this property forces a new resource to be created.
+        /// </summary>
+        [Input("hasAssets")]
+        public Input<bool>? HasAssets { get; set; }
+
+        /// <summary>
         /// Routine Name, which must be unique in the same account.
         /// </summary>
         [Input("name")]
@@ -194,7 +206,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? CodeDescription { get; set; }
 
         /// <summary>
-        /// The time when the routine was created.
+        /// (String) The time when the routine was created.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -212,7 +224,13 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The most recent committed code version of the routine.
+        /// Specifies whether the routine contains Assets files. If not set, the value returned by the service is used. Changing this property forces a new resource to be created.
+        /// </summary>
+        [Input("hasAssets")]
+        public Input<bool>? HasAssets { get; set; }
+
+        /// <summary>
+        /// (String) The most recent committed code version of the routine.
         /// </summary>
         [Input("latestCodeVersion")]
         public Input<string>? LatestCodeVersion { get; set; }

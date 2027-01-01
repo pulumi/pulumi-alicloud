@@ -17,7 +17,7 @@ import javax.annotation.Nullable;
 public final class GetFoldersResult {
     private @Nullable Boolean enableDetails;
     /**
-     * @return A list of Folder. Each element contains the following attributes:
+     * @return A list of Folder.
      * 
      */
     private List<GetFoldersFolder> folders;
@@ -29,13 +29,13 @@ public final class GetFoldersResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Folder names.
+     * @return (List) A list of Folder names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return (Available since v1.114.0) The ID of the parent folder. **Note:** `parentFolderId` takes effect only if `enableDetails` is set to `true`.
+     * @return (String, Available since v1.114.0) The ID of the parent folder.
      * 
      */
     private @Nullable String parentFolderId;
@@ -46,7 +46,7 @@ public final class GetFoldersResult {
         return Optional.ofNullable(this.enableDetails);
     }
     /**
-     * @return A list of Folder. Each element contains the following attributes:
+     * @return A list of Folder.
      * 
      */
     public List<GetFoldersFolder> folders() {
@@ -66,7 +66,7 @@ public final class GetFoldersResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Folder names.
+     * @return (List) A list of Folder names.
      * 
      */
     public List<String> names() {
@@ -76,7 +76,7 @@ public final class GetFoldersResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return (Available since v1.114.0) The ID of the parent folder. **Note:** `parentFolderId` takes effect only if `enableDetails` is set to `true`.
+     * @return (String, Available since v1.114.0) The ID of the parent folder.
      * 
      */
     public Optional<String> parentFolderId() {

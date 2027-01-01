@@ -115,7 +115,9 @@ namespace Pulumi.AliCloud.Pvtz
         public Output<string> EndpointName { get; private set; } = null!;
 
         /// <summary>
-        /// The Ip Configs. See `IpConfigs` below. **NOTE:** In order to ensure high availability, add at least 2 and up to 6.
+        /// The Ip Configs. See `IpConfigs` below.
+        /// 
+        /// &gt; **NOTE:** In order to ensure high availability, add at least 2 and up to 6.
         /// </summary>
         [Output("ipConfigs")]
         public Output<ImmutableArray<Outputs.EndpointIpConfig>> IpConfigs { get; private set; } = null!;
@@ -127,7 +129,7 @@ namespace Pulumi.AliCloud.Pvtz
         public Output<string> SecurityGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource. Valid values: `CHANGE_FAILED`, `CHANGE_INIT`, `EXCEPTION`, `FAILED`, `INIT`, `SUCCESS`.
+        /// (String) The status of the resource. Valid values: `CHANGE_FAILED`, `CHANGE_INIT`, `EXCEPTION`, `FAILED`, `INIT`, `SUCCESS`.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -200,7 +202,9 @@ namespace Pulumi.AliCloud.Pvtz
         private InputList<Inputs.EndpointIpConfigArgs>? _ipConfigs;
 
         /// <summary>
-        /// The Ip Configs. See `IpConfigs` below. **NOTE:** In order to ensure high availability, add at least 2 and up to 6.
+        /// The Ip Configs. See `IpConfigs` below.
+        /// 
+        /// &gt; **NOTE:** In order to ensure high availability, add at least 2 and up to 6.
         /// </summary>
         public InputList<Inputs.EndpointIpConfigArgs> IpConfigs
         {
@@ -244,7 +248,9 @@ namespace Pulumi.AliCloud.Pvtz
         private InputList<Inputs.EndpointIpConfigGetArgs>? _ipConfigs;
 
         /// <summary>
-        /// The Ip Configs. See `IpConfigs` below. **NOTE:** In order to ensure high availability, add at least 2 and up to 6.
+        /// The Ip Configs. See `IpConfigs` below.
+        /// 
+        /// &gt; **NOTE:** In order to ensure high availability, add at least 2 and up to 6.
         /// </summary>
         public InputList<Inputs.EndpointIpConfigGetArgs> IpConfigs
         {
@@ -259,7 +265,7 @@ namespace Pulumi.AliCloud.Pvtz
         public Input<string>? SecurityGroupId { get; set; }
 
         /// <summary>
-        /// The status of the resource. Valid values: `CHANGE_FAILED`, `CHANGE_INIT`, `EXCEPTION`, `FAILED`, `INIT`, `SUCCESS`.
+        /// (String) The status of the resource. Valid values: `CHANGE_FAILED`, `CHANGE_INIT`, `EXCEPTION`, `FAILED`, `INIT`, `SUCCESS`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

@@ -43,7 +43,7 @@ namespace Pulumi.AliCloud.Emrv2.Inputs
         public Input<string> ConfigItemValue { get; set; } = null!;
 
         /// <summary>
-        /// The configuration scope of emr cluster. Supported value: CLUSTER or NODEGROUP.
+        /// The configuration scope of emr cluster. Valid values: `CLUSTER`, `NODE_GROUP`.
         /// </summary>
         [Input("configScope")]
         public Input<string>? ConfigScope { get; set; }

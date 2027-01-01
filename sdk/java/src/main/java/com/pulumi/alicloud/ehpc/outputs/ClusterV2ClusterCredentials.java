@@ -17,7 +17,7 @@ public final class ClusterV2ClusterCredentials {
      */
     private @Nullable String keyPairName;
     /**
-     * @return The root password of the cluster node. It is 8 to 20 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be: () ~! {@literal @} # $ % ^ &amp; * - = + { } [ ] : ; &#39;,. ? /
+     * @return The root password of the cluster node. It is 8 to 20 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be: `( ) ~ ! {@literal @} # $ % ^ &amp; * - = + { } [ ] : ; &#39; , . ? /`.
      * 
      */
     private @Nullable String password;
@@ -31,7 +31,7 @@ public final class ClusterV2ClusterCredentials {
         return Optional.ofNullable(this.keyPairName);
     }
     /**
-     * @return The root password of the cluster node. It is 8 to 20 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be: () ~! {@literal @} # $ % ^ &amp; * - = + { } [ ] : ; &#39;,. ? /
+     * @return The root password of the cluster node. It is 8 to 20 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be: `( ) ~ ! {@literal @} # $ % ^ &amp; * - = + { } [ ] : ; &#39; , . ? /`.
      * 
      */
     public Optional<String> password() {

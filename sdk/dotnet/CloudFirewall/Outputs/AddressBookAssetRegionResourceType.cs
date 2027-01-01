@@ -14,7 +14,9 @@ namespace Pulumi.AliCloud.CloudFirewall.Outputs
     public sealed class AddressBookAssetRegionResourceType
     {
         /// <summary>
-        /// The region ID of the assets. Set the value to `All` to specify all the regions. **NOTE:** `AssetRegionId` cannot be modified after the Address Book is created.
+        /// The region ID of the assets. Set the value to `All` to specify all the regions.
+        /// 
+        /// &gt; **NOTE:** `AssetRegionId` cannot be modified after the Address Book is created.
         /// </summary>
         public readonly string? AssetRegionId;
         /// <summary>

@@ -97,7 +97,7 @@ export class ExperimentPlanTemplate extends pulumi.CustomResource {
     }
 
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -111,7 +111,7 @@ export class ExperimentPlanTemplate extends pulumi.CustomResource {
      */
     declare public readonly templateDescription: pulumi.Output<string | undefined>;
     /**
-     * The ID of the template.
+     * (String) The ID of the template.
      */
     declare public /*out*/ readonly templateId: pulumi.Output<string>;
     /**
@@ -170,7 +170,7 @@ export class ExperimentPlanTemplate extends pulumi.CustomResource {
  */
 export interface ExperimentPlanTemplateState {
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -184,7 +184,7 @@ export interface ExperimentPlanTemplateState {
      */
     templateDescription?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the template.
+     * (String) The ID of the template.
      */
     templateId?: pulumi.Input<string | undefined>;
     /**

@@ -84,13 +84,13 @@ type EcFailoverTestJob struct {
 	EcFailoverTestJobName pulumi.StringPtrOutput `pulumi:"ecFailoverTestJobName"`
 	// Job duration.
 	JobDuration pulumi.IntOutput `pulumi:"jobDuration"`
-	// Job type.
+	// Job type. Valid values: `StartNow`, `StartLater`.
 	JobType pulumi.StringOutput `pulumi:"jobType"`
 	// Resource id list.
 	ResourceIds pulumi.StringArrayOutput `pulumi:"resourceIds"`
-	// Resource type.
+	// Resource type. Valid values: `PHYSICALCONNECTION`.
 	ResourceType pulumi.StringOutput `pulumi:"resourceType"`
-	// The status of the resource.
+	// The status of the resource. Valid values: `Init`, `Starting`, `Testing`, `Stopping`, `Stopped`, `Deleted`.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -142,13 +142,13 @@ type ecFailoverTestJobState struct {
 	EcFailoverTestJobName *string `pulumi:"ecFailoverTestJobName"`
 	// Job duration.
 	JobDuration *int `pulumi:"jobDuration"`
-	// Job type.
+	// Job type. Valid values: `StartNow`, `StartLater`.
 	JobType *string `pulumi:"jobType"`
 	// Resource id list.
 	ResourceIds []string `pulumi:"resourceIds"`
-	// Resource type.
+	// Resource type. Valid values: `PHYSICALCONNECTION`.
 	ResourceType *string `pulumi:"resourceType"`
-	// The status of the resource.
+	// The status of the resource. Valid values: `Init`, `Starting`, `Testing`, `Stopping`, `Stopped`, `Deleted`.
 	Status *string `pulumi:"status"`
 }
 
@@ -159,13 +159,13 @@ type EcFailoverTestJobState struct {
 	EcFailoverTestJobName pulumi.StringPtrInput
 	// Job duration.
 	JobDuration pulumi.IntPtrInput
-	// Job type.
+	// Job type. Valid values: `StartNow`, `StartLater`.
 	JobType pulumi.StringPtrInput
 	// Resource id list.
 	ResourceIds pulumi.StringArrayInput
-	// Resource type.
+	// Resource type. Valid values: `PHYSICALCONNECTION`.
 	ResourceType pulumi.StringPtrInput
-	// The status of the resource.
+	// The status of the resource. Valid values: `Init`, `Starting`, `Testing`, `Stopping`, `Stopped`, `Deleted`.
 	Status pulumi.StringPtrInput
 }
 
@@ -186,13 +186,13 @@ type ecFailoverTestJobArgs struct {
 	EcFailoverTestJobName *string `pulumi:"ecFailoverTestJobName"`
 	// Job duration.
 	JobDuration int `pulumi:"jobDuration"`
-	// Job type.
+	// Job type. Valid values: `StartNow`, `StartLater`.
 	JobType string `pulumi:"jobType"`
 	// Resource id list.
 	ResourceIds []string `pulumi:"resourceIds"`
-	// Resource type.
+	// Resource type. Valid values: `PHYSICALCONNECTION`.
 	ResourceType string `pulumi:"resourceType"`
-	// The status of the resource.
+	// The status of the resource. Valid values: `Init`, `Starting`, `Testing`, `Stopping`, `Stopped`, `Deleted`.
 	Status *string `pulumi:"status"`
 }
 
@@ -204,13 +204,13 @@ type EcFailoverTestJobArgs struct {
 	EcFailoverTestJobName pulumi.StringPtrInput
 	// Job duration.
 	JobDuration pulumi.IntInput
-	// Job type.
+	// Job type. Valid values: `StartNow`, `StartLater`.
 	JobType pulumi.StringInput
 	// Resource id list.
 	ResourceIds pulumi.StringArrayInput
-	// Resource type.
+	// Resource type. Valid values: `PHYSICALCONNECTION`.
 	ResourceType pulumi.StringInput
-	// The status of the resource.
+	// The status of the resource. Valid values: `Init`, `Starting`, `Testing`, `Stopping`, `Stopped`, `Deleted`.
 	Status pulumi.StringPtrInput
 }
 
@@ -316,7 +316,7 @@ func (o EcFailoverTestJobOutput) JobDuration() pulumi.IntOutput {
 	return o.ApplyT(func(v *EcFailoverTestJob) pulumi.IntOutput { return v.JobDuration }).(pulumi.IntOutput)
 }
 
-// Job type.
+// Job type. Valid values: `StartNow`, `StartLater`.
 func (o EcFailoverTestJobOutput) JobType() pulumi.StringOutput {
 	return o.ApplyT(func(v *EcFailoverTestJob) pulumi.StringOutput { return v.JobType }).(pulumi.StringOutput)
 }
@@ -326,12 +326,12 @@ func (o EcFailoverTestJobOutput) ResourceIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *EcFailoverTestJob) pulumi.StringArrayOutput { return v.ResourceIds }).(pulumi.StringArrayOutput)
 }
 
-// Resource type.
+// Resource type. Valid values: `PHYSICALCONNECTION`.
 func (o EcFailoverTestJobOutput) ResourceType() pulumi.StringOutput {
 	return o.ApplyT(func(v *EcFailoverTestJob) pulumi.StringOutput { return v.ResourceType }).(pulumi.StringOutput)
 }
 
-// The status of the resource.
+// The status of the resource. Valid values: `Init`, `Starting`, `Testing`, `Stopping`, `Stopped`, `Deleted`.
 func (o EcFailoverTestJobOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *EcFailoverTestJob) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

@@ -18,7 +18,7 @@ public final class GetBucketInventoriesInventoryDestinationOssBucketDestinationE
      */
     private List<GetBucketInventoriesInventoryDestinationOssBucketDestinationEncryptionSsekm> ssekms;
     /**
-     * @return The container that holds the SSE-OSS encryption method.
+     * @return (String) The container that holds the SSE-OSS encryption method.
      * 
      */
     private String sseoss;
@@ -32,7 +32,7 @@ public final class GetBucketInventoriesInventoryDestinationOssBucketDestinationE
         return this.ssekms;
     }
     /**
-     * @return The container that holds the SSE-OSS encryption method.
+     * @return (String) The container that holds the SSE-OSS encryption method.
      * 
      */
     public String sseoss() {

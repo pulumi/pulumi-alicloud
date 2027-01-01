@@ -116,7 +116,7 @@ namespace Pulumi.AliCloud.ThreatDetection
     public sealed class GetRdDefaultSyncListResult
     {
         /// <summary>
-        /// The current list of synchronized resource directory folder ids.
+        /// (List) The current list of synchronized resource directory folder ids.
         /// </summary>
         public readonly ImmutableArray<string> FolderIds;
         /// <summary>

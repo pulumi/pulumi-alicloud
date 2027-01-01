@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Dns
         /// <summary>
         /// This data source provides the Alidns Access Strategies of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.152.0+.
+        /// &gt; **NOTE:** Available since v1.152.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -53,7 +53,7 @@ namespace Pulumi.AliCloud.Dns
         /// <summary>
         /// This data source provides the Alidns Access Strategies of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.152.0+.
+        /// &gt; **NOTE:** Available since v1.152.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -92,7 +92,7 @@ namespace Pulumi.AliCloud.Dns
         /// <summary>
         /// This data source provides the Alidns Access Strategies of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.152.0+.
+        /// &gt; **NOTE:** Available since v1.152.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -256,12 +256,24 @@ namespace Pulumi.AliCloud.Dns
         /// </summary>
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
+        /// <summary>
+        /// (String) The Id of the associated instance.
+        /// </summary>
         public readonly string InstanceId;
         public readonly string? Lang;
         public readonly string? NameRegex;
+        /// <summary>
+        /// (List) A list of Access Strategy names.
+        /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
+        /// <summary>
+        /// A list of Alidns Access Strategies.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetAccessStrategiesStrategyResult> Strategies;
+        /// <summary>
+        /// (String) The type of the access policy.
+        /// </summary>
         public readonly string StrategyMode;
 
         [OutputConstructor]

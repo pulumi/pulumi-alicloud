@@ -14,7 +14,9 @@ namespace Pulumi.AliCloud.CloudSso.Outputs
     public sealed class AccessConfigurationPermissionPolicy
     {
         /// <summary>
-        /// The configurations of the inline policy. **NOTE:** If `PermissionPolicyType` is set to `Inline`, `PermissionPolicyDocument` is required.
+        /// The configurations of the inline policy.
+        /// 
+        /// &gt; **NOTE:** If `PermissionPolicyType` is set to `Inline`, `PermissionPolicyDocument` is required.
         /// </summary>
         public readonly string? PermissionPolicyDocument;
         /// <summary>

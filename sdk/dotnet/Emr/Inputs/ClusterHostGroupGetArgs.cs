@@ -13,13 +13,13 @@ namespace Pulumi.AliCloud.Emr.Inputs
     public sealed class ClusterHostGroupGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Auto renew for prepaid, ’true’ or ‘false’ . Default value: false.
+        /// Auto renew for prepaid, ’true’ or ‘false’ . Default value: `False`.
         /// </summary>
         [Input("autoRenew")]
         public Input<bool>? AutoRenew { get; set; }
 
         /// <summary>
-        /// Charge Type for this cluster. Supported value: PostPaid or PrePaid. Default value: PostPaid.
+        /// Charge Type for this group of hosts: PostPaid or PrePaid. If this is not specified, charge type will follow global `ChargeType` value.
         /// </summary>
         [Input("chargeType")]
         public Input<string>? ChargeType { get; set; }
@@ -43,17 +43,20 @@ namespace Pulumi.AliCloud.Emr.Inputs
         public Input<string>? DiskCount { get; set; }
 
         /// <summary>
-        /// Data disk type. Supported value: cloud,cloud_efficiency,cloud_ssd,local_disk,cloud_essd.
+        /// Data disk type. Supported value: cloud,`CloudEfficiency`,`CloudSsd`,`LocalDisk`,`CloudEssd`. Valid values: `Cloud`, `CloudEfficiency`, `CloudSsd`, `CloudEssd`, `LocalDisk`.
         /// </summary>
         [Input("diskType")]
         public Input<string>? DiskType { get; set; }
 
         /// <summary>
-        /// Enable hadoop cluster of task node graceful decommission, ’true’ or ‘false’ . Default value: false.
+        /// Enable hadoop cluster of task node graceful decommission, ’true’ or ‘false’ . Default value: `False`.
         /// </summary>
         [Input("enableGracefulDecommission")]
         public Input<bool>? EnableGracefulDecommission { get; set; }
 
+        /// <summary>
+        /// GPU driver.
+        /// </summary>
         [Input("gpuDriver")]
         public Input<string>? GpuDriver { get; set; }
 
@@ -64,13 +67,13 @@ namespace Pulumi.AliCloud.Emr.Inputs
         public Input<string>? HostGroupName { get; set; }
 
         /// <summary>
-        /// host group type, supported value: MASTER, CORE or TASK, supported 'GATEWAY' available in 1.61.0+.
+        /// host group type, supported value: MASTER, CORE or TASK, supported `GATEWAY` available in 1.61.0+. Valid values: `MASTER`, `CORE`, `TASK`, `GATEWAY`.
         /// </summary>
         [Input("hostGroupType")]
         public Input<string>? HostGroupType { get; set; }
 
         /// <summary>
-        /// Instance list for cluster scale down. This value follows the json format, e.g. ["InstanceId1","InstanceId2"]. escape character for " is \".
+        /// Instance list for cluster scale down. This value follows the json format, e.g. ["`InstanceId1`","`InstanceId2`"]. escape character for " is \".
         /// </summary>
         [Input("instanceList")]
         public Input<string>? InstanceList { get; set; }
@@ -100,7 +103,7 @@ namespace Pulumi.AliCloud.Emr.Inputs
         public Input<string>? SysDiskCapacity { get; set; }
 
         /// <summary>
-        /// System disk type. Supported value: cloud,cloud_efficiency,cloud_ssd,cloud_essd.
+        /// System disk type. Supported value: cloud,`CloudEfficiency`,`CloudSsd`,`CloudEssd`. Valid values: `Cloud`, `CloudEfficiency`, `CloudSsd`, `CloudEssd`.
         /// </summary>
         [Input("sysDiskType")]
         public Input<string>? SysDiskType { get; set; }

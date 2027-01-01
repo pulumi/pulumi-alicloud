@@ -17,7 +17,7 @@ public final class K8sSlbAttachmentSlbConfigPortMappingServicePort {
      */
     private Integer port;
     /**
-     * @return The protocol of k8s service, values can be &#39;TCP&#39; or &#39;UDP&#39;.
+     * @return The protocol of k8s service, values can be `TCP` or `UDP`. Valid values: `TCP`, `UDP`.
      * 
      */
     private String protocol;
@@ -36,7 +36,7 @@ public final class K8sSlbAttachmentSlbConfigPortMappingServicePort {
         return this.port;
     }
     /**
-     * @return The protocol of k8s service, values can be &#39;TCP&#39; or &#39;UDP&#39;.
+     * @return The protocol of k8s service, values can be `TCP` or `UDP`. Valid values: `TCP`, `UDP`.
      * 
      */
     public String protocol() {

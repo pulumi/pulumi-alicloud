@@ -20,13 +20,37 @@ public final class GetIpv6EgressRulesResult {
      */
     private String id;
     private List<String> ids;
+    /**
+     * @return (String) The ID of the instance to which the egress-only rule is applied.
+     * 
+     */
     private @Nullable String instanceId;
+    /**
+     * @return (String) The name of the resource.
+     * 
+     */
     private @Nullable String ipv6EgressRuleName;
+    /**
+     * @return (String) The ID of the IPv6 gateway.
+     * 
+     */
     private String ipv6GatewayId;
     private @Nullable String nameRegex;
+    /**
+     * @return (List) A list of Ipv6 Egress Rule names.
+     * 
+     */
     private List<String> names;
     private @Nullable String outputFile;
+    /**
+     * @return A list of Vpc Ipv6 Egress Rules.
+     * 
+     */
     private List<GetIpv6EgressRulesRule> rules;
+    /**
+     * @return (String) The status of the resource. Valid values: `Available`, `Pending` and `Deleting`.
+     * 
+     */
     private @Nullable String status;
 
     private GetIpv6EgressRulesResult() {}
@@ -40,27 +64,51 @@ public final class GetIpv6EgressRulesResult {
     public List<String> ids() {
         return this.ids;
     }
+    /**
+     * @return (String) The ID of the instance to which the egress-only rule is applied.
+     * 
+     */
     public Optional<String> instanceId() {
         return Optional.ofNullable(this.instanceId);
     }
+    /**
+     * @return (String) The name of the resource.
+     * 
+     */
     public Optional<String> ipv6EgressRuleName() {
         return Optional.ofNullable(this.ipv6EgressRuleName);
     }
+    /**
+     * @return (String) The ID of the IPv6 gateway.
+     * 
+     */
     public String ipv6GatewayId() {
         return this.ipv6GatewayId;
     }
     public Optional<String> nameRegex() {
         return Optional.ofNullable(this.nameRegex);
     }
+    /**
+     * @return (List) A list of Ipv6 Egress Rule names.
+     * 
+     */
     public List<String> names() {
         return this.names;
     }
     public Optional<String> outputFile() {
         return Optional.ofNullable(this.outputFile);
     }
+    /**
+     * @return A list of Vpc Ipv6 Egress Rules.
+     * 
+     */
     public List<GetIpv6EgressRulesRule> rules() {
         return this.rules;
     }
+    /**
+     * @return (String) The status of the resource. Valid values: `Available`, `Pending` and `Deleting`.
+     * 
+     */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }

@@ -11,11 +11,11 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// > **NOTE:** This data source has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS](https://help.aliyun.com/en/dbfs/).
+// > **DEPRECATED:** This data source has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS](https://www.alibabacloud.com/help/en/dbfs/).
 //
-// This data source provides Dbfs Auto Snap Shot Policy available to the user.[What is Auto Snap Shot Policy](https://help.aliyun.com/document_detail/469597.html)
+// This data source provides Dbfs Auto Snap Shot Policy available to the user.[What is Auto Snap Shot Policy](https://next.api.alibabacloud.com/document/DBFS/2020-04-18/CreateAutoSnapshotPolicy)
 //
-// > **NOTE:** Available in 1.202.0+
+// > **NOTE:** Available since v1.202.0.
 //
 // ## Example Usage
 //
@@ -69,14 +69,14 @@ type GetAutoSnapShotPoliciesArgs struct {
 
 // A collection of values returned by getAutoSnapShotPolicies.
 type GetAutoSnapShotPoliciesResult struct {
-	// A list of Auto Snap Shot Policy Entries. Each element contains the following attributes:
+	// A list of Auto Snap Shot Policy Entries.
 	AutoSnapShotPolicies []GetAutoSnapShotPoliciesAutoSnapShotPolicy `pulumi:"autoSnapShotPolicies"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Auto Snap Shot Policy IDs.
+	// (List) A list of Auto Snap Shot Policy IDs.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Auto Snap Shot Policy names.
+	// (List) A list of Auto Snap Shot Policy names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
 	PageNumber *int     `pulumi:"pageNumber"`
@@ -119,7 +119,7 @@ func (o GetAutoSnapShotPoliciesResultOutput) ToGetAutoSnapShotPoliciesResultOutp
 	return o
 }
 
-// A list of Auto Snap Shot Policy Entries. Each element contains the following attributes:
+// A list of Auto Snap Shot Policy Entries.
 func (o GetAutoSnapShotPoliciesResultOutput) AutoSnapShotPolicies() GetAutoSnapShotPoliciesAutoSnapShotPolicyArrayOutput {
 	return o.ApplyT(func(v GetAutoSnapShotPoliciesResult) []GetAutoSnapShotPoliciesAutoSnapShotPolicy {
 		return v.AutoSnapShotPolicies
@@ -131,7 +131,7 @@ func (o GetAutoSnapShotPoliciesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAutoSnapShotPoliciesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Auto Snap Shot Policy IDs.
+// (List) A list of Auto Snap Shot Policy IDs.
 func (o GetAutoSnapShotPoliciesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAutoSnapShotPoliciesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -140,7 +140,7 @@ func (o GetAutoSnapShotPoliciesResultOutput) NameRegex() pulumi.StringPtrOutput 
 	return o.ApplyT(func(v GetAutoSnapShotPoliciesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Auto Snap Shot Policy names.
+// (List) A list of Auto Snap Shot Policy names.
 func (o GetAutoSnapShotPoliciesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAutoSnapShotPoliciesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }

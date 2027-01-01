@@ -14,20 +14,13 @@ namespace Pulumi.AliCloud.CS.Outputs
     public sealed class EdgeKubernetesRuntime
     {
         /// <summary>
-        /// The name of the runtime. Supported runtimes can be queried by data source alicloud_cs_kubernetes_version.
+        /// The name of the runtime. Supported runtimes can be queried by data source `alicloud.cs.getKubernetesVersion`.
         /// </summary>
         public readonly string? Name;
         /// <summary>
         /// The version of the runtime.
         /// 
         /// The following example is the definition of runtime block:
-        /// 
-        /// ```
-        /// runtime = {
-        /// name = "containerd"
-        /// version = "1.6.28"
-        /// }
-        /// ```
         /// </summary>
         public readonly string? Version;
 

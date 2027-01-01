@@ -11,62 +11,62 @@ import java.util.Objects;
 @CustomType
 public final class GetRolePolicyAttachmentsAttachment {
     /**
-     * @return The time when the role was attached to the policy.
+     * @return (String) The time when the role was attached to the policy.
      * 
      */
     private String attachDate;
     /**
-     * @return The policy description.
+     * @return (String) The policy description.
      * 
      */
     private String description;
     /**
-     * @return The ID of the resource supplied above. The value is formulated as `role:&lt;policy_name&gt;:&lt;policy_type&gt;:&lt;role_name&gt;`.
+     * @return (String) The ID of the resource supplied above. The value is formulated as `role:&lt;policy_name&gt;:&lt;policy_type&gt;:&lt;role_name&gt;`.
      * 
      */
     private String id;
     /**
-     * @return The name of the policy.
+     * @return (String) The name of the policy.
      * 
      */
     private String policyName;
     /**
-     * @return Policy type.- Custom: Custom policy.- System: System policy.
+     * @return (String) Policy type.- Custom: Custom policy.- System: System policy.
      * 
      */
     private String policyType;
 
     private GetRolePolicyAttachmentsAttachment() {}
     /**
-     * @return The time when the role was attached to the policy.
+     * @return (String) The time when the role was attached to the policy.
      * 
      */
     public String attachDate() {
         return this.attachDate;
     }
     /**
-     * @return The policy description.
+     * @return (String) The policy description.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of the resource supplied above. The value is formulated as `role:&lt;policy_name&gt;:&lt;policy_type&gt;:&lt;role_name&gt;`.
+     * @return (String) The ID of the resource supplied above. The value is formulated as `role:&lt;policy_name&gt;:&lt;policy_type&gt;:&lt;role_name&gt;`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The name of the policy.
+     * @return (String) The name of the policy.
      * 
      */
     public String policyName() {
         return this.policyName;
     }
     /**
-     * @return Policy type.- Custom: Custom policy.- System: System policy.
+     * @return (String) Policy type.- Custom: Custom policy.- System: System policy.
      * 
      */
     public String policyType() {

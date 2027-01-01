@@ -18,39 +18,39 @@ namespace Pulumi.AliCloud.CS.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetServerlessKubernetesClustersClusterConnectionResult> Connections;
         /// <summary>
-        /// Whether the cluster support delete protection.
+        /// (Bool) Whether the cluster support delete protection.
         /// </summary>
         public readonly bool DeletionProtection;
         /// <summary>
-        /// Whether to create internet eip for API Server.
+        /// (Bool) Whether to create internet eip for API Server.
         /// </summary>
         public readonly bool EndpointPublicAccessEnabled;
         /// <summary>
-        /// The ID of the container cluster.
+        /// (String) The ID of the container cluster.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The name of the container cluster.
+        /// (String) The name of the container cluster.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The ID of nat gateway used to launch kubernetes cluster.
+        /// (String) The ID of nat gateway used to launch kubernetes cluster.
         /// </summary>
         public readonly string NatGatewayId;
         /// <summary>
-        /// The ID of security group where the current cluster  is located.
+        /// (String) The ID of security group where the current cluster  is located.
         /// </summary>
         public readonly string SecurityGroupId;
         /// <summary>
-        /// A map of tags assigned to the kubernetes cluster.
+        /// (Map) A map of tags assigned to the kubernetes cluster.
         /// </summary>
         public readonly ImmutableDictionary<string, string> Tags;
         /// <summary>
-        /// The ID of VPC where the current cluster is located.
+        /// (String) The ID of VPC where the current cluster is located.
         /// </summary>
         public readonly string VpcId;
         /// <summary>
-        /// The ID of vSwitch where the current cluster is located.
+        /// (String) The ID of vSwitch where the current cluster is located.
         /// </summary>
         public readonly string VswitchId;
 

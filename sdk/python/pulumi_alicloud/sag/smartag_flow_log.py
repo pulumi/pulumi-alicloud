@@ -45,7 +45,7 @@ class SmartagFlowLogArgs:
         :param pulumi.Input[_builtins.str] netflow_version: The NetFlow version. Default value: `V9`. Valid values: `V10`, `V5`, `V9`. If `output_type` is set to `netflow` or `all`, this parameter is required.
         :param pulumi.Input[_builtins.str] project_name: The project in Log Service. If `output_type` is set to `sls` or `all`, this parameter is required.
         :param pulumi.Input[_builtins.str] sls_region_id: The ID of the region where Log Service is deployed. If `output_type` is set to `sls` or `all`, this parameter is required.
-        :param pulumi.Input[_builtins.str] status: The status of the flow log. Valid values:  `Active`: The flow log is enabled. `Inactive`: The flow log is disabled.
+        :param pulumi.Input[_builtins.str] status: The status of the flow log. Valid values:  `Active`, `Inactive`. `Inactive`: The flow log is disabled.
         """
         pulumi.set(__self__, "output_type", output_type)
         if active_aging is not None:
@@ -207,7 +207,7 @@ class SmartagFlowLogArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the flow log. Valid values:  `Active`: The flow log is enabled. `Inactive`: The flow log is disabled.
+        The status of the flow log. Valid values:  `Active`, `Inactive`. `Inactive`: The flow log is disabled.
         """
         return pulumi.get(self, "status")
 
@@ -245,7 +245,7 @@ class _SmartagFlowLogState:
         :param pulumi.Input[_builtins.str] output_type: The location where the flow log is stored. Valid values:
         :param pulumi.Input[_builtins.str] project_name: The project in Log Service. If `output_type` is set to `sls` or `all`, this parameter is required.
         :param pulumi.Input[_builtins.str] sls_region_id: The ID of the region where Log Service is deployed. If `output_type` is set to `sls` or `all`, this parameter is required.
-        :param pulumi.Input[_builtins.str] status: The status of the flow log. Valid values:  `Active`: The flow log is enabled. `Inactive`: The flow log is disabled.
+        :param pulumi.Input[_builtins.str] status: The status of the flow log. Valid values:  `Active`, `Inactive`. `Inactive`: The flow log is disabled.
         """
         if active_aging is not None:
             pulumi.set(__self__, "active_aging", active_aging)
@@ -408,7 +408,7 @@ class _SmartagFlowLogState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the flow log. Valid values:  `Active`: The flow log is enabled. `Inactive`: The flow log is disabled.
+        The status of the flow log. Valid values:  `Active`, `Inactive`. `Inactive`: The flow log is disabled.
         """
         return pulumi.get(self, "status")
 
@@ -482,7 +482,7 @@ class SmartagFlowLog(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] output_type: The location where the flow log is stored. Valid values:
         :param pulumi.Input[_builtins.str] project_name: The project in Log Service. If `output_type` is set to `sls` or `all`, this parameter is required.
         :param pulumi.Input[_builtins.str] sls_region_id: The ID of the region where Log Service is deployed. If `output_type` is set to `sls` or `all`, this parameter is required.
-        :param pulumi.Input[_builtins.str] status: The status of the flow log. Valid values:  `Active`: The flow log is enabled. `Inactive`: The flow log is disabled.
+        :param pulumi.Input[_builtins.str] status: The status of the flow log. Valid values:  `Active`, `Inactive`. `Inactive`: The flow log is disabled.
         """
         ...
     @overload
@@ -613,7 +613,7 @@ class SmartagFlowLog(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] output_type: The location where the flow log is stored. Valid values:
         :param pulumi.Input[_builtins.str] project_name: The project in Log Service. If `output_type` is set to `sls` or `all`, this parameter is required.
         :param pulumi.Input[_builtins.str] sls_region_id: The ID of the region where Log Service is deployed. If `output_type` is set to `sls` or `all`, this parameter is required.
-        :param pulumi.Input[_builtins.str] status: The status of the flow log. Valid values:  `Active`: The flow log is enabled. `Inactive`: The flow log is disabled.
+        :param pulumi.Input[_builtins.str] status: The status of the flow log. Valid values:  `Active`, `Inactive`. `Inactive`: The flow log is disabled.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -755,7 +755,7 @@ class SmartagFlowLog(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the flow log. Valid values:  `Active`: The flow log is enabled. `Inactive`: The flow log is disabled.
+        The status of the flow log. Valid values:  `Active`, `Inactive`. `Inactive`: The flow log is disabled.
         """
         return pulumi.get(self, "status")
 

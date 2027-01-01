@@ -156,7 +156,7 @@ namespace Pulumi.AliCloud.Esa
         public Output<string?> Coverage { get; private set; } = null!;
 
         /// <summary>
-        /// The time when the website was added. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        /// (String) The time when the website was added. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -200,7 +200,7 @@ namespace Pulumi.AliCloud.Esa
 
         /// <summary>
         /// The region in which Ipv6 is enabled. The default value is x.x:
-        /// - 'x.x': Global.
+        /// - `x.x`: Global.
         /// - 'Cn.cn ': Mainland China.
         /// </summary>
         [Output("ipv6Region")]
@@ -261,7 +261,7 @@ namespace Pulumi.AliCloud.Esa
         public Output<Outputs.SiteSiteWafSettings> SiteWafSettings { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -449,7 +449,7 @@ namespace Pulumi.AliCloud.Esa
 
         /// <summary>
         /// The region in which Ipv6 is enabled. The default value is x.x:
-        /// - 'x.x': Global.
+        /// - `x.x`: Global.
         /// - 'Cn.cn ': Mainland China.
         /// </summary>
         [Input("ipv6Region")]
@@ -622,7 +622,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? Coverage { get; set; }
 
         /// <summary>
-        /// The time when the website was added. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        /// (String) The time when the website was added. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -666,7 +666,7 @@ namespace Pulumi.AliCloud.Esa
 
         /// <summary>
         /// The region in which Ipv6 is enabled. The default value is x.x:
-        /// - 'x.x': Global.
+        /// - `x.x`: Global.
         /// - 'Cn.cn ': Mainland China.
         /// </summary>
         [Input("ipv6Region")]
@@ -727,7 +727,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<Inputs.SiteSiteWafSettingsGetArgs>? SiteWafSettings { get; set; }
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

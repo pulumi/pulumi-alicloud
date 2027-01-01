@@ -48,7 +48,7 @@ class GetSqlLogConfigsResult:
     @pulumi.getter
     def configs(self) -> Sequence['outputs.GetSqlLogConfigsConfigResult']:
         """
-        A list of Sql Log Config Entries. Each element contains the following attributes:
+        A list of Sql Log Config Entries.
         """
         return pulumi.get(self, "configs")
 
@@ -69,7 +69,7 @@ class GetSqlLogConfigsResult:
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        The ID of the database instance.
+        (String) The ID of the database instance.
         """
         return pulumi.get(self, "instance_id")
 

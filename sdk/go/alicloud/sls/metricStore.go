@@ -90,7 +90,7 @@ type MetricStore struct {
 	AppendMeta pulumi.BoolPtrOutput `pulumi:"appendMeta"`
 	// Specifies whether to automatically split shards. Default value: `true`.
 	AutoSplit pulumi.BoolPtrOutput `pulumi:"autoSplit"`
-	// The time when the MetricStore was created.
+	// (Int) The time when the MetricStore was created.
 	CreateTime pulumi.IntOutput `pulumi:"createTime"`
 	// The encryption configuration. See `encryptConf` below.
 	EncryptConf MetricStoreEncryptConfOutput `pulumi:"encryptConf"`
@@ -98,7 +98,7 @@ type MetricStore struct {
 	HotTtl pulumi.IntOutput `pulumi:"hotTtl"`
 	// The data retention period in the Infrequent Access (IA) storage tier, in days. It must be greater than `60`, and `hotTtl + infrequentAccessTtl` must not be greater than `ttl`.
 	InfrequentAccessTtl pulumi.IntPtrOutput `pulumi:"infrequentAccessTtl"`
-	// The time when the MetricStore was last modified.
+	// (Int) The time when the MetricStore was last modified.
 	LastModifyTime pulumi.IntOutput `pulumi:"lastModifyTime"`
 	// The maximum number of shards to split when auto-split is enabled. Valid values: `0` to `256`. Default value: `64`.
 	MaxSplitShardCount pulumi.IntPtrOutput `pulumi:"maxSplitShardCount"`
@@ -160,7 +160,7 @@ type metricStoreState struct {
 	AppendMeta *bool `pulumi:"appendMeta"`
 	// Specifies whether to automatically split shards. Default value: `true`.
 	AutoSplit *bool `pulumi:"autoSplit"`
-	// The time when the MetricStore was created.
+	// (Int) The time when the MetricStore was created.
 	CreateTime *int `pulumi:"createTime"`
 	// The encryption configuration. See `encryptConf` below.
 	EncryptConf *MetricStoreEncryptConf `pulumi:"encryptConf"`
@@ -168,7 +168,7 @@ type metricStoreState struct {
 	HotTtl *int `pulumi:"hotTtl"`
 	// The data retention period in the Infrequent Access (IA) storage tier, in days. It must be greater than `60`, and `hotTtl + infrequentAccessTtl` must not be greater than `ttl`.
 	InfrequentAccessTtl *int `pulumi:"infrequentAccessTtl"`
-	// The time when the MetricStore was last modified.
+	// (Int) The time when the MetricStore was last modified.
 	LastModifyTime *int `pulumi:"lastModifyTime"`
 	// The maximum number of shards to split when auto-split is enabled. Valid values: `0` to `256`. Default value: `64`.
 	MaxSplitShardCount *int `pulumi:"maxSplitShardCount"`
@@ -189,7 +189,7 @@ type MetricStoreState struct {
 	AppendMeta pulumi.BoolPtrInput
 	// Specifies whether to automatically split shards. Default value: `true`.
 	AutoSplit pulumi.BoolPtrInput
-	// The time when the MetricStore was created.
+	// (Int) The time when the MetricStore was created.
 	CreateTime pulumi.IntPtrInput
 	// The encryption configuration. See `encryptConf` below.
 	EncryptConf MetricStoreEncryptConfPtrInput
@@ -197,7 +197,7 @@ type MetricStoreState struct {
 	HotTtl pulumi.IntPtrInput
 	// The data retention period in the Infrequent Access (IA) storage tier, in days. It must be greater than `60`, and `hotTtl + infrequentAccessTtl` must not be greater than `ttl`.
 	InfrequentAccessTtl pulumi.IntPtrInput
-	// The time when the MetricStore was last modified.
+	// (Int) The time when the MetricStore was last modified.
 	LastModifyTime pulumi.IntPtrInput
 	// The maximum number of shards to split when auto-split is enabled. Valid values: `0` to `256`. Default value: `64`.
 	MaxSplitShardCount pulumi.IntPtrInput
@@ -371,7 +371,7 @@ func (o MetricStoreOutput) AutoSplit() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *MetricStore) pulumi.BoolPtrOutput { return v.AutoSplit }).(pulumi.BoolPtrOutput)
 }
 
-// The time when the MetricStore was created.
+// (Int) The time when the MetricStore was created.
 func (o MetricStoreOutput) CreateTime() pulumi.IntOutput {
 	return o.ApplyT(func(v *MetricStore) pulumi.IntOutput { return v.CreateTime }).(pulumi.IntOutput)
 }
@@ -391,7 +391,7 @@ func (o MetricStoreOutput) InfrequentAccessTtl() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *MetricStore) pulumi.IntPtrOutput { return v.InfrequentAccessTtl }).(pulumi.IntPtrOutput)
 }
 
-// The time when the MetricStore was last modified.
+// (Int) The time when the MetricStore was last modified.
 func (o MetricStoreOutput) LastModifyTime() pulumi.IntOutput {
 	return o.ApplyT(func(v *MetricStore) pulumi.IntOutput { return v.LastModifyTime }).(pulumi.IntOutput)
 }

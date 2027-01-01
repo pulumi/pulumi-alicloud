@@ -12,86 +12,86 @@ import java.util.Objects;
 @CustomType
 public final class GetApplicationsApplication {
     /**
-     * @return The name of the application.
+     * @return (String) The name of the application.
      * 
      */
     private String applicationName;
     /**
-     * @return The Created time of the application.
+     * @return (String) The Created time of the application.
      * 
      */
     private String createTime;
     /**
-     * @return Application group description information.
+     * @return (String) Application group description information.
      * 
      */
     private String description;
     /**
-     * @return The ID of the Application. The value is formate as &lt;application_name&gt;.
+     * @return (String) The ID of the Application. The value is formate as `&lt;application_name&gt;`.
      * 
      */
     private String id;
     /**
-     * @return The ID of the resource group.
+     * @return (String) The ID of the resource group.
      * 
      */
     private String resourceGroupId;
     /**
-     * @return The tag of the resource.
+     * @return A mapping of tags to assign to the resource.
      * 
      */
     private Map<String,String> tags;
     /**
-     * @return The Updated time of the application.
+     * @return (String) The Updated time of the application.
      * 
      */
     private String updateTime;
 
     private GetApplicationsApplication() {}
     /**
-     * @return The name of the application.
+     * @return (String) The name of the application.
      * 
      */
     public String applicationName() {
         return this.applicationName;
     }
     /**
-     * @return The Created time of the application.
+     * @return (String) The Created time of the application.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return Application group description information.
+     * @return (String) Application group description information.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of the Application. The value is formate as &lt;application_name&gt;.
+     * @return (String) The ID of the Application. The value is formate as `&lt;application_name&gt;`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ID of the resource group.
+     * @return (String) The ID of the resource group.
      * 
      */
     public String resourceGroupId() {
         return this.resourceGroupId;
     }
     /**
-     * @return The tag of the resource.
+     * @return A mapping of tags to assign to the resource.
      * 
      */
     public Map<String,String> tags() {
         return this.tags;
     }
     /**
-     * @return The Updated time of the application.
+     * @return (String) The Updated time of the application.
      * 
      */
     public String updateTime() {

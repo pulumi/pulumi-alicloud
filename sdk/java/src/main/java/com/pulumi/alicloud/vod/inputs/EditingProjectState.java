@@ -61,14 +61,14 @@ public final class EditingProjectState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The Status of the resource.
+     * (String) The Status of the resource.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The Status of the resource.
+     * @return (String) The Status of the resource.
      * 
      */
     public Optional<Output<String>> status() {
@@ -198,7 +198,7 @@ public final class EditingProjectState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param status The Status of the resource.
+         * @param status (String) The Status of the resource.
          * 
          * @return builder
          * 
@@ -209,7 +209,7 @@ public final class EditingProjectState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param status The Status of the resource.
+         * @param status (String) The Status of the resource.
          * 
          * @return builder
          * 

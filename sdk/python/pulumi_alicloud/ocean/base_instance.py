@@ -76,9 +76,9 @@ class BaseInstanceArgs:
                - 16C70G:16 core 70GB
                - 32C180G:32 core 180GB
         :param pulumi.Input[_builtins.str] payment_type: The payment method of the instance. Value range:
-               - Subscription: Package year and month. When you select this type of payment method, you must make sure that your account supports balance payment or credit payment. Otherwise, an InvalidPayMethod error message will be returned.
-               - PayAsYouGo (default): Pay-as-you-go (default hourly billing).
-        :param pulumi.Input[_builtins.str] series: Series of OceanBase cluster instances-normal (default): Standard cluster version (cloud disk)-normal_SSD: Standard cluster version (local disk)-history: history Library cluster version.
+               - `Subscription`: Package year and month. When you select this type of payment method, you must make sure that your account supports balance payment or credit payment. Otherwise, an InvalidPayMethod error message will be returned.
+               - `PayAsYouGo` (default): Pay-as-you-go (default hourly billing).
+        :param pulumi.Input[_builtins.str] series: The series of the OceanBase cluster instances. Valid values: `normal`, `normal_ssd`, `history`, `normal_kv`, `normal_hg`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] zones: Information about the zone where the cluster is deployed.
         :param pulumi.Input[_builtins.bool] auto_renew: Whether to automatically renew.
                
@@ -89,13 +89,8 @@ class BaseInstanceArgs:
                - PeriodUnit is Week, AutoRenewPeriod is {"1", "2", "3"}.
                - PeriodUnit is Month, AutoRenewPeriod is {"1", "2", "3", "6", "12"}.
         :param pulumi.Input[_builtins.str] backup_retain_mode: The backup retention policy after the cluster is deleted. The values are as follows:
-               - receive_all: Keep all backup sets;
-               - delete_all: delete all backup sets;
-               - receive_last: Keep the last backup set.
-               
-               > **NOTE:**   The default value is delete_all.
-        :param pulumi.Input[_builtins.str] cpu_arch: Cpu architecture, x86, arm. If no, the default value is x86
-        :param pulumi.Input[_builtins.str] disk_type: The storage type of the cluster. Effective only in the standard cluster version (cloud disk).
+        :param pulumi.Input[_builtins.str] cpu_arch: The CPU architecture. If not specified, the default value is `X86`. Valid values: `ARM`, `X86`.
+        :param pulumi.Input[_builtins.str] disk_type: The storage type of the cluster. Effective only in the standard cluster version (cloud disk). Valid values: `cloud_essd_pl1`, `cloud_essd_pl0`.
                
                Two types are currently supported:
                - cloud_essd_pl1: cloud disk ESSD pl1.
@@ -112,7 +107,7 @@ class BaseInstanceArgs:
                
                Package year and Month value range: Month.
                
-               Default value: Month of the package, which is billed by volume. The default period is Hour.
+               Default value: `Month` of the package, which is billed by volume. The default period is Hour. Valid values: `Month`, `Hour`.
         :param pulumi.Input[_builtins.str] primary_instance: The ID of the primary instance.
         :param pulumi.Input[_builtins.str] primary_region: The primary instance Region.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the enterprise resource group to which the instance resides.
@@ -215,8 +210,8 @@ class BaseInstanceArgs:
     def payment_type(self) -> pulumi.Input[_builtins.str]:
         """
         The payment method of the instance. Value range:
-        - Subscription: Package year and month. When you select this type of payment method, you must make sure that your account supports balance payment or credit payment. Otherwise, an InvalidPayMethod error message will be returned.
-        - PayAsYouGo (default): Pay-as-you-go (default hourly billing).
+        - `Subscription`: Package year and month. When you select this type of payment method, you must make sure that your account supports balance payment or credit payment. Otherwise, an InvalidPayMethod error message will be returned.
+        - `PayAsYouGo` (default): Pay-as-you-go (default hourly billing).
         """
         return pulumi.get(self, "payment_type")
 
@@ -228,7 +223,7 @@ class BaseInstanceArgs:
     @pulumi.getter
     def series(self) -> pulumi.Input[_builtins.str]:
         """
-        Series of OceanBase cluster instances-normal (default): Standard cluster version (cloud disk)-normal_SSD: Standard cluster version (local disk)-history: history Library cluster version.
+        The series of the OceanBase cluster instances. Valid values: `normal`, `normal_ssd`, `history`, `normal_kv`, `normal_hg`.
         """
         return pulumi.get(self, "series")
 
@@ -283,11 +278,6 @@ class BaseInstanceArgs:
     def backup_retain_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The backup retention policy after the cluster is deleted. The values are as follows:
-        - receive_all: Keep all backup sets;
-        - delete_all: delete all backup sets;
-        - receive_last: Keep the last backup set.
-
-        > **NOTE:**   The default value is delete_all.
         """
         return pulumi.get(self, "backup_retain_mode")
 
@@ -299,7 +289,7 @@ class BaseInstanceArgs:
     @pulumi.getter(name="cpuArch")
     def cpu_arch(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Cpu architecture, x86, arm. If no, the default value is x86
+        The CPU architecture. If not specified, the default value is `X86`. Valid values: `ARM`, `X86`.
         """
         return pulumi.get(self, "cpu_arch")
 
@@ -311,7 +301,7 @@ class BaseInstanceArgs:
     @pulumi.getter(name="diskType")
     def disk_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The storage type of the cluster. Effective only in the standard cluster version (cloud disk).
+        The storage type of the cluster. Effective only in the standard cluster version (cloud disk). Valid values: `cloud_essd_pl1`, `cloud_essd_pl0`.
 
         Two types are currently supported:
         - cloud_essd_pl1: cloud disk ESSD pl1.
@@ -383,7 +373,7 @@ class BaseInstanceArgs:
 
         Package year and Month value range: Month.
 
-        Default value: Month of the package, which is billed by volume. The default period is Hour.
+        Default value: `Month` of the package, which is billed by volume. The default period is Hour. Valid values: `Month`, `Hour`.
         """
         return pulumi.get(self, "period_unit")
 
@@ -480,15 +470,10 @@ class _BaseInstanceState:
                - PeriodUnit is Week, AutoRenewPeriod is {"1", "2", "3"}.
                - PeriodUnit is Month, AutoRenewPeriod is {"1", "2", "3", "6", "12"}.
         :param pulumi.Input[_builtins.str] backup_retain_mode: The backup retention policy after the cluster is deleted. The values are as follows:
-               - receive_all: Keep all backup sets;
-               - delete_all: delete all backup sets;
-               - receive_last: Keep the last backup set.
-               
-               > **NOTE:**   The default value is delete_all.
-        :param pulumi.Input[_builtins.str] commodity_code: The product code of the OceanBase cluster._oceanbasepre_public_cn: Domestic station cloud database package Year-to-month package._oceanbasepost_public_cn: The domestic station cloud database is paid by the hour._obpre_public_intl: International Station Cloud Database Package Monthly Package.
-        :param pulumi.Input[_builtins.int] cpu: The number of CPU cores of the cluster.
-        :param pulumi.Input[_builtins.str] cpu_arch: Cpu architecture, x86, arm. If no, the default value is x86
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
+        :param pulumi.Input[_builtins.str] commodity_code: (String) The product code of the OceanBase cluster._oceanbasepre_public_cn: Domestic station cloud database package Year-to-month package._oceanbasepost_public_cn: The domestic station cloud database is paid by the hour._obpre_public_intl: International Station Cloud Database Package Monthly Package.
+        :param pulumi.Input[_builtins.int] cpu: (Computed, Int, Available since v1.230.0) The number of CPU cores of the cluster.
+        :param pulumi.Input[_builtins.str] cpu_arch: The CPU architecture. If not specified, the default value is `X86`. Valid values: `ARM`, `X86`.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
         :param pulumi.Input[_builtins.int] disk_size: The size of the storage space, in GB.
                
                The limits of storage space vary according to the cluster specifications, as follows:
@@ -498,7 +483,7 @@ class _BaseInstanceState:
                - 62C400G:800GB ~ 10000GB.
                
                The default value of each package is its minimum value.
-        :param pulumi.Input[_builtins.str] disk_type: The storage type of the cluster. Effective only in the standard cluster version (cloud disk).
+        :param pulumi.Input[_builtins.str] disk_type: The storage type of the cluster. Effective only in the standard cluster version (cloud disk). Valid values: `cloud_essd_pl1`, `cloud_essd_pl0`.
                
                Two types are currently supported:
                - cloud_essd_pl1: cloud disk ESSD pl1.
@@ -536,19 +521,19 @@ class _BaseInstanceState:
         :param pulumi.Input[_builtins.str] node_num: The number of nodes in the cluster. If the deployment mode is n-n-n, the number of nodes is n * 3
         :param pulumi.Input[_builtins.str] ob_version: The OceanBase Server version number.
         :param pulumi.Input[_builtins.str] payment_type: The payment method of the instance. Value range:
-               - Subscription: Package year and month. When you select this type of payment method, you must make sure that your account supports balance payment or credit payment. Otherwise, an InvalidPayMethod error message will be returned.
-               - PayAsYouGo (default): Pay-as-you-go (default hourly billing).
+               - `Subscription`: Package year and month. When you select this type of payment method, you must make sure that your account supports balance payment or credit payment. Otherwise, an InvalidPayMethod error message will be returned.
+               - `PayAsYouGo` (default): Pay-as-you-go (default hourly billing).
         :param pulumi.Input[_builtins.int] period: The duration of the resource purchase. The unit is specified by the PeriodUnit. The parameter InstanceChargeType takes effect only when the value is PrePaid and is required. Once the DedicatedHostId is specified, the value cannot exceed the subscription duration of the dedicated host. When PeriodUnit = Week, Period values: {"1", "2", "3", "4"}. When PeriodUnit = Month, Period values: {"1", "2", "3", "4", "5", "6", "7", "8", "9", "12", "24", "36", "48", "60"}.
         :param pulumi.Input[_builtins.str] period_unit: The duration of the purchase of resources.
                
                Package year and Month value range: Month.
                
-               Default value: Month of the package, which is billed by volume. The default period is Hour.
+               Default value: `Month` of the package, which is billed by volume. The default period is Hour. Valid values: `Month`, `Hour`.
         :param pulumi.Input[_builtins.str] primary_instance: The ID of the primary instance.
         :param pulumi.Input[_builtins.str] primary_region: The primary instance Region.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the enterprise resource group to which the instance resides.
-        :param pulumi.Input[_builtins.str] series: Series of OceanBase cluster instances-normal (default): Standard cluster version (cloud disk)-normal_SSD: Standard cluster version (local disk)-history: history Library cluster version.
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] series: The series of the OceanBase cluster instances. Valid values: `normal`, `normal_ssd`, `history`, `normal_kv`, `normal_hg`.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         :param pulumi.Input[_builtins.bool] upgrade_spec_native: Valid values:
                - false: migration and configuration change.
                - true: in-situ matching
@@ -636,11 +621,6 @@ class _BaseInstanceState:
     def backup_retain_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The backup retention policy after the cluster is deleted. The values are as follows:
-        - receive_all: Keep all backup sets;
-        - delete_all: delete all backup sets;
-        - receive_last: Keep the last backup set.
-
-        > **NOTE:**   The default value is delete_all.
         """
         return pulumi.get(self, "backup_retain_mode")
 
@@ -652,7 +632,7 @@ class _BaseInstanceState:
     @pulumi.getter(name="commodityCode")
     def commodity_code(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The product code of the OceanBase cluster._oceanbasepre_public_cn: Domestic station cloud database package Year-to-month package._oceanbasepost_public_cn: The domestic station cloud database is paid by the hour._obpre_public_intl: International Station Cloud Database Package Monthly Package.
+        (String) The product code of the OceanBase cluster._oceanbasepre_public_cn: Domestic station cloud database package Year-to-month package._oceanbasepost_public_cn: The domestic station cloud database is paid by the hour._obpre_public_intl: International Station Cloud Database Package Monthly Package.
         """
         return pulumi.get(self, "commodity_code")
 
@@ -664,7 +644,7 @@ class _BaseInstanceState:
     @pulumi.getter
     def cpu(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of CPU cores of the cluster.
+        (Computed, Int, Available since v1.230.0) The number of CPU cores of the cluster.
         """
         return pulumi.get(self, "cpu")
 
@@ -676,7 +656,7 @@ class _BaseInstanceState:
     @pulumi.getter(name="cpuArch")
     def cpu_arch(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Cpu architecture, x86, arm. If no, the default value is x86
+        The CPU architecture. If not specified, the default value is `X86`. Valid values: `ARM`, `X86`.
         """
         return pulumi.get(self, "cpu_arch")
 
@@ -688,7 +668,7 @@ class _BaseInstanceState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -720,7 +700,7 @@ class _BaseInstanceState:
     @pulumi.getter(name="diskType")
     def disk_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The storage type of the cluster. Effective only in the standard cluster version (cloud disk).
+        The storage type of the cluster. Effective only in the standard cluster version (cloud disk). Valid values: `cloud_essd_pl1`, `cloud_essd_pl0`.
 
         Two types are currently supported:
         - cloud_essd_pl1: cloud disk ESSD pl1.
@@ -813,8 +793,8 @@ class _BaseInstanceState:
     def payment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The payment method of the instance. Value range:
-        - Subscription: Package year and month. When you select this type of payment method, you must make sure that your account supports balance payment or credit payment. Otherwise, an InvalidPayMethod error message will be returned.
-        - PayAsYouGo (default): Pay-as-you-go (default hourly billing).
+        - `Subscription`: Package year and month. When you select this type of payment method, you must make sure that your account supports balance payment or credit payment. Otherwise, an InvalidPayMethod error message will be returned.
+        - `PayAsYouGo` (default): Pay-as-you-go (default hourly billing).
         """
         return pulumi.get(self, "payment_type")
 
@@ -842,7 +822,7 @@ class _BaseInstanceState:
 
         Package year and Month value range: Month.
 
-        Default value: Month of the package, which is billed by volume. The default period is Hour.
+        Default value: `Month` of the package, which is billed by volume. The default period is Hour. Valid values: `Month`, `Hour`.
         """
         return pulumi.get(self, "period_unit")
 
@@ -890,7 +870,7 @@ class _BaseInstanceState:
     @pulumi.getter
     def series(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Series of OceanBase cluster instances-normal (default): Standard cluster version (cloud disk)-normal_SSD: Standard cluster version (local disk)-history: history Library cluster version.
+        The series of the OceanBase cluster instances. Valid values: `normal`, `normal_ssd`, `history`, `normal_kv`, `normal_hg`.
         """
         return pulumi.get(self, "series")
 
@@ -902,7 +882,7 @@ class _BaseInstanceState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 
@@ -970,6 +950,8 @@ class BaseInstance(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.203.0.
 
+        > **NOTE:** Destroying a `Subscription` instance fails with an error since v2.1.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
+
         ## Example Usage
 
         Basic Usage
@@ -1022,12 +1004,7 @@ class BaseInstance(pulumi.CustomResource):
                - PeriodUnit is Week, AutoRenewPeriod is {"1", "2", "3"}.
                - PeriodUnit is Month, AutoRenewPeriod is {"1", "2", "3", "6", "12"}.
         :param pulumi.Input[_builtins.str] backup_retain_mode: The backup retention policy after the cluster is deleted. The values are as follows:
-               - receive_all: Keep all backup sets;
-               - delete_all: delete all backup sets;
-               - receive_last: Keep the last backup set.
-               
-               > **NOTE:**   The default value is delete_all.
-        :param pulumi.Input[_builtins.str] cpu_arch: Cpu architecture, x86, arm. If no, the default value is x86
+        :param pulumi.Input[_builtins.str] cpu_arch: The CPU architecture. If not specified, the default value is `X86`. Valid values: `ARM`, `X86`.
         :param pulumi.Input[_builtins.int] disk_size: The size of the storage space, in GB.
                
                The limits of storage space vary according to the cluster specifications, as follows:
@@ -1037,7 +1014,7 @@ class BaseInstance(pulumi.CustomResource):
                - 62C400G:800GB ~ 10000GB.
                
                The default value of each package is its minimum value.
-        :param pulumi.Input[_builtins.str] disk_type: The storage type of the cluster. Effective only in the standard cluster version (cloud disk).
+        :param pulumi.Input[_builtins.str] disk_type: The storage type of the cluster. Effective only in the standard cluster version (cloud disk). Valid values: `cloud_essd_pl1`, `cloud_essd_pl0`.
                
                Two types are currently supported:
                - cloud_essd_pl1: cloud disk ESSD pl1.
@@ -1075,18 +1052,18 @@ class BaseInstance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] node_num: The number of nodes in the cluster. If the deployment mode is n-n-n, the number of nodes is n * 3
         :param pulumi.Input[_builtins.str] ob_version: The OceanBase Server version number.
         :param pulumi.Input[_builtins.str] payment_type: The payment method of the instance. Value range:
-               - Subscription: Package year and month. When you select this type of payment method, you must make sure that your account supports balance payment or credit payment. Otherwise, an InvalidPayMethod error message will be returned.
-               - PayAsYouGo (default): Pay-as-you-go (default hourly billing).
+               - `Subscription`: Package year and month. When you select this type of payment method, you must make sure that your account supports balance payment or credit payment. Otherwise, an InvalidPayMethod error message will be returned.
+               - `PayAsYouGo` (default): Pay-as-you-go (default hourly billing).
         :param pulumi.Input[_builtins.int] period: The duration of the resource purchase. The unit is specified by the PeriodUnit. The parameter InstanceChargeType takes effect only when the value is PrePaid and is required. Once the DedicatedHostId is specified, the value cannot exceed the subscription duration of the dedicated host. When PeriodUnit = Week, Period values: {"1", "2", "3", "4"}. When PeriodUnit = Month, Period values: {"1", "2", "3", "4", "5", "6", "7", "8", "9", "12", "24", "36", "48", "60"}.
         :param pulumi.Input[_builtins.str] period_unit: The duration of the purchase of resources.
                
                Package year and Month value range: Month.
                
-               Default value: Month of the package, which is billed by volume. The default period is Hour.
+               Default value: `Month` of the package, which is billed by volume. The default period is Hour. Valid values: `Month`, `Hour`.
         :param pulumi.Input[_builtins.str] primary_instance: The ID of the primary instance.
         :param pulumi.Input[_builtins.str] primary_region: The primary instance Region.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the enterprise resource group to which the instance resides.
-        :param pulumi.Input[_builtins.str] series: Series of OceanBase cluster instances-normal (default): Standard cluster version (cloud disk)-normal_SSD: Standard cluster version (local disk)-history: history Library cluster version.
+        :param pulumi.Input[_builtins.str] series: The series of the OceanBase cluster instances. Valid values: `normal`, `normal_ssd`, `history`, `normal_kv`, `normal_hg`.
         :param pulumi.Input[_builtins.bool] upgrade_spec_native: Valid values:
                - false: migration and configuration change.
                - true: in-situ matching
@@ -1104,6 +1081,8 @@ class BaseInstance(pulumi.CustomResource):
         For information about Ocean Base Instance and how to use it, see [What is Instance](https://www.alibabacloud.com/help/en/apsaradb-for-oceanbase/latest/what-is-oceanbase-database).
 
         > **NOTE:** Available since v1.203.0.
+
+        > **NOTE:** Destroying a `Subscription` instance fails with an error since v2.1.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
 
         ## Example Usage
 
@@ -1271,15 +1250,10 @@ class BaseInstance(pulumi.CustomResource):
                - PeriodUnit is Week, AutoRenewPeriod is {"1", "2", "3"}.
                - PeriodUnit is Month, AutoRenewPeriod is {"1", "2", "3", "6", "12"}.
         :param pulumi.Input[_builtins.str] backup_retain_mode: The backup retention policy after the cluster is deleted. The values are as follows:
-               - receive_all: Keep all backup sets;
-               - delete_all: delete all backup sets;
-               - receive_last: Keep the last backup set.
-               
-               > **NOTE:**   The default value is delete_all.
-        :param pulumi.Input[_builtins.str] commodity_code: The product code of the OceanBase cluster._oceanbasepre_public_cn: Domestic station cloud database package Year-to-month package._oceanbasepost_public_cn: The domestic station cloud database is paid by the hour._obpre_public_intl: International Station Cloud Database Package Monthly Package.
-        :param pulumi.Input[_builtins.int] cpu: The number of CPU cores of the cluster.
-        :param pulumi.Input[_builtins.str] cpu_arch: Cpu architecture, x86, arm. If no, the default value is x86
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
+        :param pulumi.Input[_builtins.str] commodity_code: (String) The product code of the OceanBase cluster._oceanbasepre_public_cn: Domestic station cloud database package Year-to-month package._oceanbasepost_public_cn: The domestic station cloud database is paid by the hour._obpre_public_intl: International Station Cloud Database Package Monthly Package.
+        :param pulumi.Input[_builtins.int] cpu: (Computed, Int, Available since v1.230.0) The number of CPU cores of the cluster.
+        :param pulumi.Input[_builtins.str] cpu_arch: The CPU architecture. If not specified, the default value is `X86`. Valid values: `ARM`, `X86`.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
         :param pulumi.Input[_builtins.int] disk_size: The size of the storage space, in GB.
                
                The limits of storage space vary according to the cluster specifications, as follows:
@@ -1289,7 +1263,7 @@ class BaseInstance(pulumi.CustomResource):
                - 62C400G:800GB ~ 10000GB.
                
                The default value of each package is its minimum value.
-        :param pulumi.Input[_builtins.str] disk_type: The storage type of the cluster. Effective only in the standard cluster version (cloud disk).
+        :param pulumi.Input[_builtins.str] disk_type: The storage type of the cluster. Effective only in the standard cluster version (cloud disk). Valid values: `cloud_essd_pl1`, `cloud_essd_pl0`.
                
                Two types are currently supported:
                - cloud_essd_pl1: cloud disk ESSD pl1.
@@ -1327,19 +1301,19 @@ class BaseInstance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] node_num: The number of nodes in the cluster. If the deployment mode is n-n-n, the number of nodes is n * 3
         :param pulumi.Input[_builtins.str] ob_version: The OceanBase Server version number.
         :param pulumi.Input[_builtins.str] payment_type: The payment method of the instance. Value range:
-               - Subscription: Package year and month. When you select this type of payment method, you must make sure that your account supports balance payment or credit payment. Otherwise, an InvalidPayMethod error message will be returned.
-               - PayAsYouGo (default): Pay-as-you-go (default hourly billing).
+               - `Subscription`: Package year and month. When you select this type of payment method, you must make sure that your account supports balance payment or credit payment. Otherwise, an InvalidPayMethod error message will be returned.
+               - `PayAsYouGo` (default): Pay-as-you-go (default hourly billing).
         :param pulumi.Input[_builtins.int] period: The duration of the resource purchase. The unit is specified by the PeriodUnit. The parameter InstanceChargeType takes effect only when the value is PrePaid and is required. Once the DedicatedHostId is specified, the value cannot exceed the subscription duration of the dedicated host. When PeriodUnit = Week, Period values: {"1", "2", "3", "4"}. When PeriodUnit = Month, Period values: {"1", "2", "3", "4", "5", "6", "7", "8", "9", "12", "24", "36", "48", "60"}.
         :param pulumi.Input[_builtins.str] period_unit: The duration of the purchase of resources.
                
                Package year and Month value range: Month.
                
-               Default value: Month of the package, which is billed by volume. The default period is Hour.
+               Default value: `Month` of the package, which is billed by volume. The default period is Hour. Valid values: `Month`, `Hour`.
         :param pulumi.Input[_builtins.str] primary_instance: The ID of the primary instance.
         :param pulumi.Input[_builtins.str] primary_region: The primary instance Region.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the enterprise resource group to which the instance resides.
-        :param pulumi.Input[_builtins.str] series: Series of OceanBase cluster instances-normal (default): Standard cluster version (cloud disk)-normal_SSD: Standard cluster version (local disk)-history: history Library cluster version.
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] series: The series of the OceanBase cluster instances. Valid values: `normal`, `normal_ssd`, `history`, `normal_kv`, `normal_hg`.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         :param pulumi.Input[_builtins.bool] upgrade_spec_native: Valid values:
                - false: migration and configuration change.
                - true: in-situ matching
@@ -1453,11 +1427,6 @@ class BaseInstance(pulumi.CustomResource):
     def backup_retain_mode(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         The backup retention policy after the cluster is deleted. The values are as follows:
-        - receive_all: Keep all backup sets;
-        - delete_all: delete all backup sets;
-        - receive_last: Keep the last backup set.
-
-        > **NOTE:**   The default value is delete_all.
         """
         return pulumi.get(self, "backup_retain_mode")
 
@@ -1465,7 +1434,7 @@ class BaseInstance(pulumi.CustomResource):
     @pulumi.getter(name="commodityCode")
     def commodity_code(self) -> pulumi.Output[_builtins.str]:
         """
-        The product code of the OceanBase cluster._oceanbasepre_public_cn: Domestic station cloud database package Year-to-month package._oceanbasepost_public_cn: The domestic station cloud database is paid by the hour._obpre_public_intl: International Station Cloud Database Package Monthly Package.
+        (String) The product code of the OceanBase cluster._oceanbasepre_public_cn: Domestic station cloud database package Year-to-month package._oceanbasepost_public_cn: The domestic station cloud database is paid by the hour._obpre_public_intl: International Station Cloud Database Package Monthly Package.
         """
         return pulumi.get(self, "commodity_code")
 
@@ -1473,7 +1442,7 @@ class BaseInstance(pulumi.CustomResource):
     @pulumi.getter
     def cpu(self) -> pulumi.Output[_builtins.int]:
         """
-        The number of CPU cores of the cluster.
+        (Computed, Int, Available since v1.230.0) The number of CPU cores of the cluster.
         """
         return pulumi.get(self, "cpu")
 
@@ -1481,7 +1450,7 @@ class BaseInstance(pulumi.CustomResource):
     @pulumi.getter(name="cpuArch")
     def cpu_arch(self) -> pulumi.Output[_builtins.str]:
         """
-        Cpu architecture, x86, arm. If no, the default value is x86
+        The CPU architecture. If not specified, the default value is `X86`. Valid values: `ARM`, `X86`.
         """
         return pulumi.get(self, "cpu_arch")
 
@@ -1489,7 +1458,7 @@ class BaseInstance(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -1513,7 +1482,7 @@ class BaseInstance(pulumi.CustomResource):
     @pulumi.getter(name="diskType")
     def disk_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The storage type of the cluster. Effective only in the standard cluster version (cloud disk).
+        The storage type of the cluster. Effective only in the standard cluster version (cloud disk). Valid values: `cloud_essd_pl1`, `cloud_essd_pl0`.
 
         Two types are currently supported:
         - cloud_essd_pl1: cloud disk ESSD pl1.
@@ -1586,8 +1555,8 @@ class BaseInstance(pulumi.CustomResource):
     def payment_type(self) -> pulumi.Output[_builtins.str]:
         """
         The payment method of the instance. Value range:
-        - Subscription: Package year and month. When you select this type of payment method, you must make sure that your account supports balance payment or credit payment. Otherwise, an InvalidPayMethod error message will be returned.
-        - PayAsYouGo (default): Pay-as-you-go (default hourly billing).
+        - `Subscription`: Package year and month. When you select this type of payment method, you must make sure that your account supports balance payment or credit payment. Otherwise, an InvalidPayMethod error message will be returned.
+        - `PayAsYouGo` (default): Pay-as-you-go (default hourly billing).
         """
         return pulumi.get(self, "payment_type")
 
@@ -1607,7 +1576,7 @@ class BaseInstance(pulumi.CustomResource):
 
         Package year and Month value range: Month.
 
-        Default value: Month of the package, which is billed by volume. The default period is Hour.
+        Default value: `Month` of the package, which is billed by volume. The default period is Hour. Valid values: `Month`, `Hour`.
         """
         return pulumi.get(self, "period_unit")
 
@@ -1639,7 +1608,7 @@ class BaseInstance(pulumi.CustomResource):
     @pulumi.getter
     def series(self) -> pulumi.Output[_builtins.str]:
         """
-        Series of OceanBase cluster instances-normal (default): Standard cluster version (cloud disk)-normal_SSD: Standard cluster version (local disk)-history: history Library cluster version.
+        The series of the OceanBase cluster instances. Valid values: `normal`, `normal_ssd`, `history`, `normal_kv`, `normal_hg`.
         """
         return pulumi.get(self, "series")
 
@@ -1647,7 +1616,7 @@ class BaseInstance(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 

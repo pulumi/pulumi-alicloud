@@ -100,21 +100,19 @@ type Instance struct {
 	//
 	// > **NOTE:**  The step size is 20, that is, only multiples of 20 can be filled in.
 	ContainerImageScanNew pulumi.StringPtrOutput `pulumi:"containerImageScanNew"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Number of cloud honeypot licenses. Interval type, value interval:[20,500].
 	//
 	// > **NOTE:**  This module can only be purchased when honeypotSwitch = 1, starting with 20.
 	Honeypot pulumi.StringPtrOutput `pulumi:"honeypot"`
 	// Cloud honeypot. Value:
-	// - 1: Yes.
-	// - 2: No.
 	HoneypotSwitch pulumi.StringOutput `pulumi:"honeypotSwitch"`
 	// Change configuration type, value
-	// - Upgrade: Upgrade.
-	// - Downgrade: Downgrade.
+	// - `Upgrade`: Upgrade.
+	// - `Downgrade`: Downgrade.
 	ModifyType pulumi.StringPtrOutput `pulumi:"modifyType"`
-	// The payment type of the resource
+	// The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
 	PaymentType pulumi.StringOutput `pulumi:"paymentType"`
 	// Prepaid cycle. The unit is Monthly, please enter an integer multiple of 12 for annual paid products.
 	//
@@ -139,6 +137,7 @@ type Instance struct {
 	// - `CTDR_STORAGE`: Log Management Module.
 	// - `ANTI_RANSOMWARE`: Anti-Ransomware Management.
 	// - Value: `0` means off, `1` means on
+	//
 	// > **NOTE:** Field `postPayModuleSwitch` has been deprecated from provider version 1.269.0. New field `postPayModuleSwitchObj` instead.
 	//
 	// Deprecated: Field `postPayModuleSwitch` has been deprecated from provider version 1.269.0. New field `postPayModuleSwitchObj` instead.
@@ -152,14 +151,14 @@ type Instance struct {
 	// > **NOTE:**  When `RenewalStatus` is set to `AutoRenewal`, it must be set.
 	RenewPeriod pulumi.IntOutput `pulumi:"renewPeriod"`
 	// Automatic renewal period unit, value:
-	// - M: month.
-	// - Y: years.
+	// - `M`: month.
+	// - `Y`: years.
 	//
 	// > **NOTE:**  Must be set when RenewalStatus = AutoRenewal.
 	RenewalPeriodUnit pulumi.StringOutput `pulumi:"renewalPeriodUnit"`
 	// Automatic renewal status, value:
-	// - AutoRenewal: automatic renewal.
-	// - ManualRenewal: manual renewal.
+	// - `AutoRenewal`: automatic renewal.
+	// - `ManualRenewal`: manual renewal.
 	//
 	// Default ManualRenewal.
 	RenewalStatus pulumi.StringOutput `pulumi:"renewalStatus"`
@@ -172,8 +171,6 @@ type Instance struct {
 	// > **NOTE:**  You must have sasCspmSwitch = 1 to purchase this module. The step size is 55000, that is, only multiples of 55000 can be filled in.
 	SasCspm pulumi.StringPtrOutput `pulumi:"sasCspm"`
 	// Cloud platform configuration check switch. Value:
-	// - 0: No.
-	// - 1: Yes.
 	SasCspmSwitch pulumi.StringOutput `pulumi:"sasCspmSwitch"`
 	// Security screen. Value:
 	// - true: Yes.
@@ -183,25 +180,23 @@ type Instance struct {
 	//
 	// > **NOTE:**  This module can only be purchased when sasSdkSwitch = 1. The step size is 10, that is, only multiples of 10 can be filled in.
 	SasSdk pulumi.StringPtrOutput `pulumi:"sasSdk"`
-	// Malicious file detection SDK.
+	// Malicious file detection SDK. Valid values: `0`, `1`.
 	SasSdkSwitch pulumi.StringOutput `pulumi:"sasSdkSwitch"`
 	// Log analysis storage capacity. Unit: GB. Interval type, value interval:[0,600000].
 	//
 	// > **NOTE:**  The step size is 10, that is, only multiples of 10 can be filled in.
 	SasSlsStorage pulumi.StringPtrOutput `pulumi:"sasSlsStorage"`
 	// Web tamper-proof switch. Value:
-	// - 0: No.
-	// - 1: Yes.
 	SasWebguardBoolean pulumi.StringOutput `pulumi:"sasWebguardBoolean"`
 	// Tamper-proof authorization number. Value:
 	// - 0: No
 	//   1: Yes.
 	SasWebguardOrderNum pulumi.StringPtrOutput `pulumi:"sasWebguardOrderNum"`
-	// The resource attribute field representing the resource status.
+	// (String) The resource attribute field representing the resource status.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The subscription type. Value:
-	// - Subscription: Prepaid.
-	// - PayAsYouGo: Post-paid.
+	// - `Subscription`: Prepaid.
+	// - `PayAsYouGo`: Post-paid.
 	SubscriptionType pulumi.StringPtrOutput `pulumi:"subscriptionType"`
 	// Threat Analysis log storage capacity. Interval type, value interval:[0,9999999999].
 	//
@@ -216,31 +211,18 @@ type Instance struct {
 	// > **NOTE:**  The step size is 1000, that is, only multiples of 1000 can be filled in.
 	ThreatAnalysisSlsStorage pulumi.StringPtrOutput `pulumi:"threatAnalysisSlsStorage"`
 	// Threat analysis. Value:
-	// - 0: No.
-	// - 1: Yes.
 	ThreatAnalysisSwitch pulumi.StringOutput `pulumi:"threatAnalysisSwitch"`
 	// Threat analysis and response switch (new), values:
-	// - 0: No
-	// - 1: Yes
 	ThreatAnalysisSwitch1 pulumi.StringOutput `pulumi:"threatAnalysisSwitch1"`
 	// Number of cores.
 	VCore pulumi.StringPtrOutput `pulumi:"vCore"`
 	// Select the security center version. Value:
-	// - level7: Antivirus Edition.
-	// - level3: Premium version.
-	// - level2: Enterprise Edition.
-	// - level8: Ultimate.
-	// - level10: Purchase value-added services only.
 	VersionCode pulumi.StringPtrOutput `pulumi:"versionCode"`
 	// Vulnerability repair times, interval type, value range:[20,100000000].
 	//
 	// > **NOTE:**  This module can only be purchased when vulSwitch = 1. Only when the versionCode value is level7 or level10. other versions do not need to be purchased separately.
 	VulCount pulumi.StringPtrOutput `pulumi:"vulCount"`
 	// Vulnerability fix switch. Value:
-	// - 0: No.
-	// - 1: Yes.
-	//
-	// > **NOTE:**  When the value of versionCode is level7 or level10, the purchase is allowed. Other versions do not need to be purchased separately.
 	VulSwitch pulumi.StringOutput `pulumi:"vulSwitch"`
 }
 
@@ -289,21 +271,19 @@ type instanceState struct {
 	//
 	// > **NOTE:**  The step size is 20, that is, only multiples of 20 can be filled in.
 	ContainerImageScanNew *string `pulumi:"containerImageScanNew"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime *string `pulumi:"createTime"`
 	// Number of cloud honeypot licenses. Interval type, value interval:[20,500].
 	//
 	// > **NOTE:**  This module can only be purchased when honeypotSwitch = 1, starting with 20.
 	Honeypot *string `pulumi:"honeypot"`
 	// Cloud honeypot. Value:
-	// - 1: Yes.
-	// - 2: No.
 	HoneypotSwitch *string `pulumi:"honeypotSwitch"`
 	// Change configuration type, value
-	// - Upgrade: Upgrade.
-	// - Downgrade: Downgrade.
+	// - `Upgrade`: Upgrade.
+	// - `Downgrade`: Downgrade.
 	ModifyType *string `pulumi:"modifyType"`
-	// The payment type of the resource
+	// The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
 	PaymentType *string `pulumi:"paymentType"`
 	// Prepaid cycle. The unit is Monthly, please enter an integer multiple of 12 for annual paid products.
 	//
@@ -328,6 +308,7 @@ type instanceState struct {
 	// - `CTDR_STORAGE`: Log Management Module.
 	// - `ANTI_RANSOMWARE`: Anti-Ransomware Management.
 	// - Value: `0` means off, `1` means on
+	//
 	// > **NOTE:** Field `postPayModuleSwitch` has been deprecated from provider version 1.269.0. New field `postPayModuleSwitchObj` instead.
 	//
 	// Deprecated: Field `postPayModuleSwitch` has been deprecated from provider version 1.269.0. New field `postPayModuleSwitchObj` instead.
@@ -341,14 +322,14 @@ type instanceState struct {
 	// > **NOTE:**  When `RenewalStatus` is set to `AutoRenewal`, it must be set.
 	RenewPeriod *int `pulumi:"renewPeriod"`
 	// Automatic renewal period unit, value:
-	// - M: month.
-	// - Y: years.
+	// - `M`: month.
+	// - `Y`: years.
 	//
 	// > **NOTE:**  Must be set when RenewalStatus = AutoRenewal.
 	RenewalPeriodUnit *string `pulumi:"renewalPeriodUnit"`
 	// Automatic renewal status, value:
-	// - AutoRenewal: automatic renewal.
-	// - ManualRenewal: manual renewal.
+	// - `AutoRenewal`: automatic renewal.
+	// - `ManualRenewal`: manual renewal.
 	//
 	// Default ManualRenewal.
 	RenewalStatus *string `pulumi:"renewalStatus"`
@@ -361,8 +342,6 @@ type instanceState struct {
 	// > **NOTE:**  You must have sasCspmSwitch = 1 to purchase this module. The step size is 55000, that is, only multiples of 55000 can be filled in.
 	SasCspm *string `pulumi:"sasCspm"`
 	// Cloud platform configuration check switch. Value:
-	// - 0: No.
-	// - 1: Yes.
 	SasCspmSwitch *string `pulumi:"sasCspmSwitch"`
 	// Security screen. Value:
 	// - true: Yes.
@@ -372,25 +351,23 @@ type instanceState struct {
 	//
 	// > **NOTE:**  This module can only be purchased when sasSdkSwitch = 1. The step size is 10, that is, only multiples of 10 can be filled in.
 	SasSdk *string `pulumi:"sasSdk"`
-	// Malicious file detection SDK.
+	// Malicious file detection SDK. Valid values: `0`, `1`.
 	SasSdkSwitch *string `pulumi:"sasSdkSwitch"`
 	// Log analysis storage capacity. Unit: GB. Interval type, value interval:[0,600000].
 	//
 	// > **NOTE:**  The step size is 10, that is, only multiples of 10 can be filled in.
 	SasSlsStorage *string `pulumi:"sasSlsStorage"`
 	// Web tamper-proof switch. Value:
-	// - 0: No.
-	// - 1: Yes.
 	SasWebguardBoolean *string `pulumi:"sasWebguardBoolean"`
 	// Tamper-proof authorization number. Value:
 	// - 0: No
 	//   1: Yes.
 	SasWebguardOrderNum *string `pulumi:"sasWebguardOrderNum"`
-	// The resource attribute field representing the resource status.
+	// (String) The resource attribute field representing the resource status.
 	Status *string `pulumi:"status"`
 	// The subscription type. Value:
-	// - Subscription: Prepaid.
-	// - PayAsYouGo: Post-paid.
+	// - `Subscription`: Prepaid.
+	// - `PayAsYouGo`: Post-paid.
 	SubscriptionType *string `pulumi:"subscriptionType"`
 	// Threat Analysis log storage capacity. Interval type, value interval:[0,9999999999].
 	//
@@ -405,31 +382,18 @@ type instanceState struct {
 	// > **NOTE:**  The step size is 1000, that is, only multiples of 1000 can be filled in.
 	ThreatAnalysisSlsStorage *string `pulumi:"threatAnalysisSlsStorage"`
 	// Threat analysis. Value:
-	// - 0: No.
-	// - 1: Yes.
 	ThreatAnalysisSwitch *string `pulumi:"threatAnalysisSwitch"`
 	// Threat analysis and response switch (new), values:
-	// - 0: No
-	// - 1: Yes
 	ThreatAnalysisSwitch1 *string `pulumi:"threatAnalysisSwitch1"`
 	// Number of cores.
 	VCore *string `pulumi:"vCore"`
 	// Select the security center version. Value:
-	// - level7: Antivirus Edition.
-	// - level3: Premium version.
-	// - level2: Enterprise Edition.
-	// - level8: Ultimate.
-	// - level10: Purchase value-added services only.
 	VersionCode *string `pulumi:"versionCode"`
 	// Vulnerability repair times, interval type, value range:[20,100000000].
 	//
 	// > **NOTE:**  This module can only be purchased when vulSwitch = 1. Only when the versionCode value is level7 or level10. other versions do not need to be purchased separately.
 	VulCount *string `pulumi:"vulCount"`
 	// Vulnerability fix switch. Value:
-	// - 0: No.
-	// - 1: Yes.
-	//
-	// > **NOTE:**  When the value of versionCode is level7 or level10, the purchase is allowed. Other versions do not need to be purchased separately.
 	VulSwitch *string `pulumi:"vulSwitch"`
 }
 
@@ -446,21 +410,19 @@ type InstanceState struct {
 	//
 	// > **NOTE:**  The step size is 20, that is, only multiples of 20 can be filled in.
 	ContainerImageScanNew pulumi.StringPtrInput
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringPtrInput
 	// Number of cloud honeypot licenses. Interval type, value interval:[20,500].
 	//
 	// > **NOTE:**  This module can only be purchased when honeypotSwitch = 1, starting with 20.
 	Honeypot pulumi.StringPtrInput
 	// Cloud honeypot. Value:
-	// - 1: Yes.
-	// - 2: No.
 	HoneypotSwitch pulumi.StringPtrInput
 	// Change configuration type, value
-	// - Upgrade: Upgrade.
-	// - Downgrade: Downgrade.
+	// - `Upgrade`: Upgrade.
+	// - `Downgrade`: Downgrade.
 	ModifyType pulumi.StringPtrInput
-	// The payment type of the resource
+	// The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
 	PaymentType pulumi.StringPtrInput
 	// Prepaid cycle. The unit is Monthly, please enter an integer multiple of 12 for annual paid products.
 	//
@@ -485,6 +447,7 @@ type InstanceState struct {
 	// - `CTDR_STORAGE`: Log Management Module.
 	// - `ANTI_RANSOMWARE`: Anti-Ransomware Management.
 	// - Value: `0` means off, `1` means on
+	//
 	// > **NOTE:** Field `postPayModuleSwitch` has been deprecated from provider version 1.269.0. New field `postPayModuleSwitchObj` instead.
 	//
 	// Deprecated: Field `postPayModuleSwitch` has been deprecated from provider version 1.269.0. New field `postPayModuleSwitchObj` instead.
@@ -498,14 +461,14 @@ type InstanceState struct {
 	// > **NOTE:**  When `RenewalStatus` is set to `AutoRenewal`, it must be set.
 	RenewPeriod pulumi.IntPtrInput
 	// Automatic renewal period unit, value:
-	// - M: month.
-	// - Y: years.
+	// - `M`: month.
+	// - `Y`: years.
 	//
 	// > **NOTE:**  Must be set when RenewalStatus = AutoRenewal.
 	RenewalPeriodUnit pulumi.StringPtrInput
 	// Automatic renewal status, value:
-	// - AutoRenewal: automatic renewal.
-	// - ManualRenewal: manual renewal.
+	// - `AutoRenewal`: automatic renewal.
+	// - `ManualRenewal`: manual renewal.
 	//
 	// Default ManualRenewal.
 	RenewalStatus pulumi.StringPtrInput
@@ -518,8 +481,6 @@ type InstanceState struct {
 	// > **NOTE:**  You must have sasCspmSwitch = 1 to purchase this module. The step size is 55000, that is, only multiples of 55000 can be filled in.
 	SasCspm pulumi.StringPtrInput
 	// Cloud platform configuration check switch. Value:
-	// - 0: No.
-	// - 1: Yes.
 	SasCspmSwitch pulumi.StringPtrInput
 	// Security screen. Value:
 	// - true: Yes.
@@ -529,25 +490,23 @@ type InstanceState struct {
 	//
 	// > **NOTE:**  This module can only be purchased when sasSdkSwitch = 1. The step size is 10, that is, only multiples of 10 can be filled in.
 	SasSdk pulumi.StringPtrInput
-	// Malicious file detection SDK.
+	// Malicious file detection SDK. Valid values: `0`, `1`.
 	SasSdkSwitch pulumi.StringPtrInput
 	// Log analysis storage capacity. Unit: GB. Interval type, value interval:[0,600000].
 	//
 	// > **NOTE:**  The step size is 10, that is, only multiples of 10 can be filled in.
 	SasSlsStorage pulumi.StringPtrInput
 	// Web tamper-proof switch. Value:
-	// - 0: No.
-	// - 1: Yes.
 	SasWebguardBoolean pulumi.StringPtrInput
 	// Tamper-proof authorization number. Value:
 	// - 0: No
 	//   1: Yes.
 	SasWebguardOrderNum pulumi.StringPtrInput
-	// The resource attribute field representing the resource status.
+	// (String) The resource attribute field representing the resource status.
 	Status pulumi.StringPtrInput
 	// The subscription type. Value:
-	// - Subscription: Prepaid.
-	// - PayAsYouGo: Post-paid.
+	// - `Subscription`: Prepaid.
+	// - `PayAsYouGo`: Post-paid.
 	SubscriptionType pulumi.StringPtrInput
 	// Threat Analysis log storage capacity. Interval type, value interval:[0,9999999999].
 	//
@@ -562,31 +521,18 @@ type InstanceState struct {
 	// > **NOTE:**  The step size is 1000, that is, only multiples of 1000 can be filled in.
 	ThreatAnalysisSlsStorage pulumi.StringPtrInput
 	// Threat analysis. Value:
-	// - 0: No.
-	// - 1: Yes.
 	ThreatAnalysisSwitch pulumi.StringPtrInput
 	// Threat analysis and response switch (new), values:
-	// - 0: No
-	// - 1: Yes
 	ThreatAnalysisSwitch1 pulumi.StringPtrInput
 	// Number of cores.
 	VCore pulumi.StringPtrInput
 	// Select the security center version. Value:
-	// - level7: Antivirus Edition.
-	// - level3: Premium version.
-	// - level2: Enterprise Edition.
-	// - level8: Ultimate.
-	// - level10: Purchase value-added services only.
 	VersionCode pulumi.StringPtrInput
 	// Vulnerability repair times, interval type, value range:[20,100000000].
 	//
 	// > **NOTE:**  This module can only be purchased when vulSwitch = 1. Only when the versionCode value is level7 or level10. other versions do not need to be purchased separately.
 	VulCount pulumi.StringPtrInput
 	// Vulnerability fix switch. Value:
-	// - 0: No.
-	// - 1: Yes.
-	//
-	// > **NOTE:**  When the value of versionCode is level7 or level10, the purchase is allowed. Other versions do not need to be purchased separately.
 	VulSwitch pulumi.StringPtrInput
 }
 
@@ -618,14 +564,12 @@ type instanceArgs struct {
 	// > **NOTE:**  This module can only be purchased when honeypotSwitch = 1, starting with 20.
 	Honeypot *string `pulumi:"honeypot"`
 	// Cloud honeypot. Value:
-	// - 1: Yes.
-	// - 2: No.
 	HoneypotSwitch *string `pulumi:"honeypotSwitch"`
 	// Change configuration type, value
-	// - Upgrade: Upgrade.
-	// - Downgrade: Downgrade.
+	// - `Upgrade`: Upgrade.
+	// - `Downgrade`: Downgrade.
 	ModifyType *string `pulumi:"modifyType"`
-	// The payment type of the resource
+	// The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
 	PaymentType string `pulumi:"paymentType"`
 	// Prepaid cycle. The unit is Monthly, please enter an integer multiple of 12 for annual paid products.
 	//
@@ -650,6 +594,7 @@ type instanceArgs struct {
 	// - `CTDR_STORAGE`: Log Management Module.
 	// - `ANTI_RANSOMWARE`: Anti-Ransomware Management.
 	// - Value: `0` means off, `1` means on
+	//
 	// > **NOTE:** Field `postPayModuleSwitch` has been deprecated from provider version 1.269.0. New field `postPayModuleSwitchObj` instead.
 	//
 	// Deprecated: Field `postPayModuleSwitch` has been deprecated from provider version 1.269.0. New field `postPayModuleSwitchObj` instead.
@@ -663,14 +608,14 @@ type instanceArgs struct {
 	// > **NOTE:**  When `RenewalStatus` is set to `AutoRenewal`, it must be set.
 	RenewPeriod *int `pulumi:"renewPeriod"`
 	// Automatic renewal period unit, value:
-	// - M: month.
-	// - Y: years.
+	// - `M`: month.
+	// - `Y`: years.
 	//
 	// > **NOTE:**  Must be set when RenewalStatus = AutoRenewal.
 	RenewalPeriodUnit *string `pulumi:"renewalPeriodUnit"`
 	// Automatic renewal status, value:
-	// - AutoRenewal: automatic renewal.
-	// - ManualRenewal: manual renewal.
+	// - `AutoRenewal`: automatic renewal.
+	// - `ManualRenewal`: manual renewal.
 	//
 	// Default ManualRenewal.
 	RenewalStatus *string `pulumi:"renewalStatus"`
@@ -683,8 +628,6 @@ type instanceArgs struct {
 	// > **NOTE:**  You must have sasCspmSwitch = 1 to purchase this module. The step size is 55000, that is, only multiples of 55000 can be filled in.
 	SasCspm *string `pulumi:"sasCspm"`
 	// Cloud platform configuration check switch. Value:
-	// - 0: No.
-	// - 1: Yes.
 	SasCspmSwitch *string `pulumi:"sasCspmSwitch"`
 	// Security screen. Value:
 	// - true: Yes.
@@ -694,23 +637,21 @@ type instanceArgs struct {
 	//
 	// > **NOTE:**  This module can only be purchased when sasSdkSwitch = 1. The step size is 10, that is, only multiples of 10 can be filled in.
 	SasSdk *string `pulumi:"sasSdk"`
-	// Malicious file detection SDK.
+	// Malicious file detection SDK. Valid values: `0`, `1`.
 	SasSdkSwitch *string `pulumi:"sasSdkSwitch"`
 	// Log analysis storage capacity. Unit: GB. Interval type, value interval:[0,600000].
 	//
 	// > **NOTE:**  The step size is 10, that is, only multiples of 10 can be filled in.
 	SasSlsStorage *string `pulumi:"sasSlsStorage"`
 	// Web tamper-proof switch. Value:
-	// - 0: No.
-	// - 1: Yes.
 	SasWebguardBoolean *string `pulumi:"sasWebguardBoolean"`
 	// Tamper-proof authorization number. Value:
 	// - 0: No
 	//   1: Yes.
 	SasWebguardOrderNum *string `pulumi:"sasWebguardOrderNum"`
 	// The subscription type. Value:
-	// - Subscription: Prepaid.
-	// - PayAsYouGo: Post-paid.
+	// - `Subscription`: Prepaid.
+	// - `PayAsYouGo`: Post-paid.
 	SubscriptionType *string `pulumi:"subscriptionType"`
 	// Threat Analysis log storage capacity. Interval type, value interval:[0,9999999999].
 	//
@@ -725,31 +666,18 @@ type instanceArgs struct {
 	// > **NOTE:**  The step size is 1000, that is, only multiples of 1000 can be filled in.
 	ThreatAnalysisSlsStorage *string `pulumi:"threatAnalysisSlsStorage"`
 	// Threat analysis. Value:
-	// - 0: No.
-	// - 1: Yes.
 	ThreatAnalysisSwitch *string `pulumi:"threatAnalysisSwitch"`
 	// Threat analysis and response switch (new), values:
-	// - 0: No
-	// - 1: Yes
 	ThreatAnalysisSwitch1 *string `pulumi:"threatAnalysisSwitch1"`
 	// Number of cores.
 	VCore *string `pulumi:"vCore"`
 	// Select the security center version. Value:
-	// - level7: Antivirus Edition.
-	// - level3: Premium version.
-	// - level2: Enterprise Edition.
-	// - level8: Ultimate.
-	// - level10: Purchase value-added services only.
 	VersionCode *string `pulumi:"versionCode"`
 	// Vulnerability repair times, interval type, value range:[20,100000000].
 	//
 	// > **NOTE:**  This module can only be purchased when vulSwitch = 1. Only when the versionCode value is level7 or level10. other versions do not need to be purchased separately.
 	VulCount *string `pulumi:"vulCount"`
 	// Vulnerability fix switch. Value:
-	// - 0: No.
-	// - 1: Yes.
-	//
-	// > **NOTE:**  When the value of versionCode is level7 or level10, the purchase is allowed. Other versions do not need to be purchased separately.
 	VulSwitch *string `pulumi:"vulSwitch"`
 }
 
@@ -772,14 +700,12 @@ type InstanceArgs struct {
 	// > **NOTE:**  This module can only be purchased when honeypotSwitch = 1, starting with 20.
 	Honeypot pulumi.StringPtrInput
 	// Cloud honeypot. Value:
-	// - 1: Yes.
-	// - 2: No.
 	HoneypotSwitch pulumi.StringPtrInput
 	// Change configuration type, value
-	// - Upgrade: Upgrade.
-	// - Downgrade: Downgrade.
+	// - `Upgrade`: Upgrade.
+	// - `Downgrade`: Downgrade.
 	ModifyType pulumi.StringPtrInput
-	// The payment type of the resource
+	// The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
 	PaymentType pulumi.StringInput
 	// Prepaid cycle. The unit is Monthly, please enter an integer multiple of 12 for annual paid products.
 	//
@@ -804,6 +730,7 @@ type InstanceArgs struct {
 	// - `CTDR_STORAGE`: Log Management Module.
 	// - `ANTI_RANSOMWARE`: Anti-Ransomware Management.
 	// - Value: `0` means off, `1` means on
+	//
 	// > **NOTE:** Field `postPayModuleSwitch` has been deprecated from provider version 1.269.0. New field `postPayModuleSwitchObj` instead.
 	//
 	// Deprecated: Field `postPayModuleSwitch` has been deprecated from provider version 1.269.0. New field `postPayModuleSwitchObj` instead.
@@ -817,14 +744,14 @@ type InstanceArgs struct {
 	// > **NOTE:**  When `RenewalStatus` is set to `AutoRenewal`, it must be set.
 	RenewPeriod pulumi.IntPtrInput
 	// Automatic renewal period unit, value:
-	// - M: month.
-	// - Y: years.
+	// - `M`: month.
+	// - `Y`: years.
 	//
 	// > **NOTE:**  Must be set when RenewalStatus = AutoRenewal.
 	RenewalPeriodUnit pulumi.StringPtrInput
 	// Automatic renewal status, value:
-	// - AutoRenewal: automatic renewal.
-	// - ManualRenewal: manual renewal.
+	// - `AutoRenewal`: automatic renewal.
+	// - `ManualRenewal`: manual renewal.
 	//
 	// Default ManualRenewal.
 	RenewalStatus pulumi.StringPtrInput
@@ -837,8 +764,6 @@ type InstanceArgs struct {
 	// > **NOTE:**  You must have sasCspmSwitch = 1 to purchase this module. The step size is 55000, that is, only multiples of 55000 can be filled in.
 	SasCspm pulumi.StringPtrInput
 	// Cloud platform configuration check switch. Value:
-	// - 0: No.
-	// - 1: Yes.
 	SasCspmSwitch pulumi.StringPtrInput
 	// Security screen. Value:
 	// - true: Yes.
@@ -848,23 +773,21 @@ type InstanceArgs struct {
 	//
 	// > **NOTE:**  This module can only be purchased when sasSdkSwitch = 1. The step size is 10, that is, only multiples of 10 can be filled in.
 	SasSdk pulumi.StringPtrInput
-	// Malicious file detection SDK.
+	// Malicious file detection SDK. Valid values: `0`, `1`.
 	SasSdkSwitch pulumi.StringPtrInput
 	// Log analysis storage capacity. Unit: GB. Interval type, value interval:[0,600000].
 	//
 	// > **NOTE:**  The step size is 10, that is, only multiples of 10 can be filled in.
 	SasSlsStorage pulumi.StringPtrInput
 	// Web tamper-proof switch. Value:
-	// - 0: No.
-	// - 1: Yes.
 	SasWebguardBoolean pulumi.StringPtrInput
 	// Tamper-proof authorization number. Value:
 	// - 0: No
 	//   1: Yes.
 	SasWebguardOrderNum pulumi.StringPtrInput
 	// The subscription type. Value:
-	// - Subscription: Prepaid.
-	// - PayAsYouGo: Post-paid.
+	// - `Subscription`: Prepaid.
+	// - `PayAsYouGo`: Post-paid.
 	SubscriptionType pulumi.StringPtrInput
 	// Threat Analysis log storage capacity. Interval type, value interval:[0,9999999999].
 	//
@@ -879,31 +802,18 @@ type InstanceArgs struct {
 	// > **NOTE:**  The step size is 1000, that is, only multiples of 1000 can be filled in.
 	ThreatAnalysisSlsStorage pulumi.StringPtrInput
 	// Threat analysis. Value:
-	// - 0: No.
-	// - 1: Yes.
 	ThreatAnalysisSwitch pulumi.StringPtrInput
 	// Threat analysis and response switch (new), values:
-	// - 0: No
-	// - 1: Yes
 	ThreatAnalysisSwitch1 pulumi.StringPtrInput
 	// Number of cores.
 	VCore pulumi.StringPtrInput
 	// Select the security center version. Value:
-	// - level7: Antivirus Edition.
-	// - level3: Premium version.
-	// - level2: Enterprise Edition.
-	// - level8: Ultimate.
-	// - level10: Purchase value-added services only.
 	VersionCode pulumi.StringPtrInput
 	// Vulnerability repair times, interval type, value range:[20,100000000].
 	//
 	// > **NOTE:**  This module can only be purchased when vulSwitch = 1. Only when the versionCode value is level7 or level10. other versions do not need to be purchased separately.
 	VulCount pulumi.StringPtrInput
 	// Vulnerability fix switch. Value:
-	// - 0: No.
-	// - 1: Yes.
-	//
-	// > **NOTE:**  When the value of versionCode is level7 or level10, the purchase is allowed. Other versions do not need to be purchased separately.
 	VulSwitch pulumi.StringPtrInput
 }
 
@@ -1015,7 +925,7 @@ func (o InstanceOutput) ContainerImageScanNew() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.ContainerImageScanNew }).(pulumi.StringPtrOutput)
 }
 
-// The creation time of the resource
+// (String) The creation time of the resource
 func (o InstanceOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -1028,20 +938,18 @@ func (o InstanceOutput) Honeypot() pulumi.StringPtrOutput {
 }
 
 // Cloud honeypot. Value:
-// - 1: Yes.
-// - 2: No.
 func (o InstanceOutput) HoneypotSwitch() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.HoneypotSwitch }).(pulumi.StringOutput)
 }
 
 // Change configuration type, value
-// - Upgrade: Upgrade.
-// - Downgrade: Downgrade.
+// - `Upgrade`: Upgrade.
+// - `Downgrade`: Downgrade.
 func (o InstanceOutput) ModifyType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.ModifyType }).(pulumi.StringPtrOutput)
 }
 
-// The payment type of the resource
+// The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
 func (o InstanceOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.PaymentType }).(pulumi.StringOutput)
 }
@@ -1081,6 +989,7 @@ func (o InstanceOutput) PostPaidHostAutoBindVersion() pulumi.IntOutput {
 // - `CTDR_STORAGE`: Log Management Module.
 // - `ANTI_RANSOMWARE`: Anti-Ransomware Management.
 // - Value: `0` means off, `1` means on
+//
 // > **NOTE:** Field `postPayModuleSwitch` has been deprecated from provider version 1.269.0. New field `postPayModuleSwitchObj` instead.
 //
 // Deprecated: Field `postPayModuleSwitch` has been deprecated from provider version 1.269.0. New field `postPayModuleSwitchObj` instead.
@@ -1106,8 +1015,8 @@ func (o InstanceOutput) RenewPeriod() pulumi.IntOutput {
 }
 
 // Automatic renewal period unit, value:
-// - M: month.
-// - Y: years.
+// - `M`: month.
+// - `Y`: years.
 //
 // > **NOTE:**  Must be set when RenewalStatus = AutoRenewal.
 func (o InstanceOutput) RenewalPeriodUnit() pulumi.StringOutput {
@@ -1115,8 +1024,8 @@ func (o InstanceOutput) RenewalPeriodUnit() pulumi.StringOutput {
 }
 
 // Automatic renewal status, value:
-// - AutoRenewal: automatic renewal.
-// - ManualRenewal: manual renewal.
+// - `AutoRenewal`: automatic renewal.
+// - `ManualRenewal`: manual renewal.
 //
 // Default ManualRenewal.
 func (o InstanceOutput) RenewalStatus() pulumi.StringOutput {
@@ -1138,8 +1047,6 @@ func (o InstanceOutput) SasCspm() pulumi.StringPtrOutput {
 }
 
 // Cloud platform configuration check switch. Value:
-// - 0: No.
-// - 1: Yes.
 func (o InstanceOutput) SasCspmSwitch() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.SasCspmSwitch }).(pulumi.StringOutput)
 }
@@ -1158,7 +1065,7 @@ func (o InstanceOutput) SasSdk() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.SasSdk }).(pulumi.StringPtrOutput)
 }
 
-// Malicious file detection SDK.
+// Malicious file detection SDK. Valid values: `0`, `1`.
 func (o InstanceOutput) SasSdkSwitch() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.SasSdkSwitch }).(pulumi.StringOutput)
 }
@@ -1171,8 +1078,6 @@ func (o InstanceOutput) SasSlsStorage() pulumi.StringPtrOutput {
 }
 
 // Web tamper-proof switch. Value:
-// - 0: No.
-// - 1: Yes.
 func (o InstanceOutput) SasWebguardBoolean() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.SasWebguardBoolean }).(pulumi.StringOutput)
 }
@@ -1184,14 +1089,14 @@ func (o InstanceOutput) SasWebguardOrderNum() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.SasWebguardOrderNum }).(pulumi.StringPtrOutput)
 }
 
-// The resource attribute field representing the resource status.
+// (String) The resource attribute field representing the resource status.
 func (o InstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
 
 // The subscription type. Value:
-// - Subscription: Prepaid.
-// - PayAsYouGo: Post-paid.
+// - `Subscription`: Prepaid.
+// - `PayAsYouGo`: Post-paid.
 func (o InstanceOutput) SubscriptionType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.SubscriptionType }).(pulumi.StringPtrOutput)
 }
@@ -1218,15 +1123,11 @@ func (o InstanceOutput) ThreatAnalysisSlsStorage() pulumi.StringPtrOutput {
 }
 
 // Threat analysis. Value:
-// - 0: No.
-// - 1: Yes.
 func (o InstanceOutput) ThreatAnalysisSwitch() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.ThreatAnalysisSwitch }).(pulumi.StringOutput)
 }
 
 // Threat analysis and response switch (new), values:
-// - 0: No
-// - 1: Yes
 func (o InstanceOutput) ThreatAnalysisSwitch1() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.ThreatAnalysisSwitch1 }).(pulumi.StringOutput)
 }
@@ -1237,11 +1138,6 @@ func (o InstanceOutput) VCore() pulumi.StringPtrOutput {
 }
 
 // Select the security center version. Value:
-// - level7: Antivirus Edition.
-// - level3: Premium version.
-// - level2: Enterprise Edition.
-// - level8: Ultimate.
-// - level10: Purchase value-added services only.
 func (o InstanceOutput) VersionCode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.VersionCode }).(pulumi.StringPtrOutput)
 }
@@ -1254,10 +1150,6 @@ func (o InstanceOutput) VulCount() pulumi.StringPtrOutput {
 }
 
 // Vulnerability fix switch. Value:
-// - 0: No.
-// - 1: Yes.
-//
-// > **NOTE:**  When the value of versionCode is level7 or level10, the purchase is allowed. Other versions do not need to be purchased separately.
 func (o InstanceOutput) VulSwitch() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.VulSwitch }).(pulumi.StringOutput)
 }

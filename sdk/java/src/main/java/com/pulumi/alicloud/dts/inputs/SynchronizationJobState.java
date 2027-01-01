@@ -7,6 +7,7 @@ import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import java.lang.Boolean;
 import java.lang.String;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -77,14 +78,18 @@ public final class SynchronizationJobState extends com.pulumi.resources.Resource
     }
 
     /**
-     * Migration object, in the format of JSON strings. For detailed definition instructions, please refer to [the description of migration, synchronization or subscription objects](https://help.aliyun.com/document_detail/209545.html). **NOTE:** From version 1.173.0, `dbList` can be modified.
+     * Migration object, in the format of JSON strings. For detailed definition instructions, please refer to [the description of migration, synchronization or subscription objects](https://help.aliyun.com/document_detail/209545.html).
+     * 
+     * &gt; **NOTE:** From version 1.173.0, `dbList` can be modified.
      * 
      */
     @Import(name="dbList")
     private @Nullable Output<String> dbList;
 
     /**
-     * @return Migration object, in the format of JSON strings. For detailed definition instructions, please refer to [the description of migration, synchronization or subscription objects](https://help.aliyun.com/document_detail/209545.html). **NOTE:** From version 1.173.0, `dbList` can be modified.
+     * @return Migration object, in the format of JSON strings. For detailed definition instructions, please refer to [the description of migration, synchronization or subscription objects](https://help.aliyun.com/document_detail/209545.html).
+     * 
+     * &gt; **NOTE:** From version 1.173.0, `dbList` can be modified.
      * 
      */
     public Optional<Output<String>> dbList() {
@@ -169,12 +174,16 @@ public final class SynchronizationJobState extends com.pulumi.resources.Resource
     /**
      * The ID of the secondary vSwitch on the destination side of a VPC NAT connection.
      * 
+     * &gt; **NOTE:** `srcPrimaryVswitchId`, `srcSecondaryVswitchId`, `destPrimaryVswitchId` and `destSecondaryVswitchId` are only used when the job is created. They are not refreshed from the server, and are not populated by `pulumi import`.
+     * 
      */
     @Import(name="destSecondaryVswitchId")
     private @Nullable Output<String> destSecondaryVswitchId;
 
     /**
      * @return The ID of the secondary vSwitch on the destination side of a VPC NAT connection.
+     * 
+     * &gt; **NOTE:** `srcPrimaryVswitchId`, `srcSecondaryVswitchId`, `destPrimaryVswitchId` and `destSecondaryVswitchId` are only used when the job is created. They are not refreshed from the server, and are not populated by `pulumi import`.
      * 
      */
     public Optional<Output<String>> destSecondaryVswitchId() {
@@ -197,14 +206,14 @@ public final class SynchronizationJobState extends com.pulumi.resources.Resource
     }
 
     /**
-     * The type of destination database. The default value is MYSQL. For the correspondence between supported target libraries and source libraries, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the database type of the target instance is KAFKA or MONGODB, you also need to pass in some information in the reserved parameter `reserve`. For the configuration method, see the description of `reserve` parameters. Valid values: `ADS`, `ADB30`, `AS400`, `DATAHUB`, `DB2`, `GREENPLUM`, `KAFKA`, `MONGODB`, `MSSQL`, `MySQL`, `ORACLE`, `PolarDB`, `POLARDBX20`, `POLARDB_O`, `PostgreSQL`, `POLARDB_PG`, `MARIADB`, `POLARDBX10`, `ODPS`, `Tablestore`, `ELK`, `REDIS`.
+     * The type of destination database. The default value is MYSQL. For the correspondence between supported target libraries and source libraries, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the database type of the target instance is KAFKA or MONGODB, you also need to pass in some information in the reserved parameter `reserve`. For the configuration method, see the description of `reserve` parameters. Valid values: `ADB20`, `ADB30`, `ADS`, `AS400`, `DATAHUB`, `DB2`, `ELK`, `GREENPLUM`, `KAFKA`, `MARIADB`, `MONGODB`, `MSSQL`, `MySQL`, `ODPS`, `ORACLE`, `POLARDBX10`, `POLARDBX20`, `POLARDB_O`, `POLARDB_PG`, `PolarDB`, `PostgreSQL`, `REDIS`, `Tablestore`.
      * 
      */
     @Import(name="destinationEndpointEngineName")
     private @Nullable Output<String> destinationEndpointEngineName;
 
     /**
-     * @return The type of destination database. The default value is MYSQL. For the correspondence between supported target libraries and source libraries, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the database type of the target instance is KAFKA or MONGODB, you also need to pass in some information in the reserved parameter `reserve`. For the configuration method, see the description of `reserve` parameters. Valid values: `ADS`, `ADB30`, `AS400`, `DATAHUB`, `DB2`, `GREENPLUM`, `KAFKA`, `MONGODB`, `MSSQL`, `MySQL`, `ORACLE`, `PolarDB`, `POLARDBX20`, `POLARDB_O`, `PostgreSQL`, `POLARDB_PG`, `MARIADB`, `POLARDBX10`, `ODPS`, `Tablestore`, `ELK`, `REDIS`.
+     * @return The type of destination database. The default value is MYSQL. For the correspondence between supported target libraries and source libraries, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the database type of the target instance is KAFKA or MONGODB, you also need to pass in some information in the reserved parameter `reserve`. For the configuration method, see the description of `reserve` parameters. Valid values: `ADB20`, `ADB30`, `ADS`, `AS400`, `DATAHUB`, `DB2`, `ELK`, `GREENPLUM`, `KAFKA`, `MARIADB`, `MONGODB`, `MSSQL`, `MySQL`, `ODPS`, `ORACLE`, `POLARDBX10`, `POLARDBX20`, `POLARDB_O`, `POLARDB_PG`, `PolarDB`, `PostgreSQL`, `REDIS`, `Tablestore`.
      * 
      */
     public Optional<Output<String>> destinationEndpointEngineName() {
@@ -215,7 +224,9 @@ public final class SynchronizationJobState extends com.pulumi.resources.Resource
      * The ID of destination instance. If the target instance is a cloud database (such as RDS MySQL), you need to pass in the instance ID of the cloud database (such as the instance ID of RDS MySQL). If the target instance is a self-built database, the value of this parameter changes according to the value of `destinationEndpointInstanceType`. For example, the value of `destinationEndpointInstanceType` is:
      * - `ECS`, then this parameter needs to be passed into the instance ID of ECS.
      * - `DG`, then this parameter needs to be passed into the ID of database gateway.
-     * - `EXPRESS`, `CEN`, then this parameter needs to be passed in the ID of VPC that has been interconnected with the source database. **Note**: when the value is `CEN`, you also need to pass in the ID of CEN instance in the cloud enterprise network with the reserved parameter `reserve`.
+     * - `EXPRESS`, `CEN`, then this parameter needs to be passed in the ID of VPC that has been interconnected with the source database.
+     * 
+     * &gt; **NOTE:** when the value is `CEN`, you also need to pass in the ID of CEN instance in the cloud enterprise network with the reserved parameter `reserve`.
      * 
      */
     @Import(name="destinationEndpointInstanceId")
@@ -225,7 +236,9 @@ public final class SynchronizationJobState extends com.pulumi.resources.Resource
      * @return The ID of destination instance. If the target instance is a cloud database (such as RDS MySQL), you need to pass in the instance ID of the cloud database (such as the instance ID of RDS MySQL). If the target instance is a self-built database, the value of this parameter changes according to the value of `destinationEndpointInstanceType`. For example, the value of `destinationEndpointInstanceType` is:
      * - `ECS`, then this parameter needs to be passed into the instance ID of ECS.
      * - `DG`, then this parameter needs to be passed into the ID of database gateway.
-     * - `EXPRESS`, `CEN`, then this parameter needs to be passed in the ID of VPC that has been interconnected with the source database. **Note**: when the value is `CEN`, you also need to pass in the ID of CEN instance in the cloud enterprise network with the reserved parameter `reserve`.
+     * - `EXPRESS`, `CEN`, then this parameter needs to be passed in the ID of VPC that has been interconnected with the source database.
+     * 
+     * &gt; **NOTE:** when the value is `CEN`, you also need to pass in the ID of CEN instance in the cloud enterprise network with the reserved parameter `reserve`.
      * 
      */
     public Optional<Output<String>> destinationEndpointInstanceId() {
@@ -233,14 +246,14 @@ public final class SynchronizationJobState extends com.pulumi.resources.Resource
     }
 
     /**
-     * The type of destination instance. If the target instance is a PolarDB O engine cluster, the target instance type needs to be `OTHER` or `EXPRESS` as a self-built database, and access via public IP or dedicated line. If the target instance is the Kafka version of Message Queuing, the target instance type needs to be `ECS` or `EXPRESS` as a self-built database, and access via ECS or dedicated line. For the correspondence between supported targets and source instances, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the target instance is a self-built database, you also need to perform corresponding preparations, please refer to the [overview of preparations](https://help.aliyun.com/document_detail/146958.htm). Valid values: `ADS`, `CEN`, `DATAHUB`, `DG`, `ECS`, `EXPRESS`, `GREENPLUM`, `MONGODB`, `OTHER`, `PolarDB`, `POLARDBX20`, `RDS`.
+     * The type of destination instance. If the target instance is a PolarDB O engine cluster, the target instance type needs to be `OTHER` or `EXPRESS` as a self-built database, and access via public IP or dedicated line. If the target instance is the Kafka version of Message Queuing, the target instance type needs to be `ECS` or `EXPRESS` as a self-built database, and access via ECS or dedicated line. For the correspondence between supported targets and source instances, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the target instance is a self-built database, you also need to perform corresponding preparations, please refer to the [overview of preparations](https://help.aliyun.com/document_detail/146958.htm). Valid values: `ADS`, `CEN`, `DATAHUB`, `DG`, `ECS`, `ELK`, `EXPRESS`, `GREENPLUM`, `MONGODB`, `ODPS`, `OTHER`, `POLARDBX20`, `PolarDB`, `RDS`, `REDIS`, `Tablestore`, `ads`.
      * 
      */
     @Import(name="destinationEndpointInstanceType")
     private @Nullable Output<String> destinationEndpointInstanceType;
 
     /**
-     * @return The type of destination instance. If the target instance is a PolarDB O engine cluster, the target instance type needs to be `OTHER` or `EXPRESS` as a self-built database, and access via public IP or dedicated line. If the target instance is the Kafka version of Message Queuing, the target instance type needs to be `ECS` or `EXPRESS` as a self-built database, and access via ECS or dedicated line. For the correspondence between supported targets and source instances, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the target instance is a self-built database, you also need to perform corresponding preparations, please refer to the [overview of preparations](https://help.aliyun.com/document_detail/146958.htm). Valid values: `ADS`, `CEN`, `DATAHUB`, `DG`, `ECS`, `EXPRESS`, `GREENPLUM`, `MONGODB`, `OTHER`, `PolarDB`, `POLARDBX20`, `RDS`.
+     * @return The type of destination instance. If the target instance is a PolarDB O engine cluster, the target instance type needs to be `OTHER` or `EXPRESS` as a self-built database, and access via public IP or dedicated line. If the target instance is the Kafka version of Message Queuing, the target instance type needs to be `ECS` or `EXPRESS` as a self-built database, and access via ECS or dedicated line. For the correspondence between supported targets and source instances, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the target instance is a self-built database, you also need to perform corresponding preparations, please refer to the [overview of preparations](https://help.aliyun.com/document_detail/146958.htm). Valid values: `ADS`, `CEN`, `DATAHUB`, `DG`, `ECS`, `ELK`, `EXPRESS`, `GREENPLUM`, `MONGODB`, `ODPS`, `OTHER`, `POLARDBX20`, `PolarDB`, `RDS`, `REDIS`, `Tablestore`, `ads`.
      * 
      */
     public Optional<Output<String>> destinationEndpointInstanceType() {
@@ -385,24 +398,12 @@ public final class SynchronizationJobState extends com.pulumi.resources.Resource
     /**
      * The environment label of the DTS instance. The value is: **normal**, **online**.
      * 
-     * &gt; **NOTE:** `srcPrimaryVswitchId`, `srcSecondaryVswitchId`, `destPrimaryVswitchId` and `destSecondaryVswitchId` are only used when the job is created. They are not refreshed from the server, and are not populated by `pulumi import`.
-     * 
-     * &gt; **NOTE:** From the status of `NotStarted` to `Synchronizing`, the resource goes through the `Prechecking` and `Initializing` phases. Because of the `Initializing` phase takes too long, and once the resource passes to the status of `Prechecking`, it can be considered that the task can be executed normally. Therefore, we treat the status of `Initializing` as an equivalent to `Synchronizing`.
-     * 
-     * &gt; **NOTE:** If you want to upgrade the synchronization job specifications by the property `instanceClass`, you must also modify the property `instanceClass` of it&#39;s instance to keep them consistent.
-     * 
      */
     @Import(name="dtsBisLabel")
     private @Nullable Output<String> dtsBisLabel;
 
     /**
      * @return The environment label of the DTS instance. The value is: **normal**, **online**.
-     * 
-     * &gt; **NOTE:** `srcPrimaryVswitchId`, `srcSecondaryVswitchId`, `destPrimaryVswitchId` and `destSecondaryVswitchId` are only used when the job is created. They are not refreshed from the server, and are not populated by `pulumi import`.
-     * 
-     * &gt; **NOTE:** From the status of `NotStarted` to `Synchronizing`, the resource goes through the `Prechecking` and `Initializing` phases. Because of the `Initializing` phase takes too long, and once the resource passes to the status of `Prechecking`, it can be considered that the task can be executed normally. Therefore, we treat the status of `Initializing` as an equivalent to `Synchronizing`.
-     * 
-     * &gt; **NOTE:** If you want to upgrade the synchronization job specifications by the property `instanceClass`, you must also modify the property `instanceClass` of it&#39;s instance to keep them consistent.
      * 
      */
     public Optional<Output<String>> dtsBisLabel() {
@@ -470,14 +471,18 @@ public final class SynchronizationJobState extends com.pulumi.resources.Resource
     }
 
     /**
-     * The instance class. Valid values: `large`, `medium`, `micro`, `small`, `xlarge`, `xxlarge`. You can only upgrade the configuration, not downgrade the configuration. If you downgrade the instance, you need to [submit a ticket](https://selfservice.console.aliyun.com/ticket/category/dts/today).
+     * The instance class. Valid values: `xmicro`, `micro`, `small`, `medium`, `large`, `xlarge`, `2xlarge`, `4xlarge`, `6xlarge`, `8xlarge`. Upgrades take effect directly; downgrades are a restricted capability, see the note below.
+     * 
+     * &gt; **NOTE:** `instanceClass` is applied through `TransferInstanceClass`, which is called only when the configured class differs from the class reported by the service. Downgrading is restricted: it is supported only for synchronization instances that have entered the incremental synchronization stage, are running, paused or failed, and are of class `large` or above, the target class cannot be lower than `medium`, and the account must be granted downgrade permission first; otherwise the request fails with `DTS.Msg.TransferInstanceClass.NoPermission` (see [Downgrade the specifications of an instance](https://help.aliyun.com/zh/dts/user-guide/downgrade-a-dts-instance) and the [DTS FAQ](https://help.aliyun.com/zh/dts/support/performance-and-specification-issues)). The job uses the class of its bound `alicloud.dts.SynchronizationInstance`; when the class changes here, keep the configuration of that instance consistent with the resulting class, because the instance resource does not change the class of an existing instance.
      * 
      */
     @Import(name="instanceClass")
     private @Nullable Output<String> instanceClass;
 
     /**
-     * @return The instance class. Valid values: `large`, `medium`, `micro`, `small`, `xlarge`, `xxlarge`. You can only upgrade the configuration, not downgrade the configuration. If you downgrade the instance, you need to [submit a ticket](https://selfservice.console.aliyun.com/ticket/category/dts/today).
+     * @return The instance class. Valid values: `xmicro`, `micro`, `small`, `medium`, `large`, `xlarge`, `2xlarge`, `4xlarge`, `6xlarge`, `8xlarge`. Upgrades take effect directly; downgrades are a restricted capability, see the note below.
+     * 
+     * &gt; **NOTE:** `instanceClass` is applied through `TransferInstanceClass`, which is called only when the configured class differs from the class reported by the service. Downgrading is restricted: it is supported only for synchronization instances that have entered the incremental synchronization stage, are running, paused or failed, and are of class `large` or above, the target class cannot be lower than `medium`, and the account must be granted downgrade permission first; otherwise the request fails with `DTS.Msg.TransferInstanceClass.NoPermission` (see [Downgrade the specifications of an instance](https://help.aliyun.com/zh/dts/user-guide/downgrade-a-dts-instance) and the [DTS FAQ](https://help.aliyun.com/zh/dts/support/performance-and-specification-issues)). The job uses the class of its bound `alicloud.dts.SynchronizationInstance`; when the class changes here, keep the configuration of that instance consistent with the resulting class, because the instance resource does not change the class of an existing instance.
      * 
      */
     public Optional<Output<String>> instanceClass() {
@@ -519,6 +524,21 @@ public final class SynchronizationJobState extends com.pulumi.resources.Resource
     }
 
     /**
+     * The ID of the resource group to which the synchronization job belongs, for example `rg-acfmzawhxxc****`. The resource group belongs to the DTS instance identified by `dtsInstanceId`, so all jobs that share the instance resolve to the same resource group. If it is not specified on creation, the instance uses the default resource group of the account and the actual value is returned after creation. Specifying it on creation moves the shared instance into the specified resource group once the job is configured, and changing this value later moves the instance in place; removing the argument from the configuration keeps the current resource group and does not move the instance back.
+     * 
+     */
+    @Import(name="resourceGroupId")
+    private @Nullable Output<String> resourceGroupId;
+
+    /**
+     * @return The ID of the resource group to which the synchronization job belongs, for example `rg-acfmzawhxxc****`. The resource group belongs to the DTS instance identified by `dtsInstanceId`, so all jobs that share the instance resolve to the same resource group. If it is not specified on creation, the instance uses the default resource group of the account and the actual value is returned after creation. Specifying it on creation moves the shared instance into the specified resource group once the job is configured, and changing this value later moves the instance in place; removing the argument from the configuration keeps the current resource group and does not move the instance back.
+     * 
+     */
+    public Optional<Output<String>> resourceGroupId() {
+        return Optional.ofNullable(this.resourceGroupId);
+    }
+
+    /**
      * The name of the database to which the migration object belongs in the source instance. Note: this parameter is only available and must be passed in when the source instance, or the database type of the source instance is PolarDB O engine, PostgreSQL, or MongoDB database.
      * 
      */
@@ -552,7 +572,9 @@ public final class SynchronizationJobState extends com.pulumi.resources.Resource
      * The ID of source instance. If the source instance is a cloud database (such as RDS MySQL), you need to pass in the instance ID of the cloud database (such as the instance ID of RDS MySQL). If the source instance is a self-built database, the value of this parameter changes according to the value of `sourceEndpointInstanceType`. For example, the value of `sourceEndpointInstanceType` is:
      * - `ECS`, then this parameter needs to be passed into the instance ID of ECS.
      * - `DG`, then this parameter needs to be passed into the ID of database gateway.
-     * - `EXPRESS`, `CEN`, then this parameter needs to be passed in the ID of VPC that has been interconnected with the source database. **Note**: when the value is `CEN`, you also need to pass in the ID of CEN instance in the cloud enterprise network with the reserved parameter `reserve`.
+     * - `EXPRESS`, `CEN`, then this parameter needs to be passed in the ID of VPC that has been interconnected with the source database.
+     * 
+     * &gt; **NOTE:** when the value is `CEN`, you also need to pass in the ID of CEN instance in the cloud enterprise network with the reserved parameter `reserve`.
      * 
      */
     @Import(name="sourceEndpointInstanceId")
@@ -562,7 +584,9 @@ public final class SynchronizationJobState extends com.pulumi.resources.Resource
      * @return The ID of source instance. If the source instance is a cloud database (such as RDS MySQL), you need to pass in the instance ID of the cloud database (such as the instance ID of RDS MySQL). If the source instance is a self-built database, the value of this parameter changes according to the value of `sourceEndpointInstanceType`. For example, the value of `sourceEndpointInstanceType` is:
      * - `ECS`, then this parameter needs to be passed into the instance ID of ECS.
      * - `DG`, then this parameter needs to be passed into the ID of database gateway.
-     * - `EXPRESS`, `CEN`, then this parameter needs to be passed in the ID of VPC that has been interconnected with the source database. **Note**: when the value is `CEN`, you also need to pass in the ID of CEN instance in the cloud enterprise network with the reserved parameter `reserve`.
+     * - `EXPRESS`, `CEN`, then this parameter needs to be passed in the ID of VPC that has been interconnected with the source database.
+     * 
+     * &gt; **NOTE:** when the value is `CEN`, you also need to pass in the ID of CEN instance in the cloud enterprise network with the reserved parameter `reserve`.
      * 
      */
     public Optional<Output<String>> sourceEndpointInstanceId() {
@@ -570,14 +594,14 @@ public final class SynchronizationJobState extends com.pulumi.resources.Resource
     }
 
     /**
-     * The type of source instance. If the source instance is a `PolarDB O` engine cluster, the source instance type needs to be `OTHER` or `EXPRESS` as a self-built database, and access via public IP or dedicated line. For the correspondence between supported source and target instances, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the source instance is a self-built database, you also need to perform corresponding preparations, for details, see [Preparations Overview](https://help.aliyun.com/document_detail/146958.htm). Valid values: `CEN`, `DG`, `DISTRIBUTED_DMSLOGICDB`, `ECS`, `EXPRESS`, `MONGODB`, `OTHER`, `PolarDB`, `POLARDBX20`, `RDS`.
+     * The type of source instance. If the source instance is a `PolarDB O` engine cluster, the source instance type needs to be `OTHER` or `EXPRESS` as a self-built database, and access via public IP or dedicated line. For the correspondence between supported source and target instances, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the source instance is a self-built database, you also need to perform corresponding preparations, for details, see [Preparations Overview](https://help.aliyun.com/document_detail/146958.htm). Valid values: `CEN`, `DG`, `DISTRIBUTED_DMSLOGICDB`, `DISTRIBUTED_POLARDBX10`, `ECS`, `EXPRESS`, `MONGODB`, `OTHER`, `POLARDBX20`, `PolarDB`, `RDS`, `REDIS`.
      * 
      */
     @Import(name="sourceEndpointInstanceType")
     private @Nullable Output<String> sourceEndpointInstanceType;
 
     /**
-     * @return The type of source instance. If the source instance is a `PolarDB O` engine cluster, the source instance type needs to be `OTHER` or `EXPRESS` as a self-built database, and access via public IP or dedicated line. For the correspondence between supported source and target instances, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the source instance is a self-built database, you also need to perform corresponding preparations, for details, see [Preparations Overview](https://help.aliyun.com/document_detail/146958.htm). Valid values: `CEN`, `DG`, `DISTRIBUTED_DMSLOGICDB`, `ECS`, `EXPRESS`, `MONGODB`, `OTHER`, `PolarDB`, `POLARDBX20`, `RDS`.
+     * @return The type of source instance. If the source instance is a `PolarDB O` engine cluster, the source instance type needs to be `OTHER` or `EXPRESS` as a self-built database, and access via public IP or dedicated line. For the correspondence between supported source and target instances, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the source instance is a self-built database, you also need to perform corresponding preparations, for details, see [Preparations Overview](https://help.aliyun.com/document_detail/146958.htm). Valid values: `CEN`, `DG`, `DISTRIBUTED_DMSLOGICDB`, `DISTRIBUTED_POLARDBX10`, `ECS`, `EXPRESS`, `MONGODB`, `OTHER`, `POLARDBX20`, `PolarDB`, `RDS`, `REDIS`.
      * 
      */
     public Optional<Output<String>> sourceEndpointInstanceType() {
@@ -767,12 +791,16 @@ public final class SynchronizationJobState extends com.pulumi.resources.Resource
     /**
      * The status of the resource. Valid values: `Synchronizing`, `Suspending`. You can stop the task by specifying `Suspending` and start the task by specifying `Synchronizing`.
      * 
+     * &gt; **NOTE:** From the status of `NotStarted` to `Synchronizing`, the resource goes through the `Prechecking` and `Initializing` phases. Because of the `Initializing` phase takes too long, and once the resource passes to the status of `Prechecking`, it can be considered that the task can be executed normally. Therefore, we treat the status of `Initializing` as an equivalent to `Synchronizing`.
+     * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
      * @return The status of the resource. Valid values: `Synchronizing`, `Suspending`. You can stop the task by specifying `Suspending` and start the task by specifying `Synchronizing`.
+     * 
+     * &gt; **NOTE:** From the status of `NotStarted` to `Synchronizing`, the resource goes through the `Prechecking` and `Initializing` phases. Because of the `Initializing` phase takes too long, and once the resource passes to the status of `Prechecking`, it can be considered that the task can be executed normally. Therefore, we treat the status of `Initializing` as an equivalent to `Synchronizing`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -807,6 +835,25 @@ public final class SynchronizationJobState extends com.pulumi.resources.Resource
      */
     public Optional<Output<String>> synchronizationDirection() {
         return Optional.ofNullable(this.synchronizationDirection);
+    }
+
+    /**
+     * A mapping of tags to assign to the synchronization job. The tags are bound to the DTS instance identified by `dtsInstanceId`, so all jobs that share the instance have the same tags. If `tags` is not configured, the tags currently set on the instance are returned.
+     * 
+     * &gt; **NOTE:** Do not manage the tags of the same DTS instance with both this resource and `alicloud.dts.Instance`, or with more than one `alicloud.dts.SynchronizationJob` that shares the instance. The last applied configuration overwrites the others, and setting `tags` to an empty map removes all tags from the shared instance.
+     * 
+     */
+    @Import(name="tags")
+    private @Nullable Output<Map<String,String>> tags;
+
+    /**
+     * @return A mapping of tags to assign to the synchronization job. The tags are bound to the DTS instance identified by `dtsInstanceId`, so all jobs that share the instance have the same tags. If `tags` is not configured, the tags currently set on the instance are returned.
+     * 
+     * &gt; **NOTE:** Do not manage the tags of the same DTS instance with both this resource and `alicloud.dts.Instance`, or with more than one `alicloud.dts.SynchronizationJob` that shares the instance. The last applied configuration overwrites the others, and setting `tags` to an empty map removes all tags from the shared instance.
+     * 
+     */
+    public Optional<Output<Map<String,String>>> tags() {
+        return Optional.ofNullable(this.tags);
     }
 
     private SynchronizationJobState() {}
@@ -844,6 +891,7 @@ public final class SynchronizationJobState extends com.pulumi.resources.Resource
         this.instanceClass = $.instanceClass;
         this.jobParameters = $.jobParameters;
         this.reserve = $.reserve;
+        this.resourceGroupId = $.resourceGroupId;
         this.sourceEndpointDatabaseName = $.sourceEndpointDatabaseName;
         this.sourceEndpointEngineName = $.sourceEndpointEngineName;
         this.sourceEndpointInstanceId = $.sourceEndpointInstanceId;
@@ -863,6 +911,7 @@ public final class SynchronizationJobState extends com.pulumi.resources.Resource
         this.status = $.status;
         this.structureInitialization = $.structureInitialization;
         this.synchronizationDirection = $.synchronizationDirection;
+        this.tags = $.tags;
     }
 
     public static Builder builder() {
@@ -968,7 +1017,9 @@ public final class SynchronizationJobState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param dbList Migration object, in the format of JSON strings. For detailed definition instructions, please refer to [the description of migration, synchronization or subscription objects](https://help.aliyun.com/document_detail/209545.html). **NOTE:** From version 1.173.0, `dbList` can be modified.
+         * @param dbList Migration object, in the format of JSON strings. For detailed definition instructions, please refer to [the description of migration, synchronization or subscription objects](https://help.aliyun.com/document_detail/209545.html).
+         * 
+         * &gt; **NOTE:** From version 1.173.0, `dbList` can be modified.
          * 
          * @return builder
          * 
@@ -979,7 +1030,9 @@ public final class SynchronizationJobState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param dbList Migration object, in the format of JSON strings. For detailed definition instructions, please refer to [the description of migration, synchronization or subscription objects](https://help.aliyun.com/document_detail/209545.html). **NOTE:** From version 1.173.0, `dbList` can be modified.
+         * @param dbList Migration object, in the format of JSON strings. For detailed definition instructions, please refer to [the description of migration, synchronization or subscription objects](https://help.aliyun.com/document_detail/209545.html).
+         * 
+         * &gt; **NOTE:** From version 1.173.0, `dbList` can be modified.
          * 
          * @return builder
          * 
@@ -1096,6 +1149,8 @@ public final class SynchronizationJobState extends com.pulumi.resources.Resource
         /**
          * @param destSecondaryVswitchId The ID of the secondary vSwitch on the destination side of a VPC NAT connection.
          * 
+         * &gt; **NOTE:** `srcPrimaryVswitchId`, `srcSecondaryVswitchId`, `destPrimaryVswitchId` and `destSecondaryVswitchId` are only used when the job is created. They are not refreshed from the server, and are not populated by `pulumi import`.
+         * 
          * @return builder
          * 
          */
@@ -1106,6 +1161,8 @@ public final class SynchronizationJobState extends com.pulumi.resources.Resource
 
         /**
          * @param destSecondaryVswitchId The ID of the secondary vSwitch on the destination side of a VPC NAT connection.
+         * 
+         * &gt; **NOTE:** `srcPrimaryVswitchId`, `srcSecondaryVswitchId`, `destPrimaryVswitchId` and `destSecondaryVswitchId` are only used when the job is created. They are not refreshed from the server, and are not populated by `pulumi import`.
          * 
          * @return builder
          * 
@@ -1136,7 +1193,7 @@ public final class SynchronizationJobState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param destinationEndpointEngineName The type of destination database. The default value is MYSQL. For the correspondence between supported target libraries and source libraries, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the database type of the target instance is KAFKA or MONGODB, you also need to pass in some information in the reserved parameter `reserve`. For the configuration method, see the description of `reserve` parameters. Valid values: `ADS`, `ADB30`, `AS400`, `DATAHUB`, `DB2`, `GREENPLUM`, `KAFKA`, `MONGODB`, `MSSQL`, `MySQL`, `ORACLE`, `PolarDB`, `POLARDBX20`, `POLARDB_O`, `PostgreSQL`, `POLARDB_PG`, `MARIADB`, `POLARDBX10`, `ODPS`, `Tablestore`, `ELK`, `REDIS`.
+         * @param destinationEndpointEngineName The type of destination database. The default value is MYSQL. For the correspondence between supported target libraries and source libraries, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the database type of the target instance is KAFKA or MONGODB, you also need to pass in some information in the reserved parameter `reserve`. For the configuration method, see the description of `reserve` parameters. Valid values: `ADB20`, `ADB30`, `ADS`, `AS400`, `DATAHUB`, `DB2`, `ELK`, `GREENPLUM`, `KAFKA`, `MARIADB`, `MONGODB`, `MSSQL`, `MySQL`, `ODPS`, `ORACLE`, `POLARDBX10`, `POLARDBX20`, `POLARDB_O`, `POLARDB_PG`, `PolarDB`, `PostgreSQL`, `REDIS`, `Tablestore`.
          * 
          * @return builder
          * 
@@ -1147,7 +1204,7 @@ public final class SynchronizationJobState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param destinationEndpointEngineName The type of destination database. The default value is MYSQL. For the correspondence between supported target libraries and source libraries, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the database type of the target instance is KAFKA or MONGODB, you also need to pass in some information in the reserved parameter `reserve`. For the configuration method, see the description of `reserve` parameters. Valid values: `ADS`, `ADB30`, `AS400`, `DATAHUB`, `DB2`, `GREENPLUM`, `KAFKA`, `MONGODB`, `MSSQL`, `MySQL`, `ORACLE`, `PolarDB`, `POLARDBX20`, `POLARDB_O`, `PostgreSQL`, `POLARDB_PG`, `MARIADB`, `POLARDBX10`, `ODPS`, `Tablestore`, `ELK`, `REDIS`.
+         * @param destinationEndpointEngineName The type of destination database. The default value is MYSQL. For the correspondence between supported target libraries and source libraries, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the database type of the target instance is KAFKA or MONGODB, you also need to pass in some information in the reserved parameter `reserve`. For the configuration method, see the description of `reserve` parameters. Valid values: `ADB20`, `ADB30`, `ADS`, `AS400`, `DATAHUB`, `DB2`, `ELK`, `GREENPLUM`, `KAFKA`, `MARIADB`, `MONGODB`, `MSSQL`, `MySQL`, `ODPS`, `ORACLE`, `POLARDBX10`, `POLARDBX20`, `POLARDB_O`, `POLARDB_PG`, `PolarDB`, `PostgreSQL`, `REDIS`, `Tablestore`.
          * 
          * @return builder
          * 
@@ -1160,7 +1217,9 @@ public final class SynchronizationJobState extends com.pulumi.resources.Resource
          * @param destinationEndpointInstanceId The ID of destination instance. If the target instance is a cloud database (such as RDS MySQL), you need to pass in the instance ID of the cloud database (such as the instance ID of RDS MySQL). If the target instance is a self-built database, the value of this parameter changes according to the value of `destinationEndpointInstanceType`. For example, the value of `destinationEndpointInstanceType` is:
          * - `ECS`, then this parameter needs to be passed into the instance ID of ECS.
          * - `DG`, then this parameter needs to be passed into the ID of database gateway.
-         * - `EXPRESS`, `CEN`, then this parameter needs to be passed in the ID of VPC that has been interconnected with the source database. **Note**: when the value is `CEN`, you also need to pass in the ID of CEN instance in the cloud enterprise network with the reserved parameter `reserve`.
+         * - `EXPRESS`, `CEN`, then this parameter needs to be passed in the ID of VPC that has been interconnected with the source database.
+         * 
+         * &gt; **NOTE:** when the value is `CEN`, you also need to pass in the ID of CEN instance in the cloud enterprise network with the reserved parameter `reserve`.
          * 
          * @return builder
          * 
@@ -1174,7 +1233,9 @@ public final class SynchronizationJobState extends com.pulumi.resources.Resource
          * @param destinationEndpointInstanceId The ID of destination instance. If the target instance is a cloud database (such as RDS MySQL), you need to pass in the instance ID of the cloud database (such as the instance ID of RDS MySQL). If the target instance is a self-built database, the value of this parameter changes according to the value of `destinationEndpointInstanceType`. For example, the value of `destinationEndpointInstanceType` is:
          * - `ECS`, then this parameter needs to be passed into the instance ID of ECS.
          * - `DG`, then this parameter needs to be passed into the ID of database gateway.
-         * - `EXPRESS`, `CEN`, then this parameter needs to be passed in the ID of VPC that has been interconnected with the source database. **Note**: when the value is `CEN`, you also need to pass in the ID of CEN instance in the cloud enterprise network with the reserved parameter `reserve`.
+         * - `EXPRESS`, `CEN`, then this parameter needs to be passed in the ID of VPC that has been interconnected with the source database.
+         * 
+         * &gt; **NOTE:** when the value is `CEN`, you also need to pass in the ID of CEN instance in the cloud enterprise network with the reserved parameter `reserve`.
          * 
          * @return builder
          * 
@@ -1184,7 +1245,7 @@ public final class SynchronizationJobState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param destinationEndpointInstanceType The type of destination instance. If the target instance is a PolarDB O engine cluster, the target instance type needs to be `OTHER` or `EXPRESS` as a self-built database, and access via public IP or dedicated line. If the target instance is the Kafka version of Message Queuing, the target instance type needs to be `ECS` or `EXPRESS` as a self-built database, and access via ECS or dedicated line. For the correspondence between supported targets and source instances, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the target instance is a self-built database, you also need to perform corresponding preparations, please refer to the [overview of preparations](https://help.aliyun.com/document_detail/146958.htm). Valid values: `ADS`, `CEN`, `DATAHUB`, `DG`, `ECS`, `EXPRESS`, `GREENPLUM`, `MONGODB`, `OTHER`, `PolarDB`, `POLARDBX20`, `RDS`.
+         * @param destinationEndpointInstanceType The type of destination instance. If the target instance is a PolarDB O engine cluster, the target instance type needs to be `OTHER` or `EXPRESS` as a self-built database, and access via public IP or dedicated line. If the target instance is the Kafka version of Message Queuing, the target instance type needs to be `ECS` or `EXPRESS` as a self-built database, and access via ECS or dedicated line. For the correspondence between supported targets and source instances, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the target instance is a self-built database, you also need to perform corresponding preparations, please refer to the [overview of preparations](https://help.aliyun.com/document_detail/146958.htm). Valid values: `ADS`, `CEN`, `DATAHUB`, `DG`, `ECS`, `ELK`, `EXPRESS`, `GREENPLUM`, `MONGODB`, `ODPS`, `OTHER`, `POLARDBX20`, `PolarDB`, `RDS`, `REDIS`, `Tablestore`, `ads`.
          * 
          * @return builder
          * 
@@ -1195,7 +1256,7 @@ public final class SynchronizationJobState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param destinationEndpointInstanceType The type of destination instance. If the target instance is a PolarDB O engine cluster, the target instance type needs to be `OTHER` or `EXPRESS` as a self-built database, and access via public IP or dedicated line. If the target instance is the Kafka version of Message Queuing, the target instance type needs to be `ECS` or `EXPRESS` as a self-built database, and access via ECS or dedicated line. For the correspondence between supported targets and source instances, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the target instance is a self-built database, you also need to perform corresponding preparations, please refer to the [overview of preparations](https://help.aliyun.com/document_detail/146958.htm). Valid values: `ADS`, `CEN`, `DATAHUB`, `DG`, `ECS`, `EXPRESS`, `GREENPLUM`, `MONGODB`, `OTHER`, `PolarDB`, `POLARDBX20`, `RDS`.
+         * @param destinationEndpointInstanceType The type of destination instance. If the target instance is a PolarDB O engine cluster, the target instance type needs to be `OTHER` or `EXPRESS` as a self-built database, and access via public IP or dedicated line. If the target instance is the Kafka version of Message Queuing, the target instance type needs to be `ECS` or `EXPRESS` as a self-built database, and access via ECS or dedicated line. For the correspondence between supported targets and source instances, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the target instance is a self-built database, you also need to perform corresponding preparations, please refer to the [overview of preparations](https://help.aliyun.com/document_detail/146958.htm). Valid values: `ADS`, `CEN`, `DATAHUB`, `DG`, `ECS`, `ELK`, `EXPRESS`, `GREENPLUM`, `MONGODB`, `ODPS`, `OTHER`, `POLARDBX20`, `PolarDB`, `RDS`, `REDIS`, `Tablestore`, `ads`.
          * 
          * @return builder
          * 
@@ -1396,12 +1457,6 @@ public final class SynchronizationJobState extends com.pulumi.resources.Resource
         /**
          * @param dtsBisLabel The environment label of the DTS instance. The value is: **normal**, **online**.
          * 
-         * &gt; **NOTE:** `srcPrimaryVswitchId`, `srcSecondaryVswitchId`, `destPrimaryVswitchId` and `destSecondaryVswitchId` are only used when the job is created. They are not refreshed from the server, and are not populated by `pulumi import`.
-         * 
-         * &gt; **NOTE:** From the status of `NotStarted` to `Synchronizing`, the resource goes through the `Prechecking` and `Initializing` phases. Because of the `Initializing` phase takes too long, and once the resource passes to the status of `Prechecking`, it can be considered that the task can be executed normally. Therefore, we treat the status of `Initializing` as an equivalent to `Synchronizing`.
-         * 
-         * &gt; **NOTE:** If you want to upgrade the synchronization job specifications by the property `instanceClass`, you must also modify the property `instanceClass` of it&#39;s instance to keep them consistent.
-         * 
          * @return builder
          * 
          */
@@ -1412,12 +1467,6 @@ public final class SynchronizationJobState extends com.pulumi.resources.Resource
 
         /**
          * @param dtsBisLabel The environment label of the DTS instance. The value is: **normal**, **online**.
-         * 
-         * &gt; **NOTE:** `srcPrimaryVswitchId`, `srcSecondaryVswitchId`, `destPrimaryVswitchId` and `destSecondaryVswitchId` are only used when the job is created. They are not refreshed from the server, and are not populated by `pulumi import`.
-         * 
-         * &gt; **NOTE:** From the status of `NotStarted` to `Synchronizing`, the resource goes through the `Prechecking` and `Initializing` phases. Because of the `Initializing` phase takes too long, and once the resource passes to the status of `Prechecking`, it can be considered that the task can be executed normally. Therefore, we treat the status of `Initializing` as an equivalent to `Synchronizing`.
-         * 
-         * &gt; **NOTE:** If you want to upgrade the synchronization job specifications by the property `instanceClass`, you must also modify the property `instanceClass` of it&#39;s instance to keep them consistent.
          * 
          * @return builder
          * 
@@ -1511,7 +1560,9 @@ public final class SynchronizationJobState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param instanceClass The instance class. Valid values: `large`, `medium`, `micro`, `small`, `xlarge`, `xxlarge`. You can only upgrade the configuration, not downgrade the configuration. If you downgrade the instance, you need to [submit a ticket](https://selfservice.console.aliyun.com/ticket/category/dts/today).
+         * @param instanceClass The instance class. Valid values: `xmicro`, `micro`, `small`, `medium`, `large`, `xlarge`, `2xlarge`, `4xlarge`, `6xlarge`, `8xlarge`. Upgrades take effect directly; downgrades are a restricted capability, see the note below.
+         * 
+         * &gt; **NOTE:** `instanceClass` is applied through `TransferInstanceClass`, which is called only when the configured class differs from the class reported by the service. Downgrading is restricted: it is supported only for synchronization instances that have entered the incremental synchronization stage, are running, paused or failed, and are of class `large` or above, the target class cannot be lower than `medium`, and the account must be granted downgrade permission first; otherwise the request fails with `DTS.Msg.TransferInstanceClass.NoPermission` (see [Downgrade the specifications of an instance](https://help.aliyun.com/zh/dts/user-guide/downgrade-a-dts-instance) and the [DTS FAQ](https://help.aliyun.com/zh/dts/support/performance-and-specification-issues)). The job uses the class of its bound `alicloud.dts.SynchronizationInstance`; when the class changes here, keep the configuration of that instance consistent with the resulting class, because the instance resource does not change the class of an existing instance.
          * 
          * @return builder
          * 
@@ -1522,7 +1573,9 @@ public final class SynchronizationJobState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param instanceClass The instance class. Valid values: `large`, `medium`, `micro`, `small`, `xlarge`, `xxlarge`. You can only upgrade the configuration, not downgrade the configuration. If you downgrade the instance, you need to [submit a ticket](https://selfservice.console.aliyun.com/ticket/category/dts/today).
+         * @param instanceClass The instance class. Valid values: `xmicro`, `micro`, `small`, `medium`, `large`, `xlarge`, `2xlarge`, `4xlarge`, `6xlarge`, `8xlarge`. Upgrades take effect directly; downgrades are a restricted capability, see the note below.
+         * 
+         * &gt; **NOTE:** `instanceClass` is applied through `TransferInstanceClass`, which is called only when the configured class differs from the class reported by the service. Downgrading is restricted: it is supported only for synchronization instances that have entered the incremental synchronization stage, are running, paused or failed, and are of class `large` or above, the target class cannot be lower than `medium`, and the account must be granted downgrade permission first; otherwise the request fails with `DTS.Msg.TransferInstanceClass.NoPermission` (see [Downgrade the specifications of an instance](https://help.aliyun.com/zh/dts/user-guide/downgrade-a-dts-instance) and the [DTS FAQ](https://help.aliyun.com/zh/dts/support/performance-and-specification-issues)). The job uses the class of its bound `alicloud.dts.SynchronizationInstance`; when the class changes here, keep the configuration of that instance consistent with the resulting class, because the instance resource does not change the class of an existing instance.
          * 
          * @return builder
          * 
@@ -1578,6 +1631,27 @@ public final class SynchronizationJobState extends com.pulumi.resources.Resource
         }
 
         /**
+         * @param resourceGroupId The ID of the resource group to which the synchronization job belongs, for example `rg-acfmzawhxxc****`. The resource group belongs to the DTS instance identified by `dtsInstanceId`, so all jobs that share the instance resolve to the same resource group. If it is not specified on creation, the instance uses the default resource group of the account and the actual value is returned after creation. Specifying it on creation moves the shared instance into the specified resource group once the job is configured, and changing this value later moves the instance in place; removing the argument from the configuration keeps the current resource group and does not move the instance back.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder resourceGroupId(@Nullable Output<String> resourceGroupId) {
+            $.resourceGroupId = resourceGroupId;
+            return this;
+        }
+
+        /**
+         * @param resourceGroupId The ID of the resource group to which the synchronization job belongs, for example `rg-acfmzawhxxc****`. The resource group belongs to the DTS instance identified by `dtsInstanceId`, so all jobs that share the instance resolve to the same resource group. If it is not specified on creation, the instance uses the default resource group of the account and the actual value is returned after creation. Specifying it on creation moves the shared instance into the specified resource group once the job is configured, and changing this value later moves the instance in place; removing the argument from the configuration keeps the current resource group and does not move the instance back.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder resourceGroupId(String resourceGroupId) {
+            return resourceGroupId(Output.of(resourceGroupId));
+        }
+
+        /**
          * @param sourceEndpointDatabaseName The name of the database to which the migration object belongs in the source instance. Note: this parameter is only available and must be passed in when the source instance, or the database type of the source instance is PolarDB O engine, PostgreSQL, or MongoDB database.
          * 
          * @return builder
@@ -1623,7 +1697,9 @@ public final class SynchronizationJobState extends com.pulumi.resources.Resource
          * @param sourceEndpointInstanceId The ID of source instance. If the source instance is a cloud database (such as RDS MySQL), you need to pass in the instance ID of the cloud database (such as the instance ID of RDS MySQL). If the source instance is a self-built database, the value of this parameter changes according to the value of `sourceEndpointInstanceType`. For example, the value of `sourceEndpointInstanceType` is:
          * - `ECS`, then this parameter needs to be passed into the instance ID of ECS.
          * - `DG`, then this parameter needs to be passed into the ID of database gateway.
-         * - `EXPRESS`, `CEN`, then this parameter needs to be passed in the ID of VPC that has been interconnected with the source database. **Note**: when the value is `CEN`, you also need to pass in the ID of CEN instance in the cloud enterprise network with the reserved parameter `reserve`.
+         * - `EXPRESS`, `CEN`, then this parameter needs to be passed in the ID of VPC that has been interconnected with the source database.
+         * 
+         * &gt; **NOTE:** when the value is `CEN`, you also need to pass in the ID of CEN instance in the cloud enterprise network with the reserved parameter `reserve`.
          * 
          * @return builder
          * 
@@ -1637,7 +1713,9 @@ public final class SynchronizationJobState extends com.pulumi.resources.Resource
          * @param sourceEndpointInstanceId The ID of source instance. If the source instance is a cloud database (such as RDS MySQL), you need to pass in the instance ID of the cloud database (such as the instance ID of RDS MySQL). If the source instance is a self-built database, the value of this parameter changes according to the value of `sourceEndpointInstanceType`. For example, the value of `sourceEndpointInstanceType` is:
          * - `ECS`, then this parameter needs to be passed into the instance ID of ECS.
          * - `DG`, then this parameter needs to be passed into the ID of database gateway.
-         * - `EXPRESS`, `CEN`, then this parameter needs to be passed in the ID of VPC that has been interconnected with the source database. **Note**: when the value is `CEN`, you also need to pass in the ID of CEN instance in the cloud enterprise network with the reserved parameter `reserve`.
+         * - `EXPRESS`, `CEN`, then this parameter needs to be passed in the ID of VPC that has been interconnected with the source database.
+         * 
+         * &gt; **NOTE:** when the value is `CEN`, you also need to pass in the ID of CEN instance in the cloud enterprise network with the reserved parameter `reserve`.
          * 
          * @return builder
          * 
@@ -1647,7 +1725,7 @@ public final class SynchronizationJobState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param sourceEndpointInstanceType The type of source instance. If the source instance is a `PolarDB O` engine cluster, the source instance type needs to be `OTHER` or `EXPRESS` as a self-built database, and access via public IP or dedicated line. For the correspondence between supported source and target instances, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the source instance is a self-built database, you also need to perform corresponding preparations, for details, see [Preparations Overview](https://help.aliyun.com/document_detail/146958.htm). Valid values: `CEN`, `DG`, `DISTRIBUTED_DMSLOGICDB`, `ECS`, `EXPRESS`, `MONGODB`, `OTHER`, `PolarDB`, `POLARDBX20`, `RDS`.
+         * @param sourceEndpointInstanceType The type of source instance. If the source instance is a `PolarDB O` engine cluster, the source instance type needs to be `OTHER` or `EXPRESS` as a self-built database, and access via public IP or dedicated line. For the correspondence between supported source and target instances, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the source instance is a self-built database, you also need to perform corresponding preparations, for details, see [Preparations Overview](https://help.aliyun.com/document_detail/146958.htm). Valid values: `CEN`, `DG`, `DISTRIBUTED_DMSLOGICDB`, `DISTRIBUTED_POLARDBX10`, `ECS`, `EXPRESS`, `MONGODB`, `OTHER`, `POLARDBX20`, `PolarDB`, `RDS`, `REDIS`.
          * 
          * @return builder
          * 
@@ -1658,7 +1736,7 @@ public final class SynchronizationJobState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param sourceEndpointInstanceType The type of source instance. If the source instance is a `PolarDB O` engine cluster, the source instance type needs to be `OTHER` or `EXPRESS` as a self-built database, and access via public IP or dedicated line. For the correspondence between supported source and target instances, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the source instance is a self-built database, you also need to perform corresponding preparations, for details, see [Preparations Overview](https://help.aliyun.com/document_detail/146958.htm). Valid values: `CEN`, `DG`, `DISTRIBUTED_DMSLOGICDB`, `ECS`, `EXPRESS`, `MONGODB`, `OTHER`, `PolarDB`, `POLARDBX20`, `RDS`.
+         * @param sourceEndpointInstanceType The type of source instance. If the source instance is a `PolarDB O` engine cluster, the source instance type needs to be `OTHER` or `EXPRESS` as a self-built database, and access via public IP or dedicated line. For the correspondence between supported source and target instances, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the source instance is a self-built database, you also need to perform corresponding preparations, for details, see [Preparations Overview](https://help.aliyun.com/document_detail/146958.htm). Valid values: `CEN`, `DG`, `DISTRIBUTED_DMSLOGICDB`, `DISTRIBUTED_POLARDBX10`, `ECS`, `EXPRESS`, `MONGODB`, `OTHER`, `POLARDBX20`, `PolarDB`, `RDS`, `REDIS`.
          * 
          * @return builder
          * 
@@ -1922,6 +2000,8 @@ public final class SynchronizationJobState extends com.pulumi.resources.Resource
         /**
          * @param status The status of the resource. Valid values: `Synchronizing`, `Suspending`. You can stop the task by specifying `Suspending` and start the task by specifying `Synchronizing`.
          * 
+         * &gt; **NOTE:** From the status of `NotStarted` to `Synchronizing`, the resource goes through the `Prechecking` and `Initializing` phases. Because of the `Initializing` phase takes too long, and once the resource passes to the status of `Prechecking`, it can be considered that the task can be executed normally. Therefore, we treat the status of `Initializing` as an equivalent to `Synchronizing`.
+         * 
          * @return builder
          * 
          */
@@ -1932,6 +2012,8 @@ public final class SynchronizationJobState extends com.pulumi.resources.Resource
 
         /**
          * @param status The status of the resource. Valid values: `Synchronizing`, `Suspending`. You can stop the task by specifying `Suspending` and start the task by specifying `Synchronizing`.
+         * 
+         * &gt; **NOTE:** From the status of `NotStarted` to `Synchronizing`, the resource goes through the `Prechecking` and `Initializing` phases. Because of the `Initializing` phase takes too long, and once the resource passes to the status of `Prechecking`, it can be considered that the task can be executed normally. Therefore, we treat the status of `Initializing` as an equivalent to `Synchronizing`.
          * 
          * @return builder
          * 
@@ -1980,6 +2062,31 @@ public final class SynchronizationJobState extends com.pulumi.resources.Resource
          */
         public Builder synchronizationDirection(String synchronizationDirection) {
             return synchronizationDirection(Output.of(synchronizationDirection));
+        }
+
+        /**
+         * @param tags A mapping of tags to assign to the synchronization job. The tags are bound to the DTS instance identified by `dtsInstanceId`, so all jobs that share the instance have the same tags. If `tags` is not configured, the tags currently set on the instance are returned.
+         * 
+         * &gt; **NOTE:** Do not manage the tags of the same DTS instance with both this resource and `alicloud.dts.Instance`, or with more than one `alicloud.dts.SynchronizationJob` that shares the instance. The last applied configuration overwrites the others, and setting `tags` to an empty map removes all tags from the shared instance.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder tags(@Nullable Output<Map<String,String>> tags) {
+            $.tags = tags;
+            return this;
+        }
+
+        /**
+         * @param tags A mapping of tags to assign to the synchronization job. The tags are bound to the DTS instance identified by `dtsInstanceId`, so all jobs that share the instance have the same tags. If `tags` is not configured, the tags currently set on the instance are returned.
+         * 
+         * &gt; **NOTE:** Do not manage the tags of the same DTS instance with both this resource and `alicloud.dts.Instance`, or with more than one `alicloud.dts.SynchronizationJob` that shares the instance. The last applied configuration overwrites the others, and setting `tags` to an empty map removes all tags from the shared instance.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder tags(Map<String,String> tags) {
+            return tags(Output.of(tags));
         }
 
         public SynchronizationJobState build() {

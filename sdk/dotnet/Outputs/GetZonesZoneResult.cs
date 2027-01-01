@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Outputs
     public sealed class GetZonesZoneResult
     {
         /// <summary>
-        /// Set of supported disk categories.
+        /// (List) Set of supported disk categories.
         /// </summary>
         public readonly ImmutableArray<string> AvailableDiskCategories;
         /// <summary>
-        /// Allowed instance types.
+        /// (List) Allowed instance types.
         /// </summary>
         public readonly ImmutableArray<string> AvailableInstanceTypes;
         /// <summary>
@@ -30,19 +30,19 @@ namespace Pulumi.AliCloud.Outputs
         /// </summary>
         public readonly ImmutableArray<string> AvailableResourceCreations;
         /// <summary>
-        /// ID of the zone.
+        /// (String) ID of the zone.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Name of the zone in the local language.
+        /// (String) Name of the zone in the local language.
         /// </summary>
         public readonly string LocalName;
         /// <summary>
-        /// A list of zone ids in which the multi zone.
+        /// (List) A list of zone ids in which the multi zone.
         /// </summary>
         public readonly ImmutableArray<string> MultiZoneIds;
         /// <summary>
-        /// A list of slb slave zone ids in which the slb master zone.
+        /// (List) A list of slb slave zone ids in which the slb master zone.
         /// </summary>
         public readonly ImmutableArray<string> SlbSlaveZoneIds;
 

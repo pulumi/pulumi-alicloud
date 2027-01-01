@@ -25,6 +25,12 @@ __all__ = [
     'AddressBookAssetRegionResourceTypeResourceTypeIpv6ArgsDict',
     'AddressBookEcsTagArgs',
     'AddressBookEcsTagArgsDict',
+    'AssetTimeoutsArgs',
+    'AssetTimeoutsArgsDict',
+    'ExplicitProxyConfigHeaderRewriteRuleArgs',
+    'ExplicitProxyConfigHeaderRewriteRuleArgsDict',
+    'ExplicitProxyConfigTimeoutsArgs',
+    'ExplicitProxyConfigTimeoutsArgsDict',
     'FirewallVpcFirewallCenLocalVpcArgs',
     'FirewallVpcFirewallCenLocalVpcArgsDict',
     'FirewallVpcFirewallCenLocalVpcEniListArgs',
@@ -58,7 +64,9 @@ __all__ = [
 class AddressBookAssetRegionResourceTypeArgsDict(TypedDict):
     asset_region_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The region ID of the assets. Set the value to `all` to specify all the regions. **NOTE:** `asset_region_id` cannot be modified after the Address Book is created.
+    The region ID of the assets. Set the value to `all` to specify all the regions.
+
+    > **NOTE:** `asset_region_id` cannot be modified after the Address Book is created.
     """
     resource_type: NotRequired[pulumi.Input[Optional['AddressBookAssetRegionResourceTypeResourceTypeArgsDict']]]
     """
@@ -71,7 +79,9 @@ class AddressBookAssetRegionResourceTypeArgs:
                  asset_region_id: pulumi.Input[Optional[_builtins.str]] = None,
                  resource_type: pulumi.Input[Optional['AddressBookAssetRegionResourceTypeResourceTypeArgs']] = None):
         """
-        :param pulumi.Input[_builtins.str] asset_region_id: The region ID of the assets. Set the value to `all` to specify all the regions. **NOTE:** `asset_region_id` cannot be modified after the Address Book is created.
+        :param pulumi.Input[_builtins.str] asset_region_id: The region ID of the assets. Set the value to `all` to specify all the regions.
+               
+               > **NOTE:** `asset_region_id` cannot be modified after the Address Book is created.
         :param pulumi.Input['AddressBookAssetRegionResourceTypeResourceTypeArgs'] resource_type: The types of the assets. See `resource_type` below.
         """
         if asset_region_id is not None:
@@ -83,7 +93,9 @@ class AddressBookAssetRegionResourceTypeArgs:
     @pulumi.getter(name="assetRegionId")
     def asset_region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The region ID of the assets. Set the value to `all` to specify all the regions. **NOTE:** `asset_region_id` cannot be modified after the Address Book is created.
+        The region ID of the assets. Set the value to `all` to specify all the regions.
+
+        > **NOTE:** `asset_region_id` cannot be modified after the Address Book is created.
         """
         return pulumi.get(self, "asset_region_id")
 
@@ -720,6 +732,191 @@ class AddressBookEcsTagArgs:
         pulumi.set(self, "tag_value", value)
 
 
+class AssetTimeoutsArgsDict(TypedDict):
+    create: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+    delete: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+    """
+
+@pulumi.input_type
+class AssetTimeoutsArgs:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional[_builtins.str]] = None,
+                 delete: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "create", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @delete.setter
+    def delete(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "delete", value)
+
+
+class ExplicitProxyConfigHeaderRewriteRuleArgsDict(TypedDict):
+    header_name: pulumi.Input[_builtins.str]
+    """
+    The name of the HTTP header to rewrite.
+    """
+    type: pulumi.Input[_builtins.str]
+    """
+    The rewrite type of the header. Valid values: `ADD`, `DELETE`.
+    """
+    header_value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The value of the HTTP header. It is required and must not be empty when `type` is `ADD`; the API rejects an `ADD` rule without a value. A `DELETE` rule must not set a non-empty value.
+    """
+
+@pulumi.input_type
+class ExplicitProxyConfigHeaderRewriteRuleArgs:
+    def __init__(__self__, *,
+                 header_name: pulumi.Input[_builtins.str],
+                 type: pulumi.Input[_builtins.str],
+                 header_value: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] header_name: The name of the HTTP header to rewrite.
+        :param pulumi.Input[_builtins.str] type: The rewrite type of the header. Valid values: `ADD`, `DELETE`.
+        :param pulumi.Input[_builtins.str] header_value: The value of the HTTP header. It is required and must not be empty when `type` is `ADD`; the API rejects an `ADD` rule without a value. A `DELETE` rule must not set a non-empty value.
+        """
+        pulumi.set(__self__, "header_name", header_name)
+        pulumi.set(__self__, "type", type)
+        if header_value is not None:
+            pulumi.set(__self__, "header_value", header_value)
+
+    @_builtins.property
+    @pulumi.getter(name="headerName")
+    def header_name(self) -> pulumi.Input[_builtins.str]:
+        """
+        The name of the HTTP header to rewrite.
+        """
+        return pulumi.get(self, "header_name")
+
+    @header_name.setter
+    def header_name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "header_name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[_builtins.str]:
+        """
+        The rewrite type of the header. Valid values: `ADD`, `DELETE`.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="headerValue")
+    def header_value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The value of the HTTP header. It is required and must not be empty when `type` is `ADD`; the API rejects an `ADD` rule without a value. A `DELETE` rule must not set a non-empty value.
+        """
+        return pulumi.get(self, "header_value")
+
+    @header_value.setter
+    def header_value(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "header_value", value)
+
+
+class ExplicitProxyConfigTimeoutsArgsDict(TypedDict):
+    create: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+    delete: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+    """
+    update: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+
+@pulumi.input_type
+class ExplicitProxyConfigTimeoutsArgs:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional[_builtins.str]] = None,
+                 delete: pulumi.Input[Optional[_builtins.str]] = None,
+                 update: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param pulumi.Input[_builtins.str] update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "create", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @delete.setter
+    def delete(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "delete", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
+
+    @update.setter
+    def update(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "update", value)
+
+
 class FirewallVpcFirewallCenLocalVpcArgsDict(TypedDict):
     network_instance_id: pulumi.Input[_builtins.str]
     """
@@ -727,15 +924,15 @@ class FirewallVpcFirewallCenLocalVpcArgsDict(TypedDict):
     """
     attachment_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The connection ID of the network instance.
+    (String) The connection ID of the network instance.
     """
     attachment_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The connection name of the network instance.
+    (String) The connection name of the network instance.
     """
     defend_cidr_lists: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
-    The list of network segments protected by the VPC firewall.
+    (List) The list of network segments protected by the VPC firewall.
     """
     eni_lists: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['FirewallVpcFirewallCenLocalVpcEniListArgsDict']]]]]
     """
@@ -743,39 +940,39 @@ class FirewallVpcFirewallCenLocalVpcArgsDict(TypedDict):
     """
     manual_vswitch_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The ID of the vSwitch specified when the routing mode is manual mode.
+    (String) The ID of the vSwitch specified when the routing mode is manual mode.
     """
     network_instance_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The name of the network instance.
+    (String) The name of the network instance.
     """
     network_instance_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The type of the network instance. Value: **VPC * *.
+    (String) The type of the network instance. Value: **VPC**.
     """
     owner_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The UID of the Alibaba Cloud account to which the VPC belongs.
+    (String) The UID of the Alibaba Cloud account to which the VPC belongs.
     """
     region_no: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The region ID of the VPC.
+    (String) The region ID of the VPC.
     """
     route_mode: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Routing mode,. Value:-auto: indicates automatic mode.-manual: indicates manual mode.
+    (String) Routing mode,. Value:-auto: indicates automatic mode.-manual: indicates manual mode.
     """
     support_manual_mode: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Whether routing mode supports manual mode. Value:-**1**: Supported.-**0**: Not supported.
+    (String) Whether routing mode supports manual mode. Value:-**1**: Supported.-**0**: Not supported.
     """
     transit_router_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The ID of the CEN-TR instance.
+    (String) The ID of the CEN-TR instance.
     """
     transit_router_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The version of the cloud enterprise network forwarding router (CEN-TR). Value:-**Basic**: Basic Edition.-**Enterprise**: Enterprise Edition.
+    (String) The version of the cloud enterprise network forwarding router (CEN-TR). Value:-**Basic**: Basic Edition.-**Enterprise**: Enterprise Edition.
     """
     vpc_cidr_table_lists: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['FirewallVpcFirewallCenLocalVpcVpcCidrTableListArgsDict']]]]]
     """
@@ -783,11 +980,11 @@ class FirewallVpcFirewallCenLocalVpcArgsDict(TypedDict):
     """
     vpc_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The ID of the VPC instance.
+    (String) The ID of the VPC instance.
     """
     vpc_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The instance name of the VPC.
+    (String) The instance name of the VPC.
     """
 
 @pulumi.input_type
@@ -812,22 +1009,22 @@ class FirewallVpcFirewallCenLocalVpcArgs:
                  vpc_name: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] network_instance_id: The ID of the VPC instance that created the VPC firewall.
-        :param pulumi.Input[_builtins.str] attachment_id: The connection ID of the network instance.
-        :param pulumi.Input[_builtins.str] attachment_name: The connection name of the network instance.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] defend_cidr_lists: The list of network segments protected by the VPC firewall.
+        :param pulumi.Input[_builtins.str] attachment_id: (String) The connection ID of the network instance.
+        :param pulumi.Input[_builtins.str] attachment_name: (String) The connection name of the network instance.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] defend_cidr_lists: (List) The list of network segments protected by the VPC firewall.
         :param pulumi.Input[Sequence[pulumi.Input['FirewallVpcFirewallCenLocalVpcEniListArgs']]] eni_lists: List of elastic network cards.
-        :param pulumi.Input[_builtins.str] manual_vswitch_id: The ID of the vSwitch specified when the routing mode is manual mode.
-        :param pulumi.Input[_builtins.str] network_instance_name: The name of the network instance.
-        :param pulumi.Input[_builtins.str] network_instance_type: The type of the network instance. Value: **VPC * *.
-        :param pulumi.Input[_builtins.str] owner_id: The UID of the Alibaba Cloud account to which the VPC belongs.
-        :param pulumi.Input[_builtins.str] region_no: The region ID of the VPC.
-        :param pulumi.Input[_builtins.str] route_mode: Routing mode,. Value:-auto: indicates automatic mode.-manual: indicates manual mode.
-        :param pulumi.Input[_builtins.str] support_manual_mode: Whether routing mode supports manual mode. Value:-**1**: Supported.-**0**: Not supported.
-        :param pulumi.Input[_builtins.str] transit_router_id: The ID of the CEN-TR instance.
-        :param pulumi.Input[_builtins.str] transit_router_type: The version of the cloud enterprise network forwarding router (CEN-TR). Value:-**Basic**: Basic Edition.-**Enterprise**: Enterprise Edition.
+        :param pulumi.Input[_builtins.str] manual_vswitch_id: (String) The ID of the vSwitch specified when the routing mode is manual mode.
+        :param pulumi.Input[_builtins.str] network_instance_name: (String) The name of the network instance.
+        :param pulumi.Input[_builtins.str] network_instance_type: (String) The type of the network instance. Value: **VPC**.
+        :param pulumi.Input[_builtins.str] owner_id: (String) The UID of the Alibaba Cloud account to which the VPC belongs.
+        :param pulumi.Input[_builtins.str] region_no: (String) The region ID of the VPC.
+        :param pulumi.Input[_builtins.str] route_mode: (String) Routing mode,. Value:-auto: indicates automatic mode.-manual: indicates manual mode.
+        :param pulumi.Input[_builtins.str] support_manual_mode: (String) Whether routing mode supports manual mode. Value:-**1**: Supported.-**0**: Not supported.
+        :param pulumi.Input[_builtins.str] transit_router_id: (String) The ID of the CEN-TR instance.
+        :param pulumi.Input[_builtins.str] transit_router_type: (String) The version of the cloud enterprise network forwarding router (CEN-TR). Value:-**Basic**: Basic Edition.-**Enterprise**: Enterprise Edition.
         :param pulumi.Input[Sequence[pulumi.Input['FirewallVpcFirewallCenLocalVpcVpcCidrTableListArgs']]] vpc_cidr_table_lists: The VPC network segment list.
-        :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC instance.
-        :param pulumi.Input[_builtins.str] vpc_name: The instance name of the VPC.
+        :param pulumi.Input[_builtins.str] vpc_id: (String) The ID of the VPC instance.
+        :param pulumi.Input[_builtins.str] vpc_name: (String) The instance name of the VPC.
         """
         pulumi.set(__self__, "network_instance_id", network_instance_id)
         if attachment_id is not None:
@@ -879,7 +1076,7 @@ class FirewallVpcFirewallCenLocalVpcArgs:
     @pulumi.getter(name="attachmentId")
     def attachment_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The connection ID of the network instance.
+        (String) The connection ID of the network instance.
         """
         return pulumi.get(self, "attachment_id")
 
@@ -891,7 +1088,7 @@ class FirewallVpcFirewallCenLocalVpcArgs:
     @pulumi.getter(name="attachmentName")
     def attachment_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The connection name of the network instance.
+        (String) The connection name of the network instance.
         """
         return pulumi.get(self, "attachment_name")
 
@@ -903,7 +1100,7 @@ class FirewallVpcFirewallCenLocalVpcArgs:
     @pulumi.getter(name="defendCidrLists")
     def defend_cidr_lists(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The list of network segments protected by the VPC firewall.
+        (List) The list of network segments protected by the VPC firewall.
         """
         return pulumi.get(self, "defend_cidr_lists")
 
@@ -927,7 +1124,7 @@ class FirewallVpcFirewallCenLocalVpcArgs:
     @pulumi.getter(name="manualVswitchId")
     def manual_vswitch_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the vSwitch specified when the routing mode is manual mode.
+        (String) The ID of the vSwitch specified when the routing mode is manual mode.
         """
         return pulumi.get(self, "manual_vswitch_id")
 
@@ -939,7 +1136,7 @@ class FirewallVpcFirewallCenLocalVpcArgs:
     @pulumi.getter(name="networkInstanceName")
     def network_instance_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the network instance.
+        (String) The name of the network instance.
         """
         return pulumi.get(self, "network_instance_name")
 
@@ -951,7 +1148,7 @@ class FirewallVpcFirewallCenLocalVpcArgs:
     @pulumi.getter(name="networkInstanceType")
     def network_instance_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the network instance. Value: **VPC * *.
+        (String) The type of the network instance. Value: **VPC**.
         """
         return pulumi.get(self, "network_instance_type")
 
@@ -963,7 +1160,7 @@ class FirewallVpcFirewallCenLocalVpcArgs:
     @pulumi.getter(name="ownerId")
     def owner_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The UID of the Alibaba Cloud account to which the VPC belongs.
+        (String) The UID of the Alibaba Cloud account to which the VPC belongs.
         """
         return pulumi.get(self, "owner_id")
 
@@ -975,7 +1172,7 @@ class FirewallVpcFirewallCenLocalVpcArgs:
     @pulumi.getter(name="regionNo")
     def region_no(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The region ID of the VPC.
+        (String) The region ID of the VPC.
         """
         return pulumi.get(self, "region_no")
 
@@ -987,7 +1184,7 @@ class FirewallVpcFirewallCenLocalVpcArgs:
     @pulumi.getter(name="routeMode")
     def route_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Routing mode,. Value:-auto: indicates automatic mode.-manual: indicates manual mode.
+        (String) Routing mode,. Value:-auto: indicates automatic mode.-manual: indicates manual mode.
         """
         return pulumi.get(self, "route_mode")
 
@@ -999,7 +1196,7 @@ class FirewallVpcFirewallCenLocalVpcArgs:
     @pulumi.getter(name="supportManualMode")
     def support_manual_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Whether routing mode supports manual mode. Value:-**1**: Supported.-**0**: Not supported.
+        (String) Whether routing mode supports manual mode. Value:-**1**: Supported.-**0**: Not supported.
         """
         return pulumi.get(self, "support_manual_mode")
 
@@ -1011,7 +1208,7 @@ class FirewallVpcFirewallCenLocalVpcArgs:
     @pulumi.getter(name="transitRouterId")
     def transit_router_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the CEN-TR instance.
+        (String) The ID of the CEN-TR instance.
         """
         return pulumi.get(self, "transit_router_id")
 
@@ -1023,7 +1220,7 @@ class FirewallVpcFirewallCenLocalVpcArgs:
     @pulumi.getter(name="transitRouterType")
     def transit_router_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The version of the cloud enterprise network forwarding router (CEN-TR). Value:-**Basic**: Basic Edition.-**Enterprise**: Enterprise Edition.
+        (String) The version of the cloud enterprise network forwarding router (CEN-TR). Value:-**Basic**: Basic Edition.-**Enterprise**: Enterprise Edition.
         """
         return pulumi.get(self, "transit_router_type")
 
@@ -1047,7 +1244,7 @@ class FirewallVpcFirewallCenLocalVpcArgs:
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the VPC instance.
+        (String) The ID of the VPC instance.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -1059,7 +1256,7 @@ class FirewallVpcFirewallCenLocalVpcArgs:
     @pulumi.getter(name="vpcName")
     def vpc_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The instance name of the VPC.
+        (String) The instance name of the VPC.
         """
         return pulumi.get(self, "vpc_name")
 
@@ -1071,11 +1268,11 @@ class FirewallVpcFirewallCenLocalVpcArgs:
 class FirewallVpcFirewallCenLocalVpcEniListArgsDict(TypedDict):
     eni_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The ID of the instance of the ENI in the VPC.
+    (String) The ID of the instance of the ENI in the VPC.
     """
     eni_private_ip_address: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The private IP address of the ENI in the VPC.
+    (String) The private IP address of the ENI in the VPC.
     """
 
 @pulumi.input_type
@@ -1084,8 +1281,8 @@ class FirewallVpcFirewallCenLocalVpcEniListArgs:
                  eni_id: pulumi.Input[Optional[_builtins.str]] = None,
                  eni_private_ip_address: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] eni_id: The ID of the instance of the ENI in the VPC.
-        :param pulumi.Input[_builtins.str] eni_private_ip_address: The private IP address of the ENI in the VPC.
+        :param pulumi.Input[_builtins.str] eni_id: (String) The ID of the instance of the ENI in the VPC.
+        :param pulumi.Input[_builtins.str] eni_private_ip_address: (String) The private IP address of the ENI in the VPC.
         """
         if eni_id is not None:
             pulumi.set(__self__, "eni_id", eni_id)
@@ -1096,7 +1293,7 @@ class FirewallVpcFirewallCenLocalVpcEniListArgs:
     @pulumi.getter(name="eniId")
     def eni_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the instance of the ENI in the VPC.
+        (String) The ID of the instance of the ENI in the VPC.
         """
         return pulumi.get(self, "eni_id")
 
@@ -1108,7 +1305,7 @@ class FirewallVpcFirewallCenLocalVpcEniListArgs:
     @pulumi.getter(name="eniPrivateIpAddress")
     def eni_private_ip_address(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The private IP address of the ENI in the VPC.
+        (String) The private IP address of the ENI in the VPC.
         """
         return pulumi.get(self, "eni_private_ip_address")
 
@@ -1124,7 +1321,7 @@ class FirewallVpcFirewallCenLocalVpcVpcCidrTableListArgsDict(TypedDict):
     """
     route_table_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The ID of the route table of the VPC.
+    (String) The ID of the route table of the VPC.
     """
 
 @pulumi.input_type
@@ -1134,7 +1331,7 @@ class FirewallVpcFirewallCenLocalVpcVpcCidrTableListArgs:
                  route_table_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[Sequence[pulumi.Input['FirewallVpcFirewallCenLocalVpcVpcCidrTableListRouteEntryListArgs']]] route_entry_lists: The list of route entries in the VPC.
-        :param pulumi.Input[_builtins.str] route_table_id: The ID of the route table of the VPC.
+        :param pulumi.Input[_builtins.str] route_table_id: (String) The ID of the route table of the VPC.
         """
         if route_entry_lists is not None:
             pulumi.set(__self__, "route_entry_lists", route_entry_lists)
@@ -1157,7 +1354,7 @@ class FirewallVpcFirewallCenLocalVpcVpcCidrTableListArgs:
     @pulumi.getter(name="routeTableId")
     def route_table_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the route table of the VPC.
+        (String) The ID of the route table of the VPC.
         """
         return pulumi.get(self, "route_table_id")
 
@@ -1169,11 +1366,11 @@ class FirewallVpcFirewallCenLocalVpcVpcCidrTableListArgs:
 class FirewallVpcFirewallCenLocalVpcVpcCidrTableListRouteEntryListArgsDict(TypedDict):
     destination_cidr: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The target network segment of the VPC.
+    (String) The target network segment of the VPC.
     """
     next_hop_instance_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The ID of the next hop instance in the VPC.
+    (String) The ID of the next hop instance in the VPC.
     """
 
 @pulumi.input_type
@@ -1182,8 +1379,8 @@ class FirewallVpcFirewallCenLocalVpcVpcCidrTableListRouteEntryListArgs:
                  destination_cidr: pulumi.Input[Optional[_builtins.str]] = None,
                  next_hop_instance_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] destination_cidr: The target network segment of the VPC.
-        :param pulumi.Input[_builtins.str] next_hop_instance_id: The ID of the next hop instance in the VPC.
+        :param pulumi.Input[_builtins.str] destination_cidr: (String) The target network segment of the VPC.
+        :param pulumi.Input[_builtins.str] next_hop_instance_id: (String) The ID of the next hop instance in the VPC.
         """
         if destination_cidr is not None:
             pulumi.set(__self__, "destination_cidr", destination_cidr)
@@ -1194,7 +1391,7 @@ class FirewallVpcFirewallCenLocalVpcVpcCidrTableListRouteEntryListArgs:
     @pulumi.getter(name="destinationCidr")
     def destination_cidr(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The target network segment of the VPC.
+        (String) The target network segment of the VPC.
         """
         return pulumi.get(self, "destination_cidr")
 
@@ -1206,7 +1403,7 @@ class FirewallVpcFirewallCenLocalVpcVpcCidrTableListRouteEntryListArgs:
     @pulumi.getter(name="nextHopInstanceId")
     def next_hop_instance_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the next hop instance in the VPC.
+        (String) The ID of the next hop instance in the VPC.
         """
         return pulumi.get(self, "next_hop_instance_id")
 
@@ -1230,19 +1427,19 @@ class FirewallVpcFirewallLocalVpcArgsDict(TypedDict):
     """
     eni_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The ID of the instance of the ENI in the peer VPC.
+    (String) The ID of the instance of the ENI in the peer VPC.
     """
     eni_private_ip_address: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The private IP address of the elastic network card in the peer VPC.
+    (String) The private IP address of the elastic network card in the peer VPC.
     """
     router_interface_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The ID of the router interface in the peer VPC.
+    (String) The ID of the router interface in the peer VPC.
     """
     vpc_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The instance name of the peer VPC.
+    (String) The instance name of the peer VPC.
     """
 
 @pulumi.input_type
@@ -1259,10 +1456,10 @@ class FirewallVpcFirewallLocalVpcArgs:
         :param pulumi.Input[Sequence[pulumi.Input['FirewallVpcFirewallLocalVpcLocalVpcCidrTableListArgs']]] local_vpc_cidr_table_lists: The network segment list of the local VPC. See `local_vpc_cidr_table_list` below.
         :param pulumi.Input[_builtins.str] region_no: The region ID of the local VPC.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the local VPC instance.
-        :param pulumi.Input[_builtins.str] eni_id: The ID of the instance of the ENI in the peer VPC.
-        :param pulumi.Input[_builtins.str] eni_private_ip_address: The private IP address of the elastic network card in the peer VPC.
-        :param pulumi.Input[_builtins.str] router_interface_id: The ID of the router interface in the peer VPC.
-        :param pulumi.Input[_builtins.str] vpc_name: The instance name of the peer VPC.
+        :param pulumi.Input[_builtins.str] eni_id: (String) The ID of the instance of the ENI in the peer VPC.
+        :param pulumi.Input[_builtins.str] eni_private_ip_address: (String) The private IP address of the elastic network card in the peer VPC.
+        :param pulumi.Input[_builtins.str] router_interface_id: (String) The ID of the router interface in the peer VPC.
+        :param pulumi.Input[_builtins.str] vpc_name: (String) The instance name of the peer VPC.
         """
         pulumi.set(__self__, "local_vpc_cidr_table_lists", local_vpc_cidr_table_lists)
         pulumi.set(__self__, "region_no", region_no)
@@ -1316,7 +1513,7 @@ class FirewallVpcFirewallLocalVpcArgs:
     @pulumi.getter(name="eniId")
     def eni_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the instance of the ENI in the peer VPC.
+        (String) The ID of the instance of the ENI in the peer VPC.
         """
         return pulumi.get(self, "eni_id")
 
@@ -1328,7 +1525,7 @@ class FirewallVpcFirewallLocalVpcArgs:
     @pulumi.getter(name="eniPrivateIpAddress")
     def eni_private_ip_address(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The private IP address of the elastic network card in the peer VPC.
+        (String) The private IP address of the elastic network card in the peer VPC.
         """
         return pulumi.get(self, "eni_private_ip_address")
 
@@ -1340,7 +1537,7 @@ class FirewallVpcFirewallLocalVpcArgs:
     @pulumi.getter(name="routerInterfaceId")
     def router_interface_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the router interface in the peer VPC.
+        (String) The ID of the router interface in the peer VPC.
         """
         return pulumi.get(self, "router_interface_id")
 
@@ -1352,7 +1549,7 @@ class FirewallVpcFirewallLocalVpcArgs:
     @pulumi.getter(name="vpcName")
     def vpc_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The instance name of the peer VPC.
+        (String) The instance name of the peer VPC.
         """
         return pulumi.get(self, "vpc_name")
 
@@ -1470,19 +1667,19 @@ class FirewallVpcFirewallPeerVpcArgsDict(TypedDict):
     """
     eni_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The ID of the instance of the ENI in the peer VPC.
+    (String) The ID of the instance of the ENI in the peer VPC.
     """
     eni_private_ip_address: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The private IP address of the elastic network card in the peer VPC.
+    (String) The private IP address of the elastic network card in the peer VPC.
     """
     router_interface_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The ID of the router interface in the peer VPC.
+    (String) The ID of the router interface in the peer VPC.
     """
     vpc_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The instance name of the peer VPC.
+    (String) The instance name of the peer VPC.
     """
 
 @pulumi.input_type
@@ -1499,10 +1696,10 @@ class FirewallVpcFirewallPeerVpcArgs:
         :param pulumi.Input[Sequence[pulumi.Input['FirewallVpcFirewallPeerVpcPeerVpcCidrTableListArgs']]] peer_vpc_cidr_table_lists: The network segment list of the peer VPC. See `peer_vpc_cidr_table_list` below.
         :param pulumi.Input[_builtins.str] region_no: The region ID of the peer VPC.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the peer VPC instance.
-        :param pulumi.Input[_builtins.str] eni_id: The ID of the instance of the ENI in the peer VPC.
-        :param pulumi.Input[_builtins.str] eni_private_ip_address: The private IP address of the elastic network card in the peer VPC.
-        :param pulumi.Input[_builtins.str] router_interface_id: The ID of the router interface in the peer VPC.
-        :param pulumi.Input[_builtins.str] vpc_name: The instance name of the peer VPC.
+        :param pulumi.Input[_builtins.str] eni_id: (String) The ID of the instance of the ENI in the peer VPC.
+        :param pulumi.Input[_builtins.str] eni_private_ip_address: (String) The private IP address of the elastic network card in the peer VPC.
+        :param pulumi.Input[_builtins.str] router_interface_id: (String) The ID of the router interface in the peer VPC.
+        :param pulumi.Input[_builtins.str] vpc_name: (String) The instance name of the peer VPC.
         """
         pulumi.set(__self__, "peer_vpc_cidr_table_lists", peer_vpc_cidr_table_lists)
         pulumi.set(__self__, "region_no", region_no)
@@ -1556,7 +1753,7 @@ class FirewallVpcFirewallPeerVpcArgs:
     @pulumi.getter(name="eniId")
     def eni_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the instance of the ENI in the peer VPC.
+        (String) The ID of the instance of the ENI in the peer VPC.
         """
         return pulumi.get(self, "eni_id")
 
@@ -1568,7 +1765,7 @@ class FirewallVpcFirewallPeerVpcArgs:
     @pulumi.getter(name="eniPrivateIpAddress")
     def eni_private_ip_address(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The private IP address of the elastic network card in the peer VPC.
+        (String) The private IP address of the elastic network card in the peer VPC.
         """
         return pulumi.get(self, "eni_private_ip_address")
 
@@ -1580,7 +1777,7 @@ class FirewallVpcFirewallPeerVpcArgs:
     @pulumi.getter(name="routerInterfaceId")
     def router_interface_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the router interface in the peer VPC.
+        (String) The ID of the router interface in the peer VPC.
         """
         return pulumi.get(self, "router_interface_id")
 
@@ -1592,7 +1789,7 @@ class FirewallVpcFirewallPeerVpcArgs:
     @pulumi.getter(name="vpcName")
     def vpc_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The instance name of the peer VPC.
+        (String) The instance name of the peer VPC.
         """
         return pulumi.get(self, "vpc_name")
 

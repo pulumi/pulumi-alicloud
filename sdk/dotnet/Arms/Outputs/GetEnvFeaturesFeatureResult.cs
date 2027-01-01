@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Arms.Outputs
     public sealed class GetEnvFeaturesFeatureResult
     {
         /// <summary>
-        /// The language.
+        /// (String) The language.
         /// </summary>
         public readonly string AliyunLang;
         /// <summary>
-        /// The name of the feature.
+        /// (String) The name of the feature.
         /// </summary>
         public readonly string EnvFeatureName;
         /// <summary>
@@ -26,15 +26,15 @@ namespace Pulumi.AliCloud.Arms.Outputs
         /// </summary>
         public readonly string EnvironmentId;
         /// <summary>
-        /// The version of the feature.
+        /// (String) The version of the feature.
         /// </summary>
         public readonly string FeatureVersion;
         /// <summary>
-        /// The ID of the Env Feature. It formats as `&lt;environment_id&gt;:&lt;env_feature_name&gt;`.
+        /// (String) The ID of the Env Feature. It formats as `&lt;environment_id&gt;:&lt;env_feature_name&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The status of the feature.
+        /// (String) The status of the feature.
         /// </summary>
         public readonly string Status;
 

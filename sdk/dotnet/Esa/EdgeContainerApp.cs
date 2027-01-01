@@ -65,7 +65,7 @@ namespace Pulumi.AliCloud.Esa
     public partial class EdgeContainerApp : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The time when the application was created.
+        /// (String) The time when the application was created.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -77,7 +77,7 @@ namespace Pulumi.AliCloud.Esa
         public Output<string> EdgeContainerAppName { get; private set; } = null!;
 
         /// <summary>
-        /// The number of consecutive successful health checks required for an application to be considered as healthy. Valid values: 1 to 10. Default value: 2.
+        /// The number of consecutive successful health checks required for an application to be considered as healthy. Valid values: `1` to `10`. Default value: `2`.
         /// </summary>
         [Output("healthCheckFailTimes")]
         public Output<int?> HealthCheckFailTimes { get; private set; } = null!;
@@ -114,7 +114,7 @@ namespace Pulumi.AliCloud.Esa
         public Output<string> HealthCheckMethod { get; private set; } = null!;
 
         /// <summary>
-        /// The URI used for health checks. The URI must be `1` to `80` characters in length. Default value: "/".
+        /// The URI used for health checks. The URI must be `1` to `80` characters in length. Default value: `/`.
         /// </summary>
         [Output("healthCheckPort")]
         public Output<int> HealthCheckPort { get; private set; } = null!;
@@ -126,13 +126,13 @@ namespace Pulumi.AliCloud.Esa
         public Output<int> HealthCheckSuccTimes { get; private set; } = null!;
 
         /// <summary>
-        /// The port used for health checks. Valid values: 1 to 65535. Default value: 80.
+        /// The port used for health checks. Valid values: `1` to `65535`. Default value: `80`.
         /// </summary>
         [Output("healthCheckTimeout")]
         public Output<int> HealthCheckTimeout { get; private set; } = null!;
 
         /// <summary>
-        /// The remarks. This parameter is empty by default.
+        /// The health check type. Supported values:
         /// </summary>
         [Output("healthCheckType")]
         public Output<string> HealthCheckType { get; private set; } = null!;
@@ -147,7 +147,7 @@ namespace Pulumi.AliCloud.Esa
         public Output<string> HealthCheckUri { get; private set; } = null!;
 
         /// <summary>
-        /// The backend port, which is also the service port of the application. Valid values: 1 to 65535.
+        /// The backend port, which is also the service port of the application. Valid values: `1` to `65535`.
         /// </summary>
         [Output("remarks")]
         public Output<string?> Remarks { get; private set; } = null!;
@@ -159,13 +159,13 @@ namespace Pulumi.AliCloud.Esa
         public Output<int> ServicePort { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the application.
+        /// (String) The status of the application.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
-        /// The server port. Valid values: 1 to 65535.
+        /// The server port. Valid values: `1` to `65535`.
         /// </summary>
         [Output("targetPort")]
         public Output<int> TargetPort { get; private set; } = null!;
@@ -223,7 +223,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<string> EdgeContainerAppName { get; set; } = null!;
 
         /// <summary>
-        /// The number of consecutive successful health checks required for an application to be considered as healthy. Valid values: 1 to 10. Default value: 2.
+        /// The number of consecutive successful health checks required for an application to be considered as healthy. Valid values: `1` to `10`. Default value: `2`.
         /// </summary>
         [Input("healthCheckFailTimes")]
         public Input<int>? HealthCheckFailTimes { get; set; }
@@ -260,7 +260,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? HealthCheckMethod { get; set; }
 
         /// <summary>
-        /// The URI used for health checks. The URI must be `1` to `80` characters in length. Default value: "/".
+        /// The URI used for health checks. The URI must be `1` to `80` characters in length. Default value: `/`.
         /// </summary>
         [Input("healthCheckPort")]
         public Input<int>? HealthCheckPort { get; set; }
@@ -272,13 +272,13 @@ namespace Pulumi.AliCloud.Esa
         public Input<int>? HealthCheckSuccTimes { get; set; }
 
         /// <summary>
-        /// The port used for health checks. Valid values: 1 to 65535. Default value: 80.
+        /// The port used for health checks. Valid values: `1` to `65535`. Default value: `80`.
         /// </summary>
         [Input("healthCheckTimeout")]
         public Input<int>? HealthCheckTimeout { get; set; }
 
         /// <summary>
-        /// The remarks. This parameter is empty by default.
+        /// The health check type. Supported values:
         /// </summary>
         [Input("healthCheckType")]
         public Input<string>? HealthCheckType { get; set; }
@@ -293,7 +293,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? HealthCheckUri { get; set; }
 
         /// <summary>
-        /// The backend port, which is also the service port of the application. Valid values: 1 to 65535.
+        /// The backend port, which is also the service port of the application. Valid values: `1` to `65535`.
         /// </summary>
         [Input("remarks")]
         public Input<string>? Remarks { get; set; }
@@ -305,7 +305,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<int> ServicePort { get; set; } = null!;
 
         /// <summary>
-        /// The server port. Valid values: 1 to 65535.
+        /// The server port. Valid values: `1` to `65535`.
         /// </summary>
         [Input("targetPort", required: true)]
         public Input<int> TargetPort { get; set; } = null!;
@@ -319,7 +319,7 @@ namespace Pulumi.AliCloud.Esa
     public sealed class EdgeContainerAppState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The time when the application was created.
+        /// (String) The time when the application was created.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -331,7 +331,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? EdgeContainerAppName { get; set; }
 
         /// <summary>
-        /// The number of consecutive successful health checks required for an application to be considered as healthy. Valid values: 1 to 10. Default value: 2.
+        /// The number of consecutive successful health checks required for an application to be considered as healthy. Valid values: `1` to `10`. Default value: `2`.
         /// </summary>
         [Input("healthCheckFailTimes")]
         public Input<int>? HealthCheckFailTimes { get; set; }
@@ -368,7 +368,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? HealthCheckMethod { get; set; }
 
         /// <summary>
-        /// The URI used for health checks. The URI must be `1` to `80` characters in length. Default value: "/".
+        /// The URI used for health checks. The URI must be `1` to `80` characters in length. Default value: `/`.
         /// </summary>
         [Input("healthCheckPort")]
         public Input<int>? HealthCheckPort { get; set; }
@@ -380,13 +380,13 @@ namespace Pulumi.AliCloud.Esa
         public Input<int>? HealthCheckSuccTimes { get; set; }
 
         /// <summary>
-        /// The port used for health checks. Valid values: 1 to 65535. Default value: 80.
+        /// The port used for health checks. Valid values: `1` to `65535`. Default value: `80`.
         /// </summary>
         [Input("healthCheckTimeout")]
         public Input<int>? HealthCheckTimeout { get; set; }
 
         /// <summary>
-        /// The remarks. This parameter is empty by default.
+        /// The health check type. Supported values:
         /// </summary>
         [Input("healthCheckType")]
         public Input<string>? HealthCheckType { get; set; }
@@ -401,7 +401,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? HealthCheckUri { get; set; }
 
         /// <summary>
-        /// The backend port, which is also the service port of the application. Valid values: 1 to 65535.
+        /// The backend port, which is also the service port of the application. Valid values: `1` to `65535`.
         /// </summary>
         [Input("remarks")]
         public Input<string>? Remarks { get; set; }
@@ -413,13 +413,13 @@ namespace Pulumi.AliCloud.Esa
         public Input<int>? ServicePort { get; set; }
 
         /// <summary>
-        /// The status of the application.
+        /// (String) The status of the application.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// The server port. Valid values: 1 to 65535.
+        /// The server port. Valid values: `1` to `65535`.
         /// </summary>
         [Input("targetPort")]
         public Input<int>? TargetPort { get; set; }

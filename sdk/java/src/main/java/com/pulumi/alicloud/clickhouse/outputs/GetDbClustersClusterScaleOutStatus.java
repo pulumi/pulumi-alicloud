@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetDbClustersClusterScaleOutStatus {
     /**
-     * @return Process.
+     * @return (String) Process.
      * 
      */
     private String progress;
     /**
-     * @return Efficiency.
+     * @return (String) Efficiency.
      * 
      */
     private String ratio;
 
     private GetDbClustersClusterScaleOutStatus() {}
     /**
-     * @return Process.
+     * @return (String) Process.
      * 
      */
     public String progress() {
         return this.progress;
     }
     /**
-     * @return Efficiency.
+     * @return (String) Efficiency.
      * 
      */
     public String ratio() {

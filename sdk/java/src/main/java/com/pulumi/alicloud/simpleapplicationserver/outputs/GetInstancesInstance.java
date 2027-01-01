@@ -11,158 +11,158 @@ import java.util.Objects;
 @CustomType
 public final class GetInstancesInstance {
     /**
-     * @return The billing status of the simple application server. Valid values: `Normal`, `Expired` and `Overdue`.
+     * @return (String) The billing status of the simple application server. Valid values: `Normal`, `Expired` and `Overdue`.
      * 
      */
     private String businessStatus;
     /**
-     * @return The time when the simple application server was created.
+     * @return (String) The time when the simple application server was created.
      * 
      */
     private String createTime;
     /**
-     * @return The DDoS protection status. Valid values: `Normal`, `BlackHole`, and `Defense`.
+     * @return (String) The DDoS protection status. Valid values: `Normal`, `BlackHole`, and `Defense`.
      * 
      */
     private String ddosStatus;
     /**
-     * @return The time when the simple application server expires.
+     * @return (String) The time when the simple application server expires.
      * 
      */
     private String expiredTime;
     /**
-     * @return The ID of the Instance.
+     * @return (String) The ID of the Instance.
      * 
      */
     private String id;
     /**
-     * @return The ID of the simple application server Image.
+     * @return (String) The ID of the simple application server Image.
      * 
      */
     private String imageId;
     /**
-     * @return The internal IP address of the simple application server.
+     * @return (String) The internal IP address of the simple application server.
      * 
      */
     private String innerIpAddress;
     /**
-     * @return The ID of the simple application server.
+     * @return (String) The ID of the simple application server.
      * 
      */
     private String instanceId;
     /**
-     * @return The name of the resource.
+     * @return (String) The name of the resource.
      * 
      */
     private String instanceName;
     /**
-     * @return The billing method of the simple application server.
+     * @return The paymen type of the resource. Valid values: `Subscription`. Default Value: `Subscription`.
      * 
      */
     private String paymentType;
     /**
-     * @return The ID of the simple application server plan.
+     * @return (String) The ID of the simple application server plan.
      * 
      */
     private String planId;
     /**
-     * @return The public IP address of the simple application server.
+     * @return (String) The public IP address of the simple application server.
      * 
      */
     private String publicIpAddress;
     /**
-     * @return The status of the resource.
+     * @return The status of the resource. Valid values: `Resetting`, `Running`, `Stopped`, `Upgrading`, `Disabled`, `Pending`, `Starting`, `Stopping`.
      * 
      */
     private String status;
 
     private GetInstancesInstance() {}
     /**
-     * @return The billing status of the simple application server. Valid values: `Normal`, `Expired` and `Overdue`.
+     * @return (String) The billing status of the simple application server. Valid values: `Normal`, `Expired` and `Overdue`.
      * 
      */
     public String businessStatus() {
         return this.businessStatus;
     }
     /**
-     * @return The time when the simple application server was created.
+     * @return (String) The time when the simple application server was created.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The DDoS protection status. Valid values: `Normal`, `BlackHole`, and `Defense`.
+     * @return (String) The DDoS protection status. Valid values: `Normal`, `BlackHole`, and `Defense`.
      * 
      */
     public String ddosStatus() {
         return this.ddosStatus;
     }
     /**
-     * @return The time when the simple application server expires.
+     * @return (String) The time when the simple application server expires.
      * 
      */
     public String expiredTime() {
         return this.expiredTime;
     }
     /**
-     * @return The ID of the Instance.
+     * @return (String) The ID of the Instance.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ID of the simple application server Image.
+     * @return (String) The ID of the simple application server Image.
      * 
      */
     public String imageId() {
         return this.imageId;
     }
     /**
-     * @return The internal IP address of the simple application server.
+     * @return (String) The internal IP address of the simple application server.
      * 
      */
     public String innerIpAddress() {
         return this.innerIpAddress;
     }
     /**
-     * @return The ID of the simple application server.
+     * @return (String) The ID of the simple application server.
      * 
      */
     public String instanceId() {
         return this.instanceId;
     }
     /**
-     * @return The name of the resource.
+     * @return (String) The name of the resource.
      * 
      */
     public String instanceName() {
         return this.instanceName;
     }
     /**
-     * @return The billing method of the simple application server.
+     * @return The paymen type of the resource. Valid values: `Subscription`. Default Value: `Subscription`.
      * 
      */
     public String paymentType() {
         return this.paymentType;
     }
     /**
-     * @return The ID of the simple application server plan.
+     * @return (String) The ID of the simple application server plan.
      * 
      */
     public String planId() {
         return this.planId;
     }
     /**
-     * @return The public IP address of the simple application server.
+     * @return (String) The public IP address of the simple application server.
      * 
      */
     public String publicIpAddress() {
         return this.publicIpAddress;
     }
     /**
-     * @return The status of the resource.
+     * @return The status of the resource. Valid values: `Resetting`, `Running`, `Stopped`, `Upgrading`, `Disabled`, `Pending`, `Starting`, `Stopping`.
      * 
      */
     public String status() {

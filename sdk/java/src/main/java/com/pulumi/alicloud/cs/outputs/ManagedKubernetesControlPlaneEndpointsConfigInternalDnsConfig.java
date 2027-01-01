@@ -19,7 +19,7 @@ public final class ManagedKubernetesControlPlaneEndpointsConfigInternalDnsConfig
      */
     private @Nullable List<String> bindVpcs;
     /**
-     * @return Whether the RRSA feature has been enabled.
+     * @return (Bool) Whether the RRSA feature has been enabled.
      * 
      */
     private @Nullable Boolean enabled;
@@ -33,7 +33,7 @@ public final class ManagedKubernetesControlPlaneEndpointsConfigInternalDnsConfig
         return this.bindVpcs == null ? List.of() : this.bindVpcs;
     }
     /**
-     * @return Whether the RRSA feature has been enabled.
+     * @return (Bool) Whether the RRSA feature has been enabled.
      * 
      */
     public Optional<Boolean> enabled() {

@@ -12,37 +12,37 @@ import java.util.Objects;
 @CustomType
 public final class GetDataLimitsLimit {
     /**
-     * @return Whether to enable the log auditing feature.
+     * @return (Int) Whether to enable the log auditing feature.
      * 
      */
     private Integer auditStatus;
     /**
-     * @return The status of the connectivity test between the data asset and SDDP.
+     * @return (Int) The status of the connectivity test between the data asset and SDDP.
      * 
      */
     private Integer checkStatus;
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     private String dataLimitId;
     /**
-     * @return The type of the database.
+     * @return (String) The type of the database.
      * 
      */
     private String engineType;
     /**
-     * @return The ID of the Data Limit.
+     * @return (String) The ID of the Data Limit.
      * 
      */
     private String id;
     /**
-     * @return The name of the service to which the data asset belongs.
+     * @return (String) The name of the service to which the data asset belongs.
      * 
      */
     private String localName;
     /**
-     * @return The retention period of raw logs after you enable the log auditing feature.
+     * @return (Int) The retention period of raw logs after you enable the log auditing feature.
      * 
      */
     private Integer logStoreDay;
@@ -52,7 +52,7 @@ public final class GetDataLimitsLimit {
      */
     private String parentId;
     /**
-     * @return The port that is used to connect to the database.
+     * @return (Int) The port that is used to connect to the database.
      * 
      */
     private Integer port;
@@ -62,56 +62,56 @@ public final class GetDataLimitsLimit {
      */
     private String resourceType;
     /**
-     * @return The name of the user who owns the data asset.
+     * @return (String) The name of the user who owns the data asset.
      * 
      */
     private String userName;
 
     private GetDataLimitsLimit() {}
     /**
-     * @return Whether to enable the log auditing feature.
+     * @return (Int) Whether to enable the log auditing feature.
      * 
      */
     public Integer auditStatus() {
         return this.auditStatus;
     }
     /**
-     * @return The status of the connectivity test between the data asset and SDDP.
+     * @return (Int) The status of the connectivity test between the data asset and SDDP.
      * 
      */
     public Integer checkStatus() {
         return this.checkStatus;
     }
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public String dataLimitId() {
         return this.dataLimitId;
     }
     /**
-     * @return The type of the database.
+     * @return (String) The type of the database.
      * 
      */
     public String engineType() {
         return this.engineType;
     }
     /**
-     * @return The ID of the Data Limit.
+     * @return (String) The ID of the Data Limit.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The name of the service to which the data asset belongs.
+     * @return (String) The name of the service to which the data asset belongs.
      * 
      */
     public String localName() {
         return this.localName;
     }
     /**
-     * @return The retention period of raw logs after you enable the log auditing feature.
+     * @return (Int) The retention period of raw logs after you enable the log auditing feature.
      * 
      */
     public Integer logStoreDay() {
@@ -125,7 +125,7 @@ public final class GetDataLimitsLimit {
         return this.parentId;
     }
     /**
-     * @return The port that is used to connect to the database.
+     * @return (Int) The port that is used to connect to the database.
      * 
      */
     public Integer port() {
@@ -139,7 +139,7 @@ public final class GetDataLimitsLimit {
         return this.resourceType;
     }
     /**
-     * @return The name of the user who owns the data asset.
+     * @return (String) The name of the user who owns the data asset.
      * 
      */
     public String userName() {

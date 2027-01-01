@@ -25,23 +25,23 @@ public final class GetNestServiceInstancesResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Service Instance names.
+     * @return (List) A list of Service Instance names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return A list of Service Instances. Each element contains the following attributes:
+     * @return A list of Service Instances.
      * 
      */
     private List<GetNestServiceInstancesServiceInstance> serviceInstances;
     /**
-     * @return The status of the Service Instance.
+     * @return (String) The status of the service.
      * 
      */
     private @Nullable String status;
     /**
-     * @return The tag of the Service Instance.
+     * @return (Map) The tag of the Service Instance.
      * 
      */
     private @Nullable Map<String,String> tags;
@@ -64,7 +64,7 @@ public final class GetNestServiceInstancesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Service Instance names.
+     * @return (List) A list of Service Instance names.
      * 
      */
     public List<String> names() {
@@ -74,21 +74,21 @@ public final class GetNestServiceInstancesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of Service Instances. Each element contains the following attributes:
+     * @return A list of Service Instances.
      * 
      */
     public List<GetNestServiceInstancesServiceInstance> serviceInstances() {
         return this.serviceInstances;
     }
     /**
-     * @return The status of the Service Instance.
+     * @return (String) The status of the service.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return The tag of the Service Instance.
+     * @return (Map) The tag of the Service Instance.
      * 
      */
     public Map<String,String> tags() {

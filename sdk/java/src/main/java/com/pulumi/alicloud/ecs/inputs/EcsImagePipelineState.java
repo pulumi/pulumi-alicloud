@@ -99,14 +99,18 @@ public final class EcsImagePipelineState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The description of the image template. The description must be `2` to `256` characters in length and cannot start with `http://` or `https://`. **Note:** If the intermediate instance cannot be started, the instance is released by default.
+     * The description of the image template. The description must be `2` to `256` characters in length and cannot start with `http://` or `https://`.
+     * 
+     * &gt; **NOTE:** If the intermediate instance cannot be started, the instance is released by default.
      * 
      */
     @Import(name="description")
     private @Nullable Output<String> description;
 
     /**
-     * @return The description of the image template. The description must be `2` to `256` characters in length and cannot start with `http://` or `https://`. **Note:** If the intermediate instance cannot be started, the instance is released by default.
+     * @return The description of the image template. The description must be `2` to `256` characters in length and cannot start with `http://` or `https://`.
+     * 
+     * &gt; **NOTE:** If the intermediate instance cannot be started, the instance is released by default.
      * 
      */
     public Optional<Output<String>> description() {
@@ -406,7 +410,9 @@ public final class EcsImagePipelineState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param description The description of the image template. The description must be `2` to `256` characters in length and cannot start with `http://` or `https://`. **Note:** If the intermediate instance cannot be started, the instance is released by default.
+         * @param description The description of the image template. The description must be `2` to `256` characters in length and cannot start with `http://` or `https://`.
+         * 
+         * &gt; **NOTE:** If the intermediate instance cannot be started, the instance is released by default.
          * 
          * @return builder
          * 
@@ -417,7 +423,9 @@ public final class EcsImagePipelineState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param description The description of the image template. The description must be `2` to `256` characters in length and cannot start with `http://` or `https://`. **Note:** If the intermediate instance cannot be started, the instance is released by default.
+         * @param description The description of the image template. The description must be `2` to `256` characters in length and cannot start with `http://` or `https://`.
+         * 
+         * &gt; **NOTE:** If the intermediate instance cannot be started, the instance is released by default.
          * 
          * @return builder
          * 

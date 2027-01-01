@@ -92,14 +92,14 @@ public class ApiKey extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.description);
     }
     /**
-     * The ID of the API key.
+     * (String) The ID of the API key.
      * 
      */
     @Export(name="keyId", refs={String.class}, tree="[0]")
     private Output<String> keyId;
 
     /**
-     * @return The ID of the API key.
+     * @return (String) The ID of the API key.
      * 
      */
     public Output<String> keyId() {

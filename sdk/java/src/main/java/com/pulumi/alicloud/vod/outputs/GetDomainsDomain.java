@@ -13,122 +13,122 @@ import java.util.Objects;
 @CustomType
 public final class GetDomainsDomain {
     /**
-     * @return The CNAME that is assigned to the domain name for CDN. You must add a CNAME record in the system of your Domain Name System (DNS) service provider to map the domain name for CDN to the CNAME.
+     * @return (String) The CNAME that is assigned to the domain name for CDN. You must add a CNAME record in the system of your Domain Name System (DNS) service provider to map the domain name for CDN to the CNAME.
      * 
      */
     private String cname;
     /**
-     * @return The description of the domain name for CDN.
+     * @return (String) The description of the domain name for CDN.
      * 
      */
     private String description;
     /**
-     * @return The domain name for CDN.
+     * @return (String) The domain name for CDN.
      * 
      */
     private String domainName;
     /**
-     * @return The time when the domain name for CDN was added. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+     * @return (String) The time when the domain name for CDN was added. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
      * 
      */
     private String gmtCreated;
     /**
-     * @return The last time when the domain name for CDN was modified. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+     * @return (String) The last time when the domain name for CDN was modified. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
      * 
      */
     private String gmtModified;
     /**
-     * @return The ID of the Domain. Its value is same as Queue Name.
+     * @return (String) The ID of the Domain. Its value is same as Queue Name.
      * 
      */
     private String id;
     /**
-     * @return Indicates whether the domain name for CDN is in a sandbox environment.
+     * @return (String) Indicates whether the domain name for CDN is in a sandbox environment.
      * 
      */
     private String sandBox;
     /**
-     * @return The information about the address of the origin server. For more information about the Sources parameter, See the following `Block sources`.
+     * @return The information about the address of the origin server.
      * 
      */
     private List<GetDomainsDomainSource> sources;
     /**
-     * @return Indicates whether the Secure Sockets Layer (SSL) certificate is enabled. Valid values: `on`,`off`.
+     * @return (String) Indicates whether the Secure Sockets Layer (SSL) certificate is enabled. Valid values: `on`,`off`.
      * 
      */
     private String sslProtocol;
     /**
-     * @return The status of the resource.
+     * @return The status of the domain name. The value of this parameter is used as a condition to filter domain names. Valid values: `checkFailed`, `checking`, `configureFailed`, `configuring`, `offline`, `online`.
      * 
      */
     private String status;
 
     private GetDomainsDomain() {}
     /**
-     * @return The CNAME that is assigned to the domain name for CDN. You must add a CNAME record in the system of your Domain Name System (DNS) service provider to map the domain name for CDN to the CNAME.
+     * @return (String) The CNAME that is assigned to the domain name for CDN. You must add a CNAME record in the system of your Domain Name System (DNS) service provider to map the domain name for CDN to the CNAME.
      * 
      */
     public String cname() {
         return this.cname;
     }
     /**
-     * @return The description of the domain name for CDN.
+     * @return (String) The description of the domain name for CDN.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The domain name for CDN.
+     * @return (String) The domain name for CDN.
      * 
      */
     public String domainName() {
         return this.domainName;
     }
     /**
-     * @return The time when the domain name for CDN was added. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+     * @return (String) The time when the domain name for CDN was added. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
      * 
      */
     public String gmtCreated() {
         return this.gmtCreated;
     }
     /**
-     * @return The last time when the domain name for CDN was modified. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+     * @return (String) The last time when the domain name for CDN was modified. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
      * 
      */
     public String gmtModified() {
         return this.gmtModified;
     }
     /**
-     * @return The ID of the Domain. Its value is same as Queue Name.
+     * @return (String) The ID of the Domain. Its value is same as Queue Name.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Indicates whether the domain name for CDN is in a sandbox environment.
+     * @return (String) Indicates whether the domain name for CDN is in a sandbox environment.
      * 
      */
     public String sandBox() {
         return this.sandBox;
     }
     /**
-     * @return The information about the address of the origin server. For more information about the Sources parameter, See the following `Block sources`.
+     * @return The information about the address of the origin server.
      * 
      */
     public List<GetDomainsDomainSource> sources() {
         return this.sources;
     }
     /**
-     * @return Indicates whether the Secure Sockets Layer (SSL) certificate is enabled. Valid values: `on`,`off`.
+     * @return (String) Indicates whether the Secure Sockets Layer (SSL) certificate is enabled. Valid values: `on`,`off`.
      * 
      */
     public String sslProtocol() {
         return this.sslProtocol;
     }
     /**
-     * @return The status of the resource.
+     * @return The status of the domain name. The value of this parameter is used as a condition to filter domain names. Valid values: `checkFailed`, `checking`, `configureFailed`, `configuring`, `offline`, `online`.
      * 
      */
     public String status() {

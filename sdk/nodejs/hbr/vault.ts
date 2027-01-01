@@ -79,25 +79,25 @@ export class Vault extends pulumi.CustomResource {
     }
 
     /**
-     * (Available since v1.243.0) The time when the backup vault was created.
+     * (String, Available since v1.243.0) The time when the backup vault was created.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
-     * The description of Vault. Defaults to an empty string.
+     * The description of Vault. The default is an empty string.
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * Source Encryption Type，It is valid only when vaultType is `STANDARD` or `OTS_BACKUP`. Default value: `HBR_PRIVATE`. Valid values:
+     * Source Encryption Type，It is valid only when `vaultType` is `STANDARD` or `OTS_BACKUP`. Default value: `HBR_PRIVATE`. Valid values:
      * - `HBR_PRIVATE`: HBR is fully hosted, uses the backup service's own encryption method.
      * - `KMS`: Use Alibaba Cloud Kms to encryption.
      */
     declare public readonly encryptType: pulumi.Output<string>;
     /**
-     * The key id or alias name of Alibaba Cloud Kms. It is required and valid only when encryptType is `KMS`.
+     * The key id or alias name of Alibaba Cloud Kms. It is required and valid only when `encryptType` is `KMS`.
      */
     declare public readonly kmsKeyId: pulumi.Output<string | undefined>;
     /**
-     * (Available since v1.243.0) The ID of the region in which the backup vault resides.
+     * (String, Available since v1.243.0) The ID of the region in which the backup vault resides.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
@@ -105,7 +105,7 @@ export class Vault extends pulumi.CustomResource {
      */
     declare public readonly resourceGroupId: pulumi.Output<string>;
     /**
-     * The status of the Vault.
+     * (String) The status of the Vault.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -123,7 +123,9 @@ export class Vault extends pulumi.CustomResource {
     /**
      * The type of Vault. Valid values:
      * - `STANDARD`: Standard backup vault.
-     * - `OTS_BACKUP`: Backup vault for Tablestore. **NOTE:** We recommend that you use `STANDARD`. The cloud backup product will upgrade the backup vault, and the `vaultType` will be changed from `OTS_BACKUP` to `STANDARD`.
+     * - `OTS_BACKUP`: Backup vault for Tablestore.
+     *
+     * > **NOTE:** We recommend that you use `STANDARD`. The cloud backup product will upgrade the backup vault, and the `vaultType` will be changed from `OTS_BACKUP` to `STANDARD`.
      */
     declare public readonly vaultType: pulumi.Output<string>;
     /**
@@ -184,25 +186,25 @@ export class Vault extends pulumi.CustomResource {
  */
 export interface VaultState {
     /**
-     * (Available since v1.243.0) The time when the backup vault was created.
+     * (String, Available since v1.243.0) The time when the backup vault was created.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
-     * The description of Vault. Defaults to an empty string.
+     * The description of Vault. The default is an empty string.
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * Source Encryption Type，It is valid only when vaultType is `STANDARD` or `OTS_BACKUP`. Default value: `HBR_PRIVATE`. Valid values:
+     * Source Encryption Type，It is valid only when `vaultType` is `STANDARD` or `OTS_BACKUP`. Default value: `HBR_PRIVATE`. Valid values:
      * - `HBR_PRIVATE`: HBR is fully hosted, uses the backup service's own encryption method.
      * - `KMS`: Use Alibaba Cloud Kms to encryption.
      */
     encryptType?: pulumi.Input<string | undefined>;
     /**
-     * The key id or alias name of Alibaba Cloud Kms. It is required and valid only when encryptType is `KMS`.
+     * The key id or alias name of Alibaba Cloud Kms. It is required and valid only when `encryptType` is `KMS`.
      */
     kmsKeyId?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.243.0) The ID of the region in which the backup vault resides.
+     * (String, Available since v1.243.0) The ID of the region in which the backup vault resides.
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
@@ -210,7 +212,7 @@ export interface VaultState {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the Vault.
+     * (String) The status of the Vault.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -228,7 +230,9 @@ export interface VaultState {
     /**
      * The type of Vault. Valid values:
      * - `STANDARD`: Standard backup vault.
-     * - `OTS_BACKUP`: Backup vault for Tablestore. **NOTE:** We recommend that you use `STANDARD`. The cloud backup product will upgrade the backup vault, and the `vaultType` will be changed from `OTS_BACKUP` to `STANDARD`.
+     * - `OTS_BACKUP`: Backup vault for Tablestore.
+     *
+     * > **NOTE:** We recommend that you use `STANDARD`. The cloud backup product will upgrade the backup vault, and the `vaultType` will be changed from `OTS_BACKUP` to `STANDARD`.
      */
     vaultType?: pulumi.Input<string | undefined>;
     /**
@@ -242,17 +246,17 @@ export interface VaultState {
  */
 export interface VaultArgs {
     /**
-     * The description of Vault. Defaults to an empty string.
+     * The description of Vault. The default is an empty string.
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * Source Encryption Type，It is valid only when vaultType is `STANDARD` or `OTS_BACKUP`. Default value: `HBR_PRIVATE`. Valid values:
+     * Source Encryption Type，It is valid only when `vaultType` is `STANDARD` or `OTS_BACKUP`. Default value: `HBR_PRIVATE`. Valid values:
      * - `HBR_PRIVATE`: HBR is fully hosted, uses the backup service's own encryption method.
      * - `KMS`: Use Alibaba Cloud Kms to encryption.
      */
     encryptType?: pulumi.Input<string | undefined>;
     /**
-     * The key id or alias name of Alibaba Cloud Kms. It is required and valid only when encryptType is `KMS`.
+     * The key id or alias name of Alibaba Cloud Kms. It is required and valid only when `encryptType` is `KMS`.
      */
     kmsKeyId?: pulumi.Input<string | undefined>;
     /**
@@ -274,7 +278,9 @@ export interface VaultArgs {
     /**
      * The type of Vault. Valid values:
      * - `STANDARD`: Standard backup vault.
-     * - `OTS_BACKUP`: Backup vault for Tablestore. **NOTE:** We recommend that you use `STANDARD`. The cloud backup product will upgrade the backup vault, and the `vaultType` will be changed from `OTS_BACKUP` to `STANDARD`.
+     * - `OTS_BACKUP`: Backup vault for Tablestore.
+     *
+     * > **NOTE:** We recommend that you use `STANDARD`. The cloud backup product will upgrade the backup vault, and the `vaultType` will be changed from `OTS_BACKUP` to `STANDARD`.
      */
     vaultType?: pulumi.Input<string | undefined>;
     /**

@@ -20,7 +20,7 @@ import javax.annotation.Nullable;
  * 
  * For information about DAS Switch Das Pro and how to use it, see [What is Switch Das Pro](https://www.alibabacloud.com/help/en/database-autonomy-service/latest/enabledaspro).
  * 
- * &gt; **NOTE:** Deprecated since v1.249.0.
+ * &gt; **DEPRECATED:** Deprecated since v1.249.0.
  * 
  * &gt; **DEPRECATED:**  This resource has been deprecated from version `1.249.0`.
  * 
@@ -150,14 +150,14 @@ public class SwitchDasPro extends com.pulumi.resources.CustomResource {
         return this.sqlRetention;
     }
     /**
-     * Whether the database instance has DAS professional.
+     * (Bool) Whether the database instance has DAS professional.
      * 
      */
     @Export(name="status", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> status;
 
     /**
-     * @return Whether the database instance has DAS professional.
+     * @return (Bool) Whether the database instance has DAS professional.
      * 
      */
     public Output<Boolean> status() {

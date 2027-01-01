@@ -10,11 +10,11 @@ using Pulumi.Serialization;
 namespace Pulumi.AliCloud.DatabaseFilesystem
 {
     /// <summary>
-    /// &gt; **NOTE:** This resource has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS](https://help.aliyun.com/en/dbfs/).
+    /// &gt; **DEPRECATED:** This resource has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS API documentation](https://next.api.alibabacloud.com/product/DBFS).
     /// 
     /// Provides a Database File System (DBFS) Instance Attachment resource.
     /// 
-    /// For information about Database File System (DBFS) Instance Attachment and how to use it, see [What is Snapshot](https://help.aliyun.com/zh/dbfs/developer-reference/api-dbfs-2020-04-18-attachdbfs).
+    /// For information about Database File System (DBFS) Instance Attachment and how to use it, see [AttachDbfs API](https://next.api.alibabacloud.com/document/DBFS/2020-04-18/AttachDbfs).
     /// 
     /// &gt; **NOTE:** Available since v1.156.0.
     /// 
@@ -115,7 +115,7 @@ namespace Pulumi.AliCloud.DatabaseFilesystem
         public Output<string> InstanceId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of Instance Attachment.
+        /// (String) The status of Instance Attachment.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -199,7 +199,7 @@ namespace Pulumi.AliCloud.DatabaseFilesystem
         public Input<string>? InstanceId { get; set; }
 
         /// <summary>
-        /// The status of Instance Attachment.
+        /// (String) The status of Instance Attachment.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

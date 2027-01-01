@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.SecurityCenter.Outputs
     public sealed class GetGroupsGroupResult
     {
         /// <summary>
-        /// GroupFlag, '0' mean default group(created by system), '1' means customer defined group.
+        /// (Int) GroupFlag, '0' mean default group(created by system), '1' means customer defined group.
         /// </summary>
         public readonly int GroupFlag;
         /// <summary>
-        /// The ID of Group.
+        /// (String) The ID of Group.
         /// </summary>
         public readonly string GroupId;
         /// <summary>
-        /// The name of Group.
+        /// (String) The name of Group.
         /// </summary>
         public readonly string GroupName;
         /// <summary>
-        /// The ID of the Group(same as the group_id).
+        /// (String) The ID of the Group(same as the `GroupId`).
         /// </summary>
         public readonly string Id;
 

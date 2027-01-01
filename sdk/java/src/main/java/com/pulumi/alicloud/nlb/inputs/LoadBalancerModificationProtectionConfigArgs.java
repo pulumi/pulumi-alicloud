@@ -16,14 +16,14 @@ public final class LoadBalancerModificationProtectionConfigArgs extends com.pulu
     public static final LoadBalancerModificationProtectionConfigArgs Empty = new LoadBalancerModificationProtectionConfigArgs();
 
     /**
-     * Opening time of the configuration read-only mode.
+     * (String) Opening time of the configuration read-only mode.
      * 
      */
     @Import(name="enabledTime")
     private @Nullable Output<String> enabledTime;
 
     /**
-     * @return Opening time of the configuration read-only mode.
+     * @return (String) Opening time of the configuration read-only mode.
      * 
      */
     public Optional<Output<String>> enabledTime() {
@@ -99,7 +99,7 @@ public final class LoadBalancerModificationProtectionConfigArgs extends com.pulu
         }
 
         /**
-         * @param enabledTime Opening time of the configuration read-only mode.
+         * @param enabledTime (String) Opening time of the configuration read-only mode.
          * 
          * @return builder
          * 
@@ -110,7 +110,7 @@ public final class LoadBalancerModificationProtectionConfigArgs extends com.pulu
         }
 
         /**
-         * @param enabledTime Opening time of the configuration read-only mode.
+         * @param enabledTime (String) Opening time of the configuration read-only mode.
          * 
          * @return builder
          * 

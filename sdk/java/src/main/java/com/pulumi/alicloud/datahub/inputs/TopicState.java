@@ -18,7 +18,7 @@ public final class TopicState extends com.pulumi.resources.ResourceArgs {
     public static final TopicState Empty = new TopicState();
 
     /**
-     * Comment of the datahub topic. It cannot be longer than 255 characters.
+     * Comment of the datahub topic. It cannot be longer than 255 characters. Default Value: `topic added by terraform`.
      * 
      * **Notes:** Currently `lifeCycle` can not be modified and it will be supported in the next future.
      * 
@@ -27,7 +27,7 @@ public final class TopicState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> comment;
 
     /**
-     * @return Comment of the datahub topic. It cannot be longer than 255 characters.
+     * @return Comment of the datahub topic. It cannot be longer than 255 characters. Default Value: `topic added by terraform`.
      * 
      * **Notes:** Currently `lifeCycle` can not be modified and it will be supported in the next future.
      * 
@@ -37,14 +37,14 @@ public final class TopicState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Create time of the datahub topic. It is a human-readable string rather than 64-bits UTC.
+     * (String) Create time of the datahub topic. It is a human-readable string rather than 64-bits UTC.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return Create time of the datahub topic. It is a human-readable string rather than 64-bits UTC.
+     * @return (String) Create time of the datahub topic. It is a human-readable string rather than 64-bits UTC.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -52,14 +52,14 @@ public final class TopicState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Last modify time of the datahub topic. It is the same as *create_time* at the beginning. It is also a human-readable string rather than 64-bits UTC.
+     * (String) Last modify time of the datahub topic. It is the same as `createTime` at the beginning. It is also a human-readable string rather than 64-bits UTC.
      * 
      */
     @Import(name="lastModifyTime")
     private @Nullable Output<String> lastModifyTime;
 
     /**
-     * @return Last modify time of the datahub topic. It is the same as *create_time* at the beginning. It is also a human-readable string rather than 64-bits UTC.
+     * @return (String) Last modify time of the datahub topic. It is the same as `createTime` at the beginning. It is also a human-readable string rather than 64-bits UTC.
      * 
      */
     public Optional<Output<String>> lastModifyTime() {
@@ -137,14 +137,14 @@ public final class TopicState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The type of this topic. Its value must be one of {BLOB, TUPLE}. For BLOB topic, data will be organized as binary and encoded by BASE64. For TUPLE topic, data has fixed schema. The default value is &#34;TUPLE&#34; with a schema {STRING}.
+     * The type of this topic. Its value must be one of {BLOB, TUPLE}. For BLOB topic, data will be organized as binary and encoded by BASE64. For TUPLE topic, data has fixed schema. The default value is &#34;TUPLE&#34; with a schema {STRING}. Valid values: `TUPLE`, `BLOB`.
      * 
      */
     @Import(name="recordType")
     private @Nullable Output<String> recordType;
 
     /**
-     * @return The type of this topic. Its value must be one of {BLOB, TUPLE}. For BLOB topic, data will be organized as binary and encoded by BASE64. For TUPLE topic, data has fixed schema. The default value is &#34;TUPLE&#34; with a schema {STRING}.
+     * @return The type of this topic. Its value must be one of {BLOB, TUPLE}. For BLOB topic, data will be organized as binary and encoded by BASE64. For TUPLE topic, data has fixed schema. The default value is &#34;TUPLE&#34; with a schema {STRING}. Valid values: `TUPLE`, `BLOB`.
      * 
      */
     public Optional<Output<String>> recordType() {
@@ -199,7 +199,7 @@ public final class TopicState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param comment Comment of the datahub topic. It cannot be longer than 255 characters.
+         * @param comment Comment of the datahub topic. It cannot be longer than 255 characters. Default Value: `topic added by terraform`.
          * 
          * **Notes:** Currently `lifeCycle` can not be modified and it will be supported in the next future.
          * 
@@ -212,7 +212,7 @@ public final class TopicState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param comment Comment of the datahub topic. It cannot be longer than 255 characters.
+         * @param comment Comment of the datahub topic. It cannot be longer than 255 characters. Default Value: `topic added by terraform`.
          * 
          * **Notes:** Currently `lifeCycle` can not be modified and it will be supported in the next future.
          * 
@@ -224,7 +224,7 @@ public final class TopicState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime Create time of the datahub topic. It is a human-readable string rather than 64-bits UTC.
+         * @param createTime (String) Create time of the datahub topic. It is a human-readable string rather than 64-bits UTC.
          * 
          * @return builder
          * 
@@ -235,7 +235,7 @@ public final class TopicState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime Create time of the datahub topic. It is a human-readable string rather than 64-bits UTC.
+         * @param createTime (String) Create time of the datahub topic. It is a human-readable string rather than 64-bits UTC.
          * 
          * @return builder
          * 
@@ -245,7 +245,7 @@ public final class TopicState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param lastModifyTime Last modify time of the datahub topic. It is the same as *create_time* at the beginning. It is also a human-readable string rather than 64-bits UTC.
+         * @param lastModifyTime (String) Last modify time of the datahub topic. It is the same as `createTime` at the beginning. It is also a human-readable string rather than 64-bits UTC.
          * 
          * @return builder
          * 
@@ -256,7 +256,7 @@ public final class TopicState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param lastModifyTime Last modify time of the datahub topic. It is the same as *create_time* at the beginning. It is also a human-readable string rather than 64-bits UTC.
+         * @param lastModifyTime (String) Last modify time of the datahub topic. It is the same as `createTime` at the beginning. It is also a human-readable string rather than 64-bits UTC.
          * 
          * @return builder
          * 
@@ -360,7 +360,7 @@ public final class TopicState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param recordType The type of this topic. Its value must be one of {BLOB, TUPLE}. For BLOB topic, data will be organized as binary and encoded by BASE64. For TUPLE topic, data has fixed schema. The default value is &#34;TUPLE&#34; with a schema {STRING}.
+         * @param recordType The type of this topic. Its value must be one of {BLOB, TUPLE}. For BLOB topic, data will be organized as binary and encoded by BASE64. For TUPLE topic, data has fixed schema. The default value is &#34;TUPLE&#34; with a schema {STRING}. Valid values: `TUPLE`, `BLOB`.
          * 
          * @return builder
          * 
@@ -371,7 +371,7 @@ public final class TopicState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param recordType The type of this topic. Its value must be one of {BLOB, TUPLE}. For BLOB topic, data will be organized as binary and encoded by BASE64. For TUPLE topic, data has fixed schema. The default value is &#34;TUPLE&#34; with a schema {STRING}.
+         * @param recordType The type of this topic. Its value must be one of {BLOB, TUPLE}. For BLOB topic, data will be organized as binary and encoded by BASE64. For TUPLE topic, data has fixed schema. The default value is &#34;TUPLE&#34; with a schema {STRING}. Valid values: `TUPLE`, `BLOB`.
          * 
          * @return builder
          * 

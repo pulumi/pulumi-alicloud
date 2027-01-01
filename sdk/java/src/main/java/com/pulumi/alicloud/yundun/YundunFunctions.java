@@ -39,24 +39,304 @@ public final class YundunFunctions {
     public static CompletableFuture<GetBastionHostInstancesResult> getBastionHostInstancesPlain(GetBastionHostInstancesPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("alicloud:yundun/getBastionHostInstances:getBastionHostInstances", TypeShape.of(GetBastionHostInstancesResult.class), args, Utilities.withVersion(options));
     }
+    /**
+     * This data source provides a list of cloud DBAudit instances in an Alibaba Cloud account according to the specified filters.
+     * 
+     * &gt; **NOTE:** Available since v1.62.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.yundun.YundunFunctions;
+     * import com.pulumi.alicloud.yundun.inputs.GetDBAuditInstanceArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var instance = YundunFunctions.getDBAuditInstance(GetDBAuditInstanceArgs.builder()
+     *             .descriptionRegex("^dbaudit")
+     *             .build());
+     * 
+     *         ctx.export("instance", instanceAlicloudYundunDbauditInstance.stream().map(element -> element.get("id")).collect(toList()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
     public static Output<GetDBAuditInstanceResult> getDBAuditInstance() {
         return getDBAuditInstance(GetDBAuditInstanceArgs.Empty, InvokeOptions.Empty);
     }
+    /**
+     * This data source provides a list of cloud DBAudit instances in an Alibaba Cloud account according to the specified filters.
+     * 
+     * &gt; **NOTE:** Available since v1.62.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.yundun.YundunFunctions;
+     * import com.pulumi.alicloud.yundun.inputs.GetDBAuditInstanceArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var instance = YundunFunctions.getDBAuditInstance(GetDBAuditInstanceArgs.builder()
+     *             .descriptionRegex("^dbaudit")
+     *             .build());
+     * 
+     *         ctx.export("instance", instanceAlicloudYundunDbauditInstance.stream().map(element -> element.get("id")).collect(toList()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
     public static CompletableFuture<GetDBAuditInstanceResult> getDBAuditInstancePlain() {
         return getDBAuditInstancePlain(GetDBAuditInstancePlainArgs.Empty, InvokeOptions.Empty);
     }
+    /**
+     * This data source provides a list of cloud DBAudit instances in an Alibaba Cloud account according to the specified filters.
+     * 
+     * &gt; **NOTE:** Available since v1.62.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.yundun.YundunFunctions;
+     * import com.pulumi.alicloud.yundun.inputs.GetDBAuditInstanceArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var instance = YundunFunctions.getDBAuditInstance(GetDBAuditInstanceArgs.builder()
+     *             .descriptionRegex("^dbaudit")
+     *             .build());
+     * 
+     *         ctx.export("instance", instanceAlicloudYundunDbauditInstance.stream().map(element -> element.get("id")).collect(toList()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
     public static Output<GetDBAuditInstanceResult> getDBAuditInstance(GetDBAuditInstanceArgs args) {
         return getDBAuditInstance(args, InvokeOptions.Empty);
     }
+    /**
+     * This data source provides a list of cloud DBAudit instances in an Alibaba Cloud account according to the specified filters.
+     * 
+     * &gt; **NOTE:** Available since v1.62.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.yundun.YundunFunctions;
+     * import com.pulumi.alicloud.yundun.inputs.GetDBAuditInstanceArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var instance = YundunFunctions.getDBAuditInstance(GetDBAuditInstanceArgs.builder()
+     *             .descriptionRegex("^dbaudit")
+     *             .build());
+     * 
+     *         ctx.export("instance", instanceAlicloudYundunDbauditInstance.stream().map(element -> element.get("id")).collect(toList()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
     public static CompletableFuture<GetDBAuditInstanceResult> getDBAuditInstancePlain(GetDBAuditInstancePlainArgs args) {
         return getDBAuditInstancePlain(args, InvokeOptions.Empty);
     }
+    /**
+     * This data source provides a list of cloud DBAudit instances in an Alibaba Cloud account according to the specified filters.
+     * 
+     * &gt; **NOTE:** Available since v1.62.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.yundun.YundunFunctions;
+     * import com.pulumi.alicloud.yundun.inputs.GetDBAuditInstanceArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var instance = YundunFunctions.getDBAuditInstance(GetDBAuditInstanceArgs.builder()
+     *             .descriptionRegex("^dbaudit")
+     *             .build());
+     * 
+     *         ctx.export("instance", instanceAlicloudYundunDbauditInstance.stream().map(element -> element.get("id")).collect(toList()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
     public static Output<GetDBAuditInstanceResult> getDBAuditInstance(GetDBAuditInstanceArgs args, InvokeOptions options) {
         return Deployment.getInstance().invoke("alicloud:yundun/getDBAuditInstance:getDBAuditInstance", TypeShape.of(GetDBAuditInstanceResult.class), args, Utilities.withVersion(options));
     }
+    /**
+     * This data source provides a list of cloud DBAudit instances in an Alibaba Cloud account according to the specified filters.
+     * 
+     * &gt; **NOTE:** Available since v1.62.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.yundun.YundunFunctions;
+     * import com.pulumi.alicloud.yundun.inputs.GetDBAuditInstanceArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var instance = YundunFunctions.getDBAuditInstance(GetDBAuditInstanceArgs.builder()
+     *             .descriptionRegex("^dbaudit")
+     *             .build());
+     * 
+     *         ctx.export("instance", instanceAlicloudYundunDbauditInstance.stream().map(element -> element.get("id")).collect(toList()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
     public static Output<GetDBAuditInstanceResult> getDBAuditInstance(GetDBAuditInstanceArgs args, InvokeOutputOptions options) {
         return Deployment.getInstance().invoke("alicloud:yundun/getDBAuditInstance:getDBAuditInstance", TypeShape.of(GetDBAuditInstanceResult.class), args, Utilities.withVersion(options));
     }
+    /**
+     * This data source provides a list of cloud DBAudit instances in an Alibaba Cloud account according to the specified filters.
+     * 
+     * &gt; **NOTE:** Available since v1.62.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.yundun.YundunFunctions;
+     * import com.pulumi.alicloud.yundun.inputs.GetDBAuditInstanceArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var instance = YundunFunctions.getDBAuditInstance(GetDBAuditInstanceArgs.builder()
+     *             .descriptionRegex("^dbaudit")
+     *             .build());
+     * 
+     *         ctx.export("instance", instanceAlicloudYundunDbauditInstance.stream().map(element -> element.get("id")).collect(toList()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
     public static CompletableFuture<GetDBAuditInstanceResult> getDBAuditInstancePlain(GetDBAuditInstancePlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("alicloud:yundun/getDBAuditInstance:getDBAuditInstance", TypeShape.of(GetDBAuditInstanceResult.class), args, Utilities.withVersion(options));
     }

@@ -12,74 +12,74 @@ import java.util.Objects;
 @CustomType
 public final class GetAlertRulesV2RuleConditionConfigCompositeEscalationEscalation {
     /**
-     * @return Comparison Operator.
+     * @return (String) Comparison Operator.
      * 
      */
     private String comparisonOperator;
     /**
-     * @return Metric Name.
+     * @return (String) Metric Name.
      * 
      */
     private String metricName;
     /**
-     * @return Collection Period (Seconds).
+     * @return (Int) Collection Period (Seconds).
      * 
      */
     private Integer period;
     /**
-     * @return Precondition.
+     * @return (String) Precondition.
      * 
      */
     private String preCondition;
     /**
-     * @return Statistical Method.
+     * @return (String) Statistical Method.
      * 
      */
     private String statistics;
     /**
-     * @return Threshold.
+     * @return (Float, Available since 待发布) Child numeric threshold.
      * 
      */
     private String threshold;
 
     private GetAlertRulesV2RuleConditionConfigCompositeEscalationEscalation() {}
     /**
-     * @return Comparison Operator.
+     * @return (String) Comparison Operator.
      * 
      */
     public String comparisonOperator() {
         return this.comparisonOperator;
     }
     /**
-     * @return Metric Name.
+     * @return (String) Metric Name.
      * 
      */
     public String metricName() {
         return this.metricName;
     }
     /**
-     * @return Collection Period (Seconds).
+     * @return (Int) Collection Period (Seconds).
      * 
      */
     public Integer period() {
         return this.period;
     }
     /**
-     * @return Precondition.
+     * @return (String) Precondition.
      * 
      */
     public String preCondition() {
         return this.preCondition;
     }
     /**
-     * @return Statistical Method.
+     * @return (String) Statistical Method.
      * 
      */
     public String statistics() {
         return this.statistics;
     }
     /**
-     * @return Threshold.
+     * @return (Float, Available since 待发布) Child numeric threshold.
      * 
      */
     public String threshold() {

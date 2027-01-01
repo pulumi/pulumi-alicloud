@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.CS.Outputs
     public sealed class GetKubernetesNodePoolsNodepoolTeeConfigResult
     {
         /// <summary>
-        /// Specifies whether to enable confidential computing for the cluster.
+        /// (Bool) Specifies whether to enable confidential computing for the cluster.
         /// </summary>
         public readonly bool TeeEnable;
 

@@ -13,37 +13,37 @@ import java.util.Objects;
 @CustomType
 public final class GetAutoSnapshotPoliciesPolicy {
     /**
-     * @return The ID of the automatic snapshot policy.
+     * @return (String) The ID of the automatic snapshot policy.
      * 
      */
     private String autoSnapshotPolicyId;
     /**
-     * @return The name of the automatic snapshot policy.
+     * @return (String) The name of the automatic snapshot policy.
      * 
      */
     private String autoSnapshotPolicyName;
     /**
-     * @return The time when the automatic snapshot policy was created.
+     * @return (String) The time when the automatic snapshot policy was created.
      * 
      */
     private String createTime;
     /**
-     * @return The number of file systems to which the automatic snapshot policy applies.
+     * @return (Int) The number of file systems to which the automatic snapshot policy applies.
      * 
      */
     private Integer fileSystemNums;
     /**
-     * @return ID of the Auto Snapshot Policy.
+     * @return (String) ID of the Auto Snapshot Policy.
      * 
      */
     private String id;
     /**
-     * @return The day on which an auto snapshot was created.
+     * @return (List) The day on which an auto snapshot was created.
      * 
      */
     private List<String> repeatWeekdays;
     /**
-     * @return The number of days for which you want to retain auto snapshots.
+     * @return (Int) The number of days for which you want to retain auto snapshots.
      * 
      */
     private Integer retentionDays;
@@ -53,56 +53,56 @@ public final class GetAutoSnapshotPoliciesPolicy {
      */
     private String status;
     /**
-     * @return The point in time at which an auto snapshot was created. Unit: hours.
+     * @return (List) The point in time at which an auto snapshot was created. Unit: hours.
      * 
      */
     private List<String> timePoints;
 
     private GetAutoSnapshotPoliciesPolicy() {}
     /**
-     * @return The ID of the automatic snapshot policy.
+     * @return (String) The ID of the automatic snapshot policy.
      * 
      */
     public String autoSnapshotPolicyId() {
         return this.autoSnapshotPolicyId;
     }
     /**
-     * @return The name of the automatic snapshot policy.
+     * @return (String) The name of the automatic snapshot policy.
      * 
      */
     public String autoSnapshotPolicyName() {
         return this.autoSnapshotPolicyName;
     }
     /**
-     * @return The time when the automatic snapshot policy was created.
+     * @return (String) The time when the automatic snapshot policy was created.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The number of file systems to which the automatic snapshot policy applies.
+     * @return (Int) The number of file systems to which the automatic snapshot policy applies.
      * 
      */
     public Integer fileSystemNums() {
         return this.fileSystemNums;
     }
     /**
-     * @return ID of the Auto Snapshot Policy.
+     * @return (String) ID of the Auto Snapshot Policy.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The day on which an auto snapshot was created.
+     * @return (List) The day on which an auto snapshot was created.
      * 
      */
     public List<String> repeatWeekdays() {
         return this.repeatWeekdays;
     }
     /**
-     * @return The number of days for which you want to retain auto snapshots.
+     * @return (Int) The number of days for which you want to retain auto snapshots.
      * 
      */
     public Integer retentionDays() {
@@ -116,7 +116,7 @@ public final class GetAutoSnapshotPoliciesPolicy {
         return this.status;
     }
     /**
-     * @return The point in time at which an auto snapshot was created. Unit: hours.
+     * @return (List) The point in time at which an auto snapshot was created. Unit: hours.
      * 
      */
     public List<String> timePoints() {

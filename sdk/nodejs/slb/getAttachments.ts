@@ -9,6 +9,8 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the server load balancer attachments of the current Alibaba Cloud user.
  *
+ * > **NOTE:** Available since v1.15.0.
+ *
  * ## Example Usage
  *
  * ```typescript
@@ -60,12 +62,14 @@ export interface GetAttachmentsResult {
     readonly loadBalancerId: string;
     readonly outputFile?: string;
     /**
-     * A list of SLB attachments. Each element contains the following attributes:
+     * A list of SLB attachments.
      */
     readonly slbAttachments: outputs.slb.GetAttachmentsSlbAttachment[];
 }
 /**
  * This data source provides the server load balancer attachments of the current Alibaba Cloud user.
+ *
+ * > **NOTE:** Available since v1.15.0.
  *
  * ## Example Usage
  *

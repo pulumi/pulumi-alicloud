@@ -118,17 +118,19 @@ import (
 type AggregateCompliancePack struct {
 	pulumi.CustomResourceState
 
-	// The name of compliance package name. **NOTE:** From version 1.145.0, `aggregateCompliancePackName` can be modified.
+	// The name of compliance package name.
+	//
+	// > **NOTE:** From version 1.145.0, `aggregateCompliancePackName` can be modified.
 	AggregateCompliancePackName pulumi.StringOutput `pulumi:"aggregateCompliancePackName"`
-	// The ID of the compliance package.
+	// (String) The ID of the compliance package.
 	AggregatorCompliancePackId pulumi.StringOutput `pulumi:"aggregatorCompliancePackId"`
 	// The ID of aggregator.
 	AggregatorId pulumi.StringOutput `pulumi:"aggregatorId"`
 	// The Template ID of compliance package.
 	CompliancePackTemplateId pulumi.StringPtrOutput `pulumi:"compliancePackTemplateId"`
-	// A list of Config Rule IDs. See `configRuleIds` below.
+	// A list of Config Rule IDs. See `configRuleIds` below. This parameter conflicts with `configRules`.
 	ConfigRuleIds AggregateCompliancePackConfigRuleIdArrayOutput `pulumi:"configRuleIds"`
-	// A list of Config Rules. See `configRules` below. **NOTE:** Field `configRules` has been deprecated from provider version 1.141.0. New field `configRuleIds` instead.
+	// A list of Config Rules. See `configRules` below. Use `configRuleIds` instead. This parameter conflicts with `configRuleIds`.
 	//
 	// Deprecated: Field `configRules` has been deprecated from provider version 1.141.0. New field `configRuleIds` instead.
 	ConfigRules AggregateCompliancePackConfigRuleArrayOutput `pulumi:"configRules"`
@@ -136,7 +138,7 @@ type AggregateCompliancePack struct {
 	Description pulumi.StringOutput `pulumi:"description"`
 	// The Risk Level. Valid values:
 	RiskLevel pulumi.IntOutput `pulumi:"riskLevel"`
-	// The status of the Aggregate Compliance Pack.
+	// (String) The status of the Aggregate Compliance Pack.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -182,17 +184,19 @@ func GetAggregateCompliancePack(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering AggregateCompliancePack resources.
 type aggregateCompliancePackState struct {
-	// The name of compliance package name. **NOTE:** From version 1.145.0, `aggregateCompliancePackName` can be modified.
+	// The name of compliance package name.
+	//
+	// > **NOTE:** From version 1.145.0, `aggregateCompliancePackName` can be modified.
 	AggregateCompliancePackName *string `pulumi:"aggregateCompliancePackName"`
-	// The ID of the compliance package.
+	// (String) The ID of the compliance package.
 	AggregatorCompliancePackId *string `pulumi:"aggregatorCompliancePackId"`
 	// The ID of aggregator.
 	AggregatorId *string `pulumi:"aggregatorId"`
 	// The Template ID of compliance package.
 	CompliancePackTemplateId *string `pulumi:"compliancePackTemplateId"`
-	// A list of Config Rule IDs. See `configRuleIds` below.
+	// A list of Config Rule IDs. See `configRuleIds` below. This parameter conflicts with `configRules`.
 	ConfigRuleIds []AggregateCompliancePackConfigRuleId `pulumi:"configRuleIds"`
-	// A list of Config Rules. See `configRules` below. **NOTE:** Field `configRules` has been deprecated from provider version 1.141.0. New field `configRuleIds` instead.
+	// A list of Config Rules. See `configRules` below. Use `configRuleIds` instead. This parameter conflicts with `configRuleIds`.
 	//
 	// Deprecated: Field `configRules` has been deprecated from provider version 1.141.0. New field `configRuleIds` instead.
 	ConfigRules []AggregateCompliancePackConfigRule `pulumi:"configRules"`
@@ -200,22 +204,24 @@ type aggregateCompliancePackState struct {
 	Description *string `pulumi:"description"`
 	// The Risk Level. Valid values:
 	RiskLevel *int `pulumi:"riskLevel"`
-	// The status of the Aggregate Compliance Pack.
+	// (String) The status of the Aggregate Compliance Pack.
 	Status *string `pulumi:"status"`
 }
 
 type AggregateCompliancePackState struct {
-	// The name of compliance package name. **NOTE:** From version 1.145.0, `aggregateCompliancePackName` can be modified.
+	// The name of compliance package name.
+	//
+	// > **NOTE:** From version 1.145.0, `aggregateCompliancePackName` can be modified.
 	AggregateCompliancePackName pulumi.StringPtrInput
-	// The ID of the compliance package.
+	// (String) The ID of the compliance package.
 	AggregatorCompliancePackId pulumi.StringPtrInput
 	// The ID of aggregator.
 	AggregatorId pulumi.StringPtrInput
 	// The Template ID of compliance package.
 	CompliancePackTemplateId pulumi.StringPtrInput
-	// A list of Config Rule IDs. See `configRuleIds` below.
+	// A list of Config Rule IDs. See `configRuleIds` below. This parameter conflicts with `configRules`.
 	ConfigRuleIds AggregateCompliancePackConfigRuleIdArrayInput
-	// A list of Config Rules. See `configRules` below. **NOTE:** Field `configRules` has been deprecated from provider version 1.141.0. New field `configRuleIds` instead.
+	// A list of Config Rules. See `configRules` below. Use `configRuleIds` instead. This parameter conflicts with `configRuleIds`.
 	//
 	// Deprecated: Field `configRules` has been deprecated from provider version 1.141.0. New field `configRuleIds` instead.
 	ConfigRules AggregateCompliancePackConfigRuleArrayInput
@@ -223,7 +229,7 @@ type AggregateCompliancePackState struct {
 	Description pulumi.StringPtrInput
 	// The Risk Level. Valid values:
 	RiskLevel pulumi.IntPtrInput
-	// The status of the Aggregate Compliance Pack.
+	// (String) The status of the Aggregate Compliance Pack.
 	Status pulumi.StringPtrInput
 }
 
@@ -238,15 +244,17 @@ func AggregateCompliancePackExists(ctx *pulumi.Context,
 }
 
 type aggregateCompliancePackArgs struct {
-	// The name of compliance package name. **NOTE:** From version 1.145.0, `aggregateCompliancePackName` can be modified.
+	// The name of compliance package name.
+	//
+	// > **NOTE:** From version 1.145.0, `aggregateCompliancePackName` can be modified.
 	AggregateCompliancePackName string `pulumi:"aggregateCompliancePackName"`
 	// The ID of aggregator.
 	AggregatorId string `pulumi:"aggregatorId"`
 	// The Template ID of compliance package.
 	CompliancePackTemplateId *string `pulumi:"compliancePackTemplateId"`
-	// A list of Config Rule IDs. See `configRuleIds` below.
+	// A list of Config Rule IDs. See `configRuleIds` below. This parameter conflicts with `configRules`.
 	ConfigRuleIds []AggregateCompliancePackConfigRuleId `pulumi:"configRuleIds"`
-	// A list of Config Rules. See `configRules` below. **NOTE:** Field `configRules` has been deprecated from provider version 1.141.0. New field `configRuleIds` instead.
+	// A list of Config Rules. See `configRules` below. Use `configRuleIds` instead. This parameter conflicts with `configRuleIds`.
 	//
 	// Deprecated: Field `configRules` has been deprecated from provider version 1.141.0. New field `configRuleIds` instead.
 	ConfigRules []AggregateCompliancePackConfigRule `pulumi:"configRules"`
@@ -258,15 +266,17 @@ type aggregateCompliancePackArgs struct {
 
 // The set of arguments for constructing a AggregateCompliancePack resource.
 type AggregateCompliancePackArgs struct {
-	// The name of compliance package name. **NOTE:** From version 1.145.0, `aggregateCompliancePackName` can be modified.
+	// The name of compliance package name.
+	//
+	// > **NOTE:** From version 1.145.0, `aggregateCompliancePackName` can be modified.
 	AggregateCompliancePackName pulumi.StringInput
 	// The ID of aggregator.
 	AggregatorId pulumi.StringInput
 	// The Template ID of compliance package.
 	CompliancePackTemplateId pulumi.StringPtrInput
-	// A list of Config Rule IDs. See `configRuleIds` below.
+	// A list of Config Rule IDs. See `configRuleIds` below. This parameter conflicts with `configRules`.
 	ConfigRuleIds AggregateCompliancePackConfigRuleIdArrayInput
-	// A list of Config Rules. See `configRules` below. **NOTE:** Field `configRules` has been deprecated from provider version 1.141.0. New field `configRuleIds` instead.
+	// A list of Config Rules. See `configRules` below. Use `configRuleIds` instead. This parameter conflicts with `configRuleIds`.
 	//
 	// Deprecated: Field `configRules` has been deprecated from provider version 1.141.0. New field `configRuleIds` instead.
 	ConfigRules AggregateCompliancePackConfigRuleArrayInput
@@ -363,12 +373,14 @@ func (o AggregateCompliancePackOutput) ToAggregateCompliancePackOutputWithContex
 	return o
 }
 
-// The name of compliance package name. **NOTE:** From version 1.145.0, `aggregateCompliancePackName` can be modified.
+// The name of compliance package name.
+//
+// > **NOTE:** From version 1.145.0, `aggregateCompliancePackName` can be modified.
 func (o AggregateCompliancePackOutput) AggregateCompliancePackName() pulumi.StringOutput {
 	return o.ApplyT(func(v *AggregateCompliancePack) pulumi.StringOutput { return v.AggregateCompliancePackName }).(pulumi.StringOutput)
 }
 
-// The ID of the compliance package.
+// (String) The ID of the compliance package.
 func (o AggregateCompliancePackOutput) AggregatorCompliancePackId() pulumi.StringOutput {
 	return o.ApplyT(func(v *AggregateCompliancePack) pulumi.StringOutput { return v.AggregatorCompliancePackId }).(pulumi.StringOutput)
 }
@@ -383,14 +395,14 @@ func (o AggregateCompliancePackOutput) CompliancePackTemplateId() pulumi.StringP
 	return o.ApplyT(func(v *AggregateCompliancePack) pulumi.StringPtrOutput { return v.CompliancePackTemplateId }).(pulumi.StringPtrOutput)
 }
 
-// A list of Config Rule IDs. See `configRuleIds` below.
+// A list of Config Rule IDs. See `configRuleIds` below. This parameter conflicts with `configRules`.
 func (o AggregateCompliancePackOutput) ConfigRuleIds() AggregateCompliancePackConfigRuleIdArrayOutput {
 	return o.ApplyT(func(v *AggregateCompliancePack) AggregateCompliancePackConfigRuleIdArrayOutput {
 		return v.ConfigRuleIds
 	}).(AggregateCompliancePackConfigRuleIdArrayOutput)
 }
 
-// A list of Config Rules. See `configRules` below. **NOTE:** Field `configRules` has been deprecated from provider version 1.141.0. New field `configRuleIds` instead.
+// A list of Config Rules. See `configRules` below. Use `configRuleIds` instead. This parameter conflicts with `configRuleIds`.
 //
 // Deprecated: Field `configRules` has been deprecated from provider version 1.141.0. New field `configRuleIds` instead.
 func (o AggregateCompliancePackOutput) ConfigRules() AggregateCompliancePackConfigRuleArrayOutput {
@@ -407,7 +419,7 @@ func (o AggregateCompliancePackOutput) RiskLevel() pulumi.IntOutput {
 	return o.ApplyT(func(v *AggregateCompliancePack) pulumi.IntOutput { return v.RiskLevel }).(pulumi.IntOutput)
 }
 
-// The status of the Aggregate Compliance Pack.
+// (String) The status of the Aggregate Compliance Pack.
 func (o AggregateCompliancePackOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *AggregateCompliancePack) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

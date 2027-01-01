@@ -132,21 +132,21 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:cs/serverlessKubernetes:ServerlessKubernetes")
 public class ServerlessKubernetes extends com.pulumi.resources.CustomResource {
     /**
-     * You can specific network plugin, log component, ingress component and so on. See `addons` below. Only works for **Create** Operation, use resource csKubernetesAddon to manage addons if cluster is created. **Note: The parameter is immutable after resource creation.**
+     * You can specific network plugin, log component, ingress component and so on. See `addons` below. Only works for **Create** Operation, use resource `csKubernetesAddon` to manage addons if cluster is created. **Note: The parameter is immutable after resource creation.**
      * 
      */
     @Export(name="addons", refs={List.class,ServerlessKubernetesAddon.class}, tree="[0,1]")
     private Output</* @Nullable */ List<ServerlessKubernetesAddon>> addons;
 
     /**
-     * @return You can specific network plugin, log component, ingress component and so on. See `addons` below. Only works for **Create** Operation, use resource csKubernetesAddon to manage addons if cluster is created. **Note: The parameter is immutable after resource creation.**
+     * @return You can specific network plugin, log component, ingress component and so on. See `addons` below. Only works for **Create** Operation, use resource `csKubernetesAddon` to manage addons if cluster is created. **Note: The parameter is immutable after resource creation.**
      * 
      */
     public Output<Optional<List<ServerlessKubernetesAddon>>> addons() {
         return Codegen.optional(this.addons);
     }
     /**
-     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
+     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the `certificate_authority.client_cert` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
      * 
      * @deprecated Field &#39;client_cert&#39; has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource &#39;alicloud_cs_cluster_credential&#39; is recommended to manage cluster&#39;s kubeconfig, you can also save the &#39;certificate_authority.client_cert&#39; attribute content of new DataSource &#39;alicloud_cs_cluster_credential&#39; to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
      * 
@@ -156,14 +156,14 @@ public class ServerlessKubernetes extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ String> clientCert;
 
     /**
-     * @return From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
+     * @return From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the `certificate_authority.client_cert` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
      * 
      */
     public Output<Optional<String>> clientCert() {
         return Codegen.optional(this.clientCert);
     }
     /**
-     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
+     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the `certificate_authority.client_key` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
      * 
      * @deprecated Field &#39;client_key&#39; has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource &#39;alicloud_cs_cluster_credential&#39; is recommended to manage cluster&#39;s kubeconfig, you can also save the &#39;certificate_authority.client_key&#39; attribute content of new DataSource &#39;alicloud_cs_cluster_credential&#39; to an appropriate path(like ~/.kube/client-key.pem) for replace it.
      * 
@@ -173,14 +173,14 @@ public class ServerlessKubernetes extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ String> clientKey;
 
     /**
-     * @return From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
+     * @return From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the `certificate_authority.client_key` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
      * 
      */
     public Output<Optional<String>> clientKey() {
         return Codegen.optional(this.clientKey);
     }
     /**
-     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the certificate_authority.cluster_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
+     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the `certificate_authority.cluster_cert` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
      * 
      * @deprecated Field &#39;cluster_ca_cert&#39; has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource &#39;alicloud_cs_cluster_credential&#39; is recommended to manage cluster&#39;s kubeconfig, you can also save the &#39;certificate_authority.cluster_cert&#39; attribute content of new DataSource &#39;alicloud_cs_cluster_credential&#39; to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
      * 
@@ -190,7 +190,7 @@ public class ServerlessKubernetes extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ String> clusterCaCert;
 
     /**
-     * @return From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the certificate_authority.cluster_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
+     * @return From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the `certificate_authority.cluster_cert` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
      * 
      */
     public Output<Optional<String>> clusterCaCert() {
@@ -198,8 +198,8 @@ public class ServerlessKubernetes extends com.pulumi.resources.CustomResource {
     }
     /**
      * The cluster specifications of serverless kubernetes cluster, which can be empty. Valid values:
-     * - ack.standard: Standard serverless clusters.
-     * - ack.pro.small: Professional serverless clusters.
+     * - `ack.standard`: Standard serverless clusters.
+     * - `ack.pro.small`: Professional serverless clusters.
      * 
      */
     @Export(name="clusterSpec", refs={String.class}, tree="[0]")
@@ -207,8 +207,8 @@ public class ServerlessKubernetes extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The cluster specifications of serverless kubernetes cluster, which can be empty. Valid values:
-     * - ack.standard: Standard serverless clusters.
-     * - ack.pro.small: Professional serverless clusters.
+     * - `ack.standard`: Standard serverless clusters.
+     * - `ack.pro.small`: Professional serverless clusters.
      * 
      */
     public Output<String> clusterSpec() {
@@ -216,6 +216,7 @@ public class ServerlessKubernetes extends com.pulumi.resources.CustomResource {
     }
     /**
      * Customize the certificate SAN, multiple IP or domain names are separated by English commas (,).
+     * 
      * &gt; **NOTE:** Make sure you have specified all certificate SANs before updating. Updating this field will lead APIServer to restart.
      * 
      */
@@ -224,6 +225,7 @@ public class ServerlessKubernetes extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Customize the certificate SAN, multiple IP or domain names are separated by English commas (,).
+     * 
      * &gt; **NOTE:** Make sure you have specified all certificate SANs before updating. Updating this field will lead APIServer to restart.
      * 
      */
@@ -245,18 +247,14 @@ public class ServerlessKubernetes extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.deleteOptions);
     }
     /**
-     * Whether enable the deletion protection or not.
-     * - true: Enable deletion protection.
-     * - false: Disable deletion protection.
+     * Whether enable the deletion protection or not. Default Value: `false`.
      * 
      */
     @Export(name="deletionProtection", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> deletionProtection;
 
     /**
-     * @return Whether enable the deletion protection or not.
-     * - true: Enable deletion protection.
-     * - false: Disable deletion protection.
+     * @return Whether enable the deletion protection or not. Default Value: `false`.
      * 
      */
     public Output<Optional<Boolean>> deletionProtection() {
@@ -264,7 +262,8 @@ public class ServerlessKubernetes extends com.pulumi.resources.CustomResource {
     }
     /**
      * Whether to disable encryption for Kubernetes Secrets. Default value is `false`. Set to `true` to disable encryption.
-     * &gt; **Note:** When enabling encryption, you must explicitly set `disableEncryption = false` along with `encryptionProviderKey`. When disabling encryption, you only need to set `disableEncryption = true`, and the `encryptionProviderKey` will be ignored.
+     * 
+     * &gt; **NOTE:** When enabling encryption, you must explicitly set `disableEncryption = false` along with `encryptionProviderKey`. When disabling encryption, you only need to set `disableEncryption = true`, and the `encryptionProviderKey` will be ignored.
      * 
      */
     @Export(name="disableEncryption", refs={Boolean.class}, tree="[0]")
@@ -272,7 +271,8 @@ public class ServerlessKubernetes extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Whether to disable encryption for Kubernetes Secrets. Default value is `false`. Set to `true` to disable encryption.
-     * &gt; **Note:** When enabling encryption, you must explicitly set `disableEncryption = false` along with `encryptionProviderKey`. When disabling encryption, you only need to set `disableEncryption = true`, and the `encryptionProviderKey` will be ignored.
+     * 
+     * &gt; **NOTE:** When enabling encryption, you must explicitly set `disableEncryption = false` along with `encryptionProviderKey`. When disabling encryption, you only need to set `disableEncryption = true`, and the `encryptionProviderKey` will be ignored.
      * 
      */
     public Output<Boolean> disableEncryption() {
@@ -294,7 +294,8 @@ public class ServerlessKubernetes extends com.pulumi.resources.CustomResource {
     }
     /**
      * The ID of the Key Management Service (KMS) key that is used to encrypt Kubernetes Secrets.
-     * &gt; **Note:** To enable encryption, you must specify both `encryptionProviderKey` and `disableEncryption = false`. When `disableEncryption` is set to `true`, changes to `encryptionProviderKey` will be ignored.
+     * 
+     * &gt; **NOTE:** To enable encryption, you must specify both `encryptionProviderKey` and `disableEncryption = false`. When `disableEncryption` is set to `true`, changes to `encryptionProviderKey` will be ignored.
      * 
      */
     @Export(name="encryptionProviderKey", refs={String.class}, tree="[0]")
@@ -302,28 +303,29 @@ public class ServerlessKubernetes extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The ID of the Key Management Service (KMS) key that is used to encrypt Kubernetes Secrets.
-     * &gt; **Note:** To enable encryption, you must specify both `encryptionProviderKey` and `disableEncryption = false`. When `disableEncryption` is set to `true`, changes to `encryptionProviderKey` will be ignored.
+     * 
+     * &gt; **NOTE:** To enable encryption, you must specify both `encryptionProviderKey` and `disableEncryption = false`. When `disableEncryption` is set to `true`, changes to `encryptionProviderKey` will be ignored.
      * 
      */
     public Output<Optional<String>> encryptionProviderKey() {
         return Codegen.optional(this.encryptionProviderKey);
     }
     /**
-     * Whether to create internet eip for API Server. Default to false. Only works for **Create** Operation.
+     * Whether to create internet eip for API Server. Default to `false`. Only works for **Create** Operation.
      * 
      */
     @Export(name="endpointPublicAccessEnabled", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> endpointPublicAccessEnabled;
 
     /**
-     * @return Whether to create internet eip for API Server. Default to false. Only works for **Create** Operation.
+     * @return Whether to create internet eip for API Server. Default to `false`. Only works for **Create** Operation.
      * 
      */
     public Output<Optional<Boolean>> endpointPublicAccessEnabled() {
         return Codegen.optional(this.endpointPublicAccessEnabled);
     }
     /**
-     * The path of kube config, like ~/.kube/config. Please use the attribute outputFile of new DataSource `alicloud.cs.getClusterCredential` to replace it.
+     * The path of kube config, like ~/.kube/config. Please use the attribute `outputFile` of new DataSource `alicloud.cs.getClusterCredential` to replace it.
      * 
      * @deprecated Field &#39;kube_config&#39; has been deprecated from provider version 1.187.0. Please use the attribute &#39;output_file&#39; of new DataSource &#39;alicloud_cs_cluster_credential&#39; to replace it.
      * 
@@ -333,14 +335,14 @@ public class ServerlessKubernetes extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ String> kubeConfig;
 
     /**
-     * @return The path of kube config, like ~/.kube/config. Please use the attribute outputFile of new DataSource `alicloud.cs.getClusterCredential` to replace it.
+     * @return The path of kube config, like ~/.kube/config. Please use the attribute `outputFile` of new DataSource `alicloud.cs.getClusterCredential` to replace it.
      * 
      */
     public Output<Optional<String>> kubeConfig() {
         return Codegen.optional(this.kubeConfig);
     }
     /**
-     * The cluster api server load balance instance specification, default `slb.s2.small`. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation.
+     * The cluster api server load balance instance specification, default `slb.s2.small`. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation. Valid values: `slb.s1.small`, `slb.s2.small`, `slb.s2.medium`, `slb.s3.small`, `slb.s3.medium`, `slb.s3.large`.
      * 
      * @deprecated Field &#39;load_balancer_spec&#39; has been deprecated from provider version 1.229.1. The load balancer has been changed to PayByCLCU so that the spec is no need anymore.
      * 
@@ -350,14 +352,14 @@ public class ServerlessKubernetes extends com.pulumi.resources.CustomResource {
     private Output<String> loadBalancerSpec;
 
     /**
-     * @return The cluster api server load balance instance specification, default `slb.s2.small`. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation.
+     * @return The cluster api server load balance instance specification, default `slb.s2.small`. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation. Valid values: `slb.s1.small`, `slb.s2.small`, `slb.s2.medium`, `slb.s3.small`, `slb.s3.medium`, `slb.s3.large`.
      * 
      */
     public Output<String> loadBalancerSpec() {
         return this.loadBalancerSpec;
     }
     /**
-     * Enable log service, Valid value `SLS`. Only works for **Create** Operation.
+     * Enable log service, Valid value `SLS`. Only works for **Create** Operation. Default Value: `SLS`.
      * 
      * @deprecated Field &#39;logging_type&#39; has been deprecated from provider version 1.229.1. Please use addons `alibaba-log-controller` to enable logging.
      * 
@@ -367,7 +369,7 @@ public class ServerlessKubernetes extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ String> loggingType;
 
     /**
-     * @return Enable log service, Valid value `SLS`. Only works for **Create** Operation.
+     * @return Enable log service, Valid value `SLS`. Only works for **Create** Operation. Default Value: `SLS`.
      * 
      */
     public Output<Optional<String>> loggingType() {
@@ -402,14 +404,14 @@ public class ServerlessKubernetes extends com.pulumi.resources.CustomResource {
         return this.name;
     }
     /**
-     * The kubernetes cluster name&#39;s prefix. It is conflict with `name`. If it is specified, terraform will using it to build the only cluster name. Default to &#34;Terraform-Creation&#34;.
+     * The kubernetes cluster name&#39;s prefix. It is conflict with `name`. If it is specified, terraform will using it to build the only cluster name. Default to `Terraform-Creation`.
      * 
      */
     @Export(name="namePrefix", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> namePrefix;
 
     /**
-     * @return The kubernetes cluster name&#39;s prefix. It is conflict with `name`. If it is specified, terraform will using it to build the only cluster name. Default to &#34;Terraform-Creation&#34;.
+     * @return The kubernetes cluster name&#39;s prefix. It is conflict with `name`. If it is specified, terraform will using it to build the only cluster name. Default to `Terraform-Creation`.
      * 
      */
     public Output<Optional<String>> namePrefix() {
@@ -432,7 +434,7 @@ public class ServerlessKubernetes extends com.pulumi.resources.CustomResource {
     /**
      * The cluster automatic operation policy. See `operationPolicy` below.
      * 
-     * *Removed params*
+     * The following arguments have been removed since v1.229.1: `vswitchId`, `createV2Cluster`, and `forceUpdate`. Use `vswitchIds` instead of `vswitchId`.
      * 
      */
     @Export(name="operationPolicy", refs={ServerlessKubernetesOperationPolicy.class}, tree="[0]")
@@ -441,14 +443,14 @@ public class ServerlessKubernetes extends com.pulumi.resources.CustomResource {
     /**
      * @return The cluster automatic operation policy. See `operationPolicy` below.
      * 
-     * *Removed params*
+     * The following arguments have been removed since v1.229.1: `vswitchId`, `createV2Cluster`, and `forceUpdate`. Use `vswitchIds` instead of `vswitchId`.
      * 
      */
     public Output<ServerlessKubernetesOperationPolicy> operationPolicy() {
         return this.operationPolicy;
     }
     /**
-     * Has been deprecated from provider version 1.123.1. `PrivateZone` is used as the enumeration value of `serviceDiscoveryTypes`.
+     * Has been deprecated from provider version 1.123.1. `PrivateZone` is used as the enumeration value of `serviceDiscoveryTypes`. This parameter conflicts with `serviceDiscoveryTypes`.
      * 
      * @deprecated Field &#39;private_zone&#39; has been deprecated from provider version 1.123.1. New field &#39;service_discovery_types&#39; replace it.
      * 
@@ -458,7 +460,7 @@ public class ServerlessKubernetes extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ Boolean> privateZone;
 
     /**
-     * @return Has been deprecated from provider version 1.123.1. `PrivateZone` is used as the enumeration value of `serviceDiscoveryTypes`.
+     * @return Has been deprecated from provider version 1.123.1. `PrivateZone` is used as the enumeration value of `serviceDiscoveryTypes`. This parameter conflicts with `serviceDiscoveryTypes`.
      * 
      */
     public Output<Optional<Boolean>> privateZone() {
@@ -535,14 +537,14 @@ public class ServerlessKubernetes extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.serviceCidr);
     }
     /**
-     * Service discovery type. Only works for **Create** Operation. If the value is empty, it means that service discovery is not enabled. Valid values are `CoreDNS` and `PrivateZone`.
+     * Service discovery type. Only works for **Create** Operation. If the value is empty, it means that service discovery is not enabled. Valid values are `CoreDNS` and `PrivateZone`. This parameter conflicts with `privateZone`.
      * 
      */
     @Export(name="serviceDiscoveryTypes", refs={List.class,String.class}, tree="[0,1]")
     private Output</* @Nullable */ List<String>> serviceDiscoveryTypes;
 
     /**
-     * @return Service discovery type. Only works for **Create** Operation. If the value is empty, it means that service discovery is not enabled. Valid values are `CoreDNS` and `PrivateZone`.
+     * @return Service discovery type. Only works for **Create** Operation. If the value is empty, it means that service discovery is not enabled. Valid values are `CoreDNS` and `PrivateZone`. This parameter conflicts with `privateZone`.
      * 
      */
     public Output<Optional<List<String>>> serviceDiscoveryTypes() {
@@ -594,56 +596,56 @@ public class ServerlessKubernetes extends com.pulumi.resources.CustomResource {
         return this.timeZone;
     }
     /**
-     * Desired Kubernetes version. If you do not specify a value, the latest available version at resource creation is used.  Do not specify if cluster auto upgrade is enabled, see clusterAutoUpgrade for more information.
+     * Desired Kubernetes version. If you do not specify a value, the latest available version at resource creation is used.  Do not specify if cluster auto upgrade is enabled, see `clusterAutoUpgrade` for more information.
      * 
      */
     @Export(name="version", refs={String.class}, tree="[0]")
     private Output<String> version;
 
     /**
-     * @return Desired Kubernetes version. If you do not specify a value, the latest available version at resource creation is used.  Do not specify if cluster auto upgrade is enabled, see clusterAutoUpgrade for more information.
+     * @return Desired Kubernetes version. If you do not specify a value, the latest available version at resource creation is used.  Do not specify if cluster auto upgrade is enabled, see `clusterAutoUpgrade` for more information.
      * 
      */
     public Output<String> version() {
         return this.version;
     }
     /**
-     * The vpc where new kubernetes cluster will be located. Specify one vpc&#39;s id, if it is not specified, a new VPC will be built.
+     * The vpc where new kubernetes cluster will be located. Specify one vpc&#39;s id, if it is not specified, a new VPC will be built. It conflicts with `zoneId`.
      * 
      */
     @Export(name="vpcId", refs={String.class}, tree="[0]")
     private Output<String> vpcId;
 
     /**
-     * @return The vpc where new kubernetes cluster will be located. Specify one vpc&#39;s id, if it is not specified, a new VPC will be built.
+     * @return The vpc where new kubernetes cluster will be located. Specify one vpc&#39;s id, if it is not specified, a new VPC will be built. It conflicts with `zoneId`.
      * 
      */
     public Output<String> vpcId() {
         return this.vpcId;
     }
     /**
-     * The vswitches where new kubernetes cluster will be located.
+     * The vswitches where new kubernetes cluster will be located. It conflicts with `zoneId`.
      * 
      */
     @Export(name="vswitchIds", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> vswitchIds;
 
     /**
-     * @return The vswitches where new kubernetes cluster will be located.
+     * @return The vswitches where new kubernetes cluster will be located. It conflicts with `zoneId`.
      * 
      */
     public Output<List<String>> vswitchIds() {
         return this.vswitchIds;
     }
     /**
-     * When creating a cluster using automatic VPC creation, you need to specify the zone where the VPC is located. Only works for **Create** Operation.
+     * When creating a cluster using automatic VPC creation, you need to specify the zone where the VPC is located. Only works for **Create** Operation. It conflicts with `vpcId` and `vswitchIds`.
      * 
      */
     @Export(name="zoneId", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> zoneId;
 
     /**
-     * @return When creating a cluster using automatic VPC creation, you need to specify the zone where the VPC is located. Only works for **Create** Operation.
+     * @return When creating a cluster using automatic VPC creation, you need to specify the zone where the VPC is located. Only works for **Create** Operation. It conflicts with `vpcId` and `vswitchIds`.
      * 
      */
     public Output<Optional<String>> zoneId() {

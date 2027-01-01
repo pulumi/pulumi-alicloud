@@ -104,7 +104,7 @@ class GetInstanceTypesResult:
     @pulumi.getter(name="cpuCoreCount")
     def cpu_core_count(self) -> Optional[_builtins.int]:
         """
-        Number of CPU cores.
+        (Int) Number of CPU cores.
         """
         return pulumi.get(self, "cpu_core_count")
 
@@ -112,7 +112,7 @@ class GetInstanceTypesResult:
     @pulumi.getter(name="eniAmount")
     def eni_amount(self) -> Optional[_builtins.int]:
         """
-        (Deprecated since v1.239.0) The maximum number of ENIs per instance. It sames as `eni_quantity`.
+        (Int) The maximum number of ENIs per instance. It sames as `eni_quantity`.
         """
         return pulumi.get(self, "eni_amount")
 
@@ -138,7 +138,7 @@ class GetInstanceTypesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of instance type IDs.
+        (List) A list of instance type IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -166,7 +166,7 @@ class GetInstanceTypesResult:
     @pulumi.getter(name="instanceTypes")
     def instance_types(self) -> Sequence['outputs.GetInstanceTypesInstanceTypeResult']:
         """
-        A list of image types. Each element contains the following attributes:
+        A list of image types.
         """
         return pulumi.get(self, "instance_types")
 
@@ -184,7 +184,7 @@ class GetInstanceTypesResult:
     @pulumi.getter(name="memorySize")
     def memory_size(self) -> Optional[_builtins.float]:
         """
-        Size of memory, measured in GB.
+        (Float) Size of memory, measured in GB.
         """
         return pulumi.get(self, "memory_size")
 
@@ -340,19 +340,24 @@ def get_instance_types(availability_zone: Optional[_builtins.str] = None,
     :param _builtins.str image_id: The ID of the image.
     :param _builtins.str instance_charge_type: Filter the results by charge type. Valid values: `PrePaid` and `PostPaid`. Default to `PostPaid`.
     :param _builtins.str instance_type: Instance specifications. For more information, see instance Specification Family, or you can call the describe instance types interface to get the latest specification table.
-    :param _builtins.str instance_type_family: Filter the results based on their family name. For example: 'ecs.n4'.
-    :param _builtins.bool is_outdated: If true, outdated instance types are included in the results. Default to false.
+    :param _builtins.str instance_type_family: Filter the results based on their family name. For example: `ecs.n4`.
+    :param _builtins.bool is_outdated: If true, outdated instance types are included in the results. Default to `false`.
     :param _builtins.str kubernetes_node_role: Filter the result which is used to create a kubernetes cluster
            and managed kubernetes cluster. Optional Values: `Master` and `Worker`.
     :param _builtins.float memory_size: Filter the results to a specific memory size in GB.
-    :param _builtins.int minimum_eni_ipv6_address_quantity: The minimum number of IPv6 addresses per ENI. **Note:** If an instance type supports fewer IPv6 addresses per ENI than the specified value, information about the instance type is not queried.
-    :param _builtins.int minimum_eni_private_ip_address_quantity: The minimum expected IPv4 address upper limit of a single ENI when querying instance specifications. **Note:** If an instance type supports fewer IPv4 addresses per ENI than the specified value, information about the instance type is not queried.
+    :param _builtins.int minimum_eni_ipv6_address_quantity: The minimum number of IPv6 addresses per ENI.
+           
+           > **NOTE:** If an instance type supports fewer IPv6 addresses per ENI than the specified value, information about the instance type is not queried.
+    :param _builtins.int minimum_eni_private_ip_address_quantity: The minimum expected IPv4 address upper limit of a single ENI when querying instance specifications.
+           
+           > **NOTE:** If an instance type supports fewer IPv4 addresses per ENI than the specified value, information about the instance type is not queried.
     :param _builtins.str network_type: Filter the results by network type. Valid values: `Classic` and `Vpc`.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str sorted_by: Sort mode, valid values: `CPU`, `Memory`, `Price`.
     :param _builtins.str spot_strategy: Filter the results by ECS spot type. Valid values: `NoSpot`, `SpotWithPriceLimit` and `SpotAsPriceGo`. Default to `NoSpot`.
     :param _builtins.str system_disk_category: Filter the results by system disk category. Valid values: `cloud`, `ephemeral_ssd`, `cloud_essd`, `cloud_efficiency`, `cloud_ssd`, `cloud_essd_entry`, `cloud_auto`.
-           **NOTE**: Its default value `cloud_efficiency` has been removed from the version v1.150.0.
+           
+           > **NOTE:** Its default value `cloud_efficiency` has been removed from the version v1.150.0.
     """
     __args__ = dict()
     __args__['availabilityZone'] = availability_zone
@@ -486,19 +491,24 @@ def get_instance_types_output(availability_zone: pulumi.Input[Optional[_builtins
     :param _builtins.str image_id: The ID of the image.
     :param _builtins.str instance_charge_type: Filter the results by charge type. Valid values: `PrePaid` and `PostPaid`. Default to `PostPaid`.
     :param _builtins.str instance_type: Instance specifications. For more information, see instance Specification Family, or you can call the describe instance types interface to get the latest specification table.
-    :param _builtins.str instance_type_family: Filter the results based on their family name. For example: 'ecs.n4'.
-    :param _builtins.bool is_outdated: If true, outdated instance types are included in the results. Default to false.
+    :param _builtins.str instance_type_family: Filter the results based on their family name. For example: `ecs.n4`.
+    :param _builtins.bool is_outdated: If true, outdated instance types are included in the results. Default to `false`.
     :param _builtins.str kubernetes_node_role: Filter the result which is used to create a kubernetes cluster
            and managed kubernetes cluster. Optional Values: `Master` and `Worker`.
     :param _builtins.float memory_size: Filter the results to a specific memory size in GB.
-    :param _builtins.int minimum_eni_ipv6_address_quantity: The minimum number of IPv6 addresses per ENI. **Note:** If an instance type supports fewer IPv6 addresses per ENI than the specified value, information about the instance type is not queried.
-    :param _builtins.int minimum_eni_private_ip_address_quantity: The minimum expected IPv4 address upper limit of a single ENI when querying instance specifications. **Note:** If an instance type supports fewer IPv4 addresses per ENI than the specified value, information about the instance type is not queried.
+    :param _builtins.int minimum_eni_ipv6_address_quantity: The minimum number of IPv6 addresses per ENI.
+           
+           > **NOTE:** If an instance type supports fewer IPv6 addresses per ENI than the specified value, information about the instance type is not queried.
+    :param _builtins.int minimum_eni_private_ip_address_quantity: The minimum expected IPv4 address upper limit of a single ENI when querying instance specifications.
+           
+           > **NOTE:** If an instance type supports fewer IPv4 addresses per ENI than the specified value, information about the instance type is not queried.
     :param _builtins.str network_type: Filter the results by network type. Valid values: `Classic` and `Vpc`.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str sorted_by: Sort mode, valid values: `CPU`, `Memory`, `Price`.
     :param _builtins.str spot_strategy: Filter the results by ECS spot type. Valid values: `NoSpot`, `SpotWithPriceLimit` and `SpotAsPriceGo`. Default to `NoSpot`.
     :param _builtins.str system_disk_category: Filter the results by system disk category. Valid values: `cloud`, `ephemeral_ssd`, `cloud_essd`, `cloud_efficiency`, `cloud_ssd`, `cloud_essd_entry`, `cloud_auto`.
-           **NOTE**: Its default value `cloud_efficiency` has been removed from the version v1.150.0.
+           
+           > **NOTE:** Its default value `cloud_efficiency` has been removed from the version v1.150.0.
     """
     __args__ = dict()
     __args__['availabilityZone'] = availability_zone

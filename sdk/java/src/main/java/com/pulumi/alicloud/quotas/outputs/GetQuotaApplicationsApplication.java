@@ -15,47 +15,47 @@ import java.util.Objects;
 @CustomType
 public final class GetQuotaApplicationsApplication {
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     private String applicationId;
     /**
-     * @return The approve value.
+     * @return (String) The approve value.
      * 
      */
     private String approveValue;
     /**
-     * @return The audit reason.
+     * @return (String) The audit reason.
      * 
      */
     private String auditReason;
     /**
-     * @return The desire value of the quota application.
+     * @return (Float) The desire value of the quota application.
      * 
      */
     private Double desireValue;
     /**
-     * @return The quota dimensions.
+     * @return The quota dimensions. See `dimensions` below.
      * 
      */
     private List<GetQuotaApplicationsApplicationDimension> dimensions;
     /**
-     * @return The effective time.
+     * @return (String) The effective time.
      * 
      */
     private String effectiveTime;
     /**
-     * @return The expire time.
+     * @return (String) The expire time.
      * 
      */
     private String expireTime;
     /**
-     * @return The ID of the Application Info.
+     * @return (String) The ID of the Application Info.
      * 
      */
     private String id;
     /**
-     * @return The notice type.
+     * @return (Int) The notice type.
      * 
      */
     private Integer noticeType;
@@ -65,95 +65,95 @@ public final class GetQuotaApplicationsApplication {
      */
     private String productCode;
     /**
-     * @return The ID of quota action..
+     * @return The ID of quota action.
      * 
      */
     private String quotaActionCode;
     /**
-     * @return The description of the quota.
+     * @return (String) The description of the quota.
      * 
      */
     private String quotaDescription;
     /**
-     * @return The name of the quota.
+     * @return (String) The name of the quota.
      * 
      */
     private String quotaName;
     /**
-     * @return The quota unit.
+     * @return (String) The quota unit.
      * 
      */
     private String quotaUnit;
     /**
-     * @return The reason of the quota application.
+     * @return (String) The reason of the quota application.
      * 
      */
     private String reason;
     /**
-     * @return The status of the quota application.
+     * @return The status of the quota application. Valid Values: `Agree`, `Disagree` and `Process`.
      * 
      */
     private String status;
 
     private GetQuotaApplicationsApplication() {}
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public String applicationId() {
         return this.applicationId;
     }
     /**
-     * @return The approve value.
+     * @return (String) The approve value.
      * 
      */
     public String approveValue() {
         return this.approveValue;
     }
     /**
-     * @return The audit reason.
+     * @return (String) The audit reason.
      * 
      */
     public String auditReason() {
         return this.auditReason;
     }
     /**
-     * @return The desire value of the quota application.
+     * @return (Float) The desire value of the quota application.
      * 
      */
     public Double desireValue() {
         return this.desireValue;
     }
     /**
-     * @return The quota dimensions.
+     * @return The quota dimensions. See `dimensions` below.
      * 
      */
     public List<GetQuotaApplicationsApplicationDimension> dimensions() {
         return this.dimensions;
     }
     /**
-     * @return The effective time.
+     * @return (String) The effective time.
      * 
      */
     public String effectiveTime() {
         return this.effectiveTime;
     }
     /**
-     * @return The expire time.
+     * @return (String) The expire time.
      * 
      */
     public String expireTime() {
         return this.expireTime;
     }
     /**
-     * @return The ID of the Application Info.
+     * @return (String) The ID of the Application Info.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The notice type.
+     * @return (Int) The notice type.
      * 
      */
     public Integer noticeType() {
@@ -167,42 +167,42 @@ public final class GetQuotaApplicationsApplication {
         return this.productCode;
     }
     /**
-     * @return The ID of quota action..
+     * @return The ID of quota action.
      * 
      */
     public String quotaActionCode() {
         return this.quotaActionCode;
     }
     /**
-     * @return The description of the quota.
+     * @return (String) The description of the quota.
      * 
      */
     public String quotaDescription() {
         return this.quotaDescription;
     }
     /**
-     * @return The name of the quota.
+     * @return (String) The name of the quota.
      * 
      */
     public String quotaName() {
         return this.quotaName;
     }
     /**
-     * @return The quota unit.
+     * @return (String) The quota unit.
      * 
      */
     public String quotaUnit() {
         return this.quotaUnit;
     }
     /**
-     * @return The reason of the quota application.
+     * @return (String) The reason of the quota application.
      * 
      */
     public String reason() {
         return this.reason;
     }
     /**
-     * @return The status of the quota application.
+     * @return The status of the quota application. Valid Values: `Agree`, `Disagree` and `Process`.
      * 
      */
     public String status() {

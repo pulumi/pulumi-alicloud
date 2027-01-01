@@ -84,15 +84,22 @@ export class AssetSelectionConfig extends pulumi.CustomResource {
     }
 
     /**
-     * The first ID of the resource
+     * The business type of the asset selection. Supported values:
+     * - `VIRUS_SCAN_CYCLE_CONFIG`: Virus scan configuration.
+     * - `VIRUS_SCAN_ONCE_TASK`: One-time virus scan task.
+     * - `AGENTLESS_MALICIOUS_WHITE_LIST_[ID]`: Agentless detection malicious alert whitelist rule.
+     * - `AGENTLESS_VUL_WHITE_LIST_[ID]`: Agentless detection vulnerability whitelist rule.
+     * - `FILE_PROTECT_RULE_SWITCH_TYPE_[ID]`: Core file protection.
+     *
+     * For the values ending with `[ID]`, replace `[ID]` with the rule ID.
      */
     declare public readonly businessType: pulumi.Output<string>;
     /**
-     * The operating system type.
+     * The operating system type. Valid values: `all`.
      */
     declare public readonly platform: pulumi.Output<string | undefined>;
     /**
-     * Target object type.
+     * The target asset type. Supported values:
      */
     declare public readonly targetType: pulumi.Output<string>;
 
@@ -134,15 +141,22 @@ export class AssetSelectionConfig extends pulumi.CustomResource {
  */
 export interface AssetSelectionConfigState {
     /**
-     * The first ID of the resource
+     * The business type of the asset selection. Supported values:
+     * - `VIRUS_SCAN_CYCLE_CONFIG`: Virus scan configuration.
+     * - `VIRUS_SCAN_ONCE_TASK`: One-time virus scan task.
+     * - `AGENTLESS_MALICIOUS_WHITE_LIST_[ID]`: Agentless detection malicious alert whitelist rule.
+     * - `AGENTLESS_VUL_WHITE_LIST_[ID]`: Agentless detection vulnerability whitelist rule.
+     * - `FILE_PROTECT_RULE_SWITCH_TYPE_[ID]`: Core file protection.
+     *
+     * For the values ending with `[ID]`, replace `[ID]` with the rule ID.
      */
     businessType?: pulumi.Input<string | undefined>;
     /**
-     * The operating system type.
+     * The operating system type. Valid values: `all`.
      */
     platform?: pulumi.Input<string | undefined>;
     /**
-     * Target object type.
+     * The target asset type. Supported values:
      */
     targetType?: pulumi.Input<string | undefined>;
 }
@@ -152,15 +166,22 @@ export interface AssetSelectionConfigState {
  */
 export interface AssetSelectionConfigArgs {
     /**
-     * The first ID of the resource
+     * The business type of the asset selection. Supported values:
+     * - `VIRUS_SCAN_CYCLE_CONFIG`: Virus scan configuration.
+     * - `VIRUS_SCAN_ONCE_TASK`: One-time virus scan task.
+     * - `AGENTLESS_MALICIOUS_WHITE_LIST_[ID]`: Agentless detection malicious alert whitelist rule.
+     * - `AGENTLESS_VUL_WHITE_LIST_[ID]`: Agentless detection vulnerability whitelist rule.
+     * - `FILE_PROTECT_RULE_SWITCH_TYPE_[ID]`: Core file protection.
+     *
+     * For the values ending with `[ID]`, replace `[ID]` with the rule ID.
      */
     businessType: pulumi.Input<string>;
     /**
-     * The operating system type.
+     * The operating system type. Valid values: `all`.
      */
     platform?: pulumi.Input<string | undefined>;
     /**
-     * Target object type.
+     * The target asset type. Supported values:
      */
     targetType: pulumi.Input<string>;
 }

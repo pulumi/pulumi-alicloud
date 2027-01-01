@@ -99,7 +99,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         public Output<string?> ContainerImageScanNew { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -114,22 +114,20 @@ namespace Pulumi.AliCloud.ThreatDetection
 
         /// <summary>
         /// Cloud honeypot. Value:
-        /// - 1: Yes.
-        /// - 2: No.
         /// </summary>
         [Output("honeypotSwitch")]
         public Output<string> HoneypotSwitch { get; private set; } = null!;
 
         /// <summary>
         /// Change configuration type, value
-        /// - Upgrade: Upgrade.
-        /// - Downgrade: Downgrade.
+        /// - `Upgrade`: Upgrade.
+        /// - `Downgrade`: Downgrade.
         /// </summary>
         [Output("modifyType")]
         public Output<string?> ModifyType { get; private set; } = null!;
 
         /// <summary>
-        /// The payment type of the resource
+        /// The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
         /// </summary>
         [Output("paymentType")]
         public Output<string> PaymentType { get; private set; } = null!;
@@ -174,6 +172,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         /// - `CTDR_STORAGE`: Log Management Module.
         /// - `ANTI_RANSOMWARE`: Anti-Ransomware Management.
         /// - Value: `0` means off, `1` means on
+        /// 
         /// &gt; **NOTE:** Field `PostPayModuleSwitch` has been deprecated from provider version 1.269.0. New field `PostPayModuleSwitchObj` instead.
         /// </summary>
         [Output("postPayModuleSwitch")]
@@ -202,8 +201,8 @@ namespace Pulumi.AliCloud.ThreatDetection
 
         /// <summary>
         /// Automatic renewal period unit, value:
-        /// - M: month.
-        /// - Y: years.
+        /// - `M`: month.
+        /// - `Y`: years.
         /// 
         /// &gt; **NOTE:**  Must be set when RenewalStatus = AutoRenewal.
         /// </summary>
@@ -212,8 +211,8 @@ namespace Pulumi.AliCloud.ThreatDetection
 
         /// <summary>
         /// Automatic renewal status, value:
-        /// - AutoRenewal: automatic renewal.
-        /// - ManualRenewal: manual renewal.
+        /// - `AutoRenewal`: automatic renewal.
+        /// - `ManualRenewal`: manual renewal.
         /// 
         /// Default ManualRenewal.
         /// </summary>
@@ -238,8 +237,6 @@ namespace Pulumi.AliCloud.ThreatDetection
 
         /// <summary>
         /// Cloud platform configuration check switch. Value:
-        /// - 0: No.
-        /// - 1: Yes.
         /// </summary>
         [Output("sasCspmSwitch")]
         public Output<string> SasCspmSwitch { get; private set; } = null!;
@@ -261,7 +258,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         public Output<string?> SasSdk { get; private set; } = null!;
 
         /// <summary>
-        /// Malicious file detection SDK.
+        /// Malicious file detection SDK. Valid values: `0`, `1`.
         /// </summary>
         [Output("sasSdkSwitch")]
         public Output<string> SasSdkSwitch { get; private set; } = null!;
@@ -276,8 +273,6 @@ namespace Pulumi.AliCloud.ThreatDetection
 
         /// <summary>
         /// Web tamper-proof switch. Value:
-        /// - 0: No.
-        /// - 1: Yes.
         /// </summary>
         [Output("sasWebguardBoolean")]
         public Output<string> SasWebguardBoolean { get; private set; } = null!;
@@ -291,15 +286,15 @@ namespace Pulumi.AliCloud.ThreatDetection
         public Output<string?> SasWebguardOrderNum { get; private set; } = null!;
 
         /// <summary>
-        /// The resource attribute field representing the resource status.
+        /// (String) The resource attribute field representing the resource status.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
         /// The subscription type. Value:
-        /// - Subscription: Prepaid.
-        /// - PayAsYouGo: Post-paid.
+        /// - `Subscription`: Prepaid.
+        /// - `PayAsYouGo`: Post-paid.
         /// </summary>
         [Output("subscriptionType")]
         public Output<string?> SubscriptionType { get; private set; } = null!;
@@ -330,16 +325,12 @@ namespace Pulumi.AliCloud.ThreatDetection
 
         /// <summary>
         /// Threat analysis. Value:
-        /// - 0: No.
-        /// - 1: Yes.
         /// </summary>
         [Output("threatAnalysisSwitch")]
         public Output<string> ThreatAnalysisSwitch { get; private set; } = null!;
 
         /// <summary>
         /// Threat analysis and response switch (new), values:
-        /// - 0: No
-        /// - 1: Yes
         /// </summary>
         [Output("threatAnalysisSwitch1")]
         public Output<string> ThreatAnalysisSwitch1 { get; private set; } = null!;
@@ -352,11 +343,6 @@ namespace Pulumi.AliCloud.ThreatDetection
 
         /// <summary>
         /// Select the security center version. Value:
-        /// - level7: Antivirus Edition.
-        /// - level3: Premium version.
-        /// - level2: Enterprise Edition.
-        /// - level8: Ultimate.
-        /// - level10: Purchase value-added services only.
         /// </summary>
         [Output("versionCode")]
         public Output<string?> VersionCode { get; private set; } = null!;
@@ -371,10 +357,6 @@ namespace Pulumi.AliCloud.ThreatDetection
 
         /// <summary>
         /// Vulnerability fix switch. Value:
-        /// - 0: No.
-        /// - 1: Yes.
-        /// 
-        /// &gt; **NOTE:**  When the value of VersionCode is level7 or level10, the purchase is allowed. Other versions do not need to be purchased separately.
         /// </summary>
         [Output("vulSwitch")]
         public Output<string> VulSwitch { get; private set; } = null!;
@@ -458,22 +440,20 @@ namespace Pulumi.AliCloud.ThreatDetection
 
         /// <summary>
         /// Cloud honeypot. Value:
-        /// - 1: Yes.
-        /// - 2: No.
         /// </summary>
         [Input("honeypotSwitch")]
         public Input<string>? HoneypotSwitch { get; set; }
 
         /// <summary>
         /// Change configuration type, value
-        /// - Upgrade: Upgrade.
-        /// - Downgrade: Downgrade.
+        /// - `Upgrade`: Upgrade.
+        /// - `Downgrade`: Downgrade.
         /// </summary>
         [Input("modifyType")]
         public Input<string>? ModifyType { get; set; }
 
         /// <summary>
-        /// The payment type of the resource
+        /// The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
         /// </summary>
         [Input("paymentType", required: true)]
         public Input<string> PaymentType { get; set; } = null!;
@@ -518,6 +498,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         /// - `CTDR_STORAGE`: Log Management Module.
         /// - `ANTI_RANSOMWARE`: Anti-Ransomware Management.
         /// - Value: `0` means off, `1` means on
+        /// 
         /// &gt; **NOTE:** Field `PostPayModuleSwitch` has been deprecated from provider version 1.269.0. New field `PostPayModuleSwitchObj` instead.
         /// </summary>
         [Input("postPayModuleSwitch")]
@@ -546,8 +527,8 @@ namespace Pulumi.AliCloud.ThreatDetection
 
         /// <summary>
         /// Automatic renewal period unit, value:
-        /// - M: month.
-        /// - Y: years.
+        /// - `M`: month.
+        /// - `Y`: years.
         /// 
         /// &gt; **NOTE:**  Must be set when RenewalStatus = AutoRenewal.
         /// </summary>
@@ -556,8 +537,8 @@ namespace Pulumi.AliCloud.ThreatDetection
 
         /// <summary>
         /// Automatic renewal status, value:
-        /// - AutoRenewal: automatic renewal.
-        /// - ManualRenewal: manual renewal.
+        /// - `AutoRenewal`: automatic renewal.
+        /// - `ManualRenewal`: manual renewal.
         /// 
         /// Default ManualRenewal.
         /// </summary>
@@ -582,8 +563,6 @@ namespace Pulumi.AliCloud.ThreatDetection
 
         /// <summary>
         /// Cloud platform configuration check switch. Value:
-        /// - 0: No.
-        /// - 1: Yes.
         /// </summary>
         [Input("sasCspmSwitch")]
         public Input<string>? SasCspmSwitch { get; set; }
@@ -605,7 +584,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         public Input<string>? SasSdk { get; set; }
 
         /// <summary>
-        /// Malicious file detection SDK.
+        /// Malicious file detection SDK. Valid values: `0`, `1`.
         /// </summary>
         [Input("sasSdkSwitch")]
         public Input<string>? SasSdkSwitch { get; set; }
@@ -620,8 +599,6 @@ namespace Pulumi.AliCloud.ThreatDetection
 
         /// <summary>
         /// Web tamper-proof switch. Value:
-        /// - 0: No.
-        /// - 1: Yes.
         /// </summary>
         [Input("sasWebguardBoolean")]
         public Input<string>? SasWebguardBoolean { get; set; }
@@ -636,8 +613,8 @@ namespace Pulumi.AliCloud.ThreatDetection
 
         /// <summary>
         /// The subscription type. Value:
-        /// - Subscription: Prepaid.
-        /// - PayAsYouGo: Post-paid.
+        /// - `Subscription`: Prepaid.
+        /// - `PayAsYouGo`: Post-paid.
         /// </summary>
         [Input("subscriptionType")]
         public Input<string>? SubscriptionType { get; set; }
@@ -668,16 +645,12 @@ namespace Pulumi.AliCloud.ThreatDetection
 
         /// <summary>
         /// Threat analysis. Value:
-        /// - 0: No.
-        /// - 1: Yes.
         /// </summary>
         [Input("threatAnalysisSwitch")]
         public Input<string>? ThreatAnalysisSwitch { get; set; }
 
         /// <summary>
         /// Threat analysis and response switch (new), values:
-        /// - 0: No
-        /// - 1: Yes
         /// </summary>
         [Input("threatAnalysisSwitch1")]
         public Input<string>? ThreatAnalysisSwitch1 { get; set; }
@@ -690,11 +663,6 @@ namespace Pulumi.AliCloud.ThreatDetection
 
         /// <summary>
         /// Select the security center version. Value:
-        /// - level7: Antivirus Edition.
-        /// - level3: Premium version.
-        /// - level2: Enterprise Edition.
-        /// - level8: Ultimate.
-        /// - level10: Purchase value-added services only.
         /// </summary>
         [Input("versionCode")]
         public Input<string>? VersionCode { get; set; }
@@ -709,10 +677,6 @@ namespace Pulumi.AliCloud.ThreatDetection
 
         /// <summary>
         /// Vulnerability fix switch. Value:
-        /// - 0: No.
-        /// - 1: Yes.
-        /// 
-        /// &gt; **NOTE:**  When the value of VersionCode is level7 or level10, the purchase is allowed. Other versions do not need to be purchased separately.
         /// </summary>
         [Input("vulSwitch")]
         public Input<string>? VulSwitch { get; set; }
@@ -749,7 +713,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         public Input<string>? ContainerImageScanNew { get; set; }
 
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -764,22 +728,20 @@ namespace Pulumi.AliCloud.ThreatDetection
 
         /// <summary>
         /// Cloud honeypot. Value:
-        /// - 1: Yes.
-        /// - 2: No.
         /// </summary>
         [Input("honeypotSwitch")]
         public Input<string>? HoneypotSwitch { get; set; }
 
         /// <summary>
         /// Change configuration type, value
-        /// - Upgrade: Upgrade.
-        /// - Downgrade: Downgrade.
+        /// - `Upgrade`: Upgrade.
+        /// - `Downgrade`: Downgrade.
         /// </summary>
         [Input("modifyType")]
         public Input<string>? ModifyType { get; set; }
 
         /// <summary>
-        /// The payment type of the resource
+        /// The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
         /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
@@ -824,6 +786,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         /// - `CTDR_STORAGE`: Log Management Module.
         /// - `ANTI_RANSOMWARE`: Anti-Ransomware Management.
         /// - Value: `0` means off, `1` means on
+        /// 
         /// &gt; **NOTE:** Field `PostPayModuleSwitch` has been deprecated from provider version 1.269.0. New field `PostPayModuleSwitchObj` instead.
         /// </summary>
         [Input("postPayModuleSwitch")]
@@ -852,8 +815,8 @@ namespace Pulumi.AliCloud.ThreatDetection
 
         /// <summary>
         /// Automatic renewal period unit, value:
-        /// - M: month.
-        /// - Y: years.
+        /// - `M`: month.
+        /// - `Y`: years.
         /// 
         /// &gt; **NOTE:**  Must be set when RenewalStatus = AutoRenewal.
         /// </summary>
@@ -862,8 +825,8 @@ namespace Pulumi.AliCloud.ThreatDetection
 
         /// <summary>
         /// Automatic renewal status, value:
-        /// - AutoRenewal: automatic renewal.
-        /// - ManualRenewal: manual renewal.
+        /// - `AutoRenewal`: automatic renewal.
+        /// - `ManualRenewal`: manual renewal.
         /// 
         /// Default ManualRenewal.
         /// </summary>
@@ -888,8 +851,6 @@ namespace Pulumi.AliCloud.ThreatDetection
 
         /// <summary>
         /// Cloud platform configuration check switch. Value:
-        /// - 0: No.
-        /// - 1: Yes.
         /// </summary>
         [Input("sasCspmSwitch")]
         public Input<string>? SasCspmSwitch { get; set; }
@@ -911,7 +872,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         public Input<string>? SasSdk { get; set; }
 
         /// <summary>
-        /// Malicious file detection SDK.
+        /// Malicious file detection SDK. Valid values: `0`, `1`.
         /// </summary>
         [Input("sasSdkSwitch")]
         public Input<string>? SasSdkSwitch { get; set; }
@@ -926,8 +887,6 @@ namespace Pulumi.AliCloud.ThreatDetection
 
         /// <summary>
         /// Web tamper-proof switch. Value:
-        /// - 0: No.
-        /// - 1: Yes.
         /// </summary>
         [Input("sasWebguardBoolean")]
         public Input<string>? SasWebguardBoolean { get; set; }
@@ -941,15 +900,15 @@ namespace Pulumi.AliCloud.ThreatDetection
         public Input<string>? SasWebguardOrderNum { get; set; }
 
         /// <summary>
-        /// The resource attribute field representing the resource status.
+        /// (String) The resource attribute field representing the resource status.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
 
         /// <summary>
         /// The subscription type. Value:
-        /// - Subscription: Prepaid.
-        /// - PayAsYouGo: Post-paid.
+        /// - `Subscription`: Prepaid.
+        /// - `PayAsYouGo`: Post-paid.
         /// </summary>
         [Input("subscriptionType")]
         public Input<string>? SubscriptionType { get; set; }
@@ -980,16 +939,12 @@ namespace Pulumi.AliCloud.ThreatDetection
 
         /// <summary>
         /// Threat analysis. Value:
-        /// - 0: No.
-        /// - 1: Yes.
         /// </summary>
         [Input("threatAnalysisSwitch")]
         public Input<string>? ThreatAnalysisSwitch { get; set; }
 
         /// <summary>
         /// Threat analysis and response switch (new), values:
-        /// - 0: No
-        /// - 1: Yes
         /// </summary>
         [Input("threatAnalysisSwitch1")]
         public Input<string>? ThreatAnalysisSwitch1 { get; set; }
@@ -1002,11 +957,6 @@ namespace Pulumi.AliCloud.ThreatDetection
 
         /// <summary>
         /// Select the security center version. Value:
-        /// - level7: Antivirus Edition.
-        /// - level3: Premium version.
-        /// - level2: Enterprise Edition.
-        /// - level8: Ultimate.
-        /// - level10: Purchase value-added services only.
         /// </summary>
         [Input("versionCode")]
         public Input<string>? VersionCode { get; set; }
@@ -1021,10 +971,6 @@ namespace Pulumi.AliCloud.ThreatDetection
 
         /// <summary>
         /// Vulnerability fix switch. Value:
-        /// - 0: No.
-        /// - 1: Yes.
-        /// 
-        /// &gt; **NOTE:**  When the value of VersionCode is level7 or level10, the purchase is allowed. Other versions do not need to be purchased separately.
         /// </summary>
         [Input("vulSwitch")]
         public Input<string>? VulSwitch { get; set; }

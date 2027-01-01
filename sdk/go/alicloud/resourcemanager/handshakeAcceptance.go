@@ -83,31 +83,31 @@ import (
 type HandshakeAcceptance struct {
 	pulumi.CustomResourceState
 
-	// The time when the invitation was created. The time is displayed in UTC.
+	// (String) The time when the invitation was created. The time is displayed in UTC.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
-	// The time when the invitation expires. The time is displayed in UTC.
+	// (String) The time when the invitation expires. The time is displayed in UTC.
 	ExpireTime pulumi.StringOutput `pulumi:"expireTime"`
 	// The ID of the invitation.
 	HandshakeId pulumi.StringOutput `pulumi:"handshakeId"`
-	// The real-name verification information of the invited account.
+	// (String) The real-name verification information of the invited account.
 	InvitedAccountRealName pulumi.StringOutput `pulumi:"invitedAccountRealName"`
-	// The ID of the management account of the resource directory.
+	// (String) The ID of the management account of the resource directory.
 	MasterAccountId pulumi.StringOutput `pulumi:"masterAccountId"`
-	// The name of the management account of the resource directory.
+	// (String) The name of the management account of the resource directory.
 	MasterAccountName pulumi.StringOutput `pulumi:"masterAccountName"`
-	// The real-name verification information of the management account.
+	// (String) The real-name verification information of the management account.
 	MasterAccountRealName pulumi.StringOutput `pulumi:"masterAccountRealName"`
-	// The time when the invitation was modified. The time is displayed in UTC.
+	// (String) The time when the invitation was modified. The time is displayed in UTC.
 	ModifyTime pulumi.StringOutput `pulumi:"modifyTime"`
-	// The note of the invitation.
+	// (String) The note of the invitation.
 	Note pulumi.StringOutput `pulumi:"note"`
-	// The ID of the resource directory.
+	// (String) The ID of the resource directory.
 	ResourceDirectoryId pulumi.StringOutput `pulumi:"resourceDirectoryId"`
-	// The status of the invitation. The acceptance resource exists only when the status is `Accepted`.
+	// (String) The status of the invitation. The acceptance resource exists only when the status is `Accepted`.
 	Status pulumi.StringOutput `pulumi:"status"`
-	// The invited account. The value is an account ID when `targetType` is `Account`, or a logon email address when `targetType` is `Email`.
+	// (String) The invited account. The value is an account ID when `targetType` is `Account`, or a logon email address when `targetType` is `Email`.
 	TargetEntity pulumi.StringOutput `pulumi:"targetEntity"`
-	// The type of the invited account. Valid values: `Account` and `Email`.
+	// (String) The type of the invited account. Valid values: `Account` and `Email`.
 	TargetType pulumi.StringOutput `pulumi:"targetType"`
 }
 
@@ -144,60 +144,60 @@ func GetHandshakeAcceptance(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering HandshakeAcceptance resources.
 type handshakeAcceptanceState struct {
-	// The time when the invitation was created. The time is displayed in UTC.
+	// (String) The time when the invitation was created. The time is displayed in UTC.
 	CreateTime *string `pulumi:"createTime"`
-	// The time when the invitation expires. The time is displayed in UTC.
+	// (String) The time when the invitation expires. The time is displayed in UTC.
 	ExpireTime *string `pulumi:"expireTime"`
 	// The ID of the invitation.
 	HandshakeId *string `pulumi:"handshakeId"`
-	// The real-name verification information of the invited account.
+	// (String) The real-name verification information of the invited account.
 	InvitedAccountRealName *string `pulumi:"invitedAccountRealName"`
-	// The ID of the management account of the resource directory.
+	// (String) The ID of the management account of the resource directory.
 	MasterAccountId *string `pulumi:"masterAccountId"`
-	// The name of the management account of the resource directory.
+	// (String) The name of the management account of the resource directory.
 	MasterAccountName *string `pulumi:"masterAccountName"`
-	// The real-name verification information of the management account.
+	// (String) The real-name verification information of the management account.
 	MasterAccountRealName *string `pulumi:"masterAccountRealName"`
-	// The time when the invitation was modified. The time is displayed in UTC.
+	// (String) The time when the invitation was modified. The time is displayed in UTC.
 	ModifyTime *string `pulumi:"modifyTime"`
-	// The note of the invitation.
+	// (String) The note of the invitation.
 	Note *string `pulumi:"note"`
-	// The ID of the resource directory.
+	// (String) The ID of the resource directory.
 	ResourceDirectoryId *string `pulumi:"resourceDirectoryId"`
-	// The status of the invitation. The acceptance resource exists only when the status is `Accepted`.
+	// (String) The status of the invitation. The acceptance resource exists only when the status is `Accepted`.
 	Status *string `pulumi:"status"`
-	// The invited account. The value is an account ID when `targetType` is `Account`, or a logon email address when `targetType` is `Email`.
+	// (String) The invited account. The value is an account ID when `targetType` is `Account`, or a logon email address when `targetType` is `Email`.
 	TargetEntity *string `pulumi:"targetEntity"`
-	// The type of the invited account. Valid values: `Account` and `Email`.
+	// (String) The type of the invited account. Valid values: `Account` and `Email`.
 	TargetType *string `pulumi:"targetType"`
 }
 
 type HandshakeAcceptanceState struct {
-	// The time when the invitation was created. The time is displayed in UTC.
+	// (String) The time when the invitation was created. The time is displayed in UTC.
 	CreateTime pulumi.StringPtrInput
-	// The time when the invitation expires. The time is displayed in UTC.
+	// (String) The time when the invitation expires. The time is displayed in UTC.
 	ExpireTime pulumi.StringPtrInput
 	// The ID of the invitation.
 	HandshakeId pulumi.StringPtrInput
-	// The real-name verification information of the invited account.
+	// (String) The real-name verification information of the invited account.
 	InvitedAccountRealName pulumi.StringPtrInput
-	// The ID of the management account of the resource directory.
+	// (String) The ID of the management account of the resource directory.
 	MasterAccountId pulumi.StringPtrInput
-	// The name of the management account of the resource directory.
+	// (String) The name of the management account of the resource directory.
 	MasterAccountName pulumi.StringPtrInput
-	// The real-name verification information of the management account.
+	// (String) The real-name verification information of the management account.
 	MasterAccountRealName pulumi.StringPtrInput
-	// The time when the invitation was modified. The time is displayed in UTC.
+	// (String) The time when the invitation was modified. The time is displayed in UTC.
 	ModifyTime pulumi.StringPtrInput
-	// The note of the invitation.
+	// (String) The note of the invitation.
 	Note pulumi.StringPtrInput
-	// The ID of the resource directory.
+	// (String) The ID of the resource directory.
 	ResourceDirectoryId pulumi.StringPtrInput
-	// The status of the invitation. The acceptance resource exists only when the status is `Accepted`.
+	// (String) The status of the invitation. The acceptance resource exists only when the status is `Accepted`.
 	Status pulumi.StringPtrInput
-	// The invited account. The value is an account ID when `targetType` is `Account`, or a logon email address when `targetType` is `Email`.
+	// (String) The invited account. The value is an account ID when `targetType` is `Account`, or a logon email address when `targetType` is `Email`.
 	TargetEntity pulumi.StringPtrInput
-	// The type of the invited account. Valid values: `Account` and `Email`.
+	// (String) The type of the invited account. Valid values: `Account` and `Email`.
 	TargetType pulumi.StringPtrInput
 }
 
@@ -309,12 +309,12 @@ func (o HandshakeAcceptanceOutput) ToHandshakeAcceptanceOutputWithContext(ctx co
 	return o
 }
 
-// The time when the invitation was created. The time is displayed in UTC.
+// (String) The time when the invitation was created. The time is displayed in UTC.
 func (o HandshakeAcceptanceOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *HandshakeAcceptance) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The time when the invitation expires. The time is displayed in UTC.
+// (String) The time when the invitation expires. The time is displayed in UTC.
 func (o HandshakeAcceptanceOutput) ExpireTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *HandshakeAcceptance) pulumi.StringOutput { return v.ExpireTime }).(pulumi.StringOutput)
 }
@@ -324,52 +324,52 @@ func (o HandshakeAcceptanceOutput) HandshakeId() pulumi.StringOutput {
 	return o.ApplyT(func(v *HandshakeAcceptance) pulumi.StringOutput { return v.HandshakeId }).(pulumi.StringOutput)
 }
 
-// The real-name verification information of the invited account.
+// (String) The real-name verification information of the invited account.
 func (o HandshakeAcceptanceOutput) InvitedAccountRealName() pulumi.StringOutput {
 	return o.ApplyT(func(v *HandshakeAcceptance) pulumi.StringOutput { return v.InvitedAccountRealName }).(pulumi.StringOutput)
 }
 
-// The ID of the management account of the resource directory.
+// (String) The ID of the management account of the resource directory.
 func (o HandshakeAcceptanceOutput) MasterAccountId() pulumi.StringOutput {
 	return o.ApplyT(func(v *HandshakeAcceptance) pulumi.StringOutput { return v.MasterAccountId }).(pulumi.StringOutput)
 }
 
-// The name of the management account of the resource directory.
+// (String) The name of the management account of the resource directory.
 func (o HandshakeAcceptanceOutput) MasterAccountName() pulumi.StringOutput {
 	return o.ApplyT(func(v *HandshakeAcceptance) pulumi.StringOutput { return v.MasterAccountName }).(pulumi.StringOutput)
 }
 
-// The real-name verification information of the management account.
+// (String) The real-name verification information of the management account.
 func (o HandshakeAcceptanceOutput) MasterAccountRealName() pulumi.StringOutput {
 	return o.ApplyT(func(v *HandshakeAcceptance) pulumi.StringOutput { return v.MasterAccountRealName }).(pulumi.StringOutput)
 }
 
-// The time when the invitation was modified. The time is displayed in UTC.
+// (String) The time when the invitation was modified. The time is displayed in UTC.
 func (o HandshakeAcceptanceOutput) ModifyTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *HandshakeAcceptance) pulumi.StringOutput { return v.ModifyTime }).(pulumi.StringOutput)
 }
 
-// The note of the invitation.
+// (String) The note of the invitation.
 func (o HandshakeAcceptanceOutput) Note() pulumi.StringOutput {
 	return o.ApplyT(func(v *HandshakeAcceptance) pulumi.StringOutput { return v.Note }).(pulumi.StringOutput)
 }
 
-// The ID of the resource directory.
+// (String) The ID of the resource directory.
 func (o HandshakeAcceptanceOutput) ResourceDirectoryId() pulumi.StringOutput {
 	return o.ApplyT(func(v *HandshakeAcceptance) pulumi.StringOutput { return v.ResourceDirectoryId }).(pulumi.StringOutput)
 }
 
-// The status of the invitation. The acceptance resource exists only when the status is `Accepted`.
+// (String) The status of the invitation. The acceptance resource exists only when the status is `Accepted`.
 func (o HandshakeAcceptanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *HandshakeAcceptance) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
 
-// The invited account. The value is an account ID when `targetType` is `Account`, or a logon email address when `targetType` is `Email`.
+// (String) The invited account. The value is an account ID when `targetType` is `Account`, or a logon email address when `targetType` is `Email`.
 func (o HandshakeAcceptanceOutput) TargetEntity() pulumi.StringOutput {
 	return o.ApplyT(func(v *HandshakeAcceptance) pulumi.StringOutput { return v.TargetEntity }).(pulumi.StringOutput)
 }
 
-// The type of the invited account. Valid values: `Account` and `Email`.
+// (String) The type of the invited account. Valid values: `Account` and `Email`.
 func (o HandshakeAcceptanceOutput) TargetType() pulumi.StringOutput {
 	return o.ApplyT(func(v *HandshakeAcceptance) pulumi.StringOutput { return v.TargetType }).(pulumi.StringOutput)
 }

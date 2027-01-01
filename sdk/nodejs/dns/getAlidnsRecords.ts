@@ -78,7 +78,7 @@ export interface GetAlidnsRecordsArgs {
      */
     lang?: string;
     /**
-     * ISP line. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/dns/resolve-line-enumeration)
+     * ISP line. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/dns/resolve-line-enumeration) Default Value: `default`.
      */
     line?: string;
     /**
@@ -102,11 +102,11 @@ export interface GetAlidnsRecordsArgs {
      */
     searchMode?: string;
     /**
-     * Record status. Valid values: `ENABLE` and `DISABLE`.
+     * Record status. Valid values: `ENABLE` and `DISABLE`. Default Value: `ENABLE`.
      */
     status?: string;
     /**
-     * Record type. Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `REDIRECT_URL`, `FORWORD_URL` .
+     * Record type. Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `CAA`, `REDIRECT_URL`, `FORWORD_URL`.
      */
     type?: string;
     /**
@@ -129,7 +129,7 @@ export interface GetAlidnsRecordsArgs {
 export interface GetAlidnsRecordsResult {
     readonly direction?: string;
     /**
-     * Name of the domain record belongs to.
+     * (String) Name of the domain record belongs to.
      */
     readonly domainName: string;
     readonly groupId?: number;
@@ -138,30 +138,30 @@ export interface GetAlidnsRecordsResult {
      */
     readonly id: string;
     /**
-     * A list of record IDs.
+     * (List) A list of record IDs.
      */
     readonly ids: string[];
     readonly keyWord?: string;
     readonly lang?: string;
     /**
-     * ISP line of the record.
+     * (String) ISP line of the record.
      */
     readonly line?: string;
     readonly orderBy?: string;
     readonly outputFile?: string;
     /**
-     * A list of records. Each element contains the following attributes:
+     * A list of records.
      */
     readonly records: outputs.dns.GetAlidnsRecordsRecord[];
     readonly rrKeyWord?: string;
     readonly rrRegex?: string;
     readonly searchMode?: string;
     /**
-     * Status of the record.
+     * (String) Status of the record.
      */
     readonly status?: string;
     /**
-     * Type of the record.
+     * (String) Type of the record.
      */
     readonly type?: string;
     readonly typeKeyWord?: string;
@@ -240,7 +240,7 @@ export interface GetAlidnsRecordsOutputArgs {
      */
     lang?: pulumi.Input<string | undefined>;
     /**
-     * ISP line. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/dns/resolve-line-enumeration)
+     * ISP line. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/dns/resolve-line-enumeration) Default Value: `default`.
      */
     line?: pulumi.Input<string | undefined>;
     /**
@@ -264,11 +264,11 @@ export interface GetAlidnsRecordsOutputArgs {
      */
     searchMode?: pulumi.Input<string | undefined>;
     /**
-     * Record status. Valid values: `ENABLE` and `DISABLE`.
+     * Record status. Valid values: `ENABLE` and `DISABLE`. Default Value: `ENABLE`.
      */
     status?: pulumi.Input<string | undefined>;
     /**
-     * Record type. Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `REDIRECT_URL`, `FORWORD_URL` .
+     * Record type. Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `CAA`, `REDIRECT_URL`, `FORWORD_URL`.
      */
     type?: pulumi.Input<string | undefined>;
     /**

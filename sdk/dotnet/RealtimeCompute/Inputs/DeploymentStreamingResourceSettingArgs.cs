@@ -25,7 +25,7 @@ namespace Pulumi.AliCloud.RealtimeCompute.Inputs
         public Input<Inputs.DeploymentStreamingResourceSettingExpertResourceSettingArgs>? ExpertResourceSetting { get; set; }
 
         /// <summary>
-        /// Resource mode used in streaming mode, valid values: BASIC or EXPERT
+        /// Resource mode used in streaming mode, valid values: `BASIC` or `EXPERT`
         /// </summary>
         [Input("resourceSettingMode")]
         public Input<string>? ResourceSettingMode { get; set; }

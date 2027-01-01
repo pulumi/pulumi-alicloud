@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetConnectionsResult {
     /**
-     * @return Public network details of the specified resource. contains the following attributes:
+     * @return Public network details of the specified resource.
      * 
      */
     private List<GetConnectionsConnection> connections;
@@ -25,7 +25,7 @@ public final class GetConnectionsResult {
      */
     private String id;
     /**
-     * @return A list of Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance ids.
+     * @return (List) A list of Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance ids.
      * 
      */
     private String ids;
@@ -33,7 +33,7 @@ public final class GetConnectionsResult {
 
     private GetConnectionsResult() {}
     /**
-     * @return Public network details of the specified resource. contains the following attributes:
+     * @return Public network details of the specified resource.
      * 
      */
     public List<GetConnectionsConnection> connections() {
@@ -47,7 +47,7 @@ public final class GetConnectionsResult {
         return this.id;
     }
     /**
-     * @return A list of Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance ids.
+     * @return (List) A list of Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance ids.
      * 
      */
     public String ids() {

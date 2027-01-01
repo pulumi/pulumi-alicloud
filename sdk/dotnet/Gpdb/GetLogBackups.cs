@@ -253,7 +253,7 @@ namespace Pulumi.AliCloud.Gpdb
     public sealed class GetLogBackupsResult
     {
         /// <summary>
-        /// The ID of the Master node of the instance.
+        /// (String) The ID of the Master node of the instance.
         /// </summary>
         public readonly string DbInstanceId;
         public readonly string? EndTime;
@@ -262,11 +262,11 @@ namespace Pulumi.AliCloud.Gpdb
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Logbackup IDs.
+        /// (List) A list of Logbackup IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// A list of Logbackup Entries. Each element contains the following attributes:
+        /// A list of Logbackup Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetLogBackupsLogbackupResult> Logbackups;
         public readonly string? OutputFile;

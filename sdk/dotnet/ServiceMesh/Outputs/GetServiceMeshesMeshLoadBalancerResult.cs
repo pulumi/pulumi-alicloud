@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.ServiceMesh.Outputs
     public sealed class GetServiceMeshesMeshLoadBalancerResult
     {
         /// <summary>
-        /// The IP address of a public network exposed API Server corresponding to the Load Balance.
+        /// (String) The IP address of a public network exposed API Server corresponding to the Load Balance.
         /// </summary>
         public readonly string ApiServerLoadbalancerId;
         /// <summary>
-        /// Whether to use the IP address of a public network exposed the API Server.
+        /// (Bool) Whether to use the IP address of a public network exposed the API Server.
         /// </summary>
         public readonly bool ApiServerPublicEip;
         /// <summary>
-        /// Whether to use the IP address of a public network exposure the Istio Pilot.
+        /// (Bool) Whether to use the IP address of a public network exposure the Istio Pilot.
         /// </summary>
         public readonly bool PilotPublicEip;
         /// <summary>
-        /// The IP address of a public network exposure Istio Pilot corresponds to the Load Balance.
+        /// (String) The IP address of a public network exposure Istio Pilot corresponds to the Load Balance.
         /// </summary>
         public readonly string PilotPublicLoadbalancerId;
 

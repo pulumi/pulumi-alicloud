@@ -12,26 +12,26 @@ import java.util.Objects;
 @CustomType
 public final class GetStocksStock {
     /**
-     * @return A list of available gateway class in this Zone ID.
+     * @return (List) A list of available gateway class in this Zone ID.
      * 
      */
     private List<String> availableGatewayClasses;
     /**
-     * @return The Zone ID.
+     * @return (String) The Zone ID.
      * 
      */
     private String zoneId;
 
     private GetStocksStock() {}
     /**
-     * @return A list of available gateway class in this Zone ID.
+     * @return (List) A list of available gateway class in this Zone ID.
      * 
      */
     public List<String> availableGatewayClasses() {
         return this.availableGatewayClasses;
     }
     /**
-     * @return The Zone ID.
+     * @return (String) The Zone ID.
      * 
      */
     public String zoneId() {

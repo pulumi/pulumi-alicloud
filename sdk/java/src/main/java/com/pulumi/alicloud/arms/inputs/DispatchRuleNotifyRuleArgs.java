@@ -17,14 +17,14 @@ public final class DispatchRuleNotifyRuleArgs extends com.pulumi.resources.Resou
     public static final DispatchRuleNotifyRuleArgs Empty = new DispatchRuleNotifyRuleArgs();
 
     /**
-     * The notification method. Valid values: dingTalk, sms, webhook, email, and wechat.
+     * The notification method. Valid values: `dingTalk`, `sms`, `webhook`, `email`, and `wechat`.
      * 
      */
     @Import(name="notifyChannels", required=true)
     private Output<List<String>> notifyChannels;
 
     /**
-     * @return The notification method. Valid values: dingTalk, sms, webhook, email, and wechat.
+     * @return The notification method. Valid values: `dingTalk`, `sms`, `webhook`, `email`, and `wechat`.
      * 
      */
     public Output<List<String>> notifyChannels() {
@@ -104,7 +104,7 @@ public final class DispatchRuleNotifyRuleArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param notifyChannels The notification method. Valid values: dingTalk, sms, webhook, email, and wechat.
+         * @param notifyChannels The notification method. Valid values: `dingTalk`, `sms`, `webhook`, `email`, and `wechat`.
          * 
          * @return builder
          * 
@@ -115,7 +115,7 @@ public final class DispatchRuleNotifyRuleArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param notifyChannels The notification method. Valid values: dingTalk, sms, webhook, email, and wechat.
+         * @param notifyChannels The notification method. Valid values: `dingTalk`, `sms`, `webhook`, `email`, and `wechat`.
          * 
          * @return builder
          * 
@@ -125,7 +125,7 @@ public final class DispatchRuleNotifyRuleArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param notifyChannels The notification method. Valid values: dingTalk, sms, webhook, email, and wechat.
+         * @param notifyChannels The notification method. Valid values: `dingTalk`, `sms`, `webhook`, `email`, and `wechat`.
          * 
          * @return builder
          * 

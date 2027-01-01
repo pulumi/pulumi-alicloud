@@ -72,17 +72,17 @@ type GetDdosCooPortsArgs struct {
 
 // A collection of values returned by getDdosCooPorts.
 type GetDdosCooPortsResult struct {
-	// The forwarding port.
+	// (String) The forwarding port.
 	FrontendPort *string `pulumi:"frontendPort"`
-	// The forwarding protocol.
+	// (String) The forwarding protocol.
 	FrontendProtocol *string `pulumi:"frontendProtocol"`
 	// The provider-assigned unique ID for this managed resource.
 	Id  string   `pulumi:"id"`
 	Ids []string `pulumi:"ids"`
-	// The Ddoscoo instance ID.
+	// (String) The Ddoscoo instance ID.
 	InstanceId string  `pulumi:"instanceId"`
 	OutputFile *string `pulumi:"outputFile"`
-	// A list of DdosCoo Ports. Each element contains the following attributes:
+	// A list of DdosCoo Ports.
 	Ports []GetDdosCooPortsPort `pulumi:"ports"`
 }
 
@@ -124,12 +124,12 @@ func (o GetDdosCooPortsResultOutput) ToGetDdosCooPortsResultOutputWithContext(ct
 	return o
 }
 
-// The forwarding port.
+// (String) The forwarding port.
 func (o GetDdosCooPortsResultOutput) FrontendPort() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDdosCooPortsResult) *string { return v.FrontendPort }).(pulumi.StringPtrOutput)
 }
 
-// The forwarding protocol.
+// (String) The forwarding protocol.
 func (o GetDdosCooPortsResultOutput) FrontendProtocol() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDdosCooPortsResult) *string { return v.FrontendProtocol }).(pulumi.StringPtrOutput)
 }
@@ -143,7 +143,7 @@ func (o GetDdosCooPortsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDdosCooPortsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// The Ddoscoo instance ID.
+// (String) The Ddoscoo instance ID.
 func (o GetDdosCooPortsResultOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDdosCooPortsResult) string { return v.InstanceId }).(pulumi.StringOutput)
 }
@@ -152,7 +152,7 @@ func (o GetDdosCooPortsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDdosCooPortsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of DdosCoo Ports. Each element contains the following attributes:
+// A list of DdosCoo Ports.
 func (o GetDdosCooPortsResultOutput) Ports() GetDdosCooPortsPortArrayOutput {
 	return o.ApplyT(func(v GetDdosCooPortsResult) []GetDdosCooPortsPort { return v.Ports }).(GetDdosCooPortsPortArrayOutput)
 }

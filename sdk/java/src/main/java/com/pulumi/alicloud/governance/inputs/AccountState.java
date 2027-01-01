@@ -163,14 +163,14 @@ public final class AccountState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Account registration status. Value:
+     * (String) Account registration status. Value:
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Account registration status. Value:
+     * @return (String) Account registration status. Value:
      * 
      */
     public Optional<Output<String>> status() {
@@ -412,7 +412,7 @@ public final class AccountState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Account registration status. Value:
+         * @param status (String) Account registration status. Value:
          * 
          * @return builder
          * 
@@ -423,7 +423,7 @@ public final class AccountState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Account registration status. Value:
+         * @param status (String) Account registration status. Value:
          * 
          * @return builder
          * 

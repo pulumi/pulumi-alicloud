@@ -35,6 +35,8 @@ import javax.annotation.Nullable;
  * 
  * &gt; **NOTE:** Available since v1.240.0.
  * 
+ * &gt; **NOTE:** Reading or importing a gateway requires the `apig:ListGatewayFeatures` permission. Changing `logConfig` additionally requires the `apig:UpdateGatewayFeature` permission.
+ * 
  * ## Example Usage
  * 
  * Basic Usage
@@ -51,6 +53,10 @@ import javax.annotation.Nullable;
  * import com.pulumi.alicloud.vpc.VpcFunctions;
  * import com.pulumi.alicloud.vpc.inputs.GetNetworksArgs;
  * import com.pulumi.alicloud.vpc.inputs.GetSwitchesArgs;
+ * import com.pulumi.random.Integer;
+ * import com.pulumi.random.IntegerArgs;
+ * import com.pulumi.alicloud.log.Project;
+ * import com.pulumi.alicloud.log.ProjectArgs;
  * import com.pulumi.alicloud.apig.Gateway;
  * import com.pulumi.alicloud.apig.GatewayArgs;
  * import com.pulumi.alicloud.apig.inputs.GatewayNetworkAccessConfigArgs;
@@ -85,13 +91,24 @@ import javax.annotation.Nullable;
  *             .vpcId(defaultGetNetworks.ids()[0])
  *             .build());
  * 
+ *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+ *             .max(99999)
+ *             .min(10000)
+ *             .build());
+ * 
+ *         var defaultProject = new Project("defaultProject", ProjectArgs.builder()
+ *             .projectName(String.format("terraform-example-%s", defaultInteger.get("result")))
+ *             .description(name)
+ *             .build());
+ * 
  *         var defaultGateway = new Gateway("defaultGateway", GatewayArgs.builder()
  *             .networkAccessConfig(GatewayNetworkAccessConfigArgs.builder()
  *                 .type("Intranet")
  *                 .build())
  *             .logConfig(GatewayLogConfigArgs.builder()
  *                 .sls(GatewayLogConfigSlsArgs.builder()
- *                     .enable(false)
+ *                     .enable(true)
+ *                     .projectName(defaultProject.projectName())
  *                     .build())
  *                 .build())
  *             .resourceGroupId(default_.ids()[1])
@@ -134,28 +151,28 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:apig/gateway:Gateway")
 public class Gateway extends com.pulumi.resources.CustomResource {
     /**
-     * The source from which the gateway was created.
+     * (String) The source from which the gateway was created.
      * 
      */
     @Export(name="createFrom", refs={String.class}, tree="[0]")
     private Output<String> createFrom;
 
     /**
-     * @return The source from which the gateway was created.
+     * @return (String) The source from which the gateway was created.
      * 
      */
     public Output<String> createFrom() {
         return this.createFrom;
     }
     /**
-     * The creation timestamp. Unit: milliseconds.
+     * (Int) The creation timestamp. Unit: milliseconds.
      * 
      */
     @Export(name="createTime", refs={Integer.class}, tree="[0]")
     private Output<Integer> createTime;
 
     /**
-     * @return The creation timestamp. Unit: milliseconds.
+     * @return (Int) The creation timestamp. Unit: milliseconds.
      * 
      */
     public Output<Integer> createTime() {
@@ -176,14 +193,14 @@ public class Gateway extends com.pulumi.resources.CustomResource {
         return this.environments;
     }
     /**
-     * Timestamp indicating when the subscription expires. Unit: milliseconds.
+     * (Int) Timestamp indicating when the subscription expires. Unit: milliseconds.
      * 
      */
     @Export(name="expireTime", refs={Integer.class}, tree="[0]")
     private Output<Integer> expireTime;
 
     /**
-     * @return Timestamp indicating when the subscription expires. Unit: milliseconds.
+     * @return (Int) Timestamp indicating when the subscription expires. Unit: milliseconds.
      * 
      */
     public Output<Integer> expireTime() {
@@ -256,14 +273,14 @@ public class Gateway extends com.pulumi.resources.CustomResource {
         return this.loadBalancers;
     }
     /**
-     * The log configuration for the gateway instance. See `logConfig` below. **Note: The parameter is immutable after resource creation.**
+     * The log configuration for the gateway instance. See `logConfig` below. Removing this block disables SLS logging and clears the SLS project configured on the gateway.
      * 
      */
     @Export(name="logConfig", refs={GatewayLogConfig.class}, tree="[0]")
     private Output</* @Nullable */ GatewayLogConfig> logConfig;
 
     /**
-     * @return The log configuration for the gateway instance. See `logConfig` below. **Note: The parameter is immutable after resource creation.**
+     * @return The log configuration for the gateway instance. See `logConfig` below. Removing this block disables SLS logging and clears the SLS project configured on the gateway.
      * 
      */
     public Output<Optional<GatewayLogConfig>> logConfig() {
@@ -285,8 +302,8 @@ public class Gateway extends com.pulumi.resources.CustomResource {
     }
     /**
      * Payment type. Valid values:
-     * - PayAsYouGo: Pay-as-you-go.
-     * - Subscription: Subscription.
+     * - `PayAsYouGo`: Pay-as-you-go.
+     * - `Subscription`: Subscription.
      * 
      */
     @Export(name="paymentType", refs={String.class}, tree="[0]")
@@ -294,8 +311,8 @@ public class Gateway extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Payment type. Valid values:
-     * - PayAsYouGo: Pay-as-you-go.
-     * - Subscription: Subscription.
+     * - `PayAsYouGo`: Pay-as-you-go.
+     * - `Subscription`: Subscription.
      * 
      */
     public Output<String> paymentType() {
@@ -330,30 +347,62 @@ public class Gateway extends com.pulumi.resources.CustomResource {
         return this.securityGroups;
     }
     /**
-     * Gateway specification:
-     * - apigw.small.x1: Small specification.
+     * Gateway specification. Supported values:
+     * - `apigw.small.x1`: Small specification.
+     * - `apigw.small.x2`: Small specification 2.
+     * - `apigw.small.x4`: Small specification 4.
+     * - `apigw.medium.x1`: Medium specification.
+     * - `apigw.medium.x2`: Medium specification 2.
+     * - `apigw.medium.x3`: Medium specification 3.
+     * - `apigw.large.x1`: Large specification.
+     * - `apigw.large.x2`: Large specification 2.
+     * - `apigw.large.x3`: Large specification 3.
+     * - `apigw.large.x4`: Large specification 4.
+     * - `apigw.dev.x1`: Developer specification.
+     * - `apigw.serverless.v2`: API multi-tenant Serverless V2 specification.
+     * - `aigw.serverless.v2`: General V2 transition specification for AI Serverless.
+     * - `aigw.serverless.v2.standard`: AI multi-tenant V2 standard specification.
+     * - `aigw.serverless.v2.enterprise`: AI multi-tenant V2 enterprise specification.
+     * 
+     * &gt; **NOTE:** `spec` is required when `gatewayEdition` is `Serverless` or `MultiTenantServerless`. `apigw.serverless.v2` is allowed only with the API `gatewayType`; `aigw.serverless.v2` is a transitional V2 input that must be normalized by `gatewayMode` or the request is rejected.
      * 
      */
     @Export(name="spec", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> spec;
 
     /**
-     * @return Gateway specification:
-     * - apigw.small.x1: Small specification.
+     * @return Gateway specification. Supported values:
+     * - `apigw.small.x1`: Small specification.
+     * - `apigw.small.x2`: Small specification 2.
+     * - `apigw.small.x4`: Small specification 4.
+     * - `apigw.medium.x1`: Medium specification.
+     * - `apigw.medium.x2`: Medium specification 2.
+     * - `apigw.medium.x3`: Medium specification 3.
+     * - `apigw.large.x1`: Large specification.
+     * - `apigw.large.x2`: Large specification 2.
+     * - `apigw.large.x3`: Large specification 3.
+     * - `apigw.large.x4`: Large specification 4.
+     * - `apigw.dev.x1`: Developer specification.
+     * - `apigw.serverless.v2`: API multi-tenant Serverless V2 specification.
+     * - `aigw.serverless.v2`: General V2 transition specification for AI Serverless.
+     * - `aigw.serverless.v2.standard`: AI multi-tenant V2 standard specification.
+     * - `aigw.serverless.v2.enterprise`: AI multi-tenant V2 enterprise specification.
+     * 
+     * &gt; **NOTE:** `spec` is required when `gatewayEdition` is `Serverless` or `MultiTenantServerless`. `apigw.serverless.v2` is allowed only with the API `gatewayType`; `aigw.serverless.v2` is a transitional V2 input that must be normalized by `gatewayMode` or the request is rejected.
      * 
      */
     public Output<Optional<String>> spec() {
         return Codegen.optional(this.spec);
     }
     /**
-     * The status of the gateway.
+     * (String) The status of the load balancer.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the gateway.
+     * @return (String) The status of the load balancer.
      * 
      */
     public Output<String> status() {
@@ -374,42 +423,42 @@ public class Gateway extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.tags);
     }
     /**
-     * The target version of the gateway instance.
+     * (String) The target version of the gateway instance.
      * 
      */
     @Export(name="targetVersion", refs={String.class}, tree="[0]")
     private Output<String> targetVersion;
 
     /**
-     * @return The target version of the gateway instance.
+     * @return (String) The target version of the gateway instance.
      * 
      */
     public Output<String> targetVersion() {
         return this.targetVersion;
     }
     /**
-     * The timestamp when the gateway was last updated. Unit: milliseconds.
+     * (Int) The timestamp when the gateway was last updated. Unit: milliseconds.
      * 
      */
     @Export(name="updateTime", refs={Integer.class}, tree="[0]")
     private Output<Integer> updateTime;
 
     /**
-     * @return The timestamp when the gateway was last updated. Unit: milliseconds.
+     * @return (Int) The timestamp when the gateway was last updated. Unit: milliseconds.
      * 
      */
     public Output<Integer> updateTime() {
         return this.updateTime;
     }
     /**
-     * The current running version of the gateway instance.
+     * (String) The current running version of the gateway instance.
      * 
      */
     @Export(name="version", refs={String.class}, tree="[0]")
     private Output<String> version;
 
     /**
-     * @return The current running version of the gateway instance.
+     * @return (String) The current running version of the gateway instance.
      * 
      */
     public Output<String> version() {
@@ -444,14 +493,14 @@ public class Gateway extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.vswitch);
     }
     /**
-     * The availability zone selection option for the gateway. See `zoneConfig` below. **Note: The parameter is immutable after resource creation.**
+     * The availability zone selection option for the gateway. See `zoneConfig` below. **Note: The parameter is immutable after resource creation. This parameter is not returned by the API and must be manually configured after import.**
      * 
      */
     @Export(name="zoneConfig", refs={GatewayZoneConfig.class}, tree="[0]")
     private Output<GatewayZoneConfig> zoneConfig;
 
     /**
-     * @return The availability zone selection option for the gateway. See `zoneConfig` below. **Note: The parameter is immutable after resource creation.**
+     * @return The availability zone selection option for the gateway. See `zoneConfig` below. **Note: The parameter is immutable after resource creation. This parameter is not returned by the API and must be manually configured after import.**
      * 
      */
     public Output<GatewayZoneConfig> zoneConfig() {

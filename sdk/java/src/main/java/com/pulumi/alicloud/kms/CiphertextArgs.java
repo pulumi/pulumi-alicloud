@@ -81,14 +81,14 @@ public final class CiphertextArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The version of the write-only plaintext. The write-only plaintext is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `plaintextWo` value.
+     * The version of the write-only plaintext. The write-only plaintext is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `plaintextWo` value. This parameter must be specified together with `plaintextWo`.
      * 
      */
     @Import(name="plaintextWoVersion")
     private @Nullable Output<Integer> plaintextWoVersion;
 
     /**
-     * @return The version of the write-only plaintext. The write-only plaintext is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `plaintextWo` value.
+     * @return The version of the write-only plaintext. The write-only plaintext is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `plaintextWo` value. This parameter must be specified together with `plaintextWo`.
      * 
      */
     public Optional<Output<Integer>> plaintextWoVersion() {
@@ -210,7 +210,7 @@ public final class CiphertextArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param plaintextWoVersion The version of the write-only plaintext. The write-only plaintext is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `plaintextWo` value.
+         * @param plaintextWoVersion The version of the write-only plaintext. The write-only plaintext is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `plaintextWo` value. This parameter must be specified together with `plaintextWo`.
          * 
          * @return builder
          * 
@@ -221,7 +221,7 @@ public final class CiphertextArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param plaintextWoVersion The version of the write-only plaintext. The write-only plaintext is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `plaintextWo` value.
+         * @param plaintextWoVersion The version of the write-only plaintext. The write-only plaintext is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `plaintextWo` value. This parameter must be specified together with `plaintextWo`.
          * 
          * @return builder
          * 

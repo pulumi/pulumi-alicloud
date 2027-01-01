@@ -13,7 +13,7 @@ namespace Pulumi.AliCloud.ThreatDetection.Inputs
     public sealed class HoneypotPresetMetaGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Burp counter.
+        /// Burp counter. Valid values: `Close`, `Open`.
         /// </summary>
         [Input("burp", required: true)]
         public Input<string> Burp { get; set; } = null!;
@@ -25,7 +25,7 @@ namespace Pulumi.AliCloud.ThreatDetection.Inputs
         public Input<bool>? PortraitOption { get; set; }
 
         /// <summary>
-        /// Git countered.
+        /// Git countered. Valid values: `Close`, `Open`.
         /// </summary>
         [Input("trojanGit")]
         public Input<string>? TrojanGit { get; set; }

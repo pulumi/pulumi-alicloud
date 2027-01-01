@@ -176,21 +176,25 @@ import (
 //
 // 📚 Need more examples? VIEW MORE EXAMPLES
 //
-// ## Ignoring Changes to tags and userData
+// ## Import
 //
-// > **NOTE:** You can utilize the generic Terraform resource lifecycle configuration block with `ignoreChanges` to create a  a autoscaler group, then ignore any changes to that tags and userData caused externally (e.g. Application Autoscaling).
+// Cs Kubernetes Autoscaler can be imported using the id, e.g.
+//
+// ```sh
+// $ pulumi import alicloud:cs/kubernetesAutoscaler:KubernetesAutoscaler example <id>
+// ```
 type KubernetesAutoscaler struct {
 	pulumi.CustomResourceState
 
 	// The id of kubernetes cluster.
 	ClusterId pulumi.StringOutput `pulumi:"clusterId"`
-	// The coolDownDuration option of cluster-autoscaler.
+	// The `coolDownDuration` option of cluster-autoscaler.
 	CoolDownDuration pulumi.StringOutput `pulumi:"coolDownDuration"`
-	// The deferScaleInDuration option of cluster-autoscaler.
+	// The `deferScaleInDuration` option of cluster-autoscaler.
 	DeferScaleInDuration pulumi.StringOutput `pulumi:"deferScaleInDuration"`
 	// The list of the node pools. See `nodepools` below.
 	Nodepools KubernetesAutoscalerNodepoolArrayOutput `pulumi:"nodepools"`
-	// Enable autoscaler access to alibabacloud service by ecs ramrole token. default: false
+	// Enable autoscaler access to alibabacloud service by ecs ramrole token. default: `false`
 	UseEcsRamRoleToken pulumi.BoolPtrOutput `pulumi:"useEcsRamRoleToken"`
 	// The utilization option of cluster-autoscaler.
 	Utilization pulumi.StringOutput `pulumi:"utilization"`
@@ -240,13 +244,13 @@ func GetKubernetesAutoscaler(ctx *pulumi.Context,
 type kubernetesAutoscalerState struct {
 	// The id of kubernetes cluster.
 	ClusterId *string `pulumi:"clusterId"`
-	// The coolDownDuration option of cluster-autoscaler.
+	// The `coolDownDuration` option of cluster-autoscaler.
 	CoolDownDuration *string `pulumi:"coolDownDuration"`
-	// The deferScaleInDuration option of cluster-autoscaler.
+	// The `deferScaleInDuration` option of cluster-autoscaler.
 	DeferScaleInDuration *string `pulumi:"deferScaleInDuration"`
 	// The list of the node pools. See `nodepools` below.
 	Nodepools []KubernetesAutoscalerNodepool `pulumi:"nodepools"`
-	// Enable autoscaler access to alibabacloud service by ecs ramrole token. default: false
+	// Enable autoscaler access to alibabacloud service by ecs ramrole token. default: `false`
 	UseEcsRamRoleToken *bool `pulumi:"useEcsRamRoleToken"`
 	// The utilization option of cluster-autoscaler.
 	Utilization *string `pulumi:"utilization"`
@@ -255,13 +259,13 @@ type kubernetesAutoscalerState struct {
 type KubernetesAutoscalerState struct {
 	// The id of kubernetes cluster.
 	ClusterId pulumi.StringPtrInput
-	// The coolDownDuration option of cluster-autoscaler.
+	// The `coolDownDuration` option of cluster-autoscaler.
 	CoolDownDuration pulumi.StringPtrInput
-	// The deferScaleInDuration option of cluster-autoscaler.
+	// The `deferScaleInDuration` option of cluster-autoscaler.
 	DeferScaleInDuration pulumi.StringPtrInput
 	// The list of the node pools. See `nodepools` below.
 	Nodepools KubernetesAutoscalerNodepoolArrayInput
-	// Enable autoscaler access to alibabacloud service by ecs ramrole token. default: false
+	// Enable autoscaler access to alibabacloud service by ecs ramrole token. default: `false`
 	UseEcsRamRoleToken pulumi.BoolPtrInput
 	// The utilization option of cluster-autoscaler.
 	Utilization pulumi.StringPtrInput
@@ -280,13 +284,13 @@ func KubernetesAutoscalerExists(ctx *pulumi.Context,
 type kubernetesAutoscalerArgs struct {
 	// The id of kubernetes cluster.
 	ClusterId string `pulumi:"clusterId"`
-	// The coolDownDuration option of cluster-autoscaler.
+	// The `coolDownDuration` option of cluster-autoscaler.
 	CoolDownDuration string `pulumi:"coolDownDuration"`
-	// The deferScaleInDuration option of cluster-autoscaler.
+	// The `deferScaleInDuration` option of cluster-autoscaler.
 	DeferScaleInDuration string `pulumi:"deferScaleInDuration"`
 	// The list of the node pools. See `nodepools` below.
 	Nodepools []KubernetesAutoscalerNodepool `pulumi:"nodepools"`
-	// Enable autoscaler access to alibabacloud service by ecs ramrole token. default: false
+	// Enable autoscaler access to alibabacloud service by ecs ramrole token. default: `false`
 	UseEcsRamRoleToken *bool `pulumi:"useEcsRamRoleToken"`
 	// The utilization option of cluster-autoscaler.
 	Utilization string `pulumi:"utilization"`
@@ -296,13 +300,13 @@ type kubernetesAutoscalerArgs struct {
 type KubernetesAutoscalerArgs struct {
 	// The id of kubernetes cluster.
 	ClusterId pulumi.StringInput
-	// The coolDownDuration option of cluster-autoscaler.
+	// The `coolDownDuration` option of cluster-autoscaler.
 	CoolDownDuration pulumi.StringInput
-	// The deferScaleInDuration option of cluster-autoscaler.
+	// The `deferScaleInDuration` option of cluster-autoscaler.
 	DeferScaleInDuration pulumi.StringInput
 	// The list of the node pools. See `nodepools` below.
 	Nodepools KubernetesAutoscalerNodepoolArrayInput
-	// Enable autoscaler access to alibabacloud service by ecs ramrole token. default: false
+	// Enable autoscaler access to alibabacloud service by ecs ramrole token. default: `false`
 	UseEcsRamRoleToken pulumi.BoolPtrInput
 	// The utilization option of cluster-autoscaler.
 	Utilization pulumi.StringInput
@@ -400,12 +404,12 @@ func (o KubernetesAutoscalerOutput) ClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v *KubernetesAutoscaler) pulumi.StringOutput { return v.ClusterId }).(pulumi.StringOutput)
 }
 
-// The coolDownDuration option of cluster-autoscaler.
+// The `coolDownDuration` option of cluster-autoscaler.
 func (o KubernetesAutoscalerOutput) CoolDownDuration() pulumi.StringOutput {
 	return o.ApplyT(func(v *KubernetesAutoscaler) pulumi.StringOutput { return v.CoolDownDuration }).(pulumi.StringOutput)
 }
 
-// The deferScaleInDuration option of cluster-autoscaler.
+// The `deferScaleInDuration` option of cluster-autoscaler.
 func (o KubernetesAutoscalerOutput) DeferScaleInDuration() pulumi.StringOutput {
 	return o.ApplyT(func(v *KubernetesAutoscaler) pulumi.StringOutput { return v.DeferScaleInDuration }).(pulumi.StringOutput)
 }
@@ -415,7 +419,7 @@ func (o KubernetesAutoscalerOutput) Nodepools() KubernetesAutoscalerNodepoolArra
 	return o.ApplyT(func(v *KubernetesAutoscaler) KubernetesAutoscalerNodepoolArrayOutput { return v.Nodepools }).(KubernetesAutoscalerNodepoolArrayOutput)
 }
 
-// Enable autoscaler access to alibabacloud service by ecs ramrole token. default: false
+// Enable autoscaler access to alibabacloud service by ecs ramrole token. default: `false`
 func (o KubernetesAutoscalerOutput) UseEcsRamRoleToken() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *KubernetesAutoscaler) pulumi.BoolPtrOutput { return v.UseEcsRamRoleToken }).(pulumi.BoolPtrOutput)
 }

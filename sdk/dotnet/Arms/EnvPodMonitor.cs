@@ -155,7 +155,7 @@ namespace Pulumi.AliCloud.Arms
     ///       app: arms-prometheus-ack-arms-prometheus
     ///       release: arms-prometheus
     ///   namespaceSelector:
-    ///     any: true    
+    ///     any: true
     ///   podMetricsEndpoints:
     ///   - interval: 30s
     ///     targetPort: 9335
@@ -183,7 +183,7 @@ namespace Pulumi.AliCloud.Arms
     public partial class EnvPodMonitor : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Language environment, default is Chinese zh | en.
+        /// Language environment, default is Chinese zh | en. Valid values: `Zh`, `En`.
         /// </summary>
         [Output("aliyunLang")]
         public Output<string?> AliyunLang { get; private set; } = null!;
@@ -195,7 +195,7 @@ namespace Pulumi.AliCloud.Arms
         public Output<string> ConfigYaml { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the resource.
+        /// (String) The name of the resource.
         /// </summary>
         [Output("envPodMonitorName")]
         public Output<string> EnvPodMonitorName { get; private set; } = null!;
@@ -207,13 +207,13 @@ namespace Pulumi.AliCloud.Arms
         public Output<string> EnvironmentId { get; private set; } = null!;
 
         /// <summary>
-        /// Resource namespace.
+        /// (String) Resource namespace.
         /// </summary>
         [Output("namespace")]
         public Output<string> Namespace { get; private set; } = null!;
 
         /// <summary>
-        /// PodMonitor status.
+        /// (String) PodMonitor status.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -265,7 +265,7 @@ namespace Pulumi.AliCloud.Arms
     public sealed class EnvPodMonitorArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Language environment, default is Chinese zh | en.
+        /// Language environment, default is Chinese zh | en. Valid values: `Zh`, `En`.
         /// </summary>
         [Input("aliyunLang")]
         public Input<string>? AliyunLang { get; set; }
@@ -291,7 +291,7 @@ namespace Pulumi.AliCloud.Arms
     public sealed class EnvPodMonitorState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Language environment, default is Chinese zh | en.
+        /// Language environment, default is Chinese zh | en. Valid values: `Zh`, `En`.
         /// </summary>
         [Input("aliyunLang")]
         public Input<string>? AliyunLang { get; set; }
@@ -303,7 +303,7 @@ namespace Pulumi.AliCloud.Arms
         public Input<string>? ConfigYaml { get; set; }
 
         /// <summary>
-        /// The name of the resource.
+        /// (String) The name of the resource.
         /// </summary>
         [Input("envPodMonitorName")]
         public Input<string>? EnvPodMonitorName { get; set; }
@@ -315,13 +315,13 @@ namespace Pulumi.AliCloud.Arms
         public Input<string>? EnvironmentId { get; set; }
 
         /// <summary>
-        /// Resource namespace.
+        /// (String) Resource namespace.
         /// </summary>
         [Input("namespace")]
         public Input<string>? Namespace { get; set; }
 
         /// <summary>
-        /// PodMonitor status.
+        /// (String) PodMonitor status.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

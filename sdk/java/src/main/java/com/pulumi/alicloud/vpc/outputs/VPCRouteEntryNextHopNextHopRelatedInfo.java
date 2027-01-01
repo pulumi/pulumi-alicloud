@@ -12,38 +12,38 @@ import javax.annotation.Nullable;
 @CustomType
 public final class VPCRouteEntryNextHopNextHopRelatedInfo {
     /**
-     * @return InstanceId
+     * @return (String) InstanceId
      * 
      */
     private @Nullable String instanceId;
     /**
-     * @return InstanceType
+     * @return (String) InstanceType
      * 
      */
     private @Nullable String instanceType;
     /**
-     * @return The region of the instance associated with the next hop.
+     * @return (String) The region of the instance associated with the next hop.
      * 
      */
     private @Nullable String regionId;
 
     private VPCRouteEntryNextHopNextHopRelatedInfo() {}
     /**
-     * @return InstanceId
+     * @return (String) InstanceId
      * 
      */
     public Optional<String> instanceId() {
         return Optional.ofNullable(this.instanceId);
     }
     /**
-     * @return InstanceType
+     * @return (String) InstanceType
      * 
      */
     public Optional<String> instanceType() {
         return Optional.ofNullable(this.instanceType);
     }
     /**
-     * @return The region of the instance associated with the next hop.
+     * @return (String) The region of the instance associated with the next hop.
      * 
      */
     public Optional<String> regionId() {

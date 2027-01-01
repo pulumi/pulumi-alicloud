@@ -28,14 +28,14 @@ public final class DiAlarmRuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Resource attribute field representing resource level ID
+     * (Int) Resource attribute field representing resource level ID
      * 
      */
     @Import(name="diAlarmRuleId")
     private @Nullable Output<Integer> diAlarmRuleId;
 
     /**
-     * @return Resource attribute field representing resource level ID
+     * @return (Int) Resource attribute field representing resource level ID
      * 
      */
     public Optional<Output<Integer>> diAlarmRuleId() {
@@ -80,20 +80,20 @@ public final class DiAlarmRuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Alarm indicator type. Optional enumerated values:
-     * - Heartbeat (task status alarm)
-     * - FailoverCount(failover times alarm)
-     * - Delay (task Delay alarm)
+     * Alarm indicator type. Supported values:
+     * - `Heartbeat`: Task status alarm.
+     * - `FailoverCount`: Failover times alarm.
+     * - `Delay`: Task delay alarm.
      * 
      */
     @Import(name="metricType")
     private @Nullable Output<String> metricType;
 
     /**
-     * @return Alarm indicator type. Optional enumerated values:
-     * - Heartbeat (task status alarm)
-     * - FailoverCount(failover times alarm)
-     * - Delay (task Delay alarm)
+     * @return Alarm indicator type. Supported values:
+     * - `Heartbeat`: Task status alarm.
+     * - `FailoverCount`: Failover times alarm.
+     * - `Delay`: Task delay alarm.
      * 
      */
     public Optional<Output<String>> metricType() {
@@ -171,7 +171,7 @@ public final class DiAlarmRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param diAlarmRuleId Resource attribute field representing resource level ID
+         * @param diAlarmRuleId (Int) Resource attribute field representing resource level ID
          * 
          * @return builder
          * 
@@ -182,7 +182,7 @@ public final class DiAlarmRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param diAlarmRuleId Resource attribute field representing resource level ID
+         * @param diAlarmRuleId (Int) Resource attribute field representing resource level ID
          * 
          * @return builder
          * 
@@ -243,10 +243,10 @@ public final class DiAlarmRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metricType Alarm indicator type. Optional enumerated values:
-         * - Heartbeat (task status alarm)
-         * - FailoverCount(failover times alarm)
-         * - Delay (task Delay alarm)
+         * @param metricType Alarm indicator type. Supported values:
+         * - `Heartbeat`: Task status alarm.
+         * - `FailoverCount`: Failover times alarm.
+         * - `Delay`: Task delay alarm.
          * 
          * @return builder
          * 
@@ -257,10 +257,10 @@ public final class DiAlarmRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metricType Alarm indicator type. Optional enumerated values:
-         * - Heartbeat (task status alarm)
-         * - FailoverCount(failover times alarm)
-         * - Delay (task Delay alarm)
+         * @param metricType Alarm indicator type. Supported values:
+         * - `Heartbeat`: Task status alarm.
+         * - `FailoverCount`: Failover times alarm.
+         * - `Delay`: Task delay alarm.
          * 
          * @return builder
          * 

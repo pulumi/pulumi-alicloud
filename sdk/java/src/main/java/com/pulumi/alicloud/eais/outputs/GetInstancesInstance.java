@@ -11,37 +11,37 @@ import java.util.Objects;
 @CustomType
 public final class GetInstancesInstance {
     /**
-     * @return The ID of the ECS instance to be bound.
+     * @return (String) The ID of the ECS instance to be bound.
      * 
      */
     private String clientInstanceId;
     /**
-     * @return The name of the ECS instance bound to the EAIS instance.
+     * @return (String) The name of the ECS instance bound to the EAIS instance.
      * 
      */
     private String clientInstanceName;
     /**
-     * @return The type of the ECS instance bound to the EAIS instance.
+     * @return (String) The type of the ECS instance bound to the EAIS instance.
      * 
      */
     private String clientInstanceType;
     /**
-     * @return The ID of the Instance.
+     * @return (String) The ID of the Instance.
      * 
      */
     private String id;
     /**
-     * @return The ID of the resource.
+     * @return (String) The ID of the resource.
      * 
      */
     private String instanceId;
     /**
-     * @return The name of the resource.
+     * @return (String) The name of the resource.
      * 
      */
     private String instanceName;
     /**
-     * @return The type of the resource. Valid values: `eais.ei-a6.4xlarge`, `eais.ei-a6.2xlarge`, `eais.ei-a6.xlarge`, `eais.ei-a6.large`, `eais.ei-a6.medium`.
+     * @return EAIS instance type. Valid values: `eais.ei-a6.4xlarge`, `eais.ei-a6.2xlarge`, `eais.ei-a6.xlarge`, `eais.ei-a6.large`, `eais.ei-a6.medium`.
      * 
      */
     private String instanceType;
@@ -51,56 +51,56 @@ public final class GetInstancesInstance {
      */
     private String status;
     /**
-     * @return The ID of the region to which the EAIS instance belongs.
+     * @return (String) The ID of the region to which the EAIS instance belongs.
      * 
      */
     private String zoneId;
 
     private GetInstancesInstance() {}
     /**
-     * @return The ID of the ECS instance to be bound.
+     * @return (String) The ID of the ECS instance to be bound.
      * 
      */
     public String clientInstanceId() {
         return this.clientInstanceId;
     }
     /**
-     * @return The name of the ECS instance bound to the EAIS instance.
+     * @return (String) The name of the ECS instance bound to the EAIS instance.
      * 
      */
     public String clientInstanceName() {
         return this.clientInstanceName;
     }
     /**
-     * @return The type of the ECS instance bound to the EAIS instance.
+     * @return (String) The type of the ECS instance bound to the EAIS instance.
      * 
      */
     public String clientInstanceType() {
         return this.clientInstanceType;
     }
     /**
-     * @return The ID of the Instance.
+     * @return (String) The ID of the Instance.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ID of the resource.
+     * @return (String) The ID of the resource.
      * 
      */
     public String instanceId() {
         return this.instanceId;
     }
     /**
-     * @return The name of the resource.
+     * @return (String) The name of the resource.
      * 
      */
     public String instanceName() {
         return this.instanceName;
     }
     /**
-     * @return The type of the resource. Valid values: `eais.ei-a6.4xlarge`, `eais.ei-a6.2xlarge`, `eais.ei-a6.xlarge`, `eais.ei-a6.large`, `eais.ei-a6.medium`.
+     * @return EAIS instance type. Valid values: `eais.ei-a6.4xlarge`, `eais.ei-a6.2xlarge`, `eais.ei-a6.xlarge`, `eais.ei-a6.large`, `eais.ei-a6.medium`.
      * 
      */
     public String instanceType() {
@@ -114,7 +114,7 @@ public final class GetInstancesInstance {
         return this.status;
     }
     /**
-     * @return The ID of the region to which the EAIS instance belongs.
+     * @return (String) The ID of the region to which the EAIS instance belongs.
      * 
      */
     public String zoneId() {

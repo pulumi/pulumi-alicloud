@@ -49,15 +49,15 @@ export function getInstanceTypes(args?: GetInstanceTypesArgs, opts?: pulumi.Invo
  */
 export interface GetInstanceTypesArgs {
     /**
-     * The charge type of create hbase cluster instance, `PrePaid` or `PostPaid`.
+     * The charge type of create hbase cluster instance, `PrePaid` or `PostPaid`. Default Value: `PostPaid`.
      */
     chargeType?: string;
     /**
-     * The disk type, `cloudSsd`, `cloudEssdPl1`, `cloudEfficiency`, `localHddPro`, `localSsdPro`.
+     * The disk type, `cloudSsd`, `cloudEssdPl1`, `cloudEfficiency`, `localHddPro`, `localSsdPro`. Valid values: `cloudSsd`, `cloudEssdPl1`, `cloudEfficiency`, `localHddPro`, `localSsdPro`.
      */
     diskType?: string;
     /**
-     * The engine name, `singlehbase`, `hbase`, `hbaseue`, `bds`.
+     * The engine name, `singlehbase`, `hbase`, `hbaseue`, `bds`. Valid values: `singlehbase`, `hbase`, `hbaseue`, `bds`.
      */
     engine?: string;
     /**
@@ -88,12 +88,12 @@ export interface GetInstanceTypesArgs {
 export interface GetInstanceTypesResult {
     readonly chargeType?: string;
     /**
-     * (Available in 1.115.0+) A list of core instance types. Each element contains the following attributes:
+     * (Available in 1.115.0+) A list of core instance types.
      */
     readonly coreInstanceTypes: outputs.hbase.GetInstanceTypesCoreInstanceType[];
     readonly diskType?: string;
     /**
-     * Name of the engine.
+     * (String) Name of the engine.
      */
     readonly engine?: string;
     /**
@@ -101,25 +101,25 @@ export interface GetInstanceTypesResult {
      */
     readonly id: string;
     /**
-     * A list of instance types type IDs.
+     * (List) A list of instance types type IDs.
      */
     readonly ids: string[];
     /**
-     * Name of the instance type.
+     * (String) Name of the instance type.
      */
     readonly instanceType?: string;
     /**
-     * (Available in 1.115.0+) A list of master instance types. Each element contains the following attributes:
+     * (Available in 1.115.0+) A list of master instance types.
      */
     readonly masterInstanceTypes: outputs.hbase.GetInstanceTypesMasterInstanceType[];
     readonly outputFile?: string;
     readonly regionId?: string;
     /**
-     * (Deprecated) A list of instance types. Each element contains the following attributes:
+     * A list of instance types.
      */
     readonly types: outputs.hbase.GetInstanceTypesType[];
     /**
-     * The version of the engine.
+     * (String) The version of the engine.
      */
     readonly version?: string;
     readonly zoneId?: string;
@@ -167,15 +167,15 @@ export function getInstanceTypesOutput(args?: GetInstanceTypesOutputArgs, opts?:
  */
 export interface GetInstanceTypesOutputArgs {
     /**
-     * The charge type of create hbase cluster instance, `PrePaid` or `PostPaid`.
+     * The charge type of create hbase cluster instance, `PrePaid` or `PostPaid`. Default Value: `PostPaid`.
      */
     chargeType?: pulumi.Input<string | undefined>;
     /**
-     * The disk type, `cloudSsd`, `cloudEssdPl1`, `cloudEfficiency`, `localHddPro`, `localSsdPro`.
+     * The disk type, `cloudSsd`, `cloudEssdPl1`, `cloudEfficiency`, `localHddPro`, `localSsdPro`. Valid values: `cloudSsd`, `cloudEssdPl1`, `cloudEfficiency`, `localHddPro`, `localSsdPro`.
      */
     diskType?: pulumi.Input<string | undefined>;
     /**
-     * The engine name, `singlehbase`, `hbase`, `hbaseue`, `bds`.
+     * The engine name, `singlehbase`, `hbase`, `hbaseue`, `bds`. Valid values: `singlehbase`, `hbase`, `hbaseue`, `bds`.
      */
     engine?: pulumi.Input<string | undefined>;
     /**

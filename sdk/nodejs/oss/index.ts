@@ -10,6 +10,11 @@ export type AccessPoint = import("./accessPoint").AccessPoint;
 export const AccessPoint: typeof import("./accessPoint").AccessPoint = null as any;
 utilities.lazyLoad(exports, ["AccessPoint"], () => require("./accessPoint"));
 
+export { AccessPointPolicyArgs, AccessPointPolicyState } from "./accessPointPolicy";
+export type AccessPointPolicy = import("./accessPointPolicy").AccessPointPolicy;
+export const AccessPointPolicy: typeof import("./accessPointPolicy").AccessPointPolicy = null as any;
+utilities.lazyLoad(exports, ["AccessPointPolicy"], () => require("./accessPointPolicy"));
+
 export { AccountPublicAccessBlockArgs, AccountPublicAccessBlockState } from "./accountPublicAccessBlock";
 export type AccountPublicAccessBlock = import("./accountPublicAccessBlock").AccountPublicAccessBlock;
 export const AccountPublicAccessBlock: typeof import("./accountPublicAccessBlock").AccountPublicAccessBlock = null as any;
@@ -197,6 +202,8 @@ const _module = {
         switch (type) {
             case "alicloud:oss/accessPoint:AccessPoint":
                 return new AccessPoint(name, <any>undefined, { urn })
+            case "alicloud:oss/accessPointPolicy:AccessPointPolicy":
+                return new AccessPointPolicy(name, <any>undefined, { urn })
             case "alicloud:oss/accountPublicAccessBlock:AccountPublicAccessBlock":
                 return new AccountPublicAccessBlock(name, <any>undefined, { urn })
             case "alicloud:oss/bucket:Bucket":
@@ -261,6 +268,7 @@ const _module = {
     },
 };
 pulumi.runtime.registerResourceModule("alicloud", "oss/accessPoint", _module)
+pulumi.runtime.registerResourceModule("alicloud", "oss/accessPointPolicy", _module)
 pulumi.runtime.registerResourceModule("alicloud", "oss/accountPublicAccessBlock", _module)
 pulumi.runtime.registerResourceModule("alicloud", "oss/bucket", _module)
 pulumi.runtime.registerResourceModule("alicloud", "oss/bucketAccessMonitor", _module)

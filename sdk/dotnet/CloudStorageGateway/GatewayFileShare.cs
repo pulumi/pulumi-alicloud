@@ -138,13 +138,17 @@ namespace Pulumi.AliCloud.CloudStorageGateway
     public partial class GatewayFileShare : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Whether to enable Windows ABE, the prime minister, need windowsAcl parameter is set to true in the entry into force of. Default value: `False`. **NOTE:** The attribute is valid when the attribute `Protocol` is `SMB`. Gateway version &gt;= 1.0.45 above support.
+        /// Whether to enable Windows ABE, the prime minister, need windowsAcl parameter is set to true in the entry into force of. Default value: `False`.
+        /// 
+        /// &gt; **NOTE:** The attribute is valid when the attribute `Protocol` is `SMB`. Gateway version &gt;= 1.0.45 above support.
         /// </summary>
         [Output("accessBasedEnumeration")]
         public Output<bool> AccessBasedEnumeration { get; private set; } = null!;
 
         /// <summary>
-        /// The Max upload speed of the gateway file share. Unit: `MB/s`, 0 means unlimited. Value range: `0` ~ `1280`. Default value: `0`. **NOTE:** at the same time if you have to limit the maximum write speed, maximum upload speed is no less than the maximum write speed.
+        /// The Max upload speed of the gateway file share. Unit: `MB/s`, 0 means unlimited. Value range: `0` ~ `1280`. Default value: `0`.
+        /// 
+        /// &gt; **NOTE:** at the same time if you have to limit the maximum write speed, maximum upload speed is no less than the maximum write speed.
         /// </summary>
         [Output("backendLimit")]
         public Output<int> BackendLimit { get; private set; } = null!;
@@ -174,13 +178,17 @@ namespace Pulumi.AliCloud.CloudStorageGateway
         public Output<bool> DirectIo { get; private set; } = null!;
 
         /// <summary>
-        /// The maximum download speed of the gateway file share. Unit: `MB/s`. `0` means unlimited. Value range: `0` ~ `1280`. **NOTE:** only in copy mode and enable download file data can be set. only when the shared opens the reverse synchronization or acceded to by the speed synchronization Group when, this parameter will not take effect. Gateway version &gt;= 1.3.0 above support.
+        /// The maximum download speed of the gateway file share. Unit: `MB/s`. `0` means unlimited. Value range: `0` ~ `1280`.
+        /// 
+        /// &gt; **NOTE:** only in copy mode and enable download file data can be set. only when the shared opens the reverse synchronization or acceded to by the speed synchronization Group when, this parameter will not take effect. Gateway version &gt;= 1.3.0 above support.
         /// </summary>
         [Output("downloadLimit")]
         public Output<int> DownloadLimit { get; private set; } = null!;
 
         /// <summary>
-        /// The whether to enable Upload optimization of the gateway file share, which is suitable for data pure backup migration scenarios. Default value: `False`. **NOTE:** Gateway version &gt;= 1.0.39 above support.
+        /// The whether to enable Upload optimization of the gateway file share, which is suitable for data pure backup migration scenarios. Default value: `False`.
+        /// 
+        /// &gt; **NOTE:** Gateway version &gt;= 1.0.39 above support.
         /// </summary>
         [Output("fastReclaim")]
         public Output<bool> FastReclaim { get; private set; } = null!;
@@ -204,7 +212,9 @@ namespace Pulumi.AliCloud.CloudStorageGateway
         public Output<string> GatewayId { get; private set; } = null!;
 
         /// <summary>
-        /// The whether to ignore deleted of the gateway file share. After the opening of the Gateway side delete file or delete cloud (OSS) corresponding to the file. Default value: `False`. **NOTE:** `IgnoreDelete` and `RemoteSync` cannot be enabled simultaneously. Gateway version &gt;= 1.0.40 above support.
+        /// The whether to ignore deleted of the gateway file share. After the opening of the Gateway side delete file or delete cloud (OSS) corresponding to the file. Default value: `False`.
+        /// 
+        /// &gt; **NOTE:** `IgnoreDelete` and `RemoteSync` cannot be enabled simultaneously. Gateway version &gt;= 1.0.40 above support.
         /// </summary>
         [Output("ignoreDelete")]
         public Output<bool> IgnoreDelete { get; private set; } = null!;
@@ -216,13 +226,15 @@ namespace Pulumi.AliCloud.CloudStorageGateway
         public Output<bool> InPlace { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the file share.
+        /// (String) The ID of the file share.
         /// </summary>
         [Output("indexId")]
         public Output<string> IndexId { get; private set; } = null!;
 
         /// <summary>
-        /// The synchronization delay, I.e. gateway local cache sync to Alibaba Cloud Object Storage Service (oss) of the delay time. Unit: `Seconds`. Value range: `5` ~ `120`. Default value: `5`. **NOTE:** Gateway version &gt;= 1.0.40 above support.
+        /// The synchronization delay, I.e. gateway local cache sync to Alibaba Cloud Object Storage Service (oss) of the delay time. Unit: `Seconds`. Value range: `5` ~ `120`. Default value: `5`.
+        /// 
+        /// &gt; **NOTE:** Gateway version &gt;= 1.0.40 above support.
         /// </summary>
         [Output("lagPeriod")]
         public Output<int> LagPeriod { get; private set; } = null!;
@@ -234,7 +246,9 @@ namespace Pulumi.AliCloud.CloudStorageGateway
         public Output<string> LocalPath { get; private set; } = null!;
 
         /// <summary>
-        /// The set up gateway file share NFS protocol, whether to enable NFS v4 optimization improve Mount Upload efficiency. Default value: `False`. **NOTE:** If it is enabled, NFS V3 cannot be mounted. The attribute is valid when the attribute `Protocol` is `NFS`. Gateway version &gt;= 1.2.0 above support.
+        /// The set up gateway file share NFS protocol, whether to enable NFS v4 optimization improve Mount Upload efficiency. Default value: `False`.
+        /// 
+        /// &gt; **NOTE:** If it is enabled, NFS V3 cannot be mounted. The attribute is valid when the attribute `Protocol` is `NFS`. Gateway version &gt;= 1.2.0 above support.
         /// </summary>
         [Output("nfsV4Optimization")]
         public Output<bool> NfsV4Optimization { get; private set; } = null!;
@@ -252,7 +266,9 @@ namespace Pulumi.AliCloud.CloudStorageGateway
         public Output<bool> OssBucketSsl { get; private set; } = null!;
 
         /// <summary>
-        /// The gateway file share corresponds to the Object Storage SERVICE (OSS), Bucket Endpoint. **NOTE:** distinguish between intranet and internet Endpoint. We recommend that if the OSS Bucket and the gateway is in the same Region is use the RDS intranet IP Endpoint: `oss-cn-hangzhou-internal.aliyuncs.com`.
+        /// The gateway file share corresponds to the Object Storage SERVICE (OSS), Bucket Endpoint.
+        /// 
+        /// &gt; **NOTE:** distinguish between intranet and internet Endpoint. We recommend that if the OSS Bucket and the gateway is in the same Region is use the RDS intranet IP Endpoint: `oss-cn-hangzhou-internal.aliyuncs.com`.
         /// </summary>
         [Output("ossEndpoint")]
         public Output<string> OssEndpoint { get; private set; } = null!;
@@ -270,7 +286,9 @@ namespace Pulumi.AliCloud.CloudStorageGateway
         public Output<string?> PathPrefix { get; private set; } = null!;
 
         /// <summary>
-        /// The reverse synchronization time intervals of the gateway file share. Value range: `15` ~ `36000`. **NOTE:** in copy mode + reverse synchronization is enabled Download file data, value range: `3600` ~ `36000`.
+        /// The reverse synchronization time intervals of the gateway file share. Value range: `15` ~ `36000`.
+        /// 
+        /// &gt; **NOTE:** in copy mode + reverse synchronization is enabled Download file data, value range: `3600` ~ `36000`.
         /// </summary>
         [Output("pollingInterval")]
         public Output<int?> PollingInterval { get; private set; } = null!;
@@ -288,7 +306,9 @@ namespace Pulumi.AliCloud.CloudStorageGateway
         public Output<bool> RemoteSync { get; private set; } = null!;
 
         /// <summary>
-        /// Copy mode, whether to download the file data. Default value: `False`. **NOTE:** only when the attribute `RemoteSync` is `True` or acceded to by the speed synchronization group, this parameter will not take effect.
+        /// Copy mode, whether to download the file data. Default value: `False`.
+        /// 
+        /// &gt; **NOTE:** only when the attribute `RemoteSync` is `True` or acceded to by the speed synchronization group, this parameter will not take effect.
         /// </summary>
         [Output("remoteSyncDownload")]
         public Output<bool> RemoteSyncDownload { get; private set; } = null!;
@@ -318,7 +338,9 @@ namespace Pulumi.AliCloud.CloudStorageGateway
         public Output<string?> RwUserList { get; private set; } = null!;
 
         /// <summary>
-        /// The NFS protocol user mapping of the gateway file share. Valid values: `None`, `RootSquash`, `AllSquash`, `AllAnonymous`. Default value: `None`. **NOTE:** The attribute is valid when the attribute `Protocol` is `NFS`.
+        /// The NFS protocol user mapping of the gateway file share. Valid values: `None`, `RootSquash`, `AllSquash`, `AllAnonymous`. Default value: `None`.
+        /// 
+        /// &gt; **NOTE:** The attribute is valid when the attribute `Protocol` is `NFS`.
         /// </summary>
         [Output("squash")]
         public Output<string> Squash { get; private set; } = null!;
@@ -330,13 +352,17 @@ namespace Pulumi.AliCloud.CloudStorageGateway
         public Output<bool> SupportArchive { get; private set; } = null!;
 
         /// <summary>
-        /// The set up gateway file share whether to enable transmission acceleration needs corresponding OSS Bucket enabled transport acceleration. **NOTE:** Gateway version &gt;= 1.3.0 above support.
+        /// The set up gateway file share whether to enable transmission acceleration needs corresponding OSS Bucket enabled transport acceleration.
+        /// 
+        /// &gt; **NOTE:** Gateway version &gt;= 1.3.0 above support.
         /// </summary>
         [Output("transferAcceleration")]
         public Output<bool> TransferAcceleration { get; private set; } = null!;
 
         /// <summary>
-        /// Whether to enable by Windows access list (requires AD domain) the permissions control. Default value: `False`. **NOTE:** The attribute is valid when the attribute `Protocol` is `SMB`. Gateway version &gt;= 1.0.45 above support.
+        /// Whether to enable by Windows access list (requires AD domain) the permissions control. Default value: `False`.
+        /// 
+        /// &gt; **NOTE:** The attribute is valid when the attribute `Protocol` is `SMB`. Gateway version &gt;= 1.0.45 above support.
         /// </summary>
         [Output("windowsAcl")]
         public Output<bool> WindowsAcl { get; private set; } = null!;
@@ -388,13 +414,17 @@ namespace Pulumi.AliCloud.CloudStorageGateway
     public sealed class GatewayFileShareArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Whether to enable Windows ABE, the prime minister, need windowsAcl parameter is set to true in the entry into force of. Default value: `False`. **NOTE:** The attribute is valid when the attribute `Protocol` is `SMB`. Gateway version &gt;= 1.0.45 above support.
+        /// Whether to enable Windows ABE, the prime minister, need windowsAcl parameter is set to true in the entry into force of. Default value: `False`.
+        /// 
+        /// &gt; **NOTE:** The attribute is valid when the attribute `Protocol` is `SMB`. Gateway version &gt;= 1.0.45 above support.
         /// </summary>
         [Input("accessBasedEnumeration")]
         public Input<bool>? AccessBasedEnumeration { get; set; }
 
         /// <summary>
-        /// The Max upload speed of the gateway file share. Unit: `MB/s`, 0 means unlimited. Value range: `0` ~ `1280`. Default value: `0`. **NOTE:** at the same time if you have to limit the maximum write speed, maximum upload speed is no less than the maximum write speed.
+        /// The Max upload speed of the gateway file share. Unit: `MB/s`, 0 means unlimited. Value range: `0` ~ `1280`. Default value: `0`.
+        /// 
+        /// &gt; **NOTE:** at the same time if you have to limit the maximum write speed, maximum upload speed is no less than the maximum write speed.
         /// </summary>
         [Input("backendLimit")]
         public Input<int>? BackendLimit { get; set; }
@@ -424,13 +454,17 @@ namespace Pulumi.AliCloud.CloudStorageGateway
         public Input<bool>? DirectIo { get; set; }
 
         /// <summary>
-        /// The maximum download speed of the gateway file share. Unit: `MB/s`. `0` means unlimited. Value range: `0` ~ `1280`. **NOTE:** only in copy mode and enable download file data can be set. only when the shared opens the reverse synchronization or acceded to by the speed synchronization Group when, this parameter will not take effect. Gateway version &gt;= 1.3.0 above support.
+        /// The maximum download speed of the gateway file share. Unit: `MB/s`. `0` means unlimited. Value range: `0` ~ `1280`.
+        /// 
+        /// &gt; **NOTE:** only in copy mode and enable download file data can be set. only when the shared opens the reverse synchronization or acceded to by the speed synchronization Group when, this parameter will not take effect. Gateway version &gt;= 1.3.0 above support.
         /// </summary>
         [Input("downloadLimit")]
         public Input<int>? DownloadLimit { get; set; }
 
         /// <summary>
-        /// The whether to enable Upload optimization of the gateway file share, which is suitable for data pure backup migration scenarios. Default value: `False`. **NOTE:** Gateway version &gt;= 1.0.39 above support.
+        /// The whether to enable Upload optimization of the gateway file share, which is suitable for data pure backup migration scenarios. Default value: `False`.
+        /// 
+        /// &gt; **NOTE:** Gateway version &gt;= 1.0.39 above support.
         /// </summary>
         [Input("fastReclaim")]
         public Input<bool>? FastReclaim { get; set; }
@@ -454,7 +488,9 @@ namespace Pulumi.AliCloud.CloudStorageGateway
         public Input<string> GatewayId { get; set; } = null!;
 
         /// <summary>
-        /// The whether to ignore deleted of the gateway file share. After the opening of the Gateway side delete file or delete cloud (OSS) corresponding to the file. Default value: `False`. **NOTE:** `IgnoreDelete` and `RemoteSync` cannot be enabled simultaneously. Gateway version &gt;= 1.0.40 above support.
+        /// The whether to ignore deleted of the gateway file share. After the opening of the Gateway side delete file or delete cloud (OSS) corresponding to the file. Default value: `False`.
+        /// 
+        /// &gt; **NOTE:** `IgnoreDelete` and `RemoteSync` cannot be enabled simultaneously. Gateway version &gt;= 1.0.40 above support.
         /// </summary>
         [Input("ignoreDelete")]
         public Input<bool>? IgnoreDelete { get; set; }
@@ -466,7 +502,9 @@ namespace Pulumi.AliCloud.CloudStorageGateway
         public Input<bool>? InPlace { get; set; }
 
         /// <summary>
-        /// The synchronization delay, I.e. gateway local cache sync to Alibaba Cloud Object Storage Service (oss) of the delay time. Unit: `Seconds`. Value range: `5` ~ `120`. Default value: `5`. **NOTE:** Gateway version &gt;= 1.0.40 above support.
+        /// The synchronization delay, I.e. gateway local cache sync to Alibaba Cloud Object Storage Service (oss) of the delay time. Unit: `Seconds`. Value range: `5` ~ `120`. Default value: `5`.
+        /// 
+        /// &gt; **NOTE:** Gateway version &gt;= 1.0.40 above support.
         /// </summary>
         [Input("lagPeriod")]
         public Input<int>? LagPeriod { get; set; }
@@ -478,7 +516,9 @@ namespace Pulumi.AliCloud.CloudStorageGateway
         public Input<string> LocalPath { get; set; } = null!;
 
         /// <summary>
-        /// The set up gateway file share NFS protocol, whether to enable NFS v4 optimization improve Mount Upload efficiency. Default value: `False`. **NOTE:** If it is enabled, NFS V3 cannot be mounted. The attribute is valid when the attribute `Protocol` is `NFS`. Gateway version &gt;= 1.2.0 above support.
+        /// The set up gateway file share NFS protocol, whether to enable NFS v4 optimization improve Mount Upload efficiency. Default value: `False`.
+        /// 
+        /// &gt; **NOTE:** If it is enabled, NFS V3 cannot be mounted. The attribute is valid when the attribute `Protocol` is `NFS`. Gateway version &gt;= 1.2.0 above support.
         /// </summary>
         [Input("nfsV4Optimization")]
         public Input<bool>? NfsV4Optimization { get; set; }
@@ -496,7 +536,9 @@ namespace Pulumi.AliCloud.CloudStorageGateway
         public Input<bool>? OssBucketSsl { get; set; }
 
         /// <summary>
-        /// The gateway file share corresponds to the Object Storage SERVICE (OSS), Bucket Endpoint. **NOTE:** distinguish between intranet and internet Endpoint. We recommend that if the OSS Bucket and the gateway is in the same Region is use the RDS intranet IP Endpoint: `oss-cn-hangzhou-internal.aliyuncs.com`.
+        /// The gateway file share corresponds to the Object Storage SERVICE (OSS), Bucket Endpoint.
+        /// 
+        /// &gt; **NOTE:** distinguish between intranet and internet Endpoint. We recommend that if the OSS Bucket and the gateway is in the same Region is use the RDS intranet IP Endpoint: `oss-cn-hangzhou-internal.aliyuncs.com`.
         /// </summary>
         [Input("ossEndpoint", required: true)]
         public Input<string> OssEndpoint { get; set; } = null!;
@@ -514,7 +556,9 @@ namespace Pulumi.AliCloud.CloudStorageGateway
         public Input<string>? PathPrefix { get; set; }
 
         /// <summary>
-        /// The reverse synchronization time intervals of the gateway file share. Value range: `15` ~ `36000`. **NOTE:** in copy mode + reverse synchronization is enabled Download file data, value range: `3600` ~ `36000`.
+        /// The reverse synchronization time intervals of the gateway file share. Value range: `15` ~ `36000`.
+        /// 
+        /// &gt; **NOTE:** in copy mode + reverse synchronization is enabled Download file data, value range: `3600` ~ `36000`.
         /// </summary>
         [Input("pollingInterval")]
         public Input<int>? PollingInterval { get; set; }
@@ -532,7 +576,9 @@ namespace Pulumi.AliCloud.CloudStorageGateway
         public Input<bool>? RemoteSync { get; set; }
 
         /// <summary>
-        /// Copy mode, whether to download the file data. Default value: `False`. **NOTE:** only when the attribute `RemoteSync` is `True` or acceded to by the speed synchronization group, this parameter will not take effect.
+        /// Copy mode, whether to download the file data. Default value: `False`.
+        /// 
+        /// &gt; **NOTE:** only when the attribute `RemoteSync` is `True` or acceded to by the speed synchronization group, this parameter will not take effect.
         /// </summary>
         [Input("remoteSyncDownload")]
         public Input<bool>? RemoteSyncDownload { get; set; }
@@ -562,7 +608,9 @@ namespace Pulumi.AliCloud.CloudStorageGateway
         public Input<string>? RwUserList { get; set; }
 
         /// <summary>
-        /// The NFS protocol user mapping of the gateway file share. Valid values: `None`, `RootSquash`, `AllSquash`, `AllAnonymous`. Default value: `None`. **NOTE:** The attribute is valid when the attribute `Protocol` is `NFS`.
+        /// The NFS protocol user mapping of the gateway file share. Valid values: `None`, `RootSquash`, `AllSquash`, `AllAnonymous`. Default value: `None`.
+        /// 
+        /// &gt; **NOTE:** The attribute is valid when the attribute `Protocol` is `NFS`.
         /// </summary>
         [Input("squash")]
         public Input<string>? Squash { get; set; }
@@ -574,13 +622,17 @@ namespace Pulumi.AliCloud.CloudStorageGateway
         public Input<bool>? SupportArchive { get; set; }
 
         /// <summary>
-        /// The set up gateway file share whether to enable transmission acceleration needs corresponding OSS Bucket enabled transport acceleration. **NOTE:** Gateway version &gt;= 1.3.0 above support.
+        /// The set up gateway file share whether to enable transmission acceleration needs corresponding OSS Bucket enabled transport acceleration.
+        /// 
+        /// &gt; **NOTE:** Gateway version &gt;= 1.3.0 above support.
         /// </summary>
         [Input("transferAcceleration")]
         public Input<bool>? TransferAcceleration { get; set; }
 
         /// <summary>
-        /// Whether to enable by Windows access list (requires AD domain) the permissions control. Default value: `False`. **NOTE:** The attribute is valid when the attribute `Protocol` is `SMB`. Gateway version &gt;= 1.0.45 above support.
+        /// Whether to enable by Windows access list (requires AD domain) the permissions control. Default value: `False`.
+        /// 
+        /// &gt; **NOTE:** The attribute is valid when the attribute `Protocol` is `SMB`. Gateway version &gt;= 1.0.45 above support.
         /// </summary>
         [Input("windowsAcl")]
         public Input<bool>? WindowsAcl { get; set; }
@@ -594,13 +646,17 @@ namespace Pulumi.AliCloud.CloudStorageGateway
     public sealed class GatewayFileShareState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Whether to enable Windows ABE, the prime minister, need windowsAcl parameter is set to true in the entry into force of. Default value: `False`. **NOTE:** The attribute is valid when the attribute `Protocol` is `SMB`. Gateway version &gt;= 1.0.45 above support.
+        /// Whether to enable Windows ABE, the prime minister, need windowsAcl parameter is set to true in the entry into force of. Default value: `False`.
+        /// 
+        /// &gt; **NOTE:** The attribute is valid when the attribute `Protocol` is `SMB`. Gateway version &gt;= 1.0.45 above support.
         /// </summary>
         [Input("accessBasedEnumeration")]
         public Input<bool>? AccessBasedEnumeration { get; set; }
 
         /// <summary>
-        /// The Max upload speed of the gateway file share. Unit: `MB/s`, 0 means unlimited. Value range: `0` ~ `1280`. Default value: `0`. **NOTE:** at the same time if you have to limit the maximum write speed, maximum upload speed is no less than the maximum write speed.
+        /// The Max upload speed of the gateway file share. Unit: `MB/s`, 0 means unlimited. Value range: `0` ~ `1280`. Default value: `0`.
+        /// 
+        /// &gt; **NOTE:** at the same time if you have to limit the maximum write speed, maximum upload speed is no less than the maximum write speed.
         /// </summary>
         [Input("backendLimit")]
         public Input<int>? BackendLimit { get; set; }
@@ -630,13 +686,17 @@ namespace Pulumi.AliCloud.CloudStorageGateway
         public Input<bool>? DirectIo { get; set; }
 
         /// <summary>
-        /// The maximum download speed of the gateway file share. Unit: `MB/s`. `0` means unlimited. Value range: `0` ~ `1280`. **NOTE:** only in copy mode and enable download file data can be set. only when the shared opens the reverse synchronization or acceded to by the speed synchronization Group when, this parameter will not take effect. Gateway version &gt;= 1.3.0 above support.
+        /// The maximum download speed of the gateway file share. Unit: `MB/s`. `0` means unlimited. Value range: `0` ~ `1280`.
+        /// 
+        /// &gt; **NOTE:** only in copy mode and enable download file data can be set. only when the shared opens the reverse synchronization or acceded to by the speed synchronization Group when, this parameter will not take effect. Gateway version &gt;= 1.3.0 above support.
         /// </summary>
         [Input("downloadLimit")]
         public Input<int>? DownloadLimit { get; set; }
 
         /// <summary>
-        /// The whether to enable Upload optimization of the gateway file share, which is suitable for data pure backup migration scenarios. Default value: `False`. **NOTE:** Gateway version &gt;= 1.0.39 above support.
+        /// The whether to enable Upload optimization of the gateway file share, which is suitable for data pure backup migration scenarios. Default value: `False`.
+        /// 
+        /// &gt; **NOTE:** Gateway version &gt;= 1.0.39 above support.
         /// </summary>
         [Input("fastReclaim")]
         public Input<bool>? FastReclaim { get; set; }
@@ -660,7 +720,9 @@ namespace Pulumi.AliCloud.CloudStorageGateway
         public Input<string>? GatewayId { get; set; }
 
         /// <summary>
-        /// The whether to ignore deleted of the gateway file share. After the opening of the Gateway side delete file or delete cloud (OSS) corresponding to the file. Default value: `False`. **NOTE:** `IgnoreDelete` and `RemoteSync` cannot be enabled simultaneously. Gateway version &gt;= 1.0.40 above support.
+        /// The whether to ignore deleted of the gateway file share. After the opening of the Gateway side delete file or delete cloud (OSS) corresponding to the file. Default value: `False`.
+        /// 
+        /// &gt; **NOTE:** `IgnoreDelete` and `RemoteSync` cannot be enabled simultaneously. Gateway version &gt;= 1.0.40 above support.
         /// </summary>
         [Input("ignoreDelete")]
         public Input<bool>? IgnoreDelete { get; set; }
@@ -672,13 +734,15 @@ namespace Pulumi.AliCloud.CloudStorageGateway
         public Input<bool>? InPlace { get; set; }
 
         /// <summary>
-        /// The ID of the file share.
+        /// (String) The ID of the file share.
         /// </summary>
         [Input("indexId")]
         public Input<string>? IndexId { get; set; }
 
         /// <summary>
-        /// The synchronization delay, I.e. gateway local cache sync to Alibaba Cloud Object Storage Service (oss) of the delay time. Unit: `Seconds`. Value range: `5` ~ `120`. Default value: `5`. **NOTE:** Gateway version &gt;= 1.0.40 above support.
+        /// The synchronization delay, I.e. gateway local cache sync to Alibaba Cloud Object Storage Service (oss) of the delay time. Unit: `Seconds`. Value range: `5` ~ `120`. Default value: `5`.
+        /// 
+        /// &gt; **NOTE:** Gateway version &gt;= 1.0.40 above support.
         /// </summary>
         [Input("lagPeriod")]
         public Input<int>? LagPeriod { get; set; }
@@ -690,7 +754,9 @@ namespace Pulumi.AliCloud.CloudStorageGateway
         public Input<string>? LocalPath { get; set; }
 
         /// <summary>
-        /// The set up gateway file share NFS protocol, whether to enable NFS v4 optimization improve Mount Upload efficiency. Default value: `False`. **NOTE:** If it is enabled, NFS V3 cannot be mounted. The attribute is valid when the attribute `Protocol` is `NFS`. Gateway version &gt;= 1.2.0 above support.
+        /// The set up gateway file share NFS protocol, whether to enable NFS v4 optimization improve Mount Upload efficiency. Default value: `False`.
+        /// 
+        /// &gt; **NOTE:** If it is enabled, NFS V3 cannot be mounted. The attribute is valid when the attribute `Protocol` is `NFS`. Gateway version &gt;= 1.2.0 above support.
         /// </summary>
         [Input("nfsV4Optimization")]
         public Input<bool>? NfsV4Optimization { get; set; }
@@ -708,7 +774,9 @@ namespace Pulumi.AliCloud.CloudStorageGateway
         public Input<bool>? OssBucketSsl { get; set; }
 
         /// <summary>
-        /// The gateway file share corresponds to the Object Storage SERVICE (OSS), Bucket Endpoint. **NOTE:** distinguish between intranet and internet Endpoint. We recommend that if the OSS Bucket and the gateway is in the same Region is use the RDS intranet IP Endpoint: `oss-cn-hangzhou-internal.aliyuncs.com`.
+        /// The gateway file share corresponds to the Object Storage SERVICE (OSS), Bucket Endpoint.
+        /// 
+        /// &gt; **NOTE:** distinguish between intranet and internet Endpoint. We recommend that if the OSS Bucket and the gateway is in the same Region is use the RDS intranet IP Endpoint: `oss-cn-hangzhou-internal.aliyuncs.com`.
         /// </summary>
         [Input("ossEndpoint")]
         public Input<string>? OssEndpoint { get; set; }
@@ -726,7 +794,9 @@ namespace Pulumi.AliCloud.CloudStorageGateway
         public Input<string>? PathPrefix { get; set; }
 
         /// <summary>
-        /// The reverse synchronization time intervals of the gateway file share. Value range: `15` ~ `36000`. **NOTE:** in copy mode + reverse synchronization is enabled Download file data, value range: `3600` ~ `36000`.
+        /// The reverse synchronization time intervals of the gateway file share. Value range: `15` ~ `36000`.
+        /// 
+        /// &gt; **NOTE:** in copy mode + reverse synchronization is enabled Download file data, value range: `3600` ~ `36000`.
         /// </summary>
         [Input("pollingInterval")]
         public Input<int>? PollingInterval { get; set; }
@@ -744,7 +814,9 @@ namespace Pulumi.AliCloud.CloudStorageGateway
         public Input<bool>? RemoteSync { get; set; }
 
         /// <summary>
-        /// Copy mode, whether to download the file data. Default value: `False`. **NOTE:** only when the attribute `RemoteSync` is `True` or acceded to by the speed synchronization group, this parameter will not take effect.
+        /// Copy mode, whether to download the file data. Default value: `False`.
+        /// 
+        /// &gt; **NOTE:** only when the attribute `RemoteSync` is `True` or acceded to by the speed synchronization group, this parameter will not take effect.
         /// </summary>
         [Input("remoteSyncDownload")]
         public Input<bool>? RemoteSyncDownload { get; set; }
@@ -774,7 +846,9 @@ namespace Pulumi.AliCloud.CloudStorageGateway
         public Input<string>? RwUserList { get; set; }
 
         /// <summary>
-        /// The NFS protocol user mapping of the gateway file share. Valid values: `None`, `RootSquash`, `AllSquash`, `AllAnonymous`. Default value: `None`. **NOTE:** The attribute is valid when the attribute `Protocol` is `NFS`.
+        /// The NFS protocol user mapping of the gateway file share. Valid values: `None`, `RootSquash`, `AllSquash`, `AllAnonymous`. Default value: `None`.
+        /// 
+        /// &gt; **NOTE:** The attribute is valid when the attribute `Protocol` is `NFS`.
         /// </summary>
         [Input("squash")]
         public Input<string>? Squash { get; set; }
@@ -786,13 +860,17 @@ namespace Pulumi.AliCloud.CloudStorageGateway
         public Input<bool>? SupportArchive { get; set; }
 
         /// <summary>
-        /// The set up gateway file share whether to enable transmission acceleration needs corresponding OSS Bucket enabled transport acceleration. **NOTE:** Gateway version &gt;= 1.3.0 above support.
+        /// The set up gateway file share whether to enable transmission acceleration needs corresponding OSS Bucket enabled transport acceleration.
+        /// 
+        /// &gt; **NOTE:** Gateway version &gt;= 1.3.0 above support.
         /// </summary>
         [Input("transferAcceleration")]
         public Input<bool>? TransferAcceleration { get; set; }
 
         /// <summary>
-        /// Whether to enable by Windows access list (requires AD domain) the permissions control. Default value: `False`. **NOTE:** The attribute is valid when the attribute `Protocol` is `SMB`. Gateway version &gt;= 1.0.45 above support.
+        /// Whether to enable by Windows access list (requires AD domain) the permissions control. Default value: `False`.
+        /// 
+        /// &gt; **NOTE:** The attribute is valid when the attribute `Protocol` is `SMB`. Gateway version &gt;= 1.0.45 above support.
         /// </summary>
         [Input("windowsAcl")]
         public Input<bool>? WindowsAcl { get; set; }

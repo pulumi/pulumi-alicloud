@@ -12,6 +12,24 @@ namespace Pulumi.AliCloud.CR.Inputs
 
     public sealed class RegistryEnterpriseInstanceInstanceEndpointGetArgs : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// (Bool, Available since v2.3.0) Whether ACL is enabled for the endpoint. It is only returned for the `Internet` endpoint type.
+        /// </summary>
+        [Input("aclEnable")]
+        public Input<bool>? AclEnable { get; set; }
+
+        [Input("aclEntries")]
+        private InputList<Inputs.RegistryEnterpriseInstanceInstanceEndpointAclEntryGetArgs>? _aclEntries;
+
+        /// <summary>
+        /// (List, Available since v2.3.0) The ACL entries of the endpoint. It is only returned after the ACL is configured.
+        /// </summary>
+        public InputList<Inputs.RegistryEnterpriseInstanceInstanceEndpointAclEntryGetArgs> AclEntries
+        {
+            get => _aclEntries ?? (_aclEntries = new InputList<Inputs.RegistryEnterpriseInstanceInstanceEndpointAclEntryGetArgs>());
+            set => _aclEntries = value;
+        }
+
         [Input("domains")]
         private InputList<Inputs.RegistryEnterpriseInstanceInstanceEndpointDomainGetArgs>? _domains;
 
@@ -25,16 +43,34 @@ namespace Pulumi.AliCloud.CR.Inputs
         }
 
         /// <summary>
-        /// enable
+        /// (Bool) enable
         /// </summary>
         [Input("enable")]
         public Input<bool>? Enable { get; set; }
 
         /// <summary>
-        /// Network Access Endpoint Type
+        /// (String) Network Access Endpoint Type
         /// </summary>
         [Input("endpointType")]
         public Input<string>? EndpointType { get; set; }
+
+        [Input("linkedVpcs")]
+        private InputList<Inputs.RegistryEnterpriseInstanceInstanceEndpointLinkedVpcGetArgs>? _linkedVpcs;
+
+        /// <summary>
+        /// (List, Available since v2.3.0) The VPCs linked to the endpoint.
+        /// </summary>
+        public InputList<Inputs.RegistryEnterpriseInstanceInstanceEndpointLinkedVpcGetArgs> LinkedVpcs
+        {
+            get => _linkedVpcs ?? (_linkedVpcs = new InputList<Inputs.RegistryEnterpriseInstanceInstanceEndpointLinkedVpcGetArgs>());
+            set => _linkedVpcs = value;
+        }
+
+        /// <summary>
+        /// (String, Available since v2.3.0) The status of the endpoint, e.g. `RUNNING`. It may be empty for newly created instances.
+        /// </summary>
+        [Input("status")]
+        public Input<string>? Status { get; set; }
 
         public RegistryEnterpriseInstanceInstanceEndpointGetArgs()
         {

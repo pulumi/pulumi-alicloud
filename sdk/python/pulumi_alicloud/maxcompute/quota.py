@@ -29,12 +29,12 @@ class QuotaArgs:
         """
         The set of arguments for constructing a Quota resource.
 
-        :param pulumi.Input[_builtins.str] commodity_code: Valid values: odps_intl/odpsplus_intl/odps/odpsplus
+        :param pulumi.Input[_builtins.str] commodity_code: Valid values: `odps_intl/odpsplus_intl/odps/odpsplus`
                - *NOTE:** --odps_intl: International Station standard post-payment -- odpsplus_intl: International Station standard pre-payment -- odps: China Station standard post-payment -- odpsplus: China Station standard pre-payment
-        :param pulumi.Input[_builtins.str] payment_type: Payment type. Valid values: Subscription/PayAsYouGo
+        :param pulumi.Input[_builtins.str] payment_type: Payment type. Valid values: `Subscription`/`PayAsYouGo`
                
                > **NOTE:** -- PayAsYouGo only needs to be opened once per region. Since the pay-as-you-go quota cannot be deleted, creating this resource with `payment_type = "PayAsYouGo"` adopts the existing pay-as-you-go quota of the region when it has already been opened
-        :param pulumi.Input[_builtins.str] commodity_data: Define quota rules when creating quotas, for example:{"CU":50,"ord_time":"1:Month","autoRenew":false}.
+        :param pulumi.Input[_builtins.str] commodity_data: Define quota rules when creating quotas, for example:{"CU":50,"`ord_time`":"1:Month","autoRenew":false}.
                CU (minimum quota resource size is 50)
                ord_time 1:Month/Year (1 means quantity: Month/Year is the unit)
                autoRenew (whether to enable automatic renewal)
@@ -60,7 +60,7 @@ class QuotaArgs:
     @pulumi.getter(name="commodityCode")
     def commodity_code(self) -> pulumi.Input[_builtins.str]:
         """
-        Valid values: odps_intl/odpsplus_intl/odps/odpsplus
+        Valid values: `odps_intl/odpsplus_intl/odps/odpsplus`
         - *NOTE:** --odps_intl: International Station standard post-payment -- odpsplus_intl: International Station standard pre-payment -- odps: China Station standard post-payment -- odpsplus: China Station standard pre-payment
         """
         return pulumi.get(self, "commodity_code")
@@ -73,7 +73,7 @@ class QuotaArgs:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[_builtins.str]:
         """
-        Payment type. Valid values: Subscription/PayAsYouGo
+        Payment type. Valid values: `Subscription`/`PayAsYouGo`
 
         > **NOTE:** -- PayAsYouGo only needs to be opened once per region. Since the pay-as-you-go quota cannot be deleted, creating this resource with `payment_type = "PayAsYouGo"` adopts the existing pay-as-you-go quota of the region when it has already been opened
         """
@@ -87,7 +87,7 @@ class QuotaArgs:
     @pulumi.getter(name="commodityData")
     def commodity_data(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Define quota rules when creating quotas, for example:{"CU":50,"ord_time":"1:Month","autoRenew":false}.
+        Define quota rules when creating quotas, for example:{"CU":50,"`ord_time`":"1:Month","autoRenew":false}.
         CU (minimum quota resource size is 50)
         ord_time 1:Month/Year (1 means quantity: Month/Year is the unit)
         autoRenew (whether to enable automatic renewal)
@@ -140,9 +140,9 @@ class _QuotaState:
         """
         Input properties used for looking up and filtering Quota resources.
 
-        :param pulumi.Input[_builtins.str] commodity_code: Valid values: odps_intl/odpsplus_intl/odps/odpsplus
+        :param pulumi.Input[_builtins.str] commodity_code: Valid values: `odps_intl/odpsplus_intl/odps/odpsplus`
                - *NOTE:** --odps_intl: International Station standard post-payment -- odpsplus_intl: International Station standard pre-payment -- odps: China Station standard post-payment -- odpsplus: China Station standard pre-payment
-        :param pulumi.Input[_builtins.str] commodity_data: Define quota rules when creating quotas, for example:{"CU":50,"ord_time":"1:Month","autoRenew":false}.
+        :param pulumi.Input[_builtins.str] commodity_data: Define quota rules when creating quotas, for example:{"CU":50,"`ord_time`":"1:Month","autoRenew":false}.
                CU (minimum quota resource size is 50)
                ord_time 1:Month/Year (1 means quantity: Month/Year is the unit)
                autoRenew (whether to enable automatic renewal)
@@ -150,7 +150,7 @@ class _QuotaState:
         :param pulumi.Input[_builtins.str] part_nick_name: Quota partial nickname, supports English letters and numbers, up to 24 characters
                
                > **NOTE:** If PaymentType is PayAsYouGo, you do not need to fill it in
-        :param pulumi.Input[_builtins.str] payment_type: Payment type. Valid values: Subscription/PayAsYouGo
+        :param pulumi.Input[_builtins.str] payment_type: Payment type. Valid values: `Subscription`/`PayAsYouGo`
                
                > **NOTE:** -- PayAsYouGo only needs to be opened once per region. Since the pay-as-you-go quota cannot be deleted, creating this resource with `payment_type = "PayAsYouGo"` adopts the existing pay-as-you-go quota of the region when it has already been opened
         :param pulumi.Input[Sequence[pulumi.Input['QuotaSubQuotaInfoListArgs']]] sub_quota_info_lists: Secondary Quota list
@@ -173,7 +173,7 @@ class _QuotaState:
     @pulumi.getter(name="commodityCode")
     def commodity_code(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Valid values: odps_intl/odpsplus_intl/odps/odpsplus
+        Valid values: `odps_intl/odpsplus_intl/odps/odpsplus`
         - *NOTE:** --odps_intl: International Station standard post-payment -- odpsplus_intl: International Station standard pre-payment -- odps: China Station standard post-payment -- odpsplus: China Station standard pre-payment
         """
         return pulumi.get(self, "commodity_code")
@@ -186,7 +186,7 @@ class _QuotaState:
     @pulumi.getter(name="commodityData")
     def commodity_data(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Define quota rules when creating quotas, for example:{"CU":50,"ord_time":"1:Month","autoRenew":false}.
+        Define quota rules when creating quotas, for example:{"CU":50,"`ord_time`":"1:Month","autoRenew":false}.
         CU (minimum quota resource size is 50)
         ord_time 1:Month/Year (1 means quantity: Month/Year is the unit)
         autoRenew (whether to enable automatic renewal)
@@ -216,7 +216,7 @@ class _QuotaState:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Payment type. Valid values: Subscription/PayAsYouGo
+        Payment type. Valid values: `Subscription`/`PayAsYouGo`
 
         > **NOTE:** -- PayAsYouGo only needs to be opened once per region. Since the pay-as-you-go quota cannot be deleted, creating this resource with `payment_type = "PayAsYouGo"` adopts the existing pay-as-you-go quota of the region when it has already been opened
         """
@@ -347,9 +347,9 @@ class Quota(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] commodity_code: Valid values: odps_intl/odpsplus_intl/odps/odpsplus
+        :param pulumi.Input[_builtins.str] commodity_code: Valid values: `odps_intl/odpsplus_intl/odps/odpsplus`
                - *NOTE:** --odps_intl: International Station standard post-payment -- odpsplus_intl: International Station standard pre-payment -- odps: China Station standard post-payment -- odpsplus: China Station standard pre-payment
-        :param pulumi.Input[_builtins.str] commodity_data: Define quota rules when creating quotas, for example:{"CU":50,"ord_time":"1:Month","autoRenew":false}.
+        :param pulumi.Input[_builtins.str] commodity_data: Define quota rules when creating quotas, for example:{"CU":50,"`ord_time`":"1:Month","autoRenew":false}.
                CU (minimum quota resource size is 50)
                ord_time 1:Month/Year (1 means quantity: Month/Year is the unit)
                autoRenew (whether to enable automatic renewal)
@@ -357,7 +357,7 @@ class Quota(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] part_nick_name: Quota partial nickname, supports English letters and numbers, up to 24 characters
                
                > **NOTE:** If PaymentType is PayAsYouGo, you do not need to fill it in
-        :param pulumi.Input[_builtins.str] payment_type: Payment type. Valid values: Subscription/PayAsYouGo
+        :param pulumi.Input[_builtins.str] payment_type: Payment type. Valid values: `Subscription`/`PayAsYouGo`
                
                > **NOTE:** -- PayAsYouGo only needs to be opened once per region. Since the pay-as-you-go quota cannot be deleted, creating this resource with `payment_type = "PayAsYouGo"` adopts the existing pay-as-you-go quota of the region when it has already been opened
         :param pulumi.Input[Sequence[pulumi.Input[Union['QuotaSubQuotaInfoListArgs', 'QuotaSubQuotaInfoListArgsDict', 'outputs.QuotaSubQuotaInfoList']]]] sub_quota_info_lists: Secondary Quota list
@@ -522,9 +522,9 @@ class Quota(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] commodity_code: Valid values: odps_intl/odpsplus_intl/odps/odpsplus
+        :param pulumi.Input[_builtins.str] commodity_code: Valid values: `odps_intl/odpsplus_intl/odps/odpsplus`
                - *NOTE:** --odps_intl: International Station standard post-payment -- odpsplus_intl: International Station standard pre-payment -- odps: China Station standard post-payment -- odpsplus: China Station standard pre-payment
-        :param pulumi.Input[_builtins.str] commodity_data: Define quota rules when creating quotas, for example:{"CU":50,"ord_time":"1:Month","autoRenew":false}.
+        :param pulumi.Input[_builtins.str] commodity_data: Define quota rules when creating quotas, for example:{"CU":50,"`ord_time`":"1:Month","autoRenew":false}.
                CU (minimum quota resource size is 50)
                ord_time 1:Month/Year (1 means quantity: Month/Year is the unit)
                autoRenew (whether to enable automatic renewal)
@@ -532,7 +532,7 @@ class Quota(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] part_nick_name: Quota partial nickname, supports English letters and numbers, up to 24 characters
                
                > **NOTE:** If PaymentType is PayAsYouGo, you do not need to fill it in
-        :param pulumi.Input[_builtins.str] payment_type: Payment type. Valid values: Subscription/PayAsYouGo
+        :param pulumi.Input[_builtins.str] payment_type: Payment type. Valid values: `Subscription`/`PayAsYouGo`
                
                > **NOTE:** -- PayAsYouGo only needs to be opened once per region. Since the pay-as-you-go quota cannot be deleted, creating this resource with `payment_type = "PayAsYouGo"` adopts the existing pay-as-you-go quota of the region when it has already been opened
         :param pulumi.Input[Sequence[pulumi.Input[Union['QuotaSubQuotaInfoListArgs', 'QuotaSubQuotaInfoListArgsDict', 'outputs.QuotaSubQuotaInfoList']]]] sub_quota_info_lists: Secondary Quota list
@@ -571,7 +571,7 @@ class Quota(pulumi.CustomResource):
     @pulumi.getter(name="commodityCode")
     def commodity_code(self) -> pulumi.Output[_builtins.str]:
         """
-        Valid values: odps_intl/odpsplus_intl/odps/odpsplus
+        Valid values: `odps_intl/odpsplus_intl/odps/odpsplus`
         - *NOTE:** --odps_intl: International Station standard post-payment -- odpsplus_intl: International Station standard pre-payment -- odps: China Station standard post-payment -- odpsplus: China Station standard pre-payment
         """
         return pulumi.get(self, "commodity_code")
@@ -580,7 +580,7 @@ class Quota(pulumi.CustomResource):
     @pulumi.getter(name="commodityData")
     def commodity_data(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Define quota rules when creating quotas, for example:{"CU":50,"ord_time":"1:Month","autoRenew":false}.
+        Define quota rules when creating quotas, for example:{"CU":50,"`ord_time`":"1:Month","autoRenew":false}.
         CU (minimum quota resource size is 50)
         ord_time 1:Month/Year (1 means quantity: Month/Year is the unit)
         autoRenew (whether to enable automatic renewal)
@@ -602,7 +602,7 @@ class Quota(pulumi.CustomResource):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Payment type. Valid values: Subscription/PayAsYouGo
+        Payment type. Valid values: `Subscription`/`PayAsYouGo`
 
         > **NOTE:** -- PayAsYouGo only needs to be opened once per region. Since the pay-as-you-go quota cannot be deleted, creating this resource with `payment_type = "PayAsYouGo"` adopts the existing pay-as-you-go quota of the region when it has already been opened
         """

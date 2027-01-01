@@ -84,7 +84,7 @@ export class AccessGroup extends pulumi.CustomResource {
      */
     declare public readonly accessGroupName: pulumi.Output<string>;
     /**
-     * The creation time of the permission group resource.
+     * (String) The creation time of the permission group resource.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -92,7 +92,7 @@ export class AccessGroup extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * The permission group type. Only VPC (VPC) is supported.
+     * The permission group type. Only VPC (VPC) is supported. Valid values: `VPC`.
      */
     declare public readonly networkType: pulumi.Output<string>;
 
@@ -140,7 +140,7 @@ export interface AccessGroupState {
      */
     accessGroupName?: pulumi.Input<string | undefined>;
     /**
-     * The creation time of the permission group resource.
+     * (String) The creation time of the permission group resource.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -148,7 +148,7 @@ export interface AccessGroupState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The permission group type. Only VPC (VPC) is supported.
+     * The permission group type. Only VPC (VPC) is supported. Valid values: `VPC`.
      */
     networkType?: pulumi.Input<string | undefined>;
 }
@@ -166,7 +166,7 @@ export interface AccessGroupArgs {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The permission group type. Only VPC (VPC) is supported.
+     * The permission group type. Only VPC (VPC) is supported. Valid values: `VPC`.
      */
     networkType: pulumi.Input<string>;
 }

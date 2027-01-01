@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Application Load Balancer (ALB) Listeners of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.133.0+.
+ * > **NOTE:** Available since v1.133.0.
  *
  * ## Example Usage
  *
@@ -68,7 +68,7 @@ export interface GetListenersArgs {
      */
     outputFile?: string;
     /**
-     * The state of the listener. Valid Values: `Running` Or `Stopped`. `Running`: The listener is running. `Stopped`: The listener is stopped.
+     * The state of the listener. Valid Values: `Configuring`, `Provisioning`, `Running`, `Stopped`. `Running`: The listener is running. `Stopped`: The listener is stopped.
      */
     status?: string;
 }
@@ -84,16 +84,25 @@ export interface GetListenersResult {
     readonly id: string;
     readonly ids: string[];
     readonly listenerIds?: string[];
+    /**
+     * (String) Snooping Protocols. Valid Values: `HTTP`, `HTTPS` Or `QUIC`.
+     */
     readonly listenerProtocol?: string;
+    /**
+     * A list of Alb Listeners.
+     */
     readonly listeners: outputs.alb.GetListenersListener[];
     readonly loadBalancerIds?: string[];
     readonly outputFile?: string;
+    /**
+     * (String) The association status between the ACL and the listener.  Valid values: `Associating`, `Associated` Or `Dissociating`. `Associating`: The ACL is being associated with the listener. `Associated`: The ACL is associated with the listener. `Dissociating`: The ACL is being disassociated from the listener.
+     */
     readonly status?: string;
 }
 /**
  * This data source provides the Application Load Balancer (ALB) Listeners of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.133.0+.
+ * > **NOTE:** Available since v1.133.0.
  *
  * ## Example Usage
  *
@@ -152,7 +161,7 @@ export interface GetListenersOutputArgs {
      */
     outputFile?: pulumi.Input<string | undefined>;
     /**
-     * The state of the listener. Valid Values: `Running` Or `Stopped`. `Running`: The listener is running. `Stopped`: The listener is stopped.
+     * The state of the listener. Valid Values: `Configuring`, `Provisioning`, `Running`, `Stopped`. `Running`: The listener is running. `Stopped`: The listener is stopped.
      */
     status?: pulumi.Input<string | undefined>;
 }

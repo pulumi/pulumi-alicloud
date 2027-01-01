@@ -44,7 +44,7 @@ class GetCallerIdentityResult:
     @pulumi.getter(name="accountId")
     def account_id(self) -> _builtins.str:
         """
-        Account ID.
+        (String) Account ID.
         """
         return pulumi.get(self, "account_id")
 
@@ -52,7 +52,7 @@ class GetCallerIdentityResult:
     @pulumi.getter
     def arn(self) -> _builtins.str:
         """
-        The Alibaba Cloud Resource Name (ARN) of the user making the call.
+        (String) The Alibaba Cloud Resource Name (ARN) of the user making the call.
         """
         return pulumi.get(self, "arn")
 
@@ -68,7 +68,7 @@ class GetCallerIdentityResult:
     @pulumi.getter(name="identityType")
     def identity_type(self) -> _builtins.str:
         """
-        The type of the princiapal. RAMUser for users.
+        (String) The type of the princiapal. RAMUser for users.
         """
         return pulumi.get(self, "identity_type")
 
@@ -89,7 +89,7 @@ def get_caller_identity(opts: Optional[pulumi.InvokeOptions] = None) -> Awaitabl
     """
     This data source provides the identity of the current user.
 
-    > **NOTE:** Available in 1.65.0+.
+    > **NOTE:** Available since v1.65.0.
 
     ## Example Usage
 
@@ -114,7 +114,7 @@ def get_caller_identity_output(opts: Optional[Union[pulumi.InvokeOptions, pulumi
     """
     This data source provides the identity of the current user.
 
-    > **NOTE:** Available in 1.65.0+.
+    > **NOTE:** Available since v1.65.0.
 
     ## Example Usage
 

@@ -101,14 +101,14 @@ public class RdsParameterGroup extends com.pulumi.resources.CustomResource {
         return this.engine;
     }
     /**
-     * The version of the database engine. Valid values: mysql: `5.1`, `5.5`, `5.6`, `5.7`, `8.0`; mariadb: `10.3`; PostgreSQL: `10.0`, `11.0`, `12.0`, `13.0`, `14.0`, `15.0`.
+     * The version of the database engine. Valid values: `10.0`, `10.3`, `11.0`, `12.0`, `13.0`, `14.0`, `15.0`, `5.1`, `5.5`, `5.6`, `5.7`, `8.0`, `8.4`.
      * 
      */
     @Export(name="engineVersion", refs={String.class}, tree="[0]")
     private Output<String> engineVersion;
 
     /**
-     * @return The version of the database engine. Valid values: mysql: `5.1`, `5.5`, `5.6`, `5.7`, `8.0`; mariadb: `10.3`; PostgreSQL: `10.0`, `11.0`, `12.0`, `13.0`, `14.0`, `15.0`.
+     * @return The version of the database engine. Valid values: `10.0`, `10.3`, `11.0`, `12.0`, `13.0`, `14.0`, `15.0`, `5.1`, `5.5`, `5.6`, `5.7`, `8.0`, `8.4`.
      * 
      */
     public Output<String> engineVersion() {

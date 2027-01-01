@@ -188,6 +188,8 @@ import javax.annotation.Nullable;
  * $ pulumi import alicloud:eci/containerGroup:ContainerGroup example &lt;container_group_id&gt;
  * ```
  * 
+ * &gt; **NOTE:** `acrRegistryInfo` (including `arnService` and `arnUser`) cannot be read back from the API, so it is not reconstructed on import. Configuring these role ARNs after import requires replacement of the container group; review the plan before applying.
+ * 
  */
 @ResourceType(type="alicloud:eci/containerGroup:ContainerGroup")
 public class ContainerGroup extends com.pulumi.resources.CustomResource {
@@ -416,28 +418,28 @@ public class ContainerGroup extends com.pulumi.resources.CustomResource {
         return this.instanceType;
     }
     /**
-     * (Available since v1.170.0) The Public IP of the container group.
+     * (String, Available since v1.170.0) The Public IP of the container group.
      * 
      */
     @Export(name="internetIp", refs={String.class}, tree="[0]")
     private Output<String> internetIp;
 
     /**
-     * @return (Available since v1.170.0) The Public IP of the container group.
+     * @return (String, Available since v1.170.0) The Public IP of the container group.
      * 
      */
     public Output<String> internetIp() {
         return this.internetIp;
     }
     /**
-     * (Available since v1.170.0) The Private IP of the container group.
+     * (String, Available since v1.170.0) The Private IP of the container group.
      * 
      */
     @Export(name="intranetIp", refs={String.class}, tree="[0]")
     private Output<String> intranetIp;
 
     /**
-     * @return (Available since v1.170.0) The Private IP of the container group.
+     * @return (String, Available since v1.170.0) The Private IP of the container group.
      * 
      */
     public Output<String> intranetIp() {
@@ -486,14 +488,18 @@ public class ContainerGroup extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.ramRoleName);
     }
     /**
-     * The ID of the resource group. **NOTE:** From version 1.208.0, `resourceGroupId` can be modified.
+     * The ID of the resource group.
+     * 
+     * &gt; **NOTE:** From version 1.208.0, `resourceGroupId` can be modified.
      * 
      */
     @Export(name="resourceGroupId", refs={String.class}, tree="[0]")
     private Output<String> resourceGroupId;
 
     /**
-     * @return The ID of the resource group. **NOTE:** From version 1.208.0, `resourceGroupId` can be modified.
+     * @return The ID of the resource group.
+     * 
+     * &gt; **NOTE:** From version 1.208.0, `resourceGroupId` can be modified.
      * 
      */
     public Output<String> resourceGroupId() {
@@ -570,14 +576,14 @@ public class ContainerGroup extends com.pulumi.resources.CustomResource {
         return this.spotStrategy;
     }
     /**
-     * The status of container group.
+     * (String) The status of container group.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of container group.
+     * @return (String) The status of container group.
      * 
      */
     public Output<String> status() {
@@ -631,7 +637,8 @@ public class ContainerGroup extends com.pulumi.resources.CustomResource {
     }
     /**
      * The ID of the VSwitch. Currently, container groups can only be deployed in VPC networks. The number of IP addresses in the VSwitch CIDR block determines the maximum number of container groups that can be created in the VSwitch. Before you can create an ECI instance, plan the CIDR block of the VSwitch.
-     * **NOTE:** From version 1.208.0, You can specify up to 10 `vswitchId`. Separate multiple vSwitch IDs with commas (,), such as vsw-***,vsw-***.  attribute `vswitchId` updating diff will be ignored when you set multiple vSwitchIds, there is only one valid `vswitchId` exists in the set vSwitchIds.
+     * 
+     * &gt; **NOTE:** From version 1.208.0, You can specify up to 10 `vswitchId`. Separate multiple vSwitch IDs with commas (,), such as vsw-***,vsw-***.  attribute `vswitchId` updating diff will be ignored when you set multiple vSwitchIds, there is only one valid `vswitchId` exists in the set vSwitchIds.
      * 
      */
     @Export(name="vswitchId", refs={String.class}, tree="[0]")
@@ -639,7 +646,8 @@ public class ContainerGroup extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The ID of the VSwitch. Currently, container groups can only be deployed in VPC networks. The number of IP addresses in the VSwitch CIDR block determines the maximum number of container groups that can be created in the VSwitch. Before you can create an ECI instance, plan the CIDR block of the VSwitch.
-     * **NOTE:** From version 1.208.0, You can specify up to 10 `vswitchId`. Separate multiple vSwitch IDs with commas (,), such as vsw-***,vsw-***.  attribute `vswitchId` updating diff will be ignored when you set multiple vSwitchIds, there is only one valid `vswitchId` exists in the set vSwitchIds.
+     * 
+     * &gt; **NOTE:** From version 1.208.0, You can specify up to 10 `vswitchId`. Separate multiple vSwitch IDs with commas (,), such as vsw-***,vsw-***.  attribute `vswitchId` updating diff will be ignored when you set multiple vSwitchIds, there is only one valid `vswitchId` exists in the set vSwitchIds.
      * 
      */
     public Output<String> vswitchId() {

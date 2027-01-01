@@ -18,71 +18,83 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class GetConnectionsConnection {
+    /**
+     * @return (String) The creation time of the VPN connection.
+     * 
+     */
     private String createTime;
     /**
      * @return Use the VPN customer gateway ID as the search key.
      * 
      */
     private String customerGatewayId;
+    /**
+     * @return (Bool) Whether the VPN connection takes effect immediately.
+     * 
+     */
     private Boolean effectImmediately;
     /**
-     * @return Wether enable Dpd detection.
+     * @return (Bool) Wether enable Dpd detection.
      * 
      */
     private Boolean enableDpd;
     /**
-     * @return enable nat traversal.
+     * @return (Bool) enable nat traversal.
      * 
      */
     private Boolean enableNatTraversal;
     /**
-     * @return Enable tunnel bgp.
+     * @return (Bool) Enable tunnel bgp.
      * 
      */
     private Boolean enableTunnelsBgp;
     /**
-     * @return ID of the VPN connection.
+     * @return (String) ID of the VPN connection.
      * 
      */
     private String id;
     /**
-     * @return The ikeConfig mapping supports the following:
+     * @return (Optional) The configurations of phase-one negotiation.
      * 
      */
     private @Nullable List<GetConnectionsConnectionIkeConfig> ikeConfigs;
     /**
-     * @return The ipsecConfig mapping supports the following:
+     * @return (Optional) The configurations of phase-two negotiation.
      * 
      */
     private @Nullable List<GetConnectionsConnectionIpsecConfig> ipsecConfigs;
     /**
-     * @return The local subnet of the VPN connection.
+     * @return (String) The local subnet of the VPN connection.
      * 
      */
     private String localSubnet;
     /**
-     * @return The name of the VPN connection.
+     * @return (String) The name of the VPN connection.
      * 
      */
     private String name;
     /**
-     * @return The remote subnet of the VPN connection.
+     * @return (String) The remote subnet of the VPN connection.
      * 
      */
     private String remoteSubnet;
     /**
-     * @return The negotiation status of the BGP routing protocol. Valid values: `success`, `false`.
+     * @return (String) The status of the tunnel.
      * 
      */
     private String status;
     /**
-     * @return The tunnelOptionsSpecification supports the following:
+     * @return The `tunnelOptionsSpecification`.
      * 
      */
     private List<GetConnectionsConnectionTunnelOptionsSpecification> tunnelOptionsSpecifications;
+    /**
+     * @return (Optional) The health check configuration information.
+     * 
+     */
     private @Nullable List<GetConnectionsConnectionVcoHealthCheck> vcoHealthChecks;
     /**
-     * @return The vpnBgpConfig mapping supports the following:
+     * @return (Optional) The configuration information for BGP.
      * 
      */
     private @Nullable List<GetConnectionsConnectionVpnBgpConfig> vpnBgpConfigs;
@@ -93,6 +105,10 @@ public final class GetConnectionsConnection {
     private String vpnGatewayId;
 
     private GetConnectionsConnection() {}
+    /**
+     * @return (String) The creation time of the VPN connection.
+     * 
+     */
     public String createTime() {
         return this.createTime;
     }
@@ -103,91 +119,99 @@ public final class GetConnectionsConnection {
     public String customerGatewayId() {
         return this.customerGatewayId;
     }
+    /**
+     * @return (Bool) Whether the VPN connection takes effect immediately.
+     * 
+     */
     public Boolean effectImmediately() {
         return this.effectImmediately;
     }
     /**
-     * @return Wether enable Dpd detection.
+     * @return (Bool) Wether enable Dpd detection.
      * 
      */
     public Boolean enableDpd() {
         return this.enableDpd;
     }
     /**
-     * @return enable nat traversal.
+     * @return (Bool) enable nat traversal.
      * 
      */
     public Boolean enableNatTraversal() {
         return this.enableNatTraversal;
     }
     /**
-     * @return Enable tunnel bgp.
+     * @return (Bool) Enable tunnel bgp.
      * 
      */
     public Boolean enableTunnelsBgp() {
         return this.enableTunnelsBgp;
     }
     /**
-     * @return ID of the VPN connection.
+     * @return (String) ID of the VPN connection.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ikeConfig mapping supports the following:
+     * @return (Optional) The configurations of phase-one negotiation.
      * 
      */
     public List<GetConnectionsConnectionIkeConfig> ikeConfigs() {
         return this.ikeConfigs == null ? List.of() : this.ikeConfigs;
     }
     /**
-     * @return The ipsecConfig mapping supports the following:
+     * @return (Optional) The configurations of phase-two negotiation.
      * 
      */
     public List<GetConnectionsConnectionIpsecConfig> ipsecConfigs() {
         return this.ipsecConfigs == null ? List.of() : this.ipsecConfigs;
     }
     /**
-     * @return The local subnet of the VPN connection.
+     * @return (String) The local subnet of the VPN connection.
      * 
      */
     public String localSubnet() {
         return this.localSubnet;
     }
     /**
-     * @return The name of the VPN connection.
+     * @return (String) The name of the VPN connection.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return The remote subnet of the VPN connection.
+     * @return (String) The remote subnet of the VPN connection.
      * 
      */
     public String remoteSubnet() {
         return this.remoteSubnet;
     }
     /**
-     * @return The negotiation status of the BGP routing protocol. Valid values: `success`, `false`.
+     * @return (String) The status of the tunnel.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The tunnelOptionsSpecification supports the following:
+     * @return The `tunnelOptionsSpecification`.
      * 
      */
     public List<GetConnectionsConnectionTunnelOptionsSpecification> tunnelOptionsSpecifications() {
         return this.tunnelOptionsSpecifications;
     }
+    /**
+     * @return (Optional) The health check configuration information.
+     * 
+     */
     public List<GetConnectionsConnectionVcoHealthCheck> vcoHealthChecks() {
         return this.vcoHealthChecks == null ? List.of() : this.vcoHealthChecks;
     }
     /**
-     * @return The vpnBgpConfig mapping supports the following:
+     * @return (Optional) The configuration information for BGP.
      * 
      */
     public List<GetConnectionsConnectionVpnBgpConfig> vpnBgpConfigs() {

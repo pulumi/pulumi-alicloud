@@ -23,14 +23,14 @@ public final class DiJobTableMappingSourceObjectSelectionRuleArgs extends com.pu
     }
 
     /**
-     * Expression, such as mysql_table_1
+     * Expression, such as `mysqlTable1`
      * 
      */
     @Import(name="expression")
     private @Nullable Output<String> expression;
 
     /**
-     * @return Expression, such as mysql_table_1
+     * @return Expression, such as `mysqlTable1`
      * 
      */
     public Optional<Output<String>> expression() {
@@ -38,14 +38,14 @@ public final class DiJobTableMappingSourceObjectSelectionRuleArgs extends com.pu
     }
 
     /**
-     * Expression type, value range: Exact/Regex
+     * Expression type. Valid values: `Exact`.
      * 
      */
     @Import(name="expressionType")
     private @Nullable Output<String> expressionType;
 
     /**
-     * @return Expression type, value range: Exact/Regex
+     * @return Expression type. Valid values: `Exact`.
      * 
      */
     public Optional<Output<String>> expressionType() {
@@ -112,7 +112,7 @@ public final class DiJobTableMappingSourceObjectSelectionRuleArgs extends com.pu
         }
 
         /**
-         * @param expression Expression, such as mysql_table_1
+         * @param expression Expression, such as `mysqlTable1`
          * 
          * @return builder
          * 
@@ -123,7 +123,7 @@ public final class DiJobTableMappingSourceObjectSelectionRuleArgs extends com.pu
         }
 
         /**
-         * @param expression Expression, such as mysql_table_1
+         * @param expression Expression, such as `mysqlTable1`
          * 
          * @return builder
          * 
@@ -133,7 +133,7 @@ public final class DiJobTableMappingSourceObjectSelectionRuleArgs extends com.pu
         }
 
         /**
-         * @param expressionType Expression type, value range: Exact/Regex
+         * @param expressionType Expression type. Valid values: `Exact`.
          * 
          * @return builder
          * 
@@ -144,7 +144,7 @@ public final class DiJobTableMappingSourceObjectSelectionRuleArgs extends com.pu
         }
 
         /**
-         * @param expressionType Expression type, value range: Exact/Regex
+         * @param expressionType Expression type. Valid values: `Exact`.
          * 
          * @return builder
          * 

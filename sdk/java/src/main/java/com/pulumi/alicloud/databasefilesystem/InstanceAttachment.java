@@ -14,11 +14,11 @@ import java.lang.String;
 import javax.annotation.Nullable;
 
 /**
- * &gt; **NOTE:** This resource has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS](https://help.aliyun.com/en/dbfs/).
+ * &gt; **DEPRECATED:** This resource has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS API documentation](https://next.api.alibabacloud.com/product/DBFS).
  * 
  * Provides a Database File System (DBFS) Instance Attachment resource.
  * 
- * For information about Database File System (DBFS) Instance Attachment and how to use it, see [What is Snapshot](https://help.aliyun.com/zh/dbfs/developer-reference/api-dbfs-2020-04-18-attachdbfs).
+ * For information about Database File System (DBFS) Instance Attachment and how to use it, see [AttachDbfs API](https://next.api.alibabacloud.com/document/DBFS/2020-04-18/AttachDbfs).
  * 
  * &gt; **NOTE:** Available since v1.156.0.
  * 
@@ -157,14 +157,14 @@ public class InstanceAttachment extends com.pulumi.resources.CustomResource {
         return this.instanceId;
     }
     /**
-     * The status of Instance Attachment.
+     * (String) The status of Instance Attachment.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of Instance Attachment.
+     * @return (String) The status of Instance Attachment.
      * 
      */
     public Output<String> status() {

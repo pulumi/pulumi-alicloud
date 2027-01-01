@@ -12,9 +12,11 @@ namespace Pulumi.AliCloud.RealtimeCompute
     /// <summary>
     /// Provides a Realtime Compute Vvp Instance resource.
     /// 
-    /// For information about Realtime Compute Vvp Instance and how to use it, see [What is Vvp Instance](https://next.api.alibabacloud.com/api/foasconsole/2019-06-01/CreateInstance).
+    /// For information about Realtime Compute Vvp Instance and how to use it, see [What is Vvp Instance](https://api.aliyun.com/api/foasconsole/2021-10-28/CreateInstance?RegionId=cn-hangzhou).
     /// 
     /// &gt; **NOTE:** Available since v1.214.0.
+    /// 
+    /// &gt; **NOTE:** Destroying a `Subscription` instance fails with an error since v2.1.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
     /// 
     /// ## Example Usage
     /// 
@@ -75,7 +77,6 @@ namespace Pulumi.AliCloud.RealtimeCompute
     ///         },
     ///         VvpInstanceName = $"{name}-{defaultInteger.Result}",
     ///         VpcId = defaultGetNetworks.Apply(getNetworksResult =&gt; getNetworksResult.Ids[0]),
-    ///         ZoneId = zoneId,
     ///         VswitchIds = new[]
     ///         {
     ///             defaultGetSwitches.Apply(getSwitchesResult =&gt; getSwitchesResult.Ids[0]),
@@ -112,10 +113,16 @@ namespace Pulumi.AliCloud.RealtimeCompute
         public Output<int?> AutoRenewDuration { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
+
+        /// <summary>
+        /// The default namespace resource configuration. See `DefaultNamespaceResourceSpec` below.
+        /// </summary>
+        [Output("defaultNamespaceResourceSpec")]
+        public Output<Outputs.VvpInstanceDefaultNamespaceResourceSpec?> DefaultNamespaceResourceSpec { get; private set; } = null!;
 
         /// <summary>
         /// The number of subscription periods. If the payment type is PRE, this parameter is required.
@@ -124,13 +131,13 @@ namespace Pulumi.AliCloud.RealtimeCompute
         public Output<int?> Duration { get; private set; } = null!;
 
         /// <summary>
-        /// The payment type of the resource.
+        /// The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
         /// </summary>
         [Output("paymentType")]
         public Output<string> PaymentType { get; private set; } = null!;
 
         /// <summary>
-        /// The subscription period. If the payment type is PRE, this parameter is required.
+        /// The subscription period. If the payment type is PRE, this parameter is required. Valid values: `Month`.
         /// </summary>
         [Output("pricingCycle")]
         public Output<string?> PricingCycle { get; private set; } = null!;
@@ -154,7 +161,7 @@ namespace Pulumi.AliCloud.RealtimeCompute
         public Output<string> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.264.0) The ID of the K8s cluster.
+        /// (String, Available since v1.264.0) The ID of the K8s cluster.
         /// </summary>
         [Output("resourceId")]
         public Output<string> ResourceId { get; private set; } = null!;
@@ -166,7 +173,7 @@ namespace Pulumi.AliCloud.RealtimeCompute
         public Output<Outputs.VvpInstanceResourceSpec> ResourceSpec { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -202,9 +209,10 @@ namespace Pulumi.AliCloud.RealtimeCompute
         public Output<string> VvpInstanceName { get; private set; } = null!;
 
         /// <summary>
-        /// The zone ID of the resource.
+        /// The zone ID of the resource. Field `ZoneId` has been deprecated from version 2.3.0.
         /// </summary>
         [Output("zoneId")]
+        [Obsolete(@"Field `ZoneId` has been deprecated from version 2.3.0.")]
         public Output<string> ZoneId { get; private set; } = null!;
 
 
@@ -260,19 +268,25 @@ namespace Pulumi.AliCloud.RealtimeCompute
         public Input<int>? AutoRenewDuration { get; set; }
 
         /// <summary>
+        /// The default namespace resource configuration. See `DefaultNamespaceResourceSpec` below.
+        /// </summary>
+        [Input("defaultNamespaceResourceSpec")]
+        public Input<Inputs.VvpInstanceDefaultNamespaceResourceSpecArgs>? DefaultNamespaceResourceSpec { get; set; }
+
+        /// <summary>
         /// The number of subscription periods. If the payment type is PRE, this parameter is required.
         /// </summary>
         [Input("duration")]
         public Input<int>? Duration { get; set; }
 
         /// <summary>
-        /// The payment type of the resource.
+        /// The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
         /// </summary>
         [Input("paymentType", required: true)]
         public Input<string> PaymentType { get; set; } = null!;
 
         /// <summary>
-        /// The subscription period. If the payment type is PRE, this parameter is required.
+        /// The subscription period. If the payment type is PRE, this parameter is required. Valid values: `Month`.
         /// </summary>
         [Input("pricingCycle")]
         public Input<string>? PricingCycle { get; set; }
@@ -344,10 +358,11 @@ namespace Pulumi.AliCloud.RealtimeCompute
         public Input<string> VvpInstanceName { get; set; } = null!;
 
         /// <summary>
-        /// The zone ID of the resource.
+        /// The zone ID of the resource. Field `ZoneId` has been deprecated from version 2.3.0.
         /// </summary>
-        [Input("zoneId", required: true)]
-        public Input<string> ZoneId { get; set; } = null!;
+        [Input("zoneId")]
+        [Obsolete(@"Field `ZoneId` has been deprecated from version 2.3.0.")]
+        public Input<string>? ZoneId { get; set; }
 
         public VvpInstanceArgs()
         {
@@ -364,10 +379,16 @@ namespace Pulumi.AliCloud.RealtimeCompute
         public Input<int>? AutoRenewDuration { get; set; }
 
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
+
+        /// <summary>
+        /// The default namespace resource configuration. See `DefaultNamespaceResourceSpec` below.
+        /// </summary>
+        [Input("defaultNamespaceResourceSpec")]
+        public Input<Inputs.VvpInstanceDefaultNamespaceResourceSpecGetArgs>? DefaultNamespaceResourceSpec { get; set; }
 
         /// <summary>
         /// The number of subscription periods. If the payment type is PRE, this parameter is required.
@@ -376,13 +397,13 @@ namespace Pulumi.AliCloud.RealtimeCompute
         public Input<int>? Duration { get; set; }
 
         /// <summary>
-        /// The payment type of the resource.
+        /// The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
         /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
 
         /// <summary>
-        /// The subscription period. If the payment type is PRE, this parameter is required.
+        /// The subscription period. If the payment type is PRE, this parameter is required. Valid values: `Month`.
         /// </summary>
         [Input("pricingCycle")]
         public Input<string>? PricingCycle { get; set; }
@@ -406,7 +427,7 @@ namespace Pulumi.AliCloud.RealtimeCompute
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// (Available since v1.264.0) The ID of the K8s cluster.
+        /// (String, Available since v1.264.0) The ID of the K8s cluster.
         /// </summary>
         [Input("resourceId")]
         public Input<string>? ResourceId { get; set; }
@@ -418,7 +439,7 @@ namespace Pulumi.AliCloud.RealtimeCompute
         public Input<Inputs.VvpInstanceResourceSpecGetArgs>? ResourceSpec { get; set; }
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -466,9 +487,10 @@ namespace Pulumi.AliCloud.RealtimeCompute
         public Input<string>? VvpInstanceName { get; set; }
 
         /// <summary>
-        /// The zone ID of the resource.
+        /// The zone ID of the resource. Field `ZoneId` has been deprecated from version 2.3.0.
         /// </summary>
         [Input("zoneId")]
+        [Obsolete(@"Field `ZoneId` has been deprecated from version 2.3.0.")]
         public Input<string>? ZoneId { get; set; }
 
         public VvpInstanceState()

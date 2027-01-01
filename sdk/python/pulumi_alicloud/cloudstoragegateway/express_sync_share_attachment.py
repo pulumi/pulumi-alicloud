@@ -27,7 +27,9 @@ class ExpressSyncShareAttachmentArgs:
 
         :param pulumi.Input[_builtins.str] express_sync_id: The ID of the ExpressSync.
         :param pulumi.Input[_builtins.str] gateway_id: The ID of the Gateway.
-        :param pulumi.Input[_builtins.str] share_name: The name of the GatewayFileShare. **NOTE:** When GatewayFileShare is associated with a speed sync group, its reverse synchronization function will be turned off by default.
+        :param pulumi.Input[_builtins.str] share_name: The name of the GatewayFileShare.
+               
+               > **NOTE:** When GatewayFileShare is associated with a speed sync group, its reverse synchronization function will be turned off by default.
         """
         pulumi.set(__self__, "express_sync_id", express_sync_id)
         pulumi.set(__self__, "gateway_id", gateway_id)
@@ -61,7 +63,9 @@ class ExpressSyncShareAttachmentArgs:
     @pulumi.getter(name="shareName")
     def share_name(self) -> pulumi.Input[_builtins.str]:
         """
-        The name of the GatewayFileShare. **NOTE:** When GatewayFileShare is associated with a speed sync group, its reverse synchronization function will be turned off by default.
+        The name of the GatewayFileShare.
+
+        > **NOTE:** When GatewayFileShare is associated with a speed sync group, its reverse synchronization function will be turned off by default.
         """
         return pulumi.get(self, "share_name")
 
@@ -81,7 +85,9 @@ class _ExpressSyncShareAttachmentState:
 
         :param pulumi.Input[_builtins.str] express_sync_id: The ID of the ExpressSync.
         :param pulumi.Input[_builtins.str] gateway_id: The ID of the Gateway.
-        :param pulumi.Input[_builtins.str] share_name: The name of the GatewayFileShare. **NOTE:** When GatewayFileShare is associated with a speed sync group, its reverse synchronization function will be turned off by default.
+        :param pulumi.Input[_builtins.str] share_name: The name of the GatewayFileShare.
+               
+               > **NOTE:** When GatewayFileShare is associated with a speed sync group, its reverse synchronization function will be turned off by default.
         """
         if express_sync_id is not None:
             pulumi.set(__self__, "express_sync_id", express_sync_id)
@@ -118,7 +124,9 @@ class _ExpressSyncShareAttachmentState:
     @pulumi.getter(name="shareName")
     def share_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the GatewayFileShare. **NOTE:** When GatewayFileShare is associated with a speed sync group, its reverse synchronization function will be turned off by default.
+        The name of the GatewayFileShare.
+
+        > **NOTE:** When GatewayFileShare is associated with a speed sync group, its reverse synchronization function will be turned off by default.
         """
         return pulumi.get(self, "share_name")
 
@@ -239,7 +247,9 @@ class ExpressSyncShareAttachment(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] express_sync_id: The ID of the ExpressSync.
         :param pulumi.Input[_builtins.str] gateway_id: The ID of the Gateway.
-        :param pulumi.Input[_builtins.str] share_name: The name of the GatewayFileShare. **NOTE:** When GatewayFileShare is associated with a speed sync group, its reverse synchronization function will be turned off by default.
+        :param pulumi.Input[_builtins.str] share_name: The name of the GatewayFileShare.
+               
+               > **NOTE:** When GatewayFileShare is associated with a speed sync group, its reverse synchronization function will be turned off by default.
         """
         ...
     @overload
@@ -403,7 +413,9 @@ class ExpressSyncShareAttachment(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] express_sync_id: The ID of the ExpressSync.
         :param pulumi.Input[_builtins.str] gateway_id: The ID of the Gateway.
-        :param pulumi.Input[_builtins.str] share_name: The name of the GatewayFileShare. **NOTE:** When GatewayFileShare is associated with a speed sync group, its reverse synchronization function will be turned off by default.
+        :param pulumi.Input[_builtins.str] share_name: The name of the GatewayFileShare.
+               
+               > **NOTE:** When GatewayFileShare is associated with a speed sync group, its reverse synchronization function will be turned off by default.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -446,7 +458,9 @@ class ExpressSyncShareAttachment(pulumi.CustomResource):
     @pulumi.getter(name="shareName")
     def share_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the GatewayFileShare. **NOTE:** When GatewayFileShare is associated with a speed sync group, its reverse synchronization function will be turned off by default.
+        The name of the GatewayFileShare.
+
+        > **NOTE:** When GatewayFileShare is associated with a speed sync group, its reverse synchronization function will be turned off by default.
         """
         return pulumi.get(self, "share_name")
 

@@ -97,7 +97,7 @@ export class Certificate extends pulumi.CustomResource {
      */
     declare public readonly certificate: pulumi.Output<string>;
     /**
-     * Creation time.
+     * (String) Creation time.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -125,7 +125,7 @@ export class Certificate extends pulumi.CustomResource {
      */
     declare public readonly siteId: pulumi.Output<string>;
     /**
-     * Certificate status.(within 30 days).- issued.- applying.- application failed.- canceled.
+     * (String) Certificate status.(within 30 days).- issued.- applying.- application failed.- canceled.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -205,7 +205,7 @@ export interface CertificateState {
      */
     certificate?: pulumi.Input<string | undefined>;
     /**
-     * Creation time.
+     * (String) Creation time.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -233,7 +233,7 @@ export interface CertificateState {
      */
     siteId?: pulumi.Input<string | undefined>;
     /**
-     * Certificate status.(within 30 days).- issued.- applying.- application failed.- canceled.
+     * (String) Certificate status.(within 30 days).- issued.- applying.- application failed.- canceled.
      */
     status?: pulumi.Input<string | undefined>;
     /**

@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.Ecs.Outputs
     public sealed class GetEcsLaunchTemplatesTemplateNetworkInterfaceResult
     {
         /// <summary>
-        /// System disk description.
+        /// (String) System disk description.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// System disk name.
+        /// (String) System disk name.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The primary private IP address of the ENI.
+        /// (String) The primary private IP address of the ENI.
         /// </summary>
         public readonly string PrimaryIp;
         /// <summary>
-        /// The security group ID must be one in the same VPC.
+        /// (String) The security group ID must be one in the same VPC.
         /// </summary>
         public readonly string SecurityGroupId;
         /// <summary>
-        /// The vSwitch ID for ENI. The instance must be in the same zone of the same VPC network as the ENI, but they may belong to different VSwitches.
+        /// (String) The vSwitch ID for ENI. The instance must be in the same zone of the same VPC network as the ENI, but they may belong to different VSwitches.
         /// </summary>
         public readonly string VswitchId;
 

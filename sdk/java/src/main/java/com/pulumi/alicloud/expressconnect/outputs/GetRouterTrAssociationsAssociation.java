@@ -12,12 +12,12 @@ import java.util.Objects;
 @CustomType
 public final class GetRouterTrAssociationsAssociation {
     /**
-     * @return The prefix-based routing mode.
+     * @return (List) The prefix-based routing mode.
      * 
      */
     private List<String> allowedPrefixes;
     /**
-     * @return The prefix-based routing mode.
+     * @return (String) The prefix-based routing mode.
      * 
      */
     private String allowedPrefixesMode;
@@ -27,7 +27,7 @@ public final class GetRouterTrAssociationsAssociation {
      */
     private String associationId;
     /**
-     * @return The type of the associated resource.
+     * @return (String) The type of the associated resource.
      * 
      */
     private String associationNodeType;
@@ -37,22 +37,27 @@ public final class GetRouterTrAssociationsAssociation {
      */
     private String cenId;
     /**
-     * @return The time when the association was created.
+     * @return (String) The time when the association was created.
      * 
      */
     private String createTime;
+    /**
+     * @return (String, Available since v2.4.0) The description of the association resource.
+     * 
+     */
+    private String description;
     /**
      * @return The ID of the Express Connect Router instance.
      * 
      */
     private String ecrId;
     /**
-     * @return The ID of the Tr Association.
+     * @return (String) The ID of the Tr Association.
      * 
      */
     private String id;
     /**
-     * @return The time when the association was modified.
+     * @return (String) The time when the association was modified.
      * 
      */
     private String modifyTime;
@@ -67,21 +72,21 @@ public final class GetRouterTrAssociationsAssociation {
      */
     private String transitRouterId;
     /**
-     * @return The ID of the Alibaba Cloud account that owns the TR.
+     * @return (String) The ID of the Alibaba Cloud account that owns the TR.
      * 
      */
     private String transitRouterOwnerId;
 
     private GetRouterTrAssociationsAssociation() {}
     /**
-     * @return The prefix-based routing mode.
+     * @return (List) The prefix-based routing mode.
      * 
      */
     public List<String> allowedPrefixes() {
         return this.allowedPrefixes;
     }
     /**
-     * @return The prefix-based routing mode.
+     * @return (String) The prefix-based routing mode.
      * 
      */
     public String allowedPrefixesMode() {
@@ -95,7 +100,7 @@ public final class GetRouterTrAssociationsAssociation {
         return this.associationId;
     }
     /**
-     * @return The type of the associated resource.
+     * @return (String) The type of the associated resource.
      * 
      */
     public String associationNodeType() {
@@ -109,11 +114,18 @@ public final class GetRouterTrAssociationsAssociation {
         return this.cenId;
     }
     /**
-     * @return The time when the association was created.
+     * @return (String) The time when the association was created.
      * 
      */
     public String createTime() {
         return this.createTime;
+    }
+    /**
+     * @return (String, Available since v2.4.0) The description of the association resource.
+     * 
+     */
+    public String description() {
+        return this.description;
     }
     /**
      * @return The ID of the Express Connect Router instance.
@@ -123,14 +135,14 @@ public final class GetRouterTrAssociationsAssociation {
         return this.ecrId;
     }
     /**
-     * @return The ID of the Tr Association.
+     * @return (String) The ID of the Tr Association.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The time when the association was modified.
+     * @return (String) The time when the association was modified.
      * 
      */
     public String modifyTime() {
@@ -151,7 +163,7 @@ public final class GetRouterTrAssociationsAssociation {
         return this.transitRouterId;
     }
     /**
-     * @return The ID of the Alibaba Cloud account that owns the TR.
+     * @return (String) The ID of the Alibaba Cloud account that owns the TR.
      * 
      */
     public String transitRouterOwnerId() {
@@ -173,6 +185,7 @@ public final class GetRouterTrAssociationsAssociation {
         private String associationNodeType;
         private String cenId;
         private String createTime;
+        private String description;
         private String ecrId;
         private String id;
         private String modifyTime;
@@ -188,6 +201,7 @@ public final class GetRouterTrAssociationsAssociation {
     	      this.associationNodeType = defaults.associationNodeType;
     	      this.cenId = defaults.cenId;
     	      this.createTime = defaults.createTime;
+    	      this.description = defaults.description;
     	      this.ecrId = defaults.ecrId;
     	      this.id = defaults.id;
     	      this.modifyTime = defaults.modifyTime;
@@ -248,6 +262,14 @@ public final class GetRouterTrAssociationsAssociation {
             return this;
         }
         @CustomType.Setter
+        public Builder description(String description) {
+            if (description == null) {
+              throw new MissingRequiredPropertyException("GetRouterTrAssociationsAssociation", "description");
+            }
+            this.description = description;
+            return this;
+        }
+        @CustomType.Setter
         public Builder ecrId(String ecrId) {
             if (ecrId == null) {
               throw new MissingRequiredPropertyException("GetRouterTrAssociationsAssociation", "ecrId");
@@ -303,6 +325,7 @@ public final class GetRouterTrAssociationsAssociation {
             _resultValue.associationNodeType = associationNodeType;
             _resultValue.cenId = cenId;
             _resultValue.createTime = createTime;
+            _resultValue.description = description;
             _resultValue.ecrId = ecrId;
             _resultValue.id = id;
             _resultValue.modifyTime = modifyTime;

@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetUsersResult {
     /**
-     * @return The cluster ID.
+     * @return (String) The cluster ID.
      * 
      */
     private String clusterId;
@@ -27,20 +27,20 @@ public final class GetUsersResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of User names.
+     * @return (List) A list of User names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return A list of Users. Each element contains the following attributes:
+     * @return A list of Users.
      * 
      */
     private List<GetUsersUser> users;
 
     private GetUsersResult() {}
     /**
-     * @return The cluster ID.
+     * @return (String) The cluster ID.
      * 
      */
     public String clusterId() {
@@ -60,7 +60,7 @@ public final class GetUsersResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of User names.
+     * @return (List) A list of User names.
      * 
      */
     public List<String> names() {
@@ -70,7 +70,7 @@ public final class GetUsersResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of Users. Each element contains the following attributes:
+     * @return A list of Users.
      * 
      */
     public List<GetUsersUser> users() {

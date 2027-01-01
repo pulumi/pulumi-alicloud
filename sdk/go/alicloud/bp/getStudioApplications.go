@@ -83,7 +83,7 @@ type GetStudioApplicationsArgs struct {
 
 // A collection of values returned by getStudioApplications.
 type GetStudioApplicationsResult struct {
-	// A list of Cloud Architect Design Tools (BPStudio) Applications. Each element contains the following attributes:
+	// A list of Cloud Architect Design Tools (BPStudio) Applications.
 	Applications []GetStudioApplicationsApplication `pulumi:"applications"`
 	// The provider-assigned unique ID for this managed resource.
 	Id         string   `pulumi:"id"`
@@ -91,13 +91,13 @@ type GetStudioApplicationsResult struct {
 	Keyword    *string  `pulumi:"keyword"`
 	MaxResults *int     `pulumi:"maxResults"`
 	NameRegex  *string  `pulumi:"nameRegex"`
-	// A list of Application names.
+	// (List) A list of Application names.
 	Names      []string `pulumi:"names"`
 	OrderType  *int     `pulumi:"orderType"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The ID of the resource group.
+	// (String) The ID of the resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The status of the Application.
+	// (String) The status of the Application.
 	Status *string `pulumi:"status"`
 }
 
@@ -144,7 +144,7 @@ func (o GetStudioApplicationsResultOutput) ToGetStudioApplicationsResultOutputWi
 	return o
 }
 
-// A list of Cloud Architect Design Tools (BPStudio) Applications. Each element contains the following attributes:
+// A list of Cloud Architect Design Tools (BPStudio) Applications.
 func (o GetStudioApplicationsResultOutput) Applications() GetStudioApplicationsApplicationArrayOutput {
 	return o.ApplyT(func(v GetStudioApplicationsResult) []GetStudioApplicationsApplication { return v.Applications }).(GetStudioApplicationsApplicationArrayOutput)
 }
@@ -170,7 +170,7 @@ func (o GetStudioApplicationsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetStudioApplicationsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Application names.
+// (List) A list of Application names.
 func (o GetStudioApplicationsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetStudioApplicationsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -183,12 +183,12 @@ func (o GetStudioApplicationsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetStudioApplicationsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the resource group.
+// (String) The ID of the resource group.
 func (o GetStudioApplicationsResultOutput) ResourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetStudioApplicationsResult) *string { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }
 
-// The status of the Application.
+// (String) The status of the Application.
 func (o GetStudioApplicationsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetStudioApplicationsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

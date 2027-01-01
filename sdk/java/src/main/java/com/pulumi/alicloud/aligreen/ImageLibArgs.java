@@ -34,14 +34,14 @@ public final class ImageLibArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The category of the image library. Valid values: BLACK: a blacklist, WHITE: a whitelist, REVIEW: a review list
+     * The category of the image library. Valid values: `BLACK`: a blacklist, WHITE: a whitelist, REVIEW: a review list
      * 
      */
     @Import(name="category", required=true)
     private Output<String> category;
 
     /**
-     * @return The category of the image library. Valid values: BLACK: a blacklist, WHITE: a whitelist, REVIEW: a review list
+     * @return The category of the image library. Valid values: `BLACK`: a blacklist, WHITE: a whitelist, REVIEW: a review list
      * 
      */
     public Output<String> category() {
@@ -49,14 +49,14 @@ public final class ImageLibArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Specifies whether to enable the image library. Valid values: true: Enable the image library. This is the default value. false: Disable the image library.
+     * Specifies whether to enable the image library. Valid values: `true`: Enable the image library. This is the default value. false: Disable the image library.
      * 
      */
     @Import(name="enable")
     private @Nullable Output<Boolean> enable;
 
     /**
-     * @return Specifies whether to enable the image library. Valid values: true: Enable the image library. This is the default value. false: Disable the image library.
+     * @return Specifies whether to enable the image library. Valid values: `true`: Enable the image library. This is the default value. false: Disable the image library.
      * 
      */
     public Optional<Output<Boolean>> enable() {
@@ -79,14 +79,14 @@ public final class ImageLibArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The moderation scenario to which the custom image library applies. Valid values: PORN: pornography detection, AD: ad detection, ILLEGAL: terrorist content detection
+     * The moderation scenario to which the custom image library applies. Valid values: `PORN`: pornography detection, AD: ad detection, ILLEGAL: terrorist content detection
      * 
      */
     @Import(name="scene", required=true)
     private Output<String> scene;
 
     /**
-     * @return The moderation scenario to which the custom image library applies. Valid values: PORN: pornography detection, AD: ad detection, ILLEGAL: terrorist content detection
+     * @return The moderation scenario to which the custom image library applies. Valid values: `PORN`: pornography detection, AD: ad detection, ILLEGAL: terrorist content detection
      * 
      */
     public Output<String> scene() {
@@ -153,7 +153,7 @@ public final class ImageLibArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param category The category of the image library. Valid values: BLACK: a blacklist, WHITE: a whitelist, REVIEW: a review list
+         * @param category The category of the image library. Valid values: `BLACK`: a blacklist, WHITE: a whitelist, REVIEW: a review list
          * 
          * @return builder
          * 
@@ -164,7 +164,7 @@ public final class ImageLibArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param category The category of the image library. Valid values: BLACK: a blacklist, WHITE: a whitelist, REVIEW: a review list
+         * @param category The category of the image library. Valid values: `BLACK`: a blacklist, WHITE: a whitelist, REVIEW: a review list
          * 
          * @return builder
          * 
@@ -174,7 +174,7 @@ public final class ImageLibArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param enable Specifies whether to enable the image library. Valid values: true: Enable the image library. This is the default value. false: Disable the image library.
+         * @param enable Specifies whether to enable the image library. Valid values: `true`: Enable the image library. This is the default value. false: Disable the image library.
          * 
          * @return builder
          * 
@@ -185,7 +185,7 @@ public final class ImageLibArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param enable Specifies whether to enable the image library. Valid values: true: Enable the image library. This is the default value. false: Disable the image library.
+         * @param enable Specifies whether to enable the image library. Valid values: `true`: Enable the image library. This is the default value. false: Disable the image library.
          * 
          * @return builder
          * 
@@ -216,7 +216,7 @@ public final class ImageLibArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param scene The moderation scenario to which the custom image library applies. Valid values: PORN: pornography detection, AD: ad detection, ILLEGAL: terrorist content detection
+         * @param scene The moderation scenario to which the custom image library applies. Valid values: `PORN`: pornography detection, AD: ad detection, ILLEGAL: terrorist content detection
          * 
          * @return builder
          * 
@@ -227,7 +227,7 @@ public final class ImageLibArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param scene The moderation scenario to which the custom image library applies. Valid values: PORN: pornography detection, AD: ad detection, ILLEGAL: terrorist content detection
+         * @param scene The moderation scenario to which the custom image library applies. Valid values: `PORN`: pornography detection, AD: ad detection, ILLEGAL: terrorist content detection
          * 
          * @return builder
          * 

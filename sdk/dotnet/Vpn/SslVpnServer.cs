@@ -121,13 +121,13 @@ namespace Pulumi.AliCloud.Vpn
         public Output<bool?> Compress { get; private set; } = null!;
 
         /// <summary>
-        /// The number of current connections.
+        /// (Int) The number of current connections.
         /// </summary>
         [Output("connections")]
         public Output<int> Connections { get; private set; } = null!;
 
         /// <summary>
-        /// The internet IP of the SSL-VPN server.
+        /// (String) The internet IP of the SSL-VPN server.
         /// </summary>
         [Output("internetIp")]
         public Output<string> InternetIp { get; private set; } = null!;
@@ -139,7 +139,7 @@ namespace Pulumi.AliCloud.Vpn
         public Output<string> LocalSubnet { get; private set; } = null!;
 
         /// <summary>
-        /// The maximum number of connections.
+        /// (Int) The maximum number of connections.
         /// </summary>
         [Output("maxConnections")]
         public Output<int> MaxConnections { get; private set; } = null!;
@@ -157,7 +157,7 @@ namespace Pulumi.AliCloud.Vpn
         public Output<int?> Port { get; private set; } = null!;
 
         /// <summary>
-        /// The protocol used by the SSL-VPN server. Valid value: UDP(default) |TCP
+        /// The protocol used by the SSL-VPN server. Valid value: `UDP`(default) |TCP
         /// </summary>
         [Output("protocol")]
         public Output<string?> Protocol { get; private set; } = null!;
@@ -254,7 +254,7 @@ namespace Pulumi.AliCloud.Vpn
         public Input<int>? Port { get; set; }
 
         /// <summary>
-        /// The protocol used by the SSL-VPN server. Valid value: UDP(default) |TCP
+        /// The protocol used by the SSL-VPN server. Valid value: `UDP`(default) |TCP
         /// </summary>
         [Input("protocol")]
         public Input<string>? Protocol { get; set; }
@@ -295,13 +295,13 @@ namespace Pulumi.AliCloud.Vpn
         public Input<bool>? Compress { get; set; }
 
         /// <summary>
-        /// The number of current connections.
+        /// (Int) The number of current connections.
         /// </summary>
         [Input("connections")]
         public Input<int>? Connections { get; set; }
 
         /// <summary>
-        /// The internet IP of the SSL-VPN server.
+        /// (String) The internet IP of the SSL-VPN server.
         /// </summary>
         [Input("internetIp")]
         public Input<string>? InternetIp { get; set; }
@@ -313,7 +313,7 @@ namespace Pulumi.AliCloud.Vpn
         public Input<string>? LocalSubnet { get; set; }
 
         /// <summary>
-        /// The maximum number of connections.
+        /// (Int) The maximum number of connections.
         /// </summary>
         [Input("maxConnections")]
         public Input<int>? MaxConnections { get; set; }
@@ -331,7 +331,7 @@ namespace Pulumi.AliCloud.Vpn
         public Input<int>? Port { get; set; }
 
         /// <summary>
-        /// The protocol used by the SSL-VPN server. Valid value: UDP(default) |TCP
+        /// The protocol used by the SSL-VPN server. Valid value: `UDP`(default) |TCP
         /// </summary>
         [Input("protocol")]
         public Input<string>? Protocol { get; set; }

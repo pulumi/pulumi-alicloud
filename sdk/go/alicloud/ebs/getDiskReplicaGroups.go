@@ -65,7 +65,7 @@ type GetDiskReplicaGroupsArgs struct {
 
 // A collection of values returned by getDiskReplicaGroups.
 type GetDiskReplicaGroupsResult struct {
-	// A list of Ebs Disk Replica Groups. Each element contains the following attributes:
+	// A list of Ebs Disk Replica Groups.
 	Groups []GetDiskReplicaGroupsGroup `pulumi:"groups"`
 	// The provider-assigned unique ID for this managed resource.
 	Id         string   `pulumi:"id"`
@@ -105,7 +105,7 @@ func (o GetDiskReplicaGroupsResultOutput) ToGetDiskReplicaGroupsResultOutputWith
 	return o
 }
 
-// A list of Ebs Disk Replica Groups. Each element contains the following attributes:
+// A list of Ebs Disk Replica Groups.
 func (o GetDiskReplicaGroupsResultOutput) Groups() GetDiskReplicaGroupsGroupArrayOutput {
 	return o.ApplyT(func(v GetDiskReplicaGroupsResult) []GetDiskReplicaGroupsGroup { return v.Groups }).(GetDiskReplicaGroupsGroupArrayOutput)
 }

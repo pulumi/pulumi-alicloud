@@ -48,7 +48,7 @@ public final class QuotaScheduleScheduleListArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * The type of the quota plan. Valid values: daily
+     * The type of the quota plan. Valid values: `daily`
      * 
      * &gt; **NOTE:** Currently, only daily is supported.
      * 
@@ -57,7 +57,7 @@ public final class QuotaScheduleScheduleListArgs extends com.pulumi.resources.Re
     private Output<String> type;
 
     /**
-     * @return The type of the quota plan. Valid values: daily
+     * @return The type of the quota plan. Valid values: `daily`
      * 
      * &gt; **NOTE:** Currently, only daily is supported.
      * 
@@ -135,7 +135,7 @@ public final class QuotaScheduleScheduleListArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param type The type of the quota plan. Valid values: daily
+         * @param type The type of the quota plan. Valid values: `daily`
          * 
          * &gt; **NOTE:** Currently, only daily is supported.
          * 
@@ -148,7 +148,7 @@ public final class QuotaScheduleScheduleListArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param type The type of the quota plan. Valid values: daily
+         * @param type The type of the quota plan. Valid values: `daily`
          * 
          * &gt; **NOTE:** Currently, only daily is supported.
          * 

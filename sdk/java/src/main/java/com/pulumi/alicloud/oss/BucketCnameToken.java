@@ -113,14 +113,14 @@ public class BucketCnameToken extends com.pulumi.resources.CustomResource {
         return this.domain;
     }
     /**
-     * Token used to verify domain ownership
+     * (String) Token used to verify domain ownership
      * 
      */
     @Export(name="token", refs={String.class}, tree="[0]")
     private Output<String> token;
 
     /**
-     * @return Token used to verify domain ownership
+     * @return (String) Token used to verify domain ownership
      * 
      */
     public Output<String> token() {

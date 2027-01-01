@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Dfs.Outputs
     public sealed class VscMountPointInstanceVsc
     {
         /// <summary>
-        /// VSC Channel primary key representation, used to retrieve the specified VSC Channel.
+        /// (String) VSC Channel primary key representation, used to retrieve the specified VSC Channel.
         /// </summary>
         public readonly string? VscId;
         /// <summary>
-        /// VSC Mount status.
+        /// (String) VSC Mount status.
         /// </summary>
         public readonly string? VscStatus;
         /// <summary>
-        /// The VSC type.
+        /// (String) The VSC type.
         /// </summary>
         public readonly string? VscType;
 

@@ -39,14 +39,11 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.random.Integer;
- * import com.pulumi.random.IntegerArgs;
+ * import com.pulumi.alicloud.AlicloudFunctions;
  * import com.pulumi.alicloud.log.Project;
  * import com.pulumi.alicloud.log.ProjectArgs;
  * import com.pulumi.alicloud.log.Store;
  * import com.pulumi.alicloud.log.StoreArgs;
- * import com.pulumi.time.Sleep;
- * import com.pulumi.time.SleepArgs;
  * import com.pulumi.alicloud.fc.V3Function;
  * import com.pulumi.alicloud.fc.V3FunctionArgs;
  * import com.pulumi.alicloud.fc.inputs.V3FunctionCodeArgs;
@@ -55,7 +52,6 @@ import javax.annotation.Nullable;
  * import com.pulumi.alicloud.fc.V3ProvisionConfigArgs;
  * import com.pulumi.alicloud.fc.inputs.V3ProvisionConfigTargetTrackingPolicyArgs;
  * import com.pulumi.alicloud.fc.inputs.V3ProvisionConfigScheduledActionArgs;
- * import com.pulumi.resources.CustomResourceOptions;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -70,37 +66,30 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         final var config = ctx.config();
- *         final var name = config.get("name").orElse("terraform-example");
- *         var default_ = new Integer("default", IntegerArgs.builder()
- *             .min(10000)
- *             .max(99999)
- *             .build());
+ *         final var name = config.get("name").orElse("tf-fcv3-provision");
+ *         final var current = AlicloudFunctions.getAccount(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
  * 
- *         var defaultProject = new Project("defaultProject", ProjectArgs.builder()
- *             .projectName(String.format("%s-%s", name,default_.get("result")))
+ *         final var exampleName = String.format("%s-%s", name,current.id());
+ * 
+ *         var default_ = new Project("default", ProjectArgs.builder()
+ *             .projectName(exampleName)
  *             .description(name)
  *             .build());
  * 
  *         var defaultStore = new Store("defaultStore", StoreArgs.builder()
- *             .projectName(defaultProject.name())
- *             .logstoreName(String.format("%s-%s", name,default_.get("result")))
+ *             .projectName(default_.projectName())
+ *             .logstoreName(exampleName)
  *             .shardCount(3)
  *             .autoSplit(true)
  *             .maxSplitShardCount(60)
  *             .appendMeta(true)
  *             .build());
  * 
- *         var wait10Minutes = new Sleep("wait10Minutes", SleepArgs.builder()
- *             .createDuration("10m")
- *             .build(), CustomResourceOptions.builder()
- *                 .dependsOn(Arrays.asList(defaultStore))
- *                 .build());
- * 
  *         var function = new V3Function("function", V3FunctionArgs.builder()
  *             .memorySize(512)
  *             .cpu(0.5)
  *             .handler("index.handler")
- *             .functionName(String.format("%s-%s", name,default_.get("result")))
+ *             .functionName(exampleName)
  *             .runtime("python3.10")
  *             .diskSize(512)
  *             .code(V3FunctionCodeArgs.builder()
@@ -109,13 +98,11 @@ import javax.annotation.Nullable;
  *             .logConfig(V3FunctionLogConfigArgs.builder()
  *                 .enableInstanceMetrics(true)
  *                 .enableRequestMetrics(true)
- *                 .project(defaultProject.projectName())
+ *                 .project(default_.projectName())
  *                 .logstore(defaultStore.logstoreName())
  *                 .logBeginRule("None")
  *                 .build())
- *             .build(), CustomResourceOptions.builder()
- *                 .dependsOn(wait10Minutes)
- *                 .build());
+ *             .build());
  * 
  *         var defaultV3ProvisionConfig = new V3ProvisionConfig("defaultV3ProvisionConfig", V3ProvisionConfigArgs.builder()
  *             .target(1)
@@ -186,80 +173,82 @@ import javax.annotation.Nullable;
  * 
  * ## Import
  * 
- * FCV3 Provision Config can be imported using the id, e.g.
+ * FCV3 Provision Config can be imported using the function name, e.g.
  * 
  * ```sh
- * $ pulumi import alicloud:fc/v3ProvisionConfig:V3ProvisionConfig example &lt;id&gt;
+ * $ pulumi import alicloud:fc/v3ProvisionConfig:V3ProvisionConfig example &lt;function_name&gt;
  * ```
+ * 
+ * A function-name import reads the `LATEST` provision configuration and stores `qualifier = &#34;LATEST&#34;`. Existing state with an omitted qualifier remains compatible and is not replaced. A function name alone does not identify or import a named alias&#39;s configuration.
  * 
  */
 @ResourceType(type="alicloud:fc/v3ProvisionConfig:V3ProvisionConfig")
 public class V3ProvisionConfig extends com.pulumi.resources.CustomResource {
     /**
-     * Whether the CPU is always allocated. The default value is true.
+     * Whether the CPU is always allocated. Defaults to `true`. If you omit the argument, the value returned by the service is stored and no diff is generated; removing the argument does not trigger an update.
      * 
      */
     @Export(name="alwaysAllocateCpu", refs={Boolean.class}, tree="[0]")
-    private Output</* @Nullable */ Boolean> alwaysAllocateCpu;
+    private Output<Boolean> alwaysAllocateCpu;
 
     /**
-     * @return Whether the CPU is always allocated. The default value is true.
+     * @return Whether the CPU is always allocated. Defaults to `true`. If you omit the argument, the value returned by the service is stored and no diff is generated; removing the argument does not trigger an update.
      * 
      */
-    public Output<Optional<Boolean>> alwaysAllocateCpu() {
-        return Codegen.optional(this.alwaysAllocateCpu);
+    public Output<Boolean> alwaysAllocateCpu() {
+        return this.alwaysAllocateCpu;
     }
     /**
-     * Whether to always assign GPU to function instance
+     * Whether to always assign GPU to function instance. Defaults to `true`. For a function without GPU, the service keeps this value consistent with `alwaysAllocateCpu`, so configure both arguments with the same value in that case; different values produce a persistent diff. If you omit the argument, the value returned by the service is stored and no diff is generated; removing the argument does not trigger an update.
      * 
      */
     @Export(name="alwaysAllocateGpu", refs={Boolean.class}, tree="[0]")
-    private Output</* @Nullable */ Boolean> alwaysAllocateGpu;
+    private Output<Boolean> alwaysAllocateGpu;
 
     /**
-     * @return Whether to always assign GPU to function instance
+     * @return Whether to always assign GPU to function instance. Defaults to `true`. For a function without GPU, the service keeps this value consistent with `alwaysAllocateCpu`, so configure both arguments with the same value in that case; different values produce a persistent diff. If you omit the argument, the value returned by the service is stored and no diff is generated; removing the argument does not trigger an update.
      * 
      */
-    public Output<Optional<Boolean>> alwaysAllocateGpu() {
-        return Codegen.optional(this.alwaysAllocateGpu);
+    public Output<Boolean> alwaysAllocateGpu() {
+        return this.alwaysAllocateGpu;
     }
     /**
-     * (Available since v1.234.0) Number of actual resources
+     * (Int, Available since v1.234.0) Number of actual resources
      * 
      */
     @Export(name="current", refs={Integer.class}, tree="[0]")
     private Output<Integer> current;
 
     /**
-     * @return (Available since v1.234.0) Number of actual resources
+     * @return (Int, Available since v1.234.0) Number of actual resources
      * 
      */
     public Output<Integer> current() {
         return this.current;
     }
     /**
-     * (Available since v1.234.0) Error message when a Reserved Instance creation fails
+     * (String, Available since v1.234.0) Error message when a Reserved Instance creation fails
      * 
      */
     @Export(name="currentError", refs={String.class}, tree="[0]")
     private Output<String> currentError;
 
     /**
-     * @return (Available since v1.234.0) Error message when a Reserved Instance creation fails
+     * @return (String, Available since v1.234.0) Error message when a Reserved Instance creation fails
      * 
      */
     public Output<String> currentError() {
         return this.currentError;
     }
     /**
-     * (Available since v1.234.0) Resource Description of the function
+     * (String, Available since v1.234.0) Resource Description of the function
      * 
      */
     @Export(name="functionArn", refs={String.class}, tree="[0]")
     private Output<String> functionArn;
 
     /**
-     * @return (Available since v1.234.0) Resource Description of the function
+     * @return (String, Available since v1.234.0) Resource Description of the function
      * 
      */
     public Output<String> functionArn() {
@@ -280,14 +269,14 @@ public class V3ProvisionConfig extends com.pulumi.resources.CustomResource {
         return this.functionName;
     }
     /**
-     * The function alias or LATEST.
+     * The function alias or `LATEST`. Defaults to `LATEST`. Omitting it is equivalent to setting it explicitly, and switching between those forms does not replace the resource. Changing between different qualifiers plans a replacement: Terraform deletes the old qualifier&#39;s configuration and creates the new one. Replacement requires `functionName` and `qualifier` to be known during planning. Planning rejects the switch if the target qualifier already has an independent provision configuration. Replacement checks again before deleting the old configuration, including for tainted state, and creation checks once more before calling the upsert API so an existing target is not overwritten. Changing `target` or other mutable arguments within the same qualifier remains an in-place update. The resource ID remains the function name for state and import compatibility, so do not manage multiple qualifiers of the same function as separate resources.
      * 
      */
     @Export(name="qualifier", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> qualifier;
 
     /**
-     * @return The function alias or LATEST.
+     * @return The function alias or `LATEST`. Defaults to `LATEST`. Omitting it is equivalent to setting it explicitly, and switching between those forms does not replace the resource. Changing between different qualifiers plans a replacement: Terraform deletes the old qualifier&#39;s configuration and creates the new one. Replacement requires `functionName` and `qualifier` to be known during planning. Planning rejects the switch if the target qualifier already has an independent provision configuration. Replacement checks again before deleting the old configuration, including for tainted state, and creation checks once more before calling the upsert API so an existing target is not overwritten. Changing `target` or other mutable arguments within the same qualifier remains an in-place update. The resource ID remains the function name for state and import compatibility, so do not manage multiple qualifiers of the same function as separate resources.
      * 
      */
     public Output<Optional<String>> qualifier() {
@@ -308,18 +297,18 @@ public class V3ProvisionConfig extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.scheduledActions);
     }
     /**
-     * Number of reserved target resources. The value range is [0,10000].
+     * Default number of reserved instances. Valid values: `0-10000`. The API requires `target` on every write, so set it when you create the resource; creating the resource without `target` fails. This argument maps to the API `defaultTarget` and is written through both the required `target` field and `defaultTarget`. While a target tracking policy or a scheduled action is active, the service reports the policy-computed runtime target separately and Read does not map that runtime value into `target`, so an update triggered by another argument keeps the configured default instead of turning the temporary policy target into the new default. If an older Provider version already stored a runtime value in state, that legacy value can remain until an authoritative default is available; the next update recovers the default from the same qualifier instead of trusting the legacy value. Omitting the argument is supported only for an existing resource (for example after an import, or after you remove the argument from the configuration), where the next update reads the current default from the same qualifier instead of `0`. If the service response omits `defaultTarget` and no safe fallback is available, the update fails instead of writing `0` as the new default; set `target` explicitly in that case.
      * 
      */
     @Export(name="target", refs={Integer.class}, tree="[0]")
-    private Output</* @Nullable */ Integer> target;
+    private Output<Integer> target;
 
     /**
-     * @return Number of reserved target resources. The value range is [0,10000].
+     * @return Default number of reserved instances. Valid values: `0-10000`. The API requires `target` on every write, so set it when you create the resource; creating the resource without `target` fails. This argument maps to the API `defaultTarget` and is written through both the required `target` field and `defaultTarget`. While a target tracking policy or a scheduled action is active, the service reports the policy-computed runtime target separately and Read does not map that runtime value into `target`, so an update triggered by another argument keeps the configured default instead of turning the temporary policy target into the new default. If an older Provider version already stored a runtime value in state, that legacy value can remain until an authoritative default is available; the next update recovers the default from the same qualifier instead of trusting the legacy value. Omitting the argument is supported only for an existing resource (for example after an import, or after you remove the argument from the configuration), where the next update reads the current default from the same qualifier instead of `0`. If the service response omits `defaultTarget` and no safe fallback is available, the update fails instead of writing `0` as the new default; set `target` explicitly in that case.
      * 
      */
-    public Output<Optional<Integer>> target() {
-        return Codegen.optional(this.target);
+    public Output<Integer> target() {
+        return this.target;
     }
     /**
      * Metric tracking scaling policy configuration See `targetTrackingPolicies` below.

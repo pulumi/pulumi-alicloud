@@ -14,27 +14,27 @@ namespace Pulumi.AliCloud.ServiceMesh.Outputs
     public sealed class GetServiceMeshesMeshMeshConfigOpaResult
     {
         /// <summary>
-        /// Whether to enable CNI.
+        /// (Bool) Whether to enable CNI.
         /// </summary>
         public readonly bool Enabled;
         /// <summary>
-        /// Sidecar injector Pods on the throttle.
+        /// (String) Sidecar injector Pods on the throttle.
         /// </summary>
         public readonly string LimitCpu;
         /// <summary>
-        /// The memory limit  of the Sidecar injector Pods.
+        /// (String) The memory limit  of the Sidecar injector Pods.
         /// </summary>
         public readonly string LimitMemory;
         /// <summary>
-        /// The log level of the OPA proxy container .
+        /// (String) The log level of the OPA proxy container .
         /// </summary>
         public readonly string LogLevel;
         /// <summary>
-        /// The requested cpu the Sidecar injector Pods.
+        /// (String) The requested cpu the Sidecar injector Pods.
         /// </summary>
         public readonly string RequestCpu;
         /// <summary>
-        /// The requested memory the Sidecar injector Pods.
+        /// (String) The requested memory the Sidecar injector Pods.
         /// </summary>
         public readonly string RequestMemory;
 

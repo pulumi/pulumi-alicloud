@@ -160,15 +160,15 @@ type Alarm struct {
 	CompositeExpression AlarmCompositeExpressionPtrOutput `pulumi:"compositeExpression"`
 	// List contact groups of the alarm rule, which must have been created on the console.
 	ContactGroups pulumi.StringArrayOutput `pulumi:"contactGroups"`
-	// Field `dimensions` has been deprecated from provider version 1.173.0. New field `metricDimensions` instead.
+	// Field `dimensions` has been deprecated from provider version 1.173.0. New field `metricDimensions` instead. This parameter conflicts with `metricDimensions`.
 	//
 	// Deprecated: Field `dimensions` has been deprecated from provider version 1.173.0. New field `metricDimensions` instead.
 	Dimensions pulumi.StringMapOutput `pulumi:"dimensions"`
-	// The interval of effecting alarm rule. It format as "hh:mm-hh:mm", like "0:00-4:00". Default value: `00:00-23:59`.
+	// The interval of effecting alarm rule. It format as "hh:mm-hh:mm", like "0:00-4:00". Default value: `00:00-23:59`. This parameter conflicts with `startTime`, `endTime`.
 	EffectiveInterval pulumi.StringPtrOutput `pulumi:"effectiveInterval"`
 	// Whether to enable alarm rule. Default value: `true`.
 	Enabled pulumi.BoolPtrOutput `pulumi:"enabled"`
-	// Field `endTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead.
+	// Field `endTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead. This parameter conflicts with `effectiveInterval`.
 	//
 	// > **NOTE:** Each resource supports the creation of one of the following three levels.
 	//
@@ -182,24 +182,27 @@ type Alarm struct {
 	EscalationsWarn AlarmEscalationsWarnOutput `pulumi:"escalationsWarn"`
 	// The name of the metric, such as `CPUUtilization` and `networkinRate`. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm).
 	Metric pulumi.StringOutput `pulumi:"metric"`
-	// Map of the resources associated with the alarm rule, such as "instanceId", "device" and "port". Each key's value is a string, and it uses comma to split multiple items. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm).
+	// Map of the resources associated with the alarm rule, such as "instanceId", "device" and "port". Each key's value is a string, and it uses comma to split multiple items. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm). This parameter conflicts with `dimensions`.
 	MetricDimensions pulumi.StringOutput `pulumi:"metricDimensions"`
 	// The name of the alert rule.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// The statistical period of the metric. Unit: seconds. Default value: `300`.
 	Period pulumi.IntPtrOutput `pulumi:"period"`
 	// The namespace of the cloud service, such as `acsEcsDashboard` and `acsRdsDashboard`. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm).
-	// **NOTE:** The `dimensions` and `metricDimensions` must be empty when `project` is `acsPrometheus`, otherwise, one of them must be set.
+	//
+	// > **NOTE:** The `dimensions` and `metricDimensions` must be empty when `project` is `acsPrometheus`, otherwise, one of them must be set.
 	Project pulumi.StringOutput `pulumi:"project"`
-	// The Prometheus alert rule. See `prometheus` below. **Note:** This parameter is required only when you create a Prometheus alert rule for Hybrid Cloud Monitoring.
+	// The Prometheus alert rule. See `prometheus` below.
+	//
+	// > **NOTE:** This parameter is required only when you create a Prometheus alert rule for Hybrid Cloud Monitoring.
 	Prometheuses AlarmPrometheusArrayOutput `pulumi:"prometheuses"`
 	// Notification silence period in the alarm state, in seconds. Default value: `86400`. Valid value range: [300, 86400].
 	SilenceTime pulumi.IntPtrOutput `pulumi:"silenceTime"`
-	// Field `startTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead.
+	// Field `startTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead. This parameter conflicts with `effectiveInterval`.
 	//
 	// Deprecated: Field `startTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead.
 	StartTime pulumi.IntPtrOutput `pulumi:"startTime"`
-	// The status of the Alarm.
+	// (String) The status of the Alarm.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -252,15 +255,15 @@ type alarmState struct {
 	CompositeExpression *AlarmCompositeExpression `pulumi:"compositeExpression"`
 	// List contact groups of the alarm rule, which must have been created on the console.
 	ContactGroups []string `pulumi:"contactGroups"`
-	// Field `dimensions` has been deprecated from provider version 1.173.0. New field `metricDimensions` instead.
+	// Field `dimensions` has been deprecated from provider version 1.173.0. New field `metricDimensions` instead. This parameter conflicts with `metricDimensions`.
 	//
 	// Deprecated: Field `dimensions` has been deprecated from provider version 1.173.0. New field `metricDimensions` instead.
 	Dimensions map[string]string `pulumi:"dimensions"`
-	// The interval of effecting alarm rule. It format as "hh:mm-hh:mm", like "0:00-4:00". Default value: `00:00-23:59`.
+	// The interval of effecting alarm rule. It format as "hh:mm-hh:mm", like "0:00-4:00". Default value: `00:00-23:59`. This parameter conflicts with `startTime`, `endTime`.
 	EffectiveInterval *string `pulumi:"effectiveInterval"`
 	// Whether to enable alarm rule. Default value: `true`.
 	Enabled *bool `pulumi:"enabled"`
-	// Field `endTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead.
+	// Field `endTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead. This parameter conflicts with `effectiveInterval`.
 	//
 	// > **NOTE:** Each resource supports the creation of one of the following three levels.
 	//
@@ -274,24 +277,27 @@ type alarmState struct {
 	EscalationsWarn *AlarmEscalationsWarn `pulumi:"escalationsWarn"`
 	// The name of the metric, such as `CPUUtilization` and `networkinRate`. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm).
 	Metric *string `pulumi:"metric"`
-	// Map of the resources associated with the alarm rule, such as "instanceId", "device" and "port". Each key's value is a string, and it uses comma to split multiple items. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm).
+	// Map of the resources associated with the alarm rule, such as "instanceId", "device" and "port". Each key's value is a string, and it uses comma to split multiple items. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm). This parameter conflicts with `dimensions`.
 	MetricDimensions *string `pulumi:"metricDimensions"`
 	// The name of the alert rule.
 	Name *string `pulumi:"name"`
 	// The statistical period of the metric. Unit: seconds. Default value: `300`.
 	Period *int `pulumi:"period"`
 	// The namespace of the cloud service, such as `acsEcsDashboard` and `acsRdsDashboard`. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm).
-	// **NOTE:** The `dimensions` and `metricDimensions` must be empty when `project` is `acsPrometheus`, otherwise, one of them must be set.
+	//
+	// > **NOTE:** The `dimensions` and `metricDimensions` must be empty when `project` is `acsPrometheus`, otherwise, one of them must be set.
 	Project *string `pulumi:"project"`
-	// The Prometheus alert rule. See `prometheus` below. **Note:** This parameter is required only when you create a Prometheus alert rule for Hybrid Cloud Monitoring.
+	// The Prometheus alert rule. See `prometheus` below.
+	//
+	// > **NOTE:** This parameter is required only when you create a Prometheus alert rule for Hybrid Cloud Monitoring.
 	Prometheuses []AlarmPrometheus `pulumi:"prometheuses"`
 	// Notification silence period in the alarm state, in seconds. Default value: `86400`. Valid value range: [300, 86400].
 	SilenceTime *int `pulumi:"silenceTime"`
-	// Field `startTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead.
+	// Field `startTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead. This parameter conflicts with `effectiveInterval`.
 	//
 	// Deprecated: Field `startTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead.
 	StartTime *int `pulumi:"startTime"`
-	// The status of the Alarm.
+	// (String) The status of the Alarm.
 	Status *string `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
@@ -306,15 +312,15 @@ type AlarmState struct {
 	CompositeExpression AlarmCompositeExpressionPtrInput
 	// List contact groups of the alarm rule, which must have been created on the console.
 	ContactGroups pulumi.StringArrayInput
-	// Field `dimensions` has been deprecated from provider version 1.173.0. New field `metricDimensions` instead.
+	// Field `dimensions` has been deprecated from provider version 1.173.0. New field `metricDimensions` instead. This parameter conflicts with `metricDimensions`.
 	//
 	// Deprecated: Field `dimensions` has been deprecated from provider version 1.173.0. New field `metricDimensions` instead.
 	Dimensions pulumi.StringMapInput
-	// The interval of effecting alarm rule. It format as "hh:mm-hh:mm", like "0:00-4:00". Default value: `00:00-23:59`.
+	// The interval of effecting alarm rule. It format as "hh:mm-hh:mm", like "0:00-4:00". Default value: `00:00-23:59`. This parameter conflicts with `startTime`, `endTime`.
 	EffectiveInterval pulumi.StringPtrInput
 	// Whether to enable alarm rule. Default value: `true`.
 	Enabled pulumi.BoolPtrInput
-	// Field `endTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead.
+	// Field `endTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead. This parameter conflicts with `effectiveInterval`.
 	//
 	// > **NOTE:** Each resource supports the creation of one of the following three levels.
 	//
@@ -328,24 +334,27 @@ type AlarmState struct {
 	EscalationsWarn AlarmEscalationsWarnPtrInput
 	// The name of the metric, such as `CPUUtilization` and `networkinRate`. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm).
 	Metric pulumi.StringPtrInput
-	// Map of the resources associated with the alarm rule, such as "instanceId", "device" and "port". Each key's value is a string, and it uses comma to split multiple items. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm).
+	// Map of the resources associated with the alarm rule, such as "instanceId", "device" and "port". Each key's value is a string, and it uses comma to split multiple items. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm). This parameter conflicts with `dimensions`.
 	MetricDimensions pulumi.StringPtrInput
 	// The name of the alert rule.
 	Name pulumi.StringPtrInput
 	// The statistical period of the metric. Unit: seconds. Default value: `300`.
 	Period pulumi.IntPtrInput
 	// The namespace of the cloud service, such as `acsEcsDashboard` and `acsRdsDashboard`. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm).
-	// **NOTE:** The `dimensions` and `metricDimensions` must be empty when `project` is `acsPrometheus`, otherwise, one of them must be set.
+	//
+	// > **NOTE:** The `dimensions` and `metricDimensions` must be empty when `project` is `acsPrometheus`, otherwise, one of them must be set.
 	Project pulumi.StringPtrInput
-	// The Prometheus alert rule. See `prometheus` below. **Note:** This parameter is required only when you create a Prometheus alert rule for Hybrid Cloud Monitoring.
+	// The Prometheus alert rule. See `prometheus` below.
+	//
+	// > **NOTE:** This parameter is required only when you create a Prometheus alert rule for Hybrid Cloud Monitoring.
 	Prometheuses AlarmPrometheusArrayInput
 	// Notification silence period in the alarm state, in seconds. Default value: `86400`. Valid value range: [300, 86400].
 	SilenceTime pulumi.IntPtrInput
-	// Field `startTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead.
+	// Field `startTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead. This parameter conflicts with `effectiveInterval`.
 	//
 	// Deprecated: Field `startTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead.
 	StartTime pulumi.IntPtrInput
-	// The status of the Alarm.
+	// (String) The status of the Alarm.
 	Status pulumi.StringPtrInput
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput
@@ -370,15 +379,15 @@ type alarmArgs struct {
 	CompositeExpression *AlarmCompositeExpression `pulumi:"compositeExpression"`
 	// List contact groups of the alarm rule, which must have been created on the console.
 	ContactGroups []string `pulumi:"contactGroups"`
-	// Field `dimensions` has been deprecated from provider version 1.173.0. New field `metricDimensions` instead.
+	// Field `dimensions` has been deprecated from provider version 1.173.0. New field `metricDimensions` instead. This parameter conflicts with `metricDimensions`.
 	//
 	// Deprecated: Field `dimensions` has been deprecated from provider version 1.173.0. New field `metricDimensions` instead.
 	Dimensions map[string]string `pulumi:"dimensions"`
-	// The interval of effecting alarm rule. It format as "hh:mm-hh:mm", like "0:00-4:00". Default value: `00:00-23:59`.
+	// The interval of effecting alarm rule. It format as "hh:mm-hh:mm", like "0:00-4:00". Default value: `00:00-23:59`. This parameter conflicts with `startTime`, `endTime`.
 	EffectiveInterval *string `pulumi:"effectiveInterval"`
 	// Whether to enable alarm rule. Default value: `true`.
 	Enabled *bool `pulumi:"enabled"`
-	// Field `endTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead.
+	// Field `endTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead. This parameter conflicts with `effectiveInterval`.
 	//
 	// > **NOTE:** Each resource supports the creation of one of the following three levels.
 	//
@@ -392,20 +401,23 @@ type alarmArgs struct {
 	EscalationsWarn *AlarmEscalationsWarn `pulumi:"escalationsWarn"`
 	// The name of the metric, such as `CPUUtilization` and `networkinRate`. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm).
 	Metric string `pulumi:"metric"`
-	// Map of the resources associated with the alarm rule, such as "instanceId", "device" and "port". Each key's value is a string, and it uses comma to split multiple items. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm).
+	// Map of the resources associated with the alarm rule, such as "instanceId", "device" and "port". Each key's value is a string, and it uses comma to split multiple items. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm). This parameter conflicts with `dimensions`.
 	MetricDimensions *string `pulumi:"metricDimensions"`
 	// The name of the alert rule.
 	Name *string `pulumi:"name"`
 	// The statistical period of the metric. Unit: seconds. Default value: `300`.
 	Period *int `pulumi:"period"`
 	// The namespace of the cloud service, such as `acsEcsDashboard` and `acsRdsDashboard`. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm).
-	// **NOTE:** The `dimensions` and `metricDimensions` must be empty when `project` is `acsPrometheus`, otherwise, one of them must be set.
+	//
+	// > **NOTE:** The `dimensions` and `metricDimensions` must be empty when `project` is `acsPrometheus`, otherwise, one of them must be set.
 	Project string `pulumi:"project"`
-	// The Prometheus alert rule. See `prometheus` below. **Note:** This parameter is required only when you create a Prometheus alert rule for Hybrid Cloud Monitoring.
+	// The Prometheus alert rule. See `prometheus` below.
+	//
+	// > **NOTE:** This parameter is required only when you create a Prometheus alert rule for Hybrid Cloud Monitoring.
 	Prometheuses []AlarmPrometheus `pulumi:"prometheuses"`
 	// Notification silence period in the alarm state, in seconds. Default value: `86400`. Valid value range: [300, 86400].
 	SilenceTime *int `pulumi:"silenceTime"`
-	// Field `startTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead.
+	// Field `startTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead. This parameter conflicts with `effectiveInterval`.
 	//
 	// Deprecated: Field `startTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead.
 	StartTime *int `pulumi:"startTime"`
@@ -423,15 +435,15 @@ type AlarmArgs struct {
 	CompositeExpression AlarmCompositeExpressionPtrInput
 	// List contact groups of the alarm rule, which must have been created on the console.
 	ContactGroups pulumi.StringArrayInput
-	// Field `dimensions` has been deprecated from provider version 1.173.0. New field `metricDimensions` instead.
+	// Field `dimensions` has been deprecated from provider version 1.173.0. New field `metricDimensions` instead. This parameter conflicts with `metricDimensions`.
 	//
 	// Deprecated: Field `dimensions` has been deprecated from provider version 1.173.0. New field `metricDimensions` instead.
 	Dimensions pulumi.StringMapInput
-	// The interval of effecting alarm rule. It format as "hh:mm-hh:mm", like "0:00-4:00". Default value: `00:00-23:59`.
+	// The interval of effecting alarm rule. It format as "hh:mm-hh:mm", like "0:00-4:00". Default value: `00:00-23:59`. This parameter conflicts with `startTime`, `endTime`.
 	EffectiveInterval pulumi.StringPtrInput
 	// Whether to enable alarm rule. Default value: `true`.
 	Enabled pulumi.BoolPtrInput
-	// Field `endTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead.
+	// Field `endTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead. This parameter conflicts with `effectiveInterval`.
 	//
 	// > **NOTE:** Each resource supports the creation of one of the following three levels.
 	//
@@ -445,20 +457,23 @@ type AlarmArgs struct {
 	EscalationsWarn AlarmEscalationsWarnPtrInput
 	// The name of the metric, such as `CPUUtilization` and `networkinRate`. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm).
 	Metric pulumi.StringInput
-	// Map of the resources associated with the alarm rule, such as "instanceId", "device" and "port". Each key's value is a string, and it uses comma to split multiple items. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm).
+	// Map of the resources associated with the alarm rule, such as "instanceId", "device" and "port". Each key's value is a string, and it uses comma to split multiple items. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm). This parameter conflicts with `dimensions`.
 	MetricDimensions pulumi.StringPtrInput
 	// The name of the alert rule.
 	Name pulumi.StringPtrInput
 	// The statistical period of the metric. Unit: seconds. Default value: `300`.
 	Period pulumi.IntPtrInput
 	// The namespace of the cloud service, such as `acsEcsDashboard` and `acsRdsDashboard`. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm).
-	// **NOTE:** The `dimensions` and `metricDimensions` must be empty when `project` is `acsPrometheus`, otherwise, one of them must be set.
+	//
+	// > **NOTE:** The `dimensions` and `metricDimensions` must be empty when `project` is `acsPrometheus`, otherwise, one of them must be set.
 	Project pulumi.StringInput
-	// The Prometheus alert rule. See `prometheus` below. **Note:** This parameter is required only when you create a Prometheus alert rule for Hybrid Cloud Monitoring.
+	// The Prometheus alert rule. See `prometheus` below.
+	//
+	// > **NOTE:** This parameter is required only when you create a Prometheus alert rule for Hybrid Cloud Monitoring.
 	Prometheuses AlarmPrometheusArrayInput
 	// Notification silence period in the alarm state, in seconds. Default value: `86400`. Valid value range: [300, 86400].
 	SilenceTime pulumi.IntPtrInput
-	// Field `startTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead.
+	// Field `startTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead. This parameter conflicts with `effectiveInterval`.
 	//
 	// Deprecated: Field `startTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead.
 	StartTime pulumi.IntPtrInput
@@ -567,14 +582,14 @@ func (o AlarmOutput) ContactGroups() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Alarm) pulumi.StringArrayOutput { return v.ContactGroups }).(pulumi.StringArrayOutput)
 }
 
-// Field `dimensions` has been deprecated from provider version 1.173.0. New field `metricDimensions` instead.
+// Field `dimensions` has been deprecated from provider version 1.173.0. New field `metricDimensions` instead. This parameter conflicts with `metricDimensions`.
 //
 // Deprecated: Field `dimensions` has been deprecated from provider version 1.173.0. New field `metricDimensions` instead.
 func (o AlarmOutput) Dimensions() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *Alarm) pulumi.StringMapOutput { return v.Dimensions }).(pulumi.StringMapOutput)
 }
 
-// The interval of effecting alarm rule. It format as "hh:mm-hh:mm", like "0:00-4:00". Default value: `00:00-23:59`.
+// The interval of effecting alarm rule. It format as "hh:mm-hh:mm", like "0:00-4:00". Default value: `00:00-23:59`. This parameter conflicts with `startTime`, `endTime`.
 func (o AlarmOutput) EffectiveInterval() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Alarm) pulumi.StringPtrOutput { return v.EffectiveInterval }).(pulumi.StringPtrOutput)
 }
@@ -584,7 +599,7 @@ func (o AlarmOutput) Enabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Alarm) pulumi.BoolPtrOutput { return v.Enabled }).(pulumi.BoolPtrOutput)
 }
 
-// Field `endTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead.
+// Field `endTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead. This parameter conflicts with `effectiveInterval`.
 //
 // > **NOTE:** Each resource supports the creation of one of the following three levels.
 //
@@ -613,7 +628,7 @@ func (o AlarmOutput) Metric() pulumi.StringOutput {
 	return o.ApplyT(func(v *Alarm) pulumi.StringOutput { return v.Metric }).(pulumi.StringOutput)
 }
 
-// Map of the resources associated with the alarm rule, such as "instanceId", "device" and "port". Each key's value is a string, and it uses comma to split multiple items. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm).
+// Map of the resources associated with the alarm rule, such as "instanceId", "device" and "port". Each key's value is a string, and it uses comma to split multiple items. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm). This parameter conflicts with `dimensions`.
 func (o AlarmOutput) MetricDimensions() pulumi.StringOutput {
 	return o.ApplyT(func(v *Alarm) pulumi.StringOutput { return v.MetricDimensions }).(pulumi.StringOutput)
 }
@@ -629,12 +644,15 @@ func (o AlarmOutput) Period() pulumi.IntPtrOutput {
 }
 
 // The namespace of the cloud service, such as `acsEcsDashboard` and `acsRdsDashboard`. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm).
-// **NOTE:** The `dimensions` and `metricDimensions` must be empty when `project` is `acsPrometheus`, otherwise, one of them must be set.
+//
+// > **NOTE:** The `dimensions` and `metricDimensions` must be empty when `project` is `acsPrometheus`, otherwise, one of them must be set.
 func (o AlarmOutput) Project() pulumi.StringOutput {
 	return o.ApplyT(func(v *Alarm) pulumi.StringOutput { return v.Project }).(pulumi.StringOutput)
 }
 
-// The Prometheus alert rule. See `prometheus` below. **Note:** This parameter is required only when you create a Prometheus alert rule for Hybrid Cloud Monitoring.
+// The Prometheus alert rule. See `prometheus` below.
+//
+// > **NOTE:** This parameter is required only when you create a Prometheus alert rule for Hybrid Cloud Monitoring.
 func (o AlarmOutput) Prometheuses() AlarmPrometheusArrayOutput {
 	return o.ApplyT(func(v *Alarm) AlarmPrometheusArrayOutput { return v.Prometheuses }).(AlarmPrometheusArrayOutput)
 }
@@ -644,14 +662,14 @@ func (o AlarmOutput) SilenceTime() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Alarm) pulumi.IntPtrOutput { return v.SilenceTime }).(pulumi.IntPtrOutput)
 }
 
-// Field `startTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead.
+// Field `startTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead. This parameter conflicts with `effectiveInterval`.
 //
 // Deprecated: Field `startTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead.
 func (o AlarmOutput) StartTime() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Alarm) pulumi.IntPtrOutput { return v.StartTime }).(pulumi.IntPtrOutput)
 }
 
-// The status of the Alarm.
+// (String) The status of the Alarm.
 func (o AlarmOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Alarm) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

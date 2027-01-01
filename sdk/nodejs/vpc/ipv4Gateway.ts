@@ -87,11 +87,11 @@ export class Ipv4Gateway extends pulumi.CustomResource {
     }
 
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
-     * Whether to PreCheck only this request. Value:-**true**: The check request is sent without creating an IPv4 Gateway. Check items include whether required parameters, request format, and business restrictions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.-**false** (default): Sends a normal request, returns an HTTP 2xx status code and directly creates an IPv4 Gateway.
+     * Whether to PreCheck only this request. Value:-**true**: The check request is sent without creating an IPv4 Gateway. Check items include whether required parameters, request format, and business restrictions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.-**false** (default): Sends a normal request, returns an HTTP 2xx status code and directly creates an IPv4 Gateway.
      */
     declare public readonly dryRun: pulumi.Output<boolean | undefined>;
     /**
@@ -107,7 +107,7 @@ export class Ipv4Gateway extends pulumi.CustomResource {
      */
     declare public readonly ipv4GatewayDescription: pulumi.Output<string | undefined>;
     /**
-     * Resource primary key field.
+     * (String) Resource primary key field.
      */
     declare public /*out*/ readonly ipv4GatewayId: pulumi.Output<string>;
     /**
@@ -115,7 +115,7 @@ export class Ipv4Gateway extends pulumi.CustomResource {
      */
     declare public readonly ipv4GatewayName: pulumi.Output<string | undefined>;
     /**
-     * ID of the route table associated with IPv4 Gateway
+     * (String) ID of the route table associated with IPv4 Gateway
      */
     declare public /*out*/ readonly ipv4GatewayRouteTableId: pulumi.Output<string>;
     /**
@@ -123,7 +123,7 @@ export class Ipv4Gateway extends pulumi.CustomResource {
      */
     declare public readonly resourceGroupId: pulumi.Output<string>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -188,11 +188,11 @@ export class Ipv4Gateway extends pulumi.CustomResource {
  */
 export interface Ipv4GatewayState {
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
-     * Whether to PreCheck only this request. Value:-**true**: The check request is sent without creating an IPv4 Gateway. Check items include whether required parameters, request format, and business restrictions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.-**false** (default): Sends a normal request, returns an HTTP 2xx status code and directly creates an IPv4 Gateway.
+     * Whether to PreCheck only this request. Value:-**true**: The check request is sent without creating an IPv4 Gateway. Check items include whether required parameters, request format, and business restrictions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.-**false** (default): Sends a normal request, returns an HTTP 2xx status code and directly creates an IPv4 Gateway.
      */
     dryRun?: pulumi.Input<boolean | undefined>;
     /**
@@ -208,7 +208,7 @@ export interface Ipv4GatewayState {
      */
     ipv4GatewayDescription?: pulumi.Input<string | undefined>;
     /**
-     * Resource primary key field.
+     * (String) Resource primary key field.
      */
     ipv4GatewayId?: pulumi.Input<string | undefined>;
     /**
@@ -216,7 +216,7 @@ export interface Ipv4GatewayState {
      */
     ipv4GatewayName?: pulumi.Input<string | undefined>;
     /**
-     * ID of the route table associated with IPv4 Gateway
+     * (String) ID of the route table associated with IPv4 Gateway
      */
     ipv4GatewayRouteTableId?: pulumi.Input<string | undefined>;
     /**
@@ -224,7 +224,7 @@ export interface Ipv4GatewayState {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -242,7 +242,7 @@ export interface Ipv4GatewayState {
  */
 export interface Ipv4GatewayArgs {
     /**
-     * Whether to PreCheck only this request. Value:-**true**: The check request is sent without creating an IPv4 Gateway. Check items include whether required parameters, request format, and business restrictions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.-**false** (default): Sends a normal request, returns an HTTP 2xx status code and directly creates an IPv4 Gateway.
+     * Whether to PreCheck only this request. Value:-**true**: The check request is sent without creating an IPv4 Gateway. Check items include whether required parameters, request format, and business restrictions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.-**false** (default): Sends a normal request, returns an HTTP 2xx status code and directly creates an IPv4 Gateway.
      */
     dryRun?: pulumi.Input<boolean | undefined>;
     /**

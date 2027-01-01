@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Oss.Outputs
     public sealed class BucketReplicationProgress
     {
         /// <summary>
-        /// The percentage of the replicated historical data. This element is valid only when HistoricalObjectReplication is set to enabled.
+        /// (String) The percentage of the replicated historical data. This element is valid only when `HistoricalObjectReplication` is set to enabled.
         /// </summary>
         public readonly string? HistoricalObject;
         /// <summary>
-        /// The time used to distinguish new data from historical data. Data that is written to the source bucket before the time is replicated to the destination bucket as new data. The value of this element is in GMT.
+        /// (String) The time used to distinguish new data from historical data. Data that is written to the source bucket before the time is replicated to the destination bucket as new data. The value of this element is in GMT.
         /// </summary>
         public readonly string? NewObject;
 

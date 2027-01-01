@@ -34,7 +34,7 @@ class SimpleOfficeSiteArgs:
         The set of arguments for constructing a SimpleOfficeSite resource.
 
         :param pulumi.Input[_builtins.str] cidr_block: Workspace Corresponds to the Security Office Network of IPv4 Segment.
-        :param pulumi.Input[_builtins.int] bandwidth: The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new resource alicloud_ecd_network_package.
+        :param pulumi.Input[_builtins.int] bandwidth: The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new resource `eds.NetworkPackage`.
         :param pulumi.Input[_builtins.str] cen_id: Cloud Enterprise Network Instance ID.
         :param pulumi.Input[_builtins.str] cen_owner_id: The cen owner id.
         :param pulumi.Input[_builtins.str] desktop_access_type: Connect to the Cloud Desktop Allows the Use of the Access Mode of. Valid values: `Any`, `Internet`, `VPC`.
@@ -90,7 +90,7 @@ class SimpleOfficeSiteArgs:
     @_utilities.deprecated("""Field 'bandwidth' has been deprecated from provider version 1.142.0.""")
     def bandwidth(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new resource alicloud_ecd_network_package.
+        The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new resource `eds.NetworkPackage`.
         """
         return pulumi.get(self, "bandwidth")
 
@@ -226,7 +226,7 @@ class _SimpleOfficeSiteState:
         """
         Input properties used for looking up and filtering SimpleOfficeSite resources.
 
-        :param pulumi.Input[_builtins.int] bandwidth: The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new resource alicloud_ecd_network_package.
+        :param pulumi.Input[_builtins.int] bandwidth: The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new resource `eds.NetworkPackage`.
         :param pulumi.Input[_builtins.str] cen_id: Cloud Enterprise Network Instance ID.
         :param pulumi.Input[_builtins.str] cen_owner_id: The cen owner id.
         :param pulumi.Input[_builtins.str] cidr_block: Workspace Corresponds to the Security Office Network of IPv4 Segment.
@@ -237,7 +237,7 @@ class _SimpleOfficeSiteState:
         :param pulumi.Input[_builtins.bool] mfa_enabled: Whether to Enable Multi-Factor Authentication MFA.
         :param pulumi.Input[_builtins.str] office_site_name: The office site name.
         :param pulumi.Input[_builtins.bool] sso_enabled: Whether to Enable Single Sign-on (SSO) for User-Based SSO.
-        :param pulumi.Input[_builtins.str] status: Workspace State. Valid Values: `REGISTERED`,`REGISTERING`.
+        :param pulumi.Input[_builtins.str] status: (String) Workspace State. Valid Values: `REGISTERED`,`REGISTERING`.
         """
         if bandwidth is not None:
             warnings.warn("""Field 'bandwidth' has been deprecated from provider version 1.142.0.""", DeprecationWarning)
@@ -275,7 +275,7 @@ class _SimpleOfficeSiteState:
     @_utilities.deprecated("""Field 'bandwidth' has been deprecated from provider version 1.142.0.""")
     def bandwidth(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new resource alicloud_ecd_network_package.
+        The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new resource `eds.NetworkPackage`.
         """
         return pulumi.get(self, "bandwidth")
 
@@ -408,7 +408,7 @@ class _SimpleOfficeSiteState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Workspace State. Valid Values: `REGISTERED`,`REGISTERING`.
+        (String) Workspace State. Valid Values: `REGISTERED`,`REGISTERING`.
         """
         return pulumi.get(self, "status")
 
@@ -474,7 +474,7 @@ class SimpleOfficeSite(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.int] bandwidth: The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new resource alicloud_ecd_network_package.
+        :param pulumi.Input[_builtins.int] bandwidth: The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new resource `eds.NetworkPackage`.
         :param pulumi.Input[_builtins.str] cen_id: Cloud Enterprise Network Instance ID.
         :param pulumi.Input[_builtins.str] cen_owner_id: The cen owner id.
         :param pulumi.Input[_builtins.str] cidr_block: Workspace Corresponds to the Security Office Network of IPv4 Segment.
@@ -607,7 +607,7 @@ class SimpleOfficeSite(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.int] bandwidth: The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new resource alicloud_ecd_network_package.
+        :param pulumi.Input[_builtins.int] bandwidth: The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new resource `eds.NetworkPackage`.
         :param pulumi.Input[_builtins.str] cen_id: Cloud Enterprise Network Instance ID.
         :param pulumi.Input[_builtins.str] cen_owner_id: The cen owner id.
         :param pulumi.Input[_builtins.str] cidr_block: Workspace Corresponds to the Security Office Network of IPv4 Segment.
@@ -618,7 +618,7 @@ class SimpleOfficeSite(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] mfa_enabled: Whether to Enable Multi-Factor Authentication MFA.
         :param pulumi.Input[_builtins.str] office_site_name: The office site name.
         :param pulumi.Input[_builtins.bool] sso_enabled: Whether to Enable Single Sign-on (SSO) for User-Based SSO.
-        :param pulumi.Input[_builtins.str] status: Workspace State. Valid Values: `REGISTERED`,`REGISTERING`.
+        :param pulumi.Input[_builtins.str] status: (String) Workspace State. Valid Values: `REGISTERED`,`REGISTERING`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -673,7 +673,7 @@ class SimpleOfficeSite(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'bandwidth' has been deprecated from provider version 1.142.0.""")
     def bandwidth(self) -> pulumi.Output[_builtins.int]:
         """
-        The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new resource alicloud_ecd_network_package.
+        The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new resource `eds.NetworkPackage`.
         """
         return pulumi.get(self, "bandwidth")
 
@@ -762,7 +762,7 @@ class SimpleOfficeSite(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Workspace State. Valid Values: `REGISTERED`,`REGISTERING`.
+        (String) Workspace State. Valid Values: `REGISTERED`,`REGISTERING`.
         """
         return pulumi.get(self, "status")
 

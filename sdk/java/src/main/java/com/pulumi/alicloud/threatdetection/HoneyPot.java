@@ -89,14 +89,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:threatdetection/honeyPot:HoneyPot")
 public class HoneyPot extends com.pulumi.resources.CustomResource {
     /**
-     * Honeypot ID.
+     * (String) Honeypot ID.
      * 
      */
     @Export(name="honeypotId", refs={String.class}, tree="[0]")
     private Output<String> honeypotId;
 
     /**
-     * @return Honeypot ID.
+     * @return (String) Honeypot ID.
      * 
      */
     public Output<String> honeypotId() {
@@ -159,42 +159,42 @@ public class HoneyPot extends com.pulumi.resources.CustomResource {
         return this.nodeId;
     }
     /**
-     * The custom parameter ID of honeypot.
+     * (String) The custom parameter ID of honeypot.
      * 
      */
     @Export(name="presetId", refs={String.class}, tree="[0]")
     private Output<String> presetId;
 
     /**
-     * @return The custom parameter ID of honeypot.
+     * @return (String) The custom parameter ID of honeypot.
      * 
      */
     public Output<String> presetId() {
         return this.presetId;
     }
     /**
-     * Honeypot status.
+     * (List) Honeypot status.
      * 
      */
     @Export(name="states", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> states;
 
     /**
-     * @return Honeypot status.
+     * @return (List) Honeypot status.
      * 
      */
     public Output<List<String>> states() {
         return this.states;
     }
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Output<String> status() {

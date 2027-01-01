@@ -14,27 +14,27 @@ import java.util.Objects;
 @CustomType
 public final class GetQuotasQuota {
     /**
-     * @return Is the quota adjustable.
+     * @return (Bool) Is the quota adjustable.
      * 
      */
     private Boolean adjustable;
     /**
-     * @return The range of quota adjustment.
+     * @return (List) The range of quota adjustment.
      * 
      */
     private List<String> applicableRanges;
     /**
-     * @return The type of quota.
+     * @return (String) The type of quota.
      * 
      */
     private String applicableType;
     /**
-     * @return Show used quota.
+     * @return (Bool) Show used quota.
      * 
      */
     private Boolean consumable;
     /**
-     * @return The ID of the Quota.
+     * @return (String) The ID of the Quota.
      * 
      */
     private String id;
@@ -44,72 +44,72 @@ public final class GetQuotasQuota {
      */
     private String quotaActionCode;
     /**
-     * @return The quota description.
+     * @return (String) The quota description.
      * 
      */
     private String quotaDescription;
     /**
-     * @return The quota name.
+     * @return (String) The quota name.
      * 
      */
     private String quotaName;
     /**
-     * @return The quota type.
+     * @return (String) The quota type.
      * 
      */
     private String quotaType;
     /**
-     * @return The quota unit.
+     * @return (String) The quota unit.
      * 
      */
     private String quotaUnit;
     /**
-     * @return TotalQuota.
+     * @return (Float) TotalQuota.
      * 
      */
     private Double totalQuota;
     /**
-     * @return The total of usage.
+     * @return (Float) The total of usage.
      * 
      */
     private Double totalUsage;
     /**
-     * @return The unadjustable detail.
+     * @return (String) The unadjustable detail.
      * 
      */
     private String unadjustableDetail;
 
     private GetQuotasQuota() {}
     /**
-     * @return Is the quota adjustable.
+     * @return (Bool) Is the quota adjustable.
      * 
      */
     public Boolean adjustable() {
         return this.adjustable;
     }
     /**
-     * @return The range of quota adjustment.
+     * @return (List) The range of quota adjustment.
      * 
      */
     public List<String> applicableRanges() {
         return this.applicableRanges;
     }
     /**
-     * @return The type of quota.
+     * @return (String) The type of quota.
      * 
      */
     public String applicableType() {
         return this.applicableType;
     }
     /**
-     * @return Show used quota.
+     * @return (Bool) Show used quota.
      * 
      */
     public Boolean consumable() {
         return this.consumable;
     }
     /**
-     * @return The ID of the Quota.
+     * @return (String) The ID of the Quota.
      * 
      */
     public String id() {
@@ -123,49 +123,49 @@ public final class GetQuotasQuota {
         return this.quotaActionCode;
     }
     /**
-     * @return The quota description.
+     * @return (String) The quota description.
      * 
      */
     public String quotaDescription() {
         return this.quotaDescription;
     }
     /**
-     * @return The quota name.
+     * @return (String) The quota name.
      * 
      */
     public String quotaName() {
         return this.quotaName;
     }
     /**
-     * @return The quota type.
+     * @return (String) The quota type.
      * 
      */
     public String quotaType() {
         return this.quotaType;
     }
     /**
-     * @return The quota unit.
+     * @return (String) The quota unit.
      * 
      */
     public String quotaUnit() {
         return this.quotaUnit;
     }
     /**
-     * @return TotalQuota.
+     * @return (Float) TotalQuota.
      * 
      */
     public Double totalQuota() {
         return this.totalQuota;
     }
     /**
-     * @return The total of usage.
+     * @return (Float) The total of usage.
      * 
      */
     public Double totalUsage() {
         return this.totalUsage;
     }
     /**
-     * @return The unadjustable detail.
+     * @return (String) The unadjustable detail.
      * 
      */
     public String unadjustableDetail() {

@@ -131,7 +131,7 @@ export class EipInstanceAttachment extends pulumi.CustomResource {
      */
     declare public readonly standby: pulumi.Output<boolean | undefined>;
     /**
-     * The status of the EIP.
+     * (String) The status of the EIP.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -199,7 +199,7 @@ export interface EipInstanceAttachmentState {
      */
     standby?: pulumi.Input<boolean | undefined>;
     /**
-     * The status of the EIP.
+     * (String) The status of the EIP.
      */
     status?: pulumi.Input<string | undefined>;
 }

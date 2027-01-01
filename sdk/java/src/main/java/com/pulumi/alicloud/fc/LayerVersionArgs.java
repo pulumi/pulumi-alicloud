@@ -64,14 +64,14 @@ public final class LayerVersionArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name of the OSS bucket that stores the ZIP package of the function code.
+     * The name of the OSS bucket that stores the ZIP package of the function code. It conflicts with `zipFile`.
      * 
      */
     @Import(name="ossBucketName")
     private @Nullable Output<String> ossBucketName;
 
     /**
-     * @return The name of the OSS bucket that stores the ZIP package of the function code.
+     * @return The name of the OSS bucket that stores the ZIP package of the function code. It conflicts with `zipFile`.
      * 
      */
     public Optional<Output<String>> ossBucketName() {
@@ -79,14 +79,14 @@ public final class LayerVersionArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name of the OSS object (ZIP package) that contains the function code.
+     * The name of the OSS object (ZIP package) that contains the function code. It conflicts with `zipFile`.
      * 
      */
     @Import(name="ossObjectName")
     private @Nullable Output<String> ossObjectName;
 
     /**
-     * @return The name of the OSS object (ZIP package) that contains the function code.
+     * @return The name of the OSS object (ZIP package) that contains the function code. It conflicts with `zipFile`.
      * 
      */
     public Optional<Output<String>> ossObjectName() {
@@ -109,7 +109,7 @@ public final class LayerVersionArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ZIP package of the function code that is encoded in the Base64 format.
+     * The ZIP package of the function code that is encoded in the Base64 format. It conflicts with `ossObjectName` and `ossBucketName`.
      * 
      * &gt; **NOTE:** `zipFile` and `ossBucketName`, `ossObjectName` cannot be used together.
      * 
@@ -118,7 +118,7 @@ public final class LayerVersionArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> zipFile;
 
     /**
-     * @return The ZIP package of the function code that is encoded in the Base64 format.
+     * @return The ZIP package of the function code that is encoded in the Base64 format. It conflicts with `ossObjectName` and `ossBucketName`.
      * 
      * &gt; **NOTE:** `zipFile` and `ossBucketName`, `ossObjectName` cannot be used together.
      * 
@@ -231,7 +231,7 @@ public final class LayerVersionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ossBucketName The name of the OSS bucket that stores the ZIP package of the function code.
+         * @param ossBucketName The name of the OSS bucket that stores the ZIP package of the function code. It conflicts with `zipFile`.
          * 
          * @return builder
          * 
@@ -242,7 +242,7 @@ public final class LayerVersionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ossBucketName The name of the OSS bucket that stores the ZIP package of the function code.
+         * @param ossBucketName The name of the OSS bucket that stores the ZIP package of the function code. It conflicts with `zipFile`.
          * 
          * @return builder
          * 
@@ -252,7 +252,7 @@ public final class LayerVersionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ossObjectName The name of the OSS object (ZIP package) that contains the function code.
+         * @param ossObjectName The name of the OSS object (ZIP package) that contains the function code. It conflicts with `zipFile`.
          * 
          * @return builder
          * 
@@ -263,7 +263,7 @@ public final class LayerVersionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ossObjectName The name of the OSS object (ZIP package) that contains the function code.
+         * @param ossObjectName The name of the OSS object (ZIP package) that contains the function code. It conflicts with `zipFile`.
          * 
          * @return builder
          * 
@@ -294,7 +294,7 @@ public final class LayerVersionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param zipFile The ZIP package of the function code that is encoded in the Base64 format.
+         * @param zipFile The ZIP package of the function code that is encoded in the Base64 format. It conflicts with `ossObjectName` and `ossBucketName`.
          * 
          * &gt; **NOTE:** `zipFile` and `ossBucketName`, `ossObjectName` cannot be used together.
          * 
@@ -307,7 +307,7 @@ public final class LayerVersionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param zipFile The ZIP package of the function code that is encoded in the Base64 format.
+         * @param zipFile The ZIP package of the function code that is encoded in the Base64 format. It conflicts with `ossObjectName` and `ossBucketName`.
          * 
          * &gt; **NOTE:** `zipFile` and `ossBucketName`, `ossObjectName` cannot be used together.
          * 

@@ -20,7 +20,7 @@ import javax.annotation.Nullable;
  * 
  * For information about ROS Template and how to use it, see [What is Template](https://www.alibabacloud.com/help/en/doc-detail/141851.htm).
  * 
- * &gt; **NOTE:** Available in v1.108.0+.
+ * &gt; **NOTE:** Available since v1.108.0+.
  * 
  * ## Example Usage
  * 
@@ -51,10 +51,49 @@ import javax.annotation.Nullable;
  *         var example = new Template("example", TemplateArgs.builder()
  *             .templateName("example_value")
  *             .templateBody("""
- *     }{{@code
- *     }&#92;{@code t}&#92;{@code "ROSTemplateFormatVersion}&#92;{@code ": }&#92;{@code "2015-09-01}&#92;{@code "
- *     }}{@code
+ * }{{@code
+ *  }&#92;{@code "ROSTemplateFormatVersion}&#92;{@code ": }&#92;{@code "2015-09-01}&#92;{@code "
+ * }}{@code
  *             """)
+ *             .build());
+ * 
+ *     }}{@code
+ * }}{@code
+ * }
+ * </pre>
+ * 
+ * Rotate old template versions when the version limit is reached
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.alicloud.ros.Template;
+ * import com.pulumi.alicloud.ros.TemplateArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App }{{@code
+ *     public static void main(String[] args) }{{@code
+ *         Pulumi.run(App::stack);
+ *     }}{@code
+ * 
+ *     public static void stack(Context ctx) }{{@code
+ *         var rotate = new Template("rotate", TemplateArgs.builder()
+ *             .templateName("tf-example-rotate")
+ *             .templateBody("""
+ * }{{@code
+ *  }&#92;{@code "ROSTemplateFormatVersion}&#92;{@code ": }&#92;{@code "2015-09-01}&#92;{@code "
+ * }}{@code
+ *             """)
+ *             .rotateStrategy("DeleteOldestNonSharedVersionWhenLimitExceeded")
  *             .build());
  * 
  *     }}{@code
@@ -90,14 +129,40 @@ public class Template extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.description);
     }
     /**
-     * A mapping of tags to assign to the resource.
+     * The rotation strategy of template versions. It takes effect only when the template is updated and the number of template versions reaches the upper limit. Defaults to `None`. Valid values:
+     * - `None`: reports an error when the number of template versions reaches the upper limit.
+     * - `DeleteOldestNonSharedVersionWhenLimitExceeded`: rotates and deletes the oldest unshared template versions when the number of template versions reaches the upper limit.
+     * 
+     * &gt; **NOTE:** If all template versions are shared, the rotation fails. The latest version is never rotated and deleted. This parameter is only sent in the UpdateTemplate request when you update the template and is not returned by the API and must be manually configured after import.
+     * 
+     */
+    @Export(name="rotateStrategy", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> rotateStrategy;
+
+    /**
+     * @return The rotation strategy of template versions. It takes effect only when the template is updated and the number of template versions reaches the upper limit. Defaults to `None`. Valid values:
+     * - `None`: reports an error when the number of template versions reaches the upper limit.
+     * - `DeleteOldestNonSharedVersionWhenLimitExceeded`: rotates and deletes the oldest unshared template versions when the number of template versions reaches the upper limit.
+     * 
+     * &gt; **NOTE:** If all template versions are shared, the rotation fails. The latest version is never rotated and deleted. This parameter is only sent in the UpdateTemplate request when you update the template and is not returned by the API and must be manually configured after import.
+     * 
+     */
+    public Output<Optional<String>> rotateStrategy() {
+        return Codegen.optional(this.rotateStrategy);
+    }
+    /**
+     * The tags of the template. You can specify at most 20 tags. Each tag key or value can be up to 128 characters in length, cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+     * 
+     * &gt; **NOTE:** The tags are assigned in a separate request after the template is created. If the tags are invalid or exceed the limit, the apply fails after the template has been created and the resource is marked as tainted. These limits are not validated during plan.
      * 
      */
     @Export(name="tags", refs={Map.class,String.class}, tree="[0,1,1]")
     private Output</* @Nullable */ Map<String,String>> tags;
 
     /**
-     * @return A mapping of tags to assign to the resource.
+     * @return The tags of the template. You can specify at most 20 tags. Each tag key or value can be up to 128 characters in length, cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+     * 
+     * &gt; **NOTE:** The tags are assigned in a separate request after the template is created. If the tags are invalid or exceed the limit, the apply fails after the template has been created and the resource is marked as tainted. These limits are not validated during plan.
      * 
      */
     public Output<Optional<Map<String,String>>> tags() {
@@ -118,28 +183,28 @@ public class Template extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.templateBody);
     }
     /**
-     * The name of the template. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+     * The name of the template. The name can be up to 255 characters in length and can contain digits, letters, Chinese characters, hyphens (-), and underscores (_). It must start with a letter or Chinese character.
      * 
      */
     @Export(name="templateName", refs={String.class}, tree="[0]")
     private Output<String> templateName;
 
     /**
-     * @return The name of the template. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+     * @return The name of the template. The name can be up to 255 characters in length and can contain digits, letters, Chinese characters, hyphens (-), and underscores (_). It must start with a letter or Chinese character.
      * 
      */
     public Output<String> templateName() {
         return this.templateName;
     }
     /**
-     * The template url.
+     * The URL of the file that contains the template body. The URL must point to a template hosted on a web server (HTTP or HTTPS) or in an Object Storage Service (OSS) bucket, such as `oss://ros/template/demo` or `oss://ros/template/demo?RegionId=cn-hangzhou`. The URL must be 1 to 1024 bytes in length. If the OSS region is not specified in the URL, the region of the resource is used. You must specify one of the `templateBody` and `templateUrl` parameters, but you cannot specify both of them.
      * 
      */
     @Export(name="templateUrl", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> templateUrl;
 
     /**
-     * @return The template url.
+     * @return The URL of the file that contains the template body. The URL must point to a template hosted on a web server (HTTP or HTTPS) or in an Object Storage Service (OSS) bucket, such as `oss://ros/template/demo` or `oss://ros/template/demo?RegionId=cn-hangzhou`. The URL must be 1 to 1024 bytes in length. If the OSS region is not specified in the URL, the region of the resource is used. You must specify one of the `templateBody` and `templateUrl` parameters, but you cannot specify both of them.
      * 
      */
     public Output<Optional<String>> templateUrl() {

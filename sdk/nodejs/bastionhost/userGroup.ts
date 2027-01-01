@@ -108,7 +108,7 @@ export class UserGroup extends pulumi.CustomResource {
      */
     declare public readonly instanceId: pulumi.Output<string>;
     /**
-     * The User Group self ID.
+     * (String) The User Group self ID.
      */
     declare public /*out*/ readonly userGroupId: pulumi.Output<string>;
     /**
@@ -164,7 +164,7 @@ export interface UserGroupState {
      */
     instanceId?: pulumi.Input<string | undefined>;
     /**
-     * The User Group self ID.
+     * (String) The User Group self ID.
      */
     userGroupId?: pulumi.Input<string | undefined>;
     /**

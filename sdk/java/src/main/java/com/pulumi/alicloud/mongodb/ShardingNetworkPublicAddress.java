@@ -143,14 +143,14 @@ public class ShardingNetworkPublicAddress extends com.pulumi.resources.CustomRes
         return this.dbInstanceId;
     }
     /**
-     * The endpoint of the instance.
+     * (String) The endpoint of the instance.
      * 
      */
     @Export(name="networkAddresses", refs={List.class,ShardingNetworkPublicAddressNetworkAddress.class}, tree="[0,1]")
     private Output<List<ShardingNetworkPublicAddressNetworkAddress>> networkAddresses;
 
     /**
-     * @return The endpoint of the instance.
+     * @return (String) The endpoint of the instance.
      * 
      */
     public Output<List<ShardingNetworkPublicAddressNetworkAddress>> networkAddresses() {

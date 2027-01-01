@@ -32,12 +32,12 @@ class V3LayerVersionArgs:
         The set of arguments for constructing a V3LayerVersion resource.
 
         :param pulumi.Input[_builtins.str] layer_name: Name of the layer
-        :param pulumi.Input[_builtins.str] acl: The access permission of the layer, 1: public, 0: private, default is private
+        :param pulumi.Input[_builtins.str] acl: The access permission of the layer, 1: public, 0: private, default is private. Valid values: `1`, `0`.
         :param pulumi.Input['V3LayerVersionCodeArgs'] code: Layer code configuration See `code` below.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] compatible_runtimes: List of runtime environments supported by the layer
         :param pulumi.Input[_builtins.str] description: Description of the version
         :param pulumi.Input[_builtins.str] license: Layer License Agreement
-        :param pulumi.Input[_builtins.str] public: Whether to expose the layer. Enumeration values: true, false. (Deprecated, please use acl instead)
+        :param pulumi.Input[_builtins.str] public: Whether to expose the layer. Enumeration values: true, false.
         """
         pulumi.set(__self__, "layer_name", layer_name)
         if acl is not None:
@@ -69,7 +69,7 @@ class V3LayerVersionArgs:
     @pulumi.getter
     def acl(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The access permission of the layer, 1: public, 0: private, default is private
+        The access permission of the layer, 1: public, 0: private, default is private. Valid values: `1`, `0`.
         """
         return pulumi.get(self, "acl")
 
@@ -129,7 +129,7 @@ class V3LayerVersionArgs:
     @pulumi.getter
     def public(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Whether to expose the layer. Enumeration values: true, false. (Deprecated, please use acl instead)
+        Whether to expose the layer. Enumeration values: true, false.
         """
         return pulumi.get(self, "public")
 
@@ -155,17 +155,17 @@ class _V3LayerVersionState:
         """
         Input properties used for looking up and filtering V3LayerVersion resources.
 
-        :param pulumi.Input[_builtins.str] acl: The access permission of the layer, 1: public, 0: private, default is private
+        :param pulumi.Input[_builtins.str] acl: The access permission of the layer, 1: public, 0: private, default is private. Valid values: `1`, `0`.
         :param pulumi.Input['V3LayerVersionCodeArgs'] code: Layer code configuration See `code` below.
-        :param pulumi.Input[_builtins.str] code_size: (Available since v1.234.0) The code package size of the layer, in bytes.
+        :param pulumi.Input[_builtins.str] code_size: (String, Available since v1.234.0) The code package size of the layer, in bytes.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] compatible_runtimes: List of runtime environments supported by the layer
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
         :param pulumi.Input[_builtins.str] description: Description of the version
         :param pulumi.Input[_builtins.str] layer_name: Name of the layer
-        :param pulumi.Input[_builtins.str] layer_version_arn: (Available since v1.234.0) Layer version ARN. The format is acs:fc:{region }:{ accountID}:layers/{layerName}/versions/{layerVersion}.
+        :param pulumi.Input[_builtins.str] layer_version_arn: (String, Available since v1.234.0) Layer version ARN. The format is acs:fc:{region }:{ accountID}:layers/{layerName}/versions/{layerVersion}.
         :param pulumi.Input[_builtins.str] license: Layer License Agreement
-        :param pulumi.Input[_builtins.str] public: Whether to expose the layer. Enumeration values: true, false. (Deprecated, please use acl instead)
-        :param pulumi.Input[_builtins.str] version: The version of the layer
+        :param pulumi.Input[_builtins.str] public: Whether to expose the layer. Enumeration values: true, false.
+        :param pulumi.Input[_builtins.str] version: (String) The version of the layer
         """
         if acl is not None:
             pulumi.set(__self__, "acl", acl)
@@ -194,7 +194,7 @@ class _V3LayerVersionState:
     @pulumi.getter
     def acl(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The access permission of the layer, 1: public, 0: private, default is private
+        The access permission of the layer, 1: public, 0: private, default is private. Valid values: `1`, `0`.
         """
         return pulumi.get(self, "acl")
 
@@ -218,7 +218,7 @@ class _V3LayerVersionState:
     @pulumi.getter(name="codeSize")
     def code_size(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.234.0) The code package size of the layer, in bytes.
+        (String, Available since v1.234.0) The code package size of the layer, in bytes.
         """
         return pulumi.get(self, "code_size")
 
@@ -242,7 +242,7 @@ class _V3LayerVersionState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -278,7 +278,7 @@ class _V3LayerVersionState:
     @pulumi.getter(name="layerVersionArn")
     def layer_version_arn(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.234.0) Layer version ARN. The format is acs:fc:{region }:{ accountID}:layers/{layerName}/versions/{layerVersion}.
+        (String, Available since v1.234.0) Layer version ARN. The format is acs:fc:{region }:{ accountID}:layers/{layerName}/versions/{layerVersion}.
         """
         return pulumi.get(self, "layer_version_arn")
 
@@ -302,7 +302,7 @@ class _V3LayerVersionState:
     @pulumi.getter
     def public(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Whether to expose the layer. Enumeration values: true, false. (Deprecated, please use acl instead)
+        Whether to expose the layer. Enumeration values: true, false.
         """
         return pulumi.get(self, "public")
 
@@ -314,7 +314,7 @@ class _V3LayerVersionState:
     @pulumi.getter
     def version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The version of the layer
+        (String) The version of the layer
         """
         return pulumi.get(self, "version")
 
@@ -381,13 +381,13 @@ class V3LayerVersion(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] acl: The access permission of the layer, 1: public, 0: private, default is private
+        :param pulumi.Input[_builtins.str] acl: The access permission of the layer, 1: public, 0: private, default is private. Valid values: `1`, `0`.
         :param pulumi.Input[Union['V3LayerVersionCodeArgs', 'V3LayerVersionCodeArgsDict', 'outputs.V3LayerVersionCode']] code: Layer code configuration See `code` below.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] compatible_runtimes: List of runtime environments supported by the layer
         :param pulumi.Input[_builtins.str] description: Description of the version
         :param pulumi.Input[_builtins.str] layer_name: Name of the layer
         :param pulumi.Input[_builtins.str] license: Layer License Agreement
-        :param pulumi.Input[_builtins.str] public: Whether to expose the layer. Enumeration values: true, false. (Deprecated, please use acl instead)
+        :param pulumi.Input[_builtins.str] public: Whether to expose the layer. Enumeration values: true, false.
         """
         ...
     @overload
@@ -509,17 +509,17 @@ class V3LayerVersion(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] acl: The access permission of the layer, 1: public, 0: private, default is private
+        :param pulumi.Input[_builtins.str] acl: The access permission of the layer, 1: public, 0: private, default is private. Valid values: `1`, `0`.
         :param pulumi.Input[Union['V3LayerVersionCodeArgs', 'V3LayerVersionCodeArgsDict', 'outputs.V3LayerVersionCode']] code: Layer code configuration See `code` below.
-        :param pulumi.Input[_builtins.str] code_size: (Available since v1.234.0) The code package size of the layer, in bytes.
+        :param pulumi.Input[_builtins.str] code_size: (String, Available since v1.234.0) The code package size of the layer, in bytes.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] compatible_runtimes: List of runtime environments supported by the layer
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
         :param pulumi.Input[_builtins.str] description: Description of the version
         :param pulumi.Input[_builtins.str] layer_name: Name of the layer
-        :param pulumi.Input[_builtins.str] layer_version_arn: (Available since v1.234.0) Layer version ARN. The format is acs:fc:{region }:{ accountID}:layers/{layerName}/versions/{layerVersion}.
+        :param pulumi.Input[_builtins.str] layer_version_arn: (String, Available since v1.234.0) Layer version ARN. The format is acs:fc:{region }:{ accountID}:layers/{layerName}/versions/{layerVersion}.
         :param pulumi.Input[_builtins.str] license: Layer License Agreement
-        :param pulumi.Input[_builtins.str] public: Whether to expose the layer. Enumeration values: true, false. (Deprecated, please use acl instead)
-        :param pulumi.Input[_builtins.str] version: The version of the layer
+        :param pulumi.Input[_builtins.str] public: Whether to expose the layer. Enumeration values: true, false.
+        :param pulumi.Input[_builtins.str] version: (String) The version of the layer
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -570,7 +570,7 @@ class V3LayerVersion(pulumi.CustomResource):
     @pulumi.getter
     def acl(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The access permission of the layer, 1: public, 0: private, default is private
+        The access permission of the layer, 1: public, 0: private, default is private. Valid values: `1`, `0`.
         """
         return pulumi.get(self, "acl")
 
@@ -586,7 +586,7 @@ class V3LayerVersion(pulumi.CustomResource):
     @pulumi.getter(name="codeSize")
     def code_size(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.234.0) The code package size of the layer, in bytes.
+        (String, Available since v1.234.0) The code package size of the layer, in bytes.
         """
         return pulumi.get(self, "code_size")
 
@@ -602,7 +602,7 @@ class V3LayerVersion(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -626,7 +626,7 @@ class V3LayerVersion(pulumi.CustomResource):
     @pulumi.getter(name="layerVersionArn")
     def layer_version_arn(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.234.0) Layer version ARN. The format is acs:fc:{region }:{ accountID}:layers/{layerName}/versions/{layerVersion}.
+        (String, Available since v1.234.0) Layer version ARN. The format is acs:fc:{region }:{ accountID}:layers/{layerName}/versions/{layerVersion}.
         """
         return pulumi.get(self, "layer_version_arn")
 
@@ -642,7 +642,7 @@ class V3LayerVersion(pulumi.CustomResource):
     @pulumi.getter
     def public(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Whether to expose the layer. Enumeration values: true, false. (Deprecated, please use acl instead)
+        Whether to expose the layer. Enumeration values: true, false.
         """
         return pulumi.get(self, "public")
 
@@ -650,7 +650,7 @@ class V3LayerVersion(pulumi.CustomResource):
     @pulumi.getter
     def version(self) -> pulumi.Output[_builtins.str]:
         """
-        The version of the layer
+        (String) The version of the layer
         """
         return pulumi.get(self, "version")
 

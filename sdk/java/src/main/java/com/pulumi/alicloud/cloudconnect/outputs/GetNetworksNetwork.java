@@ -12,54 +12,62 @@ import java.util.Objects;
 @CustomType
 public final class GetNetworksNetwork {
     /**
-     * @return CidrBlock of the CCN instance.
+     * @return (String) CidrBlock of the CCN instance.
      * 
      */
     private String cidrBlock;
+    /**
+     * @return (String) The description of the CCN instance.
+     * 
+     */
     private String description;
     /**
-     * @return ID of the CCN instance.
+     * @return (String) ID of the CCN instance.
      * 
      */
     private String id;
     /**
-     * @return IsDefault of the CCN instance.
+     * @return (Bool) IsDefault of the CCN instance.
      * 
      */
     private Boolean isDefault;
     /**
-     * @return Name of the CCN instance.
+     * @return (String) Name of the CCN instance.
      * 
      */
     private String name;
 
     private GetNetworksNetwork() {}
     /**
-     * @return CidrBlock of the CCN instance.
+     * @return (String) CidrBlock of the CCN instance.
      * 
      */
     public String cidrBlock() {
         return this.cidrBlock;
     }
+    /**
+     * @return (String) The description of the CCN instance.
+     * 
+     */
     public String description() {
         return this.description;
     }
     /**
-     * @return ID of the CCN instance.
+     * @return (String) ID of the CCN instance.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return IsDefault of the CCN instance.
+     * @return (Bool) IsDefault of the CCN instance.
      * 
      */
     public Boolean isDefault() {
         return this.isDefault;
     }
     /**
-     * @return Name of the CCN instance.
+     * @return (String) Name of the CCN instance.
      * 
      */
     public String name() {

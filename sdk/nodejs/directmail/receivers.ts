@@ -94,7 +94,7 @@ export class Receivers extends pulumi.CustomResource {
      */
     declare public readonly receiversName: pulumi.Output<string>;
     /**
-     * The status of the resource. `0` means uploading, `1` means upload completed.
+     * (Int) The status of the resource. `0` means uploading, `1` means upload completed.
      */
     declare public /*out*/ readonly status: pulumi.Output<number>;
 
@@ -150,7 +150,7 @@ export interface ReceiversState {
      */
     receiversName?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource. `0` means uploading, `1` means upload completed.
+     * (Int) The status of the resource. `0` means uploading, `1` means upload completed.
      */
     status?: pulumi.Input<number | undefined>;
 }

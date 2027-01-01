@@ -83,7 +83,7 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:vpc/dhcpOptionsSet:DhcpOptionsSet")
 public class DhcpOptionsSet extends com.pulumi.resources.CustomResource {
     /**
-     * Field &#39;associate_vpcs&#39; has been deprecated from provider version 1.153.0 and it will be removed in the future version. Please use the new resource &#39;alicloud_vpc_dhcp_options_set_attachment&#39; to attach DhcpOptionsSet and Vpc. See `associateVpcs` below.
+     * Field `associateVpcs` has been deprecated from provider version 1.153.0 and it will be removed in the future version. Please use the new resource `alicloud.vpc.DhcpOptionsSetAttachment` to attach DhcpOptionsSet and Vpc. See `associateVpcs` below.
      * 
      * @deprecated Field &#39;associate_vpcs&#39; has been deprecated from provider version 1.153.0. Field &#39;associate_vpcs&#39; has been deprecated from provider version 1.153.0 and it will be removed in the future version. Please use the new resource &#39;alicloud_vpc_dhcp_options_set_attachment&#39; to attach DhcpOptionsSet and Vpc.
      * 
@@ -93,7 +93,7 @@ public class DhcpOptionsSet extends com.pulumi.resources.CustomResource {
     private Output<List<DhcpOptionsSetAssociateVpc>> associateVpcs;
 
     /**
-     * @return Field &#39;associate_vpcs&#39; has been deprecated from provider version 1.153.0 and it will be removed in the future version. Please use the new resource &#39;alicloud_vpc_dhcp_options_set_attachment&#39; to attach DhcpOptionsSet and Vpc. See `associateVpcs` below.
+     * @return Field `associateVpcs` has been deprecated from provider version 1.153.0 and it will be removed in the future version. Please use the new resource `alicloud.vpc.DhcpOptionsSetAttachment` to attach DhcpOptionsSet and Vpc. See `associateVpcs` below.
      * 
      */
     public Output<List<DhcpOptionsSetAssociateVpc>> associateVpcs() {
@@ -177,8 +177,8 @@ public class DhcpOptionsSet extends com.pulumi.resources.CustomResource {
     }
     /**
      * The lease time of the IPv6 DHCP option set.
-     * When the lease time is set to hours: Unit: h. Value range: 24h ~ 1176h,87600h ~ 175200h. Default value: 87600h.
-     * When the lease time is set to day: Unit: d. Value range: 1d ~ 49d,3650d ~ 7300d. Default value: 1d.
+     * When the lease time is set to hours: Unit: h. Value range: 24h ~ 1176h,87600h ~ 175200h. Default value: `87600h`.
+     * When the lease time is set to day: Unit: d. Value range: 1d ~ 49d,3650d ~ 7300d. Default value: `1d`.
      * 
      */
     @Export(name="ipv6LeaseTime", refs={String.class}, tree="[0]")
@@ -186,8 +186,8 @@ public class DhcpOptionsSet extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The lease time of the IPv6 DHCP option set.
-     * When the lease time is set to hours: Unit: h. Value range: 24h ~ 1176h,87600h ~ 175200h. Default value: 87600h.
-     * When the lease time is set to day: Unit: d. Value range: 1d ~ 49d,3650d ~ 7300d. Default value: 1d.
+     * When the lease time is set to hours: Unit: h. Value range: 24h ~ 1176h,87600h ~ 175200h. Default value: `87600h`.
+     * When the lease time is set to day: Unit: d. Value range: 1d ~ 49d,3650d ~ 7300d. Default value: `1d`.
      * 
      */
     public Output<String> ipv6LeaseTime() {
@@ -195,8 +195,8 @@ public class DhcpOptionsSet extends com.pulumi.resources.CustomResource {
     }
     /**
      * The lease time of the IPv4 addresses for the DHCP options set.
-     * If you use hours as the unit, valid values are 24h to 1176h and 87600h to 175200h. Default value: 87600h.
-     * If you use days as the unit, valid values are 1d to 49d and 3650d to 7300d. Default value: 3650d.
+     * If you use hours as the unit, valid values are 24h to 1176h and 87600h to 175200h. Default value: `87600h`.
+     * If you use days as the unit, valid values are 1d to 49d and 3650d to 7300d. Default value: `3650d`.
      * 
      */
     @Export(name="leaseTime", refs={String.class}, tree="[0]")
@@ -204,22 +204,22 @@ public class DhcpOptionsSet extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The lease time of the IPv4 addresses for the DHCP options set.
-     * If you use hours as the unit, valid values are 24h to 1176h and 87600h to 175200h. Default value: 87600h.
-     * If you use days as the unit, valid values are 1d to 49d and 3650d to 7300d. Default value: 3650d.
+     * If you use hours as the unit, valid values are 24h to 1176h and 87600h to 175200h. Default value: `87600h`.
+     * If you use days as the unit, valid values are 1d to 49d and 3650d to 7300d. Default value: `3650d`.
      * 
      */
     public Output<String> leaseTime() {
         return this.leaseTime;
     }
     /**
-     * The ID of the account to which the DHCP options set belongs.
+     * (Int) The ID of the account to which the DHCP options set belongs.
      * 
      */
     @Export(name="ownerId", refs={Integer.class}, tree="[0]")
     private Output<Integer> ownerId;
 
     /**
-     * @return The ID of the account to which the DHCP options set belongs.
+     * @return (Int) The ID of the account to which the DHCP options set belongs.
      * 
      */
     public Output<Integer> ownerId() {
@@ -240,14 +240,14 @@ public class DhcpOptionsSet extends com.pulumi.resources.CustomResource {
         return this.resourceGroupId;
     }
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Output<String> status() {

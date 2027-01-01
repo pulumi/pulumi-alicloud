@@ -8,6 +8,7 @@ import com.pulumi.alicloud.eflo.NodeGroupArgs;
 import com.pulumi.alicloud.eflo.inputs.NodeGroupState;
 import com.pulumi.alicloud.eflo.outputs.NodeGroupIpAllocationPolicy;
 import com.pulumi.alicloud.eflo.outputs.NodeGroupNode;
+import com.pulumi.alicloud.eflo.outputs.NodeGroupSystemDisk;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Export;
 import com.pulumi.core.annotations.ResourceType;
@@ -282,28 +283,42 @@ public class NodeGroup extends com.pulumi.resources.CustomResource {
         return this.clusterId;
     }
     /**
-     * Create time
+     * (String) Create time
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return Create time
+     * @return (String) Create time
      * 
      */
     public Output<String> createTime() {
         return this.createTime;
     }
     /**
-     * Whether to allow skipping failed nodes. Default value: False
+     * Whether to enable file system mounting.
+     * 
+     */
+    @Export(name="fileSystemMountEnabled", refs={Boolean.class}, tree="[0]")
+    private Output</* @Nullable */ Boolean> fileSystemMountEnabled;
+
+    /**
+     * @return Whether to enable file system mounting.
+     * 
+     */
+    public Output<Optional<Boolean>> fileSystemMountEnabled() {
+        return Codegen.optional(this.fileSystemMountEnabled);
+    }
+    /**
+     * Whether to allow skipping failed nodes. Default value: `False`
      * 
      */
     @Export(name="ignoreFailedNodeTasks", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> ignoreFailedNodeTasks;
 
     /**
-     * @return Whether to allow skipping failed nodes. Default value: False
+     * @return Whether to allow skipping failed nodes. Default value: `False`
      * 
      */
     public Output<Optional<Boolean>> ignoreFailedNodeTasks() {
@@ -324,14 +339,14 @@ public class NodeGroup extends com.pulumi.resources.CustomResource {
         return this.imageId;
     }
     /**
-     * IP address combination policy: only one policy type can be selected for each policy, and multiple policies can be combined. See `ipAllocationPolicy` below.
+     * IP address combination policy: only one policy type can be selected for each policy, and multiple policies can be combined. See `ipAllocationPolicy` below. **Note: The parameter is immutable after resource creation.** It is a create-time input that this resource does not read back or reconcile afterwards; a change to this argument is not applied to an existing node group.
      * 
      */
     @Export(name="ipAllocationPolicies", refs={List.class,NodeGroupIpAllocationPolicy.class}, tree="[0,1]")
     private Output</* @Nullable */ List<NodeGroupIpAllocationPolicy>> ipAllocationPolicies;
 
     /**
-     * @return IP address combination policy: only one policy type can be selected for each policy, and multiple policies can be combined. See `ipAllocationPolicy` below.
+     * @return IP address combination policy: only one policy type can be selected for each policy, and multiple policies can be combined. See `ipAllocationPolicy` below. **Note: The parameter is immutable after resource creation.** It is a create-time input that this resource does not read back or reconcile afterwards; a change to this argument is not applied to an existing node group.
      * 
      */
     public Output<Optional<List<NodeGroupIpAllocationPolicy>>> ipAllocationPolicies() {
@@ -394,14 +409,14 @@ public class NodeGroup extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.nodeGroupDescription);
     }
     /**
-     * The first ID of the resource
+     * (String) The first ID of the resource
      * 
      */
     @Export(name="nodeGroupId", refs={String.class}, tree="[0]")
     private Output<String> nodeGroupId;
 
     /**
-     * @return The first ID of the resource
+     * @return (String) The first ID of the resource
      * 
      */
     public Output<String> nodeGroupId() {
@@ -436,14 +451,28 @@ public class NodeGroup extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.nodes);
     }
     /**
-     * Custom Data
+     * System disk configuration. See `systemDisk` below.
+     * 
+     */
+    @Export(name="systemDisk", refs={NodeGroupSystemDisk.class}, tree="[0]")
+    private Output</* @Nullable */ NodeGroupSystemDisk> systemDisk;
+
+    /**
+     * @return System disk configuration. See `systemDisk` below.
+     * 
+     */
+    public Output<Optional<NodeGroupSystemDisk>> systemDisk() {
+        return Codegen.optional(this.systemDisk);
+    }
+    /**
+     * The custom executable shell script of the node group. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
      * 
      */
     @Export(name="userData", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> userData;
 
     /**
-     * @return Custom Data
+     * @return The custom executable shell script of the node group. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
      * 
      */
     public Output<Optional<String>> userData() {

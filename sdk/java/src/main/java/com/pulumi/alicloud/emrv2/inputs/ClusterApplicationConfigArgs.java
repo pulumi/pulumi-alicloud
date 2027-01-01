@@ -92,14 +92,14 @@ public final class ClusterApplicationConfigArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * The configuration scope of emr cluster. Supported value: CLUSTER or NODEGROUP.
+     * The configuration scope of emr cluster. Valid values: `CLUSTER`, `NODE_GROUP`.
      * 
      */
     @Import(name="configScope")
     private @Nullable Output<String> configScope;
 
     /**
-     * @return The configuration scope of emr cluster. Supported value: CLUSTER or NODEGROUP.
+     * @return The configuration scope of emr cluster. Valid values: `CLUSTER`, `NODE_GROUP`.
      * 
      */
     public Optional<Output<String>> configScope() {
@@ -273,7 +273,7 @@ public final class ClusterApplicationConfigArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param configScope The configuration scope of emr cluster. Supported value: CLUSTER or NODEGROUP.
+         * @param configScope The configuration scope of emr cluster. Valid values: `CLUSTER`, `NODE_GROUP`.
          * 
          * @return builder
          * 
@@ -284,7 +284,7 @@ public final class ClusterApplicationConfigArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param configScope The configuration scope of emr cluster. Supported value: CLUSTER or NODEGROUP.
+         * @param configScope The configuration scope of emr cluster. Valid values: `CLUSTER`, `NODE_GROUP`.
          * 
          * @return builder
          * 

@@ -152,7 +152,7 @@ import (
 type HostShareKey struct {
 	pulumi.CustomResourceState
 
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	HostShareKeyId pulumi.StringOutput `pulumi:"hostShareKeyId"`
 	// The name of the host shared key to be added. The name can be a maximum of 128 characters in length.
 	HostShareKeyName pulumi.StringOutput `pulumi:"hostShareKeyName"`
@@ -162,7 +162,7 @@ type HostShareKey struct {
 	PassPhrase pulumi.StringPtrOutput `pulumi:"passPhrase"`
 	// The private key. The value is a Base64-encoded string.
 	PrivateKey pulumi.StringOutput `pulumi:"privateKey"`
-	// The fingerprint of the private key.
+	// (String) The fingerprint of the private key.
 	PrivateKeyFingerPrint pulumi.StringOutput `pulumi:"privateKeyFingerPrint"`
 }
 
@@ -216,7 +216,7 @@ func GetHostShareKey(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering HostShareKey resources.
 type hostShareKeyState struct {
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	HostShareKeyId *string `pulumi:"hostShareKeyId"`
 	// The name of the host shared key to be added. The name can be a maximum of 128 characters in length.
 	HostShareKeyName *string `pulumi:"hostShareKeyName"`
@@ -226,12 +226,12 @@ type hostShareKeyState struct {
 	PassPhrase *string `pulumi:"passPhrase"`
 	// The private key. The value is a Base64-encoded string.
 	PrivateKey *string `pulumi:"privateKey"`
-	// The fingerprint of the private key.
+	// (String) The fingerprint of the private key.
 	PrivateKeyFingerPrint *string `pulumi:"privateKeyFingerPrint"`
 }
 
 type HostShareKeyState struct {
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	HostShareKeyId pulumi.StringPtrInput
 	// The name of the host shared key to be added. The name can be a maximum of 128 characters in length.
 	HostShareKeyName pulumi.StringPtrInput
@@ -241,7 +241,7 @@ type HostShareKeyState struct {
 	PassPhrase pulumi.StringPtrInput
 	// The private key. The value is a Base64-encoded string.
 	PrivateKey pulumi.StringPtrInput
-	// The fingerprint of the private key.
+	// (String) The fingerprint of the private key.
 	PrivateKeyFingerPrint pulumi.StringPtrInput
 }
 
@@ -365,7 +365,7 @@ func (o HostShareKeyOutput) ToHostShareKeyOutputWithContext(ctx context.Context)
 	return o
 }
 
-// The first ID of the resource.
+// (String) The first ID of the resource.
 func (o HostShareKeyOutput) HostShareKeyId() pulumi.StringOutput {
 	return o.ApplyT(func(v *HostShareKey) pulumi.StringOutput { return v.HostShareKeyId }).(pulumi.StringOutput)
 }
@@ -390,7 +390,7 @@ func (o HostShareKeyOutput) PrivateKey() pulumi.StringOutput {
 	return o.ApplyT(func(v *HostShareKey) pulumi.StringOutput { return v.PrivateKey }).(pulumi.StringOutput)
 }
 
-// The fingerprint of the private key.
+// (String) The fingerprint of the private key.
 func (o HostShareKeyOutput) PrivateKeyFingerPrint() pulumi.StringOutput {
 	return o.ApplyT(func(v *HostShareKey) pulumi.StringOutput { return v.PrivateKeyFingerPrint }).(pulumi.StringOutput)
 }

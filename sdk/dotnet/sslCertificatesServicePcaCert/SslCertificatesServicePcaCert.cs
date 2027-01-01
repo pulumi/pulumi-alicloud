@@ -141,7 +141,7 @@ namespace Pulumi.AliCloud.sslCertificatesServicePcaCert
         public Output<string?> CommonName { get; private set; } = null!;
 
         /// <summary>
-        /// Country code of the organization associated with the subordinate CA certificate that issued this certificate.\
+        /// Country code of the organization associated with the subordinate CA certificate that issued this certificate.
         /// For the meanings of different country codes, see the **International Codes** section in [Manage Company Information](https://help.aliyun.com/document_detail/198289.html).
         /// </summary>
         [Output("countryCode")]
@@ -157,10 +157,12 @@ namespace Pulumi.AliCloud.sslCertificatesServicePcaCert
         /// Validity period of the client certificate, in days.
         /// 
         /// The `Days`, `BeforeTime`, and `AfterTime` parameters cannot all be empty. Additionally, `BeforeTime` and `AfterTime` must either both be set or both remain unset. The specific rules are as follows:
+        /// 
         /// - If you set the `Days` parameter, you may optionally also set `BeforeTime` and `AfterTime`.
         /// - If you do not set the `Days` parameter, you must set both `BeforeTime` and `AfterTime`.
         /// 
         /// &gt; **NOTE:** - If you set `Days`, `BeforeTime`, and `AfterTime` simultaneously, the validity period of the client certificate is determined by the value of `Days`.
+        /// 
         /// - The validity period of the client certificate cannot exceed that of the issuing subordinate CA certificate. You can call [DescribeCACertificate](https://help.aliyun.com/document_detail/465954.html) to check the validity period of the subordinate CA certificate.
         /// </summary>
         [Output("days")]
@@ -200,7 +202,7 @@ namespace Pulumi.AliCloud.sslCertificatesServicePcaCert
         public Output<string?> Organization { get; private set; } = null!;
 
         /// <summary>
-        /// Department name. Default: Aliyun CDN.
+        /// Department name. Default: `Aliyun` CDN.
         /// </summary>
         [Output("organizationUnit")]
         public Output<string?> OrganizationUnit { get; private set; } = null!;
@@ -239,8 +241,9 @@ namespace Pulumi.AliCloud.sslCertificatesServicePcaCert
         public Output<string?> State { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the certificate. Valid values:
+        /// The status of the certificate. Valid values: `ISSUE`, `PENDING`, `REVOKE`.
         /// - `REVOKE`: indicates that the certificate has been revoked.
+        /// 
         /// &gt; **NOTE:** If you want to destroy `alicloud.sslcertificatesservicepcacert.SslCertificatesServicePcaCert`, `Status` must be set to `REVOKE`
         /// </summary>
         [Output("status")]
@@ -364,7 +367,7 @@ namespace Pulumi.AliCloud.sslCertificatesServicePcaCert
         public Input<string>? CommonName { get; set; }
 
         /// <summary>
-        /// Country code of the organization associated with the subordinate CA certificate that issued this certificate.\
+        /// Country code of the organization associated with the subordinate CA certificate that issued this certificate.
         /// For the meanings of different country codes, see the **International Codes** section in [Manage Company Information](https://help.aliyun.com/document_detail/198289.html).
         /// </summary>
         [Input("countryCode")]
@@ -380,10 +383,12 @@ namespace Pulumi.AliCloud.sslCertificatesServicePcaCert
         /// Validity period of the client certificate, in days.
         /// 
         /// The `Days`, `BeforeTime`, and `AfterTime` parameters cannot all be empty. Additionally, `BeforeTime` and `AfterTime` must either both be set or both remain unset. The specific rules are as follows:
+        /// 
         /// - If you set the `Days` parameter, you may optionally also set `BeforeTime` and `AfterTime`.
         /// - If you do not set the `Days` parameter, you must set both `BeforeTime` and `AfterTime`.
         /// 
         /// &gt; **NOTE:** - If you set `Days`, `BeforeTime`, and `AfterTime` simultaneously, the validity period of the client certificate is determined by the value of `Days`.
+        /// 
         /// - The validity period of the client certificate cannot exceed that of the issuing subordinate CA certificate. You can call [DescribeCACertificate](https://help.aliyun.com/document_detail/465954.html) to check the validity period of the subordinate CA certificate.
         /// </summary>
         [Input("days")]
@@ -423,7 +428,7 @@ namespace Pulumi.AliCloud.sslCertificatesServicePcaCert
         public Input<string>? Organization { get; set; }
 
         /// <summary>
-        /// Department name. Default: Aliyun CDN.
+        /// Department name. Default: `Aliyun` CDN.
         /// </summary>
         [Input("organizationUnit")]
         public Input<string>? OrganizationUnit { get; set; }
@@ -462,8 +467,9 @@ namespace Pulumi.AliCloud.sslCertificatesServicePcaCert
         public Input<string>? State { get; set; }
 
         /// <summary>
-        /// The status of the certificate. Valid values:
+        /// The status of the certificate. Valid values: `ISSUE`, `PENDING`, `REVOKE`.
         /// - `REVOKE`: indicates that the certificate has been revoked.
+        /// 
         /// &gt; **NOTE:** If you want to destroy `alicloud.sslcertificatesservicepcacert.SslCertificatesServicePcaCert`, `Status` must be set to `REVOKE`
         /// </summary>
         [Input("status")]
@@ -551,7 +557,7 @@ namespace Pulumi.AliCloud.sslCertificatesServicePcaCert
         public Input<string>? CommonName { get; set; }
 
         /// <summary>
-        /// Country code of the organization associated with the subordinate CA certificate that issued this certificate.\
+        /// Country code of the organization associated with the subordinate CA certificate that issued this certificate.
         /// For the meanings of different country codes, see the **International Codes** section in [Manage Company Information](https://help.aliyun.com/document_detail/198289.html).
         /// </summary>
         [Input("countryCode")]
@@ -567,10 +573,12 @@ namespace Pulumi.AliCloud.sslCertificatesServicePcaCert
         /// Validity period of the client certificate, in days.
         /// 
         /// The `Days`, `BeforeTime`, and `AfterTime` parameters cannot all be empty. Additionally, `BeforeTime` and `AfterTime` must either both be set or both remain unset. The specific rules are as follows:
+        /// 
         /// - If you set the `Days` parameter, you may optionally also set `BeforeTime` and `AfterTime`.
         /// - If you do not set the `Days` parameter, you must set both `BeforeTime` and `AfterTime`.
         /// 
         /// &gt; **NOTE:** - If you set `Days`, `BeforeTime`, and `AfterTime` simultaneously, the validity period of the client certificate is determined by the value of `Days`.
+        /// 
         /// - The validity period of the client certificate cannot exceed that of the issuing subordinate CA certificate. You can call [DescribeCACertificate](https://help.aliyun.com/document_detail/465954.html) to check the validity period of the subordinate CA certificate.
         /// </summary>
         [Input("days")]
@@ -610,7 +618,7 @@ namespace Pulumi.AliCloud.sslCertificatesServicePcaCert
         public Input<string>? Organization { get; set; }
 
         /// <summary>
-        /// Department name. Default: Aliyun CDN.
+        /// Department name. Default: `Aliyun` CDN.
         /// </summary>
         [Input("organizationUnit")]
         public Input<string>? OrganizationUnit { get; set; }
@@ -649,8 +657,9 @@ namespace Pulumi.AliCloud.sslCertificatesServicePcaCert
         public Input<string>? State { get; set; }
 
         /// <summary>
-        /// The status of the certificate. Valid values:
+        /// The status of the certificate. Valid values: `ISSUE`, `PENDING`, `REVOKE`.
         /// - `REVOKE`: indicates that the certificate has been revoked.
+        /// 
         /// &gt; **NOTE:** If you want to destroy `alicloud.sslcertificatesservicepcacert.SslCertificatesServicePcaCert`, `Status` must be set to `REVOKE`
         /// </summary>
         [Input("status")]

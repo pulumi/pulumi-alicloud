@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Nas
         /// <summary>
         /// This data source provides AccessRule available to the user.
         /// 
-        /// &gt; **NOTE**: Available in 1.35.0+
+        /// &gt; **NOTE:** Available since v1.35.0+
         /// 
         /// ## Example Usage
         /// 
@@ -28,7 +28,7 @@ namespace Pulumi.AliCloud.Nas
         /// {
         ///     var foo = AliCloud.Nas.GetAccessRules.Invoke(new()
         ///     {
-        ///         AccessGroupName = "tf-testAccAccessGroupsdatasource",
+        ///         AccessGroupName = "tf-example",
         ///         SourceCidrIp = "168.1.1.0/16",
         ///         RwAccess = "RDWR",
         ///         UserAccess = "no_squash",
@@ -47,7 +47,7 @@ namespace Pulumi.AliCloud.Nas
         /// <summary>
         /// This data source provides AccessRule available to the user.
         /// 
-        /// &gt; **NOTE**: Available in 1.35.0+
+        /// &gt; **NOTE:** Available since v1.35.0+
         /// 
         /// ## Example Usage
         /// 
@@ -61,7 +61,7 @@ namespace Pulumi.AliCloud.Nas
         /// {
         ///     var foo = AliCloud.Nas.GetAccessRules.Invoke(new()
         ///     {
-        ///         AccessGroupName = "tf-testAccAccessGroupsdatasource",
+        ///         AccessGroupName = "tf-example",
         ///         SourceCidrIp = "168.1.1.0/16",
         ///         RwAccess = "RDWR",
         ///         UserAccess = "no_squash",
@@ -80,7 +80,7 @@ namespace Pulumi.AliCloud.Nas
         /// <summary>
         /// This data source provides AccessRule available to the user.
         /// 
-        /// &gt; **NOTE**: Available in 1.35.0+
+        /// &gt; **NOTE:** Available since v1.35.0+
         /// 
         /// ## Example Usage
         /// 
@@ -94,7 +94,7 @@ namespace Pulumi.AliCloud.Nas
         /// {
         ///     var foo = AliCloud.Nas.GetAccessRules.Invoke(new()
         ///     {
-        ///         AccessGroupName = "tf-testAccAccessGroupsdatasource",
+        ///         AccessGroupName = "tf-example",
         ///         SourceCidrIp = "168.1.1.0/16",
         ///         RwAccess = "RDWR",
         ///         UserAccess = "no_squash",
@@ -222,24 +222,24 @@ namespace Pulumi.AliCloud.Nas
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of rule IDs, Each element set to `AccessRuleId` (Each element formats as `&lt;access_group_name&gt;:&lt;access_rule_id&gt;` before 1.53.0).
+        /// (List) A list of rule IDs, Each element set to `AccessRuleId` (Each element formats as `&lt;access_group_name&gt;:&lt;access_rule_id&gt;` before 1.53.0).
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of AccessRules. Each element contains the following attributes:
+        /// A list of AccessRules.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAccessRulesRuleResult> Rules;
         /// <summary>
-        /// RWAccess of the AccessRule.
+        /// (String) RWAccess of the AccessRule.
         /// </summary>
         public readonly string? RwAccess;
         /// <summary>
-        /// SourceCidrIp of the AccessRule.
+        /// (String) SourceCidrIp of the AccessRule.
         /// </summary>
         public readonly string? SourceCidrIp;
         /// <summary>
-        /// UserAccess of the AccessRule
+        /// (String) UserAccess of the AccessRule
         /// </summary>
         public readonly string? UserAccess;
 

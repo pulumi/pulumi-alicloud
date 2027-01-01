@@ -17,14 +17,14 @@ public final class SasTrailState extends com.pulumi.resources.ResourceArgs {
     public static final SasTrailState Empty = new SasTrailState();
 
     /**
-     * The service trace creation timestamp, in milliseconds.
+     * (Int) The service trace creation timestamp, in milliseconds.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<Integer> createTime;
 
     /**
-     * @return The service trace creation timestamp, in milliseconds.
+     * @return (Int) The service trace creation timestamp, in milliseconds.
      * 
      */
     public Optional<Output<Integer>> createTime() {
@@ -33,6 +33,8 @@ public final class SasTrailState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * Service trace configuration information.
+     * - **on:** Open
+     * - **off:** off.
      * 
      */
     @Import(name="serviceTrail")
@@ -40,6 +42,8 @@ public final class SasTrailState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return Service trace configuration information.
+     * - **on:** Open
+     * - **off:** off.
      * 
      */
     public Optional<Output<SasTrailServiceTrailArgs>> serviceTrail() {
@@ -72,7 +76,7 @@ public final class SasTrailState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The service trace creation timestamp, in milliseconds.
+         * @param createTime (Int) The service trace creation timestamp, in milliseconds.
          * 
          * @return builder
          * 
@@ -83,7 +87,7 @@ public final class SasTrailState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The service trace creation timestamp, in milliseconds.
+         * @param createTime (Int) The service trace creation timestamp, in milliseconds.
          * 
          * @return builder
          * 
@@ -94,6 +98,8 @@ public final class SasTrailState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param serviceTrail Service trace configuration information.
+         * - **on:** Open
+         * - **off:** off.
          * 
          * @return builder
          * 
@@ -105,6 +111,8 @@ public final class SasTrailState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param serviceTrail Service trace configuration information.
+         * - **on:** Open
+         * - **off:** off.
          * 
          * @return builder
          * 

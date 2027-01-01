@@ -48,14 +48,14 @@ public final class ClusterV2ManagerManagerNodeArgs extends com.pulumi.resources.
     }
 
     /**
-     * The expiration time of the management node.
+     * (String) The expiration time of the management node.
      * 
      */
     @Import(name="expiredTime")
     private @Nullable Output<String> expiredTime;
 
     /**
-     * @return The expiration time of the management node.
+     * @return (String) The expiration time of the management node.
      * 
      */
     public Optional<Output<String>> expiredTime() {
@@ -77,14 +77,14 @@ public final class ClusterV2ManagerManagerNodeArgs extends com.pulumi.resources.
     }
 
     /**
-     * The instance ID of the management node.
+     * (String) The instance ID of the management node.
      * 
      */
     @Import(name="instanceId")
     private @Nullable Output<String> instanceId;
 
     /**
-     * @return The instance ID of the management node.
+     * @return (String) The instance ID of the management node.
      * 
      */
     public Optional<Output<String>> instanceId() {
@@ -207,7 +207,7 @@ public final class ClusterV2ManagerManagerNodeArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param expiredTime The expiration time of the management node.
+         * @param expiredTime (String) The expiration time of the management node.
          * 
          * @return builder
          * 
@@ -218,7 +218,7 @@ public final class ClusterV2ManagerManagerNodeArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param expiredTime The expiration time of the management node.
+         * @param expiredTime (String) The expiration time of the management node.
          * 
          * @return builder
          * 
@@ -246,7 +246,7 @@ public final class ClusterV2ManagerManagerNodeArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param instanceId The instance ID of the management node.
+         * @param instanceId (String) The instance ID of the management node.
          * 
          * @return builder
          * 
@@ -257,7 +257,7 @@ public final class ClusterV2ManagerManagerNodeArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param instanceId The instance ID of the management node.
+         * @param instanceId (String) The instance ID of the management node.
          * 
          * @return builder
          * 

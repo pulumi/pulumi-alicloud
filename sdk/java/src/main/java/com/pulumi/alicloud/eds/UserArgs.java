@@ -6,7 +6,10 @@ package com.pulumi.alicloud.eds;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import java.lang.Boolean;
+import java.lang.Integer;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -15,6 +18,36 @@ import javax.annotation.Nullable;
 public final class UserArgs extends com.pulumi.resources.ResourceArgs {
 
     public static final UserArgs Empty = new UserArgs();
+
+    /**
+     * The time when the account is automatically locked. When creating the account, use the `yyyy-MM-dd HH:mm:ss` format. The unlock operation only accepts a date, so a configured date-time value is normalized to its date part (`yyyy-MM-dd`) when the account is unlocked. Because the API only accepts this value through the unlock operation, changing this argument when the remote account is `Locked` requires an explicit `status = &#34;Unlocked&#34;` configuration; otherwise the update is rejected before any remote write. An explicitly configured `status = &#34;Locked&#34;` is enforced after the unlock operation. Removing this argument from the configuration is not supported.
+     * 
+     */
+    @Import(name="autoLockTime")
+    private @Nullable Output<String> autoLockTime;
+
+    /**
+     * @return The time when the account is automatically locked. When creating the account, use the `yyyy-MM-dd HH:mm:ss` format. The unlock operation only accepts a date, so a configured date-time value is normalized to its date part (`yyyy-MM-dd`) when the account is unlocked. Because the API only accepts this value through the unlock operation, changing this argument when the remote account is `Locked` requires an explicit `status = &#34;Unlocked&#34;` configuration; otherwise the update is rejected before any remote write. An explicitly configured `status = &#34;Locked&#34;` is enforced after the unlock operation. Removing this argument from the configuration is not supported.
+     * 
+     */
+    public Optional<Output<String>> autoLockTime() {
+        return Optional.ofNullable(this.autoLockTime);
+    }
+
+    /**
+     * The business channel sent with `CreateUsers`, `DescribeUsers`, `LockUsers`, `UnlockUsers`, `RemoveUsers` and group membership operations. When omitted, the provider omits `BusinessChannel` and the API default `ENTERPRISE` applies. The API does not return this value. Changing or removing this argument issues the operation matching the current remote status; removal restores the server-side default for subsequent operations.
+     * 
+     */
+    @Import(name="businessChannel")
+    private @Nullable Output<String> businessChannel;
+
+    /**
+     * @return The business channel sent with `CreateUsers`, `DescribeUsers`, `LockUsers`, `UnlockUsers`, `RemoveUsers` and group membership operations. When omitted, the provider omits `BusinessChannel` and the API default `ENTERPRISE` applies. The API does not return this value. Changing or removing this argument issues the operation matching the current remote status; removal restores the server-side default for subsequent operations.
+     * 
+     */
+    public Optional<Output<String>> businessChannel() {
+        return Optional.ofNullable(this.businessChannel);
+    }
 
     /**
      * The email of the user email.
@@ -47,6 +80,81 @@ public final class UserArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * The IDs of the user groups to which the account belongs. At most `100` IDs can be configured. When configured, `groupIdList` is the authoritative set of memberships: the provider adds missing groups and removes any group that is not listed, including groups added outside Terraform or present on an imported user. Setting `groupIdList = []` removes the account from all groups. Removing the argument from the configuration leaves the current membership unchanged.
+     * 
+     */
+    @Import(name="groupIdLists")
+    private @Nullable Output<List<String>> groupIdLists;
+
+    /**
+     * @return The IDs of the user groups to which the account belongs. At most `100` IDs can be configured. When configured, `groupIdList` is the authoritative set of memberships: the provider adds missing groups and removes any group that is not listed, including groups added outside Terraform or present on an imported user. Setting `groupIdList = []` removes the account from all groups. Removing the argument from the configuration leaves the current membership unchanged.
+     * 
+     */
+    public Optional<Output<List<String>>> groupIdLists() {
+        return Optional.ofNullable(this.groupIdLists);
+    }
+
+    /**
+     * Whether the account is a local administrator. Changing this argument recreates the user.
+     * 
+     */
+    @Import(name="isLocalAdmin")
+    private @Nullable Output<Boolean> isLocalAdmin;
+
+    /**
+     * @return Whether the account is a local administrator. Changing this argument recreates the user.
+     * 
+     */
+    public Optional<Output<Boolean>> isLocalAdmin() {
+        return Optional.ofNullable(this.isLocalAdmin);
+    }
+
+    /**
+     * Whether to log out the current session when locking the account. If this argument is omitted, the provider omits `LogoutSession` from `LockUsers` and preserves the server-side default. An explicitly configured `false` or `true` value is sent with an accepted lock request. Configuring or changing this argument requires an explicit `status = &#34;Locked&#34;` configuration in the same apply; otherwise the operation is rejected before any remote write.
+     * 
+     */
+    @Import(name="logoutSession")
+    private @Nullable Output<Boolean> logoutSession;
+
+    /**
+     * @return Whether to log out the current session when locking the account. If this argument is omitted, the provider omits `LogoutSession` from `LockUsers` and preserves the server-side default. An explicitly configured `false` or `true` value is sent with an accepted lock request. Configuring or changing this argument requires an explicit `status = &#34;Locked&#34;` configuration in the same apply; otherwise the operation is rejected before any remote write.
+     * 
+     */
+    public Optional<Output<Boolean>> logoutSession() {
+        return Optional.ofNullable(this.logoutSession);
+    }
+
+    /**
+     * The ID of the organization to which the account belongs. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+     * 
+     */
+    @Import(name="orgId")
+    private @Nullable Output<String> orgId;
+
+    /**
+     * @return The ID of the organization to which the account belongs. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+     * 
+     */
+    public Optional<Output<String>> orgId() {
+        return Optional.ofNullable(this.orgId);
+    }
+
+    /**
+     * The activation type of the account. Valid values: `CreateFromManager`, `Normal`. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+     * 
+     */
+    @Import(name="ownerType")
+    private @Nullable Output<String> ownerType;
+
+    /**
+     * @return The activation type of the account. Valid values: `CreateFromManager`, `Normal`. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+     * 
+     */
+    public Optional<Output<String>> ownerType() {
+        return Optional.ofNullable(this.ownerType);
+    }
+
+    /**
      * The password of the user password.
      * 
      */
@@ -59,6 +167,21 @@ public final class UserArgs extends com.pulumi.resources.ResourceArgs {
      */
     public Optional<Output<String>> password() {
         return Optional.ofNullable(this.password);
+    }
+
+    /**
+     * The password expiration period in days. Valid values: `30` to `365`. This feature is in invitational preview. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+     * 
+     */
+    @Import(name="passwordExpireDays")
+    private @Nullable Output<Integer> passwordExpireDays;
+
+    /**
+     * @return The password expiration period in days. Valid values: `30` to `365`. This feature is in invitational preview. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+     * 
+     */
+    public Optional<Output<Integer>> passwordExpireDays() {
+        return Optional.ofNullable(this.passwordExpireDays);
     }
 
     /**
@@ -77,6 +200,36 @@ public final class UserArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * The display name of the user. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+     * 
+     */
+    @Import(name="realNickName")
+    private @Nullable Output<String> realNickName;
+
+    /**
+     * @return The display name of the user. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+     * 
+     */
+    public Optional<Output<String>> realNickName() {
+        return Optional.ofNullable(this.realNickName);
+    }
+
+    /**
+     * The remark of the account. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+     * 
+     */
+    @Import(name="remark")
+    private @Nullable Output<String> remark;
+
+    /**
+     * @return The remark of the account. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+     * 
+     */
+    public Optional<Output<String>> remark() {
+        return Optional.ofNullable(this.remark);
+    }
+
+    /**
      * The status of the resource. Valid values: `Unlocked`, `Locked`.
      * 
      */
@@ -91,14 +244,40 @@ public final class UserArgs extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.status);
     }
 
+    /**
+     * The password set for the user in the `Users` list when creating the account. It is different from `password`. The password must contain at least 10 characters and at least three of the following four character classes: uppercase letters, lowercase letters, digits, and non-space special characters. Changing this argument recreates the user.
+     * 
+     */
+    @Import(name="userPassword")
+    private @Nullable Output<String> userPassword;
+
+    /**
+     * @return The password set for the user in the `Users` list when creating the account. It is different from `password`. The password must contain at least 10 characters and at least three of the following four character classes: uppercase letters, lowercase letters, digits, and non-space special characters. Changing this argument recreates the user.
+     * 
+     */
+    public Optional<Output<String>> userPassword() {
+        return Optional.ofNullable(this.userPassword);
+    }
+
     private UserArgs() {}
 
     private UserArgs(UserArgs $) {
+        this.autoLockTime = $.autoLockTime;
+        this.businessChannel = $.businessChannel;
         this.email = $.email;
         this.endUserId = $.endUserId;
+        this.groupIdLists = $.groupIdLists;
+        this.isLocalAdmin = $.isLocalAdmin;
+        this.logoutSession = $.logoutSession;
+        this.orgId = $.orgId;
+        this.ownerType = $.ownerType;
         this.password = $.password;
+        this.passwordExpireDays = $.passwordExpireDays;
         this.phone = $.phone;
+        this.realNickName = $.realNickName;
+        this.remark = $.remark;
         this.status = $.status;
+        this.userPassword = $.userPassword;
     }
 
     public static Builder builder() {
@@ -117,6 +296,48 @@ public final class UserArgs extends com.pulumi.resources.ResourceArgs {
 
         public Builder(UserArgs defaults) {
             $ = new UserArgs(Objects.requireNonNull(defaults));
+        }
+
+        /**
+         * @param autoLockTime The time when the account is automatically locked. When creating the account, use the `yyyy-MM-dd HH:mm:ss` format. The unlock operation only accepts a date, so a configured date-time value is normalized to its date part (`yyyy-MM-dd`) when the account is unlocked. Because the API only accepts this value through the unlock operation, changing this argument when the remote account is `Locked` requires an explicit `status = &#34;Unlocked&#34;` configuration; otherwise the update is rejected before any remote write. An explicitly configured `status = &#34;Locked&#34;` is enforced after the unlock operation. Removing this argument from the configuration is not supported.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder autoLockTime(@Nullable Output<String> autoLockTime) {
+            $.autoLockTime = autoLockTime;
+            return this;
+        }
+
+        /**
+         * @param autoLockTime The time when the account is automatically locked. When creating the account, use the `yyyy-MM-dd HH:mm:ss` format. The unlock operation only accepts a date, so a configured date-time value is normalized to its date part (`yyyy-MM-dd`) when the account is unlocked. Because the API only accepts this value through the unlock operation, changing this argument when the remote account is `Locked` requires an explicit `status = &#34;Unlocked&#34;` configuration; otherwise the update is rejected before any remote write. An explicitly configured `status = &#34;Locked&#34;` is enforced after the unlock operation. Removing this argument from the configuration is not supported.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder autoLockTime(String autoLockTime) {
+            return autoLockTime(Output.of(autoLockTime));
+        }
+
+        /**
+         * @param businessChannel The business channel sent with `CreateUsers`, `DescribeUsers`, `LockUsers`, `UnlockUsers`, `RemoveUsers` and group membership operations. When omitted, the provider omits `BusinessChannel` and the API default `ENTERPRISE` applies. The API does not return this value. Changing or removing this argument issues the operation matching the current remote status; removal restores the server-side default for subsequent operations.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder businessChannel(@Nullable Output<String> businessChannel) {
+            $.businessChannel = businessChannel;
+            return this;
+        }
+
+        /**
+         * @param businessChannel The business channel sent with `CreateUsers`, `DescribeUsers`, `LockUsers`, `UnlockUsers`, `RemoveUsers` and group membership operations. When omitted, the provider omits `BusinessChannel` and the API default `ENTERPRISE` applies. The API does not return this value. Changing or removing this argument issues the operation matching the current remote status; removal restores the server-side default for subsequent operations.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder businessChannel(String businessChannel) {
+            return businessChannel(Output.of(businessChannel));
         }
 
         /**
@@ -162,6 +383,121 @@ public final class UserArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
+         * @param groupIdLists The IDs of the user groups to which the account belongs. At most `100` IDs can be configured. When configured, `groupIdList` is the authoritative set of memberships: the provider adds missing groups and removes any group that is not listed, including groups added outside Terraform or present on an imported user. Setting `groupIdList = []` removes the account from all groups. Removing the argument from the configuration leaves the current membership unchanged.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder groupIdLists(@Nullable Output<List<String>> groupIdLists) {
+            $.groupIdLists = groupIdLists;
+            return this;
+        }
+
+        /**
+         * @param groupIdLists The IDs of the user groups to which the account belongs. At most `100` IDs can be configured. When configured, `groupIdList` is the authoritative set of memberships: the provider adds missing groups and removes any group that is not listed, including groups added outside Terraform or present on an imported user. Setting `groupIdList = []` removes the account from all groups. Removing the argument from the configuration leaves the current membership unchanged.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder groupIdLists(List<String> groupIdLists) {
+            return groupIdLists(Output.of(groupIdLists));
+        }
+
+        /**
+         * @param groupIdLists The IDs of the user groups to which the account belongs. At most `100` IDs can be configured. When configured, `groupIdList` is the authoritative set of memberships: the provider adds missing groups and removes any group that is not listed, including groups added outside Terraform or present on an imported user. Setting `groupIdList = []` removes the account from all groups. Removing the argument from the configuration leaves the current membership unchanged.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder groupIdLists(String... groupIdLists) {
+            return groupIdLists(List.of(groupIdLists));
+        }
+
+        /**
+         * @param isLocalAdmin Whether the account is a local administrator. Changing this argument recreates the user.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder isLocalAdmin(@Nullable Output<Boolean> isLocalAdmin) {
+            $.isLocalAdmin = isLocalAdmin;
+            return this;
+        }
+
+        /**
+         * @param isLocalAdmin Whether the account is a local administrator. Changing this argument recreates the user.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder isLocalAdmin(Boolean isLocalAdmin) {
+            return isLocalAdmin(Output.of(isLocalAdmin));
+        }
+
+        /**
+         * @param logoutSession Whether to log out the current session when locking the account. If this argument is omitted, the provider omits `LogoutSession` from `LockUsers` and preserves the server-side default. An explicitly configured `false` or `true` value is sent with an accepted lock request. Configuring or changing this argument requires an explicit `status = &#34;Locked&#34;` configuration in the same apply; otherwise the operation is rejected before any remote write.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder logoutSession(@Nullable Output<Boolean> logoutSession) {
+            $.logoutSession = logoutSession;
+            return this;
+        }
+
+        /**
+         * @param logoutSession Whether to log out the current session when locking the account. If this argument is omitted, the provider omits `LogoutSession` from `LockUsers` and preserves the server-side default. An explicitly configured `false` or `true` value is sent with an accepted lock request. Configuring or changing this argument requires an explicit `status = &#34;Locked&#34;` configuration in the same apply; otherwise the operation is rejected before any remote write.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder logoutSession(Boolean logoutSession) {
+            return logoutSession(Output.of(logoutSession));
+        }
+
+        /**
+         * @param orgId The ID of the organization to which the account belongs. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder orgId(@Nullable Output<String> orgId) {
+            $.orgId = orgId;
+            return this;
+        }
+
+        /**
+         * @param orgId The ID of the organization to which the account belongs. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder orgId(String orgId) {
+            return orgId(Output.of(orgId));
+        }
+
+        /**
+         * @param ownerType The activation type of the account. Valid values: `CreateFromManager`, `Normal`. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder ownerType(@Nullable Output<String> ownerType) {
+            $.ownerType = ownerType;
+            return this;
+        }
+
+        /**
+         * @param ownerType The activation type of the account. Valid values: `CreateFromManager`, `Normal`. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder ownerType(String ownerType) {
+            return ownerType(Output.of(ownerType));
+        }
+
+        /**
          * @param password The password of the user password.
          * 
          * @return builder
@@ -180,6 +516,27 @@ public final class UserArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder password(String password) {
             return password(Output.of(password));
+        }
+
+        /**
+         * @param passwordExpireDays The password expiration period in days. Valid values: `30` to `365`. This feature is in invitational preview. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder passwordExpireDays(@Nullable Output<Integer> passwordExpireDays) {
+            $.passwordExpireDays = passwordExpireDays;
+            return this;
+        }
+
+        /**
+         * @param passwordExpireDays The password expiration period in days. Valid values: `30` to `365`. This feature is in invitational preview. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder passwordExpireDays(Integer passwordExpireDays) {
+            return passwordExpireDays(Output.of(passwordExpireDays));
         }
 
         /**
@@ -204,6 +561,48 @@ public final class UserArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
+         * @param realNickName The display name of the user. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder realNickName(@Nullable Output<String> realNickName) {
+            $.realNickName = realNickName;
+            return this;
+        }
+
+        /**
+         * @param realNickName The display name of the user. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder realNickName(String realNickName) {
+            return realNickName(Output.of(realNickName));
+        }
+
+        /**
+         * @param remark The remark of the account. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder remark(@Nullable Output<String> remark) {
+            $.remark = remark;
+            return this;
+        }
+
+        /**
+         * @param remark The remark of the account. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder remark(String remark) {
+            return remark(Output.of(remark));
+        }
+
+        /**
          * @param status The status of the resource. Valid values: `Unlocked`, `Locked`.
          * 
          * @return builder
@@ -222,6 +621,27 @@ public final class UserArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder status(String status) {
             return status(Output.of(status));
+        }
+
+        /**
+         * @param userPassword The password set for the user in the `Users` list when creating the account. It is different from `password`. The password must contain at least 10 characters and at least three of the following four character classes: uppercase letters, lowercase letters, digits, and non-space special characters. Changing this argument recreates the user.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder userPassword(@Nullable Output<String> userPassword) {
+            $.userPassword = userPassword;
+            return this;
+        }
+
+        /**
+         * @param userPassword The password set for the user in the `Users` list when creating the account. It is different from `password`. The password must contain at least 10 characters and at least three of the following four character classes: uppercase letters, lowercase letters, digits, and non-space special characters. Changing this argument recreates the user.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder userPassword(String userPassword) {
+            return userPassword(Output.of(userPassword));
         }
 
         public UserArgs build() {

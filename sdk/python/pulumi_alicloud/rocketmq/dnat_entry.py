@@ -32,9 +32,9 @@ class DnatEntryArgs:
         :param pulumi.Input[_builtins.str] external_port: The public port.Value range: 1 to 65535 or "any".
         :param pulumi.Input[_builtins.str] internal_ip: The destination private IP address.
         :param pulumi.Input[_builtins.str] internal_port: The destination private port.Value range: 1 to 65535 or "any".
-        :param pulumi.Input[_builtins.str] ip_protocol: The protocol type. Valid values: TCP: Forwards packets of the TCP protocol. UDP: Forwards packets of the UDP protocol. Any: Forwards packets of all protocols.
+        :param pulumi.Input[_builtins.str] ip_protocol: The protocol type. Valid values: `any`, `tcp`, `udp`. UDP: Forwards packets of the UDP protocol. Any: Forwards packets of all protocols.
         :param pulumi.Input[_builtins.str] sag_id: The ID of the SAG instance.
-        :param pulumi.Input[_builtins.str] type: The DNAT type. Valid values: Intranet: DNAT of private IP addresses. Internet: DNAT of public IP addresses
+        :param pulumi.Input[_builtins.str] type: The DNAT type. Valid values: `Internet`, `Intranet`. Internet: DNAT of public IP addresses
         :param pulumi.Input[_builtins.str] external_ip: The external public IP address.when "type" is "Internet",automatically identify the external ip.
         """
         pulumi.set(__self__, "external_port", external_port)
@@ -86,7 +86,7 @@ class DnatEntryArgs:
     @pulumi.getter(name="ipProtocol")
     def ip_protocol(self) -> pulumi.Input[_builtins.str]:
         """
-        The protocol type. Valid values: TCP: Forwards packets of the TCP protocol. UDP: Forwards packets of the UDP protocol. Any: Forwards packets of all protocols.
+        The protocol type. Valid values: `any`, `tcp`, `udp`. UDP: Forwards packets of the UDP protocol. Any: Forwards packets of all protocols.
         """
         return pulumi.get(self, "ip_protocol")
 
@@ -110,7 +110,7 @@ class DnatEntryArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[_builtins.str]:
         """
-        The DNAT type. Valid values: Intranet: DNAT of private IP addresses. Internet: DNAT of public IP addresses
+        The DNAT type. Valid values: `Internet`, `Intranet`. Internet: DNAT of public IP addresses
         """
         return pulumi.get(self, "type")
 
@@ -148,9 +148,9 @@ class _DnatEntryState:
         :param pulumi.Input[_builtins.str] external_port: The public port.Value range: 1 to 65535 or "any".
         :param pulumi.Input[_builtins.str] internal_ip: The destination private IP address.
         :param pulumi.Input[_builtins.str] internal_port: The destination private port.Value range: 1 to 65535 or "any".
-        :param pulumi.Input[_builtins.str] ip_protocol: The protocol type. Valid values: TCP: Forwards packets of the TCP protocol. UDP: Forwards packets of the UDP protocol. Any: Forwards packets of all protocols.
+        :param pulumi.Input[_builtins.str] ip_protocol: The protocol type. Valid values: `any`, `tcp`, `udp`. UDP: Forwards packets of the UDP protocol. Any: Forwards packets of all protocols.
         :param pulumi.Input[_builtins.str] sag_id: The ID of the SAG instance.
-        :param pulumi.Input[_builtins.str] type: The DNAT type. Valid values: Intranet: DNAT of private IP addresses. Internet: DNAT of public IP addresses
+        :param pulumi.Input[_builtins.str] type: The DNAT type. Valid values: `Internet`, `Intranet`. Internet: DNAT of public IP addresses
         """
         if external_ip is not None:
             pulumi.set(__self__, "external_ip", external_ip)
@@ -219,7 +219,7 @@ class _DnatEntryState:
     @pulumi.getter(name="ipProtocol")
     def ip_protocol(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The protocol type. Valid values: TCP: Forwards packets of the TCP protocol. UDP: Forwards packets of the UDP protocol. Any: Forwards packets of all protocols.
+        The protocol type. Valid values: `any`, `tcp`, `udp`. UDP: Forwards packets of the UDP protocol. Any: Forwards packets of all protocols.
         """
         return pulumi.get(self, "ip_protocol")
 
@@ -243,7 +243,7 @@ class _DnatEntryState:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The DNAT type. Valid values: Intranet: DNAT of private IP addresses. Internet: DNAT of public IP addresses
+        The DNAT type. Valid values: `Internet`, `Intranet`. Internet: DNAT of public IP addresses
         """
         return pulumi.get(self, "type")
 
@@ -319,9 +319,9 @@ class DnatEntry(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] external_port: The public port.Value range: 1 to 65535 or "any".
         :param pulumi.Input[_builtins.str] internal_ip: The destination private IP address.
         :param pulumi.Input[_builtins.str] internal_port: The destination private port.Value range: 1 to 65535 or "any".
-        :param pulumi.Input[_builtins.str] ip_protocol: The protocol type. Valid values: TCP: Forwards packets of the TCP protocol. UDP: Forwards packets of the UDP protocol. Any: Forwards packets of all protocols.
+        :param pulumi.Input[_builtins.str] ip_protocol: The protocol type. Valid values: `any`, `tcp`, `udp`. UDP: Forwards packets of the UDP protocol. Any: Forwards packets of all protocols.
         :param pulumi.Input[_builtins.str] sag_id: The ID of the SAG instance.
-        :param pulumi.Input[_builtins.str] type: The DNAT type. Valid values: Intranet: DNAT of private IP addresses. Internet: DNAT of public IP addresses
+        :param pulumi.Input[_builtins.str] type: The DNAT type. Valid values: `Internet`, `Intranet`. Internet: DNAT of public IP addresses
         """
         ...
     @overload
@@ -450,9 +450,9 @@ class DnatEntry(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] external_port: The public port.Value range: 1 to 65535 or "any".
         :param pulumi.Input[_builtins.str] internal_ip: The destination private IP address.
         :param pulumi.Input[_builtins.str] internal_port: The destination private port.Value range: 1 to 65535 or "any".
-        :param pulumi.Input[_builtins.str] ip_protocol: The protocol type. Valid values: TCP: Forwards packets of the TCP protocol. UDP: Forwards packets of the UDP protocol. Any: Forwards packets of all protocols.
+        :param pulumi.Input[_builtins.str] ip_protocol: The protocol type. Valid values: `any`, `tcp`, `udp`. UDP: Forwards packets of the UDP protocol. Any: Forwards packets of all protocols.
         :param pulumi.Input[_builtins.str] sag_id: The ID of the SAG instance.
-        :param pulumi.Input[_builtins.str] type: The DNAT type. Valid values: Intranet: DNAT of private IP addresses. Internet: DNAT of public IP addresses
+        :param pulumi.Input[_builtins.str] type: The DNAT type. Valid values: `Internet`, `Intranet`. Internet: DNAT of public IP addresses
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -523,7 +523,7 @@ class DnatEntry(pulumi.CustomResource):
     @pulumi.getter(name="ipProtocol")
     def ip_protocol(self) -> pulumi.Output[_builtins.str]:
         """
-        The protocol type. Valid values: TCP: Forwards packets of the TCP protocol. UDP: Forwards packets of the UDP protocol. Any: Forwards packets of all protocols.
+        The protocol type. Valid values: `any`, `tcp`, `udp`. UDP: Forwards packets of the UDP protocol. Any: Forwards packets of all protocols.
         """
         return pulumi.get(self, "ip_protocol")
 
@@ -539,7 +539,7 @@ class DnatEntry(pulumi.CustomResource):
     @pulumi.getter
     def type(self) -> pulumi.Output[_builtins.str]:
         """
-        The DNAT type. Valid values: Intranet: DNAT of private IP addresses. Internet: DNAT of public IP addresses
+        The DNAT type. Valid values: `Internet`, `Intranet`. Internet: DNAT of public IP addresses
         """
         return pulumi.get(self, "type")
 

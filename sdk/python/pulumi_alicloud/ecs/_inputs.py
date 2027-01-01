@@ -23,6 +23,8 @@ __all__ = [
     'AutoSnapshotPolicyTargetTagArgsDict',
     'DedicatedHostNetworkAttributeArgs',
     'DedicatedHostNetworkAttributeArgsDict',
+    'DiagnosticReportTimeoutsArgs',
+    'DiagnosticReportTimeoutsArgsDict',
     'EcsInstanceSetDataDiskArgs',
     'EcsInstanceSetDataDiskArgsDict',
     'EcsInstanceSetExcludeInstanceFilterArgs',
@@ -35,10 +37,14 @@ __all__ = [
     'EcsLaunchTemplateImageOptionsArgsDict',
     'EcsLaunchTemplateNetworkInterfacesArgs',
     'EcsLaunchTemplateNetworkInterfacesArgsDict',
+    'EcsLaunchTemplateSecurityOptionsArgs',
+    'EcsLaunchTemplateSecurityOptionsArgsDict',
     'EcsLaunchTemplateSystemDiskArgs',
     'EcsLaunchTemplateSystemDiskArgsDict',
     'EcsPrefixListEntryArgs',
     'EcsPrefixListEntryArgsDict',
+    'ElasticityAssuranceRecurrenceRuleArgs',
+    'ElasticityAssuranceRecurrenceRuleArgsDict',
     'ImageDiskDeviceMappingArgs',
     'ImageDiskDeviceMappingArgsDict',
     'ImageFeaturesArgs',
@@ -63,8 +69,18 @@ __all__ = [
     'LaunchTemplateImageOptionsArgsDict',
     'LaunchTemplateNetworkInterfacesArgs',
     'LaunchTemplateNetworkInterfacesArgsDict',
+    'LaunchTemplateSecurityOptionsArgs',
+    'LaunchTemplateSecurityOptionsArgsDict',
     'LaunchTemplateSystemDiskArgs',
     'LaunchTemplateSystemDiskArgsDict',
+    'PlanMaintenanceWindowTagArgs',
+    'PlanMaintenanceWindowTagArgsDict',
+    'PlanMaintenanceWindowTimePeriodArgs',
+    'PlanMaintenanceWindowTimePeriodArgsDict',
+    'PlanMaintenanceWindowTimePeriodRangeListArgs',
+    'PlanMaintenanceWindowTimePeriodRangeListArgsDict',
+    'PlanMaintenanceWindowTimeoutsArgs',
+    'PlanMaintenanceWindowTimeoutsArgsDict',
     'ReservedInstanceOperationLockArgs',
     'ReservedInstanceOperationLockArgsDict',
     'SnapshotPolicyCopyEncryptionConfigurationArgs',
@@ -77,6 +93,8 @@ __all__ = [
     'GetDisksOperationLockArgsDict',
     'GetEcsDisksOperationLockArgs',
     'GetEcsDisksOperationLockArgsDict',
+    'GetPlanMaintenanceWindowsTimeoutsArgs',
+    'GetPlanMaintenanceWindowsTimeoutsArgsDict',
 ]
 
 class AutoProvisioningGroupLaunchTemplateConfigArgsDict(TypedDict):
@@ -286,11 +304,11 @@ class AutoSnapshotPolicyTargetTagArgs:
 class DedicatedHostNetworkAttributeArgsDict(TypedDict):
     slb_udp_timeout: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The timeout period for a UDP session between Server Load Balancer (SLB) and the dedicated host. Unit: seconds. Valid values: 15 to 310.
+    The timeout period for a UDP session between Server Load Balancer (SLB) and the dedicated host. Unit: seconds. Valid values: `15` to `310`.
     """
     udp_timeout: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The timeout period for a UDP session between a user and an Alibaba Cloud service on the dedicated host. Unit: seconds. Valid values: 15 to 310.
+    The timeout period for a UDP session between a user and an Alibaba Cloud service on the dedicated host. Unit: seconds. Valid values: `15` to `310`.
     """
 
 @pulumi.input_type
@@ -299,8 +317,8 @@ class DedicatedHostNetworkAttributeArgs:
                  slb_udp_timeout: pulumi.Input[Optional[_builtins.int]] = None,
                  udp_timeout: pulumi.Input[Optional[_builtins.int]] = None):
         """
-        :param pulumi.Input[_builtins.int] slb_udp_timeout: The timeout period for a UDP session between Server Load Balancer (SLB) and the dedicated host. Unit: seconds. Valid values: 15 to 310.
-        :param pulumi.Input[_builtins.int] udp_timeout: The timeout period for a UDP session between a user and an Alibaba Cloud service on the dedicated host. Unit: seconds. Valid values: 15 to 310.
+        :param pulumi.Input[_builtins.int] slb_udp_timeout: The timeout period for a UDP session between Server Load Balancer (SLB) and the dedicated host. Unit: seconds. Valid values: `15` to `310`.
+        :param pulumi.Input[_builtins.int] udp_timeout: The timeout period for a UDP session between a user and an Alibaba Cloud service on the dedicated host. Unit: seconds. Valid values: `15` to `310`.
         """
         if slb_udp_timeout is not None:
             pulumi.set(__self__, "slb_udp_timeout", slb_udp_timeout)
@@ -311,7 +329,7 @@ class DedicatedHostNetworkAttributeArgs:
     @pulumi.getter(name="slbUdpTimeout")
     def slb_udp_timeout(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The timeout period for a UDP session between Server Load Balancer (SLB) and the dedicated host. Unit: seconds. Valid values: 15 to 310.
+        The timeout period for a UDP session between Server Load Balancer (SLB) and the dedicated host. Unit: seconds. Valid values: `15` to `310`.
         """
         return pulumi.get(self, "slb_udp_timeout")
 
@@ -323,13 +341,82 @@ class DedicatedHostNetworkAttributeArgs:
     @pulumi.getter(name="udpTimeout")
     def udp_timeout(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The timeout period for a UDP session between a user and an Alibaba Cloud service on the dedicated host. Unit: seconds. Valid values: 15 to 310.
+        The timeout period for a UDP session between a user and an Alibaba Cloud service on the dedicated host. Unit: seconds. Valid values: `15` to `310`.
         """
         return pulumi.get(self, "udp_timeout")
 
     @udp_timeout.setter
     def udp_timeout(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "udp_timeout", value)
+
+
+class DiagnosticReportTimeoutsArgsDict(TypedDict):
+    create: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+    delete: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+    """
+    read: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+    """
+
+@pulumi.input_type
+class DiagnosticReportTimeoutsArgs:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional[_builtins.str]] = None,
+                 delete: pulumi.Input[Optional[_builtins.str]] = None,
+                 read: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param pulumi.Input[_builtins.str] read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if read is not None:
+            pulumi.set(__self__, "read", read)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "create", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @delete.setter
+    def delete(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "delete", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def read(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+        """
+        return pulumi.get(self, "read")
+
+    @read.setter
+    def read(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "read", value)
 
 
 class EcsInstanceSetDataDiskArgsDict(TypedDict):
@@ -347,7 +434,7 @@ class EcsInstanceSetDataDiskArgsDict(TypedDict):
     """
     disk_category: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The category of the disk. Valid values: `cloud_efficiency`, `cloud_ssd`, `cloud_essd`, `cloud`.
+    The category of the disk. Valid values: `cloud`, `cloud_auto`, `cloud_efficiency`, `cloud_essd`, `cloud_ssd`.
     """
     disk_description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -393,7 +480,7 @@ class EcsInstanceSetDataDiskArgs:
                - When `disk_category` is `cloud_essd`, Valid values: `20` to `32768`.
                - When `disk_category` is `cloud`, Valid values: `5` to `200`.
         :param pulumi.Input[_builtins.str] auto_snapshot_policy_id: The ID of the automatic snapshot policy applied to the system disk.
-        :param pulumi.Input[_builtins.str] disk_category: The category of the disk. Valid values: `cloud_efficiency`, `cloud_ssd`, `cloud_essd`, `cloud`.
+        :param pulumi.Input[_builtins.str] disk_category: The category of the disk. Valid values: `cloud`, `cloud_auto`, `cloud_efficiency`, `cloud_essd`, `cloud_ssd`.
         :param pulumi.Input[_builtins.str] disk_description: The description of the data disk.
         :param pulumi.Input[_builtins.str] disk_name: The name of the data disk.
         :param pulumi.Input[_builtins.bool] encrypted: Encrypted the data in this disk. Default value: `false`.
@@ -451,7 +538,7 @@ class EcsInstanceSetDataDiskArgs:
     @pulumi.getter(name="diskCategory")
     def disk_category(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The category of the disk. Valid values: `cloud_efficiency`, `cloud_ssd`, `cloud_essd`, `cloud`.
+        The category of the disk. Valid values: `cloud`, `cloud_auto`, `cloud_efficiency`, `cloud_essd`, `cloud_ssd`.
         """
         return pulumi.get(self, "disk_category")
 
@@ -934,13 +1021,21 @@ class EcsLaunchTemplateNetworkInterfacesArgsDict(TypedDict):
     """
     The ENI description.
     """
+    instance_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The type of the ENI. Valid values: `Primary`, `Secondary`. If omitted, the parameter is not sent and the server default `Secondary` applies. Ordinary refreshes read this value into state only when it is already managed; import restores the public remote value. When it is `Primary`, set `security_group_id` and `vswitch_id` for the ENI and do not set top-level `security_group_id`, `security_group_ids`, or `vswitch_id`.
+    """
     name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The ENI name.
     """
+    network_interface_traffic_mode: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The communication mode of the primary ENI. Valid values: `Standard`, `HighPerformance`. Applies only to the primary ENI. The provider sends this parameter only when it is configured. Ordinary refreshes read it into state only when it is already managed; import restores the public remote value, and removing it from the configuration clears it on the next update.
+    """
     primary_ip: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The primary private IP address of the ENI.
+    The primary private IP address of the ENI. When `instance_type` is `Primary`, this value conflicts with top-level `private_ip_address`.
     """
     security_group_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -956,15 +1051,19 @@ class EcsLaunchTemplateNetworkInterfacesArgs:
     def __init__(__self__, *,
                  delete_on_release: pulumi.Input[Optional[_builtins.bool]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
+                 instance_type: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 network_interface_traffic_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  primary_ip: pulumi.Input[Optional[_builtins.str]] = None,
                  security_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  vswitch_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.bool] delete_on_release: Specifies whether to release ENI N when the instance is released. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.str] description: The ENI description.
+        :param pulumi.Input[_builtins.str] instance_type: The type of the ENI. Valid values: `Primary`, `Secondary`. If omitted, the parameter is not sent and the server default `Secondary` applies. Ordinary refreshes read this value into state only when it is already managed; import restores the public remote value. When it is `Primary`, set `security_group_id` and `vswitch_id` for the ENI and do not set top-level `security_group_id`, `security_group_ids`, or `vswitch_id`.
         :param pulumi.Input[_builtins.str] name: The ENI name.
-        :param pulumi.Input[_builtins.str] primary_ip: The primary private IP address of the ENI.
+        :param pulumi.Input[_builtins.str] network_interface_traffic_mode: The communication mode of the primary ENI. Valid values: `Standard`, `HighPerformance`. Applies only to the primary ENI. The provider sends this parameter only when it is configured. Ordinary refreshes read it into state only when it is already managed; import restores the public remote value, and removing it from the configuration clears it on the next update.
+        :param pulumi.Input[_builtins.str] primary_ip: The primary private IP address of the ENI. When `instance_type` is `Primary`, this value conflicts with top-level `private_ip_address`.
         :param pulumi.Input[_builtins.str] security_group_id: The security group ID must be one in the same VPC.
         :param pulumi.Input[_builtins.str] vswitch_id: The VSwitch ID for ENI. The instance must be in the same zone of the same VPC network as the ENI, but they may belong to different VSwitches.
         """
@@ -972,8 +1071,12 @@ class EcsLaunchTemplateNetworkInterfacesArgs:
             pulumi.set(__self__, "delete_on_release", delete_on_release)
         if description is not None:
             pulumi.set(__self__, "description", description)
+        if instance_type is not None:
+            pulumi.set(__self__, "instance_type", instance_type)
         if name is not None:
             pulumi.set(__self__, "name", name)
+        if network_interface_traffic_mode is not None:
+            pulumi.set(__self__, "network_interface_traffic_mode", network_interface_traffic_mode)
         if primary_ip is not None:
             pulumi.set(__self__, "primary_ip", primary_ip)
         if security_group_id is not None:
@@ -1006,6 +1109,18 @@ class EcsLaunchTemplateNetworkInterfacesArgs:
         pulumi.set(self, "description", value)
 
     @_builtins.property
+    @pulumi.getter(name="instanceType")
+    def instance_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The type of the ENI. Valid values: `Primary`, `Secondary`. If omitted, the parameter is not sent and the server default `Secondary` applies. Ordinary refreshes read this value into state only when it is already managed; import restores the public remote value. When it is `Primary`, set `security_group_id` and `vswitch_id` for the ENI and do not set top-level `security_group_id`, `security_group_ids`, or `vswitch_id`.
+        """
+        return pulumi.get(self, "instance_type")
+
+    @instance_type.setter
+    def instance_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "instance_type", value)
+
+    @_builtins.property
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -1018,10 +1133,22 @@ class EcsLaunchTemplateNetworkInterfacesArgs:
         pulumi.set(self, "name", value)
 
     @_builtins.property
+    @pulumi.getter(name="networkInterfaceTrafficMode")
+    def network_interface_traffic_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The communication mode of the primary ENI. Valid values: `Standard`, `HighPerformance`. Applies only to the primary ENI. The provider sends this parameter only when it is configured. Ordinary refreshes read it into state only when it is already managed; import restores the public remote value, and removing it from the configuration clears it on the next update.
+        """
+        return pulumi.get(self, "network_interface_traffic_mode")
+
+    @network_interface_traffic_mode.setter
+    def network_interface_traffic_mode(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "network_interface_traffic_mode", value)
+
+    @_builtins.property
     @pulumi.getter(name="primaryIp")
     def primary_ip(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The primary private IP address of the ENI.
+        The primary private IP address of the ENI. When `instance_type` is `Primary`, this value conflicts with top-level `private_ip_address`.
         """
         return pulumi.get(self, "primary_ip")
 
@@ -1052,6 +1179,61 @@ class EcsLaunchTemplateNetworkInterfacesArgs:
     @vswitch_id.setter
     def vswitch_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "vswitch_id", value)
+
+
+class EcsLaunchTemplateSecurityOptionsArgsDict(TypedDict):
+    enable_secure_boot: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Specifies whether to enable UEFI Secure Boot. Valid values: `true`, `false`. Defaults to `false`. The instance type and region must support Secure Boot.
+
+    > **NOTE:** `enable_secure_boot` is create-only: `CreateLaunchTemplate` persists `SecurityOptions.EnableSecureBoot` for the initial version, but `CreateLaunchTemplateVersion` does not persist it, and `DescribeLaunchTemplateVersions` does not return it. Changing or removing `enable_secure_boot`, or changing any versioned argument while it is `true`, forces the launch template to be replaced so Secure Boot is preserved; while `enable_secure_boot` is `false` or unset, updates create a new version in place. When a versioned argument's new value is not yet known at plan time while `enable_secure_boot` stays `true`, a whole-template replacement lets `CreateLaunchTemplate` resolve the unknown value at apply time. Replacement is selected when another changed versioned argument is already fully known, when the unknown argument is non-nested and already has a known old value, or when any other `ForceNew` change already replaces the template. If none of these conditions applies, an unknown value that starts from an empty value or belongs to a nested block is rejected at plan time, including when only a sibling inside the same nested block has a known change (a nested block with any unknown value is treated as unknown). When the planned configuration disables or removes `enable_secure_boot`, the template is replaced and versioned arguments with unknown values remain plannable. A planned `security_options` block that is not yet fully known at plan time is rejected when the plan would otherwise be an in-place version update and the planned `enable_secure_boot` is `true` or not yet known (the block or `enable_secure_boot` itself is not yet known), because an update cannot persist `SecurityOptions.EnableSecureBoot`; when `enable_secure_boot` is `false` or unset and only other values are not yet known, the plan stays in place, and when another `ForceNew` change (or enabling `enable_secure_boot` itself) already turns the plan into a whole-template replacement, unknown `security_options` values are allowed and resolved by `CreateLaunchTemplate` at apply time. When the old state has `enable_secure_boot = true`, a known change to another versioned argument also forces replacement if the planned `security_options` block or its boolean value is unknown, because resolving the unknown value to either `true` or `false` requires replacement. Because the API does not return this value, read-back cannot detect out-of-band changes to it: when a later version exists (`latest_version_number` is greater than `1`), the provider reports `false` so the loss shows up as drift. Importing a template cannot restore this value; setting `enable_secure_boot` again after import forces the launch template to be replaced.
+    """
+    trusted_system_mode: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The trusted system mode. Valid values: `vTPM`. Supported for the `g7`, `c7`, `r7`, `g7t`, `c7t`, and `r7t` instance families; set this parameter when creating instances of these instance families. Ordinary refreshes read it back only when `security_options` is already managed; import restores the public remote value without restoring the unreadable `enable_secure_boot` value.
+    """
+
+@pulumi.input_type
+class EcsLaunchTemplateSecurityOptionsArgs:
+    def __init__(__self__, *,
+                 enable_secure_boot: pulumi.Input[Optional[_builtins.bool]] = None,
+                 trusted_system_mode: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] enable_secure_boot: Specifies whether to enable UEFI Secure Boot. Valid values: `true`, `false`. Defaults to `false`. The instance type and region must support Secure Boot.
+               
+               > **NOTE:** `enable_secure_boot` is create-only: `CreateLaunchTemplate` persists `SecurityOptions.EnableSecureBoot` for the initial version, but `CreateLaunchTemplateVersion` does not persist it, and `DescribeLaunchTemplateVersions` does not return it. Changing or removing `enable_secure_boot`, or changing any versioned argument while it is `true`, forces the launch template to be replaced so Secure Boot is preserved; while `enable_secure_boot` is `false` or unset, updates create a new version in place. When a versioned argument's new value is not yet known at plan time while `enable_secure_boot` stays `true`, a whole-template replacement lets `CreateLaunchTemplate` resolve the unknown value at apply time. Replacement is selected when another changed versioned argument is already fully known, when the unknown argument is non-nested and already has a known old value, or when any other `ForceNew` change already replaces the template. If none of these conditions applies, an unknown value that starts from an empty value or belongs to a nested block is rejected at plan time, including when only a sibling inside the same nested block has a known change (a nested block with any unknown value is treated as unknown). When the planned configuration disables or removes `enable_secure_boot`, the template is replaced and versioned arguments with unknown values remain plannable. A planned `security_options` block that is not yet fully known at plan time is rejected when the plan would otherwise be an in-place version update and the planned `enable_secure_boot` is `true` or not yet known (the block or `enable_secure_boot` itself is not yet known), because an update cannot persist `SecurityOptions.EnableSecureBoot`; when `enable_secure_boot` is `false` or unset and only other values are not yet known, the plan stays in place, and when another `ForceNew` change (or enabling `enable_secure_boot` itself) already turns the plan into a whole-template replacement, unknown `security_options` values are allowed and resolved by `CreateLaunchTemplate` at apply time. When the old state has `enable_secure_boot = true`, a known change to another versioned argument also forces replacement if the planned `security_options` block or its boolean value is unknown, because resolving the unknown value to either `true` or `false` requires replacement. Because the API does not return this value, read-back cannot detect out-of-band changes to it: when a later version exists (`latest_version_number` is greater than `1`), the provider reports `false` so the loss shows up as drift. Importing a template cannot restore this value; setting `enable_secure_boot` again after import forces the launch template to be replaced.
+        :param pulumi.Input[_builtins.str] trusted_system_mode: The trusted system mode. Valid values: `vTPM`. Supported for the `g7`, `c7`, `r7`, `g7t`, `c7t`, and `r7t` instance families; set this parameter when creating instances of these instance families. Ordinary refreshes read it back only when `security_options` is already managed; import restores the public remote value without restoring the unreadable `enable_secure_boot` value.
+        """
+        if enable_secure_boot is not None:
+            pulumi.set(__self__, "enable_secure_boot", enable_secure_boot)
+        if trusted_system_mode is not None:
+            pulumi.set(__self__, "trusted_system_mode", trusted_system_mode)
+
+    @_builtins.property
+    @pulumi.getter(name="enableSecureBoot")
+    def enable_secure_boot(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Specifies whether to enable UEFI Secure Boot. Valid values: `true`, `false`. Defaults to `false`. The instance type and region must support Secure Boot.
+
+        > **NOTE:** `enable_secure_boot` is create-only: `CreateLaunchTemplate` persists `SecurityOptions.EnableSecureBoot` for the initial version, but `CreateLaunchTemplateVersion` does not persist it, and `DescribeLaunchTemplateVersions` does not return it. Changing or removing `enable_secure_boot`, or changing any versioned argument while it is `true`, forces the launch template to be replaced so Secure Boot is preserved; while `enable_secure_boot` is `false` or unset, updates create a new version in place. When a versioned argument's new value is not yet known at plan time while `enable_secure_boot` stays `true`, a whole-template replacement lets `CreateLaunchTemplate` resolve the unknown value at apply time. Replacement is selected when another changed versioned argument is already fully known, when the unknown argument is non-nested and already has a known old value, or when any other `ForceNew` change already replaces the template. If none of these conditions applies, an unknown value that starts from an empty value or belongs to a nested block is rejected at plan time, including when only a sibling inside the same nested block has a known change (a nested block with any unknown value is treated as unknown). When the planned configuration disables or removes `enable_secure_boot`, the template is replaced and versioned arguments with unknown values remain plannable. A planned `security_options` block that is not yet fully known at plan time is rejected when the plan would otherwise be an in-place version update and the planned `enable_secure_boot` is `true` or not yet known (the block or `enable_secure_boot` itself is not yet known), because an update cannot persist `SecurityOptions.EnableSecureBoot`; when `enable_secure_boot` is `false` or unset and only other values are not yet known, the plan stays in place, and when another `ForceNew` change (or enabling `enable_secure_boot` itself) already turns the plan into a whole-template replacement, unknown `security_options` values are allowed and resolved by `CreateLaunchTemplate` at apply time. When the old state has `enable_secure_boot = true`, a known change to another versioned argument also forces replacement if the planned `security_options` block or its boolean value is unknown, because resolving the unknown value to either `true` or `false` requires replacement. Because the API does not return this value, read-back cannot detect out-of-band changes to it: when a later version exists (`latest_version_number` is greater than `1`), the provider reports `false` so the loss shows up as drift. Importing a template cannot restore this value; setting `enable_secure_boot` again after import forces the launch template to be replaced.
+        """
+        return pulumi.get(self, "enable_secure_boot")
+
+    @enable_secure_boot.setter
+    def enable_secure_boot(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enable_secure_boot", value)
+
+    @_builtins.property
+    @pulumi.getter(name="trustedSystemMode")
+    def trusted_system_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The trusted system mode. Valid values: `vTPM`. Supported for the `g7`, `c7`, `r7`, `g7t`, `c7t`, and `r7t` instance families; set this parameter when creating instances of these instance families. Ordinary refreshes read it back only when `security_options` is already managed; import restores the public remote value without restoring the unreadable `enable_secure_boot` value.
+        """
+        return pulumi.get(self, "trusted_system_mode")
+
+    @trusted_system_mode.setter
+    def trusted_system_mode(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "trusted_system_mode", value)
 
 
 class EcsLaunchTemplateSystemDiskArgsDict(TypedDict):
@@ -1310,6 +1492,104 @@ class EcsPrefixListEntryArgs:
         pulumi.set(self, "description", value)
 
 
+class ElasticityAssuranceRecurrenceRuleArgsDict(TypedDict):
+    end_hour: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The time when the time-division elasticity assurance ends. The value must be on the hour. Valid values: `0-24`. **NOTE:** You must specify both `start_hour` and `end_hour`, and the difference between them must be at least `4` hours.
+    """
+    recurrence_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The policy type of the recurrence rule. Valid values: `Daily`, `Weekly`, `Monthly`. **NOTE:** You must specify both `recurrence_type` and `recurrence_value`.
+    """
+    recurrence_value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The value on which the recurrence rule is executed.
+    - When `recurrence_type` is set to `Daily`, only one value can be specified. Valid values: `1-31`. The value indicates the interval in days at which the rule is executed.
+    - When `recurrence_type` is set to `Weekly`, multiple values can be specified and must be separated by commas (`,`). Valid values: `0`, `1`, `2`, `3`, `4`, `5`, `6`, which indicate Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, and Saturday in sequence. For example, `1,2` indicates that the rule is executed on Monday and Tuesday.
+    - When `recurrence_type` is set to `Monthly`, the format is `A-B`. Valid values of A and B: `1-31`, and B must be greater than or equal to A. For example, `1-5` indicates that the rule is executed from the 1st to the 5th day of each month. **NOTE:** You must specify both `recurrence_type` and `recurrence_value`.
+    """
+    start_hour: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The time when the time-division elasticity assurance takes effect. The value must be on the hour. Valid values: `0-24`. **NOTE:** You must specify both `start_hour` and `end_hour`, and the difference between them must be at least `4` hours.
+    """
+
+@pulumi.input_type
+class ElasticityAssuranceRecurrenceRuleArgs:
+    def __init__(__self__, *,
+                 end_hour: pulumi.Input[Optional[_builtins.int]] = None,
+                 recurrence_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 recurrence_value: pulumi.Input[Optional[_builtins.str]] = None,
+                 start_hour: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[_builtins.int] end_hour: The time when the time-division elasticity assurance ends. The value must be on the hour. Valid values: `0-24`. **NOTE:** You must specify both `start_hour` and `end_hour`, and the difference between them must be at least `4` hours.
+        :param pulumi.Input[_builtins.str] recurrence_type: The policy type of the recurrence rule. Valid values: `Daily`, `Weekly`, `Monthly`. **NOTE:** You must specify both `recurrence_type` and `recurrence_value`.
+        :param pulumi.Input[_builtins.str] recurrence_value: The value on which the recurrence rule is executed.
+               - When `recurrence_type` is set to `Daily`, only one value can be specified. Valid values: `1-31`. The value indicates the interval in days at which the rule is executed.
+               - When `recurrence_type` is set to `Weekly`, multiple values can be specified and must be separated by commas (`,`). Valid values: `0`, `1`, `2`, `3`, `4`, `5`, `6`, which indicate Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, and Saturday in sequence. For example, `1,2` indicates that the rule is executed on Monday and Tuesday.
+               - When `recurrence_type` is set to `Monthly`, the format is `A-B`. Valid values of A and B: `1-31`, and B must be greater than or equal to A. For example, `1-5` indicates that the rule is executed from the 1st to the 5th day of each month. **NOTE:** You must specify both `recurrence_type` and `recurrence_value`.
+        :param pulumi.Input[_builtins.int] start_hour: The time when the time-division elasticity assurance takes effect. The value must be on the hour. Valid values: `0-24`. **NOTE:** You must specify both `start_hour` and `end_hour`, and the difference between them must be at least `4` hours.
+        """
+        if end_hour is not None:
+            pulumi.set(__self__, "end_hour", end_hour)
+        if recurrence_type is not None:
+            pulumi.set(__self__, "recurrence_type", recurrence_type)
+        if recurrence_value is not None:
+            pulumi.set(__self__, "recurrence_value", recurrence_value)
+        if start_hour is not None:
+            pulumi.set(__self__, "start_hour", start_hour)
+
+    @_builtins.property
+    @pulumi.getter(name="endHour")
+    def end_hour(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The time when the time-division elasticity assurance ends. The value must be on the hour. Valid values: `0-24`. **NOTE:** You must specify both `start_hour` and `end_hour`, and the difference between them must be at least `4` hours.
+        """
+        return pulumi.get(self, "end_hour")
+
+    @end_hour.setter
+    def end_hour(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "end_hour", value)
+
+    @_builtins.property
+    @pulumi.getter(name="recurrenceType")
+    def recurrence_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The policy type of the recurrence rule. Valid values: `Daily`, `Weekly`, `Monthly`. **NOTE:** You must specify both `recurrence_type` and `recurrence_value`.
+        """
+        return pulumi.get(self, "recurrence_type")
+
+    @recurrence_type.setter
+    def recurrence_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "recurrence_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="recurrenceValue")
+    def recurrence_value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The value on which the recurrence rule is executed.
+        - When `recurrence_type` is set to `Daily`, only one value can be specified. Valid values: `1-31`. The value indicates the interval in days at which the rule is executed.
+        - When `recurrence_type` is set to `Weekly`, multiple values can be specified and must be separated by commas (`,`). Valid values: `0`, `1`, `2`, `3`, `4`, `5`, `6`, which indicate Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, and Saturday in sequence. For example, `1,2` indicates that the rule is executed on Monday and Tuesday.
+        - When `recurrence_type` is set to `Monthly`, the format is `A-B`. Valid values of A and B: `1-31`, and B must be greater than or equal to A. For example, `1-5` indicates that the rule is executed from the 1st to the 5th day of each month. **NOTE:** You must specify both `recurrence_type` and `recurrence_value`.
+        """
+        return pulumi.get(self, "recurrence_value")
+
+    @recurrence_value.setter
+    def recurrence_value(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "recurrence_value", value)
+
+    @_builtins.property
+    @pulumi.getter(name="startHour")
+    def start_hour(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The time when the time-division elasticity assurance takes effect. The value must be on the hour. Valid values: `0-24`. **NOTE:** You must specify both `start_hour` and `end_hour`, and the difference between them must be at least `4` hours.
+        """
+        return pulumi.get(self, "start_hour")
+
+    @start_hour.setter
+    def start_hour(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "start_hour", value)
+
+
 class ImageDiskDeviceMappingArgsDict(TypedDict):
     device: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -1325,30 +1605,30 @@ class ImageDiskDeviceMappingArgsDict(TypedDict):
     """
     format: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Image format.
+    (String) Image format.
     """
     import_oss_bucket: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Import the bucket of the OSS to which the image belongs.
+    (String) Import the bucket of the OSS to which the image belongs.
     """
     import_oss_object: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Import the object of the OSS to which the image file belongs.
+    (String) Import the object of the OSS to which the image file belongs.
     """
     progress: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Copy the progress of the task.
+    (String) Copy the progress of the task.
     """
     remain_time: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    For an image being replicated, return the remaining time of the replication task, in seconds.
+    (Int) For an image being replicated, return the remaining time of the replication task, in seconds.
     """
     size: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The size of disk N in the custom image. Unit: GiB. The valid values and default value of DiskDeviceMapping.N.Size vary based on the value of DiskDeviceMapping.N.SnapshotId.
     - If no corresponding snapshot IDs are specified in the value of DiskDeviceMapping.N.SnapshotId, DiskDeviceMapping.N.Size has the following valid values and default values:
-    *   For basic disks, the valid values range from 5 to 2000, and the default value is 5.
-    *   For other disks, the valid values range from 20 to 32768, and the default value is 20.
+    * For basic disks, the valid values range from 5 to 2000, and the default value is 5.
+    * For other disks, the valid values range from 20 to 32768, and the default value is 20.
     - If a corresponding snapshot ID is specified in the value of DiskDeviceMapping.N.SnapshotId, the value of DiskDeviceMapping.N.Size must be greater than or equal to the size of the specified snapshot. The default value of DiskDeviceMapping.N.Size is the size of the specified snapshot.
     """
     snapshot_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
@@ -1375,15 +1655,15 @@ class ImageDiskDeviceMappingArgs:
         :param pulumi.Input[_builtins.str] disk_type: The type of disk N in the custom image. You can specify this parameter to create the system disk of the custom image from a data disk snapshot. If you do not specify this parameter, the disk type is determined by the corresponding snapshot. Valid values:
                - system: system disk. You can specify only one snapshot to use to create the system disk in the custom image.
                - data: data disk. You can specify up to 16 snapshots to use to create data disks in the custom image.
-        :param pulumi.Input[_builtins.str] format: Image format.
-        :param pulumi.Input[_builtins.str] import_oss_bucket: Import the bucket of the OSS to which the image belongs.
-        :param pulumi.Input[_builtins.str] import_oss_object: Import the object of the OSS to which the image file belongs.
-        :param pulumi.Input[_builtins.str] progress: Copy the progress of the task.
-        :param pulumi.Input[_builtins.int] remain_time: For an image being replicated, return the remaining time of the replication task, in seconds.
+        :param pulumi.Input[_builtins.str] format: (String) Image format.
+        :param pulumi.Input[_builtins.str] import_oss_bucket: (String) Import the bucket of the OSS to which the image belongs.
+        :param pulumi.Input[_builtins.str] import_oss_object: (String) Import the object of the OSS to which the image file belongs.
+        :param pulumi.Input[_builtins.str] progress: (String) Copy the progress of the task.
+        :param pulumi.Input[_builtins.int] remain_time: (Int) For an image being replicated, return the remaining time of the replication task, in seconds.
         :param pulumi.Input[_builtins.int] size: The size of disk N in the custom image. Unit: GiB. The valid values and default value of DiskDeviceMapping.N.Size vary based on the value of DiskDeviceMapping.N.SnapshotId.
                - If no corresponding snapshot IDs are specified in the value of DiskDeviceMapping.N.SnapshotId, DiskDeviceMapping.N.Size has the following valid values and default values:
-               *   For basic disks, the valid values range from 5 to 2000, and the default value is 5.
-               *   For other disks, the valid values range from 20 to 32768, and the default value is 20.
+               * For basic disks, the valid values range from 5 to 2000, and the default value is 5.
+               * For other disks, the valid values range from 20 to 32768, and the default value is 20.
                - If a corresponding snapshot ID is specified in the value of DiskDeviceMapping.N.SnapshotId, the value of DiskDeviceMapping.N.Size must be greater than or equal to the size of the specified snapshot. The default value of DiskDeviceMapping.N.Size is the size of the specified snapshot.
         :param pulumi.Input[_builtins.str] snapshot_id: The ID of snapshot N to use to create the custom image. .
         """
@@ -1438,7 +1718,7 @@ class ImageDiskDeviceMappingArgs:
     @pulumi.getter
     def format(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Image format.
+        (String) Image format.
         """
         return pulumi.get(self, "format")
 
@@ -1450,7 +1730,7 @@ class ImageDiskDeviceMappingArgs:
     @pulumi.getter(name="importOssBucket")
     def import_oss_bucket(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Import the bucket of the OSS to which the image belongs.
+        (String) Import the bucket of the OSS to which the image belongs.
         """
         return pulumi.get(self, "import_oss_bucket")
 
@@ -1462,7 +1742,7 @@ class ImageDiskDeviceMappingArgs:
     @pulumi.getter(name="importOssObject")
     def import_oss_object(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Import the object of the OSS to which the image file belongs.
+        (String) Import the object of the OSS to which the image file belongs.
         """
         return pulumi.get(self, "import_oss_object")
 
@@ -1474,7 +1754,7 @@ class ImageDiskDeviceMappingArgs:
     @pulumi.getter
     def progress(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Copy the progress of the task.
+        (String) Copy the progress of the task.
         """
         return pulumi.get(self, "progress")
 
@@ -1486,7 +1766,7 @@ class ImageDiskDeviceMappingArgs:
     @pulumi.getter(name="remainTime")
     def remain_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        For an image being replicated, return the remaining time of the replication task, in seconds.
+        (Int) For an image being replicated, return the remaining time of the replication task, in seconds.
         """
         return pulumi.get(self, "remain_time")
 
@@ -1500,8 +1780,8 @@ class ImageDiskDeviceMappingArgs:
         """
         The size of disk N in the custom image. Unit: GiB. The valid values and default value of DiskDeviceMapping.N.Size vary based on the value of DiskDeviceMapping.N.SnapshotId.
         - If no corresponding snapshot IDs are specified in the value of DiskDeviceMapping.N.SnapshotId, DiskDeviceMapping.N.Size has the following valid values and default values:
-        *   For basic disks, the valid values range from 5 to 2000, and the default value is 5.
-        *   For other disks, the valid values range from 20 to 32768, and the default value is 20.
+        * For basic disks, the valid values range from 5 to 2000, and the default value is 5.
+        * For other disks, the valid values range from 20 to 32768, and the default value is 20.
         - If a corresponding snapshot ID is specified in the value of DiskDeviceMapping.N.SnapshotId, the value of DiskDeviceMapping.N.Size must be greater than or equal to the size of the specified snapshot. The default value of DiskDeviceMapping.N.Size is the size of the specified snapshot.
         """
         return pulumi.get(self, "size")
@@ -1811,11 +2091,11 @@ class InstanceDataDiskArgsDict(TypedDict):
     """
     category: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The category of the disk. Default value: `cloud_efficiency`. Valid values:
+    The category of the disk. Defaults to `cloud_efficiency`. Valid values:
     """
     delete_with_instance: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Delete this data disk when the instance is destroyed. It only works on cloud, cloud_efficiency, cloud_essd, cloud_ssd disk. If the category of this data disk was ephemeral_ssd, please don't set this param. Default value: `true`.
+    Delete this data disk when the instance is destroyed. It only works on cloud, `cloud_efficiency`, `cloud_essd`, `cloud_ssd` disk. If the category of this data disk was `ephemeral_ssd`, please don't set this param. Default value: `true`.
     """
     description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -1880,8 +2160,8 @@ class InstanceDataDiskArgs:
                - ephemeral_ssd: [5, 800]
         :param pulumi.Input[_builtins.str] auto_snapshot_policy_id: The ID of the automatic snapshot policy applied to the system disk.
         :param pulumi.Input[_builtins.bool] bursting_enabled: Specifies whether to enable the performance burst feature for the system disk. Valid values:
-        :param pulumi.Input[_builtins.str] category: The category of the disk. Default value: `cloud_efficiency`. Valid values:
-        :param pulumi.Input[_builtins.bool] delete_with_instance: Delete this data disk when the instance is destroyed. It only works on cloud, cloud_efficiency, cloud_essd, cloud_ssd disk. If the category of this data disk was ephemeral_ssd, please don't set this param. Default value: `true`.
+        :param pulumi.Input[_builtins.str] category: The category of the disk. Defaults to `cloud_efficiency`. Valid values:
+        :param pulumi.Input[_builtins.bool] delete_with_instance: Delete this data disk when the instance is destroyed. It only works on cloud, `cloud_efficiency`, `cloud_essd`, `cloud_ssd` disk. If the category of this data disk was `ephemeral_ssd`, please don't set this param. Default value: `true`.
         :param pulumi.Input[_builtins.str] description: The description of the data disk.
         :param pulumi.Input[_builtins.str] device: The mount point of the data disk.
         :param pulumi.Input[_builtins.bool] encrypted: Encrypted the data in this disk. Default value: `false`.
@@ -1967,7 +2247,7 @@ class InstanceDataDiskArgs:
     @pulumi.getter
     def category(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The category of the disk. Default value: `cloud_efficiency`. Valid values:
+        The category of the disk. Defaults to `cloud_efficiency`. Valid values:
         """
         return pulumi.get(self, "category")
 
@@ -1979,7 +2259,7 @@ class InstanceDataDiskArgs:
     @pulumi.getter(name="deleteWithInstance")
     def delete_with_instance(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Delete this data disk when the instance is destroyed. It only works on cloud, cloud_efficiency, cloud_essd, cloud_ssd disk. If the category of this data disk was ephemeral_ssd, please don't set this param. Default value: `true`.
+        Delete this data disk when the instance is destroyed. It only works on cloud, `cloud_efficiency`, `cloud_essd`, `cloud_ssd` disk. If the category of this data disk was `ephemeral_ssd`, please don't set this param. Default value: `true`.
         """
         return pulumi.get(self, "delete_with_instance")
 
@@ -2325,50 +2605,43 @@ class InstanceNetworkInterfacesArgs:
 class LaunchTemplateDataDiskArgsDict(TypedDict):
     category: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The category of the disk:
-    - cloud: Basic cloud disk.
-    - cloud_efficiency: Ultra cloud disk.
-    - cloud_ssd: SSD cloud Disks.
-    - ephemeral_ssd: local SSD Disks
-    - cloud_essd: ESSD cloud Disks.
-
-    Default to `cloud_efficiency`.
+    The category of the disk.
     """
     delete_with_instance: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Delete this data disk when the instance is destroyed. It only works on cloud, cloud_efficiency, cloud_ssd and cloud_essd disk. If the category of this data disk was ephemeral_ssd, please don't set this param.
-
-    Default to true
+    Delete this data disk when the instance is destroyed. Default to `true`.
     """
     description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The description of the data disk.
     """
     device: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The mount point of the data disk.
+    """
     encrypted: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Encrypted the data in this disk.
-
-    Default to false
+    Encrypted the data in this disk. Default to `false`.
     """
     kms_key_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The ID of the KMS key used for the data disk.
+    """
     name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The name of the data disk.
     """
     performance_level: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The performance level of the ESSD used as the data disk.
+    """
     size: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The size of the data disk.
-    - cloud：[5, 2000]
-    - cloud_efficiency：[20, 32768]
-    - cloud_ssd：[20, 32768]
-    - cloud_essd：[20, 32768]
-    - ephemeral_ssd: [5, 800]
     """
     snapshot_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The snapshot ID used to initialize the data disk. If the size specified by snapshot is greater that the size of the disk, use the size specified by snapshot as the size of the data disk.
+    The snapshot ID used to initialize the data disk.
     """
 
 @pulumi.input_type
@@ -2385,29 +2658,16 @@ class LaunchTemplateDataDiskArgs:
                  size: pulumi.Input[Optional[_builtins.int]] = None,
                  snapshot_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] category: The category of the disk:
-               - cloud: Basic cloud disk.
-               - cloud_efficiency: Ultra cloud disk.
-               - cloud_ssd: SSD cloud Disks.
-               - ephemeral_ssd: local SSD Disks
-               - cloud_essd: ESSD cloud Disks.
-               
-               Default to `cloud_efficiency`.
-        :param pulumi.Input[_builtins.bool] delete_with_instance: Delete this data disk when the instance is destroyed. It only works on cloud, cloud_efficiency, cloud_ssd and cloud_essd disk. If the category of this data disk was ephemeral_ssd, please don't set this param.
-               
-               Default to true
+        :param pulumi.Input[_builtins.str] category: The category of the disk.
+        :param pulumi.Input[_builtins.bool] delete_with_instance: Delete this data disk when the instance is destroyed. Default to `true`.
         :param pulumi.Input[_builtins.str] description: The description of the data disk.
-        :param pulumi.Input[_builtins.bool] encrypted: Encrypted the data in this disk.
-               
-               Default to false
+        :param pulumi.Input[_builtins.str] device: The mount point of the data disk.
+        :param pulumi.Input[_builtins.bool] encrypted: Encrypted the data in this disk. Default to `false`.
+        :param pulumi.Input[_builtins.str] kms_key_id: The ID of the KMS key used for the data disk.
         :param pulumi.Input[_builtins.str] name: The name of the data disk.
+        :param pulumi.Input[_builtins.str] performance_level: The performance level of the ESSD used as the data disk.
         :param pulumi.Input[_builtins.int] size: The size of the data disk.
-               - cloud：[5, 2000]
-               - cloud_efficiency：[20, 32768]
-               - cloud_ssd：[20, 32768]
-               - cloud_essd：[20, 32768]
-               - ephemeral_ssd: [5, 800]
-        :param pulumi.Input[_builtins.str] snapshot_id: The snapshot ID used to initialize the data disk. If the size specified by snapshot is greater that the size of the disk, use the size specified by snapshot as the size of the data disk.
+        :param pulumi.Input[_builtins.str] snapshot_id: The snapshot ID used to initialize the data disk.
         """
         if category is not None:
             pulumi.set(__self__, "category", category)
@@ -2434,14 +2694,7 @@ class LaunchTemplateDataDiskArgs:
     @pulumi.getter
     def category(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The category of the disk:
-        - cloud: Basic cloud disk.
-        - cloud_efficiency: Ultra cloud disk.
-        - cloud_ssd: SSD cloud Disks.
-        - ephemeral_ssd: local SSD Disks
-        - cloud_essd: ESSD cloud Disks.
-
-        Default to `cloud_efficiency`.
+        The category of the disk.
         """
         return pulumi.get(self, "category")
 
@@ -2453,9 +2706,7 @@ class LaunchTemplateDataDiskArgs:
     @pulumi.getter(name="deleteWithInstance")
     def delete_with_instance(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Delete this data disk when the instance is destroyed. It only works on cloud, cloud_efficiency, cloud_ssd and cloud_essd disk. If the category of this data disk was ephemeral_ssd, please don't set this param.
-
-        Default to true
+        Delete this data disk when the instance is destroyed. Default to `true`.
         """
         return pulumi.get(self, "delete_with_instance")
 
@@ -2478,6 +2729,9 @@ class LaunchTemplateDataDiskArgs:
     @_builtins.property
     @pulumi.getter
     def device(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The mount point of the data disk.
+        """
         return pulumi.get(self, "device")
 
     @device.setter
@@ -2488,9 +2742,7 @@ class LaunchTemplateDataDiskArgs:
     @pulumi.getter
     def encrypted(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Encrypted the data in this disk.
-
-        Default to false
+        Encrypted the data in this disk. Default to `false`.
         """
         return pulumi.get(self, "encrypted")
 
@@ -2501,6 +2753,9 @@ class LaunchTemplateDataDiskArgs:
     @_builtins.property
     @pulumi.getter(name="kmsKeyId")
     def kms_key_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the KMS key used for the data disk.
+        """
         return pulumi.get(self, "kms_key_id")
 
     @kms_key_id.setter
@@ -2522,6 +2777,9 @@ class LaunchTemplateDataDiskArgs:
     @_builtins.property
     @pulumi.getter(name="performanceLevel")
     def performance_level(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The performance level of the ESSD used as the data disk.
+        """
         return pulumi.get(self, "performance_level")
 
     @performance_level.setter
@@ -2533,11 +2791,6 @@ class LaunchTemplateDataDiskArgs:
     def size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The size of the data disk.
-        - cloud：[5, 2000]
-        - cloud_efficiency：[20, 32768]
-        - cloud_ssd：[20, 32768]
-        - cloud_essd：[20, 32768]
-        - ephemeral_ssd: [5, 800]
         """
         return pulumi.get(self, "size")
 
@@ -2549,7 +2802,7 @@ class LaunchTemplateDataDiskArgs:
     @pulumi.getter(name="snapshotId")
     def snapshot_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The snapshot ID used to initialize the data disk. If the size specified by snapshot is greater that the size of the disk, use the size specified by snapshot as the size of the data disk.
+        The snapshot ID used to initialize the data disk.
         """
         return pulumi.get(self, "snapshot_id")
 
@@ -2560,17 +2813,26 @@ class LaunchTemplateDataDiskArgs:
 
 class LaunchTemplateImageOptionsArgsDict(TypedDict):
     login_as_non_root: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether the instance that uses the image supports logons of the ecs-user user.
+    """
 
 @pulumi.input_type
 class LaunchTemplateImageOptionsArgs:
     def __init__(__self__, *,
                  login_as_non_root: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] login_as_non_root: Whether the instance that uses the image supports logons of the ecs-user user.
+        """
         if login_as_non_root is not None:
             pulumi.set(__self__, "login_as_non_root", login_as_non_root)
 
     @_builtins.property
     @pulumi.getter(name="loginAsNonRoot")
     def login_as_non_root(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether the instance that uses the image supports logons of the ecs-user user.
+        """
         return pulumi.get(self, "login_as_non_root")
 
     @login_as_non_root.setter
@@ -2580,17 +2842,28 @@ class LaunchTemplateImageOptionsArgs:
 
 class LaunchTemplateNetworkInterfacesArgsDict(TypedDict):
     delete_on_release: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether to release the ENI when the instance is released.
+    """
     description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The ENI description.
+    """
+    instance_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The type of the ENI. Valid values: `Primary`, `Secondary`. If omitted, the parameter is not sent and the server default `Secondary` applies. Ordinary refreshes read this value into state only when it is already managed; import restores the public remote value. When it is `Primary`, set `security_group_id` and `vswitch_id` for the ENI and do not set top-level `security_group_id`, `security_group_ids`, or `vswitch_id`.
     """
     name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     ENI name.
     """
+    network_interface_traffic_mode: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The communication mode of the primary ENI. Valid values: `Standard`, `HighPerformance`. Applies only to the primary ENI. The provider sends this parameter only when it is configured. Ordinary refreshes read it into state only when it is already managed; import restores the public remote value, and removing it from the configuration clears it on the next update.
+    """
     primary_ip: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The primary private IP address of the ENI.
+    The primary private IP address of the ENI. When `instance_type` is `Primary`, this value conflicts with top-level `private_ip_address`.
     """
     security_group_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -2606,14 +2879,19 @@ class LaunchTemplateNetworkInterfacesArgs:
     def __init__(__self__, *,
                  delete_on_release: pulumi.Input[Optional[_builtins.bool]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
+                 instance_type: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 network_interface_traffic_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  primary_ip: pulumi.Input[Optional[_builtins.str]] = None,
                  security_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  vswitch_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
+        :param pulumi.Input[_builtins.bool] delete_on_release: Whether to release the ENI when the instance is released.
         :param pulumi.Input[_builtins.str] description: The ENI description.
+        :param pulumi.Input[_builtins.str] instance_type: The type of the ENI. Valid values: `Primary`, `Secondary`. If omitted, the parameter is not sent and the server default `Secondary` applies. Ordinary refreshes read this value into state only when it is already managed; import restores the public remote value. When it is `Primary`, set `security_group_id` and `vswitch_id` for the ENI and do not set top-level `security_group_id`, `security_group_ids`, or `vswitch_id`.
         :param pulumi.Input[_builtins.str] name: ENI name.
-        :param pulumi.Input[_builtins.str] primary_ip: The primary private IP address of the ENI.
+        :param pulumi.Input[_builtins.str] network_interface_traffic_mode: The communication mode of the primary ENI. Valid values: `Standard`, `HighPerformance`. Applies only to the primary ENI. The provider sends this parameter only when it is configured. Ordinary refreshes read it into state only when it is already managed; import restores the public remote value, and removing it from the configuration clears it on the next update.
+        :param pulumi.Input[_builtins.str] primary_ip: The primary private IP address of the ENI. When `instance_type` is `Primary`, this value conflicts with top-level `private_ip_address`.
         :param pulumi.Input[_builtins.str] security_group_id: The security group ID must be one in the same VPC.
         :param pulumi.Input[_builtins.str] vswitch_id: The VSwitch ID for ENI. The instance must be in the same zone of the same VPC network as the ENI, but they may belong to different VSwitches.
         """
@@ -2621,8 +2899,12 @@ class LaunchTemplateNetworkInterfacesArgs:
             pulumi.set(__self__, "delete_on_release", delete_on_release)
         if description is not None:
             pulumi.set(__self__, "description", description)
+        if instance_type is not None:
+            pulumi.set(__self__, "instance_type", instance_type)
         if name is not None:
             pulumi.set(__self__, "name", name)
+        if network_interface_traffic_mode is not None:
+            pulumi.set(__self__, "network_interface_traffic_mode", network_interface_traffic_mode)
         if primary_ip is not None:
             pulumi.set(__self__, "primary_ip", primary_ip)
         if security_group_id is not None:
@@ -2633,6 +2915,9 @@ class LaunchTemplateNetworkInterfacesArgs:
     @_builtins.property
     @pulumi.getter(name="deleteOnRelease")
     def delete_on_release(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to release the ENI when the instance is released.
+        """
         return pulumi.get(self, "delete_on_release")
 
     @delete_on_release.setter
@@ -2652,6 +2937,18 @@ class LaunchTemplateNetworkInterfacesArgs:
         pulumi.set(self, "description", value)
 
     @_builtins.property
+    @pulumi.getter(name="instanceType")
+    def instance_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The type of the ENI. Valid values: `Primary`, `Secondary`. If omitted, the parameter is not sent and the server default `Secondary` applies. Ordinary refreshes read this value into state only when it is already managed; import restores the public remote value. When it is `Primary`, set `security_group_id` and `vswitch_id` for the ENI and do not set top-level `security_group_id`, `security_group_ids`, or `vswitch_id`.
+        """
+        return pulumi.get(self, "instance_type")
+
+    @instance_type.setter
+    def instance_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "instance_type", value)
+
+    @_builtins.property
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -2664,10 +2961,22 @@ class LaunchTemplateNetworkInterfacesArgs:
         pulumi.set(self, "name", value)
 
     @_builtins.property
+    @pulumi.getter(name="networkInterfaceTrafficMode")
+    def network_interface_traffic_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The communication mode of the primary ENI. Valid values: `Standard`, `HighPerformance`. Applies only to the primary ENI. The provider sends this parameter only when it is configured. Ordinary refreshes read it into state only when it is already managed; import restores the public remote value, and removing it from the configuration clears it on the next update.
+        """
+        return pulumi.get(self, "network_interface_traffic_mode")
+
+    @network_interface_traffic_mode.setter
+    def network_interface_traffic_mode(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "network_interface_traffic_mode", value)
+
+    @_builtins.property
     @pulumi.getter(name="primaryIp")
     def primary_ip(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The primary private IP address of the ENI.
+        The primary private IP address of the ENI. When `instance_type` is `Primary`, this value conflicts with top-level `private_ip_address`.
         """
         return pulumi.get(self, "primary_ip")
 
@@ -2700,49 +3009,97 @@ class LaunchTemplateNetworkInterfacesArgs:
         pulumi.set(self, "vswitch_id", value)
 
 
+class LaunchTemplateSecurityOptionsArgsDict(TypedDict):
+    enable_secure_boot: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Specifies whether to enable UEFI Secure Boot. Valid values: `true`, `false`. Defaults to `false`. The instance type and region must support Secure Boot.
+
+    > **NOTE:** `enable_secure_boot` is create-only: `CreateLaunchTemplate` persists `SecurityOptions.EnableSecureBoot` for the initial version, but `CreateLaunchTemplateVersion` does not persist it, and `DescribeLaunchTemplateVersions` does not return it. Changing or removing `enable_secure_boot`, or changing any versioned argument while it is `true`, forces the launch template to be replaced so Secure Boot is preserved; while `enable_secure_boot` is `false` or unset, updates create a new version in place. When a versioned argument's new value is not yet known at plan time while `enable_secure_boot` stays `true`, a whole-template replacement lets `CreateLaunchTemplate` resolve the unknown value at apply time. Replacement is selected when another changed versioned argument is already fully known, when the unknown argument is non-nested and already has a known old value, or when any other `ForceNew` change already replaces the template. If none of these conditions applies, an unknown value that starts from an empty value or belongs to a nested block is rejected at plan time, including when only a sibling inside the same nested block has a known change (a nested block with any unknown value is treated as unknown). When the planned configuration disables or removes `enable_secure_boot`, the template is replaced and versioned arguments with unknown values remain plannable. A planned `security_options` block that is not yet fully known at plan time is rejected when the plan would otherwise be an in-place version update and the planned `enable_secure_boot` is `true` or not yet known (the block or `enable_secure_boot` itself is not yet known), because an update cannot persist `SecurityOptions.EnableSecureBoot`; when `enable_secure_boot` is `false` or unset and only other values are not yet known, the plan stays in place, and when another `ForceNew` change (or enabling `enable_secure_boot` itself) already turns the plan into a whole-template replacement, unknown `security_options` values are allowed and resolved by `CreateLaunchTemplate` at apply time. When the old state has `enable_secure_boot = true`, a known change to another versioned argument also forces replacement if the planned `security_options` block or its boolean value is unknown, because resolving the unknown value to either `true` or `false` requires replacement. Because the API does not return this value, read-back cannot detect out-of-band changes to it: when a later version exists (`latest_version_number` is greater than `1`), the provider reports `false` so the loss shows up as drift. Importing a template cannot restore this value; setting `enable_secure_boot` again after import forces the launch template to be replaced.
+    """
+    trusted_system_mode: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The trusted system mode. Valid values: `vTPM`. Supported for the `g7`, `c7`, `r7`, `g7t`, `c7t`, and `r7t` instance families; set this parameter when creating instances of these instance families. Ordinary refreshes read it back only when `security_options` is already managed; import restores the public remote value without restoring the unreadable `enable_secure_boot` value.
+    """
+
+@pulumi.input_type
+class LaunchTemplateSecurityOptionsArgs:
+    def __init__(__self__, *,
+                 enable_secure_boot: pulumi.Input[Optional[_builtins.bool]] = None,
+                 trusted_system_mode: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] enable_secure_boot: Specifies whether to enable UEFI Secure Boot. Valid values: `true`, `false`. Defaults to `false`. The instance type and region must support Secure Boot.
+               
+               > **NOTE:** `enable_secure_boot` is create-only: `CreateLaunchTemplate` persists `SecurityOptions.EnableSecureBoot` for the initial version, but `CreateLaunchTemplateVersion` does not persist it, and `DescribeLaunchTemplateVersions` does not return it. Changing or removing `enable_secure_boot`, or changing any versioned argument while it is `true`, forces the launch template to be replaced so Secure Boot is preserved; while `enable_secure_boot` is `false` or unset, updates create a new version in place. When a versioned argument's new value is not yet known at plan time while `enable_secure_boot` stays `true`, a whole-template replacement lets `CreateLaunchTemplate` resolve the unknown value at apply time. Replacement is selected when another changed versioned argument is already fully known, when the unknown argument is non-nested and already has a known old value, or when any other `ForceNew` change already replaces the template. If none of these conditions applies, an unknown value that starts from an empty value or belongs to a nested block is rejected at plan time, including when only a sibling inside the same nested block has a known change (a nested block with any unknown value is treated as unknown). When the planned configuration disables or removes `enable_secure_boot`, the template is replaced and versioned arguments with unknown values remain plannable. A planned `security_options` block that is not yet fully known at plan time is rejected when the plan would otherwise be an in-place version update and the planned `enable_secure_boot` is `true` or not yet known (the block or `enable_secure_boot` itself is not yet known), because an update cannot persist `SecurityOptions.EnableSecureBoot`; when `enable_secure_boot` is `false` or unset and only other values are not yet known, the plan stays in place, and when another `ForceNew` change (or enabling `enable_secure_boot` itself) already turns the plan into a whole-template replacement, unknown `security_options` values are allowed and resolved by `CreateLaunchTemplate` at apply time. When the old state has `enable_secure_boot = true`, a known change to another versioned argument also forces replacement if the planned `security_options` block or its boolean value is unknown, because resolving the unknown value to either `true` or `false` requires replacement. Because the API does not return this value, read-back cannot detect out-of-band changes to it: when a later version exists (`latest_version_number` is greater than `1`), the provider reports `false` so the loss shows up as drift. Importing a template cannot restore this value; setting `enable_secure_boot` again after import forces the launch template to be replaced.
+        :param pulumi.Input[_builtins.str] trusted_system_mode: The trusted system mode. Valid values: `vTPM`. Supported for the `g7`, `c7`, `r7`, `g7t`, `c7t`, and `r7t` instance families; set this parameter when creating instances of these instance families. Ordinary refreshes read it back only when `security_options` is already managed; import restores the public remote value without restoring the unreadable `enable_secure_boot` value.
+        """
+        if enable_secure_boot is not None:
+            pulumi.set(__self__, "enable_secure_boot", enable_secure_boot)
+        if trusted_system_mode is not None:
+            pulumi.set(__self__, "trusted_system_mode", trusted_system_mode)
+
+    @_builtins.property
+    @pulumi.getter(name="enableSecureBoot")
+    def enable_secure_boot(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Specifies whether to enable UEFI Secure Boot. Valid values: `true`, `false`. Defaults to `false`. The instance type and region must support Secure Boot.
+
+        > **NOTE:** `enable_secure_boot` is create-only: `CreateLaunchTemplate` persists `SecurityOptions.EnableSecureBoot` for the initial version, but `CreateLaunchTemplateVersion` does not persist it, and `DescribeLaunchTemplateVersions` does not return it. Changing or removing `enable_secure_boot`, or changing any versioned argument while it is `true`, forces the launch template to be replaced so Secure Boot is preserved; while `enable_secure_boot` is `false` or unset, updates create a new version in place. When a versioned argument's new value is not yet known at plan time while `enable_secure_boot` stays `true`, a whole-template replacement lets `CreateLaunchTemplate` resolve the unknown value at apply time. Replacement is selected when another changed versioned argument is already fully known, when the unknown argument is non-nested and already has a known old value, or when any other `ForceNew` change already replaces the template. If none of these conditions applies, an unknown value that starts from an empty value or belongs to a nested block is rejected at plan time, including when only a sibling inside the same nested block has a known change (a nested block with any unknown value is treated as unknown). When the planned configuration disables or removes `enable_secure_boot`, the template is replaced and versioned arguments with unknown values remain plannable. A planned `security_options` block that is not yet fully known at plan time is rejected when the plan would otherwise be an in-place version update and the planned `enable_secure_boot` is `true` or not yet known (the block or `enable_secure_boot` itself is not yet known), because an update cannot persist `SecurityOptions.EnableSecureBoot`; when `enable_secure_boot` is `false` or unset and only other values are not yet known, the plan stays in place, and when another `ForceNew` change (or enabling `enable_secure_boot` itself) already turns the plan into a whole-template replacement, unknown `security_options` values are allowed and resolved by `CreateLaunchTemplate` at apply time. When the old state has `enable_secure_boot = true`, a known change to another versioned argument also forces replacement if the planned `security_options` block or its boolean value is unknown, because resolving the unknown value to either `true` or `false` requires replacement. Because the API does not return this value, read-back cannot detect out-of-band changes to it: when a later version exists (`latest_version_number` is greater than `1`), the provider reports `false` so the loss shows up as drift. Importing a template cannot restore this value; setting `enable_secure_boot` again after import forces the launch template to be replaced.
+        """
+        return pulumi.get(self, "enable_secure_boot")
+
+    @enable_secure_boot.setter
+    def enable_secure_boot(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enable_secure_boot", value)
+
+    @_builtins.property
+    @pulumi.getter(name="trustedSystemMode")
+    def trusted_system_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The trusted system mode. Valid values: `vTPM`. Supported for the `g7`, `c7`, `r7`, `g7t`, `c7t`, and `r7t` instance families; set this parameter when creating instances of these instance families. Ordinary refreshes read it back only when `security_options` is already managed; import restores the public remote value without restoring the unreadable `enable_secure_boot` value.
+        """
+        return pulumi.get(self, "trusted_system_mode")
+
+    @trusted_system_mode.setter
+    def trusted_system_mode(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "trusted_system_mode", value)
+
+
 class LaunchTemplateSystemDiskArgsDict(TypedDict):
     category: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The category of the disk:
-    - cloud: Basic cloud disk.
-    - cloud_efficiency: Ultra cloud disk.
-    - cloud_ssd: SSD cloud Disks.
-    - ephemeral_ssd: local SSD Disks
-    - cloud_essd: ESSD cloud Disks.
-
-    Default to `cloud_efficiency`.
+    The category of the system disk.
     """
     delete_with_instance: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Delete this data disk when the instance is destroyed. It only works on cloud, cloud_efficiency, cloud_ssd and cloud_essd disk. If the category of this data disk was ephemeral_ssd, please don't set this param.
-
-    Default to true
+    Whether to release the system disk when the instance is released. Default to `true`.
     """
     description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Description of instance launch template version 1. It can be [2, 256] characters in length. It cannot start with "http://" or "https://". The default value is null.
+    System disk description.
     """
     encrypted: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Encrypted the data in this disk.
-
-    Default to false
+    Whether the system disk is encrypted.
     """
     iops: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The Iops.
+    """
     kms_key_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The ID of the KMS key to use for the system disk.
+    """
     name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Instance launch template name. Can contain [2, 128] characters in length. It must start with an English letter or Chinese, can contain numbers, periods (.), colons (:), underscores (_), and hyphens (-). It cannot start with "http://" or "https://".
+    System disk name.
     """
     performance_level: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The performance level of the ESSD used as the system disk.
+    """
     size: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The size of the data disk.
-    - cloud：[5, 2000]
-    - cloud_efficiency：[20, 32768]
-    - cloud_ssd：[20, 32768]
-    - cloud_essd：[20, 32768]
-    - ephemeral_ssd: [5, 800]
+    Size of the system disk, measured in GB.
     """
 
 @pulumi.input_type
@@ -2758,28 +3115,15 @@ class LaunchTemplateSystemDiskArgs:
                  performance_level: pulumi.Input[Optional[_builtins.str]] = None,
                  size: pulumi.Input[Optional[_builtins.int]] = None):
         """
-        :param pulumi.Input[_builtins.str] category: The category of the disk:
-               - cloud: Basic cloud disk.
-               - cloud_efficiency: Ultra cloud disk.
-               - cloud_ssd: SSD cloud Disks.
-               - ephemeral_ssd: local SSD Disks
-               - cloud_essd: ESSD cloud Disks.
-               
-               Default to `cloud_efficiency`.
-        :param pulumi.Input[_builtins.bool] delete_with_instance: Delete this data disk when the instance is destroyed. It only works on cloud, cloud_efficiency, cloud_ssd and cloud_essd disk. If the category of this data disk was ephemeral_ssd, please don't set this param.
-               
-               Default to true
-        :param pulumi.Input[_builtins.str] description: Description of instance launch template version 1. It can be [2, 256] characters in length. It cannot start with "http://" or "https://". The default value is null.
-        :param pulumi.Input[_builtins.bool] encrypted: Encrypted the data in this disk.
-               
-               Default to false
-        :param pulumi.Input[_builtins.str] name: Instance launch template name. Can contain [2, 128] characters in length. It must start with an English letter or Chinese, can contain numbers, periods (.), colons (:), underscores (_), and hyphens (-). It cannot start with "http://" or "https://".
-        :param pulumi.Input[_builtins.int] size: The size of the data disk.
-               - cloud：[5, 2000]
-               - cloud_efficiency：[20, 32768]
-               - cloud_ssd：[20, 32768]
-               - cloud_essd：[20, 32768]
-               - ephemeral_ssd: [5, 800]
+        :param pulumi.Input[_builtins.str] category: The category of the system disk.
+        :param pulumi.Input[_builtins.bool] delete_with_instance: Whether to release the system disk when the instance is released. Default to `true`.
+        :param pulumi.Input[_builtins.str] description: System disk description.
+        :param pulumi.Input[_builtins.bool] encrypted: Whether the system disk is encrypted.
+        :param pulumi.Input[_builtins.str] iops: The Iops.
+        :param pulumi.Input[_builtins.str] kms_key_id: The ID of the KMS key to use for the system disk.
+        :param pulumi.Input[_builtins.str] name: System disk name.
+        :param pulumi.Input[_builtins.str] performance_level: The performance level of the ESSD used as the system disk.
+        :param pulumi.Input[_builtins.int] size: Size of the system disk, measured in GB.
         """
         if category is not None:
             pulumi.set(__self__, "category", category)
@@ -2804,14 +3148,7 @@ class LaunchTemplateSystemDiskArgs:
     @pulumi.getter
     def category(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The category of the disk:
-        - cloud: Basic cloud disk.
-        - cloud_efficiency: Ultra cloud disk.
-        - cloud_ssd: SSD cloud Disks.
-        - ephemeral_ssd: local SSD Disks
-        - cloud_essd: ESSD cloud Disks.
-
-        Default to `cloud_efficiency`.
+        The category of the system disk.
         """
         return pulumi.get(self, "category")
 
@@ -2823,9 +3160,7 @@ class LaunchTemplateSystemDiskArgs:
     @pulumi.getter(name="deleteWithInstance")
     def delete_with_instance(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Delete this data disk when the instance is destroyed. It only works on cloud, cloud_efficiency, cloud_ssd and cloud_essd disk. If the category of this data disk was ephemeral_ssd, please don't set this param.
-
-        Default to true
+        Whether to release the system disk when the instance is released. Default to `true`.
         """
         return pulumi.get(self, "delete_with_instance")
 
@@ -2837,7 +3172,7 @@ class LaunchTemplateSystemDiskArgs:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Description of instance launch template version 1. It can be [2, 256] characters in length. It cannot start with "http://" or "https://". The default value is null.
+        System disk description.
         """
         return pulumi.get(self, "description")
 
@@ -2849,9 +3184,7 @@ class LaunchTemplateSystemDiskArgs:
     @pulumi.getter
     def encrypted(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Encrypted the data in this disk.
-
-        Default to false
+        Whether the system disk is encrypted.
         """
         return pulumi.get(self, "encrypted")
 
@@ -2862,6 +3195,9 @@ class LaunchTemplateSystemDiskArgs:
     @_builtins.property
     @pulumi.getter
     def iops(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The Iops.
+        """
         return pulumi.get(self, "iops")
 
     @iops.setter
@@ -2871,6 +3207,9 @@ class LaunchTemplateSystemDiskArgs:
     @_builtins.property
     @pulumi.getter(name="kmsKeyId")
     def kms_key_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the KMS key to use for the system disk.
+        """
         return pulumi.get(self, "kms_key_id")
 
     @kms_key_id.setter
@@ -2881,7 +3220,7 @@ class LaunchTemplateSystemDiskArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Instance launch template name. Can contain [2, 128] characters in length. It must start with an English letter or Chinese, can contain numbers, periods (.), colons (:), underscores (_), and hyphens (-). It cannot start with "http://" or "https://".
+        System disk name.
         """
         return pulumi.get(self, "name")
 
@@ -2892,6 +3231,9 @@ class LaunchTemplateSystemDiskArgs:
     @_builtins.property
     @pulumi.getter(name="performanceLevel")
     def performance_level(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The performance level of the ESSD used as the system disk.
+        """
         return pulumi.get(self, "performance_level")
 
     @performance_level.setter
@@ -2902,12 +3244,7 @@ class LaunchTemplateSystemDiskArgs:
     @pulumi.getter
     def size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The size of the data disk.
-        - cloud：[5, 2000]
-        - cloud_efficiency：[20, 32768]
-        - cloud_ssd：[20, 32768]
-        - cloud_essd：[20, 32768]
-        - ephemeral_ssd: [5, 800]
+        Size of the system disk, measured in GB.
         """
         return pulumi.get(self, "size")
 
@@ -2916,10 +3253,240 @@ class LaunchTemplateSystemDiskArgs:
         pulumi.set(self, "size", value)
 
 
+class PlanMaintenanceWindowTagArgsDict(TypedDict):
+    key: pulumi.Input[_builtins.str]
+    """
+    The key of the tag used to filter the target resources.
+    """
+    value: pulumi.Input[_builtins.str]
+    """
+    The value of the tag used to filter the target resources.
+    """
+
+@pulumi.input_type
+class PlanMaintenanceWindowTagArgs:
+    def __init__(__self__, *,
+                 key: pulumi.Input[_builtins.str],
+                 value: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] key: The key of the tag used to filter the target resources.
+        :param pulumi.Input[_builtins.str] value: The value of the tag used to filter the target resources.
+        """
+        pulumi.set(__self__, "key", key)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> pulumi.Input[_builtins.str]:
+        """
+        The key of the tag used to filter the target resources.
+        """
+        return pulumi.get(self, "key")
+
+    @key.setter
+    def key(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "key", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[_builtins.str]:
+        """
+        The value of the tag used to filter the target resources.
+        """
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "value", value)
+
+
+class PlanMaintenanceWindowTimePeriodArgsDict(TypedDict):
+    period_unit: pulumi.Input[_builtins.str]
+    """
+    The period unit of the window. Valid values: `Daily`, `Weekly`.
+    """
+    range_lists: pulumi.Input[Sequence[pulumi.Input['PlanMaintenanceWindowTimePeriodRangeListArgsDict']]]
+    """
+    The time ranges in which the window takes effect within the period. See `range_list` below.
+    """
+
+@pulumi.input_type
+class PlanMaintenanceWindowTimePeriodArgs:
+    def __init__(__self__, *,
+                 period_unit: pulumi.Input[_builtins.str],
+                 range_lists: pulumi.Input[Sequence[pulumi.Input['PlanMaintenanceWindowTimePeriodRangeListArgs']]]):
+        """
+        :param pulumi.Input[_builtins.str] period_unit: The period unit of the window. Valid values: `Daily`, `Weekly`.
+        :param pulumi.Input[Sequence[pulumi.Input['PlanMaintenanceWindowTimePeriodRangeListArgs']]] range_lists: The time ranges in which the window takes effect within the period. See `range_list` below.
+        """
+        pulumi.set(__self__, "period_unit", period_unit)
+        pulumi.set(__self__, "range_lists", range_lists)
+
+    @_builtins.property
+    @pulumi.getter(name="periodUnit")
+    def period_unit(self) -> pulumi.Input[_builtins.str]:
+        """
+        The period unit of the window. Valid values: `Daily`, `Weekly`.
+        """
+        return pulumi.get(self, "period_unit")
+
+    @period_unit.setter
+    def period_unit(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "period_unit", value)
+
+    @_builtins.property
+    @pulumi.getter(name="rangeLists")
+    def range_lists(self) -> pulumi.Input[Sequence[pulumi.Input['PlanMaintenanceWindowTimePeriodRangeListArgs']]]:
+        """
+        The time ranges in which the window takes effect within the period. See `range_list` below.
+        """
+        return pulumi.get(self, "range_lists")
+
+    @range_lists.setter
+    def range_lists(self, value: pulumi.Input[Sequence[pulumi.Input['PlanMaintenanceWindowTimePeriodRangeListArgs']]]):
+        pulumi.set(self, "range_lists", value)
+
+
+class PlanMaintenanceWindowTimePeriodRangeListArgsDict(TypedDict):
+    end_time: pulumi.Input[_builtins.str]
+    """
+    The end time of the window (UTC), in the same format as `start_time`. Each range must span at least 2 hours; 1-hour ranges are rejected.
+    """
+    start_time: pulumi.Input[_builtins.str]
+    """
+    The start time of the window (UTC). `Weekly` format: `Monday,22:00` (weekday substitutable, `Sunday` included); `Daily` format: `22:00`. Hours: `00`-`23`; minutes: only `00` is supported.
+    """
+
+@pulumi.input_type
+class PlanMaintenanceWindowTimePeriodRangeListArgs:
+    def __init__(__self__, *,
+                 end_time: pulumi.Input[_builtins.str],
+                 start_time: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] end_time: The end time of the window (UTC), in the same format as `start_time`. Each range must span at least 2 hours; 1-hour ranges are rejected.
+        :param pulumi.Input[_builtins.str] start_time: The start time of the window (UTC). `Weekly` format: `Monday,22:00` (weekday substitutable, `Sunday` included); `Daily` format: `22:00`. Hours: `00`-`23`; minutes: only `00` is supported.
+        """
+        pulumi.set(__self__, "end_time", end_time)
+        pulumi.set(__self__, "start_time", start_time)
+
+    @_builtins.property
+    @pulumi.getter(name="endTime")
+    def end_time(self) -> pulumi.Input[_builtins.str]:
+        """
+        The end time of the window (UTC), in the same format as `start_time`. Each range must span at least 2 hours; 1-hour ranges are rejected.
+        """
+        return pulumi.get(self, "end_time")
+
+    @end_time.setter
+    def end_time(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "end_time", value)
+
+    @_builtins.property
+    @pulumi.getter(name="startTime")
+    def start_time(self) -> pulumi.Input[_builtins.str]:
+        """
+        The start time of the window (UTC). `Weekly` format: `Monday,22:00` (weekday substitutable, `Sunday` included); `Daily` format: `22:00`. Hours: `00`-`23`; minutes: only `00` is supported.
+        """
+        return pulumi.get(self, "start_time")
+
+    @start_time.setter
+    def start_time(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "start_time", value)
+
+
+class PlanMaintenanceWindowTimeoutsArgsDict(TypedDict):
+    create: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+    delete: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+    """
+    read: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+    """
+    update: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+
+@pulumi.input_type
+class PlanMaintenanceWindowTimeoutsArgs:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional[_builtins.str]] = None,
+                 delete: pulumi.Input[Optional[_builtins.str]] = None,
+                 read: pulumi.Input[Optional[_builtins.str]] = None,
+                 update: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param pulumi.Input[_builtins.str] read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+        :param pulumi.Input[_builtins.str] update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if read is not None:
+            pulumi.set(__self__, "read", read)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "create", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @delete.setter
+    def delete(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "delete", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def read(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+        """
+        return pulumi.get(self, "read")
+
+    @read.setter
+    def read(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "read", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
+
+    @update.setter
+    def update(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "update", value)
+
+
 class ReservedInstanceOperationLockArgsDict(TypedDict):
     lock_reason: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The reason why the reserved instance was locked.
+    (String) The reason why the reserved instance was locked.
     """
 
 @pulumi.input_type
@@ -2927,7 +3494,7 @@ class ReservedInstanceOperationLockArgs:
     def __init__(__self__, *,
                  lock_reason: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] lock_reason: The reason why the reserved instance was locked.
+        :param pulumi.Input[_builtins.str] lock_reason: (String) The reason why the reserved instance was locked.
         """
         if lock_reason is not None:
             pulumi.set(__self__, "lock_reason", lock_reason)
@@ -2936,7 +3503,7 @@ class ReservedInstanceOperationLockArgs:
     @pulumi.getter(name="lockReason")
     def lock_reason(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The reason why the reserved instance was locked.
+        (String) The reason why the reserved instance was locked.
         """
         return pulumi.get(self, "lock_reason")
 
@@ -2947,13 +3514,23 @@ class ReservedInstanceOperationLockArgs:
 
 class SnapshotPolicyCopyEncryptionConfigurationArgsDict(TypedDict):
     encrypted: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether to encrypt the snapshot.
+    """
     kms_key_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The KMS key ID used for encryption.
+    """
 
 @pulumi.input_type
 class SnapshotPolicyCopyEncryptionConfigurationArgs:
     def __init__(__self__, *,
                  encrypted: pulumi.Input[Optional[_builtins.bool]] = None,
                  kms_key_id: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] encrypted: Whether to encrypt the snapshot.
+        :param pulumi.Input[_builtins.str] kms_key_id: The KMS key ID used for encryption.
+        """
         if encrypted is not None:
             pulumi.set(__self__, "encrypted", encrypted)
         if kms_key_id is not None:
@@ -2962,6 +3539,9 @@ class SnapshotPolicyCopyEncryptionConfigurationArgs:
     @_builtins.property
     @pulumi.getter
     def encrypted(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to encrypt the snapshot.
+        """
         return pulumi.get(self, "encrypted")
 
     @encrypted.setter
@@ -2971,6 +3551,9 @@ class SnapshotPolicyCopyEncryptionConfigurationArgs:
     @_builtins.property
     @pulumi.getter(name="kmsKeyId")
     def kms_key_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The KMS key ID used for encryption.
+        """
         return pulumi.get(self, "kms_key_id")
 
     @kms_key_id.setter
@@ -2980,13 +3563,23 @@ class SnapshotPolicyCopyEncryptionConfigurationArgs:
 
 class SnapshotPolicyTargetTagArgsDict(TypedDict):
     tag_key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The key of the tag.
+    """
     tag_value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The value of the tag.
+    """
 
 @pulumi.input_type
 class SnapshotPolicyTargetTagArgs:
     def __init__(__self__, *,
                  tag_key: pulumi.Input[Optional[_builtins.str]] = None,
                  tag_value: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] tag_key: The key of the tag.
+        :param pulumi.Input[_builtins.str] tag_value: The value of the tag.
+        """
         if tag_key is not None:
             pulumi.set(__self__, "tag_key", tag_key)
         if tag_value is not None:
@@ -2995,6 +3588,9 @@ class SnapshotPolicyTargetTagArgs:
     @_builtins.property
     @pulumi.getter(name="tagKey")
     def tag_key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The key of the tag.
+        """
         return pulumi.get(self, "tag_key")
 
     @tag_key.setter
@@ -3004,6 +3600,9 @@ class SnapshotPolicyTargetTagArgs:
     @_builtins.property
     @pulumi.getter(name="tagValue")
     def tag_value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The value of the tag.
+        """
         return pulumi.get(self, "tag_value")
 
     @tag_value.setter
@@ -3042,17 +3641,26 @@ class GetDedicatedHostsOperationLockArgs:
 
 class GetDisksOperationLockArgsDict(TypedDict):
     lock_reason: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The reason of the operation lock.
+    """
 
 @pulumi.input_type
 class GetDisksOperationLockArgs:
     def __init__(__self__, *,
                  lock_reason: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] lock_reason: The reason of the operation lock.
+        """
         if lock_reason is not None:
             pulumi.set(__self__, "lock_reason", lock_reason)
 
     @_builtins.property
     @pulumi.getter(name="lockReason")
     def lock_reason(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The reason of the operation lock.
+        """
         return pulumi.get(self, "lock_reason")
 
     @lock_reason.setter
@@ -3087,5 +3695,34 @@ class GetEcsDisksOperationLockArgs:
     @lock_reason.setter
     def lock_reason(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "lock_reason", value)
+
+
+class GetPlanMaintenanceWindowsTimeoutsArgsDict(TypedDict):
+    read: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The total Read operation budget, including retries and every DescribePlanMaintenanceWindows page, as a Go duration string. Defaults to 1m when omitted.
+    """
+
+@pulumi.input_type
+class GetPlanMaintenanceWindowsTimeoutsArgs:
+    def __init__(__self__, *,
+                 read: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] read: The total Read operation budget, including retries and every DescribePlanMaintenanceWindows page, as a Go duration string. Defaults to 1m when omitted.
+        """
+        if read is not None:
+            pulumi.set(__self__, "read", read)
+
+    @_builtins.property
+    @pulumi.getter
+    def read(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The total Read operation budget, including retries and every DescribePlanMaintenanceWindows page, as a Go duration string. Defaults to 1m when omitted.
+        """
+        return pulumi.get(self, "read")
+
+    @read.setter
+    def read(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "read", value)
 
 

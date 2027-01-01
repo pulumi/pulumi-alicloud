@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Ess.Outputs
     public sealed class GetEciScalingConfigurationsConfigurationContainerResult
     {
         /// <summary>
-        /// Arguments passed to the init container.
+        /// (List) Arguments passed to the init container.
         /// </summary>
         public readonly ImmutableArray<string> Args;
         /// <summary>
-        /// Commands run by the init container.
+        /// (List) Commands run by the init container.
         /// </summary>
         public readonly ImmutableArray<string> Commands;
         /// <summary>
-        /// CPU size.
+        /// (Float) CPU size.
         /// </summary>
         public readonly double Cpu;
         /// <summary>
@@ -30,67 +30,67 @@ namespace Pulumi.AliCloud.Ess.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEciScalingConfigurationsConfigurationContainerEnvironmentVarResult> EnvironmentVars;
         /// <summary>
-        /// Number of GPUs.
+        /// (Int) Number of GPUs.
         /// </summary>
         public readonly int Gpu;
         /// <summary>
-        /// Init container image.
+        /// (String) Init container image.
         /// </summary>
         public readonly string Image;
         /// <summary>
-        /// Image pull policy.
+        /// (String) Image pull policy.
         /// </summary>
         public readonly string ImagePullPolicy;
         /// <summary>
-        /// Commands run before the container stops.
+        /// (List) Commands run before the container stops.
         /// </summary>
         public readonly ImmutableArray<string> LifecyclePreStopHandlerExecs;
         /// <summary>
-        /// Commands in the liveness probe.
+        /// (List) Commands in the liveness probe.
         /// </summary>
         public readonly ImmutableArray<string> LivenessProbeExecCommands;
         /// <summary>
-        /// Liveness probe failure threshold.
+        /// (Int) Liveness probe failure threshold.
         /// </summary>
         public readonly int LivenessProbeFailureThreshold;
         /// <summary>
-        /// HTTP path in the liveness probe.
+        /// (String) HTTP path in the liveness probe.
         /// </summary>
         public readonly string LivenessProbeHttpGetPath;
         /// <summary>
-        /// HTTP port in the liveness probe.
+        /// (Int) HTTP port in the liveness probe.
         /// </summary>
         public readonly int LivenessProbeHttpGetPort;
         /// <summary>
-        /// HTTP scheme in the liveness probe.
+        /// (String) HTTP scheme in the liveness probe.
         /// </summary>
         public readonly string LivenessProbeHttpGetScheme;
         /// <summary>
-        /// Liveness probe initial delay.
+        /// (Int) Liveness probe initial delay.
         /// </summary>
         public readonly int LivenessProbeInitialDelaySeconds;
         /// <summary>
-        /// Liveness probe period.
+        /// (Int) Liveness probe period.
         /// </summary>
         public readonly int LivenessProbePeriodSeconds;
         /// <summary>
-        /// Liveness probe success threshold.
+        /// (Int) Liveness probe success threshold.
         /// </summary>
         public readonly int LivenessProbeSuccessThreshold;
         /// <summary>
-        /// TCP socket port in the liveness probe.
+        /// (Int) TCP socket port in the liveness probe.
         /// </summary>
         public readonly int LivenessProbeTcpSocketPort;
         /// <summary>
-        /// Liveness probe timeout.
+        /// (Int) Liveness probe timeout.
         /// </summary>
         public readonly int LivenessProbeTimeoutSeconds;
         /// <summary>
-        /// Memory size.
+        /// (Float) Memory size.
         /// </summary>
         public readonly double Memory;
         /// <summary>
-        /// Name of the volume.
+        /// (String) Name of the volume.
         /// </summary>
         public readonly string Name;
         /// <summary>
@@ -98,63 +98,63 @@ namespace Pulumi.AliCloud.Ess.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEciScalingConfigurationsConfigurationContainerPortResult> Ports;
         /// <summary>
-        /// Commands in the readiness probe.
+        /// (List) Commands in the readiness probe.
         /// </summary>
         public readonly ImmutableArray<string> ReadinessProbeExecCommands;
         /// <summary>
-        /// Readiness probe failure threshold.
+        /// (Int) Readiness probe failure threshold.
         /// </summary>
         public readonly int ReadinessProbeFailureThreshold;
         /// <summary>
-        /// HTTP path in the readiness probe.
+        /// (String) HTTP path in the readiness probe.
         /// </summary>
         public readonly string ReadinessProbeHttpGetPath;
         /// <summary>
-        /// HTTP port in the readiness probe.
+        /// (Int) HTTP port in the readiness probe.
         /// </summary>
         public readonly int ReadinessProbeHttpGetPort;
         /// <summary>
-        /// HTTP scheme in the readiness probe.
+        /// (String) HTTP scheme in the readiness probe.
         /// </summary>
         public readonly string ReadinessProbeHttpGetScheme;
         /// <summary>
-        /// Readiness probe initial delay.
+        /// (Int) Readiness probe initial delay.
         /// </summary>
         public readonly int ReadinessProbeInitialDelaySeconds;
         /// <summary>
-        /// Readiness probe period.
+        /// (Int) Readiness probe period.
         /// </summary>
         public readonly int ReadinessProbePeriodSeconds;
         /// <summary>
-        /// Readiness probe success threshold.
+        /// (Int) Readiness probe success threshold.
         /// </summary>
         public readonly int ReadinessProbeSuccessThreshold;
         /// <summary>
-        /// TCP socket port in the readiness probe.
+        /// (Int) TCP socket port in the readiness probe.
         /// </summary>
         public readonly int ReadinessProbeTcpSocketPort;
         /// <summary>
-        /// Readiness probe timeout.
+        /// (Int) Readiness probe timeout.
         /// </summary>
         public readonly int ReadinessProbeTimeoutSeconds;
         /// <summary>
-        /// Linux capabilities to add.
+        /// (List) Linux capabilities to add.
         /// </summary>
         public readonly ImmutableArray<string> SecurityContextCapabilityAdds;
         /// <summary>
-        /// Whether the root file system is read-only.
+        /// (Bool) Whether the root file system is read-only.
         /// </summary>
         public readonly bool SecurityContextReadOnlyRootFileSystem;
         /// <summary>
-        /// UID to run the container as.
+        /// (Int) UID to run the container as.
         /// </summary>
         public readonly int SecurityContextRunAsUser;
         /// <summary>
-        /// Whether to allocate stdin.
+        /// (Bool) Whether to allocate stdin.
         /// </summary>
         public readonly bool Stdin;
         /// <summary>
-        /// Whether to allocate a TTY.
+        /// (Bool) Whether to allocate a TTY.
         /// </summary>
         public readonly bool Tty;
         /// <summary>
@@ -162,7 +162,7 @@ namespace Pulumi.AliCloud.Ess.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEciScalingConfigurationsConfigurationContainerVolumeMountResult> VolumeMounts;
         /// <summary>
-        /// Working directory.
+        /// (String) Working directory.
         /// </summary>
         public readonly string WorkingDir;
 

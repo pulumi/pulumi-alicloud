@@ -13,26 +13,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class UserProvisioningUserProvisioningStatistic {
     /**
-     * @return Number of failed events
+     * @return (Int) Number of failed events
      * 
      */
     private @Nullable Integer failedEventCount;
     /**
-     * @return Last Provisioning time
+     * @return (String) Last Provisioning time
      * 
      */
     private @Nullable String gmtLatestSync;
 
     private UserProvisioningUserProvisioningStatistic() {}
     /**
-     * @return Number of failed events
+     * @return (Int) Number of failed events
      * 
      */
     public Optional<Integer> failedEventCount() {
         return Optional.ofNullable(this.failedEventCount);
     }
     /**
-     * @return Last Provisioning time
+     * @return (String) Last Provisioning time
      * 
      */
     public Optional<String> gmtLatestSync() {

@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Oos
     /// 
     /// For information about OOS Service Setting and how to use it, see [What is Service Setting](https://www.alibabacloud.com/help/en/doc-detail/268700.html).
     /// 
-    /// &gt; **NOTE:** Available in v1.147.0+.
+    /// &gt; **NOTE:** Available since v1.147.0.
     /// 
     /// ## Example Usage
     /// 
@@ -29,7 +29,7 @@ namespace Pulumi.AliCloud.Oos
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
     ///     var config = new Config();
-    ///     var name = config.Get("name") ?? "tf-testaccoossetting";
+    ///     var name = config.Get("name") ?? "tf-example-oos-setting";
     ///     var @default = new AliCloud.Oss.Bucket("default", new()
     ///     {
     ///         BucketName = name,
@@ -72,7 +72,9 @@ namespace Pulumi.AliCloud.Oos
     public partial class ServiceSetting : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The name of the OSS bucket. **NOTE:** When the `DeliveryOssEnabled` is `True`, The `DeliveryOssBucketName` is valid.
+        /// The name of the OSS bucket.
+        /// 
+        /// &gt; **NOTE:** When the `DeliveryOssEnabled` is `True`, The `DeliveryOssBucketName` is valid.
         /// </summary>
         [Output("deliveryOssBucketName")]
         public Output<string?> DeliveryOssBucketName { get; private set; } = null!;
@@ -84,7 +86,9 @@ namespace Pulumi.AliCloud.Oos
         public Output<bool?> DeliveryOssEnabled { get; private set; } = null!;
 
         /// <summary>
-        /// The Directory of the OSS bucket. **NOTE:** When the `DeliveryOssEnabled` is `True`, The `DeliveryOssBucketName` is valid.
+        /// The Directory of the OSS bucket.
+        /// 
+        /// &gt; **NOTE:** When the `DeliveryOssEnabled` is `True`, The `DeliveryOssBucketName` is valid.
         /// </summary>
         [Output("deliveryOssKeyPrefix")]
         public Output<string?> DeliveryOssKeyPrefix { get; private set; } = null!;
@@ -96,7 +100,9 @@ namespace Pulumi.AliCloud.Oos
         public Output<bool?> DeliverySlsEnabled { get; private set; } = null!;
 
         /// <summary>
-        /// The name of SLS  Project. **NOTE:** When the `DeliverySlsEnabled` is `True`, The `DeliverySlsProjectName` is valid.
+        /// The name of SLS  Project.
+        /// 
+        /// &gt; **NOTE:** When the `DeliverySlsEnabled` is `True`, The `DeliverySlsProjectName` is valid.
         /// </summary>
         [Output("deliverySlsProjectName")]
         public Output<string?> DeliverySlsProjectName { get; private set; } = null!;
@@ -148,7 +154,9 @@ namespace Pulumi.AliCloud.Oos
     public sealed class ServiceSettingArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The name of the OSS bucket. **NOTE:** When the `DeliveryOssEnabled` is `True`, The `DeliveryOssBucketName` is valid.
+        /// The name of the OSS bucket.
+        /// 
+        /// &gt; **NOTE:** When the `DeliveryOssEnabled` is `True`, The `DeliveryOssBucketName` is valid.
         /// </summary>
         [Input("deliveryOssBucketName")]
         public Input<string>? DeliveryOssBucketName { get; set; }
@@ -160,7 +168,9 @@ namespace Pulumi.AliCloud.Oos
         public Input<bool>? DeliveryOssEnabled { get; set; }
 
         /// <summary>
-        /// The Directory of the OSS bucket. **NOTE:** When the `DeliveryOssEnabled` is `True`, The `DeliveryOssBucketName` is valid.
+        /// The Directory of the OSS bucket.
+        /// 
+        /// &gt; **NOTE:** When the `DeliveryOssEnabled` is `True`, The `DeliveryOssBucketName` is valid.
         /// </summary>
         [Input("deliveryOssKeyPrefix")]
         public Input<string>? DeliveryOssKeyPrefix { get; set; }
@@ -172,7 +182,9 @@ namespace Pulumi.AliCloud.Oos
         public Input<bool>? DeliverySlsEnabled { get; set; }
 
         /// <summary>
-        /// The name of SLS  Project. **NOTE:** When the `DeliverySlsEnabled` is `True`, The `DeliverySlsProjectName` is valid.
+        /// The name of SLS  Project.
+        /// 
+        /// &gt; **NOTE:** When the `DeliverySlsEnabled` is `True`, The `DeliverySlsProjectName` is valid.
         /// </summary>
         [Input("deliverySlsProjectName")]
         public Input<string>? DeliverySlsProjectName { get; set; }
@@ -186,7 +198,9 @@ namespace Pulumi.AliCloud.Oos
     public sealed class ServiceSettingState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The name of the OSS bucket. **NOTE:** When the `DeliveryOssEnabled` is `True`, The `DeliveryOssBucketName` is valid.
+        /// The name of the OSS bucket.
+        /// 
+        /// &gt; **NOTE:** When the `DeliveryOssEnabled` is `True`, The `DeliveryOssBucketName` is valid.
         /// </summary>
         [Input("deliveryOssBucketName")]
         public Input<string>? DeliveryOssBucketName { get; set; }
@@ -198,7 +212,9 @@ namespace Pulumi.AliCloud.Oos
         public Input<bool>? DeliveryOssEnabled { get; set; }
 
         /// <summary>
-        /// The Directory of the OSS bucket. **NOTE:** When the `DeliveryOssEnabled` is `True`, The `DeliveryOssBucketName` is valid.
+        /// The Directory of the OSS bucket.
+        /// 
+        /// &gt; **NOTE:** When the `DeliveryOssEnabled` is `True`, The `DeliveryOssBucketName` is valid.
         /// </summary>
         [Input("deliveryOssKeyPrefix")]
         public Input<string>? DeliveryOssKeyPrefix { get; set; }
@@ -210,7 +226,9 @@ namespace Pulumi.AliCloud.Oos
         public Input<bool>? DeliverySlsEnabled { get; set; }
 
         /// <summary>
-        /// The name of SLS  Project. **NOTE:** When the `DeliverySlsEnabled` is `True`, The `DeliverySlsProjectName` is valid.
+        /// The name of SLS  Project.
+        /// 
+        /// &gt; **NOTE:** When the `DeliverySlsEnabled` is `True`, The `DeliverySlsProjectName` is valid.
         /// </summary>
         [Input("deliverySlsProjectName")]
         public Input<string>? DeliverySlsProjectName { get; set; }

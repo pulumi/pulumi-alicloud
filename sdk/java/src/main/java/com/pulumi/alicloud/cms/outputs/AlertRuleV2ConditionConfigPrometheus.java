@@ -14,12 +14,12 @@ import javax.annotation.Nullable;
 public final class AlertRuleV2ConditionConfigPrometheus {
     private @Nullable String promQl;
     /**
-     * @return Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+     * @return Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
      * 
      */
     private @Nullable String severity;
     /**
-     * @return Consecutive Trigger Count
+     * @return Consecutive trigger count.
      * 
      */
     private @Nullable Integer times;
@@ -29,14 +29,14 @@ public final class AlertRuleV2ConditionConfigPrometheus {
         return Optional.ofNullable(this.promQl);
     }
     /**
-     * @return Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+     * @return Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
      * 
      */
     public Optional<String> severity() {
         return Optional.ofNullable(this.severity);
     }
     /**
-     * @return Consecutive Trigger Count
+     * @return Consecutive trigger count.
      * 
      */
     public Optional<Integer> times() {

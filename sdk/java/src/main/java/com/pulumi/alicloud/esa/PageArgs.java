@@ -7,6 +7,7 @@ import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -32,14 +33,24 @@ public final class PageArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The Content-Type field in the HTTP header.
+     * The Content-Type field in the HTTP header. This value is returned to clients as the `Content-Type` response header after the page matches. Supported values:
+     * - `text/html`: HTML page (requires HTML content, with `Content` being UTF-8 HTML text encoded in BASE64).
+     * - `application/json`: JSON response (requires a valid JSON string encoded in BASE64 as `Content`).
+     * - `text/plain`: Plain text (requires plain text content encoded in BASE64 as `Content`).
+     * 
+     * &gt; **NOTE:** The API supports additional `ContentType` values; the complete list is determined by the server. Passing a `ContentType` that does not match the actual format of `Content` may cause rendering errors on the client.
      * 
      */
     @Import(name="contentType", required=true)
     private Output<String> contentType;
 
     /**
-     * @return The Content-Type field in the HTTP header.
+     * @return The Content-Type field in the HTTP header. This value is returned to clients as the `Content-Type` response header after the page matches. Supported values:
+     * - `text/html`: HTML page (requires HTML content, with `Content` being UTF-8 HTML text encoded in BASE64).
+     * - `application/json`: JSON response (requires a valid JSON string encoded in BASE64 as `Content`).
+     * - `text/plain`: Plain text (requires plain text content encoded in BASE64 as `Content`).
+     * 
+     * &gt; **NOTE:** The API supports additional `ContentType` values; the complete list is determined by the server. Passing a `ContentType` that does not match the actual format of `Content` may cause rendering errors on the client.
      * 
      */
     public Output<String> contentType() {
@@ -76,6 +87,21 @@ public final class PageArgs extends com.pulumi.resources.ResourceArgs {
         return this.pageName;
     }
 
+    /**
+     * The list of site IDs that the custom error page is bound to. When set, it replaces the existing bindings, and an empty list removes all bindings. When `siteIds` is omitted, the bindings returned by the API are preserved, including for an existing page that already has bindings (for example a page upgrading from a provider version without `siteIds`, or an imported page), and updates to other attributes do not change bindings. If you create a page without `siteIds`, the page is created but is not bound to any site. A site can be bound to only one page of the same type.
+     * 
+     */
+    @Import(name="siteIds")
+    private @Nullable Output<List<String>> siteIds;
+
+    /**
+     * @return The list of site IDs that the custom error page is bound to. When set, it replaces the existing bindings, and an empty list removes all bindings. When `siteIds` is omitted, the bindings returned by the API are preserved, including for an existing page that already has bindings (for example a page upgrading from a provider version without `siteIds`, or an imported page), and updates to other attributes do not change bindings. If you create a page without `siteIds`, the page is created but is not bound to any site. A site can be bound to only one page of the same type.
+     * 
+     */
+    public Optional<Output<List<String>>> siteIds() {
+        return Optional.ofNullable(this.siteIds);
+    }
+
     private PageArgs() {}
 
     private PageArgs(PageArgs $) {
@@ -83,6 +109,7 @@ public final class PageArgs extends com.pulumi.resources.ResourceArgs {
         this.contentType = $.contentType;
         this.description = $.description;
         this.pageName = $.pageName;
+        this.siteIds = $.siteIds;
     }
 
     public static Builder builder() {
@@ -125,7 +152,12 @@ public final class PageArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param contentType The Content-Type field in the HTTP header.
+         * @param contentType The Content-Type field in the HTTP header. This value is returned to clients as the `Content-Type` response header after the page matches. Supported values:
+         * - `text/html`: HTML page (requires HTML content, with `Content` being UTF-8 HTML text encoded in BASE64).
+         * - `application/json`: JSON response (requires a valid JSON string encoded in BASE64 as `Content`).
+         * - `text/plain`: Plain text (requires plain text content encoded in BASE64 as `Content`).
+         * 
+         * &gt; **NOTE:** The API supports additional `ContentType` values; the complete list is determined by the server. Passing a `ContentType` that does not match the actual format of `Content` may cause rendering errors on the client.
          * 
          * @return builder
          * 
@@ -136,7 +168,12 @@ public final class PageArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param contentType The Content-Type field in the HTTP header.
+         * @param contentType The Content-Type field in the HTTP header. This value is returned to clients as the `Content-Type` response header after the page matches. Supported values:
+         * - `text/html`: HTML page (requires HTML content, with `Content` being UTF-8 HTML text encoded in BASE64).
+         * - `application/json`: JSON response (requires a valid JSON string encoded in BASE64 as `Content`).
+         * - `text/plain`: Plain text (requires plain text content encoded in BASE64 as `Content`).
+         * 
+         * &gt; **NOTE:** The API supports additional `ContentType` values; the complete list is determined by the server. Passing a `ContentType` that does not match the actual format of `Content` may cause rendering errors on the client.
          * 
          * @return builder
          * 
@@ -185,6 +222,37 @@ public final class PageArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder pageName(String pageName) {
             return pageName(Output.of(pageName));
+        }
+
+        /**
+         * @param siteIds The list of site IDs that the custom error page is bound to. When set, it replaces the existing bindings, and an empty list removes all bindings. When `siteIds` is omitted, the bindings returned by the API are preserved, including for an existing page that already has bindings (for example a page upgrading from a provider version without `siteIds`, or an imported page), and updates to other attributes do not change bindings. If you create a page without `siteIds`, the page is created but is not bound to any site. A site can be bound to only one page of the same type.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder siteIds(@Nullable Output<List<String>> siteIds) {
+            $.siteIds = siteIds;
+            return this;
+        }
+
+        /**
+         * @param siteIds The list of site IDs that the custom error page is bound to. When set, it replaces the existing bindings, and an empty list removes all bindings. When `siteIds` is omitted, the bindings returned by the API are preserved, including for an existing page that already has bindings (for example a page upgrading from a provider version without `siteIds`, or an imported page), and updates to other attributes do not change bindings. If you create a page without `siteIds`, the page is created but is not bound to any site. A site can be bound to only one page of the same type.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder siteIds(List<String> siteIds) {
+            return siteIds(Output.of(siteIds));
+        }
+
+        /**
+         * @param siteIds The list of site IDs that the custom error page is bound to. When set, it replaces the existing bindings, and an empty list removes all bindings. When `siteIds` is omitted, the bindings returned by the API are preserved, including for an existing page that already has bindings (for example a page upgrading from a provider version without `siteIds`, or an imported page), and updates to other attributes do not change bindings. If you create a page without `siteIds`, the page is created but is not bound to any site. A site can be bound to only one page of the same type.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder siteIds(String... siteIds) {
+            return siteIds(List.of(siteIds));
         }
 
         public PageArgs build() {

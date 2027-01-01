@@ -32,7 +32,9 @@ class ServerGroupServerAttachmentArgs:
         :param pulumi.Input[_builtins.str] server_group_id: The ID of the server group.
         :param pulumi.Input[_builtins.str] server_id: The ID of the backend server. You can specify the ID of an Elastic Compute Service (ECS) instance or an elastic network interface (ENI).
         :param pulumi.Input[_builtins.str] description: The description of the backend server.
-        :param pulumi.Input[_builtins.str] type: The type of backend server. Valid values: `ecs`, `eni`, `eci`. **NOTE:** From version 1.246.0, `type` can be set to `eci`.
+        :param pulumi.Input[_builtins.str] type: The type of backend server. Valid values: `ecs`, `eni`, `eci`.
+               
+               > **NOTE:** From version 1.246.0, `type` can be set to `eci`.
         :param pulumi.Input[_builtins.int] weight: The weight of the backend server. Valid values: `0` to `100`. Default value: `100`. If the value is set to `0`, no requests are forwarded to the backend server.
         """
         pulumi.set(__self__, "port", port)
@@ -97,7 +99,9 @@ class ServerGroupServerAttachmentArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of backend server. Valid values: `ecs`, `eni`, `eci`. **NOTE:** From version 1.246.0, `type` can be set to `eci`.
+        The type of backend server. Valid values: `ecs`, `eni`, `eci`.
+
+        > **NOTE:** From version 1.246.0, `type` can be set to `eci`.
         """
         return pulumi.get(self, "type")
 
@@ -134,7 +138,9 @@ class _ServerGroupServerAttachmentState:
         :param pulumi.Input[_builtins.int] port: The port that is used by the backend server. Valid values: `1` to `65535`.
         :param pulumi.Input[_builtins.str] server_group_id: The ID of the server group.
         :param pulumi.Input[_builtins.str] server_id: The ID of the backend server. You can specify the ID of an Elastic Compute Service (ECS) instance or an elastic network interface (ENI).
-        :param pulumi.Input[_builtins.str] type: The type of backend server. Valid values: `ecs`, `eni`, `eci`. **NOTE:** From version 1.246.0, `type` can be set to `eci`.
+        :param pulumi.Input[_builtins.str] type: The type of backend server. Valid values: `ecs`, `eni`, `eci`.
+               
+               > **NOTE:** From version 1.246.0, `type` can be set to `eci`.
         :param pulumi.Input[_builtins.int] weight: The weight of the backend server. Valid values: `0` to `100`. Default value: `100`. If the value is set to `0`, no requests are forwarded to the backend server.
         """
         if description is not None:
@@ -202,7 +208,9 @@ class _ServerGroupServerAttachmentState:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of backend server. Valid values: `ecs`, `eni`, `eci`. **NOTE:** From version 1.246.0, `type` can be set to `eci`.
+        The type of backend server. Valid values: `ecs`, `eni`, `eci`.
+
+        > **NOTE:** From version 1.246.0, `type` can be set to `eci`.
         """
         return pulumi.get(self, "type")
 
@@ -318,7 +326,9 @@ class ServerGroupServerAttachment(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] port: The port that is used by the backend server. Valid values: `1` to `65535`.
         :param pulumi.Input[_builtins.str] server_group_id: The ID of the server group.
         :param pulumi.Input[_builtins.str] server_id: The ID of the backend server. You can specify the ID of an Elastic Compute Service (ECS) instance or an elastic network interface (ENI).
-        :param pulumi.Input[_builtins.str] type: The type of backend server. Valid values: `ecs`, `eni`, `eci`. **NOTE:** From version 1.246.0, `type` can be set to `eci`.
+        :param pulumi.Input[_builtins.str] type: The type of backend server. Valid values: `ecs`, `eni`, `eci`.
+               
+               > **NOTE:** From version 1.246.0, `type` can be set to `eci`.
         :param pulumi.Input[_builtins.int] weight: The weight of the backend server. Valid values: `0` to `100`. Default value: `100`. If the value is set to `0`, no requests are forwarded to the backend server.
         """
         ...
@@ -472,7 +482,9 @@ class ServerGroupServerAttachment(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] port: The port that is used by the backend server. Valid values: `1` to `65535`.
         :param pulumi.Input[_builtins.str] server_group_id: The ID of the server group.
         :param pulumi.Input[_builtins.str] server_id: The ID of the backend server. You can specify the ID of an Elastic Compute Service (ECS) instance or an elastic network interface (ENI).
-        :param pulumi.Input[_builtins.str] type: The type of backend server. Valid values: `ecs`, `eni`, `eci`. **NOTE:** From version 1.246.0, `type` can be set to `eci`.
+        :param pulumi.Input[_builtins.str] type: The type of backend server. Valid values: `ecs`, `eni`, `eci`.
+               
+               > **NOTE:** From version 1.246.0, `type` can be set to `eci`.
         :param pulumi.Input[_builtins.int] weight: The weight of the backend server. Valid values: `0` to `100`. Default value: `100`. If the value is set to `0`, no requests are forwarded to the backend server.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -541,7 +553,9 @@ class ServerGroupServerAttachment(pulumi.CustomResource):
     @pulumi.getter
     def type(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of backend server. Valid values: `ecs`, `eni`, `eci`. **NOTE:** From version 1.246.0, `type` can be set to `eci`.
+        The type of backend server. Valid values: `ecs`, `eni`, `eci`.
+
+        > **NOTE:** From version 1.246.0, `type` can be set to `eci`.
         """
         return pulumi.get(self, "type")
 

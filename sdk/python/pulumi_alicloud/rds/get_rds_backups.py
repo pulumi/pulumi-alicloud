@@ -59,21 +59,33 @@ class GetRdsBackupsResult:
     @_builtins.property
     @pulumi.getter(name="backupMode")
     def backup_mode(self) -> Optional[_builtins.str]:
+        """
+        (String) BackupMode.
+        """
         return pulumi.get(self, "backup_mode")
 
     @_builtins.property
     @pulumi.getter(name="backupStatus")
     def backup_status(self) -> Optional[_builtins.str]:
+        """
+        (String) Backup task status.
+        """
         return pulumi.get(self, "backup_status")
 
     @_builtins.property
     @pulumi.getter
     def backups(self) -> Sequence['outputs.GetRdsBackupsBackupResult']:
+        """
+        A list of Rds Backups.
+        """
         return pulumi.get(self, "backups")
 
     @_builtins.property
     @pulumi.getter(name="dbInstanceId")
     def db_instance_id(self) -> _builtins.str:
+        """
+        (String) The db instance id.
+        """
         return pulumi.get(self, "db_instance_id")
 
     @_builtins.property
@@ -133,7 +145,7 @@ def get_rds_backups(backup_mode: Optional[_builtins.str] = None,
     """
     This data source provides the Rds Backups of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.149.0+.
+    > **NOTE:** Available since v1.149.0+.
 
     ## Example Usage
 
@@ -149,7 +161,7 @@ def get_rds_backups(backup_mode: Optional[_builtins.str] = None,
 
 
     :param _builtins.str backup_mode: BackupMode. Valid values: `Automated` and `Manual`.
-    :param _builtins.str backup_status: Backup task status. Valid values: `Automated` and `Manual`.
+    :param _builtins.str backup_status: Backup task status. Valid values: `Success` and `Failed`.
     :param _builtins.str db_instance_id: The db instance id.
     :param _builtins.str end_time: The end time.
     :param Sequence[_builtins.str] ids: A list of Backup IDs.
@@ -188,7 +200,7 @@ def get_rds_backups_output(backup_mode: pulumi.Input[Optional[_builtins.str]] = 
     """
     This data source provides the Rds Backups of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.149.0+.
+    > **NOTE:** Available since v1.149.0+.
 
     ## Example Usage
 
@@ -204,7 +216,7 @@ def get_rds_backups_output(backup_mode: pulumi.Input[Optional[_builtins.str]] = 
 
 
     :param _builtins.str backup_mode: BackupMode. Valid values: `Automated` and `Manual`.
-    :param _builtins.str backup_status: Backup task status. Valid values: `Automated` and `Manual`.
+    :param _builtins.str backup_status: Backup task status. Valid values: `Success` and `Failed`.
     :param _builtins.str db_instance_id: The db instance id.
     :param _builtins.str end_time: The end time.
     :param Sequence[_builtins.str] ids: A list of Backup IDs.

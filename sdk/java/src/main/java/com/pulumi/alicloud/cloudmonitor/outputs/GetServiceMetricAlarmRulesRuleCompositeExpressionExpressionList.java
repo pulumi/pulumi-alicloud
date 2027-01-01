@@ -12,7 +12,7 @@ import java.util.Objects;
 @CustomType
 public final class GetServiceMetricAlarmRulesRuleCompositeExpressionExpressionList {
     /**
-     * @return Comparison operator for the Warn-level threshold.
+     * @return (String) Comparison operator for the Warn-level threshold.
      * 
      */
     private String comparisonOperator;
@@ -24,24 +24,24 @@ public final class GetServiceMetricAlarmRulesRuleCompositeExpressionExpressionLi
      */
     private String metricName;
     /**
-     * @return The statistical period of the metric.
+     * @return (Int) Aggregation period of the metric.
      * 
      */
     private Integer period;
     /**
-     * @return Statistical method for Warn-level alerts.
+     * @return (String) Statistical method for Warn-level alerts.
      * 
      */
     private String statistics;
     /**
-     * @return Threshold for Warn-level alerts.
+     * @return (String) Threshold for Warn-level alerts.
      * 
      */
     private String threshold;
 
     private GetServiceMetricAlarmRulesRuleCompositeExpressionExpressionList() {}
     /**
-     * @return Comparison operator for the Warn-level threshold.
+     * @return (String) Comparison operator for the Warn-level threshold.
      * 
      */
     public String comparisonOperator() {
@@ -57,21 +57,21 @@ public final class GetServiceMetricAlarmRulesRuleCompositeExpressionExpressionLi
         return this.metricName;
     }
     /**
-     * @return The statistical period of the metric.
+     * @return (Int) Aggregation period of the metric.
      * 
      */
     public Integer period() {
         return this.period;
     }
     /**
-     * @return Statistical method for Warn-level alerts.
+     * @return (String) Statistical method for Warn-level alerts.
      * 
      */
     public String statistics() {
         return this.statistics;
     }
     /**
-     * @return Threshold for Warn-level alerts.
+     * @return (String) Threshold for Warn-level alerts.
      * 
      */
     public String threshold() {

@@ -91,27 +91,27 @@ export class VirtualPhysicalConnection extends pulumi.CustomResource {
     }
 
     /**
-     * The ID of the access point of the physical connection.
+     * (String) The ID of the access point of the physical connection.
      */
     declare public /*out*/ readonly accessPointId: pulumi.Output<string>;
     /**
-     * The physical location where the physical connection access device is located.
+     * (String) The physical location where the physical connection access device is located.
      */
     declare public /*out*/ readonly adLocation: pulumi.Output<string>;
     /**
-     * The bandwidth of the physical connection. Unit: Mbps.
+     * (String) The bandwidth of the physical connection. Unit: Mbps.
      */
     declare public /*out*/ readonly bandwidth: pulumi.Output<string>;
     /**
-     * The commercial status of the physical line. Value:-**Normal**: activated.-**Financialized**: Arrears locked.-**SecurityLocked**: locked for security reasons.
+     * (String) The commercial status of the physical line. Value:-**Normal**: activated.-**Financialized**: Arrears locked.-**SecurityLocked**: locked for security reasons.
      */
     declare public /*out*/ readonly businessStatus: pulumi.Output<string>;
     /**
-     * The circuit code provided by the operator for the physical connection.
+     * (String) The circuit code provided by the operator for the physical connection.
      */
     declare public /*out*/ readonly circuitCode: pulumi.Output<string>;
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -123,33 +123,35 @@ export class VirtualPhysicalConnection extends pulumi.CustomResource {
      */
     declare public readonly dryRun: pulumi.Output<boolean | undefined>;
     /**
-     * The opening time of the physical connection.
+     * (String) The opening time of the physical connection.
      */
     declare public /*out*/ readonly enabledTime: pulumi.Output<string>;
     /**
-     * The expiration time of the shared line.Time is expressed according to ISO8601 standard and UTC time is used. The format is: YYYY-MM-DDThh:mm:ssZ.
+     * (String) The expiration time of the shared line.Time is expressed according to ISO8601 standard and UTC time is used. The format is: YYYY-MM-DDThh:mm:ssZ.
      */
     declare public /*out*/ readonly endTime: pulumi.Output<string>;
     /**
-     * The estimated bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`. **Note**: By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
+     * The estimated bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`.
+     *
+     * > **NOTE:** : By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
      */
     declare public readonly expectSpec: pulumi.Output<string | undefined>;
     /**
-     * Operators that provide access to physical lines. Value:-**CT**: China Telecom.-**CU**: China Unicom.-**CM**: China Mobile.-**CO**: China Other.-**Equinix**:Equinix.-**Other**: Other abroad.
+     * (String) Operators that provide access to physical lines. Value:-**CT**: China Telecom.-**CU**: China Unicom.-**CM**: China Mobile.-**CO**: China Other.-**Equinix**:Equinix.-**Other**: Other abroad.
      */
     declare public /*out*/ readonly lineOperator: pulumi.Output<string>;
     /**
-     * The state of LOA. Value:-**Applying**:LOA application.-**Accept**:LOA application passed.-**Available**:LOA is Available.-**Rejected**:LOA application Rejected.-**Completing**: The dedicated line is under construction.-**Complete**: The construction of the dedicated line is completed.-**Deleted**:LOA has been Deleted.
+     * (String) The state of LOA. Value:-**Applying**:LOA application.-**Accept**:LOA application passed.-**Available**:LOA is Available.-**Rejected**:LOA application Rejected.-**Completing**: The dedicated line is under construction.-**Complete**: The construction of the dedicated line is completed.-**Deleted**:LOA has been Deleted.
      */
     declare public /*out*/ readonly loaStatus: pulumi.Output<string>;
     /**
-     * The payment method of shared dedicated line. Value:
-     * - **PayByPhysicalConnectionOwner**: indicates that the owner of the physical line associated with the shared line pays.
-     * - **PayByVirtualPhysicalConnectionOwner**: indicates that the owner of the shared line pays.
+     * The payment method of the shared dedicated line. Supported values:
+     * - `PayByPhysicalConnectionOwner`: The owner of the physical line associated with the shared line pays.
+     * - `PayByVirtualPhysicalConnectionOwner`: The owner of the shared line pays.
      */
     declare public readonly orderMode: pulumi.Output<string>;
     /**
-     * The ID of the Alibaba Cloud account (primary account) to which the physical connection belongs.
+     * (String) The ID of the Alibaba Cloud account (primary account) to which the physical connection belongs.
      */
     declare public /*out*/ readonly parentPhysicalConnectionAliUid: pulumi.Output<string>;
     /**
@@ -157,19 +159,19 @@ export class VirtualPhysicalConnection extends pulumi.CustomResource {
      */
     declare public readonly parentPhysicalConnectionId: pulumi.Output<string>;
     /**
-     * The geographic location of the local data center.
+     * (String) The geographic location of the local data center.
      */
     declare public /*out*/ readonly peerLocation: pulumi.Output<string>;
     /**
-     * The port number of the physical connection device.
+     * (String) The port number of the physical connection device.
      */
     declare public /*out*/ readonly portNumber: pulumi.Output<string>;
     /**
-     * Physical connection port type. Value:-**100Base-T**: 100 megabytes port.-**1000Base-T**: Gigabit port.-**1000Base-LX**: Gigabit single mode optical port (10km).-**10GBase-T**: 10 Gigabit port.-**10GBase-LR**: 10 Gigabit single mode optical port (10km).-**40GBase-LR**: 40 megabytes single-mode optical port.-**100GBase-LR**: 100,000 megabytes single-mode optical port.
+     * (String) Physical connection port type. Value:-**100Base-T**: 100 megabytes port.-**1000Base-T**: Gigabit port.-**1000Base-LX**: Gigabit single mode optical port (10km).-**10GBase-T**: 10 Gigabit port.-**10GBase-LR**: 10 Gigabit single mode optical port (10km).-**40GBase-LR**: 40 megabytes single-mode optical port.-**100GBase-LR**: 100,000 megabytes single-mode optical port.
      */
     declare public /*out*/ readonly portType: pulumi.Output<string>;
     /**
-     * The ID of the redundant physical connection.
+     * (String) The ID of the redundant physical connection.
      */
     declare public /*out*/ readonly redundantPhysicalConnectionId: pulumi.Output<string>;
     /**
@@ -177,11 +179,13 @@ export class VirtualPhysicalConnection extends pulumi.CustomResource {
      */
     declare public readonly resourceGroupId: pulumi.Output<string>;
     /**
-     * The bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`. **Note**: By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
+     * The bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`.
+     *
+     * > **NOTE:** : By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
      */
     declare public readonly spec: pulumi.Output<string>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -189,7 +193,7 @@ export class VirtualPhysicalConnection extends pulumi.CustomResource {
      */
     declare public readonly virtualPhysicalConnectionName: pulumi.Output<string | undefined>;
     /**
-     * The business status of the shared line. Value:-**Confirmed**: The shared line has been Confirmed to receive.-**UnConfirmed**: The shared line has not been confirmed to be received.-**Deleted**: The shared line has been Deleted.
+     * (String) The business status of the shared line. Value:-**Confirmed**: The shared line has been Confirmed to receive.-**UnConfirmed**: The shared line has not been confirmed to be received.-**Deleted**: The shared line has been Deleted.
      */
     declare public /*out*/ readonly virtualPhysicalConnectionStatus: pulumi.Output<string>;
     /**
@@ -296,27 +300,27 @@ export class VirtualPhysicalConnection extends pulumi.CustomResource {
  */
 export interface VirtualPhysicalConnectionState {
     /**
-     * The ID of the access point of the physical connection.
+     * (String) The ID of the access point of the physical connection.
      */
     accessPointId?: pulumi.Input<string | undefined>;
     /**
-     * The physical location where the physical connection access device is located.
+     * (String) The physical location where the physical connection access device is located.
      */
     adLocation?: pulumi.Input<string | undefined>;
     /**
-     * The bandwidth of the physical connection. Unit: Mbps.
+     * (String) The bandwidth of the physical connection. Unit: Mbps.
      */
     bandwidth?: pulumi.Input<string | undefined>;
     /**
-     * The commercial status of the physical line. Value:-**Normal**: activated.-**Financialized**: Arrears locked.-**SecurityLocked**: locked for security reasons.
+     * (String) The commercial status of the physical line. Value:-**Normal**: activated.-**Financialized**: Arrears locked.-**SecurityLocked**: locked for security reasons.
      */
     businessStatus?: pulumi.Input<string | undefined>;
     /**
-     * The circuit code provided by the operator for the physical connection.
+     * (String) The circuit code provided by the operator for the physical connection.
      */
     circuitCode?: pulumi.Input<string | undefined>;
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -328,33 +332,35 @@ export interface VirtualPhysicalConnectionState {
      */
     dryRun?: pulumi.Input<boolean | undefined>;
     /**
-     * The opening time of the physical connection.
+     * (String) The opening time of the physical connection.
      */
     enabledTime?: pulumi.Input<string | undefined>;
     /**
-     * The expiration time of the shared line.Time is expressed according to ISO8601 standard and UTC time is used. The format is: YYYY-MM-DDThh:mm:ssZ.
+     * (String) The expiration time of the shared line.Time is expressed according to ISO8601 standard and UTC time is used. The format is: YYYY-MM-DDThh:mm:ssZ.
      */
     endTime?: pulumi.Input<string | undefined>;
     /**
-     * The estimated bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`. **Note**: By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
+     * The estimated bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`.
+     *
+     * > **NOTE:** : By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
      */
     expectSpec?: pulumi.Input<string | undefined>;
     /**
-     * Operators that provide access to physical lines. Value:-**CT**: China Telecom.-**CU**: China Unicom.-**CM**: China Mobile.-**CO**: China Other.-**Equinix**:Equinix.-**Other**: Other abroad.
+     * (String) Operators that provide access to physical lines. Value:-**CT**: China Telecom.-**CU**: China Unicom.-**CM**: China Mobile.-**CO**: China Other.-**Equinix**:Equinix.-**Other**: Other abroad.
      */
     lineOperator?: pulumi.Input<string | undefined>;
     /**
-     * The state of LOA. Value:-**Applying**:LOA application.-**Accept**:LOA application passed.-**Available**:LOA is Available.-**Rejected**:LOA application Rejected.-**Completing**: The dedicated line is under construction.-**Complete**: The construction of the dedicated line is completed.-**Deleted**:LOA has been Deleted.
+     * (String) The state of LOA. Value:-**Applying**:LOA application.-**Accept**:LOA application passed.-**Available**:LOA is Available.-**Rejected**:LOA application Rejected.-**Completing**: The dedicated line is under construction.-**Complete**: The construction of the dedicated line is completed.-**Deleted**:LOA has been Deleted.
      */
     loaStatus?: pulumi.Input<string | undefined>;
     /**
-     * The payment method of shared dedicated line. Value:
-     * - **PayByPhysicalConnectionOwner**: indicates that the owner of the physical line associated with the shared line pays.
-     * - **PayByVirtualPhysicalConnectionOwner**: indicates that the owner of the shared line pays.
+     * The payment method of the shared dedicated line. Supported values:
+     * - `PayByPhysicalConnectionOwner`: The owner of the physical line associated with the shared line pays.
+     * - `PayByVirtualPhysicalConnectionOwner`: The owner of the shared line pays.
      */
     orderMode?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the Alibaba Cloud account (primary account) to which the physical connection belongs.
+     * (String) The ID of the Alibaba Cloud account (primary account) to which the physical connection belongs.
      */
     parentPhysicalConnectionAliUid?: pulumi.Input<string | undefined>;
     /**
@@ -362,19 +368,19 @@ export interface VirtualPhysicalConnectionState {
      */
     parentPhysicalConnectionId?: pulumi.Input<string | undefined>;
     /**
-     * The geographic location of the local data center.
+     * (String) The geographic location of the local data center.
      */
     peerLocation?: pulumi.Input<string | undefined>;
     /**
-     * The port number of the physical connection device.
+     * (String) The port number of the physical connection device.
      */
     portNumber?: pulumi.Input<string | undefined>;
     /**
-     * Physical connection port type. Value:-**100Base-T**: 100 megabytes port.-**1000Base-T**: Gigabit port.-**1000Base-LX**: Gigabit single mode optical port (10km).-**10GBase-T**: 10 Gigabit port.-**10GBase-LR**: 10 Gigabit single mode optical port (10km).-**40GBase-LR**: 40 megabytes single-mode optical port.-**100GBase-LR**: 100,000 megabytes single-mode optical port.
+     * (String) Physical connection port type. Value:-**100Base-T**: 100 megabytes port.-**1000Base-T**: Gigabit port.-**1000Base-LX**: Gigabit single mode optical port (10km).-**10GBase-T**: 10 Gigabit port.-**10GBase-LR**: 10 Gigabit single mode optical port (10km).-**40GBase-LR**: 40 megabytes single-mode optical port.-**100GBase-LR**: 100,000 megabytes single-mode optical port.
      */
     portType?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the redundant physical connection.
+     * (String) The ID of the redundant physical connection.
      */
     redundantPhysicalConnectionId?: pulumi.Input<string | undefined>;
     /**
@@ -382,11 +388,13 @@ export interface VirtualPhysicalConnectionState {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`. **Note**: By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
+     * The bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`.
+     *
+     * > **NOTE:** : By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
      */
     spec?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -394,7 +402,7 @@ export interface VirtualPhysicalConnectionState {
      */
     virtualPhysicalConnectionName?: pulumi.Input<string | undefined>;
     /**
-     * The business status of the shared line. Value:-**Confirmed**: The shared line has been Confirmed to receive.-**UnConfirmed**: The shared line has not been confirmed to be received.-**Deleted**: The shared line has been Deleted.
+     * (String) The business status of the shared line. Value:-**Confirmed**: The shared line has been Confirmed to receive.-**UnConfirmed**: The shared line has not been confirmed to be received.-**Deleted**: The shared line has been Deleted.
      */
     virtualPhysicalConnectionStatus?: pulumi.Input<string | undefined>;
     /**
@@ -420,13 +428,15 @@ export interface VirtualPhysicalConnectionArgs {
      */
     dryRun?: pulumi.Input<boolean | undefined>;
     /**
-     * The estimated bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`. **Note**: By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
+     * The estimated bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`.
+     *
+     * > **NOTE:** : By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
      */
     expectSpec?: pulumi.Input<string | undefined>;
     /**
-     * The payment method of shared dedicated line. Value:
-     * - **PayByPhysicalConnectionOwner**: indicates that the owner of the physical line associated with the shared line pays.
-     * - **PayByVirtualPhysicalConnectionOwner**: indicates that the owner of the shared line pays.
+     * The payment method of the shared dedicated line. Supported values:
+     * - `PayByPhysicalConnectionOwner`: The owner of the physical line associated with the shared line pays.
+     * - `PayByVirtualPhysicalConnectionOwner`: The owner of the shared line pays.
      */
     orderMode: pulumi.Input<string>;
     /**
@@ -438,7 +448,9 @@ export interface VirtualPhysicalConnectionArgs {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`. **Note**: By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
+     * The bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`.
+     *
+     * > **NOTE:** : By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
      */
     spec: pulumi.Input<string>;
     /**

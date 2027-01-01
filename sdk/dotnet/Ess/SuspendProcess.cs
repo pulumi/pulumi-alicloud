@@ -127,7 +127,7 @@ namespace Pulumi.AliCloud.Ess
     public partial class SuspendProcess : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Activity type N that you want to suspend. Valid values are: `SCALE_OUT`,`SCALE_IN`,`HealthCheck`,`AlarmNotification` and `ScheduledAction`.
+        /// Activity type N that you want to suspend. Valid values are: `ScaleOut`,`ScaleIn`,`HealthCheck`,`AlarmNotification` and `ScheduledAction`.
         /// </summary>
         [Output("process")]
         public Output<string> Process { get; private set; } = null!;
@@ -185,7 +185,7 @@ namespace Pulumi.AliCloud.Ess
     public sealed class SuspendProcessArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Activity type N that you want to suspend. Valid values are: `SCALE_OUT`,`SCALE_IN`,`HealthCheck`,`AlarmNotification` and `ScheduledAction`.
+        /// Activity type N that you want to suspend. Valid values are: `ScaleOut`,`ScaleIn`,`HealthCheck`,`AlarmNotification` and `ScheduledAction`.
         /// </summary>
         [Input("process", required: true)]
         public Input<string> Process { get; set; } = null!;
@@ -205,7 +205,7 @@ namespace Pulumi.AliCloud.Ess
     public sealed class SuspendProcessState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Activity type N that you want to suspend. Valid values are: `SCALE_OUT`,`SCALE_IN`,`HealthCheck`,`AlarmNotification` and `ScheduledAction`.
+        /// Activity type N that you want to suspend. Valid values are: `ScaleOut`,`ScaleIn`,`HealthCheck`,`AlarmNotification` and `ScheduledAction`.
         /// </summary>
         [Input("process")]
         public Input<string>? Process { get; set; }

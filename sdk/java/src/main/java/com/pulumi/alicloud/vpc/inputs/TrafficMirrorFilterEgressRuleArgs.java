@@ -17,58 +17,157 @@ public final class TrafficMirrorFilterEgressRuleArgs extends com.pulumi.resource
 
     public static final TrafficMirrorFilterEgressRuleArgs Empty = new TrafficMirrorFilterEgressRuleArgs();
 
+    /**
+     * The collection policy of the outbound rule. Valid values:
+     * 
+     */
     @Import(name="action", required=true)
     private Output<String> action;
 
+    /**
+     * @return The collection policy of the outbound rule. Valid values:
+     * 
+     */
     public Output<String> action() {
         return this.action;
     }
 
+    /**
+     * The destination CIDR block of the network traffic for the outbound rule.
+     * 
+     */
     @Import(name="destinationCidrBlock")
     private @Nullable Output<String> destinationCidrBlock;
 
+    /**
+     * @return The destination CIDR block of the network traffic for the outbound rule.
+     * 
+     */
     public Optional<Output<String>> destinationCidrBlock() {
         return Optional.ofNullable(this.destinationCidrBlock);
     }
 
+    /**
+     * The destination port range of the network traffic for the outbound rule. Valid values: `1` to `65535`. Separate the start port and the end port with a forward slash (/). Examples: `1/200` and `80/80`.
+     * 
+     * &gt; **NOTE:**  If `protocol` is set to `ALL` or `ICMP`, you do not need to specify `sourcePortRange`, `destinationPortRange`, which indicates that all ports are allowed.
+     * 
+     */
     @Import(name="destinationPortRange")
     private @Nullable Output<String> destinationPortRange;
 
+    /**
+     * @return The destination port range of the network traffic for the outbound rule. Valid values: `1` to `65535`. Separate the start port and the end port with a forward slash (/). Examples: `1/200` and `80/80`.
+     * 
+     * &gt; **NOTE:**  If `protocol` is set to `ALL` or `ICMP`, you do not need to specify `sourcePortRange`, `destinationPortRange`, which indicates that all ports are allowed.
+     * 
+     */
     public Optional<Output<String>> destinationPortRange() {
         return Optional.ofNullable(this.destinationPortRange);
     }
 
+    /**
+     * The IP version of the instance. Valid values:
+     * - `IPv4`: IPv4 version.
+     * - `IPv6`: IPv6 version.
+     * 
+     */
+    @Import(name="ipVersion")
+    private @Nullable Output<String> ipVersion;
+
+    /**
+     * @return The IP version of the instance. Valid values:
+     * - `IPv4`: IPv4 version.
+     * - `IPv6`: IPv6 version.
+     * 
+     */
+    public Optional<Output<String>> ipVersion() {
+        return Optional.ofNullable(this.ipVersion);
+    }
+
+    /**
+     * The priority of the outbound rule. A smaller value indicates a higher priority. The maximum value of N is 10, which means that you can configure up to 10 outbound rules for a filter.
+     * 
+     */
     @Import(name="priority")
     private @Nullable Output<Integer> priority;
 
+    /**
+     * @return The priority of the outbound rule. A smaller value indicates a higher priority. The maximum value of N is 10, which means that you can configure up to 10 outbound rules for a filter.
+     * 
+     */
     public Optional<Output<Integer>> priority() {
         return Optional.ofNullable(this.priority);
     }
 
+    /**
+     * The protocol type of the network traffic to be mirrored for the outbound rule. Valid values:
+     * - `ALL`: All protocols.
+     * - `ICMP`: Internet Control Message Protocol.
+     * - `TCP`: Transmission Control Protocol.
+     * - `UDP`: User Datagram Protocol.
+     * 
+     * &gt; **NOTE:**  You can also use [IANA protocol numbers](https://www.iana.org/assignments/protocol-numbers).
+     * 
+     */
     @Import(name="protocol", required=true)
     private Output<String> protocol;
 
+    /**
+     * @return The protocol type of the network traffic to be mirrored for the outbound rule. Valid values:
+     * - `ALL`: All protocols.
+     * - `ICMP`: Internet Control Message Protocol.
+     * - `TCP`: Transmission Control Protocol.
+     * - `UDP`: User Datagram Protocol.
+     * 
+     * &gt; **NOTE:**  You can also use [IANA protocol numbers](https://www.iana.org/assignments/protocol-numbers).
+     * 
+     */
     public Output<String> protocol() {
         return this.protocol;
     }
 
+    /**
+     * The source CIDR block of the network traffic for the outbound rule.
+     * 
+     */
     @Import(name="sourceCidrBlock")
     private @Nullable Output<String> sourceCidrBlock;
 
+    /**
+     * @return The source CIDR block of the network traffic for the outbound rule.
+     * 
+     */
     public Optional<Output<String>> sourceCidrBlock() {
         return Optional.ofNullable(this.sourceCidrBlock);
     }
 
+    /**
+     * The source port range of the network traffic for the outbound rule. Valid values: `1` to `65535`. Separate the start port and the end port with a forward slash (/). Examples: `1/200` and `80/80`.
+     * 
+     */
     @Import(name="sourcePortRange")
     private @Nullable Output<String> sourcePortRange;
 
+    /**
+     * @return The source port range of the network traffic for the outbound rule. Valid values: `1` to `65535`. Separate the start port and the end port with a forward slash (/). Examples: `1/200` and `80/80`.
+     * 
+     */
     public Optional<Output<String>> sourcePortRange() {
         return Optional.ofNullable(this.sourcePortRange);
     }
 
+    /**
+     * The status of the outbound rule.
+     * 
+     */
     @Import(name="trafficMirrorFilterRuleStatus")
     private @Nullable Output<String> trafficMirrorFilterRuleStatus;
 
+    /**
+     * @return The status of the outbound rule.
+     * 
+     */
     public Optional<Output<String>> trafficMirrorFilterRuleStatus() {
         return Optional.ofNullable(this.trafficMirrorFilterRuleStatus);
     }
@@ -79,6 +178,7 @@ public final class TrafficMirrorFilterEgressRuleArgs extends com.pulumi.resource
         this.action = $.action;
         this.destinationCidrBlock = $.destinationCidrBlock;
         this.destinationPortRange = $.destinationPortRange;
+        this.ipVersion = $.ipVersion;
         this.priority = $.priority;
         this.protocol = $.protocol;
         this.sourceCidrBlock = $.sourceCidrBlock;
@@ -104,74 +204,211 @@ public final class TrafficMirrorFilterEgressRuleArgs extends com.pulumi.resource
             $ = new TrafficMirrorFilterEgressRuleArgs(Objects.requireNonNull(defaults));
         }
 
+        /**
+         * @param action The collection policy of the outbound rule. Valid values:
+         * 
+         * @return builder
+         * 
+         */
         public Builder action(Output<String> action) {
             $.action = action;
             return this;
         }
 
+        /**
+         * @param action The collection policy of the outbound rule. Valid values:
+         * 
+         * @return builder
+         * 
+         */
         public Builder action(String action) {
             return action(Output.of(action));
         }
 
+        /**
+         * @param destinationCidrBlock The destination CIDR block of the network traffic for the outbound rule.
+         * 
+         * @return builder
+         * 
+         */
         public Builder destinationCidrBlock(@Nullable Output<String> destinationCidrBlock) {
             $.destinationCidrBlock = destinationCidrBlock;
             return this;
         }
 
+        /**
+         * @param destinationCidrBlock The destination CIDR block of the network traffic for the outbound rule.
+         * 
+         * @return builder
+         * 
+         */
         public Builder destinationCidrBlock(String destinationCidrBlock) {
             return destinationCidrBlock(Output.of(destinationCidrBlock));
         }
 
+        /**
+         * @param destinationPortRange The destination port range of the network traffic for the outbound rule. Valid values: `1` to `65535`. Separate the start port and the end port with a forward slash (/). Examples: `1/200` and `80/80`.
+         * 
+         * &gt; **NOTE:**  If `protocol` is set to `ALL` or `ICMP`, you do not need to specify `sourcePortRange`, `destinationPortRange`, which indicates that all ports are allowed.
+         * 
+         * @return builder
+         * 
+         */
         public Builder destinationPortRange(@Nullable Output<String> destinationPortRange) {
             $.destinationPortRange = destinationPortRange;
             return this;
         }
 
+        /**
+         * @param destinationPortRange The destination port range of the network traffic for the outbound rule. Valid values: `1` to `65535`. Separate the start port and the end port with a forward slash (/). Examples: `1/200` and `80/80`.
+         * 
+         * &gt; **NOTE:**  If `protocol` is set to `ALL` or `ICMP`, you do not need to specify `sourcePortRange`, `destinationPortRange`, which indicates that all ports are allowed.
+         * 
+         * @return builder
+         * 
+         */
         public Builder destinationPortRange(String destinationPortRange) {
             return destinationPortRange(Output.of(destinationPortRange));
         }
 
+        /**
+         * @param ipVersion The IP version of the instance. Valid values:
+         * - `IPv4`: IPv4 version.
+         * - `IPv6`: IPv6 version.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder ipVersion(@Nullable Output<String> ipVersion) {
+            $.ipVersion = ipVersion;
+            return this;
+        }
+
+        /**
+         * @param ipVersion The IP version of the instance. Valid values:
+         * - `IPv4`: IPv4 version.
+         * - `IPv6`: IPv6 version.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder ipVersion(String ipVersion) {
+            return ipVersion(Output.of(ipVersion));
+        }
+
+        /**
+         * @param priority The priority of the outbound rule. A smaller value indicates a higher priority. The maximum value of N is 10, which means that you can configure up to 10 outbound rules for a filter.
+         * 
+         * @return builder
+         * 
+         */
         public Builder priority(@Nullable Output<Integer> priority) {
             $.priority = priority;
             return this;
         }
 
+        /**
+         * @param priority The priority of the outbound rule. A smaller value indicates a higher priority. The maximum value of N is 10, which means that you can configure up to 10 outbound rules for a filter.
+         * 
+         * @return builder
+         * 
+         */
         public Builder priority(Integer priority) {
             return priority(Output.of(priority));
         }
 
+        /**
+         * @param protocol The protocol type of the network traffic to be mirrored for the outbound rule. Valid values:
+         * - `ALL`: All protocols.
+         * - `ICMP`: Internet Control Message Protocol.
+         * - `TCP`: Transmission Control Protocol.
+         * - `UDP`: User Datagram Protocol.
+         * 
+         * &gt; **NOTE:**  You can also use [IANA protocol numbers](https://www.iana.org/assignments/protocol-numbers).
+         * 
+         * @return builder
+         * 
+         */
         public Builder protocol(Output<String> protocol) {
             $.protocol = protocol;
             return this;
         }
 
+        /**
+         * @param protocol The protocol type of the network traffic to be mirrored for the outbound rule. Valid values:
+         * - `ALL`: All protocols.
+         * - `ICMP`: Internet Control Message Protocol.
+         * - `TCP`: Transmission Control Protocol.
+         * - `UDP`: User Datagram Protocol.
+         * 
+         * &gt; **NOTE:**  You can also use [IANA protocol numbers](https://www.iana.org/assignments/protocol-numbers).
+         * 
+         * @return builder
+         * 
+         */
         public Builder protocol(String protocol) {
             return protocol(Output.of(protocol));
         }
 
+        /**
+         * @param sourceCidrBlock The source CIDR block of the network traffic for the outbound rule.
+         * 
+         * @return builder
+         * 
+         */
         public Builder sourceCidrBlock(@Nullable Output<String> sourceCidrBlock) {
             $.sourceCidrBlock = sourceCidrBlock;
             return this;
         }
 
+        /**
+         * @param sourceCidrBlock The source CIDR block of the network traffic for the outbound rule.
+         * 
+         * @return builder
+         * 
+         */
         public Builder sourceCidrBlock(String sourceCidrBlock) {
             return sourceCidrBlock(Output.of(sourceCidrBlock));
         }
 
+        /**
+         * @param sourcePortRange The source port range of the network traffic for the outbound rule. Valid values: `1` to `65535`. Separate the start port and the end port with a forward slash (/). Examples: `1/200` and `80/80`.
+         * 
+         * @return builder
+         * 
+         */
         public Builder sourcePortRange(@Nullable Output<String> sourcePortRange) {
             $.sourcePortRange = sourcePortRange;
             return this;
         }
 
+        /**
+         * @param sourcePortRange The source port range of the network traffic for the outbound rule. Valid values: `1` to `65535`. Separate the start port and the end port with a forward slash (/). Examples: `1/200` and `80/80`.
+         * 
+         * @return builder
+         * 
+         */
         public Builder sourcePortRange(String sourcePortRange) {
             return sourcePortRange(Output.of(sourcePortRange));
         }
 
+        /**
+         * @param trafficMirrorFilterRuleStatus The status of the outbound rule.
+         * 
+         * @return builder
+         * 
+         */
         public Builder trafficMirrorFilterRuleStatus(@Nullable Output<String> trafficMirrorFilterRuleStatus) {
             $.trafficMirrorFilterRuleStatus = trafficMirrorFilterRuleStatus;
             return this;
         }
 
+        /**
+         * @param trafficMirrorFilterRuleStatus The status of the outbound rule.
+         * 
+         * @return builder
+         * 
+         */
         public Builder trafficMirrorFilterRuleStatus(String trafficMirrorFilterRuleStatus) {
             return trafficMirrorFilterRuleStatus(Output.of(trafficMirrorFilterRuleStatus));
         }

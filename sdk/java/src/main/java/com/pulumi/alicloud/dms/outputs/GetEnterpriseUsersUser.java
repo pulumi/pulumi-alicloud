@@ -13,114 +13,122 @@ import java.util.Objects;
 @CustomType
 public final class GetEnterpriseUsersUser {
     /**
-     * @return The Alibaba Cloud unique ID (UID) of the user.
+     * @return (String) The Alibaba Cloud unique ID (UID) of the user.
      * 
      */
     private String id;
     /**
-     * @return The DingTalk number or mobile number of the user.
+     * @return (String) The DingTalk number or mobile number of the user.
      * 
      */
     private String mobile;
     /**
-     * @return The nickname of the user.
+     * @return (String) The nickname of the user.
      * 
      */
     private String nickName;
     /**
-     * @return The Alibaba Cloud unique ID (UID) of the parent account if the user corresponds to a Resource Access Management (RAM) user.
+     * @return (Int) The Alibaba Cloud unique ID (UID) of the parent account if the user corresponds to a Resource Access Management (RAM) user.
      * 
      */
     private Integer parentUid;
     /**
-     * @return The list ids of the role that the user plays.
+     * @return (List) The list ids of the role that the user plays.
      * 
      */
     private List<Integer> roleIds;
     /**
-     * @return The list names of the role that he user plays.
+     * @return (List) The list names of the role that he user plays.
      * 
      */
     private List<String> roleNames;
     /**
-     * @return The status of the user.
+     * @return The status of the user. Valid values: `DELETE`, `DISABLE`, `NORMAL`.
      * 
      */
     private String status;
+    /**
+     * @return (String) The UID of the user.
+     * 
+     */
     private String uid;
     /**
-     * @return The ID of the user.
+     * @return (String) The ID of the user.
      * 
      */
     private String userId;
     /**
-     * @return The nickname of the user.
+     * @return (String) The nickname of the user.
      * 
      */
     private String userName;
 
     private GetEnterpriseUsersUser() {}
     /**
-     * @return The Alibaba Cloud unique ID (UID) of the user.
+     * @return (String) The Alibaba Cloud unique ID (UID) of the user.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The DingTalk number or mobile number of the user.
+     * @return (String) The DingTalk number or mobile number of the user.
      * 
      */
     public String mobile() {
         return this.mobile;
     }
     /**
-     * @return The nickname of the user.
+     * @return (String) The nickname of the user.
      * 
      */
     public String nickName() {
         return this.nickName;
     }
     /**
-     * @return The Alibaba Cloud unique ID (UID) of the parent account if the user corresponds to a Resource Access Management (RAM) user.
+     * @return (Int) The Alibaba Cloud unique ID (UID) of the parent account if the user corresponds to a Resource Access Management (RAM) user.
      * 
      */
     public Integer parentUid() {
         return this.parentUid;
     }
     /**
-     * @return The list ids of the role that the user plays.
+     * @return (List) The list ids of the role that the user plays.
      * 
      */
     public List<Integer> roleIds() {
         return this.roleIds;
     }
     /**
-     * @return The list names of the role that he user plays.
+     * @return (List) The list names of the role that he user plays.
      * 
      */
     public List<String> roleNames() {
         return this.roleNames;
     }
     /**
-     * @return The status of the user.
+     * @return The status of the user. Valid values: `DELETE`, `DISABLE`, `NORMAL`.
      * 
      */
     public String status() {
         return this.status;
     }
+    /**
+     * @return (String) The UID of the user.
+     * 
+     */
     public String uid() {
         return this.uid;
     }
     /**
-     * @return The ID of the user.
+     * @return (String) The ID of the user.
      * 
      */
     public String userId() {
         return this.userId;
     }
     /**
-     * @return The nickname of the user.
+     * @return (String) The nickname of the user.
      * 
      */
     public String userName() {

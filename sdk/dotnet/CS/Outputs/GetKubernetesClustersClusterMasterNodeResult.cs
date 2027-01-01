@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.CS.Outputs
     public sealed class GetKubernetesClustersClusterMasterNodeResult
     {
         /// <summary>
-        /// ID of the node.
+        /// (String) ID of the node.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Node name.
+        /// (String) Node name.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The private IP address of node.
+        /// (String) The private IP address of node.
         /// </summary>
         public readonly string PrivateIp;
 

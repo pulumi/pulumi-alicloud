@@ -92,7 +92,7 @@ namespace Pulumi.AliCloud.Ecs
         public Output<Outputs.AutoSnapshotPolicyCopyEncryptionConfiguration?> CopyEncryptionConfiguration { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.236.0) The time when the automatic snapshot policy was created. The time follows the ISO 8601 standard in the yyyy-MM-ddThh:mm:ssZ format. The time is displayed in UTC.
+        /// (String, Available since v1.236.0) The time when the automatic snapshot policy was created. The time follows the ISO 8601 standard in the yyyy-MM-ddThh:mm:ssZ format. The time is displayed in UTC.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -111,7 +111,7 @@ namespace Pulumi.AliCloud.Ecs
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.236.0) The region ID of the automatic snapshot policy.
+        /// (String, Available since v1.236.0) The region ID of the automatic snapshot policy.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
@@ -136,7 +136,7 @@ namespace Pulumi.AliCloud.Ecs
         public Output<int> RetentionDays { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the automatic snapshot policy.
+        /// (String) The status of the automatic snapshot policy.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -376,7 +376,7 @@ namespace Pulumi.AliCloud.Ecs
         public Input<Inputs.AutoSnapshotPolicyCopyEncryptionConfigurationGetArgs>? CopyEncryptionConfiguration { get; set; }
 
         /// <summary>
-        /// (Available since v1.236.0) The time when the automatic snapshot policy was created. The time follows the ISO 8601 standard in the yyyy-MM-ddThh:mm:ssZ format. The time is displayed in UTC.
+        /// (String, Available since v1.236.0) The time when the automatic snapshot policy was created. The time follows the ISO 8601 standard in the yyyy-MM-ddThh:mm:ssZ format. The time is displayed in UTC.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -395,7 +395,7 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// (Available since v1.236.0) The region ID of the automatic snapshot policy.
+        /// (String, Available since v1.236.0) The region ID of the automatic snapshot policy.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
@@ -426,7 +426,7 @@ namespace Pulumi.AliCloud.Ecs
         public Input<int>? RetentionDays { get; set; }
 
         /// <summary>
-        /// The status of the automatic snapshot policy.
+        /// (String) The status of the automatic snapshot policy.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

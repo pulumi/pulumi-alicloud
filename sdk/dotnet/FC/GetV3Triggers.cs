@@ -327,17 +327,17 @@ namespace Pulumi.AliCloud.FC
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Trigger IDs.
+        /// (List) A list of Trigger IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of name of Triggers.
+        /// (List) A list of name of Triggers.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of Trigger Entries. Each element contains the following attributes:
+        /// A list of Trigger Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetV3TriggersTriggerResult> Triggers;
 

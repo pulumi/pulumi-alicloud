@@ -125,6 +125,20 @@ public class EcsDedicatedHostCluster extends com.pulumi.resources.CustomResource
         return Codegen.optional(this.dryRun);
     }
     /**
+     * (Computed, String, Available since v2.8.0) The ID of the resource group to which the dedicated host cluster belongs. It is empty when the cluster belongs to the default resource group.
+     * 
+     */
+    @Export(name="resourceGroupId", refs={String.class}, tree="[0]")
+    private Output<String> resourceGroupId;
+
+    /**
+     * @return (Computed, String, Available since v2.8.0) The ID of the resource group to which the dedicated host cluster belongs. It is empty when the cluster belongs to the default resource group.
+     * 
+     */
+    public Output<String> resourceGroupId() {
+        return this.resourceGroupId;
+    }
+    /**
      * A mapping of tags to assign to the resource.
      * 
      */

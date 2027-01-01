@@ -38,21 +38,21 @@ import (
 //			}
 //			role, err := ram.NewRole(ctx, "role", &ram.RoleArgs{
 //				Name: pulumi.String("roleName"),
-//				Document: pulumi.String(`    {
-//	      \"Statement\": [
-//	        {
-//	          \"Action\": \"sts:AssumeRole\",
-//	          \"Effect\": \"Allow\",
-//	          \"Principal\": {
-//	            \"Service\": [
-//	              \"apigateway.aliyuncs.com\",
-//	              \"ecs.aliyuncs.com\"
-//	            ]
-//	          }
-//	        }
-//	      ],
-//	      \"Version\": \"1\"
+//				Document: pulumi.String(`{
+//	  \"Statement\": [
+//	    {
+//	      \"Action\": \"sts:AssumeRole\",
+//	      \"Effect\": \"Allow\",
+//	      \"Principal\": {
+//	        \"Service\": [
+//	          \"apigateway.aliyuncs.com\",
+//	          \"ecs.aliyuncs.com\"
+//	        ]
+//	      }
 //	    }
+//	  ],
+//	  \"Version\": \"1\"
+//	}
 //
 // `),
 //
@@ -70,22 +70,22 @@ import (
 //			}
 //			policy, err := ram.NewPolicy(ctx, "policy", &ram.PolicyArgs{
 //				PolicyName: pulumi.Sprintf("tf-example-%v", defaultInteger.Result),
-//				PolicyDocument: pulumi.String(`  {
-//	    \"Statement\": [
-//	      {
-//	        \"Action\": [
-//	          \"oss:ListObjects\",
-//	          \"oss:GetObject\"
-//	        ],
-//	        \"Effect\": \"Allow\",
-//	        \"Resource\": [
-//	          \"acs:oss:*:*:mybucket\",
-//	          \"acs:oss:*:*:mybucket/*\"
-//	        ]
-//	      }
-//	    ],
-//	      \"Version\": \"1\"
-//	  }
+//				PolicyDocument: pulumi.String(`{
+//	  \"Statement\": [
+//	    {
+//	      \"Action\": [
+//	        \"oss:ListObjects\",
+//	        \"oss:GetObject\"
+//	      ],
+//	      \"Effect\": \"Allow\",
+//	      \"Resource\": [
+//	        \"acs:oss:*:*:mybucket\",
+//	        \"acs:oss:*:*:mybucket/*\"
+//	      ]
+//	    }
+//	  ],
+//	    \"Version\": \"1\"
+//	}
 //
 // `),
 //
@@ -138,11 +138,11 @@ type GetRolePolicyAttachmentsArgs struct {
 
 // A collection of values returned by getRolePolicyAttachments.
 type GetRolePolicyAttachmentsResult struct {
-	// A list of Role Policy Attachment Entries. Each element contains the following attributes:
+	// A list of Role Policy Attachment Entries.
 	Attachments []GetRolePolicyAttachmentsAttachment `pulumi:"attachments"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Role Policy Attachment IDs.
+	// (List) A list of Role Policy Attachment IDs.
 	Ids        []string `pulumi:"ids"`
 	OutputFile *string  `pulumi:"outputFile"`
 	RoleName   string   `pulumi:"roleName"`
@@ -182,7 +182,7 @@ func (o GetRolePolicyAttachmentsResultOutput) ToGetRolePolicyAttachmentsResultOu
 	return o
 }
 
-// A list of Role Policy Attachment Entries. Each element contains the following attributes:
+// A list of Role Policy Attachment Entries.
 func (o GetRolePolicyAttachmentsResultOutput) Attachments() GetRolePolicyAttachmentsAttachmentArrayOutput {
 	return o.ApplyT(func(v GetRolePolicyAttachmentsResult) []GetRolePolicyAttachmentsAttachment { return v.Attachments }).(GetRolePolicyAttachmentsAttachmentArrayOutput)
 }
@@ -192,7 +192,7 @@ func (o GetRolePolicyAttachmentsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRolePolicyAttachmentsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Role Policy Attachment IDs.
+// (List) A list of Role Policy Attachment IDs.
 func (o GetRolePolicyAttachmentsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRolePolicyAttachmentsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }

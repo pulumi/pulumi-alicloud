@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.CR.Outputs
     public sealed class GetNamespacesNamespaceResult
     {
         /// <summary>
-        /// Boolean, when it set to true, repositories are automatically created when pushing new images. If it set to false, you create repository for images before pushing.
+        /// (Bool) Boolean, when it set to true, repositories are automatically created when pushing new images. If it set to false, you create repository for images before pushing.
         /// </summary>
         public readonly bool AutoCreate;
         /// <summary>
-        /// `PUBLIC` or `PRIVATE`, default repository visibility in this namespace.
+        /// (String) `PUBLIC` or `PRIVATE`, default repository visibility in this namespace.
         /// </summary>
         public readonly string DefaultVisibility;
         /// <summary>
-        /// Name of Container Registry namespace.
+        /// (String) Name of Container Registry namespace.
         /// </summary>
         public readonly string Name;
 

@@ -20,77 +20,77 @@ public final class GetInstancesInstance {
      */
     private String architectureType;
     /**
-     * @return Indicates whether auto-renewal is enabled for the instance.
+     * @return (Bool) Indicates whether auto-renewal is enabled for the instance.
      * 
      */
     private Boolean autoRenew;
     /**
-     * @return The duration for which the instance is automatically renewed. Unit: months.
+     * @return (Int) The duration for which the instance is automatically renewed. Unit: months.
      * 
      */
     private Integer autoRenewPeriod;
     /**
-     * @return It has been deprecated from provider version 1.101.0 and `zoneId` instead.
+     * @return (String) It has been deprecated from provider version 1.101.0 and `zoneId` instead.
      * 
      */
     private String availabilityZone;
     /**
-     * @return Instance bandwidth limit. Unit: Mbit/s.
+     * @return (Int) Instance bandwidth limit. Unit: Mbit/s.
      * 
      */
     private Integer bandwidth;
     /**
-     * @return Capacity of the applied Tair (Redis OSS-Compatible) And Memcached (KVStore) Classic Instance. Unit: MB.
+     * @return (Int) Capacity of the applied Tair (Redis OSS-Compatible) And Memcached (KVStore) Classic Instance. Unit: MB.
      * 
      */
     private Integer capacity;
     /**
-     * @return It has been deprecated from provider version 1.101.0 and `paymentType` instead.
+     * @return (String) It has been deprecated from provider version 1.101.0 and `paymentType` instead.
      * 
      */
     private String chargeType;
     /**
-     * @return The parameter configuration of the instance.
+     * @return (Map) The parameter configuration of the instance.
      * 
      */
     private Map<String,String> config;
     /**
-     * @return Instance connection domain (only Intranet access supported).
+     * @return (String) Instance connection domain (only Intranet access supported).
      * 
      */
     private String connectionDomain;
     /**
-     * @return The connection mode of the instance.
+     * @return (String) The connection mode of the instance.
      * 
      */
     private String connectionMode;
     /**
-     * @return IIt has been deprecated from provider version 1.101.0 and `maxConnections` instead.
+     * @return (Int) IIt has been deprecated from provider version 1.101.0 and `maxConnections` instead.
      * 
      */
     private Integer connections;
     /**
-     * @return Creation time of the instance.
+     * @return (String) Creation time of the instance.
      * 
      */
     private String createTime;
     /**
-     * @return The ID of the instance.
+     * @return (String) The ID of the instance.
      * 
      */
     private String dbInstanceId;
     /**
-     * @return The name of the instance.
+     * @return (String) The name of the instance.
      * 
      */
     private String dbInstanceName;
     /**
-     * @return The time when the instance was destroyed.
+     * @return (String) The time when the instance was destroyed.
      * 
      */
     private String destroyTime;
     /**
-     * @return Expiration time. Pay-As-You-Go instances are never expire.
+     * @return (String) Expiration time. Pay-As-You-Go instances are never expire.
      * 
      */
     private String endTime;
@@ -100,17 +100,17 @@ public final class GetInstancesInstance {
      */
     private String engineVersion;
     /**
-     * @return It has been deprecated from provider version 1.101.0 and `endTime` instead.
+     * @return (String) It has been deprecated from provider version 1.101.0 and `endTime` instead.
      * 
      */
     private String expireTime;
     /**
-     * @return Indicates whether there was an order of renewal with configuration change that had not taken effect.
+     * @return (Bool) Indicates whether there was an order of renewal with configuration change that had not taken effect.
      * 
      */
     private Boolean hasRenewChangeOrder;
     /**
-     * @return The ID of the instance.
+     * @return (String) The ID of the instance.
      * 
      */
     private String id;
@@ -120,7 +120,7 @@ public final class GetInstancesInstance {
      */
     private String instanceClass;
     /**
-     * @return Indicates whether the release protection feature is enabled for the instance.
+     * @return (Bool) Indicates whether the release protection feature is enabled for the instance.
      * 
      */
     private Boolean instanceReleaseProtection;
@@ -130,27 +130,27 @@ public final class GetInstancesInstance {
      */
     private String instanceType;
     /**
-     * @return Indicates whether the instance is managed by Relational Database Service (RDS).
+     * @return (Bool) Indicates whether the instance is managed by Relational Database Service (RDS).
      * 
      */
     private Boolean isRds;
     /**
-     * @return The end time of the maintenance window. The time is in the HH:mmZ format. The time is displayed in UTC.
+     * @return (String) The end time of the maintenance window. The time is in the HH:mmZ format. The time is displayed in UTC.
      * 
      */
     private String maintainEndTime;
     /**
-     * @return The start time of the maintenance window. The time is in the HH:mmZ format. The time is displayed in UTC.
+     * @return (String) The start time of the maintenance window. The time is in the HH:mmZ format. The time is displayed in UTC.
      * 
      */
     private String maintainStartTime;
     /**
-     * @return Instance connection quantity limit. Unit: count.
+     * @return (Int) Instance connection quantity limit. Unit: count.
      * 
      */
     private Integer maxConnections;
     /**
-     * @return It has been deprecated from provider version 1.101.0 and `dbInstanceName` instead.
+     * @return (String) It has been deprecated from provider version 1.101.0 and `dbInstanceName` instead.
      * 
      */
     private String name;
@@ -160,12 +160,12 @@ public final class GetInstancesInstance {
      */
     private String networkType;
     /**
-     * @return The node type of the instance.
+     * @return (String) The node type of the instance.
      * 
      */
     private String nodeType;
     /**
-     * @return The type of the package.
+     * @return (String) The type of the package.
      * 
      */
     private String packageType;
@@ -175,27 +175,27 @@ public final class GetInstancesInstance {
      */
     private String paymentType;
     /**
-     * @return The service port of the instance.
+     * @return (Int) The service port of the instance.
      * 
      */
     private Integer port;
     /**
-     * @return Private IP address of the instance.
+     * @return (String) Private IP address of the instance.
      * 
      */
     private String privateIp;
     /**
-     * @return The queries per second (QPS) supported by the instance.
+     * @return (Int) The queries per second (QPS) supported by the instance.
      * 
      */
     private Integer qps;
     /**
-     * @return Region ID the instance belongs to.
+     * @return (String) Region ID the instance belongs to.
      * 
      */
     private String regionId;
     /**
-     * @return The logical ID of the replica instance.
+     * @return (String) The logical ID of the replica instance.
      * 
      */
     private String replacateId;
@@ -210,32 +210,32 @@ public final class GetInstancesInstance {
      */
     private String searchKey;
     /**
-     * @return The ID of the secondary zone to which you want to migrate the Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance.
+     * @return (String) The ID of the secondary zone to which you want to migrate the Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance.
      * 
      */
     private String secondaryZoneId;
     /**
-     * @return The ID of the security group associated with the instance.
+     * @return (String) The ID of the security group associated with the instance.
      * 
      */
     private String securityGroupId;
     /**
-     * @return By default, this parameter is left empty. The attribute of the whitelist. The console does not display the whitelist whose value of this parameter is hidden
+     * @return (String) By default, this parameter is left empty. The attribute of the whitelist. The console does not display the whitelist whose value of this parameter is hidden
      * 
      */
     private String securityIpGroupAttribute;
     /**
-     * @return The name of the IP address whitelist.
+     * @return (String) The name of the IP address whitelist.
      * 
      */
     private String securityIpGroupName;
     /**
-     * @return The IP addresses in the whitelist.
+     * @return (List) The IP addresses in the whitelist.
      * 
      */
     private List<String> securityIps;
     /**
-     * @return Indicates whether SSL encryption is enabled.
+     * @return (String) Indicates whether SSL encryption is enabled.
      * 
      */
     private String sslEnable;
@@ -250,17 +250,17 @@ public final class GetInstancesInstance {
      */
     private Map<String,String> tags;
     /**
-     * @return The username of the instance.
+     * @return (String) The username of the instance.
      * 
      */
     private String userName;
     /**
-     * @return Indicates whether password authentication is enabled. Valid values: Open, Close.
+     * @return (String) Indicates whether password authentication is enabled. Valid values: `Open`, `Close`.
      * 
      */
     private String vpcAuthMode;
     /**
-     * @return Connection port of the instance.
+     * @return (String) Connection port of the instance.
      * 
      */
     private String vpcCloudInstanceId;
@@ -289,105 +289,105 @@ public final class GetInstancesInstance {
         return this.architectureType;
     }
     /**
-     * @return Indicates whether auto-renewal is enabled for the instance.
+     * @return (Bool) Indicates whether auto-renewal is enabled for the instance.
      * 
      */
     public Boolean autoRenew() {
         return this.autoRenew;
     }
     /**
-     * @return The duration for which the instance is automatically renewed. Unit: months.
+     * @return (Int) The duration for which the instance is automatically renewed. Unit: months.
      * 
      */
     public Integer autoRenewPeriod() {
         return this.autoRenewPeriod;
     }
     /**
-     * @return It has been deprecated from provider version 1.101.0 and `zoneId` instead.
+     * @return (String) It has been deprecated from provider version 1.101.0 and `zoneId` instead.
      * 
      */
     public String availabilityZone() {
         return this.availabilityZone;
     }
     /**
-     * @return Instance bandwidth limit. Unit: Mbit/s.
+     * @return (Int) Instance bandwidth limit. Unit: Mbit/s.
      * 
      */
     public Integer bandwidth() {
         return this.bandwidth;
     }
     /**
-     * @return Capacity of the applied Tair (Redis OSS-Compatible) And Memcached (KVStore) Classic Instance. Unit: MB.
+     * @return (Int) Capacity of the applied Tair (Redis OSS-Compatible) And Memcached (KVStore) Classic Instance. Unit: MB.
      * 
      */
     public Integer capacity() {
         return this.capacity;
     }
     /**
-     * @return It has been deprecated from provider version 1.101.0 and `paymentType` instead.
+     * @return (String) It has been deprecated from provider version 1.101.0 and `paymentType` instead.
      * 
      */
     public String chargeType() {
         return this.chargeType;
     }
     /**
-     * @return The parameter configuration of the instance.
+     * @return (Map) The parameter configuration of the instance.
      * 
      */
     public Map<String,String> config() {
         return this.config;
     }
     /**
-     * @return Instance connection domain (only Intranet access supported).
+     * @return (String) Instance connection domain (only Intranet access supported).
      * 
      */
     public String connectionDomain() {
         return this.connectionDomain;
     }
     /**
-     * @return The connection mode of the instance.
+     * @return (String) The connection mode of the instance.
      * 
      */
     public String connectionMode() {
         return this.connectionMode;
     }
     /**
-     * @return IIt has been deprecated from provider version 1.101.0 and `maxConnections` instead.
+     * @return (Int) IIt has been deprecated from provider version 1.101.0 and `maxConnections` instead.
      * 
      */
     public Integer connections() {
         return this.connections;
     }
     /**
-     * @return Creation time of the instance.
+     * @return (String) Creation time of the instance.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The ID of the instance.
+     * @return (String) The ID of the instance.
      * 
      */
     public String dbInstanceId() {
         return this.dbInstanceId;
     }
     /**
-     * @return The name of the instance.
+     * @return (String) The name of the instance.
      * 
      */
     public String dbInstanceName() {
         return this.dbInstanceName;
     }
     /**
-     * @return The time when the instance was destroyed.
+     * @return (String) The time when the instance was destroyed.
      * 
      */
     public String destroyTime() {
         return this.destroyTime;
     }
     /**
-     * @return Expiration time. Pay-As-You-Go instances are never expire.
+     * @return (String) Expiration time. Pay-As-You-Go instances are never expire.
      * 
      */
     public String endTime() {
@@ -401,21 +401,21 @@ public final class GetInstancesInstance {
         return this.engineVersion;
     }
     /**
-     * @return It has been deprecated from provider version 1.101.0 and `endTime` instead.
+     * @return (String) It has been deprecated from provider version 1.101.0 and `endTime` instead.
      * 
      */
     public String expireTime() {
         return this.expireTime;
     }
     /**
-     * @return Indicates whether there was an order of renewal with configuration change that had not taken effect.
+     * @return (Bool) Indicates whether there was an order of renewal with configuration change that had not taken effect.
      * 
      */
     public Boolean hasRenewChangeOrder() {
         return this.hasRenewChangeOrder;
     }
     /**
-     * @return The ID of the instance.
+     * @return (String) The ID of the instance.
      * 
      */
     public String id() {
@@ -429,7 +429,7 @@ public final class GetInstancesInstance {
         return this.instanceClass;
     }
     /**
-     * @return Indicates whether the release protection feature is enabled for the instance.
+     * @return (Bool) Indicates whether the release protection feature is enabled for the instance.
      * 
      */
     public Boolean instanceReleaseProtection() {
@@ -443,35 +443,35 @@ public final class GetInstancesInstance {
         return this.instanceType;
     }
     /**
-     * @return Indicates whether the instance is managed by Relational Database Service (RDS).
+     * @return (Bool) Indicates whether the instance is managed by Relational Database Service (RDS).
      * 
      */
     public Boolean isRds() {
         return this.isRds;
     }
     /**
-     * @return The end time of the maintenance window. The time is in the HH:mmZ format. The time is displayed in UTC.
+     * @return (String) The end time of the maintenance window. The time is in the HH:mmZ format. The time is displayed in UTC.
      * 
      */
     public String maintainEndTime() {
         return this.maintainEndTime;
     }
     /**
-     * @return The start time of the maintenance window. The time is in the HH:mmZ format. The time is displayed in UTC.
+     * @return (String) The start time of the maintenance window. The time is in the HH:mmZ format. The time is displayed in UTC.
      * 
      */
     public String maintainStartTime() {
         return this.maintainStartTime;
     }
     /**
-     * @return Instance connection quantity limit. Unit: count.
+     * @return (Int) Instance connection quantity limit. Unit: count.
      * 
      */
     public Integer maxConnections() {
         return this.maxConnections;
     }
     /**
-     * @return It has been deprecated from provider version 1.101.0 and `dbInstanceName` instead.
+     * @return (String) It has been deprecated from provider version 1.101.0 and `dbInstanceName` instead.
      * 
      */
     public String name() {
@@ -485,14 +485,14 @@ public final class GetInstancesInstance {
         return this.networkType;
     }
     /**
-     * @return The node type of the instance.
+     * @return (String) The node type of the instance.
      * 
      */
     public String nodeType() {
         return this.nodeType;
     }
     /**
-     * @return The type of the package.
+     * @return (String) The type of the package.
      * 
      */
     public String packageType() {
@@ -506,35 +506,35 @@ public final class GetInstancesInstance {
         return this.paymentType;
     }
     /**
-     * @return The service port of the instance.
+     * @return (Int) The service port of the instance.
      * 
      */
     public Integer port() {
         return this.port;
     }
     /**
-     * @return Private IP address of the instance.
+     * @return (String) Private IP address of the instance.
      * 
      */
     public String privateIp() {
         return this.privateIp;
     }
     /**
-     * @return The queries per second (QPS) supported by the instance.
+     * @return (Int) The queries per second (QPS) supported by the instance.
      * 
      */
     public Integer qps() {
         return this.qps;
     }
     /**
-     * @return Region ID the instance belongs to.
+     * @return (String) Region ID the instance belongs to.
      * 
      */
     public String regionId() {
         return this.regionId;
     }
     /**
-     * @return The logical ID of the replica instance.
+     * @return (String) The logical ID of the replica instance.
      * 
      */
     public String replacateId() {
@@ -555,42 +555,42 @@ public final class GetInstancesInstance {
         return this.searchKey;
     }
     /**
-     * @return The ID of the secondary zone to which you want to migrate the Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance.
+     * @return (String) The ID of the secondary zone to which you want to migrate the Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance.
      * 
      */
     public String secondaryZoneId() {
         return this.secondaryZoneId;
     }
     /**
-     * @return The ID of the security group associated with the instance.
+     * @return (String) The ID of the security group associated with the instance.
      * 
      */
     public String securityGroupId() {
         return this.securityGroupId;
     }
     /**
-     * @return By default, this parameter is left empty. The attribute of the whitelist. The console does not display the whitelist whose value of this parameter is hidden
+     * @return (String) By default, this parameter is left empty. The attribute of the whitelist. The console does not display the whitelist whose value of this parameter is hidden
      * 
      */
     public String securityIpGroupAttribute() {
         return this.securityIpGroupAttribute;
     }
     /**
-     * @return The name of the IP address whitelist.
+     * @return (String) The name of the IP address whitelist.
      * 
      */
     public String securityIpGroupName() {
         return this.securityIpGroupName;
     }
     /**
-     * @return The IP addresses in the whitelist.
+     * @return (List) The IP addresses in the whitelist.
      * 
      */
     public List<String> securityIps() {
         return this.securityIps;
     }
     /**
-     * @return Indicates whether SSL encryption is enabled.
+     * @return (String) Indicates whether SSL encryption is enabled.
      * 
      */
     public String sslEnable() {
@@ -611,21 +611,21 @@ public final class GetInstancesInstance {
         return this.tags;
     }
     /**
-     * @return The username of the instance.
+     * @return (String) The username of the instance.
      * 
      */
     public String userName() {
         return this.userName;
     }
     /**
-     * @return Indicates whether password authentication is enabled. Valid values: Open, Close.
+     * @return (String) Indicates whether password authentication is enabled. Valid values: `Open`, `Close`.
      * 
      */
     public String vpcAuthMode() {
         return this.vpcAuthMode;
     }
     /**
-     * @return Connection port of the instance.
+     * @return (String) Connection port of the instance.
      * 
      */
     public String vpcCloudInstanceId() {

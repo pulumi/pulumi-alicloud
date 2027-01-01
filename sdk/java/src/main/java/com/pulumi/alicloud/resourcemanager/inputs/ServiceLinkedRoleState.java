@@ -16,14 +16,14 @@ public final class ServiceLinkedRoleState extends com.pulumi.resources.ResourceA
     public static final ServiceLinkedRoleState Empty = new ServiceLinkedRoleState();
 
     /**
-     * The Alibaba Cloud Resource Name (ARN) of the role.
+     * (String) The Alibaba Cloud Resource Name (ARN) of the role.
      * 
      */
     @Import(name="arn")
     private @Nullable Output<String> arn;
 
     /**
-     * @return The Alibaba Cloud Resource Name (ARN) of the role.
+     * @return (String) The Alibaba Cloud Resource Name (ARN) of the role.
      * 
      */
     public Optional<Output<String>> arn() {
@@ -31,14 +31,14 @@ public final class ServiceLinkedRoleState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The suffix of the role name. Only a few service linked roles support custom suffixes. The role name (including its suffix) must be 1 to 64 characters in length and can contain letters, digits, periods (.), and hyphens (-). For example, if the suffix is Example, the role name is ServiceLinkedRoleName_Example.
+     * The suffix of the role name. Only a few service linked roles support custom suffixes. The role name (including its suffix) must be 1 to 64 characters in length and can contain letters, digits, periods (.), and hyphens (-). For example, if the suffix is Example, the role name is `ServiceLinkedRoleName_Example`.
      * 
      */
     @Import(name="customSuffix")
     private @Nullable Output<String> customSuffix;
 
     /**
-     * @return The suffix of the role name. Only a few service linked roles support custom suffixes. The role name (including its suffix) must be 1 to 64 characters in length and can contain letters, digits, periods (.), and hyphens (-). For example, if the suffix is Example, the role name is ServiceLinkedRoleName_Example.
+     * @return The suffix of the role name. Only a few service linked roles support custom suffixes. The role name (including its suffix) must be 1 to 64 characters in length and can contain letters, digits, periods (.), and hyphens (-). For example, if the suffix is Example, the role name is `ServiceLinkedRoleName_Example`.
      * 
      */
     public Optional<Output<String>> customSuffix() {
@@ -61,14 +61,14 @@ public final class ServiceLinkedRoleState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The ID of the role.
+     * (String) The ID of the role.
      * 
      */
     @Import(name="roleId")
     private @Nullable Output<String> roleId;
 
     /**
-     * @return The ID of the role.
+     * @return (String) The ID of the role.
      * 
      */
     public Optional<Output<String>> roleId() {
@@ -76,14 +76,14 @@ public final class ServiceLinkedRoleState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The name of the role.
+     * (String) The name of the role.
      * 
      */
     @Import(name="roleName")
     private @Nullable Output<String> roleName;
 
     /**
-     * @return The name of the role.
+     * @return (String) The name of the role.
      * 
      */
     public Optional<Output<String>> roleName() {
@@ -135,7 +135,7 @@ public final class ServiceLinkedRoleState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param arn The Alibaba Cloud Resource Name (ARN) of the role.
+         * @param arn (String) The Alibaba Cloud Resource Name (ARN) of the role.
          * 
          * @return builder
          * 
@@ -146,7 +146,7 @@ public final class ServiceLinkedRoleState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param arn The Alibaba Cloud Resource Name (ARN) of the role.
+         * @param arn (String) The Alibaba Cloud Resource Name (ARN) of the role.
          * 
          * @return builder
          * 
@@ -156,7 +156,7 @@ public final class ServiceLinkedRoleState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param customSuffix The suffix of the role name. Only a few service linked roles support custom suffixes. The role name (including its suffix) must be 1 to 64 characters in length and can contain letters, digits, periods (.), and hyphens (-). For example, if the suffix is Example, the role name is ServiceLinkedRoleName_Example.
+         * @param customSuffix The suffix of the role name. Only a few service linked roles support custom suffixes. The role name (including its suffix) must be 1 to 64 characters in length and can contain letters, digits, periods (.), and hyphens (-). For example, if the suffix is Example, the role name is `ServiceLinkedRoleName_Example`.
          * 
          * @return builder
          * 
@@ -167,7 +167,7 @@ public final class ServiceLinkedRoleState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param customSuffix The suffix of the role name. Only a few service linked roles support custom suffixes. The role name (including its suffix) must be 1 to 64 characters in length and can contain letters, digits, periods (.), and hyphens (-). For example, if the suffix is Example, the role name is ServiceLinkedRoleName_Example.
+         * @param customSuffix The suffix of the role name. Only a few service linked roles support custom suffixes. The role name (including its suffix) must be 1 to 64 characters in length and can contain letters, digits, periods (.), and hyphens (-). For example, if the suffix is Example, the role name is `ServiceLinkedRoleName_Example`.
          * 
          * @return builder
          * 
@@ -198,7 +198,7 @@ public final class ServiceLinkedRoleState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param roleId The ID of the role.
+         * @param roleId (String) The ID of the role.
          * 
          * @return builder
          * 
@@ -209,7 +209,7 @@ public final class ServiceLinkedRoleState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param roleId The ID of the role.
+         * @param roleId (String) The ID of the role.
          * 
          * @return builder
          * 
@@ -219,7 +219,7 @@ public final class ServiceLinkedRoleState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param roleName The name of the role.
+         * @param roleName (String) The name of the role.
          * 
          * @return builder
          * 
@@ -230,7 +230,7 @@ public final class ServiceLinkedRoleState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param roleName The name of the role.
+         * @param roleName (String) The name of the role.
          * 
          * @return builder
          * 

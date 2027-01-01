@@ -150,7 +150,7 @@ export class SolutionInstance extends pulumi.CustomResource {
     }
 
     /**
-     * Solution Instance Creation Time.
+     * (String) Solution Instance Creation Time.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -174,7 +174,7 @@ export class SolutionInstance extends pulumi.CustomResource {
      */
     declare public readonly solutionInstanceName: pulumi.Output<string>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -227,7 +227,7 @@ export class SolutionInstance extends pulumi.CustomResource {
  */
 export interface SolutionInstanceState {
     /**
-     * Solution Instance Creation Time.
+     * (String) Solution Instance Creation Time.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -251,7 +251,7 @@ export interface SolutionInstanceState {
      */
     solutionInstanceName?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     status?: pulumi.Input<string | undefined>;
     /**

@@ -11,11 +11,11 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// > **DEPRECATION NOTICE:** This data source is deprecated and will be removed in a future release.
+// > **DEPRECATED:** This data source has been deprecated and will be removed in a future release.
 //
 // This data source provides a list Container Registry namespaces on Alibaba Cloud.
 //
-// > **NOTE:** Available in v1.35.0+
+// > **NOTE:** Available since v1.35.0+
 //
 // ## Example Usage
 //
@@ -67,12 +67,12 @@ type GetNamespacesArgs struct {
 type GetNamespacesResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of matched Container Registry namespaces. Its element is a namespace name.
+	// (List) A list of matched Container Registry namespaces. Its element is a namespace name.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of namespace names.
+	// (List) A list of namespace names.
 	Names []string `pulumi:"names"`
-	// A list of matched Container Registry namespaces. Each element contains the following attributes:
+	// A list of matched Container Registry namespaces.
 	Namespaces []GetNamespacesNamespace `pulumi:"namespaces"`
 	OutputFile *string                  `pulumi:"outputFile"`
 }
@@ -114,7 +114,7 @@ func (o GetNamespacesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNamespacesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of matched Container Registry namespaces. Its element is a namespace name.
+// (List) A list of matched Container Registry namespaces. Its element is a namespace name.
 func (o GetNamespacesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetNamespacesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -123,12 +123,12 @@ func (o GetNamespacesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNamespacesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of namespace names.
+// (List) A list of namespace names.
 func (o GetNamespacesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetNamespacesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
 
-// A list of matched Container Registry namespaces. Each element contains the following attributes:
+// A list of matched Container Registry namespaces.
 func (o GetNamespacesResultOutput) Namespaces() GetNamespacesNamespaceArrayOutput {
 	return o.ApplyT(func(v GetNamespacesResult) []GetNamespacesNamespace { return v.Namespaces }).(GetNamespacesNamespaceArrayOutput)
 }

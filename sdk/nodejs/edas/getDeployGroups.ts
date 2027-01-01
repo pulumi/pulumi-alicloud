@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides a list of EDAS deploy groups in an Alibaba Cloud account according to the specified filters.
  *
- * > **NOTE:** Available in 1.82.0+
+ * > **NOTE:** Available since v1.82.0.
  *
  * ## Example Usage
  *
@@ -19,7 +19,6 @@ import * as utilities from "../utilities";
  *
  * const groups = alicloud.edas.getDeployGroups({
  *     appId: "xxx",
- *     ids: ["xxx"],
  *     outputFile: "groups.txt",
  * });
  * export const firstGroupName = groups.then(groups => groups.groups?.[0]?.groupName);
@@ -57,7 +56,7 @@ export interface GetDeployGroupsArgs {
  */
 export interface GetDeployGroupsResult {
     /**
-     * The ID of the application that you want to deploy.
+     * (String) The ID of the application that you want to deploy.
      */
     readonly appId: string;
     /**
@@ -70,7 +69,7 @@ export interface GetDeployGroupsResult {
     readonly id: string;
     readonly nameRegex?: string;
     /**
-     * A list of deploy group names.
+     * (List) A list of deploy group names.
      */
     readonly names: string[];
     readonly outputFile?: string;
@@ -78,7 +77,7 @@ export interface GetDeployGroupsResult {
 /**
  * This data source provides a list of EDAS deploy groups in an Alibaba Cloud account according to the specified filters.
  *
- * > **NOTE:** Available in 1.82.0+
+ * > **NOTE:** Available since v1.82.0.
  *
  * ## Example Usage
  *
@@ -88,7 +87,6 @@ export interface GetDeployGroupsResult {
  *
  * const groups = alicloud.edas.getDeployGroups({
  *     appId: "xxx",
- *     ids: ["xxx"],
  *     outputFile: "groups.txt",
  * });
  * export const firstGroupName = groups.then(groups => groups.groups?.[0]?.groupName);

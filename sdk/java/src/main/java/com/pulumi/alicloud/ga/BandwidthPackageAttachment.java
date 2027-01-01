@@ -104,42 +104,46 @@ public class BandwidthPackageAttachment extends com.pulumi.resources.CustomResou
         return this.acceleratorId;
     }
     /**
-     * Accelerators bound with current Bandwidth Package.
+     * (List) Accelerators bound with current Bandwidth Package.
      * 
      */
     @Export(name="accelerators", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> accelerators;
 
     /**
-     * @return Accelerators bound with current Bandwidth Package.
+     * @return (List) Accelerators bound with current Bandwidth Package.
      * 
      */
     public Output<List<String>> accelerators() {
         return this.accelerators;
     }
     /**
-     * The ID of the Bandwidth Package. **NOTE:** From version 1.192.0, `bandwidthPackageId` can be modified.
+     * The ID of the Bandwidth Package.
+     * 
+     * &gt; **NOTE:** From version 1.192.0, `bandwidthPackageId` can be modified.
      * 
      */
     @Export(name="bandwidthPackageId", refs={String.class}, tree="[0]")
     private Output<String> bandwidthPackageId;
 
     /**
-     * @return The ID of the Bandwidth Package. **NOTE:** From version 1.192.0, `bandwidthPackageId` can be modified.
+     * @return The ID of the Bandwidth Package.
+     * 
+     * &gt; **NOTE:** From version 1.192.0, `bandwidthPackageId` can be modified.
      * 
      */
     public Output<String> bandwidthPackageId() {
         return this.bandwidthPackageId;
     }
     /**
-     * State of Bandwidth Package.
+     * (String) State of Bandwidth Package.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return State of Bandwidth Package.
+     * @return (String) State of Bandwidth Package.
      * 
      */
     public Output<String> status() {

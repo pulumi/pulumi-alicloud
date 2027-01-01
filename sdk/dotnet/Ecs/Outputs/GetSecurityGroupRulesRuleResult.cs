@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Ecs.Outputs
     public sealed class GetSecurityGroupRulesRuleResult
     {
         /// <summary>
-        /// The description of the rule.
+        /// (String) The description of the rule.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// Target IP address segment for egress authorization.
+        /// (String) Target IP address segment for egress authorization.
         /// </summary>
         public readonly string DestCidrIp;
         /// <summary>
-        /// Target security group id for ingress authorization.
+        /// (String) Target security group id for ingress authorization.
         /// </summary>
         public readonly string DestGroupId;
         /// <summary>
-        /// Alibaba Cloud account of the target security group.
+        /// (String) Alibaba Cloud account of the target security group.
         /// </summary>
         public readonly string DestGroupOwnerAccount;
         /// <summary>
@@ -34,35 +34,35 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly string Direction;
         /// <summary>
-        /// The IP protocol. Valid values are: `Tcp`, `Udp`, `Icmp`, `Gre` and `All`.
+        /// The IP protocol. Supported values:
         /// </summary>
         public readonly string IpProtocol;
         /// <summary>
-        /// Refers to the network type. Can be either `Internet` or `Intranet`. The default value is `Internet`.
+        /// Refers to the network type. Can be either `Internet` or `Intranet`. The default value is `Internet`. Valid values: `Internet`, `Intranet`.
         /// </summary>
         public readonly string NicType;
         /// <summary>
-        /// Authorization policy. Can be either `Accept` or `Drop`. The default value is `Accept`.
+        /// Authorization policy. Can be either `Accept` or `Drop`. The default value is `Accept`. Valid values: `Accept`, `Drop`.
         /// </summary>
         public readonly string Policy;
         /// <summary>
-        /// The range of port numbers.
+        /// (String) The range of port numbers.
         /// </summary>
         public readonly string PortRange;
         /// <summary>
-        /// Rule priority.
+        /// (Int) Rule priority.
         /// </summary>
         public readonly int Priority;
         /// <summary>
-        /// Source IP address segment for ingress authorization.
+        /// (String) Source IP address segment for ingress authorization.
         /// </summary>
         public readonly string SourceCidrIp;
         /// <summary>
-        /// Source security group ID for ingress authorization.
+        /// (String) Source security group ID for ingress authorization.
         /// </summary>
         public readonly string SourceGroupId;
         /// <summary>
-        /// Alibaba Cloud account of the source security group.
+        /// (String) Alibaba Cloud account of the source security group.
         /// </summary>
         public readonly string SourceGroupOwnerAccount;
 

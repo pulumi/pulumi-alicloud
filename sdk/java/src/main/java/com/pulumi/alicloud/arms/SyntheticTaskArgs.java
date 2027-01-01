@@ -85,14 +85,14 @@ public final class SyntheticTaskArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Classification of selected monitors.
+     * The classification of selected monitors. Supported values:
      * 
      */
     @Import(name="monitorCategory", required=true)
     private Output<Integer> monitorCategory;
 
     /**
-     * @return Classification of selected monitors.
+     * @return The classification of selected monitors. Supported values:
      * 
      */
     public Output<Integer> monitorCategory() {
@@ -145,14 +145,34 @@ public final class SyntheticTaskArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * task status.
+     * The task status. Supported values:
+     * - `CREATING`: The task is being created.
+     * - `RUNNING`: The task is running.
+     * - `PARTIAL_RUNNING`: The task is partially running.
+     * - `STOP`: The task is stopped.
+     * - `LIMIT_STOP`: The task is stopped due to a quota limit.
+     * - `EXCEPTION`: The task is abnormal.
+     * - `DELETE`: The task is deleted.
+     * - `DELETE_EXCEPTION`: Deletion failed.
+     * 
+     * &gt; **NOTE:** When `status` is updated, `RUNNING` starts the task and `STOP` stops the task.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return task status.
+     * @return The task status. Supported values:
+     * - `CREATING`: The task is being created.
+     * - `RUNNING`: The task is running.
+     * - `PARTIAL_RUNNING`: The task is partially running.
+     * - `STOP`: The task is stopped.
+     * - `LIMIT_STOP`: The task is stopped due to a quota limit.
+     * - `EXCEPTION`: The task is abnormal.
+     * - `DELETE`: The task is deleted.
+     * - `DELETE_EXCEPTION`: Deletion failed.
+     * 
+     * &gt; **NOTE:** When `status` is updated, `RUNNING` starts the task and `STOP` stops the task.
      * 
      */
     public Optional<Output<String>> status() {
@@ -190,14 +210,14 @@ public final class SyntheticTaskArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The type of synthetic task.
+     * The type of synthetic task. Supported values:
      * 
      */
     @Import(name="taskType", required=true)
     private Output<Integer> taskType;
 
     /**
-     * @return The type of synthetic task.
+     * @return The type of synthetic task. Supported values:
      * 
      */
     public Output<Integer> taskType() {
@@ -334,7 +354,7 @@ public final class SyntheticTaskArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param monitorCategory Classification of selected monitors.
+         * @param monitorCategory The classification of selected monitors. Supported values:
          * 
          * @return builder
          * 
@@ -345,7 +365,7 @@ public final class SyntheticTaskArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param monitorCategory Classification of selected monitors.
+         * @param monitorCategory The classification of selected monitors. Supported values:
          * 
          * @return builder
          * 
@@ -428,7 +448,17 @@ public final class SyntheticTaskArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status task status.
+         * @param status The task status. Supported values:
+         * - `CREATING`: The task is being created.
+         * - `RUNNING`: The task is running.
+         * - `PARTIAL_RUNNING`: The task is partially running.
+         * - `STOP`: The task is stopped.
+         * - `LIMIT_STOP`: The task is stopped due to a quota limit.
+         * - `EXCEPTION`: The task is abnormal.
+         * - `DELETE`: The task is deleted.
+         * - `DELETE_EXCEPTION`: Deletion failed.
+         * 
+         * &gt; **NOTE:** When `status` is updated, `RUNNING` starts the task and `STOP` stops the task.
          * 
          * @return builder
          * 
@@ -439,7 +469,17 @@ public final class SyntheticTaskArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status task status.
+         * @param status The task status. Supported values:
+         * - `CREATING`: The task is being created.
+         * - `RUNNING`: The task is running.
+         * - `PARTIAL_RUNNING`: The task is partially running.
+         * - `STOP`: The task is stopped.
+         * - `LIMIT_STOP`: The task is stopped due to a quota limit.
+         * - `EXCEPTION`: The task is abnormal.
+         * - `DELETE`: The task is deleted.
+         * - `DELETE_EXCEPTION`: Deletion failed.
+         * 
+         * &gt; **NOTE:** When `status` is updated, `RUNNING` starts the task and `STOP` stops the task.
          * 
          * @return builder
          * 
@@ -491,7 +531,7 @@ public final class SyntheticTaskArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param taskType The type of synthetic task.
+         * @param taskType The type of synthetic task. Supported values:
          * 
          * @return builder
          * 
@@ -502,7 +542,7 @@ public final class SyntheticTaskArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param taskType The type of synthetic task.
+         * @param taskType The type of synthetic task. Supported values:
          * 
          * @return builder
          * 

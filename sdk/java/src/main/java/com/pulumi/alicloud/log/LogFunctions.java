@@ -8,12 +8,15 @@ import com.pulumi.alicloud.log.inputs.GetAlertResourceArgs;
 import com.pulumi.alicloud.log.inputs.GetAlertResourcePlainArgs;
 import com.pulumi.alicloud.log.inputs.GetProjectsArgs;
 import com.pulumi.alicloud.log.inputs.GetProjectsPlainArgs;
+import com.pulumi.alicloud.log.inputs.GetSavedSearchesArgs;
+import com.pulumi.alicloud.log.inputs.GetSavedSearchesPlainArgs;
 import com.pulumi.alicloud.log.inputs.GetServiceArgs;
 import com.pulumi.alicloud.log.inputs.GetServicePlainArgs;
 import com.pulumi.alicloud.log.inputs.GetStoresArgs;
 import com.pulumi.alicloud.log.inputs.GetStoresPlainArgs;
 import com.pulumi.alicloud.log.outputs.GetAlertResourceResult;
 import com.pulumi.alicloud.log.outputs.GetProjectsResult;
+import com.pulumi.alicloud.log.outputs.GetSavedSearchesResult;
 import com.pulumi.alicloud.log.outputs.GetServiceResult;
 import com.pulumi.alicloud.log.outputs.GetStoresResult;
 import com.pulumi.core.Output;
@@ -262,43 +265,7 @@ public final class LogFunctions {
     /**
      * This data source provides the Log Projects of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.126.0+.
-     * 
-     * ## Example Usage
-     * 
-     * Basic Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.log.LogFunctions;
-     * import com.pulumi.alicloud.log.inputs.GetProjectsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var example = LogFunctions.getProjects(GetProjectsArgs.builder()
-     *             .ids("the_project_name")
-     *             .build());
-     * 
-     *         ctx.export("firstLogProjectId", example.project()[0].id());
-     *     }
-     * }
-     * }
-     * </pre>
+     * &gt; **NOTE:** Available since v1.126.0.
      * 
      */
     public static Output<GetProjectsResult> getProjects() {
@@ -307,43 +274,7 @@ public final class LogFunctions {
     /**
      * This data source provides the Log Projects of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.126.0+.
-     * 
-     * ## Example Usage
-     * 
-     * Basic Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.log.LogFunctions;
-     * import com.pulumi.alicloud.log.inputs.GetProjectsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var example = LogFunctions.getProjects(GetProjectsArgs.builder()
-     *             .ids("the_project_name")
-     *             .build());
-     * 
-     *         ctx.export("firstLogProjectId", example.project()[0].id());
-     *     }
-     * }
-     * }
-     * </pre>
+     * &gt; **NOTE:** Available since v1.126.0.
      * 
      */
     public static CompletableFuture<GetProjectsResult> getProjectsPlain() {
@@ -352,43 +283,7 @@ public final class LogFunctions {
     /**
      * This data source provides the Log Projects of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.126.0+.
-     * 
-     * ## Example Usage
-     * 
-     * Basic Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.log.LogFunctions;
-     * import com.pulumi.alicloud.log.inputs.GetProjectsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var example = LogFunctions.getProjects(GetProjectsArgs.builder()
-     *             .ids("the_project_name")
-     *             .build());
-     * 
-     *         ctx.export("firstLogProjectId", example.project()[0].id());
-     *     }
-     * }
-     * }
-     * </pre>
+     * &gt; **NOTE:** Available since v1.126.0.
      * 
      */
     public static Output<GetProjectsResult> getProjects(GetProjectsArgs args) {
@@ -397,43 +292,7 @@ public final class LogFunctions {
     /**
      * This data source provides the Log Projects of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.126.0+.
-     * 
-     * ## Example Usage
-     * 
-     * Basic Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.log.LogFunctions;
-     * import com.pulumi.alicloud.log.inputs.GetProjectsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var example = LogFunctions.getProjects(GetProjectsArgs.builder()
-     *             .ids("the_project_name")
-     *             .build());
-     * 
-     *         ctx.export("firstLogProjectId", example.project()[0].id());
-     *     }
-     * }
-     * }
-     * </pre>
+     * &gt; **NOTE:** Available since v1.126.0.
      * 
      */
     public static CompletableFuture<GetProjectsResult> getProjectsPlain(GetProjectsPlainArgs args) {
@@ -442,43 +301,7 @@ public final class LogFunctions {
     /**
      * This data source provides the Log Projects of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.126.0+.
-     * 
-     * ## Example Usage
-     * 
-     * Basic Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.log.LogFunctions;
-     * import com.pulumi.alicloud.log.inputs.GetProjectsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var example = LogFunctions.getProjects(GetProjectsArgs.builder()
-     *             .ids("the_project_name")
-     *             .build());
-     * 
-     *         ctx.export("firstLogProjectId", example.project()[0].id());
-     *     }
-     * }
-     * }
-     * </pre>
+     * &gt; **NOTE:** Available since v1.126.0.
      * 
      */
     public static Output<GetProjectsResult> getProjects(GetProjectsArgs args, InvokeOptions options) {
@@ -487,43 +310,7 @@ public final class LogFunctions {
     /**
      * This data source provides the Log Projects of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.126.0+.
-     * 
-     * ## Example Usage
-     * 
-     * Basic Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.log.LogFunctions;
-     * import com.pulumi.alicloud.log.inputs.GetProjectsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var example = LogFunctions.getProjects(GetProjectsArgs.builder()
-     *             .ids("the_project_name")
-     *             .build());
-     * 
-     *         ctx.export("firstLogProjectId", example.project()[0].id());
-     *     }
-     * }
-     * }
-     * </pre>
+     * &gt; **NOTE:** Available since v1.126.0.
      * 
      */
     public static Output<GetProjectsResult> getProjects(GetProjectsArgs args, InvokeOutputOptions options) {
@@ -532,7 +319,16 @@ public final class LogFunctions {
     /**
      * This data source provides the Log Projects of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.126.0+.
+     * &gt; **NOTE:** Available since v1.126.0.
+     * 
+     */
+    public static CompletableFuture<GetProjectsResult> getProjectsPlain(GetProjectsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:log/getProjects:getProjects", TypeShape.of(GetProjectsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the saved searches (quick searches) of one SLS project.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
      * 
      * ## Example Usage
      * 
@@ -545,8 +341,12 @@ public final class LogFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
+     * import com.pulumi.random.Integer;
+     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.alicloud.log.Project;
+     * import com.pulumi.alicloud.log.ProjectArgs;
      * import com.pulumi.alicloud.log.LogFunctions;
-     * import com.pulumi.alicloud.log.inputs.GetProjectsArgs;
+     * import com.pulumi.alicloud.log.inputs.GetSavedSearchesArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
      * import java.util.Map;
@@ -560,19 +360,505 @@ public final class LogFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         final var example = LogFunctions.getProjects(GetProjectsArgs.builder()
-     *             .ids("the_project_name")
+     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *             .min(10000)
+     *             .max(99999)
      *             .build());
      * 
-     *         ctx.export("firstLogProjectId", example.project()[0].id());
+     *         var defaultProject = new Project("defaultProject", ProjectArgs.builder()
+     *             .projectName(String.format("terraform-example-%s", defaultInteger.get("result")))
+     *             .description("terraform-example")
+     *             .build());
+     * 
+     *         final var default = LogFunctions.getSavedSearches(GetSavedSearchesArgs.builder()
+     *             .project(defaultProject.projectName())
+     *             .ids("tf-example-saved-search")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Filter by name regex:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.random.Integer;
+     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.alicloud.log.Project;
+     * import com.pulumi.alicloud.log.ProjectArgs;
+     * import com.pulumi.alicloud.log.LogFunctions;
+     * import com.pulumi.alicloud.log.inputs.GetSavedSearchesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *             .min(10000)
+     *             .max(99999)
+     *             .build());
+     * 
+     *         var defaultProject = new Project("defaultProject", ProjectArgs.builder()
+     *             .projectName(String.format("terraform-example-%s", defaultInteger.get("result")))
+     *             .description("terraform-example")
+     *             .build());
+     * 
+     *         final var default = LogFunctions.getSavedSearches(GetSavedSearchesArgs.builder()
+     *             .project(defaultProject.projectName())
+     *             .nameRegex("^tf-example-.*$")
+     *             .build());
+     * 
      *     }
      * }
      * }
      * </pre>
      * 
      */
-    public static CompletableFuture<GetProjectsResult> getProjectsPlain(GetProjectsPlainArgs args, InvokeOptions options) {
-        return Deployment.getInstance().invokeAsync("alicloud:log/getProjects:getProjects", TypeShape.of(GetProjectsResult.class), args, Utilities.withVersion(options));
+    public static Output<GetSavedSearchesResult> getSavedSearches(GetSavedSearchesArgs args) {
+        return getSavedSearches(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the saved searches (quick searches) of one SLS project.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.random.Integer;
+     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.alicloud.log.Project;
+     * import com.pulumi.alicloud.log.ProjectArgs;
+     * import com.pulumi.alicloud.log.LogFunctions;
+     * import com.pulumi.alicloud.log.inputs.GetSavedSearchesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *             .min(10000)
+     *             .max(99999)
+     *             .build());
+     * 
+     *         var defaultProject = new Project("defaultProject", ProjectArgs.builder()
+     *             .projectName(String.format("terraform-example-%s", defaultInteger.get("result")))
+     *             .description("terraform-example")
+     *             .build());
+     * 
+     *         final var default = LogFunctions.getSavedSearches(GetSavedSearchesArgs.builder()
+     *             .project(defaultProject.projectName())
+     *             .ids("tf-example-saved-search")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Filter by name regex:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.random.Integer;
+     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.alicloud.log.Project;
+     * import com.pulumi.alicloud.log.ProjectArgs;
+     * import com.pulumi.alicloud.log.LogFunctions;
+     * import com.pulumi.alicloud.log.inputs.GetSavedSearchesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *             .min(10000)
+     *             .max(99999)
+     *             .build());
+     * 
+     *         var defaultProject = new Project("defaultProject", ProjectArgs.builder()
+     *             .projectName(String.format("terraform-example-%s", defaultInteger.get("result")))
+     *             .description("terraform-example")
+     *             .build());
+     * 
+     *         final var default = LogFunctions.getSavedSearches(GetSavedSearchesArgs.builder()
+     *             .project(defaultProject.projectName())
+     *             .nameRegex("^tf-example-.*$")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetSavedSearchesResult> getSavedSearchesPlain(GetSavedSearchesPlainArgs args) {
+        return getSavedSearchesPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the saved searches (quick searches) of one SLS project.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.random.Integer;
+     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.alicloud.log.Project;
+     * import com.pulumi.alicloud.log.ProjectArgs;
+     * import com.pulumi.alicloud.log.LogFunctions;
+     * import com.pulumi.alicloud.log.inputs.GetSavedSearchesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *             .min(10000)
+     *             .max(99999)
+     *             .build());
+     * 
+     *         var defaultProject = new Project("defaultProject", ProjectArgs.builder()
+     *             .projectName(String.format("terraform-example-%s", defaultInteger.get("result")))
+     *             .description("terraform-example")
+     *             .build());
+     * 
+     *         final var default = LogFunctions.getSavedSearches(GetSavedSearchesArgs.builder()
+     *             .project(defaultProject.projectName())
+     *             .ids("tf-example-saved-search")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Filter by name regex:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.random.Integer;
+     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.alicloud.log.Project;
+     * import com.pulumi.alicloud.log.ProjectArgs;
+     * import com.pulumi.alicloud.log.LogFunctions;
+     * import com.pulumi.alicloud.log.inputs.GetSavedSearchesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *             .min(10000)
+     *             .max(99999)
+     *             .build());
+     * 
+     *         var defaultProject = new Project("defaultProject", ProjectArgs.builder()
+     *             .projectName(String.format("terraform-example-%s", defaultInteger.get("result")))
+     *             .description("terraform-example")
+     *             .build());
+     * 
+     *         final var default = LogFunctions.getSavedSearches(GetSavedSearchesArgs.builder()
+     *             .project(defaultProject.projectName())
+     *             .nameRegex("^tf-example-.*$")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetSavedSearchesResult> getSavedSearches(GetSavedSearchesArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:log/getSavedSearches:getSavedSearches", TypeShape.of(GetSavedSearchesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the saved searches (quick searches) of one SLS project.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.random.Integer;
+     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.alicloud.log.Project;
+     * import com.pulumi.alicloud.log.ProjectArgs;
+     * import com.pulumi.alicloud.log.LogFunctions;
+     * import com.pulumi.alicloud.log.inputs.GetSavedSearchesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *             .min(10000)
+     *             .max(99999)
+     *             .build());
+     * 
+     *         var defaultProject = new Project("defaultProject", ProjectArgs.builder()
+     *             .projectName(String.format("terraform-example-%s", defaultInteger.get("result")))
+     *             .description("terraform-example")
+     *             .build());
+     * 
+     *         final var default = LogFunctions.getSavedSearches(GetSavedSearchesArgs.builder()
+     *             .project(defaultProject.projectName())
+     *             .ids("tf-example-saved-search")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Filter by name regex:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.random.Integer;
+     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.alicloud.log.Project;
+     * import com.pulumi.alicloud.log.ProjectArgs;
+     * import com.pulumi.alicloud.log.LogFunctions;
+     * import com.pulumi.alicloud.log.inputs.GetSavedSearchesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *             .min(10000)
+     *             .max(99999)
+     *             .build());
+     * 
+     *         var defaultProject = new Project("defaultProject", ProjectArgs.builder()
+     *             .projectName(String.format("terraform-example-%s", defaultInteger.get("result")))
+     *             .description("terraform-example")
+     *             .build());
+     * 
+     *         final var default = LogFunctions.getSavedSearches(GetSavedSearchesArgs.builder()
+     *             .project(defaultProject.projectName())
+     *             .nameRegex("^tf-example-.*$")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetSavedSearchesResult> getSavedSearches(GetSavedSearchesArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:log/getSavedSearches:getSavedSearches", TypeShape.of(GetSavedSearchesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the saved searches (quick searches) of one SLS project.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.random.Integer;
+     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.alicloud.log.Project;
+     * import com.pulumi.alicloud.log.ProjectArgs;
+     * import com.pulumi.alicloud.log.LogFunctions;
+     * import com.pulumi.alicloud.log.inputs.GetSavedSearchesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *             .min(10000)
+     *             .max(99999)
+     *             .build());
+     * 
+     *         var defaultProject = new Project("defaultProject", ProjectArgs.builder()
+     *             .projectName(String.format("terraform-example-%s", defaultInteger.get("result")))
+     *             .description("terraform-example")
+     *             .build());
+     * 
+     *         final var default = LogFunctions.getSavedSearches(GetSavedSearchesArgs.builder()
+     *             .project(defaultProject.projectName())
+     *             .ids("tf-example-saved-search")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Filter by name regex:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.random.Integer;
+     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.alicloud.log.Project;
+     * import com.pulumi.alicloud.log.ProjectArgs;
+     * import com.pulumi.alicloud.log.LogFunctions;
+     * import com.pulumi.alicloud.log.inputs.GetSavedSearchesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *             .min(10000)
+     *             .max(99999)
+     *             .build());
+     * 
+     *         var defaultProject = new Project("defaultProject", ProjectArgs.builder()
+     *             .projectName(String.format("terraform-example-%s", defaultInteger.get("result")))
+     *             .description("terraform-example")
+     *             .build());
+     * 
+     *         final var default = LogFunctions.getSavedSearches(GetSavedSearchesArgs.builder()
+     *             .project(defaultProject.projectName())
+     *             .nameRegex("^tf-example-.*$")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetSavedSearchesResult> getSavedSearchesPlain(GetSavedSearchesPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:log/getSavedSearches:getSavedSearches", TypeShape.of(GetSavedSearchesResult.class), args, Utilities.withVersion(options));
     }
     /**
      * Log service is enabled automatically when a project is created. This data source is retained for compatibility and no longer calls service APIs.
@@ -885,7 +1171,7 @@ public final class LogFunctions {
     /**
      * This data source provides the Log Stores of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.126.0+.
+     * &gt; **NOTE:** Available since v1.126.0.
      * 
      * ## Example Usage
      * 
@@ -931,7 +1217,7 @@ public final class LogFunctions {
     /**
      * This data source provides the Log Stores of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.126.0+.
+     * &gt; **NOTE:** Available since v1.126.0.
      * 
      * ## Example Usage
      * 
@@ -977,7 +1263,7 @@ public final class LogFunctions {
     /**
      * This data source provides the Log Stores of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.126.0+.
+     * &gt; **NOTE:** Available since v1.126.0.
      * 
      * ## Example Usage
      * 
@@ -1023,7 +1309,7 @@ public final class LogFunctions {
     /**
      * This data source provides the Log Stores of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.126.0+.
+     * &gt; **NOTE:** Available since v1.126.0.
      * 
      * ## Example Usage
      * 
@@ -1069,7 +1355,7 @@ public final class LogFunctions {
     /**
      * This data source provides the Log Stores of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.126.0+.
+     * &gt; **NOTE:** Available since v1.126.0.
      * 
      * ## Example Usage
      * 

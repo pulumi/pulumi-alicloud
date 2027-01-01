@@ -12,38 +12,38 @@ import java.util.Objects;
 @CustomType
 public final class GetPricesPricePromotionDetail {
     /**
-     * @return Offer Description.
+     * @return (String) Offer Description.
      * 
      */
     private String promotionDesc;
     /**
-     * @return Offer logo.
+     * @return (Int) Offer logo.
      * 
      */
     private Integer promotionId;
     /**
-     * @return Offer Name.
+     * @return (String) Offer Name.
      * 
      */
     private String promotionName;
 
     private GetPricesPricePromotionDetail() {}
     /**
-     * @return Offer Description.
+     * @return (String) Offer Description.
      * 
      */
     public String promotionDesc() {
         return this.promotionDesc;
     }
     /**
-     * @return Offer logo.
+     * @return (Int) Offer logo.
      * 
      */
     public Integer promotionId() {
         return this.promotionId;
     }
     /**
-     * @return Offer Name.
+     * @return (String) Offer Name.
      * 
      */
     public String promotionName() {

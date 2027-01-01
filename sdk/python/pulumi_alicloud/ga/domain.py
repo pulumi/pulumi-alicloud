@@ -25,7 +25,7 @@ class DomainArgs:
         The set of arguments for constructing a Domain resource.
 
         :param pulumi.Input[_builtins.str] accelerator_id: The ID of the global acceleration instance.
-        :param pulumi.Input[_builtins.str] domain: The accelerated domain name to be added. only top-level domain names are supported, such as 'example.com'.
+        :param pulumi.Input[_builtins.str] domain: The accelerated domain name to be added. only top-level domain names are supported, such as `example.com`.
         """
         pulumi.set(__self__, "accelerator_id", accelerator_id)
         pulumi.set(__self__, "domain", domain)
@@ -46,7 +46,7 @@ class DomainArgs:
     @pulumi.getter
     def domain(self) -> pulumi.Input[_builtins.str]:
         """
-        The accelerated domain name to be added. only top-level domain names are supported, such as 'example.com'.
+        The accelerated domain name to be added. only top-level domain names are supported, such as `example.com`.
         """
         return pulumi.get(self, "domain")
 
@@ -65,8 +65,8 @@ class _DomainState:
         Input properties used for looking up and filtering Domain resources.
 
         :param pulumi.Input[_builtins.str] accelerator_id: The ID of the global acceleration instance.
-        :param pulumi.Input[_builtins.str] domain: The accelerated domain name to be added. only top-level domain names are supported, such as 'example.com'.
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] domain: The accelerated domain name to be added. only top-level domain names are supported, such as `example.com`.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         """
         if accelerator_id is not None:
             pulumi.set(__self__, "accelerator_id", accelerator_id)
@@ -91,7 +91,7 @@ class _DomainState:
     @pulumi.getter
     def domain(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The accelerated domain name to be added. only top-level domain names are supported, such as 'example.com'.
+        The accelerated domain name to be added. only top-level domain names are supported, such as `example.com`.
         """
         return pulumi.get(self, "domain")
 
@@ -103,7 +103,7 @@ class _DomainState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 
@@ -159,7 +159,7 @@ class Domain(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] accelerator_id: The ID of the global acceleration instance.
-        :param pulumi.Input[_builtins.str] domain: The accelerated domain name to be added. only top-level domain names are supported, such as 'example.com'.
+        :param pulumi.Input[_builtins.str] domain: The accelerated domain name to be added. only top-level domain names are supported, such as `example.com`.
         """
         ...
     @overload
@@ -256,8 +256,8 @@ class Domain(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] accelerator_id: The ID of the global acceleration instance.
-        :param pulumi.Input[_builtins.str] domain: The accelerated domain name to be added. only top-level domain names are supported, such as 'example.com'.
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] domain: The accelerated domain name to be added. only top-level domain names are supported, such as `example.com`.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -292,7 +292,7 @@ class Domain(pulumi.CustomResource):
     @pulumi.getter
     def domain(self) -> pulumi.Output[_builtins.str]:
         """
-        The accelerated domain name to be added. only top-level domain names are supported, such as 'example.com'.
+        The accelerated domain name to be added. only top-level domain names are supported, such as `example.com`.
         """
         return pulumi.get(self, "domain")
 
@@ -300,7 +300,7 @@ class Domain(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 

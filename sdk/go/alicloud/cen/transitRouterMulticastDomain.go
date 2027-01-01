@@ -85,9 +85,9 @@ type TransitRouterMulticastDomain struct {
 
 	// The function options of the multicast domain. See `options` below.
 	Options TransitRouterMulticastDomainOptionsOutput `pulumi:"options"`
-	// (Available since v1.242.0) The region ID of the transit router.
+	// (String, Available since v1.242.0) The region ID of the transit router.
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
-	// The status of the Transit Router Multicast Domain.
+	// (String) The status of the Transit Router Multicast Domain.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -134,9 +134,9 @@ func GetTransitRouterMulticastDomain(ctx *pulumi.Context,
 type transitRouterMulticastDomainState struct {
 	// The function options of the multicast domain. See `options` below.
 	Options *TransitRouterMulticastDomainOptions `pulumi:"options"`
-	// (Available since v1.242.0) The region ID of the transit router.
+	// (String, Available since v1.242.0) The region ID of the transit router.
 	RegionId *string `pulumi:"regionId"`
-	// The status of the Transit Router Multicast Domain.
+	// (String) The status of the Transit Router Multicast Domain.
 	Status *string `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
@@ -151,9 +151,9 @@ type transitRouterMulticastDomainState struct {
 type TransitRouterMulticastDomainState struct {
 	// The function options of the multicast domain. See `options` below.
 	Options TransitRouterMulticastDomainOptionsPtrInput
-	// (Available since v1.242.0) The region ID of the transit router.
+	// (String, Available since v1.242.0) The region ID of the transit router.
 	RegionId pulumi.StringPtrInput
-	// The status of the Transit Router Multicast Domain.
+	// (String) The status of the Transit Router Multicast Domain.
 	Status pulumi.StringPtrInput
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput
@@ -294,12 +294,12 @@ func (o TransitRouterMulticastDomainOutput) Options() TransitRouterMulticastDoma
 	return o.ApplyT(func(v *TransitRouterMulticastDomain) TransitRouterMulticastDomainOptionsOutput { return v.Options }).(TransitRouterMulticastDomainOptionsOutput)
 }
 
-// (Available since v1.242.0) The region ID of the transit router.
+// (String, Available since v1.242.0) The region ID of the transit router.
 func (o TransitRouterMulticastDomainOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *TransitRouterMulticastDomain) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }
 
-// The status of the Transit Router Multicast Domain.
+// (String) The status of the Transit Router Multicast Domain.
 func (o TransitRouterMulticastDomainOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *TransitRouterMulticastDomain) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

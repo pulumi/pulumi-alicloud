@@ -78,7 +78,7 @@ namespace Pulumi.AliCloud.Esa
     public partial class CustomResponseCodeRule : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The ID of the configuration.
+        /// (String) The ID of the configuration.
         /// </summary>
         [Output("configId")]
         public Output<string> ConfigId { get; private set; } = null!;
@@ -105,10 +105,7 @@ namespace Pulumi.AliCloud.Esa
         public Output<string?> Rule { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies whether to enable the rule. Valid values: You do not need to set this parameter when you add global configurations. Valid values:
-        /// 
-        /// - on
-        /// - off
+        /// Specifies whether to enable the rule. You do not need to set this parameter when you add global configurations. Valid values:
         /// </summary>
         [Output("ruleEnable")]
         public Output<string?> RuleEnable { get; private set; } = null!;
@@ -205,10 +202,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? Rule { get; set; }
 
         /// <summary>
-        /// Specifies whether to enable the rule. Valid values: You do not need to set this parameter when you add global configurations. Valid values:
-        /// 
-        /// - on
-        /// - off
+        /// Specifies whether to enable the rule. You do not need to set this parameter when you add global configurations. Valid values:
         /// </summary>
         [Input("ruleEnable")]
         public Input<string>? RuleEnable { get; set; }
@@ -246,7 +240,7 @@ namespace Pulumi.AliCloud.Esa
     public sealed class CustomResponseCodeRuleState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ID of the configuration.
+        /// (String) The ID of the configuration.
         /// </summary>
         [Input("configId")]
         public Input<string>? ConfigId { get; set; }
@@ -273,10 +267,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? Rule { get; set; }
 
         /// <summary>
-        /// Specifies whether to enable the rule. Valid values: You do not need to set this parameter when you add global configurations. Valid values:
-        /// 
-        /// - on
-        /// - off
+        /// Specifies whether to enable the rule. You do not need to set this parameter when you add global configurations. Valid values:
         /// </summary>
         [Input("ruleEnable")]
         public Input<string>? RuleEnable { get; set; }

@@ -16,7 +16,7 @@ namespace Pulumi.AliCloud.CR
         /// 
         /// For information about Container Registry (CR) and how to use it, see [What is Container Registry (CR)](https://www.alibabacloud.com/help/en/doc-detail/142759.htm).
         /// 
-        /// &gt; **NOTE:** Available in v1.116.0+
+        /// &gt; **NOTE:** Available since v1.116.0+
         /// 
         /// ## Example Usage
         /// 
@@ -45,7 +45,7 @@ namespace Pulumi.AliCloud.CR
         /// 
         /// For information about Container Registry (CR) and how to use it, see [What is Container Registry (CR)](https://www.alibabacloud.com/help/en/doc-detail/142759.htm).
         /// 
-        /// &gt; **NOTE:** Available in v1.116.0+
+        /// &gt; **NOTE:** Available since v1.116.0+
         /// 
         /// ## Example Usage
         /// 
@@ -74,7 +74,7 @@ namespace Pulumi.AliCloud.CR
         /// 
         /// For information about Container Registry (CR) and how to use it, see [What is Container Registry (CR)](https://www.alibabacloud.com/help/en/doc-detail/142759.htm).
         /// 
-        /// &gt; **NOTE:** Available in v1.116.0+
+        /// &gt; **NOTE:** Available since v1.116.0+
         /// 
         /// ## Example Usage
         /// 
@@ -155,7 +155,7 @@ namespace Pulumi.AliCloud.CR
         public readonly string Id;
         public readonly string Password;
         /// <summary>
-        /// The current service enable status.
+        /// (String) The current service enable status.
         /// </summary>
         public readonly string Status;
 

@@ -486,22 +486,22 @@ namespace Pulumi.AliCloud.Cms
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Event Notify Policy IDs.
+        /// (List) A list of Event Notify Policy IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// The name of the notification policy.
+        /// (String) The name of the notification policy.
         /// </summary>
         public readonly string? Name;
         public readonly string? OrderBy;
         public readonly string? OrderDesc;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of Event Notify Policy Entries. Each element contains the following attributes:
+        /// A list of Event Notify Policy Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEventNotifyPoliciesPolicyResult> Policies;
         /// <summary>
-        /// The workspace ID, which is used to isolate notification policy resources for different business workspaces.
+        /// (String) The workspace ID, which is used to isolate notification policy resources for different business workspaces.
         /// </summary>
         public readonly string Workspace;
 

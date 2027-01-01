@@ -31,14 +31,14 @@ public final class AlertConfigurationSeverityConfigurationEvalConditionArgs exte
     }
 
     /**
-     * The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions. If data exists, it is satisfied. Set it to an empty string. In other cases, it needs to be set as an expression, such as__count__&gt; 3.
+     * The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions. If data exists, it is satisfied. Set it to an empty string. In other cases, it needs to be set as an expression, such `as__count__`&gt; 3.
      * 
      */
     @Import(name="countCondition")
     private @Nullable Output<String> countCondition;
 
     /**
-     * @return The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions. If data exists, it is satisfied. Set it to an empty string. In other cases, it needs to be set as an expression, such as__count__&gt; 3.
+     * @return The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions. If data exists, it is satisfied. Set it to an empty string. In other cases, it needs to be set as an expression, such `as__count__`&gt; 3.
      * 
      */
     public Optional<Output<String>> countCondition() {
@@ -92,7 +92,7 @@ public final class AlertConfigurationSeverityConfigurationEvalConditionArgs exte
         }
 
         /**
-         * @param countCondition The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions. If data exists, it is satisfied. Set it to an empty string. In other cases, it needs to be set as an expression, such as__count__&gt; 3.
+         * @param countCondition The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions. If data exists, it is satisfied. Set it to an empty string. In other cases, it needs to be set as an expression, such `as__count__`&gt; 3.
          * 
          * @return builder
          * 
@@ -103,7 +103,7 @@ public final class AlertConfigurationSeverityConfigurationEvalConditionArgs exte
         }
 
         /**
-         * @param countCondition The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions. If data exists, it is satisfied. Set it to an empty string. In other cases, it needs to be set as an expression, such as__count__&gt; 3.
+         * @param countCondition The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions. If data exists, it is satisfied. Set it to an empty string. In other cases, it needs to be set as an expression, such `as__count__`&gt; 3.
          * 
          * @return builder
          * 

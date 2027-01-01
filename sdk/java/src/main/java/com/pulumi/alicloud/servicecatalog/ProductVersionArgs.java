@@ -93,14 +93,18 @@ public final class ProductVersionArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Template Type
+     * The template type. Supported values:
+     * - `RosTerraformTemplate`: Terraform template supported by ROS.
+     * - `RosStandardTemplate`: Standard ROS template.
      * 
      */
     @Import(name="templateType", required=true)
     private Output<String> templateType;
 
     /**
-     * @return Template Type
+     * @return The template type. Supported values:
+     * - `RosTerraformTemplate`: Terraform template supported by ROS.
+     * - `RosStandardTemplate`: Standard ROS template.
      * 
      */
     public Output<String> templateType() {
@@ -258,7 +262,9 @@ public final class ProductVersionArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param templateType Template Type
+         * @param templateType The template type. Supported values:
+         * - `RosTerraformTemplate`: Terraform template supported by ROS.
+         * - `RosStandardTemplate`: Standard ROS template.
          * 
          * @return builder
          * 
@@ -269,7 +275,9 @@ public final class ProductVersionArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param templateType Template Type
+         * @param templateType The template type. Supported values:
+         * - `RosTerraformTemplate`: Terraform template supported by ROS.
+         * - `RosStandardTemplate`: Standard ROS template.
          * 
          * @return builder
          * 

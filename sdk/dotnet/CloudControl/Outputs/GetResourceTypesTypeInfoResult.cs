@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.CloudControl.Outputs
     public sealed class GetResourceTypesTypeInfoResult
     {
         /// <summary>
-        /// Payment formpaid (paid)(free).
+        /// (String) Payment formpaid (paid)(free).
         /// </summary>
         public readonly string ChargeType;
         /// <summary>
-        /// Delivery Levelcenter (centralized deployment level)region (regional deployment level)zone (Availability zone deployment level).
+        /// (String) Delivery Levelcenter (centralized deployment level)region (regional deployment level)zone (Availability zone deployment level).
         /// </summary>
         public readonly string DeliveryScope;
         /// <summary>
-        /// Resource type description.
+        /// (String) Resource type description.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The resource type name.
+        /// (String) The resource type name.
         /// </summary>
         public readonly string Title;
 

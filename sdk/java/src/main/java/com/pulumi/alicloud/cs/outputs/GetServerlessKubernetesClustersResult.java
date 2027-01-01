@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetServerlessKubernetesClustersResult {
     /**
-     * @return A list of matched Kubernetes clusters. Each element contains the following attributes:
+     * @return A list of matched Kubernetes clusters.
      * 
      */
     private List<GetServerlessKubernetesClustersCluster> clusters;
@@ -27,7 +27,7 @@ public final class GetServerlessKubernetesClustersResult {
      */
     private String id;
     /**
-     * @return A list of matched Kubernetes clusters&#39; ids.
+     * @return (List) A list of matched Kubernetes clusters&#39; ids.
      * 
      */
     private List<String> ids;
@@ -39,7 +39,7 @@ public final class GetServerlessKubernetesClustersResult {
     private @Nullable String kubeConfigFilePrefix;
     private @Nullable String nameRegex;
     /**
-     * @return A list of matched Kubernetes clusters&#39; names.
+     * @return (List) A list of matched Kubernetes clusters&#39; names.
      * 
      */
     private List<String> names;
@@ -47,7 +47,7 @@ public final class GetServerlessKubernetesClustersResult {
 
     private GetServerlessKubernetesClustersResult() {}
     /**
-     * @return A list of matched Kubernetes clusters. Each element contains the following attributes:
+     * @return A list of matched Kubernetes clusters.
      * 
      */
     public List<GetServerlessKubernetesClustersCluster> clusters() {
@@ -64,7 +64,7 @@ public final class GetServerlessKubernetesClustersResult {
         return this.id;
     }
     /**
-     * @return A list of matched Kubernetes clusters&#39; ids.
+     * @return (List) A list of matched Kubernetes clusters&#39; ids.
      * 
      */
     public List<String> ids() {
@@ -82,7 +82,7 @@ public final class GetServerlessKubernetesClustersResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of matched Kubernetes clusters&#39; names.
+     * @return (List) A list of matched Kubernetes clusters&#39; names.
      * 
      */
     public List<String> names() {

@@ -21,13 +21,13 @@ public final class GetDdosCooInstancesResult {
     private String id;
     private List<String> ids;
     /**
-     * @return A list of apis. Each element contains the following attributes:
+     * @return A list of apis.
      * 
      */
     private List<GetDdosCooInstancesInstance> instances;
     private @Nullable String nameRegex;
     /**
-     * @return A list of instance names.
+     * @return (List) A list of instance names.
      * 
      */
     private List<String> names;
@@ -45,7 +45,7 @@ public final class GetDdosCooInstancesResult {
         return this.ids;
     }
     /**
-     * @return A list of apis. Each element contains the following attributes:
+     * @return A list of apis.
      * 
      */
     public List<GetDdosCooInstancesInstance> instances() {
@@ -55,7 +55,7 @@ public final class GetDdosCooInstancesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of instance names.
+     * @return (List) A list of instance names.
      * 
      */
     public List<String> names() {

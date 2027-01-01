@@ -119,7 +119,7 @@ type VpcEndpointLinkedVpc struct {
 	// - `Registry`: the image repository.
 	// - `Chart`: a Helm chart.
 	ModuleName pulumi.StringOutput `pulumi:"moduleName"`
-	// The status of the Vpc Endpoint Linked Vpc.
+	// (String) The status of the Vpc Endpoint Linked Vpc.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The ID of the VPC.
 	VpcId pulumi.StringOutput `pulumi:"vpcId"`
@@ -177,7 +177,7 @@ type vpcEndpointLinkedVpcState struct {
 	// - `Registry`: the image repository.
 	// - `Chart`: a Helm chart.
 	ModuleName *string `pulumi:"moduleName"`
-	// The status of the Vpc Endpoint Linked Vpc.
+	// (String) The status of the Vpc Endpoint Linked Vpc.
 	Status *string `pulumi:"status"`
 	// The ID of the VPC.
 	VpcId *string `pulumi:"vpcId"`
@@ -194,7 +194,7 @@ type VpcEndpointLinkedVpcState struct {
 	// - `Registry`: the image repository.
 	// - `Chart`: a Helm chart.
 	ModuleName pulumi.StringPtrInput
-	// The status of the Vpc Endpoint Linked Vpc.
+	// (String) The status of the Vpc Endpoint Linked Vpc.
 	Status pulumi.StringPtrInput
 	// The ID of the VPC.
 	VpcId pulumi.StringPtrInput
@@ -347,7 +347,7 @@ func (o VpcEndpointLinkedVpcOutput) ModuleName() pulumi.StringOutput {
 	return o.ApplyT(func(v *VpcEndpointLinkedVpc) pulumi.StringOutput { return v.ModuleName }).(pulumi.StringOutput)
 }
 
-// The status of the Vpc Endpoint Linked Vpc.
+// (String) The status of the Vpc Endpoint Linked Vpc.
 func (o VpcEndpointLinkedVpcOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *VpcEndpointLinkedVpc) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

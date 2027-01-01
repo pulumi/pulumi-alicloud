@@ -22,7 +22,7 @@ import * as utilities from "../utilities";
  * import * as alicloud from "@pulumi/alicloud";
  *
  * const config = new pulumi.Config();
- * const name = config.get("name") || "testacc";
+ * const name = config.get("name") || "terraform-example";
  * const _default = alicloud.nas.getZones({
  *     fileSystemType: "extreme",
  * });
@@ -108,7 +108,7 @@ export class Snapshot extends pulumi.CustomResource {
      */
     declare public readonly snapshotName: pulumi.Output<string | undefined>;
     /**
-     * The status of the snapshot.
+     * (String) The status of the snapshot.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -168,7 +168,7 @@ export interface SnapshotState {
      */
     snapshotName?: pulumi.Input<string | undefined>;
     /**
-     * The status of the snapshot.
+     * (String) The status of the snapshot.
      */
     status?: pulumi.Input<string | undefined>;
 }

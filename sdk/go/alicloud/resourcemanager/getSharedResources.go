@@ -131,11 +131,11 @@ type GetSharedResourcesResult struct {
 	Id         string   `pulumi:"id"`
 	Ids        []string `pulumi:"ids"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The resource share ID of resource manager.
+	// (String) The resource share ID of resource manager.
 	ResourceShareId *string `pulumi:"resourceShareId"`
-	// A list of Resource Manager Shared Resources. Each element contains the following attributes:
+	// A list of Resource Manager Shared Resources.
 	Resources []GetSharedResourcesResource `pulumi:"resources"`
-	// The status of shared resource.
+	// (String) The status of shared resource.
 	Status *string `pulumi:"status"`
 }
 
@@ -188,17 +188,17 @@ func (o GetSharedResourcesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSharedResourcesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The resource share ID of resource manager.
+// (String) The resource share ID of resource manager.
 func (o GetSharedResourcesResultOutput) ResourceShareId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSharedResourcesResult) *string { return v.ResourceShareId }).(pulumi.StringPtrOutput)
 }
 
-// A list of Resource Manager Shared Resources. Each element contains the following attributes:
+// A list of Resource Manager Shared Resources.
 func (o GetSharedResourcesResultOutput) Resources() GetSharedResourcesResourceArrayOutput {
 	return o.ApplyT(func(v GetSharedResourcesResult) []GetSharedResourcesResource { return v.Resources }).(GetSharedResourcesResourceArrayOutput)
 }
 
-// The status of shared resource.
+// (String) The status of shared resource.
 func (o GetSharedResourcesResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSharedResourcesResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

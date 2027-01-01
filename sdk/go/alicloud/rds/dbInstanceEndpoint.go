@@ -144,25 +144,25 @@ import (
 type DbInstanceEndpoint struct {
 	pulumi.CustomResourceState
 
-	// The internal endpoint.
+	// (String) The internal endpoint.
 	ConnectionString pulumi.StringOutput `pulumi:"connectionString"`
 	// The IP address of the internal endpoint.
 	ConnectionStringPrefix pulumi.StringOutput `pulumi:"connectionStringPrefix"`
 	// The user-defined description of the endpoint.
 	DbInstanceEndpointDescription pulumi.StringOutput `pulumi:"dbInstanceEndpointDescription"`
-	// The Endpoint ID of the instance.
+	// (String) The Endpoint ID of the instance.
 	DbInstanceEndpointId pulumi.StringOutput `pulumi:"dbInstanceEndpointId"`
-	// The type of the endpoint.
+	// (String) The type of the endpoint.
 	DbInstanceEndpointType pulumi.StringOutput `pulumi:"dbInstanceEndpointType"`
 	// The ID of the instance.
 	DbInstanceId pulumi.StringOutput `pulumi:"dbInstanceId"`
-	// The type of the IP address.
+	// (String) The type of the IP address.
 	IpType pulumi.StringOutput `pulumi:"ipType"`
-	// The information about the node that is configured for the endpoint.  It contains two sub-fields(node_id and weight). See `nodeItems` below.
+	// The information about the node that is configured for the endpoint.  It contains two sub-fields(`nodeId` and weight). See `nodeItems` below.
 	NodeItems DbInstanceEndpointNodeItemArrayOutput `pulumi:"nodeItems"`
-	// The port number of the internal endpoint. You can specify the port number for the internal endpoint.Valid values: 3000 to 5999.
+	// The port number of the internal endpoint. You can specify the port number for the internal endpoint.Valid values: `3000` to `5999`.
 	Port pulumi.StringOutput `pulumi:"port"`
-	// The IP address of the internal endpoint.
+	// (String) The IP address of the internal endpoint.
 	PrivateIpAddress pulumi.StringOutput `pulumi:"privateIpAddress"`
 	// The virtual private cloud (VPC) ID of the internal endpoint.
 	VpcId pulumi.StringOutput `pulumi:"vpcId"`
@@ -218,25 +218,25 @@ func GetDbInstanceEndpoint(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering DbInstanceEndpoint resources.
 type dbInstanceEndpointState struct {
-	// The internal endpoint.
+	// (String) The internal endpoint.
 	ConnectionString *string `pulumi:"connectionString"`
 	// The IP address of the internal endpoint.
 	ConnectionStringPrefix *string `pulumi:"connectionStringPrefix"`
 	// The user-defined description of the endpoint.
 	DbInstanceEndpointDescription *string `pulumi:"dbInstanceEndpointDescription"`
-	// The Endpoint ID of the instance.
+	// (String) The Endpoint ID of the instance.
 	DbInstanceEndpointId *string `pulumi:"dbInstanceEndpointId"`
-	// The type of the endpoint.
+	// (String) The type of the endpoint.
 	DbInstanceEndpointType *string `pulumi:"dbInstanceEndpointType"`
 	// The ID of the instance.
 	DbInstanceId *string `pulumi:"dbInstanceId"`
-	// The type of the IP address.
+	// (String) The type of the IP address.
 	IpType *string `pulumi:"ipType"`
-	// The information about the node that is configured for the endpoint.  It contains two sub-fields(node_id and weight). See `nodeItems` below.
+	// The information about the node that is configured for the endpoint.  It contains two sub-fields(`nodeId` and weight). See `nodeItems` below.
 	NodeItems []DbInstanceEndpointNodeItem `pulumi:"nodeItems"`
-	// The port number of the internal endpoint. You can specify the port number for the internal endpoint.Valid values: 3000 to 5999.
+	// The port number of the internal endpoint. You can specify the port number for the internal endpoint.Valid values: `3000` to `5999`.
 	Port *string `pulumi:"port"`
-	// The IP address of the internal endpoint.
+	// (String) The IP address of the internal endpoint.
 	PrivateIpAddress *string `pulumi:"privateIpAddress"`
 	// The virtual private cloud (VPC) ID of the internal endpoint.
 	VpcId *string `pulumi:"vpcId"`
@@ -245,25 +245,25 @@ type dbInstanceEndpointState struct {
 }
 
 type DbInstanceEndpointState struct {
-	// The internal endpoint.
+	// (String) The internal endpoint.
 	ConnectionString pulumi.StringPtrInput
 	// The IP address of the internal endpoint.
 	ConnectionStringPrefix pulumi.StringPtrInput
 	// The user-defined description of the endpoint.
 	DbInstanceEndpointDescription pulumi.StringPtrInput
-	// The Endpoint ID of the instance.
+	// (String) The Endpoint ID of the instance.
 	DbInstanceEndpointId pulumi.StringPtrInput
-	// The type of the endpoint.
+	// (String) The type of the endpoint.
 	DbInstanceEndpointType pulumi.StringPtrInput
 	// The ID of the instance.
 	DbInstanceId pulumi.StringPtrInput
-	// The type of the IP address.
+	// (String) The type of the IP address.
 	IpType pulumi.StringPtrInput
-	// The information about the node that is configured for the endpoint.  It contains two sub-fields(node_id and weight). See `nodeItems` below.
+	// The information about the node that is configured for the endpoint.  It contains two sub-fields(`nodeId` and weight). See `nodeItems` below.
 	NodeItems DbInstanceEndpointNodeItemArrayInput
-	// The port number of the internal endpoint. You can specify the port number for the internal endpoint.Valid values: 3000 to 5999.
+	// The port number of the internal endpoint. You can specify the port number for the internal endpoint.Valid values: `3000` to `5999`.
 	Port pulumi.StringPtrInput
-	// The IP address of the internal endpoint.
+	// (String) The IP address of the internal endpoint.
 	PrivateIpAddress pulumi.StringPtrInput
 	// The virtual private cloud (VPC) ID of the internal endpoint.
 	VpcId pulumi.StringPtrInput
@@ -288,9 +288,9 @@ type dbInstanceEndpointArgs struct {
 	DbInstanceEndpointDescription *string `pulumi:"dbInstanceEndpointDescription"`
 	// The ID of the instance.
 	DbInstanceId string `pulumi:"dbInstanceId"`
-	// The information about the node that is configured for the endpoint.  It contains two sub-fields(node_id and weight). See `nodeItems` below.
+	// The information about the node that is configured for the endpoint.  It contains two sub-fields(`nodeId` and weight). See `nodeItems` below.
 	NodeItems []DbInstanceEndpointNodeItem `pulumi:"nodeItems"`
-	// The port number of the internal endpoint. You can specify the port number for the internal endpoint.Valid values: 3000 to 5999.
+	// The port number of the internal endpoint. You can specify the port number for the internal endpoint.Valid values: `3000` to `5999`.
 	Port string `pulumi:"port"`
 	// The virtual private cloud (VPC) ID of the internal endpoint.
 	VpcId string `pulumi:"vpcId"`
@@ -306,9 +306,9 @@ type DbInstanceEndpointArgs struct {
 	DbInstanceEndpointDescription pulumi.StringPtrInput
 	// The ID of the instance.
 	DbInstanceId pulumi.StringInput
-	// The information about the node that is configured for the endpoint.  It contains two sub-fields(node_id and weight). See `nodeItems` below.
+	// The information about the node that is configured for the endpoint.  It contains two sub-fields(`nodeId` and weight). See `nodeItems` below.
 	NodeItems DbInstanceEndpointNodeItemArrayInput
-	// The port number of the internal endpoint. You can specify the port number for the internal endpoint.Valid values: 3000 to 5999.
+	// The port number of the internal endpoint. You can specify the port number for the internal endpoint.Valid values: `3000` to `5999`.
 	Port pulumi.StringInput
 	// The virtual private cloud (VPC) ID of the internal endpoint.
 	VpcId pulumi.StringInput
@@ -403,7 +403,7 @@ func (o DbInstanceEndpointOutput) ToDbInstanceEndpointOutputWithContext(ctx cont
 	return o
 }
 
-// The internal endpoint.
+// (String) The internal endpoint.
 func (o DbInstanceEndpointOutput) ConnectionString() pulumi.StringOutput {
 	return o.ApplyT(func(v *DbInstanceEndpoint) pulumi.StringOutput { return v.ConnectionString }).(pulumi.StringOutput)
 }
@@ -418,12 +418,12 @@ func (o DbInstanceEndpointOutput) DbInstanceEndpointDescription() pulumi.StringO
 	return o.ApplyT(func(v *DbInstanceEndpoint) pulumi.StringOutput { return v.DbInstanceEndpointDescription }).(pulumi.StringOutput)
 }
 
-// The Endpoint ID of the instance.
+// (String) The Endpoint ID of the instance.
 func (o DbInstanceEndpointOutput) DbInstanceEndpointId() pulumi.StringOutput {
 	return o.ApplyT(func(v *DbInstanceEndpoint) pulumi.StringOutput { return v.DbInstanceEndpointId }).(pulumi.StringOutput)
 }
 
-// The type of the endpoint.
+// (String) The type of the endpoint.
 func (o DbInstanceEndpointOutput) DbInstanceEndpointType() pulumi.StringOutput {
 	return o.ApplyT(func(v *DbInstanceEndpoint) pulumi.StringOutput { return v.DbInstanceEndpointType }).(pulumi.StringOutput)
 }
@@ -433,22 +433,22 @@ func (o DbInstanceEndpointOutput) DbInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *DbInstanceEndpoint) pulumi.StringOutput { return v.DbInstanceId }).(pulumi.StringOutput)
 }
 
-// The type of the IP address.
+// (String) The type of the IP address.
 func (o DbInstanceEndpointOutput) IpType() pulumi.StringOutput {
 	return o.ApplyT(func(v *DbInstanceEndpoint) pulumi.StringOutput { return v.IpType }).(pulumi.StringOutput)
 }
 
-// The information about the node that is configured for the endpoint.  It contains two sub-fields(node_id and weight). See `nodeItems` below.
+// The information about the node that is configured for the endpoint.  It contains two sub-fields(`nodeId` and weight). See `nodeItems` below.
 func (o DbInstanceEndpointOutput) NodeItems() DbInstanceEndpointNodeItemArrayOutput {
 	return o.ApplyT(func(v *DbInstanceEndpoint) DbInstanceEndpointNodeItemArrayOutput { return v.NodeItems }).(DbInstanceEndpointNodeItemArrayOutput)
 }
 
-// The port number of the internal endpoint. You can specify the port number for the internal endpoint.Valid values: 3000 to 5999.
+// The port number of the internal endpoint. You can specify the port number for the internal endpoint.Valid values: `3000` to `5999`.
 func (o DbInstanceEndpointOutput) Port() pulumi.StringOutput {
 	return o.ApplyT(func(v *DbInstanceEndpoint) pulumi.StringOutput { return v.Port }).(pulumi.StringOutput)
 }
 
-// The IP address of the internal endpoint.
+// (String) The IP address of the internal endpoint.
 func (o DbInstanceEndpointOutput) PrivateIpAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v *DbInstanceEndpoint) pulumi.StringOutput { return v.PrivateIpAddress }).(pulumi.StringOutput)
 }

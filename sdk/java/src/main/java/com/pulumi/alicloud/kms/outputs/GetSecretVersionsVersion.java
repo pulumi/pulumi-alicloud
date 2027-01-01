@@ -12,12 +12,12 @@ import java.util.Objects;
 @CustomType
 public final class GetSecretVersionsVersion {
     /**
-     * @return The secret value. Secrets Manager decrypts the stored secret value in ciphertext and returns it. (Returned when `enableDetails` is true).
+     * @return (String) The secret value. Secrets Manager decrypts the stored secret value in ciphertext and returns it. (Returned when `enableDetails` is true).
      * 
      */
     private String secretData;
     /**
-     * @return The type of the secret value. (Returned when `enableDetails` is true).
+     * @return (String) The type of the secret value. (Returned when `enableDetails` is true).
      * 
      */
     private String secretDataType;
@@ -27,26 +27,26 @@ public final class GetSecretVersionsVersion {
      */
     private String secretName;
     /**
-     * @return The version number of the secret value.
+     * @return (String) The version number of the secret value.
      * 
      */
     private String versionId;
     /**
-     * @return Stage labels that mark the secret version.
+     * @return (List) Stage labels that mark the secret version.
      * 
      */
     private List<String> versionStages;
 
     private GetSecretVersionsVersion() {}
     /**
-     * @return The secret value. Secrets Manager decrypts the stored secret value in ciphertext and returns it. (Returned when `enableDetails` is true).
+     * @return (String) The secret value. Secrets Manager decrypts the stored secret value in ciphertext and returns it. (Returned when `enableDetails` is true).
      * 
      */
     public String secretData() {
         return this.secretData;
     }
     /**
-     * @return The type of the secret value. (Returned when `enableDetails` is true).
+     * @return (String) The type of the secret value. (Returned when `enableDetails` is true).
      * 
      */
     public String secretDataType() {
@@ -60,14 +60,14 @@ public final class GetSecretVersionsVersion {
         return this.secretName;
     }
     /**
-     * @return The version number of the secret value.
+     * @return (String) The version number of the secret value.
      * 
      */
     public String versionId() {
         return this.versionId;
     }
     /**
-     * @return Stage labels that mark the secret version.
+     * @return (List) Stage labels that mark the secret version.
      * 
      */
     public List<String> versionStages() {

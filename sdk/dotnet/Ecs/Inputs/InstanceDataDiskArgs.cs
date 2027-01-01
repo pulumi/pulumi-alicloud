@@ -25,13 +25,13 @@ namespace Pulumi.AliCloud.Ecs.Inputs
         public Input<bool>? BurstingEnabled { get; set; }
 
         /// <summary>
-        /// The category of the disk. Default value: `CloudEfficiency`. Valid values:
+        /// The category of the disk. Defaults to `CloudEfficiency`. Valid values:
         /// </summary>
         [Input("category")]
         public Input<string>? Category { get; set; }
 
         /// <summary>
-        /// Delete this data disk when the instance is destroyed. It only works on cloud, cloud_efficiency, cloud_essd, CloudSsd disk. If the category of this data disk was ephemeral_ssd, please don't set this param. Default value: `True`.
+        /// Delete this data disk when the instance is destroyed. It only works on cloud, `CloudEfficiency`, `CloudEssd`, `CloudSsd` disk. If the category of this data disk was `EphemeralSsd`, please don't set this param. Default value: `True`.
         /// </summary>
         [Input("deleteWithInstance")]
         public Input<bool>? DeleteWithInstance { get; set; }

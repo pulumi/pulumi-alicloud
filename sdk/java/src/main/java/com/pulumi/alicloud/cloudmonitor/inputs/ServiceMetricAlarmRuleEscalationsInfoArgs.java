@@ -24,14 +24,14 @@ public final class ServiceMetricAlarmRuleEscalationsInfoArgs extends com.pulumi.
     }
 
     /**
-     * Precondition for triggering a Warn-level alert.
+     * (String) Precondition for triggering a Warn-level alert.
      * 
      */
     @Import(name="preCondition")
     private @Nullable Output<String> preCondition;
 
     /**
-     * @return Precondition for triggering a Warn-level alert.
+     * @return (String) Precondition for triggering a Warn-level alert.
      * 
      */
     public Optional<Output<String>> preCondition() {
@@ -97,7 +97,7 @@ public final class ServiceMetricAlarmRuleEscalationsInfoArgs extends com.pulumi.
         }
 
         /**
-         * @param preCondition Precondition for triggering a Warn-level alert.
+         * @param preCondition (String) Precondition for triggering a Warn-level alert.
          * 
          * @return builder
          * 
@@ -108,7 +108,7 @@ public final class ServiceMetricAlarmRuleEscalationsInfoArgs extends com.pulumi.
         }
 
         /**
-         * @param preCondition Precondition for triggering a Warn-level alert.
+         * @param preCondition (String) Precondition for triggering a Warn-level alert.
          * 
          * @return builder
          * 

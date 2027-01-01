@@ -20,14 +20,14 @@ public final class DiskArgs extends com.pulumi.resources.ResourceArgs {
     public static final DiskArgs Empty = new DiskArgs();
 
     /**
-     * The category of the disk. Valid values: `cloudEfficiency` (high-efficiency cloud disk), `cloudSsd` (full Flash cloud disk), `localHdd` (local HDD), `localSsd` (local ssd).
+     * The category of the disk. Valid values: `cloudEfficiency` (high-efficiency cloud disk), `cloudSsd` (full Flash cloud disk).
      * 
      */
     @Import(name="category", required=true)
     private Output<String> category;
 
     /**
-     * @return The category of the disk. Valid values: `cloudEfficiency` (high-efficiency cloud disk), `cloudSsd` (full Flash cloud disk), `localHdd` (local HDD), `localSsd` (local ssd).
+     * @return The category of the disk. Valid values: `cloudEfficiency` (high-efficiency cloud disk), `cloudSsd` (full Flash cloud disk).
      * 
      */
     public Output<String> category() {
@@ -128,6 +128,7 @@ public final class DiskArgs extends com.pulumi.resources.ResourceArgs {
      * The ID of the snapshot used to create the cloud disk.
      * 
      * The SnapshotId and Size parameters have the following limitations:
+     * 
      * - If the snapshot capacity corresponding to the `snapshotId` parameter is greater than the specified `size` parameter, the Size of the cloud disk created is the Size of the specified snapshot.
      * - If the snapshot capacity corresponding to the `snapshotId` parameter is less than the set `size` parameter value, the Size of the cloud disk created is the specified `size` parameter value.
      * 
@@ -139,6 +140,7 @@ public final class DiskArgs extends com.pulumi.resources.ResourceArgs {
      * @return The ID of the snapshot used to create the cloud disk.
      * 
      * The SnapshotId and Size parameters have the following limitations:
+     * 
      * - If the snapshot capacity corresponding to the `snapshotId` parameter is greater than the specified `size` parameter, the Size of the cloud disk created is the Size of the specified snapshot.
      * - If the snapshot capacity corresponding to the `snapshotId` parameter is less than the set `size` parameter value, the Size of the cloud disk created is the specified `size` parameter value.
      * 
@@ -195,7 +197,7 @@ public final class DiskArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param category The category of the disk. Valid values: `cloudEfficiency` (high-efficiency cloud disk), `cloudSsd` (full Flash cloud disk), `localHdd` (local HDD), `localSsd` (local ssd).
+         * @param category The category of the disk. Valid values: `cloudEfficiency` (high-efficiency cloud disk), `cloudSsd` (full Flash cloud disk).
          * 
          * @return builder
          * 
@@ -206,7 +208,7 @@ public final class DiskArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param category The category of the disk. Valid values: `cloudEfficiency` (high-efficiency cloud disk), `cloudSsd` (full Flash cloud disk), `localHdd` (local HDD), `localSsd` (local ssd).
+         * @param category The category of the disk. Valid values: `cloudEfficiency` (high-efficiency cloud disk), `cloudSsd` (full Flash cloud disk).
          * 
          * @return builder
          * 
@@ -345,6 +347,7 @@ public final class DiskArgs extends com.pulumi.resources.ResourceArgs {
          * @param snapshotId The ID of the snapshot used to create the cloud disk.
          * 
          * The SnapshotId and Size parameters have the following limitations:
+         * 
          * - If the snapshot capacity corresponding to the `snapshotId` parameter is greater than the specified `size` parameter, the Size of the cloud disk created is the Size of the specified snapshot.
          * - If the snapshot capacity corresponding to the `snapshotId` parameter is less than the set `size` parameter value, the Size of the cloud disk created is the specified `size` parameter value.
          * 
@@ -360,6 +363,7 @@ public final class DiskArgs extends com.pulumi.resources.ResourceArgs {
          * @param snapshotId The ID of the snapshot used to create the cloud disk.
          * 
          * The SnapshotId and Size parameters have the following limitations:
+         * 
          * - If the snapshot capacity corresponding to the `snapshotId` parameter is greater than the specified `size` parameter, the Size of the cloud disk created is the Size of the specified snapshot.
          * - If the snapshot capacity corresponding to the `snapshotId` parameter is less than the set `size` parameter value, the Size of the cloud disk created is the specified `size` parameter value.
          * 

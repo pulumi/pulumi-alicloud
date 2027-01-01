@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.ApiGateway.Outputs
     public sealed class GetModelsModelResult
     {
         /// <summary>
-        /// The creation time of the model.
+        /// (String) The creation time of the model.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The description of the model.
+        /// (String) The description of the model.
         /// </summary>
         public readonly string Description;
         /// <summary>
@@ -26,11 +26,11 @@ namespace Pulumi.AliCloud.ApiGateway.Outputs
         /// </summary>
         public readonly string GroupId;
         /// <summary>
-        /// The ID of the Api Gateway Model.
+        /// (String) The ID of the Api Gateway Model.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The id of the model.
+        /// (String) The id of the model.
         /// </summary>
         public readonly string ModelId;
         /// <summary>
@@ -38,15 +38,15 @@ namespace Pulumi.AliCloud.ApiGateway.Outputs
         /// </summary>
         public readonly string ModelName;
         /// <summary>
-        /// The reference of the model.
+        /// (String) The reference of the model.
         /// </summary>
         public readonly string ModelRef;
         /// <summary>
-        /// The modified time of the model.
+        /// (String) The modified time of the model.
         /// </summary>
         public readonly string ModifiedTime;
         /// <summary>
-        /// The schema of the model.
+        /// (String) The schema of the model.
         /// </summary>
         public readonly string Schema;
 

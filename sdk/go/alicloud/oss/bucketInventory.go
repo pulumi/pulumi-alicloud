@@ -29,7 +29,11 @@ import (
 //
 // import (
 //
+//	"fmt"
+//
+//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud"
 //	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/oss"
+//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/ram"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config"
 //
@@ -42,14 +46,97 @@ import (
 //			if param := cfg.Get("name"); param != "" {
 //				name = param
 //			}
+//			current, err := alicloud.GetAccount(ctx, map[string]interface{}{}, nil)
+//			if err != nil {
+//				return err
+//			}
 //			createBucket, err := oss.NewBucket(ctx, "CreateBucket", &oss.BucketArgs{
 //				StorageClass: pulumi.String("Standard"),
 //			})
 //			if err != nil {
 //				return err
 //			}
+//			destinationBucket, err := oss.NewBucket(ctx, "DestinationBucket", &oss.BucketArgs{
+//				StorageClass: pulumi.String("Standard"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_default, err := ram.NewRole(ctx, "default", &ram.RoleArgs{
+//				RoleName:    pulumi.Sprintf("%v-inventory", name),
+//				Description: pulumi.String("The role that OSS assumes to export the inventory manifest."),
+//				Force:       pulumi.Bool(true),
+//				AssumeRolePolicyDocument: pulumi.String(`{
+//	  \"Statement\": [
+//	    {
+//	      \"Action\": \"sts:AssumeRole\",
+//	      \"Effect\": \"Allow\",
+//	      \"Principal\": {
+//	        \"Service\": [
+//	          \"oss.aliyuncs.com\"
+//	        ]
+//	      }
+//	    }
+//	  ],
+//	  \"Version\": \"1\"
+//	}
+//
+// `),
+//
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			defaultPolicy, err := ram.NewPolicy(ctx, "default", &ram.PolicyArgs{
+//				PolicyName: pulumi.Sprintf("%v-inventory", name),
+//				Force:      pulumi.Bool(true),
+//				PolicyDocument: pulumi.All(createBucket.ID(), destinationBucket.ID()).ApplyT(func(_args []interface{}) (string, error) {
+//					createBucketId := _args[0].(pulumi.ID)
+//					destinationBucketId := _args[1].(pulumi.ID)
+//					return fmt.Sprintf(`{
+//	  \"Statement\": [
+//	    {
+//	      \"Action\": [\"oss:GetObject\", \"oss:ListObjects\", \"oss:PutObject\", \"oss:AbortMultipartUpload\"],
+//	      \"Effect\": \"Allow\",
+//	      \"Resource\": [
+//	        \"acs:oss:*:*:%v\",
+//	        \"acs:oss:*:*:%v/*\",
+//	        \"acs:oss:*:*:%v/*\"
+//	      ]
+//	    }
+//	  ],
+//	  \"Version\": \"1\"
+//	}
+//
+// `, createBucketId, createBucketId, destinationBucketId), nil
+//
+//				}).(pulumi.StringOutput),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			defaultRolePolicyAttachment, err := ram.NewRolePolicyAttachment(ctx, "default", &ram.RolePolicyAttachmentArgs{
+//				PolicyName: defaultPolicy.PolicyName,
+//				PolicyType: defaultPolicy.Type,
+//				RoleName:   _default.RoleName,
+//			})
+//			if err != nil {
+//				return err
+//			}
 //			_, err = oss.NewBucketInventory(ctx, "default", &oss.BucketInventoryArgs{
-//				Destination: &oss.BucketInventoryDestinationArgs{},
+//				Destination: &oss.BucketInventoryDestinationArgs{
+//					OssBucketDestination: &oss.BucketInventoryDestinationOssBucketDestinationArgs{
+//						Format:    pulumi.String("CSV"),
+//						AccountId: pulumi.String(current.Id),
+//						RoleArn: defaultRolePolicyAttachment.RoleName.ApplyT(func(roleName string) (string, error) {
+//							return fmt.Sprintf("acs:ram::%v:role/%v", current.Id, roleName), nil
+//						}).(pulumi.StringOutput),
+//						Bucket: destinationBucket.ID().ApplyT(func(id pulumi.ID) (string, error) {
+//							return fmt.Sprintf("acs:oss:::%v", id), nil
+//						}).(pulumi.StringOutput),
+//						Prefix: pulumi.String("inventory/"),
+//					},
+//				},
 //				OptionalFields: &oss.BucketInventoryOptionalFieldsArgs{
 //					Fields: pulumi.StringArray{
 //						pulumi.String("Size"),
@@ -57,19 +144,13 @@ import (
 //						pulumi.String("ETag"),
 //					},
 //				},
-//				Bucket: createBucket.ID(),
-//				Filter: &oss.BucketInventoryFilterArgs{
-//					Prefix:         pulumi.String("Pics/"),
-//					LowerSizeBound: pulumi.Int(256),
-//					UpperSizeBound: pulumi.Int(999999),
-//					StorageClass:   pulumi.String("Standard"),
-//				},
+//				Bucket:                 createBucket.ID(),
 //				IncludedObjectVersions: pulumi.String("Current"),
 //				Schedule: &oss.BucketInventoryScheduleArgs{
 //					Frequency: pulumi.String("Daily"),
 //				},
 //				InventoryId: pulumi.String("report01"),
-//				IsEnabled:   pulumi.Bool(false),
+//				IsEnabled:   pulumi.Bool(true),
 //			})
 //			if err != nil {
 //				return err
@@ -94,17 +175,23 @@ type BucketInventory struct {
 
 	// The name of the bucket.
 	Bucket pulumi.StringOutput `pulumi:"bucket"`
-	// Holds the container that holds the location of the inventory results. **Note:** The parameter is immutable after resource creation and the exported storage location cannot be modified without recreating the rule. See `destination` below.
+	// Holds the container that holds the location of the inventory results.
+	//
+	// > **NOTE:** The parameter is immutable after resource creation and the exported storage location cannot be modified without recreating the rule. See `destination` below.
+	//
+	// > **NOTE:** OSS requires the inventory results to have a storage location, so `destination.oss_bucket_destination` must be configured even though the block is optional in the schema. Omitting it makes `PutBucketInventory` fail with `MalformedXML`. The destination bucket must be in the same region as the source bucket.
 	Destination BucketInventoryDestinationPtrOutput `pulumi:"destination"`
 	// Container for inventory filtering rules. See `filter` below.
 	Filter BucketInventoryFilterPtrOutput `pulumi:"filter"`
-	// Whether the Object version information is included in the list. Valid values: All: export All version information of the Object. Current: exports the Current version of the Object.
+	// Whether the Object version information is included in the list. Valid values: `All`: export All version information of the Object. Current: exports the Current version of the Object.
 	IncludedObjectVersions pulumi.StringPtrOutput `pulumi:"includedObjectVersions"`
-	// Configuration container for incremental inventory. **Note:** The parameter is immutable after resource creation; OSS fixes the incremental export cycle server-side. See `incrementalInventory` below.
+	// Configuration container for incremental inventory.
+	//
+	// > **NOTE:** The parameter is immutable after resource creation; OSS fixes the incremental export cycle server-side. See `incrementalInventory` below.
 	IncrementalInventory BucketInventoryIncrementalInventoryPtrOutput `pulumi:"incrementalInventory"`
 	// The ID of the inventory rule. The ID must be unique in the bucket.
 	InventoryId pulumi.StringOutput `pulumi:"inventoryId"`
-	// Identification of whether the manifest feature is enabled. Valid values: true: Enable the inventory feature. false: Do not enable the manifest feature.
+	// Identification of whether the manifest feature is enabled. Valid values: `true`: Enable the inventory feature. false: Do not enable the manifest feature.
 	IsEnabled pulumi.BoolPtrOutput `pulumi:"isEnabled"`
 	// Sets the configuration items included in the manifest results. See `optionalFields` below.
 	OptionalFields BucketInventoryOptionalFieldsPtrOutput `pulumi:"optionalFields"`
@@ -150,17 +237,23 @@ func GetBucketInventory(ctx *pulumi.Context,
 type bucketInventoryState struct {
 	// The name of the bucket.
 	Bucket *string `pulumi:"bucket"`
-	// Holds the container that holds the location of the inventory results. **Note:** The parameter is immutable after resource creation and the exported storage location cannot be modified without recreating the rule. See `destination` below.
+	// Holds the container that holds the location of the inventory results.
+	//
+	// > **NOTE:** The parameter is immutable after resource creation and the exported storage location cannot be modified without recreating the rule. See `destination` below.
+	//
+	// > **NOTE:** OSS requires the inventory results to have a storage location, so `destination.oss_bucket_destination` must be configured even though the block is optional in the schema. Omitting it makes `PutBucketInventory` fail with `MalformedXML`. The destination bucket must be in the same region as the source bucket.
 	Destination *BucketInventoryDestination `pulumi:"destination"`
 	// Container for inventory filtering rules. See `filter` below.
 	Filter *BucketInventoryFilter `pulumi:"filter"`
-	// Whether the Object version information is included in the list. Valid values: All: export All version information of the Object. Current: exports the Current version of the Object.
+	// Whether the Object version information is included in the list. Valid values: `All`: export All version information of the Object. Current: exports the Current version of the Object.
 	IncludedObjectVersions *string `pulumi:"includedObjectVersions"`
-	// Configuration container for incremental inventory. **Note:** The parameter is immutable after resource creation; OSS fixes the incremental export cycle server-side. See `incrementalInventory` below.
+	// Configuration container for incremental inventory.
+	//
+	// > **NOTE:** The parameter is immutable after resource creation; OSS fixes the incremental export cycle server-side. See `incrementalInventory` below.
 	IncrementalInventory *BucketInventoryIncrementalInventory `pulumi:"incrementalInventory"`
 	// The ID of the inventory rule. The ID must be unique in the bucket.
 	InventoryId *string `pulumi:"inventoryId"`
-	// Identification of whether the manifest feature is enabled. Valid values: true: Enable the inventory feature. false: Do not enable the manifest feature.
+	// Identification of whether the manifest feature is enabled. Valid values: `true`: Enable the inventory feature. false: Do not enable the manifest feature.
 	IsEnabled *bool `pulumi:"isEnabled"`
 	// Sets the configuration items included in the manifest results. See `optionalFields` below.
 	OptionalFields *BucketInventoryOptionalFields `pulumi:"optionalFields"`
@@ -171,17 +264,23 @@ type bucketInventoryState struct {
 type BucketInventoryState struct {
 	// The name of the bucket.
 	Bucket pulumi.StringPtrInput
-	// Holds the container that holds the location of the inventory results. **Note:** The parameter is immutable after resource creation and the exported storage location cannot be modified without recreating the rule. See `destination` below.
+	// Holds the container that holds the location of the inventory results.
+	//
+	// > **NOTE:** The parameter is immutable after resource creation and the exported storage location cannot be modified without recreating the rule. See `destination` below.
+	//
+	// > **NOTE:** OSS requires the inventory results to have a storage location, so `destination.oss_bucket_destination` must be configured even though the block is optional in the schema. Omitting it makes `PutBucketInventory` fail with `MalformedXML`. The destination bucket must be in the same region as the source bucket.
 	Destination BucketInventoryDestinationPtrInput
 	// Container for inventory filtering rules. See `filter` below.
 	Filter BucketInventoryFilterPtrInput
-	// Whether the Object version information is included in the list. Valid values: All: export All version information of the Object. Current: exports the Current version of the Object.
+	// Whether the Object version information is included in the list. Valid values: `All`: export All version information of the Object. Current: exports the Current version of the Object.
 	IncludedObjectVersions pulumi.StringPtrInput
-	// Configuration container for incremental inventory. **Note:** The parameter is immutable after resource creation; OSS fixes the incremental export cycle server-side. See `incrementalInventory` below.
+	// Configuration container for incremental inventory.
+	//
+	// > **NOTE:** The parameter is immutable after resource creation; OSS fixes the incremental export cycle server-side. See `incrementalInventory` below.
 	IncrementalInventory BucketInventoryIncrementalInventoryPtrInput
 	// The ID of the inventory rule. The ID must be unique in the bucket.
 	InventoryId pulumi.StringPtrInput
-	// Identification of whether the manifest feature is enabled. Valid values: true: Enable the inventory feature. false: Do not enable the manifest feature.
+	// Identification of whether the manifest feature is enabled. Valid values: `true`: Enable the inventory feature. false: Do not enable the manifest feature.
 	IsEnabled pulumi.BoolPtrInput
 	// Sets the configuration items included in the manifest results. See `optionalFields` below.
 	OptionalFields BucketInventoryOptionalFieldsPtrInput
@@ -202,17 +301,23 @@ func BucketInventoryExists(ctx *pulumi.Context,
 type bucketInventoryArgs struct {
 	// The name of the bucket.
 	Bucket string `pulumi:"bucket"`
-	// Holds the container that holds the location of the inventory results. **Note:** The parameter is immutable after resource creation and the exported storage location cannot be modified without recreating the rule. See `destination` below.
+	// Holds the container that holds the location of the inventory results.
+	//
+	// > **NOTE:** The parameter is immutable after resource creation and the exported storage location cannot be modified without recreating the rule. See `destination` below.
+	//
+	// > **NOTE:** OSS requires the inventory results to have a storage location, so `destination.oss_bucket_destination` must be configured even though the block is optional in the schema. Omitting it makes `PutBucketInventory` fail with `MalformedXML`. The destination bucket must be in the same region as the source bucket.
 	Destination *BucketInventoryDestination `pulumi:"destination"`
 	// Container for inventory filtering rules. See `filter` below.
 	Filter *BucketInventoryFilter `pulumi:"filter"`
-	// Whether the Object version information is included in the list. Valid values: All: export All version information of the Object. Current: exports the Current version of the Object.
+	// Whether the Object version information is included in the list. Valid values: `All`: export All version information of the Object. Current: exports the Current version of the Object.
 	IncludedObjectVersions *string `pulumi:"includedObjectVersions"`
-	// Configuration container for incremental inventory. **Note:** The parameter is immutable after resource creation; OSS fixes the incremental export cycle server-side. See `incrementalInventory` below.
+	// Configuration container for incremental inventory.
+	//
+	// > **NOTE:** The parameter is immutable after resource creation; OSS fixes the incremental export cycle server-side. See `incrementalInventory` below.
 	IncrementalInventory *BucketInventoryIncrementalInventory `pulumi:"incrementalInventory"`
 	// The ID of the inventory rule. The ID must be unique in the bucket.
 	InventoryId string `pulumi:"inventoryId"`
-	// Identification of whether the manifest feature is enabled. Valid values: true: Enable the inventory feature. false: Do not enable the manifest feature.
+	// Identification of whether the manifest feature is enabled. Valid values: `true`: Enable the inventory feature. false: Do not enable the manifest feature.
 	IsEnabled *bool `pulumi:"isEnabled"`
 	// Sets the configuration items included in the manifest results. See `optionalFields` below.
 	OptionalFields *BucketInventoryOptionalFields `pulumi:"optionalFields"`
@@ -224,17 +329,23 @@ type bucketInventoryArgs struct {
 type BucketInventoryArgs struct {
 	// The name of the bucket.
 	Bucket pulumi.StringInput
-	// Holds the container that holds the location of the inventory results. **Note:** The parameter is immutable after resource creation and the exported storage location cannot be modified without recreating the rule. See `destination` below.
+	// Holds the container that holds the location of the inventory results.
+	//
+	// > **NOTE:** The parameter is immutable after resource creation and the exported storage location cannot be modified without recreating the rule. See `destination` below.
+	//
+	// > **NOTE:** OSS requires the inventory results to have a storage location, so `destination.oss_bucket_destination` must be configured even though the block is optional in the schema. Omitting it makes `PutBucketInventory` fail with `MalformedXML`. The destination bucket must be in the same region as the source bucket.
 	Destination BucketInventoryDestinationPtrInput
 	// Container for inventory filtering rules. See `filter` below.
 	Filter BucketInventoryFilterPtrInput
-	// Whether the Object version information is included in the list. Valid values: All: export All version information of the Object. Current: exports the Current version of the Object.
+	// Whether the Object version information is included in the list. Valid values: `All`: export All version information of the Object. Current: exports the Current version of the Object.
 	IncludedObjectVersions pulumi.StringPtrInput
-	// Configuration container for incremental inventory. **Note:** The parameter is immutable after resource creation; OSS fixes the incremental export cycle server-side. See `incrementalInventory` below.
+	// Configuration container for incremental inventory.
+	//
+	// > **NOTE:** The parameter is immutable after resource creation; OSS fixes the incremental export cycle server-side. See `incrementalInventory` below.
 	IncrementalInventory BucketInventoryIncrementalInventoryPtrInput
 	// The ID of the inventory rule. The ID must be unique in the bucket.
 	InventoryId pulumi.StringInput
-	// Identification of whether the manifest feature is enabled. Valid values: true: Enable the inventory feature. false: Do not enable the manifest feature.
+	// Identification of whether the manifest feature is enabled. Valid values: `true`: Enable the inventory feature. false: Do not enable the manifest feature.
 	IsEnabled pulumi.BoolPtrInput
 	// Sets the configuration items included in the manifest results. See `optionalFields` below.
 	OptionalFields BucketInventoryOptionalFieldsPtrInput
@@ -334,7 +445,11 @@ func (o BucketInventoryOutput) Bucket() pulumi.StringOutput {
 	return o.ApplyT(func(v *BucketInventory) pulumi.StringOutput { return v.Bucket }).(pulumi.StringOutput)
 }
 
-// Holds the container that holds the location of the inventory results. **Note:** The parameter is immutable after resource creation and the exported storage location cannot be modified without recreating the rule. See `destination` below.
+// Holds the container that holds the location of the inventory results.
+//
+// > **NOTE:** The parameter is immutable after resource creation and the exported storage location cannot be modified without recreating the rule. See `destination` below.
+//
+// > **NOTE:** OSS requires the inventory results to have a storage location, so `destination.oss_bucket_destination` must be configured even though the block is optional in the schema. Omitting it makes `PutBucketInventory` fail with `MalformedXML`. The destination bucket must be in the same region as the source bucket.
 func (o BucketInventoryOutput) Destination() BucketInventoryDestinationPtrOutput {
 	return o.ApplyT(func(v *BucketInventory) BucketInventoryDestinationPtrOutput { return v.Destination }).(BucketInventoryDestinationPtrOutput)
 }
@@ -344,12 +459,14 @@ func (o BucketInventoryOutput) Filter() BucketInventoryFilterPtrOutput {
 	return o.ApplyT(func(v *BucketInventory) BucketInventoryFilterPtrOutput { return v.Filter }).(BucketInventoryFilterPtrOutput)
 }
 
-// Whether the Object version information is included in the list. Valid values: All: export All version information of the Object. Current: exports the Current version of the Object.
+// Whether the Object version information is included in the list. Valid values: `All`: export All version information of the Object. Current: exports the Current version of the Object.
 func (o BucketInventoryOutput) IncludedObjectVersions() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *BucketInventory) pulumi.StringPtrOutput { return v.IncludedObjectVersions }).(pulumi.StringPtrOutput)
 }
 
-// Configuration container for incremental inventory. **Note:** The parameter is immutable after resource creation; OSS fixes the incremental export cycle server-side. See `incrementalInventory` below.
+// Configuration container for incremental inventory.
+//
+// > **NOTE:** The parameter is immutable after resource creation; OSS fixes the incremental export cycle server-side. See `incrementalInventory` below.
 func (o BucketInventoryOutput) IncrementalInventory() BucketInventoryIncrementalInventoryPtrOutput {
 	return o.ApplyT(func(v *BucketInventory) BucketInventoryIncrementalInventoryPtrOutput { return v.IncrementalInventory }).(BucketInventoryIncrementalInventoryPtrOutput)
 }
@@ -359,7 +476,7 @@ func (o BucketInventoryOutput) InventoryId() pulumi.StringOutput {
 	return o.ApplyT(func(v *BucketInventory) pulumi.StringOutput { return v.InventoryId }).(pulumi.StringOutput)
 }
 
-// Identification of whether the manifest feature is enabled. Valid values: true: Enable the inventory feature. false: Do not enable the manifest feature.
+// Identification of whether the manifest feature is enabled. Valid values: `true`: Enable the inventory feature. false: Do not enable the manifest feature.
 func (o BucketInventoryOutput) IsEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *BucketInventory) pulumi.BoolPtrOutput { return v.IsEnabled }).(pulumi.BoolPtrOutput)
 }

@@ -330,7 +330,7 @@ public final class MnsFunctions {
      * 
      * For information about MNS and how to use it, see [What is MNS](https://www.alibabacloud.com/help/en/product/27412.htm).
      * 
-     * &gt; **NOTE:** Deprecated since v1.252.0.
+     * &gt; **DEPRECATED:** Deprecated since v1.252.0.
      * 
      * &gt; **DEPRECATED:**  This datasource has been deprecated from version `1.252.0`. Please use new resource alicloud_message_service_service.
      * 
@@ -378,7 +378,7 @@ public final class MnsFunctions {
      * 
      * For information about MNS and how to use it, see [What is MNS](https://www.alibabacloud.com/help/en/product/27412.htm).
      * 
-     * &gt; **NOTE:** Deprecated since v1.252.0.
+     * &gt; **DEPRECATED:** Deprecated since v1.252.0.
      * 
      * &gt; **DEPRECATED:**  This datasource has been deprecated from version `1.252.0`. Please use new resource alicloud_message_service_service.
      * 
@@ -426,7 +426,7 @@ public final class MnsFunctions {
      * 
      * For information about MNS and how to use it, see [What is MNS](https://www.alibabacloud.com/help/en/product/27412.htm).
      * 
-     * &gt; **NOTE:** Deprecated since v1.252.0.
+     * &gt; **DEPRECATED:** Deprecated since v1.252.0.
      * 
      * &gt; **DEPRECATED:**  This datasource has been deprecated from version `1.252.0`. Please use new resource alicloud_message_service_service.
      * 
@@ -474,7 +474,7 @@ public final class MnsFunctions {
      * 
      * For information about MNS and how to use it, see [What is MNS](https://www.alibabacloud.com/help/en/product/27412.htm).
      * 
-     * &gt; **NOTE:** Deprecated since v1.252.0.
+     * &gt; **DEPRECATED:** Deprecated since v1.252.0.
      * 
      * &gt; **DEPRECATED:**  This datasource has been deprecated from version `1.252.0`. Please use new resource alicloud_message_service_service.
      * 
@@ -522,7 +522,7 @@ public final class MnsFunctions {
      * 
      * For information about MNS and how to use it, see [What is MNS](https://www.alibabacloud.com/help/en/product/27412.htm).
      * 
-     * &gt; **NOTE:** Deprecated since v1.252.0.
+     * &gt; **DEPRECATED:** Deprecated since v1.252.0.
      * 
      * &gt; **DEPRECATED:**  This datasource has been deprecated from version `1.252.0`. Please use new resource alicloud_message_service_service.
      * 
@@ -570,7 +570,7 @@ public final class MnsFunctions {
      * 
      * For information about MNS and how to use it, see [What is MNS](https://www.alibabacloud.com/help/en/product/27412.htm).
      * 
-     * &gt; **NOTE:** Deprecated since v1.252.0.
+     * &gt; **DEPRECATED:** Deprecated since v1.252.0.
      * 
      * &gt; **DEPRECATED:**  This datasource has been deprecated from version `1.252.0`. Please use new resource alicloud_message_service_service.
      * 
@@ -618,7 +618,7 @@ public final class MnsFunctions {
      * 
      * For information about MNS and how to use it, see [What is MNS](https://www.alibabacloud.com/help/en/product/27412.htm).
      * 
-     * &gt; **NOTE:** Deprecated since v1.252.0.
+     * &gt; **DEPRECATED:** Deprecated since v1.252.0.
      * 
      * &gt; **DEPRECATED:**  This datasource has been deprecated from version `1.252.0`. Please use new resource alicloud_message_service_service.
      * 

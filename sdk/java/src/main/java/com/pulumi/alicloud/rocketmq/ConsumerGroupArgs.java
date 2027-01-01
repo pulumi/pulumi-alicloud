@@ -49,14 +49,14 @@ public final class ConsumerGroupArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Delivery order.
+     * Delivery order. Valid values: `Concurrently`, `Orderly`.
      * 
      */
     @Import(name="deliveryOrderType")
     private @Nullable Output<String> deliveryOrderType;
 
     /**
-     * @return Delivery order.
+     * @return Delivery order. Valid values: `Concurrently`, `Orderly`.
      * 
      */
     public Optional<Output<String>> deliveryOrderType() {
@@ -180,7 +180,7 @@ public final class ConsumerGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param deliveryOrderType Delivery order.
+         * @param deliveryOrderType Delivery order. Valid values: `Concurrently`, `Orderly`.
          * 
          * @return builder
          * 
@@ -191,7 +191,7 @@ public final class ConsumerGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param deliveryOrderType Delivery order.
+         * @param deliveryOrderType Delivery order. Valid values: `Concurrently`, `Orderly`.
          * 
          * @return builder
          * 

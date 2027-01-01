@@ -55,7 +55,7 @@ namespace Pulumi.AliCloud.Ddos.Inputs
         public Input<int>? Offset { get; set; }
 
         /// <summary>
-        /// Load match, hexadecimal string; Similar to 'abcd'.
+        /// Load match, hexadecimal string; Similar to `Abcd`.
         /// </summary>
         [Input("payloadBytes")]
         public Input<string>? PayloadBytes { get; set; }

@@ -35,7 +35,7 @@ export function getService(args?: GetServiceArgs, opts?: pulumi.InvokeOptions): 
  */
 export interface GetServiceArgs {
     /**
-     * Setting the value to `On` returns `Opened`. Setting it to `Off` returns an empty status. Valid values: "On" or "Off". Default to "Off".
+     * Setting the value to `On` returns `Opened`. Setting it to `Off` returns an empty status. Valid values: `On` or `Off`. Default to `Off`.
      */
     enable?: string;
 }
@@ -50,7 +50,7 @@ export interface GetServiceResult {
      */
     readonly id: string;
     /**
-     * Returns `Opened` when `enable` is `On`, or an empty string otherwise. This is a compatibility value, not the actual service status.
+     * (String) Returns `Opened` when `enable` is `On`, or an empty string otherwise. This is a compatibility value, not the actual service status.
      */
     readonly status: string;
 }
@@ -85,7 +85,7 @@ export function getServiceOutput(args?: GetServiceOutputArgs, opts?: pulumi.Invo
  */
 export interface GetServiceOutputArgs {
     /**
-     * Setting the value to `On` returns `Opened`. Setting it to `Off` returns an empty status. Valid values: "On" or "Off". Default to "Off".
+     * Setting the value to `On` returns `Opened`. Setting it to `Off` returns an empty status. Valid values: `On` or `Off`. Default to `Off`.
      */
     enable?: pulumi.Input<string | undefined>;
 }

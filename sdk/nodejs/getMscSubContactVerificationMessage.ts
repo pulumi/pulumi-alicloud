@@ -59,7 +59,7 @@ export interface GetMscSubContactVerificationMessageResult {
      */
     readonly id: string;
     /**
-     * The sending status of the message. Valid values : `Success`, `Failed`.
+     * (String) The sending status of the message. Valid values : `Success`, `Failed`.
      */
     readonly status: string;
     readonly type: number;

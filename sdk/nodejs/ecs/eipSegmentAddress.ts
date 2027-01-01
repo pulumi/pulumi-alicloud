@@ -89,7 +89,7 @@ export class EipSegmentAddress extends pulumi.CustomResource {
      */
     declare public readonly bandwidth: pulumi.Output<string | undefined>;
     /**
-     * The time when the contiguous Elastic IP address group was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+     * (String) The time when the contiguous Elastic IP address group was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -121,7 +121,7 @@ export class EipSegmentAddress extends pulumi.CustomResource {
      */
     declare public readonly isp: pulumi.Output<string | undefined>;
     /**
-     * The network type. Set the value to `public`, which specifies the public network type.
+     * The network type. Set the value to `public`, which specifies the public network type. Valid values: `public`.
      */
     declare public readonly netmode: pulumi.Output<string | undefined>;
     /**
@@ -129,11 +129,11 @@ export class EipSegmentAddress extends pulumi.CustomResource {
      */
     declare public readonly resourceGroupId: pulumi.Output<string | undefined>;
     /**
-     * The name of the contiguous Elastic IP address group.
+     * (String) The name of the contiguous Elastic IP address group.
      */
     declare public /*out*/ readonly segmentAddressName: pulumi.Output<string>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -199,7 +199,7 @@ export interface EipSegmentAddressState {
      */
     bandwidth?: pulumi.Input<string | undefined>;
     /**
-     * The time when the contiguous Elastic IP address group was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+     * (String) The time when the contiguous Elastic IP address group was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -231,7 +231,7 @@ export interface EipSegmentAddressState {
      */
     isp?: pulumi.Input<string | undefined>;
     /**
-     * The network type. Set the value to `public`, which specifies the public network type.
+     * The network type. Set the value to `public`, which specifies the public network type. Valid values: `public`.
      */
     netmode?: pulumi.Input<string | undefined>;
     /**
@@ -239,11 +239,11 @@ export interface EipSegmentAddressState {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The name of the contiguous Elastic IP address group.
+     * (String) The name of the contiguous Elastic IP address group.
      */
     segmentAddressName?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -294,7 +294,7 @@ export interface EipSegmentAddressArgs {
      */
     isp?: pulumi.Input<string | undefined>;
     /**
-     * The network type. Set the value to `public`, which specifies the public network type.
+     * The network type. Set the value to `public`, which specifies the public network type. Valid values: `public`.
      */
     netmode?: pulumi.Input<string | undefined>;
     /**

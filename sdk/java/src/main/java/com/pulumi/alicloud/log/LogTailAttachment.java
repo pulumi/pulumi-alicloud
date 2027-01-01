@@ -22,6 +22,8 @@ import javax.annotation.Nullable;
  * 
  * &gt; **NOTE:** One logtail configure can be attached to multiple machine groups and one machine group can attach several logtail configures.
  * 
+ * &gt; **NOTE:** Available since v1.30.0+.
+ * 
  * ## Example Usage
  * 
  * Basic Usage
@@ -85,16 +87,16 @@ import javax.annotation.Nullable;
  *             .name("terraform-example")
  *             .outputType("LogService")
  *             .inputDetail("""
- *   }&#92;{@code t}{{@code
- * }&#92;{@code t}&#92;{@code t}&#92;{@code "logPath}&#92;{@code ": }&#92;{@code "/logPath}&#92;{@code ",
- * }&#92;{@code t}&#92;{@code t}&#92;{@code "filePattern}&#92;{@code ": }&#92;{@code "access.log}&#92;{@code ",
- * }&#92;{@code t}&#92;{@code t}&#92;{@code "logType}&#92;{@code ": }&#92;{@code "json_log}&#92;{@code ",
- * }&#92;{@code t}&#92;{@code t}&#92;{@code "topicFormat}&#92;{@code ": }&#92;{@code "default}&#92;{@code ",
- * }&#92;{@code t}&#92;{@code t}&#92;{@code "discardUnmatch}&#92;{@code ": false,
- * }&#92;{@code t}&#92;{@code t}&#92;{@code "enableRawLog}&#92;{@code ": true,
- * }&#92;{@code t}&#92;{@code t}&#92;{@code "fileEncoding}&#92;{@code ": }&#92;{@code "gbk}&#92;{@code ",
- * }&#92;{@code t}&#92;{@code t}&#92;{@code "maxDepth}&#92;{@code ": 10
- * }&#92;{@code t}}{@code
+ *    }{{@code
+ *   }&#92;{@code "logPath}&#92;{@code ": }&#92;{@code "/logPath}&#92;{@code ",
+ *   }&#92;{@code "filePattern}&#92;{@code ": }&#92;{@code "access.log}&#92;{@code ",
+ *   }&#92;{@code "logType}&#92;{@code ": }&#92;{@code "json_log}&#92;{@code ",
+ *   }&#92;{@code "topicFormat}&#92;{@code ": }&#92;{@code "default}&#92;{@code ",
+ *   }&#92;{@code "discardUnmatch}&#92;{@code ": false,
+ *   }&#92;{@code "enableRawLog}&#92;{@code ": true,
+ *   }&#92;{@code "fileEncoding}&#92;{@code ": }&#92;{@code "gbk}&#92;{@code ",
+ *   }&#92;{@code "maxDepth}&#92;{@code ": 10
+ *  }}{@code
  *             """)
  *             .build());
  * 

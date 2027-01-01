@@ -65,7 +65,7 @@ class _V3ConcurrencyConfigState:
         """
         Input properties used for looking up and filtering V3ConcurrencyConfig resources.
 
-        :param pulumi.Input[_builtins.str] function_arn: (Available since v1.234.0) Resource identity of the function
+        :param pulumi.Input[_builtins.str] function_arn: (String, Available since v1.234.0) Resource identity of the function
         :param pulumi.Input[_builtins.str] function_name: Function Name
         :param pulumi.Input[_builtins.int] reserved_concurrency: Reserved Concurrency. Functions reserve a part of account concurrency. Other functions cannot use this part of concurrency. Reserved concurrency includes the total concurrency of Reserved Instances and As-You-go instances.
         """
@@ -80,7 +80,7 @@ class _V3ConcurrencyConfigState:
     @pulumi.getter(name="functionArn")
     def function_arn(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.234.0) Resource identity of the function
+        (String, Available since v1.234.0) Resource identity of the function
         """
         return pulumi.get(self, "function_arn")
 
@@ -284,7 +284,7 @@ class V3ConcurrencyConfig(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] function_arn: (Available since v1.234.0) Resource identity of the function
+        :param pulumi.Input[_builtins.str] function_arn: (String, Available since v1.234.0) Resource identity of the function
         :param pulumi.Input[_builtins.str] function_name: Function Name
         :param pulumi.Input[_builtins.int] reserved_concurrency: Reserved Concurrency. Functions reserve a part of account concurrency. Other functions cannot use this part of concurrency. Reserved concurrency includes the total concurrency of Reserved Instances and As-You-go instances.
         """
@@ -313,7 +313,7 @@ class V3ConcurrencyConfig(pulumi.CustomResource):
     @pulumi.getter(name="functionArn")
     def function_arn(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.234.0) Resource identity of the function
+        (String, Available since v1.234.0) Resource identity of the function
         """
         return pulumi.get(self, "function_arn")
 

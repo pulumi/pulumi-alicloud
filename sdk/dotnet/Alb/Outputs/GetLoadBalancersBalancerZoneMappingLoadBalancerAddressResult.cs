@@ -14,39 +14,39 @@ namespace Pulumi.AliCloud.Alb.Outputs
     public sealed class GetLoadBalancersBalancerZoneMappingLoadBalancerAddressResult
     {
         /// <summary>
-        /// IPv4 address.
+        /// (String) IPv4 address.
         /// </summary>
         public readonly string Address;
         /// <summary>
-        /// The elastic IP address (EIP).
+        /// (String) The elastic IP address (EIP).
         /// </summary>
         public readonly string AllocationId;
         /// <summary>
-        /// The type of EIP.
+        /// (String) The type of EIP.
         /// </summary>
         public readonly string EipType;
         /// <summary>
-        /// The private IPv4 address.
+        /// (String) The private IPv4 address.
         /// </summary>
         public readonly string IntranetAddress;
         /// <summary>
-        /// The health status of the private IPv4 address of the ALB instance.
+        /// (String) The health status of the private IPv4 address of the ALB instance.
         /// </summary>
         public readonly string IntranetAddressHcStatus;
         /// <summary>
-        /// The IPv4 link-local addresses.
+        /// (List) The IPv4 link-local addresses.
         /// </summary>
         public readonly ImmutableArray<string> Ipv4LocalAddresses;
         /// <summary>
-        /// IPv6 address.
+        /// (String) IPv6 address.
         /// </summary>
         public readonly string Ipv6Address;
         /// <summary>
-        /// The health status of the private IPv6 address of the ALB instance.
+        /// (String) The health status of the private IPv6 address of the ALB instance.
         /// </summary>
         public readonly string Ipv6AddressHcStatus;
         /// <summary>
-        /// The IPv6 link-local addresses.
+        /// (List) The IPv6 link-local addresses.
         /// </summary>
         public readonly ImmutableArray<string> Ipv6LocalAddresses;
 

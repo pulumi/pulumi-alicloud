@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Eds.Outputs
     public sealed class GetCustomPropertiesPropertyResult
     {
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         public readonly string CustomPropertyId;
         /// <summary>
-        /// The ID of the Custom Property.
+        /// (String) The ID of the Custom Property.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The Custom attribute key.
+        /// (String) The Custom attribute key.
         /// </summary>
         public readonly string PropertyKey;
         /// <summary>

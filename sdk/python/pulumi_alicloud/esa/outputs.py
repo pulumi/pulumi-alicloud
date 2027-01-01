@@ -16,6 +16,8 @@ from .. import _utilities
 from . import outputs
 
 __all__ = [
+    'ErrorPagesRedirectRuleErrorPagesRedirect',
+    'ErrorPagesRedirectRuleTimeouts',
     'HttpIncomingRequestHeaderModificationRuleRequestHeaderModification',
     'HttpIncomingResponseHeaderModificationRuleResponseHeaderModification',
     'HttpRequestHeaderModificationRuleRequestHeaderModification',
@@ -86,10 +88,102 @@ __all__ = [
     'GetNetworkOptimizationsOptimizationResult',
     'GetOriginRulesRuleResult',
     'GetRoutineCodeVersionsVersionResult',
+    'GetSiteEnvironmentsEnvironmentResult',
     'GetSitesSiteResult',
     'GetWafRulesetsQueryArgsResult',
     'GetWafRulesetsSetResult',
 ]
+
+@pulumi.output_type
+class ErrorPagesRedirectRuleErrorPagesRedirect(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "statusCode":
+            suggest = "status_code"
+        elif key == "targetUrl":
+            suggest = "target_url"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ErrorPagesRedirectRuleErrorPagesRedirect. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ErrorPagesRedirectRuleErrorPagesRedirect.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ErrorPagesRedirectRuleErrorPagesRedirect.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 status_code: _builtins.str,
+                 target_url: _builtins.str):
+        """
+        :param _builtins.str status_code: The response status code used by the node when returning the redirection address to the client. Valid values: `400`, `403`, `404`, `405`, `414`, `416`, `500`, `501`, `502`, `503`, `504`.
+        :param _builtins.str target_url: The target URL after redirection. Must be an absolute URL, for example `https://example.com/notfound`; a relative URL is rejected at plan time.
+        """
+        pulumi.set(__self__, "status_code", status_code)
+        pulumi.set(__self__, "target_url", target_url)
+
+    @_builtins.property
+    @pulumi.getter(name="statusCode")
+    def status_code(self) -> _builtins.str:
+        """
+        The response status code used by the node when returning the redirection address to the client. Valid values: `400`, `403`, `404`, `405`, `414`, `416`, `500`, `501`, `502`, `503`, `504`.
+        """
+        return pulumi.get(self, "status_code")
+
+    @_builtins.property
+    @pulumi.getter(name="targetUrl")
+    def target_url(self) -> _builtins.str:
+        """
+        The target URL after redirection. Must be an absolute URL, for example `https://example.com/notfound`; a relative URL is rejected at plan time.
+        """
+        return pulumi.get(self, "target_url")
+
+
+@pulumi.output_type
+class ErrorPagesRedirectRuleTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 delete: Optional[_builtins.str] = None,
+                 update: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param _builtins.str delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param _builtins.str update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
+
 
 @pulumi.output_type
 class HttpIncomingRequestHeaderModificationRuleRequestHeaderModification(dict):
@@ -387,7 +481,7 @@ class LoadBalancerMonitor(dict):
         :param _builtins.str header: The HTTP headers to be included in the health check request.
         :param _builtins.int interval: The monitoring interval, such as 60 seconds, checks the frequency.
         :param _builtins.str method: Monitor request methods, such as GET, methods in the HTTP protocol.
-        :param _builtins.str monitoring_region: Probe Point Region, default to Global
+        :param _builtins.str monitoring_region: Probe Point Region, default to `Global`
                - `Global`: Global.
                - `ChineseMainland`: Chinese mainland.
                - `OutsideChineseMainland`: Global (excluding the Chinese mainland).
@@ -481,7 +575,7 @@ class LoadBalancerMonitor(dict):
     @pulumi.getter(name="monitoringRegion")
     def monitoring_region(self) -> Optional[_builtins.str]:
         """
-        Probe Point Region, default to Global
+        Probe Point Region, default to `Global`
         - `Global`: Global.
         - `ChineseMainland`: Chinese mainland.
         - `OutsideChineseMainland`: Global (excluding the Chinese mainland).
@@ -807,7 +901,7 @@ class OriginPoolOrigin(dict):
         :param _builtins.str header: The request header that is sent when returning to the source. Only Host is supported.
         :param _builtins.str ip_version_policy: The IP protocol version for back-to-origin requests. Default value: `round_robin`. Valid values:
         :param _builtins.str name: Origin Name.
-        :param _builtins.str origin_id: Origin ID.
+        :param _builtins.str origin_id: (String) Origin ID.
         :param _builtins.str type: The type of the origin. Valid values:
         :param _builtins.int weight: Weight, 0-100.
         """
@@ -882,7 +976,7 @@ class OriginPoolOrigin(dict):
     @pulumi.getter(name="originId")
     def origin_id(self) -> Optional[_builtins.str]:
         """
-        Origin ID.
+        (String) Origin ID.
         """
         return pulumi.get(self, "origin_id")
 
@@ -933,10 +1027,10 @@ class OriginPoolOriginAuthConf(dict):
                  secret_key: Optional[_builtins.str] = None,
                  version: Optional[_builtins.str] = None):
         """
-        :param _builtins.str access_key: The AccessKey to be passed when AuthType is set to private_cross_account or private.
+        :param _builtins.str access_key: The AccessKey to be passed when AuthType is set to `private_cross_account` or private.
         :param _builtins.str auth_type: Authentication type.
         :param _builtins.str region: The Region of the source station to be transmitted when the source station is AWS S3.
-        :param _builtins.str secret_key: The SecretKey to be passed when AuthType is set to private_cross_account or private.
+        :param _builtins.str secret_key: The SecretKey to be passed when AuthType is set to `private_cross_account` or private.
         :param _builtins.str version: The signature version to be transmitted when the source station is AWS S3.
         """
         if access_key is not None:
@@ -954,7 +1048,7 @@ class OriginPoolOriginAuthConf(dict):
     @pulumi.getter(name="accessKey")
     def access_key(self) -> Optional[_builtins.str]:
         """
-        The AccessKey to be passed when AuthType is set to private_cross_account or private.
+        The AccessKey to be passed when AuthType is set to `private_cross_account` or private.
         """
         return pulumi.get(self, "access_key")
 
@@ -978,7 +1072,7 @@ class OriginPoolOriginAuthConf(dict):
     @pulumi.getter(name="secretKey")
     def secret_key(self) -> Optional[_builtins.str]:
         """
-        The SecretKey to be passed when AuthType is set to private_cross_account or private.
+        The SecretKey to be passed when AuthType is set to `private_cross_account` or private.
         """
         return pulumi.get(self, "secret_key")
 
@@ -1021,10 +1115,10 @@ class RecordAuthConf(dict):
                  secret_key: Optional[_builtins.str] = None,
                  version: Optional[_builtins.str] = None):
         """
-        :param _builtins.str access_key: The access key of the account to which the origin server belongs. This parameter is required when the SourceType is OSS, and AuthType is private_cross_account, or when the SourceType is S3 and AuthType is private.
+        :param _builtins.str access_key: The access key of the account to which the origin server belongs. This parameter is required when the SourceType is OSS, and AuthType is `private_cross_account`, or when the SourceType is S3 and AuthType is private.
         :param _builtins.str auth_type: The authentication type of the origin server. Different origins support different authentication types. The type of origin refers to the SourceType parameter in this operation. If the type of origin is OSS or S3, you must specify the authentication type of the origin. Valid values:
         :param _builtins.str region: The region of the origin. If the origin type is S3, you must specify this value. You can get the region information from the official website of S3.
-        :param _builtins.str secret_key: The secret access key of the account to which the origin server belongs. This parameter is required when the SourceType is OSS, and AuthType is private_same_account, or when the SourceType is S3 and AuthType is private.
+        :param _builtins.str secret_key: The secret access key of the account to which the origin server belongs. This parameter is required when the SourceType is OSS, and AuthType is `private_same_account`, or when the SourceType is S3 and AuthType is private.
         :param _builtins.str version: The version of the signature algorithm. This parameter is required when the origin type is S3 and AuthType is private. The following two types are supported:
         """
         if access_key is not None:
@@ -1042,7 +1136,7 @@ class RecordAuthConf(dict):
     @pulumi.getter(name="accessKey")
     def access_key(self) -> Optional[_builtins.str]:
         """
-        The access key of the account to which the origin server belongs. This parameter is required when the SourceType is OSS, and AuthType is private_cross_account, or when the SourceType is S3 and AuthType is private.
+        The access key of the account to which the origin server belongs. This parameter is required when the SourceType is OSS, and AuthType is `private_cross_account`, or when the SourceType is S3 and AuthType is private.
         """
         return pulumi.get(self, "access_key")
 
@@ -1066,7 +1160,7 @@ class RecordAuthConf(dict):
     @pulumi.getter(name="secretKey")
     def secret_key(self) -> Optional[_builtins.str]:
         """
-        The secret access key of the account to which the origin server belongs. This parameter is required when the SourceType is OSS, and AuthType is private_same_account, or when the SourceType is S3 and AuthType is private.
+        The secret access key of the account to which the origin server belongs. This parameter is required when the SourceType is OSS, and AuthType is `private_same_account`, or when the SourceType is S3 and AuthType is private.
         """
         return pulumi.get(self, "secret_key")
 
@@ -1313,7 +1407,7 @@ class RoutineCodeDeploymentCodeVersion(dict):
                  percentage: _builtins.int):
         """
         :param _builtins.str code_version: The committed code version to deploy.
-        :param _builtins.int percentage: The traffic percentage of this code version. Valid values: 1 to 100.
+        :param _builtins.int percentage: The traffic percentage of this code version. Valid values: `1` to `100`.
         """
         pulumi.set(__self__, "code_version", code_version)
         pulumi.set(__self__, "percentage", percentage)
@@ -1330,7 +1424,7 @@ class RoutineCodeDeploymentCodeVersion(dict):
     @pulumi.getter
     def percentage(self) -> _builtins.int:
         """
-        The traffic percentage of this code version. Valid values: 1 to 100.
+        The traffic percentage of this code version. Valid values: `1` to `100`.
         """
         return pulumi.get(self, "percentage")
 
@@ -2005,8 +2099,8 @@ class SiteSiteWafSettingsBandwidthAbuseProtection(dict):
                  status: Optional[_builtins.str] = None):
         """
         :param _builtins.str action: Action.Valid values:
-        :param _builtins.int id: Rule ID.
-        :param _builtins.str status: The status of the resource
+        :param _builtins.int id: (Int) Rule ID.
+        :param _builtins.str status: (String) The status of the resource
         """
         if action is not None:
             pulumi.set(__self__, "action", action)
@@ -2027,7 +2121,7 @@ class SiteSiteWafSettingsBandwidthAbuseProtection(dict):
     @pulumi.getter
     def id(self) -> Optional[_builtins.int]:
         """
-        Rule ID.
+        (Int) Rule ID.
         """
         return pulumi.get(self, "id")
 
@@ -2035,7 +2129,7 @@ class SiteSiteWafSettingsBandwidthAbuseProtection(dict):
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 
@@ -2139,7 +2233,7 @@ class SiteSiteWafSettingsBotManagementDefiniteBots(dict):
                  id: Optional[_builtins.int] = None):
         """
         :param _builtins.str action: Action.Valid values:
-        :param _builtins.int id: Rule ID.
+        :param _builtins.int id: (Int) Rule ID.
         """
         if action is not None:
             pulumi.set(__self__, "action", action)
@@ -2158,7 +2252,7 @@ class SiteSiteWafSettingsBotManagementDefiniteBots(dict):
     @pulumi.getter
     def id(self) -> Optional[_builtins.int]:
         """
-        Rule ID.
+        (Int) Rule ID.
         """
         return pulumi.get(self, "id")
 
@@ -2208,7 +2302,7 @@ class SiteSiteWafSettingsBotManagementLikelyBots(dict):
                  id: Optional[_builtins.int] = None):
         """
         :param _builtins.str action: Action.Valid values:
-        :param _builtins.int id: Rule ID.
+        :param _builtins.int id: (Int) Rule ID.
         """
         if action is not None:
             pulumi.set(__self__, "action", action)
@@ -2227,7 +2321,7 @@ class SiteSiteWafSettingsBotManagementLikelyBots(dict):
     @pulumi.getter
     def id(self) -> Optional[_builtins.int]:
         """
-        Rule ID.
+        (Int) Rule ID.
         """
         return pulumi.get(self, "id")
 
@@ -2239,7 +2333,7 @@ class SiteSiteWafSettingsBotManagementVerifiedBots(dict):
                  id: Optional[_builtins.int] = None):
         """
         :param _builtins.str action: Action.Valid values:
-        :param _builtins.int id: Rule ID.
+        :param _builtins.int id: (Int) Rule ID.
         """
         if action is not None:
             pulumi.set(__self__, "action", action)
@@ -2258,7 +2352,7 @@ class SiteSiteWafSettingsBotManagementVerifiedBots(dict):
     @pulumi.getter
     def id(self) -> Optional[_builtins.int]:
         """
-        Rule ID.
+        (Int) Rule ID.
         """
         return pulumi.get(self, "id")
 
@@ -2360,7 +2454,7 @@ class TransportLayerApplicationRule(dict):
         :param _builtins.str source_port: Source Port
         :param _builtins.str source_type: Origin type, supporting:
         :param _builtins.str comment: Comment information for the rule (optional).
-        :param _builtins.int rule_id: Rule ID.
+        :param _builtins.int rule_id: (Int) Rule ID.
         """
         pulumi.set(__self__, "client_ip_pass_through_mode", client_ip_pass_through_mode)
         pulumi.set(__self__, "edge_port", edge_port)
@@ -2440,7 +2534,7 @@ class TransportLayerApplicationRule(dict):
     @pulumi.getter(name="ruleId")
     def rule_id(self) -> Optional[_builtins.int]:
         """
-        Rule ID.
+        (Int) Rule ID.
         """
         return pulumi.get(self, "rule_id")
 
@@ -2502,7 +2596,7 @@ class WafRuleConfig(dict):
         :param 'WafRuleConfigAppSdkArgs' app_sdk: Mobile app SDK-related configurations. See `app_sdk` below.
         :param _builtins.str expression: The match expression used to evaluate incoming requests.
         :param _builtins.int id: The ID of the custom error page, which can be obtained by calling the ListPages operation.
-        :param _builtins.int managed_group_id: The ID of the managed rule group (deprecated).
+        :param _builtins.int managed_group_id: (Int) The ID of the managed rule group (deprecated).
         :param _builtins.str managed_list: The name of the managed list applied to this rule.
         :param Sequence['WafRuleConfigManagedRulesetArgs'] managed_rulesets: The managed rulesets referenced by this rule and their configurations. See `managed_rulesets` below.
         :param _builtins.str name: The package name of an authorized application.
@@ -2611,7 +2705,7 @@ class WafRuleConfig(dict):
     @pulumi.getter(name="managedGroupId")
     def managed_group_id(self) -> Optional[_builtins.int]:
         """
-        The ID of the managed rule group (deprecated).
+        (Int) The ID of the managed rule group (deprecated).
         """
         return pulumi.get(self, "managed_group_id")
 
@@ -2832,7 +2926,7 @@ class WafRuleConfigActionsResponse(dict):
                  code: Optional[_builtins.int] = None,
                  id: Optional[_builtins.int] = None):
         """
-        :param _builtins.int id: The internal unique ID of the WAF rule.
+        :param _builtins.int id: (Int) The internal unique ID of the WAF rule.
         """
         if code is not None:
             pulumi.set(__self__, "code", code)
@@ -2848,7 +2942,7 @@ class WafRuleConfigActionsResponse(dict):
     @pulumi.getter
     def id(self) -> Optional[_builtins.int]:
         """
-        The internal unique ID of the WAF rule.
+        (Int) The internal unique ID of the WAF rule.
         """
         return pulumi.get(self, "id")
 
@@ -3048,8 +3142,8 @@ class WafRuleConfigManagedRuleset(dict):
         """
         :param _builtins.int attack_type: The primary attack type targeted by this ruleset.
         :param Sequence['WafRuleConfigManagedRulesetManagedRuleArgs'] managed_rules: The individual managed rules included in this ruleset. See `managed_rules` below.
-        :param _builtins.int number_enabled: Number of rules currently enabled.
-        :param _builtins.int number_total: Total number of rules in this ruleset.
+        :param _builtins.int number_enabled: (Int) Number of rules currently enabled.
+        :param _builtins.int number_total: (Int) Total number of rules in this ruleset.
         :param _builtins.int protection_level: The protection strength level assigned to this ruleset.
         """
         if action is not None:
@@ -3090,7 +3184,7 @@ class WafRuleConfigManagedRuleset(dict):
     @pulumi.getter(name="numberEnabled")
     def number_enabled(self) -> Optional[_builtins.int]:
         """
-        Number of rules currently enabled.
+        (Int) Number of rules currently enabled.
         """
         return pulumi.get(self, "number_enabled")
 
@@ -3098,7 +3192,7 @@ class WafRuleConfigManagedRuleset(dict):
     @pulumi.getter(name="numberTotal")
     def number_total(self) -> Optional[_builtins.int]:
         """
-        Total number of rules in this ruleset.
+        (Int) Total number of rules in this ruleset.
         """
         return pulumi.get(self, "number_total")
 
@@ -3118,7 +3212,7 @@ class WafRuleConfigManagedRulesetManagedRule(dict):
                  id: Optional[_builtins.int] = None,
                  status: Optional[_builtins.str] = None):
         """
-        :param _builtins.int id: The internal unique ID of the WAF rule.
+        :param _builtins.int id: (Int) The internal unique ID of the WAF rule.
         :param _builtins.str status: The status of the managed rule: whether it is enabled or disabled.
         """
         if action is not None:
@@ -3137,7 +3231,7 @@ class WafRuleConfigManagedRulesetManagedRule(dict):
     @pulumi.getter
     def id(self) -> Optional[_builtins.int]:
         """
-        The internal unique ID of the WAF rule.
+        (Int) The internal unique ID of the WAF rule.
         """
         return pulumi.get(self, "id")
 
@@ -3840,7 +3934,7 @@ class WafRuleSharedActionsResponse(dict):
                  code: Optional[_builtins.int] = None,
                  id: Optional[_builtins.int] = None):
         """
-        :param _builtins.int id: The internal unique ID of the WAF rule.
+        :param _builtins.int id: (Int) The internal unique ID of the WAF rule.
         """
         if code is not None:
             pulumi.set(__self__, "code", code)
@@ -3856,7 +3950,7 @@ class WafRuleSharedActionsResponse(dict):
     @pulumi.getter
     def id(self) -> Optional[_builtins.int]:
         """
-        The internal unique ID of the WAF rule.
+        (Int) The internal unique ID of the WAF rule.
         """
         return pulumi.get(self, "id")
 
@@ -4083,13 +4177,13 @@ class GetCacheReserveInstancesInstanceResult(dict):
                  status: _builtins.str):
         """
         :param _builtins.str cache_reserve_instance_id: The ID of the Cache Reserve Instance.
-        :param _builtins.str cr_region: The region where the cache reserve instance is used.
-        :param _builtins.str create_time: The time when the instance was created.
-        :param _builtins.str expire_time: The expiration time of the instance.
-        :param _builtins.str id: The ID of the Cache Reserve Instance.
-        :param _builtins.str payment_type: The payment type of the resource.
-        :param _builtins.int period: The purchase duration of the instance, in months.
-        :param _builtins.int quota_gb: The cache reserve capacity, in GB.
+        :param _builtins.str cr_region: (String) The region where the cache reserve instance is used.
+        :param _builtins.str create_time: (String) The time when the instance was created.
+        :param _builtins.str expire_time: (String) The expiration time of the instance.
+        :param _builtins.str id: (String) The ID of the Cache Reserve Instance.
+        :param _builtins.str payment_type: (String) The payment type of the resource.
+        :param _builtins.int period: (Int) The purchase duration of the instance, in months.
+        :param _builtins.int quota_gb: (Int) The cache reserve capacity, in GB.
         :param _builtins.str status: The status of the cache reserve instance. Valid values: `online`, `offline`, `disable`, `overdue`.
         """
         pulumi.set(__self__, "cache_reserve_instance_id", cache_reserve_instance_id)
@@ -4114,7 +4208,7 @@ class GetCacheReserveInstancesInstanceResult(dict):
     @pulumi.getter(name="crRegion")
     def cr_region(self) -> _builtins.str:
         """
-        The region where the cache reserve instance is used.
+        (String) The region where the cache reserve instance is used.
         """
         return pulumi.get(self, "cr_region")
 
@@ -4122,7 +4216,7 @@ class GetCacheReserveInstancesInstanceResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The time when the instance was created.
+        (String) The time when the instance was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -4130,7 +4224,7 @@ class GetCacheReserveInstancesInstanceResult(dict):
     @pulumi.getter(name="expireTime")
     def expire_time(self) -> _builtins.str:
         """
-        The expiration time of the instance.
+        (String) The expiration time of the instance.
         """
         return pulumi.get(self, "expire_time")
 
@@ -4138,7 +4232,7 @@ class GetCacheReserveInstancesInstanceResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Cache Reserve Instance.
+        (String) The ID of the Cache Reserve Instance.
         """
         return pulumi.get(self, "id")
 
@@ -4146,7 +4240,7 @@ class GetCacheReserveInstancesInstanceResult(dict):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> _builtins.str:
         """
-        The payment type of the resource.
+        (String) The payment type of the resource.
         """
         return pulumi.get(self, "payment_type")
 
@@ -4154,7 +4248,7 @@ class GetCacheReserveInstancesInstanceResult(dict):
     @pulumi.getter
     def period(self) -> _builtins.int:
         """
-        The purchase duration of the instance, in months.
+        (Int) The purchase duration of the instance, in months.
         """
         return pulumi.get(self, "period")
 
@@ -4162,7 +4256,7 @@ class GetCacheReserveInstancesInstanceResult(dict):
     @pulumi.getter(name="quotaGb")
     def quota_gb(self) -> _builtins.int:
         """
-        The cache reserve capacity, in GB.
+        (Int) The cache reserve capacity, in GB.
         """
         return pulumi.get(self, "quota_gb")
 
@@ -4196,23 +4290,23 @@ class GetHttpsBasicConfigurationsConfigurationResult(dict):
                  tls12: _builtins.str,
                  tls13: _builtins.str):
         """
-        :param _builtins.str ciphersuite: Custom cipher suite, indicating the specific encryption algorithm selected when CiphersuiteGroup is set to custom.
-        :param _builtins.str ciphersuite_group: Cipher suite group.
+        :param _builtins.str ciphersuite: (String) Custom cipher suite, indicating the specific encryption algorithm selected when CiphersuiteGroup is set to custom.
+        :param _builtins.str ciphersuite_group: (String) Cipher suite group.
         :param _builtins.str config_id: The ID of the Configuration.
         :param _builtins.str config_type: The type of the Configuration. Valid values: `global`, `rule`.
-        :param _builtins.str http2: Whether to enable HTTP2.
-        :param _builtins.str http3: Whether to enable HTTP3.
-        :param _builtins.str https: Whether to enable HTTPS.
-        :param _builtins.str id: The ID of the Https Basic Configuration.
-        :param _builtins.str ocsp_stapling: Whether to enable OCSP.
-        :param _builtins.str rule: Rule content.
-        :param _builtins.str rule_enable: Rule switch.
+        :param _builtins.str http2: (String) Whether to enable HTTP2.
+        :param _builtins.str http3: (String) Whether to enable HTTP3.
+        :param _builtins.str https: (String) Whether to enable HTTPS.
+        :param _builtins.str id: (String) The ID of the Https Basic Configuration.
+        :param _builtins.str ocsp_stapling: (String) Whether to enable OCSP.
+        :param _builtins.str rule: (String) Rule content.
+        :param _builtins.str rule_enable: (String) Rule switch.
         :param _builtins.str rule_name: The name of the rule.
-        :param _builtins.int sequence: The rule execution order prioritizes lower numerical values.
-        :param _builtins.str tls10: Whether to enable TLS1.0.
-        :param _builtins.str tls11: Whether to enable TLS1.1.
-        :param _builtins.str tls12: Whether to enable TLS1.2.
-        :param _builtins.str tls13: Whether to enable TLS1.3.
+        :param _builtins.int sequence: (Int) The rule execution order prioritizes lower numerical values.
+        :param _builtins.str tls10: (String) Whether to enable TLS1.0.
+        :param _builtins.str tls11: (String) Whether to enable TLS1.1.
+        :param _builtins.str tls12: (String) Whether to enable TLS1.2.
+        :param _builtins.str tls13: (String) Whether to enable TLS1.3.
         """
         pulumi.set(__self__, "ciphersuite", ciphersuite)
         pulumi.set(__self__, "ciphersuite_group", ciphersuite_group)
@@ -4236,7 +4330,7 @@ class GetHttpsBasicConfigurationsConfigurationResult(dict):
     @pulumi.getter
     def ciphersuite(self) -> _builtins.str:
         """
-        Custom cipher suite, indicating the specific encryption algorithm selected when CiphersuiteGroup is set to custom.
+        (String) Custom cipher suite, indicating the specific encryption algorithm selected when CiphersuiteGroup is set to custom.
         """
         return pulumi.get(self, "ciphersuite")
 
@@ -4244,7 +4338,7 @@ class GetHttpsBasicConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="ciphersuiteGroup")
     def ciphersuite_group(self) -> _builtins.str:
         """
-        Cipher suite group.
+        (String) Cipher suite group.
         """
         return pulumi.get(self, "ciphersuite_group")
 
@@ -4268,7 +4362,7 @@ class GetHttpsBasicConfigurationsConfigurationResult(dict):
     @pulumi.getter
     def http2(self) -> _builtins.str:
         """
-        Whether to enable HTTP2.
+        (String) Whether to enable HTTP2.
         """
         return pulumi.get(self, "http2")
 
@@ -4276,7 +4370,7 @@ class GetHttpsBasicConfigurationsConfigurationResult(dict):
     @pulumi.getter
     def http3(self) -> _builtins.str:
         """
-        Whether to enable HTTP3.
+        (String) Whether to enable HTTP3.
         """
         return pulumi.get(self, "http3")
 
@@ -4284,7 +4378,7 @@ class GetHttpsBasicConfigurationsConfigurationResult(dict):
     @pulumi.getter
     def https(self) -> _builtins.str:
         """
-        Whether to enable HTTPS.
+        (String) Whether to enable HTTPS.
         """
         return pulumi.get(self, "https")
 
@@ -4292,7 +4386,7 @@ class GetHttpsBasicConfigurationsConfigurationResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Https Basic Configuration.
+        (String) The ID of the Https Basic Configuration.
         """
         return pulumi.get(self, "id")
 
@@ -4300,7 +4394,7 @@ class GetHttpsBasicConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="ocspStapling")
     def ocsp_stapling(self) -> _builtins.str:
         """
-        Whether to enable OCSP.
+        (String) Whether to enable OCSP.
         """
         return pulumi.get(self, "ocsp_stapling")
 
@@ -4308,7 +4402,7 @@ class GetHttpsBasicConfigurationsConfigurationResult(dict):
     @pulumi.getter
     def rule(self) -> _builtins.str:
         """
-        Rule content.
+        (String) Rule content.
         """
         return pulumi.get(self, "rule")
 
@@ -4316,7 +4410,7 @@ class GetHttpsBasicConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="ruleEnable")
     def rule_enable(self) -> _builtins.str:
         """
-        Rule switch.
+        (String) Rule switch.
         """
         return pulumi.get(self, "rule_enable")
 
@@ -4332,7 +4426,7 @@ class GetHttpsBasicConfigurationsConfigurationResult(dict):
     @pulumi.getter
     def sequence(self) -> _builtins.int:
         """
-        The rule execution order prioritizes lower numerical values.
+        (Int) The rule execution order prioritizes lower numerical values.
         """
         return pulumi.get(self, "sequence")
 
@@ -4340,7 +4434,7 @@ class GetHttpsBasicConfigurationsConfigurationResult(dict):
     @pulumi.getter
     def tls10(self) -> _builtins.str:
         """
-        Whether to enable TLS1.0.
+        (String) Whether to enable TLS1.0.
         """
         return pulumi.get(self, "tls10")
 
@@ -4348,7 +4442,7 @@ class GetHttpsBasicConfigurationsConfigurationResult(dict):
     @pulumi.getter
     def tls11(self) -> _builtins.str:
         """
-        Whether to enable TLS1.1.
+        (String) Whether to enable TLS1.1.
         """
         return pulumi.get(self, "tls11")
 
@@ -4356,7 +4450,7 @@ class GetHttpsBasicConfigurationsConfigurationResult(dict):
     @pulumi.getter
     def tls12(self) -> _builtins.str:
         """
-        Whether to enable TLS1.2.
+        (String) Whether to enable TLS1.2.
         """
         return pulumi.get(self, "tls12")
 
@@ -4364,7 +4458,7 @@ class GetHttpsBasicConfigurationsConfigurationResult(dict):
     @pulumi.getter
     def tls13(self) -> _builtins.str:
         """
-        Whether to enable TLS1.3.
+        (String) Whether to enable TLS1.3.
         """
         return pulumi.get(self, "tls13")
 
@@ -4380,13 +4474,13 @@ class GetListsListResult(dict):
                  name: _builtins.str,
                  update_time: _builtins.str):
         """
-        :param _builtins.str description: The description of the List.
-        :param _builtins.str id: The ID of the List.
-        :param _builtins.str kind: The type of the List.
-        :param _builtins.int length: The number of items contained in the List.
-        :param _builtins.str list_id: The ID of the List.
-        :param _builtins.str name: The name of the List.
-        :param _builtins.str update_time: The last modification time of the List.
+        :param _builtins.str description: (String) The description of the List.
+        :param _builtins.str id: (String) The ID of the List.
+        :param _builtins.str kind: (String) The type of the List.
+        :param _builtins.int length: (Int) The number of items contained in the List.
+        :param _builtins.str list_id: (String) The ID of the List.
+        :param _builtins.str name: (String) The name of the List.
+        :param _builtins.str update_time: (String) The last modification time of the List.
         """
         pulumi.set(__self__, "description", description)
         pulumi.set(__self__, "id", id)
@@ -4400,7 +4494,7 @@ class GetListsListResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the List.
+        (String) The description of the List.
         """
         return pulumi.get(self, "description")
 
@@ -4408,7 +4502,7 @@ class GetListsListResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the List.
+        (String) The ID of the List.
         """
         return pulumi.get(self, "id")
 
@@ -4416,7 +4510,7 @@ class GetListsListResult(dict):
     @pulumi.getter
     def kind(self) -> _builtins.str:
         """
-        The type of the List.
+        (String) The type of the List.
         """
         return pulumi.get(self, "kind")
 
@@ -4424,7 +4518,7 @@ class GetListsListResult(dict):
     @pulumi.getter
     def length(self) -> _builtins.int:
         """
-        The number of items contained in the List.
+        (Int) The number of items contained in the List.
         """
         return pulumi.get(self, "length")
 
@@ -4432,7 +4526,7 @@ class GetListsListResult(dict):
     @pulumi.getter(name="listId")
     def list_id(self) -> _builtins.str:
         """
-        The ID of the List.
+        (String) The ID of the List.
         """
         return pulumi.get(self, "list_id")
 
@@ -4440,7 +4534,7 @@ class GetListsListResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The name of the List.
+        (String) The name of the List.
         """
         return pulumi.get(self, "name")
 
@@ -4448,7 +4542,7 @@ class GetListsListResult(dict):
     @pulumi.getter(name="updateTime")
     def update_time(self) -> _builtins.str:
         """
-        The last modification time of the List.
+        (String) The last modification time of the List.
         """
         return pulumi.get(self, "update_time")
 
@@ -4579,17 +4673,17 @@ class GetNetworkOptimizationsOptimizationResult(dict):
         """
         :param _builtins.str config_id: The ID of the Configuration.
         :param _builtins.str config_type: The type of the Configuration. Valid values: `global`, `rule`.
-        :param _builtins.str grpc: Whether to enable GRPC.
-        :param _builtins.str http2_origin: Whether to enable HTTP2 origin.
-        :param _builtins.str id: The ID of the Network Optimization.
-        :param _builtins.str rule: Rule content.
-        :param _builtins.str rule_enable: Rule switch.
+        :param _builtins.str grpc: (String) Whether to enable GRPC.
+        :param _builtins.str http2_origin: (String) Whether to enable HTTP2 origin.
+        :param _builtins.str id: (String) The ID of the Network Optimization.
+        :param _builtins.str rule: (String) Rule content.
+        :param _builtins.str rule_enable: (String) Rule switch.
         :param _builtins.str rule_name: The name of the rule.
-        :param _builtins.int sequence: The rule execution order prioritizes lower numerical values.
+        :param _builtins.int sequence: (Int) The rule execution order prioritizes lower numerical values.
         :param _builtins.int site_version: The version of the site.
-        :param _builtins.str smart_routing: Whether to enable smart routing service.
-        :param _builtins.str upload_max_filesize: Maximum upload file size.
-        :param _builtins.str websocket: Whether to enable Websocket.
+        :param _builtins.str smart_routing: (String) Whether to enable smart routing service.
+        :param _builtins.str upload_max_filesize: (String) Maximum upload file size.
+        :param _builtins.str websocket: (String) Whether to enable Websocket.
         """
         pulumi.set(__self__, "config_id", config_id)
         pulumi.set(__self__, "config_type", config_type)
@@ -4625,7 +4719,7 @@ class GetNetworkOptimizationsOptimizationResult(dict):
     @pulumi.getter
     def grpc(self) -> _builtins.str:
         """
-        Whether to enable GRPC.
+        (String) Whether to enable GRPC.
         """
         return pulumi.get(self, "grpc")
 
@@ -4633,7 +4727,7 @@ class GetNetworkOptimizationsOptimizationResult(dict):
     @pulumi.getter(name="http2Origin")
     def http2_origin(self) -> _builtins.str:
         """
-        Whether to enable HTTP2 origin.
+        (String) Whether to enable HTTP2 origin.
         """
         return pulumi.get(self, "http2_origin")
 
@@ -4641,7 +4735,7 @@ class GetNetworkOptimizationsOptimizationResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Network Optimization.
+        (String) The ID of the Network Optimization.
         """
         return pulumi.get(self, "id")
 
@@ -4649,7 +4743,7 @@ class GetNetworkOptimizationsOptimizationResult(dict):
     @pulumi.getter
     def rule(self) -> _builtins.str:
         """
-        Rule content.
+        (String) Rule content.
         """
         return pulumi.get(self, "rule")
 
@@ -4657,7 +4751,7 @@ class GetNetworkOptimizationsOptimizationResult(dict):
     @pulumi.getter(name="ruleEnable")
     def rule_enable(self) -> _builtins.str:
         """
-        Rule switch.
+        (String) Rule switch.
         """
         return pulumi.get(self, "rule_enable")
 
@@ -4673,7 +4767,7 @@ class GetNetworkOptimizationsOptimizationResult(dict):
     @pulumi.getter
     def sequence(self) -> _builtins.int:
         """
-        The rule execution order prioritizes lower numerical values.
+        (Int) The rule execution order prioritizes lower numerical values.
         """
         return pulumi.get(self, "sequence")
 
@@ -4689,7 +4783,7 @@ class GetNetworkOptimizationsOptimizationResult(dict):
     @pulumi.getter(name="smartRouting")
     def smart_routing(self) -> _builtins.str:
         """
-        Whether to enable smart routing service.
+        (String) Whether to enable smart routing service.
         """
         return pulumi.get(self, "smart_routing")
 
@@ -4697,7 +4791,7 @@ class GetNetworkOptimizationsOptimizationResult(dict):
     @pulumi.getter(name="uploadMaxFilesize")
     def upload_max_filesize(self) -> _builtins.str:
         """
-        Maximum upload file size.
+        (String) Maximum upload file size.
         """
         return pulumi.get(self, "upload_max_filesize")
 
@@ -4705,7 +4799,7 @@ class GetNetworkOptimizationsOptimizationResult(dict):
     @pulumi.getter
     def websocket(self) -> _builtins.str:
         """
-        Whether to enable Websocket.
+        (String) Whether to enable Websocket.
         """
         return pulumi.get(self, "websocket")
 
@@ -4740,27 +4834,27 @@ class GetOriginRulesRuleResult(dict):
         """
         :param _builtins.str config_id: The ID of the Configuration.
         :param _builtins.str config_type: The type of the Configuration. Valid values: `global`, `rule`.
-        :param _builtins.str dns_record: Overrides the DNS record for the origin request.
-        :param _builtins.str follow302_enable: Specifies whether to follow 302 redirects from the origin.
-        :param _builtins.str follow302_max_tries: The maximum number of 302 redirects to follow.
-        :param _builtins.str follow302_retain_args: Specifies whether to retain the original request parameters when following a redirect.
-        :param _builtins.str follow302_retain_header: Specifies whether to retain the original request header when following a redirect.
-        :param _builtins.str follow302_target_host: The host to use for the origin request after following a 302 redirect.
-        :param _builtins.str id: The ID of the Origin Rule.
-        :param _builtins.str origin_host: The Host header carried in the origin request.
-        :param _builtins.str origin_http_port: The origin server port used for origin requests over HTTP.
-        :param _builtins.str origin_https_port: The origin server port used for origin requests over HTTPS.
-        :param _builtins.str origin_mtls: Specifies whether mTLS is enabled.
-        :param _builtins.str origin_read_timeout: The read timeout, in seconds, for the origin server.
-        :param _builtins.str origin_scheme: The protocol used for origin requests.
-        :param _builtins.str origin_sni: The SNI carried in the origin request.
-        :param _builtins.str origin_verify: Specifies whether to verify the origin server certificate.
-        :param _builtins.str range: Specifies whether to use range-based requests to retrieve files from the origin.
-        :param _builtins.str range_chunk_size: The size of each chunk for range requests.
-        :param _builtins.str rule: Rule content.
-        :param _builtins.str rule_enable: Rule switch.
+        :param _builtins.str dns_record: (String) Overrides the DNS record for the origin request.
+        :param _builtins.str follow302_enable: (String) Specifies whether to follow 302 redirects from the origin.
+        :param _builtins.str follow302_max_tries: (String) The maximum number of 302 redirects to follow.
+        :param _builtins.str follow302_retain_args: (String) Specifies whether to retain the original request parameters when following a redirect.
+        :param _builtins.str follow302_retain_header: (String) Specifies whether to retain the original request header when following a redirect.
+        :param _builtins.str follow302_target_host: (String) The host to use for the origin request after following a 302 redirect.
+        :param _builtins.str id: (String) The ID of the Origin Rule.
+        :param _builtins.str origin_host: (String) The Host header carried in the origin request.
+        :param _builtins.str origin_http_port: (String) The origin server port used for origin requests over HTTP.
+        :param _builtins.str origin_https_port: (String) The origin server port used for origin requests over HTTPS.
+        :param _builtins.str origin_mtls: (String) Specifies whether mTLS is enabled.
+        :param _builtins.str origin_read_timeout: (String) The read timeout, in seconds, for the origin server.
+        :param _builtins.str origin_scheme: (String) The protocol used for origin requests.
+        :param _builtins.str origin_sni: (String) The SNI carried in the origin request.
+        :param _builtins.str origin_verify: (String) Specifies whether to verify the origin server certificate.
+        :param _builtins.str range: (String) Specifies whether to use range-based requests to retrieve files from the origin.
+        :param _builtins.str range_chunk_size: (String) The size of each chunk for range requests.
+        :param _builtins.str rule: (String) Rule content.
+        :param _builtins.str rule_enable: (String) Rule switch.
         :param _builtins.str rule_name: The name of the rule.
-        :param _builtins.int sequence: The rule execution order prioritizes lower numerical values.
+        :param _builtins.int sequence: (Int) The rule execution order prioritizes lower numerical values.
         :param _builtins.int site_version: The version of the site.
         """
         pulumi.set(__self__, "config_id", config_id)
@@ -4808,7 +4902,7 @@ class GetOriginRulesRuleResult(dict):
     @pulumi.getter(name="dnsRecord")
     def dns_record(self) -> _builtins.str:
         """
-        Overrides the DNS record for the origin request.
+        (String) Overrides the DNS record for the origin request.
         """
         return pulumi.get(self, "dns_record")
 
@@ -4816,7 +4910,7 @@ class GetOriginRulesRuleResult(dict):
     @pulumi.getter(name="follow302Enable")
     def follow302_enable(self) -> _builtins.str:
         """
-        Specifies whether to follow 302 redirects from the origin.
+        (String) Specifies whether to follow 302 redirects from the origin.
         """
         return pulumi.get(self, "follow302_enable")
 
@@ -4824,7 +4918,7 @@ class GetOriginRulesRuleResult(dict):
     @pulumi.getter(name="follow302MaxTries")
     def follow302_max_tries(self) -> _builtins.str:
         """
-        The maximum number of 302 redirects to follow.
+        (String) The maximum number of 302 redirects to follow.
         """
         return pulumi.get(self, "follow302_max_tries")
 
@@ -4832,7 +4926,7 @@ class GetOriginRulesRuleResult(dict):
     @pulumi.getter(name="follow302RetainArgs")
     def follow302_retain_args(self) -> _builtins.str:
         """
-        Specifies whether to retain the original request parameters when following a redirect.
+        (String) Specifies whether to retain the original request parameters when following a redirect.
         """
         return pulumi.get(self, "follow302_retain_args")
 
@@ -4840,7 +4934,7 @@ class GetOriginRulesRuleResult(dict):
     @pulumi.getter(name="follow302RetainHeader")
     def follow302_retain_header(self) -> _builtins.str:
         """
-        Specifies whether to retain the original request header when following a redirect.
+        (String) Specifies whether to retain the original request header when following a redirect.
         """
         return pulumi.get(self, "follow302_retain_header")
 
@@ -4848,7 +4942,7 @@ class GetOriginRulesRuleResult(dict):
     @pulumi.getter(name="follow302TargetHost")
     def follow302_target_host(self) -> _builtins.str:
         """
-        The host to use for the origin request after following a 302 redirect.
+        (String) The host to use for the origin request after following a 302 redirect.
         """
         return pulumi.get(self, "follow302_target_host")
 
@@ -4856,7 +4950,7 @@ class GetOriginRulesRuleResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Origin Rule.
+        (String) The ID of the Origin Rule.
         """
         return pulumi.get(self, "id")
 
@@ -4864,7 +4958,7 @@ class GetOriginRulesRuleResult(dict):
     @pulumi.getter(name="originHost")
     def origin_host(self) -> _builtins.str:
         """
-        The Host header carried in the origin request.
+        (String) The Host header carried in the origin request.
         """
         return pulumi.get(self, "origin_host")
 
@@ -4872,7 +4966,7 @@ class GetOriginRulesRuleResult(dict):
     @pulumi.getter(name="originHttpPort")
     def origin_http_port(self) -> _builtins.str:
         """
-        The origin server port used for origin requests over HTTP.
+        (String) The origin server port used for origin requests over HTTP.
         """
         return pulumi.get(self, "origin_http_port")
 
@@ -4880,7 +4974,7 @@ class GetOriginRulesRuleResult(dict):
     @pulumi.getter(name="originHttpsPort")
     def origin_https_port(self) -> _builtins.str:
         """
-        The origin server port used for origin requests over HTTPS.
+        (String) The origin server port used for origin requests over HTTPS.
         """
         return pulumi.get(self, "origin_https_port")
 
@@ -4888,7 +4982,7 @@ class GetOriginRulesRuleResult(dict):
     @pulumi.getter(name="originMtls")
     def origin_mtls(self) -> _builtins.str:
         """
-        Specifies whether mTLS is enabled.
+        (String) Specifies whether mTLS is enabled.
         """
         return pulumi.get(self, "origin_mtls")
 
@@ -4896,7 +4990,7 @@ class GetOriginRulesRuleResult(dict):
     @pulumi.getter(name="originReadTimeout")
     def origin_read_timeout(self) -> _builtins.str:
         """
-        The read timeout, in seconds, for the origin server.
+        (String) The read timeout, in seconds, for the origin server.
         """
         return pulumi.get(self, "origin_read_timeout")
 
@@ -4904,7 +4998,7 @@ class GetOriginRulesRuleResult(dict):
     @pulumi.getter(name="originScheme")
     def origin_scheme(self) -> _builtins.str:
         """
-        The protocol used for origin requests.
+        (String) The protocol used for origin requests.
         """
         return pulumi.get(self, "origin_scheme")
 
@@ -4912,7 +5006,7 @@ class GetOriginRulesRuleResult(dict):
     @pulumi.getter(name="originSni")
     def origin_sni(self) -> _builtins.str:
         """
-        The SNI carried in the origin request.
+        (String) The SNI carried in the origin request.
         """
         return pulumi.get(self, "origin_sni")
 
@@ -4920,7 +5014,7 @@ class GetOriginRulesRuleResult(dict):
     @pulumi.getter(name="originVerify")
     def origin_verify(self) -> _builtins.str:
         """
-        Specifies whether to verify the origin server certificate.
+        (String) Specifies whether to verify the origin server certificate.
         """
         return pulumi.get(self, "origin_verify")
 
@@ -4928,7 +5022,7 @@ class GetOriginRulesRuleResult(dict):
     @pulumi.getter
     def range(self) -> _builtins.str:
         """
-        Specifies whether to use range-based requests to retrieve files from the origin.
+        (String) Specifies whether to use range-based requests to retrieve files from the origin.
         """
         return pulumi.get(self, "range")
 
@@ -4936,7 +5030,7 @@ class GetOriginRulesRuleResult(dict):
     @pulumi.getter(name="rangeChunkSize")
     def range_chunk_size(self) -> _builtins.str:
         """
-        The size of each chunk for range requests.
+        (String) The size of each chunk for range requests.
         """
         return pulumi.get(self, "range_chunk_size")
 
@@ -4944,7 +5038,7 @@ class GetOriginRulesRuleResult(dict):
     @pulumi.getter
     def rule(self) -> _builtins.str:
         """
-        Rule content.
+        (String) Rule content.
         """
         return pulumi.get(self, "rule")
 
@@ -4952,7 +5046,7 @@ class GetOriginRulesRuleResult(dict):
     @pulumi.getter(name="ruleEnable")
     def rule_enable(self) -> _builtins.str:
         """
-        Rule switch.
+        (String) Rule switch.
         """
         return pulumi.get(self, "rule_enable")
 
@@ -4968,7 +5062,7 @@ class GetOriginRulesRuleResult(dict):
     @pulumi.getter
     def sequence(self) -> _builtins.int:
         """
-        The rule execution order prioritizes lower numerical values.
+        (Int) The rule execution order prioritizes lower numerical values.
         """
         return pulumi.get(self, "sequence")
 
@@ -4993,14 +5087,14 @@ class GetRoutineCodeVersionsVersionResult(dict):
                  id: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.int build_id: The build ID of the code version.
-        :param _builtins.str code_description: The description of the code version.
-        :param _builtins.str code_version: The code version number.
-        :param _builtins.str create_time: The time when the code version was created, in RFC 3339 (UTC) format.
-        :param _builtins.str deploy_env: The environment bundled with the code version. Valid values: `staging`, `production`.
-        :param _builtins.bool has_env_vars: Whether the code version bundles environment variables.
-        :param _builtins.str id: The ID of the code version. Same as `code_version`.
-        :param _builtins.str status: The status of the code version.
+        :param _builtins.int build_id: (Int) The build ID of the code version.
+        :param _builtins.str code_description: (String) The description of the code version.
+        :param _builtins.str code_version: (String) The code version number.
+        :param _builtins.str create_time: (String) The time when the code version was created, in RFC 3339 (UTC) format.
+        :param _builtins.str deploy_env: (String) The environment bundled with the code version. Valid values: `staging`, `production`.
+        :param _builtins.bool has_env_vars: (Bool) Whether the code version bundles environment variables.
+        :param _builtins.str id: (String) The ID of the code version. Same as `code_version`.
+        :param _builtins.str status: (String) The status of the code version.
         """
         pulumi.set(__self__, "build_id", build_id)
         pulumi.set(__self__, "code_description", code_description)
@@ -5015,7 +5109,7 @@ class GetRoutineCodeVersionsVersionResult(dict):
     @pulumi.getter(name="buildId")
     def build_id(self) -> _builtins.int:
         """
-        The build ID of the code version.
+        (Int) The build ID of the code version.
         """
         return pulumi.get(self, "build_id")
 
@@ -5023,7 +5117,7 @@ class GetRoutineCodeVersionsVersionResult(dict):
     @pulumi.getter(name="codeDescription")
     def code_description(self) -> _builtins.str:
         """
-        The description of the code version.
+        (String) The description of the code version.
         """
         return pulumi.get(self, "code_description")
 
@@ -5031,7 +5125,7 @@ class GetRoutineCodeVersionsVersionResult(dict):
     @pulumi.getter(name="codeVersion")
     def code_version(self) -> _builtins.str:
         """
-        The code version number.
+        (String) The code version number.
         """
         return pulumi.get(self, "code_version")
 
@@ -5039,7 +5133,7 @@ class GetRoutineCodeVersionsVersionResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The time when the code version was created, in RFC 3339 (UTC) format.
+        (String) The time when the code version was created, in RFC 3339 (UTC) format.
         """
         return pulumi.get(self, "create_time")
 
@@ -5047,7 +5141,7 @@ class GetRoutineCodeVersionsVersionResult(dict):
     @pulumi.getter(name="deployEnv")
     def deploy_env(self) -> _builtins.str:
         """
-        The environment bundled with the code version. Valid values: `staging`, `production`.
+        (String) The environment bundled with the code version. Valid values: `staging`, `production`.
         """
         return pulumi.get(self, "deploy_env")
 
@@ -5055,7 +5149,7 @@ class GetRoutineCodeVersionsVersionResult(dict):
     @pulumi.getter(name="hasEnvVars")
     def has_env_vars(self) -> _builtins.bool:
         """
-        Whether the code version bundles environment variables.
+        (Bool) Whether the code version bundles environment variables.
         """
         return pulumi.get(self, "has_env_vars")
 
@@ -5063,7 +5157,7 @@ class GetRoutineCodeVersionsVersionResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the code version. Same as `code_version`.
+        (String) The ID of the code version. Same as `code_version`.
         """
         return pulumi.get(self, "id")
 
@@ -5071,9 +5165,126 @@ class GetRoutineCodeVersionsVersionResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the code version.
+        (String) The status of the code version.
         """
         return pulumi.get(self, "status")
+
+
+@pulumi.output_type
+class GetSiteEnvironmentsEnvironmentResult(dict):
+    def __init__(__self__, *,
+                 create_time: _builtins.str,
+                 environment_name: _builtins.str,
+                 id: _builtins.str,
+                 is_default: _builtins.bool,
+                 pre_site_version: _builtins.int,
+                 priority: _builtins.int,
+                 read_only: _builtins.bool,
+                 rule: _builtins.str,
+                 site_version: _builtins.int,
+                 update_time: _builtins.str):
+        """
+        :param _builtins.str create_time: (String) The time when the environment was created.
+        :param _builtins.str environment_name: (String) The name of the environment.
+        :param _builtins.str id: (String) The ID of the Site Environment.
+        :param _builtins.bool is_default: (Bool) Indicates whether the environment is the default environment.
+        :param _builtins.int pre_site_version: (Int) The previous version number.
+        :param _builtins.int priority: (Int) The priority.
+        :param _builtins.bool read_only: (Bool) Indicates whether the environment is read-only.
+        :param _builtins.str rule: (String) The environment rule.
+        :param _builtins.int site_version: (Int) The version number of the site.
+        :param _builtins.str update_time: (String) The time when the environment was updated.
+        """
+        pulumi.set(__self__, "create_time", create_time)
+        pulumi.set(__self__, "environment_name", environment_name)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "is_default", is_default)
+        pulumi.set(__self__, "pre_site_version", pre_site_version)
+        pulumi.set(__self__, "priority", priority)
+        pulumi.set(__self__, "read_only", read_only)
+        pulumi.set(__self__, "rule", rule)
+        pulumi.set(__self__, "site_version", site_version)
+        pulumi.set(__self__, "update_time", update_time)
+
+    @_builtins.property
+    @pulumi.getter(name="createTime")
+    def create_time(self) -> _builtins.str:
+        """
+        (String) The time when the environment was created.
+        """
+        return pulumi.get(self, "create_time")
+
+    @_builtins.property
+    @pulumi.getter(name="environmentName")
+    def environment_name(self) -> _builtins.str:
+        """
+        (String) The name of the environment.
+        """
+        return pulumi.get(self, "environment_name")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        (String) The ID of the Site Environment.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="isDefault")
+    def is_default(self) -> _builtins.bool:
+        """
+        (Bool) Indicates whether the environment is the default environment.
+        """
+        return pulumi.get(self, "is_default")
+
+    @_builtins.property
+    @pulumi.getter(name="preSiteVersion")
+    def pre_site_version(self) -> _builtins.int:
+        """
+        (Int) The previous version number.
+        """
+        return pulumi.get(self, "pre_site_version")
+
+    @_builtins.property
+    @pulumi.getter
+    def priority(self) -> _builtins.int:
+        """
+        (Int) The priority.
+        """
+        return pulumi.get(self, "priority")
+
+    @_builtins.property
+    @pulumi.getter(name="readOnly")
+    def read_only(self) -> _builtins.bool:
+        """
+        (Bool) Indicates whether the environment is read-only.
+        """
+        return pulumi.get(self, "read_only")
+
+    @_builtins.property
+    @pulumi.getter
+    def rule(self) -> _builtins.str:
+        """
+        (String) The environment rule.
+        """
+        return pulumi.get(self, "rule")
+
+    @_builtins.property
+    @pulumi.getter(name="siteVersion")
+    def site_version(self) -> _builtins.int:
+        """
+        (Int) The version number of the site.
+        """
+        return pulumi.get(self, "site_version")
+
+    @_builtins.property
+    @pulumi.getter(name="updateTime")
+    def update_time(self) -> _builtins.str:
+        """
+        (String) The time when the environment was updated.
+        """
+        return pulumi.get(self, "update_time")
 
 
 @pulumi.output_type
@@ -5093,15 +5304,15 @@ class GetSitesSiteResult(dict):
         """
         :param _builtins.str access_type: Access type. Value:-**NS**: Managed access via NS.-**CNAME**: access through CNAME.
         :param _builtins.str coverage: Acceleration area
-        :param _builtins.str create_time: Creation time
-        :param _builtins.int id: The ID of the resource supplied above.
-        :param _builtins.str instance_id: The ID of the associated package instance.
-        :param _builtins.str modify_time: Modification time
-        :param _builtins.str name_server_list: Site Resolution Name Server List
+        :param _builtins.str create_time: (String) Creation time
+        :param _builtins.int id: (Int) The ID of the resource supplied above.
+        :param _builtins.str instance_id: (String) The ID of the associated package instance.
+        :param _builtins.str modify_time: (String) Modification time
+        :param _builtins.str name_server_list: (String) Site Resolution Name Server List
         :param _builtins.str resource_group_id: The ID of the resource group
-        :param _builtins.int site_id: Site ID
+        :param _builtins.int site_id: (Int) Site ID
         :param _builtins.str site_name: Site Name
-        :param _builtins.str status: The status of the resource
+        :param _builtins.str status: The status of the site. Supported values:
         """
         pulumi.set(__self__, "access_type", access_type)
         pulumi.set(__self__, "coverage", coverage)
@@ -5135,7 +5346,7 @@ class GetSitesSiteResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        Creation time
+        (String) Creation time
         """
         return pulumi.get(self, "create_time")
 
@@ -5143,7 +5354,7 @@ class GetSitesSiteResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.int:
         """
-        The ID of the resource supplied above.
+        (Int) The ID of the resource supplied above.
         """
         return pulumi.get(self, "id")
 
@@ -5151,7 +5362,7 @@ class GetSitesSiteResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        The ID of the associated package instance.
+        (String) The ID of the associated package instance.
         """
         return pulumi.get(self, "instance_id")
 
@@ -5159,7 +5370,7 @@ class GetSitesSiteResult(dict):
     @pulumi.getter(name="modifyTime")
     def modify_time(self) -> _builtins.str:
         """
-        Modification time
+        (String) Modification time
         """
         return pulumi.get(self, "modify_time")
 
@@ -5167,7 +5378,7 @@ class GetSitesSiteResult(dict):
     @pulumi.getter(name="nameServerList")
     def name_server_list(self) -> _builtins.str:
         """
-        Site Resolution Name Server List
+        (String) Site Resolution Name Server List
         """
         return pulumi.get(self, "name_server_list")
 
@@ -5183,7 +5394,7 @@ class GetSitesSiteResult(dict):
     @pulumi.getter(name="siteId")
     def site_id(self) -> _builtins.int:
         """
-        Site ID
+        (Int) Site ID
         """
         return pulumi.get(self, "site_id")
 
@@ -5199,7 +5410,7 @@ class GetSitesSiteResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the resource
+        The status of the site. Supported values:
         """
         return pulumi.get(self, "status")
 
@@ -5272,15 +5483,15 @@ class GetWafRulesetsSetResult(dict):
                  types: Sequence[_builtins.str],
                  update_time: _builtins.str):
         """
-        :param Sequence[_builtins.str] fields: The list of match objects.
-        :param _builtins.str id: The ID of the WAF Rule Set.
-        :param _builtins.str name: The name of the rule set.
+        :param Sequence[_builtins.str] fields: (List) The list of match objects.
+        :param _builtins.str id: (String) The ID of the WAF Rule Set.
+        :param _builtins.str name: (String) The name of the rule set.
         :param _builtins.str phase: The WAF operation phase.
-        :param _builtins.str ruleset_id: The ID of the WAF rule set.
+        :param _builtins.str ruleset_id: (String) The ID of the WAF rule set.
         :param _builtins.str status: The status of the rule set. Valid values: `on`, `off`.
-        :param _builtins.str target: Protection target type in http_bot.
-        :param Sequence[_builtins.str] types: The list of rule types.
-        :param _builtins.str update_time: The last modification time of the rule set.
+        :param _builtins.str target: (String) Protection target type in `http_bot`.
+        :param Sequence[_builtins.str] types: (List) The list of rule types.
+        :param _builtins.str update_time: (String) The last modification time of the rule set.
         """
         pulumi.set(__self__, "fields", fields)
         pulumi.set(__self__, "id", id)
@@ -5296,7 +5507,7 @@ class GetWafRulesetsSetResult(dict):
     @pulumi.getter
     def fields(self) -> Sequence[_builtins.str]:
         """
-        The list of match objects.
+        (List) The list of match objects.
         """
         return pulumi.get(self, "fields")
 
@@ -5304,7 +5515,7 @@ class GetWafRulesetsSetResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the WAF Rule Set.
+        (String) The ID of the WAF Rule Set.
         """
         return pulumi.get(self, "id")
 
@@ -5312,7 +5523,7 @@ class GetWafRulesetsSetResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The name of the rule set.
+        (String) The name of the rule set.
         """
         return pulumi.get(self, "name")
 
@@ -5328,7 +5539,7 @@ class GetWafRulesetsSetResult(dict):
     @pulumi.getter(name="rulesetId")
     def ruleset_id(self) -> _builtins.str:
         """
-        The ID of the WAF rule set.
+        (String) The ID of the WAF rule set.
         """
         return pulumi.get(self, "ruleset_id")
 
@@ -5344,7 +5555,7 @@ class GetWafRulesetsSetResult(dict):
     @pulumi.getter
     def target(self) -> _builtins.str:
         """
-        Protection target type in http_bot.
+        (String) Protection target type in `http_bot`.
         """
         return pulumi.get(self, "target")
 
@@ -5352,7 +5563,7 @@ class GetWafRulesetsSetResult(dict):
     @pulumi.getter
     def types(self) -> Sequence[_builtins.str]:
         """
-        The list of rule types.
+        (List) The list of rule types.
         """
         return pulumi.get(self, "types")
 
@@ -5360,7 +5571,7 @@ class GetWafRulesetsSetResult(dict):
     @pulumi.getter(name="updateTime")
     def update_time(self) -> _builtins.str:
         """
-        The last modification time of the rule set.
+        (String) The last modification time of the rule set.
         """
         return pulumi.get(self, "update_time")
 

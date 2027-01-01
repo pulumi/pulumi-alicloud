@@ -157,7 +157,7 @@ export class AccessLog extends pulumi.CustomResource {
      */
     declare public readonly slsRegionId: pulumi.Output<string>;
     /**
-     * Whether access log is enabled.
+     * (String) Whether access log is enabled.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -243,7 +243,7 @@ export interface AccessLogState {
      */
     slsRegionId?: pulumi.Input<string | undefined>;
     /**
-     * Whether access log is enabled.
+     * (String) Whether access log is enabled.
      */
     status?: pulumi.Input<string | undefined>;
 }

@@ -85,25 +85,25 @@ type GetDataBackupsArgs struct {
 
 // A collection of values returned by getDataBackups.
 type GetDataBackupsResult struct {
-	// Backup mode.Full Backup Value Description:-**Automated**: The system is automatically backed up.-**Manual**: Manual backup.Recovery point value description:-**Automated**: The recovery point after a full backup.-**Manual**: The recovery point triggered manually by the user.-**Period**: The recovery point triggered periodically because of the backup policy.
+	// (String) Backup mode.Full Backup Value Description:-**Automated**: The system is automatically backed up.-**Manual**: Manual backup.Recovery point value description:-**Automated**: The recovery point after a full backup.-**Manual**: The recovery point triggered manually by the user.-**Period**: The recovery point triggered periodically because of the backup policy.
 	BackupMode *string `pulumi:"backupMode"`
-	// A list of Data Backup Entries. Each element contains the following attributes:
+	// A list of Data Backup Entries.
 	Backups      []GetDataBackupsBackup `pulumi:"backups"`
 	DataBackupId *string                `pulumi:"dataBackupId"`
-	// The backup type. Value Description:-**DATA**: Full backup.-**RESTOREPOI**: Recoverable point.
+	// (String) The backup type. Value Description:-**DATA**: Full backup.-**RESTOREPOI**: Recoverable point.
 	DataType *string `pulumi:"dataType"`
-	// The instance ID.
+	// (String) The instance ID.
 	DbInstanceId string  `pulumi:"dbInstanceId"`
 	EndTime      *string `pulumi:"endTime"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Data Backup IDs.
+	// (List) A list of Data Backup IDs.
 	Ids        []string `pulumi:"ids"`
 	OutputFile *string  `pulumi:"outputFile"`
 	PageNumber *int     `pulumi:"pageNumber"`
 	PageSize   *int     `pulumi:"pageSize"`
 	StartTime  *string  `pulumi:"startTime"`
-	// Backup set status. Value Description:-Success: The backup has been completed.-Failed: Backup Failed.If not, return all.
+	// (String) Backup set status. Value Description:-Success: The backup has been completed.-Failed: Backup Failed.If not, return all.
 	Status *string `pulumi:"status"`
 }
 
@@ -157,12 +157,12 @@ func (o GetDataBackupsResultOutput) ToGetDataBackupsResultOutputWithContext(ctx 
 	return o
 }
 
-// Backup mode.Full Backup Value Description:-**Automated**: The system is automatically backed up.-**Manual**: Manual backup.Recovery point value description:-**Automated**: The recovery point after a full backup.-**Manual**: The recovery point triggered manually by the user.-**Period**: The recovery point triggered periodically because of the backup policy.
+// (String) Backup mode.Full Backup Value Description:-**Automated**: The system is automatically backed up.-**Manual**: Manual backup.Recovery point value description:-**Automated**: The recovery point after a full backup.-**Manual**: The recovery point triggered manually by the user.-**Period**: The recovery point triggered periodically because of the backup policy.
 func (o GetDataBackupsResultOutput) BackupMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDataBackupsResult) *string { return v.BackupMode }).(pulumi.StringPtrOutput)
 }
 
-// A list of Data Backup Entries. Each element contains the following attributes:
+// A list of Data Backup Entries.
 func (o GetDataBackupsResultOutput) Backups() GetDataBackupsBackupArrayOutput {
 	return o.ApplyT(func(v GetDataBackupsResult) []GetDataBackupsBackup { return v.Backups }).(GetDataBackupsBackupArrayOutput)
 }
@@ -171,12 +171,12 @@ func (o GetDataBackupsResultOutput) DataBackupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDataBackupsResult) *string { return v.DataBackupId }).(pulumi.StringPtrOutput)
 }
 
-// The backup type. Value Description:-**DATA**: Full backup.-**RESTOREPOI**: Recoverable point.
+// (String) The backup type. Value Description:-**DATA**: Full backup.-**RESTOREPOI**: Recoverable point.
 func (o GetDataBackupsResultOutput) DataType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDataBackupsResult) *string { return v.DataType }).(pulumi.StringPtrOutput)
 }
 
-// The instance ID.
+// (String) The instance ID.
 func (o GetDataBackupsResultOutput) DbInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDataBackupsResult) string { return v.DbInstanceId }).(pulumi.StringOutput)
 }
@@ -190,7 +190,7 @@ func (o GetDataBackupsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDataBackupsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Data Backup IDs.
+// (List) A list of Data Backup IDs.
 func (o GetDataBackupsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDataBackupsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -211,7 +211,7 @@ func (o GetDataBackupsResultOutput) StartTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDataBackupsResult) *string { return v.StartTime }).(pulumi.StringPtrOutput)
 }
 
-// Backup set status. Value Description:-Success: The backup has been completed.-Failed: Backup Failed.If not, return all.
+// (String) Backup set status. Value Description:-Success: The backup has been completed.-Failed: Backup Failed.If not, return all.
 func (o GetDataBackupsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDataBackupsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

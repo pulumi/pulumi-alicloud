@@ -46,14 +46,14 @@ public final class InstanceAttachmentState extends com.pulumi.resources.Resource
     }
 
     /**
-     * The status of Instance Attachment.
+     * (String) The status of Instance Attachment.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of Instance Attachment.
+     * @return (String) The status of Instance Attachment.
      * 
      */
     public Optional<Output<String>> status() {
@@ -129,7 +129,7 @@ public final class InstanceAttachmentState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param status The status of Instance Attachment.
+         * @param status (String) The status of Instance Attachment.
          * 
          * @return builder
          * 
@@ -140,7 +140,7 @@ public final class InstanceAttachmentState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param status The status of Instance Attachment.
+         * @param status (String) The status of Instance Attachment.
          * 
          * @return builder
          * 

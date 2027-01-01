@@ -76,13 +76,13 @@ import (
 type NetworkPackage struct {
 	pulumi.CustomResourceState
 
-	// The bandwidth of package public network bandwidth peak. Valid values: 1~200. Unit:Mbps.
+	// The bandwidth of package public network bandwidth peak. Valid values: `1~200`. Unit:Mbps.
 	Bandwidth pulumi.IntOutput `pulumi:"bandwidth"`
-	// The internet charge type  of  package.
+	// (Computed, String) The internet charge type  of  package.
 	InternetChargeType pulumi.StringOutput `pulumi:"internetChargeType"`
 	// The ID of office site.
 	OfficeSiteId pulumi.StringOutput `pulumi:"officeSiteId"`
-	// The status of network package. Valid values: `Creating`, `InUse`, `Releasing`,`Released`.
+	// (String) The status of network package. Valid values: `Creating`, `InUse`, `Releasing`,`Released`.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -122,24 +122,24 @@ func GetNetworkPackage(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering NetworkPackage resources.
 type networkPackageState struct {
-	// The bandwidth of package public network bandwidth peak. Valid values: 1~200. Unit:Mbps.
+	// The bandwidth of package public network bandwidth peak. Valid values: `1~200`. Unit:Mbps.
 	Bandwidth *int `pulumi:"bandwidth"`
-	// The internet charge type  of  package.
+	// (Computed, String) The internet charge type  of  package.
 	InternetChargeType *string `pulumi:"internetChargeType"`
 	// The ID of office site.
 	OfficeSiteId *string `pulumi:"officeSiteId"`
-	// The status of network package. Valid values: `Creating`, `InUse`, `Releasing`,`Released`.
+	// (String) The status of network package. Valid values: `Creating`, `InUse`, `Releasing`,`Released`.
 	Status *string `pulumi:"status"`
 }
 
 type NetworkPackageState struct {
-	// The bandwidth of package public network bandwidth peak. Valid values: 1~200. Unit:Mbps.
+	// The bandwidth of package public network bandwidth peak. Valid values: `1~200`. Unit:Mbps.
 	Bandwidth pulumi.IntPtrInput
-	// The internet charge type  of  package.
+	// (Computed, String) The internet charge type  of  package.
 	InternetChargeType pulumi.StringPtrInput
 	// The ID of office site.
 	OfficeSiteId pulumi.StringPtrInput
-	// The status of network package. Valid values: `Creating`, `InUse`, `Releasing`,`Released`.
+	// (String) The status of network package. Valid values: `Creating`, `InUse`, `Releasing`,`Released`.
 	Status pulumi.StringPtrInput
 }
 
@@ -154,7 +154,7 @@ func NetworkPackageExists(ctx *pulumi.Context,
 }
 
 type networkPackageArgs struct {
-	// The bandwidth of package public network bandwidth peak. Valid values: 1~200. Unit:Mbps.
+	// The bandwidth of package public network bandwidth peak. Valid values: `1~200`. Unit:Mbps.
 	Bandwidth int `pulumi:"bandwidth"`
 	// The ID of office site.
 	OfficeSiteId string `pulumi:"officeSiteId"`
@@ -162,7 +162,7 @@ type networkPackageArgs struct {
 
 // The set of arguments for constructing a NetworkPackage resource.
 type NetworkPackageArgs struct {
-	// The bandwidth of package public network bandwidth peak. Valid values: 1~200. Unit:Mbps.
+	// The bandwidth of package public network bandwidth peak. Valid values: `1~200`. Unit:Mbps.
 	Bandwidth pulumi.IntInput
 	// The ID of office site.
 	OfficeSiteId pulumi.StringInput
@@ -255,12 +255,12 @@ func (o NetworkPackageOutput) ToNetworkPackageOutputWithContext(ctx context.Cont
 	return o
 }
 
-// The bandwidth of package public network bandwidth peak. Valid values: 1~200. Unit:Mbps.
+// The bandwidth of package public network bandwidth peak. Valid values: `1~200`. Unit:Mbps.
 func (o NetworkPackageOutput) Bandwidth() pulumi.IntOutput {
 	return o.ApplyT(func(v *NetworkPackage) pulumi.IntOutput { return v.Bandwidth }).(pulumi.IntOutput)
 }
 
-// The internet charge type  of  package.
+// (Computed, String) The internet charge type  of  package.
 func (o NetworkPackageOutput) InternetChargeType() pulumi.StringOutput {
 	return o.ApplyT(func(v *NetworkPackage) pulumi.StringOutput { return v.InternetChargeType }).(pulumi.StringOutput)
 }
@@ -270,7 +270,7 @@ func (o NetworkPackageOutput) OfficeSiteId() pulumi.StringOutput {
 	return o.ApplyT(func(v *NetworkPackage) pulumi.StringOutput { return v.OfficeSiteId }).(pulumi.StringOutput)
 }
 
-// The status of network package. Valid values: `Creating`, `InUse`, `Releasing`,`Released`.
+// (String) The status of network package. Valid values: `Creating`, `InUse`, `Releasing`,`Released`.
 func (o NetworkPackageOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *NetworkPackage) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

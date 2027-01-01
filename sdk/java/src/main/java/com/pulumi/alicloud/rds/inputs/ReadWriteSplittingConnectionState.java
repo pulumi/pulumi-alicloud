@@ -18,14 +18,14 @@ public final class ReadWriteSplittingConnectionState extends com.pulumi.resource
     public static final ReadWriteSplittingConnectionState Empty = new ReadWriteSplittingConnectionState();
 
     /**
-     * Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to &lt;instance_id&gt; + &#39;rw&#39;.
+     * Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to `&lt;instance_id&gt;` + `rw`.
      * 
      */
     @Import(name="connectionPrefix")
     private @Nullable Output<String> connectionPrefix;
 
     /**
-     * @return Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to &lt;instance_id&gt; + &#39;rw&#39;.
+     * @return Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to `&lt;instance_id&gt;` + `rw`.
      * 
      */
     public Optional<Output<String>> connectionPrefix() {
@@ -33,14 +33,14 @@ public final class ReadWriteSplittingConnectionState extends com.pulumi.resource
     }
 
     /**
-     * Connection instance string.
+     * (String) Connection instance string.
      * 
      */
     @Import(name="connectionString")
     private @Nullable Output<String> connectionString;
 
     /**
-     * @return Connection instance string.
+     * @return (String) Connection instance string.
      * 
      */
     public Optional<Output<String>> connectionString() {
@@ -78,14 +78,14 @@ public final class ReadWriteSplittingConnectionState extends com.pulumi.resource
     }
 
     /**
-     * Delay threshold, in seconds. The value range is 0 to 7200. Default to 30. Read requests are not routed to the read-only instances with a delay greater than the threshold.
+     * Delay threshold, in seconds. The value range is 0 to 7200. Default to `30`. Read requests are not routed to the read-only instances with a delay greater than the threshold.
      * 
      */
     @Import(name="maxDelayTime")
     private @Nullable Output<Integer> maxDelayTime;
 
     /**
-     * @return Delay threshold, in seconds. The value range is 0 to 7200. Default to 30. Read requests are not routed to the read-only instances with a delay greater than the threshold.
+     * @return Delay threshold, in seconds. The value range is 0 to 7200. Default to `30`. Read requests are not routed to the read-only instances with a delay greater than the threshold.
      * 
      */
     public Optional<Output<Integer>> maxDelayTime() {
@@ -93,14 +93,14 @@ public final class ReadWriteSplittingConnectionState extends com.pulumi.resource
     }
 
     /**
-     * Intranet connection port. Valid value: [3001-3999]. Default to 3306.
+     * Intranet connection port. Valid value: `3001-3999`. Default to `3306`.
      * 
      */
     @Import(name="port")
     private @Nullable Output<Integer> port;
 
     /**
-     * @return Intranet connection port. Valid value: [3001-3999]. Default to 3306.
+     * @return Intranet connection port. Valid value: `3001-3999`. Default to `3306`.
      * 
      */
     public Optional<Output<Integer>> port() {
@@ -108,14 +108,14 @@ public final class ReadWriteSplittingConnectionState extends com.pulumi.resource
     }
 
     /**
-     * Read weight distribution. Read weights increase at a step of 100 up to 10,000. Enter weights in the following format: {&#34;Instanceid&#34;:&#34;Weight&#34;,&#34;Instanceid&#34;:&#34;Weight&#34;}. This parameter must be set when distributionType is set to Custom.
+     * Read weight distribution. Read weights increase at a step of 100 up to 10,000. Enter weights in the following format: {&#34;Instanceid&#34;:&#34;Weight&#34;,&#34;Instanceid&#34;:&#34;Weight&#34;}. This parameter must be set when `distributionType` is set to Custom.
      * 
      */
     @Import(name="weight")
     private @Nullable Output<Map<String,String>> weight;
 
     /**
-     * @return Read weight distribution. Read weights increase at a step of 100 up to 10,000. Enter weights in the following format: {&#34;Instanceid&#34;:&#34;Weight&#34;,&#34;Instanceid&#34;:&#34;Weight&#34;}. This parameter must be set when distributionType is set to Custom.
+     * @return Read weight distribution. Read weights increase at a step of 100 up to 10,000. Enter weights in the following format: {&#34;Instanceid&#34;:&#34;Weight&#34;,&#34;Instanceid&#34;:&#34;Weight&#34;}. This parameter must be set when `distributionType` is set to Custom.
      * 
      */
     public Optional<Output<Map<String,String>>> weight() {
@@ -153,7 +153,7 @@ public final class ReadWriteSplittingConnectionState extends com.pulumi.resource
         }
 
         /**
-         * @param connectionPrefix Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to &lt;instance_id&gt; + &#39;rw&#39;.
+         * @param connectionPrefix Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to `&lt;instance_id&gt;` + `rw`.
          * 
          * @return builder
          * 
@@ -164,7 +164,7 @@ public final class ReadWriteSplittingConnectionState extends com.pulumi.resource
         }
 
         /**
-         * @param connectionPrefix Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to &lt;instance_id&gt; + &#39;rw&#39;.
+         * @param connectionPrefix Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to `&lt;instance_id&gt;` + `rw`.
          * 
          * @return builder
          * 
@@ -174,7 +174,7 @@ public final class ReadWriteSplittingConnectionState extends com.pulumi.resource
         }
 
         /**
-         * @param connectionString Connection instance string.
+         * @param connectionString (String) Connection instance string.
          * 
          * @return builder
          * 
@@ -185,7 +185,7 @@ public final class ReadWriteSplittingConnectionState extends com.pulumi.resource
         }
 
         /**
-         * @param connectionString Connection instance string.
+         * @param connectionString (String) Connection instance string.
          * 
          * @return builder
          * 
@@ -237,7 +237,7 @@ public final class ReadWriteSplittingConnectionState extends com.pulumi.resource
         }
 
         /**
-         * @param maxDelayTime Delay threshold, in seconds. The value range is 0 to 7200. Default to 30. Read requests are not routed to the read-only instances with a delay greater than the threshold.
+         * @param maxDelayTime Delay threshold, in seconds. The value range is 0 to 7200. Default to `30`. Read requests are not routed to the read-only instances with a delay greater than the threshold.
          * 
          * @return builder
          * 
@@ -248,7 +248,7 @@ public final class ReadWriteSplittingConnectionState extends com.pulumi.resource
         }
 
         /**
-         * @param maxDelayTime Delay threshold, in seconds. The value range is 0 to 7200. Default to 30. Read requests are not routed to the read-only instances with a delay greater than the threshold.
+         * @param maxDelayTime Delay threshold, in seconds. The value range is 0 to 7200. Default to `30`. Read requests are not routed to the read-only instances with a delay greater than the threshold.
          * 
          * @return builder
          * 
@@ -258,7 +258,7 @@ public final class ReadWriteSplittingConnectionState extends com.pulumi.resource
         }
 
         /**
-         * @param port Intranet connection port. Valid value: [3001-3999]. Default to 3306.
+         * @param port Intranet connection port. Valid value: `3001-3999`. Default to `3306`.
          * 
          * @return builder
          * 
@@ -269,7 +269,7 @@ public final class ReadWriteSplittingConnectionState extends com.pulumi.resource
         }
 
         /**
-         * @param port Intranet connection port. Valid value: [3001-3999]. Default to 3306.
+         * @param port Intranet connection port. Valid value: `3001-3999`. Default to `3306`.
          * 
          * @return builder
          * 
@@ -279,7 +279,7 @@ public final class ReadWriteSplittingConnectionState extends com.pulumi.resource
         }
 
         /**
-         * @param weight Read weight distribution. Read weights increase at a step of 100 up to 10,000. Enter weights in the following format: {&#34;Instanceid&#34;:&#34;Weight&#34;,&#34;Instanceid&#34;:&#34;Weight&#34;}. This parameter must be set when distributionType is set to Custom.
+         * @param weight Read weight distribution. Read weights increase at a step of 100 up to 10,000. Enter weights in the following format: {&#34;Instanceid&#34;:&#34;Weight&#34;,&#34;Instanceid&#34;:&#34;Weight&#34;}. This parameter must be set when `distributionType` is set to Custom.
          * 
          * @return builder
          * 
@@ -290,7 +290,7 @@ public final class ReadWriteSplittingConnectionState extends com.pulumi.resource
         }
 
         /**
-         * @param weight Read weight distribution. Read weights increase at a step of 100 up to 10,000. Enter weights in the following format: {&#34;Instanceid&#34;:&#34;Weight&#34;,&#34;Instanceid&#34;:&#34;Weight&#34;}. This parameter must be set when distributionType is set to Custom.
+         * @param weight Read weight distribution. Read weights increase at a step of 100 up to 10,000. Enter weights in the following format: {&#34;Instanceid&#34;:&#34;Weight&#34;,&#34;Instanceid&#34;:&#34;Weight&#34;}. This parameter must be set when `distributionType` is set to Custom.
          * 
          * @return builder
          * 

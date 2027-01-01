@@ -11,17 +11,17 @@ import java.util.Objects;
 @CustomType
 public final class GetBasicEndpointsEndpoint {
     /**
-     * @return The ID of the Global Accelerator Basic Accelerator instance.
+     * @return (String) The ID of the Global Accelerator Basic Accelerator instance.
      * 
      */
     private String acceleratorId;
     /**
-     * @return The name of the Basic Endpoint.
+     * @return (String) The name of the Basic Endpoint.
      * 
      */
     private String basicEndpointName;
     /**
-     * @return The address of the Basic Endpoint.
+     * @return (String) The address of the Basic Endpoint.
      * 
      */
     private String endpointAddress;
@@ -36,12 +36,12 @@ public final class GetBasicEndpointsEndpoint {
      */
     private String endpointId;
     /**
-     * @return The sub address of the Basic Endpoint.
+     * @return (String) The sub address of the Basic Endpoint.
      * 
      */
     private String endpointSubAddress;
     /**
-     * @return The sub address type of the Basic Endpoint.
+     * @return (String) The sub address type of the Basic Endpoint.
      * 
      */
     private String endpointSubAddressType;
@@ -51,38 +51,38 @@ public final class GetBasicEndpointsEndpoint {
      */
     private String endpointType;
     /**
-     * @return The zone id of the Basic Endpoint.
+     * @return (String) The zone id of the Basic Endpoint.
      * 
      */
     private String endpointZoneId;
     /**
-     * @return The id of the Global Accelerator Basic Endpoint. It formats as `&lt;endpoint_group_id&gt;:&lt;endpoint_id&gt;`.
+     * @return (String) The id of the Global Accelerator Basic Endpoint. It formats as `&lt;endpoint_group_id&gt;:&lt;endpoint_id&gt;`.
      * 
      */
     private String id;
     /**
-     * @return The status of the Global Accelerator Basic Endpoint. Valid Value: `init`, `active`, `updating`, `binding`, `unbinding`, `deleting`, `bound`.
+     * @return The status of the Global Accelerator Basic Endpoint. Valid Value: `init`, `active`, `updating`, `binding`, `unbinding`, `deleting`, `bound`. Valid values: `init`, `active`, `updating`, `binding`, `unbinding`, `deleting`, `bound`.
      * 
      */
     private String status;
 
     private GetBasicEndpointsEndpoint() {}
     /**
-     * @return The ID of the Global Accelerator Basic Accelerator instance.
+     * @return (String) The ID of the Global Accelerator Basic Accelerator instance.
      * 
      */
     public String acceleratorId() {
         return this.acceleratorId;
     }
     /**
-     * @return The name of the Basic Endpoint.
+     * @return (String) The name of the Basic Endpoint.
      * 
      */
     public String basicEndpointName() {
         return this.basicEndpointName;
     }
     /**
-     * @return The address of the Basic Endpoint.
+     * @return (String) The address of the Basic Endpoint.
      * 
      */
     public String endpointAddress() {
@@ -103,14 +103,14 @@ public final class GetBasicEndpointsEndpoint {
         return this.endpointId;
     }
     /**
-     * @return The sub address of the Basic Endpoint.
+     * @return (String) The sub address of the Basic Endpoint.
      * 
      */
     public String endpointSubAddress() {
         return this.endpointSubAddress;
     }
     /**
-     * @return The sub address type of the Basic Endpoint.
+     * @return (String) The sub address type of the Basic Endpoint.
      * 
      */
     public String endpointSubAddressType() {
@@ -124,21 +124,21 @@ public final class GetBasicEndpointsEndpoint {
         return this.endpointType;
     }
     /**
-     * @return The zone id of the Basic Endpoint.
+     * @return (String) The zone id of the Basic Endpoint.
      * 
      */
     public String endpointZoneId() {
         return this.endpointZoneId;
     }
     /**
-     * @return The id of the Global Accelerator Basic Endpoint. It formats as `&lt;endpoint_group_id&gt;:&lt;endpoint_id&gt;`.
+     * @return (String) The id of the Global Accelerator Basic Endpoint. It formats as `&lt;endpoint_group_id&gt;:&lt;endpoint_id&gt;`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The status of the Global Accelerator Basic Endpoint. Valid Value: `init`, `active`, `updating`, `binding`, `unbinding`, `deleting`, `bound`.
+     * @return The status of the Global Accelerator Basic Endpoint. Valid Value: `init`, `active`, `updating`, `binding`, `unbinding`, `deleting`, `bound`. Valid values: `init`, `active`, `updating`, `binding`, `unbinding`, `deleting`, `bound`.
      * 
      */
     public String status() {

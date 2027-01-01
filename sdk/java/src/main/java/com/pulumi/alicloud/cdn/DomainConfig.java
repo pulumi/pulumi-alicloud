@@ -97,7 +97,7 @@ import javax.annotation.Nullable;
  * $ pulumi import alicloud:cdn/domainConfig:DomainConfig example &lt;domain_name&gt;:&lt;function_name&gt;:&lt;config_id&gt;
  * ```
  * 
- * **NOTE:** Before provider version 1.132.0, CDN domain config can be imported using the id, e.g.
+ * &gt; **NOTE:** Before provider version 1.132.0, CDN domain config can be imported using the id, e.g.
  * 
  * ```sh
  * $ pulumi import alicloud:cdn/domainConfig:DomainConfig example &lt;domain_name&gt;:&lt;function_name&gt;
@@ -107,14 +107,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:cdn/domainConfig:DomainConfig")
 public class DomainConfig extends com.pulumi.resources.CustomResource {
     /**
-     * (Available since v1.132.0) The ID of the domain config function.
+     * (String, Available since v1.132.0) The ID of the domain config function.
      * 
      */
     @Export(name="configId", refs={String.class}, tree="[0]")
     private Output<String> configId;
 
     /**
-     * @return (Available since v1.132.0) The ID of the domain config function.
+     * @return (String, Available since v1.132.0) The ID of the domain config function.
      * 
      */
     public Output<String> configId() {
@@ -177,14 +177,14 @@ public class DomainConfig extends com.pulumi.resources.CustomResource {
         return this.parentId;
     }
     /**
-     * (Available since v1.132.0) The Status of the function.
+     * (String, Available since v1.132.0) The Status of the function.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return (Available since v1.132.0) The Status of the function.
+     * @return (String, Available since v1.132.0) The Status of the function.
      * 
      */
     public Output<String> status() {

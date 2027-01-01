@@ -72,28 +72,28 @@ type LogMeta struct {
 	pulumi.CustomResourceState
 
 	// The name of the exclusive Logstore where logs are stored. Value:
-	// - aegis-log-client: client event log
-	// - aegis-log-crack: Brute Force log
-	// - aegis-log-dns-query:DNS request log
-	// - aegis-log-login: login log
-	// - aegis-log-network: network connection log
-	// - aegis-log-process: process startup log
-	// - aegis-snapshot-host: account snapshot log
-	// - aegis-snapshot-port: port snapshot log
-	// - aegis-snapshot-process: process snapshot log
-	// - local-dns: local DNS log
-	// - sas-log-dns:DNS resolution log
-	// - sas-log-http:WEB access log
-	// - sas-log-session: Web session log
-	// - sas-security-log: alarm log
-	// - sas-vul-log: Vulnerability log
-	// - sas-cspm-log: Cloud platform configuration check log
-	// - sas-hc-log: baseline log
-	// - sas-rasp-log: Application Protection Log
-	// - sas-filedetect-log: file detection log
-	// - sas-net-block: Network Defense Log
+	// - `aegis-log-client`: client event log
+	// - `aegis-log-crack`: Brute Force log
+	// - `aegis-log-dns-query`:DNS request log
+	// - `aegis-log-login`: login log
+	// - `aegis-log-network`: network connection log
+	// - `aegis-log-process`: process startup log
+	// - `aegis-snapshot-host`: account snapshot log
+	// - `aegis-snapshot-port`: port snapshot log
+	// - `aegis-snapshot-process`: process snapshot log
+	// - `local-dns`: local DNS log
+	// - `sas-log-dns`:DNS resolution log
+	// - `sas-log-http`:WEB access log
+	// - `sas-log-session`: Web session log
+	// - `sas-security-log`: alarm log
+	// - `sas-vul-log`: Vulnerability log
+	// - `sas-cspm-log`: Cloud platform configuration check log
+	// - `sas-hc-log`: baseline log
+	// - `sas-rasp-log`: Application Protection Log
+	// - `sas-filedetect-log`: file detection log
+	// - `sas-net-block`: Network Defense Log
 	LogMetaName pulumi.StringOutput `pulumi:"logMetaName"`
-	// The status of the resource
+	// The status of the resource. Valid values: `disabled`, `enabled`.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -134,55 +134,55 @@ func GetLogMeta(ctx *pulumi.Context,
 // Input properties used for looking up and filtering LogMeta resources.
 type logMetaState struct {
 	// The name of the exclusive Logstore where logs are stored. Value:
-	// - aegis-log-client: client event log
-	// - aegis-log-crack: Brute Force log
-	// - aegis-log-dns-query:DNS request log
-	// - aegis-log-login: login log
-	// - aegis-log-network: network connection log
-	// - aegis-log-process: process startup log
-	// - aegis-snapshot-host: account snapshot log
-	// - aegis-snapshot-port: port snapshot log
-	// - aegis-snapshot-process: process snapshot log
-	// - local-dns: local DNS log
-	// - sas-log-dns:DNS resolution log
-	// - sas-log-http:WEB access log
-	// - sas-log-session: Web session log
-	// - sas-security-log: alarm log
-	// - sas-vul-log: Vulnerability log
-	// - sas-cspm-log: Cloud platform configuration check log
-	// - sas-hc-log: baseline log
-	// - sas-rasp-log: Application Protection Log
-	// - sas-filedetect-log: file detection log
-	// - sas-net-block: Network Defense Log
+	// - `aegis-log-client`: client event log
+	// - `aegis-log-crack`: Brute Force log
+	// - `aegis-log-dns-query`:DNS request log
+	// - `aegis-log-login`: login log
+	// - `aegis-log-network`: network connection log
+	// - `aegis-log-process`: process startup log
+	// - `aegis-snapshot-host`: account snapshot log
+	// - `aegis-snapshot-port`: port snapshot log
+	// - `aegis-snapshot-process`: process snapshot log
+	// - `local-dns`: local DNS log
+	// - `sas-log-dns`:DNS resolution log
+	// - `sas-log-http`:WEB access log
+	// - `sas-log-session`: Web session log
+	// - `sas-security-log`: alarm log
+	// - `sas-vul-log`: Vulnerability log
+	// - `sas-cspm-log`: Cloud platform configuration check log
+	// - `sas-hc-log`: baseline log
+	// - `sas-rasp-log`: Application Protection Log
+	// - `sas-filedetect-log`: file detection log
+	// - `sas-net-block`: Network Defense Log
 	LogMetaName *string `pulumi:"logMetaName"`
-	// The status of the resource
+	// The status of the resource. Valid values: `disabled`, `enabled`.
 	Status *string `pulumi:"status"`
 }
 
 type LogMetaState struct {
 	// The name of the exclusive Logstore where logs are stored. Value:
-	// - aegis-log-client: client event log
-	// - aegis-log-crack: Brute Force log
-	// - aegis-log-dns-query:DNS request log
-	// - aegis-log-login: login log
-	// - aegis-log-network: network connection log
-	// - aegis-log-process: process startup log
-	// - aegis-snapshot-host: account snapshot log
-	// - aegis-snapshot-port: port snapshot log
-	// - aegis-snapshot-process: process snapshot log
-	// - local-dns: local DNS log
-	// - sas-log-dns:DNS resolution log
-	// - sas-log-http:WEB access log
-	// - sas-log-session: Web session log
-	// - sas-security-log: alarm log
-	// - sas-vul-log: Vulnerability log
-	// - sas-cspm-log: Cloud platform configuration check log
-	// - sas-hc-log: baseline log
-	// - sas-rasp-log: Application Protection Log
-	// - sas-filedetect-log: file detection log
-	// - sas-net-block: Network Defense Log
+	// - `aegis-log-client`: client event log
+	// - `aegis-log-crack`: Brute Force log
+	// - `aegis-log-dns-query`:DNS request log
+	// - `aegis-log-login`: login log
+	// - `aegis-log-network`: network connection log
+	// - `aegis-log-process`: process startup log
+	// - `aegis-snapshot-host`: account snapshot log
+	// - `aegis-snapshot-port`: port snapshot log
+	// - `aegis-snapshot-process`: process snapshot log
+	// - `local-dns`: local DNS log
+	// - `sas-log-dns`:DNS resolution log
+	// - `sas-log-http`:WEB access log
+	// - `sas-log-session`: Web session log
+	// - `sas-security-log`: alarm log
+	// - `sas-vul-log`: Vulnerability log
+	// - `sas-cspm-log`: Cloud platform configuration check log
+	// - `sas-hc-log`: baseline log
+	// - `sas-rasp-log`: Application Protection Log
+	// - `sas-filedetect-log`: file detection log
+	// - `sas-net-block`: Network Defense Log
 	LogMetaName pulumi.StringPtrInput
-	// The status of the resource
+	// The status of the resource. Valid values: `disabled`, `enabled`.
 	Status pulumi.StringPtrInput
 }
 
@@ -198,56 +198,56 @@ func LogMetaExists(ctx *pulumi.Context,
 
 type logMetaArgs struct {
 	// The name of the exclusive Logstore where logs are stored. Value:
-	// - aegis-log-client: client event log
-	// - aegis-log-crack: Brute Force log
-	// - aegis-log-dns-query:DNS request log
-	// - aegis-log-login: login log
-	// - aegis-log-network: network connection log
-	// - aegis-log-process: process startup log
-	// - aegis-snapshot-host: account snapshot log
-	// - aegis-snapshot-port: port snapshot log
-	// - aegis-snapshot-process: process snapshot log
-	// - local-dns: local DNS log
-	// - sas-log-dns:DNS resolution log
-	// - sas-log-http:WEB access log
-	// - sas-log-session: Web session log
-	// - sas-security-log: alarm log
-	// - sas-vul-log: Vulnerability log
-	// - sas-cspm-log: Cloud platform configuration check log
-	// - sas-hc-log: baseline log
-	// - sas-rasp-log: Application Protection Log
-	// - sas-filedetect-log: file detection log
-	// - sas-net-block: Network Defense Log
+	// - `aegis-log-client`: client event log
+	// - `aegis-log-crack`: Brute Force log
+	// - `aegis-log-dns-query`:DNS request log
+	// - `aegis-log-login`: login log
+	// - `aegis-log-network`: network connection log
+	// - `aegis-log-process`: process startup log
+	// - `aegis-snapshot-host`: account snapshot log
+	// - `aegis-snapshot-port`: port snapshot log
+	// - `aegis-snapshot-process`: process snapshot log
+	// - `local-dns`: local DNS log
+	// - `sas-log-dns`:DNS resolution log
+	// - `sas-log-http`:WEB access log
+	// - `sas-log-session`: Web session log
+	// - `sas-security-log`: alarm log
+	// - `sas-vul-log`: Vulnerability log
+	// - `sas-cspm-log`: Cloud platform configuration check log
+	// - `sas-hc-log`: baseline log
+	// - `sas-rasp-log`: Application Protection Log
+	// - `sas-filedetect-log`: file detection log
+	// - `sas-net-block`: Network Defense Log
 	LogMetaName string `pulumi:"logMetaName"`
-	// The status of the resource
+	// The status of the resource. Valid values: `disabled`, `enabled`.
 	Status string `pulumi:"status"`
 }
 
 // The set of arguments for constructing a LogMeta resource.
 type LogMetaArgs struct {
 	// The name of the exclusive Logstore where logs are stored. Value:
-	// - aegis-log-client: client event log
-	// - aegis-log-crack: Brute Force log
-	// - aegis-log-dns-query:DNS request log
-	// - aegis-log-login: login log
-	// - aegis-log-network: network connection log
-	// - aegis-log-process: process startup log
-	// - aegis-snapshot-host: account snapshot log
-	// - aegis-snapshot-port: port snapshot log
-	// - aegis-snapshot-process: process snapshot log
-	// - local-dns: local DNS log
-	// - sas-log-dns:DNS resolution log
-	// - sas-log-http:WEB access log
-	// - sas-log-session: Web session log
-	// - sas-security-log: alarm log
-	// - sas-vul-log: Vulnerability log
-	// - sas-cspm-log: Cloud platform configuration check log
-	// - sas-hc-log: baseline log
-	// - sas-rasp-log: Application Protection Log
-	// - sas-filedetect-log: file detection log
-	// - sas-net-block: Network Defense Log
+	// - `aegis-log-client`: client event log
+	// - `aegis-log-crack`: Brute Force log
+	// - `aegis-log-dns-query`:DNS request log
+	// - `aegis-log-login`: login log
+	// - `aegis-log-network`: network connection log
+	// - `aegis-log-process`: process startup log
+	// - `aegis-snapshot-host`: account snapshot log
+	// - `aegis-snapshot-port`: port snapshot log
+	// - `aegis-snapshot-process`: process snapshot log
+	// - `local-dns`: local DNS log
+	// - `sas-log-dns`:DNS resolution log
+	// - `sas-log-http`:WEB access log
+	// - `sas-log-session`: Web session log
+	// - `sas-security-log`: alarm log
+	// - `sas-vul-log`: Vulnerability log
+	// - `sas-cspm-log`: Cloud platform configuration check log
+	// - `sas-hc-log`: baseline log
+	// - `sas-rasp-log`: Application Protection Log
+	// - `sas-filedetect-log`: file detection log
+	// - `sas-net-block`: Network Defense Log
 	LogMetaName pulumi.StringInput
-	// The status of the resource
+	// The status of the resource. Valid values: `disabled`, `enabled`.
 	Status pulumi.StringInput
 }
 
@@ -339,31 +339,31 @@ func (o LogMetaOutput) ToLogMetaOutputWithContext(ctx context.Context) LogMetaOu
 }
 
 // The name of the exclusive Logstore where logs are stored. Value:
-// - aegis-log-client: client event log
-// - aegis-log-crack: Brute Force log
-// - aegis-log-dns-query:DNS request log
-// - aegis-log-login: login log
-// - aegis-log-network: network connection log
-// - aegis-log-process: process startup log
-// - aegis-snapshot-host: account snapshot log
-// - aegis-snapshot-port: port snapshot log
-// - aegis-snapshot-process: process snapshot log
-// - local-dns: local DNS log
-// - sas-log-dns:DNS resolution log
-// - sas-log-http:WEB access log
-// - sas-log-session: Web session log
-// - sas-security-log: alarm log
-// - sas-vul-log: Vulnerability log
-// - sas-cspm-log: Cloud platform configuration check log
-// - sas-hc-log: baseline log
-// - sas-rasp-log: Application Protection Log
-// - sas-filedetect-log: file detection log
-// - sas-net-block: Network Defense Log
+// - `aegis-log-client`: client event log
+// - `aegis-log-crack`: Brute Force log
+// - `aegis-log-dns-query`:DNS request log
+// - `aegis-log-login`: login log
+// - `aegis-log-network`: network connection log
+// - `aegis-log-process`: process startup log
+// - `aegis-snapshot-host`: account snapshot log
+// - `aegis-snapshot-port`: port snapshot log
+// - `aegis-snapshot-process`: process snapshot log
+// - `local-dns`: local DNS log
+// - `sas-log-dns`:DNS resolution log
+// - `sas-log-http`:WEB access log
+// - `sas-log-session`: Web session log
+// - `sas-security-log`: alarm log
+// - `sas-vul-log`: Vulnerability log
+// - `sas-cspm-log`: Cloud platform configuration check log
+// - `sas-hc-log`: baseline log
+// - `sas-rasp-log`: Application Protection Log
+// - `sas-filedetect-log`: file detection log
+// - `sas-net-block`: Network Defense Log
 func (o LogMetaOutput) LogMetaName() pulumi.StringOutput {
 	return o.ApplyT(func(v *LogMeta) pulumi.StringOutput { return v.LogMetaName }).(pulumi.StringOutput)
 }
 
-// The status of the resource
+// The status of the resource. Valid values: `disabled`, `enabled`.
 func (o LogMetaOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *LogMeta) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

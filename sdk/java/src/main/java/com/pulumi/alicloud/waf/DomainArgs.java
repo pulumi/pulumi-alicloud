@@ -35,14 +35,14 @@ public final class DomainArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The connection timeout for WAF exclusive clusters. Unit: seconds.
+     * The connection timeout for WAF exclusive clusters. Unit: seconds. Default Value: `5`.
      * 
      */
     @Import(name="connectionTime")
     private @Nullable Output<Integer> connectionTime;
 
     /**
-     * @return The connection timeout for WAF exclusive clusters. Unit: seconds.
+     * @return The connection timeout for WAF exclusive clusters. Unit: seconds. Default Value: `5`.
      * 
      */
     public Optional<Output<Integer>> connectionTime() {
@@ -50,7 +50,7 @@ public final class DomainArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Field `domain` has been deprecated from version 1.94.0. Use `domainName` instead.
+     * Field `domain` has been deprecated from version 1.94.0. Use `domainName` instead. This parameter conflicts with `domainName`.
      * 
      * @deprecated Field &#39;domain&#39; has been deprecated from version 1.94.0. Use &#39;domain_name&#39; instead.
      * 
@@ -60,7 +60,7 @@ public final class DomainArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> domain;
 
     /**
-     * @return Field `domain` has been deprecated from version 1.94.0. Use `domainName` instead.
+     * @return Field `domain` has been deprecated from version 1.94.0. Use `domainName` instead. This parameter conflicts with `domainName`.
      * 
      * @deprecated Field &#39;domain&#39; has been deprecated from version 1.94.0. Use &#39;domain_name&#39; instead.
      * 
@@ -116,7 +116,7 @@ public final class DomainArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server.
+     * Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server. Default Value: `Off`. Valid values: `Off`, `On`.
      * By default, port 80 is used to forward the requests to the origin server. Valid values: `On` and `Off`. Default to `Off`.
      * 
      */
@@ -124,7 +124,7 @@ public final class DomainArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> httpToUserIp;
 
     /**
-     * @return Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server.
+     * @return Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server. Default Value: `Off`. Valid values: `Off`, `On`.
      * By default, port 80 is used to forward the requests to the origin server. Valid values: `On` and `Off`. Default to `Off`.
      * 
      */
@@ -148,14 +148,14 @@ public final class DomainArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: &#34;On&#34; and `Off`. Default to `Off`.
+     * Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: `On` and `Off`. Default to `Off`.
      * 
      */
     @Import(name="httpsRedirect")
     private @Nullable Output<String> httpsRedirect;
 
     /**
-     * @return Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: &#34;On&#34; and `Off`. Default to `Off`.
+     * @return Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: `On` and `Off`. Default to `Off`.
      * 
      */
     public Optional<Output<String>> httpsRedirect() {
@@ -208,18 +208,14 @@ public final class DomainArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The key-value pair that is used to mark the traffic that flows through WAF to the domain. Each item contains two field:
-     * * key: The key of label
-     * * value: The value of label
+     * The key-value pair that is used to mark the traffic that flows through WAF to the domain. Each item contains two field. See `logHeaders` below.
      * 
      */
     @Import(name="logHeaders")
     private @Nullable Output<List<DomainLogHeaderArgs>> logHeaders;
 
     /**
-     * @return The key-value pair that is used to mark the traffic that flows through WAF to the domain. Each item contains two field:
-     * * key: The key of label
-     * * value: The value of label
+     * @return The key-value pair that is used to mark the traffic that flows through WAF to the domain. Each item contains two field. See `logHeaders` below.
      * 
      */
     public Optional<Output<List<DomainLogHeaderArgs>>> logHeaders() {
@@ -227,14 +223,14 @@ public final class DomainArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The read timeout of a WAF exclusive cluster. Unit: seconds.
+     * The read timeout of a WAF exclusive cluster. Unit: seconds. Default Value: `120`.
      * 
      */
     @Import(name="readTime")
     private @Nullable Output<Integer> readTime;
 
     /**
-     * @return The read timeout of a WAF exclusive cluster. Unit: seconds.
+     * @return The read timeout of a WAF exclusive cluster. Unit: seconds. Default Value: `120`.
      * 
      */
     public Optional<Output<Integer>> readTime() {
@@ -272,14 +268,14 @@ public final class DomainArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The timeout period for a WAF exclusive cluster write connection. Unit: seconds.
+     * The timeout period for a WAF exclusive cluster write connection. Unit: seconds. Default Value: `120`.
      * 
      */
     @Import(name="writeTime")
     private @Nullable Output<Integer> writeTime;
 
     /**
-     * @return The timeout period for a WAF exclusive cluster write connection. Unit: seconds.
+     * @return The timeout period for a WAF exclusive cluster write connection. Unit: seconds. Default Value: `120`.
      * 
      */
     public Optional<Output<Integer>> writeTime() {
@@ -348,7 +344,7 @@ public final class DomainArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param connectionTime The connection timeout for WAF exclusive clusters. Unit: seconds.
+         * @param connectionTime The connection timeout for WAF exclusive clusters. Unit: seconds. Default Value: `5`.
          * 
          * @return builder
          * 
@@ -359,7 +355,7 @@ public final class DomainArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param connectionTime The connection timeout for WAF exclusive clusters. Unit: seconds.
+         * @param connectionTime The connection timeout for WAF exclusive clusters. Unit: seconds. Default Value: `5`.
          * 
          * @return builder
          * 
@@ -369,7 +365,7 @@ public final class DomainArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param domain Field `domain` has been deprecated from version 1.94.0. Use `domainName` instead.
+         * @param domain Field `domain` has been deprecated from version 1.94.0. Use `domainName` instead. This parameter conflicts with `domainName`.
          * 
          * @return builder
          * 
@@ -383,7 +379,7 @@ public final class DomainArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param domain Field `domain` has been deprecated from version 1.94.0. Use `domainName` instead.
+         * @param domain Field `domain` has been deprecated from version 1.94.0. Use `domainName` instead. This parameter conflicts with `domainName`.
          * 
          * @return builder
          * 
@@ -479,7 +475,7 @@ public final class DomainArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param httpToUserIp Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server.
+         * @param httpToUserIp Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server. Default Value: `Off`. Valid values: `Off`, `On`.
          * By default, port 80 is used to forward the requests to the origin server. Valid values: `On` and `Off`. Default to `Off`.
          * 
          * @return builder
@@ -491,7 +487,7 @@ public final class DomainArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param httpToUserIp Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server.
+         * @param httpToUserIp Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server. Default Value: `Off`. Valid values: `Off`, `On`.
          * By default, port 80 is used to forward the requests to the origin server. Valid values: `On` and `Off`. Default to `Off`.
          * 
          * @return builder
@@ -533,7 +529,7 @@ public final class DomainArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param httpsRedirect Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: &#34;On&#34; and `Off`. Default to `Off`.
+         * @param httpsRedirect Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: `On` and `Off`. Default to `Off`.
          * 
          * @return builder
          * 
@@ -544,7 +540,7 @@ public final class DomainArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param httpsRedirect Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: &#34;On&#34; and `Off`. Default to `Off`.
+         * @param httpsRedirect Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: `On` and `Off`. Default to `Off`.
          * 
          * @return builder
          * 
@@ -617,9 +613,7 @@ public final class DomainArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param logHeaders The key-value pair that is used to mark the traffic that flows through WAF to the domain. Each item contains two field:
-         * * key: The key of label
-         * * value: The value of label
+         * @param logHeaders The key-value pair that is used to mark the traffic that flows through WAF to the domain. Each item contains two field. See `logHeaders` below.
          * 
          * @return builder
          * 
@@ -630,9 +624,7 @@ public final class DomainArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param logHeaders The key-value pair that is used to mark the traffic that flows through WAF to the domain. Each item contains two field:
-         * * key: The key of label
-         * * value: The value of label
+         * @param logHeaders The key-value pair that is used to mark the traffic that flows through WAF to the domain. Each item contains two field. See `logHeaders` below.
          * 
          * @return builder
          * 
@@ -642,9 +634,7 @@ public final class DomainArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param logHeaders The key-value pair that is used to mark the traffic that flows through WAF to the domain. Each item contains two field:
-         * * key: The key of label
-         * * value: The value of label
+         * @param logHeaders The key-value pair that is used to mark the traffic that flows through WAF to the domain. Each item contains two field. See `logHeaders` below.
          * 
          * @return builder
          * 
@@ -654,7 +644,7 @@ public final class DomainArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param readTime The read timeout of a WAF exclusive cluster. Unit: seconds.
+         * @param readTime The read timeout of a WAF exclusive cluster. Unit: seconds. Default Value: `120`.
          * 
          * @return builder
          * 
@@ -665,7 +655,7 @@ public final class DomainArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param readTime The read timeout of a WAF exclusive cluster. Unit: seconds.
+         * @param readTime The read timeout of a WAF exclusive cluster. Unit: seconds. Default Value: `120`.
          * 
          * @return builder
          * 
@@ -727,7 +717,7 @@ public final class DomainArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param writeTime The timeout period for a WAF exclusive cluster write connection. Unit: seconds.
+         * @param writeTime The timeout period for a WAF exclusive cluster write connection. Unit: seconds. Default Value: `120`.
          * 
          * @return builder
          * 
@@ -738,7 +728,7 @@ public final class DomainArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param writeTime The timeout period for a WAF exclusive cluster write connection. Unit: seconds.
+         * @param writeTime The timeout period for a WAF exclusive cluster write connection. Unit: seconds. Default Value: `120`.
          * 
          * @return builder
          * 

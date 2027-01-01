@@ -110,13 +110,13 @@ export class TrafficQosRule extends pulumi.CustomResource {
     /**
      * The traffic of the QoS rule matches the Destination IPv4 network segment.
      *
-     * > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr * *.
+     * > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr**.
      */
     declare public readonly dstCidr: pulumi.Output<string | undefined>;
     /**
      * The QoS rule traffic matches the Destination IPv6 network segment.
      *
-     * > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr * *.
+     * > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr**.
      */
     declare public readonly dstIpv6Cidr: pulumi.Output<string | undefined>;
     /**
@@ -150,8 +150,8 @@ export class TrafficQosRule extends pulumi.CustomResource {
     /**
      * QoS rule protocol type, value:
      * - `ALL`
-     * - **ICMP(IPv4)**
-     * - **ICMPv6(IPv6)* *
+     * - `ICMP(IPv4)`
+     * - `ICMPv6(IPv6)`
      * - `TCP`
      * - `UDP`
      * - `GRE`
@@ -159,12 +159,12 @@ export class TrafficQosRule extends pulumi.CustomResource {
      * - `Telnet`
      * - `HTTP`
      * - `HTTPS`
-     * - **MS SQL**
+     * - `MS SQL`
      * - `Oracle`
      * - `MySql`
      * - `RDP`
-     * - `PostgreSQL`
      * - `Redis`
+     * - `Postgre SQL`
      */
     declare public readonly protocol: pulumi.Output<string>;
     /**
@@ -181,28 +181,28 @@ export class TrafficQosRule extends pulumi.CustomResource {
     declare public readonly remarkingDscp: pulumi.Output<number>;
     /**
      * The description of the QoS rule.
-     * The length is 0 to 256 characters and cannot start with 'http:// 'or 'https.
+     * The length is 0 to 256 characters and cannot start with `http://` or `https`.
      */
     declare public readonly ruleDescription: pulumi.Output<string | undefined>;
     /**
-     * The ID of the QoS rule.
+     * (String) The ID of the QoS rule.
      */
     declare public /*out*/ readonly ruleId: pulumi.Output<string>;
     /**
      * The name of the QoS rule.
-     * The length is 0 to 128 characters and cannot start with 'http:// 'or 'https.
+     * The length is 0 to 128 characters and cannot start with `http://` or `https`.
      */
     declare public readonly ruleName: pulumi.Output<string | undefined>;
     /**
      * The QoS rule traffic matches the source IPv4 CIDR block.
      *
-     * > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr * *.
+     * > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr**.
      */
     declare public readonly srcCidr: pulumi.Output<string | undefined>;
     /**
      * The QoS rule traffic matches the source IPv6 network segment.
      *
-     * > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr * *.
+     * > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr**.
      */
     declare public readonly srcIpv6Cidr: pulumi.Output<string | undefined>;
     /**
@@ -210,7 +210,7 @@ export class TrafficQosRule extends pulumi.CustomResource {
      */
     declare public readonly srcPortRange: pulumi.Output<string>;
     /**
-     * The status of the QoS rule. Value:
+     * (String) The status of the QoS rule. Value:
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -286,13 +286,13 @@ export interface TrafficQosRuleState {
     /**
      * The traffic of the QoS rule matches the Destination IPv4 network segment.
      *
-     * > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr * *.
+     * > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr**.
      */
     dstCidr?: pulumi.Input<string | undefined>;
     /**
      * The QoS rule traffic matches the Destination IPv6 network segment.
      *
-     * > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr * *.
+     * > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr**.
      */
     dstIpv6Cidr?: pulumi.Input<string | undefined>;
     /**
@@ -326,8 +326,8 @@ export interface TrafficQosRuleState {
     /**
      * QoS rule protocol type, value:
      * - `ALL`
-     * - **ICMP(IPv4)**
-     * - **ICMPv6(IPv6)* *
+     * - `ICMP(IPv4)`
+     * - `ICMPv6(IPv6)`
      * - `TCP`
      * - `UDP`
      * - `GRE`
@@ -335,12 +335,12 @@ export interface TrafficQosRuleState {
      * - `Telnet`
      * - `HTTP`
      * - `HTTPS`
-     * - **MS SQL**
+     * - `MS SQL`
      * - `Oracle`
      * - `MySql`
      * - `RDP`
-     * - `PostgreSQL`
      * - `Redis`
+     * - `Postgre SQL`
      */
     protocol?: pulumi.Input<string | undefined>;
     /**
@@ -357,28 +357,28 @@ export interface TrafficQosRuleState {
     remarkingDscp?: pulumi.Input<number | undefined>;
     /**
      * The description of the QoS rule.
-     * The length is 0 to 256 characters and cannot start with 'http:// 'or 'https.
+     * The length is 0 to 256 characters and cannot start with `http://` or `https`.
      */
     ruleDescription?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the QoS rule.
+     * (String) The ID of the QoS rule.
      */
     ruleId?: pulumi.Input<string | undefined>;
     /**
      * The name of the QoS rule.
-     * The length is 0 to 128 characters and cannot start with 'http:// 'or 'https.
+     * The length is 0 to 128 characters and cannot start with `http://` or `https`.
      */
     ruleName?: pulumi.Input<string | undefined>;
     /**
      * The QoS rule traffic matches the source IPv4 CIDR block.
      *
-     * > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr * *.
+     * > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr**.
      */
     srcCidr?: pulumi.Input<string | undefined>;
     /**
      * The QoS rule traffic matches the source IPv6 network segment.
      *
-     * > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr * *.
+     * > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr**.
      */
     srcIpv6Cidr?: pulumi.Input<string | undefined>;
     /**
@@ -386,7 +386,7 @@ export interface TrafficQosRuleState {
      */
     srcPortRange?: pulumi.Input<string | undefined>;
     /**
-     * The status of the QoS rule. Value:
+     * (String) The status of the QoS rule. Value:
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -398,13 +398,13 @@ export interface TrafficQosRuleArgs {
     /**
      * The traffic of the QoS rule matches the Destination IPv4 network segment.
      *
-     * > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr * *.
+     * > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr**.
      */
     dstCidr?: pulumi.Input<string | undefined>;
     /**
      * The QoS rule traffic matches the Destination IPv6 network segment.
      *
-     * > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr * *.
+     * > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr**.
      */
     dstIpv6Cidr?: pulumi.Input<string | undefined>;
     /**
@@ -438,8 +438,8 @@ export interface TrafficQosRuleArgs {
     /**
      * QoS rule protocol type, value:
      * - `ALL`
-     * - **ICMP(IPv4)**
-     * - **ICMPv6(IPv6)* *
+     * - `ICMP(IPv4)`
+     * - `ICMPv6(IPv6)`
      * - `TCP`
      * - `UDP`
      * - `GRE`
@@ -447,12 +447,12 @@ export interface TrafficQosRuleArgs {
      * - `Telnet`
      * - `HTTP`
      * - `HTTPS`
-     * - **MS SQL**
+     * - `MS SQL`
      * - `Oracle`
      * - `MySql`
      * - `RDP`
-     * - `PostgreSQL`
      * - `Redis`
+     * - `Postgre SQL`
      */
     protocol: pulumi.Input<string>;
     /**
@@ -469,24 +469,24 @@ export interface TrafficQosRuleArgs {
     remarkingDscp?: pulumi.Input<number | undefined>;
     /**
      * The description of the QoS rule.
-     * The length is 0 to 256 characters and cannot start with 'http:// 'or 'https.
+     * The length is 0 to 256 characters and cannot start with `http://` or `https`.
      */
     ruleDescription?: pulumi.Input<string | undefined>;
     /**
      * The name of the QoS rule.
-     * The length is 0 to 128 characters and cannot start with 'http:// 'or 'https.
+     * The length is 0 to 128 characters and cannot start with `http://` or `https`.
      */
     ruleName?: pulumi.Input<string | undefined>;
     /**
      * The QoS rule traffic matches the source IPv4 CIDR block.
      *
-     * > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr * *.
+     * > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr**.
      */
     srcCidr?: pulumi.Input<string | undefined>;
     /**
      * The QoS rule traffic matches the source IPv6 network segment.
      *
-     * > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr * *.
+     * > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr**.
      */
     srcIpv6Cidr?: pulumi.Input<string | undefined>;
     /**

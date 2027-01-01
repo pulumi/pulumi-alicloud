@@ -49,8 +49,6 @@ class WaitingRoomArgs:
         :param pulumi.Input[_builtins.str] session_duration: Session duration in minutes.
         :param pulumi.Input[_builtins.str] site_id: The site ID, which can be obtained by calling the [ListSites](https://help.aliyun.com/document_detail/2850189.html) interface.
         :param pulumi.Input[_builtins.str] status: Waiting room enabled status. Value:
-               - 'on': Enable waiting room
-               - 'off': Disabled waiting room
         :param pulumi.Input[_builtins.str] total_active_users: Total number of active users.
         :param pulumi.Input[_builtins.str] waiting_room_name: The name of the waiting room.
         :param pulumi.Input[_builtins.str] waiting_room_type: Waiting room type, support:
@@ -174,8 +172,6 @@ class WaitingRoomArgs:
     def status(self) -> pulumi.Input[_builtins.str]:
         """
         Waiting room enabled status. Value:
-        - 'on': Enable waiting room
-        - 'off': Disabled waiting room
         """
         return pulumi.get(self, "status")
 
@@ -330,10 +326,8 @@ class _WaitingRoomState:
         :param pulumi.Input[_builtins.str] session_duration: Session duration in minutes.
         :param pulumi.Input[_builtins.str] site_id: The site ID, which can be obtained by calling the [ListSites](https://help.aliyun.com/document_detail/2850189.html) interface.
         :param pulumi.Input[_builtins.str] status: Waiting room enabled status. Value:
-               - 'on': Enable waiting room
-               - 'off': Disabled waiting room
         :param pulumi.Input[_builtins.str] total_active_users: Total number of active users.
-        :param pulumi.Input[_builtins.str] waiting_room_id: The waiting room ID, which can be obtained by calling the [ListWaitingRooms](https://help.aliyun.com/document_detail/2850279.html) API.
+        :param pulumi.Input[_builtins.str] waiting_room_id: (String) The waiting room ID, which can be obtained by calling the [ListWaitingRooms](https://help.aliyun.com/document_detail/2850279.html) API.
         :param pulumi.Input[_builtins.str] waiting_room_name: The name of the waiting room.
         :param pulumi.Input[_builtins.str] waiting_room_type: Waiting room type, support:
         """
@@ -535,8 +529,6 @@ class _WaitingRoomState:
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Waiting room enabled status. Value:
-        - 'on': Enable waiting room
-        - 'off': Disabled waiting room
         """
         return pulumi.get(self, "status")
 
@@ -560,7 +552,7 @@ class _WaitingRoomState:
     @pulumi.getter(name="waitingRoomId")
     def waiting_room_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The waiting room ID, which can be obtained by calling the [ListWaitingRooms](https://help.aliyun.com/document_detail/2850279.html) API.
+        (String) The waiting room ID, which can be obtained by calling the [ListWaitingRooms](https://help.aliyun.com/document_detail/2850279.html) API.
         """
         return pulumi.get(self, "waiting_room_id")
 
@@ -701,8 +693,6 @@ class WaitingRoom(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] session_duration: Session duration in minutes.
         :param pulumi.Input[_builtins.str] site_id: The site ID, which can be obtained by calling the [ListSites](https://help.aliyun.com/document_detail/2850189.html) interface.
         :param pulumi.Input[_builtins.str] status: Waiting room enabled status. Value:
-               - 'on': Enable waiting room
-               - 'off': Disabled waiting room
         :param pulumi.Input[_builtins.str] total_active_users: Total number of active users.
         :param pulumi.Input[_builtins.str] waiting_room_name: The name of the waiting room.
         :param pulumi.Input[_builtins.str] waiting_room_type: Waiting room type, support:
@@ -911,10 +901,8 @@ class WaitingRoom(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] session_duration: Session duration in minutes.
         :param pulumi.Input[_builtins.str] site_id: The site ID, which can be obtained by calling the [ListSites](https://help.aliyun.com/document_detail/2850189.html) interface.
         :param pulumi.Input[_builtins.str] status: Waiting room enabled status. Value:
-               - 'on': Enable waiting room
-               - 'off': Disabled waiting room
         :param pulumi.Input[_builtins.str] total_active_users: Total number of active users.
-        :param pulumi.Input[_builtins.str] waiting_room_id: The waiting room ID, which can be obtained by calling the [ListWaitingRooms](https://help.aliyun.com/document_detail/2850279.html) API.
+        :param pulumi.Input[_builtins.str] waiting_room_id: (String) The waiting room ID, which can be obtained by calling the [ListWaitingRooms](https://help.aliyun.com/document_detail/2850279.html) API.
         :param pulumi.Input[_builtins.str] waiting_room_name: The name of the waiting room.
         :param pulumi.Input[_builtins.str] waiting_room_type: Waiting room type, support:
         """
@@ -1093,8 +1081,6 @@ class WaitingRoom(pulumi.CustomResource):
     def status(self) -> pulumi.Output[_builtins.str]:
         """
         Waiting room enabled status. Value:
-        - 'on': Enable waiting room
-        - 'off': Disabled waiting room
         """
         return pulumi.get(self, "status")
 
@@ -1110,7 +1096,7 @@ class WaitingRoom(pulumi.CustomResource):
     @pulumi.getter(name="waitingRoomId")
     def waiting_room_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The waiting room ID, which can be obtained by calling the [ListWaitingRooms](https://help.aliyun.com/document_detail/2850279.html) API.
+        (String) The waiting room ID, which can be obtained by calling the [ListWaitingRooms](https://help.aliyun.com/document_detail/2850279.html) API.
         """
         return pulumi.get(self, "waiting_room_id")
 

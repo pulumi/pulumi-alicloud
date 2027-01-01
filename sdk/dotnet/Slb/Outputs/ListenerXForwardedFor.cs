@@ -14,9 +14,13 @@ namespace Pulumi.AliCloud.Slb.Outputs
     public sealed class ListenerXForwardedFor
     {
         /// <summary>
-        /// Whether to retrieve the client ip.
+        /// (Bool) Whether to retrieve the client ip.
         /// </summary>
         public readonly bool? RetriveClientIp;
+        /// <summary>
+        /// Specifies whether to use the `X-Forwarded-Client-srcport` header to retrieve the source port of the client. Valid values: `True`, `False`. If omitted, the current value is retained. Set `False` explicitly to disable it. **NOTE:** Only HTTP and HTTPS listeners support this field. It is supported only in China (Hangzhou), China (Shanghai), China (Qingdao), China (Beijing), China (Zhangjiakou), China (Shenzhen), China (Hong Kong), and Singapore. See the [HTTP listener guide](https://help.aliyun.com/zh/slb/classic-load-balancer/user-guide/add-an-http-listener-1) and [HTTPS listener guide](https://help.aliyun.com/zh/slb/classic-load-balancer/user-guide/add-an-https-listener-1). The API parameter is `XForwardedFor_ClientSrcPort`.
+        /// </summary>
+        public readonly bool? RetriveClientSrcPort;
         /// <summary>
         /// Indicates whether the SLB-ID header is used to retrieve the ID of the CLB instance. Default value: `False`. Valid values: `True`, `False`.
         /// </summary>
@@ -26,6 +30,10 @@ namespace Pulumi.AliCloud.Slb.Outputs
         /// </summary>
         public readonly bool? RetriveSlbIp;
         /// <summary>
+        /// Specifies whether to use the `X-Forwarded-Port` header to retrieve the listener port. Valid values: `True`, `False`. If omitted, the current value is retained. Set `False` explicitly to disable it. **NOTE:** Only HTTP and HTTPS listeners support this field. It is supported only in China (Hangzhou), China (Shanghai), China (Qingdao), China (Beijing), China (Zhangjiakou), China (Shenzhen), China (Hong Kong), and Singapore. See the [HTTP listener guide](https://help.aliyun.com/zh/slb/classic-load-balancer/user-guide/add-an-http-listener-1) and [HTTPS listener guide](https://help.aliyun.com/zh/slb/classic-load-balancer/user-guide/add-an-https-listener-1). The API parameter is `XForwardedFor_SLBPORT`.
+        /// </summary>
+        public readonly bool? RetriveSlbPort;
+        /// <summary>
         /// Specifies whether to use the X-Forwarded-Proto header to retrieve the listener protocol. Default value: `False`. Valid values: `True`, `False`.
         /// </summary>
         public readonly bool? RetriveSlbProto;
@@ -34,15 +42,21 @@ namespace Pulumi.AliCloud.Slb.Outputs
         private ListenerXForwardedFor(
             bool? retriveClientIp,
 
+            bool? retriveClientSrcPort,
+
             bool? retriveSlbId,
 
             bool? retriveSlbIp,
 
+            bool? retriveSlbPort,
+
             bool? retriveSlbProto)
         {
             RetriveClientIp = retriveClientIp;
+            RetriveClientSrcPort = retriveClientSrcPort;
             RetriveSlbId = retriveSlbId;
             RetriveSlbIp = retriveSlbIp;
+            RetriveSlbPort = retriveSlbPort;
             RetriveSlbProto = retriveSlbProto;
         }
     }

@@ -13,17 +13,17 @@ import java.util.Objects;
 @CustomType
 public final class GetExecutionsExecution {
     /**
-     * @return The category of template. Valid: `AlarmTrigger`, `EventTrigger`, `Other` and `TimerTrigger`.
+     * @return The category of template. Valid: `AlarmTrigger`, `EventTrigger`, `Other` and `TimerTrigger`. Valid values: `AlarmTrigger`, `EventTrigger`, `Other`, `TimerTrigger`.
      * 
      */
     private String category;
     /**
-     * @return The counters of OOS Execution.
+     * @return (String) The counters of OOS Execution.
      * 
      */
     private String counters;
     /**
-     * @return The time when the execution was created.
+     * @return (String) The time when the execution was created.
      * 
      */
     private String createDate;
@@ -38,32 +38,32 @@ public final class GetExecutionsExecution {
      */
     private String executedBy;
     /**
-     * @return ID of the OOS Executions.
+     * @return (String) ID of the OOS Executions.
      * 
      */
     private String executionId;
     /**
-     * @return ID of the OOS Executions.
+     * @return (String) ID of the OOS Executions.
      * 
      */
     private String id;
     /**
-     * @return Whether to include subtasks.
+     * @return (Bool) Whether to include subtasks.
      * 
      */
     private Boolean isParent;
     /**
-     * @return The mode of OOS Execution. Valid: `Automatic`, `Debug`.
+     * @return The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default Value: `Automatic`. Valid values: `Automatic`, `Debug`.
      * 
      */
     private String mode;
     /**
-     * @return The outputs of OOS Executions.
+     * @return (String) The outputs of OOS Executions.
      * 
      */
     private String outputs;
     /**
-     * @return The parameters required by the template.
+     * @return (String) The parameters required by the template.
      * 
      */
     private String parameters;
@@ -78,22 +78,22 @@ public final class GetExecutionsExecution {
      */
     private String ramRole;
     /**
-     * @return The time when the template was started.
+     * @return (String) The time when the template was started.
      * 
      */
     private String startDate;
     /**
-     * @return The Status of OOS Execution. Valid: `Cancelled`, `Failed`, `Queued`, `Running`, `Started`, `Success`, `Waiting`.
+     * @return The Status of OOS Execution. Valid: `Cancelled`, `Failed`, `Queued`, `Running`, `Started`, `Success`, `Waiting`. Valid values: `Cancelled`, `Failed`, `Queued`, `Running`, `Started`, `Success`, `Waiting`.
      * 
      */
     private String status;
     /**
-     * @return The message of status.
+     * @return (String) The message of status.
      * 
      */
     private String statusMessage;
     /**
-     * @return The reason of status.
+     * @return (String) The reason of status.
      * 
      */
     private String statusReason;
@@ -103,7 +103,7 @@ public final class GetExecutionsExecution {
      */
     private Map<String,String> tags;
     /**
-     * @return The id of execution template.
+     * @return (String) The id of execution template.
      * 
      */
     private String templateId;
@@ -113,33 +113,33 @@ public final class GetExecutionsExecution {
      */
     private String templateName;
     /**
-     * @return The version of execution template.
+     * @return (String) The version of execution template.
      * 
      */
     private String templateVersion;
     /**
-     * @return The time when the template was updated.
+     * @return (String) The time when the template was updated.
      * 
      */
     private String updateDate;
 
     private GetExecutionsExecution() {}
     /**
-     * @return The category of template. Valid: `AlarmTrigger`, `EventTrigger`, `Other` and `TimerTrigger`.
+     * @return The category of template. Valid: `AlarmTrigger`, `EventTrigger`, `Other` and `TimerTrigger`. Valid values: `AlarmTrigger`, `EventTrigger`, `Other`, `TimerTrigger`.
      * 
      */
     public String category() {
         return this.category;
     }
     /**
-     * @return The counters of OOS Execution.
+     * @return (String) The counters of OOS Execution.
      * 
      */
     public String counters() {
         return this.counters;
     }
     /**
-     * @return The time when the execution was created.
+     * @return (String) The time when the execution was created.
      * 
      */
     public String createDate() {
@@ -160,42 +160,42 @@ public final class GetExecutionsExecution {
         return this.executedBy;
     }
     /**
-     * @return ID of the OOS Executions.
+     * @return (String) ID of the OOS Executions.
      * 
      */
     public String executionId() {
         return this.executionId;
     }
     /**
-     * @return ID of the OOS Executions.
+     * @return (String) ID of the OOS Executions.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Whether to include subtasks.
+     * @return (Bool) Whether to include subtasks.
      * 
      */
     public Boolean isParent() {
         return this.isParent;
     }
     /**
-     * @return The mode of OOS Execution. Valid: `Automatic`, `Debug`.
+     * @return The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default Value: `Automatic`. Valid values: `Automatic`, `Debug`.
      * 
      */
     public String mode() {
         return this.mode;
     }
     /**
-     * @return The outputs of OOS Executions.
+     * @return (String) The outputs of OOS Executions.
      * 
      */
     public String outputs() {
         return this.outputs;
     }
     /**
-     * @return The parameters required by the template.
+     * @return (String) The parameters required by the template.
      * 
      */
     public String parameters() {
@@ -216,28 +216,28 @@ public final class GetExecutionsExecution {
         return this.ramRole;
     }
     /**
-     * @return The time when the template was started.
+     * @return (String) The time when the template was started.
      * 
      */
     public String startDate() {
         return this.startDate;
     }
     /**
-     * @return The Status of OOS Execution. Valid: `Cancelled`, `Failed`, `Queued`, `Running`, `Started`, `Success`, `Waiting`.
+     * @return The Status of OOS Execution. Valid: `Cancelled`, `Failed`, `Queued`, `Running`, `Started`, `Success`, `Waiting`. Valid values: `Cancelled`, `Failed`, `Queued`, `Running`, `Started`, `Success`, `Waiting`.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The message of status.
+     * @return (String) The message of status.
      * 
      */
     public String statusMessage() {
         return this.statusMessage;
     }
     /**
-     * @return The reason of status.
+     * @return (String) The reason of status.
      * 
      */
     public String statusReason() {
@@ -251,7 +251,7 @@ public final class GetExecutionsExecution {
         return this.tags;
     }
     /**
-     * @return The id of execution template.
+     * @return (String) The id of execution template.
      * 
      */
     public String templateId() {
@@ -265,14 +265,14 @@ public final class GetExecutionsExecution {
         return this.templateName;
     }
     /**
-     * @return The version of execution template.
+     * @return (String) The version of execution template.
      * 
      */
     public String templateVersion() {
         return this.templateVersion;
     }
     /**
-     * @return The time when the template was updated.
+     * @return (String) The time when the template was updated.
      * 
      */
     public String updateDate() {

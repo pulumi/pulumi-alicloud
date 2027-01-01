@@ -14,39 +14,39 @@ namespace Pulumi.AliCloud.Cen.Outputs
     public sealed class GetTransitRouterPeerAttachmentsAttachmentResult
     {
         /// <summary>
-        /// Auto publish route enabled.
+        /// (Bool) Auto publish route enabled.
         /// </summary>
         public readonly bool AutoPublishRouteEnabled;
         /// <summary>
-        /// The bandwidth of the bandwidth package.
+        /// (Int) The bandwidth of the bandwidth package.
         /// </summary>
         public readonly int Bandwidth;
         /// <summary>
-        /// ID of the CEN bandwidth package.
+        /// (String) ID of the CEN bandwidth package.
         /// </summary>
         public readonly string CenBandwidthPackageId;
         /// <summary>
-        /// ID of the geographic.
+        /// (String) ID of the geographic.
         /// </summary>
         public readonly string GeographicSpanId;
         /// <summary>
-        /// The ID of CEN Transit Router peer attachments.
+        /// (String) The ID of CEN Transit Router peer attachments.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// ID of the peer transit router.
+        /// (String) ID of the peer transit router.
         /// </summary>
         public readonly string PeerTransitRouterId;
         /// <summary>
-        /// Owner ID of the peer transit router.
+        /// (String) Owner ID of the peer transit router.
         /// </summary>
         public readonly string PeerTransitRouterOwnerId;
         /// <summary>
-        /// Region ID of the peer transit router.
+        /// (String) Region ID of the peer transit router.
         /// </summary>
         public readonly string PeerTransitRouterRegionId;
         /// <summary>
-        /// Type of the resource.
+        /// (String) Type of the resource.
         /// </summary>
         public readonly string ResourceType;
         /// <summary>
@@ -54,7 +54,7 @@ namespace Pulumi.AliCloud.Cen.Outputs
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The description of CEN Transit Router peer attachments.
+        /// (String) The description of CEN Transit Router peer attachments.
         /// </summary>
         public readonly string TransitRouterAttachmentDescription;
         /// <summary>
@@ -62,7 +62,7 @@ namespace Pulumi.AliCloud.Cen.Outputs
         /// </summary>
         public readonly string TransitRouterAttachmentId;
         /// <summary>
-        /// Name of the transit router attachment.
+        /// (String) Name of the transit router attachment.
         /// </summary>
         public readonly string TransitRouterAttachmentName;
         /// <summary>

@@ -85,9 +85,7 @@ export class ClientUserDefineRule extends pulumi.CustomResource {
     }
 
     /**
-     * The operation type. Value:
-     * - **0**: plus White
-     * - **1**: Plus Black.
+     * The operation type. Supported values:
      */
     declare public readonly actionType: pulumi.Output<number>;
     /**
@@ -99,7 +97,7 @@ export class ClientUserDefineRule extends pulumi.CustomResource {
      */
     declare public readonly cmdline: pulumi.Output<string | undefined>;
     /**
-     * The creation time of the resource.
+     * (Int) The creation time of the resource.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<number>;
     /**
@@ -128,9 +126,6 @@ export class ClientUserDefineRule extends pulumi.CustomResource {
     declare public readonly parentProcPath: pulumi.Output<string | undefined>;
     /**
      * The operating system type. Value:
-     * - **windows**:widows
-     * - **linux**:linux
-     * - **all**: all.
      */
     declare public readonly platform: pulumi.Output<string>;
     /**
@@ -150,14 +145,7 @@ export class ClientUserDefineRule extends pulumi.CustomResource {
      */
     declare public readonly registryKey: pulumi.Output<string | undefined>;
     /**
-     * The rule type. Value:
-     * - **1**: Process hash
-     * - **2**: command line
-     * - **3**: Process network
-     * - **4**: File reading and writing
-     * - **5**: Operate the registry
-     * - **6**: Load Dynamic Link Library
-     * - **7**: File Rename.
+     * The rule type. Supported values:
      */
     declare public readonly type: pulumi.Output<number>;
 
@@ -231,9 +219,7 @@ export class ClientUserDefineRule extends pulumi.CustomResource {
  */
 export interface ClientUserDefineRuleState {
     /**
-     * The operation type. Value:
-     * - **0**: plus White
-     * - **1**: Plus Black.
+     * The operation type. Supported values:
      */
     actionType?: pulumi.Input<number | undefined>;
     /**
@@ -245,7 +231,7 @@ export interface ClientUserDefineRuleState {
      */
     cmdline?: pulumi.Input<string | undefined>;
     /**
-     * The creation time of the resource.
+     * (Int) The creation time of the resource.
      */
     createTime?: pulumi.Input<number | undefined>;
     /**
@@ -274,9 +260,6 @@ export interface ClientUserDefineRuleState {
     parentProcPath?: pulumi.Input<string | undefined>;
     /**
      * The operating system type. Value:
-     * - **windows**:widows
-     * - **linux**:linux
-     * - **all**: all.
      */
     platform?: pulumi.Input<string | undefined>;
     /**
@@ -296,14 +279,7 @@ export interface ClientUserDefineRuleState {
      */
     registryKey?: pulumi.Input<string | undefined>;
     /**
-     * The rule type. Value:
-     * - **1**: Process hash
-     * - **2**: command line
-     * - **3**: Process network
-     * - **4**: File reading and writing
-     * - **5**: Operate the registry
-     * - **6**: Load Dynamic Link Library
-     * - **7**: File Rename.
+     * The rule type. Supported values:
      */
     type?: pulumi.Input<number | undefined>;
 }
@@ -313,9 +289,7 @@ export interface ClientUserDefineRuleState {
  */
 export interface ClientUserDefineRuleArgs {
     /**
-     * The operation type. Value:
-     * - **0**: plus White
-     * - **1**: Plus Black.
+     * The operation type. Supported values:
      */
     actionType: pulumi.Input<number>;
     /**
@@ -352,9 +326,6 @@ export interface ClientUserDefineRuleArgs {
     parentProcPath?: pulumi.Input<string | undefined>;
     /**
      * The operating system type. Value:
-     * - **windows**:widows
-     * - **linux**:linux
-     * - **all**: all.
      */
     platform: pulumi.Input<string>;
     /**
@@ -374,14 +345,7 @@ export interface ClientUserDefineRuleArgs {
      */
     registryKey?: pulumi.Input<string | undefined>;
     /**
-     * The rule type. Value:
-     * - **1**: Process hash
-     * - **2**: command line
-     * - **3**: Process network
-     * - **4**: File reading and writing
-     * - **5**: Operate the registry
-     * - **6**: Load Dynamic Link Library
-     * - **7**: File Rename.
+     * The rule type. Supported values:
      */
     type: pulumi.Input<number>;
 }

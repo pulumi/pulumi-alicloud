@@ -197,7 +197,7 @@ class DiAlarmRuleNotificationSettingsNotificationChannelArgs:
 class DiAlarmRuleNotificationSettingsNotificationReceiverArgsDict(TypedDict):
     receiver_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The type of the receiver. Valid values: AliyunUid/DingToken/FeishuToken/WebHookUrl.
+    The type of the receiver. Valid values: `AliyunUid`/`DingToken`/`FeishuToken`/`WebHookUrl`.
     """
     receiver_values: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
@@ -210,7 +210,7 @@ class DiAlarmRuleNotificationSettingsNotificationReceiverArgs:
                  receiver_type: pulumi.Input[Optional[_builtins.str]] = None,
                  receiver_values: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
-        :param pulumi.Input[_builtins.str] receiver_type: The type of the receiver. Valid values: AliyunUid/DingToken/FeishuToken/WebHookUrl.
+        :param pulumi.Input[_builtins.str] receiver_type: The type of the receiver. Valid values: `AliyunUid`/`DingToken`/`FeishuToken`/`WebHookUrl`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] receiver_values: Receiver Value List
         """
         if receiver_type is not None:
@@ -222,7 +222,7 @@ class DiAlarmRuleNotificationSettingsNotificationReceiverArgs:
     @pulumi.getter(name="receiverType")
     def receiver_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the receiver. Valid values: AliyunUid/DingToken/FeishuToken/WebHookUrl.
+        The type of the receiver. Valid values: `AliyunUid`/`DingToken`/`FeishuToken`/`WebHookUrl`.
         """
         return pulumi.get(self, "receiver_type")
 
@@ -1155,11 +1155,11 @@ class DiJobTableMappingSourceObjectSelectionRuleArgsDict(TypedDict):
     action: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     expression: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Expression, such as mysql_table_1
+    Expression, such as `mysql_table_1`
     """
     expression_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Expression type, value range: Exact/Regex
+    Expression type. Valid values: `Exact`.
     """
     object_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -1178,8 +1178,8 @@ class DiJobTableMappingSourceObjectSelectionRuleArgs:
                  expression_type: pulumi.Input[Optional[_builtins.str]] = None,
                  object_type: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] expression: Expression, such as mysql_table_1
-        :param pulumi.Input[_builtins.str] expression_type: Expression type, value range: Exact/Regex
+        :param pulumi.Input[_builtins.str] expression: Expression, such as `mysql_table_1`
+        :param pulumi.Input[_builtins.str] expression_type: Expression type. Valid values: `Exact`.
         :param pulumi.Input[_builtins.str] object_type: Object type, optional enumeration value:
                
                Table (Table)
@@ -1208,7 +1208,7 @@ class DiJobTableMappingSourceObjectSelectionRuleArgs:
     @pulumi.getter
     def expression(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Expression, such as mysql_table_1
+        Expression, such as `mysql_table_1`
         """
         return pulumi.get(self, "expression")
 
@@ -1220,7 +1220,7 @@ class DiJobTableMappingSourceObjectSelectionRuleArgs:
     @pulumi.getter(name="expressionType")
     def expression_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Expression type, value range: Exact/Regex
+        Expression type. Valid values: `Exact`.
         """
         return pulumi.get(self, "expression_type")
 
@@ -1500,11 +1500,11 @@ class ProjectMemberRoleArgsDict(TypedDict):
     """
     name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    project role name
+    (String) project role name
     """
     type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    project role type
+    (String) project role type
     """
 
 @pulumi.input_type
@@ -1515,8 +1515,8 @@ class ProjectMemberRoleArgs:
                  type: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] code: Project Role Code.
-        :param pulumi.Input[_builtins.str] name: project role name
-        :param pulumi.Input[_builtins.str] type: project role type
+        :param pulumi.Input[_builtins.str] name: (String) project role name
+        :param pulumi.Input[_builtins.str] type: (String) project role type
         """
         if code is not None:
             pulumi.set(__self__, "code", code)
@@ -1541,7 +1541,7 @@ class ProjectMemberRoleArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        project role name
+        (String) project role name
         """
         return pulumi.get(self, "name")
 
@@ -1553,7 +1553,7 @@ class ProjectMemberRoleArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        project role type
+        (String) project role type
         """
         return pulumi.get(self, "type")
 

@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.VideoSurveillance.Outputs
     public sealed class GetSystemGroupsGroupStatResult
     {
         /// <summary>
-        /// The total number of devices in the group.
+        /// (String) The total number of devices in the group.
         /// </summary>
         public readonly string DeviceNum;
         /// <summary>
-        /// The total number of smart devices in the group.
+        /// (String) The total number of smart devices in the group.
         /// </summary>
         public readonly string IedNum;
         /// <summary>
-        /// The total number of cameras in the group.
+        /// (String) The total number of cameras in the group.
         /// </summary>
         public readonly string IpcNum;
         /// <summary>
-        /// The total number of platforms in the group.
+        /// (String) The total number of platforms in the group.
         /// </summary>
         public readonly string PlatformNum;
 

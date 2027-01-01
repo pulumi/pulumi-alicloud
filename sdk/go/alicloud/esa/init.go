@@ -41,6 +41,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &EdgeContainerApp{}
 	case "alicloud:esa/edgeContainerAppRecord:EdgeContainerAppRecord":
 		r = &EdgeContainerAppRecord{}
+	case "alicloud:esa/errorPagesRedirectRule:ErrorPagesRedirectRule":
+		r = &ErrorPagesRedirectRule{}
 	case "alicloud:esa/httpIncomingRequestHeaderModificationRule:HttpIncomingRequestHeaderModificationRule":
 		r = &HttpIncomingRequestHeaderModificationRule{}
 	case "alicloud:esa/httpIncomingResponseHeaderModificationRule:HttpIncomingResponseHeaderModificationRule":
@@ -103,6 +105,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &Site{}
 	case "alicloud:esa/siteDeliveryTask:SiteDeliveryTask":
 		r = &SiteDeliveryTask{}
+	case "alicloud:esa/siteEnvironment:SiteEnvironment":
+		r = &SiteEnvironment{}
 	case "alicloud:esa/siteOriginClientCertificate:SiteOriginClientCertificate":
 		r = &SiteOriginClientCertificate{}
 	case "alicloud:esa/transportLayerApplication:TransportLayerApplication":
@@ -184,6 +188,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"alicloud",
 		"esa/edgeContainerAppRecord",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"esa/errorPagesRedirectRule",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
@@ -339,6 +348,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"alicloud",
 		"esa/siteDeliveryTask",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"esa/siteEnvironment",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

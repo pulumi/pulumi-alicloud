@@ -17,14 +17,14 @@ public final class GetInstanceClassesArgs extends com.pulumi.resources.InvokeArg
     public static final GetInstanceClassesArgs Empty = new GetInstanceClassesArgs();
 
     /**
-     * DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`, `serverlessBasic`, `serverlessStandard`, `serverlessHa`, `cluster`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm).
+     * DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`, `serverlessBasic`, `serverlessStandard`, `serverlessHa`, `cluster`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm). Valid values: `Basic`, `HighAvailability`, `AlwaysOn`, `Finance`, `serverlessBasic`, `serverlessStandard`, `serverlessHa`, `cluster`.
      * 
      */
     @Import(name="category")
     private @Nullable Output<String> category;
 
     /**
-     * @return DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`, `serverlessBasic`, `serverlessStandard`, `serverlessHa`, `cluster`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm).
+     * @return DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`, `serverlessBasic`, `serverlessStandard`, `serverlessHa`, `cluster`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm). Valid values: `Basic`, `HighAvailability`, `AlwaysOn`, `Finance`, `serverlessBasic`, `serverlessStandard`, `serverlessHa`, `cluster`.
      * 
      */
     public Optional<Output<String>> category() {
@@ -33,18 +33,6 @@ public final class GetInstanceClassesArgs extends com.pulumi.resources.InvokeArg
 
     /**
      * The commodity code of the instance. Valid values:
-     * * **bards**: The instance is a pay-as-you-go primary instance. This value is available on the China site (aliyun.com).
-     * * **rds**: The instance is a subscription primary instance. This value is available on the China site (aliyun.com).
-     * * **rords**: The instance is a pay-as-you-go read-only instance. This value is available on the China site (aliyun.com).
-     * * **rds_rordspre_public_cn**: The instance is a subscription read-only instance. This value is available on the China site (aliyun.com).
-     * * **bards_intl**: The instance is a pay-as-you-go primary instance. This value is available on the International site (alibabacloud.com).
-     * * **rds_intl**: The instance is a subscription primary instance. This value is available on the International site (alibabacloud.com).
-     * * **rords_intl**: The instance is a pay-as-you-go read-only instance. This value is available on the International site (alibabacloud.com).
-     * * **rds_rordspre_public_intl**: The instance is a subscription read-only instance. This value is available on the International site (alibabacloud.com).
-     * * **rds_serverless_public_cn**: The instance is a subscription serverless instance. This value is available on the China site (aliyun.com).
-     * * **rds_serverless_public_intl**: The instance is a subscription serverless instance. This value is available on the International site (alibabacloud.com).
-     * 
-     * &gt; **NOTE**: The field `dbInstanceId` will be ignored when `commodityCode` is not a read-only type.
      * 
      */
     @Import(name="commodityCode")
@@ -52,18 +40,6 @@ public final class GetInstanceClassesArgs extends com.pulumi.resources.InvokeArg
 
     /**
      * @return The commodity code of the instance. Valid values:
-     * * **bards**: The instance is a pay-as-you-go primary instance. This value is available on the China site (aliyun.com).
-     * * **rds**: The instance is a subscription primary instance. This value is available on the China site (aliyun.com).
-     * * **rords**: The instance is a pay-as-you-go read-only instance. This value is available on the China site (aliyun.com).
-     * * **rds_rordspre_public_cn**: The instance is a subscription read-only instance. This value is available on the China site (aliyun.com).
-     * * **bards_intl**: The instance is a pay-as-you-go primary instance. This value is available on the International site (alibabacloud.com).
-     * * **rds_intl**: The instance is a subscription primary instance. This value is available on the International site (alibabacloud.com).
-     * * **rords_intl**: The instance is a pay-as-you-go read-only instance. This value is available on the International site (alibabacloud.com).
-     * * **rds_rordspre_public_intl**: The instance is a subscription read-only instance. This value is available on the International site (alibabacloud.com).
-     * * **rds_serverless_public_cn**: The instance is a subscription serverless instance. This value is available on the China site (aliyun.com).
-     * * **rds_serverless_public_intl**: The instance is a subscription serverless instance. This value is available on the International site (alibabacloud.com).
-     * 
-     * &gt; **NOTE**: The field `dbInstanceId` will be ignored when `commodityCode` is not a read-only type.
      * 
      */
     public Optional<Output<String>> commodityCode() {
@@ -88,7 +64,7 @@ public final class GetInstanceClassesArgs extends com.pulumi.resources.InvokeArg
     /**
      * The ID of the instance.
      * 
-     * &gt; **NOTE**: The field `dbInstanceId` will be ignored when `commodityCode` is not a read-only type.
+     * &gt; **NOTE:** The field `dbInstanceId` will be ignored when `commodityCode` is not a read-only type.
      * 
      */
     @Import(name="dbInstanceId")
@@ -97,7 +73,7 @@ public final class GetInstanceClassesArgs extends com.pulumi.resources.InvokeArg
     /**
      * @return The ID of the instance.
      * 
-     * &gt; **NOTE**: The field `dbInstanceId` will be ignored when `commodityCode` is not a read-only type.
+     * &gt; **NOTE:** The field `dbInstanceId` will be ignored when `commodityCode` is not a read-only type.
      * 
      */
     public Optional<Output<String>> dbInstanceId() {
@@ -105,14 +81,14 @@ public final class GetInstanceClassesArgs extends com.pulumi.resources.InvokeArg
     }
 
     /**
-     * The DB instance storage space required by the user. Valid values: &#34;cloudSsd&#34;, &#34;localSsd&#34;, &#34;cloudEssd&#34;, &#34;cloudEssd2&#34;, &#34;cloudEssd3&#34;, &#34;generalEssd&#34;.
+     * The DB instance storage space required by the user. Valid values: `cloudSsd`, `localSsd`, `cloudEssd`, `cloudEssd2`, `cloudEssd3`, `generalEssd`.
      * 
      */
     @Import(name="dbInstanceStorageType")
     private @Nullable Output<String> dbInstanceStorageType;
 
     /**
-     * @return The DB instance storage space required by the user. Valid values: &#34;cloudSsd&#34;, &#34;localSsd&#34;, &#34;cloudEssd&#34;, &#34;cloudEssd2&#34;, &#34;cloudEssd3&#34;, &#34;generalEssd&#34;.
+     * @return The DB instance storage space required by the user. Valid values: `cloudSsd`, `localSsd`, `cloudEssd`, `cloudEssd2`, `cloudEssd3`, `generalEssd`.
      * 
      */
     public Optional<Output<String>> dbInstanceStorageType() {
@@ -120,14 +96,14 @@ public final class GetInstanceClassesArgs extends com.pulumi.resources.InvokeArg
     }
 
     /**
-     * Database type. Valid values:&#34;MySQL&#34;, &#34;SQLServer&#34;, &#34;PostgreSQL&#34;, &#34;MariaDB&#34;. If not set, it will match all of engines.
+     * Database type. Valid values: `MariaDB`, `MySQL`, `PPAS`, `PostgreSQL`, `SQLServer`. If not set, it will match all of engines.
      * 
      */
     @Import(name="engine")
     private @Nullable Output<String> engine;
 
     /**
-     * @return Database type. Valid values:&#34;MySQL&#34;, &#34;SQLServer&#34;, &#34;PostgreSQL&#34;, &#34;MariaDB&#34;. If not set, it will match all of engines.
+     * @return Database type. Valid values: `MariaDB`, `MySQL`, `PPAS`, `PostgreSQL`, `SQLServer`. If not set, it will match all of engines.
      * 
      */
     public Optional<Output<String>> engine() {
@@ -195,14 +171,14 @@ public final class GetInstanceClassesArgs extends com.pulumi.resources.InvokeArg
     }
 
     /**
-     * Sort the results by specified fields. The supported value is&#39; Price &#39;. Modifying this field will trigger resource reconstruction.
+     * Sort the results by specified fields. The supported value is `Price`. Modifying this field will trigger resource reconstruction. Valid values: `Price`.
      * 
      */
     @Import(name="sortedBy")
     private @Nullable Output<String> sortedBy;
 
     /**
-     * @return Sort the results by specified fields. The supported value is&#39; Price &#39;. Modifying this field will trigger resource reconstruction.
+     * @return Sort the results by specified fields. The supported value is `Price`. Modifying this field will trigger resource reconstruction. Valid values: `Price`.
      * 
      */
     public Optional<Output<String>> sortedBy() {
@@ -210,14 +186,14 @@ public final class GetInstanceClassesArgs extends com.pulumi.resources.InvokeArg
     }
 
     /**
-     * It has been deprecated from version 1.134.0+ and using `dbInstanceStorageType` instead.
+     * It has been deprecated from version 1.134.0+ and using `dbInstanceStorageType` instead. Valid values: `cloudSsd`, `localSsd`, `cloudEssd`, `cloudEssd2`, `cloudEssd3`, `generalEssd`.
      * 
      */
     @Import(name="storageType")
     private @Nullable Output<String> storageType;
 
     /**
-     * @return It has been deprecated from version 1.134.0+ and using `dbInstanceStorageType` instead.
+     * @return It has been deprecated from version 1.134.0+ and using `dbInstanceStorageType` instead. Valid values: `cloudSsd`, `localSsd`, `cloudEssd`, `cloudEssd2`, `cloudEssd3`, `generalEssd`.
      * 
      */
     public Optional<Output<String>> storageType() {
@@ -276,7 +252,7 @@ public final class GetInstanceClassesArgs extends com.pulumi.resources.InvokeArg
         }
 
         /**
-         * @param category DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`, `serverlessBasic`, `serverlessStandard`, `serverlessHa`, `cluster`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm).
+         * @param category DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`, `serverlessBasic`, `serverlessStandard`, `serverlessHa`, `cluster`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm). Valid values: `Basic`, `HighAvailability`, `AlwaysOn`, `Finance`, `serverlessBasic`, `serverlessStandard`, `serverlessHa`, `cluster`.
          * 
          * @return builder
          * 
@@ -287,7 +263,7 @@ public final class GetInstanceClassesArgs extends com.pulumi.resources.InvokeArg
         }
 
         /**
-         * @param category DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`, `serverlessBasic`, `serverlessStandard`, `serverlessHa`, `cluster`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm).
+         * @param category DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`, `serverlessBasic`, `serverlessStandard`, `serverlessHa`, `cluster`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm). Valid values: `Basic`, `HighAvailability`, `AlwaysOn`, `Finance`, `serverlessBasic`, `serverlessStandard`, `serverlessHa`, `cluster`.
          * 
          * @return builder
          * 
@@ -298,18 +274,6 @@ public final class GetInstanceClassesArgs extends com.pulumi.resources.InvokeArg
 
         /**
          * @param commodityCode The commodity code of the instance. Valid values:
-         * * **bards**: The instance is a pay-as-you-go primary instance. This value is available on the China site (aliyun.com).
-         * * **rds**: The instance is a subscription primary instance. This value is available on the China site (aliyun.com).
-         * * **rords**: The instance is a pay-as-you-go read-only instance. This value is available on the China site (aliyun.com).
-         * * **rds_rordspre_public_cn**: The instance is a subscription read-only instance. This value is available on the China site (aliyun.com).
-         * * **bards_intl**: The instance is a pay-as-you-go primary instance. This value is available on the International site (alibabacloud.com).
-         * * **rds_intl**: The instance is a subscription primary instance. This value is available on the International site (alibabacloud.com).
-         * * **rords_intl**: The instance is a pay-as-you-go read-only instance. This value is available on the International site (alibabacloud.com).
-         * * **rds_rordspre_public_intl**: The instance is a subscription read-only instance. This value is available on the International site (alibabacloud.com).
-         * * **rds_serverless_public_cn**: The instance is a subscription serverless instance. This value is available on the China site (aliyun.com).
-         * * **rds_serverless_public_intl**: The instance is a subscription serverless instance. This value is available on the International site (alibabacloud.com).
-         * 
-         * &gt; **NOTE**: The field `dbInstanceId` will be ignored when `commodityCode` is not a read-only type.
          * 
          * @return builder
          * 
@@ -321,18 +285,6 @@ public final class GetInstanceClassesArgs extends com.pulumi.resources.InvokeArg
 
         /**
          * @param commodityCode The commodity code of the instance. Valid values:
-         * * **bards**: The instance is a pay-as-you-go primary instance. This value is available on the China site (aliyun.com).
-         * * **rds**: The instance is a subscription primary instance. This value is available on the China site (aliyun.com).
-         * * **rords**: The instance is a pay-as-you-go read-only instance. This value is available on the China site (aliyun.com).
-         * * **rds_rordspre_public_cn**: The instance is a subscription read-only instance. This value is available on the China site (aliyun.com).
-         * * **bards_intl**: The instance is a pay-as-you-go primary instance. This value is available on the International site (alibabacloud.com).
-         * * **rds_intl**: The instance is a subscription primary instance. This value is available on the International site (alibabacloud.com).
-         * * **rords_intl**: The instance is a pay-as-you-go read-only instance. This value is available on the International site (alibabacloud.com).
-         * * **rds_rordspre_public_intl**: The instance is a subscription read-only instance. This value is available on the International site (alibabacloud.com).
-         * * **rds_serverless_public_cn**: The instance is a subscription serverless instance. This value is available on the China site (aliyun.com).
-         * * **rds_serverless_public_intl**: The instance is a subscription serverless instance. This value is available on the International site (alibabacloud.com).
-         * 
-         * &gt; **NOTE**: The field `dbInstanceId` will be ignored when `commodityCode` is not a read-only type.
          * 
          * @return builder
          * 
@@ -365,7 +317,7 @@ public final class GetInstanceClassesArgs extends com.pulumi.resources.InvokeArg
         /**
          * @param dbInstanceId The ID of the instance.
          * 
-         * &gt; **NOTE**: The field `dbInstanceId` will be ignored when `commodityCode` is not a read-only type.
+         * &gt; **NOTE:** The field `dbInstanceId` will be ignored when `commodityCode` is not a read-only type.
          * 
          * @return builder
          * 
@@ -378,7 +330,7 @@ public final class GetInstanceClassesArgs extends com.pulumi.resources.InvokeArg
         /**
          * @param dbInstanceId The ID of the instance.
          * 
-         * &gt; **NOTE**: The field `dbInstanceId` will be ignored when `commodityCode` is not a read-only type.
+         * &gt; **NOTE:** The field `dbInstanceId` will be ignored when `commodityCode` is not a read-only type.
          * 
          * @return builder
          * 
@@ -388,7 +340,7 @@ public final class GetInstanceClassesArgs extends com.pulumi.resources.InvokeArg
         }
 
         /**
-         * @param dbInstanceStorageType The DB instance storage space required by the user. Valid values: &#34;cloudSsd&#34;, &#34;localSsd&#34;, &#34;cloudEssd&#34;, &#34;cloudEssd2&#34;, &#34;cloudEssd3&#34;, &#34;generalEssd&#34;.
+         * @param dbInstanceStorageType The DB instance storage space required by the user. Valid values: `cloudSsd`, `localSsd`, `cloudEssd`, `cloudEssd2`, `cloudEssd3`, `generalEssd`.
          * 
          * @return builder
          * 
@@ -399,7 +351,7 @@ public final class GetInstanceClassesArgs extends com.pulumi.resources.InvokeArg
         }
 
         /**
-         * @param dbInstanceStorageType The DB instance storage space required by the user. Valid values: &#34;cloudSsd&#34;, &#34;localSsd&#34;, &#34;cloudEssd&#34;, &#34;cloudEssd2&#34;, &#34;cloudEssd3&#34;, &#34;generalEssd&#34;.
+         * @param dbInstanceStorageType The DB instance storage space required by the user. Valid values: `cloudSsd`, `localSsd`, `cloudEssd`, `cloudEssd2`, `cloudEssd3`, `generalEssd`.
          * 
          * @return builder
          * 
@@ -409,7 +361,7 @@ public final class GetInstanceClassesArgs extends com.pulumi.resources.InvokeArg
         }
 
         /**
-         * @param engine Database type. Valid values:&#34;MySQL&#34;, &#34;SQLServer&#34;, &#34;PostgreSQL&#34;, &#34;MariaDB&#34;. If not set, it will match all of engines.
+         * @param engine Database type. Valid values: `MariaDB`, `MySQL`, `PPAS`, `PostgreSQL`, `SQLServer`. If not set, it will match all of engines.
          * 
          * @return builder
          * 
@@ -420,7 +372,7 @@ public final class GetInstanceClassesArgs extends com.pulumi.resources.InvokeArg
         }
 
         /**
-         * @param engine Database type. Valid values:&#34;MySQL&#34;, &#34;SQLServer&#34;, &#34;PostgreSQL&#34;, &#34;MariaDB&#34;. If not set, it will match all of engines.
+         * @param engine Database type. Valid values: `MariaDB`, `MySQL`, `PPAS`, `PostgreSQL`, `SQLServer`. If not set, it will match all of engines.
          * 
          * @return builder
          * 
@@ -514,7 +466,7 @@ public final class GetInstanceClassesArgs extends com.pulumi.resources.InvokeArg
         }
 
         /**
-         * @param sortedBy Sort the results by specified fields. The supported value is&#39; Price &#39;. Modifying this field will trigger resource reconstruction.
+         * @param sortedBy Sort the results by specified fields. The supported value is `Price`. Modifying this field will trigger resource reconstruction. Valid values: `Price`.
          * 
          * @return builder
          * 
@@ -525,7 +477,7 @@ public final class GetInstanceClassesArgs extends com.pulumi.resources.InvokeArg
         }
 
         /**
-         * @param sortedBy Sort the results by specified fields. The supported value is&#39; Price &#39;. Modifying this field will trigger resource reconstruction.
+         * @param sortedBy Sort the results by specified fields. The supported value is `Price`. Modifying this field will trigger resource reconstruction. Valid values: `Price`.
          * 
          * @return builder
          * 
@@ -535,7 +487,7 @@ public final class GetInstanceClassesArgs extends com.pulumi.resources.InvokeArg
         }
 
         /**
-         * @param storageType It has been deprecated from version 1.134.0+ and using `dbInstanceStorageType` instead.
+         * @param storageType It has been deprecated from version 1.134.0+ and using `dbInstanceStorageType` instead. Valid values: `cloudSsd`, `localSsd`, `cloudEssd`, `cloudEssd2`, `cloudEssd3`, `generalEssd`.
          * 
          * @return builder
          * 
@@ -546,7 +498,7 @@ public final class GetInstanceClassesArgs extends com.pulumi.resources.InvokeArg
         }
 
         /**
-         * @param storageType It has been deprecated from version 1.134.0+ and using `dbInstanceStorageType` instead.
+         * @param storageType It has been deprecated from version 1.134.0+ and using `dbInstanceStorageType` instead. Valid values: `cloudSsd`, `localSsd`, `cloudEssd`, `cloudEssd2`, `cloudEssd3`, `generalEssd`.
          * 
          * @return builder
          * 

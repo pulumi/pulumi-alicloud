@@ -130,13 +130,21 @@ namespace Pulumi.AliCloud
         public Output<ImmutableArray<Outputs.MilvusInstanceComponent>> Components { get; private set; } = null!;
 
         /// <summary>
-        /// User-defined configuration
+        /// {{% examples %}}
+        /// The user-defined configuration of the instance, in YAML format. For example:
+        /// 
+        /// ```yaml
+        /// rootCoord:
+        /// maxDatabaseNum: 64 # Maximum number of database
+        /// maxPartitionNum: 4096
+        /// ```
+        /// {{% /examples %}}
         /// </summary>
         [Output("configuration")]
         public Output<string?> Configuration { get; private set; } = null!;
 
         /// <summary>
-        /// Instance creation time.
+        /// (String) Instance creation time.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -160,7 +168,7 @@ namespace Pulumi.AliCloud
         public Output<bool?> Encrypted { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.294.0) The expiration time of the instance, which is returned by the package year and month cluster.
+        /// (String, Available since v1.294.0) The expiration time of the instance, which is returned by the package year and month cluster.
         /// </summary>
         [Output("expireTime")]
         public Output<string> ExpireTime { get; private set; } = null!;
@@ -196,15 +204,15 @@ namespace Pulumi.AliCloud
         public Output<int?> LoadReplicas { get; private set; } = null!;
 
         /// <summary>
-        /// Availability Zone mode. The default Single.
-        /// - Single: Single zone.
-        /// - Two: Dual Availability Zones.
+        /// Availability zone mode. Supported values:
+        /// - `Single`: Single zone (default).
+        /// - `Two`: Dual availability zones.
         /// </summary>
         [Output("multiZoneMode")]
         public Output<string?> MultiZoneMode { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.294.0) Alibaba Cloud Order Number.
+        /// (String, Available since v1.294.0) Alibaba Cloud Order Number.
         /// </summary>
         [Output("orderId")]
         public Output<string> OrderId { get; private set; } = null!;
@@ -219,18 +227,14 @@ namespace Pulumi.AliCloud
 
         /// <summary>
         /// Paid unit , Enumeration value:
-        /// - Month: Month
-        /// - Year: Year
-        /// 
-        /// &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         /// </summary>
         [Output("paymentDurationUnit")]
         public Output<string?> PaymentDurationUnit { get; private set; } = null!;
 
         /// <summary>
-        /// Payment Type ,Enumeration value:
-        /// - PayAsYouGo: Pay by volume
-        /// - Subscription: Package year package month
+        /// Payment type. Supported values:
+        /// - `PayAsYouGo`: Pay-as-you-go.
+        /// - `Subscription`: Subscription (monthly or yearly).
         /// </summary>
         [Output("paymentType")]
         public Output<string> PaymentType { get; private set; } = null!;
@@ -242,7 +246,7 @@ namespace Pulumi.AliCloud
         public Output<string?> PromotionNo { get; private set; } = null!;
 
         /// <summary>
-        /// The regionId.
+        /// (String) The regionId.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
@@ -254,19 +258,19 @@ namespace Pulumi.AliCloud
         public Output<string> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.294.0) Instance running time.
+        /// (Int, Available since v1.294.0) Instance running time.
         /// </summary>
         [Output("runningTime")]
         public Output<int> RunningTime { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.294.0) Configured Security Group id.
+        /// (List, Available since v1.294.0) Configured Security Group id.
         /// </summary>
         [Output("securityGroupIds")]
         public Output<ImmutableArray<string>> SecurityGroupIds { get; private set; } = null!;
 
         /// <summary>
-        /// Instance status.
+        /// (String) Instance status.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -382,7 +386,15 @@ namespace Pulumi.AliCloud
         }
 
         /// <summary>
-        /// User-defined configuration
+        /// {{% examples %}}
+        /// The user-defined configuration of the instance, in YAML format. For example:
+        /// 
+        /// ```yaml
+        /// rootCoord:
+        /// maxDatabaseNum: 64 # Maximum number of database
+        /// maxPartitionNum: 4096
+        /// ```
+        /// {{% /examples %}}
         /// </summary>
         [Input("configuration")]
         public Input<string>? Configuration { get; set; }
@@ -446,9 +458,9 @@ namespace Pulumi.AliCloud
         public Input<int>? LoadReplicas { get; set; }
 
         /// <summary>
-        /// Availability Zone mode. The default Single.
-        /// - Single: Single zone.
-        /// - Two: Dual Availability Zones.
+        /// Availability zone mode. Supported values:
+        /// - `Single`: Single zone (default).
+        /// - `Two`: Dual availability zones.
         /// </summary>
         [Input("multiZoneMode")]
         public Input<string>? MultiZoneMode { get; set; }
@@ -463,18 +475,14 @@ namespace Pulumi.AliCloud
 
         /// <summary>
         /// Paid unit , Enumeration value:
-        /// - Month: Month
-        /// - Year: Year
-        /// 
-        /// &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         /// </summary>
         [Input("paymentDurationUnit")]
         public Input<string>? PaymentDurationUnit { get; set; }
 
         /// <summary>
-        /// Payment Type ,Enumeration value:
-        /// - PayAsYouGo: Pay by volume
-        /// - Subscription: Package year package month
+        /// Payment type. Supported values:
+        /// - `PayAsYouGo`: Pay-as-you-go.
+        /// - `Subscription`: Subscription (monthly or yearly).
         /// </summary>
         [Input("paymentType", required: true)]
         public Input<string> PaymentType { get; set; } = null!;
@@ -572,13 +580,21 @@ namespace Pulumi.AliCloud
         }
 
         /// <summary>
-        /// User-defined configuration
+        /// {{% examples %}}
+        /// The user-defined configuration of the instance, in YAML format. For example:
+        /// 
+        /// ```yaml
+        /// rootCoord:
+        /// maxDatabaseNum: 64 # Maximum number of database
+        /// maxPartitionNum: 4096
+        /// ```
+        /// {{% /examples %}}
         /// </summary>
         [Input("configuration")]
         public Input<string>? Configuration { get; set; }
 
         /// <summary>
-        /// Instance creation time.
+        /// (String) Instance creation time.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -612,7 +628,7 @@ namespace Pulumi.AliCloud
         public Input<bool>? Encrypted { get; set; }
 
         /// <summary>
-        /// (Available since v1.294.0) The expiration time of the instance, which is returned by the package year and month cluster.
+        /// (String, Available since v1.294.0) The expiration time of the instance, which is returned by the package year and month cluster.
         /// </summary>
         [Input("expireTime")]
         public Input<string>? ExpireTime { get; set; }
@@ -648,15 +664,15 @@ namespace Pulumi.AliCloud
         public Input<int>? LoadReplicas { get; set; }
 
         /// <summary>
-        /// Availability Zone mode. The default Single.
-        /// - Single: Single zone.
-        /// - Two: Dual Availability Zones.
+        /// Availability zone mode. Supported values:
+        /// - `Single`: Single zone (default).
+        /// - `Two`: Dual availability zones.
         /// </summary>
         [Input("multiZoneMode")]
         public Input<string>? MultiZoneMode { get; set; }
 
         /// <summary>
-        /// (Available since v1.294.0) Alibaba Cloud Order Number.
+        /// (String, Available since v1.294.0) Alibaba Cloud Order Number.
         /// </summary>
         [Input("orderId")]
         public Input<string>? OrderId { get; set; }
@@ -671,18 +687,14 @@ namespace Pulumi.AliCloud
 
         /// <summary>
         /// Paid unit , Enumeration value:
-        /// - Month: Month
-        /// - Year: Year
-        /// 
-        /// &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         /// </summary>
         [Input("paymentDurationUnit")]
         public Input<string>? PaymentDurationUnit { get; set; }
 
         /// <summary>
-        /// Payment Type ,Enumeration value:
-        /// - PayAsYouGo: Pay by volume
-        /// - Subscription: Package year package month
+        /// Payment type. Supported values:
+        /// - `PayAsYouGo`: Pay-as-you-go.
+        /// - `Subscription`: Subscription (monthly or yearly).
         /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
@@ -694,7 +706,7 @@ namespace Pulumi.AliCloud
         public Input<string>? PromotionNo { get; set; }
 
         /// <summary>
-        /// The regionId.
+        /// (String) The regionId.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
@@ -706,7 +718,7 @@ namespace Pulumi.AliCloud
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// (Available since v1.294.0) Instance running time.
+        /// (Int, Available since v1.294.0) Instance running time.
         /// </summary>
         [Input("runningTime")]
         public Input<int>? RunningTime { get; set; }
@@ -715,7 +727,7 @@ namespace Pulumi.AliCloud
         private InputList<string>? _securityGroupIds;
 
         /// <summary>
-        /// (Available since v1.294.0) Configured Security Group id.
+        /// (List, Available since v1.294.0) Configured Security Group id.
         /// </summary>
         public InputList<string> SecurityGroupIds
         {
@@ -724,7 +736,7 @@ namespace Pulumi.AliCloud
         }
 
         /// <summary>
-        /// Instance status.
+        /// (String) Instance status.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

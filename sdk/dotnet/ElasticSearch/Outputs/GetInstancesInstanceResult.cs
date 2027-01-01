@@ -13,18 +13,57 @@ namespace Pulumi.AliCloud.ElasticSearch.Outputs
     [OutputType]
     public sealed class GetInstancesInstanceResult
     {
+        /// <summary>
+        /// (String) The creation time of the instance. It's a GTM format, such as: "2019-01-08T15:50:50.623Z".
+        /// </summary>
         public readonly string CreatedAt;
+        /// <summary>
+        /// (Int) The Elasticsearch cluster's data node quantity, between 2 and 50.
+        /// </summary>
         public readonly int DataNodeAmount;
+        /// <summary>
+        /// (Int) The single data node storage space. Unit: GB.
+        /// </summary>
         public readonly int DataNodeDiskSize;
+        /// <summary>
+        /// (String) The data node disk type. Included values: `CloudSsd` and `CloudEfficiency`.
+        /// </summary>
         public readonly string DataNodeDiskType;
+        /// <summary>
+        /// (String) The data node specifications of the elasticsearch instance.
+        /// </summary>
         public readonly string DataNodeSpec;
+        /// <summary>
+        /// (String) The description of the Elasticsearch instance.
+        /// </summary>
         public readonly string Description;
+        /// <summary>
+        /// (String) The ID of the Elasticsearch instance.
+        /// </summary>
         public readonly string Id;
+        /// <summary>
+        /// (String) Billing method. Value options: `PostPaid` for  Pay-As-You-Go and `PrePaid` for subscription.
+        /// </summary>
         public readonly string InstanceChargeType;
+        /// <summary>
+        /// (String) Status of the instance. It includes `Active`, `Activating`, `Inactive`
+        /// </summary>
         public readonly string Status;
+        /// <summary>
+        /// A map of tags assigned to instances.
+        /// </summary>
         public readonly ImmutableDictionary<string, string> Tags;
+        /// <summary>
+        /// (String) The last modified time of the instance. It's a GMT format, such as: "2019-01-08T15:50:50.623Z".
+        /// </summary>
         public readonly string UpdatedAt;
+        /// <summary>
+        /// Elasticsearch version. Options are `5.5.3_with_X-Pack`, `6.3.2_with_X-Pack` and `6.7.0_with_X-Pack`. If no value is specified, all versions are returned.
+        /// </summary>
         public readonly string Version;
+        /// <summary>
+        /// (String) VSwitch ID the instance belongs to.
+        /// </summary>
         public readonly string VswitchId;
 
         [OutputConstructor]

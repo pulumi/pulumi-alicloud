@@ -19,17 +19,17 @@ public final class ConnectionHealthCheckConfig {
      */
     private @Nullable String dip;
     /**
-     * @return specifies whether to enable health checks. Valid values: true and false. Default value: false.
+     * @return specifies whether to enable health checks. Valid values: `true` and `false`. Default value: `false`.
      * 
      */
     private @Nullable Boolean enable;
     /**
-     * @return the time interval of health check retries. Unit: seconds. Default value: 3.
+     * @return the time interval of health check retries. Unit: seconds. Default value: `3`.
      * 
      */
     private @Nullable Integer interval;
     /**
-     * @return the maximum number of health check retries. Default value: 3.
+     * @return the maximum number of health check retries. Default value: `3`.
      * 
      */
     private @Nullable Integer retry;
@@ -48,21 +48,21 @@ public final class ConnectionHealthCheckConfig {
         return Optional.ofNullable(this.dip);
     }
     /**
-     * @return specifies whether to enable health checks. Valid values: true and false. Default value: false.
+     * @return specifies whether to enable health checks. Valid values: `true` and `false`. Default value: `false`.
      * 
      */
     public Optional<Boolean> enable() {
         return Optional.ofNullable(this.enable);
     }
     /**
-     * @return the time interval of health check retries. Unit: seconds. Default value: 3.
+     * @return the time interval of health check retries. Unit: seconds. Default value: `3`.
      * 
      */
     public Optional<Integer> interval() {
         return Optional.ofNullable(this.interval);
     }
     /**
-     * @return the maximum number of health check retries. Default value: 3.
+     * @return the maximum number of health check retries. Default value: `3`.
      * 
      */
     public Optional<Integer> retry() {

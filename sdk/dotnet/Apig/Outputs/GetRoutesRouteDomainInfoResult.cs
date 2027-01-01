@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Apig.Outputs
     public sealed class GetRoutesRouteDomainInfoResult
     {
         /// <summary>
-        /// The ID of the second-level domain name.
+        /// (String) The ID of the second-level domain name.
         /// </summary>
         public readonly string DomainId;
         /// <summary>
-        /// The parameter name.
+        /// (String) The parameter name.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The domain protocol, such as HTTP or HTTPS.
+        /// (String) The domain protocol, such as HTTP or HTTPS.
         /// </summary>
         public readonly string Protocol;
 

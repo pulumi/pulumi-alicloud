@@ -36,7 +36,7 @@ import (
 //				CenId:           pulumi.StringRef("cen-cjok7uyb5w2b27573v"),
 //				MemberUid:       pulumi.StringRef("1415189284827022"),
 //				Status:          pulumi.StringRef("closed"),
-//				VpcFirewallName: pulumi.StringRef("tf-test"),
+//				VpcFirewallName: pulumi.StringRef("tf-example"),
 //			}, nil)
 //			if err != nil {
 //				return err
@@ -83,27 +83,26 @@ type GetVpcFirewallCensArgs struct {
 
 // A collection of values returned by getVpcFirewallCens.
 type GetVpcFirewallCensResult struct {
-	// The ID of the CEN instance.
+	// (String) The ID of the CEN instance.
 	CenId *string `pulumi:"cenId"`
-	// A list of Vpc Firewall Cen Entries. Each element contains the following attributes:
+	// A list of Vpc Firewall Cen Entries.
 	Cens []GetVpcFirewallCensCen `pulumi:"cens"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Vpc Firewall Cen IDs.
-	Ids  []string `pulumi:"ids"`
-	Lang *string  `pulumi:"lang"`
-	// The UID of the member account (other Alibaba Cloud account) of the current Alibaba cloud account.
-	MemberUid *string `pulumi:"memberUid"`
-	// The ID of the VPC instance that created the VPC firewall.
+	// (List) A list of Vpc Firewall Cen IDs.
+	Ids       []string `pulumi:"ids"`
+	Lang      *string  `pulumi:"lang"`
+	MemberUid *string  `pulumi:"memberUid"`
+	// (String) The ID of the VPC instance that created the VPC firewall.
 	NetworkInstanceId *string `pulumi:"networkInstanceId"`
 	OutputFile        *string `pulumi:"outputFile"`
 	PageNumber        *int    `pulumi:"pageNumber"`
 	PageSize          *int    `pulumi:"pageSize"`
-	// Firewall switch status
+	// (String) Firewall switch status
 	Status *string `pulumi:"status"`
-	// VPC firewall ID
+	// (String) VPC firewall ID
 	VpcFirewallId *string `pulumi:"vpcFirewallId"`
-	// The name of the VPC firewall instance.
+	// (String) The name of the VPC firewall instance.
 	VpcFirewallName *string `pulumi:"vpcFirewallName"`
 }
 
@@ -155,12 +154,12 @@ func (o GetVpcFirewallCensResultOutput) ToGetVpcFirewallCensResultOutputWithCont
 	return o
 }
 
-// The ID of the CEN instance.
+// (String) The ID of the CEN instance.
 func (o GetVpcFirewallCensResultOutput) CenId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVpcFirewallCensResult) *string { return v.CenId }).(pulumi.StringPtrOutput)
 }
 
-// A list of Vpc Firewall Cen Entries. Each element contains the following attributes:
+// A list of Vpc Firewall Cen Entries.
 func (o GetVpcFirewallCensResultOutput) Cens() GetVpcFirewallCensCenArrayOutput {
 	return o.ApplyT(func(v GetVpcFirewallCensResult) []GetVpcFirewallCensCen { return v.Cens }).(GetVpcFirewallCensCenArrayOutput)
 }
@@ -170,7 +169,7 @@ func (o GetVpcFirewallCensResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpcFirewallCensResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Vpc Firewall Cen IDs.
+// (List) A list of Vpc Firewall Cen IDs.
 func (o GetVpcFirewallCensResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetVpcFirewallCensResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -179,12 +178,11 @@ func (o GetVpcFirewallCensResultOutput) Lang() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVpcFirewallCensResult) *string { return v.Lang }).(pulumi.StringPtrOutput)
 }
 
-// The UID of the member account (other Alibaba Cloud account) of the current Alibaba cloud account.
 func (o GetVpcFirewallCensResultOutput) MemberUid() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVpcFirewallCensResult) *string { return v.MemberUid }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the VPC instance that created the VPC firewall.
+// (String) The ID of the VPC instance that created the VPC firewall.
 func (o GetVpcFirewallCensResultOutput) NetworkInstanceId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVpcFirewallCensResult) *string { return v.NetworkInstanceId }).(pulumi.StringPtrOutput)
 }
@@ -201,17 +199,17 @@ func (o GetVpcFirewallCensResultOutput) PageSize() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetVpcFirewallCensResult) *int { return v.PageSize }).(pulumi.IntPtrOutput)
 }
 
-// Firewall switch status
+// (String) Firewall switch status
 func (o GetVpcFirewallCensResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVpcFirewallCensResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// VPC firewall ID
+// (String) VPC firewall ID
 func (o GetVpcFirewallCensResultOutput) VpcFirewallId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVpcFirewallCensResult) *string { return v.VpcFirewallId }).(pulumi.StringPtrOutput)
 }
 
-// The name of the VPC firewall instance.
+// (String) The name of the VPC firewall instance.
 func (o GetVpcFirewallCensResultOutput) VpcFirewallName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVpcFirewallCensResult) *string { return v.VpcFirewallName }).(pulumi.StringPtrOutput)
 }

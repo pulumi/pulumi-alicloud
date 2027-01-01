@@ -137,7 +137,7 @@ export class LoadbalancerCommonBandwidthPackageAttachment extends pulumi.CustomR
      */
     declare public readonly loadBalancerId: pulumi.Output<string>;
     /**
-     * Network-based load balancing instance status. Value:, indicating that the instance listener will no longer forward traffic.
+     * (String) Network-based load balancing instance status. Value:, indicating that the instance listener will no longer forward traffic.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -187,7 +187,7 @@ export interface LoadbalancerCommonBandwidthPackageAttachmentState {
      */
     loadBalancerId?: pulumi.Input<string | undefined>;
     /**
-     * Network-based load balancing instance status. Value:, indicating that the instance listener will no longer forward traffic.
+     * (String) Network-based load balancing instance status. Value:, indicating that the instance listener will no longer forward traffic.
      */
     status?: pulumi.Input<string | undefined>;
 }

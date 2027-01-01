@@ -56,7 +56,7 @@ class GetNotificationsResult:
     @pulumi.getter
     def ids(self) -> Optional[Sequence[_builtins.str]]:
         """
-        A list of notification ids.
+        (List) A list of notification ids.
         """
         return pulumi.get(self, "ids")
 
@@ -64,7 +64,7 @@ class GetNotificationsResult:
     @pulumi.getter
     def notifications(self) -> Sequence['outputs.GetNotificationsNotificationResult']:
         """
-        A list of notifications. Each element contains the following attributes:
+        A list of notifications.
         """
         return pulumi.get(self, "notifications")
 
@@ -77,7 +77,7 @@ class GetNotificationsResult:
     @pulumi.getter(name="scalingGroupId")
     def scaling_group_id(self) -> _builtins.str:
         """
-        ID of the scaling group.
+        (String) ID of the scaling group.
         """
         return pulumi.get(self, "scaling_group_id")
 

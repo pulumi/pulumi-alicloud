@@ -72,7 +72,7 @@ class GetGatewaysResult:
     @pulumi.getter(name="businessStatus")
     def business_status(self) -> Optional[_builtins.str]:
         """
-        The business status of the VPN gateway.
+        (String) The business status of the VPN gateway.
         """
         return pulumi.get(self, "business_status")
 
@@ -81,7 +81,7 @@ class GetGatewaysResult:
     @_utilities.deprecated("""Field 'enable_ipsec' has been deprecated from provider version 1.193.0 and it will be removed in the future version.""")
     def enable_ipsec(self) -> Optional[_builtins.bool]:
         """
-        Whether the ipsec function is enabled.
+        (String) Whether the ipsec function is enabled.
         """
         return pulumi.get(self, "enable_ipsec")
 
@@ -94,7 +94,7 @@ class GetGatewaysResult:
     @pulumi.getter
     def gateways(self) -> Sequence['outputs.GetGatewaysGatewayResult']:
         """
-        A list of VPN gateways. Each element contains the following attributes:
+        A list of VPN gateways.
         """
         return pulumi.get(self, "gateways")
 
@@ -110,7 +110,7 @@ class GetGatewaysResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        IDs of the VPN.
+        (List) IDs of the VPN.
         """
         return pulumi.get(self, "ids")
 
@@ -128,7 +128,7 @@ class GetGatewaysResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        names of the VPN.
+        (List) names of the VPN.
         """
         return pulumi.get(self, "names")
 
@@ -141,7 +141,7 @@ class GetGatewaysResult:
     @pulumi.getter(name="sslVpn")
     def ssl_vpn(self) -> Optional[_builtins.str]:
         """
-        Whether the ssl function is enabled.
+        (String) Whether the ssl function is enabled.
         """
         return pulumi.get(self, "ssl_vpn")
 
@@ -149,7 +149,7 @@ class GetGatewaysResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the VPN
+        (String) The status of the VPN
         """
         return pulumi.get(self, "status")
 
@@ -157,7 +157,7 @@ class GetGatewaysResult:
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> Optional[_builtins.str]:
         """
-        ID of the VPC that the VPN belongs.
+        (String) ID of the VPC that the VPN belongs.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -250,15 +250,15 @@ def get_gateways(business_status: Optional[_builtins.str] = None,
     ```
 
 
-    :param _builtins.str business_status: Limit search to specific business status - valid value is "Normal", "FinancialLocked".
+    :param _builtins.str business_status: Limit search to specific business status - valid value is "Normal", "FinancialLocked". Valid values: `Normal`, `FinancialLocked`.
     :param _builtins.bool enable_ipsec: Indicates whether the IPsec-VPN feature is enabled.
     :param _builtins.str gateway_type: Limit search to specific gateway type. Valid values: `Traditional`, `Enhanced.SiteToSite`.
     :param Sequence[_builtins.str] ids: IDs of the VPN.
     :param _builtins.bool include_reservation_data: Include ineffective ordering data.
     :param _builtins.str name_regex: A regex string of VPN name.
     :param _builtins.str output_file: Save the result to the file.
-    :param _builtins.str ssl_vpn: Indicates whether the SSL-VPN feature is enabled. Valid value is `enable`, `disable`.
-    :param _builtins.str status: Limit search to specific status - valid value is "Init", "Provisioning", "Active", "Updating", "Deleting".
+    :param _builtins.str ssl_vpn: Indicates whether the SSL-VPN feature is enabled. Valid value is `enable`, `disable`. Valid values: `enable`, `disable`.
+    :param _builtins.str status: Limit search to specific status - valid value is "Init", "Provisioning", "Active", "Updating", "Deleting". Valid values: `Init`, `Provisioning`, `Active`, `Updating`, `Deleting`.
     :param _builtins.str vpc_id: Use the VPC ID as the search key.
     """
     __args__ = dict()
@@ -356,15 +356,15 @@ def get_gateways_output(business_status: pulumi.Input[Optional[_builtins.str]] =
     ```
 
 
-    :param _builtins.str business_status: Limit search to specific business status - valid value is "Normal", "FinancialLocked".
+    :param _builtins.str business_status: Limit search to specific business status - valid value is "Normal", "FinancialLocked". Valid values: `Normal`, `FinancialLocked`.
     :param _builtins.bool enable_ipsec: Indicates whether the IPsec-VPN feature is enabled.
     :param _builtins.str gateway_type: Limit search to specific gateway type. Valid values: `Traditional`, `Enhanced.SiteToSite`.
     :param Sequence[_builtins.str] ids: IDs of the VPN.
     :param _builtins.bool include_reservation_data: Include ineffective ordering data.
     :param _builtins.str name_regex: A regex string of VPN name.
     :param _builtins.str output_file: Save the result to the file.
-    :param _builtins.str ssl_vpn: Indicates whether the SSL-VPN feature is enabled. Valid value is `enable`, `disable`.
-    :param _builtins.str status: Limit search to specific status - valid value is "Init", "Provisioning", "Active", "Updating", "Deleting".
+    :param _builtins.str ssl_vpn: Indicates whether the SSL-VPN feature is enabled. Valid value is `enable`, `disable`. Valid values: `enable`, `disable`.
+    :param _builtins.str status: Limit search to specific status - valid value is "Init", "Provisioning", "Active", "Updating", "Deleting". Valid values: `Init`, `Provisioning`, `Active`, `Updating`, `Deleting`.
     :param _builtins.str vpc_id: Use the VPC ID as the search key.
     """
     __args__ = dict()

@@ -60,7 +60,7 @@ namespace Pulumi.AliCloud.Eds
     public partial class SimpleOfficeSite : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new resource alicloud_ecd_network_package.
+        /// The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new resource `alicloud.eds.NetworkPackage`.
         /// </summary>
         [Output("bandwidth")]
         [Obsolete(@"Field 'bandwidth' has been deprecated from provider version 1.142.0.")]
@@ -128,7 +128,7 @@ namespace Pulumi.AliCloud.Eds
         public Output<bool> SsoEnabled { get; private set; } = null!;
 
         /// <summary>
-        /// Workspace State. Valid Values: `REGISTERED`,`REGISTERING`.
+        /// (String) Workspace State. Valid Values: `REGISTERED`,`REGISTERING`.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -180,7 +180,7 @@ namespace Pulumi.AliCloud.Eds
     public sealed class SimpleOfficeSiteArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new resource alicloud_ecd_network_package.
+        /// The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new resource `alicloud.eds.NetworkPackage`.
         /// </summary>
         [Input("bandwidth")]
         [Obsolete(@"Field 'bandwidth' has been deprecated from provider version 1.142.0.")]
@@ -256,7 +256,7 @@ namespace Pulumi.AliCloud.Eds
     public sealed class SimpleOfficeSiteState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new resource alicloud_ecd_network_package.
+        /// The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new resource `alicloud.eds.NetworkPackage`.
         /// </summary>
         [Input("bandwidth")]
         [Obsolete(@"Field 'bandwidth' has been deprecated from provider version 1.142.0.")]
@@ -324,7 +324,7 @@ namespace Pulumi.AliCloud.Eds
         public Input<bool>? SsoEnabled { get; set; }
 
         /// <summary>
-        /// Workspace State. Valid Values: `REGISTERED`,`REGISTERING`.
+        /// (String) Workspace State. Valid Values: `REGISTERED`,`REGISTERING`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

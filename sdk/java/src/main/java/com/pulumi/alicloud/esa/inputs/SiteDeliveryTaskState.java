@@ -22,7 +22,7 @@ public final class SiteDeliveryTaskState extends com.pulumi.resources.ResourceAr
     public static final SiteDeliveryTaskState Empty = new SiteDeliveryTaskState();
 
     /**
-     * Real-time log type. Valid values:
+     * Real-time log type. The service does not apply in-place changes to this field. To change it, destroy and recreate the task; the provider rejects an in-place update instead of leaving the remote value unchanged. Valid values:
      * - `dcdnLogAccessL1 (default)`: access log.
      * 
      */
@@ -30,7 +30,7 @@ public final class SiteDeliveryTaskState extends com.pulumi.resources.ResourceAr
     private @Nullable Output<String> businessType;
 
     /**
-     * @return Real-time log type. Valid values:
+     * @return Real-time log type. The service does not apply in-place changes to this field. To change it, destroy and recreate the task; the provider rejects an in-place update instead of leaving the remote value unchanged. Valid values:
      * - `dcdnLogAccessL1 (default)`: access log.
      * 
      */
@@ -101,7 +101,7 @@ public final class SiteDeliveryTaskState extends com.pulumi.resources.ResourceAr
     /**
      * HTTP delivery configuration parameters. See `httpDelivery` below.
      * 
-     * &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+     * &gt; **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
      * 
      */
     @Import(name="httpDelivery")
@@ -110,7 +110,7 @@ public final class SiteDeliveryTaskState extends com.pulumi.resources.ResourceAr
     /**
      * @return HTTP delivery configuration parameters. See `httpDelivery` below.
      * 
-     * &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+     * &gt; **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
      * 
      */
     public Optional<Output<SiteDeliveryTaskHttpDeliveryArgs>> httpDelivery() {
@@ -120,7 +120,7 @@ public final class SiteDeliveryTaskState extends com.pulumi.resources.ResourceAr
     /**
      * Kafka delivery configuration parameters. See `kafkaDelivery` below.
      * 
-     * &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+     * &gt; **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
      * 
      */
     @Import(name="kafkaDelivery")
@@ -129,7 +129,7 @@ public final class SiteDeliveryTaskState extends com.pulumi.resources.ResourceAr
     /**
      * @return Kafka delivery configuration parameters. See `kafkaDelivery` below.
      * 
-     * &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+     * &gt; **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
      * 
      */
     public Optional<Output<SiteDeliveryTaskKafkaDeliveryArgs>> kafkaDelivery() {
@@ -139,7 +139,7 @@ public final class SiteDeliveryTaskState extends com.pulumi.resources.ResourceAr
     /**
      * OSS delivery configuration. See `ossDelivery` below.
      * 
-     * &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+     * &gt; **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
      * 
      */
     @Import(name="ossDelivery")
@@ -148,7 +148,7 @@ public final class SiteDeliveryTaskState extends com.pulumi.resources.ResourceAr
     /**
      * @return OSS delivery configuration. See `ossDelivery` below.
      * 
-     * &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+     * &gt; **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
      * 
      */
     public Optional<Output<SiteDeliveryTaskOssDeliveryArgs>> ossDelivery() {
@@ -158,7 +158,7 @@ public final class SiteDeliveryTaskState extends com.pulumi.resources.ResourceAr
     /**
      * S3/S3 compatible delivery configuration parameters. See `s3Delivery` below.
      * 
-     * &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+     * &gt; **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
      * 
      */
     @Import(name="s3Delivery")
@@ -167,7 +167,7 @@ public final class SiteDeliveryTaskState extends com.pulumi.resources.ResourceAr
     /**
      * @return S3/S3 compatible delivery configuration parameters. See `s3Delivery` below.
      * 
-     * &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+     * &gt; **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
      * 
      */
     public Optional<Output<SiteDeliveryTaskS3DeliveryArgs>> s3Delivery() {
@@ -192,7 +192,7 @@ public final class SiteDeliveryTaskState extends com.pulumi.resources.ResourceAr
     /**
      * SLS delivery configuration. See `slsDelivery` below.
      * 
-     * &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+     * &gt; **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
      * 
      */
     @Import(name="slsDelivery")
@@ -201,7 +201,7 @@ public final class SiteDeliveryTaskState extends com.pulumi.resources.ResourceAr
     /**
      * @return SLS delivery configuration. See `slsDelivery` below.
      * 
-     * &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+     * &gt; **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
      * 
      */
     public Optional<Output<SiteDeliveryTaskSlsDeliveryArgs>> slsDelivery() {
@@ -275,7 +275,7 @@ public final class SiteDeliveryTaskState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param businessType Real-time log type. Valid values:
+         * @param businessType Real-time log type. The service does not apply in-place changes to this field. To change it, destroy and recreate the task; the provider rejects an in-place update instead of leaving the remote value unchanged. Valid values:
          * - `dcdnLogAccessL1 (default)`: access log.
          * 
          * @return builder
@@ -287,7 +287,7 @@ public final class SiteDeliveryTaskState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param businessType Real-time log type. Valid values:
+         * @param businessType Real-time log type. The service does not apply in-place changes to this field. To change it, destroy and recreate the task; the provider rejects an in-place update instead of leaving the remote value unchanged. Valid values:
          * - `dcdnLogAccessL1 (default)`: access log.
          * 
          * @return builder
@@ -384,7 +384,7 @@ public final class SiteDeliveryTaskState extends com.pulumi.resources.ResourceAr
         /**
          * @param httpDelivery HTTP delivery configuration parameters. See `httpDelivery` below.
          * 
-         * &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+         * &gt; **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
          * 
          * @return builder
          * 
@@ -397,7 +397,7 @@ public final class SiteDeliveryTaskState extends com.pulumi.resources.ResourceAr
         /**
          * @param httpDelivery HTTP delivery configuration parameters. See `httpDelivery` below.
          * 
-         * &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+         * &gt; **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
          * 
          * @return builder
          * 
@@ -409,7 +409,7 @@ public final class SiteDeliveryTaskState extends com.pulumi.resources.ResourceAr
         /**
          * @param kafkaDelivery Kafka delivery configuration parameters. See `kafkaDelivery` below.
          * 
-         * &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+         * &gt; **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
          * 
          * @return builder
          * 
@@ -422,7 +422,7 @@ public final class SiteDeliveryTaskState extends com.pulumi.resources.ResourceAr
         /**
          * @param kafkaDelivery Kafka delivery configuration parameters. See `kafkaDelivery` below.
          * 
-         * &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+         * &gt; **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
          * 
          * @return builder
          * 
@@ -434,7 +434,7 @@ public final class SiteDeliveryTaskState extends com.pulumi.resources.ResourceAr
         /**
          * @param ossDelivery OSS delivery configuration. See `ossDelivery` below.
          * 
-         * &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+         * &gt; **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
          * 
          * @return builder
          * 
@@ -447,7 +447,7 @@ public final class SiteDeliveryTaskState extends com.pulumi.resources.ResourceAr
         /**
          * @param ossDelivery OSS delivery configuration. See `ossDelivery` below.
          * 
-         * &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+         * &gt; **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
          * 
          * @return builder
          * 
@@ -459,7 +459,7 @@ public final class SiteDeliveryTaskState extends com.pulumi.resources.ResourceAr
         /**
          * @param s3Delivery S3/S3 compatible delivery configuration parameters. See `s3Delivery` below.
          * 
-         * &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+         * &gt; **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
          * 
          * @return builder
          * 
@@ -472,7 +472,7 @@ public final class SiteDeliveryTaskState extends com.pulumi.resources.ResourceAr
         /**
          * @param s3Delivery S3/S3 compatible delivery configuration parameters. See `s3Delivery` below.
          * 
-         * &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+         * &gt; **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
          * 
          * @return builder
          * 
@@ -505,7 +505,7 @@ public final class SiteDeliveryTaskState extends com.pulumi.resources.ResourceAr
         /**
          * @param slsDelivery SLS delivery configuration. See `slsDelivery` below.
          * 
-         * &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+         * &gt; **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
          * 
          * @return builder
          * 
@@ -518,7 +518,7 @@ public final class SiteDeliveryTaskState extends com.pulumi.resources.ResourceAr
         /**
          * @param slsDelivery SLS delivery configuration. See `slsDelivery` below.
          * 
-         * &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+         * &gt; **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
          * 
          * @return builder
          * 

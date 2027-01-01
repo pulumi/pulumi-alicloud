@@ -106,7 +106,7 @@ export class Image extends pulumi.CustomResource {
      */
     declare public readonly instanceId: pulumi.Output<string>;
     /**
-     * The status of the mirror.
+     * (String) The status of the mirror.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -156,7 +156,7 @@ export interface ImageState {
      */
     instanceId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the mirror.
+     * (String) The status of the mirror.
      */
     status?: pulumi.Input<string | undefined>;
 }

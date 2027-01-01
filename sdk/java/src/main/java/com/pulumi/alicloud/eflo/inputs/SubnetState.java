@@ -31,14 +31,14 @@ public final class SubnetState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -46,14 +46,14 @@ public final class SubnetState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Modification time.
+     * (String) Modification time.
      * 
      */
     @Import(name="gmtModified")
     private @Nullable Output<String> gmtModified;
 
     /**
-     * @return Modification time.
+     * @return (String) Modification time.
      * 
      */
     public Optional<Output<String>> gmtModified() {
@@ -61,14 +61,14 @@ public final class SubnetState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Error message.
+     * (String) Error message.
      * 
      */
     @Import(name="message")
     private @Nullable Output<String> message;
 
     /**
-     * @return Error message.
+     * @return (String) Error message.
      * 
      */
     public Optional<Output<String>> message() {
@@ -76,14 +76,14 @@ public final class SubnetState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Resource Group ID.
+     * (String) Resource Group ID.
      * 
      */
     @Import(name="resourceGroupId")
     private @Nullable Output<String> resourceGroupId;
 
     /**
-     * @return Resource Group ID.
+     * @return (String) Resource Group ID.
      * 
      */
     public Optional<Output<String>> resourceGroupId() {
@@ -91,14 +91,14 @@ public final class SubnetState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Optional<Output<String>> status() {
@@ -106,14 +106,14 @@ public final class SubnetState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The id of the subnet.
+     * (String) The id of the subnet.
      * 
      */
     @Import(name="subnetId")
     private @Nullable Output<String> subnetId;
 
     /**
-     * @return The id of the subnet.
+     * @return (String) The id of the subnet.
      * 
      */
     public Optional<Output<String>> subnetId() {
@@ -138,8 +138,8 @@ public final class SubnetState extends com.pulumi.resources.ResourceArgs {
     /**
      * Eflo subnet usage type. optional value:
      * - General type is not filled in
-     * - OOB:OOB type
-     * - LB: LB type
+     * - `OOB`:OOB type
+     * - `LB`: LB type
      * 
      */
     @Import(name="type")
@@ -148,8 +148,8 @@ public final class SubnetState extends com.pulumi.resources.ResourceArgs {
     /**
      * @return Eflo subnet usage type. optional value:
      * - General type is not filled in
-     * - OOB:OOB type
-     * - LB: LB type
+     * - `OOB`:OOB type
+     * - `LB`: LB type
      * 
      */
     public Optional<Output<String>> type() {
@@ -242,7 +242,7 @@ public final class SubnetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the resource.
+         * @param createTime (String) The creation time of the resource.
          * 
          * @return builder
          * 
@@ -253,7 +253,7 @@ public final class SubnetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the resource.
+         * @param createTime (String) The creation time of the resource.
          * 
          * @return builder
          * 
@@ -263,7 +263,7 @@ public final class SubnetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param gmtModified Modification time.
+         * @param gmtModified (String) Modification time.
          * 
          * @return builder
          * 
@@ -274,7 +274,7 @@ public final class SubnetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param gmtModified Modification time.
+         * @param gmtModified (String) Modification time.
          * 
          * @return builder
          * 
@@ -284,7 +284,7 @@ public final class SubnetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param message Error message.
+         * @param message (String) Error message.
          * 
          * @return builder
          * 
@@ -295,7 +295,7 @@ public final class SubnetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param message Error message.
+         * @param message (String) Error message.
          * 
          * @return builder
          * 
@@ -305,7 +305,7 @@ public final class SubnetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resourceGroupId Resource Group ID.
+         * @param resourceGroupId (String) Resource Group ID.
          * 
          * @return builder
          * 
@@ -316,7 +316,7 @@ public final class SubnetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resourceGroupId Resource Group ID.
+         * @param resourceGroupId (String) Resource Group ID.
          * 
          * @return builder
          * 
@@ -326,7 +326,7 @@ public final class SubnetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status (String) The status of the resource.
          * 
          * @return builder
          * 
@@ -337,7 +337,7 @@ public final class SubnetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status (String) The status of the resource.
          * 
          * @return builder
          * 
@@ -347,7 +347,7 @@ public final class SubnetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param subnetId The id of the subnet.
+         * @param subnetId (String) The id of the subnet.
          * 
          * @return builder
          * 
@@ -358,7 +358,7 @@ public final class SubnetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param subnetId The id of the subnet.
+         * @param subnetId (String) The id of the subnet.
          * 
          * @return builder
          * 
@@ -391,8 +391,8 @@ public final class SubnetState extends com.pulumi.resources.ResourceArgs {
         /**
          * @param type Eflo subnet usage type. optional value:
          * - General type is not filled in
-         * - OOB:OOB type
-         * - LB: LB type
+         * - `OOB`:OOB type
+         * - `LB`: LB type
          * 
          * @return builder
          * 
@@ -405,8 +405,8 @@ public final class SubnetState extends com.pulumi.resources.ResourceArgs {
         /**
          * @param type Eflo subnet usage type. optional value:
          * - General type is not filled in
-         * - OOB:OOB type
-         * - LB: LB type
+         * - `OOB`:OOB type
+         * - `LB`: LB type
          * 
          * @return builder
          * 

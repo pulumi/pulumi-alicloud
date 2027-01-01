@@ -11,38 +11,38 @@ import java.util.Objects;
 @CustomType
 public final class GetBlockedRegionsRegion {
     /**
-     * @return The region to which the country belongs.
+     * @return (String) The region to which the country belongs.
      * 
      */
     private String continent;
     /**
-     * @return National region abbreviation.
+     * @return (String) National region abbreviation.
      * 
      */
     private String countriesAndRegions;
     /**
-     * @return The name of the country and region.
+     * @return (String) The name of the country and region.
      * 
      */
     private String countriesAndRegionsName;
 
     private GetBlockedRegionsRegion() {}
     /**
-     * @return The region to which the country belongs.
+     * @return (String) The region to which the country belongs.
      * 
      */
     public String continent() {
         return this.continent;
     }
     /**
-     * @return National region abbreviation.
+     * @return (String) National region abbreviation.
      * 
      */
     public String countriesAndRegions() {
         return this.countriesAndRegions;
     }
     /**
-     * @return The name of the country and region.
+     * @return (String) The name of the country and region.
      * 
      */
     public String countriesAndRegionsName() {

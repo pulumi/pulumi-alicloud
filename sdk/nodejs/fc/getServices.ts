@@ -9,6 +9,8 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Function Compute services of the current Alibaba Cloud user.
  *
+ * > **NOTE:** Available since v1.17.0+.
+ *
  * ## Example Usage
  *
  * ```typescript
@@ -58,22 +60,24 @@ export interface GetServicesResult {
      */
     readonly id: string;
     /**
-     * A list of FC services ids.
+     * (List) A list of FC services ids.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of FC services names.
+     * (List) A list of FC services names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * A list of FC services. Each element contains the following attributes:
+     * A list of FC services.
      */
     readonly services: outputs.fc.GetServicesService[];
 }
 /**
  * This data source provides the Function Compute services of the current Alibaba Cloud user.
+ *
+ * > **NOTE:** Available since v1.17.0+.
  *
  * ## Example Usage
  *

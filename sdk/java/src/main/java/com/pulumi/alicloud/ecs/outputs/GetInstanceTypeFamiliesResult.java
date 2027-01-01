@@ -14,9 +14,13 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class GetInstanceTypeFamiliesResult {
+    /**
+     * @return A list of instance type families.
+     * 
+     */
     private List<GetInstanceTypeFamiliesFamily> families;
     /**
-     * @return The generation of the instance type family.
+     * @return (String) The generation of the instance type family.
      * 
      */
     private @Nullable String generation;
@@ -26,7 +30,7 @@ public final class GetInstanceTypeFamiliesResult {
      */
     private String id;
     /**
-     * @return A list of instance type family IDs.
+     * @return (List) A list of instance type family IDs.
      * 
      */
     private List<String> ids;
@@ -36,11 +40,15 @@ public final class GetInstanceTypeFamiliesResult {
     private @Nullable String zoneId;
 
     private GetInstanceTypeFamiliesResult() {}
+    /**
+     * @return A list of instance type families.
+     * 
+     */
     public List<GetInstanceTypeFamiliesFamily> families() {
         return this.families;
     }
     /**
-     * @return The generation of the instance type family.
+     * @return (String) The generation of the instance type family.
      * 
      */
     public Optional<String> generation() {
@@ -54,7 +62,7 @@ public final class GetInstanceTypeFamiliesResult {
         return this.id;
     }
     /**
-     * @return A list of instance type family IDs.
+     * @return (List) A list of instance type family IDs.
      * 
      */
     public List<String> ids() {

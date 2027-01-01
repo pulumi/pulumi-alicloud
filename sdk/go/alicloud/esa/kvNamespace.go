@@ -63,7 +63,7 @@ type KvNamespace struct {
 	Description pulumi.StringPtrOutput `pulumi:"description"`
 	// The name of the namespace.
 	KvNamespace pulumi.StringOutput `pulumi:"kvNamespace"`
-	// The status of the namespace.
+	// (String) The status of the namespace.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -104,7 +104,7 @@ type kvNamespaceState struct {
 	Description *string `pulumi:"description"`
 	// The name of the namespace.
 	KvNamespace *string `pulumi:"kvNamespace"`
-	// The status of the namespace.
+	// (String) The status of the namespace.
 	Status *string `pulumi:"status"`
 }
 
@@ -113,7 +113,7 @@ type KvNamespaceState struct {
 	Description pulumi.StringPtrInput
 	// The name of the namespace.
 	KvNamespace pulumi.StringPtrInput
-	// The status of the namespace.
+	// (String) The status of the namespace.
 	Status pulumi.StringPtrInput
 }
 
@@ -239,7 +239,7 @@ func (o KvNamespaceOutput) KvNamespace() pulumi.StringOutput {
 	return o.ApplyT(func(v *KvNamespace) pulumi.StringOutput { return v.KvNamespace }).(pulumi.StringOutput)
 }
 
-// The status of the namespace.
+// (String) The status of the namespace.
 func (o KvNamespaceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *KvNamespace) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

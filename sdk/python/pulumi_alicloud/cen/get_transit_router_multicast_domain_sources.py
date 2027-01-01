@@ -66,7 +66,7 @@ class GetTransitRouterMulticastDomainSourcesResult:
     @pulumi.getter
     def sources(self) -> Sequence['outputs.GetTransitRouterMulticastDomainSourcesSourceResult']:
         """
-        A list of Transit Router Multicast Domain Source Entries. Each element contains the following attributes:
+        A list of Transit Router Multicast Domain Source Entries.
         """
         return pulumi.get(self, "sources")
 
@@ -74,7 +74,7 @@ class GetTransitRouterMulticastDomainSourcesResult:
     @pulumi.getter(name="transitRouterMulticastDomainId")
     def transit_router_multicast_domain_id(self) -> _builtins.str:
         """
-        The ID of the multicast domain to which the multicast source belongs.
+        (String) The ID of the multicast domain to which the multicast source belongs.
         """
         return pulumi.get(self, "transit_router_multicast_domain_id")
 

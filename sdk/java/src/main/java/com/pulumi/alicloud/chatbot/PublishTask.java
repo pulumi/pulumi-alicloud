@@ -18,7 +18,7 @@ import javax.annotation.Nullable;
 /**
  * Provides a Chatbot Publish Task resource.
  * 
- * For information about Chatbot Publish Task and how to use it, see [What is Publish Task](https://help.aliyun.com/document_detail/433996.html).
+ * For information about Chatbot Publish Task and how to use it, see [CreateInstancePublishTask API](https://next.api.alibabacloud.com/document/Chatbot/2022-04-08/CreateInstancePublishTask).
  * 
  * &gt; **NOTE:** Available since v1.203.0.
  * 
@@ -105,14 +105,14 @@ public class PublishTask extends com.pulumi.resources.CustomResource {
         return this.bizType;
     }
     /**
-     * UTC time of task creation
+     * (String) UTC time of task creation
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return UTC time of task creation
+     * @return (String) UTC time of task creation
      * 
      */
     public Output<String> createTime() {
@@ -133,28 +133,28 @@ public class PublishTask extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.dataIdLists);
     }
     /**
-     * UTC time for task modification
+     * (String) UTC time for task modification
      * 
      */
     @Export(name="modifyTime", refs={String.class}, tree="[0]")
     private Output<String> modifyTime;
 
     /**
-     * @return UTC time for task modification
+     * @return (String) UTC time for task modification
      * 
      */
     public Output<String> modifyTime() {
         return this.modifyTime;
     }
     /**
-     * The status of the task.
+     * (String) The status of the task.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the task.
+     * @return (String) The status of the task.
      * 
      */
     public Output<String> status() {

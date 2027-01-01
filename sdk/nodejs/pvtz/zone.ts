@@ -78,15 +78,15 @@ export class Zone extends pulumi.CustomResource {
      */
     declare public readonly dnsGroup: pulumi.Output<string>;
     /**
-     * Whether the Private Zone is ptr.
+     * (Bool) Whether the Private Zone is ptr.
      */
     declare public /*out*/ readonly isPtr: pulumi.Output<boolean>;
     /**
-     * The language. Valid values: "zh", "en", "jp".
+     * The language. Valid values: `zh`, `en`, `jp`.
      */
     declare public readonly lang: pulumi.Output<string | undefined>;
     /**
-     * The name of the Private Zone. The `name` has been deprecated from provider version 1.107.0. Please use 'zone_name' instead.
+     * The name of the Private Zone. The `name` has been deprecated from provider version 1.107.0. Please use `zoneName` instead.
      *
      * @deprecated Field 'name' has been deprecated from version 1.107.0. Use 'zone_name' instead.
      */
@@ -94,12 +94,12 @@ export class Zone extends pulumi.CustomResource {
     /**
      * The recursive DNS proxy. Valid values:
      * - ZONE: indicates that the recursive DNS proxy is disabled.
-     * - RECORD: indicates that the recursive DNS proxy is enabled.
-     *   Default to "ZONE".
+     * - `RECORD`: indicates that the recursive DNS proxy is enabled.
+     *   Default to `ZONE`.
      */
     declare public readonly proxyPattern: pulumi.Output<string | undefined>;
     /**
-     * The count of the Private Zone Record.
+     * (Int) The count of the Private Zone Record.
      */
     declare public /*out*/ readonly recordCount: pulumi.Output<number>;
     /**
@@ -111,7 +111,9 @@ export class Zone extends pulumi.CustomResource {
      */
     declare public readonly resourceGroupId: pulumi.Output<string>;
     /**
-     * The status of the host synchronization task. Valid values:  `ON`,`OFF`. **NOTE:** You can update the `syncStatus` to enable/disable the host synchronization task.
+     * The status of the host synchronization task. Valid values:  `ON`,`OFF`.
+     *
+     * > **NOTE:** You can update the `syncStatus` to enable/disable the host synchronization task.
      */
     declare public readonly syncStatus: pulumi.Output<string | undefined>;
     /**
@@ -127,7 +129,7 @@ export class Zone extends pulumi.CustomResource {
      */
     declare public readonly userInfos: pulumi.Output<outputs.pvtz.ZoneUserInfo[]>;
     /**
-     * The zoneName of the Private Zone. The `zoneName` is required when the value of the `name`  is Empty.
+     * The `zoneName` of the Private Zone. The `zoneName` is required when the value of the `name`  is Empty.
      */
     declare public readonly zoneName: pulumi.Output<string>;
 
@@ -187,15 +189,15 @@ export interface ZoneState {
      */
     dnsGroup?: pulumi.Input<string | undefined>;
     /**
-     * Whether the Private Zone is ptr.
+     * (Bool) Whether the Private Zone is ptr.
      */
     isPtr?: pulumi.Input<boolean | undefined>;
     /**
-     * The language. Valid values: "zh", "en", "jp".
+     * The language. Valid values: `zh`, `en`, `jp`.
      */
     lang?: pulumi.Input<string | undefined>;
     /**
-     * The name of the Private Zone. The `name` has been deprecated from provider version 1.107.0. Please use 'zone_name' instead.
+     * The name of the Private Zone. The `name` has been deprecated from provider version 1.107.0. Please use `zoneName` instead.
      *
      * @deprecated Field 'name' has been deprecated from version 1.107.0. Use 'zone_name' instead.
      */
@@ -203,12 +205,12 @@ export interface ZoneState {
     /**
      * The recursive DNS proxy. Valid values:
      * - ZONE: indicates that the recursive DNS proxy is disabled.
-     * - RECORD: indicates that the recursive DNS proxy is enabled.
-     *   Default to "ZONE".
+     * - `RECORD`: indicates that the recursive DNS proxy is enabled.
+     *   Default to `ZONE`.
      */
     proxyPattern?: pulumi.Input<string | undefined>;
     /**
-     * The count of the Private Zone Record.
+     * (Int) The count of the Private Zone Record.
      */
     recordCount?: pulumi.Input<number | undefined>;
     /**
@@ -220,7 +222,9 @@ export interface ZoneState {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the host synchronization task. Valid values:  `ON`,`OFF`. **NOTE:** You can update the `syncStatus` to enable/disable the host synchronization task.
+     * The status of the host synchronization task. Valid values:  `ON`,`OFF`.
+     *
+     * > **NOTE:** You can update the `syncStatus` to enable/disable the host synchronization task.
      */
     syncStatus?: pulumi.Input<string | undefined>;
     /**
@@ -236,7 +240,7 @@ export interface ZoneState {
      */
     userInfos?: pulumi.Input<pulumi.Input<inputs.pvtz.ZoneUserInfo>[] | undefined>;
     /**
-     * The zoneName of the Private Zone. The `zoneName` is required when the value of the `name`  is Empty.
+     * The `zoneName` of the Private Zone. The `zoneName` is required when the value of the `name`  is Empty.
      */
     zoneName?: pulumi.Input<string | undefined>;
 }
@@ -250,11 +254,11 @@ export interface ZoneArgs {
      */
     dnsGroup?: pulumi.Input<string | undefined>;
     /**
-     * The language. Valid values: "zh", "en", "jp".
+     * The language. Valid values: `zh`, `en`, `jp`.
      */
     lang?: pulumi.Input<string | undefined>;
     /**
-     * The name of the Private Zone. The `name` has been deprecated from provider version 1.107.0. Please use 'zone_name' instead.
+     * The name of the Private Zone. The `name` has been deprecated from provider version 1.107.0. Please use `zoneName` instead.
      *
      * @deprecated Field 'name' has been deprecated from version 1.107.0. Use 'zone_name' instead.
      */
@@ -262,8 +266,8 @@ export interface ZoneArgs {
     /**
      * The recursive DNS proxy. Valid values:
      * - ZONE: indicates that the recursive DNS proxy is disabled.
-     * - RECORD: indicates that the recursive DNS proxy is enabled.
-     *   Default to "ZONE".
+     * - `RECORD`: indicates that the recursive DNS proxy is enabled.
+     *   Default to `ZONE`.
      */
     proxyPattern?: pulumi.Input<string | undefined>;
     /**
@@ -275,7 +279,9 @@ export interface ZoneArgs {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the host synchronization task. Valid values:  `ON`,`OFF`. **NOTE:** You can update the `syncStatus` to enable/disable the host synchronization task.
+     * The status of the host synchronization task. Valid values:  `ON`,`OFF`.
+     *
+     * > **NOTE:** You can update the `syncStatus` to enable/disable the host synchronization task.
      */
     syncStatus?: pulumi.Input<string | undefined>;
     /**
@@ -291,7 +297,7 @@ export interface ZoneArgs {
      */
     userInfos?: pulumi.Input<pulumi.Input<inputs.pvtz.ZoneUserInfo>[] | undefined>;
     /**
-     * The zoneName of the Private Zone. The `zoneName` is required when the value of the `name`  is Empty.
+     * The `zoneName` of the Private Zone. The `zoneName` is required when the value of the `name`  is Empty.
      */
     zoneName?: pulumi.Input<string | undefined>;
 }

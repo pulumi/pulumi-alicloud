@@ -17,14 +17,18 @@ public final class AlarmEscalationsCriticalArgs extends com.pulumi.resources.Res
     public static final AlarmEscalationsCriticalArgs Empty = new AlarmEscalationsCriticalArgs();
 
     /**
-     * Critical level alarm comparison operator. Default value: `&gt;`. Valid values: `&gt;`, `&gt;=`, `&lt;`, `&lt;=`, `!=`, `==`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`. **NOTE:** From version 1.231.0, `comparisonOperator` can be set to `==`.
+     * Critical level alarm comparison operator. Default value: `&gt;`. Valid values: `&gt;`, `&gt;=`, `&lt;`, `&lt;=`, `!=`, `==`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`.
+     * 
+     * &gt; **NOTE:** From version 1.231.0, `comparisonOperator` can be set to `==`.
      * 
      */
     @Import(name="comparisonOperator")
     private @Nullable Output<String> comparisonOperator;
 
     /**
-     * @return Critical level alarm comparison operator. Default value: `&gt;`. Valid values: `&gt;`, `&gt;=`, `&lt;`, `&lt;=`, `!=`, `==`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`. **NOTE:** From version 1.231.0, `comparisonOperator` can be set to `==`.
+     * @return Critical level alarm comparison operator. Default value: `&gt;`. Valid values: `&gt;`, `&gt;=`, `&lt;`, `&lt;=`, `!=`, `==`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`.
+     * 
+     * &gt; **NOTE:** From version 1.231.0, `comparisonOperator` can be set to `==`.
      * 
      */
     public Optional<Output<String>> comparisonOperator() {
@@ -32,14 +36,14 @@ public final class AlarmEscalationsCriticalArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * Critical level alarm statistics method. It must be consistent with that defined for metrics. For more information, see [How to use it](https://cms.console.aliyun.com/metric-meta/acs_ecs_dashboard/ecs).
+     * Critical level alarm statistics method. It must be consistent with that defined for metrics. For more information, see [How to use it](https://cms.console.aliyun.com/metric-meta/acs_ecs_dashboard/ecs). Default Value: `Average`.
      * 
      */
     @Import(name="statistics")
     private @Nullable Output<String> statistics;
 
     /**
-     * @return Critical level alarm statistics method. It must be consistent with that defined for metrics. For more information, see [How to use it](https://cms.console.aliyun.com/metric-meta/acs_ecs_dashboard/ecs).
+     * @return Critical level alarm statistics method. It must be consistent with that defined for metrics. For more information, see [How to use it](https://cms.console.aliyun.com/metric-meta/acs_ecs_dashboard/ecs). Default Value: `Average`.
      * 
      */
     public Optional<Output<String>> statistics() {
@@ -104,7 +108,9 @@ public final class AlarmEscalationsCriticalArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param comparisonOperator Critical level alarm comparison operator. Default value: `&gt;`. Valid values: `&gt;`, `&gt;=`, `&lt;`, `&lt;=`, `!=`, `==`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`. **NOTE:** From version 1.231.0, `comparisonOperator` can be set to `==`.
+         * @param comparisonOperator Critical level alarm comparison operator. Default value: `&gt;`. Valid values: `&gt;`, `&gt;=`, `&lt;`, `&lt;=`, `!=`, `==`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`.
+         * 
+         * &gt; **NOTE:** From version 1.231.0, `comparisonOperator` can be set to `==`.
          * 
          * @return builder
          * 
@@ -115,7 +121,9 @@ public final class AlarmEscalationsCriticalArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param comparisonOperator Critical level alarm comparison operator. Default value: `&gt;`. Valid values: `&gt;`, `&gt;=`, `&lt;`, `&lt;=`, `!=`, `==`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`. **NOTE:** From version 1.231.0, `comparisonOperator` can be set to `==`.
+         * @param comparisonOperator Critical level alarm comparison operator. Default value: `&gt;`. Valid values: `&gt;`, `&gt;=`, `&lt;`, `&lt;=`, `!=`, `==`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`.
+         * 
+         * &gt; **NOTE:** From version 1.231.0, `comparisonOperator` can be set to `==`.
          * 
          * @return builder
          * 
@@ -125,7 +133,7 @@ public final class AlarmEscalationsCriticalArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param statistics Critical level alarm statistics method. It must be consistent with that defined for metrics. For more information, see [How to use it](https://cms.console.aliyun.com/metric-meta/acs_ecs_dashboard/ecs).
+         * @param statistics Critical level alarm statistics method. It must be consistent with that defined for metrics. For more information, see [How to use it](https://cms.console.aliyun.com/metric-meta/acs_ecs_dashboard/ecs). Default Value: `Average`.
          * 
          * @return builder
          * 
@@ -136,7 +144,7 @@ public final class AlarmEscalationsCriticalArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param statistics Critical level alarm statistics method. It must be consistent with that defined for metrics. For more information, see [How to use it](https://cms.console.aliyun.com/metric-meta/acs_ecs_dashboard/ecs).
+         * @param statistics Critical level alarm statistics method. It must be consistent with that defined for metrics. For more information, see [How to use it](https://cms.console.aliyun.com/metric-meta/acs_ecs_dashboard/ecs). Default Value: `Average`.
          * 
          * @return builder
          * 

@@ -60,7 +60,7 @@ class GetRouterVbrChildInstancesResult:
     @pulumi.getter(name="childInstanceId")
     def child_instance_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the virtual border router instance.
+        (String) The ID of the virtual border router instance.
         """
         return pulumi.get(self, "child_instance_id")
 
@@ -68,7 +68,7 @@ class GetRouterVbrChildInstancesResult:
     @pulumi.getter(name="childInstanceRegionId")
     def child_instance_region_id(self) -> Optional[_builtins.str]:
         """
-        The region of the child instance.
+        (String) The region of the child instance.
         """
         return pulumi.get(self, "child_instance_region_id")
 
@@ -76,7 +76,7 @@ class GetRouterVbrChildInstancesResult:
     @pulumi.getter(name="childInstanceType")
     def child_instance_type(self) -> Optional[_builtins.str]:
         """
-        The type of the child instance.
+        (String) The type of the child instance.
         """
         return pulumi.get(self, "child_instance_type")
 
@@ -84,7 +84,7 @@ class GetRouterVbrChildInstancesResult:
     @pulumi.getter(name="ecrId")
     def ecr_id(self) -> _builtins.str:
         """
-        The ID of the Express Connect Router instance.
+        (String) The ID of the Express Connect Router instance.
         """
         return pulumi.get(self, "ecr_id")
 
@@ -105,7 +105,7 @@ class GetRouterVbrChildInstancesResult:
     @pulumi.getter
     def instances(self) -> Sequence['outputs.GetRouterVbrChildInstancesInstanceResult']:
         """
-        A list of Vbr Child Instances. Each element contains the following attributes:
+        A list of Vbr Child Instances.
         """
         return pulumi.get(self, "instances")
 
@@ -118,7 +118,7 @@ class GetRouterVbrChildInstancesResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The deployment status of the associated instance.
+        (String) The deployment status of the associated instance.
         """
         return pulumi.get(self, "status")
 

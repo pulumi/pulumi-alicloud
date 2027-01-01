@@ -83,7 +83,7 @@ export class ServiceQueue extends pulumi.CustomResource {
     }
 
     /**
-     * (Available since v1.223.2) The time when the queue was created.
+     * (Int, Available since v1.223.2) The time when the queue was created.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<number>;
     /**
@@ -99,7 +99,7 @@ export class ServiceQueue extends pulumi.CustomResource {
      */
     declare public readonly enableSse: pulumi.Output<boolean>;
     /**
-     * (Available since v1.291.0) Indicates whether server-side encryption is applied to the queue. The value remains `true` after server-side encryption is disabled because existing messages are still stored as encrypted.
+     * (Bool, Available since v1.291.0) Indicates whether server-side encryption is applied to the queue. The value remains `true` after server-side encryption is disabled because existing messages are still stored as encrypted.
      */
     declare public /*out*/ readonly encryptionEnabled: pulumi.Output<boolean>;
     /**
@@ -131,7 +131,7 @@ export class ServiceQueue extends pulumi.CustomResource {
      */
     declare public readonly queueType: pulumi.Output<string>;
     /**
-     * The encryption algorithm that is used to encrypt the messages in the queue. Valid value: `AES-256-GCM`.
+     * The encryption algorithm that is used to encrypt the messages in the queue. Valid value: `AES-256-GCM`. Valid values: `AES-256-GCM`.
      */
     declare public readonly sseAlgorithm: pulumi.Output<string>;
     /**
@@ -214,7 +214,7 @@ export class ServiceQueue extends pulumi.CustomResource {
  */
 export interface ServiceQueueState {
     /**
-     * (Available since v1.223.2) The time when the queue was created.
+     * (Int, Available since v1.223.2) The time when the queue was created.
      */
     createTime?: pulumi.Input<number | undefined>;
     /**
@@ -230,7 +230,7 @@ export interface ServiceQueueState {
      */
     enableSse?: pulumi.Input<boolean | undefined>;
     /**
-     * (Available since v1.291.0) Indicates whether server-side encryption is applied to the queue. The value remains `true` after server-side encryption is disabled because existing messages are still stored as encrypted.
+     * (Bool, Available since v1.291.0) Indicates whether server-side encryption is applied to the queue. The value remains `true` after server-side encryption is disabled because existing messages are still stored as encrypted.
      */
     encryptionEnabled?: pulumi.Input<boolean | undefined>;
     /**
@@ -262,7 +262,7 @@ export interface ServiceQueueState {
      */
     queueType?: pulumi.Input<string | undefined>;
     /**
-     * The encryption algorithm that is used to encrypt the messages in the queue. Valid value: `AES-256-GCM`.
+     * The encryption algorithm that is used to encrypt the messages in the queue. Valid value: `AES-256-GCM`. Valid values: `AES-256-GCM`.
      */
     sseAlgorithm?: pulumi.Input<string | undefined>;
     /**
@@ -330,7 +330,7 @@ export interface ServiceQueueArgs {
      */
     queueType?: pulumi.Input<string | undefined>;
     /**
-     * The encryption algorithm that is used to encrypt the messages in the queue. Valid value: `AES-256-GCM`.
+     * The encryption algorithm that is used to encrypt the messages in the queue. Valid value: `AES-256-GCM`. Valid values: `AES-256-GCM`.
      */
     sseAlgorithm?: pulumi.Input<string | undefined>;
     /**

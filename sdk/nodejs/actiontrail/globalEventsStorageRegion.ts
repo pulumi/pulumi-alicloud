@@ -11,6 +11,8 @@ import * as utilities from "../utilities";
  *
  * > **NOTE:** Available since v1.201.0.
  *
+ * > **NOTE:** Before changing the storage region, submit an Alibaba Cloud support ticket to obtain access to the `UpdateGlobalEventsStorageRegion` API. This resource manages an account-level setting. Destroying it only removes it from Terraform state; it does not reset the storage region or restore the previous value. To restore a previous region, configure that value and apply before removing the resource.
+ *
  * ## Example Usage
  *
  * ```typescript
@@ -24,7 +26,7 @@ import * as utilities from "../utilities";
  *
  * ## Import
  *
- * Global events storage region not can be imported.
+ * This resource does not support import.
  */
 export class GlobalEventsStorageRegion extends pulumi.CustomResource {
     /**
@@ -66,7 +68,7 @@ export class GlobalEventsStorageRegion extends pulumi.CustomResource {
     }
 
     /**
-     * Global Events Storage Region.
+     * The region ID used to store global events. Valid values: `cn-hangzhou` (China (Hangzhou)), `ap-southeast-1` (Singapore). When omitted, the provider reads the current setting without changing it.
      */
     declare public readonly storageRegion: pulumi.Output<string>;
 
@@ -98,7 +100,7 @@ export class GlobalEventsStorageRegion extends pulumi.CustomResource {
  */
 export interface GlobalEventsStorageRegionState {
     /**
-     * Global Events Storage Region.
+     * The region ID used to store global events. Valid values: `cn-hangzhou` (China (Hangzhou)), `ap-southeast-1` (Singapore). When omitted, the provider reads the current setting without changing it.
      */
     storageRegion?: pulumi.Input<string | undefined>;
 }
@@ -108,7 +110,7 @@ export interface GlobalEventsStorageRegionState {
  */
 export interface GlobalEventsStorageRegionArgs {
     /**
-     * Global Events Storage Region.
+     * The region ID used to store global events. Valid values: `cn-hangzhou` (China (Hangzhou)), `ap-southeast-1` (Singapore). When omitted, the provider reads the current setting without changing it.
      */
     storageRegion?: pulumi.Input<string | undefined>;
 }

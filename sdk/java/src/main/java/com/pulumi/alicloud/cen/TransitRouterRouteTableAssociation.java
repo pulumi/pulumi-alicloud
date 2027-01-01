@@ -162,14 +162,14 @@ public class TransitRouterRouteTableAssociation extends com.pulumi.resources.Cus
         return Codegen.optional(this.dryRun);
     }
     /**
-     * The status of the resource
+     * (String) The status of the resource
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public Output<String> status() {

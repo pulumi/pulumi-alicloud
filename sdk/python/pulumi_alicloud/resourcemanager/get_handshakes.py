@@ -56,7 +56,7 @@ class GetHandshakesResult:
     @pulumi.getter
     def handshakes(self) -> Sequence['outputs.GetHandshakesHandshakeResult']:
         """
-        A list of Resource Manager Handshakes. Each element contains the following attributes:
+        A list of Resource Manager Handshakes.
         """
         return pulumi.get(self, "handshakes")
 
@@ -72,7 +72,7 @@ class GetHandshakesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Resource Manager Handshake IDs.
+        (List) A list of Resource Manager Handshake IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -85,7 +85,7 @@ class GetHandshakesResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the invitation.
+        (String) The status of the invitation.
         """
         return pulumi.get(self, "status")
 
@@ -112,7 +112,7 @@ def get_handshakes(enable_details: Optional[_builtins.bool] = None,
     """
     This data source provides the Resource Manager Handshakes of the current Alibaba Cloud user.
 
-    > **NOTE:**  Available in 1.86.0+.
+    > **NOTE:** Available since v1.86.0+.
 
     ## Example Usage
 
@@ -153,7 +153,7 @@ def get_handshakes_output(enable_details: pulumi.Input[Optional[_builtins.bool]]
     """
     This data source provides the Resource Manager Handshakes of the current Alibaba Cloud user.
 
-    > **NOTE:**  Available in 1.86.0+.
+    > **NOTE:** Available since v1.86.0+.
 
     ## Example Usage
 

@@ -60,7 +60,7 @@ class GetClustersResult:
     @pulumi.getter
     def clusters(self) -> Sequence['outputs.GetClustersClusterResult']:
         """
-        A list of PolarDB clusters. Each element contains the following attributes:
+        A list of PolarDB clusters.
         """
         return pulumi.get(self, "clusters")
 
@@ -68,7 +68,10 @@ class GetClustersResult:
     @pulumi.getter(name="dbType")
     def db_type(self) -> Optional[_builtins.str]:
         """
-        Database type. Value options: MySQL, PostgreSQL and Oracle.
+        (String) Database type. Supported values:
+        - `MySQL`: PolarDB for MySQL.
+        - `PostgreSQL`: PolarDB for PostgreSQL.
+        - `Oracle`: PolarDB for Oracle.
         """
         return pulumi.get(self, "db_type")
 
@@ -81,7 +84,7 @@ class GetClustersResult:
     @pulumi.getter
     def descriptions(self) -> Sequence[_builtins.str]:
         """
-        A list of RDS cluster descriptions.
+        (List) A list of RDS cluster descriptions.
         """
         return pulumi.get(self, "descriptions")
 
@@ -97,7 +100,7 @@ class GetClustersResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of RDS cluster IDs.
+        (List) A list of RDS cluster IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -110,7 +113,7 @@ class GetClustersResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        Status of the cluster.
+        (String) Status of the cluster.
         """
         return pulumi.get(self, "status")
 
@@ -150,38 +153,13 @@ def get_clusters(db_type: Optional[_builtins.str] = None,
 
     > **NOTE:** Available since v1.66.0+.
 
-    ## Example Usage
-
-    ```python
-    import pulumi
-    import pulumi_alicloud as alicloud
-
-    this = alicloud.polardb.get_node_classes(db_type="MySQL",
-        db_version="8.0",
-        pay_type="PostPaid",
-        category="Normal")
-    default = alicloud.vpc.Network("default",
-        vpc_name="terraform-example",
-        cidr_block="172.16.0.0/16")
-    default_switch = alicloud.vpc.Switch("default",
-        vpc_id=default.id,
-        cidr_block="172.16.0.0/24",
-        zone_id=this.classes[0].zone_id,
-        vswitch_name="terraform-example")
-    cluster = alicloud.polardb.Cluster("cluster",
-        db_type="MySQL",
-        db_version="8.0",
-        pay_type="PostPaid",
-        db_node_count=2,
-        db_node_class=this.classes[0].supported_engines[0].available_resources[0].db_node_class,
-        vswitch_id=default_switch.id)
-    polardb_clusters_ds = alicloud.polardb.get_clusters_output(description_regex=cluster.id,
-        status="Running")
-    pulumi.export("firstPolardbClusterId", polardb_clusters_ds.clusters[0].id)
-    ```
+    > **NOTE:** The data source calls `DescribeDBClusterEndpoints` for each matched cluster to fill `connection_string` and `port`, so the RAM user must be granted the `polardb:DescribeDBClusterEndpoints` action in addition to `polardb:DescribeDBClusters`. If that endpoint query fails with a permission, throttling, network or other service error, the whole data source query fails instead of returning empty values. Only a cluster that really has no private endpoint keeps both attributes empty.
 
 
-    :param _builtins.str db_type: Database type. Options are `MySQL`, `Oracle` and `PostgreSQL`. If no value is specified, all types are returned.
+    :param _builtins.str db_type: Database type. If no value is specified, all types are returned. Supported values:
+           - `MySQL`: PolarDB for MySQL.
+           - `PostgreSQL`: PolarDB for PostgreSQL.
+           - `Oracle`: PolarDB for Oracle.
     :param _builtins.str description_regex: A regex string to filter results by cluster description.
     :param Sequence[_builtins.str] ids: A list of PolarDB cluster IDs.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
@@ -223,38 +201,13 @@ def get_clusters_output(db_type: pulumi.Input[Optional[_builtins.str]] = None,
 
     > **NOTE:** Available since v1.66.0+.
 
-    ## Example Usage
-
-    ```python
-    import pulumi
-    import pulumi_alicloud as alicloud
-
-    this = alicloud.polardb.get_node_classes(db_type="MySQL",
-        db_version="8.0",
-        pay_type="PostPaid",
-        category="Normal")
-    default = alicloud.vpc.Network("default",
-        vpc_name="terraform-example",
-        cidr_block="172.16.0.0/16")
-    default_switch = alicloud.vpc.Switch("default",
-        vpc_id=default.id,
-        cidr_block="172.16.0.0/24",
-        zone_id=this.classes[0].zone_id,
-        vswitch_name="terraform-example")
-    cluster = alicloud.polardb.Cluster("cluster",
-        db_type="MySQL",
-        db_version="8.0",
-        pay_type="PostPaid",
-        db_node_count=2,
-        db_node_class=this.classes[0].supported_engines[0].available_resources[0].db_node_class,
-        vswitch_id=default_switch.id)
-    polardb_clusters_ds = alicloud.polardb.get_clusters_output(description_regex=cluster.id,
-        status="Running")
-    pulumi.export("firstPolardbClusterId", polardb_clusters_ds.clusters[0].id)
-    ```
+    > **NOTE:** The data source calls `DescribeDBClusterEndpoints` for each matched cluster to fill `connection_string` and `port`, so the RAM user must be granted the `polardb:DescribeDBClusterEndpoints` action in addition to `polardb:DescribeDBClusters`. If that endpoint query fails with a permission, throttling, network or other service error, the whole data source query fails instead of returning empty values. Only a cluster that really has no private endpoint keeps both attributes empty.
 
 
-    :param _builtins.str db_type: Database type. Options are `MySQL`, `Oracle` and `PostgreSQL`. If no value is specified, all types are returned.
+    :param _builtins.str db_type: Database type. If no value is specified, all types are returned. Supported values:
+           - `MySQL`: PolarDB for MySQL.
+           - `PostgreSQL`: PolarDB for PostgreSQL.
+           - `Oracle`: PolarDB for Oracle.
     :param _builtins.str description_regex: A regex string to filter results by cluster description.
     :param Sequence[_builtins.str] ids: A list of PolarDB cluster IDs.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).

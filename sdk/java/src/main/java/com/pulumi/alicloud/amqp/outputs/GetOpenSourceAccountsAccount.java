@@ -11,12 +11,12 @@ import java.util.Objects;
 @CustomType
 public final class GetOpenSourceAccountsAccount {
     /**
-     * @return Description.
+     * @return (String) Description.
      * 
      */
     private String description;
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     private String id;
@@ -26,26 +26,26 @@ public final class GetOpenSourceAccountsAccount {
      */
     private String instanceId;
     /**
-     * @return User password.
+     * @return (Sensitive, String) User password.
      * 
      */
     private String password;
     /**
-     * @return User name.
+     * @return (String) User name.
      * 
      */
     private String userName;
 
     private GetOpenSourceAccountsAccount() {}
     /**
-     * @return Description.
+     * @return (String) Description.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     public String id() {
@@ -59,14 +59,14 @@ public final class GetOpenSourceAccountsAccount {
         return this.instanceId;
     }
     /**
-     * @return User password.
+     * @return (Sensitive, String) User password.
      * 
      */
     public String password() {
         return this.password;
     }
     /**
-     * @return User name.
+     * @return (String) User name.
      * 
      */
     public String userName() {

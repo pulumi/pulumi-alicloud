@@ -15,6 +15,8 @@ namespace Pulumi.AliCloud.Oss
         /// <summary>
         /// This data source provides the ots instance attachments of the current Alibaba Cloud user.
         /// 
+        /// &gt; **NOTE:** Available since v1.39.0+.
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -45,6 +47,8 @@ namespace Pulumi.AliCloud.Oss
         /// <summary>
         /// This data source provides the ots instance attachments of the current Alibaba Cloud user.
         /// 
+        /// &gt; **NOTE:** Available since v1.39.0+.
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -74,6 +78,8 @@ namespace Pulumi.AliCloud.Oss
 
         /// <summary>
         /// This data source provides the ots instance attachments of the current Alibaba Cloud user.
+        /// 
+        /// &gt; **NOTE:** Available since v1.39.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -161,7 +167,7 @@ namespace Pulumi.AliCloud.Oss
     public sealed class GetInstanceAttachmentsResult
     {
         /// <summary>
-        /// A list of instance attachments. Each element contains the following attributes:
+        /// A list of instance attachments.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetInstanceAttachmentsAttachmentResult> Attachments;
         /// <summary>
@@ -169,17 +175,17 @@ namespace Pulumi.AliCloud.Oss
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The instance name.
+        /// (String) The instance name.
         /// </summary>
         public readonly string InstanceName;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of vpc names.
+        /// (List) A list of vpc names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of vpc ids.
+        /// (List) A list of vpc ids.
         /// </summary>
         public readonly ImmutableArray<string> VpcIds;
 

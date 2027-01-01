@@ -16,6 +16,10 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetDBAuditInstanceResult {
     private @Nullable String descriptionRegex;
+    /**
+     * @return (List) A list of instance descriptions.
+     * 
+     */
     private List<String> descriptions;
     /**
      * @return The provider-assigned unique ID for this managed resource.
@@ -23,14 +27,26 @@ public final class GetDBAuditInstanceResult {
      */
     private String id;
     private List<String> ids;
+    /**
+     * @return A list of apis.
+     * 
+     */
     private List<GetDBAuditInstanceInstance> instances;
     private @Nullable String outputFile;
+    /**
+     * @return (Optional, Map) A map of tags assigned to the dbaudit instance.
+     * 
+     */
     private @Nullable Map<String,String> tags;
 
     private GetDBAuditInstanceResult() {}
     public Optional<String> descriptionRegex() {
         return Optional.ofNullable(this.descriptionRegex);
     }
+    /**
+     * @return (List) A list of instance descriptions.
+     * 
+     */
     public List<String> descriptions() {
         return this.descriptions;
     }
@@ -44,12 +60,20 @@ public final class GetDBAuditInstanceResult {
     public List<String> ids() {
         return this.ids;
     }
+    /**
+     * @return A list of apis.
+     * 
+     */
     public List<GetDBAuditInstanceInstance> instances() {
         return this.instances;
     }
     public Optional<String> outputFile() {
         return Optional.ofNullable(this.outputFile);
     }
+    /**
+     * @return (Optional, Map) A map of tags assigned to the dbaudit instance.
+     * 
+     */
     public Map<String,String> tags() {
         return this.tags == null ? Map.of() : this.tags;
     }

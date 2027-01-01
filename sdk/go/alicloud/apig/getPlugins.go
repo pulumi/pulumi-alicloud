@@ -128,18 +128,18 @@ type GetPluginsArgs struct {
 
 // A collection of values returned by getPlugins.
 type GetPluginsResult struct {
-	// The filter parameter for the gateway instance ID.
+	// (String) The filter parameter for the gateway instance ID.
 	GatewayId *string `pulumi:"gatewayId"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Plugin IDs.
+	// (List) A list of Plugin IDs.
 	Ids        []string `pulumi:"ids"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The plugin class ID.
+	// (String) The plugin class ID.
 	PluginClassId *string `pulumi:"pluginClassId"`
-	// The filter parameter for the plugin class name.
+	// (String) The filter parameter for the plugin class name.
 	PluginClassName *string `pulumi:"pluginClassName"`
-	// A list of Plugin Entries. Each element contains the following attributes:
+	// A list of Plugin Entries.
 	Plugins []GetPluginsPlugin `pulumi:"plugins"`
 }
 
@@ -181,7 +181,7 @@ func (o GetPluginsResultOutput) ToGetPluginsResultOutputWithContext(ctx context.
 	return o
 }
 
-// The filter parameter for the gateway instance ID.
+// (String) The filter parameter for the gateway instance ID.
 func (o GetPluginsResultOutput) GatewayId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetPluginsResult) *string { return v.GatewayId }).(pulumi.StringPtrOutput)
 }
@@ -191,7 +191,7 @@ func (o GetPluginsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPluginsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Plugin IDs.
+// (List) A list of Plugin IDs.
 func (o GetPluginsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetPluginsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -200,17 +200,17 @@ func (o GetPluginsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetPluginsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The plugin class ID.
+// (String) The plugin class ID.
 func (o GetPluginsResultOutput) PluginClassId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetPluginsResult) *string { return v.PluginClassId }).(pulumi.StringPtrOutput)
 }
 
-// The filter parameter for the plugin class name.
+// (String) The filter parameter for the plugin class name.
 func (o GetPluginsResultOutput) PluginClassName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetPluginsResult) *string { return v.PluginClassName }).(pulumi.StringPtrOutput)
 }
 
-// A list of Plugin Entries. Each element contains the following attributes:
+// A list of Plugin Entries.
 func (o GetPluginsResultOutput) Plugins() GetPluginsPluginArrayOutput {
 	return o.ApplyT(func(v GetPluginsResult) []GetPluginsPlugin { return v.Plugins }).(GetPluginsPluginArrayOutput)
 }

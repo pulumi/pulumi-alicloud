@@ -17,14 +17,14 @@ public final class ReplicaSetRoleState extends com.pulumi.resources.ResourceArgs
     public static final ReplicaSetRoleState Empty = new ReplicaSetRoleState();
 
     /**
-     * The connection address of the role.
+     * (String) The connection address of the role.
      * 
      */
     @Import(name="connectionDomain")
     private @Nullable Output<String> connectionDomain;
 
     /**
-     * @return The connection address of the role.
+     * @return (String) The connection address of the role.
      * 
      */
     public Optional<Output<String>> connectionDomain() {
@@ -96,14 +96,14 @@ public final class ReplicaSetRoleState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The role of the related connection string.
+     * (String) The role of the related connection string.
      * 
      */
     @Import(name="replicaSetRole")
     private @Nullable Output<String> replicaSetRole;
 
     /**
-     * @return The role of the related connection string.
+     * @return (String) The role of the related connection string.
      * 
      */
     public Optional<Output<String>> replicaSetRole() {
@@ -156,7 +156,7 @@ public final class ReplicaSetRoleState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param connectionDomain The connection address of the role.
+         * @param connectionDomain (String) The connection address of the role.
          * 
          * @return builder
          * 
@@ -167,7 +167,7 @@ public final class ReplicaSetRoleState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param connectionDomain The connection address of the role.
+         * @param connectionDomain (String) The connection address of the role.
          * 
          * @return builder
          * 
@@ -265,7 +265,7 @@ public final class ReplicaSetRoleState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param replicaSetRole The role of the related connection string.
+         * @param replicaSetRole (String) The role of the related connection string.
          * 
          * @return builder
          * 
@@ -276,7 +276,7 @@ public final class ReplicaSetRoleState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param replicaSetRole The role of the related connection string.
+         * @param replicaSetRole (String) The role of the related connection string.
          * 
          * @return builder
          * 

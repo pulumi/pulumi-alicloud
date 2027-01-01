@@ -17,7 +17,7 @@ public final class AclAclEntry {
      */
     private @Nullable String entry;
     /**
-     * @return The description of the IP entry. The description must be `1` to `256` characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.),and underscores (_).
+     * @return The description of the IP entry. The description must be `1` to `256` characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), underscores (_), and Chinese characters.
      * 
      */
     private @Nullable String entryDescription;
@@ -31,7 +31,7 @@ public final class AclAclEntry {
         return Optional.ofNullable(this.entry);
     }
     /**
-     * @return The description of the IP entry. The description must be `1` to `256` characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.),and underscores (_).
+     * @return The description of the IP entry. The description must be `1` to `256` characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), underscores (_), and Chinese characters.
      * 
      */
     public Optional<String> entryDescription() {

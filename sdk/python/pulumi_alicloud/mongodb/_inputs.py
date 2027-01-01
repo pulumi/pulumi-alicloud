@@ -95,32 +95,35 @@ class InstanceParameterArgs:
 class InstanceReplicaSetArgsDict(TypedDict):
     connection_domain: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The connection address of the node.
+    (String) The connection address of the node.
     """
     connection_port: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The connection port of the node.
+    (String) The connection port of the node.
     """
     network_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The network type of the instance. Valid values: `VPC`.
+    The network type of the instance. Valid values: `Classic`, `VPC`.
+
     > **NOTE:** From 2022.2.21, `network_type` cannot be set to `Classic`. For more information, see[Product Notification](https://www.alibabacloud.com/help/en/mongodb/product-overview/eol-notice-for-apsaradb-for-mongodb-instances-in-the-classic-network)
     """
     replica_set_role: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The role of the node.
+    (String) The role of the node.
     """
     role_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The id of the role.
+    (String) The id of the role.
     """
     vpc_cloud_instance_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    VPC instance ID.
+    (String) VPC instance ID.
     """
     vpc_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The ID of the VPC. > **NOTE:** `vpc_id` is valid only when `network_type` is set to `VPC`.
+    The ID of the VPC. ->
+
+    > **NOTE:** `vpc_id` is valid only when `network_type` is set to `VPC`.
     """
     vswitch_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -139,14 +142,17 @@ class InstanceReplicaSetArgs:
                  vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
                  vswitch_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] connection_domain: The connection address of the node.
-        :param pulumi.Input[_builtins.str] connection_port: The connection port of the node.
-        :param pulumi.Input[_builtins.str] network_type: The network type of the instance. Valid values: `VPC`.
+        :param pulumi.Input[_builtins.str] connection_domain: (String) The connection address of the node.
+        :param pulumi.Input[_builtins.str] connection_port: (String) The connection port of the node.
+        :param pulumi.Input[_builtins.str] network_type: The network type of the instance. Valid values: `Classic`, `VPC`.
+               
                > **NOTE:** From 2022.2.21, `network_type` cannot be set to `Classic`. For more information, see[Product Notification](https://www.alibabacloud.com/help/en/mongodb/product-overview/eol-notice-for-apsaradb-for-mongodb-instances-in-the-classic-network)
-        :param pulumi.Input[_builtins.str] replica_set_role: The role of the node.
-        :param pulumi.Input[_builtins.str] role_id: The id of the role.
-        :param pulumi.Input[_builtins.str] vpc_cloud_instance_id: VPC instance ID.
-        :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC. > **NOTE:** `vpc_id` is valid only when `network_type` is set to `VPC`.
+        :param pulumi.Input[_builtins.str] replica_set_role: (String) The role of the node.
+        :param pulumi.Input[_builtins.str] role_id: (String) The id of the role.
+        :param pulumi.Input[_builtins.str] vpc_cloud_instance_id: (String) VPC instance ID.
+        :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC. ->
+               
+               > **NOTE:** `vpc_id` is valid only when `network_type` is set to `VPC`.
         :param pulumi.Input[_builtins.str] vswitch_id: The virtual switch ID to launch DB instances in one VPC.
         """
         if connection_domain is not None:
@@ -170,7 +176,7 @@ class InstanceReplicaSetArgs:
     @pulumi.getter(name="connectionDomain")
     def connection_domain(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The connection address of the node.
+        (String) The connection address of the node.
         """
         return pulumi.get(self, "connection_domain")
 
@@ -182,7 +188,7 @@ class InstanceReplicaSetArgs:
     @pulumi.getter(name="connectionPort")
     def connection_port(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The connection port of the node.
+        (String) The connection port of the node.
         """
         return pulumi.get(self, "connection_port")
 
@@ -194,7 +200,8 @@ class InstanceReplicaSetArgs:
     @pulumi.getter(name="networkType")
     def network_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The network type of the instance. Valid values: `VPC`.
+        The network type of the instance. Valid values: `Classic`, `VPC`.
+
         > **NOTE:** From 2022.2.21, `network_type` cannot be set to `Classic`. For more information, see[Product Notification](https://www.alibabacloud.com/help/en/mongodb/product-overview/eol-notice-for-apsaradb-for-mongodb-instances-in-the-classic-network)
         """
         return pulumi.get(self, "network_type")
@@ -207,7 +214,7 @@ class InstanceReplicaSetArgs:
     @pulumi.getter(name="replicaSetRole")
     def replica_set_role(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The role of the node.
+        (String) The role of the node.
         """
         return pulumi.get(self, "replica_set_role")
 
@@ -219,7 +226,7 @@ class InstanceReplicaSetArgs:
     @pulumi.getter(name="roleId")
     def role_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The id of the role.
+        (String) The id of the role.
         """
         return pulumi.get(self, "role_id")
 
@@ -231,7 +238,7 @@ class InstanceReplicaSetArgs:
     @pulumi.getter(name="vpcCloudInstanceId")
     def vpc_cloud_instance_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        VPC instance ID.
+        (String) VPC instance ID.
         """
         return pulumi.get(self, "vpc_cloud_instance_id")
 
@@ -243,7 +250,9 @@ class InstanceReplicaSetArgs:
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the VPC. > **NOTE:** `vpc_id` is valid only when `network_type` is set to `VPC`.
+        The ID of the VPC. ->
+
+        > **NOTE:** `vpc_id` is valid only when `network_type` is set to `VPC`.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -336,19 +345,19 @@ class InstanceSecurityIpGroupArgs:
 class InstanceZoneInfoArgsDict(TypedDict):
     ins_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The ID of the node.
+    (String) The ID of the node.
     """
     node_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The type of the node.
+    (String) The type of the node.
     """
     role_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The id of the role.
+    (String) The id of the role.
     """
     role_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The role of the node.
+    (String) The role of the node.
     """
     zone_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -366,10 +375,10 @@ class InstanceZoneInfoArgs:
                  role_type: pulumi.Input[Optional[_builtins.str]] = None,
                  zone_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] ins_name: The ID of the node.
-        :param pulumi.Input[_builtins.str] node_type: The type of the node.
-        :param pulumi.Input[_builtins.str] role_id: The id of the role.
-        :param pulumi.Input[_builtins.str] role_type: The role of the node.
+        :param pulumi.Input[_builtins.str] ins_name: (String) The ID of the node.
+        :param pulumi.Input[_builtins.str] node_type: (String) The type of the node.
+        :param pulumi.Input[_builtins.str] role_id: (String) The id of the role.
+        :param pulumi.Input[_builtins.str] role_type: (String) The role of the node.
         :param pulumi.Input[_builtins.str] zone_id: The Zone to launch the DB instance. it supports multiple zone.
                If it is a multi-zone and `vswitch_id` is specified, the vswitch must in one of them.
                The multiple zone ID can be retrieved by setting `multi` to "true" in the data source `get_zones`.
@@ -389,7 +398,7 @@ class InstanceZoneInfoArgs:
     @pulumi.getter(name="insName")
     def ins_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the node.
+        (String) The ID of the node.
         """
         return pulumi.get(self, "ins_name")
 
@@ -401,7 +410,7 @@ class InstanceZoneInfoArgs:
     @pulumi.getter(name="nodeType")
     def node_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the node.
+        (String) The type of the node.
         """
         return pulumi.get(self, "node_type")
 
@@ -413,7 +422,7 @@ class InstanceZoneInfoArgs:
     @pulumi.getter(name="roleId")
     def role_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The id of the role.
+        (String) The id of the role.
         """
         return pulumi.get(self, "role_id")
 
@@ -425,7 +434,7 @@ class InstanceZoneInfoArgs:
     @pulumi.getter(name="roleType")
     def role_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The role of the node.
+        (String) The role of the node.
         """
         return pulumi.get(self, "role_type")
 
@@ -451,27 +460,27 @@ class InstanceZoneInfoArgs:
 class PublicNetworkAddressReplicaSetArgsDict(TypedDict):
     connection_domain: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The connection address of the node.
+    (String) The connection address of the node.
     """
     connection_port: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The connection port of the node.
+    (String) The connection port of the node.
     """
     connection_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The connection type.
+    (String) The connection type.
     """
     network_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The network type, should be always "Public".
+    (String) The network type, should be always "Public".
     """
     replica_set_role: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The role of the node.
+    (String) The role of the node.
     """
     role_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The id of the role.
+    (String) The id of the role.
     """
 
 @pulumi.input_type
@@ -484,12 +493,12 @@ class PublicNetworkAddressReplicaSetArgs:
                  replica_set_role: pulumi.Input[Optional[_builtins.str]] = None,
                  role_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] connection_domain: The connection address of the node.
-        :param pulumi.Input[_builtins.str] connection_port: The connection port of the node.
-        :param pulumi.Input[_builtins.str] connection_type: The connection type.
-        :param pulumi.Input[_builtins.str] network_type: The network type, should be always "Public".
-        :param pulumi.Input[_builtins.str] replica_set_role: The role of the node.
-        :param pulumi.Input[_builtins.str] role_id: The id of the role.
+        :param pulumi.Input[_builtins.str] connection_domain: (String) The connection address of the node.
+        :param pulumi.Input[_builtins.str] connection_port: (String) The connection port of the node.
+        :param pulumi.Input[_builtins.str] connection_type: (String) The connection type.
+        :param pulumi.Input[_builtins.str] network_type: (String) The network type, should be always "Public".
+        :param pulumi.Input[_builtins.str] replica_set_role: (String) The role of the node.
+        :param pulumi.Input[_builtins.str] role_id: (String) The id of the role.
         """
         if connection_domain is not None:
             pulumi.set(__self__, "connection_domain", connection_domain)
@@ -508,7 +517,7 @@ class PublicNetworkAddressReplicaSetArgs:
     @pulumi.getter(name="connectionDomain")
     def connection_domain(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The connection address of the node.
+        (String) The connection address of the node.
         """
         return pulumi.get(self, "connection_domain")
 
@@ -520,7 +529,7 @@ class PublicNetworkAddressReplicaSetArgs:
     @pulumi.getter(name="connectionPort")
     def connection_port(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The connection port of the node.
+        (String) The connection port of the node.
         """
         return pulumi.get(self, "connection_port")
 
@@ -532,7 +541,7 @@ class PublicNetworkAddressReplicaSetArgs:
     @pulumi.getter(name="connectionType")
     def connection_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The connection type.
+        (String) The connection type.
         """
         return pulumi.get(self, "connection_type")
 
@@ -544,7 +553,7 @@ class PublicNetworkAddressReplicaSetArgs:
     @pulumi.getter(name="networkType")
     def network_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The network type, should be always "Public".
+        (String) The network type, should be always "Public".
         """
         return pulumi.get(self, "network_type")
 
@@ -556,7 +565,7 @@ class PublicNetworkAddressReplicaSetArgs:
     @pulumi.getter(name="replicaSetRole")
     def replica_set_role(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The role of the node.
+        (String) The role of the node.
         """
         return pulumi.get(self, "replica_set_role")
 
@@ -568,7 +577,7 @@ class PublicNetworkAddressReplicaSetArgs:
     @pulumi.getter(name="roleId")
     def role_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The id of the role.
+        (String) The id of the role.
         """
         return pulumi.get(self, "role_id")
 
@@ -649,15 +658,15 @@ class ServerlessInstanceSecurityIpGroupArgs:
 class ShardingInstanceConfigServerListArgsDict(TypedDict):
     connect_string: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The connection address of the Config Server node.
+    (String) The connection address of the Config Server node.
     """
     max_connections: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The max connections of the Config Server node.
+    (Int) The max connections of the Config Server node.
     """
     max_iops: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The maximum IOPS of the Config Server node.
+    (Int) The maximum IOPS of the Config Server node.
     """
     node_class: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -665,11 +674,11 @@ class ShardingInstanceConfigServerListArgsDict(TypedDict):
     """
     node_description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The description of the Config Server node.
+    (String) The description of the Config Server node.
     """
     node_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The ID of the Config Server node.
+    (String) The ID of the Config Server node.
     """
     node_storage: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -677,7 +686,7 @@ class ShardingInstanceConfigServerListArgsDict(TypedDict):
     """
     port: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The connection port of the Config Server node.
+    (Int) The connection port of the Config Server node.
     """
 
 @pulumi.input_type
@@ -692,14 +701,14 @@ class ShardingInstanceConfigServerListArgs:
                  node_storage: pulumi.Input[Optional[_builtins.int]] = None,
                  port: pulumi.Input[Optional[_builtins.int]] = None):
         """
-        :param pulumi.Input[_builtins.str] connect_string: The connection address of the Config Server node.
-        :param pulumi.Input[_builtins.int] max_connections: The max connections of the Config Server node.
-        :param pulumi.Input[_builtins.int] max_iops: The maximum IOPS of the Config Server node.
+        :param pulumi.Input[_builtins.str] connect_string: (String) The connection address of the Config Server node.
+        :param pulumi.Input[_builtins.int] max_connections: (Int) The max connections of the Config Server node.
+        :param pulumi.Input[_builtins.int] max_iops: (Int) The maximum IOPS of the Config Server node.
         :param pulumi.Input[_builtins.str] node_class: The instance type of the ConfigServer node. Valid values: `mdb.shard.2x.xlarge.d`, `dds.cs.mid`.
-        :param pulumi.Input[_builtins.str] node_description: The description of the Config Server node.
-        :param pulumi.Input[_builtins.str] node_id: The ID of the Config Server node.
+        :param pulumi.Input[_builtins.str] node_description: (String) The description of the Config Server node.
+        :param pulumi.Input[_builtins.str] node_id: (String) The ID of the Config Server node.
         :param pulumi.Input[_builtins.int] node_storage: The storage space of the ConfigServer node.
-        :param pulumi.Input[_builtins.int] port: The connection port of the Config Server node.
+        :param pulumi.Input[_builtins.int] port: (Int) The connection port of the Config Server node.
         """
         if connect_string is not None:
             pulumi.set(__self__, "connect_string", connect_string)
@@ -722,7 +731,7 @@ class ShardingInstanceConfigServerListArgs:
     @pulumi.getter(name="connectString")
     def connect_string(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The connection address of the Config Server node.
+        (String) The connection address of the Config Server node.
         """
         return pulumi.get(self, "connect_string")
 
@@ -734,7 +743,7 @@ class ShardingInstanceConfigServerListArgs:
     @pulumi.getter(name="maxConnections")
     def max_connections(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The max connections of the Config Server node.
+        (Int) The max connections of the Config Server node.
         """
         return pulumi.get(self, "max_connections")
 
@@ -746,7 +755,7 @@ class ShardingInstanceConfigServerListArgs:
     @pulumi.getter(name="maxIops")
     def max_iops(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The maximum IOPS of the Config Server node.
+        (Int) The maximum IOPS of the Config Server node.
         """
         return pulumi.get(self, "max_iops")
 
@@ -770,7 +779,7 @@ class ShardingInstanceConfigServerListArgs:
     @pulumi.getter(name="nodeDescription")
     def node_description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The description of the Config Server node.
+        (String) The description of the Config Server node.
         """
         return pulumi.get(self, "node_description")
 
@@ -782,7 +791,7 @@ class ShardingInstanceConfigServerListArgs:
     @pulumi.getter(name="nodeId")
     def node_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the Config Server node.
+        (String) The ID of the Config Server node.
         """
         return pulumi.get(self, "node_id")
 
@@ -806,7 +815,7 @@ class ShardingInstanceConfigServerListArgs:
     @pulumi.getter
     def port(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The connection port of the Config Server node.
+        (Int) The connection port of the Config Server node.
         """
         return pulumi.get(self, "port")
 
@@ -822,15 +831,15 @@ class ShardingInstanceMongoListArgsDict(TypedDict):
     """
     connect_string: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The connection address of the Config Server node.
+    (String) The connection address of the Config Server node.
     """
     node_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The ID of the Config Server node.
+    (String) The ID of the Config Server node.
     """
     port: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The connection port of the Config Server node.
+    (Int) The connection port of the Config Server node.
     """
 
 @pulumi.input_type
@@ -842,9 +851,9 @@ class ShardingInstanceMongoListArgs:
                  port: pulumi.Input[Optional[_builtins.int]] = None):
         """
         :param pulumi.Input[_builtins.str] node_class: The instance type of the mongo node. see [Instance specifications](https://www.alibabacloud.com/help/doc-detail/57141.htm).
-        :param pulumi.Input[_builtins.str] connect_string: The connection address of the Config Server node.
-        :param pulumi.Input[_builtins.str] node_id: The ID of the Config Server node.
-        :param pulumi.Input[_builtins.int] port: The connection port of the Config Server node.
+        :param pulumi.Input[_builtins.str] connect_string: (String) The connection address of the Config Server node.
+        :param pulumi.Input[_builtins.str] node_id: (String) The ID of the Config Server node.
+        :param pulumi.Input[_builtins.int] port: (Int) The connection port of the Config Server node.
         """
         pulumi.set(__self__, "node_class", node_class)
         if connect_string is not None:
@@ -870,7 +879,7 @@ class ShardingInstanceMongoListArgs:
     @pulumi.getter(name="connectString")
     def connect_string(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The connection address of the Config Server node.
+        (String) The connection address of the Config Server node.
         """
         return pulumi.get(self, "connect_string")
 
@@ -882,7 +891,7 @@ class ShardingInstanceMongoListArgs:
     @pulumi.getter(name="nodeId")
     def node_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the Config Server node.
+        (String) The ID of the Config Server node.
         """
         return pulumi.get(self, "node_id")
 
@@ -894,7 +903,7 @@ class ShardingInstanceMongoListArgs:
     @pulumi.getter
     def port(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The connection port of the Config Server node.
+        (Int) The connection port of the Config Server node.
         """
         return pulumi.get(self, "port")
 
@@ -1032,7 +1041,7 @@ class ShardingInstanceShardListArgsDict(TypedDict):
     """
     node_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The ID of the Config Server node.
+    (String) The ID of the Config Server node.
     """
     readonly_replicas: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -1051,7 +1060,7 @@ class ShardingInstanceShardListArgs:
         :param pulumi.Input[_builtins.int] node_storage: The storage space of the shard node.
                - Custom storage space; value range: [10, 1,000]
                - 10-GB increments. Unit: GB.
-        :param pulumi.Input[_builtins.str] node_id: The ID of the Config Server node.
+        :param pulumi.Input[_builtins.str] node_id: (String) The ID of the Config Server node.
         :param pulumi.Input[_builtins.int] readonly_replicas: The number of read-only nodes in shard node Default value: `0`. Valid values: `0` to `5`.
         """
         pulumi.set(__self__, "node_class", node_class)
@@ -1091,7 +1100,7 @@ class ShardingInstanceShardListArgs:
     @pulumi.getter(name="nodeId")
     def node_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the Config Server node.
+        (String) The ID of the Config Server node.
         """
         return pulumi.get(self, "node_id")
 
@@ -1115,19 +1124,19 @@ class ShardingInstanceShardListArgs:
 class ShardingInstanceZoneInfoArgsDict(TypedDict):
     ins_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The ID of the node.
+    (String) The ID of the node.
     """
     node_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The type of the node.
+    (String) The type of the node.
     """
     role_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The role ID.
+    (String) The role ID.
     """
     role_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The role of the node.
+    (String) The role of the node.
     """
     zone_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -1144,10 +1153,10 @@ class ShardingInstanceZoneInfoArgs:
                  role_type: pulumi.Input[Optional[_builtins.str]] = None,
                  zone_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] ins_name: The ID of the node.
-        :param pulumi.Input[_builtins.str] node_type: The type of the node.
-        :param pulumi.Input[_builtins.str] role_id: The role ID.
-        :param pulumi.Input[_builtins.str] role_type: The role of the node.
+        :param pulumi.Input[_builtins.str] ins_name: (String) The ID of the node.
+        :param pulumi.Input[_builtins.str] node_type: (String) The type of the node.
+        :param pulumi.Input[_builtins.str] role_id: (String) The role ID.
+        :param pulumi.Input[_builtins.str] role_type: (String) The role of the node.
         :param pulumi.Input[_builtins.str] zone_id: The Zone to launch the DB instance. MongoDB Sharding Instance does not support multiple-zone.
                If it is a multi-zone and `vswitch_id` is specified, the vswitch must in one of them.
         """
@@ -1166,7 +1175,7 @@ class ShardingInstanceZoneInfoArgs:
     @pulumi.getter(name="insName")
     def ins_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the node.
+        (String) The ID of the node.
         """
         return pulumi.get(self, "ins_name")
 
@@ -1178,7 +1187,7 @@ class ShardingInstanceZoneInfoArgs:
     @pulumi.getter(name="nodeType")
     def node_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the node.
+        (String) The type of the node.
         """
         return pulumi.get(self, "node_type")
 
@@ -1190,7 +1199,7 @@ class ShardingInstanceZoneInfoArgs:
     @pulumi.getter(name="roleId")
     def role_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The role ID.
+        (String) The role ID.
         """
         return pulumi.get(self, "role_id")
 
@@ -1202,7 +1211,7 @@ class ShardingInstanceZoneInfoArgs:
     @pulumi.getter(name="roleType")
     def role_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The role of the node.
+        (String) The role of the node.
         """
         return pulumi.get(self, "role_type")
 
@@ -1227,19 +1236,19 @@ class ShardingInstanceZoneInfoArgs:
 class ShardingNetworkPrivateAddressNetworkAddressArgsDict(TypedDict):
     expired_time: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The remaining duration of the classic network endpoint.
+    (String) The remaining duration of the classic network endpoint.
     """
     ip_address: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The IP address of the instance.
+    (String) The IP address of the instance.
     """
     network_address: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The connection string of the instance.
+    (String) The connection string of the instance.
     """
     network_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The network type of the instance.
+    (String) The network type of the instance.
     """
     node_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -1247,23 +1256,23 @@ class ShardingNetworkPrivateAddressNetworkAddressArgsDict(TypedDict):
     """
     node_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The type of the node.
+    (String) The type of the node.
     """
     port: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The port that is used to connect to the instance.
+    (String) The port that is used to connect to the instance.
     """
     role: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The role of the node.
+    (String) The role of the node.
     """
     vpc_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The ID of the VPC.
+    (String) The ID of the VPC.
     """
     vswitch_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The ID of the vSwitch in the VPC.
+    (String) The ID of the vSwitch in the VPC.
     """
 
 @pulumi.input_type
@@ -1280,16 +1289,16 @@ class ShardingNetworkPrivateAddressNetworkAddressArgs:
                  vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
                  vswitch_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] expired_time: The remaining duration of the classic network endpoint.
-        :param pulumi.Input[_builtins.str] ip_address: The IP address of the instance.
-        :param pulumi.Input[_builtins.str] network_address: The connection string of the instance.
-        :param pulumi.Input[_builtins.str] network_type: The network type of the instance.
+        :param pulumi.Input[_builtins.str] expired_time: (String) The remaining duration of the classic network endpoint.
+        :param pulumi.Input[_builtins.str] ip_address: (String) The IP address of the instance.
+        :param pulumi.Input[_builtins.str] network_address: (String) The connection string of the instance.
+        :param pulumi.Input[_builtins.str] network_type: (String) The network type of the instance.
         :param pulumi.Input[_builtins.str] node_id: The ID of the Shard node or ConfigServer node.
-        :param pulumi.Input[_builtins.str] node_type: The type of the node.
-        :param pulumi.Input[_builtins.str] port: The port that is used to connect to the instance.
-        :param pulumi.Input[_builtins.str] role: The role of the node.
-        :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC.
-        :param pulumi.Input[_builtins.str] vswitch_id: The ID of the vSwitch in the VPC.
+        :param pulumi.Input[_builtins.str] node_type: (String) The type of the node.
+        :param pulumi.Input[_builtins.str] port: (String) The port that is used to connect to the instance.
+        :param pulumi.Input[_builtins.str] role: (String) The role of the node.
+        :param pulumi.Input[_builtins.str] vpc_id: (String) The ID of the VPC.
+        :param pulumi.Input[_builtins.str] vswitch_id: (String) The ID of the vSwitch in the VPC.
         """
         if expired_time is not None:
             pulumi.set(__self__, "expired_time", expired_time)
@@ -1316,7 +1325,7 @@ class ShardingNetworkPrivateAddressNetworkAddressArgs:
     @pulumi.getter(name="expiredTime")
     def expired_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The remaining duration of the classic network endpoint.
+        (String) The remaining duration of the classic network endpoint.
         """
         return pulumi.get(self, "expired_time")
 
@@ -1328,7 +1337,7 @@ class ShardingNetworkPrivateAddressNetworkAddressArgs:
     @pulumi.getter(name="ipAddress")
     def ip_address(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The IP address of the instance.
+        (String) The IP address of the instance.
         """
         return pulumi.get(self, "ip_address")
 
@@ -1340,7 +1349,7 @@ class ShardingNetworkPrivateAddressNetworkAddressArgs:
     @pulumi.getter(name="networkAddress")
     def network_address(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The connection string of the instance.
+        (String) The connection string of the instance.
         """
         return pulumi.get(self, "network_address")
 
@@ -1352,7 +1361,7 @@ class ShardingNetworkPrivateAddressNetworkAddressArgs:
     @pulumi.getter(name="networkType")
     def network_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The network type of the instance.
+        (String) The network type of the instance.
         """
         return pulumi.get(self, "network_type")
 
@@ -1376,7 +1385,7 @@ class ShardingNetworkPrivateAddressNetworkAddressArgs:
     @pulumi.getter(name="nodeType")
     def node_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the node.
+        (String) The type of the node.
         """
         return pulumi.get(self, "node_type")
 
@@ -1388,7 +1397,7 @@ class ShardingNetworkPrivateAddressNetworkAddressArgs:
     @pulumi.getter
     def port(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The port that is used to connect to the instance.
+        (String) The port that is used to connect to the instance.
         """
         return pulumi.get(self, "port")
 
@@ -1400,7 +1409,7 @@ class ShardingNetworkPrivateAddressNetworkAddressArgs:
     @pulumi.getter
     def role(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The role of the node.
+        (String) The role of the node.
         """
         return pulumi.get(self, "role")
 
@@ -1412,7 +1421,7 @@ class ShardingNetworkPrivateAddressNetworkAddressArgs:
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the VPC.
+        (String) The ID of the VPC.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -1424,7 +1433,7 @@ class ShardingNetworkPrivateAddressNetworkAddressArgs:
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the vSwitch in the VPC.
+        (String) The ID of the vSwitch in the VPC.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -1436,19 +1445,19 @@ class ShardingNetworkPrivateAddressNetworkAddressArgs:
 class ShardingNetworkPublicAddressNetworkAddressArgsDict(TypedDict):
     expired_time: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The remaining duration of the classic network address. Unit: `seconds`.
+    (String) The remaining duration of the classic network address. Unit: `seconds`.
     """
     ip_address: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The IP address of the instance.
+    (String) The IP address of the instance.
     """
     network_address: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The endpoint of the instance.
+    (String) The endpoint of the instance.
     """
     network_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The network type.
+    (String) The network type.
     """
     node_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -1456,23 +1465,23 @@ class ShardingNetworkPublicAddressNetworkAddressArgsDict(TypedDict):
     """
     node_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The type of the node.
+    (String) The type of the node.
     """
     port: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The port number.
+    (String) The port number.
     """
     role: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The role of the node.
+    (String) The role of the node.
     """
     vpc_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The ID of the VPC.
+    (String) The ID of the VPC.
     """
     vswitch_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The vSwitch ID of the VPC.
+    (String) The vSwitch ID of the VPC.
     """
 
 @pulumi.input_type
@@ -1489,16 +1498,16 @@ class ShardingNetworkPublicAddressNetworkAddressArgs:
                  vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
                  vswitch_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] expired_time: The remaining duration of the classic network address. Unit: `seconds`.
-        :param pulumi.Input[_builtins.str] ip_address: The IP address of the instance.
-        :param pulumi.Input[_builtins.str] network_address: The endpoint of the instance.
-        :param pulumi.Input[_builtins.str] network_type: The network type.
+        :param pulumi.Input[_builtins.str] expired_time: (String) The remaining duration of the classic network address. Unit: `seconds`.
+        :param pulumi.Input[_builtins.str] ip_address: (String) The IP address of the instance.
+        :param pulumi.Input[_builtins.str] network_address: (String) The endpoint of the instance.
+        :param pulumi.Input[_builtins.str] network_type: (String) The network type.
         :param pulumi.Input[_builtins.str] node_id: The ID of the `mongos`, `shard`, or `Configserver` node in the sharded cluster instance.
-        :param pulumi.Input[_builtins.str] node_type: The type of the node.
-        :param pulumi.Input[_builtins.str] port: The port number.
-        :param pulumi.Input[_builtins.str] role: The role of the node.
-        :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC.
-        :param pulumi.Input[_builtins.str] vswitch_id: The vSwitch ID of the VPC.
+        :param pulumi.Input[_builtins.str] node_type: (String) The type of the node.
+        :param pulumi.Input[_builtins.str] port: (String) The port number.
+        :param pulumi.Input[_builtins.str] role: (String) The role of the node.
+        :param pulumi.Input[_builtins.str] vpc_id: (String) The ID of the VPC.
+        :param pulumi.Input[_builtins.str] vswitch_id: (String) The vSwitch ID of the VPC.
         """
         if expired_time is not None:
             pulumi.set(__self__, "expired_time", expired_time)
@@ -1525,7 +1534,7 @@ class ShardingNetworkPublicAddressNetworkAddressArgs:
     @pulumi.getter(name="expiredTime")
     def expired_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The remaining duration of the classic network address. Unit: `seconds`.
+        (String) The remaining duration of the classic network address. Unit: `seconds`.
         """
         return pulumi.get(self, "expired_time")
 
@@ -1537,7 +1546,7 @@ class ShardingNetworkPublicAddressNetworkAddressArgs:
     @pulumi.getter(name="ipAddress")
     def ip_address(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The IP address of the instance.
+        (String) The IP address of the instance.
         """
         return pulumi.get(self, "ip_address")
 
@@ -1549,7 +1558,7 @@ class ShardingNetworkPublicAddressNetworkAddressArgs:
     @pulumi.getter(name="networkAddress")
     def network_address(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The endpoint of the instance.
+        (String) The endpoint of the instance.
         """
         return pulumi.get(self, "network_address")
 
@@ -1561,7 +1570,7 @@ class ShardingNetworkPublicAddressNetworkAddressArgs:
     @pulumi.getter(name="networkType")
     def network_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The network type.
+        (String) The network type.
         """
         return pulumi.get(self, "network_type")
 
@@ -1585,7 +1594,7 @@ class ShardingNetworkPublicAddressNetworkAddressArgs:
     @pulumi.getter(name="nodeType")
     def node_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the node.
+        (String) The type of the node.
         """
         return pulumi.get(self, "node_type")
 
@@ -1597,7 +1606,7 @@ class ShardingNetworkPublicAddressNetworkAddressArgs:
     @pulumi.getter
     def port(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The port number.
+        (String) The port number.
         """
         return pulumi.get(self, "port")
 
@@ -1609,7 +1618,7 @@ class ShardingNetworkPublicAddressNetworkAddressArgs:
     @pulumi.getter
     def role(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The role of the node.
+        (String) The role of the node.
         """
         return pulumi.get(self, "role")
 
@@ -1621,7 +1630,7 @@ class ShardingNetworkPublicAddressNetworkAddressArgs:
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the VPC.
+        (String) The ID of the VPC.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -1633,7 +1642,7 @@ class ShardingNetworkPublicAddressNetworkAddressArgs:
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The vSwitch ID of the VPC.
+        (String) The vSwitch ID of the VPC.
         """
         return pulumi.get(self, "vswitch_id")
 

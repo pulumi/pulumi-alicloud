@@ -241,7 +241,13 @@ namespace Pulumi.AliCloud.CloudControl
         private Dictionary<string, string>? _desireAttributes;
 
         /// <summary>
-        /// This property represent the detailed configuration of the Resource which you are going to get price.  Give same content as DesireAttributes of the 'Resource' Resource when start Create operation. 'PaymentType' is necessary when in DesireAttributes.  Here is a probably example when you get the price of SLB LoadBalancer:```json{"LoadBalancerName": "cc-test","Bandwidth": 6,"PaymentType": "PayAsYouGo","AddressType": "internet","LoadBalancerSpec": "slb.s3.small","InternetChargeType": "paybybandwidth"} Only flat string values are supported. It conflicts with `DesireAttributesJson`.
+        /// This property represent the detailed configuration of the Resource which you are going to get price.  Give same content as DesireAttributes of the `Resource` Resource when start Create operation. `PaymentType` is necessary when in DesireAttributes.  Here is a probably example when you get the price of SLB LoadBalancer:
+        /// 
+        /// ```json
+        /// {"LoadBalancerName": "cc-test","Bandwidth": 6,"PaymentType": "PayAsYouGo","AddressType": "internet","LoadBalancerSpec": "slb.s3.small","InternetChargeType": "paybybandwidth"}
+        /// ```
+        /// 
+        /// Only flat string values are supported. It conflicts with `DesireAttributesJson`.
         /// </summary>
         public Dictionary<string, string> DesireAttributes
         {
@@ -250,7 +256,11 @@ namespace Pulumi.AliCloud.CloudControl
         }
 
         /// <summary>
-        /// The desired attributes in JSON format, which supports nested objects and arrays, such as the `SystemDisk` of an ECS instance. It has the same purpose as `DesireAttributes` and conflicts with it. Here is a probably example when you get the price of an ECS instance:```json{"InstanceType": "ecs.g7.large", "SystemDisk": {"Category": "CloudEssd"}}
+        /// The desired attributes in JSON format, which supports nested objects and arrays, such as the `SystemDisk` of an ECS instance. It has the same purpose as `DesireAttributes` and conflicts with it. Here is a probably example when you get the price of an ECS instance:
+        /// 
+        /// ```json
+        /// {"InstanceType": "ecs.g7.large", "SystemDisk": {"Category": "cloud_essd"}}
+        /// ```
         /// </summary>
         [Input("desireAttributesJson")]
         public string? DesireAttributesJson { get; set; }
@@ -285,7 +295,13 @@ namespace Pulumi.AliCloud.CloudControl
         private InputMap<string>? _desireAttributes;
 
         /// <summary>
-        /// This property represent the detailed configuration of the Resource which you are going to get price.  Give same content as DesireAttributes of the 'Resource' Resource when start Create operation. 'PaymentType' is necessary when in DesireAttributes.  Here is a probably example when you get the price of SLB LoadBalancer:```json{"LoadBalancerName": "cc-test","Bandwidth": 6,"PaymentType": "PayAsYouGo","AddressType": "internet","LoadBalancerSpec": "slb.s3.small","InternetChargeType": "paybybandwidth"} Only flat string values are supported. It conflicts with `DesireAttributesJson`.
+        /// This property represent the detailed configuration of the Resource which you are going to get price.  Give same content as DesireAttributes of the `Resource` Resource when start Create operation. `PaymentType` is necessary when in DesireAttributes.  Here is a probably example when you get the price of SLB LoadBalancer:
+        /// 
+        /// ```json
+        /// {"LoadBalancerName": "cc-test","Bandwidth": 6,"PaymentType": "PayAsYouGo","AddressType": "internet","LoadBalancerSpec": "slb.s3.small","InternetChargeType": "paybybandwidth"}
+        /// ```
+        /// 
+        /// Only flat string values are supported. It conflicts with `DesireAttributesJson`.
         /// </summary>
         public InputMap<string> DesireAttributes
         {
@@ -294,7 +310,11 @@ namespace Pulumi.AliCloud.CloudControl
         }
 
         /// <summary>
-        /// The desired attributes in JSON format, which supports nested objects and arrays, such as the `SystemDisk` of an ECS instance. It has the same purpose as `DesireAttributes` and conflicts with it. Here is a probably example when you get the price of an ECS instance:```json{"InstanceType": "ecs.g7.large", "SystemDisk": {"Category": "CloudEssd"}}
+        /// The desired attributes in JSON format, which supports nested objects and arrays, such as the `SystemDisk` of an ECS instance. It has the same purpose as `DesireAttributes` and conflicts with it. Here is a probably example when you get the price of an ECS instance:
+        /// 
+        /// ```json
+        /// {"InstanceType": "ecs.g7.large", "SystemDisk": {"Category": "cloud_essd"}}
+        /// ```
         /// </summary>
         [Input("desireAttributesJson")]
         public Input<string>? DesireAttributesJson { get; set; }

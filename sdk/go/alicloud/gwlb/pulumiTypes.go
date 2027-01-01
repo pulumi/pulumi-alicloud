@@ -131,9 +131,9 @@ func (o LoadBalancerZoneMappingArrayOutput) Index(i pulumi.IntInput) LoadBalance
 }
 
 type LoadBalancerZoneMappingLoadBalancerAddress struct {
-	// The ID of the elastic network interface (ENI) used by the GWLB instance.
+	// (String) The ID of the elastic network interface (ENI) used by the GWLB instance.
 	EniId *string `pulumi:"eniId"`
-	// The private IPv4 address.
+	// (String) The private IPv4 address.
 	PrivateIpv4Address *string `pulumi:"privateIpv4Address"`
 }
 
@@ -149,9 +149,9 @@ type LoadBalancerZoneMappingLoadBalancerAddressInput interface {
 }
 
 type LoadBalancerZoneMappingLoadBalancerAddressArgs struct {
-	// The ID of the elastic network interface (ENI) used by the GWLB instance.
+	// (String) The ID of the elastic network interface (ENI) used by the GWLB instance.
 	EniId pulumi.StringPtrInput `pulumi:"eniId"`
-	// The private IPv4 address.
+	// (String) The private IPv4 address.
 	PrivateIpv4Address pulumi.StringPtrInput `pulumi:"privateIpv4Address"`
 }
 
@@ -206,12 +206,12 @@ func (o LoadBalancerZoneMappingLoadBalancerAddressOutput) ToLoadBalancerZoneMapp
 	return o
 }
 
-// The ID of the elastic network interface (ENI) used by the GWLB instance.
+// (String) The ID of the elastic network interface (ENI) used by the GWLB instance.
 func (o LoadBalancerZoneMappingLoadBalancerAddressOutput) EniId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LoadBalancerZoneMappingLoadBalancerAddress) *string { return v.EniId }).(pulumi.StringPtrOutput)
 }
 
-// The private IPv4 address.
+// (String) The private IPv4 address.
 func (o LoadBalancerZoneMappingLoadBalancerAddressOutput) PrivateIpv4Address() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LoadBalancerZoneMappingLoadBalancerAddress) *string { return v.PrivateIpv4Address }).(pulumi.StringPtrOutput)
 }
@@ -417,13 +417,13 @@ func (o ServerGroupConnectionDrainConfigPtrOutput) ConnectionDrainTimeout() pulu
 }
 
 type ServerGroupDrainingServer struct {
-	// The backend server ID.
+	// (String) The backend server ID.
 	ServerId *string `pulumi:"serverId"`
-	// The IP address of the backend server.
+	// (String) The IP address of the backend server.
 	ServerIp *string `pulumi:"serverIp"`
-	// The type of the backend server. Valid values: `Ecs`, `Eni`, `Eci`, `Ip`.
+	// (String) The type of the backend server. Valid values: `Ecs`, `Eni`, `Eci`, `Ip`.
 	ServerType *string `pulumi:"serverType"`
-	// Indicates the status of the backend server.
+	// (String) The status of the backend server. Valid values: `Draining`, `Removing`.
 	Status *string `pulumi:"status"`
 }
 
@@ -439,13 +439,13 @@ type ServerGroupDrainingServerInput interface {
 }
 
 type ServerGroupDrainingServerArgs struct {
-	// The backend server ID.
+	// (String) The backend server ID.
 	ServerId pulumi.StringPtrInput `pulumi:"serverId"`
-	// The IP address of the backend server.
+	// (String) The IP address of the backend server.
 	ServerIp pulumi.StringPtrInput `pulumi:"serverIp"`
-	// The type of the backend server. Valid values: `Ecs`, `Eni`, `Eci`, `Ip`.
+	// (String) The type of the backend server. Valid values: `Ecs`, `Eni`, `Eci`, `Ip`.
 	ServerType pulumi.StringPtrInput `pulumi:"serverType"`
-	// Indicates the status of the backend server.
+	// (String) The status of the backend server. Valid values: `Draining`, `Removing`.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 }
 
@@ -500,22 +500,22 @@ func (o ServerGroupDrainingServerOutput) ToServerGroupDrainingServerOutputWithCo
 	return o
 }
 
-// The backend server ID.
+// (String) The backend server ID.
 func (o ServerGroupDrainingServerOutput) ServerId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ServerGroupDrainingServer) *string { return v.ServerId }).(pulumi.StringPtrOutput)
 }
 
-// The IP address of the backend server.
+// (String) The IP address of the backend server.
 func (o ServerGroupDrainingServerOutput) ServerIp() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ServerGroupDrainingServer) *string { return v.ServerIp }).(pulumi.StringPtrOutput)
 }
 
-// The type of the backend server. Valid values: `Ecs`, `Eni`, `Eci`, `Ip`.
+// (String) The type of the backend server. Valid values: `Ecs`, `Eni`, `Eci`, `Ip`.
 func (o ServerGroupDrainingServerOutput) ServerType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ServerGroupDrainingServer) *string { return v.ServerType }).(pulumi.StringPtrOutput)
 }
 
-// Indicates the status of the backend server.
+// (String) The status of the backend server. Valid values: `Draining`, `Removing`.
 func (o ServerGroupDrainingServerOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ServerGroupDrainingServer) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
@@ -573,7 +573,7 @@ type ServerGroupHealthCheckConfig struct {
 	HealthCheckInterval *int `pulumi:"healthCheckInterval"`
 	// The URL that is used for health checks.
 	//
-	// The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&). The URL can also contain the following extended characters: \_ ; ~ ! ( ) \* \[ ] @ $ ^ : ' , + =
+	// The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&). The URL can also contain the following extended characters: `_ ; ~ ! ( ) * [ ] @ $ ^ : ' , + =`.
 	//
 	// The URL must start with a forward slash (/).
 	//
@@ -642,7 +642,7 @@ type ServerGroupHealthCheckConfigArgs struct {
 	HealthCheckInterval pulumi.IntPtrInput `pulumi:"healthCheckInterval"`
 	// The URL that is used for health checks.
 	//
-	// The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&). The URL can also contain the following extended characters: \_ ; ~ ! ( ) \* \[ ] @ $ ^ : ' , + =
+	// The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&). The URL can also contain the following extended characters: `_ ; ~ ! ( ) * [ ] @ $ ^ : ' , + =`.
 	//
 	// The URL must start with a forward slash (/).
 	//
@@ -794,7 +794,7 @@ func (o ServerGroupHealthCheckConfigOutput) HealthCheckInterval() pulumi.IntPtrO
 
 // The URL that is used for health checks.
 //
-// The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&). The URL can also contain the following extended characters: \_ ; ~ ! ( ) \* \[ ] @ $ ^ : ' , + =
+// The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&). The URL can also contain the following extended characters: `_ ; ~ ! ( ) * [ ] @ $ ^ : ' , + =`.
 //
 // The URL must start with a forward slash (/).
 //
@@ -933,7 +933,7 @@ func (o ServerGroupHealthCheckConfigPtrOutput) HealthCheckInterval() pulumi.IntP
 
 // The URL that is used for health checks.
 //
-// The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&). The URL can also contain the following extended characters: \_ ; ~ ! ( ) \* \[ ] @ $ ^ : ' , + =
+// The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&). The URL can also contain the following extended characters: `_ ; ~ ! ( ) * [ ] @ $ ^ : ' , + =`.
 //
 // The URL must start with a forward slash (/).
 //
@@ -1173,11 +1173,11 @@ func (o ServerGroupServerArrayOutput) Index(i pulumi.IntInput) ServerGroupServer
 }
 
 type GetZonesZone struct {
-	// The zone ID.
+	// (String) The zone ID.
 	Id string `pulumi:"id"`
-	// The zone name.
+	// (String) The zone name.
 	LocalName string `pulumi:"localName"`
-	// The zone ID.
+	// (String) The zone ID.
 	ZoneId string `pulumi:"zoneId"`
 }
 
@@ -1193,11 +1193,11 @@ type GetZonesZoneInput interface {
 }
 
 type GetZonesZoneArgs struct {
-	// The zone ID.
+	// (String) The zone ID.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The zone name.
+	// (String) The zone name.
 	LocalName pulumi.StringInput `pulumi:"localName"`
-	// The zone ID.
+	// (String) The zone ID.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
 }
 
@@ -1252,17 +1252,17 @@ func (o GetZonesZoneOutput) ToGetZonesZoneOutputWithContext(ctx context.Context)
 	return o
 }
 
-// The zone ID.
+// (String) The zone ID.
 func (o GetZonesZoneOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZonesZone) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The zone name.
+// (String) The zone name.
 func (o GetZonesZoneOutput) LocalName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZonesZone) string { return v.LocalName }).(pulumi.StringOutput)
 }
 
-// The zone ID.
+// (String) The zone ID.
 func (o GetZonesZoneOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZonesZone) string { return v.ZoneId }).(pulumi.StringOutput)
 }

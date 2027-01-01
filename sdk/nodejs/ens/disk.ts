@@ -81,11 +81,11 @@ export class Disk extends pulumi.CustomResource {
     }
 
     /**
-     * The category of the disk. Valid values: `cloudEfficiency` (high-efficiency cloud disk), `cloudSsd` (full Flash cloud disk), `localHdd` (local HDD), `localSsd` (local ssd).
+     * The category of the disk. Valid values: `cloudEfficiency` (high-efficiency cloud disk), `cloudSsd` (full Flash cloud disk).
      */
     declare public readonly category: pulumi.Output<string>;
     /**
-     * The time when the disk was created.
+     * (String) The time when the disk was created.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -116,12 +116,13 @@ export class Disk extends pulumi.CustomResource {
      * The ID of the snapshot used to create the cloud disk.
      *
      * The SnapshotId and Size parameters have the following limitations:
+     *
      * - If the snapshot capacity corresponding to the `snapshotId` parameter is greater than the specified `size` parameter, the Size of the cloud disk created is the Size of the specified snapshot.
      * - If the snapshot capacity corresponding to the `snapshotId` parameter is less than the set `size` parameter value, the Size of the cloud disk created is the specified `size` parameter value.
      */
     declare public readonly snapshotId: pulumi.Output<string | undefined>;
     /**
-     * The status of the disk.
+     * (String) The status of the disk.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -186,11 +187,11 @@ export class Disk extends pulumi.CustomResource {
  */
 export interface DiskState {
     /**
-     * The category of the disk. Valid values: `cloudEfficiency` (high-efficiency cloud disk), `cloudSsd` (full Flash cloud disk), `localHdd` (local HDD), `localSsd` (local ssd).
+     * The category of the disk. Valid values: `cloudEfficiency` (high-efficiency cloud disk), `cloudSsd` (full Flash cloud disk).
      */
     category?: pulumi.Input<string | undefined>;
     /**
-     * The time when the disk was created.
+     * (String) The time when the disk was created.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -221,12 +222,13 @@ export interface DiskState {
      * The ID of the snapshot used to create the cloud disk.
      *
      * The SnapshotId and Size parameters have the following limitations:
+     *
      * - If the snapshot capacity corresponding to the `snapshotId` parameter is greater than the specified `size` parameter, the Size of the cloud disk created is the Size of the specified snapshot.
      * - If the snapshot capacity corresponding to the `snapshotId` parameter is less than the set `size` parameter value, the Size of the cloud disk created is the specified `size` parameter value.
      */
     snapshotId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the disk.
+     * (String) The status of the disk.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -240,7 +242,7 @@ export interface DiskState {
  */
 export interface DiskArgs {
     /**
-     * The category of the disk. Valid values: `cloudEfficiency` (high-efficiency cloud disk), `cloudSsd` (full Flash cloud disk), `localHdd` (local HDD), `localSsd` (local ssd).
+     * The category of the disk. Valid values: `cloudEfficiency` (high-efficiency cloud disk), `cloudSsd` (full Flash cloud disk).
      */
     category: pulumi.Input<string>;
     /**
@@ -271,6 +273,7 @@ export interface DiskArgs {
      * The ID of the snapshot used to create the cloud disk.
      *
      * The SnapshotId and Size parameters have the following limitations:
+     *
      * - If the snapshot capacity corresponding to the `snapshotId` parameter is greater than the specified `size` parameter, the Size of the cloud disk created is the Size of the specified snapshot.
      * - If the snapshot capacity corresponding to the `snapshotId` parameter is less than the set `size` parameter value, the Size of the cloud disk created is the specified `size` parameter value.
      */

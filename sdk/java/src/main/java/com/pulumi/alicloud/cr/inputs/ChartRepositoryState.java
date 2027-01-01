@@ -46,14 +46,14 @@ public final class ChartRepositoryState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The namespace to which the repository belongs.
+     * The name of the namespace.
      * 
      */
     @Import(name="repoNamespaceName")
     private @Nullable Output<String> repoNamespaceName;
 
     /**
-     * @return The namespace to which the repository belongs.
+     * @return The name of the namespace.
      * 
      */
     public Optional<Output<String>> repoNamespaceName() {
@@ -73,6 +73,21 @@ public final class ChartRepositoryState extends com.pulumi.resources.ResourceArg
      */
     public Optional<Output<String>> repoType() {
         return Optional.ofNullable(this.repoType);
+    }
+
+    /**
+     * (String, Available since v2.8.0) The ID of the resource group.
+     * 
+     */
+    @Import(name="resourceGroupId")
+    private @Nullable Output<String> resourceGroupId;
+
+    /**
+     * @return (String, Available since v2.8.0) The ID of the resource group.
+     * 
+     */
+    public Optional<Output<String>> resourceGroupId() {
+        return Optional.ofNullable(this.resourceGroupId);
     }
 
     /**
@@ -97,6 +112,7 @@ public final class ChartRepositoryState extends com.pulumi.resources.ResourceArg
         this.repoName = $.repoName;
         this.repoNamespaceName = $.repoNamespaceName;
         this.repoType = $.repoType;
+        this.resourceGroupId = $.resourceGroupId;
         this.summary = $.summary;
     }
 
@@ -161,7 +177,7 @@ public final class ChartRepositoryState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param repoNamespaceName The namespace to which the repository belongs.
+         * @param repoNamespaceName The name of the namespace.
          * 
          * @return builder
          * 
@@ -172,7 +188,7 @@ public final class ChartRepositoryState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param repoNamespaceName The namespace to which the repository belongs.
+         * @param repoNamespaceName The name of the namespace.
          * 
          * @return builder
          * 
@@ -200,6 +216,27 @@ public final class ChartRepositoryState extends com.pulumi.resources.ResourceArg
          */
         public Builder repoType(String repoType) {
             return repoType(Output.of(repoType));
+        }
+
+        /**
+         * @param resourceGroupId (String, Available since v2.8.0) The ID of the resource group.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder resourceGroupId(@Nullable Output<String> resourceGroupId) {
+            $.resourceGroupId = resourceGroupId;
+            return this;
+        }
+
+        /**
+         * @param resourceGroupId (String, Available since v2.8.0) The ID of the resource group.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder resourceGroupId(String resourceGroupId) {
+            return resourceGroupId(Output.of(resourceGroupId));
         }
 
         /**

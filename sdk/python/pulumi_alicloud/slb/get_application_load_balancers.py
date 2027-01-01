@@ -114,7 +114,7 @@ class GetApplicationLoadBalancersResult:
     @pulumi.getter
     def address(self) -> Optional[_builtins.str]:
         """
-        The IP address that the SLB instance uses to provide services.
+        (String) The IP address that the SLB instance uses to provide services.
         """
         return pulumi.get(self, "address")
 
@@ -122,7 +122,7 @@ class GetApplicationLoadBalancersResult:
     @pulumi.getter(name="addressIpVersion")
     def address_ip_version(self) -> Optional[_builtins.str]:
         """
-        The address ip version.
+        (String) The address ip version.
         """
         return pulumi.get(self, "address_ip_version")
 
@@ -130,7 +130,7 @@ class GetApplicationLoadBalancersResult:
     @pulumi.getter(name="addressType")
     def address_type(self) -> Optional[_builtins.str]:
         """
-        The address type.
+        (String) The address type.
         """
         return pulumi.get(self, "address_type")
 
@@ -138,7 +138,7 @@ class GetApplicationLoadBalancersResult:
     @pulumi.getter
     def balancers(self) -> Sequence['outputs.GetApplicationLoadBalancersBalancerResult']:
         """
-        A list of SLBs. Each element contains the following attributes:
+        A list of SLBs.
         """
         return pulumi.get(self, "balancers")
 
@@ -159,7 +159,7 @@ class GetApplicationLoadBalancersResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of slb IDs.
+        (List) A list of slb IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -167,7 +167,7 @@ class GetApplicationLoadBalancersResult:
     @pulumi.getter(name="internetChargeType")
     def internet_charge_type(self) -> Optional[_builtins.str]:
         """
-        The billing method of the Internet-facing SLB instance.
+        (String) The billing method of the Internet-facing SLB instance.
         """
         return pulumi.get(self, "internet_charge_type")
 
@@ -175,7 +175,7 @@ class GetApplicationLoadBalancersResult:
     @pulumi.getter(name="loadBalancerName")
     def load_balancer_name(self) -> Optional[_builtins.str]:
         """
-        The name of the SLB.
+        (String) The name of the SLB.
         """
         return pulumi.get(self, "load_balancer_name")
 
@@ -183,7 +183,7 @@ class GetApplicationLoadBalancersResult:
     @pulumi.getter(name="masterZoneId")
     def master_zone_id(self) -> Optional[_builtins.str]:
         """
-        Master availability zone of the SLBs.
+        (String) Master availability zone of the SLBs.
         """
         return pulumi.get(self, "master_zone_id")
 
@@ -196,7 +196,7 @@ class GetApplicationLoadBalancersResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of slb names.
+        (List) A list of slb names.
         """
         return pulumi.get(self, "names")
 
@@ -204,7 +204,7 @@ class GetApplicationLoadBalancersResult:
     @pulumi.getter(name="networkType")
     def network_type(self) -> Optional[_builtins.str]:
         """
-        Network type of the SLB. Possible values: `vpc` and `classic`.
+        (String) Network type of the SLB. Possible values: `vpc` and `classic`.
         """
         return pulumi.get(self, "network_type")
 
@@ -227,7 +227,7 @@ class GetApplicationLoadBalancersResult:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> Optional[_builtins.str]:
         """
-        The payment type of the SLB.
+        (String) The payment type of the SLB.
         """
         return pulumi.get(self, "payment_type")
 
@@ -235,7 +235,7 @@ class GetApplicationLoadBalancersResult:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the resource group.
+        (String) The ID of the resource group.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -243,7 +243,7 @@ class GetApplicationLoadBalancersResult:
     @pulumi.getter(name="serverId")
     def server_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the Elastic Compute Service (ECS) instance that is specified as a backend server of the CLB instance.
+        (String) The ID of the Elastic Compute Service (ECS) instance that is specified as a backend server of the CLB instance.
         """
         return pulumi.get(self, "server_id")
 
@@ -256,7 +256,7 @@ class GetApplicationLoadBalancersResult:
     @pulumi.getter(name="slaveZoneId")
     def slave_zone_id(self) -> Optional[_builtins.str]:
         """
-        Slave availability zone of the SLBs.
+        (String) Slave availability zone of the SLBs.
         """
         return pulumi.get(self, "slave_zone_id")
 
@@ -265,7 +265,7 @@ class GetApplicationLoadBalancersResult:
     @_utilities.deprecated("""Field 'slbs' has deprecated from v1.123.1 and replace by 'balancers'.""")
     def slbs(self) -> Sequence['outputs.GetApplicationLoadBalancersSlbResult']:
         """
-        **Deprecated** It has been deprecated from v1.123.1 and replaced by `balancers`. Each element contains the following attributes:
+        (Deprecated) **Deprecated** It has been deprecated from v1.123.1 and replaced by `balancers`.
         """
         return pulumi.get(self, "slbs")
 
@@ -273,7 +273,7 @@ class GetApplicationLoadBalancersResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        SLB current status. Possible values: `inactive`, `active` and `locked`.
+        (String) SLB current status. Possible values: `inactive`, `active` and `locked`.
         """
         return pulumi.get(self, "status")
 
@@ -281,7 +281,7 @@ class GetApplicationLoadBalancersResult:
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        The tags of the SLB.
+        (Map) The tags of the SLB.
         """
         return pulumi.get(self, "tags")
 
@@ -294,7 +294,7 @@ class GetApplicationLoadBalancersResult:
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> Optional[_builtins.str]:
         """
-        ID of the VPC the SLB belongs to.
+        (String) ID of the VPC the SLB belongs to.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -302,7 +302,7 @@ class GetApplicationLoadBalancersResult:
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> Optional[_builtins.str]:
         """
-        ID of the vSwitch the SLB belongs to.
+        (String) ID of the vSwitch the SLB belongs to.
         """
         return pulumi.get(self, "vswitch_id")
 

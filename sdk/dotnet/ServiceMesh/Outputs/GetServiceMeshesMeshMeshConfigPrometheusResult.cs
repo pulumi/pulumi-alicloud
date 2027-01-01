@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.ServiceMesh.Outputs
     public sealed class GetServiceMeshesMeshMeshConfigPrometheusResult
     {
         /// <summary>
-        /// The  service addresses of the Prometheus.
+        /// (String) The  service addresses of the Prometheus.
         /// </summary>
         public readonly string ExternalUrl;
         /// <summary>
-        /// Whether to enable external Prometheus.
+        /// (Bool) Whether to enable external Prometheus.
         /// </summary>
         public readonly bool UseExternal;
 

@@ -14,27 +14,27 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ClickHouseEnterpriseDbClusterEndpoint {
     /**
-     * @return The computing group ID.
+     * @return (String) The computing group ID.
      * 
      */
     private @Nullable String computingGroupId;
     /**
-     * @return The instance connection string.
+     * @return (String) The instance connection string.
      * 
      */
     private @Nullable String connectionString;
     /**
-     * @return The endpoint name.
+     * @return (String) The endpoint name.
      * 
      */
     private @Nullable String endpointName;
     /**
-     * @return The IP address.
+     * @return (String) The IP address.
      * 
      */
     private @Nullable String ipAddress;
     /**
-     * @return The network type of the connection string.
+     * @return (String) The network type of the connection string.
      * 
      */
     private @Nullable String netType;
@@ -44,7 +44,7 @@ public final class ClickHouseEnterpriseDbClusterEndpoint {
      */
     private @Nullable List<ClickHouseEnterpriseDbClusterEndpointPort> ports;
     /**
-     * @return The instance status.
+     * @return (String) Status.
      * 
      */
     private @Nullable String status;
@@ -54,7 +54,7 @@ public final class ClickHouseEnterpriseDbClusterEndpoint {
      */
     private @Nullable String vpcId;
     /**
-     * @return The VPC instance ID.
+     * @return (String) The VPC instance ID.
      * 
      */
     private @Nullable String vpcInstanceId;
@@ -66,35 +66,35 @@ public final class ClickHouseEnterpriseDbClusterEndpoint {
 
     private ClickHouseEnterpriseDbClusterEndpoint() {}
     /**
-     * @return The computing group ID.
+     * @return (String) The computing group ID.
      * 
      */
     public Optional<String> computingGroupId() {
         return Optional.ofNullable(this.computingGroupId);
     }
     /**
-     * @return The instance connection string.
+     * @return (String) The instance connection string.
      * 
      */
     public Optional<String> connectionString() {
         return Optional.ofNullable(this.connectionString);
     }
     /**
-     * @return The endpoint name.
+     * @return (String) The endpoint name.
      * 
      */
     public Optional<String> endpointName() {
         return Optional.ofNullable(this.endpointName);
     }
     /**
-     * @return The IP address.
+     * @return (String) The IP address.
      * 
      */
     public Optional<String> ipAddress() {
         return Optional.ofNullable(this.ipAddress);
     }
     /**
-     * @return The network type of the connection string.
+     * @return (String) The network type of the connection string.
      * 
      */
     public Optional<String> netType() {
@@ -108,7 +108,7 @@ public final class ClickHouseEnterpriseDbClusterEndpoint {
         return this.ports == null ? List.of() : this.ports;
     }
     /**
-     * @return The instance status.
+     * @return (String) Status.
      * 
      */
     public Optional<String> status() {
@@ -122,7 +122,7 @@ public final class ClickHouseEnterpriseDbClusterEndpoint {
         return Optional.ofNullable(this.vpcId);
     }
     /**
-     * @return The VPC instance ID.
+     * @return (String) The VPC instance ID.
      * 
      */
     public Optional<String> vpcInstanceId() {

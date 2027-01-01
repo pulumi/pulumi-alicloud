@@ -319,7 +319,7 @@ namespace Pulumi.AliCloud.Cas
         public string? Keyword { get; set; }
 
         /// <summary>
-        /// The language of the content within the request and response. **Note:** Field `Lang` has been deprecated from provider version 1.232.0.
+        /// The language of the content within the request and response.
         /// </summary>
         [Input("lang")]
         [Obsolete(@"Field `Lang` has been deprecated from provider version 1.232.0.")]
@@ -370,7 +370,7 @@ namespace Pulumi.AliCloud.Cas
         public Input<string>? Keyword { get; set; }
 
         /// <summary>
-        /// The language of the content within the request and response. **Note:** Field `Lang` has been deprecated from provider version 1.232.0.
+        /// The language of the content within the request and response.
         /// </summary>
         [Input("lang")]
         [Obsolete(@"Field `Lang` has been deprecated from provider version 1.232.0.")]
@@ -399,7 +399,7 @@ namespace Pulumi.AliCloud.Cas
     public sealed class GetServiceCertificatesResult
     {
         /// <summary>
-        /// A list of Ssl Certificates Service Certificates. Each element contains the following attributes:
+        /// A list of Ssl Certificates Service Certificates.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetServiceCertificatesCertificateResult> Certificates;
         public readonly bool? EnableDetails;
@@ -413,7 +413,7 @@ namespace Pulumi.AliCloud.Cas
         public readonly string? Lang;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Ssl Certificates names.
+        /// (List) A list of Ssl Certificates names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;

@@ -13,7 +13,7 @@ import (
 
 // This data source provides a list of OOS Templates in an Alibaba Cloud account according to the specified filters.
 //
-// > **NOTE:** Available in v1.92.0+.
+// > **NOTE:** Available since v1.92.0.
 //
 // ## Example Usage
 //
@@ -60,7 +60,13 @@ func GetTemplates(ctx *pulumi.Context, args *GetTemplatesArgs, opts ...pulumi.In
 
 // A collection of arguments for invoking getTemplates.
 type GetTemplatesArgs struct {
-	// The category of template.
+	// The category of template. Supported values:
+	// - `TimerTrigger`: Timer trigger template.
+	// - `EventTrigger`: Event trigger template.
+	// - `AlarmTrigger`: Alarm trigger template.
+	// - `Other`: Other template.
+	//
+	// > **NOTE:** The API description lists these categories with "etc."; additional categories may be supported.
 	Category *string `pulumi:"category"`
 	// The creator of the template.
 	CreatedBy *string `pulumi:"createdBy"`
@@ -70,9 +76,9 @@ type GetTemplatesArgs struct {
 	CreatedDateAfter *string `pulumi:"createdDateAfter"`
 	// Is it triggered successfully.
 	HasTrigger *bool `pulumi:"hasTrigger"`
-	// A list of OOS Template ids. Each element in the list is same as template_name.
+	// A list of OOS Template ids. Each element in the list is same as `templateName`.
 	Ids []string `pulumi:"ids"`
-	// A regex string to filter the results by the template_name.
+	// A regex string to filter the results by the `templateName`.
 	NameRegex *string `pulumi:"nameRegex"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
@@ -86,32 +92,43 @@ type GetTemplatesArgs struct {
 	Tags map[string]string `pulumi:"tags"`
 	// The format of the template. Valid values: `JSON`, `YAML`.
 	TemplateFormat *string `pulumi:"templateFormat"`
-	// The type of OOS Template.
+	// The type of OOS template. Supported values:
+	// - `Automation`: Automation template.
+	// - `State`: Configuration list (State) template.
+	// - `Package`: Package template.
 	TemplateType *string `pulumi:"templateType"`
 }
 
 // A collection of values returned by getTemplates.
 type GetTemplatesResult struct {
-	Category         *string `pulumi:"category"`
-	CreatedBy        *string `pulumi:"createdBy"`
+	// (String) The category of the template.
+	Category *string `pulumi:"category"`
+	// (String) The user who created the template.
+	CreatedBy *string `pulumi:"createdBy"`
+	// (String) The time when the template was created.
 	CreatedDate      *string `pulumi:"createdDate"`
 	CreatedDateAfter *string `pulumi:"createdDateAfter"`
-	HasTrigger       *bool   `pulumi:"hasTrigger"`
+	// (Bool) Whether the template has a trigger.
+	HasTrigger *bool `pulumi:"hasTrigger"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of OOS Template ids. Each element in the list is same as template_name.
+	// (List) A list of OOS Template ids. Each element in the list is same as `templateName`.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// (Available in v1.114.0+) A list of OOS Template names.
-	Names          []string          `pulumi:"names"`
-	OutputFile     *string           `pulumi:"outputFile"`
-	ShareType      *string           `pulumi:"shareType"`
-	SortField      *string           `pulumi:"sortField"`
-	SortOrder      *string           `pulumi:"sortOrder"`
-	Tags           map[string]string `pulumi:"tags"`
-	TemplateFormat *string           `pulumi:"templateFormat"`
-	TemplateType   *string           `pulumi:"templateType"`
-	// A list of OOS Templates. Each element contains the following attributes:
+	// (List, Available in v1.114.0+) A list of OOS Template names.
+	Names      []string `pulumi:"names"`
+	OutputFile *string  `pulumi:"outputFile"`
+	// (String) The sharing type of the template.
+	ShareType *string `pulumi:"shareType"`
+	SortField *string `pulumi:"sortField"`
+	SortOrder *string `pulumi:"sortOrder"`
+	// (Map) The tag of the resource.
+	Tags map[string]string `pulumi:"tags"`
+	// (String) The format of the template.
+	TemplateFormat *string `pulumi:"templateFormat"`
+	// (String) The type of the OOS Template.
+	TemplateType *string `pulumi:"templateType"`
+	// A list of OOS Templates.
 	Templates []GetTemplatesTemplate `pulumi:"templates"`
 }
 
@@ -122,7 +139,13 @@ func GetTemplatesOutput(ctx *pulumi.Context, args GetTemplatesOutputArgs, opts .
 
 // A collection of arguments for invoking getTemplates.
 type GetTemplatesOutputArgs struct {
-	// The category of template.
+	// The category of template. Supported values:
+	// - `TimerTrigger`: Timer trigger template.
+	// - `EventTrigger`: Event trigger template.
+	// - `AlarmTrigger`: Alarm trigger template.
+	// - `Other`: Other template.
+	//
+	// > **NOTE:** The API description lists these categories with "etc."; additional categories may be supported.
 	Category pulumi.StringPtrInput `pulumi:"category"`
 	// The creator of the template.
 	CreatedBy pulumi.StringPtrInput `pulumi:"createdBy"`
@@ -132,9 +155,9 @@ type GetTemplatesOutputArgs struct {
 	CreatedDateAfter pulumi.StringPtrInput `pulumi:"createdDateAfter"`
 	// Is it triggered successfully.
 	HasTrigger pulumi.BoolPtrInput `pulumi:"hasTrigger"`
-	// A list of OOS Template ids. Each element in the list is same as template_name.
+	// A list of OOS Template ids. Each element in the list is same as `templateName`.
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
-	// A regex string to filter the results by the template_name.
+	// A regex string to filter the results by the `templateName`.
 	NameRegex pulumi.StringPtrInput `pulumi:"nameRegex"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
@@ -148,7 +171,10 @@ type GetTemplatesOutputArgs struct {
 	Tags pulumi.StringMapInput `pulumi:"tags"`
 	// The format of the template. Valid values: `JSON`, `YAML`.
 	TemplateFormat pulumi.StringPtrInput `pulumi:"templateFormat"`
-	// The type of OOS Template.
+	// The type of OOS template. Supported values:
+	// - `Automation`: Automation template.
+	// - `State`: Configuration list (State) template.
+	// - `Package`: Package template.
 	TemplateType pulumi.StringPtrInput `pulumi:"templateType"`
 }
 
@@ -171,14 +197,17 @@ func (o GetTemplatesResultOutput) ToGetTemplatesResultOutputWithContext(ctx cont
 	return o
 }
 
+// (String) The category of the template.
 func (o GetTemplatesResultOutput) Category() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetTemplatesResult) *string { return v.Category }).(pulumi.StringPtrOutput)
 }
 
+// (String) The user who created the template.
 func (o GetTemplatesResultOutput) CreatedBy() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetTemplatesResult) *string { return v.CreatedBy }).(pulumi.StringPtrOutput)
 }
 
+// (String) The time when the template was created.
 func (o GetTemplatesResultOutput) CreatedDate() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetTemplatesResult) *string { return v.CreatedDate }).(pulumi.StringPtrOutput)
 }
@@ -187,6 +216,7 @@ func (o GetTemplatesResultOutput) CreatedDateAfter() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetTemplatesResult) *string { return v.CreatedDateAfter }).(pulumi.StringPtrOutput)
 }
 
+// (Bool) Whether the template has a trigger.
 func (o GetTemplatesResultOutput) HasTrigger() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetTemplatesResult) *bool { return v.HasTrigger }).(pulumi.BoolPtrOutput)
 }
@@ -196,7 +226,7 @@ func (o GetTemplatesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTemplatesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of OOS Template ids. Each element in the list is same as template_name.
+// (List) A list of OOS Template ids. Each element in the list is same as `templateName`.
 func (o GetTemplatesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetTemplatesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -205,7 +235,7 @@ func (o GetTemplatesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetTemplatesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// (Available in v1.114.0+) A list of OOS Template names.
+// (List, Available in v1.114.0+) A list of OOS Template names.
 func (o GetTemplatesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetTemplatesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -214,6 +244,7 @@ func (o GetTemplatesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetTemplatesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
+// (String) The sharing type of the template.
 func (o GetTemplatesResultOutput) ShareType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetTemplatesResult) *string { return v.ShareType }).(pulumi.StringPtrOutput)
 }
@@ -226,19 +257,22 @@ func (o GetTemplatesResultOutput) SortOrder() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetTemplatesResult) *string { return v.SortOrder }).(pulumi.StringPtrOutput)
 }
 
+// (Map) The tag of the resource.
 func (o GetTemplatesResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetTemplatesResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
+// (String) The format of the template.
 func (o GetTemplatesResultOutput) TemplateFormat() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetTemplatesResult) *string { return v.TemplateFormat }).(pulumi.StringPtrOutput)
 }
 
+// (String) The type of the OOS Template.
 func (o GetTemplatesResultOutput) TemplateType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetTemplatesResult) *string { return v.TemplateType }).(pulumi.StringPtrOutput)
 }
 
-// A list of OOS Templates. Each element contains the following attributes:
+// A list of OOS Templates.
 func (o GetTemplatesResultOutput) Templates() GetTemplatesTemplateArrayOutput {
 	return o.ApplyT(func(v GetTemplatesResult) []GetTemplatesTemplate { return v.Templates }).(GetTemplatesTemplateArrayOutput)
 }

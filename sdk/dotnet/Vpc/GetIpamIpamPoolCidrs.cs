@@ -232,11 +232,11 @@ namespace Pulumi.AliCloud.Vpc
     public sealed class GetIpamIpamPoolCidrsResult
     {
         /// <summary>
-        /// The CIDR address segment to be preset.&gt; currently, only IPv4 address segments are supported.
+        /// (String) The CIDR address segment to be preset.&gt; currently, only IPv4 address segments are supported.
         /// </summary>
         public readonly string? Cidr;
         /// <summary>
-        /// A list of Ipam Pool Cidr Entries. Each element contains the following attributes:
+        /// A list of Ipam Pool Cidr Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetIpamIpamPoolCidrsCidrResult> Cidrs;
         /// <summary>
@@ -244,7 +244,7 @@ namespace Pulumi.AliCloud.Vpc
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ID of the IPAM pool instance.
+        /// (String) The ID of the IPAM pool instance.
         /// </summary>
         public readonly string IpamPoolId;
         public readonly string? OutputFile;

@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.CloudFirewall.Outputs
     public sealed class FirewallVpcFirewallLocalVpc
     {
         /// <summary>
-        /// The ID of the instance of the ENI in the peer VPC.
+        /// (String) The ID of the instance of the ENI in the peer VPC.
         /// </summary>
         public readonly string? EniId;
         /// <summary>
-        /// The private IP address of the elastic network card in the peer VPC.
+        /// (String) The private IP address of the elastic network card in the peer VPC.
         /// </summary>
         public readonly string? EniPrivateIpAddress;
         /// <summary>
@@ -30,7 +30,7 @@ namespace Pulumi.AliCloud.CloudFirewall.Outputs
         /// </summary>
         public readonly string RegionNo;
         /// <summary>
-        /// The ID of the router interface in the peer VPC.
+        /// (String) The ID of the router interface in the peer VPC.
         /// </summary>
         public readonly string? RouterInterfaceId;
         /// <summary>
@@ -38,7 +38,7 @@ namespace Pulumi.AliCloud.CloudFirewall.Outputs
         /// </summary>
         public readonly string VpcId;
         /// <summary>
-        /// The instance name of the peer VPC.
+        /// (String) The instance name of the peer VPC.
         /// </summary>
         public readonly string? VpcName;
 

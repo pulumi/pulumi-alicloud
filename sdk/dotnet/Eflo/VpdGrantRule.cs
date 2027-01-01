@@ -70,7 +70,7 @@ namespace Pulumi.AliCloud.Eflo
     public partial class VpdGrantRule : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The Creation time.
+        /// (String) The Creation time.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -94,7 +94,7 @@ namespace Pulumi.AliCloud.Eflo
         public Output<string> InstanceId { get; private set; } = null!;
 
         /// <summary>
-        /// The Region ID.
+        /// (String) The Region ID.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
@@ -172,7 +172,7 @@ namespace Pulumi.AliCloud.Eflo
     public sealed class VpdGrantRuleState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The Creation time.
+        /// (String) The Creation time.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -196,7 +196,7 @@ namespace Pulumi.AliCloud.Eflo
         public Input<string>? InstanceId { get; set; }
 
         /// <summary>
-        /// The Region ID.
+        /// (String) The Region ID.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }

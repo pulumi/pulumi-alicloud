@@ -14,32 +14,44 @@ import javax.annotation.Nullable;
 @CustomType
 public final class MasterSlaveServerGroupServer {
     /**
+     * @return The description of the backend server. It must be 1 to 80 characters in length and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.) and underscores (_). Available since v2.4.0.
+     * 
+     */
+    private @Nullable String description;
+    /**
      * @return The port used by the backend server. Valid value range: [1-65535].
      * 
      */
     private Integer port;
     /**
-     * @return A list backend server ID (ECS instance ID).
+     * @return A backend server ID (ECS instance ID, ENI ID or ECI container group ID).
      * 
      */
     private String serverId;
     /**
-     * @return The server type of the backend server. Valid value Master, Slave.
+     * @return The server type of the backend server. Valid value Master, Slave. Valid values: `Master`, `Slave`.
      * 
      */
     private @Nullable String serverType;
     /**
-     * @return Type of the backend server. Valid value ecs, eni. Default to eni.
+     * @return Type of the backend server. Valid value ecs, eni, eci. Default to `ecs`. Valid values: `eni`, `ecs`, `eci`.
      * 
      */
     private @Nullable String type;
     /**
-     * @return Weight of the backend server. Valid value range: [0-100]. Default to 100.
+     * @return Weight of the backend server. Valid value range: [0-100]. Default to `100`.
      * 
      */
     private @Nullable Integer weight;
 
     private MasterSlaveServerGroupServer() {}
+    /**
+     * @return The description of the backend server. It must be 1 to 80 characters in length and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.) and underscores (_). Available since v2.4.0.
+     * 
+     */
+    public Optional<String> description() {
+        return Optional.ofNullable(this.description);
+    }
     /**
      * @return The port used by the backend server. Valid value range: [1-65535].
      * 
@@ -48,28 +60,28 @@ public final class MasterSlaveServerGroupServer {
         return this.port;
     }
     /**
-     * @return A list backend server ID (ECS instance ID).
+     * @return A backend server ID (ECS instance ID, ENI ID or ECI container group ID).
      * 
      */
     public String serverId() {
         return this.serverId;
     }
     /**
-     * @return The server type of the backend server. Valid value Master, Slave.
+     * @return The server type of the backend server. Valid value Master, Slave. Valid values: `Master`, `Slave`.
      * 
      */
     public Optional<String> serverType() {
         return Optional.ofNullable(this.serverType);
     }
     /**
-     * @return Type of the backend server. Valid value ecs, eni. Default to eni.
+     * @return Type of the backend server. Valid value ecs, eni, eci. Default to `ecs`. Valid values: `eni`, `ecs`, `eci`.
      * 
      */
     public Optional<String> type() {
         return Optional.ofNullable(this.type);
     }
     /**
-     * @return Weight of the backend server. Valid value range: [0-100]. Default to 100.
+     * @return Weight of the backend server. Valid value range: [0-100]. Default to `100`.
      * 
      */
     public Optional<Integer> weight() {
@@ -85,6 +97,7 @@ public final class MasterSlaveServerGroupServer {
     }
     @CustomType.Builder
     public static final class Builder {
+        private @Nullable String description;
         private Integer port;
         private String serverId;
         private @Nullable String serverType;
@@ -93,6 +106,7 @@ public final class MasterSlaveServerGroupServer {
         public Builder() {}
         public Builder(MasterSlaveServerGroupServer defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.description = defaults.description;
     	      this.port = defaults.port;
     	      this.serverId = defaults.serverId;
     	      this.serverType = defaults.serverType;
@@ -100,6 +114,12 @@ public final class MasterSlaveServerGroupServer {
     	      this.weight = defaults.weight;
         }
 
+        @CustomType.Setter
+        public Builder description(@Nullable String description) {
+
+            this.description = description;
+            return this;
+        }
         @CustomType.Setter
         public Builder port(Integer port) {
             if (port == null) {
@@ -136,6 +156,7 @@ public final class MasterSlaveServerGroupServer {
         }
         public MasterSlaveServerGroupServer build() {
             final var _resultValue = new MasterSlaveServerGroupServer();
+            _resultValue.description = description;
             _resultValue.port = port;
             _resultValue.serverId = serverId;
             _resultValue.serverType = serverType;

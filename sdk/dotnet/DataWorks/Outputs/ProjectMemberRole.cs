@@ -18,11 +18,11 @@ namespace Pulumi.AliCloud.DataWorks.Outputs
         /// </summary>
         public readonly string? Code;
         /// <summary>
-        /// project role name
+        /// (String) project role name
         /// </summary>
         public readonly string? Name;
         /// <summary>
-        /// project role type
+        /// (String) project role type
         /// </summary>
         public readonly string? Type;
 

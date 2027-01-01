@@ -86,11 +86,11 @@ type BucketStyle struct {
 
 	// Storage space to which the picture style belongs
 	Bucket pulumi.StringOutput `pulumi:"bucket"`
-	// Style category, valid values: image, document, video.
+	// Style category, valid values: `image`, `document`, `video`.
 	Category pulumi.StringOutput `pulumi:"category"`
 	// The Image style content can contain single or multiple image processing parameters.
 	Content pulumi.StringOutput `pulumi:"content"`
-	// Image Style Creation Time
+	// (String) Image Style Creation Time
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Image Style Name
 	StyleName pulumi.StringOutput `pulumi:"styleName"`
@@ -137,11 +137,11 @@ func GetBucketStyle(ctx *pulumi.Context,
 type bucketStyleState struct {
 	// Storage space to which the picture style belongs
 	Bucket *string `pulumi:"bucket"`
-	// Style category, valid values: image, document, video.
+	// Style category, valid values: `image`, `document`, `video`.
 	Category *string `pulumi:"category"`
 	// The Image style content can contain single or multiple image processing parameters.
 	Content *string `pulumi:"content"`
-	// Image Style Creation Time
+	// (String) Image Style Creation Time
 	CreateTime *string `pulumi:"createTime"`
 	// Image Style Name
 	StyleName *string `pulumi:"styleName"`
@@ -150,11 +150,11 @@ type bucketStyleState struct {
 type BucketStyleState struct {
 	// Storage space to which the picture style belongs
 	Bucket pulumi.StringPtrInput
-	// Style category, valid values: image, document, video.
+	// Style category, valid values: `image`, `document`, `video`.
 	Category pulumi.StringPtrInput
 	// The Image style content can contain single or multiple image processing parameters.
 	Content pulumi.StringPtrInput
-	// Image Style Creation Time
+	// (String) Image Style Creation Time
 	CreateTime pulumi.StringPtrInput
 	// Image Style Name
 	StyleName pulumi.StringPtrInput
@@ -173,7 +173,7 @@ func BucketStyleExists(ctx *pulumi.Context,
 type bucketStyleArgs struct {
 	// Storage space to which the picture style belongs
 	Bucket string `pulumi:"bucket"`
-	// Style category, valid values: image, document, video.
+	// Style category, valid values: `image`, `document`, `video`.
 	Category *string `pulumi:"category"`
 	// The Image style content can contain single or multiple image processing parameters.
 	Content string `pulumi:"content"`
@@ -185,7 +185,7 @@ type bucketStyleArgs struct {
 type BucketStyleArgs struct {
 	// Storage space to which the picture style belongs
 	Bucket pulumi.StringInput
-	// Style category, valid values: image, document, video.
+	// Style category, valid values: `image`, `document`, `video`.
 	Category pulumi.StringPtrInput
 	// The Image style content can contain single or multiple image processing parameters.
 	Content pulumi.StringInput
@@ -285,7 +285,7 @@ func (o BucketStyleOutput) Bucket() pulumi.StringOutput {
 	return o.ApplyT(func(v *BucketStyle) pulumi.StringOutput { return v.Bucket }).(pulumi.StringOutput)
 }
 
-// Style category, valid values: image, document, video.
+// Style category, valid values: `image`, `document`, `video`.
 func (o BucketStyleOutput) Category() pulumi.StringOutput {
 	return o.ApplyT(func(v *BucketStyle) pulumi.StringOutput { return v.Category }).(pulumi.StringOutput)
 }
@@ -295,7 +295,7 @@ func (o BucketStyleOutput) Content() pulumi.StringOutput {
 	return o.ApplyT(func(v *BucketStyle) pulumi.StringOutput { return v.Content }).(pulumi.StringOutput)
 }
 
-// Image Style Creation Time
+// (String) Image Style Creation Time
 func (o BucketStyleOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *BucketStyle) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }

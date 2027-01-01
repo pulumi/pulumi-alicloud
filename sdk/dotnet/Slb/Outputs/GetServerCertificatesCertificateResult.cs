@@ -14,47 +14,47 @@ namespace Pulumi.AliCloud.Slb.Outputs
     public sealed class GetServerCertificatesCertificateResult
     {
         /// <summary>
-        /// Id of server certificate issued by alibaba cloud.
+        /// (String) Id of server certificate issued by alibaba cloud.
         /// </summary>
         public readonly string AlicloudCertificateId;
         /// <summary>
-        /// Name of server certificate issued by alibaba cloud.
+        /// (String) Name of server certificate issued by alibaba cloud.
         /// </summary>
         public readonly string AlicloudCertificateName;
         /// <summary>
-        /// Server certificate common name.
+        /// (String) Server certificate common name.
         /// </summary>
         public readonly string CommonName;
         /// <summary>
-        /// Server certificate created time.
+        /// (String) Server certificate created time.
         /// </summary>
         public readonly string CreatedTime;
         /// <summary>
-        /// Server certificate created timestamp.
+        /// (Int) Server certificate created timestamp.
         /// </summary>
         public readonly int CreatedTimestamp;
         /// <summary>
-        /// Server certificate expired time.
+        /// (String) Server certificate expired time.
         /// </summary>
         public readonly string ExpiredTime;
         /// <summary>
-        /// Server certificate expired timestamp.
+        /// (Int) Server certificate expired timestamp.
         /// </summary>
         public readonly int ExpiredTimestamp;
         /// <summary>
-        /// Server certificate fingerprint.
+        /// (String) Server certificate fingerprint.
         /// </summary>
         public readonly string Fingerprint;
         /// <summary>
-        /// Server certificate ID.
+        /// (String) Server certificate ID.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Is server certificate issued by alibaba cloud or not.
+        /// (Bool) Is server certificate issued by alibaba cloud or not.
         /// </summary>
         public readonly bool IsAlicloudCertificate;
         /// <summary>
-        /// Server certificate name.
+        /// (String) Server certificate name.
         /// </summary>
         public readonly string Name;
         /// <summary>
@@ -62,7 +62,7 @@ namespace Pulumi.AliCloud.Slb.Outputs
         /// </summary>
         public readonly string? ResourceGroupId;
         /// <summary>
-        /// Server certificate subject alternative name list.
+        /// (List) Server certificate subject alternative name list.
         /// </summary>
         public readonly ImmutableArray<string> SubjectAlternativeNames;
         /// <summary>

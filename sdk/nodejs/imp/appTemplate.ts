@@ -9,9 +9,9 @@ import * as utilities from "../utilities";
 /**
  * Provides a Apsara Agile Live (IMP) App Template resource.
  *
- * For information about Apsara Agile Live (IMP) App Template and how to use it, see [What is App Template](https://help.aliyun.com/document_detail/270121.html).
+ * For information about Apsara Agile Live (IMP) App Template and how to use it, see [What is App Template](https://www.alibabacloud.com/help/doc-detail/270121.html).
  *
- * > **NOTE:** Available in v1.137.0+.
+ * > **NOTE:** Available since v1.137.0.
  *
  * ## Example Usage
  *
@@ -86,25 +86,25 @@ export class AppTemplate extends pulumi.CustomResource {
      */
     declare public readonly appTemplateName: pulumi.Output<string>;
     /**
-     * List of components. Its element valid values: ["component.live","component.liveRecord","component.liveBeauty","component.rtc","component.rtcRecord","component.im","component.whiteboard","component.liveSecurity","component.chatSecurity"].
+     * List of components. Its element valid values: `component.live`, `component.liveRecord`, `component.liveBeauty`, `component.rtc`, `component.rtcRecord`, `component.im`, `component.whiteboard`, `component.liveSecurity`, `component.chatSecurity`.
      */
     declare public readonly componentLists: pulumi.Output<string[]>;
     /**
-     * Configuration list. It have several default configs after the resource is created. See the following `Block configList`.
+     * Configuration list. It have several default configs after the resource is created. See `configList` below.
      */
     declare public readonly configLists: pulumi.Output<outputs.imp.AppTemplateConfigList[]>;
     /**
      * Integration mode. Valid values:
-     * * paasSDK: Integrated SDK.
-     * * standardRoom: Model Room.
+     * * `paasSDK`: Integrated SDK.
+     * * `standardRoom`: Model Room.
      */
     declare public readonly integrationMode: pulumi.Output<string | undefined>;
     /**
-     * Application Template scenario. Valid values: ["business", "classroom"].
+     * Application Template scenario. Valid values: `business`, `classroom`.
      */
     declare public readonly scene: pulumi.Output<string | undefined>;
     /**
-     * Application template usage status.
+     * (String) Application template usage status.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -156,25 +156,25 @@ export interface AppTemplateState {
      */
     appTemplateName?: pulumi.Input<string | undefined>;
     /**
-     * List of components. Its element valid values: ["component.live","component.liveRecord","component.liveBeauty","component.rtc","component.rtcRecord","component.im","component.whiteboard","component.liveSecurity","component.chatSecurity"].
+     * List of components. Its element valid values: `component.live`, `component.liveRecord`, `component.liveBeauty`, `component.rtc`, `component.rtcRecord`, `component.im`, `component.whiteboard`, `component.liveSecurity`, `component.chatSecurity`.
      */
     componentLists?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Configuration list. It have several default configs after the resource is created. See the following `Block configList`.
+     * Configuration list. It have several default configs after the resource is created. See `configList` below.
      */
     configLists?: pulumi.Input<pulumi.Input<inputs.imp.AppTemplateConfigList>[] | undefined>;
     /**
      * Integration mode. Valid values:
-     * * paasSDK: Integrated SDK.
-     * * standardRoom: Model Room.
+     * * `paasSDK`: Integrated SDK.
+     * * `standardRoom`: Model Room.
      */
     integrationMode?: pulumi.Input<string | undefined>;
     /**
-     * Application Template scenario. Valid values: ["business", "classroom"].
+     * Application Template scenario. Valid values: `business`, `classroom`.
      */
     scene?: pulumi.Input<string | undefined>;
     /**
-     * Application template usage status.
+     * (String) Application template usage status.
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -188,21 +188,21 @@ export interface AppTemplateArgs {
      */
     appTemplateName: pulumi.Input<string>;
     /**
-     * List of components. Its element valid values: ["component.live","component.liveRecord","component.liveBeauty","component.rtc","component.rtcRecord","component.im","component.whiteboard","component.liveSecurity","component.chatSecurity"].
+     * List of components. Its element valid values: `component.live`, `component.liveRecord`, `component.liveBeauty`, `component.rtc`, `component.rtcRecord`, `component.im`, `component.whiteboard`, `component.liveSecurity`, `component.chatSecurity`.
      */
     componentLists: pulumi.Input<pulumi.Input<string>[]>;
     /**
-     * Configuration list. It have several default configs after the resource is created. See the following `Block configList`.
+     * Configuration list. It have several default configs after the resource is created. See `configList` below.
      */
     configLists?: pulumi.Input<pulumi.Input<inputs.imp.AppTemplateConfigList>[] | undefined>;
     /**
      * Integration mode. Valid values:
-     * * paasSDK: Integrated SDK.
-     * * standardRoom: Model Room.
+     * * `paasSDK`: Integrated SDK.
+     * * `standardRoom`: Model Room.
      */
     integrationMode?: pulumi.Input<string | undefined>;
     /**
-     * Application Template scenario. Valid values: ["business", "classroom"].
+     * Application Template scenario. Valid values: `business`, `classroom`.
      */
     scene?: pulumi.Input<string | undefined>;
 }

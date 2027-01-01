@@ -11,86 +11,86 @@ import java.util.Objects;
 @CustomType
 public final class GetSlotsSlot {
     /**
-     * @return The name of the database where Replication Slot is located.
+     * @return (String) The name of the database where Replication Slot is located.
      * 
      */
     private String database;
     /**
-     * @return The plugin used by Replication Slot.
+     * @return (String) The plugin used by Replication Slot.
      * 
      */
     private String plugin;
     /**
-     * @return The Replication Slot name.
+     * @return (String) The Replication Slot name.
      * 
      */
     private String slotName;
     /**
-     * @return The Replication Slot status.
+     * @return (String) The Replication Slot status.
      * 
      */
     private String slotStatus;
     /**
-     * @return The Replication Slot type.
+     * @return (String) The Replication Slot type.
      * 
      */
     private String slotType;
     /**
-     * @return Is the Replication Slot temporary.
+     * @return (String) Is the Replication Slot temporary.
      * 
      */
     private String temporary;
     /**
-     * @return The amount of logs accumulated by Replication Slot.
+     * @return (String) The amount of logs accumulated by Replication Slot.
      * 
      */
     private String walDelay;
 
     private GetSlotsSlot() {}
     /**
-     * @return The name of the database where Replication Slot is located.
+     * @return (String) The name of the database where Replication Slot is located.
      * 
      */
     public String database() {
         return this.database;
     }
     /**
-     * @return The plugin used by Replication Slot.
+     * @return (String) The plugin used by Replication Slot.
      * 
      */
     public String plugin() {
         return this.plugin;
     }
     /**
-     * @return The Replication Slot name.
+     * @return (String) The Replication Slot name.
      * 
      */
     public String slotName() {
         return this.slotName;
     }
     /**
-     * @return The Replication Slot status.
+     * @return (String) The Replication Slot status.
      * 
      */
     public String slotStatus() {
         return this.slotStatus;
     }
     /**
-     * @return The Replication Slot type.
+     * @return (String) The Replication Slot type.
      * 
      */
     public String slotType() {
         return this.slotType;
     }
     /**
-     * @return Is the Replication Slot temporary.
+     * @return (String) Is the Replication Slot temporary.
      * 
      */
     public String temporary() {
         return this.temporary;
     }
     /**
-     * @return The amount of logs accumulated by Replication Slot.
+     * @return (String) The amount of logs accumulated by Replication Slot.
      * 
      */
     public String walDelay() {

@@ -294,7 +294,7 @@ namespace Pulumi.AliCloud.Vpc
     public sealed class GetIpv6CidrBlocksResult
     {
         /// <summary>
-        /// A list of Ipv6 Cidr Block Entries. Each element contains the following attributes:
+        /// A list of Ipv6 Cidr Block Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetIpv6CidrBlocksBlockResult> Blocks;
         /// <summary>
@@ -302,7 +302,7 @@ namespace Pulumi.AliCloud.Vpc
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Ipv6 Cidr Block IDs.
+        /// (List) A list of Ipv6 Cidr Block IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? OutputFile;

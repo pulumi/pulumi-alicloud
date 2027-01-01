@@ -18,7 +18,7 @@ namespace Pulumi.AliCloud.Cms.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetHybridMonitorSlsTasksTaskSlsProcessConfigFilterFilterResult> Filters;
         /// <summary>
-        /// The relationship between multiple filter conditions.
+        /// (String) The relationship between multiple filter conditions.
         /// </summary>
         public readonly string Relation;
 

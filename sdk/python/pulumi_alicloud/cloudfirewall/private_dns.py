@@ -39,11 +39,15 @@ class PrivateDnsArgs:
 
         :param pulumi.Input[_builtins.str] access_instance_name: The name of Private DNS instance
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_types: The type of firewall
-        :param pulumi.Input[_builtins.str] private_dns_type: The type of Private DNS instance
+        :param pulumi.Input[_builtins.str] private_dns_type: The type of the private DNS instance. Supported values:
+               - `PrivateZone`: Uses PrivateZone. The port is automatically set to `53` and the default protocol is used.
+               - `Custom`: Uses a custom private DNS service. The `port` and `ip_protocol` arguments are required.
         :param pulumi.Input[_builtins.str] region_no: The region ID of Private DNS instance
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] domain_name_lists: Private DNS domain name list
-        :param pulumi.Input[_builtins.str] ip_protocol: IP protocol
+        :param pulumi.Input[_builtins.str] ip_protocol: The IP protocol. Supported values:
+               - `TCP`: TCP protocol.
+               - `UDP`: UDP protocol.
         :param pulumi.Input[_builtins.int] member_uid: The member Uid
         :param pulumi.Input[_builtins.int] port: The Port of Private DNS instance
         :param pulumi.Input[_builtins.str] primary_dns: Primary DNS IP
@@ -107,7 +111,9 @@ class PrivateDnsArgs:
     @pulumi.getter(name="privateDnsType")
     def private_dns_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The type of Private DNS instance
+        The type of the private DNS instance. Supported values:
+        - `PrivateZone`: Uses PrivateZone. The port is automatically set to `53` and the default protocol is used.
+        - `Custom`: Uses a custom private DNS service. The `port` and `ip_protocol` arguments are required.
         """
         return pulumi.get(self, "private_dns_type")
 
@@ -155,7 +161,9 @@ class PrivateDnsArgs:
     @pulumi.getter(name="ipProtocol")
     def ip_protocol(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        IP protocol
+        The IP protocol. Supported values:
+        - `TCP`: TCP protocol.
+        - `UDP`: UDP protocol.
         """
         return pulumi.get(self, "ip_protocol")
 
@@ -283,22 +291,26 @@ class _PrivateDnsState:
         """
         Input properties used for looking up and filtering PrivateDns resources.
 
-        :param pulumi.Input[_builtins.str] access_instance_id: The id of Private DNS instance
+        :param pulumi.Input[_builtins.str] access_instance_id: (String) The id of Private DNS instance
         :param pulumi.Input[_builtins.str] access_instance_name: The name of Private DNS instance
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] domain_name_lists: Private DNS domain name list
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_types: The type of firewall
-        :param pulumi.Input[_builtins.str] ip_protocol: IP protocol
+        :param pulumi.Input[_builtins.str] ip_protocol: The IP protocol. Supported values:
+               - `TCP`: TCP protocol.
+               - `UDP`: UDP protocol.
         :param pulumi.Input[_builtins.int] member_uid: The member Uid
         :param pulumi.Input[_builtins.int] port: The Port of Private DNS instance
         :param pulumi.Input[_builtins.str] primary_dns: Primary DNS IP
         :param pulumi.Input[_builtins.str] primary_vswitch_id: Primary zone Switch ID
         :param pulumi.Input[_builtins.str] primary_vswitch_ip: Primary zone switch IP
-        :param pulumi.Input[_builtins.str] private_dns_type: The type of Private DNS instance
+        :param pulumi.Input[_builtins.str] private_dns_type: The type of the private DNS instance. Supported values:
+               - `PrivateZone`: Uses PrivateZone. The port is automatically set to `53` and the default protocol is used.
+               - `Custom`: Uses a custom private DNS service. The `port` and `ip_protocol` arguments are required.
         :param pulumi.Input[_builtins.str] region_no: The region ID of Private DNS instance
         :param pulumi.Input[_builtins.str] standby_dns: Standby DNS IP
         :param pulumi.Input[_builtins.str] standby_vswitch_id: Standby zone switch ID
         :param pulumi.Input[_builtins.str] standby_vswitch_ip: Standby zone switch IP address
-        :param pulumi.Input[_builtins.str] status: status
+        :param pulumi.Input[_builtins.str] status: (String) status
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC.
         """
         if access_instance_id is not None:
@@ -340,7 +352,7 @@ class _PrivateDnsState:
     @pulumi.getter(name="accessInstanceId")
     def access_instance_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The id of Private DNS instance
+        (String) The id of Private DNS instance
         """
         return pulumi.get(self, "access_instance_id")
 
@@ -388,7 +400,9 @@ class _PrivateDnsState:
     @pulumi.getter(name="ipProtocol")
     def ip_protocol(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        IP protocol
+        The IP protocol. Supported values:
+        - `TCP`: TCP protocol.
+        - `UDP`: UDP protocol.
         """
         return pulumi.get(self, "ip_protocol")
 
@@ -460,7 +474,9 @@ class _PrivateDnsState:
     @pulumi.getter(name="privateDnsType")
     def private_dns_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of Private DNS instance
+        The type of the private DNS instance. Supported values:
+        - `PrivateZone`: Uses PrivateZone. The port is automatically set to `53` and the default protocol is used.
+        - `Custom`: Uses a custom private DNS service. The `port` and `ip_protocol` arguments are required.
         """
         return pulumi.get(self, "private_dns_type")
 
@@ -520,7 +536,7 @@ class _PrivateDnsState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        status
+        (String) status
         """
         return pulumi.get(self, "status")
 
@@ -630,13 +646,17 @@ class PrivateDns(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] access_instance_name: The name of Private DNS instance
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] domain_name_lists: Private DNS domain name list
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_types: The type of firewall
-        :param pulumi.Input[_builtins.str] ip_protocol: IP protocol
+        :param pulumi.Input[_builtins.str] ip_protocol: The IP protocol. Supported values:
+               - `TCP`: TCP protocol.
+               - `UDP`: UDP protocol.
         :param pulumi.Input[_builtins.int] member_uid: The member Uid
         :param pulumi.Input[_builtins.int] port: The Port of Private DNS instance
         :param pulumi.Input[_builtins.str] primary_dns: Primary DNS IP
         :param pulumi.Input[_builtins.str] primary_vswitch_id: Primary zone Switch ID
         :param pulumi.Input[_builtins.str] primary_vswitch_ip: Primary zone switch IP
-        :param pulumi.Input[_builtins.str] private_dns_type: The type of Private DNS instance
+        :param pulumi.Input[_builtins.str] private_dns_type: The type of the private DNS instance. Supported values:
+               - `PrivateZone`: Uses PrivateZone. The port is automatically set to `53` and the default protocol is used.
+               - `Custom`: Uses a custom private DNS service. The `port` and `ip_protocol` arguments are required.
         :param pulumi.Input[_builtins.str] region_no: The region ID of Private DNS instance
         :param pulumi.Input[_builtins.str] standby_dns: Standby DNS IP
         :param pulumi.Input[_builtins.str] standby_vswitch_id: Standby zone switch ID
@@ -811,22 +831,26 @@ class PrivateDns(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] access_instance_id: The id of Private DNS instance
+        :param pulumi.Input[_builtins.str] access_instance_id: (String) The id of Private DNS instance
         :param pulumi.Input[_builtins.str] access_instance_name: The name of Private DNS instance
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] domain_name_lists: Private DNS domain name list
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_types: The type of firewall
-        :param pulumi.Input[_builtins.str] ip_protocol: IP protocol
+        :param pulumi.Input[_builtins.str] ip_protocol: The IP protocol. Supported values:
+               - `TCP`: TCP protocol.
+               - `UDP`: UDP protocol.
         :param pulumi.Input[_builtins.int] member_uid: The member Uid
         :param pulumi.Input[_builtins.int] port: The Port of Private DNS instance
         :param pulumi.Input[_builtins.str] primary_dns: Primary DNS IP
         :param pulumi.Input[_builtins.str] primary_vswitch_id: Primary zone Switch ID
         :param pulumi.Input[_builtins.str] primary_vswitch_ip: Primary zone switch IP
-        :param pulumi.Input[_builtins.str] private_dns_type: The type of Private DNS instance
+        :param pulumi.Input[_builtins.str] private_dns_type: The type of the private DNS instance. Supported values:
+               - `PrivateZone`: Uses PrivateZone. The port is automatically set to `53` and the default protocol is used.
+               - `Custom`: Uses a custom private DNS service. The `port` and `ip_protocol` arguments are required.
         :param pulumi.Input[_builtins.str] region_no: The region ID of Private DNS instance
         :param pulumi.Input[_builtins.str] standby_dns: Standby DNS IP
         :param pulumi.Input[_builtins.str] standby_vswitch_id: Standby zone switch ID
         :param pulumi.Input[_builtins.str] standby_vswitch_ip: Standby zone switch IP address
-        :param pulumi.Input[_builtins.str] status: status
+        :param pulumi.Input[_builtins.str] status: (String) status
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -896,7 +920,7 @@ class PrivateDns(pulumi.CustomResource):
     @pulumi.getter(name="accessInstanceId")
     def access_instance_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The id of Private DNS instance
+        (String) The id of Private DNS instance
         """
         return pulumi.get(self, "access_instance_id")
 
@@ -928,7 +952,9 @@ class PrivateDns(pulumi.CustomResource):
     @pulumi.getter(name="ipProtocol")
     def ip_protocol(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        IP protocol
+        The IP protocol. Supported values:
+        - `TCP`: TCP protocol.
+        - `UDP`: UDP protocol.
         """
         return pulumi.get(self, "ip_protocol")
 
@@ -976,7 +1002,9 @@ class PrivateDns(pulumi.CustomResource):
     @pulumi.getter(name="privateDnsType")
     def private_dns_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of Private DNS instance
+        The type of the private DNS instance. Supported values:
+        - `PrivateZone`: Uses PrivateZone. The port is automatically set to `53` and the default protocol is used.
+        - `Custom`: Uses a custom private DNS service. The `port` and `ip_protocol` arguments are required.
         """
         return pulumi.get(self, "private_dns_type")
 
@@ -1016,7 +1044,7 @@ class PrivateDns(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        status
+        (String) status
         """
         return pulumi.get(self, "status")
 

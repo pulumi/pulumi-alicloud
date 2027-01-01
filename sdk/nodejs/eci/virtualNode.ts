@@ -120,7 +120,9 @@ export class VirtualNode extends pulumi.CustomResource {
      */
     declare public readonly eipInstanceId: pulumi.Output<string>;
     /**
-     * Whether to enable public network. **NOTE:** If `eipInstanceId` is not configured and `enablePublicNetwork` is true, the system will create an elastic public network IP.
+     * Whether to enable public network.
+     *
+     * > **NOTE:** If `eipInstanceId` is not configured and `enablePublicNetwork` is true, the system will create an elastic public network IP.
      */
     declare public readonly enablePublicNetwork: pulumi.Output<boolean | undefined>;
     /**
@@ -136,7 +138,7 @@ export class VirtualNode extends pulumi.CustomResource {
      */
     declare public readonly securityGroupId: pulumi.Output<string>;
     /**
-     * The Status of the virtual node. Valid values: `Cleaned`, `Failed`, `Pending`, `Ready`.
+     * (String) The Status of the virtual node. Valid values: `Cleaned`, `Failed`, `Pending`, `Ready`.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -221,7 +223,9 @@ export interface VirtualNodeState {
      */
     eipInstanceId?: pulumi.Input<string | undefined>;
     /**
-     * Whether to enable public network. **NOTE:** If `eipInstanceId` is not configured and `enablePublicNetwork` is true, the system will create an elastic public network IP.
+     * Whether to enable public network.
+     *
+     * > **NOTE:** If `eipInstanceId` is not configured and `enablePublicNetwork` is true, the system will create an elastic public network IP.
      */
     enablePublicNetwork?: pulumi.Input<boolean | undefined>;
     /**
@@ -237,7 +241,7 @@ export interface VirtualNodeState {
      */
     securityGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The Status of the virtual node. Valid values: `Cleaned`, `Failed`, `Pending`, `Ready`.
+     * (String) The Status of the virtual node. Valid values: `Cleaned`, `Failed`, `Pending`, `Ready`.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -271,7 +275,9 @@ export interface VirtualNodeArgs {
      */
     eipInstanceId?: pulumi.Input<string | undefined>;
     /**
-     * Whether to enable public network. **NOTE:** If `eipInstanceId` is not configured and `enablePublicNetwork` is true, the system will create an elastic public network IP.
+     * Whether to enable public network.
+     *
+     * > **NOTE:** If `eipInstanceId` is not configured and `enablePublicNetwork` is true, the system will create an elastic public network IP.
      */
     enablePublicNetwork?: pulumi.Input<boolean | undefined>;
     /**

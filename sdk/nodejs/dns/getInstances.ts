@@ -41,16 +41,25 @@ export function getInstances(args?: GetInstancesArgs, opts?: pulumi.InvokeOption
  * A collection of arguments for invoking getInstances.
  */
 export interface GetInstancesArgs {
+    /**
+     * The type of the domain name.
+     */
     domainType?: string;
     /**
      * A list of instance IDs.
      */
     ids?: string[];
+    /**
+     * The language of the user.
+     */
     lang?: string;
     /**
      * File name where to save data source results (after running `pulumi preview`).
      */
     outputFile?: string;
+    /**
+     * The IP address of the user client.
+     */
     userClientIp?: string;
 }
 
@@ -64,11 +73,11 @@ export interface GetInstancesResult {
      */
     readonly id: string;
     /**
-     * A list of instance IDs.
+     * (List) A list of instance IDs.
      */
     readonly ids: string[];
     /**
-     * A list of instances. Each element contains the following attributes:
+     * A list of instances.
      */
     readonly instances: outputs.dns.GetInstancesInstance[];
     readonly lang?: string;
@@ -110,15 +119,24 @@ export function getInstancesOutput(args?: GetInstancesOutputArgs, opts?: pulumi.
  * A collection of arguments for invoking getInstances.
  */
 export interface GetInstancesOutputArgs {
+    /**
+     * The type of the domain name.
+     */
     domainType?: pulumi.Input<string | undefined>;
     /**
      * A list of instance IDs.
      */
     ids?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * The language of the user.
+     */
     lang?: pulumi.Input<string | undefined>;
     /**
      * File name where to save data source results (after running `pulumi preview`).
      */
     outputFile?: pulumi.Input<string | undefined>;
+    /**
+     * The IP address of the user client.
+     */
     userClientIp?: pulumi.Input<string | undefined>;
 }

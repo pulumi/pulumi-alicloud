@@ -13,7 +13,7 @@ import java.util.Objects;
 @CustomType
 public final class GetContainerGroupsGroupDnsConfig {
     /**
-     * @return The list of DNS server IP addresses.
+     * @return (List) The list of DNS server IP addresses.
      * 
      */
     private List<String> nameServers;
@@ -23,14 +23,14 @@ public final class GetContainerGroupsGroupDnsConfig {
      */
     private List<GetContainerGroupsGroupDnsConfigOption> options;
     /**
-     * @return The list of DNS lookup domains.
+     * @return (List) The list of DNS lookup domains.
      * 
      */
     private List<String> searches;
 
     private GetContainerGroupsGroupDnsConfig() {}
     /**
-     * @return The list of DNS server IP addresses.
+     * @return (List) The list of DNS server IP addresses.
      * 
      */
     public List<String> nameServers() {
@@ -44,7 +44,7 @@ public final class GetContainerGroupsGroupDnsConfig {
         return this.options;
     }
     /**
-     * @return The list of DNS lookup domains.
+     * @return (List) The list of DNS lookup domains.
      * 
      */
     public List<String> searches() {

@@ -14,19 +14,19 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type ApplyDomainValidationList struct {
-	// The record value used when the domain is validated through a CNAME record.
+	// (String) The record value used when the domain is validated through a CNAME record.
 	Cname *string `pulumi:"cname"`
-	// The host record used when the domain is validated through a CNAME record.
+	// (String) The host record used when the domain is validated through a CNAME record.
 	CnameKey *string `pulumi:"cnameKey"`
 	// The domain names the certificate is requested for, separated by commas.
 	Domain *string `pulumi:"domain"`
-	// The root domain of the domain name to be validated. Use this value to locate the DNS zone when adding the validation record.
+	// (String) The root domain of the domain name to be validated. Use this value to locate the DNS zone when adding the validation record.
 	RootDomain *string `pulumi:"rootDomain"`
-	// The host record of the validation record.
+	// (String) The host record of the validation record.
 	ValidationKey *string `pulumi:"validationKey"`
-	// The type of the validation record. Valid values: `TXT`, `CNAME` and `FILE`.
+	// (String) The type of the validation record. Valid values: `TXT`, `CNAME` and `FILE`.
 	ValidationType *string `pulumi:"validationType"`
-	// The value of the validation record.
+	// (String) The value of the validation record.
 	ValidationValue *string `pulumi:"validationValue"`
 }
 
@@ -42,19 +42,19 @@ type ApplyDomainValidationListInput interface {
 }
 
 type ApplyDomainValidationListArgs struct {
-	// The record value used when the domain is validated through a CNAME record.
+	// (String) The record value used when the domain is validated through a CNAME record.
 	Cname pulumi.StringPtrInput `pulumi:"cname"`
-	// The host record used when the domain is validated through a CNAME record.
+	// (String) The host record used when the domain is validated through a CNAME record.
 	CnameKey pulumi.StringPtrInput `pulumi:"cnameKey"`
 	// The domain names the certificate is requested for, separated by commas.
 	Domain pulumi.StringPtrInput `pulumi:"domain"`
-	// The root domain of the domain name to be validated. Use this value to locate the DNS zone when adding the validation record.
+	// (String) The root domain of the domain name to be validated. Use this value to locate the DNS zone when adding the validation record.
 	RootDomain pulumi.StringPtrInput `pulumi:"rootDomain"`
-	// The host record of the validation record.
+	// (String) The host record of the validation record.
 	ValidationKey pulumi.StringPtrInput `pulumi:"validationKey"`
-	// The type of the validation record. Valid values: `TXT`, `CNAME` and `FILE`.
+	// (String) The type of the validation record. Valid values: `TXT`, `CNAME` and `FILE`.
 	ValidationType pulumi.StringPtrInput `pulumi:"validationType"`
-	// The value of the validation record.
+	// (String) The value of the validation record.
 	ValidationValue pulumi.StringPtrInput `pulumi:"validationValue"`
 }
 
@@ -109,12 +109,12 @@ func (o ApplyDomainValidationListOutput) ToApplyDomainValidationListOutputWithCo
 	return o
 }
 
-// The record value used when the domain is validated through a CNAME record.
+// (String) The record value used when the domain is validated through a CNAME record.
 func (o ApplyDomainValidationListOutput) Cname() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ApplyDomainValidationList) *string { return v.Cname }).(pulumi.StringPtrOutput)
 }
 
-// The host record used when the domain is validated through a CNAME record.
+// (String) The host record used when the domain is validated through a CNAME record.
 func (o ApplyDomainValidationListOutput) CnameKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ApplyDomainValidationList) *string { return v.CnameKey }).(pulumi.StringPtrOutput)
 }
@@ -124,22 +124,22 @@ func (o ApplyDomainValidationListOutput) Domain() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ApplyDomainValidationList) *string { return v.Domain }).(pulumi.StringPtrOutput)
 }
 
-// The root domain of the domain name to be validated. Use this value to locate the DNS zone when adding the validation record.
+// (String) The root domain of the domain name to be validated. Use this value to locate the DNS zone when adding the validation record.
 func (o ApplyDomainValidationListOutput) RootDomain() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ApplyDomainValidationList) *string { return v.RootDomain }).(pulumi.StringPtrOutput)
 }
 
-// The host record of the validation record.
+// (String) The host record of the validation record.
 func (o ApplyDomainValidationListOutput) ValidationKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ApplyDomainValidationList) *string { return v.ValidationKey }).(pulumi.StringPtrOutput)
 }
 
-// The type of the validation record. Valid values: `TXT`, `CNAME` and `FILE`.
+// (String) The type of the validation record. Valid values: `TXT`, `CNAME` and `FILE`.
 func (o ApplyDomainValidationListOutput) ValidationType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ApplyDomainValidationList) *string { return v.ValidationType }).(pulumi.StringPtrOutput)
 }
 
-// The value of the validation record.
+// (String) The value of the validation record.
 func (o ApplyDomainValidationListOutput) ValidationValue() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ApplyDomainValidationList) *string { return v.ValidationValue }).(pulumi.StringPtrOutput)
 }

@@ -24,7 +24,7 @@ import * as utilities from "../utilities";
  * const _default = new alicloud.oos.PatchBaseline("default", {
  *     patchBaselineName: name,
  *     operationSystem: "Windows",
- *     approvalRules: "{\"PatchRules\":[{\"EnableNonSecurity\":true,\"PatchFilterGroup\":[{\"Values\":[\"*\"],\"Key\":\"Product\"},{\"Values\":[\"Security\",\"Bugfix\"],\"Key\":\"Classification\"},{\"Values\":[\"Critical\",\"Important\"],\"Key\":\"Severity\"}],\"ApproveAfterDays\":7,\"ComplianceLevel\":\"Unspecified\"}]}",
+ *     approvalRules: "{\"PatchRules\":[{\"EnableNonSecurity\":true,\"PatchFilterGroup\":[{\"Values\":[\"OS\"],\"Key\":\"PatchSet\"},{\"Values\":[\"Windows\"],\"Key\":\"ProductFamily\"},{\"Values\":[\"*\"],\"Key\":\"Product\"},{\"Values\":[\"Security\",\"Bugfix\"],\"Key\":\"Classification\"},{\"Values\":[\"Critical\",\"Important\"],\"Key\":\"Severity\"}],\"ApproveAfterDays\":7,\"ComplianceLevel\":\"Unspecified\"}]}",
  * });
  * ```
  *
@@ -90,7 +90,7 @@ export class PatchBaseline extends pulumi.CustomResource {
      */
     declare public readonly approvedPatchesEnableNonSecurity: pulumi.Output<boolean | undefined>;
     /**
-     * Creation time.
+     * (String) Creation time.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -99,17 +99,17 @@ export class PatchBaseline extends pulumi.CustomResource {
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
      * Operating system type. Supported values:
-     * - Windows
-     * - Ubuntu
-     * - CentOS
-     * - Debian
-     * - AliyunLinux
-     * - RedhatEnterpriseLinux
-     * - Anolis
-     * - Fedora
-     * - Suse
-     * - RockyLinux
-     * - AlmaLinux.
+     * - `Windows`
+     * - `Ubuntu`
+     * - `CentOS`
+     * - `Debian`
+     * - `AliyunLinux`
+     * - `RedhatEnterpriseLinux`
+     * - `Anolis`
+     * - `Fedora`
+     * - `Suse`
+     * - `RockyLinux`
+     * - `AlmaLinux`.
      */
     declare public readonly operationSystem: pulumi.Output<string>;
     /**
@@ -208,7 +208,7 @@ export interface PatchBaselineState {
      */
     approvedPatchesEnableNonSecurity?: pulumi.Input<boolean | undefined>;
     /**
-     * Creation time.
+     * (String) Creation time.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -217,17 +217,17 @@ export interface PatchBaselineState {
     description?: pulumi.Input<string | undefined>;
     /**
      * Operating system type. Supported values:
-     * - Windows
-     * - Ubuntu
-     * - CentOS
-     * - Debian
-     * - AliyunLinux
-     * - RedhatEnterpriseLinux
-     * - Anolis
-     * - Fedora
-     * - Suse
-     * - RockyLinux
-     * - AlmaLinux.
+     * - `Windows`
+     * - `Ubuntu`
+     * - `CentOS`
+     * - `Debian`
+     * - `AliyunLinux`
+     * - `RedhatEnterpriseLinux`
+     * - `Anolis`
+     * - `Fedora`
+     * - `Suse`
+     * - `RockyLinux`
+     * - `AlmaLinux`.
      */
     operationSystem?: pulumi.Input<string | undefined>;
     /**
@@ -278,17 +278,17 @@ export interface PatchBaselineArgs {
     description?: pulumi.Input<string | undefined>;
     /**
      * Operating system type. Supported values:
-     * - Windows
-     * - Ubuntu
-     * - CentOS
-     * - Debian
-     * - AliyunLinux
-     * - RedhatEnterpriseLinux
-     * - Anolis
-     * - Fedora
-     * - Suse
-     * - RockyLinux
-     * - AlmaLinux.
+     * - `Windows`
+     * - `Ubuntu`
+     * - `CentOS`
+     * - `Debian`
+     * - `AliyunLinux`
+     * - `RedhatEnterpriseLinux`
+     * - `Anolis`
+     * - `Fedora`
+     * - `Suse`
+     * - `RockyLinux`
+     * - `AlmaLinux`.
      */
     operationSystem: pulumi.Input<string>;
     /**

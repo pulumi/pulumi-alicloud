@@ -212,7 +212,7 @@ namespace Pulumi.AliCloud.Ehpc
         public Output<string> Group { get; private set; } = null!;
 
         /// <summary>
-        /// The user group ID.
+        /// (String) The user group ID.
         /// </summary>
         [Output("groupId")]
         public Output<string> GroupId { get; private set; } = null!;
@@ -234,7 +234,7 @@ namespace Pulumi.AliCloud.Ehpc
         public Output<string?> Password { get; private set; } = null!;
 
         /// <summary>
-        /// The user ID.
+        /// (String) The user ID.
         /// </summary>
         [Output("userId")]
         public Output<string> UserId { get; private set; } = null!;
@@ -371,7 +371,7 @@ namespace Pulumi.AliCloud.Ehpc
         public Input<string>? Group { get; set; }
 
         /// <summary>
-        /// The user group ID.
+        /// (String) The user group ID.
         /// </summary>
         [Input("groupId")]
         public Input<string>? GroupId { get; set; }
@@ -413,7 +413,7 @@ namespace Pulumi.AliCloud.Ehpc
         }
 
         /// <summary>
-        /// The user ID.
+        /// (String) The user ID.
         /// </summary>
         [Input("userId")]
         public Input<string>? UserId { get; set; }

@@ -143,7 +143,7 @@ type BasicEndpoint struct {
 	EndpointAddress pulumi.StringOutput `pulumi:"endpointAddress"`
 	// The ID of the Basic Endpoint Group.
 	EndpointGroupId pulumi.StringOutput `pulumi:"endpointGroupId"`
-	// The ID of the Basic Endpoint.
+	// (String) The ID of the Basic Endpoint.
 	EndpointId pulumi.StringOutput `pulumi:"endpointId"`
 	// The sub address of the Basic Endpoint.
 	EndpointSubAddress pulumi.StringPtrOutput `pulumi:"endpointSubAddress"`
@@ -153,7 +153,7 @@ type BasicEndpoint struct {
 	EndpointType pulumi.StringOutput `pulumi:"endpointType"`
 	// The zone id of the Basic Endpoint.
 	EndpointZoneId pulumi.StringPtrOutput `pulumi:"endpointZoneId"`
-	// The status of the Basic Endpoint.
+	// (String) The status of the Basic Endpoint.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -207,7 +207,7 @@ type basicEndpointState struct {
 	EndpointAddress *string `pulumi:"endpointAddress"`
 	// The ID of the Basic Endpoint Group.
 	EndpointGroupId *string `pulumi:"endpointGroupId"`
-	// The ID of the Basic Endpoint.
+	// (String) The ID of the Basic Endpoint.
 	EndpointId *string `pulumi:"endpointId"`
 	// The sub address of the Basic Endpoint.
 	EndpointSubAddress *string `pulumi:"endpointSubAddress"`
@@ -217,7 +217,7 @@ type basicEndpointState struct {
 	EndpointType *string `pulumi:"endpointType"`
 	// The zone id of the Basic Endpoint.
 	EndpointZoneId *string `pulumi:"endpointZoneId"`
-	// The status of the Basic Endpoint.
+	// (String) The status of the Basic Endpoint.
 	Status *string `pulumi:"status"`
 }
 
@@ -230,7 +230,7 @@ type BasicEndpointState struct {
 	EndpointAddress pulumi.StringPtrInput
 	// The ID of the Basic Endpoint Group.
 	EndpointGroupId pulumi.StringPtrInput
-	// The ID of the Basic Endpoint.
+	// (String) The ID of the Basic Endpoint.
 	EndpointId pulumi.StringPtrInput
 	// The sub address of the Basic Endpoint.
 	EndpointSubAddress pulumi.StringPtrInput
@@ -240,7 +240,7 @@ type BasicEndpointState struct {
 	EndpointType pulumi.StringPtrInput
 	// The zone id of the Basic Endpoint.
 	EndpointZoneId pulumi.StringPtrInput
-	// The status of the Basic Endpoint.
+	// (String) The status of the Basic Endpoint.
 	Status pulumi.StringPtrInput
 }
 
@@ -400,7 +400,7 @@ func (o BasicEndpointOutput) EndpointGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *BasicEndpoint) pulumi.StringOutput { return v.EndpointGroupId }).(pulumi.StringOutput)
 }
 
-// The ID of the Basic Endpoint.
+// (String) The ID of the Basic Endpoint.
 func (o BasicEndpointOutput) EndpointId() pulumi.StringOutput {
 	return o.ApplyT(func(v *BasicEndpoint) pulumi.StringOutput { return v.EndpointId }).(pulumi.StringOutput)
 }
@@ -425,7 +425,7 @@ func (o BasicEndpointOutput) EndpointZoneId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *BasicEndpoint) pulumi.StringPtrOutput { return v.EndpointZoneId }).(pulumi.StringPtrOutput)
 }
 
-// The status of the Basic Endpoint.
+// (String) The status of the Basic Endpoint.
 func (o BasicEndpointOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *BasicEndpoint) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

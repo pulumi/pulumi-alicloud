@@ -14,12 +14,12 @@ import java.util.Objects;
 @CustomType
 public final class GetTopicsTopic {
     /**
-     * @return The id of the topic.
+     * @return (String) The id of the topic.
      * 
      */
     private String id;
     /**
-     * @return Indicates whether namespaces are available. Read [Fields in PublishInfoDo](https://www.alibabacloud.com/help/doc-detail/29590.html) for further details.
+     * @return (Bool) Indicates whether namespaces are available. Read [Fields in PublishInfoDo](https://www.alibabacloud.com/help/doc-detail/29590.html) for further details.
      * 
      */
     private Boolean independentNaming;
@@ -29,32 +29,32 @@ public final class GetTopicsTopic {
      */
     private String instanceId;
     /**
-     * @return The type of the message. Read [Fields in PublishInfoDo](https://www.alibabacloud.com/help/doc-detail/29590.html) for further details.
+     * @return (Int) The type of the message. Read [Fields in PublishInfoDo](https://www.alibabacloud.com/help/doc-detail/29590.html) for further details.
      * 
      */
     private Integer messageType;
     /**
-     * @return The ID of the topic owner, which is the Alibaba Cloud UID.
+     * @return (String) The ID of the topic owner, which is the Alibaba Cloud UID.
      * 
      */
     private String owner;
     /**
-     * @return This attribute is used to set the read-write mode for the topic.
+     * @return (Int) This attribute is used to set the read-write mode for the topic.
      * 
      */
     private Integer perm;
     /**
-     * @return The relation ID. Read [Fields in PublishInfoDo](https://www.alibabacloud.com/help/doc-detail/29590.html) for further details.
+     * @return (Int) The relation ID. Read [Fields in PublishInfoDo](https://www.alibabacloud.com/help/doc-detail/29590.html) for further details.
      * 
      */
     private Integer relation;
     /**
-     * @return The name of the relation, for example, owner, publishable, subscribable, and publishable and subscribable.
+     * @return (String) The name of the relation, for example, owner, publishable, subscribable, and publishable and subscribable.
      * 
      */
     private String relationName;
     /**
-     * @return Remark of the topic.
+     * @return (String) Remark of the topic.
      * 
      */
     private String remark;
@@ -64,26 +64,26 @@ public final class GetTopicsTopic {
      */
     private Map<String,String> tags;
     /**
-     * @return The name of the topic.
+     * @return (String) The name of the topic.
      * 
      */
     private String topic;
     /**
-     * @return The name of the topic.
+     * @return (String) The name of the topic.
      * 
      */
     private String topicName;
 
     private GetTopicsTopic() {}
     /**
-     * @return The id of the topic.
+     * @return (String) The id of the topic.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Indicates whether namespaces are available. Read [Fields in PublishInfoDo](https://www.alibabacloud.com/help/doc-detail/29590.html) for further details.
+     * @return (Bool) Indicates whether namespaces are available. Read [Fields in PublishInfoDo](https://www.alibabacloud.com/help/doc-detail/29590.html) for further details.
      * 
      */
     public Boolean independentNaming() {
@@ -97,42 +97,42 @@ public final class GetTopicsTopic {
         return this.instanceId;
     }
     /**
-     * @return The type of the message. Read [Fields in PublishInfoDo](https://www.alibabacloud.com/help/doc-detail/29590.html) for further details.
+     * @return (Int) The type of the message. Read [Fields in PublishInfoDo](https://www.alibabacloud.com/help/doc-detail/29590.html) for further details.
      * 
      */
     public Integer messageType() {
         return this.messageType;
     }
     /**
-     * @return The ID of the topic owner, which is the Alibaba Cloud UID.
+     * @return (String) The ID of the topic owner, which is the Alibaba Cloud UID.
      * 
      */
     public String owner() {
         return this.owner;
     }
     /**
-     * @return This attribute is used to set the read-write mode for the topic.
+     * @return (Int) This attribute is used to set the read-write mode for the topic.
      * 
      */
     public Integer perm() {
         return this.perm;
     }
     /**
-     * @return The relation ID. Read [Fields in PublishInfoDo](https://www.alibabacloud.com/help/doc-detail/29590.html) for further details.
+     * @return (Int) The relation ID. Read [Fields in PublishInfoDo](https://www.alibabacloud.com/help/doc-detail/29590.html) for further details.
      * 
      */
     public Integer relation() {
         return this.relation;
     }
     /**
-     * @return The name of the relation, for example, owner, publishable, subscribable, and publishable and subscribable.
+     * @return (String) The name of the relation, for example, owner, publishable, subscribable, and publishable and subscribable.
      * 
      */
     public String relationName() {
         return this.relationName;
     }
     /**
-     * @return Remark of the topic.
+     * @return (String) Remark of the topic.
      * 
      */
     public String remark() {
@@ -146,14 +146,14 @@ public final class GetTopicsTopic {
         return this.tags;
     }
     /**
-     * @return The name of the topic.
+     * @return (String) The name of the topic.
      * 
      */
     public String topic() {
         return this.topic;
     }
     /**
-     * @return The name of the topic.
+     * @return (String) The name of the topic.
      * 
      */
     public String topicName() {

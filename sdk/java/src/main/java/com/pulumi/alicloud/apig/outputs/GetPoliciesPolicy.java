@@ -32,37 +32,37 @@ public final class GetPoliciesPolicy {
      */
     private String gatewayId;
     /**
-     * @return The ID of the Policy.
+     * @return (String) The ID of the Policy.
      * 
      */
     private String id;
     /**
-     * @return Policy attachment id.
+     * @return (String) Policy attachment id.
      * 
      */
     private String policyAttachmentId;
     /**
-     * @return Policy class id.
+     * @return (String) Policy class id.
      * 
      */
     private String policyClassId;
     /**
-     * @return Policy class name.
+     * @return (String) Policy class name.
      * 
      */
     private String policyClassName;
     /**
-     * @return Policy configuration.
+     * @return (String) Policy configuration.
      * 
      */
     private String policyConfig;
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     private String policyId;
     /**
-     * @return Policy name.
+     * @return (String) Policy name.
      * 
      */
     private String policyName;
@@ -97,49 +97,49 @@ public final class GetPoliciesPolicy {
         return this.gatewayId;
     }
     /**
-     * @return The ID of the Policy.
+     * @return (String) The ID of the Policy.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Policy attachment id.
+     * @return (String) Policy attachment id.
      * 
      */
     public String policyAttachmentId() {
         return this.policyAttachmentId;
     }
     /**
-     * @return Policy class id.
+     * @return (String) Policy class id.
      * 
      */
     public String policyClassId() {
         return this.policyClassId;
     }
     /**
-     * @return Policy class name.
+     * @return (String) Policy class name.
      * 
      */
     public String policyClassName() {
         return this.policyClassName;
     }
     /**
-     * @return Policy configuration.
+     * @return (String) Policy configuration.
      * 
      */
     public String policyConfig() {
         return this.policyConfig;
     }
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public String policyId() {
         return this.policyId;
     }
     /**
-     * @return Policy name.
+     * @return (String) Policy name.
      * 
      */
     public String policyName() {

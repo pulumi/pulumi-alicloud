@@ -90,7 +90,7 @@ class GetEcsSnapshotsResult:
     @pulumi.getter
     def category(self) -> Optional[_builtins.str]:
         """
-        The category of the snapshot.
+        (String) The category of the snapshot.
         """
         return pulumi.get(self, "category")
 
@@ -103,7 +103,7 @@ class GetEcsSnapshotsResult:
     @pulumi.getter
     def encrypted(self) -> Optional[_builtins.bool]:
         """
-        Indicates whether the snapshot was encrypted.
+        (Bool) Indicates whether the snapshot was encrypted.
         """
         return pulumi.get(self, "encrypted")
 
@@ -134,7 +134,7 @@ class GetEcsSnapshotsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Snapshot names.
+        (List) A list of Snapshot names.
         """
         return pulumi.get(self, "names")
 
@@ -147,7 +147,7 @@ class GetEcsSnapshotsResult:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the resource group to which the snapshot belongs.
+        (String) The ID of the resource group to which the snapshot belongs.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -160,7 +160,7 @@ class GetEcsSnapshotsResult:
     @pulumi.getter(name="snapshotName")
     def snapshot_name(self) -> Optional[_builtins.str]:
         """
-        The name of the snapshot.
+        (String) The name of the snapshot.
         """
         return pulumi.get(self, "snapshot_name")
 
@@ -168,7 +168,7 @@ class GetEcsSnapshotsResult:
     @pulumi.getter(name="snapshotType")
     def snapshot_type(self) -> Optional[_builtins.str]:
         """
-        The type of the snapshot.
+        (String) The type of the snapshot.
         """
         return pulumi.get(self, "snapshot_type")
 
@@ -176,7 +176,7 @@ class GetEcsSnapshotsResult:
     @pulumi.getter
     def snapshots(self) -> Sequence['outputs.GetEcsSnapshotsSnapshotResult']:
         """
-        A list of Ecs Snapshots. Each element contains the following attributes:
+        A list of Ecs Snapshots.
         """
         return pulumi.get(self, "snapshots")
 
@@ -184,7 +184,7 @@ class GetEcsSnapshotsResult:
     @pulumi.getter(name="sourceDiskType")
     def source_disk_type(self) -> Optional[_builtins.str]:
         """
-        The type of the source disk.
+        (String) The type of the source disk.
         """
         return pulumi.get(self, "source_disk_type")
 
@@ -192,7 +192,7 @@ class GetEcsSnapshotsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the snapshot.
+        (String) The status of the snapshot.
         """
         return pulumi.get(self, "status")
 
@@ -200,7 +200,7 @@ class GetEcsSnapshotsResult:
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        The tags of the snapshot.
+        (Map) The tags of the snapshot.
         """
         return pulumi.get(self, "tags")
 
@@ -208,7 +208,7 @@ class GetEcsSnapshotsResult:
     @pulumi.getter
     def type(self) -> Optional[_builtins.str]:
         """
-        The type of the snapshot.
+        (String) The type of the snapshot.
         """
         return pulumi.get(self, "type")
 
@@ -216,7 +216,7 @@ class GetEcsSnapshotsResult:
     @pulumi.getter
     def usage(self) -> Optional[_builtins.str]:
         """
-        Indicates whether the snapshot was used to create images or cloud disks.
+        (String) Indicates whether the snapshot was used to create images or cloud disks.
         """
         return pulumi.get(self, "usage")
 

@@ -41,6 +41,8 @@ __all__ = [
     'TemplateScratchSourceResourceGroupArgsDict',
     'TemplateScratchSourceTagArgs',
     'TemplateScratchSourceTagArgsDict',
+    'GetTemplateEstimateCostParameterArgs',
+    'GetTemplateEstimateCostParameterArgsDict',
 ]
 
 class ChangeSetParameterArgsDict(TypedDict):
@@ -287,19 +289,19 @@ class StackInstancesDeploymentTargetsArgs:
 class StackInstancesOperationPreferencesArgsDict(TypedDict):
     failure_tolerance_count: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Number of failures tolerated per region. Valid values: 0 to 20. Conflicts with `failure_tolerance_percentage`.
+    Number of failures tolerated per region. Valid values: `0` to `20`. Conflicts with `failure_tolerance_percentage`.
     """
     failure_tolerance_percentage: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Percentage of failures tolerated per region. Valid values: 0 to 100. Conflicts with `failure_tolerance_count`.
+    Percentage of failures tolerated per region. Valid values: `0` to `100`. Conflicts with `failure_tolerance_count`.
     """
     max_concurrent_count: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Maximum number of concurrent operations per region. Valid values: 1 to 20. Conflicts with `max_concurrent_percentage`.
+    Maximum number of concurrent operations per region. Valid values: `1` to `20`. Conflicts with `max_concurrent_percentage`.
     """
     max_concurrent_percentage: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Maximum percentage of concurrent targets per region. Valid values: 1 to 100. Conflicts with `max_concurrent_count`.
+    Maximum percentage of concurrent targets per region. Valid values: `1` to `100`. Conflicts with `max_concurrent_count`.
     """
     region_concurrency_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -315,10 +317,10 @@ class StackInstancesOperationPreferencesArgs:
                  max_concurrent_percentage: pulumi.Input[Optional[_builtins.int]] = None,
                  region_concurrency_type: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.int] failure_tolerance_count: Number of failures tolerated per region. Valid values: 0 to 20. Conflicts with `failure_tolerance_percentage`.
-        :param pulumi.Input[_builtins.int] failure_tolerance_percentage: Percentage of failures tolerated per region. Valid values: 0 to 100. Conflicts with `failure_tolerance_count`.
-        :param pulumi.Input[_builtins.int] max_concurrent_count: Maximum number of concurrent operations per region. Valid values: 1 to 20. Conflicts with `max_concurrent_percentage`.
-        :param pulumi.Input[_builtins.int] max_concurrent_percentage: Maximum percentage of concurrent targets per region. Valid values: 1 to 100. Conflicts with `max_concurrent_count`.
+        :param pulumi.Input[_builtins.int] failure_tolerance_count: Number of failures tolerated per region. Valid values: `0` to `20`. Conflicts with `failure_tolerance_percentage`.
+        :param pulumi.Input[_builtins.int] failure_tolerance_percentage: Percentage of failures tolerated per region. Valid values: `0` to `100`. Conflicts with `failure_tolerance_count`.
+        :param pulumi.Input[_builtins.int] max_concurrent_count: Maximum number of concurrent operations per region. Valid values: `1` to `20`. Conflicts with `max_concurrent_percentage`.
+        :param pulumi.Input[_builtins.int] max_concurrent_percentage: Maximum percentage of concurrent targets per region. Valid values: `1` to `100`. Conflicts with `max_concurrent_count`.
         :param pulumi.Input[_builtins.str] region_concurrency_type: Concurrency type for regions. Valid values: `SEQUENTIAL`, `PARALLEL`.
         """
         if failure_tolerance_count is not None:
@@ -336,7 +338,7 @@ class StackInstancesOperationPreferencesArgs:
     @pulumi.getter(name="failureToleranceCount")
     def failure_tolerance_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Number of failures tolerated per region. Valid values: 0 to 20. Conflicts with `failure_tolerance_percentage`.
+        Number of failures tolerated per region. Valid values: `0` to `20`. Conflicts with `failure_tolerance_percentage`.
         """
         return pulumi.get(self, "failure_tolerance_count")
 
@@ -348,7 +350,7 @@ class StackInstancesOperationPreferencesArgs:
     @pulumi.getter(name="failureTolerancePercentage")
     def failure_tolerance_percentage(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Percentage of failures tolerated per region. Valid values: 0 to 100. Conflicts with `failure_tolerance_count`.
+        Percentage of failures tolerated per region. Valid values: `0` to `100`. Conflicts with `failure_tolerance_count`.
         """
         return pulumi.get(self, "failure_tolerance_percentage")
 
@@ -360,7 +362,7 @@ class StackInstancesOperationPreferencesArgs:
     @pulumi.getter(name="maxConcurrentCount")
     def max_concurrent_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Maximum number of concurrent operations per region. Valid values: 1 to 20. Conflicts with `max_concurrent_percentage`.
+        Maximum number of concurrent operations per region. Valid values: `1` to `20`. Conflicts with `max_concurrent_percentage`.
         """
         return pulumi.get(self, "max_concurrent_count")
 
@@ -372,7 +374,7 @@ class StackInstancesOperationPreferencesArgs:
     @pulumi.getter(name="maxConcurrentPercentage")
     def max_concurrent_percentage(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Maximum percentage of concurrent targets per region. Valid values: 1 to 100. Conflicts with `max_concurrent_count`.
+        Maximum percentage of concurrent targets per region. Valid values: `1` to `100`. Conflicts with `max_concurrent_count`.
         """
         return pulumi.get(self, "max_concurrent_percentage")
 
@@ -444,47 +446,47 @@ class StackInstancesParameterOverrideArgs:
 class StackInstancesStackInstanceArgsDict(TypedDict):
     account_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The Alibaba Cloud account ID where the stack instance is deployed.
+    (String) The Alibaba Cloud account ID where the stack instance is deployed.
     """
     drift_detection_time: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The timestamp when drift detection was last performed.
+    (String) The timestamp when drift detection was last performed.
     """
     last_operation_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The ID of the last operation performed on this stack instance.
+    (String) The ID of the last operation performed on this stack instance.
     """
     rd_folder_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The Resource Directory folder ID (if applicable).
+    (String) The Resource Directory folder ID (if applicable).
     """
     region_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The region ID where the stack instance is deployed.
+    (String) The region ID where the stack instance is deployed.
     """
     stack_drift_status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The drift status of the stack. Valid values: `NOT_CHECKED`, `IN_SYNC`, `DRIFTED`, `CHECK_FAILED`, etc.
+    (String) The drift status of the stack. Valid values: `NOT_CHECKED`, `IN_SYNC`, `DRIFTED`, `CHECK_FAILED`, etc.
     """
     stack_group_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The ID of the stack group to which this instance belongs.
+    (String) The ID of the stack group to which this instance belongs.
     """
     stack_group_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation.
+    The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
     """
     stack_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The ID of the underlying stack.
+    (String) The ID of the underlying stack.
     """
     status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The status of the stack instance. Valid values: `CURRENT`, `OUTDATED`, `INOPERABLE`, `RUNNING`, `FAILED`, `SUCCEEDED`, etc.
+    (String) The status of the stack instance. Valid values: `CURRENT`, `OUTDATED`, `INOPERABLE`, `RUNNING`, `FAILED`, `SUCCEEDED`, etc.
     """
     status_reason: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The reason for the current status of the stack instance.
+    (String) The reason for the current status of the stack instance.
     """
 
 @pulumi.input_type
@@ -502,17 +504,17 @@ class StackInstancesStackInstanceArgs:
                  status: pulumi.Input[Optional[_builtins.str]] = None,
                  status_reason: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] account_id: The Alibaba Cloud account ID where the stack instance is deployed.
-        :param pulumi.Input[_builtins.str] drift_detection_time: The timestamp when drift detection was last performed.
-        :param pulumi.Input[_builtins.str] last_operation_id: The ID of the last operation performed on this stack instance.
-        :param pulumi.Input[_builtins.str] rd_folder_id: The Resource Directory folder ID (if applicable).
-        :param pulumi.Input[_builtins.str] region_id: The region ID where the stack instance is deployed.
-        :param pulumi.Input[_builtins.str] stack_drift_status: The drift status of the stack. Valid values: `NOT_CHECKED`, `IN_SYNC`, `DRIFTED`, `CHECK_FAILED`, etc.
-        :param pulumi.Input[_builtins.str] stack_group_id: The ID of the stack group to which this instance belongs.
-        :param pulumi.Input[_builtins.str] stack_group_name: The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation.
-        :param pulumi.Input[_builtins.str] stack_id: The ID of the underlying stack.
-        :param pulumi.Input[_builtins.str] status: The status of the stack instance. Valid values: `CURRENT`, `OUTDATED`, `INOPERABLE`, `RUNNING`, `FAILED`, `SUCCEEDED`, etc.
-        :param pulumi.Input[_builtins.str] status_reason: The reason for the current status of the stack instance.
+        :param pulumi.Input[_builtins.str] account_id: (String) The Alibaba Cloud account ID where the stack instance is deployed.
+        :param pulumi.Input[_builtins.str] drift_detection_time: (String) The timestamp when drift detection was last performed.
+        :param pulumi.Input[_builtins.str] last_operation_id: (String) The ID of the last operation performed on this stack instance.
+        :param pulumi.Input[_builtins.str] rd_folder_id: (String) The Resource Directory folder ID (if applicable).
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID where the stack instance is deployed.
+        :param pulumi.Input[_builtins.str] stack_drift_status: (String) The drift status of the stack. Valid values: `NOT_CHECKED`, `IN_SYNC`, `DRIFTED`, `CHECK_FAILED`, etc.
+        :param pulumi.Input[_builtins.str] stack_group_id: (String) The ID of the stack group to which this instance belongs.
+        :param pulumi.Input[_builtins.str] stack_group_name: The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+        :param pulumi.Input[_builtins.str] stack_id: (String) The ID of the underlying stack.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the stack instance. Valid values: `CURRENT`, `OUTDATED`, `INOPERABLE`, `RUNNING`, `FAILED`, `SUCCEEDED`, etc.
+        :param pulumi.Input[_builtins.str] status_reason: (String) The reason for the current status of the stack instance.
         """
         if account_id is not None:
             pulumi.set(__self__, "account_id", account_id)
@@ -541,7 +543,7 @@ class StackInstancesStackInstanceArgs:
     @pulumi.getter(name="accountId")
     def account_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Alibaba Cloud account ID where the stack instance is deployed.
+        (String) The Alibaba Cloud account ID where the stack instance is deployed.
         """
         return pulumi.get(self, "account_id")
 
@@ -553,7 +555,7 @@ class StackInstancesStackInstanceArgs:
     @pulumi.getter(name="driftDetectionTime")
     def drift_detection_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The timestamp when drift detection was last performed.
+        (String) The timestamp when drift detection was last performed.
         """
         return pulumi.get(self, "drift_detection_time")
 
@@ -565,7 +567,7 @@ class StackInstancesStackInstanceArgs:
     @pulumi.getter(name="lastOperationId")
     def last_operation_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the last operation performed on this stack instance.
+        (String) The ID of the last operation performed on this stack instance.
         """
         return pulumi.get(self, "last_operation_id")
 
@@ -577,7 +579,7 @@ class StackInstancesStackInstanceArgs:
     @pulumi.getter(name="rdFolderId")
     def rd_folder_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Resource Directory folder ID (if applicable).
+        (String) The Resource Directory folder ID (if applicable).
         """
         return pulumi.get(self, "rd_folder_id")
 
@@ -589,7 +591,7 @@ class StackInstancesStackInstanceArgs:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The region ID where the stack instance is deployed.
+        (String) The region ID where the stack instance is deployed.
         """
         return pulumi.get(self, "region_id")
 
@@ -601,7 +603,7 @@ class StackInstancesStackInstanceArgs:
     @pulumi.getter(name="stackDriftStatus")
     def stack_drift_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The drift status of the stack. Valid values: `NOT_CHECKED`, `IN_SYNC`, `DRIFTED`, `CHECK_FAILED`, etc.
+        (String) The drift status of the stack. Valid values: `NOT_CHECKED`, `IN_SYNC`, `DRIFTED`, `CHECK_FAILED`, etc.
         """
         return pulumi.get(self, "stack_drift_status")
 
@@ -613,7 +615,7 @@ class StackInstancesStackInstanceArgs:
     @pulumi.getter(name="stackGroupId")
     def stack_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the stack group to which this instance belongs.
+        (String) The ID of the stack group to which this instance belongs.
         """
         return pulumi.get(self, "stack_group_id")
 
@@ -625,7 +627,7 @@ class StackInstancesStackInstanceArgs:
     @pulumi.getter(name="stackGroupName")
     def stack_group_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation.
+        The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
         """
         return pulumi.get(self, "stack_group_name")
 
@@ -637,7 +639,7 @@ class StackInstancesStackInstanceArgs:
     @pulumi.getter(name="stackId")
     def stack_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the underlying stack.
+        (String) The ID of the underlying stack.
         """
         return pulumi.get(self, "stack_id")
 
@@ -649,7 +651,7 @@ class StackInstancesStackInstanceArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the stack instance. Valid values: `CURRENT`, `OUTDATED`, `INOPERABLE`, `RUNNING`, `FAILED`, `SUCCEEDED`, etc.
+        (String) The status of the stack instance. Valid values: `CURRENT`, `OUTDATED`, `INOPERABLE`, `RUNNING`, `FAILED`, `SUCCEEDED`, etc.
         """
         return pulumi.get(self, "status")
 
@@ -661,7 +663,7 @@ class StackInstancesStackInstanceArgs:
     @pulumi.getter(name="statusReason")
     def status_reason(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The reason for the current status of the stack instance.
+        (String) The reason for the current status of the stack instance.
         """
         return pulumi.get(self, "status_reason")
 
@@ -772,7 +774,7 @@ class TemplateScratchSourceResourceArgsDict(TypedDict):
     """
     resource_type: pulumi.Input[_builtins.str]
     """
-    The type of the Source resource.
+    The type of the Source Resource.
     """
 
 @pulumi.input_type
@@ -782,7 +784,7 @@ class TemplateScratchSourceResourceArgs:
                  resource_type: pulumi.Input[_builtins.str]):
         """
         :param pulumi.Input[_builtins.str] resource_id: The ID of the Source Resource.
-        :param pulumi.Input[_builtins.str] resource_type: The type of the Source resource.
+        :param pulumi.Input[_builtins.str] resource_type: The type of the Source Resource.
         """
         pulumi.set(__self__, "resource_id", resource_id)
         pulumi.set(__self__, "resource_type", resource_type)
@@ -803,7 +805,7 @@ class TemplateScratchSourceResourceArgs:
     @pulumi.getter(name="resourceType")
     def resource_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The type of the Source resource.
+        The type of the Source Resource.
         """
         return pulumi.get(self, "resource_type")
 
@@ -818,6 +820,11 @@ class TemplateScratchSourceResourceGroupArgsDict(TypedDict):
     The ID of the Source Resource Group.
     """
     resource_type_filters: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Source Resource type filter list. If the resource type list is specified, it means to scan the resources of the specified resource type and in the specified resource group; Otherwise, it means to scan all resources in the specified resource group.
+
+    > **NOTE:** A maximum of `20` resource type filter can be configured.
+    """
 
 @pulumi.input_type
 class TemplateScratchSourceResourceGroupArgs:
@@ -826,6 +833,9 @@ class TemplateScratchSourceResourceGroupArgs:
                  resource_type_filters: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the Source Resource Group.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] resource_type_filters: Source Resource type filter list. If the resource type list is specified, it means to scan the resources of the specified resource type and in the specified resource group; Otherwise, it means to scan all resources in the specified resource group.
+               
+               > **NOTE:** A maximum of `20` resource type filter can be configured.
         """
         pulumi.set(__self__, "resource_group_id", resource_group_id)
         if resource_type_filters is not None:
@@ -846,6 +856,11 @@ class TemplateScratchSourceResourceGroupArgs:
     @_builtins.property
     @pulumi.getter(name="resourceTypeFilters")
     def resource_type_filters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Source Resource type filter list. If the resource type list is specified, it means to scan the resources of the specified resource type and in the specified resource group; Otherwise, it means to scan all resources in the specified resource group.
+
+        > **NOTE:** A maximum of `20` resource type filter can be configured.
+        """
         return pulumi.get(self, "resource_type_filters")
 
     @resource_type_filters.setter
@@ -856,9 +871,16 @@ class TemplateScratchSourceResourceGroupArgs:
 class TemplateScratchSourceTagArgsDict(TypedDict):
     resource_tags: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]
     """
-    Source label. **NOTE:** A maximum of 10 source labels can be configured.
+    Source label.
+
+    > **NOTE:** A maximum of 10 source labels can be configured.
     """
     resource_type_filters: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Source Resource type filter list. If the resource type list is specified, it means to scan the resources of the specified resource type and in the specified resource group; Otherwise, it means to scan all resources in the specified resource group.
+
+    > **NOTE:** A maximum of `20` resource type filter can be configured.
+    """
 
 @pulumi.input_type
 class TemplateScratchSourceTagArgs:
@@ -866,7 +888,12 @@ class TemplateScratchSourceTagArgs:
                  resource_tags: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]],
                  resource_type_filters: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] resource_tags: Source label. **NOTE:** A maximum of 10 source labels can be configured.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] resource_tags: Source label.
+               
+               > **NOTE:** A maximum of 10 source labels can be configured.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] resource_type_filters: Source Resource type filter list. If the resource type list is specified, it means to scan the resources of the specified resource type and in the specified resource group; Otherwise, it means to scan all resources in the specified resource group.
+               
+               > **NOTE:** A maximum of `20` resource type filter can be configured.
         """
         pulumi.set(__self__, "resource_tags", resource_tags)
         if resource_type_filters is not None:
@@ -876,7 +903,9 @@ class TemplateScratchSourceTagArgs:
     @pulumi.getter(name="resourceTags")
     def resource_tags(self) -> pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]:
         """
-        Source label. **NOTE:** A maximum of 10 source labels can be configured.
+        Source label.
+
+        > **NOTE:** A maximum of 10 source labels can be configured.
         """
         return pulumi.get(self, "resource_tags")
 
@@ -887,10 +916,62 @@ class TemplateScratchSourceTagArgs:
     @_builtins.property
     @pulumi.getter(name="resourceTypeFilters")
     def resource_type_filters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Source Resource type filter list. If the resource type list is specified, it means to scan the resources of the specified resource type and in the specified resource group; Otherwise, it means to scan all resources in the specified resource group.
+
+        > **NOTE:** A maximum of `20` resource type filter can be configured.
+        """
         return pulumi.get(self, "resource_type_filters")
 
     @resource_type_filters.setter
     def resource_type_filters(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "resource_type_filters", value)
+
+
+class GetTemplateEstimateCostParameterArgsDict(TypedDict):
+    parameter_key: pulumi.Input[_builtins.str]
+    """
+    The name of the template parameter.
+    """
+    parameter_value: pulumi.Input[_builtins.str]
+    """
+    The value of the template parameter.
+    """
+
+@pulumi.input_type
+class GetTemplateEstimateCostParameterArgs:
+    def __init__(__self__, *,
+                 parameter_key: pulumi.Input[_builtins.str],
+                 parameter_value: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] parameter_key: The name of the template parameter.
+        :param pulumi.Input[_builtins.str] parameter_value: The value of the template parameter.
+        """
+        pulumi.set(__self__, "parameter_key", parameter_key)
+        pulumi.set(__self__, "parameter_value", parameter_value)
+
+    @_builtins.property
+    @pulumi.getter(name="parameterKey")
+    def parameter_key(self) -> pulumi.Input[_builtins.str]:
+        """
+        The name of the template parameter.
+        """
+        return pulumi.get(self, "parameter_key")
+
+    @parameter_key.setter
+    def parameter_key(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "parameter_key", value)
+
+    @_builtins.property
+    @pulumi.getter(name="parameterValue")
+    def parameter_value(self) -> pulumi.Input[_builtins.str]:
+        """
+        The value of the template parameter.
+        """
+        return pulumi.get(self, "parameter_value")
+
+    @parameter_value.setter
+    def parameter_value(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "parameter_value", value)
 
 

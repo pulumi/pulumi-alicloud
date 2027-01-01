@@ -14,10 +14,16 @@ namespace Pulumi.AliCloud.Cms.Outputs
     public sealed class GetHybridMonitorSlsTasksTaskSlsProcessConfigFilterFilterResult
     {
         /// <summary>
-        /// The method that is used to filter logs imported from Log Service.
+        /// (String) The method that is used to filter logs imported from Log Service.
         /// </summary>
         public readonly string Operator;
+        /// <summary>
+        /// (String) The name of the key that is used to aggregate logs imported from Log Service.
+        /// </summary>
         public readonly string SlsKeyName;
+        /// <summary>
+        /// (String) The value of the key that is used to filter logs imported from Log Service.
+        /// </summary>
         public readonly string Value;
 
         [OutputConstructor]

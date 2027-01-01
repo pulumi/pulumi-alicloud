@@ -29,23 +29,23 @@ public final class GetZonesResult {
      */
     private String id;
     /**
-     * @return A list of primary zone IDs.
+     * @return (List) A list of primary zone IDs.
      * 
      */
     private List<String> ids;
     /**
-     * @return (Available in 1.157.0+) The primary zone.
+     * @return (String, Available in 1.157.0+) The primary zone.
      * 
      */
     private @Nullable String masterZoneId;
     private @Nullable String outputFile;
     /**
-     * @return (Available in 1.157.0+) The secondary zone.
+     * @return (String, Available in 1.157.0+) The secondary zone.
      * 
      */
     private @Nullable String slaveZoneId;
     /**
-     * @return A list of availability zones. Each element contains the following attributes:
+     * @return A list of availability zones.
      * 
      */
     private List<GetZonesZone> zones;
@@ -73,14 +73,14 @@ public final class GetZonesResult {
         return this.id;
     }
     /**
-     * @return A list of primary zone IDs.
+     * @return (List) A list of primary zone IDs.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return (Available in 1.157.0+) The primary zone.
+     * @return (String, Available in 1.157.0+) The primary zone.
      * 
      */
     public Optional<String> masterZoneId() {
@@ -90,14 +90,14 @@ public final class GetZonesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return (Available in 1.157.0+) The secondary zone.
+     * @return (String, Available in 1.157.0+) The secondary zone.
      * 
      */
     public Optional<String> slaveZoneId() {
         return Optional.ofNullable(this.slaveZoneId);
     }
     /**
-     * @return A list of availability zones. Each element contains the following attributes:
+     * @return A list of availability zones.
      * 
      */
     public List<GetZonesZone> zones() {

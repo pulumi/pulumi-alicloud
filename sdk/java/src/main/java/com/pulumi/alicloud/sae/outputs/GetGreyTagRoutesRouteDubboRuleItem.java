@@ -12,62 +12,62 @@ import java.util.Objects;
 @CustomType
 public final class GetGreyTagRoutesRouteDubboRuleItem {
     /**
-     * @return The comparison operator.
+     * @return (String) The comparison operator.
      * 
      */
     private String cond;
     /**
-     * @return The parameter value gets the expression.
+     * @return (String) The parameter value gets the expression.
      * 
      */
     private String expr;
     /**
-     * @return The parameter number.
+     * @return (Int) The parameter number.
      * 
      */
     private Integer index;
     /**
-     * @return The operator.
+     * @return (String) The operator.
      * 
      */
     private String operator;
     /**
-     * @return The value of the parameter.
+     * @return (String) The value of the parameter.
      * 
      */
     private String value;
 
     private GetGreyTagRoutesRouteDubboRuleItem() {}
     /**
-     * @return The comparison operator.
+     * @return (String) The comparison operator.
      * 
      */
     public String cond() {
         return this.cond;
     }
     /**
-     * @return The parameter value gets the expression.
+     * @return (String) The parameter value gets the expression.
      * 
      */
     public String expr() {
         return this.expr;
     }
     /**
-     * @return The parameter number.
+     * @return (Int) The parameter number.
      * 
      */
     public Integer index() {
         return this.index;
     }
     /**
-     * @return The operator.
+     * @return (String) The operator.
      * 
      */
     public String operator() {
         return this.operator;
     }
     /**
-     * @return The value of the parameter.
+     * @return (String) The value of the parameter.
      * 
      */
     public String value() {

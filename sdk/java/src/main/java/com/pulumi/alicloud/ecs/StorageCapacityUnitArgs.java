@@ -82,14 +82,18 @@ public final class StorageCapacityUnitArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * The time when the Storage Capacity Unit takes effect. It cannot be earlier than or more than six months later than the time when the Storage Capacity Unit is created. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC. **NOTE:** This parameter is empty by default. The Storage Capacity Unit immediately takes effect after it is created.
+     * The time when the Storage Capacity Unit takes effect. It cannot be earlier than or more than six months later than the time when the Storage Capacity Unit is created. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
+     * 
+     * &gt; **NOTE:** This parameter is empty by default. The Storage Capacity Unit immediately takes effect after it is created.
      * 
      */
     @Import(name="startTime")
     private @Nullable Output<String> startTime;
 
     /**
-     * @return The time when the Storage Capacity Unit takes effect. It cannot be earlier than or more than six months later than the time when the Storage Capacity Unit is created. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC. **NOTE:** This parameter is empty by default. The Storage Capacity Unit immediately takes effect after it is created.
+     * @return The time when the Storage Capacity Unit takes effect. It cannot be earlier than or more than six months later than the time when the Storage Capacity Unit is created. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
+     * 
+     * &gt; **NOTE:** This parameter is empty by default. The Storage Capacity Unit immediately takes effect after it is created.
      * 
      */
     public Optional<Output<String>> startTime() {
@@ -229,7 +233,9 @@ public final class StorageCapacityUnitArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param startTime The time when the Storage Capacity Unit takes effect. It cannot be earlier than or more than six months later than the time when the Storage Capacity Unit is created. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC. **NOTE:** This parameter is empty by default. The Storage Capacity Unit immediately takes effect after it is created.
+         * @param startTime The time when the Storage Capacity Unit takes effect. It cannot be earlier than or more than six months later than the time when the Storage Capacity Unit is created. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
+         * 
+         * &gt; **NOTE:** This parameter is empty by default. The Storage Capacity Unit immediately takes effect after it is created.
          * 
          * @return builder
          * 
@@ -240,7 +246,9 @@ public final class StorageCapacityUnitArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param startTime The time when the Storage Capacity Unit takes effect. It cannot be earlier than or more than six months later than the time when the Storage Capacity Unit is created. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC. **NOTE:** This parameter is empty by default. The Storage Capacity Unit immediately takes effect after it is created.
+         * @param startTime The time when the Storage Capacity Unit takes effect. It cannot be earlier than or more than six months later than the time when the Storage Capacity Unit is created. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
+         * 
+         * &gt; **NOTE:** This parameter is empty by default. The Storage Capacity Unit immediately takes effect after it is created.
          * 
          * @return builder
          * 

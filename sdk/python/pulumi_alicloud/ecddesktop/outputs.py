@@ -55,39 +55,39 @@ class GetGroupsGroupResult(dict):
                  system_disk_category: _builtins.str,
                  system_disk_size: _builtins.int):
         """
-        :param _builtins.int allow_auto_setup: **NOTE:** This field is only available when `enable_details` is `true`. Whether cloud desktops can be automatically created for the subscription desktop group.
-        :param _builtins.int allow_buffer_count: **NOTE:** This field is only available when `enable_details` is `true`. The number of cloud desktops that are reserved in the desktop group.
-        :param _builtins.str bundle_id: The ID of the desktop template.
-        :param _builtins.str comments: The remarks of the desktop group.
-        :param _builtins.int cpu: The number of vCPUs.
-        :param _builtins.str create_time: The time when the desktop group was created. The time follows the ISO 8601 standard in UTC.
-        :param _builtins.str creator: The ID of the Alibaba Cloud account that created the desktop group.
-        :param _builtins.str data_disk_category: The category of the data disk.
-        :param _builtins.str data_disk_size: The size of the data disk. Unit: GiB.
+        :param _builtins.int allow_auto_setup: (Int) Whether cloud desktops can be automatically created for the subscription desktop group.
+        :param _builtins.int allow_buffer_count: (Int) The number of cloud desktops that are reserved in the desktop group.
+        :param _builtins.str bundle_id: (String) The ID of the desktop template.
+        :param _builtins.str comments: (String) The remarks of the desktop group.
+        :param _builtins.int cpu: (Int) The number of vCPUs.
+        :param _builtins.str create_time: (String) The time when the desktop group was created. The time follows the ISO 8601 standard in UTC.
+        :param _builtins.str creator: (String) The ID of the Alibaba Cloud account that created the desktop group.
+        :param _builtins.str data_disk_category: (String) The category of the data disk.
+        :param _builtins.str data_disk_size: (String) The size of the data disk. Unit: GiB.
         :param _builtins.str desktop_group_id: The ID of the desktop group.
         :param _builtins.str desktop_group_name: The name of the desktop group. Fuzzy search is supported.
-        :param _builtins.str directory_id: The ID of the directory.
-        :param _builtins.str directory_type: The type of the directory.
-        :param _builtins.int end_user_count: The number of end users authorized to use the desktop group.
-        :param Sequence[_builtins.str] end_user_ids: **NOTE:** This field is only available when `enable_details` is `true`. The list of IDs of the end users authorized to use the desktop group.
-        :param _builtins.str expired_time: The time when the subscription desktop group expires. The time follows the ISO 8601 standard in UTC.
-        :param _builtins.float gpu_count: The number of GPUs.
-        :param _builtins.str gpu_spec: The GPU specifications.
-        :param _builtins.str id: The ID of the resource supplied above.
-        :param _builtins.int keep_duration: The retention duration of a session after it is disconnected. Unit: milliseconds.
-        :param _builtins.int max_desktops_count: The maximum number of cloud desktops that the desktop group can contain.
-        :param _builtins.int memory: The memory size. Unit: MiB.
-        :param _builtins.int min_desktops_count: The minimum number of cloud desktops that the desktop group automatically creates.
+        :param _builtins.str directory_id: (String) The ID of the directory.
+        :param _builtins.str directory_type: (String) The type of the directory.
+        :param _builtins.int end_user_count: (Int) The number of end users authorized to use the desktop group.
+        :param Sequence[_builtins.str] end_user_ids: (List) The list of IDs of the end users authorized to use the desktop group.
+        :param _builtins.str expired_time: (String) The time when the subscription desktop group expires. The time follows the ISO 8601 standard in UTC.
+        :param _builtins.float gpu_count: (Float) The number of GPUs.
+        :param _builtins.str gpu_spec: (String) The GPU specifications.
+        :param _builtins.str id: (String) The ID of the resource supplied above.
+        :param _builtins.int keep_duration: (Int) The retention duration of a session after it is disconnected. Unit: milliseconds.
+        :param _builtins.int max_desktops_count: (Int) The maximum number of cloud desktops that the desktop group can contain.
+        :param _builtins.int memory: (Int) The memory size. Unit: MiB.
+        :param _builtins.int min_desktops_count: (Int) The minimum number of cloud desktops that the desktop group automatically creates.
         :param _builtins.str office_site_id: The ID of the office network to which the desktop groups belong.
-        :param _builtins.str office_site_name: The name of the office network.
-        :param _builtins.str office_site_type: The type of the account system of the office network.
-        :param _builtins.str own_bundle_name: The name of the desktop template.
-        :param _builtins.str pay_type: The billing method.
-        :param _builtins.str policy_group_id: The ID of the policy group.
-        :param _builtins.str policy_group_name: The name of the policy group.
-        :param _builtins.int res_type: **NOTE:** This field is only available when `enable_details` is `true`. The type of the resource.
-        :param _builtins.str system_disk_category: The category of the system disk.
-        :param _builtins.int system_disk_size: The size of the system disk. Unit: GiB.
+        :param _builtins.str office_site_name: (String) The name of the office network.
+        :param _builtins.str office_site_type: (String) The type of the account system of the office network.
+        :param _builtins.str own_bundle_name: (String) The name of the desktop template.
+        :param _builtins.str pay_type: (String) The billing method.
+        :param _builtins.str policy_group_id: (String) The ID of the policy group.
+        :param _builtins.str policy_group_name: (String) The name of the policy group.
+        :param _builtins.int res_type: (Int) The type of the resource.
+        :param _builtins.str system_disk_category: (String) The category of the system disk.
+        :param _builtins.int system_disk_size: (Int) The size of the system disk. Unit: GiB.
         """
         pulumi.set(__self__, "allow_auto_setup", allow_auto_setup)
         pulumi.set(__self__, "allow_buffer_count", allow_buffer_count)
@@ -127,7 +127,7 @@ class GetGroupsGroupResult(dict):
     @pulumi.getter(name="allowAutoSetup")
     def allow_auto_setup(self) -> _builtins.int:
         """
-        **NOTE:** This field is only available when `enable_details` is `true`. Whether cloud desktops can be automatically created for the subscription desktop group.
+        (Int) Whether cloud desktops can be automatically created for the subscription desktop group.
         """
         return pulumi.get(self, "allow_auto_setup")
 
@@ -135,7 +135,7 @@ class GetGroupsGroupResult(dict):
     @pulumi.getter(name="allowBufferCount")
     def allow_buffer_count(self) -> _builtins.int:
         """
-        **NOTE:** This field is only available when `enable_details` is `true`. The number of cloud desktops that are reserved in the desktop group.
+        (Int) The number of cloud desktops that are reserved in the desktop group.
         """
         return pulumi.get(self, "allow_buffer_count")
 
@@ -143,7 +143,7 @@ class GetGroupsGroupResult(dict):
     @pulumi.getter(name="bundleId")
     def bundle_id(self) -> _builtins.str:
         """
-        The ID of the desktop template.
+        (String) The ID of the desktop template.
         """
         return pulumi.get(self, "bundle_id")
 
@@ -151,7 +151,7 @@ class GetGroupsGroupResult(dict):
     @pulumi.getter
     def comments(self) -> _builtins.str:
         """
-        The remarks of the desktop group.
+        (String) The remarks of the desktop group.
         """
         return pulumi.get(self, "comments")
 
@@ -159,7 +159,7 @@ class GetGroupsGroupResult(dict):
     @pulumi.getter
     def cpu(self) -> _builtins.int:
         """
-        The number of vCPUs.
+        (Int) The number of vCPUs.
         """
         return pulumi.get(self, "cpu")
 
@@ -167,7 +167,7 @@ class GetGroupsGroupResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The time when the desktop group was created. The time follows the ISO 8601 standard in UTC.
+        (String) The time when the desktop group was created. The time follows the ISO 8601 standard in UTC.
         """
         return pulumi.get(self, "create_time")
 
@@ -175,7 +175,7 @@ class GetGroupsGroupResult(dict):
     @pulumi.getter
     def creator(self) -> _builtins.str:
         """
-        The ID of the Alibaba Cloud account that created the desktop group.
+        (String) The ID of the Alibaba Cloud account that created the desktop group.
         """
         return pulumi.get(self, "creator")
 
@@ -183,7 +183,7 @@ class GetGroupsGroupResult(dict):
     @pulumi.getter(name="dataDiskCategory")
     def data_disk_category(self) -> _builtins.str:
         """
-        The category of the data disk.
+        (String) The category of the data disk.
         """
         return pulumi.get(self, "data_disk_category")
 
@@ -191,7 +191,7 @@ class GetGroupsGroupResult(dict):
     @pulumi.getter(name="dataDiskSize")
     def data_disk_size(self) -> _builtins.str:
         """
-        The size of the data disk. Unit: GiB.
+        (String) The size of the data disk. Unit: GiB.
         """
         return pulumi.get(self, "data_disk_size")
 
@@ -215,7 +215,7 @@ class GetGroupsGroupResult(dict):
     @pulumi.getter(name="directoryId")
     def directory_id(self) -> _builtins.str:
         """
-        The ID of the directory.
+        (String) The ID of the directory.
         """
         return pulumi.get(self, "directory_id")
 
@@ -223,7 +223,7 @@ class GetGroupsGroupResult(dict):
     @pulumi.getter(name="directoryType")
     def directory_type(self) -> _builtins.str:
         """
-        The type of the directory.
+        (String) The type of the directory.
         """
         return pulumi.get(self, "directory_type")
 
@@ -231,7 +231,7 @@ class GetGroupsGroupResult(dict):
     @pulumi.getter(name="endUserCount")
     def end_user_count(self) -> _builtins.int:
         """
-        The number of end users authorized to use the desktop group.
+        (Int) The number of end users authorized to use the desktop group.
         """
         return pulumi.get(self, "end_user_count")
 
@@ -239,7 +239,7 @@ class GetGroupsGroupResult(dict):
     @pulumi.getter(name="endUserIds")
     def end_user_ids(self) -> Sequence[_builtins.str]:
         """
-        **NOTE:** This field is only available when `enable_details` is `true`. The list of IDs of the end users authorized to use the desktop group.
+        (List) The list of IDs of the end users authorized to use the desktop group.
         """
         return pulumi.get(self, "end_user_ids")
 
@@ -247,7 +247,7 @@ class GetGroupsGroupResult(dict):
     @pulumi.getter(name="expiredTime")
     def expired_time(self) -> _builtins.str:
         """
-        The time when the subscription desktop group expires. The time follows the ISO 8601 standard in UTC.
+        (String) The time when the subscription desktop group expires. The time follows the ISO 8601 standard in UTC.
         """
         return pulumi.get(self, "expired_time")
 
@@ -255,7 +255,7 @@ class GetGroupsGroupResult(dict):
     @pulumi.getter(name="gpuCount")
     def gpu_count(self) -> _builtins.float:
         """
-        The number of GPUs.
+        (Float) The number of GPUs.
         """
         return pulumi.get(self, "gpu_count")
 
@@ -263,7 +263,7 @@ class GetGroupsGroupResult(dict):
     @pulumi.getter(name="gpuSpec")
     def gpu_spec(self) -> _builtins.str:
         """
-        The GPU specifications.
+        (String) The GPU specifications.
         """
         return pulumi.get(self, "gpu_spec")
 
@@ -271,7 +271,7 @@ class GetGroupsGroupResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the resource supplied above.
+        (String) The ID of the resource supplied above.
         """
         return pulumi.get(self, "id")
 
@@ -279,7 +279,7 @@ class GetGroupsGroupResult(dict):
     @pulumi.getter(name="keepDuration")
     def keep_duration(self) -> _builtins.int:
         """
-        The retention duration of a session after it is disconnected. Unit: milliseconds.
+        (Int) The retention duration of a session after it is disconnected. Unit: milliseconds.
         """
         return pulumi.get(self, "keep_duration")
 
@@ -287,7 +287,7 @@ class GetGroupsGroupResult(dict):
     @pulumi.getter(name="maxDesktopsCount")
     def max_desktops_count(self) -> _builtins.int:
         """
-        The maximum number of cloud desktops that the desktop group can contain.
+        (Int) The maximum number of cloud desktops that the desktop group can contain.
         """
         return pulumi.get(self, "max_desktops_count")
 
@@ -295,7 +295,7 @@ class GetGroupsGroupResult(dict):
     @pulumi.getter
     def memory(self) -> _builtins.int:
         """
-        The memory size. Unit: MiB.
+        (Int) The memory size. Unit: MiB.
         """
         return pulumi.get(self, "memory")
 
@@ -303,7 +303,7 @@ class GetGroupsGroupResult(dict):
     @pulumi.getter(name="minDesktopsCount")
     def min_desktops_count(self) -> _builtins.int:
         """
-        The minimum number of cloud desktops that the desktop group automatically creates.
+        (Int) The minimum number of cloud desktops that the desktop group automatically creates.
         """
         return pulumi.get(self, "min_desktops_count")
 
@@ -319,7 +319,7 @@ class GetGroupsGroupResult(dict):
     @pulumi.getter(name="officeSiteName")
     def office_site_name(self) -> _builtins.str:
         """
-        The name of the office network.
+        (String) The name of the office network.
         """
         return pulumi.get(self, "office_site_name")
 
@@ -327,7 +327,7 @@ class GetGroupsGroupResult(dict):
     @pulumi.getter(name="officeSiteType")
     def office_site_type(self) -> _builtins.str:
         """
-        The type of the account system of the office network.
+        (String) The type of the account system of the office network.
         """
         return pulumi.get(self, "office_site_type")
 
@@ -335,7 +335,7 @@ class GetGroupsGroupResult(dict):
     @pulumi.getter(name="ownBundleName")
     def own_bundle_name(self) -> _builtins.str:
         """
-        The name of the desktop template.
+        (String) The name of the desktop template.
         """
         return pulumi.get(self, "own_bundle_name")
 
@@ -343,7 +343,7 @@ class GetGroupsGroupResult(dict):
     @pulumi.getter(name="payType")
     def pay_type(self) -> _builtins.str:
         """
-        The billing method.
+        (String) The billing method.
         """
         return pulumi.get(self, "pay_type")
 
@@ -351,7 +351,7 @@ class GetGroupsGroupResult(dict):
     @pulumi.getter(name="policyGroupId")
     def policy_group_id(self) -> _builtins.str:
         """
-        The ID of the policy group.
+        (String) The ID of the policy group.
         """
         return pulumi.get(self, "policy_group_id")
 
@@ -359,7 +359,7 @@ class GetGroupsGroupResult(dict):
     @pulumi.getter(name="policyGroupName")
     def policy_group_name(self) -> _builtins.str:
         """
-        The name of the policy group.
+        (String) The name of the policy group.
         """
         return pulumi.get(self, "policy_group_name")
 
@@ -367,7 +367,7 @@ class GetGroupsGroupResult(dict):
     @pulumi.getter(name="resType")
     def res_type(self) -> _builtins.int:
         """
-        **NOTE:** This field is only available when `enable_details` is `true`. The type of the resource.
+        (Int) The type of the resource.
         """
         return pulumi.get(self, "res_type")
 
@@ -375,7 +375,7 @@ class GetGroupsGroupResult(dict):
     @pulumi.getter(name="systemDiskCategory")
     def system_disk_category(self) -> _builtins.str:
         """
-        The category of the system disk.
+        (String) The category of the system disk.
         """
         return pulumi.get(self, "system_disk_category")
 
@@ -383,7 +383,7 @@ class GetGroupsGroupResult(dict):
     @pulumi.getter(name="systemDiskSize")
     def system_disk_size(self) -> _builtins.int:
         """
-        The size of the system disk. Unit: GiB.
+        (Int) The size of the system disk. Unit: GiB.
         """
         return pulumi.get(self, "system_disk_size")
 

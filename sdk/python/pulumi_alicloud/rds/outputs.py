@@ -21,12 +21,15 @@ __all__ = [
     'CustomDataDisk',
     'CustomSystemDisk',
     'DbInstanceEndpointNodeItem',
+    'DbInstanceSecurityGroupRuleTimeouts',
     'DdrInstanceParameter',
     'DdrInstancePgHbaConf',
     'InstanceBabelfishConfig',
+    'InstanceDbInstanceIpArray',
     'InstanceParameter',
     'InstancePgHbaConf',
     'InstanceServerlessConfig',
+    'PostgresExtensionsTimeouts',
     'RdsCloneDbInstanceParameter',
     'RdsCloneDbInstancePgHbaConf',
     'RdsCloneDbInstanceServerlessConfig',
@@ -40,6 +43,11 @@ __all__ = [
     'GetCollationTimeZonesCollationTimeZoneResult',
     'GetCrossRegionBackupsBackupResult',
     'GetCrossRegionsRegionResult',
+    'GetDatabasesDatabaseResult',
+    'GetDatabasesDatabaseAccountResult',
+    'GetDbInstancePerformancePerformanceKeyResult',
+    'GetDbInstancePerformancePerformanceKeyValueResult',
+    'GetDbInstanceSecurityGroupRulesRuleResult',
     'GetInstanceClassInfosInfoResult',
     'GetInstanceClassesInstanceClassResult',
     'GetInstanceClassesInstanceClassStorageRangeResult',
@@ -50,6 +58,8 @@ __all__ = [
     'GetInstancesInstanceHostInstanceInfoResult',
     'GetInstancesInstanceParameterResult',
     'GetModifyParameterLogsLogResult',
+    'GetPostgresExtensionsInstalledExtensionResult',
+    'GetPostgresExtensionsUninstalledExtensionResult',
     'GetRdsBackupsBackupResult',
     'GetRdsParameterGroupsGroupResult',
     'GetRdsParameterGroupsGroupParamDetailResult',
@@ -258,7 +268,7 @@ class DbInstanceEndpointNodeItem(dict):
                  weight: _builtins.int):
         """
         :param _builtins.str node_id: The ID of the node.
-        :param _builtins.int weight: The weight of the node. Read requests are distributed based on the weight.Valid values: 0 to 100.
+        :param _builtins.int weight: The weight of the node. Read requests are distributed based on the weight.Valid values: `0` to `100`.
         """
         pulumi.set(__self__, "node_id", node_id)
         pulumi.set(__self__, "weight", weight)
@@ -275,9 +285,52 @@ class DbInstanceEndpointNodeItem(dict):
     @pulumi.getter
     def weight(self) -> _builtins.int:
         """
-        The weight of the node. Read requests are distributed based on the weight.Valid values: 0 to 100.
+        The weight of the node. Read requests are distributed based on the weight.Valid values: `0` to `100`.
         """
         return pulumi.get(self, "weight")
+
+
+@pulumi.output_type
+class DbInstanceSecurityGroupRuleTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 delete: Optional[_builtins.str] = None,
+                 update: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param _builtins.str delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param _builtins.str update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
 
 
 @pulumi.output_type
@@ -341,7 +394,7 @@ class DdrInstancePgHbaConf(dict):
         :param _builtins.str address: The IP addresses from which the specified users can access the specified databases. If you set this parameter to 0.0.0.0/0, the specified users are allowed to access the specified databases from all IP addresses.
         :param _builtins.str database: The name of the database that the specified users are allowed to access. If you set this parameter to all, the specified users are allowed to access all databases in the instance. If you specify multiple databases, separate the database names with commas (,).
         :param _builtins.str method: The authentication method of Lightweight Directory Access Protocol (LDAP). Valid values: `trust`, `reject`, `scram-sha-256`, `md5`, `password`, `gss`, `sspi`, `ldap`, `radius`, `cert`, `pam`.
-        :param _builtins.int priority_id: The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: 0 to 10000. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
+        :param _builtins.int priority_id: The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: `0` to `10000`. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
         :param _builtins.str type: The type of connection to the instance. Valid values:
                * **host**: specifies to verify TCP/IP connections, including SSL connections and non-SSL connections.
                * **hostssl**: specifies to verify only TCP/IP connections that are established over SSL connections.
@@ -391,7 +444,7 @@ class DdrInstancePgHbaConf(dict):
     @pulumi.getter(name="priorityId")
     def priority_id(self) -> _builtins.int:
         """
-        The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: 0 to 10000. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
+        The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: `0` to `10000`. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
         """
         return pulumi.get(self, "priority_id")
 
@@ -467,7 +520,7 @@ class InstanceBabelfishConfig(dict):
         :param _builtins.str babelfish_enabled: specifies whether to enable the Babelfish for the instance. If you set this parameter to **true**, you enable Babelfish for the instance. If you leave this parameter empty, you disable Babelfish for the instance.
         :param _builtins.str master_user_password: The password of the administrator account. The password must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. It must be 8 to 32 characters in length. The password can contain any of the following characters:! @ # $ % ^ & * () _ + - =
         :param _builtins.str master_username: The name of the administrator account. The name can contain lowercase letters, digits, and underscores (_). It must start with a letter and end with a letter or digit. It can be up to 63 characters in length and cannot start with pg.
-        :param _builtins.str migration_mode: The migration mode of the instance. Valid values: **single-db** and **multi-db**.
+        :param _builtins.str migration_mode: The migration mode of the instance. Valid values: `multi-db`, `single-db`.
         """
         pulumi.set(__self__, "babelfish_enabled", babelfish_enabled)
         pulumi.set(__self__, "master_user_password", master_user_password)
@@ -502,9 +555,57 @@ class InstanceBabelfishConfig(dict):
     @pulumi.getter(name="migrationMode")
     def migration_mode(self) -> _builtins.str:
         """
-        The migration mode of the instance. Valid values: **single-db** and **multi-db**.
+        The migration mode of the instance. Valid values: `multi-db`, `single-db`.
         """
         return pulumi.get(self, "migration_mode")
+
+
+@pulumi.output_type
+class InstanceDbInstanceIpArray(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "securityIps":
+            suggest = "security_ips"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in InstanceDbInstanceIpArray. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        InstanceDbInstanceIpArray.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        InstanceDbInstanceIpArray.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 name: Optional[_builtins.str] = None,
+                 security_ips: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param _builtins.str name: The name of the IP address whitelist group. When a `db_instance_ip_arrays` block is declared, `name` must be explicitly set to a non-empty string; omitting it or setting it to `""` fails during plan before any whitelist change. It must be 1 to 64 characters long, must be unique within this block set, and must differ from `db_instance_ip_array_name`. Group names are compared case-insensitively, so `Office` and `office` are the same group name and are rejected as a duplicate. The service also validates the group-name characters: on RDS MySQL, writing a group whose name contains uppercase letters is rejected by ModifySecurityIps with the `InvalidGroupName.Malformed` error, so use lowercase letters, digits and underscores. Renaming the group deletes the old group and creates the new one, except that a rename which differs only in letter case is rejected during the plan; remove the group and apply first, then re-add it with the new name.
+        :param Sequence[_builtins.str] security_ips: A set of IP addresses or CIDR blocks in the group. At least one entry is required; a group without any entry is rejected during plan. Each element must contain exactly one IP address or CIDR block as a non-empty string without leading or trailing whitespace. Use separate set elements for multiple entries; a comma-separated list within one element is rejected. This restriction applies only to `db_instance_ip_arrays[*].security_ips`; the legacy top-level `security_ips` attribute continues to accept comma-separated entries.
+        """
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if security_ips is not None:
+            pulumi.set(__self__, "security_ips", security_ips)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        The name of the IP address whitelist group. When a `db_instance_ip_arrays` block is declared, `name` must be explicitly set to a non-empty string; omitting it or setting it to `""` fails during plan before any whitelist change. It must be 1 to 64 characters long, must be unique within this block set, and must differ from `db_instance_ip_array_name`. Group names are compared case-insensitively, so `Office` and `office` are the same group name and are rejected as a duplicate. The service also validates the group-name characters: on RDS MySQL, writing a group whose name contains uppercase letters is rejected by ModifySecurityIps with the `InvalidGroupName.Malformed` error, so use lowercase letters, digits and underscores. Renaming the group deletes the old group and creates the new one, except that a rename which differs only in letter case is rejected during the plan; remove the group and apply first, then re-add it with the new name.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="securityIps")
+    def security_ips(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        A set of IP addresses or CIDR blocks in the group. At least one entry is required; a group without any entry is rejected during plan. Each element must contain exactly one IP address or CIDR block as a non-empty string without leading or trailing whitespace. Use separate set elements for multiple entries; a comma-separated list within one element is rejected. This restriction applies only to `db_instance_ip_arrays[*].security_ips`; the legacy top-level `security_ips` attribute continues to accept comma-separated entries.
+        """
+        return pulumi.get(self, "security_ips")
 
 
 @pulumi.output_type
@@ -568,7 +669,7 @@ class InstancePgHbaConf(dict):
         :param _builtins.str address: The IP addresses from which the specified users can access the specified databases. If you set this parameter to 0.0.0.0/0, the specified users are allowed to access the specified databases from all IP addresses.
         :param _builtins.str database: The name of the database that the specified users are allowed to access. If you set this parameter to all, the specified users are allowed to access all databases in the instance. If you specify multiple databases, separate the database names with commas (,).
         :param _builtins.str method: The authentication method of Lightweight Directory Access Protocol (LDAP). Valid values: `trust`, `reject`, `scram-sha-256`, `md5`, `password`, `gss`, `sspi`, `ldap`, `radius`, `cert`, `pam`.
-        :param _builtins.int priority_id: The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: 0 to 10000. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
+        :param _builtins.int priority_id: The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: `0` to `10000`. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
         :param _builtins.str type: The type of connection to the instance. Valid values:
                * **host**: specifies to verify TCP/IP connections, including SSL connections and non-SSL connections.
                * **hostssl**: specifies to verify only TCP/IP connections that are established over SSL connections.
@@ -576,8 +677,8 @@ class InstancePgHbaConf(dict):
                
                > **NOTE:** You can set this parameter to hostssl only when SSL encryption is enabled for the instance. For more information, see [Configure SSL encryption for an ApsaraDB RDS for PostgreSQL instance](https://www.alibabacloud.com/help/en/doc-detail/229518.htm).
         :param _builtins.str user: The user that is allowed to access the instance. If you specify multiple users, separate the usernames with commas (,).
-        :param _builtins.str mask: The mask of the instance. If the value of the `Address` parameter is an IP address, you can use this parameter to specify the mask of the IP address.
-        :param _builtins.str option: Optional. The value of this parameter is based on the value of the HbaItem.N.Method parameter. In this topic, LDAP is used as an example. You must configure this parameter. For more information, see [Authentication Methods](https://www.postgresql.org/docs/11/auth-methods.html).
+        :param _builtins.str mask: The mask of the instance. If the value of the `Address` parameter is an IP address, you can use this parameter to specify the mask of the IP address. Default Value: `""`.
+        :param _builtins.str option: Optional. The value of this parameter is based on the value of the HbaItem.N.Method parameter. In this topic, LDAP is used as an example. You must configure this parameter. For more information, see [Authentication Methods](https://www.postgresql.org/docs/11/auth-methods.html). Default Value: `""`.
         """
         pulumi.set(__self__, "address", address)
         pulumi.set(__self__, "database", database)
@@ -618,7 +719,7 @@ class InstancePgHbaConf(dict):
     @pulumi.getter(name="priorityId")
     def priority_id(self) -> _builtins.int:
         """
-        The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: 0 to 10000. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
+        The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: `0` to `10000`. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
         """
         return pulumi.get(self, "priority_id")
 
@@ -647,7 +748,7 @@ class InstancePgHbaConf(dict):
     @pulumi.getter
     def mask(self) -> Optional[_builtins.str]:
         """
-        The mask of the instance. If the value of the `Address` parameter is an IP address, you can use this parameter to specify the mask of the IP address.
+        The mask of the instance. If the value of the `Address` parameter is an IP address, you can use this parameter to specify the mask of the IP address. Default Value: `""`.
         """
         return pulumi.get(self, "mask")
 
@@ -655,7 +756,7 @@ class InstancePgHbaConf(dict):
     @pulumi.getter
     def option(self) -> Optional[_builtins.str]:
         """
-        Optional. The value of this parameter is based on the value of the HbaItem.N.Method parameter. In this topic, LDAP is used as an example. You must configure this parameter. For more information, see [Authentication Methods](https://www.postgresql.org/docs/11/auth-methods.html).
+        Optional. The value of this parameter is based on the value of the HbaItem.N.Method parameter. In this topic, LDAP is used as an example. You must configure this parameter. For more information, see [Authentication Methods](https://www.postgresql.org/docs/11/auth-methods.html). Default Value: `""`.
         """
         return pulumi.get(self, "option")
 
@@ -765,6 +866,61 @@ class InstanceServerlessConfig(dict):
 
 
 @pulumi.output_type
+class PostgresExtensionsTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 delete: Optional[_builtins.str] = None,
+                 read: Optional[_builtins.str] = None,
+                 update: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param _builtins.str delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+        :param _builtins.str update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if read is not None:
+            pulumi.set(__self__, "read", read)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def read(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+        """
+        return pulumi.get(self, "read")
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
+
+
+@pulumi.output_type
 class RdsCloneDbInstanceParameter(dict):
     def __init__(__self__, *,
                  name: _builtins.str,
@@ -825,7 +981,7 @@ class RdsCloneDbInstancePgHbaConf(dict):
         :param _builtins.str address: The IP addresses from which the specified users can access the specified databases. If you set this parameter to 0.0.0.0/0, the specified users are allowed to access the specified databases from all IP addresses.
         :param _builtins.str database: The name of the database that the specified users are allowed to access. If you set this parameter to all, the specified users are allowed to access all databases in the instance. If you specify multiple databases, separate the database names with commas (,).
         :param _builtins.str method: The authentication method of Lightweight Directory Access Protocol (LDAP). Valid values: `trust`, `reject`, `scram-sha-256`, `md5`, `password`, `gss`, `sspi`, `ldap`, `radius`, `cert`, `pam`.
-        :param _builtins.int priority_id: The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: 0 to 10000. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
+        :param _builtins.int priority_id: The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: `0` to `10000`. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
         :param _builtins.str type: The type of connection to the instance. Valid values:
                * **host**: specifies to verify TCP/IP connections, including SSL connections and non-SSL connections.
                * **hostssl**: specifies to verify only TCP/IP connections that are established over SSL connections.
@@ -833,8 +989,8 @@ class RdsCloneDbInstancePgHbaConf(dict):
                
                > **NOTE:** You can set this parameter to hostssl only when SSL encryption is enabled for the instance. For more information, see [Configure SSL encryption for an ApsaraDB RDS for PostgreSQL instance](https://www.alibabacloud.com/help/en/doc-detail/229518.htm).
         :param _builtins.str user: The user that is allowed to access the instance. If you specify multiple users, separate the usernames with commas (,).
-        :param _builtins.str mask: The mask of the instance. If the value of the `Address` parameter is an IP address, you can use this parameter to specify the mask of the IP address.
-        :param _builtins.str option: Optional. The value of this parameter is based on the value of the HbaItem.N.Method parameter. In this topic, LDAP is used as an example. You must configure this parameter. For more information, see [Authentication Methods](https://www.postgresql.org/docs/11/auth-methods.html).
+        :param _builtins.str mask: The mask of the instance. If the value of the `Address` parameter is an IP address, you can use this parameter to specify the mask of the IP address. Default Value: `""`.
+        :param _builtins.str option: Optional. The value of this parameter is based on the value of the HbaItem.N.Method parameter. In this topic, LDAP is used as an example. You must configure this parameter. For more information, see [Authentication Methods](https://www.postgresql.org/docs/11/auth-methods.html). Default Value: `""`.
         """
         pulumi.set(__self__, "address", address)
         pulumi.set(__self__, "database", database)
@@ -875,7 +1031,7 @@ class RdsCloneDbInstancePgHbaConf(dict):
     @pulumi.getter(name="priorityId")
     def priority_id(self) -> _builtins.int:
         """
-        The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: 0 to 10000. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
+        The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: `0` to `10000`. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
         """
         return pulumi.get(self, "priority_id")
 
@@ -904,7 +1060,7 @@ class RdsCloneDbInstancePgHbaConf(dict):
     @pulumi.getter
     def mask(self) -> Optional[_builtins.str]:
         """
-        The mask of the instance. If the value of the `Address` parameter is an IP address, you can use this parameter to specify the mask of the IP address.
+        The mask of the instance. If the value of the `Address` parameter is an IP address, you can use this parameter to specify the mask of the IP address. Default Value: `""`.
         """
         return pulumi.get(self, "mask")
 
@@ -912,7 +1068,7 @@ class RdsCloneDbInstancePgHbaConf(dict):
     @pulumi.getter
     def option(self) -> Optional[_builtins.str]:
         """
-        Optional. The value of this parameter is based on the value of the HbaItem.N.Method parameter. In this topic, LDAP is used as an example. You must configure this parameter. For more information, see [Authentication Methods](https://www.postgresql.org/docs/11/auth-methods.html).
+        Optional. The value of this parameter is based on the value of the HbaItem.N.Method parameter. In this topic, LDAP is used as an example. You must configure this parameter. For more information, see [Authentication Methods](https://www.postgresql.org/docs/11/auth-methods.html). Default Value: `""`.
         """
         return pulumi.get(self, "option")
 
@@ -1174,7 +1330,7 @@ class RdsUpgradeDbInstancePgHbaConf(dict):
         :param _builtins.str address: The IP addresses from which the specified users can access the specified databases. If you set this parameter to 0.0.0.0/0, the specified users are allowed to access the specified databases from all IP addresses.
         :param _builtins.str database: The name of the database that the specified users are allowed to access. If you set this parameter to all, the specified users are allowed to access all databases in the instance. If you specify multiple databases, separate the database names with commas (,).
         :param _builtins.str method: The authentication method of Lightweight Directory Access Protocol (LDAP). Valid values: `trust`, `reject`, `scram-sha-256`, `md5`, `password`, `gss`, `sspi`, `ldap`, `radius`, `cert`, `pam`.
-        :param _builtins.int priority_id: The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: 0 to 10000. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
+        :param _builtins.int priority_id: The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: `0` to `10000`. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
         :param _builtins.str type: The type of connection to the instance. Valid values:
                * **host**: specifies to verify TCP/IP connections, including SSL connections and non-SSL connections.
                * **hostssl**: specifies to verify only TCP/IP connections that are established over SSL connections.
@@ -1182,8 +1338,8 @@ class RdsUpgradeDbInstancePgHbaConf(dict):
                
                > **NOTE:** You can set this parameter to hostssl only when SSL encryption is enabled for the instance. For more information, see [Configure SSL encryption for an ApsaraDB RDS for PostgreSQL instance](https://www.alibabacloud.com/help/en/doc-detail/229518.htm).
         :param _builtins.str user: The user that is allowed to access the instance. If you specify multiple users, separate the usernames with commas (,).
-        :param _builtins.str mask: The mask of the instance. If the value of the `Address` parameter is an IP address, you can use this parameter to specify the mask of the IP address.
-        :param _builtins.str option: Optional. The value of this parameter is based on the value of the HbaItem.N.Method parameter. In this topic, LDAP is used as an example. You must configure this parameter. For more information, see [Authentication Methods](https://www.postgresql.org/docs/11/auth-methods.html).
+        :param _builtins.str mask: The mask of the instance. If the value of the `Address` parameter is an IP address, you can use this parameter to specify the mask of the IP address. Default Value: `""`.
+        :param _builtins.str option: Optional. The value of this parameter is based on the value of the HbaItem.N.Method parameter. In this topic, LDAP is used as an example. You must configure this parameter. For more information, see [Authentication Methods](https://www.postgresql.org/docs/11/auth-methods.html). Default Value: `""`.
         """
         pulumi.set(__self__, "address", address)
         pulumi.set(__self__, "database", database)
@@ -1224,7 +1380,7 @@ class RdsUpgradeDbInstancePgHbaConf(dict):
     @pulumi.getter(name="priorityId")
     def priority_id(self) -> _builtins.int:
         """
-        The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: 0 to 10000. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
+        The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: `0` to `10000`. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
         """
         return pulumi.get(self, "priority_id")
 
@@ -1253,7 +1409,7 @@ class RdsUpgradeDbInstancePgHbaConf(dict):
     @pulumi.getter
     def mask(self) -> Optional[_builtins.str]:
         """
-        The mask of the instance. If the value of the `Address` parameter is an IP address, you can use this parameter to specify the mask of the IP address.
+        The mask of the instance. If the value of the `Address` parameter is an IP address, you can use this parameter to specify the mask of the IP address. Default Value: `""`.
         """
         return pulumi.get(self, "mask")
 
@@ -1261,7 +1417,7 @@ class RdsUpgradeDbInstancePgHbaConf(dict):
     @pulumi.getter
     def option(self) -> Optional[_builtins.str]:
         """
-        Optional. The value of this parameter is based on the value of the HbaItem.N.Method parameter. In this topic, LDAP is used as an example. You must configure this parameter. For more information, see [Authentication Methods](https://www.postgresql.org/docs/11/auth-methods.html).
+        Optional. The value of this parameter is based on the value of the HbaItem.N.Method parameter. In this topic, LDAP is used as an example. You must configure this parameter. For more information, see [Authentication Methods](https://www.postgresql.org/docs/11/auth-methods.html). Default Value: `""`.
         """
         return pulumi.get(self, "option")
 
@@ -1274,6 +1430,8 @@ class ReadOnlyInstanceParameter(dict):
         """
         :param _builtins.str name: The parameter name.
         :param _builtins.str value: The parameter value.
+               
+               > **NOTE:** By default (`force_restart = false`), modifying a parameter that is marked as `ForceRestart` in the parameter template fails during `pulumi up` with the error `Modifying RDS instance's parameter '<name>' requires setting 'force_restart = true'.`. Set `force_restart` to `true` to apply such parameters, which restarts the instance.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "value", value)
@@ -1291,6 +1449,8 @@ class ReadOnlyInstanceParameter(dict):
     def value(self) -> _builtins.str:
         """
         The parameter value.
+
+        > **NOTE:** By default (`force_restart = false`), modifying a parameter that is marked as `ForceRestart` in the parameter template fails during `pulumi up` with the error `Modifying RDS instance's parameter '<name>' requires setting 'force_restart = true'.`. Set `force_restart` to `true` to apply such parameters, which restarts the instance.
         """
         return pulumi.get(self, "value")
 
@@ -1306,13 +1466,13 @@ class GetAccountsAccountResult(dict):
                  priv_exceeded: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str account_description: Database description.
-        :param _builtins.str account_name: Name of database account.
-        :param _builtins.str account_type: Privilege type of account.
+        :param _builtins.str account_description: (String) Database description.
+        :param _builtins.str account_name: (String) Name of database account.
+        :param _builtins.str account_type: (String) Privilege type of account.
         :param Sequence['GetAccountsAccountDatabasePrivilegeArgs'] database_privileges: A list of database permissions the account has.
-        :param _builtins.str id: The ID of the Account.
-        :param _builtins.str priv_exceeded: Whether the maximum number of databases managed by the account is exceeded.
-        :param _builtins.str status: The status of the resource.
+        :param _builtins.str id: (String) The ID of the Account.
+        :param _builtins.str priv_exceeded: (String) Whether the maximum number of databases managed by the account is exceeded.
+        :param _builtins.str status: The status of the resource. Valid values: `Available`, `Unavailable`.
         """
         pulumi.set(__self__, "account_description", account_description)
         pulumi.set(__self__, "account_name", account_name)
@@ -1326,7 +1486,7 @@ class GetAccountsAccountResult(dict):
     @pulumi.getter(name="accountDescription")
     def account_description(self) -> _builtins.str:
         """
-        Database description.
+        (String) Database description.
         """
         return pulumi.get(self, "account_description")
 
@@ -1334,7 +1494,7 @@ class GetAccountsAccountResult(dict):
     @pulumi.getter(name="accountName")
     def account_name(self) -> _builtins.str:
         """
-        Name of database account.
+        (String) Name of database account.
         """
         return pulumi.get(self, "account_name")
 
@@ -1342,7 +1502,7 @@ class GetAccountsAccountResult(dict):
     @pulumi.getter(name="accountType")
     def account_type(self) -> _builtins.str:
         """
-        Privilege type of account.
+        (String) Privilege type of account.
         """
         return pulumi.get(self, "account_type")
 
@@ -1358,7 +1518,7 @@ class GetAccountsAccountResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Account.
+        (String) The ID of the Account.
         """
         return pulumi.get(self, "id")
 
@@ -1366,7 +1526,7 @@ class GetAccountsAccountResult(dict):
     @pulumi.getter(name="privExceeded")
     def priv_exceeded(self) -> _builtins.str:
         """
-        Whether the maximum number of databases managed by the account is exceeded.
+        (String) Whether the maximum number of databases managed by the account is exceeded.
         """
         return pulumi.get(self, "priv_exceeded")
 
@@ -1374,7 +1534,7 @@ class GetAccountsAccountResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the resource.
+        The status of the resource. Valid values: `Available`, `Unavailable`.
         """
         return pulumi.get(self, "status")
 
@@ -1386,9 +1546,9 @@ class GetAccountsAccountDatabasePrivilegeResult(dict):
                  account_privilege_detail: _builtins.str,
                  db_name: _builtins.str):
         """
-        :param _builtins.str account_privilege: The type of permission for the account.
-        :param _builtins.str account_privilege_detail: The specific permissions corresponding to the type of account permissions.
-        :param _builtins.str db_name: Database name.
+        :param _builtins.str account_privilege: (String) The type of permission for the account.
+        :param _builtins.str account_privilege_detail: (String) The specific permissions corresponding to the type of account permissions.
+        :param _builtins.str db_name: (String) Database name.
         """
         pulumi.set(__self__, "account_privilege", account_privilege)
         pulumi.set(__self__, "account_privilege_detail", account_privilege_detail)
@@ -1398,7 +1558,7 @@ class GetAccountsAccountDatabasePrivilegeResult(dict):
     @pulumi.getter(name="accountPrivilege")
     def account_privilege(self) -> _builtins.str:
         """
-        The type of permission for the account.
+        (String) The type of permission for the account.
         """
         return pulumi.get(self, "account_privilege")
 
@@ -1406,7 +1566,7 @@ class GetAccountsAccountDatabasePrivilegeResult(dict):
     @pulumi.getter(name="accountPrivilegeDetail")
     def account_privilege_detail(self) -> _builtins.str:
         """
-        The specific permissions corresponding to the type of account permissions.
+        (String) The specific permissions corresponding to the type of account permissions.
         """
         return pulumi.get(self, "account_privilege_detail")
 
@@ -1414,7 +1574,7 @@ class GetAccountsAccountDatabasePrivilegeResult(dict):
     @pulumi.getter(name="dbName")
     def db_name(self) -> _builtins.str:
         """
-        Database name.
+        (String) Database name.
         """
         return pulumi.get(self, "db_name")
 
@@ -1426,9 +1586,9 @@ class GetCollationTimeZonesCollationTimeZoneResult(dict):
                  standard_time_offset: Optional[_builtins.str] = None,
                  time_zone: Optional[_builtins.str] = None):
         """
-        :param _builtins.str description: The code of the instance type.
-        :param _builtins.str standard_time_offset: The offset of the UTC time. The offset is in the following format: (UTC+<i>HH:mm</i>).
-        :param _builtins.str time_zone: The time zone that is available for use in ApsaraDB RDS.
+        :param _builtins.str description: The description.
+        :param _builtins.str standard_time_offset: The offset of the UTC time.
+        :param _builtins.str time_zone: The time zone.
         """
         if description is not None:
             pulumi.set(__self__, "description", description)
@@ -1441,7 +1601,7 @@ class GetCollationTimeZonesCollationTimeZoneResult(dict):
     @pulumi.getter
     def description(self) -> Optional[_builtins.str]:
         """
-        The code of the instance type.
+        The description.
         """
         return pulumi.get(self, "description")
 
@@ -1449,7 +1609,7 @@ class GetCollationTimeZonesCollationTimeZoneResult(dict):
     @pulumi.getter(name="standardTimeOffset")
     def standard_time_offset(self) -> Optional[_builtins.str]:
         """
-        The offset of the UTC time. The offset is in the following format: (UTC+<i>HH:mm</i>).
+        The offset of the UTC time.
         """
         return pulumi.get(self, "standard_time_offset")
 
@@ -1457,7 +1617,7 @@ class GetCollationTimeZonesCollationTimeZoneResult(dict):
     @pulumi.getter(name="timeZone")
     def time_zone(self) -> Optional[_builtins.str]:
         """
-        The time zone that is available for use in ApsaraDB RDS.
+        The time zone.
         """
         return pulumi.get(self, "time_zone")
 
@@ -1488,39 +1648,41 @@ class GetCrossRegionBackupsBackupResult(dict):
                  recovery_end_time: _builtins.str,
                  restore_regions: Sequence[_builtins.str]):
         """
-        :param _builtins.str backup_end_time: The time when the cross-region data backup file was generated.
-        :param _builtins.str backup_method: The method that is used to generate the cross-region data backup file. Valid values:
+        :param _builtins.str backup_end_time: (String) The time when the cross-region data backup file was generated.
+        :param _builtins.str backup_method: (String) The method that is used to generate the cross-region data backup file. Valid values:
                `L` - logical backup.
                `P` - physical backup.
-        :param _builtins.str backup_set_scale: The level at which the cross-region data backup file is generated.
+        :param _builtins.str backup_set_scale: (String) The level at which the cross-region data backup file is generated.
                `0` - instance-level backup.
                `1` - database-level backup.
-        :param _builtins.int backup_set_status: TThe status of the cross-region data backup. Valid values:
+        :param _builtins.int backup_set_status: (Int) TThe status of the cross-region data backup. Valid values:
                `0` - The cross-region data backup is successful.
                `1` - The cross-region data backup failed.
-        :param _builtins.str backup_start_time: The time when the cross-region data backup started.
-        :param _builtins.str backup_type: The type of the cross-region data backup. Valid values:F: full data backup
+        :param _builtins.str backup_start_time: (String) The time when the cross-region data backup started.
+        :param _builtins.str backup_type: (String) The type of the cross-region data backup. Valid values: `F` (full data backup).
                `F` - full data backup.
                `I` - incremental data backup.
-        :param _builtins.str category: The RDS edition of the instance. Valid values:
+        :param _builtins.str category: (String) The RDS edition of the instance. Valid values:
                `Basic` - Basic Edition.
                `HighAvailability` - High-availability Edition.
                `Finance` - Enterprise Edition. This edition is supported only by the China site (aliyun.com).
-        :param _builtins.str consistent_time: The point in time that is indicated by the data in the cross-region data backup file.
-        :param _builtins.str cross_backup_download_link: The external URL from which you can download the cross-region data backup file.
+        :param _builtins.str consistent_time: (String) The point in time that is indicated by the data in the cross-region data backup file.
+        :param _builtins.str cross_backup_download_link: (String) The external URL from which you can download the cross-region data backup file.
         :param _builtins.str cross_backup_id: The ID of the cross-region data backup file.
-        :param _builtins.str cross_backup_region: The ID of the destination region where the cross-region data backup file of the instance is stored.
-        :param _builtins.str cross_backup_set_file: The name of the compressed package that contains the cross-region data backup file.
-        :param _builtins.str cross_backup_set_location: The location where the cross-region data backup file is stored.
-        :param _builtins.int cross_backup_set_size: The size of the cross-region data backup file. Unit: bytes.
-        :param _builtins.str db_instance_storage_type: The storage type.
-        :param _builtins.str engine: The engine of the database.
-        :param _builtins.str engine_version: The version of the database engine.
-        :param _builtins.str id: The ID of the cross-region data backup file.
-        :param _builtins.int instance_id: The ID of the instance. This parameter is used to determine whether the instance that generates the cross-region data backup file is a primary or secondary instance.
-        :param _builtins.str recovery_begin_time: The start time to which data can be restored. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
-        :param _builtins.str recovery_end_time: The end time to which data can be restored. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
-        :param Sequence[_builtins.str] restore_regions: An array that consists of the regions to which the cross-region data backup file can be restored.
+        :param _builtins.str cross_backup_region: The ID of the destination region where the cross-region data backup file is stored.
+               
+               > **NOTE:** Note You must specify the `cross_backup_id` parameter. Alternatively, you must specify the `start_time` and `end_time` parameters.
+        :param _builtins.str cross_backup_set_file: (String) The name of the compressed package that contains the cross-region data backup file.
+        :param _builtins.str cross_backup_set_location: (String) The location where the cross-region data backup file is stored.
+        :param _builtins.int cross_backup_set_size: (Int) The size of the cross-region data backup file. Unit: bytes.
+        :param _builtins.str db_instance_storage_type: (String) The storage type.
+        :param _builtins.str engine: (String) The engine of the database.
+        :param _builtins.str engine_version: (String) The version of the database engine.
+        :param _builtins.str id: (String) The ID of the cross-region data backup file.
+        :param _builtins.int instance_id: (Int) The ID of the instance. This parameter is used to determine whether the instance that generates the cross-region data backup file is a primary or secondary instance.
+        :param _builtins.str recovery_begin_time: (String) The start time to which data can be restored. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        :param _builtins.str recovery_end_time: (String) The end time to which data can be restored. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        :param Sequence[_builtins.str] restore_regions: (List) An array that consists of the regions to which the cross-region data backup file can be restored.
         """
         pulumi.set(__self__, "backup_end_time", backup_end_time)
         pulumi.set(__self__, "backup_method", backup_method)
@@ -1549,7 +1711,7 @@ class GetCrossRegionBackupsBackupResult(dict):
     @pulumi.getter(name="backupEndTime")
     def backup_end_time(self) -> _builtins.str:
         """
-        The time when the cross-region data backup file was generated.
+        (String) The time when the cross-region data backup file was generated.
         """
         return pulumi.get(self, "backup_end_time")
 
@@ -1557,7 +1719,7 @@ class GetCrossRegionBackupsBackupResult(dict):
     @pulumi.getter(name="backupMethod")
     def backup_method(self) -> _builtins.str:
         """
-        The method that is used to generate the cross-region data backup file. Valid values:
+        (String) The method that is used to generate the cross-region data backup file. Valid values:
         `L` - logical backup.
         `P` - physical backup.
         """
@@ -1567,7 +1729,7 @@ class GetCrossRegionBackupsBackupResult(dict):
     @pulumi.getter(name="backupSetScale")
     def backup_set_scale(self) -> _builtins.str:
         """
-        The level at which the cross-region data backup file is generated.
+        (String) The level at which the cross-region data backup file is generated.
         `0` - instance-level backup.
         `1` - database-level backup.
         """
@@ -1577,7 +1739,7 @@ class GetCrossRegionBackupsBackupResult(dict):
     @pulumi.getter(name="backupSetStatus")
     def backup_set_status(self) -> _builtins.int:
         """
-        TThe status of the cross-region data backup. Valid values:
+        (Int) TThe status of the cross-region data backup. Valid values:
         `0` - The cross-region data backup is successful.
         `1` - The cross-region data backup failed.
         """
@@ -1587,7 +1749,7 @@ class GetCrossRegionBackupsBackupResult(dict):
     @pulumi.getter(name="backupStartTime")
     def backup_start_time(self) -> _builtins.str:
         """
-        The time when the cross-region data backup started.
+        (String) The time when the cross-region data backup started.
         """
         return pulumi.get(self, "backup_start_time")
 
@@ -1595,7 +1757,7 @@ class GetCrossRegionBackupsBackupResult(dict):
     @pulumi.getter(name="backupType")
     def backup_type(self) -> _builtins.str:
         """
-        The type of the cross-region data backup. Valid values:F: full data backup
+        (String) The type of the cross-region data backup. Valid values: `F` (full data backup).
         `F` - full data backup.
         `I` - incremental data backup.
         """
@@ -1605,7 +1767,7 @@ class GetCrossRegionBackupsBackupResult(dict):
     @pulumi.getter
     def category(self) -> _builtins.str:
         """
-        The RDS edition of the instance. Valid values:
+        (String) The RDS edition of the instance. Valid values:
         `Basic` - Basic Edition.
         `HighAvailability` - High-availability Edition.
         `Finance` - Enterprise Edition. This edition is supported only by the China site (aliyun.com).
@@ -1616,7 +1778,7 @@ class GetCrossRegionBackupsBackupResult(dict):
     @pulumi.getter(name="consistentTime")
     def consistent_time(self) -> _builtins.str:
         """
-        The point in time that is indicated by the data in the cross-region data backup file.
+        (String) The point in time that is indicated by the data in the cross-region data backup file.
         """
         return pulumi.get(self, "consistent_time")
 
@@ -1624,7 +1786,7 @@ class GetCrossRegionBackupsBackupResult(dict):
     @pulumi.getter(name="crossBackupDownloadLink")
     def cross_backup_download_link(self) -> _builtins.str:
         """
-        The external URL from which you can download the cross-region data backup file.
+        (String) The external URL from which you can download the cross-region data backup file.
         """
         return pulumi.get(self, "cross_backup_download_link")
 
@@ -1640,7 +1802,9 @@ class GetCrossRegionBackupsBackupResult(dict):
     @pulumi.getter(name="crossBackupRegion")
     def cross_backup_region(self) -> _builtins.str:
         """
-        The ID of the destination region where the cross-region data backup file of the instance is stored.
+        The ID of the destination region where the cross-region data backup file is stored.
+
+        > **NOTE:** Note You must specify the `cross_backup_id` parameter. Alternatively, you must specify the `start_time` and `end_time` parameters.
         """
         return pulumi.get(self, "cross_backup_region")
 
@@ -1648,7 +1812,7 @@ class GetCrossRegionBackupsBackupResult(dict):
     @pulumi.getter(name="crossBackupSetFile")
     def cross_backup_set_file(self) -> _builtins.str:
         """
-        The name of the compressed package that contains the cross-region data backup file.
+        (String) The name of the compressed package that contains the cross-region data backup file.
         """
         return pulumi.get(self, "cross_backup_set_file")
 
@@ -1656,7 +1820,7 @@ class GetCrossRegionBackupsBackupResult(dict):
     @pulumi.getter(name="crossBackupSetLocation")
     def cross_backup_set_location(self) -> _builtins.str:
         """
-        The location where the cross-region data backup file is stored.
+        (String) The location where the cross-region data backup file is stored.
         """
         return pulumi.get(self, "cross_backup_set_location")
 
@@ -1664,7 +1828,7 @@ class GetCrossRegionBackupsBackupResult(dict):
     @pulumi.getter(name="crossBackupSetSize")
     def cross_backup_set_size(self) -> _builtins.int:
         """
-        The size of the cross-region data backup file. Unit: bytes.
+        (Int) The size of the cross-region data backup file. Unit: bytes.
         """
         return pulumi.get(self, "cross_backup_set_size")
 
@@ -1672,7 +1836,7 @@ class GetCrossRegionBackupsBackupResult(dict):
     @pulumi.getter(name="dbInstanceStorageType")
     def db_instance_storage_type(self) -> _builtins.str:
         """
-        The storage type.
+        (String) The storage type.
         """
         return pulumi.get(self, "db_instance_storage_type")
 
@@ -1680,7 +1844,7 @@ class GetCrossRegionBackupsBackupResult(dict):
     @pulumi.getter
     def engine(self) -> _builtins.str:
         """
-        The engine of the database.
+        (String) The engine of the database.
         """
         return pulumi.get(self, "engine")
 
@@ -1688,7 +1852,7 @@ class GetCrossRegionBackupsBackupResult(dict):
     @pulumi.getter(name="engineVersion")
     def engine_version(self) -> _builtins.str:
         """
-        The version of the database engine.
+        (String) The version of the database engine.
         """
         return pulumi.get(self, "engine_version")
 
@@ -1696,7 +1860,7 @@ class GetCrossRegionBackupsBackupResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the cross-region data backup file.
+        (String) The ID of the cross-region data backup file.
         """
         return pulumi.get(self, "id")
 
@@ -1704,7 +1868,7 @@ class GetCrossRegionBackupsBackupResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.int:
         """
-        The ID of the instance. This parameter is used to determine whether the instance that generates the cross-region data backup file is a primary or secondary instance.
+        (Int) The ID of the instance. This parameter is used to determine whether the instance that generates the cross-region data backup file is a primary or secondary instance.
         """
         return pulumi.get(self, "instance_id")
 
@@ -1712,7 +1876,7 @@ class GetCrossRegionBackupsBackupResult(dict):
     @pulumi.getter(name="recoveryBeginTime")
     def recovery_begin_time(self) -> _builtins.str:
         """
-        The start time to which data can be restored. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        (String) The start time to which data can be restored. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         """
         return pulumi.get(self, "recovery_begin_time")
 
@@ -1720,7 +1884,7 @@ class GetCrossRegionBackupsBackupResult(dict):
     @pulumi.getter(name="recoveryEndTime")
     def recovery_end_time(self) -> _builtins.str:
         """
-        The end time to which data can be restored. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        (String) The end time to which data can be restored. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         """
         return pulumi.get(self, "recovery_end_time")
 
@@ -1728,7 +1892,7 @@ class GetCrossRegionBackupsBackupResult(dict):
     @pulumi.getter(name="restoreRegions")
     def restore_regions(self) -> Sequence[_builtins.str]:
         """
-        An array that consists of the regions to which the cross-region data backup file can be restored.
+        (List) An array that consists of the regions to which the cross-region data backup file can be restored.
         """
         return pulumi.get(self, "restore_regions")
 
@@ -1738,7 +1902,7 @@ class GetCrossRegionsRegionResult(dict):
     def __init__(__self__, *,
                  id: _builtins.str):
         """
-        :param _builtins.str id: ID of the region.
+        :param _builtins.str id: (String) ID of the region.
         """
         pulumi.set(__self__, "id", id)
 
@@ -1746,9 +1910,279 @@ class GetCrossRegionsRegionResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the region.
+        (String) ID of the region.
         """
         return pulumi.get(self, "id")
+
+
+@pulumi.output_type
+class GetDatabasesDatabaseResult(dict):
+    def __init__(__self__, *,
+                 accounts: Sequence['outputs.GetDatabasesDatabaseAccountResult'],
+                 character_set_name: _builtins.str,
+                 db_description: _builtins.str,
+                 db_name: _builtins.str,
+                 db_status: _builtins.str,
+                 engine: _builtins.str,
+                 instance_id: _builtins.str):
+        """
+        :param Sequence['GetDatabasesDatabaseAccountArgs'] accounts: (Read-Only, List) A list of accounts that have privileges on the database.
+        :param _builtins.str character_set_name: (Read-Only, String) The character set of the database.
+        :param _builtins.str db_description: (Read-Only, String) The description of the database.
+        :param _builtins.str db_name: The name of the database. The value is sent to the server as the `DBName` filter.
+        :param _builtins.str db_status: The status of the database to filter. Valid values: `Creating`, `Running` and `Deleting`. The value is sent to the server as the `DBStatus` filter and is also applied on the provider side.
+        :param _builtins.str engine: (Read-Only, String) The database engine of the instance.
+        :param _builtins.str instance_id: The ID of the RDS instance.
+        """
+        pulumi.set(__self__, "accounts", accounts)
+        pulumi.set(__self__, "character_set_name", character_set_name)
+        pulumi.set(__self__, "db_description", db_description)
+        pulumi.set(__self__, "db_name", db_name)
+        pulumi.set(__self__, "db_status", db_status)
+        pulumi.set(__self__, "engine", engine)
+        pulumi.set(__self__, "instance_id", instance_id)
+
+    @_builtins.property
+    @pulumi.getter
+    def accounts(self) -> Sequence['outputs.GetDatabasesDatabaseAccountResult']:
+        """
+        (Read-Only, List) A list of accounts that have privileges on the database.
+        """
+        return pulumi.get(self, "accounts")
+
+    @_builtins.property
+    @pulumi.getter(name="characterSetName")
+    def character_set_name(self) -> _builtins.str:
+        """
+        (Read-Only, String) The character set of the database.
+        """
+        return pulumi.get(self, "character_set_name")
+
+    @_builtins.property
+    @pulumi.getter(name="dbDescription")
+    def db_description(self) -> _builtins.str:
+        """
+        (Read-Only, String) The description of the database.
+        """
+        return pulumi.get(self, "db_description")
+
+    @_builtins.property
+    @pulumi.getter(name="dbName")
+    def db_name(self) -> _builtins.str:
+        """
+        The name of the database. The value is sent to the server as the `DBName` filter.
+        """
+        return pulumi.get(self, "db_name")
+
+    @_builtins.property
+    @pulumi.getter(name="dbStatus")
+    def db_status(self) -> _builtins.str:
+        """
+        The status of the database to filter. Valid values: `Creating`, `Running` and `Deleting`. The value is sent to the server as the `DBStatus` filter and is also applied on the provider side.
+        """
+        return pulumi.get(self, "db_status")
+
+    @_builtins.property
+    @pulumi.getter
+    def engine(self) -> _builtins.str:
+        """
+        (Read-Only, String) The database engine of the instance.
+        """
+        return pulumi.get(self, "engine")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceId")
+    def instance_id(self) -> _builtins.str:
+        """
+        The ID of the RDS instance.
+        """
+        return pulumi.get(self, "instance_id")
+
+
+@pulumi.output_type
+class GetDatabasesDatabaseAccountResult(dict):
+    def __init__(__self__, *,
+                 account_name: _builtins.str,
+                 account_privilege: _builtins.str,
+                 account_privilege_detail: _builtins.str):
+        """
+        :param _builtins.str account_name: (Read-Only, String) The name of the account.
+        :param _builtins.str account_privilege: (Read-Only, String) The privilege that the account has on the database. Valid values: `ReadWrite`, `ReadOnly`, `DMLOnly` and `DDLOnly`.
+        :param _builtins.str account_privilege_detail: (Read-Only, String) The detailed privilege that the account has on the database.
+        """
+        pulumi.set(__self__, "account_name", account_name)
+        pulumi.set(__self__, "account_privilege", account_privilege)
+        pulumi.set(__self__, "account_privilege_detail", account_privilege_detail)
+
+    @_builtins.property
+    @pulumi.getter(name="accountName")
+    def account_name(self) -> _builtins.str:
+        """
+        (Read-Only, String) The name of the account.
+        """
+        return pulumi.get(self, "account_name")
+
+    @_builtins.property
+    @pulumi.getter(name="accountPrivilege")
+    def account_privilege(self) -> _builtins.str:
+        """
+        (Read-Only, String) The privilege that the account has on the database. Valid values: `ReadWrite`, `ReadOnly`, `DMLOnly` and `DDLOnly`.
+        """
+        return pulumi.get(self, "account_privilege")
+
+    @_builtins.property
+    @pulumi.getter(name="accountPrivilegeDetail")
+    def account_privilege_detail(self) -> _builtins.str:
+        """
+        (Read-Only, String) The detailed privilege that the account has on the database.
+        """
+        return pulumi.get(self, "account_privilege_detail")
+
+
+@pulumi.output_type
+class GetDbInstancePerformancePerformanceKeyResult(dict):
+    def __init__(__self__, *,
+                 key: _builtins.str,
+                 unit: _builtins.str,
+                 value_format: _builtins.str,
+                 values: Sequence['outputs.GetDbInstancePerformancePerformanceKeyValueResult']):
+        """
+        :param _builtins.str key: The performance metrics that you want to query. Separate multiple metrics with commas (,). Whitespace around each metric is trimmed, empty entries are ignored and duplicate metrics are collapsed. You must provide at least one and at most 30 distinct metrics; otherwise the plan fails before any API call is sent. Valid values depend on the database engine of the instance, such as `MySQL_Sessions`, `MySQL_QPSTPS`, `MySQL_NetworkTraffic`, `MySQL_IOPS` and `MySQL_SpaceUsage` for MySQL instances. For more information, see [DescribeDBInstancePerformance](https://www.alibabacloud.com/help/en/rds/developer-reference/api-rds-2014-08-15-describedbinstanceperformance).
+               
+               > **NOTE:** `MySQL_SpaceUsage` and `SQLServer_SpaceUsage` can be queried only for the last 1 day.
+        :param _builtins.str unit: (Read-Only, String, Available since v2.2.0) The unit of the metric.
+        :param _builtins.str value_format: (Read-Only, String, Available since v2.2.0) The format of the metric value.
+        :param Sequence['GetDbInstancePerformancePerformanceKeyValueArgs'] values: (Read-Only, List, Available since v2.2.0) A list of monitoring data of the metric, empty when the metric has no samples in the specified time range. Each element contains the following attributes:
+        """
+        pulumi.set(__self__, "key", key)
+        pulumi.set(__self__, "unit", unit)
+        pulumi.set(__self__, "value_format", value_format)
+        pulumi.set(__self__, "values", values)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> _builtins.str:
+        """
+        The performance metrics that you want to query. Separate multiple metrics with commas (,). Whitespace around each metric is trimmed, empty entries are ignored and duplicate metrics are collapsed. You must provide at least one and at most 30 distinct metrics; otherwise the plan fails before any API call is sent. Valid values depend on the database engine of the instance, such as `MySQL_Sessions`, `MySQL_QPSTPS`, `MySQL_NetworkTraffic`, `MySQL_IOPS` and `MySQL_SpaceUsage` for MySQL instances. For more information, see [DescribeDBInstancePerformance](https://www.alibabacloud.com/help/en/rds/developer-reference/api-rds-2014-08-15-describedbinstanceperformance).
+
+        > **NOTE:** `MySQL_SpaceUsage` and `SQLServer_SpaceUsage` can be queried only for the last 1 day.
+        """
+        return pulumi.get(self, "key")
+
+    @_builtins.property
+    @pulumi.getter
+    def unit(self) -> _builtins.str:
+        """
+        (Read-Only, String, Available since v2.2.0) The unit of the metric.
+        """
+        return pulumi.get(self, "unit")
+
+    @_builtins.property
+    @pulumi.getter(name="valueFormat")
+    def value_format(self) -> _builtins.str:
+        """
+        (Read-Only, String, Available since v2.2.0) The format of the metric value.
+        """
+        return pulumi.get(self, "value_format")
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> Sequence['outputs.GetDbInstancePerformancePerformanceKeyValueResult']:
+        """
+        (Read-Only, List, Available since v2.2.0) A list of monitoring data of the metric, empty when the metric has no samples in the specified time range. Each element contains the following attributes:
+        """
+        return pulumi.get(self, "values")
+
+
+@pulumi.output_type
+class GetDbInstancePerformancePerformanceKeyValueResult(dict):
+    def __init__(__self__, *,
+                 date: _builtins.str,
+                 value: _builtins.str):
+        """
+        :param _builtins.str date: (Read-Only, String, Available since v2.2.0) The timestamp of the monitoring data. The time is in UTC.
+        :param _builtins.str value: (Read-Only, String, Available since v2.2.0) The value of the metric at the specified time.
+        """
+        pulumi.set(__self__, "date", date)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def date(self) -> _builtins.str:
+        """
+        (Read-Only, String, Available since v2.2.0) The timestamp of the monitoring data. The time is in UTC.
+        """
+        return pulumi.get(self, "date")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        (Read-Only, String, Available since v2.2.0) The value of the metric at the specified time.
+        """
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class GetDbInstanceSecurityGroupRulesRuleResult(dict):
+    def __init__(__self__, *,
+                 description: _builtins.str,
+                 ip_protocol: _builtins.str,
+                 port_range: _builtins.str,
+                 security_group_rule_id: _builtins.str,
+                 source_cidr_ip: _builtins.str):
+        """
+        :param _builtins.str description: (Read-Only, String) The description of the rule. The API materializes an unset description as the literal string `null`, which is reported as an empty string.
+        :param _builtins.str ip_protocol: A transport layer protocol (`TCP` or `UDP`) used to filter the rules on the provider side. The comparison is case-insensitive; any other value is rejected at plan time instead of silently matching no rule.
+        :param _builtins.str port_range: A port range in the format `startPort/endPort` used to filter the rules on the provider side. Each port must be between 1 and 65535 and written in canonical decimal form (a leading zero such as `02383` is rejected), and the start port must not exceed the end port. The filter compares the port values, so a rule whose echo carries leading zeros still matches the canonical filter form.
+        :param _builtins.str security_group_rule_id: (Read-Only, String) The ID of the security group rule, in the `sgr-xxx` format.
+        :param _builtins.str source_cidr_ip: A source IP address range used to filter the rules on the provider side.
+        """
+        pulumi.set(__self__, "description", description)
+        pulumi.set(__self__, "ip_protocol", ip_protocol)
+        pulumi.set(__self__, "port_range", port_range)
+        pulumi.set(__self__, "security_group_rule_id", security_group_rule_id)
+        pulumi.set(__self__, "source_cidr_ip", source_cidr_ip)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> _builtins.str:
+        """
+        (Read-Only, String) The description of the rule. The API materializes an unset description as the literal string `null`, which is reported as an empty string.
+        """
+        return pulumi.get(self, "description")
+
+    @_builtins.property
+    @pulumi.getter(name="ipProtocol")
+    def ip_protocol(self) -> _builtins.str:
+        """
+        A transport layer protocol (`TCP` or `UDP`) used to filter the rules on the provider side. The comparison is case-insensitive; any other value is rejected at plan time instead of silently matching no rule.
+        """
+        return pulumi.get(self, "ip_protocol")
+
+    @_builtins.property
+    @pulumi.getter(name="portRange")
+    def port_range(self) -> _builtins.str:
+        """
+        A port range in the format `startPort/endPort` used to filter the rules on the provider side. Each port must be between 1 and 65535 and written in canonical decimal form (a leading zero such as `02383` is rejected), and the start port must not exceed the end port. The filter compares the port values, so a rule whose echo carries leading zeros still matches the canonical filter form.
+        """
+        return pulumi.get(self, "port_range")
+
+    @_builtins.property
+    @pulumi.getter(name="securityGroupRuleId")
+    def security_group_rule_id(self) -> _builtins.str:
+        """
+        (Read-Only, String) The ID of the security group rule, in the `sgr-xxx` format.
+        """
+        return pulumi.get(self, "security_group_rule_id")
+
+    @_builtins.property
+    @pulumi.getter(name="sourceCidrIp")
+    def source_cidr_ip(self) -> _builtins.str:
+        """
+        A source IP address range used to filter the rules on the provider side.
+        """
+        return pulumi.get(self, "source_cidr_ip")
 
 
 @pulumi.output_type
@@ -1874,8 +2308,8 @@ class GetInstanceClassesInstanceClassResult(dict):
                  storage_ranges: Sequence['outputs.GetInstanceClassesInstanceClassStorageRangeResult'],
                  zone_ids: Sequence['outputs.GetInstanceClassesInstanceClassZoneIdResult']):
         """
-        :param _builtins.str instance_class: DB Instance available class.
-        :param _builtins.str price: Unit price of instance specifications.
+        :param _builtins.str instance_class: (String) DB Instance available class.
+        :param _builtins.str price: (String) Unit price of instance specifications.
         :param Sequence['GetInstanceClassesInstanceClassStorageRangeArgs'] storage_ranges: A list of DB Instance available storage range.
         :param Sequence['GetInstanceClassesInstanceClassZoneIdArgs'] zone_ids: A list of Zone to launch the DB instance.
         """
@@ -1888,7 +2322,7 @@ class GetInstanceClassesInstanceClassResult(dict):
     @pulumi.getter(name="instanceClass")
     def instance_class(self) -> _builtins.str:
         """
-        DB Instance available class.
+        (String) DB Instance available class.
         """
         return pulumi.get(self, "instance_class")
 
@@ -1896,7 +2330,7 @@ class GetInstanceClassesInstanceClassResult(dict):
     @pulumi.getter
     def price(self) -> _builtins.str:
         """
-        Unit price of instance specifications.
+        (String) Unit price of instance specifications.
         """
         return pulumi.get(self, "price")
 
@@ -1924,9 +2358,9 @@ class GetInstanceClassesInstanceClassStorageRangeResult(dict):
                  min: _builtins.str,
                  step: _builtins.str):
         """
-        :param _builtins.str max: DB Instance available storage max value.
-        :param _builtins.str min: DB Instance available storage min value.
-        :param _builtins.str step: DB Instance available storage increase step.
+        :param _builtins.str max: (String) DB Instance available storage max value.
+        :param _builtins.str min: (String) DB Instance available storage min value.
+        :param _builtins.str step: (String) DB Instance available storage increase step.
         """
         pulumi.set(__self__, "max", max)
         pulumi.set(__self__, "min", min)
@@ -1936,7 +2370,7 @@ class GetInstanceClassesInstanceClassStorageRangeResult(dict):
     @pulumi.getter
     def max(self) -> _builtins.str:
         """
-        DB Instance available storage max value.
+        (String) DB Instance available storage max value.
         """
         return pulumi.get(self, "max")
 
@@ -1944,7 +2378,7 @@ class GetInstanceClassesInstanceClassStorageRangeResult(dict):
     @pulumi.getter
     def min(self) -> _builtins.str:
         """
-        DB Instance available storage min value.
+        (String) DB Instance available storage min value.
         """
         return pulumi.get(self, "min")
 
@@ -1952,7 +2386,7 @@ class GetInstanceClassesInstanceClassStorageRangeResult(dict):
     @pulumi.getter
     def step(self) -> _builtins.str:
         """
-        DB Instance available storage increase step.
+        (String) DB Instance available storage increase step.
         """
         return pulumi.get(self, "step")
 
@@ -1963,8 +2397,8 @@ class GetInstanceClassesInstanceClassZoneIdResult(dict):
                  id: _builtins.str,
                  sub_zone_ids: Sequence[_builtins.str]):
         """
-        :param _builtins.str id: The Zone to launch the DB instance
-        :param Sequence[_builtins.str] sub_zone_ids: A list of sub zone ids which in the id - e.g If `id` is `cn-beijing-MAZ5(a,b)`, `sub_zone_ids` will be `["cn-beijing-a", "cn-beijing-b"]`.
+        :param _builtins.str id: (String) The Zone to launch the DB instance
+        :param Sequence[_builtins.str] sub_zone_ids: (List) A list of sub zone ids which in the id - e.g If `id` is `cn-beijing-MAZ5(a,b)`, `sub_zone_ids` will be `["cn-beijing-a", "cn-beijing-b"]`.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "sub_zone_ids", sub_zone_ids)
@@ -1973,7 +2407,7 @@ class GetInstanceClassesInstanceClassZoneIdResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The Zone to launch the DB instance
+        (String) The Zone to launch the DB instance
         """
         return pulumi.get(self, "id")
 
@@ -1981,7 +2415,7 @@ class GetInstanceClassesInstanceClassZoneIdResult(dict):
     @pulumi.getter(name="subZoneIds")
     def sub_zone_ids(self) -> Sequence[_builtins.str]:
         """
-        A list of sub zone ids which in the id - e.g If `id` is `cn-beijing-MAZ5(a,b)`, `sub_zone_ids` will be `["cn-beijing-a", "cn-beijing-b"]`.
+        (List) A list of sub zone ids which in the id - e.g If `id` is `cn-beijing-MAZ5(a,b)`, `sub_zone_ids` will be `["cn-beijing-a", "cn-beijing-b"]`.
         """
         return pulumi.get(self, "sub_zone_ids")
 
@@ -1994,8 +2428,8 @@ class GetInstanceEnginesInstanceEngineResult(dict):
                  engine_version: _builtins.str,
                  zone_ids: Sequence['outputs.GetInstanceEnginesInstanceEngineZoneIdResult']):
         """
-        :param _builtins.str category: DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm).
-        :param _builtins.str engine: Database type. Valid values: "MySQL", "SQLServer", "PostgreSQL", "MariaDB". If not set, it will match all of engines.
+        :param _builtins.str category: DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm). Valid values: `Basic`, `HighAvailability`, `AlwaysOn`, `Finance`.
+        :param _builtins.str engine: Database type. Valid values: `MariaDB`, `MySQL`, `PPAS`, `PostgreSQL`, `SQLServer`. If not set, it will match all of engines.
         :param _builtins.str engine_version: Database version required by the user. Value options can refer to the latest docs [detail info](https://www.alibabacloud.com/help/doc-detail/26228.htm) `EngineVersion`.
         :param Sequence['GetInstanceEnginesInstanceEngineZoneIdArgs'] zone_ids: A list of Zone to launch the DB instance.
         """
@@ -2008,7 +2442,7 @@ class GetInstanceEnginesInstanceEngineResult(dict):
     @pulumi.getter
     def category(self) -> _builtins.str:
         """
-        DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm).
+        DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm). Valid values: `Basic`, `HighAvailability`, `AlwaysOn`, `Finance`.
         """
         return pulumi.get(self, "category")
 
@@ -2016,7 +2450,7 @@ class GetInstanceEnginesInstanceEngineResult(dict):
     @pulumi.getter
     def engine(self) -> _builtins.str:
         """
-        Database type. Valid values: "MySQL", "SQLServer", "PostgreSQL", "MariaDB". If not set, it will match all of engines.
+        Database type. Valid values: `MariaDB`, `MySQL`, `PPAS`, `PostgreSQL`, `SQLServer`. If not set, it will match all of engines.
         """
         return pulumi.get(self, "engine")
 
@@ -2043,8 +2477,8 @@ class GetInstanceEnginesInstanceEngineZoneIdResult(dict):
                  id: _builtins.str,
                  sub_zone_ids: Sequence[_builtins.str]):
         """
-        :param _builtins.str id: The Zone to launch the DB instance
-        :param Sequence[_builtins.str] sub_zone_ids: A list of sub zone ids which in the id - e.g If `id` is `cn-beijing-MAZ5(a,b)`, `sub_zone_ids` will be `["cn-beijing-a", "cn-beijing-b"]`.
+        :param _builtins.str id: (String) The Zone to launch the DB instance
+        :param Sequence[_builtins.str] sub_zone_ids: (List) A list of sub zone ids which in the id - e.g If `id` is `cn-beijing-MAZ5(a,b)`, `sub_zone_ids` will be `["cn-beijing-a", "cn-beijing-b"]`.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "sub_zone_ids", sub_zone_ids)
@@ -2053,7 +2487,7 @@ class GetInstanceEnginesInstanceEngineZoneIdResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The Zone to launch the DB instance
+        (String) The Zone to launch the DB instance
         """
         return pulumi.get(self, "id")
 
@@ -2061,7 +2495,7 @@ class GetInstanceEnginesInstanceEngineZoneIdResult(dict):
     @pulumi.getter(name="subZoneIds")
     def sub_zone_ids(self) -> Sequence[_builtins.str]:
         """
-        A list of sub zone ids which in the id - e.g If `id` is `cn-beijing-MAZ5(a,b)`, `sub_zone_ids` will be `["cn-beijing-a", "cn-beijing-b"]`.
+        (List) A list of sub zone ids which in the id - e.g If `id` is `cn-beijing-MAZ5(a,b)`, `sub_zone_ids` will be `["cn-beijing-a", "cn-beijing-b"]`.
         """
         return pulumi.get(self, "sub_zone_ids")
 
@@ -2128,89 +2562,89 @@ class GetInstancesInstanceResult(dict):
                  zone_id_slave_a: _builtins.str,
                  zone_id_slave_b: _builtins.str):
         """
-        :param _builtins.str acl: (Available in 1.124.1+) The method that is used to verify the identities of clients. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. Valid values:
+        :param _builtins.str acl: (String, Available in 1.124.1+) The method that is used to verify the identities of clients. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. Valid values:
                - cert
                - perfer
                - verify-ca
                - verify-full (supported only when the instance runs PostgreSQL 12 or later)
-        :param _builtins.str availability_zone: Availability zone.
-        :param _builtins.str ca_type: (Available in 1.124.1+) The type of the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. Valid values:
+        :param _builtins.str availability_zone: (String) Availability zone.
+        :param _builtins.str ca_type: (String, Available in 1.124.1+) The type of the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. Valid values:
                - aliyun: a cloud certificate
                - custom: a custom certificate
-        :param _builtins.str charge_type: Billing method. Value options: `Postpaid` for Pay-As-You-Go and `Prepaid` for subscription.
-        :param _builtins.str client_ca_cert: (Available in 1.124.1+) The public key of the CA that issues client certificates. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
-        :param _builtins.str client_ca_cert_expire_time: (Available in 1.124.1+) The content of the server certificate. This parameter is supported only when the instance runs PostgreSQL with cloud disks. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC. This parameter is not supported now.
-        :param _builtins.str client_cert_revocation_list: (Available in 1.124.1+) The certificate revocation list (CRL) that contains revoked client certificates. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
-        :param _builtins.str connection_mode: `Standard` for standard access mode and `Safe` for high security access mode.
-        :param _builtins.str connection_string: (Available in 1.70.3+) RDS database connection string.
-        :param _builtins.str create_time: Creation time of the instance.
-        :param _builtins.str creator: (Available in 1.124.3+) The creator of the encryption key.
-        :param _builtins.str db_instance_storage_type: (Available in 1.70.3+) The storage type of the instance.
-        :param _builtins.str db_instance_type: (Available in 1.197.0+) The type of instance.
-        :param _builtins.str db_type: `Primary` for primary instance, `Readonly` for read-only instance, `Guard` for disaster recovery instance, and `Temp` for temporary instance.
-        :param _builtins.str delete_date: (Available in 1.124.3+) The estimated time when the encryption key will be deleted. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
-        :param _builtins.bool deletion_protection: (Available in 1.167.0+) Indicates whether the release protection feature is enabled for the instance. Valid values:
+        :param _builtins.str charge_type: (String) Billing method. Value options: `Postpaid` for Pay-As-You-Go and `Prepaid` for subscription.
+        :param _builtins.str client_ca_cert: (String, Available in 1.124.1+) The public key of the CA that issues client certificates. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
+        :param _builtins.str client_ca_cert_expire_time: (String, Available in 1.124.1+) The content of the server certificate. This parameter is supported only when the instance runs PostgreSQL with cloud disks. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC. This parameter is not supported now.
+        :param _builtins.str client_cert_revocation_list: (String, Available in 1.124.1+) The certificate revocation list (CRL) that contains revoked client certificates. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
+        :param _builtins.str connection_mode: `Standard` for standard access mode and `Safe` for high security access mode. Valid values: `Standard`, `Safe`.
+        :param _builtins.str connection_string: (String, Available in 1.70.3+) RDS database connection string.
+        :param _builtins.str create_time: (String) Creation time of the instance.
+        :param _builtins.str creator: (String, Available in 1.124.3+) The creator of the encryption key.
+        :param _builtins.str db_instance_storage_type: (String, Available in 1.70.3+) The storage type of the instance.
+        :param _builtins.str db_instance_type: (String, Available in 1.197.0+) The type of instance.
+        :param _builtins.str db_type: `Primary` for primary instance, `Readonly` for read-only instance, `Guard` for disaster recovery instance, and `Temp` for temporary instance. Valid values: `Primary`, `Readonly`, `Guard`, `Temp`.
+        :param _builtins.str delete_date: (String, Available in 1.124.3+) The estimated time when the encryption key will be deleted. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        :param _builtins.bool deletion_protection: (Bool, Available in 1.167.0+) Indicates whether the release protection feature is enabled for the instance. Valid values:
                * **true**: The release protection feature is enabled.
                * **false**: The release protection feature is disabled.
-        :param _builtins.str description: (Available in 1.124.3+) The description of the encryption key.
-        :param _builtins.str encryption_key: (Available in 1.124.3+) The ID of the encryption key.
-        :param _builtins.str encryption_key_status: (Available in 1.124.3+) The status of the encryption key. Valid values:
+        :param _builtins.str description: (String, Available in 1.124.3+) The description of the encryption key.
+        :param _builtins.str encryption_key: (String, Available in 1.124.3+) The ID of the encryption key.
+        :param _builtins.str encryption_key_status: (String, Available in 1.124.3+) The status of the encryption key. Valid values:
                - Enabled
                - Disabled
         :param _builtins.str engine: Database type. Options are `MySQL`, `SQLServer`, `PostgreSQL`, `MariaDB`. If no value is specified, all types are returned.
-        :param _builtins.str engine_version: Database version.
-        :param _builtins.str expire_time: Expiration time. Pay-As-You-Go instances never expire.
-        :param _builtins.str guard_instance_id: If a disaster recovery instance is attached to the current instance, the ID of the disaster recovery instance applies.
-        :param _builtins.str ha_mode: (Available since v1.209.1) The high availability mode of the instance.
+        :param _builtins.str engine_version: (String) Database version.
+        :param _builtins.str expire_time: (String) Expiration time. Pay-As-You-Go instances never expire.
+        :param _builtins.str guard_instance_id: (String) If a disaster recovery instance is attached to the current instance, the ID of the disaster recovery instance applies.
+        :param _builtins.str ha_mode: (String, Available since v1.209.1) The high availability mode of the instance.
         :param Sequence['GetInstancesInstanceHostInstanceInfoArgs'] host_instance_infos: (Available since v1.209.1) An array that consists of the information of the primary and secondary instances.
-        :param _builtins.str id: The ID of the RDS instance.
-        :param _builtins.int instance_storage: (Available in 1.70.3+) User-defined DB instance storage space.
-        :param _builtins.str instance_type: Sizing of the RDS instance.
-        :param _builtins.str key_usage: (Available in 1.124.3+) The purpose of the encryption key.
-        :param _builtins.str last_modify_status: (Available in 1.124.1+) The status of the SSL link. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. Valid values:
+        :param _builtins.str id: (String) The ID of the RDS instance.
+        :param _builtins.int instance_storage: (Int, Available in 1.70.3+) User-defined DB instance storage space.
+        :param _builtins.str instance_type: (String) Sizing of the RDS instance.
+        :param _builtins.str key_usage: (String, Available in 1.124.3+) The purpose of the encryption key.
+        :param _builtins.str last_modify_status: (String, Available in 1.124.1+) The status of the SSL link. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. Valid values:
                - success
                - setting
                - failed
-        :param _builtins.str master_instance_id: ID of the primary instance. If this parameter is not returned, the current instance is a primary instance.
-        :param _builtins.str master_zone: (Available in 1.101.0+) The master zone of the instance.
-        :param _builtins.str material_expire_time: (Available in 1.124.3+) The time when the encryption key expires. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
-        :param _builtins.str modify_status_reason: (Available in 1.124.1+) The reason why the SSL link stays in the current state. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
-        :param _builtins.str name: The name of the RDS instance.
-        :param _builtins.str net_type: `Internet` for public network or `Intranet` for private network.
-        :param _builtins.str origin: (Available in 1.124.3+) The source of the encryption key.
+        :param _builtins.str master_instance_id: (String) ID of the primary instance. If this parameter is not returned, the current instance is a primary instance.
+        :param _builtins.str master_zone: (String, Available in 1.101.0+) The master zone of the instance.
+        :param _builtins.str material_expire_time: (String, Available in 1.124.3+) The time when the encryption key expires. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        :param _builtins.str modify_status_reason: (String, Available in 1.124.1+) The reason why the SSL link stays in the current state. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
+        :param _builtins.str name: (String) The name of the RDS instance.
+        :param _builtins.str net_type: (String) `Internet` for public network or `Intranet` for private network.
+        :param _builtins.str origin: (String, Available in 1.124.3+) The source of the encryption key.
         :param Sequence['GetInstancesInstanceParameterArgs'] parameters: (Available in 1.135.0+) Parameter list.
-        :param _builtins.str port: (Available in 1.70.3+) RDS database connection port.
-        :param Sequence[_builtins.str] readonly_instance_ids: A list of IDs of read-only instances attached to the primary instance.
-        :param _builtins.str region_id: The region ID of the instance.
-        :param _builtins.str replication_acl: (Available in 1.124.1+) The method that is used to verify the replication permission. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. Valid values:
+        :param _builtins.str port: (String, Available in 1.70.3+) RDS database connection port.
+        :param Sequence[_builtins.str] readonly_instance_ids: (List) A list of IDs of read-only instances attached to the primary instance.
+        :param _builtins.str region_id: (String) The region ID of the instance.
+        :param _builtins.str replication_acl: (String, Available in 1.124.1+) The method that is used to verify the replication permission. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. Valid values:
                - cert
                - perfer
                - verify-ca
                - verify-full (supported only when the instance runs PostgreSQL 12 or later)
-        :param _builtins.str require_update: (Available in 1.124.1+) Indicates whether the server certificate needs to be updated.
+        :param _builtins.str require_update: (String, Available in 1.124.1+) Indicates whether the server certificate needs to be updated.
                - Valid values for ApsaraDB RDS for MySQL and ApsaraDB RDS for SQL Server:
                - No
                - Yes
                - Valid values for ApsaraDB RDS for PostgreSQL:
                - 0: no
                - 1: yes
-        :param _builtins.str require_update_item: (Available in 1.124.1+) The server certificate that needs to be updated. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
-        :param _builtins.str require_update_reason: (Available in 1.124.1+) The reason why the server certificate needs to be updated. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
-        :param _builtins.str server_ca_url: (Available in 1.124.1+) The URL of the CA that issues the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
-        :param _builtins.str server_cert: (Available in 1.124.1+) The content of the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
-        :param _builtins.str server_key: (Available in 1.124.1+) The private key of the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
-        :param _builtins.str ssl_create_time: (Available in 1.124.1+) The time when the server certificate was created. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. In addition, this parameter is valid only when the CAType parameter is set to aliyun.
-        :param _builtins.str ssl_enabled: (Available in 1.124.1+) Indicates whether SSL encryption is enabled. Valid values:
+        :param _builtins.str require_update_item: (String, Available in 1.124.1+) The server certificate that needs to be updated. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
+        :param _builtins.str require_update_reason: (String, Available in 1.124.1+) The reason why the server certificate needs to be updated. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
+        :param _builtins.str server_ca_url: (String, Available in 1.124.1+) The URL of the CA that issues the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
+        :param _builtins.str server_cert: (String, Available in 1.124.1+) The content of the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
+        :param _builtins.str server_key: (String, Available in 1.124.1+) The private key of the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
+        :param _builtins.str ssl_create_time: (String, Available in 1.124.1+) The time when the server certificate was created. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. In addition, this parameter is valid only when the CAType parameter is set to aliyun.
+        :param _builtins.str ssl_enabled: (String, Available in 1.124.1+) Indicates whether SSL encryption is enabled. Valid values:
                - on: enabled
                - off: disabled
-        :param _builtins.str ssl_expire_time: (Available in 1.124.1+) The time when the server certificate expires. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        :param _builtins.str ssl_expire_time: (String, Available in 1.124.1+) The time when the server certificate expires. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         :param _builtins.str status: Status of the instance.
-        :param _builtins.str sync_mode: (Available since v1.209.1) The data replication mode of the instance.
-        :param _builtins.str temp_instance_id: If a temporary instance is attached to the current instance, the ID of the temporary instance applies.
+        :param _builtins.str sync_mode: (String, Available since v1.209.1) The data replication mode of the instance.
+        :param _builtins.str temp_instance_id: (String) If a temporary instance is attached to the current instance, the ID of the temporary instance applies.
         :param _builtins.str vpc_id: Used to retrieve instances belong to specified VPC.
         :param _builtins.str vswitch_id: Used to retrieve instances belong to specified `vswitch` resources.
-        :param _builtins.str zone_id_slave_a: (Available in 1.101.0+) The region ID of the secondary instance if you create a secondary instance. If you set this parameter to the same value as the ZoneId parameter, the instance is deployed in a single zone. Otherwise, the instance is deployed in multiple zones.
-        :param _builtins.str zone_id_slave_b: (Available in 1.101.0+) The region ID of the log instance if you create a log instance. If you set this parameter to the same value as the ZoneId parameter, the instance is deployed in a single zone. Otherwise, the instance is deployed in multiple zones.
+        :param _builtins.str zone_id_slave_a: (String, Available in 1.101.0+) The region ID of the secondary instance if you create a secondary instance. If you set this parameter to the same value as the ZoneId parameter, the instance is deployed in a single zone. Otherwise, the instance is deployed in multiple zones.
+        :param _builtins.str zone_id_slave_b: (String, Available in 1.101.0+) The region ID of the log instance if you create a log instance. If you set this parameter to the same value as the ZoneId parameter, the instance is deployed in a single zone. Otherwise, the instance is deployed in multiple zones.
         """
         pulumi.set(__self__, "acl", acl)
         pulumi.set(__self__, "availability_zone", availability_zone)
@@ -2275,7 +2709,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def acl(self) -> _builtins.str:
         """
-        (Available in 1.124.1+) The method that is used to verify the identities of clients. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. Valid values:
+        (String, Available in 1.124.1+) The method that is used to verify the identities of clients. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. Valid values:
         - cert
         - perfer
         - verify-ca
@@ -2287,7 +2721,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="availabilityZone")
     def availability_zone(self) -> _builtins.str:
         """
-        Availability zone.
+        (String) Availability zone.
         """
         return pulumi.get(self, "availability_zone")
 
@@ -2295,7 +2729,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="caType")
     def ca_type(self) -> _builtins.str:
         """
-        (Available in 1.124.1+) The type of the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. Valid values:
+        (String, Available in 1.124.1+) The type of the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. Valid values:
         - aliyun: a cloud certificate
         - custom: a custom certificate
         """
@@ -2305,7 +2739,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="chargeType")
     def charge_type(self) -> _builtins.str:
         """
-        Billing method. Value options: `Postpaid` for Pay-As-You-Go and `Prepaid` for subscription.
+        (String) Billing method. Value options: `Postpaid` for Pay-As-You-Go and `Prepaid` for subscription.
         """
         return pulumi.get(self, "charge_type")
 
@@ -2313,7 +2747,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="clientCaCert")
     def client_ca_cert(self) -> _builtins.str:
         """
-        (Available in 1.124.1+) The public key of the CA that issues client certificates. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
+        (String, Available in 1.124.1+) The public key of the CA that issues client certificates. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
         """
         return pulumi.get(self, "client_ca_cert")
 
@@ -2321,7 +2755,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="clientCaCertExpireTime")
     def client_ca_cert_expire_time(self) -> _builtins.str:
         """
-        (Available in 1.124.1+) The content of the server certificate. This parameter is supported only when the instance runs PostgreSQL with cloud disks. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC. This parameter is not supported now.
+        (String, Available in 1.124.1+) The content of the server certificate. This parameter is supported only when the instance runs PostgreSQL with cloud disks. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC. This parameter is not supported now.
         """
         return pulumi.get(self, "client_ca_cert_expire_time")
 
@@ -2329,7 +2763,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="clientCertRevocationList")
     def client_cert_revocation_list(self) -> _builtins.str:
         """
-        (Available in 1.124.1+) The certificate revocation list (CRL) that contains revoked client certificates. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
+        (String, Available in 1.124.1+) The certificate revocation list (CRL) that contains revoked client certificates. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
         """
         return pulumi.get(self, "client_cert_revocation_list")
 
@@ -2337,7 +2771,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="connectionMode")
     def connection_mode(self) -> _builtins.str:
         """
-        `Standard` for standard access mode and `Safe` for high security access mode.
+        `Standard` for standard access mode and `Safe` for high security access mode. Valid values: `Standard`, `Safe`.
         """
         return pulumi.get(self, "connection_mode")
 
@@ -2345,7 +2779,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="connectionString")
     def connection_string(self) -> _builtins.str:
         """
-        (Available in 1.70.3+) RDS database connection string.
+        (String, Available in 1.70.3+) RDS database connection string.
         """
         return pulumi.get(self, "connection_string")
 
@@ -2353,7 +2787,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        Creation time of the instance.
+        (String) Creation time of the instance.
         """
         return pulumi.get(self, "create_time")
 
@@ -2361,7 +2795,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def creator(self) -> _builtins.str:
         """
-        (Available in 1.124.3+) The creator of the encryption key.
+        (String, Available in 1.124.3+) The creator of the encryption key.
         """
         return pulumi.get(self, "creator")
 
@@ -2369,7 +2803,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="dbInstanceStorageType")
     def db_instance_storage_type(self) -> _builtins.str:
         """
-        (Available in 1.70.3+) The storage type of the instance.
+        (String, Available in 1.70.3+) The storage type of the instance.
         """
         return pulumi.get(self, "db_instance_storage_type")
 
@@ -2377,7 +2811,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="dbInstanceType")
     def db_instance_type(self) -> _builtins.str:
         """
-        (Available in 1.197.0+) The type of instance.
+        (String, Available in 1.197.0+) The type of instance.
         """
         return pulumi.get(self, "db_instance_type")
 
@@ -2385,7 +2819,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="dbType")
     def db_type(self) -> _builtins.str:
         """
-        `Primary` for primary instance, `Readonly` for read-only instance, `Guard` for disaster recovery instance, and `Temp` for temporary instance.
+        `Primary` for primary instance, `Readonly` for read-only instance, `Guard` for disaster recovery instance, and `Temp` for temporary instance. Valid values: `Primary`, `Readonly`, `Guard`, `Temp`.
         """
         return pulumi.get(self, "db_type")
 
@@ -2393,7 +2827,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="deleteDate")
     def delete_date(self) -> _builtins.str:
         """
-        (Available in 1.124.3+) The estimated time when the encryption key will be deleted. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        (String, Available in 1.124.3+) The estimated time when the encryption key will be deleted. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         """
         return pulumi.get(self, "delete_date")
 
@@ -2401,7 +2835,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="deletionProtection")
     def deletion_protection(self) -> _builtins.bool:
         """
-        (Available in 1.167.0+) Indicates whether the release protection feature is enabled for the instance. Valid values:
+        (Bool, Available in 1.167.0+) Indicates whether the release protection feature is enabled for the instance. Valid values:
         * **true**: The release protection feature is enabled.
         * **false**: The release protection feature is disabled.
         """
@@ -2411,7 +2845,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        (Available in 1.124.3+) The description of the encryption key.
+        (String, Available in 1.124.3+) The description of the encryption key.
         """
         return pulumi.get(self, "description")
 
@@ -2419,7 +2853,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="encryptionKey")
     def encryption_key(self) -> _builtins.str:
         """
-        (Available in 1.124.3+) The ID of the encryption key.
+        (String, Available in 1.124.3+) The ID of the encryption key.
         """
         return pulumi.get(self, "encryption_key")
 
@@ -2427,7 +2861,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="encryptionKeyStatus")
     def encryption_key_status(self) -> _builtins.str:
         """
-        (Available in 1.124.3+) The status of the encryption key. Valid values:
+        (String, Available in 1.124.3+) The status of the encryption key. Valid values:
         - Enabled
         - Disabled
         """
@@ -2445,7 +2879,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="engineVersion")
     def engine_version(self) -> _builtins.str:
         """
-        Database version.
+        (String) Database version.
         """
         return pulumi.get(self, "engine_version")
 
@@ -2453,7 +2887,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="expireTime")
     def expire_time(self) -> _builtins.str:
         """
-        Expiration time. Pay-As-You-Go instances never expire.
+        (String) Expiration time. Pay-As-You-Go instances never expire.
         """
         return pulumi.get(self, "expire_time")
 
@@ -2461,7 +2895,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="guardInstanceId")
     def guard_instance_id(self) -> _builtins.str:
         """
-        If a disaster recovery instance is attached to the current instance, the ID of the disaster recovery instance applies.
+        (String) If a disaster recovery instance is attached to the current instance, the ID of the disaster recovery instance applies.
         """
         return pulumi.get(self, "guard_instance_id")
 
@@ -2469,7 +2903,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="haMode")
     def ha_mode(self) -> _builtins.str:
         """
-        (Available since v1.209.1) The high availability mode of the instance.
+        (String, Available since v1.209.1) The high availability mode of the instance.
         """
         return pulumi.get(self, "ha_mode")
 
@@ -2485,7 +2919,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the RDS instance.
+        (String) The ID of the RDS instance.
         """
         return pulumi.get(self, "id")
 
@@ -2493,7 +2927,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="instanceStorage")
     def instance_storage(self) -> _builtins.int:
         """
-        (Available in 1.70.3+) User-defined DB instance storage space.
+        (Int, Available in 1.70.3+) User-defined DB instance storage space.
         """
         return pulumi.get(self, "instance_storage")
 
@@ -2501,7 +2935,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> _builtins.str:
         """
-        Sizing of the RDS instance.
+        (String) Sizing of the RDS instance.
         """
         return pulumi.get(self, "instance_type")
 
@@ -2509,7 +2943,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="keyUsage")
     def key_usage(self) -> _builtins.str:
         """
-        (Available in 1.124.3+) The purpose of the encryption key.
+        (String, Available in 1.124.3+) The purpose of the encryption key.
         """
         return pulumi.get(self, "key_usage")
 
@@ -2517,7 +2951,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="lastModifyStatus")
     def last_modify_status(self) -> _builtins.str:
         """
-        (Available in 1.124.1+) The status of the SSL link. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. Valid values:
+        (String, Available in 1.124.1+) The status of the SSL link. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. Valid values:
         - success
         - setting
         - failed
@@ -2528,7 +2962,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="masterInstanceId")
     def master_instance_id(self) -> _builtins.str:
         """
-        ID of the primary instance. If this parameter is not returned, the current instance is a primary instance.
+        (String) ID of the primary instance. If this parameter is not returned, the current instance is a primary instance.
         """
         return pulumi.get(self, "master_instance_id")
 
@@ -2536,7 +2970,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="masterZone")
     def master_zone(self) -> _builtins.str:
         """
-        (Available in 1.101.0+) The master zone of the instance.
+        (String, Available in 1.101.0+) The master zone of the instance.
         """
         return pulumi.get(self, "master_zone")
 
@@ -2544,7 +2978,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="materialExpireTime")
     def material_expire_time(self) -> _builtins.str:
         """
-        (Available in 1.124.3+) The time when the encryption key expires. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        (String, Available in 1.124.3+) The time when the encryption key expires. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         """
         return pulumi.get(self, "material_expire_time")
 
@@ -2552,7 +2986,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="modifyStatusReason")
     def modify_status_reason(self) -> _builtins.str:
         """
-        (Available in 1.124.1+) The reason why the SSL link stays in the current state. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
+        (String, Available in 1.124.1+) The reason why the SSL link stays in the current state. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
         """
         return pulumi.get(self, "modify_status_reason")
 
@@ -2560,7 +2994,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The name of the RDS instance.
+        (String) The name of the RDS instance.
         """
         return pulumi.get(self, "name")
 
@@ -2568,7 +3002,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="netType")
     def net_type(self) -> _builtins.str:
         """
-        `Internet` for public network or `Intranet` for private network.
+        (String) `Internet` for public network or `Intranet` for private network.
         """
         return pulumi.get(self, "net_type")
 
@@ -2576,7 +3010,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def origin(self) -> _builtins.str:
         """
-        (Available in 1.124.3+) The source of the encryption key.
+        (String, Available in 1.124.3+) The source of the encryption key.
         """
         return pulumi.get(self, "origin")
 
@@ -2592,7 +3026,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def port(self) -> _builtins.str:
         """
-        (Available in 1.70.3+) RDS database connection port.
+        (String, Available in 1.70.3+) RDS database connection port.
         """
         return pulumi.get(self, "port")
 
@@ -2600,7 +3034,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="readonlyInstanceIds")
     def readonly_instance_ids(self) -> Sequence[_builtins.str]:
         """
-        A list of IDs of read-only instances attached to the primary instance.
+        (List) A list of IDs of read-only instances attached to the primary instance.
         """
         return pulumi.get(self, "readonly_instance_ids")
 
@@ -2608,7 +3042,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
         """
-        The region ID of the instance.
+        (String) The region ID of the instance.
         """
         return pulumi.get(self, "region_id")
 
@@ -2616,7 +3050,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="replicationAcl")
     def replication_acl(self) -> _builtins.str:
         """
-        (Available in 1.124.1+) The method that is used to verify the replication permission. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. Valid values:
+        (String, Available in 1.124.1+) The method that is used to verify the replication permission. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. Valid values:
         - cert
         - perfer
         - verify-ca
@@ -2628,7 +3062,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="requireUpdate")
     def require_update(self) -> _builtins.str:
         """
-        (Available in 1.124.1+) Indicates whether the server certificate needs to be updated.
+        (String, Available in 1.124.1+) Indicates whether the server certificate needs to be updated.
         - Valid values for ApsaraDB RDS for MySQL and ApsaraDB RDS for SQL Server:
         - No
         - Yes
@@ -2642,7 +3076,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="requireUpdateItem")
     def require_update_item(self) -> _builtins.str:
         """
-        (Available in 1.124.1+) The server certificate that needs to be updated. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
+        (String, Available in 1.124.1+) The server certificate that needs to be updated. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
         """
         return pulumi.get(self, "require_update_item")
 
@@ -2650,7 +3084,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="requireUpdateReason")
     def require_update_reason(self) -> _builtins.str:
         """
-        (Available in 1.124.1+) The reason why the server certificate needs to be updated. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
+        (String, Available in 1.124.1+) The reason why the server certificate needs to be updated. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
         """
         return pulumi.get(self, "require_update_reason")
 
@@ -2658,7 +3092,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="serverCaUrl")
     def server_ca_url(self) -> _builtins.str:
         """
-        (Available in 1.124.1+) The URL of the CA that issues the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
+        (String, Available in 1.124.1+) The URL of the CA that issues the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
         """
         return pulumi.get(self, "server_ca_url")
 
@@ -2666,7 +3100,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="serverCert")
     def server_cert(self) -> _builtins.str:
         """
-        (Available in 1.124.1+) The content of the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
+        (String, Available in 1.124.1+) The content of the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
         """
         return pulumi.get(self, "server_cert")
 
@@ -2674,7 +3108,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="serverKey")
     def server_key(self) -> _builtins.str:
         """
-        (Available in 1.124.1+) The private key of the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
+        (String, Available in 1.124.1+) The private key of the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
         """
         return pulumi.get(self, "server_key")
 
@@ -2682,7 +3116,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="sslCreateTime")
     def ssl_create_time(self) -> _builtins.str:
         """
-        (Available in 1.124.1+) The time when the server certificate was created. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. In addition, this parameter is valid only when the CAType parameter is set to aliyun.
+        (String, Available in 1.124.1+) The time when the server certificate was created. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. In addition, this parameter is valid only when the CAType parameter is set to aliyun.
         """
         return pulumi.get(self, "ssl_create_time")
 
@@ -2690,7 +3124,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="sslEnabled")
     def ssl_enabled(self) -> _builtins.str:
         """
-        (Available in 1.124.1+) Indicates whether SSL encryption is enabled. Valid values:
+        (String, Available in 1.124.1+) Indicates whether SSL encryption is enabled. Valid values:
         - on: enabled
         - off: disabled
         """
@@ -2700,7 +3134,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="sslExpireTime")
     def ssl_expire_time(self) -> _builtins.str:
         """
-        (Available in 1.124.1+) The time when the server certificate expires. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        (String, Available in 1.124.1+) The time when the server certificate expires. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         """
         return pulumi.get(self, "ssl_expire_time")
 
@@ -2716,7 +3150,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="syncMode")
     def sync_mode(self) -> _builtins.str:
         """
-        (Available since v1.209.1) The data replication mode of the instance.
+        (String, Available since v1.209.1) The data replication mode of the instance.
         """
         return pulumi.get(self, "sync_mode")
 
@@ -2724,7 +3158,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="tempInstanceId")
     def temp_instance_id(self) -> _builtins.str:
         """
-        If a temporary instance is attached to the current instance, the ID of the temporary instance applies.
+        (String) If a temporary instance is attached to the current instance, the ID of the temporary instance applies.
         """
         return pulumi.get(self, "temp_instance_id")
 
@@ -2748,7 +3182,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="zoneIdSlaveA")
     def zone_id_slave_a(self) -> _builtins.str:
         """
-        (Available in 1.101.0+) The region ID of the secondary instance if you create a secondary instance. If you set this parameter to the same value as the ZoneId parameter, the instance is deployed in a single zone. Otherwise, the instance is deployed in multiple zones.
+        (String, Available in 1.101.0+) The region ID of the secondary instance if you create a secondary instance. If you set this parameter to the same value as the ZoneId parameter, the instance is deployed in a single zone. Otherwise, the instance is deployed in multiple zones.
         """
         return pulumi.get(self, "zone_id_slave_a")
 
@@ -2756,7 +3190,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="zoneIdSlaveB")
     def zone_id_slave_b(self) -> _builtins.str:
         """
-        (Available in 1.101.0+) The region ID of the log instance if you create a log instance. If you set this parameter to the same value as the ZoneId parameter, the instance is deployed in a single zone. Otherwise, the instance is deployed in multiple zones.
+        (String, Available in 1.101.0+) The region ID of the log instance if you create a log instance. If you set this parameter to the same value as the ZoneId parameter, the instance is deployed in a single zone. Otherwise, the instance is deployed in multiple zones.
         """
         return pulumi.get(self, "zone_id_slave_b")
 
@@ -2772,13 +3206,13 @@ class GetInstancesInstanceHostInstanceInfoResult(dict):
                  sync_status: _builtins.str,
                  zone_id: _builtins.str):
         """
-        :param _builtins.str data_sync_time: The time when the secondary instance completed the synchronization of data from the primary instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
-        :param _builtins.str log_sync_time: The time when the secondary instance received logs from the primary instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
-        :param _builtins.str node_id: The ID of the instance.
-        :param _builtins.str node_type: The type of the node.
-        :param _builtins.str region_id: The region ID of the instance.
-        :param _builtins.str sync_status: The synchronization status.
-        :param _builtins.str zone_id: The ID of the zone.
+        :param _builtins.str data_sync_time: (String) The time when the secondary instance completed the synchronization of data from the primary instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        :param _builtins.str log_sync_time: (String) The time when the secondary instance received logs from the primary instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        :param _builtins.str node_id: (String) The ID of the instance.
+        :param _builtins.str node_type: (String) The type of the node.
+        :param _builtins.str region_id: (String) The region ID of the instance.
+        :param _builtins.str sync_status: (String) The synchronization status.
+        :param _builtins.str zone_id: (String) The ID of the zone.
         """
         pulumi.set(__self__, "data_sync_time", data_sync_time)
         pulumi.set(__self__, "log_sync_time", log_sync_time)
@@ -2792,7 +3226,7 @@ class GetInstancesInstanceHostInstanceInfoResult(dict):
     @pulumi.getter(name="dataSyncTime")
     def data_sync_time(self) -> _builtins.str:
         """
-        The time when the secondary instance completed the synchronization of data from the primary instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        (String) The time when the secondary instance completed the synchronization of data from the primary instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         """
         return pulumi.get(self, "data_sync_time")
 
@@ -2800,7 +3234,7 @@ class GetInstancesInstanceHostInstanceInfoResult(dict):
     @pulumi.getter(name="logSyncTime")
     def log_sync_time(self) -> _builtins.str:
         """
-        The time when the secondary instance received logs from the primary instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        (String) The time when the secondary instance received logs from the primary instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         """
         return pulumi.get(self, "log_sync_time")
 
@@ -2808,7 +3242,7 @@ class GetInstancesInstanceHostInstanceInfoResult(dict):
     @pulumi.getter(name="nodeId")
     def node_id(self) -> _builtins.str:
         """
-        The ID of the instance.
+        (String) The ID of the instance.
         """
         return pulumi.get(self, "node_id")
 
@@ -2816,7 +3250,7 @@ class GetInstancesInstanceHostInstanceInfoResult(dict):
     @pulumi.getter(name="nodeType")
     def node_type(self) -> _builtins.str:
         """
-        The type of the node.
+        (String) The type of the node.
         """
         return pulumi.get(self, "node_type")
 
@@ -2824,7 +3258,7 @@ class GetInstancesInstanceHostInstanceInfoResult(dict):
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
         """
-        The region ID of the instance.
+        (String) The region ID of the instance.
         """
         return pulumi.get(self, "region_id")
 
@@ -2832,7 +3266,7 @@ class GetInstancesInstanceHostInstanceInfoResult(dict):
     @pulumi.getter(name="syncStatus")
     def sync_status(self) -> _builtins.str:
         """
-        The synchronization status.
+        (String) The synchronization status.
         """
         return pulumi.get(self, "sync_status")
 
@@ -2840,7 +3274,7 @@ class GetInstancesInstanceHostInstanceInfoResult(dict):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> _builtins.str:
         """
-        The ID of the zone.
+        (String) The ID of the zone.
         """
         return pulumi.get(self, "zone_id")
 
@@ -2855,12 +3289,12 @@ class GetInstancesInstanceParameterResult(dict):
                  parameter_name: _builtins.str,
                  parameter_value: _builtins.str):
         """
-        :param _builtins.str checking_code: The value range of the parameter.
-        :param _builtins.str force_modify: Indicates whether the parameter can be modified. Valid values: true | false
-        :param _builtins.str force_restart: Indicates whether the modified parameter takes effect only after a database restart. Valid values: true | false
-        :param _builtins.str parameter_description: The description of the parameter.
-        :param _builtins.str parameter_name: The name of the parameter.
-        :param _builtins.str parameter_value: The default value of the parameter.
+        :param _builtins.str checking_code: (String) The value range of the parameter.
+        :param _builtins.str force_modify: (String) Indicates whether the parameter can be modified. Valid values: `true` | false
+        :param _builtins.str force_restart: (String) Indicates whether the modified parameter takes effect only after a database restart. Valid values: `true` | false
+        :param _builtins.str parameter_description: (String) The description of the parameter.
+        :param _builtins.str parameter_name: (String) The name of the parameter.
+        :param _builtins.str parameter_value: (String) The default value of the parameter.
         """
         pulumi.set(__self__, "checking_code", checking_code)
         pulumi.set(__self__, "force_modify", force_modify)
@@ -2873,7 +3307,7 @@ class GetInstancesInstanceParameterResult(dict):
     @pulumi.getter(name="checkingCode")
     def checking_code(self) -> _builtins.str:
         """
-        The value range of the parameter.
+        (String) The value range of the parameter.
         """
         return pulumi.get(self, "checking_code")
 
@@ -2881,7 +3315,7 @@ class GetInstancesInstanceParameterResult(dict):
     @pulumi.getter(name="forceModify")
     def force_modify(self) -> _builtins.str:
         """
-        Indicates whether the parameter can be modified. Valid values: true | false
+        (String) Indicates whether the parameter can be modified. Valid values: `true` | false
         """
         return pulumi.get(self, "force_modify")
 
@@ -2889,7 +3323,7 @@ class GetInstancesInstanceParameterResult(dict):
     @pulumi.getter(name="forceRestart")
     def force_restart(self) -> _builtins.str:
         """
-        Indicates whether the modified parameter takes effect only after a database restart. Valid values: true | false
+        (String) Indicates whether the modified parameter takes effect only after a database restart. Valid values: `true` | false
         """
         return pulumi.get(self, "force_restart")
 
@@ -2897,7 +3331,7 @@ class GetInstancesInstanceParameterResult(dict):
     @pulumi.getter(name="parameterDescription")
     def parameter_description(self) -> _builtins.str:
         """
-        The description of the parameter.
+        (String) The description of the parameter.
         """
         return pulumi.get(self, "parameter_description")
 
@@ -2905,7 +3339,7 @@ class GetInstancesInstanceParameterResult(dict):
     @pulumi.getter(name="parameterName")
     def parameter_name(self) -> _builtins.str:
         """
-        The name of the parameter.
+        (String) The name of the parameter.
         """
         return pulumi.get(self, "parameter_name")
 
@@ -2913,7 +3347,7 @@ class GetInstancesInstanceParameterResult(dict):
     @pulumi.getter(name="parameterValue")
     def parameter_value(self) -> _builtins.str:
         """
-        The default value of the parameter.
+        (String) The default value of the parameter.
         """
         return pulumi.get(self, "parameter_value")
 
@@ -2927,11 +3361,11 @@ class GetModifyParameterLogsLogResult(dict):
                  parameter_name: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str modify_time: The time when the parameter was reconfigured. This value is a UNIX timestamp. Unit: milliseconds.
-        :param _builtins.str new_parameter_value: The new value of the parameter.
-        :param _builtins.str old_parameter_value: The original value of the parameter.
-        :param _builtins.str parameter_name: The name of the parameter.
-        :param _builtins.str status: The status of the new value specified for the parameter. Valid values:
+        :param _builtins.str modify_time: (String) The time when the parameter was reconfigured. This value is a UNIX timestamp. Unit: milliseconds.
+        :param _builtins.str new_parameter_value: (String) The new value of the parameter.
+        :param _builtins.str old_parameter_value: (String) The original value of the parameter.
+        :param _builtins.str parameter_name: (String) The name of the parameter.
+        :param _builtins.str status: (String) The status of the new value specified for the parameter. Valid values:
                * **Applied**: The new value has taken effect.
                * **Syncing**: The new value is being applied and has not taken effect.
         """
@@ -2945,7 +3379,7 @@ class GetModifyParameterLogsLogResult(dict):
     @pulumi.getter(name="modifyTime")
     def modify_time(self) -> _builtins.str:
         """
-        The time when the parameter was reconfigured. This value is a UNIX timestamp. Unit: milliseconds.
+        (String) The time when the parameter was reconfigured. This value is a UNIX timestamp. Unit: milliseconds.
         """
         return pulumi.get(self, "modify_time")
 
@@ -2953,7 +3387,7 @@ class GetModifyParameterLogsLogResult(dict):
     @pulumi.getter(name="newParameterValue")
     def new_parameter_value(self) -> _builtins.str:
         """
-        The new value of the parameter.
+        (String) The new value of the parameter.
         """
         return pulumi.get(self, "new_parameter_value")
 
@@ -2961,7 +3395,7 @@ class GetModifyParameterLogsLogResult(dict):
     @pulumi.getter(name="oldParameterValue")
     def old_parameter_value(self) -> _builtins.str:
         """
-        The original value of the parameter.
+        (String) The original value of the parameter.
         """
         return pulumi.get(self, "old_parameter_value")
 
@@ -2969,7 +3403,7 @@ class GetModifyParameterLogsLogResult(dict):
     @pulumi.getter(name="parameterName")
     def parameter_name(self) -> _builtins.str:
         """
-        The name of the parameter.
+        (String) The name of the parameter.
         """
         return pulumi.get(self, "parameter_name")
 
@@ -2977,11 +3411,223 @@ class GetModifyParameterLogsLogResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the new value specified for the parameter. Valid values:
+        (String) The status of the new value specified for the parameter. Valid values:
         * **Applied**: The new value has taken effect.
         * **Syncing**: The new value is being applied and has not taken effect.
         """
         return pulumi.get(self, "status")
+
+
+@pulumi.output_type
+class GetPostgresExtensionsInstalledExtensionResult(dict):
+    def __init__(__self__, *,
+                 category: _builtins.str,
+                 comment: _builtins.str,
+                 default_version: _builtins.str,
+                 installed_version: _builtins.str,
+                 name: _builtins.str,
+                 owner: _builtins.str,
+                 priority: _builtins.str,
+                 requires: _builtins.str,
+                 uid: _builtins.str):
+        """
+        :param _builtins.str category: (String) The extension category.
+        :param _builtins.str comment: (String) The extension description.
+        :param _builtins.str default_version: (String) The default extension version.
+        :param _builtins.str installed_version: (String) The currently installed extension version. It is null when the API does not return a value.
+        :param _builtins.str name: (String) The extension name.
+        :param _builtins.str owner: (String) The extension owner. It is null when the API does not return a value.
+        :param _builtins.str priority: (String) The extension display priority returned by RDS.
+        :param _builtins.str requires: (String) The extension dependencies returned by RDS.
+        :param _builtins.str uid: (String) The Alibaba Cloud account ID for an account-specific extension. It is null for other extensions.
+        """
+        pulumi.set(__self__, "category", category)
+        pulumi.set(__self__, "comment", comment)
+        pulumi.set(__self__, "default_version", default_version)
+        pulumi.set(__self__, "installed_version", installed_version)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "owner", owner)
+        pulumi.set(__self__, "priority", priority)
+        pulumi.set(__self__, "requires", requires)
+        pulumi.set(__self__, "uid", uid)
+
+    @_builtins.property
+    @pulumi.getter
+    def category(self) -> _builtins.str:
+        """
+        (String) The extension category.
+        """
+        return pulumi.get(self, "category")
+
+    @_builtins.property
+    @pulumi.getter
+    def comment(self) -> _builtins.str:
+        """
+        (String) The extension description.
+        """
+        return pulumi.get(self, "comment")
+
+    @_builtins.property
+    @pulumi.getter(name="defaultVersion")
+    def default_version(self) -> _builtins.str:
+        """
+        (String) The default extension version.
+        """
+        return pulumi.get(self, "default_version")
+
+    @_builtins.property
+    @pulumi.getter(name="installedVersion")
+    def installed_version(self) -> _builtins.str:
+        """
+        (String) The currently installed extension version. It is null when the API does not return a value.
+        """
+        return pulumi.get(self, "installed_version")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        (String) The extension name.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def owner(self) -> _builtins.str:
+        """
+        (String) The extension owner. It is null when the API does not return a value.
+        """
+        return pulumi.get(self, "owner")
+
+    @_builtins.property
+    @pulumi.getter
+    def priority(self) -> _builtins.str:
+        """
+        (String) The extension display priority returned by RDS.
+        """
+        return pulumi.get(self, "priority")
+
+    @_builtins.property
+    @pulumi.getter
+    def requires(self) -> _builtins.str:
+        """
+        (String) The extension dependencies returned by RDS.
+        """
+        return pulumi.get(self, "requires")
+
+    @_builtins.property
+    @pulumi.getter
+    def uid(self) -> _builtins.str:
+        """
+        (String) The Alibaba Cloud account ID for an account-specific extension. It is null for other extensions.
+        """
+        return pulumi.get(self, "uid")
+
+
+@pulumi.output_type
+class GetPostgresExtensionsUninstalledExtensionResult(dict):
+    def __init__(__self__, *,
+                 category: _builtins.str,
+                 comment: _builtins.str,
+                 default_version: _builtins.str,
+                 installed_version: _builtins.str,
+                 name: _builtins.str,
+                 owner: _builtins.str,
+                 priority: _builtins.str,
+                 requires: _builtins.str,
+                 uid: _builtins.str):
+        """
+        :param _builtins.str category: (String) The extension category.
+        :param _builtins.str comment: (String) The extension description.
+        :param _builtins.str default_version: (String) The default extension version.
+        :param _builtins.str installed_version: (String) The currently installed extension version. It is null when the API does not return a value.
+        :param _builtins.str name: (String) The extension name.
+        :param _builtins.str owner: (String) The extension owner. It is null when the API does not return a value.
+        :param _builtins.str priority: (String) The extension display priority returned by RDS.
+        :param _builtins.str requires: (String) The extension dependencies returned by RDS.
+        :param _builtins.str uid: (String) The Alibaba Cloud account ID for an account-specific extension. It is null for other extensions.
+        """
+        pulumi.set(__self__, "category", category)
+        pulumi.set(__self__, "comment", comment)
+        pulumi.set(__self__, "default_version", default_version)
+        pulumi.set(__self__, "installed_version", installed_version)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "owner", owner)
+        pulumi.set(__self__, "priority", priority)
+        pulumi.set(__self__, "requires", requires)
+        pulumi.set(__self__, "uid", uid)
+
+    @_builtins.property
+    @pulumi.getter
+    def category(self) -> _builtins.str:
+        """
+        (String) The extension category.
+        """
+        return pulumi.get(self, "category")
+
+    @_builtins.property
+    @pulumi.getter
+    def comment(self) -> _builtins.str:
+        """
+        (String) The extension description.
+        """
+        return pulumi.get(self, "comment")
+
+    @_builtins.property
+    @pulumi.getter(name="defaultVersion")
+    def default_version(self) -> _builtins.str:
+        """
+        (String) The default extension version.
+        """
+        return pulumi.get(self, "default_version")
+
+    @_builtins.property
+    @pulumi.getter(name="installedVersion")
+    def installed_version(self) -> _builtins.str:
+        """
+        (String) The currently installed extension version. It is null when the API does not return a value.
+        """
+        return pulumi.get(self, "installed_version")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        (String) The extension name.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def owner(self) -> _builtins.str:
+        """
+        (String) The extension owner. It is null when the API does not return a value.
+        """
+        return pulumi.get(self, "owner")
+
+    @_builtins.property
+    @pulumi.getter
+    def priority(self) -> _builtins.str:
+        """
+        (String) The extension display priority returned by RDS.
+        """
+        return pulumi.get(self, "priority")
+
+    @_builtins.property
+    @pulumi.getter
+    def requires(self) -> _builtins.str:
+        """
+        (String) The extension dependencies returned by RDS.
+        """
+        return pulumi.get(self, "requires")
+
+    @_builtins.property
+    @pulumi.getter
+    def uid(self) -> _builtins.str:
+        """
+        (String) The Alibaba Cloud account ID for an account-specific extension. It is null for other extensions.
+        """
+        return pulumi.get(self, "uid")
 
 
 @pulumi.output_type
@@ -3009,45 +3655,33 @@ class GetRdsBackupsBackupResult(dict):
                  storage_class: _builtins.str,
                  store_status: _builtins.str):
         """
-        :param _builtins.str backup_download_url: The backup download url.
-        :param _builtins.str backup_end_time: BackupEndTime.
-        :param _builtins.str backup_id: BackupId.
-        :param _builtins.str backup_initiator: The initiator of the backup task. Value:
+        :param _builtins.str backup_download_url: (String) The backup download url.
+        :param _builtins.str backup_end_time: (String) BackupEndTime.
+        :param _builtins.str backup_id: (String) BackupId.
+        :param _builtins.str backup_initiator: (String) The initiator of the backup task. Value:
                * **System**: automatically initiated by the System
                * **User**: manually initiated by the User.
-        :param _builtins.str backup_intranet_download_url: The backup intranet download url.
-        :param _builtins.str backup_method: BackupMethod.
-        :param _builtins.str backup_mode: BackupMode.
-        :param _builtins.str backup_size: BackupSize.
-        :param _builtins.str backup_start_time: BackupStartTime.
-        :param _builtins.str backup_status: Backup task status. **NOTE:** This parameter will only be returned when a task is executed. Value:
-               * **NoStart**: Not started
-               * **Checking**: check the backup
-               * **Preparing**: Prepare a backup
-               * **Waiting**: Waiting for backup
-               * **Uploading**: Upload backup
-               * **Finished**: Complete backup
-               * **Failed**: backup Failed
-        :param _builtins.str backup_type: BackupType.
-        :param _builtins.str consistent_time: The consistency point of the backup set. The return value is a timestamp. **NOTE:** only MySQL 5.6 returns this parameter, and other versions return 0.
-        :param _builtins.str copy_only_backup: The backup mode is divided into the normal backup mode (full and incremental recovery is supported) and the replication-only mode (full recovery is supported only). **NOTE:** Only SQL Server returns this parameter. Valid values:
-               * **0**: General Backup Mode
-               * **1**: Copy only mode
+        :param _builtins.str backup_intranet_download_url: (String) The backup intranet download url.
+        :param _builtins.str backup_method: (String) BackupMethod.
+        :param _builtins.str backup_mode: BackupMode. Valid values: `Automated` and `Manual`.
+        :param _builtins.str backup_size: (String) BackupSize.
+        :param _builtins.str backup_start_time: (String) BackupStartTime.
+        :param _builtins.str backup_status: Backup task status. Valid values: `Success` and `Failed`.
+        :param _builtins.str backup_type: (String) BackupType.
+        :param _builtins.str consistent_time: (String) The consistency point of the backup set. The return value is a timestamp.
+        :param _builtins.str copy_only_backup: (String) The backup mode is divided into the normal backup mode (full and incremental recovery is supported) and the replication-only mode (full recovery is supported only).
         :param _builtins.str db_instance_id: The db instance id.
-        :param _builtins.str encryption: The encrypted information of the backup set.
-        :param _builtins.str host_instance_id: HostInstanceID.
-        :param _builtins.str id: The ID of the Backup.
-        :param _builtins.int is_avail: Whether the backup set is available, the value is:
+        :param _builtins.str encryption: (String) The encrypted information of the backup set.
+        :param _builtins.str host_instance_id: (String) HostInstanceID.
+        :param _builtins.str id: (String) The ID of the Backup.
+        :param _builtins.int is_avail: (Int) Whether the backup set is available, the value is:
                * **0**: Not available
                * **1**: Available.
-        :param _builtins.str meta_status: The backup set status of the database table. **NOTE:** an empty string indicates that the backup set for database table recovery is not enabled. Valid values:
-               * **OK**: normal.
-               * **LARGE**: There are too many tables that cannot be used for database and table recovery.
-               * **EMPTY**: The backup set that failed to be backed up.
-        :param _builtins.str storage_class: The storage medium for the backup set. Valid values:
+        :param _builtins.str meta_status: (String) The backup set status of the database table.
+        :param _builtins.str storage_class: (String) The storage medium for the backup set. Valid values:
                * **0**: Regular storage
                * **1**: Archive storage.
-        :param _builtins.str store_status: StoreStatus.
+        :param _builtins.str store_status: (String) StoreStatus.
         """
         pulumi.set(__self__, "backup_download_url", backup_download_url)
         pulumi.set(__self__, "backup_end_time", backup_end_time)
@@ -3075,7 +3709,7 @@ class GetRdsBackupsBackupResult(dict):
     @pulumi.getter(name="backupDownloadUrl")
     def backup_download_url(self) -> _builtins.str:
         """
-        The backup download url.
+        (String) The backup download url.
         """
         return pulumi.get(self, "backup_download_url")
 
@@ -3083,7 +3717,7 @@ class GetRdsBackupsBackupResult(dict):
     @pulumi.getter(name="backupEndTime")
     def backup_end_time(self) -> _builtins.str:
         """
-        BackupEndTime.
+        (String) BackupEndTime.
         """
         return pulumi.get(self, "backup_end_time")
 
@@ -3091,7 +3725,7 @@ class GetRdsBackupsBackupResult(dict):
     @pulumi.getter(name="backupId")
     def backup_id(self) -> _builtins.str:
         """
-        BackupId.
+        (String) BackupId.
         """
         return pulumi.get(self, "backup_id")
 
@@ -3099,7 +3733,7 @@ class GetRdsBackupsBackupResult(dict):
     @pulumi.getter(name="backupInitiator")
     def backup_initiator(self) -> _builtins.str:
         """
-        The initiator of the backup task. Value:
+        (String) The initiator of the backup task. Value:
         * **System**: automatically initiated by the System
         * **User**: manually initiated by the User.
         """
@@ -3109,7 +3743,7 @@ class GetRdsBackupsBackupResult(dict):
     @pulumi.getter(name="backupIntranetDownloadUrl")
     def backup_intranet_download_url(self) -> _builtins.str:
         """
-        The backup intranet download url.
+        (String) The backup intranet download url.
         """
         return pulumi.get(self, "backup_intranet_download_url")
 
@@ -3117,7 +3751,7 @@ class GetRdsBackupsBackupResult(dict):
     @pulumi.getter(name="backupMethod")
     def backup_method(self) -> _builtins.str:
         """
-        BackupMethod.
+        (String) BackupMethod.
         """
         return pulumi.get(self, "backup_method")
 
@@ -3125,7 +3759,7 @@ class GetRdsBackupsBackupResult(dict):
     @pulumi.getter(name="backupMode")
     def backup_mode(self) -> _builtins.str:
         """
-        BackupMode.
+        BackupMode. Valid values: `Automated` and `Manual`.
         """
         return pulumi.get(self, "backup_mode")
 
@@ -3133,7 +3767,7 @@ class GetRdsBackupsBackupResult(dict):
     @pulumi.getter(name="backupSize")
     def backup_size(self) -> _builtins.str:
         """
-        BackupSize.
+        (String) BackupSize.
         """
         return pulumi.get(self, "backup_size")
 
@@ -3141,7 +3775,7 @@ class GetRdsBackupsBackupResult(dict):
     @pulumi.getter(name="backupStartTime")
     def backup_start_time(self) -> _builtins.str:
         """
-        BackupStartTime.
+        (String) BackupStartTime.
         """
         return pulumi.get(self, "backup_start_time")
 
@@ -3149,14 +3783,7 @@ class GetRdsBackupsBackupResult(dict):
     @pulumi.getter(name="backupStatus")
     def backup_status(self) -> _builtins.str:
         """
-        Backup task status. **NOTE:** This parameter will only be returned when a task is executed. Value:
-        * **NoStart**: Not started
-        * **Checking**: check the backup
-        * **Preparing**: Prepare a backup
-        * **Waiting**: Waiting for backup
-        * **Uploading**: Upload backup
-        * **Finished**: Complete backup
-        * **Failed**: backup Failed
+        Backup task status. Valid values: `Success` and `Failed`.
         """
         return pulumi.get(self, "backup_status")
 
@@ -3164,7 +3791,7 @@ class GetRdsBackupsBackupResult(dict):
     @pulumi.getter(name="backupType")
     def backup_type(self) -> _builtins.str:
         """
-        BackupType.
+        (String) BackupType.
         """
         return pulumi.get(self, "backup_type")
 
@@ -3172,7 +3799,7 @@ class GetRdsBackupsBackupResult(dict):
     @pulumi.getter(name="consistentTime")
     def consistent_time(self) -> _builtins.str:
         """
-        The consistency point of the backup set. The return value is a timestamp. **NOTE:** only MySQL 5.6 returns this parameter, and other versions return 0.
+        (String) The consistency point of the backup set. The return value is a timestamp.
         """
         return pulumi.get(self, "consistent_time")
 
@@ -3180,9 +3807,7 @@ class GetRdsBackupsBackupResult(dict):
     @pulumi.getter(name="copyOnlyBackup")
     def copy_only_backup(self) -> _builtins.str:
         """
-        The backup mode is divided into the normal backup mode (full and incremental recovery is supported) and the replication-only mode (full recovery is supported only). **NOTE:** Only SQL Server returns this parameter. Valid values:
-        * **0**: General Backup Mode
-        * **1**: Copy only mode
+        (String) The backup mode is divided into the normal backup mode (full and incremental recovery is supported) and the replication-only mode (full recovery is supported only).
         """
         return pulumi.get(self, "copy_only_backup")
 
@@ -3198,7 +3823,7 @@ class GetRdsBackupsBackupResult(dict):
     @pulumi.getter
     def encryption(self) -> _builtins.str:
         """
-        The encrypted information of the backup set.
+        (String) The encrypted information of the backup set.
         """
         return pulumi.get(self, "encryption")
 
@@ -3206,7 +3831,7 @@ class GetRdsBackupsBackupResult(dict):
     @pulumi.getter(name="hostInstanceId")
     def host_instance_id(self) -> _builtins.str:
         """
-        HostInstanceID.
+        (String) HostInstanceID.
         """
         return pulumi.get(self, "host_instance_id")
 
@@ -3214,7 +3839,7 @@ class GetRdsBackupsBackupResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Backup.
+        (String) The ID of the Backup.
         """
         return pulumi.get(self, "id")
 
@@ -3222,7 +3847,7 @@ class GetRdsBackupsBackupResult(dict):
     @pulumi.getter(name="isAvail")
     def is_avail(self) -> _builtins.int:
         """
-        Whether the backup set is available, the value is:
+        (Int) Whether the backup set is available, the value is:
         * **0**: Not available
         * **1**: Available.
         """
@@ -3232,10 +3857,7 @@ class GetRdsBackupsBackupResult(dict):
     @pulumi.getter(name="metaStatus")
     def meta_status(self) -> _builtins.str:
         """
-        The backup set status of the database table. **NOTE:** an empty string indicates that the backup set for database table recovery is not enabled. Valid values:
-        * **OK**: normal.
-        * **LARGE**: There are too many tables that cannot be used for database and table recovery.
-        * **EMPTY**: The backup set that failed to be backed up.
+        (String) The backup set status of the database table.
         """
         return pulumi.get(self, "meta_status")
 
@@ -3243,7 +3865,7 @@ class GetRdsBackupsBackupResult(dict):
     @pulumi.getter(name="storageClass")
     def storage_class(self) -> _builtins.str:
         """
-        The storage medium for the backup set. Valid values:
+        (String) The storage medium for the backup set. Valid values:
         * **0**: Regular storage
         * **1**: Archive storage.
         """
@@ -3253,7 +3875,7 @@ class GetRdsBackupsBackupResult(dict):
     @pulumi.getter(name="storeStatus")
     def store_status(self) -> _builtins.str:
         """
-        StoreStatus.
+        (String) StoreStatus.
         """
         return pulumi.get(self, "store_status")
 
@@ -3271,6 +3893,21 @@ class GetRdsParameterGroupsGroupResult(dict):
                  parameter_group_id: _builtins.str,
                  parameter_group_name: _builtins.str,
                  parameter_group_type: _builtins.int):
+        """
+        :param _builtins.str engine: (String) The database engine.
+        :param _builtins.str engine_version: (String) The version of the database engine.
+        :param _builtins.int force_restart: (Int) Indicates whether applying the parameter template requires the instance to be restarted. Valid values: `0`: A restart is not required. `1`: A restart is required.
+        :param _builtins.str id: (String) The ID of the Parameter Group.
+        :param _builtins.int param_counts: (Int) The number of parameters in the parameter template.
+        :param Sequence['GetRdsParameterGroupsGroupParamDetailArgs'] param_details: Parameter list.
+        :param _builtins.str parameter_group_desc: (String) The description of the parameter template.
+        :param _builtins.str parameter_group_id: (String) The ParameterGroupId of the Parameter Group.
+        :param _builtins.str parameter_group_name: (String) The name of the parameter template.
+        :param _builtins.int parameter_group_type: (Int) The type of the parameter template. Valid values:
+               `0`: indicates a default parameter template.
+               `1`: indicates a custom parameter template.
+               `2`: an automatic backup parameter template. After you apply this type of template to an RDS instance, the system automatically backs up the parameter settings of that instance and saves the data backup as a template.
+        """
         pulumi.set(__self__, "engine", engine)
         pulumi.set(__self__, "engine_version", engine_version)
         pulumi.set(__self__, "force_restart", force_restart)
@@ -3285,51 +3922,84 @@ class GetRdsParameterGroupsGroupResult(dict):
     @_builtins.property
     @pulumi.getter
     def engine(self) -> _builtins.str:
+        """
+        (String) The database engine.
+        """
         return pulumi.get(self, "engine")
 
     @_builtins.property
     @pulumi.getter(name="engineVersion")
     def engine_version(self) -> _builtins.str:
+        """
+        (String) The version of the database engine.
+        """
         return pulumi.get(self, "engine_version")
 
     @_builtins.property
     @pulumi.getter(name="forceRestart")
     def force_restart(self) -> _builtins.int:
+        """
+        (Int) Indicates whether applying the parameter template requires the instance to be restarted. Valid values: `0`: A restart is not required. `1`: A restart is required.
+        """
         return pulumi.get(self, "force_restart")
 
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
+        """
+        (String) The ID of the Parameter Group.
+        """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter(name="paramCounts")
     def param_counts(self) -> _builtins.int:
+        """
+        (Int) The number of parameters in the parameter template.
+        """
         return pulumi.get(self, "param_counts")
 
     @_builtins.property
     @pulumi.getter(name="paramDetails")
     def param_details(self) -> Sequence['outputs.GetRdsParameterGroupsGroupParamDetailResult']:
+        """
+        Parameter list.
+        """
         return pulumi.get(self, "param_details")
 
     @_builtins.property
     @pulumi.getter(name="parameterGroupDesc")
     def parameter_group_desc(self) -> _builtins.str:
+        """
+        (String) The description of the parameter template.
+        """
         return pulumi.get(self, "parameter_group_desc")
 
     @_builtins.property
     @pulumi.getter(name="parameterGroupId")
     def parameter_group_id(self) -> _builtins.str:
+        """
+        (String) The ParameterGroupId of the Parameter Group.
+        """
         return pulumi.get(self, "parameter_group_id")
 
     @_builtins.property
     @pulumi.getter(name="parameterGroupName")
     def parameter_group_name(self) -> _builtins.str:
+        """
+        (String) The name of the parameter template.
+        """
         return pulumi.get(self, "parameter_group_name")
 
     @_builtins.property
     @pulumi.getter(name="parameterGroupType")
     def parameter_group_type(self) -> _builtins.int:
+        """
+        (Int) The type of the parameter template. Valid values:
+        `0`: indicates a default parameter template.
+        `1`: indicates a custom parameter template.
+        `2`: an automatic backup parameter template. After you apply this type of template to an RDS instance, the system automatically backs up the parameter settings of that instance and saves the data backup as a template.
+        """
         return pulumi.get(self, "parameter_group_type")
 
 
@@ -3338,17 +4008,27 @@ class GetRdsParameterGroupsGroupParamDetailResult(dict):
     def __init__(__self__, *,
                  param_name: _builtins.str,
                  param_value: _builtins.str):
+        """
+        :param _builtins.str param_name: (String) The value of a parameter.
+        :param _builtins.str param_value: (String) The name of a parameter.
+        """
         pulumi.set(__self__, "param_name", param_name)
         pulumi.set(__self__, "param_value", param_value)
 
     @_builtins.property
     @pulumi.getter(name="paramName")
     def param_name(self) -> _builtins.str:
+        """
+        (String) The value of a parameter.
+        """
         return pulumi.get(self, "param_name")
 
     @_builtins.property
     @pulumi.getter(name="paramValue")
     def param_value(self) -> _builtins.str:
+        """
+        (String) The name of a parameter.
+        """
         return pulumi.get(self, "param_value")
 
 
@@ -3363,13 +4043,13 @@ class GetSlotsSlotResult(dict):
                  temporary: _builtins.str,
                  wal_delay: _builtins.str):
         """
-        :param _builtins.str database: The name of the database where Replication Slot is located.
-        :param _builtins.str plugin: The plugin used by Replication Slot.
-        :param _builtins.str slot_name: The Replication Slot name.
-        :param _builtins.str slot_status: The Replication Slot status.
-        :param _builtins.str slot_type: The Replication Slot type.
-        :param _builtins.str temporary: Is the Replication Slot temporary.
-        :param _builtins.str wal_delay: The amount of logs accumulated by Replication Slot.
+        :param _builtins.str database: (String) The name of the database where Replication Slot is located.
+        :param _builtins.str plugin: (String) The plugin used by Replication Slot.
+        :param _builtins.str slot_name: (String) The Replication Slot name.
+        :param _builtins.str slot_status: (String) The Replication Slot status.
+        :param _builtins.str slot_type: (String) The Replication Slot type.
+        :param _builtins.str temporary: (String) Is the Replication Slot temporary.
+        :param _builtins.str wal_delay: (String) The amount of logs accumulated by Replication Slot.
         """
         pulumi.set(__self__, "database", database)
         pulumi.set(__self__, "plugin", plugin)
@@ -3383,7 +4063,7 @@ class GetSlotsSlotResult(dict):
     @pulumi.getter
     def database(self) -> _builtins.str:
         """
-        The name of the database where Replication Slot is located.
+        (String) The name of the database where Replication Slot is located.
         """
         return pulumi.get(self, "database")
 
@@ -3391,7 +4071,7 @@ class GetSlotsSlotResult(dict):
     @pulumi.getter
     def plugin(self) -> _builtins.str:
         """
-        The plugin used by Replication Slot.
+        (String) The plugin used by Replication Slot.
         """
         return pulumi.get(self, "plugin")
 
@@ -3399,7 +4079,7 @@ class GetSlotsSlotResult(dict):
     @pulumi.getter(name="slotName")
     def slot_name(self) -> _builtins.str:
         """
-        The Replication Slot name.
+        (String) The Replication Slot name.
         """
         return pulumi.get(self, "slot_name")
 
@@ -3407,7 +4087,7 @@ class GetSlotsSlotResult(dict):
     @pulumi.getter(name="slotStatus")
     def slot_status(self) -> _builtins.str:
         """
-        The Replication Slot status.
+        (String) The Replication Slot status.
         """
         return pulumi.get(self, "slot_status")
 
@@ -3415,7 +4095,7 @@ class GetSlotsSlotResult(dict):
     @pulumi.getter(name="slotType")
     def slot_type(self) -> _builtins.str:
         """
-        The Replication Slot type.
+        (String) The Replication Slot type.
         """
         return pulumi.get(self, "slot_type")
 
@@ -3423,7 +4103,7 @@ class GetSlotsSlotResult(dict):
     @pulumi.getter
     def temporary(self) -> _builtins.str:
         """
-        Is the Replication Slot temporary.
+        (String) Is the Replication Slot temporary.
         """
         return pulumi.get(self, "temporary")
 
@@ -3431,7 +4111,7 @@ class GetSlotsSlotResult(dict):
     @pulumi.getter(name="walDelay")
     def wal_delay(self) -> _builtins.str:
         """
-        The amount of logs accumulated by Replication Slot.
+        (String) The amount of logs accumulated by Replication Slot.
         """
         return pulumi.get(self, "wal_delay")
 
@@ -3442,8 +4122,8 @@ class GetZonesZoneResult(dict):
                  id: _builtins.str,
                  multi_zone_ids: Sequence[_builtins.str]):
         """
-        :param _builtins.str id: ID of the zone.
-        :param Sequence[_builtins.str] multi_zone_ids: A list of zone ids in which the multi zone.
+        :param _builtins.str id: (String) ID of the zone.
+        :param Sequence[_builtins.str] multi_zone_ids: (List) A list of zone ids in which the multi zone.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "multi_zone_ids", multi_zone_ids)
@@ -3452,7 +4132,7 @@ class GetZonesZoneResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the zone.
+        (String) ID of the zone.
         """
         return pulumi.get(self, "id")
 
@@ -3460,7 +4140,7 @@ class GetZonesZoneResult(dict):
     @pulumi.getter(name="multiZoneIds")
     def multi_zone_ids(self) -> Sequence[_builtins.str]:
         """
-        A list of zone ids in which the multi zone.
+        (List) A list of zone ids in which the multi zone.
         """
         return pulumi.get(self, "multi_zone_ids")
 

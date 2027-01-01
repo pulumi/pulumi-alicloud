@@ -67,7 +67,7 @@ class GetVpcEndpointLinkedVpcsResult:
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        The ID of the instance.
+        (String) The ID of the instance.
         """
         return pulumi.get(self, "instance_id")
 
@@ -75,7 +75,7 @@ class GetVpcEndpointLinkedVpcsResult:
     @pulumi.getter(name="moduleName")
     def module_name(self) -> _builtins.str:
         """
-        The name of the module that you want to access.
+        (String) The name of the module that you want to access.
         """
         return pulumi.get(self, "module_name")
 
@@ -88,7 +88,7 @@ class GetVpcEndpointLinkedVpcsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the Vpc Endpoint Linked Vpc.
+        (String) The status of the Vpc Endpoint Linked Vpc.
         """
         return pulumi.get(self, "status")
 
@@ -96,7 +96,7 @@ class GetVpcEndpointLinkedVpcsResult:
     @pulumi.getter(name="vpcEndpointLinkedVpcs")
     def vpc_endpoint_linked_vpcs(self) -> Sequence['outputs.GetVpcEndpointLinkedVpcsVpcEndpointLinkedVpcResult']:
         """
-        A list of CR Vpc Endpoint Linked Vpcs. Each element contains the following attributes:
+        A list of CR Vpc Endpoint Linked Vpcs.
         """
         return pulumi.get(self, "vpc_endpoint_linked_vpcs")
 
@@ -125,7 +125,7 @@ def get_vpc_endpoint_linked_vpcs(ids: Optional[Sequence[_builtins.str]] = None,
     """
     This data source provides the CR Vpc Endpoint Linked Vpcs of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.199.0+.
+    > **NOTE:** Available since v1.199.0+.
 
     ## Example Usage
 
@@ -176,7 +176,7 @@ def get_vpc_endpoint_linked_vpcs_output(ids: pulumi.Input[Optional[Sequence[pulu
     """
     This data source provides the CR Vpc Endpoint Linked Vpcs of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.199.0+.
+    > **NOTE:** Available since v1.199.0+.
 
     ## Example Usage
 

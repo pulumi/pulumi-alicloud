@@ -13,38 +13,42 @@ import java.util.Objects;
 @CustomType
 public final class GetGatewaysGateway {
     /**
-     * @return The creation time of Gateway.
+     * @return (String) The creation time of Gateway.
      * 
      */
     private String createTime;
     /**
-     * @return The description of Gateway.
+     * @return (String) The description of Gateway.
      * 
      */
     private String gatewayDesc;
+    /**
+     * @return Gateway instance List.
+     * 
+     */
     private List<GetGatewaysGatewayGatewayInstance> gatewayInstances;
     /**
-     * @return The name of the Gateway.
+     * @return (String) The name of the Gateway.
      * 
      */
     private String gatewayName;
     /**
-     * @return A host of information.
+     * @return (String) A host of information.
      * 
      */
     private String hosts;
     /**
-     * @return The ID of Gateway.
+     * @return (String) The ID of Gateway.
      * 
      */
     private String id;
     /**
-     * @return The Modify time of Gateway.
+     * @return (String) The Modify time of Gateway.
      * 
      */
     private String modifiedTime;
     /**
-     * @return The parent node Id of Gateway.
+     * @return (String) The parent node Id of Gateway.
      * 
      */
     private String parentId;
@@ -54,59 +58,63 @@ public final class GetGatewaysGateway {
      */
     private String status;
     /**
-     * @return The user&#39;s id.
+     * @return (String) The user&#39;s id.
      * 
      */
     private String userId;
 
     private GetGatewaysGateway() {}
     /**
-     * @return The creation time of Gateway.
+     * @return (String) The creation time of Gateway.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The description of Gateway.
+     * @return (String) The description of Gateway.
      * 
      */
     public String gatewayDesc() {
         return this.gatewayDesc;
     }
+    /**
+     * @return Gateway instance List.
+     * 
+     */
     public List<GetGatewaysGatewayGatewayInstance> gatewayInstances() {
         return this.gatewayInstances;
     }
     /**
-     * @return The name of the Gateway.
+     * @return (String) The name of the Gateway.
      * 
      */
     public String gatewayName() {
         return this.gatewayName;
     }
     /**
-     * @return A host of information.
+     * @return (String) A host of information.
      * 
      */
     public String hosts() {
         return this.hosts;
     }
     /**
-     * @return The ID of Gateway.
+     * @return (String) The ID of Gateway.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The Modify time of Gateway.
+     * @return (String) The Modify time of Gateway.
      * 
      */
     public String modifiedTime() {
         return this.modifiedTime;
     }
     /**
-     * @return The parent node Id of Gateway.
+     * @return (String) The parent node Id of Gateway.
      * 
      */
     public String parentId() {
@@ -120,7 +128,7 @@ public final class GetGatewaysGateway {
         return this.status;
     }
     /**
-     * @return The user&#39;s id.
+     * @return (String) The user&#39;s id.
      * 
      */
     public String userId() {

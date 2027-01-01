@@ -105,15 +105,15 @@ import (
 type ArtifactLifecycleRule struct {
 	pulumi.CustomResourceState
 
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	ArtifactLifecycleRuleId pulumi.StringOutput `pulumi:"artifactLifecycleRuleId"`
 	// Whether to execute automatically
 	Auto pulumi.BoolOutput `pulumi:"auto"`
-	// Creation time.
+	// (Int) Creation time.
 	CreateTime pulumi.IntOutput `pulumi:"createTime"`
 	// Instance ID
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
-	// Change time.
+	// (Int) Change time.
 	ModifiedTime pulumi.IntOutput `pulumi:"modifiedTime"`
 	// Namespace name
 	NamespaceName pulumi.StringPtrOutput `pulumi:"namespaceName"`
@@ -165,15 +165,15 @@ func GetArtifactLifecycleRule(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering ArtifactLifecycleRule resources.
 type artifactLifecycleRuleState struct {
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	ArtifactLifecycleRuleId *string `pulumi:"artifactLifecycleRuleId"`
 	// Whether to execute automatically
 	Auto *bool `pulumi:"auto"`
-	// Creation time.
+	// (Int) Creation time.
 	CreateTime *int `pulumi:"createTime"`
 	// Instance ID
 	InstanceId *string `pulumi:"instanceId"`
-	// Change time.
+	// (Int) Change time.
 	ModifiedTime *int `pulumi:"modifiedTime"`
 	// Namespace name
 	NamespaceName *string `pulumi:"namespaceName"`
@@ -190,15 +190,15 @@ type artifactLifecycleRuleState struct {
 }
 
 type ArtifactLifecycleRuleState struct {
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	ArtifactLifecycleRuleId pulumi.StringPtrInput
 	// Whether to execute automatically
 	Auto pulumi.BoolPtrInput
-	// Creation time.
+	// (Int) Creation time.
 	CreateTime pulumi.IntPtrInput
 	// Instance ID
 	InstanceId pulumi.StringPtrInput
-	// Change time.
+	// (Int) Change time.
 	ModifiedTime pulumi.IntPtrInput
 	// Namespace name
 	NamespaceName pulumi.StringPtrInput
@@ -350,7 +350,7 @@ func (o ArtifactLifecycleRuleOutput) ToArtifactLifecycleRuleOutputWithContext(ct
 	return o
 }
 
-// The first ID of the resource.
+// (String) The first ID of the resource.
 func (o ArtifactLifecycleRuleOutput) ArtifactLifecycleRuleId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ArtifactLifecycleRule) pulumi.StringOutput { return v.ArtifactLifecycleRuleId }).(pulumi.StringOutput)
 }
@@ -360,7 +360,7 @@ func (o ArtifactLifecycleRuleOutput) Auto() pulumi.BoolOutput {
 	return o.ApplyT(func(v *ArtifactLifecycleRule) pulumi.BoolOutput { return v.Auto }).(pulumi.BoolOutput)
 }
 
-// Creation time.
+// (Int) Creation time.
 func (o ArtifactLifecycleRuleOutput) CreateTime() pulumi.IntOutput {
 	return o.ApplyT(func(v *ArtifactLifecycleRule) pulumi.IntOutput { return v.CreateTime }).(pulumi.IntOutput)
 }
@@ -370,7 +370,7 @@ func (o ArtifactLifecycleRuleOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ArtifactLifecycleRule) pulumi.StringOutput { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// Change time.
+// (Int) Change time.
 func (o ArtifactLifecycleRuleOutput) ModifiedTime() pulumi.IntOutput {
 	return o.ApplyT(func(v *ArtifactLifecycleRule) pulumi.IntOutput { return v.ModifiedTime }).(pulumi.IntOutput)
 }

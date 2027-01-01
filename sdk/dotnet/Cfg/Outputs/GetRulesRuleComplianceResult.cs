@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Cfg.Outputs
     public sealed class GetRulesRuleComplianceResult
     {
         /// <summary>
-        /// The compliance evaluation result of the target resources.
+        /// (String) The compliance evaluation result of the target resources.
         /// </summary>
         public readonly string ComplianceType;
         /// <summary>
-        /// The number of resources with the specified compliance evaluation result.
+        /// (Int) The number of resources with the specified compliance evaluation result.
         /// </summary>
         public readonly int Count;
 

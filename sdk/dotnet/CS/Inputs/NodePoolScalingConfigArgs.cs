@@ -13,13 +13,13 @@ namespace Pulumi.AliCloud.CS.Inputs
     public sealed class NodePoolScalingConfigArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Peak EIP bandwidth. Its valid value range [1~500] in Mbps. It works if `is_bond_eip=true`. Default to `5`.
+        /// Peak EIP bandwidth. Its valid value range [1~500] in Mbps. It works if `is_bond_eip=true`. Default to `5`. This parameter conflicts with `InternetChargeType`.
         /// </summary>
         [Input("eipBandwidth")]
         public Input<int>? EipBandwidth { get; set; }
 
         /// <summary>
-        /// EIP billing type. `PayByBandwidth`: Charged at fixed bandwidth. `PayByTraffic`: Billed as used traffic. Default: `PayByBandwidth`. It works if `is_bond_eip=true`, conflict with `InternetChargeType`. EIP and public network IP can only choose one.
+        /// EIP billing type. `PayByBandwidth`: Charged at fixed bandwidth. `PayByTraffic`: Billed as used traffic. Default: `PayByBandwidth`. It works if `is_bond_eip=true`, conflict with `InternetChargeType`. EIP and public network IP can only choose one. Valid values: `PayByBandwidth`, `PayByTraffic`.
         /// </summary>
         [Input("eipInternetChargeType")]
         public Input<string>? EipInternetChargeType { get; set; }
@@ -31,7 +31,7 @@ namespace Pulumi.AliCloud.CS.Inputs
         public Input<bool>? Enable { get; set; }
 
         /// <summary>
-        /// Whether to bind EIP for an instance. Default: `False`.
+        /// Whether to bind EIP for an instance. Default: `False`. This parameter conflicts with `InternetChargeType`.
         /// </summary>
         [Input("isBondEip")]
         public Input<bool>? IsBondEip { get; set; }

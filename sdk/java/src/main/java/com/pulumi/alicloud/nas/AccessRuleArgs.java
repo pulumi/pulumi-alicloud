@@ -33,14 +33,14 @@ public final class AccessRuleArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * filesystem type. include standard, extreme.
+     * filesystem type. include standard, extreme. Valid values: `standard`, `extreme`.
      * 
      */
     @Import(name="fileSystemType")
     private @Nullable Output<String> fileSystemType;
 
     /**
-     * @return filesystem type. include standard, extreme.
+     * @return filesystem type. include standard, extreme. Valid values: `standard`, `extreme`.
      * 
      */
     public Optional<Output<String>> fileSystemType() {
@@ -63,14 +63,14 @@ public final class AccessRuleArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Priority.
+     * Priority. Default Value: `1`.
      * 
      */
     @Import(name="priority")
     private @Nullable Output<Integer> priority;
 
     /**
-     * @return Priority.
+     * @return Priority. Default Value: `1`.
      * 
      */
     public Optional<Output<Integer>> priority() {
@@ -78,14 +78,14 @@ public final class AccessRuleArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * RWAccess.
+     * RWAccess. Valid values: `RDWR`, `RDONLY`.
      * 
      */
     @Import(name="rwAccessType")
     private @Nullable Output<String> rwAccessType;
 
     /**
-     * @return RWAccess.
+     * @return RWAccess. Valid values: `RDWR`, `RDONLY`.
      * 
      */
     public Optional<Output<String>> rwAccessType() {
@@ -108,14 +108,14 @@ public final class AccessRuleArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * UserAccess.
+     * UserAccess. Valid values: `noSquash`, `rootSquash`, `allSquash`.
      * 
      */
     @Import(name="userAccessType")
     private @Nullable Output<String> userAccessType;
 
     /**
-     * @return UserAccess.
+     * @return UserAccess. Valid values: `noSquash`, `rootSquash`, `allSquash`.
      * 
      */
     public Optional<Output<String>> userAccessType() {
@@ -174,7 +174,7 @@ public final class AccessRuleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param fileSystemType filesystem type. include standard, extreme.
+         * @param fileSystemType filesystem type. include standard, extreme. Valid values: `standard`, `extreme`.
          * 
          * @return builder
          * 
@@ -185,7 +185,7 @@ public final class AccessRuleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param fileSystemType filesystem type. include standard, extreme.
+         * @param fileSystemType filesystem type. include standard, extreme. Valid values: `standard`, `extreme`.
          * 
          * @return builder
          * 
@@ -216,7 +216,7 @@ public final class AccessRuleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param priority Priority.
+         * @param priority Priority. Default Value: `1`.
          * 
          * @return builder
          * 
@@ -227,7 +227,7 @@ public final class AccessRuleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param priority Priority.
+         * @param priority Priority. Default Value: `1`.
          * 
          * @return builder
          * 
@@ -237,7 +237,7 @@ public final class AccessRuleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param rwAccessType RWAccess.
+         * @param rwAccessType RWAccess. Valid values: `RDWR`, `RDONLY`.
          * 
          * @return builder
          * 
@@ -248,7 +248,7 @@ public final class AccessRuleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param rwAccessType RWAccess.
+         * @param rwAccessType RWAccess. Valid values: `RDWR`, `RDONLY`.
          * 
          * @return builder
          * 
@@ -279,7 +279,7 @@ public final class AccessRuleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param userAccessType UserAccess.
+         * @param userAccessType UserAccess. Valid values: `noSquash`, `rootSquash`, `allSquash`.
          * 
          * @return builder
          * 
@@ -290,7 +290,7 @@ public final class AccessRuleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param userAccessType UserAccess.
+         * @param userAccessType UserAccess. Valid values: `noSquash`, `rootSquash`, `allSquash`.
          * 
          * @return builder
          * 

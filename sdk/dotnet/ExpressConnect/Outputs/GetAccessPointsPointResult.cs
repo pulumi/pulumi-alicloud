@@ -18,39 +18,39 @@ namespace Pulumi.AliCloud.ExpressConnect.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAccessPointsPointAccessPointFeatureModelResult> AccessPointFeatureModels;
         /// <summary>
-        /// The Access Point ID.
+        /// (String) The Access Point ID.
         /// </summary>
         public readonly string AccessPointId;
         /// <summary>
-        /// Access Point Name.
+        /// (String) Access Point Name.
         /// </summary>
         public readonly string AccessPointName;
         /// <summary>
-        /// The Access Point Is Located an ID.
+        /// (String) The Access Point Is Located an ID.
         /// </summary>
         public readonly string AttachedRegionNo;
         /// <summary>
-        /// The Access Point Description.
+        /// (String) The Access Point Description.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The Access Point Belongs to the Operator.
+        /// (String) The Access Point Belongs to the Operator.
         /// </summary>
         public readonly string HostOperator;
         /// <summary>
-        /// The ID of the Access Point.
+        /// (String) The ID of the Access Point.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The Location of the Access Point.
+        /// (String) The Location of the Access Point.
         /// </summary>
         public readonly string Location;
         /// <summary>
-        /// The Physical Connection to Which the Access Point State.
+        /// The Physical Connection to Which the Access Point State. Valid values: `Disabled`, `Full`, `Hot`, `Recommended`.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The Physical Connection to Which the Network Type.
+        /// (String) The Physical Connection to Which the Network Type.
         /// </summary>
         public readonly string Type;
 

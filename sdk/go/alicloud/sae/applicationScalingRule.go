@@ -191,7 +191,7 @@ type ApplicationScalingRule struct {
 	MinReadyInstances pulumi.IntPtrOutput `pulumi:"minReadyInstances"`
 	// True whether the auto scaling policy is enabled. The value description is as follows: true: enabled state. false: disabled status. Valid values: `false`, `true`.
 	ScalingRuleEnable pulumi.BoolOutput `pulumi:"scalingRuleEnable"`
-	// Monitor the configuration of the indicator elasticity strategy. See `scalingRuleMetric` below.
+	// Monitor the configuration of the indicator elasticity strategy. See `scalingRuleMetric` below. At least one of `scalingRuleMetric` and `scalingRuleTimer` must be specified.
 	ScalingRuleMetric ApplicationScalingRuleScalingRuleMetricPtrOutput `pulumi:"scalingRuleMetric"`
 	// The name of a custom elastic scaling policy. In the application, the policy name cannot be repeated. It must start with a lowercase letter, and can only contain lowercase letters, numbers, and dashes (-), and no more than 32 characters. After the scaling policy is successfully created, the policy name cannot be modified.
 	ScalingRuleName pulumi.StringOutput `pulumi:"scalingRuleName"`
@@ -248,7 +248,7 @@ type applicationScalingRuleState struct {
 	MinReadyInstances *int `pulumi:"minReadyInstances"`
 	// True whether the auto scaling policy is enabled. The value description is as follows: true: enabled state. false: disabled status. Valid values: `false`, `true`.
 	ScalingRuleEnable *bool `pulumi:"scalingRuleEnable"`
-	// Monitor the configuration of the indicator elasticity strategy. See `scalingRuleMetric` below.
+	// Monitor the configuration of the indicator elasticity strategy. See `scalingRuleMetric` below. At least one of `scalingRuleMetric` and `scalingRuleTimer` must be specified.
 	ScalingRuleMetric *ApplicationScalingRuleScalingRuleMetric `pulumi:"scalingRuleMetric"`
 	// The name of a custom elastic scaling policy. In the application, the policy name cannot be repeated. It must start with a lowercase letter, and can only contain lowercase letters, numbers, and dashes (-), and no more than 32 characters. After the scaling policy is successfully created, the policy name cannot be modified.
 	ScalingRuleName *string `pulumi:"scalingRuleName"`
@@ -267,7 +267,7 @@ type ApplicationScalingRuleState struct {
 	MinReadyInstances pulumi.IntPtrInput
 	// True whether the auto scaling policy is enabled. The value description is as follows: true: enabled state. false: disabled status. Valid values: `false`, `true`.
 	ScalingRuleEnable pulumi.BoolPtrInput
-	// Monitor the configuration of the indicator elasticity strategy. See `scalingRuleMetric` below.
+	// Monitor the configuration of the indicator elasticity strategy. See `scalingRuleMetric` below. At least one of `scalingRuleMetric` and `scalingRuleTimer` must be specified.
 	ScalingRuleMetric ApplicationScalingRuleScalingRuleMetricPtrInput
 	// The name of a custom elastic scaling policy. In the application, the policy name cannot be repeated. It must start with a lowercase letter, and can only contain lowercase letters, numbers, and dashes (-), and no more than 32 characters. After the scaling policy is successfully created, the policy name cannot be modified.
 	ScalingRuleName pulumi.StringPtrInput
@@ -296,7 +296,7 @@ type applicationScalingRuleArgs struct {
 	MinReadyInstances *int `pulumi:"minReadyInstances"`
 	// True whether the auto scaling policy is enabled. The value description is as follows: true: enabled state. false: disabled status. Valid values: `false`, `true`.
 	ScalingRuleEnable *bool `pulumi:"scalingRuleEnable"`
-	// Monitor the configuration of the indicator elasticity strategy. See `scalingRuleMetric` below.
+	// Monitor the configuration of the indicator elasticity strategy. See `scalingRuleMetric` below. At least one of `scalingRuleMetric` and `scalingRuleTimer` must be specified.
 	ScalingRuleMetric *ApplicationScalingRuleScalingRuleMetric `pulumi:"scalingRuleMetric"`
 	// The name of a custom elastic scaling policy. In the application, the policy name cannot be repeated. It must start with a lowercase letter, and can only contain lowercase letters, numbers, and dashes (-), and no more than 32 characters. After the scaling policy is successfully created, the policy name cannot be modified.
 	ScalingRuleName string `pulumi:"scalingRuleName"`
@@ -316,7 +316,7 @@ type ApplicationScalingRuleArgs struct {
 	MinReadyInstances pulumi.IntPtrInput
 	// True whether the auto scaling policy is enabled. The value description is as follows: true: enabled state. false: disabled status. Valid values: `false`, `true`.
 	ScalingRuleEnable pulumi.BoolPtrInput
-	// Monitor the configuration of the indicator elasticity strategy. See `scalingRuleMetric` below.
+	// Monitor the configuration of the indicator elasticity strategy. See `scalingRuleMetric` below. At least one of `scalingRuleMetric` and `scalingRuleTimer` must be specified.
 	ScalingRuleMetric ApplicationScalingRuleScalingRuleMetricPtrInput
 	// The name of a custom elastic scaling policy. In the application, the policy name cannot be repeated. It must start with a lowercase letter, and can only contain lowercase letters, numbers, and dashes (-), and no more than 32 characters. After the scaling policy is successfully created, the policy name cannot be modified.
 	ScalingRuleName pulumi.StringInput
@@ -433,7 +433,7 @@ func (o ApplicationScalingRuleOutput) ScalingRuleEnable() pulumi.BoolOutput {
 	return o.ApplyT(func(v *ApplicationScalingRule) pulumi.BoolOutput { return v.ScalingRuleEnable }).(pulumi.BoolOutput)
 }
 
-// Monitor the configuration of the indicator elasticity strategy. See `scalingRuleMetric` below.
+// Monitor the configuration of the indicator elasticity strategy. See `scalingRuleMetric` below. At least one of `scalingRuleMetric` and `scalingRuleTimer` must be specified.
 func (o ApplicationScalingRuleOutput) ScalingRuleMetric() ApplicationScalingRuleScalingRuleMetricPtrOutput {
 	return o.ApplyT(func(v *ApplicationScalingRule) ApplicationScalingRuleScalingRuleMetricPtrOutput {
 		return v.ScalingRuleMetric

@@ -13,6 +13,7 @@ from .capacity_reservation import *
 from .command import *
 from .copy_image import *
 from .dedicated_host import *
+from .diagnostic_report import *
 from .disk import *
 from .disk_attachment import *
 from .disk_default_kms_key import *
@@ -42,6 +43,7 @@ from .eip_association import *
 from .eip_segment_address import *
 from .elasticity_assurance import *
 from .get_activations import *
+from .get_auto_provisioning_groups import *
 from .get_auto_snapshot_policies import *
 from .get_capacity_reservations import *
 from .get_commands import *
@@ -65,6 +67,7 @@ from .get_eip_addresses import *
 from .get_eips import *
 from .get_elasticity_assurances import *
 from .get_hpc_clusters import *
+from .get_image_pipeline_executions import *
 from .get_images import *
 from .get_instance_keywords import *
 from .get_instance_type_families import *
@@ -72,6 +75,7 @@ from .get_instance_types import *
 from .get_instances import *
 from .get_key_pairs import *
 from .get_network_interfaces import *
+from .get_plan_maintenance_windows import *
 from .get_security_group_rules import *
 from .get_security_groups import *
 from .get_snapshots import *
@@ -86,11 +90,13 @@ from .instance import *
 from .key_pair import *
 from .key_pair_attachment import *
 from .launch_template import *
+from .plan_maintenance_window import *
 from .ram_role_attachment import *
 from .reserved_instance import *
 from .security_group import *
 from .security_group_rule import *
 from .snapshot import *
+from .snapshot_lock import *
 from .snapshot_policy import *
 from .storage_capacity_unit import *
 from ._inputs import *

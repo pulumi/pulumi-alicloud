@@ -14,47 +14,47 @@ namespace Pulumi.AliCloud.Apig.Outputs
     public sealed class GetDomainsDomainResult
     {
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. CA certificate identifier.
+        /// (String) CA certificate identifier.
         /// </summary>
         public readonly string CaCertIdentifier;
         /// <summary>
-        /// tls cert identifier.
+        /// (String) tls cert identifier.
         /// </summary>
         public readonly string CertIdentifier;
         /// <summary>
-        /// client CA certificate.
+        /// (String) client CA certificate.
         /// </summary>
         public readonly string ClientCaCert;
         /// <summary>
-        /// domain id.
+        /// (String) domain id.
         /// </summary>
         public readonly string DomainId;
         /// <summary>
-        /// domain name.
+        /// (String) domain name.
         /// </summary>
         public readonly string DomainName;
         /// <summary>
-        /// domain scope.
+        /// (String) domain scope.
         /// </summary>
         public readonly string DomainScope;
         /// <summary>
-        /// Set the HTTPS protocol type and whether to enable forced HTTPS redirection.
+        /// (Bool) Set the HTTPS protocol type and whether to enable forced HTTPS redirection.
         /// </summary>
         public readonly bool ForceHttps;
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. Whether to enable http2 settings.
+        /// (String) Whether to enable http2 settings.
         /// </summary>
         public readonly string Http2Option;
         /// <summary>
-        /// The ID of the resource supplied above.
+        /// (String) The ID of the resource supplied above.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Whether to enable mTLS mutual authentication.
+        /// (Bool) Whether to enable mTLS mutual authentication.
         /// </summary>
         public readonly bool MTlsEnabled;
         /// <summary>
-        /// Protocol, HTTP/HTTPS.
+        /// (String) Protocol, HTTP/HTTPS.
         /// </summary>
         public readonly string Protocol;
         /// <summary>
@@ -62,15 +62,15 @@ namespace Pulumi.AliCloud.Apig.Outputs
         /// </summary>
         public readonly string ResourceGroupId;
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. TlsCipherSuitesConfig.
+        /// TlsCipherSuitesConfig.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDomainsDomainTlsCipherSuitesConfigResult> TlsCipherSuitesConfigs;
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. The maximum version of the TLS protocol.
+        /// (String) The maximum version of the TLS protocol.
         /// </summary>
         public readonly string TlsMax;
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. The minimum version of the TLS protocol.
+        /// (String) The minimum version of the TLS protocol.
         /// </summary>
         public readonly string TlsMin;
 

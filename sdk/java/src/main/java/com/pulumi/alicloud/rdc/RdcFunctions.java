@@ -51,7 +51,7 @@ public final class RdcFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
-     *         final var name = config.get("name").orElse("tf-testAccOrganizations-Organizations");
+     *         final var name = config.get("name").orElse("rdc-organizations-example");
      *         var default_ = new Organization("default", OrganizationArgs.builder()
      *             .organizationName(name)
      *             .source(name)
@@ -112,7 +112,7 @@ public final class RdcFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
-     *         final var name = config.get("name").orElse("tf-testAccOrganizations-Organizations");
+     *         final var name = config.get("name").orElse("rdc-organizations-example");
      *         var default_ = new Organization("default", OrganizationArgs.builder()
      *             .organizationName(name)
      *             .source(name)
@@ -173,7 +173,7 @@ public final class RdcFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
-     *         final var name = config.get("name").orElse("tf-testAccOrganizations-Organizations");
+     *         final var name = config.get("name").orElse("rdc-organizations-example");
      *         var default_ = new Organization("default", OrganizationArgs.builder()
      *             .organizationName(name)
      *             .source(name)
@@ -234,7 +234,7 @@ public final class RdcFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
-     *         final var name = config.get("name").orElse("tf-testAccOrganizations-Organizations");
+     *         final var name = config.get("name").orElse("rdc-organizations-example");
      *         var default_ = new Organization("default", OrganizationArgs.builder()
      *             .organizationName(name)
      *             .source(name)
@@ -295,7 +295,7 @@ public final class RdcFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
-     *         final var name = config.get("name").orElse("tf-testAccOrganizations-Organizations");
+     *         final var name = config.get("name").orElse("rdc-organizations-example");
      *         var default_ = new Organization("default", OrganizationArgs.builder()
      *             .organizationName(name)
      *             .source(name)
@@ -356,7 +356,7 @@ public final class RdcFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
-     *         final var name = config.get("name").orElse("tf-testAccOrganizations-Organizations");
+     *         final var name = config.get("name").orElse("rdc-organizations-example");
      *         var default_ = new Organization("default", OrganizationArgs.builder()
      *             .organizationName(name)
      *             .source(name)
@@ -417,7 +417,7 @@ public final class RdcFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
-     *         final var name = config.get("name").orElse("tf-testAccOrganizations-Organizations");
+     *         final var name = config.get("name").orElse("rdc-organizations-example");
      *         var default_ = new Organization("default", OrganizationArgs.builder()
      *             .organizationName(name)
      *             .source(name)

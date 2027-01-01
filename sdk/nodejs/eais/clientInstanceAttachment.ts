@@ -149,7 +149,7 @@ export class ClientInstanceAttachment extends pulumi.CustomResource {
      */
     declare public readonly clientInstanceId: pulumi.Output<string>;
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -161,11 +161,22 @@ export class ClientInstanceAttachment extends pulumi.CustomResource {
      */
     declare public readonly instanceId: pulumi.Output<string>;
     /**
-     * The region ID of the resource
+     * (String) The region ID of the resource
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
-     * The status of the resource
+     * The status of the EAIS instance. Supported values:
+     * - `Attaching`: The instance is being attached.
+     * - `Available`: The instance is available.
+     * - `Bindable`: The instance is ready to be bound.
+     * - `Bound`: The instance is bound.
+     * - `Detaching`: The instance is being detached.
+     * - `InUse`: The instance is in use.
+     * - `Starting`: The instance is starting.
+     * - `Stopped`: The instance is stopped.
+     * - `Unavailable`: The instance is unavailable.
+     *
+     * > **NOTE:** Setting `status` takes effect only when `category` is `ei` — set it to `InUse` to start the EI instance, or to `Bound` to stop it. When `category` is `eais` (the default) or not set, changes to `status` are ignored.
      */
     declare public readonly status: pulumi.Output<string>;
 
@@ -223,7 +234,7 @@ export interface ClientInstanceAttachmentState {
      */
     clientInstanceId?: pulumi.Input<string | undefined>;
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -235,11 +246,22 @@ export interface ClientInstanceAttachmentState {
      */
     instanceId?: pulumi.Input<string | undefined>;
     /**
-     * The region ID of the resource
+     * (String) The region ID of the resource
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource
+     * The status of the EAIS instance. Supported values:
+     * - `Attaching`: The instance is being attached.
+     * - `Available`: The instance is available.
+     * - `Bindable`: The instance is ready to be bound.
+     * - `Bound`: The instance is bound.
+     * - `Detaching`: The instance is being detached.
+     * - `InUse`: The instance is in use.
+     * - `Starting`: The instance is starting.
+     * - `Stopped`: The instance is stopped.
+     * - `Unavailable`: The instance is unavailable.
+     *
+     * > **NOTE:** Setting `status` takes effect only when `category` is `ei` — set it to `InUse` to start the EI instance, or to `Bound` to stop it. When `category` is `eais` (the default) or not set, changes to `status` are ignored.
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -265,7 +287,18 @@ export interface ClientInstanceAttachmentArgs {
      */
     instanceId: pulumi.Input<string>;
     /**
-     * The status of the resource
+     * The status of the EAIS instance. Supported values:
+     * - `Attaching`: The instance is being attached.
+     * - `Available`: The instance is available.
+     * - `Bindable`: The instance is ready to be bound.
+     * - `Bound`: The instance is bound.
+     * - `Detaching`: The instance is being detached.
+     * - `InUse`: The instance is in use.
+     * - `Starting`: The instance is starting.
+     * - `Stopped`: The instance is stopped.
+     * - `Unavailable`: The instance is unavailable.
+     *
+     * > **NOTE:** Setting `status` takes effect only when `category` is `ei` — set it to `InUse` to start the EI instance, or to `Bound` to stop it. When `category` is `eais` (the default) or not set, changes to `status` are ignored.
      */
     status?: pulumi.Input<string | undefined>;
 }

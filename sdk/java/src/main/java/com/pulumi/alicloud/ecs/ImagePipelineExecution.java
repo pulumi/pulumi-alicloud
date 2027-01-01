@@ -116,14 +116,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:ecs/imagePipelineExecution:ImagePipelineExecution")
 public class ImagePipelineExecution extends com.pulumi.resources.CustomResource {
     /**
-     * The time when the image build task was created.
+     * (String) The time when the image build task was created.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The time when the image build task was created.
+     * @return (String) The time when the image build task was created.
      * 
      */
     public Output<String> createTime() {

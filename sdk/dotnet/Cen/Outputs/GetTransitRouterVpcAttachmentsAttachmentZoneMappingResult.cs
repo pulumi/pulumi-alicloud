@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Cen.Outputs
     public sealed class GetTransitRouterVpcAttachmentsAttachmentZoneMappingResult
     {
         /// <summary>
-        /// The ID of the vSwitch.
+        /// (String) The ID of the vSwitch.
         /// </summary>
         public readonly string VswitchId;
         /// <summary>
-        /// The ID of the zone.
+        /// (String) The ID of the zone.
         /// </summary>
         public readonly string ZoneId;
 

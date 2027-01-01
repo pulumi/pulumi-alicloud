@@ -85,7 +85,7 @@ class _ProjectMemberState:
 
         :param pulumi.Input[_builtins.int] project_id: Project ID
         :param pulumi.Input[Sequence[pulumi.Input['ProjectMemberRoleArgs']]] roles: List of roles owned by members. See `roles` below.
-        :param pulumi.Input[_builtins.str] status: The status of the user in project
+        :param pulumi.Input[_builtins.str] status: (String) The status of the user in project
         :param pulumi.Input[_builtins.str] user_id: The user ID of the member.
         """
         if project_id is not None:
@@ -125,7 +125,7 @@ class _ProjectMemberState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the user in project
+        (String) The status of the user in project
         """
         return pulumi.get(self, "status")
 
@@ -342,7 +342,7 @@ class ProjectMember(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.int] project_id: Project ID
         :param pulumi.Input[Sequence[pulumi.Input[Union['ProjectMemberRoleArgs', 'ProjectMemberRoleArgsDict', 'outputs.ProjectMemberRole']]]] roles: List of roles owned by members. See `roles` below.
-        :param pulumi.Input[_builtins.str] status: The status of the user in project
+        :param pulumi.Input[_builtins.str] status: (String) The status of the user in project
         :param pulumi.Input[_builtins.str] user_id: The user ID of the member.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -389,7 +389,7 @@ class ProjectMember(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the user in project
+        (String) The status of the user in project
         """
         return pulumi.get(self, "status")
 

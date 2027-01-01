@@ -13,74 +13,74 @@ import javax.annotation.Nullable;
 @CustomType
 public final class AlertRuleV2ConditionConfigCompositeEscalationEscalation {
     /**
-     * @return Comparison operator
+     * @return Comparison operator.
      * 
      */
     private @Nullable String comparisonOperator;
     /**
-     * @return Metric name
+     * @return Metric name.
      * 
      */
     private @Nullable String metricName;
     /**
-     * @return Collection period (s)
+     * @return Collection period in seconds.
      * 
      */
     private @Nullable Integer period;
     /**
-     * @return Precondition
+     * @return Precondition.
      * 
      */
     private @Nullable String preCondition;
     /**
-     * @return Statistical Method
+     * @return Statistical method.
      * 
      */
     private @Nullable String statistics;
     /**
-     * @return Threshold
+     * @return Threshold.
      * 
      */
     private @Nullable String threshold;
 
     private AlertRuleV2ConditionConfigCompositeEscalationEscalation() {}
     /**
-     * @return Comparison operator
+     * @return Comparison operator.
      * 
      */
     public Optional<String> comparisonOperator() {
         return Optional.ofNullable(this.comparisonOperator);
     }
     /**
-     * @return Metric name
+     * @return Metric name.
      * 
      */
     public Optional<String> metricName() {
         return Optional.ofNullable(this.metricName);
     }
     /**
-     * @return Collection period (s)
+     * @return Collection period in seconds.
      * 
      */
     public Optional<Integer> period() {
         return Optional.ofNullable(this.period);
     }
     /**
-     * @return Precondition
+     * @return Precondition.
      * 
      */
     public Optional<String> preCondition() {
         return Optional.ofNullable(this.preCondition);
     }
     /**
-     * @return Statistical Method
+     * @return Statistical method.
      * 
      */
     public Optional<String> statistics() {
         return Optional.ofNullable(this.statistics);
     }
     /**
-     * @return Threshold
+     * @return Threshold.
      * 
      */
     public Optional<String> threshold() {

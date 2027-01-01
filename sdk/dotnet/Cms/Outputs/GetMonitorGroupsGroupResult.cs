@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Cms.Outputs
     public sealed class GetMonitorGroupsGroupResult
     {
         /// <summary>
-        /// The URL of the Kubernetes cluster from which the application group is synchronized.
+        /// (String) The URL of the Kubernetes cluster from which the application group is synchronized.
         /// </summary>
         public readonly string BindUrl;
         /// <summary>
-        /// The list of  alert groups that receive alert notifications for the application group.
+        /// (List) The list of  alert groups that receive alert notifications for the application group.
         /// </summary>
         public readonly ImmutableArray<string> ContactGroups;
         /// <summary>
@@ -26,19 +26,19 @@ namespace Pulumi.AliCloud.Cms.Outputs
         /// </summary>
         public readonly string DynamicTagRuleId;
         /// <summary>
-        /// The time when the application group was created.
+        /// (Int) The time when the application group was created.
         /// </summary>
         public readonly int GmtCreate;
         /// <summary>
-        /// The time when the application group was modified.
+        /// (Int) The time when the application group was modified.
         /// </summary>
         public readonly int GmtModified;
         /// <summary>
-        /// The ID of the application group.
+        /// (String) The ID of the application group.
         /// </summary>
         public readonly string GroupId;
         /// <summary>
-        /// The ID of the Monitor Group.
+        /// (String) The ID of the Monitor Group.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -46,19 +46,19 @@ namespace Pulumi.AliCloud.Cms.Outputs
         /// </summary>
         public readonly string MonitorGroupName;
         /// <summary>
-        /// The ID of the Alibaba Cloud service.
+        /// (String) The ID of the Alibaba Cloud service.
         /// </summary>
         public readonly string ServiceId;
         /// <summary>
-        /// A map of tags assigned to the Cms Monitor Group.
+        /// A mapping of tags to filter the Cms Monitor Group.
         /// </summary>
         public readonly ImmutableDictionary<string, string> Tags;
         /// <summary>
-        /// The alert templates applied to the application group.
+        /// (List) The alert templates applied to the application group.
         /// </summary>
         public readonly ImmutableArray<string> TemplateIds;
         /// <summary>
-        /// The type of the application group.
+        /// The type of the application group. Valid values: `Custom`, `EhpcCluster`, `Kubernetes`.
         /// </summary>
         public readonly string Type;
 

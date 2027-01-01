@@ -14,24 +14,27 @@ namespace Pulumi.AliCloud.Gpdb.Outputs
     public sealed class GetDbInstancePlansPlanResult
     {
         /// <summary>
-        /// The name of the Plan.
+        /// (String) The name of the Plan.
         /// </summary>
         public readonly string DbInstancePlanName;
         /// <summary>
-        /// The ID of the resource. The value formats as `&lt;db_instance_id&gt;:&lt;plan_id&gt;`.
+        /// (String) The ID of the resource. The value formats as `&lt;db_instance_id&gt;:&lt;plan_id&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
         /// Plan configuration information.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDbInstancePlansPlanPlanConfigResult> PlanConfigs;
+        /// <summary>
+        /// (String) The description of the Plan.
+        /// </summary>
         public readonly string PlanDesc;
         /// <summary>
-        /// The end time of the Plan.
+        /// (String) The end time of the Plan.
         /// </summary>
         public readonly string PlanEndDate;
         /// <summary>
-        /// The ID of DB Instance Plan.
+        /// (String) The ID of DB Instance Plan.
         /// </summary>
         public readonly string PlanId;
         /// <summary>
@@ -39,7 +42,7 @@ namespace Pulumi.AliCloud.Gpdb.Outputs
         /// </summary>
         public readonly string PlanScheduleType;
         /// <summary>
-        /// The start time of the Plan.
+        /// (String) The start time of the Plan.
         /// </summary>
         public readonly string PlanStartDate;
         /// <summary>
@@ -47,7 +50,7 @@ namespace Pulumi.AliCloud.Gpdb.Outputs
         /// </summary>
         public readonly string PlanType;
         /// <summary>
-        /// The Status of the Plan.
+        /// Planning Status. Valid values: `Active`, `Cancel`, `Deleted`, `Finished`.
         /// </summary>
         public readonly string Status;
 

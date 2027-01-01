@@ -20,12 +20,12 @@ public final class GetApiKeysResult {
      */
     private String id;
     /**
-     * @return A list of Api Key IDs.
+     * @return (List) A list of Api Key IDs.
      * 
      */
     private List<String> ids;
     /**
-     * @return A list of Api Key Entries. Each element contains the following attributes:
+     * @return A list of Api Key Entries.
      * 
      */
     private List<GetApiKeysKey> keys;
@@ -41,14 +41,14 @@ public final class GetApiKeysResult {
         return this.id;
     }
     /**
-     * @return A list of Api Key IDs.
+     * @return (List) A list of Api Key IDs.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return A list of Api Key Entries. Each element contains the following attributes:
+     * @return A list of Api Key Entries.
      * 
      */
     public List<GetApiKeysKey> keys() {

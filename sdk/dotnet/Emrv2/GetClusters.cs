@@ -694,7 +694,7 @@ namespace Pulumi.AliCloud.Emrv2
         }
 
         /// <summary>
-        /// The max results is used to list clusters for next page.
+        /// The max results is used to list clusters for next page. Default Value: `50`.
         /// </summary>
         [Input("maxResults")]
         public int? MaxResults { get; set; }
@@ -798,7 +798,7 @@ namespace Pulumi.AliCloud.Emrv2
         }
 
         /// <summary>
-        /// The max results is used to list clusters for next page.
+        /// The max results is used to list clusters for next page. Default Value: `50`.
         /// </summary>
         [Input("maxResults")]
         public Input<int>? MaxResults { get; set; }
@@ -862,13 +862,13 @@ namespace Pulumi.AliCloud.Emrv2
     public sealed class GetClustersResult
     {
         /// <summary>
-        /// The name of the emr cluster.
+        /// (String) The name of the emr cluster.
         /// </summary>
         public readonly string? ClusterName;
         public readonly ImmutableArray<string> ClusterStates;
         public readonly ImmutableArray<string> ClusterTypes;
         /// <summary>
-        /// A list of Emr Clusters. Each element contains the following attributes:
+        /// A list of Emr Clusters.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetClustersClusterResult> Clusters;
         /// <summary>
@@ -876,20 +876,20 @@ namespace Pulumi.AliCloud.Emrv2
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Cluster IDS.
+        /// (List) A list of Cluster IDS.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly int? MaxResults;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Cluster names.
+        /// (List) A list of Cluster names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? NextToken;
         public readonly string? OutputFile;
         public readonly ImmutableArray<string> PaymentTypes;
         /// <summary>
-        /// The resource group id of the resource.
+        /// (String) The resource group id of the resource.
         /// </summary>
         public readonly string? ResourceGroupId;
         /// <summary>

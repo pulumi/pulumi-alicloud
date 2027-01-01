@@ -14,18 +14,22 @@ import java.util.Objects;
 @CustomType
 public final class GetHoneypotNodesNode {
     /**
-     * @return Whether to allow honeypot access to the external network. Value:-**true**: Allow-**false**: Disabled
+     * @return (Bool) Whether to allow honeypot access to the external network. Value:-**true**: Allow-**false**: Disabled
      * 
      */
     private Boolean allowHoneypotAccessInternet;
     /**
-     * @return Number of probes available.
+     * @return (Int) Number of probes available.
      * 
      */
     private Integer availableProbeNum;
+    /**
+     * @return (String) The creation time of the honeypot management node.
+     * 
+     */
     private String createTime;
     /**
-     * @return The ID of the Honeypot management node.
+     * @return (String) The ID of the Honeypot management node.
      * 
      */
     private String id;
@@ -40,32 +44,40 @@ public final class GetHoneypotNodesNode {
      */
     private String nodeName;
     /**
-     * @return Release the collection of network segments.
+     * @return (List) Release the collection of network segments.
      * 
      */
     private List<String> securityGroupProbeIpLists;
+    /**
+     * @return (Int) The status of the honeypot management node.
+     * 
+     */
     private Integer status;
 
     private GetHoneypotNodesNode() {}
     /**
-     * @return Whether to allow honeypot access to the external network. Value:-**true**: Allow-**false**: Disabled
+     * @return (Bool) Whether to allow honeypot access to the external network. Value:-**true**: Allow-**false**: Disabled
      * 
      */
     public Boolean allowHoneypotAccessInternet() {
         return this.allowHoneypotAccessInternet;
     }
     /**
-     * @return Number of probes available.
+     * @return (Int) Number of probes available.
      * 
      */
     public Integer availableProbeNum() {
         return this.availableProbeNum;
     }
+    /**
+     * @return (String) The creation time of the honeypot management node.
+     * 
+     */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The ID of the Honeypot management node.
+     * @return (String) The ID of the Honeypot management node.
      * 
      */
     public String id() {
@@ -86,12 +98,16 @@ public final class GetHoneypotNodesNode {
         return this.nodeName;
     }
     /**
-     * @return Release the collection of network segments.
+     * @return (List) Release the collection of network segments.
      * 
      */
     public List<String> securityGroupProbeIpLists() {
         return this.securityGroupProbeIpLists;
     }
+    /**
+     * @return (Int) The status of the honeypot management node.
+     * 
+     */
     public Integer status() {
         return this.status;
     }

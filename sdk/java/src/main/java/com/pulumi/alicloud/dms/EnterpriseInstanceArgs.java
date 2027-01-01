@@ -342,7 +342,7 @@ public final class EnterpriseInstanceArgs extends com.pulumi.resources.ResourceA
     /**
      * Whether to enable the security hosting feature for the database instance. Possible values: `true`, `false`.
      * 
-     * ~&gt;**NOTE:** The `databaseUser` will be encrypted if `sellTrust` set to `false`.
+     * &gt; **NOTE:** The `databaseUser` will be encrypted if `sellTrust` set to `false`.
      * 
      */
     @Import(name="sellTrust", required=true)
@@ -351,7 +351,7 @@ public final class EnterpriseInstanceArgs extends com.pulumi.resources.ResourceA
     /**
      * @return Whether to enable the security hosting feature for the database instance. Possible values: `true`, `false`.
      * 
-     * ~&gt;**NOTE:** The `databaseUser` will be encrypted if `sellTrust` set to `false`.
+     * &gt; **NOTE:** The `databaseUser` will be encrypted if `sellTrust` set to `false`.
      * 
      */
     public Output<Boolean> sellTrust() {
@@ -933,7 +933,7 @@ public final class EnterpriseInstanceArgs extends com.pulumi.resources.ResourceA
         /**
          * @param sellTrust Whether to enable the security hosting feature for the database instance. Possible values: `true`, `false`.
          * 
-         * ~&gt;**NOTE:** The `databaseUser` will be encrypted if `sellTrust` set to `false`.
+         * &gt; **NOTE:** The `databaseUser` will be encrypted if `sellTrust` set to `false`.
          * 
          * @return builder
          * 
@@ -946,7 +946,7 @@ public final class EnterpriseInstanceArgs extends com.pulumi.resources.ResourceA
         /**
          * @param sellTrust Whether to enable the security hosting feature for the database instance. Possible values: `true`, `false`.
          * 
-         * ~&gt;**NOTE:** The `databaseUser` will be encrypted if `sellTrust` set to `false`.
+         * &gt; **NOTE:** The `databaseUser` will be encrypted if `sellTrust` set to `false`.
          * 
          * @return builder
          * 

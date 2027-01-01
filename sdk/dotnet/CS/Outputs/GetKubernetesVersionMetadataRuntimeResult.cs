@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.CS.Outputs
     public sealed class GetKubernetesVersionMetadataRuntimeResult
     {
         /// <summary>
-        /// The runtime name.
+        /// (String) The runtime name.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The runtime version.
+        /// (String) The runtime version.
         /// </summary>
         public readonly string Version;
 

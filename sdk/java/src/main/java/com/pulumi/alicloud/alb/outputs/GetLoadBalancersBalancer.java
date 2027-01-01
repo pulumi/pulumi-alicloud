@@ -24,7 +24,7 @@ public final class GetLoadBalancersBalancer {
      */
     private List<GetLoadBalancersBalancerAccessLogConfig> accessLogConfigs;
     /**
-     * @return The method in which IP addresses are assigned.
+     * @return (String) The method in which IP addresses are assigned.
      * 
      */
     private String addressAllocatedMode;
@@ -34,13 +34,13 @@ public final class GetLoadBalancersBalancer {
      */
     private String addressType;
     /**
-     * @return The ID of the EIP bandwidth plan which is associated with an ALB instance that uses a
+     * @return (String) The ID of the EIP bandwidth plan which is associated with an ALB instance that uses a
      * public IP address.
      * 
      */
     private String bandwidthPackageId;
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     private String createTime;
@@ -50,12 +50,12 @@ public final class GetLoadBalancersBalancer {
      */
     private List<GetLoadBalancersBalancerDeletionProtectionConfig> deletionProtectionConfigs;
     /**
-     * @return DNS Domain Name.
+     * @return (String) DNS Domain Name.
      * 
      */
     private String dnsName;
     /**
-     * @return The ID of the Load Balancer.
+     * @return (String) The ID of the Load Balancer.
      * 
      */
     private String id;
@@ -70,7 +70,7 @@ public final class GetLoadBalancersBalancer {
      */
     private String loadBalancerBusinessStatus;
     /**
-     * @return Field `loadBalancerBussinessStatus` has been deprecated from provider version 1.142.0. New field `loadBalancerBusinessStatus` instead.
+     * @return Field `loadBalancerBussinessStatus` has been deprecated from provider version 1.142.0. New field `loadBalancerBusinessStatus` instead. Valid values: `Abnormal`, `Normal`.
      * 
      * @deprecated Field &#39;load_balancer_bussiness_status&#39; has been deprecated from provider version 1.142.0 and it will be removed in the future version. Please use the new parameter &#39;load_balancer_business_status&#39; instead.
      * 
@@ -78,12 +78,12 @@ public final class GetLoadBalancersBalancer {
     @Deprecated
     private String loadBalancerBussinessStatus;
     /**
-     * @return The edition of the ALB instance.
+     * @return (String) The edition of the ALB instance.
      * 
      */
     private String loadBalancerEdition;
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     private String loadBalancerId;
@@ -137,7 +137,7 @@ public final class GetLoadBalancersBalancer {
         return this.accessLogConfigs;
     }
     /**
-     * @return The method in which IP addresses are assigned.
+     * @return (String) The method in which IP addresses are assigned.
      * 
      */
     public String addressAllocatedMode() {
@@ -151,7 +151,7 @@ public final class GetLoadBalancersBalancer {
         return this.addressType;
     }
     /**
-     * @return The ID of the EIP bandwidth plan which is associated with an ALB instance that uses a
+     * @return (String) The ID of the EIP bandwidth plan which is associated with an ALB instance that uses a
      * public IP address.
      * 
      */
@@ -159,7 +159,7 @@ public final class GetLoadBalancersBalancer {
         return this.bandwidthPackageId;
     }
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public String createTime() {
@@ -173,14 +173,14 @@ public final class GetLoadBalancersBalancer {
         return this.deletionProtectionConfigs;
     }
     /**
-     * @return DNS Domain Name.
+     * @return (String) DNS Domain Name.
      * 
      */
     public String dnsName() {
         return this.dnsName;
     }
     /**
-     * @return The ID of the Load Balancer.
+     * @return (String) The ID of the Load Balancer.
      * 
      */
     public String id() {
@@ -201,7 +201,7 @@ public final class GetLoadBalancersBalancer {
         return this.loadBalancerBusinessStatus;
     }
     /**
-     * @return Field `loadBalancerBussinessStatus` has been deprecated from provider version 1.142.0. New field `loadBalancerBusinessStatus` instead.
+     * @return Field `loadBalancerBussinessStatus` has been deprecated from provider version 1.142.0. New field `loadBalancerBusinessStatus` instead. Valid values: `Abnormal`, `Normal`.
      * 
      * @deprecated Field &#39;load_balancer_bussiness_status&#39; has been deprecated from provider version 1.142.0 and it will be removed in the future version. Please use the new parameter &#39;load_balancer_business_status&#39; instead.
      * 
@@ -211,14 +211,14 @@ public final class GetLoadBalancersBalancer {
         return this.loadBalancerBussinessStatus;
     }
     /**
-     * @return The edition of the ALB instance.
+     * @return (String) The edition of the ALB instance.
      * 
      */
     public String loadBalancerEdition() {
         return this.loadBalancerEdition;
     }
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public String loadBalancerId() {

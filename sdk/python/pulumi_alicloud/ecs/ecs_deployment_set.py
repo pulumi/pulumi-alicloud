@@ -19,24 +19,32 @@ __all__ = ['EcsDeploymentSetArgs', 'EcsDeploymentSet']
 @pulumi.input_type
 class EcsDeploymentSetArgs:
     def __init__(__self__, *,
+                 affinity: pulumi.Input[Optional[_builtins.int]] = None,
                  deployment_set_name: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  domain: pulumi.Input[Optional[_builtins.str]] = None,
                  granularity: pulumi.Input[Optional[_builtins.str]] = None,
+                 group_count: pulumi.Input[Optional[_builtins.int]] = None,
                  on_unable_to_redeploy_failed_instance: pulumi.Input[Optional[_builtins.str]] = None,
-                 strategy: pulumi.Input[Optional[_builtins.str]] = None):
+                 strategy: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a EcsDeploymentSet resource.
 
+        :param pulumi.Input[_builtins.int] affinity: The affinity level of the deployment set. Instances in the deployment set are distributed according to this affinity. Valid values: `1` to `10`. Defaults to `1` when omitted during creation. Removing this argument after creation retains the current remote value instead of resetting it to `1`. **NOTE:** This parameter can be set only when `strategy` is `Availability`.
         :param pulumi.Input[_builtins.str] deployment_set_name: The name of the deployment set. The name must be `2` to `128` characters in length and can contain letters, digits, colons (:), underscores (_), and hyphens (-). It must start with a letter and cannot start with `http://` or `https://`.
         :param pulumi.Input[_builtins.str] description: The description of the deployment set. The description must be `2` to `256` characters in length and cannot start with `http://` or `https://`.
-        :param pulumi.Input[_builtins.str] domain: Field `domain` has been deprecated from provider version 1.243.0.
-        :param pulumi.Input[_builtins.str] granularity: Field `granularity` has been deprecated from provider version 1.243.0.
+        :param pulumi.Input[_builtins.str] domain: Field `domain` has been deprecated from provider version 1.243.0. Valid values: `Default`.
+        :param pulumi.Input[_builtins.str] granularity: Field `granularity` has been deprecated from provider version 1.243.0. Valid values: `Host`, `Sw`, `Rack`. Values read from the API are normalized to this legacy capitalization.
+        :param pulumi.Input[_builtins.int] group_count: The number of groups for the deployment set group high availability policy. Valid values: `1` to `7`. Defaults to `3`. **NOTE:** This parameter takes effect only when `strategy` is set to `AvailabilityGroup`.
         :param pulumi.Input[_builtins.str] on_unable_to_redeploy_failed_instance: The emergency solution to use in the situation where instances in the deployment set cannot be evenly distributed to different zones due to resource insufficiency after the instances failover. Valid values:
                - `CancelMembershipAndStart` - Removes the instances from the deployment set and starts the instances immediately after they are failed over.
                - `KeepStopped`- Leaves the instances in the Stopped state and starts them after resources are replenished.
         :param pulumi.Input[_builtins.str] strategy: The deployment strategy. Default value: `Availability`. Valid values: `Availability`, `AvailabilityGroup`, `LowLatency`.
+        :param pulumi.Input[_builtins.str] type: The deployment type. Defaults to `host`. Valid values: `host` (physical machine), `sw` (switch), and `rack` (rack). **NOTE:** This parameter can be set only when `strategy` is `Availability`.
         """
+        if affinity is not None:
+            pulumi.set(__self__, "affinity", affinity)
         if deployment_set_name is not None:
             pulumi.set(__self__, "deployment_set_name", deployment_set_name)
         if description is not None:
@@ -51,10 +59,26 @@ class EcsDeploymentSetArgs:
             pulumi.log.warn("""granularity is deprecated: Field `granularity` has been deprecated from provider version 1.243.0.""")
         if granularity is not None:
             pulumi.set(__self__, "granularity", granularity)
+        if group_count is not None:
+            pulumi.set(__self__, "group_count", group_count)
         if on_unable_to_redeploy_failed_instance is not None:
             pulumi.set(__self__, "on_unable_to_redeploy_failed_instance", on_unable_to_redeploy_failed_instance)
         if strategy is not None:
             pulumi.set(__self__, "strategy", strategy)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def affinity(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The affinity level of the deployment set. Instances in the deployment set are distributed according to this affinity. Valid values: `1` to `10`. Defaults to `1` when omitted during creation. Removing this argument after creation retains the current remote value instead of resetting it to `1`. **NOTE:** This parameter can be set only when `strategy` is `Availability`.
+        """
+        return pulumi.get(self, "affinity")
+
+    @affinity.setter
+    def affinity(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "affinity", value)
 
     @_builtins.property
     @pulumi.getter(name="deploymentSetName")
@@ -85,7 +109,7 @@ class EcsDeploymentSetArgs:
     @_utilities.deprecated("""Field `domain` has been deprecated from provider version 1.243.0.""")
     def domain(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Field `domain` has been deprecated from provider version 1.243.0.
+        Field `domain` has been deprecated from provider version 1.243.0. Valid values: `Default`.
         """
         return pulumi.get(self, "domain")
 
@@ -98,13 +122,25 @@ class EcsDeploymentSetArgs:
     @_utilities.deprecated("""Field `granularity` has been deprecated from provider version 1.243.0.""")
     def granularity(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Field `granularity` has been deprecated from provider version 1.243.0.
+        Field `granularity` has been deprecated from provider version 1.243.0. Valid values: `Host`, `Sw`, `Rack`. Values read from the API are normalized to this legacy capitalization.
         """
         return pulumi.get(self, "granularity")
 
     @granularity.setter
     def granularity(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "granularity", value)
+
+    @_builtins.property
+    @pulumi.getter(name="groupCount")
+    def group_count(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The number of groups for the deployment set group high availability policy. Valid values: `1` to `7`. Defaults to `3`. **NOTE:** This parameter takes effect only when `strategy` is set to `AvailabilityGroup`.
+        """
+        return pulumi.get(self, "group_count")
+
+    @group_count.setter
+    def group_count(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "group_count", value)
 
     @_builtins.property
     @pulumi.getter(name="onUnableToRedeployFailedInstance")
@@ -131,29 +167,49 @@ class EcsDeploymentSetArgs:
     @strategy.setter
     def strategy(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "strategy", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The deployment type. Defaults to `host`. Valid values: `host` (physical machine), `sw` (switch), and `rack` (rack). **NOTE:** This parameter can be set only when `strategy` is `Availability`.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "type", value)
 
 
 @pulumi.input_type
 class _EcsDeploymentSetState:
     def __init__(__self__, *,
+                 affinity: pulumi.Input[Optional[_builtins.int]] = None,
                  deployment_set_name: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  domain: pulumi.Input[Optional[_builtins.str]] = None,
                  granularity: pulumi.Input[Optional[_builtins.str]] = None,
+                 group_count: pulumi.Input[Optional[_builtins.int]] = None,
                  on_unable_to_redeploy_failed_instance: pulumi.Input[Optional[_builtins.str]] = None,
-                 strategy: pulumi.Input[Optional[_builtins.str]] = None):
+                 strategy: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering EcsDeploymentSet resources.
 
+        :param pulumi.Input[_builtins.int] affinity: The affinity level of the deployment set. Instances in the deployment set are distributed according to this affinity. Valid values: `1` to `10`. Defaults to `1` when omitted during creation. Removing this argument after creation retains the current remote value instead of resetting it to `1`. **NOTE:** This parameter can be set only when `strategy` is `Availability`.
         :param pulumi.Input[_builtins.str] deployment_set_name: The name of the deployment set. The name must be `2` to `128` characters in length and can contain letters, digits, colons (:), underscores (_), and hyphens (-). It must start with a letter and cannot start with `http://` or `https://`.
         :param pulumi.Input[_builtins.str] description: The description of the deployment set. The description must be `2` to `256` characters in length and cannot start with `http://` or `https://`.
-        :param pulumi.Input[_builtins.str] domain: Field `domain` has been deprecated from provider version 1.243.0.
-        :param pulumi.Input[_builtins.str] granularity: Field `granularity` has been deprecated from provider version 1.243.0.
+        :param pulumi.Input[_builtins.str] domain: Field `domain` has been deprecated from provider version 1.243.0. Valid values: `Default`.
+        :param pulumi.Input[_builtins.str] granularity: Field `granularity` has been deprecated from provider version 1.243.0. Valid values: `Host`, `Sw`, `Rack`. Values read from the API are normalized to this legacy capitalization.
+        :param pulumi.Input[_builtins.int] group_count: The number of groups for the deployment set group high availability policy. Valid values: `1` to `7`. Defaults to `3`. **NOTE:** This parameter takes effect only when `strategy` is set to `AvailabilityGroup`.
         :param pulumi.Input[_builtins.str] on_unable_to_redeploy_failed_instance: The emergency solution to use in the situation where instances in the deployment set cannot be evenly distributed to different zones due to resource insufficiency after the instances failover. Valid values:
                - `CancelMembershipAndStart` - Removes the instances from the deployment set and starts the instances immediately after they are failed over.
                - `KeepStopped`- Leaves the instances in the Stopped state and starts them after resources are replenished.
         :param pulumi.Input[_builtins.str] strategy: The deployment strategy. Default value: `Availability`. Valid values: `Availability`, `AvailabilityGroup`, `LowLatency`.
+        :param pulumi.Input[_builtins.str] type: The deployment type. Defaults to `host`. Valid values: `host` (physical machine), `sw` (switch), and `rack` (rack). **NOTE:** This parameter can be set only when `strategy` is `Availability`.
         """
+        if affinity is not None:
+            pulumi.set(__self__, "affinity", affinity)
         if deployment_set_name is not None:
             pulumi.set(__self__, "deployment_set_name", deployment_set_name)
         if description is not None:
@@ -168,10 +224,26 @@ class _EcsDeploymentSetState:
             pulumi.log.warn("""granularity is deprecated: Field `granularity` has been deprecated from provider version 1.243.0.""")
         if granularity is not None:
             pulumi.set(__self__, "granularity", granularity)
+        if group_count is not None:
+            pulumi.set(__self__, "group_count", group_count)
         if on_unable_to_redeploy_failed_instance is not None:
             pulumi.set(__self__, "on_unable_to_redeploy_failed_instance", on_unable_to_redeploy_failed_instance)
         if strategy is not None:
             pulumi.set(__self__, "strategy", strategy)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def affinity(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The affinity level of the deployment set. Instances in the deployment set are distributed according to this affinity. Valid values: `1` to `10`. Defaults to `1` when omitted during creation. Removing this argument after creation retains the current remote value instead of resetting it to `1`. **NOTE:** This parameter can be set only when `strategy` is `Availability`.
+        """
+        return pulumi.get(self, "affinity")
+
+    @affinity.setter
+    def affinity(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "affinity", value)
 
     @_builtins.property
     @pulumi.getter(name="deploymentSetName")
@@ -202,7 +274,7 @@ class _EcsDeploymentSetState:
     @_utilities.deprecated("""Field `domain` has been deprecated from provider version 1.243.0.""")
     def domain(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Field `domain` has been deprecated from provider version 1.243.0.
+        Field `domain` has been deprecated from provider version 1.243.0. Valid values: `Default`.
         """
         return pulumi.get(self, "domain")
 
@@ -215,13 +287,25 @@ class _EcsDeploymentSetState:
     @_utilities.deprecated("""Field `granularity` has been deprecated from provider version 1.243.0.""")
     def granularity(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Field `granularity` has been deprecated from provider version 1.243.0.
+        Field `granularity` has been deprecated from provider version 1.243.0. Valid values: `Host`, `Sw`, `Rack`. Values read from the API are normalized to this legacy capitalization.
         """
         return pulumi.get(self, "granularity")
 
     @granularity.setter
     def granularity(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "granularity", value)
+
+    @_builtins.property
+    @pulumi.getter(name="groupCount")
+    def group_count(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The number of groups for the deployment set group high availability policy. Valid values: `1` to `7`. Defaults to `3`. **NOTE:** This parameter takes effect only when `strategy` is set to `AvailabilityGroup`.
+        """
+        return pulumi.get(self, "group_count")
+
+    @group_count.setter
+    def group_count(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "group_count", value)
 
     @_builtins.property
     @pulumi.getter(name="onUnableToRedeployFailedInstance")
@@ -248,6 +332,18 @@ class _EcsDeploymentSetState:
     @strategy.setter
     def strategy(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "strategy", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The deployment type. Defaults to `host`. Valid values: `host` (physical machine), `sw` (switch), and `rack` (rack). **NOTE:** This parameter can be set only when `strategy` is `Availability`.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "type", value)
 
 
 @pulumi.type_token("alicloud:ecs/ecsDeploymentSet:EcsDeploymentSet")
@@ -256,12 +352,15 @@ class EcsDeploymentSet(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 affinity: pulumi.Input[Optional[_builtins.int]] = None,
                  deployment_set_name: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  domain: pulumi.Input[Optional[_builtins.str]] = None,
                  granularity: pulumi.Input[Optional[_builtins.str]] = None,
+                 group_count: pulumi.Input[Optional[_builtins.int]] = None,
                  on_unable_to_redeploy_failed_instance: pulumi.Input[Optional[_builtins.str]] = None,
                  strategy: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         Provides a ECS Deployment Set resource.
@@ -301,14 +400,17 @@ class EcsDeploymentSet(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[_builtins.int] affinity: The affinity level of the deployment set. Instances in the deployment set are distributed according to this affinity. Valid values: `1` to `10`. Defaults to `1` when omitted during creation. Removing this argument after creation retains the current remote value instead of resetting it to `1`. **NOTE:** This parameter can be set only when `strategy` is `Availability`.
         :param pulumi.Input[_builtins.str] deployment_set_name: The name of the deployment set. The name must be `2` to `128` characters in length and can contain letters, digits, colons (:), underscores (_), and hyphens (-). It must start with a letter and cannot start with `http://` or `https://`.
         :param pulumi.Input[_builtins.str] description: The description of the deployment set. The description must be `2` to `256` characters in length and cannot start with `http://` or `https://`.
-        :param pulumi.Input[_builtins.str] domain: Field `domain` has been deprecated from provider version 1.243.0.
-        :param pulumi.Input[_builtins.str] granularity: Field `granularity` has been deprecated from provider version 1.243.0.
+        :param pulumi.Input[_builtins.str] domain: Field `domain` has been deprecated from provider version 1.243.0. Valid values: `Default`.
+        :param pulumi.Input[_builtins.str] granularity: Field `granularity` has been deprecated from provider version 1.243.0. Valid values: `Host`, `Sw`, `Rack`. Values read from the API are normalized to this legacy capitalization.
+        :param pulumi.Input[_builtins.int] group_count: The number of groups for the deployment set group high availability policy. Valid values: `1` to `7`. Defaults to `3`. **NOTE:** This parameter takes effect only when `strategy` is set to `AvailabilityGroup`.
         :param pulumi.Input[_builtins.str] on_unable_to_redeploy_failed_instance: The emergency solution to use in the situation where instances in the deployment set cannot be evenly distributed to different zones due to resource insufficiency after the instances failover. Valid values:
                - `CancelMembershipAndStart` - Removes the instances from the deployment set and starts the instances immediately after they are failed over.
                - `KeepStopped`- Leaves the instances in the Stopped state and starts them after resources are replenished.
         :param pulumi.Input[_builtins.str] strategy: The deployment strategy. Default value: `Availability`. Valid values: `Availability`, `AvailabilityGroup`, `LowLatency`.
+        :param pulumi.Input[_builtins.str] type: The deployment type. Defaults to `host`. Valid values: `host` (physical machine), `sw` (switch), and `rack` (rack). **NOTE:** This parameter can be set only when `strategy` is `Availability`.
         """
         ...
     @overload
@@ -367,12 +469,15 @@ class EcsDeploymentSet(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 affinity: pulumi.Input[Optional[_builtins.int]] = None,
                  deployment_set_name: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  domain: pulumi.Input[Optional[_builtins.str]] = None,
                  granularity: pulumi.Input[Optional[_builtins.str]] = None,
+                 group_count: pulumi.Input[Optional[_builtins.int]] = None,
                  on_unable_to_redeploy_failed_instance: pulumi.Input[Optional[_builtins.str]] = None,
                  strategy: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -382,12 +487,15 @@ class EcsDeploymentSet(pulumi.CustomResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = EcsDeploymentSetArgs.__new__(EcsDeploymentSetArgs)
 
+            __props__.__dict__["affinity"] = affinity
             __props__.__dict__["deployment_set_name"] = deployment_set_name
             __props__.__dict__["description"] = description
             __props__.__dict__["domain"] = domain
             __props__.__dict__["granularity"] = granularity
+            __props__.__dict__["group_count"] = group_count
             __props__.__dict__["on_unable_to_redeploy_failed_instance"] = on_unable_to_redeploy_failed_instance
             __props__.__dict__["strategy"] = strategy
+            __props__.__dict__["type"] = type
         super(EcsDeploymentSet, __self__).__init__(
             'alicloud:ecs/ecsDeploymentSet:EcsDeploymentSet',
             resource_name,
@@ -398,12 +506,15 @@ class EcsDeploymentSet(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            affinity: pulumi.Input[Optional[_builtins.int]] = None,
             deployment_set_name: pulumi.Input[Optional[_builtins.str]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
             domain: pulumi.Input[Optional[_builtins.str]] = None,
             granularity: pulumi.Input[Optional[_builtins.str]] = None,
+            group_count: pulumi.Input[Optional[_builtins.int]] = None,
             on_unable_to_redeploy_failed_instance: pulumi.Input[Optional[_builtins.str]] = None,
-            strategy: pulumi.Input[Optional[_builtins.str]] = None) -> 'EcsDeploymentSet':
+            strategy: pulumi.Input[Optional[_builtins.str]] = None,
+            type: pulumi.Input[Optional[_builtins.str]] = None) -> 'EcsDeploymentSet':
         """
         Get an existing EcsDeploymentSet resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -411,44 +522,64 @@ class EcsDeploymentSet(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[_builtins.int] affinity: The affinity level of the deployment set. Instances in the deployment set are distributed according to this affinity. Valid values: `1` to `10`. Defaults to `1` when omitted during creation. Removing this argument after creation retains the current remote value instead of resetting it to `1`. **NOTE:** This parameter can be set only when `strategy` is `Availability`.
         :param pulumi.Input[_builtins.str] deployment_set_name: The name of the deployment set. The name must be `2` to `128` characters in length and can contain letters, digits, colons (:), underscores (_), and hyphens (-). It must start with a letter and cannot start with `http://` or `https://`.
         :param pulumi.Input[_builtins.str] description: The description of the deployment set. The description must be `2` to `256` characters in length and cannot start with `http://` or `https://`.
-        :param pulumi.Input[_builtins.str] domain: Field `domain` has been deprecated from provider version 1.243.0.
-        :param pulumi.Input[_builtins.str] granularity: Field `granularity` has been deprecated from provider version 1.243.0.
+        :param pulumi.Input[_builtins.str] domain: Field `domain` has been deprecated from provider version 1.243.0. Valid values: `Default`.
+        :param pulumi.Input[_builtins.str] granularity: Field `granularity` has been deprecated from provider version 1.243.0. Valid values: `Host`, `Sw`, `Rack`. Values read from the API are normalized to this legacy capitalization.
+        :param pulumi.Input[_builtins.int] group_count: The number of groups for the deployment set group high availability policy. Valid values: `1` to `7`. Defaults to `3`. **NOTE:** This parameter takes effect only when `strategy` is set to `AvailabilityGroup`.
         :param pulumi.Input[_builtins.str] on_unable_to_redeploy_failed_instance: The emergency solution to use in the situation where instances in the deployment set cannot be evenly distributed to different zones due to resource insufficiency after the instances failover. Valid values:
                - `CancelMembershipAndStart` - Removes the instances from the deployment set and starts the instances immediately after they are failed over.
                - `KeepStopped`- Leaves the instances in the Stopped state and starts them after resources are replenished.
         :param pulumi.Input[_builtins.str] strategy: The deployment strategy. Default value: `Availability`. Valid values: `Availability`, `AvailabilityGroup`, `LowLatency`.
+        :param pulumi.Input[_builtins.str] type: The deployment type. Defaults to `host`. Valid values: `host` (physical machine), `sw` (switch), and `rack` (rack). **NOTE:** This parameter can be set only when `strategy` is `Availability`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
         __props__ = _EcsDeploymentSetState.__new__(_EcsDeploymentSetState)
 
+        __props__.__dict__["affinity"] = affinity
         __props__.__dict__["deployment_set_name"] = deployment_set_name
         __props__.__dict__["description"] = description
         __props__.__dict__["domain"] = domain
         __props__.__dict__["granularity"] = granularity
+        __props__.__dict__["group_count"] = group_count
         __props__.__dict__["on_unable_to_redeploy_failed_instance"] = on_unable_to_redeploy_failed_instance
         __props__.__dict__["strategy"] = strategy
+        __props__.__dict__["type"] = type
         return EcsDeploymentSet(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            affinity: pulumi.Input[Optional[_builtins.int]] = None,
             deployment_set_name: pulumi.Input[Optional[_builtins.str]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
             domain: pulumi.Input[Optional[_builtins.str]] = None,
             granularity: pulumi.Input[Optional[_builtins.str]] = None,
+            group_count: pulumi.Input[Optional[_builtins.int]] = None,
             on_unable_to_redeploy_failed_instance: pulumi.Input[Optional[_builtins.str]] = None,
-            strategy: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+            strategy: pulumi.Input[Optional[_builtins.str]] = None,
+            type: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
+        __props__["affinity"] = affinity
         __props__["deploymentSetName"] = deployment_set_name
         __props__["description"] = description
         __props__["domain"] = domain
         __props__["granularity"] = granularity
+        __props__["groupCount"] = group_count
         __props__["onUnableToRedeployFailedInstance"] = on_unable_to_redeploy_failed_instance
         __props__["strategy"] = strategy
+        __props__["type"] = type
         return pulumi.runtime.exists_resource(None, 'alicloud:ecs/ecsDeploymentSet:EcsDeploymentSet', id, __props__, opts or pulumi.ResourceOptions())
+
+    @_builtins.property
+    @pulumi.getter
+    def affinity(self) -> pulumi.Output[_builtins.int]:
+        """
+        The affinity level of the deployment set. Instances in the deployment set are distributed according to this affinity. Valid values: `1` to `10`. Defaults to `1` when omitted during creation. Removing this argument after creation retains the current remote value instead of resetting it to `1`. **NOTE:** This parameter can be set only when `strategy` is `Availability`.
+        """
+        return pulumi.get(self, "affinity")
 
     @_builtins.property
     @pulumi.getter(name="deploymentSetName")
@@ -471,7 +602,7 @@ class EcsDeploymentSet(pulumi.CustomResource):
     @_utilities.deprecated("""Field `domain` has been deprecated from provider version 1.243.0.""")
     def domain(self) -> pulumi.Output[_builtins.str]:
         """
-        Field `domain` has been deprecated from provider version 1.243.0.
+        Field `domain` has been deprecated from provider version 1.243.0. Valid values: `Default`.
         """
         return pulumi.get(self, "domain")
 
@@ -480,9 +611,17 @@ class EcsDeploymentSet(pulumi.CustomResource):
     @_utilities.deprecated("""Field `granularity` has been deprecated from provider version 1.243.0.""")
     def granularity(self) -> pulumi.Output[_builtins.str]:
         """
-        Field `granularity` has been deprecated from provider version 1.243.0.
+        Field `granularity` has been deprecated from provider version 1.243.0. Valid values: `Host`, `Sw`, `Rack`. Values read from the API are normalized to this legacy capitalization.
         """
         return pulumi.get(self, "granularity")
+
+    @_builtins.property
+    @pulumi.getter(name="groupCount")
+    def group_count(self) -> pulumi.Output[_builtins.int]:
+        """
+        The number of groups for the deployment set group high availability policy. Valid values: `1` to `7`. Defaults to `3`. **NOTE:** This parameter takes effect only when `strategy` is set to `AvailabilityGroup`.
+        """
+        return pulumi.get(self, "group_count")
 
     @_builtins.property
     @pulumi.getter(name="onUnableToRedeployFailedInstance")
@@ -501,4 +640,12 @@ class EcsDeploymentSet(pulumi.CustomResource):
         The deployment strategy. Default value: `Availability`. Valid values: `Availability`, `AvailabilityGroup`, `LowLatency`.
         """
         return pulumi.get(self, "strategy")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Output[_builtins.str]:
+        """
+        The deployment type. Defaults to `host`. Valid values: `host` (physical machine), `sw` (switch), and `rack` (rack). **NOTE:** This parameter can be set only when `strategy` is `Availability`.
+        """
+        return pulumi.get(self, "type")
 

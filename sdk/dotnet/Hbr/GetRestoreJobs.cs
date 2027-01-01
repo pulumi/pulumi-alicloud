@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Hbr
         /// <summary>
         /// This data source provides the Hbr Restore Jobs of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.133.0+.
+        /// &gt; **NOTE:** Available since v1.133.0.
         /// 
         /// ## Example Usage
         /// 
@@ -55,7 +55,7 @@ namespace Pulumi.AliCloud.Hbr
         /// <summary>
         /// This data source provides the Hbr Restore Jobs of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.133.0+.
+        /// &gt; **NOTE:** Available since v1.133.0.
         /// 
         /// ## Example Usage
         /// 
@@ -96,7 +96,7 @@ namespace Pulumi.AliCloud.Hbr
         /// <summary>
         /// This data source provides the Hbr Restore Jobs of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.133.0+.
+        /// &gt; **NOTE:** Available since v1.133.0.
         /// 
         /// ## Example Usage
         /// 
@@ -157,7 +157,7 @@ namespace Pulumi.AliCloud.Hbr
         }
 
         /// <summary>
-        /// The Recovery Destination Types. Valid values: `ECS_FILE`, `NAS`, `OSS`,`OTS_TABLE`, `UDM_ECS_ROLLBACK`.
+        /// The Recovery Destination Types. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`, `UDM_ECS_ROLLBACK`, `CPFS`.
         /// </summary>
         [Input("restoreType", required: true)]
         public string RestoreType { get; set; } = null!;
@@ -166,7 +166,7 @@ namespace Pulumi.AliCloud.Hbr
         private List<string>? _sourceTypes;
 
         /// <summary>
-        /// The list of data source types. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`,`UDM_ECS_ROLLBACK`.
+        /// The list of data source types. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`, `UDM_ECS`, `CPFS`, `COMMON_FILE_SYSTEM`.
         /// </summary>
         public List<string> SourceTypes
         {
@@ -196,7 +196,7 @@ namespace Pulumi.AliCloud.Hbr
         private List<string>? _targetFileSystemIds;
 
         /// <summary>
-        /// Valid while SourceType equals `NAS`. The list of destination File System IDs.
+        /// Valid while `SourceType` equals `NAS` or `CPFS`. The list of destination File System IDs.
         /// </summary>
         public List<string> TargetFileSystemIds
         {
@@ -255,7 +255,7 @@ namespace Pulumi.AliCloud.Hbr
         }
 
         /// <summary>
-        /// The Recovery Destination Types. Valid values: `ECS_FILE`, `NAS`, `OSS`,`OTS_TABLE`, `UDM_ECS_ROLLBACK`.
+        /// The Recovery Destination Types. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`, `UDM_ECS_ROLLBACK`, `CPFS`.
         /// </summary>
         [Input("restoreType", required: true)]
         public Input<string> RestoreType { get; set; } = null!;
@@ -264,7 +264,7 @@ namespace Pulumi.AliCloud.Hbr
         private InputList<string>? _sourceTypes;
 
         /// <summary>
-        /// The list of data source types. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`,`UDM_ECS_ROLLBACK`.
+        /// The list of data source types. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`, `UDM_ECS`, `CPFS`, `COMMON_FILE_SYSTEM`.
         /// </summary>
         public InputList<string> SourceTypes
         {
@@ -294,7 +294,7 @@ namespace Pulumi.AliCloud.Hbr
         private InputList<string>? _targetFileSystemIds;
 
         /// <summary>
-        /// Valid while SourceType equals `NAS`. The list of destination File System IDs.
+        /// Valid while `SourceType` equals `NAS` or `CPFS`. The list of destination File System IDs.
         /// </summary>
         public InputList<string> TargetFileSystemIds
         {
@@ -340,16 +340,43 @@ namespace Pulumi.AliCloud.Hbr
         /// The provider-assigned unique ID for this managed resource.
         /// </summary>
         public readonly string Id;
+        /// <summary>
+        /// (List) A list of restore job IDs.
+        /// </summary>
         public readonly ImmutableArray<string> Ids;
+        /// <summary>
+        /// A list of Hbr restore jobs.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetRestoreJobsJobResult> Jobs;
         public readonly string? OutputFile;
         public readonly ImmutableArray<string> RestoreIds;
+        /// <summary>
+        /// (String) The type of recovery destination. Valid Values: `ECS_FILE`, `OSS`, `NAS`, `OTS_TABLE`, `UDM_ECS_ROLLBACK`, `CPFS`.
+        /// </summary>
         public readonly string RestoreType;
+        /// <summary>
+        /// (String) The type of data source. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`, `UDM_ECS`, `CPFS`, `COMMON_FILE_SYSTEM`.
+        /// </summary>
         public readonly ImmutableArray<string> SourceTypes;
+        /// <summary>
+        /// (String) The status of restore job.
+        /// </summary>
         public readonly string? Status;
+        /// <summary>
+        /// (String) The name of target ofo OSS bucket.
+        /// </summary>
         public readonly ImmutableArray<string> TargetBuckets;
+        /// <summary>
+        /// (String) The ID of destination file system.
+        /// </summary>
         public readonly ImmutableArray<string> TargetFileSystemIds;
+        /// <summary>
+        /// (String) The ID of target ECS instance.
+        /// </summary>
         public readonly ImmutableArray<string> TargetInstanceIds;
+        /// <summary>
+        /// (String) The ID of backup vault.
+        /// </summary>
         public readonly ImmutableArray<string> VaultIds;
 
         [OutputConstructor]

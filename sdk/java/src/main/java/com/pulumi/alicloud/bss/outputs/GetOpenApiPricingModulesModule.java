@@ -13,17 +13,17 @@ import java.util.Objects;
 @CustomType
 public final class GetOpenApiPricingModulesModule {
     /**
-     * @return Property Code.
+     * @return (String) Property Code.
      * 
      */
     private String code;
     /**
-     * @return A list of Price Module IDs.
+     * @return (String) The ID of the pricing module. The value is formulated as `&lt;product_code&gt;:&lt;product_type&gt;:&lt;subscription_type&gt;:&lt;code&gt;`.
      * 
      */
     private String id;
     /**
-     * @return Attribute name.
+     * @return (String) Attribute name.
      * 
      */
     private String pricingModuleName;
@@ -38,14 +38,14 @@ public final class GetOpenApiPricingModulesModule {
      */
     private String productType;
     /**
-     * @return Subscription type. Value:
-     * * Subscription: Prepaid.
-     * * PayAsYouGo: postpaid.
+     * @return Subscription type. Supported values:
+     * - `Subscription`: Prepaid.
+     * - `PayAsYouGo`: Postpaid.
      * 
      */
     private String subscriptionType;
     /**
-     * @return Attribute unit.
+     * @return (String) Attribute unit.
      * 
      */
     private String unit;
@@ -57,21 +57,21 @@ public final class GetOpenApiPricingModulesModule {
 
     private GetOpenApiPricingModulesModule() {}
     /**
-     * @return Property Code.
+     * @return (String) Property Code.
      * 
      */
     public String code() {
         return this.code;
     }
     /**
-     * @return A list of Price Module IDs.
+     * @return (String) The ID of the pricing module. The value is formulated as `&lt;product_code&gt;:&lt;product_type&gt;:&lt;subscription_type&gt;:&lt;code&gt;`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Attribute name.
+     * @return (String) Attribute name.
      * 
      */
     public String pricingModuleName() {
@@ -92,16 +92,16 @@ public final class GetOpenApiPricingModulesModule {
         return this.productType;
     }
     /**
-     * @return Subscription type. Value:
-     * * Subscription: Prepaid.
-     * * PayAsYouGo: postpaid.
+     * @return Subscription type. Supported values:
+     * - `Subscription`: Prepaid.
+     * - `PayAsYouGo`: Postpaid.
      * 
      */
     public String subscriptionType() {
         return this.subscriptionType;
     }
     /**
-     * @return Attribute unit.
+     * @return (String) Attribute unit.
      * 
      */
     public String unit() {

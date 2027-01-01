@@ -31,6 +31,8 @@ class ListenerArgs:
                  backend_port: pulumi.Input[Optional[_builtins.int]] = None,
                  bandwidth: pulumi.Input[Optional[_builtins.int]] = None,
                  ca_certificate_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 connection_drain: pulumi.Input[Optional[_builtins.str]] = None,
+                 connection_drain_timeout: pulumi.Input[Optional[_builtins.int]] = None,
                  cookie: pulumi.Input[Optional[_builtins.str]] = None,
                  cookie_timeout: pulumi.Input[Optional[_builtins.int]] = None,
                  delete_protection_validation: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -42,9 +44,11 @@ class ListenerArgs:
                  health_check: pulumi.Input[Optional[_builtins.str]] = None,
                  health_check_connect_port: pulumi.Input[Optional[_builtins.int]] = None,
                  health_check_domain: pulumi.Input[Optional[_builtins.str]] = None,
+                 health_check_exp: pulumi.Input[Optional[_builtins.str]] = None,
                  health_check_http_code: pulumi.Input[Optional[_builtins.str]] = None,
                  health_check_interval: pulumi.Input[Optional[_builtins.int]] = None,
                  health_check_method: pulumi.Input[Optional[_builtins.str]] = None,
+                 health_check_req: pulumi.Input[Optional[_builtins.str]] = None,
                  health_check_timeout: pulumi.Input[Optional[_builtins.int]] = None,
                  health_check_type: pulumi.Input[Optional[_builtins.str]] = None,
                  health_check_uri: pulumi.Input[Optional[_builtins.str]] = None,
@@ -61,6 +65,7 @@ class ListenerArgs:
                  ssl_certificate_id: pulumi.Input[Optional[_builtins.str]] = None,
                  sticky_session: pulumi.Input[Optional[_builtins.str]] = None,
                  sticky_session_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 syn_proxy: pulumi.Input[Optional[_builtins.str]] = None,
                  tls_cipher_policy: pulumi.Input[Optional[_builtins.str]] = None,
                  unhealthy_threshold: pulumi.Input[Optional[_builtins.int]] = None,
                  x_forwarded_for: pulumi.Input[Optional['ListenerXForwardedForArgs']] = None):
@@ -89,6 +94,10 @@ class ListenerArgs:
             pulumi.set(__self__, "bandwidth", bandwidth)
         if ca_certificate_id is not None:
             pulumi.set(__self__, "ca_certificate_id", ca_certificate_id)
+        if connection_drain is not None:
+            pulumi.set(__self__, "connection_drain", connection_drain)
+        if connection_drain_timeout is not None:
+            pulumi.set(__self__, "connection_drain_timeout", connection_drain_timeout)
         if cookie is not None:
             pulumi.set(__self__, "cookie", cookie)
         if cookie_timeout is not None:
@@ -111,12 +120,16 @@ class ListenerArgs:
             pulumi.set(__self__, "health_check_connect_port", health_check_connect_port)
         if health_check_domain is not None:
             pulumi.set(__self__, "health_check_domain", health_check_domain)
+        if health_check_exp is not None:
+            pulumi.set(__self__, "health_check_exp", health_check_exp)
         if health_check_http_code is not None:
             pulumi.set(__self__, "health_check_http_code", health_check_http_code)
         if health_check_interval is not None:
             pulumi.set(__self__, "health_check_interval", health_check_interval)
         if health_check_method is not None:
             pulumi.set(__self__, "health_check_method", health_check_method)
+        if health_check_req is not None:
+            pulumi.set(__self__, "health_check_req", health_check_req)
         if health_check_timeout is not None:
             pulumi.set(__self__, "health_check_timeout", health_check_timeout)
         if health_check_type is not None:
@@ -152,6 +165,8 @@ class ListenerArgs:
             pulumi.set(__self__, "sticky_session", sticky_session)
         if sticky_session_type is not None:
             pulumi.set(__self__, "sticky_session_type", sticky_session_type)
+        if syn_proxy is not None:
+            pulumi.set(__self__, "syn_proxy", syn_proxy)
         if tls_cipher_policy is not None:
             pulumi.set(__self__, "tls_cipher_policy", tls_cipher_policy)
         if unhealthy_threshold is not None:
@@ -249,6 +264,24 @@ class ListenerArgs:
     @ca_certificate_id.setter
     def ca_certificate_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "ca_certificate_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="connectionDrain")
+    def connection_drain(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "connection_drain")
+
+    @connection_drain.setter
+    def connection_drain(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "connection_drain", value)
+
+    @_builtins.property
+    @pulumi.getter(name="connectionDrainTimeout")
+    def connection_drain_timeout(self) -> pulumi.Input[Optional[_builtins.int]]:
+        return pulumi.get(self, "connection_drain_timeout")
+
+    @connection_drain_timeout.setter
+    def connection_drain_timeout(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "connection_drain_timeout", value)
 
     @_builtins.property
     @pulumi.getter
@@ -350,6 +383,15 @@ class ListenerArgs:
         pulumi.set(self, "health_check_domain", value)
 
     @_builtins.property
+    @pulumi.getter(name="healthCheckExp")
+    def health_check_exp(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "health_check_exp")
+
+    @health_check_exp.setter
+    def health_check_exp(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "health_check_exp", value)
+
+    @_builtins.property
     @pulumi.getter(name="healthCheckHttpCode")
     def health_check_http_code(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "health_check_http_code")
@@ -375,6 +417,15 @@ class ListenerArgs:
     @health_check_method.setter
     def health_check_method(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "health_check_method", value)
+
+    @_builtins.property
+    @pulumi.getter(name="healthCheckReq")
+    def health_check_req(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "health_check_req")
+
+    @health_check_req.setter
+    def health_check_req(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "health_check_req", value)
 
     @_builtins.property
     @pulumi.getter(name="healthCheckTimeout")
@@ -522,6 +573,15 @@ class ListenerArgs:
         pulumi.set(self, "sticky_session_type", value)
 
     @_builtins.property
+    @pulumi.getter(name="synProxy")
+    def syn_proxy(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "syn_proxy")
+
+    @syn_proxy.setter
+    def syn_proxy(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "syn_proxy", value)
+
+    @_builtins.property
     @pulumi.getter(name="tlsCipherPolicy")
     def tls_cipher_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "tls_cipher_policy")
@@ -562,6 +622,8 @@ class _ListenerState:
                  backend_port: pulumi.Input[Optional[_builtins.int]] = None,
                  bandwidth: pulumi.Input[Optional[_builtins.int]] = None,
                  ca_certificate_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 connection_drain: pulumi.Input[Optional[_builtins.str]] = None,
+                 connection_drain_timeout: pulumi.Input[Optional[_builtins.int]] = None,
                  cookie: pulumi.Input[Optional[_builtins.str]] = None,
                  cookie_timeout: pulumi.Input[Optional[_builtins.int]] = None,
                  delete_protection_validation: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -574,9 +636,11 @@ class _ListenerState:
                  health_check: pulumi.Input[Optional[_builtins.str]] = None,
                  health_check_connect_port: pulumi.Input[Optional[_builtins.int]] = None,
                  health_check_domain: pulumi.Input[Optional[_builtins.str]] = None,
+                 health_check_exp: pulumi.Input[Optional[_builtins.str]] = None,
                  health_check_http_code: pulumi.Input[Optional[_builtins.str]] = None,
                  health_check_interval: pulumi.Input[Optional[_builtins.int]] = None,
                  health_check_method: pulumi.Input[Optional[_builtins.str]] = None,
+                 health_check_req: pulumi.Input[Optional[_builtins.str]] = None,
                  health_check_timeout: pulumi.Input[Optional[_builtins.int]] = None,
                  health_check_type: pulumi.Input[Optional[_builtins.str]] = None,
                  health_check_uri: pulumi.Input[Optional[_builtins.str]] = None,
@@ -595,6 +659,7 @@ class _ListenerState:
                  ssl_certificate_id: pulumi.Input[Optional[_builtins.str]] = None,
                  sticky_session: pulumi.Input[Optional[_builtins.str]] = None,
                  sticky_session_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 syn_proxy: pulumi.Input[Optional[_builtins.str]] = None,
                  tls_cipher_policy: pulumi.Input[Optional[_builtins.str]] = None,
                  unhealthy_threshold: pulumi.Input[Optional[_builtins.int]] = None,
                  x_forwarded_for: pulumi.Input[Optional['ListenerXForwardedForArgs']] = None):
@@ -620,6 +685,10 @@ class _ListenerState:
             pulumi.set(__self__, "bandwidth", bandwidth)
         if ca_certificate_id is not None:
             pulumi.set(__self__, "ca_certificate_id", ca_certificate_id)
+        if connection_drain is not None:
+            pulumi.set(__self__, "connection_drain", connection_drain)
+        if connection_drain_timeout is not None:
+            pulumi.set(__self__, "connection_drain_timeout", connection_drain_timeout)
         if cookie is not None:
             pulumi.set(__self__, "cookie", cookie)
         if cookie_timeout is not None:
@@ -644,12 +713,16 @@ class _ListenerState:
             pulumi.set(__self__, "health_check_connect_port", health_check_connect_port)
         if health_check_domain is not None:
             pulumi.set(__self__, "health_check_domain", health_check_domain)
+        if health_check_exp is not None:
+            pulumi.set(__self__, "health_check_exp", health_check_exp)
         if health_check_http_code is not None:
             pulumi.set(__self__, "health_check_http_code", health_check_http_code)
         if health_check_interval is not None:
             pulumi.set(__self__, "health_check_interval", health_check_interval)
         if health_check_method is not None:
             pulumi.set(__self__, "health_check_method", health_check_method)
+        if health_check_req is not None:
+            pulumi.set(__self__, "health_check_req", health_check_req)
         if health_check_timeout is not None:
             pulumi.set(__self__, "health_check_timeout", health_check_timeout)
         if health_check_type is not None:
@@ -689,6 +762,8 @@ class _ListenerState:
             pulumi.set(__self__, "sticky_session", sticky_session)
         if sticky_session_type is not None:
             pulumi.set(__self__, "sticky_session_type", sticky_session_type)
+        if syn_proxy is not None:
+            pulumi.set(__self__, "syn_proxy", syn_proxy)
         if tls_cipher_policy is not None:
             pulumi.set(__self__, "tls_cipher_policy", tls_cipher_policy)
         if unhealthy_threshold is not None:
@@ -759,6 +834,24 @@ class _ListenerState:
     @ca_certificate_id.setter
     def ca_certificate_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "ca_certificate_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="connectionDrain")
+    def connection_drain(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "connection_drain")
+
+    @connection_drain.setter
+    def connection_drain(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "connection_drain", value)
+
+    @_builtins.property
+    @pulumi.getter(name="connectionDrainTimeout")
+    def connection_drain_timeout(self) -> pulumi.Input[Optional[_builtins.int]]:
+        return pulumi.get(self, "connection_drain_timeout")
+
+    @connection_drain_timeout.setter
+    def connection_drain_timeout(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "connection_drain_timeout", value)
 
     @_builtins.property
     @pulumi.getter
@@ -869,6 +962,15 @@ class _ListenerState:
         pulumi.set(self, "health_check_domain", value)
 
     @_builtins.property
+    @pulumi.getter(name="healthCheckExp")
+    def health_check_exp(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "health_check_exp")
+
+    @health_check_exp.setter
+    def health_check_exp(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "health_check_exp", value)
+
+    @_builtins.property
     @pulumi.getter(name="healthCheckHttpCode")
     def health_check_http_code(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "health_check_http_code")
@@ -894,6 +996,15 @@ class _ListenerState:
     @health_check_method.setter
     def health_check_method(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "health_check_method", value)
+
+    @_builtins.property
+    @pulumi.getter(name="healthCheckReq")
+    def health_check_req(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "health_check_req")
+
+    @health_check_req.setter
+    def health_check_req(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "health_check_req", value)
 
     @_builtins.property
     @pulumi.getter(name="healthCheckTimeout")
@@ -1059,6 +1170,15 @@ class _ListenerState:
         pulumi.set(self, "sticky_session_type", value)
 
     @_builtins.property
+    @pulumi.getter(name="synProxy")
+    def syn_proxy(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "syn_proxy")
+
+    @syn_proxy.setter
+    def syn_proxy(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "syn_proxy", value)
+
+    @_builtins.property
     @pulumi.getter(name="tlsCipherPolicy")
     def tls_cipher_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "tls_cipher_policy")
@@ -1102,6 +1222,8 @@ class Listener(pulumi.CustomResource):
                  backend_port: pulumi.Input[Optional[_builtins.int]] = None,
                  bandwidth: pulumi.Input[Optional[_builtins.int]] = None,
                  ca_certificate_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 connection_drain: pulumi.Input[Optional[_builtins.str]] = None,
+                 connection_drain_timeout: pulumi.Input[Optional[_builtins.int]] = None,
                  cookie: pulumi.Input[Optional[_builtins.str]] = None,
                  cookie_timeout: pulumi.Input[Optional[_builtins.int]] = None,
                  delete_protection_validation: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -1114,9 +1236,11 @@ class Listener(pulumi.CustomResource):
                  health_check: pulumi.Input[Optional[_builtins.str]] = None,
                  health_check_connect_port: pulumi.Input[Optional[_builtins.int]] = None,
                  health_check_domain: pulumi.Input[Optional[_builtins.str]] = None,
+                 health_check_exp: pulumi.Input[Optional[_builtins.str]] = None,
                  health_check_http_code: pulumi.Input[Optional[_builtins.str]] = None,
                  health_check_interval: pulumi.Input[Optional[_builtins.int]] = None,
                  health_check_method: pulumi.Input[Optional[_builtins.str]] = None,
+                 health_check_req: pulumi.Input[Optional[_builtins.str]] = None,
                  health_check_timeout: pulumi.Input[Optional[_builtins.int]] = None,
                  health_check_type: pulumi.Input[Optional[_builtins.str]] = None,
                  health_check_uri: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1135,6 +1259,7 @@ class Listener(pulumi.CustomResource):
                  ssl_certificate_id: pulumi.Input[Optional[_builtins.str]] = None,
                  sticky_session: pulumi.Input[Optional[_builtins.str]] = None,
                  sticky_session_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 syn_proxy: pulumi.Input[Optional[_builtins.str]] = None,
                  tls_cipher_policy: pulumi.Input[Optional[_builtins.str]] = None,
                  unhealthy_threshold: pulumi.Input[Optional[_builtins.int]] = None,
                  x_forwarded_for: pulumi.Input[Optional[Union['ListenerXForwardedForArgs', 'ListenerXForwardedForArgsDict', 'outputs.ListenerXForwardedFor']]] = None,
@@ -1160,22 +1285,18 @@ class Listener(pulumi.CustomResource):
         ```python
         import pulumi
         import pulumi_alicloud as alicloud
-        import pulumi_random as random
 
         config = pulumi.Config()
         name = config.get("name")
         if name is None:
             name = "tf-example"
-        default = random.Integer("default",
-            min=10000,
-            max=99999)
         listener = alicloud.slb.ApplicationLoadBalancer("listener",
-            load_balancer_name=f"{name}-{default['result']}",
+            load_balancer_name=name,
             internet_charge_type="PayByTraffic",
             address_type="internet",
             instance_charge_type="PayByCLCU")
         listener_acl = alicloud.slb.Acl("listener",
-            name=f"{name}-{default['result']}",
+            name=name,
             ip_version="ipv4")
         listener_listener = alicloud.slb.Listener("listener",
             load_balancer_id=listener.id,
@@ -1205,14 +1326,18 @@ class Listener(pulumi.CustomResource):
             acl_ids=[listener_acl.id],
             request_timeout=80,
             idle_timeout=30)
-        first = alicloud.slb.AclEntryAttachment("first",
+        default = alicloud.slb.AclEntryAttachment("default",
             acl_id=listener_acl.id,
-            entry="10.10.10.0/24",
-            comment="first")
-        second = alicloud.slb.AclEntryAttachment("second",
-            acl_id=listener_acl.id,
-            entry="168.10.10.0/24",
-            comment="second")
+            entries=[
+                {
+                    "entry": "10.10.10.0/24",
+                    "comment": "first",
+                },
+                {
+                    "entry": "168.10.10.0/24",
+                    "comment": "second",
+                },
+            ])
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -1225,7 +1350,7 @@ class Listener(pulumi.CustomResource):
         $ pulumi import alicloud:slb/listener:Listener example <load_balancer_id>:<protocol>:<frontend_port>
         ```
 
-        **NOTE:** Before provider version 1.57.1, Classic Load Balancer (SLB) Load Balancer Listener can be imported using the id, e.g.
+        > **NOTE:** Before provider version 1.57.1, Classic Load Balancer (SLB) Load Balancer Listener can be imported using the id, e.g.
 
         ```sh
         $ pulumi import alicloud:slb/listener:Listener example <load_balancer_id>:<frontend_port>
@@ -1263,22 +1388,18 @@ class Listener(pulumi.CustomResource):
         ```python
         import pulumi
         import pulumi_alicloud as alicloud
-        import pulumi_random as random
 
         config = pulumi.Config()
         name = config.get("name")
         if name is None:
             name = "tf-example"
-        default = random.Integer("default",
-            min=10000,
-            max=99999)
         listener = alicloud.slb.ApplicationLoadBalancer("listener",
-            load_balancer_name=f"{name}-{default['result']}",
+            load_balancer_name=name,
             internet_charge_type="PayByTraffic",
             address_type="internet",
             instance_charge_type="PayByCLCU")
         listener_acl = alicloud.slb.Acl("listener",
-            name=f"{name}-{default['result']}",
+            name=name,
             ip_version="ipv4")
         listener_listener = alicloud.slb.Listener("listener",
             load_balancer_id=listener.id,
@@ -1308,14 +1429,18 @@ class Listener(pulumi.CustomResource):
             acl_ids=[listener_acl.id],
             request_timeout=80,
             idle_timeout=30)
-        first = alicloud.slb.AclEntryAttachment("first",
+        default = alicloud.slb.AclEntryAttachment("default",
             acl_id=listener_acl.id,
-            entry="10.10.10.0/24",
-            comment="first")
-        second = alicloud.slb.AclEntryAttachment("second",
-            acl_id=listener_acl.id,
-            entry="168.10.10.0/24",
-            comment="second")
+            entries=[
+                {
+                    "entry": "10.10.10.0/24",
+                    "comment": "first",
+                },
+                {
+                    "entry": "168.10.10.0/24",
+                    "comment": "second",
+                },
+            ])
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -1328,7 +1453,7 @@ class Listener(pulumi.CustomResource):
         $ pulumi import alicloud:slb/listener:Listener example <load_balancer_id>:<protocol>:<frontend_port>
         ```
 
-        **NOTE:** Before provider version 1.57.1, Classic Load Balancer (SLB) Load Balancer Listener can be imported using the id, e.g.
+        > **NOTE:** Before provider version 1.57.1, Classic Load Balancer (SLB) Load Balancer Listener can be imported using the id, e.g.
 
         ```sh
         $ pulumi import alicloud:slb/listener:Listener example <load_balancer_id>:<frontend_port>
@@ -1357,6 +1482,8 @@ class Listener(pulumi.CustomResource):
                  backend_port: pulumi.Input[Optional[_builtins.int]] = None,
                  bandwidth: pulumi.Input[Optional[_builtins.int]] = None,
                  ca_certificate_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 connection_drain: pulumi.Input[Optional[_builtins.str]] = None,
+                 connection_drain_timeout: pulumi.Input[Optional[_builtins.int]] = None,
                  cookie: pulumi.Input[Optional[_builtins.str]] = None,
                  cookie_timeout: pulumi.Input[Optional[_builtins.int]] = None,
                  delete_protection_validation: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -1369,9 +1496,11 @@ class Listener(pulumi.CustomResource):
                  health_check: pulumi.Input[Optional[_builtins.str]] = None,
                  health_check_connect_port: pulumi.Input[Optional[_builtins.int]] = None,
                  health_check_domain: pulumi.Input[Optional[_builtins.str]] = None,
+                 health_check_exp: pulumi.Input[Optional[_builtins.str]] = None,
                  health_check_http_code: pulumi.Input[Optional[_builtins.str]] = None,
                  health_check_interval: pulumi.Input[Optional[_builtins.int]] = None,
                  health_check_method: pulumi.Input[Optional[_builtins.str]] = None,
+                 health_check_req: pulumi.Input[Optional[_builtins.str]] = None,
                  health_check_timeout: pulumi.Input[Optional[_builtins.int]] = None,
                  health_check_type: pulumi.Input[Optional[_builtins.str]] = None,
                  health_check_uri: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1390,6 +1519,7 @@ class Listener(pulumi.CustomResource):
                  ssl_certificate_id: pulumi.Input[Optional[_builtins.str]] = None,
                  sticky_session: pulumi.Input[Optional[_builtins.str]] = None,
                  sticky_session_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 syn_proxy: pulumi.Input[Optional[_builtins.str]] = None,
                  tls_cipher_policy: pulumi.Input[Optional[_builtins.str]] = None,
                  unhealthy_threshold: pulumi.Input[Optional[_builtins.int]] = None,
                  x_forwarded_for: pulumi.Input[Optional[Union['ListenerXForwardedForArgs', 'ListenerXForwardedForArgsDict', 'outputs.ListenerXForwardedFor']]] = None,
@@ -1409,6 +1539,8 @@ class Listener(pulumi.CustomResource):
             __props__.__dict__["backend_port"] = backend_port
             __props__.__dict__["bandwidth"] = bandwidth
             __props__.__dict__["ca_certificate_id"] = ca_certificate_id
+            __props__.__dict__["connection_drain"] = connection_drain
+            __props__.__dict__["connection_drain_timeout"] = connection_drain_timeout
             __props__.__dict__["cookie"] = cookie
             __props__.__dict__["cookie_timeout"] = cookie_timeout
             __props__.__dict__["delete_protection_validation"] = delete_protection_validation
@@ -1423,9 +1555,11 @@ class Listener(pulumi.CustomResource):
             __props__.__dict__["health_check"] = health_check
             __props__.__dict__["health_check_connect_port"] = health_check_connect_port
             __props__.__dict__["health_check_domain"] = health_check_domain
+            __props__.__dict__["health_check_exp"] = health_check_exp
             __props__.__dict__["health_check_http_code"] = health_check_http_code
             __props__.__dict__["health_check_interval"] = health_check_interval
             __props__.__dict__["health_check_method"] = health_check_method
+            __props__.__dict__["health_check_req"] = health_check_req
             __props__.__dict__["health_check_timeout"] = health_check_timeout
             __props__.__dict__["health_check_type"] = health_check_type
             __props__.__dict__["health_check_uri"] = health_check_uri
@@ -1448,6 +1582,7 @@ class Listener(pulumi.CustomResource):
             __props__.__dict__["ssl_certificate_id"] = ssl_certificate_id
             __props__.__dict__["sticky_session"] = sticky_session
             __props__.__dict__["sticky_session_type"] = sticky_session_type
+            __props__.__dict__["syn_proxy"] = syn_proxy
             __props__.__dict__["tls_cipher_policy"] = tls_cipher_policy
             __props__.__dict__["unhealthy_threshold"] = unhealthy_threshold
             __props__.__dict__["x_forwarded_for"] = x_forwarded_for
@@ -1468,6 +1603,8 @@ class Listener(pulumi.CustomResource):
             backend_port: pulumi.Input[Optional[_builtins.int]] = None,
             bandwidth: pulumi.Input[Optional[_builtins.int]] = None,
             ca_certificate_id: pulumi.Input[Optional[_builtins.str]] = None,
+            connection_drain: pulumi.Input[Optional[_builtins.str]] = None,
+            connection_drain_timeout: pulumi.Input[Optional[_builtins.int]] = None,
             cookie: pulumi.Input[Optional[_builtins.str]] = None,
             cookie_timeout: pulumi.Input[Optional[_builtins.int]] = None,
             delete_protection_validation: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -1480,9 +1617,11 @@ class Listener(pulumi.CustomResource):
             health_check: pulumi.Input[Optional[_builtins.str]] = None,
             health_check_connect_port: pulumi.Input[Optional[_builtins.int]] = None,
             health_check_domain: pulumi.Input[Optional[_builtins.str]] = None,
+            health_check_exp: pulumi.Input[Optional[_builtins.str]] = None,
             health_check_http_code: pulumi.Input[Optional[_builtins.str]] = None,
             health_check_interval: pulumi.Input[Optional[_builtins.int]] = None,
             health_check_method: pulumi.Input[Optional[_builtins.str]] = None,
+            health_check_req: pulumi.Input[Optional[_builtins.str]] = None,
             health_check_timeout: pulumi.Input[Optional[_builtins.int]] = None,
             health_check_type: pulumi.Input[Optional[_builtins.str]] = None,
             health_check_uri: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1501,6 +1640,7 @@ class Listener(pulumi.CustomResource):
             ssl_certificate_id: pulumi.Input[Optional[_builtins.str]] = None,
             sticky_session: pulumi.Input[Optional[_builtins.str]] = None,
             sticky_session_type: pulumi.Input[Optional[_builtins.str]] = None,
+            syn_proxy: pulumi.Input[Optional[_builtins.str]] = None,
             tls_cipher_policy: pulumi.Input[Optional[_builtins.str]] = None,
             unhealthy_threshold: pulumi.Input[Optional[_builtins.int]] = None,
             x_forwarded_for: pulumi.Input[Optional[Union['ListenerXForwardedForArgs', 'ListenerXForwardedForArgsDict', 'outputs.ListenerXForwardedFor']]] = None) -> 'Listener':
@@ -1524,6 +1664,8 @@ class Listener(pulumi.CustomResource):
         __props__.__dict__["backend_port"] = backend_port
         __props__.__dict__["bandwidth"] = bandwidth
         __props__.__dict__["ca_certificate_id"] = ca_certificate_id
+        __props__.__dict__["connection_drain"] = connection_drain
+        __props__.__dict__["connection_drain_timeout"] = connection_drain_timeout
         __props__.__dict__["cookie"] = cookie
         __props__.__dict__["cookie_timeout"] = cookie_timeout
         __props__.__dict__["delete_protection_validation"] = delete_protection_validation
@@ -1536,9 +1678,11 @@ class Listener(pulumi.CustomResource):
         __props__.__dict__["health_check"] = health_check
         __props__.__dict__["health_check_connect_port"] = health_check_connect_port
         __props__.__dict__["health_check_domain"] = health_check_domain
+        __props__.__dict__["health_check_exp"] = health_check_exp
         __props__.__dict__["health_check_http_code"] = health_check_http_code
         __props__.__dict__["health_check_interval"] = health_check_interval
         __props__.__dict__["health_check_method"] = health_check_method
+        __props__.__dict__["health_check_req"] = health_check_req
         __props__.__dict__["health_check_timeout"] = health_check_timeout
         __props__.__dict__["health_check_type"] = health_check_type
         __props__.__dict__["health_check_uri"] = health_check_uri
@@ -1557,6 +1701,7 @@ class Listener(pulumi.CustomResource):
         __props__.__dict__["ssl_certificate_id"] = ssl_certificate_id
         __props__.__dict__["sticky_session"] = sticky_session
         __props__.__dict__["sticky_session_type"] = sticky_session_type
+        __props__.__dict__["syn_proxy"] = syn_proxy
         __props__.__dict__["tls_cipher_policy"] = tls_cipher_policy
         __props__.__dict__["unhealthy_threshold"] = unhealthy_threshold
         __props__.__dict__["x_forwarded_for"] = x_forwarded_for
@@ -1572,6 +1717,8 @@ class Listener(pulumi.CustomResource):
             backend_port: pulumi.Input[Optional[_builtins.int]] = None,
             bandwidth: pulumi.Input[Optional[_builtins.int]] = None,
             ca_certificate_id: pulumi.Input[Optional[_builtins.str]] = None,
+            connection_drain: pulumi.Input[Optional[_builtins.str]] = None,
+            connection_drain_timeout: pulumi.Input[Optional[_builtins.int]] = None,
             cookie: pulumi.Input[Optional[_builtins.str]] = None,
             cookie_timeout: pulumi.Input[Optional[_builtins.int]] = None,
             delete_protection_validation: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -1584,9 +1731,11 @@ class Listener(pulumi.CustomResource):
             health_check: pulumi.Input[Optional[_builtins.str]] = None,
             health_check_connect_port: pulumi.Input[Optional[_builtins.int]] = None,
             health_check_domain: pulumi.Input[Optional[_builtins.str]] = None,
+            health_check_exp: pulumi.Input[Optional[_builtins.str]] = None,
             health_check_http_code: pulumi.Input[Optional[_builtins.str]] = None,
             health_check_interval: pulumi.Input[Optional[_builtins.int]] = None,
             health_check_method: pulumi.Input[Optional[_builtins.str]] = None,
+            health_check_req: pulumi.Input[Optional[_builtins.str]] = None,
             health_check_timeout: pulumi.Input[Optional[_builtins.int]] = None,
             health_check_type: pulumi.Input[Optional[_builtins.str]] = None,
             health_check_uri: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1605,6 +1754,7 @@ class Listener(pulumi.CustomResource):
             ssl_certificate_id: pulumi.Input[Optional[_builtins.str]] = None,
             sticky_session: pulumi.Input[Optional[_builtins.str]] = None,
             sticky_session_type: pulumi.Input[Optional[_builtins.str]] = None,
+            syn_proxy: pulumi.Input[Optional[_builtins.str]] = None,
             tls_cipher_policy: pulumi.Input[Optional[_builtins.str]] = None,
             unhealthy_threshold: pulumi.Input[Optional[_builtins.int]] = None,
             x_forwarded_for: pulumi.Input[Optional[Union['ListenerXForwardedForArgs', 'ListenerXForwardedForArgsDict', 'outputs.ListenerXForwardedFor']]] = None) -> pulumi.Output[bool]:
@@ -1616,6 +1766,8 @@ class Listener(pulumi.CustomResource):
         __props__["backendPort"] = backend_port
         __props__["bandwidth"] = bandwidth
         __props__["caCertificateId"] = ca_certificate_id
+        __props__["connectionDrain"] = connection_drain
+        __props__["connectionDrainTimeout"] = connection_drain_timeout
         __props__["cookie"] = cookie
         __props__["cookieTimeout"] = cookie_timeout
         __props__["deleteProtectionValidation"] = delete_protection_validation
@@ -1628,9 +1780,11 @@ class Listener(pulumi.CustomResource):
         __props__["healthCheck"] = health_check
         __props__["healthCheckConnectPort"] = health_check_connect_port
         __props__["healthCheckDomain"] = health_check_domain
+        __props__["healthCheckExp"] = health_check_exp
         __props__["healthCheckHttpCode"] = health_check_http_code
         __props__["healthCheckInterval"] = health_check_interval
         __props__["healthCheckMethod"] = health_check_method
+        __props__["healthCheckReq"] = health_check_req
         __props__["healthCheckTimeout"] = health_check_timeout
         __props__["healthCheckType"] = health_check_type
         __props__["healthCheckUri"] = health_check_uri
@@ -1649,6 +1803,7 @@ class Listener(pulumi.CustomResource):
         __props__["sslCertificateId"] = ssl_certificate_id
         __props__["stickySession"] = sticky_session
         __props__["stickySessionType"] = sticky_session_type
+        __props__["synProxy"] = syn_proxy
         __props__["tlsCipherPolicy"] = tls_cipher_policy
         __props__["unhealthyThreshold"] = unhealthy_threshold
         __props__["xForwardedFor"] = x_forwarded_for
@@ -1689,6 +1844,16 @@ class Listener(pulumi.CustomResource):
     @pulumi.getter(name="caCertificateId")
     def ca_certificate_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         return pulumi.get(self, "ca_certificate_id")
+
+    @_builtins.property
+    @pulumi.getter(name="connectionDrain")
+    def connection_drain(self) -> pulumi.Output[_builtins.str]:
+        return pulumi.get(self, "connection_drain")
+
+    @_builtins.property
+    @pulumi.getter(name="connectionDrainTimeout")
+    def connection_drain_timeout(self) -> pulumi.Output[_builtins.int]:
+        return pulumi.get(self, "connection_drain_timeout")
 
     @_builtins.property
     @pulumi.getter
@@ -1751,6 +1916,11 @@ class Listener(pulumi.CustomResource):
         return pulumi.get(self, "health_check_domain")
 
     @_builtins.property
+    @pulumi.getter(name="healthCheckExp")
+    def health_check_exp(self) -> pulumi.Output[_builtins.str]:
+        return pulumi.get(self, "health_check_exp")
+
+    @_builtins.property
     @pulumi.getter(name="healthCheckHttpCode")
     def health_check_http_code(self) -> pulumi.Output[_builtins.str]:
         return pulumi.get(self, "health_check_http_code")
@@ -1764,6 +1934,11 @@ class Listener(pulumi.CustomResource):
     @pulumi.getter(name="healthCheckMethod")
     def health_check_method(self) -> pulumi.Output[_builtins.str]:
         return pulumi.get(self, "health_check_method")
+
+    @_builtins.property
+    @pulumi.getter(name="healthCheckReq")
+    def health_check_req(self) -> pulumi.Output[_builtins.str]:
+        return pulumi.get(self, "health_check_req")
 
     @_builtins.property
     @pulumi.getter(name="healthCheckTimeout")
@@ -1855,6 +2030,11 @@ class Listener(pulumi.CustomResource):
     @pulumi.getter(name="stickySessionType")
     def sticky_session_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         return pulumi.get(self, "sticky_session_type")
+
+    @_builtins.property
+    @pulumi.getter(name="synProxy")
+    def syn_proxy(self) -> pulumi.Output[_builtins.str]:
+        return pulumi.get(self, "syn_proxy")
 
     @_builtins.property
     @pulumi.getter(name="tlsCipherPolicy")

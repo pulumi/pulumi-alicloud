@@ -206,7 +206,7 @@ namespace Pulumi.AliCloud.Vpn
         public Output<Outputs.ConnectionBgpConfig> BgpConfig { get; private set; } = null!;
 
         /// <summary>
-        /// The time when the IPsec-VPN connection was created.
+        /// (Int) The time when the IPsec-VPN connection was created.
         /// </summary>
         [Output("createTime")]
         public Output<int> CreateTime { get; private set; } = null!;
@@ -266,16 +266,14 @@ namespace Pulumi.AliCloud.Vpn
         public Output<ImmutableArray<string>> LocalSubnets { get; private set; } = null!;
 
         /// <summary>
-        /// . Field 'name' has been deprecated from provider version 1.216.0. New field 'vpn_connection_name' instead.
+        /// . Field `Name` has been deprecated from provider version 1.216.0. New field `VpnConnectionName` instead.
         /// </summary>
         [Output("name")]
         [Obsolete(@"Field 'name' has been deprecated since provider version 1.216.0. New field 'vpn_connection_name' instead.")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// The network type of the IPsec connection. Value:
-        /// - **public**: public network, indicating that the IPsec connection establishes an encrypted communication channel through the public network.
-        /// - **private**: private network, indicating that the IPsec connection establishes an encrypted communication channel through the private network.
+        /// The network type of the IPsec connection. Supported values:
         /// </summary>
         [Output("networkType")]
         public Output<string?> NetworkType { get; private set; } = null!;
@@ -287,13 +285,13 @@ namespace Pulumi.AliCloud.Vpn
         public Output<ImmutableArray<string>> RemoteSubnets { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the resource group.
+        /// (String) The ID of the resource group.
         /// </summary>
         [Output("resourceGroupId")]
         public Output<string> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The negotiation status of Tunnel.
+        /// (String) The negotiation status of Tunnel.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -443,16 +441,14 @@ namespace Pulumi.AliCloud.Vpn
         }
 
         /// <summary>
-        /// . Field 'name' has been deprecated from provider version 1.216.0. New field 'vpn_connection_name' instead.
+        /// . Field `Name` has been deprecated from provider version 1.216.0. New field `VpnConnectionName` instead.
         /// </summary>
         [Input("name")]
         [Obsolete(@"Field 'name' has been deprecated since provider version 1.216.0. New field 'vpn_connection_name' instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// The network type of the IPsec connection. Value:
-        /// - **public**: public network, indicating that the IPsec connection establishes an encrypted communication channel through the public network.
-        /// - **private**: private network, indicating that the IPsec connection establishes an encrypted communication channel through the private network.
+        /// The network type of the IPsec connection. Supported values:
         /// </summary>
         [Input("networkType")]
         public Input<string>? NetworkType { get; set; }
@@ -528,7 +524,7 @@ namespace Pulumi.AliCloud.Vpn
         public Input<Inputs.ConnectionBgpConfigGetArgs>? BgpConfig { get; set; }
 
         /// <summary>
-        /// The time when the IPsec-VPN connection was created.
+        /// (Int) The time when the IPsec-VPN connection was created.
         /// </summary>
         [Input("createTime")]
         public Input<int>? CreateTime { get; set; }
@@ -594,16 +590,14 @@ namespace Pulumi.AliCloud.Vpn
         }
 
         /// <summary>
-        /// . Field 'name' has been deprecated from provider version 1.216.0. New field 'vpn_connection_name' instead.
+        /// . Field `Name` has been deprecated from provider version 1.216.0. New field `VpnConnectionName` instead.
         /// </summary>
         [Input("name")]
         [Obsolete(@"Field 'name' has been deprecated since provider version 1.216.0. New field 'vpn_connection_name' instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// The network type of the IPsec connection. Value:
-        /// - **public**: public network, indicating that the IPsec connection establishes an encrypted communication channel through the public network.
-        /// - **private**: private network, indicating that the IPsec connection establishes an encrypted communication channel through the private network.
+        /// The network type of the IPsec connection. Supported values:
         /// </summary>
         [Input("networkType")]
         public Input<string>? NetworkType { get; set; }
@@ -621,13 +615,13 @@ namespace Pulumi.AliCloud.Vpn
         }
 
         /// <summary>
-        /// The ID of the resource group.
+        /// (String) The ID of the resource group.
         /// </summary>
         [Input("resourceGroupId")]
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The negotiation status of Tunnel.
+        /// (String) The negotiation status of Tunnel.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

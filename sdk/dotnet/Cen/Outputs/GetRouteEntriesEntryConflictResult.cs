@@ -22,15 +22,15 @@ namespace Pulumi.AliCloud.Cen.Outputs
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// The type of the CEN child instance.
+        /// (String) The type of the CEN child instance.
         /// </summary>
         public readonly string InstanceType;
         /// <summary>
-        /// ID of the region where the conflicted route entry is located.
+        /// (String) ID of the region where the conflicted route entry is located.
         /// </summary>
         public readonly string RegionId;
         /// <summary>
-        /// Reasons of exceptions.
+        /// (String) Reasons of exceptions.
         /// </summary>
         public readonly string Status;
 

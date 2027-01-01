@@ -33,7 +33,7 @@ import * as utilities from "../utilities";
  * Threat Detection Sas Trail can be imported using the id, e.g.
  *
  * ```sh
- * $ terraform import alicloud_threat_detection_sas_trail.example 
+ * $ terraform import alicloud_threat_detection_sas_trail.example
  * ```
  */
 export class SasTrail extends pulumi.CustomResource {
@@ -76,11 +76,13 @@ export class SasTrail extends pulumi.CustomResource {
     }
 
     /**
-     * The service trace creation timestamp, in milliseconds.
+     * (Int) The service trace creation timestamp, in milliseconds.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<number>;
     /**
      * Service trace configuration information.
+     * - **on:** Open
+     * - **off:** off.
      */
     declare public /*out*/ readonly serviceTrail: pulumi.Output<outputs.threatdetection.SasTrailServiceTrail>;
 
@@ -114,11 +116,13 @@ export class SasTrail extends pulumi.CustomResource {
  */
 export interface SasTrailState {
     /**
-     * The service trace creation timestamp, in milliseconds.
+     * (Int) The service trace creation timestamp, in milliseconds.
      */
     createTime?: pulumi.Input<number | undefined>;
     /**
      * Service trace configuration information.
+     * - **on:** Open
+     * - **off:** off.
      */
     serviceTrail?: pulumi.Input<inputs.threatdetection.SasTrailServiceTrail | undefined>;
 }

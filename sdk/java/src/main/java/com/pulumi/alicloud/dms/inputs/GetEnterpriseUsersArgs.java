@@ -33,14 +33,14 @@ public final class GetEnterpriseUsersArgs extends com.pulumi.resources.InvokeArg
     }
 
     /**
-     * A regex string to filter the results by the DMS Enterprise User nick_name.
+     * A regex string to filter the results by the DMS Enterprise User `nickName`.
      * 
      */
     @Import(name="nameRegex")
     private @Nullable Output<String> nameRegex;
 
     /**
-     * @return A regex string to filter the results by the DMS Enterprise User nick_name.
+     * @return A regex string to filter the results by the DMS Enterprise User `nickName`.
      * 
      */
     public Optional<Output<String>> nameRegex() {
@@ -93,14 +93,14 @@ public final class GetEnterpriseUsersArgs extends com.pulumi.resources.InvokeArg
     }
 
     /**
-     * The status of the user.
+     * The status of the user. Valid values: `DELETE`, `DISABLE`, `NORMAL`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the user.
+     * @return The status of the user. Valid values: `DELETE`, `DISABLE`, `NORMAL`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -184,7 +184,7 @@ public final class GetEnterpriseUsersArgs extends com.pulumi.resources.InvokeArg
         }
 
         /**
-         * @param nameRegex A regex string to filter the results by the DMS Enterprise User nick_name.
+         * @param nameRegex A regex string to filter the results by the DMS Enterprise User `nickName`.
          * 
          * @return builder
          * 
@@ -195,7 +195,7 @@ public final class GetEnterpriseUsersArgs extends com.pulumi.resources.InvokeArg
         }
 
         /**
-         * @param nameRegex A regex string to filter the results by the DMS Enterprise User nick_name.
+         * @param nameRegex A regex string to filter the results by the DMS Enterprise User `nickName`.
          * 
          * @return builder
          * 
@@ -268,7 +268,7 @@ public final class GetEnterpriseUsersArgs extends com.pulumi.resources.InvokeArg
         }
 
         /**
-         * @param status The status of the user.
+         * @param status The status of the user. Valid values: `DELETE`, `DISABLE`, `NORMAL`.
          * 
          * @return builder
          * 
@@ -279,7 +279,7 @@ public final class GetEnterpriseUsersArgs extends com.pulumi.resources.InvokeArg
         }
 
         /**
-         * @param status The status of the user.
+         * @param status The status of the user. Valid values: `DELETE`, `DISABLE`, `NORMAL`.
          * 
          * @return builder
          * 

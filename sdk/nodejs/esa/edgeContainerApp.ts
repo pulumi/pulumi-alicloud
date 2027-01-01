@@ -89,7 +89,7 @@ export class EdgeContainerApp extends pulumi.CustomResource {
     }
 
     /**
-     * The time when the application was created.
+     * (String) The time when the application was created.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -97,7 +97,7 @@ export class EdgeContainerApp extends pulumi.CustomResource {
      */
     declare public readonly edgeContainerAppName: pulumi.Output<string>;
     /**
-     * The number of consecutive successful health checks required for an application to be considered as healthy. Valid values: 1 to 10. Default value: 2.
+     * The number of consecutive successful health checks required for an application to be considered as healthy. Valid values: `1` to `10`. Default value: `2`.
      */
     declare public readonly healthCheckFailTimes: pulumi.Output<number | undefined>;
     /**
@@ -124,7 +124,7 @@ export class EdgeContainerApp extends pulumi.CustomResource {
      */
     declare public readonly healthCheckMethod: pulumi.Output<string>;
     /**
-     * The URI used for health checks. The URI must be `1` to `80` characters in length. Default value: "/".
+     * The URI used for health checks. The URI must be `1` to `80` characters in length. Default value: `/`.
      */
     declare public readonly healthCheckPort: pulumi.Output<number>;
     /**
@@ -132,11 +132,11 @@ export class EdgeContainerApp extends pulumi.CustomResource {
      */
     declare public readonly healthCheckSuccTimes: pulumi.Output<number>;
     /**
-     * The port used for health checks. Valid values: 1 to 65535. Default value: 80.
+     * The port used for health checks. Valid values: `1` to `65535`. Default value: `80`.
      */
     declare public readonly healthCheckTimeout: pulumi.Output<number>;
     /**
-     * The remarks. This parameter is empty by default.
+     * The health check type. Supported values:
      */
     declare public readonly healthCheckType: pulumi.Output<string>;
     /**
@@ -147,7 +147,7 @@ export class EdgeContainerApp extends pulumi.CustomResource {
      */
     declare public readonly healthCheckUri: pulumi.Output<string>;
     /**
-     * The backend port, which is also the service port of the application. Valid values: 1 to 65535.
+     * The backend port, which is also the service port of the application. Valid values: `1` to `65535`.
      */
     declare public readonly remarks: pulumi.Output<string | undefined>;
     /**
@@ -155,11 +155,11 @@ export class EdgeContainerApp extends pulumi.CustomResource {
      */
     declare public readonly servicePort: pulumi.Output<number>;
     /**
-     * The status of the application.
+     * (String) The status of the application.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
-     * The server port. Valid values: 1 to 65535.
+     * The server port. Valid values: `1` to `65535`.
      */
     declare public readonly targetPort: pulumi.Output<number>;
 
@@ -230,7 +230,7 @@ export class EdgeContainerApp extends pulumi.CustomResource {
  */
 export interface EdgeContainerAppState {
     /**
-     * The time when the application was created.
+     * (String) The time when the application was created.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -238,7 +238,7 @@ export interface EdgeContainerAppState {
      */
     edgeContainerAppName?: pulumi.Input<string | undefined>;
     /**
-     * The number of consecutive successful health checks required for an application to be considered as healthy. Valid values: 1 to 10. Default value: 2.
+     * The number of consecutive successful health checks required for an application to be considered as healthy. Valid values: `1` to `10`. Default value: `2`.
      */
     healthCheckFailTimes?: pulumi.Input<number | undefined>;
     /**
@@ -265,7 +265,7 @@ export interface EdgeContainerAppState {
      */
     healthCheckMethod?: pulumi.Input<string | undefined>;
     /**
-     * The URI used for health checks. The URI must be `1` to `80` characters in length. Default value: "/".
+     * The URI used for health checks. The URI must be `1` to `80` characters in length. Default value: `/`.
      */
     healthCheckPort?: pulumi.Input<number | undefined>;
     /**
@@ -273,11 +273,11 @@ export interface EdgeContainerAppState {
      */
     healthCheckSuccTimes?: pulumi.Input<number | undefined>;
     /**
-     * The port used for health checks. Valid values: 1 to 65535. Default value: 80.
+     * The port used for health checks. Valid values: `1` to `65535`. Default value: `80`.
      */
     healthCheckTimeout?: pulumi.Input<number | undefined>;
     /**
-     * The remarks. This parameter is empty by default.
+     * The health check type. Supported values:
      */
     healthCheckType?: pulumi.Input<string | undefined>;
     /**
@@ -288,7 +288,7 @@ export interface EdgeContainerAppState {
      */
     healthCheckUri?: pulumi.Input<string | undefined>;
     /**
-     * The backend port, which is also the service port of the application. Valid values: 1 to 65535.
+     * The backend port, which is also the service port of the application. Valid values: `1` to `65535`.
      */
     remarks?: pulumi.Input<string | undefined>;
     /**
@@ -296,11 +296,11 @@ export interface EdgeContainerAppState {
      */
     servicePort?: pulumi.Input<number | undefined>;
     /**
-     * The status of the application.
+     * (String) The status of the application.
      */
     status?: pulumi.Input<string | undefined>;
     /**
-     * The server port. Valid values: 1 to 65535.
+     * The server port. Valid values: `1` to `65535`.
      */
     targetPort?: pulumi.Input<number | undefined>;
 }
@@ -314,7 +314,7 @@ export interface EdgeContainerAppArgs {
      */
     edgeContainerAppName: pulumi.Input<string>;
     /**
-     * The number of consecutive successful health checks required for an application to be considered as healthy. Valid values: 1 to 10. Default value: 2.
+     * The number of consecutive successful health checks required for an application to be considered as healthy. Valid values: `1` to `10`. Default value: `2`.
      */
     healthCheckFailTimes?: pulumi.Input<number | undefined>;
     /**
@@ -341,7 +341,7 @@ export interface EdgeContainerAppArgs {
      */
     healthCheckMethod?: pulumi.Input<string | undefined>;
     /**
-     * The URI used for health checks. The URI must be `1` to `80` characters in length. Default value: "/".
+     * The URI used for health checks. The URI must be `1` to `80` characters in length. Default value: `/`.
      */
     healthCheckPort?: pulumi.Input<number | undefined>;
     /**
@@ -349,11 +349,11 @@ export interface EdgeContainerAppArgs {
      */
     healthCheckSuccTimes?: pulumi.Input<number | undefined>;
     /**
-     * The port used for health checks. Valid values: 1 to 65535. Default value: 80.
+     * The port used for health checks. Valid values: `1` to `65535`. Default value: `80`.
      */
     healthCheckTimeout?: pulumi.Input<number | undefined>;
     /**
-     * The remarks. This parameter is empty by default.
+     * The health check type. Supported values:
      */
     healthCheckType?: pulumi.Input<string | undefined>;
     /**
@@ -364,7 +364,7 @@ export interface EdgeContainerAppArgs {
      */
     healthCheckUri?: pulumi.Input<string | undefined>;
     /**
-     * The backend port, which is also the service port of the application. Valid values: 1 to 65535.
+     * The backend port, which is also the service port of the application. Valid values: `1` to `65535`.
      */
     remarks?: pulumi.Input<string | undefined>;
     /**
@@ -372,7 +372,7 @@ export interface EdgeContainerAppArgs {
      */
     servicePort: pulumi.Input<number>;
     /**
-     * The server port. Valid values: 1 to 65535.
+     * The server port. Valid values: `1` to `65535`.
      */
     targetPort: pulumi.Input<number>;
 }

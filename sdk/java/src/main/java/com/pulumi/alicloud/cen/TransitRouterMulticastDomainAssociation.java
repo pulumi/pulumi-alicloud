@@ -130,14 +130,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:cen/transitRouterMulticastDomainAssociation:TransitRouterMulticastDomainAssociation")
 public class TransitRouterMulticastDomainAssociation extends com.pulumi.resources.CustomResource {
     /**
-     * The status of the Transit Router Multicast Domain Association.
+     * (String) The status of the Transit Router Multicast Domain Association.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the Transit Router Multicast Domain Association.
+     * @return (String) The status of the Transit Router Multicast Domain Association.
      * 
      */
     public Output<String> status() {

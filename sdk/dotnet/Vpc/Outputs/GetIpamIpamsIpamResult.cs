@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.Vpc.Outputs
     public sealed class GetIpamIpamsIpamResult
     {
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// After an IPAM is created, the association between the resource discovery created by the system by default and the IPAM.
+        /// (String) After an IPAM is created, the association between the resource discovery created by the system by default and the IPAM.
         /// </summary>
         public readonly string DefaultResourceDiscoveryAssociationId;
         /// <summary>
-        /// After IPAM is created, the system creates resource discovery by default.
+        /// (String) After IPAM is created, the system creates resource discovery by default.
         /// </summary>
         public readonly string DefaultResourceDiscoveryId;
         /// <summary>
-        /// The ID of the resource supplied above.
+        /// (String) The ID of the resource supplied above.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The description of IPAM.It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with 'http: // 'or 'https. If the description is not filled in, it is blank. The default value is blank.
+        /// (String) The description of IPAM.It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with `http://` or `Https`. If the description is not filled in, it is blank. The default value is blank.
         /// </summary>
         public readonly string IpamDescription;
         /// <summary>
@@ -42,19 +42,19 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly string IpamName;
         /// <summary>
-        /// After an IPAM is created, the scope of the private network IPAM created by the system by default.
+        /// (String) After an IPAM is created, the scope of the private network IPAM created by the system by default.
         /// </summary>
         public readonly string PrivateDefaultScopeId;
         /// <summary>
-        /// After an IPAM is created, the public network IPAM is created by default.
+        /// (String) After an IPAM is created, the public network IPAM is created by default.
         /// </summary>
         public readonly string PublicDefaultScopeId;
         /// <summary>
-        /// The region ID of the resource.
+        /// (String) The region ID of the resource.
         /// </summary>
         public readonly string RegionId;
         /// <summary>
-        /// The number of resource discovery objects associated with IPAM.
+        /// (Int) The number of resource discovery objects associated with IPAM.
         /// </summary>
         public readonly int ResourceDiscoveryAssociationCount;
         /// <summary>
@@ -62,7 +62,7 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly string ResourceGroupId;
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         public readonly string Status;
         /// <summary>

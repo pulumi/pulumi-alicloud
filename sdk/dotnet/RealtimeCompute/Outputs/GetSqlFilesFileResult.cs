@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.RealtimeCompute.Outputs
     public sealed class GetSqlFilesFileResult
     {
         /// <summary>
-        /// Whether the SQL query script runs in batch mode.
+        /// (String) Whether the SQL query script runs in batch mode.
         /// </summary>
         public readonly string BatchMode;
         /// <summary>
-        /// The description of the SQL file.
+        /// (String) The description of the SQL file.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of the SQL file. The value is formulated as `&lt;workspace&gt;:&lt;namespace&gt;:&lt;sql_file_id&gt;`.
+        /// (String) The ID of the SQL file. The value is formulated as `&lt;workspace&gt;:&lt;namespace&gt;:&lt;sql_file_id&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The name of the SQL file.
+        /// (String) The name of the SQL file.
         /// </summary>
         public readonly string Name;
         /// <summary>
@@ -34,19 +34,19 @@ namespace Pulumi.AliCloud.RealtimeCompute.Outputs
         /// </summary>
         public readonly string Namespace;
         /// <summary>
-        /// The ID of the parent folder of the SQL file.
+        /// (String) The ID of the parent folder of the SQL file.
         /// </summary>
         public readonly string ParentId;
         /// <summary>
-        /// The name of the session cluster that runs the SQL query script.
+        /// (String) The name of the session cluster that runs the SQL query script.
         /// </summary>
         public readonly string SessionClusterName;
         /// <summary>
-        /// The ID of the SQL file.
+        /// (String) The ID of the SQL file.
         /// </summary>
         public readonly string SqlFileId;
         /// <summary>
-        /// The SQL script content.
+        /// (String) The SQL script content.
         /// </summary>
         public readonly string SqlScript;
         /// <summary>

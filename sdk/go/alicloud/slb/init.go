@@ -37,6 +37,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &DomainExtension{}
 	case "alicloud:slb/listener:Listener":
 		r = &Listener{}
+	case "alicloud:slb/listenerAclAttachment:ListenerAclAttachment":
+		r = &ListenerAclAttachment{}
 	case "alicloud:slb/loadBalancer:LoadBalancer":
 		r = &LoadBalancer{}
 	case "alicloud:slb/masterSlaveServerGroup:MasterSlaveServerGroup":
@@ -102,6 +104,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"alicloud",
 		"slb/listener",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"slb/listenerAclAttachment",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

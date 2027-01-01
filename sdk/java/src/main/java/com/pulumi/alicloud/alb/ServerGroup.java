@@ -43,24 +43,12 @@ import javax.annotation.Nullable;
  * import com.pulumi.core.Output;
  * import com.pulumi.alicloud.resourcemanager.ResourcemanagerFunctions;
  * import com.pulumi.alicloud.resourcemanager.inputs.GetResourceGroupsArgs;
- * import com.pulumi.alicloud.AlicloudFunctions;
- * import com.pulumi.alicloud.inputs.GetZonesArgs;
- * import com.pulumi.alicloud.ecs.EcsFunctions;
- * import com.pulumi.alicloud.ecs.inputs.GetInstanceTypesArgs;
- * import com.pulumi.alicloud.ecs.inputs.GetImagesArgs;
  * import com.pulumi.alicloud.vpc.Network;
  * import com.pulumi.alicloud.vpc.NetworkArgs;
- * import com.pulumi.alicloud.vpc.Switch;
- * import com.pulumi.alicloud.vpc.SwitchArgs;
- * import com.pulumi.alicloud.ecs.SecurityGroup;
- * import com.pulumi.alicloud.ecs.SecurityGroupArgs;
- * import com.pulumi.alicloud.ecs.Instance;
- * import com.pulumi.alicloud.ecs.InstanceArgs;
  * import com.pulumi.alicloud.alb.ServerGroup;
  * import com.pulumi.alicloud.alb.ServerGroupArgs;
  * import com.pulumi.alicloud.alb.inputs.ServerGroupStickySessionConfigArgs;
  * import com.pulumi.alicloud.alb.inputs.ServerGroupHealthCheckConfigArgs;
- * import com.pulumi.alicloud.alb.inputs.ServerGroupServerArgs;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -79,46 +67,9 @@ import javax.annotation.Nullable;
  *         final var example = ResourcemanagerFunctions.getResourceGroups(GetResourceGroupsArgs.builder()
  *             .build());
  * 
- *         final var exampleGetZones = AlicloudFunctions.getZones(GetZonesArgs.builder()
- *             .availableResourceCreation("Instance")
- *             .build());
- * 
- *         final var exampleGetInstanceTypes = EcsFunctions.getInstanceTypes(GetInstanceTypesArgs.builder()
- *             .availabilityZone(exampleGetZones.zones()[0].id())
- *             .cpuCoreCount(1)
- *             .memorySize(2.0)
- *             .build());
- * 
- *         final var exampleGetImages = EcsFunctions.getImages(GetImagesArgs.builder()
- *             .nameRegex("^ubuntu_18.*64")
- *             .owners("system")
- *             .build());
- * 
  *         var exampleNetwork = new Network("exampleNetwork", NetworkArgs.builder()
  *             .vpcName(name)
  *             .cidrBlock("10.4.0.0/16")
- *             .build());
- * 
- *         var exampleSwitch = new Switch("exampleSwitch", SwitchArgs.builder()
- *             .vswitchName(name)
- *             .cidrBlock("10.4.0.0/16")
- *             .vpcId(exampleNetwork.id())
- *             .zoneId(exampleGetZones.zones()[0].id())
- *             .build());
- * 
- *         var exampleSecurityGroup = new SecurityGroup("exampleSecurityGroup", SecurityGroupArgs.builder()
- *             .name(name)
- *             .description(name)
- *             .vpcId(exampleNetwork.id())
- *             .build());
- * 
- *         var exampleInstance = new Instance("exampleInstance", InstanceArgs.builder()
- *             .availabilityZone(exampleGetZones.zones()[0].id())
- *             .instanceName(name)
- *             .imageId(exampleGetImages.images()[0].id())
- *             .instanceType(exampleGetInstanceTypes.instanceTypes()[0].id())
- *             .securityGroups(exampleSecurityGroup.id())
- *             .vswitchId(exampleSwitch.id())
  *             .build());
  * 
  *         var exampleServerGroup = new ServerGroup("exampleServerGroup", ServerGroupArgs.builder()
@@ -147,14 +98,6 @@ import javax.annotation.Nullable;
  *                 .healthCheckTimeout(5)
  *                 .healthyThreshold(3)
  *                 .unhealthyThreshold(3)
- *                 .build())
- *             .servers(ServerGroupServerArgs.builder()
- *                 .description(name)
- *                 .port(80)
- *                 .serverId(exampleInstance.id())
- *                 .serverIp(exampleInstance.privateIp())
- *                 .serverType("Ecs")
- *                 .weight(10)
  *                 .build())
  *             .tags(Map.of("Created", "TF"))
  *             .build());
@@ -192,14 +135,14 @@ public class ServerGroup extends com.pulumi.resources.CustomResource {
         return this.connectionDrainConfig;
     }
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Output<String> createTime() {
@@ -286,11 +229,11 @@ public class ServerGroup extends com.pulumi.resources.CustomResource {
     /**
      * The backend protocol. Valid values:
      * 
-     * *   `HTTP`: allows you to associate an HTTPS, HTTP, or QUIC listener with the server group. This is the default value.
+     * * `HTTP`: allows you to associate an HTTPS, HTTP, or QUIC listener with the server group. This is the default value.
      * 
-     * *   `HTTPS`: allows you to associate HTTPS listeners with backend servers.
+     * * `HTTPS`: allows you to associate HTTPS listeners with backend servers.
      * 
-     * *   `gRPC`: allows you to associate an HTTPS or QUIC listener with the server group.
+     * * `GRPC`: allows you to associate an HTTPS or QUIC listener with the server group.
      * 
      * &gt; **NOTE:**   You do not need to specify a backend protocol if you set `ServerGroupType` to `Fc`.
      * 
@@ -301,11 +244,11 @@ public class ServerGroup extends com.pulumi.resources.CustomResource {
     /**
      * @return The backend protocol. Valid values:
      * 
-     * *   `HTTP`: allows you to associate an HTTPS, HTTP, or QUIC listener with the server group. This is the default value.
+     * * `HTTP`: allows you to associate an HTTPS, HTTP, or QUIC listener with the server group. This is the default value.
      * 
-     * *   `HTTPS`: allows you to associate HTTPS listeners with backend servers.
+     * * `HTTPS`: allows you to associate HTTPS listeners with backend servers.
      * 
-     * *   `gRPC`: allows you to associate an HTTPS or QUIC listener with the server group.
+     * * `GRPC`: allows you to associate an HTTPS or QUIC listener with the server group.
      * 
      * &gt; **NOTE:**   You do not need to specify a backend protocol if you set `ServerGroupType` to `Fc`.
      * 
@@ -328,13 +271,13 @@ public class ServerGroup extends com.pulumi.resources.CustomResource {
         return this.resourceGroupId;
     }
     /**
-     * The scheduling algorithm. Valid values:
+     * The scheduling algorithm. Valid values: `Wrr`, `Wlc`, `Sch`, `Uch`.
      * 
-     * *   `Wrr` (default): The weighted round-robin algorithm is used. Backend servers that have higher weights receive more requests than those that have lower weights.
+     * * `Wrr` (default): The weighted round-robin algorithm is used. Backend servers that have higher weights receive more requests than those that have lower weights.
      * 
-     * *   `Wlc`: The weighted least connections algorithm is used. Requests are distributed based on the weights and the number of connections to backend servers. If two backend servers have the same weight, the backend server that has fewer connections is expected to receive more requests.
+     * * `Wlc`: The weighted least connections algorithm is used. Requests are distributed based on the weights and the number of connections to backend servers. If two backend servers have the same weight, the backend server that has fewer connections is expected to receive more requests.
      * 
-     * *   `Sch`: The consistent hashing algorithm is used. Requests from the same source IP address are distributed to the same backend server.
+     * * `Sch`: The consistent hashing algorithm is used. Requests from the same source IP address are distributed to the same backend server.
      * 
      * &gt; **NOTE:**  This parameter takes effect when the `ServerGroupType` parameter is set to `Instance` or `Ip`.
      * 
@@ -343,13 +286,13 @@ public class ServerGroup extends com.pulumi.resources.CustomResource {
     private Output<String> scheduler;
 
     /**
-     * @return The scheduling algorithm. Valid values:
+     * @return The scheduling algorithm. Valid values: `Wrr`, `Wlc`, `Sch`, `Uch`.
      * 
-     * *   `Wrr` (default): The weighted round-robin algorithm is used. Backend servers that have higher weights receive more requests than those that have lower weights.
+     * * `Wrr` (default): The weighted round-robin algorithm is used. Backend servers that have higher weights receive more requests than those that have lower weights.
      * 
-     * *   `Wlc`: The weighted least connections algorithm is used. Requests are distributed based on the weights and the number of connections to backend servers. If two backend servers have the same weight, the backend server that has fewer connections is expected to receive more requests.
+     * * `Wlc`: The weighted least connections algorithm is used. Requests are distributed based on the weights and the number of connections to backend servers. If two backend servers have the same weight, the backend server that has fewer connections is expected to receive more requests.
      * 
-     * *   `Sch`: The consistent hashing algorithm is used. Requests from the same source IP address are distributed to the same backend server.
+     * * `Sch`: The consistent hashing algorithm is used. Requests from the same source IP address are distributed to the same backend server.
      * 
      * &gt; **NOTE:**  This parameter takes effect when the `ServerGroupType` parameter is set to `Instance` or `Ip`.
      * 
@@ -410,16 +353,20 @@ public class ServerGroup extends com.pulumi.resources.CustomResource {
     /**
      * Only applicable to the ALB Ingress scenario, indicating the K8s Service name corresponding to the server group.
      * 
+     * &gt; **NOTE:** ALB ignores an empty `ServiceName` in `UpdateServerGroupAttribute`. Because this attribute is `Computed`, removing `serviceName` from an existing configuration retains the current value; configure a new non-empty value to change it. An explicit `serviceName = &#34;&#34;` is rejected during planning.
+     * 
      */
     @Export(name="serviceName", refs={String.class}, tree="[0]")
-    private Output</* @Nullable */ String> serviceName;
+    private Output<String> serviceName;
 
     /**
      * @return Only applicable to the ALB Ingress scenario, indicating the K8s Service name corresponding to the server group.
      * 
+     * &gt; **NOTE:** ALB ignores an empty `ServiceName` in `UpdateServerGroupAttribute`. Because this attribute is `Computed`, removing `serviceName` from an existing configuration retains the current value; configure a new non-empty value to change it. An explicit `serviceName = &#34;&#34;` is rejected during planning.
+     * 
      */
-    public Output<Optional<String>> serviceName() {
-        return Codegen.optional(this.serviceName);
+    public Output<String> serviceName() {
+        return this.serviceName;
     }
     /**
      * Slow start configuration. See `slowStartConfig` below.
@@ -436,32 +383,36 @@ public class ServerGroup extends com.pulumi.resources.CustomResource {
         return this.slowStartConfig;
     }
     /**
-     * The status of the resource
+     * (String) The addition status of the backend server. Value:
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return (String) The addition status of the backend server. Value:
      * 
      */
     public Output<String> status() {
         return this.status;
     }
     /**
-     * The configuration of health checks See `stickySessionConfig` below.
+     * The configuration of the session persistence. See `stickySessionConfig` below.
+     * 
+     * &gt; **NOTE:**  This parameter takes effect when the `serverGroupType` parameter is set to `Instance` or `Ip`. When the server group is created without this block, the Provider sends `StickySessionEnabled = false`. Because this attribute is `Computed`, removing the block from an existing configuration keeps the current value; set `stickySessionEnabled = false` to disable session persistence explicitly.
      * 
      */
     @Export(name="stickySessionConfig", refs={ServerGroupStickySessionConfig.class}, tree="[0]")
-    private Output</* @Nullable */ ServerGroupStickySessionConfig> stickySessionConfig;
+    private Output<ServerGroupStickySessionConfig> stickySessionConfig;
 
     /**
-     * @return The configuration of health checks See `stickySessionConfig` below.
+     * @return The configuration of the session persistence. See `stickySessionConfig` below.
+     * 
+     * &gt; **NOTE:**  This parameter takes effect when the `serverGroupType` parameter is set to `Instance` or `Ip`. When the server group is created without this block, the Provider sends `StickySessionEnabled = false`. Because this attribute is `Computed`, removing the block from an existing configuration keeps the current value; set `stickySessionEnabled = false` to disable session persistence explicitly.
      * 
      */
-    public Output<Optional<ServerGroupStickySessionConfig>> stickySessionConfig() {
-        return Codegen.optional(this.stickySessionConfig);
+    public Output<ServerGroupStickySessionConfig> stickySessionConfig() {
+        return this.stickySessionConfig;
     }
     /**
      * The creation time of the resource

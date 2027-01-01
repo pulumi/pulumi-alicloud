@@ -11,6 +11,8 @@ import * as utilities from "../utilities";
  *
  * > **NOTE:** Available since v1.190.0.
  *
+ * > **NOTE:** Destroying a `Subscription` instance fails with an error since v2.1.0. To destroy it, convert the instance to `PayAsYouGo` by setting `paymentType = "PayAsYouGo"` and re-applying, or unsubscribe it in the Alibaba Cloud console. To remove the instance from the state only, run `terraform state rm`.
+ *
  * ## Example Usage
  *
  * Basic Usage
@@ -93,7 +95,7 @@ export class DBClusterLakeVersion extends pulumi.CustomResource {
      */
     declare public readonly backupSetId: pulumi.Output<string | undefined>;
     /**
-     * The name of the service.
+     * (String) The name of the service.
      */
     declare public /*out*/ readonly commodityCode: pulumi.Output<string>;
     /**
@@ -101,11 +103,11 @@ export class DBClusterLakeVersion extends pulumi.CustomResource {
      */
     declare public readonly computeResource: pulumi.Output<string>;
     /**
-     * The endpoint of the cluster.
+     * (String) The endpoint of the cluster.
      */
     declare public /*out*/ readonly connectionString: pulumi.Output<string>;
     /**
-     * The createTime of the cluster.
+     * (String) The createTime of the cluster.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -121,7 +123,7 @@ export class DBClusterLakeVersion extends pulumi.CustomResource {
      */
     declare public readonly diskEncryption: pulumi.Output<boolean | undefined>;
     /**
-     * Whether to enable default allocation of resources to userDefault resource groups.
+     * Whether to enable default allocation of resources to `userDefault` resource groups.
      */
     declare public readonly enableDefaultResourceGroup: pulumi.Output<boolean | undefined>;
     /**
@@ -129,19 +131,19 @@ export class DBClusterLakeVersion extends pulumi.CustomResource {
      */
     declare public readonly enableSsl: pulumi.Output<boolean | undefined>;
     /**
-     * The engine of the database.
+     * (String) The engine of the database.
      */
     declare public /*out*/ readonly engine: pulumi.Output<string>;
     /**
-     * The engine version of the database.
+     * (String) The engine version of the database.
      */
     declare public /*out*/ readonly engineVersion: pulumi.Output<string>;
     /**
-     * The time when the cluster expires.
+     * (String) The time when the cluster expires.
      */
     declare public /*out*/ readonly expireTime: pulumi.Output<string>;
     /**
-     * Indicates whether the cluster has expired.
+     * (Bool) Indicates whether the cluster has expired.
      */
     declare public /*out*/ readonly expired: pulumi.Output<boolean>;
     /**
@@ -149,15 +151,17 @@ export class DBClusterLakeVersion extends pulumi.CustomResource {
      */
     declare public readonly kmsId: pulumi.Output<string | undefined>;
     /**
-     * The lock mode of the cluster.
+     * (String) The lock mode of the cluster.
      */
     declare public /*out*/ readonly lockMode: pulumi.Output<string>;
     /**
-     * The reason why the cluster is locked.
+     * (String) The reason why the cluster is locked.
      */
     declare public /*out*/ readonly lockReason: pulumi.Output<string>;
     /**
-     * The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`. **NOTE:** From version 1.245.0, `paymentType` can be set to `Subscription`. From version 1.272.0, `paymentType` can be modified.
+     * The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
+     *
+     * > **NOTE:** From version 1.245.0, `paymentType` can be set to `Subscription`. From version 1.272.0, `paymentType` can be modified.
      */
     declare public readonly paymentType: pulumi.Output<string>;
     /**
@@ -165,7 +169,7 @@ export class DBClusterLakeVersion extends pulumi.CustomResource {
      */
     declare public readonly period: pulumi.Output<number | undefined>;
     /**
-     * The port that is used to access the cluster.
+     * (String) The port that is used to access the cluster.
      */
     declare public /*out*/ readonly port: pulumi.Output<string>;
     /**
@@ -178,6 +182,7 @@ export class DBClusterLakeVersion extends pulumi.CustomResource {
      * The edition of the cluster. Valid values:
      * - `BasicVersion`: Basic Edition.
      * - `EnterpriseVersion`: Enterprise Edition.
+     *
      * > **NOTE:** `productVersion` must be specified only when `productForm` is set to `IntegrationForm`.
      */
     declare public readonly productVersion: pulumi.Output<string>;
@@ -220,7 +225,7 @@ export class DBClusterLakeVersion extends pulumi.CustomResource {
      */
     declare public readonly sourceDbClusterId: pulumi.Output<string | undefined>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -357,7 +362,7 @@ export interface DBClusterLakeVersionState {
      */
     backupSetId?: pulumi.Input<string | undefined>;
     /**
-     * The name of the service.
+     * (String) The name of the service.
      */
     commodityCode?: pulumi.Input<string | undefined>;
     /**
@@ -365,11 +370,11 @@ export interface DBClusterLakeVersionState {
      */
     computeResource?: pulumi.Input<string | undefined>;
     /**
-     * The endpoint of the cluster.
+     * (String) The endpoint of the cluster.
      */
     connectionString?: pulumi.Input<string | undefined>;
     /**
-     * The createTime of the cluster.
+     * (String) The createTime of the cluster.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -385,7 +390,7 @@ export interface DBClusterLakeVersionState {
      */
     diskEncryption?: pulumi.Input<boolean | undefined>;
     /**
-     * Whether to enable default allocation of resources to userDefault resource groups.
+     * Whether to enable default allocation of resources to `userDefault` resource groups.
      */
     enableDefaultResourceGroup?: pulumi.Input<boolean | undefined>;
     /**
@@ -393,19 +398,19 @@ export interface DBClusterLakeVersionState {
      */
     enableSsl?: pulumi.Input<boolean | undefined>;
     /**
-     * The engine of the database.
+     * (String) The engine of the database.
      */
     engine?: pulumi.Input<string | undefined>;
     /**
-     * The engine version of the database.
+     * (String) The engine version of the database.
      */
     engineVersion?: pulumi.Input<string | undefined>;
     /**
-     * The time when the cluster expires.
+     * (String) The time when the cluster expires.
      */
     expireTime?: pulumi.Input<string | undefined>;
     /**
-     * Indicates whether the cluster has expired.
+     * (Bool) Indicates whether the cluster has expired.
      */
     expired?: pulumi.Input<boolean | undefined>;
     /**
@@ -413,15 +418,17 @@ export interface DBClusterLakeVersionState {
      */
     kmsId?: pulumi.Input<string | undefined>;
     /**
-     * The lock mode of the cluster.
+     * (String) The lock mode of the cluster.
      */
     lockMode?: pulumi.Input<string | undefined>;
     /**
-     * The reason why the cluster is locked.
+     * (String) The reason why the cluster is locked.
      */
     lockReason?: pulumi.Input<string | undefined>;
     /**
-     * The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`. **NOTE:** From version 1.245.0, `paymentType` can be set to `Subscription`. From version 1.272.0, `paymentType` can be modified.
+     * The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
+     *
+     * > **NOTE:** From version 1.245.0, `paymentType` can be set to `Subscription`. From version 1.272.0, `paymentType` can be modified.
      */
     paymentType?: pulumi.Input<string | undefined>;
     /**
@@ -429,7 +436,7 @@ export interface DBClusterLakeVersionState {
      */
     period?: pulumi.Input<number | undefined>;
     /**
-     * The port that is used to access the cluster.
+     * (String) The port that is used to access the cluster.
      */
     port?: pulumi.Input<string | undefined>;
     /**
@@ -442,6 +449,7 @@ export interface DBClusterLakeVersionState {
      * The edition of the cluster. Valid values:
      * - `BasicVersion`: Basic Edition.
      * - `EnterpriseVersion`: Enterprise Edition.
+     *
      * > **NOTE:** `productVersion` must be specified only when `productForm` is set to `IntegrationForm`.
      */
     productVersion?: pulumi.Input<string | undefined>;
@@ -484,7 +492,7 @@ export interface DBClusterLakeVersionState {
      */
     sourceDbClusterId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -530,7 +538,7 @@ export interface DBClusterLakeVersionArgs {
      */
     diskEncryption?: pulumi.Input<boolean | undefined>;
     /**
-     * Whether to enable default allocation of resources to userDefault resource groups.
+     * Whether to enable default allocation of resources to `userDefault` resource groups.
      */
     enableDefaultResourceGroup?: pulumi.Input<boolean | undefined>;
     /**
@@ -542,7 +550,9 @@ export interface DBClusterLakeVersionArgs {
      */
     kmsId?: pulumi.Input<string | undefined>;
     /**
-     * The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`. **NOTE:** From version 1.245.0, `paymentType` can be set to `Subscription`. From version 1.272.0, `paymentType` can be modified.
+     * The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
+     *
+     * > **NOTE:** From version 1.245.0, `paymentType` can be set to `Subscription`. From version 1.272.0, `paymentType` can be modified.
      */
     paymentType: pulumi.Input<string>;
     /**
@@ -559,6 +569,7 @@ export interface DBClusterLakeVersionArgs {
      * The edition of the cluster. Valid values:
      * - `BasicVersion`: Basic Edition.
      * - `EnterpriseVersion`: Enterprise Edition.
+     *
      * > **NOTE:** `productVersion` must be specified only when `productForm` is set to `IntegrationForm`.
      */
     productVersion?: pulumi.Input<string | undefined>;

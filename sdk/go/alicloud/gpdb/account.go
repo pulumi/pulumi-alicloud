@@ -121,7 +121,7 @@ type Account struct {
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// The write-only password of the account. It is only sent to the server when the resource is created or the `accountPasswordWoVersion` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `accountPasswordWoVersion`. Exactly one of `accountPassword` and `accountPasswordWo` can be set.
 	AccountPasswordWo pulumi.StringPtrOutput `pulumi:"accountPasswordWo"`
-	// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes.
+	// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes. This parameter must be specified together with `accountPasswordWo`.
 	AccountPasswordWoVersion pulumi.IntPtrOutput `pulumi:"accountPasswordWoVersion"`
 	// Account type. The value range is as follows:
 	//
@@ -136,7 +136,7 @@ type Account struct {
 	DatabaseName pulumi.StringPtrOutput `pulumi:"databaseName"`
 	// The Adb pg instance ID.
 	DbInstanceId pulumi.StringOutput `pulumi:"dbInstanceId"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -196,7 +196,7 @@ type accountState struct {
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// The write-only password of the account. It is only sent to the server when the resource is created or the `accountPasswordWoVersion` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `accountPasswordWoVersion`. Exactly one of `accountPassword` and `accountPasswordWo` can be set.
 	AccountPasswordWo *string `pulumi:"accountPasswordWo"`
-	// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes.
+	// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes. This parameter must be specified together with `accountPasswordWo`.
 	AccountPasswordWoVersion *int `pulumi:"accountPasswordWoVersion"`
 	// Account type. The value range is as follows:
 	//
@@ -211,7 +211,7 @@ type accountState struct {
 	DatabaseName *string `pulumi:"databaseName"`
 	// The Adb pg instance ID.
 	DbInstanceId *string `pulumi:"dbInstanceId"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status *string `pulumi:"status"`
 }
 
@@ -225,7 +225,7 @@ type AccountState struct {
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// The write-only password of the account. It is only sent to the server when the resource is created or the `accountPasswordWoVersion` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `accountPasswordWoVersion`. Exactly one of `accountPassword` and `accountPasswordWo` can be set.
 	AccountPasswordWo pulumi.StringPtrInput
-	// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes.
+	// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes. This parameter must be specified together with `accountPasswordWo`.
 	AccountPasswordWoVersion pulumi.IntPtrInput
 	// Account type. The value range is as follows:
 	//
@@ -240,7 +240,7 @@ type AccountState struct {
 	DatabaseName pulumi.StringPtrInput
 	// The Adb pg instance ID.
 	DbInstanceId pulumi.StringPtrInput
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringPtrInput
 }
 
@@ -264,7 +264,7 @@ type accountArgs struct {
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// The write-only password of the account. It is only sent to the server when the resource is created or the `accountPasswordWoVersion` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `accountPasswordWoVersion`. Exactly one of `accountPassword` and `accountPasswordWo` can be set.
 	AccountPasswordWo *string `pulumi:"accountPasswordWo"`
-	// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes.
+	// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes. This parameter must be specified together with `accountPasswordWo`.
 	AccountPasswordWoVersion *int `pulumi:"accountPasswordWoVersion"`
 	// Account type. The value range is as follows:
 	//
@@ -292,7 +292,7 @@ type AccountArgs struct {
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// The write-only password of the account. It is only sent to the server when the resource is created or the `accountPasswordWoVersion` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `accountPasswordWoVersion`. Exactly one of `accountPassword` and `accountPasswordWo` can be set.
 	AccountPasswordWo pulumi.StringPtrInput
-	// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes.
+	// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes. This parameter must be specified together with `accountPasswordWo`.
 	AccountPasswordWoVersion pulumi.IntPtrInput
 	// Account type. The value range is as follows:
 	//
@@ -417,7 +417,7 @@ func (o AccountOutput) AccountPasswordWo() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Account) pulumi.StringPtrOutput { return v.AccountPasswordWo }).(pulumi.StringPtrOutput)
 }
 
-// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes.
+// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes. This parameter must be specified together with `accountPasswordWo`.
 func (o AccountOutput) AccountPasswordWoVersion() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Account) pulumi.IntPtrOutput { return v.AccountPasswordWoVersion }).(pulumi.IntPtrOutput)
 }
@@ -444,7 +444,7 @@ func (o AccountOutput) DbInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Account) pulumi.StringOutput { return v.DbInstanceId }).(pulumi.StringOutput)
 }
 
-// The status of the resource
+// (String) The status of the resource
 func (o AccountOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Account) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

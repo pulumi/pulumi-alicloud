@@ -39,19 +39,11 @@ class ServiceMeshArgs:
 
         :param pulumi.Input['ServiceMeshNetworkArgs'] network: Service grid network configuration information See `network` below.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] cluster_ids: List of clusters.
-        :param pulumi.Input[_builtins.str] cluster_spec: Cluster specification
+        :param pulumi.Input[_builtins.str] cluster_spec: Cluster specification. Valid values: `standard`, `enterprise`, `ultimate`.
         :param pulumi.Input[_builtins.bool] customized_prometheus: Whether to customize Prometheus. Value:
-               -'true': custom Prometheus.
-               -'false': Do not customize Prometheus.
-               
-               Default value: 'false '.
-        :param pulumi.Input[_builtins.str] edition: Grid instance version type (for example: the standard, the Pro version, etc.)
+        :param pulumi.Input[_builtins.str] edition: Grid instance version type (for example: the standard, the Pro version, etc.) Valid values: `Default`, `Pro`.
         :param pulumi.Input['ServiceMeshExtraConfigurationArgs'] extra_configuration: Data plane KubeAPI access capability See `extra_configuration` below.
         :param pulumi.Input[_builtins.bool] force: Whether to forcibly delete the ASM instance. Value:
-               -'true': force deletion of ASM instance
-               -'false': no forced deletion of ASM instance
-               
-               Default value: false
         :param pulumi.Input['ServiceMeshLoadBalancerArgs'] load_balancer: Load balancing information See `load_balancer` below.
         :param pulumi.Input['ServiceMeshMeshConfigArgs'] mesh_config: Service grid configuration information See `mesh_config` below.
         :param pulumi.Input[_builtins.str] prometheus_url: The Prometheus service address (in non-custom cases, use the ARMS address format).
@@ -113,7 +105,7 @@ class ServiceMeshArgs:
     @pulumi.getter(name="clusterSpec")
     def cluster_spec(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Cluster specification
+        Cluster specification. Valid values: `standard`, `enterprise`, `ultimate`.
         """
         return pulumi.get(self, "cluster_spec")
 
@@ -126,10 +118,6 @@ class ServiceMeshArgs:
     def customized_prometheus(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether to customize Prometheus. Value:
-        -'true': custom Prometheus.
-        -'false': Do not customize Prometheus.
-
-        Default value: 'false '.
         """
         return pulumi.get(self, "customized_prometheus")
 
@@ -141,7 +129,7 @@ class ServiceMeshArgs:
     @pulumi.getter
     def edition(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Grid instance version type (for example: the standard, the Pro version, etc.)
+        Grid instance version type (for example: the standard, the Pro version, etc.) Valid values: `Default`, `Pro`.
         """
         return pulumi.get(self, "edition")
 
@@ -166,10 +154,6 @@ class ServiceMeshArgs:
     def force(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether to forcibly delete the ASM instance. Value:
-        -'true': force deletion of ASM instance
-        -'false': no forced deletion of ASM instance
-
-        Default value: false
         """
         return pulumi.get(self, "force")
 
@@ -273,27 +257,19 @@ class _ServiceMeshState:
         Input properties used for looking up and filtering ServiceMesh resources.
 
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] cluster_ids: List of clusters.
-        :param pulumi.Input[_builtins.str] cluster_spec: Cluster specification
-        :param pulumi.Input[_builtins.str] create_time: Service grid creation time
+        :param pulumi.Input[_builtins.str] cluster_spec: Cluster specification. Valid values: `standard`, `enterprise`, `ultimate`.
+        :param pulumi.Input[_builtins.str] create_time: (String) Service grid creation time
         :param pulumi.Input[_builtins.bool] customized_prometheus: Whether to customize Prometheus. Value:
-               -'true': custom Prometheus.
-               -'false': Do not customize Prometheus.
-               
-               Default value: 'false '.
-        :param pulumi.Input[_builtins.str] edition: Grid instance version type (for example: the standard, the Pro version, etc.)
+        :param pulumi.Input[_builtins.str] edition: Grid instance version type (for example: the standard, the Pro version, etc.) Valid values: `Default`, `Pro`.
         :param pulumi.Input['ServiceMeshExtraConfigurationArgs'] extra_configuration: Data plane KubeAPI access capability See `extra_configuration` below.
         :param pulumi.Input[_builtins.bool] force: Whether to forcibly delete the ASM instance. Value:
-               -'true': force deletion of ASM instance
-               -'false': no forced deletion of ASM instance
-               
-               Default value: false
-        :param pulumi.Input[_builtins.str] kubeconfig: Kubeconfig configuration content
+        :param pulumi.Input[_builtins.str] kubeconfig: (String) Kubeconfig configuration content
         :param pulumi.Input['ServiceMeshLoadBalancerArgs'] load_balancer: Load balancing information See `load_balancer` below.
         :param pulumi.Input['ServiceMeshMeshConfigArgs'] mesh_config: Service grid configuration information See `mesh_config` below.
         :param pulumi.Input['ServiceMeshNetworkArgs'] network: Service grid network configuration information See `network` below.
         :param pulumi.Input[_builtins.str] prometheus_url: The Prometheus service address (in non-custom cases, use the ARMS address format).
         :param pulumi.Input[_builtins.str] service_mesh_name: ServiceMeshName
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
         :param pulumi.Input[_builtins.str] version: Service grid version number
         """
@@ -346,7 +322,7 @@ class _ServiceMeshState:
     @pulumi.getter(name="clusterSpec")
     def cluster_spec(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Cluster specification
+        Cluster specification. Valid values: `standard`, `enterprise`, `ultimate`.
         """
         return pulumi.get(self, "cluster_spec")
 
@@ -358,7 +334,7 @@ class _ServiceMeshState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Service grid creation time
+        (String) Service grid creation time
         """
         return pulumi.get(self, "create_time")
 
@@ -371,10 +347,6 @@ class _ServiceMeshState:
     def customized_prometheus(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether to customize Prometheus. Value:
-        -'true': custom Prometheus.
-        -'false': Do not customize Prometheus.
-
-        Default value: 'false '.
         """
         return pulumi.get(self, "customized_prometheus")
 
@@ -386,7 +358,7 @@ class _ServiceMeshState:
     @pulumi.getter
     def edition(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Grid instance version type (for example: the standard, the Pro version, etc.)
+        Grid instance version type (for example: the standard, the Pro version, etc.) Valid values: `Default`, `Pro`.
         """
         return pulumi.get(self, "edition")
 
@@ -411,10 +383,6 @@ class _ServiceMeshState:
     def force(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether to forcibly delete the ASM instance. Value:
-        -'true': force deletion of ASM instance
-        -'false': no forced deletion of ASM instance
-
-        Default value: false
         """
         return pulumi.get(self, "force")
 
@@ -426,7 +394,7 @@ class _ServiceMeshState:
     @pulumi.getter
     def kubeconfig(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Kubeconfig configuration content
+        (String) Kubeconfig configuration content
         """
         return pulumi.get(self, "kubeconfig")
 
@@ -498,7 +466,7 @@ class _ServiceMeshState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 
@@ -570,19 +538,11 @@ class ServiceMesh(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] cluster_ids: List of clusters.
-        :param pulumi.Input[_builtins.str] cluster_spec: Cluster specification
+        :param pulumi.Input[_builtins.str] cluster_spec: Cluster specification. Valid values: `standard`, `enterprise`, `ultimate`.
         :param pulumi.Input[_builtins.bool] customized_prometheus: Whether to customize Prometheus. Value:
-               -'true': custom Prometheus.
-               -'false': Do not customize Prometheus.
-               
-               Default value: 'false '.
-        :param pulumi.Input[_builtins.str] edition: Grid instance version type (for example: the standard, the Pro version, etc.)
+        :param pulumi.Input[_builtins.str] edition: Grid instance version type (for example: the standard, the Pro version, etc.) Valid values: `Default`, `Pro`.
         :param pulumi.Input[Union['ServiceMeshExtraConfigurationArgs', 'ServiceMeshExtraConfigurationArgsDict', 'outputs.ServiceMeshExtraConfiguration']] extra_configuration: Data plane KubeAPI access capability See `extra_configuration` below.
         :param pulumi.Input[_builtins.bool] force: Whether to forcibly delete the ASM instance. Value:
-               -'true': force deletion of ASM instance
-               -'false': no forced deletion of ASM instance
-               
-               Default value: false
         :param pulumi.Input[Union['ServiceMeshLoadBalancerArgs', 'ServiceMeshLoadBalancerArgsDict', 'outputs.ServiceMeshLoadBalancer']] load_balancer: Load balancing information See `load_balancer` below.
         :param pulumi.Input[Union['ServiceMeshMeshConfigArgs', 'ServiceMeshMeshConfigArgsDict', 'outputs.ServiceMeshMeshConfig']] mesh_config: Service grid configuration information See `mesh_config` below.
         :param pulumi.Input[Union['ServiceMeshNetworkArgs', 'ServiceMeshNetworkArgsDict', 'outputs.ServiceMeshNetwork']] network: Service grid network configuration information See `network` below.
@@ -702,27 +662,19 @@ class ServiceMesh(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] cluster_ids: List of clusters.
-        :param pulumi.Input[_builtins.str] cluster_spec: Cluster specification
-        :param pulumi.Input[_builtins.str] create_time: Service grid creation time
+        :param pulumi.Input[_builtins.str] cluster_spec: Cluster specification. Valid values: `standard`, `enterprise`, `ultimate`.
+        :param pulumi.Input[_builtins.str] create_time: (String) Service grid creation time
         :param pulumi.Input[_builtins.bool] customized_prometheus: Whether to customize Prometheus. Value:
-               -'true': custom Prometheus.
-               -'false': Do not customize Prometheus.
-               
-               Default value: 'false '.
-        :param pulumi.Input[_builtins.str] edition: Grid instance version type (for example: the standard, the Pro version, etc.)
+        :param pulumi.Input[_builtins.str] edition: Grid instance version type (for example: the standard, the Pro version, etc.) Valid values: `Default`, `Pro`.
         :param pulumi.Input[Union['ServiceMeshExtraConfigurationArgs', 'ServiceMeshExtraConfigurationArgsDict', 'outputs.ServiceMeshExtraConfiguration']] extra_configuration: Data plane KubeAPI access capability See `extra_configuration` below.
         :param pulumi.Input[_builtins.bool] force: Whether to forcibly delete the ASM instance. Value:
-               -'true': force deletion of ASM instance
-               -'false': no forced deletion of ASM instance
-               
-               Default value: false
-        :param pulumi.Input[_builtins.str] kubeconfig: Kubeconfig configuration content
+        :param pulumi.Input[_builtins.str] kubeconfig: (String) Kubeconfig configuration content
         :param pulumi.Input[Union['ServiceMeshLoadBalancerArgs', 'ServiceMeshLoadBalancerArgsDict', 'outputs.ServiceMeshLoadBalancer']] load_balancer: Load balancing information See `load_balancer` below.
         :param pulumi.Input[Union['ServiceMeshMeshConfigArgs', 'ServiceMeshMeshConfigArgsDict', 'outputs.ServiceMeshMeshConfig']] mesh_config: Service grid configuration information See `mesh_config` below.
         :param pulumi.Input[Union['ServiceMeshNetworkArgs', 'ServiceMeshNetworkArgsDict', 'outputs.ServiceMeshNetwork']] network: Service grid network configuration information See `network` below.
         :param pulumi.Input[_builtins.str] prometheus_url: The Prometheus service address (in non-custom cases, use the ARMS address format).
         :param pulumi.Input[_builtins.str] service_mesh_name: ServiceMeshName
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
         :param pulumi.Input[_builtins.str] version: Service grid version number
         """
@@ -798,7 +750,7 @@ class ServiceMesh(pulumi.CustomResource):
     @pulumi.getter(name="clusterSpec")
     def cluster_spec(self) -> pulumi.Output[_builtins.str]:
         """
-        Cluster specification
+        Cluster specification. Valid values: `standard`, `enterprise`, `ultimate`.
         """
         return pulumi.get(self, "cluster_spec")
 
@@ -806,7 +758,7 @@ class ServiceMesh(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        Service grid creation time
+        (String) Service grid creation time
         """
         return pulumi.get(self, "create_time")
 
@@ -815,10 +767,6 @@ class ServiceMesh(pulumi.CustomResource):
     def customized_prometheus(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
         Whether to customize Prometheus. Value:
-        -'true': custom Prometheus.
-        -'false': Do not customize Prometheus.
-
-        Default value: 'false '.
         """
         return pulumi.get(self, "customized_prometheus")
 
@@ -826,7 +774,7 @@ class ServiceMesh(pulumi.CustomResource):
     @pulumi.getter
     def edition(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Grid instance version type (for example: the standard, the Pro version, etc.)
+        Grid instance version type (for example: the standard, the Pro version, etc.) Valid values: `Default`, `Pro`.
         """
         return pulumi.get(self, "edition")
 
@@ -843,10 +791,6 @@ class ServiceMesh(pulumi.CustomResource):
     def force(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
         Whether to forcibly delete the ASM instance. Value:
-        -'true': force deletion of ASM instance
-        -'false': no forced deletion of ASM instance
-
-        Default value: false
         """
         return pulumi.get(self, "force")
 
@@ -854,7 +798,7 @@ class ServiceMesh(pulumi.CustomResource):
     @pulumi.getter
     def kubeconfig(self) -> pulumi.Output[_builtins.str]:
         """
-        Kubeconfig configuration content
+        (String) Kubeconfig configuration content
         """
         return pulumi.get(self, "kubeconfig")
 
@@ -902,7 +846,7 @@ class ServiceMesh(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 

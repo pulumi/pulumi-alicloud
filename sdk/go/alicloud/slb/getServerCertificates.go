@@ -13,6 +13,8 @@ import (
 
 // This data source provides the server certificate list.
 //
+// > **NOTE:** Available since v1.21.0.
+//
 // ## Example Usage
 //
 // ```go
@@ -63,19 +65,19 @@ type GetServerCertificatesArgs struct {
 
 // A collection of values returned by getServerCertificates.
 type GetServerCertificatesResult struct {
-	// A list of SLB server certificates. Each element contains the following attributes:
+	// A list of SLB server certificates.
 	Certificates []GetServerCertificatesCertificate `pulumi:"certificates"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of SLB server certificates IDs.
+	// (List) A list of SLB server certificates IDs.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of SLB server certificates names.
+	// (List) A list of SLB server certificates names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The Id of resource group which the slb server certificates belongs.
+	// (Optional, String) The Id of resource group which the slb server certificates belongs.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// (Available in v1.66.0+) A mapping of tags to assign to the resource.
+	// (Optional, Map) A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
 }
 
@@ -117,7 +119,7 @@ func (o GetServerCertificatesResultOutput) ToGetServerCertificatesResultOutputWi
 	return o
 }
 
-// A list of SLB server certificates. Each element contains the following attributes:
+// A list of SLB server certificates.
 func (o GetServerCertificatesResultOutput) Certificates() GetServerCertificatesCertificateArrayOutput {
 	return o.ApplyT(func(v GetServerCertificatesResult) []GetServerCertificatesCertificate { return v.Certificates }).(GetServerCertificatesCertificateArrayOutput)
 }
@@ -127,7 +129,7 @@ func (o GetServerCertificatesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerCertificatesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of SLB server certificates IDs.
+// (List) A list of SLB server certificates IDs.
 func (o GetServerCertificatesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetServerCertificatesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -136,7 +138,7 @@ func (o GetServerCertificatesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetServerCertificatesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of SLB server certificates names.
+// (List) A list of SLB server certificates names.
 func (o GetServerCertificatesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetServerCertificatesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -145,12 +147,12 @@ func (o GetServerCertificatesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetServerCertificatesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The Id of resource group which the slb server certificates belongs.
+// (Optional, String) The Id of resource group which the slb server certificates belongs.
 func (o GetServerCertificatesResultOutput) ResourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetServerCertificatesResult) *string { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }
 
-// (Available in v1.66.0+) A mapping of tags to assign to the resource.
+// (Optional, Map) A mapping of tags to assign to the resource.
 func (o GetServerCertificatesResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetServerCertificatesResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }

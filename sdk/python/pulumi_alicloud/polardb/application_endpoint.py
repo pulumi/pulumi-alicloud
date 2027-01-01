@@ -27,7 +27,7 @@ class ApplicationEndpointArgs:
 
         :param pulumi.Input[_builtins.str] application_id: The ID of the PolarDB application to which the endpoint belongs.
         :param pulumi.Input[_builtins.str] endpoint_id: The ID of the endpoint. This is usually obtained from the application details or list interfaces.
-        :param pulumi.Input[_builtins.str] net_type: The network type of the endpoint. Valid value: `Public`.
+        :param pulumi.Input[_builtins.str] net_type: The network type of the endpoint. Valid value: `Public`. Valid values: `Public`.
         """
         pulumi.set(__self__, "application_id", application_id)
         pulumi.set(__self__, "endpoint_id", endpoint_id)
@@ -61,7 +61,7 @@ class ApplicationEndpointArgs:
     @pulumi.getter(name="netType")
     def net_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The network type of the endpoint. Valid value: `Public`.
+        The network type of the endpoint. Valid value: `Public`. Valid values: `Public`.
         """
         return pulumi.get(self, "net_type")
 
@@ -81,7 +81,7 @@ class _ApplicationEndpointState:
 
         :param pulumi.Input[_builtins.str] application_id: The ID of the PolarDB application to which the endpoint belongs.
         :param pulumi.Input[_builtins.str] endpoint_id: The ID of the endpoint. This is usually obtained from the application details or list interfaces.
-        :param pulumi.Input[_builtins.str] net_type: The network type of the endpoint. Valid value: `Public`.
+        :param pulumi.Input[_builtins.str] net_type: The network type of the endpoint. Valid value: `Public`. Valid values: `Public`.
         """
         if application_id is not None:
             pulumi.set(__self__, "application_id", application_id)
@@ -118,7 +118,7 @@ class _ApplicationEndpointState:
     @pulumi.getter(name="netType")
     def net_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The network type of the endpoint. Valid value: `Public`.
+        The network type of the endpoint. Valid value: `Public`. Valid values: `Public`.
         """
         return pulumi.get(self, "net_type")
 
@@ -176,7 +176,7 @@ class ApplicationEndpoint(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] application_id: The ID of the PolarDB application to which the endpoint belongs.
         :param pulumi.Input[_builtins.str] endpoint_id: The ID of the endpoint. This is usually obtained from the application details or list interfaces.
-        :param pulumi.Input[_builtins.str] net_type: The network type of the endpoint. Valid value: `Public`.
+        :param pulumi.Input[_builtins.str] net_type: The network type of the endpoint. Valid value: `Public`. Valid values: `Public`.
         """
         ...
     @overload
@@ -277,7 +277,7 @@ class ApplicationEndpoint(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] application_id: The ID of the PolarDB application to which the endpoint belongs.
         :param pulumi.Input[_builtins.str] endpoint_id: The ID of the endpoint. This is usually obtained from the application details or list interfaces.
-        :param pulumi.Input[_builtins.str] net_type: The network type of the endpoint. Valid value: `Public`.
+        :param pulumi.Input[_builtins.str] net_type: The network type of the endpoint. Valid value: `Public`. Valid values: `Public`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -320,7 +320,7 @@ class ApplicationEndpoint(pulumi.CustomResource):
     @pulumi.getter(name="netType")
     def net_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The network type of the endpoint. Valid value: `Public`.
+        The network type of the endpoint. Valid value: `Public`. Valid values: `Public`.
         """
         return pulumi.get(self, "net_type")
 

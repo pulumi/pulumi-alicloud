@@ -22,7 +22,7 @@ namespace Pulumi.AliCloud.Dcdn.Outputs
         /// </summary>
         public readonly int? Port;
         /// <summary>
-        /// The priority of the origin if multiple origins are specified. Default to `20`.
+        /// The priority of the origin if multiple origins are specified. Default to `20`. Valid values: `20`, `30`.
         /// </summary>
         public readonly string? Priority;
         /// <summary>

@@ -72,12 +72,6 @@ import * as utilities from "../utilities";
  *
  * 📚 Need more examples? VIEW MORE EXAMPLES
  *
- * ## Attributes Reference0
- *
- *  The following attributes are exported:
- *
- * * `id` - ID of the image.
- *
  * ## Import
  *
  * image can be imported using the id, e.g.
@@ -125,9 +119,14 @@ export class ImageCopy extends pulumi.CustomResource {
         return obj['__pulumiType'] === ImageCopy.__pulumiType;
     }
 
+    /**
+     * Not the public attribute and it used to automatically delete dependence snapshots while deleting the image.
+     *
+     * The following arguments will be discarded. Please use new fields as soon as possible:
+     */
     declare public readonly deleteAutoSnapshot: pulumi.Output<boolean | undefined>;
     /**
-     * The description of the image. It must be 2 to 256 characters in length and must not start with http:// or https://. Default value: null.
+     * The description of the image. It must be 2 to 256 characters in length and must not start with http:// or https://. Default value: `null`.
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
@@ -141,7 +140,7 @@ export class ImageCopy extends pulumi.CustomResource {
      */
     declare public readonly force: pulumi.Output<boolean | undefined>;
     /**
-     * The image name. It must be 2 to 128 characters in length, and must begin with a letter or Chinese character (beginning with http:// or https:// is not allowed). It can contain digits, colons (:), underscores (_), or hyphens (-). Default value: null.
+     * The image name. It must be 2 to 128 characters in length, and must begin with a letter or Chinese character (beginning with http:// or https:// is not allowed). It can contain digits, colons (:), underscores (_), or hyphens (-). Default value: `null`.
      */
     declare public readonly imageName: pulumi.Output<string>;
     /**
@@ -149,6 +148,8 @@ export class ImageCopy extends pulumi.CustomResource {
      */
     declare public readonly kmsKeyId: pulumi.Output<string | undefined>;
     /**
+     * Attribute `name` has been deprecated, please use `imageName` instead.
+     *
      * @deprecated Attribute 'name' has been deprecated from version 1.69.0. Use `imageName` instead.
      */
     declare public readonly name: pulumi.Output<string>;
@@ -216,9 +217,14 @@ export class ImageCopy extends pulumi.CustomResource {
  * Input properties used for looking up and filtering ImageCopy resources.
  */
 export interface ImageCopyState {
+    /**
+     * Not the public attribute and it used to automatically delete dependence snapshots while deleting the image.
+     *
+     * The following arguments will be discarded. Please use new fields as soon as possible:
+     */
     deleteAutoSnapshot?: pulumi.Input<boolean | undefined>;
     /**
-     * The description of the image. It must be 2 to 256 characters in length and must not start with http:// or https://. Default value: null.
+     * The description of the image. It must be 2 to 256 characters in length and must not start with http:// or https://. Default value: `null`.
      */
     description?: pulumi.Input<string | undefined>;
     /**
@@ -232,7 +238,7 @@ export interface ImageCopyState {
      */
     force?: pulumi.Input<boolean | undefined>;
     /**
-     * The image name. It must be 2 to 128 characters in length, and must begin with a letter or Chinese character (beginning with http:// or https:// is not allowed). It can contain digits, colons (:), underscores (_), or hyphens (-). Default value: null.
+     * The image name. It must be 2 to 128 characters in length, and must begin with a letter or Chinese character (beginning with http:// or https:// is not allowed). It can contain digits, colons (:), underscores (_), or hyphens (-). Default value: `null`.
      */
     imageName?: pulumi.Input<string | undefined>;
     /**
@@ -240,6 +246,8 @@ export interface ImageCopyState {
      */
     kmsKeyId?: pulumi.Input<string | undefined>;
     /**
+     * Attribute `name` has been deprecated, please use `imageName` instead.
+     *
      * @deprecated Attribute 'name' has been deprecated from version 1.69.0. Use `imageName` instead.
      */
     name?: pulumi.Input<string | undefined>;
@@ -261,9 +269,14 @@ export interface ImageCopyState {
  * The set of arguments for constructing a ImageCopy resource.
  */
 export interface ImageCopyArgs {
+    /**
+     * Not the public attribute and it used to automatically delete dependence snapshots while deleting the image.
+     *
+     * The following arguments will be discarded. Please use new fields as soon as possible:
+     */
     deleteAutoSnapshot?: pulumi.Input<boolean | undefined>;
     /**
-     * The description of the image. It must be 2 to 256 characters in length and must not start with http:// or https://. Default value: null.
+     * The description of the image. It must be 2 to 256 characters in length and must not start with http:// or https://. Default value: `null`.
      */
     description?: pulumi.Input<string | undefined>;
     /**
@@ -277,7 +290,7 @@ export interface ImageCopyArgs {
      */
     force?: pulumi.Input<boolean | undefined>;
     /**
-     * The image name. It must be 2 to 128 characters in length, and must begin with a letter or Chinese character (beginning with http:// or https:// is not allowed). It can contain digits, colons (:), underscores (_), or hyphens (-). Default value: null.
+     * The image name. It must be 2 to 128 characters in length, and must begin with a letter or Chinese character (beginning with http:// or https:// is not allowed). It can contain digits, colons (:), underscores (_), or hyphens (-). Default value: `null`.
      */
     imageName?: pulumi.Input<string | undefined>;
     /**
@@ -285,6 +298,8 @@ export interface ImageCopyArgs {
      */
     kmsKeyId?: pulumi.Input<string | undefined>;
     /**
+     * Attribute `name` has been deprecated, please use `imageName` instead.
+     *
      * @deprecated Attribute 'name' has been deprecated from version 1.69.0. Use `imageName` instead.
      */
     name?: pulumi.Input<string | undefined>;

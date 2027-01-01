@@ -76,14 +76,14 @@ type GetStoresResult struct {
 	Id      string   `pulumi:"id"`
 	Ids     []string `pulumi:"ids"`
 	KvcsIds *string  `pulumi:"kvcsIds"`
-	// The name of the instance.
+	// (String) The name of the instance.
 	Name       *string `pulumi:"name"`
 	OutputFile *string `pulumi:"outputFile"`
-	// The status of the instance. **NOTE:** This field is only available when `enableDetails` is `true`.
+	// (String) The status of the instance.
 	Status *string `pulumi:"status"`
-	// A list of Kv Cache Store entries. Each element contains the following attributes:
+	// A list of Kv Cache Store entries.
 	Stores []GetStoresStore `pulumi:"stores"`
-	// The zone ID of the instance.
+	// (String) The zone ID of the instance.
 	ZoneId *string `pulumi:"zoneId"`
 }
 
@@ -146,7 +146,7 @@ func (o GetStoresResultOutput) KvcsIds() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetStoresResult) *string { return v.KvcsIds }).(pulumi.StringPtrOutput)
 }
 
-// The name of the instance.
+// (String) The name of the instance.
 func (o GetStoresResultOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetStoresResult) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
@@ -155,17 +155,17 @@ func (o GetStoresResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetStoresResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The status of the instance. **NOTE:** This field is only available when `enableDetails` is `true`.
+// (String) The status of the instance.
 func (o GetStoresResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetStoresResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// A list of Kv Cache Store entries. Each element contains the following attributes:
+// A list of Kv Cache Store entries.
 func (o GetStoresResultOutput) Stores() GetStoresStoreArrayOutput {
 	return o.ApplyT(func(v GetStoresResult) []GetStoresStore { return v.Stores }).(GetStoresStoreArrayOutput)
 }
 
-// The zone ID of the instance.
+// (String) The zone ID of the instance.
 func (o GetStoresResultOutput) ZoneId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetStoresResult) *string { return v.ZoneId }).(pulumi.StringPtrOutput)
 }

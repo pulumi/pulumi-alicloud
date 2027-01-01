@@ -13,74 +13,74 @@ import java.util.Objects;
 @CustomType
 public final class GetScalingConfigurationsConfigurationDataDisk {
     /**
-     * @return Category of data disk.
+     * @return (String) Category of data disk.
      * 
      */
     private String category;
     /**
-     * @return Delete_with_instance attribute of data disk.
+     * @return (Bool) `deleteWithInstance` attribute of data disk.
      * 
      */
     private Boolean deleteWithInstance;
     /**
-     * @return Device attribute of data disk.
+     * @return (String) Device attribute of data disk.
      * 
      */
     private String device;
     /**
-     * @return The performance level of the ESSD used as data disk.
+     * @return (String) The performance level of the ESSD used as data disk.
      * 
      */
     private String performanceLevel;
     /**
-     * @return Size of data disk.
+     * @return (Int) Size of data disk.
      * 
      */
     private Integer size;
     /**
-     * @return Size of data disk.
+     * @return (String) Size of data disk.
      * 
      */
     private String snapshotId;
 
     private GetScalingConfigurationsConfigurationDataDisk() {}
     /**
-     * @return Category of data disk.
+     * @return (String) Category of data disk.
      * 
      */
     public String category() {
         return this.category;
     }
     /**
-     * @return Delete_with_instance attribute of data disk.
+     * @return (Bool) `deleteWithInstance` attribute of data disk.
      * 
      */
     public Boolean deleteWithInstance() {
         return this.deleteWithInstance;
     }
     /**
-     * @return Device attribute of data disk.
+     * @return (String) Device attribute of data disk.
      * 
      */
     public String device() {
         return this.device;
     }
     /**
-     * @return The performance level of the ESSD used as data disk.
+     * @return (String) The performance level of the ESSD used as data disk.
      * 
      */
     public String performanceLevel() {
         return this.performanceLevel;
     }
     /**
-     * @return Size of data disk.
+     * @return (Int) Size of data disk.
      * 
      */
     public Integer size() {
         return this.size;
     }
     /**
-     * @return Size of data disk.
+     * @return (String) Size of data disk.
      * 
      */
     public String snapshotId() {

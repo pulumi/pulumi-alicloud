@@ -16,17 +16,28 @@ public final class GetMountTargetsTarget {
      */
     private String accessGroupName;
     /**
-     * @return ID of the MountTargetDomain.
+     * @return (String) DualStackMountTargetDomain of The MountTarget, which is only available when the `ipVersion` is `DualStack`.
+     * 
+     */
+    private String dualStackMountTargetDomain;
+    /**
+     * @return (String) ID of the MountTargetDomain.
      * 
      */
     private String id;
+    /**
+     * @return (String) IPVersion of The MountTarget. Valid values: `IPv4` and `DualStack`.
+     * 
+     */
+    private String ipVersion;
     /**
      * @return Field `mountTargetDomain` has been deprecated from provider version 1.53.0. New field `ids` replaces it.
      * 
      */
     private String mountTargetDomain;
     /**
-     * @return Filter results by a specific NetworkType.
+     * @return Filter results by a specific network type. Supported values:
+     * - `Vpc`: Virtual Private Cloud.
      * 
      */
     private String networkType;
@@ -60,11 +71,25 @@ public final class GetMountTargetsTarget {
         return this.accessGroupName;
     }
     /**
-     * @return ID of the MountTargetDomain.
+     * @return (String) DualStackMountTargetDomain of The MountTarget, which is only available when the `ipVersion` is `DualStack`.
+     * 
+     */
+    public String dualStackMountTargetDomain() {
+        return this.dualStackMountTargetDomain;
+    }
+    /**
+     * @return (String) ID of the MountTargetDomain.
      * 
      */
     public String id() {
         return this.id;
+    }
+    /**
+     * @return (String) IPVersion of The MountTarget. Valid values: `IPv4` and `DualStack`.
+     * 
+     */
+    public String ipVersion() {
+        return this.ipVersion;
     }
     /**
      * @return Field `mountTargetDomain` has been deprecated from provider version 1.53.0. New field `ids` replaces it.
@@ -74,7 +99,8 @@ public final class GetMountTargetsTarget {
         return this.mountTargetDomain;
     }
     /**
-     * @return Filter results by a specific NetworkType.
+     * @return Filter results by a specific network type. Supported values:
+     * - `Vpc`: Virtual Private Cloud.
      * 
      */
     public String networkType() {
@@ -119,7 +145,9 @@ public final class GetMountTargetsTarget {
     @CustomType.Builder
     public static final class Builder {
         private String accessGroupName;
+        private String dualStackMountTargetDomain;
         private String id;
+        private String ipVersion;
         private String mountTargetDomain;
         private String networkType;
         private String status;
@@ -130,7 +158,9 @@ public final class GetMountTargetsTarget {
         public Builder(GetMountTargetsTarget defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.accessGroupName = defaults.accessGroupName;
+    	      this.dualStackMountTargetDomain = defaults.dualStackMountTargetDomain;
     	      this.id = defaults.id;
+    	      this.ipVersion = defaults.ipVersion;
     	      this.mountTargetDomain = defaults.mountTargetDomain;
     	      this.networkType = defaults.networkType;
     	      this.status = defaults.status;
@@ -148,11 +178,27 @@ public final class GetMountTargetsTarget {
             return this;
         }
         @CustomType.Setter
+        public Builder dualStackMountTargetDomain(String dualStackMountTargetDomain) {
+            if (dualStackMountTargetDomain == null) {
+              throw new MissingRequiredPropertyException("GetMountTargetsTarget", "dualStackMountTargetDomain");
+            }
+            this.dualStackMountTargetDomain = dualStackMountTargetDomain;
+            return this;
+        }
+        @CustomType.Setter
         public Builder id(String id) {
             if (id == null) {
               throw new MissingRequiredPropertyException("GetMountTargetsTarget", "id");
             }
             this.id = id;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder ipVersion(String ipVersion) {
+            if (ipVersion == null) {
+              throw new MissingRequiredPropertyException("GetMountTargetsTarget", "ipVersion");
+            }
+            this.ipVersion = ipVersion;
             return this;
         }
         @CustomType.Setter
@@ -206,7 +252,9 @@ public final class GetMountTargetsTarget {
         public GetMountTargetsTarget build() {
             final var _resultValue = new GetMountTargetsTarget();
             _resultValue.accessGroupName = accessGroupName;
+            _resultValue.dualStackMountTargetDomain = dualStackMountTargetDomain;
             _resultValue.id = id;
+            _resultValue.ipVersion = ipVersion;
             _resultValue.mountTargetDomain = mountTargetDomain;
             _resultValue.networkType = networkType;
             _resultValue.status = status;

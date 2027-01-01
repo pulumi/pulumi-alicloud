@@ -180,13 +180,13 @@ namespace Pulumi.AliCloud.Vpn
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Zone IDs.
+        /// (List) A list of Zone IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? OutputFile;
         public readonly string Spec;
         /// <summary>
-        /// A list of Zone Entries. Each element contains the following attributes:
+        /// A list of Zone Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetGatewayZonesZoneResult> Zones;
 

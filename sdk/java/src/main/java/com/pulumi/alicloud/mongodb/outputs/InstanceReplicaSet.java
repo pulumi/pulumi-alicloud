@@ -12,38 +12,41 @@ import javax.annotation.Nullable;
 @CustomType
 public final class InstanceReplicaSet {
     /**
-     * @return The connection address of the node.
+     * @return (String) The connection address of the node.
      * 
      */
     private @Nullable String connectionDomain;
     /**
-     * @return The connection port of the node.
+     * @return (String) The connection port of the node.
      * 
      */
     private @Nullable String connectionPort;
     /**
-     * @return The network type of the instance. Valid values: `VPC`.
+     * @return The network type of the instance. Valid values: `Classic`, `VPC`.
+     * 
      * &gt; **NOTE:** From 2022.2.21, `networkType` cannot be set to `Classic`. For more information, see[Product Notification](https://www.alibabacloud.com/help/en/mongodb/product-overview/eol-notice-for-apsaradb-for-mongodb-instances-in-the-classic-network)
      * 
      */
     private @Nullable String networkType;
     /**
-     * @return The role of the node.
+     * @return (String) The role of the node.
      * 
      */
     private @Nullable String replicaSetRole;
     /**
-     * @return The id of the role.
+     * @return (String) The id of the role.
      * 
      */
     private @Nullable String roleId;
     /**
-     * @return VPC instance ID.
+     * @return (String) VPC instance ID.
      * 
      */
     private @Nullable String vpcCloudInstanceId;
     /**
-     * @return The ID of the VPC. &gt; **NOTE:** `vpcId` is valid only when `networkType` is set to `VPC`.
+     * @return The ID of the VPC. -&gt;
+     * 
+     * &gt; **NOTE:** `vpcId` is valid only when `networkType` is set to `VPC`.
      * 
      */
     private @Nullable String vpcId;
@@ -55,21 +58,22 @@ public final class InstanceReplicaSet {
 
     private InstanceReplicaSet() {}
     /**
-     * @return The connection address of the node.
+     * @return (String) The connection address of the node.
      * 
      */
     public Optional<String> connectionDomain() {
         return Optional.ofNullable(this.connectionDomain);
     }
     /**
-     * @return The connection port of the node.
+     * @return (String) The connection port of the node.
      * 
      */
     public Optional<String> connectionPort() {
         return Optional.ofNullable(this.connectionPort);
     }
     /**
-     * @return The network type of the instance. Valid values: `VPC`.
+     * @return The network type of the instance. Valid values: `Classic`, `VPC`.
+     * 
      * &gt; **NOTE:** From 2022.2.21, `networkType` cannot be set to `Classic`. For more information, see[Product Notification](https://www.alibabacloud.com/help/en/mongodb/product-overview/eol-notice-for-apsaradb-for-mongodb-instances-in-the-classic-network)
      * 
      */
@@ -77,28 +81,30 @@ public final class InstanceReplicaSet {
         return Optional.ofNullable(this.networkType);
     }
     /**
-     * @return The role of the node.
+     * @return (String) The role of the node.
      * 
      */
     public Optional<String> replicaSetRole() {
         return Optional.ofNullable(this.replicaSetRole);
     }
     /**
-     * @return The id of the role.
+     * @return (String) The id of the role.
      * 
      */
     public Optional<String> roleId() {
         return Optional.ofNullable(this.roleId);
     }
     /**
-     * @return VPC instance ID.
+     * @return (String) VPC instance ID.
      * 
      */
     public Optional<String> vpcCloudInstanceId() {
         return Optional.ofNullable(this.vpcCloudInstanceId);
     }
     /**
-     * @return The ID of the VPC. &gt; **NOTE:** `vpcId` is valid only when `networkType` is set to `VPC`.
+     * @return The ID of the VPC. -&gt;
+     * 
+     * &gt; **NOTE:** `vpcId` is valid only when `networkType` is set to `VPC`.
      * 
      */
     public Optional<String> vpcId() {

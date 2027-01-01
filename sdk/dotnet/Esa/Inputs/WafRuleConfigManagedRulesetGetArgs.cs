@@ -34,13 +34,13 @@ namespace Pulumi.AliCloud.Esa.Inputs
         }
 
         /// <summary>
-        /// Number of rules currently enabled.
+        /// (Int) Number of rules currently enabled.
         /// </summary>
         [Input("numberEnabled")]
         public Input<int>? NumberEnabled { get; set; }
 
         /// <summary>
-        /// Total number of rules in this ruleset.
+        /// (Int) Total number of rules in this ruleset.
         /// </summary>
         [Input("numberTotal")]
         public Input<int>? NumberTotal { get; set; }

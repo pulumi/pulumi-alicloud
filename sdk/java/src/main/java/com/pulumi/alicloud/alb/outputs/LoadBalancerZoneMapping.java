@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class LoadBalancerZoneMapping {
     /**
-     * @return An IP address of the IPv4 type.
+     * @return (String) An IP address of the IPv4 type.
      * 
      */
     private @Nullable String address;
@@ -25,7 +25,7 @@ public final class LoadBalancerZoneMapping {
      */
     private @Nullable String allocationId;
     /**
-     * @return The type of the EIP instance.
+     * @return The type of the EIP instance. Valid values: `Common`, `Anycast`. When omitted during creation, the API default `Common` is used. For an existing or imported load balancer, omitting this field keeps the current state value; the provider populates the attribute from the API response during read, and the value can be empty when the response omits the EIP type (for example, an Intranet load balancer).
      * 
      */
     private @Nullable String eipType;
@@ -35,7 +35,7 @@ public final class LoadBalancerZoneMapping {
      */
     private @Nullable String intranetAddress;
     /**
-     * @return An IP address of the IPv6 type.
+     * @return (String) An IP address of the IPv6 type.
      * 
      */
     private @Nullable String ipv6Address;
@@ -57,7 +57,7 @@ public final class LoadBalancerZoneMapping {
 
     private LoadBalancerZoneMapping() {}
     /**
-     * @return An IP address of the IPv4 type.
+     * @return (String) An IP address of the IPv4 type.
      * 
      */
     public Optional<String> address() {
@@ -71,7 +71,7 @@ public final class LoadBalancerZoneMapping {
         return Optional.ofNullable(this.allocationId);
     }
     /**
-     * @return The type of the EIP instance.
+     * @return The type of the EIP instance. Valid values: `Common`, `Anycast`. When omitted during creation, the API default `Common` is used. For an existing or imported load balancer, omitting this field keeps the current state value; the provider populates the attribute from the API response during read, and the value can be empty when the response omits the EIP type (for example, an Intranet load balancer).
      * 
      */
     public Optional<String> eipType() {
@@ -85,7 +85,7 @@ public final class LoadBalancerZoneMapping {
         return Optional.ofNullable(this.intranetAddress);
     }
     /**
-     * @return An IP address of the IPv6 type.
+     * @return (String) An IP address of the IPv6 type.
      * 
      */
     public Optional<String> ipv6Address() {

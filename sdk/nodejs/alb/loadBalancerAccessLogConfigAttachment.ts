@@ -144,7 +144,7 @@ export class LoadBalancerAccessLogConfigAttachment extends pulumi.CustomResource
     }
 
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -203,7 +203,7 @@ export class LoadBalancerAccessLogConfigAttachment extends pulumi.CustomResource
  */
 export interface LoadBalancerAccessLogConfigAttachmentState {
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     createTime?: pulumi.Input<string | undefined>;
     /**

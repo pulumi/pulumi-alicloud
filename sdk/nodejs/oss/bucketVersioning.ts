@@ -94,7 +94,7 @@ export class BucketVersioning extends pulumi.CustomResource {
      */
     declare public readonly bucket: pulumi.Output<string>;
     /**
-     * A bucket can be in one of the following versioning states: disabled, enabled, or suspended. By default, versioning is disabled for a bucket. Updating the value from Enabled or Suspended to Disabled will result in errors, because OSS does not support returning buckets to an unversioned state. .
+     * A bucket can be in one of the following versioning states: disabled, enabled, or suspended. By default, versioning is disabled for a bucket. Updating the value from Enabled or Suspended to Disabled will result in errors, because OSS does not support returning buckets to an unversioned state. . Valid values: `Enabled`, `Suspended`.
      */
     declare public readonly status: pulumi.Output<string>;
 
@@ -135,7 +135,7 @@ export interface BucketVersioningState {
      */
     bucket?: pulumi.Input<string | undefined>;
     /**
-     * A bucket can be in one of the following versioning states: disabled, enabled, or suspended. By default, versioning is disabled for a bucket. Updating the value from Enabled or Suspended to Disabled will result in errors, because OSS does not support returning buckets to an unversioned state. .
+     * A bucket can be in one of the following versioning states: disabled, enabled, or suspended. By default, versioning is disabled for a bucket. Updating the value from Enabled or Suspended to Disabled will result in errors, because OSS does not support returning buckets to an unversioned state. . Valid values: `Enabled`, `Suspended`.
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -149,7 +149,7 @@ export interface BucketVersioningArgs {
      */
     bucket: pulumi.Input<string>;
     /**
-     * A bucket can be in one of the following versioning states: disabled, enabled, or suspended. By default, versioning is disabled for a bucket. Updating the value from Enabled or Suspended to Disabled will result in errors, because OSS does not support returning buckets to an unversioned state. .
+     * A bucket can be in one of the following versioning states: disabled, enabled, or suspended. By default, versioning is disabled for a bucket. Updating the value from Enabled or Suspended to Disabled will result in errors, because OSS does not support returning buckets to an unversioned state. . Valid values: `Enabled`, `Suspended`.
      */
     status?: pulumi.Input<string | undefined>;
 }

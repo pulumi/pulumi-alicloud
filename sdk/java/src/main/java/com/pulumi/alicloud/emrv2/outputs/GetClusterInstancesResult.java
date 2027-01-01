@@ -23,19 +23,19 @@ public final class GetClusterInstancesResult {
      */
     private String id;
     /**
-     * @return A list of Cluster ecs instance IDS.
+     * @return (List) A list of Cluster ecs instance IDS.
      * 
      */
     private List<String> ids;
     private @Nullable List<String> instanceStates;
     /**
-     * @return A list of Emr Cluster ecs instances. Each element contains the following attributes:
+     * @return A list of Emr Cluster ecs instances.
      * 
      */
     private List<GetClusterInstancesInstance> instances;
     private @Nullable Integer maxResults;
     /**
-     * @return A list of Cluster ecs instance names.
+     * @return (List) A list of Cluster ecs instance names.
      * 
      */
     private List<String> names;
@@ -62,7 +62,7 @@ public final class GetClusterInstancesResult {
         return this.id;
     }
     /**
-     * @return A list of Cluster ecs instance IDS.
+     * @return (List) A list of Cluster ecs instance IDS.
      * 
      */
     public List<String> ids() {
@@ -72,7 +72,7 @@ public final class GetClusterInstancesResult {
         return this.instanceStates == null ? List.of() : this.instanceStates;
     }
     /**
-     * @return A list of Emr Cluster ecs instances. Each element contains the following attributes:
+     * @return A list of Emr Cluster ecs instances.
      * 
      */
     public List<GetClusterInstancesInstance> instances() {
@@ -82,7 +82,7 @@ public final class GetClusterInstancesResult {
         return Optional.ofNullable(this.maxResults);
     }
     /**
-     * @return A list of Cluster ecs instance names.
+     * @return (List) A list of Cluster ecs instance names.
      * 
      */
     public List<String> names() {

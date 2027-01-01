@@ -92,14 +92,14 @@ public final class GetServerDisksArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * The status of the disk. Valid values: `ReIniting`, `Creating`, `In_Use`, `Available`, `Attaching`, `Detaching`.
+     * The status of the disk. Valid values: `ReIniting`, `Creating`, `In_use`, `Available`, `Attaching`, `Detaching`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the disk. Valid values: `ReIniting`, `Creating`, `In_Use`, `Available`, `Attaching`, `Detaching`.
+     * @return The status of the disk. Valid values: `ReIniting`, `Creating`, `In_use`, `Available`, `Attaching`, `Detaching`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -251,7 +251,7 @@ public final class GetServerDisksArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param status The status of the disk. Valid values: `ReIniting`, `Creating`, `In_Use`, `Available`, `Attaching`, `Detaching`.
+         * @param status The status of the disk. Valid values: `ReIniting`, `Creating`, `In_use`, `Available`, `Attaching`, `Detaching`.
          * 
          * @return builder
          * 
@@ -262,7 +262,7 @@ public final class GetServerDisksArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param status The status of the disk. Valid values: `ReIniting`, `Creating`, `In_Use`, `Available`, `Attaching`, `Detaching`.
+         * @param status The status of the disk. Valid values: `ReIniting`, `Creating`, `In_use`, `Available`, `Attaching`, `Detaching`.
          * 
          * @return builder
          * 

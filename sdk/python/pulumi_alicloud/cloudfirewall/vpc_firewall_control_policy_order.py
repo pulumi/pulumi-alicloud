@@ -38,7 +38,7 @@ class VpcFirewallControlPolicyOrderArgs:
                - When the VPC border firewall protects Express Connect, the policy group ID is the VPC border firewall instance ID.
                
                Example: vfw-a42bbb7b887148c9*\\*\\*\\*.
-        :param pulumi.Input[_builtins.str] acl_uuid: The unique identifier ID of the access control policy.\\
+        :param pulumi.Input[_builtins.str] acl_uuid: The unique identifier ID of the access control policy.
                When modifying an access control policy, you must provide its unique identifier ID. You can obtain this ID by calling the [DescribeVpcFirewallControlPolicy](https://help.aliyun.com/document_detail/159758.html) API.
         :param pulumi.Input[_builtins.str] lang: The language type used for requests and responses.
                
@@ -89,7 +89,7 @@ class VpcFirewallControlPolicyOrderArgs:
     @pulumi.getter(name="aclUuid")
     def acl_uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The unique identifier ID of the access control policy.\\
+        The unique identifier ID of the access control policy.
         When modifying an access control policy, you must provide its unique identifier ID. You can obtain this ID by calling the [DescribeVpcFirewallControlPolicy](https://help.aliyun.com/document_detail/159758.html) API.
         """
         return pulumi.get(self, "acl_uuid")
@@ -123,7 +123,7 @@ class _VpcFirewallControlPolicyOrderState:
         """
         Input properties used for looking up and filtering VpcFirewallControlPolicyOrder resources.
 
-        :param pulumi.Input[_builtins.str] acl_uuid: The unique identifier ID of the access control policy.\\
+        :param pulumi.Input[_builtins.str] acl_uuid: The unique identifier ID of the access control policy.
                When modifying an access control policy, you must provide its unique identifier ID. You can obtain this ID by calling the [DescribeVpcFirewallControlPolicy](https://help.aliyun.com/document_detail/159758.html) API.
         :param pulumi.Input[_builtins.str] lang: The language type used for requests and responses.
                
@@ -154,7 +154,7 @@ class _VpcFirewallControlPolicyOrderState:
     @pulumi.getter(name="aclUuid")
     def acl_uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The unique identifier ID of the access control policy.\\
+        The unique identifier ID of the access control policy.
         When modifying an access control policy, you must provide its unique identifier ID. You can obtain this ID by calling the [DescribeVpcFirewallControlPolicy](https://help.aliyun.com/document_detail/159758.html) API.
         """
         return pulumi.get(self, "acl_uuid")
@@ -268,7 +268,7 @@ class VpcFirewallControlPolicyOrder(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] acl_uuid: The unique identifier ID of the access control policy.\\
+        :param pulumi.Input[_builtins.str] acl_uuid: The unique identifier ID of the access control policy.
                When modifying an access control policy, you must provide its unique identifier ID. You can obtain this ID by calling the [DescribeVpcFirewallControlPolicy](https://help.aliyun.com/document_detail/159758.html) API.
         :param pulumi.Input[_builtins.str] lang: The language type used for requests and responses.
                
@@ -392,7 +392,7 @@ class VpcFirewallControlPolicyOrder(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] acl_uuid: The unique identifier ID of the access control policy.\\
+        :param pulumi.Input[_builtins.str] acl_uuid: The unique identifier ID of the access control policy.
                When modifying an access control policy, you must provide its unique identifier ID. You can obtain this ID by calling the [DescribeVpcFirewallControlPolicy](https://help.aliyun.com/document_detail/159758.html) API.
         :param pulumi.Input[_builtins.str] lang: The language type used for requests and responses.
                
@@ -438,7 +438,7 @@ class VpcFirewallControlPolicyOrder(pulumi.CustomResource):
     @pulumi.getter(name="aclUuid")
     def acl_uuid(self) -> pulumi.Output[_builtins.str]:
         """
-        The unique identifier ID of the access control policy.\\
+        The unique identifier ID of the access control policy.
         When modifying an access control policy, you must provide its unique identifier ID. You can obtain this ID by calling the [DescribeVpcFirewallControlPolicy](https://help.aliyun.com/document_detail/159758.html) API.
         """
         return pulumi.get(self, "acl_uuid")

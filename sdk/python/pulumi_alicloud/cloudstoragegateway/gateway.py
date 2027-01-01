@@ -39,13 +39,21 @@ class GatewayArgs:
         :param pulumi.Input[_builtins.str] storage_bundle_id: The ID of the gateway cluster.
         :param pulumi.Input[_builtins.str] type: The type of the gateway. Valid values: `File`, `Iscsi`.
         :param pulumi.Input[_builtins.str] description: The description of the gateway.
-        :param pulumi.Input[_builtins.str] gateway_class: The specification of the gateway. Valid values: `Basic`, `Standard`, `Enhanced`, `Advanced`. **NOTE:** If `location` is set to `Cloud`, `gateway_class` is required. Otherwise, `gateway_class` will be ignored. If `payment_type` is set to `Subscription`, `gateway_class` cannot be modified.
-        :param pulumi.Input[_builtins.str] payment_type: The Payment type of gateway. Valid values: `PayAsYouGo`, `Subscription`. **NOTE:** Since version 1.233.0, `payment_type` can be set to `Subscription`, but even after the gateway is created by Terraform, you still need to make purchases on the console.
-        :param pulumi.Input[_builtins.int] public_network_bandwidth: The public bandwidth of the gateway. Default value: `5`. Valid values: `5` to `200`. **NOTE:** `public_network_bandwidth` is only valid when `location` is `Cloud`. If `payment_type` is set to `Subscription`, `public_network_bandwidth` cannot be modified.
+        :param pulumi.Input[_builtins.str] gateway_class: The specification of the gateway. Valid values: `Basic`, `Standard`, `Enhanced`, `Advanced`.
+               
+               > **NOTE:** If `location` is set to `Cloud`, `gateway_class` is required. Otherwise, `gateway_class` will be ignored. If `payment_type` is set to `Subscription`, `gateway_class` cannot be modified.
+        :param pulumi.Input[_builtins.str] payment_type: The Payment type of gateway. Valid values: `PayAsYouGo`, `Subscription`. Default Value: `PayAsYouGo`.
+               
+               > **NOTE:** Since version 1.233.0, `payment_type` can be set to `Subscription`, but even after the gateway is created by Terraform, you still need to make purchases on the console.
+        :param pulumi.Input[_builtins.int] public_network_bandwidth: The public bandwidth of the gateway. Default value: `5`. Valid values: `5` to `200`.
+               
+               > **NOTE:** `public_network_bandwidth` is only valid when `location` is `Cloud`. If `payment_type` is set to `Subscription`, `public_network_bandwidth` cannot be modified.
         :param pulumi.Input[_builtins.str] reason_detail: The detailed reason why you want to delete the gateway.
         :param pulumi.Input[_builtins.str] reason_type: The type of the reason why you want to delete the gateway.
         :param pulumi.Input[_builtins.bool] release_after_expiration: Specifies whether to release the gateway after the subscription expires. Valid values:
-        :param pulumi.Input[_builtins.str] vswitch_id: The ID of the VSwitch. **NOTE:** If `location` is set to `Cloud`, `vswitch_id` is required. Otherwise, `vswitch_id` will be ignored.
+        :param pulumi.Input[_builtins.str] vswitch_id: The ID of the VSwitch.
+               
+               > **NOTE:** If `location` is set to `Cloud`, `vswitch_id` is required. Otherwise, `vswitch_id` will be ignored.
         """
         pulumi.set(__self__, "gateway_name", gateway_name)
         pulumi.set(__self__, "location", location)
@@ -132,7 +140,9 @@ class GatewayArgs:
     @pulumi.getter(name="gatewayClass")
     def gateway_class(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The specification of the gateway. Valid values: `Basic`, `Standard`, `Enhanced`, `Advanced`. **NOTE:** If `location` is set to `Cloud`, `gateway_class` is required. Otherwise, `gateway_class` will be ignored. If `payment_type` is set to `Subscription`, `gateway_class` cannot be modified.
+        The specification of the gateway. Valid values: `Basic`, `Standard`, `Enhanced`, `Advanced`.
+
+        > **NOTE:** If `location` is set to `Cloud`, `gateway_class` is required. Otherwise, `gateway_class` will be ignored. If `payment_type` is set to `Subscription`, `gateway_class` cannot be modified.
         """
         return pulumi.get(self, "gateway_class")
 
@@ -144,7 +154,9 @@ class GatewayArgs:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Payment type of gateway. Valid values: `PayAsYouGo`, `Subscription`. **NOTE:** Since version 1.233.0, `payment_type` can be set to `Subscription`, but even after the gateway is created by Terraform, you still need to make purchases on the console.
+        The Payment type of gateway. Valid values: `PayAsYouGo`, `Subscription`. Default Value: `PayAsYouGo`.
+
+        > **NOTE:** Since version 1.233.0, `payment_type` can be set to `Subscription`, but even after the gateway is created by Terraform, you still need to make purchases on the console.
         """
         return pulumi.get(self, "payment_type")
 
@@ -156,7 +168,9 @@ class GatewayArgs:
     @pulumi.getter(name="publicNetworkBandwidth")
     def public_network_bandwidth(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The public bandwidth of the gateway. Default value: `5`. Valid values: `5` to `200`. **NOTE:** `public_network_bandwidth` is only valid when `location` is `Cloud`. If `payment_type` is set to `Subscription`, `public_network_bandwidth` cannot be modified.
+        The public bandwidth of the gateway. Default value: `5`. Valid values: `5` to `200`.
+
+        > **NOTE:** `public_network_bandwidth` is only valid when `location` is `Cloud`. If `payment_type` is set to `Subscription`, `public_network_bandwidth` cannot be modified.
         """
         return pulumi.get(self, "public_network_bandwidth")
 
@@ -204,7 +218,9 @@ class GatewayArgs:
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the VSwitch. **NOTE:** If `location` is set to `Cloud`, `vswitch_id` is required. Otherwise, `vswitch_id` will be ignored.
+        The ID of the VSwitch.
+
+        > **NOTE:** If `location` is set to `Cloud`, `vswitch_id` is required. Otherwise, `vswitch_id` will be ignored.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -233,18 +249,26 @@ class _GatewayState:
         Input properties used for looking up and filtering Gateway resources.
 
         :param pulumi.Input[_builtins.str] description: The description of the gateway.
-        :param pulumi.Input[_builtins.str] gateway_class: The specification of the gateway. Valid values: `Basic`, `Standard`, `Enhanced`, `Advanced`. **NOTE:** If `location` is set to `Cloud`, `gateway_class` is required. Otherwise, `gateway_class` will be ignored. If `payment_type` is set to `Subscription`, `gateway_class` cannot be modified.
+        :param pulumi.Input[_builtins.str] gateway_class: The specification of the gateway. Valid values: `Basic`, `Standard`, `Enhanced`, `Advanced`.
+               
+               > **NOTE:** If `location` is set to `Cloud`, `gateway_class` is required. Otherwise, `gateway_class` will be ignored. If `payment_type` is set to `Subscription`, `gateway_class` cannot be modified.
         :param pulumi.Input[_builtins.str] gateway_name: The name of the gateway. The name must be `1` to `60` characters in length and can contain letters, digits, periods (.), underscores (_), and hyphens (-). It must start with a letter.
         :param pulumi.Input[_builtins.str] location: The location of the gateway. Valid values: `Cloud`, `On_Premise`.
-        :param pulumi.Input[_builtins.str] payment_type: The Payment type of gateway. Valid values: `PayAsYouGo`, `Subscription`. **NOTE:** Since version 1.233.0, `payment_type` can be set to `Subscription`, but even after the gateway is created by Terraform, you still need to make purchases on the console.
-        :param pulumi.Input[_builtins.int] public_network_bandwidth: The public bandwidth of the gateway. Default value: `5`. Valid values: `5` to `200`. **NOTE:** `public_network_bandwidth` is only valid when `location` is `Cloud`. If `payment_type` is set to `Subscription`, `public_network_bandwidth` cannot be modified.
+        :param pulumi.Input[_builtins.str] payment_type: The Payment type of gateway. Valid values: `PayAsYouGo`, `Subscription`. Default Value: `PayAsYouGo`.
+               
+               > **NOTE:** Since version 1.233.0, `payment_type` can be set to `Subscription`, but even after the gateway is created by Terraform, you still need to make purchases on the console.
+        :param pulumi.Input[_builtins.int] public_network_bandwidth: The public bandwidth of the gateway. Default value: `5`. Valid values: `5` to `200`.
+               
+               > **NOTE:** `public_network_bandwidth` is only valid when `location` is `Cloud`. If `payment_type` is set to `Subscription`, `public_network_bandwidth` cannot be modified.
         :param pulumi.Input[_builtins.str] reason_detail: The detailed reason why you want to delete the gateway.
         :param pulumi.Input[_builtins.str] reason_type: The type of the reason why you want to delete the gateway.
         :param pulumi.Input[_builtins.bool] release_after_expiration: Specifies whether to release the gateway after the subscription expires. Valid values:
-        :param pulumi.Input[_builtins.str] status: The status of the Gateway.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Gateway.
         :param pulumi.Input[_builtins.str] storage_bundle_id: The ID of the gateway cluster.
         :param pulumi.Input[_builtins.str] type: The type of the gateway. Valid values: `File`, `Iscsi`.
-        :param pulumi.Input[_builtins.str] vswitch_id: The ID of the VSwitch. **NOTE:** If `location` is set to `Cloud`, `vswitch_id` is required. Otherwise, `vswitch_id` will be ignored.
+        :param pulumi.Input[_builtins.str] vswitch_id: The ID of the VSwitch.
+               
+               > **NOTE:** If `location` is set to `Cloud`, `vswitch_id` is required. Otherwise, `vswitch_id` will be ignored.
         """
         if description is not None:
             pulumi.set(__self__, "description", description)
@@ -289,7 +313,9 @@ class _GatewayState:
     @pulumi.getter(name="gatewayClass")
     def gateway_class(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The specification of the gateway. Valid values: `Basic`, `Standard`, `Enhanced`, `Advanced`. **NOTE:** If `location` is set to `Cloud`, `gateway_class` is required. Otherwise, `gateway_class` will be ignored. If `payment_type` is set to `Subscription`, `gateway_class` cannot be modified.
+        The specification of the gateway. Valid values: `Basic`, `Standard`, `Enhanced`, `Advanced`.
+
+        > **NOTE:** If `location` is set to `Cloud`, `gateway_class` is required. Otherwise, `gateway_class` will be ignored. If `payment_type` is set to `Subscription`, `gateway_class` cannot be modified.
         """
         return pulumi.get(self, "gateway_class")
 
@@ -325,7 +351,9 @@ class _GatewayState:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Payment type of gateway. Valid values: `PayAsYouGo`, `Subscription`. **NOTE:** Since version 1.233.0, `payment_type` can be set to `Subscription`, but even after the gateway is created by Terraform, you still need to make purchases on the console.
+        The Payment type of gateway. Valid values: `PayAsYouGo`, `Subscription`. Default Value: `PayAsYouGo`.
+
+        > **NOTE:** Since version 1.233.0, `payment_type` can be set to `Subscription`, but even after the gateway is created by Terraform, you still need to make purchases on the console.
         """
         return pulumi.get(self, "payment_type")
 
@@ -337,7 +365,9 @@ class _GatewayState:
     @pulumi.getter(name="publicNetworkBandwidth")
     def public_network_bandwidth(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The public bandwidth of the gateway. Default value: `5`. Valid values: `5` to `200`. **NOTE:** `public_network_bandwidth` is only valid when `location` is `Cloud`. If `payment_type` is set to `Subscription`, `public_network_bandwidth` cannot be modified.
+        The public bandwidth of the gateway. Default value: `5`. Valid values: `5` to `200`.
+
+        > **NOTE:** `public_network_bandwidth` is only valid when `location` is `Cloud`. If `payment_type` is set to `Subscription`, `public_network_bandwidth` cannot be modified.
         """
         return pulumi.get(self, "public_network_bandwidth")
 
@@ -385,7 +415,7 @@ class _GatewayState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the Gateway.
+        (String) The status of the Gateway.
         """
         return pulumi.get(self, "status")
 
@@ -421,7 +451,9 @@ class _GatewayState:
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the VSwitch. **NOTE:** If `location` is set to `Cloud`, `vswitch_id` is required. Otherwise, `vswitch_id` will be ignored.
+        The ID of the VSwitch.
+
+        > **NOTE:** If `location` is set to `Cloud`, `vswitch_id` is required. Otherwise, `vswitch_id` will be ignored.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -455,6 +487,8 @@ class Gateway(pulumi.CustomResource):
         For information about Cloud Storage Gateway Gateway and how to use it, see [What is Gateway](https://www.alibabacloud.com/help/en/csg/developer-reference/api-mnz46x).
 
         > **NOTE:** Available since v1.132.0.
+
+        > **NOTE:** Destroying a `Subscription` instance fails with an error since v2.1.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
 
         ## Example Usage
 
@@ -508,17 +542,25 @@ class Gateway(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] description: The description of the gateway.
-        :param pulumi.Input[_builtins.str] gateway_class: The specification of the gateway. Valid values: `Basic`, `Standard`, `Enhanced`, `Advanced`. **NOTE:** If `location` is set to `Cloud`, `gateway_class` is required. Otherwise, `gateway_class` will be ignored. If `payment_type` is set to `Subscription`, `gateway_class` cannot be modified.
+        :param pulumi.Input[_builtins.str] gateway_class: The specification of the gateway. Valid values: `Basic`, `Standard`, `Enhanced`, `Advanced`.
+               
+               > **NOTE:** If `location` is set to `Cloud`, `gateway_class` is required. Otherwise, `gateway_class` will be ignored. If `payment_type` is set to `Subscription`, `gateway_class` cannot be modified.
         :param pulumi.Input[_builtins.str] gateway_name: The name of the gateway. The name must be `1` to `60` characters in length and can contain letters, digits, periods (.), underscores (_), and hyphens (-). It must start with a letter.
         :param pulumi.Input[_builtins.str] location: The location of the gateway. Valid values: `Cloud`, `On_Premise`.
-        :param pulumi.Input[_builtins.str] payment_type: The Payment type of gateway. Valid values: `PayAsYouGo`, `Subscription`. **NOTE:** Since version 1.233.0, `payment_type` can be set to `Subscription`, but even after the gateway is created by Terraform, you still need to make purchases on the console.
-        :param pulumi.Input[_builtins.int] public_network_bandwidth: The public bandwidth of the gateway. Default value: `5`. Valid values: `5` to `200`. **NOTE:** `public_network_bandwidth` is only valid when `location` is `Cloud`. If `payment_type` is set to `Subscription`, `public_network_bandwidth` cannot be modified.
+        :param pulumi.Input[_builtins.str] payment_type: The Payment type of gateway. Valid values: `PayAsYouGo`, `Subscription`. Default Value: `PayAsYouGo`.
+               
+               > **NOTE:** Since version 1.233.0, `payment_type` can be set to `Subscription`, but even after the gateway is created by Terraform, you still need to make purchases on the console.
+        :param pulumi.Input[_builtins.int] public_network_bandwidth: The public bandwidth of the gateway. Default value: `5`. Valid values: `5` to `200`.
+               
+               > **NOTE:** `public_network_bandwidth` is only valid when `location` is `Cloud`. If `payment_type` is set to `Subscription`, `public_network_bandwidth` cannot be modified.
         :param pulumi.Input[_builtins.str] reason_detail: The detailed reason why you want to delete the gateway.
         :param pulumi.Input[_builtins.str] reason_type: The type of the reason why you want to delete the gateway.
         :param pulumi.Input[_builtins.bool] release_after_expiration: Specifies whether to release the gateway after the subscription expires. Valid values:
         :param pulumi.Input[_builtins.str] storage_bundle_id: The ID of the gateway cluster.
         :param pulumi.Input[_builtins.str] type: The type of the gateway. Valid values: `File`, `Iscsi`.
-        :param pulumi.Input[_builtins.str] vswitch_id: The ID of the VSwitch. **NOTE:** If `location` is set to `Cloud`, `vswitch_id` is required. Otherwise, `vswitch_id` will be ignored.
+        :param pulumi.Input[_builtins.str] vswitch_id: The ID of the VSwitch.
+               
+               > **NOTE:** If `location` is set to `Cloud`, `vswitch_id` is required. Otherwise, `vswitch_id` will be ignored.
         """
         ...
     @overload
@@ -532,6 +574,8 @@ class Gateway(pulumi.CustomResource):
         For information about Cloud Storage Gateway Gateway and how to use it, see [What is Gateway](https://www.alibabacloud.com/help/en/csg/developer-reference/api-mnz46x).
 
         > **NOTE:** Available since v1.132.0.
+
+        > **NOTE:** Destroying a `Subscription` instance fails with an error since v2.1.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
 
         ## Example Usage
 
@@ -670,18 +714,26 @@ class Gateway(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] description: The description of the gateway.
-        :param pulumi.Input[_builtins.str] gateway_class: The specification of the gateway. Valid values: `Basic`, `Standard`, `Enhanced`, `Advanced`. **NOTE:** If `location` is set to `Cloud`, `gateway_class` is required. Otherwise, `gateway_class` will be ignored. If `payment_type` is set to `Subscription`, `gateway_class` cannot be modified.
+        :param pulumi.Input[_builtins.str] gateway_class: The specification of the gateway. Valid values: `Basic`, `Standard`, `Enhanced`, `Advanced`.
+               
+               > **NOTE:** If `location` is set to `Cloud`, `gateway_class` is required. Otherwise, `gateway_class` will be ignored. If `payment_type` is set to `Subscription`, `gateway_class` cannot be modified.
         :param pulumi.Input[_builtins.str] gateway_name: The name of the gateway. The name must be `1` to `60` characters in length and can contain letters, digits, periods (.), underscores (_), and hyphens (-). It must start with a letter.
         :param pulumi.Input[_builtins.str] location: The location of the gateway. Valid values: `Cloud`, `On_Premise`.
-        :param pulumi.Input[_builtins.str] payment_type: The Payment type of gateway. Valid values: `PayAsYouGo`, `Subscription`. **NOTE:** Since version 1.233.0, `payment_type` can be set to `Subscription`, but even after the gateway is created by Terraform, you still need to make purchases on the console.
-        :param pulumi.Input[_builtins.int] public_network_bandwidth: The public bandwidth of the gateway. Default value: `5`. Valid values: `5` to `200`. **NOTE:** `public_network_bandwidth` is only valid when `location` is `Cloud`. If `payment_type` is set to `Subscription`, `public_network_bandwidth` cannot be modified.
+        :param pulumi.Input[_builtins.str] payment_type: The Payment type of gateway. Valid values: `PayAsYouGo`, `Subscription`. Default Value: `PayAsYouGo`.
+               
+               > **NOTE:** Since version 1.233.0, `payment_type` can be set to `Subscription`, but even after the gateway is created by Terraform, you still need to make purchases on the console.
+        :param pulumi.Input[_builtins.int] public_network_bandwidth: The public bandwidth of the gateway. Default value: `5`. Valid values: `5` to `200`.
+               
+               > **NOTE:** `public_network_bandwidth` is only valid when `location` is `Cloud`. If `payment_type` is set to `Subscription`, `public_network_bandwidth` cannot be modified.
         :param pulumi.Input[_builtins.str] reason_detail: The detailed reason why you want to delete the gateway.
         :param pulumi.Input[_builtins.str] reason_type: The type of the reason why you want to delete the gateway.
         :param pulumi.Input[_builtins.bool] release_after_expiration: Specifies whether to release the gateway after the subscription expires. Valid values:
-        :param pulumi.Input[_builtins.str] status: The status of the Gateway.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Gateway.
         :param pulumi.Input[_builtins.str] storage_bundle_id: The ID of the gateway cluster.
         :param pulumi.Input[_builtins.str] type: The type of the gateway. Valid values: `File`, `Iscsi`.
-        :param pulumi.Input[_builtins.str] vswitch_id: The ID of the VSwitch. **NOTE:** If `location` is set to `Cloud`, `vswitch_id` is required. Otherwise, `vswitch_id` will be ignored.
+        :param pulumi.Input[_builtins.str] vswitch_id: The ID of the VSwitch.
+               
+               > **NOTE:** If `location` is set to `Cloud`, `vswitch_id` is required. Otherwise, `vswitch_id` will be ignored.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -746,7 +798,9 @@ class Gateway(pulumi.CustomResource):
     @pulumi.getter(name="gatewayClass")
     def gateway_class(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The specification of the gateway. Valid values: `Basic`, `Standard`, `Enhanced`, `Advanced`. **NOTE:** If `location` is set to `Cloud`, `gateway_class` is required. Otherwise, `gateway_class` will be ignored. If `payment_type` is set to `Subscription`, `gateway_class` cannot be modified.
+        The specification of the gateway. Valid values: `Basic`, `Standard`, `Enhanced`, `Advanced`.
+
+        > **NOTE:** If `location` is set to `Cloud`, `gateway_class` is required. Otherwise, `gateway_class` will be ignored. If `payment_type` is set to `Subscription`, `gateway_class` cannot be modified.
         """
         return pulumi.get(self, "gateway_class")
 
@@ -770,7 +824,9 @@ class Gateway(pulumi.CustomResource):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The Payment type of gateway. Valid values: `PayAsYouGo`, `Subscription`. **NOTE:** Since version 1.233.0, `payment_type` can be set to `Subscription`, but even after the gateway is created by Terraform, you still need to make purchases on the console.
+        The Payment type of gateway. Valid values: `PayAsYouGo`, `Subscription`. Default Value: `PayAsYouGo`.
+
+        > **NOTE:** Since version 1.233.0, `payment_type` can be set to `Subscription`, but even after the gateway is created by Terraform, you still need to make purchases on the console.
         """
         return pulumi.get(self, "payment_type")
 
@@ -778,7 +834,9 @@ class Gateway(pulumi.CustomResource):
     @pulumi.getter(name="publicNetworkBandwidth")
     def public_network_bandwidth(self) -> pulumi.Output[_builtins.int]:
         """
-        The public bandwidth of the gateway. Default value: `5`. Valid values: `5` to `200`. **NOTE:** `public_network_bandwidth` is only valid when `location` is `Cloud`. If `payment_type` is set to `Subscription`, `public_network_bandwidth` cannot be modified.
+        The public bandwidth of the gateway. Default value: `5`. Valid values: `5` to `200`.
+
+        > **NOTE:** `public_network_bandwidth` is only valid when `location` is `Cloud`. If `payment_type` is set to `Subscription`, `public_network_bandwidth` cannot be modified.
         """
         return pulumi.get(self, "public_network_bandwidth")
 
@@ -810,7 +868,7 @@ class Gateway(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the Gateway.
+        (String) The status of the Gateway.
         """
         return pulumi.get(self, "status")
 
@@ -834,7 +892,9 @@ class Gateway(pulumi.CustomResource):
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The ID of the VSwitch. **NOTE:** If `location` is set to `Cloud`, `vswitch_id` is required. Otherwise, `vswitch_id` will be ignored.
+        The ID of the VSwitch.
+
+        > **NOTE:** If `location` is set to `Cloud`, `vswitch_id` is required. Otherwise, `vswitch_id` will be ignored.
         """
         return pulumi.get(self, "vswitch_id")
 

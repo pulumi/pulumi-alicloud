@@ -14,39 +14,39 @@ namespace Pulumi.AliCloud.Apig.Outputs
     public sealed class GetServicesServiceHealthCheckConfigResult
     {
         /// <summary>
-        /// Whether to enable outlier detection.
+        /// (Bool) Whether to enable outlier detection.
         /// </summary>
         public readonly bool Enable;
         /// <summary>
-        /// Expected HTTP status codes.
+        /// (List) Expected HTTP status codes.
         /// </summary>
         public readonly ImmutableArray<string> ExpectedStatuses;
         /// <summary>
-        /// Healthy threshold.
+        /// (Int) Healthy threshold.
         /// </summary>
         public readonly int HealthyThreshold;
         /// <summary>
-        /// Health check host (optional when protocol is HTTP).
+        /// (String) Health check host (optional when protocol is HTTP).
         /// </summary>
         public readonly string HttpHost;
         /// <summary>
-        /// Health check path (required when protocol is HTTP).
+        /// (String) Health check path (required when protocol is HTTP).
         /// </summary>
         public readonly string HttpPath;
         /// <summary>
-        /// Detection interval.
+        /// (Int) Detection interval.
         /// </summary>
         public readonly int Interval;
         /// <summary>
-        /// Service protocol.
+        /// (String) Protocol TCP|UDP.
         /// </summary>
         public readonly string Protocol;
         /// <summary>
-        /// Health check response timeout.
+        /// (Int) Health check response timeout.
         /// </summary>
         public readonly int Timeout;
         /// <summary>
-        /// Unhealthy threshold.
+        /// (Int) Unhealthy threshold.
         /// </summary>
         public readonly int UnhealthyThreshold;
 

@@ -19,14 +19,14 @@ public final class CustomDomainState extends com.pulumi.resources.ResourceArgs {
     public static final CustomDomainState Empty = new CustomDomainState();
 
     /**
-     * The account id.
+     * (String) The account id.
      * 
      */
     @Import(name="accountId")
     private @Nullable Output<String> accountId;
 
     /**
-     * @return The account id.
+     * @return (String) The account id.
      * 
      */
     public Optional<Output<String>> accountId() {
@@ -34,14 +34,14 @@ public final class CustomDomainState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The api version of Function Compute.
+     * (String) The api version of Function Compute.
      * 
      */
     @Import(name="apiVersion")
     private @Nullable Output<String> apiVersion;
 
     /**
-     * @return The api version of Function Compute.
+     * @return (String) The api version of Function Compute.
      * 
      */
     public Optional<Output<String>> apiVersion() {
@@ -64,14 +64,14 @@ public final class CustomDomainState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The date this resource was created.
+     * (String) The date this resource was created.
      * 
      */
     @Import(name="createdTime")
     private @Nullable Output<String> createdTime;
 
     /**
-     * @return The date this resource was created.
+     * @return (String) The date this resource was created.
      * 
      */
     public Optional<Output<String>> createdTime() {
@@ -94,14 +94,14 @@ public final class CustomDomainState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The date this resource was last modified.
+     * (String) The date this resource was last modified.
      * 
      */
     @Import(name="lastModifiedTime")
     private @Nullable Output<String> lastModifiedTime;
 
     /**
-     * @return The date this resource was last modified.
+     * @return (String) The date this resource was last modified.
      * 
      */
     public Optional<Output<String>> lastModifiedTime() {
@@ -109,14 +109,18 @@ public final class CustomDomainState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The protocol, `HTTP` or `HTTP,HTTPS`.
+     * The protocol. Supported values:
+     * - `HTTP`: HTTP protocol.
+     * - `HTTP,HTTPS`: Supports both HTTP and HTTPS protocols.
      * 
      */
     @Import(name="protocol")
     private @Nullable Output<String> protocol;
 
     /**
-     * @return The protocol, `HTTP` or `HTTP,HTTPS`.
+     * @return The protocol. Supported values:
+     * - `HTTP`: HTTP protocol.
+     * - `HTTP,HTTPS`: Supports both HTTP and HTTPS protocols.
      * 
      */
     public Optional<Output<String>> protocol() {
@@ -170,7 +174,7 @@ public final class CustomDomainState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param accountId The account id.
+         * @param accountId (String) The account id.
          * 
          * @return builder
          * 
@@ -181,7 +185,7 @@ public final class CustomDomainState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param accountId The account id.
+         * @param accountId (String) The account id.
          * 
          * @return builder
          * 
@@ -191,7 +195,7 @@ public final class CustomDomainState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param apiVersion The api version of Function Compute.
+         * @param apiVersion (String) The api version of Function Compute.
          * 
          * @return builder
          * 
@@ -202,7 +206,7 @@ public final class CustomDomainState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param apiVersion The api version of Function Compute.
+         * @param apiVersion (String) The api version of Function Compute.
          * 
          * @return builder
          * 
@@ -233,7 +237,7 @@ public final class CustomDomainState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createdTime The date this resource was created.
+         * @param createdTime (String) The date this resource was created.
          * 
          * @return builder
          * 
@@ -244,7 +248,7 @@ public final class CustomDomainState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createdTime The date this resource was created.
+         * @param createdTime (String) The date this resource was created.
          * 
          * @return builder
          * 
@@ -275,7 +279,7 @@ public final class CustomDomainState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param lastModifiedTime The date this resource was last modified.
+         * @param lastModifiedTime (String) The date this resource was last modified.
          * 
          * @return builder
          * 
@@ -286,7 +290,7 @@ public final class CustomDomainState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param lastModifiedTime The date this resource was last modified.
+         * @param lastModifiedTime (String) The date this resource was last modified.
          * 
          * @return builder
          * 
@@ -296,7 +300,9 @@ public final class CustomDomainState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param protocol The protocol, `HTTP` or `HTTP,HTTPS`.
+         * @param protocol The protocol. Supported values:
+         * - `HTTP`: HTTP protocol.
+         * - `HTTP,HTTPS`: Supports both HTTP and HTTPS protocols.
          * 
          * @return builder
          * 
@@ -307,7 +313,9 @@ public final class CustomDomainState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param protocol The protocol, `HTTP` or `HTTP,HTTPS`.
+         * @param protocol The protocol. Supported values:
+         * - `HTTP`: HTTP protocol.
+         * - `HTTP,HTTPS`: Supports both HTTP and HTTPS protocols.
          * 
          * @return builder
          * 

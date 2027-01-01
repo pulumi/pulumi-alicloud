@@ -80,7 +80,7 @@ namespace Pulumi.AliCloud.ApiGateway
         public Output<string> BackendModelData { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the Backend Model.
+        /// (String) The ID of the Backend Model.
         /// </summary>
         [Output("backendModelId")]
         public Output<string> BackendModelId { get; private set; } = null!;
@@ -200,7 +200,7 @@ namespace Pulumi.AliCloud.ApiGateway
         public Input<string>? BackendModelData { get; set; }
 
         /// <summary>
-        /// The ID of the Backend Model.
+        /// (String) The ID of the Backend Model.
         /// </summary>
         [Input("backendModelId")]
         public Input<string>? BackendModelId { get; set; }

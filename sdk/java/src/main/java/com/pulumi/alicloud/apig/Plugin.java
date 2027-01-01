@@ -140,14 +140,14 @@ public class Plugin extends com.pulumi.resources.CustomResource {
         return this.gatewayId;
     }
     /**
-     * The gateway name.
+     * (String) The gateway name.
      * 
      */
     @Export(name="gatewayName", refs={String.class}, tree="[0]")
     private Output<String> gatewayName;
 
     /**
-     * @return The gateway name.
+     * @return (String) The gateway name.
      * 
      */
     public Output<String> gatewayName() {
@@ -172,14 +172,14 @@ public class Plugin extends com.pulumi.resources.CustomResource {
         return this.pluginClassId;
     }
     /**
-     * The filter parameter for the plugin class name.
+     * (String) The filter parameter for the plugin class name.
      * 
      */
     @Export(name="pluginClassName", refs={String.class}, tree="[0]")
     private Output<String> pluginClassName;
 
     /**
-     * @return The filter parameter for the plugin class name.
+     * @return (String) The filter parameter for the plugin class name.
      * 
      */
     public Output<String> pluginClassName() {

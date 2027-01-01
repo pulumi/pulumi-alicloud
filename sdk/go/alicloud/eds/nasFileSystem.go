@@ -83,20 +83,25 @@ import (
 type NasFileSystem struct {
 	pulumi.CustomResourceState
 
-	// The description of nas file system.
+	// Description of the NAS file system.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
 	// The filesystem id of nas file system.
 	FileSystemId pulumi.StringOutput `pulumi:"fileSystemId"`
 	// The domain of mount target.
 	MountTargetDomain pulumi.StringOutput `pulumi:"mountTargetDomain"`
-	// The name of nas file system.
+	// Name of the NAS file system. The file name must follow these rules:
+	// - Length: 2 to 128 English or Chinese characters.
+	// - Must start with an uppercase or lowercase letter or a Chinese character, cannot start with http:// or https://.
+	// - Can include numbers, underscores (_), or hyphens (-).
 	NasFileSystemName pulumi.StringPtrOutput `pulumi:"nasFileSystemName"`
-	// The ID of office site.
+	// Workspace ID.
 	OfficeSiteId pulumi.StringOutput `pulumi:"officeSiteId"`
 	// The mount point is in an inactive state, reset the mount point of the NAS file system. Default to `false`.
 	Reset pulumi.BoolPtrOutput `pulumi:"reset"`
-	// The status of nas file system. Valid values: `Pending`, `Running`, `Stopped`,`Deleting`, `Deleted`, `Invalid`.
+	// (String) The status of nas file system. Valid values: `Pending`, `Running`, `Stopped`,`Deleting`, `Deleted`, `Invalid`.
 	Status pulumi.StringOutput `pulumi:"status"`
+	// (String, Available since v2.8.0) The zone ID of the NAS file system.
+	ZoneId pulumi.StringOutput `pulumi:"zoneId"`
 }
 
 // NewNasFileSystem registers a new resource with the given unique name, arguments, and options.
@@ -132,37 +137,47 @@ func GetNasFileSystem(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering NasFileSystem resources.
 type nasFileSystemState struct {
-	// The description of nas file system.
+	// Description of the NAS file system.
 	Description *string `pulumi:"description"`
 	// The filesystem id of nas file system.
 	FileSystemId *string `pulumi:"fileSystemId"`
 	// The domain of mount target.
 	MountTargetDomain *string `pulumi:"mountTargetDomain"`
-	// The name of nas file system.
+	// Name of the NAS file system. The file name must follow these rules:
+	// - Length: 2 to 128 English or Chinese characters.
+	// - Must start with an uppercase or lowercase letter or a Chinese character, cannot start with http:// or https://.
+	// - Can include numbers, underscores (_), or hyphens (-).
 	NasFileSystemName *string `pulumi:"nasFileSystemName"`
-	// The ID of office site.
+	// Workspace ID.
 	OfficeSiteId *string `pulumi:"officeSiteId"`
 	// The mount point is in an inactive state, reset the mount point of the NAS file system. Default to `false`.
 	Reset *bool `pulumi:"reset"`
-	// The status of nas file system. Valid values: `Pending`, `Running`, `Stopped`,`Deleting`, `Deleted`, `Invalid`.
+	// (String) The status of nas file system. Valid values: `Pending`, `Running`, `Stopped`,`Deleting`, `Deleted`, `Invalid`.
 	Status *string `pulumi:"status"`
+	// (String, Available since v2.8.0) The zone ID of the NAS file system.
+	ZoneId *string `pulumi:"zoneId"`
 }
 
 type NasFileSystemState struct {
-	// The description of nas file system.
+	// Description of the NAS file system.
 	Description pulumi.StringPtrInput
 	// The filesystem id of nas file system.
 	FileSystemId pulumi.StringPtrInput
 	// The domain of mount target.
 	MountTargetDomain pulumi.StringPtrInput
-	// The name of nas file system.
+	// Name of the NAS file system. The file name must follow these rules:
+	// - Length: 2 to 128 English or Chinese characters.
+	// - Must start with an uppercase or lowercase letter or a Chinese character, cannot start with http:// or https://.
+	// - Can include numbers, underscores (_), or hyphens (-).
 	NasFileSystemName pulumi.StringPtrInput
-	// The ID of office site.
+	// Workspace ID.
 	OfficeSiteId pulumi.StringPtrInput
 	// The mount point is in an inactive state, reset the mount point of the NAS file system. Default to `false`.
 	Reset pulumi.BoolPtrInput
-	// The status of nas file system. Valid values: `Pending`, `Running`, `Stopped`,`Deleting`, `Deleted`, `Invalid`.
+	// (String) The status of nas file system. Valid values: `Pending`, `Running`, `Stopped`,`Deleting`, `Deleted`, `Invalid`.
 	Status pulumi.StringPtrInput
+	// (String, Available since v2.8.0) The zone ID of the NAS file system.
+	ZoneId pulumi.StringPtrInput
 }
 
 func (NasFileSystemState) ElementType() reflect.Type {
@@ -176,15 +191,18 @@ func NasFileSystemExists(ctx *pulumi.Context,
 }
 
 type nasFileSystemArgs struct {
-	// The description of nas file system.
+	// Description of the NAS file system.
 	Description *string `pulumi:"description"`
 	// The filesystem id of nas file system.
 	FileSystemId *string `pulumi:"fileSystemId"`
 	// The domain of mount target.
 	MountTargetDomain *string `pulumi:"mountTargetDomain"`
-	// The name of nas file system.
+	// Name of the NAS file system. The file name must follow these rules:
+	// - Length: 2 to 128 English or Chinese characters.
+	// - Must start with an uppercase or lowercase letter or a Chinese character, cannot start with http:// or https://.
+	// - Can include numbers, underscores (_), or hyphens (-).
 	NasFileSystemName *string `pulumi:"nasFileSystemName"`
-	// The ID of office site.
+	// Workspace ID.
 	OfficeSiteId string `pulumi:"officeSiteId"`
 	// The mount point is in an inactive state, reset the mount point of the NAS file system. Default to `false`.
 	Reset *bool `pulumi:"reset"`
@@ -192,15 +210,18 @@ type nasFileSystemArgs struct {
 
 // The set of arguments for constructing a NasFileSystem resource.
 type NasFileSystemArgs struct {
-	// The description of nas file system.
+	// Description of the NAS file system.
 	Description pulumi.StringPtrInput
 	// The filesystem id of nas file system.
 	FileSystemId pulumi.StringPtrInput
 	// The domain of mount target.
 	MountTargetDomain pulumi.StringPtrInput
-	// The name of nas file system.
+	// Name of the NAS file system. The file name must follow these rules:
+	// - Length: 2 to 128 English or Chinese characters.
+	// - Must start with an uppercase or lowercase letter or a Chinese character, cannot start with http:// or https://.
+	// - Can include numbers, underscores (_), or hyphens (-).
 	NasFileSystemName pulumi.StringPtrInput
-	// The ID of office site.
+	// Workspace ID.
 	OfficeSiteId pulumi.StringInput
 	// The mount point is in an inactive state, reset the mount point of the NAS file system. Default to `false`.
 	Reset pulumi.BoolPtrInput
@@ -293,7 +314,7 @@ func (o NasFileSystemOutput) ToNasFileSystemOutputWithContext(ctx context.Contex
 	return o
 }
 
-// The description of nas file system.
+// Description of the NAS file system.
 func (o NasFileSystemOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *NasFileSystem) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
@@ -308,12 +329,15 @@ func (o NasFileSystemOutput) MountTargetDomain() pulumi.StringOutput {
 	return o.ApplyT(func(v *NasFileSystem) pulumi.StringOutput { return v.MountTargetDomain }).(pulumi.StringOutput)
 }
 
-// The name of nas file system.
+// Name of the NAS file system. The file name must follow these rules:
+// - Length: 2 to 128 English or Chinese characters.
+// - Must start with an uppercase or lowercase letter or a Chinese character, cannot start with http:// or https://.
+// - Can include numbers, underscores (_), or hyphens (-).
 func (o NasFileSystemOutput) NasFileSystemName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *NasFileSystem) pulumi.StringPtrOutput { return v.NasFileSystemName }).(pulumi.StringPtrOutput)
 }
 
-// The ID of office site.
+// Workspace ID.
 func (o NasFileSystemOutput) OfficeSiteId() pulumi.StringOutput {
 	return o.ApplyT(func(v *NasFileSystem) pulumi.StringOutput { return v.OfficeSiteId }).(pulumi.StringOutput)
 }
@@ -323,9 +347,14 @@ func (o NasFileSystemOutput) Reset() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *NasFileSystem) pulumi.BoolPtrOutput { return v.Reset }).(pulumi.BoolPtrOutput)
 }
 
-// The status of nas file system. Valid values: `Pending`, `Running`, `Stopped`,`Deleting`, `Deleted`, `Invalid`.
+// (String) The status of nas file system. Valid values: `Pending`, `Running`, `Stopped`,`Deleting`, `Deleted`, `Invalid`.
 func (o NasFileSystemOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *NasFileSystem) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
+}
+
+// (String, Available since v2.8.0) The zone ID of the NAS file system.
+func (o NasFileSystemOutput) ZoneId() pulumi.StringOutput {
+	return o.ApplyT(func(v *NasFileSystem) pulumi.StringOutput { return v.ZoneId }).(pulumi.StringOutput)
 }
 
 type NasFileSystemArrayOutput struct{ *pulumi.OutputState }

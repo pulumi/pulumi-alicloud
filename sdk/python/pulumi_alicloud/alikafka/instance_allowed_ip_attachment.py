@@ -27,9 +27,14 @@ class InstanceAllowedIpAttachmentArgs:
         The set of arguments for constructing a InstanceAllowedIpAttachment resource.
 
         :param pulumi.Input[_builtins.str] allowed_ip: The IP address whitelist. It can be a CIDR block.
-        :param pulumi.Input[_builtins.str] allowed_type: The type of the whitelist. Valid Value: `vpc`, `internet`. **NOTE:** From version 1.179.0, `allowed_type` can be set to `internet`.
+        :param pulumi.Input[_builtins.str] allowed_type: The type of the whitelist. Valid Value: `vpc`, `internet`.
+               
+               > **NOTE:** From version 1.179.0, `allowed_type` can be set to `internet`.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the instance.
-        :param pulumi.Input[_builtins.str] port_range: The Port range. Valid Value: `9092/9092`, `9093/9093`, `9094/9094`, `9095/9095`. **NOTE:** From version 1.179.0, `port_range` can be set to `9093/9093`. From version 1.219.0, `port_range` can be set to `9094/9094`, `9095/9095`.
+        :param pulumi.Input[_builtins.str] port_range: The Port range. Valid Value: `9092/9092`, `9093/9093`, `9094/9094`, `9095/9095`.
+               
+               > **NOTE:** From version 1.179.0, `port_range` can be set to `9093/9093`. From version 1.219.0, `port_range` can be set to `9094/9094`, `9095/9095`.
+               
                - `9092/9092`: The port range for access from virtual private clouds (VPCs) by using the default endpoint.
                - `9093/9093`: The port range for access from the Internet.
                - `9094/9094`: The port range for access from VPCs by using the Simple Authentication and Security Layer (SASL) endpoint.
@@ -56,7 +61,9 @@ class InstanceAllowedIpAttachmentArgs:
     @pulumi.getter(name="allowedType")
     def allowed_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The type of the whitelist. Valid Value: `vpc`, `internet`. **NOTE:** From version 1.179.0, `allowed_type` can be set to `internet`.
+        The type of the whitelist. Valid Value: `vpc`, `internet`.
+
+        > **NOTE:** From version 1.179.0, `allowed_type` can be set to `internet`.
         """
         return pulumi.get(self, "allowed_type")
 
@@ -80,7 +87,10 @@ class InstanceAllowedIpAttachmentArgs:
     @pulumi.getter(name="portRange")
     def port_range(self) -> pulumi.Input[_builtins.str]:
         """
-        The Port range. Valid Value: `9092/9092`, `9093/9093`, `9094/9094`, `9095/9095`. **NOTE:** From version 1.179.0, `port_range` can be set to `9093/9093`. From version 1.219.0, `port_range` can be set to `9094/9094`, `9095/9095`.
+        The Port range. Valid Value: `9092/9092`, `9093/9093`, `9094/9094`, `9095/9095`.
+
+        > **NOTE:** From version 1.179.0, `port_range` can be set to `9093/9093`. From version 1.219.0, `port_range` can be set to `9094/9094`, `9095/9095`.
+
         - `9092/9092`: The port range for access from virtual private clouds (VPCs) by using the default endpoint.
         - `9093/9093`: The port range for access from the Internet.
         - `9094/9094`: The port range for access from VPCs by using the Simple Authentication and Security Layer (SASL) endpoint.
@@ -104,9 +114,14 @@ class _InstanceAllowedIpAttachmentState:
         Input properties used for looking up and filtering InstanceAllowedIpAttachment resources.
 
         :param pulumi.Input[_builtins.str] allowed_ip: The IP address whitelist. It can be a CIDR block.
-        :param pulumi.Input[_builtins.str] allowed_type: The type of the whitelist. Valid Value: `vpc`, `internet`. **NOTE:** From version 1.179.0, `allowed_type` can be set to `internet`.
+        :param pulumi.Input[_builtins.str] allowed_type: The type of the whitelist. Valid Value: `vpc`, `internet`.
+               
+               > **NOTE:** From version 1.179.0, `allowed_type` can be set to `internet`.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the instance.
-        :param pulumi.Input[_builtins.str] port_range: The Port range. Valid Value: `9092/9092`, `9093/9093`, `9094/9094`, `9095/9095`. **NOTE:** From version 1.179.0, `port_range` can be set to `9093/9093`. From version 1.219.0, `port_range` can be set to `9094/9094`, `9095/9095`.
+        :param pulumi.Input[_builtins.str] port_range: The Port range. Valid Value: `9092/9092`, `9093/9093`, `9094/9094`, `9095/9095`.
+               
+               > **NOTE:** From version 1.179.0, `port_range` can be set to `9093/9093`. From version 1.219.0, `port_range` can be set to `9094/9094`, `9095/9095`.
+               
                - `9092/9092`: The port range for access from virtual private clouds (VPCs) by using the default endpoint.
                - `9093/9093`: The port range for access from the Internet.
                - `9094/9094`: The port range for access from VPCs by using the Simple Authentication and Security Layer (SASL) endpoint.
@@ -137,7 +152,9 @@ class _InstanceAllowedIpAttachmentState:
     @pulumi.getter(name="allowedType")
     def allowed_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the whitelist. Valid Value: `vpc`, `internet`. **NOTE:** From version 1.179.0, `allowed_type` can be set to `internet`.
+        The type of the whitelist. Valid Value: `vpc`, `internet`.
+
+        > **NOTE:** From version 1.179.0, `allowed_type` can be set to `internet`.
         """
         return pulumi.get(self, "allowed_type")
 
@@ -161,7 +178,10 @@ class _InstanceAllowedIpAttachmentState:
     @pulumi.getter(name="portRange")
     def port_range(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Port range. Valid Value: `9092/9092`, `9093/9093`, `9094/9094`, `9095/9095`. **NOTE:** From version 1.179.0, `port_range` can be set to `9093/9093`. From version 1.219.0, `port_range` can be set to `9094/9094`, `9095/9095`.
+        The Port range. Valid Value: `9092/9092`, `9093/9093`, `9094/9094`, `9095/9095`.
+
+        > **NOTE:** From version 1.179.0, `port_range` can be set to `9093/9093`. From version 1.219.0, `port_range` can be set to `9094/9094`, `9095/9095`.
+
         - `9092/9092`: The port range for access from virtual private clouds (VPCs) by using the default endpoint.
         - `9093/9093`: The port range for access from the Internet.
         - `9094/9094`: The port range for access from VPCs by using the Simple Authentication and Security Layer (SASL) endpoint.
@@ -248,9 +268,14 @@ class InstanceAllowedIpAttachment(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] allowed_ip: The IP address whitelist. It can be a CIDR block.
-        :param pulumi.Input[_builtins.str] allowed_type: The type of the whitelist. Valid Value: `vpc`, `internet`. **NOTE:** From version 1.179.0, `allowed_type` can be set to `internet`.
+        :param pulumi.Input[_builtins.str] allowed_type: The type of the whitelist. Valid Value: `vpc`, `internet`.
+               
+               > **NOTE:** From version 1.179.0, `allowed_type` can be set to `internet`.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the instance.
-        :param pulumi.Input[_builtins.str] port_range: The Port range. Valid Value: `9092/9092`, `9093/9093`, `9094/9094`, `9095/9095`. **NOTE:** From version 1.179.0, `port_range` can be set to `9093/9093`. From version 1.219.0, `port_range` can be set to `9094/9094`, `9095/9095`.
+        :param pulumi.Input[_builtins.str] port_range: The Port range. Valid Value: `9092/9092`, `9093/9093`, `9094/9094`, `9095/9095`.
+               
+               > **NOTE:** From version 1.179.0, `port_range` can be set to `9093/9093`. From version 1.219.0, `port_range` can be set to `9094/9094`, `9095/9095`.
+               
                - `9092/9092`: The port range for access from virtual private clouds (VPCs) by using the default endpoint.
                - `9093/9093`: The port range for access from the Internet.
                - `9094/9094`: The port range for access from VPCs by using the Simple Authentication and Security Layer (SASL) endpoint.
@@ -384,9 +409,14 @@ class InstanceAllowedIpAttachment(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] allowed_ip: The IP address whitelist. It can be a CIDR block.
-        :param pulumi.Input[_builtins.str] allowed_type: The type of the whitelist. Valid Value: `vpc`, `internet`. **NOTE:** From version 1.179.0, `allowed_type` can be set to `internet`.
+        :param pulumi.Input[_builtins.str] allowed_type: The type of the whitelist. Valid Value: `vpc`, `internet`.
+               
+               > **NOTE:** From version 1.179.0, `allowed_type` can be set to `internet`.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the instance.
-        :param pulumi.Input[_builtins.str] port_range: The Port range. Valid Value: `9092/9092`, `9093/9093`, `9094/9094`, `9095/9095`. **NOTE:** From version 1.179.0, `port_range` can be set to `9093/9093`. From version 1.219.0, `port_range` can be set to `9094/9094`, `9095/9095`.
+        :param pulumi.Input[_builtins.str] port_range: The Port range. Valid Value: `9092/9092`, `9093/9093`, `9094/9094`, `9095/9095`.
+               
+               > **NOTE:** From version 1.179.0, `port_range` can be set to `9093/9093`. From version 1.219.0, `port_range` can be set to `9094/9094`, `9095/9095`.
+               
                - `9092/9092`: The port range for access from virtual private clouds (VPCs) by using the default endpoint.
                - `9093/9093`: The port range for access from the Internet.
                - `9094/9094`: The port range for access from VPCs by using the Simple Authentication and Security Layer (SASL) endpoint.
@@ -428,7 +458,9 @@ class InstanceAllowedIpAttachment(pulumi.CustomResource):
     @pulumi.getter(name="allowedType")
     def allowed_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of the whitelist. Valid Value: `vpc`, `internet`. **NOTE:** From version 1.179.0, `allowed_type` can be set to `internet`.
+        The type of the whitelist. Valid Value: `vpc`, `internet`.
+
+        > **NOTE:** From version 1.179.0, `allowed_type` can be set to `internet`.
         """
         return pulumi.get(self, "allowed_type")
 
@@ -444,7 +476,10 @@ class InstanceAllowedIpAttachment(pulumi.CustomResource):
     @pulumi.getter(name="portRange")
     def port_range(self) -> pulumi.Output[_builtins.str]:
         """
-        The Port range. Valid Value: `9092/9092`, `9093/9093`, `9094/9094`, `9095/9095`. **NOTE:** From version 1.179.0, `port_range` can be set to `9093/9093`. From version 1.219.0, `port_range` can be set to `9094/9094`, `9095/9095`.
+        The Port range. Valid Value: `9092/9092`, `9093/9093`, `9094/9094`, `9095/9095`.
+
+        > **NOTE:** From version 1.179.0, `port_range` can be set to `9093/9093`. From version 1.219.0, `port_range` can be set to `9094/9094`, `9095/9095`.
+
         - `9092/9092`: The port range for access from virtual private clouds (VPCs) by using the default endpoint.
         - `9093/9093`: The port range for access from the Internet.
         - `9094/9094`: The port range for access from VPCs by using the Simple Authentication and Security Layer (SASL) endpoint.

@@ -55,7 +55,7 @@ class StreamingJobArgs:
                - EXACTLY
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] dest_columns: Target Field
         :param pulumi.Input[_builtins.str] dest_database: The name of the destination database.
-        :param pulumi.Input[_builtins.str] dest_schema: Target Schema
+        :param pulumi.Input[_builtins.str] dest_schema: Target schema name, for example `public`.
         :param pulumi.Input[_builtins.str] dest_table: The name of the destination table.
         :param pulumi.Input[_builtins.int] error_limit_count: The number of allowed error rows. Write failures occur when Kafka data does not match the destination table in AnalyticDB for PostgreSQL. If the specified value is exceeded, the job fails.
         :param pulumi.Input[_builtins.str] fallback_offset: Automatic offset reset
@@ -65,9 +65,9 @@ class StreamingJobArgs:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] match_columns: Match Field
         :param pulumi.Input[_builtins.str] mode: The configuration mode. Valid values:
                
-               1.  basic: In basic mode, you must configure the configuration parameters.
+               1. basic: In basic mode, you must configure the configuration parameters.
                
-               2.  professional: In professional mode, you can submit a YAML configuration file.
+               2. professional: In professional mode, you can submit a YAML configuration file.
         :param pulumi.Input[_builtins.str] password: The password of the database account.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] src_columns: Source Field
         :param pulumi.Input[_builtins.bool] try_run: Specifies whether to test the real-time job. Valid values:
@@ -75,7 +75,7 @@ class StreamingJobArgs:
                - true
                - false
                
-               Default value: false.
+               Default value: `false`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] update_columns: Update Field
         :param pulumi.Input[_builtins.str] write_mode: The write mode.
                
@@ -218,7 +218,7 @@ class StreamingJobArgs:
     @pulumi.getter(name="destSchema")
     def dest_schema(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Target Schema
+        Target schema name, for example `public`.
         """
         return pulumi.get(self, "dest_schema")
 
@@ -316,9 +316,9 @@ class StreamingJobArgs:
         """
         The configuration mode. Valid values:
 
-        1.  basic: In basic mode, you must configure the configuration parameters.
+        1. basic: In basic mode, you must configure the configuration parameters.
 
-        2.  professional: In professional mode, you can submit a YAML configuration file.
+        2. professional: In professional mode, you can submit a YAML configuration file.
         """
         return pulumi.get(self, "mode")
 
@@ -359,7 +359,7 @@ class StreamingJobArgs:
         - true
         - false
 
-        Default value: false.
+        Default value: `false`.
         """
         return pulumi.get(self, "try_run")
 
@@ -435,35 +435,35 @@ class _StreamingJobState:
                
                - ATLEAST
                - EXACTLY
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
         :param pulumi.Input[_builtins.str] data_source_id: The data source ID.
         :param pulumi.Input[_builtins.str] db_instance_id: The instance ID.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] dest_columns: Target Field
         :param pulumi.Input[_builtins.str] dest_database: The name of the destination database.
-        :param pulumi.Input[_builtins.str] dest_schema: Target Schema
+        :param pulumi.Input[_builtins.str] dest_schema: Target schema name, for example `public`.
         :param pulumi.Input[_builtins.str] dest_table: The name of the destination table.
         :param pulumi.Input[_builtins.int] error_limit_count: The number of allowed error rows. Write failures occur when Kafka data does not match the destination table in AnalyticDB for PostgreSQL. If the specified value is exceeded, the job fails.
         :param pulumi.Input[_builtins.str] fallback_offset: Automatic offset reset
         :param pulumi.Input[_builtins.str] group_name: Group Name
         :param pulumi.Input[_builtins.str] job_config: The YAML configuration file of the job. This parameter must be specified when Mode is set to professional.
         :param pulumi.Input[_builtins.str] job_description: The description of the job.
-        :param pulumi.Input[_builtins.str] job_id: The job ID.
+        :param pulumi.Input[_builtins.str] job_id: (String) The job ID.
         :param pulumi.Input[_builtins.str] job_name: The name of the job.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] match_columns: Match Field
         :param pulumi.Input[_builtins.str] mode: The configuration mode. Valid values:
                
-               1.  basic: In basic mode, you must configure the configuration parameters.
+               1. basic: In basic mode, you must configure the configuration parameters.
                
-               2.  professional: In professional mode, you can submit a YAML configuration file.
+               2. professional: In professional mode, you can submit a YAML configuration file.
         :param pulumi.Input[_builtins.str] password: The password of the database account.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] src_columns: Source Field
-        :param pulumi.Input[_builtins.str] status: Service status, value:
+        :param pulumi.Input[_builtins.str] status: (String) Service status, value:
         :param pulumi.Input[_builtins.bool] try_run: Specifies whether to test the real-time job. Valid values:
                
                - true
                - false
                
-               Default value: false.
+               Default value: `false`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] update_columns: Update Field
         :param pulumi.Input[_builtins.str] write_mode: The write mode.
                
@@ -555,7 +555,7 @@ class _StreamingJobState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -615,7 +615,7 @@ class _StreamingJobState:
     @pulumi.getter(name="destSchema")
     def dest_schema(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Target Schema
+        Target schema name, for example `public`.
         """
         return pulumi.get(self, "dest_schema")
 
@@ -699,7 +699,7 @@ class _StreamingJobState:
     @pulumi.getter(name="jobId")
     def job_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The job ID.
+        (String) The job ID.
         """
         return pulumi.get(self, "job_id")
 
@@ -737,9 +737,9 @@ class _StreamingJobState:
         """
         The configuration mode. Valid values:
 
-        1.  basic: In basic mode, you must configure the configuration parameters.
+        1. basic: In basic mode, you must configure the configuration parameters.
 
-        2.  professional: In professional mode, you can submit a YAML configuration file.
+        2. professional: In professional mode, you can submit a YAML configuration file.
         """
         return pulumi.get(self, "mode")
 
@@ -775,7 +775,7 @@ class _StreamingJobState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Service status, value:
+        (String) Service status, value:
         """
         return pulumi.get(self, "status")
 
@@ -792,7 +792,7 @@ class _StreamingJobState:
         - true
         - false
 
-        Default value: false.
+        Default value: `false`.
         """
         return pulumi.get(self, "try_run")
 
@@ -1006,7 +1006,7 @@ class StreamingJob(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] db_instance_id: The instance ID.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] dest_columns: Target Field
         :param pulumi.Input[_builtins.str] dest_database: The name of the destination database.
-        :param pulumi.Input[_builtins.str] dest_schema: Target Schema
+        :param pulumi.Input[_builtins.str] dest_schema: Target schema name, for example `public`.
         :param pulumi.Input[_builtins.str] dest_table: The name of the destination table.
         :param pulumi.Input[_builtins.int] error_limit_count: The number of allowed error rows. Write failures occur when Kafka data does not match the destination table in AnalyticDB for PostgreSQL. If the specified value is exceeded, the job fails.
         :param pulumi.Input[_builtins.str] fallback_offset: Automatic offset reset
@@ -1017,9 +1017,9 @@ class StreamingJob(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] match_columns: Match Field
         :param pulumi.Input[_builtins.str] mode: The configuration mode. Valid values:
                
-               1.  basic: In basic mode, you must configure the configuration parameters.
+               1. basic: In basic mode, you must configure the configuration parameters.
                
-               2.  professional: In professional mode, you can submit a YAML configuration file.
+               2. professional: In professional mode, you can submit a YAML configuration file.
         :param pulumi.Input[_builtins.str] password: The password of the database account.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] src_columns: Source Field
         :param pulumi.Input[_builtins.bool] try_run: Specifies whether to test the real-time job. Valid values:
@@ -1027,7 +1027,7 @@ class StreamingJob(pulumi.CustomResource):
                - true
                - false
                
-               Default value: false.
+               Default value: `false`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] update_columns: Update Field
         :param pulumi.Input[_builtins.str] write_mode: The write mode.
                
@@ -1300,35 +1300,35 @@ class StreamingJob(pulumi.CustomResource):
                
                - ATLEAST
                - EXACTLY
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
         :param pulumi.Input[_builtins.str] data_source_id: The data source ID.
         :param pulumi.Input[_builtins.str] db_instance_id: The instance ID.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] dest_columns: Target Field
         :param pulumi.Input[_builtins.str] dest_database: The name of the destination database.
-        :param pulumi.Input[_builtins.str] dest_schema: Target Schema
+        :param pulumi.Input[_builtins.str] dest_schema: Target schema name, for example `public`.
         :param pulumi.Input[_builtins.str] dest_table: The name of the destination table.
         :param pulumi.Input[_builtins.int] error_limit_count: The number of allowed error rows. Write failures occur when Kafka data does not match the destination table in AnalyticDB for PostgreSQL. If the specified value is exceeded, the job fails.
         :param pulumi.Input[_builtins.str] fallback_offset: Automatic offset reset
         :param pulumi.Input[_builtins.str] group_name: Group Name
         :param pulumi.Input[_builtins.str] job_config: The YAML configuration file of the job. This parameter must be specified when Mode is set to professional.
         :param pulumi.Input[_builtins.str] job_description: The description of the job.
-        :param pulumi.Input[_builtins.str] job_id: The job ID.
+        :param pulumi.Input[_builtins.str] job_id: (String) The job ID.
         :param pulumi.Input[_builtins.str] job_name: The name of the job.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] match_columns: Match Field
         :param pulumi.Input[_builtins.str] mode: The configuration mode. Valid values:
                
-               1.  basic: In basic mode, you must configure the configuration parameters.
+               1. basic: In basic mode, you must configure the configuration parameters.
                
-               2.  professional: In professional mode, you can submit a YAML configuration file.
+               2. professional: In professional mode, you can submit a YAML configuration file.
         :param pulumi.Input[_builtins.str] password: The password of the database account.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] src_columns: Source Field
-        :param pulumi.Input[_builtins.str] status: Service status, value:
+        :param pulumi.Input[_builtins.str] status: (String) Service status, value:
         :param pulumi.Input[_builtins.bool] try_run: Specifies whether to test the real-time job. Valid values:
                
                - true
                - false
                
-               Default value: false.
+               Default value: `false`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] update_columns: Update Field
         :param pulumi.Input[_builtins.str] write_mode: The write mode.
                
@@ -1447,7 +1447,7 @@ class StreamingJob(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -1487,7 +1487,7 @@ class StreamingJob(pulumi.CustomResource):
     @pulumi.getter(name="destSchema")
     def dest_schema(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Target Schema
+        Target schema name, for example `public`.
         """
         return pulumi.get(self, "dest_schema")
 
@@ -1543,7 +1543,7 @@ class StreamingJob(pulumi.CustomResource):
     @pulumi.getter(name="jobId")
     def job_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The job ID.
+        (String) The job ID.
         """
         return pulumi.get(self, "job_id")
 
@@ -1569,9 +1569,9 @@ class StreamingJob(pulumi.CustomResource):
         """
         The configuration mode. Valid values:
 
-        1.  basic: In basic mode, you must configure the configuration parameters.
+        1. basic: In basic mode, you must configure the configuration parameters.
 
-        2.  professional: In professional mode, you can submit a YAML configuration file.
+        2. professional: In professional mode, you can submit a YAML configuration file.
         """
         return pulumi.get(self, "mode")
 
@@ -1595,7 +1595,7 @@ class StreamingJob(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Service status, value:
+        (String) Service status, value:
         """
         return pulumi.get(self, "status")
 
@@ -1608,7 +1608,7 @@ class StreamingJob(pulumi.CustomResource):
         - true
         - false
 
-        Default value: false.
+        Default value: `false`.
         """
         return pulumi.get(self, "try_run")
 

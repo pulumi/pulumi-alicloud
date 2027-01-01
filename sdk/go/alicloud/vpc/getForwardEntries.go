@@ -139,30 +139,30 @@ type GetForwardEntriesArgs struct {
 
 // A collection of values returned by getForwardEntries.
 type GetForwardEntriesResult struct {
-	// A list of Forward Entries. Each element contains the following attributes:
+	// A list of Forward Entries.
 	Entries []GetForwardEntriesEntry `pulumi:"entries"`
-	// The public IP address.
+	// (String) The public IP address.
 	ExternalIp *string `pulumi:"externalIp"`
-	// The public port.
+	// (String) The public port.
 	ExternalPort *string `pulumi:"externalPort"`
-	// The name of forward entry.
+	// (String) The name of forward entry.
 	ForwardEntryName *string `pulumi:"forwardEntryName"`
 	ForwardTableId   string  `pulumi:"forwardTableId"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Forward Entries IDs.
+	// (List) A list of Forward Entries IDs.
 	Ids []string `pulumi:"ids"`
-	// The private IP address.
+	// (String) The private IP address.
 	InternalIp *string `pulumi:"internalIp"`
-	// The private port.
+	// (String) The private port.
 	InternalPort *string `pulumi:"internalPort"`
-	// The protocol type.
+	// (String) The protocol type.
 	IpProtocol *string `pulumi:"ipProtocol"`
 	NameRegex  *string `pulumi:"nameRegex"`
-	// A list of Forward Entries names.
+	// (List) A list of Forward Entries names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The status of the Forward Entry.
+	// (String) The status of the Forward Entry.
 	Status *string `pulumi:"status"`
 }
 
@@ -216,22 +216,22 @@ func (o GetForwardEntriesResultOutput) ToGetForwardEntriesResultOutputWithContex
 	return o
 }
 
-// A list of Forward Entries. Each element contains the following attributes:
+// A list of Forward Entries.
 func (o GetForwardEntriesResultOutput) Entries() GetForwardEntriesEntryArrayOutput {
 	return o.ApplyT(func(v GetForwardEntriesResult) []GetForwardEntriesEntry { return v.Entries }).(GetForwardEntriesEntryArrayOutput)
 }
 
-// The public IP address.
+// (String) The public IP address.
 func (o GetForwardEntriesResultOutput) ExternalIp() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetForwardEntriesResult) *string { return v.ExternalIp }).(pulumi.StringPtrOutput)
 }
 
-// The public port.
+// (String) The public port.
 func (o GetForwardEntriesResultOutput) ExternalPort() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetForwardEntriesResult) *string { return v.ExternalPort }).(pulumi.StringPtrOutput)
 }
 
-// The name of forward entry.
+// (String) The name of forward entry.
 func (o GetForwardEntriesResultOutput) ForwardEntryName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetForwardEntriesResult) *string { return v.ForwardEntryName }).(pulumi.StringPtrOutput)
 }
@@ -245,22 +245,22 @@ func (o GetForwardEntriesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetForwardEntriesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Forward Entries IDs.
+// (List) A list of Forward Entries IDs.
 func (o GetForwardEntriesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetForwardEntriesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// The private IP address.
+// (String) The private IP address.
 func (o GetForwardEntriesResultOutput) InternalIp() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetForwardEntriesResult) *string { return v.InternalIp }).(pulumi.StringPtrOutput)
 }
 
-// The private port.
+// (String) The private port.
 func (o GetForwardEntriesResultOutput) InternalPort() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetForwardEntriesResult) *string { return v.InternalPort }).(pulumi.StringPtrOutput)
 }
 
-// The protocol type.
+// (String) The protocol type.
 func (o GetForwardEntriesResultOutput) IpProtocol() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetForwardEntriesResult) *string { return v.IpProtocol }).(pulumi.StringPtrOutput)
 }
@@ -269,7 +269,7 @@ func (o GetForwardEntriesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetForwardEntriesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Forward Entries names.
+// (List) A list of Forward Entries names.
 func (o GetForwardEntriesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetForwardEntriesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -278,7 +278,7 @@ func (o GetForwardEntriesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetForwardEntriesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The status of the Forward Entry.
+// (String) The status of the Forward Entry.
 func (o GetForwardEntriesResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetForwardEntriesResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

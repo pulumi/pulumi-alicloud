@@ -45,14 +45,18 @@ public final class ExpressSyncShareAttachmentArgs extends com.pulumi.resources.R
     }
 
     /**
-     * The name of the GatewayFileShare. **NOTE:** When GatewayFileShare is associated with a speed sync group, its reverse synchronization function will be turned off by default.
+     * The name of the GatewayFileShare.
+     * 
+     * &gt; **NOTE:** When GatewayFileShare is associated with a speed sync group, its reverse synchronization function will be turned off by default.
      * 
      */
     @Import(name="shareName", required=true)
     private Output<String> shareName;
 
     /**
-     * @return The name of the GatewayFileShare. **NOTE:** When GatewayFileShare is associated with a speed sync group, its reverse synchronization function will be turned off by default.
+     * @return The name of the GatewayFileShare.
+     * 
+     * &gt; **NOTE:** When GatewayFileShare is associated with a speed sync group, its reverse synchronization function will be turned off by default.
      * 
      */
     public Output<String> shareName() {
@@ -128,7 +132,9 @@ public final class ExpressSyncShareAttachmentArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param shareName The name of the GatewayFileShare. **NOTE:** When GatewayFileShare is associated with a speed sync group, its reverse synchronization function will be turned off by default.
+         * @param shareName The name of the GatewayFileShare.
+         * 
+         * &gt; **NOTE:** When GatewayFileShare is associated with a speed sync group, its reverse synchronization function will be turned off by default.
          * 
          * @return builder
          * 
@@ -139,7 +145,9 @@ public final class ExpressSyncShareAttachmentArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param shareName The name of the GatewayFileShare. **NOTE:** When GatewayFileShare is associated with a speed sync group, its reverse synchronization function will be turned off by default.
+         * @param shareName The name of the GatewayFileShare.
+         * 
+         * &gt; **NOTE:** When GatewayFileShare is associated with a speed sync group, its reverse synchronization function will be turned off by default.
          * 
          * @return builder
          * 

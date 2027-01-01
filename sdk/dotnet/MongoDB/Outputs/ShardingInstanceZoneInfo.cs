@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.MongoDB.Outputs
     public sealed class ShardingInstanceZoneInfo
     {
         /// <summary>
-        /// The ID of the node.
+        /// (String) The ID of the node.
         /// </summary>
         public readonly string? InsName;
         /// <summary>
-        /// The type of the node.
+        /// (String) The type of the node.
         /// </summary>
         public readonly string? NodeType;
         /// <summary>
-        /// The role ID.
+        /// (String) The role ID.
         /// </summary>
         public readonly string? RoleId;
         /// <summary>
-        /// The role of the node.
+        /// (String) The role of the node.
         /// </summary>
         public readonly string? RoleType;
         /// <summary>

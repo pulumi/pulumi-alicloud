@@ -56,7 +56,7 @@ class GetZonesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of zone IDs.
+        (List) A list of zone IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -74,7 +74,7 @@ class GetZonesResult:
     @pulumi.getter
     def zones(self) -> Sequence['outputs.GetZonesZoneResult']:
         """
-        A list of availability zones. Each element contains the following attributes:
+        A list of availability zones.
         """
         return pulumi.get(self, "zones")
 
@@ -98,7 +98,7 @@ def get_zones(multi: Optional[_builtins.bool] = None,
     """
     This data source provides availability zones for Cassandra that can be accessed by an Alibaba Cloud account within the region configured in the provider.
 
-    > **NOTE:** Available in v1.88.0+.
+    > **NOTE:** Available since v1.88.0+.
 
     > **DEPRECATED:**  This data source has been [deprecated](https://www.alibabacloud.com/help/en/apsaradb-for-cassandra/latest/cassandra-delisting-notice) from version `1.220.0`.
 
@@ -136,7 +136,7 @@ def get_zones_output(multi: pulumi.Input[Optional[_builtins.bool]] = None,
     """
     This data source provides availability zones for Cassandra that can be accessed by an Alibaba Cloud account within the region configured in the provider.
 
-    > **NOTE:** Available in v1.88.0+.
+    > **NOTE:** Available since v1.88.0+.
 
     > **DEPRECATED:**  This data source has been [deprecated](https://www.alibabacloud.com/help/en/apsaradb-for-cassandra/latest/cassandra-delisting-notice) from version `1.220.0`.
 

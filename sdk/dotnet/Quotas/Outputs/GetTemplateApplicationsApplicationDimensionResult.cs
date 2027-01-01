@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Quotas.Outputs
     public sealed class GetTemplateApplicationsApplicationDimensionResult
     {
         /// <summary>
-        /// Quota dimension Key.
+        /// (String) Quota dimension Key.
         /// </summary>
         public readonly string Key;
         /// <summary>
-        /// Quota dimension Value.
+        /// (String) Quota dimension Value.
         /// </summary>
         public readonly string Value;
 

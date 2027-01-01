@@ -62,7 +62,7 @@ export interface GetZonesArgs {
      */
     keyword?: string;
     /**
-     * The language of the response. Default value: `en`. Valid values: `en`, `zh`.
+     * The language of the response. Default value: `en`. Valid values: `en`, `zh`, `jp`.
      */
     lang?: string;
     /**
@@ -107,19 +107,19 @@ export interface GetZonesResult {
     readonly lang?: string;
     readonly nameRegex?: string;
     /**
-     * A list of Zone names.
+     * (List) A list of Zone names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     readonly queryRegionId?: string;
     readonly queryVpcId?: string;
     /**
-     * The ID of the resource group to which the zone belongs.
+     * (String) The ID of the resource group to which the zone belongs.
      */
     readonly resourceGroupId?: string;
     readonly searchMode?: string;
     /**
-     * A list of Zone. Each element contains the following attributes:
+     * A list of Zone.
      */
     readonly zones: outputs.pvtz.GetZonesZone[];
 }
@@ -179,7 +179,7 @@ export interface GetZonesOutputArgs {
      */
     keyword?: pulumi.Input<string | undefined>;
     /**
-     * The language of the response. Default value: `en`. Valid values: `en`, `zh`.
+     * The language of the response. Default value: `en`. Valid values: `en`, `zh`, `jp`.
      */
     lang?: pulumi.Input<string | undefined>;
     /**

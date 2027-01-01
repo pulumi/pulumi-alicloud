@@ -12,26 +12,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class V3TriggerHttpTrigger {
     /**
-     * @return The public domain name address. On the Internet, you can access the HTTP Trigger through the HTTP protocol or HTTPS protocol.
+     * @return (String) The public domain name address. On the Internet, you can access the HTTP Trigger through the HTTP protocol or HTTPS protocol.
      * 
      */
     private @Nullable String urlInternet;
     /**
-     * @return The private domain name address. In a VPC, you can access the HTTP Trigger through HTTP or HTTPS.
+     * @return (String) The private domain name address. In a VPC, you can access the HTTP Trigger through HTTP or HTTPS.
      * 
      */
     private @Nullable String urlIntranet;
 
     private V3TriggerHttpTrigger() {}
     /**
-     * @return The public domain name address. On the Internet, you can access the HTTP Trigger through the HTTP protocol or HTTPS protocol.
+     * @return (String) The public domain name address. On the Internet, you can access the HTTP Trigger through the HTTP protocol or HTTPS protocol.
      * 
      */
     public Optional<String> urlInternet() {
         return Optional.ofNullable(this.urlInternet);
     }
     /**
-     * @return The private domain name address. In a VPC, you can access the HTTP Trigger through HTTP or HTTPS.
+     * @return (String) The private domain name address. In a VPC, you can access the HTTP Trigger through HTTP or HTTPS.
      * 
      */
     public Optional<String> urlIntranet() {

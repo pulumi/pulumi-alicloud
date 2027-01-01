@@ -51,21 +51,28 @@ class ControlPolicyArgs:
         :param pulumi.Input[_builtins.str] destination: The destination address in the access control policy.
         :param pulumi.Input[_builtins.str] destination_type: The type of the destination address in the access control policy. Valid values: `net`, `group`, `domain`, `location`.
         :param pulumi.Input[_builtins.str] direction: The direction of the traffic to which the access control policy applies. Valid values: `in`, `out`.
-        :param pulumi.Input[_builtins.str] proto: The protocol type supported by the access control policy. Valid values: `ANY`, `  TCP `, `UDP`, `ICMP`.
+        :param pulumi.Input[_builtins.str] proto: The protocol type supported by the access control policy. Valid values: `ANY`, `TCP`, `UDP`, `ICMP`.
         :param pulumi.Input[_builtins.str] source: The source address in the access control policy.
         :param pulumi.Input[_builtins.str] source_type: The type of the source address in the access control policy. Valid values: `net`, `group`, `location`.
         :param pulumi.Input[_builtins.str] application_name: The application type supported by the access control policy. Valid values: `ANY`, `HTTP`, `HTTPS`, `MQTT`, `Memcache`, `MongoDB`, `MySQL`, `RDP`, `Redis`, `SMTP`, `SMTPS`, `SSH`, `SSL`, `VNC`.
+               
                > **NOTE:** If `proto` is set to `TCP`, you can set `application_name` to any valid value. If `proto` is set to `UDP`, `ICMP`, or `ANY`, you can only set `application_name` to `ANY`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] application_name_lists: The application types supported by the access control policy.
+               
                > **NOTE:** If `proto` is set to `TCP`, you can set `application_name_list` to any valid value. If `proto` is set to `UDP`, `ICMP`, or `ANY`, you can only set `application_name_list` to `["ANY"]`. From version 1.232.0, You must specify at least one of the `application_name_list` and `application_name`. If you specify both `application_name_list` and `application_name`, only the `application_name_list` takes effect.
-        :param pulumi.Input[_builtins.str] dest_port: The destination port in the access control policy. **Note:** If `dest_port_type` is set to `port`, you must specify `dest_port`.
-        :param pulumi.Input[_builtins.str] dest_port_group: The name of the destination port address book in the access control policy. **Note:** If `dest_port_type` is set to `group`, you must specify `dest_port_group`.
+        :param pulumi.Input[_builtins.str] dest_port: The destination port in the access control policy.
+               
+               > **NOTE:** If `dest_port_type` is set to `port`, you must specify `dest_port`.
+        :param pulumi.Input[_builtins.str] dest_port_group: The name of the destination port address book in the access control policy.
+               
+               > **NOTE:** If `dest_port_type` is set to `group`, you must specify `dest_port_group`.
         :param pulumi.Input[_builtins.str] dest_port_type: The type of the destination port in the access control policy. Valid values: `port`, `group`.
         :param pulumi.Input[_builtins.str] domain_resolve_type: The domain name resolution method of the access control policy. Valid values:
                - `FQDN`: Fully qualified domain name (FQDN)-based resolution.
                - `DNS`: DNS-based dynamic resolution.
                - `FQDN_AND_DNS`: FQDN and DNS-based dynamic resolution.
         :param pulumi.Input[_builtins.int] end_time: The time when the access control policy stops taking effect. The value is a UNIX timestamp. Unit: seconds. The value must be on the hour or on the half hour, and at least 30 minutes later than the start time.
+               
                > **NOTE:** If `repeat_type` is set to `None`, `Daily`, `Weekly`, or `Monthly`, `start_time` and `end_time` must be set.
         :param pulumi.Input[_builtins.str] ip_version: The IP version supported by the access control policy. Default value: `4`. Valid values:
         :param pulumi.Input[_builtins.str] lang: The language of the content within the request and response. Valid values: `zh`, `en`.
@@ -73,8 +80,10 @@ class ControlPolicyArgs:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] repeat_days: The days of a week or of a month on which the access control policy takes effect. Valid values:
                - If `repeat_type` is set to `Weekly`. Valid values: `0` to `6`.
                - If `repeat_type` is set to `Monthly`. Valid values: `1` to `31`.
+               
                > **NOTE:** If `repeat_type` is set to `Weekly`, or `Monthly`, `repeat_days` must be set.
         :param pulumi.Input[_builtins.str] repeat_end_time: The point in time when the recurrence ends. Example: `23:30`. The end time must be on the hour or on the half hour, and at least 30 minutes later than the start time.
+               
                > **NOTE:** If `repeat_type` is set to `Daily`, `Weekly`, or `Monthly`, `repeat_start_time` and `repeat_end_time` must be set.
         :param pulumi.Input[_builtins.str] repeat_start_time: The point in time when the recurrence starts. Example: `08:00`. The start time must be on the hour or on the half hour, and at least 30 minutes earlier than the end time.
         :param pulumi.Input[_builtins.str] repeat_type: The recurrence type for the access control policy to take effect. Default value: `Permanent`. Valid values:
@@ -191,7 +200,7 @@ class ControlPolicyArgs:
     @pulumi.getter
     def proto(self) -> pulumi.Input[_builtins.str]:
         """
-        The protocol type supported by the access control policy. Valid values: `ANY`, `  TCP `, `UDP`, `ICMP`.
+        The protocol type supported by the access control policy. Valid values: `ANY`, `TCP`, `UDP`, `ICMP`.
         """
         return pulumi.get(self, "proto")
 
@@ -228,6 +237,7 @@ class ControlPolicyArgs:
     def application_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The application type supported by the access control policy. Valid values: `ANY`, `HTTP`, `HTTPS`, `MQTT`, `Memcache`, `MongoDB`, `MySQL`, `RDP`, `Redis`, `SMTP`, `SMTPS`, `SSH`, `SSL`, `VNC`.
+
         > **NOTE:** If `proto` is set to `TCP`, you can set `application_name` to any valid value. If `proto` is set to `UDP`, `ICMP`, or `ANY`, you can only set `application_name` to `ANY`.
         """
         return pulumi.get(self, "application_name")
@@ -241,6 +251,7 @@ class ControlPolicyArgs:
     def application_name_lists(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         The application types supported by the access control policy.
+
         > **NOTE:** If `proto` is set to `TCP`, you can set `application_name_list` to any valid value. If `proto` is set to `UDP`, `ICMP`, or `ANY`, you can only set `application_name_list` to `["ANY"]`. From version 1.232.0, You must specify at least one of the `application_name_list` and `application_name`. If you specify both `application_name_list` and `application_name`, only the `application_name_list` takes effect.
         """
         return pulumi.get(self, "application_name_lists")
@@ -253,7 +264,9 @@ class ControlPolicyArgs:
     @pulumi.getter(name="destPort")
     def dest_port(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The destination port in the access control policy. **Note:** If `dest_port_type` is set to `port`, you must specify `dest_port`.
+        The destination port in the access control policy.
+
+        > **NOTE:** If `dest_port_type` is set to `port`, you must specify `dest_port`.
         """
         return pulumi.get(self, "dest_port")
 
@@ -265,7 +278,9 @@ class ControlPolicyArgs:
     @pulumi.getter(name="destPortGroup")
     def dest_port_group(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the destination port address book in the access control policy. **Note:** If `dest_port_type` is set to `group`, you must specify `dest_port_group`.
+        The name of the destination port address book in the access control policy.
+
+        > **NOTE:** If `dest_port_type` is set to `group`, you must specify `dest_port_group`.
         """
         return pulumi.get(self, "dest_port_group")
 
@@ -305,6 +320,7 @@ class ControlPolicyArgs:
     def end_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The time when the access control policy stops taking effect. The value is a UNIX timestamp. Unit: seconds. The value must be on the hour or on the half hour, and at least 30 minutes later than the start time.
+
         > **NOTE:** If `repeat_type` is set to `None`, `Daily`, `Weekly`, or `Monthly`, `start_time` and `end_time` must be set.
         """
         return pulumi.get(self, "end_time")
@@ -356,6 +372,7 @@ class ControlPolicyArgs:
         The days of a week or of a month on which the access control policy takes effect. Valid values:
         - If `repeat_type` is set to `Weekly`. Valid values: `0` to `6`.
         - If `repeat_type` is set to `Monthly`. Valid values: `1` to `31`.
+
         > **NOTE:** If `repeat_type` is set to `Weekly`, or `Monthly`, `repeat_days` must be set.
         """
         return pulumi.get(self, "repeat_days")
@@ -369,6 +386,7 @@ class ControlPolicyArgs:
     def repeat_end_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The point in time when the recurrence ends. Example: `23:30`. The end time must be on the hour or on the half hour, and at least 30 minutes later than the start time.
+
         > **NOTE:** If `repeat_type` is set to `Daily`, `Weekly`, or `Monthly`, `repeat_start_time` and `repeat_end_time` must be set.
         """
         return pulumi.get(self, "repeat_end_time")
@@ -464,15 +482,21 @@ class _ControlPolicyState:
         Input properties used for looking up and filtering ControlPolicy resources.
 
         :param pulumi.Input[_builtins.str] acl_action: The action that Cloud Firewall performs on the traffic. Valid values: `accept`, `drop`, `log`.
-        :param pulumi.Input[_builtins.str] acl_uuid: (Available since v1.148.0) The unique ID of the access control policy.
+        :param pulumi.Input[_builtins.str] acl_uuid: (String, Available since v1.148.0) The unique ID of the access control policy.
         :param pulumi.Input[_builtins.str] application_name: The application type supported by the access control policy. Valid values: `ANY`, `HTTP`, `HTTPS`, `MQTT`, `Memcache`, `MongoDB`, `MySQL`, `RDP`, `Redis`, `SMTP`, `SMTPS`, `SSH`, `SSL`, `VNC`.
+               
                > **NOTE:** If `proto` is set to `TCP`, you can set `application_name` to any valid value. If `proto` is set to `UDP`, `ICMP`, or `ANY`, you can only set `application_name` to `ANY`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] application_name_lists: The application types supported by the access control policy.
+               
                > **NOTE:** If `proto` is set to `TCP`, you can set `application_name_list` to any valid value. If `proto` is set to `UDP`, `ICMP`, or `ANY`, you can only set `application_name_list` to `["ANY"]`. From version 1.232.0, You must specify at least one of the `application_name_list` and `application_name`. If you specify both `application_name_list` and `application_name`, only the `application_name_list` takes effect.
-        :param pulumi.Input[_builtins.str] create_time: (Available since v1.232.0) The time when the access control policy was created.
+        :param pulumi.Input[_builtins.str] create_time: (String, Available since v1.232.0) The time when the access control policy was created.
         :param pulumi.Input[_builtins.str] description: The description of the access control policy.
-        :param pulumi.Input[_builtins.str] dest_port: The destination port in the access control policy. **Note:** If `dest_port_type` is set to `port`, you must specify `dest_port`.
-        :param pulumi.Input[_builtins.str] dest_port_group: The name of the destination port address book in the access control policy. **Note:** If `dest_port_type` is set to `group`, you must specify `dest_port_group`.
+        :param pulumi.Input[_builtins.str] dest_port: The destination port in the access control policy.
+               
+               > **NOTE:** If `dest_port_type` is set to `port`, you must specify `dest_port`.
+        :param pulumi.Input[_builtins.str] dest_port_group: The name of the destination port address book in the access control policy.
+               
+               > **NOTE:** If `dest_port_type` is set to `group`, you must specify `dest_port_group`.
         :param pulumi.Input[_builtins.str] dest_port_type: The type of the destination port in the access control policy. Valid values: `port`, `group`.
         :param pulumi.Input[_builtins.str] destination: The destination address in the access control policy.
         :param pulumi.Input[_builtins.str] destination_type: The type of the destination address in the access control policy. Valid values: `net`, `group`, `domain`, `location`.
@@ -482,16 +506,19 @@ class _ControlPolicyState:
                - `DNS`: DNS-based dynamic resolution.
                - `FQDN_AND_DNS`: FQDN and DNS-based dynamic resolution.
         :param pulumi.Input[_builtins.int] end_time: The time when the access control policy stops taking effect. The value is a UNIX timestamp. Unit: seconds. The value must be on the hour or on the half hour, and at least 30 minutes later than the start time.
+               
                > **NOTE:** If `repeat_type` is set to `None`, `Daily`, `Weekly`, or `Monthly`, `start_time` and `end_time` must be set.
         :param pulumi.Input[_builtins.str] ip_version: The IP version supported by the access control policy. Default value: `4`. Valid values:
         :param pulumi.Input[_builtins.str] lang: The language of the content within the request and response. Valid values: `zh`, `en`.
-        :param pulumi.Input[_builtins.str] proto: The protocol type supported by the access control policy. Valid values: `ANY`, `  TCP `, `UDP`, `ICMP`.
+        :param pulumi.Input[_builtins.str] proto: The protocol type supported by the access control policy. Valid values: `ANY`, `TCP`, `UDP`, `ICMP`.
         :param pulumi.Input[_builtins.str] release: The status of the access control policy. Valid values: `true`, `false`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] repeat_days: The days of a week or of a month on which the access control policy takes effect. Valid values:
                - If `repeat_type` is set to `Weekly`. Valid values: `0` to `6`.
                - If `repeat_type` is set to `Monthly`. Valid values: `1` to `31`.
+               
                > **NOTE:** If `repeat_type` is set to `Weekly`, or `Monthly`, `repeat_days` must be set.
         :param pulumi.Input[_builtins.str] repeat_end_time: The point in time when the recurrence ends. Example: `23:30`. The end time must be on the hour or on the half hour, and at least 30 minutes later than the start time.
+               
                > **NOTE:** If `repeat_type` is set to `Daily`, `Weekly`, or `Monthly`, `repeat_start_time` and `repeat_end_time` must be set.
         :param pulumi.Input[_builtins.str] repeat_start_time: The point in time when the recurrence starts. Example: `08:00`. The start time must be on the hour or on the half hour, and at least 30 minutes earlier than the end time.
         :param pulumi.Input[_builtins.str] repeat_type: The recurrence type for the access control policy to take effect. Default value: `Permanent`. Valid values:
@@ -574,7 +601,7 @@ class _ControlPolicyState:
     @pulumi.getter(name="aclUuid")
     def acl_uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.148.0) The unique ID of the access control policy.
+        (String, Available since v1.148.0) The unique ID of the access control policy.
         """
         return pulumi.get(self, "acl_uuid")
 
@@ -587,6 +614,7 @@ class _ControlPolicyState:
     def application_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The application type supported by the access control policy. Valid values: `ANY`, `HTTP`, `HTTPS`, `MQTT`, `Memcache`, `MongoDB`, `MySQL`, `RDP`, `Redis`, `SMTP`, `SMTPS`, `SSH`, `SSL`, `VNC`.
+
         > **NOTE:** If `proto` is set to `TCP`, you can set `application_name` to any valid value. If `proto` is set to `UDP`, `ICMP`, or `ANY`, you can only set `application_name` to `ANY`.
         """
         return pulumi.get(self, "application_name")
@@ -600,6 +628,7 @@ class _ControlPolicyState:
     def application_name_lists(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         The application types supported by the access control policy.
+
         > **NOTE:** If `proto` is set to `TCP`, you can set `application_name_list` to any valid value. If `proto` is set to `UDP`, `ICMP`, or `ANY`, you can only set `application_name_list` to `["ANY"]`. From version 1.232.0, You must specify at least one of the `application_name_list` and `application_name`. If you specify both `application_name_list` and `application_name`, only the `application_name_list` takes effect.
         """
         return pulumi.get(self, "application_name_lists")
@@ -612,7 +641,7 @@ class _ControlPolicyState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.232.0) The time when the access control policy was created.
+        (String, Available since v1.232.0) The time when the access control policy was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -636,7 +665,9 @@ class _ControlPolicyState:
     @pulumi.getter(name="destPort")
     def dest_port(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The destination port in the access control policy. **Note:** If `dest_port_type` is set to `port`, you must specify `dest_port`.
+        The destination port in the access control policy.
+
+        > **NOTE:** If `dest_port_type` is set to `port`, you must specify `dest_port`.
         """
         return pulumi.get(self, "dest_port")
 
@@ -648,7 +679,9 @@ class _ControlPolicyState:
     @pulumi.getter(name="destPortGroup")
     def dest_port_group(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the destination port address book in the access control policy. **Note:** If `dest_port_type` is set to `group`, you must specify `dest_port_group`.
+        The name of the destination port address book in the access control policy.
+
+        > **NOTE:** If `dest_port_type` is set to `group`, you must specify `dest_port_group`.
         """
         return pulumi.get(self, "dest_port_group")
 
@@ -724,6 +757,7 @@ class _ControlPolicyState:
     def end_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The time when the access control policy stops taking effect. The value is a UNIX timestamp. Unit: seconds. The value must be on the hour or on the half hour, and at least 30 minutes later than the start time.
+
         > **NOTE:** If `repeat_type` is set to `None`, `Daily`, `Weekly`, or `Monthly`, `start_time` and `end_time` must be set.
         """
         return pulumi.get(self, "end_time")
@@ -760,7 +794,7 @@ class _ControlPolicyState:
     @pulumi.getter
     def proto(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The protocol type supported by the access control policy. Valid values: `ANY`, `  TCP `, `UDP`, `ICMP`.
+        The protocol type supported by the access control policy. Valid values: `ANY`, `TCP`, `UDP`, `ICMP`.
         """
         return pulumi.get(self, "proto")
 
@@ -787,6 +821,7 @@ class _ControlPolicyState:
         The days of a week or of a month on which the access control policy takes effect. Valid values:
         - If `repeat_type` is set to `Weekly`. Valid values: `0` to `6`.
         - If `repeat_type` is set to `Monthly`. Valid values: `1` to `31`.
+
         > **NOTE:** If `repeat_type` is set to `Weekly`, or `Monthly`, `repeat_days` must be set.
         """
         return pulumi.get(self, "repeat_days")
@@ -800,6 +835,7 @@ class _ControlPolicyState:
     def repeat_end_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The point in time when the recurrence ends. Example: `23:30`. The end time must be on the hour or on the half hour, and at least 30 minutes later than the start time.
+
         > **NOTE:** If `repeat_type` is set to `Daily`, `Weekly`, or `Monthly`, `repeat_start_time` and `repeat_end_time` must be set.
         """
         return pulumi.get(self, "repeat_end_time")
@@ -963,12 +999,18 @@ class ControlPolicy(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] acl_action: The action that Cloud Firewall performs on the traffic. Valid values: `accept`, `drop`, `log`.
         :param pulumi.Input[_builtins.str] application_name: The application type supported by the access control policy. Valid values: `ANY`, `HTTP`, `HTTPS`, `MQTT`, `Memcache`, `MongoDB`, `MySQL`, `RDP`, `Redis`, `SMTP`, `SMTPS`, `SSH`, `SSL`, `VNC`.
+               
                > **NOTE:** If `proto` is set to `TCP`, you can set `application_name` to any valid value. If `proto` is set to `UDP`, `ICMP`, or `ANY`, you can only set `application_name` to `ANY`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] application_name_lists: The application types supported by the access control policy.
+               
                > **NOTE:** If `proto` is set to `TCP`, you can set `application_name_list` to any valid value. If `proto` is set to `UDP`, `ICMP`, or `ANY`, you can only set `application_name_list` to `["ANY"]`. From version 1.232.0, You must specify at least one of the `application_name_list` and `application_name`. If you specify both `application_name_list` and `application_name`, only the `application_name_list` takes effect.
         :param pulumi.Input[_builtins.str] description: The description of the access control policy.
-        :param pulumi.Input[_builtins.str] dest_port: The destination port in the access control policy. **Note:** If `dest_port_type` is set to `port`, you must specify `dest_port`.
-        :param pulumi.Input[_builtins.str] dest_port_group: The name of the destination port address book in the access control policy. **Note:** If `dest_port_type` is set to `group`, you must specify `dest_port_group`.
+        :param pulumi.Input[_builtins.str] dest_port: The destination port in the access control policy.
+               
+               > **NOTE:** If `dest_port_type` is set to `port`, you must specify `dest_port`.
+        :param pulumi.Input[_builtins.str] dest_port_group: The name of the destination port address book in the access control policy.
+               
+               > **NOTE:** If `dest_port_type` is set to `group`, you must specify `dest_port_group`.
         :param pulumi.Input[_builtins.str] dest_port_type: The type of the destination port in the access control policy. Valid values: `port`, `group`.
         :param pulumi.Input[_builtins.str] destination: The destination address in the access control policy.
         :param pulumi.Input[_builtins.str] destination_type: The type of the destination address in the access control policy. Valid values: `net`, `group`, `domain`, `location`.
@@ -978,16 +1020,19 @@ class ControlPolicy(pulumi.CustomResource):
                - `DNS`: DNS-based dynamic resolution.
                - `FQDN_AND_DNS`: FQDN and DNS-based dynamic resolution.
         :param pulumi.Input[_builtins.int] end_time: The time when the access control policy stops taking effect. The value is a UNIX timestamp. Unit: seconds. The value must be on the hour or on the half hour, and at least 30 minutes later than the start time.
+               
                > **NOTE:** If `repeat_type` is set to `None`, `Daily`, `Weekly`, or `Monthly`, `start_time` and `end_time` must be set.
         :param pulumi.Input[_builtins.str] ip_version: The IP version supported by the access control policy. Default value: `4`. Valid values:
         :param pulumi.Input[_builtins.str] lang: The language of the content within the request and response. Valid values: `zh`, `en`.
-        :param pulumi.Input[_builtins.str] proto: The protocol type supported by the access control policy. Valid values: `ANY`, `  TCP `, `UDP`, `ICMP`.
+        :param pulumi.Input[_builtins.str] proto: The protocol type supported by the access control policy. Valid values: `ANY`, `TCP`, `UDP`, `ICMP`.
         :param pulumi.Input[_builtins.str] release: The status of the access control policy. Valid values: `true`, `false`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] repeat_days: The days of a week or of a month on which the access control policy takes effect. Valid values:
                - If `repeat_type` is set to `Weekly`. Valid values: `0` to `6`.
                - If `repeat_type` is set to `Monthly`. Valid values: `1` to `31`.
+               
                > **NOTE:** If `repeat_type` is set to `Weekly`, or `Monthly`, `repeat_days` must be set.
         :param pulumi.Input[_builtins.str] repeat_end_time: The point in time when the recurrence ends. Example: `23:30`. The end time must be on the hour or on the half hour, and at least 30 minutes later than the start time.
+               
                > **NOTE:** If `repeat_type` is set to `Daily`, `Weekly`, or `Monthly`, `repeat_start_time` and `repeat_end_time` must be set.
         :param pulumi.Input[_builtins.str] repeat_start_time: The point in time when the recurrence starts. Example: `08:00`. The start time must be on the hour or on the half hour, and at least 30 minutes earlier than the end time.
         :param pulumi.Input[_builtins.str] repeat_type: The recurrence type for the access control policy to take effect. Default value: `Permanent`. Valid values:
@@ -1183,15 +1228,21 @@ class ControlPolicy(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] acl_action: The action that Cloud Firewall performs on the traffic. Valid values: `accept`, `drop`, `log`.
-        :param pulumi.Input[_builtins.str] acl_uuid: (Available since v1.148.0) The unique ID of the access control policy.
+        :param pulumi.Input[_builtins.str] acl_uuid: (String, Available since v1.148.0) The unique ID of the access control policy.
         :param pulumi.Input[_builtins.str] application_name: The application type supported by the access control policy. Valid values: `ANY`, `HTTP`, `HTTPS`, `MQTT`, `Memcache`, `MongoDB`, `MySQL`, `RDP`, `Redis`, `SMTP`, `SMTPS`, `SSH`, `SSL`, `VNC`.
+               
                > **NOTE:** If `proto` is set to `TCP`, you can set `application_name` to any valid value. If `proto` is set to `UDP`, `ICMP`, or `ANY`, you can only set `application_name` to `ANY`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] application_name_lists: The application types supported by the access control policy.
+               
                > **NOTE:** If `proto` is set to `TCP`, you can set `application_name_list` to any valid value. If `proto` is set to `UDP`, `ICMP`, or `ANY`, you can only set `application_name_list` to `["ANY"]`. From version 1.232.0, You must specify at least one of the `application_name_list` and `application_name`. If you specify both `application_name_list` and `application_name`, only the `application_name_list` takes effect.
-        :param pulumi.Input[_builtins.str] create_time: (Available since v1.232.0) The time when the access control policy was created.
+        :param pulumi.Input[_builtins.str] create_time: (String, Available since v1.232.0) The time when the access control policy was created.
         :param pulumi.Input[_builtins.str] description: The description of the access control policy.
-        :param pulumi.Input[_builtins.str] dest_port: The destination port in the access control policy. **Note:** If `dest_port_type` is set to `port`, you must specify `dest_port`.
-        :param pulumi.Input[_builtins.str] dest_port_group: The name of the destination port address book in the access control policy. **Note:** If `dest_port_type` is set to `group`, you must specify `dest_port_group`.
+        :param pulumi.Input[_builtins.str] dest_port: The destination port in the access control policy.
+               
+               > **NOTE:** If `dest_port_type` is set to `port`, you must specify `dest_port`.
+        :param pulumi.Input[_builtins.str] dest_port_group: The name of the destination port address book in the access control policy.
+               
+               > **NOTE:** If `dest_port_type` is set to `group`, you must specify `dest_port_group`.
         :param pulumi.Input[_builtins.str] dest_port_type: The type of the destination port in the access control policy. Valid values: `port`, `group`.
         :param pulumi.Input[_builtins.str] destination: The destination address in the access control policy.
         :param pulumi.Input[_builtins.str] destination_type: The type of the destination address in the access control policy. Valid values: `net`, `group`, `domain`, `location`.
@@ -1201,16 +1252,19 @@ class ControlPolicy(pulumi.CustomResource):
                - `DNS`: DNS-based dynamic resolution.
                - `FQDN_AND_DNS`: FQDN and DNS-based dynamic resolution.
         :param pulumi.Input[_builtins.int] end_time: The time when the access control policy stops taking effect. The value is a UNIX timestamp. Unit: seconds. The value must be on the hour or on the half hour, and at least 30 minutes later than the start time.
+               
                > **NOTE:** If `repeat_type` is set to `None`, `Daily`, `Weekly`, or `Monthly`, `start_time` and `end_time` must be set.
         :param pulumi.Input[_builtins.str] ip_version: The IP version supported by the access control policy. Default value: `4`. Valid values:
         :param pulumi.Input[_builtins.str] lang: The language of the content within the request and response. Valid values: `zh`, `en`.
-        :param pulumi.Input[_builtins.str] proto: The protocol type supported by the access control policy. Valid values: `ANY`, `  TCP `, `UDP`, `ICMP`.
+        :param pulumi.Input[_builtins.str] proto: The protocol type supported by the access control policy. Valid values: `ANY`, `TCP`, `UDP`, `ICMP`.
         :param pulumi.Input[_builtins.str] release: The status of the access control policy. Valid values: `true`, `false`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] repeat_days: The days of a week or of a month on which the access control policy takes effect. Valid values:
                - If `repeat_type` is set to `Weekly`. Valid values: `0` to `6`.
                - If `repeat_type` is set to `Monthly`. Valid values: `1` to `31`.
+               
                > **NOTE:** If `repeat_type` is set to `Weekly`, or `Monthly`, `repeat_days` must be set.
         :param pulumi.Input[_builtins.str] repeat_end_time: The point in time when the recurrence ends. Example: `23:30`. The end time must be on the hour or on the half hour, and at least 30 minutes later than the start time.
+               
                > **NOTE:** If `repeat_type` is set to `Daily`, `Weekly`, or `Monthly`, `repeat_start_time` and `repeat_end_time` must be set.
         :param pulumi.Input[_builtins.str] repeat_start_time: The point in time when the recurrence starts. Example: `08:00`. The start time must be on the hour or on the half hour, and at least 30 minutes earlier than the end time.
         :param pulumi.Input[_builtins.str] repeat_type: The recurrence type for the access control policy to take effect. Default value: `Permanent`. Valid values:
@@ -1326,7 +1380,7 @@ class ControlPolicy(pulumi.CustomResource):
     @pulumi.getter(name="aclUuid")
     def acl_uuid(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.148.0) The unique ID of the access control policy.
+        (String, Available since v1.148.0) The unique ID of the access control policy.
         """
         return pulumi.get(self, "acl_uuid")
 
@@ -1335,6 +1389,7 @@ class ControlPolicy(pulumi.CustomResource):
     def application_name(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         The application type supported by the access control policy. Valid values: `ANY`, `HTTP`, `HTTPS`, `MQTT`, `Memcache`, `MongoDB`, `MySQL`, `RDP`, `Redis`, `SMTP`, `SMTPS`, `SSH`, `SSL`, `VNC`.
+
         > **NOTE:** If `proto` is set to `TCP`, you can set `application_name` to any valid value. If `proto` is set to `UDP`, `ICMP`, or `ANY`, you can only set `application_name` to `ANY`.
         """
         return pulumi.get(self, "application_name")
@@ -1344,6 +1399,7 @@ class ControlPolicy(pulumi.CustomResource):
     def application_name_lists(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
         """
         The application types supported by the access control policy.
+
         > **NOTE:** If `proto` is set to `TCP`, you can set `application_name_list` to any valid value. If `proto` is set to `UDP`, `ICMP`, or `ANY`, you can only set `application_name_list` to `["ANY"]`. From version 1.232.0, You must specify at least one of the `application_name_list` and `application_name`. If you specify both `application_name_list` and `application_name`, only the `application_name_list` takes effect.
         """
         return pulumi.get(self, "application_name_lists")
@@ -1352,7 +1408,7 @@ class ControlPolicy(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.232.0) The time when the access control policy was created.
+        (String, Available since v1.232.0) The time when the access control policy was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -1368,7 +1424,9 @@ class ControlPolicy(pulumi.CustomResource):
     @pulumi.getter(name="destPort")
     def dest_port(self) -> pulumi.Output[_builtins.str]:
         """
-        The destination port in the access control policy. **Note:** If `dest_port_type` is set to `port`, you must specify `dest_port`.
+        The destination port in the access control policy.
+
+        > **NOTE:** If `dest_port_type` is set to `port`, you must specify `dest_port`.
         """
         return pulumi.get(self, "dest_port")
 
@@ -1376,7 +1434,9 @@ class ControlPolicy(pulumi.CustomResource):
     @pulumi.getter(name="destPortGroup")
     def dest_port_group(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The name of the destination port address book in the access control policy. **Note:** If `dest_port_type` is set to `group`, you must specify `dest_port_group`.
+        The name of the destination port address book in the access control policy.
+
+        > **NOTE:** If `dest_port_type` is set to `group`, you must specify `dest_port_group`.
         """
         return pulumi.get(self, "dest_port_group")
 
@@ -1428,6 +1488,7 @@ class ControlPolicy(pulumi.CustomResource):
     def end_time(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
         The time when the access control policy stops taking effect. The value is a UNIX timestamp. Unit: seconds. The value must be on the hour or on the half hour, and at least 30 minutes later than the start time.
+
         > **NOTE:** If `repeat_type` is set to `None`, `Daily`, `Weekly`, or `Monthly`, `start_time` and `end_time` must be set.
         """
         return pulumi.get(self, "end_time")
@@ -1452,7 +1513,7 @@ class ControlPolicy(pulumi.CustomResource):
     @pulumi.getter
     def proto(self) -> pulumi.Output[_builtins.str]:
         """
-        The protocol type supported by the access control policy. Valid values: `ANY`, `  TCP `, `UDP`, `ICMP`.
+        The protocol type supported by the access control policy. Valid values: `ANY`, `TCP`, `UDP`, `ICMP`.
         """
         return pulumi.get(self, "proto")
 
@@ -1471,6 +1532,7 @@ class ControlPolicy(pulumi.CustomResource):
         The days of a week or of a month on which the access control policy takes effect. Valid values:
         - If `repeat_type` is set to `Weekly`. Valid values: `0` to `6`.
         - If `repeat_type` is set to `Monthly`. Valid values: `1` to `31`.
+
         > **NOTE:** If `repeat_type` is set to `Weekly`, or `Monthly`, `repeat_days` must be set.
         """
         return pulumi.get(self, "repeat_days")
@@ -1480,6 +1542,7 @@ class ControlPolicy(pulumi.CustomResource):
     def repeat_end_time(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         The point in time when the recurrence ends. Example: `23:30`. The end time must be on the hour or on the half hour, and at least 30 minutes later than the start time.
+
         > **NOTE:** If `repeat_type` is set to `Daily`, `Weekly`, or `Monthly`, `repeat_start_time` and `repeat_end_time` must be set.
         """
         return pulumi.get(self, "repeat_end_time")

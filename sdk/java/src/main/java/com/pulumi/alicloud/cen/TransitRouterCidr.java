@@ -135,14 +135,14 @@ public class TransitRouterCidr extends com.pulumi.resources.CustomResource {
         return this.publishCidrRoute;
     }
     /**
-     * The ID of the CIDR block.
+     * (String) The ID of the CIDR block.
      * 
      */
     @Export(name="transitRouterCidrId", refs={String.class}, tree="[0]")
     private Output<String> transitRouterCidrId;
 
     /**
-     * @return The ID of the CIDR block.
+     * @return (String) The ID of the CIDR block.
      * 
      */
     public Output<String> transitRouterCidrId() {

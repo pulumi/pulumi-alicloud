@@ -104,7 +104,7 @@ export class EnterpriseUser extends pulumi.CustomResource {
      */
     declare public readonly roleNames: pulumi.Output<string[] | undefined>;
     /**
-     * The state of DMS Enterprise User. Valid values: `NORMAL`, `DISABLE`.
+     * The state of DMS Enterprise User. Valid values: `NORMAL`, `DISABLE`. Default Value: `NORMAL`.
      */
     declare public readonly status: pulumi.Output<string | undefined>;
     /**
@@ -189,7 +189,7 @@ export interface EnterpriseUserState {
      */
     roleNames?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The state of DMS Enterprise User. Valid values: `NORMAL`, `DISABLE`.
+     * The state of DMS Enterprise User. Valid values: `NORMAL`, `DISABLE`. Default Value: `NORMAL`.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -233,7 +233,7 @@ export interface EnterpriseUserArgs {
      */
     roleNames?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The state of DMS Enterprise User. Valid values: `NORMAL`, `DISABLE`.
+     * The state of DMS Enterprise User. Valid values: `NORMAL`, `DISABLE`. Default Value: `NORMAL`.
      */
     status?: pulumi.Input<string | undefined>;
     /**

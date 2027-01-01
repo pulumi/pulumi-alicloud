@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Ga.Outputs
     public sealed class GetForwardingRulesForwardingRuleRuleActionForwardGroupConfigServerGroupTupleResult
     {
         /// <summary>
-        /// Terminal node group ID.
+        /// (String) Terminal node group ID.
         /// </summary>
         public readonly string EndpointGroupId;
 

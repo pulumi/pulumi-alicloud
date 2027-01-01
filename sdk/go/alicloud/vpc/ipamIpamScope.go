@@ -78,25 +78,22 @@ import (
 type IpamIpamScope struct {
 	pulumi.CustomResourceState
 
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The id of the Ipam instance.
 	IpamId pulumi.StringOutput `pulumi:"ipamId"`
 	// The description of the IPAM's scope of action.
-	// It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+	// It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
 	IpamScopeDescription pulumi.StringPtrOutput `pulumi:"ipamScopeDescription"`
 	// The name of the resource.
 	IpamScopeName pulumi.StringPtrOutput `pulumi:"ipamScopeName"`
-	// IPAM scope of action type:
-	// `private`.
-	//
-	// > **NOTE:**  Currently, only the role scope of the private network is supported.
+	// The IPAM scope type. Supported values:
 	IpamScopeType pulumi.StringPtrOutput `pulumi:"ipamScopeType"`
-	// The region ID of the resource.
+	// (String) The region ID of the resource.
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The tag of the resource.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -135,50 +132,44 @@ func GetIpamIpamScope(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering IpamIpamScope resources.
 type ipamIpamScopeState struct {
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime *string `pulumi:"createTime"`
 	// The id of the Ipam instance.
 	IpamId *string `pulumi:"ipamId"`
 	// The description of the IPAM's scope of action.
-	// It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+	// It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
 	IpamScopeDescription *string `pulumi:"ipamScopeDescription"`
 	// The name of the resource.
 	IpamScopeName *string `pulumi:"ipamScopeName"`
-	// IPAM scope of action type:
-	// `private`.
-	//
-	// > **NOTE:**  Currently, only the role scope of the private network is supported.
+	// The IPAM scope type. Supported values:
 	IpamScopeType *string `pulumi:"ipamScopeType"`
-	// The region ID of the resource.
+	// (String) The region ID of the resource.
 	RegionId *string `pulumi:"regionId"`
 	// The ID of the resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status *string `pulumi:"status"`
 	// The tag of the resource.
 	Tags map[string]string `pulumi:"tags"`
 }
 
 type IpamIpamScopeState struct {
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringPtrInput
 	// The id of the Ipam instance.
 	IpamId pulumi.StringPtrInput
 	// The description of the IPAM's scope of action.
-	// It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+	// It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
 	IpamScopeDescription pulumi.StringPtrInput
 	// The name of the resource.
 	IpamScopeName pulumi.StringPtrInput
-	// IPAM scope of action type:
-	// `private`.
-	//
-	// > **NOTE:**  Currently, only the role scope of the private network is supported.
+	// The IPAM scope type. Supported values:
 	IpamScopeType pulumi.StringPtrInput
-	// The region ID of the resource.
+	// (String) The region ID of the resource.
 	RegionId pulumi.StringPtrInput
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringPtrInput
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringPtrInput
 	// The tag of the resource.
 	Tags pulumi.StringMapInput
@@ -198,14 +189,11 @@ type ipamIpamScopeArgs struct {
 	// The id of the Ipam instance.
 	IpamId string `pulumi:"ipamId"`
 	// The description of the IPAM's scope of action.
-	// It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+	// It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
 	IpamScopeDescription *string `pulumi:"ipamScopeDescription"`
 	// The name of the resource.
 	IpamScopeName *string `pulumi:"ipamScopeName"`
-	// IPAM scope of action type:
-	// `private`.
-	//
-	// > **NOTE:**  Currently, only the role scope of the private network is supported.
+	// The IPAM scope type. Supported values:
 	IpamScopeType *string `pulumi:"ipamScopeType"`
 	// The ID of the resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
@@ -218,14 +206,11 @@ type IpamIpamScopeArgs struct {
 	// The id of the Ipam instance.
 	IpamId pulumi.StringInput
 	// The description of the IPAM's scope of action.
-	// It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+	// It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
 	IpamScopeDescription pulumi.StringPtrInput
 	// The name of the resource.
 	IpamScopeName pulumi.StringPtrInput
-	// IPAM scope of action type:
-	// `private`.
-	//
-	// > **NOTE:**  Currently, only the role scope of the private network is supported.
+	// The IPAM scope type. Supported values:
 	IpamScopeType pulumi.StringPtrInput
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringPtrInput
@@ -320,7 +305,7 @@ func (o IpamIpamScopeOutput) ToIpamIpamScopeOutputWithContext(ctx context.Contex
 	return o
 }
 
-// The creation time of the resource.
+// (String) The creation time of the resource.
 func (o IpamIpamScopeOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *IpamIpamScope) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -331,7 +316,7 @@ func (o IpamIpamScopeOutput) IpamId() pulumi.StringOutput {
 }
 
 // The description of the IPAM's scope of action.
-// It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+// It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
 func (o IpamIpamScopeOutput) IpamScopeDescription() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *IpamIpamScope) pulumi.StringPtrOutput { return v.IpamScopeDescription }).(pulumi.StringPtrOutput)
 }
@@ -341,15 +326,12 @@ func (o IpamIpamScopeOutput) IpamScopeName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *IpamIpamScope) pulumi.StringPtrOutput { return v.IpamScopeName }).(pulumi.StringPtrOutput)
 }
 
-// IPAM scope of action type:
-// `private`.
-//
-// > **NOTE:**  Currently, only the role scope of the private network is supported.
+// The IPAM scope type. Supported values:
 func (o IpamIpamScopeOutput) IpamScopeType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *IpamIpamScope) pulumi.StringPtrOutput { return v.IpamScopeType }).(pulumi.StringPtrOutput)
 }
 
-// The region ID of the resource.
+// (String) The region ID of the resource.
 func (o IpamIpamScopeOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *IpamIpamScope) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }
@@ -359,7 +341,7 @@ func (o IpamIpamScopeOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *IpamIpamScope) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The status of the resource.
+// (String) The status of the resource.
 func (o IpamIpamScopeOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *IpamIpamScope) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

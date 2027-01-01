@@ -66,7 +66,6 @@ type ServiceEndpoint struct {
 	// Specifies whether the endpoint is enabled. Valid values:
 	EndpointEnabled pulumi.BoolOutput `pulumi:"endpointEnabled"`
 	// Access point type. Value:
-	// - public: indicates a public access point. (Currently only public is supported)
 	EndpointType pulumi.StringOutput `pulumi:"endpointType"`
 }
 
@@ -109,7 +108,6 @@ type serviceEndpointState struct {
 	// Specifies whether the endpoint is enabled. Valid values:
 	EndpointEnabled *bool `pulumi:"endpointEnabled"`
 	// Access point type. Value:
-	// - public: indicates a public access point. (Currently only public is supported)
 	EndpointType *string `pulumi:"endpointType"`
 }
 
@@ -117,7 +115,6 @@ type ServiceEndpointState struct {
 	// Specifies whether the endpoint is enabled. Valid values:
 	EndpointEnabled pulumi.BoolPtrInput
 	// Access point type. Value:
-	// - public: indicates a public access point. (Currently only public is supported)
 	EndpointType pulumi.StringPtrInput
 }
 
@@ -135,7 +132,6 @@ type serviceEndpointArgs struct {
 	// Specifies whether the endpoint is enabled. Valid values:
 	EndpointEnabled bool `pulumi:"endpointEnabled"`
 	// Access point type. Value:
-	// - public: indicates a public access point. (Currently only public is supported)
 	EndpointType string `pulumi:"endpointType"`
 }
 
@@ -144,7 +140,6 @@ type ServiceEndpointArgs struct {
 	// Specifies whether the endpoint is enabled. Valid values:
 	EndpointEnabled pulumi.BoolInput
 	// Access point type. Value:
-	// - public: indicates a public access point. (Currently only public is supported)
 	EndpointType pulumi.StringInput
 }
 
@@ -241,7 +236,6 @@ func (o ServiceEndpointOutput) EndpointEnabled() pulumi.BoolOutput {
 }
 
 // Access point type. Value:
-// - public: indicates a public access point. (Currently only public is supported)
 func (o ServiceEndpointOutput) EndpointType() pulumi.StringOutput {
 	return o.ApplyT(func(v *ServiceEndpoint) pulumi.StringOutput { return v.EndpointType }).(pulumi.StringOutput)
 }

@@ -13,13 +13,13 @@ namespace Pulumi.AliCloud.PolarDB.Inputs
     public sealed class GatewaySecurityIpArrayGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The IP addresses in the whitelist group.
+        /// (String) The IP addresses in the whitelist group.
         /// </summary>
         [Input("ipList")]
         public Input<string>? IpList { get; set; }
 
         /// <summary>
-        /// The whitelist group name.
+        /// (String) The whitelist group name.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }

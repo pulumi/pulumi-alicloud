@@ -13,25 +13,25 @@ namespace Pulumi.AliCloud.PolarDB.Inputs
     public sealed class ClusterDbRevisionVersionListArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// (Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
+        /// (String, Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
         /// </summary>
         [Input("releaseNote")]
         public Input<string>? ReleaseNote { get; set; }
 
         /// <summary>
-        /// (Available since v1.216.0) Database version release status. Valid values are `Stable`, `Old`, `HighRisk`.
+        /// (String, Available since v1.216.0) Database version release status. Valid values are `Stable`, `Old`, `HighRisk`.
         /// </summary>
         [Input("releaseType")]
         public Input<string>? ReleaseType { get; set; }
 
         /// <summary>
-        /// (Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
+        /// (String, Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
         /// </summary>
         [Input("revisionVersionCode")]
         public Input<string>? RevisionVersionCode { get; set; }
 
         /// <summary>
-        /// (Available since v1.216.0) The revision version number of the database engine.
+        /// (String, Available since v1.216.0) The revision version number of the database engine.
         /// </summary>
         [Input("revisionVersionName")]
         public Input<string>? RevisionVersionName { get; set; }

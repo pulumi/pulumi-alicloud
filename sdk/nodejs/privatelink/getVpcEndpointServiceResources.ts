@@ -56,12 +56,12 @@ export interface GetVpcEndpointServiceResourcesResult {
      */
     readonly id: string;
     /**
-     * A list of Vpc Endpoint Service Resource IDs.
+     * (List) A list of Vpc Endpoint Service Resource IDs.
      */
     readonly ids: string[];
     readonly outputFile?: string;
     /**
-     * A list of Privatelink Vpc Endpoint Service Resources. Each element contains the following attributes:
+     * A list of Privatelink Vpc Endpoint Service Resources.
      */
     readonly resources: outputs.privatelink.GetVpcEndpointServiceResourcesResource[];
     readonly serviceId: string;

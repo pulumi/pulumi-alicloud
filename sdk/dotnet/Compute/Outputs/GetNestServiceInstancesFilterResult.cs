@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Compute.Outputs
     public sealed class GetNestServiceInstancesFilterResult
     {
         /// <summary>
-        /// The name of the service.
+        /// The name of the filter. Valid Values: `Name`, `ServiceInstanceName`, `ServiceInstanceId`, `ServiceId`, `Version`, `Status`, `DeployType`, `ServiceType`, `OperationStartTimeBefore`, `OperationStartTimeAfter`, `OperationEndTimeBefore`, `OperationEndTimeAfter`, `OperatedServiceInstanceId`, `OperationServiceInstanceId`, `EnableInstanceOps`.
         /// </summary>
         public readonly string? Name;
         /// <summary>

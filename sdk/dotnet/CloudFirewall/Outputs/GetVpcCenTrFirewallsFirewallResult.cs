@@ -18,7 +18,7 @@ namespace Pulumi.AliCloud.CloudFirewall.Outputs
         /// </summary>
         public readonly string CenId;
         /// <summary>
-        /// The name of the CEN instance.
+        /// (String) The name of the CEN instance.
         /// </summary>
         public readonly string CenName;
         /// <summary>
@@ -34,7 +34,7 @@ namespace Pulumi.AliCloud.CloudFirewall.Outputs
         /// </summary>
         public readonly string FirewallSwitchStatus;
         /// <summary>
-        /// The ID of the resource supplied above.
+        /// (String) The ID of the resource supplied above.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -42,7 +42,7 @@ namespace Pulumi.AliCloud.CloudFirewall.Outputs
         /// </summary>
         public readonly Outputs.GetVpcCenTrFirewallsFirewallIpsConfigResult IpsConfig;
         /// <summary>
-        /// Whether the wall can be opened automatically. Value:-**passed**: can automatically open the wall-**failed**: The wall cannot be opened automatically-**unknown**: unknown status
+        /// (String) Whether the wall can be opened automatically. Value:-**passed**: can automatically open the wall-**failed**: The wall cannot be opened automatically-**unknown**: unknown status
         /// </summary>
         public readonly string PrecheckStatus;
         /// <summary>
@@ -50,15 +50,15 @@ namespace Pulumi.AliCloud.CloudFirewall.Outputs
         /// </summary>
         public readonly string RegionNo;
         /// <summary>
-        /// Geographically open. Value:-**enable**: enabled, indicating that the VPC border firewall can be configured for the region.-**disable**: Not enabled, indicating that the VPC boundary firewall is not allowed for the region.
+        /// (String) Geographically open. Value:-**enable**: enabled, indicating that the VPC border firewall can be configured for the region.-**disable**: Not enabled, indicating that the VPC boundary firewall is not allowed for the region.
         /// </summary>
         public readonly string RegionStatus;
         /// <summary>
-        /// The operation result code of creating the VPC boundary firewall. Value:-**RegionDisable**: indicates that the region where the network instance is located is not supported by the VPC border firewall. You cannot create a VPC border firewall.-**Empty string**, indicating that the network instance can create a VPC firewall.
+        /// (String) The operation result code of creating the VPC boundary firewall. Value:-**RegionDisable**: indicates that the region where the network instance is located is not supported by the VPC border firewall. You cannot create a VPC border firewall.-**Empty string**, indicating that the network instance can create a VPC firewall.
         /// </summary>
         public readonly string ResultCode;
         /// <summary>
-        /// The routing pattern. Value: managed: indicates automatic mode
+        /// The routing mode. Supported values:
         /// </summary>
         public readonly string RouteMode;
         /// <summary>

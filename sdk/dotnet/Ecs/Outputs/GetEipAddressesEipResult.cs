@@ -14,28 +14,31 @@ namespace Pulumi.AliCloud.Ecs.Outputs
     public sealed class GetEipAddressesEipResult
     {
         /// <summary>
-        /// The maximum bandwidth of the EIP. Unit: Mbit/s.
+        /// (String) The maximum bandwidth of the EIP.
         /// </summary>
         public readonly string Bandwidth;
+        /// <summary>
+        /// (String) The time when the EIP was created.
+        /// </summary>
         public readonly string CreationTime;
         /// <summary>
-        /// Indicates whether deletion protection is enabled.
+        /// (Bool) Indicates whether deletion protection is enabled.
         /// </summary>
         public readonly bool DeletionProtection;
         /// <summary>
-        /// The ID of the Address.
+        /// (String) The ID of the EIP.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ID of the instance with which the EIP is associated.
+        /// (String) The ID of the instance with which the EIP is associated.
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// The type of the instance with which the EIP is associated.
+        /// (String) The type of the instance with which the EIP is associated.
         /// </summary>
         public readonly string InstanceType;
         /// <summary>
-        /// The metering method of the EIP.
+        /// (String) The metering method of the EIP.
         /// </summary>
         public readonly string InternetChargeType;
         /// <summary>
@@ -43,7 +46,7 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly string IpAddress;
         /// <summary>
-        /// The status of the EIP. Valid values:  `Associating`: The EIP is being associated. `Unassociating`: The EIP is being disassociated. `InUse`: The EIP is allocated. `Available`:The EIP is available.
+        /// The status of the EIP. Valid values:  `Associating`, `Available`, `InUse`, `Unassociating`. `Unassociating`: The EIP is being disassociated. `InUse`: The EIP is allocated. `Available`:The EIP is available.
         /// </summary>
         public readonly string Status;
 

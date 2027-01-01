@@ -247,7 +247,7 @@ namespace Pulumi.AliCloud.Log
         public Output<string?> Schedule { get; private set; } = null!;
 
         /// <summary>
-        /// Processing operation grammar.
+        /// The content of the data processing script. The script syntax is specified by `Lang`, for example the SPL expression `* | extend key='value'` or `e_set('new','test')`.
         /// </summary>
         [Output("script")]
         public Output<string> Script { get; private set; } = null!;
@@ -260,6 +260,8 @@ namespace Pulumi.AliCloud.Log
 
         /// <summary>
         /// Deadline of processing job, if not set the value is 0, indicates that new data will be processed continuously.
+        /// 
+        /// &gt; **NOTE:** `FromTime` and `ToTime` no modification allowed after successful creation.
         /// </summary>
         [Output("toTime")]
         public Output<int?> ToTime { get; private set; } = null!;
@@ -486,7 +488,7 @@ namespace Pulumi.AliCloud.Log
         public Input<string>? Schedule { get; set; }
 
         /// <summary>
-        /// Processing operation grammar.
+        /// The content of the data processing script. The script syntax is specified by `Lang`, for example the SPL expression `* | extend key='value'` or `e_set('new','test')`.
         /// </summary>
         [Input("script", required: true)]
         public Input<string> Script { get; set; } = null!;
@@ -499,6 +501,8 @@ namespace Pulumi.AliCloud.Log
 
         /// <summary>
         /// Deadline of processing job, if not set the value is 0, indicates that new data will be processed continuously.
+        /// 
+        /// &gt; **NOTE:** `FromTime` and `ToTime` no modification allowed after successful creation.
         /// </summary>
         [Input("toTime")]
         public Input<int>? ToTime { get; set; }
@@ -682,7 +686,7 @@ namespace Pulumi.AliCloud.Log
         public Input<string>? Schedule { get; set; }
 
         /// <summary>
-        /// Processing operation grammar.
+        /// The content of the data processing script. The script syntax is specified by `Lang`, for example the SPL expression `* | extend key='value'` or `e_set('new','test')`.
         /// </summary>
         [Input("script")]
         public Input<string>? Script { get; set; }
@@ -695,6 +699,8 @@ namespace Pulumi.AliCloud.Log
 
         /// <summary>
         /// Deadline of processing job, if not set the value is 0, indicates that new data will be processed continuously.
+        /// 
+        /// &gt; **NOTE:** `FromTime` and `ToTime` no modification allowed after successful creation.
         /// </summary>
         [Input("toTime")]
         public Input<int>? ToTime { get; set; }

@@ -11,6 +11,7 @@ import com.pulumi.core.annotations.Export;
 import com.pulumi.core.annotations.ResourceType;
 import com.pulumi.core.internal.Codegen;
 import java.lang.Boolean;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -23,6 +24,8 @@ import javax.annotation.Nullable;
  * For information about Nat Gateway Nat Ip and how to use it, see [What is Nat Ip](https://www.alibabacloud.com/help/en/nat-gateway/developer-reference/api-vpc-2016-04-28-createnatip-natgws).
  * 
  * &gt; **NOTE:** Available since v1.136.0.
+ * 
+ * &gt; **NOTE:** `ipv4Prefix` and `ipv4PrefixCount` require a reserved CIDR block on the vSwitch, which can be created with `alicloud.vpc.VswitchCidrReservation`. Destroying a resource created with a prefix releases the whole `/28` prefix block (16 NAT IP addresses).
  * 
  * ## Example Usage
  * 
@@ -134,6 +137,34 @@ public class NatIp extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.dryRun);
     }
     /**
+     * The IP prefix CIDR block to be created. The CIDR block must be located in the reserved CIDR block of the vSwitch to which the NAT gateway belongs, and the reserved CIDR block cannot be occupied. The CIDR block must also be contained in `natIpCidr`. The prefix mask must be `/28`. When `ipv4PrefixCount` is specified, the prefix is automatically allocated and returned by the API. This parameter is used during resource creation and, when present, is also sent during deletion as the prefix release selector. It cannot be modified.
+     * 
+     */
+    @Export(name="ipv4Prefix", refs={String.class}, tree="[0]")
+    private Output<String> ipv4Prefix;
+
+    /**
+     * @return The IP prefix CIDR block to be created. The CIDR block must be located in the reserved CIDR block of the vSwitch to which the NAT gateway belongs, and the reserved CIDR block cannot be occupied. The CIDR block must also be contained in `natIpCidr`. The prefix mask must be `/28`. When `ipv4PrefixCount` is specified, the prefix is automatically allocated and returned by the API. This parameter is used during resource creation and, when present, is also sent during deletion as the prefix release selector. It cannot be modified.
+     * 
+     */
+    public Output<String> ipv4Prefix() {
+        return this.ipv4Prefix;
+    }
+    /**
+     * The number of IP prefixes to be automatically allocated. The IP prefixes are randomly allocated from the unallocated reserved CIDR blocks of the vSwitch to which the NAT gateway belongs. Valid values: `1`. Although the API accepts `1` to `10`, each `alicloud.vpc.NatIp` resource owns one prefix and one NAT IP identity; values greater than `1` would leave additional NAT IP addresses unmanaged, so they are rejected during plan. Use one `alicloud.vpc.NatIp` per prefix when more than one prefix is required. This parameter is only used during resource creation and is not returned by the API.
+     * 
+     */
+    @Export(name="ipv4PrefixCount", refs={Integer.class}, tree="[0]")
+    private Output</* @Nullable */ Integer> ipv4PrefixCount;
+
+    /**
+     * @return The number of IP prefixes to be automatically allocated. The IP prefixes are randomly allocated from the unallocated reserved CIDR blocks of the vSwitch to which the NAT gateway belongs. Valid values: `1`. Although the API accepts `1` to `10`, each `alicloud.vpc.NatIp` resource owns one prefix and one NAT IP identity; values greater than `1` would leave additional NAT IP addresses unmanaged, so they are rejected during plan. Use one `alicloud.vpc.NatIp` per prefix when more than one prefix is required. This parameter is only used during resource creation and is not returned by the API.
+     * 
+     */
+    public Output<Optional<Integer>> ipv4PrefixCount() {
+        return Codegen.optional(this.ipv4PrefixCount);
+    }
+    /**
      * The ID of the Virtual Private Cloud (VPC) NAT gateway for which you want to create the NAT IP address.
      * 
      */
@@ -190,14 +221,14 @@ public class NatIp extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.natIpDescription);
     }
     /**
-     * Ihe ID of the Nat Ip.
+     * (String) Ihe ID of the Nat Ip.
      * 
      */
     @Export(name="natIpId", refs={String.class}, tree="[0]")
     private Output<String> natIpId;
 
     /**
-     * @return Ihe ID of the Nat Ip.
+     * @return (String) Ihe ID of the Nat Ip.
      * 
      */
     public Output<String> natIpId() {
@@ -218,14 +249,14 @@ public class NatIp extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.natIpName);
     }
     /**
-     * The status of the NAT IP address.
+     * (String) The status of the NAT IP address.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the NAT IP address.
+     * @return (String) The status of the NAT IP address.
      * 
      */
     public Output<String> status() {

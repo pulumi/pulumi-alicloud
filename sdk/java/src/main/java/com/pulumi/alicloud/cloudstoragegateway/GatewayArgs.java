@@ -34,14 +34,18 @@ public final class GatewayArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The specification of the gateway. Valid values: `Basic`, `Standard`, `Enhanced`, `Advanced`. **NOTE:** If `location` is set to `Cloud`, `gatewayClass` is required. Otherwise, `gatewayClass` will be ignored. If `paymentType` is set to `Subscription`, `gatewayClass` cannot be modified.
+     * The specification of the gateway. Valid values: `Basic`, `Standard`, `Enhanced`, `Advanced`.
+     * 
+     * &gt; **NOTE:** If `location` is set to `Cloud`, `gatewayClass` is required. Otherwise, `gatewayClass` will be ignored. If `paymentType` is set to `Subscription`, `gatewayClass` cannot be modified.
      * 
      */
     @Import(name="gatewayClass")
     private @Nullable Output<String> gatewayClass;
 
     /**
-     * @return The specification of the gateway. Valid values: `Basic`, `Standard`, `Enhanced`, `Advanced`. **NOTE:** If `location` is set to `Cloud`, `gatewayClass` is required. Otherwise, `gatewayClass` will be ignored. If `paymentType` is set to `Subscription`, `gatewayClass` cannot be modified.
+     * @return The specification of the gateway. Valid values: `Basic`, `Standard`, `Enhanced`, `Advanced`.
+     * 
+     * &gt; **NOTE:** If `location` is set to `Cloud`, `gatewayClass` is required. Otherwise, `gatewayClass` will be ignored. If `paymentType` is set to `Subscription`, `gatewayClass` cannot be modified.
      * 
      */
     public Optional<Output<String>> gatewayClass() {
@@ -79,14 +83,18 @@ public final class GatewayArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The Payment type of gateway. Valid values: `PayAsYouGo`, `Subscription`. **NOTE:** Since version 1.233.0, `paymentType` can be set to `Subscription`, but even after the gateway is created by Terraform, you still need to make purchases on the console.
+     * The Payment type of gateway. Valid values: `PayAsYouGo`, `Subscription`. Default Value: `PayAsYouGo`.
+     * 
+     * &gt; **NOTE:** Since version 1.233.0, `paymentType` can be set to `Subscription`, but even after the gateway is created by Terraform, you still need to make purchases on the console.
      * 
      */
     @Import(name="paymentType")
     private @Nullable Output<String> paymentType;
 
     /**
-     * @return The Payment type of gateway. Valid values: `PayAsYouGo`, `Subscription`. **NOTE:** Since version 1.233.0, `paymentType` can be set to `Subscription`, but even after the gateway is created by Terraform, you still need to make purchases on the console.
+     * @return The Payment type of gateway. Valid values: `PayAsYouGo`, `Subscription`. Default Value: `PayAsYouGo`.
+     * 
+     * &gt; **NOTE:** Since version 1.233.0, `paymentType` can be set to `Subscription`, but even after the gateway is created by Terraform, you still need to make purchases on the console.
      * 
      */
     public Optional<Output<String>> paymentType() {
@@ -94,14 +102,18 @@ public final class GatewayArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The public bandwidth of the gateway. Default value: `5`. Valid values: `5` to `200`. **NOTE:** `publicNetworkBandwidth` is only valid when `location` is `Cloud`. If `paymentType` is set to `Subscription`, `publicNetworkBandwidth` cannot be modified.
+     * The public bandwidth of the gateway. Default value: `5`. Valid values: `5` to `200`.
+     * 
+     * &gt; **NOTE:** `publicNetworkBandwidth` is only valid when `location` is `Cloud`. If `paymentType` is set to `Subscription`, `publicNetworkBandwidth` cannot be modified.
      * 
      */
     @Import(name="publicNetworkBandwidth")
     private @Nullable Output<Integer> publicNetworkBandwidth;
 
     /**
-     * @return The public bandwidth of the gateway. Default value: `5`. Valid values: `5` to `200`. **NOTE:** `publicNetworkBandwidth` is only valid when `location` is `Cloud`. If `paymentType` is set to `Subscription`, `publicNetworkBandwidth` cannot be modified.
+     * @return The public bandwidth of the gateway. Default value: `5`. Valid values: `5` to `200`.
+     * 
+     * &gt; **NOTE:** `publicNetworkBandwidth` is only valid when `location` is `Cloud`. If `paymentType` is set to `Subscription`, `publicNetworkBandwidth` cannot be modified.
      * 
      */
     public Optional<Output<Integer>> publicNetworkBandwidth() {
@@ -184,14 +196,18 @@ public final class GatewayArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the VSwitch. **NOTE:** If `location` is set to `Cloud`, `vswitchId` is required. Otherwise, `vswitchId` will be ignored.
+     * The ID of the VSwitch.
+     * 
+     * &gt; **NOTE:** If `location` is set to `Cloud`, `vswitchId` is required. Otherwise, `vswitchId` will be ignored.
      * 
      */
     @Import(name="vswitchId")
     private @Nullable Output<String> vswitchId;
 
     /**
-     * @return The ID of the VSwitch. **NOTE:** If `location` is set to `Cloud`, `vswitchId` is required. Otherwise, `vswitchId` will be ignored.
+     * @return The ID of the VSwitch.
+     * 
+     * &gt; **NOTE:** If `location` is set to `Cloud`, `vswitchId` is required. Otherwise, `vswitchId` will be ignored.
      * 
      */
     public Optional<Output<String>> vswitchId() {
@@ -255,7 +271,9 @@ public final class GatewayArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param gatewayClass The specification of the gateway. Valid values: `Basic`, `Standard`, `Enhanced`, `Advanced`. **NOTE:** If `location` is set to `Cloud`, `gatewayClass` is required. Otherwise, `gatewayClass` will be ignored. If `paymentType` is set to `Subscription`, `gatewayClass` cannot be modified.
+         * @param gatewayClass The specification of the gateway. Valid values: `Basic`, `Standard`, `Enhanced`, `Advanced`.
+         * 
+         * &gt; **NOTE:** If `location` is set to `Cloud`, `gatewayClass` is required. Otherwise, `gatewayClass` will be ignored. If `paymentType` is set to `Subscription`, `gatewayClass` cannot be modified.
          * 
          * @return builder
          * 
@@ -266,7 +284,9 @@ public final class GatewayArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param gatewayClass The specification of the gateway. Valid values: `Basic`, `Standard`, `Enhanced`, `Advanced`. **NOTE:** If `location` is set to `Cloud`, `gatewayClass` is required. Otherwise, `gatewayClass` will be ignored. If `paymentType` is set to `Subscription`, `gatewayClass` cannot be modified.
+         * @param gatewayClass The specification of the gateway. Valid values: `Basic`, `Standard`, `Enhanced`, `Advanced`.
+         * 
+         * &gt; **NOTE:** If `location` is set to `Cloud`, `gatewayClass` is required. Otherwise, `gatewayClass` will be ignored. If `paymentType` is set to `Subscription`, `gatewayClass` cannot be modified.
          * 
          * @return builder
          * 
@@ -318,7 +338,9 @@ public final class GatewayArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param paymentType The Payment type of gateway. Valid values: `PayAsYouGo`, `Subscription`. **NOTE:** Since version 1.233.0, `paymentType` can be set to `Subscription`, but even after the gateway is created by Terraform, you still need to make purchases on the console.
+         * @param paymentType The Payment type of gateway. Valid values: `PayAsYouGo`, `Subscription`. Default Value: `PayAsYouGo`.
+         * 
+         * &gt; **NOTE:** Since version 1.233.0, `paymentType` can be set to `Subscription`, but even after the gateway is created by Terraform, you still need to make purchases on the console.
          * 
          * @return builder
          * 
@@ -329,7 +351,9 @@ public final class GatewayArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param paymentType The Payment type of gateway. Valid values: `PayAsYouGo`, `Subscription`. **NOTE:** Since version 1.233.0, `paymentType` can be set to `Subscription`, but even after the gateway is created by Terraform, you still need to make purchases on the console.
+         * @param paymentType The Payment type of gateway. Valid values: `PayAsYouGo`, `Subscription`. Default Value: `PayAsYouGo`.
+         * 
+         * &gt; **NOTE:** Since version 1.233.0, `paymentType` can be set to `Subscription`, but even after the gateway is created by Terraform, you still need to make purchases on the console.
          * 
          * @return builder
          * 
@@ -339,7 +363,9 @@ public final class GatewayArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param publicNetworkBandwidth The public bandwidth of the gateway. Default value: `5`. Valid values: `5` to `200`. **NOTE:** `publicNetworkBandwidth` is only valid when `location` is `Cloud`. If `paymentType` is set to `Subscription`, `publicNetworkBandwidth` cannot be modified.
+         * @param publicNetworkBandwidth The public bandwidth of the gateway. Default value: `5`. Valid values: `5` to `200`.
+         * 
+         * &gt; **NOTE:** `publicNetworkBandwidth` is only valid when `location` is `Cloud`. If `paymentType` is set to `Subscription`, `publicNetworkBandwidth` cannot be modified.
          * 
          * @return builder
          * 
@@ -350,7 +376,9 @@ public final class GatewayArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param publicNetworkBandwidth The public bandwidth of the gateway. Default value: `5`. Valid values: `5` to `200`. **NOTE:** `publicNetworkBandwidth` is only valid when `location` is `Cloud`. If `paymentType` is set to `Subscription`, `publicNetworkBandwidth` cannot be modified.
+         * @param publicNetworkBandwidth The public bandwidth of the gateway. Default value: `5`. Valid values: `5` to `200`.
+         * 
+         * &gt; **NOTE:** `publicNetworkBandwidth` is only valid when `location` is `Cloud`. If `paymentType` is set to `Subscription`, `publicNetworkBandwidth` cannot be modified.
          * 
          * @return builder
          * 
@@ -465,7 +493,9 @@ public final class GatewayArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param vswitchId The ID of the VSwitch. **NOTE:** If `location` is set to `Cloud`, `vswitchId` is required. Otherwise, `vswitchId` will be ignored.
+         * @param vswitchId The ID of the VSwitch.
+         * 
+         * &gt; **NOTE:** If `location` is set to `Cloud`, `vswitchId` is required. Otherwise, `vswitchId` will be ignored.
          * 
          * @return builder
          * 
@@ -476,7 +506,9 @@ public final class GatewayArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param vswitchId The ID of the VSwitch. **NOTE:** If `location` is set to `Cloud`, `vswitchId` is required. Otherwise, `vswitchId` will be ignored.
+         * @param vswitchId The ID of the VSwitch.
+         * 
+         * &gt; **NOTE:** If `location` is set to `Cloud`, `vswitchId` is required. Otherwise, `vswitchId` will be ignored.
          * 
          * @return builder
          * 

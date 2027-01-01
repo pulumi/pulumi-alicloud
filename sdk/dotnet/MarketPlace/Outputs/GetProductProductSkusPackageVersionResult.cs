@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.MarketPlace.Outputs
     public sealed class GetProductProductSkusPackageVersionResult
     {
         /// <summary>
-        /// The package name of this product sku package.
+        /// (String) The package name of this product sku package.
         /// </summary>
         public readonly string PackageName;
         /// <summary>
-        /// The package version of this product sku package. Currently, the API products can return package_version, but others can not for ensure.
+        /// (String) The package version of this product sku package. Currently, the API products can return `PackageVersion`, but others can not for ensure.
         /// </summary>
         public readonly string PackageVersion;
 

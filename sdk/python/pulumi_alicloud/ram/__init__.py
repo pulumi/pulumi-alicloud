@@ -8,13 +8,16 @@ import typing
 # Export this package's modules as members:
 from .access_key import *
 from .access_key_policy import *
+from .account_access_key_policy import *
 from .account_alias import *
 from .account_password_policy import *
 from .alias import *
 from .get_access_key_policy import *
+from .get_account_access_key_policy import *
 from .get_account_alias import *
 from .get_account_aliases import *
 from .get_groups import *
+from .get_mfa_devices import *
 from .get_policies import *
 from .get_policy_document import *
 from .get_role_policy_attachments import *
@@ -26,6 +29,7 @@ from .group import *
 from .group_membership import *
 from .group_policy_attachment import *
 from .login_profile import *
+from .mfa_device import *
 from .password_policy import *
 from .policy import *
 from .role import *

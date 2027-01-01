@@ -38,14 +38,18 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
     public static final NodePoolArgs Empty = new NodePoolArgs();
 
     /**
-     * Whether to enable auto mode. When enabled, the system will automatically manage the node pool with optimized default configurations. **Note:** When `autoMode` is enabled, many parameters will be automatically set to default values and cannot be modified. See `auto_mode.enable` below for details. See `autoMode` below.
+     * Whether to enable auto mode. When enabled, the system will automatically manage the node pool with optimized default configurations.
+     * 
+     * &gt; **NOTE:** When `autoMode` is enabled, many parameters will be automatically set to default values and cannot be modified. See `auto_mode.enable` below for details. See `autoMode` below.
      * 
      */
     @Import(name="autoMode")
     private @Nullable Output<NodePoolAutoModeArgs> autoMode;
 
     /**
-     * @return Whether to enable auto mode. When enabled, the system will automatically manage the node pool with optimized default configurations. **Note:** When `autoMode` is enabled, many parameters will be automatically set to default values and cannot be modified. See `auto_mode.enable` below for details. See `autoMode` below.
+     * @return Whether to enable auto mode. When enabled, the system will automatically manage the node pool with optimized default configurations.
+     * 
+     * &gt; **NOTE:** When `autoMode` is enabled, many parameters will be automatically set to default values and cannot be modified. See `auto_mode.enable` below for details. See `autoMode` below.
      * 
      */
     public Optional<Output<NodePoolAutoModeArgs>> autoMode() {
@@ -68,14 +72,14 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The automatic renewal period of nodes in the node pool takes effect only when you select Prepaid and Automatic Renewal, and is a required value. When `PeriodUnit = Month`, the value range is {1, 2, 3, 6, 12}. Default value: 1.
+     * The automatic renewal period of nodes in the node pool takes effect only when you select Prepaid and Automatic Renewal, and is a required value. When `PeriodUnit = Month`, the value range is {1, 2, 3, 6, 12}. Default value: `1`.
      * 
      */
     @Import(name="autoRenewPeriod")
     private @Nullable Output<Integer> autoRenewPeriod;
 
     /**
-     * @return The automatic renewal period of nodes in the node pool takes effect only when you select Prepaid and Automatic Renewal, and is a required value. When `PeriodUnit = Month`, the value range is {1, 2, 3, 6, 12}. Default value: 1.
+     * @return The automatic renewal period of nodes in the node pool takes effect only when you select Prepaid and Automatic Renewal, and is a required value. When `PeriodUnit = Month`, the value range is {1, 2, 3, 6, 12}. Default value: `1`.
      * 
      */
     public Optional<Output<Integer>> autoRenewPeriod() {
@@ -198,14 +202,14 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Number of expected nodes in the node pool.
+     * Number of expected nodes in the node pool. This parameter conflicts with `instances`, `nodeCount`.
      * 
      */
     @Import(name="desiredSize")
     private @Nullable Output<String> desiredSize;
 
     /**
-     * @return Number of expected nodes in the node pool.
+     * @return Number of expected nodes in the node pool. This parameter conflicts with `instances`, `nodeCount`.
      * 
      */
     public Optional<Output<String>> desiredSize() {
@@ -330,14 +334,14 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Whether to install cloud monitoring on the ECS node. After installation, you can view the monitoring information of the created ECS instance in the cloud monitoring console and recommend enable it. Default value: `false`. Valid values:
+     * Whether to install cloud monitoring on the ECS node. After installation, you can view the monitoring information of the created ECS instance in the cloud monitoring console and recommend enable it. Default value: `true`. Valid values:
      * 
      */
     @Import(name="installCloudMonitor")
     private @Nullable Output<Boolean> installCloudMonitor;
 
     /**
-     * @return Whether to install cloud monitoring on the ECS node. After installation, you can view the monitoring information of the created ECS instance in the cloud monitoring console and recommend enable it. Default value: `false`. Valid values:
+     * @return Whether to install cloud monitoring on the ECS node. After installation, you can view the monitoring information of the created ECS instance in the cloud monitoring console and recommend enable it. Default value: `true`. Valid values:
      * 
      */
     public Optional<Output<Boolean>> installCloudMonitor() {
@@ -347,12 +351,16 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
     /**
      * Node payment type. Valid values: `PostPaid`, `PrePaid`, default is `PostPaid`. If value is `PrePaid`, the arguments `period`, `periodUnit`, `autoRenew` and `autoRenewPeriod` are required.
      * 
+     * &gt; **NOTE:** Deleting a node pool, scaling in a node pool, or removing nodes in a node pool does not automatically release the subscription (`PrePaid`) nodes. To release the subscription nodes, first convert them to pay-as-you-go nodes by following the instructions in [Switch from subscription to pay-as-you-go](https://help.aliyun.com/en/ecs/change-the-billing-method-of-an-instance-from-subscription-to-pay-as-you-go-1), and then release the instances in the ECS console.
+     * 
      */
     @Import(name="instanceChargeType")
     private @Nullable Output<String> instanceChargeType;
 
     /**
      * @return Node payment type. Valid values: `PostPaid`, `PrePaid`, default is `PostPaid`. If value is `PrePaid`, the arguments `period`, `periodUnit`, `autoRenew` and `autoRenewPeriod` are required.
+     * 
+     * &gt; **NOTE:** Deleting a node pool, scaling in a node pool, or removing nodes in a node pool does not automatically release the subscription (`PrePaid`) nodes. To release the subscription nodes, first convert them to pay-as-you-go nodes by following the instructions in [Switch from subscription to pay-as-you-go](https://help.aliyun.com/en/ecs/change-the-billing-method-of-an-instance-from-subscription-to-pay-as-you-go-1), and then release the instances in the ECS console.
      * 
      */
     public Optional<Output<String>> instanceChargeType() {
@@ -405,14 +413,14 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The instance list. Add existing nodes under the same cluster VPC to the node pool.
+     * The instance list. Add existing nodes under the same cluster VPC to the node pool. This parameter conflicts with `nodeCount`, `scalingConfig`, `desiredSize`.
      * 
      */
     @Import(name="instances")
     private @Nullable Output<List<String>> instances;
 
     /**
-     * @return The instance list. Add existing nodes under the same cluster VPC to the node pool.
+     * @return The instance list. Add existing nodes under the same cluster VPC to the node pool. This parameter conflicts with `nodeCount`, `scalingConfig`, `desiredSize`.
      * 
      */
     public Optional<Output<List<String>>> instances() {
@@ -452,12 +460,16 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
     /**
      * Add an existing instance to the node pool, whether to keep the original instance name. It is recommended to set to `true`.
      * 
+     * The following arguments will be discarded. Please use new fields as soon as possible:
+     * 
      */
     @Import(name="keepInstanceName")
     private @Nullable Output<Boolean> keepInstanceName;
 
     /**
      * @return Add an existing instance to the node pool, whether to keep the original instance name. It is recommended to set to `true`.
+     * 
+     * The following arguments will be discarded. Please use new fields as soon as possible:
      * 
      */
     public Optional<Output<Boolean>> keepInstanceName() {
@@ -570,14 +582,14 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The scaling policy for ECS instances in a multi-zone scaling group. Valid value: `PRIORITY`, `COST_OPTIMIZED` and `BALANCE`. `PRIORITY`: scales the capacity according to the virtual switches you define (VSwitchIds.N). When an ECS instance cannot be created in the zone where the higher-priority vSwitch is located, the next-priority vSwitch is automatically used to create an ECS instance. `COST_OPTIMIZED`: try to create by vCPU unit price from low to high. When the scaling configuration is configured with multiple instances of preemptible billing, preemptible instances are created first. You can continue to use the `CompensateWithOnDemand` parameter to specify whether to automatically try to create a preemptible instance by paying for it. It takes effect only when the scaling configuration has multi-instance specifications or preemptible instances. `BALANCE`: distributes ECS instances evenly among the multi-zone specified by the scaling group. If the zones become unbalanced due to insufficient inventory, you can use the API RebalanceInstances to balance resources.
+     * The scaling policy for ECS instances in a multi-zone scaling group. Valid value: `PRIORITY`, `COST_OPTIMIZED` and `BALANCE`. `PRIORITY`: scales the capacity according to the virtual switches you define (VSwitchIds.N). When an ECS instance cannot be created in the zone where the higher-priority vSwitch is located, the next-priority vSwitch is automatically used to create an ECS instance. `COST_OPTIMIZED`: try to create by vCPU unit price from low to high. When the scaling configuration is configured with multiple instances of preemptible billing, preemptible instances are created first. You can continue to use the `CompensateWithOnDemand` parameter to specify whether to automatically try to create a preemptible instance by paying for it. It takes effect only when the scaling configuration has multi-instance specifications or preemptible instances. `BALANCE`: distributes ECS instances evenly among the multi-zone specified by the scaling group. If the zones become unbalanced due to insufficient inventory, you can use the API RebalanceInstances to balance resources. Valid values: `PRIORITY`, `COST_OPTIMIZED`, `BALANCE`.
      * 
      */
     @Import(name="multiAzPolicy")
     private @Nullable Output<String> multiAzPolicy;
 
     /**
-     * @return The scaling policy for ECS instances in a multi-zone scaling group. Valid value: `PRIORITY`, `COST_OPTIMIZED` and `BALANCE`. `PRIORITY`: scales the capacity according to the virtual switches you define (VSwitchIds.N). When an ECS instance cannot be created in the zone where the higher-priority vSwitch is located, the next-priority vSwitch is automatically used to create an ECS instance. `COST_OPTIMIZED`: try to create by vCPU unit price from low to high. When the scaling configuration is configured with multiple instances of preemptible billing, preemptible instances are created first. You can continue to use the `CompensateWithOnDemand` parameter to specify whether to automatically try to create a preemptible instance by paying for it. It takes effect only when the scaling configuration has multi-instance specifications or preemptible instances. `BALANCE`: distributes ECS instances evenly among the multi-zone specified by the scaling group. If the zones become unbalanced due to insufficient inventory, you can use the API RebalanceInstances to balance resources.
+     * @return The scaling policy for ECS instances in a multi-zone scaling group. Valid value: `PRIORITY`, `COST_OPTIMIZED` and `BALANCE`. `PRIORITY`: scales the capacity according to the virtual switches you define (VSwitchIds.N). When an ECS instance cannot be created in the zone where the higher-priority vSwitch is located, the next-priority vSwitch is automatically used to create an ECS instance. `COST_OPTIMIZED`: try to create by vCPU unit price from low to high. When the scaling configuration is configured with multiple instances of preemptible billing, preemptible instances are created first. You can continue to use the `CompensateWithOnDemand` parameter to specify whether to automatically try to create a preemptible instance by paying for it. It takes effect only when the scaling configuration has multi-instance specifications or preemptible instances. `BALANCE`: distributes ECS instances evenly among the multi-zone specified by the scaling group. If the zones become unbalanced due to insufficient inventory, you can use the API RebalanceInstances to balance resources. Valid values: `PRIORITY`, `COST_OPTIMIZED`, `BALANCE`.
      * 
      */
     public Optional<Output<String>> multiAzPolicy() {
@@ -585,7 +597,7 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * . Field &#39;name&#39; has been deprecated from provider version 1.219.0. New field &#39;node_pool_name&#39; instead.
+     * . Field `name` has been deprecated from provider version 1.219.0. New field `nodePoolName` instead.
      * 
      * @deprecated Field &#39;name&#39; has been deprecated since provider version 1.219.0. New field &#39;node_pool_name&#39; instead.
      * 
@@ -595,7 +607,7 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> name;
 
     /**
-     * @return . Field &#39;name&#39; has been deprecated from provider version 1.219.0. New field &#39;node_pool_name&#39; instead.
+     * @return . Field `name` has been deprecated from provider version 1.219.0. New field `nodePoolName` instead.
      * 
      * @deprecated Field &#39;name&#39; has been deprecated since provider version 1.219.0. New field &#39;node_pool_name&#39; instead.
      * 
@@ -606,7 +618,7 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The worker node number of the node pool. From version 1.111.0, `nodeCount` is not required.
+     * The worker node number of the node pool. From version 1.111.0, `nodeCount` is not required. This parameter conflicts with `instances`, `desiredSize`.
      * 
      * @deprecated Field &#39;node_count&#39; has been deprecated from provider version 1.158.0. New field &#39;desired_size&#39; instead.
      * 
@@ -616,7 +628,7 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<Integer> nodeCount;
 
     /**
-     * @return The worker node number of the node pool. From version 1.111.0, `nodeCount` is not required.
+     * @return The worker node number of the node pool. From version 1.111.0, `nodeCount` is not required. This parameter conflicts with `instances`, `desiredSize`.
      * 
      * @deprecated Field &#39;node_count&#39; has been deprecated from provider version 1.158.0. New field &#39;desired_size&#39; instead.
      * 
@@ -630,7 +642,7 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
      * Each node name consists of a prefix, its private network IP, and a suffix, separated by commas. The input format is `customized,,ip,`.
      * - The prefix and suffix can be composed of one or more parts separated by &#39;.&#39;, each part can use lowercase letters, numbers and &#39;-&#39;, and the beginning and end of the node name must be lowercase letters and numbers.
      * - The node IP address is the complete private IP address of the node.
-     * - For example, if the string `customized,aliyun,ip,com` is passed in (where &#39;customized&#39; and &#39;ip&#39; are fixed strings, &#39;aliyun&#39; is the prefix, and &#39;com&#39; is the suffix), the name of the node is `aliyun192.168.xxx.xxxcom`.
+     * - For example, if the string `customized,aliyun,ip,com` is passed in (where `customized` and `ip` are fixed strings, `aliyun` is the prefix, and `com` is the suffix), the name of the node is `aliyun192.168.xxx.xxxcom`.
      * 
      */
     @Import(name="nodeNameMode")
@@ -640,7 +652,7 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
      * @return Each node name consists of a prefix, its private network IP, and a suffix, separated by commas. The input format is `customized,,ip,`.
      * - The prefix and suffix can be composed of one or more parts separated by &#39;.&#39;, each part can use lowercase letters, numbers and &#39;-&#39;, and the beginning and end of the node name must be lowercase letters and numbers.
      * - The node IP address is the complete private IP address of the node.
-     * - For example, if the string `customized,aliyun,ip,com` is passed in (where &#39;customized&#39; and &#39;ip&#39; are fixed strings, &#39;aliyun&#39; is the prefix, and &#39;com&#39; is the suffix), the name of the node is `aliyun192.168.xxx.xxxcom`.
+     * - For example, if the string `customized,aliyun,ip,com` is passed in (where `customized` and `ip` are fixed strings, `aliyun` is the prefix, and `com` is the suffix), the name of the node is `aliyun192.168.xxx.xxxcom`.
      * 
      */
     public Optional<Output<String>> nodeNameMode() {
@@ -663,14 +675,14 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The minimum number of pay-as-you-go instances that must be kept in the scaling group. Valid values: 0 to 1000. If the number of pay-as-you-go instances is less than the value of this parameter, Auto Scaling preferably creates pay-as-you-go instances.
+     * The minimum number of pay-as-you-go instances that must be kept in the scaling group. Valid values: `0` to `1000`. If the number of pay-as-you-go instances is less than the value of this parameter, Auto Scaling preferably creates pay-as-you-go instances.
      * 
      */
     @Import(name="onDemandBaseCapacity")
     private @Nullable Output<String> onDemandBaseCapacity;
 
     /**
-     * @return The minimum number of pay-as-you-go instances that must be kept in the scaling group. Valid values: 0 to 1000. If the number of pay-as-you-go instances is less than the value of this parameter, Auto Scaling preferably creates pay-as-you-go instances.
+     * @return The minimum number of pay-as-you-go instances that must be kept in the scaling group. Valid values: `0` to `1000`. If the number of pay-as-you-go instances is less than the value of this parameter, Auto Scaling preferably creates pay-as-you-go instances.
      * 
      */
     public Optional<Output<String>> onDemandBaseCapacity() {
@@ -678,14 +690,14 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The percentage of pay-as-you-go instances among the extra instances that exceed the number specified by `onDemandBaseCapacity`. Valid values: 0 to 100.
+     * The percentage of pay-as-you-go instances among the extra instances that exceed the number specified by `onDemandBaseCapacity`. Valid values: `0` to `100`.
      * 
      */
     @Import(name="onDemandPercentageAboveBaseCapacity")
     private @Nullable Output<String> onDemandPercentageAboveBaseCapacity;
 
     /**
-     * @return The percentage of pay-as-you-go instances among the extra instances that exceed the number specified by `onDemandBaseCapacity`. Valid values: 0 to 100.
+     * @return The percentage of pay-as-you-go instances among the extra instances that exceed the number specified by `onDemandBaseCapacity`. Valid values: `0` to `100`.
      * 
      */
     public Optional<Output<String>> onDemandPercentageAboveBaseCapacity() {
@@ -693,14 +705,14 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The password of ssh login. You have to specify one of `password` and `keyName` fields. The password rule is 8 to 30 characters and contains at least three items (upper and lower case letters, numbers, and special symbols).
+     * The password of ssh login. You have to specify one of `password` and `keyName` fields. The password rule is 8 to 30 characters and contains at least three items (upper and lower case letters, numbers, and special symbols). This parameter conflicts with `keyName`, `kmsEncryptedPassword`.
      * 
      */
     @Import(name="password")
     private @Nullable Output<String> password;
 
     /**
-     * @return The password of ssh login. You have to specify one of `password` and `keyName` fields. The password rule is 8 to 30 characters and contains at least three items (upper and lower case letters, numbers, and special symbols).
+     * @return The password of ssh login. You have to specify one of `password` and `keyName` fields. The password rule is 8 to 30 characters and contains at least three items (upper and lower case letters, numbers, and special symbols). This parameter conflicts with `keyName`, `kmsEncryptedPassword`.
      * 
      */
     public Optional<Output<String>> password() {
@@ -723,14 +735,14 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Node payment period unit, valid value: `Month`. Default is `Month`.
+     * Node payment period unit, valid value: `Month`. Default is `Month`. Valid values: `Month`.
      * 
      */
     @Import(name="periodUnit")
     private @Nullable Output<String> periodUnit;
 
     /**
-     * @return Node payment period unit, valid value: `Month`. Default is `Month`.
+     * @return Node payment period unit, valid value: `Month`. Default is `Month`. Valid values: `Month`.
      * 
      */
     public Optional<Output<String>> periodUnit() {
@@ -738,7 +750,7 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Operating system release, using `imageType` instead.
+     * Operating system release, using `imageType` instead. Valid values: `CentOS`, `AliyunLinux`, `Windows`, `WindowsCore`.
      * 
      * @deprecated Field &#39;platform&#39; has been deprecated from provider version 1.145.0. Operating system release, using `imageType` instead.
      * 
@@ -748,7 +760,7 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> platform;
 
     /**
-     * @return Operating system release, using `imageType` instead.
+     * @return Operating system release, using `imageType` instead. Valid values: `CentOS`, `AliyunLinux`, `Windows`, `WindowsCore`.
      * 
      * @deprecated Field &#39;platform&#39; has been deprecated from provider version 1.145.0. Operating system release, using `imageType` instead.
      * 
@@ -791,7 +803,7 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
     /**
      * The name of the Worker RAM role.
      * * If it is empty, the default Worker RAM role created in the cluster will be used.
-     * * If the specified RAM role is not empty, the specified RAM role must be a **Common Service role**, and its **trusted service** configuration must be **cloud server**. For more information, see [Create a common service role](https://help.aliyun.com/document_detail/116800.html). If the specified RAM role is not the default Worker RAM role created in the cluster, the role name cannot start with &#39;KubernetesMasterRole-&#39;or &#39;KubernetesWorkerRole.
+     * * If the specified RAM role is not empty, the specified RAM role must be a **Common Service role**, and its **trusted service** configuration must be **cloud server**. For more information, see [Create a common service role](https://help.aliyun.com/document_detail/116800.html). If the specified RAM role is not the default Worker RAM role created in the cluster, the role name cannot start with `KubernetesMasterRole-` or `KubernetesWorkerRole-`.
      * 
      * &gt; **NOTE:**  This parameter is only supported for ACK-managed clusters of 1.22 or later versions.
      * 
@@ -802,7 +814,7 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
     /**
      * @return The name of the Worker RAM role.
      * * If it is empty, the default Worker RAM role created in the cluster will be used.
-     * * If the specified RAM role is not empty, the specified RAM role must be a **Common Service role**, and its **trusted service** configuration must be **cloud server**. For more information, see [Create a common service role](https://help.aliyun.com/document_detail/116800.html). If the specified RAM role is not the default Worker RAM role created in the cluster, the role name cannot start with &#39;KubernetesMasterRole-&#39;or &#39;KubernetesWorkerRole.
+     * * If the specified RAM role is not empty, the specified RAM role must be a **Common Service role**, and its **trusted service** configuration must be **cloud server**. For more information, see [Create a common service role](https://help.aliyun.com/document_detail/116800.html). If the specified RAM role is not the default Worker RAM role created in the cluster, the role name cannot start with `KubernetesMasterRole-` or `KubernetesWorkerRole-`.
      * 
      * &gt; **NOTE:**  This parameter is only supported for ACK-managed clusters of 1.22 or later versions.
      * 
@@ -842,7 +854,7 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The resource pool and resource pool strategy used when launching instances. See `resourcePoolOptions` below.
+     * The resource pool and resource pool strategy used when launching instances. See `resourcePoolOptions` below. It conflicts with `privatePoolOptions`.
      * 
      * &gt; **NOTE:** `resourcePoolOptions` only takes effect when creating PostPaid (pay-as-you-go) instances, and it cannot be set together with `private_pool_options.private_pool_options_match_criteria` and `private_pool_options.private_pool_options_id`.
      * 
@@ -851,7 +863,7 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<NodePoolResourcePoolOptionsArgs> resourcePoolOptions;
 
     /**
-     * @return The resource pool and resource pool strategy used when launching instances. See `resourcePoolOptions` below.
+     * @return The resource pool and resource pool strategy used when launching instances. See `resourcePoolOptions` below. It conflicts with `privatePoolOptions`.
      * 
      * &gt; **NOTE:** `resourcePoolOptions` only takes effect when creating PostPaid (pay-as-you-go) instances, and it cannot be set together with `private_pool_options.private_pool_options_match_criteria` and `private_pool_options.private_pool_options_id`.
      * 
@@ -910,14 +922,14 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Automatic scaling configuration. See `scalingConfig` below.
+     * Automatic scaling configuration. See `scalingConfig` below. This parameter conflicts with `instances`, `nodeCount`.
      * 
      */
     @Import(name="scalingConfig")
     private @Nullable Output<NodePoolScalingConfigArgs> scalingConfig;
 
     /**
-     * @return Automatic scaling configuration. See `scalingConfig` below.
+     * @return Automatic scaling configuration. See `scalingConfig` below. This parameter conflicts with `instances`, `nodeCount`.
      * 
      */
     public Optional<Output<NodePoolScalingConfigArgs>> scalingConfig() {
@@ -1010,14 +1022,14 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The number of instance types that are available. Auto Scaling creates preemptible instances of multiple instance types that are available at the lowest cost. Valid values: 1 to 10.
+     * The number of instance types that are available. Auto Scaling creates preemptible instances of multiple instance types that are available at the lowest cost. Valid values: `1` to `10`.
      * 
      */
     @Import(name="spotInstancePools")
     private @Nullable Output<Integer> spotInstancePools;
 
     /**
-     * @return The number of instance types that are available. Auto Scaling creates preemptible instances of multiple instance types that are available at the lowest cost. Valid values: 1 to 10.
+     * @return The number of instance types that are available. Auto Scaling creates preemptible instances of multiple instance types that are available at the lowest cost. Valid values: `1` to `10`.
      * 
      */
     public Optional<Output<Integer>> spotInstancePools() {
@@ -1121,14 +1133,14 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The encryption algorithm used by the system disk. Value range: aes-256.
+     * The encryption algorithm used by the system disk. Value range: aes-256. Valid values: `aes-256`.
      * 
      */
     @Import(name="systemDiskEncryptAlgorithm")
     private @Nullable Output<String> systemDiskEncryptAlgorithm;
 
     /**
-     * @return The encryption algorithm used by the system disk. Value range: aes-256.
+     * @return The encryption algorithm used by the system disk. Value range: aes-256. Valid values: `aes-256`.
      * 
      */
     public Optional<Output<String>> systemDiskEncryptAlgorithm() {
@@ -1189,14 +1201,14 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The predefined IOPS of a system disk. Valid values: 0 to min{50,000, 1,000 × Capacity - Baseline IOPS}. Baseline IOPS = min{1,800 + 50 × Capacity, 50,000}. This parameter is supported only when `systemDiskCategory` is set to `cloudAuto`.
+     * The predefined IOPS of a system disk. Valid values: `0` to min{50,000, 1,000 × Capacity - Baseline IOPS}. Baseline IOPS = min{1,800 + 50 × Capacity, 50,000}. This parameter is supported only when `systemDiskCategory` is set to `cloudAuto`.
      * 
      */
     @Import(name="systemDiskProvisionedIops")
     private @Nullable Output<Integer> systemDiskProvisionedIops;
 
     /**
-     * @return The predefined IOPS of a system disk. Valid values: 0 to min{50,000, 1,000 × Capacity - Baseline IOPS}. Baseline IOPS = min{1,800 + 50 × Capacity, 50,000}. This parameter is supported only when `systemDiskCategory` is set to `cloudAuto`.
+     * @return The predefined IOPS of a system disk. Valid values: `0` to min{50,000, 1,000 × Capacity - Baseline IOPS}. Baseline IOPS = min{1,800 + 50 × Capacity, 50,000}. This parameter is supported only when `systemDiskCategory` is set to `cloudAuto`.
      * 
      */
     public Optional<Output<Integer>> systemDiskProvisionedIops() {
@@ -1204,7 +1216,7 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The size of the system disk. Unit: GiB. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: 40 or the size of the image, whichever is larger.
+     * The size of the system disk. Unit: GiB. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: `40` or the size of the image, whichever is larger.
      * - Basic disk: 20 to 500.
      * - ESSD (cloud_essd): The valid values vary based on the performance level of the ESSD. PL0 ESSD: 1 to 2048. PL1 ESSD: 20 to 2048. PL2 ESSD: 461 to 2048. PL3 ESSD: 1261 to 2048.
      * - ESSD AutoPL disk (cloud_auto): 1 to 2048.
@@ -1215,7 +1227,7 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<Integer> systemDiskSize;
 
     /**
-     * @return The size of the system disk. Unit: GiB. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: 40 or the size of the image, whichever is larger.
+     * @return The size of the system disk. Unit: GiB. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: `40` or the size of the image, whichever is larger.
      * - Basic disk: 20 to 500.
      * - ESSD (cloud_essd): The valid values vary based on the performance level of the ESSD. PL0 ESSD: 1 to 2048. PL1 ESSD: 20 to 2048. PL2 ESSD: 461 to 2048. PL3 ESSD: 1261 to 2048.
      * - ESSD AutoPL disk (cloud_auto): 1 to 2048.
@@ -1288,8 +1300,6 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * Node pool type, value range:
-     * -&#39;ess&#39;: common node pool (including hosting function and auto scaling function).
-     * -&#39;lingjun&#39;: Lingjun node pool.
      * 
      */
     @Import(name="type")
@@ -1297,8 +1307,6 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return Node pool type, value range:
-     * -&#39;ess&#39;: common node pool (including hosting function and auto scaling function).
-     * -&#39;lingjun&#39;: Lingjun node pool.
      * 
      */
     public Optional<Output<String>> type() {
@@ -1359,14 +1367,14 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Node custom data, base64-encoded.
+     * The custom data of the node, which is a script in cloud-init format and runs after the node joins the cluster. The value can be the script itself or its Base64-encoded form, and the provider encodes the value automatically when it is not valid Base64. The size is subject to the UserData length limit of the node pool. For example, `IyEvYmluL2Jhc2gKCmVjaG8gInRoaXMgaXMgYW4gZXhhbXBsZSI=` is a Base64-encoded shell script.
      * 
      */
     @Import(name="userData")
     private @Nullable Output<String> userData;
 
     /**
-     * @return Node custom data, base64-encoded.
+     * @return The custom data of the node, which is a script in cloud-init format and runs after the node joins the cluster. The value can be the script itself or its Base64-encoded form, and the provider encodes the value automatically when it is not valid Base64. The size is subject to the UserData length limit of the node pool. For example, `IyEvYmluL2Jhc2gKCmVjaG8gInRoaXMgaXMgYW4gZXhhbXBsZSI=` is a Base64-encoded shell script.
      * 
      */
     public Optional<Output<String>> userData() {
@@ -1493,7 +1501,9 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param autoMode Whether to enable auto mode. When enabled, the system will automatically manage the node pool with optimized default configurations. **Note:** When `autoMode` is enabled, many parameters will be automatically set to default values and cannot be modified. See `auto_mode.enable` below for details. See `autoMode` below.
+         * @param autoMode Whether to enable auto mode. When enabled, the system will automatically manage the node pool with optimized default configurations.
+         * 
+         * &gt; **NOTE:** When `autoMode` is enabled, many parameters will be automatically set to default values and cannot be modified. See `auto_mode.enable` below for details. See `autoMode` below.
          * 
          * @return builder
          * 
@@ -1504,7 +1514,9 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param autoMode Whether to enable auto mode. When enabled, the system will automatically manage the node pool with optimized default configurations. **Note:** When `autoMode` is enabled, many parameters will be automatically set to default values and cannot be modified. See `auto_mode.enable` below for details. See `autoMode` below.
+         * @param autoMode Whether to enable auto mode. When enabled, the system will automatically manage the node pool with optimized default configurations.
+         * 
+         * &gt; **NOTE:** When `autoMode` is enabled, many parameters will be automatically set to default values and cannot be modified. See `auto_mode.enable` below for details. See `autoMode` below.
          * 
          * @return builder
          * 
@@ -1535,7 +1547,7 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param autoRenewPeriod The automatic renewal period of nodes in the node pool takes effect only when you select Prepaid and Automatic Renewal, and is a required value. When `PeriodUnit = Month`, the value range is {1, 2, 3, 6, 12}. Default value: 1.
+         * @param autoRenewPeriod The automatic renewal period of nodes in the node pool takes effect only when you select Prepaid and Automatic Renewal, and is a required value. When `PeriodUnit = Month`, the value range is {1, 2, 3, 6, 12}. Default value: `1`.
          * 
          * @return builder
          * 
@@ -1546,7 +1558,7 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param autoRenewPeriod The automatic renewal period of nodes in the node pool takes effect only when you select Prepaid and Automatic Renewal, and is a required value. When `PeriodUnit = Month`, the value range is {1, 2, 3, 6, 12}. Default value: 1.
+         * @param autoRenewPeriod The automatic renewal period of nodes in the node pool takes effect only when you select Prepaid and Automatic Renewal, and is a required value. When `PeriodUnit = Month`, the value range is {1, 2, 3, 6, 12}. Default value: `1`.
          * 
          * @return builder
          * 
@@ -1723,7 +1735,7 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param desiredSize Number of expected nodes in the node pool.
+         * @param desiredSize Number of expected nodes in the node pool. This parameter conflicts with `instances`, `nodeCount`.
          * 
          * @return builder
          * 
@@ -1734,7 +1746,7 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param desiredSize Number of expected nodes in the node pool.
+         * @param desiredSize Number of expected nodes in the node pool. This parameter conflicts with `instances`, `nodeCount`.
          * 
          * @return builder
          * 
@@ -1891,7 +1903,7 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param installCloudMonitor Whether to install cloud monitoring on the ECS node. After installation, you can view the monitoring information of the created ECS instance in the cloud monitoring console and recommend enable it. Default value: `false`. Valid values:
+         * @param installCloudMonitor Whether to install cloud monitoring on the ECS node. After installation, you can view the monitoring information of the created ECS instance in the cloud monitoring console and recommend enable it. Default value: `true`. Valid values:
          * 
          * @return builder
          * 
@@ -1902,7 +1914,7 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param installCloudMonitor Whether to install cloud monitoring on the ECS node. After installation, you can view the monitoring information of the created ECS instance in the cloud monitoring console and recommend enable it. Default value: `false`. Valid values:
+         * @param installCloudMonitor Whether to install cloud monitoring on the ECS node. After installation, you can view the monitoring information of the created ECS instance in the cloud monitoring console and recommend enable it. Default value: `true`. Valid values:
          * 
          * @return builder
          * 
@@ -1914,6 +1926,8 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
         /**
          * @param instanceChargeType Node payment type. Valid values: `PostPaid`, `PrePaid`, default is `PostPaid`. If value is `PrePaid`, the arguments `period`, `periodUnit`, `autoRenew` and `autoRenewPeriod` are required.
          * 
+         * &gt; **NOTE:** Deleting a node pool, scaling in a node pool, or removing nodes in a node pool does not automatically release the subscription (`PrePaid`) nodes. To release the subscription nodes, first convert them to pay-as-you-go nodes by following the instructions in [Switch from subscription to pay-as-you-go](https://help.aliyun.com/en/ecs/change-the-billing-method-of-an-instance-from-subscription-to-pay-as-you-go-1), and then release the instances in the ECS console.
+         * 
          * @return builder
          * 
          */
@@ -1924,6 +1938,8 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param instanceChargeType Node payment type. Valid values: `PostPaid`, `PrePaid`, default is `PostPaid`. If value is `PrePaid`, the arguments `period`, `periodUnit`, `autoRenew` and `autoRenewPeriod` are required.
+         * 
+         * &gt; **NOTE:** Deleting a node pool, scaling in a node pool, or removing nodes in a node pool does not automatically release the subscription (`PrePaid`) nodes. To release the subscription nodes, first convert them to pay-as-you-go nodes by following the instructions in [Switch from subscription to pay-as-you-go](https://help.aliyun.com/en/ecs/change-the-billing-method-of-an-instance-from-subscription-to-pay-as-you-go-1), and then release the instances in the ECS console.
          * 
          * @return builder
          * 
@@ -2016,7 +2032,7 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param instances The instance list. Add existing nodes under the same cluster VPC to the node pool.
+         * @param instances The instance list. Add existing nodes under the same cluster VPC to the node pool. This parameter conflicts with `nodeCount`, `scalingConfig`, `desiredSize`.
          * 
          * @return builder
          * 
@@ -2027,7 +2043,7 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param instances The instance list. Add existing nodes under the same cluster VPC to the node pool.
+         * @param instances The instance list. Add existing nodes under the same cluster VPC to the node pool. This parameter conflicts with `nodeCount`, `scalingConfig`, `desiredSize`.
          * 
          * @return builder
          * 
@@ -2037,7 +2053,7 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param instances The instance list. Add existing nodes under the same cluster VPC to the node pool.
+         * @param instances The instance list. Add existing nodes under the same cluster VPC to the node pool. This parameter conflicts with `nodeCount`, `scalingConfig`, `desiredSize`.
          * 
          * @return builder
          * 
@@ -2091,6 +2107,8 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
         /**
          * @param keepInstanceName Add an existing instance to the node pool, whether to keep the original instance name. It is recommended to set to `true`.
          * 
+         * The following arguments will be discarded. Please use new fields as soon as possible:
+         * 
          * @return builder
          * 
          */
@@ -2101,6 +2119,8 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param keepInstanceName Add an existing instance to the node pool, whether to keep the original instance name. It is recommended to set to `true`.
+         * 
+         * The following arguments will be discarded. Please use new fields as soon as possible:
          * 
          * @return builder
          * 
@@ -2267,7 +2287,7 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param multiAzPolicy The scaling policy for ECS instances in a multi-zone scaling group. Valid value: `PRIORITY`, `COST_OPTIMIZED` and `BALANCE`. `PRIORITY`: scales the capacity according to the virtual switches you define (VSwitchIds.N). When an ECS instance cannot be created in the zone where the higher-priority vSwitch is located, the next-priority vSwitch is automatically used to create an ECS instance. `COST_OPTIMIZED`: try to create by vCPU unit price from low to high. When the scaling configuration is configured with multiple instances of preemptible billing, preemptible instances are created first. You can continue to use the `CompensateWithOnDemand` parameter to specify whether to automatically try to create a preemptible instance by paying for it. It takes effect only when the scaling configuration has multi-instance specifications or preemptible instances. `BALANCE`: distributes ECS instances evenly among the multi-zone specified by the scaling group. If the zones become unbalanced due to insufficient inventory, you can use the API RebalanceInstances to balance resources.
+         * @param multiAzPolicy The scaling policy for ECS instances in a multi-zone scaling group. Valid value: `PRIORITY`, `COST_OPTIMIZED` and `BALANCE`. `PRIORITY`: scales the capacity according to the virtual switches you define (VSwitchIds.N). When an ECS instance cannot be created in the zone where the higher-priority vSwitch is located, the next-priority vSwitch is automatically used to create an ECS instance. `COST_OPTIMIZED`: try to create by vCPU unit price from low to high. When the scaling configuration is configured with multiple instances of preemptible billing, preemptible instances are created first. You can continue to use the `CompensateWithOnDemand` parameter to specify whether to automatically try to create a preemptible instance by paying for it. It takes effect only when the scaling configuration has multi-instance specifications or preemptible instances. `BALANCE`: distributes ECS instances evenly among the multi-zone specified by the scaling group. If the zones become unbalanced due to insufficient inventory, you can use the API RebalanceInstances to balance resources. Valid values: `PRIORITY`, `COST_OPTIMIZED`, `BALANCE`.
          * 
          * @return builder
          * 
@@ -2278,7 +2298,7 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param multiAzPolicy The scaling policy for ECS instances in a multi-zone scaling group. Valid value: `PRIORITY`, `COST_OPTIMIZED` and `BALANCE`. `PRIORITY`: scales the capacity according to the virtual switches you define (VSwitchIds.N). When an ECS instance cannot be created in the zone where the higher-priority vSwitch is located, the next-priority vSwitch is automatically used to create an ECS instance. `COST_OPTIMIZED`: try to create by vCPU unit price from low to high. When the scaling configuration is configured with multiple instances of preemptible billing, preemptible instances are created first. You can continue to use the `CompensateWithOnDemand` parameter to specify whether to automatically try to create a preemptible instance by paying for it. It takes effect only when the scaling configuration has multi-instance specifications or preemptible instances. `BALANCE`: distributes ECS instances evenly among the multi-zone specified by the scaling group. If the zones become unbalanced due to insufficient inventory, you can use the API RebalanceInstances to balance resources.
+         * @param multiAzPolicy The scaling policy for ECS instances in a multi-zone scaling group. Valid value: `PRIORITY`, `COST_OPTIMIZED` and `BALANCE`. `PRIORITY`: scales the capacity according to the virtual switches you define (VSwitchIds.N). When an ECS instance cannot be created in the zone where the higher-priority vSwitch is located, the next-priority vSwitch is automatically used to create an ECS instance. `COST_OPTIMIZED`: try to create by vCPU unit price from low to high. When the scaling configuration is configured with multiple instances of preemptible billing, preemptible instances are created first. You can continue to use the `CompensateWithOnDemand` parameter to specify whether to automatically try to create a preemptible instance by paying for it. It takes effect only when the scaling configuration has multi-instance specifications or preemptible instances. `BALANCE`: distributes ECS instances evenly among the multi-zone specified by the scaling group. If the zones become unbalanced due to insufficient inventory, you can use the API RebalanceInstances to balance resources. Valid values: `PRIORITY`, `COST_OPTIMIZED`, `BALANCE`.
          * 
          * @return builder
          * 
@@ -2288,7 +2308,7 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name . Field &#39;name&#39; has been deprecated from provider version 1.219.0. New field &#39;node_pool_name&#39; instead.
+         * @param name . Field `name` has been deprecated from provider version 1.219.0. New field `nodePoolName` instead.
          * 
          * @return builder
          * 
@@ -2302,7 +2322,7 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name . Field &#39;name&#39; has been deprecated from provider version 1.219.0. New field &#39;node_pool_name&#39; instead.
+         * @param name . Field `name` has been deprecated from provider version 1.219.0. New field `nodePoolName` instead.
          * 
          * @return builder
          * 
@@ -2315,7 +2335,7 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param nodeCount The worker node number of the node pool. From version 1.111.0, `nodeCount` is not required.
+         * @param nodeCount The worker node number of the node pool. From version 1.111.0, `nodeCount` is not required. This parameter conflicts with `instances`, `desiredSize`.
          * 
          * @return builder
          * 
@@ -2329,7 +2349,7 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param nodeCount The worker node number of the node pool. From version 1.111.0, `nodeCount` is not required.
+         * @param nodeCount The worker node number of the node pool. From version 1.111.0, `nodeCount` is not required. This parameter conflicts with `instances`, `desiredSize`.
          * 
          * @return builder
          * 
@@ -2345,7 +2365,7 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
          * @param nodeNameMode Each node name consists of a prefix, its private network IP, and a suffix, separated by commas. The input format is `customized,,ip,`.
          * - The prefix and suffix can be composed of one or more parts separated by &#39;.&#39;, each part can use lowercase letters, numbers and &#39;-&#39;, and the beginning and end of the node name must be lowercase letters and numbers.
          * - The node IP address is the complete private IP address of the node.
-         * - For example, if the string `customized,aliyun,ip,com` is passed in (where &#39;customized&#39; and &#39;ip&#39; are fixed strings, &#39;aliyun&#39; is the prefix, and &#39;com&#39; is the suffix), the name of the node is `aliyun192.168.xxx.xxxcom`.
+         * - For example, if the string `customized,aliyun,ip,com` is passed in (where `customized` and `ip` are fixed strings, `aliyun` is the prefix, and `com` is the suffix), the name of the node is `aliyun192.168.xxx.xxxcom`.
          * 
          * @return builder
          * 
@@ -2359,7 +2379,7 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
          * @param nodeNameMode Each node name consists of a prefix, its private network IP, and a suffix, separated by commas. The input format is `customized,,ip,`.
          * - The prefix and suffix can be composed of one or more parts separated by &#39;.&#39;, each part can use lowercase letters, numbers and &#39;-&#39;, and the beginning and end of the node name must be lowercase letters and numbers.
          * - The node IP address is the complete private IP address of the node.
-         * - For example, if the string `customized,aliyun,ip,com` is passed in (where &#39;customized&#39; and &#39;ip&#39; are fixed strings, &#39;aliyun&#39; is the prefix, and &#39;com&#39; is the suffix), the name of the node is `aliyun192.168.xxx.xxxcom`.
+         * - For example, if the string `customized,aliyun,ip,com` is passed in (where `customized` and `ip` are fixed strings, `aliyun` is the prefix, and `com` is the suffix), the name of the node is `aliyun192.168.xxx.xxxcom`.
          * 
          * @return builder
          * 
@@ -2390,7 +2410,7 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param onDemandBaseCapacity The minimum number of pay-as-you-go instances that must be kept in the scaling group. Valid values: 0 to 1000. If the number of pay-as-you-go instances is less than the value of this parameter, Auto Scaling preferably creates pay-as-you-go instances.
+         * @param onDemandBaseCapacity The minimum number of pay-as-you-go instances that must be kept in the scaling group. Valid values: `0` to `1000`. If the number of pay-as-you-go instances is less than the value of this parameter, Auto Scaling preferably creates pay-as-you-go instances.
          * 
          * @return builder
          * 
@@ -2401,7 +2421,7 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param onDemandBaseCapacity The minimum number of pay-as-you-go instances that must be kept in the scaling group. Valid values: 0 to 1000. If the number of pay-as-you-go instances is less than the value of this parameter, Auto Scaling preferably creates pay-as-you-go instances.
+         * @param onDemandBaseCapacity The minimum number of pay-as-you-go instances that must be kept in the scaling group. Valid values: `0` to `1000`. If the number of pay-as-you-go instances is less than the value of this parameter, Auto Scaling preferably creates pay-as-you-go instances.
          * 
          * @return builder
          * 
@@ -2411,7 +2431,7 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param onDemandPercentageAboveBaseCapacity The percentage of pay-as-you-go instances among the extra instances that exceed the number specified by `onDemandBaseCapacity`. Valid values: 0 to 100.
+         * @param onDemandPercentageAboveBaseCapacity The percentage of pay-as-you-go instances among the extra instances that exceed the number specified by `onDemandBaseCapacity`. Valid values: `0` to `100`.
          * 
          * @return builder
          * 
@@ -2422,7 +2442,7 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param onDemandPercentageAboveBaseCapacity The percentage of pay-as-you-go instances among the extra instances that exceed the number specified by `onDemandBaseCapacity`. Valid values: 0 to 100.
+         * @param onDemandPercentageAboveBaseCapacity The percentage of pay-as-you-go instances among the extra instances that exceed the number specified by `onDemandBaseCapacity`. Valid values: `0` to `100`.
          * 
          * @return builder
          * 
@@ -2432,7 +2452,7 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param password The password of ssh login. You have to specify one of `password` and `keyName` fields. The password rule is 8 to 30 characters and contains at least three items (upper and lower case letters, numbers, and special symbols).
+         * @param password The password of ssh login. You have to specify one of `password` and `keyName` fields. The password rule is 8 to 30 characters and contains at least three items (upper and lower case letters, numbers, and special symbols). This parameter conflicts with `keyName`, `kmsEncryptedPassword`.
          * 
          * @return builder
          * 
@@ -2443,7 +2463,7 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param password The password of ssh login. You have to specify one of `password` and `keyName` fields. The password rule is 8 to 30 characters and contains at least three items (upper and lower case letters, numbers, and special symbols).
+         * @param password The password of ssh login. You have to specify one of `password` and `keyName` fields. The password rule is 8 to 30 characters and contains at least three items (upper and lower case letters, numbers, and special symbols). This parameter conflicts with `keyName`, `kmsEncryptedPassword`.
          * 
          * @return builder
          * 
@@ -2474,7 +2494,7 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param periodUnit Node payment period unit, valid value: `Month`. Default is `Month`.
+         * @param periodUnit Node payment period unit, valid value: `Month`. Default is `Month`. Valid values: `Month`.
          * 
          * @return builder
          * 
@@ -2485,7 +2505,7 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param periodUnit Node payment period unit, valid value: `Month`. Default is `Month`.
+         * @param periodUnit Node payment period unit, valid value: `Month`. Default is `Month`. Valid values: `Month`.
          * 
          * @return builder
          * 
@@ -2495,7 +2515,7 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param platform Operating system release, using `imageType` instead.
+         * @param platform Operating system release, using `imageType` instead. Valid values: `CentOS`, `AliyunLinux`, `Windows`, `WindowsCore`.
          * 
          * @return builder
          * 
@@ -2509,7 +2529,7 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param platform Operating system release, using `imageType` instead.
+         * @param platform Operating system release, using `imageType` instead. Valid values: `CentOS`, `AliyunLinux`, `Windows`, `WindowsCore`.
          * 
          * @return builder
          * 
@@ -2566,7 +2586,7 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
         /**
          * @param ramRoleName The name of the Worker RAM role.
          * * If it is empty, the default Worker RAM role created in the cluster will be used.
-         * * If the specified RAM role is not empty, the specified RAM role must be a **Common Service role**, and its **trusted service** configuration must be **cloud server**. For more information, see [Create a common service role](https://help.aliyun.com/document_detail/116800.html). If the specified RAM role is not the default Worker RAM role created in the cluster, the role name cannot start with &#39;KubernetesMasterRole-&#39;or &#39;KubernetesWorkerRole.
+         * * If the specified RAM role is not empty, the specified RAM role must be a **Common Service role**, and its **trusted service** configuration must be **cloud server**. For more information, see [Create a common service role](https://help.aliyun.com/document_detail/116800.html). If the specified RAM role is not the default Worker RAM role created in the cluster, the role name cannot start with `KubernetesMasterRole-` or `KubernetesWorkerRole-`.
          * 
          * &gt; **NOTE:**  This parameter is only supported for ACK-managed clusters of 1.22 or later versions.
          * 
@@ -2581,7 +2601,7 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
         /**
          * @param ramRoleName The name of the Worker RAM role.
          * * If it is empty, the default Worker RAM role created in the cluster will be used.
-         * * If the specified RAM role is not empty, the specified RAM role must be a **Common Service role**, and its **trusted service** configuration must be **cloud server**. For more information, see [Create a common service role](https://help.aliyun.com/document_detail/116800.html). If the specified RAM role is not the default Worker RAM role created in the cluster, the role name cannot start with &#39;KubernetesMasterRole-&#39;or &#39;KubernetesWorkerRole.
+         * * If the specified RAM role is not empty, the specified RAM role must be a **Common Service role**, and its **trusted service** configuration must be **cloud server**. For more information, see [Create a common service role](https://help.aliyun.com/document_detail/116800.html). If the specified RAM role is not the default Worker RAM role created in the cluster, the role name cannot start with `KubernetesMasterRole-` or `KubernetesWorkerRole-`.
          * 
          * &gt; **NOTE:**  This parameter is only supported for ACK-managed clusters of 1.22 or later versions.
          * 
@@ -2645,7 +2665,7 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resourcePoolOptions The resource pool and resource pool strategy used when launching instances. See `resourcePoolOptions` below.
+         * @param resourcePoolOptions The resource pool and resource pool strategy used when launching instances. See `resourcePoolOptions` below. It conflicts with `privatePoolOptions`.
          * 
          * &gt; **NOTE:** `resourcePoolOptions` only takes effect when creating PostPaid (pay-as-you-go) instances, and it cannot be set together with `private_pool_options.private_pool_options_match_criteria` and `private_pool_options.private_pool_options_id`.
          * 
@@ -2658,7 +2678,7 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resourcePoolOptions The resource pool and resource pool strategy used when launching instances. See `resourcePoolOptions` below.
+         * @param resourcePoolOptions The resource pool and resource pool strategy used when launching instances. See `resourcePoolOptions` below. It conflicts with `privatePoolOptions`.
          * 
          * &gt; **NOTE:** `resourcePoolOptions` only takes effect when creating PostPaid (pay-as-you-go) instances, and it cannot be set together with `private_pool_options.private_pool_options_match_criteria` and `private_pool_options.private_pool_options_id`.
          * 
@@ -2737,7 +2757,7 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param scalingConfig Automatic scaling configuration. See `scalingConfig` below.
+         * @param scalingConfig Automatic scaling configuration. See `scalingConfig` below. This parameter conflicts with `instances`, `nodeCount`.
          * 
          * @return builder
          * 
@@ -2748,7 +2768,7 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param scalingConfig Automatic scaling configuration. See `scalingConfig` below.
+         * @param scalingConfig Automatic scaling configuration. See `scalingConfig` below. This parameter conflicts with `instances`, `nodeCount`.
          * 
          * @return builder
          * 
@@ -2883,7 +2903,7 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param spotInstancePools The number of instance types that are available. Auto Scaling creates preemptible instances of multiple instance types that are available at the lowest cost. Valid values: 1 to 10.
+         * @param spotInstancePools The number of instance types that are available. Auto Scaling creates preemptible instances of multiple instance types that are available at the lowest cost. Valid values: `1` to `10`.
          * 
          * @return builder
          * 
@@ -2894,7 +2914,7 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param spotInstancePools The number of instance types that are available. Auto Scaling creates preemptible instances of multiple instance types that are available at the lowest cost. Valid values: 1 to 10.
+         * @param spotInstancePools The number of instance types that are available. Auto Scaling creates preemptible instances of multiple instance types that are available at the lowest cost. Valid values: `1` to `10`.
          * 
          * @return builder
          * 
@@ -3056,7 +3076,7 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param systemDiskEncryptAlgorithm The encryption algorithm used by the system disk. Value range: aes-256.
+         * @param systemDiskEncryptAlgorithm The encryption algorithm used by the system disk. Value range: aes-256. Valid values: `aes-256`.
          * 
          * @return builder
          * 
@@ -3067,7 +3087,7 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param systemDiskEncryptAlgorithm The encryption algorithm used by the system disk. Value range: aes-256.
+         * @param systemDiskEncryptAlgorithm The encryption algorithm used by the system disk. Value range: aes-256. Valid values: `aes-256`.
          * 
          * @return builder
          * 
@@ -3148,7 +3168,7 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param systemDiskProvisionedIops The predefined IOPS of a system disk. Valid values: 0 to min{50,000, 1,000 × Capacity - Baseline IOPS}. Baseline IOPS = min{1,800 + 50 × Capacity, 50,000}. This parameter is supported only when `systemDiskCategory` is set to `cloudAuto`.
+         * @param systemDiskProvisionedIops The predefined IOPS of a system disk. Valid values: `0` to min{50,000, 1,000 × Capacity - Baseline IOPS}. Baseline IOPS = min{1,800 + 50 × Capacity, 50,000}. This parameter is supported only when `systemDiskCategory` is set to `cloudAuto`.
          * 
          * @return builder
          * 
@@ -3159,7 +3179,7 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param systemDiskProvisionedIops The predefined IOPS of a system disk. Valid values: 0 to min{50,000, 1,000 × Capacity - Baseline IOPS}. Baseline IOPS = min{1,800 + 50 × Capacity, 50,000}. This parameter is supported only when `systemDiskCategory` is set to `cloudAuto`.
+         * @param systemDiskProvisionedIops The predefined IOPS of a system disk. Valid values: `0` to min{50,000, 1,000 × Capacity - Baseline IOPS}. Baseline IOPS = min{1,800 + 50 × Capacity, 50,000}. This parameter is supported only when `systemDiskCategory` is set to `cloudAuto`.
          * 
          * @return builder
          * 
@@ -3169,7 +3189,7 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param systemDiskSize The size of the system disk. Unit: GiB. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: 40 or the size of the image, whichever is larger.
+         * @param systemDiskSize The size of the system disk. Unit: GiB. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: `40` or the size of the image, whichever is larger.
          * - Basic disk: 20 to 500.
          * - ESSD (cloud_essd): The valid values vary based on the performance level of the ESSD. PL0 ESSD: 1 to 2048. PL1 ESSD: 20 to 2048. PL2 ESSD: 461 to 2048. PL3 ESSD: 1261 to 2048.
          * - ESSD AutoPL disk (cloud_auto): 1 to 2048.
@@ -3184,7 +3204,7 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param systemDiskSize The size of the system disk. Unit: GiB. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: 40 or the size of the image, whichever is larger.
+         * @param systemDiskSize The size of the system disk. Unit: GiB. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: `40` or the size of the image, whichever is larger.
          * - Basic disk: 20 to 500.
          * - ESSD (cloud_essd): The valid values vary based on the performance level of the ESSD. PL0 ESSD: 1 to 2048. PL1 ESSD: 20 to 2048. PL2 ESSD: 461 to 2048. PL3 ESSD: 1261 to 2048.
          * - ESSD AutoPL disk (cloud_auto): 1 to 2048.
@@ -3293,8 +3313,6 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param type Node pool type, value range:
-         * -&#39;ess&#39;: common node pool (including hosting function and auto scaling function).
-         * -&#39;lingjun&#39;: Lingjun node pool.
          * 
          * @return builder
          * 
@@ -3306,8 +3324,6 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param type Node pool type, value range:
-         * -&#39;ess&#39;: common node pool (including hosting function and auto scaling function).
-         * -&#39;lingjun&#39;: Lingjun node pool.
          * 
          * @return builder
          * 
@@ -3388,7 +3404,7 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param userData Node custom data, base64-encoded.
+         * @param userData The custom data of the node, which is a script in cloud-init format and runs after the node joins the cluster. The value can be the script itself or its Base64-encoded form, and the provider encodes the value automatically when it is not valid Base64. The size is subject to the UserData length limit of the node pool. For example, `IyEvYmluL2Jhc2gKCmVjaG8gInRoaXMgaXMgYW4gZXhhbXBsZSI=` is a Base64-encoded shell script.
          * 
          * @return builder
          * 
@@ -3399,7 +3415,7 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param userData Node custom data, base64-encoded.
+         * @param userData The custom data of the node, which is a script in cloud-init format and runs after the node joins the cluster. The value can be the script itself or its Base64-encoded form, and the provider encodes the value automatically when it is not valid Base64. The size is subject to the UserData length limit of the node pool. For example, `IyEvYmluL2Jhc2gKCmVjaG8gInRoaXMgaXMgYW4gZXhhbXBsZSI=` is a Base64-encoded shell script.
          * 
          * @return builder
          * 

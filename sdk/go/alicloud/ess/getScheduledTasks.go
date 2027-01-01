@@ -72,18 +72,18 @@ type GetScheduledTasksArgs struct {
 type GetScheduledTasksResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of scheduled task ids.
+	// (List) A list of scheduled task ids.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of scheduled task names.
+	// (List) A list of scheduled task names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The id of the scaling group to which the scheduled task belongs.
+	// (String) The id of the scaling group to which the scheduled task belongs.
 	ScalingGroupId *string `pulumi:"scalingGroupId"`
-	// The operation to be performed when a scheduled task is triggered.
+	// (String) The operation to be performed when a scheduled task is triggered.
 	ScheduledAction *string `pulumi:"scheduledAction"`
 	ScheduledTaskId *string `pulumi:"scheduledTaskId"`
-	// A list of scheduled tasks. Each element contains the following attributes:
+	// A list of scheduled tasks.
 	Tasks []GetScheduledTasksTask `pulumi:"tasks"`
 }
 
@@ -132,7 +132,7 @@ func (o GetScheduledTasksResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScheduledTasksResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of scheduled task ids.
+// (List) A list of scheduled task ids.
 func (o GetScheduledTasksResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetScheduledTasksResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -141,7 +141,7 @@ func (o GetScheduledTasksResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetScheduledTasksResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of scheduled task names.
+// (List) A list of scheduled task names.
 func (o GetScheduledTasksResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetScheduledTasksResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -150,12 +150,12 @@ func (o GetScheduledTasksResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetScheduledTasksResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The id of the scaling group to which the scheduled task belongs.
+// (String) The id of the scaling group to which the scheduled task belongs.
 func (o GetScheduledTasksResultOutput) ScalingGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetScheduledTasksResult) *string { return v.ScalingGroupId }).(pulumi.StringPtrOutput)
 }
 
-// The operation to be performed when a scheduled task is triggered.
+// (String) The operation to be performed when a scheduled task is triggered.
 func (o GetScheduledTasksResultOutput) ScheduledAction() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetScheduledTasksResult) *string { return v.ScheduledAction }).(pulumi.StringPtrOutput)
 }
@@ -164,7 +164,7 @@ func (o GetScheduledTasksResultOutput) ScheduledTaskId() pulumi.StringPtrOutput 
 	return o.ApplyT(func(v GetScheduledTasksResult) *string { return v.ScheduledTaskId }).(pulumi.StringPtrOutput)
 }
 
-// A list of scheduled tasks. Each element contains the following attributes:
+// A list of scheduled tasks.
 func (o GetScheduledTasksResultOutput) Tasks() GetScheduledTasksTaskArrayOutput {
 	return o.ApplyT(func(v GetScheduledTasksResult) []GetScheduledTasksTask { return v.Tasks }).(GetScheduledTasksTaskArrayOutput)
 }

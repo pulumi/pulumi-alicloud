@@ -130,7 +130,7 @@ type OriginPool struct {
 
 	// Whether the source address pool is enabled:
 	Enabled pulumi.BoolOutput `pulumi:"enabled"`
-	// OriginPool Id
+	// (String) OriginPool Id
 	OriginPoolId pulumi.StringOutput `pulumi:"originPoolId"`
 	// The source address pool name.
 	OriginPoolName pulumi.StringOutput `pulumi:"originPoolName"`
@@ -178,7 +178,7 @@ func GetOriginPool(ctx *pulumi.Context,
 type originPoolState struct {
 	// Whether the source address pool is enabled:
 	Enabled *bool `pulumi:"enabled"`
-	// OriginPool Id
+	// (String) OriginPool Id
 	OriginPoolId *string `pulumi:"originPoolId"`
 	// The source address pool name.
 	OriginPoolName *string `pulumi:"originPoolName"`
@@ -191,7 +191,7 @@ type originPoolState struct {
 type OriginPoolState struct {
 	// Whether the source address pool is enabled:
 	Enabled pulumi.BoolPtrInput
-	// OriginPool Id
+	// (String) OriginPool Id
 	OriginPoolId pulumi.StringPtrInput
 	// The source address pool name.
 	OriginPoolName pulumi.StringPtrInput
@@ -326,7 +326,7 @@ func (o OriginPoolOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v *OriginPool) pulumi.BoolOutput { return v.Enabled }).(pulumi.BoolOutput)
 }
 
-// OriginPool Id
+// (String) OriginPool Id
 func (o OriginPoolOutput) OriginPoolId() pulumi.StringOutput {
 	return o.ApplyT(func(v *OriginPool) pulumi.StringOutput { return v.OriginPoolId }).(pulumi.StringOutput)
 }

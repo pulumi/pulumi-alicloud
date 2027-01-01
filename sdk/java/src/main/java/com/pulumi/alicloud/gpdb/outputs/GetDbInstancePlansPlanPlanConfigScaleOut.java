@@ -11,50 +11,50 @@ import java.util.Objects;
 @CustomType
 public final class GetDbInstancePlansPlanPlanConfigScaleOut {
     /**
-     * @return The executed time of the Plan.
+     * @return (String) The executed time of the Plan.
      * 
      */
     private String executeTime;
     /**
-     * @return The Cron Time of the plan.
+     * @return (String) The Cron Time of the plan.
      * 
      */
     private String planCronTime;
     /**
-     * @return The Status of the plan Task.
+     * @return (String) The Status of the plan Task.
      * 
      */
     private String planTaskStatus;
     /**
-     * @return The segment Node Num of the Plan.
+     * @return (String) The segment Node Num of the Plan.
      * 
      */
     private String segmentNodeNum;
 
     private GetDbInstancePlansPlanPlanConfigScaleOut() {}
     /**
-     * @return The executed time of the Plan.
+     * @return (String) The executed time of the Plan.
      * 
      */
     public String executeTime() {
         return this.executeTime;
     }
     /**
-     * @return The Cron Time of the plan.
+     * @return (String) The Cron Time of the plan.
      * 
      */
     public String planCronTime() {
         return this.planCronTime;
     }
     /**
-     * @return The Status of the plan Task.
+     * @return (String) The Status of the plan Task.
      * 
      */
     public String planTaskStatus() {
         return this.planTaskStatus;
     }
     /**
-     * @return The segment Node Num of the Plan.
+     * @return (String) The segment Node Num of the Plan.
      * 
      */
     public String segmentNodeNum() {

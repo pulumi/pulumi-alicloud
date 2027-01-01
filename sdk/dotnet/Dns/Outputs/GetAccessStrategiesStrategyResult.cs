@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.Dns.Outputs
     public sealed class GetAccessStrategiesStrategyResult
     {
         /// <summary>
-        /// The primary/secondary switchover policy for address pool groups.
+        /// (String) The primary/secondary switchover policy for address pool groups.
         /// </summary>
         public readonly string AccessMode;
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         public readonly string AccessStrategyId;
         /// <summary>
-        /// The time when the access policy was created.
+        /// (String) The time when the access policy was created.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The timestamp that indicates when the access policy was created.
+        /// (String) The timestamp that indicates when the access policy was created.
         /// </summary>
         public readonly string CreateTimestamp;
         /// <summary>
-        /// The type of the primary address pool.
+        /// (String) The type of the primary address pool.
         /// </summary>
         public readonly string DefaultAddrPoolType;
         /// <summary>
@@ -38,31 +38,31 @@ namespace Pulumi.AliCloud.Dns.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAccessStrategiesStrategyDefaultAddrPoolResult> DefaultAddrPools;
         /// <summary>
-        /// The number of addresses currently available in the primary address pool.
+        /// (Int) The number of addresses currently available in the primary address pool.
         /// </summary>
         public readonly int DefaultAvailableAddrNum;
         /// <summary>
-        /// Indicates whether scheduling optimization for latency resolution was enabled for the primary address pool group.
+        /// (String) Indicates whether scheduling optimization for latency resolution was enabled for the primary address pool group.
         /// </summary>
         public readonly string DefaultLatencyOptimization;
         /// <summary>
-        /// The load balancing policy of the primary address pool group.
+        /// (String) The load balancing policy of the primary address pool group.
         /// </summary>
         public readonly string DefaultLbaStrategy;
         /// <summary>
-        /// The maximum number of addresses returned by the primary address pool set.
+        /// (Int) The maximum number of addresses returned by the primary address pool set.
         /// </summary>
         public readonly int DefaultMaxReturnAddrNum;
         /// <summary>
-        /// The minimum number of available addresses for the primary address pool set.
+        /// (Int) The minimum number of available addresses for the primary address pool set.
         /// </summary>
         public readonly int DefaultMinAvailableAddrNum;
         /// <summary>
-        /// The type of the active address pool group.
+        /// (String) The type of the active address pool group.
         /// </summary>
         public readonly string EffectiveAddrPoolGroupType;
         /// <summary>
-        /// The type of the secondary address pool.
+        /// (String) The type of the secondary address pool.
         /// </summary>
         public readonly string FailoverAddrPoolType;
         /// <summary>
@@ -70,27 +70,27 @@ namespace Pulumi.AliCloud.Dns.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAccessStrategiesStrategyFailoverAddrPoolResult> FailoverAddrPools;
         /// <summary>
-        /// The number of available addresses in the standby address pool.
+        /// (Int) The number of available addresses in the standby address pool.
         /// </summary>
         public readonly int FailoverAvailableAddrNum;
         /// <summary>
-        /// Indicates whether scheduling optimization for latency resolution was enabled for the secondary address pool group.
+        /// (String) Indicates whether scheduling optimization for latency resolution was enabled for the secondary address pool group.
         /// </summary>
         public readonly string FailoverLatencyOptimization;
         /// <summary>
-        /// The load balancing policy of the secondary address pool group.
+        /// (String) The load balancing policy of the secondary address pool group.
         /// </summary>
         public readonly string FailoverLbaStrategy;
         /// <summary>
-        /// The maximum number of returned addresses in the standby address pool.
+        /// (Int) The maximum number of returned addresses in the standby address pool.
         /// </summary>
         public readonly int FailoverMaxReturnAddrNum;
         /// <summary>
-        /// The minimum number of available addresses in the standby address pool.
+        /// (Int) The minimum number of available addresses in the standby address pool.
         /// </summary>
         public readonly int FailoverMinAvailableAddrNum;
         /// <summary>
-        /// The ID of the Access Strategy.
+        /// (String) The ID of the Access Strategy.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -102,11 +102,13 @@ namespace Pulumi.AliCloud.Dns.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAccessStrategiesStrategyLineResult> Lines;
         /// <summary>
-        /// The type of the access policy.
+        /// The type of the access policy. Valid values:
+        /// - `GEO`: based on geographic location.
+        /// - `LATENCY`: Based on delay.
         /// </summary>
         public readonly string StrategyMode;
         /// <summary>
-        /// The name of the access policy.
+        /// (String) The name of the access policy.
         /// </summary>
         public readonly string StrategyName;
 

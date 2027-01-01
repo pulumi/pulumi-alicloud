@@ -13,7 +13,7 @@ import (
 
 // This data source provides the Havips of the current Alibaba Cloud user.
 //
-// > **NOTE:** Available in v1.120.0+.
+// > **NOTE:** Available since v1.120.0+.
 //
 // ## Example Usage
 //
@@ -64,20 +64,23 @@ type GetHavipsArgs struct {
 	NameRegex *string `pulumi:"nameRegex"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
-	// The status of HaVip instance. Valid value: `Available`, `InUse` and `Pending`.
+	// The status of HaVip instance. Valid value: `Available`, `InUse` and `Pending`. Valid values: `Available`, `InUse`, `Pending`.
 	Status *string `pulumi:"status"`
 }
 
 // A collection of values returned by getHavips.
 type GetHavipsResult struct {
+	// A list of Havips.
 	Havips []GetHavipsHavip `pulumi:"havips"`
 	// The provider-assigned unique ID for this managed resource.
-	Id         string   `pulumi:"id"`
-	Ids        []string `pulumi:"ids"`
-	NameRegex  *string  `pulumi:"nameRegex"`
+	Id        string   `pulumi:"id"`
+	Ids       []string `pulumi:"ids"`
+	NameRegex *string  `pulumi:"nameRegex"`
+	// (List) A list of Ha Vip names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	Status     *string  `pulumi:"status"`
+	// (String) The status.
+	Status *string `pulumi:"status"`
 }
 
 func GetHavipsOutput(ctx *pulumi.Context, args GetHavipsOutputArgs, opts ...pulumi.InvokeOption) GetHavipsResultOutput {
@@ -93,7 +96,7 @@ type GetHavipsOutputArgs struct {
 	NameRegex pulumi.StringPtrInput `pulumi:"nameRegex"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
-	// The status of HaVip instance. Valid value: `Available`, `InUse` and `Pending`.
+	// The status of HaVip instance. Valid value: `Available`, `InUse` and `Pending`. Valid values: `Available`, `InUse`, `Pending`.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 }
 
@@ -116,6 +119,7 @@ func (o GetHavipsResultOutput) ToGetHavipsResultOutputWithContext(ctx context.Co
 	return o
 }
 
+// A list of Havips.
 func (o GetHavipsResultOutput) Havips() GetHavipsHavipArrayOutput {
 	return o.ApplyT(func(v GetHavipsResult) []GetHavipsHavip { return v.Havips }).(GetHavipsHavipArrayOutput)
 }
@@ -133,6 +137,7 @@ func (o GetHavipsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetHavipsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
+// (List) A list of Ha Vip names.
 func (o GetHavipsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetHavipsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -141,6 +146,7 @@ func (o GetHavipsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetHavipsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
+// (String) The status.
 func (o GetHavipsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetHavipsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Cen
         /// <summary>
         /// This data source provides Cen Child Instance Route Entry To Attachment available to the user.[What is Child Instance Route Entry To Attachment](https://www.alibabacloud.com/help/en/cen/developer-reference/api-cbn-2017-09-12-createcenchildinstancerouteentrytoattachment)
         /// 
-        /// &gt; **NOTE:** Available in 1.195.0+
+        /// &gt; **NOTE:** Available since v1.195.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -45,7 +45,7 @@ namespace Pulumi.AliCloud.Cen
         /// <summary>
         /// This data source provides Cen Child Instance Route Entry To Attachment available to the user.[What is Child Instance Route Entry To Attachment](https://www.alibabacloud.com/help/en/cen/developer-reference/api-cbn-2017-09-12-createcenchildinstancerouteentrytoattachment)
         /// 
-        /// &gt; **NOTE:** Available in 1.195.0+
+        /// &gt; **NOTE:** Available since v1.195.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -76,7 +76,7 @@ namespace Pulumi.AliCloud.Cen
         /// <summary>
         /// This data source provides Cen Child Instance Route Entry To Attachment available to the user.[What is Child Instance Route Entry To Attachment](https://www.alibabacloud.com/help/en/cen/developer-reference/api-cbn-2017-09-12-createcenchildinstancerouteentrytoattachment)
         /// 
-        /// &gt; **NOTE:** Available in 1.195.0+
+        /// &gt; **NOTE:** Available since v1.195.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -139,7 +139,8 @@ namespace Pulumi.AliCloud.Cen
         public string? OutputFile { get; set; }
 
         /// <summary>
-        /// ServiceType
+        /// The route hosting type. Supported values:
+        /// - `TR`: The route is hosted by a transit router.
         /// </summary>
         [Input("serviceType")]
         public string? ServiceType { get; set; }
@@ -189,7 +190,8 @@ namespace Pulumi.AliCloud.Cen
         public Input<string>? OutputFile { get; set; }
 
         /// <summary>
-        /// ServiceType
+        /// The route hosting type. Supported values:
+        /// - `TR`: The route is hosted by a transit router.
         /// </summary>
         [Input("serviceType")]
         public Input<string>? ServiceType { get; set; }
@@ -211,15 +213,15 @@ namespace Pulumi.AliCloud.Cen
     public sealed class GetChildInstanceRouteEntryToAttachmentsResult
     {
         /// <summary>
-        /// A list of Child Instance Route Entry To Attachment Entries. Each element contains the following attributes:
+        /// A list of Child Instance Route Entry To Attachment Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetChildInstanceRouteEntryToAttachmentsAttachmentResult> Attachments;
         /// <summary>
-        /// The ID of the CEN instance.
+        /// (String) The ID of the CEN instance.
         /// </summary>
         public readonly string? CenId;
         /// <summary>
-        /// The first ID of the resource
+        /// (String) The first ID of the resource
         /// </summary>
         public readonly string ChildInstanceRouteTableId;
         /// <summary>
@@ -227,16 +229,16 @@ namespace Pulumi.AliCloud.Cen
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Limit search to a list of specific IDs.The value is formulated as `&lt;cen_id&gt;:&lt;child_instance_route_table_id&gt;:&lt;transit_router_attachment_id&gt;:&lt;destination_cidr_block&gt;`.
+        /// (List) Limit search to a list of specific IDs.The value is formulated as `&lt;cen_id&gt;:&lt;child_instance_route_table_id&gt;:&lt;transit_router_attachment_id&gt;:&lt;destination_cidr_block&gt;`.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? OutputFile;
         /// <summary>
-        /// ServiceType
+        /// (String) ServiceType
         /// </summary>
         public readonly string? ServiceType;
         /// <summary>
-        /// TransitRouterAttachmentId
+        /// (String) TransitRouterAttachmentId
         /// </summary>
         public readonly string TransitRouterAttachmentId;
 

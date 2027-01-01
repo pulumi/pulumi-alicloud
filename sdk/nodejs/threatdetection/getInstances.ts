@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides Threat Detection Instance available to the user.[What is Instance](https://www.alibabacloud.com/help/en/security-center/latest/what-is-security-center)
  *
- * > **NOTE:** Available in 1.199.0+
+ * > **NOTE:** Available since v1.199.0.
  *
  * ## Example Usage
  *
@@ -69,15 +69,15 @@ export interface GetInstancesResult {
      */
     readonly id: string;
     /**
-     * A list of Instance IDs.
+     * (List) A list of Instance IDs.
      */
     readonly ids: string[];
     /**
-     * The first ID of the resource
+     * (String) The first ID of the resource
      */
     readonly instanceId?: string;
     /**
-     * A list of Instance Entries. Each element contains the following attributes:
+     * A list of Instance Entries.
      */
     readonly instances: outputs.threatdetection.GetInstancesInstance[];
     readonly outputFile?: string;
@@ -88,7 +88,7 @@ export interface GetInstancesResult {
 /**
  * This data source provides Threat Detection Instance available to the user.[What is Instance](https://www.alibabacloud.com/help/en/security-center/latest/what-is-security-center)
  *
- * > **NOTE:** Available in 1.199.0+
+ * > **NOTE:** Available since v1.199.0.
  *
  * ## Example Usage
  *

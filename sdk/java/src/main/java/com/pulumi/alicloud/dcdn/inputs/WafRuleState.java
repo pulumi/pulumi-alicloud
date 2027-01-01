@@ -34,14 +34,18 @@ public final class WafRuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Specifies whether to enable rate limiting. Valid values: `on` and `off`. **NOTE:** This parameter is required when policy is of type `customAcl`.
+     * Specifies whether to enable rate limiting. Valid values: `on` and `off`.
+     * 
+     * &gt; **NOTE:** This parameter is required when policy is of type `customAcl`.
      * 
      */
     @Import(name="ccStatus")
     private @Nullable Output<String> ccStatus;
 
     /**
-     * @return Specifies whether to enable rate limiting. Valid values: `on` and `off`. **NOTE:** This parameter is required when policy is of type `customAcl`.
+     * @return Specifies whether to enable rate limiting. Valid values: `on` and `off`.
+     * 
+     * &gt; **NOTE:** This parameter is required when policy is of type `customAcl`.
      * 
      */
     public Optional<Output<String>> ccStatus() {
@@ -64,14 +68,18 @@ public final class WafRuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Conditions that trigger the rule. See `conditions` below. **NOTE:** This parameter is required when policy is of type `customAcl` or `whitelist`.
+     * Conditions that trigger the rule. See `conditions` below.
+     * 
+     * &gt; **NOTE:** This parameter is required when policy is of type `customAcl` or `whitelist`.
      * 
      */
     @Import(name="conditions")
     private @Nullable Output<List<WafRuleConditionArgs>> conditions;
 
     /**
-     * @return Conditions that trigger the rule. See `conditions` below. **NOTE:** This parameter is required when policy is of type `customAcl` or `whitelist`.
+     * @return Conditions that trigger the rule. See `conditions` below.
+     * 
+     * &gt; **NOTE:** This parameter is required when policy is of type `customAcl` or `whitelist`.
      * 
      */
     public Optional<Output<List<WafRuleConditionArgs>>> conditions() {
@@ -79,14 +87,14 @@ public final class WafRuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The type of protection policy. The following scenarios are supported:-waf_group:Web basic protection-custom_acl: Custom protection policy-whitelist: whitelist
+     * (String) The type of protection policy. The following scenarios are supported:-`wafGroup`:Web basic protection-`customAcl`: Custom protection policy-whitelist: whitelist
      * 
      */
     @Import(name="defenseScene")
     private @Nullable Output<String> defenseScene;
 
     /**
-     * @return The type of protection policy. The following scenarios are supported:-waf_group:Web basic protection-custom_acl: Custom protection policy-whitelist: whitelist
+     * @return (String) The type of protection policy. The following scenarios are supported:-`wafGroup`:Web basic protection-`customAcl`: Custom protection policy-whitelist: whitelist
      * 
      */
     public Optional<Output<String>> defenseScene() {
@@ -109,14 +117,14 @@ public final class WafRuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Revised the time. The date format is based on ISO8601 notation and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.
+     * (String) Revised the time. The date format is based on ISO8601 notation and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.
      * 
      */
     @Import(name="gmtModified")
     private @Nullable Output<String> gmtModified;
 
     /**
-     * @return Revised the time. The date format is based on ISO8601 notation and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.
+     * @return (String) Revised the time. The date format is based on ISO8601 notation and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.
      * 
      */
     public Optional<Output<String>> gmtModified() {
@@ -169,14 +177,14 @@ public final class WafRuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The regular expression.e, when wafGroup appears in tags, this value can be filled in, and only one list of six digits in string format can appear with regultypes.
+     * The regular expression.e, when `wafGroup` appears in tags, this value can be filled in, and only one list of six digits in string format can appear with regultypes.
      * 
      */
     @Import(name="regularRules")
     private @Nullable Output<List<String>> regularRules;
 
     /**
-     * @return The regular expression.e, when wafGroup appears in tags, this value can be filled in, and only one list of six digits in string format can appear with regultypes.
+     * @return The regular expression.e, when `wafGroup` appears in tags, this value can be filled in, and only one list of six digits in string format can appear with regultypes.
      * 
      */
     public Optional<Output<List<String>>> regularRules() {
@@ -184,14 +192,14 @@ public final class WafRuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Regular rule type, when wafGroup appears in tags, this value can be filled in, optional values:[&#34;sqli&#34;, &#34;xss&#34;, &#34;codeExec&#34;, &#34;crlf&#34;, &#34;lfileii&#34;, &#34;rfileii&#34;, &#34;webshell&#34;, &#34;vvip&#34;, &#34;other&#34;]
+     * Regular rule type, when `wafGroup` appears in tags, this value can be filled in, optional values:[&#34;sqli&#34;, &#34;xss&#34;, &#34;`codeExec`&#34;, &#34;crlf&#34;, &#34;lfileii&#34;, &#34;rfileii&#34;, &#34;webshell&#34;, &#34;vvip&#34;, &#34;other&#34;]
      * 
      */
     @Import(name="regularTypes")
     private @Nullable Output<List<String>> regularTypes;
 
     /**
-     * @return Regular rule type, when wafGroup appears in tags, this value can be filled in, optional values:[&#34;sqli&#34;, &#34;xss&#34;, &#34;codeExec&#34;, &#34;crlf&#34;, &#34;lfileii&#34;, &#34;rfileii&#34;, &#34;webshell&#34;, &#34;vvip&#34;, &#34;other&#34;]
+     * @return Regular rule type, when `wafGroup` appears in tags, this value can be filled in, optional values:[&#34;sqli&#34;, &#34;xss&#34;, &#34;`codeExec`&#34;, &#34;crlf&#34;, &#34;lfileii&#34;, &#34;rfileii&#34;, &#34;webshell&#34;, &#34;vvip&#34;, &#34;other&#34;]
      * 
      */
     public Optional<Output<List<String>>> regularTypes() {
@@ -214,14 +222,18 @@ public final class WafRuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name of the protection rule. The name can be up to 64 characters in length and can contain letters, digits, and underscores (_). **NOTE:** This parameter cannot be modified when policy is of type `regionBlock`.
+     * The name of the protection rule. The name can be up to 64 characters in length and can contain letters, digits, and underscores (_).
+     * 
+     * &gt; **NOTE:** This parameter cannot be modified when policy is of type `regionBlock`.
      * 
      */
     @Import(name="ruleName")
     private @Nullable Output<String> ruleName;
 
     /**
-     * @return The name of the protection rule. The name can be up to 64 characters in length and can contain letters, digits, and underscores (_). **NOTE:** This parameter cannot be modified when policy is of type `regionBlock`.
+     * @return The name of the protection rule. The name can be up to 64 characters in length and can contain letters, digits, and underscores (_).
+     * 
+     * &gt; **NOTE:** This parameter cannot be modified when policy is of type `regionBlock`.
      * 
      */
     public Optional<Output<String>> ruleName() {
@@ -244,14 +256,14 @@ public final class WafRuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the waf rule. Valid values: `on` and `off`. Default value: on.
+     * The status of the waf rule. Valid values: `on` and `off`. Default value: `on`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the waf rule. Valid values: `on` and `off`. Default value: on.
+     * @return The status of the waf rule. Valid values: `on` and `off`. Default value: `on`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -259,14 +271,18 @@ public final class WafRuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The id of the waf rule group. The default value is &#34;1012&#34;. Multiple rules are separated by commas. **NOTE:** This parameter is valid only when policy is of type `wafGroup`.
+     * The id of the waf rule group. The default value is &#34;1012&#34;. Multiple rules are separated by commas.
+     * 
+     * &gt; **NOTE:** This parameter is valid only when policy is of type `wafGroup`.
      * 
      */
     @Import(name="wafGroupIds")
     private @Nullable Output<String> wafGroupIds;
 
     /**
-     * @return The id of the waf rule group. The default value is &#34;1012&#34;. Multiple rules are separated by commas. **NOTE:** This parameter is valid only when policy is of type `wafGroup`.
+     * @return The id of the waf rule group. The default value is &#34;1012&#34;. Multiple rules are separated by commas.
+     * 
+     * &gt; **NOTE:** This parameter is valid only when policy is of type `wafGroup`.
      * 
      */
     public Optional<Output<String>> wafGroupIds() {
@@ -335,7 +351,9 @@ public final class WafRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ccStatus Specifies whether to enable rate limiting. Valid values: `on` and `off`. **NOTE:** This parameter is required when policy is of type `customAcl`.
+         * @param ccStatus Specifies whether to enable rate limiting. Valid values: `on` and `off`.
+         * 
+         * &gt; **NOTE:** This parameter is required when policy is of type `customAcl`.
          * 
          * @return builder
          * 
@@ -346,7 +364,9 @@ public final class WafRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ccStatus Specifies whether to enable rate limiting. Valid values: `on` and `off`. **NOTE:** This parameter is required when policy is of type `customAcl`.
+         * @param ccStatus Specifies whether to enable rate limiting. Valid values: `on` and `off`.
+         * 
+         * &gt; **NOTE:** This parameter is required when policy is of type `customAcl`.
          * 
          * @return builder
          * 
@@ -377,7 +397,9 @@ public final class WafRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param conditions Conditions that trigger the rule. See `conditions` below. **NOTE:** This parameter is required when policy is of type `customAcl` or `whitelist`.
+         * @param conditions Conditions that trigger the rule. See `conditions` below.
+         * 
+         * &gt; **NOTE:** This parameter is required when policy is of type `customAcl` or `whitelist`.
          * 
          * @return builder
          * 
@@ -388,7 +410,9 @@ public final class WafRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param conditions Conditions that trigger the rule. See `conditions` below. **NOTE:** This parameter is required when policy is of type `customAcl` or `whitelist`.
+         * @param conditions Conditions that trigger the rule. See `conditions` below.
+         * 
+         * &gt; **NOTE:** This parameter is required when policy is of type `customAcl` or `whitelist`.
          * 
          * @return builder
          * 
@@ -398,7 +422,9 @@ public final class WafRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param conditions Conditions that trigger the rule. See `conditions` below. **NOTE:** This parameter is required when policy is of type `customAcl` or `whitelist`.
+         * @param conditions Conditions that trigger the rule. See `conditions` below.
+         * 
+         * &gt; **NOTE:** This parameter is required when policy is of type `customAcl` or `whitelist`.
          * 
          * @return builder
          * 
@@ -408,7 +434,7 @@ public final class WafRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param defenseScene The type of protection policy. The following scenarios are supported:-waf_group:Web basic protection-custom_acl: Custom protection policy-whitelist: whitelist
+         * @param defenseScene (String) The type of protection policy. The following scenarios are supported:-`wafGroup`:Web basic protection-`customAcl`: Custom protection policy-whitelist: whitelist
          * 
          * @return builder
          * 
@@ -419,7 +445,7 @@ public final class WafRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param defenseScene The type of protection policy. The following scenarios are supported:-waf_group:Web basic protection-custom_acl: Custom protection policy-whitelist: whitelist
+         * @param defenseScene (String) The type of protection policy. The following scenarios are supported:-`wafGroup`:Web basic protection-`customAcl`: Custom protection policy-whitelist: whitelist
          * 
          * @return builder
          * 
@@ -450,7 +476,7 @@ public final class WafRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param gmtModified Revised the time. The date format is based on ISO8601 notation and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.
+         * @param gmtModified (String) Revised the time. The date format is based on ISO8601 notation and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.
          * 
          * @return builder
          * 
@@ -461,7 +487,7 @@ public final class WafRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param gmtModified Revised the time. The date format is based on ISO8601 notation and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.
+         * @param gmtModified (String) Revised the time. The date format is based on ISO8601 notation and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.
          * 
          * @return builder
          * 
@@ -534,7 +560,7 @@ public final class WafRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regularRules The regular expression.e, when wafGroup appears in tags, this value can be filled in, and only one list of six digits in string format can appear with regultypes.
+         * @param regularRules The regular expression.e, when `wafGroup` appears in tags, this value can be filled in, and only one list of six digits in string format can appear with regultypes.
          * 
          * @return builder
          * 
@@ -545,7 +571,7 @@ public final class WafRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regularRules The regular expression.e, when wafGroup appears in tags, this value can be filled in, and only one list of six digits in string format can appear with regultypes.
+         * @param regularRules The regular expression.e, when `wafGroup` appears in tags, this value can be filled in, and only one list of six digits in string format can appear with regultypes.
          * 
          * @return builder
          * 
@@ -555,7 +581,7 @@ public final class WafRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regularRules The regular expression.e, when wafGroup appears in tags, this value can be filled in, and only one list of six digits in string format can appear with regultypes.
+         * @param regularRules The regular expression.e, when `wafGroup` appears in tags, this value can be filled in, and only one list of six digits in string format can appear with regultypes.
          * 
          * @return builder
          * 
@@ -565,7 +591,7 @@ public final class WafRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regularTypes Regular rule type, when wafGroup appears in tags, this value can be filled in, optional values:[&#34;sqli&#34;, &#34;xss&#34;, &#34;codeExec&#34;, &#34;crlf&#34;, &#34;lfileii&#34;, &#34;rfileii&#34;, &#34;webshell&#34;, &#34;vvip&#34;, &#34;other&#34;]
+         * @param regularTypes Regular rule type, when `wafGroup` appears in tags, this value can be filled in, optional values:[&#34;sqli&#34;, &#34;xss&#34;, &#34;`codeExec`&#34;, &#34;crlf&#34;, &#34;lfileii&#34;, &#34;rfileii&#34;, &#34;webshell&#34;, &#34;vvip&#34;, &#34;other&#34;]
          * 
          * @return builder
          * 
@@ -576,7 +602,7 @@ public final class WafRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regularTypes Regular rule type, when wafGroup appears in tags, this value can be filled in, optional values:[&#34;sqli&#34;, &#34;xss&#34;, &#34;codeExec&#34;, &#34;crlf&#34;, &#34;lfileii&#34;, &#34;rfileii&#34;, &#34;webshell&#34;, &#34;vvip&#34;, &#34;other&#34;]
+         * @param regularTypes Regular rule type, when `wafGroup` appears in tags, this value can be filled in, optional values:[&#34;sqli&#34;, &#34;xss&#34;, &#34;`codeExec`&#34;, &#34;crlf&#34;, &#34;lfileii&#34;, &#34;rfileii&#34;, &#34;webshell&#34;, &#34;vvip&#34;, &#34;other&#34;]
          * 
          * @return builder
          * 
@@ -586,7 +612,7 @@ public final class WafRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regularTypes Regular rule type, when wafGroup appears in tags, this value can be filled in, optional values:[&#34;sqli&#34;, &#34;xss&#34;, &#34;codeExec&#34;, &#34;crlf&#34;, &#34;lfileii&#34;, &#34;rfileii&#34;, &#34;webshell&#34;, &#34;vvip&#34;, &#34;other&#34;]
+         * @param regularTypes Regular rule type, when `wafGroup` appears in tags, this value can be filled in, optional values:[&#34;sqli&#34;, &#34;xss&#34;, &#34;`codeExec`&#34;, &#34;crlf&#34;, &#34;lfileii&#34;, &#34;rfileii&#34;, &#34;webshell&#34;, &#34;vvip&#34;, &#34;other&#34;]
          * 
          * @return builder
          * 
@@ -627,7 +653,9 @@ public final class WafRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ruleName The name of the protection rule. The name can be up to 64 characters in length and can contain letters, digits, and underscores (_). **NOTE:** This parameter cannot be modified when policy is of type `regionBlock`.
+         * @param ruleName The name of the protection rule. The name can be up to 64 characters in length and can contain letters, digits, and underscores (_).
+         * 
+         * &gt; **NOTE:** This parameter cannot be modified when policy is of type `regionBlock`.
          * 
          * @return builder
          * 
@@ -638,7 +666,9 @@ public final class WafRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ruleName The name of the protection rule. The name can be up to 64 characters in length and can contain letters, digits, and underscores (_). **NOTE:** This parameter cannot be modified when policy is of type `regionBlock`.
+         * @param ruleName The name of the protection rule. The name can be up to 64 characters in length and can contain letters, digits, and underscores (_).
+         * 
+         * &gt; **NOTE:** This parameter cannot be modified when policy is of type `regionBlock`.
          * 
          * @return builder
          * 
@@ -679,7 +709,7 @@ public final class WafRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the waf rule. Valid values: `on` and `off`. Default value: on.
+         * @param status The status of the waf rule. Valid values: `on` and `off`. Default value: `on`.
          * 
          * @return builder
          * 
@@ -690,7 +720,7 @@ public final class WafRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the waf rule. Valid values: `on` and `off`. Default value: on.
+         * @param status The status of the waf rule. Valid values: `on` and `off`. Default value: `on`.
          * 
          * @return builder
          * 
@@ -700,7 +730,9 @@ public final class WafRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param wafGroupIds The id of the waf rule group. The default value is &#34;1012&#34;. Multiple rules are separated by commas. **NOTE:** This parameter is valid only when policy is of type `wafGroup`.
+         * @param wafGroupIds The id of the waf rule group. The default value is &#34;1012&#34;. Multiple rules are separated by commas.
+         * 
+         * &gt; **NOTE:** This parameter is valid only when policy is of type `wafGroup`.
          * 
          * @return builder
          * 
@@ -711,7 +743,9 @@ public final class WafRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param wafGroupIds The id of the waf rule group. The default value is &#34;1012&#34;. Multiple rules are separated by commas. **NOTE:** This parameter is valid only when policy is of type `wafGroup`.
+         * @param wafGroupIds The id of the waf rule group. The default value is &#34;1012&#34;. Multiple rules are separated by commas.
+         * 
+         * &gt; **NOTE:** This parameter is valid only when policy is of type `wafGroup`.
          * 
          * @return builder
          * 

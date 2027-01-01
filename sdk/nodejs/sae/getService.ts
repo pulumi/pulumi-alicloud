@@ -7,11 +7,11 @@ import * as utilities from "../utilities";
 /**
  * Using this data source can open SAE service automatically. If the service has been opened, it will return opened.
  *
- * For information about SAE and how to use it, see [What is SAE](https://help.aliyun.com/document_detail/125720.html).
- *
- * > **NOTE:** Available in v1.120.0+
+ * For information about SAE and how to use it, see [What is SAE](https://www.alibabacloud.com/help/doc-detail/125720.htm).
  *
  * > **NOTE:** The SAE service is not support in the international site.
+ *
+ * > **NOTE:** Available since v1.120.0+
  *
  * ## Example Usage
  *
@@ -37,7 +37,7 @@ export function getService(args?: GetServiceArgs, opts?: pulumi.InvokeOptions): 
  */
 export interface GetServiceArgs {
     /**
-     * Setting the value to `On` to enable the service. If has been enabled, return the result. Valid values: "On" or "Off". Default to "Off".
+     * Setting the value to `On` to enable the service. If has been enabled, return the result. Valid values: `On` or `Off`. Default to `Off`.
      *
      * > **NOTE:** Setting `enable = "On"` to open the SAE service that means you have read and agreed the [SAE Terms of Service](https://help.aliyun.com/document_detail/123775.html). The service can not closed once it is opened.
      */
@@ -54,18 +54,18 @@ export interface GetServiceResult {
      */
     readonly id: string;
     /**
-     * The current service enable status.
+     * (String) The current service enable status.
      */
     readonly status: string;
 }
 /**
  * Using this data source can open SAE service automatically. If the service has been opened, it will return opened.
  *
- * For information about SAE and how to use it, see [What is SAE](https://help.aliyun.com/document_detail/125720.html).
- *
- * > **NOTE:** Available in v1.120.0+
+ * For information about SAE and how to use it, see [What is SAE](https://www.alibabacloud.com/help/doc-detail/125720.htm).
  *
  * > **NOTE:** The SAE service is not support in the international site.
+ *
+ * > **NOTE:** Available since v1.120.0+
  *
  * ## Example Usage
  *
@@ -91,7 +91,7 @@ export function getServiceOutput(args?: GetServiceOutputArgs, opts?: pulumi.Invo
  */
 export interface GetServiceOutputArgs {
     /**
-     * Setting the value to `On` to enable the service. If has been enabled, return the result. Valid values: "On" or "Off". Default to "Off".
+     * Setting the value to `On` to enable the service. If has been enabled, return the result. Valid values: `On` or `Off`. Default to `Off`.
      *
      * > **NOTE:** Setting `enable = "On"` to open the SAE service that means you have read and agreed the [SAE Terms of Service](https://help.aliyun.com/document_detail/123775.html). The service can not closed once it is opened.
      */

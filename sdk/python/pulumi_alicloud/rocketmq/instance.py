@@ -112,12 +112,12 @@ class _InstanceState:
         Input properties used for looking up and filtering Instance resources.
 
         :param pulumi.Input[_builtins.str] instance_name: Two instances on a single account in the same region cannot have the same name. The length must be 3 to 64 characters. Chinese characters, English letters digits and hyphen are allowed.
-        :param pulumi.Input[_builtins.int] instance_status: The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
-        :param pulumi.Input[_builtins.int] instance_type: The edition of instance. 1 represents the postPaid edition, and 2 represents the platinum edition.
+        :param pulumi.Input[_builtins.int] instance_status: (Int) The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
+        :param pulumi.Input[_builtins.int] instance_type: (Int) The edition of instance. 1 represents the postPaid edition, and 2 represents the platinum edition.
         :param pulumi.Input[_builtins.str] name: Replaced by `instance_name` after version 1.97.0.
-        :param pulumi.Input[_builtins.str] release_time: Platinum edition instance expiration time.
+        :param pulumi.Input[_builtins.str] release_time: (String) Platinum edition instance expiration time.
         :param pulumi.Input[_builtins.str] remark: This attribute is a concise description of instance. The length cannot exceed 128.
-        :param pulumi.Input[_builtins.int] status: The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
+        :param pulumi.Input[_builtins.int] status: (Int) The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
                - Key: It can be up to 64 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It cannot be a null string.
                - Value: It can be up to 128 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It can be a null string.
@@ -158,7 +158,7 @@ class _InstanceState:
     @pulumi.getter(name="instanceStatus")
     def instance_status(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
+        (Int) The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
         """
         return pulumi.get(self, "instance_status")
 
@@ -170,7 +170,7 @@ class _InstanceState:
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The edition of instance. 1 represents the postPaid edition, and 2 represents the platinum edition.
+        (Int) The edition of instance. 1 represents the postPaid edition, and 2 represents the platinum edition.
         """
         return pulumi.get(self, "instance_type")
 
@@ -195,7 +195,7 @@ class _InstanceState:
     @pulumi.getter(name="releaseTime")
     def release_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Platinum edition instance expiration time.
+        (String) Platinum edition instance expiration time.
         """
         return pulumi.get(self, "release_time")
 
@@ -219,7 +219,7 @@ class _InstanceState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
+        (Int) The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
         """
         return pulumi.get(self, "status")
 
@@ -260,7 +260,7 @@ class Instance(pulumi.CustomResource):
 
         > **NOTE:** The number of instances in the same region cannot exceed 8. At present, the resource does not support region "mq-internet-access" and "ap-southeast-5".
 
-        > **NOTE:** Available in 1.51.0+
+        > **NOTE:** Available since v1.51.0+.
 
         ## Example Usage
 
@@ -316,7 +316,7 @@ class Instance(pulumi.CustomResource):
 
         > **NOTE:** The number of instances in the same region cannot exceed 8. At present, the resource does not support region "mq-internet-access" and "ap-southeast-5".
 
-        > **NOTE:** Available in 1.51.0+
+        > **NOTE:** Available since v1.51.0+.
 
         ## Example Usage
 
@@ -412,12 +412,12 @@ class Instance(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] instance_name: Two instances on a single account in the same region cannot have the same name. The length must be 3 to 64 characters. Chinese characters, English letters digits and hyphen are allowed.
-        :param pulumi.Input[_builtins.int] instance_status: The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
-        :param pulumi.Input[_builtins.int] instance_type: The edition of instance. 1 represents the postPaid edition, and 2 represents the platinum edition.
+        :param pulumi.Input[_builtins.int] instance_status: (Int) The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
+        :param pulumi.Input[_builtins.int] instance_type: (Int) The edition of instance. 1 represents the postPaid edition, and 2 represents the platinum edition.
         :param pulumi.Input[_builtins.str] name: Replaced by `instance_name` after version 1.97.0.
-        :param pulumi.Input[_builtins.str] release_time: Platinum edition instance expiration time.
+        :param pulumi.Input[_builtins.str] release_time: (String) Platinum edition instance expiration time.
         :param pulumi.Input[_builtins.str] remark: This attribute is a concise description of instance. The length cannot exceed 128.
-        :param pulumi.Input[_builtins.int] status: The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
+        :param pulumi.Input[_builtins.int] status: (Int) The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
                - Key: It can be up to 64 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It cannot be a null string.
                - Value: It can be up to 128 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It can be a null string.
@@ -470,7 +470,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="instanceStatus")
     def instance_status(self) -> pulumi.Output[_builtins.int]:
         """
-        The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
+        (Int) The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
         """
         return pulumi.get(self, "instance_status")
 
@@ -478,7 +478,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> pulumi.Output[_builtins.int]:
         """
-        The edition of instance. 1 represents the postPaid edition, and 2 represents the platinum edition.
+        (Int) The edition of instance. 1 represents the postPaid edition, and 2 represents the platinum edition.
         """
         return pulumi.get(self, "instance_type")
 
@@ -495,7 +495,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="releaseTime")
     def release_time(self) -> pulumi.Output[_builtins.str]:
         """
-        Platinum edition instance expiration time.
+        (String) Platinum edition instance expiration time.
         """
         return pulumi.get(self, "release_time")
 
@@ -511,7 +511,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.int]:
         """
-        The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
+        (Int) The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
         """
         return pulumi.get(self, "status")
 

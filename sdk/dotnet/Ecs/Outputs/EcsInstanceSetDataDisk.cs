@@ -18,7 +18,7 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly string? AutoSnapshotPolicyId;
         /// <summary>
-        /// The category of the disk. Valid values: `CloudEfficiency`, `CloudSsd`, `CloudEssd`, `Cloud`.
+        /// The category of the disk. Valid values: `Cloud`, `CloudAuto`, `CloudEfficiency`, `CloudEssd`, `CloudSsd`.
         /// </summary>
         public readonly string? DiskCategory;
         /// <summary>

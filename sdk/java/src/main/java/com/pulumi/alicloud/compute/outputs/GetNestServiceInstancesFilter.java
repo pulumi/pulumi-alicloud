@@ -13,7 +13,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetNestServiceInstancesFilter {
     /**
-     * @return The name of the service.
+     * @return The name of the filter. Valid Values: `Name`, `ServiceInstanceName`, `ServiceInstanceId`, `ServiceId`, `Version`, `Status`, `DeployType`, `ServiceType`, `OperationStartTimeBefore`, `OperationStartTimeAfter`, `OperationEndTimeBefore`, `OperationEndTimeAfter`, `OperatedServiceInstanceId`, `OperationServiceInstanceId`, `EnableInstanceOps`.
      * 
      */
     private @Nullable String name;
@@ -25,7 +25,7 @@ public final class GetNestServiceInstancesFilter {
 
     private GetNestServiceInstancesFilter() {}
     /**
-     * @return The name of the service.
+     * @return The name of the filter. Valid Values: `Name`, `ServiceInstanceName`, `ServiceInstanceId`, `ServiceId`, `Version`, `Status`, `DeployType`, `ServiceType`, `OperationStartTimeBefore`, `OperationStartTimeAfter`, `OperationEndTimeBefore`, `OperationEndTimeAfter`, `OperatedServiceInstanceId`, `OperationServiceInstanceId`, `EnableInstanceOps`.
      * 
      */
     public Optional<String> name() {

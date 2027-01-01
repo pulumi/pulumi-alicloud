@@ -130,14 +130,14 @@ public class Cluster extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.logicalRegionId);
     }
     /**
-     * The network type of the cluster that you want to create. Valid values: 1: classic network. 2: VPC.
+     * The network type of the cluster that you want to create. Valid values: `1`: classic network. 2: VPC.
      * 
      */
     @Export(name="networkMode", refs={Integer.class}, tree="[0]")
     private Output<Integer> networkMode;
 
     /**
-     * @return The network type of the cluster that you want to create. Valid values: 1: classic network. 2: VPC.
+     * @return The network type of the cluster that you want to create. Valid values: `1`: classic network. 2: VPC.
      * 
      */
     public Output<Integer> networkMode() {

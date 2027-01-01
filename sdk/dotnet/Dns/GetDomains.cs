@@ -120,6 +120,9 @@ namespace Pulumi.AliCloud.Dns
         [Input("domainNameRegex")]
         public string? DomainNameRegex { get; set; }
 
+        /// <summary>
+        /// Default to `False`. Set it to `True` can output more details about resource attributes.
+        /// </summary>
         [Input("enableDetails")]
         public bool? EnableDetails { get; set; }
 
@@ -227,6 +230,9 @@ namespace Pulumi.AliCloud.Dns
         [Input("domainNameRegex")]
         public Input<string>? DomainNameRegex { get; set; }
 
+        /// <summary>
+        /// Default to `False`. Set it to `True` can output more details about resource attributes.
+        /// </summary>
         [Input("enableDetails")]
         public Input<bool>? EnableDetails { get; set; }
 
@@ -325,17 +331,17 @@ namespace Pulumi.AliCloud.Dns
     public sealed class GetDomainsResult
     {
         /// <summary>
-        /// Indicates whether the domain is an Alibaba Cloud domain.
+        /// (Bool) Indicates whether the domain is an Alibaba Cloud domain.
         /// </summary>
         public readonly bool? AliDomain;
         public readonly string? DomainNameRegex;
         /// <summary>
-        /// A list of domains. Each element contains the following attributes:
+        /// A list of domains.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDomainsDomainResult> Domains;
         public readonly bool? EnableDetails;
         /// <summary>
-        /// Id of group that contains the domain.
+        /// (String) Id of group that contains the domain.
         /// </summary>
         public readonly string? GroupId;
         public readonly string? GroupNameRegex;
@@ -344,29 +350,32 @@ namespace Pulumi.AliCloud.Dns
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of domain IDs.
+        /// (List) A list of domain IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// Cloud analysis product ID of the domain.
+        /// (String) Cloud analysis product ID of the domain.
         /// </summary>
         public readonly string? InstanceId;
         public readonly string? KeyWord;
         public readonly string? Lang;
         /// <summary>
-        /// A list of domain names.
+        /// (List) A list of domain names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The Id of resource group which the dns belongs.
+        /// (String) The Id of resource group which the dns belongs.
         /// </summary>
         public readonly string? ResourceGroupId;
         public readonly string? SearchMode;
         public readonly bool? Starmark;
+        /// <summary>
+        /// (Map) The tags of the domain.
+        /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
         /// <summary>
-        /// Cloud resolution version ID.
+        /// (String) Cloud resolution version ID.
         /// </summary>
         public readonly string? VersionCode;
 

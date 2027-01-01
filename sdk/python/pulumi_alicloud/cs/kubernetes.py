@@ -78,43 +78,47 @@ class KubernetesArgs:
 
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] master_instance_types: The instance type of master node. Specify one type for single AZ Cluster, three types for MultiAZ Cluster.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] master_vswitch_ids: The vswitches used by master, you can specific 3 or 5 vswitches because of the amount of masters. Detailed below.
-        :param pulumi.Input[Sequence[pulumi.Input['KubernetesAddonArgs']]] addons: The addon you want to install in cluster. See `addons` below. Only works for **Create** Operation, use resource cs_kubernetes_addon to manage addons if cluster is created.
+        :param pulumi.Input[Sequence[pulumi.Input['KubernetesAddonArgs']]] addons: The addon you want to install in cluster. See `addons` below. Only works for **Create** Operation, use resource `cs_kubernetes_addon` to manage addons if cluster is created.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] api_audiences: A list of API audiences for [Service Account Token Volume Projection](https://www.alibabacloud.com/help/doc-detail/160384.htm). Set this to `["https://kubernetes.default.svc"]` if you want to enable the Token Volume Projection feature requires specifying `service_account_issuer` as well. From cluster version 1.22+, Service Account Token Volume Projection will be enabled by default.
-        :param pulumi.Input[_builtins.str] client_cert: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
-        :param pulumi.Input[_builtins.str] client_key: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
-        :param pulumi.Input[_builtins.str] cluster_ca_cert: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.cluster_cert attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
+        :param pulumi.Input[_builtins.str] client_cert: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_cert` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
+        :param pulumi.Input[_builtins.str] client_key: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_key` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
+        :param pulumi.Input[_builtins.str] cluster_ca_cert: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.cluster_cert` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
                
-               *Removed params*
+               Removed params:
+               
+               The following parameters have been removed from the resource. Use `cs.NodePool` to manage worker nodes instead.
+               
+               `master_instance_type`, `worker_instance_type`, `vswitch_id`, `vswitch_ids`, `force_update`, `log_config`, `cluster_network_type`, `worker_data_disk_category`, `worker_data_disk_size`, `worker_numbers`, `nodes`, `exclude_autoscaler_nodes`, `kube_config`, `availability_zone`, `worker_number`, `worker_vswitch_ids`, `worker_instance_types`, `worker_instance_charge_type`, `worker_period`, `worker_period_unit`, `worker_auto_renew`, `worker_auto_renew_period`, `worker_disk_category`, `worker_disk_size`, `worker_data_disks`, `node_port_range`, `cpu_policy`, `user_data`, `taints`, `worker_disk_performance_level`, `worker_disk_snapshot_policy_id`
         :param pulumi.Input[_builtins.str] cluster_domain: Cluster local domain name, Default to `cluster.local`. A domain name consists of one or more sections separated by a decimal point (.), each of which is up to 63 characters long, and can be lowercase, numerals, and underscores (-), and must be lowercase or numerals at the beginning and end.
         :param pulumi.Input[_builtins.str] custom_san: Customize the certificate SAN, multiple IP or domain names are separated by English commas (,).
         :param pulumi.Input[Sequence[pulumi.Input['KubernetesDeleteOptionArgs']]] delete_options: Delete options, only work for deleting resource. Make sure you have run `pulumi up` to make the configuration applied. See `delete_options` below.
-        :param pulumi.Input[_builtins.bool] deletion_protection: Whether to enable cluster deletion protection.
+        :param pulumi.Input[_builtins.bool] deletion_protection: Whether to enable cluster deletion protection. Default Value: `false`.
         :param pulumi.Input[_builtins.bool] enable_ssh: Enable login to the node through SSH. Default to `false`.
         :param pulumi.Input[_builtins.str] image_id: Custom Image support. Must be based on AliyunLinux or AliyunLinux3.
         :param pulumi.Input[_builtins.bool] install_cloud_monitor: Install cloud monitor agent on ECS. Default to `true`.
-        :param pulumi.Input[_builtins.bool] is_enterprise_security_group: Enable to create advanced security group. default: false. See [Advanced security group](https://www.alibabacloud.com/help/doc-detail/120621.htm). Only works for **Create** Operation.
+        :param pulumi.Input[_builtins.bool] is_enterprise_security_group: Enable to create advanced security group. default: `false`. See [Advanced security group](https://www.alibabacloud.com/help/doc-detail/120621.htm). Only works for **Create** Operation. It conflicts with `security_group_id`.
         :param pulumi.Input[_builtins.str] key_name: The keypair of ssh login cluster node, you have to create it first. You have to specify one of `password` `key_name` `kms_encrypted_password` fields.
-        :param pulumi.Input[_builtins.str] kms_encrypted_password: An KMS encrypts password used to a cs kubernetes. You have to specify one of `password` `key_name` `kms_encrypted_password` fields.
+        :param pulumi.Input[_builtins.str] kms_encrypted_password: An KMS encrypts password used to a cs kubernetes. You have to specify one of `password` `key_name` `kms_encrypted_password` fields. This parameter conflicts with `password`, `key_name`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] kms_encryption_context: An KMS encryption context used to decrypt `kms_encrypted_password` before creating or updating a cs kubernetes with `kms_encrypted_password`. See [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm). It is valid when `kms_encrypted_password` is set.
-        :param pulumi.Input[_builtins.str] load_balancer_spec: The cluster api server load balancer instance specification. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation. The spec will not take effect because the charge of the load balancer has been changed to PayByCLCU.
-        :param pulumi.Input[_builtins.bool] master_auto_renew: Enable master payment auto-renew, defaults to false.
-        :param pulumi.Input[_builtins.int] master_auto_renew_period: Master payment auto-renew period, it can be one of {1, 2, 3, 6, 12}.
+        :param pulumi.Input[_builtins.str] load_balancer_spec: The cluster api server load balancer instance specification. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation. The spec will not take effect because the charge of the load balancer has been changed to PayByCLCU. Valid values: `slb.s1.small`, `slb.s2.small`, `slb.s2.medium`, `slb.s3.small`, `slb.s3.medium`, `slb.s3.large`.
+        :param pulumi.Input[_builtins.bool] master_auto_renew: Enable master payment auto-renew, defaults to `false`.
+        :param pulumi.Input[_builtins.int] master_auto_renew_period: Master payment auto-renew period, it can be one of {1, 2, 3, 6, 12}. Default Value: `1`.
         :param pulumi.Input[_builtins.str] master_disk_category: The system disk category of master node. Its valid value are `cloud_ssd`, `cloud_essd` and `cloud_efficiency`. Default to `cloud_efficiency`.
         :param pulumi.Input[_builtins.str] master_disk_performance_level: Master node system disk performance level. When `master_disk_category` values `cloud_essd`, the optional values are `PL0`, `PL1`, `PL2` or `PL3`, but the specific performance level is related to the disk capacity. For more information, see [Enhanced SSDs](https://www.alibabacloud.com/help/doc-detail/122389.htm). Default is `PL1`.
-        :param pulumi.Input[_builtins.int] master_disk_size: The system disk size of master node. Its valid value range [20~500] in GB. Default to 20.
+        :param pulumi.Input[_builtins.int] master_disk_size: The system disk size of master node. Its valid value range [20~500] in GB. Default to `40`.
         :param pulumi.Input[_builtins.str] master_disk_snapshot_policy_id: Master node system disk auto snapshot policy.
                
-               *Computed params*
+               Computed params:
         :param pulumi.Input[_builtins.str] master_instance_charge_type: Master payment type. or `PostPaid` or `PrePaid`, defaults to `PostPaid`. If value is `PrePaid`, the files `master_period`, `master_period_unit`, `master_auto_renew` and `master_auto_renew_period` are required.
-        :param pulumi.Input[_builtins.int] master_period: Master payment period.Its valid value is one of {1, 2, 3, 6, 12, 24, 36, 48, 60}.
-        :param pulumi.Input[_builtins.str] master_period_unit: Master payment period unit, the valid value is `Month`.
+        :param pulumi.Input[_builtins.int] master_period: Master payment period.Its valid value is one of {1, 2, 3, 6, 12, 24, 36, 48, 60}. Default Value: `1`.
+        :param pulumi.Input[_builtins.str] master_period_unit: Master payment period unit, the valid value is `Month`, `Week`. Default Value: `Month`. Valid values: `Week`, `Month`.
         :param pulumi.Input[_builtins.str] name: The kubernetes cluster's name. It is unique in one Alicloud account.
-        :param pulumi.Input[_builtins.str] name_prefix: The kubernetes cluster name's prefix. It is conflict with `name`. If it is specified, terraform will using it to build the only cluster name. Default to "Terraform-Creation".
-        :param pulumi.Input[_builtins.bool] new_nat_gateway: Whether to create a new nat gateway while creating kubernetes cluster. Default to true. Then openapi in Alibaba Cloud are not all on intranet, So turn this option on is a good choice. Your cluster nodes and applications will have public network access. If there is a NAT gateway in the selected VPC, ACK will use this gateway by default; if there is no NAT gateway in the selected VPC, ACK will create a new NAT gateway for you and automatically configure SNAT rules. Only works for **Create** Operation.
-        :param pulumi.Input[_builtins.int] node_cidr_mask: The node cidr block to specific how many pods can run on single node. 24-28 is allowed. 24 means 2^(32-24)-1=255 and the node can run at most 255 pods. default: 24
+        :param pulumi.Input[_builtins.str] name_prefix: The kubernetes cluster name's prefix. It is conflict with `name`. If it is specified, terraform will using it to build the only cluster name. Default to `Terraform-Creation`.
+        :param pulumi.Input[_builtins.bool] new_nat_gateway: Whether to create a new nat gateway while creating kubernetes cluster. Default to `true`. Then openapi in Alibaba Cloud are not all on intranet, So turn this option on is a good choice. Your cluster nodes and applications will have public network access. If there is a NAT gateway in the selected VPC, ACK will use this gateway by default; if there is no NAT gateway in the selected VPC, ACK will create a new NAT gateway for you and automatically configure SNAT rules. Only works for **Create** Operation.
+        :param pulumi.Input[_builtins.int] node_cidr_mask: The node cidr block to specific how many pods can run on single node. 24-28 is allowed. 24 means 2^(32-24)-1=255 and the node can run at most 255 pods. default: `24`
         :param pulumi.Input[_builtins.str] node_name_mode: Each node name consists of a prefix, an IP substring, and a suffix, the input format is `customized,<prefix>,IPSubStringLen,<suffix>`. For example "customized,aliyun.com-,5,-test", if the node IP address is 192.168.59.176, the prefix is aliyun.com-, IP substring length is 5, and the suffix is -test, the node name will be aliyun.com-59176-test.
-        :param pulumi.Input[_builtins.str] os_type: The operating system of the nodes that run pods, its valid value is either `Linux` or `Windows`. Default to `Linux`.
-        :param pulumi.Input[_builtins.str] password: The password of ssh login cluster node. You have to specify one of `password` `key_name` `kms_encrypted_password` fields.
+        :param pulumi.Input[_builtins.str] os_type: The operating system of the nodes that run pods, its valid value is either `Linux` or `Windows`. Default to `Linux`. Valid values: `Windows`, `Linux`.
+        :param pulumi.Input[_builtins.str] password: The password of ssh login cluster node. You have to specify one of `password` `key_name` `kms_encrypted_password` fields. This parameter conflicts with `key_name`, `kms_encrypted_password`.
         :param pulumi.Input[_builtins.str] platform: The architecture of the nodes that run pods, its valid value `AliyunLinux`, `AliyunLinux3`. Default to `AliyunLinux3`.
         :param pulumi.Input[_builtins.str] pod_cidr: [Flannel Specific] The CIDR block for the pod network when using Flannel.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] pod_vswitch_ids: [Terway Specific] The vswitches for the pod network when using Terway. It is recommended that `pod_vswitch_ids` is not belong to `worker_vswitch_ids` and `master_vswitch_ids` but must be in same availability zones. Only works for **Create** Operation.
@@ -126,15 +130,15 @@ class KubernetesArgs:
         :param pulumi.Input[_builtins.str] security_group_id: The ID of the security group to which the ECS instances in the cluster belong. If it is not specified, a new Security group will be built.
         :param pulumi.Input[_builtins.str] service_account_issuer: The issuer of the Service Account token for [Service Account Token Volume Projection](https://www.alibabacloud.com/help/doc-detail/160384.htm), corresponds to the `iss` field in the token payload. Set this to `"https://kubernetes.default.svc"` to enable the Token Volume Projection feature (requires specifying `api_audiences` as well). From cluster version 1.22+, Service Account Token Volume Projection will be enabled by default.
         :param pulumi.Input[_builtins.str] service_cidr: The CIDR block for the service network. It cannot be duplicated with the VPC CIDR and CIDR used by Kubernetes cluster in VPC, cannot be modified after creation.
-        :param pulumi.Input[_builtins.bool] skip_set_certificate_authority: Configure whether to save certificate authority data for your cluster to attribute `certificate_authority`.For cluster security, recommended configuration as `true`. Will be removed with attribute certificate_authority removed.
+        :param pulumi.Input[_builtins.bool] skip_set_certificate_authority: Configure whether to save certificate authority data for your cluster to attribute `certificate_authority`.For cluster security, recommended configuration as `true`. Will be removed with attribute `certificate_authority` removed.
                
-               *Network params*
-        :param pulumi.Input[_builtins.bool] slb_internet_enabled: Whether to create internet load balancer for API Server. Default to true. Only works for **Create** Operation.
+               Network params:
+        :param pulumi.Input[_builtins.bool] slb_internet_enabled: Whether to create internet load balancer for API Server. Default to `true`. Only works for **Create** Operation.
                
                > **NOTE:** If you want to use `Terway` as CNI network plugin, You need to specify the `pod_vswitch_ids` field and addons with `terway-eniip`.
                If you want to use `Flannel` as CNI network plugin, You need to specify the `pod_cidr` field and addons with `flannel`.
                
-               *Master params*
+               Master params:
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Default nil, A map of tags assigned to the kubernetes cluster and work nodes.
         :param pulumi.Input[_builtins.str] timezone: When you create a cluster, set the time zones for the Master and Worker nodes. You can only change the managed node time zone if you create a cluster. Once the cluster is created, you can only change the time zone of the Worker node.
         :param pulumi.Input[_builtins.str] user_ca: The path of customized CA cert, you can use this CA to sign client certs to connect your cluster.
@@ -286,7 +290,7 @@ class KubernetesArgs:
     @pulumi.getter
     def addons(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['KubernetesAddonArgs']]]]:
         """
-        The addon you want to install in cluster. See `addons` below. Only works for **Create** Operation, use resource cs_kubernetes_addon to manage addons if cluster is created.
+        The addon you want to install in cluster. See `addons` below. Only works for **Create** Operation, use resource `cs_kubernetes_addon` to manage addons if cluster is created.
         """
         return pulumi.get(self, "addons")
 
@@ -311,7 +315,7 @@ class KubernetesArgs:
     @_utilities.deprecated("""Field 'client_cert' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.client_cert' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/client-cert.pem) for replace it.""")
     def client_cert(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
+        From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_cert` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
         """
         return pulumi.get(self, "client_cert")
 
@@ -324,7 +328,7 @@ class KubernetesArgs:
     @_utilities.deprecated("""Field 'client_key' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.client_key' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/client-key.pem) for replace it.""")
     def client_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
+        From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_key` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
         """
         return pulumi.get(self, "client_key")
 
@@ -337,9 +341,13 @@ class KubernetesArgs:
     @_utilities.deprecated("""Field 'cluster_ca_cert' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.cluster_cert' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.""")
     def cluster_ca_cert(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.cluster_cert attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
+        From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.cluster_cert` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
 
-        *Removed params*
+        Removed params:
+
+        The following parameters have been removed from the resource. Use `cs.NodePool` to manage worker nodes instead.
+
+        `master_instance_type`, `worker_instance_type`, `vswitch_id`, `vswitch_ids`, `force_update`, `log_config`, `cluster_network_type`, `worker_data_disk_category`, `worker_data_disk_size`, `worker_numbers`, `nodes`, `exclude_autoscaler_nodes`, `kube_config`, `availability_zone`, `worker_number`, `worker_vswitch_ids`, `worker_instance_types`, `worker_instance_charge_type`, `worker_period`, `worker_period_unit`, `worker_auto_renew`, `worker_auto_renew_period`, `worker_disk_category`, `worker_disk_size`, `worker_data_disks`, `node_port_range`, `cpu_policy`, `user_data`, `taints`, `worker_disk_performance_level`, `worker_disk_snapshot_policy_id`
         """
         return pulumi.get(self, "cluster_ca_cert")
 
@@ -387,7 +395,7 @@ class KubernetesArgs:
     @pulumi.getter(name="deletionProtection")
     def deletion_protection(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to enable cluster deletion protection.
+        Whether to enable cluster deletion protection. Default Value: `false`.
         """
         return pulumi.get(self, "deletion_protection")
 
@@ -435,7 +443,7 @@ class KubernetesArgs:
     @pulumi.getter(name="isEnterpriseSecurityGroup")
     def is_enterprise_security_group(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Enable to create advanced security group. default: false. See [Advanced security group](https://www.alibabacloud.com/help/doc-detail/120621.htm). Only works for **Create** Operation.
+        Enable to create advanced security group. default: `false`. See [Advanced security group](https://www.alibabacloud.com/help/doc-detail/120621.htm). Only works for **Create** Operation. It conflicts with `security_group_id`.
         """
         return pulumi.get(self, "is_enterprise_security_group")
 
@@ -459,7 +467,7 @@ class KubernetesArgs:
     @pulumi.getter(name="kmsEncryptedPassword")
     def kms_encrypted_password(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        An KMS encrypts password used to a cs kubernetes. You have to specify one of `password` `key_name` `kms_encrypted_password` fields.
+        An KMS encrypts password used to a cs kubernetes. You have to specify one of `password` `key_name` `kms_encrypted_password` fields. This parameter conflicts with `password`, `key_name`.
         """
         return pulumi.get(self, "kms_encrypted_password")
 
@@ -484,7 +492,7 @@ class KubernetesArgs:
     @_utilities.deprecated("""Field 'load_balancer_spec' has been deprecated from provider version 1.232.0. The spec will not take effect because the charge of the load balancer has been changed to PayByCLCU""")
     def load_balancer_spec(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The cluster api server load balancer instance specification. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation. The spec will not take effect because the charge of the load balancer has been changed to PayByCLCU.
+        The cluster api server load balancer instance specification. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation. The spec will not take effect because the charge of the load balancer has been changed to PayByCLCU. Valid values: `slb.s1.small`, `slb.s2.small`, `slb.s2.medium`, `slb.s3.small`, `slb.s3.medium`, `slb.s3.large`.
         """
         return pulumi.get(self, "load_balancer_spec")
 
@@ -496,7 +504,7 @@ class KubernetesArgs:
     @pulumi.getter(name="masterAutoRenew")
     def master_auto_renew(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Enable master payment auto-renew, defaults to false.
+        Enable master payment auto-renew, defaults to `false`.
         """
         return pulumi.get(self, "master_auto_renew")
 
@@ -508,7 +516,7 @@ class KubernetesArgs:
     @pulumi.getter(name="masterAutoRenewPeriod")
     def master_auto_renew_period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Master payment auto-renew period, it can be one of {1, 2, 3, 6, 12}.
+        Master payment auto-renew period, it can be one of {1, 2, 3, 6, 12}. Default Value: `1`.
         """
         return pulumi.get(self, "master_auto_renew_period")
 
@@ -544,7 +552,7 @@ class KubernetesArgs:
     @pulumi.getter(name="masterDiskSize")
     def master_disk_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The system disk size of master node. Its valid value range [20~500] in GB. Default to 20.
+        The system disk size of master node. Its valid value range [20~500] in GB. Default to `40`.
         """
         return pulumi.get(self, "master_disk_size")
 
@@ -558,7 +566,7 @@ class KubernetesArgs:
         """
         Master node system disk auto snapshot policy.
 
-        *Computed params*
+        Computed params:
         """
         return pulumi.get(self, "master_disk_snapshot_policy_id")
 
@@ -582,7 +590,7 @@ class KubernetesArgs:
     @pulumi.getter(name="masterPeriod")
     def master_period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Master payment period.Its valid value is one of {1, 2, 3, 6, 12, 24, 36, 48, 60}.
+        Master payment period.Its valid value is one of {1, 2, 3, 6, 12, 24, 36, 48, 60}. Default Value: `1`.
         """
         return pulumi.get(self, "master_period")
 
@@ -594,7 +602,7 @@ class KubernetesArgs:
     @pulumi.getter(name="masterPeriodUnit")
     def master_period_unit(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Master payment period unit, the valid value is `Month`.
+        Master payment period unit, the valid value is `Month`, `Week`. Default Value: `Month`. Valid values: `Week`, `Month`.
         """
         return pulumi.get(self, "master_period_unit")
 
@@ -619,7 +627,7 @@ class KubernetesArgs:
     @_utilities.deprecated("""Field 'name_prefix' has been deprecated from provider version 1.75.0.""")
     def name_prefix(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The kubernetes cluster name's prefix. It is conflict with `name`. If it is specified, terraform will using it to build the only cluster name. Default to "Terraform-Creation".
+        The kubernetes cluster name's prefix. It is conflict with `name`. If it is specified, terraform will using it to build the only cluster name. Default to `Terraform-Creation`.
         """
         return pulumi.get(self, "name_prefix")
 
@@ -631,7 +639,7 @@ class KubernetesArgs:
     @pulumi.getter(name="newNatGateway")
     def new_nat_gateway(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to create a new nat gateway while creating kubernetes cluster. Default to true. Then openapi in Alibaba Cloud are not all on intranet, So turn this option on is a good choice. Your cluster nodes and applications will have public network access. If there is a NAT gateway in the selected VPC, ACK will use this gateway by default; if there is no NAT gateway in the selected VPC, ACK will create a new NAT gateway for you and automatically configure SNAT rules. Only works for **Create** Operation.
+        Whether to create a new nat gateway while creating kubernetes cluster. Default to `true`. Then openapi in Alibaba Cloud are not all on intranet, So turn this option on is a good choice. Your cluster nodes and applications will have public network access. If there is a NAT gateway in the selected VPC, ACK will use this gateway by default; if there is no NAT gateway in the selected VPC, ACK will create a new NAT gateway for you and automatically configure SNAT rules. Only works for **Create** Operation.
         """
         return pulumi.get(self, "new_nat_gateway")
 
@@ -643,7 +651,7 @@ class KubernetesArgs:
     @pulumi.getter(name="nodeCidrMask")
     def node_cidr_mask(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The node cidr block to specific how many pods can run on single node. 24-28 is allowed. 24 means 2^(32-24)-1=255 and the node can run at most 255 pods. default: 24
+        The node cidr block to specific how many pods can run on single node. 24-28 is allowed. 24 means 2^(32-24)-1=255 and the node can run at most 255 pods. default: `24`
         """
         return pulumi.get(self, "node_cidr_mask")
 
@@ -667,7 +675,7 @@ class KubernetesArgs:
     @pulumi.getter(name="osType")
     def os_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The operating system of the nodes that run pods, its valid value is either `Linux` or `Windows`. Default to `Linux`.
+        The operating system of the nodes that run pods, its valid value is either `Linux` or `Windows`. Default to `Linux`. Valid values: `Windows`, `Linux`.
         """
         return pulumi.get(self, "os_type")
 
@@ -679,7 +687,7 @@ class KubernetesArgs:
     @pulumi.getter
     def password(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The password of ssh login cluster node. You have to specify one of `password` `key_name` `kms_encrypted_password` fields.
+        The password of ssh login cluster node. You have to specify one of `password` `key_name` `kms_encrypted_password` fields. This parameter conflicts with `key_name`, `kms_encrypted_password`.
         """
         return pulumi.get(self, "password")
 
@@ -823,9 +831,9 @@ class KubernetesArgs:
     @pulumi.getter(name="skipSetCertificateAuthority")
     def skip_set_certificate_authority(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Configure whether to save certificate authority data for your cluster to attribute `certificate_authority`.For cluster security, recommended configuration as `true`. Will be removed with attribute certificate_authority removed.
+        Configure whether to save certificate authority data for your cluster to attribute `certificate_authority`.For cluster security, recommended configuration as `true`. Will be removed with attribute `certificate_authority` removed.
 
-        *Network params*
+        Network params:
         """
         return pulumi.get(self, "skip_set_certificate_authority")
 
@@ -837,12 +845,12 @@ class KubernetesArgs:
     @pulumi.getter(name="slbInternetEnabled")
     def slb_internet_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to create internet load balancer for API Server. Default to true. Only works for **Create** Operation.
+        Whether to create internet load balancer for API Server. Default to `true`. Only works for **Create** Operation.
 
         > **NOTE:** If you want to use `Terway` as CNI network plugin, You need to specify the `pod_vswitch_ids` field and addons with `terway-eniip`.
         If you want to use `Flannel` as CNI network plugin, You need to specify the `pod_cidr` field and addons with `flannel`.
 
-        *Master params*
+        Master params:
         """
         return pulumi.get(self, "slb_internet_enabled")
 
@@ -966,49 +974,53 @@ class _KubernetesState:
         """
         Input properties used for looking up and filtering Kubernetes resources.
 
-        :param pulumi.Input[Sequence[pulumi.Input['KubernetesAddonArgs']]] addons: The addon you want to install in cluster. See `addons` below. Only works for **Create** Operation, use resource cs_kubernetes_addon to manage addons if cluster is created.
+        :param pulumi.Input[Sequence[pulumi.Input['KubernetesAddonArgs']]] addons: The addon you want to install in cluster. See `addons` below. Only works for **Create** Operation, use resource `cs_kubernetes_addon` to manage addons if cluster is created.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] api_audiences: A list of API audiences for [Service Account Token Volume Projection](https://www.alibabacloud.com/help/doc-detail/160384.htm). Set this to `["https://kubernetes.default.svc"]` if you want to enable the Token Volume Projection feature requires specifying `service_account_issuer` as well. From cluster version 1.22+, Service Account Token Volume Projection will be enabled by default.
-        :param pulumi.Input[Sequence[pulumi.Input['KubernetesCertificateAuthorityArgs']]] certificate_authorities: (List, Deprecated from v1.248.0) Nested attribute containing certificate authority data for your cluster. Please use the attribute certificate_authority of new DataSource `cs_get_cluster_credential` to replace it.
-        :param pulumi.Input[_builtins.str] client_cert: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
-        :param pulumi.Input[_builtins.str] client_key: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
-        :param pulumi.Input[_builtins.str] cluster_ca_cert: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.cluster_cert attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
+        :param pulumi.Input[Sequence[pulumi.Input['KubernetesCertificateAuthorityArgs']]] certificate_authorities: (List, Deprecated from v1.248.0) Nested attribute containing certificate authority data for your cluster. Please use the attribute `certificate_authority` of new DataSource `cs_get_cluster_credential` to replace it.
+        :param pulumi.Input[_builtins.str] client_cert: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_cert` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
+        :param pulumi.Input[_builtins.str] client_key: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_key` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
+        :param pulumi.Input[_builtins.str] cluster_ca_cert: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.cluster_cert` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
                
-               *Removed params*
+               Removed params:
+               
+               The following parameters have been removed from the resource. Use `cs.NodePool` to manage worker nodes instead.
+               
+               `master_instance_type`, `worker_instance_type`, `vswitch_id`, `vswitch_ids`, `force_update`, `log_config`, `cluster_network_type`, `worker_data_disk_category`, `worker_data_disk_size`, `worker_numbers`, `nodes`, `exclude_autoscaler_nodes`, `kube_config`, `availability_zone`, `worker_number`, `worker_vswitch_ids`, `worker_instance_types`, `worker_instance_charge_type`, `worker_period`, `worker_period_unit`, `worker_auto_renew`, `worker_auto_renew_period`, `worker_disk_category`, `worker_disk_size`, `worker_data_disks`, `node_port_range`, `cpu_policy`, `user_data`, `taints`, `worker_disk_performance_level`, `worker_disk_snapshot_policy_id`
         :param pulumi.Input[_builtins.str] cluster_domain: Cluster local domain name, Default to `cluster.local`. A domain name consists of one or more sections separated by a decimal point (.), each of which is up to 63 characters long, and can be lowercase, numerals, and underscores (-), and must be lowercase or numerals at the beginning and end.
         :param pulumi.Input[Sequence[pulumi.Input['KubernetesConnectionArgs']]] connections: (List) A list of kubernetes cluster connection information.
         :param pulumi.Input[_builtins.str] custom_san: Customize the certificate SAN, multiple IP or domain names are separated by English commas (,).
         :param pulumi.Input[Sequence[pulumi.Input['KubernetesDeleteOptionArgs']]] delete_options: Delete options, only work for deleting resource. Make sure you have run `pulumi up` to make the configuration applied. See `delete_options` below.
-        :param pulumi.Input[_builtins.bool] deletion_protection: Whether to enable cluster deletion protection.
+        :param pulumi.Input[_builtins.bool] deletion_protection: Whether to enable cluster deletion protection. Default Value: `false`.
         :param pulumi.Input[_builtins.bool] enable_ssh: Enable login to the node through SSH. Default to `false`.
         :param pulumi.Input[_builtins.str] image_id: Custom Image support. Must be based on AliyunLinux or AliyunLinux3.
         :param pulumi.Input[_builtins.bool] install_cloud_monitor: Install cloud monitor agent on ECS. Default to `true`.
-        :param pulumi.Input[_builtins.bool] is_enterprise_security_group: Enable to create advanced security group. default: false. See [Advanced security group](https://www.alibabacloud.com/help/doc-detail/120621.htm). Only works for **Create** Operation.
+        :param pulumi.Input[_builtins.bool] is_enterprise_security_group: Enable to create advanced security group. default: `false`. See [Advanced security group](https://www.alibabacloud.com/help/doc-detail/120621.htm). Only works for **Create** Operation. It conflicts with `security_group_id`.
         :param pulumi.Input[_builtins.str] key_name: The keypair of ssh login cluster node, you have to create it first. You have to specify one of `password` `key_name` `kms_encrypted_password` fields.
-        :param pulumi.Input[_builtins.str] kms_encrypted_password: An KMS encrypts password used to a cs kubernetes. You have to specify one of `password` `key_name` `kms_encrypted_password` fields.
+        :param pulumi.Input[_builtins.str] kms_encrypted_password: An KMS encrypts password used to a cs kubernetes. You have to specify one of `password` `key_name` `kms_encrypted_password` fields. This parameter conflicts with `password`, `key_name`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] kms_encryption_context: An KMS encryption context used to decrypt `kms_encrypted_password` before creating or updating a cs kubernetes with `kms_encrypted_password`. See [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm). It is valid when `kms_encrypted_password` is set.
-        :param pulumi.Input[_builtins.str] load_balancer_spec: The cluster api server load balancer instance specification. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation. The spec will not take effect because the charge of the load balancer has been changed to PayByCLCU.
-        :param pulumi.Input[_builtins.bool] master_auto_renew: Enable master payment auto-renew, defaults to false.
-        :param pulumi.Input[_builtins.int] master_auto_renew_period: Master payment auto-renew period, it can be one of {1, 2, 3, 6, 12}.
+        :param pulumi.Input[_builtins.str] load_balancer_spec: The cluster api server load balancer instance specification. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation. The spec will not take effect because the charge of the load balancer has been changed to PayByCLCU. Valid values: `slb.s1.small`, `slb.s2.small`, `slb.s2.medium`, `slb.s3.small`, `slb.s3.medium`, `slb.s3.large`.
+        :param pulumi.Input[_builtins.bool] master_auto_renew: Enable master payment auto-renew, defaults to `false`.
+        :param pulumi.Input[_builtins.int] master_auto_renew_period: Master payment auto-renew period, it can be one of {1, 2, 3, 6, 12}. Default Value: `1`.
         :param pulumi.Input[_builtins.str] master_disk_category: The system disk category of master node. Its valid value are `cloud_ssd`, `cloud_essd` and `cloud_efficiency`. Default to `cloud_efficiency`.
         :param pulumi.Input[_builtins.str] master_disk_performance_level: Master node system disk performance level. When `master_disk_category` values `cloud_essd`, the optional values are `PL0`, `PL1`, `PL2` or `PL3`, but the specific performance level is related to the disk capacity. For more information, see [Enhanced SSDs](https://www.alibabacloud.com/help/doc-detail/122389.htm). Default is `PL1`.
-        :param pulumi.Input[_builtins.int] master_disk_size: The system disk size of master node. Its valid value range [20~500] in GB. Default to 20.
+        :param pulumi.Input[_builtins.int] master_disk_size: The system disk size of master node. Its valid value range [20~500] in GB. Default to `40`.
         :param pulumi.Input[_builtins.str] master_disk_snapshot_policy_id: Master node system disk auto snapshot policy.
                
-               *Computed params*
+               Computed params:
         :param pulumi.Input[_builtins.str] master_instance_charge_type: Master payment type. or `PostPaid` or `PrePaid`, defaults to `PostPaid`. If value is `PrePaid`, the files `master_period`, `master_period_unit`, `master_auto_renew` and `master_auto_renew_period` are required.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] master_instance_types: The instance type of master node. Specify one type for single AZ Cluster, three types for MultiAZ Cluster.
-        :param pulumi.Input[Sequence[pulumi.Input['KubernetesMasterNodeArgs']]] master_nodes: (Optional) The master nodes. See `master_nodes` below.
-        :param pulumi.Input[_builtins.int] master_period: Master payment period.Its valid value is one of {1, 2, 3, 6, 12, 24, 36, 48, 60}.
-        :param pulumi.Input[_builtins.str] master_period_unit: Master payment period unit, the valid value is `Month`.
+        :param pulumi.Input[Sequence[pulumi.Input['KubernetesMasterNodeArgs']]] master_nodes: (Computed) The master nodes. See `master_nodes` below.
+        :param pulumi.Input[_builtins.int] master_period: Master payment period.Its valid value is one of {1, 2, 3, 6, 12, 24, 36, 48, 60}. Default Value: `1`.
+        :param pulumi.Input[_builtins.str] master_period_unit: Master payment period unit, the valid value is `Month`, `Week`. Default Value: `Month`. Valid values: `Week`, `Month`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] master_vswitch_ids: The vswitches used by master, you can specific 3 or 5 vswitches because of the amount of masters. Detailed below.
         :param pulumi.Input[_builtins.str] name: The kubernetes cluster's name. It is unique in one Alicloud account.
-        :param pulumi.Input[_builtins.str] name_prefix: The kubernetes cluster name's prefix. It is conflict with `name`. If it is specified, terraform will using it to build the only cluster name. Default to "Terraform-Creation".
-        :param pulumi.Input[_builtins.str] nat_gateway_id: The ID of nat gateway used to launch kubernetes cluster.
-        :param pulumi.Input[_builtins.bool] new_nat_gateway: Whether to create a new nat gateway while creating kubernetes cluster. Default to true. Then openapi in Alibaba Cloud are not all on intranet, So turn this option on is a good choice. Your cluster nodes and applications will have public network access. If there is a NAT gateway in the selected VPC, ACK will use this gateway by default; if there is no NAT gateway in the selected VPC, ACK will create a new NAT gateway for you and automatically configure SNAT rules. Only works for **Create** Operation.
-        :param pulumi.Input[_builtins.int] node_cidr_mask: The node cidr block to specific how many pods can run on single node. 24-28 is allowed. 24 means 2^(32-24)-1=255 and the node can run at most 255 pods. default: 24
+        :param pulumi.Input[_builtins.str] name_prefix: The kubernetes cluster name's prefix. It is conflict with `name`. If it is specified, terraform will using it to build the only cluster name. Default to `Terraform-Creation`.
+        :param pulumi.Input[_builtins.str] nat_gateway_id: (String) The ID of nat gateway used to launch kubernetes cluster.
+        :param pulumi.Input[_builtins.bool] new_nat_gateway: Whether to create a new nat gateway while creating kubernetes cluster. Default to `true`. Then openapi in Alibaba Cloud are not all on intranet, So turn this option on is a good choice. Your cluster nodes and applications will have public network access. If there is a NAT gateway in the selected VPC, ACK will use this gateway by default; if there is no NAT gateway in the selected VPC, ACK will create a new NAT gateway for you and automatically configure SNAT rules. Only works for **Create** Operation.
+        :param pulumi.Input[_builtins.int] node_cidr_mask: The node cidr block to specific how many pods can run on single node. 24-28 is allowed. 24 means 2^(32-24)-1=255 and the node can run at most 255 pods. default: `24`
         :param pulumi.Input[_builtins.str] node_name_mode: Each node name consists of a prefix, an IP substring, and a suffix, the input format is `customized,<prefix>,IPSubStringLen,<suffix>`. For example "customized,aliyun.com-,5,-test", if the node IP address is 192.168.59.176, the prefix is aliyun.com-, IP substring length is 5, and the suffix is -test, the node name will be aliyun.com-59176-test.
-        :param pulumi.Input[_builtins.str] os_type: The operating system of the nodes that run pods, its valid value is either `Linux` or `Windows`. Default to `Linux`.
-        :param pulumi.Input[_builtins.str] password: The password of ssh login cluster node. You have to specify one of `password` `key_name` `kms_encrypted_password` fields.
+        :param pulumi.Input[_builtins.str] os_type: The operating system of the nodes that run pods, its valid value is either `Linux` or `Windows`. Default to `Linux`. Valid values: `Windows`, `Linux`.
+        :param pulumi.Input[_builtins.str] password: The password of ssh login cluster node. You have to specify one of `password` `key_name` `kms_encrypted_password` fields. This parameter conflicts with `key_name`, `kms_encrypted_password`.
         :param pulumi.Input[_builtins.str] platform: The architecture of the nodes that run pods, its valid value `AliyunLinux`, `AliyunLinux3`. Default to `AliyunLinux3`.
         :param pulumi.Input[_builtins.str] pod_cidr: [Flannel Specific] The CIDR block for the pod network when using Flannel.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] pod_vswitch_ids: [Terway Specific] The vswitches for the pod network when using Terway. It is recommended that `pod_vswitch_ids` is not belong to `worker_vswitch_ids` and `master_vswitch_ids` but must be in same availability zones. Only works for **Create** Operation.
@@ -1020,24 +1032,24 @@ class _KubernetesState:
         :param pulumi.Input[_builtins.str] security_group_id: The ID of the security group to which the ECS instances in the cluster belong. If it is not specified, a new Security group will be built.
         :param pulumi.Input[_builtins.str] service_account_issuer: The issuer of the Service Account token for [Service Account Token Volume Projection](https://www.alibabacloud.com/help/doc-detail/160384.htm), corresponds to the `iss` field in the token payload. Set this to `"https://kubernetes.default.svc"` to enable the Token Volume Projection feature (requires specifying `api_audiences` as well). From cluster version 1.22+, Service Account Token Volume Projection will be enabled by default.
         :param pulumi.Input[_builtins.str] service_cidr: The CIDR block for the service network. It cannot be duplicated with the VPC CIDR and CIDR used by Kubernetes cluster in VPC, cannot be modified after creation.
-        :param pulumi.Input[_builtins.bool] skip_set_certificate_authority: Configure whether to save certificate authority data for your cluster to attribute `certificate_authority`.For cluster security, recommended configuration as `true`. Will be removed with attribute certificate_authority removed.
+        :param pulumi.Input[_builtins.bool] skip_set_certificate_authority: Configure whether to save certificate authority data for your cluster to attribute `certificate_authority`.For cluster security, recommended configuration as `true`. Will be removed with attribute `certificate_authority` removed.
                
-               *Network params*
-        :param pulumi.Input[_builtins.str] slb_id: The ID of APIServer load balancer.
-        :param pulumi.Input[_builtins.str] slb_internet: The public ip of load balancer.
-        :param pulumi.Input[_builtins.bool] slb_internet_enabled: Whether to create internet load balancer for API Server. Default to true. Only works for **Create** Operation.
+               Network params:
+        :param pulumi.Input[_builtins.str] slb_id: (String) The ID of APIServer load balancer.
+        :param pulumi.Input[_builtins.str] slb_internet: (String) The public ip of load balancer.
+        :param pulumi.Input[_builtins.bool] slb_internet_enabled: Whether to create internet load balancer for API Server. Default to `true`. Only works for **Create** Operation.
                
                > **NOTE:** If you want to use `Terway` as CNI network plugin, You need to specify the `pod_vswitch_ids` field and addons with `terway-eniip`.
                If you want to use `Flannel` as CNI network plugin, You need to specify the `pod_cidr` field and addons with `flannel`.
                
-               *Master params*
-        :param pulumi.Input[_builtins.str] slb_intranet: The ID of private load balancer where the current cluster master node is located.
+               Master params:
+        :param pulumi.Input[_builtins.str] slb_intranet: (String) The ID of private load balancer where the current cluster master node is located.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Default nil, A map of tags assigned to the kubernetes cluster and work nodes.
         :param pulumi.Input[_builtins.str] timezone: When you create a cluster, set the time zones for the Master and Worker nodes. You can only change the managed node time zone if you create a cluster. Once the cluster is created, you can only change the time zone of the Worker node.
         :param pulumi.Input[_builtins.str] user_ca: The path of customized CA cert, you can use this CA to sign client certs to connect your cluster.
         :param pulumi.Input[_builtins.str] version: Desired Kubernetes version. If you do not specify a value, the latest available version at resource creation is used and no upgrades will occur except you set a higher version number. The value must be configured and increased to upgrade the version when desired. Downgrades are not supported by ACK.
-        :param pulumi.Input[_builtins.str] vpc_id: The ID of VPC where the current cluster is located.
-        :param pulumi.Input[_builtins.str] worker_ram_role_name: The RamRole Name attached to worker node.
+        :param pulumi.Input[_builtins.str] vpc_id: (String) The ID of VPC where the current cluster is located.
+        :param pulumi.Input[_builtins.str] worker_ram_role_name: (String) The RamRole Name attached to worker node.
         """
         if addons is not None:
             pulumi.set(__self__, "addons", addons)
@@ -1184,7 +1196,7 @@ class _KubernetesState:
     @pulumi.getter
     def addons(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['KubernetesAddonArgs']]]]:
         """
-        The addon you want to install in cluster. See `addons` below. Only works for **Create** Operation, use resource cs_kubernetes_addon to manage addons if cluster is created.
+        The addon you want to install in cluster. See `addons` below. Only works for **Create** Operation, use resource `cs_kubernetes_addon` to manage addons if cluster is created.
         """
         return pulumi.get(self, "addons")
 
@@ -1209,7 +1221,7 @@ class _KubernetesState:
     @_utilities.deprecated("""Field 'certificate_authority' has been deprecated from provider version 1.248.0. Please use the attribute 'certificate_authority' of new DataSource 'alicloud_cs_cluster_credential' to replace it.""")
     def certificate_authorities(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['KubernetesCertificateAuthorityArgs']]]]:
         """
-        (List, Deprecated from v1.248.0) Nested attribute containing certificate authority data for your cluster. Please use the attribute certificate_authority of new DataSource `cs_get_cluster_credential` to replace it.
+        (List, Deprecated from v1.248.0) Nested attribute containing certificate authority data for your cluster. Please use the attribute `certificate_authority` of new DataSource `cs_get_cluster_credential` to replace it.
         """
         return pulumi.get(self, "certificate_authorities")
 
@@ -1222,7 +1234,7 @@ class _KubernetesState:
     @_utilities.deprecated("""Field 'client_cert' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.client_cert' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/client-cert.pem) for replace it.""")
     def client_cert(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
+        From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_cert` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
         """
         return pulumi.get(self, "client_cert")
 
@@ -1235,7 +1247,7 @@ class _KubernetesState:
     @_utilities.deprecated("""Field 'client_key' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.client_key' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/client-key.pem) for replace it.""")
     def client_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
+        From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_key` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
         """
         return pulumi.get(self, "client_key")
 
@@ -1248,9 +1260,13 @@ class _KubernetesState:
     @_utilities.deprecated("""Field 'cluster_ca_cert' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.cluster_cert' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.""")
     def cluster_ca_cert(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.cluster_cert attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
+        From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.cluster_cert` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
 
-        *Removed params*
+        Removed params:
+
+        The following parameters have been removed from the resource. Use `cs.NodePool` to manage worker nodes instead.
+
+        `master_instance_type`, `worker_instance_type`, `vswitch_id`, `vswitch_ids`, `force_update`, `log_config`, `cluster_network_type`, `worker_data_disk_category`, `worker_data_disk_size`, `worker_numbers`, `nodes`, `exclude_autoscaler_nodes`, `kube_config`, `availability_zone`, `worker_number`, `worker_vswitch_ids`, `worker_instance_types`, `worker_instance_charge_type`, `worker_period`, `worker_period_unit`, `worker_auto_renew`, `worker_auto_renew_period`, `worker_disk_category`, `worker_disk_size`, `worker_data_disks`, `node_port_range`, `cpu_policy`, `user_data`, `taints`, `worker_disk_performance_level`, `worker_disk_snapshot_policy_id`
         """
         return pulumi.get(self, "cluster_ca_cert")
 
@@ -1310,7 +1326,7 @@ class _KubernetesState:
     @pulumi.getter(name="deletionProtection")
     def deletion_protection(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to enable cluster deletion protection.
+        Whether to enable cluster deletion protection. Default Value: `false`.
         """
         return pulumi.get(self, "deletion_protection")
 
@@ -1358,7 +1374,7 @@ class _KubernetesState:
     @pulumi.getter(name="isEnterpriseSecurityGroup")
     def is_enterprise_security_group(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Enable to create advanced security group. default: false. See [Advanced security group](https://www.alibabacloud.com/help/doc-detail/120621.htm). Only works for **Create** Operation.
+        Enable to create advanced security group. default: `false`. See [Advanced security group](https://www.alibabacloud.com/help/doc-detail/120621.htm). Only works for **Create** Operation. It conflicts with `security_group_id`.
         """
         return pulumi.get(self, "is_enterprise_security_group")
 
@@ -1382,7 +1398,7 @@ class _KubernetesState:
     @pulumi.getter(name="kmsEncryptedPassword")
     def kms_encrypted_password(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        An KMS encrypts password used to a cs kubernetes. You have to specify one of `password` `key_name` `kms_encrypted_password` fields.
+        An KMS encrypts password used to a cs kubernetes. You have to specify one of `password` `key_name` `kms_encrypted_password` fields. This parameter conflicts with `password`, `key_name`.
         """
         return pulumi.get(self, "kms_encrypted_password")
 
@@ -1407,7 +1423,7 @@ class _KubernetesState:
     @_utilities.deprecated("""Field 'load_balancer_spec' has been deprecated from provider version 1.232.0. The spec will not take effect because the charge of the load balancer has been changed to PayByCLCU""")
     def load_balancer_spec(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The cluster api server load balancer instance specification. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation. The spec will not take effect because the charge of the load balancer has been changed to PayByCLCU.
+        The cluster api server load balancer instance specification. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation. The spec will not take effect because the charge of the load balancer has been changed to PayByCLCU. Valid values: `slb.s1.small`, `slb.s2.small`, `slb.s2.medium`, `slb.s3.small`, `slb.s3.medium`, `slb.s3.large`.
         """
         return pulumi.get(self, "load_balancer_spec")
 
@@ -1419,7 +1435,7 @@ class _KubernetesState:
     @pulumi.getter(name="masterAutoRenew")
     def master_auto_renew(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Enable master payment auto-renew, defaults to false.
+        Enable master payment auto-renew, defaults to `false`.
         """
         return pulumi.get(self, "master_auto_renew")
 
@@ -1431,7 +1447,7 @@ class _KubernetesState:
     @pulumi.getter(name="masterAutoRenewPeriod")
     def master_auto_renew_period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Master payment auto-renew period, it can be one of {1, 2, 3, 6, 12}.
+        Master payment auto-renew period, it can be one of {1, 2, 3, 6, 12}. Default Value: `1`.
         """
         return pulumi.get(self, "master_auto_renew_period")
 
@@ -1467,7 +1483,7 @@ class _KubernetesState:
     @pulumi.getter(name="masterDiskSize")
     def master_disk_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The system disk size of master node. Its valid value range [20~500] in GB. Default to 20.
+        The system disk size of master node. Its valid value range [20~500] in GB. Default to `40`.
         """
         return pulumi.get(self, "master_disk_size")
 
@@ -1481,7 +1497,7 @@ class _KubernetesState:
         """
         Master node system disk auto snapshot policy.
 
-        *Computed params*
+        Computed params:
         """
         return pulumi.get(self, "master_disk_snapshot_policy_id")
 
@@ -1517,7 +1533,7 @@ class _KubernetesState:
     @pulumi.getter(name="masterNodes")
     def master_nodes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['KubernetesMasterNodeArgs']]]]:
         """
-        (Optional) The master nodes. See `master_nodes` below.
+        (Computed) The master nodes. See `master_nodes` below.
         """
         return pulumi.get(self, "master_nodes")
 
@@ -1529,7 +1545,7 @@ class _KubernetesState:
     @pulumi.getter(name="masterPeriod")
     def master_period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Master payment period.Its valid value is one of {1, 2, 3, 6, 12, 24, 36, 48, 60}.
+        Master payment period.Its valid value is one of {1, 2, 3, 6, 12, 24, 36, 48, 60}. Default Value: `1`.
         """
         return pulumi.get(self, "master_period")
 
@@ -1541,7 +1557,7 @@ class _KubernetesState:
     @pulumi.getter(name="masterPeriodUnit")
     def master_period_unit(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Master payment period unit, the valid value is `Month`.
+        Master payment period unit, the valid value is `Month`, `Week`. Default Value: `Month`. Valid values: `Week`, `Month`.
         """
         return pulumi.get(self, "master_period_unit")
 
@@ -1578,7 +1594,7 @@ class _KubernetesState:
     @_utilities.deprecated("""Field 'name_prefix' has been deprecated from provider version 1.75.0.""")
     def name_prefix(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The kubernetes cluster name's prefix. It is conflict with `name`. If it is specified, terraform will using it to build the only cluster name. Default to "Terraform-Creation".
+        The kubernetes cluster name's prefix. It is conflict with `name`. If it is specified, terraform will using it to build the only cluster name. Default to `Terraform-Creation`.
         """
         return pulumi.get(self, "name_prefix")
 
@@ -1590,7 +1606,7 @@ class _KubernetesState:
     @pulumi.getter(name="natGatewayId")
     def nat_gateway_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of nat gateway used to launch kubernetes cluster.
+        (String) The ID of nat gateway used to launch kubernetes cluster.
         """
         return pulumi.get(self, "nat_gateway_id")
 
@@ -1602,7 +1618,7 @@ class _KubernetesState:
     @pulumi.getter(name="newNatGateway")
     def new_nat_gateway(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to create a new nat gateway while creating kubernetes cluster. Default to true. Then openapi in Alibaba Cloud are not all on intranet, So turn this option on is a good choice. Your cluster nodes and applications will have public network access. If there is a NAT gateway in the selected VPC, ACK will use this gateway by default; if there is no NAT gateway in the selected VPC, ACK will create a new NAT gateway for you and automatically configure SNAT rules. Only works for **Create** Operation.
+        Whether to create a new nat gateway while creating kubernetes cluster. Default to `true`. Then openapi in Alibaba Cloud are not all on intranet, So turn this option on is a good choice. Your cluster nodes and applications will have public network access. If there is a NAT gateway in the selected VPC, ACK will use this gateway by default; if there is no NAT gateway in the selected VPC, ACK will create a new NAT gateway for you and automatically configure SNAT rules. Only works for **Create** Operation.
         """
         return pulumi.get(self, "new_nat_gateway")
 
@@ -1614,7 +1630,7 @@ class _KubernetesState:
     @pulumi.getter(name="nodeCidrMask")
     def node_cidr_mask(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The node cidr block to specific how many pods can run on single node. 24-28 is allowed. 24 means 2^(32-24)-1=255 and the node can run at most 255 pods. default: 24
+        The node cidr block to specific how many pods can run on single node. 24-28 is allowed. 24 means 2^(32-24)-1=255 and the node can run at most 255 pods. default: `24`
         """
         return pulumi.get(self, "node_cidr_mask")
 
@@ -1638,7 +1654,7 @@ class _KubernetesState:
     @pulumi.getter(name="osType")
     def os_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The operating system of the nodes that run pods, its valid value is either `Linux` or `Windows`. Default to `Linux`.
+        The operating system of the nodes that run pods, its valid value is either `Linux` or `Windows`. Default to `Linux`. Valid values: `Windows`, `Linux`.
         """
         return pulumi.get(self, "os_type")
 
@@ -1650,7 +1666,7 @@ class _KubernetesState:
     @pulumi.getter
     def password(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The password of ssh login cluster node. You have to specify one of `password` `key_name` `kms_encrypted_password` fields.
+        The password of ssh login cluster node. You have to specify one of `password` `key_name` `kms_encrypted_password` fields. This parameter conflicts with `key_name`, `kms_encrypted_password`.
         """
         return pulumi.get(self, "password")
 
@@ -1794,9 +1810,9 @@ class _KubernetesState:
     @pulumi.getter(name="skipSetCertificateAuthority")
     def skip_set_certificate_authority(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Configure whether to save certificate authority data for your cluster to attribute `certificate_authority`.For cluster security, recommended configuration as `true`. Will be removed with attribute certificate_authority removed.
+        Configure whether to save certificate authority data for your cluster to attribute `certificate_authority`.For cluster security, recommended configuration as `true`. Will be removed with attribute `certificate_authority` removed.
 
-        *Network params*
+        Network params:
         """
         return pulumi.get(self, "skip_set_certificate_authority")
 
@@ -1808,7 +1824,7 @@ class _KubernetesState:
     @pulumi.getter(name="slbId")
     def slb_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of APIServer load balancer.
+        (String) The ID of APIServer load balancer.
         """
         return pulumi.get(self, "slb_id")
 
@@ -1820,7 +1836,7 @@ class _KubernetesState:
     @pulumi.getter(name="slbInternet")
     def slb_internet(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The public ip of load balancer.
+        (String) The public ip of load balancer.
         """
         return pulumi.get(self, "slb_internet")
 
@@ -1832,12 +1848,12 @@ class _KubernetesState:
     @pulumi.getter(name="slbInternetEnabled")
     def slb_internet_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to create internet load balancer for API Server. Default to true. Only works for **Create** Operation.
+        Whether to create internet load balancer for API Server. Default to `true`. Only works for **Create** Operation.
 
         > **NOTE:** If you want to use `Terway` as CNI network plugin, You need to specify the `pod_vswitch_ids` field and addons with `terway-eniip`.
         If you want to use `Flannel` as CNI network plugin, You need to specify the `pod_cidr` field and addons with `flannel`.
 
-        *Master params*
+        Master params:
         """
         return pulumi.get(self, "slb_internet_enabled")
 
@@ -1849,7 +1865,7 @@ class _KubernetesState:
     @pulumi.getter(name="slbIntranet")
     def slb_intranet(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of private load balancer where the current cluster master node is located.
+        (String) The ID of private load balancer where the current cluster master node is located.
         """
         return pulumi.get(self, "slb_intranet")
 
@@ -1909,7 +1925,7 @@ class _KubernetesState:
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of VPC where the current cluster is located.
+        (String) The ID of VPC where the current cluster is located.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -1921,7 +1937,7 @@ class _KubernetesState:
     @pulumi.getter(name="workerRamRoleName")
     def worker_ram_role_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The RamRole Name attached to worker node.
+        (String) The RamRole Name attached to worker node.
         """
         return pulumi.get(self, "worker_ram_role_name")
 
@@ -1990,7 +2006,7 @@ class Kubernetes(pulumi.CustomResource):
                  version: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        > **DEPRECATION NOTICE:** This resource has been deprecated since v1.276.0 and will be removed in a future release.
+        > **DEPRECATED:** This resource has been deprecated from version `1.276.0` and will be removed in a future release.
 
         This resource will help you to manage a Kubernetes Cluster in Alibaba Cloud Kubernetes Service, see [What is kubernetes](https://www.alibabacloud.com/help/en/ack/ack-managed-and-ack-dedicated/developer-reference/create-an-ask-cluster-1).
 
@@ -2021,161 +2037,10 @@ class Kubernetes(pulumi.CustomResource):
         > **NOTE:** From version 1.75.0, Some parameters have been removed from resource,You can check them below and re-import the cluster if necessary.
 
         > **NOTE:** From version 1.177.0+, `exclude_autoscaler_nodes`,`worker_number`,`worker_vswitch_ids`,`worker_instance_types`,`worker_instance_charge_type`,`worker_period`,`worker_period_unit`,`worker_auto_renew`,`worker_auto_renew_period`,`worker_disk_category`,`worker_disk_size`,`worker_data_disks`,`node_port_range`,`cpu_policy`,`user_data`,`taints`,`worker_disk_performance_level`,`worker_disk_snapshot_policy_id` are deprecated.
-        We Suggest you using resource **`cs.NodePool`** to manage your cluster worker nodes.
+        We Suggest you using resource `cs.NodePool` to manage your cluster worker nodes.
 
         > **NOTE:** From version 1.212.0, `exclude_autoscaler_nodes`,`worker_number`,`worker_vswitch_ids`,`worker_instance_types`,`worker_instance_charge_type`,`worker_period`,`worker_period_unit`,`worker_auto_renew`,`worker_auto_renew_period`,`worker_disk_category`,`worker_disk_size`,`worker_data_disks`,`node_port_range`,`cpu_policy`,`user_data`,`taints`,`worker_disk_performance_level`,`worker_disk_snapshot_policy_id`,`kube_config`,`availability_zone` are removed.
-        Please use resource **`cs.NodePool`** to manage your cluster worker nodes.
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        from typing import Any
-        import json
-        import pulumi_alicloud as alicloud
-        import pulumi_std as std
-
-        config = pulumi.Config()
-        name = config.get("name")
-        if name is None:
-            name = "tf-kubernetes-example"
-        # Existing vpc id used to create several vswitches and other resources.
-        vpc_id = config.get("vpcId")
-        if vpc_id is None:
-            vpc_id = ""
-        # The cidr block used to launch a new vpc when 'vpc_id' is not specified.
-        vpc_cidr = config.get("vpcCidr")
-        if vpc_cidr is None:
-            vpc_cidr = "10.0.0.0/8"
-        # List of existing vswitch id.
-        vswitch_ids = config.get_object("vswitchIds")
-        if vswitch_ids is None:
-            vswitch_ids = []
-        # List of cidr blocks used to create several new vswitches when 'vswitch_ids' is not specified.
-        vswitch_cidrs = config.get_object("vswitchCidrs")
-        if vswitch_cidrs is None:
-            vswitch_cidrs = [
-                "10.1.0.0/16",
-                "10.2.0.0/16",
-                "10.3.0.0/16",
-            ]
-        # List of existing vswitch ids for terway.
-        terway_vswitch_ids = config.get_object("terwayVswitchIds")
-        if terway_vswitch_ids is None:
-            terway_vswitch_ids = []
-        # List of cidr blocks used to create several new vswitches when 'terway_vswitch_cidrs' is not specified.
-        terway_vswitch_cidrs = config.get_object("terwayVswitchCidrs")
-        if terway_vswitch_cidrs is None:
-            terway_vswitch_cidrs = [
-                "10.4.0.0/16",
-                "10.5.0.0/16",
-                "10.6.0.0/16",
-            ]
-        cluster_addons = config.get_object("clusterAddons")
-        if cluster_addons is None:
-            cluster_addons = [
-                {
-                    "config": {},
-                    "name": "terway-eniip",
-                },
-                {
-                    "config": {},
-                    "name": "csi-plugin",
-                },
-                {
-                    "config": {},
-                    "name": "csi-provisioner",
-                },
-                {
-                    "config": {
-                        "IngressDashboardEnabled": "true",
-                    },
-                    "name": "logtail-ds",
-                },
-                {
-                    "config": {
-                        "IngressSlbNetworkType": "internet",
-                    },
-                    "name": "nginx-ingress-controller",
-                },
-                {
-                    "config": {},
-                    "name": "arms-prometheus",
-                },
-                {
-                    "config": {
-                        "sls_project_name": "",
-                    },
-                    "name": "ack-node-problem-detector",
-                },
-            ]
-        enhanced = alicloud.vpc.get_enhanced_nat_available_zones()
-        # If there is not specifying vpc_id, the module will launch a new vpc
-        vpc: list[alicloud.vpc.Network] = []
-        for vpc_range in [{"value": i} for i in range(0, 1 if vpc_id ==  else 0)]:
-            vpc.append(alicloud.vpc.Network(f"vpc-{vpc_range['value']}", cidr_block=vpc_cidr))
-        # According to the vswitch cidr blocks to launch several vswitches
-        vswitches: list[alicloud.vpc.Switch] = []
-        for vswitches_range in [{"value": i} for i in range(0, 0 if len(vswitch_ids) > 0 else len(vswitch_cidrs))]:
-            vswitches.append(alicloud.vpc.Switch(f"vswitches-{vswitches_range['value']}",
-                vpc_id=std.join_output(separator="",
-                    input=[__item.id for __item in vpc]).result if vpc_id == "" else vpc_id,
-                cidr_block=vswitch_cidrs[vswitches_range["value"]],
-                zone_id=enhanced.zones[vswitches_range["value"] if vswitches_range["value"] < len(enhanced.zones) else 0].zone_id))
-        # According to the vswitch cidr blocks to launch several vswitches
-        terway_vswitches: list[alicloud.vpc.Switch] = []
-        for terway_vswitches_range in [{"value": i} for i in range(0, 0 if len(terway_vswitch_ids) > 0 else len(terway_vswitch_cidrs))]:
-            terway_vswitches.append(alicloud.vpc.Switch(f"terway_vswitches-{terway_vswitches_range['value']}",
-                vpc_id=std.join_output(separator="",
-                    input=[__item.id for __item in vpc]).result if vpc_id == "" else vpc_id,
-                cidr_block=terway_vswitch_cidrs[terway_vswitches_range["value"]],
-                zone_id=enhanced.zones[terway_vswitches_range["value"] if terway_vswitches_range["value"] < len(enhanced.zones) else 0].zone_id))
-        default = alicloud.resourcemanager.get_resource_groups(status="OK")
-        cloud_essd = [alicloud.ecs.get_instance_types_output(availability_zone=enhanced.zones[__index if __index < len(enhanced.zones) else 0].zone_id,
-            cpu_core_count=4,
-            memory_size=float(8),
-            system_disk_category="cloud_essd") for __index in range(3)]
-        default_kubernetes = alicloud.cs.Kubernetes("default",
-            addons=[{
-                "name": output(std.lookup(map=entry["value"],
-                    key="name",
-                    default=cluster_addons).result).apply(lambda x: str(x)),
-                "config": json.dumps(std.lookup(map=entry["value"],
-                    key="config",
-                    default=cluster_addons).result),
-            } for entry in [{"key": k, "value": v} for k, v in sorted(cluster_addons.items())]],
-            master_vswitch_ids=std.split(separator=",",
-                text=std.join(separator=",",
-                    input=vswitch_ids).result).result if len(vswitch_ids) > 0 else [] if len(vswitch_cidrs) < 1 else std.split_output(separator=",",
-                text=std.join_output(separator=",",
-                    input=[__item.id for __item in vswitches]).result).result,
-            pod_vswitch_ids=std.split(separator=",",
-                text=std.join(separator=",",
-                    input=terway_vswitch_ids).result).result if len(terway_vswitch_ids) > 0 else [] if len(terway_vswitch_cidrs) < 1 else std.split_output(separator=",",
-                text=std.join_output(separator=",",
-                    input=[__item.id for __item in terway_vswitches]).result).result,
-            master_instance_types=[
-                cloud_essd[0].instance_types[0].id,
-                cloud_essd[1].instance_types[0].id,
-                cloud_essd[2].instance_types[0].id,
-            ],
-            master_disk_category="cloud_essd",
-            password="Yourpassword1234",
-            service_cidr="172.18.0.0/16",
-            install_cloud_monitor=True,
-            resource_group_id=default.groups[0].id,
-            deletion_protection=False,
-            timezone="Asia/Shanghai",
-            os_type="Linux",
-            platform="AliyunLinux3",
-            cluster_domain="cluster.local",
-            proxy_mode="ipvs",
-            custom_san="www.terraform.io",
-            new_nat_gateway=True,
-            skip_set_certificate_authority=True)
-        ```
-
-        📚 Need more examples? VIEW MORE EXAMPLES
+        Please use resource `cs.NodePool` to manage your cluster worker nodes.
 
         ## Import
 
@@ -2188,45 +2053,49 @@ class Kubernetes(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['KubernetesAddonArgs', 'KubernetesAddonArgsDict', 'outputs.KubernetesAddon']]]] addons: The addon you want to install in cluster. See `addons` below. Only works for **Create** Operation, use resource cs_kubernetes_addon to manage addons if cluster is created.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['KubernetesAddonArgs', 'KubernetesAddonArgsDict', 'outputs.KubernetesAddon']]]] addons: The addon you want to install in cluster. See `addons` below. Only works for **Create** Operation, use resource `cs_kubernetes_addon` to manage addons if cluster is created.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] api_audiences: A list of API audiences for [Service Account Token Volume Projection](https://www.alibabacloud.com/help/doc-detail/160384.htm). Set this to `["https://kubernetes.default.svc"]` if you want to enable the Token Volume Projection feature requires specifying `service_account_issuer` as well. From cluster version 1.22+, Service Account Token Volume Projection will be enabled by default.
-        :param pulumi.Input[_builtins.str] client_cert: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
-        :param pulumi.Input[_builtins.str] client_key: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
-        :param pulumi.Input[_builtins.str] cluster_ca_cert: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.cluster_cert attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
+        :param pulumi.Input[_builtins.str] client_cert: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_cert` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
+        :param pulumi.Input[_builtins.str] client_key: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_key` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
+        :param pulumi.Input[_builtins.str] cluster_ca_cert: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.cluster_cert` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
                
-               *Removed params*
+               Removed params:
+               
+               The following parameters have been removed from the resource. Use `cs.NodePool` to manage worker nodes instead.
+               
+               `master_instance_type`, `worker_instance_type`, `vswitch_id`, `vswitch_ids`, `force_update`, `log_config`, `cluster_network_type`, `worker_data_disk_category`, `worker_data_disk_size`, `worker_numbers`, `nodes`, `exclude_autoscaler_nodes`, `kube_config`, `availability_zone`, `worker_number`, `worker_vswitch_ids`, `worker_instance_types`, `worker_instance_charge_type`, `worker_period`, `worker_period_unit`, `worker_auto_renew`, `worker_auto_renew_period`, `worker_disk_category`, `worker_disk_size`, `worker_data_disks`, `node_port_range`, `cpu_policy`, `user_data`, `taints`, `worker_disk_performance_level`, `worker_disk_snapshot_policy_id`
         :param pulumi.Input[_builtins.str] cluster_domain: Cluster local domain name, Default to `cluster.local`. A domain name consists of one or more sections separated by a decimal point (.), each of which is up to 63 characters long, and can be lowercase, numerals, and underscores (-), and must be lowercase or numerals at the beginning and end.
         :param pulumi.Input[_builtins.str] custom_san: Customize the certificate SAN, multiple IP or domain names are separated by English commas (,).
         :param pulumi.Input[Sequence[pulumi.Input[Union['KubernetesDeleteOptionArgs', 'KubernetesDeleteOptionArgsDict', 'outputs.KubernetesDeleteOption']]]] delete_options: Delete options, only work for deleting resource. Make sure you have run `pulumi up` to make the configuration applied. See `delete_options` below.
-        :param pulumi.Input[_builtins.bool] deletion_protection: Whether to enable cluster deletion protection.
+        :param pulumi.Input[_builtins.bool] deletion_protection: Whether to enable cluster deletion protection. Default Value: `false`.
         :param pulumi.Input[_builtins.bool] enable_ssh: Enable login to the node through SSH. Default to `false`.
         :param pulumi.Input[_builtins.str] image_id: Custom Image support. Must be based on AliyunLinux or AliyunLinux3.
         :param pulumi.Input[_builtins.bool] install_cloud_monitor: Install cloud monitor agent on ECS. Default to `true`.
-        :param pulumi.Input[_builtins.bool] is_enterprise_security_group: Enable to create advanced security group. default: false. See [Advanced security group](https://www.alibabacloud.com/help/doc-detail/120621.htm). Only works for **Create** Operation.
+        :param pulumi.Input[_builtins.bool] is_enterprise_security_group: Enable to create advanced security group. default: `false`. See [Advanced security group](https://www.alibabacloud.com/help/doc-detail/120621.htm). Only works for **Create** Operation. It conflicts with `security_group_id`.
         :param pulumi.Input[_builtins.str] key_name: The keypair of ssh login cluster node, you have to create it first. You have to specify one of `password` `key_name` `kms_encrypted_password` fields.
-        :param pulumi.Input[_builtins.str] kms_encrypted_password: An KMS encrypts password used to a cs kubernetes. You have to specify one of `password` `key_name` `kms_encrypted_password` fields.
+        :param pulumi.Input[_builtins.str] kms_encrypted_password: An KMS encrypts password used to a cs kubernetes. You have to specify one of `password` `key_name` `kms_encrypted_password` fields. This parameter conflicts with `password`, `key_name`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] kms_encryption_context: An KMS encryption context used to decrypt `kms_encrypted_password` before creating or updating a cs kubernetes with `kms_encrypted_password`. See [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm). It is valid when `kms_encrypted_password` is set.
-        :param pulumi.Input[_builtins.str] load_balancer_spec: The cluster api server load balancer instance specification. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation. The spec will not take effect because the charge of the load balancer has been changed to PayByCLCU.
-        :param pulumi.Input[_builtins.bool] master_auto_renew: Enable master payment auto-renew, defaults to false.
-        :param pulumi.Input[_builtins.int] master_auto_renew_period: Master payment auto-renew period, it can be one of {1, 2, 3, 6, 12}.
+        :param pulumi.Input[_builtins.str] load_balancer_spec: The cluster api server load balancer instance specification. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation. The spec will not take effect because the charge of the load balancer has been changed to PayByCLCU. Valid values: `slb.s1.small`, `slb.s2.small`, `slb.s2.medium`, `slb.s3.small`, `slb.s3.medium`, `slb.s3.large`.
+        :param pulumi.Input[_builtins.bool] master_auto_renew: Enable master payment auto-renew, defaults to `false`.
+        :param pulumi.Input[_builtins.int] master_auto_renew_period: Master payment auto-renew period, it can be one of {1, 2, 3, 6, 12}. Default Value: `1`.
         :param pulumi.Input[_builtins.str] master_disk_category: The system disk category of master node. Its valid value are `cloud_ssd`, `cloud_essd` and `cloud_efficiency`. Default to `cloud_efficiency`.
         :param pulumi.Input[_builtins.str] master_disk_performance_level: Master node system disk performance level. When `master_disk_category` values `cloud_essd`, the optional values are `PL0`, `PL1`, `PL2` or `PL3`, but the specific performance level is related to the disk capacity. For more information, see [Enhanced SSDs](https://www.alibabacloud.com/help/doc-detail/122389.htm). Default is `PL1`.
-        :param pulumi.Input[_builtins.int] master_disk_size: The system disk size of master node. Its valid value range [20~500] in GB. Default to 20.
+        :param pulumi.Input[_builtins.int] master_disk_size: The system disk size of master node. Its valid value range [20~500] in GB. Default to `40`.
         :param pulumi.Input[_builtins.str] master_disk_snapshot_policy_id: Master node system disk auto snapshot policy.
                
-               *Computed params*
+               Computed params:
         :param pulumi.Input[_builtins.str] master_instance_charge_type: Master payment type. or `PostPaid` or `PrePaid`, defaults to `PostPaid`. If value is `PrePaid`, the files `master_period`, `master_period_unit`, `master_auto_renew` and `master_auto_renew_period` are required.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] master_instance_types: The instance type of master node. Specify one type for single AZ Cluster, three types for MultiAZ Cluster.
-        :param pulumi.Input[_builtins.int] master_period: Master payment period.Its valid value is one of {1, 2, 3, 6, 12, 24, 36, 48, 60}.
-        :param pulumi.Input[_builtins.str] master_period_unit: Master payment period unit, the valid value is `Month`.
+        :param pulumi.Input[_builtins.int] master_period: Master payment period.Its valid value is one of {1, 2, 3, 6, 12, 24, 36, 48, 60}. Default Value: `1`.
+        :param pulumi.Input[_builtins.str] master_period_unit: Master payment period unit, the valid value is `Month`, `Week`. Default Value: `Month`. Valid values: `Week`, `Month`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] master_vswitch_ids: The vswitches used by master, you can specific 3 or 5 vswitches because of the amount of masters. Detailed below.
         :param pulumi.Input[_builtins.str] name: The kubernetes cluster's name. It is unique in one Alicloud account.
-        :param pulumi.Input[_builtins.str] name_prefix: The kubernetes cluster name's prefix. It is conflict with `name`. If it is specified, terraform will using it to build the only cluster name. Default to "Terraform-Creation".
-        :param pulumi.Input[_builtins.bool] new_nat_gateway: Whether to create a new nat gateway while creating kubernetes cluster. Default to true. Then openapi in Alibaba Cloud are not all on intranet, So turn this option on is a good choice. Your cluster nodes and applications will have public network access. If there is a NAT gateway in the selected VPC, ACK will use this gateway by default; if there is no NAT gateway in the selected VPC, ACK will create a new NAT gateway for you and automatically configure SNAT rules. Only works for **Create** Operation.
-        :param pulumi.Input[_builtins.int] node_cidr_mask: The node cidr block to specific how many pods can run on single node. 24-28 is allowed. 24 means 2^(32-24)-1=255 and the node can run at most 255 pods. default: 24
+        :param pulumi.Input[_builtins.str] name_prefix: The kubernetes cluster name's prefix. It is conflict with `name`. If it is specified, terraform will using it to build the only cluster name. Default to `Terraform-Creation`.
+        :param pulumi.Input[_builtins.bool] new_nat_gateway: Whether to create a new nat gateway while creating kubernetes cluster. Default to `true`. Then openapi in Alibaba Cloud are not all on intranet, So turn this option on is a good choice. Your cluster nodes and applications will have public network access. If there is a NAT gateway in the selected VPC, ACK will use this gateway by default; if there is no NAT gateway in the selected VPC, ACK will create a new NAT gateway for you and automatically configure SNAT rules. Only works for **Create** Operation.
+        :param pulumi.Input[_builtins.int] node_cidr_mask: The node cidr block to specific how many pods can run on single node. 24-28 is allowed. 24 means 2^(32-24)-1=255 and the node can run at most 255 pods. default: `24`
         :param pulumi.Input[_builtins.str] node_name_mode: Each node name consists of a prefix, an IP substring, and a suffix, the input format is `customized,<prefix>,IPSubStringLen,<suffix>`. For example "customized,aliyun.com-,5,-test", if the node IP address is 192.168.59.176, the prefix is aliyun.com-, IP substring length is 5, and the suffix is -test, the node name will be aliyun.com-59176-test.
-        :param pulumi.Input[_builtins.str] os_type: The operating system of the nodes that run pods, its valid value is either `Linux` or `Windows`. Default to `Linux`.
-        :param pulumi.Input[_builtins.str] password: The password of ssh login cluster node. You have to specify one of `password` `key_name` `kms_encrypted_password` fields.
+        :param pulumi.Input[_builtins.str] os_type: The operating system of the nodes that run pods, its valid value is either `Linux` or `Windows`. Default to `Linux`. Valid values: `Windows`, `Linux`.
+        :param pulumi.Input[_builtins.str] password: The password of ssh login cluster node. You have to specify one of `password` `key_name` `kms_encrypted_password` fields. This parameter conflicts with `key_name`, `kms_encrypted_password`.
         :param pulumi.Input[_builtins.str] platform: The architecture of the nodes that run pods, its valid value `AliyunLinux`, `AliyunLinux3`. Default to `AliyunLinux3`.
         :param pulumi.Input[_builtins.str] pod_cidr: [Flannel Specific] The CIDR block for the pod network when using Flannel.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] pod_vswitch_ids: [Terway Specific] The vswitches for the pod network when using Terway. It is recommended that `pod_vswitch_ids` is not belong to `worker_vswitch_ids` and `master_vswitch_ids` but must be in same availability zones. Only works for **Create** Operation.
@@ -2238,15 +2107,15 @@ class Kubernetes(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] security_group_id: The ID of the security group to which the ECS instances in the cluster belong. If it is not specified, a new Security group will be built.
         :param pulumi.Input[_builtins.str] service_account_issuer: The issuer of the Service Account token for [Service Account Token Volume Projection](https://www.alibabacloud.com/help/doc-detail/160384.htm), corresponds to the `iss` field in the token payload. Set this to `"https://kubernetes.default.svc"` to enable the Token Volume Projection feature (requires specifying `api_audiences` as well). From cluster version 1.22+, Service Account Token Volume Projection will be enabled by default.
         :param pulumi.Input[_builtins.str] service_cidr: The CIDR block for the service network. It cannot be duplicated with the VPC CIDR and CIDR used by Kubernetes cluster in VPC, cannot be modified after creation.
-        :param pulumi.Input[_builtins.bool] skip_set_certificate_authority: Configure whether to save certificate authority data for your cluster to attribute `certificate_authority`.For cluster security, recommended configuration as `true`. Will be removed with attribute certificate_authority removed.
+        :param pulumi.Input[_builtins.bool] skip_set_certificate_authority: Configure whether to save certificate authority data for your cluster to attribute `certificate_authority`.For cluster security, recommended configuration as `true`. Will be removed with attribute `certificate_authority` removed.
                
-               *Network params*
-        :param pulumi.Input[_builtins.bool] slb_internet_enabled: Whether to create internet load balancer for API Server. Default to true. Only works for **Create** Operation.
+               Network params:
+        :param pulumi.Input[_builtins.bool] slb_internet_enabled: Whether to create internet load balancer for API Server. Default to `true`. Only works for **Create** Operation.
                
                > **NOTE:** If you want to use `Terway` as CNI network plugin, You need to specify the `pod_vswitch_ids` field and addons with `terway-eniip`.
                If you want to use `Flannel` as CNI network plugin, You need to specify the `pod_cidr` field and addons with `flannel`.
                
-               *Master params*
+               Master params:
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Default nil, A map of tags assigned to the kubernetes cluster and work nodes.
         :param pulumi.Input[_builtins.str] timezone: When you create a cluster, set the time zones for the Master and Worker nodes. You can only change the managed node time zone if you create a cluster. Once the cluster is created, you can only change the time zone of the Worker node.
         :param pulumi.Input[_builtins.str] user_ca: The path of customized CA cert, you can use this CA to sign client certs to connect your cluster.
@@ -2259,7 +2128,7 @@ class Kubernetes(pulumi.CustomResource):
                  args: KubernetesArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        > **DEPRECATION NOTICE:** This resource has been deprecated since v1.276.0 and will be removed in a future release.
+        > **DEPRECATED:** This resource has been deprecated from version `1.276.0` and will be removed in a future release.
 
         This resource will help you to manage a Kubernetes Cluster in Alibaba Cloud Kubernetes Service, see [What is kubernetes](https://www.alibabacloud.com/help/en/ack/ack-managed-and-ack-dedicated/developer-reference/create-an-ask-cluster-1).
 
@@ -2290,161 +2159,10 @@ class Kubernetes(pulumi.CustomResource):
         > **NOTE:** From version 1.75.0, Some parameters have been removed from resource,You can check them below and re-import the cluster if necessary.
 
         > **NOTE:** From version 1.177.0+, `exclude_autoscaler_nodes`,`worker_number`,`worker_vswitch_ids`,`worker_instance_types`,`worker_instance_charge_type`,`worker_period`,`worker_period_unit`,`worker_auto_renew`,`worker_auto_renew_period`,`worker_disk_category`,`worker_disk_size`,`worker_data_disks`,`node_port_range`,`cpu_policy`,`user_data`,`taints`,`worker_disk_performance_level`,`worker_disk_snapshot_policy_id` are deprecated.
-        We Suggest you using resource **`cs.NodePool`** to manage your cluster worker nodes.
+        We Suggest you using resource `cs.NodePool` to manage your cluster worker nodes.
 
         > **NOTE:** From version 1.212.0, `exclude_autoscaler_nodes`,`worker_number`,`worker_vswitch_ids`,`worker_instance_types`,`worker_instance_charge_type`,`worker_period`,`worker_period_unit`,`worker_auto_renew`,`worker_auto_renew_period`,`worker_disk_category`,`worker_disk_size`,`worker_data_disks`,`node_port_range`,`cpu_policy`,`user_data`,`taints`,`worker_disk_performance_level`,`worker_disk_snapshot_policy_id`,`kube_config`,`availability_zone` are removed.
-        Please use resource **`cs.NodePool`** to manage your cluster worker nodes.
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        from typing import Any
-        import json
-        import pulumi_alicloud as alicloud
-        import pulumi_std as std
-
-        config = pulumi.Config()
-        name = config.get("name")
-        if name is None:
-            name = "tf-kubernetes-example"
-        # Existing vpc id used to create several vswitches and other resources.
-        vpc_id = config.get("vpcId")
-        if vpc_id is None:
-            vpc_id = ""
-        # The cidr block used to launch a new vpc when 'vpc_id' is not specified.
-        vpc_cidr = config.get("vpcCidr")
-        if vpc_cidr is None:
-            vpc_cidr = "10.0.0.0/8"
-        # List of existing vswitch id.
-        vswitch_ids = config.get_object("vswitchIds")
-        if vswitch_ids is None:
-            vswitch_ids = []
-        # List of cidr blocks used to create several new vswitches when 'vswitch_ids' is not specified.
-        vswitch_cidrs = config.get_object("vswitchCidrs")
-        if vswitch_cidrs is None:
-            vswitch_cidrs = [
-                "10.1.0.0/16",
-                "10.2.0.0/16",
-                "10.3.0.0/16",
-            ]
-        # List of existing vswitch ids for terway.
-        terway_vswitch_ids = config.get_object("terwayVswitchIds")
-        if terway_vswitch_ids is None:
-            terway_vswitch_ids = []
-        # List of cidr blocks used to create several new vswitches when 'terway_vswitch_cidrs' is not specified.
-        terway_vswitch_cidrs = config.get_object("terwayVswitchCidrs")
-        if terway_vswitch_cidrs is None:
-            terway_vswitch_cidrs = [
-                "10.4.0.0/16",
-                "10.5.0.0/16",
-                "10.6.0.0/16",
-            ]
-        cluster_addons = config.get_object("clusterAddons")
-        if cluster_addons is None:
-            cluster_addons = [
-                {
-                    "config": {},
-                    "name": "terway-eniip",
-                },
-                {
-                    "config": {},
-                    "name": "csi-plugin",
-                },
-                {
-                    "config": {},
-                    "name": "csi-provisioner",
-                },
-                {
-                    "config": {
-                        "IngressDashboardEnabled": "true",
-                    },
-                    "name": "logtail-ds",
-                },
-                {
-                    "config": {
-                        "IngressSlbNetworkType": "internet",
-                    },
-                    "name": "nginx-ingress-controller",
-                },
-                {
-                    "config": {},
-                    "name": "arms-prometheus",
-                },
-                {
-                    "config": {
-                        "sls_project_name": "",
-                    },
-                    "name": "ack-node-problem-detector",
-                },
-            ]
-        enhanced = alicloud.vpc.get_enhanced_nat_available_zones()
-        # If there is not specifying vpc_id, the module will launch a new vpc
-        vpc: list[alicloud.vpc.Network] = []
-        for vpc_range in [{"value": i} for i in range(0, 1 if vpc_id ==  else 0)]:
-            vpc.append(alicloud.vpc.Network(f"vpc-{vpc_range['value']}", cidr_block=vpc_cidr))
-        # According to the vswitch cidr blocks to launch several vswitches
-        vswitches: list[alicloud.vpc.Switch] = []
-        for vswitches_range in [{"value": i} for i in range(0, 0 if len(vswitch_ids) > 0 else len(vswitch_cidrs))]:
-            vswitches.append(alicloud.vpc.Switch(f"vswitches-{vswitches_range['value']}",
-                vpc_id=std.join_output(separator="",
-                    input=[__item.id for __item in vpc]).result if vpc_id == "" else vpc_id,
-                cidr_block=vswitch_cidrs[vswitches_range["value"]],
-                zone_id=enhanced.zones[vswitches_range["value"] if vswitches_range["value"] < len(enhanced.zones) else 0].zone_id))
-        # According to the vswitch cidr blocks to launch several vswitches
-        terway_vswitches: list[alicloud.vpc.Switch] = []
-        for terway_vswitches_range in [{"value": i} for i in range(0, 0 if len(terway_vswitch_ids) > 0 else len(terway_vswitch_cidrs))]:
-            terway_vswitches.append(alicloud.vpc.Switch(f"terway_vswitches-{terway_vswitches_range['value']}",
-                vpc_id=std.join_output(separator="",
-                    input=[__item.id for __item in vpc]).result if vpc_id == "" else vpc_id,
-                cidr_block=terway_vswitch_cidrs[terway_vswitches_range["value"]],
-                zone_id=enhanced.zones[terway_vswitches_range["value"] if terway_vswitches_range["value"] < len(enhanced.zones) else 0].zone_id))
-        default = alicloud.resourcemanager.get_resource_groups(status="OK")
-        cloud_essd = [alicloud.ecs.get_instance_types_output(availability_zone=enhanced.zones[__index if __index < len(enhanced.zones) else 0].zone_id,
-            cpu_core_count=4,
-            memory_size=float(8),
-            system_disk_category="cloud_essd") for __index in range(3)]
-        default_kubernetes = alicloud.cs.Kubernetes("default",
-            addons=[{
-                "name": output(std.lookup(map=entry["value"],
-                    key="name",
-                    default=cluster_addons).result).apply(lambda x: str(x)),
-                "config": json.dumps(std.lookup(map=entry["value"],
-                    key="config",
-                    default=cluster_addons).result),
-            } for entry in [{"key": k, "value": v} for k, v in sorted(cluster_addons.items())]],
-            master_vswitch_ids=std.split(separator=",",
-                text=std.join(separator=",",
-                    input=vswitch_ids).result).result if len(vswitch_ids) > 0 else [] if len(vswitch_cidrs) < 1 else std.split_output(separator=",",
-                text=std.join_output(separator=",",
-                    input=[__item.id for __item in vswitches]).result).result,
-            pod_vswitch_ids=std.split(separator=",",
-                text=std.join(separator=",",
-                    input=terway_vswitch_ids).result).result if len(terway_vswitch_ids) > 0 else [] if len(terway_vswitch_cidrs) < 1 else std.split_output(separator=",",
-                text=std.join_output(separator=",",
-                    input=[__item.id for __item in terway_vswitches]).result).result,
-            master_instance_types=[
-                cloud_essd[0].instance_types[0].id,
-                cloud_essd[1].instance_types[0].id,
-                cloud_essd[2].instance_types[0].id,
-            ],
-            master_disk_category="cloud_essd",
-            password="Yourpassword1234",
-            service_cidr="172.18.0.0/16",
-            install_cloud_monitor=True,
-            resource_group_id=default.groups[0].id,
-            deletion_protection=False,
-            timezone="Asia/Shanghai",
-            os_type="Linux",
-            platform="AliyunLinux3",
-            cluster_domain="cluster.local",
-            proxy_mode="ipvs",
-            custom_san="www.terraform.io",
-            new_nat_gateway=True,
-            skip_set_certificate_authority=True)
-        ```
-
-        📚 Need more examples? VIEW MORE EXAMPLES
+        Please use resource `cs.NodePool` to manage your cluster worker nodes.
 
         ## Import
 
@@ -2676,49 +2394,53 @@ class Kubernetes(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['KubernetesAddonArgs', 'KubernetesAddonArgsDict', 'outputs.KubernetesAddon']]]] addons: The addon you want to install in cluster. See `addons` below. Only works for **Create** Operation, use resource cs_kubernetes_addon to manage addons if cluster is created.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['KubernetesAddonArgs', 'KubernetesAddonArgsDict', 'outputs.KubernetesAddon']]]] addons: The addon you want to install in cluster. See `addons` below. Only works for **Create** Operation, use resource `cs_kubernetes_addon` to manage addons if cluster is created.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] api_audiences: A list of API audiences for [Service Account Token Volume Projection](https://www.alibabacloud.com/help/doc-detail/160384.htm). Set this to `["https://kubernetes.default.svc"]` if you want to enable the Token Volume Projection feature requires specifying `service_account_issuer` as well. From cluster version 1.22+, Service Account Token Volume Projection will be enabled by default.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['KubernetesCertificateAuthorityArgs', 'KubernetesCertificateAuthorityArgsDict', 'outputs.KubernetesCertificateAuthority']]]] certificate_authorities: (List, Deprecated from v1.248.0) Nested attribute containing certificate authority data for your cluster. Please use the attribute certificate_authority of new DataSource `cs_get_cluster_credential` to replace it.
-        :param pulumi.Input[_builtins.str] client_cert: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
-        :param pulumi.Input[_builtins.str] client_key: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
-        :param pulumi.Input[_builtins.str] cluster_ca_cert: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.cluster_cert attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['KubernetesCertificateAuthorityArgs', 'KubernetesCertificateAuthorityArgsDict', 'outputs.KubernetesCertificateAuthority']]]] certificate_authorities: (List, Deprecated from v1.248.0) Nested attribute containing certificate authority data for your cluster. Please use the attribute `certificate_authority` of new DataSource `cs_get_cluster_credential` to replace it.
+        :param pulumi.Input[_builtins.str] client_cert: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_cert` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
+        :param pulumi.Input[_builtins.str] client_key: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_key` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
+        :param pulumi.Input[_builtins.str] cluster_ca_cert: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.cluster_cert` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
                
-               *Removed params*
+               Removed params:
+               
+               The following parameters have been removed from the resource. Use `cs.NodePool` to manage worker nodes instead.
+               
+               `master_instance_type`, `worker_instance_type`, `vswitch_id`, `vswitch_ids`, `force_update`, `log_config`, `cluster_network_type`, `worker_data_disk_category`, `worker_data_disk_size`, `worker_numbers`, `nodes`, `exclude_autoscaler_nodes`, `kube_config`, `availability_zone`, `worker_number`, `worker_vswitch_ids`, `worker_instance_types`, `worker_instance_charge_type`, `worker_period`, `worker_period_unit`, `worker_auto_renew`, `worker_auto_renew_period`, `worker_disk_category`, `worker_disk_size`, `worker_data_disks`, `node_port_range`, `cpu_policy`, `user_data`, `taints`, `worker_disk_performance_level`, `worker_disk_snapshot_policy_id`
         :param pulumi.Input[_builtins.str] cluster_domain: Cluster local domain name, Default to `cluster.local`. A domain name consists of one or more sections separated by a decimal point (.), each of which is up to 63 characters long, and can be lowercase, numerals, and underscores (-), and must be lowercase or numerals at the beginning and end.
         :param pulumi.Input[Sequence[pulumi.Input[Union['KubernetesConnectionArgs', 'KubernetesConnectionArgsDict', 'outputs.KubernetesConnection']]]] connections: (List) A list of kubernetes cluster connection information.
         :param pulumi.Input[_builtins.str] custom_san: Customize the certificate SAN, multiple IP or domain names are separated by English commas (,).
         :param pulumi.Input[Sequence[pulumi.Input[Union['KubernetesDeleteOptionArgs', 'KubernetesDeleteOptionArgsDict', 'outputs.KubernetesDeleteOption']]]] delete_options: Delete options, only work for deleting resource. Make sure you have run `pulumi up` to make the configuration applied. See `delete_options` below.
-        :param pulumi.Input[_builtins.bool] deletion_protection: Whether to enable cluster deletion protection.
+        :param pulumi.Input[_builtins.bool] deletion_protection: Whether to enable cluster deletion protection. Default Value: `false`.
         :param pulumi.Input[_builtins.bool] enable_ssh: Enable login to the node through SSH. Default to `false`.
         :param pulumi.Input[_builtins.str] image_id: Custom Image support. Must be based on AliyunLinux or AliyunLinux3.
         :param pulumi.Input[_builtins.bool] install_cloud_monitor: Install cloud monitor agent on ECS. Default to `true`.
-        :param pulumi.Input[_builtins.bool] is_enterprise_security_group: Enable to create advanced security group. default: false. See [Advanced security group](https://www.alibabacloud.com/help/doc-detail/120621.htm). Only works for **Create** Operation.
+        :param pulumi.Input[_builtins.bool] is_enterprise_security_group: Enable to create advanced security group. default: `false`. See [Advanced security group](https://www.alibabacloud.com/help/doc-detail/120621.htm). Only works for **Create** Operation. It conflicts with `security_group_id`.
         :param pulumi.Input[_builtins.str] key_name: The keypair of ssh login cluster node, you have to create it first. You have to specify one of `password` `key_name` `kms_encrypted_password` fields.
-        :param pulumi.Input[_builtins.str] kms_encrypted_password: An KMS encrypts password used to a cs kubernetes. You have to specify one of `password` `key_name` `kms_encrypted_password` fields.
+        :param pulumi.Input[_builtins.str] kms_encrypted_password: An KMS encrypts password used to a cs kubernetes. You have to specify one of `password` `key_name` `kms_encrypted_password` fields. This parameter conflicts with `password`, `key_name`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] kms_encryption_context: An KMS encryption context used to decrypt `kms_encrypted_password` before creating or updating a cs kubernetes with `kms_encrypted_password`. See [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm). It is valid when `kms_encrypted_password` is set.
-        :param pulumi.Input[_builtins.str] load_balancer_spec: The cluster api server load balancer instance specification. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation. The spec will not take effect because the charge of the load balancer has been changed to PayByCLCU.
-        :param pulumi.Input[_builtins.bool] master_auto_renew: Enable master payment auto-renew, defaults to false.
-        :param pulumi.Input[_builtins.int] master_auto_renew_period: Master payment auto-renew period, it can be one of {1, 2, 3, 6, 12}.
+        :param pulumi.Input[_builtins.str] load_balancer_spec: The cluster api server load balancer instance specification. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation. The spec will not take effect because the charge of the load balancer has been changed to PayByCLCU. Valid values: `slb.s1.small`, `slb.s2.small`, `slb.s2.medium`, `slb.s3.small`, `slb.s3.medium`, `slb.s3.large`.
+        :param pulumi.Input[_builtins.bool] master_auto_renew: Enable master payment auto-renew, defaults to `false`.
+        :param pulumi.Input[_builtins.int] master_auto_renew_period: Master payment auto-renew period, it can be one of {1, 2, 3, 6, 12}. Default Value: `1`.
         :param pulumi.Input[_builtins.str] master_disk_category: The system disk category of master node. Its valid value are `cloud_ssd`, `cloud_essd` and `cloud_efficiency`. Default to `cloud_efficiency`.
         :param pulumi.Input[_builtins.str] master_disk_performance_level: Master node system disk performance level. When `master_disk_category` values `cloud_essd`, the optional values are `PL0`, `PL1`, `PL2` or `PL3`, but the specific performance level is related to the disk capacity. For more information, see [Enhanced SSDs](https://www.alibabacloud.com/help/doc-detail/122389.htm). Default is `PL1`.
-        :param pulumi.Input[_builtins.int] master_disk_size: The system disk size of master node. Its valid value range [20~500] in GB. Default to 20.
+        :param pulumi.Input[_builtins.int] master_disk_size: The system disk size of master node. Its valid value range [20~500] in GB. Default to `40`.
         :param pulumi.Input[_builtins.str] master_disk_snapshot_policy_id: Master node system disk auto snapshot policy.
                
-               *Computed params*
+               Computed params:
         :param pulumi.Input[_builtins.str] master_instance_charge_type: Master payment type. or `PostPaid` or `PrePaid`, defaults to `PostPaid`. If value is `PrePaid`, the files `master_period`, `master_period_unit`, `master_auto_renew` and `master_auto_renew_period` are required.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] master_instance_types: The instance type of master node. Specify one type for single AZ Cluster, three types for MultiAZ Cluster.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['KubernetesMasterNodeArgs', 'KubernetesMasterNodeArgsDict', 'outputs.KubernetesMasterNode']]]] master_nodes: (Optional) The master nodes. See `master_nodes` below.
-        :param pulumi.Input[_builtins.int] master_period: Master payment period.Its valid value is one of {1, 2, 3, 6, 12, 24, 36, 48, 60}.
-        :param pulumi.Input[_builtins.str] master_period_unit: Master payment period unit, the valid value is `Month`.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['KubernetesMasterNodeArgs', 'KubernetesMasterNodeArgsDict', 'outputs.KubernetesMasterNode']]]] master_nodes: (Computed) The master nodes. See `master_nodes` below.
+        :param pulumi.Input[_builtins.int] master_period: Master payment period.Its valid value is one of {1, 2, 3, 6, 12, 24, 36, 48, 60}. Default Value: `1`.
+        :param pulumi.Input[_builtins.str] master_period_unit: Master payment period unit, the valid value is `Month`, `Week`. Default Value: `Month`. Valid values: `Week`, `Month`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] master_vswitch_ids: The vswitches used by master, you can specific 3 or 5 vswitches because of the amount of masters. Detailed below.
         :param pulumi.Input[_builtins.str] name: The kubernetes cluster's name. It is unique in one Alicloud account.
-        :param pulumi.Input[_builtins.str] name_prefix: The kubernetes cluster name's prefix. It is conflict with `name`. If it is specified, terraform will using it to build the only cluster name. Default to "Terraform-Creation".
-        :param pulumi.Input[_builtins.str] nat_gateway_id: The ID of nat gateway used to launch kubernetes cluster.
-        :param pulumi.Input[_builtins.bool] new_nat_gateway: Whether to create a new nat gateway while creating kubernetes cluster. Default to true. Then openapi in Alibaba Cloud are not all on intranet, So turn this option on is a good choice. Your cluster nodes and applications will have public network access. If there is a NAT gateway in the selected VPC, ACK will use this gateway by default; if there is no NAT gateway in the selected VPC, ACK will create a new NAT gateway for you and automatically configure SNAT rules. Only works for **Create** Operation.
-        :param pulumi.Input[_builtins.int] node_cidr_mask: The node cidr block to specific how many pods can run on single node. 24-28 is allowed. 24 means 2^(32-24)-1=255 and the node can run at most 255 pods. default: 24
+        :param pulumi.Input[_builtins.str] name_prefix: The kubernetes cluster name's prefix. It is conflict with `name`. If it is specified, terraform will using it to build the only cluster name. Default to `Terraform-Creation`.
+        :param pulumi.Input[_builtins.str] nat_gateway_id: (String) The ID of nat gateway used to launch kubernetes cluster.
+        :param pulumi.Input[_builtins.bool] new_nat_gateway: Whether to create a new nat gateway while creating kubernetes cluster. Default to `true`. Then openapi in Alibaba Cloud are not all on intranet, So turn this option on is a good choice. Your cluster nodes and applications will have public network access. If there is a NAT gateway in the selected VPC, ACK will use this gateway by default; if there is no NAT gateway in the selected VPC, ACK will create a new NAT gateway for you and automatically configure SNAT rules. Only works for **Create** Operation.
+        :param pulumi.Input[_builtins.int] node_cidr_mask: The node cidr block to specific how many pods can run on single node. 24-28 is allowed. 24 means 2^(32-24)-1=255 and the node can run at most 255 pods. default: `24`
         :param pulumi.Input[_builtins.str] node_name_mode: Each node name consists of a prefix, an IP substring, and a suffix, the input format is `customized,<prefix>,IPSubStringLen,<suffix>`. For example "customized,aliyun.com-,5,-test", if the node IP address is 192.168.59.176, the prefix is aliyun.com-, IP substring length is 5, and the suffix is -test, the node name will be aliyun.com-59176-test.
-        :param pulumi.Input[_builtins.str] os_type: The operating system of the nodes that run pods, its valid value is either `Linux` or `Windows`. Default to `Linux`.
-        :param pulumi.Input[_builtins.str] password: The password of ssh login cluster node. You have to specify one of `password` `key_name` `kms_encrypted_password` fields.
+        :param pulumi.Input[_builtins.str] os_type: The operating system of the nodes that run pods, its valid value is either `Linux` or `Windows`. Default to `Linux`. Valid values: `Windows`, `Linux`.
+        :param pulumi.Input[_builtins.str] password: The password of ssh login cluster node. You have to specify one of `password` `key_name` `kms_encrypted_password` fields. This parameter conflicts with `key_name`, `kms_encrypted_password`.
         :param pulumi.Input[_builtins.str] platform: The architecture of the nodes that run pods, its valid value `AliyunLinux`, `AliyunLinux3`. Default to `AliyunLinux3`.
         :param pulumi.Input[_builtins.str] pod_cidr: [Flannel Specific] The CIDR block for the pod network when using Flannel.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] pod_vswitch_ids: [Terway Specific] The vswitches for the pod network when using Terway. It is recommended that `pod_vswitch_ids` is not belong to `worker_vswitch_ids` and `master_vswitch_ids` but must be in same availability zones. Only works for **Create** Operation.
@@ -2730,24 +2452,24 @@ class Kubernetes(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] security_group_id: The ID of the security group to which the ECS instances in the cluster belong. If it is not specified, a new Security group will be built.
         :param pulumi.Input[_builtins.str] service_account_issuer: The issuer of the Service Account token for [Service Account Token Volume Projection](https://www.alibabacloud.com/help/doc-detail/160384.htm), corresponds to the `iss` field in the token payload. Set this to `"https://kubernetes.default.svc"` to enable the Token Volume Projection feature (requires specifying `api_audiences` as well). From cluster version 1.22+, Service Account Token Volume Projection will be enabled by default.
         :param pulumi.Input[_builtins.str] service_cidr: The CIDR block for the service network. It cannot be duplicated with the VPC CIDR and CIDR used by Kubernetes cluster in VPC, cannot be modified after creation.
-        :param pulumi.Input[_builtins.bool] skip_set_certificate_authority: Configure whether to save certificate authority data for your cluster to attribute `certificate_authority`.For cluster security, recommended configuration as `true`. Will be removed with attribute certificate_authority removed.
+        :param pulumi.Input[_builtins.bool] skip_set_certificate_authority: Configure whether to save certificate authority data for your cluster to attribute `certificate_authority`.For cluster security, recommended configuration as `true`. Will be removed with attribute `certificate_authority` removed.
                
-               *Network params*
-        :param pulumi.Input[_builtins.str] slb_id: The ID of APIServer load balancer.
-        :param pulumi.Input[_builtins.str] slb_internet: The public ip of load balancer.
-        :param pulumi.Input[_builtins.bool] slb_internet_enabled: Whether to create internet load balancer for API Server. Default to true. Only works for **Create** Operation.
+               Network params:
+        :param pulumi.Input[_builtins.str] slb_id: (String) The ID of APIServer load balancer.
+        :param pulumi.Input[_builtins.str] slb_internet: (String) The public ip of load balancer.
+        :param pulumi.Input[_builtins.bool] slb_internet_enabled: Whether to create internet load balancer for API Server. Default to `true`. Only works for **Create** Operation.
                
                > **NOTE:** If you want to use `Terway` as CNI network plugin, You need to specify the `pod_vswitch_ids` field and addons with `terway-eniip`.
                If you want to use `Flannel` as CNI network plugin, You need to specify the `pod_cidr` field and addons with `flannel`.
                
-               *Master params*
-        :param pulumi.Input[_builtins.str] slb_intranet: The ID of private load balancer where the current cluster master node is located.
+               Master params:
+        :param pulumi.Input[_builtins.str] slb_intranet: (String) The ID of private load balancer where the current cluster master node is located.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Default nil, A map of tags assigned to the kubernetes cluster and work nodes.
         :param pulumi.Input[_builtins.str] timezone: When you create a cluster, set the time zones for the Master and Worker nodes. You can only change the managed node time zone if you create a cluster. Once the cluster is created, you can only change the time zone of the Worker node.
         :param pulumi.Input[_builtins.str] user_ca: The path of customized CA cert, you can use this CA to sign client certs to connect your cluster.
         :param pulumi.Input[_builtins.str] version: Desired Kubernetes version. If you do not specify a value, the latest available version at resource creation is used and no upgrades will occur except you set a higher version number. The value must be configured and increased to upgrade the version when desired. Downgrades are not supported by ACK.
-        :param pulumi.Input[_builtins.str] vpc_id: The ID of VPC where the current cluster is located.
-        :param pulumi.Input[_builtins.str] worker_ram_role_name: The RamRole Name attached to worker node.
+        :param pulumi.Input[_builtins.str] vpc_id: (String) The ID of VPC where the current cluster is located.
+        :param pulumi.Input[_builtins.str] worker_ram_role_name: (String) The RamRole Name attached to worker node.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -2948,7 +2670,7 @@ class Kubernetes(pulumi.CustomResource):
     @pulumi.getter
     def addons(self) -> pulumi.Output[Optional[Sequence['outputs.KubernetesAddon']]]:
         """
-        The addon you want to install in cluster. See `addons` below. Only works for **Create** Operation, use resource cs_kubernetes_addon to manage addons if cluster is created.
+        The addon you want to install in cluster. See `addons` below. Only works for **Create** Operation, use resource `cs_kubernetes_addon` to manage addons if cluster is created.
         """
         return pulumi.get(self, "addons")
 
@@ -2965,7 +2687,7 @@ class Kubernetes(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'certificate_authority' has been deprecated from provider version 1.248.0. Please use the attribute 'certificate_authority' of new DataSource 'alicloud_cs_cluster_credential' to replace it.""")
     def certificate_authorities(self) -> pulumi.Output[Sequence['outputs.KubernetesCertificateAuthority']]:
         """
-        (List, Deprecated from v1.248.0) Nested attribute containing certificate authority data for your cluster. Please use the attribute certificate_authority of new DataSource `cs_get_cluster_credential` to replace it.
+        (List, Deprecated from v1.248.0) Nested attribute containing certificate authority data for your cluster. Please use the attribute `certificate_authority` of new DataSource `cs_get_cluster_credential` to replace it.
         """
         return pulumi.get(self, "certificate_authorities")
 
@@ -2974,7 +2696,7 @@ class Kubernetes(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'client_cert' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.client_cert' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/client-cert.pem) for replace it.""")
     def client_cert(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
+        From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_cert` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
         """
         return pulumi.get(self, "client_cert")
 
@@ -2983,7 +2705,7 @@ class Kubernetes(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'client_key' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.client_key' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/client-key.pem) for replace it.""")
     def client_key(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
+        From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_key` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
         """
         return pulumi.get(self, "client_key")
 
@@ -2992,9 +2714,13 @@ class Kubernetes(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'cluster_ca_cert' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.cluster_cert' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.""")
     def cluster_ca_cert(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.cluster_cert attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
+        From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.cluster_cert` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
 
-        *Removed params*
+        Removed params:
+
+        The following parameters have been removed from the resource. Use `cs.NodePool` to manage worker nodes instead.
+
+        `master_instance_type`, `worker_instance_type`, `vswitch_id`, `vswitch_ids`, `force_update`, `log_config`, `cluster_network_type`, `worker_data_disk_category`, `worker_data_disk_size`, `worker_numbers`, `nodes`, `exclude_autoscaler_nodes`, `kube_config`, `availability_zone`, `worker_number`, `worker_vswitch_ids`, `worker_instance_types`, `worker_instance_charge_type`, `worker_period`, `worker_period_unit`, `worker_auto_renew`, `worker_auto_renew_period`, `worker_disk_category`, `worker_disk_size`, `worker_data_disks`, `node_port_range`, `cpu_policy`, `user_data`, `taints`, `worker_disk_performance_level`, `worker_disk_snapshot_policy_id`
         """
         return pulumi.get(self, "cluster_ca_cert")
 
@@ -3034,7 +2760,7 @@ class Kubernetes(pulumi.CustomResource):
     @pulumi.getter(name="deletionProtection")
     def deletion_protection(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Whether to enable cluster deletion protection.
+        Whether to enable cluster deletion protection. Default Value: `false`.
         """
         return pulumi.get(self, "deletion_protection")
 
@@ -3066,7 +2792,7 @@ class Kubernetes(pulumi.CustomResource):
     @pulumi.getter(name="isEnterpriseSecurityGroup")
     def is_enterprise_security_group(self) -> pulumi.Output[_builtins.bool]:
         """
-        Enable to create advanced security group. default: false. See [Advanced security group](https://www.alibabacloud.com/help/doc-detail/120621.htm). Only works for **Create** Operation.
+        Enable to create advanced security group. default: `false`. See [Advanced security group](https://www.alibabacloud.com/help/doc-detail/120621.htm). Only works for **Create** Operation. It conflicts with `security_group_id`.
         """
         return pulumi.get(self, "is_enterprise_security_group")
 
@@ -3082,7 +2808,7 @@ class Kubernetes(pulumi.CustomResource):
     @pulumi.getter(name="kmsEncryptedPassword")
     def kms_encrypted_password(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        An KMS encrypts password used to a cs kubernetes. You have to specify one of `password` `key_name` `kms_encrypted_password` fields.
+        An KMS encrypts password used to a cs kubernetes. You have to specify one of `password` `key_name` `kms_encrypted_password` fields. This parameter conflicts with `password`, `key_name`.
         """
         return pulumi.get(self, "kms_encrypted_password")
 
@@ -3099,7 +2825,7 @@ class Kubernetes(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'load_balancer_spec' has been deprecated from provider version 1.232.0. The spec will not take effect because the charge of the load balancer has been changed to PayByCLCU""")
     def load_balancer_spec(self) -> pulumi.Output[_builtins.str]:
         """
-        The cluster api server load balancer instance specification. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation. The spec will not take effect because the charge of the load balancer has been changed to PayByCLCU.
+        The cluster api server load balancer instance specification. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation. The spec will not take effect because the charge of the load balancer has been changed to PayByCLCU. Valid values: `slb.s1.small`, `slb.s2.small`, `slb.s2.medium`, `slb.s3.small`, `slb.s3.medium`, `slb.s3.large`.
         """
         return pulumi.get(self, "load_balancer_spec")
 
@@ -3107,7 +2833,7 @@ class Kubernetes(pulumi.CustomResource):
     @pulumi.getter(name="masterAutoRenew")
     def master_auto_renew(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Enable master payment auto-renew, defaults to false.
+        Enable master payment auto-renew, defaults to `false`.
         """
         return pulumi.get(self, "master_auto_renew")
 
@@ -3115,7 +2841,7 @@ class Kubernetes(pulumi.CustomResource):
     @pulumi.getter(name="masterAutoRenewPeriod")
     def master_auto_renew_period(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        Master payment auto-renew period, it can be one of {1, 2, 3, 6, 12}.
+        Master payment auto-renew period, it can be one of {1, 2, 3, 6, 12}. Default Value: `1`.
         """
         return pulumi.get(self, "master_auto_renew_period")
 
@@ -3139,7 +2865,7 @@ class Kubernetes(pulumi.CustomResource):
     @pulumi.getter(name="masterDiskSize")
     def master_disk_size(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The system disk size of master node. Its valid value range [20~500] in GB. Default to 20.
+        The system disk size of master node. Its valid value range [20~500] in GB. Default to `40`.
         """
         return pulumi.get(self, "master_disk_size")
 
@@ -3149,7 +2875,7 @@ class Kubernetes(pulumi.CustomResource):
         """
         Master node system disk auto snapshot policy.
 
-        *Computed params*
+        Computed params:
         """
         return pulumi.get(self, "master_disk_snapshot_policy_id")
 
@@ -3173,7 +2899,7 @@ class Kubernetes(pulumi.CustomResource):
     @pulumi.getter(name="masterNodes")
     def master_nodes(self) -> pulumi.Output[Sequence['outputs.KubernetesMasterNode']]:
         """
-        (Optional) The master nodes. See `master_nodes` below.
+        (Computed) The master nodes. See `master_nodes` below.
         """
         return pulumi.get(self, "master_nodes")
 
@@ -3181,7 +2907,7 @@ class Kubernetes(pulumi.CustomResource):
     @pulumi.getter(name="masterPeriod")
     def master_period(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        Master payment period.Its valid value is one of {1, 2, 3, 6, 12, 24, 36, 48, 60}.
+        Master payment period.Its valid value is one of {1, 2, 3, 6, 12, 24, 36, 48, 60}. Default Value: `1`.
         """
         return pulumi.get(self, "master_period")
 
@@ -3189,7 +2915,7 @@ class Kubernetes(pulumi.CustomResource):
     @pulumi.getter(name="masterPeriodUnit")
     def master_period_unit(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Master payment period unit, the valid value is `Month`.
+        Master payment period unit, the valid value is `Month`, `Week`. Default Value: `Month`. Valid values: `Week`, `Month`.
         """
         return pulumi.get(self, "master_period_unit")
 
@@ -3214,7 +2940,7 @@ class Kubernetes(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'name_prefix' has been deprecated from provider version 1.75.0.""")
     def name_prefix(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The kubernetes cluster name's prefix. It is conflict with `name`. If it is specified, terraform will using it to build the only cluster name. Default to "Terraform-Creation".
+        The kubernetes cluster name's prefix. It is conflict with `name`. If it is specified, terraform will using it to build the only cluster name. Default to `Terraform-Creation`.
         """
         return pulumi.get(self, "name_prefix")
 
@@ -3222,7 +2948,7 @@ class Kubernetes(pulumi.CustomResource):
     @pulumi.getter(name="natGatewayId")
     def nat_gateway_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of nat gateway used to launch kubernetes cluster.
+        (String) The ID of nat gateway used to launch kubernetes cluster.
         """
         return pulumi.get(self, "nat_gateway_id")
 
@@ -3230,7 +2956,7 @@ class Kubernetes(pulumi.CustomResource):
     @pulumi.getter(name="newNatGateway")
     def new_nat_gateway(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Whether to create a new nat gateway while creating kubernetes cluster. Default to true. Then openapi in Alibaba Cloud are not all on intranet, So turn this option on is a good choice. Your cluster nodes and applications will have public network access. If there is a NAT gateway in the selected VPC, ACK will use this gateway by default; if there is no NAT gateway in the selected VPC, ACK will create a new NAT gateway for you and automatically configure SNAT rules. Only works for **Create** Operation.
+        Whether to create a new nat gateway while creating kubernetes cluster. Default to `true`. Then openapi in Alibaba Cloud are not all on intranet, So turn this option on is a good choice. Your cluster nodes and applications will have public network access. If there is a NAT gateway in the selected VPC, ACK will use this gateway by default; if there is no NAT gateway in the selected VPC, ACK will create a new NAT gateway for you and automatically configure SNAT rules. Only works for **Create** Operation.
         """
         return pulumi.get(self, "new_nat_gateway")
 
@@ -3238,7 +2964,7 @@ class Kubernetes(pulumi.CustomResource):
     @pulumi.getter(name="nodeCidrMask")
     def node_cidr_mask(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The node cidr block to specific how many pods can run on single node. 24-28 is allowed. 24 means 2^(32-24)-1=255 and the node can run at most 255 pods. default: 24
+        The node cidr block to specific how many pods can run on single node. 24-28 is allowed. 24 means 2^(32-24)-1=255 and the node can run at most 255 pods. default: `24`
         """
         return pulumi.get(self, "node_cidr_mask")
 
@@ -3254,7 +2980,7 @@ class Kubernetes(pulumi.CustomResource):
     @pulumi.getter(name="osType")
     def os_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The operating system of the nodes that run pods, its valid value is either `Linux` or `Windows`. Default to `Linux`.
+        The operating system of the nodes that run pods, its valid value is either `Linux` or `Windows`. Default to `Linux`. Valid values: `Windows`, `Linux`.
         """
         return pulumi.get(self, "os_type")
 
@@ -3262,7 +2988,7 @@ class Kubernetes(pulumi.CustomResource):
     @pulumi.getter
     def password(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The password of ssh login cluster node. You have to specify one of `password` `key_name` `kms_encrypted_password` fields.
+        The password of ssh login cluster node. You have to specify one of `password` `key_name` `kms_encrypted_password` fields. This parameter conflicts with `key_name`, `kms_encrypted_password`.
         """
         return pulumi.get(self, "password")
 
@@ -3358,9 +3084,9 @@ class Kubernetes(pulumi.CustomResource):
     @pulumi.getter(name="skipSetCertificateAuthority")
     def skip_set_certificate_authority(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Configure whether to save certificate authority data for your cluster to attribute `certificate_authority`.For cluster security, recommended configuration as `true`. Will be removed with attribute certificate_authority removed.
+        Configure whether to save certificate authority data for your cluster to attribute `certificate_authority`.For cluster security, recommended configuration as `true`. Will be removed with attribute `certificate_authority` removed.
 
-        *Network params*
+        Network params:
         """
         return pulumi.get(self, "skip_set_certificate_authority")
 
@@ -3368,7 +3094,7 @@ class Kubernetes(pulumi.CustomResource):
     @pulumi.getter(name="slbId")
     def slb_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of APIServer load balancer.
+        (String) The ID of APIServer load balancer.
         """
         return pulumi.get(self, "slb_id")
 
@@ -3376,7 +3102,7 @@ class Kubernetes(pulumi.CustomResource):
     @pulumi.getter(name="slbInternet")
     def slb_internet(self) -> pulumi.Output[_builtins.str]:
         """
-        The public ip of load balancer.
+        (String) The public ip of load balancer.
         """
         return pulumi.get(self, "slb_internet")
 
@@ -3384,12 +3110,12 @@ class Kubernetes(pulumi.CustomResource):
     @pulumi.getter(name="slbInternetEnabled")
     def slb_internet_enabled(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Whether to create internet load balancer for API Server. Default to true. Only works for **Create** Operation.
+        Whether to create internet load balancer for API Server. Default to `true`. Only works for **Create** Operation.
 
         > **NOTE:** If you want to use `Terway` as CNI network plugin, You need to specify the `pod_vswitch_ids` field and addons with `terway-eniip`.
         If you want to use `Flannel` as CNI network plugin, You need to specify the `pod_cidr` field and addons with `flannel`.
 
-        *Master params*
+        Master params:
         """
         return pulumi.get(self, "slb_internet_enabled")
 
@@ -3397,7 +3123,7 @@ class Kubernetes(pulumi.CustomResource):
     @pulumi.getter(name="slbIntranet")
     def slb_intranet(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of private load balancer where the current cluster master node is located.
+        (String) The ID of private load balancer where the current cluster master node is located.
         """
         return pulumi.get(self, "slb_intranet")
 
@@ -3437,7 +3163,7 @@ class Kubernetes(pulumi.CustomResource):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of VPC where the current cluster is located.
+        (String) The ID of VPC where the current cluster is located.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -3445,7 +3171,7 @@ class Kubernetes(pulumi.CustomResource):
     @pulumi.getter(name="workerRamRoleName")
     def worker_ram_role_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The RamRole Name attached to worker node.
+        (String) The RamRole Name attached to worker node.
         """
         return pulumi.get(self, "worker_ram_role_name")
 

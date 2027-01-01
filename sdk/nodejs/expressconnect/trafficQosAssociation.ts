@@ -89,7 +89,7 @@ export class TrafficQosAssociation extends pulumi.CustomResource {
      */
     declare public readonly instanceId: pulumi.Output<string>;
     /**
-     * The type of the associated instance. Value: **physical connection** physical connection.
+     * The type of the associated instance. Value: **physical connection** physical connection. Valid values: `PHYSICALCONNECTION`.
      */
     declare public readonly instanceType: pulumi.Output<string>;
     /**
@@ -97,7 +97,7 @@ export class TrafficQosAssociation extends pulumi.CustomResource {
      */
     declare public readonly qosId: pulumi.Output<string>;
     /**
-     * The status of the associated instance. Value:
+     * (String) The status of the associated instance. Value:
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -142,7 +142,7 @@ export interface TrafficQosAssociationState {
      */
     instanceId?: pulumi.Input<string | undefined>;
     /**
-     * The type of the associated instance. Value: **physical connection** physical connection.
+     * The type of the associated instance. Value: **physical connection** physical connection. Valid values: `PHYSICALCONNECTION`.
      */
     instanceType?: pulumi.Input<string | undefined>;
     /**
@@ -150,7 +150,7 @@ export interface TrafficQosAssociationState {
      */
     qosId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the associated instance. Value:
+     * (String) The status of the associated instance. Value:
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -164,7 +164,7 @@ export interface TrafficQosAssociationArgs {
      */
     instanceId?: pulumi.Input<string | undefined>;
     /**
-     * The type of the associated instance. Value: **physical connection** physical connection.
+     * The type of the associated instance. Value: **physical connection** physical connection. Valid values: `PHYSICALCONNECTION`.
      */
     instanceType?: pulumi.Input<string | undefined>;
     /**

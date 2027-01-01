@@ -90,13 +90,13 @@ import (
 type StorageDomainRoutingRule struct {
 	pulumi.CustomResourceState
 
-	// The creation time of the resource.
+	// (Int) The creation time of the resource.
 	CreateTime pulumi.IntOutput `pulumi:"createTime"`
 	// The ID of the Container Registry Instance.
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
 	// Domain name routing entry See `routes` below.
 	Routes StorageDomainRoutingRuleRouteArrayOutput `pulumi:"routes"`
-	// The ID of the Rule.
+	// (String) The ID of the Rule.
 	RuleId pulumi.StringOutput `pulumi:"ruleId"`
 }
 
@@ -136,24 +136,24 @@ func GetStorageDomainRoutingRule(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering StorageDomainRoutingRule resources.
 type storageDomainRoutingRuleState struct {
-	// The creation time of the resource.
+	// (Int) The creation time of the resource.
 	CreateTime *int `pulumi:"createTime"`
 	// The ID of the Container Registry Instance.
 	InstanceId *string `pulumi:"instanceId"`
 	// Domain name routing entry See `routes` below.
 	Routes []StorageDomainRoutingRuleRoute `pulumi:"routes"`
-	// The ID of the Rule.
+	// (String) The ID of the Rule.
 	RuleId *string `pulumi:"ruleId"`
 }
 
 type StorageDomainRoutingRuleState struct {
-	// The creation time of the resource.
+	// (Int) The creation time of the resource.
 	CreateTime pulumi.IntPtrInput
 	// The ID of the Container Registry Instance.
 	InstanceId pulumi.StringPtrInput
 	// Domain name routing entry See `routes` below.
 	Routes StorageDomainRoutingRuleRouteArrayInput
-	// The ID of the Rule.
+	// (String) The ID of the Rule.
 	RuleId pulumi.StringPtrInput
 }
 
@@ -269,7 +269,7 @@ func (o StorageDomainRoutingRuleOutput) ToStorageDomainRoutingRuleOutputWithCont
 	return o
 }
 
-// The creation time of the resource.
+// (Int) The creation time of the resource.
 func (o StorageDomainRoutingRuleOutput) CreateTime() pulumi.IntOutput {
 	return o.ApplyT(func(v *StorageDomainRoutingRule) pulumi.IntOutput { return v.CreateTime }).(pulumi.IntOutput)
 }
@@ -284,7 +284,7 @@ func (o StorageDomainRoutingRuleOutput) Routes() StorageDomainRoutingRuleRouteAr
 	return o.ApplyT(func(v *StorageDomainRoutingRule) StorageDomainRoutingRuleRouteArrayOutput { return v.Routes }).(StorageDomainRoutingRuleRouteArrayOutput)
 }
 
-// The ID of the Rule.
+// (String) The ID of the Rule.
 func (o StorageDomainRoutingRuleOutput) RuleId() pulumi.StringOutput {
 	return o.ApplyT(func(v *StorageDomainRoutingRule) pulumi.StringOutput { return v.RuleId }).(pulumi.StringOutput)
 }

@@ -20,7 +20,7 @@ public final class GetInstancesResult {
      */
     private String id;
     /**
-     * @return A list of Sddp Instances. Each element contains the following attributes:
+     * @return A list of Sddp Instances.
      * 
      */
     private List<GetInstancesInstance> instances;
@@ -35,7 +35,7 @@ public final class GetInstancesResult {
         return this.id;
     }
     /**
-     * @return A list of Sddp Instances. Each element contains the following attributes:
+     * @return A list of Sddp Instances.
      * 
      */
     public List<GetInstancesInstance> instances() {

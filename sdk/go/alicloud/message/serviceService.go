@@ -54,10 +54,18 @@ import (
 // Terraform cannot destroy resource `message.ServiceService`. Terraform will remove this resource from the state file, however resources may remain.
 //
 // 📚 Need more examples? VIEW MORE EXAMPLES
+//
+// ## Import
+//
+// Message Service Service can be imported using the id, e.g.
+//
+// ```sh
+// $ pulumi import alicloud:message/serviceService:ServiceService example <id>
+// ```
 type ServiceService struct {
 	pulumi.CustomResourceState
 
-	// The status of the Service.
+	// (String) The status of the Service.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -91,12 +99,12 @@ func GetServiceService(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering ServiceService resources.
 type serviceServiceState struct {
-	// The status of the Service.
+	// (String) The status of the Service.
 	Status *string `pulumi:"status"`
 }
 
 type ServiceServiceState struct {
-	// The status of the Service.
+	// (String) The status of the Service.
 	Status pulumi.StringPtrInput
 }
 
@@ -204,7 +212,7 @@ func (o ServiceServiceOutput) ToServiceServiceOutputWithContext(ctx context.Cont
 	return o
 }
 
-// The status of the Service.
+// (String) The status of the Service.
 func (o ServiceServiceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *ServiceService) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

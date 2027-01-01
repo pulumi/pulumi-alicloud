@@ -157,7 +157,7 @@ type LoadBalancerInternet struct {
 
 	// The target application ID that needs to be bound to the SLB.
 	AppId pulumi.StringOutput `pulumi:"appId"`
-	// Use designated public network SLBs that have been purchased to support non-shared instances.
+	// (String) Use designated public network SLBs that have been purchased to support non-shared instances.
 	InternetIp pulumi.StringOutput `pulumi:"internetIp"`
 	// The internet SLB ID.
 	InternetSlbId pulumi.StringPtrOutput `pulumi:"internetSlbId"`
@@ -203,7 +203,7 @@ func GetLoadBalancerInternet(ctx *pulumi.Context,
 type loadBalancerInternetState struct {
 	// The target application ID that needs to be bound to the SLB.
 	AppId *string `pulumi:"appId"`
-	// Use designated public network SLBs that have been purchased to support non-shared instances.
+	// (String) Use designated public network SLBs that have been purchased to support non-shared instances.
 	InternetIp *string `pulumi:"internetIp"`
 	// The internet SLB ID.
 	InternetSlbId *string `pulumi:"internetSlbId"`
@@ -214,7 +214,7 @@ type loadBalancerInternetState struct {
 type LoadBalancerInternetState struct {
 	// The target application ID that needs to be bound to the SLB.
 	AppId pulumi.StringPtrInput
-	// Use designated public network SLBs that have been purchased to support non-shared instances.
+	// (String) Use designated public network SLBs that have been purchased to support non-shared instances.
 	InternetIp pulumi.StringPtrInput
 	// The internet SLB ID.
 	InternetSlbId pulumi.StringPtrInput
@@ -343,7 +343,7 @@ func (o LoadBalancerInternetOutput) AppId() pulumi.StringOutput {
 	return o.ApplyT(func(v *LoadBalancerInternet) pulumi.StringOutput { return v.AppId }).(pulumi.StringOutput)
 }
 
-// Use designated public network SLBs that have been purchased to support non-shared instances.
+// (String) Use designated public network SLBs that have been purchased to support non-shared instances.
 func (o LoadBalancerInternetOutput) InternetIp() pulumi.StringOutput {
 	return o.ApplyT(func(v *LoadBalancerInternet) pulumi.StringOutput { return v.InternetIp }).(pulumi.StringOutput)
 }

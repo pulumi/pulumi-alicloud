@@ -21,23 +21,23 @@ public final class GetVpcEndpointLinkedVpcsResult {
     private String id;
     private List<String> ids;
     /**
-     * @return The ID of the instance.
+     * @return (String) The ID of the instance.
      * 
      */
     private String instanceId;
     /**
-     * @return The name of the module that you want to access.
+     * @return (String) The name of the module that you want to access.
      * 
      */
     private String moduleName;
     private @Nullable String outputFile;
     /**
-     * @return The status of the Vpc Endpoint Linked Vpc.
+     * @return (String) The status of the Vpc Endpoint Linked Vpc.
      * 
      */
     private @Nullable String status;
     /**
-     * @return A list of CR Vpc Endpoint Linked Vpcs. Each element contains the following attributes:
+     * @return A list of CR Vpc Endpoint Linked Vpcs.
      * 
      */
     private List<GetVpcEndpointLinkedVpcsVpcEndpointLinkedVpc> vpcEndpointLinkedVpcs;
@@ -54,14 +54,14 @@ public final class GetVpcEndpointLinkedVpcsResult {
         return this.ids;
     }
     /**
-     * @return The ID of the instance.
+     * @return (String) The ID of the instance.
      * 
      */
     public String instanceId() {
         return this.instanceId;
     }
     /**
-     * @return The name of the module that you want to access.
+     * @return (String) The name of the module that you want to access.
      * 
      */
     public String moduleName() {
@@ -71,14 +71,14 @@ public final class GetVpcEndpointLinkedVpcsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The status of the Vpc Endpoint Linked Vpc.
+     * @return (String) The status of the Vpc Endpoint Linked Vpc.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return A list of CR Vpc Endpoint Linked Vpcs. Each element contains the following attributes:
+     * @return A list of CR Vpc Endpoint Linked Vpcs.
      * 
      */
     public List<GetVpcEndpointLinkedVpcsVpcEndpointLinkedVpc> vpcEndpointLinkedVpcs() {

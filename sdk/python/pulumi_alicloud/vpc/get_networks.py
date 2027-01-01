@@ -93,7 +93,7 @@ class GetNetworksResult:
     @pulumi.getter(name="cidrBlock")
     def cidr_block(self) -> Optional[_builtins.str]:
         """
-        CIDR block of the VPC.
+        (String) CIDR block of the VPC.
         """
         return pulumi.get(self, "cidr_block")
 
@@ -101,7 +101,7 @@ class GetNetworksResult:
     @pulumi.getter(name="dhcpOptionsSetId")
     def dhcp_options_set_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the DHCP options set.
+        (String) The ID of the DHCP options set.
         """
         return pulumi.get(self, "dhcp_options_set_id")
 
@@ -127,7 +127,7 @@ class GetNetworksResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of VPC IDs.
+        (List) A list of VPC IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -135,7 +135,7 @@ class GetNetworksResult:
     @pulumi.getter(name="isDefault")
     def is_default(self) -> Optional[_builtins.bool]:
         """
-        Whether the VPC is the default VPC in the region.
+        (Bool) Whether the VPC is the default VPC in the region.
         """
         return pulumi.get(self, "is_default")
 
@@ -148,7 +148,7 @@ class GetNetworksResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of VPC names.
+        (List) A list of VPC names.
         """
         return pulumi.get(self, "names")
 
@@ -170,13 +170,16 @@ class GetNetworksResult:
     @_builtins.property
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> Optional[_builtins.str]:
+        """
+        (String) The ID of the resource group to which the VPC belongs.
+        """
         return pulumi.get(self, "resource_group_id")
 
     @_builtins.property
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        Status of the VPC.
+        (String) Status of the VPC.
         """
         return pulumi.get(self, "status")
 
@@ -184,7 +187,7 @@ class GetNetworksResult:
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        A map of tags assigned to the VPC.
+        (Map) A map of tags assigned to the VPC.
         """
         return pulumi.get(self, "tags")
 
@@ -197,7 +200,7 @@ class GetNetworksResult:
     @pulumi.getter(name="vpcName")
     def vpc_name(self) -> Optional[_builtins.str]:
         """
-        Name of the VPC.
+        (String) Name of the VPC.
         """
         return pulumi.get(self, "vpc_name")
 
@@ -210,7 +213,7 @@ class GetNetworksResult:
     @pulumi.getter
     def vpcs(self) -> Sequence['outputs.GetNetworksVpcResult']:
         """
-        A list of VPCs. Each element contains the following attributes:
+        A list of VPCs.
         """
         return pulumi.get(self, "vpcs")
 
@@ -268,6 +271,8 @@ def get_networks(cidr_block: Optional[_builtins.str] = None,
     """
     This data source provides VPCs available to the user.
 
+    > **NOTE:** Available since v1.2.0.
+
     ## Example Usage
 
     ```python
@@ -290,7 +295,7 @@ def get_networks(cidr_block: Optional[_builtins.str] = None,
     :param _builtins.str name_regex: A regex string to filter VPCs by name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str resource_group_id: The Id of resource group which VPC belongs.
-    :param _builtins.str status: Filter results by a specific status. Valid value are `Pending` and `Available`.
+    :param _builtins.str status: Filter results by a specific status. Valid value are `Pending` and `Available`. Valid values: `Available`, `Pending`.
     :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
     :param _builtins.str vpc_name: The name of the VPC.
     :param _builtins.int vpc_owner_id: The owner ID of VPC.
@@ -357,6 +362,8 @@ def get_networks_output(cidr_block: pulumi.Input[Optional[_builtins.str]] = None
     """
     This data source provides VPCs available to the user.
 
+    > **NOTE:** Available since v1.2.0.
+
     ## Example Usage
 
     ```python
@@ -379,7 +386,7 @@ def get_networks_output(cidr_block: pulumi.Input[Optional[_builtins.str]] = None
     :param _builtins.str name_regex: A regex string to filter VPCs by name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str resource_group_id: The Id of resource group which VPC belongs.
-    :param _builtins.str status: Filter results by a specific status. Valid value are `Pending` and `Available`.
+    :param _builtins.str status: Filter results by a specific status. Valid value are `Pending` and `Available`. Valid values: `Available`, `Pending`.
     :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
     :param _builtins.str vpc_name: The name of the VPC.
     :param _builtins.int vpc_owner_id: The owner ID of VPC.

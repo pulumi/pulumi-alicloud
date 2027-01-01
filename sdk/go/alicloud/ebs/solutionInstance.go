@@ -146,7 +146,7 @@ import (
 type SolutionInstance struct {
 	pulumi.CustomResourceState
 
-	// Solution Instance Creation Time.
+	// (String) Solution Instance Creation Time.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Solution Instance Description.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
@@ -158,7 +158,7 @@ type SolutionInstance struct {
 	SolutionId pulumi.StringOutput `pulumi:"solutionId"`
 	// Solution Instance Name.
 	SolutionInstanceName pulumi.StringOutput `pulumi:"solutionInstanceName"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -197,7 +197,7 @@ func GetSolutionInstance(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering SolutionInstance resources.
 type solutionInstanceState struct {
-	// Solution Instance Creation Time.
+	// (String) Solution Instance Creation Time.
 	CreateTime *string `pulumi:"createTime"`
 	// Solution Instance Description.
 	Description *string `pulumi:"description"`
@@ -209,14 +209,14 @@ type solutionInstanceState struct {
 	SolutionId *string `pulumi:"solutionId"`
 	// Solution Instance Name.
 	SolutionInstanceName *string `pulumi:"solutionInstanceName"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status *string `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
 }
 
 type SolutionInstanceState struct {
-	// Solution Instance Creation Time.
+	// (String) Solution Instance Creation Time.
 	CreateTime pulumi.StringPtrInput
 	// Solution Instance Description.
 	Description pulumi.StringPtrInput
@@ -228,7 +228,7 @@ type SolutionInstanceState struct {
 	SolutionId pulumi.StringPtrInput
 	// Solution Instance Name.
 	SolutionInstanceName pulumi.StringPtrInput
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringPtrInput
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput
@@ -362,7 +362,7 @@ func (o SolutionInstanceOutput) ToSolutionInstanceOutputWithContext(ctx context.
 	return o
 }
 
-// Solution Instance Creation Time.
+// (String) Solution Instance Creation Time.
 func (o SolutionInstanceOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *SolutionInstance) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -392,7 +392,7 @@ func (o SolutionInstanceOutput) SolutionInstanceName() pulumi.StringOutput {
 	return o.ApplyT(func(v *SolutionInstance) pulumi.StringOutput { return v.SolutionInstanceName }).(pulumi.StringOutput)
 }
 
-// The status of the resource.
+// (String) The status of the resource.
 func (o SolutionInstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *SolutionInstance) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

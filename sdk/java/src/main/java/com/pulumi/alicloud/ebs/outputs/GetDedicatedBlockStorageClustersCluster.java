@@ -11,198 +11,206 @@ import java.util.Objects;
 @CustomType
 public final class GetDedicatedBlockStorageClustersCluster {
     /**
-     * @return The available capacity of the dedicated block storage cluster. Unit: GiB.
+     * @return (String) The available capacity of the dedicated block storage cluster. Unit: GiB.
      * 
      */
     private String availableCapacity;
     /**
-     * @return The type of cloud disk that can be created by a dedicated block storage cluster.
+     * @return (String) The type of cloud disk that can be created by a dedicated block storage cluster.
      * 
      */
     private String category;
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     private String createTime;
     /**
-     * @return The first ID of the resource
+     * @return (String) The first ID of the resource
      * 
      */
     private String dedicatedBlockStorageClusterId;
     /**
-     * @return The name of the resource
+     * @return (String) The name of the resource
      * 
      */
     private String dedicatedBlockStorageClusterName;
     /**
-     * @return Capacity to be delivered in GB.
+     * @return (String) Capacity to be delivered in GB.
      * 
      */
     private String deliveryCapacity;
     /**
-     * @return The description of the dedicated block storage cluster.
+     * @return (String) The description of the dedicated block storage cluster.
      * 
      */
     private String description;
     /**
-     * @return The expiration time of the dedicated block storage cluster, in the Unix timestamp format, in seconds.
+     * @return (String) The expiration time of the dedicated block storage cluster, in the Unix timestamp format, in seconds.
      * 
      */
     private String expiredTime;
+    /**
+     * @return (String) The first ID of the Dedicated Block Storage Cluster.
+     * 
+     */
     private String id;
     /**
-     * @return Cloud disk performance level, possible values:-PL0.-PL1.-PL2.-PL3.&gt; Only valid in SupportedCategory = cloud_essd.
+     * @return (String) Cloud disk performance level, possible values: `PL0`, `PL1`, `PL2` and `PL3`. Only valid in SupportedCategory = `cloudEssd`.
      * 
      */
     private String performanceLevel;
     /**
-     * @return The ID of the resource group
+     * @return (String) The ID of the resource group
      * 
      */
     private String resourceGroupId;
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     private String status;
     /**
-     * @return This parameter is not supported.
+     * @return (String) This parameter is not supported.
      * 
      */
     private String supportedCategory;
     /**
-     * @return The total capacity of the dedicated block storage cluster. Unit: GiB.
+     * @return (String) The total capacity of the dedicated block storage cluster. Unit: GiB.
      * 
      */
     private String totalCapacity;
     /**
-     * @return The dedicated block storage cluster performance type. Possible values:-Standard: Basic type. This type of dedicated block storage cluster can create an ESSD PL0 cloud disk.-Premium: performance type. This type of dedicated block storage cluster can create an ESSD PL1 cloud disk.
+     * @return (String) The dedicated block storage cluster performance type. Possible values:-Standard: Basic type. This type of dedicated block storage cluster can create an ESSD PL0 cloud disk.-Premium: performance type. This type of dedicated block storage cluster can create an ESSD PL1 cloud disk.
      * 
      */
     private String type;
     /**
-     * @return The used (created disk) capacity of the current cluster, in GB
+     * @return (String) The used (created disk) capacity of the current cluster, in GB
      * 
      */
     private String usedCapacity;
     /**
-     * @return The zone ID  of the resource
+     * @return (String) The zone ID  of the resource
      * 
      */
     private String zoneId;
 
     private GetDedicatedBlockStorageClustersCluster() {}
     /**
-     * @return The available capacity of the dedicated block storage cluster. Unit: GiB.
+     * @return (String) The available capacity of the dedicated block storage cluster. Unit: GiB.
      * 
      */
     public String availableCapacity() {
         return this.availableCapacity;
     }
     /**
-     * @return The type of cloud disk that can be created by a dedicated block storage cluster.
+     * @return (String) The type of cloud disk that can be created by a dedicated block storage cluster.
      * 
      */
     public String category() {
         return this.category;
     }
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The first ID of the resource
+     * @return (String) The first ID of the resource
      * 
      */
     public String dedicatedBlockStorageClusterId() {
         return this.dedicatedBlockStorageClusterId;
     }
     /**
-     * @return The name of the resource
+     * @return (String) The name of the resource
      * 
      */
     public String dedicatedBlockStorageClusterName() {
         return this.dedicatedBlockStorageClusterName;
     }
     /**
-     * @return Capacity to be delivered in GB.
+     * @return (String) Capacity to be delivered in GB.
      * 
      */
     public String deliveryCapacity() {
         return this.deliveryCapacity;
     }
     /**
-     * @return The description of the dedicated block storage cluster.
+     * @return (String) The description of the dedicated block storage cluster.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The expiration time of the dedicated block storage cluster, in the Unix timestamp format, in seconds.
+     * @return (String) The expiration time of the dedicated block storage cluster, in the Unix timestamp format, in seconds.
      * 
      */
     public String expiredTime() {
         return this.expiredTime;
     }
+    /**
+     * @return (String) The first ID of the Dedicated Block Storage Cluster.
+     * 
+     */
     public String id() {
         return this.id;
     }
     /**
-     * @return Cloud disk performance level, possible values:-PL0.-PL1.-PL2.-PL3.&gt; Only valid in SupportedCategory = cloud_essd.
+     * @return (String) Cloud disk performance level, possible values: `PL0`, `PL1`, `PL2` and `PL3`. Only valid in SupportedCategory = `cloudEssd`.
      * 
      */
     public String performanceLevel() {
         return this.performanceLevel;
     }
     /**
-     * @return The ID of the resource group
+     * @return (String) The ID of the resource group
      * 
      */
     public String resourceGroupId() {
         return this.resourceGroupId;
     }
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return This parameter is not supported.
+     * @return (String) This parameter is not supported.
      * 
      */
     public String supportedCategory() {
         return this.supportedCategory;
     }
     /**
-     * @return The total capacity of the dedicated block storage cluster. Unit: GiB.
+     * @return (String) The total capacity of the dedicated block storage cluster. Unit: GiB.
      * 
      */
     public String totalCapacity() {
         return this.totalCapacity;
     }
     /**
-     * @return The dedicated block storage cluster performance type. Possible values:-Standard: Basic type. This type of dedicated block storage cluster can create an ESSD PL0 cloud disk.-Premium: performance type. This type of dedicated block storage cluster can create an ESSD PL1 cloud disk.
+     * @return (String) The dedicated block storage cluster performance type. Possible values:-Standard: Basic type. This type of dedicated block storage cluster can create an ESSD PL0 cloud disk.-Premium: performance type. This type of dedicated block storage cluster can create an ESSD PL1 cloud disk.
      * 
      */
     public String type() {
         return this.type;
     }
     /**
-     * @return The used (created disk) capacity of the current cluster, in GB
+     * @return (String) The used (created disk) capacity of the current cluster, in GB
      * 
      */
     public String usedCapacity() {
         return this.usedCapacity;
     }
     /**
-     * @return The zone ID  of the resource
+     * @return (String) The zone ID  of the resource
      * 
      */
     public String zoneId() {

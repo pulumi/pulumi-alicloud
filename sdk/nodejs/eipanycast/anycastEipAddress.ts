@@ -91,7 +91,7 @@ export class AnycastEipAddress extends pulumi.CustomResource {
      */
     declare public readonly bandwidth: pulumi.Output<number>;
     /**
-     * Anycast EIP instance creation time.
+     * (String) Anycast EIP instance creation time.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -99,11 +99,11 @@ export class AnycastEipAddress extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * The billing method of Anycast EIP instance. "PayByBandwidth": refers to the method of billing based on traffic.
+     * The billing method of Anycast EIP instance. "PayByBandwidth": refers to the method of billing based on traffic. Default Value: `PayByTraffic`.
      */
     declare public readonly internetChargeType: pulumi.Output<string | undefined>;
     /**
-     * The payment model of Anycast EIP instance. "PayAsYouGo": Refers to the post-paid mode
+     * The payment model of Anycast EIP instance. "PayAsYouGo": Refers to the post-paid mode. Default Value: `PayAsYouGo`. Valid values: `PayAsYouGo`.
      */
     declare public readonly paymentType: pulumi.Output<string | undefined>;
     /**
@@ -115,7 +115,7 @@ export class AnycastEipAddress extends pulumi.CustomResource {
      */
     declare public readonly serviceLocation: pulumi.Output<string>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -180,7 +180,7 @@ export interface AnycastEipAddressState {
      */
     bandwidth?: pulumi.Input<number | undefined>;
     /**
-     * Anycast EIP instance creation time.
+     * (String) Anycast EIP instance creation time.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -188,11 +188,11 @@ export interface AnycastEipAddressState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The billing method of Anycast EIP instance. "PayByBandwidth": refers to the method of billing based on traffic.
+     * The billing method of Anycast EIP instance. "PayByBandwidth": refers to the method of billing based on traffic. Default Value: `PayByTraffic`.
      */
     internetChargeType?: pulumi.Input<string | undefined>;
     /**
-     * The payment model of Anycast EIP instance. "PayAsYouGo": Refers to the post-paid mode
+     * The payment model of Anycast EIP instance. "PayAsYouGo": Refers to the post-paid mode. Default Value: `PayAsYouGo`. Valid values: `PayAsYouGo`.
      */
     paymentType?: pulumi.Input<string | undefined>;
     /**
@@ -204,7 +204,7 @@ export interface AnycastEipAddressState {
      */
     serviceLocation?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -230,11 +230,11 @@ export interface AnycastEipAddressArgs {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The billing method of Anycast EIP instance. "PayByBandwidth": refers to the method of billing based on traffic.
+     * The billing method of Anycast EIP instance. "PayByBandwidth": refers to the method of billing based on traffic. Default Value: `PayByTraffic`.
      */
     internetChargeType?: pulumi.Input<string | undefined>;
     /**
-     * The payment model of Anycast EIP instance. "PayAsYouGo": Refers to the post-paid mode
+     * The payment model of Anycast EIP instance. "PayAsYouGo": Refers to the post-paid mode. Default Value: `PayAsYouGo`. Valid values: `PayAsYouGo`.
      */
     paymentType?: pulumi.Input<string | undefined>;
     /**

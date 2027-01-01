@@ -32,14 +32,14 @@ public final class BandwidthPackageAttachmentState extends com.pulumi.resources.
     }
 
     /**
-     * Accelerators bound with current Bandwidth Package.
+     * (List) Accelerators bound with current Bandwidth Package.
      * 
      */
     @Import(name="accelerators")
     private @Nullable Output<List<String>> accelerators;
 
     /**
-     * @return Accelerators bound with current Bandwidth Package.
+     * @return (List) Accelerators bound with current Bandwidth Package.
      * 
      */
     public Optional<Output<List<String>>> accelerators() {
@@ -47,14 +47,18 @@ public final class BandwidthPackageAttachmentState extends com.pulumi.resources.
     }
 
     /**
-     * The ID of the Bandwidth Package. **NOTE:** From version 1.192.0, `bandwidthPackageId` can be modified.
+     * The ID of the Bandwidth Package.
+     * 
+     * &gt; **NOTE:** From version 1.192.0, `bandwidthPackageId` can be modified.
      * 
      */
     @Import(name="bandwidthPackageId")
     private @Nullable Output<String> bandwidthPackageId;
 
     /**
-     * @return The ID of the Bandwidth Package. **NOTE:** From version 1.192.0, `bandwidthPackageId` can be modified.
+     * @return The ID of the Bandwidth Package.
+     * 
+     * &gt; **NOTE:** From version 1.192.0, `bandwidthPackageId` can be modified.
      * 
      */
     public Optional<Output<String>> bandwidthPackageId() {
@@ -62,14 +66,14 @@ public final class BandwidthPackageAttachmentState extends com.pulumi.resources.
     }
 
     /**
-     * State of Bandwidth Package.
+     * (String) State of Bandwidth Package.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return State of Bandwidth Package.
+     * @return (String) State of Bandwidth Package.
      * 
      */
     public Optional<Output<String>> status() {
@@ -125,7 +129,7 @@ public final class BandwidthPackageAttachmentState extends com.pulumi.resources.
         }
 
         /**
-         * @param accelerators Accelerators bound with current Bandwidth Package.
+         * @param accelerators (List) Accelerators bound with current Bandwidth Package.
          * 
          * @return builder
          * 
@@ -136,7 +140,7 @@ public final class BandwidthPackageAttachmentState extends com.pulumi.resources.
         }
 
         /**
-         * @param accelerators Accelerators bound with current Bandwidth Package.
+         * @param accelerators (List) Accelerators bound with current Bandwidth Package.
          * 
          * @return builder
          * 
@@ -146,7 +150,7 @@ public final class BandwidthPackageAttachmentState extends com.pulumi.resources.
         }
 
         /**
-         * @param accelerators Accelerators bound with current Bandwidth Package.
+         * @param accelerators (List) Accelerators bound with current Bandwidth Package.
          * 
          * @return builder
          * 
@@ -156,7 +160,9 @@ public final class BandwidthPackageAttachmentState extends com.pulumi.resources.
         }
 
         /**
-         * @param bandwidthPackageId The ID of the Bandwidth Package. **NOTE:** From version 1.192.0, `bandwidthPackageId` can be modified.
+         * @param bandwidthPackageId The ID of the Bandwidth Package.
+         * 
+         * &gt; **NOTE:** From version 1.192.0, `bandwidthPackageId` can be modified.
          * 
          * @return builder
          * 
@@ -167,7 +173,9 @@ public final class BandwidthPackageAttachmentState extends com.pulumi.resources.
         }
 
         /**
-         * @param bandwidthPackageId The ID of the Bandwidth Package. **NOTE:** From version 1.192.0, `bandwidthPackageId` can be modified.
+         * @param bandwidthPackageId The ID of the Bandwidth Package.
+         * 
+         * &gt; **NOTE:** From version 1.192.0, `bandwidthPackageId` can be modified.
          * 
          * @return builder
          * 
@@ -177,7 +185,7 @@ public final class BandwidthPackageAttachmentState extends com.pulumi.resources.
         }
 
         /**
-         * @param status State of Bandwidth Package.
+         * @param status (String) State of Bandwidth Package.
          * 
          * @return builder
          * 
@@ -188,7 +196,7 @@ public final class BandwidthPackageAttachmentState extends com.pulumi.resources.
         }
 
         /**
-         * @param status State of Bandwidth Package.
+         * @param status (String) State of Bandwidth Package.
          * 
          * @return builder
          * 

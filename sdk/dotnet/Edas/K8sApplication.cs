@@ -181,28 +181,28 @@ namespace Pulumi.AliCloud.Edas
         public Output<ImmutableDictionary<string, string>?> Envs { get; private set; } = null!;
 
         /// <summary>
-        /// Mirror address. When the PackageType is set to 'Image', this parameter item is required.
+        /// Mirror address. When the `PackageType` is set to `Image`, this parameter item is required. It conflicts with `PackageUrl`.
         /// </summary>
         [Output("imageUrl")]
         public Output<string?> ImageUrl { get; private set; } = null!;
 
         /// <summary>
         /// Public network SLB ID. If not configured, EDAS will automatically purchase a new SLB for the user.
-        /// It has been deprecated, and new resource 'alicloud_edas_k8s_slb_attachment' replaces it.
+        /// It has been deprecated, and new resource `alicloud.edas.K8sSlbAttachment` replaces it.
         /// </summary>
         [Output("internetSlbId")]
         [Obsolete(@"Field 'internet_slb_id' has been deprecated, New Resource 'alicloud_edas_k8s_slb_attachment' replaces it")]
         public Output<string?> InternetSlbId { get; private set; } = null!;
 
         /// <summary>
-        /// The public network SLB front-end port, range 1~65535. It has been deprecated and new resource 'alicloud_edas_k8s_slb_attachment' replaces it.
+        /// The public network SLB front-end port, range 1~65535. It has been deprecated and new resource `alicloud.edas.K8sSlbAttachment` replaces it.
         /// </summary>
         [Output("internetSlbPort")]
         [Obsolete(@"Field 'internet_slb_port' has been deprecated, New Resource 'alicloud_edas_k8s_slb_attachment' replaces it")]
         public Output<int?> InternetSlbPort { get; private set; } = null!;
 
         /// <summary>
-        /// The public network SLB protocol supports TCP, HTTP and HTTPS protocols. It has been deprecated, and new resource 'alicloud_edas_k8s_slb_attachment' replaces it.
+        /// The public network SLB protocol supports TCP, HTTP and HTTPS protocols. It has been deprecated, and new resource `alicloud.edas.K8sSlbAttachment` replaces it. Valid values: `TCP`, `HTTP`, `HTTPS`.
         /// </summary>
         [Output("internetSlbProtocol")]
         [Obsolete(@"Field 'internet_slb_protocol' has been deprecated, New Resource 'alicloud_edas_k8s_slb_attachment' replaces it")]
@@ -210,7 +210,7 @@ namespace Pulumi.AliCloud.Edas
 
         /// <summary>
         /// The private SLB back-end port, is also the service port of the application, ranging from 1 to 65535.
-        /// It has been deprecated, and new resource 'alicloud_edas_k8s_slb_attachment' replaces it.
+        /// It has been deprecated, and new resource `alicloud.edas.K8sSlbAttachment` replaces it.
         /// </summary>
         [Output("internetTargetPort")]
         [Obsolete(@"Field 'internet_target_port' has been deprecated, New Resource 'alicloud_edas_k8s_slb_attachment' replaces it")]
@@ -223,7 +223,7 @@ namespace Pulumi.AliCloud.Edas
         public Output<string?> Jdk { get; private set; } = null!;
 
         /// <summary>
-        /// The CPU quota of the application instance during application operation. Unit: Number of millcores, set to 0 means unlimited, similar to request_cpu.
+        /// The CPU quota of the application instance during application operation. Unit: Number of millcores, set to 0 means unlimited, similar to `RequestCpu`.
         /// </summary>
         [Output("limitMCpu")]
         public Output<int?> LimitMCpu { get; private set; } = null!;
@@ -259,7 +259,7 @@ namespace Pulumi.AliCloud.Edas
         public Output<string?> MountDescs { get; private set; } = null!;
 
         /// <summary>
-        /// The namespace of the K8s cluster, it will determine which K8s namespace your application is deployed in. The default is 'default'.
+        /// The namespace of the K8s cluster, it will determine which K8s namespace your application is deployed in. The default is `Default`.
         /// </summary>
         [Output("namespace")]
         public Output<string?> Namespace { get; private set; } = null!;
@@ -271,13 +271,13 @@ namespace Pulumi.AliCloud.Edas
         public Output<string?> NasId { get; private set; } = null!;
 
         /// <summary>
-        /// Application package type. Optional parameter values include: FatJar, WAR and Image.
+        /// Application package type. Default Value: `Image`. Valid values: `FatJar`, `War`, `Image`.
         /// </summary>
         [Output("packageType")]
         public Output<string?> PackageType { get; private set; } = null!;
 
         /// <summary>
-        /// The url of the package to deploy.Applications deployed through FatJar or WAR packages need to configure it.
+        /// The url of the package to deploy.Applications deployed through FatJar or WAR packages need to configure it. It conflicts with `ImageUrl`.
         /// </summary>
         [Output("packageUrl")]
         public Output<string?> PackageUrl { get; private set; } = null!;
@@ -307,13 +307,13 @@ namespace Pulumi.AliCloud.Edas
         public Output<string?> Readiness { get; private set; } = null!;
 
         /// <summary>
-        /// Number of application instances.
+        /// Number of application instances. Default Value: `1`.
         /// </summary>
         [Output("replicas")]
         public Output<int?> Replicas { get; private set; } = null!;
 
         /// <summary>
-        /// When the application is created, the CPU quota of the application instance, unit: number of millcores, similar to request_cpu
+        /// When the application is created, the CPU quota of the application instance, unit: number of millcores, similar to `RequestCpu`
         /// </summary>
         [Output("requestsMCpu")]
         public Output<int?> RequestsMCpu { get; private set; } = null!;
@@ -431,28 +431,28 @@ namespace Pulumi.AliCloud.Edas
         }
 
         /// <summary>
-        /// Mirror address. When the PackageType is set to 'Image', this parameter item is required.
+        /// Mirror address. When the `PackageType` is set to `Image`, this parameter item is required. It conflicts with `PackageUrl`.
         /// </summary>
         [Input("imageUrl")]
         public Input<string>? ImageUrl { get; set; }
 
         /// <summary>
         /// Public network SLB ID. If not configured, EDAS will automatically purchase a new SLB for the user.
-        /// It has been deprecated, and new resource 'alicloud_edas_k8s_slb_attachment' replaces it.
+        /// It has been deprecated, and new resource `alicloud.edas.K8sSlbAttachment` replaces it.
         /// </summary>
         [Input("internetSlbId")]
         [Obsolete(@"Field 'internet_slb_id' has been deprecated, New Resource 'alicloud_edas_k8s_slb_attachment' replaces it")]
         public Input<string>? InternetSlbId { get; set; }
 
         /// <summary>
-        /// The public network SLB front-end port, range 1~65535. It has been deprecated and new resource 'alicloud_edas_k8s_slb_attachment' replaces it.
+        /// The public network SLB front-end port, range 1~65535. It has been deprecated and new resource `alicloud.edas.K8sSlbAttachment` replaces it.
         /// </summary>
         [Input("internetSlbPort")]
         [Obsolete(@"Field 'internet_slb_port' has been deprecated, New Resource 'alicloud_edas_k8s_slb_attachment' replaces it")]
         public Input<int>? InternetSlbPort { get; set; }
 
         /// <summary>
-        /// The public network SLB protocol supports TCP, HTTP and HTTPS protocols. It has been deprecated, and new resource 'alicloud_edas_k8s_slb_attachment' replaces it.
+        /// The public network SLB protocol supports TCP, HTTP and HTTPS protocols. It has been deprecated, and new resource `alicloud.edas.K8sSlbAttachment` replaces it. Valid values: `TCP`, `HTTP`, `HTTPS`.
         /// </summary>
         [Input("internetSlbProtocol")]
         [Obsolete(@"Field 'internet_slb_protocol' has been deprecated, New Resource 'alicloud_edas_k8s_slb_attachment' replaces it")]
@@ -460,7 +460,7 @@ namespace Pulumi.AliCloud.Edas
 
         /// <summary>
         /// The private SLB back-end port, is also the service port of the application, ranging from 1 to 65535.
-        /// It has been deprecated, and new resource 'alicloud_edas_k8s_slb_attachment' replaces it.
+        /// It has been deprecated, and new resource `alicloud.edas.K8sSlbAttachment` replaces it.
         /// </summary>
         [Input("internetTargetPort")]
         [Obsolete(@"Field 'internet_target_port' has been deprecated, New Resource 'alicloud_edas_k8s_slb_attachment' replaces it")]
@@ -473,7 +473,7 @@ namespace Pulumi.AliCloud.Edas
         public Input<string>? Jdk { get; set; }
 
         /// <summary>
-        /// The CPU quota of the application instance during application operation. Unit: Number of millcores, set to 0 means unlimited, similar to request_cpu.
+        /// The CPU quota of the application instance during application operation. Unit: Number of millcores, set to 0 means unlimited, similar to `RequestCpu`.
         /// </summary>
         [Input("limitMCpu")]
         public Input<int>? LimitMCpu { get; set; }
@@ -509,7 +509,7 @@ namespace Pulumi.AliCloud.Edas
         public Input<string>? MountDescs { get; set; }
 
         /// <summary>
-        /// The namespace of the K8s cluster, it will determine which K8s namespace your application is deployed in. The default is 'default'.
+        /// The namespace of the K8s cluster, it will determine which K8s namespace your application is deployed in. The default is `Default`.
         /// </summary>
         [Input("namespace")]
         public Input<string>? Namespace { get; set; }
@@ -521,13 +521,13 @@ namespace Pulumi.AliCloud.Edas
         public Input<string>? NasId { get; set; }
 
         /// <summary>
-        /// Application package type. Optional parameter values include: FatJar, WAR and Image.
+        /// Application package type. Default Value: `Image`. Valid values: `FatJar`, `War`, `Image`.
         /// </summary>
         [Input("packageType")]
         public Input<string>? PackageType { get; set; }
 
         /// <summary>
-        /// The url of the package to deploy.Applications deployed through FatJar or WAR packages need to configure it.
+        /// The url of the package to deploy.Applications deployed through FatJar or WAR packages need to configure it. It conflicts with `ImageUrl`.
         /// </summary>
         [Input("packageUrl")]
         public Input<string>? PackageUrl { get; set; }
@@ -557,13 +557,13 @@ namespace Pulumi.AliCloud.Edas
         public Input<string>? Readiness { get; set; }
 
         /// <summary>
-        /// Number of application instances.
+        /// Number of application instances. Default Value: `1`.
         /// </summary>
         [Input("replicas")]
         public Input<int>? Replicas { get; set; }
 
         /// <summary>
-        /// When the application is created, the CPU quota of the application instance, unit: number of millcores, similar to request_cpu
+        /// When the application is created, the CPU quota of the application instance, unit: number of millcores, similar to `RequestCpu`
         /// </summary>
         [Input("requestsMCpu")]
         public Input<int>? RequestsMCpu { get; set; }
@@ -643,28 +643,28 @@ namespace Pulumi.AliCloud.Edas
         }
 
         /// <summary>
-        /// Mirror address. When the PackageType is set to 'Image', this parameter item is required.
+        /// Mirror address. When the `PackageType` is set to `Image`, this parameter item is required. It conflicts with `PackageUrl`.
         /// </summary>
         [Input("imageUrl")]
         public Input<string>? ImageUrl { get; set; }
 
         /// <summary>
         /// Public network SLB ID. If not configured, EDAS will automatically purchase a new SLB for the user.
-        /// It has been deprecated, and new resource 'alicloud_edas_k8s_slb_attachment' replaces it.
+        /// It has been deprecated, and new resource `alicloud.edas.K8sSlbAttachment` replaces it.
         /// </summary>
         [Input("internetSlbId")]
         [Obsolete(@"Field 'internet_slb_id' has been deprecated, New Resource 'alicloud_edas_k8s_slb_attachment' replaces it")]
         public Input<string>? InternetSlbId { get; set; }
 
         /// <summary>
-        /// The public network SLB front-end port, range 1~65535. It has been deprecated and new resource 'alicloud_edas_k8s_slb_attachment' replaces it.
+        /// The public network SLB front-end port, range 1~65535. It has been deprecated and new resource `alicloud.edas.K8sSlbAttachment` replaces it.
         /// </summary>
         [Input("internetSlbPort")]
         [Obsolete(@"Field 'internet_slb_port' has been deprecated, New Resource 'alicloud_edas_k8s_slb_attachment' replaces it")]
         public Input<int>? InternetSlbPort { get; set; }
 
         /// <summary>
-        /// The public network SLB protocol supports TCP, HTTP and HTTPS protocols. It has been deprecated, and new resource 'alicloud_edas_k8s_slb_attachment' replaces it.
+        /// The public network SLB protocol supports TCP, HTTP and HTTPS protocols. It has been deprecated, and new resource `alicloud.edas.K8sSlbAttachment` replaces it. Valid values: `TCP`, `HTTP`, `HTTPS`.
         /// </summary>
         [Input("internetSlbProtocol")]
         [Obsolete(@"Field 'internet_slb_protocol' has been deprecated, New Resource 'alicloud_edas_k8s_slb_attachment' replaces it")]
@@ -672,7 +672,7 @@ namespace Pulumi.AliCloud.Edas
 
         /// <summary>
         /// The private SLB back-end port, is also the service port of the application, ranging from 1 to 65535.
-        /// It has been deprecated, and new resource 'alicloud_edas_k8s_slb_attachment' replaces it.
+        /// It has been deprecated, and new resource `alicloud.edas.K8sSlbAttachment` replaces it.
         /// </summary>
         [Input("internetTargetPort")]
         [Obsolete(@"Field 'internet_target_port' has been deprecated, New Resource 'alicloud_edas_k8s_slb_attachment' replaces it")]
@@ -685,7 +685,7 @@ namespace Pulumi.AliCloud.Edas
         public Input<string>? Jdk { get; set; }
 
         /// <summary>
-        /// The CPU quota of the application instance during application operation. Unit: Number of millcores, set to 0 means unlimited, similar to request_cpu.
+        /// The CPU quota of the application instance during application operation. Unit: Number of millcores, set to 0 means unlimited, similar to `RequestCpu`.
         /// </summary>
         [Input("limitMCpu")]
         public Input<int>? LimitMCpu { get; set; }
@@ -721,7 +721,7 @@ namespace Pulumi.AliCloud.Edas
         public Input<string>? MountDescs { get; set; }
 
         /// <summary>
-        /// The namespace of the K8s cluster, it will determine which K8s namespace your application is deployed in. The default is 'default'.
+        /// The namespace of the K8s cluster, it will determine which K8s namespace your application is deployed in. The default is `Default`.
         /// </summary>
         [Input("namespace")]
         public Input<string>? Namespace { get; set; }
@@ -733,13 +733,13 @@ namespace Pulumi.AliCloud.Edas
         public Input<string>? NasId { get; set; }
 
         /// <summary>
-        /// Application package type. Optional parameter values include: FatJar, WAR and Image.
+        /// Application package type. Default Value: `Image`. Valid values: `FatJar`, `War`, `Image`.
         /// </summary>
         [Input("packageType")]
         public Input<string>? PackageType { get; set; }
 
         /// <summary>
-        /// The url of the package to deploy.Applications deployed through FatJar or WAR packages need to configure it.
+        /// The url of the package to deploy.Applications deployed through FatJar or WAR packages need to configure it. It conflicts with `ImageUrl`.
         /// </summary>
         [Input("packageUrl")]
         public Input<string>? PackageUrl { get; set; }
@@ -769,13 +769,13 @@ namespace Pulumi.AliCloud.Edas
         public Input<string>? Readiness { get; set; }
 
         /// <summary>
-        /// Number of application instances.
+        /// Number of application instances. Default Value: `1`.
         /// </summary>
         [Input("replicas")]
         public Input<int>? Replicas { get; set; }
 
         /// <summary>
-        /// When the application is created, the CPU quota of the application instance, unit: number of millcores, similar to request_cpu
+        /// When the application is created, the CPU quota of the application instance, unit: number of millcores, similar to `RequestCpu`
         /// </summary>
         [Input("requestsMCpu")]
         public Input<int>? RequestsMCpu { get; set; }

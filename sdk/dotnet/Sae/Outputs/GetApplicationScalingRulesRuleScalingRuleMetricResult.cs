@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Sae.Outputs
     public sealed class GetApplicationScalingRulesRuleScalingRuleMetricResult
     {
         /// <summary>
-        /// The maximum number of instances.
+        /// (Int) The maximum number of instances.
         /// </summary>
         public readonly int MaxReplicas;
         /// <summary>
@@ -26,7 +26,7 @@ namespace Pulumi.AliCloud.Sae.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusResult> MetricsStatuses;
         /// <summary>
-        /// The minimum number of instances.
+        /// (Int) The minimum number of instances.
         /// </summary>
         public readonly int MinReplicas;
         /// <summary>

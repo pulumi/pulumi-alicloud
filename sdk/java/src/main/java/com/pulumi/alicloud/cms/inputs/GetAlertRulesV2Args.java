@@ -318,14 +318,14 @@ public final class GetAlertRulesV2Args extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * Workspace.
+     * Workspace. The example creates a rule in the referenced CloudMonitor workspace and queries it by ID.
      * 
      */
     @Import(name="workspace")
     private @Nullable Output<String> workspace;
 
     /**
-     * @return Workspace.
+     * @return Workspace. The example creates a rule in the referenced CloudMonitor workspace and queries it by ID.
      * 
      */
     public Optional<Output<String>> workspace() {
@@ -807,7 +807,7 @@ public final class GetAlertRulesV2Args extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param workspace Workspace.
+         * @param workspace Workspace. The example creates a rule in the referenced CloudMonitor workspace and queries it by ID.
          * 
          * @return builder
          * 
@@ -818,7 +818,7 @@ public final class GetAlertRulesV2Args extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param workspace Workspace.
+         * @param workspace Workspace. The example creates a rule in the referenced CloudMonitor workspace and queries it by ID.
          * 
          * @return builder
          * 

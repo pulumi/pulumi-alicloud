@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Hbr.Outputs
     public sealed class GetHanaBackupPlansPlanResult
     {
         /// <summary>
-        /// The backup prefix.
+        /// (String) The backup prefix.
         /// </summary>
         public readonly string BackupPrefix;
         /// <summary>
-        /// The backup type.
+        /// (String) The backup type.
         /// </summary>
         public readonly string BackupType;
         /// <summary>
@@ -30,28 +30,31 @@ namespace Pulumi.AliCloud.Hbr.Outputs
         /// </summary>
         public readonly string DatabaseName;
         /// <summary>
-        /// The ID of the resource.
+        /// (String) The ID of the resource.
         /// </summary>
         public readonly string Id;
+        /// <summary>
+        /// (String) The total number of pages.
+        /// </summary>
         public readonly string PageTotal;
         /// <summary>
-        /// The ID of the backup plan.
+        /// (String) The ID of the backup plan.
         /// </summary>
         public readonly string PlanId;
         /// <summary>
-        /// The name of the backup plan.
+        /// (String) The name of the backup plan.
         /// </summary>
         public readonly string PlanName;
         /// <summary>
-        /// The backup policy.
+        /// (String) The backup policy.
         /// </summary>
         public readonly string Schedule;
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The ID of the backup vault.
+        /// The id of the vault.
         /// </summary>
         public readonly string VaultId;
 

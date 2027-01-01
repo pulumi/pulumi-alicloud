@@ -42,7 +42,7 @@ namespace Pulumi.AliCloud.Ddos.Outputs
         /// </summary>
         public readonly int? Offset;
         /// <summary>
-        /// Load match, hexadecimal string; Similar to 'abcd'.
+        /// Load match, hexadecimal string; Similar to `Abcd`.
         /// </summary>
         public readonly string? PayloadBytes;
         /// <summary>

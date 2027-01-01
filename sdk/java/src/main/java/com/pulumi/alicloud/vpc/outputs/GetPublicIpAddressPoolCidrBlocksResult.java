@@ -15,12 +15,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetPublicIpAddressPoolCidrBlocksResult {
     /**
-     * @return A list of Vpc Public Ip Address Pool Cidr Blocks. Each element contains the following attributes:
+     * @return A list of Vpc Public Ip Address Pool Cidr Blocks.
      * 
      */
     private List<GetPublicIpAddressPoolCidrBlocksBlock> blocks;
     /**
-     * @return The CIDR block.
+     * @return (String) The CIDR block.
      * 
      */
     private @Nullable String cidrBlock;
@@ -32,26 +32,26 @@ public final class GetPublicIpAddressPoolCidrBlocksResult {
     private List<String> ids;
     private @Nullable String outputFile;
     /**
-     * @return The ID of the Vpc Public IP address pool.
+     * @return (String) The ID of the Vpc Public IP address pool.
      * 
      */
     private String publicIpAddressPoolId;
     /**
-     * @return The status of the CIDR block in the Vpc Public IP address pool.
+     * @return (String) The status of the CIDR block in the Vpc Public IP address pool.
      * 
      */
     private @Nullable String status;
 
     private GetPublicIpAddressPoolCidrBlocksResult() {}
     /**
-     * @return A list of Vpc Public Ip Address Pool Cidr Blocks. Each element contains the following attributes:
+     * @return A list of Vpc Public Ip Address Pool Cidr Blocks.
      * 
      */
     public List<GetPublicIpAddressPoolCidrBlocksBlock> blocks() {
         return this.blocks;
     }
     /**
-     * @return The CIDR block.
+     * @return (String) The CIDR block.
      * 
      */
     public Optional<String> cidrBlock() {
@@ -71,14 +71,14 @@ public final class GetPublicIpAddressPoolCidrBlocksResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The ID of the Vpc Public IP address pool.
+     * @return (String) The ID of the Vpc Public IP address pool.
      * 
      */
     public String publicIpAddressPoolId() {
         return this.publicIpAddressPoolId;
     }
     /**
-     * @return The status of the CIDR block in the Vpc Public IP address pool.
+     * @return (String) The status of the CIDR block in the Vpc Public IP address pool.
      * 
      */
     public Optional<String> status() {

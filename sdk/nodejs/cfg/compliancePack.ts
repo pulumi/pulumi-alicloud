@@ -118,7 +118,9 @@ export class CompliancePack extends pulumi.CustomResource {
     }
 
     /**
-     * The Compliance Package Name. **NOTE:** From version 1.146.0, `compliancePackName` can be modified.
+     * The Compliance Package Name.
+     *
+     * > **NOTE:** From version 1.146.0, `compliancePackName` can be modified.
      */
     declare public readonly compliancePackName: pulumi.Output<string>;
     /**
@@ -126,11 +128,11 @@ export class CompliancePack extends pulumi.CustomResource {
      */
     declare public readonly compliancePackTemplateId: pulumi.Output<string | undefined>;
     /**
-     * A list of Config Rule IDs. See `configRuleIds` below.
+     * A list of Config Rule IDs. See `configRuleIds` below. This parameter conflicts with `configRules`.
      */
     declare public readonly configRuleIds: pulumi.Output<outputs.cfg.CompliancePackConfigRuleId[] | undefined>;
     /**
-     * A list of Config Rules. See `configRules` below. **NOTE:** Field `configRules` has been deprecated from provider version 1.141.0. New field `configRuleIds` instead.
+     * A list of Config Rules. See `configRules` below. Use `configRuleIds` instead. This parameter conflicts with `configRuleIds`.
      *
      * @deprecated Field `configRules` has been deprecated from provider version 1.141.0. New field `configRuleIds` instead.
      */
@@ -144,7 +146,7 @@ export class CompliancePack extends pulumi.CustomResource {
      */
     declare public readonly riskLevel: pulumi.Output<number>;
     /**
-     * The status of the Compliance Pack.
+     * (String) The status of the Compliance Pack.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -197,7 +199,9 @@ export class CompliancePack extends pulumi.CustomResource {
  */
 export interface CompliancePackState {
     /**
-     * The Compliance Package Name. **NOTE:** From version 1.146.0, `compliancePackName` can be modified.
+     * The Compliance Package Name.
+     *
+     * > **NOTE:** From version 1.146.0, `compliancePackName` can be modified.
      */
     compliancePackName?: pulumi.Input<string | undefined>;
     /**
@@ -205,11 +209,11 @@ export interface CompliancePackState {
      */
     compliancePackTemplateId?: pulumi.Input<string | undefined>;
     /**
-     * A list of Config Rule IDs. See `configRuleIds` below.
+     * A list of Config Rule IDs. See `configRuleIds` below. This parameter conflicts with `configRules`.
      */
     configRuleIds?: pulumi.Input<pulumi.Input<inputs.cfg.CompliancePackConfigRuleId>[] | undefined>;
     /**
-     * A list of Config Rules. See `configRules` below. **NOTE:** Field `configRules` has been deprecated from provider version 1.141.0. New field `configRuleIds` instead.
+     * A list of Config Rules. See `configRules` below. Use `configRuleIds` instead. This parameter conflicts with `configRuleIds`.
      *
      * @deprecated Field `configRules` has been deprecated from provider version 1.141.0. New field `configRuleIds` instead.
      */
@@ -223,7 +227,7 @@ export interface CompliancePackState {
      */
     riskLevel?: pulumi.Input<number | undefined>;
     /**
-     * The status of the Compliance Pack.
+     * (String) The status of the Compliance Pack.
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -233,7 +237,9 @@ export interface CompliancePackState {
  */
 export interface CompliancePackArgs {
     /**
-     * The Compliance Package Name. **NOTE:** From version 1.146.0, `compliancePackName` can be modified.
+     * The Compliance Package Name.
+     *
+     * > **NOTE:** From version 1.146.0, `compliancePackName` can be modified.
      */
     compliancePackName: pulumi.Input<string>;
     /**
@@ -241,11 +247,11 @@ export interface CompliancePackArgs {
      */
     compliancePackTemplateId?: pulumi.Input<string | undefined>;
     /**
-     * A list of Config Rule IDs. See `configRuleIds` below.
+     * A list of Config Rule IDs. See `configRuleIds` below. This parameter conflicts with `configRules`.
      */
     configRuleIds?: pulumi.Input<pulumi.Input<inputs.cfg.CompliancePackConfigRuleId>[] | undefined>;
     /**
-     * A list of Config Rules. See `configRules` below. **NOTE:** Field `configRules` has been deprecated from provider version 1.141.0. New field `configRuleIds` instead.
+     * A list of Config Rules. See `configRules` below. Use `configRuleIds` instead. This parameter conflicts with `configRuleIds`.
      *
      * @deprecated Field `configRules` has been deprecated from provider version 1.141.0. New field `configRuleIds` instead.
      */

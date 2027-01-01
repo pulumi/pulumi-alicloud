@@ -94,7 +94,7 @@ export class Instance extends pulumi.CustomResource {
     }
 
     /**
-     * (Available since v1.196.0) The connection string of the DRDS instance.
+     * (String, Available since v1.196.0) The connection string of the DRDS instance.
      */
     declare public /*out*/ readonly connectionString: pulumi.Output<string>;
     /**
@@ -106,7 +106,10 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly instanceChargeType: pulumi.Output<string | undefined>;
     /**
-     * The parameter of the instance series. **NOTE:**  `drds.sn1.4c8g`,`drds.sn1.8c16g`,`drds.sn1.16c32g`,`drds.sn1.32c64g` are no longer supported. Valid values:
+     * The parameter of the instance series.
+     *
+     * > **NOTE:** `drds.sn1.4c8g`,`drds.sn1.8c16g`,`drds.sn1.16c32g`,`drds.sn1.32c64g` are no longer supported. Valid values:
+     *
      * - `drds.sn2.4c16g` Starter Edition.
      * - `drds.sn2.8c32g` Standard Edition.
      * - `drds.sn2.16c64g` Enterprise Edition.
@@ -117,7 +120,7 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly mysqlVersion: pulumi.Output<number>;
     /**
-     * (Available since v1.196.0) The connection port of the DRDS instance.
+     * (String, Available since v1.196.0) The connection port of the DRDS instance.
      */
     declare public /*out*/ readonly port: pulumi.Output<string>;
     /**
@@ -206,7 +209,7 @@ export class Instance extends pulumi.CustomResource {
  */
 export interface InstanceState {
     /**
-     * (Available since v1.196.0) The connection string of the DRDS instance.
+     * (String, Available since v1.196.0) The connection string of the DRDS instance.
      */
     connectionString?: pulumi.Input<string | undefined>;
     /**
@@ -218,7 +221,10 @@ export interface InstanceState {
      */
     instanceChargeType?: pulumi.Input<string | undefined>;
     /**
-     * The parameter of the instance series. **NOTE:**  `drds.sn1.4c8g`,`drds.sn1.8c16g`,`drds.sn1.16c32g`,`drds.sn1.32c64g` are no longer supported. Valid values:
+     * The parameter of the instance series.
+     *
+     * > **NOTE:** `drds.sn1.4c8g`,`drds.sn1.8c16g`,`drds.sn1.16c32g`,`drds.sn1.32c64g` are no longer supported. Valid values:
+     *
      * - `drds.sn2.4c16g` Starter Edition.
      * - `drds.sn2.8c32g` Standard Edition.
      * - `drds.sn2.16c64g` Enterprise Edition.
@@ -229,7 +235,7 @@ export interface InstanceState {
      */
     mysqlVersion?: pulumi.Input<number | undefined>;
     /**
-     * (Available since v1.196.0) The connection port of the DRDS instance.
+     * (String, Available since v1.196.0) The connection port of the DRDS instance.
      */
     port?: pulumi.Input<string | undefined>;
     /**
@@ -271,7 +277,10 @@ export interface InstanceArgs {
      */
     instanceChargeType?: pulumi.Input<string | undefined>;
     /**
-     * The parameter of the instance series. **NOTE:**  `drds.sn1.4c8g`,`drds.sn1.8c16g`,`drds.sn1.16c32g`,`drds.sn1.32c64g` are no longer supported. Valid values:
+     * The parameter of the instance series.
+     *
+     * > **NOTE:** `drds.sn1.4c8g`,`drds.sn1.8c16g`,`drds.sn1.16c32g`,`drds.sn1.32c64g` are no longer supported. Valid values:
+     *
      * - `drds.sn2.4c16g` Starter Edition.
      * - `drds.sn2.8c32g` Standard Edition.
      * - `drds.sn2.16c64g` Enterprise Edition.

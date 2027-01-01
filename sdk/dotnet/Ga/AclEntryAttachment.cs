@@ -72,13 +72,13 @@ namespace Pulumi.AliCloud.Ga
         public Output<string> Entry { get; private set; } = null!;
 
         /// <summary>
-        /// The description of the entry. The description must be `1` to `256` characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).
+        /// The description of the entry. The description must be 1 to 256 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), underscores (_), and Chinese characters.
         /// </summary>
         [Output("entryDescription")]
         public Output<string?> EntryDescription { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the Acl Entry Attachment.
+        /// (String) The status of the Acl Entry Attachment.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -142,7 +142,7 @@ namespace Pulumi.AliCloud.Ga
         public Input<string> Entry { get; set; } = null!;
 
         /// <summary>
-        /// The description of the entry. The description must be `1` to `256` characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).
+        /// The description of the entry. The description must be 1 to 256 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), underscores (_), and Chinese characters.
         /// </summary>
         [Input("entryDescription")]
         public Input<string>? EntryDescription { get; set; }
@@ -168,13 +168,13 @@ namespace Pulumi.AliCloud.Ga
         public Input<string>? Entry { get; set; }
 
         /// <summary>
-        /// The description of the entry. The description must be `1` to `256` characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).
+        /// The description of the entry. The description must be 1 to 256 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), underscores (_), and Chinese characters.
         /// </summary>
         [Input("entryDescription")]
         public Input<string>? EntryDescription { get; set; }
 
         /// <summary>
-        /// The status of the Acl Entry Attachment.
+        /// (String) The status of the Acl Entry Attachment.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

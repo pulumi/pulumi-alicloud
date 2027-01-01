@@ -95,21 +95,21 @@ public class Project extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.comment);
     }
     /**
-     * Represents the creation time of the project
+     * (String) Represents the creation time of the project
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return Represents the creation time of the project
+     * @return (String) Represents the creation time of the project
      * 
      */
     public Output<String> createTime() {
         return this.createTime;
     }
     /**
-     * Used to implement computing resource allocation. Valid values: subQuota Nickname
+     * Used to implement computing resource allocation. Valid values: `subQuota` Nickname
      * If the calculation Quota is not specified, the default Quota resource will be consumed by jobs initiated by the project. For more information about computing resource usage, see [Computing Resource Usage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources).
      * 
      */
@@ -117,7 +117,7 @@ public class Project extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ String> defaultQuota;
 
     /**
-     * @return Used to implement computing resource allocation. Valid values: subQuota Nickname
+     * @return Used to implement computing resource allocation. Valid values: `subQuota` Nickname
      * If the calculation Quota is not specified, the default Quota resource will be consumed by jobs initiated by the project. For more information about computing resource usage, see [Computing Resource Usage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources).
      * 
      */
@@ -139,7 +139,7 @@ public class Project extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.ipWhiteList);
     }
     /**
-     * Whether to logically delete. Default value: true. Value: (ture/false),
+     * Whether to logically delete. Default value: `true`. Value: (ture/false),
      * 
      * &gt; **NOTE:** -- ture: In this case, the project status will be changed to&#39; deleting&#39; and completely deleted after 14 days. -- false: delete immediately, that is, completely deleted and permanently irrecoverable.
      * 
@@ -148,7 +148,7 @@ public class Project extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ String> isLogical;
 
     /**
-     * @return Whether to logically delete. Default value: true. Value: (ture/false),
+     * @return Whether to logically delete. Default value: `true`. Value: (ture/false),
      * 
      * &gt; **NOTE:** -- ture: In this case, the project status will be changed to&#39; deleting&#39; and completely deleted after 14 days. -- false: delete immediately, that is, completely deleted and permanently irrecoverable.
      * 
@@ -157,22 +157,30 @@ public class Project extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.isLogical);
     }
     /**
-     * Project owner
+     * (String) Project owner
      * 
      */
     @Export(name="owner", refs={String.class}, tree="[0]")
     private Output<String> owner;
 
     /**
-     * @return Project owner
+     * @return (String) Project owner
      * 
      */
     public Output<String> owner() {
         return this.owner;
     }
+    /**
+     * The product type of the MaxCompute project.
+     * 
+     */
     @Export(name="productType", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> productType;
 
+    /**
+     * @return The product type of the MaxCompute project.
+     * 
+     */
     public Output<Optional<String>> productType() {
         return Codegen.optional(this.productType);
     }
@@ -205,14 +213,14 @@ public class Project extends com.pulumi.resources.CustomResource {
         return this.properties;
     }
     /**
-     * The region ID of the resource
+     * (String) The region ID of the resource
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return The region ID of the resource
+     * @return (String) The region ID of the resource
      * 
      */
     public Output<String> regionId() {
@@ -233,14 +241,14 @@ public class Project extends com.pulumi.resources.CustomResource {
         return this.securityProperties;
     }
     /**
-     * The project status. Default value: AVAILABLE. Value: (AVAILABLE/READONLY/FROZEN/DELETING)
+     * The project status. Default value: `AVAILABLE`. Value: (AVAILABLE/READONLY/FROZEN/DELETING) Valid values: `AVAILABLE`, `READONLY`, `DELETING`, `FROZEN`.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The project status. Default value: AVAILABLE. Value: (AVAILABLE/READONLY/FROZEN/DELETING)
+     * @return The project status. Default value: `AVAILABLE`. Value: (AVAILABLE/READONLY/FROZEN/DELETING) Valid values: `AVAILABLE`, `READONLY`, `DELETING`, `FROZEN`.
      * 
      */
     public Output<String> status() {
@@ -275,14 +283,14 @@ public class Project extends com.pulumi.resources.CustomResource {
         return this.threeTierModel;
     }
     /**
-     * Project type
+     * (String) Project type
      * 
      */
     @Export(name="type", refs={String.class}, tree="[0]")
     private Output<String> type;
 
     /**
-     * @return Project type
+     * @return (String) Project type
      * 
      */
     public Output<String> type() {

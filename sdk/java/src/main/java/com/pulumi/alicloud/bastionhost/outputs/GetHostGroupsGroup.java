@@ -11,12 +11,12 @@ import java.util.Objects;
 @CustomType
 public final class GetHostGroupsGroup {
     /**
-     * @return Specify the New Host Group of Notes, Supports up to 500 Characters.
+     * @return (String) Specify the New Host Group of Notes, Supports up to 500 Characters.
      * 
      */
     private String comment;
     /**
-     * @return Host Group ID.
+     * @return (String) Host Group ID.
      * 
      */
     private String hostGroupId;
@@ -26,7 +26,7 @@ public final class GetHostGroupsGroup {
      */
     private String hostGroupName;
     /**
-     * @return The ID of the Host Group.
+     * @return (String) The ID of the Host Group.
      * 
      */
     private String id;
@@ -38,14 +38,14 @@ public final class GetHostGroupsGroup {
 
     private GetHostGroupsGroup() {}
     /**
-     * @return Specify the New Host Group of Notes, Supports up to 500 Characters.
+     * @return (String) Specify the New Host Group of Notes, Supports up to 500 Characters.
      * 
      */
     public String comment() {
         return this.comment;
     }
     /**
-     * @return Host Group ID.
+     * @return (String) Host Group ID.
      * 
      */
     public String hostGroupId() {
@@ -59,7 +59,7 @@ public final class GetHostGroupsGroup {
         return this.hostGroupName;
     }
     /**
-     * @return The ID of the Host Group.
+     * @return (String) The ID of the Host Group.
      * 
      */
     public String id() {

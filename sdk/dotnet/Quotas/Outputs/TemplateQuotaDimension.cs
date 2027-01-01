@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Quotas.Outputs
     public sealed class TemplateQuotaDimension
     {
         /// <summary>
-        /// The Key of quota_dimensions.
+        /// The Key of `QuotaDimensions`.
         /// </summary>
         public readonly string? Key;
         /// <summary>
-        /// The Value of quota_dimensions.
+        /// The Value of `QuotaDimensions`.
         /// </summary>
         public readonly string? Value;
 

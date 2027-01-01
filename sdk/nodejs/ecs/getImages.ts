@@ -10,6 +10,8 @@ import * as utilities from "../utilities";
  * This data source provides available image resources. It contains user's private images, system images provided by Alibaba Cloud,
  * other public images and the ones available on the image market.
  *
+ * > **NOTE:** Available since v0.1.0
+ *
  * ## Example Usage
  *
  * ```typescript
@@ -55,9 +57,10 @@ export function getImages(args?: GetImagesArgs, opts?: pulumi.InvokeOptions): Pr
  */
 export interface GetImagesArgs {
     /**
-     * The scenario in which the image will be used. Default value: `CreateEcs`. Valid values:
+     * The scenario in which the image will be used. Default value: `CreateEcs`. Valid values: `CreateEcs`.
      * - `CreateEcs`: instance creation.
-     * - `ChangeOS`: replacement of the system disk or operating system.
+     *
+     * > **NOTE:** The ECS API uses `ChangeOS` for system disk or operating system replacement. The current Provider accepts `CreateOS` and rejects `ChangeOS`; neither value is a supported configuration for this scenario. Do not use `actionType` to filter images for system disk or operating system replacement in the current Provider.
      */
     actionType?: string;
     /**
@@ -97,11 +100,11 @@ export interface GetImagesArgs {
      */
     isSupportIoOptimized?: boolean;
     /**
-     * If more than one result are returned, select the most recent one.
+     * If more than one result are returned, select the most recent one. Default Value: `false`.
      */
     mostRecent?: boolean;
     /**
-     * A regex string to filter resulting images by name.
+     * A regex string to filter resulting images by name. At least one of `nameRegex`, `owners` and `imageOwnerId` must be specified.
      */
     nameRegex?: string;
     /**
@@ -113,7 +116,7 @@ export interface GetImagesArgs {
      */
     outputFile?: string;
     /**
-     * Filter results by a specific image owner. Valid items are `system`, `self`, `others`, `marketplace`.
+     * Filter results by a specific image owner. Valid items are `system`, `self`, `others`, `marketplace`. Valid values: `system`, `self`, `others`, `marketplace`.
      */
     owners?: string;
     /**
@@ -150,7 +153,7 @@ export interface GetImagesArgs {
 export interface GetImagesResult {
     readonly actionType?: string;
     /**
-     * The platform type of the image system: i386 or x86_64.
+     * (String) The platform type of the image system: i386 or `x8664`.
      */
     readonly architecture?: string;
     readonly dryRun?: boolean;
@@ -159,40 +162,57 @@ export interface GetImagesResult {
      */
     readonly id: string;
     /**
-     * A list of image IDs.
+     * (List) A list of image IDs.
      */
     readonly ids: string[];
     readonly imageFamily?: string;
+    /**
+     * (String) The ID of the image.
+     */
     readonly imageId?: string;
     readonly imageName?: string;
     readonly imageOwnerId?: string;
     /**
-     * A `diskDeviceMappings` block as defined below. A list of images.
+     * A list of images.
      */
     readonly images: outputs.ecs.GetImagesImage[];
     readonly instanceType?: string;
     readonly isSupportCloudInit?: boolean;
+    /**
+     * (Bool) Whether the image can be used on I/O optimized instances.
+     */
     readonly isSupportIoOptimized?: boolean;
     readonly mostRecent?: boolean;
     readonly nameRegex?: string;
+    /**
+     * (String) The type of the operating system.
+     */
     readonly osType?: string;
     readonly outputFile?: string;
     readonly owners?: string;
     readonly resourceGroupId?: string;
     /**
-     * The snapshot ID.
+     * (String) The snapshot ID.
      */
     readonly snapshotId?: string;
     /**
-     * The status of the image. Possible values: `UnAvailable`, `Available`, `Creating` and `CreateFailed`.
+     * (String) The status of the image. Possible values: `UnAvailable`, `Available`, `Creating` and `CreateFailed`.
      */
     readonly status?: string;
+    /**
+     * (Optional, Map) A map of tags assigned to the image.
+     */
     readonly tags?: {[key: string]: string};
+    /**
+     * (String) The usage of the image.
+     */
     readonly usage?: string;
 }
 /**
  * This data source provides available image resources. It contains user's private images, system images provided by Alibaba Cloud,
  * other public images and the ones available on the image market.
+ *
+ * > **NOTE:** Available since v0.1.0
  *
  * ## Example Usage
  *
@@ -239,9 +259,10 @@ export function getImagesOutput(args?: GetImagesOutputArgs, opts?: pulumi.Invoke
  */
 export interface GetImagesOutputArgs {
     /**
-     * The scenario in which the image will be used. Default value: `CreateEcs`. Valid values:
+     * The scenario in which the image will be used. Default value: `CreateEcs`. Valid values: `CreateEcs`.
      * - `CreateEcs`: instance creation.
-     * - `ChangeOS`: replacement of the system disk or operating system.
+     *
+     * > **NOTE:** The ECS API uses `ChangeOS` for system disk or operating system replacement. The current Provider accepts `CreateOS` and rejects `ChangeOS`; neither value is a supported configuration for this scenario. Do not use `actionType` to filter images for system disk or operating system replacement in the current Provider.
      */
     actionType?: pulumi.Input<string | undefined>;
     /**
@@ -281,11 +302,11 @@ export interface GetImagesOutputArgs {
      */
     isSupportIoOptimized?: pulumi.Input<boolean | undefined>;
     /**
-     * If more than one result are returned, select the most recent one.
+     * If more than one result are returned, select the most recent one. Default Value: `false`.
      */
     mostRecent?: pulumi.Input<boolean | undefined>;
     /**
-     * A regex string to filter resulting images by name.
+     * A regex string to filter resulting images by name. At least one of `nameRegex`, `owners` and `imageOwnerId` must be specified.
      */
     nameRegex?: pulumi.Input<string | undefined>;
     /**
@@ -297,7 +318,7 @@ export interface GetImagesOutputArgs {
      */
     outputFile?: pulumi.Input<string | undefined>;
     /**
-     * Filter results by a specific image owner. Valid items are `system`, `self`, `others`, `marketplace`.
+     * Filter results by a specific image owner. Valid items are `system`, `self`, `others`, `marketplace`. Valid values: `system`, `self`, `others`, `marketplace`.
      */
     owners?: pulumi.Input<string | undefined>;
     /**

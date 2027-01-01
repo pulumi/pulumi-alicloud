@@ -22,10 +22,22 @@ public final class GetAddressPoolsResult {
      */
     private String id;
     private List<String> ids;
+    /**
+     * @return (String) The id of the instance.
+     * 
+     */
     private String instanceId;
     private @Nullable String nameRegex;
+    /**
+     * @return (List) A list of Address Pool names.
+     * 
+     */
     private List<String> names;
     private @Nullable String outputFile;
+    /**
+     * @return A list of Alidns Address Pools.
+     * 
+     */
     private List<GetAddressPoolsPool> pools;
 
     private GetAddressPoolsResult() {}
@@ -42,18 +54,30 @@ public final class GetAddressPoolsResult {
     public List<String> ids() {
         return this.ids;
     }
+    /**
+     * @return (String) The id of the instance.
+     * 
+     */
     public String instanceId() {
         return this.instanceId;
     }
     public Optional<String> nameRegex() {
         return Optional.ofNullable(this.nameRegex);
     }
+    /**
+     * @return (List) A list of Address Pool names.
+     * 
+     */
     public List<String> names() {
         return this.names;
     }
     public Optional<String> outputFile() {
         return Optional.ofNullable(this.outputFile);
     }
+    /**
+     * @return A list of Alidns Address Pools.
+     * 
+     */
     public List<GetAddressPoolsPool> pools() {
         return this.pools;
     }

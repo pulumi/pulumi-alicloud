@@ -215,15 +215,15 @@ class _ArtifactSubscriptionRuleState:
         Input properties used for looking up and filtering ArtifactSubscriptionRule resources.
 
         :param pulumi.Input[_builtins.bool] accelerate: Whether to enable acceleration
-        :param pulumi.Input[_builtins.str] artifact_subscription_rule_id: The first ID of the resource.
-        :param pulumi.Input[_builtins.str] create_time: Creation time.
+        :param pulumi.Input[_builtins.str] artifact_subscription_rule_id: (String) The first ID of the resource.
+        :param pulumi.Input[_builtins.str] create_time: (String) Creation time.
         :param pulumi.Input[_builtins.str] instance_id: Instance ID
-        :param pulumi.Input[_builtins.str] modified_time: Modification time.
+        :param pulumi.Input[_builtins.str] modified_time: (String) Modification time.
         :param pulumi.Input[_builtins.str] namespace_name: Namespace name
         :param pulumi.Input[_builtins.bool] override: Whether to override existing tags
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] platforms: Subscription platform list
         :param pulumi.Input[_builtins.str] repo_name: Repository name
-        :param pulumi.Input[_builtins.str] source_domain: Source domain.
+        :param pulumi.Input[_builtins.str] source_domain: (String) Source domain.
         :param pulumi.Input[_builtins.str] source_namespace_name: Source namespace name
         :param pulumi.Input[_builtins.str] source_provider: Source image registry provider, e.g. DOCKER_HUB, GCR, QUAY
         :param pulumi.Input[_builtins.str] source_repo_name: Source repository name
@@ -277,7 +277,7 @@ class _ArtifactSubscriptionRuleState:
     @pulumi.getter(name="artifactSubscriptionRuleId")
     def artifact_subscription_rule_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "artifact_subscription_rule_id")
 
@@ -289,7 +289,7 @@ class _ArtifactSubscriptionRuleState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Creation time.
+        (String) Creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -313,7 +313,7 @@ class _ArtifactSubscriptionRuleState:
     @pulumi.getter(name="modifiedTime")
     def modified_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Modification time.
+        (String) Modification time.
         """
         return pulumi.get(self, "modified_time")
 
@@ -373,7 +373,7 @@ class _ArtifactSubscriptionRuleState:
     @pulumi.getter(name="sourceDomain")
     def source_domain(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Source domain.
+        (String) Source domain.
         """
         return pulumi.get(self, "source_domain")
 
@@ -707,15 +707,15 @@ class ArtifactSubscriptionRule(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] accelerate: Whether to enable acceleration
-        :param pulumi.Input[_builtins.str] artifact_subscription_rule_id: The first ID of the resource.
-        :param pulumi.Input[_builtins.str] create_time: Creation time.
+        :param pulumi.Input[_builtins.str] artifact_subscription_rule_id: (String) The first ID of the resource.
+        :param pulumi.Input[_builtins.str] create_time: (String) Creation time.
         :param pulumi.Input[_builtins.str] instance_id: Instance ID
-        :param pulumi.Input[_builtins.str] modified_time: Modification time.
+        :param pulumi.Input[_builtins.str] modified_time: (String) Modification time.
         :param pulumi.Input[_builtins.str] namespace_name: Namespace name
         :param pulumi.Input[_builtins.bool] override: Whether to override existing tags
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] platforms: Subscription platform list
         :param pulumi.Input[_builtins.str] repo_name: Repository name
-        :param pulumi.Input[_builtins.str] source_domain: Source domain.
+        :param pulumi.Input[_builtins.str] source_domain: (String) Source domain.
         :param pulumi.Input[_builtins.str] source_namespace_name: Source namespace name
         :param pulumi.Input[_builtins.str] source_provider: Source image registry provider, e.g. DOCKER_HUB, GCR, QUAY
         :param pulumi.Input[_builtins.str] source_repo_name: Source repository name
@@ -791,7 +791,7 @@ class ArtifactSubscriptionRule(pulumi.CustomResource):
     @pulumi.getter(name="artifactSubscriptionRuleId")
     def artifact_subscription_rule_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "artifact_subscription_rule_id")
 
@@ -799,7 +799,7 @@ class ArtifactSubscriptionRule(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        Creation time.
+        (String) Creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -815,7 +815,7 @@ class ArtifactSubscriptionRule(pulumi.CustomResource):
     @pulumi.getter(name="modifiedTime")
     def modified_time(self) -> pulumi.Output[_builtins.str]:
         """
-        Modification time.
+        (String) Modification time.
         """
         return pulumi.get(self, "modified_time")
 
@@ -855,7 +855,7 @@ class ArtifactSubscriptionRule(pulumi.CustomResource):
     @pulumi.getter(name="sourceDomain")
     def source_domain(self) -> pulumi.Output[_builtins.str]:
         """
-        Source domain.
+        (String) Source domain.
         """
         return pulumi.get(self, "source_domain")
 

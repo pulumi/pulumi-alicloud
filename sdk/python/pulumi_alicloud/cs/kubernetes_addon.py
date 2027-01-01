@@ -118,13 +118,13 @@ class _KubernetesAddonState:
         """
         Input properties used for looking up and filtering KubernetesAddon resources.
 
-        :param pulumi.Input[_builtins.bool] can_upgrade: (Deprecated since v1.273.0) Is the addon ready for upgrade.
+        :param pulumi.Input[_builtins.bool] can_upgrade: (Deprecated since v1.273.0, Bool) Is the addon ready for upgrade.
         :param pulumi.Input[_builtins.bool] cleanup_cloud_resources: Whether to clean up cloud resources when deleting. Currently only works for addon `ack-virtual-node` and you must specify it when uninstall addon `ack-virtual-node`. Valid values: `true`: clean up, `false`: do not clean up.
         :param pulumi.Input[_builtins.str] cluster_id: The id of kubernetes cluster.
         :param pulumi.Input[_builtins.str] config: The customized configuration of addon. Your customized configuration will be merged to existed configuration stored in server. If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. You can checkout the customized configuration of the addon through datasource `cs_get_kubernetes_addon_metadata`, the returned format is the standard json schema. If return empty, it means that the addon does not support custom configuration yet. You can also checkout the current custom configuration through the data source `cs_get_kubernetes_addons`.
         :param pulumi.Input[_builtins.str] name: The name of addon.
-        :param pulumi.Input[_builtins.str] next_version: (Deprecated since v1.273.0) The version which addon can be upgraded to.
-        :param pulumi.Input[_builtins.bool] required: Is it a mandatory addon to be installed.
+        :param pulumi.Input[_builtins.str] next_version: (Deprecated since v1.273.0, String) The version which addon can be upgraded to.
+        :param pulumi.Input[_builtins.bool] required: (Bool) Is it a mandatory addon to be installed.
         :param pulumi.Input[_builtins.str] version: The current version of addon.
         """
         if can_upgrade is not None:
@@ -155,7 +155,7 @@ class _KubernetesAddonState:
     @_utilities.deprecated("""Field 'can_upgrade' has been deprecated from provider version 1.273.0. Please compare 'next_version' and 'current_version' of DataSource 'alicloud_cs_kubernetes_addons' to replace it""")
     def can_upgrade(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        (Deprecated since v1.273.0) Is the addon ready for upgrade.
+        (Deprecated since v1.273.0, Bool) Is the addon ready for upgrade.
         """
         return pulumi.get(self, "can_upgrade")
 
@@ -216,7 +216,7 @@ class _KubernetesAddonState:
     @_utilities.deprecated("""Field 'next_version' has been deprecated from provider version 1.273.0. Please use 'next_version' of DataSource 'alicloud_cs_kubernetes_addons' to replace it""")
     def next_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Deprecated since v1.273.0) The version which addon can be upgraded to.
+        (Deprecated since v1.273.0, String) The version which addon can be upgraded to.
         """
         return pulumi.get(self, "next_version")
 
@@ -228,7 +228,7 @@ class _KubernetesAddonState:
     @pulumi.getter
     def required(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Is it a mandatory addon to be installed.
+        (Bool) Is it a mandatory addon to be installed.
         """
         return pulumi.get(self, "required")
 
@@ -294,7 +294,7 @@ class KubernetesAddon(pulumi.CustomResource):
         default_managed_kubernetes = alicloud.cs.ManagedKubernetes("default",
             name_prefix=name,
             cluster_spec="ack.pro.small",
-            worker_vswitch_ids=[default_switch.id],
+            vswitch_ids=[default_switch.id],
             new_nat_gateway=False,
             pod_cidr=std.cidrsubnet(input="10.0.0.0/8",
                 newbits=8,
@@ -320,8 +320,10 @@ class KubernetesAddon(pulumi.CustomResource):
             version="v1.6.0.0-aliyun",
             config=json.dumps({}))
         ```
+
         **Installing of addon**
         When a cluster is created, some system addons and those specified at the time of cluster creation will be installed, so when an addon resource is applied:
+
         * If the addon already exists in the cluster and its version is the same as the specified version, it will be skipped and will not be reinstalled.
         * If the addon already exists in the cluster and its version is different from the specified version, the addon will be upgraded.
         * If the addon does not exist in the cluster, it will be installed.
@@ -335,6 +337,8 @@ class KubernetesAddon(pulumi.CustomResource):
         ```sh
         $ pulumi import alicloud:cs/kubernetesAddon:KubernetesAddon my_addon <cluster_id>:<addon_name>
         ```
+
+        Terraform v1.12 and later also supports importing an addon with its `cluster_id` and `name` identity attributes:
 
 
         :param str resource_name: The name of the resource.
@@ -384,7 +388,7 @@ class KubernetesAddon(pulumi.CustomResource):
         default_managed_kubernetes = alicloud.cs.ManagedKubernetes("default",
             name_prefix=name,
             cluster_spec="ack.pro.small",
-            worker_vswitch_ids=[default_switch.id],
+            vswitch_ids=[default_switch.id],
             new_nat_gateway=False,
             pod_cidr=std.cidrsubnet(input="10.0.0.0/8",
                 newbits=8,
@@ -410,8 +414,10 @@ class KubernetesAddon(pulumi.CustomResource):
             version="v1.6.0.0-aliyun",
             config=json.dumps({}))
         ```
+
         **Installing of addon**
         When a cluster is created, some system addons and those specified at the time of cluster creation will be installed, so when an addon resource is applied:
+
         * If the addon already exists in the cluster and its version is the same as the specified version, it will be skipped and will not be reinstalled.
         * If the addon already exists in the cluster and its version is different from the specified version, the addon will be upgraded.
         * If the addon does not exist in the cluster, it will be installed.
@@ -425,6 +431,8 @@ class KubernetesAddon(pulumi.CustomResource):
         ```sh
         $ pulumi import alicloud:cs/kubernetesAddon:KubernetesAddon my_addon <cluster_id>:<addon_name>
         ```
+
+        Terraform v1.12 and later also supports importing an addon with its `cluster_id` and `name` identity attributes:
 
 
         :param str resource_name: The name of the resource.
@@ -491,13 +499,13 @@ class KubernetesAddon(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.bool] can_upgrade: (Deprecated since v1.273.0) Is the addon ready for upgrade.
+        :param pulumi.Input[_builtins.bool] can_upgrade: (Deprecated since v1.273.0, Bool) Is the addon ready for upgrade.
         :param pulumi.Input[_builtins.bool] cleanup_cloud_resources: Whether to clean up cloud resources when deleting. Currently only works for addon `ack-virtual-node` and you must specify it when uninstall addon `ack-virtual-node`. Valid values: `true`: clean up, `false`: do not clean up.
         :param pulumi.Input[_builtins.str] cluster_id: The id of kubernetes cluster.
         :param pulumi.Input[_builtins.str] config: The customized configuration of addon. Your customized configuration will be merged to existed configuration stored in server. If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. You can checkout the customized configuration of the addon through datasource `cs_get_kubernetes_addon_metadata`, the returned format is the standard json schema. If return empty, it means that the addon does not support custom configuration yet. You can also checkout the current custom configuration through the data source `cs_get_kubernetes_addons`.
         :param pulumi.Input[_builtins.str] name: The name of addon.
-        :param pulumi.Input[_builtins.str] next_version: (Deprecated since v1.273.0) The version which addon can be upgraded to.
-        :param pulumi.Input[_builtins.bool] required: Is it a mandatory addon to be installed.
+        :param pulumi.Input[_builtins.str] next_version: (Deprecated since v1.273.0, String) The version which addon can be upgraded to.
+        :param pulumi.Input[_builtins.bool] required: (Bool) Is it a mandatory addon to be installed.
         :param pulumi.Input[_builtins.str] version: The current version of addon.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -541,7 +549,7 @@ class KubernetesAddon(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'can_upgrade' has been deprecated from provider version 1.273.0. Please compare 'next_version' and 'current_version' of DataSource 'alicloud_cs_kubernetes_addons' to replace it""")
     def can_upgrade(self) -> pulumi.Output[_builtins.bool]:
         """
-        (Deprecated since v1.273.0) Is the addon ready for upgrade.
+        (Deprecated since v1.273.0, Bool) Is the addon ready for upgrade.
         """
         return pulumi.get(self, "can_upgrade")
 
@@ -582,7 +590,7 @@ class KubernetesAddon(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'next_version' has been deprecated from provider version 1.273.0. Please use 'next_version' of DataSource 'alicloud_cs_kubernetes_addons' to replace it""")
     def next_version(self) -> pulumi.Output[_builtins.str]:
         """
-        (Deprecated since v1.273.0) The version which addon can be upgraded to.
+        (Deprecated since v1.273.0, String) The version which addon can be upgraded to.
         """
         return pulumi.get(self, "next_version")
 
@@ -590,7 +598,7 @@ class KubernetesAddon(pulumi.CustomResource):
     @pulumi.getter
     def required(self) -> pulumi.Output[_builtins.bool]:
         """
-        Is it a mandatory addon to be installed.
+        (Bool) Is it a mandatory addon to be installed.
         """
         return pulumi.get(self, "required")
 

@@ -95,7 +95,7 @@ export interface GetAccountsArgs {
      */
     outputFile?: string;
     /**
-     * The status of the resource. Valid Status: `Creating`,`Available`,`Deleting`.
+     * The status of the resource. Valid Status: `Creating`,`Available`,`Deleting`. Valid values: `Creating`, `Available`, `Deleting`.
      */
     status?: string;
 }
@@ -105,11 +105,11 @@ export interface GetAccountsArgs {
  */
 export interface GetAccountsResult {
     /**
-     * A list of Click House Accounts. Each element contains the following attributes:
+     * A list of Click House Accounts.
      */
     readonly accounts: outputs.clickhouse.GetAccountsAccount[];
     /**
-     * The DBCluster id.
+     * (String) The DBCluster id.
      */
     readonly dbClusterId: string;
     /**
@@ -119,12 +119,12 @@ export interface GetAccountsResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of Account names.
+     * (List) A list of Account names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     readonly status?: string;
 }
@@ -217,7 +217,7 @@ export interface GetAccountsOutputArgs {
      */
     outputFile?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource. Valid Status: `Creating`,`Available`,`Deleting`.
+     * The status of the resource. Valid Status: `Creating`,`Available`,`Deleting`. Valid values: `Creating`, `Available`, `Deleting`.
      */
     status?: pulumi.Input<string | undefined>;
 }

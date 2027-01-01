@@ -81,14 +81,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:message/serviceQueue:ServiceQueue")
 public class ServiceQueue extends com.pulumi.resources.CustomResource {
     /**
-     * (Available since v1.223.2) The time when the queue was created.
+     * (Int, Available since v1.223.2) The time when the queue was created.
      * 
      */
     @Export(name="createTime", refs={Integer.class}, tree="[0]")
     private Output<Integer> createTime;
 
     /**
-     * @return (Available since v1.223.2) The time when the queue was created.
+     * @return (Int, Available since v1.223.2) The time when the queue was created.
      * 
      */
     public Output<Integer> createTime() {
@@ -137,14 +137,14 @@ public class ServiceQueue extends com.pulumi.resources.CustomResource {
         return this.enableSse;
     }
     /**
-     * (Available since v1.291.0) Indicates whether server-side encryption is applied to the queue. The value remains `true` after server-side encryption is disabled because existing messages are still stored as encrypted.
+     * (Bool, Available since v1.291.0) Indicates whether server-side encryption is applied to the queue. The value remains `true` after server-side encryption is disabled because existing messages are still stored as encrypted.
      * 
      */
     @Export(name="encryptionEnabled", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> encryptionEnabled;
 
     /**
-     * @return (Available since v1.291.0) Indicates whether server-side encryption is applied to the queue. The value remains `true` after server-side encryption is disabled because existing messages are still stored as encrypted.
+     * @return (Bool, Available since v1.291.0) Indicates whether server-side encryption is applied to the queue. The value remains `true` after server-side encryption is disabled because existing messages are still stored as encrypted.
      * 
      */
     public Output<Boolean> encryptionEnabled() {
@@ -249,14 +249,14 @@ public class ServiceQueue extends com.pulumi.resources.CustomResource {
         return this.queueType;
     }
     /**
-     * The encryption algorithm that is used to encrypt the messages in the queue. Valid value: `AES-256-GCM`.
+     * The encryption algorithm that is used to encrypt the messages in the queue. Valid value: `AES-256-GCM`. Valid values: `AES-256-GCM`.
      * 
      */
     @Export(name="sseAlgorithm", refs={String.class}, tree="[0]")
     private Output<String> sseAlgorithm;
 
     /**
-     * @return The encryption algorithm that is used to encrypt the messages in the queue. Valid value: `AES-256-GCM`.
+     * @return The encryption algorithm that is used to encrypt the messages in the queue. Valid value: `AES-256-GCM`. Valid values: `AES-256-GCM`.
      * 
      */
     public Output<String> sseAlgorithm() {

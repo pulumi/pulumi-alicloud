@@ -72,11 +72,11 @@ export class ServiceLinkedRole extends pulumi.CustomResource {
     }
 
     /**
-     * The Alibaba Cloud Resource Name (ARN) of the role.
+     * (String) The Alibaba Cloud Resource Name (ARN) of the role.
      */
     declare public /*out*/ readonly arn: pulumi.Output<string>;
     /**
-     * The suffix of the role name. Only a few service linked roles support custom suffixes. The role name (including its suffix) must be 1 to 64 characters in length and can contain letters, digits, periods (.), and hyphens (-). For example, if the suffix is Example, the role name is ServiceLinkedRoleName_Example.
+     * The suffix of the role name. Only a few service linked roles support custom suffixes. The role name (including its suffix) must be 1 to 64 characters in length and can contain letters, digits, periods (.), and hyphens (-). For example, if the suffix is Example, the role name is `ServiceLinkedRoleName_Example`.
      */
     declare public readonly customSuffix: pulumi.Output<string | undefined>;
     /**
@@ -84,11 +84,11 @@ export class ServiceLinkedRole extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * The ID of the role.
+     * (String) The ID of the role.
      */
     declare public /*out*/ readonly roleId: pulumi.Output<string>;
     /**
-     * The name of the role.
+     * (String) The name of the role.
      */
     declare public /*out*/ readonly roleName: pulumi.Output<string>;
     /**
@@ -137,11 +137,11 @@ export class ServiceLinkedRole extends pulumi.CustomResource {
  */
 export interface ServiceLinkedRoleState {
     /**
-     * The Alibaba Cloud Resource Name (ARN) of the role.
+     * (String) The Alibaba Cloud Resource Name (ARN) of the role.
      */
     arn?: pulumi.Input<string | undefined>;
     /**
-     * The suffix of the role name. Only a few service linked roles support custom suffixes. The role name (including its suffix) must be 1 to 64 characters in length and can contain letters, digits, periods (.), and hyphens (-). For example, if the suffix is Example, the role name is ServiceLinkedRoleName_Example.
+     * The suffix of the role name. Only a few service linked roles support custom suffixes. The role name (including its suffix) must be 1 to 64 characters in length and can contain letters, digits, periods (.), and hyphens (-). For example, if the suffix is Example, the role name is `ServiceLinkedRoleName_Example`.
      */
     customSuffix?: pulumi.Input<string | undefined>;
     /**
@@ -149,11 +149,11 @@ export interface ServiceLinkedRoleState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the role.
+     * (String) The ID of the role.
      */
     roleId?: pulumi.Input<string | undefined>;
     /**
-     * The name of the role.
+     * (String) The name of the role.
      */
     roleName?: pulumi.Input<string | undefined>;
     /**
@@ -167,7 +167,7 @@ export interface ServiceLinkedRoleState {
  */
 export interface ServiceLinkedRoleArgs {
     /**
-     * The suffix of the role name. Only a few service linked roles support custom suffixes. The role name (including its suffix) must be 1 to 64 characters in length and can contain letters, digits, periods (.), and hyphens (-). For example, if the suffix is Example, the role name is ServiceLinkedRoleName_Example.
+     * The suffix of the role name. Only a few service linked roles support custom suffixes. The role name (including its suffix) must be 1 to 64 characters in length and can contain letters, digits, periods (.), and hyphens (-). For example, if the suffix is Example, the role name is `ServiceLinkedRoleName_Example`.
      */
     customSuffix?: pulumi.Input<string | undefined>;
     /**

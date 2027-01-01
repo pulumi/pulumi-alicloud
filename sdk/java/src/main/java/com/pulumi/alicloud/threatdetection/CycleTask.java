@@ -127,14 +127,14 @@ public class CycleTask extends com.pulumi.resources.CustomResource {
         return this.firstDateStr;
     }
     /**
-     * Interval period.
+     * The interval between consecutive scan cycles. The unit is determined by `periodUnit` (`day` or `hour`).
      * 
      */
     @Export(name="intervalPeriod", refs={Integer.class}, tree="[0]")
     private Output<Integer> intervalPeriod;
 
     /**
-     * @return Interval period.
+     * @return The interval between consecutive scan cycles. The unit is determined by `periodUnit` (`day` or `hour`).
      * 
      */
     public Output<Integer> intervalPeriod() {
@@ -212,9 +212,6 @@ public class CycleTask extends com.pulumi.resources.CustomResource {
     }
     /**
      * The task name.
-     * - **VIRUS_VUL_SCHEDULE_SCAN**: scans for viruses.
-     * - **IMAGE_SCAN**: Image scan.
-     * - **EMG_VUL_SCHEDULE_SCAN**: Emergency vulnerability scanning.
      * 
      */
     @Export(name="taskName", refs={String.class}, tree="[0]")
@@ -222,29 +219,26 @@ public class CycleTask extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The task name.
-     * - **VIRUS_VUL_SCHEDULE_SCAN**: scans for viruses.
-     * - **IMAGE_SCAN**: Image scan.
-     * - **EMG_VUL_SCHEDULE_SCAN**: Emergency vulnerability scanning.
      * 
      */
     public Output<String> taskName() {
         return this.taskName;
     }
     /**
-     * The task type.
-     * - **VIRUS_VUL_SCHEDULE_SCAN**: scans for viruses.
-     * - **IMAGE_SCAN**: Image scan.
-     * - **EMG_VUL_SCHEDULE_SCAN**: Emergency vulnerability scanning.
+     * The task type. Supported values:
+     * - `VIRUS_VUL_SCHEDULE_SCAN`: Scans for viruses.
+     * - `IMAGE_SCAN`: Image scan.
+     * - `EMG_VUL_SCHEDULE_SCAN`: Emergency vulnerability scanning.
      * 
      */
     @Export(name="taskType", refs={String.class}, tree="[0]")
     private Output<String> taskType;
 
     /**
-     * @return The task type.
-     * - **VIRUS_VUL_SCHEDULE_SCAN**: scans for viruses.
-     * - **IMAGE_SCAN**: Image scan.
-     * - **EMG_VUL_SCHEDULE_SCAN**: Emergency vulnerability scanning.
+     * @return The task type. Supported values:
+     * - `VIRUS_VUL_SCHEDULE_SCAN`: Scans for viruses.
+     * - `IMAGE_SCAN`: Image scan.
+     * - `EMG_VUL_SCHEDULE_SCAN`: Emergency vulnerability scanning.
      * 
      */
     public Output<String> taskType() {

@@ -103,11 +103,11 @@ type Instance struct {
 	ArbiterZoneId pulumi.StringPtrOutput `pulumi:"arbiterZoneId"`
 	// The deployment architecture. If you do not fill in this parameter, the default is 1.0. to create multiple availability instances, fill in 2.0. if you need to create multiple availability instances, this parameter is required. Valid values: `1.0` to `2.0`.
 	ArchVersion pulumi.StringOutput `pulumi:"archVersion"`
-	// Specifies whether to enable auto-renewal for the instance. Valid when the `paymentType` is `Subscription`. Default value: false. Valid values: true(enables auto-renewal), false(disables auto-renewal).
+	// Specifies whether to enable auto-renewal for the instance. Valid when the `paymentType` is `Subscription`. Default value: `false`. Valid values: `true`(enables auto-renewal), false(disables auto-renewal). The value is case-insensitive. Any other non-empty value is rejected when the renewal change is applied instead of being silently treated as `false`. Since v2.7.0, changes to this argument are applied in place.
 	AutoRenew pulumi.StringPtrOutput `pulumi:"autoRenew"`
-	// The subscription duration that is supported by auto-renewal. Unit: months. Valid values: `1` to `12`. This parameter is required only if the AutoRenew parameter is set to true.
+	// The subscription duration that is supported by auto-renewal. Unit: months. Values in the 1-12 range are accepted at plan time to keep legacy configurations working; when a renewal change is actually applied, only `1`, `2`, `3`, `6`, and `12` take effect, because these are the month counts the BSS renewal API accepts. This parameter is required only if the AutoRenew parameter is set to true. Since v2.7.0, changes to this argument are applied in place.
 	AutoRenewPeriod pulumi.StringPtrOutput `pulumi:"autoRenewPeriod"`
-	// The cold storage capacity of the instance. Unit: GB. Valid values: [800, 1000000].
+	// The cold storage capacity of the instance. Unit: GB. Valid values: `800`, `1000000`.
 	ColdStorage pulumi.IntOutput `pulumi:"coldStorage"`
 	// The multiple availability zone instances, CORE single node capacity. required if you want to create multiple availability zone instances. Valid values: `400` to `64000`.
 	CoreSingleStorage pulumi.IntPtrOutput `pulumi:"coreSingleStorage"`
@@ -117,21 +117,23 @@ type Instance struct {
 	CoreSpec pulumi.StringOutput `pulumi:"coreSpec"`
 	// The deletion protection of instance.
 	DeletionProection pulumi.BoolOutput `pulumi:"deletionProection"`
-	// The disk type of instance. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloudEssdPl0`, `capacityCloudStorage`, `localSsdPro`, `localHddPro`. **NOTE:** From version 1.207.0, `diskCategory` can be set to `cloudEssdPl0`.
+	// The disk type of instance. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloudEssdPl0`, `capacityCloudStorage`, `localSsdPro`, `localHddPro`.
+	//
+	// > **NOTE:** From version 1.207.0, `diskCategory` can be set to `cloudEssdPl0`.
 	DiskCategory pulumi.StringOutput `pulumi:"diskCategory"`
 	// The duration of paid. Valid when the `paymentType` is `Subscription`.  When `pricingCycle` set to `Month`, the valid value id `1` to `9`.  When `pricingCycle` set to `Year`, the valid value id `1` to `3`.
 	Duration pulumi.StringPtrOutput `pulumi:"duration"`
-	// (Available since v1.163.0) Whether to enable file engine.
+	// (Bool, Available since v1.163.0) Whether to enable file engine.
 	EnabledFileEngine pulumi.BoolOutput `pulumi:"enabledFileEngine"`
-	// (Available since v1.163.0) Whether to enable lts engine.
+	// (Bool, Available since v1.163.0) Whether to enable lts engine.
 	EnabledLtsEngine pulumi.BoolOutput `pulumi:"enabledLtsEngine"`
-	// (Available since v1.163.0) Whether to enable search engine.
+	// (Bool, Available since v1.163.0) Whether to enable search engine.
 	EnabledSearchEngine pulumi.BoolOutput `pulumi:"enabledSearchEngine"`
-	// (Available since v1.211.0) Whether to enable streaming engine.
+	// (Bool, Available since v1.211.0) Whether to enable streaming engine.
 	EnabledStreamEngine pulumi.BoolOutput `pulumi:"enabledStreamEngine"`
-	// (Available since v1.163.0) Whether to enable table engine.
+	// (Bool, Available since v1.163.0) Whether to enable table engine.
 	EnabledTableEngine pulumi.BoolOutput `pulumi:"enabledTableEngine"`
-	// (Available since v1.163.0) Whether to enable time serires engine.
+	// (Bool, Available since v1.163.0) Whether to enable time serires engine.
 	EnabledTimeSeriresEngine pulumi.BoolOutput `pulumi:"enabledTimeSeriresEngine"`
 	// The count of file engine.
 	FileEngineNodeCount pulumi.IntOutput `pulumi:"fileEngineNodeCount"`
@@ -139,7 +141,7 @@ type Instance struct {
 	FileEngineSpecification pulumi.StringOutput `pulumi:"fileEngineSpecification"`
 	// The name of the instance.
 	InstanceName pulumi.StringPtrOutput `pulumi:"instanceName"`
-	// The storage capacity of the instance. Unit: GB. Valid values: [80, 10485760], and the value must be divisible by 80.
+	// The storage capacity of the instance. Unit: GB. Valid values: `80`, `10485760`, and the value must be divisible by 80.
 	InstanceStorage pulumi.StringOutput `pulumi:"instanceStorage"`
 	// The ip white list of instance.
 	IpWhiteLists pulumi.StringArrayOutput `pulumi:"ipWhiteLists"`
@@ -171,13 +173,13 @@ type Instance struct {
 	SearchEngineNodeCount pulumi.IntOutput `pulumi:"searchEngineNodeCount"`
 	// The specification of search engine. Valid values: `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.g.xlarge`.
 	SearchEngineSpecification pulumi.StringOutput `pulumi:"searchEngineSpecification"`
-	// (Available since v1.196.0) The instance type.
+	// (String, Available since v1.196.0) The instance type.
 	ServiceType pulumi.StringOutput `pulumi:"serviceType"`
 	// The multiple availability zone instances, the virtual switch ID of the ready availability zone must be under the availability zone corresponding to the StandbyZoneId. required if you need to create multiple availability zone instances.
 	StandbyVswitchId pulumi.StringPtrOutput `pulumi:"standbyVswitchId"`
 	// The multiple availability zone instances with availability zone IDs for the prepared availability zones. required if you need to create multiple availability zone instances.
 	StandbyZoneId pulumi.StringPtrOutput `pulumi:"standbyZoneId"`
-	// The status of Instance.
+	// (String) The status of Instance.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The number of LindormStream nodes in the instance.
 	StreamEngineNodeCount pulumi.IntOutput `pulumi:"streamEngineNodeCount"`
@@ -191,9 +193,9 @@ type Instance struct {
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
 	// The count of time series engine.
 	TimeSeriesEngineNodeCount pulumi.IntOutput `pulumi:"timeSeriesEngineNodeCount"`
-	// The specification of time series engine. Valid values: `lindorm.g.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.r.8xlarge`.
+	// The specification of time series engine. Valid values: `lindorm.g.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.r.8xlarge`. This parameter conflicts with `timeSeriresEngineSpecification`.
 	TimeSeriesEngineSpecification pulumi.StringOutput `pulumi:"timeSeriesEngineSpecification"`
-	// Field `timeSeriresEngineSpecification` has been deprecated from provider version 1.182.0. New field `timeSeriesEngineSpecification` instead.
+	// Field `timeSeriresEngineSpecification` has been deprecated from provider version 1.182.0. New field `timeSeriesEngineSpecification` instead. This parameter conflicts with `timeSeriesEngineSpecification`.
 	//
 	// Deprecated: Field `timeSeriresEngineSpecification` has been deprecated from provider version 1.182.0. New field `timeSeriesEngineSpecification` instead.
 	TimeSeriresEngineSpecification pulumi.StringOutput `pulumi:"timeSeriresEngineSpecification"`
@@ -250,11 +252,11 @@ type instanceState struct {
 	ArbiterZoneId *string `pulumi:"arbiterZoneId"`
 	// The deployment architecture. If you do not fill in this parameter, the default is 1.0. to create multiple availability instances, fill in 2.0. if you need to create multiple availability instances, this parameter is required. Valid values: `1.0` to `2.0`.
 	ArchVersion *string `pulumi:"archVersion"`
-	// Specifies whether to enable auto-renewal for the instance. Valid when the `paymentType` is `Subscription`. Default value: false. Valid values: true(enables auto-renewal), false(disables auto-renewal).
+	// Specifies whether to enable auto-renewal for the instance. Valid when the `paymentType` is `Subscription`. Default value: `false`. Valid values: `true`(enables auto-renewal), false(disables auto-renewal). The value is case-insensitive. Any other non-empty value is rejected when the renewal change is applied instead of being silently treated as `false`. Since v2.7.0, changes to this argument are applied in place.
 	AutoRenew *string `pulumi:"autoRenew"`
-	// The subscription duration that is supported by auto-renewal. Unit: months. Valid values: `1` to `12`. This parameter is required only if the AutoRenew parameter is set to true.
+	// The subscription duration that is supported by auto-renewal. Unit: months. Values in the 1-12 range are accepted at plan time to keep legacy configurations working; when a renewal change is actually applied, only `1`, `2`, `3`, `6`, and `12` take effect, because these are the month counts the BSS renewal API accepts. This parameter is required only if the AutoRenew parameter is set to true. Since v2.7.0, changes to this argument are applied in place.
 	AutoRenewPeriod *string `pulumi:"autoRenewPeriod"`
-	// The cold storage capacity of the instance. Unit: GB. Valid values: [800, 1000000].
+	// The cold storage capacity of the instance. Unit: GB. Valid values: `800`, `1000000`.
 	ColdStorage *int `pulumi:"coldStorage"`
 	// The multiple availability zone instances, CORE single node capacity. required if you want to create multiple availability zone instances. Valid values: `400` to `64000`.
 	CoreSingleStorage *int `pulumi:"coreSingleStorage"`
@@ -264,21 +266,23 @@ type instanceState struct {
 	CoreSpec *string `pulumi:"coreSpec"`
 	// The deletion protection of instance.
 	DeletionProection *bool `pulumi:"deletionProection"`
-	// The disk type of instance. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloudEssdPl0`, `capacityCloudStorage`, `localSsdPro`, `localHddPro`. **NOTE:** From version 1.207.0, `diskCategory` can be set to `cloudEssdPl0`.
+	// The disk type of instance. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloudEssdPl0`, `capacityCloudStorage`, `localSsdPro`, `localHddPro`.
+	//
+	// > **NOTE:** From version 1.207.0, `diskCategory` can be set to `cloudEssdPl0`.
 	DiskCategory *string `pulumi:"diskCategory"`
 	// The duration of paid. Valid when the `paymentType` is `Subscription`.  When `pricingCycle` set to `Month`, the valid value id `1` to `9`.  When `pricingCycle` set to `Year`, the valid value id `1` to `3`.
 	Duration *string `pulumi:"duration"`
-	// (Available since v1.163.0) Whether to enable file engine.
+	// (Bool, Available since v1.163.0) Whether to enable file engine.
 	EnabledFileEngine *bool `pulumi:"enabledFileEngine"`
-	// (Available since v1.163.0) Whether to enable lts engine.
+	// (Bool, Available since v1.163.0) Whether to enable lts engine.
 	EnabledLtsEngine *bool `pulumi:"enabledLtsEngine"`
-	// (Available since v1.163.0) Whether to enable search engine.
+	// (Bool, Available since v1.163.0) Whether to enable search engine.
 	EnabledSearchEngine *bool `pulumi:"enabledSearchEngine"`
-	// (Available since v1.211.0) Whether to enable streaming engine.
+	// (Bool, Available since v1.211.0) Whether to enable streaming engine.
 	EnabledStreamEngine *bool `pulumi:"enabledStreamEngine"`
-	// (Available since v1.163.0) Whether to enable table engine.
+	// (Bool, Available since v1.163.0) Whether to enable table engine.
 	EnabledTableEngine *bool `pulumi:"enabledTableEngine"`
-	// (Available since v1.163.0) Whether to enable time serires engine.
+	// (Bool, Available since v1.163.0) Whether to enable time serires engine.
 	EnabledTimeSeriresEngine *bool `pulumi:"enabledTimeSeriresEngine"`
 	// The count of file engine.
 	FileEngineNodeCount *int `pulumi:"fileEngineNodeCount"`
@@ -286,7 +290,7 @@ type instanceState struct {
 	FileEngineSpecification *string `pulumi:"fileEngineSpecification"`
 	// The name of the instance.
 	InstanceName *string `pulumi:"instanceName"`
-	// The storage capacity of the instance. Unit: GB. Valid values: [80, 10485760], and the value must be divisible by 80.
+	// The storage capacity of the instance. Unit: GB. Valid values: `80`, `10485760`, and the value must be divisible by 80.
 	InstanceStorage *string `pulumi:"instanceStorage"`
 	// The ip white list of instance.
 	IpWhiteLists []string `pulumi:"ipWhiteLists"`
@@ -318,13 +322,13 @@ type instanceState struct {
 	SearchEngineNodeCount *int `pulumi:"searchEngineNodeCount"`
 	// The specification of search engine. Valid values: `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.g.xlarge`.
 	SearchEngineSpecification *string `pulumi:"searchEngineSpecification"`
-	// (Available since v1.196.0) The instance type.
+	// (String, Available since v1.196.0) The instance type.
 	ServiceType *string `pulumi:"serviceType"`
 	// The multiple availability zone instances, the virtual switch ID of the ready availability zone must be under the availability zone corresponding to the StandbyZoneId. required if you need to create multiple availability zone instances.
 	StandbyVswitchId *string `pulumi:"standbyVswitchId"`
 	// The multiple availability zone instances with availability zone IDs for the prepared availability zones. required if you need to create multiple availability zone instances.
 	StandbyZoneId *string `pulumi:"standbyZoneId"`
-	// The status of Instance.
+	// (String) The status of Instance.
 	Status *string `pulumi:"status"`
 	// The number of LindormStream nodes in the instance.
 	StreamEngineNodeCount *int `pulumi:"streamEngineNodeCount"`
@@ -338,9 +342,9 @@ type instanceState struct {
 	Tags map[string]string `pulumi:"tags"`
 	// The count of time series engine.
 	TimeSeriesEngineNodeCount *int `pulumi:"timeSeriesEngineNodeCount"`
-	// The specification of time series engine. Valid values: `lindorm.g.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.r.8xlarge`.
+	// The specification of time series engine. Valid values: `lindorm.g.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.r.8xlarge`. This parameter conflicts with `timeSeriresEngineSpecification`.
 	TimeSeriesEngineSpecification *string `pulumi:"timeSeriesEngineSpecification"`
-	// Field `timeSeriresEngineSpecification` has been deprecated from provider version 1.182.0. New field `timeSeriesEngineSpecification` instead.
+	// Field `timeSeriresEngineSpecification` has been deprecated from provider version 1.182.0. New field `timeSeriesEngineSpecification` instead. This parameter conflicts with `timeSeriesEngineSpecification`.
 	//
 	// Deprecated: Field `timeSeriresEngineSpecification` has been deprecated from provider version 1.182.0. New field `timeSeriesEngineSpecification` instead.
 	TimeSeriresEngineSpecification *string `pulumi:"timeSeriresEngineSpecification"`
@@ -359,11 +363,11 @@ type InstanceState struct {
 	ArbiterZoneId pulumi.StringPtrInput
 	// The deployment architecture. If you do not fill in this parameter, the default is 1.0. to create multiple availability instances, fill in 2.0. if you need to create multiple availability instances, this parameter is required. Valid values: `1.0` to `2.0`.
 	ArchVersion pulumi.StringPtrInput
-	// Specifies whether to enable auto-renewal for the instance. Valid when the `paymentType` is `Subscription`. Default value: false. Valid values: true(enables auto-renewal), false(disables auto-renewal).
+	// Specifies whether to enable auto-renewal for the instance. Valid when the `paymentType` is `Subscription`. Default value: `false`. Valid values: `true`(enables auto-renewal), false(disables auto-renewal). The value is case-insensitive. Any other non-empty value is rejected when the renewal change is applied instead of being silently treated as `false`. Since v2.7.0, changes to this argument are applied in place.
 	AutoRenew pulumi.StringPtrInput
-	// The subscription duration that is supported by auto-renewal. Unit: months. Valid values: `1` to `12`. This parameter is required only if the AutoRenew parameter is set to true.
+	// The subscription duration that is supported by auto-renewal. Unit: months. Values in the 1-12 range are accepted at plan time to keep legacy configurations working; when a renewal change is actually applied, only `1`, `2`, `3`, `6`, and `12` take effect, because these are the month counts the BSS renewal API accepts. This parameter is required only if the AutoRenew parameter is set to true. Since v2.7.0, changes to this argument are applied in place.
 	AutoRenewPeriod pulumi.StringPtrInput
-	// The cold storage capacity of the instance. Unit: GB. Valid values: [800, 1000000].
+	// The cold storage capacity of the instance. Unit: GB. Valid values: `800`, `1000000`.
 	ColdStorage pulumi.IntPtrInput
 	// The multiple availability zone instances, CORE single node capacity. required if you want to create multiple availability zone instances. Valid values: `400` to `64000`.
 	CoreSingleStorage pulumi.IntPtrInput
@@ -373,21 +377,23 @@ type InstanceState struct {
 	CoreSpec pulumi.StringPtrInput
 	// The deletion protection of instance.
 	DeletionProection pulumi.BoolPtrInput
-	// The disk type of instance. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloudEssdPl0`, `capacityCloudStorage`, `localSsdPro`, `localHddPro`. **NOTE:** From version 1.207.0, `diskCategory` can be set to `cloudEssdPl0`.
+	// The disk type of instance. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloudEssdPl0`, `capacityCloudStorage`, `localSsdPro`, `localHddPro`.
+	//
+	// > **NOTE:** From version 1.207.0, `diskCategory` can be set to `cloudEssdPl0`.
 	DiskCategory pulumi.StringPtrInput
 	// The duration of paid. Valid when the `paymentType` is `Subscription`.  When `pricingCycle` set to `Month`, the valid value id `1` to `9`.  When `pricingCycle` set to `Year`, the valid value id `1` to `3`.
 	Duration pulumi.StringPtrInput
-	// (Available since v1.163.0) Whether to enable file engine.
+	// (Bool, Available since v1.163.0) Whether to enable file engine.
 	EnabledFileEngine pulumi.BoolPtrInput
-	// (Available since v1.163.0) Whether to enable lts engine.
+	// (Bool, Available since v1.163.0) Whether to enable lts engine.
 	EnabledLtsEngine pulumi.BoolPtrInput
-	// (Available since v1.163.0) Whether to enable search engine.
+	// (Bool, Available since v1.163.0) Whether to enable search engine.
 	EnabledSearchEngine pulumi.BoolPtrInput
-	// (Available since v1.211.0) Whether to enable streaming engine.
+	// (Bool, Available since v1.211.0) Whether to enable streaming engine.
 	EnabledStreamEngine pulumi.BoolPtrInput
-	// (Available since v1.163.0) Whether to enable table engine.
+	// (Bool, Available since v1.163.0) Whether to enable table engine.
 	EnabledTableEngine pulumi.BoolPtrInput
-	// (Available since v1.163.0) Whether to enable time serires engine.
+	// (Bool, Available since v1.163.0) Whether to enable time serires engine.
 	EnabledTimeSeriresEngine pulumi.BoolPtrInput
 	// The count of file engine.
 	FileEngineNodeCount pulumi.IntPtrInput
@@ -395,7 +401,7 @@ type InstanceState struct {
 	FileEngineSpecification pulumi.StringPtrInput
 	// The name of the instance.
 	InstanceName pulumi.StringPtrInput
-	// The storage capacity of the instance. Unit: GB. Valid values: [80, 10485760], and the value must be divisible by 80.
+	// The storage capacity of the instance. Unit: GB. Valid values: `80`, `10485760`, and the value must be divisible by 80.
 	InstanceStorage pulumi.StringPtrInput
 	// The ip white list of instance.
 	IpWhiteLists pulumi.StringArrayInput
@@ -427,13 +433,13 @@ type InstanceState struct {
 	SearchEngineNodeCount pulumi.IntPtrInput
 	// The specification of search engine. Valid values: `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.g.xlarge`.
 	SearchEngineSpecification pulumi.StringPtrInput
-	// (Available since v1.196.0) The instance type.
+	// (String, Available since v1.196.0) The instance type.
 	ServiceType pulumi.StringPtrInput
 	// The multiple availability zone instances, the virtual switch ID of the ready availability zone must be under the availability zone corresponding to the StandbyZoneId. required if you need to create multiple availability zone instances.
 	StandbyVswitchId pulumi.StringPtrInput
 	// The multiple availability zone instances with availability zone IDs for the prepared availability zones. required if you need to create multiple availability zone instances.
 	StandbyZoneId pulumi.StringPtrInput
-	// The status of Instance.
+	// (String) The status of Instance.
 	Status pulumi.StringPtrInput
 	// The number of LindormStream nodes in the instance.
 	StreamEngineNodeCount pulumi.IntPtrInput
@@ -447,9 +453,9 @@ type InstanceState struct {
 	Tags pulumi.StringMapInput
 	// The count of time series engine.
 	TimeSeriesEngineNodeCount pulumi.IntPtrInput
-	// The specification of time series engine. Valid values: `lindorm.g.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.r.8xlarge`.
+	// The specification of time series engine. Valid values: `lindorm.g.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.r.8xlarge`. This parameter conflicts with `timeSeriresEngineSpecification`.
 	TimeSeriesEngineSpecification pulumi.StringPtrInput
-	// Field `timeSeriresEngineSpecification` has been deprecated from provider version 1.182.0. New field `timeSeriesEngineSpecification` instead.
+	// Field `timeSeriresEngineSpecification` has been deprecated from provider version 1.182.0. New field `timeSeriesEngineSpecification` instead. This parameter conflicts with `timeSeriesEngineSpecification`.
 	//
 	// Deprecated: Field `timeSeriresEngineSpecification` has been deprecated from provider version 1.182.0. New field `timeSeriesEngineSpecification` instead.
 	TimeSeriresEngineSpecification pulumi.StringPtrInput
@@ -478,11 +484,11 @@ type instanceArgs struct {
 	ArbiterZoneId *string `pulumi:"arbiterZoneId"`
 	// The deployment architecture. If you do not fill in this parameter, the default is 1.0. to create multiple availability instances, fill in 2.0. if you need to create multiple availability instances, this parameter is required. Valid values: `1.0` to `2.0`.
 	ArchVersion *string `pulumi:"archVersion"`
-	// Specifies whether to enable auto-renewal for the instance. Valid when the `paymentType` is `Subscription`. Default value: false. Valid values: true(enables auto-renewal), false(disables auto-renewal).
+	// Specifies whether to enable auto-renewal for the instance. Valid when the `paymentType` is `Subscription`. Default value: `false`. Valid values: `true`(enables auto-renewal), false(disables auto-renewal). The value is case-insensitive. Any other non-empty value is rejected when the renewal change is applied instead of being silently treated as `false`. Since v2.7.0, changes to this argument are applied in place.
 	AutoRenew *string `pulumi:"autoRenew"`
-	// The subscription duration that is supported by auto-renewal. Unit: months. Valid values: `1` to `12`. This parameter is required only if the AutoRenew parameter is set to true.
+	// The subscription duration that is supported by auto-renewal. Unit: months. Values in the 1-12 range are accepted at plan time to keep legacy configurations working; when a renewal change is actually applied, only `1`, `2`, `3`, `6`, and `12` take effect, because these are the month counts the BSS renewal API accepts. This parameter is required only if the AutoRenew parameter is set to true. Since v2.7.0, changes to this argument are applied in place.
 	AutoRenewPeriod *string `pulumi:"autoRenewPeriod"`
-	// The cold storage capacity of the instance. Unit: GB. Valid values: [800, 1000000].
+	// The cold storage capacity of the instance. Unit: GB. Valid values: `800`, `1000000`.
 	ColdStorage *int `pulumi:"coldStorage"`
 	// The multiple availability zone instances, CORE single node capacity. required if you want to create multiple availability zone instances. Valid values: `400` to `64000`.
 	CoreSingleStorage *int `pulumi:"coreSingleStorage"`
@@ -492,7 +498,9 @@ type instanceArgs struct {
 	CoreSpec *string `pulumi:"coreSpec"`
 	// The deletion protection of instance.
 	DeletionProection *bool `pulumi:"deletionProection"`
-	// The disk type of instance. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloudEssdPl0`, `capacityCloudStorage`, `localSsdPro`, `localHddPro`. **NOTE:** From version 1.207.0, `diskCategory` can be set to `cloudEssdPl0`.
+	// The disk type of instance. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloudEssdPl0`, `capacityCloudStorage`, `localSsdPro`, `localHddPro`.
+	//
+	// > **NOTE:** From version 1.207.0, `diskCategory` can be set to `cloudEssdPl0`.
 	DiskCategory string `pulumi:"diskCategory"`
 	// The duration of paid. Valid when the `paymentType` is `Subscription`.  When `pricingCycle` set to `Month`, the valid value id `1` to `9`.  When `pricingCycle` set to `Year`, the valid value id `1` to `3`.
 	Duration *string `pulumi:"duration"`
@@ -502,7 +510,7 @@ type instanceArgs struct {
 	FileEngineSpecification *string `pulumi:"fileEngineSpecification"`
 	// The name of the instance.
 	InstanceName *string `pulumi:"instanceName"`
-	// The storage capacity of the instance. Unit: GB. Valid values: [80, 10485760], and the value must be divisible by 80.
+	// The storage capacity of the instance. Unit: GB. Valid values: `80`, `10485760`, and the value must be divisible by 80.
 	InstanceStorage *string `pulumi:"instanceStorage"`
 	// The ip white list of instance.
 	IpWhiteLists []string `pulumi:"ipWhiteLists"`
@@ -550,9 +558,9 @@ type instanceArgs struct {
 	Tags map[string]string `pulumi:"tags"`
 	// The count of time series engine.
 	TimeSeriesEngineNodeCount *int `pulumi:"timeSeriesEngineNodeCount"`
-	// The specification of time series engine. Valid values: `lindorm.g.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.r.8xlarge`.
+	// The specification of time series engine. Valid values: `lindorm.g.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.r.8xlarge`. This parameter conflicts with `timeSeriresEngineSpecification`.
 	TimeSeriesEngineSpecification *string `pulumi:"timeSeriesEngineSpecification"`
-	// Field `timeSeriresEngineSpecification` has been deprecated from provider version 1.182.0. New field `timeSeriesEngineSpecification` instead.
+	// Field `timeSeriresEngineSpecification` has been deprecated from provider version 1.182.0. New field `timeSeriesEngineSpecification` instead. This parameter conflicts with `timeSeriesEngineSpecification`.
 	//
 	// Deprecated: Field `timeSeriresEngineSpecification` has been deprecated from provider version 1.182.0. New field `timeSeriesEngineSpecification` instead.
 	TimeSeriresEngineSpecification *string `pulumi:"timeSeriresEngineSpecification"`
@@ -572,11 +580,11 @@ type InstanceArgs struct {
 	ArbiterZoneId pulumi.StringPtrInput
 	// The deployment architecture. If you do not fill in this parameter, the default is 1.0. to create multiple availability instances, fill in 2.0. if you need to create multiple availability instances, this parameter is required. Valid values: `1.0` to `2.0`.
 	ArchVersion pulumi.StringPtrInput
-	// Specifies whether to enable auto-renewal for the instance. Valid when the `paymentType` is `Subscription`. Default value: false. Valid values: true(enables auto-renewal), false(disables auto-renewal).
+	// Specifies whether to enable auto-renewal for the instance. Valid when the `paymentType` is `Subscription`. Default value: `false`. Valid values: `true`(enables auto-renewal), false(disables auto-renewal). The value is case-insensitive. Any other non-empty value is rejected when the renewal change is applied instead of being silently treated as `false`. Since v2.7.0, changes to this argument are applied in place.
 	AutoRenew pulumi.StringPtrInput
-	// The subscription duration that is supported by auto-renewal. Unit: months. Valid values: `1` to `12`. This parameter is required only if the AutoRenew parameter is set to true.
+	// The subscription duration that is supported by auto-renewal. Unit: months. Values in the 1-12 range are accepted at plan time to keep legacy configurations working; when a renewal change is actually applied, only `1`, `2`, `3`, `6`, and `12` take effect, because these are the month counts the BSS renewal API accepts. This parameter is required only if the AutoRenew parameter is set to true. Since v2.7.0, changes to this argument are applied in place.
 	AutoRenewPeriod pulumi.StringPtrInput
-	// The cold storage capacity of the instance. Unit: GB. Valid values: [800, 1000000].
+	// The cold storage capacity of the instance. Unit: GB. Valid values: `800`, `1000000`.
 	ColdStorage pulumi.IntPtrInput
 	// The multiple availability zone instances, CORE single node capacity. required if you want to create multiple availability zone instances. Valid values: `400` to `64000`.
 	CoreSingleStorage pulumi.IntPtrInput
@@ -586,7 +594,9 @@ type InstanceArgs struct {
 	CoreSpec pulumi.StringPtrInput
 	// The deletion protection of instance.
 	DeletionProection pulumi.BoolPtrInput
-	// The disk type of instance. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloudEssdPl0`, `capacityCloudStorage`, `localSsdPro`, `localHddPro`. **NOTE:** From version 1.207.0, `diskCategory` can be set to `cloudEssdPl0`.
+	// The disk type of instance. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloudEssdPl0`, `capacityCloudStorage`, `localSsdPro`, `localHddPro`.
+	//
+	// > **NOTE:** From version 1.207.0, `diskCategory` can be set to `cloudEssdPl0`.
 	DiskCategory pulumi.StringInput
 	// The duration of paid. Valid when the `paymentType` is `Subscription`.  When `pricingCycle` set to `Month`, the valid value id `1` to `9`.  When `pricingCycle` set to `Year`, the valid value id `1` to `3`.
 	Duration pulumi.StringPtrInput
@@ -596,7 +606,7 @@ type InstanceArgs struct {
 	FileEngineSpecification pulumi.StringPtrInput
 	// The name of the instance.
 	InstanceName pulumi.StringPtrInput
-	// The storage capacity of the instance. Unit: GB. Valid values: [80, 10485760], and the value must be divisible by 80.
+	// The storage capacity of the instance. Unit: GB. Valid values: `80`, `10485760`, and the value must be divisible by 80.
 	InstanceStorage pulumi.StringPtrInput
 	// The ip white list of instance.
 	IpWhiteLists pulumi.StringArrayInput
@@ -644,9 +654,9 @@ type InstanceArgs struct {
 	Tags pulumi.StringMapInput
 	// The count of time series engine.
 	TimeSeriesEngineNodeCount pulumi.IntPtrInput
-	// The specification of time series engine. Valid values: `lindorm.g.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.r.8xlarge`.
+	// The specification of time series engine. Valid values: `lindorm.g.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.r.8xlarge`. This parameter conflicts with `timeSeriresEngineSpecification`.
 	TimeSeriesEngineSpecification pulumi.StringPtrInput
-	// Field `timeSeriresEngineSpecification` has been deprecated from provider version 1.182.0. New field `timeSeriesEngineSpecification` instead.
+	// Field `timeSeriresEngineSpecification` has been deprecated from provider version 1.182.0. New field `timeSeriesEngineSpecification` instead. This parameter conflicts with `timeSeriesEngineSpecification`.
 	//
 	// Deprecated: Field `timeSeriresEngineSpecification` has been deprecated from provider version 1.182.0. New field `timeSeriesEngineSpecification` instead.
 	TimeSeriresEngineSpecification pulumi.StringPtrInput
@@ -760,17 +770,17 @@ func (o InstanceOutput) ArchVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.ArchVersion }).(pulumi.StringOutput)
 }
 
-// Specifies whether to enable auto-renewal for the instance. Valid when the `paymentType` is `Subscription`. Default value: false. Valid values: true(enables auto-renewal), false(disables auto-renewal).
+// Specifies whether to enable auto-renewal for the instance. Valid when the `paymentType` is `Subscription`. Default value: `false`. Valid values: `true`(enables auto-renewal), false(disables auto-renewal). The value is case-insensitive. Any other non-empty value is rejected when the renewal change is applied instead of being silently treated as `false`. Since v2.7.0, changes to this argument are applied in place.
 func (o InstanceOutput) AutoRenew() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.AutoRenew }).(pulumi.StringPtrOutput)
 }
 
-// The subscription duration that is supported by auto-renewal. Unit: months. Valid values: `1` to `12`. This parameter is required only if the AutoRenew parameter is set to true.
+// The subscription duration that is supported by auto-renewal. Unit: months. Values in the 1-12 range are accepted at plan time to keep legacy configurations working; when a renewal change is actually applied, only `1`, `2`, `3`, `6`, and `12` take effect, because these are the month counts the BSS renewal API accepts. This parameter is required only if the AutoRenew parameter is set to true. Since v2.7.0, changes to this argument are applied in place.
 func (o InstanceOutput) AutoRenewPeriod() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.AutoRenewPeriod }).(pulumi.StringPtrOutput)
 }
 
-// The cold storage capacity of the instance. Unit: GB. Valid values: [800, 1000000].
+// The cold storage capacity of the instance. Unit: GB. Valid values: `800`, `1000000`.
 func (o InstanceOutput) ColdStorage() pulumi.IntOutput {
 	return o.ApplyT(func(v *Instance) pulumi.IntOutput { return v.ColdStorage }).(pulumi.IntOutput)
 }
@@ -792,7 +802,9 @@ func (o InstanceOutput) DeletionProection() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Instance) pulumi.BoolOutput { return v.DeletionProection }).(pulumi.BoolOutput)
 }
 
-// The disk type of instance. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloudEssdPl0`, `capacityCloudStorage`, `localSsdPro`, `localHddPro`. **NOTE:** From version 1.207.0, `diskCategory` can be set to `cloudEssdPl0`.
+// The disk type of instance. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloudEssdPl0`, `capacityCloudStorage`, `localSsdPro`, `localHddPro`.
+//
+// > **NOTE:** From version 1.207.0, `diskCategory` can be set to `cloudEssdPl0`.
 func (o InstanceOutput) DiskCategory() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.DiskCategory }).(pulumi.StringOutput)
 }
@@ -802,32 +814,32 @@ func (o InstanceOutput) Duration() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.Duration }).(pulumi.StringPtrOutput)
 }
 
-// (Available since v1.163.0) Whether to enable file engine.
+// (Bool, Available since v1.163.0) Whether to enable file engine.
 func (o InstanceOutput) EnabledFileEngine() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Instance) pulumi.BoolOutput { return v.EnabledFileEngine }).(pulumi.BoolOutput)
 }
 
-// (Available since v1.163.0) Whether to enable lts engine.
+// (Bool, Available since v1.163.0) Whether to enable lts engine.
 func (o InstanceOutput) EnabledLtsEngine() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Instance) pulumi.BoolOutput { return v.EnabledLtsEngine }).(pulumi.BoolOutput)
 }
 
-// (Available since v1.163.0) Whether to enable search engine.
+// (Bool, Available since v1.163.0) Whether to enable search engine.
 func (o InstanceOutput) EnabledSearchEngine() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Instance) pulumi.BoolOutput { return v.EnabledSearchEngine }).(pulumi.BoolOutput)
 }
 
-// (Available since v1.211.0) Whether to enable streaming engine.
+// (Bool, Available since v1.211.0) Whether to enable streaming engine.
 func (o InstanceOutput) EnabledStreamEngine() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Instance) pulumi.BoolOutput { return v.EnabledStreamEngine }).(pulumi.BoolOutput)
 }
 
-// (Available since v1.163.0) Whether to enable table engine.
+// (Bool, Available since v1.163.0) Whether to enable table engine.
 func (o InstanceOutput) EnabledTableEngine() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Instance) pulumi.BoolOutput { return v.EnabledTableEngine }).(pulumi.BoolOutput)
 }
 
-// (Available since v1.163.0) Whether to enable time serires engine.
+// (Bool, Available since v1.163.0) Whether to enable time serires engine.
 func (o InstanceOutput) EnabledTimeSeriresEngine() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Instance) pulumi.BoolOutput { return v.EnabledTimeSeriresEngine }).(pulumi.BoolOutput)
 }
@@ -847,7 +859,7 @@ func (o InstanceOutput) InstanceName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.InstanceName }).(pulumi.StringPtrOutput)
 }
 
-// The storage capacity of the instance. Unit: GB. Valid values: [80, 10485760], and the value must be divisible by 80.
+// The storage capacity of the instance. Unit: GB. Valid values: `80`, `10485760`, and the value must be divisible by 80.
 func (o InstanceOutput) InstanceStorage() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.InstanceStorage }).(pulumi.StringOutput)
 }
@@ -927,7 +939,7 @@ func (o InstanceOutput) SearchEngineSpecification() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.SearchEngineSpecification }).(pulumi.StringOutput)
 }
 
-// (Available since v1.196.0) The instance type.
+// (String, Available since v1.196.0) The instance type.
 func (o InstanceOutput) ServiceType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.ServiceType }).(pulumi.StringOutput)
 }
@@ -942,7 +954,7 @@ func (o InstanceOutput) StandbyZoneId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.StandbyZoneId }).(pulumi.StringPtrOutput)
 }
 
-// The status of Instance.
+// (String) The status of Instance.
 func (o InstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
@@ -977,12 +989,12 @@ func (o InstanceOutput) TimeSeriesEngineNodeCount() pulumi.IntOutput {
 	return o.ApplyT(func(v *Instance) pulumi.IntOutput { return v.TimeSeriesEngineNodeCount }).(pulumi.IntOutput)
 }
 
-// The specification of time series engine. Valid values: `lindorm.g.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.r.8xlarge`.
+// The specification of time series engine. Valid values: `lindorm.g.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.r.8xlarge`. This parameter conflicts with `timeSeriresEngineSpecification`.
 func (o InstanceOutput) TimeSeriesEngineSpecification() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.TimeSeriesEngineSpecification }).(pulumi.StringOutput)
 }
 
-// Field `timeSeriresEngineSpecification` has been deprecated from provider version 1.182.0. New field `timeSeriesEngineSpecification` instead.
+// Field `timeSeriresEngineSpecification` has been deprecated from provider version 1.182.0. New field `timeSeriesEngineSpecification` instead. This parameter conflicts with `timeSeriesEngineSpecification`.
 //
 // Deprecated: Field `timeSeriresEngineSpecification` has been deprecated from provider version 1.182.0. New field `timeSeriesEngineSpecification` instead.
 func (o InstanceOutput) TimeSeriresEngineSpecification() pulumi.StringOutput {

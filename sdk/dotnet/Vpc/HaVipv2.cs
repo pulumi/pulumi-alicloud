@@ -91,13 +91,13 @@ namespace Pulumi.AliCloud.Vpc
     public partial class HaVipv2 : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// EIP bound to HaVip
+        /// (List) EIP bound to HaVip
         /// </summary>
         [Output("associatedEipAddresses")]
         public Output<ImmutableArray<string>> AssociatedEipAddresses { get; private set; } = null!;
 
         /// <summary>
-        /// The type of the instance that is bound to the HaVip. Value:
+        /// (Computed, String) The type of the instance that is bound to the HaVip. Value:
         /// - `EcsInstance`: ECS instance.
         /// - `NetworkInterface`: ENI instance.
         /// </summary>
@@ -105,13 +105,13 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> AssociatedInstanceType { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the ECS instance to be associated with the HAVIP.
+        /// (Computed, List) The ID of the ECS instance to be associated with the HAVIP.
         /// </summary>
         [Output("associatedInstances")]
         public Output<ImmutableArray<string>> AssociatedInstances { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -123,7 +123,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the HaVip instance.
+        /// (String) The ID of the HaVip instance.
         /// </summary>
         [Output("haVipId")]
         public Output<string> HaVipId { get; private set; } = null!;
@@ -135,7 +135,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> HaVipName { get; private set; } = null!;
 
         /// <summary>
-        /// . Field 'havip_name' has been deprecated from provider version 1.259.0. New field 'ha_vip_name' instead.
+        /// . Field `HavipName` has been deprecated from provider version 1.259.0. New field `HaVipName` instead.
         /// </summary>
         [Output("havipName")]
         [Obsolete(@"Field 'havip_name' has been deprecated from provider version 1.205.0. New field 'ha_vip_name' instead.")]
@@ -148,7 +148,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> IpAddress { get; private set; } = null!;
 
         /// <summary>
-        /// The primary instance ID bound to HaVip
+        /// (Computed, String) The primary instance ID bound to HaVip
         /// </summary>
         [Output("masterInstanceId")]
         public Output<string> MasterInstanceId { get; private set; } = null!;
@@ -160,7 +160,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of this resource instance.
+        /// (String) The status of this resource instance.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -172,7 +172,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// The VPC ID to which the HaVip instance belongs
+        /// (String) The VPC ID to which the HaVip instance belongs
         /// </summary>
         [Output("vpcId")]
         public Output<string> VpcId { get; private set; } = null!;
@@ -244,7 +244,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? HaVipName { get; set; }
 
         /// <summary>
-        /// . Field 'havip_name' has been deprecated from provider version 1.259.0. New field 'ha_vip_name' instead.
+        /// . Field `HavipName` has been deprecated from provider version 1.259.0. New field `HaVipName` instead.
         /// </summary>
         [Input("havipName")]
         [Obsolete(@"Field 'havip_name' has been deprecated from provider version 1.205.0. New field 'ha_vip_name' instead.")]
@@ -294,7 +294,7 @@ namespace Pulumi.AliCloud.Vpc
         private InputList<string>? _associatedEipAddresses;
 
         /// <summary>
-        /// EIP bound to HaVip
+        /// (List) EIP bound to HaVip
         /// </summary>
         public InputList<string> AssociatedEipAddresses
         {
@@ -303,7 +303,7 @@ namespace Pulumi.AliCloud.Vpc
         }
 
         /// <summary>
-        /// The type of the instance that is bound to the HaVip. Value:
+        /// (Computed, String) The type of the instance that is bound to the HaVip. Value:
         /// - `EcsInstance`: ECS instance.
         /// - `NetworkInterface`: ENI instance.
         /// </summary>
@@ -314,7 +314,7 @@ namespace Pulumi.AliCloud.Vpc
         private InputList<string>? _associatedInstances;
 
         /// <summary>
-        /// The ID of the ECS instance to be associated with the HAVIP.
+        /// (Computed, List) The ID of the ECS instance to be associated with the HAVIP.
         /// </summary>
         public InputList<string> AssociatedInstances
         {
@@ -323,7 +323,7 @@ namespace Pulumi.AliCloud.Vpc
         }
 
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -335,7 +335,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The ID of the HaVip instance.
+        /// (String) The ID of the HaVip instance.
         /// </summary>
         [Input("haVipId")]
         public Input<string>? HaVipId { get; set; }
@@ -347,7 +347,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? HaVipName { get; set; }
 
         /// <summary>
-        /// . Field 'havip_name' has been deprecated from provider version 1.259.0. New field 'ha_vip_name' instead.
+        /// . Field `HavipName` has been deprecated from provider version 1.259.0. New field `HaVipName` instead.
         /// </summary>
         [Input("havipName")]
         [Obsolete(@"Field 'havip_name' has been deprecated from provider version 1.205.0. New field 'ha_vip_name' instead.")]
@@ -360,7 +360,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? IpAddress { get; set; }
 
         /// <summary>
-        /// The primary instance ID bound to HaVip
+        /// (Computed, String) The primary instance ID bound to HaVip
         /// </summary>
         [Input("masterInstanceId")]
         public Input<string>? MasterInstanceId { get; set; }
@@ -372,7 +372,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The status of this resource instance.
+        /// (String) The status of this resource instance.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -390,7 +390,7 @@ namespace Pulumi.AliCloud.Vpc
         }
 
         /// <summary>
-        /// The VPC ID to which the HaVip instance belongs
+        /// (String) The VPC ID to which the HaVip instance belongs
         /// </summary>
         [Input("vpcId")]
         public Input<string>? VpcId { get; set; }

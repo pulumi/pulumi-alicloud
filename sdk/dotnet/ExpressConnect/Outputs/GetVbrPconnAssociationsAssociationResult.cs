@@ -14,47 +14,47 @@ namespace Pulumi.AliCloud.ExpressConnect.Outputs
     public sealed class GetVbrPconnAssociationsAssociationResult
     {
         /// <summary>
-        /// The circuit code provided by the operator for the physical connection.
+        /// (String) The circuit code provided by the operator for the physical connection.
         /// </summary>
         public readonly string CircuitCode;
         /// <summary>
-        /// Whether IPv6 is enabled.
+        /// (Bool) Whether IPv6 is enabled.
         /// </summary>
         public readonly bool EnableIpv6;
         /// <summary>
-        /// The ID of the Vbr Pconn Association.
+        /// (String) The ID of the Vbr Pconn Association.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The Alibaba cloud IP address of the VBR instance.
+        /// (String) The Alibaba cloud IP address of the VBR instance.
         /// </summary>
         public readonly string LocalGatewayIp;
         /// <summary>
-        /// The IPv6 address on the Alibaba Cloud side of the VBR instance.
+        /// (String) The IPv6 address on the Alibaba Cloud side of the VBR instance.
         /// </summary>
         public readonly string LocalIpv6GatewayIp;
         /// <summary>
-        /// The client IP address of the VBR instance.
+        /// (String) The client IP address of the VBR instance.
         /// </summary>
         public readonly string PeerGatewayIp;
         /// <summary>
-        /// The IPv6 address of the client side of the VBR instance.
+        /// (String) The IPv6 address of the client side of the VBR instance.
         /// </summary>
         public readonly string PeerIpv6GatewayIp;
         /// <summary>
-        /// The subnet mask of the Alibaba Cloud side and the client side of the VBR instance.Two IPv6 addresses must be in the same subnet.
+        /// (String) The subnet mask of the Alibaba Cloud side and the client side of the VBR instance.Two IPv6 addresses must be in the same subnet.
         /// </summary>
         public readonly string PeeringIpv6SubnetMask;
         /// <summary>
-        /// The subnet mask of the Alibaba Cloud side and the client side of the VBR instance.The two IP addresses must be in the same subnet.
+        /// (String) The subnet mask of the Alibaba Cloud side and the client side of the VBR instance.The two IP addresses must be in the same subnet.
         /// </summary>
         public readonly string PeeringSubnetMask;
         /// <summary>
-        /// The ID of the leased line instance.
+        /// (String) The ID of the leased line instance.
         /// </summary>
         public readonly string PhysicalConnectionId;
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         public readonly string Status;
         /// <summary>
@@ -62,7 +62,7 @@ namespace Pulumi.AliCloud.ExpressConnect.Outputs
         /// </summary>
         public readonly string VbrId;
         /// <summary>
-        /// VLAN ID of the VBR.
+        /// (Int) VLAN ID of the VBR.
         /// </summary>
         public readonly int VlanId;
 

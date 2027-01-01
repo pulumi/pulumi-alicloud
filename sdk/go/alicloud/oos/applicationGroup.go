@@ -100,18 +100,19 @@ import (
 type ApplicationGroup struct {
 	pulumi.CustomResourceState
 
-	// The name of the Application group.
+	// The name of the application group.
 	ApplicationGroupName pulumi.StringOutput `pulumi:"applicationGroupName"`
-	// The name of the Application.
+	// The name of the application.
 	ApplicationName pulumi.StringOutput `pulumi:"applicationName"`
-	// The region ID of the deployment.
+	// The ID of the CloudMonitor application group. Use the `id` of an `cms.MonitorGroup` resource or an existing CloudMonitor group ID. Changing this argument to a different non-empty value forces resource replacement. After a non-empty value is set, removing this argument or setting it to `""` retains the current CloudMonitor binding and does not replace the resource.
+	CmsGroupId pulumi.StringOutput `pulumi:"cmsGroupId"`
+	// The ID of the region in which the related resources reside.
 	DeployRegionId pulumi.StringOutput `pulumi:"deployRegionId"`
-	// Application group description information.
+	// The description of the application group.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// The tag key must be passed in at the same time as the tag value (import_tag_value) or none, not just one. If both `importTagKey` and `importTagValue` are left empty, the default is app-{ApplicationName} (application name).
+	// The key of the tag. You must set both `importTagKey` and `importTagValue`, or leave both of them empty. If you do not set `importTagKey` and `importTagValue`, the default key is `app-{ApplicationName}`.
 	ImportTagKey pulumi.StringOutput `pulumi:"importTagKey"`
-	// The tag value must be passed in at the same time as the tag key (import_tag_key) or none, not just one. If both `importTagKey` and `importTagValue` are left empty, the default is application group name.
-	// .
+	// The value of the tag. You must set both `importTagKey` and `importTagValue`, or leave both of them empty. If you do not set `importTagKey` and `importTagValue`, the application group name is used for this parameter by default.
 	ImportTagValue pulumi.StringOutput `pulumi:"importTagValue"`
 }
 
@@ -154,34 +155,36 @@ func GetApplicationGroup(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering ApplicationGroup resources.
 type applicationGroupState struct {
-	// The name of the Application group.
+	// The name of the application group.
 	ApplicationGroupName *string `pulumi:"applicationGroupName"`
-	// The name of the Application.
+	// The name of the application.
 	ApplicationName *string `pulumi:"applicationName"`
-	// The region ID of the deployment.
+	// The ID of the CloudMonitor application group. Use the `id` of an `cms.MonitorGroup` resource or an existing CloudMonitor group ID. Changing this argument to a different non-empty value forces resource replacement. After a non-empty value is set, removing this argument or setting it to `""` retains the current CloudMonitor binding and does not replace the resource.
+	CmsGroupId *string `pulumi:"cmsGroupId"`
+	// The ID of the region in which the related resources reside.
 	DeployRegionId *string `pulumi:"deployRegionId"`
-	// Application group description information.
+	// The description of the application group.
 	Description *string `pulumi:"description"`
-	// The tag key must be passed in at the same time as the tag value (import_tag_value) or none, not just one. If both `importTagKey` and `importTagValue` are left empty, the default is app-{ApplicationName} (application name).
+	// The key of the tag. You must set both `importTagKey` and `importTagValue`, or leave both of them empty. If you do not set `importTagKey` and `importTagValue`, the default key is `app-{ApplicationName}`.
 	ImportTagKey *string `pulumi:"importTagKey"`
-	// The tag value must be passed in at the same time as the tag key (import_tag_key) or none, not just one. If both `importTagKey` and `importTagValue` are left empty, the default is application group name.
-	// .
+	// The value of the tag. You must set both `importTagKey` and `importTagValue`, or leave both of them empty. If you do not set `importTagKey` and `importTagValue`, the application group name is used for this parameter by default.
 	ImportTagValue *string `pulumi:"importTagValue"`
 }
 
 type ApplicationGroupState struct {
-	// The name of the Application group.
+	// The name of the application group.
 	ApplicationGroupName pulumi.StringPtrInput
-	// The name of the Application.
+	// The name of the application.
 	ApplicationName pulumi.StringPtrInput
-	// The region ID of the deployment.
+	// The ID of the CloudMonitor application group. Use the `id` of an `cms.MonitorGroup` resource or an existing CloudMonitor group ID. Changing this argument to a different non-empty value forces resource replacement. After a non-empty value is set, removing this argument or setting it to `""` retains the current CloudMonitor binding and does not replace the resource.
+	CmsGroupId pulumi.StringPtrInput
+	// The ID of the region in which the related resources reside.
 	DeployRegionId pulumi.StringPtrInput
-	// Application group description information.
+	// The description of the application group.
 	Description pulumi.StringPtrInput
-	// The tag key must be passed in at the same time as the tag value (import_tag_value) or none, not just one. If both `importTagKey` and `importTagValue` are left empty, the default is app-{ApplicationName} (application name).
+	// The key of the tag. You must set both `importTagKey` and `importTagValue`, or leave both of them empty. If you do not set `importTagKey` and `importTagValue`, the default key is `app-{ApplicationName}`.
 	ImportTagKey pulumi.StringPtrInput
-	// The tag value must be passed in at the same time as the tag key (import_tag_key) or none, not just one. If both `importTagKey` and `importTagValue` are left empty, the default is application group name.
-	// .
+	// The value of the tag. You must set both `importTagKey` and `importTagValue`, or leave both of them empty. If you do not set `importTagKey` and `importTagValue`, the application group name is used for this parameter by default.
 	ImportTagValue pulumi.StringPtrInput
 }
 
@@ -196,35 +199,37 @@ func ApplicationGroupExists(ctx *pulumi.Context,
 }
 
 type applicationGroupArgs struct {
-	// The name of the Application group.
+	// The name of the application group.
 	ApplicationGroupName string `pulumi:"applicationGroupName"`
-	// The name of the Application.
+	// The name of the application.
 	ApplicationName string `pulumi:"applicationName"`
-	// The region ID of the deployment.
+	// The ID of the CloudMonitor application group. Use the `id` of an `cms.MonitorGroup` resource or an existing CloudMonitor group ID. Changing this argument to a different non-empty value forces resource replacement. After a non-empty value is set, removing this argument or setting it to `""` retains the current CloudMonitor binding and does not replace the resource.
+	CmsGroupId *string `pulumi:"cmsGroupId"`
+	// The ID of the region in which the related resources reside.
 	DeployRegionId string `pulumi:"deployRegionId"`
-	// Application group description information.
+	// The description of the application group.
 	Description *string `pulumi:"description"`
-	// The tag key must be passed in at the same time as the tag value (import_tag_value) or none, not just one. If both `importTagKey` and `importTagValue` are left empty, the default is app-{ApplicationName} (application name).
+	// The key of the tag. You must set both `importTagKey` and `importTagValue`, or leave both of them empty. If you do not set `importTagKey` and `importTagValue`, the default key is `app-{ApplicationName}`.
 	ImportTagKey *string `pulumi:"importTagKey"`
-	// The tag value must be passed in at the same time as the tag key (import_tag_key) or none, not just one. If both `importTagKey` and `importTagValue` are left empty, the default is application group name.
-	// .
+	// The value of the tag. You must set both `importTagKey` and `importTagValue`, or leave both of them empty. If you do not set `importTagKey` and `importTagValue`, the application group name is used for this parameter by default.
 	ImportTagValue *string `pulumi:"importTagValue"`
 }
 
 // The set of arguments for constructing a ApplicationGroup resource.
 type ApplicationGroupArgs struct {
-	// The name of the Application group.
+	// The name of the application group.
 	ApplicationGroupName pulumi.StringInput
-	// The name of the Application.
+	// The name of the application.
 	ApplicationName pulumi.StringInput
-	// The region ID of the deployment.
+	// The ID of the CloudMonitor application group. Use the `id` of an `cms.MonitorGroup` resource or an existing CloudMonitor group ID. Changing this argument to a different non-empty value forces resource replacement. After a non-empty value is set, removing this argument or setting it to `""` retains the current CloudMonitor binding and does not replace the resource.
+	CmsGroupId pulumi.StringPtrInput
+	// The ID of the region in which the related resources reside.
 	DeployRegionId pulumi.StringInput
-	// Application group description information.
+	// The description of the application group.
 	Description pulumi.StringPtrInput
-	// The tag key must be passed in at the same time as the tag value (import_tag_value) or none, not just one. If both `importTagKey` and `importTagValue` are left empty, the default is app-{ApplicationName} (application name).
+	// The key of the tag. You must set both `importTagKey` and `importTagValue`, or leave both of them empty. If you do not set `importTagKey` and `importTagValue`, the default key is `app-{ApplicationName}`.
 	ImportTagKey pulumi.StringPtrInput
-	// The tag value must be passed in at the same time as the tag key (import_tag_key) or none, not just one. If both `importTagKey` and `importTagValue` are left empty, the default is application group name.
-	// .
+	// The value of the tag. You must set both `importTagKey` and `importTagValue`, or leave both of them empty. If you do not set `importTagKey` and `importTagValue`, the application group name is used for this parameter by default.
 	ImportTagValue pulumi.StringPtrInput
 }
 
@@ -315,33 +320,37 @@ func (o ApplicationGroupOutput) ToApplicationGroupOutputWithContext(ctx context.
 	return o
 }
 
-// The name of the Application group.
+// The name of the application group.
 func (o ApplicationGroupOutput) ApplicationGroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v *ApplicationGroup) pulumi.StringOutput { return v.ApplicationGroupName }).(pulumi.StringOutput)
 }
 
-// The name of the Application.
+// The name of the application.
 func (o ApplicationGroupOutput) ApplicationName() pulumi.StringOutput {
 	return o.ApplyT(func(v *ApplicationGroup) pulumi.StringOutput { return v.ApplicationName }).(pulumi.StringOutput)
 }
 
-// The region ID of the deployment.
+// The ID of the CloudMonitor application group. Use the `id` of an `cms.MonitorGroup` resource or an existing CloudMonitor group ID. Changing this argument to a different non-empty value forces resource replacement. After a non-empty value is set, removing this argument or setting it to `""` retains the current CloudMonitor binding and does not replace the resource.
+func (o ApplicationGroupOutput) CmsGroupId() pulumi.StringOutput {
+	return o.ApplyT(func(v *ApplicationGroup) pulumi.StringOutput { return v.CmsGroupId }).(pulumi.StringOutput)
+}
+
+// The ID of the region in which the related resources reside.
 func (o ApplicationGroupOutput) DeployRegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ApplicationGroup) pulumi.StringOutput { return v.DeployRegionId }).(pulumi.StringOutput)
 }
 
-// Application group description information.
+// The description of the application group.
 func (o ApplicationGroupOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ApplicationGroup) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// The tag key must be passed in at the same time as the tag value (import_tag_value) or none, not just one. If both `importTagKey` and `importTagValue` are left empty, the default is app-{ApplicationName} (application name).
+// The key of the tag. You must set both `importTagKey` and `importTagValue`, or leave both of them empty. If you do not set `importTagKey` and `importTagValue`, the default key is `app-{ApplicationName}`.
 func (o ApplicationGroupOutput) ImportTagKey() pulumi.StringOutput {
 	return o.ApplyT(func(v *ApplicationGroup) pulumi.StringOutput { return v.ImportTagKey }).(pulumi.StringOutput)
 }
 
-// The tag value must be passed in at the same time as the tag key (import_tag_key) or none, not just one. If both `importTagKey` and `importTagValue` are left empty, the default is application group name.
-// .
+// The value of the tag. You must set both `importTagKey` and `importTagValue`, or leave both of them empty. If you do not set `importTagKey` and `importTagValue`, the application group name is used for this parameter by default.
 func (o ApplicationGroupOutput) ImportTagValue() pulumi.StringOutput {
 	return o.ApplyT(func(v *ApplicationGroup) pulumi.StringOutput { return v.ImportTagValue }).(pulumi.StringOutput)
 }

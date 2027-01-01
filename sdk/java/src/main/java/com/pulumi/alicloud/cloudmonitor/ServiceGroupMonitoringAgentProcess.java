@@ -145,14 +145,14 @@ public class ServiceGroupMonitoringAgentProcess extends com.pulumi.resources.Cus
         return this.groupId;
     }
     /**
-     * The ID of the Group Monitoring Agent Process.
+     * (String) The ID of the Group Monitoring Agent Process.
      * 
      */
     @Export(name="groupMonitoringAgentProcessId", refs={String.class}, tree="[0]")
     private Output<String> groupMonitoringAgentProcessId;
 
     /**
-     * @return The ID of the Group Monitoring Agent Process.
+     * @return (String) The ID of the Group Monitoring Agent Process.
      * 
      */
     public Output<String> groupMonitoringAgentProcessId() {

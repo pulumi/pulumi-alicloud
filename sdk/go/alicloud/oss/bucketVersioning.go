@@ -86,7 +86,7 @@ type BucketVersioning struct {
 
 	// The name of the bucket.
 	Bucket pulumi.StringOutput `pulumi:"bucket"`
-	// A bucket can be in one of the following versioning states: disabled, enabled, or suspended. By default, versioning is disabled for a bucket. Updating the value from Enabled or Suspended to Disabled will result in errors, because OSS does not support returning buckets to an unversioned state. .
+	// A bucket can be in one of the following versioning states: disabled, enabled, or suspended. By default, versioning is disabled for a bucket. Updating the value from Enabled or Suspended to Disabled will result in errors, because OSS does not support returning buckets to an unversioned state. . Valid values: `Enabled`, `Suspended`.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -125,14 +125,14 @@ func GetBucketVersioning(ctx *pulumi.Context,
 type bucketVersioningState struct {
 	// The name of the bucket.
 	Bucket *string `pulumi:"bucket"`
-	// A bucket can be in one of the following versioning states: disabled, enabled, or suspended. By default, versioning is disabled for a bucket. Updating the value from Enabled or Suspended to Disabled will result in errors, because OSS does not support returning buckets to an unversioned state. .
+	// A bucket can be in one of the following versioning states: disabled, enabled, or suspended. By default, versioning is disabled for a bucket. Updating the value from Enabled or Suspended to Disabled will result in errors, because OSS does not support returning buckets to an unversioned state. . Valid values: `Enabled`, `Suspended`.
 	Status *string `pulumi:"status"`
 }
 
 type BucketVersioningState struct {
 	// The name of the bucket.
 	Bucket pulumi.StringPtrInput
-	// A bucket can be in one of the following versioning states: disabled, enabled, or suspended. By default, versioning is disabled for a bucket. Updating the value from Enabled or Suspended to Disabled will result in errors, because OSS does not support returning buckets to an unversioned state. .
+	// A bucket can be in one of the following versioning states: disabled, enabled, or suspended. By default, versioning is disabled for a bucket. Updating the value from Enabled or Suspended to Disabled will result in errors, because OSS does not support returning buckets to an unversioned state. . Valid values: `Enabled`, `Suspended`.
 	Status pulumi.StringPtrInput
 }
 
@@ -149,7 +149,7 @@ func BucketVersioningExists(ctx *pulumi.Context,
 type bucketVersioningArgs struct {
 	// The name of the bucket.
 	Bucket string `pulumi:"bucket"`
-	// A bucket can be in one of the following versioning states: disabled, enabled, or suspended. By default, versioning is disabled for a bucket. Updating the value from Enabled or Suspended to Disabled will result in errors, because OSS does not support returning buckets to an unversioned state. .
+	// A bucket can be in one of the following versioning states: disabled, enabled, or suspended. By default, versioning is disabled for a bucket. Updating the value from Enabled or Suspended to Disabled will result in errors, because OSS does not support returning buckets to an unversioned state. . Valid values: `Enabled`, `Suspended`.
 	Status *string `pulumi:"status"`
 }
 
@@ -157,7 +157,7 @@ type bucketVersioningArgs struct {
 type BucketVersioningArgs struct {
 	// The name of the bucket.
 	Bucket pulumi.StringInput
-	// A bucket can be in one of the following versioning states: disabled, enabled, or suspended. By default, versioning is disabled for a bucket. Updating the value from Enabled or Suspended to Disabled will result in errors, because OSS does not support returning buckets to an unversioned state. .
+	// A bucket can be in one of the following versioning states: disabled, enabled, or suspended. By default, versioning is disabled for a bucket. Updating the value from Enabled or Suspended to Disabled will result in errors, because OSS does not support returning buckets to an unversioned state. . Valid values: `Enabled`, `Suspended`.
 	Status pulumi.StringPtrInput
 }
 
@@ -253,7 +253,7 @@ func (o BucketVersioningOutput) Bucket() pulumi.StringOutput {
 	return o.ApplyT(func(v *BucketVersioning) pulumi.StringOutput { return v.Bucket }).(pulumi.StringOutput)
 }
 
-// A bucket can be in one of the following versioning states: disabled, enabled, or suspended. By default, versioning is disabled for a bucket. Updating the value from Enabled or Suspended to Disabled will result in errors, because OSS does not support returning buckets to an unversioned state. .
+// A bucket can be in one of the following versioning states: disabled, enabled, or suspended. By default, versioning is disabled for a bucket. Updating the value from Enabled or Suspended to Disabled will result in errors, because OSS does not support returning buckets to an unversioned state. . Valid values: `Enabled`, `Suspended`.
 func (o BucketVersioningOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *BucketVersioning) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

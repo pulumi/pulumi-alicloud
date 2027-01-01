@@ -13,6 +13,8 @@ import (
 
 // This data source provides the VServer groups related to a server load balancer.
 //
+// > **NOTE:** Available since v1.15.0.
+//
 // ## Example Usage
 //
 // ```go
@@ -108,14 +110,14 @@ type GetServerGroupsArgs struct {
 type GetServerGroupsResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of SLB VServer groups IDs.
+	// (List) A list of SLB VServer groups IDs.
 	Ids            []string `pulumi:"ids"`
 	LoadBalancerId string   `pulumi:"loadBalancerId"`
 	NameRegex      *string  `pulumi:"nameRegex"`
-	// A list of SLB VServer groups names.
+	// (List) A list of SLB VServer groups names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of SLB VServer groups. Each element contains the following attributes:
+	// A list of SLB VServer groups.
 	SlbServerGroups []GetServerGroupsSlbServerGroup `pulumi:"slbServerGroups"`
 }
 
@@ -160,7 +162,7 @@ func (o GetServerGroupsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerGroupsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of SLB VServer groups IDs.
+// (List) A list of SLB VServer groups IDs.
 func (o GetServerGroupsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetServerGroupsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -173,7 +175,7 @@ func (o GetServerGroupsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetServerGroupsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of SLB VServer groups names.
+// (List) A list of SLB VServer groups names.
 func (o GetServerGroupsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetServerGroupsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -182,7 +184,7 @@ func (o GetServerGroupsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetServerGroupsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of SLB VServer groups. Each element contains the following attributes:
+// A list of SLB VServer groups.
 func (o GetServerGroupsResultOutput) SlbServerGroups() GetServerGroupsSlbServerGroupArrayOutput {
 	return o.ApplyT(func(v GetServerGroupsResult) []GetServerGroupsSlbServerGroup { return v.SlbServerGroups }).(GetServerGroupsSlbServerGroupArrayOutput)
 }

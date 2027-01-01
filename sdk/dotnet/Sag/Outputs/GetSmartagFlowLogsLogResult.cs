@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Sag.Outputs
     public sealed class GetSmartagFlowLogsLogResult
     {
         /// <summary>
-        /// The time interval at which log data of active connections is collected. Valid values: 60 to 6000. Default value: 300. Unit: second.
+        /// (Int) The time interval at which log data of active connections is collected. Valid values: `60` to `6000`. Default value: `300`. Unit: second.
         /// </summary>
         public readonly int ActiveAging;
         /// <summary>
@@ -22,59 +22,59 @@ namespace Pulumi.AliCloud.Sag.Outputs
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of the flow log.
+        /// (String) The ID of the flow log.
         /// </summary>
         public readonly string FlowLogId;
         /// <summary>
-        /// The name of the flow log.
+        /// (String) The name of the flow log.
         /// </summary>
         public readonly string FlowLogName;
         /// <summary>
-        /// The ID of the Flow Log.
+        /// (String) The ID of the Flow Log.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The time interval at which log data of inactive connections is connected. Valid values: 10 to 600. Default value: 15. Unit: second.
+        /// (Int) The time interval at which log data of inactive connections is connected. Valid values: `10` to `600`. Default value: `15`. Unit: second.
         /// </summary>
         public readonly int InactiveAging;
         /// <summary>
-        /// The name of the Log Service Logstore.
+        /// (String) The name of the Log Service Logstore.
         /// </summary>
         public readonly string LogstoreName;
         /// <summary>
-        /// The IP address of the NetFlow collector where the flow log is stored.
+        /// (String) The IP address of the NetFlow collector where the flow log is stored.
         /// </summary>
         public readonly string NetflowServerIp;
         /// <summary>
-        /// The port of the NetFlow collector. Default value: 9995.
+        /// (Int) The port of the NetFlow collector. Default value: `9995`.
         /// </summary>
         public readonly int NetflowServerPort;
         /// <summary>
-        /// The NetFlow version. Default value: V9.
+        /// (String) The NetFlow version. Default value: `V9`.
         /// </summary>
         public readonly string NetflowVersion;
         /// <summary>
-        /// The location where the flow log is stored. Valid values:  sls: The flow log is stored in Log Service. netflow: The flow log is stored on a NetFlow collector. all: The flow log is stored both in Log Service and on a NetFlow collector.
+        /// (String) The location where the flow log is stored. Valid values:  `Sls`: The flow log is stored in Log Service. netflow: The flow log is stored on a NetFlow collector. all: The flow log is stored both in Log Service and on a NetFlow collector.
         /// </summary>
         public readonly string OutputType;
         /// <summary>
-        /// The name of the Log Service project.
+        /// (String) The name of the Log Service project.
         /// </summary>
         public readonly string ProjectName;
         /// <summary>
-        /// The ID of the resource group.
+        /// (String) The ID of the resource group.
         /// </summary>
         public readonly string ResourceGroupId;
         /// <summary>
-        /// The ID of the region where Log Service is deployed.
+        /// (String) The ID of the region where Log Service is deployed.
         /// </summary>
         public readonly string SlsRegionId;
         /// <summary>
-        /// The status of the flow log. Valid values:  `Active`: The flow log is enabled. `Inactive`: The flow log is disabled.
+        /// The status of the flow log. Valid values:  `Active`, `Inactive`. `Inactive`: The flow log is disabled.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The number of Smart Access gateway (SAG) instances with which the flow log is associated.
+        /// (Int) The number of Smart Access gateway (SAG) instances with which the flow log is associated.
         /// </summary>
         public readonly int TotalSagNum;
 

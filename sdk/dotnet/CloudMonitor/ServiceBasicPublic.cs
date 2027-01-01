@@ -49,7 +49,7 @@ namespace Pulumi.AliCloud.CloudMonitor
     public partial class ServiceBasicPublic : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -109,7 +109,7 @@ namespace Pulumi.AliCloud.CloudMonitor
     public sealed class ServiceBasicPublicState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }

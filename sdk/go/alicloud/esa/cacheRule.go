@@ -100,7 +100,7 @@ type CacheRule struct {
 	CacheDeceptionArmor pulumi.StringPtrOutput `pulumi:"cacheDeceptionArmor"`
 	// Cache retention eligibility. Used to control whether user requests bypass the cache retention node when returning to the origin. Possible values:
 	CacheReserveEligibility pulumi.StringPtrOutput `pulumi:"cacheReserveEligibility"`
-	// Cache Rule Id.
+	// (Int) Cache Rule Id.
 	CacheRuleId pulumi.IntOutput `pulumi:"cacheRuleId"`
 	// When generating the cache key, check if the cookie exists. If it does, add the cookie name (case-insensitive) to the cache key. Multiple cookie names are supported, separated by spaces.
 	CheckPresenceCookie pulumi.StringPtrOutput `pulumi:"checkPresenceCookie"`
@@ -121,7 +121,7 @@ type CacheRule struct {
 	IncludeHeader pulumi.StringPtrOutput `pulumi:"includeHeader"`
 	// Processing pattern for the cache key.
 	PostBodyCacheKey pulumi.StringPtrOutput `pulumi:"postBodyCacheKey"`
-	// Body size limit. The value is a numeric value in KB. Body sizes from 1 KB to 8 KB are supported. If the value is empty, it defaults to 8 KB.
+	// Body size limit. The value is a numeric value in KB. Body sizes from 1 KB to 8 KB are supported. If the value is empty, it defaults to `8` KB.
 	PostBodySizeLimit pulumi.StringPtrOutput `pulumi:"postBodySizeLimit"`
 	// Toggle for the Post cache feature.
 	PostCache pulumi.StringPtrOutput `pulumi:"postCache"`
@@ -143,7 +143,7 @@ type CacheRule struct {
 	ServeStale pulumi.StringPtrOutput `pulumi:"serveStale"`
 	// The site ID, which can be obtained by calling the [ListSites] API.
 	SiteId pulumi.StringOutput `pulumi:"siteId"`
-	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
 	SiteVersion pulumi.IntPtrOutput `pulumi:"siteVersion"`
 	// Query string sorting, disabled by default. Possible values:
 	SortQueryStringForCache pulumi.StringPtrOutput `pulumi:"sortQueryStringForCache"`
@@ -200,7 +200,7 @@ type cacheRuleState struct {
 	CacheDeceptionArmor *string `pulumi:"cacheDeceptionArmor"`
 	// Cache retention eligibility. Used to control whether user requests bypass the cache retention node when returning to the origin. Possible values:
 	CacheReserveEligibility *string `pulumi:"cacheReserveEligibility"`
-	// Cache Rule Id.
+	// (Int) Cache Rule Id.
 	CacheRuleId *int `pulumi:"cacheRuleId"`
 	// When generating the cache key, check if the cookie exists. If it does, add the cookie name (case-insensitive) to the cache key. Multiple cookie names are supported, separated by spaces.
 	CheckPresenceCookie *string `pulumi:"checkPresenceCookie"`
@@ -221,7 +221,7 @@ type cacheRuleState struct {
 	IncludeHeader *string `pulumi:"includeHeader"`
 	// Processing pattern for the cache key.
 	PostBodyCacheKey *string `pulumi:"postBodyCacheKey"`
-	// Body size limit. The value is a numeric value in KB. Body sizes from 1 KB to 8 KB are supported. If the value is empty, it defaults to 8 KB.
+	// Body size limit. The value is a numeric value in KB. Body sizes from 1 KB to 8 KB are supported. If the value is empty, it defaults to `8` KB.
 	PostBodySizeLimit *string `pulumi:"postBodySizeLimit"`
 	// Toggle for the Post cache feature.
 	PostCache *string `pulumi:"postCache"`
@@ -243,7 +243,7 @@ type cacheRuleState struct {
 	ServeStale *string `pulumi:"serveStale"`
 	// The site ID, which can be obtained by calling the [ListSites] API.
 	SiteId *string `pulumi:"siteId"`
-	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
 	SiteVersion *int `pulumi:"siteVersion"`
 	// Query string sorting, disabled by default. Possible values:
 	SortQueryStringForCache *string `pulumi:"sortQueryStringForCache"`
@@ -268,7 +268,7 @@ type CacheRuleState struct {
 	CacheDeceptionArmor pulumi.StringPtrInput
 	// Cache retention eligibility. Used to control whether user requests bypass the cache retention node when returning to the origin. Possible values:
 	CacheReserveEligibility pulumi.StringPtrInput
-	// Cache Rule Id.
+	// (Int) Cache Rule Id.
 	CacheRuleId pulumi.IntPtrInput
 	// When generating the cache key, check if the cookie exists. If it does, add the cookie name (case-insensitive) to the cache key. Multiple cookie names are supported, separated by spaces.
 	CheckPresenceCookie pulumi.StringPtrInput
@@ -289,7 +289,7 @@ type CacheRuleState struct {
 	IncludeHeader pulumi.StringPtrInput
 	// Processing pattern for the cache key.
 	PostBodyCacheKey pulumi.StringPtrInput
-	// Body size limit. The value is a numeric value in KB. Body sizes from 1 KB to 8 KB are supported. If the value is empty, it defaults to 8 KB.
+	// Body size limit. The value is a numeric value in KB. Body sizes from 1 KB to 8 KB are supported. If the value is empty, it defaults to `8` KB.
 	PostBodySizeLimit pulumi.StringPtrInput
 	// Toggle for the Post cache feature.
 	PostCache pulumi.StringPtrInput
@@ -311,7 +311,7 @@ type CacheRuleState struct {
 	ServeStale pulumi.StringPtrInput
 	// The site ID, which can be obtained by calling the [ListSites] API.
 	SiteId pulumi.StringPtrInput
-	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
 	SiteVersion pulumi.IntPtrInput
 	// Query string sorting, disabled by default. Possible values:
 	SortQueryStringForCache pulumi.StringPtrInput
@@ -365,7 +365,7 @@ type cacheRuleArgs struct {
 	IncludeHeader *string `pulumi:"includeHeader"`
 	// Processing pattern for the cache key.
 	PostBodyCacheKey *string `pulumi:"postBodyCacheKey"`
-	// Body size limit. The value is a numeric value in KB. Body sizes from 1 KB to 8 KB are supported. If the value is empty, it defaults to 8 KB.
+	// Body size limit. The value is a numeric value in KB. Body sizes from 1 KB to 8 KB are supported. If the value is empty, it defaults to `8` KB.
 	PostBodySizeLimit *string `pulumi:"postBodySizeLimit"`
 	// Toggle for the Post cache feature.
 	PostCache *string `pulumi:"postCache"`
@@ -387,7 +387,7 @@ type cacheRuleArgs struct {
 	ServeStale *string `pulumi:"serveStale"`
 	// The site ID, which can be obtained by calling the [ListSites] API.
 	SiteId string `pulumi:"siteId"`
-	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
 	SiteVersion *int `pulumi:"siteVersion"`
 	// Query string sorting, disabled by default. Possible values:
 	SortQueryStringForCache *string `pulumi:"sortQueryStringForCache"`
@@ -432,7 +432,7 @@ type CacheRuleArgs struct {
 	IncludeHeader pulumi.StringPtrInput
 	// Processing pattern for the cache key.
 	PostBodyCacheKey pulumi.StringPtrInput
-	// Body size limit. The value is a numeric value in KB. Body sizes from 1 KB to 8 KB are supported. If the value is empty, it defaults to 8 KB.
+	// Body size limit. The value is a numeric value in KB. Body sizes from 1 KB to 8 KB are supported. If the value is empty, it defaults to `8` KB.
 	PostBodySizeLimit pulumi.StringPtrInput
 	// Toggle for the Post cache feature.
 	PostCache pulumi.StringPtrInput
@@ -454,7 +454,7 @@ type CacheRuleArgs struct {
 	ServeStale pulumi.StringPtrInput
 	// The site ID, which can be obtained by calling the [ListSites] API.
 	SiteId pulumi.StringInput
-	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
 	SiteVersion pulumi.IntPtrInput
 	// Query string sorting, disabled by default. Possible values:
 	SortQueryStringForCache pulumi.StringPtrInput
@@ -583,7 +583,7 @@ func (o CacheRuleOutput) CacheReserveEligibility() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *CacheRule) pulumi.StringPtrOutput { return v.CacheReserveEligibility }).(pulumi.StringPtrOutput)
 }
 
-// Cache Rule Id.
+// (Int) Cache Rule Id.
 func (o CacheRuleOutput) CacheRuleId() pulumi.IntOutput {
 	return o.ApplyT(func(v *CacheRule) pulumi.IntOutput { return v.CacheRuleId }).(pulumi.IntOutput)
 }
@@ -631,7 +631,7 @@ func (o CacheRuleOutput) PostBodyCacheKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *CacheRule) pulumi.StringPtrOutput { return v.PostBodyCacheKey }).(pulumi.StringPtrOutput)
 }
 
-// Body size limit. The value is a numeric value in KB. Body sizes from 1 KB to 8 KB are supported. If the value is empty, it defaults to 8 KB.
+// Body size limit. The value is a numeric value in KB. Body sizes from 1 KB to 8 KB are supported. If the value is empty, it defaults to `8` KB.
 func (o CacheRuleOutput) PostBodySizeLimit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *CacheRule) pulumi.StringPtrOutput { return v.PostBodySizeLimit }).(pulumi.StringPtrOutput)
 }
@@ -683,7 +683,7 @@ func (o CacheRuleOutput) SiteId() pulumi.StringOutput {
 	return o.ApplyT(func(v *CacheRule) pulumi.StringOutput { return v.SiteId }).(pulumi.StringOutput)
 }
 
-// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
 func (o CacheRuleOutput) SiteVersion() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *CacheRule) pulumi.IntPtrOutput { return v.SiteVersion }).(pulumi.IntPtrOutput)
 }

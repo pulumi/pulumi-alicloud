@@ -163,15 +163,15 @@ type V3AsyncInvokeConfig struct {
 
 	// Whether to enable an asynchronous task
 	AsyncTask pulumi.BoolPtrOutput `pulumi:"asyncTask"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Target Configuration See `destinationConfig` below.
 	DestinationConfig V3AsyncInvokeConfigDestinationConfigPtrOutput `pulumi:"destinationConfig"`
-	// (Available since v1.234.0) Function resource identification
+	// (String, Available since v1.234.0) Function resource identification
 	FunctionArn pulumi.StringOutput `pulumi:"functionArn"`
 	// Function Name
 	FunctionName pulumi.StringOutput `pulumi:"functionName"`
-	// (Available since v1.234.0) Last modification time
+	// (String, Available since v1.234.0) Last modification time
 	LastModifiedTime pulumi.StringOutput `pulumi:"lastModifiedTime"`
 	// Event maximum survival time
 	MaxAsyncEventAgeInSeconds pulumi.IntPtrOutput `pulumi:"maxAsyncEventAgeInSeconds"`
@@ -216,15 +216,15 @@ func GetV3AsyncInvokeConfig(ctx *pulumi.Context,
 type v3asyncInvokeConfigState struct {
 	// Whether to enable an asynchronous task
 	AsyncTask *bool `pulumi:"asyncTask"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime *string `pulumi:"createTime"`
 	// Target Configuration See `destinationConfig` below.
 	DestinationConfig *V3AsyncInvokeConfigDestinationConfig `pulumi:"destinationConfig"`
-	// (Available since v1.234.0) Function resource identification
+	// (String, Available since v1.234.0) Function resource identification
 	FunctionArn *string `pulumi:"functionArn"`
 	// Function Name
 	FunctionName *string `pulumi:"functionName"`
-	// (Available since v1.234.0) Last modification time
+	// (String, Available since v1.234.0) Last modification time
 	LastModifiedTime *string `pulumi:"lastModifiedTime"`
 	// Event maximum survival time
 	MaxAsyncEventAgeInSeconds *int `pulumi:"maxAsyncEventAgeInSeconds"`
@@ -237,15 +237,15 @@ type v3asyncInvokeConfigState struct {
 type V3AsyncInvokeConfigState struct {
 	// Whether to enable an asynchronous task
 	AsyncTask pulumi.BoolPtrInput
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringPtrInput
 	// Target Configuration See `destinationConfig` below.
 	DestinationConfig V3AsyncInvokeConfigDestinationConfigPtrInput
-	// (Available since v1.234.0) Function resource identification
+	// (String, Available since v1.234.0) Function resource identification
 	FunctionArn pulumi.StringPtrInput
 	// Function Name
 	FunctionName pulumi.StringPtrInput
-	// (Available since v1.234.0) Last modification time
+	// (String, Available since v1.234.0) Last modification time
 	LastModifiedTime pulumi.StringPtrInput
 	// Event maximum survival time
 	MaxAsyncEventAgeInSeconds pulumi.IntPtrInput
@@ -388,7 +388,7 @@ func (o V3AsyncInvokeConfigOutput) AsyncTask() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *V3AsyncInvokeConfig) pulumi.BoolPtrOutput { return v.AsyncTask }).(pulumi.BoolPtrOutput)
 }
 
-// The creation time of the resource
+// (String) The creation time of the resource
 func (o V3AsyncInvokeConfigOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *V3AsyncInvokeConfig) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -398,7 +398,7 @@ func (o V3AsyncInvokeConfigOutput) DestinationConfig() V3AsyncInvokeConfigDestin
 	return o.ApplyT(func(v *V3AsyncInvokeConfig) V3AsyncInvokeConfigDestinationConfigPtrOutput { return v.DestinationConfig }).(V3AsyncInvokeConfigDestinationConfigPtrOutput)
 }
 
-// (Available since v1.234.0) Function resource identification
+// (String, Available since v1.234.0) Function resource identification
 func (o V3AsyncInvokeConfigOutput) FunctionArn() pulumi.StringOutput {
 	return o.ApplyT(func(v *V3AsyncInvokeConfig) pulumi.StringOutput { return v.FunctionArn }).(pulumi.StringOutput)
 }
@@ -408,7 +408,7 @@ func (o V3AsyncInvokeConfigOutput) FunctionName() pulumi.StringOutput {
 	return o.ApplyT(func(v *V3AsyncInvokeConfig) pulumi.StringOutput { return v.FunctionName }).(pulumi.StringOutput)
 }
 
-// (Available since v1.234.0) Last modification time
+// (String, Available since v1.234.0) Last modification time
 func (o V3AsyncInvokeConfigOutput) LastModifiedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *V3AsyncInvokeConfig) pulumi.StringOutput { return v.LastModifiedTime }).(pulumi.StringOutput)
 }

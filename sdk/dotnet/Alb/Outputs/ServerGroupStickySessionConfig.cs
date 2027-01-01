@@ -38,11 +38,11 @@ namespace Pulumi.AliCloud.Alb.Outputs
         /// <summary>
         /// The method that is used to handle a cookie. Valid values:
         /// 
-        /// *   `Insert`: inserts a cookie.
+        /// * `Insert`: inserts a cookie.
         /// 
         /// ALB inserts a cookie (SERVERID) into the first HTTP or HTTPS response packet that is sent to a client. The next request from the client contains this cookie and the listener forwards this request to the recorded backend server.
         /// 
-        /// *   `Server`: rewrites a cookie.
+        /// * `Server`: rewrites a cookie.
         /// 
         /// When ALB detects a user-defined cookie, it overwrites the original cookie with the user-defined cookie. Subsequent requests to ALB carry this user-defined cookie, and ALB determines the destination servers of the requests based on the cookies.
         /// 

@@ -63,7 +63,7 @@ class EnterpriseInstanceArgs:
         :param pulumi.Input[_builtins.str] safe_rule: The security rule of the instance is passed into the name of the security rule in the enterprise.
         :param pulumi.Input[_builtins.bool] sell_trust: Whether to enable the security hosting feature for the database instance. Possible values: `true`, `false`.
                
-               ~>**NOTE:** The `database_user` will be encrypted if `sell_trust` set to `false`.
+               > **NOTE:** The `database_user` will be encrypted if `sell_trust` set to `false`.
         :param pulumi.Input[_builtins.str] data_link_name: Cross-database query datalink name.
         :param pulumi.Input[_builtins.str] dba_id: The dba id of the database instance.
         :param pulumi.Input[_builtins.int] ddl_online: Whether to use online services, currently only supports MySQL and PolarDB. Valid values: `0` Not used, `1` Native online DDL priority, `2` DMS lock-free table structure change priority.
@@ -274,7 +274,7 @@ class EnterpriseInstanceArgs:
         """
         Whether to enable the security hosting feature for the database instance. Possible values: `true`, `false`.
 
-        ~>**NOTE:** The `database_user` will be encrypted if `sell_trust` set to `false`.
+        > **NOTE:** The `database_user` will be encrypted if `sell_trust` set to `false`.
         """
         return pulumi.get(self, "sell_trust")
 
@@ -492,7 +492,7 @@ class _EnterpriseInstanceState:
         :param pulumi.Input[_builtins.str] database_password: Database access password.
         :param pulumi.Input[_builtins.str] database_user: Database access account.
         :param pulumi.Input[_builtins.str] dba_id: The dba id of the database instance.
-        :param pulumi.Input[_builtins.str] dba_nick_name: The instance dba nickname.
+        :param pulumi.Input[_builtins.str] dba_nick_name: (String) The instance dba nickname.
         :param pulumi.Input[_builtins.int] dba_uid: The DBA of the instance is passed into the Alibaba Cloud uid of the DBA.
         :param pulumi.Input[_builtins.int] ddl_online: Whether to use online services, currently only supports MySQL and PolarDB. Valid values: `0` Not used, `1` Native online DDL priority, `2` DMS lock-free table structure change priority.
         :param pulumi.Input[_builtins.str] ecs_instance_id: ECS instance ID. The value of InstanceSource is the ECS self-built library. This value must be passed.
@@ -512,11 +512,11 @@ class _EnterpriseInstanceState:
         :param pulumi.Input[_builtins.str] safe_rule_id: The safe rule id of the database instance.
         :param pulumi.Input[_builtins.bool] sell_trust: Whether to enable the security hosting feature for the database instance. Possible values: `true`, `false`.
                
-               ~>**NOTE:** The `database_user` will be encrypted if `sell_trust` set to `false`.
+               > **NOTE:** The `database_user` will be encrypted if `sell_trust` set to `false`.
         :param pulumi.Input[_builtins.str] sid: The SID. This value must be passed when InstanceType is PostgreSQL or Oracle.
         :param pulumi.Input[_builtins.bool] skip_test: Whether the instance ignores test connectivity. Valid values: `true`, `false`.
-        :param pulumi.Input[_builtins.str] state: It has been deprecated from provider version 1.100.0 and 'status' instead.
-        :param pulumi.Input[_builtins.str] status: The instance status.
+        :param pulumi.Input[_builtins.str] state: It has been deprecated from provider version 1.100.0 and `status` instead.
+        :param pulumi.Input[_builtins.str] status: (String) The instance status.
         :param pulumi.Input[_builtins.int] tid: The tenant ID.
         :param pulumi.Input[_builtins.int] use_dsql: Whether to enable cross-instance query. Valid values: `0` not open, `1` open.
         :param pulumi.Input[_builtins.str] vpc_id: VPC ID. This value must be passed when the value of InstanceSource is VPC dedicated line IDC.
@@ -640,7 +640,7 @@ class _EnterpriseInstanceState:
     @pulumi.getter(name="dbaNickName")
     def dba_nick_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The instance dba nickname.
+        (String) The instance dba nickname.
         """
         return pulumi.get(self, "dba_nick_name")
 
@@ -859,7 +859,7 @@ class _EnterpriseInstanceState:
         """
         Whether to enable the security hosting feature for the database instance. Possible values: `true`, `false`.
 
-        ~>**NOTE:** The `database_user` will be encrypted if `sell_trust` set to `false`.
+        > **NOTE:** The `database_user` will be encrypted if `sell_trust` set to `false`.
         """
         return pulumi.get(self, "sell_trust")
 
@@ -896,7 +896,7 @@ class _EnterpriseInstanceState:
     @_utilities.deprecated("""Field 'state' has been deprecated from version 1.100.0. Use 'status' instead.""")
     def state(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        It has been deprecated from provider version 1.100.0 and 'status' instead.
+        It has been deprecated from provider version 1.100.0 and `status` instead.
         """
         return pulumi.get(self, "state")
 
@@ -908,7 +908,7 @@ class _EnterpriseInstanceState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The instance status.
+        (String) The instance status.
         """
         return pulumi.get(self, "status")
 
@@ -1105,7 +1105,7 @@ class EnterpriseInstance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] safe_rule_id: The safe rule id of the database instance.
         :param pulumi.Input[_builtins.bool] sell_trust: Whether to enable the security hosting feature for the database instance. Possible values: `true`, `false`.
                
-               ~>**NOTE:** The `database_user` will be encrypted if `sell_trust` set to `false`.
+               > **NOTE:** The `database_user` will be encrypted if `sell_trust` set to `false`.
         :param pulumi.Input[_builtins.str] sid: The SID. This value must be passed when InstanceType is PostgreSQL or Oracle.
         :param pulumi.Input[_builtins.bool] skip_test: Whether the instance ignores test connectivity. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.int] tid: The tenant ID.
@@ -1371,7 +1371,7 @@ class EnterpriseInstance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] database_password: Database access password.
         :param pulumi.Input[_builtins.str] database_user: Database access account.
         :param pulumi.Input[_builtins.str] dba_id: The dba id of the database instance.
-        :param pulumi.Input[_builtins.str] dba_nick_name: The instance dba nickname.
+        :param pulumi.Input[_builtins.str] dba_nick_name: (String) The instance dba nickname.
         :param pulumi.Input[_builtins.int] dba_uid: The DBA of the instance is passed into the Alibaba Cloud uid of the DBA.
         :param pulumi.Input[_builtins.int] ddl_online: Whether to use online services, currently only supports MySQL and PolarDB. Valid values: `0` Not used, `1` Native online DDL priority, `2` DMS lock-free table structure change priority.
         :param pulumi.Input[_builtins.str] ecs_instance_id: ECS instance ID. The value of InstanceSource is the ECS self-built library. This value must be passed.
@@ -1391,11 +1391,11 @@ class EnterpriseInstance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] safe_rule_id: The safe rule id of the database instance.
         :param pulumi.Input[_builtins.bool] sell_trust: Whether to enable the security hosting feature for the database instance. Possible values: `true`, `false`.
                
-               ~>**NOTE:** The `database_user` will be encrypted if `sell_trust` set to `false`.
+               > **NOTE:** The `database_user` will be encrypted if `sell_trust` set to `false`.
         :param pulumi.Input[_builtins.str] sid: The SID. This value must be passed when InstanceType is PostgreSQL or Oracle.
         :param pulumi.Input[_builtins.bool] skip_test: Whether the instance ignores test connectivity. Valid values: `true`, `false`.
-        :param pulumi.Input[_builtins.str] state: It has been deprecated from provider version 1.100.0 and 'status' instead.
-        :param pulumi.Input[_builtins.str] status: The instance status.
+        :param pulumi.Input[_builtins.str] state: It has been deprecated from provider version 1.100.0 and `status` instead.
+        :param pulumi.Input[_builtins.str] status: (String) The instance status.
         :param pulumi.Input[_builtins.int] tid: The tenant ID.
         :param pulumi.Input[_builtins.int] use_dsql: Whether to enable cross-instance query. Valid values: `0` not open, `1` open.
         :param pulumi.Input[_builtins.str] vpc_id: VPC ID. This value must be passed when the value of InstanceSource is VPC dedicated line IDC.
@@ -1538,7 +1538,7 @@ class EnterpriseInstance(pulumi.CustomResource):
     @pulumi.getter(name="dbaNickName")
     def dba_nick_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The instance dba nickname.
+        (String) The instance dba nickname.
         """
         return pulumi.get(self, "dba_nick_name")
 
@@ -1685,7 +1685,7 @@ class EnterpriseInstance(pulumi.CustomResource):
         """
         Whether to enable the security hosting feature for the database instance. Possible values: `true`, `false`.
 
-        ~>**NOTE:** The `database_user` will be encrypted if `sell_trust` set to `false`.
+        > **NOTE:** The `database_user` will be encrypted if `sell_trust` set to `false`.
         """
         return pulumi.get(self, "sell_trust")
 
@@ -1710,7 +1710,7 @@ class EnterpriseInstance(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'state' has been deprecated from version 1.100.0. Use 'status' instead.""")
     def state(self) -> pulumi.Output[_builtins.str]:
         """
-        It has been deprecated from provider version 1.100.0 and 'status' instead.
+        It has been deprecated from provider version 1.100.0 and `status` instead.
         """
         return pulumi.get(self, "state")
 
@@ -1718,7 +1718,7 @@ class EnterpriseInstance(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The instance status.
+        (String) The instance status.
         """
         return pulumi.get(self, "status")
 

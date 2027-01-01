@@ -91,11 +91,11 @@ import (
 type LayerVersion struct {
 	pulumi.CustomResourceState
 
-	// The access mode of Layer Version.
+	// (String) The access mode of Layer Version.
 	Acl pulumi.StringOutput `pulumi:"acl"`
-	// The arn of Layer Version.
+	// (String) The arn of Layer Version.
 	Arn pulumi.StringOutput `pulumi:"arn"`
-	// The checksum of the layer code package.
+	// (String) The checksum of the layer code package.
 	CodeCheckSum pulumi.StringOutput `pulumi:"codeCheckSum"`
 	// The list of runtime environments that are supported by the layer. Valid values: `nodejs14`, `nodejs12`, `nodejs10`, `nodejs8`, `nodejs6`, `python3.9`, `python3`, `python2.7`, `java11`, `java8`, `php7.2`, `go1`,`dotnetcore2.1`, `custom`.
 	CompatibleRuntimes pulumi.StringArrayOutput `pulumi:"compatibleRuntimes"`
@@ -103,15 +103,15 @@ type LayerVersion struct {
 	Description pulumi.StringPtrOutput `pulumi:"description"`
 	// The name of the layer.
 	LayerName pulumi.StringOutput `pulumi:"layerName"`
-	// The name of the OSS bucket that stores the ZIP package of the function code.
+	// The name of the OSS bucket that stores the ZIP package of the function code. It conflicts with `zipFile`.
 	OssBucketName pulumi.StringPtrOutput `pulumi:"ossBucketName"`
-	// The name of the OSS object (ZIP package) that contains the function code.
+	// The name of the OSS object (ZIP package) that contains the function code. It conflicts with `zipFile`.
 	OssObjectName pulumi.StringPtrOutput `pulumi:"ossObjectName"`
 	// Whether to retain the old version of a previously deployed Lambda Layer. Default is `false`. When this is not set to `true`, changing any of `compatibleRuntimes`, `description`, `layerName`, `ossBucketName`,  `ossObjectName`, or `zipFile` forces deletion of the existing layer version and creation of a new layer version.
 	SkipDestroy pulumi.BoolPtrOutput `pulumi:"skipDestroy"`
-	// The version of Layer Version.
+	// (String) The version of Layer Version.
 	Version pulumi.StringOutput `pulumi:"version"`
-	// The ZIP package of the function code that is encoded in the Base64 format.
+	// The ZIP package of the function code that is encoded in the Base64 format. It conflicts with `ossObjectName` and `ossBucketName`.
 	//
 	// > **NOTE:** `zipFile` and `ossBucketName`, `ossObjectName` cannot be used together.
 	ZipFile pulumi.StringPtrOutput `pulumi:"zipFile"`
@@ -153,11 +153,11 @@ func GetLayerVersion(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering LayerVersion resources.
 type layerVersionState struct {
-	// The access mode of Layer Version.
+	// (String) The access mode of Layer Version.
 	Acl *string `pulumi:"acl"`
-	// The arn of Layer Version.
+	// (String) The arn of Layer Version.
 	Arn *string `pulumi:"arn"`
-	// The checksum of the layer code package.
+	// (String) The checksum of the layer code package.
 	CodeCheckSum *string `pulumi:"codeCheckSum"`
 	// The list of runtime environments that are supported by the layer. Valid values: `nodejs14`, `nodejs12`, `nodejs10`, `nodejs8`, `nodejs6`, `python3.9`, `python3`, `python2.7`, `java11`, `java8`, `php7.2`, `go1`,`dotnetcore2.1`, `custom`.
 	CompatibleRuntimes []string `pulumi:"compatibleRuntimes"`
@@ -165,26 +165,26 @@ type layerVersionState struct {
 	Description *string `pulumi:"description"`
 	// The name of the layer.
 	LayerName *string `pulumi:"layerName"`
-	// The name of the OSS bucket that stores the ZIP package of the function code.
+	// The name of the OSS bucket that stores the ZIP package of the function code. It conflicts with `zipFile`.
 	OssBucketName *string `pulumi:"ossBucketName"`
-	// The name of the OSS object (ZIP package) that contains the function code.
+	// The name of the OSS object (ZIP package) that contains the function code. It conflicts with `zipFile`.
 	OssObjectName *string `pulumi:"ossObjectName"`
 	// Whether to retain the old version of a previously deployed Lambda Layer. Default is `false`. When this is not set to `true`, changing any of `compatibleRuntimes`, `description`, `layerName`, `ossBucketName`,  `ossObjectName`, or `zipFile` forces deletion of the existing layer version and creation of a new layer version.
 	SkipDestroy *bool `pulumi:"skipDestroy"`
-	// The version of Layer Version.
+	// (String) The version of Layer Version.
 	Version *string `pulumi:"version"`
-	// The ZIP package of the function code that is encoded in the Base64 format.
+	// The ZIP package of the function code that is encoded in the Base64 format. It conflicts with `ossObjectName` and `ossBucketName`.
 	//
 	// > **NOTE:** `zipFile` and `ossBucketName`, `ossObjectName` cannot be used together.
 	ZipFile *string `pulumi:"zipFile"`
 }
 
 type LayerVersionState struct {
-	// The access mode of Layer Version.
+	// (String) The access mode of Layer Version.
 	Acl pulumi.StringPtrInput
-	// The arn of Layer Version.
+	// (String) The arn of Layer Version.
 	Arn pulumi.StringPtrInput
-	// The checksum of the layer code package.
+	// (String) The checksum of the layer code package.
 	CodeCheckSum pulumi.StringPtrInput
 	// The list of runtime environments that are supported by the layer. Valid values: `nodejs14`, `nodejs12`, `nodejs10`, `nodejs8`, `nodejs6`, `python3.9`, `python3`, `python2.7`, `java11`, `java8`, `php7.2`, `go1`,`dotnetcore2.1`, `custom`.
 	CompatibleRuntimes pulumi.StringArrayInput
@@ -192,15 +192,15 @@ type LayerVersionState struct {
 	Description pulumi.StringPtrInput
 	// The name of the layer.
 	LayerName pulumi.StringPtrInput
-	// The name of the OSS bucket that stores the ZIP package of the function code.
+	// The name of the OSS bucket that stores the ZIP package of the function code. It conflicts with `zipFile`.
 	OssBucketName pulumi.StringPtrInput
-	// The name of the OSS object (ZIP package) that contains the function code.
+	// The name of the OSS object (ZIP package) that contains the function code. It conflicts with `zipFile`.
 	OssObjectName pulumi.StringPtrInput
 	// Whether to retain the old version of a previously deployed Lambda Layer. Default is `false`. When this is not set to `true`, changing any of `compatibleRuntimes`, `description`, `layerName`, `ossBucketName`,  `ossObjectName`, or `zipFile` forces deletion of the existing layer version and creation of a new layer version.
 	SkipDestroy pulumi.BoolPtrInput
-	// The version of Layer Version.
+	// (String) The version of Layer Version.
 	Version pulumi.StringPtrInput
-	// The ZIP package of the function code that is encoded in the Base64 format.
+	// The ZIP package of the function code that is encoded in the Base64 format. It conflicts with `ossObjectName` and `ossBucketName`.
 	//
 	// > **NOTE:** `zipFile` and `ossBucketName`, `ossObjectName` cannot be used together.
 	ZipFile pulumi.StringPtrInput
@@ -223,13 +223,13 @@ type layerVersionArgs struct {
 	Description *string `pulumi:"description"`
 	// The name of the layer.
 	LayerName string `pulumi:"layerName"`
-	// The name of the OSS bucket that stores the ZIP package of the function code.
+	// The name of the OSS bucket that stores the ZIP package of the function code. It conflicts with `zipFile`.
 	OssBucketName *string `pulumi:"ossBucketName"`
-	// The name of the OSS object (ZIP package) that contains the function code.
+	// The name of the OSS object (ZIP package) that contains the function code. It conflicts with `zipFile`.
 	OssObjectName *string `pulumi:"ossObjectName"`
 	// Whether to retain the old version of a previously deployed Lambda Layer. Default is `false`. When this is not set to `true`, changing any of `compatibleRuntimes`, `description`, `layerName`, `ossBucketName`,  `ossObjectName`, or `zipFile` forces deletion of the existing layer version and creation of a new layer version.
 	SkipDestroy *bool `pulumi:"skipDestroy"`
-	// The ZIP package of the function code that is encoded in the Base64 format.
+	// The ZIP package of the function code that is encoded in the Base64 format. It conflicts with `ossObjectName` and `ossBucketName`.
 	//
 	// > **NOTE:** `zipFile` and `ossBucketName`, `ossObjectName` cannot be used together.
 	ZipFile *string `pulumi:"zipFile"`
@@ -243,13 +243,13 @@ type LayerVersionArgs struct {
 	Description pulumi.StringPtrInput
 	// The name of the layer.
 	LayerName pulumi.StringInput
-	// The name of the OSS bucket that stores the ZIP package of the function code.
+	// The name of the OSS bucket that stores the ZIP package of the function code. It conflicts with `zipFile`.
 	OssBucketName pulumi.StringPtrInput
-	// The name of the OSS object (ZIP package) that contains the function code.
+	// The name of the OSS object (ZIP package) that contains the function code. It conflicts with `zipFile`.
 	OssObjectName pulumi.StringPtrInput
 	// Whether to retain the old version of a previously deployed Lambda Layer. Default is `false`. When this is not set to `true`, changing any of `compatibleRuntimes`, `description`, `layerName`, `ossBucketName`,  `ossObjectName`, or `zipFile` forces deletion of the existing layer version and creation of a new layer version.
 	SkipDestroy pulumi.BoolPtrInput
-	// The ZIP package of the function code that is encoded in the Base64 format.
+	// The ZIP package of the function code that is encoded in the Base64 format. It conflicts with `ossObjectName` and `ossBucketName`.
 	//
 	// > **NOTE:** `zipFile` and `ossBucketName`, `ossObjectName` cannot be used together.
 	ZipFile pulumi.StringPtrInput
@@ -342,17 +342,17 @@ func (o LayerVersionOutput) ToLayerVersionOutputWithContext(ctx context.Context)
 	return o
 }
 
-// The access mode of Layer Version.
+// (String) The access mode of Layer Version.
 func (o LayerVersionOutput) Acl() pulumi.StringOutput {
 	return o.ApplyT(func(v *LayerVersion) pulumi.StringOutput { return v.Acl }).(pulumi.StringOutput)
 }
 
-// The arn of Layer Version.
+// (String) The arn of Layer Version.
 func (o LayerVersionOutput) Arn() pulumi.StringOutput {
 	return o.ApplyT(func(v *LayerVersion) pulumi.StringOutput { return v.Arn }).(pulumi.StringOutput)
 }
 
-// The checksum of the layer code package.
+// (String) The checksum of the layer code package.
 func (o LayerVersionOutput) CodeCheckSum() pulumi.StringOutput {
 	return o.ApplyT(func(v *LayerVersion) pulumi.StringOutput { return v.CodeCheckSum }).(pulumi.StringOutput)
 }
@@ -372,12 +372,12 @@ func (o LayerVersionOutput) LayerName() pulumi.StringOutput {
 	return o.ApplyT(func(v *LayerVersion) pulumi.StringOutput { return v.LayerName }).(pulumi.StringOutput)
 }
 
-// The name of the OSS bucket that stores the ZIP package of the function code.
+// The name of the OSS bucket that stores the ZIP package of the function code. It conflicts with `zipFile`.
 func (o LayerVersionOutput) OssBucketName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *LayerVersion) pulumi.StringPtrOutput { return v.OssBucketName }).(pulumi.StringPtrOutput)
 }
 
-// The name of the OSS object (ZIP package) that contains the function code.
+// The name of the OSS object (ZIP package) that contains the function code. It conflicts with `zipFile`.
 func (o LayerVersionOutput) OssObjectName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *LayerVersion) pulumi.StringPtrOutput { return v.OssObjectName }).(pulumi.StringPtrOutput)
 }
@@ -387,12 +387,12 @@ func (o LayerVersionOutput) SkipDestroy() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *LayerVersion) pulumi.BoolPtrOutput { return v.SkipDestroy }).(pulumi.BoolPtrOutput)
 }
 
-// The version of Layer Version.
+// (String) The version of Layer Version.
 func (o LayerVersionOutput) Version() pulumi.StringOutput {
 	return o.ApplyT(func(v *LayerVersion) pulumi.StringOutput { return v.Version }).(pulumi.StringOutput)
 }
 
-// The ZIP package of the function code that is encoded in the Base64 format.
+// The ZIP package of the function code that is encoded in the Base64 format. It conflicts with `ossObjectName` and `ossBucketName`.
 //
 // > **NOTE:** `zipFile` and `ossBucketName`, `ossObjectName` cannot be used together.
 func (o LayerVersionOutput) ZipFile() pulumi.StringPtrOutput {

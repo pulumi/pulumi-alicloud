@@ -165,7 +165,7 @@ type GetNatFirewallsArgs struct {
 	ProxyName *string `pulumi:"proxyName"`
 	// Region
 	RegionNo *string `pulumi:"regionNo"`
-	// The status of the resource
+	// The status of the NAT firewall. Supported values:
 	Status *string `pulumi:"status"`
 	// The ID of the VPC instance.
 	VpcId *string `pulumi:"vpcId"`
@@ -173,29 +173,29 @@ type GetNatFirewallsArgs struct {
 
 // A collection of values returned by getNatFirewalls.
 type GetNatFirewallsResult struct {
-	// A list of Nat Firewall Entries. Each element contains the following attributes:
+	// A list of Nat Firewall Entries.
 	Firewalls []GetNatFirewallsFirewall `pulumi:"firewalls"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Nat Firewall IDs.
+	// (List) A list of Nat Firewall IDs.
 	Ids  []string `pulumi:"ids"`
 	Lang *string  `pulumi:"lang"`
-	// Member Account ID
+	// (Int) Member Account ID
 	MemberUid *int `pulumi:"memberUid"`
-	// NAT gateway ID
+	// (String) NAT gateway ID
 	NatGatewayId *string `pulumi:"natGatewayId"`
 	OutputFile   *string `pulumi:"outputFile"`
 	PageNumber   *int    `pulumi:"pageNumber"`
 	PageSize     *int    `pulumi:"pageSize"`
-	// NAT firewall ID
+	// (String) NAT firewall ID
 	ProxyId *string `pulumi:"proxyId"`
-	// NAT firewall name
+	// (String) NAT firewall name
 	ProxyName *string `pulumi:"proxyName"`
-	// The region ID of the NAT firewall.
+	// (String) The region ID of the NAT firewall.
 	RegionNo *string `pulumi:"regionNo"`
-	// The status of the NAT firewall.
+	// (String) The status of the NAT firewall.
 	Status *string `pulumi:"status"`
-	// The ID of the VPC instance.
+	// (String) The ID of the VPC instance.
 	VpcId *string `pulumi:"vpcId"`
 }
 
@@ -226,7 +226,7 @@ type GetNatFirewallsOutputArgs struct {
 	ProxyName pulumi.StringPtrInput `pulumi:"proxyName"`
 	// Region
 	RegionNo pulumi.StringPtrInput `pulumi:"regionNo"`
-	// The status of the resource
+	// The status of the NAT firewall. Supported values:
 	Status pulumi.StringPtrInput `pulumi:"status"`
 	// The ID of the VPC instance.
 	VpcId pulumi.StringPtrInput `pulumi:"vpcId"`
@@ -251,7 +251,7 @@ func (o GetNatFirewallsResultOutput) ToGetNatFirewallsResultOutputWithContext(ct
 	return o
 }
 
-// A list of Nat Firewall Entries. Each element contains the following attributes:
+// A list of Nat Firewall Entries.
 func (o GetNatFirewallsResultOutput) Firewalls() GetNatFirewallsFirewallArrayOutput {
 	return o.ApplyT(func(v GetNatFirewallsResult) []GetNatFirewallsFirewall { return v.Firewalls }).(GetNatFirewallsFirewallArrayOutput)
 }
@@ -261,7 +261,7 @@ func (o GetNatFirewallsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNatFirewallsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Nat Firewall IDs.
+// (List) A list of Nat Firewall IDs.
 func (o GetNatFirewallsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetNatFirewallsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -270,12 +270,12 @@ func (o GetNatFirewallsResultOutput) Lang() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNatFirewallsResult) *string { return v.Lang }).(pulumi.StringPtrOutput)
 }
 
-// Member Account ID
+// (Int) Member Account ID
 func (o GetNatFirewallsResultOutput) MemberUid() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetNatFirewallsResult) *int { return v.MemberUid }).(pulumi.IntPtrOutput)
 }
 
-// NAT gateway ID
+// (String) NAT gateway ID
 func (o GetNatFirewallsResultOutput) NatGatewayId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNatFirewallsResult) *string { return v.NatGatewayId }).(pulumi.StringPtrOutput)
 }
@@ -292,27 +292,27 @@ func (o GetNatFirewallsResultOutput) PageSize() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetNatFirewallsResult) *int { return v.PageSize }).(pulumi.IntPtrOutput)
 }
 
-// NAT firewall ID
+// (String) NAT firewall ID
 func (o GetNatFirewallsResultOutput) ProxyId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNatFirewallsResult) *string { return v.ProxyId }).(pulumi.StringPtrOutput)
 }
 
-// NAT firewall name
+// (String) NAT firewall name
 func (o GetNatFirewallsResultOutput) ProxyName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNatFirewallsResult) *string { return v.ProxyName }).(pulumi.StringPtrOutput)
 }
 
-// The region ID of the NAT firewall.
+// (String) The region ID of the NAT firewall.
 func (o GetNatFirewallsResultOutput) RegionNo() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNatFirewallsResult) *string { return v.RegionNo }).(pulumi.StringPtrOutput)
 }
 
-// The status of the NAT firewall.
+// (String) The status of the NAT firewall.
 func (o GetNatFirewallsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNatFirewallsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the VPC instance.
+// (String) The ID of the VPC instance.
 func (o GetNatFirewallsResultOutput) VpcId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNatFirewallsResult) *string { return v.VpcId }).(pulumi.StringPtrOutput)
 }

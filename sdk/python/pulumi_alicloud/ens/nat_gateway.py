@@ -30,8 +30,15 @@ class NatGatewayArgs:
         :param pulumi.Input[_builtins.str] ens_region_id: The ID of the ENS node.
         :param pulumi.Input[_builtins.str] network_id: The network ID.
         :param pulumi.Input[_builtins.str] vswitch_id: The vSwitch ID.
-        :param pulumi.Input[_builtins.str] instance_type: NAT specifications. Value: `enat.default`.
-        :param pulumi.Input[_builtins.str] nat_name: The name of the NAT gateway. The length is 1 to 128 characters, but it cannot start with 'http:// 'or 'https.
+        :param pulumi.Input[_builtins.str] instance_type: NAT specifications. Supported values:
+               - `enat.default`: Default NAT specification.
+               - `enat.s1.small`: NAT s1.small specification.
+               - `enat.s1.medium`: NAT s1.medium specification.
+               - `enat.s2.small`: NAT s2.small specification.
+               - `enat.s2.medium`: NAT s2.medium specification.
+               
+               Default value: `enat.default`.
+        :param pulumi.Input[_builtins.str] nat_name: The name of the NAT gateway. The length is 1 to 128 characters, but it cannot start with `http://` or `https`.
         """
         pulumi.set(__self__, "ens_region_id", ens_region_id)
         pulumi.set(__self__, "network_id", network_id)
@@ -81,7 +88,14 @@ class NatGatewayArgs:
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        NAT specifications. Value: `enat.default`.
+        NAT specifications. Supported values:
+        - `enat.default`: Default NAT specification.
+        - `enat.s1.small`: NAT s1.small specification.
+        - `enat.s1.medium`: NAT s1.medium specification.
+        - `enat.s2.small`: NAT s2.small specification.
+        - `enat.s2.medium`: NAT s2.medium specification.
+
+        Default value: `enat.default`.
         """
         return pulumi.get(self, "instance_type")
 
@@ -93,7 +107,7 @@ class NatGatewayArgs:
     @pulumi.getter(name="natName")
     def nat_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the NAT gateway. The length is 1 to 128 characters, but it cannot start with 'http:// 'or 'https.
+        The name of the NAT gateway. The length is 1 to 128 characters, but it cannot start with `http://` or `https`.
         """
         return pulumi.get(self, "nat_name")
 
@@ -114,10 +128,17 @@ class _NatGatewayState:
         """
         Input properties used for looking up and filtering NatGateway resources.
 
-        :param pulumi.Input[_builtins.str] create_time: Creation time. UTC time, in the format of YYYY-MM-DDThh:mm:ssZ.
+        :param pulumi.Input[_builtins.str] create_time: (String) Creation time. UTC time, in the format of YYYY-MM-DDThh:mm:ssZ.
         :param pulumi.Input[_builtins.str] ens_region_id: The ID of the ENS node.
-        :param pulumi.Input[_builtins.str] instance_type: NAT specifications. Value: `enat.default`.
-        :param pulumi.Input[_builtins.str] nat_name: The name of the NAT gateway. The length is 1 to 128 characters, but it cannot start with 'http:// 'or 'https.
+        :param pulumi.Input[_builtins.str] instance_type: NAT specifications. Supported values:
+               - `enat.default`: Default NAT specification.
+               - `enat.s1.small`: NAT s1.small specification.
+               - `enat.s1.medium`: NAT s1.medium specification.
+               - `enat.s2.small`: NAT s2.small specification.
+               - `enat.s2.medium`: NAT s2.medium specification.
+               
+               Default value: `enat.default`.
+        :param pulumi.Input[_builtins.str] nat_name: The name of the NAT gateway. The length is 1 to 128 characters, but it cannot start with `http://` or `https`.
         :param pulumi.Input[_builtins.str] network_id: The network ID.
         :param pulumi.Input[_builtins.str] vswitch_id: The vSwitch ID.
         """
@@ -138,7 +159,7 @@ class _NatGatewayState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Creation time. UTC time, in the format of YYYY-MM-DDThh:mm:ssZ.
+        (String) Creation time. UTC time, in the format of YYYY-MM-DDThh:mm:ssZ.
         """
         return pulumi.get(self, "create_time")
 
@@ -162,7 +183,14 @@ class _NatGatewayState:
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        NAT specifications. Value: `enat.default`.
+        NAT specifications. Supported values:
+        - `enat.default`: Default NAT specification.
+        - `enat.s1.small`: NAT s1.small specification.
+        - `enat.s1.medium`: NAT s1.medium specification.
+        - `enat.s2.small`: NAT s2.small specification.
+        - `enat.s2.medium`: NAT s2.medium specification.
+
+        Default value: `enat.default`.
         """
         return pulumi.get(self, "instance_type")
 
@@ -174,7 +202,7 @@ class _NatGatewayState:
     @pulumi.getter(name="natName")
     def nat_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the NAT gateway. The length is 1 to 128 characters, but it cannot start with 'http:// 'or 'https.
+        The name of the NAT gateway. The length is 1 to 128 characters, but it cannot start with `http://` or `https`.
         """
         return pulumi.get(self, "nat_name")
 
@@ -275,8 +303,15 @@ class NatGateway(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] ens_region_id: The ID of the ENS node.
-        :param pulumi.Input[_builtins.str] instance_type: NAT specifications. Value: `enat.default`.
-        :param pulumi.Input[_builtins.str] nat_name: The name of the NAT gateway. The length is 1 to 128 characters, but it cannot start with 'http:// 'or 'https.
+        :param pulumi.Input[_builtins.str] instance_type: NAT specifications. Supported values:
+               - `enat.default`: Default NAT specification.
+               - `enat.s1.small`: NAT s1.small specification.
+               - `enat.s1.medium`: NAT s1.medium specification.
+               - `enat.s2.small`: NAT s2.small specification.
+               - `enat.s2.medium`: NAT s2.medium specification.
+               
+               Default value: `enat.default`.
+        :param pulumi.Input[_builtins.str] nat_name: The name of the NAT gateway. The length is 1 to 128 characters, but it cannot start with `http://` or `https`.
         :param pulumi.Input[_builtins.str] network_id: The network ID.
         :param pulumi.Input[_builtins.str] vswitch_id: The vSwitch ID.
         """
@@ -403,10 +438,17 @@ class NatGateway(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: Creation time. UTC time, in the format of YYYY-MM-DDThh:mm:ssZ.
+        :param pulumi.Input[_builtins.str] create_time: (String) Creation time. UTC time, in the format of YYYY-MM-DDThh:mm:ssZ.
         :param pulumi.Input[_builtins.str] ens_region_id: The ID of the ENS node.
-        :param pulumi.Input[_builtins.str] instance_type: NAT specifications. Value: `enat.default`.
-        :param pulumi.Input[_builtins.str] nat_name: The name of the NAT gateway. The length is 1 to 128 characters, but it cannot start with 'http:// 'or 'https.
+        :param pulumi.Input[_builtins.str] instance_type: NAT specifications. Supported values:
+               - `enat.default`: Default NAT specification.
+               - `enat.s1.small`: NAT s1.small specification.
+               - `enat.s1.medium`: NAT s1.medium specification.
+               - `enat.s2.small`: NAT s2.small specification.
+               - `enat.s2.medium`: NAT s2.medium specification.
+               
+               Default value: `enat.default`.
+        :param pulumi.Input[_builtins.str] nat_name: The name of the NAT gateway. The length is 1 to 128 characters, but it cannot start with `http://` or `https`.
         :param pulumi.Input[_builtins.str] network_id: The network ID.
         :param pulumi.Input[_builtins.str] vswitch_id: The vSwitch ID.
         """
@@ -444,7 +486,7 @@ class NatGateway(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        Creation time. UTC time, in the format of YYYY-MM-DDThh:mm:ssZ.
+        (String) Creation time. UTC time, in the format of YYYY-MM-DDThh:mm:ssZ.
         """
         return pulumi.get(self, "create_time")
 
@@ -460,7 +502,14 @@ class NatGateway(pulumi.CustomResource):
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> pulumi.Output[_builtins.str]:
         """
-        NAT specifications. Value: `enat.default`.
+        NAT specifications. Supported values:
+        - `enat.default`: Default NAT specification.
+        - `enat.s1.small`: NAT s1.small specification.
+        - `enat.s1.medium`: NAT s1.medium specification.
+        - `enat.s2.small`: NAT s2.small specification.
+        - `enat.s2.medium`: NAT s2.medium specification.
+
+        Default value: `enat.default`.
         """
         return pulumi.get(self, "instance_type")
 
@@ -468,7 +517,7 @@ class NatGateway(pulumi.CustomResource):
     @pulumi.getter(name="natName")
     def nat_name(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The name of the NAT gateway. The length is 1 to 128 characters, but it cannot start with 'http:// 'or 'https.
+        The name of the NAT gateway. The length is 1 to 128 characters, but it cannot start with `http://` or `https`.
         """
         return pulumi.get(self, "nat_name")
 

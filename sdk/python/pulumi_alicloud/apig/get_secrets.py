@@ -60,7 +60,7 @@ class GetSecretsResult:
     @pulumi.getter(name="gatewayType")
     def gateway_type(self) -> Optional[_builtins.str]:
         """
-        The gateway type.
+        (String) The gateway type.
         """
         return pulumi.get(self, "gateway_type")
 
@@ -91,7 +91,7 @@ class GetSecretsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Secret names.
+        (List) A list of Secret names.
         """
         return pulumi.get(self, "names")
 
@@ -104,7 +104,7 @@ class GetSecretsResult:
     @pulumi.getter
     def secrets(self) -> Sequence['outputs.GetSecretsSecretResult']:
         """
-        A list of Secrets. Each element contains the following attributes:
+        A list of Secrets.
         """
         return pulumi.get(self, "secrets")
 
@@ -112,7 +112,7 @@ class GetSecretsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the secret.
+        (String) The status of the secret.
         """
         return pulumi.get(self, "status")
 

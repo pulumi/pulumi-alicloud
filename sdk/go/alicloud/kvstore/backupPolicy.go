@@ -116,7 +116,7 @@ type BackupPolicy struct {
 
 	// Backup Cycle. Allowed values: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.
 	BackupPeriods pulumi.StringArrayOutput `pulumi:"backupPeriods"`
-	// Backup time, in the format of HH:mmZ- HH:mm Z.
+	// Backup time, in the format of HH:mmZ- HH:mm Z. Default Value: `02:00Z-03:00Z`.
 	BackupTime pulumi.StringPtrOutput `pulumi:"backupTime"`
 	// The id of Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance.
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
@@ -157,7 +157,7 @@ func GetBackupPolicy(ctx *pulumi.Context,
 type backupPolicyState struct {
 	// Backup Cycle. Allowed values: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.
 	BackupPeriods []string `pulumi:"backupPeriods"`
-	// Backup time, in the format of HH:mmZ- HH:mm Z.
+	// Backup time, in the format of HH:mmZ- HH:mm Z. Default Value: `02:00Z-03:00Z`.
 	BackupTime *string `pulumi:"backupTime"`
 	// The id of Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance.
 	InstanceId *string `pulumi:"instanceId"`
@@ -166,7 +166,7 @@ type backupPolicyState struct {
 type BackupPolicyState struct {
 	// Backup Cycle. Allowed values: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.
 	BackupPeriods pulumi.StringArrayInput
-	// Backup time, in the format of HH:mmZ- HH:mm Z.
+	// Backup time, in the format of HH:mmZ- HH:mm Z. Default Value: `02:00Z-03:00Z`.
 	BackupTime pulumi.StringPtrInput
 	// The id of Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance.
 	InstanceId pulumi.StringPtrInput
@@ -185,7 +185,7 @@ func BackupPolicyExists(ctx *pulumi.Context,
 type backupPolicyArgs struct {
 	// Backup Cycle. Allowed values: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.
 	BackupPeriods []string `pulumi:"backupPeriods"`
-	// Backup time, in the format of HH:mmZ- HH:mm Z.
+	// Backup time, in the format of HH:mmZ- HH:mm Z. Default Value: `02:00Z-03:00Z`.
 	BackupTime *string `pulumi:"backupTime"`
 	// The id of Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance.
 	InstanceId string `pulumi:"instanceId"`
@@ -195,7 +195,7 @@ type backupPolicyArgs struct {
 type BackupPolicyArgs struct {
 	// Backup Cycle. Allowed values: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.
 	BackupPeriods pulumi.StringArrayInput
-	// Backup time, in the format of HH:mmZ- HH:mm Z.
+	// Backup time, in the format of HH:mmZ- HH:mm Z. Default Value: `02:00Z-03:00Z`.
 	BackupTime pulumi.StringPtrInput
 	// The id of Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance.
 	InstanceId pulumi.StringInput
@@ -293,7 +293,7 @@ func (o BackupPolicyOutput) BackupPeriods() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *BackupPolicy) pulumi.StringArrayOutput { return v.BackupPeriods }).(pulumi.StringArrayOutput)
 }
 
-// Backup time, in the format of HH:mmZ- HH:mm Z.
+// Backup time, in the format of HH:mmZ- HH:mm Z. Default Value: `02:00Z-03:00Z`.
 func (o BackupPolicyOutput) BackupTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *BackupPolicy) pulumi.StringPtrOutput { return v.BackupTime }).(pulumi.StringPtrOutput)
 }

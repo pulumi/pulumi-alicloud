@@ -153,14 +153,14 @@ type GetVariablesResult struct {
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Variable names.
+	// (List) A list of Variable names.
 	Names []string `pulumi:"names"`
-	// The name of the namespace.
+	// (String) The name of the namespace.
 	Namespace  string  `pulumi:"namespace"`
 	OutputFile *string `pulumi:"outputFile"`
-	// A list of Variables. Each element contains the following attributes:
+	// A list of Variables.
 	Variables []GetVariablesVariable `pulumi:"variables"`
-	// The workspace ID.
+	// (String) The workspace ID.
 	Workspace string `pulumi:"workspace"`
 }
 
@@ -215,12 +215,12 @@ func (o GetVariablesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVariablesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Variable names.
+// (List) A list of Variable names.
 func (o GetVariablesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetVariablesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
 
-// The name of the namespace.
+// (String) The name of the namespace.
 func (o GetVariablesResultOutput) Namespace() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVariablesResult) string { return v.Namespace }).(pulumi.StringOutput)
 }
@@ -229,12 +229,12 @@ func (o GetVariablesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVariablesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of Variables. Each element contains the following attributes:
+// A list of Variables.
 func (o GetVariablesResultOutput) Variables() GetVariablesVariableArrayOutput {
 	return o.ApplyT(func(v GetVariablesResult) []GetVariablesVariable { return v.Variables }).(GetVariablesVariableArrayOutput)
 }
 
-// The workspace ID.
+// (String) The workspace ID.
 func (o GetVariablesResultOutput) Workspace() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVariablesResult) string { return v.Workspace }).(pulumi.StringOutput)
 }

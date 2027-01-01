@@ -51,7 +51,7 @@ class GetUserProvisioningEventsResult:
     @pulumi.getter(name="directoryId")
     def directory_id(self) -> _builtins.str:
         """
-        Directory ID
+        (String) Directory ID
         """
         return pulumi.get(self, "directory_id")
 
@@ -59,7 +59,7 @@ class GetUserProvisioningEventsResult:
     @pulumi.getter
     def events(self) -> Sequence['outputs.GetUserProvisioningEventsEventResult']:
         """
-        A list of User Provisioning Event Entries. Each element contains the following attributes:
+        A list of User Provisioning Event Entries.
         """
         return pulumi.get(self, "events")
 
@@ -75,7 +75,7 @@ class GetUserProvisioningEventsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of User Provisioning Event IDs.
+        (List) A list of User Provisioning Event IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -88,7 +88,7 @@ class GetUserProvisioningEventsResult:
     @pulumi.getter(name="userProvisioningId")
     def user_provisioning_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the User Provisioning.
+        (String) The ID of the User Provisioning.
         """
         return pulumi.get(self, "user_provisioning_id")
 

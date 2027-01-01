@@ -100,14 +100,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:ackone/cluster:Cluster")
 public class Cluster extends com.pulumi.resources.CustomResource {
     /**
-     * (Available since v1.243.0) Whether to enable ArgoCD. Default to true. Only valid when `profile` is &#39;Default&#39;. It has to be false when cluster is deleted.
+     * (Available since v1.243.0) Whether to enable ArgoCD. Default to `true`. Only valid when `profile` is `Default`. It has to be false when cluster is deleted.
      * 
      */
     @Export(name="argocdEnabled", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> argocdEnabled;
 
     /**
-     * @return (Available since v1.243.0) Whether to enable ArgoCD. Default to true. Only valid when `profile` is &#39;Default&#39;. It has to be false when cluster is deleted.
+     * @return (Available since v1.243.0) Whether to enable ArgoCD. Default to `true`. Only valid when `profile` is `Default`. It has to be false when cluster is deleted.
      * 
      */
     public Output<Boolean> argocdEnabled() {
@@ -128,14 +128,14 @@ public class Cluster extends com.pulumi.resources.CustomResource {
         return this.clusterName;
     }
     /**
-     * Cluster creation time.
+     * (String) Cluster creation time.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return Cluster creation time.
+     * @return (String) Cluster creation time.
      * 
      */
     public Output<String> createTime() {
@@ -156,32 +156,32 @@ public class Cluster extends com.pulumi.resources.CustomResource {
         return this.network;
     }
     /**
-     * Cluster attributes. Valid values: &#39;Default&#39;, &#39;XFlow&#39;.
+     * Cluster attributes. Valid values: `Default`, `XFlow`.
      * 
-     * **Note**: When profile is Default, vswitches might not be deleted when cluster is deleted because there are some remaining resources in the vswitches. We are still fixing this problem.
+     * &gt; **NOTE:** When profile is Default, vswitches might not be deleted when cluster is deleted because there are some remaining resources in the vswitches. We are still fixing this problem.
      * 
      */
     @Export(name="profile", refs={String.class}, tree="[0]")
     private Output<String> profile;
 
     /**
-     * @return Cluster attributes. Valid values: &#39;Default&#39;, &#39;XFlow&#39;.
+     * @return Cluster attributes. Valid values: `Default`, `XFlow`.
      * 
-     * **Note**: When profile is Default, vswitches might not be deleted when cluster is deleted because there are some remaining resources in the vswitches. We are still fixing this problem.
+     * &gt; **NOTE:** When profile is Default, vswitches might not be deleted when cluster is deleted because there are some remaining resources in the vswitches. We are still fixing this problem.
      * 
      */
     public Output<String> profile() {
         return this.profile;
     }
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Output<String> status() {

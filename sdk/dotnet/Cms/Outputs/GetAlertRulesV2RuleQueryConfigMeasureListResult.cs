@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Cms.Outputs
     public sealed class GetAlertRulesV2RuleQueryConfigMeasureListResult
     {
         /// <summary>
-        /// Grouping dimension list.
+        /// (List) Grouping dimension list.
         /// </summary>
         public readonly ImmutableArray<string> GroupBies;
         /// <summary>
-        /// APM metric code.
+        /// (String) APM metric code.
         /// </summary>
         public readonly string MeasureCode;
         /// <summary>
-        /// Query Time Window (Seconds).
+        /// (Int) Query Time Window (Seconds).
         /// </summary>
         public readonly int WindowSecs;
 

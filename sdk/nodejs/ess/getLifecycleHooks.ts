@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides available lifecycle hook resources.
  *
- * > **NOTE:** Available in 1.72.0+
+ * > **NOTE:** Available since v1.72.0+.
  *
  * ## Example Usage
  *
@@ -62,7 +62,7 @@ export interface GetLifecycleHooksArgs {
  */
 export interface GetLifecycleHooksResult {
     /**
-     * A list of lifecycle hooks. Each element contains the following attributes:
+     * A list of lifecycle hooks.
      */
     readonly hooks: outputs.ess.GetLifecycleHooksHook[];
     /**
@@ -70,24 +70,24 @@ export interface GetLifecycleHooksResult {
      */
     readonly id: string;
     /**
-     * A list of lifecycle hook ids.
+     * (List) A list of lifecycle hook ids.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of lifecycle hook names.
+     * (List) A list of lifecycle hook names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * ID of the scaling group.
+     * (String) ID of the scaling group.
      */
     readonly scalingGroupId?: string;
 }
 /**
  * This data source provides available lifecycle hook resources.
  *
- * > **NOTE:** Available in 1.72.0+
+ * > **NOTE:** Available since v1.72.0+.
  *
  * ## Example Usage
  *

@@ -61,9 +61,7 @@ namespace Pulumi.AliCloud.ThreatDetection
     public partial class ClientUserDefineRule : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The operation type. Value:
-        /// - **0**: plus White
-        /// - **1**: Plus Black.
+        /// The operation type. Supported values:
         /// </summary>
         [Output("actionType")]
         public Output<int> ActionType { get; private set; } = null!;
@@ -81,7 +79,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         public Output<string?> Cmdline { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the resource.
+        /// (Int) The creation time of the resource.
         /// </summary>
         [Output("createTime")]
         public Output<int> CreateTime { get; private set; } = null!;
@@ -124,9 +122,6 @@ namespace Pulumi.AliCloud.ThreatDetection
 
         /// <summary>
         /// The operating system type. Value:
-        /// - **windows**:widows
-        /// - **linux**:linux
-        /// - **all**: all.
         /// </summary>
         [Output("platform")]
         public Output<string> Platform { get; private set; } = null!;
@@ -156,14 +151,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         public Output<string?> RegistryKey { get; private set; } = null!;
 
         /// <summary>
-        /// The rule type. Value:
-        /// - **1**: Process hash
-        /// - **2**: command line
-        /// - **3**: Process network
-        /// - **4**: File reading and writing
-        /// - **5**: Operate the registry
-        /// - **6**: Load Dynamic Link Library
-        /// - **7**: File Rename.
+        /// The rule type. Supported values:
         /// </summary>
         [Output("type")]
         public Output<int> Type { get; private set; } = null!;
@@ -215,9 +203,7 @@ namespace Pulumi.AliCloud.ThreatDetection
     public sealed class ClientUserDefineRuleArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The operation type. Value:
-        /// - **0**: plus White
-        /// - **1**: Plus Black.
+        /// The operation type. Supported values:
         /// </summary>
         [Input("actionType", required: true)]
         public Input<int> ActionType { get; set; } = null!;
@@ -272,9 +258,6 @@ namespace Pulumi.AliCloud.ThreatDetection
 
         /// <summary>
         /// The operating system type. Value:
-        /// - **windows**:widows
-        /// - **linux**:linux
-        /// - **all**: all.
         /// </summary>
         [Input("platform", required: true)]
         public Input<string> Platform { get; set; } = null!;
@@ -304,14 +287,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         public Input<string>? RegistryKey { get; set; }
 
         /// <summary>
-        /// The rule type. Value:
-        /// - **1**: Process hash
-        /// - **2**: command line
-        /// - **3**: Process network
-        /// - **4**: File reading and writing
-        /// - **5**: Operate the registry
-        /// - **6**: Load Dynamic Link Library
-        /// - **7**: File Rename.
+        /// The rule type. Supported values:
         /// </summary>
         [Input("type", required: true)]
         public Input<int> Type { get; set; } = null!;
@@ -325,9 +301,7 @@ namespace Pulumi.AliCloud.ThreatDetection
     public sealed class ClientUserDefineRuleState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The operation type. Value:
-        /// - **0**: plus White
-        /// - **1**: Plus Black.
+        /// The operation type. Supported values:
         /// </summary>
         [Input("actionType")]
         public Input<int>? ActionType { get; set; }
@@ -345,7 +319,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         public Input<string>? Cmdline { get; set; }
 
         /// <summary>
-        /// The creation time of the resource.
+        /// (Int) The creation time of the resource.
         /// </summary>
         [Input("createTime")]
         public Input<int>? CreateTime { get; set; }
@@ -388,9 +362,6 @@ namespace Pulumi.AliCloud.ThreatDetection
 
         /// <summary>
         /// The operating system type. Value:
-        /// - **windows**:widows
-        /// - **linux**:linux
-        /// - **all**: all.
         /// </summary>
         [Input("platform")]
         public Input<string>? Platform { get; set; }
@@ -420,14 +391,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         public Input<string>? RegistryKey { get; set; }
 
         /// <summary>
-        /// The rule type. Value:
-        /// - **1**: Process hash
-        /// - **2**: command line
-        /// - **3**: Process network
-        /// - **4**: File reading and writing
-        /// - **5**: Operate the registry
-        /// - **6**: Load Dynamic Link Library
-        /// - **7**: File Rename.
+        /// The rule type. Supported values:
         /// </summary>
         [Input("type")]
         public Input<int>? Type { get; set; }

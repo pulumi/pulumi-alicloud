@@ -16,14 +16,14 @@ public final class CollectionPolicyDataConfigArgs extends com.pulumi.resources.R
     public static final CollectionPolicyDataConfigArgs Empty = new CollectionPolicyDataConfigArgs();
 
     /**
-     * This setting is valid only when the log type is a global log type—for example, when productCode is sls.
+     * (String) This setting is valid only when the log type is a global log type—for example, when productCode is sls.
      * 
      */
     @Import(name="dataProject")
     private @Nullable Output<String> dataProject;
 
     /**
-     * @return This setting is valid only when the log type is a global log type—for example, when productCode is sls.
+     * @return (String) This setting is valid only when the log type is a global log type—for example, when productCode is sls.
      * 
      */
     public Optional<Output<String>> dataProject() {
@@ -71,7 +71,7 @@ public final class CollectionPolicyDataConfigArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param dataProject This setting is valid only when the log type is a global log type—for example, when productCode is sls.
+         * @param dataProject (String) This setting is valid only when the log type is a global log type—for example, when productCode is sls.
          * 
          * @return builder
          * 
@@ -82,7 +82,7 @@ public final class CollectionPolicyDataConfigArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param dataProject This setting is valid only when the log type is a global log type—for example, when productCode is sls.
+         * @param dataProject (String) This setting is valid only when the log type is a global log type—for example, when productCode is sls.
          * 
          * @return builder
          * 

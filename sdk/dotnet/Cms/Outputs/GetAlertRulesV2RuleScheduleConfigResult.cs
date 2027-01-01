@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Cms.Outputs
     public sealed class GetAlertRulesV2RuleScheduleConfigResult
     {
         /// <summary>
-        /// The scheduling interval in seconds.
+        /// (Int) The scheduling interval in seconds.
         /// </summary>
         public readonly int IntervalSecs;
         /// <summary>
-        /// The scheduling type.
+        /// (String) The scheduling type.
         /// </summary>
         public readonly string Type;
 

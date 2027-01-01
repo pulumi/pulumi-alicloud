@@ -70,7 +70,9 @@ namespace Pulumi.AliCloud.ThreatDetection
     public partial class ImageEventOperation : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The rule conditions. The value is in the JSON format. For more information, see [How to use it](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-addimageeventoperation). **NOTE:** From version 1.255.0, `Conditions` can be modified.
+        /// The rule conditions. The value is in the JSON format. For more information, see [How to use it](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-addimageeventoperation).
+        /// 
+        /// &gt; **NOTE:** From version 1.255.0, `Conditions` can be modified.
         /// </summary>
         [Output("conditions")]
         public Output<string> Conditions { get; private set; } = null!;
@@ -88,7 +90,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         public Output<string?> EventName { get; private set; } = null!;
 
         /// <summary>
-        /// The alert type.
+        /// The alert type. Valid values: `sensitiveFile`, `maliciousFile`, `buildRisk`.
         /// </summary>
         [Output("eventType")]
         public Output<string> EventType { get; private set; } = null!;
@@ -100,7 +102,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         public Output<string?> Note { get; private set; } = null!;
 
         /// <summary>
-        /// The operation code.
+        /// The operation code. Valid values: `Whitelist`.
         /// </summary>
         [Output("operationCode")]
         public Output<string> OperationCode { get; private set; } = null!;
@@ -164,7 +166,9 @@ namespace Pulumi.AliCloud.ThreatDetection
     public sealed class ImageEventOperationArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The rule conditions. The value is in the JSON format. For more information, see [How to use it](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-addimageeventoperation). **NOTE:** From version 1.255.0, `Conditions` can be modified.
+        /// The rule conditions. The value is in the JSON format. For more information, see [How to use it](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-addimageeventoperation).
+        /// 
+        /// &gt; **NOTE:** From version 1.255.0, `Conditions` can be modified.
         /// </summary>
         [Input("conditions", required: true)]
         public Input<string> Conditions { get; set; } = null!;
@@ -182,7 +186,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         public Input<string>? EventName { get; set; }
 
         /// <summary>
-        /// The alert type.
+        /// The alert type. Valid values: `sensitiveFile`, `maliciousFile`, `buildRisk`.
         /// </summary>
         [Input("eventType", required: true)]
         public Input<string> EventType { get; set; } = null!;
@@ -194,7 +198,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         public Input<string>? Note { get; set; }
 
         /// <summary>
-        /// The operation code.
+        /// The operation code. Valid values: `Whitelist`.
         /// </summary>
         [Input("operationCode", required: true)]
         public Input<string> OperationCode { get; set; } = null!;
@@ -220,7 +224,9 @@ namespace Pulumi.AliCloud.ThreatDetection
     public sealed class ImageEventOperationState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The rule conditions. The value is in the JSON format. For more information, see [How to use it](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-addimageeventoperation). **NOTE:** From version 1.255.0, `Conditions` can be modified.
+        /// The rule conditions. The value is in the JSON format. For more information, see [How to use it](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-addimageeventoperation).
+        /// 
+        /// &gt; **NOTE:** From version 1.255.0, `Conditions` can be modified.
         /// </summary>
         [Input("conditions")]
         public Input<string>? Conditions { get; set; }
@@ -238,7 +244,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         public Input<string>? EventName { get; set; }
 
         /// <summary>
-        /// The alert type.
+        /// The alert type. Valid values: `sensitiveFile`, `maliciousFile`, `buildRisk`.
         /// </summary>
         [Input("eventType")]
         public Input<string>? EventType { get; set; }
@@ -250,7 +256,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         public Input<string>? Note { get; set; }
 
         /// <summary>
-        /// The operation code.
+        /// The operation code. Valid values: `Whitelist`.
         /// </summary>
         [Input("operationCode")]
         public Input<string>? OperationCode { get; set; }

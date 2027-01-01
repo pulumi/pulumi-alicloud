@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.Apig.Outputs
     public sealed class GetServicesServiceOutlierDetectionConfigResult
     {
         /// <summary>
-        /// Base ejection time.
+        /// (Int) Base ejection time.
         /// </summary>
         public readonly int BaseEjectionTime;
         /// <summary>
-        /// Whether to enable outlier detection.
+        /// (Bool) Whether to enable outlier detection.
         /// </summary>
         public readonly bool Enable;
         /// <summary>
-        /// Failure percentage minimum hosts.
+        /// (Int) Failure percentage minimum hosts.
         /// </summary>
         public readonly int FailurePercentageMinimumHosts;
         /// <summary>
-        /// Failure percentage threshold.
+        /// (Int) Failure percentage threshold.
         /// </summary>
         public readonly int FailurePercentageThreshold;
         /// <summary>
-        /// Detection interval.
+        /// (Int) Detection interval.
         /// </summary>
         public readonly int Interval;
 

@@ -218,7 +218,7 @@ namespace Pulumi.AliCloud.Ga
     {
         public readonly string AcceleratorId;
         /// <summary>
-        /// A list of Ga Forwarding Rules. Each element contains the following attributes:
+        /// A list of Ga Forwarding Rules.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetForwardingRulesForwardingRuleResult> ForwardingRules;
         /// <summary>
@@ -227,7 +227,7 @@ namespace Pulumi.AliCloud.Ga
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// The ID of the listener.
+        /// (String) The ID of the listener.
         /// </summary>
         public readonly string ListenerId;
         public readonly string? OutputFile;

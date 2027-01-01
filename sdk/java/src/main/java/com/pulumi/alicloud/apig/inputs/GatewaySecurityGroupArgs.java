@@ -16,14 +16,14 @@ public final class GatewaySecurityGroupArgs extends com.pulumi.resources.Resourc
     public static final GatewaySecurityGroupArgs Empty = new GatewaySecurityGroupArgs();
 
     /**
-     * The name of the availability zone for the gateway.
+     * (String) The name of the availability zone for the gateway.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return The name of the availability zone for the gateway.
+     * @return (String) The name of the availability zone for the gateway.
      * 
      */
     public Optional<Output<String>> name() {
@@ -31,14 +31,14 @@ public final class GatewaySecurityGroupArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The ID of the security group.
+     * (String) The ID of the security group.
      * 
      */
     @Import(name="securityGroupId")
     private @Nullable Output<String> securityGroupId;
 
     /**
-     * @return The ID of the security group.
+     * @return (String) The ID of the security group.
      * 
      */
     public Optional<Output<String>> securityGroupId() {
@@ -71,7 +71,7 @@ public final class GatewaySecurityGroupArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param name The name of the availability zone for the gateway.
+         * @param name (String) The name of the availability zone for the gateway.
          * 
          * @return builder
          * 
@@ -82,7 +82,7 @@ public final class GatewaySecurityGroupArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param name The name of the availability zone for the gateway.
+         * @param name (String) The name of the availability zone for the gateway.
          * 
          * @return builder
          * 
@@ -92,7 +92,7 @@ public final class GatewaySecurityGroupArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param securityGroupId The ID of the security group.
+         * @param securityGroupId (String) The ID of the security group.
          * 
          * @return builder
          * 
@@ -103,7 +103,7 @@ public final class GatewaySecurityGroupArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param securityGroupId The ID of the security group.
+         * @param securityGroupId (String) The ID of the security group.
          * 
          * @return builder
          * 

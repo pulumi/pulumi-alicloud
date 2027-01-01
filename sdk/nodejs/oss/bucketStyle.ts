@@ -94,7 +94,7 @@ export class BucketStyle extends pulumi.CustomResource {
      */
     declare public readonly bucket: pulumi.Output<string>;
     /**
-     * Style category, valid values: image, document, video.
+     * Style category, valid values: `image`, `document`, `video`.
      */
     declare public readonly category: pulumi.Output<string>;
     /**
@@ -102,7 +102,7 @@ export class BucketStyle extends pulumi.CustomResource {
      */
     declare public readonly content: pulumi.Output<string>;
     /**
-     * Image Style Creation Time
+     * (String) Image Style Creation Time
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -159,7 +159,7 @@ export interface BucketStyleState {
      */
     bucket?: pulumi.Input<string | undefined>;
     /**
-     * Style category, valid values: image, document, video.
+     * Style category, valid values: `image`, `document`, `video`.
      */
     category?: pulumi.Input<string | undefined>;
     /**
@@ -167,7 +167,7 @@ export interface BucketStyleState {
      */
     content?: pulumi.Input<string | undefined>;
     /**
-     * Image Style Creation Time
+     * (String) Image Style Creation Time
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -185,7 +185,7 @@ export interface BucketStyleArgs {
      */
     bucket: pulumi.Input<string>;
     /**
-     * Style category, valid values: image, document, video.
+     * Style category, valid values: `image`, `document`, `video`.
      */
     category?: pulumi.Input<string | undefined>;
     /**

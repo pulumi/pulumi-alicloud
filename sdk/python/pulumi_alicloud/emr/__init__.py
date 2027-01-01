@@ -11,5 +11,7 @@ from .get_clusters import *
 from .get_disk_types import *
 from .get_instance_types import *
 from .get_main_versions import *
+from .get_serverless_spark_workspaces import *
+from .serverless_spark_workspace import *
 from ._inputs import *
 from . import outputs

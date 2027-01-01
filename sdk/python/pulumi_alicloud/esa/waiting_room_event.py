@@ -378,7 +378,7 @@ class _WaitingRoomEventState:
         :param pulumi.Input[_builtins.str] start_time: The timestamp of the event start time.
         :param pulumi.Input[_builtins.str] status: Enabled status. Value:
         :param pulumi.Input[_builtins.str] total_active_users: Total number of active users.
-        :param pulumi.Input[_builtins.int] waiting_room_event_id: The waiting room event ID, which can be obtained by calling the [ListWaitingRoomEvents](https://help.aliyun.com/document_detail/2850279.html) operation.
+        :param pulumi.Input[_builtins.int] waiting_room_event_id: (Int) The waiting room event ID, which can be obtained by calling the [ListWaitingRoomEvents](https://help.aliyun.com/document_detail/2850279.html) operation.
         :param pulumi.Input[_builtins.str] waiting_room_event_name: Event name, custom event description.
         :param pulumi.Input[_builtins.str] waiting_room_id: Waiting room ID, used to identify a specific waiting room. It can be obtained by calling the [listwaitingroom](https://help.aliyun.com/document_detail/2850279.html) interface.
         :param pulumi.Input[_builtins.str] waiting_room_type: Waiting room type. The following types are supported:
@@ -634,7 +634,7 @@ class _WaitingRoomEventState:
     @pulumi.getter(name="waitingRoomEventId")
     def waiting_room_event_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The waiting room event ID, which can be obtained by calling the [ListWaitingRoomEvents](https://help.aliyun.com/document_detail/2850279.html) operation.
+        (Int) The waiting room event ID, which can be obtained by calling the [ListWaitingRoomEvents](https://help.aliyun.com/document_detail/2850279.html) operation.
         """
         return pulumi.get(self, "waiting_room_event_id")
 
@@ -1031,7 +1031,7 @@ class WaitingRoomEvent(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] start_time: The timestamp of the event start time.
         :param pulumi.Input[_builtins.str] status: Enabled status. Value:
         :param pulumi.Input[_builtins.str] total_active_users: Total number of active users.
-        :param pulumi.Input[_builtins.int] waiting_room_event_id: The waiting room event ID, which can be obtained by calling the [ListWaitingRoomEvents](https://help.aliyun.com/document_detail/2850279.html) operation.
+        :param pulumi.Input[_builtins.int] waiting_room_event_id: (Int) The waiting room event ID, which can be obtained by calling the [ListWaitingRoomEvents](https://help.aliyun.com/document_detail/2850279.html) operation.
         :param pulumi.Input[_builtins.str] waiting_room_event_name: Event name, custom event description.
         :param pulumi.Input[_builtins.str] waiting_room_id: Waiting room ID, used to identify a specific waiting room. It can be obtained by calling the [listwaitingroom](https://help.aliyun.com/document_detail/2850279.html) interface.
         :param pulumi.Input[_builtins.str] waiting_room_type: Waiting room type. The following types are supported:
@@ -1251,7 +1251,7 @@ class WaitingRoomEvent(pulumi.CustomResource):
     @pulumi.getter(name="waitingRoomEventId")
     def waiting_room_event_id(self) -> pulumi.Output[_builtins.int]:
         """
-        The waiting room event ID, which can be obtained by calling the [ListWaitingRoomEvents](https://help.aliyun.com/document_detail/2850279.html) operation.
+        (Int) The waiting room event ID, which can be obtained by calling the [ListWaitingRoomEvents](https://help.aliyun.com/document_detail/2850279.html) operation.
         """
         return pulumi.get(self, "waiting_room_event_id")
 

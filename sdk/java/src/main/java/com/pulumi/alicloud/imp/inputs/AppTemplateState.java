@@ -33,14 +33,14 @@ public final class AppTemplateState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * List of components. Its element valid values: [&#34;component.live&#34;,&#34;component.liveRecord&#34;,&#34;component.liveBeauty&#34;,&#34;component.rtc&#34;,&#34;component.rtcRecord&#34;,&#34;component.im&#34;,&#34;component.whiteboard&#34;,&#34;component.liveSecurity&#34;,&#34;component.chatSecurity&#34;].
+     * List of components. Its element valid values: `component.live`, `component.liveRecord`, `component.liveBeauty`, `component.rtc`, `component.rtcRecord`, `component.im`, `component.whiteboard`, `component.liveSecurity`, `component.chatSecurity`.
      * 
      */
     @Import(name="componentLists")
     private @Nullable Output<List<String>> componentLists;
 
     /**
-     * @return List of components. Its element valid values: [&#34;component.live&#34;,&#34;component.liveRecord&#34;,&#34;component.liveBeauty&#34;,&#34;component.rtc&#34;,&#34;component.rtcRecord&#34;,&#34;component.im&#34;,&#34;component.whiteboard&#34;,&#34;component.liveSecurity&#34;,&#34;component.chatSecurity&#34;].
+     * @return List of components. Its element valid values: `component.live`, `component.liveRecord`, `component.liveBeauty`, `component.rtc`, `component.rtcRecord`, `component.im`, `component.whiteboard`, `component.liveSecurity`, `component.chatSecurity`.
      * 
      */
     public Optional<Output<List<String>>> componentLists() {
@@ -48,14 +48,14 @@ public final class AppTemplateState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Configuration list. It have several default configs after the resource is created. See the following `Block configList`.
+     * Configuration list. It have several default configs after the resource is created. See `configList` below.
      * 
      */
     @Import(name="configLists")
     private @Nullable Output<List<AppTemplateConfigListArgs>> configLists;
 
     /**
-     * @return Configuration list. It have several default configs after the resource is created. See the following `Block configList`.
+     * @return Configuration list. It have several default configs after the resource is created. See `configList` below.
      * 
      */
     public Optional<Output<List<AppTemplateConfigListArgs>>> configLists() {
@@ -64,8 +64,8 @@ public final class AppTemplateState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * Integration mode. Valid values:
-     * * paasSDK: Integrated SDK.
-     * * standardRoom: Model Room.
+     * * `paasSDK`: Integrated SDK.
+     * * `standardRoom`: Model Room.
      * 
      */
     @Import(name="integrationMode")
@@ -73,8 +73,8 @@ public final class AppTemplateState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return Integration mode. Valid values:
-     * * paasSDK: Integrated SDK.
-     * * standardRoom: Model Room.
+     * * `paasSDK`: Integrated SDK.
+     * * `standardRoom`: Model Room.
      * 
      */
     public Optional<Output<String>> integrationMode() {
@@ -82,14 +82,14 @@ public final class AppTemplateState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Application Template scenario. Valid values: [&#34;business&#34;, &#34;classroom&#34;].
+     * Application Template scenario. Valid values: `business`, `classroom`.
      * 
      */
     @Import(name="scene")
     private @Nullable Output<String> scene;
 
     /**
-     * @return Application Template scenario. Valid values: [&#34;business&#34;, &#34;classroom&#34;].
+     * @return Application Template scenario. Valid values: `business`, `classroom`.
      * 
      */
     public Optional<Output<String>> scene() {
@@ -97,14 +97,14 @@ public final class AppTemplateState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Application template usage status.
+     * (String) Application template usage status.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Application template usage status.
+     * @return (String) Application template usage status.
      * 
      */
     public Optional<Output<String>> status() {
@@ -162,7 +162,7 @@ public final class AppTemplateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param componentLists List of components. Its element valid values: [&#34;component.live&#34;,&#34;component.liveRecord&#34;,&#34;component.liveBeauty&#34;,&#34;component.rtc&#34;,&#34;component.rtcRecord&#34;,&#34;component.im&#34;,&#34;component.whiteboard&#34;,&#34;component.liveSecurity&#34;,&#34;component.chatSecurity&#34;].
+         * @param componentLists List of components. Its element valid values: `component.live`, `component.liveRecord`, `component.liveBeauty`, `component.rtc`, `component.rtcRecord`, `component.im`, `component.whiteboard`, `component.liveSecurity`, `component.chatSecurity`.
          * 
          * @return builder
          * 
@@ -173,7 +173,7 @@ public final class AppTemplateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param componentLists List of components. Its element valid values: [&#34;component.live&#34;,&#34;component.liveRecord&#34;,&#34;component.liveBeauty&#34;,&#34;component.rtc&#34;,&#34;component.rtcRecord&#34;,&#34;component.im&#34;,&#34;component.whiteboard&#34;,&#34;component.liveSecurity&#34;,&#34;component.chatSecurity&#34;].
+         * @param componentLists List of components. Its element valid values: `component.live`, `component.liveRecord`, `component.liveBeauty`, `component.rtc`, `component.rtcRecord`, `component.im`, `component.whiteboard`, `component.liveSecurity`, `component.chatSecurity`.
          * 
          * @return builder
          * 
@@ -183,7 +183,7 @@ public final class AppTemplateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param componentLists List of components. Its element valid values: [&#34;component.live&#34;,&#34;component.liveRecord&#34;,&#34;component.liveBeauty&#34;,&#34;component.rtc&#34;,&#34;component.rtcRecord&#34;,&#34;component.im&#34;,&#34;component.whiteboard&#34;,&#34;component.liveSecurity&#34;,&#34;component.chatSecurity&#34;].
+         * @param componentLists List of components. Its element valid values: `component.live`, `component.liveRecord`, `component.liveBeauty`, `component.rtc`, `component.rtcRecord`, `component.im`, `component.whiteboard`, `component.liveSecurity`, `component.chatSecurity`.
          * 
          * @return builder
          * 
@@ -193,7 +193,7 @@ public final class AppTemplateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param configLists Configuration list. It have several default configs after the resource is created. See the following `Block configList`.
+         * @param configLists Configuration list. It have several default configs after the resource is created. See `configList` below.
          * 
          * @return builder
          * 
@@ -204,7 +204,7 @@ public final class AppTemplateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param configLists Configuration list. It have several default configs after the resource is created. See the following `Block configList`.
+         * @param configLists Configuration list. It have several default configs after the resource is created. See `configList` below.
          * 
          * @return builder
          * 
@@ -214,7 +214,7 @@ public final class AppTemplateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param configLists Configuration list. It have several default configs after the resource is created. See the following `Block configList`.
+         * @param configLists Configuration list. It have several default configs after the resource is created. See `configList` below.
          * 
          * @return builder
          * 
@@ -225,8 +225,8 @@ public final class AppTemplateState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param integrationMode Integration mode. Valid values:
-         * * paasSDK: Integrated SDK.
-         * * standardRoom: Model Room.
+         * * `paasSDK`: Integrated SDK.
+         * * `standardRoom`: Model Room.
          * 
          * @return builder
          * 
@@ -238,8 +238,8 @@ public final class AppTemplateState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param integrationMode Integration mode. Valid values:
-         * * paasSDK: Integrated SDK.
-         * * standardRoom: Model Room.
+         * * `paasSDK`: Integrated SDK.
+         * * `standardRoom`: Model Room.
          * 
          * @return builder
          * 
@@ -249,7 +249,7 @@ public final class AppTemplateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param scene Application Template scenario. Valid values: [&#34;business&#34;, &#34;classroom&#34;].
+         * @param scene Application Template scenario. Valid values: `business`, `classroom`.
          * 
          * @return builder
          * 
@@ -260,7 +260,7 @@ public final class AppTemplateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param scene Application Template scenario. Valid values: [&#34;business&#34;, &#34;classroom&#34;].
+         * @param scene Application Template scenario. Valid values: `business`, `classroom`.
          * 
          * @return builder
          * 
@@ -270,7 +270,7 @@ public final class AppTemplateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Application template usage status.
+         * @param status (String) Application template usage status.
          * 
          * @return builder
          * 
@@ -281,7 +281,7 @@ public final class AppTemplateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Application template usage status.
+         * @param status (String) Application template usage status.
          * 
          * @return builder
          * 

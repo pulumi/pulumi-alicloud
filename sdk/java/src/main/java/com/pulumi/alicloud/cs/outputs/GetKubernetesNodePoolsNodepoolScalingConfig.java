@@ -13,86 +13,86 @@ import java.util.Objects;
 @CustomType
 public final class GetKubernetesNodePoolsNodepoolScalingConfig {
     /**
-     * @return Peak EIP bandwidth. Its valid value range [1~500] in Mbps. It works if `is_bond_eip=true`. Default to `5`.
+     * @return (Int) Peak EIP bandwidth. Its valid value range [1~500] in Mbps. It works if `is_bond_eip=true`. Default to `5`.
      * 
      */
     private Integer eipBandwidth;
     /**
-     * @return EIP billing type. `PayByBandwidth`: Charged at fixed bandwidth. `PayByTraffic`: Billed as used traffic. Default: `PayByBandwidth`. It works if `is_bond_eip=true`, conflict with `internetChargeType`. EIP and public network IP can only choose one.
+     * @return (String) EIP billing type. `PayByBandwidth`: Charged at fixed bandwidth. `PayByTraffic`: Billed as used traffic. Default: `PayByBandwidth`. It works if `is_bond_eip=true`, conflict with `internetChargeType`. EIP and public network IP can only choose one.
      * 
      */
     private String eipInternetChargeType;
     /**
-     * @return Whether to enable automatic scaling. Value:- `true`: enables the node pool auto-scaling function.- `false`: Auto scaling is not enabled. When the value is false, other `autoScaling` configuration parameters do not take effect.
+     * @return (Bool) Whether to enable automatic scaling. Value:- `true`: enables the node pool auto-scaling function.- `false`: Auto scaling is not enabled. When the value is false, other `autoScaling` configuration parameters do not take effect.
      * 
      */
     private Boolean enable;
     /**
-     * @return Whether to bind EIP for an instance. Default: `false`.
+     * @return (Bool) Whether to bind EIP for an instance. Default: `false`.
      * 
      */
     private Boolean isBondEip;
     /**
-     * @return Max number of instances in a auto scaling group, its valid value range [0~1000]. `maxSize` has to be greater than `minSize`.
+     * @return (Int) Max number of instances in a auto scaling group, its valid value range [0~1000]. `maxSize` has to be greater than `minSize`.
      * 
      */
     private Integer maxSize;
     /**
-     * @return Min number of instances in a auto scaling group, its valid value range [0~1000].
+     * @return (Int) Min number of instances in a auto scaling group, its valid value range [0~1000].
      * 
      */
     private Integer minSize;
     /**
-     * @return Instance classification, not required. Vaild value: `cpu`, `gpu`, `gpushare` and `spot`. Default: `cpu`. The actual instance type is determined by `instanceTypes`.
+     * @return (String) Instance classification, not required. Vaild value: `cpu`, `gpu`, `gpushare` and `spot`. Default: `cpu`. The actual instance type is determined by `instanceTypes`.
      * 
      */
     private String type;
 
     private GetKubernetesNodePoolsNodepoolScalingConfig() {}
     /**
-     * @return Peak EIP bandwidth. Its valid value range [1~500] in Mbps. It works if `is_bond_eip=true`. Default to `5`.
+     * @return (Int) Peak EIP bandwidth. Its valid value range [1~500] in Mbps. It works if `is_bond_eip=true`. Default to `5`.
      * 
      */
     public Integer eipBandwidth() {
         return this.eipBandwidth;
     }
     /**
-     * @return EIP billing type. `PayByBandwidth`: Charged at fixed bandwidth. `PayByTraffic`: Billed as used traffic. Default: `PayByBandwidth`. It works if `is_bond_eip=true`, conflict with `internetChargeType`. EIP and public network IP can only choose one.
+     * @return (String) EIP billing type. `PayByBandwidth`: Charged at fixed bandwidth. `PayByTraffic`: Billed as used traffic. Default: `PayByBandwidth`. It works if `is_bond_eip=true`, conflict with `internetChargeType`. EIP and public network IP can only choose one.
      * 
      */
     public String eipInternetChargeType() {
         return this.eipInternetChargeType;
     }
     /**
-     * @return Whether to enable automatic scaling. Value:- `true`: enables the node pool auto-scaling function.- `false`: Auto scaling is not enabled. When the value is false, other `autoScaling` configuration parameters do not take effect.
+     * @return (Bool) Whether to enable automatic scaling. Value:- `true`: enables the node pool auto-scaling function.- `false`: Auto scaling is not enabled. When the value is false, other `autoScaling` configuration parameters do not take effect.
      * 
      */
     public Boolean enable() {
         return this.enable;
     }
     /**
-     * @return Whether to bind EIP for an instance. Default: `false`.
+     * @return (Bool) Whether to bind EIP for an instance. Default: `false`.
      * 
      */
     public Boolean isBondEip() {
         return this.isBondEip;
     }
     /**
-     * @return Max number of instances in a auto scaling group, its valid value range [0~1000]. `maxSize` has to be greater than `minSize`.
+     * @return (Int) Max number of instances in a auto scaling group, its valid value range [0~1000]. `maxSize` has to be greater than `minSize`.
      * 
      */
     public Integer maxSize() {
         return this.maxSize;
     }
     /**
-     * @return Min number of instances in a auto scaling group, its valid value range [0~1000].
+     * @return (Int) Min number of instances in a auto scaling group, its valid value range [0~1000].
      * 
      */
     public Integer minSize() {
         return this.minSize;
     }
     /**
-     * @return Instance classification, not required. Vaild value: `cpu`, `gpu`, `gpushare` and `spot`. Default: `cpu`. The actual instance type is determined by `instanceTypes`.
+     * @return (String) Instance classification, not required. Vaild value: `cpu`, `gpu`, `gpushare` and `spot`. Default: `cpu`. The actual instance type is determined by `instanceTypes`.
      * 
      */
     public String type() {

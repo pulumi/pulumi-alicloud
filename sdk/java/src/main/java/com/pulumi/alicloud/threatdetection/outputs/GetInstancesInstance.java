@@ -11,12 +11,12 @@ import java.util.Objects;
 @CustomType
 public final class GetInstancesInstance {
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     private String createTime;
     /**
-     * @return ID of the instance.
+     * @return (String) ID of the instance.
      * 
      */
     private String id;
@@ -26,26 +26,26 @@ public final class GetInstancesInstance {
      */
     private String instanceId;
     /**
-     * @return The payment type of the resource.
+     * @return (String) The payment type of the resource.
      * 
      */
     private String paymentType;
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     private String status;
 
     private GetInstancesInstance() {}
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return ID of the instance.
+     * @return (String) ID of the instance.
      * 
      */
     public String id() {
@@ -59,14 +59,14 @@ public final class GetInstancesInstance {
         return this.instanceId;
     }
     /**
-     * @return The payment type of the resource.
+     * @return (String) The payment type of the resource.
      * 
      */
     public String paymentType() {
         return this.paymentType;
     }
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public String status() {

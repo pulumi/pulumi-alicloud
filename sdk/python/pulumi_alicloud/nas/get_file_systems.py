@@ -65,7 +65,7 @@ class GetFileSystemsResult:
     @pulumi.getter
     def descriptions(self) -> Sequence[_builtins.str]:
         """
-        A list of FileSystem descriptions.
+        (List) A list of FileSystem descriptions.
         """
         return pulumi.get(self, "descriptions")
 
@@ -73,7 +73,7 @@ class GetFileSystemsResult:
     @pulumi.getter(name="fileSystemType")
     def file_system_type(self) -> Optional[_builtins.str]:
         """
-        (Optional, Available in v1.140.0+) The type of the file system.
+        (Computed, String, Available in v1.140.0+) The type of the file system.
         Valid values:
         `standard`,
         `extreme`,
@@ -94,7 +94,7 @@ class GetFileSystemsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of FileSystem Id.
+        (List) A list of FileSystem Id.
         """
         return pulumi.get(self, "ids")
 
@@ -107,7 +107,7 @@ class GetFileSystemsResult:
     @pulumi.getter(name="protocolType")
     def protocol_type(self) -> Optional[_builtins.str]:
         """
-        ProtocolType block of the FileSystem
+        (String) ProtocolType block of the FileSystem
         """
         return pulumi.get(self, "protocol_type")
 
@@ -115,7 +115,7 @@ class GetFileSystemsResult:
     @pulumi.getter(name="storageType")
     def storage_type(self) -> Optional[_builtins.str]:
         """
-        StorageType block of the FileSystem.
+        (String) StorageType block of the FileSystem.
         """
         return pulumi.get(self, "storage_type")
 
@@ -123,7 +123,7 @@ class GetFileSystemsResult:
     @pulumi.getter
     def systems(self) -> Sequence['outputs.GetFileSystemsSystemResult']:
         """
-        A list of VPCs. Each element contains the following attributes:
+        A list of VPCs.
         """
         return pulumi.get(self, "systems")
 
@@ -156,18 +156,6 @@ def get_file_systems(description_regex: Optional[_builtins.str] = None,
     This data source provides FileSystems available to the user.
 
     > **NOTE:** Available since v1.35.0+
-
-    ## Example Usage
-
-    ```python
-    import pulumi
-    import pulumi_alicloud as alicloud
-
-    fs = alicloud.nas.get_file_systems(protocol_type="NFS",
-        file_system_type="standard",
-        description_regex=foo["description"])
-    pulumi.export("alicloudNasFileSystemsId", fs.systems[0].id)
-    ```
 
 
     :param _builtins.str description_regex: A regex string to filter the results by the ：FileSystem description.
@@ -219,18 +207,6 @@ def get_file_systems_output(description_regex: pulumi.Input[Optional[_builtins.s
     This data source provides FileSystems available to the user.
 
     > **NOTE:** Available since v1.35.0+
-
-    ## Example Usage
-
-    ```python
-    import pulumi
-    import pulumi_alicloud as alicloud
-
-    fs = alicloud.nas.get_file_systems(protocol_type="NFS",
-        file_system_type="standard",
-        description_regex=foo["description"])
-    pulumi.export("alicloudNasFileSystemsId", fs.systems[0].id)
-    ```
 
 
     :param _builtins.str description_regex: A regex string to filter the results by the ：FileSystem description.

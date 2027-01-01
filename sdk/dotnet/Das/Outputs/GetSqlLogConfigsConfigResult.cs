@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Das.Outputs
     public sealed class GetSqlLogConfigsConfigResult
     {
         /// <summary>
-        /// The retention period of cold SQL audit logs. Calculated as `retention - HotRetention`.
+        /// (Int) The retention period of cold SQL audit logs. Calculated as `retention - HotRetention`.
         /// </summary>
         public readonly int ColdRetention;
         /// <summary>
-        /// Specifies whether SQL Explorer is enabled.
+        /// (Bool) Specifies whether SQL Explorer is enabled.
         /// </summary>
         public readonly bool Enable;
         /// <summary>
-        /// The retention period of hot SQL audit logs. Unit: days.
+        /// (Int) The retention period of hot SQL audit logs. Unit: days.
         /// </summary>
         public readonly int HotRetention;
         /// <summary>
@@ -30,23 +30,23 @@ namespace Pulumi.AliCloud.Das.Outputs
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// The configuration of log filters.
+        /// (String) The configuration of log filters.
         /// </summary>
         public readonly string LogFilter;
         /// <summary>
-        /// The requested state of SQL Explorer.
+        /// (Bool) The requested state of SQL Explorer.
         /// </summary>
         public readonly bool RequestEnable;
         /// <summary>
-        /// The retention period of SQL audit logs. Unit: days.
+        /// (Int) The retention period of SQL audit logs. Unit: days.
         /// </summary>
         public readonly int Retention;
         /// <summary>
-        /// The visible start time of SQL audit logs.
+        /// (Int) The visible start time of SQL audit logs.
         /// </summary>
         public readonly int SqlLogVisibleTime;
         /// <summary>
-        /// The current version of SQL audit logs.
+        /// (String) The current version of SQL audit logs.
         /// </summary>
         public readonly string Version;
 

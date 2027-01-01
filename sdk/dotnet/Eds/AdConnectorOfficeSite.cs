@@ -89,7 +89,7 @@ namespace Pulumi.AliCloud.Eds
         public Output<string?> AdHostname { get; private set; } = null!;
 
         /// <summary>
-        /// The maximum public bandwidth value. Valid values: 0 to 200. If you do not specify this parameter or you set this parameter to 0, Internet access is disabled.
+        /// The maximum public bandwidth value. Valid values: `0` to `200`. If you do not specify this parameter or you set this parameter to 0, Internet access is disabled.
         /// </summary>
         [Output("bandwidth")]
         public Output<int?> Bandwidth { get; private set; } = null!;
@@ -113,7 +113,10 @@ namespace Pulumi.AliCloud.Eds
         public Output<string> CidrBlock { get; private set; } = null!;
 
         /// <summary>
-        /// The method that you use to connect to cloud desktops. **Note:** The VPC connection method is provided by Alibaba Cloud PrivateLink. You are not charged for PrivateLink. When you set this parameter to VPC or Any, PrivateLink is automatically activated. Default value: `INTERNET`. Valid values:
+        /// The method that you use to connect to cloud desktops.
+        /// 
+        /// &gt; **NOTE:** The VPC connection method is provided by Alibaba Cloud PrivateLink. You are not charged for PrivateLink. When you set this parameter to VPC or Any, PrivateLink is automatically activated. Default value: `INTERNET`. Valid values:
+        /// 
         /// - `INTERNET`: connects clients to cloud desktops only over the Internet.
         /// - `VPC`: connects clients to cloud desktops only over a VPC.
         /// - `ANY`: connects clients to cloud desktops over the Internet or a VPC. You can select a connection method when you use a client to connect to the cloud desktop.
@@ -146,7 +149,7 @@ namespace Pulumi.AliCloud.Eds
         public Output<string?> DomainUserName { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies whether to grant the permissions of the local administrator to the desktop users. Default value: true.
+        /// Specifies whether to grant the permissions of the local administrator to the desktop users. Default value: `True`.
         /// </summary>
         [Output("enableAdminAccess")]
         public Output<bool> EnableAdminAccess { get; private set; } = null!;
@@ -176,7 +179,7 @@ namespace Pulumi.AliCloud.Eds
         public Output<int?> Specification { get; private set; } = null!;
 
         /// <summary>
-        /// The resource State.
+        /// (String) The resource State.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -262,7 +265,7 @@ namespace Pulumi.AliCloud.Eds
         public Input<string>? AdHostname { get; set; }
 
         /// <summary>
-        /// The maximum public bandwidth value. Valid values: 0 to 200. If you do not specify this parameter or you set this parameter to 0, Internet access is disabled.
+        /// The maximum public bandwidth value. Valid values: `0` to `200`. If you do not specify this parameter or you set this parameter to 0, Internet access is disabled.
         /// </summary>
         [Input("bandwidth")]
         public Input<int>? Bandwidth { get; set; }
@@ -286,7 +289,10 @@ namespace Pulumi.AliCloud.Eds
         public Input<string> CidrBlock { get; set; } = null!;
 
         /// <summary>
-        /// The method that you use to connect to cloud desktops. **Note:** The VPC connection method is provided by Alibaba Cloud PrivateLink. You are not charged for PrivateLink. When you set this parameter to VPC or Any, PrivateLink is automatically activated. Default value: `INTERNET`. Valid values:
+        /// The method that you use to connect to cloud desktops.
+        /// 
+        /// &gt; **NOTE:** The VPC connection method is provided by Alibaba Cloud PrivateLink. You are not charged for PrivateLink. When you set this parameter to VPC or Any, PrivateLink is automatically activated. Default value: `INTERNET`. Valid values:
+        /// 
         /// - `INTERNET`: connects clients to cloud desktops only over the Internet.
         /// - `VPC`: connects clients to cloud desktops only over a VPC.
         /// - `ANY`: connects clients to cloud desktops over the Internet or a VPC. You can select a connection method when you use a client to connect to the cloud desktop.
@@ -335,7 +341,7 @@ namespace Pulumi.AliCloud.Eds
         public Input<string>? DomainUserName { get; set; }
 
         /// <summary>
-        /// Specifies whether to grant the permissions of the local administrator to the desktop users. Default value: true.
+        /// Specifies whether to grant the permissions of the local administrator to the desktop users. Default value: `True`.
         /// </summary>
         [Input("enableAdminAccess")]
         public Input<bool>? EnableAdminAccess { get; set; }
@@ -409,7 +415,7 @@ namespace Pulumi.AliCloud.Eds
         public Input<string>? AdHostname { get; set; }
 
         /// <summary>
-        /// The maximum public bandwidth value. Valid values: 0 to 200. If you do not specify this parameter or you set this parameter to 0, Internet access is disabled.
+        /// The maximum public bandwidth value. Valid values: `0` to `200`. If you do not specify this parameter or you set this parameter to 0, Internet access is disabled.
         /// </summary>
         [Input("bandwidth")]
         public Input<int>? Bandwidth { get; set; }
@@ -433,7 +439,10 @@ namespace Pulumi.AliCloud.Eds
         public Input<string>? CidrBlock { get; set; }
 
         /// <summary>
-        /// The method that you use to connect to cloud desktops. **Note:** The VPC connection method is provided by Alibaba Cloud PrivateLink. You are not charged for PrivateLink. When you set this parameter to VPC or Any, PrivateLink is automatically activated. Default value: `INTERNET`. Valid values:
+        /// The method that you use to connect to cloud desktops.
+        /// 
+        /// &gt; **NOTE:** The VPC connection method is provided by Alibaba Cloud PrivateLink. You are not charged for PrivateLink. When you set this parameter to VPC or Any, PrivateLink is automatically activated. Default value: `INTERNET`. Valid values:
+        /// 
         /// - `INTERNET`: connects clients to cloud desktops only over the Internet.
         /// - `VPC`: connects clients to cloud desktops only over a VPC.
         /// - `ANY`: connects clients to cloud desktops over the Internet or a VPC. You can select a connection method when you use a client to connect to the cloud desktop.
@@ -482,7 +491,7 @@ namespace Pulumi.AliCloud.Eds
         public Input<string>? DomainUserName { get; set; }
 
         /// <summary>
-        /// Specifies whether to grant the permissions of the local administrator to the desktop users. Default value: true.
+        /// Specifies whether to grant the permissions of the local administrator to the desktop users. Default value: `True`.
         /// </summary>
         [Input("enableAdminAccess")]
         public Input<bool>? EnableAdminAccess { get; set; }
@@ -512,7 +521,7 @@ namespace Pulumi.AliCloud.Eds
         public Input<int>? Specification { get; set; }
 
         /// <summary>
-        /// The resource State.
+        /// (String) The resource State.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

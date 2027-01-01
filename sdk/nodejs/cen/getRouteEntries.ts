@@ -9,6 +9,8 @@ import * as utilities from "../utilities";
 /**
  * This data source provides CEN Route Entries available to the user.
  *
+ * > **NOTE:** Available since v1.20.0+
+ *
  * ## Example Usage
  *
  * ```typescript
@@ -59,11 +61,11 @@ export interface GetRouteEntriesArgs {
  */
 export interface GetRouteEntriesResult {
     /**
-     * The destination CIDR block of the conflicted route entry.
+     * (String) The destination CIDR block of the conflicted route entry.
      */
     readonly cidrBlock?: string;
     /**
-     * A list of CEN Route Entries. Each element contains the following attributes:
+     * A list of CEN Route Entries.
      */
     readonly entries: outputs.cen.GetRouteEntriesEntry[];
     /**
@@ -71,17 +73,19 @@ export interface GetRouteEntriesResult {
      */
     readonly id: string;
     /**
-     * ID of the CEN child instance.
+     * (String) ID of the CEN child instance.
      */
     readonly instanceId: string;
     readonly outputFile?: string;
     /**
-     * ID of the route table.
+     * (String) ID of the route table.
      */
     readonly routeTableId: string;
 }
 /**
  * This data source provides CEN Route Entries available to the user.
+ *
+ * > **NOTE:** Available since v1.20.0+
  *
  * ## Example Usage
  *

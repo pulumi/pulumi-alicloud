@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Rds Backups of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.149.0+.
+ * > **NOTE:** Available since v1.149.0+.
  *
  * ## Example Usage
  *
@@ -47,7 +47,7 @@ export interface GetRdsBackupsArgs {
      */
     backupMode?: string;
     /**
-     * Backup task status. Valid values: `Automated` and `Manual`.
+     * Backup task status. Valid values: `Success` and `Failed`.
      */
     backupStatus?: string;
     /**
@@ -76,9 +76,21 @@ export interface GetRdsBackupsArgs {
  * A collection of values returned by getRdsBackups.
  */
 export interface GetRdsBackupsResult {
+    /**
+     * (String) BackupMode.
+     */
     readonly backupMode?: string;
+    /**
+     * (String) Backup task status.
+     */
     readonly backupStatus?: string;
+    /**
+     * A list of Rds Backups.
+     */
     readonly backups: outputs.rds.GetRdsBackupsBackup[];
+    /**
+     * (String) The db instance id.
+     */
     readonly dbInstanceId: string;
     readonly endTime?: string;
     /**
@@ -92,7 +104,7 @@ export interface GetRdsBackupsResult {
 /**
  * This data source provides the Rds Backups of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.149.0+.
+ * > **NOTE:** Available since v1.149.0+.
  *
  * ## Example Usage
  *
@@ -130,7 +142,7 @@ export interface GetRdsBackupsOutputArgs {
      */
     backupMode?: pulumi.Input<string | undefined>;
     /**
-     * Backup task status. Valid values: `Automated` and `Manual`.
+     * Backup task status. Valid values: `Success` and `Failed`.
      */
     backupStatus?: pulumi.Input<string | undefined>;
     /**

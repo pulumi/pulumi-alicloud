@@ -14,55 +14,55 @@ namespace Pulumi.AliCloud.Emr.Outputs
     public sealed class GetClustersClusterHostGroupListResult
     {
         /// <summary>
-        /// Bandwidth.
+        /// (String) Bandwidth.
         /// </summary>
         public readonly string BandWidth;
         /// <summary>
-        /// Payment Type.
+        /// (String) Payment Type.
         /// </summary>
         public readonly string ChargeType;
         /// <summary>
-        /// The number of CPU cores.
+        /// (Int) The number of CPU cores.
         /// </summary>
         public readonly int CpuCore;
         /// <summary>
-        /// Data disk capacity.
+        /// (Int) Data disk capacity.
         /// </summary>
         public readonly int DiskCapacity;
         /// <summary>
-        /// The number of data disks.
+        /// (Int) The number of data disks.
         /// </summary>
         public readonly int DiskCount;
         /// <summary>
-        /// System disk type:
+        /// (String) System disk type.
         /// </summary>
         public readonly string DiskType;
         /// <summary>
-        /// The current operation type of the machine Group:
+        /// (String) The current operation type of the machine Group.
         /// </summary>
         public readonly string HostGroupChangeType;
         /// <summary>
-        /// The ID of the machine group.
+        /// (String) The ID of the machine group.
         /// </summary>
         public readonly string HostGroupId;
         /// <summary>
-        /// The name of the machine group.
+        /// (String) The name of the machine group.
         /// </summary>
         public readonly string HostGroupName;
         /// <summary>
-        /// Role of host in cluster:
+        /// (String) Role of host in cluster.
         /// </summary>
         public readonly string HostGroupType;
         /// <summary>
-        /// Machine Group instance.
+        /// (String) Machine Group instance.
         /// </summary>
         public readonly string InstanceType;
         /// <summary>
-        /// Memory size.
+        /// (Int) Memory size.
         /// </summary>
         public readonly int MemoryCapacity;
         /// <summary>
-        /// The number of machine group nodes.
+        /// (Int) The number of machine group nodes.
         /// </summary>
         public readonly int NodeCount;
         /// <summary>
@@ -70,7 +70,7 @@ namespace Pulumi.AliCloud.Emr.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetClustersClusterHostGroupListNodeResult> Nodes;
         /// <summary>
-        /// Package year and month time (days).
+        /// (String) Package year and month time (days).
         /// </summary>
         public readonly string Period;
 

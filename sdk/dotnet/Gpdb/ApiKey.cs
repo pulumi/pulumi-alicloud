@@ -63,7 +63,7 @@ namespace Pulumi.AliCloud.Gpdb
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the API key.
+        /// (String) The ID of the API key.
         /// </summary>
         [Output("keyId")]
         public Output<string> KeyId { get; private set; } = null!;
@@ -177,7 +177,7 @@ namespace Pulumi.AliCloud.Gpdb
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The ID of the API key.
+        /// (String) The ID of the API key.
         /// </summary>
         [Input("keyId")]
         public Input<string>? KeyId { get; set; }

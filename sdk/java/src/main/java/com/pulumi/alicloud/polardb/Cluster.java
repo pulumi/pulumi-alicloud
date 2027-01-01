@@ -211,8 +211,8 @@ import javax.annotation.Nullable;
  * 
  *         for (var i = 0; i < roles.roles().size() > 0 ? 0 : 1; i++) }{{@code
  *             new Role("default-" + i, RoleArgs.builder()
- *                 .name("AliyunRDSInstanceEncryptionDefaultRole")
- *                 .document("""
+ *                 .roleName("AliyunRDSInstanceEncryptionDefaultRole")
+ *                 .assumeRolePolicyDocument("""
  *     }{{@code
  *         }&#92;{@code "Statement}&#92;{@code ": [
  *             }{{@code
@@ -237,7 +237,7 @@ import javax.annotation.Nullable;
  *             new PolicyAttachment("defaultPolicyAttachment-" + i, PolicyAttachmentArgs.builder()
  *                 .policyName("AliyunRDSInstanceEncryptionRolePolicy")
  *                 .policyType("System")
- *                 .principalName(default_.get(0).name().applyValue(_name -> roles.roles().size() > 0 ? String.format("%s}{@literal @}{@code role.%s.onaliyunservice.com", roles.roles()[0].name(),current.id()) : String.format("%s}{@literal @}{@code role.%s.onaliyunservice.com", _name,current.id())))
+ *                 .principalName(default_.get(0).roleName().applyValue(_roleName -> roles.roles().size() > 0 ? String.format("%s}{@literal @}{@code role.%s.onaliyunservice.com", roles.roles()[0].name(),current.id()) : String.format("%s}{@literal @}{@code role.%s.onaliyunservice.com", _roleName,current.id())))
  *                 .principalType("ServiceRole")
  *                 .resourceGroupId(current.id())
  *                 .build());
@@ -263,46 +263,48 @@ import javax.annotation.Nullable;
  * $ pulumi import alicloud:polardb/cluster:Cluster example pc-abc12345678
  * ```
  * 
+ * When you regenerate the configuration from an imported cluster (e.g. with `pulumi preview -generate-config-out`), the generated `dbMinorVersion` may carry the engine&#39;s own version string (such as `v2.0.16.15.22.1#20261123`) instead of the creation input values `8.0.1`/`8.0.2`. That value is accepted by the resource and does not trigger a replacement on the next plan; replacing it with a creation input is also accepted without a planned replacement, because the read-back in state makes the two indistinguishable. Engine revision upgrades are managed by `targetDbRevisionVersionCode`.
+ * 
  */
 @ResourceType(type="alicloud:polardb/cluster:Cluster")
 public class Cluster extends com.pulumi.resources.CustomResource {
     /**
-     * Specifies whether to enable the no-activity suspension feature. Default value: false. Valid values are `true`, `false`. This parameter is valid only for serverless clusters.
+     * Specifies whether to enable the no-activity suspension feature. Default value: `false`. Valid values are `true`, `false`. This parameter is valid only for serverless clusters.
      * 
      */
     @Export(name="allowShutDown", refs={String.class}, tree="[0]")
     private Output<String> allowShutDown;
 
     /**
-     * @return Specifies whether to enable the no-activity suspension feature. Default value: false. Valid values are `true`, `false`. This parameter is valid only for serverless clusters.
+     * @return Specifies whether to enable the no-activity suspension feature. Default value: `false`. Valid values are `true`, `false`. This parameter is valid only for serverless clusters.
      * 
      */
     public Output<String> allowShutDown() {
         return this.allowShutDown;
     }
     /**
-     * Auto-renewal period of an cluster, in the unit of the month. It is valid when payType is `PrePaid`. Valid value:1, 2, 3, 6, 12, 24, 36, Default to 1.
+     * Auto-renewal period of an cluster, in the unit of the month. It is valid when `payType` is `PrePaid`. Valid values: `1`, `2`, `3`, `6`, `12`, `24` and `36`. The default value is `1`.
      * 
      */
     @Export(name="autoRenewPeriod", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> autoRenewPeriod;
 
     /**
-     * @return Auto-renewal period of an cluster, in the unit of the month. It is valid when payType is `PrePaid`. Valid value:1, 2, 3, 6, 12, 24, 36, Default to 1.
+     * @return Auto-renewal period of an cluster, in the unit of the month. It is valid when `payType` is `PrePaid`. Valid values: `1`, `2`, `3`, `6`, `12`, `24` and `36`. The default value is `1`.
      * 
      */
     public Output<Optional<Integer>> autoRenewPeriod() {
         return Codegen.optional(this.autoRenewPeriod);
     }
     /**
-     * (Available since v1.289.0) Indicates whether automatic rotation of the TDE encryption key is enabled.
+     * (String, Available since v1.289.0) Indicates whether automatic rotation of the TDE encryption key is enabled.
      * 
      */
     @Export(name="automaticRotation", refs={String.class}, tree="[0]")
     private Output<String> automaticRotation;
 
     /**
-     * @return (Available since v1.289.0) Indicates whether automatic rotation of the TDE encryption key is enabled.
+     * @return (String, Available since v1.289.0) Indicates whether automatic rotation of the TDE encryption key is enabled.
      * 
      */
     public Output<String> automaticRotation() {
@@ -324,6 +326,7 @@ public class Cluster extends com.pulumi.resources.CustomResource {
     }
     /**
      * The time point of data to be cloned. Valid values are `LATEST`,`BackupID`,`Timestamp`.Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `CloneDataPoint`.
+     * 
      * &gt; **NOTE:** If CreationOption is set to CloneFromRDS, the value of this parameter must be `LATEST`. When clone to a historical backup set, you must specify a specific backup set ID. When clone to a specific point in time, specify a YYYY-MM-DDThh:mm:ssZ format UTC timestamp.
      * 
      */
@@ -332,6 +335,7 @@ public class Cluster extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The time point of data to be cloned. Valid values are `LATEST`,`BackupID`,`Timestamp`.Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `CloneDataPoint`.
+     * 
      * &gt; **NOTE:** If CreationOption is set to CloneFromRDS, the value of this parameter must be `LATEST`. When clone to a historical backup set, you must specify a specific backup set ID. When clone to a specific point in time, specify a YYYY-MM-DDThh:mm:ssZ format UTC timestamp.
      * 
      */
@@ -353,28 +357,28 @@ public class Cluster extends com.pulumi.resources.CustomResource {
         return this.cnNodeClass;
     }
     /**
-     * (Available since v1.293.0) The IDs of the CN (Coordinator Node) nodes in a distributed cluster.
+     * (Set, Available since v1.293.0) The IDs of the CN (Coordinator Node) nodes in a distributed cluster.
      * 
      */
     @Export(name="cnNodeIds", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> cnNodeIds;
 
     /**
-     * @return (Available since v1.293.0) The IDs of the CN (Coordinator Node) nodes in a distributed cluster.
+     * @return (Set, Available since v1.293.0) The IDs of the CN (Coordinator Node) nodes in a distributed cluster.
      * 
      */
     public Output<List<String>> cnNodeIds() {
         return this.cnNodeIds;
     }
     /**
-     * The desired number of CN (Coordinator Node) nodes in a distributed cluster. Valid values: 1 or more.
+     * The desired number of CN (Coordinator Node) nodes in a distributed cluster. Valid values: `1` or `more`. It conflicts with `dbNodeClass`.
      * 
      */
     @Export(name="cnNodeNum", refs={Integer.class}, tree="[0]")
     private Output<Integer> cnNodeNum;
 
     /**
-     * @return The desired number of CN (Coordinator Node) nodes in a distributed cluster. Valid values: 1 or more.
+     * @return The desired number of CN (Coordinator Node) nodes in a distributed cluster. Valid values: `1` or `more`. It conflicts with `dbNodeClass`.
      * 
      */
     public Output<Integer> cnNodeNum() {
@@ -395,7 +399,8 @@ public class Cluster extends com.pulumi.resources.CustomResource {
         return this.collectorStatus;
     }
     /**
-     * Enable storage compression function. The value of this parameter is `ON`. Only MySQL supports.
+     * Enable storage compression function. The value of this parameter is `ON`. Only MySQL supports. Valid values: `ON`, `OFF`.
+     * 
      * &gt; **NOTE:** When the value of dbType is not MySQL, the value of creationOption is neither empty nor Normal, and the value of storageType is not PSL4, this field will be ignored.
      * 
      */
@@ -403,7 +408,8 @@ public class Cluster extends com.pulumi.resources.CustomResource {
     private Output<String> compressStorage;
 
     /**
-     * @return Enable storage compression function. The value of this parameter is `ON`. Only MySQL supports.
+     * @return Enable storage compression function. The value of this parameter is `ON`. Only MySQL supports. Valid values: `ON`, `OFF`.
+     * 
      * &gt; **NOTE:** When the value of dbType is not MySQL, the value of creationOption is neither empty nor Normal, and the value of storageType is not PSL4, this field will be ignored.
      * 
      */
@@ -411,28 +417,28 @@ public class Cluster extends com.pulumi.resources.CustomResource {
         return this.compressStorage;
     }
     /**
-     * (Available since 1.81.0) PolarDB cluster connection string.
+     * (String, Available since 1.81.0) PolarDB cluster connection string.
      * 
      */
     @Export(name="connectionString", refs={String.class}, tree="[0]")
     private Output<String> connectionString;
 
     /**
-     * @return (Available since 1.81.0) PolarDB cluster connection string.
+     * @return (String, Available since 1.81.0) PolarDB cluster connection string.
      * 
      */
     public Output<String> connectionString() {
         return this.connectionString;
     }
     /**
-     * (Available since 1.204.1) PolarDB cluster creation time.
+     * (String, Available since 1.204.1) PolarDB cluster creation time.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return (Available since 1.204.1) PolarDB cluster creation time.
+     * @return (String, Available since 1.204.1) PolarDB cluster creation time.
      * 
      */
     public Output<String> createTime() {
@@ -440,6 +446,7 @@ public class Cluster extends com.pulumi.resources.CustomResource {
     }
     /**
      * The edition of the PolarDB service. Valid values are `Normal`,`Basic`,`ArchiveNormal`,`NormalMultimaster`,`SENormal`.Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `CreationCategory`.
+     * 
      * &gt; **NOTE:** You can set this parameter to Basic only when DBType is set to MySQL and DBVersion is set to 5.6, 5.7, or 8.0. You can set this parameter to Archive only when DBType is set to MySQL and DBVersion is set to 8.0. From version 1.188.0, `creationCategory` can be set to `NormalMultimaster`. From version 1.203.0, `creationCategory` can be set to `SENormal`.
      * 
      */
@@ -448,6 +455,7 @@ public class Cluster extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The edition of the PolarDB service. Valid values are `Normal`,`Basic`,`ArchiveNormal`,`NormalMultimaster`,`SENormal`.Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `CreationCategory`.
+     * 
      * &gt; **NOTE:** You can set this parameter to Basic only when DBType is set to MySQL and DBVersion is set to 5.6, 5.7, or 8.0. You can set this parameter to Archive only when DBType is set to MySQL and DBVersion is set to 8.0. From version 1.188.0, `creationCategory` can be set to `NormalMultimaster`. From version 1.203.0, `creationCategory` can be set to `SENormal`.
      * 
      */
@@ -455,51 +463,62 @@ public class Cluster extends com.pulumi.resources.CustomResource {
         return this.creationCategory;
     }
     /**
-     * The method that is used to create a cluster. Valid values are `Normal`,`CloneFromPolarDB`,`CloneFromRDS`,`MigrationFromRDS`,`CreateGdnStandby`,`RecoverFromRecyclebin`,`UpgradeFromPolarDB`. **NOTE:** From version 1.233.0, `creationOption` can be set to `RecoverFromRecyclebin`. From version 1.255.0, `creationOption` can be set to `UpgradeFromPolarDB`. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `CreationOption`.
-     * * &gt; **NOTE:** The default value is Normal. If DBType is set to MySQL and DBVersion is set to 5.6 or 5.7, this parameter can be set to CloneFromRDS or MigrationFromRDS. If DBType is set to MySQL and DBVersion is set to 8.0, this parameter can be set to CreateGdnStandby. If `creationOption` is RecoverFromRecyclebin, you need to pass in the released source PolarDB cluster ID for this parameter. The DBType of the cluster recovered from the recycle bin and the source cluster must be consistent. For example, if the source cluster is MySQL 8.0, the cluster recovered from the recycle bin also needs to have its DBType set to MySQL and DBVersion set to 8.0.
+     * The method that is used to create a cluster. Valid values are `Normal`,`CloneFromPolarDB`,`CloneFromRDS`,`MigrationFromRDS`,`CreateGdnStandby`,`RecoverFromRecyclebin`,`UpgradeFromPolarDB`.
+     * 
+     * &gt; **NOTE:** From version 1.233.0, `creationOption` can be set to `RecoverFromRecyclebin`. From version 1.255.0, `creationOption` can be set to `UpgradeFromPolarDB`. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `CreationOption`.
+     * 
+     * &gt; **NOTE:** The default value is Normal. If DBType is set to MySQL and DBVersion is set to 5.6 or 5.7, this parameter can be set to CloneFromRDS or MigrationFromRDS. If DBType is set to MySQL and DBVersion is set to 8.0, this parameter can be set to CreateGdnStandby. If `creationOption` is RecoverFromRecyclebin, you need to pass in the released source PolarDB cluster ID for this parameter. The DBType of the cluster recovered from the recycle bin and the source cluster must be consistent. For example, if the source cluster is MySQL 8.0, the cluster recovered from the recycle bin also needs to have its DBType set to MySQL and DBVersion set to 8.0.
      * 
      */
     @Export(name="creationOption", refs={String.class}, tree="[0]")
     private Output<String> creationOption;
 
     /**
-     * @return The method that is used to create a cluster. Valid values are `Normal`,`CloneFromPolarDB`,`CloneFromRDS`,`MigrationFromRDS`,`CreateGdnStandby`,`RecoverFromRecyclebin`,`UpgradeFromPolarDB`. **NOTE:** From version 1.233.0, `creationOption` can be set to `RecoverFromRecyclebin`. From version 1.255.0, `creationOption` can be set to `UpgradeFromPolarDB`. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `CreationOption`.
-     * * &gt; **NOTE:** The default value is Normal. If DBType is set to MySQL and DBVersion is set to 5.6 or 5.7, this parameter can be set to CloneFromRDS or MigrationFromRDS. If DBType is set to MySQL and DBVersion is set to 8.0, this parameter can be set to CreateGdnStandby. If `creationOption` is RecoverFromRecyclebin, you need to pass in the released source PolarDB cluster ID for this parameter. The DBType of the cluster recovered from the recycle bin and the source cluster must be consistent. For example, if the source cluster is MySQL 8.0, the cluster recovered from the recycle bin also needs to have its DBType set to MySQL and DBVersion set to 8.0.
+     * @return The method that is used to create a cluster. Valid values are `Normal`,`CloneFromPolarDB`,`CloneFromRDS`,`MigrationFromRDS`,`CreateGdnStandby`,`RecoverFromRecyclebin`,`UpgradeFromPolarDB`.
+     * 
+     * &gt; **NOTE:** From version 1.233.0, `creationOption` can be set to `RecoverFromRecyclebin`. From version 1.255.0, `creationOption` can be set to `UpgradeFromPolarDB`. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `CreationOption`.
+     * 
+     * &gt; **NOTE:** The default value is Normal. If DBType is set to MySQL and DBVersion is set to 5.6 or 5.7, this parameter can be set to CloneFromRDS or MigrationFromRDS. If DBType is set to MySQL and DBVersion is set to 8.0, this parameter can be set to CreateGdnStandby. If `creationOption` is RecoverFromRecyclebin, you need to pass in the released source PolarDB cluster ID for this parameter. The DBType of the cluster recovered from the recycle bin and the source cluster must be consistent. For example, if the source cluster is MySQL 8.0, the cluster recovered from the recycle bin also needs to have its DBType set to MySQL and DBVersion set to 8.0.
      * 
      */
     public Output<String> creationOption() {
         return this.creationOption;
     }
     /**
-     * db_cluster_ip_array defines how users can send requests to your API. See `dbClusterIpArray` below.
+     * `dbClusterIpArray` defines how users can send requests to your API. See `dbClusterIpArray` below.
      * 
      */
     @Export(name="dbClusterIpArrays", refs={List.class,ClusterDbClusterIpArray.class}, tree="[0,1]")
     private Output<List<ClusterDbClusterIpArray>> dbClusterIpArrays;
 
     /**
-     * @return db_cluster_ip_array defines how users can send requests to your API. See `dbClusterIpArray` below.
+     * @return `dbClusterIpArray` defines how users can send requests to your API. See `dbClusterIpArray` below.
      * 
      */
     public Output<List<ClusterDbClusterIpArray>> dbClusterIpArrays() {
         return this.dbClusterIpArrays;
     }
     /**
-     * Database minor version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBMinorVersion`. This parameter takes effect only when `dbType` is MySQL and `dbVersion` is 8.0.
+     * Database minor version. Creation input follows the [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBMinorVersion` contract and only accepts `8.0.1` or `8.0.2`. This parameter takes effect only when `dbType` is MySQL and `dbVersion` is 8.0.
+     * 
+     * &gt; **NOTE:** After the cluster is created, the value read back from the service follows the engine&#39;s own versioning and may no longer look like the creation input, e.g. `v2.0.16.15.22.1#20261123` once the cluster moves to revision versioning. This read-back value is stored in the state as-is, and Terraform does not plan a replacement for it even though it cannot be written as creation input. Editing `dbMinorVersion` to another creation input only recreates the cluster while the state still holds the creation input; once the state carries the read-back value, the new input is indistinguishable from the unchanged one and no replacement is planned. To upgrade the engine revision, use `targetDbRevisionVersionCode` instead of `dbMinorVersion`.
      * 
      */
     @Export(name="dbMinorVersion", refs={String.class}, tree="[0]")
     private Output<String> dbMinorVersion;
 
     /**
-     * @return Database minor version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBMinorVersion`. This parameter takes effect only when `dbType` is MySQL and `dbVersion` is 8.0.
+     * @return Database minor version. Creation input follows the [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBMinorVersion` contract and only accepts `8.0.1` or `8.0.2`. This parameter takes effect only when `dbType` is MySQL and `dbVersion` is 8.0.
+     * 
+     * &gt; **NOTE:** After the cluster is created, the value read back from the service follows the engine&#39;s own versioning and may no longer look like the creation input, e.g. `v2.0.16.15.22.1#20261123` once the cluster moves to revision versioning. This read-back value is stored in the state as-is, and Terraform does not plan a replacement for it even though it cannot be written as creation input. Editing `dbMinorVersion` to another creation input only recreates the cluster while the state still holds the creation input; once the state carries the read-back value, the new input is indistinguishable from the unchanged one and no replacement is planned. To upgrade the engine revision, use `targetDbRevisionVersionCode` instead of `dbMinorVersion`.
      * 
      */
     public Output<String> dbMinorVersion() {
         return this.dbMinorVersion;
     }
     /**
-     * The dbNodeClass of cluster node. Required for non-distributed clusters.
+     * The `dbNodeClass` of cluster node. Required for non-distributed clusters. Exactly one of `dbNodeClass`, `cnNodeClass` must be specified.
+     * 
      * &gt; **NOTE:** Node specifications are divided into cluster version, single node version and History Library version. They can&#39;t change each other, but the general specification and exclusive specification of cluster version can be changed.
      * From version 1.204.0, If you need to create a Serverless cluster with MySQL , `dbNodeClass` can be set to `polar.mysql.sl.small` for enterprise edition, and `polar.mysql.sl.small.c` for standard edition.
      * From version 1.229.1, If you need to create a Serverless cluster with PostgreSQL, `dbNodeClass` can be set to `polar.pg.sl.small` for enterprise edition, and `polar.pg.sl.small.c` for standard edition. Region can refer to the latest docs(&lt;https://help.aliyun.com/zh/polardb/polardb-for-postgresql/the-public-preview-of-polardb-for-postgresql-serverless-ends?spm=a2c4g.11186623.0.0.2e9f6cf0B4rIfC&gt;).
@@ -509,7 +528,8 @@ public class Cluster extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ String> dbNodeClass;
 
     /**
-     * @return The dbNodeClass of cluster node. Required for non-distributed clusters.
+     * @return The `dbNodeClass` of cluster node. Required for non-distributed clusters. Exactly one of `dbNodeClass`, `cnNodeClass` must be specified.
+     * 
      * &gt; **NOTE:** Node specifications are divided into cluster version, single node version and History Library version. They can&#39;t change each other, but the general specification and exclusive specification of cluster version can be changed.
      * From version 1.204.0, If you need to create a Serverless cluster with MySQL , `dbNodeClass` can be set to `polar.mysql.sl.small` for enterprise edition, and `polar.mysql.sl.small.c` for standard edition.
      * From version 1.229.1, If you need to create a Serverless cluster with PostgreSQL, `dbNodeClass` can be set to `polar.pg.sl.small` for enterprise edition, and `polar.pg.sl.small.c` for standard edition. Region can refer to the latest docs(&lt;https://help.aliyun.com/zh/polardb/polardb-for-postgresql/the-public-preview-of-polardb-for-postgresql-serverless-ends?spm=a2c4g.11186623.0.0.2e9f6cf0B4rIfC&gt;).
@@ -519,7 +539,8 @@ public class Cluster extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.dbNodeClass);
     }
     /**
-     * Number of the PolarDB cluster nodes, default is 2(Each cluster must contain at least a primary node and a read-only node). Add/remove nodes by modifying this parameter, valid values: [2~16]. This argument does not apply to distributed clusters and conflicts with `cnNodeNum` and `dnNodeNum`.
+     * Number of the PolarDB cluster nodes, default is 2(Each cluster must contain at least a primary node and a read-only node). Add/remove nodes by modifying this parameter, valid values: `2~16`. This argument does not apply to distributed clusters and conflicts with `cnNodeNum` and `dnNodeNum`.
+     * 
      * &gt; **NOTE:** To avoid adding or removing multiple read-only nodes by mistake, the system allows you to add or remove one read-only node at a time.
      * 
      */
@@ -527,7 +548,8 @@ public class Cluster extends com.pulumi.resources.CustomResource {
     private Output<Integer> dbNodeCount;
 
     /**
-     * @return Number of the PolarDB cluster nodes, default is 2(Each cluster must contain at least a primary node and a read-only node). Add/remove nodes by modifying this parameter, valid values: [2~16]. This argument does not apply to distributed clusters and conflicts with `cnNodeNum` and `dnNodeNum`.
+     * @return Number of the PolarDB cluster nodes, default is 2(Each cluster must contain at least a primary node and a read-only node). Add/remove nodes by modifying this parameter, valid values: `2~16`. This argument does not apply to distributed clusters and conflicts with `cnNodeNum` and `dnNodeNum`.
+     * 
      * &gt; **NOTE:** To avoid adding or removing multiple read-only nodes by mistake, the system allows you to add or remove one read-only node at a time.
      * 
      */
@@ -550,6 +572,7 @@ public class Cluster extends com.pulumi.resources.CustomResource {
     }
     /**
      * The number of Standard and Enterprise Edition nodes. Default value: `1` for Standard Edition, `2` for Enterprise Edition. Valid values are `1`, `2`. From version 1.235.0, Valid values for PolarDB for MySQL Standard Edition: `1` to `8`. Valid values for PolarDB for MySQL Enterprise Edition: `1` to `16`.
+     * 
      * &gt; **NOTE:** This parameter only takes effect on creation. To further manage target db node number, please refer to parameter `dbNodeCount`.
      * 
      */
@@ -558,6 +581,7 @@ public class Cluster extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The number of Standard and Enterprise Edition nodes. Default value: `1` for Standard Edition, `2` for Enterprise Edition. Valid values are `1`, `2`. From version 1.235.0, Valid values for PolarDB for MySQL Standard Edition: `1` to `8`. Valid values for PolarDB for MySQL Enterprise Edition: `1` to `16`.
+     * 
      * &gt; **NOTE:** This parameter only takes effect on creation. To further manage target db node number, please refer to parameter `dbNodeCount`.
      * 
      */
@@ -565,28 +589,34 @@ public class Cluster extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.dbNodeNum);
     }
     /**
-     * (Available since v1.216.0) The dbRevisionVersionList supports the following:
+     * (Available since v1.216.0) The `dbRevisionVersionList`.
      * 
      */
     @Export(name="dbRevisionVersionLists", refs={List.class,ClusterDbRevisionVersionList.class}, tree="[0,1]")
     private Output<List<ClusterDbRevisionVersionList>> dbRevisionVersionLists;
 
     /**
-     * @return (Available since v1.216.0) The dbRevisionVersionList supports the following:
+     * @return (Available since v1.216.0) The `dbRevisionVersionList`.
      * 
      */
     public Output<List<ClusterDbRevisionVersionList>> dbRevisionVersionLists() {
         return this.dbRevisionVersionLists;
     }
     /**
-     * Database type. Value options: MySQL, Oracle, PostgreSQL.
+     * Database type. Supported values:
+     * - `MySQL`: PolarDB for MySQL.
+     * - `PostgreSQL`: PolarDB for PostgreSQL.
+     * - `Oracle`: PolarDB for Oracle.
      * 
      */
     @Export(name="dbType", refs={String.class}, tree="[0]")
     private Output<String> dbType;
 
     /**
-     * @return Database type. Value options: MySQL, Oracle, PostgreSQL.
+     * @return Database type. Supported values:
+     * - `MySQL`: PolarDB for MySQL.
+     * - `PostgreSQL`: PolarDB for PostgreSQL.
+     * - `Oracle`: PolarDB for Oracle.
      * 
      */
     public Output<String> dbType() {
@@ -607,7 +637,8 @@ public class Cluster extends com.pulumi.resources.CustomResource {
         return this.dbVersion;
     }
     /**
-     * The time zone of the cluster. You can set the parameter to a value that is on the hour from -12:00 to +13:00 based on UTC. Example: 00:00. Default value: SYSTEM. This value indicates that the time zone of the cluster is the same as the time zone of the region.
+     * The time zone of the cluster. You can set the parameter to a value that is on the hour from -12:00 to +13:00 based on UTC. Example: 00:00. Default value: `SYSTEM`. This value indicates that the time zone of the cluster is the same as the time zone of the region. Valid values: `-12:00`, `-11:00`, `-10:00`, `-9:00`, `-8:00`, `-7:00`, `-6:00`, `-5:00`, `-4:00`, `-3:00`, `-2:00`, `-1:00`, `+0:00`, `+1:00`, `+2:00`, `+3:00`, `+4:00`, `+5:00`, `+6:00`, `+7:00`, `+8:00`, `+9:00`, `+10:00`, `+11:00`, `+12:00`, `+13:00`, `SYSTEM`.
+     * 
      * &gt; **NOTE:** This parameter is valid only when the DBType parameter is set to MySQL.
      * 
      */
@@ -615,7 +646,8 @@ public class Cluster extends com.pulumi.resources.CustomResource {
     private Output<String> defaultTimeZone;
 
     /**
-     * @return The time zone of the cluster. You can set the parameter to a value that is on the hour from -12:00 to +13:00 based on UTC. Example: 00:00. Default value: SYSTEM. This value indicates that the time zone of the cluster is the same as the time zone of the region.
+     * @return The time zone of the cluster. You can set the parameter to a value that is on the hour from -12:00 to +13:00 based on UTC. Example: 00:00. Default value: `SYSTEM`. This value indicates that the time zone of the cluster is the same as the time zone of the region. Valid values: `-12:00`, `-11:00`, `-10:00`, `-9:00`, `-8:00`, `-7:00`, `-6:00`, `-5:00`, `-4:00`, `-3:00`, `-2:00`, `-1:00`, `+0:00`, `+1:00`, `+2:00`, `+3:00`, `+4:00`, `+5:00`, `+6:00`, `+7:00`, `+8:00`, `+9:00`, `+10:00`, `+11:00`, `+12:00`, `+13:00`, `SYSTEM`.
+     * 
      * &gt; **NOTE:** This parameter is valid only when the DBType parameter is set to MySQL.
      * 
      */
@@ -623,7 +655,8 @@ public class Cluster extends com.pulumi.resources.CustomResource {
         return this.defaultTimeZone;
     }
     /**
-     * turn on table deletion_lock. Valid values are 0, 1. 1 means to open the cluster protection lock, 0 means to close the cluster protection lock
+     * turn on table `deletionLock`. Valid values are 0, 1. 1 means to open the cluster protection lock, 0 means to close the cluster protection lock
+     * 
      * &gt; **NOTE:**  Cannot modify after created when `payType` is `PrePaid` .`deletionLock` the cluster protection lock can be turned on or off when `payType` is `PostPaid`.
      * 
      */
@@ -631,7 +664,8 @@ public class Cluster extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ Integer> deletionLock;
 
     /**
-     * @return turn on table deletion_lock. Valid values are 0, 1. 1 means to open the cluster protection lock, 0 means to close the cluster protection lock
+     * @return turn on table `deletionLock`. Valid values are 0, 1. 1 means to open the cluster protection lock, 0 means to close the cluster protection lock
+     * 
      * &gt; **NOTE:**  Cannot modify after created when `payType` is `PrePaid` .`deletionLock` the cluster protection lock can be turned on or off when `payType` is `PostPaid`.
      * 
      */
@@ -667,28 +701,28 @@ public class Cluster extends com.pulumi.resources.CustomResource {
         return this.dnNodeClass;
     }
     /**
-     * (Available since v1.293.0) The IDs of the DN (Data Node) nodes in a distributed cluster.
+     * (Set, Available since v1.293.0) The IDs of the DN (Data Node) nodes in a distributed cluster.
      * 
      */
     @Export(name="dnNodeIds", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> dnNodeIds;
 
     /**
-     * @return (Available since v1.293.0) The IDs of the DN (Data Node) nodes in a distributed cluster.
+     * @return (Set, Available since v1.293.0) The IDs of the DN (Data Node) nodes in a distributed cluster.
      * 
      */
     public Output<List<String>> dnNodeIds() {
         return this.dnNodeIds;
     }
     /**
-     * The desired number of DN (Data Node) nodes in a distributed cluster. Valid values: 2 or more.
+     * The desired number of DN (Data Node) nodes in a distributed cluster. Valid values: `2` or `more`. It conflicts with `dbNodeClass`.
      * 
      */
     @Export(name="dnNodeNum", refs={Integer.class}, tree="[0]")
     private Output<Integer> dnNodeNum;
 
     /**
-     * @return The desired number of DN (Data Node) nodes in a distributed cluster. Valid values: 2 or more.
+     * @return The desired number of DN (Data Node) nodes in a distributed cluster. Valid values: `2` or `more`. It conflicts with `dbNodeClass`.
      * 
      */
     public Output<Integer> dnNodeNum() {
@@ -697,6 +731,8 @@ public class Cluster extends com.pulumi.resources.CustomResource {
     /**
      * Specifies whether to enable automatic rotation of the TDE encryption key. Default to `false`. Valid values are `true`, `false`. This parameter takes effect only after TDE is enabled.
      * 
+     * &gt; **NOTE:** Only PostgreSQL-compatible and Oracle syntax-compatible clusters support automatic key rotation; a custom KMS key (`encryptionKey`) must be specified and TDE must be already enabled.
+     * 
      */
     @Export(name="enableAutomaticRotation", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> enableAutomaticRotation;
@@ -704,12 +740,15 @@ public class Cluster extends com.pulumi.resources.CustomResource {
     /**
      * @return Specifies whether to enable automatic rotation of the TDE encryption key. Default to `false`. Valid values are `true`, `false`. This parameter takes effect only after TDE is enabled.
      * 
+     * &gt; **NOTE:** Only PostgreSQL-compatible and Oracle syntax-compatible clusters support automatic key rotation; a custom KMS key (`encryptionKey`) must be specified and TDE must be already enabled.
+     * 
      */
     public Output<Optional<Boolean>> enableAutomaticRotation() {
         return Codegen.optional(this.enableAutomaticRotation);
     }
     /**
      * Specifies whether to enable DynamoDB compatibility. Valid values: `true`, `false`.
+     * 
      * &gt; **NOTE:** This parameter is valid only when the DBType parameter is set to PostgreSQL.
      * 
      */
@@ -718,6 +757,7 @@ public class Cluster extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Specifies whether to enable DynamoDB compatibility. Valid values: `true`, `false`.
+     * 
      * &gt; **NOTE:** This parameter is valid only when the DBType parameter is set to PostgreSQL.
      * 
      */
@@ -726,19 +766,21 @@ public class Cluster extends com.pulumi.resources.CustomResource {
     }
     /**
      * turn on table auto encryption. Valid values are `ON`, `OFF`. Only MySQL 8.0 supports.
+     * 
      * &gt; **NOTE:** `encryptNewTables` Polardb MySQL 8.0 cluster, after TDE and Automatic Encryption are enabled, all newly created tables are automatically encrypted in the cluster.
      * 
      */
     @Export(name="encryptNewTables", refs={String.class}, tree="[0]")
-    private Output</* @Nullable */ String> encryptNewTables;
+    private Output<String> encryptNewTables;
 
     /**
      * @return turn on table auto encryption. Valid values are `ON`, `OFF`. Only MySQL 8.0 supports.
+     * 
      * &gt; **NOTE:** `encryptNewTables` Polardb MySQL 8.0 cluster, after TDE and Automatic Encryption are enabled, all newly created tables are automatically encrypted in the cluster.
      * 
      */
-    public Output<Optional<String>> encryptNewTables() {
-        return Codegen.optional(this.encryptNewTables);
+    public Output<String> encryptNewTables() {
+        return this.encryptNewTables;
     }
     /**
      * The ID of the custom key. `encryptionKey` cannot be modified after TDE is opened.
@@ -770,6 +812,7 @@ public class Cluster extends com.pulumi.resources.CustomResource {
     }
     /**
      * The ID of the global database network (GDN).
+     * 
      * &gt; **NOTE:** This parameter is required if CreationOption is set to CreateGdnStandby.
      * 
      */
@@ -778,6 +821,7 @@ public class Cluster extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The ID of the global database network (GDN).
+     * 
      * &gt; **NOTE:** This parameter is required if CreationOption is set to CreateGdnStandby.
      * 
      */
@@ -799,14 +843,14 @@ public class Cluster extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.globalSecurityGroupLists);
     }
     /**
-     * Indicates whether the hot standby feature is enabled. Valid values are `ON`, `OFF`. Only MySQL supports.
+     * Indicates whether the hot standby feature is enabled. Valid values are `ON`, `OFF`. Only MySQL supports. This parameter must be specified together with `dbNodeId`.
      * 
      */
     @Export(name="hotReplicaMode", refs={String.class}, tree="[0]")
     private Output<String> hotReplicaMode;
 
     /**
-     * @return Indicates whether the hot standby feature is enabled. Valid values are `ON`, `OFF`. Only MySQL supports.
+     * @return Indicates whether the hot standby feature is enabled. Valid values are `ON`, `OFF`. Only MySQL supports. This parameter must be specified together with `dbNodeId`.
      * 
      */
     public Output<String> hotReplicaMode() {
@@ -814,7 +858,10 @@ public class Cluster extends com.pulumi.resources.CustomResource {
     }
     /**
      * Whether to enable the hot standby cluster. Valid values are `ON`, `OFF`, `EQUAL`.
+     * 
      * &gt; **NOTE:** From version 1.249.0, `hotStandbyCluster` can be set to `EQUAL`, and this value is only valid for MySQL.
+     * 
+     * &gt; **NOTE:** Available since v2.3.0, switching `hotStandbyCluster` from `OFF` to `ON` is performed in place via `ModifyDBClusterArch` and keeps the cluster ID unchanged. The in-place upgrade applies only to PolarDB MySQL clusters (`DBType=MySQL` and `DeployUnit=Advanced`), and clusters that already have the hot standby enabled cannot switch via this API. Before the call, the provider verifies the live `DBType` and rejects any cluster that is not MySQL; for `DeployUnit`, only a returned value other than `Advanced` is rejected — the attribute is not documented in the cluster attribute response, so a missing, empty, or non-string `DeployUnit` is not verified client-side and is left to the server-side validation of `ModifyDBClusterArch`. Any other transition — turning the hot standby `OFF`, any change involving `EQUAL` (the `equal` mode has been retired by `ModifyDBClusterArch`), or a non-MySQL cluster — is not supported in place and forces cluster recreation. On provider versions earlier than v2.3.0, every `hotStandbyCluster` change forces cluster recreation.
      * 
      */
     @Export(name="hotStandbyCluster", refs={String.class}, tree="[0]")
@@ -822,7 +869,10 @@ public class Cluster extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Whether to enable the hot standby cluster. Valid values are `ON`, `OFF`, `EQUAL`.
+     * 
      * &gt; **NOTE:** From version 1.249.0, `hotStandbyCluster` can be set to `EQUAL`, and this value is only valid for MySQL.
+     * 
+     * &gt; **NOTE:** Available since v2.3.0, switching `hotStandbyCluster` from `OFF` to `ON` is performed in place via `ModifyDBClusterArch` and keeps the cluster ID unchanged. The in-place upgrade applies only to PolarDB MySQL clusters (`DBType=MySQL` and `DeployUnit=Advanced`), and clusters that already have the hot standby enabled cannot switch via this API. Before the call, the provider verifies the live `DBType` and rejects any cluster that is not MySQL; for `DeployUnit`, only a returned value other than `Advanced` is rejected — the attribute is not documented in the cluster attribute response, so a missing, empty, or non-string `DeployUnit` is not verified client-side and is left to the server-side validation of `ModifyDBClusterArch`. Any other transition — turning the hot standby `OFF`, any change involving `EQUAL` (the `equal` mode has been retired by `ModifyDBClusterArch`), or a non-MySQL cluster — is not supported in place and forces cluster recreation. On provider versions earlier than v2.3.0, every `hotStandbyCluster` change forces cluster recreation.
      * 
      */
     public Output<String> hotStandbyCluster() {
@@ -830,8 +880,10 @@ public class Cluster extends com.pulumi.resources.CustomResource {
     }
     /**
      * Specifies whether to enable the In-Memory Column Index (IMCI) feature. Valid values are `ON`, `OFF`.
+     * 
      * &gt; **NOTE:**  Only polardb MySQL Cluster version is available. The cluster with minor version number of 8.0.1 supports the column index feature, and the specific kernel version must be 8.0.1.1.22 or above.
-     * **NOTE:**  The single node, the single node version of the history library, and the cluster version of the history library do not support column save indexes.
+     * 
+     * &gt; **NOTE:**  The single node, the single node version of the history library, and the cluster version of the history library do not support column save indexes.
      * 
      */
     @Export(name="imciSwitch", refs={String.class}, tree="[0]")
@@ -839,8 +891,10 @@ public class Cluster extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Specifies whether to enable the In-Memory Column Index (IMCI) feature. Valid values are `ON`, `OFF`.
+     * 
      * &gt; **NOTE:**  Only polardb MySQL Cluster version is available. The cluster with minor version number of 8.0.1 supports the column index feature, and the specific kernel version must be 8.0.1.1.22 or above.
-     * **NOTE:**  The single node, the single node version of the history library, and the cluster version of the history library do not support column save indexes.
+     * 
+     * &gt; **NOTE:**  The single node, the single node version of the history library, and the cluster version of the history library do not support column save indexes.
      * 
      */
     public Output<String> imciSwitch() {
@@ -848,6 +902,7 @@ public class Cluster extends com.pulumi.resources.CustomResource {
     }
     /**
      * Enable the Binlog function. Default value: `OFF`. Valid values are `OFF`, `ON`.
+     * 
      * &gt; **NOTE:** This parameter is valid only MySQL Engine supports.
      * 
      */
@@ -856,6 +911,7 @@ public class Cluster extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Enable the Binlog function. Default value: `OFF`. Valid values are `OFF`, `ON`.
+     * 
      * &gt; **NOTE:** This parameter is valid only MySQL Engine supports.
      * 
      */
@@ -864,6 +920,7 @@ public class Cluster extends com.pulumi.resources.CustomResource {
     }
     /**
      * Specifies whether to enable X-Engine. Valid values are `ON`, `OFF`.
+     * 
      * &gt; **NOTE:** This parameter takes effect only if you do not set `creationOption` to CreateGdnStandby and you set `dbType` to MySQL and `dbVersion` to 8.0. To enable X-Engine on a node, make sure that the memory of the node is greater than or equal to 8 GB in size.
      * 
      */
@@ -872,6 +929,7 @@ public class Cluster extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Specifies whether to enable X-Engine. Valid values are `ON`, `OFF`.
+     * 
      * &gt; **NOTE:** This parameter takes effect only if you do not set `creationOption` to CreateGdnStandby and you set `dbType` to MySQL and `dbVersion` to 8.0. To enable X-Engine on a node, make sure that the memory of the node is greater than or equal to 8 GB in size.
      * 
      */
@@ -879,7 +937,8 @@ public class Cluster extends com.pulumi.resources.CustomResource {
         return this.looseXengine;
     }
     /**
-     * Set the ratio to enable the X-Engine storage engine. Valid values: 10 to 90.
+     * Set the ratio to enable the X-Engine storage engine. Valid values: `10` to `90`.
+     * 
      * &gt; **NOTE:** When the parameter `looseXengine` is ON, `looseXengineUseMemoryPct` takes effect.
      * 
      */
@@ -887,7 +946,8 @@ public class Cluster extends com.pulumi.resources.CustomResource {
     private Output<Integer> looseXengineUseMemoryPct;
 
     /**
-     * @return Set the ratio to enable the X-Engine storage engine. Valid values: 10 to 90.
+     * @return Set the ratio to enable the X-Engine storage engine. Valid values: `10` to `90`.
+     * 
      * &gt; **NOTE:** When the parameter `looseXengine` is ON, `looseXengineUseMemoryPct` takes effect.
      * 
      */
@@ -896,6 +956,7 @@ public class Cluster extends com.pulumi.resources.CustomResource {
     }
     /**
      * Specifies whether the table names are case-sensitive. Default value: `1`.  Valid values are `1`, `0`.
+     * 
      * &gt; **NOTE:** This parameter is valid only when the DBType parameter is set to MySQL.
      * 
      */
@@ -904,6 +965,7 @@ public class Cluster extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Specifies whether the table names are case-sensitive. Default value: `1`.  Valid values are `1`, `0`.
+     * 
      * &gt; **NOTE:** This parameter is valid only when the DBType parameter is set to MySQL.
      * 
      */
@@ -940,6 +1002,7 @@ public class Cluster extends com.pulumi.resources.CustomResource {
     }
     /**
      * The ID of the parameter template
+     * 
      * &gt; **NOTE:** You can call the [DescribeParameterGroups](https://www.alibabacloud.com/help/en/polardb/latest/describeparametergroups) operation to query the details of all parameter templates of a specified region, such as the ID of a parameter template.
      * 
      */
@@ -948,6 +1011,7 @@ public class Cluster extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The ID of the parameter template
+     * 
      * &gt; **NOTE:** You can call the [DescribeParameterGroups](https://www.alibabacloud.com/help/en/polardb/latest/describeparametergroups) operation to query the details of all parameter templates of a specified region, such as the ID of a parameter template.
      * 
      */
@@ -983,7 +1047,8 @@ public class Cluster extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.payType);
     }
     /**
-     * The duration that you will buy DB cluster (in month). It is valid when payType is `PrePaid`. Valid values: [1~9], 12, 24, 36.
+     * The duration that you will buy DB cluster (in month). It is valid when `payType` is `PrePaid`. Valid values: `1~9`, 12, 24, 36.
+     * 
      * &gt; **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
      * 
      */
@@ -991,7 +1056,8 @@ public class Cluster extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ Integer> period;
 
     /**
-     * @return The duration that you will buy DB cluster (in month). It is valid when payType is `PrePaid`. Valid values: [1~9], 12, 24, 36.
+     * @return The duration that you will buy DB cluster (in month). It is valid when `payType` is `PrePaid`. Valid values: `1~9`, 12, 24, 36.
+     * 
      * &gt; **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
      * 
      */
@@ -1000,7 +1066,8 @@ public class Cluster extends com.pulumi.resources.CustomResource {
     }
     /**
      * The latest time to start executing the target scheduled task. The format is YYYY-MM-DDThh: mm: ssZ (UTC).
-     * &gt; **NOTE:** The latest time must be 30 minutes or more later than the start time. If PlannedStartTime is set but this parameter is not specified, the latest time to execute the target task defaults to the start time+30 minutes. For example, when the PlannedStartTime is set to 2021-01-14T09:00:00Z and this parameter is left blank, the target task will start executing at the latest on 2021-01-14T09:30:00Z.
+     * 
+     * &gt; **NOTE:** The latest time must be 30 minutes or more later than the start time. If PlannedStartTime is set but this parameter is not specified, the latest time to execute the target task is the start time plus 30 minutes. For example, when the PlannedStartTime is set to 2021-01-14T09:00:00Z and this parameter is left blank, the target task will start executing at the latest on 2021-01-14T09:30:00Z.
      * 
      */
     @Export(name="plannedEndTime", refs={String.class}, tree="[0]")
@@ -1008,7 +1075,8 @@ public class Cluster extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The latest time to start executing the target scheduled task. The format is YYYY-MM-DDThh: mm: ssZ (UTC).
-     * &gt; **NOTE:** The latest time must be 30 minutes or more later than the start time. If PlannedStartTime is set but this parameter is not specified, the latest time to execute the target task defaults to the start time+30 minutes. For example, when the PlannedStartTime is set to 2021-01-14T09:00:00Z and this parameter is left blank, the target task will start executing at the latest on 2021-01-14T09:30:00Z.
+     * 
+     * &gt; **NOTE:** The latest time must be 30 minutes or more later than the start time. If PlannedStartTime is set but this parameter is not specified, the latest time to execute the target task is the start time plus 30 minutes. For example, when the PlannedStartTime is set to 2021-01-14T09:00:00Z and this parameter is left blank, the target task will start executing at the latest on 2021-01-14T09:30:00Z.
      * 
      */
     public Output<Optional<String>> plannedEndTime() {
@@ -1016,6 +1084,7 @@ public class Cluster extends com.pulumi.resources.CustomResource {
     }
     /**
      * The earliest time to start executing a scheduled (i.e. within the target time period) kernel version upgrade task. The format is YYYY-MM-DDThh: mm: ssZ (UTC).
+     * 
      * &gt; **NOTE:** The starting time range is any time point within the next 24 hours. For example, the current time is 2021-01-14T09:00:00Z, and the allowed start time range for filling in here is 2021-01-14T09:00:00Z~2021-01-15T09:00:00Z. If this parameter is left blank, the kernel version upgrade task will be executed immediately by default.
      * 
      */
@@ -1024,6 +1093,7 @@ public class Cluster extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The earliest time to start executing a scheduled (i.e. within the target time period) kernel version upgrade task. The format is YYYY-MM-DDThh: mm: ssZ (UTC).
+     * 
      * &gt; **NOTE:** The starting time range is any time point within the next 24 hours. For example, the current time is 2021-01-14T09:00:00Z, and the allowed start time range for filling in here is 2021-01-14T09:00:00Z~2021-01-15T09:00:00Z. If this parameter is left blank, the kernel version upgrade task will be executed immediately by default.
      * 
      */
@@ -1031,21 +1101,22 @@ public class Cluster extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.plannedStartTime);
     }
     /**
-     * (Available since 1.196.0) PolarDB cluster connection port.
+     * (String, Available since 1.196.0) PolarDB cluster connection port.
      * 
      */
     @Export(name="port", refs={String.class}, tree="[0]")
     private Output<String> port;
 
     /**
-     * @return (Available since 1.196.0) PolarDB cluster connection port.
+     * @return (String, Available since 1.196.0) PolarDB cluster connection port.
      * 
      */
     public Output<String> port() {
         return this.port;
     }
     /**
-     * The provisioned read/write IOPS of the ESSD AutoPL disk. Valid values: 0 to min{50,000, 1,000 × Capacity - Baseline IOPS}. Baseline IOPS = min{1,800 + 50 × Capacity, 50,000}.
+     * The provisioned read/write IOPS of the ESSD AutoPL disk. Valid values: `0` to min{50,000, 1,000 × Capacity - Baseline IOPS}. Baseline IOPS = min{1,800 + 50 × Capacity, 50,000}.
+     * 
      * &gt; **NOTE:** This parameter is available only if the StorageType parameter is set to ESSDAUTOPL.
      * 
      */
@@ -1053,7 +1124,8 @@ public class Cluster extends com.pulumi.resources.CustomResource {
     private Output<String> provisionedIops;
 
     /**
-     * @return The provisioned read/write IOPS of the ESSD AutoPL disk. Valid values: 0 to min{50,000, 1,000 × Capacity - Baseline IOPS}. Baseline IOPS = min{1,800 + 50 × Capacity, 50,000}.
+     * @return The provisioned read/write IOPS of the ESSD AutoPL disk. Valid values: `0` to min{50,000, 1,000 × Capacity - Baseline IOPS}. Baseline IOPS = min{1,800 + 50 × Capacity, 50,000}.
+     * 
      * &gt; **NOTE:** This parameter is available only if the StorageType parameter is set to ESSDAUTOPL.
      * 
      */
@@ -1061,7 +1133,8 @@ public class Cluster extends com.pulumi.resources.CustomResource {
         return this.provisionedIops;
     }
     /**
-     * The specifications of the Standard Edition PolarProxy. Available parameters can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1)
+     * The specifications of the Standard Edition PolarProxy. Available parameters can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) Valid values: `polar.maxscale.g2.medium.c`, `polar.maxscale.g2.large.c`, `polar.maxscale.g2.xlarge.c`, `polar.maxscale.g2.2xlarge.c`, `polar.maxscale.g2.3xlarge.c`, `polar.maxscale.g2.4xlarge.c`, `polar.maxscale.g2.8xlarge.c`.
+     * 
      * &gt; **NOTE:** This parameter is valid only for standard edition clusters.
      * 
      */
@@ -1069,7 +1142,8 @@ public class Cluster extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ String> proxyClass;
 
     /**
-     * @return The specifications of the Standard Edition PolarProxy. Available parameters can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1)
+     * @return The specifications of the Standard Edition PolarProxy. Available parameters can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) Valid values: `polar.maxscale.g2.medium.c`, `polar.maxscale.g2.large.c`, `polar.maxscale.g2.xlarge.c`, `polar.maxscale.g2.2xlarge.c`, `polar.maxscale.g2.3xlarge.c`, `polar.maxscale.g2.4xlarge.c`, `polar.maxscale.g2.8xlarge.c`.
+     * 
      * &gt; **NOTE:** This parameter is valid only for standard edition clusters.
      * 
      */
@@ -1078,6 +1152,7 @@ public class Cluster extends com.pulumi.resources.CustomResource {
     }
     /**
      * The type of PolarProxy. Valid values are `EXCLUSIVE` `GENERAL`.
+     * 
      * &gt; **NOTE:** This parameter is valid for both standard and enterprise clusters.
      * 
      */
@@ -1086,6 +1161,7 @@ public class Cluster extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The type of PolarProxy. Valid values are `EXCLUSIVE` `GENERAL`.
+     * 
      * &gt; **NOTE:** This parameter is valid for both standard and enterprise clusters.
      * 
      */
@@ -1108,6 +1184,7 @@ public class Cluster extends com.pulumi.resources.CustomResource {
     }
     /**
      * The ID of resource group which the PolarDB cluster belongs. If not specified, then it belongs to the default resource group.
+     * 
      * &gt; **NOTE:** From version 1.250.0, `resourceGroupId` can be modified.
      * 
      */
@@ -1116,6 +1193,7 @@ public class Cluster extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The ID of resource group which the PolarDB cluster belongs. If not specified, then it belongs to the default resource group.
+     * 
      * &gt; **NOTE:** From version 1.250.0, `resourceGroupId` can be modified.
      * 
      */
@@ -1137,112 +1215,112 @@ public class Cluster extends com.pulumi.resources.CustomResource {
         return this.roleArn;
     }
     /**
-     * (Available since v1.289.0) The rotation interval of the TDE encryption key.
+     * (String, Available since v1.289.0) The rotation interval of the TDE encryption key.
      * 
      */
     @Export(name="rotationInterval", refs={String.class}, tree="[0]")
     private Output<String> rotationInterval;
 
     /**
-     * @return (Available since v1.289.0) The rotation interval of the TDE encryption key.
+     * @return (String, Available since v1.289.0) The rotation interval of the TDE encryption key.
      * 
      */
     public Output<String> rotationInterval() {
         return this.rotationInterval;
     }
     /**
-     * Number of Read-only Columnar Nodes. Valid values: 0 to 7. This parameter is valid only for serverless clusters. This parameter is required when there are column nodes that support steady-state serverless.
+     * Number of Read-only Columnar Nodes. Valid values: `0` to `7`. This parameter is valid only for serverless clusters. This parameter is required when there are column nodes that support steady-state serverless.
      * 
      */
     @Export(name="scaleApRoNumMax", refs={Integer.class}, tree="[0]")
     private Output<Integer> scaleApRoNumMax;
 
     /**
-     * @return Number of Read-only Columnar Nodes. Valid values: 0 to 7. This parameter is valid only for serverless clusters. This parameter is required when there are column nodes that support steady-state serverless.
+     * @return Number of Read-only Columnar Nodes. Valid values: `0` to `7`. This parameter is valid only for serverless clusters. This parameter is required when there are column nodes that support steady-state serverless.
      * 
      */
     public Output<Integer> scaleApRoNumMax() {
         return this.scaleApRoNumMax;
     }
     /**
-     * Number of Read-only Columnar Nodes. Valid values: 0 to 7. This parameter is valid only for serverless clusters. This parameter is required when there are column nodes that support steady-state serverless.
+     * Number of Read-only Columnar Nodes. Valid values: `0` to `7`. This parameter is valid only for serverless clusters. This parameter is required when there are column nodes that support steady-state serverless.
      * 
      */
     @Export(name="scaleApRoNumMin", refs={Integer.class}, tree="[0]")
     private Output<Integer> scaleApRoNumMin;
 
     /**
-     * @return Number of Read-only Columnar Nodes. Valid values: 0 to 7. This parameter is valid only for serverless clusters. This parameter is required when there are column nodes that support steady-state serverless.
+     * @return Number of Read-only Columnar Nodes. Valid values: `0` to `7`. This parameter is valid only for serverless clusters. This parameter is required when there are column nodes that support steady-state serverless.
      * 
      */
     public Output<Integer> scaleApRoNumMin() {
         return this.scaleApRoNumMin;
     }
     /**
-     * The maximum number of PCUs per node for scaling. Valid values: 1 PCU to 32 PCUs when serverlessType is `AgileServerless` and 0 PCU to 8 PCUs when serverlessType is `SteadyServerless`. This parameter is valid only for serverless clusters.
+     * The maximum number of PCUs per node for scaling. Valid values: `1` PCU to 32 PCUs when `serverlessType` is `AgileServerless` and 0 PCU to 8 PCUs when `serverlessType` is `SteadyServerless`. This parameter is valid only for serverless clusters.
      * 
      */
     @Export(name="scaleMax", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> scaleMax;
 
     /**
-     * @return The maximum number of PCUs per node for scaling. Valid values: 1 PCU to 32 PCUs when serverlessType is `AgileServerless` and 0 PCU to 8 PCUs when serverlessType is `SteadyServerless`. This parameter is valid only for serverless clusters.
+     * @return The maximum number of PCUs per node for scaling. Valid values: `1` PCU to 32 PCUs when `serverlessType` is `AgileServerless` and 0 PCU to 8 PCUs when `serverlessType` is `SteadyServerless`. This parameter is valid only for serverless clusters.
      * 
      */
     public Output<Optional<Integer>> scaleMax() {
         return Codegen.optional(this.scaleMax);
     }
     /**
-     * The minimum number of PCUs per node for scaling. Valid values: 1 PCU to 31 PCUs when serverlessType is `AgileServerless` and 0 PCU to 8 PCUs when serverlessType is `SteadyServerless`. This parameter is valid only for serverless clusters.
+     * The minimum number of PCUs per node for scaling. Valid values: `1` PCU to 31 PCUs when `serverlessType` is `AgileServerless` and 0 PCU to 8 PCUs when `serverlessType` is `SteadyServerless`. This parameter is valid only for serverless clusters.
      * 
      */
     @Export(name="scaleMin", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> scaleMin;
 
     /**
-     * @return The minimum number of PCUs per node for scaling. Valid values: 1 PCU to 31 PCUs when serverlessType is `AgileServerless` and 0 PCU to 8 PCUs when serverlessType is `SteadyServerless`. This parameter is valid only for serverless clusters.
+     * @return The minimum number of PCUs per node for scaling. Valid values: `1` PCU to 31 PCUs when `serverlessType` is `AgileServerless` and 0 PCU to 8 PCUs when `serverlessType` is `SteadyServerless`. This parameter is valid only for serverless clusters.
      * 
      */
     public Output<Optional<Integer>> scaleMin() {
         return Codegen.optional(this.scaleMin);
     }
     /**
-     * The maximum number of read-only nodes for scaling. Valid values: 0 to 15 when serverlessType is `AgileServerless` and 0 to 7 when serverlessType is `SteadyServerless`. This parameter is valid only for serverless clusters.
+     * The maximum number of read-only nodes for scaling. Valid values: `0` to `15` when `serverlessType` is `AgileServerless` and 0 to 7 when `serverlessType` is `SteadyServerless`. This parameter is valid only for serverless clusters.
      * 
      */
     @Export(name="scaleRoNumMax", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> scaleRoNumMax;
 
     /**
-     * @return The maximum number of read-only nodes for scaling. Valid values: 0 to 15 when serverlessType is `AgileServerless` and 0 to 7 when serverlessType is `SteadyServerless`. This parameter is valid only for serverless clusters.
+     * @return The maximum number of read-only nodes for scaling. Valid values: `0` to `15` when `serverlessType` is `AgileServerless` and 0 to 7 when `serverlessType` is `SteadyServerless`. This parameter is valid only for serverless clusters.
      * 
      */
     public Output<Optional<Integer>> scaleRoNumMax() {
         return Codegen.optional(this.scaleRoNumMax);
     }
     /**
-     * The minimum number of read-only nodes for scaling. Valid values: 0 to 15 when serverlessType is `AgileServerless` and 0 to 7 when serverlessType is `SteadyServerless`. This parameter is valid only for serverless clusters.
+     * The minimum number of read-only nodes for scaling. Valid values: `0` to `15` when `serverlessType` is `AgileServerless` and 0 to 7 when `serverlessType` is `SteadyServerless`. This parameter is valid only for serverless clusters.
      * 
      */
     @Export(name="scaleRoNumMin", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> scaleRoNumMin;
 
     /**
-     * @return The minimum number of read-only nodes for scaling. Valid values: 0 to 15 when serverlessType is `AgileServerless` and 0 to 7 when serverlessType is `SteadyServerless`. This parameter is valid only for serverless clusters.
+     * @return The minimum number of read-only nodes for scaling. Valid values: `0` to `15` when `serverlessType` is `AgileServerless` and 0 to 7 when `serverlessType` is `SteadyServerless`. This parameter is valid only for serverless clusters.
      * 
      */
     public Output<Optional<Integer>> scaleRoNumMin() {
         return Codegen.optional(this.scaleRoNumMin);
     }
     /**
-     * The detection period for No-activity Suspension. Valid values: 300 to 86,4005. Unit: seconds. The detection duration must be a multiple of 300 seconds. This parameter is valid only for serverless clusters.
+     * The detection period for No-activity Suspension. Valid values: `300` to 86,4005. Unit: seconds. The detection duration must be a multiple of 300 seconds. This parameter is valid only for serverless clusters.
      * 
      */
     @Export(name="secondsUntilAutoPause", refs={Integer.class}, tree="[0]")
     private Output<Integer> secondsUntilAutoPause;
 
     /**
-     * @return The detection period for No-activity Suspension. Valid values: 300 to 86,4005. Unit: seconds. The detection duration must be a multiple of 300 seconds. This parameter is valid only for serverless clusters.
+     * @return The detection period for No-activity Suspension. Valid values: `300` to 86,4005. Unit: seconds. The detection duration must be a multiple of 300 seconds. This parameter is valid only for serverless clusters.
      * 
      */
     public Output<Integer> secondsUntilAutoPause() {
@@ -1250,6 +1328,7 @@ public class Cluster extends com.pulumi.resources.CustomResource {
     }
     /**
      * The ID of the security group. Separate multiple security groups with commas (,). You can add a maximum of three security groups to a cluster.
+     * 
      * &gt; **NOTE:** Because of data backup and migration, change DB cluster type and storage would cost 15~20 minutes. Please make full preparation before changing them.
      * 
      */
@@ -1258,6 +1337,7 @@ public class Cluster extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The ID of the security group. Separate multiple security groups with commas (,). You can add a maximum of three security groups to a cluster.
+     * 
      * &gt; **NOTE:** Because of data backup and migration, change DB cluster type and storage would cost 15~20 minutes. Please make full preparation before changing them.
      * 
      */
@@ -1265,23 +1345,22 @@ public class Cluster extends com.pulumi.resources.CustomResource {
         return this.securityGroupIds;
     }
     /**
-     * This attribute has been deprecated from v1.130.0 and using `dbClusterIpArray` sub-element `securityIps` instead.
-     * Its value is same as `dbClusterIpArray` sub-element `securityIps` value and its dbClusterIpArrayName is &#34;default&#34;.
+     * Its value is same as `dbClusterIpArray` sub-element `securityIps` value and its `dbClusterIpArrayName` is &#34;default&#34;.
      * 
      */
     @Export(name="securityIps", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> securityIps;
 
     /**
-     * @return This attribute has been deprecated from v1.130.0 and using `dbClusterIpArray` sub-element `securityIps` instead.
-     * Its value is same as `dbClusterIpArray` sub-element `securityIps` value and its dbClusterIpArrayName is &#34;default&#34;.
+     * @return Its value is same as `dbClusterIpArray` sub-element `securityIps` value and its `dbClusterIpArrayName` is &#34;default&#34;.
      * 
      */
     public Output<List<String>> securityIps() {
         return this.securityIps;
     }
     /**
-     * CPU upscale threshold. Valid values: 40 to 100. This parameter is valid only for serverless clusters.
+     * CPU upscale threshold. Valid values: `40` to `100`. This parameter is valid only for serverless clusters.
+     * 
      * &gt; **NOTE:** `serverlessRuleCpuEnlargeThreshold` should be at least 30 greater than `serverlessRuleCpuShrinkThreshold`.
      * 
      */
@@ -1289,7 +1368,8 @@ public class Cluster extends com.pulumi.resources.CustomResource {
     private Output<Integer> serverlessRuleCpuEnlargeThreshold;
 
     /**
-     * @return CPU upscale threshold. Valid values: 40 to 100. This parameter is valid only for serverless clusters.
+     * @return CPU upscale threshold. Valid values: `40` to `100`. This parameter is valid only for serverless clusters.
+     * 
      * &gt; **NOTE:** `serverlessRuleCpuEnlargeThreshold` should be at least 30 greater than `serverlessRuleCpuShrinkThreshold`.
      * 
      */
@@ -1297,14 +1377,14 @@ public class Cluster extends com.pulumi.resources.CustomResource {
         return this.serverlessRuleCpuEnlargeThreshold;
     }
     /**
-     * CPU downscale threshold. Valid values: 10 to 100. This parameter is valid only for serverless clusters.
+     * CPU downscale threshold. Valid values: `10` to `100`. This parameter is valid only for serverless clusters.
      * 
      */
     @Export(name="serverlessRuleCpuShrinkThreshold", refs={Integer.class}, tree="[0]")
     private Output<Integer> serverlessRuleCpuShrinkThreshold;
 
     /**
-     * @return CPU downscale threshold. Valid values: 10 to 100. This parameter is valid only for serverless clusters.
+     * @return CPU downscale threshold. Valid values: `10` to `100`. This parameter is valid only for serverless clusters.
      * 
      */
     public Output<Integer> serverlessRuleCpuShrinkThreshold() {
@@ -1326,6 +1406,7 @@ public class Cluster extends com.pulumi.resources.CustomResource {
     }
     /**
      * Serverless steady-state switch. Valid values are `ON`, `OFF`. This parameter is valid only for serverless clusters.
+     * 
      * &gt; **NOTE:** When serverlessSteadySwitch is `ON` and serverlessType is `SteadyServerless`, parameters `scaleMin`, `scaleMax`, `scaleRoNumMin` and `scaleRoNumMax` are all required.
      * 
      */
@@ -1334,6 +1415,7 @@ public class Cluster extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Serverless steady-state switch. Valid values are `ON`, `OFF`. This parameter is valid only for serverless clusters.
+     * 
      * &gt; **NOTE:** When serverlessSteadySwitch is `ON` and serverlessType is `SteadyServerless`, parameters `scaleMin`, `scaleMax`, `scaleRoNumMin` and `scaleRoNumMax` are all required.
      * 
      */
@@ -1370,6 +1452,7 @@ public class Cluster extends com.pulumi.resources.CustomResource {
     }
     /**
      * The availability zone where the hot standby cluster is stored, takes effect when `hotStandbyCluster` is `ON` or `EQUAL`.
+     * 
      * &gt; **NOTE:** `standbyAz` is required when `hotStandbyCluster` is `EQUAL`.
      * 
      */
@@ -1378,6 +1461,7 @@ public class Cluster extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The availability zone where the hot standby cluster is stored, takes effect when `hotStandbyCluster` is `ON` or `EQUAL`.
+     * 
      * &gt; **NOTE:** `standbyAz` is required when `hotStandbyCluster` is `EQUAL`.
      * 
      */
@@ -1385,14 +1469,14 @@ public class Cluster extends com.pulumi.resources.CustomResource {
         return this.standbyAz;
     }
     /**
-     * (Available since 1.204.1) PolarDB cluster status.
+     * (String, Available since 1.204.1) PolarDB cluster status.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return (Available since 1.204.1) PolarDB cluster status.
+     * @return (String, Available since 1.204.1) PolarDB cluster status.
      * 
      */
     public Output<String> status() {
@@ -1414,8 +1498,10 @@ public class Cluster extends com.pulumi.resources.CustomResource {
     }
     /**
      * Storage space charged by space (monthly package). Unit: GB.
+     * 
      * &gt; **NOTE:**  Valid values for PolarDB for MySQL Standard Edition: 20 to 32000. It is valid when payType are `PrePaid` ,`PostPaid`.
-     * **NOTE:**  Valid values for PolarDB for MySQL Enterprise Edition: 50 to 100000.It is valid when payType is `PrePaid`.
+     * 
+     * &gt; **NOTE:**  Valid values for PolarDB for MySQL Enterprise Edition: 50 to 100000.It is valid when payType is `PrePaid`.
      * 
      */
     @Export(name="storageSpace", refs={Integer.class}, tree="[0]")
@@ -1423,8 +1509,10 @@ public class Cluster extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Storage space charged by space (monthly package). Unit: GB.
+     * 
      * &gt; **NOTE:**  Valid values for PolarDB for MySQL Standard Edition: 20 to 32000. It is valid when payType are `PrePaid` ,`PostPaid`.
-     * **NOTE:**  Valid values for PolarDB for MySQL Enterprise Edition: 50 to 100000.It is valid when payType is `PrePaid`.
+     * 
+     * &gt; **NOTE:**  Valid values for PolarDB for MySQL Enterprise Edition: 50 to 100000.It is valid when payType is `PrePaid`.
      * 
      */
     public Output<Integer> storageSpace() {
@@ -1519,18 +1607,14 @@ public class Cluster extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.targetMinorVersion);
     }
     /**
-     * (Available since 1.200.0) The region where the TDE key resides.
-     * &gt; **NOTE:** TDE can be enabled on clusters that have joined a global database network (GDN). After TDE is enabled on the primary cluster in a GDN, TDE is enabled on the secondary clusters in the GDN by default. The key used by the secondary clusters and the region for the key resides must be the same as the primary cluster. The region of the key cannot be modified.
-     * **NOTE:** You cannot enable TDE for the secondary clusters in a GDN. Used to view user KMS activation status.
+     * (String, Available since 1.200.0) The region where the TDE key resides.
      * 
      */
     @Export(name="tdeRegion", refs={String.class}, tree="[0]")
     private Output<String> tdeRegion;
 
     /**
-     * @return (Available since 1.200.0) The region where the TDE key resides.
-     * &gt; **NOTE:** TDE can be enabled on clusters that have joined a global database network (GDN). After TDE is enabled on the primary cluster in a GDN, TDE is enabled on the secondary clusters in the GDN by default. The key used by the secondary clusters and the region for the key resides must be the same as the primary cluster. The region of the key cannot be modified.
-     * **NOTE:** You cannot enable TDE for the secondary clusters in a GDN. Used to view user KMS activation status.
+     * @return (String, Available since 1.200.0) The region where the TDE key resides.
      * 
      */
     public Output<String> tdeRegion() {
@@ -1538,6 +1622,7 @@ public class Cluster extends com.pulumi.resources.CustomResource {
     }
     /**
      * Specifies whether to enable TDE encryption. Valid values are `Enabled`, `Disabled`. Default to `Disabled`. TDE cannot be disabled after it is enabled. You can enable TDE during cluster creation or update an existing cluster to enable it.
+     * 
      * &gt; **NOTE:** `tdeStatus` only supports modification from `Disabled` to `Enabled`.
      * 
      */
@@ -1546,6 +1631,7 @@ public class Cluster extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Specifies whether to enable TDE encryption. Valid values are `Enabled`, `Disabled`. Default to `Disabled`. TDE cannot be disabled after it is enabled. You can enable TDE during cluster creation or update an existing cluster to enable it.
+     * 
      * &gt; **NOTE:** `tdeStatus` only supports modification from `Disabled` to `Enabled`.
      * 
      */
@@ -1553,14 +1639,14 @@ public class Cluster extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.tdeStatus);
     }
     /**
-     * Version upgrade type. Valid values are PROXY, DB, ALL. PROXY means upgrading the proxy version, DB means upgrading the db version, ALL means upgrading both db and proxy versions simultaneously.
+     * Version upgrade type. Valid values are PROXY, DB, ALL. PROXY means upgrading the proxy version, DB means upgrading the db version, ALL means upgrading both db and proxy versions simultaneously. Valid values: `PROXY`, `DB`, `ALL`.
      * 
      */
     @Export(name="upgradeType", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> upgradeType;
 
     /**
-     * @return Version upgrade type. Valid values are PROXY, DB, ALL. PROXY means upgrading the proxy version, DB means upgrading the db version, ALL means upgrading both db and proxy versions simultaneously.
+     * @return Version upgrade type. Valid values are PROXY, DB, ALL. PROXY means upgrading the proxy version, DB means upgrading the db version, ALL means upgrading both db and proxy versions simultaneously. Valid values: `PROXY`, `DB`, `ALL`.
      * 
      */
     public Output<Optional<String>> upgradeType() {
@@ -1582,6 +1668,7 @@ public class Cluster extends com.pulumi.resources.CustomResource {
     }
     /**
      * The virtual switch ID to launch DB instances in one VPC.
+     * 
      * &gt; **NOTE:** If vswitchId is not specified, system will get a vswitch belongs to the user automatically.
      * 
      */
@@ -1590,6 +1677,7 @@ public class Cluster extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The virtual switch ID to launch DB instances in one VPC.
+     * 
      * &gt; **NOTE:** If vswitchId is not specified, system will get a vswitch belongs to the user automatically.
      * 
      */

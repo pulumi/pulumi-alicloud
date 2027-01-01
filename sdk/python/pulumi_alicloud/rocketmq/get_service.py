@@ -54,7 +54,7 @@ class GetServiceResult:
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The current service enable status.
+        (String) The current service enable status.
         """
         return pulumi.get(self, "status")
 
@@ -75,9 +75,9 @@ def get_service(enable: Optional[_builtins.str] = None,
     """
     Using this data source can open ONS service automatically. If the service has been opened, it will return opened.
 
-    For information about ONS and how to use it, see [What is ONS](https://help.aliyun.com/product/29530.html).
+    For information about ONS and how to use it, see [What is ONS](https://www.alibabacloud.com/help/product/29530.html).
 
-    > **NOTE:** Available in v1.111.0+
+    > **NOTE:** Available since v1.111.0.
 
     ## Example Usage
 
@@ -107,9 +107,9 @@ def get_service_output(enable: pulumi.Input[Optional[_builtins.str]] = None,
     """
     Using this data source can open ONS service automatically. If the service has been opened, it will return opened.
 
-    For information about ONS and how to use it, see [What is ONS](https://help.aliyun.com/product/29530.html).
+    For information about ONS and how to use it, see [What is ONS](https://www.alibabacloud.com/help/product/29530.html).
 
-    > **NOTE:** Available in v1.111.0+
+    > **NOTE:** Available since v1.111.0.
 
     ## Example Usage
 

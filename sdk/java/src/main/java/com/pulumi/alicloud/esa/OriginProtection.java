@@ -11,7 +11,6 @@ import com.pulumi.core.annotations.Export;
 import com.pulumi.core.annotations.ResourceType;
 import com.pulumi.core.internal.Codegen;
 import java.lang.String;
-import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
@@ -20,6 +19,10 @@ import javax.annotation.Nullable;
  * For information about ESA Origin Protection and how to use it, see [What is Origin Protection](https://next.api.alibabacloud.com/document/ESA/2024-09-10/CreateOriginProtection).
  * 
  * &gt; **NOTE:** Available since v1.256.0.
+ * 
+ * &gt; **NOTE:** `autoConfirmIpList` and `originConverge` cannot both be set to `on`. The Provider rejects this combination with a `FunctionArgConflict.OriginProtection` diagnostic during planning when both values are known, and again before Create or Update requests when final values are available.
+ * 
+ * &gt; **NOTE:** After an ambiguous Create failure, the Provider reads the remote protection before retrying and adopts the SiteId when it observes `on`. An already dispatched Create request and any ambiguous outcome are reconciled for up to 30 seconds beyond the create deadline. If a delayed response or recovery read confirms the protection within that window, the Provider uses the remaining settlement budget to finish the configured trailing Update and Read before returning; it never starts another Create. The API does not provide an operation token, so if another actor concurrently changes the Site to `on` during this window, that change is indistinguishable from the Provider&#39;s own request and the SiteId is also adopted. Manage each Site with only one Terraform configuration, or use `pulumi import` to take ownership explicitly.
  * 
  * ## Example Usage
  * 
@@ -32,8 +35,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.alicloud.esa.EsaFunctions;
- * import com.pulumi.alicloud.esa.inputs.GetSitesArgs;
+ * import com.pulumi.alicloud.esa.RatePlanInstance;
+ * import com.pulumi.alicloud.esa.RatePlanInstanceArgs;
  * import com.pulumi.alicloud.esa.Site;
  * import com.pulumi.alicloud.esa.SiteArgs;
  * import com.pulumi.alicloud.esa.OriginProtection;
@@ -53,20 +56,28 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         final var config = ctx.config();
  *         final var name = config.get("name").orElse("tf-example");
- *         final var default = EsaFunctions.getSites(GetSitesArgs.builder()
- *             .planSubscribeType("enterpriseplan")
+ *         var example = new RatePlanInstance("example", RatePlanInstanceArgs.builder()
+ *             .type("NS")
+ *             .autoRenew(false)
+ *             .period(1)
+ *             .paymentType("Subscription")
+ *             .coverage("overseas")
+ *             .planName("basic")
+ *             .autoPay(true)
  *             .build());
  * 
- *         var defaultSite = new Site("defaultSite", SiteArgs.builder()
- *             .siteName("chenxin0116.site")
- *             .instanceId(default_.sites()[0].instanceId())
+ *         var default_ = new Site("default", SiteArgs.builder()
+ *             .siteName(example.id().applyValue(_id -> String.format("tf-example-%s.com", _id)))
+ *             .instanceId(example.id())
  *             .coverage("overseas")
  *             .accessType("NS")
+ *             .flattenMode("flatten_at_root")
  *             .build());
  * 
  *         var defaultOriginProtection = new OriginProtection("defaultOriginProtection", OriginProtectionArgs.builder()
- *             .originConverge("on")
- *             .siteId(defaultSite.id())
+ *             .originConverge("off")
+ *             .autoConfirmIpList("on")
+ *             .siteId(default_.id())
  *             .build());
  * 
  *     }
@@ -88,34 +99,42 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:esa/originProtection:OriginProtection")
 public class OriginProtection extends com.pulumi.resources.CustomResource {
     /**
-     * The IP convergence status.
+     * Specifies whether to automatically enable the latest origin IP list. Defaults to `off`. Valid values:
      * 
-     * - on
-     * - off
+     */
+    @Export(name="autoConfirmIpList", refs={String.class}, tree="[0]")
+    private Output<String> autoConfirmIpList;
+
+    /**
+     * @return Specifies whether to automatically enable the latest origin IP list. Defaults to `off`. Valid values:
+     * 
+     */
+    public Output<String> autoConfirmIpList() {
+        return this.autoConfirmIpList;
+    }
+    /**
+     * The IP convergence status. Valid values:
      * 
      */
     @Export(name="originConverge", refs={String.class}, tree="[0]")
-    private Output</* @Nullable */ String> originConverge;
+    private Output<String> originConverge;
 
     /**
-     * @return The IP convergence status.
-     * 
-     * - on
-     * - off
+     * @return The IP convergence status. Valid values:
      * 
      */
-    public Output<Optional<String>> originConverge() {
-        return Codegen.optional(this.originConverge);
+    public Output<String> originConverge() {
+        return this.originConverge;
     }
     /**
-     * Site Id
+     * Site Id. Must be a positive integer (`&gt;= 1`).
      * 
      */
     @Export(name="siteId", refs={String.class}, tree="[0]")
     private Output<String> siteId;
 
     /**
-     * @return Site Id
+     * @return Site Id. Must be a positive integer (`&gt;= 1`).
      * 
      */
     public Output<String> siteId() {

@@ -15,18 +15,18 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetRouterVpcAssociationsResult {
     /**
-     * @return The ID of the association between the Express Connect Router and the VPC.
+     * @return (String) The ID of the association between the Express Connect Router and the VPC.
      * 
      */
     private @Nullable String associationId;
     private @Nullable String associationRegionId;
     /**
-     * @return A list of Vpc Associations. Each element contains the following attributes:
+     * @return A list of Vpc Associations.
      * 
      */
     private List<GetRouterVpcAssociationsAssociation> associations;
     /**
-     * @return The ID of the Express Connect Router instance.
+     * @return (String) The ID of the Express Connect Router instance.
      * 
      */
     private String ecrId;
@@ -38,19 +38,19 @@ public final class GetRouterVpcAssociationsResult {
     private List<String> ids;
     private @Nullable String outputFile;
     /**
-     * @return The status of the association.
+     * @return (String) The status of the association.
      * 
      */
     private @Nullable String status;
     /**
-     * @return The ID of the VPC instance.
+     * @return (String) The ID of the VPC instance.
      * 
      */
     private @Nullable String vpcId;
 
     private GetRouterVpcAssociationsResult() {}
     /**
-     * @return The ID of the association between the Express Connect Router and the VPC.
+     * @return (String) The ID of the association between the Express Connect Router and the VPC.
      * 
      */
     public Optional<String> associationId() {
@@ -60,14 +60,14 @@ public final class GetRouterVpcAssociationsResult {
         return Optional.ofNullable(this.associationRegionId);
     }
     /**
-     * @return A list of Vpc Associations. Each element contains the following attributes:
+     * @return A list of Vpc Associations.
      * 
      */
     public List<GetRouterVpcAssociationsAssociation> associations() {
         return this.associations;
     }
     /**
-     * @return The ID of the Express Connect Router instance.
+     * @return (String) The ID of the Express Connect Router instance.
      * 
      */
     public String ecrId() {
@@ -87,14 +87,14 @@ public final class GetRouterVpcAssociationsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The status of the association.
+     * @return (String) The status of the association.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return The ID of the VPC instance.
+     * @return (String) The ID of the VPC instance.
      * 
      */
     public Optional<String> vpcId() {

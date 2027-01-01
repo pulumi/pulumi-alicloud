@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Emrv2.Outputs
     public sealed class ClusterBootstrapScript
     {
         /// <summary>
-        /// The bootstrap scripts execution fail strategy, ’FAILED_BLOCK’ or ‘FAILED_CONTINUE’ .
+        /// The bootstrap scripts execution fail strategy, ’FAILED_BLOCK’ or ‘FAILED_CONTINUE’ . Valid values: `FAILED_CONTINUE`, `FAILED_BLOCK`.
         /// </summary>
         public readonly string ExecutionFailStrategy;
         /// <summary>
-        /// The bootstrap scripts execution moment, ’BEFORE_INSTALL’, ‘AFTER_STARTED’ or ‘BEFORE_START’. The execution moment of BEFORE_START is available since v1.243.0.
+        /// The bootstrap scripts execution moment, ’BEFORE_INSTALL’, ‘AFTER_STARTED’ or ‘BEFORE_START’. The execution moment of BEFORE_START is available since v1.243.0. Valid values: `BEFORE_INSTALL`, `AFTER_STARTED`, `BEFORE_START`.
         /// </summary>
         public readonly string ExecutionMoment;
         /// <summary>

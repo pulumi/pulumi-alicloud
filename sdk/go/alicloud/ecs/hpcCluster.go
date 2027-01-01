@@ -15,7 +15,7 @@ import (
 //
 // For information about ECS Hpc Cluster and how to use it, see [What is Hpc Cluster](https://www.alibabacloud.com/help/en/doc-detail/109138.htm).
 //
-// > **NOTE:** Available in v1.116.0+.
+// > **NOTE:** Available since v1.116.0.
 //
 // ## Example Usage
 //
@@ -34,7 +34,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := ecs.NewHpcCluster(ctx, "example", &ecs.HpcClusterArgs{
-//				Name:        pulumi.String("tf-testAcc"),
+//				Name:        pulumi.String("tf-example"),
 //				Description: pulumi.String("For Terraform Test"),
 //			})
 //			if err != nil {

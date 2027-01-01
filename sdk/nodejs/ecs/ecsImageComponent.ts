@@ -85,13 +85,13 @@ export class EcsImageComponent extends pulumi.CustomResource {
     }
 
     /**
-     * The component type. Supports mirrored build components and test components.
+     * The component type. Supports mirrored build components and test components. Valid values: `Build`, `Test`.
      *
      * Value range:
      * - Build
      * - Test
      *
-     * Default value: Build.
+     * Default value: `Build`.
      *
      * > **NOTE:**  Build components can only be used in build templates and test components can only be used in test templates.
      */
@@ -99,7 +99,7 @@ export class EcsImageComponent extends pulumi.CustomResource {
     /**
      * The component version number, which is used in conjunction with the component name, is in the format of major.minor.patch and is a non-negative integer.
      *
-     * Default value:(x +1).0.0, where x is the maximum major version of the current component.
+     * The default value is `(x+1).0.0`, where x is the maximum major version of the current component.
      */
     declare public readonly componentVersion: pulumi.Output<string>;
     /**
@@ -107,7 +107,7 @@ export class EcsImageComponent extends pulumi.CustomResource {
      */
     declare public readonly content: pulumi.Output<string>;
     /**
-     * Component creation time.
+     * (String) Component creation time.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -117,7 +117,7 @@ export class EcsImageComponent extends pulumi.CustomResource {
     /**
      * The component name. It must be 2 to 128 characters in length and start with an uppercase letter or a Chinese character. It cannot start with http:// or https. Can contain Chinese, English, numbers, half-length colons (:), underscores (_), half-length periods (.), or dashes (-).
      *
-     * > **NOTE:**  When 'Name' is not set, the 'ImageComponentId' return value is used by default.
+     * > **NOTE:**  When `Name` is not set, the `ImageComponentId` return value is used by default.
      */
     declare public readonly imageComponentName: pulumi.Output<string>;
     /**
@@ -125,13 +125,13 @@ export class EcsImageComponent extends pulumi.CustomResource {
      */
     declare public readonly resourceGroupId: pulumi.Output<string>;
     /**
-     * The operating system supported by the component.
+     * The operating system supported by the component. Valid values: `Linux`, `Windows`.
      *
      * Value range:
      * - Linux
      * - Windows
      *
-     * Default value: Linux.
+     * Default value: `Linux`.
      */
     declare public readonly systemType: pulumi.Output<string>;
     /**
@@ -186,13 +186,13 @@ export class EcsImageComponent extends pulumi.CustomResource {
  */
 export interface EcsImageComponentState {
     /**
-     * The component type. Supports mirrored build components and test components.
+     * The component type. Supports mirrored build components and test components. Valid values: `Build`, `Test`.
      *
      * Value range:
      * - Build
      * - Test
      *
-     * Default value: Build.
+     * Default value: `Build`.
      *
      * > **NOTE:**  Build components can only be used in build templates and test components can only be used in test templates.
      */
@@ -200,7 +200,7 @@ export interface EcsImageComponentState {
     /**
      * The component version number, which is used in conjunction with the component name, is in the format of major.minor.patch and is a non-negative integer.
      *
-     * Default value:(x +1).0.0, where x is the maximum major version of the current component.
+     * The default value is `(x+1).0.0`, where x is the maximum major version of the current component.
      */
     componentVersion?: pulumi.Input<string | undefined>;
     /**
@@ -208,7 +208,7 @@ export interface EcsImageComponentState {
      */
     content?: pulumi.Input<string | undefined>;
     /**
-     * Component creation time.
+     * (String) Component creation time.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -218,7 +218,7 @@ export interface EcsImageComponentState {
     /**
      * The component name. It must be 2 to 128 characters in length and start with an uppercase letter or a Chinese character. It cannot start with http:// or https. Can contain Chinese, English, numbers, half-length colons (:), underscores (_), half-length periods (.), or dashes (-).
      *
-     * > **NOTE:**  When 'Name' is not set, the 'ImageComponentId' return value is used by default.
+     * > **NOTE:**  When `Name` is not set, the `ImageComponentId` return value is used by default.
      */
     imageComponentName?: pulumi.Input<string | undefined>;
     /**
@@ -226,13 +226,13 @@ export interface EcsImageComponentState {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The operating system supported by the component.
+     * The operating system supported by the component. Valid values: `Linux`, `Windows`.
      *
      * Value range:
      * - Linux
      * - Windows
      *
-     * Default value: Linux.
+     * Default value: `Linux`.
      */
     systemType?: pulumi.Input<string | undefined>;
     /**
@@ -246,13 +246,13 @@ export interface EcsImageComponentState {
  */
 export interface EcsImageComponentArgs {
     /**
-     * The component type. Supports mirrored build components and test components.
+     * The component type. Supports mirrored build components and test components. Valid values: `Build`, `Test`.
      *
      * Value range:
      * - Build
      * - Test
      *
-     * Default value: Build.
+     * Default value: `Build`.
      *
      * > **NOTE:**  Build components can only be used in build templates and test components can only be used in test templates.
      */
@@ -260,7 +260,7 @@ export interface EcsImageComponentArgs {
     /**
      * The component version number, which is used in conjunction with the component name, is in the format of major.minor.patch and is a non-negative integer.
      *
-     * Default value:(x +1).0.0, where x is the maximum major version of the current component.
+     * The default value is `(x+1).0.0`, where x is the maximum major version of the current component.
      */
     componentVersion?: pulumi.Input<string | undefined>;
     /**
@@ -274,7 +274,7 @@ export interface EcsImageComponentArgs {
     /**
      * The component name. It must be 2 to 128 characters in length and start with an uppercase letter or a Chinese character. It cannot start with http:// or https. Can contain Chinese, English, numbers, half-length colons (:), underscores (_), half-length periods (.), or dashes (-).
      *
-     * > **NOTE:**  When 'Name' is not set, the 'ImageComponentId' return value is used by default.
+     * > **NOTE:**  When `Name` is not set, the `ImageComponentId` return value is used by default.
      */
     imageComponentName?: pulumi.Input<string | undefined>;
     /**
@@ -282,13 +282,13 @@ export interface EcsImageComponentArgs {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The operating system supported by the component.
+     * The operating system supported by the component. Valid values: `Linux`, `Windows`.
      *
      * Value range:
      * - Linux
      * - Windows
      *
-     * Default value: Linux.
+     * Default value: `Linux`.
      */
     systemType?: pulumi.Input<string | undefined>;
     /**

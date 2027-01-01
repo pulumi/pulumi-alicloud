@@ -20,7 +20,7 @@ public final class AccountArgs extends com.pulumi.resources.ResourceArgs {
     public static final AccountArgs Empty = new AccountArgs();
 
     /**
-     * . Field &#39;abandon_able_check_id&#39; has been deprecated from provider version 1.249.0. New field &#39;abandonable_check_id&#39; instead.
+     * . Field `abandonAbleCheckId` has been deprecated from provider version 1.249.0. New field `abandonableCheckId` instead.
      * 
      * @deprecated Field &#39;abandon_able_check_id&#39; has been deprecated since provider version 1.248.0. New field &#39;abandonable_check_id&#39; instead.
      * 
@@ -30,7 +30,7 @@ public final class AccountArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<List<String>> abandonAbleCheckIds;
 
     /**
-     * @return . Field &#39;abandon_able_check_id&#39; has been deprecated from provider version 1.249.0. New field &#39;abandonable_check_id&#39; instead.
+     * @return . Field `abandonAbleCheckId` has been deprecated from provider version 1.249.0. New field `abandonableCheckId` instead.
      * 
      * @deprecated Field &#39;abandon_able_check_id&#39; has been deprecated since provider version 1.248.0. New field &#39;abandonable_check_id&#39; instead.
      * 
@@ -140,10 +140,6 @@ public final class AccountArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * The identity type of the member. Valid values:
-     * - resell: The member is an account for a reseller. This is the default value. A relationship is automatically established between the member and the reseller. The management account of the resource directory must be used as the billing account of the member.
-     * - non_resell: The member is not an account for a reseller. The member is an account that is not associated with a reseller. You can directly use the account to purchase Alibaba Cloud resources. The member is used as its own billing account.
-     * 
-     * &gt; **NOTE:**  This parameter is available only for resellers at the international site (alibabacloud.com).
      * 
      */
     @Import(name="resellAccountType")
@@ -151,10 +147,6 @@ public final class AccountArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return The identity type of the member. Valid values:
-     * - resell: The member is an account for a reseller. This is the default value. A relationship is automatically established between the member and the reseller. The management account of the resource directory must be used as the billing account of the member.
-     * - non_resell: The member is not an account for a reseller. The member is an account that is not associated with a reseller. You can directly use the account to purchase Alibaba Cloud resources. The member is used as its own billing account.
-     * 
-     * &gt; **NOTE:**  This parameter is available only for resellers at the international site (alibabacloud.com).
      * 
      */
     public Optional<Output<String>> resellAccountType() {
@@ -229,7 +221,7 @@ public final class AccountArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param abandonAbleCheckIds . Field &#39;abandon_able_check_id&#39; has been deprecated from provider version 1.249.0. New field &#39;abandonable_check_id&#39; instead.
+         * @param abandonAbleCheckIds . Field `abandonAbleCheckId` has been deprecated from provider version 1.249.0. New field `abandonableCheckId` instead.
          * 
          * @return builder
          * 
@@ -243,7 +235,7 @@ public final class AccountArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param abandonAbleCheckIds . Field &#39;abandon_able_check_id&#39; has been deprecated from provider version 1.249.0. New field &#39;abandonable_check_id&#39; instead.
+         * @param abandonAbleCheckIds . Field `abandonAbleCheckId` has been deprecated from provider version 1.249.0. New field `abandonableCheckId` instead.
          * 
          * @return builder
          * 
@@ -256,7 +248,7 @@ public final class AccountArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param abandonAbleCheckIds . Field &#39;abandon_able_check_id&#39; has been deprecated from provider version 1.249.0. New field &#39;abandonable_check_id&#39; instead.
+         * @param abandonAbleCheckIds . Field `abandonAbleCheckId` has been deprecated from provider version 1.249.0. New field `abandonableCheckId` instead.
          * 
          * @return builder
          * 
@@ -415,10 +407,6 @@ public final class AccountArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param resellAccountType The identity type of the member. Valid values:
-         * - resell: The member is an account for a reseller. This is the default value. A relationship is automatically established between the member and the reseller. The management account of the resource directory must be used as the billing account of the member.
-         * - non_resell: The member is not an account for a reseller. The member is an account that is not associated with a reseller. You can directly use the account to purchase Alibaba Cloud resources. The member is used as its own billing account.
-         * 
-         * &gt; **NOTE:**  This parameter is available only for resellers at the international site (alibabacloud.com).
          * 
          * @return builder
          * 
@@ -430,10 +418,6 @@ public final class AccountArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param resellAccountType The identity type of the member. Valid values:
-         * - resell: The member is an account for a reseller. This is the default value. A relationship is automatically established between the member and the reseller. The management account of the resource directory must be used as the billing account of the member.
-         * - non_resell: The member is not an account for a reseller. The member is an account that is not associated with a reseller. You can directly use the account to purchase Alibaba Cloud resources. The member is used as its own billing account.
-         * 
-         * &gt; **NOTE:**  This parameter is available only for resellers at the international site (alibabacloud.com).
          * 
          * @return builder
          * 

@@ -18,14 +18,14 @@ public final class GatewayVpnAttachmentBgpConfigArgs extends com.pulumi.resource
     public static final GatewayVpnAttachmentBgpConfigArgs Empty = new GatewayVpnAttachmentBgpConfigArgs();
 
     /**
-     * Whether to enable the BGP function. Valid values: true or false (default).
+     * Whether to enable the BGP function. Valid values: `true` or `false` (default).
      * 
      */
     @Import(name="enable")
     private @Nullable Output<Boolean> enable;
 
     /**
-     * @return Whether to enable the BGP function. Valid values: true or false (default).
+     * @return Whether to enable the BGP function. Valid values: `true` or `false` (default).
      * 
      */
     public Optional<Output<Boolean>> enable() {
@@ -33,14 +33,14 @@ public final class GatewayVpnAttachmentBgpConfigArgs extends com.pulumi.resource
     }
 
     /**
-     * The autonomous system number on the Alibaba Cloud side. The value range of autonomous system number is 1~4294967295. Default value: 45104
+     * The autonomous system number on the Alibaba Cloud side. The value range of autonomous system number is 1~4294967295. Default value: `45104`
      * 
      */
     @Import(name="localAsn")
     private @Nullable Output<Integer> localAsn;
 
     /**
-     * @return The autonomous system number on the Alibaba Cloud side. The value range of autonomous system number is 1~4294967295. Default value: 45104
+     * @return The autonomous system number on the Alibaba Cloud side. The value range of autonomous system number is 1~4294967295. Default value: `45104`
      * 
      */
     public Optional<Output<Integer>> localAsn() {
@@ -67,14 +67,14 @@ public final class GatewayVpnAttachmentBgpConfigArgs extends com.pulumi.resource
     }
 
     /**
-     * The negotiation status of Tunnel.
+     * (String) The negotiation status of Tunnel.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The negotiation status of Tunnel.
+     * @return (String) The negotiation status of Tunnel.
      * 
      */
     public Optional<Output<String>> status() {
@@ -125,7 +125,7 @@ public final class GatewayVpnAttachmentBgpConfigArgs extends com.pulumi.resource
         }
 
         /**
-         * @param enable Whether to enable the BGP function. Valid values: true or false (default).
+         * @param enable Whether to enable the BGP function. Valid values: `true` or `false` (default).
          * 
          * @return builder
          * 
@@ -136,7 +136,7 @@ public final class GatewayVpnAttachmentBgpConfigArgs extends com.pulumi.resource
         }
 
         /**
-         * @param enable Whether to enable the BGP function. Valid values: true or false (default).
+         * @param enable Whether to enable the BGP function. Valid values: `true` or `false` (default).
          * 
          * @return builder
          * 
@@ -146,7 +146,7 @@ public final class GatewayVpnAttachmentBgpConfigArgs extends com.pulumi.resource
         }
 
         /**
-         * @param localAsn The autonomous system number on the Alibaba Cloud side. The value range of autonomous system number is 1~4294967295. Default value: 45104
+         * @param localAsn The autonomous system number on the Alibaba Cloud side. The value range of autonomous system number is 1~4294967295. Default value: `45104`
          * 
          * @return builder
          * 
@@ -157,7 +157,7 @@ public final class GatewayVpnAttachmentBgpConfigArgs extends com.pulumi.resource
         }
 
         /**
-         * @param localAsn The autonomous system number on the Alibaba Cloud side. The value range of autonomous system number is 1~4294967295. Default value: 45104
+         * @param localAsn The autonomous system number on the Alibaba Cloud side. The value range of autonomous system number is 1~4294967295. Default value: `45104`
          * 
          * @return builder
          * 
@@ -192,7 +192,7 @@ public final class GatewayVpnAttachmentBgpConfigArgs extends com.pulumi.resource
         }
 
         /**
-         * @param status The negotiation status of Tunnel.
+         * @param status (String) The negotiation status of Tunnel.
          * 
          * @return builder
          * 
@@ -203,7 +203,7 @@ public final class GatewayVpnAttachmentBgpConfigArgs extends com.pulumi.resource
         }
 
         /**
-         * @param status The negotiation status of Tunnel.
+         * @param status (String) The negotiation status of Tunnel.
          * 
          * @return builder
          * 

@@ -29,7 +29,7 @@ class BucketCorsArgs:
 
         :param pulumi.Input[_builtins.str] bucket: The name of the Bucket.
         :param pulumi.Input[Sequence[pulumi.Input['BucketCorsCorsRuleArgs']]] cors_rules: The Cross-Origin Resource Sharing (CORS) configuration of the Bucket. See `cors_rule` below.
-        :param pulumi.Input[_builtins.bool] response_vary: Specifies whether to return the Vary: Origin header. Valid values: true: returns the Vary: Origin header, regardless of whether the request is a cross-origin request or whether the cross-origin request succeeds. false: does not return the Vary: Origin header. This element is valid only when at least one CORS rule is configured.
+        :param pulumi.Input[_builtins.bool] response_vary: Specifies whether to return the Vary: Origin header. Valid values: `true`: returns the Vary: Origin header, regardless of whether the request is a cross-origin request or whether the cross-origin request succeeds. false: does not return the Vary: Origin header. This element is valid only when at least one CORS rule is configured.
         """
         pulumi.set(__self__, "bucket", bucket)
         pulumi.set(__self__, "cors_rules", cors_rules)
@@ -64,7 +64,7 @@ class BucketCorsArgs:
     @pulumi.getter(name="responseVary")
     def response_vary(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether to return the Vary: Origin header. Valid values: true: returns the Vary: Origin header, regardless of whether the request is a cross-origin request or whether the cross-origin request succeeds. false: does not return the Vary: Origin header. This element is valid only when at least one CORS rule is configured.
+        Specifies whether to return the Vary: Origin header. Valid values: `true`: returns the Vary: Origin header, regardless of whether the request is a cross-origin request or whether the cross-origin request succeeds. false: does not return the Vary: Origin header. This element is valid only when at least one CORS rule is configured.
         """
         return pulumi.get(self, "response_vary")
 
@@ -84,7 +84,7 @@ class _BucketCorsState:
 
         :param pulumi.Input[_builtins.str] bucket: The name of the Bucket.
         :param pulumi.Input[Sequence[pulumi.Input['BucketCorsCorsRuleArgs']]] cors_rules: The Cross-Origin Resource Sharing (CORS) configuration of the Bucket. See `cors_rule` below.
-        :param pulumi.Input[_builtins.bool] response_vary: Specifies whether to return the Vary: Origin header. Valid values: true: returns the Vary: Origin header, regardless of whether the request is a cross-origin request or whether the cross-origin request succeeds. false: does not return the Vary: Origin header. This element is valid only when at least one CORS rule is configured.
+        :param pulumi.Input[_builtins.bool] response_vary: Specifies whether to return the Vary: Origin header. Valid values: `true`: returns the Vary: Origin header, regardless of whether the request is a cross-origin request or whether the cross-origin request succeeds. false: does not return the Vary: Origin header. This element is valid only when at least one CORS rule is configured.
         """
         if bucket is not None:
             pulumi.set(__self__, "bucket", bucket)
@@ -121,7 +121,7 @@ class _BucketCorsState:
     @pulumi.getter(name="responseVary")
     def response_vary(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether to return the Vary: Origin header. Valid values: true: returns the Vary: Origin header, regardless of whether the request is a cross-origin request or whether the cross-origin request succeeds. false: does not return the Vary: Origin header. This element is valid only when at least one CORS rule is configured.
+        Specifies whether to return the Vary: Origin header. Valid values: `true`: returns the Vary: Origin header, regardless of whether the request is a cross-origin request or whether the cross-origin request succeeds. false: does not return the Vary: Origin header. This element is valid only when at least one CORS rule is configured.
         """
         return pulumi.get(self, "response_vary")
 
@@ -194,7 +194,7 @@ class BucketCors(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] bucket: The name of the Bucket.
         :param pulumi.Input[Sequence[pulumi.Input[Union['BucketCorsCorsRuleArgs', 'BucketCorsCorsRuleArgsDict', 'outputs.BucketCorsCorsRule']]]] cors_rules: The Cross-Origin Resource Sharing (CORS) configuration of the Bucket. See `cors_rule` below.
-        :param pulumi.Input[_builtins.bool] response_vary: Specifies whether to return the Vary: Origin header. Valid values: true: returns the Vary: Origin header, regardless of whether the request is a cross-origin request or whether the cross-origin request succeeds. false: does not return the Vary: Origin header. This element is valid only when at least one CORS rule is configured.
+        :param pulumi.Input[_builtins.bool] response_vary: Specifies whether to return the Vary: Origin header. Valid values: `true`: returns the Vary: Origin header, regardless of whether the request is a cross-origin request or whether the cross-origin request succeeds. false: does not return the Vary: Origin header. This element is valid only when at least one CORS rule is configured.
         """
         ...
     @overload
@@ -308,7 +308,7 @@ class BucketCors(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] bucket: The name of the Bucket.
         :param pulumi.Input[Sequence[pulumi.Input[Union['BucketCorsCorsRuleArgs', 'BucketCorsCorsRuleArgsDict', 'outputs.BucketCorsCorsRule']]]] cors_rules: The Cross-Origin Resource Sharing (CORS) configuration of the Bucket. See `cors_rule` below.
-        :param pulumi.Input[_builtins.bool] response_vary: Specifies whether to return the Vary: Origin header. Valid values: true: returns the Vary: Origin header, regardless of whether the request is a cross-origin request or whether the cross-origin request succeeds. false: does not return the Vary: Origin header. This element is valid only when at least one CORS rule is configured.
+        :param pulumi.Input[_builtins.bool] response_vary: Specifies whether to return the Vary: Origin header. Valid values: `true`: returns the Vary: Origin header, regardless of whether the request is a cross-origin request or whether the cross-origin request succeeds. false: does not return the Vary: Origin header. This element is valid only when at least one CORS rule is configured.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -351,7 +351,7 @@ class BucketCors(pulumi.CustomResource):
     @pulumi.getter(name="responseVary")
     def response_vary(self) -> pulumi.Output[_builtins.bool]:
         """
-        Specifies whether to return the Vary: Origin header. Valid values: true: returns the Vary: Origin header, regardless of whether the request is a cross-origin request or whether the cross-origin request succeeds. false: does not return the Vary: Origin header. This element is valid only when at least one CORS rule is configured.
+        Specifies whether to return the Vary: Origin header. Valid values: `true`: returns the Vary: Origin header, regardless of whether the request is a cross-origin request or whether the cross-origin request succeeds. false: does not return the Vary: Origin header. This element is valid only when at least one CORS rule is configured.
         """
         return pulumi.get(self, "response_vary")
 

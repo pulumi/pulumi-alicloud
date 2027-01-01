@@ -12,67 +12,67 @@ import java.util.Objects;
 @CustomType
 public final class GetPolardbxInstancesInstance {
     /**
-     * @return Compute node specifications of the instance.
+     * @return (String) Compute node specifications of the instance.
      * 
      */
     private String cnClass;
     /**
-     * @return The number of compute nodes.
+     * @return (Int) The number of compute nodes.
      * 
      */
     private Integer cnNodeCount;
     /**
-     * @return The creation time of the instance.
+     * @return (String) The creation time of the instance.
      * 
      */
     private String createTime;
     /**
-     * @return Instance remarks.
+     * @return (String) Instance remarks.
      * 
      */
     private String description;
     /**
-     * @return Storage node specifications of the instance.
+     * @return (String) Storage node specifications of the instance.
      * 
      */
     private String dnClass;
     /**
-     * @return The number of storage nodes.
+     * @return (Int) The number of storage nodes.
      * 
      */
     private Integer dnNodeCount;
     /**
-     * @return Engine version of the instance.
+     * @return (String) Engine version of the instance.
      * 
      */
     private String engineVersion;
     /**
-     * @return The ID of the PolarDB-X instance.
+     * @return (String) The ID of the PolarDB-X instance.
      * 
      */
     private String id;
     /**
-     * @return The network type of the instance.
+     * @return (String) The network type of the instance.
      * 
      */
     private String networkType;
     /**
-     * @return The billing method of the instance. Valid values: `Postpaid`, `Prepaid`.
+     * @return (String) The billing method of the instance. Valid values: `Postpaid`, `Prepaid`.
      * 
      */
     private String paymentType;
     /**
-     * @return The ID of the PolarDB-X instance. Same as `id`.
+     * @return (String) The ID of the PolarDB-X instance. Same as `id`.
      * 
      */
     private String polardbxInstanceId;
     /**
-     * @return Primary availability zone.
+     * @return (String) Primary availability zone.
      * 
      */
     private String primaryZone;
     /**
-     * @return Region ID of the instance.
+     * @return (String) Region ID of the instance.
      * 
      */
     private String regionId;
@@ -82,7 +82,7 @@ public final class GetPolardbxInstancesInstance {
      */
     private String resourceGroupId;
     /**
-     * @return Secondary availability zone.
+     * @return (String) Secondary availability zone.
      * 
      */
     private String secondaryZone;
@@ -92,118 +92,118 @@ public final class GetPolardbxInstancesInstance {
      */
     private String status;
     /**
-     * @return Storage type of the instance. Valid values: `customLocalSsd`, `cloudAuto`.
+     * @return (String) Storage type of the instance. Valid values: `customLocalSsd`, `cloudAuto`.
      * 
      */
     private String storageType;
     /**
-     * @return Third availability zone.
+     * @return (String) Third availability zone.
      * 
      */
     private String tertiaryZone;
     /**
-     * @return Topology type of the instance. Valid values: `1azone`, `3azones`.
+     * @return (String) Topology type of the instance. Valid values: `1azone`, `3azones`.
      * 
      */
     private String topologyType;
     /**
-     * @return VPC ID of the instance.
+     * @return (String) VPC ID of the instance.
      * 
      */
     private String vpcId;
     /**
-     * @return Availability zone of the instance.
+     * @return (String) Availability zone of the instance.
      * 
      */
     private String zoneId;
 
     private GetPolardbxInstancesInstance() {}
     /**
-     * @return Compute node specifications of the instance.
+     * @return (String) Compute node specifications of the instance.
      * 
      */
     public String cnClass() {
         return this.cnClass;
     }
     /**
-     * @return The number of compute nodes.
+     * @return (Int) The number of compute nodes.
      * 
      */
     public Integer cnNodeCount() {
         return this.cnNodeCount;
     }
     /**
-     * @return The creation time of the instance.
+     * @return (String) The creation time of the instance.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return Instance remarks.
+     * @return (String) Instance remarks.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return Storage node specifications of the instance.
+     * @return (String) Storage node specifications of the instance.
      * 
      */
     public String dnClass() {
         return this.dnClass;
     }
     /**
-     * @return The number of storage nodes.
+     * @return (Int) The number of storage nodes.
      * 
      */
     public Integer dnNodeCount() {
         return this.dnNodeCount;
     }
     /**
-     * @return Engine version of the instance.
+     * @return (String) Engine version of the instance.
      * 
      */
     public String engineVersion() {
         return this.engineVersion;
     }
     /**
-     * @return The ID of the PolarDB-X instance.
+     * @return (String) The ID of the PolarDB-X instance.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The network type of the instance.
+     * @return (String) The network type of the instance.
      * 
      */
     public String networkType() {
         return this.networkType;
     }
     /**
-     * @return The billing method of the instance. Valid values: `Postpaid`, `Prepaid`.
+     * @return (String) The billing method of the instance. Valid values: `Postpaid`, `Prepaid`.
      * 
      */
     public String paymentType() {
         return this.paymentType;
     }
     /**
-     * @return The ID of the PolarDB-X instance. Same as `id`.
+     * @return (String) The ID of the PolarDB-X instance. Same as `id`.
      * 
      */
     public String polardbxInstanceId() {
         return this.polardbxInstanceId;
     }
     /**
-     * @return Primary availability zone.
+     * @return (String) Primary availability zone.
      * 
      */
     public String primaryZone() {
         return this.primaryZone;
     }
     /**
-     * @return Region ID of the instance.
+     * @return (String) Region ID of the instance.
      * 
      */
     public String regionId() {
@@ -217,7 +217,7 @@ public final class GetPolardbxInstancesInstance {
         return this.resourceGroupId;
     }
     /**
-     * @return Secondary availability zone.
+     * @return (String) Secondary availability zone.
      * 
      */
     public String secondaryZone() {
@@ -231,35 +231,35 @@ public final class GetPolardbxInstancesInstance {
         return this.status;
     }
     /**
-     * @return Storage type of the instance. Valid values: `customLocalSsd`, `cloudAuto`.
+     * @return (String) Storage type of the instance. Valid values: `customLocalSsd`, `cloudAuto`.
      * 
      */
     public String storageType() {
         return this.storageType;
     }
     /**
-     * @return Third availability zone.
+     * @return (String) Third availability zone.
      * 
      */
     public String tertiaryZone() {
         return this.tertiaryZone;
     }
     /**
-     * @return Topology type of the instance. Valid values: `1azone`, `3azones`.
+     * @return (String) Topology type of the instance. Valid values: `1azone`, `3azones`.
      * 
      */
     public String topologyType() {
         return this.topologyType;
     }
     /**
-     * @return VPC ID of the instance.
+     * @return (String) VPC ID of the instance.
      * 
      */
     public String vpcId() {
         return this.vpcId;
     }
     /**
-     * @return Availability zone of the instance.
+     * @return (String) Availability zone of the instance.
      * 
      */
     public String zoneId() {

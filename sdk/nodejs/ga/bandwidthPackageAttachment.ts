@@ -92,15 +92,17 @@ export class BandwidthPackageAttachment extends pulumi.CustomResource {
      */
     declare public readonly acceleratorId: pulumi.Output<string>;
     /**
-     * Accelerators bound with current Bandwidth Package.
+     * (List) Accelerators bound with current Bandwidth Package.
      */
     declare public /*out*/ readonly accelerators: pulumi.Output<string[]>;
     /**
-     * The ID of the Bandwidth Package. **NOTE:** From version 1.192.0, `bandwidthPackageId` can be modified.
+     * The ID of the Bandwidth Package.
+     *
+     * > **NOTE:** From version 1.192.0, `bandwidthPackageId` can be modified.
      */
     declare public readonly bandwidthPackageId: pulumi.Output<string>;
     /**
-     * State of Bandwidth Package.
+     * (String) State of Bandwidth Package.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -148,15 +150,17 @@ export interface BandwidthPackageAttachmentState {
      */
     acceleratorId?: pulumi.Input<string | undefined>;
     /**
-     * Accelerators bound with current Bandwidth Package.
+     * (List) Accelerators bound with current Bandwidth Package.
      */
     accelerators?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The ID of the Bandwidth Package. **NOTE:** From version 1.192.0, `bandwidthPackageId` can be modified.
+     * The ID of the Bandwidth Package.
+     *
+     * > **NOTE:** From version 1.192.0, `bandwidthPackageId` can be modified.
      */
     bandwidthPackageId?: pulumi.Input<string | undefined>;
     /**
-     * State of Bandwidth Package.
+     * (String) State of Bandwidth Package.
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -170,7 +174,9 @@ export interface BandwidthPackageAttachmentArgs {
      */
     acceleratorId: pulumi.Input<string>;
     /**
-     * The ID of the Bandwidth Package. **NOTE:** From version 1.192.0, `bandwidthPackageId` can be modified.
+     * The ID of the Bandwidth Package.
+     *
+     * > **NOTE:** From version 1.192.0, `bandwidthPackageId` can be modified.
      */
     bandwidthPackageId: pulumi.Input<string>;
 }

@@ -71,7 +71,7 @@ class GetAttachmentsResult:
     @pulumi.getter(name="slbAttachments")
     def slb_attachments(self) -> Sequence['outputs.GetAttachmentsSlbAttachmentResult']:
         """
-        A list of SLB attachments. Each element contains the following attributes:
+        A list of SLB attachments.
         """
         return pulumi.get(self, "slb_attachments")
 
@@ -95,6 +95,8 @@ def get_attachments(instance_ids: Optional[Sequence[_builtins.str]] = None,
                     opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetAttachmentsResult:
     """
     This data source provides the server load balancer attachments of the current Alibaba Cloud user.
+
+    > **NOTE:** Available since v1.15.0.
 
     ## Example Usage
 
@@ -130,6 +132,8 @@ def get_attachments_output(instance_ids: pulumi.Input[Optional[Sequence[pulumi.I
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAttachmentsResult]:
     """
     This data source provides the server load balancer attachments of the current Alibaba Cloud user.
+
+    > **NOTE:** Available since v1.15.0.
 
     ## Example Usage
 

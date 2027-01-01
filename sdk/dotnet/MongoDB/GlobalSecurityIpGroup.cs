@@ -69,7 +69,7 @@ namespace Pulumi.AliCloud.MongoDB
         public Output<string> GlobalSecurityIpList { get; private set; } = null!;
 
         /// <summary>
-        /// The region ID of the resource
+        /// (String) The region ID of the resource
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
@@ -157,7 +157,7 @@ namespace Pulumi.AliCloud.MongoDB
         public Input<string>? GlobalSecurityIpList { get; set; }
 
         /// <summary>
-        /// The region ID of the resource
+        /// (String) The region ID of the resource
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }

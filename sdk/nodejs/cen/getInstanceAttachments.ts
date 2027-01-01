@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides Cen Instance Attachments of the current Alibaba Cloud User.
  *
- * > **NOTE:** Available in v1.97.0+.
+ * > **NOTE:** Available since v1.97.0+.
  *
  * ## Example Usage
  *
@@ -55,7 +55,7 @@ export interface GetInstanceAttachmentsArgs {
      */
     outputFile?: string;
     /**
-     * The status of the Cen Child Instance Attachment. Valid value: `Attaching`, `Attached` and `Aetaching`.
+     * The status of the Cen Child Instance Attachment. Valid value: `Attaching`, `Attached` and `Aetaching`. Valid values: `Aetaching`, `Attached`, `Attaching`.
      */
     status?: string;
 }
@@ -65,15 +65,15 @@ export interface GetInstanceAttachmentsArgs {
  */
 export interface GetInstanceAttachmentsResult {
     /**
-     * A list of CEN Instance Attachments. Each element contains the following attributes:
+     * A list of CEN Instance Attachments.
      */
     readonly attachments: outputs.cen.GetInstanceAttachmentsAttachment[];
     /**
-     * The ID of the region to which the network belongs.
+     * (String) The ID of the region to which the network belongs.
      */
     readonly childInstanceRegionId?: string;
     /**
-     * The type of the associated network.
+     * (String) The type of the associated network.
      */
     readonly childInstanceType?: string;
     /**
@@ -81,23 +81,23 @@ export interface GetInstanceAttachmentsResult {
      */
     readonly id: string;
     /**
-     * A list of CEN Instance Attachment IDs.
+     * (List) A list of CEN Instance Attachment IDs.
      */
     readonly ids: string[];
     /**
-     * The ID of the CEN instance.
+     * (String) The ID of the CEN instance.
      */
     readonly instanceId: string;
     readonly outputFile?: string;
     /**
-     * The status of the network.
+     * (String) The status of the network.
      */
     readonly status?: string;
 }
 /**
  * This data source provides Cen Instance Attachments of the current Alibaba Cloud User.
  *
- * > **NOTE:** Available in v1.97.0+.
+ * > **NOTE:** Available since v1.97.0+.
  *
  * ## Example Usage
  *
@@ -143,7 +143,7 @@ export interface GetInstanceAttachmentsOutputArgs {
      */
     outputFile?: pulumi.Input<string | undefined>;
     /**
-     * The status of the Cen Child Instance Attachment. Valid value: `Attaching`, `Attached` and `Aetaching`.
+     * The status of the Cen Child Instance Attachment. Valid value: `Attaching`, `Attached` and `Aetaching`. Valid values: `Aetaching`, `Attached`, `Attaching`.
      */
     status?: pulumi.Input<string | undefined>;
 }

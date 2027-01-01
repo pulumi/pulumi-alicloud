@@ -16,6 +16,9 @@ from .. import _utilities
 from . import outputs
 
 __all__ = [
+    'CustomRoleDeniedPolicy',
+    'CustomRolePolicy',
+    'CustomRoleTimeouts',
     'DeploymentArtifact',
     'DeploymentArtifactJarArtifact',
     'DeploymentArtifactPythonArtifact',
@@ -40,13 +43,176 @@ __all__ = [
     'JobStatus',
     'JobStatusFailure',
     'JobStatusRunning',
+    'VvpInstanceDefaultNamespaceResourceSpec',
     'VvpInstanceResourceSpec',
     'VvpInstanceStorage',
     'VvpInstanceStorageOss',
+    'VvpNamespaceElasticResourceSpec',
+    'VvpNamespaceGuaranteedResourceSpec',
+    'VvpNamespaceResourceSpec',
+    'VvpNamespaceResourceUsed',
+    'VvpNamespaceTimeouts',
+    'GetCustomRolesRoleResult',
     'GetMembersMemberResult',
+    'GetPoliciesPolicyResult',
     'GetSqlFilesFileResult',
     'GetVariablesVariableResult',
+    'GetVvpNamespacesNamespaceResult',
+    'GetVvpNamespacesNamespaceElasticResourceSpecResult',
+    'GetVvpNamespacesNamespaceGuaranteedResourceSpecResult',
+    'GetVvpNamespacesNamespaceResourceSpecResult',
+    'GetVvpNamespacesNamespaceResourceUsedResult',
 ]
+
+@pulumi.output_type
+class CustomRoleDeniedPolicy(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "policyId":
+            suggest = "policy_id"
+        elif key == "policyName":
+            suggest = "policy_name"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in CustomRoleDeniedPolicy. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        CustomRoleDeniedPolicy.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        CustomRoleDeniedPolicy.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 policy_id: _builtins.str,
+                 policy_name: _builtins.str):
+        """
+        :param _builtins.str policy_id: (String) The ID of the denied policy.
+        :param _builtins.str policy_name: (String) The name of the denied policy.
+        """
+        pulumi.set(__self__, "policy_id", policy_id)
+        pulumi.set(__self__, "policy_name", policy_name)
+
+    @_builtins.property
+    @pulumi.getter(name="policyId")
+    def policy_id(self) -> _builtins.str:
+        """
+        (String) The ID of the denied policy.
+        """
+        return pulumi.get(self, "policy_id")
+
+    @_builtins.property
+    @pulumi.getter(name="policyName")
+    def policy_name(self) -> _builtins.str:
+        """
+        (String) The name of the denied policy.
+        """
+        return pulumi.get(self, "policy_name")
+
+
+@pulumi.output_type
+class CustomRolePolicy(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "policyId":
+            suggest = "policy_id"
+        elif key == "policyName":
+            suggest = "policy_name"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in CustomRolePolicy. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        CustomRolePolicy.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        CustomRolePolicy.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 policy_id: _builtins.str,
+                 policy_name: _builtins.str,
+                 source: _builtins.str):
+        """
+        :param _builtins.str policy_id: (String) The ID of the denied policy.
+        :param _builtins.str policy_name: (String) The name of the denied policy.
+        :param _builtins.str source: (String) How the policy became effective. `DIRECT` means the policy was granted directly to the role; `SUB_POLICY` means it was pulled in by the recursive expansion of a directly granted policy's sub-policies. This attribute is read only.
+        """
+        pulumi.set(__self__, "policy_id", policy_id)
+        pulumi.set(__self__, "policy_name", policy_name)
+        pulumi.set(__self__, "source", source)
+
+    @_builtins.property
+    @pulumi.getter(name="policyId")
+    def policy_id(self) -> _builtins.str:
+        """
+        (String) The ID of the denied policy.
+        """
+        return pulumi.get(self, "policy_id")
+
+    @_builtins.property
+    @pulumi.getter(name="policyName")
+    def policy_name(self) -> _builtins.str:
+        """
+        (String) The name of the denied policy.
+        """
+        return pulumi.get(self, "policy_name")
+
+    @_builtins.property
+    @pulumi.getter
+    def source(self) -> _builtins.str:
+        """
+        (String) How the policy became effective. `DIRECT` means the policy was granted directly to the role; `SUB_POLICY` means it was pulled in by the recursive expansion of a directly granted policy's sub-policies. This attribute is read only.
+        """
+        return pulumi.get(self, "source")
+
+
+@pulumi.output_type
+class CustomRoleTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 delete: Optional[_builtins.str] = None,
+                 update: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param _builtins.str delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param _builtins.str update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
+
 
 @pulumi.output_type
 class DeploymentArtifact(dict):
@@ -77,7 +243,7 @@ class DeploymentArtifact(dict):
                  python_artifact: Optional['outputs.DeploymentArtifactPythonArtifact'] = None,
                  sql_artifact: Optional['outputs.DeploymentArtifactSqlArtifact'] = None):
         """
-        :param _builtins.str kind: Artifact type
+        :param _builtins.str kind: Artifact type. Valid values: `SQLSCRIPT`, `JAR`, `PYTHON`.
         :param 'DeploymentArtifactJarArtifactArgs' jar_artifact: JarArtifact See `jar_artifact` below.
         :param 'DeploymentArtifactPythonArtifactArgs' python_artifact: PythonArtifact See `python_artifact` below.
         :param 'DeploymentArtifactSqlArtifactArgs' sql_artifact: SqlArtifact See `sql_artifact` below.
@@ -94,7 +260,7 @@ class DeploymentArtifact(dict):
     @pulumi.getter
     def kind(self) -> _builtins.str:
         """
-        Artifact type
+        Artifact type. Valid values: `SQLSCRIPT`, `JAR`, `PYTHON`.
         """
         return pulumi.get(self, "kind")
 
@@ -503,7 +669,7 @@ class DeploymentDeploymentTarget(dict):
                  mode: _builtins.str,
                  name: _builtins.str):
         """
-        :param _builtins.str mode: Deployment mode, valid values: PER_JOB or SESSION
+        :param _builtins.str mode: Deployment mode, valid values: `PER_JOB` or `SESSION`
         :param _builtins.str name: Deployment target name
         """
         pulumi.set(__self__, "mode", mode)
@@ -513,7 +679,7 @@ class DeploymentDeploymentTarget(dict):
     @pulumi.getter
     def mode(self) -> _builtins.str:
         """
-        Deployment mode, valid values: PER_JOB or SESSION
+        Deployment mode, valid values: `PER_JOB` or `SESSION`
         """
         return pulumi.get(self, "mode")
 
@@ -765,7 +931,7 @@ class DeploymentStreamingResourceSetting(dict):
         """
         :param 'DeploymentStreamingResourceSettingBasicResourceSettingArgs' basic_resource_setting: Resource settings for basic mode See `basic_resource_setting` below.
         :param 'DeploymentStreamingResourceSettingExpertResourceSettingArgs' expert_resource_setting: Expert mode resource settings See `expert_resource_setting` below.
-        :param _builtins.str resource_setting_mode: Resource mode used in streaming mode, valid values: BASIC or EXPERT
+        :param _builtins.str resource_setting_mode: Resource mode used in streaming mode, valid values: `BASIC` or `EXPERT`
         """
         if basic_resource_setting is not None:
             pulumi.set(__self__, "basic_resource_setting", basic_resource_setting)
@@ -794,7 +960,7 @@ class DeploymentStreamingResourceSetting(dict):
     @pulumi.getter(name="resourceSettingMode")
     def resource_setting_mode(self) -> Optional[_builtins.str]:
         """
-        Resource mode used in streaming mode, valid values: BASIC or EXPERT
+        Resource mode used in streaming mode, valid values: `BASIC` or `EXPERT`
         """
         return pulumi.get(self, "resource_setting_mode")
 
@@ -1018,7 +1184,7 @@ class JobRestoreStrategy(dict):
         """
         :param _builtins.bool allow_non_restored_state: Stateless startup
         :param _builtins.int job_start_time_in_ms: Stateless start time. When stateless start is selected, you can set this parameter to enable all source tables that support startTime to read data from this time.
-        :param _builtins.str kind: Restore type
+        :param _builtins.str kind: Restore type. Valid values: `NONE`, `LATEST_SAVEPOINT`, `FROM_SAVEPOINT`, `LATEST_STATE`.
         :param _builtins.str savepoint_id: SavepointId
         """
         if allow_non_restored_state is not None:
@@ -1050,7 +1216,7 @@ class JobRestoreStrategy(dict):
     @pulumi.getter
     def kind(self) -> Optional[_builtins.str]:
         """
-        Restore type
+        Restore type. Valid values: `NONE`, `LATEST_SAVEPOINT`, `FROM_SAVEPOINT`, `LATEST_STATE`.
         """
         return pulumi.get(self, "kind")
 
@@ -1095,8 +1261,8 @@ class JobStatus(dict):
         """
         :param _builtins.str current_job_status: Job current status
         :param 'JobStatusFailureArgs' failure: Job failure information
-        :param _builtins.int health_score: Job Run Health Score
-        :param _builtins.str risk_level: Risk level, which indicates the risk level of the operation status of the job.
+        :param _builtins.int health_score: (Int) Job Run Health Score
+        :param _builtins.str risk_level: (String) Risk level, which indicates the risk level of the operation status of the job.
         :param 'JobStatusRunningArgs' running: job running status, which has value when the job is Running.
         """
         if current_job_status is not None:
@@ -1130,7 +1296,7 @@ class JobStatus(dict):
     @pulumi.getter(name="healthScore")
     def health_score(self) -> Optional[_builtins.int]:
         """
-        Job Run Health Score
+        (Int) Job Run Health Score
         """
         return pulumi.get(self, "health_score")
 
@@ -1138,7 +1304,7 @@ class JobStatus(dict):
     @pulumi.getter(name="riskLevel")
     def risk_level(self) -> Optional[_builtins.str]:
         """
-        Risk level, which indicates the risk level of the operation status of the job.
+        (String) Risk level, which indicates the risk level of the operation status of the job.
         """
         return pulumi.get(self, "risk_level")
 
@@ -1175,9 +1341,9 @@ class JobStatusFailure(dict):
                  message: Optional[_builtins.str] = None,
                  reason: Optional[_builtins.str] = None):
         """
-        :param _builtins.int failed_at: Job failure time
-        :param _builtins.str message: Failure Information Details
-        :param _builtins.str reason: Failure Reason
+        :param _builtins.int failed_at: (Int) Job failure time
+        :param _builtins.str message: (String) Failure Information Details
+        :param _builtins.str reason: (String) Failure Reason
         """
         if failed_at is not None:
             pulumi.set(__self__, "failed_at", failed_at)
@@ -1190,7 +1356,7 @@ class JobStatusFailure(dict):
     @pulumi.getter(name="failedAt")
     def failed_at(self) -> Optional[_builtins.int]:
         """
-        Job failure time
+        (Int) Job failure time
         """
         return pulumi.get(self, "failed_at")
 
@@ -1198,7 +1364,7 @@ class JobStatusFailure(dict):
     @pulumi.getter
     def message(self) -> Optional[_builtins.str]:
         """
-        Failure Information Details
+        (String) Failure Information Details
         """
         return pulumi.get(self, "message")
 
@@ -1206,7 +1372,7 @@ class JobStatusFailure(dict):
     @pulumi.getter
     def reason(self) -> Optional[_builtins.str]:
         """
-        Failure Reason
+        (String) Failure Reason
         """
         return pulumi.get(self, "reason")
 
@@ -1236,8 +1402,8 @@ class JobStatusRunning(dict):
                  observed_flink_job_restarts: Optional[_builtins.int] = None,
                  observed_flink_job_status: Optional[_builtins.str] = None):
         """
-        :param _builtins.int observed_flink_job_restarts: Number of job restarts
-        :param _builtins.str observed_flink_job_status: Flink job status
+        :param _builtins.int observed_flink_job_restarts: (Int) Number of job restarts
+        :param _builtins.str observed_flink_job_status: (String) Flink job status
         """
         if observed_flink_job_restarts is not None:
             pulumi.set(__self__, "observed_flink_job_restarts", observed_flink_job_restarts)
@@ -1248,7 +1414,7 @@ class JobStatusRunning(dict):
     @pulumi.getter(name="observedFlinkJobRestarts")
     def observed_flink_job_restarts(self) -> Optional[_builtins.int]:
         """
-        Number of job restarts
+        (Int) Number of job restarts
         """
         return pulumi.get(self, "observed_flink_job_restarts")
 
@@ -1256,9 +1422,57 @@ class JobStatusRunning(dict):
     @pulumi.getter(name="observedFlinkJobStatus")
     def observed_flink_job_status(self) -> Optional[_builtins.str]:
         """
-        Flink job status
+        (String) Flink job status
         """
         return pulumi.get(self, "observed_flink_job_status")
+
+
+@pulumi.output_type
+class VvpInstanceDefaultNamespaceResourceSpec(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "memoryGb":
+            suggest = "memory_gb"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in VvpInstanceDefaultNamespaceResourceSpec. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        VvpInstanceDefaultNamespaceResourceSpec.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        VvpInstanceDefaultNamespaceResourceSpec.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 cpu: Optional[_builtins.int] = None,
+                 memory_gb: Optional[_builtins.int] = None):
+        """
+        :param _builtins.int cpu: The number of CPUs.
+        :param _builtins.int memory_gb: The memory size.
+        """
+        if cpu is not None:
+            pulumi.set(__self__, "cpu", cpu)
+        if memory_gb is not None:
+            pulumi.set(__self__, "memory_gb", memory_gb)
+
+    @_builtins.property
+    @pulumi.getter
+    def cpu(self) -> Optional[_builtins.int]:
+        """
+        The number of CPUs.
+        """
+        return pulumi.get(self, "cpu")
+
+    @_builtins.property
+    @pulumi.getter(name="memoryGb")
+    def memory_gb(self) -> Optional[_builtins.int]:
+        """
+        The memory size.
+        """
+        return pulumi.get(self, "memory_gb")
 
 
 @pulumi.output_type
@@ -1346,6 +1560,317 @@ class VvpInstanceStorageOss(dict):
 
 
 @pulumi.output_type
+class VvpNamespaceElasticResourceSpec(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "memoryGb":
+            suggest = "memory_gb"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in VvpNamespaceElasticResourceSpec. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        VvpNamespaceElasticResourceSpec.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        VvpNamespaceElasticResourceSpec.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 cpu: _builtins.int,
+                 memory_gb: _builtins.int):
+        """
+        :param _builtins.int cpu: (Computed, Float) The used CPU cores.
+        :param _builtins.int memory_gb: (Computed, Float) The used memory size in GB.
+        """
+        pulumi.set(__self__, "cpu", cpu)
+        pulumi.set(__self__, "memory_gb", memory_gb)
+
+    @_builtins.property
+    @pulumi.getter
+    def cpu(self) -> _builtins.int:
+        """
+        (Computed, Float) The used CPU cores.
+        """
+        return pulumi.get(self, "cpu")
+
+    @_builtins.property
+    @pulumi.getter(name="memoryGb")
+    def memory_gb(self) -> _builtins.int:
+        """
+        (Computed, Float) The used memory size in GB.
+        """
+        return pulumi.get(self, "memory_gb")
+
+
+@pulumi.output_type
+class VvpNamespaceGuaranteedResourceSpec(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "memoryGb":
+            suggest = "memory_gb"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in VvpNamespaceGuaranteedResourceSpec. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        VvpNamespaceGuaranteedResourceSpec.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        VvpNamespaceGuaranteedResourceSpec.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 cpu: _builtins.int,
+                 memory_gb: _builtins.int):
+        """
+        :param _builtins.int cpu: (Computed, Float) The used CPU cores.
+        :param _builtins.int memory_gb: (Computed, Float) The used memory size in GB.
+        """
+        pulumi.set(__self__, "cpu", cpu)
+        pulumi.set(__self__, "memory_gb", memory_gb)
+
+    @_builtins.property
+    @pulumi.getter
+    def cpu(self) -> _builtins.int:
+        """
+        (Computed, Float) The used CPU cores.
+        """
+        return pulumi.get(self, "cpu")
+
+    @_builtins.property
+    @pulumi.getter(name="memoryGb")
+    def memory_gb(self) -> _builtins.int:
+        """
+        (Computed, Float) The used memory size in GB.
+        """
+        return pulumi.get(self, "memory_gb")
+
+
+@pulumi.output_type
+class VvpNamespaceResourceSpec(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "memoryGb":
+            suggest = "memory_gb"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in VvpNamespaceResourceSpec. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        VvpNamespaceResourceSpec.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        VvpNamespaceResourceSpec.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 cpu: _builtins.int,
+                 memory_gb: _builtins.int):
+        """
+        :param _builtins.int cpu: The number of CPU cores. It must be at least 1, because a namespace requires at least 1 CU.
+        :param _builtins.int memory_gb: The memory size in GB. It must be exactly 4 times `cpu`: the product rejects any other ratio, so the provider rejects it at plan time.
+        """
+        pulumi.set(__self__, "cpu", cpu)
+        pulumi.set(__self__, "memory_gb", memory_gb)
+
+    @_builtins.property
+    @pulumi.getter
+    def cpu(self) -> _builtins.int:
+        """
+        The number of CPU cores. It must be at least 1, because a namespace requires at least 1 CU.
+        """
+        return pulumi.get(self, "cpu")
+
+    @_builtins.property
+    @pulumi.getter(name="memoryGb")
+    def memory_gb(self) -> _builtins.int:
+        """
+        The memory size in GB. It must be exactly 4 times `cpu`: the product rejects any other ratio, so the provider rejects it at plan time.
+        """
+        return pulumi.get(self, "memory_gb")
+
+
+@pulumi.output_type
+class VvpNamespaceResourceUsed(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "memoryGb":
+            suggest = "memory_gb"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in VvpNamespaceResourceUsed. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        VvpNamespaceResourceUsed.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        VvpNamespaceResourceUsed.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 cpu: _builtins.float,
+                 cu: _builtins.float,
+                 memory_gb: _builtins.float):
+        """
+        :param _builtins.float cpu: (Computed, Float) The used CPU cores.
+        :param _builtins.float cu: (Computed, Float) The used compute units.
+        :param _builtins.float memory_gb: (Computed, Float) The used memory size in GB.
+        """
+        pulumi.set(__self__, "cpu", cpu)
+        pulumi.set(__self__, "cu", cu)
+        pulumi.set(__self__, "memory_gb", memory_gb)
+
+    @_builtins.property
+    @pulumi.getter
+    def cpu(self) -> _builtins.float:
+        """
+        (Computed, Float) The used CPU cores.
+        """
+        return pulumi.get(self, "cpu")
+
+    @_builtins.property
+    @pulumi.getter
+    def cu(self) -> _builtins.float:
+        """
+        (Computed, Float) The used compute units.
+        """
+        return pulumi.get(self, "cu")
+
+    @_builtins.property
+    @pulumi.getter(name="memoryGb")
+    def memory_gb(self) -> _builtins.float:
+        """
+        (Computed, Float) The used memory size in GB.
+        """
+        return pulumi.get(self, "memory_gb")
+
+
+@pulumi.output_type
+class VvpNamespaceTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 delete: Optional[_builtins.str] = None,
+                 update: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param _builtins.str delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param _builtins.str update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
+
+
+@pulumi.output_type
+class GetCustomRolesRoleResult(dict):
+    def __init__(__self__, *,
+                 created_at: _builtins.int,
+                 description: _builtins.str,
+                 modified_at: _builtins.int,
+                 pre_defined: _builtins.bool,
+                 role_id: _builtins.str,
+                 role_name: _builtins.str):
+        """
+        :param _builtins.int created_at: (Int) The creation time of the custom role, as a Unix timestamp in seconds.
+        :param _builtins.str description: (String) The description of the custom role. It is the empty string when the role has no description.
+        :param _builtins.int modified_at: (Int) The last modification time of the custom role, as a Unix timestamp in seconds.
+        :param _builtins.bool pre_defined: (Bool) Whether the role is predefined by Realtime Compute.
+        :param _builtins.str role_id: (String) The ID of the custom role.
+        :param _builtins.str role_name: (String) The name of the custom role.
+        """
+        pulumi.set(__self__, "created_at", created_at)
+        pulumi.set(__self__, "description", description)
+        pulumi.set(__self__, "modified_at", modified_at)
+        pulumi.set(__self__, "pre_defined", pre_defined)
+        pulumi.set(__self__, "role_id", role_id)
+        pulumi.set(__self__, "role_name", role_name)
+
+    @_builtins.property
+    @pulumi.getter(name="createdAt")
+    def created_at(self) -> _builtins.int:
+        """
+        (Int) The creation time of the custom role, as a Unix timestamp in seconds.
+        """
+        return pulumi.get(self, "created_at")
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> _builtins.str:
+        """
+        (String) The description of the custom role. It is the empty string when the role has no description.
+        """
+        return pulumi.get(self, "description")
+
+    @_builtins.property
+    @pulumi.getter(name="modifiedAt")
+    def modified_at(self) -> _builtins.int:
+        """
+        (Int) The last modification time of the custom role, as a Unix timestamp in seconds.
+        """
+        return pulumi.get(self, "modified_at")
+
+    @_builtins.property
+    @pulumi.getter(name="preDefined")
+    def pre_defined(self) -> _builtins.bool:
+        """
+        (Bool) Whether the role is predefined by Realtime Compute.
+        """
+        return pulumi.get(self, "pre_defined")
+
+    @_builtins.property
+    @pulumi.getter(name="roleId")
+    def role_id(self) -> _builtins.str:
+        """
+        (String) The ID of the custom role.
+        """
+        return pulumi.get(self, "role_id")
+
+    @_builtins.property
+    @pulumi.getter(name="roleName")
+    def role_name(self) -> _builtins.str:
+        """
+        (String) The name of the custom role.
+        """
+        return pulumi.get(self, "role_name")
+
+
+@pulumi.output_type
 class GetMembersMemberResult(dict):
     def __init__(__self__, *,
                  id: _builtins.str,
@@ -1354,11 +1879,11 @@ class GetMembersMemberResult(dict):
                  resource_id: _builtins.str,
                  role: _builtins.str):
         """
-        :param _builtins.str id: The ID of the Member.
-        :param _builtins.str member: The member UID.
+        :param _builtins.str id: (String) The ID of the Member.
+        :param _builtins.str member: (String) The member UID.
         :param _builtins.str namespace: The name of the namespace.
         :param _builtins.str resource_id: The workspace ID.
-        :param _builtins.str role: The member role.
+        :param _builtins.str role: (String) The member role.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "member", member)
@@ -1370,7 +1895,7 @@ class GetMembersMemberResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Member.
+        (String) The ID of the Member.
         """
         return pulumi.get(self, "id")
 
@@ -1378,7 +1903,7 @@ class GetMembersMemberResult(dict):
     @pulumi.getter
     def member(self) -> _builtins.str:
         """
-        The member UID.
+        (String) The member UID.
         """
         return pulumi.get(self, "member")
 
@@ -1402,9 +1927,82 @@ class GetMembersMemberResult(dict):
     @pulumi.getter
     def role(self) -> _builtins.str:
         """
-        The member role.
+        (String) The member role.
         """
         return pulumi.get(self, "role")
+
+
+@pulumi.output_type
+class GetPoliciesPolicyResult(dict):
+    def __init__(__self__, *,
+                 id: _builtins.str,
+                 policy_id: _builtins.str,
+                 policy_name: _builtins.str,
+                 status: _builtins.str,
+                 sub_policies: Sequence[_builtins.str],
+                 workspace: _builtins.str):
+        """
+        :param _builtins.str id: (String) The ID of the Policy.
+        :param _builtins.str policy_id: (String) The ID of the Policy.
+        :param _builtins.str policy_name: (String) The name of the Policy.
+        :param _builtins.str status: The status of the Policy. Valid values: `ENABLE`, `DISABLE`.
+        :param Sequence[_builtins.str] sub_policies: (List) The list of sub-policy names contained in this Policy.
+        :param _builtins.str workspace: The ID of the workspace.
+        """
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "policy_id", policy_id)
+        pulumi.set(__self__, "policy_name", policy_name)
+        pulumi.set(__self__, "status", status)
+        pulumi.set(__self__, "sub_policies", sub_policies)
+        pulumi.set(__self__, "workspace", workspace)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        (String) The ID of the Policy.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="policyId")
+    def policy_id(self) -> _builtins.str:
+        """
+        (String) The ID of the Policy.
+        """
+        return pulumi.get(self, "policy_id")
+
+    @_builtins.property
+    @pulumi.getter(name="policyName")
+    def policy_name(self) -> _builtins.str:
+        """
+        (String) The name of the Policy.
+        """
+        return pulumi.get(self, "policy_name")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> _builtins.str:
+        """
+        The status of the Policy. Valid values: `ENABLE`, `DISABLE`.
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter(name="subPolicies")
+    def sub_policies(self) -> Sequence[_builtins.str]:
+        """
+        (List) The list of sub-policy names contained in this Policy.
+        """
+        return pulumi.get(self, "sub_policies")
+
+    @_builtins.property
+    @pulumi.getter
+    def workspace(self) -> _builtins.str:
+        """
+        The ID of the workspace.
+        """
+        return pulumi.get(self, "workspace")
 
 
 @pulumi.output_type
@@ -1421,15 +2019,15 @@ class GetSqlFilesFileResult(dict):
                  sql_script: _builtins.str,
                  workspace: _builtins.str):
         """
-        :param _builtins.str batch_mode: Whether the SQL query script runs in batch mode.
-        :param _builtins.str description: The description of the SQL file.
-        :param _builtins.str id: The ID of the SQL file. The value is formulated as `<workspace>:<namespace>:<sql_file_id>`.
-        :param _builtins.str name: The name of the SQL file.
+        :param _builtins.str batch_mode: (String) Whether the SQL query script runs in batch mode.
+        :param _builtins.str description: (String) The description of the SQL file.
+        :param _builtins.str id: (String) The ID of the SQL file. The value is formulated as `<workspace>:<namespace>:<sql_file_id>`.
+        :param _builtins.str name: (String) The name of the SQL file.
         :param _builtins.str namespace: The name of the namespace.
-        :param _builtins.str parent_id: The ID of the parent folder of the SQL file.
-        :param _builtins.str session_cluster_name: The name of the session cluster that runs the SQL query script.
-        :param _builtins.str sql_file_id: The ID of the SQL file.
-        :param _builtins.str sql_script: The SQL script content.
+        :param _builtins.str parent_id: (String) The ID of the parent folder of the SQL file.
+        :param _builtins.str session_cluster_name: (String) The name of the session cluster that runs the SQL query script.
+        :param _builtins.str sql_file_id: (String) The ID of the SQL file.
+        :param _builtins.str sql_script: (String) The SQL script content.
         :param _builtins.str workspace: The ID of the workspace.
         """
         pulumi.set(__self__, "batch_mode", batch_mode)
@@ -1447,7 +2045,7 @@ class GetSqlFilesFileResult(dict):
     @pulumi.getter(name="batchMode")
     def batch_mode(self) -> _builtins.str:
         """
-        Whether the SQL query script runs in batch mode.
+        (String) Whether the SQL query script runs in batch mode.
         """
         return pulumi.get(self, "batch_mode")
 
@@ -1455,7 +2053,7 @@ class GetSqlFilesFileResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the SQL file.
+        (String) The description of the SQL file.
         """
         return pulumi.get(self, "description")
 
@@ -1463,7 +2061,7 @@ class GetSqlFilesFileResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the SQL file. The value is formulated as `<workspace>:<namespace>:<sql_file_id>`.
+        (String) The ID of the SQL file. The value is formulated as `<workspace>:<namespace>:<sql_file_id>`.
         """
         return pulumi.get(self, "id")
 
@@ -1471,7 +2069,7 @@ class GetSqlFilesFileResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The name of the SQL file.
+        (String) The name of the SQL file.
         """
         return pulumi.get(self, "name")
 
@@ -1487,7 +2085,7 @@ class GetSqlFilesFileResult(dict):
     @pulumi.getter(name="parentId")
     def parent_id(self) -> _builtins.str:
         """
-        The ID of the parent folder of the SQL file.
+        (String) The ID of the parent folder of the SQL file.
         """
         return pulumi.get(self, "parent_id")
 
@@ -1495,7 +2093,7 @@ class GetSqlFilesFileResult(dict):
     @pulumi.getter(name="sessionClusterName")
     def session_cluster_name(self) -> _builtins.str:
         """
-        The name of the session cluster that runs the SQL query script.
+        (String) The name of the session cluster that runs the SQL query script.
         """
         return pulumi.get(self, "session_cluster_name")
 
@@ -1503,7 +2101,7 @@ class GetSqlFilesFileResult(dict):
     @pulumi.getter(name="sqlFileId")
     def sql_file_id(self) -> _builtins.str:
         """
-        The ID of the SQL file.
+        (String) The ID of the SQL file.
         """
         return pulumi.get(self, "sql_file_id")
 
@@ -1511,7 +2109,7 @@ class GetSqlFilesFileResult(dict):
     @pulumi.getter(name="sqlScript")
     def sql_script(self) -> _builtins.str:
         """
-        The SQL script content.
+        (String) The SQL script content.
         """
         return pulumi.get(self, "sql_script")
 
@@ -1535,12 +2133,12 @@ class GetVariablesVariableResult(dict):
                  value: _builtins.str,
                  workspace: _builtins.str):
         """
-        :param _builtins.str description: The description of the variable.
-        :param _builtins.str id: The ID of the Variable.
-        :param _builtins.str kind: The kind of the variable, currently supports Plain.
-        :param _builtins.str name: The name of the variable.
+        :param _builtins.str description: (String) The description of the variable.
+        :param _builtins.str id: (String) The ID of the Variable.
+        :param _builtins.str kind: (String) The kind of the variable, currently supports Plain.
+        :param _builtins.str name: (String) The name of the variable.
         :param _builtins.str namespace: The name of the namespace.
-        :param _builtins.str value: The value of the variable.
+        :param _builtins.str value: (String) The value of the variable.
         :param _builtins.str workspace: The ID of the workspace.
         """
         pulumi.set(__self__, "description", description)
@@ -1555,7 +2153,7 @@ class GetVariablesVariableResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the variable.
+        (String) The description of the variable.
         """
         return pulumi.get(self, "description")
 
@@ -1563,7 +2161,7 @@ class GetVariablesVariableResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Variable.
+        (String) The ID of the Variable.
         """
         return pulumi.get(self, "id")
 
@@ -1571,7 +2169,7 @@ class GetVariablesVariableResult(dict):
     @pulumi.getter
     def kind(self) -> _builtins.str:
         """
-        The kind of the variable, currently supports Plain.
+        (String) The kind of the variable, currently supports Plain.
         """
         return pulumi.get(self, "kind")
 
@@ -1579,7 +2177,7 @@ class GetVariablesVariableResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The name of the variable.
+        (String) The name of the variable.
         """
         return pulumi.get(self, "name")
 
@@ -1595,7 +2193,7 @@ class GetVariablesVariableResult(dict):
     @pulumi.getter
     def value(self) -> _builtins.str:
         """
-        The value of the variable.
+        (String) The value of the variable.
         """
         return pulumi.get(self, "value")
 
@@ -1606,5 +2204,260 @@ class GetVariablesVariableResult(dict):
         The ID of the workspace.
         """
         return pulumi.get(self, "workspace")
+
+
+@pulumi.output_type
+class GetVvpNamespacesNamespaceResult(dict):
+    def __init__(__self__, *,
+                 elastic_resource_specs: Sequence['outputs.GetVvpNamespacesNamespaceElasticResourceSpecResult'],
+                 gmt_create: _builtins.int,
+                 gmt_modified: _builtins.int,
+                 guaranteed_resource_specs: Sequence['outputs.GetVvpNamespacesNamespaceGuaranteedResourceSpecResult'],
+                 ha: _builtins.bool,
+                 instance_id: _builtins.str,
+                 namespace: _builtins.str,
+                 resource_specs: Sequence['outputs.GetVvpNamespacesNamespaceResourceSpecResult'],
+                 resource_useds: Sequence['outputs.GetVvpNamespacesNamespaceResourceUsedResult'],
+                 status: _builtins.str,
+                 tags: Mapping[str, _builtins.str]):
+        """
+        :param Sequence['GetVvpNamespacesNamespaceElasticResourceSpecArgs'] elastic_resource_specs: (List) The pay-as-you-go capacity ceiling of the namespace; empty for a subscription namespace. See `elastic_resource_spec` below.
+        :param _builtins.int gmt_create: (Int) The creation time reported by the service, as a Unix epoch timestamp in milliseconds.
+        :param _builtins.int gmt_modified: (Int) The last modification time reported by the service, as a Unix epoch timestamp in milliseconds.
+        :param Sequence['GetVvpNamespacesNamespaceGuaranteedResourceSpecArgs'] guaranteed_resource_specs: (List) The subscription (prepaid) capacity allocated to the namespace; empty for a pay-as-you-go namespace. See `guaranteed_resource_spec` below.
+        :param _builtins.bool ha: (Bool) Whether the namespace is highly available.
+        :param _builtins.str instance_id: The ID of the Realtime Compute workspace (VVP instance) that owns the namespaces. Leading or trailing whitespace is rejected and is not silently trimmed.
+        :param _builtins.str namespace: (String) The name of the namespace.
+        :param Sequence['GetVvpNamespacesNamespaceResourceSpecArgs'] resource_specs: (List) The resource specification (CU) the namespace currently reports. See `resource_spec` below.
+        :param Sequence['GetVvpNamespacesNamespaceResourceUsedArgs'] resource_useds: (List) The resource usage of the namespace. See `resource_used` below.
+        :param _builtins.str status: (String) The lifecycle state reported by the service, for example `CREATING`, `DELETING`, `MODIFYING`, `SUCCESS` or `FAILED`.
+        :param Mapping[str, _builtins.str] tags: (Map) The tags of the namespace.
+        """
+        pulumi.set(__self__, "elastic_resource_specs", elastic_resource_specs)
+        pulumi.set(__self__, "gmt_create", gmt_create)
+        pulumi.set(__self__, "gmt_modified", gmt_modified)
+        pulumi.set(__self__, "guaranteed_resource_specs", guaranteed_resource_specs)
+        pulumi.set(__self__, "ha", ha)
+        pulumi.set(__self__, "instance_id", instance_id)
+        pulumi.set(__self__, "namespace", namespace)
+        pulumi.set(__self__, "resource_specs", resource_specs)
+        pulumi.set(__self__, "resource_useds", resource_useds)
+        pulumi.set(__self__, "status", status)
+        pulumi.set(__self__, "tags", tags)
+
+    @_builtins.property
+    @pulumi.getter(name="elasticResourceSpecs")
+    def elastic_resource_specs(self) -> Sequence['outputs.GetVvpNamespacesNamespaceElasticResourceSpecResult']:
+        """
+        (List) The pay-as-you-go capacity ceiling of the namespace; empty for a subscription namespace. See `elastic_resource_spec` below.
+        """
+        return pulumi.get(self, "elastic_resource_specs")
+
+    @_builtins.property
+    @pulumi.getter(name="gmtCreate")
+    def gmt_create(self) -> _builtins.int:
+        """
+        (Int) The creation time reported by the service, as a Unix epoch timestamp in milliseconds.
+        """
+        return pulumi.get(self, "gmt_create")
+
+    @_builtins.property
+    @pulumi.getter(name="gmtModified")
+    def gmt_modified(self) -> _builtins.int:
+        """
+        (Int) The last modification time reported by the service, as a Unix epoch timestamp in milliseconds.
+        """
+        return pulumi.get(self, "gmt_modified")
+
+    @_builtins.property
+    @pulumi.getter(name="guaranteedResourceSpecs")
+    def guaranteed_resource_specs(self) -> Sequence['outputs.GetVvpNamespacesNamespaceGuaranteedResourceSpecResult']:
+        """
+        (List) The subscription (prepaid) capacity allocated to the namespace; empty for a pay-as-you-go namespace. See `guaranteed_resource_spec` below.
+        """
+        return pulumi.get(self, "guaranteed_resource_specs")
+
+    @_builtins.property
+    @pulumi.getter
+    def ha(self) -> _builtins.bool:
+        """
+        (Bool) Whether the namespace is highly available.
+        """
+        return pulumi.get(self, "ha")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceId")
+    def instance_id(self) -> _builtins.str:
+        """
+        The ID of the Realtime Compute workspace (VVP instance) that owns the namespaces. Leading or trailing whitespace is rejected and is not silently trimmed.
+        """
+        return pulumi.get(self, "instance_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def namespace(self) -> _builtins.str:
+        """
+        (String) The name of the namespace.
+        """
+        return pulumi.get(self, "namespace")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceSpecs")
+    def resource_specs(self) -> Sequence['outputs.GetVvpNamespacesNamespaceResourceSpecResult']:
+        """
+        (List) The resource specification (CU) the namespace currently reports. See `resource_spec` below.
+        """
+        return pulumi.get(self, "resource_specs")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceUseds")
+    def resource_useds(self) -> Sequence['outputs.GetVvpNamespacesNamespaceResourceUsedResult']:
+        """
+        (List) The resource usage of the namespace. See `resource_used` below.
+        """
+        return pulumi.get(self, "resource_useds")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> _builtins.str:
+        """
+        (String) The lifecycle state reported by the service, for example `CREATING`, `DELETING`, `MODIFYING`, `SUCCESS` or `FAILED`.
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter
+    def tags(self) -> Mapping[str, _builtins.str]:
+        """
+        (Map) The tags of the namespace.
+        """
+        return pulumi.get(self, "tags")
+
+
+@pulumi.output_type
+class GetVvpNamespacesNamespaceElasticResourceSpecResult(dict):
+    def __init__(__self__, *,
+                 cpu: _builtins.int,
+                 memory_gb: _builtins.int):
+        """
+        :param _builtins.int cpu: (Float) The used CPU cores.
+        :param _builtins.int memory_gb: (Float) The used memory size in GB.
+        """
+        pulumi.set(__self__, "cpu", cpu)
+        pulumi.set(__self__, "memory_gb", memory_gb)
+
+    @_builtins.property
+    @pulumi.getter
+    def cpu(self) -> _builtins.int:
+        """
+        (Float) The used CPU cores.
+        """
+        return pulumi.get(self, "cpu")
+
+    @_builtins.property
+    @pulumi.getter(name="memoryGb")
+    def memory_gb(self) -> _builtins.int:
+        """
+        (Float) The used memory size in GB.
+        """
+        return pulumi.get(self, "memory_gb")
+
+
+@pulumi.output_type
+class GetVvpNamespacesNamespaceGuaranteedResourceSpecResult(dict):
+    def __init__(__self__, *,
+                 cpu: _builtins.int,
+                 memory_gb: _builtins.int):
+        """
+        :param _builtins.int cpu: (Float) The used CPU cores.
+        :param _builtins.int memory_gb: (Float) The used memory size in GB.
+        """
+        pulumi.set(__self__, "cpu", cpu)
+        pulumi.set(__self__, "memory_gb", memory_gb)
+
+    @_builtins.property
+    @pulumi.getter
+    def cpu(self) -> _builtins.int:
+        """
+        (Float) The used CPU cores.
+        """
+        return pulumi.get(self, "cpu")
+
+    @_builtins.property
+    @pulumi.getter(name="memoryGb")
+    def memory_gb(self) -> _builtins.int:
+        """
+        (Float) The used memory size in GB.
+        """
+        return pulumi.get(self, "memory_gb")
+
+
+@pulumi.output_type
+class GetVvpNamespacesNamespaceResourceSpecResult(dict):
+    def __init__(__self__, *,
+                 cpu: _builtins.int,
+                 memory_gb: _builtins.int):
+        """
+        :param _builtins.int cpu: (Float) The used CPU cores.
+        :param _builtins.int memory_gb: (Float) The used memory size in GB.
+        """
+        pulumi.set(__self__, "cpu", cpu)
+        pulumi.set(__self__, "memory_gb", memory_gb)
+
+    @_builtins.property
+    @pulumi.getter
+    def cpu(self) -> _builtins.int:
+        """
+        (Float) The used CPU cores.
+        """
+        return pulumi.get(self, "cpu")
+
+    @_builtins.property
+    @pulumi.getter(name="memoryGb")
+    def memory_gb(self) -> _builtins.int:
+        """
+        (Float) The used memory size in GB.
+        """
+        return pulumi.get(self, "memory_gb")
+
+
+@pulumi.output_type
+class GetVvpNamespacesNamespaceResourceUsedResult(dict):
+    def __init__(__self__, *,
+                 cpu: _builtins.float,
+                 cu: _builtins.float,
+                 memory_gb: _builtins.float):
+        """
+        :param _builtins.float cpu: (Float) The used CPU cores.
+        :param _builtins.float cu: (Float) The used compute units.
+        :param _builtins.float memory_gb: (Float) The used memory size in GB.
+        """
+        pulumi.set(__self__, "cpu", cpu)
+        pulumi.set(__self__, "cu", cu)
+        pulumi.set(__self__, "memory_gb", memory_gb)
+
+    @_builtins.property
+    @pulumi.getter
+    def cpu(self) -> _builtins.float:
+        """
+        (Float) The used CPU cores.
+        """
+        return pulumi.get(self, "cpu")
+
+    @_builtins.property
+    @pulumi.getter
+    def cu(self) -> _builtins.float:
+        """
+        (Float) The used compute units.
+        """
+        return pulumi.get(self, "cu")
+
+    @_builtins.property
+    @pulumi.getter(name="memoryGb")
+    def memory_gb(self) -> _builtins.float:
+        """
+        (Float) The used memory size in GB.
+        """
+        return pulumi.get(self, "memory_gb")
 
 

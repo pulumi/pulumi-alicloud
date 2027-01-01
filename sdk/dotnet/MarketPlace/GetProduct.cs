@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.MarketPlace
         /// <summary>
         /// This data source provides the Market product item details of Alibaba Cloud.
         /// 
-        /// &gt; **NOTE:** Available in 1.69.0+
+        /// &gt; **NOTE:** Available since v1.69.0+
         /// 
         /// ## Example Usage
         /// 
@@ -46,7 +46,7 @@ namespace Pulumi.AliCloud.MarketPlace
         /// <summary>
         /// This data source provides the Market product item details of Alibaba Cloud.
         /// 
-        /// &gt; **NOTE:** Available in 1.69.0+
+        /// &gt; **NOTE:** Available since v1.69.0+
         /// 
         /// ## Example Usage
         /// 
@@ -78,7 +78,7 @@ namespace Pulumi.AliCloud.MarketPlace
         /// <summary>
         /// This data source provides the Market product item details of Alibaba Cloud.
         /// 
-        /// &gt; **NOTE:** Available in 1.69.0+
+        /// &gt; **NOTE:** Available since v1.69.0+
         /// 
         /// ## Example Usage
         /// 
@@ -160,7 +160,7 @@ namespace Pulumi.AliCloud.MarketPlace
         public readonly string Id;
         public readonly string ProductCode;
         /// <summary>
-        /// A product. It contains the following attributes:
+        /// A product.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetProductProductResult> Products;
 

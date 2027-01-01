@@ -111,11 +111,11 @@ export class CustomRoutingEndpointGroupDestination extends pulumi.CustomResource
     }
 
     /**
-     * The ID of the GA instance.
+     * (String) The ID of the GA instance.
      */
     declare public /*out*/ readonly acceleratorId: pulumi.Output<string>;
     /**
-     * The ID of the Custom Routing Endpoint Group Destination.
+     * (String) The ID of the Custom Routing Endpoint Group Destination.
      */
     declare public /*out*/ readonly customRoutingEndpointGroupDestinationId: pulumi.Output<string>;
     /**
@@ -127,7 +127,7 @@ export class CustomRoutingEndpointGroupDestination extends pulumi.CustomResource
      */
     declare public readonly fromPort: pulumi.Output<number>;
     /**
-     * The ID of the listener.
+     * (String) The ID of the listener.
      */
     declare public /*out*/ readonly listenerId: pulumi.Output<string>;
     /**
@@ -135,7 +135,7 @@ export class CustomRoutingEndpointGroupDestination extends pulumi.CustomResource
      */
     declare public readonly protocols: pulumi.Output<string[]>;
     /**
-     * The status of the Custom Routing Endpoint Group Destination.
+     * (String) The status of the Custom Routing Endpoint Group Destination.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -197,11 +197,11 @@ export class CustomRoutingEndpointGroupDestination extends pulumi.CustomResource
  */
 export interface CustomRoutingEndpointGroupDestinationState {
     /**
-     * The ID of the GA instance.
+     * (String) The ID of the GA instance.
      */
     acceleratorId?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the Custom Routing Endpoint Group Destination.
+     * (String) The ID of the Custom Routing Endpoint Group Destination.
      */
     customRoutingEndpointGroupDestinationId?: pulumi.Input<string | undefined>;
     /**
@@ -213,7 +213,7 @@ export interface CustomRoutingEndpointGroupDestinationState {
      */
     fromPort?: pulumi.Input<number | undefined>;
     /**
-     * The ID of the listener.
+     * (String) The ID of the listener.
      */
     listenerId?: pulumi.Input<string | undefined>;
     /**
@@ -221,7 +221,7 @@ export interface CustomRoutingEndpointGroupDestinationState {
      */
     protocols?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The status of the Custom Routing Endpoint Group Destination.
+     * (String) The status of the Custom Routing Endpoint Group Destination.
      */
     status?: pulumi.Input<string | undefined>;
     /**

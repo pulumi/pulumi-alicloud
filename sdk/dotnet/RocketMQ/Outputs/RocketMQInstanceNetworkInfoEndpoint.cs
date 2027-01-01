@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.RocketMQ.Outputs
     public sealed class RocketMQInstanceNetworkInfoEndpoint
     {
         /// <summary>
-        /// Access point type.
+        /// (String) Access point type.
         /// </summary>
         public readonly string? EndpointType;
         /// <summary>
-        /// Access point address.
+        /// (String) Access point address.
         /// </summary>
         public readonly string? EndpointUrl;
         /// <summary>
-        /// White list of access addresses.
+        /// (List) White list of access addresses.
         /// </summary>
         public readonly ImmutableArray<string> IpWhiteLists;
 

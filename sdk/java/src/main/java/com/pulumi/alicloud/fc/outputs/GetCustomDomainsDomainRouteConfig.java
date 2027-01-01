@@ -12,62 +12,62 @@ import java.util.Objects;
 @CustomType
 public final class GetCustomDomainsDomainRouteConfig {
     /**
-     * @return The name of the Function Compute function that requests are routed to.
+     * @return (String) The name of the Function Compute function that requests are routed to.
      * 
      */
     private String functionName;
     /**
-     * @return The requests of the specified HTTP methos are routed from. Valid method: GET, POST, DELETE, HEAD, PUT and PATCH. For example, &#34;GET, HEAD&#34; methods indicate that only requests from GET and HEAD methods are routed.
+     * @return (List) The requests of the specified HTTP methos are routed from. Valid method: GET, POST, DELETE, HEAD, PUT and PATCH. For example, &#34;GET, HEAD&#34; methods indicate that only requests from GET and HEAD methods are routed.
      * 
      */
     private List<String> methods;
     /**
-     * @return The path that requests are routed from.
+     * @return (String) The path that requests are routed from.
      * 
      */
     private String path;
     /**
-     * @return The version or alias of the Function Compute service that requests are routed to. For example, qualifier v1 indicates that the requests are routed to the version 1 Function Compute service.
+     * @return (String) The version or alias of the Function Compute service that requests are routed to. For example, qualifier v1 indicates that the requests are routed to the version 1 Function Compute service.
      * 
      */
     private String qualifier;
     /**
-     * @return The name of the Function Compute service that requests are routed to.
+     * @return (String) The name of the Function Compute service that requests are routed to.
      * 
      */
     private String serviceName;
 
     private GetCustomDomainsDomainRouteConfig() {}
     /**
-     * @return The name of the Function Compute function that requests are routed to.
+     * @return (String) The name of the Function Compute function that requests are routed to.
      * 
      */
     public String functionName() {
         return this.functionName;
     }
     /**
-     * @return The requests of the specified HTTP methos are routed from. Valid method: GET, POST, DELETE, HEAD, PUT and PATCH. For example, &#34;GET, HEAD&#34; methods indicate that only requests from GET and HEAD methods are routed.
+     * @return (List) The requests of the specified HTTP methos are routed from. Valid method: GET, POST, DELETE, HEAD, PUT and PATCH. For example, &#34;GET, HEAD&#34; methods indicate that only requests from GET and HEAD methods are routed.
      * 
      */
     public List<String> methods() {
         return this.methods;
     }
     /**
-     * @return The path that requests are routed from.
+     * @return (String) The path that requests are routed from.
      * 
      */
     public String path() {
         return this.path;
     }
     /**
-     * @return The version or alias of the Function Compute service that requests are routed to. For example, qualifier v1 indicates that the requests are routed to the version 1 Function Compute service.
+     * @return (String) The version or alias of the Function Compute service that requests are routed to. For example, qualifier v1 indicates that the requests are routed to the version 1 Function Compute service.
      * 
      */
     public String qualifier() {
         return this.qualifier;
     }
     /**
-     * @return The name of the Function Compute service that requests are routed to.
+     * @return (String) The name of the Function Compute service that requests are routed to.
      * 
      */
     public String serviceName() {

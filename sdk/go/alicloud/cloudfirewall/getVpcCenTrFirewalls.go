@@ -246,7 +246,7 @@ type GetVpcCenTrFirewallsArgs struct {
 	PageSize *int `pulumi:"pageSize"`
 	// The region ID of the transit router instance.
 	RegionNo *string `pulumi:"regionNo"`
-	// The routing pattern. Value: managed: indicates automatic mode
+	// The routing mode. Supported values:
 	RouteMode *string `pulumi:"routeMode"`
 	// The ID of the transit router instance.
 	TransitRouterId *string `pulumi:"transitRouterId"`
@@ -254,29 +254,29 @@ type GetVpcCenTrFirewallsArgs struct {
 
 // A collection of values returned by getVpcCenTrFirewalls.
 type GetVpcCenTrFirewallsResult struct {
-	// The ID of the CEN instance.
+	// (String) The ID of the CEN instance.
 	CenId       *string `pulumi:"cenId"`
 	CurrentPage *int    `pulumi:"currentPage"`
-	// Firewall ID
+	// (String) Firewall ID
 	FirewallId *string `pulumi:"firewallId"`
-	// The name of Cloud Firewall.
+	// (String) The name of Cloud Firewall.
 	FirewallName *string `pulumi:"firewallName"`
-	// The status of the VPC boundary firewall. Value:-**opened**: opened-**closed**: closed-**notconfigured**: indicates that the VPC boundary firewall has not been configured yet.-**configured**: indicates that the VPC boundary firewall has been configured.-**creating**: indicates that a VPC boundary firewall is being created.-**opening**: indicates that the VPC border firewall is being enabled.-**deleting**: indicates that the VPC boundary firewall is being deleted.> If this parameter is not set, the VPC boundary firewall in all states is queried.
+	// (String) The status of the VPC boundary firewall. Value:-**opened**: opened-**closed**: closed-**notconfigured**: indicates that the VPC boundary firewall has not been configured yet.-**configured**: indicates that the VPC boundary firewall has been configured.-**creating**: indicates that a VPC boundary firewall is being created.-**opening**: indicates that the VPC border firewall is being enabled.-**deleting**: indicates that the VPC boundary firewall is being deleted.> If this parameter is not set, the VPC boundary firewall in all states is queried.
 	FirewallSwitchStatus *string `pulumi:"firewallSwitchStatus"`
-	// A list of Vpc Cen Tr Firewall Entries. Each element contains the following attributes:
+	// A list of Vpc Cen Tr Firewall Entries.
 	Firewalls []GetVpcCenTrFirewallsFirewall `pulumi:"firewalls"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Vpc Cen Tr Firewall IDs.
+	// (List) A list of Vpc Cen Tr Firewall IDs.
 	Ids        []string `pulumi:"ids"`
 	OutputFile *string  `pulumi:"outputFile"`
 	PageNumber *int     `pulumi:"pageNumber"`
 	PageSize   *int     `pulumi:"pageSize"`
-	// The region ID of the transit router instance.
+	// (String) The region ID of the transit router instance.
 	RegionNo *string `pulumi:"regionNo"`
-	// The routing pattern. Value: managed: indicates automatic mode
+	// (String) The routing pattern. Value: managed: indicates automatic mode
 	RouteMode *string `pulumi:"routeMode"`
-	// The ID of the transit router instance.
+	// (String) The ID of the transit router instance.
 	TransitRouterId *string `pulumi:"transitRouterId"`
 }
 
@@ -307,7 +307,7 @@ type GetVpcCenTrFirewallsOutputArgs struct {
 	PageSize pulumi.IntPtrInput `pulumi:"pageSize"`
 	// The region ID of the transit router instance.
 	RegionNo pulumi.StringPtrInput `pulumi:"regionNo"`
-	// The routing pattern. Value: managed: indicates automatic mode
+	// The routing mode. Supported values:
 	RouteMode pulumi.StringPtrInput `pulumi:"routeMode"`
 	// The ID of the transit router instance.
 	TransitRouterId pulumi.StringPtrInput `pulumi:"transitRouterId"`
@@ -332,7 +332,7 @@ func (o GetVpcCenTrFirewallsResultOutput) ToGetVpcCenTrFirewallsResultOutputWith
 	return o
 }
 
-// The ID of the CEN instance.
+// (String) The ID of the CEN instance.
 func (o GetVpcCenTrFirewallsResultOutput) CenId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVpcCenTrFirewallsResult) *string { return v.CenId }).(pulumi.StringPtrOutput)
 }
@@ -341,22 +341,22 @@ func (o GetVpcCenTrFirewallsResultOutput) CurrentPage() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetVpcCenTrFirewallsResult) *int { return v.CurrentPage }).(pulumi.IntPtrOutput)
 }
 
-// Firewall ID
+// (String) Firewall ID
 func (o GetVpcCenTrFirewallsResultOutput) FirewallId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVpcCenTrFirewallsResult) *string { return v.FirewallId }).(pulumi.StringPtrOutput)
 }
 
-// The name of Cloud Firewall.
+// (String) The name of Cloud Firewall.
 func (o GetVpcCenTrFirewallsResultOutput) FirewallName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVpcCenTrFirewallsResult) *string { return v.FirewallName }).(pulumi.StringPtrOutput)
 }
 
-// The status of the VPC boundary firewall. Value:-**opened**: opened-**closed**: closed-**notconfigured**: indicates that the VPC boundary firewall has not been configured yet.-**configured**: indicates that the VPC boundary firewall has been configured.-**creating**: indicates that a VPC boundary firewall is being created.-**opening**: indicates that the VPC border firewall is being enabled.-**deleting**: indicates that the VPC boundary firewall is being deleted.> If this parameter is not set, the VPC boundary firewall in all states is queried.
+// (String) The status of the VPC boundary firewall. Value:-**opened**: opened-**closed**: closed-**notconfigured**: indicates that the VPC boundary firewall has not been configured yet.-**configured**: indicates that the VPC boundary firewall has been configured.-**creating**: indicates that a VPC boundary firewall is being created.-**opening**: indicates that the VPC border firewall is being enabled.-**deleting**: indicates that the VPC boundary firewall is being deleted.> If this parameter is not set, the VPC boundary firewall in all states is queried.
 func (o GetVpcCenTrFirewallsResultOutput) FirewallSwitchStatus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVpcCenTrFirewallsResult) *string { return v.FirewallSwitchStatus }).(pulumi.StringPtrOutput)
 }
 
-// A list of Vpc Cen Tr Firewall Entries. Each element contains the following attributes:
+// A list of Vpc Cen Tr Firewall Entries.
 func (o GetVpcCenTrFirewallsResultOutput) Firewalls() GetVpcCenTrFirewallsFirewallArrayOutput {
 	return o.ApplyT(func(v GetVpcCenTrFirewallsResult) []GetVpcCenTrFirewallsFirewall { return v.Firewalls }).(GetVpcCenTrFirewallsFirewallArrayOutput)
 }
@@ -366,7 +366,7 @@ func (o GetVpcCenTrFirewallsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpcCenTrFirewallsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Vpc Cen Tr Firewall IDs.
+// (List) A list of Vpc Cen Tr Firewall IDs.
 func (o GetVpcCenTrFirewallsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetVpcCenTrFirewallsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -383,17 +383,17 @@ func (o GetVpcCenTrFirewallsResultOutput) PageSize() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetVpcCenTrFirewallsResult) *int { return v.PageSize }).(pulumi.IntPtrOutput)
 }
 
-// The region ID of the transit router instance.
+// (String) The region ID of the transit router instance.
 func (o GetVpcCenTrFirewallsResultOutput) RegionNo() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVpcCenTrFirewallsResult) *string { return v.RegionNo }).(pulumi.StringPtrOutput)
 }
 
-// The routing pattern. Value: managed: indicates automatic mode
+// (String) The routing pattern. Value: managed: indicates automatic mode
 func (o GetVpcCenTrFirewallsResultOutput) RouteMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVpcCenTrFirewallsResult) *string { return v.RouteMode }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the transit router instance.
+// (String) The ID of the transit router instance.
 func (o GetVpcCenTrFirewallsResultOutput) TransitRouterId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVpcCenTrFirewallsResult) *string { return v.TransitRouterId }).(pulumi.StringPtrOutput)
 }

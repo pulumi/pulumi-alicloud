@@ -115,11 +115,11 @@ type BackupPolicy struct {
 	BackupRetentionPeriod pulumi.IntPtrOutput `pulumi:"backupRetentionPeriod"`
 	// The id of the DBCluster.
 	DbClusterId pulumi.StringOutput `pulumi:"dbClusterId"`
-	// DBCluster Backup period. A list of DBCluster Backup period. Valid values: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"].
+	// DBCluster Backup period. A list of DBCluster Backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
 	PreferredBackupPeriods pulumi.StringArrayOutput `pulumi:"preferredBackupPeriods"`
 	// DBCluster backup time, in the format of `HH:mmZ-HH:mmZ`. Time setting interval is one hour. China time is 8 hours behind it.
 	PreferredBackupTime pulumi.StringOutput `pulumi:"preferredBackupTime"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -166,11 +166,11 @@ type backupPolicyState struct {
 	BackupRetentionPeriod *int `pulumi:"backupRetentionPeriod"`
 	// The id of the DBCluster.
 	DbClusterId *string `pulumi:"dbClusterId"`
-	// DBCluster Backup period. A list of DBCluster Backup period. Valid values: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"].
+	// DBCluster Backup period. A list of DBCluster Backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
 	PreferredBackupPeriods []string `pulumi:"preferredBackupPeriods"`
 	// DBCluster backup time, in the format of `HH:mmZ-HH:mmZ`. Time setting interval is one hour. China time is 8 hours behind it.
 	PreferredBackupTime *string `pulumi:"preferredBackupTime"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status *string `pulumi:"status"`
 }
 
@@ -179,11 +179,11 @@ type BackupPolicyState struct {
 	BackupRetentionPeriod pulumi.IntPtrInput
 	// The id of the DBCluster.
 	DbClusterId pulumi.StringPtrInput
-	// DBCluster Backup period. A list of DBCluster Backup period. Valid values: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"].
+	// DBCluster Backup period. A list of DBCluster Backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
 	PreferredBackupPeriods pulumi.StringArrayInput
 	// DBCluster backup time, in the format of `HH:mmZ-HH:mmZ`. Time setting interval is one hour. China time is 8 hours behind it.
 	PreferredBackupTime pulumi.StringPtrInput
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringPtrInput
 }
 
@@ -202,7 +202,7 @@ type backupPolicyArgs struct {
 	BackupRetentionPeriod *int `pulumi:"backupRetentionPeriod"`
 	// The id of the DBCluster.
 	DbClusterId string `pulumi:"dbClusterId"`
-	// DBCluster Backup period. A list of DBCluster Backup period. Valid values: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"].
+	// DBCluster Backup period. A list of DBCluster Backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
 	PreferredBackupPeriods []string `pulumi:"preferredBackupPeriods"`
 	// DBCluster backup time, in the format of `HH:mmZ-HH:mmZ`. Time setting interval is one hour. China time is 8 hours behind it.
 	PreferredBackupTime string `pulumi:"preferredBackupTime"`
@@ -214,7 +214,7 @@ type BackupPolicyArgs struct {
 	BackupRetentionPeriod pulumi.IntPtrInput
 	// The id of the DBCluster.
 	DbClusterId pulumi.StringInput
-	// DBCluster Backup period. A list of DBCluster Backup period. Valid values: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"].
+	// DBCluster Backup period. A list of DBCluster Backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
 	PreferredBackupPeriods pulumi.StringArrayInput
 	// DBCluster backup time, in the format of `HH:mmZ-HH:mmZ`. Time setting interval is one hour. China time is 8 hours behind it.
 	PreferredBackupTime pulumi.StringInput
@@ -317,7 +317,7 @@ func (o BackupPolicyOutput) DbClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v *BackupPolicy) pulumi.StringOutput { return v.DbClusterId }).(pulumi.StringOutput)
 }
 
-// DBCluster Backup period. A list of DBCluster Backup period. Valid values: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"].
+// DBCluster Backup period. A list of DBCluster Backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
 func (o BackupPolicyOutput) PreferredBackupPeriods() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *BackupPolicy) pulumi.StringArrayOutput { return v.PreferredBackupPeriods }).(pulumi.StringArrayOutput)
 }
@@ -327,7 +327,7 @@ func (o BackupPolicyOutput) PreferredBackupTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *BackupPolicy) pulumi.StringOutput { return v.PreferredBackupTime }).(pulumi.StringOutput)
 }
 
-// The status of the resource.
+// (String) The status of the resource.
 func (o BackupPolicyOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *BackupPolicy) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

@@ -30,6 +30,7 @@ class ApiArgs:
                  backend_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  backend_id: pulumi.Input[Optional[_builtins.str]] = None,
                  constant_parameters: pulumi.Input[Optional[Sequence[pulumi.Input['ApiConstantParameterArgs']]]] = None,
+                 disable_internet: pulumi.Input[Optional[_builtins.bool]] = None,
                  fc_service_config: pulumi.Input[Optional['ApiFcServiceConfigArgs']] = None,
                  force_nonce_check: pulumi.Input[Optional[_builtins.bool]] = None,
                  http_service_config: pulumi.Input[Optional['ApiHttpServiceConfigArgs']] = None,
@@ -42,24 +43,25 @@ class ApiArgs:
         """
         The set of arguments for constructing a Api resource.
 
-        :param pulumi.Input[_builtins.str] auth_type: The authorization Type including APP and ANONYMOUS. Defaults to null.
-        :param pulumi.Input[_builtins.str] description: The description of the api. Defaults to null.
-        :param pulumi.Input[_builtins.str] group_id: The api gateway that the api belongs to. Defaults to null.
-        :param pulumi.Input['ApiRequestConfigArgs'] request_config: Request_config defines how users can send requests to your API. See `request_config` below.
-        :param pulumi.Input[_builtins.str] service_type: The type of backend service. Type including HTTP, VPC, FunctionCompute and MOCK. Defaults to null.
+        :param pulumi.Input[_builtins.str] auth_type: The authorization Type including APP and ANONYMOUS. Defaults to `null`.
+        :param pulumi.Input[_builtins.str] description: The description of the api. Defaults to `null`.
+        :param pulumi.Input[_builtins.str] group_id: The api gateway that the api belongs to. Defaults to `null`.
+        :param pulumi.Input['ApiRequestConfigArgs'] request_config: The `request_config` block defines how users can send requests to your API. See `request_config` below.
+        :param pulumi.Input[_builtins.str] service_type: The type of backend service. Valid values: `MOCK`, `HTTP-VPC`, `FunctionCompute`, `HTTP`.
         :param pulumi.Input[_builtins.str] app_code_auth_type: The App Code authentication type, only valid when `auth_type` is `APP`. Valid values: `DISABLE`, `HEADER` and `HEADER_QUERY`. If not set, the default value `DEFAULT` is used.
         :param pulumi.Input[_builtins.bool] backend_enabled: Specifies whether to enable the backend service. When set to `true`, the `backend_id` will be sent to the API.
         :param pulumi.Input[_builtins.str] backend_id: The ID of the API Gateway Backend. When specified, the API references an existing backend created by `apigateway.Backend`.
-        :param pulumi.Input[Sequence[pulumi.Input['ApiConstantParameterArgs']]] constant_parameters: constant_parameters defines the constant parameters of the api. See `constant_parameters` below.
-        :param pulumi.Input['ApiFcServiceConfigArgs'] fc_service_config: fc_service_config defines the config when service_type selected 'FunctionCompute'. See `fc_service_config` below.
+        :param pulumi.Input[Sequence[pulumi.Input['ApiConstantParameterArgs']]] constant_parameters: `constant_parameters` defines the constant parameters of the api. See `constant_parameters` below.
+        :param pulumi.Input[_builtins.bool] disable_internet: Specifies whether to disable internet access to the API. If set to `true`, the API can only be called through the internal network. If set to `false`, the API can be called from both the internet and the internal network.
+        :param pulumi.Input['ApiFcServiceConfigArgs'] fc_service_config: `fc_service_config` defines the config when `service_type` selected `FunctionCompute`. See `fc_service_config` below.
         :param pulumi.Input[_builtins.bool] force_nonce_check: Whether to prevent API replay attack. Default value: `false`.
-        :param pulumi.Input['ApiHttpServiceConfigArgs'] http_service_config: http_service_config defines the config when service_type selected 'HTTP'. See `http_service_config` below.
-        :param pulumi.Input['ApiHttpVpcServiceConfigArgs'] http_vpc_service_config: http_vpc_service_config defines the config when service_type selected 'HTTP-VPC'. See `http_vpc_service_config` below.
-        :param pulumi.Input['ApiMockServiceConfigArgs'] mock_service_config: http_service_config defines the config when service_type selected 'MOCK'. See `mock_service_config` below.
-        :param pulumi.Input[_builtins.str] name: The name of the api gateway api. Defaults to null.
-        :param pulumi.Input[Sequence[pulumi.Input['ApiRequestParameterArgs']]] request_parameters: request_parameters defines the request parameters of the api. See `request_parameters` below.
+        :param pulumi.Input['ApiHttpServiceConfigArgs'] http_service_config: `http_service_config` defines the config when `service_type` selected `HTTP`. See `http_service_config` below.
+        :param pulumi.Input['ApiHttpVpcServiceConfigArgs'] http_vpc_service_config: `http_vpc_service_config` defines the config when `service_type` selected `HTTP-VPC`. See `http_vpc_service_config` below.
+        :param pulumi.Input['ApiMockServiceConfigArgs'] mock_service_config: `http_service_config` defines the config when `service_type` selected `MOCK`. See `mock_service_config` below.
+        :param pulumi.Input[_builtins.str] name: The name of the api gateway api. Defaults to `null`.
+        :param pulumi.Input[Sequence[pulumi.Input['ApiRequestParameterArgs']]] request_parameters: `request_parameters` defines the request parameters of the api. See `request_parameters` below.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] stage_names: Stages that the api need to be deployed. Valid values: `RELEASE`, `PRE`, `TEST`, or any custom stage name created via `apigateway.StageModel`.
-        :param pulumi.Input[Sequence[pulumi.Input['ApiSystemParameterArgs']]] system_parameters: system_parameters defines the system parameters of the api. See `system_parameters` below.
+        :param pulumi.Input[Sequence[pulumi.Input['ApiSystemParameterArgs']]] system_parameters: `system_parameters` defines the system parameters of the api. See `system_parameters` below.
         """
         pulumi.set(__self__, "auth_type", auth_type)
         pulumi.set(__self__, "description", description)
@@ -74,6 +76,8 @@ class ApiArgs:
             pulumi.set(__self__, "backend_id", backend_id)
         if constant_parameters is not None:
             pulumi.set(__self__, "constant_parameters", constant_parameters)
+        if disable_internet is not None:
+            pulumi.set(__self__, "disable_internet", disable_internet)
         if fc_service_config is not None:
             pulumi.set(__self__, "fc_service_config", fc_service_config)
         if force_nonce_check is not None:
@@ -97,7 +101,7 @@ class ApiArgs:
     @pulumi.getter(name="authType")
     def auth_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The authorization Type including APP and ANONYMOUS. Defaults to null.
+        The authorization Type including APP and ANONYMOUS. Defaults to `null`.
         """
         return pulumi.get(self, "auth_type")
 
@@ -109,7 +113,7 @@ class ApiArgs:
     @pulumi.getter
     def description(self) -> pulumi.Input[_builtins.str]:
         """
-        The description of the api. Defaults to null.
+        The description of the api. Defaults to `null`.
         """
         return pulumi.get(self, "description")
 
@@ -121,7 +125,7 @@ class ApiArgs:
     @pulumi.getter(name="groupId")
     def group_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The api gateway that the api belongs to. Defaults to null.
+        The api gateway that the api belongs to. Defaults to `null`.
         """
         return pulumi.get(self, "group_id")
 
@@ -133,7 +137,7 @@ class ApiArgs:
     @pulumi.getter(name="requestConfig")
     def request_config(self) -> pulumi.Input['ApiRequestConfigArgs']:
         """
-        Request_config defines how users can send requests to your API. See `request_config` below.
+        The `request_config` block defines how users can send requests to your API. See `request_config` below.
         """
         return pulumi.get(self, "request_config")
 
@@ -145,7 +149,7 @@ class ApiArgs:
     @pulumi.getter(name="serviceType")
     def service_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The type of backend service. Type including HTTP, VPC, FunctionCompute and MOCK. Defaults to null.
+        The type of backend service. Valid values: `MOCK`, `HTTP-VPC`, `FunctionCompute`, `HTTP`.
         """
         return pulumi.get(self, "service_type")
 
@@ -193,7 +197,7 @@ class ApiArgs:
     @pulumi.getter(name="constantParameters")
     def constant_parameters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ApiConstantParameterArgs']]]]:
         """
-        constant_parameters defines the constant parameters of the api. See `constant_parameters` below.
+        `constant_parameters` defines the constant parameters of the api. See `constant_parameters` below.
         """
         return pulumi.get(self, "constant_parameters")
 
@@ -202,10 +206,22 @@ class ApiArgs:
         pulumi.set(self, "constant_parameters", value)
 
     @_builtins.property
+    @pulumi.getter(name="disableInternet")
+    def disable_internet(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Specifies whether to disable internet access to the API. If set to `true`, the API can only be called through the internal network. If set to `false`, the API can be called from both the internet and the internal network.
+        """
+        return pulumi.get(self, "disable_internet")
+
+    @disable_internet.setter
+    def disable_internet(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "disable_internet", value)
+
+    @_builtins.property
     @pulumi.getter(name="fcServiceConfig")
     def fc_service_config(self) -> pulumi.Input[Optional['ApiFcServiceConfigArgs']]:
         """
-        fc_service_config defines the config when service_type selected 'FunctionCompute'. See `fc_service_config` below.
+        `fc_service_config` defines the config when `service_type` selected `FunctionCompute`. See `fc_service_config` below.
         """
         return pulumi.get(self, "fc_service_config")
 
@@ -229,7 +245,7 @@ class ApiArgs:
     @pulumi.getter(name="httpServiceConfig")
     def http_service_config(self) -> pulumi.Input[Optional['ApiHttpServiceConfigArgs']]:
         """
-        http_service_config defines the config when service_type selected 'HTTP'. See `http_service_config` below.
+        `http_service_config` defines the config when `service_type` selected `HTTP`. See `http_service_config` below.
         """
         return pulumi.get(self, "http_service_config")
 
@@ -241,7 +257,7 @@ class ApiArgs:
     @pulumi.getter(name="httpVpcServiceConfig")
     def http_vpc_service_config(self) -> pulumi.Input[Optional['ApiHttpVpcServiceConfigArgs']]:
         """
-        http_vpc_service_config defines the config when service_type selected 'HTTP-VPC'. See `http_vpc_service_config` below.
+        `http_vpc_service_config` defines the config when `service_type` selected `HTTP-VPC`. See `http_vpc_service_config` below.
         """
         return pulumi.get(self, "http_vpc_service_config")
 
@@ -253,7 +269,7 @@ class ApiArgs:
     @pulumi.getter(name="mockServiceConfig")
     def mock_service_config(self) -> pulumi.Input[Optional['ApiMockServiceConfigArgs']]:
         """
-        http_service_config defines the config when service_type selected 'MOCK'. See `mock_service_config` below.
+        `http_service_config` defines the config when `service_type` selected `MOCK`. See `mock_service_config` below.
         """
         return pulumi.get(self, "mock_service_config")
 
@@ -265,7 +281,7 @@ class ApiArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the api gateway api. Defaults to null.
+        The name of the api gateway api. Defaults to `null`.
         """
         return pulumi.get(self, "name")
 
@@ -277,7 +293,7 @@ class ApiArgs:
     @pulumi.getter(name="requestParameters")
     def request_parameters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ApiRequestParameterArgs']]]]:
         """
-        request_parameters defines the request parameters of the api. See `request_parameters` below.
+        `request_parameters` defines the request parameters of the api. See `request_parameters` below.
         """
         return pulumi.get(self, "request_parameters")
 
@@ -301,7 +317,7 @@ class ApiArgs:
     @pulumi.getter(name="systemParameters")
     def system_parameters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ApiSystemParameterArgs']]]]:
         """
-        system_parameters defines the system parameters of the api. See `system_parameters` below.
+        `system_parameters` defines the system parameters of the api. See `system_parameters` below.
         """
         return pulumi.get(self, "system_parameters")
 
@@ -320,6 +336,7 @@ class _ApiState:
                  backend_id: pulumi.Input[Optional[_builtins.str]] = None,
                  constant_parameters: pulumi.Input[Optional[Sequence[pulumi.Input['ApiConstantParameterArgs']]]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
+                 disable_internet: pulumi.Input[Optional[_builtins.bool]] = None,
                  fc_service_config: pulumi.Input[Optional['ApiFcServiceConfigArgs']] = None,
                  force_nonce_check: pulumi.Input[Optional[_builtins.bool]] = None,
                  group_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -335,25 +352,26 @@ class _ApiState:
         """
         Input properties used for looking up and filtering Api resources.
 
-        :param pulumi.Input[_builtins.str] api_id: The ID of the api of api gateway.
+        :param pulumi.Input[_builtins.str] api_id: (String) The ID of the api of api gateway.
         :param pulumi.Input[_builtins.str] app_code_auth_type: The App Code authentication type, only valid when `auth_type` is `APP`. Valid values: `DISABLE`, `HEADER` and `HEADER_QUERY`. If not set, the default value `DEFAULT` is used.
-        :param pulumi.Input[_builtins.str] auth_type: The authorization Type including APP and ANONYMOUS. Defaults to null.
+        :param pulumi.Input[_builtins.str] auth_type: The authorization Type including APP and ANONYMOUS. Defaults to `null`.
         :param pulumi.Input[_builtins.bool] backend_enabled: Specifies whether to enable the backend service. When set to `true`, the `backend_id` will be sent to the API.
         :param pulumi.Input[_builtins.str] backend_id: The ID of the API Gateway Backend. When specified, the API references an existing backend created by `apigateway.Backend`.
-        :param pulumi.Input[Sequence[pulumi.Input['ApiConstantParameterArgs']]] constant_parameters: constant_parameters defines the constant parameters of the api. See `constant_parameters` below.
-        :param pulumi.Input[_builtins.str] description: The description of the api. Defaults to null.
-        :param pulumi.Input['ApiFcServiceConfigArgs'] fc_service_config: fc_service_config defines the config when service_type selected 'FunctionCompute'. See `fc_service_config` below.
+        :param pulumi.Input[Sequence[pulumi.Input['ApiConstantParameterArgs']]] constant_parameters: `constant_parameters` defines the constant parameters of the api. See `constant_parameters` below.
+        :param pulumi.Input[_builtins.str] description: The description of the api. Defaults to `null`.
+        :param pulumi.Input[_builtins.bool] disable_internet: Specifies whether to disable internet access to the API. If set to `true`, the API can only be called through the internal network. If set to `false`, the API can be called from both the internet and the internal network.
+        :param pulumi.Input['ApiFcServiceConfigArgs'] fc_service_config: `fc_service_config` defines the config when `service_type` selected `FunctionCompute`. See `fc_service_config` below.
         :param pulumi.Input[_builtins.bool] force_nonce_check: Whether to prevent API replay attack. Default value: `false`.
-        :param pulumi.Input[_builtins.str] group_id: The api gateway that the api belongs to. Defaults to null.
-        :param pulumi.Input['ApiHttpServiceConfigArgs'] http_service_config: http_service_config defines the config when service_type selected 'HTTP'. See `http_service_config` below.
-        :param pulumi.Input['ApiHttpVpcServiceConfigArgs'] http_vpc_service_config: http_vpc_service_config defines the config when service_type selected 'HTTP-VPC'. See `http_vpc_service_config` below.
-        :param pulumi.Input['ApiMockServiceConfigArgs'] mock_service_config: http_service_config defines the config when service_type selected 'MOCK'. See `mock_service_config` below.
-        :param pulumi.Input[_builtins.str] name: The name of the api gateway api. Defaults to null.
-        :param pulumi.Input['ApiRequestConfigArgs'] request_config: Request_config defines how users can send requests to your API. See `request_config` below.
-        :param pulumi.Input[Sequence[pulumi.Input['ApiRequestParameterArgs']]] request_parameters: request_parameters defines the request parameters of the api. See `request_parameters` below.
-        :param pulumi.Input[_builtins.str] service_type: The type of backend service. Type including HTTP, VPC, FunctionCompute and MOCK. Defaults to null.
+        :param pulumi.Input[_builtins.str] group_id: The api gateway that the api belongs to. Defaults to `null`.
+        :param pulumi.Input['ApiHttpServiceConfigArgs'] http_service_config: `http_service_config` defines the config when `service_type` selected `HTTP`. See `http_service_config` below.
+        :param pulumi.Input['ApiHttpVpcServiceConfigArgs'] http_vpc_service_config: `http_vpc_service_config` defines the config when `service_type` selected `HTTP-VPC`. See `http_vpc_service_config` below.
+        :param pulumi.Input['ApiMockServiceConfigArgs'] mock_service_config: `http_service_config` defines the config when `service_type` selected `MOCK`. See `mock_service_config` below.
+        :param pulumi.Input[_builtins.str] name: The name of the api gateway api. Defaults to `null`.
+        :param pulumi.Input['ApiRequestConfigArgs'] request_config: The `request_config` block defines how users can send requests to your API. See `request_config` below.
+        :param pulumi.Input[Sequence[pulumi.Input['ApiRequestParameterArgs']]] request_parameters: `request_parameters` defines the request parameters of the api. See `request_parameters` below.
+        :param pulumi.Input[_builtins.str] service_type: The type of backend service. Valid values: `MOCK`, `HTTP-VPC`, `FunctionCompute`, `HTTP`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] stage_names: Stages that the api need to be deployed. Valid values: `RELEASE`, `PRE`, `TEST`, or any custom stage name created via `apigateway.StageModel`.
-        :param pulumi.Input[Sequence[pulumi.Input['ApiSystemParameterArgs']]] system_parameters: system_parameters defines the system parameters of the api. See `system_parameters` below.
+        :param pulumi.Input[Sequence[pulumi.Input['ApiSystemParameterArgs']]] system_parameters: `system_parameters` defines the system parameters of the api. See `system_parameters` below.
         """
         if api_id is not None:
             pulumi.set(__self__, "api_id", api_id)
@@ -369,6 +387,8 @@ class _ApiState:
             pulumi.set(__self__, "constant_parameters", constant_parameters)
         if description is not None:
             pulumi.set(__self__, "description", description)
+        if disable_internet is not None:
+            pulumi.set(__self__, "disable_internet", disable_internet)
         if fc_service_config is not None:
             pulumi.set(__self__, "fc_service_config", fc_service_config)
         if force_nonce_check is not None:
@@ -398,7 +418,7 @@ class _ApiState:
     @pulumi.getter(name="apiId")
     def api_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the api of api gateway.
+        (String) The ID of the api of api gateway.
         """
         return pulumi.get(self, "api_id")
 
@@ -422,7 +442,7 @@ class _ApiState:
     @pulumi.getter(name="authType")
     def auth_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The authorization Type including APP and ANONYMOUS. Defaults to null.
+        The authorization Type including APP and ANONYMOUS. Defaults to `null`.
         """
         return pulumi.get(self, "auth_type")
 
@@ -458,7 +478,7 @@ class _ApiState:
     @pulumi.getter(name="constantParameters")
     def constant_parameters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ApiConstantParameterArgs']]]]:
         """
-        constant_parameters defines the constant parameters of the api. See `constant_parameters` below.
+        `constant_parameters` defines the constant parameters of the api. See `constant_parameters` below.
         """
         return pulumi.get(self, "constant_parameters")
 
@@ -470,7 +490,7 @@ class _ApiState:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The description of the api. Defaults to null.
+        The description of the api. Defaults to `null`.
         """
         return pulumi.get(self, "description")
 
@@ -479,10 +499,22 @@ class _ApiState:
         pulumi.set(self, "description", value)
 
     @_builtins.property
+    @pulumi.getter(name="disableInternet")
+    def disable_internet(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Specifies whether to disable internet access to the API. If set to `true`, the API can only be called through the internal network. If set to `false`, the API can be called from both the internet and the internal network.
+        """
+        return pulumi.get(self, "disable_internet")
+
+    @disable_internet.setter
+    def disable_internet(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "disable_internet", value)
+
+    @_builtins.property
     @pulumi.getter(name="fcServiceConfig")
     def fc_service_config(self) -> pulumi.Input[Optional['ApiFcServiceConfigArgs']]:
         """
-        fc_service_config defines the config when service_type selected 'FunctionCompute'. See `fc_service_config` below.
+        `fc_service_config` defines the config when `service_type` selected `FunctionCompute`. See `fc_service_config` below.
         """
         return pulumi.get(self, "fc_service_config")
 
@@ -506,7 +538,7 @@ class _ApiState:
     @pulumi.getter(name="groupId")
     def group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The api gateway that the api belongs to. Defaults to null.
+        The api gateway that the api belongs to. Defaults to `null`.
         """
         return pulumi.get(self, "group_id")
 
@@ -518,7 +550,7 @@ class _ApiState:
     @pulumi.getter(name="httpServiceConfig")
     def http_service_config(self) -> pulumi.Input[Optional['ApiHttpServiceConfigArgs']]:
         """
-        http_service_config defines the config when service_type selected 'HTTP'. See `http_service_config` below.
+        `http_service_config` defines the config when `service_type` selected `HTTP`. See `http_service_config` below.
         """
         return pulumi.get(self, "http_service_config")
 
@@ -530,7 +562,7 @@ class _ApiState:
     @pulumi.getter(name="httpVpcServiceConfig")
     def http_vpc_service_config(self) -> pulumi.Input[Optional['ApiHttpVpcServiceConfigArgs']]:
         """
-        http_vpc_service_config defines the config when service_type selected 'HTTP-VPC'. See `http_vpc_service_config` below.
+        `http_vpc_service_config` defines the config when `service_type` selected `HTTP-VPC`. See `http_vpc_service_config` below.
         """
         return pulumi.get(self, "http_vpc_service_config")
 
@@ -542,7 +574,7 @@ class _ApiState:
     @pulumi.getter(name="mockServiceConfig")
     def mock_service_config(self) -> pulumi.Input[Optional['ApiMockServiceConfigArgs']]:
         """
-        http_service_config defines the config when service_type selected 'MOCK'. See `mock_service_config` below.
+        `http_service_config` defines the config when `service_type` selected `MOCK`. See `mock_service_config` below.
         """
         return pulumi.get(self, "mock_service_config")
 
@@ -554,7 +586,7 @@ class _ApiState:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the api gateway api. Defaults to null.
+        The name of the api gateway api. Defaults to `null`.
         """
         return pulumi.get(self, "name")
 
@@ -566,7 +598,7 @@ class _ApiState:
     @pulumi.getter(name="requestConfig")
     def request_config(self) -> pulumi.Input[Optional['ApiRequestConfigArgs']]:
         """
-        Request_config defines how users can send requests to your API. See `request_config` below.
+        The `request_config` block defines how users can send requests to your API. See `request_config` below.
         """
         return pulumi.get(self, "request_config")
 
@@ -578,7 +610,7 @@ class _ApiState:
     @pulumi.getter(name="requestParameters")
     def request_parameters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ApiRequestParameterArgs']]]]:
         """
-        request_parameters defines the request parameters of the api. See `request_parameters` below.
+        `request_parameters` defines the request parameters of the api. See `request_parameters` below.
         """
         return pulumi.get(self, "request_parameters")
 
@@ -590,7 +622,7 @@ class _ApiState:
     @pulumi.getter(name="serviceType")
     def service_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of backend service. Type including HTTP, VPC, FunctionCompute and MOCK. Defaults to null.
+        The type of backend service. Valid values: `MOCK`, `HTTP-VPC`, `FunctionCompute`, `HTTP`.
         """
         return pulumi.get(self, "service_type")
 
@@ -614,7 +646,7 @@ class _ApiState:
     @pulumi.getter(name="systemParameters")
     def system_parameters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ApiSystemParameterArgs']]]]:
         """
-        system_parameters defines the system parameters of the api. See `system_parameters` below.
+        `system_parameters` defines the system parameters of the api. See `system_parameters` below.
         """
         return pulumi.get(self, "system_parameters")
 
@@ -635,6 +667,7 @@ class Api(pulumi.CustomResource):
                  backend_id: pulumi.Input[Optional[_builtins.str]] = None,
                  constant_parameters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ApiConstantParameterArgs', 'ApiConstantParameterArgsDict', 'outputs.ApiConstantParameter']]]]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
+                 disable_internet: pulumi.Input[Optional[_builtins.bool]] = None,
                  fc_service_config: pulumi.Input[Optional[Union['ApiFcServiceConfigArgs', 'ApiFcServiceConfigArgsDict', 'outputs.ApiFcServiceConfig']]] = None,
                  force_nonce_check: pulumi.Input[Optional[_builtins.bool]] = None,
                  group_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -754,23 +787,24 @@ class Api(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] app_code_auth_type: The App Code authentication type, only valid when `auth_type` is `APP`. Valid values: `DISABLE`, `HEADER` and `HEADER_QUERY`. If not set, the default value `DEFAULT` is used.
-        :param pulumi.Input[_builtins.str] auth_type: The authorization Type including APP and ANONYMOUS. Defaults to null.
+        :param pulumi.Input[_builtins.str] auth_type: The authorization Type including APP and ANONYMOUS. Defaults to `null`.
         :param pulumi.Input[_builtins.bool] backend_enabled: Specifies whether to enable the backend service. When set to `true`, the `backend_id` will be sent to the API.
         :param pulumi.Input[_builtins.str] backend_id: The ID of the API Gateway Backend. When specified, the API references an existing backend created by `apigateway.Backend`.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ApiConstantParameterArgs', 'ApiConstantParameterArgsDict', 'outputs.ApiConstantParameter']]]] constant_parameters: constant_parameters defines the constant parameters of the api. See `constant_parameters` below.
-        :param pulumi.Input[_builtins.str] description: The description of the api. Defaults to null.
-        :param pulumi.Input[Union['ApiFcServiceConfigArgs', 'ApiFcServiceConfigArgsDict', 'outputs.ApiFcServiceConfig']] fc_service_config: fc_service_config defines the config when service_type selected 'FunctionCompute'. See `fc_service_config` below.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ApiConstantParameterArgs', 'ApiConstantParameterArgsDict', 'outputs.ApiConstantParameter']]]] constant_parameters: `constant_parameters` defines the constant parameters of the api. See `constant_parameters` below.
+        :param pulumi.Input[_builtins.str] description: The description of the api. Defaults to `null`.
+        :param pulumi.Input[_builtins.bool] disable_internet: Specifies whether to disable internet access to the API. If set to `true`, the API can only be called through the internal network. If set to `false`, the API can be called from both the internet and the internal network.
+        :param pulumi.Input[Union['ApiFcServiceConfigArgs', 'ApiFcServiceConfigArgsDict', 'outputs.ApiFcServiceConfig']] fc_service_config: `fc_service_config` defines the config when `service_type` selected `FunctionCompute`. See `fc_service_config` below.
         :param pulumi.Input[_builtins.bool] force_nonce_check: Whether to prevent API replay attack. Default value: `false`.
-        :param pulumi.Input[_builtins.str] group_id: The api gateway that the api belongs to. Defaults to null.
-        :param pulumi.Input[Union['ApiHttpServiceConfigArgs', 'ApiHttpServiceConfigArgsDict', 'outputs.ApiHttpServiceConfig']] http_service_config: http_service_config defines the config when service_type selected 'HTTP'. See `http_service_config` below.
-        :param pulumi.Input[Union['ApiHttpVpcServiceConfigArgs', 'ApiHttpVpcServiceConfigArgsDict', 'outputs.ApiHttpVpcServiceConfig']] http_vpc_service_config: http_vpc_service_config defines the config when service_type selected 'HTTP-VPC'. See `http_vpc_service_config` below.
-        :param pulumi.Input[Union['ApiMockServiceConfigArgs', 'ApiMockServiceConfigArgsDict', 'outputs.ApiMockServiceConfig']] mock_service_config: http_service_config defines the config when service_type selected 'MOCK'. See `mock_service_config` below.
-        :param pulumi.Input[_builtins.str] name: The name of the api gateway api. Defaults to null.
-        :param pulumi.Input[Union['ApiRequestConfigArgs', 'ApiRequestConfigArgsDict', 'outputs.ApiRequestConfig']] request_config: Request_config defines how users can send requests to your API. See `request_config` below.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ApiRequestParameterArgs', 'ApiRequestParameterArgsDict', 'outputs.ApiRequestParameter']]]] request_parameters: request_parameters defines the request parameters of the api. See `request_parameters` below.
-        :param pulumi.Input[_builtins.str] service_type: The type of backend service. Type including HTTP, VPC, FunctionCompute and MOCK. Defaults to null.
+        :param pulumi.Input[_builtins.str] group_id: The api gateway that the api belongs to. Defaults to `null`.
+        :param pulumi.Input[Union['ApiHttpServiceConfigArgs', 'ApiHttpServiceConfigArgsDict', 'outputs.ApiHttpServiceConfig']] http_service_config: `http_service_config` defines the config when `service_type` selected `HTTP`. See `http_service_config` below.
+        :param pulumi.Input[Union['ApiHttpVpcServiceConfigArgs', 'ApiHttpVpcServiceConfigArgsDict', 'outputs.ApiHttpVpcServiceConfig']] http_vpc_service_config: `http_vpc_service_config` defines the config when `service_type` selected `HTTP-VPC`. See `http_vpc_service_config` below.
+        :param pulumi.Input[Union['ApiMockServiceConfigArgs', 'ApiMockServiceConfigArgsDict', 'outputs.ApiMockServiceConfig']] mock_service_config: `http_service_config` defines the config when `service_type` selected `MOCK`. See `mock_service_config` below.
+        :param pulumi.Input[_builtins.str] name: The name of the api gateway api. Defaults to `null`.
+        :param pulumi.Input[Union['ApiRequestConfigArgs', 'ApiRequestConfigArgsDict', 'outputs.ApiRequestConfig']] request_config: The `request_config` block defines how users can send requests to your API. See `request_config` below.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ApiRequestParameterArgs', 'ApiRequestParameterArgsDict', 'outputs.ApiRequestParameter']]]] request_parameters: `request_parameters` defines the request parameters of the api. See `request_parameters` below.
+        :param pulumi.Input[_builtins.str] service_type: The type of backend service. Valid values: `MOCK`, `HTTP-VPC`, `FunctionCompute`, `HTTP`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] stage_names: Stages that the api need to be deployed. Valid values: `RELEASE`, `PRE`, `TEST`, or any custom stage name created via `apigateway.StageModel`.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ApiSystemParameterArgs', 'ApiSystemParameterArgsDict', 'outputs.ApiSystemParameter']]]] system_parameters: system_parameters defines the system parameters of the api. See `system_parameters` below.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ApiSystemParameterArgs', 'ApiSystemParameterArgsDict', 'outputs.ApiSystemParameter']]]] system_parameters: `system_parameters` defines the system parameters of the api. See `system_parameters` below.
         """
         ...
     @overload
@@ -902,6 +936,7 @@ class Api(pulumi.CustomResource):
                  backend_id: pulumi.Input[Optional[_builtins.str]] = None,
                  constant_parameters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ApiConstantParameterArgs', 'ApiConstantParameterArgsDict', 'outputs.ApiConstantParameter']]]]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
+                 disable_internet: pulumi.Input[Optional[_builtins.bool]] = None,
                  fc_service_config: pulumi.Input[Optional[Union['ApiFcServiceConfigArgs', 'ApiFcServiceConfigArgsDict', 'outputs.ApiFcServiceConfig']]] = None,
                  force_nonce_check: pulumi.Input[Optional[_builtins.bool]] = None,
                  group_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -933,6 +968,7 @@ class Api(pulumi.CustomResource):
             if description is None and not opts.urn:
                 raise TypeError("Missing required property 'description'")
             __props__.__dict__["description"] = description
+            __props__.__dict__["disable_internet"] = disable_internet
             __props__.__dict__["fc_service_config"] = fc_service_config
             __props__.__dict__["force_nonce_check"] = force_nonce_check
             if group_id is None and not opts.urn:
@@ -969,6 +1005,7 @@ class Api(pulumi.CustomResource):
             backend_id: pulumi.Input[Optional[_builtins.str]] = None,
             constant_parameters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ApiConstantParameterArgs', 'ApiConstantParameterArgsDict', 'outputs.ApiConstantParameter']]]]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
+            disable_internet: pulumi.Input[Optional[_builtins.bool]] = None,
             fc_service_config: pulumi.Input[Optional[Union['ApiFcServiceConfigArgs', 'ApiFcServiceConfigArgsDict', 'outputs.ApiFcServiceConfig']]] = None,
             force_nonce_check: pulumi.Input[Optional[_builtins.bool]] = None,
             group_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -988,25 +1025,26 @@ class Api(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] api_id: The ID of the api of api gateway.
+        :param pulumi.Input[_builtins.str] api_id: (String) The ID of the api of api gateway.
         :param pulumi.Input[_builtins.str] app_code_auth_type: The App Code authentication type, only valid when `auth_type` is `APP`. Valid values: `DISABLE`, `HEADER` and `HEADER_QUERY`. If not set, the default value `DEFAULT` is used.
-        :param pulumi.Input[_builtins.str] auth_type: The authorization Type including APP and ANONYMOUS. Defaults to null.
+        :param pulumi.Input[_builtins.str] auth_type: The authorization Type including APP and ANONYMOUS. Defaults to `null`.
         :param pulumi.Input[_builtins.bool] backend_enabled: Specifies whether to enable the backend service. When set to `true`, the `backend_id` will be sent to the API.
         :param pulumi.Input[_builtins.str] backend_id: The ID of the API Gateway Backend. When specified, the API references an existing backend created by `apigateway.Backend`.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ApiConstantParameterArgs', 'ApiConstantParameterArgsDict', 'outputs.ApiConstantParameter']]]] constant_parameters: constant_parameters defines the constant parameters of the api. See `constant_parameters` below.
-        :param pulumi.Input[_builtins.str] description: The description of the api. Defaults to null.
-        :param pulumi.Input[Union['ApiFcServiceConfigArgs', 'ApiFcServiceConfigArgsDict', 'outputs.ApiFcServiceConfig']] fc_service_config: fc_service_config defines the config when service_type selected 'FunctionCompute'. See `fc_service_config` below.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ApiConstantParameterArgs', 'ApiConstantParameterArgsDict', 'outputs.ApiConstantParameter']]]] constant_parameters: `constant_parameters` defines the constant parameters of the api. See `constant_parameters` below.
+        :param pulumi.Input[_builtins.str] description: The description of the api. Defaults to `null`.
+        :param pulumi.Input[_builtins.bool] disable_internet: Specifies whether to disable internet access to the API. If set to `true`, the API can only be called through the internal network. If set to `false`, the API can be called from both the internet and the internal network.
+        :param pulumi.Input[Union['ApiFcServiceConfigArgs', 'ApiFcServiceConfigArgsDict', 'outputs.ApiFcServiceConfig']] fc_service_config: `fc_service_config` defines the config when `service_type` selected `FunctionCompute`. See `fc_service_config` below.
         :param pulumi.Input[_builtins.bool] force_nonce_check: Whether to prevent API replay attack. Default value: `false`.
-        :param pulumi.Input[_builtins.str] group_id: The api gateway that the api belongs to. Defaults to null.
-        :param pulumi.Input[Union['ApiHttpServiceConfigArgs', 'ApiHttpServiceConfigArgsDict', 'outputs.ApiHttpServiceConfig']] http_service_config: http_service_config defines the config when service_type selected 'HTTP'. See `http_service_config` below.
-        :param pulumi.Input[Union['ApiHttpVpcServiceConfigArgs', 'ApiHttpVpcServiceConfigArgsDict', 'outputs.ApiHttpVpcServiceConfig']] http_vpc_service_config: http_vpc_service_config defines the config when service_type selected 'HTTP-VPC'. See `http_vpc_service_config` below.
-        :param pulumi.Input[Union['ApiMockServiceConfigArgs', 'ApiMockServiceConfigArgsDict', 'outputs.ApiMockServiceConfig']] mock_service_config: http_service_config defines the config when service_type selected 'MOCK'. See `mock_service_config` below.
-        :param pulumi.Input[_builtins.str] name: The name of the api gateway api. Defaults to null.
-        :param pulumi.Input[Union['ApiRequestConfigArgs', 'ApiRequestConfigArgsDict', 'outputs.ApiRequestConfig']] request_config: Request_config defines how users can send requests to your API. See `request_config` below.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ApiRequestParameterArgs', 'ApiRequestParameterArgsDict', 'outputs.ApiRequestParameter']]]] request_parameters: request_parameters defines the request parameters of the api. See `request_parameters` below.
-        :param pulumi.Input[_builtins.str] service_type: The type of backend service. Type including HTTP, VPC, FunctionCompute and MOCK. Defaults to null.
+        :param pulumi.Input[_builtins.str] group_id: The api gateway that the api belongs to. Defaults to `null`.
+        :param pulumi.Input[Union['ApiHttpServiceConfigArgs', 'ApiHttpServiceConfigArgsDict', 'outputs.ApiHttpServiceConfig']] http_service_config: `http_service_config` defines the config when `service_type` selected `HTTP`. See `http_service_config` below.
+        :param pulumi.Input[Union['ApiHttpVpcServiceConfigArgs', 'ApiHttpVpcServiceConfigArgsDict', 'outputs.ApiHttpVpcServiceConfig']] http_vpc_service_config: `http_vpc_service_config` defines the config when `service_type` selected `HTTP-VPC`. See `http_vpc_service_config` below.
+        :param pulumi.Input[Union['ApiMockServiceConfigArgs', 'ApiMockServiceConfigArgsDict', 'outputs.ApiMockServiceConfig']] mock_service_config: `http_service_config` defines the config when `service_type` selected `MOCK`. See `mock_service_config` below.
+        :param pulumi.Input[_builtins.str] name: The name of the api gateway api. Defaults to `null`.
+        :param pulumi.Input[Union['ApiRequestConfigArgs', 'ApiRequestConfigArgsDict', 'outputs.ApiRequestConfig']] request_config: The `request_config` block defines how users can send requests to your API. See `request_config` below.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ApiRequestParameterArgs', 'ApiRequestParameterArgsDict', 'outputs.ApiRequestParameter']]]] request_parameters: `request_parameters` defines the request parameters of the api. See `request_parameters` below.
+        :param pulumi.Input[_builtins.str] service_type: The type of backend service. Valid values: `MOCK`, `HTTP-VPC`, `FunctionCompute`, `HTTP`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] stage_names: Stages that the api need to be deployed. Valid values: `RELEASE`, `PRE`, `TEST`, or any custom stage name created via `apigateway.StageModel`.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ApiSystemParameterArgs', 'ApiSystemParameterArgsDict', 'outputs.ApiSystemParameter']]]] system_parameters: system_parameters defines the system parameters of the api. See `system_parameters` below.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ApiSystemParameterArgs', 'ApiSystemParameterArgsDict', 'outputs.ApiSystemParameter']]]] system_parameters: `system_parameters` defines the system parameters of the api. See `system_parameters` below.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -1019,6 +1057,7 @@ class Api(pulumi.CustomResource):
         __props__.__dict__["backend_id"] = backend_id
         __props__.__dict__["constant_parameters"] = constant_parameters
         __props__.__dict__["description"] = description
+        __props__.__dict__["disable_internet"] = disable_internet
         __props__.__dict__["fc_service_config"] = fc_service_config
         __props__.__dict__["force_nonce_check"] = force_nonce_check
         __props__.__dict__["group_id"] = group_id
@@ -1043,6 +1082,7 @@ class Api(pulumi.CustomResource):
             backend_id: pulumi.Input[Optional[_builtins.str]] = None,
             constant_parameters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ApiConstantParameterArgs', 'ApiConstantParameterArgsDict', 'outputs.ApiConstantParameter']]]]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
+            disable_internet: pulumi.Input[Optional[_builtins.bool]] = None,
             fc_service_config: pulumi.Input[Optional[Union['ApiFcServiceConfigArgs', 'ApiFcServiceConfigArgsDict', 'outputs.ApiFcServiceConfig']]] = None,
             force_nonce_check: pulumi.Input[Optional[_builtins.bool]] = None,
             group_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1063,6 +1103,7 @@ class Api(pulumi.CustomResource):
         __props__["backendId"] = backend_id
         __props__["constantParameters"] = constant_parameters
         __props__["description"] = description
+        __props__["disableInternet"] = disable_internet
         __props__["fcServiceConfig"] = fc_service_config
         __props__["forceNonceCheck"] = force_nonce_check
         __props__["groupId"] = group_id
@@ -1081,7 +1122,7 @@ class Api(pulumi.CustomResource):
     @pulumi.getter(name="apiId")
     def api_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the api of api gateway.
+        (String) The ID of the api of api gateway.
         """
         return pulumi.get(self, "api_id")
 
@@ -1097,7 +1138,7 @@ class Api(pulumi.CustomResource):
     @pulumi.getter(name="authType")
     def auth_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The authorization Type including APP and ANONYMOUS. Defaults to null.
+        The authorization Type including APP and ANONYMOUS. Defaults to `null`.
         """
         return pulumi.get(self, "auth_type")
 
@@ -1121,7 +1162,7 @@ class Api(pulumi.CustomResource):
     @pulumi.getter(name="constantParameters")
     def constant_parameters(self) -> pulumi.Output[Optional[Sequence['outputs.ApiConstantParameter']]]:
         """
-        constant_parameters defines the constant parameters of the api. See `constant_parameters` below.
+        `constant_parameters` defines the constant parameters of the api. See `constant_parameters` below.
         """
         return pulumi.get(self, "constant_parameters")
 
@@ -1129,15 +1170,23 @@ class Api(pulumi.CustomResource):
     @pulumi.getter
     def description(self) -> pulumi.Output[_builtins.str]:
         """
-        The description of the api. Defaults to null.
+        The description of the api. Defaults to `null`.
         """
         return pulumi.get(self, "description")
+
+    @_builtins.property
+    @pulumi.getter(name="disableInternet")
+    def disable_internet(self) -> pulumi.Output[Optional[_builtins.bool]]:
+        """
+        Specifies whether to disable internet access to the API. If set to `true`, the API can only be called through the internal network. If set to `false`, the API can be called from both the internet and the internal network.
+        """
+        return pulumi.get(self, "disable_internet")
 
     @_builtins.property
     @pulumi.getter(name="fcServiceConfig")
     def fc_service_config(self) -> pulumi.Output[Optional['outputs.ApiFcServiceConfig']]:
         """
-        fc_service_config defines the config when service_type selected 'FunctionCompute'. See `fc_service_config` below.
+        `fc_service_config` defines the config when `service_type` selected `FunctionCompute`. See `fc_service_config` below.
         """
         return pulumi.get(self, "fc_service_config")
 
@@ -1153,7 +1202,7 @@ class Api(pulumi.CustomResource):
     @pulumi.getter(name="groupId")
     def group_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The api gateway that the api belongs to. Defaults to null.
+        The api gateway that the api belongs to. Defaults to `null`.
         """
         return pulumi.get(self, "group_id")
 
@@ -1161,7 +1210,7 @@ class Api(pulumi.CustomResource):
     @pulumi.getter(name="httpServiceConfig")
     def http_service_config(self) -> pulumi.Output[Optional['outputs.ApiHttpServiceConfig']]:
         """
-        http_service_config defines the config when service_type selected 'HTTP'. See `http_service_config` below.
+        `http_service_config` defines the config when `service_type` selected `HTTP`. See `http_service_config` below.
         """
         return pulumi.get(self, "http_service_config")
 
@@ -1169,7 +1218,7 @@ class Api(pulumi.CustomResource):
     @pulumi.getter(name="httpVpcServiceConfig")
     def http_vpc_service_config(self) -> pulumi.Output[Optional['outputs.ApiHttpVpcServiceConfig']]:
         """
-        http_vpc_service_config defines the config when service_type selected 'HTTP-VPC'. See `http_vpc_service_config` below.
+        `http_vpc_service_config` defines the config when `service_type` selected `HTTP-VPC`. See `http_vpc_service_config` below.
         """
         return pulumi.get(self, "http_vpc_service_config")
 
@@ -1177,7 +1226,7 @@ class Api(pulumi.CustomResource):
     @pulumi.getter(name="mockServiceConfig")
     def mock_service_config(self) -> pulumi.Output[Optional['outputs.ApiMockServiceConfig']]:
         """
-        http_service_config defines the config when service_type selected 'MOCK'. See `mock_service_config` below.
+        `http_service_config` defines the config when `service_type` selected `MOCK`. See `mock_service_config` below.
         """
         return pulumi.get(self, "mock_service_config")
 
@@ -1185,7 +1234,7 @@ class Api(pulumi.CustomResource):
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the api gateway api. Defaults to null.
+        The name of the api gateway api. Defaults to `null`.
         """
         return pulumi.get(self, "name")
 
@@ -1193,7 +1242,7 @@ class Api(pulumi.CustomResource):
     @pulumi.getter(name="requestConfig")
     def request_config(self) -> pulumi.Output['outputs.ApiRequestConfig']:
         """
-        Request_config defines how users can send requests to your API. See `request_config` below.
+        The `request_config` block defines how users can send requests to your API. See `request_config` below.
         """
         return pulumi.get(self, "request_config")
 
@@ -1201,7 +1250,7 @@ class Api(pulumi.CustomResource):
     @pulumi.getter(name="requestParameters")
     def request_parameters(self) -> pulumi.Output[Optional[Sequence['outputs.ApiRequestParameter']]]:
         """
-        request_parameters defines the request parameters of the api. See `request_parameters` below.
+        `request_parameters` defines the request parameters of the api. See `request_parameters` below.
         """
         return pulumi.get(self, "request_parameters")
 
@@ -1209,7 +1258,7 @@ class Api(pulumi.CustomResource):
     @pulumi.getter(name="serviceType")
     def service_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of backend service. Type including HTTP, VPC, FunctionCompute and MOCK. Defaults to null.
+        The type of backend service. Valid values: `MOCK`, `HTTP-VPC`, `FunctionCompute`, `HTTP`.
         """
         return pulumi.get(self, "service_type")
 
@@ -1225,7 +1274,7 @@ class Api(pulumi.CustomResource):
     @pulumi.getter(name="systemParameters")
     def system_parameters(self) -> pulumi.Output[Optional[Sequence['outputs.ApiSystemParameter']]]:
         """
-        system_parameters defines the system parameters of the api. See `system_parameters` below.
+        `system_parameters` defines the system parameters of the api. See `system_parameters` below.
         """
         return pulumi.get(self, "system_parameters")
 

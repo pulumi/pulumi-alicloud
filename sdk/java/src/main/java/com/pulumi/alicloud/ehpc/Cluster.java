@@ -337,7 +337,7 @@ public class Cluster extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.computeSpotStrategy);
     }
     /**
-     * The mode in which the cluster is deployed. Valid values: `Standard`, `Simple`, `Tiny`. Default value: Standard.
+     * The mode in which the cluster is deployed. Valid values: `Standard`, `Simple`, `Tiny`. Default value: `Standard`.
      * - `Standard`: An account node, a scheduling node, a logon node, and multiple compute nodes are separately deployed.
      * - `Simple`: A management node, a logon node, and multiple compute nodes are deployed. The management node consists of an account node and a scheduling node. The logon node and compute nodes are separately deployed.
      * - `Tiny`: A management node and multiple compute nodes are deployed. The management node consists of an account node, a scheduling node, and a logon node. The compute nodes are separately deployed.
@@ -347,7 +347,7 @@ public class Cluster extends com.pulumi.resources.CustomResource {
     private Output<String> deployMode;
 
     /**
-     * @return The mode in which the cluster is deployed. Valid values: `Standard`, `Simple`, `Tiny`. Default value: Standard.
+     * @return The mode in which the cluster is deployed. Valid values: `Standard`, `Simple`, `Tiny`. Default value: `Standard`.
      * - `Standard`: An account node, a scheduling node, a logon node, and multiple compute nodes are separately deployed.
      * - `Simple`: A management node, a logon node, and multiple compute nodes are deployed. The management node consists of an account node and a scheduling node. The logon node and compute nodes are separately deployed.
      * - `Tiny`: A management node and multiple compute nodes are deployed. The management node consists of an account node, a scheduling node, and a logon node. The compute nodes are separately deployed.
@@ -385,14 +385,14 @@ public class Cluster extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.domain);
     }
     /**
-     * The billing method of the nodes.
+     * The billing method of the nodes. Valid values: `PostPaid`, `PrePaid`.
      * 
      */
     @Export(name="ecsChargeType", refs={String.class}, tree="[0]")
     private Output<String> ecsChargeType;
 
     /**
-     * @return The billing method of the nodes.
+     * @return The billing method of the nodes. Valid values: `PostPaid`, `PrePaid`.
      * 
      */
     public Output<String> ecsChargeType() {
@@ -413,14 +413,18 @@ public class Cluster extends com.pulumi.resources.CustomResource {
         return this.ehpcVersion;
     }
     /**
-     * Specifies whether to enable the high availability feature. Default value: `false`.  **Note:** If high availability is enabled, a primary management node and a secondary management node are used.
+     * Specifies whether to enable the high availability feature. Default value: `false`.
+     * 
+     * &gt; **NOTE:** If high availability is enabled, a primary management node and a secondary management node are used.
      * 
      */
     @Export(name="haEnable", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> haEnable;
 
     /**
-     * @return Specifies whether to enable the high availability feature. Default value: `false`.  **Note:** If high availability is enabled, a primary management node and a secondary management node are used.
+     * @return Specifies whether to enable the high availability feature. Default value: `false`.
+     * 
+     * &gt; **NOTE:** If high availability is enabled, a primary management node and a secondary management node are used.
      * 
      */
     public Output<Boolean> haEnable() {
@@ -497,14 +501,14 @@ public class Cluster extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.jobQueue);
     }
     /**
-     * The name of the AccessKey pair.
+     * The name of the AccessKey pair. At least one of `keyPairName` and `password` must be specified.
      * 
      */
     @Export(name="keyPairName", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> keyPairName;
 
     /**
-     * @return The name of the AccessKey pair.
+     * @return The name of the AccessKey pair. At least one of `keyPairName` and `password` must be specified.
      * 
      */
     public Output<Optional<String>> keyPairName() {
@@ -539,14 +543,14 @@ public class Cluster extends com.pulumi.resources.CustomResource {
         return this.loginInstanceType;
     }
     /**
-     * The number of the management nodes. Valid values: 1 and 2.
+     * The number of the management nodes. Valid values: `1` and `2`.
      * 
      */
     @Export(name="managerCount", refs={Integer.class}, tree="[0]")
     private Output<Integer> managerCount;
 
     /**
-     * @return The number of the management nodes. Valid values: 1 and 2.
+     * @return The number of the management nodes. Valid values: `1` and `2`.
      * 
      */
     public Output<Integer> managerCount() {
@@ -615,14 +619,14 @@ public class Cluster extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.period);
     }
     /**
-     * The unit of the subscription duration. Valid values: `Year`, `Month`, `Hour`. Default value: `Month`.
+     * The unit of the subscription duration. Valid values: `Hour`, `Month`, `Week`, `Year`. Default value: `Month`.
      * 
      */
     @Export(name="periodUnit", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> periodUnit;
 
     /**
-     * @return The unit of the subscription duration. Valid values: `Year`, `Month`, `Hour`. Default value: `Month`.
+     * @return The unit of the subscription duration. Valid values: `Hour`, `Month`, `Week`, `Year`. Default value: `Month`.
      * 
      */
     public Output<Optional<String>> periodUnit() {
@@ -807,14 +811,14 @@ public class Cluster extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.securityGroupName);
     }
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Output<String> status() {
@@ -917,14 +921,14 @@ public class Cluster extends com.pulumi.resources.CustomResource {
         return this.volumeMountpoint;
     }
     /**
-     * The type of the protocol that is used by the file system. Valid values: `NFS`, `SMB`. Default value: `NFS`.
+     * The type of the protocol that is used by the file system. Valid values: `nfs`, `smb`.
      * 
      */
     @Export(name="volumeProtocol", refs={String.class}, tree="[0]")
     private Output<String> volumeProtocol;
 
     /**
-     * @return The type of the protocol that is used by the file system. Valid values: `NFS`, `SMB`. Default value: `NFS`.
+     * @return The type of the protocol that is used by the file system. Valid values: `nfs`, `smb`.
      * 
      */
     public Output<String> volumeProtocol() {

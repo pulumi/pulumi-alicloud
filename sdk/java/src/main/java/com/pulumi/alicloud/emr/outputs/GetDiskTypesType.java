@@ -12,38 +12,38 @@ import java.util.Objects;
 @CustomType
 public final class GetDiskTypesType {
     /**
-     * @return The maximum value of the data disk to supported the specific instance type
+     * @return (Int) The maximum value of the data disk to supported the specific instance type
      * 
      */
     private Integer max;
     /**
-     * @return The mininum value of the data disk to supported the specific instance type
+     * @return (Int) The mininum value of the data disk to supported the specific instance type
      * 
      */
     private Integer min;
     /**
-     * @return The value of the data disk or system disk
+     * @return (String) The value of the data disk or system disk
      * 
      */
     private String value;
 
     private GetDiskTypesType() {}
     /**
-     * @return The maximum value of the data disk to supported the specific instance type
+     * @return (Int) The maximum value of the data disk to supported the specific instance type
      * 
      */
     public Integer max() {
         return this.max;
     }
     /**
-     * @return The mininum value of the data disk to supported the specific instance type
+     * @return (Int) The mininum value of the data disk to supported the specific instance type
      * 
      */
     public Integer min() {
         return this.min;
     }
     /**
-     * @return The value of the data disk or system disk
+     * @return (String) The value of the data disk or system disk
      * 
      */
     public String value() {

@@ -35,14 +35,14 @@ public final class KeyVersionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The id of the Alikms key version.
+     * (String) The id of the Alikms key version.
      * 
      */
     @Import(name="keyVersionId")
     private @Nullable Output<String> keyVersionId;
 
     /**
-     * @return The id of the Alikms key version.
+     * @return (String) The id of the Alikms key version.
      * 
      */
     public Optional<Output<String>> keyVersionId() {
@@ -100,7 +100,7 @@ public final class KeyVersionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param keyVersionId The id of the Alikms key version.
+         * @param keyVersionId (String) The id of the Alikms key version.
          * 
          * @return builder
          * 
@@ -111,7 +111,7 @@ public final class KeyVersionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param keyVersionId The id of the Alikms key version.
+         * @param keyVersionId (String) The id of the Alikms key version.
          * 
          * @return builder
          * 

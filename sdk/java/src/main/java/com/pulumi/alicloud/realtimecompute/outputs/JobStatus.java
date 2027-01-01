@@ -25,12 +25,12 @@ public final class JobStatus {
      */
     private @Nullable JobStatusFailure failure;
     /**
-     * @return Job Run Health Score
+     * @return (Int) Job Run Health Score
      * 
      */
     private @Nullable Integer healthScore;
     /**
-     * @return Risk level, which indicates the risk level of the operation status of the job.
+     * @return (String) Risk level, which indicates the risk level of the operation status of the job.
      * 
      */
     private @Nullable String riskLevel;
@@ -56,14 +56,14 @@ public final class JobStatus {
         return Optional.ofNullable(this.failure);
     }
     /**
-     * @return Job Run Health Score
+     * @return (Int) Job Run Health Score
      * 
      */
     public Optional<Integer> healthScore() {
         return Optional.ofNullable(this.healthScore);
     }
     /**
-     * @return Risk level, which indicates the risk level of the operation status of the job.
+     * @return (String) Risk level, which indicates the risk level of the operation status of the job.
      * 
      */
     public Optional<String> riskLevel() {

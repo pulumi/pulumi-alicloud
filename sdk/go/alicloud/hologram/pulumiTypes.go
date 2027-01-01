@@ -14,17 +14,17 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type InstanceEndpoint struct {
-	// Some old instances have both AnyTunnel and SingleTunnel enabled. When switching from AnyTunnel to SingleTunnel, the endpoints of both are retained. Therefore, one more field is required to store the Endpoint.
+	// (String) Some old instances have both AnyTunnel and SingleTunnel enabled. When switching from AnyTunnel to SingleTunnel, the endpoints of both are retained. Therefore, one more field is required to store the Endpoint.
 	AlternativeEndpoints *string `pulumi:"alternativeEndpoints"`
-	// Whether to turn on the network.
+	// (Bool) Whether to turn on the network.
 	Enabled *bool `pulumi:"enabled"`
-	// Domain name.
+	// (String) Domain name.
 	Endpoint *string `pulumi:"endpoint"`
 	// The network type.
 	Type *string `pulumi:"type"`
 	// VPC primary key.
 	VpcId *string `pulumi:"vpcId"`
-	// The vpc instance ID.
+	// (String) The vpc instance ID.
 	VpcInstanceId *string `pulumi:"vpcInstanceId"`
 	// The ID of the virtual switch.
 	VswitchId *string `pulumi:"vswitchId"`
@@ -42,17 +42,17 @@ type InstanceEndpointInput interface {
 }
 
 type InstanceEndpointArgs struct {
-	// Some old instances have both AnyTunnel and SingleTunnel enabled. When switching from AnyTunnel to SingleTunnel, the endpoints of both are retained. Therefore, one more field is required to store the Endpoint.
+	// (String) Some old instances have both AnyTunnel and SingleTunnel enabled. When switching from AnyTunnel to SingleTunnel, the endpoints of both are retained. Therefore, one more field is required to store the Endpoint.
 	AlternativeEndpoints pulumi.StringPtrInput `pulumi:"alternativeEndpoints"`
-	// Whether to turn on the network.
+	// (Bool) Whether to turn on the network.
 	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
-	// Domain name.
+	// (String) Domain name.
 	Endpoint pulumi.StringPtrInput `pulumi:"endpoint"`
 	// The network type.
 	Type pulumi.StringPtrInput `pulumi:"type"`
 	// VPC primary key.
 	VpcId pulumi.StringPtrInput `pulumi:"vpcId"`
-	// The vpc instance ID.
+	// (String) The vpc instance ID.
 	VpcInstanceId pulumi.StringPtrInput `pulumi:"vpcInstanceId"`
 	// The ID of the virtual switch.
 	VswitchId pulumi.StringPtrInput `pulumi:"vswitchId"`
@@ -109,17 +109,17 @@ func (o InstanceEndpointOutput) ToInstanceEndpointOutputWithContext(ctx context.
 	return o
 }
 
-// Some old instances have both AnyTunnel and SingleTunnel enabled. When switching from AnyTunnel to SingleTunnel, the endpoints of both are retained. Therefore, one more field is required to store the Endpoint.
+// (String) Some old instances have both AnyTunnel and SingleTunnel enabled. When switching from AnyTunnel to SingleTunnel, the endpoints of both are retained. Therefore, one more field is required to store the Endpoint.
 func (o InstanceEndpointOutput) AlternativeEndpoints() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InstanceEndpoint) *string { return v.AlternativeEndpoints }).(pulumi.StringPtrOutput)
 }
 
-// Whether to turn on the network.
+// (Bool) Whether to turn on the network.
 func (o InstanceEndpointOutput) Enabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v InstanceEndpoint) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
 }
 
-// Domain name.
+// (String) Domain name.
 func (o InstanceEndpointOutput) Endpoint() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InstanceEndpoint) *string { return v.Endpoint }).(pulumi.StringPtrOutput)
 }
@@ -134,7 +134,7 @@ func (o InstanceEndpointOutput) VpcId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InstanceEndpoint) *string { return v.VpcId }).(pulumi.StringPtrOutput)
 }
 
-// The vpc instance ID.
+// (String) The vpc instance ID.
 func (o InstanceEndpointOutput) VpcInstanceId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InstanceEndpoint) *string { return v.VpcInstanceId }).(pulumi.StringPtrOutput)
 }

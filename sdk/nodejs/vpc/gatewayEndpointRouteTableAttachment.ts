@@ -106,7 +106,7 @@ export class GatewayEndpointRouteTableAttachment extends pulumi.CustomResource {
      */
     declare public readonly routeTableId: pulumi.Output<string>;
     /**
-     * Status of the gateway endpoint.
+     * (String) Status of the gateway endpoint.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -156,7 +156,7 @@ export interface GatewayEndpointRouteTableAttachmentState {
      */
     routeTableId?: pulumi.Input<string | undefined>;
     /**
-     * Status of the gateway endpoint.
+     * (String) Status of the gateway endpoint.
      */
     status?: pulumi.Input<string | undefined>;
 }

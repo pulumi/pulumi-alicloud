@@ -93,7 +93,7 @@ export class SchedulerRule extends pulumi.CustomResource {
     }
 
     /**
-     * The cname is the traffic scheduler corresponding to rules.
+     * (String) The cname is the traffic scheduler corresponding to rules.
      */
     declare public /*out*/ readonly cname: pulumi.Output<string>;
     /**
@@ -167,7 +167,7 @@ export class SchedulerRule extends pulumi.CustomResource {
  */
 export interface SchedulerRuleState {
     /**
-     * The cname is the traffic scheduler corresponding to rules.
+     * (String) The cname is the traffic scheduler corresponding to rules.
      */
     cname?: pulumi.Input<string | undefined>;
     /**

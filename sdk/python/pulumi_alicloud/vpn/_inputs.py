@@ -56,12 +56,12 @@ __all__ = [
 class ConnectionBgpConfigArgsDict(TypedDict):
     enable: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    specifies whether to enable BGP. Valid values: true and false (default).
+    specifies whether to enable BGP. Valid values: `true` and `false` (default).
     """
     local_asn: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     the autonomous system number (ASN) on the Alibaba Cloud side.
-    Valid values: 1 to 4294967295. Default value: 45104. You can enter a value in two segments separated by a period (.).
+    Valid values: `1` to `4294967295`. Default value: `45104`. You can enter a value in two segments separated by a period (.).
     Each segment is 16 bits in length. Enter the number in each segment in decimal format.
     For example, if you enter 123.456, the ASN is 8061384. The ASN is calculated by using the following formula: 123 × 65536 + 456 = 8061384.
     """
@@ -71,7 +71,7 @@ class ConnectionBgpConfigArgsDict(TypedDict):
     """
     status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The negotiation status of Tunnel.
+    (String) The negotiation status of Tunnel.
     """
     tunnel_cidr: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -87,13 +87,13 @@ class ConnectionBgpConfigArgs:
                  status: pulumi.Input[Optional[_builtins.str]] = None,
                  tunnel_cidr: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.bool] enable: specifies whether to enable BGP. Valid values: true and false (default).
+        :param pulumi.Input[_builtins.bool] enable: specifies whether to enable BGP. Valid values: `true` and `false` (default).
         :param pulumi.Input[_builtins.str] local_asn: the autonomous system number (ASN) on the Alibaba Cloud side.
-               Valid values: 1 to 4294967295. Default value: 45104. You can enter a value in two segments separated by a period (.).
+               Valid values: `1` to `4294967295`. Default value: `45104`. You can enter a value in two segments separated by a period (.).
                Each segment is 16 bits in length. Enter the number in each segment in decimal format.
                For example, if you enter 123.456, the ASN is 8061384. The ASN is calculated by using the following formula: 123 × 65536 + 456 = 8061384.
         :param pulumi.Input[_builtins.str] local_bgp_ip: the BGP address on the Alibaba Cloud side. It must be an IP address that falls within the CIDR block of the IPsec tunnel.
-        :param pulumi.Input[_builtins.str] status: The negotiation status of Tunnel.
+        :param pulumi.Input[_builtins.str] status: (String) The negotiation status of Tunnel.
         :param pulumi.Input[_builtins.str] tunnel_cidr: The CIDR block of the IPsec tunnel. The CIDR block must belong to 169.254.0.0/16 and the subnet mask is 30 bits in length.
         """
         if enable is not None:
@@ -111,7 +111,7 @@ class ConnectionBgpConfigArgs:
     @pulumi.getter
     def enable(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        specifies whether to enable BGP. Valid values: true and false (default).
+        specifies whether to enable BGP. Valid values: `true` and `false` (default).
         """
         return pulumi.get(self, "enable")
 
@@ -124,7 +124,7 @@ class ConnectionBgpConfigArgs:
     def local_asn(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         the autonomous system number (ASN) on the Alibaba Cloud side.
-        Valid values: 1 to 4294967295. Default value: 45104. You can enter a value in two segments separated by a period (.).
+        Valid values: `1` to `4294967295`. Default value: `45104`. You can enter a value in two segments separated by a period (.).
         Each segment is 16 bits in length. Enter the number in each segment in decimal format.
         For example, if you enter 123.456, the ASN is 8061384. The ASN is calculated by using the following formula: 123 × 65536 + 456 = 8061384.
         """
@@ -150,7 +150,7 @@ class ConnectionBgpConfigArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The negotiation status of Tunnel.
+        (String) The negotiation status of Tunnel.
         """
         return pulumi.get(self, "status")
 
@@ -178,15 +178,15 @@ class ConnectionHealthCheckConfigArgsDict(TypedDict):
     """
     enable: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    specifies whether to enable health checks. Valid values: true and false. Default value: false.
+    specifies whether to enable health checks. Valid values: `true` and `false`. Default value: `false`.
     """
     interval: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    the time interval of health check retries. Unit: seconds. Default value: 3.
+    the time interval of health check retries. Unit: seconds. Default value: `3`.
     """
     retry: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    the maximum number of health check retries. Default value: 3.
+    the maximum number of health check retries. Default value: `3`.
     """
     sip: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -203,9 +203,9 @@ class ConnectionHealthCheckConfigArgs:
                  sip: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] dip: the destination IP address configured for health checks.
-        :param pulumi.Input[_builtins.bool] enable: specifies whether to enable health checks. Valid values: true and false. Default value: false.
-        :param pulumi.Input[_builtins.int] interval: the time interval of health check retries. Unit: seconds. Default value: 3.
-        :param pulumi.Input[_builtins.int] retry: the maximum number of health check retries. Default value: 3.
+        :param pulumi.Input[_builtins.bool] enable: specifies whether to enable health checks. Valid values: `true` and `false`. Default value: `false`.
+        :param pulumi.Input[_builtins.int] interval: the time interval of health check retries. Unit: seconds. Default value: `3`.
+        :param pulumi.Input[_builtins.int] retry: the maximum number of health check retries. Default value: `3`.
         :param pulumi.Input[_builtins.str] sip: the source IP address that is used for health checks.
         """
         if dip is not None:
@@ -235,7 +235,7 @@ class ConnectionHealthCheckConfigArgs:
     @pulumi.getter
     def enable(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        specifies whether to enable health checks. Valid values: true and false. Default value: false.
+        specifies whether to enable health checks. Valid values: `true` and `false`. Default value: `false`.
         """
         return pulumi.get(self, "enable")
 
@@ -247,7 +247,7 @@ class ConnectionHealthCheckConfigArgs:
     @pulumi.getter
     def interval(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        the time interval of health check retries. Unit: seconds. Default value: 3.
+        the time interval of health check retries. Unit: seconds. Default value: `3`.
         """
         return pulumi.get(self, "interval")
 
@@ -259,7 +259,7 @@ class ConnectionHealthCheckConfigArgs:
     @pulumi.getter
     def retry(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        the maximum number of health check retries. Default value: 3.
+        the maximum number of health check retries. Default value: `3`.
         """
         return pulumi.get(self, "retry")
 
@@ -283,15 +283,15 @@ class ConnectionHealthCheckConfigArgs:
 class ConnectionIkeConfigArgsDict(TypedDict):
     ike_auth_alg: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    the authentication algorithm that is used in Phase 1 negotiations. Valid values: md5, sha1, sha2
+    the authentication algorithm that is used in Phase 1 negotiations. Valid values: `md5`, `sha1`, `sha2`
     """
     ike_enc_alg: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    the encryption algorithm that is used in Phase 1 negotiations. Valid values: aes, aes192, aes256, des, and 3des. Default value: aes.
+    the encryption algorithm that is used in Phase 1 negotiations. Valid values: `aes`, `aes192`, `aes256`, `des`, and `3des`. Default value: `aes`.
     """
     ike_lifetime: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    the SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: 0 to 86400. Default value: 86400.
+    the SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: `0` to `86400`. Default value: `86400`.
     """
     ike_local_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -299,13 +299,13 @@ class ConnectionIkeConfigArgsDict(TypedDict):
     """
     ike_mode: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    the negotiation mode of IKE. Valid values: main and aggressive. Default value: main.
+    the negotiation mode of IKE. Valid values: `main` and `aggressive`. Default value: `main`.
     - main: This mode offers higher security during negotiations.
     - aggressive: This mode supports faster negotiations and a higher success rate.
     """
     ike_pfs: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    the Diffie-Hellman key exchange algorithm that is used in Phase 1 negotiations. Valid values: group1, group2, group5, and group14. Default value: group2.
+    the Diffie-Hellman key exchange algorithm that is used in Phase 1 negotiations. Valid values: `group1`, `group2`, `group5`, and `group14`. Default value: `group2`.
     """
     ike_remote_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -313,12 +313,12 @@ class ConnectionIkeConfigArgsDict(TypedDict):
     """
     ike_version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    the version of the Internet Key Exchange (IKE) protocol. Valid values: ikev1 and ikev2. Default value: ikev1.
+    the version of the Internet Key Exchange (IKE) protocol. Valid values: `ikev1` and `ikev2`. Default value: `ikev1`.
     Compared with IKEv1, IKEv2 simplifies the security association (SA) negotiation process and provides better support for scenarios with multiple CIDR blocks.
     """
     psk: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    the pre-shared key that is used for identity authentication between the VPN gateway and the on-premises data center. The key must be 1 to 100 characters in length and can contain digits, letters, and the following special characters: ~!\\`@#$%^&*()_-+={}[]|;:',.<>/? If you do not specify a pre-shared key, the system randomly generates a 16-bit string as the pre-shared key. You can call the DescribeVpnConnection operation to query the pre-shared key that is automatically generated by the system.
+    the pre-shared key that is used for identity authentication between the VPN gateway and the on-premises data center. The key must be 1 to 100 characters in length and can contain digits, letters, and the following special characters: `~ ! @ # $ % ^ & * ( ) _ - + = { } [ ] | ; : ' , . < > / ?` If you do not specify a pre-shared key, the system randomly generates a 16-bit string as the pre-shared key. You can call the DescribeVpnConnection operation to query the pre-shared key that is automatically generated by the system.
     """
 
 @pulumi.input_type
@@ -334,18 +334,18 @@ class ConnectionIkeConfigArgs:
                  ike_version: pulumi.Input[Optional[_builtins.str]] = None,
                  psk: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] ike_auth_alg: the authentication algorithm that is used in Phase 1 negotiations. Valid values: md5, sha1, sha2
-        :param pulumi.Input[_builtins.str] ike_enc_alg: the encryption algorithm that is used in Phase 1 negotiations. Valid values: aes, aes192, aes256, des, and 3des. Default value: aes.
-        :param pulumi.Input[_builtins.int] ike_lifetime: the SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: 0 to 86400. Default value: 86400.
+        :param pulumi.Input[_builtins.str] ike_auth_alg: the authentication algorithm that is used in Phase 1 negotiations. Valid values: `md5`, `sha1`, `sha2`
+        :param pulumi.Input[_builtins.str] ike_enc_alg: the encryption algorithm that is used in Phase 1 negotiations. Valid values: `aes`, `aes192`, `aes256`, `des`, and `3des`. Default value: `aes`.
+        :param pulumi.Input[_builtins.int] ike_lifetime: the SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: `0` to `86400`. Default value: `86400`.
         :param pulumi.Input[_builtins.str] ike_local_id: the identifier of the VPN gateway. It can contain at most 100 characters. The default value is the IP address of the VPN gateway.
-        :param pulumi.Input[_builtins.str] ike_mode: the negotiation mode of IKE. Valid values: main and aggressive. Default value: main.
+        :param pulumi.Input[_builtins.str] ike_mode: the negotiation mode of IKE. Valid values: `main` and `aggressive`. Default value: `main`.
                - main: This mode offers higher security during negotiations.
                - aggressive: This mode supports faster negotiations and a higher success rate.
-        :param pulumi.Input[_builtins.str] ike_pfs: the Diffie-Hellman key exchange algorithm that is used in Phase 1 negotiations. Valid values: group1, group2, group5, and group14. Default value: group2.
+        :param pulumi.Input[_builtins.str] ike_pfs: the Diffie-Hellman key exchange algorithm that is used in Phase 1 negotiations. Valid values: `group1`, `group2`, `group5`, and `group14`. Default value: `group2`.
         :param pulumi.Input[_builtins.str] ike_remote_id: the identifier of the customer gateway. It can contain at most 100 characters. The default value is the IP address of the customer gateway.
-        :param pulumi.Input[_builtins.str] ike_version: the version of the Internet Key Exchange (IKE) protocol. Valid values: ikev1 and ikev2. Default value: ikev1.
+        :param pulumi.Input[_builtins.str] ike_version: the version of the Internet Key Exchange (IKE) protocol. Valid values: `ikev1` and `ikev2`. Default value: `ikev1`.
                Compared with IKEv1, IKEv2 simplifies the security association (SA) negotiation process and provides better support for scenarios with multiple CIDR blocks.
-        :param pulumi.Input[_builtins.str] psk: the pre-shared key that is used for identity authentication between the VPN gateway and the on-premises data center. The key must be 1 to 100 characters in length and can contain digits, letters, and the following special characters: ~!\\`@#$%^&*()_-+={}[]|;:',.<>/? If you do not specify a pre-shared key, the system randomly generates a 16-bit string as the pre-shared key. You can call the DescribeVpnConnection operation to query the pre-shared key that is automatically generated by the system.
+        :param pulumi.Input[_builtins.str] psk: the pre-shared key that is used for identity authentication between the VPN gateway and the on-premises data center. The key must be 1 to 100 characters in length and can contain digits, letters, and the following special characters: `~ ! @ # $ % ^ & * ( ) _ - + = { } [ ] | ; : ' , . < > / ?` If you do not specify a pre-shared key, the system randomly generates a 16-bit string as the pre-shared key. You can call the DescribeVpnConnection operation to query the pre-shared key that is automatically generated by the system.
         """
         if ike_auth_alg is not None:
             pulumi.set(__self__, "ike_auth_alg", ike_auth_alg)
@@ -370,7 +370,7 @@ class ConnectionIkeConfigArgs:
     @pulumi.getter(name="ikeAuthAlg")
     def ike_auth_alg(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        the authentication algorithm that is used in Phase 1 negotiations. Valid values: md5, sha1, sha2
+        the authentication algorithm that is used in Phase 1 negotiations. Valid values: `md5`, `sha1`, `sha2`
         """
         return pulumi.get(self, "ike_auth_alg")
 
@@ -382,7 +382,7 @@ class ConnectionIkeConfigArgs:
     @pulumi.getter(name="ikeEncAlg")
     def ike_enc_alg(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        the encryption algorithm that is used in Phase 1 negotiations. Valid values: aes, aes192, aes256, des, and 3des. Default value: aes.
+        the encryption algorithm that is used in Phase 1 negotiations. Valid values: `aes`, `aes192`, `aes256`, `des`, and `3des`. Default value: `aes`.
         """
         return pulumi.get(self, "ike_enc_alg")
 
@@ -394,7 +394,7 @@ class ConnectionIkeConfigArgs:
     @pulumi.getter(name="ikeLifetime")
     def ike_lifetime(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        the SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: 0 to 86400. Default value: 86400.
+        the SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: `0` to `86400`. Default value: `86400`.
         """
         return pulumi.get(self, "ike_lifetime")
 
@@ -418,7 +418,7 @@ class ConnectionIkeConfigArgs:
     @pulumi.getter(name="ikeMode")
     def ike_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        the negotiation mode of IKE. Valid values: main and aggressive. Default value: main.
+        the negotiation mode of IKE. Valid values: `main` and `aggressive`. Default value: `main`.
         - main: This mode offers higher security during negotiations.
         - aggressive: This mode supports faster negotiations and a higher success rate.
         """
@@ -432,7 +432,7 @@ class ConnectionIkeConfigArgs:
     @pulumi.getter(name="ikePfs")
     def ike_pfs(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        the Diffie-Hellman key exchange algorithm that is used in Phase 1 negotiations. Valid values: group1, group2, group5, and group14. Default value: group2.
+        the Diffie-Hellman key exchange algorithm that is used in Phase 1 negotiations. Valid values: `group1`, `group2`, `group5`, and `group14`. Default value: `group2`.
         """
         return pulumi.get(self, "ike_pfs")
 
@@ -456,7 +456,7 @@ class ConnectionIkeConfigArgs:
     @pulumi.getter(name="ikeVersion")
     def ike_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        the version of the Internet Key Exchange (IKE) protocol. Valid values: ikev1 and ikev2. Default value: ikev1.
+        the version of the Internet Key Exchange (IKE) protocol. Valid values: `ikev1` and `ikev2`. Default value: `ikev1`.
         Compared with IKEv1, IKEv2 simplifies the security association (SA) negotiation process and provides better support for scenarios with multiple CIDR blocks.
         """
         return pulumi.get(self, "ike_version")
@@ -469,7 +469,7 @@ class ConnectionIkeConfigArgs:
     @pulumi.getter
     def psk(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        the pre-shared key that is used for identity authentication between the VPN gateway and the on-premises data center. The key must be 1 to 100 characters in length and can contain digits, letters, and the following special characters: ~!\\`@#$%^&*()_-+={}[]|;:',.<>/? If you do not specify a pre-shared key, the system randomly generates a 16-bit string as the pre-shared key. You can call the DescribeVpnConnection operation to query the pre-shared key that is automatically generated by the system.
+        the pre-shared key that is used for identity authentication between the VPN gateway and the on-premises data center. The key must be 1 to 100 characters in length and can contain digits, letters, and the following special characters: `~ ! @ # $ % ^ & * ( ) _ - + = { } [ ] | ; : ' , . < > / ?` If you do not specify a pre-shared key, the system randomly generates a 16-bit string as the pre-shared key. You can call the DescribeVpnConnection operation to query the pre-shared key that is automatically generated by the system.
         """
         return pulumi.get(self, "psk")
 
@@ -481,19 +481,19 @@ class ConnectionIkeConfigArgs:
 class ConnectionIpsecConfigArgsDict(TypedDict):
     ipsec_auth_alg: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    the authentication algorithm that is used in Phase 2 negotiations. Valid values: md5, sha1, sha256, sha384, and sha512. Default value: md5.
+    the authentication algorithm that is used in Phase 2 negotiations. Valid values: `md5`, `sha1`, `sha256`, `sha384`, and `sha512`. Default value: `md5`.
     """
     ipsec_enc_alg: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    the encryption algorithm that is used in Phase 2 negotiations. Valid values: aes, aes192, aes256, des, and 3des. Default value: aes.
+    the encryption algorithm that is used in Phase 2 negotiations. Valid values: `aes`, `aes192`, `aes256`, `des`, and `3des`. Default value: `aes`.
     """
     ipsec_lifetime: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    the SA lifetime that is determined by Phase 2 negotiations. Unit: seconds. Valid values: 0 to 86400. Default value: 86400.
+    the SA lifetime that is determined by Phase 2 negotiations. Unit: seconds. Valid values: `0` to `86400`. Default value: `86400`.
     """
     ipsec_pfs: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    the DH key exchange algorithm that is used in Phase 2 negotiations. Valid values: disabled, group1, group2, group5, and group14. Default value: group2.
+    the DH key exchange algorithm that is used in Phase 2 negotiations. Valid values: `disabled`, `group1`, `group2`, `group5`, and `group14`. Default value: `group2`.
     """
 
 @pulumi.input_type
@@ -504,10 +504,10 @@ class ConnectionIpsecConfigArgs:
                  ipsec_lifetime: pulumi.Input[Optional[_builtins.int]] = None,
                  ipsec_pfs: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] ipsec_auth_alg: the authentication algorithm that is used in Phase 2 negotiations. Valid values: md5, sha1, sha256, sha384, and sha512. Default value: md5.
-        :param pulumi.Input[_builtins.str] ipsec_enc_alg: the encryption algorithm that is used in Phase 2 negotiations. Valid values: aes, aes192, aes256, des, and 3des. Default value: aes.
-        :param pulumi.Input[_builtins.int] ipsec_lifetime: the SA lifetime that is determined by Phase 2 negotiations. Unit: seconds. Valid values: 0 to 86400. Default value: 86400.
-        :param pulumi.Input[_builtins.str] ipsec_pfs: the DH key exchange algorithm that is used in Phase 2 negotiations. Valid values: disabled, group1, group2, group5, and group14. Default value: group2.
+        :param pulumi.Input[_builtins.str] ipsec_auth_alg: the authentication algorithm that is used in Phase 2 negotiations. Valid values: `md5`, `sha1`, `sha256`, `sha384`, and `sha512`. Default value: `md5`.
+        :param pulumi.Input[_builtins.str] ipsec_enc_alg: the encryption algorithm that is used in Phase 2 negotiations. Valid values: `aes`, `aes192`, `aes256`, `des`, and `3des`. Default value: `aes`.
+        :param pulumi.Input[_builtins.int] ipsec_lifetime: the SA lifetime that is determined by Phase 2 negotiations. Unit: seconds. Valid values: `0` to `86400`. Default value: `86400`.
+        :param pulumi.Input[_builtins.str] ipsec_pfs: the DH key exchange algorithm that is used in Phase 2 negotiations. Valid values: `disabled`, `group1`, `group2`, `group5`, and `group14`. Default value: `group2`.
         """
         if ipsec_auth_alg is not None:
             pulumi.set(__self__, "ipsec_auth_alg", ipsec_auth_alg)
@@ -522,7 +522,7 @@ class ConnectionIpsecConfigArgs:
     @pulumi.getter(name="ipsecAuthAlg")
     def ipsec_auth_alg(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        the authentication algorithm that is used in Phase 2 negotiations. Valid values: md5, sha1, sha256, sha384, and sha512. Default value: md5.
+        the authentication algorithm that is used in Phase 2 negotiations. Valid values: `md5`, `sha1`, `sha256`, `sha384`, and `sha512`. Default value: `md5`.
         """
         return pulumi.get(self, "ipsec_auth_alg")
 
@@ -534,7 +534,7 @@ class ConnectionIpsecConfigArgs:
     @pulumi.getter(name="ipsecEncAlg")
     def ipsec_enc_alg(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        the encryption algorithm that is used in Phase 2 negotiations. Valid values: aes, aes192, aes256, des, and 3des. Default value: aes.
+        the encryption algorithm that is used in Phase 2 negotiations. Valid values: `aes`, `aes192`, `aes256`, `des`, and `3des`. Default value: `aes`.
         """
         return pulumi.get(self, "ipsec_enc_alg")
 
@@ -546,7 +546,7 @@ class ConnectionIpsecConfigArgs:
     @pulumi.getter(name="ipsecLifetime")
     def ipsec_lifetime(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        the SA lifetime that is determined by Phase 2 negotiations. Unit: seconds. Valid values: 0 to 86400. Default value: 86400.
+        the SA lifetime that is determined by Phase 2 negotiations. Unit: seconds. Valid values: `0` to `86400`. Default value: `86400`.
         """
         return pulumi.get(self, "ipsec_lifetime")
 
@@ -558,7 +558,7 @@ class ConnectionIpsecConfigArgs:
     @pulumi.getter(name="ipsecPfs")
     def ipsec_pfs(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        the DH key exchange algorithm that is used in Phase 2 negotiations. Valid values: disabled, group1, group2, group5, and group14. Default value: group2.
+        the DH key exchange algorithm that is used in Phase 2 negotiations. Valid values: `disabled`, `group1`, `group2`, `group5`, and `group14`. Default value: `group2`.
         """
         return pulumi.get(self, "ipsec_pfs")
 
@@ -582,7 +582,7 @@ class ConnectionTunnelOptionsSpecificationArgsDict(TypedDict):
     """
     internet_ip: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The local internet IP in Tunnel.
+    (String) The local internet IP in Tunnel.
     """
     role: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -590,11 +590,11 @@ class ConnectionTunnelOptionsSpecificationArgsDict(TypedDict):
     """
     state: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The state of Tunnel.
+    (String) The state of Tunnel.
     """
     status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The negotiation status of Tunnel.
+    (String) The negotiation status of Tunnel.
     """
     tunnel_bgp_config: NotRequired[pulumi.Input[Optional['ConnectionTunnelOptionsSpecificationTunnelBgpConfigArgsDict']]]
     """
@@ -602,7 +602,7 @@ class ConnectionTunnelOptionsSpecificationArgsDict(TypedDict):
     """
     tunnel_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The tunnel ID of IPsec-VPN connection.
+    (String) The tunnel ID of IPsec-VPN connection.
     """
     tunnel_ike_config: NotRequired[pulumi.Input[Optional['ConnectionTunnelOptionsSpecificationTunnelIkeConfigArgsDict']]]
     """
@@ -614,7 +614,7 @@ class ConnectionTunnelOptionsSpecificationArgsDict(TypedDict):
     """
     zone_no: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The zoneNo of tunnel.
+    (String) The zoneNo of tunnel.
     """
 
 @pulumi.input_type
@@ -636,15 +636,15 @@ class ConnectionTunnelOptionsSpecificationArgs:
         :param pulumi.Input[_builtins.str] customer_gateway_id: The ID of the customer gateway in Tunnel.
         :param pulumi.Input[_builtins.bool] enable_dpd: Wether enable Dpd detection.
         :param pulumi.Input[_builtins.bool] enable_nat_traversal: enable nat traversal.
-        :param pulumi.Input[_builtins.str] internet_ip: The local internet IP in Tunnel.
+        :param pulumi.Input[_builtins.str] internet_ip: (String) The local internet IP in Tunnel.
         :param pulumi.Input[_builtins.str] role: The role of Tunnel.
-        :param pulumi.Input[_builtins.str] state: The state of Tunnel.
-        :param pulumi.Input[_builtins.str] status: The negotiation status of Tunnel.
+        :param pulumi.Input[_builtins.str] state: (String) The state of Tunnel.
+        :param pulumi.Input[_builtins.str] status: (String) The negotiation status of Tunnel.
         :param pulumi.Input['ConnectionTunnelOptionsSpecificationTunnelBgpConfigArgs'] tunnel_bgp_config: The bgp config of Tunnel. See `tunnel_bgp_config` below.
-        :param pulumi.Input[_builtins.str] tunnel_id: The tunnel ID of IPsec-VPN connection.
+        :param pulumi.Input[_builtins.str] tunnel_id: (String) The tunnel ID of IPsec-VPN connection.
         :param pulumi.Input['ConnectionTunnelOptionsSpecificationTunnelIkeConfigArgs'] tunnel_ike_config: The configuration of Phase 1 negotiations in Tunnel. See `tunnel_ike_config` below.
         :param pulumi.Input['ConnectionTunnelOptionsSpecificationTunnelIpsecConfigArgs'] tunnel_ipsec_config: IPsec configuration in Tunnel. See `tunnel_ipsec_config` below.
-        :param pulumi.Input[_builtins.str] zone_no: The zoneNo of tunnel.
+        :param pulumi.Input[_builtins.str] zone_no: (String) The zoneNo of tunnel.
         """
         if customer_gateway_id is not None:
             pulumi.set(__self__, "customer_gateway_id", customer_gateway_id)
@@ -711,7 +711,7 @@ class ConnectionTunnelOptionsSpecificationArgs:
     @pulumi.getter(name="internetIp")
     def internet_ip(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The local internet IP in Tunnel.
+        (String) The local internet IP in Tunnel.
         """
         return pulumi.get(self, "internet_ip")
 
@@ -735,7 +735,7 @@ class ConnectionTunnelOptionsSpecificationArgs:
     @pulumi.getter
     def state(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The state of Tunnel.
+        (String) The state of Tunnel.
         """
         return pulumi.get(self, "state")
 
@@ -747,7 +747,7 @@ class ConnectionTunnelOptionsSpecificationArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The negotiation status of Tunnel.
+        (String) The negotiation status of Tunnel.
         """
         return pulumi.get(self, "status")
 
@@ -771,7 +771,7 @@ class ConnectionTunnelOptionsSpecificationArgs:
     @pulumi.getter(name="tunnelId")
     def tunnel_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The tunnel ID of IPsec-VPN connection.
+        (String) The tunnel ID of IPsec-VPN connection.
         """
         return pulumi.get(self, "tunnel_id")
 
@@ -807,7 +807,7 @@ class ConnectionTunnelOptionsSpecificationArgs:
     @pulumi.getter(name="zoneNo")
     def zone_no(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The zoneNo of tunnel.
+        (String) The zoneNo of tunnel.
         """
         return pulumi.get(self, "zone_no")
 
@@ -819,17 +819,17 @@ class ConnectionTunnelOptionsSpecificationArgs:
 class ConnectionTunnelOptionsSpecificationTunnelBgpConfigArgsDict(TypedDict):
     bgp_status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Whether BGP function is turned on.
+    (String) Whether BGP function is turned on.
     """
     local_asn: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     local_bgp_ip: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     peer_asn: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Peer asn.
+    (String) Peer asn.
     """
     peer_bgp_ip: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Peer bgp ip.
+    (String) Peer bgp ip.
     """
     tunnel_cidr: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
@@ -843,9 +843,9 @@ class ConnectionTunnelOptionsSpecificationTunnelBgpConfigArgs:
                  peer_bgp_ip: pulumi.Input[Optional[_builtins.str]] = None,
                  tunnel_cidr: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] bgp_status: Whether BGP function is turned on.
-        :param pulumi.Input[_builtins.str] peer_asn: Peer asn.
-        :param pulumi.Input[_builtins.str] peer_bgp_ip: Peer bgp ip.
+        :param pulumi.Input[_builtins.str] bgp_status: (String) Whether BGP function is turned on.
+        :param pulumi.Input[_builtins.str] peer_asn: (String) Peer asn.
+        :param pulumi.Input[_builtins.str] peer_bgp_ip: (String) Peer bgp ip.
         """
         if bgp_status is not None:
             pulumi.set(__self__, "bgp_status", bgp_status)
@@ -864,7 +864,7 @@ class ConnectionTunnelOptionsSpecificationTunnelBgpConfigArgs:
     @pulumi.getter(name="bgpStatus")
     def bgp_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Whether BGP function is turned on.
+        (String) Whether BGP function is turned on.
         """
         return pulumi.get(self, "bgp_status")
 
@@ -894,7 +894,7 @@ class ConnectionTunnelOptionsSpecificationTunnelBgpConfigArgs:
     @pulumi.getter(name="peerAsn")
     def peer_asn(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Peer asn.
+        (String) Peer asn.
         """
         return pulumi.get(self, "peer_asn")
 
@@ -906,7 +906,7 @@ class ConnectionTunnelOptionsSpecificationTunnelBgpConfigArgs:
     @pulumi.getter(name="peerBgpIp")
     def peer_bgp_ip(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Peer bgp ip.
+        (String) Peer bgp ip.
         """
         return pulumi.get(self, "peer_bgp_ip")
 
@@ -1132,11 +1132,11 @@ class ConnectionTunnelOptionsSpecificationTunnelIpsecConfigArgs:
 class GatewayVpnAttachmentBgpConfigArgsDict(TypedDict):
     enable: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Whether to enable the BGP function. Valid values: true or false (default).
+    Whether to enable the BGP function. Valid values: `true` or `false` (default).
     """
     local_asn: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The autonomous system number on the Alibaba Cloud side. The value range of autonomous system number is 1~4294967295. Default value: 45104
+    The autonomous system number on the Alibaba Cloud side. The value range of autonomous system number is 1~4294967295. Default value: `45104`
     """
     local_bgp_ip: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -1146,7 +1146,7 @@ class GatewayVpnAttachmentBgpConfigArgsDict(TypedDict):
     """
     status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The negotiation status of Tunnel.
+    (String) The negotiation status of Tunnel.
     """
     tunnel_cidr: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -1162,12 +1162,12 @@ class GatewayVpnAttachmentBgpConfigArgs:
                  status: pulumi.Input[Optional[_builtins.str]] = None,
                  tunnel_cidr: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.bool] enable: Whether to enable the BGP function. Valid values: true or false (default).
-        :param pulumi.Input[_builtins.int] local_asn: The autonomous system number on the Alibaba Cloud side. The value range of autonomous system number is 1~4294967295. Default value: 45104
+        :param pulumi.Input[_builtins.bool] enable: Whether to enable the BGP function. Valid values: `true` or `false` (default).
+        :param pulumi.Input[_builtins.int] local_asn: The autonomous system number on the Alibaba Cloud side. The value range of autonomous system number is 1~4294967295. Default value: `45104`
         :param pulumi.Input[_builtins.str] local_bgp_ip: The BGP address on the Alibaba Cloud side. This address is an IP address in the IPsec tunnel network segment.
                - Before adding the BGP configuration, we recommend that you understand the working mechanism and usage restrictions of the BGP dynamic routing function. For more information, see BGP Dynamic Routing Bulletin.
                - We recommend that you use the private number of the autonomous system number to establish a BGP connection with Alibaba Cloud. Please refer to the documentation for the private number range of the autonomous system number.
-        :param pulumi.Input[_builtins.str] status: The negotiation status of Tunnel.
+        :param pulumi.Input[_builtins.str] status: (String) The negotiation status of Tunnel.
         :param pulumi.Input[_builtins.str] tunnel_cidr: IPsec tunnel network segment. This network segment must be a network segment with a mask length of 30 within 169.254.0.0/16
         """
         if enable is not None:
@@ -1185,7 +1185,7 @@ class GatewayVpnAttachmentBgpConfigArgs:
     @pulumi.getter
     def enable(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to enable the BGP function. Valid values: true or false (default).
+        Whether to enable the BGP function. Valid values: `true` or `false` (default).
         """
         return pulumi.get(self, "enable")
 
@@ -1197,7 +1197,7 @@ class GatewayVpnAttachmentBgpConfigArgs:
     @pulumi.getter(name="localAsn")
     def local_asn(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The autonomous system number on the Alibaba Cloud side. The value range of autonomous system number is 1~4294967295. Default value: 45104
+        The autonomous system number on the Alibaba Cloud side. The value range of autonomous system number is 1~4294967295. Default value: `45104`
         """
         return pulumi.get(self, "local_asn")
 
@@ -1223,7 +1223,7 @@ class GatewayVpnAttachmentBgpConfigArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The negotiation status of Tunnel.
+        (String) The negotiation status of Tunnel.
         """
         return pulumi.get(self, "status")
 
@@ -1271,7 +1271,7 @@ class GatewayVpnAttachmentHealthCheckConfigArgsDict(TypedDict):
     """
     status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The negotiation status of Tunnel.
+    (String) The negotiation status of Tunnel.
     """
 
 @pulumi.input_type
@@ -1291,7 +1291,7 @@ class GatewayVpnAttachmentHealthCheckConfigArgs:
         :param pulumi.Input[_builtins.str] policy: Whether to revoke the published route when the health check fails
         :param pulumi.Input[_builtins.int] retry: Number of retries for health check.
         :param pulumi.Input[_builtins.str] sip: SOURCE IP.
-        :param pulumi.Input[_builtins.str] status: The negotiation status of Tunnel.
+        :param pulumi.Input[_builtins.str] status: (String) The negotiation status of Tunnel.
         """
         if dip is not None:
             pulumi.set(__self__, "dip", dip)
@@ -1384,7 +1384,7 @@ class GatewayVpnAttachmentHealthCheckConfigArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The negotiation status of Tunnel.
+        (String) The negotiation status of Tunnel.
         """
         return pulumi.get(self, "status")
 
@@ -1396,27 +1396,27 @@ class GatewayVpnAttachmentHealthCheckConfigArgs:
 class GatewayVpnAttachmentIkeConfigArgsDict(TypedDict):
     ike_auth_alg: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The authentication algorithm negotiated in the first stage. Valid values: md5, sha1, sha256, sha384, sha512. Default value: md5.
+    The authentication algorithm negotiated in the first stage. Valid values: `md5`, `sha1`, `sha256`, `sha384`, `sha512`. Default value: `md5`.
     """
     ike_enc_alg: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The encryption algorithm that is used in Phase 1 negotiations. Valid values: aes, aes192, aes256, des, and 3des. Default value: aes.
+    The encryption algorithm that is used in Phase 1 negotiations. Valid values: `aes`, `aes192`, `aes256`, `des`, and `3des`. Default value: `aes`.
     """
     ike_lifetime: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: 0 to 86400. Default value: 86400.
+    The SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: `0` to `86400`. Default value: `86400`.
     """
     ike_mode: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    IKE mode, the negotiation mode. Valid values: main and aggressive. Default value: main.
+    IKE mode, the negotiation mode. Valid values: `main` and `aggressive`. Default value: `main`.
     """
     ike_pfs: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The Diffie-Hellman key exchange algorithm used in the first stage negotiation. Valid values: group1, group2, group5, or group14. Default value: group2.
+    The Diffie-Hellman key exchange algorithm used in the first stage negotiation. Valid values: `group1`, `group2`, `group5`, or `group14`. Default value: `group2`.
     """
     ike_version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The version of the IKE protocol. Value: ikev1 or ikev2. Default value: ikev1.
+    The version of the IKE protocol. Value: ikev1 or ikev2. Default value: `ikev1`. Valid values: `ikev1`, `ikev2`.
     """
     local_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -1446,12 +1446,12 @@ class GatewayVpnAttachmentIkeConfigArgs:
                  psk: pulumi.Input[Optional[_builtins.str]] = None,
                  remote_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] ike_auth_alg: The authentication algorithm negotiated in the first stage. Valid values: md5, sha1, sha256, sha384, sha512. Default value: md5.
-        :param pulumi.Input[_builtins.str] ike_enc_alg: The encryption algorithm that is used in Phase 1 negotiations. Valid values: aes, aes192, aes256, des, and 3des. Default value: aes.
-        :param pulumi.Input[_builtins.int] ike_lifetime: The SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: 0 to 86400. Default value: 86400.
-        :param pulumi.Input[_builtins.str] ike_mode: IKE mode, the negotiation mode. Valid values: main and aggressive. Default value: main.
-        :param pulumi.Input[_builtins.str] ike_pfs: The Diffie-Hellman key exchange algorithm used in the first stage negotiation. Valid values: group1, group2, group5, or group14. Default value: group2.
-        :param pulumi.Input[_builtins.str] ike_version: The version of the IKE protocol. Value: ikev1 or ikev2. Default value: ikev1.
+        :param pulumi.Input[_builtins.str] ike_auth_alg: The authentication algorithm negotiated in the first stage. Valid values: `md5`, `sha1`, `sha256`, `sha384`, `sha512`. Default value: `md5`.
+        :param pulumi.Input[_builtins.str] ike_enc_alg: The encryption algorithm that is used in Phase 1 negotiations. Valid values: `aes`, `aes192`, `aes256`, `des`, and `3des`. Default value: `aes`.
+        :param pulumi.Input[_builtins.int] ike_lifetime: The SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: `0` to `86400`. Default value: `86400`.
+        :param pulumi.Input[_builtins.str] ike_mode: IKE mode, the negotiation mode. Valid values: `main` and `aggressive`. Default value: `main`.
+        :param pulumi.Input[_builtins.str] ike_pfs: The Diffie-Hellman key exchange algorithm used in the first stage negotiation. Valid values: `group1`, `group2`, `group5`, or `group14`. Default value: `group2`.
+        :param pulumi.Input[_builtins.str] ike_version: The version of the IKE protocol. Value: ikev1 or ikev2. Default value: `ikev1`. Valid values: `ikev1`, `ikev2`.
         :param pulumi.Input[_builtins.str] local_id: The identifier on the Alibaba Cloud side of the IPsec connection. The length is limited to 100 characters. The default value is leftId-not-exist
         :param pulumi.Input[_builtins.str] psk: A pre-shared key for authentication between the VPN gateway and the local data center. The key length is 1~100 characters.
                - If you do not specify a pre-shared key, the system randomly generates a 16-bit string as the pre-shared key.
@@ -1481,7 +1481,7 @@ class GatewayVpnAttachmentIkeConfigArgs:
     @pulumi.getter(name="ikeAuthAlg")
     def ike_auth_alg(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The authentication algorithm negotiated in the first stage. Valid values: md5, sha1, sha256, sha384, sha512. Default value: md5.
+        The authentication algorithm negotiated in the first stage. Valid values: `md5`, `sha1`, `sha256`, `sha384`, `sha512`. Default value: `md5`.
         """
         return pulumi.get(self, "ike_auth_alg")
 
@@ -1493,7 +1493,7 @@ class GatewayVpnAttachmentIkeConfigArgs:
     @pulumi.getter(name="ikeEncAlg")
     def ike_enc_alg(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The encryption algorithm that is used in Phase 1 negotiations. Valid values: aes, aes192, aes256, des, and 3des. Default value: aes.
+        The encryption algorithm that is used in Phase 1 negotiations. Valid values: `aes`, `aes192`, `aes256`, `des`, and `3des`. Default value: `aes`.
         """
         return pulumi.get(self, "ike_enc_alg")
 
@@ -1505,7 +1505,7 @@ class GatewayVpnAttachmentIkeConfigArgs:
     @pulumi.getter(name="ikeLifetime")
     def ike_lifetime(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: 0 to 86400. Default value: 86400.
+        The SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: `0` to `86400`. Default value: `86400`.
         """
         return pulumi.get(self, "ike_lifetime")
 
@@ -1517,7 +1517,7 @@ class GatewayVpnAttachmentIkeConfigArgs:
     @pulumi.getter(name="ikeMode")
     def ike_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        IKE mode, the negotiation mode. Valid values: main and aggressive. Default value: main.
+        IKE mode, the negotiation mode. Valid values: `main` and `aggressive`. Default value: `main`.
         """
         return pulumi.get(self, "ike_mode")
 
@@ -1529,7 +1529,7 @@ class GatewayVpnAttachmentIkeConfigArgs:
     @pulumi.getter(name="ikePfs")
     def ike_pfs(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Diffie-Hellman key exchange algorithm used in the first stage negotiation. Valid values: group1, group2, group5, or group14. Default value: group2.
+        The Diffie-Hellman key exchange algorithm used in the first stage negotiation. Valid values: `group1`, `group2`, `group5`, or `group14`. Default value: `group2`.
         """
         return pulumi.get(self, "ike_pfs")
 
@@ -1541,7 +1541,7 @@ class GatewayVpnAttachmentIkeConfigArgs:
     @pulumi.getter(name="ikeVersion")
     def ike_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The version of the IKE protocol. Value: ikev1 or ikev2. Default value: ikev1.
+        The version of the IKE protocol. Value: ikev1 or ikev2. Default value: `ikev1`. Valid values: `ikev1`, `ikev2`.
         """
         return pulumi.get(self, "ike_version")
 
@@ -1591,19 +1591,19 @@ class GatewayVpnAttachmentIkeConfigArgs:
 class GatewayVpnAttachmentIpsecConfigArgsDict(TypedDict):
     ipsec_auth_alg: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The authentication algorithm negotiated in the second stage. Valid values: md5, sha1, sha256, sha384, sha512. Default value: MD5.
+    The authentication algorithm negotiated in the second stage. Valid values: `md5`, `sha1`, `sha256`, `sha384`, `sha512`. Default value: `MD5`.
     """
     ipsec_enc_alg: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The encryption algorithm negotiated in the second stage. Valid values: aes, aes192, aes256, des, or 3des. Default value: aes.
+    The encryption algorithm negotiated in the second stage. Valid values: `aes`, `aes192`, `aes256`, `des`, or `3des`. Default value: `aes`.
     """
     ipsec_lifetime: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The life cycle of SA negotiated in the second stage. Unit: seconds. Value range: 0~86400. Default value: 86400.
+    The life cycle of SA negotiated in the second stage. Unit: seconds. Value range: 0~86400. Default value: `86400`.
     """
     ipsec_pfs: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Diffie-Hellman Key Exchange Algorithm Used in Second Stage Negotiation
+    Diffie-Hellman Key Exchange Algorithm Used in Second Stage Negotiation. Valid values: `group2`, `disabled`, `group1`, `group5`, `group14`.
     """
 
 @pulumi.input_type
@@ -1614,10 +1614,10 @@ class GatewayVpnAttachmentIpsecConfigArgs:
                  ipsec_lifetime: pulumi.Input[Optional[_builtins.int]] = None,
                  ipsec_pfs: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] ipsec_auth_alg: The authentication algorithm negotiated in the second stage. Valid values: md5, sha1, sha256, sha384, sha512. Default value: MD5.
-        :param pulumi.Input[_builtins.str] ipsec_enc_alg: The encryption algorithm negotiated in the second stage. Valid values: aes, aes192, aes256, des, or 3des. Default value: aes.
-        :param pulumi.Input[_builtins.int] ipsec_lifetime: The life cycle of SA negotiated in the second stage. Unit: seconds. Value range: 0~86400. Default value: 86400.
-        :param pulumi.Input[_builtins.str] ipsec_pfs: Diffie-Hellman Key Exchange Algorithm Used in Second Stage Negotiation
+        :param pulumi.Input[_builtins.str] ipsec_auth_alg: The authentication algorithm negotiated in the second stage. Valid values: `md5`, `sha1`, `sha256`, `sha384`, `sha512`. Default value: `MD5`.
+        :param pulumi.Input[_builtins.str] ipsec_enc_alg: The encryption algorithm negotiated in the second stage. Valid values: `aes`, `aes192`, `aes256`, `des`, or `3des`. Default value: `aes`.
+        :param pulumi.Input[_builtins.int] ipsec_lifetime: The life cycle of SA negotiated in the second stage. Unit: seconds. Value range: 0~86400. Default value: `86400`.
+        :param pulumi.Input[_builtins.str] ipsec_pfs: Diffie-Hellman Key Exchange Algorithm Used in Second Stage Negotiation. Valid values: `group2`, `disabled`, `group1`, `group5`, `group14`.
         """
         if ipsec_auth_alg is not None:
             pulumi.set(__self__, "ipsec_auth_alg", ipsec_auth_alg)
@@ -1632,7 +1632,7 @@ class GatewayVpnAttachmentIpsecConfigArgs:
     @pulumi.getter(name="ipsecAuthAlg")
     def ipsec_auth_alg(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The authentication algorithm negotiated in the second stage. Valid values: md5, sha1, sha256, sha384, sha512. Default value: MD5.
+        The authentication algorithm negotiated in the second stage. Valid values: `md5`, `sha1`, `sha256`, `sha384`, `sha512`. Default value: `MD5`.
         """
         return pulumi.get(self, "ipsec_auth_alg")
 
@@ -1644,7 +1644,7 @@ class GatewayVpnAttachmentIpsecConfigArgs:
     @pulumi.getter(name="ipsecEncAlg")
     def ipsec_enc_alg(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The encryption algorithm negotiated in the second stage. Valid values: aes, aes192, aes256, des, or 3des. Default value: aes.
+        The encryption algorithm negotiated in the second stage. Valid values: `aes`, `aes192`, `aes256`, `des`, or `3des`. Default value: `aes`.
         """
         return pulumi.get(self, "ipsec_enc_alg")
 
@@ -1656,7 +1656,7 @@ class GatewayVpnAttachmentIpsecConfigArgs:
     @pulumi.getter(name="ipsecLifetime")
     def ipsec_lifetime(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The life cycle of SA negotiated in the second stage. Unit: seconds. Value range: 0~86400. Default value: 86400.
+        The life cycle of SA negotiated in the second stage. Unit: seconds. Value range: 0~86400. Default value: `86400`.
         """
         return pulumi.get(self, "ipsec_lifetime")
 
@@ -1668,7 +1668,7 @@ class GatewayVpnAttachmentIpsecConfigArgs:
     @pulumi.getter(name="ipsecPfs")
     def ipsec_pfs(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Diffie-Hellman Key Exchange Algorithm Used in Second Stage Negotiation
+        Diffie-Hellman Key Exchange Algorithm Used in Second Stage Negotiation. Valid values: `group2`, `disabled`, `group1`, `group5`, `group14`.
         """
         return pulumi.get(self, "ipsec_pfs")
 
@@ -1698,7 +1698,7 @@ class GatewayVpnAttachmentTunnelOptionsSpecificationArgsDict(TypedDict):
     """
     internet_ip: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The local internet IP in Tunnel.
+    (String) The local internet IP in Tunnel.
     """
     role: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -1706,11 +1706,11 @@ class GatewayVpnAttachmentTunnelOptionsSpecificationArgsDict(TypedDict):
     """
     state: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The state of Tunnel.
+    (String) The state of Tunnel.
     """
     status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The negotiation status of Tunnel.
+    (String) The negotiation status of Tunnel.
     """
     tunnel_bgp_config: NotRequired[pulumi.Input[Optional['GatewayVpnAttachmentTunnelOptionsSpecificationTunnelBgpConfigArgsDict']]]
     """
@@ -1721,7 +1721,7 @@ class GatewayVpnAttachmentTunnelOptionsSpecificationArgsDict(TypedDict):
     """
     tunnel_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The tunnel ID of IPsec-VPN connection.
+    (String) The tunnel ID of IPsec-VPN connection.
     """
     tunnel_ike_config: NotRequired[pulumi.Input[Optional['GatewayVpnAttachmentTunnelOptionsSpecificationTunnelIkeConfigArgsDict']]]
     """
@@ -1733,7 +1733,7 @@ class GatewayVpnAttachmentTunnelOptionsSpecificationArgsDict(TypedDict):
     """
     zone_no: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The zoneNo of tunnel.
+    (String) The zoneNo of tunnel.
     """
 
 @pulumi.input_type
@@ -1759,18 +1759,18 @@ class GatewayVpnAttachmentTunnelOptionsSpecificationArgs:
         :param pulumi.Input[_builtins.int] tunnel_index: The logical index identifying the tunnel. Each tunnel must have a unique index; configuration block order does not determine the index.
         :param pulumi.Input[_builtins.bool] enable_dpd: Whether the DPD (peer alive detection) function is enabled for the tunnel. Value:
         :param pulumi.Input[_builtins.bool] enable_nat_traversal: Whether the NAT crossing function is enabled for the tunnel. Value:
-        :param pulumi.Input[_builtins.str] internet_ip: The local internet IP in Tunnel.
+        :param pulumi.Input[_builtins.str] internet_ip: (String) The local internet IP in Tunnel.
         :param pulumi.Input[_builtins.str] role: The role reported by the service. The attachment create and update APIs do not accept this field. Configuration is accepted for backward compatibility but is ignored: it does not affect tunnel identity or trigger an update. State always reflects the role returned by the service.
-        :param pulumi.Input[_builtins.str] state: The state of Tunnel.
-        :param pulumi.Input[_builtins.str] status: The negotiation status of Tunnel.
+        :param pulumi.Input[_builtins.str] state: (String) The state of Tunnel.
+        :param pulumi.Input[_builtins.str] status: (String) The negotiation status of Tunnel.
         :param pulumi.Input['GatewayVpnAttachmentTunnelOptionsSpecificationTunnelBgpConfigArgs'] tunnel_bgp_config: Add the BGP configuration for the tunnel.
                
                > **NOTE:**  After you enable the BGP function for IPsec connections (that is, specify `EnableTunnelsBgp` as `true`), you must configure this parameter.
                See `tunnel_bgp_config` below.
-        :param pulumi.Input[_builtins.str] tunnel_id: The tunnel ID of IPsec-VPN connection.
+        :param pulumi.Input[_builtins.str] tunnel_id: (String) The tunnel ID of IPsec-VPN connection.
         :param pulumi.Input['GatewayVpnAttachmentTunnelOptionsSpecificationTunnelIkeConfigArgs'] tunnel_ike_config: Configuration information for the first phase negotiation. See `tunnel_ike_config` below.
         :param pulumi.Input['GatewayVpnAttachmentTunnelOptionsSpecificationTunnelIpsecConfigArgs'] tunnel_ipsec_config: Configuration information for the second-stage negotiation. See `tunnel_ipsec_config` below.
-        :param pulumi.Input[_builtins.str] zone_no: The zoneNo of tunnel.
+        :param pulumi.Input[_builtins.str] zone_no: (String) The zoneNo of tunnel.
         """
         pulumi.set(__self__, "customer_gateway_id", customer_gateway_id)
         pulumi.set(__self__, "tunnel_index", tunnel_index)
@@ -1851,7 +1851,7 @@ class GatewayVpnAttachmentTunnelOptionsSpecificationArgs:
     @pulumi.getter(name="internetIp")
     def internet_ip(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The local internet IP in Tunnel.
+        (String) The local internet IP in Tunnel.
         """
         return pulumi.get(self, "internet_ip")
 
@@ -1875,7 +1875,7 @@ class GatewayVpnAttachmentTunnelOptionsSpecificationArgs:
     @pulumi.getter
     def state(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The state of Tunnel.
+        (String) The state of Tunnel.
         """
         return pulumi.get(self, "state")
 
@@ -1887,7 +1887,7 @@ class GatewayVpnAttachmentTunnelOptionsSpecificationArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The negotiation status of Tunnel.
+        (String) The negotiation status of Tunnel.
         """
         return pulumi.get(self, "status")
 
@@ -1914,7 +1914,7 @@ class GatewayVpnAttachmentTunnelOptionsSpecificationArgs:
     @pulumi.getter(name="tunnelId")
     def tunnel_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The tunnel ID of IPsec-VPN connection.
+        (String) The tunnel ID of IPsec-VPN connection.
         """
         return pulumi.get(self, "tunnel_id")
 
@@ -1950,7 +1950,7 @@ class GatewayVpnAttachmentTunnelOptionsSpecificationArgs:
     @pulumi.getter(name="zoneNo")
     def zone_no(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The zoneNo of tunnel.
+        (String) The zoneNo of tunnel.
         """
         return pulumi.get(self, "zone_no")
 
@@ -1962,17 +1962,17 @@ class GatewayVpnAttachmentTunnelOptionsSpecificationArgs:
 class GatewayVpnAttachmentTunnelOptionsSpecificationTunnelBgpConfigArgsDict(TypedDict):
     bgp_status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    BGP status.
+    (String) BGP status.
     """
     local_asn: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     local_bgp_ip: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     peer_asn: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Peer asn.
+    (String) Peer asn.
     """
     peer_bgp_ip: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Peer bgp ip.
+    (String) Peer bgp ip.
     """
     tunnel_cidr: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
@@ -1986,9 +1986,9 @@ class GatewayVpnAttachmentTunnelOptionsSpecificationTunnelBgpConfigArgs:
                  peer_bgp_ip: pulumi.Input[Optional[_builtins.str]] = None,
                  tunnel_cidr: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] bgp_status: BGP status.
-        :param pulumi.Input[_builtins.str] peer_asn: Peer asn.
-        :param pulumi.Input[_builtins.str] peer_bgp_ip: Peer bgp ip.
+        :param pulumi.Input[_builtins.str] bgp_status: (String) BGP status.
+        :param pulumi.Input[_builtins.str] peer_asn: (String) Peer asn.
+        :param pulumi.Input[_builtins.str] peer_bgp_ip: (String) Peer bgp ip.
         """
         if bgp_status is not None:
             pulumi.set(__self__, "bgp_status", bgp_status)
@@ -2007,7 +2007,7 @@ class GatewayVpnAttachmentTunnelOptionsSpecificationTunnelBgpConfigArgs:
     @pulumi.getter(name="bgpStatus")
     def bgp_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        BGP status.
+        (String) BGP status.
         """
         return pulumi.get(self, "bgp_status")
 
@@ -2037,7 +2037,7 @@ class GatewayVpnAttachmentTunnelOptionsSpecificationTunnelBgpConfigArgs:
     @pulumi.getter(name="peerAsn")
     def peer_asn(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Peer asn.
+        (String) Peer asn.
         """
         return pulumi.get(self, "peer_asn")
 
@@ -2049,7 +2049,7 @@ class GatewayVpnAttachmentTunnelOptionsSpecificationTunnelBgpConfigArgs:
     @pulumi.getter(name="peerBgpIp")
     def peer_bgp_ip(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Peer bgp ip.
+        (String) Peer bgp ip.
         """
         return pulumi.get(self, "peer_bgp_ip")
 

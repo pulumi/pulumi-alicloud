@@ -18,31 +18,318 @@ import com.pulumi.deployment.InvokeOutputOptions;
 import java.util.concurrent.CompletableFuture;
 
 public final class ElasticsearchFunctions {
+    /**
+     * The `alicloud.elasticsearch.getInstances` data source provides a collection of Elasticsearch instances available in Alicloud account.
+     * Filters support description regex, searches by tags, and other filters which are listed below.
+     * 
+     * &gt; **NOTE:** Available since v1.30.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.elasticsearch.ElasticsearchFunctions;
+     * import com.pulumi.alicloud.elasticsearch.inputs.GetInstancesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var instances = ElasticsearchFunctions.getInstances(GetInstancesArgs.builder()
+     *             .descriptionRegex("myes")
+     *             .version("5.5.3_with_X-Pack")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
     public static Output<GetInstancesResult> getInstances() {
         return getInstances(GetInstancesArgs.Empty, InvokeOptions.Empty);
     }
+    /**
+     * The `alicloud.elasticsearch.getInstances` data source provides a collection of Elasticsearch instances available in Alicloud account.
+     * Filters support description regex, searches by tags, and other filters which are listed below.
+     * 
+     * &gt; **NOTE:** Available since v1.30.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.elasticsearch.ElasticsearchFunctions;
+     * import com.pulumi.alicloud.elasticsearch.inputs.GetInstancesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var instances = ElasticsearchFunctions.getInstances(GetInstancesArgs.builder()
+     *             .descriptionRegex("myes")
+     *             .version("5.5.3_with_X-Pack")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
     public static CompletableFuture<GetInstancesResult> getInstancesPlain() {
         return getInstancesPlain(GetInstancesPlainArgs.Empty, InvokeOptions.Empty);
     }
+    /**
+     * The `alicloud.elasticsearch.getInstances` data source provides a collection of Elasticsearch instances available in Alicloud account.
+     * Filters support description regex, searches by tags, and other filters which are listed below.
+     * 
+     * &gt; **NOTE:** Available since v1.30.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.elasticsearch.ElasticsearchFunctions;
+     * import com.pulumi.alicloud.elasticsearch.inputs.GetInstancesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var instances = ElasticsearchFunctions.getInstances(GetInstancesArgs.builder()
+     *             .descriptionRegex("myes")
+     *             .version("5.5.3_with_X-Pack")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
     public static Output<GetInstancesResult> getInstances(GetInstancesArgs args) {
         return getInstances(args, InvokeOptions.Empty);
     }
+    /**
+     * The `alicloud.elasticsearch.getInstances` data source provides a collection of Elasticsearch instances available in Alicloud account.
+     * Filters support description regex, searches by tags, and other filters which are listed below.
+     * 
+     * &gt; **NOTE:** Available since v1.30.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.elasticsearch.ElasticsearchFunctions;
+     * import com.pulumi.alicloud.elasticsearch.inputs.GetInstancesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var instances = ElasticsearchFunctions.getInstances(GetInstancesArgs.builder()
+     *             .descriptionRegex("myes")
+     *             .version("5.5.3_with_X-Pack")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
     public static CompletableFuture<GetInstancesResult> getInstancesPlain(GetInstancesPlainArgs args) {
         return getInstancesPlain(args, InvokeOptions.Empty);
     }
+    /**
+     * The `alicloud.elasticsearch.getInstances` data source provides a collection of Elasticsearch instances available in Alicloud account.
+     * Filters support description regex, searches by tags, and other filters which are listed below.
+     * 
+     * &gt; **NOTE:** Available since v1.30.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.elasticsearch.ElasticsearchFunctions;
+     * import com.pulumi.alicloud.elasticsearch.inputs.GetInstancesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var instances = ElasticsearchFunctions.getInstances(GetInstancesArgs.builder()
+     *             .descriptionRegex("myes")
+     *             .version("5.5.3_with_X-Pack")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
     public static Output<GetInstancesResult> getInstances(GetInstancesArgs args, InvokeOptions options) {
         return Deployment.getInstance().invoke("alicloud:elasticsearch/getInstances:getInstances", TypeShape.of(GetInstancesResult.class), args, Utilities.withVersion(options));
     }
+    /**
+     * The `alicloud.elasticsearch.getInstances` data source provides a collection of Elasticsearch instances available in Alicloud account.
+     * Filters support description regex, searches by tags, and other filters which are listed below.
+     * 
+     * &gt; **NOTE:** Available since v1.30.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.elasticsearch.ElasticsearchFunctions;
+     * import com.pulumi.alicloud.elasticsearch.inputs.GetInstancesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var instances = ElasticsearchFunctions.getInstances(GetInstancesArgs.builder()
+     *             .descriptionRegex("myes")
+     *             .version("5.5.3_with_X-Pack")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
     public static Output<GetInstancesResult> getInstances(GetInstancesArgs args, InvokeOutputOptions options) {
         return Deployment.getInstance().invoke("alicloud:elasticsearch/getInstances:getInstances", TypeShape.of(GetInstancesResult.class), args, Utilities.withVersion(options));
     }
+    /**
+     * The `alicloud.elasticsearch.getInstances` data source provides a collection of Elasticsearch instances available in Alicloud account.
+     * Filters support description regex, searches by tags, and other filters which are listed below.
+     * 
+     * &gt; **NOTE:** Available since v1.30.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.elasticsearch.ElasticsearchFunctions;
+     * import com.pulumi.alicloud.elasticsearch.inputs.GetInstancesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var instances = ElasticsearchFunctions.getInstances(GetInstancesArgs.builder()
+     *             .descriptionRegex("myes")
+     *             .version("5.5.3_with_X-Pack")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
     public static CompletableFuture<GetInstancesResult> getInstancesPlain(GetInstancesPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("alicloud:elasticsearch/getInstances:getInstances", TypeShape.of(GetInstancesResult.class), args, Utilities.withVersion(options));
     }
     /**
      * This data source provides availability zones for Elasticsearch that can be accessed by an Alibaba Cloud account within the region configured in the provider.
      * 
-     * &gt; **NOTE:** Available in v1.73.0+.
+     * &gt; **NOTE:** Available since v1.73.0+.
      * 
      * ## Example Usage
      * 
@@ -84,7 +371,7 @@ public final class ElasticsearchFunctions {
     /**
      * This data source provides availability zones for Elasticsearch that can be accessed by an Alibaba Cloud account within the region configured in the provider.
      * 
-     * &gt; **NOTE:** Available in v1.73.0+.
+     * &gt; **NOTE:** Available since v1.73.0+.
      * 
      * ## Example Usage
      * 
@@ -126,7 +413,7 @@ public final class ElasticsearchFunctions {
     /**
      * This data source provides availability zones for Elasticsearch that can be accessed by an Alibaba Cloud account within the region configured in the provider.
      * 
-     * &gt; **NOTE:** Available in v1.73.0+.
+     * &gt; **NOTE:** Available since v1.73.0+.
      * 
      * ## Example Usage
      * 
@@ -168,7 +455,7 @@ public final class ElasticsearchFunctions {
     /**
      * This data source provides availability zones for Elasticsearch that can be accessed by an Alibaba Cloud account within the region configured in the provider.
      * 
-     * &gt; **NOTE:** Available in v1.73.0+.
+     * &gt; **NOTE:** Available since v1.73.0+.
      * 
      * ## Example Usage
      * 
@@ -210,7 +497,7 @@ public final class ElasticsearchFunctions {
     /**
      * This data source provides availability zones for Elasticsearch that can be accessed by an Alibaba Cloud account within the region configured in the provider.
      * 
-     * &gt; **NOTE:** Available in v1.73.0+.
+     * &gt; **NOTE:** Available since v1.73.0+.
      * 
      * ## Example Usage
      * 
@@ -252,7 +539,7 @@ public final class ElasticsearchFunctions {
     /**
      * This data source provides availability zones for Elasticsearch that can be accessed by an Alibaba Cloud account within the region configured in the provider.
      * 
-     * &gt; **NOTE:** Available in v1.73.0+.
+     * &gt; **NOTE:** Available since v1.73.0+.
      * 
      * ## Example Usage
      * 
@@ -294,7 +581,7 @@ public final class ElasticsearchFunctions {
     /**
      * This data source provides availability zones for Elasticsearch that can be accessed by an Alibaba Cloud account within the region configured in the provider.
      * 
-     * &gt; **NOTE:** Available in v1.73.0+.
+     * &gt; **NOTE:** Available since v1.73.0+.
      * 
      * ## Example Usage
      * 

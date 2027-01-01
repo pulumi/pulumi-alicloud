@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetBucketsBucketWebsite {
     /**
-     * @return Key of the HTML document containing the error page.
+     * @return (String) Key of the HTML document containing the error page.
      * 
      */
     private String errorDocument;
     /**
-     * @return Key of the HTML document containing the home page.
+     * @return (String) Key of the HTML document containing the home page.
      * 
      */
     private String indexDocument;
 
     private GetBucketsBucketWebsite() {}
     /**
-     * @return Key of the HTML document containing the error page.
+     * @return (String) Key of the HTML document containing the error page.
      * 
      */
     public String errorDocument() {
         return this.errorDocument;
     }
     /**
-     * @return Key of the HTML document containing the home page.
+     * @return (String) Key of the HTML document containing the home page.
      * 
      */
     public String indexDocument() {

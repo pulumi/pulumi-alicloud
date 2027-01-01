@@ -12,42 +12,42 @@ import java.util.Objects;
 @CustomType
 public final class GetEngineNamespacesNamespace {
     /**
-     * @return The Number of Configuration of the Namespace.
+     * @return (Int) The Number of Configuration of the Namespace.
      * 
      */
     private Integer configCount;
     /**
-     * @return The ID of the Engine Namespace. It is formatted to `&lt;instance_id&gt;:&lt;namespace_id&gt;`.
+     * @return (String) The ID of the Engine Namespace. It is formatted to `&lt;instance_id&gt;:&lt;namespace_id&gt;`.
      * 
      */
     private String id;
     /**
-     * @return The description of the Namespace.
+     * @return (String) The description of the Namespace.
      * 
      */
     private String namespaceDesc;
     /**
-     * @return The id of Namespace.
+     * @return (String) The id of Namespace.
      * 
      */
     private String namespaceId;
     /**
-     * @return The name of the Namespace.
+     * @return (String) The name of the Namespace.
      * 
      */
     private String namespaceShowName;
     /**
-     * @return The Quota of the Namespace.
+     * @return (Int) The Quota of the Namespace.
      * 
      */
     private Integer quota;
     /**
-     * @return The number of active services.
+     * @return (String) The number of active services.
      * 
      */
     private String serviceCount;
     /**
-     * @return The type of the Namespace, the value is as follows:
+     * @return (Int) The type of the Namespace, the value is as follows:
      * - &#39;0&#39;: Global Configuration.
      * - &#39;1&#39;: default namespace.
      * - &#39;2&#39;: Custom Namespace.
@@ -57,56 +57,56 @@ public final class GetEngineNamespacesNamespace {
 
     private GetEngineNamespacesNamespace() {}
     /**
-     * @return The Number of Configuration of the Namespace.
+     * @return (Int) The Number of Configuration of the Namespace.
      * 
      */
     public Integer configCount() {
         return this.configCount;
     }
     /**
-     * @return The ID of the Engine Namespace. It is formatted to `&lt;instance_id&gt;:&lt;namespace_id&gt;`.
+     * @return (String) The ID of the Engine Namespace. It is formatted to `&lt;instance_id&gt;:&lt;namespace_id&gt;`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The description of the Namespace.
+     * @return (String) The description of the Namespace.
      * 
      */
     public String namespaceDesc() {
         return this.namespaceDesc;
     }
     /**
-     * @return The id of Namespace.
+     * @return (String) The id of Namespace.
      * 
      */
     public String namespaceId() {
         return this.namespaceId;
     }
     /**
-     * @return The name of the Namespace.
+     * @return (String) The name of the Namespace.
      * 
      */
     public String namespaceShowName() {
         return this.namespaceShowName;
     }
     /**
-     * @return The Quota of the Namespace.
+     * @return (Int) The Quota of the Namespace.
      * 
      */
     public Integer quota() {
         return this.quota;
     }
     /**
-     * @return The number of active services.
+     * @return (String) The number of active services.
      * 
      */
     public String serviceCount() {
         return this.serviceCount;
     }
     /**
-     * @return The type of the Namespace, the value is as follows:
+     * @return (Int) The type of the Namespace, the value is as follows:
      * - &#39;0&#39;: Global Configuration.
      * - &#39;1&#39;: default namespace.
      * - &#39;2&#39;: Custom Namespace.

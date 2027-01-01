@@ -13,7 +13,7 @@ import (
 
 // This data source provides Threat Detection Honeypot Preset available to the user.
 //
-// > **NOTE:** Available in 1.195.0+
+// > **NOTE:** Available since v1.195.0.
 //
 // ## Example Usage
 //
@@ -35,7 +35,7 @@ import (
 //				},
 //				HoneypotImageName: pulumi.StringRef("shiro"),
 //				NodeId:            pulumi.StringRef("example_value"),
-//				PresetName:        pulumi.StringRef("apiapec_test"),
+//				PresetName:        pulumi.StringRef("apiapec_example"),
 //			}, nil)
 //			if err != nil {
 //				return err
@@ -58,16 +58,19 @@ func GetHoneypotPresets(ctx *pulumi.Context, args *GetHoneypotPresetsArgs, opts 
 
 // A collection of arguments for invoking getHoneypotPresets.
 type GetHoneypotPresetsArgs struct {
+	// The current page number.
 	CurrentPage *int `pulumi:"currentPage"`
 	// Default to `false`. Set it to `true` can output more details about resource attributes.
 	EnableDetails *bool `pulumi:"enableDetails"`
 	// Honeypot mirror name
 	HoneypotImageName *string `pulumi:"honeypotImageName"`
 	// A list of Honeypot Preset IDs.
-	Ids  []string `pulumi:"ids"`
-	Lang *string  `pulumi:"lang"`
+	Ids []string `pulumi:"ids"`
+	// The language.
+	Lang *string `pulumi:"lang"`
 	// Unique id of management node
-	NodeId   *string `pulumi:"nodeId"`
+	NodeId *string `pulumi:"nodeId"`
+	// The name of the management node.
 	NodeName *string `pulumi:"nodeName"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
@@ -81,22 +84,22 @@ type GetHoneypotPresetsArgs struct {
 type GetHoneypotPresetsResult struct {
 	CurrentPage   *int  `pulumi:"currentPage"`
 	EnableDetails *bool `pulumi:"enableDetails"`
-	// Honeypot mirror name.
+	// (String) Honeypot mirror name.
 	HoneypotImageName *string `pulumi:"honeypotImageName"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Honeypot Preset IDs.
+	// (List) A list of Honeypot Preset IDs.
 	Ids  []string `pulumi:"ids"`
 	Lang *string  `pulumi:"lang"`
-	// Unique id of management node.
+	// (String) Unique id of management node.
 	NodeId     *string `pulumi:"nodeId"`
 	NodeName   *string `pulumi:"nodeName"`
 	OutputFile *string `pulumi:"outputFile"`
 	PageNumber *int    `pulumi:"pageNumber"`
 	PageSize   *int    `pulumi:"pageSize"`
-	// Honeypot template custom name.
+	// (String) Honeypot template custom name.
 	PresetName *string `pulumi:"presetName"`
-	// A list of Honeypot Preset Entries. Each element contains the following attributes:
+	// A list of Honeypot Preset Entries.
 	Presets []GetHoneypotPresetsPreset `pulumi:"presets"`
 }
 
@@ -107,16 +110,19 @@ func GetHoneypotPresetsOutput(ctx *pulumi.Context, args GetHoneypotPresetsOutput
 
 // A collection of arguments for invoking getHoneypotPresets.
 type GetHoneypotPresetsOutputArgs struct {
+	// The current page number.
 	CurrentPage pulumi.IntPtrInput `pulumi:"currentPage"`
 	// Default to `false`. Set it to `true` can output more details about resource attributes.
 	EnableDetails pulumi.BoolPtrInput `pulumi:"enableDetails"`
 	// Honeypot mirror name
 	HoneypotImageName pulumi.StringPtrInput `pulumi:"honeypotImageName"`
 	// A list of Honeypot Preset IDs.
-	Ids  pulumi.StringArrayInput `pulumi:"ids"`
-	Lang pulumi.StringPtrInput   `pulumi:"lang"`
+	Ids pulumi.StringArrayInput `pulumi:"ids"`
+	// The language.
+	Lang pulumi.StringPtrInput `pulumi:"lang"`
 	// Unique id of management node
-	NodeId   pulumi.StringPtrInput `pulumi:"nodeId"`
+	NodeId pulumi.StringPtrInput `pulumi:"nodeId"`
+	// The name of the management node.
 	NodeName pulumi.StringPtrInput `pulumi:"nodeName"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
@@ -153,7 +159,7 @@ func (o GetHoneypotPresetsResultOutput) EnableDetails() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetHoneypotPresetsResult) *bool { return v.EnableDetails }).(pulumi.BoolPtrOutput)
 }
 
-// Honeypot mirror name.
+// (String) Honeypot mirror name.
 func (o GetHoneypotPresetsResultOutput) HoneypotImageName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetHoneypotPresetsResult) *string { return v.HoneypotImageName }).(pulumi.StringPtrOutput)
 }
@@ -163,7 +169,7 @@ func (o GetHoneypotPresetsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHoneypotPresetsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Honeypot Preset IDs.
+// (List) A list of Honeypot Preset IDs.
 func (o GetHoneypotPresetsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetHoneypotPresetsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -172,7 +178,7 @@ func (o GetHoneypotPresetsResultOutput) Lang() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetHoneypotPresetsResult) *string { return v.Lang }).(pulumi.StringPtrOutput)
 }
 
-// Unique id of management node.
+// (String) Unique id of management node.
 func (o GetHoneypotPresetsResultOutput) NodeId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetHoneypotPresetsResult) *string { return v.NodeId }).(pulumi.StringPtrOutput)
 }
@@ -193,12 +199,12 @@ func (o GetHoneypotPresetsResultOutput) PageSize() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetHoneypotPresetsResult) *int { return v.PageSize }).(pulumi.IntPtrOutput)
 }
 
-// Honeypot template custom name.
+// (String) Honeypot template custom name.
 func (o GetHoneypotPresetsResultOutput) PresetName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetHoneypotPresetsResult) *string { return v.PresetName }).(pulumi.StringPtrOutput)
 }
 
-// A list of Honeypot Preset Entries. Each element contains the following attributes:
+// A list of Honeypot Preset Entries.
 func (o GetHoneypotPresetsResultOutput) Presets() GetHoneypotPresetsPresetArrayOutput {
 	return o.ApplyT(func(v GetHoneypotPresetsResult) []GetHoneypotPresetsPreset { return v.Presets }).(GetHoneypotPresetsPresetArrayOutput)
 }

@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.ThreatDetection.Outputs
     public sealed class GetBaselineStrategiesStrategyResult
     {
         /// <summary>
-        /// The ID of the baseline check policy.
+        /// (String) The ID of the baseline check policy.
         /// </summary>
         public readonly string BaselineStrategyId;
         /// <summary>
-        /// Policy name.
+        /// (String) Policy name.
         /// </summary>
         public readonly string BaselineStrategyName;
         /// <summary>
@@ -26,11 +26,11 @@ namespace Pulumi.AliCloud.ThreatDetection.Outputs
         /// </summary>
         public readonly string CustomType;
         /// <summary>
-        /// The detection period of the policy.
+        /// (Int) The detection period of the policy.
         /// </summary>
         public readonly int CycleDays;
         /// <summary>
-        /// The detection period of the policy. Value:
+        /// (Int) The detection period of the policy. Value:
         /// * **0**: 0:00~06:00
         /// * **6**: 6:00~12:00
         /// * *12**: 12:00~18:00
@@ -38,18 +38,24 @@ namespace Pulumi.AliCloud.ThreatDetection.Outputs
         /// </summary>
         public readonly int CycleStartTime;
         /// <summary>
-        /// The baseline check policy execution end time.
+        /// (String) The baseline check policy execution end time.
         /// </summary>
         public readonly string EndTime;
         /// <summary>
-        /// The ID of the baseline check policy.
+        /// (String) The ID of the baseline check policy.
         /// </summary>
         public readonly string Id;
+        /// <summary>
+        /// (String) The risk sub type name of the baseline check policy.
+        /// </summary>
         public readonly string RiskSubTypeName;
         /// <summary>
-        /// The baseline check policy start time.
+        /// (String) The baseline check policy start time.
         /// </summary>
         public readonly string StartTime;
+        /// <summary>
+        /// (String) The target type of the baseline check policy.
+        /// </summary>
         public readonly string TargetType;
 
         [OutputConstructor]

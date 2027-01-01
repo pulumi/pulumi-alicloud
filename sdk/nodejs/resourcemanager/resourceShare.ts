@@ -84,7 +84,7 @@ export class ResourceShare extends pulumi.CustomResource {
      */
     declare public readonly allowExternalTargets: pulumi.Output<boolean | undefined>;
     /**
-     * The create time of resource share.
+     * (String) The create time of resource share.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -112,7 +112,7 @@ export class ResourceShare extends pulumi.CustomResource {
      */
     declare public readonly resourceShareName: pulumi.Output<string>;
     /**
-     * The owner of resource share,  `Self` and `OtherAccounts`.
+     * (String) The owner of resource share,  `Self` and `OtherAccounts`.
      */
     declare public /*out*/ readonly resourceShareOwner: pulumi.Output<string>;
     /**
@@ -122,7 +122,7 @@ export class ResourceShare extends pulumi.CustomResource {
      */
     declare public readonly resources: pulumi.Output<outputs.resourcemanager.ResourceShareResource[] | undefined>;
     /**
-     * The status of resource share.  `Active`,`Deleted` and `Deleting`.
+     * (String) The status of resource share.  `Active`,`Deleted` and `Deleting`.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -195,7 +195,7 @@ export interface ResourceShareState {
      */
     allowExternalTargets?: pulumi.Input<boolean | undefined>;
     /**
-     * The create time of resource share.
+     * (String) The create time of resource share.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -223,7 +223,7 @@ export interface ResourceShareState {
      */
     resourceShareName?: pulumi.Input<string | undefined>;
     /**
-     * The owner of resource share,  `Self` and `OtherAccounts`.
+     * (String) The owner of resource share,  `Self` and `OtherAccounts`.
      */
     resourceShareOwner?: pulumi.Input<string | undefined>;
     /**
@@ -233,7 +233,7 @@ export interface ResourceShareState {
      */
     resources?: pulumi.Input<pulumi.Input<inputs.resourcemanager.ResourceShareResource>[] | undefined>;
     /**
-     * The status of resource share.  `Active`,`Deleted` and `Deleting`.
+     * (String) The status of resource share.  `Active`,`Deleted` and `Deleting`.
      */
     status?: pulumi.Input<string | undefined>;
     /**

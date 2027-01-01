@@ -14,39 +14,39 @@ namespace Pulumi.AliCloud.Vpn.Outputs
     public sealed class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigResult
     {
         /// <summary>
-        /// The authentication algorithm negotiated in the first stage. Values: **md5**, **sha1**, **sha256**, **sha384**, **sha512**. Default value: **sha1**.
+        /// (String) The authentication algorithm negotiated in the first stage. Values: **md5**, **sha1**, **sha256**, **sha384**, **sha512**. Default value: `Sha1`.
         /// </summary>
         public readonly string IkeAuthAlg;
         /// <summary>
-        /// The encryption algorithm negotiated in the first stage. Value: **aes**, **aes192**, **aes256**, **des**, or **3des**. Default value: **aes**.
+        /// (String) The encryption algorithm negotiated in the first stage. Value: **aes**, **aes192**, **aes256**, **des**, or **3des**. Default value: `Aes`.
         /// </summary>
         public readonly string IkeEncAlg;
         /// <summary>
-        /// The life cycle of SA negotiated in the first stage. Unit: seconds.Value range: **0** to **86400**. Default value: **86400**.
+        /// (Int) The life cycle of SA negotiated in the first stage. Unit: seconds.Value range: **0** to **86400**. Default value: `86400`.
         /// </summary>
         public readonly int IkeLifetime;
         /// <summary>
-        /// IKE version of the negotiation mode. Value: **main** or **aggressive**. Default value: **main**.-**main**: main mode, high security during negotiation.-**aggressive**: Savage mode, fast negotiation and high negotiation success rate.
+        /// (String) IKE version of the negotiation mode. Valid values: `Main` and `Aggressive`. Default value: `Main`. `Main` is the main mode, which gives high security during negotiation; `Aggressive` is the aggressive mode, which negotiates fast and has a high negotiation success rate.
         /// </summary>
         public readonly string IkeMode;
         /// <summary>
-        /// The first stage negotiates the Diffie-Hellman key exchange algorithm used. Default value: **group2**.Values: **group1**, **group2**, **group5**, **group14**.
+        /// (String) The first stage negotiates the Diffie-Hellman key exchange algorithm used. Valid values: `Group1`, `Group2`, `Group5` and `Group14`. Default value: `Group2`.
         /// </summary>
         public readonly string IkePfs;
         /// <summary>
-        /// Version of the IKE protocol. Value: **ikev1** or **ikev2**. Default value: **ikev2**.Compared with IKEv1, IKEv2 simplifies the SA negotiation process and provides better support for multiple network segments.
+        /// (String) Version of the IKE protocol. Valid values: `Ikev1` and `Ikev2`. Default value: `Ikev2`. Compared with IKEv1, IKEv2 simplifies the SA negotiation process and provides better support for multiple network segments.
         /// </summary>
         public readonly string IkeVersion;
         /// <summary>
-        /// The identifier of the local end of the tunnel (Alibaba Cloud side), which is used for the first phase of negotiation. The length is limited to 100 characters and cannot contain spaces. The default value is the IP address of the tunnel.**LocalId** supports the FQDN format. If you use the FQDN format, we recommend that you select **aggressive** (barbaric mode) as the negotiation mode.
+        /// (String) The identifier of the local end of the tunnel (Alibaba Cloud side), which is used for the first phase of negotiation. The length is limited to 100 characters and cannot contain spaces. The default value is the IP address of the tunnel.**LocalId** supports the FQDN format. If you use the FQDN format, we recommend that you select **aggressive** (barbaric mode) as the negotiation mode.
         /// </summary>
         public readonly string LocalId;
         /// <summary>
-        /// The pre-shared key is used for identity authentication between the tunnel and the tunnel peer.-The key can be 1 to 100 characters in length. It supports numbers, upper and lower case English letters, and characters on the right. It cannot contain spaces. '''~! \'@#$%^&amp; *()_-+ ={}[]|;:',./? '''-If you do not specify a pre-shared key, the system randomly generates a 16-bit string as the pre-shared key. &gt; The pre-shared key of the tunnel and the tunnel peer must be the same, otherwise the system cannot establish the tunnel normally.
+        /// (String) The pre-shared key is used for identity authentication between the tunnel and the tunnel peer.-The key can be 1 to 100 characters in length. It supports numbers, upper and lower case English letters, and characters on the right. It cannot contain spaces. '''~! \'@#$%^&amp; *()_-+ ={}[]|;:',./? '''-If you do not specify a pre-shared key, the system randomly generates a 16-bit string as the pre-shared key. &gt; The pre-shared key of the tunnel and the tunnel peer must be the same, otherwise the system cannot establish the tunnel normally.
         /// </summary>
         public readonly string Psk;
         /// <summary>
-        /// Identifier of the tunnel peer, which is used for the first-stage negotiation. The length is limited to 100 characters and cannot contain spaces. The default value is the IP address of the user gateway associated with the tunnel.- **RemoteId** supports the FQDN format. If you use the FQDN format, we recommend that you select **aggressive** (barbaric mode) as the negotiation mode.
+        /// (String) Identifier of the tunnel peer, which is used for the first-stage negotiation. The length is limited to 100 characters and cannot contain spaces. The default value is the IP address of the user gateway associated with the tunnel.- **RemoteId** supports the FQDN format. If you use the FQDN format, we recommend that you select **aggressive** (barbaric mode) as the negotiation mode.
         /// </summary>
         public readonly string RemoteId;
 

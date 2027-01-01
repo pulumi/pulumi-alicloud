@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.CS.Outputs
     public sealed class GetRegistryEnterpriseReposRepoResult
     {
         /// <summary>
-        /// The ID of the Repository.
+        /// (String) The ID of the Repository.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -22,7 +22,7 @@ namespace Pulumi.AliCloud.CS.Outputs
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// The name of the Repository.
+        /// (String) The name of the Repository.
         /// </summary>
         public readonly string Name;
         /// <summary>
@@ -30,15 +30,15 @@ namespace Pulumi.AliCloud.CS.Outputs
         /// </summary>
         public readonly string Namespace;
         /// <summary>
-        /// The type of the Repository.
+        /// (String) The type of the Repository.
         /// </summary>
         public readonly string RepoType;
         /// <summary>
-        /// The summary of the Repository.
+        /// (String) The summary of the Repository.
         /// </summary>
         public readonly string Summary;
         /// <summary>
-        /// A list of image tags belong to this Repository. **Note:** `Tags` takes effect only if `EnableDetails` is set to `True`.
+        /// A list of image tags belong to this Repository.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetRegistryEnterpriseReposRepoTagResult> Tags;
 

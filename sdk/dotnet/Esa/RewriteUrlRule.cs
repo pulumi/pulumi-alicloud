@@ -86,7 +86,7 @@ namespace Pulumi.AliCloud.Esa
     public partial class RewriteUrlRule : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// ConfigId
+        /// (Int) ConfigId
         /// </summary>
         [Output("configId")]
         public Output<int> ConfigId { get; private set; } = null!;
@@ -116,7 +116,7 @@ namespace Pulumi.AliCloud.Esa
         public Output<string?> Rule { get; private set; } = null!;
 
         /// <summary>
-        /// Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
+        /// Rule switch. When adding global configuration, this parameter does not need to be set. Value range: Valid values: `On`, `Off`.
         /// ‒ on: open.
         /// ‒ off: close.
         /// </summary>
@@ -224,7 +224,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? Rule { get; set; }
 
         /// <summary>
-        /// Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
+        /// Rule switch. When adding global configuration, this parameter does not need to be set. Value range: Valid values: `On`, `Off`.
         /// ‒ on: open.
         /// ‒ off: close.
         /// </summary>
@@ -270,7 +270,7 @@ namespace Pulumi.AliCloud.Esa
     public sealed class RewriteUrlRuleState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// ConfigId
+        /// (Int) ConfigId
         /// </summary>
         [Input("configId")]
         public Input<int>? ConfigId { get; set; }
@@ -300,7 +300,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? Rule { get; set; }
 
         /// <summary>
-        /// Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
+        /// Rule switch. When adding global configuration, this parameter does not need to be set. Value range: Valid values: `On`, `Off`.
         /// ‒ on: open.
         /// ‒ off: close.
         /// </summary>

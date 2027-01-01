@@ -13,8 +13,645 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type AddonReleaseEntityRules struct {
+	// A collection of entity types.
+	EntityTypes []string `pulumi:"entityTypes"`
+	// The property matching rules. See `fieldRules` below.
+	FieldRules []AddonReleaseEntityRulesFieldRule `pulumi:"fieldRules"`
+	// A collection of instance IDs.
+	InstanceIds []string `pulumi:"instanceIds"`
+	// A collection of IP address matching rules. See `ipMatchRule` below.
+	IpMatchRule *AddonReleaseEntityRulesIpMatchRule `pulumi:"ipMatchRule"`
+	// A collection of region IDs. To match entities in all regions, leave the argument empty (`[]`) or omit it. Do not pass an empty string element such as `[""]`: it is rejected at plan time, because the server would otherwise return an HTTP 500 error.
+	RegionIds []string `pulumi:"regionIds"`
+	// The resource group ID.
+	ResourceGroupId *string `pulumi:"resourceGroupId"`
+	// The tag-based service discovery rules. See `tags` below.
+	Tags []AddonReleaseEntityRulesTag `pulumi:"tags"`
+}
+
+// AddonReleaseEntityRulesInput is an input type that accepts AddonReleaseEntityRulesArgs and AddonReleaseEntityRulesOutput values.
+// You can construct a concrete instance of `AddonReleaseEntityRulesInput` via:
+//
+//	AddonReleaseEntityRulesArgs{...}
+type AddonReleaseEntityRulesInput interface {
+	pulumi.Input
+
+	ToAddonReleaseEntityRulesOutput() AddonReleaseEntityRulesOutput
+	ToAddonReleaseEntityRulesOutputWithContext(context.Context) AddonReleaseEntityRulesOutput
+}
+
+type AddonReleaseEntityRulesArgs struct {
+	// A collection of entity types.
+	EntityTypes pulumi.StringArrayInput `pulumi:"entityTypes"`
+	// The property matching rules. See `fieldRules` below.
+	FieldRules AddonReleaseEntityRulesFieldRuleArrayInput `pulumi:"fieldRules"`
+	// A collection of instance IDs.
+	InstanceIds pulumi.StringArrayInput `pulumi:"instanceIds"`
+	// A collection of IP address matching rules. See `ipMatchRule` below.
+	IpMatchRule AddonReleaseEntityRulesIpMatchRulePtrInput `pulumi:"ipMatchRule"`
+	// A collection of region IDs. To match entities in all regions, leave the argument empty (`[]`) or omit it. Do not pass an empty string element such as `[""]`: it is rejected at plan time, because the server would otherwise return an HTTP 500 error.
+	RegionIds pulumi.StringArrayInput `pulumi:"regionIds"`
+	// The resource group ID.
+	ResourceGroupId pulumi.StringPtrInput `pulumi:"resourceGroupId"`
+	// The tag-based service discovery rules. See `tags` below.
+	Tags AddonReleaseEntityRulesTagArrayInput `pulumi:"tags"`
+}
+
+func (AddonReleaseEntityRulesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AddonReleaseEntityRules)(nil)).Elem()
+}
+
+func (i AddonReleaseEntityRulesArgs) ToAddonReleaseEntityRulesOutput() AddonReleaseEntityRulesOutput {
+	return i.ToAddonReleaseEntityRulesOutputWithContext(context.Background())
+}
+
+func (i AddonReleaseEntityRulesArgs) ToAddonReleaseEntityRulesOutputWithContext(ctx context.Context) AddonReleaseEntityRulesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AddonReleaseEntityRulesOutput)
+}
+
+func (i AddonReleaseEntityRulesArgs) ToAddonReleaseEntityRulesPtrOutput() AddonReleaseEntityRulesPtrOutput {
+	return i.ToAddonReleaseEntityRulesPtrOutputWithContext(context.Background())
+}
+
+func (i AddonReleaseEntityRulesArgs) ToAddonReleaseEntityRulesPtrOutputWithContext(ctx context.Context) AddonReleaseEntityRulesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AddonReleaseEntityRulesOutput).ToAddonReleaseEntityRulesPtrOutputWithContext(ctx)
+}
+
+// AddonReleaseEntityRulesPtrInput is an input type that accepts AddonReleaseEntityRulesArgs, AddonReleaseEntityRulesPtr and AddonReleaseEntityRulesPtrOutput values.
+// You can construct a concrete instance of `AddonReleaseEntityRulesPtrInput` via:
+//
+//	        AddonReleaseEntityRulesArgs{...}
+//
+//	or:
+//
+//	        nil
+type AddonReleaseEntityRulesPtrInput interface {
+	pulumi.Input
+
+	ToAddonReleaseEntityRulesPtrOutput() AddonReleaseEntityRulesPtrOutput
+	ToAddonReleaseEntityRulesPtrOutputWithContext(context.Context) AddonReleaseEntityRulesPtrOutput
+}
+
+type addonReleaseEntityRulesPtrType AddonReleaseEntityRulesArgs
+
+func AddonReleaseEntityRulesPtr(v *AddonReleaseEntityRulesArgs) AddonReleaseEntityRulesPtrInput {
+	return (*addonReleaseEntityRulesPtrType)(v)
+}
+
+func (*addonReleaseEntityRulesPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AddonReleaseEntityRules)(nil)).Elem()
+}
+
+func (i *addonReleaseEntityRulesPtrType) ToAddonReleaseEntityRulesPtrOutput() AddonReleaseEntityRulesPtrOutput {
+	return i.ToAddonReleaseEntityRulesPtrOutputWithContext(context.Background())
+}
+
+func (i *addonReleaseEntityRulesPtrType) ToAddonReleaseEntityRulesPtrOutputWithContext(ctx context.Context) AddonReleaseEntityRulesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AddonReleaseEntityRulesPtrOutput)
+}
+
+type AddonReleaseEntityRulesOutput struct{ *pulumi.OutputState }
+
+func (AddonReleaseEntityRulesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AddonReleaseEntityRules)(nil)).Elem()
+}
+
+func (o AddonReleaseEntityRulesOutput) ToAddonReleaseEntityRulesOutput() AddonReleaseEntityRulesOutput {
+	return o
+}
+
+func (o AddonReleaseEntityRulesOutput) ToAddonReleaseEntityRulesOutputWithContext(ctx context.Context) AddonReleaseEntityRulesOutput {
+	return o
+}
+
+func (o AddonReleaseEntityRulesOutput) ToAddonReleaseEntityRulesPtrOutput() AddonReleaseEntityRulesPtrOutput {
+	return o.ToAddonReleaseEntityRulesPtrOutputWithContext(context.Background())
+}
+
+func (o AddonReleaseEntityRulesOutput) ToAddonReleaseEntityRulesPtrOutputWithContext(ctx context.Context) AddonReleaseEntityRulesPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AddonReleaseEntityRules) *AddonReleaseEntityRules {
+		return &v
+	}).(AddonReleaseEntityRulesPtrOutput)
+}
+
+// A collection of entity types.
+func (o AddonReleaseEntityRulesOutput) EntityTypes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v AddonReleaseEntityRules) []string { return v.EntityTypes }).(pulumi.StringArrayOutput)
+}
+
+// The property matching rules. See `fieldRules` below.
+func (o AddonReleaseEntityRulesOutput) FieldRules() AddonReleaseEntityRulesFieldRuleArrayOutput {
+	return o.ApplyT(func(v AddonReleaseEntityRules) []AddonReleaseEntityRulesFieldRule { return v.FieldRules }).(AddonReleaseEntityRulesFieldRuleArrayOutput)
+}
+
+// A collection of instance IDs.
+func (o AddonReleaseEntityRulesOutput) InstanceIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v AddonReleaseEntityRules) []string { return v.InstanceIds }).(pulumi.StringArrayOutput)
+}
+
+// A collection of IP address matching rules. See `ipMatchRule` below.
+func (o AddonReleaseEntityRulesOutput) IpMatchRule() AddonReleaseEntityRulesIpMatchRulePtrOutput {
+	return o.ApplyT(func(v AddonReleaseEntityRules) *AddonReleaseEntityRulesIpMatchRule { return v.IpMatchRule }).(AddonReleaseEntityRulesIpMatchRulePtrOutput)
+}
+
+// A collection of region IDs. To match entities in all regions, leave the argument empty (`[]`) or omit it. Do not pass an empty string element such as `[""]`: it is rejected at plan time, because the server would otherwise return an HTTP 500 error.
+func (o AddonReleaseEntityRulesOutput) RegionIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v AddonReleaseEntityRules) []string { return v.RegionIds }).(pulumi.StringArrayOutput)
+}
+
+// The resource group ID.
+func (o AddonReleaseEntityRulesOutput) ResourceGroupId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AddonReleaseEntityRules) *string { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
+}
+
+// The tag-based service discovery rules. See `tags` below.
+func (o AddonReleaseEntityRulesOutput) Tags() AddonReleaseEntityRulesTagArrayOutput {
+	return o.ApplyT(func(v AddonReleaseEntityRules) []AddonReleaseEntityRulesTag { return v.Tags }).(AddonReleaseEntityRulesTagArrayOutput)
+}
+
+type AddonReleaseEntityRulesPtrOutput struct{ *pulumi.OutputState }
+
+func (AddonReleaseEntityRulesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AddonReleaseEntityRules)(nil)).Elem()
+}
+
+func (o AddonReleaseEntityRulesPtrOutput) ToAddonReleaseEntityRulesPtrOutput() AddonReleaseEntityRulesPtrOutput {
+	return o
+}
+
+func (o AddonReleaseEntityRulesPtrOutput) ToAddonReleaseEntityRulesPtrOutputWithContext(ctx context.Context) AddonReleaseEntityRulesPtrOutput {
+	return o
+}
+
+func (o AddonReleaseEntityRulesPtrOutput) Elem() AddonReleaseEntityRulesOutput {
+	return o.ApplyT(func(v *AddonReleaseEntityRules) AddonReleaseEntityRules {
+		if v != nil {
+			return *v
+		}
+		var ret AddonReleaseEntityRules
+		return ret
+	}).(AddonReleaseEntityRulesOutput)
+}
+
+// A collection of entity types.
+func (o AddonReleaseEntityRulesPtrOutput) EntityTypes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *AddonReleaseEntityRules) []string {
+		if v == nil {
+			return nil
+		}
+		return v.EntityTypes
+	}).(pulumi.StringArrayOutput)
+}
+
+// The property matching rules. See `fieldRules` below.
+func (o AddonReleaseEntityRulesPtrOutput) FieldRules() AddonReleaseEntityRulesFieldRuleArrayOutput {
+	return o.ApplyT(func(v *AddonReleaseEntityRules) []AddonReleaseEntityRulesFieldRule {
+		if v == nil {
+			return nil
+		}
+		return v.FieldRules
+	}).(AddonReleaseEntityRulesFieldRuleArrayOutput)
+}
+
+// A collection of instance IDs.
+func (o AddonReleaseEntityRulesPtrOutput) InstanceIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *AddonReleaseEntityRules) []string {
+		if v == nil {
+			return nil
+		}
+		return v.InstanceIds
+	}).(pulumi.StringArrayOutput)
+}
+
+// A collection of IP address matching rules. See `ipMatchRule` below.
+func (o AddonReleaseEntityRulesPtrOutput) IpMatchRule() AddonReleaseEntityRulesIpMatchRulePtrOutput {
+	return o.ApplyT(func(v *AddonReleaseEntityRules) *AddonReleaseEntityRulesIpMatchRule {
+		if v == nil {
+			return nil
+		}
+		return v.IpMatchRule
+	}).(AddonReleaseEntityRulesIpMatchRulePtrOutput)
+}
+
+// A collection of region IDs. To match entities in all regions, leave the argument empty (`[]`) or omit it. Do not pass an empty string element such as `[""]`: it is rejected at plan time, because the server would otherwise return an HTTP 500 error.
+func (o AddonReleaseEntityRulesPtrOutput) RegionIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *AddonReleaseEntityRules) []string {
+		if v == nil {
+			return nil
+		}
+		return v.RegionIds
+	}).(pulumi.StringArrayOutput)
+}
+
+// The resource group ID.
+func (o AddonReleaseEntityRulesPtrOutput) ResourceGroupId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AddonReleaseEntityRules) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ResourceGroupId
+	}).(pulumi.StringPtrOutput)
+}
+
+// The tag-based service discovery rules. See `tags` below.
+func (o AddonReleaseEntityRulesPtrOutput) Tags() AddonReleaseEntityRulesTagArrayOutput {
+	return o.ApplyT(func(v *AddonReleaseEntityRules) []AddonReleaseEntityRulesTag {
+		if v == nil {
+			return nil
+		}
+		return v.Tags
+	}).(AddonReleaseEntityRulesTagArrayOutput)
+}
+
+type AddonReleaseEntityRulesFieldRule struct {
+	// The key of the property.
+	FieldKey *string `pulumi:"fieldKey"`
+	// A collection of property values.
+	FieldValues []string `pulumi:"fieldValues"`
+	// The operation. Valid values: `in`, `notIn`, `equals`, `startWith`, `endWith`, `inAll`, `notExist`.
+	Op *string `pulumi:"op"`
+}
+
+// AddonReleaseEntityRulesFieldRuleInput is an input type that accepts AddonReleaseEntityRulesFieldRuleArgs and AddonReleaseEntityRulesFieldRuleOutput values.
+// You can construct a concrete instance of `AddonReleaseEntityRulesFieldRuleInput` via:
+//
+//	AddonReleaseEntityRulesFieldRuleArgs{...}
+type AddonReleaseEntityRulesFieldRuleInput interface {
+	pulumi.Input
+
+	ToAddonReleaseEntityRulesFieldRuleOutput() AddonReleaseEntityRulesFieldRuleOutput
+	ToAddonReleaseEntityRulesFieldRuleOutputWithContext(context.Context) AddonReleaseEntityRulesFieldRuleOutput
+}
+
+type AddonReleaseEntityRulesFieldRuleArgs struct {
+	// The key of the property.
+	FieldKey pulumi.StringPtrInput `pulumi:"fieldKey"`
+	// A collection of property values.
+	FieldValues pulumi.StringArrayInput `pulumi:"fieldValues"`
+	// The operation. Valid values: `in`, `notIn`, `equals`, `startWith`, `endWith`, `inAll`, `notExist`.
+	Op pulumi.StringPtrInput `pulumi:"op"`
+}
+
+func (AddonReleaseEntityRulesFieldRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AddonReleaseEntityRulesFieldRule)(nil)).Elem()
+}
+
+func (i AddonReleaseEntityRulesFieldRuleArgs) ToAddonReleaseEntityRulesFieldRuleOutput() AddonReleaseEntityRulesFieldRuleOutput {
+	return i.ToAddonReleaseEntityRulesFieldRuleOutputWithContext(context.Background())
+}
+
+func (i AddonReleaseEntityRulesFieldRuleArgs) ToAddonReleaseEntityRulesFieldRuleOutputWithContext(ctx context.Context) AddonReleaseEntityRulesFieldRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AddonReleaseEntityRulesFieldRuleOutput)
+}
+
+// AddonReleaseEntityRulesFieldRuleArrayInput is an input type that accepts AddonReleaseEntityRulesFieldRuleArray and AddonReleaseEntityRulesFieldRuleArrayOutput values.
+// You can construct a concrete instance of `AddonReleaseEntityRulesFieldRuleArrayInput` via:
+//
+//	AddonReleaseEntityRulesFieldRuleArray{ AddonReleaseEntityRulesFieldRuleArgs{...} }
+type AddonReleaseEntityRulesFieldRuleArrayInput interface {
+	pulumi.Input
+
+	ToAddonReleaseEntityRulesFieldRuleArrayOutput() AddonReleaseEntityRulesFieldRuleArrayOutput
+	ToAddonReleaseEntityRulesFieldRuleArrayOutputWithContext(context.Context) AddonReleaseEntityRulesFieldRuleArrayOutput
+}
+
+type AddonReleaseEntityRulesFieldRuleArray []AddonReleaseEntityRulesFieldRuleInput
+
+func (AddonReleaseEntityRulesFieldRuleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AddonReleaseEntityRulesFieldRule)(nil)).Elem()
+}
+
+func (i AddonReleaseEntityRulesFieldRuleArray) ToAddonReleaseEntityRulesFieldRuleArrayOutput() AddonReleaseEntityRulesFieldRuleArrayOutput {
+	return i.ToAddonReleaseEntityRulesFieldRuleArrayOutputWithContext(context.Background())
+}
+
+func (i AddonReleaseEntityRulesFieldRuleArray) ToAddonReleaseEntityRulesFieldRuleArrayOutputWithContext(ctx context.Context) AddonReleaseEntityRulesFieldRuleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AddonReleaseEntityRulesFieldRuleArrayOutput)
+}
+
+type AddonReleaseEntityRulesFieldRuleOutput struct{ *pulumi.OutputState }
+
+func (AddonReleaseEntityRulesFieldRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AddonReleaseEntityRulesFieldRule)(nil)).Elem()
+}
+
+func (o AddonReleaseEntityRulesFieldRuleOutput) ToAddonReleaseEntityRulesFieldRuleOutput() AddonReleaseEntityRulesFieldRuleOutput {
+	return o
+}
+
+func (o AddonReleaseEntityRulesFieldRuleOutput) ToAddonReleaseEntityRulesFieldRuleOutputWithContext(ctx context.Context) AddonReleaseEntityRulesFieldRuleOutput {
+	return o
+}
+
+// The key of the property.
+func (o AddonReleaseEntityRulesFieldRuleOutput) FieldKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AddonReleaseEntityRulesFieldRule) *string { return v.FieldKey }).(pulumi.StringPtrOutput)
+}
+
+// A collection of property values.
+func (o AddonReleaseEntityRulesFieldRuleOutput) FieldValues() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v AddonReleaseEntityRulesFieldRule) []string { return v.FieldValues }).(pulumi.StringArrayOutput)
+}
+
+// The operation. Valid values: `in`, `notIn`, `equals`, `startWith`, `endWith`, `inAll`, `notExist`.
+func (o AddonReleaseEntityRulesFieldRuleOutput) Op() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AddonReleaseEntityRulesFieldRule) *string { return v.Op }).(pulumi.StringPtrOutput)
+}
+
+type AddonReleaseEntityRulesFieldRuleArrayOutput struct{ *pulumi.OutputState }
+
+func (AddonReleaseEntityRulesFieldRuleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AddonReleaseEntityRulesFieldRule)(nil)).Elem()
+}
+
+func (o AddonReleaseEntityRulesFieldRuleArrayOutput) ToAddonReleaseEntityRulesFieldRuleArrayOutput() AddonReleaseEntityRulesFieldRuleArrayOutput {
+	return o
+}
+
+func (o AddonReleaseEntityRulesFieldRuleArrayOutput) ToAddonReleaseEntityRulesFieldRuleArrayOutputWithContext(ctx context.Context) AddonReleaseEntityRulesFieldRuleArrayOutput {
+	return o
+}
+
+func (o AddonReleaseEntityRulesFieldRuleArrayOutput) Index(i pulumi.IntInput) AddonReleaseEntityRulesFieldRuleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AddonReleaseEntityRulesFieldRule {
+		return vs[0].([]AddonReleaseEntityRulesFieldRule)[vs[1].(int)]
+	}).(AddonReleaseEntityRulesFieldRuleOutput)
+}
+
+type AddonReleaseEntityRulesIpMatchRule struct {
+	// The CIDR block to match against.
+	IpCidr *string `pulumi:"ipCidr"`
+	// The key of the IP address field.
+	IpFieldKey *string `pulumi:"ipFieldKey"`
+}
+
+// AddonReleaseEntityRulesIpMatchRuleInput is an input type that accepts AddonReleaseEntityRulesIpMatchRuleArgs and AddonReleaseEntityRulesIpMatchRuleOutput values.
+// You can construct a concrete instance of `AddonReleaseEntityRulesIpMatchRuleInput` via:
+//
+//	AddonReleaseEntityRulesIpMatchRuleArgs{...}
+type AddonReleaseEntityRulesIpMatchRuleInput interface {
+	pulumi.Input
+
+	ToAddonReleaseEntityRulesIpMatchRuleOutput() AddonReleaseEntityRulesIpMatchRuleOutput
+	ToAddonReleaseEntityRulesIpMatchRuleOutputWithContext(context.Context) AddonReleaseEntityRulesIpMatchRuleOutput
+}
+
+type AddonReleaseEntityRulesIpMatchRuleArgs struct {
+	// The CIDR block to match against.
+	IpCidr pulumi.StringPtrInput `pulumi:"ipCidr"`
+	// The key of the IP address field.
+	IpFieldKey pulumi.StringPtrInput `pulumi:"ipFieldKey"`
+}
+
+func (AddonReleaseEntityRulesIpMatchRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AddonReleaseEntityRulesIpMatchRule)(nil)).Elem()
+}
+
+func (i AddonReleaseEntityRulesIpMatchRuleArgs) ToAddonReleaseEntityRulesIpMatchRuleOutput() AddonReleaseEntityRulesIpMatchRuleOutput {
+	return i.ToAddonReleaseEntityRulesIpMatchRuleOutputWithContext(context.Background())
+}
+
+func (i AddonReleaseEntityRulesIpMatchRuleArgs) ToAddonReleaseEntityRulesIpMatchRuleOutputWithContext(ctx context.Context) AddonReleaseEntityRulesIpMatchRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AddonReleaseEntityRulesIpMatchRuleOutput)
+}
+
+func (i AddonReleaseEntityRulesIpMatchRuleArgs) ToAddonReleaseEntityRulesIpMatchRulePtrOutput() AddonReleaseEntityRulesIpMatchRulePtrOutput {
+	return i.ToAddonReleaseEntityRulesIpMatchRulePtrOutputWithContext(context.Background())
+}
+
+func (i AddonReleaseEntityRulesIpMatchRuleArgs) ToAddonReleaseEntityRulesIpMatchRulePtrOutputWithContext(ctx context.Context) AddonReleaseEntityRulesIpMatchRulePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AddonReleaseEntityRulesIpMatchRuleOutput).ToAddonReleaseEntityRulesIpMatchRulePtrOutputWithContext(ctx)
+}
+
+// AddonReleaseEntityRulesIpMatchRulePtrInput is an input type that accepts AddonReleaseEntityRulesIpMatchRuleArgs, AddonReleaseEntityRulesIpMatchRulePtr and AddonReleaseEntityRulesIpMatchRulePtrOutput values.
+// You can construct a concrete instance of `AddonReleaseEntityRulesIpMatchRulePtrInput` via:
+//
+//	        AddonReleaseEntityRulesIpMatchRuleArgs{...}
+//
+//	or:
+//
+//	        nil
+type AddonReleaseEntityRulesIpMatchRulePtrInput interface {
+	pulumi.Input
+
+	ToAddonReleaseEntityRulesIpMatchRulePtrOutput() AddonReleaseEntityRulesIpMatchRulePtrOutput
+	ToAddonReleaseEntityRulesIpMatchRulePtrOutputWithContext(context.Context) AddonReleaseEntityRulesIpMatchRulePtrOutput
+}
+
+type addonReleaseEntityRulesIpMatchRulePtrType AddonReleaseEntityRulesIpMatchRuleArgs
+
+func AddonReleaseEntityRulesIpMatchRulePtr(v *AddonReleaseEntityRulesIpMatchRuleArgs) AddonReleaseEntityRulesIpMatchRulePtrInput {
+	return (*addonReleaseEntityRulesIpMatchRulePtrType)(v)
+}
+
+func (*addonReleaseEntityRulesIpMatchRulePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AddonReleaseEntityRulesIpMatchRule)(nil)).Elem()
+}
+
+func (i *addonReleaseEntityRulesIpMatchRulePtrType) ToAddonReleaseEntityRulesIpMatchRulePtrOutput() AddonReleaseEntityRulesIpMatchRulePtrOutput {
+	return i.ToAddonReleaseEntityRulesIpMatchRulePtrOutputWithContext(context.Background())
+}
+
+func (i *addonReleaseEntityRulesIpMatchRulePtrType) ToAddonReleaseEntityRulesIpMatchRulePtrOutputWithContext(ctx context.Context) AddonReleaseEntityRulesIpMatchRulePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AddonReleaseEntityRulesIpMatchRulePtrOutput)
+}
+
+type AddonReleaseEntityRulesIpMatchRuleOutput struct{ *pulumi.OutputState }
+
+func (AddonReleaseEntityRulesIpMatchRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AddonReleaseEntityRulesIpMatchRule)(nil)).Elem()
+}
+
+func (o AddonReleaseEntityRulesIpMatchRuleOutput) ToAddonReleaseEntityRulesIpMatchRuleOutput() AddonReleaseEntityRulesIpMatchRuleOutput {
+	return o
+}
+
+func (o AddonReleaseEntityRulesIpMatchRuleOutput) ToAddonReleaseEntityRulesIpMatchRuleOutputWithContext(ctx context.Context) AddonReleaseEntityRulesIpMatchRuleOutput {
+	return o
+}
+
+func (o AddonReleaseEntityRulesIpMatchRuleOutput) ToAddonReleaseEntityRulesIpMatchRulePtrOutput() AddonReleaseEntityRulesIpMatchRulePtrOutput {
+	return o.ToAddonReleaseEntityRulesIpMatchRulePtrOutputWithContext(context.Background())
+}
+
+func (o AddonReleaseEntityRulesIpMatchRuleOutput) ToAddonReleaseEntityRulesIpMatchRulePtrOutputWithContext(ctx context.Context) AddonReleaseEntityRulesIpMatchRulePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AddonReleaseEntityRulesIpMatchRule) *AddonReleaseEntityRulesIpMatchRule {
+		return &v
+	}).(AddonReleaseEntityRulesIpMatchRulePtrOutput)
+}
+
+// The CIDR block to match against.
+func (o AddonReleaseEntityRulesIpMatchRuleOutput) IpCidr() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AddonReleaseEntityRulesIpMatchRule) *string { return v.IpCidr }).(pulumi.StringPtrOutput)
+}
+
+// The key of the IP address field.
+func (o AddonReleaseEntityRulesIpMatchRuleOutput) IpFieldKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AddonReleaseEntityRulesIpMatchRule) *string { return v.IpFieldKey }).(pulumi.StringPtrOutput)
+}
+
+type AddonReleaseEntityRulesIpMatchRulePtrOutput struct{ *pulumi.OutputState }
+
+func (AddonReleaseEntityRulesIpMatchRulePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AddonReleaseEntityRulesIpMatchRule)(nil)).Elem()
+}
+
+func (o AddonReleaseEntityRulesIpMatchRulePtrOutput) ToAddonReleaseEntityRulesIpMatchRulePtrOutput() AddonReleaseEntityRulesIpMatchRulePtrOutput {
+	return o
+}
+
+func (o AddonReleaseEntityRulesIpMatchRulePtrOutput) ToAddonReleaseEntityRulesIpMatchRulePtrOutputWithContext(ctx context.Context) AddonReleaseEntityRulesIpMatchRulePtrOutput {
+	return o
+}
+
+func (o AddonReleaseEntityRulesIpMatchRulePtrOutput) Elem() AddonReleaseEntityRulesIpMatchRuleOutput {
+	return o.ApplyT(func(v *AddonReleaseEntityRulesIpMatchRule) AddonReleaseEntityRulesIpMatchRule {
+		if v != nil {
+			return *v
+		}
+		var ret AddonReleaseEntityRulesIpMatchRule
+		return ret
+	}).(AddonReleaseEntityRulesIpMatchRuleOutput)
+}
+
+// The CIDR block to match against.
+func (o AddonReleaseEntityRulesIpMatchRulePtrOutput) IpCidr() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AddonReleaseEntityRulesIpMatchRule) *string {
+		if v == nil {
+			return nil
+		}
+		return v.IpCidr
+	}).(pulumi.StringPtrOutput)
+}
+
+// The key of the IP address field.
+func (o AddonReleaseEntityRulesIpMatchRulePtrOutput) IpFieldKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AddonReleaseEntityRulesIpMatchRule) *string {
+		if v == nil {
+			return nil
+		}
+		return v.IpFieldKey
+	}).(pulumi.StringPtrOutput)
+}
+
+type AddonReleaseEntityRulesTag struct {
+	// The operation. Valid values: `in`, `notIn`, `equals`, `startWith`, `endWith`, `inAll`, `notExist`.
+	Op *string `pulumi:"op"`
+	// The key of the tag.
+	TagKey *string `pulumi:"tagKey"`
+	// A collection of tag values.
+	TagValues []string `pulumi:"tagValues"`
+}
+
+// AddonReleaseEntityRulesTagInput is an input type that accepts AddonReleaseEntityRulesTagArgs and AddonReleaseEntityRulesTagOutput values.
+// You can construct a concrete instance of `AddonReleaseEntityRulesTagInput` via:
+//
+//	AddonReleaseEntityRulesTagArgs{...}
+type AddonReleaseEntityRulesTagInput interface {
+	pulumi.Input
+
+	ToAddonReleaseEntityRulesTagOutput() AddonReleaseEntityRulesTagOutput
+	ToAddonReleaseEntityRulesTagOutputWithContext(context.Context) AddonReleaseEntityRulesTagOutput
+}
+
+type AddonReleaseEntityRulesTagArgs struct {
+	// The operation. Valid values: `in`, `notIn`, `equals`, `startWith`, `endWith`, `inAll`, `notExist`.
+	Op pulumi.StringPtrInput `pulumi:"op"`
+	// The key of the tag.
+	TagKey pulumi.StringPtrInput `pulumi:"tagKey"`
+	// A collection of tag values.
+	TagValues pulumi.StringArrayInput `pulumi:"tagValues"`
+}
+
+func (AddonReleaseEntityRulesTagArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AddonReleaseEntityRulesTag)(nil)).Elem()
+}
+
+func (i AddonReleaseEntityRulesTagArgs) ToAddonReleaseEntityRulesTagOutput() AddonReleaseEntityRulesTagOutput {
+	return i.ToAddonReleaseEntityRulesTagOutputWithContext(context.Background())
+}
+
+func (i AddonReleaseEntityRulesTagArgs) ToAddonReleaseEntityRulesTagOutputWithContext(ctx context.Context) AddonReleaseEntityRulesTagOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AddonReleaseEntityRulesTagOutput)
+}
+
+// AddonReleaseEntityRulesTagArrayInput is an input type that accepts AddonReleaseEntityRulesTagArray and AddonReleaseEntityRulesTagArrayOutput values.
+// You can construct a concrete instance of `AddonReleaseEntityRulesTagArrayInput` via:
+//
+//	AddonReleaseEntityRulesTagArray{ AddonReleaseEntityRulesTagArgs{...} }
+type AddonReleaseEntityRulesTagArrayInput interface {
+	pulumi.Input
+
+	ToAddonReleaseEntityRulesTagArrayOutput() AddonReleaseEntityRulesTagArrayOutput
+	ToAddonReleaseEntityRulesTagArrayOutputWithContext(context.Context) AddonReleaseEntityRulesTagArrayOutput
+}
+
+type AddonReleaseEntityRulesTagArray []AddonReleaseEntityRulesTagInput
+
+func (AddonReleaseEntityRulesTagArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AddonReleaseEntityRulesTag)(nil)).Elem()
+}
+
+func (i AddonReleaseEntityRulesTagArray) ToAddonReleaseEntityRulesTagArrayOutput() AddonReleaseEntityRulesTagArrayOutput {
+	return i.ToAddonReleaseEntityRulesTagArrayOutputWithContext(context.Background())
+}
+
+func (i AddonReleaseEntityRulesTagArray) ToAddonReleaseEntityRulesTagArrayOutputWithContext(ctx context.Context) AddonReleaseEntityRulesTagArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AddonReleaseEntityRulesTagArrayOutput)
+}
+
+type AddonReleaseEntityRulesTagOutput struct{ *pulumi.OutputState }
+
+func (AddonReleaseEntityRulesTagOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AddonReleaseEntityRulesTag)(nil)).Elem()
+}
+
+func (o AddonReleaseEntityRulesTagOutput) ToAddonReleaseEntityRulesTagOutput() AddonReleaseEntityRulesTagOutput {
+	return o
+}
+
+func (o AddonReleaseEntityRulesTagOutput) ToAddonReleaseEntityRulesTagOutputWithContext(ctx context.Context) AddonReleaseEntityRulesTagOutput {
+	return o
+}
+
+// The operation. Valid values: `in`, `notIn`, `equals`, `startWith`, `endWith`, `inAll`, `notExist`.
+func (o AddonReleaseEntityRulesTagOutput) Op() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AddonReleaseEntityRulesTag) *string { return v.Op }).(pulumi.StringPtrOutput)
+}
+
+// The key of the tag.
+func (o AddonReleaseEntityRulesTagOutput) TagKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AddonReleaseEntityRulesTag) *string { return v.TagKey }).(pulumi.StringPtrOutput)
+}
+
+// A collection of tag values.
+func (o AddonReleaseEntityRulesTagOutput) TagValues() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v AddonReleaseEntityRulesTag) []string { return v.TagValues }).(pulumi.StringArrayOutput)
+}
+
+type AddonReleaseEntityRulesTagArrayOutput struct{ *pulumi.OutputState }
+
+func (AddonReleaseEntityRulesTagArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AddonReleaseEntityRulesTag)(nil)).Elem()
+}
+
+func (o AddonReleaseEntityRulesTagArrayOutput) ToAddonReleaseEntityRulesTagArrayOutput() AddonReleaseEntityRulesTagArrayOutput {
+	return o
+}
+
+func (o AddonReleaseEntityRulesTagArrayOutput) ToAddonReleaseEntityRulesTagArrayOutputWithContext(ctx context.Context) AddonReleaseEntityRulesTagArrayOutput {
+	return o
+}
+
+func (o AddonReleaseEntityRulesTagArrayOutput) Index(i pulumi.IntInput) AddonReleaseEntityRulesTagOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AddonReleaseEntityRulesTag {
+		return vs[0].([]AddonReleaseEntityRulesTag)[vs[1].(int)]
+	}).(AddonReleaseEntityRulesTagOutput)
+}
+
 type AlarmCompositeExpression struct {
-	// The relationship between the trigger conditions for multiple metrics. Valid values: `&&`, `||`.
+	// The relationship between the trigger conditions for multiple metrics. Valid values: `&&`.
 	ExpressionListJoin *string `pulumi:"expressionListJoin"`
 	// The trigger conditions that are created in standard mode. See `expressionList` below.
 	ExpressionLists []AlarmCompositeExpressionExpressionList `pulumi:"expressionLists"`
@@ -38,7 +675,7 @@ type AlarmCompositeExpressionInput interface {
 }
 
 type AlarmCompositeExpressionArgs struct {
-	// The relationship between the trigger conditions for multiple metrics. Valid values: `&&`, `||`.
+	// The relationship between the trigger conditions for multiple metrics. Valid values: `&&`.
 	ExpressionListJoin pulumi.StringPtrInput `pulumi:"expressionListJoin"`
 	// The trigger conditions that are created in standard mode. See `expressionList` below.
 	ExpressionLists AlarmCompositeExpressionExpressionListArrayInput `pulumi:"expressionLists"`
@@ -127,7 +764,7 @@ func (o AlarmCompositeExpressionOutput) ToAlarmCompositeExpressionPtrOutputWithC
 	}).(AlarmCompositeExpressionPtrOutput)
 }
 
-// The relationship between the trigger conditions for multiple metrics. Valid values: `&&`, `||`.
+// The relationship between the trigger conditions for multiple metrics. Valid values: `&&`.
 func (o AlarmCompositeExpressionOutput) ExpressionListJoin() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlarmCompositeExpression) *string { return v.ExpressionListJoin }).(pulumi.StringPtrOutput)
 }
@@ -176,7 +813,7 @@ func (o AlarmCompositeExpressionPtrOutput) Elem() AlarmCompositeExpressionOutput
 	}).(AlarmCompositeExpressionOutput)
 }
 
-// The relationship between the trigger conditions for multiple metrics. Valid values: `&&`, `||`.
+// The relationship between the trigger conditions for multiple metrics. Valid values: `&&`.
 func (o AlarmCompositeExpressionPtrOutput) ExpressionListJoin() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AlarmCompositeExpression) *string {
 		if v == nil {
@@ -351,9 +988,11 @@ func (o AlarmCompositeExpressionExpressionListArrayOutput) Index(i pulumi.IntInp
 }
 
 type AlarmEscalationsCritical struct {
-	// Critical level alarm comparison operator. Default value: `>`. Valid values: `>`, `>=`, `<`, `<=`, `!=`, `==`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`. **NOTE:** From version 1.231.0, `comparisonOperator` can be set to `==`.
+	// Critical level alarm comparison operator. Default value: `>`. Valid values: `>`, `>=`, `<`, `<=`, `!=`, `==`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`.
+	//
+	// > **NOTE:** From version 1.231.0, `comparisonOperator` can be set to `==`.
 	ComparisonOperator *string `pulumi:"comparisonOperator"`
-	// Critical level alarm statistics method. It must be consistent with that defined for metrics. For more information, see [How to use it](https://cms.console.aliyun.com/metric-meta/acs_ecs_dashboard/ecs).
+	// Critical level alarm statistics method. It must be consistent with that defined for metrics. For more information, see [How to use it](https://cms.console.aliyun.com/metric-meta/acs_ecs_dashboard/ecs). Default Value: `Average`.
 	Statistics *string `pulumi:"statistics"`
 	// Critical level alarm threshold value, which must be a numeric value currently.
 	Threshold *string `pulumi:"threshold"`
@@ -373,9 +1012,11 @@ type AlarmEscalationsCriticalInput interface {
 }
 
 type AlarmEscalationsCriticalArgs struct {
-	// Critical level alarm comparison operator. Default value: `>`. Valid values: `>`, `>=`, `<`, `<=`, `!=`, `==`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`. **NOTE:** From version 1.231.0, `comparisonOperator` can be set to `==`.
+	// Critical level alarm comparison operator. Default value: `>`. Valid values: `>`, `>=`, `<`, `<=`, `!=`, `==`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`.
+	//
+	// > **NOTE:** From version 1.231.0, `comparisonOperator` can be set to `==`.
 	ComparisonOperator pulumi.StringPtrInput `pulumi:"comparisonOperator"`
-	// Critical level alarm statistics method. It must be consistent with that defined for metrics. For more information, see [How to use it](https://cms.console.aliyun.com/metric-meta/acs_ecs_dashboard/ecs).
+	// Critical level alarm statistics method. It must be consistent with that defined for metrics. For more information, see [How to use it](https://cms.console.aliyun.com/metric-meta/acs_ecs_dashboard/ecs). Default Value: `Average`.
 	Statistics pulumi.StringPtrInput `pulumi:"statistics"`
 	// Critical level alarm threshold value, which must be a numeric value currently.
 	Threshold pulumi.StringPtrInput `pulumi:"threshold"`
@@ -460,12 +1101,14 @@ func (o AlarmEscalationsCriticalOutput) ToAlarmEscalationsCriticalPtrOutputWithC
 	}).(AlarmEscalationsCriticalPtrOutput)
 }
 
-// Critical level alarm comparison operator. Default value: `>`. Valid values: `>`, `>=`, `<`, `<=`, `!=`, `==`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`. **NOTE:** From version 1.231.0, `comparisonOperator` can be set to `==`.
+// Critical level alarm comparison operator. Default value: `>`. Valid values: `>`, `>=`, `<`, `<=`, `!=`, `==`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`.
+//
+// > **NOTE:** From version 1.231.0, `comparisonOperator` can be set to `==`.
 func (o AlarmEscalationsCriticalOutput) ComparisonOperator() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlarmEscalationsCritical) *string { return v.ComparisonOperator }).(pulumi.StringPtrOutput)
 }
 
-// Critical level alarm statistics method. It must be consistent with that defined for metrics. For more information, see [How to use it](https://cms.console.aliyun.com/metric-meta/acs_ecs_dashboard/ecs).
+// Critical level alarm statistics method. It must be consistent with that defined for metrics. For more information, see [How to use it](https://cms.console.aliyun.com/metric-meta/acs_ecs_dashboard/ecs). Default Value: `Average`.
 func (o AlarmEscalationsCriticalOutput) Statistics() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlarmEscalationsCritical) *string { return v.Statistics }).(pulumi.StringPtrOutput)
 }
@@ -504,7 +1147,9 @@ func (o AlarmEscalationsCriticalPtrOutput) Elem() AlarmEscalationsCriticalOutput
 	}).(AlarmEscalationsCriticalOutput)
 }
 
-// Critical level alarm comparison operator. Default value: `>`. Valid values: `>`, `>=`, `<`, `<=`, `!=`, `==`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`. **NOTE:** From version 1.231.0, `comparisonOperator` can be set to `==`.
+// Critical level alarm comparison operator. Default value: `>`. Valid values: `>`, `>=`, `<`, `<=`, `!=`, `==`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`.
+//
+// > **NOTE:** From version 1.231.0, `comparisonOperator` can be set to `==`.
 func (o AlarmEscalationsCriticalPtrOutput) ComparisonOperator() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AlarmEscalationsCritical) *string {
 		if v == nil {
@@ -514,7 +1159,7 @@ func (o AlarmEscalationsCriticalPtrOutput) ComparisonOperator() pulumi.StringPtr
 	}).(pulumi.StringPtrOutput)
 }
 
-// Critical level alarm statistics method. It must be consistent with that defined for metrics. For more information, see [How to use it](https://cms.console.aliyun.com/metric-meta/acs_ecs_dashboard/ecs).
+// Critical level alarm statistics method. It must be consistent with that defined for metrics. For more information, see [How to use it](https://cms.console.aliyun.com/metric-meta/acs_ecs_dashboard/ecs). Default Value: `Average`.
 func (o AlarmEscalationsCriticalPtrOutput) Statistics() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AlarmEscalationsCritical) *string {
 		if v == nil {
@@ -545,7 +1190,9 @@ func (o AlarmEscalationsCriticalPtrOutput) Times() pulumi.IntPtrOutput {
 }
 
 type AlarmEscalationsInfo struct {
-	// Info level alarm comparison operator. Default value: `>`. Valid values: `>`, `>=`, `<`, `<=`, `!=`, `==`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`. **NOTE:** From version 1.231.0, `comparisonOperator` can be set to `==`.
+	// Info level alarm comparison operator. Default value: `>`. Valid values: `>`, `>=`, `<`, `<=`, `!=`, `==`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`.
+	//
+	// > **NOTE:** From version 1.231.0, `comparisonOperator` can be set to `==`.
 	ComparisonOperator *string `pulumi:"comparisonOperator"`
 	// Info level alarm statistics method. It must be consistent with that defined for metrics. For more information, see [How to use it](https://cms.console.aliyun.com/metric-meta/acs_ecs_dashboard/ecs).
 	Statistics *string `pulumi:"statistics"`
@@ -567,7 +1214,9 @@ type AlarmEscalationsInfoInput interface {
 }
 
 type AlarmEscalationsInfoArgs struct {
-	// Info level alarm comparison operator. Default value: `>`. Valid values: `>`, `>=`, `<`, `<=`, `!=`, `==`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`. **NOTE:** From version 1.231.0, `comparisonOperator` can be set to `==`.
+	// Info level alarm comparison operator. Default value: `>`. Valid values: `>`, `>=`, `<`, `<=`, `!=`, `==`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`.
+	//
+	// > **NOTE:** From version 1.231.0, `comparisonOperator` can be set to `==`.
 	ComparisonOperator pulumi.StringPtrInput `pulumi:"comparisonOperator"`
 	// Info level alarm statistics method. It must be consistent with that defined for metrics. For more information, see [How to use it](https://cms.console.aliyun.com/metric-meta/acs_ecs_dashboard/ecs).
 	Statistics pulumi.StringPtrInput `pulumi:"statistics"`
@@ -654,7 +1303,9 @@ func (o AlarmEscalationsInfoOutput) ToAlarmEscalationsInfoPtrOutputWithContext(c
 	}).(AlarmEscalationsInfoPtrOutput)
 }
 
-// Info level alarm comparison operator. Default value: `>`. Valid values: `>`, `>=`, `<`, `<=`, `!=`, `==`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`. **NOTE:** From version 1.231.0, `comparisonOperator` can be set to `==`.
+// Info level alarm comparison operator. Default value: `>`. Valid values: `>`, `>=`, `<`, `<=`, `!=`, `==`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`.
+//
+// > **NOTE:** From version 1.231.0, `comparisonOperator` can be set to `==`.
 func (o AlarmEscalationsInfoOutput) ComparisonOperator() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlarmEscalationsInfo) *string { return v.ComparisonOperator }).(pulumi.StringPtrOutput)
 }
@@ -698,7 +1349,9 @@ func (o AlarmEscalationsInfoPtrOutput) Elem() AlarmEscalationsInfoOutput {
 	}).(AlarmEscalationsInfoOutput)
 }
 
-// Info level alarm comparison operator. Default value: `>`. Valid values: `>`, `>=`, `<`, `<=`, `!=`, `==`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`. **NOTE:** From version 1.231.0, `comparisonOperator` can be set to `==`.
+// Info level alarm comparison operator. Default value: `>`. Valid values: `>`, `>=`, `<`, `<=`, `!=`, `==`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`.
+//
+// > **NOTE:** From version 1.231.0, `comparisonOperator` can be set to `==`.
 func (o AlarmEscalationsInfoPtrOutput) ComparisonOperator() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AlarmEscalationsInfo) *string {
 		if v == nil {
@@ -739,7 +1392,9 @@ func (o AlarmEscalationsInfoPtrOutput) Times() pulumi.IntPtrOutput {
 }
 
 type AlarmEscalationsWarn struct {
-	// Warn level alarm comparison operator. Default value: `>`. Valid values: `>`, `>=`, `<`, `<=`, `!=`, `==`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`. **NOTE:** From version 1.231.0, `comparisonOperator` can be set to `==`.
+	// Warn level alarm comparison operator. Default value: `>`. Valid values: `>`, `>=`, `<`, `<=`, `!=`, `==`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`.
+	//
+	// > **NOTE:** From version 1.231.0, `comparisonOperator` can be set to `==`.
 	ComparisonOperator *string `pulumi:"comparisonOperator"`
 	// Warn level alarm statistics method. It must be consistent with that defined for metrics. For more information, see [How to use it](https://cms.console.aliyun.com/metric-meta/acs_ecs_dashboard/ecs).
 	Statistics *string `pulumi:"statistics"`
@@ -761,7 +1416,9 @@ type AlarmEscalationsWarnInput interface {
 }
 
 type AlarmEscalationsWarnArgs struct {
-	// Warn level alarm comparison operator. Default value: `>`. Valid values: `>`, `>=`, `<`, `<=`, `!=`, `==`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`. **NOTE:** From version 1.231.0, `comparisonOperator` can be set to `==`.
+	// Warn level alarm comparison operator. Default value: `>`. Valid values: `>`, `>=`, `<`, `<=`, `!=`, `==`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`.
+	//
+	// > **NOTE:** From version 1.231.0, `comparisonOperator` can be set to `==`.
 	ComparisonOperator pulumi.StringPtrInput `pulumi:"comparisonOperator"`
 	// Warn level alarm statistics method. It must be consistent with that defined for metrics. For more information, see [How to use it](https://cms.console.aliyun.com/metric-meta/acs_ecs_dashboard/ecs).
 	Statistics pulumi.StringPtrInput `pulumi:"statistics"`
@@ -848,7 +1505,9 @@ func (o AlarmEscalationsWarnOutput) ToAlarmEscalationsWarnPtrOutputWithContext(c
 	}).(AlarmEscalationsWarnPtrOutput)
 }
 
-// Warn level alarm comparison operator. Default value: `>`. Valid values: `>`, `>=`, `<`, `<=`, `!=`, `==`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`. **NOTE:** From version 1.231.0, `comparisonOperator` can be set to `==`.
+// Warn level alarm comparison operator. Default value: `>`. Valid values: `>`, `>=`, `<`, `<=`, `!=`, `==`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`.
+//
+// > **NOTE:** From version 1.231.0, `comparisonOperator` can be set to `==`.
 func (o AlarmEscalationsWarnOutput) ComparisonOperator() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlarmEscalationsWarn) *string { return v.ComparisonOperator }).(pulumi.StringPtrOutput)
 }
@@ -892,7 +1551,9 @@ func (o AlarmEscalationsWarnPtrOutput) Elem() AlarmEscalationsWarnOutput {
 	}).(AlarmEscalationsWarnOutput)
 }
 
-// Warn level alarm comparison operator. Default value: `>`. Valid values: `>`, `>=`, `<`, `<=`, `!=`, `==`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`. **NOTE:** From version 1.231.0, `comparisonOperator` can be set to `==`.
+// Warn level alarm comparison operator. Default value: `>`. Valid values: `>`, `>=`, `<`, `<=`, `!=`, `==`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`.
+//
+// > **NOTE:** From version 1.231.0, `comparisonOperator` can be set to `==`.
 func (o AlarmEscalationsWarnPtrOutput) ComparisonOperator() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AlarmEscalationsWarn) *string {
 		if v == nil {
@@ -937,7 +1598,9 @@ type AlarmPrometheus struct {
 	Annotations map[string]string `pulumi:"annotations"`
 	// The level of the alert. Valid values: `Critical`, `Warn`, `Info`.
 	Level *string `pulumi:"level"`
-	// The PromQL query statement. **Note:** The data obtained by using the PromQL query statement is the monitoring data. You must include the alert threshold in this statement.
+	// The PromQL query statement.
+	//
+	// > **NOTE:** The data obtained by using the PromQL query statement is the monitoring data. You must include the alert threshold in this statement.
 	PromQl *string `pulumi:"promQl"`
 	// The number of consecutive triggers. If the number of times that the metric values meet the trigger conditions reaches the value of this parameter, CloudMonitor sends alert notifications.
 	Times *int `pulumi:"times"`
@@ -959,7 +1622,9 @@ type AlarmPrometheusArgs struct {
 	Annotations pulumi.StringMapInput `pulumi:"annotations"`
 	// The level of the alert. Valid values: `Critical`, `Warn`, `Info`.
 	Level pulumi.StringPtrInput `pulumi:"level"`
-	// The PromQL query statement. **Note:** The data obtained by using the PromQL query statement is the monitoring data. You must include the alert threshold in this statement.
+	// The PromQL query statement.
+	//
+	// > **NOTE:** The data obtained by using the PromQL query statement is the monitoring data. You must include the alert threshold in this statement.
 	PromQl pulumi.StringPtrInput `pulumi:"promQl"`
 	// The number of consecutive triggers. If the number of times that the metric values meet the trigger conditions reaches the value of this parameter, CloudMonitor sends alert notifications.
 	Times pulumi.IntPtrInput `pulumi:"times"`
@@ -1026,7 +1691,9 @@ func (o AlarmPrometheusOutput) Level() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlarmPrometheus) *string { return v.Level }).(pulumi.StringPtrOutput)
 }
 
-// The PromQL query statement. **Note:** The data obtained by using the PromQL query statement is the monitoring data. You must include the alert threshold in this statement.
+// The PromQL query statement.
+//
+// > **NOTE:** The data obtained by using the PromQL query statement is the monitoring data. You must include the alert threshold in this statement.
 func (o AlarmPrometheusOutput) PromQl() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlarmPrometheus) *string { return v.PromQl }).(pulumi.StringPtrOutput)
 }
@@ -1058,7 +1725,7 @@ func (o AlarmPrometheusArrayOutput) Index(i pulumi.IntInput) AlarmPrometheusOutp
 
 type AlarmTarget struct {
 	// The Alibaba Cloud Resource Name (ARN) of the resource. Simple Message Queue (formerly MNS) (SMQ), Auto Scaling, Simple Log Service, and Function Compute are supported:
-	// - SMQ: `acs:mns:{regionId}:{userId}:/{Resource type}/{Resource name}/message`. {regionId}: the region ID of the SMQ queue or topic. {userId}: the ID of the Alibaba Cloud account that owns the resource. {Resource type}: the type of the resource for which alerts are triggered. Valid values:queues, topics. {Resource name}: the resource name. If the resource type is queues, the resource name is the queue name. If the resource type is topics, the resource name is the topic name.
+	// - SMQ: `acs:mns:{regionId}:{userId}:/{Resource type}/{Resource name}/message`. {regionId}: the region ID of the SMQ queue or topic. {userId}: the ID of the Alibaba Cloud account that owns the resource. {Resource type}: the type of the resource for which alerts are triggered. Valid values: `queues` and `topics`. {Resource name}: the resource name. If the resource type is queues, the resource name is the queue name. If the resource type is topics, the resource name is the topic name.
 	// - Auto Scaling: `acs:ess:{regionId}:{userId}:scalingGroupId/{Scaling group ID}:scalingRuleId/{Scaling rule ID}`
 	// - Simple Log Service: `acs:log:{regionId}:{userId}:project/{Project name}/logstore/{Logstore name}`
 	// - Function Compute: `acs:fc:{regionId}:{userId}:services/{Service name}/functions/{Function name}`
@@ -1084,7 +1751,7 @@ type AlarmTargetInput interface {
 
 type AlarmTargetArgs struct {
 	// The Alibaba Cloud Resource Name (ARN) of the resource. Simple Message Queue (formerly MNS) (SMQ), Auto Scaling, Simple Log Service, and Function Compute are supported:
-	// - SMQ: `acs:mns:{regionId}:{userId}:/{Resource type}/{Resource name}/message`. {regionId}: the region ID of the SMQ queue or topic. {userId}: the ID of the Alibaba Cloud account that owns the resource. {Resource type}: the type of the resource for which alerts are triggered. Valid values:queues, topics. {Resource name}: the resource name. If the resource type is queues, the resource name is the queue name. If the resource type is topics, the resource name is the topic name.
+	// - SMQ: `acs:mns:{regionId}:{userId}:/{Resource type}/{Resource name}/message`. {regionId}: the region ID of the SMQ queue or topic. {userId}: the ID of the Alibaba Cloud account that owns the resource. {Resource type}: the type of the resource for which alerts are triggered. Valid values: `queues` and `topics`. {Resource name}: the resource name. If the resource type is queues, the resource name is the queue name. If the resource type is topics, the resource name is the topic name.
 	// - Auto Scaling: `acs:ess:{regionId}:{userId}:scalingGroupId/{Scaling group ID}:scalingRuleId/{Scaling rule ID}`
 	// - Simple Log Service: `acs:log:{regionId}:{userId}:project/{Project name}/logstore/{Logstore name}`
 	// - Function Compute: `acs:fc:{regionId}:{userId}:services/{Service name}/functions/{Function name}`
@@ -1149,7 +1816,7 @@ func (o AlarmTargetOutput) ToAlarmTargetOutputWithContext(ctx context.Context) A
 }
 
 // The Alibaba Cloud Resource Name (ARN) of the resource. Simple Message Queue (formerly MNS) (SMQ), Auto Scaling, Simple Log Service, and Function Compute are supported:
-// - SMQ: `acs:mns:{regionId}:{userId}:/{Resource type}/{Resource name}/message`. {regionId}: the region ID of the SMQ queue or topic. {userId}: the ID of the Alibaba Cloud account that owns the resource. {Resource type}: the type of the resource for which alerts are triggered. Valid values:queues, topics. {Resource name}: the resource name. If the resource type is queues, the resource name is the queue name. If the resource type is topics, the resource name is the topic name.
+// - SMQ: `acs:mns:{regionId}:{userId}:/{Resource type}/{Resource name}/message`. {regionId}: the region ID of the SMQ queue or topic. {userId}: the ID of the Alibaba Cloud account that owns the resource. {Resource type}: the type of the resource for which alerts are triggered. Valid values: `queues` and `topics`. {Resource name}: the resource name. If the resource type is queues, the resource name is the queue name. If the resource type is topics, the resource name is the topic name.
 // - Auto Scaling: `acs:ess:{regionId}:{userId}:scalingGroupId/{Scaling group ID}:scalingRuleId/{Scaling rule ID}`
 // - Simple Log Service: `acs:log:{regionId}:{userId}:project/{Project name}/logstore/{Logstore name}`
 // - Function Compute: `acs:fc:{regionId}:{userId}:services/{Service name}/functions/{Function name}`
@@ -1486,39 +2153,73 @@ func (o AlertRuleV2ArmsIntegrationConfigPtrOutput) Enabled() pulumi.BoolPtrOutpu
 }
 
 type AlertRuleV2ConditionConfig struct {
+	// Absolute deviation dead zone for dynamic-baseline operators. `0` means no dead-zone limit.
+	AbsDeviation *float64 `pulumi:"absDeviation"`
 	// Aggregation Function
 	Aggregate *string `pulumi:"aggregate"`
-	// Multiple comparison list (used when type=APM_COMPOSITE) See `compareList` below.
+	// Consecutive trigger count for `SLS_MULTI_CONDITION`.
+	AlertCount *int `pulumi:"alertCount"`
+	// Dynamic-baseline period. Valid values: `AUTO`, `DAILY`, `WEEKLY`, and `NONE`.
+	BaselinePeriod *string `pulumi:"baselinePeriod"`
+	// Multiple comparison list. At least one entry is required for `APM_COMPOSITE_CONDITION`. See `compareList` below.
 	CompareLists []AlertRuleV2ConditionConfigCompareList `pulumi:"compareLists"`
-	// The multi-metric composite trigger configuration. This parameter is required when type is set to CLOUD_MONITORING and escalationType is set to composite. See `compositeEscalation` below.
+	// The multi-metric composite trigger configuration. Required when `type = "CLOUD_MONITORING_CONDITION"` and `escalationType = "COMPOSITE"`. If this is the only configured escalation block and `escalationType` is omitted, `COMPOSITE` is inferred. See `compositeEscalation` below.
 	CompositeEscalations []AlertRuleV2ConditionConfigCompositeEscalation `pulumi:"compositeEscalations"`
-	// Duration (seconds). Used when type=PROMETHEUS_SIMPLE or UMODEL_METRICSET.
+	// Deprecated SLS count comparison operator. Do not use it on the SLS write path; use `countCondition` instead.
+	CountOperator *string `pulumi:"countOperator"`
+	// Deprecated SLS match-count threshold. Do not use it on the SLS write path; use `countCondition` instead. This field is retained only for Read and Import of existing remote objects.
+	CountThreshold *int `pulumi:"countThreshold"`
+	// Trigger duration in seconds. Required for every Prometheus multi trigger. UModel metric-set multi triggers may use it instead of the global `condition_config.duration_secs`.
 	DurationSecs *int `pulumi:"durationSecs"`
-	// The escalation policy type (type=CLOUD_MONITORING). Valid values: SIMPLE, COMPOSITE, EXPRESS, and PROMETHEUS.
+	// Whether only the highest-severity trigger is reported for the same entity. Serialized only for `UMODEL_METRICSET_MULTI_CONDITION` and `PROMETHEUS_MULTI_CONDITION`.
+	EnableSeveritySuppression *bool `pulumi:"enableSeveritySuppression"`
+	// The escalation policy type for `CLOUD_MONITORING_CONDITION`. When exactly one of `simpleEscalation` or `compositeEscalation` is configured, this field may be omitted and `SIMPLE` or `COMPOSITE` is inferred respectively. Configuring both blocks requires an explicit type, and an explicit type must match the configured block. A new configuration with neither an escalation type nor an escalation block is invalid; existing refreshed configurations may omit it when no escalation change is requested. Valid values: `SIMPLE` and `COMPOSITE`. Existing rules refreshed or imported with `EXPRESS` or `PROMETHEUS` retain those read-only values; do not configure them for write operations.
 	EscalationType *string `pulumi:"escalationType"`
-	// Expression trigger configuration. This parameter is required when type=CLOUD_MONITORING and escalationType=express. See `expressEscalation` below.
+	// Expression trigger configuration returned for a Cloud Monitoring expression condition. See `expressEscalation` below.
 	ExpressEscalations []AlertRuleV2ConditionConfigExpressEscalation `pulumi:"expressEscalations"`
-	// The original V1 condition JSON string returned when type=UNKNOWN and parsing fails. The frontend displays this field as read-only.
+	// The original V1 condition JSON string returned when `type = "UNKNOWN_CONDITION"` and parsing fails.
 	LegacyRaw *string `pulumi:"legacyRaw"`
-	// Returned when type=UNKNOWN, indicating that this rule cannot be edited by using the new API.
+	// Returned when `type = "UNKNOWN_CONDITION"`, indicating that this rule cannot be edited through the new API.
 	LegacyType *string `pulumi:"legacyType"`
-	// No-data processing policy (type=CLOUD_MONITORING)
+	// Deprecated SLS match field. Do not use it on the SLS write path; use `condition` instead.
+	MatchField *string `pulumi:"matchField"`
+	// Deprecated SLS match operator. Do not use it on the SLS write path; use `condition` instead.
+	MatchOperator *string `pulumi:"matchOperator"`
+	// Deprecated SLS match value. Do not use it on the SLS write path; use `condition` instead.
+	MatchValue *string `pulumi:"matchValue"`
+	// Child upper bound. Required with `min` for UModel `IN_RANGE` and `OUT_OF_RANGE`. Must be omitted for Prometheus multi children and for `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND`.
+	Max *float64 `pulumi:"max"`
+	// Child lower bound. Required with `max` for UModel `IN_RANGE` and `OUT_OF_RANGE`. Must be omitted for Prometheus multi children and for `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND`.
+	Min *float64 `pulumi:"min"`
+	// No-data alert level for `SLS_MULTI_CONDITION`. Valid values: `CRITICAL`, `ERROR`, `WARNING`, `WARN`, and `INFO`.
+	NoDataAlertLevel *string `pulumi:"noDataAlertLevel"`
+	// No-data alert severity for Prometheus simple and multi conditions. It requires `noDataPolicy = "NO_DATA_TO_ALERT"` and is forbidden with other policies. Valid values: `CRITICAL`, `ERROR`, `WARNING`, `WARN`, and `INFO`. It is not currently supported by UModel metric-set conditions.
+	NoDataAlertSeverity *string `pulumi:"noDataAlertSeverity"`
+	// Value appended when an APM simple or composite condition uses `noDataPolicy = "APPEND_VALUE"`. Explicit zero is supported.
+	NoDataAppendValue *float64 `pulumi:"noDataAppendValue"`
+	// Reserved for future use. The Cms product currently rejects this field for UModel metric-set conditions; do not configure it.
+	NoDataDurationSecs *int `pulumi:"noDataDurationSecs"`
+	// No-data processing policy. Supported by `CLOUD_MONITORING_CONDITION`, `PROMETHEUS_SIMPLE_CONDITION`, `PROMETHEUS_MULTI_CONDITION`, `APM_SIMPLE_CONDITION`, and `APM_COMPOSITE_CONDITION`. Valid values: `NO_DATA_TO_OK`, `NO_DATA_TO_ALERT`, `KEEP_LAST_STATE`, and `APPEND_VALUE` (APM only). It is not currently supported by `UMODEL_METRICSET_CONDITION` or `UMODEL_METRICSET_MULTI_CONDITION`.
 	NoDataPolicy *string `pulumi:"noDataPolicy"`
-	// Comparison Operator
+	// Child comparison operator. Required for every child condition. `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND` are supported only for `UMODEL_METRICSET_MULTI_CONDITION`, not Prometheus multi conditions. Prometheus multi children also reject `IN_RANGE`, `OUT_OF_RANGE`, `min`, and `max`.
 	Operator *string `pulumi:"operator"`
-	// The PromQL trigger configuration. This field is not empty when type=CLOUD_MONITORING and escalationType=prometheus. See `prometheus` below.
+	// The PromQL trigger configuration returned for a Cloud Monitoring Prometheus condition. See `prometheus` below.
 	Prometheuses []AlertRuleV2ConditionConfigPrometheus `pulumi:"prometheuses"`
-	// The logical relationship between multiple metrics
+	// The logical relationship between multiple metrics. Required for a Cloud Monitoring `COMPOSITE` condition.
 	Relation *string `pulumi:"relation"`
-	// Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+	// Dynamic-baseline sensitivity used by `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND` in UModel metric-set multi conditions. If omitted, the server defaults to `MEDIUM`. Valid values: `HIGH`, `MEDIUM`, and `LOW`.
+	Sensitivity *string `pulumi:"sensitivity"`
+	// Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
 	Severity *string `pulumi:"severity"`
-	// Single-metric trigger configuration (Required when type=CLOUD_MONITORING and escalationType=simple) See `simpleEscalation` below.
+	// Single-metric trigger configuration. Required when `type = "CLOUD_MONITORING_CONDITION"` and `escalationType = "SIMPLE"`. If this is the only configured escalation block and `escalationType` is omitted, `SIMPLE` is inferred. See `simpleEscalation` below.
 	SimpleEscalations []AlertRuleV2ConditionConfigSimpleEscalation `pulumi:"simpleEscalations"`
-	// Threshold
+	// Threshold.
 	Threshold *float64 `pulumi:"threshold"`
-	// Multi-Threshold List (Used for APM_SIMPLE or UMODEL_METRICSET_MULTI_SEVERITY) See `thresholdList` below.
+	// Multi-threshold list for APM simple conditions. See `thresholdList` below.
 	ThresholdLists []AlertRuleV2ConditionConfigThresholdList `pulumi:"thresholdLists"`
-	// The detection condition type. Valid values: PROMETHEUS_SIMPLE, UMODEL_METRICSET, APM_SIMPLE, APM_COMPOSITE, CLOUD_MONITORING, and UNKNOWN.
+	// Trigger cases for SLS, UModel metric-set multi, and Prometheus multi conditions. At least one entry is required for those condition types. SLS entries use `condition` and `countCondition`; multi entries use `expressionType = "SIMPLE"` with `queryName`, or `COMPOSITE` with `logicOperator` and `conditions`. See `triggers` below.
+	Triggers []AlertRuleV2ConditionConfigTrigger `pulumi:"triggers"`
+	// The detection condition type. Valid values for Create and Update: `PROMETHEUS_SIMPLE_CONDITION`, `PROMETHEUS_MULTI_CONDITION`, `UMODEL_METRICSET_CONDITION`, `UMODEL_METRICSET_MULTI_CONDITION`, `UMODEL_LOGSET_CONDITION`, `APM_SIMPLE_CONDITION`, `APM_COMPOSITE_CONDITION`, `CLOUD_MONITORING_CONDITION`, and `SLS_MULTI_CONDITION`. `UNKNOWN_CONDITION` is a read-only fallback for existing unrecognized rules; do not configure it for write operations.
 	Type string `pulumi:"type"`
 	// Year-over-year time unit. This parameter takes effect only when operator=YOY_UP or YOY_DOWN.
 	YoyTimeUnit *string `pulumi:"yoyTimeUnit"`
@@ -1538,39 +2239,73 @@ type AlertRuleV2ConditionConfigInput interface {
 }
 
 type AlertRuleV2ConditionConfigArgs struct {
+	// Absolute deviation dead zone for dynamic-baseline operators. `0` means no dead-zone limit.
+	AbsDeviation pulumi.Float64PtrInput `pulumi:"absDeviation"`
 	// Aggregation Function
 	Aggregate pulumi.StringPtrInput `pulumi:"aggregate"`
-	// Multiple comparison list (used when type=APM_COMPOSITE) See `compareList` below.
+	// Consecutive trigger count for `SLS_MULTI_CONDITION`.
+	AlertCount pulumi.IntPtrInput `pulumi:"alertCount"`
+	// Dynamic-baseline period. Valid values: `AUTO`, `DAILY`, `WEEKLY`, and `NONE`.
+	BaselinePeriod pulumi.StringPtrInput `pulumi:"baselinePeriod"`
+	// Multiple comparison list. At least one entry is required for `APM_COMPOSITE_CONDITION`. See `compareList` below.
 	CompareLists AlertRuleV2ConditionConfigCompareListArrayInput `pulumi:"compareLists"`
-	// The multi-metric composite trigger configuration. This parameter is required when type is set to CLOUD_MONITORING and escalationType is set to composite. See `compositeEscalation` below.
+	// The multi-metric composite trigger configuration. Required when `type = "CLOUD_MONITORING_CONDITION"` and `escalationType = "COMPOSITE"`. If this is the only configured escalation block and `escalationType` is omitted, `COMPOSITE` is inferred. See `compositeEscalation` below.
 	CompositeEscalations AlertRuleV2ConditionConfigCompositeEscalationArrayInput `pulumi:"compositeEscalations"`
-	// Duration (seconds). Used when type=PROMETHEUS_SIMPLE or UMODEL_METRICSET.
+	// Deprecated SLS count comparison operator. Do not use it on the SLS write path; use `countCondition` instead.
+	CountOperator pulumi.StringPtrInput `pulumi:"countOperator"`
+	// Deprecated SLS match-count threshold. Do not use it on the SLS write path; use `countCondition` instead. This field is retained only for Read and Import of existing remote objects.
+	CountThreshold pulumi.IntPtrInput `pulumi:"countThreshold"`
+	// Trigger duration in seconds. Required for every Prometheus multi trigger. UModel metric-set multi triggers may use it instead of the global `condition_config.duration_secs`.
 	DurationSecs pulumi.IntPtrInput `pulumi:"durationSecs"`
-	// The escalation policy type (type=CLOUD_MONITORING). Valid values: SIMPLE, COMPOSITE, EXPRESS, and PROMETHEUS.
+	// Whether only the highest-severity trigger is reported for the same entity. Serialized only for `UMODEL_METRICSET_MULTI_CONDITION` and `PROMETHEUS_MULTI_CONDITION`.
+	EnableSeveritySuppression pulumi.BoolPtrInput `pulumi:"enableSeveritySuppression"`
+	// The escalation policy type for `CLOUD_MONITORING_CONDITION`. When exactly one of `simpleEscalation` or `compositeEscalation` is configured, this field may be omitted and `SIMPLE` or `COMPOSITE` is inferred respectively. Configuring both blocks requires an explicit type, and an explicit type must match the configured block. A new configuration with neither an escalation type nor an escalation block is invalid; existing refreshed configurations may omit it when no escalation change is requested. Valid values: `SIMPLE` and `COMPOSITE`. Existing rules refreshed or imported with `EXPRESS` or `PROMETHEUS` retain those read-only values; do not configure them for write operations.
 	EscalationType pulumi.StringPtrInput `pulumi:"escalationType"`
-	// Expression trigger configuration. This parameter is required when type=CLOUD_MONITORING and escalationType=express. See `expressEscalation` below.
+	// Expression trigger configuration returned for a Cloud Monitoring expression condition. See `expressEscalation` below.
 	ExpressEscalations AlertRuleV2ConditionConfigExpressEscalationArrayInput `pulumi:"expressEscalations"`
-	// The original V1 condition JSON string returned when type=UNKNOWN and parsing fails. The frontend displays this field as read-only.
+	// The original V1 condition JSON string returned when `type = "UNKNOWN_CONDITION"` and parsing fails.
 	LegacyRaw pulumi.StringPtrInput `pulumi:"legacyRaw"`
-	// Returned when type=UNKNOWN, indicating that this rule cannot be edited by using the new API.
+	// Returned when `type = "UNKNOWN_CONDITION"`, indicating that this rule cannot be edited through the new API.
 	LegacyType pulumi.StringPtrInput `pulumi:"legacyType"`
-	// No-data processing policy (type=CLOUD_MONITORING)
+	// Deprecated SLS match field. Do not use it on the SLS write path; use `condition` instead.
+	MatchField pulumi.StringPtrInput `pulumi:"matchField"`
+	// Deprecated SLS match operator. Do not use it on the SLS write path; use `condition` instead.
+	MatchOperator pulumi.StringPtrInput `pulumi:"matchOperator"`
+	// Deprecated SLS match value. Do not use it on the SLS write path; use `condition` instead.
+	MatchValue pulumi.StringPtrInput `pulumi:"matchValue"`
+	// Child upper bound. Required with `min` for UModel `IN_RANGE` and `OUT_OF_RANGE`. Must be omitted for Prometheus multi children and for `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND`.
+	Max pulumi.Float64PtrInput `pulumi:"max"`
+	// Child lower bound. Required with `max` for UModel `IN_RANGE` and `OUT_OF_RANGE`. Must be omitted for Prometheus multi children and for `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND`.
+	Min pulumi.Float64PtrInput `pulumi:"min"`
+	// No-data alert level for `SLS_MULTI_CONDITION`. Valid values: `CRITICAL`, `ERROR`, `WARNING`, `WARN`, and `INFO`.
+	NoDataAlertLevel pulumi.StringPtrInput `pulumi:"noDataAlertLevel"`
+	// No-data alert severity for Prometheus simple and multi conditions. It requires `noDataPolicy = "NO_DATA_TO_ALERT"` and is forbidden with other policies. Valid values: `CRITICAL`, `ERROR`, `WARNING`, `WARN`, and `INFO`. It is not currently supported by UModel metric-set conditions.
+	NoDataAlertSeverity pulumi.StringPtrInput `pulumi:"noDataAlertSeverity"`
+	// Value appended when an APM simple or composite condition uses `noDataPolicy = "APPEND_VALUE"`. Explicit zero is supported.
+	NoDataAppendValue pulumi.Float64PtrInput `pulumi:"noDataAppendValue"`
+	// Reserved for future use. The Cms product currently rejects this field for UModel metric-set conditions; do not configure it.
+	NoDataDurationSecs pulumi.IntPtrInput `pulumi:"noDataDurationSecs"`
+	// No-data processing policy. Supported by `CLOUD_MONITORING_CONDITION`, `PROMETHEUS_SIMPLE_CONDITION`, `PROMETHEUS_MULTI_CONDITION`, `APM_SIMPLE_CONDITION`, and `APM_COMPOSITE_CONDITION`. Valid values: `NO_DATA_TO_OK`, `NO_DATA_TO_ALERT`, `KEEP_LAST_STATE`, and `APPEND_VALUE` (APM only). It is not currently supported by `UMODEL_METRICSET_CONDITION` or `UMODEL_METRICSET_MULTI_CONDITION`.
 	NoDataPolicy pulumi.StringPtrInput `pulumi:"noDataPolicy"`
-	// Comparison Operator
+	// Child comparison operator. Required for every child condition. `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND` are supported only for `UMODEL_METRICSET_MULTI_CONDITION`, not Prometheus multi conditions. Prometheus multi children also reject `IN_RANGE`, `OUT_OF_RANGE`, `min`, and `max`.
 	Operator pulumi.StringPtrInput `pulumi:"operator"`
-	// The PromQL trigger configuration. This field is not empty when type=CLOUD_MONITORING and escalationType=prometheus. See `prometheus` below.
+	// The PromQL trigger configuration returned for a Cloud Monitoring Prometheus condition. See `prometheus` below.
 	Prometheuses AlertRuleV2ConditionConfigPrometheusArrayInput `pulumi:"prometheuses"`
-	// The logical relationship between multiple metrics
+	// The logical relationship between multiple metrics. Required for a Cloud Monitoring `COMPOSITE` condition.
 	Relation pulumi.StringPtrInput `pulumi:"relation"`
-	// Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+	// Dynamic-baseline sensitivity used by `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND` in UModel metric-set multi conditions. If omitted, the server defaults to `MEDIUM`. Valid values: `HIGH`, `MEDIUM`, and `LOW`.
+	Sensitivity pulumi.StringPtrInput `pulumi:"sensitivity"`
+	// Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
 	Severity pulumi.StringPtrInput `pulumi:"severity"`
-	// Single-metric trigger configuration (Required when type=CLOUD_MONITORING and escalationType=simple) See `simpleEscalation` below.
+	// Single-metric trigger configuration. Required when `type = "CLOUD_MONITORING_CONDITION"` and `escalationType = "SIMPLE"`. If this is the only configured escalation block and `escalationType` is omitted, `SIMPLE` is inferred. See `simpleEscalation` below.
 	SimpleEscalations AlertRuleV2ConditionConfigSimpleEscalationArrayInput `pulumi:"simpleEscalations"`
-	// Threshold
+	// Threshold.
 	Threshold pulumi.Float64PtrInput `pulumi:"threshold"`
-	// Multi-Threshold List (Used for APM_SIMPLE or UMODEL_METRICSET_MULTI_SEVERITY) See `thresholdList` below.
+	// Multi-threshold list for APM simple conditions. See `thresholdList` below.
 	ThresholdLists AlertRuleV2ConditionConfigThresholdListArrayInput `pulumi:"thresholdLists"`
-	// The detection condition type. Valid values: PROMETHEUS_SIMPLE, UMODEL_METRICSET, APM_SIMPLE, APM_COMPOSITE, CLOUD_MONITORING, and UNKNOWN.
+	// Trigger cases for SLS, UModel metric-set multi, and Prometheus multi conditions. At least one entry is required for those condition types. SLS entries use `condition` and `countCondition`; multi entries use `expressionType = "SIMPLE"` with `queryName`, or `COMPOSITE` with `logicOperator` and `conditions`. See `triggers` below.
+	Triggers AlertRuleV2ConditionConfigTriggerArrayInput `pulumi:"triggers"`
+	// The detection condition type. Valid values for Create and Update: `PROMETHEUS_SIMPLE_CONDITION`, `PROMETHEUS_MULTI_CONDITION`, `UMODEL_METRICSET_CONDITION`, `UMODEL_METRICSET_MULTI_CONDITION`, `UMODEL_LOGSET_CONDITION`, `APM_SIMPLE_CONDITION`, `APM_COMPOSITE_CONDITION`, `CLOUD_MONITORING_CONDITION`, and `SLS_MULTI_CONDITION`. `UNKNOWN_CONDITION` is a read-only fallback for existing unrecognized rules; do not configure it for write operations.
 	Type pulumi.StringInput `pulumi:"type"`
 	// Year-over-year time unit. This parameter takes effect only when operator=YOY_UP or YOY_DOWN.
 	YoyTimeUnit pulumi.StringPtrInput `pulumi:"yoyTimeUnit"`
@@ -1655,93 +2390,178 @@ func (o AlertRuleV2ConditionConfigOutput) ToAlertRuleV2ConditionConfigPtrOutputW
 	}).(AlertRuleV2ConditionConfigPtrOutput)
 }
 
+// Absolute deviation dead zone for dynamic-baseline operators. `0` means no dead-zone limit.
+func (o AlertRuleV2ConditionConfigOutput) AbsDeviation() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v AlertRuleV2ConditionConfig) *float64 { return v.AbsDeviation }).(pulumi.Float64PtrOutput)
+}
+
 // Aggregation Function
 func (o AlertRuleV2ConditionConfigOutput) Aggregate() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlertRuleV2ConditionConfig) *string { return v.Aggregate }).(pulumi.StringPtrOutput)
 }
 
-// Multiple comparison list (used when type=APM_COMPOSITE) See `compareList` below.
+// Consecutive trigger count for `SLS_MULTI_CONDITION`.
+func (o AlertRuleV2ConditionConfigOutput) AlertCount() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AlertRuleV2ConditionConfig) *int { return v.AlertCount }).(pulumi.IntPtrOutput)
+}
+
+// Dynamic-baseline period. Valid values: `AUTO`, `DAILY`, `WEEKLY`, and `NONE`.
+func (o AlertRuleV2ConditionConfigOutput) BaselinePeriod() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AlertRuleV2ConditionConfig) *string { return v.BaselinePeriod }).(pulumi.StringPtrOutput)
+}
+
+// Multiple comparison list. At least one entry is required for `APM_COMPOSITE_CONDITION`. See `compareList` below.
 func (o AlertRuleV2ConditionConfigOutput) CompareLists() AlertRuleV2ConditionConfigCompareListArrayOutput {
 	return o.ApplyT(func(v AlertRuleV2ConditionConfig) []AlertRuleV2ConditionConfigCompareList { return v.CompareLists }).(AlertRuleV2ConditionConfigCompareListArrayOutput)
 }
 
-// The multi-metric composite trigger configuration. This parameter is required when type is set to CLOUD_MONITORING and escalationType is set to composite. See `compositeEscalation` below.
+// The multi-metric composite trigger configuration. Required when `type = "CLOUD_MONITORING_CONDITION"` and `escalationType = "COMPOSITE"`. If this is the only configured escalation block and `escalationType` is omitted, `COMPOSITE` is inferred. See `compositeEscalation` below.
 func (o AlertRuleV2ConditionConfigOutput) CompositeEscalations() AlertRuleV2ConditionConfigCompositeEscalationArrayOutput {
 	return o.ApplyT(func(v AlertRuleV2ConditionConfig) []AlertRuleV2ConditionConfigCompositeEscalation {
 		return v.CompositeEscalations
 	}).(AlertRuleV2ConditionConfigCompositeEscalationArrayOutput)
 }
 
-// Duration (seconds). Used when type=PROMETHEUS_SIMPLE or UMODEL_METRICSET.
+// Deprecated SLS count comparison operator. Do not use it on the SLS write path; use `countCondition` instead.
+func (o AlertRuleV2ConditionConfigOutput) CountOperator() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AlertRuleV2ConditionConfig) *string { return v.CountOperator }).(pulumi.StringPtrOutput)
+}
+
+// Deprecated SLS match-count threshold. Do not use it on the SLS write path; use `countCondition` instead. This field is retained only for Read and Import of existing remote objects.
+func (o AlertRuleV2ConditionConfigOutput) CountThreshold() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AlertRuleV2ConditionConfig) *int { return v.CountThreshold }).(pulumi.IntPtrOutput)
+}
+
+// Trigger duration in seconds. Required for every Prometheus multi trigger. UModel metric-set multi triggers may use it instead of the global `condition_config.duration_secs`.
 func (o AlertRuleV2ConditionConfigOutput) DurationSecs() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v AlertRuleV2ConditionConfig) *int { return v.DurationSecs }).(pulumi.IntPtrOutput)
 }
 
-// The escalation policy type (type=CLOUD_MONITORING). Valid values: SIMPLE, COMPOSITE, EXPRESS, and PROMETHEUS.
+// Whether only the highest-severity trigger is reported for the same entity. Serialized only for `UMODEL_METRICSET_MULTI_CONDITION` and `PROMETHEUS_MULTI_CONDITION`.
+func (o AlertRuleV2ConditionConfigOutput) EnableSeveritySuppression() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AlertRuleV2ConditionConfig) *bool { return v.EnableSeveritySuppression }).(pulumi.BoolPtrOutput)
+}
+
+// The escalation policy type for `CLOUD_MONITORING_CONDITION`. When exactly one of `simpleEscalation` or `compositeEscalation` is configured, this field may be omitted and `SIMPLE` or `COMPOSITE` is inferred respectively. Configuring both blocks requires an explicit type, and an explicit type must match the configured block. A new configuration with neither an escalation type nor an escalation block is invalid; existing refreshed configurations may omit it when no escalation change is requested. Valid values: `SIMPLE` and `COMPOSITE`. Existing rules refreshed or imported with `EXPRESS` or `PROMETHEUS` retain those read-only values; do not configure them for write operations.
 func (o AlertRuleV2ConditionConfigOutput) EscalationType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlertRuleV2ConditionConfig) *string { return v.EscalationType }).(pulumi.StringPtrOutput)
 }
 
-// Expression trigger configuration. This parameter is required when type=CLOUD_MONITORING and escalationType=express. See `expressEscalation` below.
+// Expression trigger configuration returned for a Cloud Monitoring expression condition. See `expressEscalation` below.
 func (o AlertRuleV2ConditionConfigOutput) ExpressEscalations() AlertRuleV2ConditionConfigExpressEscalationArrayOutput {
 	return o.ApplyT(func(v AlertRuleV2ConditionConfig) []AlertRuleV2ConditionConfigExpressEscalation {
 		return v.ExpressEscalations
 	}).(AlertRuleV2ConditionConfigExpressEscalationArrayOutput)
 }
 
-// The original V1 condition JSON string returned when type=UNKNOWN and parsing fails. The frontend displays this field as read-only.
+// The original V1 condition JSON string returned when `type = "UNKNOWN_CONDITION"` and parsing fails.
 func (o AlertRuleV2ConditionConfigOutput) LegacyRaw() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlertRuleV2ConditionConfig) *string { return v.LegacyRaw }).(pulumi.StringPtrOutput)
 }
 
-// Returned when type=UNKNOWN, indicating that this rule cannot be edited by using the new API.
+// Returned when `type = "UNKNOWN_CONDITION"`, indicating that this rule cannot be edited through the new API.
 func (o AlertRuleV2ConditionConfigOutput) LegacyType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlertRuleV2ConditionConfig) *string { return v.LegacyType }).(pulumi.StringPtrOutput)
 }
 
-// No-data processing policy (type=CLOUD_MONITORING)
+// Deprecated SLS match field. Do not use it on the SLS write path; use `condition` instead.
+func (o AlertRuleV2ConditionConfigOutput) MatchField() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AlertRuleV2ConditionConfig) *string { return v.MatchField }).(pulumi.StringPtrOutput)
+}
+
+// Deprecated SLS match operator. Do not use it on the SLS write path; use `condition` instead.
+func (o AlertRuleV2ConditionConfigOutput) MatchOperator() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AlertRuleV2ConditionConfig) *string { return v.MatchOperator }).(pulumi.StringPtrOutput)
+}
+
+// Deprecated SLS match value. Do not use it on the SLS write path; use `condition` instead.
+func (o AlertRuleV2ConditionConfigOutput) MatchValue() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AlertRuleV2ConditionConfig) *string { return v.MatchValue }).(pulumi.StringPtrOutput)
+}
+
+// Child upper bound. Required with `min` for UModel `IN_RANGE` and `OUT_OF_RANGE`. Must be omitted for Prometheus multi children and for `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND`.
+func (o AlertRuleV2ConditionConfigOutput) Max() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v AlertRuleV2ConditionConfig) *float64 { return v.Max }).(pulumi.Float64PtrOutput)
+}
+
+// Child lower bound. Required with `max` for UModel `IN_RANGE` and `OUT_OF_RANGE`. Must be omitted for Prometheus multi children and for `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND`.
+func (o AlertRuleV2ConditionConfigOutput) Min() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v AlertRuleV2ConditionConfig) *float64 { return v.Min }).(pulumi.Float64PtrOutput)
+}
+
+// No-data alert level for `SLS_MULTI_CONDITION`. Valid values: `CRITICAL`, `ERROR`, `WARNING`, `WARN`, and `INFO`.
+func (o AlertRuleV2ConditionConfigOutput) NoDataAlertLevel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AlertRuleV2ConditionConfig) *string { return v.NoDataAlertLevel }).(pulumi.StringPtrOutput)
+}
+
+// No-data alert severity for Prometheus simple and multi conditions. It requires `noDataPolicy = "NO_DATA_TO_ALERT"` and is forbidden with other policies. Valid values: `CRITICAL`, `ERROR`, `WARNING`, `WARN`, and `INFO`. It is not currently supported by UModel metric-set conditions.
+func (o AlertRuleV2ConditionConfigOutput) NoDataAlertSeverity() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AlertRuleV2ConditionConfig) *string { return v.NoDataAlertSeverity }).(pulumi.StringPtrOutput)
+}
+
+// Value appended when an APM simple or composite condition uses `noDataPolicy = "APPEND_VALUE"`. Explicit zero is supported.
+func (o AlertRuleV2ConditionConfigOutput) NoDataAppendValue() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v AlertRuleV2ConditionConfig) *float64 { return v.NoDataAppendValue }).(pulumi.Float64PtrOutput)
+}
+
+// Reserved for future use. The Cms product currently rejects this field for UModel metric-set conditions; do not configure it.
+func (o AlertRuleV2ConditionConfigOutput) NoDataDurationSecs() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AlertRuleV2ConditionConfig) *int { return v.NoDataDurationSecs }).(pulumi.IntPtrOutput)
+}
+
+// No-data processing policy. Supported by `CLOUD_MONITORING_CONDITION`, `PROMETHEUS_SIMPLE_CONDITION`, `PROMETHEUS_MULTI_CONDITION`, `APM_SIMPLE_CONDITION`, and `APM_COMPOSITE_CONDITION`. Valid values: `NO_DATA_TO_OK`, `NO_DATA_TO_ALERT`, `KEEP_LAST_STATE`, and `APPEND_VALUE` (APM only). It is not currently supported by `UMODEL_METRICSET_CONDITION` or `UMODEL_METRICSET_MULTI_CONDITION`.
 func (o AlertRuleV2ConditionConfigOutput) NoDataPolicy() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlertRuleV2ConditionConfig) *string { return v.NoDataPolicy }).(pulumi.StringPtrOutput)
 }
 
-// Comparison Operator
+// Child comparison operator. Required for every child condition. `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND` are supported only for `UMODEL_METRICSET_MULTI_CONDITION`, not Prometheus multi conditions. Prometheus multi children also reject `IN_RANGE`, `OUT_OF_RANGE`, `min`, and `max`.
 func (o AlertRuleV2ConditionConfigOutput) Operator() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlertRuleV2ConditionConfig) *string { return v.Operator }).(pulumi.StringPtrOutput)
 }
 
-// The PromQL trigger configuration. This field is not empty when type=CLOUD_MONITORING and escalationType=prometheus. See `prometheus` below.
+// The PromQL trigger configuration returned for a Cloud Monitoring Prometheus condition. See `prometheus` below.
 func (o AlertRuleV2ConditionConfigOutput) Prometheuses() AlertRuleV2ConditionConfigPrometheusArrayOutput {
 	return o.ApplyT(func(v AlertRuleV2ConditionConfig) []AlertRuleV2ConditionConfigPrometheus { return v.Prometheuses }).(AlertRuleV2ConditionConfigPrometheusArrayOutput)
 }
 
-// The logical relationship between multiple metrics
+// The logical relationship between multiple metrics. Required for a Cloud Monitoring `COMPOSITE` condition.
 func (o AlertRuleV2ConditionConfigOutput) Relation() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlertRuleV2ConditionConfig) *string { return v.Relation }).(pulumi.StringPtrOutput)
 }
 
-// Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+// Dynamic-baseline sensitivity used by `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND` in UModel metric-set multi conditions. If omitted, the server defaults to `MEDIUM`. Valid values: `HIGH`, `MEDIUM`, and `LOW`.
+func (o AlertRuleV2ConditionConfigOutput) Sensitivity() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AlertRuleV2ConditionConfig) *string { return v.Sensitivity }).(pulumi.StringPtrOutput)
+}
+
+// Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
 func (o AlertRuleV2ConditionConfigOutput) Severity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlertRuleV2ConditionConfig) *string { return v.Severity }).(pulumi.StringPtrOutput)
 }
 
-// Single-metric trigger configuration (Required when type=CLOUD_MONITORING and escalationType=simple) See `simpleEscalation` below.
+// Single-metric trigger configuration. Required when `type = "CLOUD_MONITORING_CONDITION"` and `escalationType = "SIMPLE"`. If this is the only configured escalation block and `escalationType` is omitted, `SIMPLE` is inferred. See `simpleEscalation` below.
 func (o AlertRuleV2ConditionConfigOutput) SimpleEscalations() AlertRuleV2ConditionConfigSimpleEscalationArrayOutput {
 	return o.ApplyT(func(v AlertRuleV2ConditionConfig) []AlertRuleV2ConditionConfigSimpleEscalation {
 		return v.SimpleEscalations
 	}).(AlertRuleV2ConditionConfigSimpleEscalationArrayOutput)
 }
 
-// Threshold
+// Threshold.
 func (o AlertRuleV2ConditionConfigOutput) Threshold() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v AlertRuleV2ConditionConfig) *float64 { return v.Threshold }).(pulumi.Float64PtrOutput)
 }
 
-// Multi-Threshold List (Used for APM_SIMPLE or UMODEL_METRICSET_MULTI_SEVERITY) See `thresholdList` below.
+// Multi-threshold list for APM simple conditions. See `thresholdList` below.
 func (o AlertRuleV2ConditionConfigOutput) ThresholdLists() AlertRuleV2ConditionConfigThresholdListArrayOutput {
 	return o.ApplyT(func(v AlertRuleV2ConditionConfig) []AlertRuleV2ConditionConfigThresholdList { return v.ThresholdLists }).(AlertRuleV2ConditionConfigThresholdListArrayOutput)
 }
 
-// The detection condition type. Valid values: PROMETHEUS_SIMPLE, UMODEL_METRICSET, APM_SIMPLE, APM_COMPOSITE, CLOUD_MONITORING, and UNKNOWN.
+// Trigger cases for SLS, UModel metric-set multi, and Prometheus multi conditions. At least one entry is required for those condition types. SLS entries use `condition` and `countCondition`; multi entries use `expressionType = "SIMPLE"` with `queryName`, or `COMPOSITE` with `logicOperator` and `conditions`. See `triggers` below.
+func (o AlertRuleV2ConditionConfigOutput) Triggers() AlertRuleV2ConditionConfigTriggerArrayOutput {
+	return o.ApplyT(func(v AlertRuleV2ConditionConfig) []AlertRuleV2ConditionConfigTrigger { return v.Triggers }).(AlertRuleV2ConditionConfigTriggerArrayOutput)
+}
+
+// The detection condition type. Valid values for Create and Update: `PROMETHEUS_SIMPLE_CONDITION`, `PROMETHEUS_MULTI_CONDITION`, `UMODEL_METRICSET_CONDITION`, `UMODEL_METRICSET_MULTI_CONDITION`, `UMODEL_LOGSET_CONDITION`, `APM_SIMPLE_CONDITION`, `APM_COMPOSITE_CONDITION`, `CLOUD_MONITORING_CONDITION`, and `SLS_MULTI_CONDITION`. `UNKNOWN_CONDITION` is a read-only fallback for existing unrecognized rules; do not configure it for write operations.
 func (o AlertRuleV2ConditionConfigOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v AlertRuleV2ConditionConfig) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -1780,6 +2600,16 @@ func (o AlertRuleV2ConditionConfigPtrOutput) Elem() AlertRuleV2ConditionConfigOu
 	}).(AlertRuleV2ConditionConfigOutput)
 }
 
+// Absolute deviation dead zone for dynamic-baseline operators. `0` means no dead-zone limit.
+func (o AlertRuleV2ConditionConfigPtrOutput) AbsDeviation() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *AlertRuleV2ConditionConfig) *float64 {
+		if v == nil {
+			return nil
+		}
+		return v.AbsDeviation
+	}).(pulumi.Float64PtrOutput)
+}
+
 // Aggregation Function
 func (o AlertRuleV2ConditionConfigPtrOutput) Aggregate() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AlertRuleV2ConditionConfig) *string {
@@ -1790,7 +2620,27 @@ func (o AlertRuleV2ConditionConfigPtrOutput) Aggregate() pulumi.StringPtrOutput 
 	}).(pulumi.StringPtrOutput)
 }
 
-// Multiple comparison list (used when type=APM_COMPOSITE) See `compareList` below.
+// Consecutive trigger count for `SLS_MULTI_CONDITION`.
+func (o AlertRuleV2ConditionConfigPtrOutput) AlertCount() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AlertRuleV2ConditionConfig) *int {
+		if v == nil {
+			return nil
+		}
+		return v.AlertCount
+	}).(pulumi.IntPtrOutput)
+}
+
+// Dynamic-baseline period. Valid values: `AUTO`, `DAILY`, `WEEKLY`, and `NONE`.
+func (o AlertRuleV2ConditionConfigPtrOutput) BaselinePeriod() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AlertRuleV2ConditionConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.BaselinePeriod
+	}).(pulumi.StringPtrOutput)
+}
+
+// Multiple comparison list. At least one entry is required for `APM_COMPOSITE_CONDITION`. See `compareList` below.
 func (o AlertRuleV2ConditionConfigPtrOutput) CompareLists() AlertRuleV2ConditionConfigCompareListArrayOutput {
 	return o.ApplyT(func(v *AlertRuleV2ConditionConfig) []AlertRuleV2ConditionConfigCompareList {
 		if v == nil {
@@ -1800,7 +2650,7 @@ func (o AlertRuleV2ConditionConfigPtrOutput) CompareLists() AlertRuleV2Condition
 	}).(AlertRuleV2ConditionConfigCompareListArrayOutput)
 }
 
-// The multi-metric composite trigger configuration. This parameter is required when type is set to CLOUD_MONITORING and escalationType is set to composite. See `compositeEscalation` below.
+// The multi-metric composite trigger configuration. Required when `type = "CLOUD_MONITORING_CONDITION"` and `escalationType = "COMPOSITE"`. If this is the only configured escalation block and `escalationType` is omitted, `COMPOSITE` is inferred. See `compositeEscalation` below.
 func (o AlertRuleV2ConditionConfigPtrOutput) CompositeEscalations() AlertRuleV2ConditionConfigCompositeEscalationArrayOutput {
 	return o.ApplyT(func(v *AlertRuleV2ConditionConfig) []AlertRuleV2ConditionConfigCompositeEscalation {
 		if v == nil {
@@ -1810,7 +2660,27 @@ func (o AlertRuleV2ConditionConfigPtrOutput) CompositeEscalations() AlertRuleV2C
 	}).(AlertRuleV2ConditionConfigCompositeEscalationArrayOutput)
 }
 
-// Duration (seconds). Used when type=PROMETHEUS_SIMPLE or UMODEL_METRICSET.
+// Deprecated SLS count comparison operator. Do not use it on the SLS write path; use `countCondition` instead.
+func (o AlertRuleV2ConditionConfigPtrOutput) CountOperator() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AlertRuleV2ConditionConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.CountOperator
+	}).(pulumi.StringPtrOutput)
+}
+
+// Deprecated SLS match-count threshold. Do not use it on the SLS write path; use `countCondition` instead. This field is retained only for Read and Import of existing remote objects.
+func (o AlertRuleV2ConditionConfigPtrOutput) CountThreshold() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AlertRuleV2ConditionConfig) *int {
+		if v == nil {
+			return nil
+		}
+		return v.CountThreshold
+	}).(pulumi.IntPtrOutput)
+}
+
+// Trigger duration in seconds. Required for every Prometheus multi trigger. UModel metric-set multi triggers may use it instead of the global `condition_config.duration_secs`.
 func (o AlertRuleV2ConditionConfigPtrOutput) DurationSecs() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *AlertRuleV2ConditionConfig) *int {
 		if v == nil {
@@ -1820,7 +2690,17 @@ func (o AlertRuleV2ConditionConfigPtrOutput) DurationSecs() pulumi.IntPtrOutput 
 	}).(pulumi.IntPtrOutput)
 }
 
-// The escalation policy type (type=CLOUD_MONITORING). Valid values: SIMPLE, COMPOSITE, EXPRESS, and PROMETHEUS.
+// Whether only the highest-severity trigger is reported for the same entity. Serialized only for `UMODEL_METRICSET_MULTI_CONDITION` and `PROMETHEUS_MULTI_CONDITION`.
+func (o AlertRuleV2ConditionConfigPtrOutput) EnableSeveritySuppression() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *AlertRuleV2ConditionConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.EnableSeveritySuppression
+	}).(pulumi.BoolPtrOutput)
+}
+
+// The escalation policy type for `CLOUD_MONITORING_CONDITION`. When exactly one of `simpleEscalation` or `compositeEscalation` is configured, this field may be omitted and `SIMPLE` or `COMPOSITE` is inferred respectively. Configuring both blocks requires an explicit type, and an explicit type must match the configured block. A new configuration with neither an escalation type nor an escalation block is invalid; existing refreshed configurations may omit it when no escalation change is requested. Valid values: `SIMPLE` and `COMPOSITE`. Existing rules refreshed or imported with `EXPRESS` or `PROMETHEUS` retain those read-only values; do not configure them for write operations.
 func (o AlertRuleV2ConditionConfigPtrOutput) EscalationType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AlertRuleV2ConditionConfig) *string {
 		if v == nil {
@@ -1830,7 +2710,7 @@ func (o AlertRuleV2ConditionConfigPtrOutput) EscalationType() pulumi.StringPtrOu
 	}).(pulumi.StringPtrOutput)
 }
 
-// Expression trigger configuration. This parameter is required when type=CLOUD_MONITORING and escalationType=express. See `expressEscalation` below.
+// Expression trigger configuration returned for a Cloud Monitoring expression condition. See `expressEscalation` below.
 func (o AlertRuleV2ConditionConfigPtrOutput) ExpressEscalations() AlertRuleV2ConditionConfigExpressEscalationArrayOutput {
 	return o.ApplyT(func(v *AlertRuleV2ConditionConfig) []AlertRuleV2ConditionConfigExpressEscalation {
 		if v == nil {
@@ -1840,7 +2720,7 @@ func (o AlertRuleV2ConditionConfigPtrOutput) ExpressEscalations() AlertRuleV2Con
 	}).(AlertRuleV2ConditionConfigExpressEscalationArrayOutput)
 }
 
-// The original V1 condition JSON string returned when type=UNKNOWN and parsing fails. The frontend displays this field as read-only.
+// The original V1 condition JSON string returned when `type = "UNKNOWN_CONDITION"` and parsing fails.
 func (o AlertRuleV2ConditionConfigPtrOutput) LegacyRaw() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AlertRuleV2ConditionConfig) *string {
 		if v == nil {
@@ -1850,7 +2730,7 @@ func (o AlertRuleV2ConditionConfigPtrOutput) LegacyRaw() pulumi.StringPtrOutput 
 	}).(pulumi.StringPtrOutput)
 }
 
-// Returned when type=UNKNOWN, indicating that this rule cannot be edited by using the new API.
+// Returned when `type = "UNKNOWN_CONDITION"`, indicating that this rule cannot be edited through the new API.
 func (o AlertRuleV2ConditionConfigPtrOutput) LegacyType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AlertRuleV2ConditionConfig) *string {
 		if v == nil {
@@ -1860,7 +2740,97 @@ func (o AlertRuleV2ConditionConfigPtrOutput) LegacyType() pulumi.StringPtrOutput
 	}).(pulumi.StringPtrOutput)
 }
 
-// No-data processing policy (type=CLOUD_MONITORING)
+// Deprecated SLS match field. Do not use it on the SLS write path; use `condition` instead.
+func (o AlertRuleV2ConditionConfigPtrOutput) MatchField() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AlertRuleV2ConditionConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.MatchField
+	}).(pulumi.StringPtrOutput)
+}
+
+// Deprecated SLS match operator. Do not use it on the SLS write path; use `condition` instead.
+func (o AlertRuleV2ConditionConfigPtrOutput) MatchOperator() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AlertRuleV2ConditionConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.MatchOperator
+	}).(pulumi.StringPtrOutput)
+}
+
+// Deprecated SLS match value. Do not use it on the SLS write path; use `condition` instead.
+func (o AlertRuleV2ConditionConfigPtrOutput) MatchValue() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AlertRuleV2ConditionConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.MatchValue
+	}).(pulumi.StringPtrOutput)
+}
+
+// Child upper bound. Required with `min` for UModel `IN_RANGE` and `OUT_OF_RANGE`. Must be omitted for Prometheus multi children and for `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND`.
+func (o AlertRuleV2ConditionConfigPtrOutput) Max() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *AlertRuleV2ConditionConfig) *float64 {
+		if v == nil {
+			return nil
+		}
+		return v.Max
+	}).(pulumi.Float64PtrOutput)
+}
+
+// Child lower bound. Required with `max` for UModel `IN_RANGE` and `OUT_OF_RANGE`. Must be omitted for Prometheus multi children and for `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND`.
+func (o AlertRuleV2ConditionConfigPtrOutput) Min() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *AlertRuleV2ConditionConfig) *float64 {
+		if v == nil {
+			return nil
+		}
+		return v.Min
+	}).(pulumi.Float64PtrOutput)
+}
+
+// No-data alert level for `SLS_MULTI_CONDITION`. Valid values: `CRITICAL`, `ERROR`, `WARNING`, `WARN`, and `INFO`.
+func (o AlertRuleV2ConditionConfigPtrOutput) NoDataAlertLevel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AlertRuleV2ConditionConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.NoDataAlertLevel
+	}).(pulumi.StringPtrOutput)
+}
+
+// No-data alert severity for Prometheus simple and multi conditions. It requires `noDataPolicy = "NO_DATA_TO_ALERT"` and is forbidden with other policies. Valid values: `CRITICAL`, `ERROR`, `WARNING`, `WARN`, and `INFO`. It is not currently supported by UModel metric-set conditions.
+func (o AlertRuleV2ConditionConfigPtrOutput) NoDataAlertSeverity() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AlertRuleV2ConditionConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.NoDataAlertSeverity
+	}).(pulumi.StringPtrOutput)
+}
+
+// Value appended when an APM simple or composite condition uses `noDataPolicy = "APPEND_VALUE"`. Explicit zero is supported.
+func (o AlertRuleV2ConditionConfigPtrOutput) NoDataAppendValue() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *AlertRuleV2ConditionConfig) *float64 {
+		if v == nil {
+			return nil
+		}
+		return v.NoDataAppendValue
+	}).(pulumi.Float64PtrOutput)
+}
+
+// Reserved for future use. The Cms product currently rejects this field for UModel metric-set conditions; do not configure it.
+func (o AlertRuleV2ConditionConfigPtrOutput) NoDataDurationSecs() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AlertRuleV2ConditionConfig) *int {
+		if v == nil {
+			return nil
+		}
+		return v.NoDataDurationSecs
+	}).(pulumi.IntPtrOutput)
+}
+
+// No-data processing policy. Supported by `CLOUD_MONITORING_CONDITION`, `PROMETHEUS_SIMPLE_CONDITION`, `PROMETHEUS_MULTI_CONDITION`, `APM_SIMPLE_CONDITION`, and `APM_COMPOSITE_CONDITION`. Valid values: `NO_DATA_TO_OK`, `NO_DATA_TO_ALERT`, `KEEP_LAST_STATE`, and `APPEND_VALUE` (APM only). It is not currently supported by `UMODEL_METRICSET_CONDITION` or `UMODEL_METRICSET_MULTI_CONDITION`.
 func (o AlertRuleV2ConditionConfigPtrOutput) NoDataPolicy() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AlertRuleV2ConditionConfig) *string {
 		if v == nil {
@@ -1870,7 +2840,7 @@ func (o AlertRuleV2ConditionConfigPtrOutput) NoDataPolicy() pulumi.StringPtrOutp
 	}).(pulumi.StringPtrOutput)
 }
 
-// Comparison Operator
+// Child comparison operator. Required for every child condition. `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND` are supported only for `UMODEL_METRICSET_MULTI_CONDITION`, not Prometheus multi conditions. Prometheus multi children also reject `IN_RANGE`, `OUT_OF_RANGE`, `min`, and `max`.
 func (o AlertRuleV2ConditionConfigPtrOutput) Operator() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AlertRuleV2ConditionConfig) *string {
 		if v == nil {
@@ -1880,7 +2850,7 @@ func (o AlertRuleV2ConditionConfigPtrOutput) Operator() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// The PromQL trigger configuration. This field is not empty when type=CLOUD_MONITORING and escalationType=prometheus. See `prometheus` below.
+// The PromQL trigger configuration returned for a Cloud Monitoring Prometheus condition. See `prometheus` below.
 func (o AlertRuleV2ConditionConfigPtrOutput) Prometheuses() AlertRuleV2ConditionConfigPrometheusArrayOutput {
 	return o.ApplyT(func(v *AlertRuleV2ConditionConfig) []AlertRuleV2ConditionConfigPrometheus {
 		if v == nil {
@@ -1890,7 +2860,7 @@ func (o AlertRuleV2ConditionConfigPtrOutput) Prometheuses() AlertRuleV2Condition
 	}).(AlertRuleV2ConditionConfigPrometheusArrayOutput)
 }
 
-// The logical relationship between multiple metrics
+// The logical relationship between multiple metrics. Required for a Cloud Monitoring `COMPOSITE` condition.
 func (o AlertRuleV2ConditionConfigPtrOutput) Relation() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AlertRuleV2ConditionConfig) *string {
 		if v == nil {
@@ -1900,7 +2870,17 @@ func (o AlertRuleV2ConditionConfigPtrOutput) Relation() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+// Dynamic-baseline sensitivity used by `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND` in UModel metric-set multi conditions. If omitted, the server defaults to `MEDIUM`. Valid values: `HIGH`, `MEDIUM`, and `LOW`.
+func (o AlertRuleV2ConditionConfigPtrOutput) Sensitivity() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AlertRuleV2ConditionConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Sensitivity
+	}).(pulumi.StringPtrOutput)
+}
+
+// Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
 func (o AlertRuleV2ConditionConfigPtrOutput) Severity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AlertRuleV2ConditionConfig) *string {
 		if v == nil {
@@ -1910,7 +2890,7 @@ func (o AlertRuleV2ConditionConfigPtrOutput) Severity() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// Single-metric trigger configuration (Required when type=CLOUD_MONITORING and escalationType=simple) See `simpleEscalation` below.
+// Single-metric trigger configuration. Required when `type = "CLOUD_MONITORING_CONDITION"` and `escalationType = "SIMPLE"`. If this is the only configured escalation block and `escalationType` is omitted, `SIMPLE` is inferred. See `simpleEscalation` below.
 func (o AlertRuleV2ConditionConfigPtrOutput) SimpleEscalations() AlertRuleV2ConditionConfigSimpleEscalationArrayOutput {
 	return o.ApplyT(func(v *AlertRuleV2ConditionConfig) []AlertRuleV2ConditionConfigSimpleEscalation {
 		if v == nil {
@@ -1920,7 +2900,7 @@ func (o AlertRuleV2ConditionConfigPtrOutput) SimpleEscalations() AlertRuleV2Cond
 	}).(AlertRuleV2ConditionConfigSimpleEscalationArrayOutput)
 }
 
-// Threshold
+// Threshold.
 func (o AlertRuleV2ConditionConfigPtrOutput) Threshold() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v *AlertRuleV2ConditionConfig) *float64 {
 		if v == nil {
@@ -1930,7 +2910,7 @@ func (o AlertRuleV2ConditionConfigPtrOutput) Threshold() pulumi.Float64PtrOutput
 	}).(pulumi.Float64PtrOutput)
 }
 
-// Multi-Threshold List (Used for APM_SIMPLE or UMODEL_METRICSET_MULTI_SEVERITY) See `thresholdList` below.
+// Multi-threshold list for APM simple conditions. See `thresholdList` below.
 func (o AlertRuleV2ConditionConfigPtrOutput) ThresholdLists() AlertRuleV2ConditionConfigThresholdListArrayOutput {
 	return o.ApplyT(func(v *AlertRuleV2ConditionConfig) []AlertRuleV2ConditionConfigThresholdList {
 		if v == nil {
@@ -1940,7 +2920,17 @@ func (o AlertRuleV2ConditionConfigPtrOutput) ThresholdLists() AlertRuleV2Conditi
 	}).(AlertRuleV2ConditionConfigThresholdListArrayOutput)
 }
 
-// The detection condition type. Valid values: PROMETHEUS_SIMPLE, UMODEL_METRICSET, APM_SIMPLE, APM_COMPOSITE, CLOUD_MONITORING, and UNKNOWN.
+// Trigger cases for SLS, UModel metric-set multi, and Prometheus multi conditions. At least one entry is required for those condition types. SLS entries use `condition` and `countCondition`; multi entries use `expressionType = "SIMPLE"` with `queryName`, or `COMPOSITE` with `logicOperator` and `conditions`. See `triggers` below.
+func (o AlertRuleV2ConditionConfigPtrOutput) Triggers() AlertRuleV2ConditionConfigTriggerArrayOutput {
+	return o.ApplyT(func(v *AlertRuleV2ConditionConfig) []AlertRuleV2ConditionConfigTrigger {
+		if v == nil {
+			return nil
+		}
+		return v.Triggers
+	}).(AlertRuleV2ConditionConfigTriggerArrayOutput)
+}
+
+// The detection condition type. Valid values for Create and Update: `PROMETHEUS_SIMPLE_CONDITION`, `PROMETHEUS_MULTI_CONDITION`, `UMODEL_METRICSET_CONDITION`, `UMODEL_METRICSET_MULTI_CONDITION`, `UMODEL_LOGSET_CONDITION`, `APM_SIMPLE_CONDITION`, `APM_COMPOSITE_CONDITION`, `CLOUD_MONITORING_CONDITION`, and `SLS_MULTI_CONDITION`. `UNKNOWN_CONDITION` is a read-only fallback for existing unrecognized rules; do not configure it for write operations.
 func (o AlertRuleV2ConditionConfigPtrOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AlertRuleV2ConditionConfig) *string {
 		if v == nil {
@@ -1971,10 +2961,9 @@ func (o AlertRuleV2ConditionConfigPtrOutput) YoyTimeValue() pulumi.IntPtrOutput 
 }
 
 type AlertRuleV2ConditionConfigCompareList struct {
-	// Aggregation Function
 	Aggregate *string `pulumi:"aggregate"`
 	Operator  *string `pulumi:"operator"`
-	// Threshold
+	// Threshold.
 	Threshold *float64 `pulumi:"threshold"`
 	// Year-over-year time unit. This parameter takes effect only when operator=YOY_UP or YOY_DOWN.
 	YoyTimeUnit *string `pulumi:"yoyTimeUnit"`
@@ -1994,10 +2983,9 @@ type AlertRuleV2ConditionConfigCompareListInput interface {
 }
 
 type AlertRuleV2ConditionConfigCompareListArgs struct {
-	// Aggregation Function
 	Aggregate pulumi.StringPtrInput `pulumi:"aggregate"`
 	Operator  pulumi.StringPtrInput `pulumi:"operator"`
-	// Threshold
+	// Threshold.
 	Threshold pulumi.Float64PtrInput `pulumi:"threshold"`
 	// Year-over-year time unit. This parameter takes effect only when operator=YOY_UP or YOY_DOWN.
 	YoyTimeUnit pulumi.StringPtrInput `pulumi:"yoyTimeUnit"`
@@ -2056,7 +3044,6 @@ func (o AlertRuleV2ConditionConfigCompareListOutput) ToAlertRuleV2ConditionConfi
 	return o
 }
 
-// Aggregation Function
 func (o AlertRuleV2ConditionConfigCompareListOutput) Aggregate() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlertRuleV2ConditionConfigCompareList) *string { return v.Aggregate }).(pulumi.StringPtrOutput)
 }
@@ -2065,7 +3052,7 @@ func (o AlertRuleV2ConditionConfigCompareListOutput) Operator() pulumi.StringPtr
 	return o.ApplyT(func(v AlertRuleV2ConditionConfigCompareList) *string { return v.Operator }).(pulumi.StringPtrOutput)
 }
 
-// Threshold
+// Threshold.
 func (o AlertRuleV2ConditionConfigCompareListOutput) Threshold() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v AlertRuleV2ConditionConfigCompareList) *float64 { return v.Threshold }).(pulumi.Float64PtrOutput)
 }
@@ -2101,13 +3088,13 @@ func (o AlertRuleV2ConditionConfigCompareListArrayOutput) Index(i pulumi.IntInpu
 }
 
 type AlertRuleV2ConditionConfigCompositeEscalation struct {
-	// Trigger Condition List See `escalations` below.
+	// Ordered trigger condition list. At least one entry is required for a Cloud Monitoring `SIMPLE` condition. See `escalations` below.
 	Escalations []AlertRuleV2ConditionConfigCompositeEscalationEscalation `pulumi:"escalations"`
-	// The logical relationship between multiple metrics
+	// The logical relationship between multiple metrics. Required for a Cloud Monitoring `COMPOSITE` condition.
 	Relation *string `pulumi:"relation"`
-	// Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+	// Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
 	Severity *string `pulumi:"severity"`
-	// Consecutive Trigger Count
+	// Consecutive trigger count.
 	Times *int `pulumi:"times"`
 }
 
@@ -2123,13 +3110,13 @@ type AlertRuleV2ConditionConfigCompositeEscalationInput interface {
 }
 
 type AlertRuleV2ConditionConfigCompositeEscalationArgs struct {
-	// Trigger Condition List See `escalations` below.
+	// Ordered trigger condition list. At least one entry is required for a Cloud Monitoring `SIMPLE` condition. See `escalations` below.
 	Escalations AlertRuleV2ConditionConfigCompositeEscalationEscalationArrayInput `pulumi:"escalations"`
-	// The logical relationship between multiple metrics
+	// The logical relationship between multiple metrics. Required for a Cloud Monitoring `COMPOSITE` condition.
 	Relation pulumi.StringPtrInput `pulumi:"relation"`
-	// Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+	// Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
 	Severity pulumi.StringPtrInput `pulumi:"severity"`
-	// Consecutive Trigger Count
+	// Consecutive trigger count.
 	Times pulumi.IntPtrInput `pulumi:"times"`
 }
 
@@ -2184,24 +3171,24 @@ func (o AlertRuleV2ConditionConfigCompositeEscalationOutput) ToAlertRuleV2Condit
 	return o
 }
 
-// Trigger Condition List See `escalations` below.
+// Ordered trigger condition list. At least one entry is required for a Cloud Monitoring `SIMPLE` condition. See `escalations` below.
 func (o AlertRuleV2ConditionConfigCompositeEscalationOutput) Escalations() AlertRuleV2ConditionConfigCompositeEscalationEscalationArrayOutput {
 	return o.ApplyT(func(v AlertRuleV2ConditionConfigCompositeEscalation) []AlertRuleV2ConditionConfigCompositeEscalationEscalation {
 		return v.Escalations
 	}).(AlertRuleV2ConditionConfigCompositeEscalationEscalationArrayOutput)
 }
 
-// The logical relationship between multiple metrics
+// The logical relationship between multiple metrics. Required for a Cloud Monitoring `COMPOSITE` condition.
 func (o AlertRuleV2ConditionConfigCompositeEscalationOutput) Relation() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlertRuleV2ConditionConfigCompositeEscalation) *string { return v.Relation }).(pulumi.StringPtrOutput)
 }
 
-// Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+// Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
 func (o AlertRuleV2ConditionConfigCompositeEscalationOutput) Severity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlertRuleV2ConditionConfigCompositeEscalation) *string { return v.Severity }).(pulumi.StringPtrOutput)
 }
 
-// Consecutive Trigger Count
+// Consecutive trigger count.
 func (o AlertRuleV2ConditionConfigCompositeEscalationOutput) Times() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v AlertRuleV2ConditionConfigCompositeEscalation) *int { return v.Times }).(pulumi.IntPtrOutput)
 }
@@ -2227,17 +3214,17 @@ func (o AlertRuleV2ConditionConfigCompositeEscalationArrayOutput) Index(i pulumi
 }
 
 type AlertRuleV2ConditionConfigCompositeEscalationEscalation struct {
-	// Comparison operator
+	// Comparison operator.
 	ComparisonOperator *string `pulumi:"comparisonOperator"`
-	// Metric name
+	// Metric name.
 	MetricName *string `pulumi:"metricName"`
-	// Collection period (s)
+	// Collection period in seconds.
 	Period *int `pulumi:"period"`
-	// Precondition
+	// Precondition.
 	PreCondition *string `pulumi:"preCondition"`
-	// Statistical Method
+	// Statistical method.
 	Statistics *string `pulumi:"statistics"`
-	// Threshold
+	// Threshold.
 	Threshold *string `pulumi:"threshold"`
 }
 
@@ -2253,17 +3240,17 @@ type AlertRuleV2ConditionConfigCompositeEscalationEscalationInput interface {
 }
 
 type AlertRuleV2ConditionConfigCompositeEscalationEscalationArgs struct {
-	// Comparison operator
+	// Comparison operator.
 	ComparisonOperator pulumi.StringPtrInput `pulumi:"comparisonOperator"`
-	// Metric name
+	// Metric name.
 	MetricName pulumi.StringPtrInput `pulumi:"metricName"`
-	// Collection period (s)
+	// Collection period in seconds.
 	Period pulumi.IntPtrInput `pulumi:"period"`
-	// Precondition
+	// Precondition.
 	PreCondition pulumi.StringPtrInput `pulumi:"preCondition"`
-	// Statistical Method
+	// Statistical method.
 	Statistics pulumi.StringPtrInput `pulumi:"statistics"`
-	// Threshold
+	// Threshold.
 	Threshold pulumi.StringPtrInput `pulumi:"threshold"`
 }
 
@@ -2318,32 +3305,32 @@ func (o AlertRuleV2ConditionConfigCompositeEscalationEscalationOutput) ToAlertRu
 	return o
 }
 
-// Comparison operator
+// Comparison operator.
 func (o AlertRuleV2ConditionConfigCompositeEscalationEscalationOutput) ComparisonOperator() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlertRuleV2ConditionConfigCompositeEscalationEscalation) *string { return v.ComparisonOperator }).(pulumi.StringPtrOutput)
 }
 
-// Metric name
+// Metric name.
 func (o AlertRuleV2ConditionConfigCompositeEscalationEscalationOutput) MetricName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlertRuleV2ConditionConfigCompositeEscalationEscalation) *string { return v.MetricName }).(pulumi.StringPtrOutput)
 }
 
-// Collection period (s)
+// Collection period in seconds.
 func (o AlertRuleV2ConditionConfigCompositeEscalationEscalationOutput) Period() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v AlertRuleV2ConditionConfigCompositeEscalationEscalation) *int { return v.Period }).(pulumi.IntPtrOutput)
 }
 
-// Precondition
+// Precondition.
 func (o AlertRuleV2ConditionConfigCompositeEscalationEscalationOutput) PreCondition() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlertRuleV2ConditionConfigCompositeEscalationEscalation) *string { return v.PreCondition }).(pulumi.StringPtrOutput)
 }
 
-// Statistical Method
+// Statistical method.
 func (o AlertRuleV2ConditionConfigCompositeEscalationEscalationOutput) Statistics() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlertRuleV2ConditionConfigCompositeEscalationEscalation) *string { return v.Statistics }).(pulumi.StringPtrOutput)
 }
 
-// Threshold
+// Threshold.
 func (o AlertRuleV2ConditionConfigCompositeEscalationEscalationOutput) Threshold() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlertRuleV2ConditionConfigCompositeEscalationEscalation) *string { return v.Threshold }).(pulumi.StringPtrOutput)
 }
@@ -2369,11 +3356,11 @@ func (o AlertRuleV2ConditionConfigCompositeEscalationEscalationArrayOutput) Inde
 }
 
 type AlertRuleV2ConditionConfigExpressEscalation struct {
-	// Raw Expression
+	// Raw expression.
 	RawExpression *string `pulumi:"rawExpression"`
-	// Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+	// Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
 	Severity *string `pulumi:"severity"`
-	// Consecutive Trigger Count
+	// Consecutive trigger count.
 	Times *int `pulumi:"times"`
 }
 
@@ -2389,11 +3376,11 @@ type AlertRuleV2ConditionConfigExpressEscalationInput interface {
 }
 
 type AlertRuleV2ConditionConfigExpressEscalationArgs struct {
-	// Raw Expression
+	// Raw expression.
 	RawExpression pulumi.StringPtrInput `pulumi:"rawExpression"`
-	// Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+	// Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
 	Severity pulumi.StringPtrInput `pulumi:"severity"`
-	// Consecutive Trigger Count
+	// Consecutive trigger count.
 	Times pulumi.IntPtrInput `pulumi:"times"`
 }
 
@@ -2448,17 +3435,17 @@ func (o AlertRuleV2ConditionConfigExpressEscalationOutput) ToAlertRuleV2Conditio
 	return o
 }
 
-// Raw Expression
+// Raw expression.
 func (o AlertRuleV2ConditionConfigExpressEscalationOutput) RawExpression() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlertRuleV2ConditionConfigExpressEscalation) *string { return v.RawExpression }).(pulumi.StringPtrOutput)
 }
 
-// Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+// Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
 func (o AlertRuleV2ConditionConfigExpressEscalationOutput) Severity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlertRuleV2ConditionConfigExpressEscalation) *string { return v.Severity }).(pulumi.StringPtrOutput)
 }
 
-// Consecutive Trigger Count
+// Consecutive trigger count.
 func (o AlertRuleV2ConditionConfigExpressEscalationOutput) Times() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v AlertRuleV2ConditionConfigExpressEscalation) *int { return v.Times }).(pulumi.IntPtrOutput)
 }
@@ -2485,9 +3472,9 @@ func (o AlertRuleV2ConditionConfigExpressEscalationArrayOutput) Index(i pulumi.I
 
 type AlertRuleV2ConditionConfigPrometheus struct {
 	PromQl *string `pulumi:"promQl"`
-	// Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+	// Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
 	Severity *string `pulumi:"severity"`
-	// Consecutive Trigger Count
+	// Consecutive trigger count.
 	Times *int `pulumi:"times"`
 }
 
@@ -2504,9 +3491,9 @@ type AlertRuleV2ConditionConfigPrometheusInput interface {
 
 type AlertRuleV2ConditionConfigPrometheusArgs struct {
 	PromQl pulumi.StringPtrInput `pulumi:"promQl"`
-	// Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+	// Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
 	Severity pulumi.StringPtrInput `pulumi:"severity"`
-	// Consecutive Trigger Count
+	// Consecutive trigger count.
 	Times pulumi.IntPtrInput `pulumi:"times"`
 }
 
@@ -2565,12 +3552,12 @@ func (o AlertRuleV2ConditionConfigPrometheusOutput) PromQl() pulumi.StringPtrOut
 	return o.ApplyT(func(v AlertRuleV2ConditionConfigPrometheus) *string { return v.PromQl }).(pulumi.StringPtrOutput)
 }
 
-// Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+// Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
 func (o AlertRuleV2ConditionConfigPrometheusOutput) Severity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlertRuleV2ConditionConfigPrometheus) *string { return v.Severity }).(pulumi.StringPtrOutput)
 }
 
-// Consecutive Trigger Count
+// Consecutive trigger count.
 func (o AlertRuleV2ConditionConfigPrometheusOutput) Times() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v AlertRuleV2ConditionConfigPrometheus) *int { return v.Times }).(pulumi.IntPtrOutput)
 }
@@ -2596,11 +3583,11 @@ func (o AlertRuleV2ConditionConfigPrometheusArrayOutput) Index(i pulumi.IntInput
 }
 
 type AlertRuleV2ConditionConfigSimpleEscalation struct {
-	// Trigger Condition List See `escalations` below.
+	// Ordered trigger condition list. At least one entry is required for a Cloud Monitoring `SIMPLE` condition. See `escalations` below.
 	Escalations []AlertRuleV2ConditionConfigSimpleEscalationEscalation `pulumi:"escalations"`
-	// Metric name
+	// Metric name.
 	MetricName *string `pulumi:"metricName"`
-	// Collection period (s)
+	// Collection period in seconds.
 	Period *int `pulumi:"period"`
 }
 
@@ -2616,11 +3603,11 @@ type AlertRuleV2ConditionConfigSimpleEscalationInput interface {
 }
 
 type AlertRuleV2ConditionConfigSimpleEscalationArgs struct {
-	// Trigger Condition List See `escalations` below.
+	// Ordered trigger condition list. At least one entry is required for a Cloud Monitoring `SIMPLE` condition. See `escalations` below.
 	Escalations AlertRuleV2ConditionConfigSimpleEscalationEscalationArrayInput `pulumi:"escalations"`
-	// Metric name
+	// Metric name.
 	MetricName pulumi.StringPtrInput `pulumi:"metricName"`
-	// Collection period (s)
+	// Collection period in seconds.
 	Period pulumi.IntPtrInput `pulumi:"period"`
 }
 
@@ -2675,19 +3662,19 @@ func (o AlertRuleV2ConditionConfigSimpleEscalationOutput) ToAlertRuleV2Condition
 	return o
 }
 
-// Trigger Condition List See `escalations` below.
+// Ordered trigger condition list. At least one entry is required for a Cloud Monitoring `SIMPLE` condition. See `escalations` below.
 func (o AlertRuleV2ConditionConfigSimpleEscalationOutput) Escalations() AlertRuleV2ConditionConfigSimpleEscalationEscalationArrayOutput {
 	return o.ApplyT(func(v AlertRuleV2ConditionConfigSimpleEscalation) []AlertRuleV2ConditionConfigSimpleEscalationEscalation {
 		return v.Escalations
 	}).(AlertRuleV2ConditionConfigSimpleEscalationEscalationArrayOutput)
 }
 
-// Metric name
+// Metric name.
 func (o AlertRuleV2ConditionConfigSimpleEscalationOutput) MetricName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlertRuleV2ConditionConfigSimpleEscalation) *string { return v.MetricName }).(pulumi.StringPtrOutput)
 }
 
-// Collection period (s)
+// Collection period in seconds.
 func (o AlertRuleV2ConditionConfigSimpleEscalationOutput) Period() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v AlertRuleV2ConditionConfigSimpleEscalation) *int { return v.Period }).(pulumi.IntPtrOutput)
 }
@@ -2713,17 +3700,17 @@ func (o AlertRuleV2ConditionConfigSimpleEscalationArrayOutput) Index(i pulumi.In
 }
 
 type AlertRuleV2ConditionConfigSimpleEscalationEscalation struct {
-	// Comparison operator
+	// Comparison operator.
 	ComparisonOperator *string `pulumi:"comparisonOperator"`
-	// Precondition
+	// Precondition.
 	PreCondition *string `pulumi:"preCondition"`
-	// Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+	// Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
 	Severity *string `pulumi:"severity"`
-	// Statistical Method
+	// Statistical method.
 	Statistics *string `pulumi:"statistics"`
-	// Threshold
+	// Threshold.
 	Threshold *string `pulumi:"threshold"`
-	// Consecutive Trigger Count
+	// Consecutive trigger count.
 	Times *int `pulumi:"times"`
 }
 
@@ -2739,17 +3726,17 @@ type AlertRuleV2ConditionConfigSimpleEscalationEscalationInput interface {
 }
 
 type AlertRuleV2ConditionConfigSimpleEscalationEscalationArgs struct {
-	// Comparison operator
+	// Comparison operator.
 	ComparisonOperator pulumi.StringPtrInput `pulumi:"comparisonOperator"`
-	// Precondition
+	// Precondition.
 	PreCondition pulumi.StringPtrInput `pulumi:"preCondition"`
-	// Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+	// Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
 	Severity pulumi.StringPtrInput `pulumi:"severity"`
-	// Statistical Method
+	// Statistical method.
 	Statistics pulumi.StringPtrInput `pulumi:"statistics"`
-	// Threshold
+	// Threshold.
 	Threshold pulumi.StringPtrInput `pulumi:"threshold"`
-	// Consecutive Trigger Count
+	// Consecutive trigger count.
 	Times pulumi.IntPtrInput `pulumi:"times"`
 }
 
@@ -2804,32 +3791,32 @@ func (o AlertRuleV2ConditionConfigSimpleEscalationEscalationOutput) ToAlertRuleV
 	return o
 }
 
-// Comparison operator
+// Comparison operator.
 func (o AlertRuleV2ConditionConfigSimpleEscalationEscalationOutput) ComparisonOperator() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlertRuleV2ConditionConfigSimpleEscalationEscalation) *string { return v.ComparisonOperator }).(pulumi.StringPtrOutput)
 }
 
-// Precondition
+// Precondition.
 func (o AlertRuleV2ConditionConfigSimpleEscalationEscalationOutput) PreCondition() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlertRuleV2ConditionConfigSimpleEscalationEscalation) *string { return v.PreCondition }).(pulumi.StringPtrOutput)
 }
 
-// Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+// Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
 func (o AlertRuleV2ConditionConfigSimpleEscalationEscalationOutput) Severity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlertRuleV2ConditionConfigSimpleEscalationEscalation) *string { return v.Severity }).(pulumi.StringPtrOutput)
 }
 
-// Statistical Method
+// Statistical method.
 func (o AlertRuleV2ConditionConfigSimpleEscalationEscalationOutput) Statistics() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlertRuleV2ConditionConfigSimpleEscalationEscalation) *string { return v.Statistics }).(pulumi.StringPtrOutput)
 }
 
-// Threshold
+// Threshold.
 func (o AlertRuleV2ConditionConfigSimpleEscalationEscalationOutput) Threshold() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlertRuleV2ConditionConfigSimpleEscalationEscalation) *string { return v.Threshold }).(pulumi.StringPtrOutput)
 }
 
-// Consecutive Trigger Count
+// Consecutive trigger count.
 func (o AlertRuleV2ConditionConfigSimpleEscalationEscalationOutput) Times() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v AlertRuleV2ConditionConfigSimpleEscalationEscalation) *int { return v.Times }).(pulumi.IntPtrOutput)
 }
@@ -2855,9 +3842,9 @@ func (o AlertRuleV2ConditionConfigSimpleEscalationEscalationArrayOutput) Index(i
 }
 
 type AlertRuleV2ConditionConfigThresholdList struct {
-	// Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+	// Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
 	Severity *string `pulumi:"severity"`
-	// Threshold
+	// Threshold.
 	Threshold *float64 `pulumi:"threshold"`
 }
 
@@ -2873,9 +3860,9 @@ type AlertRuleV2ConditionConfigThresholdListInput interface {
 }
 
 type AlertRuleV2ConditionConfigThresholdListArgs struct {
-	// Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+	// Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
 	Severity pulumi.StringPtrInput `pulumi:"severity"`
-	// Threshold
+	// Threshold.
 	Threshold pulumi.Float64PtrInput `pulumi:"threshold"`
 }
 
@@ -2930,12 +3917,12 @@ func (o AlertRuleV2ConditionConfigThresholdListOutput) ToAlertRuleV2ConditionCon
 	return o
 }
 
-// Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+// Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
 func (o AlertRuleV2ConditionConfigThresholdListOutput) Severity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlertRuleV2ConditionConfigThresholdList) *string { return v.Severity }).(pulumi.StringPtrOutput)
 }
 
-// Threshold
+// Threshold.
 func (o AlertRuleV2ConditionConfigThresholdListOutput) Threshold() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v AlertRuleV2ConditionConfigThresholdList) *float64 { return v.Threshold }).(pulumi.Float64PtrOutput)
 }
@@ -2960,18 +3947,425 @@ func (o AlertRuleV2ConditionConfigThresholdListArrayOutput) Index(i pulumi.IntIn
 	}).(AlertRuleV2ConditionConfigThresholdListOutput)
 }
 
+type AlertRuleV2ConditionConfigTrigger struct {
+	// SLS match expression, preserved verbatim. Required for SLS and not valid for UModel metric-set multi or Prometheus multi trigger cases.
+	Condition  *string                                      `pulumi:"condition"`
+	Conditions []AlertRuleV2ConditionConfigTriggerCondition `pulumi:"conditions"`
+	// Count match expression, preserved verbatim. Required for SLS trigger cases.
+	CountCondition *string `pulumi:"countCondition"`
+	// Deprecated SLS count comparison operator. Do not use it on the SLS write path; use `countCondition` instead.
+	CountOperator *string `pulumi:"countOperator"`
+	// Deprecated SLS match-count threshold. Do not use it on the SLS write path; use `countCondition` instead. This field is retained only for Read and Import of existing remote objects.
+	CountThreshold *int `pulumi:"countThreshold"`
+	// Trigger duration in seconds. Required for every Prometheus multi trigger. UModel metric-set multi triggers may use it instead of the global `condition_config.duration_secs`.
+	DurationSecs *int `pulumi:"durationSecs"`
+	// Child expression model. Only `SIMPLE` is accepted. The provider omits this fixed field from write requests and normalizes an omitted API response to `SIMPLE` in state.
+	ExpressionType *string `pulumi:"expressionType"`
+	// Logical operator for a multi `COMPOSITE` trigger. Required for `COMPOSITE`. Valid values: `AND`, `OR`, and `UNLESS`.
+	LogicOperator *string `pulumi:"logicOperator"`
+	// Deprecated SLS match field. Do not use it on the SLS write path; use `condition` instead.
+	MatchField *string `pulumi:"matchField"`
+	// Deprecated SLS match operator. Do not use it on the SLS write path; use `condition` instead.
+	MatchOperator *string `pulumi:"matchOperator"`
+	// Deprecated SLS match value. Do not use it on the SLS write path; use `condition` instead.
+	MatchValue *string `pulumi:"matchValue"`
+	// Child upper bound. Required with `min` for UModel `IN_RANGE` and `OUT_OF_RANGE`. Must be omitted for Prometheus multi children and for `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND`.
+	Max *float64 `pulumi:"max"`
+	// Child lower bound. Required with `max` for UModel `IN_RANGE` and `OUT_OF_RANGE`. Must be omitted for Prometheus multi children and for `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND`.
+	Min      *float64 `pulumi:"min"`
+	Operator *string  `pulumi:"operator"`
+	// Name of a `query_config.queries` entry referenced by this child condition. Required for every child condition.
+	QueryName *string `pulumi:"queryName"`
+	// Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
+	Severity *string `pulumi:"severity"`
+	// Threshold.
+	Threshold *float64 `pulumi:"threshold"`
+}
+
+// AlertRuleV2ConditionConfigTriggerInput is an input type that accepts AlertRuleV2ConditionConfigTriggerArgs and AlertRuleV2ConditionConfigTriggerOutput values.
+// You can construct a concrete instance of `AlertRuleV2ConditionConfigTriggerInput` via:
+//
+//	AlertRuleV2ConditionConfigTriggerArgs{...}
+type AlertRuleV2ConditionConfigTriggerInput interface {
+	pulumi.Input
+
+	ToAlertRuleV2ConditionConfigTriggerOutput() AlertRuleV2ConditionConfigTriggerOutput
+	ToAlertRuleV2ConditionConfigTriggerOutputWithContext(context.Context) AlertRuleV2ConditionConfigTriggerOutput
+}
+
+type AlertRuleV2ConditionConfigTriggerArgs struct {
+	// SLS match expression, preserved verbatim. Required for SLS and not valid for UModel metric-set multi or Prometheus multi trigger cases.
+	Condition  pulumi.StringPtrInput                                `pulumi:"condition"`
+	Conditions AlertRuleV2ConditionConfigTriggerConditionArrayInput `pulumi:"conditions"`
+	// Count match expression, preserved verbatim. Required for SLS trigger cases.
+	CountCondition pulumi.StringPtrInput `pulumi:"countCondition"`
+	// Deprecated SLS count comparison operator. Do not use it on the SLS write path; use `countCondition` instead.
+	CountOperator pulumi.StringPtrInput `pulumi:"countOperator"`
+	// Deprecated SLS match-count threshold. Do not use it on the SLS write path; use `countCondition` instead. This field is retained only for Read and Import of existing remote objects.
+	CountThreshold pulumi.IntPtrInput `pulumi:"countThreshold"`
+	// Trigger duration in seconds. Required for every Prometheus multi trigger. UModel metric-set multi triggers may use it instead of the global `condition_config.duration_secs`.
+	DurationSecs pulumi.IntPtrInput `pulumi:"durationSecs"`
+	// Child expression model. Only `SIMPLE` is accepted. The provider omits this fixed field from write requests and normalizes an omitted API response to `SIMPLE` in state.
+	ExpressionType pulumi.StringPtrInput `pulumi:"expressionType"`
+	// Logical operator for a multi `COMPOSITE` trigger. Required for `COMPOSITE`. Valid values: `AND`, `OR`, and `UNLESS`.
+	LogicOperator pulumi.StringPtrInput `pulumi:"logicOperator"`
+	// Deprecated SLS match field. Do not use it on the SLS write path; use `condition` instead.
+	MatchField pulumi.StringPtrInput `pulumi:"matchField"`
+	// Deprecated SLS match operator. Do not use it on the SLS write path; use `condition` instead.
+	MatchOperator pulumi.StringPtrInput `pulumi:"matchOperator"`
+	// Deprecated SLS match value. Do not use it on the SLS write path; use `condition` instead.
+	MatchValue pulumi.StringPtrInput `pulumi:"matchValue"`
+	// Child upper bound. Required with `min` for UModel `IN_RANGE` and `OUT_OF_RANGE`. Must be omitted for Prometheus multi children and for `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND`.
+	Max pulumi.Float64PtrInput `pulumi:"max"`
+	// Child lower bound. Required with `max` for UModel `IN_RANGE` and `OUT_OF_RANGE`. Must be omitted for Prometheus multi children and for `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND`.
+	Min      pulumi.Float64PtrInput `pulumi:"min"`
+	Operator pulumi.StringPtrInput  `pulumi:"operator"`
+	// Name of a `query_config.queries` entry referenced by this child condition. Required for every child condition.
+	QueryName pulumi.StringPtrInput `pulumi:"queryName"`
+	// Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
+	Severity pulumi.StringPtrInput `pulumi:"severity"`
+	// Threshold.
+	Threshold pulumi.Float64PtrInput `pulumi:"threshold"`
+}
+
+func (AlertRuleV2ConditionConfigTriggerArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertRuleV2ConditionConfigTrigger)(nil)).Elem()
+}
+
+func (i AlertRuleV2ConditionConfigTriggerArgs) ToAlertRuleV2ConditionConfigTriggerOutput() AlertRuleV2ConditionConfigTriggerOutput {
+	return i.ToAlertRuleV2ConditionConfigTriggerOutputWithContext(context.Background())
+}
+
+func (i AlertRuleV2ConditionConfigTriggerArgs) ToAlertRuleV2ConditionConfigTriggerOutputWithContext(ctx context.Context) AlertRuleV2ConditionConfigTriggerOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertRuleV2ConditionConfigTriggerOutput)
+}
+
+// AlertRuleV2ConditionConfigTriggerArrayInput is an input type that accepts AlertRuleV2ConditionConfigTriggerArray and AlertRuleV2ConditionConfigTriggerArrayOutput values.
+// You can construct a concrete instance of `AlertRuleV2ConditionConfigTriggerArrayInput` via:
+//
+//	AlertRuleV2ConditionConfigTriggerArray{ AlertRuleV2ConditionConfigTriggerArgs{...} }
+type AlertRuleV2ConditionConfigTriggerArrayInput interface {
+	pulumi.Input
+
+	ToAlertRuleV2ConditionConfigTriggerArrayOutput() AlertRuleV2ConditionConfigTriggerArrayOutput
+	ToAlertRuleV2ConditionConfigTriggerArrayOutputWithContext(context.Context) AlertRuleV2ConditionConfigTriggerArrayOutput
+}
+
+type AlertRuleV2ConditionConfigTriggerArray []AlertRuleV2ConditionConfigTriggerInput
+
+func (AlertRuleV2ConditionConfigTriggerArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AlertRuleV2ConditionConfigTrigger)(nil)).Elem()
+}
+
+func (i AlertRuleV2ConditionConfigTriggerArray) ToAlertRuleV2ConditionConfigTriggerArrayOutput() AlertRuleV2ConditionConfigTriggerArrayOutput {
+	return i.ToAlertRuleV2ConditionConfigTriggerArrayOutputWithContext(context.Background())
+}
+
+func (i AlertRuleV2ConditionConfigTriggerArray) ToAlertRuleV2ConditionConfigTriggerArrayOutputWithContext(ctx context.Context) AlertRuleV2ConditionConfigTriggerArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertRuleV2ConditionConfigTriggerArrayOutput)
+}
+
+type AlertRuleV2ConditionConfigTriggerOutput struct{ *pulumi.OutputState }
+
+func (AlertRuleV2ConditionConfigTriggerOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertRuleV2ConditionConfigTrigger)(nil)).Elem()
+}
+
+func (o AlertRuleV2ConditionConfigTriggerOutput) ToAlertRuleV2ConditionConfigTriggerOutput() AlertRuleV2ConditionConfigTriggerOutput {
+	return o
+}
+
+func (o AlertRuleV2ConditionConfigTriggerOutput) ToAlertRuleV2ConditionConfigTriggerOutputWithContext(ctx context.Context) AlertRuleV2ConditionConfigTriggerOutput {
+	return o
+}
+
+// SLS match expression, preserved verbatim. Required for SLS and not valid for UModel metric-set multi or Prometheus multi trigger cases.
+func (o AlertRuleV2ConditionConfigTriggerOutput) Condition() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AlertRuleV2ConditionConfigTrigger) *string { return v.Condition }).(pulumi.StringPtrOutput)
+}
+
+func (o AlertRuleV2ConditionConfigTriggerOutput) Conditions() AlertRuleV2ConditionConfigTriggerConditionArrayOutput {
+	return o.ApplyT(func(v AlertRuleV2ConditionConfigTrigger) []AlertRuleV2ConditionConfigTriggerCondition {
+		return v.Conditions
+	}).(AlertRuleV2ConditionConfigTriggerConditionArrayOutput)
+}
+
+// Count match expression, preserved verbatim. Required for SLS trigger cases.
+func (o AlertRuleV2ConditionConfigTriggerOutput) CountCondition() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AlertRuleV2ConditionConfigTrigger) *string { return v.CountCondition }).(pulumi.StringPtrOutput)
+}
+
+// Deprecated SLS count comparison operator. Do not use it on the SLS write path; use `countCondition` instead.
+func (o AlertRuleV2ConditionConfigTriggerOutput) CountOperator() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AlertRuleV2ConditionConfigTrigger) *string { return v.CountOperator }).(pulumi.StringPtrOutput)
+}
+
+// Deprecated SLS match-count threshold. Do not use it on the SLS write path; use `countCondition` instead. This field is retained only for Read and Import of existing remote objects.
+func (o AlertRuleV2ConditionConfigTriggerOutput) CountThreshold() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AlertRuleV2ConditionConfigTrigger) *int { return v.CountThreshold }).(pulumi.IntPtrOutput)
+}
+
+// Trigger duration in seconds. Required for every Prometheus multi trigger. UModel metric-set multi triggers may use it instead of the global `condition_config.duration_secs`.
+func (o AlertRuleV2ConditionConfigTriggerOutput) DurationSecs() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AlertRuleV2ConditionConfigTrigger) *int { return v.DurationSecs }).(pulumi.IntPtrOutput)
+}
+
+// Child expression model. Only `SIMPLE` is accepted. The provider omits this fixed field from write requests and normalizes an omitted API response to `SIMPLE` in state.
+func (o AlertRuleV2ConditionConfigTriggerOutput) ExpressionType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AlertRuleV2ConditionConfigTrigger) *string { return v.ExpressionType }).(pulumi.StringPtrOutput)
+}
+
+// Logical operator for a multi `COMPOSITE` trigger. Required for `COMPOSITE`. Valid values: `AND`, `OR`, and `UNLESS`.
+func (o AlertRuleV2ConditionConfigTriggerOutput) LogicOperator() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AlertRuleV2ConditionConfigTrigger) *string { return v.LogicOperator }).(pulumi.StringPtrOutput)
+}
+
+// Deprecated SLS match field. Do not use it on the SLS write path; use `condition` instead.
+func (o AlertRuleV2ConditionConfigTriggerOutput) MatchField() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AlertRuleV2ConditionConfigTrigger) *string { return v.MatchField }).(pulumi.StringPtrOutput)
+}
+
+// Deprecated SLS match operator. Do not use it on the SLS write path; use `condition` instead.
+func (o AlertRuleV2ConditionConfigTriggerOutput) MatchOperator() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AlertRuleV2ConditionConfigTrigger) *string { return v.MatchOperator }).(pulumi.StringPtrOutput)
+}
+
+// Deprecated SLS match value. Do not use it on the SLS write path; use `condition` instead.
+func (o AlertRuleV2ConditionConfigTriggerOutput) MatchValue() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AlertRuleV2ConditionConfigTrigger) *string { return v.MatchValue }).(pulumi.StringPtrOutput)
+}
+
+// Child upper bound. Required with `min` for UModel `IN_RANGE` and `OUT_OF_RANGE`. Must be omitted for Prometheus multi children and for `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND`.
+func (o AlertRuleV2ConditionConfigTriggerOutput) Max() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v AlertRuleV2ConditionConfigTrigger) *float64 { return v.Max }).(pulumi.Float64PtrOutput)
+}
+
+// Child lower bound. Required with `max` for UModel `IN_RANGE` and `OUT_OF_RANGE`. Must be omitted for Prometheus multi children and for `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND`.
+func (o AlertRuleV2ConditionConfigTriggerOutput) Min() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v AlertRuleV2ConditionConfigTrigger) *float64 { return v.Min }).(pulumi.Float64PtrOutput)
+}
+
+func (o AlertRuleV2ConditionConfigTriggerOutput) Operator() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AlertRuleV2ConditionConfigTrigger) *string { return v.Operator }).(pulumi.StringPtrOutput)
+}
+
+// Name of a `query_config.queries` entry referenced by this child condition. Required for every child condition.
+func (o AlertRuleV2ConditionConfigTriggerOutput) QueryName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AlertRuleV2ConditionConfigTrigger) *string { return v.QueryName }).(pulumi.StringPtrOutput)
+}
+
+// Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
+func (o AlertRuleV2ConditionConfigTriggerOutput) Severity() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AlertRuleV2ConditionConfigTrigger) *string { return v.Severity }).(pulumi.StringPtrOutput)
+}
+
+// Threshold.
+func (o AlertRuleV2ConditionConfigTriggerOutput) Threshold() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v AlertRuleV2ConditionConfigTrigger) *float64 { return v.Threshold }).(pulumi.Float64PtrOutput)
+}
+
+type AlertRuleV2ConditionConfigTriggerArrayOutput struct{ *pulumi.OutputState }
+
+func (AlertRuleV2ConditionConfigTriggerArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AlertRuleV2ConditionConfigTrigger)(nil)).Elem()
+}
+
+func (o AlertRuleV2ConditionConfigTriggerArrayOutput) ToAlertRuleV2ConditionConfigTriggerArrayOutput() AlertRuleV2ConditionConfigTriggerArrayOutput {
+	return o
+}
+
+func (o AlertRuleV2ConditionConfigTriggerArrayOutput) ToAlertRuleV2ConditionConfigTriggerArrayOutputWithContext(ctx context.Context) AlertRuleV2ConditionConfigTriggerArrayOutput {
+	return o
+}
+
+func (o AlertRuleV2ConditionConfigTriggerArrayOutput) Index(i pulumi.IntInput) AlertRuleV2ConditionConfigTriggerOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AlertRuleV2ConditionConfigTrigger {
+		return vs[0].([]AlertRuleV2ConditionConfigTrigger)[vs[1].(int)]
+	}).(AlertRuleV2ConditionConfigTriggerOutput)
+}
+
+type AlertRuleV2ConditionConfigTriggerCondition struct {
+	// Absolute deviation dead zone for dynamic-baseline operators. `0` means no dead-zone limit.
+	AbsDeviation *float64 `pulumi:"absDeviation"`
+	// Dynamic-baseline period. Valid values: `AUTO`, `DAILY`, `WEEKLY`, and `NONE`.
+	BaselinePeriod *string `pulumi:"baselinePeriod"`
+	// Child expression model. Only `SIMPLE` is accepted. The provider omits this fixed field from write requests and normalizes an omitted API response to `SIMPLE` in state.
+	ExpressionType *string `pulumi:"expressionType"`
+	// Child upper bound. Required with `min` for UModel `IN_RANGE` and `OUT_OF_RANGE`. Must be omitted for Prometheus multi children and for `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND`.
+	Max *float64 `pulumi:"max"`
+	// Child lower bound. Required with `max` for UModel `IN_RANGE` and `OUT_OF_RANGE`. Must be omitted for Prometheus multi children and for `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND`.
+	Min      *float64 `pulumi:"min"`
+	Operator *string  `pulumi:"operator"`
+	// Name of a `query_config.queries` entry referenced by this child condition. Required for every child condition.
+	QueryName *string `pulumi:"queryName"`
+	// Dynamic-baseline sensitivity used by `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND` in UModel metric-set multi conditions. If omitted, the server defaults to `MEDIUM`. Valid values: `HIGH`, `MEDIUM`, and `LOW`.
+	Sensitivity *string `pulumi:"sensitivity"`
+	// Threshold.
+	Threshold *float64 `pulumi:"threshold"`
+}
+
+// AlertRuleV2ConditionConfigTriggerConditionInput is an input type that accepts AlertRuleV2ConditionConfigTriggerConditionArgs and AlertRuleV2ConditionConfigTriggerConditionOutput values.
+// You can construct a concrete instance of `AlertRuleV2ConditionConfigTriggerConditionInput` via:
+//
+//	AlertRuleV2ConditionConfigTriggerConditionArgs{...}
+type AlertRuleV2ConditionConfigTriggerConditionInput interface {
+	pulumi.Input
+
+	ToAlertRuleV2ConditionConfigTriggerConditionOutput() AlertRuleV2ConditionConfigTriggerConditionOutput
+	ToAlertRuleV2ConditionConfigTriggerConditionOutputWithContext(context.Context) AlertRuleV2ConditionConfigTriggerConditionOutput
+}
+
+type AlertRuleV2ConditionConfigTriggerConditionArgs struct {
+	// Absolute deviation dead zone for dynamic-baseline operators. `0` means no dead-zone limit.
+	AbsDeviation pulumi.Float64PtrInput `pulumi:"absDeviation"`
+	// Dynamic-baseline period. Valid values: `AUTO`, `DAILY`, `WEEKLY`, and `NONE`.
+	BaselinePeriod pulumi.StringPtrInput `pulumi:"baselinePeriod"`
+	// Child expression model. Only `SIMPLE` is accepted. The provider omits this fixed field from write requests and normalizes an omitted API response to `SIMPLE` in state.
+	ExpressionType pulumi.StringPtrInput `pulumi:"expressionType"`
+	// Child upper bound. Required with `min` for UModel `IN_RANGE` and `OUT_OF_RANGE`. Must be omitted for Prometheus multi children and for `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND`.
+	Max pulumi.Float64PtrInput `pulumi:"max"`
+	// Child lower bound. Required with `max` for UModel `IN_RANGE` and `OUT_OF_RANGE`. Must be omitted for Prometheus multi children and for `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND`.
+	Min      pulumi.Float64PtrInput `pulumi:"min"`
+	Operator pulumi.StringPtrInput  `pulumi:"operator"`
+	// Name of a `query_config.queries` entry referenced by this child condition. Required for every child condition.
+	QueryName pulumi.StringPtrInput `pulumi:"queryName"`
+	// Dynamic-baseline sensitivity used by `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND` in UModel metric-set multi conditions. If omitted, the server defaults to `MEDIUM`. Valid values: `HIGH`, `MEDIUM`, and `LOW`.
+	Sensitivity pulumi.StringPtrInput `pulumi:"sensitivity"`
+	// Threshold.
+	Threshold pulumi.Float64PtrInput `pulumi:"threshold"`
+}
+
+func (AlertRuleV2ConditionConfigTriggerConditionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertRuleV2ConditionConfigTriggerCondition)(nil)).Elem()
+}
+
+func (i AlertRuleV2ConditionConfigTriggerConditionArgs) ToAlertRuleV2ConditionConfigTriggerConditionOutput() AlertRuleV2ConditionConfigTriggerConditionOutput {
+	return i.ToAlertRuleV2ConditionConfigTriggerConditionOutputWithContext(context.Background())
+}
+
+func (i AlertRuleV2ConditionConfigTriggerConditionArgs) ToAlertRuleV2ConditionConfigTriggerConditionOutputWithContext(ctx context.Context) AlertRuleV2ConditionConfigTriggerConditionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertRuleV2ConditionConfigTriggerConditionOutput)
+}
+
+// AlertRuleV2ConditionConfigTriggerConditionArrayInput is an input type that accepts AlertRuleV2ConditionConfigTriggerConditionArray and AlertRuleV2ConditionConfigTriggerConditionArrayOutput values.
+// You can construct a concrete instance of `AlertRuleV2ConditionConfigTriggerConditionArrayInput` via:
+//
+//	AlertRuleV2ConditionConfigTriggerConditionArray{ AlertRuleV2ConditionConfigTriggerConditionArgs{...} }
+type AlertRuleV2ConditionConfigTriggerConditionArrayInput interface {
+	pulumi.Input
+
+	ToAlertRuleV2ConditionConfigTriggerConditionArrayOutput() AlertRuleV2ConditionConfigTriggerConditionArrayOutput
+	ToAlertRuleV2ConditionConfigTriggerConditionArrayOutputWithContext(context.Context) AlertRuleV2ConditionConfigTriggerConditionArrayOutput
+}
+
+type AlertRuleV2ConditionConfigTriggerConditionArray []AlertRuleV2ConditionConfigTriggerConditionInput
+
+func (AlertRuleV2ConditionConfigTriggerConditionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AlertRuleV2ConditionConfigTriggerCondition)(nil)).Elem()
+}
+
+func (i AlertRuleV2ConditionConfigTriggerConditionArray) ToAlertRuleV2ConditionConfigTriggerConditionArrayOutput() AlertRuleV2ConditionConfigTriggerConditionArrayOutput {
+	return i.ToAlertRuleV2ConditionConfigTriggerConditionArrayOutputWithContext(context.Background())
+}
+
+func (i AlertRuleV2ConditionConfigTriggerConditionArray) ToAlertRuleV2ConditionConfigTriggerConditionArrayOutputWithContext(ctx context.Context) AlertRuleV2ConditionConfigTriggerConditionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertRuleV2ConditionConfigTriggerConditionArrayOutput)
+}
+
+type AlertRuleV2ConditionConfigTriggerConditionOutput struct{ *pulumi.OutputState }
+
+func (AlertRuleV2ConditionConfigTriggerConditionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertRuleV2ConditionConfigTriggerCondition)(nil)).Elem()
+}
+
+func (o AlertRuleV2ConditionConfigTriggerConditionOutput) ToAlertRuleV2ConditionConfigTriggerConditionOutput() AlertRuleV2ConditionConfigTriggerConditionOutput {
+	return o
+}
+
+func (o AlertRuleV2ConditionConfigTriggerConditionOutput) ToAlertRuleV2ConditionConfigTriggerConditionOutputWithContext(ctx context.Context) AlertRuleV2ConditionConfigTriggerConditionOutput {
+	return o
+}
+
+// Absolute deviation dead zone for dynamic-baseline operators. `0` means no dead-zone limit.
+func (o AlertRuleV2ConditionConfigTriggerConditionOutput) AbsDeviation() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v AlertRuleV2ConditionConfigTriggerCondition) *float64 { return v.AbsDeviation }).(pulumi.Float64PtrOutput)
+}
+
+// Dynamic-baseline period. Valid values: `AUTO`, `DAILY`, `WEEKLY`, and `NONE`.
+func (o AlertRuleV2ConditionConfigTriggerConditionOutput) BaselinePeriod() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AlertRuleV2ConditionConfigTriggerCondition) *string { return v.BaselinePeriod }).(pulumi.StringPtrOutput)
+}
+
+// Child expression model. Only `SIMPLE` is accepted. The provider omits this fixed field from write requests and normalizes an omitted API response to `SIMPLE` in state.
+func (o AlertRuleV2ConditionConfigTriggerConditionOutput) ExpressionType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AlertRuleV2ConditionConfigTriggerCondition) *string { return v.ExpressionType }).(pulumi.StringPtrOutput)
+}
+
+// Child upper bound. Required with `min` for UModel `IN_RANGE` and `OUT_OF_RANGE`. Must be omitted for Prometheus multi children and for `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND`.
+func (o AlertRuleV2ConditionConfigTriggerConditionOutput) Max() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v AlertRuleV2ConditionConfigTriggerCondition) *float64 { return v.Max }).(pulumi.Float64PtrOutput)
+}
+
+// Child lower bound. Required with `max` for UModel `IN_RANGE` and `OUT_OF_RANGE`. Must be omitted for Prometheus multi children and for `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND`.
+func (o AlertRuleV2ConditionConfigTriggerConditionOutput) Min() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v AlertRuleV2ConditionConfigTriggerCondition) *float64 { return v.Min }).(pulumi.Float64PtrOutput)
+}
+
+func (o AlertRuleV2ConditionConfigTriggerConditionOutput) Operator() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AlertRuleV2ConditionConfigTriggerCondition) *string { return v.Operator }).(pulumi.StringPtrOutput)
+}
+
+// Name of a `query_config.queries` entry referenced by this child condition. Required for every child condition.
+func (o AlertRuleV2ConditionConfigTriggerConditionOutput) QueryName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AlertRuleV2ConditionConfigTriggerCondition) *string { return v.QueryName }).(pulumi.StringPtrOutput)
+}
+
+// Dynamic-baseline sensitivity used by `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND` in UModel metric-set multi conditions. If omitted, the server defaults to `MEDIUM`. Valid values: `HIGH`, `MEDIUM`, and `LOW`.
+func (o AlertRuleV2ConditionConfigTriggerConditionOutput) Sensitivity() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AlertRuleV2ConditionConfigTriggerCondition) *string { return v.Sensitivity }).(pulumi.StringPtrOutput)
+}
+
+// Threshold.
+func (o AlertRuleV2ConditionConfigTriggerConditionOutput) Threshold() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v AlertRuleV2ConditionConfigTriggerCondition) *float64 { return v.Threshold }).(pulumi.Float64PtrOutput)
+}
+
+type AlertRuleV2ConditionConfigTriggerConditionArrayOutput struct{ *pulumi.OutputState }
+
+func (AlertRuleV2ConditionConfigTriggerConditionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AlertRuleV2ConditionConfigTriggerCondition)(nil)).Elem()
+}
+
+func (o AlertRuleV2ConditionConfigTriggerConditionArrayOutput) ToAlertRuleV2ConditionConfigTriggerConditionArrayOutput() AlertRuleV2ConditionConfigTriggerConditionArrayOutput {
+	return o
+}
+
+func (o AlertRuleV2ConditionConfigTriggerConditionArrayOutput) ToAlertRuleV2ConditionConfigTriggerConditionArrayOutputWithContext(ctx context.Context) AlertRuleV2ConditionConfigTriggerConditionArrayOutput {
+	return o
+}
+
+func (o AlertRuleV2ConditionConfigTriggerConditionArrayOutput) Index(i pulumi.IntInput) AlertRuleV2ConditionConfigTriggerConditionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AlertRuleV2ConditionConfigTriggerCondition {
+		return vs[0].([]AlertRuleV2ConditionConfigTriggerCondition)[vs[1].(int)]
+	}).(AlertRuleV2ConditionConfigTriggerConditionOutput)
+}
+
 type AlertRuleV2DatasourceConfig struct {
-	// The Prometheus instance ID. This parameter is used when type=PROMETHEUS.
+	// The Prometheus instance ID. Required when `type` is `PROMETHEUS` or `VIRTUAL_PROMETHEUS`.
 	InstanceId *string `pulumi:"instanceId"`
 	// The original V1 datasource JSON string returned when type=UNKNOWN and parsing fails. The frontend displays this string in read-only mode.
 	LegacyRaw *string `pulumi:"legacyRaw"`
 	// Returned when type=UNKNOWN, indicating that this rule cannot be edited by using the new API.
 	LegacyType *string `pulumi:"legacyType"`
-	// The cloud service category. This parameter is used when type=CLOUD_MONITORING. If this parameter is not specified, unknown is returned.
+	// The cloud service category. Used by Cloud Monitoring data sources.
 	ProductCategory *string `pulumi:"productCategory"`
-	// The region ID. This parameter is available for all types. By default, the value is the same as the region where the rule resides.
+	// SLS project name. Required when `type = "SLS"`; all stores share this project.
+	Project *string `pulumi:"project"`
+	// The region ID. By default, the value is the same as the region where the rule resides.
 	RegionId *string `pulumi:"regionId"`
-	// The data source type. Valid values: PROMETHEUS, UMODEL, APM, CLOUD_MONITORING, and UNKNOWN.
+	// Ordered SLS store list. At least one entry is required for SLS, and each entry requires `store` and `storeType`. See `stores` below.
+	Stores []AlertRuleV2DatasourceConfigStore `pulumi:"stores"`
+	// The data source type. Valid values for Create and Update: `PROMETHEUS`, `VIRTUAL_PROMETHEUS`, `UMODEL`, `APM`, `XTRACE`, `EBPF`, `RUM`, `CLOUD_MONITORING`, and `SLS`. `UNKNOWN` is a read-only fallback for existing unrecognized rules; do not configure it for write operations.
 	Type string `pulumi:"type"`
 }
 
@@ -2987,17 +4381,21 @@ type AlertRuleV2DatasourceConfigInput interface {
 }
 
 type AlertRuleV2DatasourceConfigArgs struct {
-	// The Prometheus instance ID. This parameter is used when type=PROMETHEUS.
+	// The Prometheus instance ID. Required when `type` is `PROMETHEUS` or `VIRTUAL_PROMETHEUS`.
 	InstanceId pulumi.StringPtrInput `pulumi:"instanceId"`
 	// The original V1 datasource JSON string returned when type=UNKNOWN and parsing fails. The frontend displays this string in read-only mode.
 	LegacyRaw pulumi.StringPtrInput `pulumi:"legacyRaw"`
 	// Returned when type=UNKNOWN, indicating that this rule cannot be edited by using the new API.
 	LegacyType pulumi.StringPtrInput `pulumi:"legacyType"`
-	// The cloud service category. This parameter is used when type=CLOUD_MONITORING. If this parameter is not specified, unknown is returned.
+	// The cloud service category. Used by Cloud Monitoring data sources.
 	ProductCategory pulumi.StringPtrInput `pulumi:"productCategory"`
-	// The region ID. This parameter is available for all types. By default, the value is the same as the region where the rule resides.
+	// SLS project name. Required when `type = "SLS"`; all stores share this project.
+	Project pulumi.StringPtrInput `pulumi:"project"`
+	// The region ID. By default, the value is the same as the region where the rule resides.
 	RegionId pulumi.StringPtrInput `pulumi:"regionId"`
-	// The data source type. Valid values: PROMETHEUS, UMODEL, APM, CLOUD_MONITORING, and UNKNOWN.
+	// Ordered SLS store list. At least one entry is required for SLS, and each entry requires `store` and `storeType`. See `stores` below.
+	Stores AlertRuleV2DatasourceConfigStoreArrayInput `pulumi:"stores"`
+	// The data source type. Valid values for Create and Update: `PROMETHEUS`, `VIRTUAL_PROMETHEUS`, `UMODEL`, `APM`, `XTRACE`, `EBPF`, `RUM`, `CLOUD_MONITORING`, and `SLS`. `UNKNOWN` is a read-only fallback for existing unrecognized rules; do not configure it for write operations.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -3078,7 +4476,7 @@ func (o AlertRuleV2DatasourceConfigOutput) ToAlertRuleV2DatasourceConfigPtrOutpu
 	}).(AlertRuleV2DatasourceConfigPtrOutput)
 }
 
-// The Prometheus instance ID. This parameter is used when type=PROMETHEUS.
+// The Prometheus instance ID. Required when `type` is `PROMETHEUS` or `VIRTUAL_PROMETHEUS`.
 func (o AlertRuleV2DatasourceConfigOutput) InstanceId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlertRuleV2DatasourceConfig) *string { return v.InstanceId }).(pulumi.StringPtrOutput)
 }
@@ -3093,17 +4491,27 @@ func (o AlertRuleV2DatasourceConfigOutput) LegacyType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlertRuleV2DatasourceConfig) *string { return v.LegacyType }).(pulumi.StringPtrOutput)
 }
 
-// The cloud service category. This parameter is used when type=CLOUD_MONITORING. If this parameter is not specified, unknown is returned.
+// The cloud service category. Used by Cloud Monitoring data sources.
 func (o AlertRuleV2DatasourceConfigOutput) ProductCategory() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlertRuleV2DatasourceConfig) *string { return v.ProductCategory }).(pulumi.StringPtrOutput)
 }
 
-// The region ID. This parameter is available for all types. By default, the value is the same as the region where the rule resides.
+// SLS project name. Required when `type = "SLS"`; all stores share this project.
+func (o AlertRuleV2DatasourceConfigOutput) Project() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AlertRuleV2DatasourceConfig) *string { return v.Project }).(pulumi.StringPtrOutput)
+}
+
+// The region ID. By default, the value is the same as the region where the rule resides.
 func (o AlertRuleV2DatasourceConfigOutput) RegionId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlertRuleV2DatasourceConfig) *string { return v.RegionId }).(pulumi.StringPtrOutput)
 }
 
-// The data source type. Valid values: PROMETHEUS, UMODEL, APM, CLOUD_MONITORING, and UNKNOWN.
+// Ordered SLS store list. At least one entry is required for SLS, and each entry requires `store` and `storeType`. See `stores` below.
+func (o AlertRuleV2DatasourceConfigOutput) Stores() AlertRuleV2DatasourceConfigStoreArrayOutput {
+	return o.ApplyT(func(v AlertRuleV2DatasourceConfig) []AlertRuleV2DatasourceConfigStore { return v.Stores }).(AlertRuleV2DatasourceConfigStoreArrayOutput)
+}
+
+// The data source type. Valid values for Create and Update: `PROMETHEUS`, `VIRTUAL_PROMETHEUS`, `UMODEL`, `APM`, `XTRACE`, `EBPF`, `RUM`, `CLOUD_MONITORING`, and `SLS`. `UNKNOWN` is a read-only fallback for existing unrecognized rules; do not configure it for write operations.
 func (o AlertRuleV2DatasourceConfigOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v AlertRuleV2DatasourceConfig) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -3132,7 +4540,7 @@ func (o AlertRuleV2DatasourceConfigPtrOutput) Elem() AlertRuleV2DatasourceConfig
 	}).(AlertRuleV2DatasourceConfigOutput)
 }
 
-// The Prometheus instance ID. This parameter is used when type=PROMETHEUS.
+// The Prometheus instance ID. Required when `type` is `PROMETHEUS` or `VIRTUAL_PROMETHEUS`.
 func (o AlertRuleV2DatasourceConfigPtrOutput) InstanceId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AlertRuleV2DatasourceConfig) *string {
 		if v == nil {
@@ -3162,7 +4570,7 @@ func (o AlertRuleV2DatasourceConfigPtrOutput) LegacyType() pulumi.StringPtrOutpu
 	}).(pulumi.StringPtrOutput)
 }
 
-// The cloud service category. This parameter is used when type=CLOUD_MONITORING. If this parameter is not specified, unknown is returned.
+// The cloud service category. Used by Cloud Monitoring data sources.
 func (o AlertRuleV2DatasourceConfigPtrOutput) ProductCategory() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AlertRuleV2DatasourceConfig) *string {
 		if v == nil {
@@ -3172,7 +4580,17 @@ func (o AlertRuleV2DatasourceConfigPtrOutput) ProductCategory() pulumi.StringPtr
 	}).(pulumi.StringPtrOutput)
 }
 
-// The region ID. This parameter is available for all types. By default, the value is the same as the region where the rule resides.
+// SLS project name. Required when `type = "SLS"`; all stores share this project.
+func (o AlertRuleV2DatasourceConfigPtrOutput) Project() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AlertRuleV2DatasourceConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Project
+	}).(pulumi.StringPtrOutput)
+}
+
+// The region ID. By default, the value is the same as the region where the rule resides.
 func (o AlertRuleV2DatasourceConfigPtrOutput) RegionId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AlertRuleV2DatasourceConfig) *string {
 		if v == nil {
@@ -3182,7 +4600,17 @@ func (o AlertRuleV2DatasourceConfigPtrOutput) RegionId() pulumi.StringPtrOutput 
 	}).(pulumi.StringPtrOutput)
 }
 
-// The data source type. Valid values: PROMETHEUS, UMODEL, APM, CLOUD_MONITORING, and UNKNOWN.
+// Ordered SLS store list. At least one entry is required for SLS, and each entry requires `store` and `storeType`. See `stores` below.
+func (o AlertRuleV2DatasourceConfigPtrOutput) Stores() AlertRuleV2DatasourceConfigStoreArrayOutput {
+	return o.ApplyT(func(v *AlertRuleV2DatasourceConfig) []AlertRuleV2DatasourceConfigStore {
+		if v == nil {
+			return nil
+		}
+		return v.Stores
+	}).(AlertRuleV2DatasourceConfigStoreArrayOutput)
+}
+
+// The data source type. Valid values for Create and Update: `PROMETHEUS`, `VIRTUAL_PROMETHEUS`, `UMODEL`, `APM`, `XTRACE`, `EBPF`, `RUM`, `CLOUD_MONITORING`, and `SLS`. `UNKNOWN` is a read-only fallback for existing unrecognized rules; do not configure it for write operations.
 func (o AlertRuleV2DatasourceConfigPtrOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AlertRuleV2DatasourceConfig) *string {
 		if v == nil {
@@ -3192,22 +4620,128 @@ func (o AlertRuleV2DatasourceConfigPtrOutput) Type() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+type AlertRuleV2DatasourceConfigStore struct {
+	// SLS store name. Required for each SLS store entry.
+	Store *string `pulumi:"store"`
+	// SLS store type. Required for each SLS store entry. Valid values: `LOG` and `METRIC`.
+	StoreType *string `pulumi:"storeType"`
+}
+
+// AlertRuleV2DatasourceConfigStoreInput is an input type that accepts AlertRuleV2DatasourceConfigStoreArgs and AlertRuleV2DatasourceConfigStoreOutput values.
+// You can construct a concrete instance of `AlertRuleV2DatasourceConfigStoreInput` via:
+//
+//	AlertRuleV2DatasourceConfigStoreArgs{...}
+type AlertRuleV2DatasourceConfigStoreInput interface {
+	pulumi.Input
+
+	ToAlertRuleV2DatasourceConfigStoreOutput() AlertRuleV2DatasourceConfigStoreOutput
+	ToAlertRuleV2DatasourceConfigStoreOutputWithContext(context.Context) AlertRuleV2DatasourceConfigStoreOutput
+}
+
+type AlertRuleV2DatasourceConfigStoreArgs struct {
+	// SLS store name. Required for each SLS store entry.
+	Store pulumi.StringPtrInput `pulumi:"store"`
+	// SLS store type. Required for each SLS store entry. Valid values: `LOG` and `METRIC`.
+	StoreType pulumi.StringPtrInput `pulumi:"storeType"`
+}
+
+func (AlertRuleV2DatasourceConfigStoreArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertRuleV2DatasourceConfigStore)(nil)).Elem()
+}
+
+func (i AlertRuleV2DatasourceConfigStoreArgs) ToAlertRuleV2DatasourceConfigStoreOutput() AlertRuleV2DatasourceConfigStoreOutput {
+	return i.ToAlertRuleV2DatasourceConfigStoreOutputWithContext(context.Background())
+}
+
+func (i AlertRuleV2DatasourceConfigStoreArgs) ToAlertRuleV2DatasourceConfigStoreOutputWithContext(ctx context.Context) AlertRuleV2DatasourceConfigStoreOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertRuleV2DatasourceConfigStoreOutput)
+}
+
+// AlertRuleV2DatasourceConfigStoreArrayInput is an input type that accepts AlertRuleV2DatasourceConfigStoreArray and AlertRuleV2DatasourceConfigStoreArrayOutput values.
+// You can construct a concrete instance of `AlertRuleV2DatasourceConfigStoreArrayInput` via:
+//
+//	AlertRuleV2DatasourceConfigStoreArray{ AlertRuleV2DatasourceConfigStoreArgs{...} }
+type AlertRuleV2DatasourceConfigStoreArrayInput interface {
+	pulumi.Input
+
+	ToAlertRuleV2DatasourceConfigStoreArrayOutput() AlertRuleV2DatasourceConfigStoreArrayOutput
+	ToAlertRuleV2DatasourceConfigStoreArrayOutputWithContext(context.Context) AlertRuleV2DatasourceConfigStoreArrayOutput
+}
+
+type AlertRuleV2DatasourceConfigStoreArray []AlertRuleV2DatasourceConfigStoreInput
+
+func (AlertRuleV2DatasourceConfigStoreArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AlertRuleV2DatasourceConfigStore)(nil)).Elem()
+}
+
+func (i AlertRuleV2DatasourceConfigStoreArray) ToAlertRuleV2DatasourceConfigStoreArrayOutput() AlertRuleV2DatasourceConfigStoreArrayOutput {
+	return i.ToAlertRuleV2DatasourceConfigStoreArrayOutputWithContext(context.Background())
+}
+
+func (i AlertRuleV2DatasourceConfigStoreArray) ToAlertRuleV2DatasourceConfigStoreArrayOutputWithContext(ctx context.Context) AlertRuleV2DatasourceConfigStoreArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertRuleV2DatasourceConfigStoreArrayOutput)
+}
+
+type AlertRuleV2DatasourceConfigStoreOutput struct{ *pulumi.OutputState }
+
+func (AlertRuleV2DatasourceConfigStoreOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertRuleV2DatasourceConfigStore)(nil)).Elem()
+}
+
+func (o AlertRuleV2DatasourceConfigStoreOutput) ToAlertRuleV2DatasourceConfigStoreOutput() AlertRuleV2DatasourceConfigStoreOutput {
+	return o
+}
+
+func (o AlertRuleV2DatasourceConfigStoreOutput) ToAlertRuleV2DatasourceConfigStoreOutputWithContext(ctx context.Context) AlertRuleV2DatasourceConfigStoreOutput {
+	return o
+}
+
+// SLS store name. Required for each SLS store entry.
+func (o AlertRuleV2DatasourceConfigStoreOutput) Store() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AlertRuleV2DatasourceConfigStore) *string { return v.Store }).(pulumi.StringPtrOutput)
+}
+
+// SLS store type. Required for each SLS store entry. Valid values: `LOG` and `METRIC`.
+func (o AlertRuleV2DatasourceConfigStoreOutput) StoreType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AlertRuleV2DatasourceConfigStore) *string { return v.StoreType }).(pulumi.StringPtrOutput)
+}
+
+type AlertRuleV2DatasourceConfigStoreArrayOutput struct{ *pulumi.OutputState }
+
+func (AlertRuleV2DatasourceConfigStoreArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AlertRuleV2DatasourceConfigStore)(nil)).Elem()
+}
+
+func (o AlertRuleV2DatasourceConfigStoreArrayOutput) ToAlertRuleV2DatasourceConfigStoreArrayOutput() AlertRuleV2DatasourceConfigStoreArrayOutput {
+	return o
+}
+
+func (o AlertRuleV2DatasourceConfigStoreArrayOutput) ToAlertRuleV2DatasourceConfigStoreArrayOutputWithContext(ctx context.Context) AlertRuleV2DatasourceConfigStoreArrayOutput {
+	return o
+}
+
+func (o AlertRuleV2DatasourceConfigStoreArrayOutput) Index(i pulumi.IntInput) AlertRuleV2DatasourceConfigStoreOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AlertRuleV2DatasourceConfigStore {
+		return vs[0].([]AlertRuleV2DatasourceConfigStore)[vs[1].(int)]
+	}).(AlertRuleV2DatasourceConfigStoreOutput)
+}
+
 type AlertRuleV2NotifyConfig struct {
-	// The days of the week on which notifications are sent, 1-7 (type=DIRECT_NOTIFY). Default: [1,2,3,4,5,6,7]
+	// The days of the week on which notifications are sent, 1-7 (type=DIRECT_NOTIFY). Default: `1`, `2`, `3`, `4`, `5`, `6`, `7`
 	ActiveDays []int `pulumi:"activeDays"`
-	// The daily end time of the effective notification period (HH:mm, type=DIRECT_NOTIFY). Default: 23:59
+	// The daily end time of the effective notification period (HH:mm, type=DIRECT_NOTIFY). Default: `23:59`
 	ActiveEndTime *string `pulumi:"activeEndTime"`
-	// The daily start time of the effective notification period (HH:mm, type=DIRECT_NOTIFY). Default: 00:00
+	// The daily start time of the effective notification period (HH:mm, type=DIRECT_NOTIFY). Default: `00:00`
 	ActiveStartTime *string `pulumi:"activeStartTime"`
 	// The list of notification channels (type=DIRECT_NOTIFY) See `channels` below.
 	Channels []AlertRuleV2NotifyConfigChannel `pulumi:"channels"`
 	// List of notification policy IDs (type=NOTIFY_POLICY, up to 1 for the current business)
 	NotifyStrategies []string `pulumi:"notifyStrategies"`
-	// The channel silence period in seconds (type=DIRECT_NOTIFY). Default: 86400
+	// The channel silence period in seconds (type=DIRECT_NOTIFY). Default: `86400`
 	SilenceTimeSecs *int `pulumi:"silenceTimeSecs"`
 	// Notification Channel Type
 	Type string `pulumi:"type"`
-	// UTC time zone offset (type=DIRECT_NOTIFY). Default: +08:00
+	// UTC time zone offset (type=DIRECT_NOTIFY). Default: `+08:00`
 	UtcOffset *string `pulumi:"utcOffset"`
 }
 
@@ -3223,21 +4757,21 @@ type AlertRuleV2NotifyConfigInput interface {
 }
 
 type AlertRuleV2NotifyConfigArgs struct {
-	// The days of the week on which notifications are sent, 1-7 (type=DIRECT_NOTIFY). Default: [1,2,3,4,5,6,7]
+	// The days of the week on which notifications are sent, 1-7 (type=DIRECT_NOTIFY). Default: `1`, `2`, `3`, `4`, `5`, `6`, `7`
 	ActiveDays pulumi.IntArrayInput `pulumi:"activeDays"`
-	// The daily end time of the effective notification period (HH:mm, type=DIRECT_NOTIFY). Default: 23:59
+	// The daily end time of the effective notification period (HH:mm, type=DIRECT_NOTIFY). Default: `23:59`
 	ActiveEndTime pulumi.StringPtrInput `pulumi:"activeEndTime"`
-	// The daily start time of the effective notification period (HH:mm, type=DIRECT_NOTIFY). Default: 00:00
+	// The daily start time of the effective notification period (HH:mm, type=DIRECT_NOTIFY). Default: `00:00`
 	ActiveStartTime pulumi.StringPtrInput `pulumi:"activeStartTime"`
 	// The list of notification channels (type=DIRECT_NOTIFY) See `channels` below.
 	Channels AlertRuleV2NotifyConfigChannelArrayInput `pulumi:"channels"`
 	// List of notification policy IDs (type=NOTIFY_POLICY, up to 1 for the current business)
 	NotifyStrategies pulumi.StringArrayInput `pulumi:"notifyStrategies"`
-	// The channel silence period in seconds (type=DIRECT_NOTIFY). Default: 86400
+	// The channel silence period in seconds (type=DIRECT_NOTIFY). Default: `86400`
 	SilenceTimeSecs pulumi.IntPtrInput `pulumi:"silenceTimeSecs"`
 	// Notification Channel Type
 	Type pulumi.StringInput `pulumi:"type"`
-	// UTC time zone offset (type=DIRECT_NOTIFY). Default: +08:00
+	// UTC time zone offset (type=DIRECT_NOTIFY). Default: `+08:00`
 	UtcOffset pulumi.StringPtrInput `pulumi:"utcOffset"`
 }
 
@@ -3318,17 +4852,17 @@ func (o AlertRuleV2NotifyConfigOutput) ToAlertRuleV2NotifyConfigPtrOutputWithCon
 	}).(AlertRuleV2NotifyConfigPtrOutput)
 }
 
-// The days of the week on which notifications are sent, 1-7 (type=DIRECT_NOTIFY). Default: [1,2,3,4,5,6,7]
+// The days of the week on which notifications are sent, 1-7 (type=DIRECT_NOTIFY). Default: `1`, `2`, `3`, `4`, `5`, `6`, `7`
 func (o AlertRuleV2NotifyConfigOutput) ActiveDays() pulumi.IntArrayOutput {
 	return o.ApplyT(func(v AlertRuleV2NotifyConfig) []int { return v.ActiveDays }).(pulumi.IntArrayOutput)
 }
 
-// The daily end time of the effective notification period (HH:mm, type=DIRECT_NOTIFY). Default: 23:59
+// The daily end time of the effective notification period (HH:mm, type=DIRECT_NOTIFY). Default: `23:59`
 func (o AlertRuleV2NotifyConfigOutput) ActiveEndTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlertRuleV2NotifyConfig) *string { return v.ActiveEndTime }).(pulumi.StringPtrOutput)
 }
 
-// The daily start time of the effective notification period (HH:mm, type=DIRECT_NOTIFY). Default: 00:00
+// The daily start time of the effective notification period (HH:mm, type=DIRECT_NOTIFY). Default: `00:00`
 func (o AlertRuleV2NotifyConfigOutput) ActiveStartTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlertRuleV2NotifyConfig) *string { return v.ActiveStartTime }).(pulumi.StringPtrOutput)
 }
@@ -3343,7 +4877,7 @@ func (o AlertRuleV2NotifyConfigOutput) NotifyStrategies() pulumi.StringArrayOutp
 	return o.ApplyT(func(v AlertRuleV2NotifyConfig) []string { return v.NotifyStrategies }).(pulumi.StringArrayOutput)
 }
 
-// The channel silence period in seconds (type=DIRECT_NOTIFY). Default: 86400
+// The channel silence period in seconds (type=DIRECT_NOTIFY). Default: `86400`
 func (o AlertRuleV2NotifyConfigOutput) SilenceTimeSecs() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v AlertRuleV2NotifyConfig) *int { return v.SilenceTimeSecs }).(pulumi.IntPtrOutput)
 }
@@ -3353,7 +4887,7 @@ func (o AlertRuleV2NotifyConfigOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v AlertRuleV2NotifyConfig) string { return v.Type }).(pulumi.StringOutput)
 }
 
-// UTC time zone offset (type=DIRECT_NOTIFY). Default: +08:00
+// UTC time zone offset (type=DIRECT_NOTIFY). Default: `+08:00`
 func (o AlertRuleV2NotifyConfigOutput) UtcOffset() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlertRuleV2NotifyConfig) *string { return v.UtcOffset }).(pulumi.StringPtrOutput)
 }
@@ -3382,7 +4916,7 @@ func (o AlertRuleV2NotifyConfigPtrOutput) Elem() AlertRuleV2NotifyConfigOutput {
 	}).(AlertRuleV2NotifyConfigOutput)
 }
 
-// The days of the week on which notifications are sent, 1-7 (type=DIRECT_NOTIFY). Default: [1,2,3,4,5,6,7]
+// The days of the week on which notifications are sent, 1-7 (type=DIRECT_NOTIFY). Default: `1`, `2`, `3`, `4`, `5`, `6`, `7`
 func (o AlertRuleV2NotifyConfigPtrOutput) ActiveDays() pulumi.IntArrayOutput {
 	return o.ApplyT(func(v *AlertRuleV2NotifyConfig) []int {
 		if v == nil {
@@ -3392,7 +4926,7 @@ func (o AlertRuleV2NotifyConfigPtrOutput) ActiveDays() pulumi.IntArrayOutput {
 	}).(pulumi.IntArrayOutput)
 }
 
-// The daily end time of the effective notification period (HH:mm, type=DIRECT_NOTIFY). Default: 23:59
+// The daily end time of the effective notification period (HH:mm, type=DIRECT_NOTIFY). Default: `23:59`
 func (o AlertRuleV2NotifyConfigPtrOutput) ActiveEndTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AlertRuleV2NotifyConfig) *string {
 		if v == nil {
@@ -3402,7 +4936,7 @@ func (o AlertRuleV2NotifyConfigPtrOutput) ActiveEndTime() pulumi.StringPtrOutput
 	}).(pulumi.StringPtrOutput)
 }
 
-// The daily start time of the effective notification period (HH:mm, type=DIRECT_NOTIFY). Default: 00:00
+// The daily start time of the effective notification period (HH:mm, type=DIRECT_NOTIFY). Default: `00:00`
 func (o AlertRuleV2NotifyConfigPtrOutput) ActiveStartTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AlertRuleV2NotifyConfig) *string {
 		if v == nil {
@@ -3432,7 +4966,7 @@ func (o AlertRuleV2NotifyConfigPtrOutput) NotifyStrategies() pulumi.StringArrayO
 	}).(pulumi.StringArrayOutput)
 }
 
-// The channel silence period in seconds (type=DIRECT_NOTIFY). Default: 86400
+// The channel silence period in seconds (type=DIRECT_NOTIFY). Default: `86400`
 func (o AlertRuleV2NotifyConfigPtrOutput) SilenceTimeSecs() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *AlertRuleV2NotifyConfig) *int {
 		if v == nil {
@@ -3452,7 +4986,7 @@ func (o AlertRuleV2NotifyConfigPtrOutput) Type() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// UTC time zone offset (type=DIRECT_NOTIFY). Default: +08:00
+// UTC time zone offset (type=DIRECT_NOTIFY). Default: `+08:00`
 func (o AlertRuleV2NotifyConfigPtrOutput) UtcOffset() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AlertRuleV2NotifyConfig) *string {
 		if v == nil {
@@ -3565,47 +5099,295 @@ func (o AlertRuleV2NotifyConfigChannelArrayOutput) Index(i pulumi.IntInput) Aler
 	}).(AlertRuleV2NotifyConfigChannelOutput)
 }
 
-type AlertRuleV2QueryConfig struct {
-	// The dimension list (type=CLOUD_MONITORING_QUERY). Each dimension is a key-value string mapping. See `dimensions` below.
-	Dimensions []map[string]string `pulumi:"dimensions"`
-	// Whether to Enable Data Completeness Check (type=PROMETHEUS_SINGLE_QUERY)
-	EnableDataCompleteCheck *bool `pulumi:"enableDataCompleteCheck"`
-	// Domain to which the entity belongs (type=UMODEL_METRICSET_QUERY)
+type AlertRuleV2ObserveResourceConfig struct {
+	// Observed entity domain, such as `apm`.
 	EntityDomain *string `pulumi:"entityDomain"`
-	// List of Entity Fields to Return (type=UMODEL_METRICSET_QUERY) See `entityFields` below.
-	EntityFields []AlertRuleV2QueryConfigEntityField `pulumi:"entityFields"`
-	// The list of entity filter conditions (type=UMODEL_METRICSET_QUERY). See `entityFilters` below.
-	EntityFilters []AlertRuleV2QueryConfigEntityFilter `pulumi:"entityFilters"`
-	// Entity type (type=UMODEL_METRICSET_QUERY)
+	// Observed entity type, such as `apm.service`.
 	EntityType *string `pulumi:"entityType"`
-	// Prometheus query statement (type=PROMETHEUS_SINGLE_QUERY, recommended field)
+	// Observed resource namespace.
+	Namespace *string `pulumi:"namespace"`
+	// Observed resource product category. Changes require replacement. For `CLOUD_MONITORING` data sources, configure this value consistently with `query_config.namespace`, `datasource_config.product_category`, and `observe_resource_config.namespace`. Cloud Monitoring can derive a conflicting value from the query namespace instead of independently writing this field.
+	ProductCategory *string `pulumi:"productCategory"`
+	// Resource relation type. Valid values: `ALL`, `UMODEL_ENTITY`, `CLOUD_INSTANCE`, `GROUP_V1`, `GROUP_V2`, and `TAG`. `UMODEL_ENTITY` is read-only and cannot be configured for Create or Update. `TAG` requires `datasource_config.type = "APM"` and `query_config.type = "APM_MULTI_QUERY"`.
+	RelationType *string `pulumi:"relationType"`
+	// Ordered observed resource IDs.
+	Resources []string `pulumi:"resources"`
+}
+
+// AlertRuleV2ObserveResourceConfigInput is an input type that accepts AlertRuleV2ObserveResourceConfigArgs and AlertRuleV2ObserveResourceConfigOutput values.
+// You can construct a concrete instance of `AlertRuleV2ObserveResourceConfigInput` via:
+//
+//	AlertRuleV2ObserveResourceConfigArgs{...}
+type AlertRuleV2ObserveResourceConfigInput interface {
+	pulumi.Input
+
+	ToAlertRuleV2ObserveResourceConfigOutput() AlertRuleV2ObserveResourceConfigOutput
+	ToAlertRuleV2ObserveResourceConfigOutputWithContext(context.Context) AlertRuleV2ObserveResourceConfigOutput
+}
+
+type AlertRuleV2ObserveResourceConfigArgs struct {
+	// Observed entity domain, such as `apm`.
+	EntityDomain pulumi.StringPtrInput `pulumi:"entityDomain"`
+	// Observed entity type, such as `apm.service`.
+	EntityType pulumi.StringPtrInput `pulumi:"entityType"`
+	// Observed resource namespace.
+	Namespace pulumi.StringPtrInput `pulumi:"namespace"`
+	// Observed resource product category. Changes require replacement. For `CLOUD_MONITORING` data sources, configure this value consistently with `query_config.namespace`, `datasource_config.product_category`, and `observe_resource_config.namespace`. Cloud Monitoring can derive a conflicting value from the query namespace instead of independently writing this field.
+	ProductCategory pulumi.StringPtrInput `pulumi:"productCategory"`
+	// Resource relation type. Valid values: `ALL`, `UMODEL_ENTITY`, `CLOUD_INSTANCE`, `GROUP_V1`, `GROUP_V2`, and `TAG`. `UMODEL_ENTITY` is read-only and cannot be configured for Create or Update. `TAG` requires `datasource_config.type = "APM"` and `query_config.type = "APM_MULTI_QUERY"`.
+	RelationType pulumi.StringPtrInput `pulumi:"relationType"`
+	// Ordered observed resource IDs.
+	Resources pulumi.StringArrayInput `pulumi:"resources"`
+}
+
+func (AlertRuleV2ObserveResourceConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertRuleV2ObserveResourceConfig)(nil)).Elem()
+}
+
+func (i AlertRuleV2ObserveResourceConfigArgs) ToAlertRuleV2ObserveResourceConfigOutput() AlertRuleV2ObserveResourceConfigOutput {
+	return i.ToAlertRuleV2ObserveResourceConfigOutputWithContext(context.Background())
+}
+
+func (i AlertRuleV2ObserveResourceConfigArgs) ToAlertRuleV2ObserveResourceConfigOutputWithContext(ctx context.Context) AlertRuleV2ObserveResourceConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertRuleV2ObserveResourceConfigOutput)
+}
+
+func (i AlertRuleV2ObserveResourceConfigArgs) ToAlertRuleV2ObserveResourceConfigPtrOutput() AlertRuleV2ObserveResourceConfigPtrOutput {
+	return i.ToAlertRuleV2ObserveResourceConfigPtrOutputWithContext(context.Background())
+}
+
+func (i AlertRuleV2ObserveResourceConfigArgs) ToAlertRuleV2ObserveResourceConfigPtrOutputWithContext(ctx context.Context) AlertRuleV2ObserveResourceConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertRuleV2ObserveResourceConfigOutput).ToAlertRuleV2ObserveResourceConfigPtrOutputWithContext(ctx)
+}
+
+// AlertRuleV2ObserveResourceConfigPtrInput is an input type that accepts AlertRuleV2ObserveResourceConfigArgs, AlertRuleV2ObserveResourceConfigPtr and AlertRuleV2ObserveResourceConfigPtrOutput values.
+// You can construct a concrete instance of `AlertRuleV2ObserveResourceConfigPtrInput` via:
+//
+//	        AlertRuleV2ObserveResourceConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type AlertRuleV2ObserveResourceConfigPtrInput interface {
+	pulumi.Input
+
+	ToAlertRuleV2ObserveResourceConfigPtrOutput() AlertRuleV2ObserveResourceConfigPtrOutput
+	ToAlertRuleV2ObserveResourceConfigPtrOutputWithContext(context.Context) AlertRuleV2ObserveResourceConfigPtrOutput
+}
+
+type alertRuleV2ObserveResourceConfigPtrType AlertRuleV2ObserveResourceConfigArgs
+
+func AlertRuleV2ObserveResourceConfigPtr(v *AlertRuleV2ObserveResourceConfigArgs) AlertRuleV2ObserveResourceConfigPtrInput {
+	return (*alertRuleV2ObserveResourceConfigPtrType)(v)
+}
+
+func (*alertRuleV2ObserveResourceConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AlertRuleV2ObserveResourceConfig)(nil)).Elem()
+}
+
+func (i *alertRuleV2ObserveResourceConfigPtrType) ToAlertRuleV2ObserveResourceConfigPtrOutput() AlertRuleV2ObserveResourceConfigPtrOutput {
+	return i.ToAlertRuleV2ObserveResourceConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *alertRuleV2ObserveResourceConfigPtrType) ToAlertRuleV2ObserveResourceConfigPtrOutputWithContext(ctx context.Context) AlertRuleV2ObserveResourceConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertRuleV2ObserveResourceConfigPtrOutput)
+}
+
+type AlertRuleV2ObserveResourceConfigOutput struct{ *pulumi.OutputState }
+
+func (AlertRuleV2ObserveResourceConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertRuleV2ObserveResourceConfig)(nil)).Elem()
+}
+
+func (o AlertRuleV2ObserveResourceConfigOutput) ToAlertRuleV2ObserveResourceConfigOutput() AlertRuleV2ObserveResourceConfigOutput {
+	return o
+}
+
+func (o AlertRuleV2ObserveResourceConfigOutput) ToAlertRuleV2ObserveResourceConfigOutputWithContext(ctx context.Context) AlertRuleV2ObserveResourceConfigOutput {
+	return o
+}
+
+func (o AlertRuleV2ObserveResourceConfigOutput) ToAlertRuleV2ObserveResourceConfigPtrOutput() AlertRuleV2ObserveResourceConfigPtrOutput {
+	return o.ToAlertRuleV2ObserveResourceConfigPtrOutputWithContext(context.Background())
+}
+
+func (o AlertRuleV2ObserveResourceConfigOutput) ToAlertRuleV2ObserveResourceConfigPtrOutputWithContext(ctx context.Context) AlertRuleV2ObserveResourceConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AlertRuleV2ObserveResourceConfig) *AlertRuleV2ObserveResourceConfig {
+		return &v
+	}).(AlertRuleV2ObserveResourceConfigPtrOutput)
+}
+
+// Observed entity domain, such as `apm`.
+func (o AlertRuleV2ObserveResourceConfigOutput) EntityDomain() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AlertRuleV2ObserveResourceConfig) *string { return v.EntityDomain }).(pulumi.StringPtrOutput)
+}
+
+// Observed entity type, such as `apm.service`.
+func (o AlertRuleV2ObserveResourceConfigOutput) EntityType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AlertRuleV2ObserveResourceConfig) *string { return v.EntityType }).(pulumi.StringPtrOutput)
+}
+
+// Observed resource namespace.
+func (o AlertRuleV2ObserveResourceConfigOutput) Namespace() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AlertRuleV2ObserveResourceConfig) *string { return v.Namespace }).(pulumi.StringPtrOutput)
+}
+
+// Observed resource product category. Changes require replacement. For `CLOUD_MONITORING` data sources, configure this value consistently with `query_config.namespace`, `datasource_config.product_category`, and `observe_resource_config.namespace`. Cloud Monitoring can derive a conflicting value from the query namespace instead of independently writing this field.
+func (o AlertRuleV2ObserveResourceConfigOutput) ProductCategory() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AlertRuleV2ObserveResourceConfig) *string { return v.ProductCategory }).(pulumi.StringPtrOutput)
+}
+
+// Resource relation type. Valid values: `ALL`, `UMODEL_ENTITY`, `CLOUD_INSTANCE`, `GROUP_V1`, `GROUP_V2`, and `TAG`. `UMODEL_ENTITY` is read-only and cannot be configured for Create or Update. `TAG` requires `datasource_config.type = "APM"` and `query_config.type = "APM_MULTI_QUERY"`.
+func (o AlertRuleV2ObserveResourceConfigOutput) RelationType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AlertRuleV2ObserveResourceConfig) *string { return v.RelationType }).(pulumi.StringPtrOutput)
+}
+
+// Ordered observed resource IDs.
+func (o AlertRuleV2ObserveResourceConfigOutput) Resources() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v AlertRuleV2ObserveResourceConfig) []string { return v.Resources }).(pulumi.StringArrayOutput)
+}
+
+type AlertRuleV2ObserveResourceConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (AlertRuleV2ObserveResourceConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AlertRuleV2ObserveResourceConfig)(nil)).Elem()
+}
+
+func (o AlertRuleV2ObserveResourceConfigPtrOutput) ToAlertRuleV2ObserveResourceConfigPtrOutput() AlertRuleV2ObserveResourceConfigPtrOutput {
+	return o
+}
+
+func (o AlertRuleV2ObserveResourceConfigPtrOutput) ToAlertRuleV2ObserveResourceConfigPtrOutputWithContext(ctx context.Context) AlertRuleV2ObserveResourceConfigPtrOutput {
+	return o
+}
+
+func (o AlertRuleV2ObserveResourceConfigPtrOutput) Elem() AlertRuleV2ObserveResourceConfigOutput {
+	return o.ApplyT(func(v *AlertRuleV2ObserveResourceConfig) AlertRuleV2ObserveResourceConfig {
+		if v != nil {
+			return *v
+		}
+		var ret AlertRuleV2ObserveResourceConfig
+		return ret
+	}).(AlertRuleV2ObserveResourceConfigOutput)
+}
+
+// Observed entity domain, such as `apm`.
+func (o AlertRuleV2ObserveResourceConfigPtrOutput) EntityDomain() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AlertRuleV2ObserveResourceConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.EntityDomain
+	}).(pulumi.StringPtrOutput)
+}
+
+// Observed entity type, such as `apm.service`.
+func (o AlertRuleV2ObserveResourceConfigPtrOutput) EntityType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AlertRuleV2ObserveResourceConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.EntityType
+	}).(pulumi.StringPtrOutput)
+}
+
+// Observed resource namespace.
+func (o AlertRuleV2ObserveResourceConfigPtrOutput) Namespace() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AlertRuleV2ObserveResourceConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Namespace
+	}).(pulumi.StringPtrOutput)
+}
+
+// Observed resource product category. Changes require replacement. For `CLOUD_MONITORING` data sources, configure this value consistently with `query_config.namespace`, `datasource_config.product_category`, and `observe_resource_config.namespace`. Cloud Monitoring can derive a conflicting value from the query namespace instead of independently writing this field.
+func (o AlertRuleV2ObserveResourceConfigPtrOutput) ProductCategory() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AlertRuleV2ObserveResourceConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ProductCategory
+	}).(pulumi.StringPtrOutput)
+}
+
+// Resource relation type. Valid values: `ALL`, `UMODEL_ENTITY`, `CLOUD_INSTANCE`, `GROUP_V1`, `GROUP_V2`, and `TAG`. `UMODEL_ENTITY` is read-only and cannot be configured for Create or Update. `TAG` requires `datasource_config.type = "APM"` and `query_config.type = "APM_MULTI_QUERY"`.
+func (o AlertRuleV2ObserveResourceConfigPtrOutput) RelationType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AlertRuleV2ObserveResourceConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.RelationType
+	}).(pulumi.StringPtrOutput)
+}
+
+// Ordered observed resource IDs.
+func (o AlertRuleV2ObserveResourceConfigPtrOutput) Resources() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *AlertRuleV2ObserveResourceConfig) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Resources
+	}).(pulumi.StringArrayOutput)
+}
+
+type AlertRuleV2QueryConfig struct {
+	// Aggregation function for UModel metric-set and log-set queries. Required for `UMODEL_METRICSET_QUERY`. Valid values: `AVG`, `MAX`, `MIN`, `SUM`, and `LAST`.
+	Aggregate *string `pulumi:"aggregate"`
+	// Ordered dimension list for `CLOUD_MONITORING_QUERY`. Each dimension is a key-value string mapping. See `dimensions` below.
+	Dimensions []map[string]string `pulumi:"dimensions"`
+	// Whether to enable the data completeness check for `PROMETHEUS_SINGLE_QUERY` and `PROMETHEUS_MULTI_QUERY`. Explicit `false` is supported.
+	EnableDataCompleteCheck *bool `pulumi:"enableDataCompleteCheck"`
+	// Domain to which the entity belongs for UModel metric-set, metric-set multi, and log-set queries.
+	EntityDomain *string `pulumi:"entityDomain"`
+	// List of entity fields to return for UModel metric-set, metric-set multi, and log-set queries. See `entityFields` below.
+	EntityFields []AlertRuleV2QueryConfigEntityField `pulumi:"entityFields"`
+	// The list of entity filter conditions for UModel metric-set, metric-set multi, and log-set queries. See `entityFilters` below.
+	EntityFilters []AlertRuleV2QueryConfigEntityFilter `pulumi:"entityFilters"`
+	// Entity type for UModel metric-set, metric-set multi, and log-set queries.
+	EntityType *string `pulumi:"entityType"`
+	// SLS SPL or Prometheus PromQL expression. Required for SLS and Prometheus multi queries. Not valid for UModel metric-set multi queries.
 	Expr *string `pulumi:"expr"`
 	// The APM filter condition list (type=APM_MULTI_QUERY). See `filterList` below.
 	FilterLists []AlertRuleV2QueryConfigFilterList `pulumi:"filterLists"`
-	// Resource group ID (used when type=CLOUD_MONITORING_QUERY and relationType=GROUP)
+	// Ordered SLS custom grouping field names. Use only with `groupType = "custom"`; for example, `["hostName"]`.
+	GroupFieldLists []string `pulumi:"groupFieldLists"`
+	// Resource group ID. Used when `type = "CLOUD_MONITORING_QUERY"` and `relationType = "GROUP"`.
 	GroupId *string `pulumi:"groupId"`
-	// List of label filter conditions (type=UMODEL_METRICSET_QUERY) See `labelFilters` below.
+	// SLS query grouping type. Valid values: `none`, `label`, and `custom`.
+	GroupType *string `pulumi:"groupType"`
+	// Ordered SLS query joins. See `joinings` below.
+	Joinings []AlertRuleV2QueryConfigJoining `pulumi:"joinings"`
+	// Label filters for a UModel metric-set multi query. See `labelFilters` below.
 	LabelFilters []AlertRuleV2QueryConfigLabelFilter `pulumi:"labelFilters"`
 	// The raw V1 query JSON string returned when type=UNKNOWN_QUERY and parsing fails. The frontend displays this field as read-only only.
 	LegacyRaw *string `pulumi:"legacyRaw"`
 	// Returned when type=UNKNOWN_QUERY, indicating that this rule cannot be edited through the new API.
 	LegacyType *string `pulumi:"legacyType"`
+	// UModel log-set name. Required for `UMODEL_LOGSET_QUERY`.
+	LogSet *string `pulumi:"logSet"`
 	// APM measure configuration list (type=APM_MULTI_QUERY) See `measureList` below.
 	MeasureLists []AlertRuleV2QueryConfigMeasureList `pulumi:"measureLists"`
-	// Metric name (type=UMODEL_METRICSET_QUERY)
+	// UModel metric name. Required for `UMODEL_METRICSET_MULTI_QUERY` and not valid for SLS or Prometheus multi queries.
 	Metric *string `pulumi:"metric"`
-	// Metric set name (type=UMODEL_METRICSET_QUERY)
+	// UModel metric-set name. Required for `UMODEL_METRICSET_MULTI_QUERY` and not valid for SLS or Prometheus multi queries.
 	MetricSet *string `pulumi:"metricSet"`
-	// CloudMonitor namespace (cloud service name, type=CLOUD_MONITORING_QUERY)
+	// Cloud Monitor namespace (cloud service name, type=CLOUD_MONITORING_QUERY)
 	Namespace *string `pulumi:"namespace"`
+	// Query window offset in seconds for UModel metric-set and log-set queries. Valid range: `0` to `86400`.
+	OffsetSecs *int `pulumi:"offsetSecs"`
 	// [Deprecated] Legacy PromQL field. Use Expr instead. The backend automatically normalizes this field to Expr.
 	PromQl *string `pulumi:"promQl"`
-	// Resource association type (type=CLOUD_MONITORING_QUERY). Valid values: INSTANCE, GROUP, and USER.
+	// Named or positional subqueries. At least one entry is required for `SLS_MULTI_QUERY`, `PROMETHEUS_MULTI_QUERY`, and `UMODEL_METRICSET_MULTI_QUERY`. Multi-condition `queryName` references must match a query `name`. See `queries` below.
+	Queries []AlertRuleV2QueryConfigQuery `pulumi:"queries"`
+	// Resource association type (type=CLOUD_MONITORING_QUERY). Valid values: `INSTANCE`, `GROUP`, and `USER`.
 	RelationType *string `pulumi:"relationType"`
 	// Application Service ID List (type=APM_MULTI_QUERY)
 	ServiceIdLists []string `pulumi:"serviceIdLists"`
-	// The APM filter type. Valid values: ALL, EQ, NE, and DISABLED.
+	// The APM filter type. Valid values: `ALL`, `EQ`, `NE`, `CONTAIN`, `NOT_CONTAIN`, `REGEX_MATCH`, `REGEX_NOT_MATCH`, and `DISABLED`.
 	Type string `pulumi:"type"`
+	// Query Time Window (Seconds)
+	WindowSecs *int `pulumi:"windowSecs"`
 }
 
 // AlertRuleV2QueryConfigInput is an input type that accepts AlertRuleV2QueryConfigArgs and AlertRuleV2QueryConfigOutput values.
@@ -3620,46 +5402,62 @@ type AlertRuleV2QueryConfigInput interface {
 }
 
 type AlertRuleV2QueryConfigArgs struct {
-	// The dimension list (type=CLOUD_MONITORING_QUERY). Each dimension is a key-value string mapping. See `dimensions` below.
+	// Aggregation function for UModel metric-set and log-set queries. Required for `UMODEL_METRICSET_QUERY`. Valid values: `AVG`, `MAX`, `MIN`, `SUM`, and `LAST`.
+	Aggregate pulumi.StringPtrInput `pulumi:"aggregate"`
+	// Ordered dimension list for `CLOUD_MONITORING_QUERY`. Each dimension is a key-value string mapping. See `dimensions` below.
 	Dimensions pulumi.StringMapArrayInput `pulumi:"dimensions"`
-	// Whether to Enable Data Completeness Check (type=PROMETHEUS_SINGLE_QUERY)
+	// Whether to enable the data completeness check for `PROMETHEUS_SINGLE_QUERY` and `PROMETHEUS_MULTI_QUERY`. Explicit `false` is supported.
 	EnableDataCompleteCheck pulumi.BoolPtrInput `pulumi:"enableDataCompleteCheck"`
-	// Domain to which the entity belongs (type=UMODEL_METRICSET_QUERY)
+	// Domain to which the entity belongs for UModel metric-set, metric-set multi, and log-set queries.
 	EntityDomain pulumi.StringPtrInput `pulumi:"entityDomain"`
-	// List of Entity Fields to Return (type=UMODEL_METRICSET_QUERY) See `entityFields` below.
+	// List of entity fields to return for UModel metric-set, metric-set multi, and log-set queries. See `entityFields` below.
 	EntityFields AlertRuleV2QueryConfigEntityFieldArrayInput `pulumi:"entityFields"`
-	// The list of entity filter conditions (type=UMODEL_METRICSET_QUERY). See `entityFilters` below.
+	// The list of entity filter conditions for UModel metric-set, metric-set multi, and log-set queries. See `entityFilters` below.
 	EntityFilters AlertRuleV2QueryConfigEntityFilterArrayInput `pulumi:"entityFilters"`
-	// Entity type (type=UMODEL_METRICSET_QUERY)
+	// Entity type for UModel metric-set, metric-set multi, and log-set queries.
 	EntityType pulumi.StringPtrInput `pulumi:"entityType"`
-	// Prometheus query statement (type=PROMETHEUS_SINGLE_QUERY, recommended field)
+	// SLS SPL or Prometheus PromQL expression. Required for SLS and Prometheus multi queries. Not valid for UModel metric-set multi queries.
 	Expr pulumi.StringPtrInput `pulumi:"expr"`
 	// The APM filter condition list (type=APM_MULTI_QUERY). See `filterList` below.
 	FilterLists AlertRuleV2QueryConfigFilterListArrayInput `pulumi:"filterLists"`
-	// Resource group ID (used when type=CLOUD_MONITORING_QUERY and relationType=GROUP)
+	// Ordered SLS custom grouping field names. Use only with `groupType = "custom"`; for example, `["hostName"]`.
+	GroupFieldLists pulumi.StringArrayInput `pulumi:"groupFieldLists"`
+	// Resource group ID. Used when `type = "CLOUD_MONITORING_QUERY"` and `relationType = "GROUP"`.
 	GroupId pulumi.StringPtrInput `pulumi:"groupId"`
-	// List of label filter conditions (type=UMODEL_METRICSET_QUERY) See `labelFilters` below.
+	// SLS query grouping type. Valid values: `none`, `label`, and `custom`.
+	GroupType pulumi.StringPtrInput `pulumi:"groupType"`
+	// Ordered SLS query joins. See `joinings` below.
+	Joinings AlertRuleV2QueryConfigJoiningArrayInput `pulumi:"joinings"`
+	// Label filters for a UModel metric-set multi query. See `labelFilters` below.
 	LabelFilters AlertRuleV2QueryConfigLabelFilterArrayInput `pulumi:"labelFilters"`
 	// The raw V1 query JSON string returned when type=UNKNOWN_QUERY and parsing fails. The frontend displays this field as read-only only.
 	LegacyRaw pulumi.StringPtrInput `pulumi:"legacyRaw"`
 	// Returned when type=UNKNOWN_QUERY, indicating that this rule cannot be edited through the new API.
 	LegacyType pulumi.StringPtrInput `pulumi:"legacyType"`
+	// UModel log-set name. Required for `UMODEL_LOGSET_QUERY`.
+	LogSet pulumi.StringPtrInput `pulumi:"logSet"`
 	// APM measure configuration list (type=APM_MULTI_QUERY) See `measureList` below.
 	MeasureLists AlertRuleV2QueryConfigMeasureListArrayInput `pulumi:"measureLists"`
-	// Metric name (type=UMODEL_METRICSET_QUERY)
+	// UModel metric name. Required for `UMODEL_METRICSET_MULTI_QUERY` and not valid for SLS or Prometheus multi queries.
 	Metric pulumi.StringPtrInput `pulumi:"metric"`
-	// Metric set name (type=UMODEL_METRICSET_QUERY)
+	// UModel metric-set name. Required for `UMODEL_METRICSET_MULTI_QUERY` and not valid for SLS or Prometheus multi queries.
 	MetricSet pulumi.StringPtrInput `pulumi:"metricSet"`
-	// CloudMonitor namespace (cloud service name, type=CLOUD_MONITORING_QUERY)
+	// Cloud Monitor namespace (cloud service name, type=CLOUD_MONITORING_QUERY)
 	Namespace pulumi.StringPtrInput `pulumi:"namespace"`
+	// Query window offset in seconds for UModel metric-set and log-set queries. Valid range: `0` to `86400`.
+	OffsetSecs pulumi.IntPtrInput `pulumi:"offsetSecs"`
 	// [Deprecated] Legacy PromQL field. Use Expr instead. The backend automatically normalizes this field to Expr.
 	PromQl pulumi.StringPtrInput `pulumi:"promQl"`
-	// Resource association type (type=CLOUD_MONITORING_QUERY). Valid values: INSTANCE, GROUP, and USER.
+	// Named or positional subqueries. At least one entry is required for `SLS_MULTI_QUERY`, `PROMETHEUS_MULTI_QUERY`, and `UMODEL_METRICSET_MULTI_QUERY`. Multi-condition `queryName` references must match a query `name`. See `queries` below.
+	Queries AlertRuleV2QueryConfigQueryArrayInput `pulumi:"queries"`
+	// Resource association type (type=CLOUD_MONITORING_QUERY). Valid values: `INSTANCE`, `GROUP`, and `USER`.
 	RelationType pulumi.StringPtrInput `pulumi:"relationType"`
 	// Application Service ID List (type=APM_MULTI_QUERY)
 	ServiceIdLists pulumi.StringArrayInput `pulumi:"serviceIdLists"`
-	// The APM filter type. Valid values: ALL, EQ, NE, and DISABLED.
+	// The APM filter type. Valid values: `ALL`, `EQ`, `NE`, `CONTAIN`, `NOT_CONTAIN`, `REGEX_MATCH`, `REGEX_NOT_MATCH`, and `DISABLED`.
 	Type pulumi.StringInput `pulumi:"type"`
+	// Query Time Window (Seconds)
+	WindowSecs pulumi.IntPtrInput `pulumi:"windowSecs"`
 }
 
 func (AlertRuleV2QueryConfigArgs) ElementType() reflect.Type {
@@ -3739,37 +5537,42 @@ func (o AlertRuleV2QueryConfigOutput) ToAlertRuleV2QueryConfigPtrOutputWithConte
 	}).(AlertRuleV2QueryConfigPtrOutput)
 }
 
-// The dimension list (type=CLOUD_MONITORING_QUERY). Each dimension is a key-value string mapping. See `dimensions` below.
+// Aggregation function for UModel metric-set and log-set queries. Required for `UMODEL_METRICSET_QUERY`. Valid values: `AVG`, `MAX`, `MIN`, `SUM`, and `LAST`.
+func (o AlertRuleV2QueryConfigOutput) Aggregate() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AlertRuleV2QueryConfig) *string { return v.Aggregate }).(pulumi.StringPtrOutput)
+}
+
+// Ordered dimension list for `CLOUD_MONITORING_QUERY`. Each dimension is a key-value string mapping. See `dimensions` below.
 func (o AlertRuleV2QueryConfigOutput) Dimensions() pulumi.StringMapArrayOutput {
 	return o.ApplyT(func(v AlertRuleV2QueryConfig) []map[string]string { return v.Dimensions }).(pulumi.StringMapArrayOutput)
 }
 
-// Whether to Enable Data Completeness Check (type=PROMETHEUS_SINGLE_QUERY)
+// Whether to enable the data completeness check for `PROMETHEUS_SINGLE_QUERY` and `PROMETHEUS_MULTI_QUERY`. Explicit `false` is supported.
 func (o AlertRuleV2QueryConfigOutput) EnableDataCompleteCheck() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v AlertRuleV2QueryConfig) *bool { return v.EnableDataCompleteCheck }).(pulumi.BoolPtrOutput)
 }
 
-// Domain to which the entity belongs (type=UMODEL_METRICSET_QUERY)
+// Domain to which the entity belongs for UModel metric-set, metric-set multi, and log-set queries.
 func (o AlertRuleV2QueryConfigOutput) EntityDomain() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlertRuleV2QueryConfig) *string { return v.EntityDomain }).(pulumi.StringPtrOutput)
 }
 
-// List of Entity Fields to Return (type=UMODEL_METRICSET_QUERY) See `entityFields` below.
+// List of entity fields to return for UModel metric-set, metric-set multi, and log-set queries. See `entityFields` below.
 func (o AlertRuleV2QueryConfigOutput) EntityFields() AlertRuleV2QueryConfigEntityFieldArrayOutput {
 	return o.ApplyT(func(v AlertRuleV2QueryConfig) []AlertRuleV2QueryConfigEntityField { return v.EntityFields }).(AlertRuleV2QueryConfigEntityFieldArrayOutput)
 }
 
-// The list of entity filter conditions (type=UMODEL_METRICSET_QUERY). See `entityFilters` below.
+// The list of entity filter conditions for UModel metric-set, metric-set multi, and log-set queries. See `entityFilters` below.
 func (o AlertRuleV2QueryConfigOutput) EntityFilters() AlertRuleV2QueryConfigEntityFilterArrayOutput {
 	return o.ApplyT(func(v AlertRuleV2QueryConfig) []AlertRuleV2QueryConfigEntityFilter { return v.EntityFilters }).(AlertRuleV2QueryConfigEntityFilterArrayOutput)
 }
 
-// Entity type (type=UMODEL_METRICSET_QUERY)
+// Entity type for UModel metric-set, metric-set multi, and log-set queries.
 func (o AlertRuleV2QueryConfigOutput) EntityType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlertRuleV2QueryConfig) *string { return v.EntityType }).(pulumi.StringPtrOutput)
 }
 
-// Prometheus query statement (type=PROMETHEUS_SINGLE_QUERY, recommended field)
+// SLS SPL or Prometheus PromQL expression. Required for SLS and Prometheus multi queries. Not valid for UModel metric-set multi queries.
 func (o AlertRuleV2QueryConfigOutput) Expr() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlertRuleV2QueryConfig) *string { return v.Expr }).(pulumi.StringPtrOutput)
 }
@@ -3779,12 +5582,27 @@ func (o AlertRuleV2QueryConfigOutput) FilterLists() AlertRuleV2QueryConfigFilter
 	return o.ApplyT(func(v AlertRuleV2QueryConfig) []AlertRuleV2QueryConfigFilterList { return v.FilterLists }).(AlertRuleV2QueryConfigFilterListArrayOutput)
 }
 
-// Resource group ID (used when type=CLOUD_MONITORING_QUERY and relationType=GROUP)
+// Ordered SLS custom grouping field names. Use only with `groupType = "custom"`; for example, `["hostName"]`.
+func (o AlertRuleV2QueryConfigOutput) GroupFieldLists() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v AlertRuleV2QueryConfig) []string { return v.GroupFieldLists }).(pulumi.StringArrayOutput)
+}
+
+// Resource group ID. Used when `type = "CLOUD_MONITORING_QUERY"` and `relationType = "GROUP"`.
 func (o AlertRuleV2QueryConfigOutput) GroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlertRuleV2QueryConfig) *string { return v.GroupId }).(pulumi.StringPtrOutput)
 }
 
-// List of label filter conditions (type=UMODEL_METRICSET_QUERY) See `labelFilters` below.
+// SLS query grouping type. Valid values: `none`, `label`, and `custom`.
+func (o AlertRuleV2QueryConfigOutput) GroupType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AlertRuleV2QueryConfig) *string { return v.GroupType }).(pulumi.StringPtrOutput)
+}
+
+// Ordered SLS query joins. See `joinings` below.
+func (o AlertRuleV2QueryConfigOutput) Joinings() AlertRuleV2QueryConfigJoiningArrayOutput {
+	return o.ApplyT(func(v AlertRuleV2QueryConfig) []AlertRuleV2QueryConfigJoining { return v.Joinings }).(AlertRuleV2QueryConfigJoiningArrayOutput)
+}
+
+// Label filters for a UModel metric-set multi query. See `labelFilters` below.
 func (o AlertRuleV2QueryConfigOutput) LabelFilters() AlertRuleV2QueryConfigLabelFilterArrayOutput {
 	return o.ApplyT(func(v AlertRuleV2QueryConfig) []AlertRuleV2QueryConfigLabelFilter { return v.LabelFilters }).(AlertRuleV2QueryConfigLabelFilterArrayOutput)
 }
@@ -3799,24 +5617,34 @@ func (o AlertRuleV2QueryConfigOutput) LegacyType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlertRuleV2QueryConfig) *string { return v.LegacyType }).(pulumi.StringPtrOutput)
 }
 
+// UModel log-set name. Required for `UMODEL_LOGSET_QUERY`.
+func (o AlertRuleV2QueryConfigOutput) LogSet() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AlertRuleV2QueryConfig) *string { return v.LogSet }).(pulumi.StringPtrOutput)
+}
+
 // APM measure configuration list (type=APM_MULTI_QUERY) See `measureList` below.
 func (o AlertRuleV2QueryConfigOutput) MeasureLists() AlertRuleV2QueryConfigMeasureListArrayOutput {
 	return o.ApplyT(func(v AlertRuleV2QueryConfig) []AlertRuleV2QueryConfigMeasureList { return v.MeasureLists }).(AlertRuleV2QueryConfigMeasureListArrayOutput)
 }
 
-// Metric name (type=UMODEL_METRICSET_QUERY)
+// UModel metric name. Required for `UMODEL_METRICSET_MULTI_QUERY` and not valid for SLS or Prometheus multi queries.
 func (o AlertRuleV2QueryConfigOutput) Metric() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlertRuleV2QueryConfig) *string { return v.Metric }).(pulumi.StringPtrOutput)
 }
 
-// Metric set name (type=UMODEL_METRICSET_QUERY)
+// UModel metric-set name. Required for `UMODEL_METRICSET_MULTI_QUERY` and not valid for SLS or Prometheus multi queries.
 func (o AlertRuleV2QueryConfigOutput) MetricSet() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlertRuleV2QueryConfig) *string { return v.MetricSet }).(pulumi.StringPtrOutput)
 }
 
-// CloudMonitor namespace (cloud service name, type=CLOUD_MONITORING_QUERY)
+// Cloud Monitor namespace (cloud service name, type=CLOUD_MONITORING_QUERY)
 func (o AlertRuleV2QueryConfigOutput) Namespace() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlertRuleV2QueryConfig) *string { return v.Namespace }).(pulumi.StringPtrOutput)
+}
+
+// Query window offset in seconds for UModel metric-set and log-set queries. Valid range: `0` to `86400`.
+func (o AlertRuleV2QueryConfigOutput) OffsetSecs() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AlertRuleV2QueryConfig) *int { return v.OffsetSecs }).(pulumi.IntPtrOutput)
 }
 
 // [Deprecated] Legacy PromQL field. Use Expr instead. The backend automatically normalizes this field to Expr.
@@ -3824,7 +5652,12 @@ func (o AlertRuleV2QueryConfigOutput) PromQl() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlertRuleV2QueryConfig) *string { return v.PromQl }).(pulumi.StringPtrOutput)
 }
 
-// Resource association type (type=CLOUD_MONITORING_QUERY). Valid values: INSTANCE, GROUP, and USER.
+// Named or positional subqueries. At least one entry is required for `SLS_MULTI_QUERY`, `PROMETHEUS_MULTI_QUERY`, and `UMODEL_METRICSET_MULTI_QUERY`. Multi-condition `queryName` references must match a query `name`. See `queries` below.
+func (o AlertRuleV2QueryConfigOutput) Queries() AlertRuleV2QueryConfigQueryArrayOutput {
+	return o.ApplyT(func(v AlertRuleV2QueryConfig) []AlertRuleV2QueryConfigQuery { return v.Queries }).(AlertRuleV2QueryConfigQueryArrayOutput)
+}
+
+// Resource association type (type=CLOUD_MONITORING_QUERY). Valid values: `INSTANCE`, `GROUP`, and `USER`.
 func (o AlertRuleV2QueryConfigOutput) RelationType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlertRuleV2QueryConfig) *string { return v.RelationType }).(pulumi.StringPtrOutput)
 }
@@ -3834,9 +5667,14 @@ func (o AlertRuleV2QueryConfigOutput) ServiceIdLists() pulumi.StringArrayOutput 
 	return o.ApplyT(func(v AlertRuleV2QueryConfig) []string { return v.ServiceIdLists }).(pulumi.StringArrayOutput)
 }
 
-// The APM filter type. Valid values: ALL, EQ, NE, and DISABLED.
+// The APM filter type. Valid values: `ALL`, `EQ`, `NE`, `CONTAIN`, `NOT_CONTAIN`, `REGEX_MATCH`, `REGEX_NOT_MATCH`, and `DISABLED`.
 func (o AlertRuleV2QueryConfigOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v AlertRuleV2QueryConfig) string { return v.Type }).(pulumi.StringOutput)
+}
+
+// Query Time Window (Seconds)
+func (o AlertRuleV2QueryConfigOutput) WindowSecs() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AlertRuleV2QueryConfig) *int { return v.WindowSecs }).(pulumi.IntPtrOutput)
 }
 
 type AlertRuleV2QueryConfigPtrOutput struct{ *pulumi.OutputState }
@@ -3863,7 +5701,17 @@ func (o AlertRuleV2QueryConfigPtrOutput) Elem() AlertRuleV2QueryConfigOutput {
 	}).(AlertRuleV2QueryConfigOutput)
 }
 
-// The dimension list (type=CLOUD_MONITORING_QUERY). Each dimension is a key-value string mapping. See `dimensions` below.
+// Aggregation function for UModel metric-set and log-set queries. Required for `UMODEL_METRICSET_QUERY`. Valid values: `AVG`, `MAX`, `MIN`, `SUM`, and `LAST`.
+func (o AlertRuleV2QueryConfigPtrOutput) Aggregate() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AlertRuleV2QueryConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Aggregate
+	}).(pulumi.StringPtrOutput)
+}
+
+// Ordered dimension list for `CLOUD_MONITORING_QUERY`. Each dimension is a key-value string mapping. See `dimensions` below.
 func (o AlertRuleV2QueryConfigPtrOutput) Dimensions() pulumi.StringMapArrayOutput {
 	return o.ApplyT(func(v *AlertRuleV2QueryConfig) []map[string]string {
 		if v == nil {
@@ -3873,7 +5721,7 @@ func (o AlertRuleV2QueryConfigPtrOutput) Dimensions() pulumi.StringMapArrayOutpu
 	}).(pulumi.StringMapArrayOutput)
 }
 
-// Whether to Enable Data Completeness Check (type=PROMETHEUS_SINGLE_QUERY)
+// Whether to enable the data completeness check for `PROMETHEUS_SINGLE_QUERY` and `PROMETHEUS_MULTI_QUERY`. Explicit `false` is supported.
 func (o AlertRuleV2QueryConfigPtrOutput) EnableDataCompleteCheck() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *AlertRuleV2QueryConfig) *bool {
 		if v == nil {
@@ -3883,7 +5731,7 @@ func (o AlertRuleV2QueryConfigPtrOutput) EnableDataCompleteCheck() pulumi.BoolPt
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Domain to which the entity belongs (type=UMODEL_METRICSET_QUERY)
+// Domain to which the entity belongs for UModel metric-set, metric-set multi, and log-set queries.
 func (o AlertRuleV2QueryConfigPtrOutput) EntityDomain() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AlertRuleV2QueryConfig) *string {
 		if v == nil {
@@ -3893,7 +5741,7 @@ func (o AlertRuleV2QueryConfigPtrOutput) EntityDomain() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// List of Entity Fields to Return (type=UMODEL_METRICSET_QUERY) See `entityFields` below.
+// List of entity fields to return for UModel metric-set, metric-set multi, and log-set queries. See `entityFields` below.
 func (o AlertRuleV2QueryConfigPtrOutput) EntityFields() AlertRuleV2QueryConfigEntityFieldArrayOutput {
 	return o.ApplyT(func(v *AlertRuleV2QueryConfig) []AlertRuleV2QueryConfigEntityField {
 		if v == nil {
@@ -3903,7 +5751,7 @@ func (o AlertRuleV2QueryConfigPtrOutput) EntityFields() AlertRuleV2QueryConfigEn
 	}).(AlertRuleV2QueryConfigEntityFieldArrayOutput)
 }
 
-// The list of entity filter conditions (type=UMODEL_METRICSET_QUERY). See `entityFilters` below.
+// The list of entity filter conditions for UModel metric-set, metric-set multi, and log-set queries. See `entityFilters` below.
 func (o AlertRuleV2QueryConfigPtrOutput) EntityFilters() AlertRuleV2QueryConfigEntityFilterArrayOutput {
 	return o.ApplyT(func(v *AlertRuleV2QueryConfig) []AlertRuleV2QueryConfigEntityFilter {
 		if v == nil {
@@ -3913,7 +5761,7 @@ func (o AlertRuleV2QueryConfigPtrOutput) EntityFilters() AlertRuleV2QueryConfigE
 	}).(AlertRuleV2QueryConfigEntityFilterArrayOutput)
 }
 
-// Entity type (type=UMODEL_METRICSET_QUERY)
+// Entity type for UModel metric-set, metric-set multi, and log-set queries.
 func (o AlertRuleV2QueryConfigPtrOutput) EntityType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AlertRuleV2QueryConfig) *string {
 		if v == nil {
@@ -3923,7 +5771,7 @@ func (o AlertRuleV2QueryConfigPtrOutput) EntityType() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// Prometheus query statement (type=PROMETHEUS_SINGLE_QUERY, recommended field)
+// SLS SPL or Prometheus PromQL expression. Required for SLS and Prometheus multi queries. Not valid for UModel metric-set multi queries.
 func (o AlertRuleV2QueryConfigPtrOutput) Expr() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AlertRuleV2QueryConfig) *string {
 		if v == nil {
@@ -3943,7 +5791,17 @@ func (o AlertRuleV2QueryConfigPtrOutput) FilterLists() AlertRuleV2QueryConfigFil
 	}).(AlertRuleV2QueryConfigFilterListArrayOutput)
 }
 
-// Resource group ID (used when type=CLOUD_MONITORING_QUERY and relationType=GROUP)
+// Ordered SLS custom grouping field names. Use only with `groupType = "custom"`; for example, `["hostName"]`.
+func (o AlertRuleV2QueryConfigPtrOutput) GroupFieldLists() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *AlertRuleV2QueryConfig) []string {
+		if v == nil {
+			return nil
+		}
+		return v.GroupFieldLists
+	}).(pulumi.StringArrayOutput)
+}
+
+// Resource group ID. Used when `type = "CLOUD_MONITORING_QUERY"` and `relationType = "GROUP"`.
 func (o AlertRuleV2QueryConfigPtrOutput) GroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AlertRuleV2QueryConfig) *string {
 		if v == nil {
@@ -3953,7 +5811,27 @@ func (o AlertRuleV2QueryConfigPtrOutput) GroupId() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// List of label filter conditions (type=UMODEL_METRICSET_QUERY) See `labelFilters` below.
+// SLS query grouping type. Valid values: `none`, `label`, and `custom`.
+func (o AlertRuleV2QueryConfigPtrOutput) GroupType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AlertRuleV2QueryConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.GroupType
+	}).(pulumi.StringPtrOutput)
+}
+
+// Ordered SLS query joins. See `joinings` below.
+func (o AlertRuleV2QueryConfigPtrOutput) Joinings() AlertRuleV2QueryConfigJoiningArrayOutput {
+	return o.ApplyT(func(v *AlertRuleV2QueryConfig) []AlertRuleV2QueryConfigJoining {
+		if v == nil {
+			return nil
+		}
+		return v.Joinings
+	}).(AlertRuleV2QueryConfigJoiningArrayOutput)
+}
+
+// Label filters for a UModel metric-set multi query. See `labelFilters` below.
 func (o AlertRuleV2QueryConfigPtrOutput) LabelFilters() AlertRuleV2QueryConfigLabelFilterArrayOutput {
 	return o.ApplyT(func(v *AlertRuleV2QueryConfig) []AlertRuleV2QueryConfigLabelFilter {
 		if v == nil {
@@ -3983,6 +5861,16 @@ func (o AlertRuleV2QueryConfigPtrOutput) LegacyType() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+// UModel log-set name. Required for `UMODEL_LOGSET_QUERY`.
+func (o AlertRuleV2QueryConfigPtrOutput) LogSet() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AlertRuleV2QueryConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.LogSet
+	}).(pulumi.StringPtrOutput)
+}
+
 // APM measure configuration list (type=APM_MULTI_QUERY) See `measureList` below.
 func (o AlertRuleV2QueryConfigPtrOutput) MeasureLists() AlertRuleV2QueryConfigMeasureListArrayOutput {
 	return o.ApplyT(func(v *AlertRuleV2QueryConfig) []AlertRuleV2QueryConfigMeasureList {
@@ -3993,7 +5881,7 @@ func (o AlertRuleV2QueryConfigPtrOutput) MeasureLists() AlertRuleV2QueryConfigMe
 	}).(AlertRuleV2QueryConfigMeasureListArrayOutput)
 }
 
-// Metric name (type=UMODEL_METRICSET_QUERY)
+// UModel metric name. Required for `UMODEL_METRICSET_MULTI_QUERY` and not valid for SLS or Prometheus multi queries.
 func (o AlertRuleV2QueryConfigPtrOutput) Metric() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AlertRuleV2QueryConfig) *string {
 		if v == nil {
@@ -4003,7 +5891,7 @@ func (o AlertRuleV2QueryConfigPtrOutput) Metric() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// Metric set name (type=UMODEL_METRICSET_QUERY)
+// UModel metric-set name. Required for `UMODEL_METRICSET_MULTI_QUERY` and not valid for SLS or Prometheus multi queries.
 func (o AlertRuleV2QueryConfigPtrOutput) MetricSet() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AlertRuleV2QueryConfig) *string {
 		if v == nil {
@@ -4013,7 +5901,7 @@ func (o AlertRuleV2QueryConfigPtrOutput) MetricSet() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// CloudMonitor namespace (cloud service name, type=CLOUD_MONITORING_QUERY)
+// Cloud Monitor namespace (cloud service name, type=CLOUD_MONITORING_QUERY)
 func (o AlertRuleV2QueryConfigPtrOutput) Namespace() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AlertRuleV2QueryConfig) *string {
 		if v == nil {
@@ -4021,6 +5909,16 @@ func (o AlertRuleV2QueryConfigPtrOutput) Namespace() pulumi.StringPtrOutput {
 		}
 		return v.Namespace
 	}).(pulumi.StringPtrOutput)
+}
+
+// Query window offset in seconds for UModel metric-set and log-set queries. Valid range: `0` to `86400`.
+func (o AlertRuleV2QueryConfigPtrOutput) OffsetSecs() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AlertRuleV2QueryConfig) *int {
+		if v == nil {
+			return nil
+		}
+		return v.OffsetSecs
+	}).(pulumi.IntPtrOutput)
 }
 
 // [Deprecated] Legacy PromQL field. Use Expr instead. The backend automatically normalizes this field to Expr.
@@ -4033,7 +5931,17 @@ func (o AlertRuleV2QueryConfigPtrOutput) PromQl() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// Resource association type (type=CLOUD_MONITORING_QUERY). Valid values: INSTANCE, GROUP, and USER.
+// Named or positional subqueries. At least one entry is required for `SLS_MULTI_QUERY`, `PROMETHEUS_MULTI_QUERY`, and `UMODEL_METRICSET_MULTI_QUERY`. Multi-condition `queryName` references must match a query `name`. See `queries` below.
+func (o AlertRuleV2QueryConfigPtrOutput) Queries() AlertRuleV2QueryConfigQueryArrayOutput {
+	return o.ApplyT(func(v *AlertRuleV2QueryConfig) []AlertRuleV2QueryConfigQuery {
+		if v == nil {
+			return nil
+		}
+		return v.Queries
+	}).(AlertRuleV2QueryConfigQueryArrayOutput)
+}
+
+// Resource association type (type=CLOUD_MONITORING_QUERY). Valid values: `INSTANCE`, `GROUP`, and `USER`.
 func (o AlertRuleV2QueryConfigPtrOutput) RelationType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AlertRuleV2QueryConfig) *string {
 		if v == nil {
@@ -4053,7 +5961,7 @@ func (o AlertRuleV2QueryConfigPtrOutput) ServiceIdLists() pulumi.StringArrayOutp
 	}).(pulumi.StringArrayOutput)
 }
 
-// The APM filter type. Valid values: ALL, EQ, NE, and DISABLED.
+// The APM filter type. Valid values: `ALL`, `EQ`, `NE`, `CONTAIN`, `NOT_CONTAIN`, `REGEX_MATCH`, `REGEX_NOT_MATCH`, and `DISABLED`.
 func (o AlertRuleV2QueryConfigPtrOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AlertRuleV2QueryConfig) *string {
 		if v == nil {
@@ -4061,6 +5969,16 @@ func (o AlertRuleV2QueryConfigPtrOutput) Type() pulumi.StringPtrOutput {
 		}
 		return &v.Type
 	}).(pulumi.StringPtrOutput)
+}
+
+// Query Time Window (Seconds)
+func (o AlertRuleV2QueryConfigPtrOutput) WindowSecs() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AlertRuleV2QueryConfig) *int {
+		if v == nil {
+			return nil
+		}
+		return v.WindowSecs
+	}).(pulumi.IntPtrOutput)
 }
 
 type AlertRuleV2QueryConfigEntityField struct {
@@ -4393,6 +6311,218 @@ func (o AlertRuleV2QueryConfigFilterListArrayOutput) Index(i pulumi.IntInput) Al
 	}).(AlertRuleV2QueryConfigFilterListOutput)
 }
 
+type AlertRuleV2QueryConfigJoining struct {
+	Conditions []AlertRuleV2QueryConfigJoiningCondition `pulumi:"conditions"`
+	Type       *string                                  `pulumi:"type"`
+}
+
+// AlertRuleV2QueryConfigJoiningInput is an input type that accepts AlertRuleV2QueryConfigJoiningArgs and AlertRuleV2QueryConfigJoiningOutput values.
+// You can construct a concrete instance of `AlertRuleV2QueryConfigJoiningInput` via:
+//
+//	AlertRuleV2QueryConfigJoiningArgs{...}
+type AlertRuleV2QueryConfigJoiningInput interface {
+	pulumi.Input
+
+	ToAlertRuleV2QueryConfigJoiningOutput() AlertRuleV2QueryConfigJoiningOutput
+	ToAlertRuleV2QueryConfigJoiningOutputWithContext(context.Context) AlertRuleV2QueryConfigJoiningOutput
+}
+
+type AlertRuleV2QueryConfigJoiningArgs struct {
+	Conditions AlertRuleV2QueryConfigJoiningConditionArrayInput `pulumi:"conditions"`
+	Type       pulumi.StringPtrInput                            `pulumi:"type"`
+}
+
+func (AlertRuleV2QueryConfigJoiningArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertRuleV2QueryConfigJoining)(nil)).Elem()
+}
+
+func (i AlertRuleV2QueryConfigJoiningArgs) ToAlertRuleV2QueryConfigJoiningOutput() AlertRuleV2QueryConfigJoiningOutput {
+	return i.ToAlertRuleV2QueryConfigJoiningOutputWithContext(context.Background())
+}
+
+func (i AlertRuleV2QueryConfigJoiningArgs) ToAlertRuleV2QueryConfigJoiningOutputWithContext(ctx context.Context) AlertRuleV2QueryConfigJoiningOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertRuleV2QueryConfigJoiningOutput)
+}
+
+// AlertRuleV2QueryConfigJoiningArrayInput is an input type that accepts AlertRuleV2QueryConfigJoiningArray and AlertRuleV2QueryConfigJoiningArrayOutput values.
+// You can construct a concrete instance of `AlertRuleV2QueryConfigJoiningArrayInput` via:
+//
+//	AlertRuleV2QueryConfigJoiningArray{ AlertRuleV2QueryConfigJoiningArgs{...} }
+type AlertRuleV2QueryConfigJoiningArrayInput interface {
+	pulumi.Input
+
+	ToAlertRuleV2QueryConfigJoiningArrayOutput() AlertRuleV2QueryConfigJoiningArrayOutput
+	ToAlertRuleV2QueryConfigJoiningArrayOutputWithContext(context.Context) AlertRuleV2QueryConfigJoiningArrayOutput
+}
+
+type AlertRuleV2QueryConfigJoiningArray []AlertRuleV2QueryConfigJoiningInput
+
+func (AlertRuleV2QueryConfigJoiningArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AlertRuleV2QueryConfigJoining)(nil)).Elem()
+}
+
+func (i AlertRuleV2QueryConfigJoiningArray) ToAlertRuleV2QueryConfigJoiningArrayOutput() AlertRuleV2QueryConfigJoiningArrayOutput {
+	return i.ToAlertRuleV2QueryConfigJoiningArrayOutputWithContext(context.Background())
+}
+
+func (i AlertRuleV2QueryConfigJoiningArray) ToAlertRuleV2QueryConfigJoiningArrayOutputWithContext(ctx context.Context) AlertRuleV2QueryConfigJoiningArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertRuleV2QueryConfigJoiningArrayOutput)
+}
+
+type AlertRuleV2QueryConfigJoiningOutput struct{ *pulumi.OutputState }
+
+func (AlertRuleV2QueryConfigJoiningOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertRuleV2QueryConfigJoining)(nil)).Elem()
+}
+
+func (o AlertRuleV2QueryConfigJoiningOutput) ToAlertRuleV2QueryConfigJoiningOutput() AlertRuleV2QueryConfigJoiningOutput {
+	return o
+}
+
+func (o AlertRuleV2QueryConfigJoiningOutput) ToAlertRuleV2QueryConfigJoiningOutputWithContext(ctx context.Context) AlertRuleV2QueryConfigJoiningOutput {
+	return o
+}
+
+func (o AlertRuleV2QueryConfigJoiningOutput) Conditions() AlertRuleV2QueryConfigJoiningConditionArrayOutput {
+	return o.ApplyT(func(v AlertRuleV2QueryConfigJoining) []AlertRuleV2QueryConfigJoiningCondition { return v.Conditions }).(AlertRuleV2QueryConfigJoiningConditionArrayOutput)
+}
+
+func (o AlertRuleV2QueryConfigJoiningOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AlertRuleV2QueryConfigJoining) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+type AlertRuleV2QueryConfigJoiningArrayOutput struct{ *pulumi.OutputState }
+
+func (AlertRuleV2QueryConfigJoiningArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AlertRuleV2QueryConfigJoining)(nil)).Elem()
+}
+
+func (o AlertRuleV2QueryConfigJoiningArrayOutput) ToAlertRuleV2QueryConfigJoiningArrayOutput() AlertRuleV2QueryConfigJoiningArrayOutput {
+	return o
+}
+
+func (o AlertRuleV2QueryConfigJoiningArrayOutput) ToAlertRuleV2QueryConfigJoiningArrayOutputWithContext(ctx context.Context) AlertRuleV2QueryConfigJoiningArrayOutput {
+	return o
+}
+
+func (o AlertRuleV2QueryConfigJoiningArrayOutput) Index(i pulumi.IntInput) AlertRuleV2QueryConfigJoiningOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AlertRuleV2QueryConfigJoining {
+		return vs[0].([]AlertRuleV2QueryConfigJoining)[vs[1].(int)]
+	}).(AlertRuleV2QueryConfigJoiningOutput)
+}
+
+type AlertRuleV2QueryConfigJoiningCondition struct {
+	// Left-hand field in `$<query_index>.<field>` format. It must reference the left query joined at this position.
+	LhsField *string `pulumi:"lhsField"`
+	Operator *string `pulumi:"operator"`
+	// Right-hand field in `$<query_index>.<field>` format. It must reference the right query joined at this position.
+	RhsField *string `pulumi:"rhsField"`
+}
+
+// AlertRuleV2QueryConfigJoiningConditionInput is an input type that accepts AlertRuleV2QueryConfigJoiningConditionArgs and AlertRuleV2QueryConfigJoiningConditionOutput values.
+// You can construct a concrete instance of `AlertRuleV2QueryConfigJoiningConditionInput` via:
+//
+//	AlertRuleV2QueryConfigJoiningConditionArgs{...}
+type AlertRuleV2QueryConfigJoiningConditionInput interface {
+	pulumi.Input
+
+	ToAlertRuleV2QueryConfigJoiningConditionOutput() AlertRuleV2QueryConfigJoiningConditionOutput
+	ToAlertRuleV2QueryConfigJoiningConditionOutputWithContext(context.Context) AlertRuleV2QueryConfigJoiningConditionOutput
+}
+
+type AlertRuleV2QueryConfigJoiningConditionArgs struct {
+	// Left-hand field in `$<query_index>.<field>` format. It must reference the left query joined at this position.
+	LhsField pulumi.StringPtrInput `pulumi:"lhsField"`
+	Operator pulumi.StringPtrInput `pulumi:"operator"`
+	// Right-hand field in `$<query_index>.<field>` format. It must reference the right query joined at this position.
+	RhsField pulumi.StringPtrInput `pulumi:"rhsField"`
+}
+
+func (AlertRuleV2QueryConfigJoiningConditionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertRuleV2QueryConfigJoiningCondition)(nil)).Elem()
+}
+
+func (i AlertRuleV2QueryConfigJoiningConditionArgs) ToAlertRuleV2QueryConfigJoiningConditionOutput() AlertRuleV2QueryConfigJoiningConditionOutput {
+	return i.ToAlertRuleV2QueryConfigJoiningConditionOutputWithContext(context.Background())
+}
+
+func (i AlertRuleV2QueryConfigJoiningConditionArgs) ToAlertRuleV2QueryConfigJoiningConditionOutputWithContext(ctx context.Context) AlertRuleV2QueryConfigJoiningConditionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertRuleV2QueryConfigJoiningConditionOutput)
+}
+
+// AlertRuleV2QueryConfigJoiningConditionArrayInput is an input type that accepts AlertRuleV2QueryConfigJoiningConditionArray and AlertRuleV2QueryConfigJoiningConditionArrayOutput values.
+// You can construct a concrete instance of `AlertRuleV2QueryConfigJoiningConditionArrayInput` via:
+//
+//	AlertRuleV2QueryConfigJoiningConditionArray{ AlertRuleV2QueryConfigJoiningConditionArgs{...} }
+type AlertRuleV2QueryConfigJoiningConditionArrayInput interface {
+	pulumi.Input
+
+	ToAlertRuleV2QueryConfigJoiningConditionArrayOutput() AlertRuleV2QueryConfigJoiningConditionArrayOutput
+	ToAlertRuleV2QueryConfigJoiningConditionArrayOutputWithContext(context.Context) AlertRuleV2QueryConfigJoiningConditionArrayOutput
+}
+
+type AlertRuleV2QueryConfigJoiningConditionArray []AlertRuleV2QueryConfigJoiningConditionInput
+
+func (AlertRuleV2QueryConfigJoiningConditionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AlertRuleV2QueryConfigJoiningCondition)(nil)).Elem()
+}
+
+func (i AlertRuleV2QueryConfigJoiningConditionArray) ToAlertRuleV2QueryConfigJoiningConditionArrayOutput() AlertRuleV2QueryConfigJoiningConditionArrayOutput {
+	return i.ToAlertRuleV2QueryConfigJoiningConditionArrayOutputWithContext(context.Background())
+}
+
+func (i AlertRuleV2QueryConfigJoiningConditionArray) ToAlertRuleV2QueryConfigJoiningConditionArrayOutputWithContext(ctx context.Context) AlertRuleV2QueryConfigJoiningConditionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertRuleV2QueryConfigJoiningConditionArrayOutput)
+}
+
+type AlertRuleV2QueryConfigJoiningConditionOutput struct{ *pulumi.OutputState }
+
+func (AlertRuleV2QueryConfigJoiningConditionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertRuleV2QueryConfigJoiningCondition)(nil)).Elem()
+}
+
+func (o AlertRuleV2QueryConfigJoiningConditionOutput) ToAlertRuleV2QueryConfigJoiningConditionOutput() AlertRuleV2QueryConfigJoiningConditionOutput {
+	return o
+}
+
+func (o AlertRuleV2QueryConfigJoiningConditionOutput) ToAlertRuleV2QueryConfigJoiningConditionOutputWithContext(ctx context.Context) AlertRuleV2QueryConfigJoiningConditionOutput {
+	return o
+}
+
+// Left-hand field in `$<query_index>.<field>` format. It must reference the left query joined at this position.
+func (o AlertRuleV2QueryConfigJoiningConditionOutput) LhsField() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AlertRuleV2QueryConfigJoiningCondition) *string { return v.LhsField }).(pulumi.StringPtrOutput)
+}
+
+func (o AlertRuleV2QueryConfigJoiningConditionOutput) Operator() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AlertRuleV2QueryConfigJoiningCondition) *string { return v.Operator }).(pulumi.StringPtrOutput)
+}
+
+// Right-hand field in `$<query_index>.<field>` format. It must reference the right query joined at this position.
+func (o AlertRuleV2QueryConfigJoiningConditionOutput) RhsField() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AlertRuleV2QueryConfigJoiningCondition) *string { return v.RhsField }).(pulumi.StringPtrOutput)
+}
+
+type AlertRuleV2QueryConfigJoiningConditionArrayOutput struct{ *pulumi.OutputState }
+
+func (AlertRuleV2QueryConfigJoiningConditionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AlertRuleV2QueryConfigJoiningCondition)(nil)).Elem()
+}
+
+func (o AlertRuleV2QueryConfigJoiningConditionArrayOutput) ToAlertRuleV2QueryConfigJoiningConditionArrayOutput() AlertRuleV2QueryConfigJoiningConditionArrayOutput {
+	return o
+}
+
+func (o AlertRuleV2QueryConfigJoiningConditionArrayOutput) ToAlertRuleV2QueryConfigJoiningConditionArrayOutputWithContext(ctx context.Context) AlertRuleV2QueryConfigJoiningConditionArrayOutput {
+	return o
+}
+
+func (o AlertRuleV2QueryConfigJoiningConditionArrayOutput) Index(i pulumi.IntInput) AlertRuleV2QueryConfigJoiningConditionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AlertRuleV2QueryConfigJoiningCondition {
+		return vs[0].([]AlertRuleV2QueryConfigJoiningCondition)[vs[1].(int)]
+	}).(AlertRuleV2QueryConfigJoiningConditionOutput)
+}
+
 type AlertRuleV2QueryConfigLabelFilter struct {
 	// Label name
 	Name     *string `pulumi:"name"`
@@ -4620,10 +6750,447 @@ func (o AlertRuleV2QueryConfigMeasureListArrayOutput) Index(i pulumi.IntInput) A
 	}).(AlertRuleV2QueryConfigMeasureListOutput)
 }
 
+type AlertRuleV2QueryConfigQuery struct {
+	// Exclusive SLS end offset in the selected time unit. Configure at least one of `start` or `end`, or configure `window` instead. It is mutually exclusive with `window`.
+	End *int `pulumi:"end"`
+	// SLS SPL or Prometheus PromQL expression. Required for SLS and Prometheus multi queries. Not valid for UModel metric-set multi queries.
+	Expr *string `pulumi:"expr"`
+	// Label filters for a UModel metric-set multi query. See `labelFilters` below.
+	LabelFilters []AlertRuleV2QueryConfigQueryLabelFilter `pulumi:"labelFilters"`
+	// UModel metric name. Required for `UMODEL_METRICSET_MULTI_QUERY` and not valid for SLS or Prometheus multi queries.
+	Metric *string `pulumi:"metric"`
+	// UModel metric-set name. Required for `UMODEL_METRICSET_MULTI_QUERY` and not valid for SLS or Prometheus multi queries.
+	MetricSet *string `pulumi:"metricSet"`
+	// Label name
+	Name *string `pulumi:"name"`
+	// Inclusive SLS start offset in the selected time unit. Configure at least one of `start` or `end`, or configure `window` instead. `start` and `end` may be configured independently or together. Explicit zero is supported.
+	Start *int `pulumi:"start"`
+	// SLS subquery time unit. Valid values: `day`, `hour`, `minute`, and `second`.
+	TimeUnit *string `pulumi:"timeUnit"`
+	// Relative SLS query window in the selected time unit. It is mutually exclusive with `start` and `end`. At least one of `window`, `start`, or `end` is required.
+	Window *int `pulumi:"window"`
+}
+
+// AlertRuleV2QueryConfigQueryInput is an input type that accepts AlertRuleV2QueryConfigQueryArgs and AlertRuleV2QueryConfigQueryOutput values.
+// You can construct a concrete instance of `AlertRuleV2QueryConfigQueryInput` via:
+//
+//	AlertRuleV2QueryConfigQueryArgs{...}
+type AlertRuleV2QueryConfigQueryInput interface {
+	pulumi.Input
+
+	ToAlertRuleV2QueryConfigQueryOutput() AlertRuleV2QueryConfigQueryOutput
+	ToAlertRuleV2QueryConfigQueryOutputWithContext(context.Context) AlertRuleV2QueryConfigQueryOutput
+}
+
+type AlertRuleV2QueryConfigQueryArgs struct {
+	// Exclusive SLS end offset in the selected time unit. Configure at least one of `start` or `end`, or configure `window` instead. It is mutually exclusive with `window`.
+	End pulumi.IntPtrInput `pulumi:"end"`
+	// SLS SPL or Prometheus PromQL expression. Required for SLS and Prometheus multi queries. Not valid for UModel metric-set multi queries.
+	Expr pulumi.StringPtrInput `pulumi:"expr"`
+	// Label filters for a UModel metric-set multi query. See `labelFilters` below.
+	LabelFilters AlertRuleV2QueryConfigQueryLabelFilterArrayInput `pulumi:"labelFilters"`
+	// UModel metric name. Required for `UMODEL_METRICSET_MULTI_QUERY` and not valid for SLS or Prometheus multi queries.
+	Metric pulumi.StringPtrInput `pulumi:"metric"`
+	// UModel metric-set name. Required for `UMODEL_METRICSET_MULTI_QUERY` and not valid for SLS or Prometheus multi queries.
+	MetricSet pulumi.StringPtrInput `pulumi:"metricSet"`
+	// Label name
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// Inclusive SLS start offset in the selected time unit. Configure at least one of `start` or `end`, or configure `window` instead. `start` and `end` may be configured independently or together. Explicit zero is supported.
+	Start pulumi.IntPtrInput `pulumi:"start"`
+	// SLS subquery time unit. Valid values: `day`, `hour`, `minute`, and `second`.
+	TimeUnit pulumi.StringPtrInput `pulumi:"timeUnit"`
+	// Relative SLS query window in the selected time unit. It is mutually exclusive with `start` and `end`. At least one of `window`, `start`, or `end` is required.
+	Window pulumi.IntPtrInput `pulumi:"window"`
+}
+
+func (AlertRuleV2QueryConfigQueryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertRuleV2QueryConfigQuery)(nil)).Elem()
+}
+
+func (i AlertRuleV2QueryConfigQueryArgs) ToAlertRuleV2QueryConfigQueryOutput() AlertRuleV2QueryConfigQueryOutput {
+	return i.ToAlertRuleV2QueryConfigQueryOutputWithContext(context.Background())
+}
+
+func (i AlertRuleV2QueryConfigQueryArgs) ToAlertRuleV2QueryConfigQueryOutputWithContext(ctx context.Context) AlertRuleV2QueryConfigQueryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertRuleV2QueryConfigQueryOutput)
+}
+
+// AlertRuleV2QueryConfigQueryArrayInput is an input type that accepts AlertRuleV2QueryConfigQueryArray and AlertRuleV2QueryConfigQueryArrayOutput values.
+// You can construct a concrete instance of `AlertRuleV2QueryConfigQueryArrayInput` via:
+//
+//	AlertRuleV2QueryConfigQueryArray{ AlertRuleV2QueryConfigQueryArgs{...} }
+type AlertRuleV2QueryConfigQueryArrayInput interface {
+	pulumi.Input
+
+	ToAlertRuleV2QueryConfigQueryArrayOutput() AlertRuleV2QueryConfigQueryArrayOutput
+	ToAlertRuleV2QueryConfigQueryArrayOutputWithContext(context.Context) AlertRuleV2QueryConfigQueryArrayOutput
+}
+
+type AlertRuleV2QueryConfigQueryArray []AlertRuleV2QueryConfigQueryInput
+
+func (AlertRuleV2QueryConfigQueryArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AlertRuleV2QueryConfigQuery)(nil)).Elem()
+}
+
+func (i AlertRuleV2QueryConfigQueryArray) ToAlertRuleV2QueryConfigQueryArrayOutput() AlertRuleV2QueryConfigQueryArrayOutput {
+	return i.ToAlertRuleV2QueryConfigQueryArrayOutputWithContext(context.Background())
+}
+
+func (i AlertRuleV2QueryConfigQueryArray) ToAlertRuleV2QueryConfigQueryArrayOutputWithContext(ctx context.Context) AlertRuleV2QueryConfigQueryArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertRuleV2QueryConfigQueryArrayOutput)
+}
+
+type AlertRuleV2QueryConfigQueryOutput struct{ *pulumi.OutputState }
+
+func (AlertRuleV2QueryConfigQueryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertRuleV2QueryConfigQuery)(nil)).Elem()
+}
+
+func (o AlertRuleV2QueryConfigQueryOutput) ToAlertRuleV2QueryConfigQueryOutput() AlertRuleV2QueryConfigQueryOutput {
+	return o
+}
+
+func (o AlertRuleV2QueryConfigQueryOutput) ToAlertRuleV2QueryConfigQueryOutputWithContext(ctx context.Context) AlertRuleV2QueryConfigQueryOutput {
+	return o
+}
+
+// Exclusive SLS end offset in the selected time unit. Configure at least one of `start` or `end`, or configure `window` instead. It is mutually exclusive with `window`.
+func (o AlertRuleV2QueryConfigQueryOutput) End() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AlertRuleV2QueryConfigQuery) *int { return v.End }).(pulumi.IntPtrOutput)
+}
+
+// SLS SPL or Prometheus PromQL expression. Required for SLS and Prometheus multi queries. Not valid for UModel metric-set multi queries.
+func (o AlertRuleV2QueryConfigQueryOutput) Expr() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AlertRuleV2QueryConfigQuery) *string { return v.Expr }).(pulumi.StringPtrOutput)
+}
+
+// Label filters for a UModel metric-set multi query. See `labelFilters` below.
+func (o AlertRuleV2QueryConfigQueryOutput) LabelFilters() AlertRuleV2QueryConfigQueryLabelFilterArrayOutput {
+	return o.ApplyT(func(v AlertRuleV2QueryConfigQuery) []AlertRuleV2QueryConfigQueryLabelFilter { return v.LabelFilters }).(AlertRuleV2QueryConfigQueryLabelFilterArrayOutput)
+}
+
+// UModel metric name. Required for `UMODEL_METRICSET_MULTI_QUERY` and not valid for SLS or Prometheus multi queries.
+func (o AlertRuleV2QueryConfigQueryOutput) Metric() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AlertRuleV2QueryConfigQuery) *string { return v.Metric }).(pulumi.StringPtrOutput)
+}
+
+// UModel metric-set name. Required for `UMODEL_METRICSET_MULTI_QUERY` and not valid for SLS or Prometheus multi queries.
+func (o AlertRuleV2QueryConfigQueryOutput) MetricSet() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AlertRuleV2QueryConfigQuery) *string { return v.MetricSet }).(pulumi.StringPtrOutput)
+}
+
+// Label name
+func (o AlertRuleV2QueryConfigQueryOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AlertRuleV2QueryConfigQuery) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// Inclusive SLS start offset in the selected time unit. Configure at least one of `start` or `end`, or configure `window` instead. `start` and `end` may be configured independently or together. Explicit zero is supported.
+func (o AlertRuleV2QueryConfigQueryOutput) Start() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AlertRuleV2QueryConfigQuery) *int { return v.Start }).(pulumi.IntPtrOutput)
+}
+
+// SLS subquery time unit. Valid values: `day`, `hour`, `minute`, and `second`.
+func (o AlertRuleV2QueryConfigQueryOutput) TimeUnit() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AlertRuleV2QueryConfigQuery) *string { return v.TimeUnit }).(pulumi.StringPtrOutput)
+}
+
+// Relative SLS query window in the selected time unit. It is mutually exclusive with `start` and `end`. At least one of `window`, `start`, or `end` is required.
+func (o AlertRuleV2QueryConfigQueryOutput) Window() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AlertRuleV2QueryConfigQuery) *int { return v.Window }).(pulumi.IntPtrOutput)
+}
+
+type AlertRuleV2QueryConfigQueryArrayOutput struct{ *pulumi.OutputState }
+
+func (AlertRuleV2QueryConfigQueryArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AlertRuleV2QueryConfigQuery)(nil)).Elem()
+}
+
+func (o AlertRuleV2QueryConfigQueryArrayOutput) ToAlertRuleV2QueryConfigQueryArrayOutput() AlertRuleV2QueryConfigQueryArrayOutput {
+	return o
+}
+
+func (o AlertRuleV2QueryConfigQueryArrayOutput) ToAlertRuleV2QueryConfigQueryArrayOutputWithContext(ctx context.Context) AlertRuleV2QueryConfigQueryArrayOutput {
+	return o
+}
+
+func (o AlertRuleV2QueryConfigQueryArrayOutput) Index(i pulumi.IntInput) AlertRuleV2QueryConfigQueryOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AlertRuleV2QueryConfigQuery {
+		return vs[0].([]AlertRuleV2QueryConfigQuery)[vs[1].(int)]
+	}).(AlertRuleV2QueryConfigQueryOutput)
+}
+
+type AlertRuleV2QueryConfigQueryLabelFilter struct {
+	// Label name
+	Name     *string `pulumi:"name"`
+	Operator *string `pulumi:"operator"`
+	// Label value
+	Value *string `pulumi:"value"`
+}
+
+// AlertRuleV2QueryConfigQueryLabelFilterInput is an input type that accepts AlertRuleV2QueryConfigQueryLabelFilterArgs and AlertRuleV2QueryConfigQueryLabelFilterOutput values.
+// You can construct a concrete instance of `AlertRuleV2QueryConfigQueryLabelFilterInput` via:
+//
+//	AlertRuleV2QueryConfigQueryLabelFilterArgs{...}
+type AlertRuleV2QueryConfigQueryLabelFilterInput interface {
+	pulumi.Input
+
+	ToAlertRuleV2QueryConfigQueryLabelFilterOutput() AlertRuleV2QueryConfigQueryLabelFilterOutput
+	ToAlertRuleV2QueryConfigQueryLabelFilterOutputWithContext(context.Context) AlertRuleV2QueryConfigQueryLabelFilterOutput
+}
+
+type AlertRuleV2QueryConfigQueryLabelFilterArgs struct {
+	// Label name
+	Name     pulumi.StringPtrInput `pulumi:"name"`
+	Operator pulumi.StringPtrInput `pulumi:"operator"`
+	// Label value
+	Value pulumi.StringPtrInput `pulumi:"value"`
+}
+
+func (AlertRuleV2QueryConfigQueryLabelFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertRuleV2QueryConfigQueryLabelFilter)(nil)).Elem()
+}
+
+func (i AlertRuleV2QueryConfigQueryLabelFilterArgs) ToAlertRuleV2QueryConfigQueryLabelFilterOutput() AlertRuleV2QueryConfigQueryLabelFilterOutput {
+	return i.ToAlertRuleV2QueryConfigQueryLabelFilterOutputWithContext(context.Background())
+}
+
+func (i AlertRuleV2QueryConfigQueryLabelFilterArgs) ToAlertRuleV2QueryConfigQueryLabelFilterOutputWithContext(ctx context.Context) AlertRuleV2QueryConfigQueryLabelFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertRuleV2QueryConfigQueryLabelFilterOutput)
+}
+
+// AlertRuleV2QueryConfigQueryLabelFilterArrayInput is an input type that accepts AlertRuleV2QueryConfigQueryLabelFilterArray and AlertRuleV2QueryConfigQueryLabelFilterArrayOutput values.
+// You can construct a concrete instance of `AlertRuleV2QueryConfigQueryLabelFilterArrayInput` via:
+//
+//	AlertRuleV2QueryConfigQueryLabelFilterArray{ AlertRuleV2QueryConfigQueryLabelFilterArgs{...} }
+type AlertRuleV2QueryConfigQueryLabelFilterArrayInput interface {
+	pulumi.Input
+
+	ToAlertRuleV2QueryConfigQueryLabelFilterArrayOutput() AlertRuleV2QueryConfigQueryLabelFilterArrayOutput
+	ToAlertRuleV2QueryConfigQueryLabelFilterArrayOutputWithContext(context.Context) AlertRuleV2QueryConfigQueryLabelFilterArrayOutput
+}
+
+type AlertRuleV2QueryConfigQueryLabelFilterArray []AlertRuleV2QueryConfigQueryLabelFilterInput
+
+func (AlertRuleV2QueryConfigQueryLabelFilterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AlertRuleV2QueryConfigQueryLabelFilter)(nil)).Elem()
+}
+
+func (i AlertRuleV2QueryConfigQueryLabelFilterArray) ToAlertRuleV2QueryConfigQueryLabelFilterArrayOutput() AlertRuleV2QueryConfigQueryLabelFilterArrayOutput {
+	return i.ToAlertRuleV2QueryConfigQueryLabelFilterArrayOutputWithContext(context.Background())
+}
+
+func (i AlertRuleV2QueryConfigQueryLabelFilterArray) ToAlertRuleV2QueryConfigQueryLabelFilterArrayOutputWithContext(ctx context.Context) AlertRuleV2QueryConfigQueryLabelFilterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertRuleV2QueryConfigQueryLabelFilterArrayOutput)
+}
+
+type AlertRuleV2QueryConfigQueryLabelFilterOutput struct{ *pulumi.OutputState }
+
+func (AlertRuleV2QueryConfigQueryLabelFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertRuleV2QueryConfigQueryLabelFilter)(nil)).Elem()
+}
+
+func (o AlertRuleV2QueryConfigQueryLabelFilterOutput) ToAlertRuleV2QueryConfigQueryLabelFilterOutput() AlertRuleV2QueryConfigQueryLabelFilterOutput {
+	return o
+}
+
+func (o AlertRuleV2QueryConfigQueryLabelFilterOutput) ToAlertRuleV2QueryConfigQueryLabelFilterOutputWithContext(ctx context.Context) AlertRuleV2QueryConfigQueryLabelFilterOutput {
+	return o
+}
+
+// Label name
+func (o AlertRuleV2QueryConfigQueryLabelFilterOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AlertRuleV2QueryConfigQueryLabelFilter) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+func (o AlertRuleV2QueryConfigQueryLabelFilterOutput) Operator() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AlertRuleV2QueryConfigQueryLabelFilter) *string { return v.Operator }).(pulumi.StringPtrOutput)
+}
+
+// Label value
+func (o AlertRuleV2QueryConfigQueryLabelFilterOutput) Value() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AlertRuleV2QueryConfigQueryLabelFilter) *string { return v.Value }).(pulumi.StringPtrOutput)
+}
+
+type AlertRuleV2QueryConfigQueryLabelFilterArrayOutput struct{ *pulumi.OutputState }
+
+func (AlertRuleV2QueryConfigQueryLabelFilterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AlertRuleV2QueryConfigQueryLabelFilter)(nil)).Elem()
+}
+
+func (o AlertRuleV2QueryConfigQueryLabelFilterArrayOutput) ToAlertRuleV2QueryConfigQueryLabelFilterArrayOutput() AlertRuleV2QueryConfigQueryLabelFilterArrayOutput {
+	return o
+}
+
+func (o AlertRuleV2QueryConfigQueryLabelFilterArrayOutput) ToAlertRuleV2QueryConfigQueryLabelFilterArrayOutputWithContext(ctx context.Context) AlertRuleV2QueryConfigQueryLabelFilterArrayOutput {
+	return o
+}
+
+func (o AlertRuleV2QueryConfigQueryLabelFilterArrayOutput) Index(i pulumi.IntInput) AlertRuleV2QueryConfigQueryLabelFilterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AlertRuleV2QueryConfigQueryLabelFilter {
+		return vs[0].([]AlertRuleV2QueryConfigQueryLabelFilter)[vs[1].(int)]
+	}).(AlertRuleV2QueryConfigQueryLabelFilterOutput)
+}
+
+type AlertRuleV2RcaConfig struct {
+	// Digital employee name. This field can be updated and must be non-empty when `enableRca = true`. When `enableRca = false`, set it to an empty string to clear the current name. If omitted, the current or API-provided value is retained.
+	DigitalEmployeeName *string `pulumi:"digitalEmployeeName"`
+	// Whether root-cause analysis is enabled. Changing this field recreates the alert rule.
+	EnableRca *bool `pulumi:"enableRca"`
+}
+
+// AlertRuleV2RcaConfigInput is an input type that accepts AlertRuleV2RcaConfigArgs and AlertRuleV2RcaConfigOutput values.
+// You can construct a concrete instance of `AlertRuleV2RcaConfigInput` via:
+//
+//	AlertRuleV2RcaConfigArgs{...}
+type AlertRuleV2RcaConfigInput interface {
+	pulumi.Input
+
+	ToAlertRuleV2RcaConfigOutput() AlertRuleV2RcaConfigOutput
+	ToAlertRuleV2RcaConfigOutputWithContext(context.Context) AlertRuleV2RcaConfigOutput
+}
+
+type AlertRuleV2RcaConfigArgs struct {
+	// Digital employee name. This field can be updated and must be non-empty when `enableRca = true`. When `enableRca = false`, set it to an empty string to clear the current name. If omitted, the current or API-provided value is retained.
+	DigitalEmployeeName pulumi.StringPtrInput `pulumi:"digitalEmployeeName"`
+	// Whether root-cause analysis is enabled. Changing this field recreates the alert rule.
+	EnableRca pulumi.BoolPtrInput `pulumi:"enableRca"`
+}
+
+func (AlertRuleV2RcaConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertRuleV2RcaConfig)(nil)).Elem()
+}
+
+func (i AlertRuleV2RcaConfigArgs) ToAlertRuleV2RcaConfigOutput() AlertRuleV2RcaConfigOutput {
+	return i.ToAlertRuleV2RcaConfigOutputWithContext(context.Background())
+}
+
+func (i AlertRuleV2RcaConfigArgs) ToAlertRuleV2RcaConfigOutputWithContext(ctx context.Context) AlertRuleV2RcaConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertRuleV2RcaConfigOutput)
+}
+
+func (i AlertRuleV2RcaConfigArgs) ToAlertRuleV2RcaConfigPtrOutput() AlertRuleV2RcaConfigPtrOutput {
+	return i.ToAlertRuleV2RcaConfigPtrOutputWithContext(context.Background())
+}
+
+func (i AlertRuleV2RcaConfigArgs) ToAlertRuleV2RcaConfigPtrOutputWithContext(ctx context.Context) AlertRuleV2RcaConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertRuleV2RcaConfigOutput).ToAlertRuleV2RcaConfigPtrOutputWithContext(ctx)
+}
+
+// AlertRuleV2RcaConfigPtrInput is an input type that accepts AlertRuleV2RcaConfigArgs, AlertRuleV2RcaConfigPtr and AlertRuleV2RcaConfigPtrOutput values.
+// You can construct a concrete instance of `AlertRuleV2RcaConfigPtrInput` via:
+//
+//	        AlertRuleV2RcaConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type AlertRuleV2RcaConfigPtrInput interface {
+	pulumi.Input
+
+	ToAlertRuleV2RcaConfigPtrOutput() AlertRuleV2RcaConfigPtrOutput
+	ToAlertRuleV2RcaConfigPtrOutputWithContext(context.Context) AlertRuleV2RcaConfigPtrOutput
+}
+
+type alertRuleV2RcaConfigPtrType AlertRuleV2RcaConfigArgs
+
+func AlertRuleV2RcaConfigPtr(v *AlertRuleV2RcaConfigArgs) AlertRuleV2RcaConfigPtrInput {
+	return (*alertRuleV2RcaConfigPtrType)(v)
+}
+
+func (*alertRuleV2RcaConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AlertRuleV2RcaConfig)(nil)).Elem()
+}
+
+func (i *alertRuleV2RcaConfigPtrType) ToAlertRuleV2RcaConfigPtrOutput() AlertRuleV2RcaConfigPtrOutput {
+	return i.ToAlertRuleV2RcaConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *alertRuleV2RcaConfigPtrType) ToAlertRuleV2RcaConfigPtrOutputWithContext(ctx context.Context) AlertRuleV2RcaConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertRuleV2RcaConfigPtrOutput)
+}
+
+type AlertRuleV2RcaConfigOutput struct{ *pulumi.OutputState }
+
+func (AlertRuleV2RcaConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertRuleV2RcaConfig)(nil)).Elem()
+}
+
+func (o AlertRuleV2RcaConfigOutput) ToAlertRuleV2RcaConfigOutput() AlertRuleV2RcaConfigOutput {
+	return o
+}
+
+func (o AlertRuleV2RcaConfigOutput) ToAlertRuleV2RcaConfigOutputWithContext(ctx context.Context) AlertRuleV2RcaConfigOutput {
+	return o
+}
+
+func (o AlertRuleV2RcaConfigOutput) ToAlertRuleV2RcaConfigPtrOutput() AlertRuleV2RcaConfigPtrOutput {
+	return o.ToAlertRuleV2RcaConfigPtrOutputWithContext(context.Background())
+}
+
+func (o AlertRuleV2RcaConfigOutput) ToAlertRuleV2RcaConfigPtrOutputWithContext(ctx context.Context) AlertRuleV2RcaConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AlertRuleV2RcaConfig) *AlertRuleV2RcaConfig {
+		return &v
+	}).(AlertRuleV2RcaConfigPtrOutput)
+}
+
+// Digital employee name. This field can be updated and must be non-empty when `enableRca = true`. When `enableRca = false`, set it to an empty string to clear the current name. If omitted, the current or API-provided value is retained.
+func (o AlertRuleV2RcaConfigOutput) DigitalEmployeeName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AlertRuleV2RcaConfig) *string { return v.DigitalEmployeeName }).(pulumi.StringPtrOutput)
+}
+
+// Whether root-cause analysis is enabled. Changing this field recreates the alert rule.
+func (o AlertRuleV2RcaConfigOutput) EnableRca() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AlertRuleV2RcaConfig) *bool { return v.EnableRca }).(pulumi.BoolPtrOutput)
+}
+
+type AlertRuleV2RcaConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (AlertRuleV2RcaConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AlertRuleV2RcaConfig)(nil)).Elem()
+}
+
+func (o AlertRuleV2RcaConfigPtrOutput) ToAlertRuleV2RcaConfigPtrOutput() AlertRuleV2RcaConfigPtrOutput {
+	return o
+}
+
+func (o AlertRuleV2RcaConfigPtrOutput) ToAlertRuleV2RcaConfigPtrOutputWithContext(ctx context.Context) AlertRuleV2RcaConfigPtrOutput {
+	return o
+}
+
+func (o AlertRuleV2RcaConfigPtrOutput) Elem() AlertRuleV2RcaConfigOutput {
+	return o.ApplyT(func(v *AlertRuleV2RcaConfig) AlertRuleV2RcaConfig {
+		if v != nil {
+			return *v
+		}
+		var ret AlertRuleV2RcaConfig
+		return ret
+	}).(AlertRuleV2RcaConfigOutput)
+}
+
+// Digital employee name. This field can be updated and must be non-empty when `enableRca = true`. When `enableRca = false`, set it to an empty string to clear the current name. If omitted, the current or API-provided value is retained.
+func (o AlertRuleV2RcaConfigPtrOutput) DigitalEmployeeName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AlertRuleV2RcaConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.DigitalEmployeeName
+	}).(pulumi.StringPtrOutput)
+}
+
+// Whether root-cause analysis is enabled. Changing this field recreates the alert rule.
+func (o AlertRuleV2RcaConfigPtrOutput) EnableRca() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *AlertRuleV2RcaConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.EnableRca
+	}).(pulumi.BoolPtrOutput)
+}
+
 type AlertRuleV2ScheduleConfig struct {
 	// The scheduling interval in seconds. This parameter is used when the type is set to FIXED.
 	IntervalSecs *int `pulumi:"intervalSecs"`
-	// The scheduling type. Valid values: FIXED and CRON.
+	// The scheduling type. Valid values: `FIXED`.
 	Type string `pulumi:"type"`
 }
 
@@ -4641,7 +7208,7 @@ type AlertRuleV2ScheduleConfigInput interface {
 type AlertRuleV2ScheduleConfigArgs struct {
 	// The scheduling interval in seconds. This parameter is used when the type is set to FIXED.
 	IntervalSecs pulumi.IntPtrInput `pulumi:"intervalSecs"`
-	// The scheduling type. Valid values: FIXED and CRON.
+	// The scheduling type. Valid values: `FIXED`.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -4727,7 +7294,7 @@ func (o AlertRuleV2ScheduleConfigOutput) IntervalSecs() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v AlertRuleV2ScheduleConfig) *int { return v.IntervalSecs }).(pulumi.IntPtrOutput)
 }
 
-// The scheduling type. Valid values: FIXED and CRON.
+// The scheduling type. Valid values: `FIXED`.
 func (o AlertRuleV2ScheduleConfigOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v AlertRuleV2ScheduleConfig) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -4766,13 +7333,363 @@ func (o AlertRuleV2ScheduleConfigPtrOutput) IntervalSecs() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// The scheduling type. Valid values: FIXED and CRON.
+// The scheduling type. Valid values: `FIXED`.
 func (o AlertRuleV2ScheduleConfigPtrOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AlertRuleV2ScheduleConfig) *string {
 		if v == nil {
 			return nil
 		}
 		return &v.Type
+	}).(pulumi.StringPtrOutput)
+}
+
+type AlertWebhookTimeouts struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create *string `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete *string `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+	Read *string `pulumi:"read"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update *string `pulumi:"update"`
+}
+
+// AlertWebhookTimeoutsInput is an input type that accepts AlertWebhookTimeoutsArgs and AlertWebhookTimeoutsOutput values.
+// You can construct a concrete instance of `AlertWebhookTimeoutsInput` via:
+//
+//	AlertWebhookTimeoutsArgs{...}
+type AlertWebhookTimeoutsInput interface {
+	pulumi.Input
+
+	ToAlertWebhookTimeoutsOutput() AlertWebhookTimeoutsOutput
+	ToAlertWebhookTimeoutsOutputWithContext(context.Context) AlertWebhookTimeoutsOutput
+}
+
+type AlertWebhookTimeoutsArgs struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete pulumi.StringPtrInput `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+	Read pulumi.StringPtrInput `pulumi:"read"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update pulumi.StringPtrInput `pulumi:"update"`
+}
+
+func (AlertWebhookTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertWebhookTimeouts)(nil)).Elem()
+}
+
+func (i AlertWebhookTimeoutsArgs) ToAlertWebhookTimeoutsOutput() AlertWebhookTimeoutsOutput {
+	return i.ToAlertWebhookTimeoutsOutputWithContext(context.Background())
+}
+
+func (i AlertWebhookTimeoutsArgs) ToAlertWebhookTimeoutsOutputWithContext(ctx context.Context) AlertWebhookTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertWebhookTimeoutsOutput)
+}
+
+func (i AlertWebhookTimeoutsArgs) ToAlertWebhookTimeoutsPtrOutput() AlertWebhookTimeoutsPtrOutput {
+	return i.ToAlertWebhookTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i AlertWebhookTimeoutsArgs) ToAlertWebhookTimeoutsPtrOutputWithContext(ctx context.Context) AlertWebhookTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertWebhookTimeoutsOutput).ToAlertWebhookTimeoutsPtrOutputWithContext(ctx)
+}
+
+// AlertWebhookTimeoutsPtrInput is an input type that accepts AlertWebhookTimeoutsArgs, AlertWebhookTimeoutsPtr and AlertWebhookTimeoutsPtrOutput values.
+// You can construct a concrete instance of `AlertWebhookTimeoutsPtrInput` via:
+//
+//	        AlertWebhookTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type AlertWebhookTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToAlertWebhookTimeoutsPtrOutput() AlertWebhookTimeoutsPtrOutput
+	ToAlertWebhookTimeoutsPtrOutputWithContext(context.Context) AlertWebhookTimeoutsPtrOutput
+}
+
+type alertWebhookTimeoutsPtrType AlertWebhookTimeoutsArgs
+
+func AlertWebhookTimeoutsPtr(v *AlertWebhookTimeoutsArgs) AlertWebhookTimeoutsPtrInput {
+	return (*alertWebhookTimeoutsPtrType)(v)
+}
+
+func (*alertWebhookTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AlertWebhookTimeouts)(nil)).Elem()
+}
+
+func (i *alertWebhookTimeoutsPtrType) ToAlertWebhookTimeoutsPtrOutput() AlertWebhookTimeoutsPtrOutput {
+	return i.ToAlertWebhookTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *alertWebhookTimeoutsPtrType) ToAlertWebhookTimeoutsPtrOutputWithContext(ctx context.Context) AlertWebhookTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertWebhookTimeoutsPtrOutput)
+}
+
+type AlertWebhookTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (AlertWebhookTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertWebhookTimeouts)(nil)).Elem()
+}
+
+func (o AlertWebhookTimeoutsOutput) ToAlertWebhookTimeoutsOutput() AlertWebhookTimeoutsOutput {
+	return o
+}
+
+func (o AlertWebhookTimeoutsOutput) ToAlertWebhookTimeoutsOutputWithContext(ctx context.Context) AlertWebhookTimeoutsOutput {
+	return o
+}
+
+func (o AlertWebhookTimeoutsOutput) ToAlertWebhookTimeoutsPtrOutput() AlertWebhookTimeoutsPtrOutput {
+	return o.ToAlertWebhookTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o AlertWebhookTimeoutsOutput) ToAlertWebhookTimeoutsPtrOutputWithContext(ctx context.Context) AlertWebhookTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AlertWebhookTimeouts) *AlertWebhookTimeouts {
+		return &v
+	}).(AlertWebhookTimeoutsPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o AlertWebhookTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AlertWebhookTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o AlertWebhookTimeoutsOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AlertWebhookTimeouts) *string { return v.Delete }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+func (o AlertWebhookTimeoutsOutput) Read() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AlertWebhookTimeouts) *string { return v.Read }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o AlertWebhookTimeoutsOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AlertWebhookTimeouts) *string { return v.Update }).(pulumi.StringPtrOutput)
+}
+
+type AlertWebhookTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (AlertWebhookTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AlertWebhookTimeouts)(nil)).Elem()
+}
+
+func (o AlertWebhookTimeoutsPtrOutput) ToAlertWebhookTimeoutsPtrOutput() AlertWebhookTimeoutsPtrOutput {
+	return o
+}
+
+func (o AlertWebhookTimeoutsPtrOutput) ToAlertWebhookTimeoutsPtrOutputWithContext(ctx context.Context) AlertWebhookTimeoutsPtrOutput {
+	return o
+}
+
+func (o AlertWebhookTimeoutsPtrOutput) Elem() AlertWebhookTimeoutsOutput {
+	return o.ApplyT(func(v *AlertWebhookTimeouts) AlertWebhookTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret AlertWebhookTimeouts
+		return ret
+	}).(AlertWebhookTimeoutsOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o AlertWebhookTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AlertWebhookTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o AlertWebhookTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AlertWebhookTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+func (o AlertWebhookTimeoutsPtrOutput) Read() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AlertWebhookTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Read
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o AlertWebhookTimeoutsPtrOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AlertWebhookTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Update
+	}).(pulumi.StringPtrOutput)
+}
+
+type CloudResourceTimeouts struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create *string `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete *string `pulumi:"delete"`
+}
+
+// CloudResourceTimeoutsInput is an input type that accepts CloudResourceTimeoutsArgs and CloudResourceTimeoutsOutput values.
+// You can construct a concrete instance of `CloudResourceTimeoutsInput` via:
+//
+//	CloudResourceTimeoutsArgs{...}
+type CloudResourceTimeoutsInput interface {
+	pulumi.Input
+
+	ToCloudResourceTimeoutsOutput() CloudResourceTimeoutsOutput
+	ToCloudResourceTimeoutsOutputWithContext(context.Context) CloudResourceTimeoutsOutput
+}
+
+type CloudResourceTimeoutsArgs struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete pulumi.StringPtrInput `pulumi:"delete"`
+}
+
+func (CloudResourceTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*CloudResourceTimeouts)(nil)).Elem()
+}
+
+func (i CloudResourceTimeoutsArgs) ToCloudResourceTimeoutsOutput() CloudResourceTimeoutsOutput {
+	return i.ToCloudResourceTimeoutsOutputWithContext(context.Background())
+}
+
+func (i CloudResourceTimeoutsArgs) ToCloudResourceTimeoutsOutputWithContext(ctx context.Context) CloudResourceTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CloudResourceTimeoutsOutput)
+}
+
+func (i CloudResourceTimeoutsArgs) ToCloudResourceTimeoutsPtrOutput() CloudResourceTimeoutsPtrOutput {
+	return i.ToCloudResourceTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i CloudResourceTimeoutsArgs) ToCloudResourceTimeoutsPtrOutputWithContext(ctx context.Context) CloudResourceTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CloudResourceTimeoutsOutput).ToCloudResourceTimeoutsPtrOutputWithContext(ctx)
+}
+
+// CloudResourceTimeoutsPtrInput is an input type that accepts CloudResourceTimeoutsArgs, CloudResourceTimeoutsPtr and CloudResourceTimeoutsPtrOutput values.
+// You can construct a concrete instance of `CloudResourceTimeoutsPtrInput` via:
+//
+//	        CloudResourceTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type CloudResourceTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToCloudResourceTimeoutsPtrOutput() CloudResourceTimeoutsPtrOutput
+	ToCloudResourceTimeoutsPtrOutputWithContext(context.Context) CloudResourceTimeoutsPtrOutput
+}
+
+type cloudResourceTimeoutsPtrType CloudResourceTimeoutsArgs
+
+func CloudResourceTimeoutsPtr(v *CloudResourceTimeoutsArgs) CloudResourceTimeoutsPtrInput {
+	return (*cloudResourceTimeoutsPtrType)(v)
+}
+
+func (*cloudResourceTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**CloudResourceTimeouts)(nil)).Elem()
+}
+
+func (i *cloudResourceTimeoutsPtrType) ToCloudResourceTimeoutsPtrOutput() CloudResourceTimeoutsPtrOutput {
+	return i.ToCloudResourceTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *cloudResourceTimeoutsPtrType) ToCloudResourceTimeoutsPtrOutputWithContext(ctx context.Context) CloudResourceTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CloudResourceTimeoutsPtrOutput)
+}
+
+type CloudResourceTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (CloudResourceTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*CloudResourceTimeouts)(nil)).Elem()
+}
+
+func (o CloudResourceTimeoutsOutput) ToCloudResourceTimeoutsOutput() CloudResourceTimeoutsOutput {
+	return o
+}
+
+func (o CloudResourceTimeoutsOutput) ToCloudResourceTimeoutsOutputWithContext(ctx context.Context) CloudResourceTimeoutsOutput {
+	return o
+}
+
+func (o CloudResourceTimeoutsOutput) ToCloudResourceTimeoutsPtrOutput() CloudResourceTimeoutsPtrOutput {
+	return o.ToCloudResourceTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o CloudResourceTimeoutsOutput) ToCloudResourceTimeoutsPtrOutputWithContext(ctx context.Context) CloudResourceTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v CloudResourceTimeouts) *CloudResourceTimeouts {
+		return &v
+	}).(CloudResourceTimeoutsPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o CloudResourceTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CloudResourceTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o CloudResourceTimeoutsOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CloudResourceTimeouts) *string { return v.Delete }).(pulumi.StringPtrOutput)
+}
+
+type CloudResourceTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (CloudResourceTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**CloudResourceTimeouts)(nil)).Elem()
+}
+
+func (o CloudResourceTimeoutsPtrOutput) ToCloudResourceTimeoutsPtrOutput() CloudResourceTimeoutsPtrOutput {
+	return o
+}
+
+func (o CloudResourceTimeoutsPtrOutput) ToCloudResourceTimeoutsPtrOutputWithContext(ctx context.Context) CloudResourceTimeoutsPtrOutput {
+	return o
+}
+
+func (o CloudResourceTimeoutsPtrOutput) Elem() CloudResourceTimeoutsOutput {
+	return o.ApplyT(func(v *CloudResourceTimeouts) CloudResourceTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret CloudResourceTimeouts
+		return ret
+	}).(CloudResourceTimeoutsOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o CloudResourceTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CloudResourceTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o CloudResourceTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CloudResourceTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
 	}).(pulumi.StringPtrOutput)
 }
 
@@ -4880,6 +7797,162 @@ func (o DynamicTagGroupMatchExpressArrayOutput) Index(i pulumi.IntInput) Dynamic
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) DynamicTagGroupMatchExpress {
 		return vs[0].([]DynamicTagGroupMatchExpress)[vs[1].(int)]
 	}).(DynamicTagGroupMatchExpressOutput)
+}
+
+type EntityStoreTimeouts struct {
+	// The timeout for creating the entity store, including the post-create read-back. Defaults to `5m`.
+	Create *string `pulumi:"create"`
+	// The timeout for deleting the entity store. Defaults to `5m`.
+	Delete *string `pulumi:"delete"`
+}
+
+// EntityStoreTimeoutsInput is an input type that accepts EntityStoreTimeoutsArgs and EntityStoreTimeoutsOutput values.
+// You can construct a concrete instance of `EntityStoreTimeoutsInput` via:
+//
+//	EntityStoreTimeoutsArgs{...}
+type EntityStoreTimeoutsInput interface {
+	pulumi.Input
+
+	ToEntityStoreTimeoutsOutput() EntityStoreTimeoutsOutput
+	ToEntityStoreTimeoutsOutputWithContext(context.Context) EntityStoreTimeoutsOutput
+}
+
+type EntityStoreTimeoutsArgs struct {
+	// The timeout for creating the entity store, including the post-create read-back. Defaults to `5m`.
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// The timeout for deleting the entity store. Defaults to `5m`.
+	Delete pulumi.StringPtrInput `pulumi:"delete"`
+}
+
+func (EntityStoreTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*EntityStoreTimeouts)(nil)).Elem()
+}
+
+func (i EntityStoreTimeoutsArgs) ToEntityStoreTimeoutsOutput() EntityStoreTimeoutsOutput {
+	return i.ToEntityStoreTimeoutsOutputWithContext(context.Background())
+}
+
+func (i EntityStoreTimeoutsArgs) ToEntityStoreTimeoutsOutputWithContext(ctx context.Context) EntityStoreTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EntityStoreTimeoutsOutput)
+}
+
+func (i EntityStoreTimeoutsArgs) ToEntityStoreTimeoutsPtrOutput() EntityStoreTimeoutsPtrOutput {
+	return i.ToEntityStoreTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i EntityStoreTimeoutsArgs) ToEntityStoreTimeoutsPtrOutputWithContext(ctx context.Context) EntityStoreTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EntityStoreTimeoutsOutput).ToEntityStoreTimeoutsPtrOutputWithContext(ctx)
+}
+
+// EntityStoreTimeoutsPtrInput is an input type that accepts EntityStoreTimeoutsArgs, EntityStoreTimeoutsPtr and EntityStoreTimeoutsPtrOutput values.
+// You can construct a concrete instance of `EntityStoreTimeoutsPtrInput` via:
+//
+//	        EntityStoreTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type EntityStoreTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToEntityStoreTimeoutsPtrOutput() EntityStoreTimeoutsPtrOutput
+	ToEntityStoreTimeoutsPtrOutputWithContext(context.Context) EntityStoreTimeoutsPtrOutput
+}
+
+type entityStoreTimeoutsPtrType EntityStoreTimeoutsArgs
+
+func EntityStoreTimeoutsPtr(v *EntityStoreTimeoutsArgs) EntityStoreTimeoutsPtrInput {
+	return (*entityStoreTimeoutsPtrType)(v)
+}
+
+func (*entityStoreTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**EntityStoreTimeouts)(nil)).Elem()
+}
+
+func (i *entityStoreTimeoutsPtrType) ToEntityStoreTimeoutsPtrOutput() EntityStoreTimeoutsPtrOutput {
+	return i.ToEntityStoreTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *entityStoreTimeoutsPtrType) ToEntityStoreTimeoutsPtrOutputWithContext(ctx context.Context) EntityStoreTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EntityStoreTimeoutsPtrOutput)
+}
+
+type EntityStoreTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (EntityStoreTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*EntityStoreTimeouts)(nil)).Elem()
+}
+
+func (o EntityStoreTimeoutsOutput) ToEntityStoreTimeoutsOutput() EntityStoreTimeoutsOutput {
+	return o
+}
+
+func (o EntityStoreTimeoutsOutput) ToEntityStoreTimeoutsOutputWithContext(ctx context.Context) EntityStoreTimeoutsOutput {
+	return o
+}
+
+func (o EntityStoreTimeoutsOutput) ToEntityStoreTimeoutsPtrOutput() EntityStoreTimeoutsPtrOutput {
+	return o.ToEntityStoreTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o EntityStoreTimeoutsOutput) ToEntityStoreTimeoutsPtrOutputWithContext(ctx context.Context) EntityStoreTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v EntityStoreTimeouts) *EntityStoreTimeouts {
+		return &v
+	}).(EntityStoreTimeoutsPtrOutput)
+}
+
+// The timeout for creating the entity store, including the post-create read-back. Defaults to `5m`.
+func (o EntityStoreTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EntityStoreTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// The timeout for deleting the entity store. Defaults to `5m`.
+func (o EntityStoreTimeoutsOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EntityStoreTimeouts) *string { return v.Delete }).(pulumi.StringPtrOutput)
+}
+
+type EntityStoreTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (EntityStoreTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**EntityStoreTimeouts)(nil)).Elem()
+}
+
+func (o EntityStoreTimeoutsPtrOutput) ToEntityStoreTimeoutsPtrOutput() EntityStoreTimeoutsPtrOutput {
+	return o
+}
+
+func (o EntityStoreTimeoutsPtrOutput) ToEntityStoreTimeoutsPtrOutputWithContext(ctx context.Context) EntityStoreTimeoutsPtrOutput {
+	return o
+}
+
+func (o EntityStoreTimeoutsPtrOutput) Elem() EntityStoreTimeoutsOutput {
+	return o.ApplyT(func(v *EntityStoreTimeouts) EntityStoreTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret EntityStoreTimeouts
+		return ret
+	}).(EntityStoreTimeoutsOutput)
+}
+
+// The timeout for creating the entity store, including the post-create read-back. Defaults to `5m`.
+func (o EntityStoreTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EntityStoreTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// The timeout for deleting the entity store. Defaults to `5m`.
+func (o EntityStoreTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EntityStoreTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(pulumi.StringPtrOutput)
 }
 
 type EventNotifyPolicyNotifyStrategy struct {
@@ -5527,11 +8600,11 @@ func (o EventNotifyPolicyNotifyStrategyRouteArrayOutput) Index(i pulumi.IntInput
 }
 
 type EventNotifyPolicyNotifyStrategyRouteChannel struct {
-	// The channel type. Valid values: `DING`, `WEIXIN`, `FEISHU`, `SLACK`, `TEAMS`, `CONTACT`, `GROUP`, `DUTY`, `DING_COOL_APP`.
+	// The channel type. Valid values: `WEBHOOK`, `DING`, `WEIXIN`, `FEISHU`, `SLACK`, `TEAMS`, `CONTACT`, `GROUP`, `DUTY`, `DING_COOL_APP`.
 	ChannelType *string `pulumi:"channelType"`
 	// The enabled notification methods. It is required only when `channelType` is `CONTACT`, `GROUP` or `DUTY`. Valid values: `EMAIL`, `SMS`, `VOICE`, `DING`, `WEIXIN`, `FEISHU`, `WEBHOOK`.
 	EnabledSubChannels []string `pulumi:"enabledSubChannels"`
-	// The list of recipient identifiers for the channel. At least one item is required. For a webhook channel it is the webhook UUID, for a robot channel it is the robot UUID, and for `CONTACT` it is the contact ID.
+	// The list of recipient identifiers for the channel. At least one item is required. `ListAlertWebhooks` and `ListAlertRobots` accept a `workspace` filter when you need to list receivers visible in a particular workspace. The CMS 1.0 `cms.AlarmContact` and `cms.AlarmContactGroup` resources manage CMS 1.0 contact objects and do not provide the CMS 2.0 identifiers used here. Obtain the value from the Cms 2.0 OpenAPI or console: `WEBHOOK` uses the `id` of an `cms.AlertWebhook` resource, or the `webhookId` of an existing webhook listed by `ListAlertWebhooks`; `DING`, `WEIXIN`, `FEISHU`, `SLACK` and `DING_COOL_APP` use the `robotId` of a robot listed by `ListAlertRobots` (the `types` filter of that action accepts exactly these channel types); `TEAMS` uses the `alertRobotId` returned by `CreateAlertRobot` with `type=TEAMS`; the `types` filter of `ListAlertRobots` does not accept `TEAMS`, so do not use that filter to look up the ID; `CONTACT` uses the contact ID listed by `ListContacts`, `GROUP` uses the contact group ID listed by `ListContactGroups`, and `DUTY` uses the `oncallScheduleId` of an on-call schedule listed by `ListOncallSchedules`, which accepts an optional `workspace` filter.
 	Receivers []string `pulumi:"receivers"`
 }
 
@@ -5547,11 +8620,11 @@ type EventNotifyPolicyNotifyStrategyRouteChannelInput interface {
 }
 
 type EventNotifyPolicyNotifyStrategyRouteChannelArgs struct {
-	// The channel type. Valid values: `DING`, `WEIXIN`, `FEISHU`, `SLACK`, `TEAMS`, `CONTACT`, `GROUP`, `DUTY`, `DING_COOL_APP`.
+	// The channel type. Valid values: `WEBHOOK`, `DING`, `WEIXIN`, `FEISHU`, `SLACK`, `TEAMS`, `CONTACT`, `GROUP`, `DUTY`, `DING_COOL_APP`.
 	ChannelType pulumi.StringPtrInput `pulumi:"channelType"`
 	// The enabled notification methods. It is required only when `channelType` is `CONTACT`, `GROUP` or `DUTY`. Valid values: `EMAIL`, `SMS`, `VOICE`, `DING`, `WEIXIN`, `FEISHU`, `WEBHOOK`.
 	EnabledSubChannels pulumi.StringArrayInput `pulumi:"enabledSubChannels"`
-	// The list of recipient identifiers for the channel. At least one item is required. For a webhook channel it is the webhook UUID, for a robot channel it is the robot UUID, and for `CONTACT` it is the contact ID.
+	// The list of recipient identifiers for the channel. At least one item is required. `ListAlertWebhooks` and `ListAlertRobots` accept a `workspace` filter when you need to list receivers visible in a particular workspace. The CMS 1.0 `cms.AlarmContact` and `cms.AlarmContactGroup` resources manage CMS 1.0 contact objects and do not provide the CMS 2.0 identifiers used here. Obtain the value from the Cms 2.0 OpenAPI or console: `WEBHOOK` uses the `id` of an `cms.AlertWebhook` resource, or the `webhookId` of an existing webhook listed by `ListAlertWebhooks`; `DING`, `WEIXIN`, `FEISHU`, `SLACK` and `DING_COOL_APP` use the `robotId` of a robot listed by `ListAlertRobots` (the `types` filter of that action accepts exactly these channel types); `TEAMS` uses the `alertRobotId` returned by `CreateAlertRobot` with `type=TEAMS`; the `types` filter of `ListAlertRobots` does not accept `TEAMS`, so do not use that filter to look up the ID; `CONTACT` uses the contact ID listed by `ListContacts`, `GROUP` uses the contact group ID listed by `ListContactGroups`, and `DUTY` uses the `oncallScheduleId` of an on-call schedule listed by `ListOncallSchedules`, which accepts an optional `workspace` filter.
 	Receivers pulumi.StringArrayInput `pulumi:"receivers"`
 }
 
@@ -5606,7 +8679,7 @@ func (o EventNotifyPolicyNotifyStrategyRouteChannelOutput) ToEventNotifyPolicyNo
 	return o
 }
 
-// The channel type. Valid values: `DING`, `WEIXIN`, `FEISHU`, `SLACK`, `TEAMS`, `CONTACT`, `GROUP`, `DUTY`, `DING_COOL_APP`.
+// The channel type. Valid values: `WEBHOOK`, `DING`, `WEIXIN`, `FEISHU`, `SLACK`, `TEAMS`, `CONTACT`, `GROUP`, `DUTY`, `DING_COOL_APP`.
 func (o EventNotifyPolicyNotifyStrategyRouteChannelOutput) ChannelType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v EventNotifyPolicyNotifyStrategyRouteChannel) *string { return v.ChannelType }).(pulumi.StringPtrOutput)
 }
@@ -5616,7 +8689,7 @@ func (o EventNotifyPolicyNotifyStrategyRouteChannelOutput) EnabledSubChannels() 
 	return o.ApplyT(func(v EventNotifyPolicyNotifyStrategyRouteChannel) []string { return v.EnabledSubChannels }).(pulumi.StringArrayOutput)
 }
 
-// The list of recipient identifiers for the channel. At least one item is required. For a webhook channel it is the webhook UUID, for a robot channel it is the robot UUID, and for `CONTACT` it is the contact ID.
+// The list of recipient identifiers for the channel. At least one item is required. `ListAlertWebhooks` and `ListAlertRobots` accept a `workspace` filter when you need to list receivers visible in a particular workspace. The CMS 1.0 `cms.AlarmContact` and `cms.AlarmContactGroup` resources manage CMS 1.0 contact objects and do not provide the CMS 2.0 identifiers used here. Obtain the value from the Cms 2.0 OpenAPI or console: `WEBHOOK` uses the `id` of an `cms.AlertWebhook` resource, or the `webhookId` of an existing webhook listed by `ListAlertWebhooks`; `DING`, `WEIXIN`, `FEISHU`, `SLACK` and `DING_COOL_APP` use the `robotId` of a robot listed by `ListAlertRobots` (the `types` filter of that action accepts exactly these channel types); `TEAMS` uses the `alertRobotId` returned by `CreateAlertRobot` with `type=TEAMS`; the `types` filter of `ListAlertRobots` does not accept `TEAMS`, so do not use that filter to look up the ID; `CONTACT` uses the contact ID listed by `ListContacts`, `GROUP` uses the contact group ID listed by `ListContactGroups`, and `DUTY` uses the `oncallScheduleId` of an on-call schedule listed by `ListOncallSchedules`, which accepts an optional `workspace` filter.
 func (o EventNotifyPolicyNotifyStrategyRouteChannelOutput) Receivers() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v EventNotifyPolicyNotifyStrategyRouteChannel) []string { return v.Receivers }).(pulumi.StringArrayOutput)
 }
@@ -5642,11 +8715,11 @@ func (o EventNotifyPolicyNotifyStrategyRouteChannelArrayOutput) Index(i pulumi.I
 }
 
 type EventNotifyPolicyNotifyStrategyRouteEffectTimeRange struct {
-	// The effective days of the week. Valid values: 0 to 6 (0 indicates Sunday and 6 indicates Saturday).
+	// The effective days of the week. Valid values: `0` to `6` (0 indicates Sunday and 6 indicates Saturday).
 	DayInWeeks []int `pulumi:"dayInWeeks"`
-	// The end time in minutes. Valid values: 0 to 1439.
+	// The end time in minutes. Valid values: `0` to `1439`.
 	EndTimeInMinute *int `pulumi:"endTimeInMinute"`
-	// The start time in minutes. Valid values: 0 to 1438.
+	// The start time in minutes. Valid values: `0` to `1438`.
 	StartTimeInMinute *int `pulumi:"startTimeInMinute"`
 	// The time zone, such as Asia/Shanghai.
 	TimeZone *string `pulumi:"timeZone"`
@@ -5664,11 +8737,11 @@ type EventNotifyPolicyNotifyStrategyRouteEffectTimeRangeInput interface {
 }
 
 type EventNotifyPolicyNotifyStrategyRouteEffectTimeRangeArgs struct {
-	// The effective days of the week. Valid values: 0 to 6 (0 indicates Sunday and 6 indicates Saturday).
+	// The effective days of the week. Valid values: `0` to `6` (0 indicates Sunday and 6 indicates Saturday).
 	DayInWeeks pulumi.IntArrayInput `pulumi:"dayInWeeks"`
-	// The end time in minutes. Valid values: 0 to 1439.
+	// The end time in minutes. Valid values: `0` to `1439`.
 	EndTimeInMinute pulumi.IntPtrInput `pulumi:"endTimeInMinute"`
-	// The start time in minutes. Valid values: 0 to 1438.
+	// The start time in minutes. Valid values: `0` to `1438`.
 	StartTimeInMinute pulumi.IntPtrInput `pulumi:"startTimeInMinute"`
 	// The time zone, such as Asia/Shanghai.
 	TimeZone pulumi.StringPtrInput `pulumi:"timeZone"`
@@ -5751,17 +8824,17 @@ func (o EventNotifyPolicyNotifyStrategyRouteEffectTimeRangeOutput) ToEventNotify
 	}).(EventNotifyPolicyNotifyStrategyRouteEffectTimeRangePtrOutput)
 }
 
-// The effective days of the week. Valid values: 0 to 6 (0 indicates Sunday and 6 indicates Saturday).
+// The effective days of the week. Valid values: `0` to `6` (0 indicates Sunday and 6 indicates Saturday).
 func (o EventNotifyPolicyNotifyStrategyRouteEffectTimeRangeOutput) DayInWeeks() pulumi.IntArrayOutput {
 	return o.ApplyT(func(v EventNotifyPolicyNotifyStrategyRouteEffectTimeRange) []int { return v.DayInWeeks }).(pulumi.IntArrayOutput)
 }
 
-// The end time in minutes. Valid values: 0 to 1439.
+// The end time in minutes. Valid values: `0` to `1439`.
 func (o EventNotifyPolicyNotifyStrategyRouteEffectTimeRangeOutput) EndTimeInMinute() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v EventNotifyPolicyNotifyStrategyRouteEffectTimeRange) *int { return v.EndTimeInMinute }).(pulumi.IntPtrOutput)
 }
 
-// The start time in minutes. Valid values: 0 to 1438.
+// The start time in minutes. Valid values: `0` to `1438`.
 func (o EventNotifyPolicyNotifyStrategyRouteEffectTimeRangeOutput) StartTimeInMinute() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v EventNotifyPolicyNotifyStrategyRouteEffectTimeRange) *int { return v.StartTimeInMinute }).(pulumi.IntPtrOutput)
 }
@@ -5795,7 +8868,7 @@ func (o EventNotifyPolicyNotifyStrategyRouteEffectTimeRangePtrOutput) Elem() Eve
 	}).(EventNotifyPolicyNotifyStrategyRouteEffectTimeRangeOutput)
 }
 
-// The effective days of the week. Valid values: 0 to 6 (0 indicates Sunday and 6 indicates Saturday).
+// The effective days of the week. Valid values: `0` to `6` (0 indicates Sunday and 6 indicates Saturday).
 func (o EventNotifyPolicyNotifyStrategyRouteEffectTimeRangePtrOutput) DayInWeeks() pulumi.IntArrayOutput {
 	return o.ApplyT(func(v *EventNotifyPolicyNotifyStrategyRouteEffectTimeRange) []int {
 		if v == nil {
@@ -5805,7 +8878,7 @@ func (o EventNotifyPolicyNotifyStrategyRouteEffectTimeRangePtrOutput) DayInWeeks
 	}).(pulumi.IntArrayOutput)
 }
 
-// The end time in minutes. Valid values: 0 to 1439.
+// The end time in minutes. Valid values: `0` to `1439`.
 func (o EventNotifyPolicyNotifyStrategyRouteEffectTimeRangePtrOutput) EndTimeInMinute() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *EventNotifyPolicyNotifyStrategyRouteEffectTimeRange) *int {
 		if v == nil {
@@ -5815,7 +8888,7 @@ func (o EventNotifyPolicyNotifyStrategyRouteEffectTimeRangePtrOutput) EndTimeInM
 	}).(pulumi.IntPtrOutput)
 }
 
-// The start time in minutes. Valid values: 0 to 1438.
+// The start time in minutes. Valid values: `0` to `1438`.
 func (o EventNotifyPolicyNotifyStrategyRouteEffectTimeRangePtrOutput) StartTimeInMinute() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *EventNotifyPolicyNotifyStrategyRouteEffectTimeRange) *int {
 		if v == nil {
@@ -7860,7 +10933,7 @@ func (o EventRuleEventPatternPtrOutput) SqlFilter() pulumi.StringPtrOutput {
 }
 
 type EventRuleFcParameter struct {
-	// (Available since v1.211.1) The ARN of the API operation.
+	// (String, Available since v1.211.1) The ARN of the API operation.
 	Arn *string `pulumi:"arn"`
 	// The ID of the recipient that receives alert notifications.
 	FcParametersId *string `pulumi:"fcParametersId"`
@@ -7884,7 +10957,7 @@ type EventRuleFcParameterInput interface {
 }
 
 type EventRuleFcParameterArgs struct {
-	// (Available since v1.211.1) The ARN of the API operation.
+	// (String, Available since v1.211.1) The ARN of the API operation.
 	Arn pulumi.StringPtrInput `pulumi:"arn"`
 	// The ID of the recipient that receives alert notifications.
 	FcParametersId pulumi.StringPtrInput `pulumi:"fcParametersId"`
@@ -7947,7 +11020,7 @@ func (o EventRuleFcParameterOutput) ToEventRuleFcParameterOutputWithContext(ctx 
 	return o
 }
 
-// (Available since v1.211.1) The ARN of the API operation.
+// (String, Available since v1.211.1) The ARN of the API operation.
 func (o EventRuleFcParameterOutput) Arn() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v EventRuleFcParameter) *string { return v.Arn }).(pulumi.StringPtrOutput)
 }
@@ -7993,7 +11066,7 @@ func (o EventRuleFcParameterArrayOutput) Index(i pulumi.IntInput) EventRuleFcPar
 }
 
 type EventRuleMnsParameter struct {
-	// (Available since v1.211.1) The ARN of the API operation.
+	// (String, Available since v1.211.1) The ARN of the API operation.
 	Arn *string `pulumi:"arn"`
 	// The ID of the recipient that receives alert notifications.
 	MnsParametersId *string `pulumi:"mnsParametersId"`
@@ -8017,7 +11090,7 @@ type EventRuleMnsParameterInput interface {
 }
 
 type EventRuleMnsParameterArgs struct {
-	// (Available since v1.211.1) The ARN of the API operation.
+	// (String, Available since v1.211.1) The ARN of the API operation.
 	Arn pulumi.StringPtrInput `pulumi:"arn"`
 	// The ID of the recipient that receives alert notifications.
 	MnsParametersId pulumi.StringPtrInput `pulumi:"mnsParametersId"`
@@ -8080,7 +11153,7 @@ func (o EventRuleMnsParameterOutput) ToEventRuleMnsParameterOutputWithContext(ct
 	return o
 }
 
-// (Available since v1.211.1) The ARN of the API operation.
+// (String, Available since v1.211.1) The ARN of the API operation.
 func (o EventRuleMnsParameterOutput) Arn() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v EventRuleMnsParameter) *string { return v.Arn }).(pulumi.StringPtrOutput)
 }
@@ -8128,7 +11201,7 @@ func (o EventRuleMnsParameterArrayOutput) Index(i pulumi.IntInput) EventRuleMnsP
 type EventRuleOpenApiParameter struct {
 	// The API name.
 	Action *string `pulumi:"action"`
-	// (Available since v1.211.1) The ARN of the API operation.
+	// (String, Available since v1.211.1) The ARN of the API operation.
 	Arn *string `pulumi:"arn"`
 	// The ID of the recipient that receives alert notifications sent by an API callback.
 	OpenApiParametersId *string `pulumi:"openApiParametersId"`
@@ -8156,7 +11229,7 @@ type EventRuleOpenApiParameterInput interface {
 type EventRuleOpenApiParameterArgs struct {
 	// The API name.
 	Action pulumi.StringPtrInput `pulumi:"action"`
-	// (Available since v1.211.1) The ARN of the API operation.
+	// (String, Available since v1.211.1) The ARN of the API operation.
 	Arn pulumi.StringPtrInput `pulumi:"arn"`
 	// The ID of the recipient that receives alert notifications sent by an API callback.
 	OpenApiParametersId pulumi.StringPtrInput `pulumi:"openApiParametersId"`
@@ -8226,7 +11299,7 @@ func (o EventRuleOpenApiParameterOutput) Action() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v EventRuleOpenApiParameter) *string { return v.Action }).(pulumi.StringPtrOutput)
 }
 
-// (Available since v1.211.1) The ARN of the API operation.
+// (String, Available since v1.211.1) The ARN of the API operation.
 func (o EventRuleOpenApiParameterOutput) Arn() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v EventRuleOpenApiParameter) *string { return v.Arn }).(pulumi.StringPtrOutput)
 }
@@ -8277,7 +11350,7 @@ func (o EventRuleOpenApiParameterArrayOutput) Index(i pulumi.IntInput) EventRule
 }
 
 type EventRuleSlsParameter struct {
-	// (Available since v1.211.1) The ARN of the API operation.
+	// (String, Available since v1.211.1) The ARN of the API operation.
 	Arn *string `pulumi:"arn"`
 	// The name of the Simple Log Service Logstore.
 	LogStore *string `pulumi:"logStore"`
@@ -8301,7 +11374,7 @@ type EventRuleSlsParameterInput interface {
 }
 
 type EventRuleSlsParameterArgs struct {
-	// (Available since v1.211.1) The ARN of the API operation.
+	// (String, Available since v1.211.1) The ARN of the API operation.
 	Arn pulumi.StringPtrInput `pulumi:"arn"`
 	// The name of the Simple Log Service Logstore.
 	LogStore pulumi.StringPtrInput `pulumi:"logStore"`
@@ -8364,7 +11437,7 @@ func (o EventRuleSlsParameterOutput) ToEventRuleSlsParameterOutputWithContext(ct
 	return o
 }
 
-// (Available since v1.211.1) The ARN of the API operation.
+// (String, Available since v1.211.1) The ARN of the API operation.
 func (o EventRuleSlsParameterOutput) Arn() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v EventRuleSlsParameter) *string { return v.Arn }).(pulumi.StringPtrOutput)
 }
@@ -9292,6 +12365,7 @@ func (o GroupMetricRuleEscalationsWarnPtrOutput) Times() pulumi.IntPtrOutput {
 
 type GroupMetricRuleTarget struct {
 	// The Alibaba Cloud Resource Name (ARN) of the resource.
+	//
 	// > **NOTE:** Currently, the Alibaba Cloud Resource Name (ARN) of the resource. To use, please [submit an application](https://www.alibabacloud.com/help/en/cloudmonitor/latest/describemetricruletargets).
 	Arn *string `pulumi:"arn"`
 	// The ID of the resource for which alerts are triggered.
@@ -9315,6 +12389,7 @@ type GroupMetricRuleTargetInput interface {
 
 type GroupMetricRuleTargetArgs struct {
 	// The Alibaba Cloud Resource Name (ARN) of the resource.
+	//
 	// > **NOTE:** Currently, the Alibaba Cloud Resource Name (ARN) of the resource. To use, please [submit an application](https://www.alibabacloud.com/help/en/cloudmonitor/latest/describemetricruletargets).
 	Arn pulumi.StringPtrInput `pulumi:"arn"`
 	// The ID of the resource for which alerts are triggered.
@@ -9377,6 +12452,7 @@ func (o GroupMetricRuleTargetOutput) ToGroupMetricRuleTargetOutputWithContext(ct
 }
 
 // The Alibaba Cloud Resource Name (ARN) of the resource.
+//
 // > **NOTE:** Currently, the Alibaba Cloud Resource Name (ARN) of the resource. To use, please [submit an application](https://www.alibabacloud.com/help/en/cloudmonitor/latest/describemetricruletargets).
 func (o GroupMetricRuleTargetOutput) Arn() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GroupMetricRuleTarget) *string { return v.Arn }).(pulumi.StringPtrOutput)
@@ -10216,7 +13292,9 @@ type HybridMonitorSlsTaskSlsProcessConfigStatistic struct {
 	// - If you set the `function` parameter to `distribution`, this parameter specifies the lower limit of the statistical interval. For example, if you want to calculate the number of HTTP requests whose status code is 2XX, set this parameter to 200.
 	// - If you set the `function` parameter to `percentile`, this parameter specifies the percentile at which the expected value is. For example, 0.5 specifies P50.
 	ParameterOne *string `pulumi:"parameterOne"`
-	// The value of the function that is used to aggregate logs imported from Log Service. **Note:** This parameter is required only if the `function` parameter is set to `distribution`. This parameter specifies the upper limit of the statistical interval.
+	// The value of the function that is used to aggregate logs imported from Log Service.
+	//
+	// > **NOTE:** This parameter is required only if the `function` parameter is set to `distribution`. This parameter specifies the upper limit of the statistical interval.
 	ParameterTwo *string `pulumi:"parameterTwo"`
 	// The name of the key that is used to filter logs imported from Log Service.
 	SlsKeyName *string `pulumi:"slsKeyName"`
@@ -10242,7 +13320,9 @@ type HybridMonitorSlsTaskSlsProcessConfigStatisticArgs struct {
 	// - If you set the `function` parameter to `distribution`, this parameter specifies the lower limit of the statistical interval. For example, if you want to calculate the number of HTTP requests whose status code is 2XX, set this parameter to 200.
 	// - If you set the `function` parameter to `percentile`, this parameter specifies the percentile at which the expected value is. For example, 0.5 specifies P50.
 	ParameterOne pulumi.StringPtrInput `pulumi:"parameterOne"`
-	// The value of the function that is used to aggregate logs imported from Log Service. **Note:** This parameter is required only if the `function` parameter is set to `distribution`. This parameter specifies the upper limit of the statistical interval.
+	// The value of the function that is used to aggregate logs imported from Log Service.
+	//
+	// > **NOTE:** This parameter is required only if the `function` parameter is set to `distribution`. This parameter specifies the upper limit of the statistical interval.
 	ParameterTwo pulumi.StringPtrInput `pulumi:"parameterTwo"`
 	// The name of the key that is used to filter logs imported from Log Service.
 	SlsKeyName pulumi.StringPtrInput `pulumi:"slsKeyName"`
@@ -10316,7 +13396,9 @@ func (o HybridMonitorSlsTaskSlsProcessConfigStatisticOutput) ParameterOne() pulu
 	return o.ApplyT(func(v HybridMonitorSlsTaskSlsProcessConfigStatistic) *string { return v.ParameterOne }).(pulumi.StringPtrOutput)
 }
 
-// The value of the function that is used to aggregate logs imported from Log Service. **Note:** This parameter is required only if the `function` parameter is set to `distribution`. This parameter specifies the upper limit of the statistical interval.
+// The value of the function that is used to aggregate logs imported from Log Service.
+//
+// > **NOTE:** This parameter is required only if the `function` parameter is set to `distribution`. This parameter specifies the upper limit of the statistical interval.
 func (o HybridMonitorSlsTaskSlsProcessConfigStatisticOutput) ParameterTwo() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v HybridMonitorSlsTaskSlsProcessConfigStatistic) *string { return v.ParameterTwo }).(pulumi.StringPtrOutput)
 }
@@ -10347,10 +13429,21 @@ func (o HybridMonitorSlsTaskSlsProcessConfigStatisticArrayOutput) Index(i pulumi
 }
 
 type IntegrationPolicyEntityGroup struct {
-	// The cluster entity type.
+	// The entity type of the cluster. If you do not specify it, the value is computed from `clusterId`. Valid values:
+	// - `acs.ack.cluster`: ACK cluster.
+	// - `acs.one.cluster`: ACK One cluster.
+	// - `acs.asi.cluster`: ACS cluster.
 	ClusterEntityType *string `pulumi:"clusterEntityType"`
-	// The cluster ID.
+	// The ID of the cluster to integrate.
 	ClusterId *string `pulumi:"clusterId"`
+	// The namespace in which the add-on (probe) is deployed in the cluster, for example `arms-prom`.
+	//
+	// > **NOTE:** If `disablePolicyShare` is set to `true`, you can create multiple policies for a container cluster, and `clusterNamespace` is required.
+	ClusterNamespace *string `pulumi:"clusterNamespace"`
+	// Specifies whether to disable unique policy binding. Default Value: `false`. Valid values: `true`, `false`.
+	DisablePolicyShare *bool `pulumi:"disablePolicyShare"`
+	// The UID of the Alibaba Cloud account that owns the cluster. Specify it when the cluster belongs to another account, for example `data.alicloud_account.default.id` for a cluster in the current account.
+	EntityUserId *string `pulumi:"entityUserId"`
 }
 
 // IntegrationPolicyEntityGroupInput is an input type that accepts IntegrationPolicyEntityGroupArgs and IntegrationPolicyEntityGroupOutput values.
@@ -10365,10 +13458,21 @@ type IntegrationPolicyEntityGroupInput interface {
 }
 
 type IntegrationPolicyEntityGroupArgs struct {
-	// The cluster entity type.
+	// The entity type of the cluster. If you do not specify it, the value is computed from `clusterId`. Valid values:
+	// - `acs.ack.cluster`: ACK cluster.
+	// - `acs.one.cluster`: ACK One cluster.
+	// - `acs.asi.cluster`: ACS cluster.
 	ClusterEntityType pulumi.StringPtrInput `pulumi:"clusterEntityType"`
-	// The cluster ID.
+	// The ID of the cluster to integrate.
 	ClusterId pulumi.StringPtrInput `pulumi:"clusterId"`
+	// The namespace in which the add-on (probe) is deployed in the cluster, for example `arms-prom`.
+	//
+	// > **NOTE:** If `disablePolicyShare` is set to `true`, you can create multiple policies for a container cluster, and `clusterNamespace` is required.
+	ClusterNamespace pulumi.StringPtrInput `pulumi:"clusterNamespace"`
+	// Specifies whether to disable unique policy binding. Default Value: `false`. Valid values: `true`, `false`.
+	DisablePolicyShare pulumi.BoolPtrInput `pulumi:"disablePolicyShare"`
+	// The UID of the Alibaba Cloud account that owns the cluster. Specify it when the cluster belongs to another account, for example `data.alicloud_account.default.id` for a cluster in the current account.
+	EntityUserId pulumi.StringPtrInput `pulumi:"entityUserId"`
 }
 
 func (IntegrationPolicyEntityGroupArgs) ElementType() reflect.Type {
@@ -10448,14 +13552,34 @@ func (o IntegrationPolicyEntityGroupOutput) ToIntegrationPolicyEntityGroupPtrOut
 	}).(IntegrationPolicyEntityGroupPtrOutput)
 }
 
-// The cluster entity type.
+// The entity type of the cluster. If you do not specify it, the value is computed from `clusterId`. Valid values:
+// - `acs.ack.cluster`: ACK cluster.
+// - `acs.one.cluster`: ACK One cluster.
+// - `acs.asi.cluster`: ACS cluster.
 func (o IntegrationPolicyEntityGroupOutput) ClusterEntityType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IntegrationPolicyEntityGroup) *string { return v.ClusterEntityType }).(pulumi.StringPtrOutput)
 }
 
-// The cluster ID.
+// The ID of the cluster to integrate.
 func (o IntegrationPolicyEntityGroupOutput) ClusterId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IntegrationPolicyEntityGroup) *string { return v.ClusterId }).(pulumi.StringPtrOutput)
+}
+
+// The namespace in which the add-on (probe) is deployed in the cluster, for example `arms-prom`.
+//
+// > **NOTE:** If `disablePolicyShare` is set to `true`, you can create multiple policies for a container cluster, and `clusterNamespace` is required.
+func (o IntegrationPolicyEntityGroupOutput) ClusterNamespace() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationPolicyEntityGroup) *string { return v.ClusterNamespace }).(pulumi.StringPtrOutput)
+}
+
+// Specifies whether to disable unique policy binding. Default Value: `false`. Valid values: `true`, `false`.
+func (o IntegrationPolicyEntityGroupOutput) DisablePolicyShare() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v IntegrationPolicyEntityGroup) *bool { return v.DisablePolicyShare }).(pulumi.BoolPtrOutput)
+}
+
+// The UID of the Alibaba Cloud account that owns the cluster. Specify it when the cluster belongs to another account, for example `data.alicloud_account.default.id` for a cluster in the current account.
+func (o IntegrationPolicyEntityGroupOutput) EntityUserId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IntegrationPolicyEntityGroup) *string { return v.EntityUserId }).(pulumi.StringPtrOutput)
 }
 
 type IntegrationPolicyEntityGroupPtrOutput struct{ *pulumi.OutputState }
@@ -10482,7 +13606,10 @@ func (o IntegrationPolicyEntityGroupPtrOutput) Elem() IntegrationPolicyEntityGro
 	}).(IntegrationPolicyEntityGroupOutput)
 }
 
-// The cluster entity type.
+// The entity type of the cluster. If you do not specify it, the value is computed from `clusterId`. Valid values:
+// - `acs.ack.cluster`: ACK cluster.
+// - `acs.one.cluster`: ACK One cluster.
+// - `acs.asi.cluster`: ACS cluster.
 func (o IntegrationPolicyEntityGroupPtrOutput) ClusterEntityType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *IntegrationPolicyEntityGroup) *string {
 		if v == nil {
@@ -10492,13 +13619,661 @@ func (o IntegrationPolicyEntityGroupPtrOutput) ClusterEntityType() pulumi.String
 	}).(pulumi.StringPtrOutput)
 }
 
-// The cluster ID.
+// The ID of the cluster to integrate.
 func (o IntegrationPolicyEntityGroupPtrOutput) ClusterId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *IntegrationPolicyEntityGroup) *string {
 		if v == nil {
 			return nil
 		}
 		return v.ClusterId
+	}).(pulumi.StringPtrOutput)
+}
+
+// The namespace in which the add-on (probe) is deployed in the cluster, for example `arms-prom`.
+//
+// > **NOTE:** If `disablePolicyShare` is set to `true`, you can create multiple policies for a container cluster, and `clusterNamespace` is required.
+func (o IntegrationPolicyEntityGroupPtrOutput) ClusterNamespace() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationPolicyEntityGroup) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ClusterNamespace
+	}).(pulumi.StringPtrOutput)
+}
+
+// Specifies whether to disable unique policy binding. Default Value: `false`. Valid values: `true`, `false`.
+func (o IntegrationPolicyEntityGroupPtrOutput) DisablePolicyShare() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *IntegrationPolicyEntityGroup) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.DisablePolicyShare
+	}).(pulumi.BoolPtrOutput)
+}
+
+// The UID of the Alibaba Cloud account that owns the cluster. Specify it when the cluster belongs to another account, for example `data.alicloud_account.default.id` for a cluster in the current account.
+func (o IntegrationPolicyEntityGroupPtrOutput) EntityUserId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationPolicyEntityGroup) *string {
+		if v == nil {
+			return nil
+		}
+		return v.EntityUserId
+	}).(pulumi.StringPtrOutput)
+}
+
+type MaintainWindowEffectTimeRange struct {
+	// The days of the week the window takes effect, where `0` is Sunday and `6` is Saturday. Valid values: `0` to `6`. The list must be in ascending order without duplicates.
+	DayInWeeks []int `pulumi:"dayInWeeks"`
+	// The minute of the day the effective range ends. Valid values: `0` to `1439`. The range cannot cross days.
+	EndTimeInMinute int `pulumi:"endTimeInMinute"`
+	// The minute of the day the effective range starts. Valid values: `0` to `1438`. The range cannot cross days.
+	StartTimeInMinute int `pulumi:"startTimeInMinute"`
+}
+
+// MaintainWindowEffectTimeRangeInput is an input type that accepts MaintainWindowEffectTimeRangeArgs and MaintainWindowEffectTimeRangeOutput values.
+// You can construct a concrete instance of `MaintainWindowEffectTimeRangeInput` via:
+//
+//	MaintainWindowEffectTimeRangeArgs{...}
+type MaintainWindowEffectTimeRangeInput interface {
+	pulumi.Input
+
+	ToMaintainWindowEffectTimeRangeOutput() MaintainWindowEffectTimeRangeOutput
+	ToMaintainWindowEffectTimeRangeOutputWithContext(context.Context) MaintainWindowEffectTimeRangeOutput
+}
+
+type MaintainWindowEffectTimeRangeArgs struct {
+	// The days of the week the window takes effect, where `0` is Sunday and `6` is Saturday. Valid values: `0` to `6`. The list must be in ascending order without duplicates.
+	DayInWeeks pulumi.IntArrayInput `pulumi:"dayInWeeks"`
+	// The minute of the day the effective range ends. Valid values: `0` to `1439`. The range cannot cross days.
+	EndTimeInMinute pulumi.IntInput `pulumi:"endTimeInMinute"`
+	// The minute of the day the effective range starts. Valid values: `0` to `1438`. The range cannot cross days.
+	StartTimeInMinute pulumi.IntInput `pulumi:"startTimeInMinute"`
+}
+
+func (MaintainWindowEffectTimeRangeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*MaintainWindowEffectTimeRange)(nil)).Elem()
+}
+
+func (i MaintainWindowEffectTimeRangeArgs) ToMaintainWindowEffectTimeRangeOutput() MaintainWindowEffectTimeRangeOutput {
+	return i.ToMaintainWindowEffectTimeRangeOutputWithContext(context.Background())
+}
+
+func (i MaintainWindowEffectTimeRangeArgs) ToMaintainWindowEffectTimeRangeOutputWithContext(ctx context.Context) MaintainWindowEffectTimeRangeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MaintainWindowEffectTimeRangeOutput)
+}
+
+// MaintainWindowEffectTimeRangeArrayInput is an input type that accepts MaintainWindowEffectTimeRangeArray and MaintainWindowEffectTimeRangeArrayOutput values.
+// You can construct a concrete instance of `MaintainWindowEffectTimeRangeArrayInput` via:
+//
+//	MaintainWindowEffectTimeRangeArray{ MaintainWindowEffectTimeRangeArgs{...} }
+type MaintainWindowEffectTimeRangeArrayInput interface {
+	pulumi.Input
+
+	ToMaintainWindowEffectTimeRangeArrayOutput() MaintainWindowEffectTimeRangeArrayOutput
+	ToMaintainWindowEffectTimeRangeArrayOutputWithContext(context.Context) MaintainWindowEffectTimeRangeArrayOutput
+}
+
+type MaintainWindowEffectTimeRangeArray []MaintainWindowEffectTimeRangeInput
+
+func (MaintainWindowEffectTimeRangeArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]MaintainWindowEffectTimeRange)(nil)).Elem()
+}
+
+func (i MaintainWindowEffectTimeRangeArray) ToMaintainWindowEffectTimeRangeArrayOutput() MaintainWindowEffectTimeRangeArrayOutput {
+	return i.ToMaintainWindowEffectTimeRangeArrayOutputWithContext(context.Background())
+}
+
+func (i MaintainWindowEffectTimeRangeArray) ToMaintainWindowEffectTimeRangeArrayOutputWithContext(ctx context.Context) MaintainWindowEffectTimeRangeArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MaintainWindowEffectTimeRangeArrayOutput)
+}
+
+type MaintainWindowEffectTimeRangeOutput struct{ *pulumi.OutputState }
+
+func (MaintainWindowEffectTimeRangeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*MaintainWindowEffectTimeRange)(nil)).Elem()
+}
+
+func (o MaintainWindowEffectTimeRangeOutput) ToMaintainWindowEffectTimeRangeOutput() MaintainWindowEffectTimeRangeOutput {
+	return o
+}
+
+func (o MaintainWindowEffectTimeRangeOutput) ToMaintainWindowEffectTimeRangeOutputWithContext(ctx context.Context) MaintainWindowEffectTimeRangeOutput {
+	return o
+}
+
+// The days of the week the window takes effect, where `0` is Sunday and `6` is Saturday. Valid values: `0` to `6`. The list must be in ascending order without duplicates.
+func (o MaintainWindowEffectTimeRangeOutput) DayInWeeks() pulumi.IntArrayOutput {
+	return o.ApplyT(func(v MaintainWindowEffectTimeRange) []int { return v.DayInWeeks }).(pulumi.IntArrayOutput)
+}
+
+// The minute of the day the effective range ends. Valid values: `0` to `1439`. The range cannot cross days.
+func (o MaintainWindowEffectTimeRangeOutput) EndTimeInMinute() pulumi.IntOutput {
+	return o.ApplyT(func(v MaintainWindowEffectTimeRange) int { return v.EndTimeInMinute }).(pulumi.IntOutput)
+}
+
+// The minute of the day the effective range starts. Valid values: `0` to `1438`. The range cannot cross days.
+func (o MaintainWindowEffectTimeRangeOutput) StartTimeInMinute() pulumi.IntOutput {
+	return o.ApplyT(func(v MaintainWindowEffectTimeRange) int { return v.StartTimeInMinute }).(pulumi.IntOutput)
+}
+
+type MaintainWindowEffectTimeRangeArrayOutput struct{ *pulumi.OutputState }
+
+func (MaintainWindowEffectTimeRangeArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]MaintainWindowEffectTimeRange)(nil)).Elem()
+}
+
+func (o MaintainWindowEffectTimeRangeArrayOutput) ToMaintainWindowEffectTimeRangeArrayOutput() MaintainWindowEffectTimeRangeArrayOutput {
+	return o
+}
+
+func (o MaintainWindowEffectTimeRangeArrayOutput) ToMaintainWindowEffectTimeRangeArrayOutputWithContext(ctx context.Context) MaintainWindowEffectTimeRangeArrayOutput {
+	return o
+}
+
+func (o MaintainWindowEffectTimeRangeArrayOutput) Index(i pulumi.IntInput) MaintainWindowEffectTimeRangeOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) MaintainWindowEffectTimeRange {
+		return vs[0].([]MaintainWindowEffectTimeRange)[vs[1].(int)]
+	}).(MaintainWindowEffectTimeRangeOutput)
+}
+
+type MaintainWindowFilterSetting struct {
+	// The conditions that decide whether an event matches the maintain window. At least `1` and at most `100` conditions are allowed. See `conditions` below.
+	Conditions []MaintainWindowFilterSettingCondition `pulumi:"conditions"`
+	// The filter expression that combines the conditions, for example `1 and 2 or 3`. It takes precedence over `relation` when it is not empty. Removing the argument clears the stored expression on update, so the filter falls back to `relation`.
+	Expression *string `pulumi:"expression"`
+	// The logical relationship between the conditions. Defaults to `AND`. It is used only when `expression` is empty; removing the argument restores the default `AND` on update. Valid values:
+	// - `AND`
+	// - `OR`
+	Relation *string `pulumi:"relation"`
+}
+
+// MaintainWindowFilterSettingInput is an input type that accepts MaintainWindowFilterSettingArgs and MaintainWindowFilterSettingOutput values.
+// You can construct a concrete instance of `MaintainWindowFilterSettingInput` via:
+//
+//	MaintainWindowFilterSettingArgs{...}
+type MaintainWindowFilterSettingInput interface {
+	pulumi.Input
+
+	ToMaintainWindowFilterSettingOutput() MaintainWindowFilterSettingOutput
+	ToMaintainWindowFilterSettingOutputWithContext(context.Context) MaintainWindowFilterSettingOutput
+}
+
+type MaintainWindowFilterSettingArgs struct {
+	// The conditions that decide whether an event matches the maintain window. At least `1` and at most `100` conditions are allowed. See `conditions` below.
+	Conditions MaintainWindowFilterSettingConditionArrayInput `pulumi:"conditions"`
+	// The filter expression that combines the conditions, for example `1 and 2 or 3`. It takes precedence over `relation` when it is not empty. Removing the argument clears the stored expression on update, so the filter falls back to `relation`.
+	Expression pulumi.StringPtrInput `pulumi:"expression"`
+	// The logical relationship between the conditions. Defaults to `AND`. It is used only when `expression` is empty; removing the argument restores the default `AND` on update. Valid values:
+	// - `AND`
+	// - `OR`
+	Relation pulumi.StringPtrInput `pulumi:"relation"`
+}
+
+func (MaintainWindowFilterSettingArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*MaintainWindowFilterSetting)(nil)).Elem()
+}
+
+func (i MaintainWindowFilterSettingArgs) ToMaintainWindowFilterSettingOutput() MaintainWindowFilterSettingOutput {
+	return i.ToMaintainWindowFilterSettingOutputWithContext(context.Background())
+}
+
+func (i MaintainWindowFilterSettingArgs) ToMaintainWindowFilterSettingOutputWithContext(ctx context.Context) MaintainWindowFilterSettingOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MaintainWindowFilterSettingOutput)
+}
+
+func (i MaintainWindowFilterSettingArgs) ToMaintainWindowFilterSettingPtrOutput() MaintainWindowFilterSettingPtrOutput {
+	return i.ToMaintainWindowFilterSettingPtrOutputWithContext(context.Background())
+}
+
+func (i MaintainWindowFilterSettingArgs) ToMaintainWindowFilterSettingPtrOutputWithContext(ctx context.Context) MaintainWindowFilterSettingPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MaintainWindowFilterSettingOutput).ToMaintainWindowFilterSettingPtrOutputWithContext(ctx)
+}
+
+// MaintainWindowFilterSettingPtrInput is an input type that accepts MaintainWindowFilterSettingArgs, MaintainWindowFilterSettingPtr and MaintainWindowFilterSettingPtrOutput values.
+// You can construct a concrete instance of `MaintainWindowFilterSettingPtrInput` via:
+//
+//	        MaintainWindowFilterSettingArgs{...}
+//
+//	or:
+//
+//	        nil
+type MaintainWindowFilterSettingPtrInput interface {
+	pulumi.Input
+
+	ToMaintainWindowFilterSettingPtrOutput() MaintainWindowFilterSettingPtrOutput
+	ToMaintainWindowFilterSettingPtrOutputWithContext(context.Context) MaintainWindowFilterSettingPtrOutput
+}
+
+type maintainWindowFilterSettingPtrType MaintainWindowFilterSettingArgs
+
+func MaintainWindowFilterSettingPtr(v *MaintainWindowFilterSettingArgs) MaintainWindowFilterSettingPtrInput {
+	return (*maintainWindowFilterSettingPtrType)(v)
+}
+
+func (*maintainWindowFilterSettingPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**MaintainWindowFilterSetting)(nil)).Elem()
+}
+
+func (i *maintainWindowFilterSettingPtrType) ToMaintainWindowFilterSettingPtrOutput() MaintainWindowFilterSettingPtrOutput {
+	return i.ToMaintainWindowFilterSettingPtrOutputWithContext(context.Background())
+}
+
+func (i *maintainWindowFilterSettingPtrType) ToMaintainWindowFilterSettingPtrOutputWithContext(ctx context.Context) MaintainWindowFilterSettingPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MaintainWindowFilterSettingPtrOutput)
+}
+
+type MaintainWindowFilterSettingOutput struct{ *pulumi.OutputState }
+
+func (MaintainWindowFilterSettingOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*MaintainWindowFilterSetting)(nil)).Elem()
+}
+
+func (o MaintainWindowFilterSettingOutput) ToMaintainWindowFilterSettingOutput() MaintainWindowFilterSettingOutput {
+	return o
+}
+
+func (o MaintainWindowFilterSettingOutput) ToMaintainWindowFilterSettingOutputWithContext(ctx context.Context) MaintainWindowFilterSettingOutput {
+	return o
+}
+
+func (o MaintainWindowFilterSettingOutput) ToMaintainWindowFilterSettingPtrOutput() MaintainWindowFilterSettingPtrOutput {
+	return o.ToMaintainWindowFilterSettingPtrOutputWithContext(context.Background())
+}
+
+func (o MaintainWindowFilterSettingOutput) ToMaintainWindowFilterSettingPtrOutputWithContext(ctx context.Context) MaintainWindowFilterSettingPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v MaintainWindowFilterSetting) *MaintainWindowFilterSetting {
+		return &v
+	}).(MaintainWindowFilterSettingPtrOutput)
+}
+
+// The conditions that decide whether an event matches the maintain window. At least `1` and at most `100` conditions are allowed. See `conditions` below.
+func (o MaintainWindowFilterSettingOutput) Conditions() MaintainWindowFilterSettingConditionArrayOutput {
+	return o.ApplyT(func(v MaintainWindowFilterSetting) []MaintainWindowFilterSettingCondition { return v.Conditions }).(MaintainWindowFilterSettingConditionArrayOutput)
+}
+
+// The filter expression that combines the conditions, for example `1 and 2 or 3`. It takes precedence over `relation` when it is not empty. Removing the argument clears the stored expression on update, so the filter falls back to `relation`.
+func (o MaintainWindowFilterSettingOutput) Expression() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v MaintainWindowFilterSetting) *string { return v.Expression }).(pulumi.StringPtrOutput)
+}
+
+// The logical relationship between the conditions. Defaults to `AND`. It is used only when `expression` is empty; removing the argument restores the default `AND` on update. Valid values:
+// - `AND`
+// - `OR`
+func (o MaintainWindowFilterSettingOutput) Relation() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v MaintainWindowFilterSetting) *string { return v.Relation }).(pulumi.StringPtrOutput)
+}
+
+type MaintainWindowFilterSettingPtrOutput struct{ *pulumi.OutputState }
+
+func (MaintainWindowFilterSettingPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**MaintainWindowFilterSetting)(nil)).Elem()
+}
+
+func (o MaintainWindowFilterSettingPtrOutput) ToMaintainWindowFilterSettingPtrOutput() MaintainWindowFilterSettingPtrOutput {
+	return o
+}
+
+func (o MaintainWindowFilterSettingPtrOutput) ToMaintainWindowFilterSettingPtrOutputWithContext(ctx context.Context) MaintainWindowFilterSettingPtrOutput {
+	return o
+}
+
+func (o MaintainWindowFilterSettingPtrOutput) Elem() MaintainWindowFilterSettingOutput {
+	return o.ApplyT(func(v *MaintainWindowFilterSetting) MaintainWindowFilterSetting {
+		if v != nil {
+			return *v
+		}
+		var ret MaintainWindowFilterSetting
+		return ret
+	}).(MaintainWindowFilterSettingOutput)
+}
+
+// The conditions that decide whether an event matches the maintain window. At least `1` and at most `100` conditions are allowed. See `conditions` below.
+func (o MaintainWindowFilterSettingPtrOutput) Conditions() MaintainWindowFilterSettingConditionArrayOutput {
+	return o.ApplyT(func(v *MaintainWindowFilterSetting) []MaintainWindowFilterSettingCondition {
+		if v == nil {
+			return nil
+		}
+		return v.Conditions
+	}).(MaintainWindowFilterSettingConditionArrayOutput)
+}
+
+// The filter expression that combines the conditions, for example `1 and 2 or 3`. It takes precedence over `relation` when it is not empty. Removing the argument clears the stored expression on update, so the filter falls back to `relation`.
+func (o MaintainWindowFilterSettingPtrOutput) Expression() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *MaintainWindowFilterSetting) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Expression
+	}).(pulumi.StringPtrOutput)
+}
+
+// The logical relationship between the conditions. Defaults to `AND`. It is used only when `expression` is empty; removing the argument restores the default `AND` on update. Valid values:
+// - `AND`
+// - `OR`
+func (o MaintainWindowFilterSettingPtrOutput) Relation() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *MaintainWindowFilterSetting) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Relation
+	}).(pulumi.StringPtrOutput)
+}
+
+type MaintainWindowFilterSettingCondition struct {
+	// The event field to match, expressed as a JSON path such as `labels.alertname`.
+	Field string `pulumi:"field"`
+	// The comparison operator. Valid values:
+	// - `EQ`
+	// - `IN`
+	// - `CONTAIN`
+	Op string `pulumi:"op"`
+	// The value to compare the event field against. Several `IN` values are separated by commas.
+	Value string `pulumi:"value"`
+}
+
+// MaintainWindowFilterSettingConditionInput is an input type that accepts MaintainWindowFilterSettingConditionArgs and MaintainWindowFilterSettingConditionOutput values.
+// You can construct a concrete instance of `MaintainWindowFilterSettingConditionInput` via:
+//
+//	MaintainWindowFilterSettingConditionArgs{...}
+type MaintainWindowFilterSettingConditionInput interface {
+	pulumi.Input
+
+	ToMaintainWindowFilterSettingConditionOutput() MaintainWindowFilterSettingConditionOutput
+	ToMaintainWindowFilterSettingConditionOutputWithContext(context.Context) MaintainWindowFilterSettingConditionOutput
+}
+
+type MaintainWindowFilterSettingConditionArgs struct {
+	// The event field to match, expressed as a JSON path such as `labels.alertname`.
+	Field pulumi.StringInput `pulumi:"field"`
+	// The comparison operator. Valid values:
+	// - `EQ`
+	// - `IN`
+	// - `CONTAIN`
+	Op pulumi.StringInput `pulumi:"op"`
+	// The value to compare the event field against. Several `IN` values are separated by commas.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (MaintainWindowFilterSettingConditionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*MaintainWindowFilterSettingCondition)(nil)).Elem()
+}
+
+func (i MaintainWindowFilterSettingConditionArgs) ToMaintainWindowFilterSettingConditionOutput() MaintainWindowFilterSettingConditionOutput {
+	return i.ToMaintainWindowFilterSettingConditionOutputWithContext(context.Background())
+}
+
+func (i MaintainWindowFilterSettingConditionArgs) ToMaintainWindowFilterSettingConditionOutputWithContext(ctx context.Context) MaintainWindowFilterSettingConditionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MaintainWindowFilterSettingConditionOutput)
+}
+
+// MaintainWindowFilterSettingConditionArrayInput is an input type that accepts MaintainWindowFilterSettingConditionArray and MaintainWindowFilterSettingConditionArrayOutput values.
+// You can construct a concrete instance of `MaintainWindowFilterSettingConditionArrayInput` via:
+//
+//	MaintainWindowFilterSettingConditionArray{ MaintainWindowFilterSettingConditionArgs{...} }
+type MaintainWindowFilterSettingConditionArrayInput interface {
+	pulumi.Input
+
+	ToMaintainWindowFilterSettingConditionArrayOutput() MaintainWindowFilterSettingConditionArrayOutput
+	ToMaintainWindowFilterSettingConditionArrayOutputWithContext(context.Context) MaintainWindowFilterSettingConditionArrayOutput
+}
+
+type MaintainWindowFilterSettingConditionArray []MaintainWindowFilterSettingConditionInput
+
+func (MaintainWindowFilterSettingConditionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]MaintainWindowFilterSettingCondition)(nil)).Elem()
+}
+
+func (i MaintainWindowFilterSettingConditionArray) ToMaintainWindowFilterSettingConditionArrayOutput() MaintainWindowFilterSettingConditionArrayOutput {
+	return i.ToMaintainWindowFilterSettingConditionArrayOutputWithContext(context.Background())
+}
+
+func (i MaintainWindowFilterSettingConditionArray) ToMaintainWindowFilterSettingConditionArrayOutputWithContext(ctx context.Context) MaintainWindowFilterSettingConditionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MaintainWindowFilterSettingConditionArrayOutput)
+}
+
+type MaintainWindowFilterSettingConditionOutput struct{ *pulumi.OutputState }
+
+func (MaintainWindowFilterSettingConditionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*MaintainWindowFilterSettingCondition)(nil)).Elem()
+}
+
+func (o MaintainWindowFilterSettingConditionOutput) ToMaintainWindowFilterSettingConditionOutput() MaintainWindowFilterSettingConditionOutput {
+	return o
+}
+
+func (o MaintainWindowFilterSettingConditionOutput) ToMaintainWindowFilterSettingConditionOutputWithContext(ctx context.Context) MaintainWindowFilterSettingConditionOutput {
+	return o
+}
+
+// The event field to match, expressed as a JSON path such as `labels.alertname`.
+func (o MaintainWindowFilterSettingConditionOutput) Field() pulumi.StringOutput {
+	return o.ApplyT(func(v MaintainWindowFilterSettingCondition) string { return v.Field }).(pulumi.StringOutput)
+}
+
+// The comparison operator. Valid values:
+// - `EQ`
+// - `IN`
+// - `CONTAIN`
+func (o MaintainWindowFilterSettingConditionOutput) Op() pulumi.StringOutput {
+	return o.ApplyT(func(v MaintainWindowFilterSettingCondition) string { return v.Op }).(pulumi.StringOutput)
+}
+
+// The value to compare the event field against. Several `IN` values are separated by commas.
+func (o MaintainWindowFilterSettingConditionOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v MaintainWindowFilterSettingCondition) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type MaintainWindowFilterSettingConditionArrayOutput struct{ *pulumi.OutputState }
+
+func (MaintainWindowFilterSettingConditionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]MaintainWindowFilterSettingCondition)(nil)).Elem()
+}
+
+func (o MaintainWindowFilterSettingConditionArrayOutput) ToMaintainWindowFilterSettingConditionArrayOutput() MaintainWindowFilterSettingConditionArrayOutput {
+	return o
+}
+
+func (o MaintainWindowFilterSettingConditionArrayOutput) ToMaintainWindowFilterSettingConditionArrayOutputWithContext(ctx context.Context) MaintainWindowFilterSettingConditionArrayOutput {
+	return o
+}
+
+func (o MaintainWindowFilterSettingConditionArrayOutput) Index(i pulumi.IntInput) MaintainWindowFilterSettingConditionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) MaintainWindowFilterSettingCondition {
+		return vs[0].([]MaintainWindowFilterSettingCondition)[vs[1].(int)]
+	}).(MaintainWindowFilterSettingConditionOutput)
+}
+
+type MaintainWindowTimeouts struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create *string `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete *string `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+	Read *string `pulumi:"read"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update *string `pulumi:"update"`
+}
+
+// MaintainWindowTimeoutsInput is an input type that accepts MaintainWindowTimeoutsArgs and MaintainWindowTimeoutsOutput values.
+// You can construct a concrete instance of `MaintainWindowTimeoutsInput` via:
+//
+//	MaintainWindowTimeoutsArgs{...}
+type MaintainWindowTimeoutsInput interface {
+	pulumi.Input
+
+	ToMaintainWindowTimeoutsOutput() MaintainWindowTimeoutsOutput
+	ToMaintainWindowTimeoutsOutputWithContext(context.Context) MaintainWindowTimeoutsOutput
+}
+
+type MaintainWindowTimeoutsArgs struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete pulumi.StringPtrInput `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+	Read pulumi.StringPtrInput `pulumi:"read"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update pulumi.StringPtrInput `pulumi:"update"`
+}
+
+func (MaintainWindowTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*MaintainWindowTimeouts)(nil)).Elem()
+}
+
+func (i MaintainWindowTimeoutsArgs) ToMaintainWindowTimeoutsOutput() MaintainWindowTimeoutsOutput {
+	return i.ToMaintainWindowTimeoutsOutputWithContext(context.Background())
+}
+
+func (i MaintainWindowTimeoutsArgs) ToMaintainWindowTimeoutsOutputWithContext(ctx context.Context) MaintainWindowTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MaintainWindowTimeoutsOutput)
+}
+
+func (i MaintainWindowTimeoutsArgs) ToMaintainWindowTimeoutsPtrOutput() MaintainWindowTimeoutsPtrOutput {
+	return i.ToMaintainWindowTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i MaintainWindowTimeoutsArgs) ToMaintainWindowTimeoutsPtrOutputWithContext(ctx context.Context) MaintainWindowTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MaintainWindowTimeoutsOutput).ToMaintainWindowTimeoutsPtrOutputWithContext(ctx)
+}
+
+// MaintainWindowTimeoutsPtrInput is an input type that accepts MaintainWindowTimeoutsArgs, MaintainWindowTimeoutsPtr and MaintainWindowTimeoutsPtrOutput values.
+// You can construct a concrete instance of `MaintainWindowTimeoutsPtrInput` via:
+//
+//	        MaintainWindowTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type MaintainWindowTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToMaintainWindowTimeoutsPtrOutput() MaintainWindowTimeoutsPtrOutput
+	ToMaintainWindowTimeoutsPtrOutputWithContext(context.Context) MaintainWindowTimeoutsPtrOutput
+}
+
+type maintainWindowTimeoutsPtrType MaintainWindowTimeoutsArgs
+
+func MaintainWindowTimeoutsPtr(v *MaintainWindowTimeoutsArgs) MaintainWindowTimeoutsPtrInput {
+	return (*maintainWindowTimeoutsPtrType)(v)
+}
+
+func (*maintainWindowTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**MaintainWindowTimeouts)(nil)).Elem()
+}
+
+func (i *maintainWindowTimeoutsPtrType) ToMaintainWindowTimeoutsPtrOutput() MaintainWindowTimeoutsPtrOutput {
+	return i.ToMaintainWindowTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *maintainWindowTimeoutsPtrType) ToMaintainWindowTimeoutsPtrOutputWithContext(ctx context.Context) MaintainWindowTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MaintainWindowTimeoutsPtrOutput)
+}
+
+type MaintainWindowTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (MaintainWindowTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*MaintainWindowTimeouts)(nil)).Elem()
+}
+
+func (o MaintainWindowTimeoutsOutput) ToMaintainWindowTimeoutsOutput() MaintainWindowTimeoutsOutput {
+	return o
+}
+
+func (o MaintainWindowTimeoutsOutput) ToMaintainWindowTimeoutsOutputWithContext(ctx context.Context) MaintainWindowTimeoutsOutput {
+	return o
+}
+
+func (o MaintainWindowTimeoutsOutput) ToMaintainWindowTimeoutsPtrOutput() MaintainWindowTimeoutsPtrOutput {
+	return o.ToMaintainWindowTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o MaintainWindowTimeoutsOutput) ToMaintainWindowTimeoutsPtrOutputWithContext(ctx context.Context) MaintainWindowTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v MaintainWindowTimeouts) *MaintainWindowTimeouts {
+		return &v
+	}).(MaintainWindowTimeoutsPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o MaintainWindowTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v MaintainWindowTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o MaintainWindowTimeoutsOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v MaintainWindowTimeouts) *string { return v.Delete }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+func (o MaintainWindowTimeoutsOutput) Read() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v MaintainWindowTimeouts) *string { return v.Read }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o MaintainWindowTimeoutsOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v MaintainWindowTimeouts) *string { return v.Update }).(pulumi.StringPtrOutput)
+}
+
+type MaintainWindowTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (MaintainWindowTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**MaintainWindowTimeouts)(nil)).Elem()
+}
+
+func (o MaintainWindowTimeoutsPtrOutput) ToMaintainWindowTimeoutsPtrOutput() MaintainWindowTimeoutsPtrOutput {
+	return o
+}
+
+func (o MaintainWindowTimeoutsPtrOutput) ToMaintainWindowTimeoutsPtrOutputWithContext(ctx context.Context) MaintainWindowTimeoutsPtrOutput {
+	return o
+}
+
+func (o MaintainWindowTimeoutsPtrOutput) Elem() MaintainWindowTimeoutsOutput {
+	return o.ApplyT(func(v *MaintainWindowTimeouts) MaintainWindowTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret MaintainWindowTimeouts
+		return ret
+	}).(MaintainWindowTimeoutsOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o MaintainWindowTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *MaintainWindowTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o MaintainWindowTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *MaintainWindowTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+func (o MaintainWindowTimeoutsPtrOutput) Read() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *MaintainWindowTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Read
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o MaintainWindowTimeoutsPtrOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *MaintainWindowTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Update
 	}).(pulumi.StringPtrOutput)
 }
 
@@ -10610,14 +14385,17 @@ func (o MetricRuleBlackListMetricArrayOutput) Index(i pulumi.IntInput) MetricRul
 
 type MetricRuleTemplateAlertTemplate struct {
 	// The abbreviation of the Alibaba Cloud service name.
+	//
 	// > **NOTE:** To obtain the abbreviation of an Alibaba Cloud service name, call the [DescribeProjectMeta](https://www.alibabacloud.com/help/en/cms/developer-reference/api-cms-2019-01-01-describeprojectmeta) operation. The metricCategory tag in the Labels response parameter indicates the abbreviation of the Alibaba Cloud service name.
 	Category string `pulumi:"category"`
 	// The information about the trigger condition based on the alert level. See `escalations` below.
 	Escalations *MetricRuleTemplateAlertTemplateEscalations `pulumi:"escalations"`
 	// The name of the metric.
+	//
 	// > **NOTE:** For more information, see [DescribeMetricMetaList](https://www.alibabacloud.com/help/doc-detail/98846.htm) or [Appendix 1: Metrics](https://www.alibabacloud.com/help/doc-detail/28619.htm).
 	MetricName string `pulumi:"metricName"`
 	// The namespace of the cloud service.
+	//
 	// > **NOTE:** For more information, see [DescribeMetricMetaList](https://www.alibabacloud.com/help/doc-detail/98846.htm) or [Appendix 1: Metrics](https://www.alibabacloud.com/help/doc-detail/28619.htm).
 	Namespace string `pulumi:"namespace"`
 	// The name of the alert rule.
@@ -10639,14 +14417,17 @@ type MetricRuleTemplateAlertTemplateInput interface {
 
 type MetricRuleTemplateAlertTemplateArgs struct {
 	// The abbreviation of the Alibaba Cloud service name.
+	//
 	// > **NOTE:** To obtain the abbreviation of an Alibaba Cloud service name, call the [DescribeProjectMeta](https://www.alibabacloud.com/help/en/cms/developer-reference/api-cms-2019-01-01-describeprojectmeta) operation. The metricCategory tag in the Labels response parameter indicates the abbreviation of the Alibaba Cloud service name.
 	Category pulumi.StringInput `pulumi:"category"`
 	// The information about the trigger condition based on the alert level. See `escalations` below.
 	Escalations MetricRuleTemplateAlertTemplateEscalationsPtrInput `pulumi:"escalations"`
 	// The name of the metric.
+	//
 	// > **NOTE:** For more information, see [DescribeMetricMetaList](https://www.alibabacloud.com/help/doc-detail/98846.htm) or [Appendix 1: Metrics](https://www.alibabacloud.com/help/doc-detail/28619.htm).
 	MetricName pulumi.StringInput `pulumi:"metricName"`
 	// The namespace of the cloud service.
+	//
 	// > **NOTE:** For more information, see [DescribeMetricMetaList](https://www.alibabacloud.com/help/doc-detail/98846.htm) or [Appendix 1: Metrics](https://www.alibabacloud.com/help/doc-detail/28619.htm).
 	Namespace pulumi.StringInput `pulumi:"namespace"`
 	// The name of the alert rule.
@@ -10707,6 +14488,7 @@ func (o MetricRuleTemplateAlertTemplateOutput) ToMetricRuleTemplateAlertTemplate
 }
 
 // The abbreviation of the Alibaba Cloud service name.
+//
 // > **NOTE:** To obtain the abbreviation of an Alibaba Cloud service name, call the [DescribeProjectMeta](https://www.alibabacloud.com/help/en/cms/developer-reference/api-cms-2019-01-01-describeprojectmeta) operation. The metricCategory tag in the Labels response parameter indicates the abbreviation of the Alibaba Cloud service name.
 func (o MetricRuleTemplateAlertTemplateOutput) Category() pulumi.StringOutput {
 	return o.ApplyT(func(v MetricRuleTemplateAlertTemplate) string { return v.Category }).(pulumi.StringOutput)
@@ -10720,12 +14502,14 @@ func (o MetricRuleTemplateAlertTemplateOutput) Escalations() MetricRuleTemplateA
 }
 
 // The name of the metric.
+//
 // > **NOTE:** For more information, see [DescribeMetricMetaList](https://www.alibabacloud.com/help/doc-detail/98846.htm) or [Appendix 1: Metrics](https://www.alibabacloud.com/help/doc-detail/28619.htm).
 func (o MetricRuleTemplateAlertTemplateOutput) MetricName() pulumi.StringOutput {
 	return o.ApplyT(func(v MetricRuleTemplateAlertTemplate) string { return v.MetricName }).(pulumi.StringOutput)
 }
 
 // The namespace of the cloud service.
+//
 // > **NOTE:** For more information, see [DescribeMetricMetaList](https://www.alibabacloud.com/help/doc-detail/98846.htm) or [Appendix 1: Metrics](https://www.alibabacloud.com/help/doc-detail/28619.htm).
 func (o MetricRuleTemplateAlertTemplateOutput) Namespace() pulumi.StringOutput {
 	return o.ApplyT(func(v MetricRuleTemplateAlertTemplate) string { return v.Namespace }).(pulumi.StringOutput)
@@ -13095,16 +16879,1416 @@ func (o SlsGroupSlsGroupConfigArrayOutput) Index(i pulumi.IntInput) SlsGroupSlsG
 	}).(SlsGroupSlsGroupConfigOutput)
 }
 
+type SubscriptionAgentConfig struct {
+	// The identifier of the agent that handles the subscription events. Cms does not expose an OpenAPI action or a Terraform resource that creates or lists agents, so the value cannot be looked up. The Cms 2.0 console currently offers two preset agents: `agent-nis`, the Network Intelligence Service (NIS) agent, and `polardbx-agent`, the PolarDB-X intelligent diagnostics agent. More agents may be added, so these values are not an exhaustive list and the provider does not validate the value locally. Whether an agent is available to your account, region and workspace, and whether it requires an instance of the product it belongs to, depends on that agent. Configure `agentUuid`, at least one `routes` block, or both; a subscription configured with `agentUuid` reads back with `subscriptionType` set to `AI_AGENT`.
+	AgentUuid *string `pulumi:"agentUuid"`
+	// The routing configuration of the agent. At most 64 routes are supported. See `routes` below. The order of the routes is not significant.
+	Routes []SubscriptionAgentConfigRoute `pulumi:"routes"`
+}
+
+// SubscriptionAgentConfigInput is an input type that accepts SubscriptionAgentConfigArgs and SubscriptionAgentConfigOutput values.
+// You can construct a concrete instance of `SubscriptionAgentConfigInput` via:
+//
+//	SubscriptionAgentConfigArgs{...}
+type SubscriptionAgentConfigInput interface {
+	pulumi.Input
+
+	ToSubscriptionAgentConfigOutput() SubscriptionAgentConfigOutput
+	ToSubscriptionAgentConfigOutputWithContext(context.Context) SubscriptionAgentConfigOutput
+}
+
+type SubscriptionAgentConfigArgs struct {
+	// The identifier of the agent that handles the subscription events. Cms does not expose an OpenAPI action or a Terraform resource that creates or lists agents, so the value cannot be looked up. The Cms 2.0 console currently offers two preset agents: `agent-nis`, the Network Intelligence Service (NIS) agent, and `polardbx-agent`, the PolarDB-X intelligent diagnostics agent. More agents may be added, so these values are not an exhaustive list and the provider does not validate the value locally. Whether an agent is available to your account, region and workspace, and whether it requires an instance of the product it belongs to, depends on that agent. Configure `agentUuid`, at least one `routes` block, or both; a subscription configured with `agentUuid` reads back with `subscriptionType` set to `AI_AGENT`.
+	AgentUuid pulumi.StringPtrInput `pulumi:"agentUuid"`
+	// The routing configuration of the agent. At most 64 routes are supported. See `routes` below. The order of the routes is not significant.
+	Routes SubscriptionAgentConfigRouteArrayInput `pulumi:"routes"`
+}
+
+func (SubscriptionAgentConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SubscriptionAgentConfig)(nil)).Elem()
+}
+
+func (i SubscriptionAgentConfigArgs) ToSubscriptionAgentConfigOutput() SubscriptionAgentConfigOutput {
+	return i.ToSubscriptionAgentConfigOutputWithContext(context.Background())
+}
+
+func (i SubscriptionAgentConfigArgs) ToSubscriptionAgentConfigOutputWithContext(ctx context.Context) SubscriptionAgentConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SubscriptionAgentConfigOutput)
+}
+
+func (i SubscriptionAgentConfigArgs) ToSubscriptionAgentConfigPtrOutput() SubscriptionAgentConfigPtrOutput {
+	return i.ToSubscriptionAgentConfigPtrOutputWithContext(context.Background())
+}
+
+func (i SubscriptionAgentConfigArgs) ToSubscriptionAgentConfigPtrOutputWithContext(ctx context.Context) SubscriptionAgentConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SubscriptionAgentConfigOutput).ToSubscriptionAgentConfigPtrOutputWithContext(ctx)
+}
+
+// SubscriptionAgentConfigPtrInput is an input type that accepts SubscriptionAgentConfigArgs, SubscriptionAgentConfigPtr and SubscriptionAgentConfigPtrOutput values.
+// You can construct a concrete instance of `SubscriptionAgentConfigPtrInput` via:
+//
+//	        SubscriptionAgentConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type SubscriptionAgentConfigPtrInput interface {
+	pulumi.Input
+
+	ToSubscriptionAgentConfigPtrOutput() SubscriptionAgentConfigPtrOutput
+	ToSubscriptionAgentConfigPtrOutputWithContext(context.Context) SubscriptionAgentConfigPtrOutput
+}
+
+type subscriptionAgentConfigPtrType SubscriptionAgentConfigArgs
+
+func SubscriptionAgentConfigPtr(v *SubscriptionAgentConfigArgs) SubscriptionAgentConfigPtrInput {
+	return (*subscriptionAgentConfigPtrType)(v)
+}
+
+func (*subscriptionAgentConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**SubscriptionAgentConfig)(nil)).Elem()
+}
+
+func (i *subscriptionAgentConfigPtrType) ToSubscriptionAgentConfigPtrOutput() SubscriptionAgentConfigPtrOutput {
+	return i.ToSubscriptionAgentConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *subscriptionAgentConfigPtrType) ToSubscriptionAgentConfigPtrOutputWithContext(ctx context.Context) SubscriptionAgentConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SubscriptionAgentConfigPtrOutput)
+}
+
+type SubscriptionAgentConfigOutput struct{ *pulumi.OutputState }
+
+func (SubscriptionAgentConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SubscriptionAgentConfig)(nil)).Elem()
+}
+
+func (o SubscriptionAgentConfigOutput) ToSubscriptionAgentConfigOutput() SubscriptionAgentConfigOutput {
+	return o
+}
+
+func (o SubscriptionAgentConfigOutput) ToSubscriptionAgentConfigOutputWithContext(ctx context.Context) SubscriptionAgentConfigOutput {
+	return o
+}
+
+func (o SubscriptionAgentConfigOutput) ToSubscriptionAgentConfigPtrOutput() SubscriptionAgentConfigPtrOutput {
+	return o.ToSubscriptionAgentConfigPtrOutputWithContext(context.Background())
+}
+
+func (o SubscriptionAgentConfigOutput) ToSubscriptionAgentConfigPtrOutputWithContext(ctx context.Context) SubscriptionAgentConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v SubscriptionAgentConfig) *SubscriptionAgentConfig {
+		return &v
+	}).(SubscriptionAgentConfigPtrOutput)
+}
+
+// The identifier of the agent that handles the subscription events. Cms does not expose an OpenAPI action or a Terraform resource that creates or lists agents, so the value cannot be looked up. The Cms 2.0 console currently offers two preset agents: `agent-nis`, the Network Intelligence Service (NIS) agent, and `polardbx-agent`, the PolarDB-X intelligent diagnostics agent. More agents may be added, so these values are not an exhaustive list and the provider does not validate the value locally. Whether an agent is available to your account, region and workspace, and whether it requires an instance of the product it belongs to, depends on that agent. Configure `agentUuid`, at least one `routes` block, or both; a subscription configured with `agentUuid` reads back with `subscriptionType` set to `AI_AGENT`.
+func (o SubscriptionAgentConfigOutput) AgentUuid() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SubscriptionAgentConfig) *string { return v.AgentUuid }).(pulumi.StringPtrOutput)
+}
+
+// The routing configuration of the agent. At most 64 routes are supported. See `routes` below. The order of the routes is not significant.
+func (o SubscriptionAgentConfigOutput) Routes() SubscriptionAgentConfigRouteArrayOutput {
+	return o.ApplyT(func(v SubscriptionAgentConfig) []SubscriptionAgentConfigRoute { return v.Routes }).(SubscriptionAgentConfigRouteArrayOutput)
+}
+
+type SubscriptionAgentConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (SubscriptionAgentConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**SubscriptionAgentConfig)(nil)).Elem()
+}
+
+func (o SubscriptionAgentConfigPtrOutput) ToSubscriptionAgentConfigPtrOutput() SubscriptionAgentConfigPtrOutput {
+	return o
+}
+
+func (o SubscriptionAgentConfigPtrOutput) ToSubscriptionAgentConfigPtrOutputWithContext(ctx context.Context) SubscriptionAgentConfigPtrOutput {
+	return o
+}
+
+func (o SubscriptionAgentConfigPtrOutput) Elem() SubscriptionAgentConfigOutput {
+	return o.ApplyT(func(v *SubscriptionAgentConfig) SubscriptionAgentConfig {
+		if v != nil {
+			return *v
+		}
+		var ret SubscriptionAgentConfig
+		return ret
+	}).(SubscriptionAgentConfigOutput)
+}
+
+// The identifier of the agent that handles the subscription events. Cms does not expose an OpenAPI action or a Terraform resource that creates or lists agents, so the value cannot be looked up. The Cms 2.0 console currently offers two preset agents: `agent-nis`, the Network Intelligence Service (NIS) agent, and `polardbx-agent`, the PolarDB-X intelligent diagnostics agent. More agents may be added, so these values are not an exhaustive list and the provider does not validate the value locally. Whether an agent is available to your account, region and workspace, and whether it requires an instance of the product it belongs to, depends on that agent. Configure `agentUuid`, at least one `routes` block, or both; a subscription configured with `agentUuid` reads back with `subscriptionType` set to `AI_AGENT`.
+func (o SubscriptionAgentConfigPtrOutput) AgentUuid() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SubscriptionAgentConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.AgentUuid
+	}).(pulumi.StringPtrOutput)
+}
+
+// The routing configuration of the agent. At most 64 routes are supported. See `routes` below. The order of the routes is not significant.
+func (o SubscriptionAgentConfigPtrOutput) Routes() SubscriptionAgentConfigRouteArrayOutput {
+	return o.ApplyT(func(v *SubscriptionAgentConfig) []SubscriptionAgentConfigRoute {
+		if v == nil {
+			return nil
+		}
+		return v.Routes
+	}).(SubscriptionAgentConfigRouteArrayOutput)
+}
+
+type SubscriptionAgentConfigRoute struct {
+	// The notification channels. At most 32 channels are supported per route. See `channels` below. The order of the channels is not significant.
+	Channels []SubscriptionAgentConfigRouteChannel `pulumi:"channels"`
+	// The time window in which the route is effective. At most one block is supported. See `effectTimeRange` below.
+	EffectTimeRange *SubscriptionAgentConfigRouteEffectTimeRange `pulumi:"effectTimeRange"`
+}
+
+// SubscriptionAgentConfigRouteInput is an input type that accepts SubscriptionAgentConfigRouteArgs and SubscriptionAgentConfigRouteOutput values.
+// You can construct a concrete instance of `SubscriptionAgentConfigRouteInput` via:
+//
+//	SubscriptionAgentConfigRouteArgs{...}
+type SubscriptionAgentConfigRouteInput interface {
+	pulumi.Input
+
+	ToSubscriptionAgentConfigRouteOutput() SubscriptionAgentConfigRouteOutput
+	ToSubscriptionAgentConfigRouteOutputWithContext(context.Context) SubscriptionAgentConfigRouteOutput
+}
+
+type SubscriptionAgentConfigRouteArgs struct {
+	// The notification channels. At most 32 channels are supported per route. See `channels` below. The order of the channels is not significant.
+	Channels SubscriptionAgentConfigRouteChannelArrayInput `pulumi:"channels"`
+	// The time window in which the route is effective. At most one block is supported. See `effectTimeRange` below.
+	EffectTimeRange SubscriptionAgentConfigRouteEffectTimeRangePtrInput `pulumi:"effectTimeRange"`
+}
+
+func (SubscriptionAgentConfigRouteArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SubscriptionAgentConfigRoute)(nil)).Elem()
+}
+
+func (i SubscriptionAgentConfigRouteArgs) ToSubscriptionAgentConfigRouteOutput() SubscriptionAgentConfigRouteOutput {
+	return i.ToSubscriptionAgentConfigRouteOutputWithContext(context.Background())
+}
+
+func (i SubscriptionAgentConfigRouteArgs) ToSubscriptionAgentConfigRouteOutputWithContext(ctx context.Context) SubscriptionAgentConfigRouteOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SubscriptionAgentConfigRouteOutput)
+}
+
+// SubscriptionAgentConfigRouteArrayInput is an input type that accepts SubscriptionAgentConfigRouteArray and SubscriptionAgentConfigRouteArrayOutput values.
+// You can construct a concrete instance of `SubscriptionAgentConfigRouteArrayInput` via:
+//
+//	SubscriptionAgentConfigRouteArray{ SubscriptionAgentConfigRouteArgs{...} }
+type SubscriptionAgentConfigRouteArrayInput interface {
+	pulumi.Input
+
+	ToSubscriptionAgentConfigRouteArrayOutput() SubscriptionAgentConfigRouteArrayOutput
+	ToSubscriptionAgentConfigRouteArrayOutputWithContext(context.Context) SubscriptionAgentConfigRouteArrayOutput
+}
+
+type SubscriptionAgentConfigRouteArray []SubscriptionAgentConfigRouteInput
+
+func (SubscriptionAgentConfigRouteArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]SubscriptionAgentConfigRoute)(nil)).Elem()
+}
+
+func (i SubscriptionAgentConfigRouteArray) ToSubscriptionAgentConfigRouteArrayOutput() SubscriptionAgentConfigRouteArrayOutput {
+	return i.ToSubscriptionAgentConfigRouteArrayOutputWithContext(context.Background())
+}
+
+func (i SubscriptionAgentConfigRouteArray) ToSubscriptionAgentConfigRouteArrayOutputWithContext(ctx context.Context) SubscriptionAgentConfigRouteArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SubscriptionAgentConfigRouteArrayOutput)
+}
+
+type SubscriptionAgentConfigRouteOutput struct{ *pulumi.OutputState }
+
+func (SubscriptionAgentConfigRouteOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SubscriptionAgentConfigRoute)(nil)).Elem()
+}
+
+func (o SubscriptionAgentConfigRouteOutput) ToSubscriptionAgentConfigRouteOutput() SubscriptionAgentConfigRouteOutput {
+	return o
+}
+
+func (o SubscriptionAgentConfigRouteOutput) ToSubscriptionAgentConfigRouteOutputWithContext(ctx context.Context) SubscriptionAgentConfigRouteOutput {
+	return o
+}
+
+// The notification channels. At most 32 channels are supported per route. See `channels` below. The order of the channels is not significant.
+func (o SubscriptionAgentConfigRouteOutput) Channels() SubscriptionAgentConfigRouteChannelArrayOutput {
+	return o.ApplyT(func(v SubscriptionAgentConfigRoute) []SubscriptionAgentConfigRouteChannel { return v.Channels }).(SubscriptionAgentConfigRouteChannelArrayOutput)
+}
+
+// The time window in which the route is effective. At most one block is supported. See `effectTimeRange` below.
+func (o SubscriptionAgentConfigRouteOutput) EffectTimeRange() SubscriptionAgentConfigRouteEffectTimeRangePtrOutput {
+	return o.ApplyT(func(v SubscriptionAgentConfigRoute) *SubscriptionAgentConfigRouteEffectTimeRange {
+		return v.EffectTimeRange
+	}).(SubscriptionAgentConfigRouteEffectTimeRangePtrOutput)
+}
+
+type SubscriptionAgentConfigRouteArrayOutput struct{ *pulumi.OutputState }
+
+func (SubscriptionAgentConfigRouteArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]SubscriptionAgentConfigRoute)(nil)).Elem()
+}
+
+func (o SubscriptionAgentConfigRouteArrayOutput) ToSubscriptionAgentConfigRouteArrayOutput() SubscriptionAgentConfigRouteArrayOutput {
+	return o
+}
+
+func (o SubscriptionAgentConfigRouteArrayOutput) ToSubscriptionAgentConfigRouteArrayOutputWithContext(ctx context.Context) SubscriptionAgentConfigRouteArrayOutput {
+	return o
+}
+
+func (o SubscriptionAgentConfigRouteArrayOutput) Index(i pulumi.IntInput) SubscriptionAgentConfigRouteOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) SubscriptionAgentConfigRoute {
+		return vs[0].([]SubscriptionAgentConfigRoute)[vs[1].(int)]
+	}).(SubscriptionAgentConfigRouteOutput)
+}
+
+type SubscriptionAgentConfigRouteChannel struct {
+	// The channel type. Valid values: `WEBHOOK`, `DING`, `WEIXIN`, `FEISHU`, `SLACK`, `TEAMS`, `DING_COOL_APP`, `CONTACT`, `GROUP` and `DUTY`.
+	ChannelType *string `pulumi:"channelType"`
+	// The enabled sub channels of a `CONTACT`, `GROUP` or `DUTY` channel, for example `EMAIL`, `SMS`, `VOICE`, `DING`, `WEIXIN`, `FEISHU` or `WEBHOOK`. Required when `channelType` is `CONTACT`, `GROUP` or `DUTY`; the configuration is rejected locally when it is omitted. The order of the sub channels is not significant.
+	EnabledSubChannels []string `pulumi:"enabledSubChannels"`
+	// The receiver identifiers of the channel. It may be omitted for agent routes that do not require explicit receiver identifiers; an agent `WEBHOOK` route is valid without this list. When set, provide at least one item and at most 100 receivers; the order is not significant. `ListAlertWebhooks` and `ListAlertRobots` accept a `workspace` filter when you need to list receivers visible in a particular workspace. The CMS 1.0 `cms.AlarmContact` and `cms.AlarmContactGroup` resources manage CMS 1.0 contact objects and do not provide the CMS 2.0 identifiers used here. For channels that require explicit receiver identifiers, obtain the value from the Cms 2.0 OpenAPI or console:
+	// * `WEBHOOK`: the `id` of an `cms.AlertWebhook` resource. Create the webhook in the same configuration and reference its ID directly, or use the `webhookId` of an existing webhook listed by `ListAlertWebhooks`.
+	// * `DING`, `WEIXIN`, `FEISHU`, `SLACK`, `DING_COOL_APP`: the `robotId` of a robot listed by `ListAlertRobots`. The `types` filter of that action accepts exactly these channel types.
+	// * `TEAMS`: create a Teams robot with `CreateAlertRobot` using `type=TEAMS` and use the returned `alertRobotId` as the receiver. The `types` filter of `ListAlertRobots` does not accept `TEAMS`, so do not use that filter to look up the ID.
+	// * `CONTACT`: the contact ID listed by `ListContacts`. `GROUP`: the contact group ID listed by `ListContactGroups`. `DUTY`: the `oncallScheduleId` of an on-call schedule listed by `ListOncallSchedules`, which accepts an optional `workspace` filter.
+	Receivers []string `pulumi:"receivers"`
+}
+
+// SubscriptionAgentConfigRouteChannelInput is an input type that accepts SubscriptionAgentConfigRouteChannelArgs and SubscriptionAgentConfigRouteChannelOutput values.
+// You can construct a concrete instance of `SubscriptionAgentConfigRouteChannelInput` via:
+//
+//	SubscriptionAgentConfigRouteChannelArgs{...}
+type SubscriptionAgentConfigRouteChannelInput interface {
+	pulumi.Input
+
+	ToSubscriptionAgentConfigRouteChannelOutput() SubscriptionAgentConfigRouteChannelOutput
+	ToSubscriptionAgentConfigRouteChannelOutputWithContext(context.Context) SubscriptionAgentConfigRouteChannelOutput
+}
+
+type SubscriptionAgentConfigRouteChannelArgs struct {
+	// The channel type. Valid values: `WEBHOOK`, `DING`, `WEIXIN`, `FEISHU`, `SLACK`, `TEAMS`, `DING_COOL_APP`, `CONTACT`, `GROUP` and `DUTY`.
+	ChannelType pulumi.StringPtrInput `pulumi:"channelType"`
+	// The enabled sub channels of a `CONTACT`, `GROUP` or `DUTY` channel, for example `EMAIL`, `SMS`, `VOICE`, `DING`, `WEIXIN`, `FEISHU` or `WEBHOOK`. Required when `channelType` is `CONTACT`, `GROUP` or `DUTY`; the configuration is rejected locally when it is omitted. The order of the sub channels is not significant.
+	EnabledSubChannels pulumi.StringArrayInput `pulumi:"enabledSubChannels"`
+	// The receiver identifiers of the channel. It may be omitted for agent routes that do not require explicit receiver identifiers; an agent `WEBHOOK` route is valid without this list. When set, provide at least one item and at most 100 receivers; the order is not significant. `ListAlertWebhooks` and `ListAlertRobots` accept a `workspace` filter when you need to list receivers visible in a particular workspace. The CMS 1.0 `cms.AlarmContact` and `cms.AlarmContactGroup` resources manage CMS 1.0 contact objects and do not provide the CMS 2.0 identifiers used here. For channels that require explicit receiver identifiers, obtain the value from the Cms 2.0 OpenAPI or console:
+	// * `WEBHOOK`: the `id` of an `cms.AlertWebhook` resource. Create the webhook in the same configuration and reference its ID directly, or use the `webhookId` of an existing webhook listed by `ListAlertWebhooks`.
+	// * `DING`, `WEIXIN`, `FEISHU`, `SLACK`, `DING_COOL_APP`: the `robotId` of a robot listed by `ListAlertRobots`. The `types` filter of that action accepts exactly these channel types.
+	// * `TEAMS`: create a Teams robot with `CreateAlertRobot` using `type=TEAMS` and use the returned `alertRobotId` as the receiver. The `types` filter of `ListAlertRobots` does not accept `TEAMS`, so do not use that filter to look up the ID.
+	// * `CONTACT`: the contact ID listed by `ListContacts`. `GROUP`: the contact group ID listed by `ListContactGroups`. `DUTY`: the `oncallScheduleId` of an on-call schedule listed by `ListOncallSchedules`, which accepts an optional `workspace` filter.
+	Receivers pulumi.StringArrayInput `pulumi:"receivers"`
+}
+
+func (SubscriptionAgentConfigRouteChannelArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SubscriptionAgentConfigRouteChannel)(nil)).Elem()
+}
+
+func (i SubscriptionAgentConfigRouteChannelArgs) ToSubscriptionAgentConfigRouteChannelOutput() SubscriptionAgentConfigRouteChannelOutput {
+	return i.ToSubscriptionAgentConfigRouteChannelOutputWithContext(context.Background())
+}
+
+func (i SubscriptionAgentConfigRouteChannelArgs) ToSubscriptionAgentConfigRouteChannelOutputWithContext(ctx context.Context) SubscriptionAgentConfigRouteChannelOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SubscriptionAgentConfigRouteChannelOutput)
+}
+
+// SubscriptionAgentConfigRouteChannelArrayInput is an input type that accepts SubscriptionAgentConfigRouteChannelArray and SubscriptionAgentConfigRouteChannelArrayOutput values.
+// You can construct a concrete instance of `SubscriptionAgentConfigRouteChannelArrayInput` via:
+//
+//	SubscriptionAgentConfigRouteChannelArray{ SubscriptionAgentConfigRouteChannelArgs{...} }
+type SubscriptionAgentConfigRouteChannelArrayInput interface {
+	pulumi.Input
+
+	ToSubscriptionAgentConfigRouteChannelArrayOutput() SubscriptionAgentConfigRouteChannelArrayOutput
+	ToSubscriptionAgentConfigRouteChannelArrayOutputWithContext(context.Context) SubscriptionAgentConfigRouteChannelArrayOutput
+}
+
+type SubscriptionAgentConfigRouteChannelArray []SubscriptionAgentConfigRouteChannelInput
+
+func (SubscriptionAgentConfigRouteChannelArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]SubscriptionAgentConfigRouteChannel)(nil)).Elem()
+}
+
+func (i SubscriptionAgentConfigRouteChannelArray) ToSubscriptionAgentConfigRouteChannelArrayOutput() SubscriptionAgentConfigRouteChannelArrayOutput {
+	return i.ToSubscriptionAgentConfigRouteChannelArrayOutputWithContext(context.Background())
+}
+
+func (i SubscriptionAgentConfigRouteChannelArray) ToSubscriptionAgentConfigRouteChannelArrayOutputWithContext(ctx context.Context) SubscriptionAgentConfigRouteChannelArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SubscriptionAgentConfigRouteChannelArrayOutput)
+}
+
+type SubscriptionAgentConfigRouteChannelOutput struct{ *pulumi.OutputState }
+
+func (SubscriptionAgentConfigRouteChannelOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SubscriptionAgentConfigRouteChannel)(nil)).Elem()
+}
+
+func (o SubscriptionAgentConfigRouteChannelOutput) ToSubscriptionAgentConfigRouteChannelOutput() SubscriptionAgentConfigRouteChannelOutput {
+	return o
+}
+
+func (o SubscriptionAgentConfigRouteChannelOutput) ToSubscriptionAgentConfigRouteChannelOutputWithContext(ctx context.Context) SubscriptionAgentConfigRouteChannelOutput {
+	return o
+}
+
+// The channel type. Valid values: `WEBHOOK`, `DING`, `WEIXIN`, `FEISHU`, `SLACK`, `TEAMS`, `DING_COOL_APP`, `CONTACT`, `GROUP` and `DUTY`.
+func (o SubscriptionAgentConfigRouteChannelOutput) ChannelType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SubscriptionAgentConfigRouteChannel) *string { return v.ChannelType }).(pulumi.StringPtrOutput)
+}
+
+// The enabled sub channels of a `CONTACT`, `GROUP` or `DUTY` channel, for example `EMAIL`, `SMS`, `VOICE`, `DING`, `WEIXIN`, `FEISHU` or `WEBHOOK`. Required when `channelType` is `CONTACT`, `GROUP` or `DUTY`; the configuration is rejected locally when it is omitted. The order of the sub channels is not significant.
+func (o SubscriptionAgentConfigRouteChannelOutput) EnabledSubChannels() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v SubscriptionAgentConfigRouteChannel) []string { return v.EnabledSubChannels }).(pulumi.StringArrayOutput)
+}
+
+// The receiver identifiers of the channel. It may be omitted for agent routes that do not require explicit receiver identifiers; an agent `WEBHOOK` route is valid without this list. When set, provide at least one item and at most 100 receivers; the order is not significant. `ListAlertWebhooks` and `ListAlertRobots` accept a `workspace` filter when you need to list receivers visible in a particular workspace. The CMS 1.0 `cms.AlarmContact` and `cms.AlarmContactGroup` resources manage CMS 1.0 contact objects and do not provide the CMS 2.0 identifiers used here. For channels that require explicit receiver identifiers, obtain the value from the Cms 2.0 OpenAPI or console:
+// * `WEBHOOK`: the `id` of an `cms.AlertWebhook` resource. Create the webhook in the same configuration and reference its ID directly, or use the `webhookId` of an existing webhook listed by `ListAlertWebhooks`.
+// * `DING`, `WEIXIN`, `FEISHU`, `SLACK`, `DING_COOL_APP`: the `robotId` of a robot listed by `ListAlertRobots`. The `types` filter of that action accepts exactly these channel types.
+// * `TEAMS`: create a Teams robot with `CreateAlertRobot` using `type=TEAMS` and use the returned `alertRobotId` as the receiver. The `types` filter of `ListAlertRobots` does not accept `TEAMS`, so do not use that filter to look up the ID.
+// * `CONTACT`: the contact ID listed by `ListContacts`. `GROUP`: the contact group ID listed by `ListContactGroups`. `DUTY`: the `oncallScheduleId` of an on-call schedule listed by `ListOncallSchedules`, which accepts an optional `workspace` filter.
+func (o SubscriptionAgentConfigRouteChannelOutput) Receivers() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v SubscriptionAgentConfigRouteChannel) []string { return v.Receivers }).(pulumi.StringArrayOutput)
+}
+
+type SubscriptionAgentConfigRouteChannelArrayOutput struct{ *pulumi.OutputState }
+
+func (SubscriptionAgentConfigRouteChannelArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]SubscriptionAgentConfigRouteChannel)(nil)).Elem()
+}
+
+func (o SubscriptionAgentConfigRouteChannelArrayOutput) ToSubscriptionAgentConfigRouteChannelArrayOutput() SubscriptionAgentConfigRouteChannelArrayOutput {
+	return o
+}
+
+func (o SubscriptionAgentConfigRouteChannelArrayOutput) ToSubscriptionAgentConfigRouteChannelArrayOutputWithContext(ctx context.Context) SubscriptionAgentConfigRouteChannelArrayOutput {
+	return o
+}
+
+func (o SubscriptionAgentConfigRouteChannelArrayOutput) Index(i pulumi.IntInput) SubscriptionAgentConfigRouteChannelOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) SubscriptionAgentConfigRouteChannel {
+		return vs[0].([]SubscriptionAgentConfigRouteChannel)[vs[1].(int)]
+	}).(SubscriptionAgentConfigRouteChannelOutput)
+}
+
+type SubscriptionAgentConfigRouteEffectTimeRange struct {
+	// The effective days of a week. Valid values: `0-6`, where `0` is Sunday. The order of the days is not significant.
+	DayInWeeks []int `pulumi:"dayInWeeks"`
+	// The end time of the window in minutes from 00:00. Valid values: `0` to `1439`.
+	EndTimeInMinute *int `pulumi:"endTimeInMinute"`
+	// The start time of the window in minutes from 00:00. Valid values: `0` to `1438`.
+	StartTimeInMinute *int `pulumi:"startTimeInMinute"`
+	// The IANA time zone of the time window, for example `Asia/Shanghai`.
+	TimeZone *string `pulumi:"timeZone"`
+}
+
+// SubscriptionAgentConfigRouteEffectTimeRangeInput is an input type that accepts SubscriptionAgentConfigRouteEffectTimeRangeArgs and SubscriptionAgentConfigRouteEffectTimeRangeOutput values.
+// You can construct a concrete instance of `SubscriptionAgentConfigRouteEffectTimeRangeInput` via:
+//
+//	SubscriptionAgentConfigRouteEffectTimeRangeArgs{...}
+type SubscriptionAgentConfigRouteEffectTimeRangeInput interface {
+	pulumi.Input
+
+	ToSubscriptionAgentConfigRouteEffectTimeRangeOutput() SubscriptionAgentConfigRouteEffectTimeRangeOutput
+	ToSubscriptionAgentConfigRouteEffectTimeRangeOutputWithContext(context.Context) SubscriptionAgentConfigRouteEffectTimeRangeOutput
+}
+
+type SubscriptionAgentConfigRouteEffectTimeRangeArgs struct {
+	// The effective days of a week. Valid values: `0-6`, where `0` is Sunday. The order of the days is not significant.
+	DayInWeeks pulumi.IntArrayInput `pulumi:"dayInWeeks"`
+	// The end time of the window in minutes from 00:00. Valid values: `0` to `1439`.
+	EndTimeInMinute pulumi.IntPtrInput `pulumi:"endTimeInMinute"`
+	// The start time of the window in minutes from 00:00. Valid values: `0` to `1438`.
+	StartTimeInMinute pulumi.IntPtrInput `pulumi:"startTimeInMinute"`
+	// The IANA time zone of the time window, for example `Asia/Shanghai`.
+	TimeZone pulumi.StringPtrInput `pulumi:"timeZone"`
+}
+
+func (SubscriptionAgentConfigRouteEffectTimeRangeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SubscriptionAgentConfigRouteEffectTimeRange)(nil)).Elem()
+}
+
+func (i SubscriptionAgentConfigRouteEffectTimeRangeArgs) ToSubscriptionAgentConfigRouteEffectTimeRangeOutput() SubscriptionAgentConfigRouteEffectTimeRangeOutput {
+	return i.ToSubscriptionAgentConfigRouteEffectTimeRangeOutputWithContext(context.Background())
+}
+
+func (i SubscriptionAgentConfigRouteEffectTimeRangeArgs) ToSubscriptionAgentConfigRouteEffectTimeRangeOutputWithContext(ctx context.Context) SubscriptionAgentConfigRouteEffectTimeRangeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SubscriptionAgentConfigRouteEffectTimeRangeOutput)
+}
+
+func (i SubscriptionAgentConfigRouteEffectTimeRangeArgs) ToSubscriptionAgentConfigRouteEffectTimeRangePtrOutput() SubscriptionAgentConfigRouteEffectTimeRangePtrOutput {
+	return i.ToSubscriptionAgentConfigRouteEffectTimeRangePtrOutputWithContext(context.Background())
+}
+
+func (i SubscriptionAgentConfigRouteEffectTimeRangeArgs) ToSubscriptionAgentConfigRouteEffectTimeRangePtrOutputWithContext(ctx context.Context) SubscriptionAgentConfigRouteEffectTimeRangePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SubscriptionAgentConfigRouteEffectTimeRangeOutput).ToSubscriptionAgentConfigRouteEffectTimeRangePtrOutputWithContext(ctx)
+}
+
+// SubscriptionAgentConfigRouteEffectTimeRangePtrInput is an input type that accepts SubscriptionAgentConfigRouteEffectTimeRangeArgs, SubscriptionAgentConfigRouteEffectTimeRangePtr and SubscriptionAgentConfigRouteEffectTimeRangePtrOutput values.
+// You can construct a concrete instance of `SubscriptionAgentConfigRouteEffectTimeRangePtrInput` via:
+//
+//	        SubscriptionAgentConfigRouteEffectTimeRangeArgs{...}
+//
+//	or:
+//
+//	        nil
+type SubscriptionAgentConfigRouteEffectTimeRangePtrInput interface {
+	pulumi.Input
+
+	ToSubscriptionAgentConfigRouteEffectTimeRangePtrOutput() SubscriptionAgentConfigRouteEffectTimeRangePtrOutput
+	ToSubscriptionAgentConfigRouteEffectTimeRangePtrOutputWithContext(context.Context) SubscriptionAgentConfigRouteEffectTimeRangePtrOutput
+}
+
+type subscriptionAgentConfigRouteEffectTimeRangePtrType SubscriptionAgentConfigRouteEffectTimeRangeArgs
+
+func SubscriptionAgentConfigRouteEffectTimeRangePtr(v *SubscriptionAgentConfigRouteEffectTimeRangeArgs) SubscriptionAgentConfigRouteEffectTimeRangePtrInput {
+	return (*subscriptionAgentConfigRouteEffectTimeRangePtrType)(v)
+}
+
+func (*subscriptionAgentConfigRouteEffectTimeRangePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**SubscriptionAgentConfigRouteEffectTimeRange)(nil)).Elem()
+}
+
+func (i *subscriptionAgentConfigRouteEffectTimeRangePtrType) ToSubscriptionAgentConfigRouteEffectTimeRangePtrOutput() SubscriptionAgentConfigRouteEffectTimeRangePtrOutput {
+	return i.ToSubscriptionAgentConfigRouteEffectTimeRangePtrOutputWithContext(context.Background())
+}
+
+func (i *subscriptionAgentConfigRouteEffectTimeRangePtrType) ToSubscriptionAgentConfigRouteEffectTimeRangePtrOutputWithContext(ctx context.Context) SubscriptionAgentConfigRouteEffectTimeRangePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SubscriptionAgentConfigRouteEffectTimeRangePtrOutput)
+}
+
+type SubscriptionAgentConfigRouteEffectTimeRangeOutput struct{ *pulumi.OutputState }
+
+func (SubscriptionAgentConfigRouteEffectTimeRangeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SubscriptionAgentConfigRouteEffectTimeRange)(nil)).Elem()
+}
+
+func (o SubscriptionAgentConfigRouteEffectTimeRangeOutput) ToSubscriptionAgentConfigRouteEffectTimeRangeOutput() SubscriptionAgentConfigRouteEffectTimeRangeOutput {
+	return o
+}
+
+func (o SubscriptionAgentConfigRouteEffectTimeRangeOutput) ToSubscriptionAgentConfigRouteEffectTimeRangeOutputWithContext(ctx context.Context) SubscriptionAgentConfigRouteEffectTimeRangeOutput {
+	return o
+}
+
+func (o SubscriptionAgentConfigRouteEffectTimeRangeOutput) ToSubscriptionAgentConfigRouteEffectTimeRangePtrOutput() SubscriptionAgentConfigRouteEffectTimeRangePtrOutput {
+	return o.ToSubscriptionAgentConfigRouteEffectTimeRangePtrOutputWithContext(context.Background())
+}
+
+func (o SubscriptionAgentConfigRouteEffectTimeRangeOutput) ToSubscriptionAgentConfigRouteEffectTimeRangePtrOutputWithContext(ctx context.Context) SubscriptionAgentConfigRouteEffectTimeRangePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v SubscriptionAgentConfigRouteEffectTimeRange) *SubscriptionAgentConfigRouteEffectTimeRange {
+		return &v
+	}).(SubscriptionAgentConfigRouteEffectTimeRangePtrOutput)
+}
+
+// The effective days of a week. Valid values: `0-6`, where `0` is Sunday. The order of the days is not significant.
+func (o SubscriptionAgentConfigRouteEffectTimeRangeOutput) DayInWeeks() pulumi.IntArrayOutput {
+	return o.ApplyT(func(v SubscriptionAgentConfigRouteEffectTimeRange) []int { return v.DayInWeeks }).(pulumi.IntArrayOutput)
+}
+
+// The end time of the window in minutes from 00:00. Valid values: `0` to `1439`.
+func (o SubscriptionAgentConfigRouteEffectTimeRangeOutput) EndTimeInMinute() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v SubscriptionAgentConfigRouteEffectTimeRange) *int { return v.EndTimeInMinute }).(pulumi.IntPtrOutput)
+}
+
+// The start time of the window in minutes from 00:00. Valid values: `0` to `1438`.
+func (o SubscriptionAgentConfigRouteEffectTimeRangeOutput) StartTimeInMinute() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v SubscriptionAgentConfigRouteEffectTimeRange) *int { return v.StartTimeInMinute }).(pulumi.IntPtrOutput)
+}
+
+// The IANA time zone of the time window, for example `Asia/Shanghai`.
+func (o SubscriptionAgentConfigRouteEffectTimeRangeOutput) TimeZone() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SubscriptionAgentConfigRouteEffectTimeRange) *string { return v.TimeZone }).(pulumi.StringPtrOutput)
+}
+
+type SubscriptionAgentConfigRouteEffectTimeRangePtrOutput struct{ *pulumi.OutputState }
+
+func (SubscriptionAgentConfigRouteEffectTimeRangePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**SubscriptionAgentConfigRouteEffectTimeRange)(nil)).Elem()
+}
+
+func (o SubscriptionAgentConfigRouteEffectTimeRangePtrOutput) ToSubscriptionAgentConfigRouteEffectTimeRangePtrOutput() SubscriptionAgentConfigRouteEffectTimeRangePtrOutput {
+	return o
+}
+
+func (o SubscriptionAgentConfigRouteEffectTimeRangePtrOutput) ToSubscriptionAgentConfigRouteEffectTimeRangePtrOutputWithContext(ctx context.Context) SubscriptionAgentConfigRouteEffectTimeRangePtrOutput {
+	return o
+}
+
+func (o SubscriptionAgentConfigRouteEffectTimeRangePtrOutput) Elem() SubscriptionAgentConfigRouteEffectTimeRangeOutput {
+	return o.ApplyT(func(v *SubscriptionAgentConfigRouteEffectTimeRange) SubscriptionAgentConfigRouteEffectTimeRange {
+		if v != nil {
+			return *v
+		}
+		var ret SubscriptionAgentConfigRouteEffectTimeRange
+		return ret
+	}).(SubscriptionAgentConfigRouteEffectTimeRangeOutput)
+}
+
+// The effective days of a week. Valid values: `0-6`, where `0` is Sunday. The order of the days is not significant.
+func (o SubscriptionAgentConfigRouteEffectTimeRangePtrOutput) DayInWeeks() pulumi.IntArrayOutput {
+	return o.ApplyT(func(v *SubscriptionAgentConfigRouteEffectTimeRange) []int {
+		if v == nil {
+			return nil
+		}
+		return v.DayInWeeks
+	}).(pulumi.IntArrayOutput)
+}
+
+// The end time of the window in minutes from 00:00. Valid values: `0` to `1439`.
+func (o SubscriptionAgentConfigRouteEffectTimeRangePtrOutput) EndTimeInMinute() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *SubscriptionAgentConfigRouteEffectTimeRange) *int {
+		if v == nil {
+			return nil
+		}
+		return v.EndTimeInMinute
+	}).(pulumi.IntPtrOutput)
+}
+
+// The start time of the window in minutes from 00:00. Valid values: `0` to `1438`.
+func (o SubscriptionAgentConfigRouteEffectTimeRangePtrOutput) StartTimeInMinute() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *SubscriptionAgentConfigRouteEffectTimeRange) *int {
+		if v == nil {
+			return nil
+		}
+		return v.StartTimeInMinute
+	}).(pulumi.IntPtrOutput)
+}
+
+// The IANA time zone of the time window, for example `Asia/Shanghai`.
+func (o SubscriptionAgentConfigRouteEffectTimeRangePtrOutput) TimeZone() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SubscriptionAgentConfigRouteEffectTimeRange) *string {
+		if v == nil {
+			return nil
+		}
+		return v.TimeZone
+	}).(pulumi.StringPtrOutput)
+}
+
+type SubscriptionFilterSetting struct {
+	// The event conditions. At most 100 conditions are supported. The order is significant: `expression` refers to a condition by its one-based position in this list. See `conditions` below.
+	Conditions []SubscriptionFilterSettingCondition `pulumi:"conditions"`
+	// The boolean expression over the conditions, for example `1 and 2 or 3`. Must not be set together with `relation`: the service ignores `relation` when `expression` is set, and the combination is rejected during `pulumi preview` when both values are known there.
+	Expression *string `pulumi:"expression"`
+	// The logical relation applied to all conditions when `expression` is empty. Valid values: `AND`, `OR`. The service echoes the relation it stores, so a configuration that omits this argument keeps the value read back from the service. A request that omits it still carries `AND`, the service default, so the filter is stored.
+	Relation *string `pulumi:"relation"`
+}
+
+// SubscriptionFilterSettingInput is an input type that accepts SubscriptionFilterSettingArgs and SubscriptionFilterSettingOutput values.
+// You can construct a concrete instance of `SubscriptionFilterSettingInput` via:
+//
+//	SubscriptionFilterSettingArgs{...}
+type SubscriptionFilterSettingInput interface {
+	pulumi.Input
+
+	ToSubscriptionFilterSettingOutput() SubscriptionFilterSettingOutput
+	ToSubscriptionFilterSettingOutputWithContext(context.Context) SubscriptionFilterSettingOutput
+}
+
+type SubscriptionFilterSettingArgs struct {
+	// The event conditions. At most 100 conditions are supported. The order is significant: `expression` refers to a condition by its one-based position in this list. See `conditions` below.
+	Conditions SubscriptionFilterSettingConditionArrayInput `pulumi:"conditions"`
+	// The boolean expression over the conditions, for example `1 and 2 or 3`. Must not be set together with `relation`: the service ignores `relation` when `expression` is set, and the combination is rejected during `pulumi preview` when both values are known there.
+	Expression pulumi.StringPtrInput `pulumi:"expression"`
+	// The logical relation applied to all conditions when `expression` is empty. Valid values: `AND`, `OR`. The service echoes the relation it stores, so a configuration that omits this argument keeps the value read back from the service. A request that omits it still carries `AND`, the service default, so the filter is stored.
+	Relation pulumi.StringPtrInput `pulumi:"relation"`
+}
+
+func (SubscriptionFilterSettingArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SubscriptionFilterSetting)(nil)).Elem()
+}
+
+func (i SubscriptionFilterSettingArgs) ToSubscriptionFilterSettingOutput() SubscriptionFilterSettingOutput {
+	return i.ToSubscriptionFilterSettingOutputWithContext(context.Background())
+}
+
+func (i SubscriptionFilterSettingArgs) ToSubscriptionFilterSettingOutputWithContext(ctx context.Context) SubscriptionFilterSettingOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SubscriptionFilterSettingOutput)
+}
+
+func (i SubscriptionFilterSettingArgs) ToSubscriptionFilterSettingPtrOutput() SubscriptionFilterSettingPtrOutput {
+	return i.ToSubscriptionFilterSettingPtrOutputWithContext(context.Background())
+}
+
+func (i SubscriptionFilterSettingArgs) ToSubscriptionFilterSettingPtrOutputWithContext(ctx context.Context) SubscriptionFilterSettingPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SubscriptionFilterSettingOutput).ToSubscriptionFilterSettingPtrOutputWithContext(ctx)
+}
+
+// SubscriptionFilterSettingPtrInput is an input type that accepts SubscriptionFilterSettingArgs, SubscriptionFilterSettingPtr and SubscriptionFilterSettingPtrOutput values.
+// You can construct a concrete instance of `SubscriptionFilterSettingPtrInput` via:
+//
+//	        SubscriptionFilterSettingArgs{...}
+//
+//	or:
+//
+//	        nil
+type SubscriptionFilterSettingPtrInput interface {
+	pulumi.Input
+
+	ToSubscriptionFilterSettingPtrOutput() SubscriptionFilterSettingPtrOutput
+	ToSubscriptionFilterSettingPtrOutputWithContext(context.Context) SubscriptionFilterSettingPtrOutput
+}
+
+type subscriptionFilterSettingPtrType SubscriptionFilterSettingArgs
+
+func SubscriptionFilterSettingPtr(v *SubscriptionFilterSettingArgs) SubscriptionFilterSettingPtrInput {
+	return (*subscriptionFilterSettingPtrType)(v)
+}
+
+func (*subscriptionFilterSettingPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**SubscriptionFilterSetting)(nil)).Elem()
+}
+
+func (i *subscriptionFilterSettingPtrType) ToSubscriptionFilterSettingPtrOutput() SubscriptionFilterSettingPtrOutput {
+	return i.ToSubscriptionFilterSettingPtrOutputWithContext(context.Background())
+}
+
+func (i *subscriptionFilterSettingPtrType) ToSubscriptionFilterSettingPtrOutputWithContext(ctx context.Context) SubscriptionFilterSettingPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SubscriptionFilterSettingPtrOutput)
+}
+
+type SubscriptionFilterSettingOutput struct{ *pulumi.OutputState }
+
+func (SubscriptionFilterSettingOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SubscriptionFilterSetting)(nil)).Elem()
+}
+
+func (o SubscriptionFilterSettingOutput) ToSubscriptionFilterSettingOutput() SubscriptionFilterSettingOutput {
+	return o
+}
+
+func (o SubscriptionFilterSettingOutput) ToSubscriptionFilterSettingOutputWithContext(ctx context.Context) SubscriptionFilterSettingOutput {
+	return o
+}
+
+func (o SubscriptionFilterSettingOutput) ToSubscriptionFilterSettingPtrOutput() SubscriptionFilterSettingPtrOutput {
+	return o.ToSubscriptionFilterSettingPtrOutputWithContext(context.Background())
+}
+
+func (o SubscriptionFilterSettingOutput) ToSubscriptionFilterSettingPtrOutputWithContext(ctx context.Context) SubscriptionFilterSettingPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v SubscriptionFilterSetting) *SubscriptionFilterSetting {
+		return &v
+	}).(SubscriptionFilterSettingPtrOutput)
+}
+
+// The event conditions. At most 100 conditions are supported. The order is significant: `expression` refers to a condition by its one-based position in this list. See `conditions` below.
+func (o SubscriptionFilterSettingOutput) Conditions() SubscriptionFilterSettingConditionArrayOutput {
+	return o.ApplyT(func(v SubscriptionFilterSetting) []SubscriptionFilterSettingCondition { return v.Conditions }).(SubscriptionFilterSettingConditionArrayOutput)
+}
+
+// The boolean expression over the conditions, for example `1 and 2 or 3`. Must not be set together with `relation`: the service ignores `relation` when `expression` is set, and the combination is rejected during `pulumi preview` when both values are known there.
+func (o SubscriptionFilterSettingOutput) Expression() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SubscriptionFilterSetting) *string { return v.Expression }).(pulumi.StringPtrOutput)
+}
+
+// The logical relation applied to all conditions when `expression` is empty. Valid values: `AND`, `OR`. The service echoes the relation it stores, so a configuration that omits this argument keeps the value read back from the service. A request that omits it still carries `AND`, the service default, so the filter is stored.
+func (o SubscriptionFilterSettingOutput) Relation() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SubscriptionFilterSetting) *string { return v.Relation }).(pulumi.StringPtrOutput)
+}
+
+type SubscriptionFilterSettingPtrOutput struct{ *pulumi.OutputState }
+
+func (SubscriptionFilterSettingPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**SubscriptionFilterSetting)(nil)).Elem()
+}
+
+func (o SubscriptionFilterSettingPtrOutput) ToSubscriptionFilterSettingPtrOutput() SubscriptionFilterSettingPtrOutput {
+	return o
+}
+
+func (o SubscriptionFilterSettingPtrOutput) ToSubscriptionFilterSettingPtrOutputWithContext(ctx context.Context) SubscriptionFilterSettingPtrOutput {
+	return o
+}
+
+func (o SubscriptionFilterSettingPtrOutput) Elem() SubscriptionFilterSettingOutput {
+	return o.ApplyT(func(v *SubscriptionFilterSetting) SubscriptionFilterSetting {
+		if v != nil {
+			return *v
+		}
+		var ret SubscriptionFilterSetting
+		return ret
+	}).(SubscriptionFilterSettingOutput)
+}
+
+// The event conditions. At most 100 conditions are supported. The order is significant: `expression` refers to a condition by its one-based position in this list. See `conditions` below.
+func (o SubscriptionFilterSettingPtrOutput) Conditions() SubscriptionFilterSettingConditionArrayOutput {
+	return o.ApplyT(func(v *SubscriptionFilterSetting) []SubscriptionFilterSettingCondition {
+		if v == nil {
+			return nil
+		}
+		return v.Conditions
+	}).(SubscriptionFilterSettingConditionArrayOutput)
+}
+
+// The boolean expression over the conditions, for example `1 and 2 or 3`. Must not be set together with `relation`: the service ignores `relation` when `expression` is set, and the combination is rejected during `pulumi preview` when both values are known there.
+func (o SubscriptionFilterSettingPtrOutput) Expression() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SubscriptionFilterSetting) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Expression
+	}).(pulumi.StringPtrOutput)
+}
+
+// The logical relation applied to all conditions when `expression` is empty. Valid values: `AND`, `OR`. The service echoes the relation it stores, so a configuration that omits this argument keeps the value read back from the service. A request that omits it still carries `AND`, the service default, so the filter is stored.
+func (o SubscriptionFilterSettingPtrOutput) Relation() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SubscriptionFilterSetting) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Relation
+	}).(pulumi.StringPtrOutput)
+}
+
+type SubscriptionFilterSettingCondition struct {
+	// The JSON path of the event field, dot-notation is supported, for example `labels.alertname`.
+	Field string `pulumi:"field"`
+	// The comparison operator. The published Cms enum for this member is `IN`, `CONTAIN` and `EQ`; the parameter description also mentions `NOT_IN`, which the published enum does not list.
+	Op string `pulumi:"op"`
+	// The value to match. Multiple values are separated by commas when `op` is `IN`.
+	Value string `pulumi:"value"`
+}
+
+// SubscriptionFilterSettingConditionInput is an input type that accepts SubscriptionFilterSettingConditionArgs and SubscriptionFilterSettingConditionOutput values.
+// You can construct a concrete instance of `SubscriptionFilterSettingConditionInput` via:
+//
+//	SubscriptionFilterSettingConditionArgs{...}
+type SubscriptionFilterSettingConditionInput interface {
+	pulumi.Input
+
+	ToSubscriptionFilterSettingConditionOutput() SubscriptionFilterSettingConditionOutput
+	ToSubscriptionFilterSettingConditionOutputWithContext(context.Context) SubscriptionFilterSettingConditionOutput
+}
+
+type SubscriptionFilterSettingConditionArgs struct {
+	// The JSON path of the event field, dot-notation is supported, for example `labels.alertname`.
+	Field pulumi.StringInput `pulumi:"field"`
+	// The comparison operator. The published Cms enum for this member is `IN`, `CONTAIN` and `EQ`; the parameter description also mentions `NOT_IN`, which the published enum does not list.
+	Op pulumi.StringInput `pulumi:"op"`
+	// The value to match. Multiple values are separated by commas when `op` is `IN`.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (SubscriptionFilterSettingConditionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SubscriptionFilterSettingCondition)(nil)).Elem()
+}
+
+func (i SubscriptionFilterSettingConditionArgs) ToSubscriptionFilterSettingConditionOutput() SubscriptionFilterSettingConditionOutput {
+	return i.ToSubscriptionFilterSettingConditionOutputWithContext(context.Background())
+}
+
+func (i SubscriptionFilterSettingConditionArgs) ToSubscriptionFilterSettingConditionOutputWithContext(ctx context.Context) SubscriptionFilterSettingConditionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SubscriptionFilterSettingConditionOutput)
+}
+
+// SubscriptionFilterSettingConditionArrayInput is an input type that accepts SubscriptionFilterSettingConditionArray and SubscriptionFilterSettingConditionArrayOutput values.
+// You can construct a concrete instance of `SubscriptionFilterSettingConditionArrayInput` via:
+//
+//	SubscriptionFilterSettingConditionArray{ SubscriptionFilterSettingConditionArgs{...} }
+type SubscriptionFilterSettingConditionArrayInput interface {
+	pulumi.Input
+
+	ToSubscriptionFilterSettingConditionArrayOutput() SubscriptionFilterSettingConditionArrayOutput
+	ToSubscriptionFilterSettingConditionArrayOutputWithContext(context.Context) SubscriptionFilterSettingConditionArrayOutput
+}
+
+type SubscriptionFilterSettingConditionArray []SubscriptionFilterSettingConditionInput
+
+func (SubscriptionFilterSettingConditionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]SubscriptionFilterSettingCondition)(nil)).Elem()
+}
+
+func (i SubscriptionFilterSettingConditionArray) ToSubscriptionFilterSettingConditionArrayOutput() SubscriptionFilterSettingConditionArrayOutput {
+	return i.ToSubscriptionFilterSettingConditionArrayOutputWithContext(context.Background())
+}
+
+func (i SubscriptionFilterSettingConditionArray) ToSubscriptionFilterSettingConditionArrayOutputWithContext(ctx context.Context) SubscriptionFilterSettingConditionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SubscriptionFilterSettingConditionArrayOutput)
+}
+
+type SubscriptionFilterSettingConditionOutput struct{ *pulumi.OutputState }
+
+func (SubscriptionFilterSettingConditionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SubscriptionFilterSettingCondition)(nil)).Elem()
+}
+
+func (o SubscriptionFilterSettingConditionOutput) ToSubscriptionFilterSettingConditionOutput() SubscriptionFilterSettingConditionOutput {
+	return o
+}
+
+func (o SubscriptionFilterSettingConditionOutput) ToSubscriptionFilterSettingConditionOutputWithContext(ctx context.Context) SubscriptionFilterSettingConditionOutput {
+	return o
+}
+
+// The JSON path of the event field, dot-notation is supported, for example `labels.alertname`.
+func (o SubscriptionFilterSettingConditionOutput) Field() pulumi.StringOutput {
+	return o.ApplyT(func(v SubscriptionFilterSettingCondition) string { return v.Field }).(pulumi.StringOutput)
+}
+
+// The comparison operator. The published Cms enum for this member is `IN`, `CONTAIN` and `EQ`; the parameter description also mentions `NOT_IN`, which the published enum does not list.
+func (o SubscriptionFilterSettingConditionOutput) Op() pulumi.StringOutput {
+	return o.ApplyT(func(v SubscriptionFilterSettingCondition) string { return v.Op }).(pulumi.StringOutput)
+}
+
+// The value to match. Multiple values are separated by commas when `op` is `IN`.
+func (o SubscriptionFilterSettingConditionOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v SubscriptionFilterSettingCondition) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type SubscriptionFilterSettingConditionArrayOutput struct{ *pulumi.OutputState }
+
+func (SubscriptionFilterSettingConditionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]SubscriptionFilterSettingCondition)(nil)).Elem()
+}
+
+func (o SubscriptionFilterSettingConditionArrayOutput) ToSubscriptionFilterSettingConditionArrayOutput() SubscriptionFilterSettingConditionArrayOutput {
+	return o
+}
+
+func (o SubscriptionFilterSettingConditionArrayOutput) ToSubscriptionFilterSettingConditionArrayOutputWithContext(ctx context.Context) SubscriptionFilterSettingConditionArrayOutput {
+	return o
+}
+
+func (o SubscriptionFilterSettingConditionArrayOutput) Index(i pulumi.IntInput) SubscriptionFilterSettingConditionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) SubscriptionFilterSettingCondition {
+		return vs[0].([]SubscriptionFilterSettingCondition)[vs[1].(int)]
+	}).(SubscriptionFilterSettingConditionOutput)
+}
+
+type SubscriptionPushingSetting struct {
+	// The IDs of the action integrations triggered when an alert fires. Use the action integration IDs configured in the Cms 2.0 console for the same workspace; Cms does not expose a Terraform resource for them. The order of the IDs is not significant.
+	AlertActionIds []string `pulumi:"alertActionIds"`
+	// The ID of the response plan to trigger for the subscription. The response plan belongs to the workspace notification policy, and the policy must belong to the same workspace as the subscription. Reference the exported `alicloud_cms_event_notify_policy.<name>.response_plan_id` attribute instead of copying an ID by hand, so the policy and its response plan are created and destroyed together with the subscription dependency.
+	ResponsePlanId *string `pulumi:"responsePlanId"`
+	// The IDs of the action integrations triggered when an alert recovers. Use the action integration IDs configured in the Cms 2.0 console for the same workspace; Cms does not expose a Terraform resource for them. The order of the IDs is not significant.
+	RestoreActionIds []string `pulumi:"restoreActionIds"`
+	// The UUID of the message template configured in the Cms 2.0 console for the same workspace. Cms does not expose a Terraform resource for message templates, so obtain the UUID from the console or the OpenAPI.
+	TemplateUuid *string `pulumi:"templateUuid"`
+}
+
+// SubscriptionPushingSettingInput is an input type that accepts SubscriptionPushingSettingArgs and SubscriptionPushingSettingOutput values.
+// You can construct a concrete instance of `SubscriptionPushingSettingInput` via:
+//
+//	SubscriptionPushingSettingArgs{...}
+type SubscriptionPushingSettingInput interface {
+	pulumi.Input
+
+	ToSubscriptionPushingSettingOutput() SubscriptionPushingSettingOutput
+	ToSubscriptionPushingSettingOutputWithContext(context.Context) SubscriptionPushingSettingOutput
+}
+
+type SubscriptionPushingSettingArgs struct {
+	// The IDs of the action integrations triggered when an alert fires. Use the action integration IDs configured in the Cms 2.0 console for the same workspace; Cms does not expose a Terraform resource for them. The order of the IDs is not significant.
+	AlertActionIds pulumi.StringArrayInput `pulumi:"alertActionIds"`
+	// The ID of the response plan to trigger for the subscription. The response plan belongs to the workspace notification policy, and the policy must belong to the same workspace as the subscription. Reference the exported `alicloud_cms_event_notify_policy.<name>.response_plan_id` attribute instead of copying an ID by hand, so the policy and its response plan are created and destroyed together with the subscription dependency.
+	ResponsePlanId pulumi.StringPtrInput `pulumi:"responsePlanId"`
+	// The IDs of the action integrations triggered when an alert recovers. Use the action integration IDs configured in the Cms 2.0 console for the same workspace; Cms does not expose a Terraform resource for them. The order of the IDs is not significant.
+	RestoreActionIds pulumi.StringArrayInput `pulumi:"restoreActionIds"`
+	// The UUID of the message template configured in the Cms 2.0 console for the same workspace. Cms does not expose a Terraform resource for message templates, so obtain the UUID from the console or the OpenAPI.
+	TemplateUuid pulumi.StringPtrInput `pulumi:"templateUuid"`
+}
+
+func (SubscriptionPushingSettingArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SubscriptionPushingSetting)(nil)).Elem()
+}
+
+func (i SubscriptionPushingSettingArgs) ToSubscriptionPushingSettingOutput() SubscriptionPushingSettingOutput {
+	return i.ToSubscriptionPushingSettingOutputWithContext(context.Background())
+}
+
+func (i SubscriptionPushingSettingArgs) ToSubscriptionPushingSettingOutputWithContext(ctx context.Context) SubscriptionPushingSettingOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SubscriptionPushingSettingOutput)
+}
+
+func (i SubscriptionPushingSettingArgs) ToSubscriptionPushingSettingPtrOutput() SubscriptionPushingSettingPtrOutput {
+	return i.ToSubscriptionPushingSettingPtrOutputWithContext(context.Background())
+}
+
+func (i SubscriptionPushingSettingArgs) ToSubscriptionPushingSettingPtrOutputWithContext(ctx context.Context) SubscriptionPushingSettingPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SubscriptionPushingSettingOutput).ToSubscriptionPushingSettingPtrOutputWithContext(ctx)
+}
+
+// SubscriptionPushingSettingPtrInput is an input type that accepts SubscriptionPushingSettingArgs, SubscriptionPushingSettingPtr and SubscriptionPushingSettingPtrOutput values.
+// You can construct a concrete instance of `SubscriptionPushingSettingPtrInput` via:
+//
+//	        SubscriptionPushingSettingArgs{...}
+//
+//	or:
+//
+//	        nil
+type SubscriptionPushingSettingPtrInput interface {
+	pulumi.Input
+
+	ToSubscriptionPushingSettingPtrOutput() SubscriptionPushingSettingPtrOutput
+	ToSubscriptionPushingSettingPtrOutputWithContext(context.Context) SubscriptionPushingSettingPtrOutput
+}
+
+type subscriptionPushingSettingPtrType SubscriptionPushingSettingArgs
+
+func SubscriptionPushingSettingPtr(v *SubscriptionPushingSettingArgs) SubscriptionPushingSettingPtrInput {
+	return (*subscriptionPushingSettingPtrType)(v)
+}
+
+func (*subscriptionPushingSettingPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**SubscriptionPushingSetting)(nil)).Elem()
+}
+
+func (i *subscriptionPushingSettingPtrType) ToSubscriptionPushingSettingPtrOutput() SubscriptionPushingSettingPtrOutput {
+	return i.ToSubscriptionPushingSettingPtrOutputWithContext(context.Background())
+}
+
+func (i *subscriptionPushingSettingPtrType) ToSubscriptionPushingSettingPtrOutputWithContext(ctx context.Context) SubscriptionPushingSettingPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SubscriptionPushingSettingPtrOutput)
+}
+
+type SubscriptionPushingSettingOutput struct{ *pulumi.OutputState }
+
+func (SubscriptionPushingSettingOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SubscriptionPushingSetting)(nil)).Elem()
+}
+
+func (o SubscriptionPushingSettingOutput) ToSubscriptionPushingSettingOutput() SubscriptionPushingSettingOutput {
+	return o
+}
+
+func (o SubscriptionPushingSettingOutput) ToSubscriptionPushingSettingOutputWithContext(ctx context.Context) SubscriptionPushingSettingOutput {
+	return o
+}
+
+func (o SubscriptionPushingSettingOutput) ToSubscriptionPushingSettingPtrOutput() SubscriptionPushingSettingPtrOutput {
+	return o.ToSubscriptionPushingSettingPtrOutputWithContext(context.Background())
+}
+
+func (o SubscriptionPushingSettingOutput) ToSubscriptionPushingSettingPtrOutputWithContext(ctx context.Context) SubscriptionPushingSettingPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v SubscriptionPushingSetting) *SubscriptionPushingSetting {
+		return &v
+	}).(SubscriptionPushingSettingPtrOutput)
+}
+
+// The IDs of the action integrations triggered when an alert fires. Use the action integration IDs configured in the Cms 2.0 console for the same workspace; Cms does not expose a Terraform resource for them. The order of the IDs is not significant.
+func (o SubscriptionPushingSettingOutput) AlertActionIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v SubscriptionPushingSetting) []string { return v.AlertActionIds }).(pulumi.StringArrayOutput)
+}
+
+// The ID of the response plan to trigger for the subscription. The response plan belongs to the workspace notification policy, and the policy must belong to the same workspace as the subscription. Reference the exported `alicloud_cms_event_notify_policy.<name>.response_plan_id` attribute instead of copying an ID by hand, so the policy and its response plan are created and destroyed together with the subscription dependency.
+func (o SubscriptionPushingSettingOutput) ResponsePlanId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SubscriptionPushingSetting) *string { return v.ResponsePlanId }).(pulumi.StringPtrOutput)
+}
+
+// The IDs of the action integrations triggered when an alert recovers. Use the action integration IDs configured in the Cms 2.0 console for the same workspace; Cms does not expose a Terraform resource for them. The order of the IDs is not significant.
+func (o SubscriptionPushingSettingOutput) RestoreActionIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v SubscriptionPushingSetting) []string { return v.RestoreActionIds }).(pulumi.StringArrayOutput)
+}
+
+// The UUID of the message template configured in the Cms 2.0 console for the same workspace. Cms does not expose a Terraform resource for message templates, so obtain the UUID from the console or the OpenAPI.
+func (o SubscriptionPushingSettingOutput) TemplateUuid() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SubscriptionPushingSetting) *string { return v.TemplateUuid }).(pulumi.StringPtrOutput)
+}
+
+type SubscriptionPushingSettingPtrOutput struct{ *pulumi.OutputState }
+
+func (SubscriptionPushingSettingPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**SubscriptionPushingSetting)(nil)).Elem()
+}
+
+func (o SubscriptionPushingSettingPtrOutput) ToSubscriptionPushingSettingPtrOutput() SubscriptionPushingSettingPtrOutput {
+	return o
+}
+
+func (o SubscriptionPushingSettingPtrOutput) ToSubscriptionPushingSettingPtrOutputWithContext(ctx context.Context) SubscriptionPushingSettingPtrOutput {
+	return o
+}
+
+func (o SubscriptionPushingSettingPtrOutput) Elem() SubscriptionPushingSettingOutput {
+	return o.ApplyT(func(v *SubscriptionPushingSetting) SubscriptionPushingSetting {
+		if v != nil {
+			return *v
+		}
+		var ret SubscriptionPushingSetting
+		return ret
+	}).(SubscriptionPushingSettingOutput)
+}
+
+// The IDs of the action integrations triggered when an alert fires. Use the action integration IDs configured in the Cms 2.0 console for the same workspace; Cms does not expose a Terraform resource for them. The order of the IDs is not significant.
+func (o SubscriptionPushingSettingPtrOutput) AlertActionIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *SubscriptionPushingSetting) []string {
+		if v == nil {
+			return nil
+		}
+		return v.AlertActionIds
+	}).(pulumi.StringArrayOutput)
+}
+
+// The ID of the response plan to trigger for the subscription. The response plan belongs to the workspace notification policy, and the policy must belong to the same workspace as the subscription. Reference the exported `alicloud_cms_event_notify_policy.<name>.response_plan_id` attribute instead of copying an ID by hand, so the policy and its response plan are created and destroyed together with the subscription dependency.
+func (o SubscriptionPushingSettingPtrOutput) ResponsePlanId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SubscriptionPushingSetting) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ResponsePlanId
+	}).(pulumi.StringPtrOutput)
+}
+
+// The IDs of the action integrations triggered when an alert recovers. Use the action integration IDs configured in the Cms 2.0 console for the same workspace; Cms does not expose a Terraform resource for them. The order of the IDs is not significant.
+func (o SubscriptionPushingSettingPtrOutput) RestoreActionIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *SubscriptionPushingSetting) []string {
+		if v == nil {
+			return nil
+		}
+		return v.RestoreActionIds
+	}).(pulumi.StringArrayOutput)
+}
+
+// The UUID of the message template configured in the Cms 2.0 console for the same workspace. Cms does not expose a Terraform resource for message templates, so obtain the UUID from the console or the OpenAPI.
+func (o SubscriptionPushingSettingPtrOutput) TemplateUuid() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SubscriptionPushingSetting) *string {
+		if v == nil {
+			return nil
+		}
+		return v.TemplateUuid
+	}).(pulumi.StringPtrOutput)
+}
+
+type SubscriptionTimeouts struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create *string `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete *string `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+	Read *string `pulumi:"read"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update *string `pulumi:"update"`
+}
+
+// SubscriptionTimeoutsInput is an input type that accepts SubscriptionTimeoutsArgs and SubscriptionTimeoutsOutput values.
+// You can construct a concrete instance of `SubscriptionTimeoutsInput` via:
+//
+//	SubscriptionTimeoutsArgs{...}
+type SubscriptionTimeoutsInput interface {
+	pulumi.Input
+
+	ToSubscriptionTimeoutsOutput() SubscriptionTimeoutsOutput
+	ToSubscriptionTimeoutsOutputWithContext(context.Context) SubscriptionTimeoutsOutput
+}
+
+type SubscriptionTimeoutsArgs struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete pulumi.StringPtrInput `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+	Read pulumi.StringPtrInput `pulumi:"read"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update pulumi.StringPtrInput `pulumi:"update"`
+}
+
+func (SubscriptionTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SubscriptionTimeouts)(nil)).Elem()
+}
+
+func (i SubscriptionTimeoutsArgs) ToSubscriptionTimeoutsOutput() SubscriptionTimeoutsOutput {
+	return i.ToSubscriptionTimeoutsOutputWithContext(context.Background())
+}
+
+func (i SubscriptionTimeoutsArgs) ToSubscriptionTimeoutsOutputWithContext(ctx context.Context) SubscriptionTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SubscriptionTimeoutsOutput)
+}
+
+func (i SubscriptionTimeoutsArgs) ToSubscriptionTimeoutsPtrOutput() SubscriptionTimeoutsPtrOutput {
+	return i.ToSubscriptionTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i SubscriptionTimeoutsArgs) ToSubscriptionTimeoutsPtrOutputWithContext(ctx context.Context) SubscriptionTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SubscriptionTimeoutsOutput).ToSubscriptionTimeoutsPtrOutputWithContext(ctx)
+}
+
+// SubscriptionTimeoutsPtrInput is an input type that accepts SubscriptionTimeoutsArgs, SubscriptionTimeoutsPtr and SubscriptionTimeoutsPtrOutput values.
+// You can construct a concrete instance of `SubscriptionTimeoutsPtrInput` via:
+//
+//	        SubscriptionTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type SubscriptionTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToSubscriptionTimeoutsPtrOutput() SubscriptionTimeoutsPtrOutput
+	ToSubscriptionTimeoutsPtrOutputWithContext(context.Context) SubscriptionTimeoutsPtrOutput
+}
+
+type subscriptionTimeoutsPtrType SubscriptionTimeoutsArgs
+
+func SubscriptionTimeoutsPtr(v *SubscriptionTimeoutsArgs) SubscriptionTimeoutsPtrInput {
+	return (*subscriptionTimeoutsPtrType)(v)
+}
+
+func (*subscriptionTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**SubscriptionTimeouts)(nil)).Elem()
+}
+
+func (i *subscriptionTimeoutsPtrType) ToSubscriptionTimeoutsPtrOutput() SubscriptionTimeoutsPtrOutput {
+	return i.ToSubscriptionTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *subscriptionTimeoutsPtrType) ToSubscriptionTimeoutsPtrOutputWithContext(ctx context.Context) SubscriptionTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SubscriptionTimeoutsPtrOutput)
+}
+
+type SubscriptionTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (SubscriptionTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SubscriptionTimeouts)(nil)).Elem()
+}
+
+func (o SubscriptionTimeoutsOutput) ToSubscriptionTimeoutsOutput() SubscriptionTimeoutsOutput {
+	return o
+}
+
+func (o SubscriptionTimeoutsOutput) ToSubscriptionTimeoutsOutputWithContext(ctx context.Context) SubscriptionTimeoutsOutput {
+	return o
+}
+
+func (o SubscriptionTimeoutsOutput) ToSubscriptionTimeoutsPtrOutput() SubscriptionTimeoutsPtrOutput {
+	return o.ToSubscriptionTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o SubscriptionTimeoutsOutput) ToSubscriptionTimeoutsPtrOutputWithContext(ctx context.Context) SubscriptionTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v SubscriptionTimeouts) *SubscriptionTimeouts {
+		return &v
+	}).(SubscriptionTimeoutsPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o SubscriptionTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SubscriptionTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o SubscriptionTimeoutsOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SubscriptionTimeouts) *string { return v.Delete }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+func (o SubscriptionTimeoutsOutput) Read() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SubscriptionTimeouts) *string { return v.Read }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o SubscriptionTimeoutsOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SubscriptionTimeouts) *string { return v.Update }).(pulumi.StringPtrOutput)
+}
+
+type SubscriptionTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (SubscriptionTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**SubscriptionTimeouts)(nil)).Elem()
+}
+
+func (o SubscriptionTimeoutsPtrOutput) ToSubscriptionTimeoutsPtrOutput() SubscriptionTimeoutsPtrOutput {
+	return o
+}
+
+func (o SubscriptionTimeoutsPtrOutput) ToSubscriptionTimeoutsPtrOutputWithContext(ctx context.Context) SubscriptionTimeoutsPtrOutput {
+	return o
+}
+
+func (o SubscriptionTimeoutsPtrOutput) Elem() SubscriptionTimeoutsOutput {
+	return o.ApplyT(func(v *SubscriptionTimeouts) SubscriptionTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret SubscriptionTimeouts
+		return ret
+	}).(SubscriptionTimeoutsOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o SubscriptionTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SubscriptionTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o SubscriptionTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SubscriptionTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+func (o SubscriptionTimeoutsPtrOutput) Read() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SubscriptionTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Read
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o SubscriptionTimeoutsPtrOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SubscriptionTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Update
+	}).(pulumi.StringPtrOutput)
+}
+
+type SubscriptionWorkspaceFilterSetting struct {
+	// The other workspaces whose events this global subscription also receives. Although the API member is named `workspaceUuids`, the Subscription API accepts and returns workspace names in this list. Pass `alicloud_cms_workspace.<name>.workspace_name`, not a notification-policy UUID. The top-level `workspace` argument also uses the workspace name. Leave it unset to receive only the events of the subscription's own workspace. When set, configure at least one non-empty value; the order of the values is not significant.
+	WorkspaceUuids []string `pulumi:"workspaceUuids"`
+}
+
+// SubscriptionWorkspaceFilterSettingInput is an input type that accepts SubscriptionWorkspaceFilterSettingArgs and SubscriptionWorkspaceFilterSettingOutput values.
+// You can construct a concrete instance of `SubscriptionWorkspaceFilterSettingInput` via:
+//
+//	SubscriptionWorkspaceFilterSettingArgs{...}
+type SubscriptionWorkspaceFilterSettingInput interface {
+	pulumi.Input
+
+	ToSubscriptionWorkspaceFilterSettingOutput() SubscriptionWorkspaceFilterSettingOutput
+	ToSubscriptionWorkspaceFilterSettingOutputWithContext(context.Context) SubscriptionWorkspaceFilterSettingOutput
+}
+
+type SubscriptionWorkspaceFilterSettingArgs struct {
+	// The other workspaces whose events this global subscription also receives. Although the API member is named `workspaceUuids`, the Subscription API accepts and returns workspace names in this list. Pass `alicloud_cms_workspace.<name>.workspace_name`, not a notification-policy UUID. The top-level `workspace` argument also uses the workspace name. Leave it unset to receive only the events of the subscription's own workspace. When set, configure at least one non-empty value; the order of the values is not significant.
+	WorkspaceUuids pulumi.StringArrayInput `pulumi:"workspaceUuids"`
+}
+
+func (SubscriptionWorkspaceFilterSettingArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SubscriptionWorkspaceFilterSetting)(nil)).Elem()
+}
+
+func (i SubscriptionWorkspaceFilterSettingArgs) ToSubscriptionWorkspaceFilterSettingOutput() SubscriptionWorkspaceFilterSettingOutput {
+	return i.ToSubscriptionWorkspaceFilterSettingOutputWithContext(context.Background())
+}
+
+func (i SubscriptionWorkspaceFilterSettingArgs) ToSubscriptionWorkspaceFilterSettingOutputWithContext(ctx context.Context) SubscriptionWorkspaceFilterSettingOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SubscriptionWorkspaceFilterSettingOutput)
+}
+
+func (i SubscriptionWorkspaceFilterSettingArgs) ToSubscriptionWorkspaceFilterSettingPtrOutput() SubscriptionWorkspaceFilterSettingPtrOutput {
+	return i.ToSubscriptionWorkspaceFilterSettingPtrOutputWithContext(context.Background())
+}
+
+func (i SubscriptionWorkspaceFilterSettingArgs) ToSubscriptionWorkspaceFilterSettingPtrOutputWithContext(ctx context.Context) SubscriptionWorkspaceFilterSettingPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SubscriptionWorkspaceFilterSettingOutput).ToSubscriptionWorkspaceFilterSettingPtrOutputWithContext(ctx)
+}
+
+// SubscriptionWorkspaceFilterSettingPtrInput is an input type that accepts SubscriptionWorkspaceFilterSettingArgs, SubscriptionWorkspaceFilterSettingPtr and SubscriptionWorkspaceFilterSettingPtrOutput values.
+// You can construct a concrete instance of `SubscriptionWorkspaceFilterSettingPtrInput` via:
+//
+//	        SubscriptionWorkspaceFilterSettingArgs{...}
+//
+//	or:
+//
+//	        nil
+type SubscriptionWorkspaceFilterSettingPtrInput interface {
+	pulumi.Input
+
+	ToSubscriptionWorkspaceFilterSettingPtrOutput() SubscriptionWorkspaceFilterSettingPtrOutput
+	ToSubscriptionWorkspaceFilterSettingPtrOutputWithContext(context.Context) SubscriptionWorkspaceFilterSettingPtrOutput
+}
+
+type subscriptionWorkspaceFilterSettingPtrType SubscriptionWorkspaceFilterSettingArgs
+
+func SubscriptionWorkspaceFilterSettingPtr(v *SubscriptionWorkspaceFilterSettingArgs) SubscriptionWorkspaceFilterSettingPtrInput {
+	return (*subscriptionWorkspaceFilterSettingPtrType)(v)
+}
+
+func (*subscriptionWorkspaceFilterSettingPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**SubscriptionWorkspaceFilterSetting)(nil)).Elem()
+}
+
+func (i *subscriptionWorkspaceFilterSettingPtrType) ToSubscriptionWorkspaceFilterSettingPtrOutput() SubscriptionWorkspaceFilterSettingPtrOutput {
+	return i.ToSubscriptionWorkspaceFilterSettingPtrOutputWithContext(context.Background())
+}
+
+func (i *subscriptionWorkspaceFilterSettingPtrType) ToSubscriptionWorkspaceFilterSettingPtrOutputWithContext(ctx context.Context) SubscriptionWorkspaceFilterSettingPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SubscriptionWorkspaceFilterSettingPtrOutput)
+}
+
+type SubscriptionWorkspaceFilterSettingOutput struct{ *pulumi.OutputState }
+
+func (SubscriptionWorkspaceFilterSettingOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SubscriptionWorkspaceFilterSetting)(nil)).Elem()
+}
+
+func (o SubscriptionWorkspaceFilterSettingOutput) ToSubscriptionWorkspaceFilterSettingOutput() SubscriptionWorkspaceFilterSettingOutput {
+	return o
+}
+
+func (o SubscriptionWorkspaceFilterSettingOutput) ToSubscriptionWorkspaceFilterSettingOutputWithContext(ctx context.Context) SubscriptionWorkspaceFilterSettingOutput {
+	return o
+}
+
+func (o SubscriptionWorkspaceFilterSettingOutput) ToSubscriptionWorkspaceFilterSettingPtrOutput() SubscriptionWorkspaceFilterSettingPtrOutput {
+	return o.ToSubscriptionWorkspaceFilterSettingPtrOutputWithContext(context.Background())
+}
+
+func (o SubscriptionWorkspaceFilterSettingOutput) ToSubscriptionWorkspaceFilterSettingPtrOutputWithContext(ctx context.Context) SubscriptionWorkspaceFilterSettingPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v SubscriptionWorkspaceFilterSetting) *SubscriptionWorkspaceFilterSetting {
+		return &v
+	}).(SubscriptionWorkspaceFilterSettingPtrOutput)
+}
+
+// The other workspaces whose events this global subscription also receives. Although the API member is named `workspaceUuids`, the Subscription API accepts and returns workspace names in this list. Pass `alicloud_cms_workspace.<name>.workspace_name`, not a notification-policy UUID. The top-level `workspace` argument also uses the workspace name. Leave it unset to receive only the events of the subscription's own workspace. When set, configure at least one non-empty value; the order of the values is not significant.
+func (o SubscriptionWorkspaceFilterSettingOutput) WorkspaceUuids() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v SubscriptionWorkspaceFilterSetting) []string { return v.WorkspaceUuids }).(pulumi.StringArrayOutput)
+}
+
+type SubscriptionWorkspaceFilterSettingPtrOutput struct{ *pulumi.OutputState }
+
+func (SubscriptionWorkspaceFilterSettingPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**SubscriptionWorkspaceFilterSetting)(nil)).Elem()
+}
+
+func (o SubscriptionWorkspaceFilterSettingPtrOutput) ToSubscriptionWorkspaceFilterSettingPtrOutput() SubscriptionWorkspaceFilterSettingPtrOutput {
+	return o
+}
+
+func (o SubscriptionWorkspaceFilterSettingPtrOutput) ToSubscriptionWorkspaceFilterSettingPtrOutputWithContext(ctx context.Context) SubscriptionWorkspaceFilterSettingPtrOutput {
+	return o
+}
+
+func (o SubscriptionWorkspaceFilterSettingPtrOutput) Elem() SubscriptionWorkspaceFilterSettingOutput {
+	return o.ApplyT(func(v *SubscriptionWorkspaceFilterSetting) SubscriptionWorkspaceFilterSetting {
+		if v != nil {
+			return *v
+		}
+		var ret SubscriptionWorkspaceFilterSetting
+		return ret
+	}).(SubscriptionWorkspaceFilterSettingOutput)
+}
+
+// The other workspaces whose events this global subscription also receives. Although the API member is named `workspaceUuids`, the Subscription API accepts and returns workspace names in this list. Pass `alicloud_cms_workspace.<name>.workspace_name`, not a notification-policy UUID. The top-level `workspace` argument also uses the workspace name. Leave it unset to receive only the events of the subscription's own workspace. When set, configure at least one non-empty value; the order of the values is not significant.
+func (o SubscriptionWorkspaceFilterSettingPtrOutput) WorkspaceUuids() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *SubscriptionWorkspaceFilterSetting) []string {
+		if v == nil {
+			return nil
+		}
+		return v.WorkspaceUuids
+	}).(pulumi.StringArrayOutput)
+}
+
 type GetAlarmContactGroupsGroup struct {
-	// The name of Alarm Contact Group.
+	// (String) The name of Alarm Contact Group.
 	AlarmContactGroupName string `pulumi:"alarmContactGroupName"`
-	// The alarm contacts in the alarm group.
+	// (List) The alarm contacts in the alarm group.
 	Contacts []string `pulumi:"contacts"`
-	// The description of the Alarm Group.
+	// (String) The description of the Alarm Group.
 	Describe string `pulumi:"describe"`
-	// Indicates whether the alarm group subscribes to weekly reports.
+	// (Bool) Indicates whether the alarm group subscribes to weekly reports.
 	EnableSubscribed bool `pulumi:"enableSubscribed"`
-	// The ID of the CMS.
+	// (String) The ID of the CMS.
 	Id string `pulumi:"id"`
 }
 
@@ -13120,15 +18304,15 @@ type GetAlarmContactGroupsGroupInput interface {
 }
 
 type GetAlarmContactGroupsGroupArgs struct {
-	// The name of Alarm Contact Group.
+	// (String) The name of Alarm Contact Group.
 	AlarmContactGroupName pulumi.StringInput `pulumi:"alarmContactGroupName"`
-	// The alarm contacts in the alarm group.
+	// (List) The alarm contacts in the alarm group.
 	Contacts pulumi.StringArrayInput `pulumi:"contacts"`
-	// The description of the Alarm Group.
+	// (String) The description of the Alarm Group.
 	Describe pulumi.StringInput `pulumi:"describe"`
-	// Indicates whether the alarm group subscribes to weekly reports.
+	// (Bool) Indicates whether the alarm group subscribes to weekly reports.
 	EnableSubscribed pulumi.BoolInput `pulumi:"enableSubscribed"`
-	// The ID of the CMS.
+	// (String) The ID of the CMS.
 	Id pulumi.StringInput `pulumi:"id"`
 }
 
@@ -13183,27 +18367,27 @@ func (o GetAlarmContactGroupsGroupOutput) ToGetAlarmContactGroupsGroupOutputWith
 	return o
 }
 
-// The name of Alarm Contact Group.
+// (String) The name of Alarm Contact Group.
 func (o GetAlarmContactGroupsGroupOutput) AlarmContactGroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlarmContactGroupsGroup) string { return v.AlarmContactGroupName }).(pulumi.StringOutput)
 }
 
-// The alarm contacts in the alarm group.
+// (List) The alarm contacts in the alarm group.
 func (o GetAlarmContactGroupsGroupOutput) Contacts() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAlarmContactGroupsGroup) []string { return v.Contacts }).(pulumi.StringArrayOutput)
 }
 
-// The description of the Alarm Group.
+// (String) The description of the Alarm Group.
 func (o GetAlarmContactGroupsGroupOutput) Describe() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlarmContactGroupsGroup) string { return v.Describe }).(pulumi.StringOutput)
 }
 
-// Indicates whether the alarm group subscribes to weekly reports.
+// (Bool) Indicates whether the alarm group subscribes to weekly reports.
 func (o GetAlarmContactGroupsGroupOutput) EnableSubscribed() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetAlarmContactGroupsGroup) bool { return v.EnableSubscribed }).(pulumi.BoolOutput)
 }
 
-// The ID of the CMS.
+// (String) The ID of the CMS.
 func (o GetAlarmContactGroupsGroupOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlarmContactGroupsGroup) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -13229,31 +18413,31 @@ func (o GetAlarmContactGroupsGroupArrayOutput) Index(i pulumi.IntInput) GetAlarm
 }
 
 type GetAlarmContactsContact struct {
-	// The name of the alarm contact.
+	// (String) The name of the alarm contact.
 	AlarmContactName string `pulumi:"alarmContactName"`
-	// The TradeManager ID of the alarm contact.
+	// (String) The TradeManager ID of the alarm contact.
 	ChannelsAliim string `pulumi:"channelsAliim"`
-	// The webhook URL of the DingTalk chatbot.
+	// (String) The webhook URL of the DingTalk chatbot.
 	ChannelsDingWebHook string `pulumi:"channelsDingWebHook"`
-	// The email address of the alarm contact.
+	// (String) The email address of the alarm contact.
 	ChannelsMail string `pulumi:"channelsMail"`
-	// The phone number of the alarm contact.
+	// (String) The phone number of the alarm contact.
 	ChannelsSms string `pulumi:"channelsSms"`
-	// Indicates whether the TradeManager ID is valid.
+	// (String) Indicates whether the TradeManager ID is valid.
 	ChannelsStateAliim string `pulumi:"channelsStateAliim"`
-	// Indicates whether the DingTalk chatbot is normal.
+	// (String) Indicates whether the DingTalk chatbot is normal.
 	ChannelsStateDingWebHook string `pulumi:"channelsStateDingWebHook"`
-	// The status of the email address.
+	// (String) The status of the email address.
 	ChannelsStateMail string `pulumi:"channelsStateMail"`
-	// The status of the phone number.
-	// * `Lang` - The language type of the alarm.
+	// (String) The status of the phone number.
 	ChannelsStatusSms string `pulumi:"channelsStatusSms"`
-	// The alert groups to which the alarm contact is added.
+	// (List) The alert groups to which the alarm contact is added.
 	ContactGroups []string `pulumi:"contactGroups"`
-	// The description of the alarm contact.
+	// (String) The description of the alarm contact.
 	Describe string `pulumi:"describe"`
-	// The ID of the alarm contact.
-	Id   string `pulumi:"id"`
+	// (String) The ID of the alarm contact.
+	Id string `pulumi:"id"`
+	// (String) The language type of the alarm.
 	Lang string `pulumi:"lang"`
 }
 
@@ -13269,31 +18453,31 @@ type GetAlarmContactsContactInput interface {
 }
 
 type GetAlarmContactsContactArgs struct {
-	// The name of the alarm contact.
+	// (String) The name of the alarm contact.
 	AlarmContactName pulumi.StringInput `pulumi:"alarmContactName"`
-	// The TradeManager ID of the alarm contact.
+	// (String) The TradeManager ID of the alarm contact.
 	ChannelsAliim pulumi.StringInput `pulumi:"channelsAliim"`
-	// The webhook URL of the DingTalk chatbot.
+	// (String) The webhook URL of the DingTalk chatbot.
 	ChannelsDingWebHook pulumi.StringInput `pulumi:"channelsDingWebHook"`
-	// The email address of the alarm contact.
+	// (String) The email address of the alarm contact.
 	ChannelsMail pulumi.StringInput `pulumi:"channelsMail"`
-	// The phone number of the alarm contact.
+	// (String) The phone number of the alarm contact.
 	ChannelsSms pulumi.StringInput `pulumi:"channelsSms"`
-	// Indicates whether the TradeManager ID is valid.
+	// (String) Indicates whether the TradeManager ID is valid.
 	ChannelsStateAliim pulumi.StringInput `pulumi:"channelsStateAliim"`
-	// Indicates whether the DingTalk chatbot is normal.
+	// (String) Indicates whether the DingTalk chatbot is normal.
 	ChannelsStateDingWebHook pulumi.StringInput `pulumi:"channelsStateDingWebHook"`
-	// The status of the email address.
+	// (String) The status of the email address.
 	ChannelsStateMail pulumi.StringInput `pulumi:"channelsStateMail"`
-	// The status of the phone number.
-	// * `Lang` - The language type of the alarm.
+	// (String) The status of the phone number.
 	ChannelsStatusSms pulumi.StringInput `pulumi:"channelsStatusSms"`
-	// The alert groups to which the alarm contact is added.
+	// (List) The alert groups to which the alarm contact is added.
 	ContactGroups pulumi.StringArrayInput `pulumi:"contactGroups"`
-	// The description of the alarm contact.
+	// (String) The description of the alarm contact.
 	Describe pulumi.StringInput `pulumi:"describe"`
-	// The ID of the alarm contact.
-	Id   pulumi.StringInput `pulumi:"id"`
+	// (String) The ID of the alarm contact.
+	Id pulumi.StringInput `pulumi:"id"`
+	// (String) The language type of the alarm.
 	Lang pulumi.StringInput `pulumi:"lang"`
 }
 
@@ -13348,67 +18532,67 @@ func (o GetAlarmContactsContactOutput) ToGetAlarmContactsContactOutputWithContex
 	return o
 }
 
-// The name of the alarm contact.
+// (String) The name of the alarm contact.
 func (o GetAlarmContactsContactOutput) AlarmContactName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlarmContactsContact) string { return v.AlarmContactName }).(pulumi.StringOutput)
 }
 
-// The TradeManager ID of the alarm contact.
+// (String) The TradeManager ID of the alarm contact.
 func (o GetAlarmContactsContactOutput) ChannelsAliim() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlarmContactsContact) string { return v.ChannelsAliim }).(pulumi.StringOutput)
 }
 
-// The webhook URL of the DingTalk chatbot.
+// (String) The webhook URL of the DingTalk chatbot.
 func (o GetAlarmContactsContactOutput) ChannelsDingWebHook() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlarmContactsContact) string { return v.ChannelsDingWebHook }).(pulumi.StringOutput)
 }
 
-// The email address of the alarm contact.
+// (String) The email address of the alarm contact.
 func (o GetAlarmContactsContactOutput) ChannelsMail() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlarmContactsContact) string { return v.ChannelsMail }).(pulumi.StringOutput)
 }
 
-// The phone number of the alarm contact.
+// (String) The phone number of the alarm contact.
 func (o GetAlarmContactsContactOutput) ChannelsSms() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlarmContactsContact) string { return v.ChannelsSms }).(pulumi.StringOutput)
 }
 
-// Indicates whether the TradeManager ID is valid.
+// (String) Indicates whether the TradeManager ID is valid.
 func (o GetAlarmContactsContactOutput) ChannelsStateAliim() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlarmContactsContact) string { return v.ChannelsStateAliim }).(pulumi.StringOutput)
 }
 
-// Indicates whether the DingTalk chatbot is normal.
+// (String) Indicates whether the DingTalk chatbot is normal.
 func (o GetAlarmContactsContactOutput) ChannelsStateDingWebHook() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlarmContactsContact) string { return v.ChannelsStateDingWebHook }).(pulumi.StringOutput)
 }
 
-// The status of the email address.
+// (String) The status of the email address.
 func (o GetAlarmContactsContactOutput) ChannelsStateMail() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlarmContactsContact) string { return v.ChannelsStateMail }).(pulumi.StringOutput)
 }
 
-// The status of the phone number.
-// * `Lang` - The language type of the alarm.
+// (String) The status of the phone number.
 func (o GetAlarmContactsContactOutput) ChannelsStatusSms() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlarmContactsContact) string { return v.ChannelsStatusSms }).(pulumi.StringOutput)
 }
 
-// The alert groups to which the alarm contact is added.
+// (List) The alert groups to which the alarm contact is added.
 func (o GetAlarmContactsContactOutput) ContactGroups() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAlarmContactsContact) []string { return v.ContactGroups }).(pulumi.StringArrayOutput)
 }
 
-// The description of the alarm contact.
+// (String) The description of the alarm contact.
 func (o GetAlarmContactsContactOutput) Describe() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlarmContactsContact) string { return v.Describe }).(pulumi.StringOutput)
 }
 
-// The ID of the alarm contact.
+// (String) The ID of the alarm contact.
 func (o GetAlarmContactsContactOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlarmContactsContact) string { return v.Id }).(pulumi.StringOutput)
 }
 
+// (String) The language type of the alarm.
 func (o GetAlarmContactsContactOutput) Lang() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlarmContactsContact) string { return v.Lang }).(pulumi.StringOutput)
 }
@@ -13433,54 +18617,529 @@ func (o GetAlarmContactsContactArrayOutput) Index(i pulumi.IntInput) GetAlarmCon
 	}).(GetAlarmContactsContactOutput)
 }
 
+type GetAlertMetricGroupsGroup struct {
+	// (String) The ID of the alert metric group. A hierarchical ID uses `.` as the separator.
+	AlertMetricGroupId string `pulumi:"alertMetricGroupId"`
+	// (String) The data source types supported by the alert metric group, as returned by the service. The API declares a string and commonly returns a separated list such as `ecs,rds,k8s`; a JSON array string is accepted as well. The `datasourceType` filter matches one of its members.
+	DatasourceTypes string `pulumi:"datasourceTypes"`
+	// (String) The description of the alert metric group in Chinese.
+	DescriptionCn string `pulumi:"descriptionCn"`
+	// (String) The description of the alert metric group in English.
+	DescriptionEn string `pulumi:"descriptionEn"`
+	// (String) The display name of the filter in Chinese.
+	DisplayNameCn string `pulumi:"displayNameCn"`
+	// (String) The display name of the filter in English.
+	DisplayNameEn string `pulumi:"displayNameEn"`
+	// (List) The filter conditions shared by every metric of the group. This list is empty unless `includeDetails` is `true` and the group defines filters. The supported operators of a filter are not part of this attribute; records written to `outputFile` are the raw API entries, so they still contain the supported operators when the service returns them. See `groups-filters` below.
+	Filters []GetAlertMetricGroupsGroupFilter `pulumi:"filters"`
+	// (Int) The ordering index of the alert metric group. A larger value takes priority at the same level.
+	OrderIndex int `pulumi:"orderIndex"`
+	// (List) The shared parameters inherited by every metric of the group. This list is empty unless `includeDetails` is `true` and the group defines parameters. The selectable option lists of a parameter are not part of this attribute; records written to `outputFile` are the raw API entries, so they still contain the option lists when the service returns them. See `groups-params` below.
+	Params []GetAlertMetricGroupsGroupParam `pulumi:"params"`
+}
+
+// GetAlertMetricGroupsGroupInput is an input type that accepts GetAlertMetricGroupsGroupArgs and GetAlertMetricGroupsGroupOutput values.
+// You can construct a concrete instance of `GetAlertMetricGroupsGroupInput` via:
+//
+//	GetAlertMetricGroupsGroupArgs{...}
+type GetAlertMetricGroupsGroupInput interface {
+	pulumi.Input
+
+	ToGetAlertMetricGroupsGroupOutput() GetAlertMetricGroupsGroupOutput
+	ToGetAlertMetricGroupsGroupOutputWithContext(context.Context) GetAlertMetricGroupsGroupOutput
+}
+
+type GetAlertMetricGroupsGroupArgs struct {
+	// (String) The ID of the alert metric group. A hierarchical ID uses `.` as the separator.
+	AlertMetricGroupId pulumi.StringInput `pulumi:"alertMetricGroupId"`
+	// (String) The data source types supported by the alert metric group, as returned by the service. The API declares a string and commonly returns a separated list such as `ecs,rds,k8s`; a JSON array string is accepted as well. The `datasourceType` filter matches one of its members.
+	DatasourceTypes pulumi.StringInput `pulumi:"datasourceTypes"`
+	// (String) The description of the alert metric group in Chinese.
+	DescriptionCn pulumi.StringInput `pulumi:"descriptionCn"`
+	// (String) The description of the alert metric group in English.
+	DescriptionEn pulumi.StringInput `pulumi:"descriptionEn"`
+	// (String) The display name of the filter in Chinese.
+	DisplayNameCn pulumi.StringInput `pulumi:"displayNameCn"`
+	// (String) The display name of the filter in English.
+	DisplayNameEn pulumi.StringInput `pulumi:"displayNameEn"`
+	// (List) The filter conditions shared by every metric of the group. This list is empty unless `includeDetails` is `true` and the group defines filters. The supported operators of a filter are not part of this attribute; records written to `outputFile` are the raw API entries, so they still contain the supported operators when the service returns them. See `groups-filters` below.
+	Filters GetAlertMetricGroupsGroupFilterArrayInput `pulumi:"filters"`
+	// (Int) The ordering index of the alert metric group. A larger value takes priority at the same level.
+	OrderIndex pulumi.IntInput `pulumi:"orderIndex"`
+	// (List) The shared parameters inherited by every metric of the group. This list is empty unless `includeDetails` is `true` and the group defines parameters. The selectable option lists of a parameter are not part of this attribute; records written to `outputFile` are the raw API entries, so they still contain the option lists when the service returns them. See `groups-params` below.
+	Params GetAlertMetricGroupsGroupParamArrayInput `pulumi:"params"`
+}
+
+func (GetAlertMetricGroupsGroupArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAlertMetricGroupsGroup)(nil)).Elem()
+}
+
+func (i GetAlertMetricGroupsGroupArgs) ToGetAlertMetricGroupsGroupOutput() GetAlertMetricGroupsGroupOutput {
+	return i.ToGetAlertMetricGroupsGroupOutputWithContext(context.Background())
+}
+
+func (i GetAlertMetricGroupsGroupArgs) ToGetAlertMetricGroupsGroupOutputWithContext(ctx context.Context) GetAlertMetricGroupsGroupOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAlertMetricGroupsGroupOutput)
+}
+
+// GetAlertMetricGroupsGroupArrayInput is an input type that accepts GetAlertMetricGroupsGroupArray and GetAlertMetricGroupsGroupArrayOutput values.
+// You can construct a concrete instance of `GetAlertMetricGroupsGroupArrayInput` via:
+//
+//	GetAlertMetricGroupsGroupArray{ GetAlertMetricGroupsGroupArgs{...} }
+type GetAlertMetricGroupsGroupArrayInput interface {
+	pulumi.Input
+
+	ToGetAlertMetricGroupsGroupArrayOutput() GetAlertMetricGroupsGroupArrayOutput
+	ToGetAlertMetricGroupsGroupArrayOutputWithContext(context.Context) GetAlertMetricGroupsGroupArrayOutput
+}
+
+type GetAlertMetricGroupsGroupArray []GetAlertMetricGroupsGroupInput
+
+func (GetAlertMetricGroupsGroupArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAlertMetricGroupsGroup)(nil)).Elem()
+}
+
+func (i GetAlertMetricGroupsGroupArray) ToGetAlertMetricGroupsGroupArrayOutput() GetAlertMetricGroupsGroupArrayOutput {
+	return i.ToGetAlertMetricGroupsGroupArrayOutputWithContext(context.Background())
+}
+
+func (i GetAlertMetricGroupsGroupArray) ToGetAlertMetricGroupsGroupArrayOutputWithContext(ctx context.Context) GetAlertMetricGroupsGroupArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAlertMetricGroupsGroupArrayOutput)
+}
+
+type GetAlertMetricGroupsGroupOutput struct{ *pulumi.OutputState }
+
+func (GetAlertMetricGroupsGroupOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAlertMetricGroupsGroup)(nil)).Elem()
+}
+
+func (o GetAlertMetricGroupsGroupOutput) ToGetAlertMetricGroupsGroupOutput() GetAlertMetricGroupsGroupOutput {
+	return o
+}
+
+func (o GetAlertMetricGroupsGroupOutput) ToGetAlertMetricGroupsGroupOutputWithContext(ctx context.Context) GetAlertMetricGroupsGroupOutput {
+	return o
+}
+
+// (String) The ID of the alert metric group. A hierarchical ID uses `.` as the separator.
+func (o GetAlertMetricGroupsGroupOutput) AlertMetricGroupId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertMetricGroupsGroup) string { return v.AlertMetricGroupId }).(pulumi.StringOutput)
+}
+
+// (String) The data source types supported by the alert metric group, as returned by the service. The API declares a string and commonly returns a separated list such as `ecs,rds,k8s`; a JSON array string is accepted as well. The `datasourceType` filter matches one of its members.
+func (o GetAlertMetricGroupsGroupOutput) DatasourceTypes() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertMetricGroupsGroup) string { return v.DatasourceTypes }).(pulumi.StringOutput)
+}
+
+// (String) The description of the alert metric group in Chinese.
+func (o GetAlertMetricGroupsGroupOutput) DescriptionCn() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertMetricGroupsGroup) string { return v.DescriptionCn }).(pulumi.StringOutput)
+}
+
+// (String) The description of the alert metric group in English.
+func (o GetAlertMetricGroupsGroupOutput) DescriptionEn() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertMetricGroupsGroup) string { return v.DescriptionEn }).(pulumi.StringOutput)
+}
+
+// (String) The display name of the filter in Chinese.
+func (o GetAlertMetricGroupsGroupOutput) DisplayNameCn() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertMetricGroupsGroup) string { return v.DisplayNameCn }).(pulumi.StringOutput)
+}
+
+// (String) The display name of the filter in English.
+func (o GetAlertMetricGroupsGroupOutput) DisplayNameEn() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertMetricGroupsGroup) string { return v.DisplayNameEn }).(pulumi.StringOutput)
+}
+
+// (List) The filter conditions shared by every metric of the group. This list is empty unless `includeDetails` is `true` and the group defines filters. The supported operators of a filter are not part of this attribute; records written to `outputFile` are the raw API entries, so they still contain the supported operators when the service returns them. See `groups-filters` below.
+func (o GetAlertMetricGroupsGroupOutput) Filters() GetAlertMetricGroupsGroupFilterArrayOutput {
+	return o.ApplyT(func(v GetAlertMetricGroupsGroup) []GetAlertMetricGroupsGroupFilter { return v.Filters }).(GetAlertMetricGroupsGroupFilterArrayOutput)
+}
+
+// (Int) The ordering index of the alert metric group. A larger value takes priority at the same level.
+func (o GetAlertMetricGroupsGroupOutput) OrderIndex() pulumi.IntOutput {
+	return o.ApplyT(func(v GetAlertMetricGroupsGroup) int { return v.OrderIndex }).(pulumi.IntOutput)
+}
+
+// (List) The shared parameters inherited by every metric of the group. This list is empty unless `includeDetails` is `true` and the group defines parameters. The selectable option lists of a parameter are not part of this attribute; records written to `outputFile` are the raw API entries, so they still contain the option lists when the service returns them. See `groups-params` below.
+func (o GetAlertMetricGroupsGroupOutput) Params() GetAlertMetricGroupsGroupParamArrayOutput {
+	return o.ApplyT(func(v GetAlertMetricGroupsGroup) []GetAlertMetricGroupsGroupParam { return v.Params }).(GetAlertMetricGroupsGroupParamArrayOutput)
+}
+
+type GetAlertMetricGroupsGroupArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAlertMetricGroupsGroupArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAlertMetricGroupsGroup)(nil)).Elem()
+}
+
+func (o GetAlertMetricGroupsGroupArrayOutput) ToGetAlertMetricGroupsGroupArrayOutput() GetAlertMetricGroupsGroupArrayOutput {
+	return o
+}
+
+func (o GetAlertMetricGroupsGroupArrayOutput) ToGetAlertMetricGroupsGroupArrayOutputWithContext(ctx context.Context) GetAlertMetricGroupsGroupArrayOutput {
+	return o
+}
+
+func (o GetAlertMetricGroupsGroupArrayOutput) Index(i pulumi.IntInput) GetAlertMetricGroupsGroupOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAlertMetricGroupsGroup {
+		return vs[0].([]GetAlertMetricGroupsGroup)[vs[1].(int)]
+	}).(GetAlertMetricGroupsGroupOutput)
+}
+
+type GetAlertMetricGroupsGroupFilter struct {
+	// (String) The dimension name used by the filter.
+	Dim string `pulumi:"dim"`
+	// (Bool) Whether the filter is excluded from the `group by` clause of the generated PromQL.
+	DimDisabled bool `pulumi:"dimDisabled"`
+	// (String) The display name of the filter in Chinese.
+	DisplayNameCn string `pulumi:"displayNameCn"`
+	// (String) The display name of the filter in English.
+	DisplayNameEn string `pulumi:"displayNameEn"`
+	// (Bool) Whether the filter is hidden from the frontend. A hidden filter can still be used when its value is supplied by the frontend.
+	Hidden bool `pulumi:"hidden"`
+	// (Bool) Whether the filter is excluded from the label filters of the generated PromQL.
+	LabelDisabled bool `pulumi:"labelDisabled"`
+	// (String) The operator used by the filter.
+	Opt string `pulumi:"opt"`
+}
+
+// GetAlertMetricGroupsGroupFilterInput is an input type that accepts GetAlertMetricGroupsGroupFilterArgs and GetAlertMetricGroupsGroupFilterOutput values.
+// You can construct a concrete instance of `GetAlertMetricGroupsGroupFilterInput` via:
+//
+//	GetAlertMetricGroupsGroupFilterArgs{...}
+type GetAlertMetricGroupsGroupFilterInput interface {
+	pulumi.Input
+
+	ToGetAlertMetricGroupsGroupFilterOutput() GetAlertMetricGroupsGroupFilterOutput
+	ToGetAlertMetricGroupsGroupFilterOutputWithContext(context.Context) GetAlertMetricGroupsGroupFilterOutput
+}
+
+type GetAlertMetricGroupsGroupFilterArgs struct {
+	// (String) The dimension name used by the filter.
+	Dim pulumi.StringInput `pulumi:"dim"`
+	// (Bool) Whether the filter is excluded from the `group by` clause of the generated PromQL.
+	DimDisabled pulumi.BoolInput `pulumi:"dimDisabled"`
+	// (String) The display name of the filter in Chinese.
+	DisplayNameCn pulumi.StringInput `pulumi:"displayNameCn"`
+	// (String) The display name of the filter in English.
+	DisplayNameEn pulumi.StringInput `pulumi:"displayNameEn"`
+	// (Bool) Whether the filter is hidden from the frontend. A hidden filter can still be used when its value is supplied by the frontend.
+	Hidden pulumi.BoolInput `pulumi:"hidden"`
+	// (Bool) Whether the filter is excluded from the label filters of the generated PromQL.
+	LabelDisabled pulumi.BoolInput `pulumi:"labelDisabled"`
+	// (String) The operator used by the filter.
+	Opt pulumi.StringInput `pulumi:"opt"`
+}
+
+func (GetAlertMetricGroupsGroupFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAlertMetricGroupsGroupFilter)(nil)).Elem()
+}
+
+func (i GetAlertMetricGroupsGroupFilterArgs) ToGetAlertMetricGroupsGroupFilterOutput() GetAlertMetricGroupsGroupFilterOutput {
+	return i.ToGetAlertMetricGroupsGroupFilterOutputWithContext(context.Background())
+}
+
+func (i GetAlertMetricGroupsGroupFilterArgs) ToGetAlertMetricGroupsGroupFilterOutputWithContext(ctx context.Context) GetAlertMetricGroupsGroupFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAlertMetricGroupsGroupFilterOutput)
+}
+
+// GetAlertMetricGroupsGroupFilterArrayInput is an input type that accepts GetAlertMetricGroupsGroupFilterArray and GetAlertMetricGroupsGroupFilterArrayOutput values.
+// You can construct a concrete instance of `GetAlertMetricGroupsGroupFilterArrayInput` via:
+//
+//	GetAlertMetricGroupsGroupFilterArray{ GetAlertMetricGroupsGroupFilterArgs{...} }
+type GetAlertMetricGroupsGroupFilterArrayInput interface {
+	pulumi.Input
+
+	ToGetAlertMetricGroupsGroupFilterArrayOutput() GetAlertMetricGroupsGroupFilterArrayOutput
+	ToGetAlertMetricGroupsGroupFilterArrayOutputWithContext(context.Context) GetAlertMetricGroupsGroupFilterArrayOutput
+}
+
+type GetAlertMetricGroupsGroupFilterArray []GetAlertMetricGroupsGroupFilterInput
+
+func (GetAlertMetricGroupsGroupFilterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAlertMetricGroupsGroupFilter)(nil)).Elem()
+}
+
+func (i GetAlertMetricGroupsGroupFilterArray) ToGetAlertMetricGroupsGroupFilterArrayOutput() GetAlertMetricGroupsGroupFilterArrayOutput {
+	return i.ToGetAlertMetricGroupsGroupFilterArrayOutputWithContext(context.Background())
+}
+
+func (i GetAlertMetricGroupsGroupFilterArray) ToGetAlertMetricGroupsGroupFilterArrayOutputWithContext(ctx context.Context) GetAlertMetricGroupsGroupFilterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAlertMetricGroupsGroupFilterArrayOutput)
+}
+
+type GetAlertMetricGroupsGroupFilterOutput struct{ *pulumi.OutputState }
+
+func (GetAlertMetricGroupsGroupFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAlertMetricGroupsGroupFilter)(nil)).Elem()
+}
+
+func (o GetAlertMetricGroupsGroupFilterOutput) ToGetAlertMetricGroupsGroupFilterOutput() GetAlertMetricGroupsGroupFilterOutput {
+	return o
+}
+
+func (o GetAlertMetricGroupsGroupFilterOutput) ToGetAlertMetricGroupsGroupFilterOutputWithContext(ctx context.Context) GetAlertMetricGroupsGroupFilterOutput {
+	return o
+}
+
+// (String) The dimension name used by the filter.
+func (o GetAlertMetricGroupsGroupFilterOutput) Dim() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertMetricGroupsGroupFilter) string { return v.Dim }).(pulumi.StringOutput)
+}
+
+// (Bool) Whether the filter is excluded from the `group by` clause of the generated PromQL.
+func (o GetAlertMetricGroupsGroupFilterOutput) DimDisabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetAlertMetricGroupsGroupFilter) bool { return v.DimDisabled }).(pulumi.BoolOutput)
+}
+
+// (String) The display name of the filter in Chinese.
+func (o GetAlertMetricGroupsGroupFilterOutput) DisplayNameCn() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertMetricGroupsGroupFilter) string { return v.DisplayNameCn }).(pulumi.StringOutput)
+}
+
+// (String) The display name of the filter in English.
+func (o GetAlertMetricGroupsGroupFilterOutput) DisplayNameEn() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertMetricGroupsGroupFilter) string { return v.DisplayNameEn }).(pulumi.StringOutput)
+}
+
+// (Bool) Whether the filter is hidden from the frontend. A hidden filter can still be used when its value is supplied by the frontend.
+func (o GetAlertMetricGroupsGroupFilterOutput) Hidden() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetAlertMetricGroupsGroupFilter) bool { return v.Hidden }).(pulumi.BoolOutput)
+}
+
+// (Bool) Whether the filter is excluded from the label filters of the generated PromQL.
+func (o GetAlertMetricGroupsGroupFilterOutput) LabelDisabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetAlertMetricGroupsGroupFilter) bool { return v.LabelDisabled }).(pulumi.BoolOutput)
+}
+
+// (String) The operator used by the filter.
+func (o GetAlertMetricGroupsGroupFilterOutput) Opt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertMetricGroupsGroupFilter) string { return v.Opt }).(pulumi.StringOutput)
+}
+
+type GetAlertMetricGroupsGroupFilterArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAlertMetricGroupsGroupFilterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAlertMetricGroupsGroupFilter)(nil)).Elem()
+}
+
+func (o GetAlertMetricGroupsGroupFilterArrayOutput) ToGetAlertMetricGroupsGroupFilterArrayOutput() GetAlertMetricGroupsGroupFilterArrayOutput {
+	return o
+}
+
+func (o GetAlertMetricGroupsGroupFilterArrayOutput) ToGetAlertMetricGroupsGroupFilterArrayOutputWithContext(ctx context.Context) GetAlertMetricGroupsGroupFilterArrayOutput {
+	return o
+}
+
+func (o GetAlertMetricGroupsGroupFilterArrayOutput) Index(i pulumi.IntInput) GetAlertMetricGroupsGroupFilterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAlertMetricGroupsGroupFilter {
+		return vs[0].([]GetAlertMetricGroupsGroupFilter)[vs[1].(int)]
+	}).(GetAlertMetricGroupsGroupFilterOutput)
+}
+
+type GetAlertMetricGroupsGroupParam struct {
+	// (Int) The maximum width of the parameter input.
+	MaxWidth int `pulumi:"maxWidth"`
+	// (Int) The minimum width of the parameter input.
+	MinWidth int `pulumi:"minWidth"`
+	// (String) The name of the parameter.
+	Name string `pulumi:"name"`
+	// (String) The Chinese placeholder used to render the parameter input.
+	PlaceholderCn string `pulumi:"placeholderCn"`
+	// (String) The English placeholder used to render the parameter input.
+	PlaceholderEn string `pulumi:"placeholderEn"`
+	// (String) The parameter type, such as `TEXT_PARAM`, `INPUT_PARAM` or `SELECT_PARAM`.
+	Type string `pulumi:"type"`
+	// (String) The value of the parameter.
+	Value string `pulumi:"value"`
+}
+
+// GetAlertMetricGroupsGroupParamInput is an input type that accepts GetAlertMetricGroupsGroupParamArgs and GetAlertMetricGroupsGroupParamOutput values.
+// You can construct a concrete instance of `GetAlertMetricGroupsGroupParamInput` via:
+//
+//	GetAlertMetricGroupsGroupParamArgs{...}
+type GetAlertMetricGroupsGroupParamInput interface {
+	pulumi.Input
+
+	ToGetAlertMetricGroupsGroupParamOutput() GetAlertMetricGroupsGroupParamOutput
+	ToGetAlertMetricGroupsGroupParamOutputWithContext(context.Context) GetAlertMetricGroupsGroupParamOutput
+}
+
+type GetAlertMetricGroupsGroupParamArgs struct {
+	// (Int) The maximum width of the parameter input.
+	MaxWidth pulumi.IntInput `pulumi:"maxWidth"`
+	// (Int) The minimum width of the parameter input.
+	MinWidth pulumi.IntInput `pulumi:"minWidth"`
+	// (String) The name of the parameter.
+	Name pulumi.StringInput `pulumi:"name"`
+	// (String) The Chinese placeholder used to render the parameter input.
+	PlaceholderCn pulumi.StringInput `pulumi:"placeholderCn"`
+	// (String) The English placeholder used to render the parameter input.
+	PlaceholderEn pulumi.StringInput `pulumi:"placeholderEn"`
+	// (String) The parameter type, such as `TEXT_PARAM`, `INPUT_PARAM` or `SELECT_PARAM`.
+	Type pulumi.StringInput `pulumi:"type"`
+	// (String) The value of the parameter.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (GetAlertMetricGroupsGroupParamArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAlertMetricGroupsGroupParam)(nil)).Elem()
+}
+
+func (i GetAlertMetricGroupsGroupParamArgs) ToGetAlertMetricGroupsGroupParamOutput() GetAlertMetricGroupsGroupParamOutput {
+	return i.ToGetAlertMetricGroupsGroupParamOutputWithContext(context.Background())
+}
+
+func (i GetAlertMetricGroupsGroupParamArgs) ToGetAlertMetricGroupsGroupParamOutputWithContext(ctx context.Context) GetAlertMetricGroupsGroupParamOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAlertMetricGroupsGroupParamOutput)
+}
+
+// GetAlertMetricGroupsGroupParamArrayInput is an input type that accepts GetAlertMetricGroupsGroupParamArray and GetAlertMetricGroupsGroupParamArrayOutput values.
+// You can construct a concrete instance of `GetAlertMetricGroupsGroupParamArrayInput` via:
+//
+//	GetAlertMetricGroupsGroupParamArray{ GetAlertMetricGroupsGroupParamArgs{...} }
+type GetAlertMetricGroupsGroupParamArrayInput interface {
+	pulumi.Input
+
+	ToGetAlertMetricGroupsGroupParamArrayOutput() GetAlertMetricGroupsGroupParamArrayOutput
+	ToGetAlertMetricGroupsGroupParamArrayOutputWithContext(context.Context) GetAlertMetricGroupsGroupParamArrayOutput
+}
+
+type GetAlertMetricGroupsGroupParamArray []GetAlertMetricGroupsGroupParamInput
+
+func (GetAlertMetricGroupsGroupParamArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAlertMetricGroupsGroupParam)(nil)).Elem()
+}
+
+func (i GetAlertMetricGroupsGroupParamArray) ToGetAlertMetricGroupsGroupParamArrayOutput() GetAlertMetricGroupsGroupParamArrayOutput {
+	return i.ToGetAlertMetricGroupsGroupParamArrayOutputWithContext(context.Background())
+}
+
+func (i GetAlertMetricGroupsGroupParamArray) ToGetAlertMetricGroupsGroupParamArrayOutputWithContext(ctx context.Context) GetAlertMetricGroupsGroupParamArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAlertMetricGroupsGroupParamArrayOutput)
+}
+
+type GetAlertMetricGroupsGroupParamOutput struct{ *pulumi.OutputState }
+
+func (GetAlertMetricGroupsGroupParamOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAlertMetricGroupsGroupParam)(nil)).Elem()
+}
+
+func (o GetAlertMetricGroupsGroupParamOutput) ToGetAlertMetricGroupsGroupParamOutput() GetAlertMetricGroupsGroupParamOutput {
+	return o
+}
+
+func (o GetAlertMetricGroupsGroupParamOutput) ToGetAlertMetricGroupsGroupParamOutputWithContext(ctx context.Context) GetAlertMetricGroupsGroupParamOutput {
+	return o
+}
+
+// (Int) The maximum width of the parameter input.
+func (o GetAlertMetricGroupsGroupParamOutput) MaxWidth() pulumi.IntOutput {
+	return o.ApplyT(func(v GetAlertMetricGroupsGroupParam) int { return v.MaxWidth }).(pulumi.IntOutput)
+}
+
+// (Int) The minimum width of the parameter input.
+func (o GetAlertMetricGroupsGroupParamOutput) MinWidth() pulumi.IntOutput {
+	return o.ApplyT(func(v GetAlertMetricGroupsGroupParam) int { return v.MinWidth }).(pulumi.IntOutput)
+}
+
+// (String) The name of the parameter.
+func (o GetAlertMetricGroupsGroupParamOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertMetricGroupsGroupParam) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// (String) The Chinese placeholder used to render the parameter input.
+func (o GetAlertMetricGroupsGroupParamOutput) PlaceholderCn() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertMetricGroupsGroupParam) string { return v.PlaceholderCn }).(pulumi.StringOutput)
+}
+
+// (String) The English placeholder used to render the parameter input.
+func (o GetAlertMetricGroupsGroupParamOutput) PlaceholderEn() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertMetricGroupsGroupParam) string { return v.PlaceholderEn }).(pulumi.StringOutput)
+}
+
+// (String) The parameter type, such as `TEXT_PARAM`, `INPUT_PARAM` or `SELECT_PARAM`.
+func (o GetAlertMetricGroupsGroupParamOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertMetricGroupsGroupParam) string { return v.Type }).(pulumi.StringOutput)
+}
+
+// (String) The value of the parameter.
+func (o GetAlertMetricGroupsGroupParamOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertMetricGroupsGroupParam) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type GetAlertMetricGroupsGroupParamArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAlertMetricGroupsGroupParamArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAlertMetricGroupsGroupParam)(nil)).Elem()
+}
+
+func (o GetAlertMetricGroupsGroupParamArrayOutput) ToGetAlertMetricGroupsGroupParamArrayOutput() GetAlertMetricGroupsGroupParamArrayOutput {
+	return o
+}
+
+func (o GetAlertMetricGroupsGroupParamArrayOutput) ToGetAlertMetricGroupsGroupParamArrayOutputWithContext(ctx context.Context) GetAlertMetricGroupsGroupParamArrayOutput {
+	return o
+}
+
+func (o GetAlertMetricGroupsGroupParamArrayOutput) Index(i pulumi.IntInput) GetAlertMetricGroupsGroupParamOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAlertMetricGroupsGroupParam {
+		return vs[0].([]GetAlertMetricGroupsGroupParam)[vs[1].(int)]
+	}).(GetAlertMetricGroupsGroupParamOutput)
+}
+
 type GetAlertRulesV2Rule struct {
 	// Action integration configuration.
 	ActionIntegrationConfigs []GetAlertRulesV2RuleActionIntegrationConfig `pulumi:"actionIntegrationConfigs"`
-	// The unique identifier of the alert rule, mapped to a UUID (system-generated).
+	// (String) The unique identifier of the alert rule, mapped to a UUID (system-generated).
 	AlertRuleV2Id string `pulumi:"alertRuleV2Id"`
-	// Annotations.
+	// (Map) Annotations.
 	Annotations map[string]string `pulumi:"annotations"`
 	// ARMS integration configuration.
 	ArmsIntegrationConfigs []GetAlertRulesV2RuleArmsIntegrationConfig `pulumi:"armsIntegrationConfigs"`
-	// Unified alert condition configuration.
+	// (List) Unified alert condition configuration. See `conditionConfig` below.
 	ConditionConfigs []GetAlertRulesV2RuleConditionConfig `pulumi:"conditionConfigs"`
-	// The alert content template.
+	// (String) The alert content template.
 	ContentTemplate string `pulumi:"contentTemplate"`
-	// Creation time (read-only), in ISO 8601 format.
+	// (String) Creation time (read-only), in ISO 8601 format.
 	CreatedAt string `pulumi:"createdAt"`
-	// Unified data source configuration.
+	// (List) Unified data source configuration. See `datasourceConfig` below.
 	DatasourceConfigs []GetAlertRulesV2RuleDatasourceConfig `pulumi:"datasourceConfigs"`
-	// Data source type (read-only, derived).
+	// (String) Data source type (read-only, derived).
 	DatasourceType string `pulumi:"datasourceType"`
-	// The display name of the alert rule.
+	// (String) The display name of the alert rule.
 	DisplayName string `pulumi:"displayName"`
-	// Specifies whether the alert rule is enabled.
+	// (Bool) Specifies whether to enable ARMS integration.
 	Enabled bool `pulumi:"enabled"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id string `pulumi:"id"`
-	// Labels.
+	// (Map) Labels.
 	Labels map[string]string `pulumi:"labels"`
 	// Unified notification configuration.
 	NotifyConfigs []GetAlertRulesV2RuleNotifyConfig `pulumi:"notifyConfigs"`
-	// Notification policy ID (read-only, derived).
+	// (String) Notification policy ID (read-only, derived).
 	NotifyStrategyId string `pulumi:"notifyStrategyId"`
-	// Indicates whether the rule applies to all resources of this resource type (read-only, derived).
+	// (List, Available since 待发布) Observed resource configuration. See `observeResourceConfig` below.
+	ObserveResourceConfigs []GetAlertRulesV2RuleObserveResourceConfig `pulumi:"observeResourceConfigs"`
+	// (Bool) Indicates whether the rule applies to all resources of this resource type (read-only, derived).
 	ObserveResourceGlobalScope bool `pulumi:"observeResourceGlobalScope"`
-	// Observable resource type (read-only, derived).
+	// (String) Observable resource type (read-only, derived).
 	ObserveResourceType string `pulumi:"observeResourceType"`
-	// The partition key.
+	// (String) The partition key.
 	PartitionKey string `pulumi:"partitionKey"`
-	// Unified query configuration.
+	// (List) Unified query configuration. See `queryConfig` below.
 	QueryConfigs []GetAlertRulesV2RuleQueryConfig `pulumi:"queryConfigs"`
+	// (List, Available since 待发布) Root-cause analysis configuration. See `rcaConfig` below.
+	RcaConfigs []GetAlertRulesV2RuleRcaConfig `pulumi:"rcaConfigs"`
 	// Unified scheduling configuration.
 	ScheduleConfigs []GetAlertRulesV2RuleScheduleConfig `pulumi:"scheduleConfigs"`
-	// The severity levels covered by this rule, separated by commas (read-only derived).
+	// (String) The severity levels covered by this rule, separated by commas (read-only derived).
 	SeverityLevels string `pulumi:"severityLevels"`
-	// Alert status (read-only).
+	// (String) Alert status (read-only).
 	Status string `pulumi:"status"`
-	// The update time (read-only), in ISO 8601 format.
+	// (String) The update time (read-only), in ISO 8601 format.
 	UpdatedAt string `pulumi:"updatedAt"`
-	// Workspace.
+	// Workspace. The example creates a rule in the referenced CloudMonitor workspace and queries it by ID.
 	Workspace string `pulumi:"workspace"`
 }
 
@@ -13498,51 +19157,55 @@ type GetAlertRulesV2RuleInput interface {
 type GetAlertRulesV2RuleArgs struct {
 	// Action integration configuration.
 	ActionIntegrationConfigs GetAlertRulesV2RuleActionIntegrationConfigArrayInput `pulumi:"actionIntegrationConfigs"`
-	// The unique identifier of the alert rule, mapped to a UUID (system-generated).
+	// (String) The unique identifier of the alert rule, mapped to a UUID (system-generated).
 	AlertRuleV2Id pulumi.StringInput `pulumi:"alertRuleV2Id"`
-	// Annotations.
+	// (Map) Annotations.
 	Annotations pulumi.StringMapInput `pulumi:"annotations"`
 	// ARMS integration configuration.
 	ArmsIntegrationConfigs GetAlertRulesV2RuleArmsIntegrationConfigArrayInput `pulumi:"armsIntegrationConfigs"`
-	// Unified alert condition configuration.
+	// (List) Unified alert condition configuration. See `conditionConfig` below.
 	ConditionConfigs GetAlertRulesV2RuleConditionConfigArrayInput `pulumi:"conditionConfigs"`
-	// The alert content template.
+	// (String) The alert content template.
 	ContentTemplate pulumi.StringInput `pulumi:"contentTemplate"`
-	// Creation time (read-only), in ISO 8601 format.
+	// (String) Creation time (read-only), in ISO 8601 format.
 	CreatedAt pulumi.StringInput `pulumi:"createdAt"`
-	// Unified data source configuration.
+	// (List) Unified data source configuration. See `datasourceConfig` below.
 	DatasourceConfigs GetAlertRulesV2RuleDatasourceConfigArrayInput `pulumi:"datasourceConfigs"`
-	// Data source type (read-only, derived).
+	// (String) Data source type (read-only, derived).
 	DatasourceType pulumi.StringInput `pulumi:"datasourceType"`
-	// The display name of the alert rule.
+	// (String) The display name of the alert rule.
 	DisplayName pulumi.StringInput `pulumi:"displayName"`
-	// Specifies whether the alert rule is enabled.
+	// (Bool) Specifies whether to enable ARMS integration.
 	Enabled pulumi.BoolInput `pulumi:"enabled"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Labels.
+	// (Map) Labels.
 	Labels pulumi.StringMapInput `pulumi:"labels"`
 	// Unified notification configuration.
 	NotifyConfigs GetAlertRulesV2RuleNotifyConfigArrayInput `pulumi:"notifyConfigs"`
-	// Notification policy ID (read-only, derived).
+	// (String) Notification policy ID (read-only, derived).
 	NotifyStrategyId pulumi.StringInput `pulumi:"notifyStrategyId"`
-	// Indicates whether the rule applies to all resources of this resource type (read-only, derived).
+	// (List, Available since 待发布) Observed resource configuration. See `observeResourceConfig` below.
+	ObserveResourceConfigs GetAlertRulesV2RuleObserveResourceConfigArrayInput `pulumi:"observeResourceConfigs"`
+	// (Bool) Indicates whether the rule applies to all resources of this resource type (read-only, derived).
 	ObserveResourceGlobalScope pulumi.BoolInput `pulumi:"observeResourceGlobalScope"`
-	// Observable resource type (read-only, derived).
+	// (String) Observable resource type (read-only, derived).
 	ObserveResourceType pulumi.StringInput `pulumi:"observeResourceType"`
-	// The partition key.
+	// (String) The partition key.
 	PartitionKey pulumi.StringInput `pulumi:"partitionKey"`
-	// Unified query configuration.
+	// (List) Unified query configuration. See `queryConfig` below.
 	QueryConfigs GetAlertRulesV2RuleQueryConfigArrayInput `pulumi:"queryConfigs"`
+	// (List, Available since 待发布) Root-cause analysis configuration. See `rcaConfig` below.
+	RcaConfigs GetAlertRulesV2RuleRcaConfigArrayInput `pulumi:"rcaConfigs"`
 	// Unified scheduling configuration.
 	ScheduleConfigs GetAlertRulesV2RuleScheduleConfigArrayInput `pulumi:"scheduleConfigs"`
-	// The severity levels covered by this rule, separated by commas (read-only derived).
+	// (String) The severity levels covered by this rule, separated by commas (read-only derived).
 	SeverityLevels pulumi.StringInput `pulumi:"severityLevels"`
-	// Alert status (read-only).
+	// (String) Alert status (read-only).
 	Status pulumi.StringInput `pulumi:"status"`
-	// The update time (read-only), in ISO 8601 format.
+	// (String) The update time (read-only), in ISO 8601 format.
 	UpdatedAt pulumi.StringInput `pulumi:"updatedAt"`
-	// Workspace.
+	// Workspace. The example creates a rule in the referenced CloudMonitor workspace and queries it by ID.
 	Workspace pulumi.StringInput `pulumi:"workspace"`
 }
 
@@ -13604,12 +19267,12 @@ func (o GetAlertRulesV2RuleOutput) ActionIntegrationConfigs() GetAlertRulesV2Rul
 	}).(GetAlertRulesV2RuleActionIntegrationConfigArrayOutput)
 }
 
-// The unique identifier of the alert rule, mapped to a UUID (system-generated).
+// (String) The unique identifier of the alert rule, mapped to a UUID (system-generated).
 func (o GetAlertRulesV2RuleOutput) AlertRuleV2Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2Rule) string { return v.AlertRuleV2Id }).(pulumi.StringOutput)
 }
 
-// Annotations.
+// (Map) Annotations.
 func (o GetAlertRulesV2RuleOutput) Annotations() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetAlertRulesV2Rule) map[string]string { return v.Annotations }).(pulumi.StringMapOutput)
 }
@@ -13621,47 +19284,47 @@ func (o GetAlertRulesV2RuleOutput) ArmsIntegrationConfigs() GetAlertRulesV2RuleA
 	}).(GetAlertRulesV2RuleArmsIntegrationConfigArrayOutput)
 }
 
-// Unified alert condition configuration.
+// (List) Unified alert condition configuration. See `conditionConfig` below.
 func (o GetAlertRulesV2RuleOutput) ConditionConfigs() GetAlertRulesV2RuleConditionConfigArrayOutput {
 	return o.ApplyT(func(v GetAlertRulesV2Rule) []GetAlertRulesV2RuleConditionConfig { return v.ConditionConfigs }).(GetAlertRulesV2RuleConditionConfigArrayOutput)
 }
 
-// The alert content template.
+// (String) The alert content template.
 func (o GetAlertRulesV2RuleOutput) ContentTemplate() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2Rule) string { return v.ContentTemplate }).(pulumi.StringOutput)
 }
 
-// Creation time (read-only), in ISO 8601 format.
+// (String) Creation time (read-only), in ISO 8601 format.
 func (o GetAlertRulesV2RuleOutput) CreatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2Rule) string { return v.CreatedAt }).(pulumi.StringOutput)
 }
 
-// Unified data source configuration.
+// (List) Unified data source configuration. See `datasourceConfig` below.
 func (o GetAlertRulesV2RuleOutput) DatasourceConfigs() GetAlertRulesV2RuleDatasourceConfigArrayOutput {
 	return o.ApplyT(func(v GetAlertRulesV2Rule) []GetAlertRulesV2RuleDatasourceConfig { return v.DatasourceConfigs }).(GetAlertRulesV2RuleDatasourceConfigArrayOutput)
 }
 
-// Data source type (read-only, derived).
+// (String) Data source type (read-only, derived).
 func (o GetAlertRulesV2RuleOutput) DatasourceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2Rule) string { return v.DatasourceType }).(pulumi.StringOutput)
 }
 
-// The display name of the alert rule.
+// (String) The display name of the alert rule.
 func (o GetAlertRulesV2RuleOutput) DisplayName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2Rule) string { return v.DisplayName }).(pulumi.StringOutput)
 }
 
-// Specifies whether the alert rule is enabled.
+// (Bool) Specifies whether to enable ARMS integration.
 func (o GetAlertRulesV2RuleOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetAlertRulesV2Rule) bool { return v.Enabled }).(pulumi.BoolOutput)
 }
 
-// The ID of the resource supplied above.
+// (String) The ID of the resource supplied above.
 func (o GetAlertRulesV2RuleOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2Rule) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Labels.
+// (Map) Labels.
 func (o GetAlertRulesV2RuleOutput) Labels() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetAlertRulesV2Rule) map[string]string { return v.Labels }).(pulumi.StringMapOutput)
 }
@@ -13671,29 +19334,41 @@ func (o GetAlertRulesV2RuleOutput) NotifyConfigs() GetAlertRulesV2RuleNotifyConf
 	return o.ApplyT(func(v GetAlertRulesV2Rule) []GetAlertRulesV2RuleNotifyConfig { return v.NotifyConfigs }).(GetAlertRulesV2RuleNotifyConfigArrayOutput)
 }
 
-// Notification policy ID (read-only, derived).
+// (String) Notification policy ID (read-only, derived).
 func (o GetAlertRulesV2RuleOutput) NotifyStrategyId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2Rule) string { return v.NotifyStrategyId }).(pulumi.StringOutput)
 }
 
-// Indicates whether the rule applies to all resources of this resource type (read-only, derived).
+// (List, Available since 待发布) Observed resource configuration. See `observeResourceConfig` below.
+func (o GetAlertRulesV2RuleOutput) ObserveResourceConfigs() GetAlertRulesV2RuleObserveResourceConfigArrayOutput {
+	return o.ApplyT(func(v GetAlertRulesV2Rule) []GetAlertRulesV2RuleObserveResourceConfig {
+		return v.ObserveResourceConfigs
+	}).(GetAlertRulesV2RuleObserveResourceConfigArrayOutput)
+}
+
+// (Bool) Indicates whether the rule applies to all resources of this resource type (read-only, derived).
 func (o GetAlertRulesV2RuleOutput) ObserveResourceGlobalScope() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetAlertRulesV2Rule) bool { return v.ObserveResourceGlobalScope }).(pulumi.BoolOutput)
 }
 
-// Observable resource type (read-only, derived).
+// (String) Observable resource type (read-only, derived).
 func (o GetAlertRulesV2RuleOutput) ObserveResourceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2Rule) string { return v.ObserveResourceType }).(pulumi.StringOutput)
 }
 
-// The partition key.
+// (String) The partition key.
 func (o GetAlertRulesV2RuleOutput) PartitionKey() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2Rule) string { return v.PartitionKey }).(pulumi.StringOutput)
 }
 
-// Unified query configuration.
+// (List) Unified query configuration. See `queryConfig` below.
 func (o GetAlertRulesV2RuleOutput) QueryConfigs() GetAlertRulesV2RuleQueryConfigArrayOutput {
 	return o.ApplyT(func(v GetAlertRulesV2Rule) []GetAlertRulesV2RuleQueryConfig { return v.QueryConfigs }).(GetAlertRulesV2RuleQueryConfigArrayOutput)
+}
+
+// (List, Available since 待发布) Root-cause analysis configuration. See `rcaConfig` below.
+func (o GetAlertRulesV2RuleOutput) RcaConfigs() GetAlertRulesV2RuleRcaConfigArrayOutput {
+	return o.ApplyT(func(v GetAlertRulesV2Rule) []GetAlertRulesV2RuleRcaConfig { return v.RcaConfigs }).(GetAlertRulesV2RuleRcaConfigArrayOutput)
 }
 
 // Unified scheduling configuration.
@@ -13701,22 +19376,22 @@ func (o GetAlertRulesV2RuleOutput) ScheduleConfigs() GetAlertRulesV2RuleSchedule
 	return o.ApplyT(func(v GetAlertRulesV2Rule) []GetAlertRulesV2RuleScheduleConfig { return v.ScheduleConfigs }).(GetAlertRulesV2RuleScheduleConfigArrayOutput)
 }
 
-// The severity levels covered by this rule, separated by commas (read-only derived).
+// (String) The severity levels covered by this rule, separated by commas (read-only derived).
 func (o GetAlertRulesV2RuleOutput) SeverityLevels() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2Rule) string { return v.SeverityLevels }).(pulumi.StringOutput)
 }
 
-// Alert status (read-only).
+// (String) Alert status (read-only).
 func (o GetAlertRulesV2RuleOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2Rule) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The update time (read-only), in ISO 8601 format.
+// (String) The update time (read-only), in ISO 8601 format.
 func (o GetAlertRulesV2RuleOutput) UpdatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2Rule) string { return v.UpdatedAt }).(pulumi.StringOutput)
 }
 
-// Workspace.
+// Workspace. The example creates a rule in the referenced CloudMonitor workspace and queries it by ID.
 func (o GetAlertRulesV2RuleOutput) Workspace() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2Rule) string { return v.Workspace }).(pulumi.StringOutput)
 }
@@ -13742,9 +19417,9 @@ func (o GetAlertRulesV2RuleArrayOutput) Index(i pulumi.IntInput) GetAlertRulesV2
 }
 
 type GetAlertRulesV2RuleActionIntegrationConfig struct {
-	// List of actions.
+	// (List) List of actions.
 	Actions []string `pulumi:"actions"`
-	// Specifies whether the alert rule is enabled.
+	// (Bool) Specifies whether to enable ARMS integration.
 	Enabled bool `pulumi:"enabled"`
 }
 
@@ -13760,9 +19435,9 @@ type GetAlertRulesV2RuleActionIntegrationConfigInput interface {
 }
 
 type GetAlertRulesV2RuleActionIntegrationConfigArgs struct {
-	// List of actions.
+	// (List) List of actions.
 	Actions pulumi.StringArrayInput `pulumi:"actions"`
-	// Specifies whether the alert rule is enabled.
+	// (Bool) Specifies whether to enable ARMS integration.
 	Enabled pulumi.BoolInput `pulumi:"enabled"`
 }
 
@@ -13817,12 +19492,12 @@ func (o GetAlertRulesV2RuleActionIntegrationConfigOutput) ToGetAlertRulesV2RuleA
 	return o
 }
 
-// List of actions.
+// (List) List of actions.
 func (o GetAlertRulesV2RuleActionIntegrationConfigOutput) Actions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleActionIntegrationConfig) []string { return v.Actions }).(pulumi.StringArrayOutput)
 }
 
-// Specifies whether the alert rule is enabled.
+// (Bool) Specifies whether to enable ARMS integration.
 func (o GetAlertRulesV2RuleActionIntegrationConfigOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleActionIntegrationConfig) bool { return v.Enabled }).(pulumi.BoolOutput)
 }
@@ -13848,7 +19523,7 @@ func (o GetAlertRulesV2RuleActionIntegrationConfigArrayOutput) Index(i pulumi.In
 }
 
 type GetAlertRulesV2RuleArmsIntegrationConfig struct {
-	// Specifies whether the alert rule is enabled.
+	// (Bool) Specifies whether to enable ARMS integration.
 	Enabled bool `pulumi:"enabled"`
 }
 
@@ -13864,7 +19539,7 @@ type GetAlertRulesV2RuleArmsIntegrationConfigInput interface {
 }
 
 type GetAlertRulesV2RuleArmsIntegrationConfigArgs struct {
-	// Specifies whether the alert rule is enabled.
+	// (Bool) Specifies whether to enable ARMS integration.
 	Enabled pulumi.BoolInput `pulumi:"enabled"`
 }
 
@@ -13919,7 +19594,7 @@ func (o GetAlertRulesV2RuleArmsIntegrationConfigOutput) ToGetAlertRulesV2RuleArm
 	return o
 }
 
-// Specifies whether the alert rule is enabled.
+// (Bool) Specifies whether to enable ARMS integration.
 func (o GetAlertRulesV2RuleArmsIntegrationConfigOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleArmsIntegrationConfig) bool { return v.Enabled }).(pulumi.BoolOutput)
 }
@@ -13945,43 +19620,77 @@ func (o GetAlertRulesV2RuleArmsIntegrationConfigArrayOutput) Index(i pulumi.IntI
 }
 
 type GetAlertRulesV2RuleConditionConfig struct {
-	// Aggregation Function.
+	// (Float, Available since 待发布) Child dynamic-baseline absolute deviation dead zone.
+	AbsDeviation float64 `pulumi:"absDeviation"`
+	// (String, Available since 待发布) UModel metric-set or log-set aggregation function.
 	Aggregate string `pulumi:"aggregate"`
+	// (Int, Available since 待发布) Consecutive SLS trigger count.
+	AlertCount int `pulumi:"alertCount"`
+	// (String, Available since 待发布) Child dynamic-baseline period.
+	BaselinePeriod string `pulumi:"baselinePeriod"`
 	// Comparison condition list (type=APM_COMPOSITE).
 	CompareLists []GetAlertRulesV2RuleConditionConfigCompareList `pulumi:"compareLists"`
 	// The multi-metric composite trigger configuration.
 	CompositeEscalations []GetAlertRulesV2RuleConditionConfigCompositeEscalation `pulumi:"compositeEscalations"`
-	// Duration (seconds).
+	// (String, Available since 待发布) Deprecated SLS count comparison operator returned for compatibility.
+	CountOperator string `pulumi:"countOperator"`
+	// (Int, Available since 待发布) Optional SLS match-count threshold.
+	CountThreshold int `pulumi:"countThreshold"`
+	// (Int, Available since 待发布) Trigger duration in seconds.
 	DurationSecs int `pulumi:"durationSecs"`
-	// The escalation policy type (type=CLOUD_MONITORING).
+	// (Bool, Available since 待发布) Whether highest-severity suppression is enabled for a UModel metric-set multi or Prometheus multi condition.
+	EnableSeveritySuppression bool `pulumi:"enableSeveritySuppression"`
+	// (String) The escalation policy type for a Cloud Monitoring condition.
 	EscalationType string `pulumi:"escalationType"`
 	// Expression trigger configuration.
 	ExpressEscalations []GetAlertRulesV2RuleConditionConfigExpressEscalation `pulumi:"expressEscalations"`
-	// The raw V1 query JSON string returned when type=UNKNOWN_QUERY and parsing fails.
+	// (String) The raw V1 query JSON string returned when type=UNKNOWN_QUERY and parsing fails.
 	LegacyRaw string `pulumi:"legacyRaw"`
-	// Returned when type=UNKNOWN_QUERY, indicating that this rule cannot be edited through the new API.
+	// (String) Returned when type=UNKNOWN_QUERY, indicating that this rule cannot be edited through the new API.
 	LegacyType string `pulumi:"legacyType"`
-	// No-data processing policy (type=CLOUD_MONITORING).
+	// (String, Available since 待发布) Deprecated SLS match field returned for compatibility.
+	MatchField string `pulumi:"matchField"`
+	// (String, Available since 待发布) Deprecated SLS match operator returned for compatibility.
+	MatchOperator string `pulumi:"matchOperator"`
+	// (String, Available since 待发布) Deprecated SLS match value returned for compatibility.
+	MatchValue string `pulumi:"matchValue"`
+	// (Float, Available since 待发布) Child upper range bound.
+	Max float64 `pulumi:"max"`
+	// (Float, Available since 待发布) Child lower range bound.
+	Min float64 `pulumi:"min"`
+	// (String, Available since 待发布) SLS no-data alert level.
+	NoDataAlertLevel string `pulumi:"noDataAlertLevel"`
+	// (String, Available since 待发布) Prometheus no-data alert severity.
+	NoDataAlertSeverity string `pulumi:"noDataAlertSeverity"`
+	// (Float, Available since 待发布) APM no-data append value.
+	NoDataAppendValue float64 `pulumi:"noDataAppendValue"`
+	// (Int, Available since 待发布) Reserved no-data duration.
+	NoDataDurationSecs int `pulumi:"noDataDurationSecs"`
+	// (String) No-data processing policy.
 	NoDataPolicy string `pulumi:"noDataPolicy"`
-	// Label filter operator.
+	// (String, Available since 待发布) Label comparison operator.
 	Operator string `pulumi:"operator"`
 	// The PromQL trigger configuration.
 	Prometheuses []GetAlertRulesV2RuleConditionConfigPrometheus `pulumi:"prometheuses"`
-	// The logical relationship between conditions (type=APM_COMPOSITE).
+	// (String) The logical relationship between multiple metrics.
 	Relation string `pulumi:"relation"`
-	// Severity Level.
+	// (String, Available since 待发布) Child dynamic-baseline sensitivity.
+	Sensitivity string `pulumi:"sensitivity"`
+	// (String, Available since 待发布) Trigger severity level.
 	Severity string `pulumi:"severity"`
 	// Single-metric trigger configuration (Required when type=CLOUD_MONITORING and escalationType=simple).
 	SimpleEscalations []GetAlertRulesV2RuleConditionConfigSimpleEscalation `pulumi:"simpleEscalations"`
-	// Threshold.
+	// (Float, Available since 待发布) Child numeric threshold.
 	Threshold float64 `pulumi:"threshold"`
-	// Multi-severity threshold list (used when UMODEL_METRICSET is specified).
+	// (List) Multi-severity threshold list for an APM simple condition.
 	ThresholdLists []GetAlertRulesV2RuleConditionConfigThresholdList `pulumi:"thresholdLists"`
-	// The scheduling type.
+	// (List, Available since 待发布) Trigger cases for SLS, UModel metric-set multi, and Prometheus multi conditions. See `triggers` below.
+	Triggers []GetAlertRulesV2RuleConditionConfigTrigger `pulumi:"triggers"`
+	// (String) The scheduling type.
 	Type string `pulumi:"type"`
-	// Year-over-year time unit.
+	// (String) Year-over-year time unit.
 	YoyTimeUnit string `pulumi:"yoyTimeUnit"`
-	// Year-over-Year Time Value (Effective only when type=APM_SIMPLE and operator=YOY_UP or YOY_DOWN).
+	// (Int) Year-over-year time value.
 	YoyTimeValue int `pulumi:"yoyTimeValue"`
 }
 
@@ -13997,43 +19706,77 @@ type GetAlertRulesV2RuleConditionConfigInput interface {
 }
 
 type GetAlertRulesV2RuleConditionConfigArgs struct {
-	// Aggregation Function.
+	// (Float, Available since 待发布) Child dynamic-baseline absolute deviation dead zone.
+	AbsDeviation pulumi.Float64Input `pulumi:"absDeviation"`
+	// (String, Available since 待发布) UModel metric-set or log-set aggregation function.
 	Aggregate pulumi.StringInput `pulumi:"aggregate"`
+	// (Int, Available since 待发布) Consecutive SLS trigger count.
+	AlertCount pulumi.IntInput `pulumi:"alertCount"`
+	// (String, Available since 待发布) Child dynamic-baseline period.
+	BaselinePeriod pulumi.StringInput `pulumi:"baselinePeriod"`
 	// Comparison condition list (type=APM_COMPOSITE).
 	CompareLists GetAlertRulesV2RuleConditionConfigCompareListArrayInput `pulumi:"compareLists"`
 	// The multi-metric composite trigger configuration.
 	CompositeEscalations GetAlertRulesV2RuleConditionConfigCompositeEscalationArrayInput `pulumi:"compositeEscalations"`
-	// Duration (seconds).
+	// (String, Available since 待发布) Deprecated SLS count comparison operator returned for compatibility.
+	CountOperator pulumi.StringInput `pulumi:"countOperator"`
+	// (Int, Available since 待发布) Optional SLS match-count threshold.
+	CountThreshold pulumi.IntInput `pulumi:"countThreshold"`
+	// (Int, Available since 待发布) Trigger duration in seconds.
 	DurationSecs pulumi.IntInput `pulumi:"durationSecs"`
-	// The escalation policy type (type=CLOUD_MONITORING).
+	// (Bool, Available since 待发布) Whether highest-severity suppression is enabled for a UModel metric-set multi or Prometheus multi condition.
+	EnableSeveritySuppression pulumi.BoolInput `pulumi:"enableSeveritySuppression"`
+	// (String) The escalation policy type for a Cloud Monitoring condition.
 	EscalationType pulumi.StringInput `pulumi:"escalationType"`
 	// Expression trigger configuration.
 	ExpressEscalations GetAlertRulesV2RuleConditionConfigExpressEscalationArrayInput `pulumi:"expressEscalations"`
-	// The raw V1 query JSON string returned when type=UNKNOWN_QUERY and parsing fails.
+	// (String) The raw V1 query JSON string returned when type=UNKNOWN_QUERY and parsing fails.
 	LegacyRaw pulumi.StringInput `pulumi:"legacyRaw"`
-	// Returned when type=UNKNOWN_QUERY, indicating that this rule cannot be edited through the new API.
+	// (String) Returned when type=UNKNOWN_QUERY, indicating that this rule cannot be edited through the new API.
 	LegacyType pulumi.StringInput `pulumi:"legacyType"`
-	// No-data processing policy (type=CLOUD_MONITORING).
+	// (String, Available since 待发布) Deprecated SLS match field returned for compatibility.
+	MatchField pulumi.StringInput `pulumi:"matchField"`
+	// (String, Available since 待发布) Deprecated SLS match operator returned for compatibility.
+	MatchOperator pulumi.StringInput `pulumi:"matchOperator"`
+	// (String, Available since 待发布) Deprecated SLS match value returned for compatibility.
+	MatchValue pulumi.StringInput `pulumi:"matchValue"`
+	// (Float, Available since 待发布) Child upper range bound.
+	Max pulumi.Float64Input `pulumi:"max"`
+	// (Float, Available since 待发布) Child lower range bound.
+	Min pulumi.Float64Input `pulumi:"min"`
+	// (String, Available since 待发布) SLS no-data alert level.
+	NoDataAlertLevel pulumi.StringInput `pulumi:"noDataAlertLevel"`
+	// (String, Available since 待发布) Prometheus no-data alert severity.
+	NoDataAlertSeverity pulumi.StringInput `pulumi:"noDataAlertSeverity"`
+	// (Float, Available since 待发布) APM no-data append value.
+	NoDataAppendValue pulumi.Float64Input `pulumi:"noDataAppendValue"`
+	// (Int, Available since 待发布) Reserved no-data duration.
+	NoDataDurationSecs pulumi.IntInput `pulumi:"noDataDurationSecs"`
+	// (String) No-data processing policy.
 	NoDataPolicy pulumi.StringInput `pulumi:"noDataPolicy"`
-	// Label filter operator.
+	// (String, Available since 待发布) Label comparison operator.
 	Operator pulumi.StringInput `pulumi:"operator"`
 	// The PromQL trigger configuration.
 	Prometheuses GetAlertRulesV2RuleConditionConfigPrometheusArrayInput `pulumi:"prometheuses"`
-	// The logical relationship between conditions (type=APM_COMPOSITE).
+	// (String) The logical relationship between multiple metrics.
 	Relation pulumi.StringInput `pulumi:"relation"`
-	// Severity Level.
+	// (String, Available since 待发布) Child dynamic-baseline sensitivity.
+	Sensitivity pulumi.StringInput `pulumi:"sensitivity"`
+	// (String, Available since 待发布) Trigger severity level.
 	Severity pulumi.StringInput `pulumi:"severity"`
 	// Single-metric trigger configuration (Required when type=CLOUD_MONITORING and escalationType=simple).
 	SimpleEscalations GetAlertRulesV2RuleConditionConfigSimpleEscalationArrayInput `pulumi:"simpleEscalations"`
-	// Threshold.
+	// (Float, Available since 待发布) Child numeric threshold.
 	Threshold pulumi.Float64Input `pulumi:"threshold"`
-	// Multi-severity threshold list (used when UMODEL_METRICSET is specified).
+	// (List) Multi-severity threshold list for an APM simple condition.
 	ThresholdLists GetAlertRulesV2RuleConditionConfigThresholdListArrayInput `pulumi:"thresholdLists"`
-	// The scheduling type.
+	// (List, Available since 待发布) Trigger cases for SLS, UModel metric-set multi, and Prometheus multi conditions. See `triggers` below.
+	Triggers GetAlertRulesV2RuleConditionConfigTriggerArrayInput `pulumi:"triggers"`
+	// (String) The scheduling type.
 	Type pulumi.StringInput `pulumi:"type"`
-	// Year-over-year time unit.
+	// (String) Year-over-year time unit.
 	YoyTimeUnit pulumi.StringInput `pulumi:"yoyTimeUnit"`
-	// Year-over-Year Time Value (Effective only when type=APM_SIMPLE and operator=YOY_UP or YOY_DOWN).
+	// (Int) Year-over-year time value.
 	YoyTimeValue pulumi.IntInput `pulumi:"yoyTimeValue"`
 }
 
@@ -14088,9 +19831,24 @@ func (o GetAlertRulesV2RuleConditionConfigOutput) ToGetAlertRulesV2RuleCondition
 	return o
 }
 
-// Aggregation Function.
+// (Float, Available since 待发布) Child dynamic-baseline absolute deviation dead zone.
+func (o GetAlertRulesV2RuleConditionConfigOutput) AbsDeviation() pulumi.Float64Output {
+	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfig) float64 { return v.AbsDeviation }).(pulumi.Float64Output)
+}
+
+// (String, Available since 待发布) UModel metric-set or log-set aggregation function.
 func (o GetAlertRulesV2RuleConditionConfigOutput) Aggregate() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfig) string { return v.Aggregate }).(pulumi.StringOutput)
+}
+
+// (Int, Available since 待发布) Consecutive SLS trigger count.
+func (o GetAlertRulesV2RuleConditionConfigOutput) AlertCount() pulumi.IntOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfig) int { return v.AlertCount }).(pulumi.IntOutput)
+}
+
+// (String, Available since 待发布) Child dynamic-baseline period.
+func (o GetAlertRulesV2RuleConditionConfigOutput) BaselinePeriod() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfig) string { return v.BaselinePeriod }).(pulumi.StringOutput)
 }
 
 // Comparison condition list (type=APM_COMPOSITE).
@@ -14107,12 +19865,27 @@ func (o GetAlertRulesV2RuleConditionConfigOutput) CompositeEscalations() GetAler
 	}).(GetAlertRulesV2RuleConditionConfigCompositeEscalationArrayOutput)
 }
 
-// Duration (seconds).
+// (String, Available since 待发布) Deprecated SLS count comparison operator returned for compatibility.
+func (o GetAlertRulesV2RuleConditionConfigOutput) CountOperator() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfig) string { return v.CountOperator }).(pulumi.StringOutput)
+}
+
+// (Int, Available since 待发布) Optional SLS match-count threshold.
+func (o GetAlertRulesV2RuleConditionConfigOutput) CountThreshold() pulumi.IntOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfig) int { return v.CountThreshold }).(pulumi.IntOutput)
+}
+
+// (Int, Available since 待发布) Trigger duration in seconds.
 func (o GetAlertRulesV2RuleConditionConfigOutput) DurationSecs() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfig) int { return v.DurationSecs }).(pulumi.IntOutput)
 }
 
-// The escalation policy type (type=CLOUD_MONITORING).
+// (Bool, Available since 待发布) Whether highest-severity suppression is enabled for a UModel metric-set multi or Prometheus multi condition.
+func (o GetAlertRulesV2RuleConditionConfigOutput) EnableSeveritySuppression() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfig) bool { return v.EnableSeveritySuppression }).(pulumi.BoolOutput)
+}
+
+// (String) The escalation policy type for a Cloud Monitoring condition.
 func (o GetAlertRulesV2RuleConditionConfigOutput) EscalationType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfig) string { return v.EscalationType }).(pulumi.StringOutput)
 }
@@ -14124,22 +19897,67 @@ func (o GetAlertRulesV2RuleConditionConfigOutput) ExpressEscalations() GetAlertR
 	}).(GetAlertRulesV2RuleConditionConfigExpressEscalationArrayOutput)
 }
 
-// The raw V1 query JSON string returned when type=UNKNOWN_QUERY and parsing fails.
+// (String) The raw V1 query JSON string returned when type=UNKNOWN_QUERY and parsing fails.
 func (o GetAlertRulesV2RuleConditionConfigOutput) LegacyRaw() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfig) string { return v.LegacyRaw }).(pulumi.StringOutput)
 }
 
-// Returned when type=UNKNOWN_QUERY, indicating that this rule cannot be edited through the new API.
+// (String) Returned when type=UNKNOWN_QUERY, indicating that this rule cannot be edited through the new API.
 func (o GetAlertRulesV2RuleConditionConfigOutput) LegacyType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfig) string { return v.LegacyType }).(pulumi.StringOutput)
 }
 
-// No-data processing policy (type=CLOUD_MONITORING).
+// (String, Available since 待发布) Deprecated SLS match field returned for compatibility.
+func (o GetAlertRulesV2RuleConditionConfigOutput) MatchField() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfig) string { return v.MatchField }).(pulumi.StringOutput)
+}
+
+// (String, Available since 待发布) Deprecated SLS match operator returned for compatibility.
+func (o GetAlertRulesV2RuleConditionConfigOutput) MatchOperator() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfig) string { return v.MatchOperator }).(pulumi.StringOutput)
+}
+
+// (String, Available since 待发布) Deprecated SLS match value returned for compatibility.
+func (o GetAlertRulesV2RuleConditionConfigOutput) MatchValue() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfig) string { return v.MatchValue }).(pulumi.StringOutput)
+}
+
+// (Float, Available since 待发布) Child upper range bound.
+func (o GetAlertRulesV2RuleConditionConfigOutput) Max() pulumi.Float64Output {
+	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfig) float64 { return v.Max }).(pulumi.Float64Output)
+}
+
+// (Float, Available since 待发布) Child lower range bound.
+func (o GetAlertRulesV2RuleConditionConfigOutput) Min() pulumi.Float64Output {
+	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfig) float64 { return v.Min }).(pulumi.Float64Output)
+}
+
+// (String, Available since 待发布) SLS no-data alert level.
+func (o GetAlertRulesV2RuleConditionConfigOutput) NoDataAlertLevel() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfig) string { return v.NoDataAlertLevel }).(pulumi.StringOutput)
+}
+
+// (String, Available since 待发布) Prometheus no-data alert severity.
+func (o GetAlertRulesV2RuleConditionConfigOutput) NoDataAlertSeverity() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfig) string { return v.NoDataAlertSeverity }).(pulumi.StringOutput)
+}
+
+// (Float, Available since 待发布) APM no-data append value.
+func (o GetAlertRulesV2RuleConditionConfigOutput) NoDataAppendValue() pulumi.Float64Output {
+	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfig) float64 { return v.NoDataAppendValue }).(pulumi.Float64Output)
+}
+
+// (Int, Available since 待发布) Reserved no-data duration.
+func (o GetAlertRulesV2RuleConditionConfigOutput) NoDataDurationSecs() pulumi.IntOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfig) int { return v.NoDataDurationSecs }).(pulumi.IntOutput)
+}
+
+// (String) No-data processing policy.
 func (o GetAlertRulesV2RuleConditionConfigOutput) NoDataPolicy() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfig) string { return v.NoDataPolicy }).(pulumi.StringOutput)
 }
 
-// Label filter operator.
+// (String, Available since 待发布) Label comparison operator.
 func (o GetAlertRulesV2RuleConditionConfigOutput) Operator() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfig) string { return v.Operator }).(pulumi.StringOutput)
 }
@@ -14151,12 +19969,17 @@ func (o GetAlertRulesV2RuleConditionConfigOutput) Prometheuses() GetAlertRulesV2
 	}).(GetAlertRulesV2RuleConditionConfigPrometheusArrayOutput)
 }
 
-// The logical relationship between conditions (type=APM_COMPOSITE).
+// (String) The logical relationship between multiple metrics.
 func (o GetAlertRulesV2RuleConditionConfigOutput) Relation() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfig) string { return v.Relation }).(pulumi.StringOutput)
 }
 
-// Severity Level.
+// (String, Available since 待发布) Child dynamic-baseline sensitivity.
+func (o GetAlertRulesV2RuleConditionConfigOutput) Sensitivity() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfig) string { return v.Sensitivity }).(pulumi.StringOutput)
+}
+
+// (String, Available since 待发布) Trigger severity level.
 func (o GetAlertRulesV2RuleConditionConfigOutput) Severity() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfig) string { return v.Severity }).(pulumi.StringOutput)
 }
@@ -14168,29 +19991,36 @@ func (o GetAlertRulesV2RuleConditionConfigOutput) SimpleEscalations() GetAlertRu
 	}).(GetAlertRulesV2RuleConditionConfigSimpleEscalationArrayOutput)
 }
 
-// Threshold.
+// (Float, Available since 待发布) Child numeric threshold.
 func (o GetAlertRulesV2RuleConditionConfigOutput) Threshold() pulumi.Float64Output {
 	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfig) float64 { return v.Threshold }).(pulumi.Float64Output)
 }
 
-// Multi-severity threshold list (used when UMODEL_METRICSET is specified).
+// (List) Multi-severity threshold list for an APM simple condition.
 func (o GetAlertRulesV2RuleConditionConfigOutput) ThresholdLists() GetAlertRulesV2RuleConditionConfigThresholdListArrayOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfig) []GetAlertRulesV2RuleConditionConfigThresholdList {
 		return v.ThresholdLists
 	}).(GetAlertRulesV2RuleConditionConfigThresholdListArrayOutput)
 }
 
-// The scheduling type.
+// (List, Available since 待发布) Trigger cases for SLS, UModel metric-set multi, and Prometheus multi conditions. See `triggers` below.
+func (o GetAlertRulesV2RuleConditionConfigOutput) Triggers() GetAlertRulesV2RuleConditionConfigTriggerArrayOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfig) []GetAlertRulesV2RuleConditionConfigTrigger {
+		return v.Triggers
+	}).(GetAlertRulesV2RuleConditionConfigTriggerArrayOutput)
+}
+
+// (String) The scheduling type.
 func (o GetAlertRulesV2RuleConditionConfigOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfig) string { return v.Type }).(pulumi.StringOutput)
 }
 
-// Year-over-year time unit.
+// (String) Year-over-year time unit.
 func (o GetAlertRulesV2RuleConditionConfigOutput) YoyTimeUnit() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfig) string { return v.YoyTimeUnit }).(pulumi.StringOutput)
 }
 
-// Year-over-Year Time Value (Effective only when type=APM_SIMPLE and operator=YOY_UP or YOY_DOWN).
+// (Int) Year-over-year time value.
 func (o GetAlertRulesV2RuleConditionConfigOutput) YoyTimeValue() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfig) int { return v.YoyTimeValue }).(pulumi.IntOutput)
 }
@@ -14216,15 +20046,15 @@ func (o GetAlertRulesV2RuleConditionConfigArrayOutput) Index(i pulumi.IntInput) 
 }
 
 type GetAlertRulesV2RuleConditionConfigCompareList struct {
-	// Aggregation Function.
+	// (String, Available since 待发布) UModel metric-set or log-set aggregation function.
 	Aggregate string `pulumi:"aggregate"`
-	// Label filter operator.
+	// (String, Available since 待发布) Label comparison operator.
 	Operator string `pulumi:"operator"`
-	// Threshold.
+	// (Float, Available since 待发布) Child numeric threshold.
 	Threshold float64 `pulumi:"threshold"`
-	// Year-over-year time unit.
+	// (String) Year-over-year time unit.
 	YoyTimeUnit string `pulumi:"yoyTimeUnit"`
-	// Year-over-Year Time Value (Effective only when type=APM_SIMPLE and operator=YOY_UP or YOY_DOWN).
+	// (Int) Year-over-year time value.
 	YoyTimeValue int `pulumi:"yoyTimeValue"`
 }
 
@@ -14240,15 +20070,15 @@ type GetAlertRulesV2RuleConditionConfigCompareListInput interface {
 }
 
 type GetAlertRulesV2RuleConditionConfigCompareListArgs struct {
-	// Aggregation Function.
+	// (String, Available since 待发布) UModel metric-set or log-set aggregation function.
 	Aggregate pulumi.StringInput `pulumi:"aggregate"`
-	// Label filter operator.
+	// (String, Available since 待发布) Label comparison operator.
 	Operator pulumi.StringInput `pulumi:"operator"`
-	// Threshold.
+	// (Float, Available since 待发布) Child numeric threshold.
 	Threshold pulumi.Float64Input `pulumi:"threshold"`
-	// Year-over-year time unit.
+	// (String) Year-over-year time unit.
 	YoyTimeUnit pulumi.StringInput `pulumi:"yoyTimeUnit"`
-	// Year-over-Year Time Value (Effective only when type=APM_SIMPLE and operator=YOY_UP or YOY_DOWN).
+	// (Int) Year-over-year time value.
 	YoyTimeValue pulumi.IntInput `pulumi:"yoyTimeValue"`
 }
 
@@ -14303,27 +20133,27 @@ func (o GetAlertRulesV2RuleConditionConfigCompareListOutput) ToGetAlertRulesV2Ru
 	return o
 }
 
-// Aggregation Function.
+// (String, Available since 待发布) UModel metric-set or log-set aggregation function.
 func (o GetAlertRulesV2RuleConditionConfigCompareListOutput) Aggregate() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfigCompareList) string { return v.Aggregate }).(pulumi.StringOutput)
 }
 
-// Label filter operator.
+// (String, Available since 待发布) Label comparison operator.
 func (o GetAlertRulesV2RuleConditionConfigCompareListOutput) Operator() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfigCompareList) string { return v.Operator }).(pulumi.StringOutput)
 }
 
-// Threshold.
+// (Float, Available since 待发布) Child numeric threshold.
 func (o GetAlertRulesV2RuleConditionConfigCompareListOutput) Threshold() pulumi.Float64Output {
 	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfigCompareList) float64 { return v.Threshold }).(pulumi.Float64Output)
 }
 
-// Year-over-year time unit.
+// (String) Year-over-year time unit.
 func (o GetAlertRulesV2RuleConditionConfigCompareListOutput) YoyTimeUnit() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfigCompareList) string { return v.YoyTimeUnit }).(pulumi.StringOutput)
 }
 
-// Year-over-Year Time Value (Effective only when type=APM_SIMPLE and operator=YOY_UP or YOY_DOWN).
+// (Int) Year-over-year time value.
 func (o GetAlertRulesV2RuleConditionConfigCompareListOutput) YoyTimeValue() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfigCompareList) int { return v.YoyTimeValue }).(pulumi.IntOutput)
 }
@@ -14351,11 +20181,11 @@ func (o GetAlertRulesV2RuleConditionConfigCompareListArrayOutput) Index(i pulumi
 type GetAlertRulesV2RuleConditionConfigCompositeEscalation struct {
 	// Trigger Condition List.
 	Escalations []GetAlertRulesV2RuleConditionConfigCompositeEscalationEscalation `pulumi:"escalations"`
-	// The logical relationship between conditions (type=APM_COMPOSITE).
+	// (String) The logical relationship between multiple metrics.
 	Relation string `pulumi:"relation"`
-	// Severity Level.
+	// (String, Available since 待发布) Trigger severity level.
 	Severity string `pulumi:"severity"`
-	// Consecutive Trigger Count.
+	// (Int) Consecutive Trigger Count.
 	Times int `pulumi:"times"`
 }
 
@@ -14373,11 +20203,11 @@ type GetAlertRulesV2RuleConditionConfigCompositeEscalationInput interface {
 type GetAlertRulesV2RuleConditionConfigCompositeEscalationArgs struct {
 	// Trigger Condition List.
 	Escalations GetAlertRulesV2RuleConditionConfigCompositeEscalationEscalationArrayInput `pulumi:"escalations"`
-	// The logical relationship between conditions (type=APM_COMPOSITE).
+	// (String) The logical relationship between multiple metrics.
 	Relation pulumi.StringInput `pulumi:"relation"`
-	// Severity Level.
+	// (String, Available since 待发布) Trigger severity level.
 	Severity pulumi.StringInput `pulumi:"severity"`
-	// Consecutive Trigger Count.
+	// (Int) Consecutive Trigger Count.
 	Times pulumi.IntInput `pulumi:"times"`
 }
 
@@ -14439,17 +20269,17 @@ func (o GetAlertRulesV2RuleConditionConfigCompositeEscalationOutput) Escalations
 	}).(GetAlertRulesV2RuleConditionConfigCompositeEscalationEscalationArrayOutput)
 }
 
-// The logical relationship between conditions (type=APM_COMPOSITE).
+// (String) The logical relationship between multiple metrics.
 func (o GetAlertRulesV2RuleConditionConfigCompositeEscalationOutput) Relation() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfigCompositeEscalation) string { return v.Relation }).(pulumi.StringOutput)
 }
 
-// Severity Level.
+// (String, Available since 待发布) Trigger severity level.
 func (o GetAlertRulesV2RuleConditionConfigCompositeEscalationOutput) Severity() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfigCompositeEscalation) string { return v.Severity }).(pulumi.StringOutput)
 }
 
-// Consecutive Trigger Count.
+// (Int) Consecutive Trigger Count.
 func (o GetAlertRulesV2RuleConditionConfigCompositeEscalationOutput) Times() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfigCompositeEscalation) int { return v.Times }).(pulumi.IntOutput)
 }
@@ -14475,17 +20305,17 @@ func (o GetAlertRulesV2RuleConditionConfigCompositeEscalationArrayOutput) Index(
 }
 
 type GetAlertRulesV2RuleConditionConfigCompositeEscalationEscalation struct {
-	// Comparison Operator.
+	// (String) Comparison Operator.
 	ComparisonOperator string `pulumi:"comparisonOperator"`
-	// Metric Name.
+	// (String) Metric Name.
 	MetricName string `pulumi:"metricName"`
-	// Collection Period (Seconds).
+	// (Int) Collection Period (Seconds).
 	Period int `pulumi:"period"`
-	// Precondition.
+	// (String) Precondition.
 	PreCondition string `pulumi:"preCondition"`
-	// Statistical Method.
+	// (String) Statistical Method.
 	Statistics string `pulumi:"statistics"`
-	// Threshold.
+	// (Float, Available since 待发布) Child numeric threshold.
 	Threshold string `pulumi:"threshold"`
 }
 
@@ -14501,17 +20331,17 @@ type GetAlertRulesV2RuleConditionConfigCompositeEscalationEscalationInput interf
 }
 
 type GetAlertRulesV2RuleConditionConfigCompositeEscalationEscalationArgs struct {
-	// Comparison Operator.
+	// (String) Comparison Operator.
 	ComparisonOperator pulumi.StringInput `pulumi:"comparisonOperator"`
-	// Metric Name.
+	// (String) Metric Name.
 	MetricName pulumi.StringInput `pulumi:"metricName"`
-	// Collection Period (Seconds).
+	// (Int) Collection Period (Seconds).
 	Period pulumi.IntInput `pulumi:"period"`
-	// Precondition.
+	// (String) Precondition.
 	PreCondition pulumi.StringInput `pulumi:"preCondition"`
-	// Statistical Method.
+	// (String) Statistical Method.
 	Statistics pulumi.StringInput `pulumi:"statistics"`
-	// Threshold.
+	// (Float, Available since 待发布) Child numeric threshold.
 	Threshold pulumi.StringInput `pulumi:"threshold"`
 }
 
@@ -14566,34 +20396,34 @@ func (o GetAlertRulesV2RuleConditionConfigCompositeEscalationEscalationOutput) T
 	return o
 }
 
-// Comparison Operator.
+// (String) Comparison Operator.
 func (o GetAlertRulesV2RuleConditionConfigCompositeEscalationEscalationOutput) ComparisonOperator() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfigCompositeEscalationEscalation) string {
 		return v.ComparisonOperator
 	}).(pulumi.StringOutput)
 }
 
-// Metric Name.
+// (String) Metric Name.
 func (o GetAlertRulesV2RuleConditionConfigCompositeEscalationEscalationOutput) MetricName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfigCompositeEscalationEscalation) string { return v.MetricName }).(pulumi.StringOutput)
 }
 
-// Collection Period (Seconds).
+// (Int) Collection Period (Seconds).
 func (o GetAlertRulesV2RuleConditionConfigCompositeEscalationEscalationOutput) Period() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfigCompositeEscalationEscalation) int { return v.Period }).(pulumi.IntOutput)
 }
 
-// Precondition.
+// (String) Precondition.
 func (o GetAlertRulesV2RuleConditionConfigCompositeEscalationEscalationOutput) PreCondition() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfigCompositeEscalationEscalation) string { return v.PreCondition }).(pulumi.StringOutput)
 }
 
-// Statistical Method.
+// (String) Statistical Method.
 func (o GetAlertRulesV2RuleConditionConfigCompositeEscalationEscalationOutput) Statistics() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfigCompositeEscalationEscalation) string { return v.Statistics }).(pulumi.StringOutput)
 }
 
-// Threshold.
+// (Float, Available since 待发布) Child numeric threshold.
 func (o GetAlertRulesV2RuleConditionConfigCompositeEscalationEscalationOutput) Threshold() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfigCompositeEscalationEscalation) string { return v.Threshold }).(pulumi.StringOutput)
 }
@@ -14619,11 +20449,11 @@ func (o GetAlertRulesV2RuleConditionConfigCompositeEscalationEscalationArrayOutp
 }
 
 type GetAlertRulesV2RuleConditionConfigExpressEscalation struct {
-	// Raw Expression.
+	// (String) Raw Expression.
 	RawExpression string `pulumi:"rawExpression"`
-	// Severity Level.
+	// (String, Available since 待发布) Trigger severity level.
 	Severity string `pulumi:"severity"`
-	// Consecutive Trigger Count.
+	// (Int) Consecutive Trigger Count.
 	Times int `pulumi:"times"`
 }
 
@@ -14639,11 +20469,11 @@ type GetAlertRulesV2RuleConditionConfigExpressEscalationInput interface {
 }
 
 type GetAlertRulesV2RuleConditionConfigExpressEscalationArgs struct {
-	// Raw Expression.
+	// (String) Raw Expression.
 	RawExpression pulumi.StringInput `pulumi:"rawExpression"`
-	// Severity Level.
+	// (String, Available since 待发布) Trigger severity level.
 	Severity pulumi.StringInput `pulumi:"severity"`
-	// Consecutive Trigger Count.
+	// (Int) Consecutive Trigger Count.
 	Times pulumi.IntInput `pulumi:"times"`
 }
 
@@ -14698,17 +20528,17 @@ func (o GetAlertRulesV2RuleConditionConfigExpressEscalationOutput) ToGetAlertRul
 	return o
 }
 
-// Raw Expression.
+// (String) Raw Expression.
 func (o GetAlertRulesV2RuleConditionConfigExpressEscalationOutput) RawExpression() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfigExpressEscalation) string { return v.RawExpression }).(pulumi.StringOutput)
 }
 
-// Severity Level.
+// (String, Available since 待发布) Trigger severity level.
 func (o GetAlertRulesV2RuleConditionConfigExpressEscalationOutput) Severity() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfigExpressEscalation) string { return v.Severity }).(pulumi.StringOutput)
 }
 
-// Consecutive Trigger Count.
+// (Int) Consecutive Trigger Count.
 func (o GetAlertRulesV2RuleConditionConfigExpressEscalationOutput) Times() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfigExpressEscalation) int { return v.Times }).(pulumi.IntOutput)
 }
@@ -14734,11 +20564,11 @@ func (o GetAlertRulesV2RuleConditionConfigExpressEscalationArrayOutput) Index(i 
 }
 
 type GetAlertRulesV2RuleConditionConfigPrometheus struct {
-	// [Deprecated] Legacy PromQL field.
+	// (String) [Deprecated] Legacy PromQL field.
 	PromQl string `pulumi:"promQl"`
-	// Severity Level.
+	// (String, Available since 待发布) Trigger severity level.
 	Severity string `pulumi:"severity"`
-	// Consecutive Trigger Count.
+	// (Int) Consecutive Trigger Count.
 	Times int `pulumi:"times"`
 }
 
@@ -14754,11 +20584,11 @@ type GetAlertRulesV2RuleConditionConfigPrometheusInput interface {
 }
 
 type GetAlertRulesV2RuleConditionConfigPrometheusArgs struct {
-	// [Deprecated] Legacy PromQL field.
+	// (String) [Deprecated] Legacy PromQL field.
 	PromQl pulumi.StringInput `pulumi:"promQl"`
-	// Severity Level.
+	// (String, Available since 待发布) Trigger severity level.
 	Severity pulumi.StringInput `pulumi:"severity"`
-	// Consecutive Trigger Count.
+	// (Int) Consecutive Trigger Count.
 	Times pulumi.IntInput `pulumi:"times"`
 }
 
@@ -14813,17 +20643,17 @@ func (o GetAlertRulesV2RuleConditionConfigPrometheusOutput) ToGetAlertRulesV2Rul
 	return o
 }
 
-// [Deprecated] Legacy PromQL field.
+// (String) [Deprecated] Legacy PromQL field.
 func (o GetAlertRulesV2RuleConditionConfigPrometheusOutput) PromQl() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfigPrometheus) string { return v.PromQl }).(pulumi.StringOutput)
 }
 
-// Severity Level.
+// (String, Available since 待发布) Trigger severity level.
 func (o GetAlertRulesV2RuleConditionConfigPrometheusOutput) Severity() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfigPrometheus) string { return v.Severity }).(pulumi.StringOutput)
 }
 
-// Consecutive Trigger Count.
+// (Int) Consecutive Trigger Count.
 func (o GetAlertRulesV2RuleConditionConfigPrometheusOutput) Times() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfigPrometheus) int { return v.Times }).(pulumi.IntOutput)
 }
@@ -14851,9 +20681,9 @@ func (o GetAlertRulesV2RuleConditionConfigPrometheusArrayOutput) Index(i pulumi.
 type GetAlertRulesV2RuleConditionConfigSimpleEscalation struct {
 	// Trigger Condition List.
 	Escalations []GetAlertRulesV2RuleConditionConfigSimpleEscalationEscalation `pulumi:"escalations"`
-	// Metric Name.
+	// (String) Metric Name.
 	MetricName string `pulumi:"metricName"`
-	// Collection Period (Seconds).
+	// (Int) Collection Period (Seconds).
 	Period int `pulumi:"period"`
 }
 
@@ -14871,9 +20701,9 @@ type GetAlertRulesV2RuleConditionConfigSimpleEscalationInput interface {
 type GetAlertRulesV2RuleConditionConfigSimpleEscalationArgs struct {
 	// Trigger Condition List.
 	Escalations GetAlertRulesV2RuleConditionConfigSimpleEscalationEscalationArrayInput `pulumi:"escalations"`
-	// Metric Name.
+	// (String) Metric Name.
 	MetricName pulumi.StringInput `pulumi:"metricName"`
-	// Collection Period (Seconds).
+	// (Int) Collection Period (Seconds).
 	Period pulumi.IntInput `pulumi:"period"`
 }
 
@@ -14935,12 +20765,12 @@ func (o GetAlertRulesV2RuleConditionConfigSimpleEscalationOutput) Escalations() 
 	}).(GetAlertRulesV2RuleConditionConfigSimpleEscalationEscalationArrayOutput)
 }
 
-// Metric Name.
+// (String) Metric Name.
 func (o GetAlertRulesV2RuleConditionConfigSimpleEscalationOutput) MetricName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfigSimpleEscalation) string { return v.MetricName }).(pulumi.StringOutput)
 }
 
-// Collection Period (Seconds).
+// (Int) Collection Period (Seconds).
 func (o GetAlertRulesV2RuleConditionConfigSimpleEscalationOutput) Period() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfigSimpleEscalation) int { return v.Period }).(pulumi.IntOutput)
 }
@@ -14966,17 +20796,17 @@ func (o GetAlertRulesV2RuleConditionConfigSimpleEscalationArrayOutput) Index(i p
 }
 
 type GetAlertRulesV2RuleConditionConfigSimpleEscalationEscalation struct {
-	// Comparison Operator.
+	// (String) Comparison Operator.
 	ComparisonOperator string `pulumi:"comparisonOperator"`
-	// Precondition.
+	// (String) Precondition.
 	PreCondition string `pulumi:"preCondition"`
-	// Severity Level.
+	// (String, Available since 待发布) Trigger severity level.
 	Severity string `pulumi:"severity"`
-	// Statistical Method.
+	// (String) Statistical Method.
 	Statistics string `pulumi:"statistics"`
-	// Threshold.
+	// (Float, Available since 待发布) Child numeric threshold.
 	Threshold string `pulumi:"threshold"`
-	// Consecutive Trigger Count.
+	// (Int) Consecutive Trigger Count.
 	Times int `pulumi:"times"`
 }
 
@@ -14992,17 +20822,17 @@ type GetAlertRulesV2RuleConditionConfigSimpleEscalationEscalationInput interface
 }
 
 type GetAlertRulesV2RuleConditionConfigSimpleEscalationEscalationArgs struct {
-	// Comparison Operator.
+	// (String) Comparison Operator.
 	ComparisonOperator pulumi.StringInput `pulumi:"comparisonOperator"`
-	// Precondition.
+	// (String) Precondition.
 	PreCondition pulumi.StringInput `pulumi:"preCondition"`
-	// Severity Level.
+	// (String, Available since 待发布) Trigger severity level.
 	Severity pulumi.StringInput `pulumi:"severity"`
-	// Statistical Method.
+	// (String) Statistical Method.
 	Statistics pulumi.StringInput `pulumi:"statistics"`
-	// Threshold.
+	// (Float, Available since 待发布) Child numeric threshold.
 	Threshold pulumi.StringInput `pulumi:"threshold"`
-	// Consecutive Trigger Count.
+	// (Int) Consecutive Trigger Count.
 	Times pulumi.IntInput `pulumi:"times"`
 }
 
@@ -15057,34 +20887,34 @@ func (o GetAlertRulesV2RuleConditionConfigSimpleEscalationEscalationOutput) ToGe
 	return o
 }
 
-// Comparison Operator.
+// (String) Comparison Operator.
 func (o GetAlertRulesV2RuleConditionConfigSimpleEscalationEscalationOutput) ComparisonOperator() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfigSimpleEscalationEscalation) string {
 		return v.ComparisonOperator
 	}).(pulumi.StringOutput)
 }
 
-// Precondition.
+// (String) Precondition.
 func (o GetAlertRulesV2RuleConditionConfigSimpleEscalationEscalationOutput) PreCondition() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfigSimpleEscalationEscalation) string { return v.PreCondition }).(pulumi.StringOutput)
 }
 
-// Severity Level.
+// (String, Available since 待发布) Trigger severity level.
 func (o GetAlertRulesV2RuleConditionConfigSimpleEscalationEscalationOutput) Severity() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfigSimpleEscalationEscalation) string { return v.Severity }).(pulumi.StringOutput)
 }
 
-// Statistical Method.
+// (String) Statistical Method.
 func (o GetAlertRulesV2RuleConditionConfigSimpleEscalationEscalationOutput) Statistics() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfigSimpleEscalationEscalation) string { return v.Statistics }).(pulumi.StringOutput)
 }
 
-// Threshold.
+// (Float, Available since 待发布) Child numeric threshold.
 func (o GetAlertRulesV2RuleConditionConfigSimpleEscalationEscalationOutput) Threshold() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfigSimpleEscalationEscalation) string { return v.Threshold }).(pulumi.StringOutput)
 }
 
-// Consecutive Trigger Count.
+// (Int) Consecutive Trigger Count.
 func (o GetAlertRulesV2RuleConditionConfigSimpleEscalationEscalationOutput) Times() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfigSimpleEscalationEscalation) int { return v.Times }).(pulumi.IntOutput)
 }
@@ -15110,9 +20940,9 @@ func (o GetAlertRulesV2RuleConditionConfigSimpleEscalationEscalationArrayOutput)
 }
 
 type GetAlertRulesV2RuleConditionConfigThresholdList struct {
-	// Severity Level.
+	// (String, Available since 待发布) Trigger severity level.
 	Severity string `pulumi:"severity"`
-	// Threshold.
+	// (Float, Available since 待发布) Child numeric threshold.
 	Threshold float64 `pulumi:"threshold"`
 }
 
@@ -15128,9 +20958,9 @@ type GetAlertRulesV2RuleConditionConfigThresholdListInput interface {
 }
 
 type GetAlertRulesV2RuleConditionConfigThresholdListArgs struct {
-	// Severity Level.
+	// (String, Available since 待发布) Trigger severity level.
 	Severity pulumi.StringInput `pulumi:"severity"`
-	// Threshold.
+	// (Float, Available since 待发布) Child numeric threshold.
 	Threshold pulumi.Float64Input `pulumi:"threshold"`
 }
 
@@ -15185,12 +21015,12 @@ func (o GetAlertRulesV2RuleConditionConfigThresholdListOutput) ToGetAlertRulesV2
 	return o
 }
 
-// Severity Level.
+// (String, Available since 待发布) Trigger severity level.
 func (o GetAlertRulesV2RuleConditionConfigThresholdListOutput) Severity() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfigThresholdList) string { return v.Severity }).(pulumi.StringOutput)
 }
 
-// Threshold.
+// (Float, Available since 待发布) Child numeric threshold.
 func (o GetAlertRulesV2RuleConditionConfigThresholdListOutput) Threshold() pulumi.Float64Output {
 	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfigThresholdList) float64 { return v.Threshold }).(pulumi.Float64Output)
 }
@@ -15215,18 +21045,434 @@ func (o GetAlertRulesV2RuleConditionConfigThresholdListArrayOutput) Index(i pulu
 	}).(GetAlertRulesV2RuleConditionConfigThresholdListOutput)
 }
 
+type GetAlertRulesV2RuleConditionConfigTrigger struct {
+	// (String, Available since 待发布) SLS match expression.
+	Condition string `pulumi:"condition"`
+	// (List, Available since 待发布) Join conditions. See `conditions` below.
+	Conditions []GetAlertRulesV2RuleConditionConfigTriggerCondition `pulumi:"conditions"`
+	// (String, Available since 待发布) Count match expression used by SLS trigger cases.
+	CountCondition string `pulumi:"countCondition"`
+	// (String, Available since 待发布) Deprecated SLS count comparison operator returned for compatibility.
+	CountOperator string `pulumi:"countOperator"`
+	// (Int, Available since 待发布) Optional SLS match-count threshold.
+	CountThreshold int `pulumi:"countThreshold"`
+	// (Int, Available since 待发布) Trigger duration in seconds.
+	DurationSecs int `pulumi:"durationSecs"`
+	// (String, Available since 待发布) Child expression model, normally `SIMPLE`.
+	ExpressionType string `pulumi:"expressionType"`
+	// (String, Available since 待发布) Logical operator for a multi `COMPOSITE` trigger.
+	LogicOperator string `pulumi:"logicOperator"`
+	// (String, Available since 待发布) Deprecated SLS match field returned for compatibility.
+	MatchField string `pulumi:"matchField"`
+	// (String, Available since 待发布) Deprecated SLS match operator returned for compatibility.
+	MatchOperator string `pulumi:"matchOperator"`
+	// (String, Available since 待发布) Deprecated SLS match value returned for compatibility.
+	MatchValue string `pulumi:"matchValue"`
+	// (Float, Available since 待发布) Child upper range bound.
+	Max float64 `pulumi:"max"`
+	// (Float, Available since 待发布) Child lower range bound.
+	Min float64 `pulumi:"min"`
+	// (String, Available since 待发布) Label comparison operator.
+	Operator string `pulumi:"operator"`
+	// (String, Available since 待发布) Query name referenced by the child condition.
+	QueryName string `pulumi:"queryName"`
+	// (String, Available since 待发布) Trigger severity level.
+	Severity string `pulumi:"severity"`
+	// (Float, Available since 待发布) Child numeric threshold.
+	Threshold float64 `pulumi:"threshold"`
+}
+
+// GetAlertRulesV2RuleConditionConfigTriggerInput is an input type that accepts GetAlertRulesV2RuleConditionConfigTriggerArgs and GetAlertRulesV2RuleConditionConfigTriggerOutput values.
+// You can construct a concrete instance of `GetAlertRulesV2RuleConditionConfigTriggerInput` via:
+//
+//	GetAlertRulesV2RuleConditionConfigTriggerArgs{...}
+type GetAlertRulesV2RuleConditionConfigTriggerInput interface {
+	pulumi.Input
+
+	ToGetAlertRulesV2RuleConditionConfigTriggerOutput() GetAlertRulesV2RuleConditionConfigTriggerOutput
+	ToGetAlertRulesV2RuleConditionConfigTriggerOutputWithContext(context.Context) GetAlertRulesV2RuleConditionConfigTriggerOutput
+}
+
+type GetAlertRulesV2RuleConditionConfigTriggerArgs struct {
+	// (String, Available since 待发布) SLS match expression.
+	Condition pulumi.StringInput `pulumi:"condition"`
+	// (List, Available since 待发布) Join conditions. See `conditions` below.
+	Conditions GetAlertRulesV2RuleConditionConfigTriggerConditionArrayInput `pulumi:"conditions"`
+	// (String, Available since 待发布) Count match expression used by SLS trigger cases.
+	CountCondition pulumi.StringInput `pulumi:"countCondition"`
+	// (String, Available since 待发布) Deprecated SLS count comparison operator returned for compatibility.
+	CountOperator pulumi.StringInput `pulumi:"countOperator"`
+	// (Int, Available since 待发布) Optional SLS match-count threshold.
+	CountThreshold pulumi.IntInput `pulumi:"countThreshold"`
+	// (Int, Available since 待发布) Trigger duration in seconds.
+	DurationSecs pulumi.IntInput `pulumi:"durationSecs"`
+	// (String, Available since 待发布) Child expression model, normally `SIMPLE`.
+	ExpressionType pulumi.StringInput `pulumi:"expressionType"`
+	// (String, Available since 待发布) Logical operator for a multi `COMPOSITE` trigger.
+	LogicOperator pulumi.StringInput `pulumi:"logicOperator"`
+	// (String, Available since 待发布) Deprecated SLS match field returned for compatibility.
+	MatchField pulumi.StringInput `pulumi:"matchField"`
+	// (String, Available since 待发布) Deprecated SLS match operator returned for compatibility.
+	MatchOperator pulumi.StringInput `pulumi:"matchOperator"`
+	// (String, Available since 待发布) Deprecated SLS match value returned for compatibility.
+	MatchValue pulumi.StringInput `pulumi:"matchValue"`
+	// (Float, Available since 待发布) Child upper range bound.
+	Max pulumi.Float64Input `pulumi:"max"`
+	// (Float, Available since 待发布) Child lower range bound.
+	Min pulumi.Float64Input `pulumi:"min"`
+	// (String, Available since 待发布) Label comparison operator.
+	Operator pulumi.StringInput `pulumi:"operator"`
+	// (String, Available since 待发布) Query name referenced by the child condition.
+	QueryName pulumi.StringInput `pulumi:"queryName"`
+	// (String, Available since 待发布) Trigger severity level.
+	Severity pulumi.StringInput `pulumi:"severity"`
+	// (Float, Available since 待发布) Child numeric threshold.
+	Threshold pulumi.Float64Input `pulumi:"threshold"`
+}
+
+func (GetAlertRulesV2RuleConditionConfigTriggerArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAlertRulesV2RuleConditionConfigTrigger)(nil)).Elem()
+}
+
+func (i GetAlertRulesV2RuleConditionConfigTriggerArgs) ToGetAlertRulesV2RuleConditionConfigTriggerOutput() GetAlertRulesV2RuleConditionConfigTriggerOutput {
+	return i.ToGetAlertRulesV2RuleConditionConfigTriggerOutputWithContext(context.Background())
+}
+
+func (i GetAlertRulesV2RuleConditionConfigTriggerArgs) ToGetAlertRulesV2RuleConditionConfigTriggerOutputWithContext(ctx context.Context) GetAlertRulesV2RuleConditionConfigTriggerOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAlertRulesV2RuleConditionConfigTriggerOutput)
+}
+
+// GetAlertRulesV2RuleConditionConfigTriggerArrayInput is an input type that accepts GetAlertRulesV2RuleConditionConfigTriggerArray and GetAlertRulesV2RuleConditionConfigTriggerArrayOutput values.
+// You can construct a concrete instance of `GetAlertRulesV2RuleConditionConfigTriggerArrayInput` via:
+//
+//	GetAlertRulesV2RuleConditionConfigTriggerArray{ GetAlertRulesV2RuleConditionConfigTriggerArgs{...} }
+type GetAlertRulesV2RuleConditionConfigTriggerArrayInput interface {
+	pulumi.Input
+
+	ToGetAlertRulesV2RuleConditionConfigTriggerArrayOutput() GetAlertRulesV2RuleConditionConfigTriggerArrayOutput
+	ToGetAlertRulesV2RuleConditionConfigTriggerArrayOutputWithContext(context.Context) GetAlertRulesV2RuleConditionConfigTriggerArrayOutput
+}
+
+type GetAlertRulesV2RuleConditionConfigTriggerArray []GetAlertRulesV2RuleConditionConfigTriggerInput
+
+func (GetAlertRulesV2RuleConditionConfigTriggerArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAlertRulesV2RuleConditionConfigTrigger)(nil)).Elem()
+}
+
+func (i GetAlertRulesV2RuleConditionConfigTriggerArray) ToGetAlertRulesV2RuleConditionConfigTriggerArrayOutput() GetAlertRulesV2RuleConditionConfigTriggerArrayOutput {
+	return i.ToGetAlertRulesV2RuleConditionConfigTriggerArrayOutputWithContext(context.Background())
+}
+
+func (i GetAlertRulesV2RuleConditionConfigTriggerArray) ToGetAlertRulesV2RuleConditionConfigTriggerArrayOutputWithContext(ctx context.Context) GetAlertRulesV2RuleConditionConfigTriggerArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAlertRulesV2RuleConditionConfigTriggerArrayOutput)
+}
+
+type GetAlertRulesV2RuleConditionConfigTriggerOutput struct{ *pulumi.OutputState }
+
+func (GetAlertRulesV2RuleConditionConfigTriggerOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAlertRulesV2RuleConditionConfigTrigger)(nil)).Elem()
+}
+
+func (o GetAlertRulesV2RuleConditionConfigTriggerOutput) ToGetAlertRulesV2RuleConditionConfigTriggerOutput() GetAlertRulesV2RuleConditionConfigTriggerOutput {
+	return o
+}
+
+func (o GetAlertRulesV2RuleConditionConfigTriggerOutput) ToGetAlertRulesV2RuleConditionConfigTriggerOutputWithContext(ctx context.Context) GetAlertRulesV2RuleConditionConfigTriggerOutput {
+	return o
+}
+
+// (String, Available since 待发布) SLS match expression.
+func (o GetAlertRulesV2RuleConditionConfigTriggerOutput) Condition() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfigTrigger) string { return v.Condition }).(pulumi.StringOutput)
+}
+
+// (List, Available since 待发布) Join conditions. See `conditions` below.
+func (o GetAlertRulesV2RuleConditionConfigTriggerOutput) Conditions() GetAlertRulesV2RuleConditionConfigTriggerConditionArrayOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfigTrigger) []GetAlertRulesV2RuleConditionConfigTriggerCondition {
+		return v.Conditions
+	}).(GetAlertRulesV2RuleConditionConfigTriggerConditionArrayOutput)
+}
+
+// (String, Available since 待发布) Count match expression used by SLS trigger cases.
+func (o GetAlertRulesV2RuleConditionConfigTriggerOutput) CountCondition() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfigTrigger) string { return v.CountCondition }).(pulumi.StringOutput)
+}
+
+// (String, Available since 待发布) Deprecated SLS count comparison operator returned for compatibility.
+func (o GetAlertRulesV2RuleConditionConfigTriggerOutput) CountOperator() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfigTrigger) string { return v.CountOperator }).(pulumi.StringOutput)
+}
+
+// (Int, Available since 待发布) Optional SLS match-count threshold.
+func (o GetAlertRulesV2RuleConditionConfigTriggerOutput) CountThreshold() pulumi.IntOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfigTrigger) int { return v.CountThreshold }).(pulumi.IntOutput)
+}
+
+// (Int, Available since 待发布) Trigger duration in seconds.
+func (o GetAlertRulesV2RuleConditionConfigTriggerOutput) DurationSecs() pulumi.IntOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfigTrigger) int { return v.DurationSecs }).(pulumi.IntOutput)
+}
+
+// (String, Available since 待发布) Child expression model, normally `SIMPLE`.
+func (o GetAlertRulesV2RuleConditionConfigTriggerOutput) ExpressionType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfigTrigger) string { return v.ExpressionType }).(pulumi.StringOutput)
+}
+
+// (String, Available since 待发布) Logical operator for a multi `COMPOSITE` trigger.
+func (o GetAlertRulesV2RuleConditionConfigTriggerOutput) LogicOperator() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfigTrigger) string { return v.LogicOperator }).(pulumi.StringOutput)
+}
+
+// (String, Available since 待发布) Deprecated SLS match field returned for compatibility.
+func (o GetAlertRulesV2RuleConditionConfigTriggerOutput) MatchField() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfigTrigger) string { return v.MatchField }).(pulumi.StringOutput)
+}
+
+// (String, Available since 待发布) Deprecated SLS match operator returned for compatibility.
+func (o GetAlertRulesV2RuleConditionConfigTriggerOutput) MatchOperator() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfigTrigger) string { return v.MatchOperator }).(pulumi.StringOutput)
+}
+
+// (String, Available since 待发布) Deprecated SLS match value returned for compatibility.
+func (o GetAlertRulesV2RuleConditionConfigTriggerOutput) MatchValue() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfigTrigger) string { return v.MatchValue }).(pulumi.StringOutput)
+}
+
+// (Float, Available since 待发布) Child upper range bound.
+func (o GetAlertRulesV2RuleConditionConfigTriggerOutput) Max() pulumi.Float64Output {
+	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfigTrigger) float64 { return v.Max }).(pulumi.Float64Output)
+}
+
+// (Float, Available since 待发布) Child lower range bound.
+func (o GetAlertRulesV2RuleConditionConfigTriggerOutput) Min() pulumi.Float64Output {
+	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfigTrigger) float64 { return v.Min }).(pulumi.Float64Output)
+}
+
+// (String, Available since 待发布) Label comparison operator.
+func (o GetAlertRulesV2RuleConditionConfigTriggerOutput) Operator() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfigTrigger) string { return v.Operator }).(pulumi.StringOutput)
+}
+
+// (String, Available since 待发布) Query name referenced by the child condition.
+func (o GetAlertRulesV2RuleConditionConfigTriggerOutput) QueryName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfigTrigger) string { return v.QueryName }).(pulumi.StringOutput)
+}
+
+// (String, Available since 待发布) Trigger severity level.
+func (o GetAlertRulesV2RuleConditionConfigTriggerOutput) Severity() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfigTrigger) string { return v.Severity }).(pulumi.StringOutput)
+}
+
+// (Float, Available since 待发布) Child numeric threshold.
+func (o GetAlertRulesV2RuleConditionConfigTriggerOutput) Threshold() pulumi.Float64Output {
+	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfigTrigger) float64 { return v.Threshold }).(pulumi.Float64Output)
+}
+
+type GetAlertRulesV2RuleConditionConfigTriggerArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAlertRulesV2RuleConditionConfigTriggerArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAlertRulesV2RuleConditionConfigTrigger)(nil)).Elem()
+}
+
+func (o GetAlertRulesV2RuleConditionConfigTriggerArrayOutput) ToGetAlertRulesV2RuleConditionConfigTriggerArrayOutput() GetAlertRulesV2RuleConditionConfigTriggerArrayOutput {
+	return o
+}
+
+func (o GetAlertRulesV2RuleConditionConfigTriggerArrayOutput) ToGetAlertRulesV2RuleConditionConfigTriggerArrayOutputWithContext(ctx context.Context) GetAlertRulesV2RuleConditionConfigTriggerArrayOutput {
+	return o
+}
+
+func (o GetAlertRulesV2RuleConditionConfigTriggerArrayOutput) Index(i pulumi.IntInput) GetAlertRulesV2RuleConditionConfigTriggerOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAlertRulesV2RuleConditionConfigTrigger {
+		return vs[0].([]GetAlertRulesV2RuleConditionConfigTrigger)[vs[1].(int)]
+	}).(GetAlertRulesV2RuleConditionConfigTriggerOutput)
+}
+
+type GetAlertRulesV2RuleConditionConfigTriggerCondition struct {
+	// (Float, Available since 待发布) Child dynamic-baseline absolute deviation dead zone.
+	AbsDeviation float64 `pulumi:"absDeviation"`
+	// (String, Available since 待发布) Child dynamic-baseline period.
+	BaselinePeriod string `pulumi:"baselinePeriod"`
+	// (String, Available since 待发布) Child expression model, normally `SIMPLE`.
+	ExpressionType string `pulumi:"expressionType"`
+	// (Float, Available since 待发布) Child upper range bound.
+	Max float64 `pulumi:"max"`
+	// (Float, Available since 待发布) Child lower range bound.
+	Min float64 `pulumi:"min"`
+	// (String, Available since 待发布) Label comparison operator.
+	Operator string `pulumi:"operator"`
+	// (String, Available since 待发布) Query name referenced by the child condition.
+	QueryName string `pulumi:"queryName"`
+	// (String, Available since 待发布) Child dynamic-baseline sensitivity.
+	Sensitivity string `pulumi:"sensitivity"`
+	// (Float, Available since 待发布) Child numeric threshold.
+	Threshold float64 `pulumi:"threshold"`
+}
+
+// GetAlertRulesV2RuleConditionConfigTriggerConditionInput is an input type that accepts GetAlertRulesV2RuleConditionConfigTriggerConditionArgs and GetAlertRulesV2RuleConditionConfigTriggerConditionOutput values.
+// You can construct a concrete instance of `GetAlertRulesV2RuleConditionConfigTriggerConditionInput` via:
+//
+//	GetAlertRulesV2RuleConditionConfigTriggerConditionArgs{...}
+type GetAlertRulesV2RuleConditionConfigTriggerConditionInput interface {
+	pulumi.Input
+
+	ToGetAlertRulesV2RuleConditionConfigTriggerConditionOutput() GetAlertRulesV2RuleConditionConfigTriggerConditionOutput
+	ToGetAlertRulesV2RuleConditionConfigTriggerConditionOutputWithContext(context.Context) GetAlertRulesV2RuleConditionConfigTriggerConditionOutput
+}
+
+type GetAlertRulesV2RuleConditionConfigTriggerConditionArgs struct {
+	// (Float, Available since 待发布) Child dynamic-baseline absolute deviation dead zone.
+	AbsDeviation pulumi.Float64Input `pulumi:"absDeviation"`
+	// (String, Available since 待发布) Child dynamic-baseline period.
+	BaselinePeriod pulumi.StringInput `pulumi:"baselinePeriod"`
+	// (String, Available since 待发布) Child expression model, normally `SIMPLE`.
+	ExpressionType pulumi.StringInput `pulumi:"expressionType"`
+	// (Float, Available since 待发布) Child upper range bound.
+	Max pulumi.Float64Input `pulumi:"max"`
+	// (Float, Available since 待发布) Child lower range bound.
+	Min pulumi.Float64Input `pulumi:"min"`
+	// (String, Available since 待发布) Label comparison operator.
+	Operator pulumi.StringInput `pulumi:"operator"`
+	// (String, Available since 待发布) Query name referenced by the child condition.
+	QueryName pulumi.StringInput `pulumi:"queryName"`
+	// (String, Available since 待发布) Child dynamic-baseline sensitivity.
+	Sensitivity pulumi.StringInput `pulumi:"sensitivity"`
+	// (Float, Available since 待发布) Child numeric threshold.
+	Threshold pulumi.Float64Input `pulumi:"threshold"`
+}
+
+func (GetAlertRulesV2RuleConditionConfigTriggerConditionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAlertRulesV2RuleConditionConfigTriggerCondition)(nil)).Elem()
+}
+
+func (i GetAlertRulesV2RuleConditionConfigTriggerConditionArgs) ToGetAlertRulesV2RuleConditionConfigTriggerConditionOutput() GetAlertRulesV2RuleConditionConfigTriggerConditionOutput {
+	return i.ToGetAlertRulesV2RuleConditionConfigTriggerConditionOutputWithContext(context.Background())
+}
+
+func (i GetAlertRulesV2RuleConditionConfigTriggerConditionArgs) ToGetAlertRulesV2RuleConditionConfigTriggerConditionOutputWithContext(ctx context.Context) GetAlertRulesV2RuleConditionConfigTriggerConditionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAlertRulesV2RuleConditionConfigTriggerConditionOutput)
+}
+
+// GetAlertRulesV2RuleConditionConfigTriggerConditionArrayInput is an input type that accepts GetAlertRulesV2RuleConditionConfigTriggerConditionArray and GetAlertRulesV2RuleConditionConfigTriggerConditionArrayOutput values.
+// You can construct a concrete instance of `GetAlertRulesV2RuleConditionConfigTriggerConditionArrayInput` via:
+//
+//	GetAlertRulesV2RuleConditionConfigTriggerConditionArray{ GetAlertRulesV2RuleConditionConfigTriggerConditionArgs{...} }
+type GetAlertRulesV2RuleConditionConfigTriggerConditionArrayInput interface {
+	pulumi.Input
+
+	ToGetAlertRulesV2RuleConditionConfigTriggerConditionArrayOutput() GetAlertRulesV2RuleConditionConfigTriggerConditionArrayOutput
+	ToGetAlertRulesV2RuleConditionConfigTriggerConditionArrayOutputWithContext(context.Context) GetAlertRulesV2RuleConditionConfigTriggerConditionArrayOutput
+}
+
+type GetAlertRulesV2RuleConditionConfigTriggerConditionArray []GetAlertRulesV2RuleConditionConfigTriggerConditionInput
+
+func (GetAlertRulesV2RuleConditionConfigTriggerConditionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAlertRulesV2RuleConditionConfigTriggerCondition)(nil)).Elem()
+}
+
+func (i GetAlertRulesV2RuleConditionConfigTriggerConditionArray) ToGetAlertRulesV2RuleConditionConfigTriggerConditionArrayOutput() GetAlertRulesV2RuleConditionConfigTriggerConditionArrayOutput {
+	return i.ToGetAlertRulesV2RuleConditionConfigTriggerConditionArrayOutputWithContext(context.Background())
+}
+
+func (i GetAlertRulesV2RuleConditionConfigTriggerConditionArray) ToGetAlertRulesV2RuleConditionConfigTriggerConditionArrayOutputWithContext(ctx context.Context) GetAlertRulesV2RuleConditionConfigTriggerConditionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAlertRulesV2RuleConditionConfigTriggerConditionArrayOutput)
+}
+
+type GetAlertRulesV2RuleConditionConfigTriggerConditionOutput struct{ *pulumi.OutputState }
+
+func (GetAlertRulesV2RuleConditionConfigTriggerConditionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAlertRulesV2RuleConditionConfigTriggerCondition)(nil)).Elem()
+}
+
+func (o GetAlertRulesV2RuleConditionConfigTriggerConditionOutput) ToGetAlertRulesV2RuleConditionConfigTriggerConditionOutput() GetAlertRulesV2RuleConditionConfigTriggerConditionOutput {
+	return o
+}
+
+func (o GetAlertRulesV2RuleConditionConfigTriggerConditionOutput) ToGetAlertRulesV2RuleConditionConfigTriggerConditionOutputWithContext(ctx context.Context) GetAlertRulesV2RuleConditionConfigTriggerConditionOutput {
+	return o
+}
+
+// (Float, Available since 待发布) Child dynamic-baseline absolute deviation dead zone.
+func (o GetAlertRulesV2RuleConditionConfigTriggerConditionOutput) AbsDeviation() pulumi.Float64Output {
+	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfigTriggerCondition) float64 { return v.AbsDeviation }).(pulumi.Float64Output)
+}
+
+// (String, Available since 待发布) Child dynamic-baseline period.
+func (o GetAlertRulesV2RuleConditionConfigTriggerConditionOutput) BaselinePeriod() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfigTriggerCondition) string { return v.BaselinePeriod }).(pulumi.StringOutput)
+}
+
+// (String, Available since 待发布) Child expression model, normally `SIMPLE`.
+func (o GetAlertRulesV2RuleConditionConfigTriggerConditionOutput) ExpressionType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfigTriggerCondition) string { return v.ExpressionType }).(pulumi.StringOutput)
+}
+
+// (Float, Available since 待发布) Child upper range bound.
+func (o GetAlertRulesV2RuleConditionConfigTriggerConditionOutput) Max() pulumi.Float64Output {
+	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfigTriggerCondition) float64 { return v.Max }).(pulumi.Float64Output)
+}
+
+// (Float, Available since 待发布) Child lower range bound.
+func (o GetAlertRulesV2RuleConditionConfigTriggerConditionOutput) Min() pulumi.Float64Output {
+	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfigTriggerCondition) float64 { return v.Min }).(pulumi.Float64Output)
+}
+
+// (String, Available since 待发布) Label comparison operator.
+func (o GetAlertRulesV2RuleConditionConfigTriggerConditionOutput) Operator() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfigTriggerCondition) string { return v.Operator }).(pulumi.StringOutput)
+}
+
+// (String, Available since 待发布) Query name referenced by the child condition.
+func (o GetAlertRulesV2RuleConditionConfigTriggerConditionOutput) QueryName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfigTriggerCondition) string { return v.QueryName }).(pulumi.StringOutput)
+}
+
+// (String, Available since 待发布) Child dynamic-baseline sensitivity.
+func (o GetAlertRulesV2RuleConditionConfigTriggerConditionOutput) Sensitivity() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfigTriggerCondition) string { return v.Sensitivity }).(pulumi.StringOutput)
+}
+
+// (Float, Available since 待发布) Child numeric threshold.
+func (o GetAlertRulesV2RuleConditionConfigTriggerConditionOutput) Threshold() pulumi.Float64Output {
+	return o.ApplyT(func(v GetAlertRulesV2RuleConditionConfigTriggerCondition) float64 { return v.Threshold }).(pulumi.Float64Output)
+}
+
+type GetAlertRulesV2RuleConditionConfigTriggerConditionArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAlertRulesV2RuleConditionConfigTriggerConditionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAlertRulesV2RuleConditionConfigTriggerCondition)(nil)).Elem()
+}
+
+func (o GetAlertRulesV2RuleConditionConfigTriggerConditionArrayOutput) ToGetAlertRulesV2RuleConditionConfigTriggerConditionArrayOutput() GetAlertRulesV2RuleConditionConfigTriggerConditionArrayOutput {
+	return o
+}
+
+func (o GetAlertRulesV2RuleConditionConfigTriggerConditionArrayOutput) ToGetAlertRulesV2RuleConditionConfigTriggerConditionArrayOutputWithContext(ctx context.Context) GetAlertRulesV2RuleConditionConfigTriggerConditionArrayOutput {
+	return o
+}
+
+func (o GetAlertRulesV2RuleConditionConfigTriggerConditionArrayOutput) Index(i pulumi.IntInput) GetAlertRulesV2RuleConditionConfigTriggerConditionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAlertRulesV2RuleConditionConfigTriggerCondition {
+		return vs[0].([]GetAlertRulesV2RuleConditionConfigTriggerCondition)[vs[1].(int)]
+	}).(GetAlertRulesV2RuleConditionConfigTriggerConditionOutput)
+}
+
 type GetAlertRulesV2RuleDatasourceConfig struct {
-	// The Prometheus instance ID.
+	// (String) The Prometheus instance ID.
 	InstanceId string `pulumi:"instanceId"`
-	// The raw V1 query JSON string returned when type=UNKNOWN_QUERY and parsing fails.
+	// (String) The raw V1 query JSON string returned when type=UNKNOWN_QUERY and parsing fails.
 	LegacyRaw string `pulumi:"legacyRaw"`
-	// Returned when type=UNKNOWN_QUERY, indicating that this rule cannot be edited through the new API.
+	// (String) Returned when type=UNKNOWN_QUERY, indicating that this rule cannot be edited through the new API.
 	LegacyType string `pulumi:"legacyType"`
-	// The cloud service category.
+	// (String, Available since 待发布) Observed resource product category.
 	ProductCategory string `pulumi:"productCategory"`
-	// The region ID.
+	// (String, Available since 待发布) SLS project name.
+	Project string `pulumi:"project"`
+	// (String) The region ID.
 	RegionId string `pulumi:"regionId"`
-	// The scheduling type.
+	// (List, Available since 待发布) Ordered SLS stores. See `stores` below.
+	Stores []GetAlertRulesV2RuleDatasourceConfigStore `pulumi:"stores"`
+	// (String) The scheduling type.
 	Type string `pulumi:"type"`
 }
 
@@ -15242,17 +21488,21 @@ type GetAlertRulesV2RuleDatasourceConfigInput interface {
 }
 
 type GetAlertRulesV2RuleDatasourceConfigArgs struct {
-	// The Prometheus instance ID.
+	// (String) The Prometheus instance ID.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// The raw V1 query JSON string returned when type=UNKNOWN_QUERY and parsing fails.
+	// (String) The raw V1 query JSON string returned when type=UNKNOWN_QUERY and parsing fails.
 	LegacyRaw pulumi.StringInput `pulumi:"legacyRaw"`
-	// Returned when type=UNKNOWN_QUERY, indicating that this rule cannot be edited through the new API.
+	// (String) Returned when type=UNKNOWN_QUERY, indicating that this rule cannot be edited through the new API.
 	LegacyType pulumi.StringInput `pulumi:"legacyType"`
-	// The cloud service category.
+	// (String, Available since 待发布) Observed resource product category.
 	ProductCategory pulumi.StringInput `pulumi:"productCategory"`
-	// The region ID.
+	// (String, Available since 待发布) SLS project name.
+	Project pulumi.StringInput `pulumi:"project"`
+	// (String) The region ID.
 	RegionId pulumi.StringInput `pulumi:"regionId"`
-	// The scheduling type.
+	// (List, Available since 待发布) Ordered SLS stores. See `stores` below.
+	Stores GetAlertRulesV2RuleDatasourceConfigStoreArrayInput `pulumi:"stores"`
+	// (String) The scheduling type.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -15307,32 +21557,44 @@ func (o GetAlertRulesV2RuleDatasourceConfigOutput) ToGetAlertRulesV2RuleDatasour
 	return o
 }
 
-// The Prometheus instance ID.
+// (String) The Prometheus instance ID.
 func (o GetAlertRulesV2RuleDatasourceConfigOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleDatasourceConfig) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The raw V1 query JSON string returned when type=UNKNOWN_QUERY and parsing fails.
+// (String) The raw V1 query JSON string returned when type=UNKNOWN_QUERY and parsing fails.
 func (o GetAlertRulesV2RuleDatasourceConfigOutput) LegacyRaw() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleDatasourceConfig) string { return v.LegacyRaw }).(pulumi.StringOutput)
 }
 
-// Returned when type=UNKNOWN_QUERY, indicating that this rule cannot be edited through the new API.
+// (String) Returned when type=UNKNOWN_QUERY, indicating that this rule cannot be edited through the new API.
 func (o GetAlertRulesV2RuleDatasourceConfigOutput) LegacyType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleDatasourceConfig) string { return v.LegacyType }).(pulumi.StringOutput)
 }
 
-// The cloud service category.
+// (String, Available since 待发布) Observed resource product category.
 func (o GetAlertRulesV2RuleDatasourceConfigOutput) ProductCategory() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleDatasourceConfig) string { return v.ProductCategory }).(pulumi.StringOutput)
 }
 
-// The region ID.
+// (String, Available since 待发布) SLS project name.
+func (o GetAlertRulesV2RuleDatasourceConfigOutput) Project() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleDatasourceConfig) string { return v.Project }).(pulumi.StringOutput)
+}
+
+// (String) The region ID.
 func (o GetAlertRulesV2RuleDatasourceConfigOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleDatasourceConfig) string { return v.RegionId }).(pulumi.StringOutput)
 }
 
-// The scheduling type.
+// (List, Available since 待发布) Ordered SLS stores. See `stores` below.
+func (o GetAlertRulesV2RuleDatasourceConfigOutput) Stores() GetAlertRulesV2RuleDatasourceConfigStoreArrayOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleDatasourceConfig) []GetAlertRulesV2RuleDatasourceConfigStore {
+		return v.Stores
+	}).(GetAlertRulesV2RuleDatasourceConfigStoreArrayOutput)
+}
+
+// (String) The scheduling type.
 func (o GetAlertRulesV2RuleDatasourceConfigOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleDatasourceConfig) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -15357,22 +21619,128 @@ func (o GetAlertRulesV2RuleDatasourceConfigArrayOutput) Index(i pulumi.IntInput)
 	}).(GetAlertRulesV2RuleDatasourceConfigOutput)
 }
 
+type GetAlertRulesV2RuleDatasourceConfigStore struct {
+	// (String, Available since 待发布) SLS store name.
+	Store string `pulumi:"store"`
+	// (String, Available since 待发布) SLS store type. Valid values: `LOG` and `METRIC`.
+	StoreType string `pulumi:"storeType"`
+}
+
+// GetAlertRulesV2RuleDatasourceConfigStoreInput is an input type that accepts GetAlertRulesV2RuleDatasourceConfigStoreArgs and GetAlertRulesV2RuleDatasourceConfigStoreOutput values.
+// You can construct a concrete instance of `GetAlertRulesV2RuleDatasourceConfigStoreInput` via:
+//
+//	GetAlertRulesV2RuleDatasourceConfigStoreArgs{...}
+type GetAlertRulesV2RuleDatasourceConfigStoreInput interface {
+	pulumi.Input
+
+	ToGetAlertRulesV2RuleDatasourceConfigStoreOutput() GetAlertRulesV2RuleDatasourceConfigStoreOutput
+	ToGetAlertRulesV2RuleDatasourceConfigStoreOutputWithContext(context.Context) GetAlertRulesV2RuleDatasourceConfigStoreOutput
+}
+
+type GetAlertRulesV2RuleDatasourceConfigStoreArgs struct {
+	// (String, Available since 待发布) SLS store name.
+	Store pulumi.StringInput `pulumi:"store"`
+	// (String, Available since 待发布) SLS store type. Valid values: `LOG` and `METRIC`.
+	StoreType pulumi.StringInput `pulumi:"storeType"`
+}
+
+func (GetAlertRulesV2RuleDatasourceConfigStoreArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAlertRulesV2RuleDatasourceConfigStore)(nil)).Elem()
+}
+
+func (i GetAlertRulesV2RuleDatasourceConfigStoreArgs) ToGetAlertRulesV2RuleDatasourceConfigStoreOutput() GetAlertRulesV2RuleDatasourceConfigStoreOutput {
+	return i.ToGetAlertRulesV2RuleDatasourceConfigStoreOutputWithContext(context.Background())
+}
+
+func (i GetAlertRulesV2RuleDatasourceConfigStoreArgs) ToGetAlertRulesV2RuleDatasourceConfigStoreOutputWithContext(ctx context.Context) GetAlertRulesV2RuleDatasourceConfigStoreOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAlertRulesV2RuleDatasourceConfigStoreOutput)
+}
+
+// GetAlertRulesV2RuleDatasourceConfigStoreArrayInput is an input type that accepts GetAlertRulesV2RuleDatasourceConfigStoreArray and GetAlertRulesV2RuleDatasourceConfigStoreArrayOutput values.
+// You can construct a concrete instance of `GetAlertRulesV2RuleDatasourceConfigStoreArrayInput` via:
+//
+//	GetAlertRulesV2RuleDatasourceConfigStoreArray{ GetAlertRulesV2RuleDatasourceConfigStoreArgs{...} }
+type GetAlertRulesV2RuleDatasourceConfigStoreArrayInput interface {
+	pulumi.Input
+
+	ToGetAlertRulesV2RuleDatasourceConfigStoreArrayOutput() GetAlertRulesV2RuleDatasourceConfigStoreArrayOutput
+	ToGetAlertRulesV2RuleDatasourceConfigStoreArrayOutputWithContext(context.Context) GetAlertRulesV2RuleDatasourceConfigStoreArrayOutput
+}
+
+type GetAlertRulesV2RuleDatasourceConfigStoreArray []GetAlertRulesV2RuleDatasourceConfigStoreInput
+
+func (GetAlertRulesV2RuleDatasourceConfigStoreArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAlertRulesV2RuleDatasourceConfigStore)(nil)).Elem()
+}
+
+func (i GetAlertRulesV2RuleDatasourceConfigStoreArray) ToGetAlertRulesV2RuleDatasourceConfigStoreArrayOutput() GetAlertRulesV2RuleDatasourceConfigStoreArrayOutput {
+	return i.ToGetAlertRulesV2RuleDatasourceConfigStoreArrayOutputWithContext(context.Background())
+}
+
+func (i GetAlertRulesV2RuleDatasourceConfigStoreArray) ToGetAlertRulesV2RuleDatasourceConfigStoreArrayOutputWithContext(ctx context.Context) GetAlertRulesV2RuleDatasourceConfigStoreArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAlertRulesV2RuleDatasourceConfigStoreArrayOutput)
+}
+
+type GetAlertRulesV2RuleDatasourceConfigStoreOutput struct{ *pulumi.OutputState }
+
+func (GetAlertRulesV2RuleDatasourceConfigStoreOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAlertRulesV2RuleDatasourceConfigStore)(nil)).Elem()
+}
+
+func (o GetAlertRulesV2RuleDatasourceConfigStoreOutput) ToGetAlertRulesV2RuleDatasourceConfigStoreOutput() GetAlertRulesV2RuleDatasourceConfigStoreOutput {
+	return o
+}
+
+func (o GetAlertRulesV2RuleDatasourceConfigStoreOutput) ToGetAlertRulesV2RuleDatasourceConfigStoreOutputWithContext(ctx context.Context) GetAlertRulesV2RuleDatasourceConfigStoreOutput {
+	return o
+}
+
+// (String, Available since 待发布) SLS store name.
+func (o GetAlertRulesV2RuleDatasourceConfigStoreOutput) Store() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleDatasourceConfigStore) string { return v.Store }).(pulumi.StringOutput)
+}
+
+// (String, Available since 待发布) SLS store type. Valid values: `LOG` and `METRIC`.
+func (o GetAlertRulesV2RuleDatasourceConfigStoreOutput) StoreType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleDatasourceConfigStore) string { return v.StoreType }).(pulumi.StringOutput)
+}
+
+type GetAlertRulesV2RuleDatasourceConfigStoreArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAlertRulesV2RuleDatasourceConfigStoreArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAlertRulesV2RuleDatasourceConfigStore)(nil)).Elem()
+}
+
+func (o GetAlertRulesV2RuleDatasourceConfigStoreArrayOutput) ToGetAlertRulesV2RuleDatasourceConfigStoreArrayOutput() GetAlertRulesV2RuleDatasourceConfigStoreArrayOutput {
+	return o
+}
+
+func (o GetAlertRulesV2RuleDatasourceConfigStoreArrayOutput) ToGetAlertRulesV2RuleDatasourceConfigStoreArrayOutputWithContext(ctx context.Context) GetAlertRulesV2RuleDatasourceConfigStoreArrayOutput {
+	return o
+}
+
+func (o GetAlertRulesV2RuleDatasourceConfigStoreArrayOutput) Index(i pulumi.IntInput) GetAlertRulesV2RuleDatasourceConfigStoreOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAlertRulesV2RuleDatasourceConfigStore {
+		return vs[0].([]GetAlertRulesV2RuleDatasourceConfigStore)[vs[1].(int)]
+	}).(GetAlertRulesV2RuleDatasourceConfigStoreOutput)
+}
+
 type GetAlertRulesV2RuleNotifyConfig struct {
-	// The days of the week on which notifications are sent, 1-7 (type=DIRECT_NOTIFY).
+	// (List) The days of the week on which notifications are sent, 1-7 (type=DIRECT_NOTIFY).
 	ActiveDays []int `pulumi:"activeDays"`
-	// The daily end time of the effective notification period (HH:mm, type=DIRECT_NOTIFY).
+	// (String) The daily end time of the effective notification period (HH:mm, type=DIRECT_NOTIFY).
 	ActiveEndTime string `pulumi:"activeEndTime"`
-	// The daily start time of the effective notification period (HH:mm, type=DIRECT_NOTIFY).
+	// (String) The daily start time of the effective notification period (HH:mm, type=DIRECT_NOTIFY).
 	ActiveStartTime string `pulumi:"activeStartTime"`
 	// List of notification channels (type=DIRECT_NOTIFY).
 	Channels []GetAlertRulesV2RuleNotifyConfigChannel `pulumi:"channels"`
-	// List of notification policy IDs (type=NOTIFY_POLICY, up to 1 for the current business).
+	// (List) List of notification policy IDs (type=NOTIFY_POLICY, up to 1 for the current business).
 	NotifyStrategies []string `pulumi:"notifyStrategies"`
-	// The channel silence period in seconds (type=DIRECT_NOTIFY).
+	// (Int) The channel silence period in seconds (type=DIRECT_NOTIFY).
 	SilenceTimeSecs int `pulumi:"silenceTimeSecs"`
-	// The scheduling type.
+	// (String) The scheduling type.
 	Type string `pulumi:"type"`
-	// UTC time zone offset (type=DIRECT_NOTIFY).
+	// (String) UTC time zone offset (type=DIRECT_NOTIFY).
 	UtcOffset string `pulumi:"utcOffset"`
 }
 
@@ -15388,21 +21756,21 @@ type GetAlertRulesV2RuleNotifyConfigInput interface {
 }
 
 type GetAlertRulesV2RuleNotifyConfigArgs struct {
-	// The days of the week on which notifications are sent, 1-7 (type=DIRECT_NOTIFY).
+	// (List) The days of the week on which notifications are sent, 1-7 (type=DIRECT_NOTIFY).
 	ActiveDays pulumi.IntArrayInput `pulumi:"activeDays"`
-	// The daily end time of the effective notification period (HH:mm, type=DIRECT_NOTIFY).
+	// (String) The daily end time of the effective notification period (HH:mm, type=DIRECT_NOTIFY).
 	ActiveEndTime pulumi.StringInput `pulumi:"activeEndTime"`
-	// The daily start time of the effective notification period (HH:mm, type=DIRECT_NOTIFY).
+	// (String) The daily start time of the effective notification period (HH:mm, type=DIRECT_NOTIFY).
 	ActiveStartTime pulumi.StringInput `pulumi:"activeStartTime"`
 	// List of notification channels (type=DIRECT_NOTIFY).
 	Channels GetAlertRulesV2RuleNotifyConfigChannelArrayInput `pulumi:"channels"`
-	// List of notification policy IDs (type=NOTIFY_POLICY, up to 1 for the current business).
+	// (List) List of notification policy IDs (type=NOTIFY_POLICY, up to 1 for the current business).
 	NotifyStrategies pulumi.StringArrayInput `pulumi:"notifyStrategies"`
-	// The channel silence period in seconds (type=DIRECT_NOTIFY).
+	// (Int) The channel silence period in seconds (type=DIRECT_NOTIFY).
 	SilenceTimeSecs pulumi.IntInput `pulumi:"silenceTimeSecs"`
-	// The scheduling type.
+	// (String) The scheduling type.
 	Type pulumi.StringInput `pulumi:"type"`
-	// UTC time zone offset (type=DIRECT_NOTIFY).
+	// (String) UTC time zone offset (type=DIRECT_NOTIFY).
 	UtcOffset pulumi.StringInput `pulumi:"utcOffset"`
 }
 
@@ -15457,17 +21825,17 @@ func (o GetAlertRulesV2RuleNotifyConfigOutput) ToGetAlertRulesV2RuleNotifyConfig
 	return o
 }
 
-// The days of the week on which notifications are sent, 1-7 (type=DIRECT_NOTIFY).
+// (List) The days of the week on which notifications are sent, 1-7 (type=DIRECT_NOTIFY).
 func (o GetAlertRulesV2RuleNotifyConfigOutput) ActiveDays() pulumi.IntArrayOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleNotifyConfig) []int { return v.ActiveDays }).(pulumi.IntArrayOutput)
 }
 
-// The daily end time of the effective notification period (HH:mm, type=DIRECT_NOTIFY).
+// (String) The daily end time of the effective notification period (HH:mm, type=DIRECT_NOTIFY).
 func (o GetAlertRulesV2RuleNotifyConfigOutput) ActiveEndTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleNotifyConfig) string { return v.ActiveEndTime }).(pulumi.StringOutput)
 }
 
-// The daily start time of the effective notification period (HH:mm, type=DIRECT_NOTIFY).
+// (String) The daily start time of the effective notification period (HH:mm, type=DIRECT_NOTIFY).
 func (o GetAlertRulesV2RuleNotifyConfigOutput) ActiveStartTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleNotifyConfig) string { return v.ActiveStartTime }).(pulumi.StringOutput)
 }
@@ -15477,22 +21845,22 @@ func (o GetAlertRulesV2RuleNotifyConfigOutput) Channels() GetAlertRulesV2RuleNot
 	return o.ApplyT(func(v GetAlertRulesV2RuleNotifyConfig) []GetAlertRulesV2RuleNotifyConfigChannel { return v.Channels }).(GetAlertRulesV2RuleNotifyConfigChannelArrayOutput)
 }
 
-// List of notification policy IDs (type=NOTIFY_POLICY, up to 1 for the current business).
+// (List) List of notification policy IDs (type=NOTIFY_POLICY, up to 1 for the current business).
 func (o GetAlertRulesV2RuleNotifyConfigOutput) NotifyStrategies() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleNotifyConfig) []string { return v.NotifyStrategies }).(pulumi.StringArrayOutput)
 }
 
-// The channel silence period in seconds (type=DIRECT_NOTIFY).
+// (Int) The channel silence period in seconds (type=DIRECT_NOTIFY).
 func (o GetAlertRulesV2RuleNotifyConfigOutput) SilenceTimeSecs() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleNotifyConfig) int { return v.SilenceTimeSecs }).(pulumi.IntOutput)
 }
 
-// The scheduling type.
+// (String) The scheduling type.
 func (o GetAlertRulesV2RuleNotifyConfigOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleNotifyConfig) string { return v.Type }).(pulumi.StringOutput)
 }
 
-// UTC time zone offset (type=DIRECT_NOTIFY).
+// (String) UTC time zone offset (type=DIRECT_NOTIFY).
 func (o GetAlertRulesV2RuleNotifyConfigOutput) UtcOffset() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleNotifyConfig) string { return v.UtcOffset }).(pulumi.StringOutput)
 }
@@ -15518,9 +21886,9 @@ func (o GetAlertRulesV2RuleNotifyConfigArrayOutput) Index(i pulumi.IntInput) Get
 }
 
 type GetAlertRulesV2RuleNotifyConfigChannel struct {
-	// List of channel identifiers.
+	// (List) List of channel identifiers.
 	Identifiers []string `pulumi:"identifiers"`
-	// The scheduling type.
+	// (String) The scheduling type.
 	Type string `pulumi:"type"`
 }
 
@@ -15536,9 +21904,9 @@ type GetAlertRulesV2RuleNotifyConfigChannelInput interface {
 }
 
 type GetAlertRulesV2RuleNotifyConfigChannelArgs struct {
-	// List of channel identifiers.
+	// (List) List of channel identifiers.
 	Identifiers pulumi.StringArrayInput `pulumi:"identifiers"`
-	// The scheduling type.
+	// (String) The scheduling type.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -15593,12 +21961,12 @@ func (o GetAlertRulesV2RuleNotifyConfigChannelOutput) ToGetAlertRulesV2RuleNotif
 	return o
 }
 
-// List of channel identifiers.
+// (List) List of channel identifiers.
 func (o GetAlertRulesV2RuleNotifyConfigChannelOutput) Identifiers() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleNotifyConfigChannel) []string { return v.Identifiers }).(pulumi.StringArrayOutput)
 }
 
-// The scheduling type.
+// (String) The scheduling type.
 func (o GetAlertRulesV2RuleNotifyConfigChannelOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleNotifyConfigChannel) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -15623,47 +21991,205 @@ func (o GetAlertRulesV2RuleNotifyConfigChannelArrayOutput) Index(i pulumi.IntInp
 	}).(GetAlertRulesV2RuleNotifyConfigChannelOutput)
 }
 
+type GetAlertRulesV2RuleObserveResourceConfig struct {
+	// (String) Domain to which the entity belongs (type=UMODEL_METRICSET_QUERY).
+	EntityDomain string `pulumi:"entityDomain"`
+	// (String) Entity type (type=UMODEL_METRICSET_QUERY).
+	EntityType string `pulumi:"entityType"`
+	// (String) CloudMonitor namespace (cloud service name, type=CLOUD_MONITORING_QUERY).
+	Namespace string `pulumi:"namespace"`
+	// (String, Available since 待发布) Observed resource product category.
+	ProductCategory string `pulumi:"productCategory"`
+	// (String) Resource association type (type=CLOUD_MONITORING_QUERY).
+	RelationType string `pulumi:"relationType"`
+	// (List, Available since 待发布) Ordered observed resource IDs.
+	Resources []string `pulumi:"resources"`
+}
+
+// GetAlertRulesV2RuleObserveResourceConfigInput is an input type that accepts GetAlertRulesV2RuleObserveResourceConfigArgs and GetAlertRulesV2RuleObserveResourceConfigOutput values.
+// You can construct a concrete instance of `GetAlertRulesV2RuleObserveResourceConfigInput` via:
+//
+//	GetAlertRulesV2RuleObserveResourceConfigArgs{...}
+type GetAlertRulesV2RuleObserveResourceConfigInput interface {
+	pulumi.Input
+
+	ToGetAlertRulesV2RuleObserveResourceConfigOutput() GetAlertRulesV2RuleObserveResourceConfigOutput
+	ToGetAlertRulesV2RuleObserveResourceConfigOutputWithContext(context.Context) GetAlertRulesV2RuleObserveResourceConfigOutput
+}
+
+type GetAlertRulesV2RuleObserveResourceConfigArgs struct {
+	// (String) Domain to which the entity belongs (type=UMODEL_METRICSET_QUERY).
+	EntityDomain pulumi.StringInput `pulumi:"entityDomain"`
+	// (String) Entity type (type=UMODEL_METRICSET_QUERY).
+	EntityType pulumi.StringInput `pulumi:"entityType"`
+	// (String) CloudMonitor namespace (cloud service name, type=CLOUD_MONITORING_QUERY).
+	Namespace pulumi.StringInput `pulumi:"namespace"`
+	// (String, Available since 待发布) Observed resource product category.
+	ProductCategory pulumi.StringInput `pulumi:"productCategory"`
+	// (String) Resource association type (type=CLOUD_MONITORING_QUERY).
+	RelationType pulumi.StringInput `pulumi:"relationType"`
+	// (List, Available since 待发布) Ordered observed resource IDs.
+	Resources pulumi.StringArrayInput `pulumi:"resources"`
+}
+
+func (GetAlertRulesV2RuleObserveResourceConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAlertRulesV2RuleObserveResourceConfig)(nil)).Elem()
+}
+
+func (i GetAlertRulesV2RuleObserveResourceConfigArgs) ToGetAlertRulesV2RuleObserveResourceConfigOutput() GetAlertRulesV2RuleObserveResourceConfigOutput {
+	return i.ToGetAlertRulesV2RuleObserveResourceConfigOutputWithContext(context.Background())
+}
+
+func (i GetAlertRulesV2RuleObserveResourceConfigArgs) ToGetAlertRulesV2RuleObserveResourceConfigOutputWithContext(ctx context.Context) GetAlertRulesV2RuleObserveResourceConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAlertRulesV2RuleObserveResourceConfigOutput)
+}
+
+// GetAlertRulesV2RuleObserveResourceConfigArrayInput is an input type that accepts GetAlertRulesV2RuleObserveResourceConfigArray and GetAlertRulesV2RuleObserveResourceConfigArrayOutput values.
+// You can construct a concrete instance of `GetAlertRulesV2RuleObserveResourceConfigArrayInput` via:
+//
+//	GetAlertRulesV2RuleObserveResourceConfigArray{ GetAlertRulesV2RuleObserveResourceConfigArgs{...} }
+type GetAlertRulesV2RuleObserveResourceConfigArrayInput interface {
+	pulumi.Input
+
+	ToGetAlertRulesV2RuleObserveResourceConfigArrayOutput() GetAlertRulesV2RuleObserveResourceConfigArrayOutput
+	ToGetAlertRulesV2RuleObserveResourceConfigArrayOutputWithContext(context.Context) GetAlertRulesV2RuleObserveResourceConfigArrayOutput
+}
+
+type GetAlertRulesV2RuleObserveResourceConfigArray []GetAlertRulesV2RuleObserveResourceConfigInput
+
+func (GetAlertRulesV2RuleObserveResourceConfigArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAlertRulesV2RuleObserveResourceConfig)(nil)).Elem()
+}
+
+func (i GetAlertRulesV2RuleObserveResourceConfigArray) ToGetAlertRulesV2RuleObserveResourceConfigArrayOutput() GetAlertRulesV2RuleObserveResourceConfigArrayOutput {
+	return i.ToGetAlertRulesV2RuleObserveResourceConfigArrayOutputWithContext(context.Background())
+}
+
+func (i GetAlertRulesV2RuleObserveResourceConfigArray) ToGetAlertRulesV2RuleObserveResourceConfigArrayOutputWithContext(ctx context.Context) GetAlertRulesV2RuleObserveResourceConfigArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAlertRulesV2RuleObserveResourceConfigArrayOutput)
+}
+
+type GetAlertRulesV2RuleObserveResourceConfigOutput struct{ *pulumi.OutputState }
+
+func (GetAlertRulesV2RuleObserveResourceConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAlertRulesV2RuleObserveResourceConfig)(nil)).Elem()
+}
+
+func (o GetAlertRulesV2RuleObserveResourceConfigOutput) ToGetAlertRulesV2RuleObserveResourceConfigOutput() GetAlertRulesV2RuleObserveResourceConfigOutput {
+	return o
+}
+
+func (o GetAlertRulesV2RuleObserveResourceConfigOutput) ToGetAlertRulesV2RuleObserveResourceConfigOutputWithContext(ctx context.Context) GetAlertRulesV2RuleObserveResourceConfigOutput {
+	return o
+}
+
+// (String) Domain to which the entity belongs (type=UMODEL_METRICSET_QUERY).
+func (o GetAlertRulesV2RuleObserveResourceConfigOutput) EntityDomain() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleObserveResourceConfig) string { return v.EntityDomain }).(pulumi.StringOutput)
+}
+
+// (String) Entity type (type=UMODEL_METRICSET_QUERY).
+func (o GetAlertRulesV2RuleObserveResourceConfigOutput) EntityType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleObserveResourceConfig) string { return v.EntityType }).(pulumi.StringOutput)
+}
+
+// (String) CloudMonitor namespace (cloud service name, type=CLOUD_MONITORING_QUERY).
+func (o GetAlertRulesV2RuleObserveResourceConfigOutput) Namespace() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleObserveResourceConfig) string { return v.Namespace }).(pulumi.StringOutput)
+}
+
+// (String, Available since 待发布) Observed resource product category.
+func (o GetAlertRulesV2RuleObserveResourceConfigOutput) ProductCategory() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleObserveResourceConfig) string { return v.ProductCategory }).(pulumi.StringOutput)
+}
+
+// (String) Resource association type (type=CLOUD_MONITORING_QUERY).
+func (o GetAlertRulesV2RuleObserveResourceConfigOutput) RelationType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleObserveResourceConfig) string { return v.RelationType }).(pulumi.StringOutput)
+}
+
+// (List, Available since 待发布) Ordered observed resource IDs.
+func (o GetAlertRulesV2RuleObserveResourceConfigOutput) Resources() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleObserveResourceConfig) []string { return v.Resources }).(pulumi.StringArrayOutput)
+}
+
+type GetAlertRulesV2RuleObserveResourceConfigArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAlertRulesV2RuleObserveResourceConfigArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAlertRulesV2RuleObserveResourceConfig)(nil)).Elem()
+}
+
+func (o GetAlertRulesV2RuleObserveResourceConfigArrayOutput) ToGetAlertRulesV2RuleObserveResourceConfigArrayOutput() GetAlertRulesV2RuleObserveResourceConfigArrayOutput {
+	return o
+}
+
+func (o GetAlertRulesV2RuleObserveResourceConfigArrayOutput) ToGetAlertRulesV2RuleObserveResourceConfigArrayOutputWithContext(ctx context.Context) GetAlertRulesV2RuleObserveResourceConfigArrayOutput {
+	return o
+}
+
+func (o GetAlertRulesV2RuleObserveResourceConfigArrayOutput) Index(i pulumi.IntInput) GetAlertRulesV2RuleObserveResourceConfigOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAlertRulesV2RuleObserveResourceConfig {
+		return vs[0].([]GetAlertRulesV2RuleObserveResourceConfig)[vs[1].(int)]
+	}).(GetAlertRulesV2RuleObserveResourceConfigOutput)
+}
+
 type GetAlertRulesV2RuleQueryConfig struct {
-	// The dimension list (type=CLOUD_MONITORING_QUERY).
+	// (String, Available since 待发布) UModel metric-set or log-set aggregation function.
+	Aggregate string `pulumi:"aggregate"`
+	// (List) The dimension list (type=CLOUD_MONITORING_QUERY).
 	Dimensions []map[string]string `pulumi:"dimensions"`
-	// Whether to Enable Data Completeness Check (type=PROMETHEUS_SINGLE_QUERY).
+	// (Bool) Whether the data completeness check is enabled for `PROMETHEUS_SINGLE_QUERY` or `PROMETHEUS_MULTI_QUERY`.
 	EnableDataCompleteCheck bool `pulumi:"enableDataCompleteCheck"`
-	// Domain to which the entity belongs (type=UMODEL_METRICSET_QUERY).
+	// (String) Domain to which the entity belongs (type=UMODEL_METRICSET_QUERY).
 	EntityDomain string `pulumi:"entityDomain"`
 	// List of Entity Fields to Return (type=UMODEL_METRICSET_QUERY).
 	EntityFields []GetAlertRulesV2RuleQueryConfigEntityField `pulumi:"entityFields"`
 	// The list of entity filter conditions (type=UMODEL_METRICSET_QUERY).
 	EntityFilters []GetAlertRulesV2RuleQueryConfigEntityFilter `pulumi:"entityFilters"`
-	// Entity type (type=UMODEL_METRICSET_QUERY).
+	// (String) Entity type (type=UMODEL_METRICSET_QUERY).
 	EntityType string `pulumi:"entityType"`
-	// Prometheus query statement (type=PROMETHEUS_SINGLE_QUERY, recommended field).
+	// (String, Available since 待发布) SLS or Prometheus multi-query expression.
 	Expr string `pulumi:"expr"`
 	// The APM filter condition list (type=APM_MULTI_QUERY).
 	FilterLists []GetAlertRulesV2RuleQueryConfigFilterList `pulumi:"filterLists"`
-	// Resource group ID (used when type=CLOUD_MONITORING_QUERY and relationType=GROUP).
+	// (List, Available since 待发布) Ordered SLS custom grouping field names returned when `groupType = "custom"`.
+	GroupFieldLists []string `pulumi:"groupFieldLists"`
+	// (String) Resource group ID (used when type=CLOUD_MONITORING_QUERY and relationType=GROUP).
 	GroupId string `pulumi:"groupId"`
-	// List of label filter conditions (type=UMODEL_METRICSET_QUERY).
+	// (String, Available since 待发布) SLS query grouping type.
+	GroupType string `pulumi:"groupType"`
+	// (List, Available since 待发布) Positional SLS query joins. Index `0` joins queries `0` and `1`; index `1` joins queries `1` and `2`. See `joinings` below.
+	Joinings []GetAlertRulesV2RuleQueryConfigJoining `pulumi:"joinings"`
+	// (List, Available since 待发布) Label filters for a UModel metric-set multi query. See `labelFilters` below.
 	LabelFilters []GetAlertRulesV2RuleQueryConfigLabelFilter `pulumi:"labelFilters"`
-	// The raw V1 query JSON string returned when type=UNKNOWN_QUERY and parsing fails.
+	// (String) The raw V1 query JSON string returned when type=UNKNOWN_QUERY and parsing fails.
 	LegacyRaw string `pulumi:"legacyRaw"`
-	// Returned when type=UNKNOWN_QUERY, indicating that this rule cannot be edited through the new API.
+	// (String) Returned when type=UNKNOWN_QUERY, indicating that this rule cannot be edited through the new API.
 	LegacyType string `pulumi:"legacyType"`
+	// (String, Available since 待发布) UModel log-set name.
+	LogSet string `pulumi:"logSet"`
 	// APM measure configuration list (type=APM_MULTI_QUERY).
 	MeasureLists []GetAlertRulesV2RuleQueryConfigMeasureList `pulumi:"measureLists"`
-	// Metric name (type=UMODEL_METRICSET_QUERY).
+	// (String, Available since 待发布) UModel metric name for a multi query.
 	Metric string `pulumi:"metric"`
-	// Metric set name (type=UMODEL_METRICSET_QUERY).
+	// (String, Available since 待发布) UModel metric-set name for a multi query.
 	MetricSet string `pulumi:"metricSet"`
-	// CloudMonitor namespace (cloud service name, type=CLOUD_MONITORING_QUERY).
+	// (String) CloudMonitor namespace (cloud service name, type=CLOUD_MONITORING_QUERY).
 	Namespace string `pulumi:"namespace"`
-	// [Deprecated] Legacy PromQL field.
+	// (Int, Available since 待发布) UModel query window offset in seconds.
+	OffsetSecs int `pulumi:"offsetSecs"`
+	// (String) [Deprecated] Legacy PromQL field.
 	PromQl string `pulumi:"promQl"`
-	// Resource association type (type=CLOUD_MONITORING_QUERY).
+	// (List, Available since 待发布) SLS positional subqueries or named Prometheus/UModel metric-set multi queries. See `queries` below.
+	Queries []GetAlertRulesV2RuleQueryConfigQuery `pulumi:"queries"`
+	// (String) Resource association type (type=CLOUD_MONITORING_QUERY).
 	RelationType string `pulumi:"relationType"`
-	// Application Service ID List (type=APM_MULTI_QUERY).
+	// (List) Application Service ID List (type=APM_MULTI_QUERY).
 	ServiceIdLists []string `pulumi:"serviceIdLists"`
-	// The scheduling type.
+	// (String) The scheduling type.
 	Type string `pulumi:"type"`
+	// (Int) Query Time Window (Seconds).
+	WindowSecs int `pulumi:"windowSecs"`
 }
 
 // GetAlertRulesV2RuleQueryConfigInput is an input type that accepts GetAlertRulesV2RuleQueryConfigArgs and GetAlertRulesV2RuleQueryConfigOutput values.
@@ -15678,46 +22204,62 @@ type GetAlertRulesV2RuleQueryConfigInput interface {
 }
 
 type GetAlertRulesV2RuleQueryConfigArgs struct {
-	// The dimension list (type=CLOUD_MONITORING_QUERY).
+	// (String, Available since 待发布) UModel metric-set or log-set aggregation function.
+	Aggregate pulumi.StringInput `pulumi:"aggregate"`
+	// (List) The dimension list (type=CLOUD_MONITORING_QUERY).
 	Dimensions pulumi.StringMapArrayInput `pulumi:"dimensions"`
-	// Whether to Enable Data Completeness Check (type=PROMETHEUS_SINGLE_QUERY).
+	// (Bool) Whether the data completeness check is enabled for `PROMETHEUS_SINGLE_QUERY` or `PROMETHEUS_MULTI_QUERY`.
 	EnableDataCompleteCheck pulumi.BoolInput `pulumi:"enableDataCompleteCheck"`
-	// Domain to which the entity belongs (type=UMODEL_METRICSET_QUERY).
+	// (String) Domain to which the entity belongs (type=UMODEL_METRICSET_QUERY).
 	EntityDomain pulumi.StringInput `pulumi:"entityDomain"`
 	// List of Entity Fields to Return (type=UMODEL_METRICSET_QUERY).
 	EntityFields GetAlertRulesV2RuleQueryConfigEntityFieldArrayInput `pulumi:"entityFields"`
 	// The list of entity filter conditions (type=UMODEL_METRICSET_QUERY).
 	EntityFilters GetAlertRulesV2RuleQueryConfigEntityFilterArrayInput `pulumi:"entityFilters"`
-	// Entity type (type=UMODEL_METRICSET_QUERY).
+	// (String) Entity type (type=UMODEL_METRICSET_QUERY).
 	EntityType pulumi.StringInput `pulumi:"entityType"`
-	// Prometheus query statement (type=PROMETHEUS_SINGLE_QUERY, recommended field).
+	// (String, Available since 待发布) SLS or Prometheus multi-query expression.
 	Expr pulumi.StringInput `pulumi:"expr"`
 	// The APM filter condition list (type=APM_MULTI_QUERY).
 	FilterLists GetAlertRulesV2RuleQueryConfigFilterListArrayInput `pulumi:"filterLists"`
-	// Resource group ID (used when type=CLOUD_MONITORING_QUERY and relationType=GROUP).
+	// (List, Available since 待发布) Ordered SLS custom grouping field names returned when `groupType = "custom"`.
+	GroupFieldLists pulumi.StringArrayInput `pulumi:"groupFieldLists"`
+	// (String) Resource group ID (used when type=CLOUD_MONITORING_QUERY and relationType=GROUP).
 	GroupId pulumi.StringInput `pulumi:"groupId"`
-	// List of label filter conditions (type=UMODEL_METRICSET_QUERY).
+	// (String, Available since 待发布) SLS query grouping type.
+	GroupType pulumi.StringInput `pulumi:"groupType"`
+	// (List, Available since 待发布) Positional SLS query joins. Index `0` joins queries `0` and `1`; index `1` joins queries `1` and `2`. See `joinings` below.
+	Joinings GetAlertRulesV2RuleQueryConfigJoiningArrayInput `pulumi:"joinings"`
+	// (List, Available since 待发布) Label filters for a UModel metric-set multi query. See `labelFilters` below.
 	LabelFilters GetAlertRulesV2RuleQueryConfigLabelFilterArrayInput `pulumi:"labelFilters"`
-	// The raw V1 query JSON string returned when type=UNKNOWN_QUERY and parsing fails.
+	// (String) The raw V1 query JSON string returned when type=UNKNOWN_QUERY and parsing fails.
 	LegacyRaw pulumi.StringInput `pulumi:"legacyRaw"`
-	// Returned when type=UNKNOWN_QUERY, indicating that this rule cannot be edited through the new API.
+	// (String) Returned when type=UNKNOWN_QUERY, indicating that this rule cannot be edited through the new API.
 	LegacyType pulumi.StringInput `pulumi:"legacyType"`
+	// (String, Available since 待发布) UModel log-set name.
+	LogSet pulumi.StringInput `pulumi:"logSet"`
 	// APM measure configuration list (type=APM_MULTI_QUERY).
 	MeasureLists GetAlertRulesV2RuleQueryConfigMeasureListArrayInput `pulumi:"measureLists"`
-	// Metric name (type=UMODEL_METRICSET_QUERY).
+	// (String, Available since 待发布) UModel metric name for a multi query.
 	Metric pulumi.StringInput `pulumi:"metric"`
-	// Metric set name (type=UMODEL_METRICSET_QUERY).
+	// (String, Available since 待发布) UModel metric-set name for a multi query.
 	MetricSet pulumi.StringInput `pulumi:"metricSet"`
-	// CloudMonitor namespace (cloud service name, type=CLOUD_MONITORING_QUERY).
+	// (String) CloudMonitor namespace (cloud service name, type=CLOUD_MONITORING_QUERY).
 	Namespace pulumi.StringInput `pulumi:"namespace"`
-	// [Deprecated] Legacy PromQL field.
+	// (Int, Available since 待发布) UModel query window offset in seconds.
+	OffsetSecs pulumi.IntInput `pulumi:"offsetSecs"`
+	// (String) [Deprecated] Legacy PromQL field.
 	PromQl pulumi.StringInput `pulumi:"promQl"`
-	// Resource association type (type=CLOUD_MONITORING_QUERY).
+	// (List, Available since 待发布) SLS positional subqueries or named Prometheus/UModel metric-set multi queries. See `queries` below.
+	Queries GetAlertRulesV2RuleQueryConfigQueryArrayInput `pulumi:"queries"`
+	// (String) Resource association type (type=CLOUD_MONITORING_QUERY).
 	RelationType pulumi.StringInput `pulumi:"relationType"`
-	// Application Service ID List (type=APM_MULTI_QUERY).
+	// (List) Application Service ID List (type=APM_MULTI_QUERY).
 	ServiceIdLists pulumi.StringArrayInput `pulumi:"serviceIdLists"`
-	// The scheduling type.
+	// (String) The scheduling type.
 	Type pulumi.StringInput `pulumi:"type"`
+	// (Int) Query Time Window (Seconds).
+	WindowSecs pulumi.IntInput `pulumi:"windowSecs"`
 }
 
 func (GetAlertRulesV2RuleQueryConfigArgs) ElementType() reflect.Type {
@@ -15771,17 +22313,22 @@ func (o GetAlertRulesV2RuleQueryConfigOutput) ToGetAlertRulesV2RuleQueryConfigOu
 	return o
 }
 
-// The dimension list (type=CLOUD_MONITORING_QUERY).
+// (String, Available since 待发布) UModel metric-set or log-set aggregation function.
+func (o GetAlertRulesV2RuleQueryConfigOutput) Aggregate() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleQueryConfig) string { return v.Aggregate }).(pulumi.StringOutput)
+}
+
+// (List) The dimension list (type=CLOUD_MONITORING_QUERY).
 func (o GetAlertRulesV2RuleQueryConfigOutput) Dimensions() pulumi.StringMapArrayOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleQueryConfig) []map[string]string { return v.Dimensions }).(pulumi.StringMapArrayOutput)
 }
 
-// Whether to Enable Data Completeness Check (type=PROMETHEUS_SINGLE_QUERY).
+// (Bool) Whether the data completeness check is enabled for `PROMETHEUS_SINGLE_QUERY` or `PROMETHEUS_MULTI_QUERY`.
 func (o GetAlertRulesV2RuleQueryConfigOutput) EnableDataCompleteCheck() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleQueryConfig) bool { return v.EnableDataCompleteCheck }).(pulumi.BoolOutput)
 }
 
-// Domain to which the entity belongs (type=UMODEL_METRICSET_QUERY).
+// (String) Domain to which the entity belongs (type=UMODEL_METRICSET_QUERY).
 func (o GetAlertRulesV2RuleQueryConfigOutput) EntityDomain() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleQueryConfig) string { return v.EntityDomain }).(pulumi.StringOutput)
 }
@@ -15800,12 +22347,12 @@ func (o GetAlertRulesV2RuleQueryConfigOutput) EntityFilters() GetAlertRulesV2Rul
 	}).(GetAlertRulesV2RuleQueryConfigEntityFilterArrayOutput)
 }
 
-// Entity type (type=UMODEL_METRICSET_QUERY).
+// (String) Entity type (type=UMODEL_METRICSET_QUERY).
 func (o GetAlertRulesV2RuleQueryConfigOutput) EntityType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleQueryConfig) string { return v.EntityType }).(pulumi.StringOutput)
 }
 
-// Prometheus query statement (type=PROMETHEUS_SINGLE_QUERY, recommended field).
+// (String, Available since 待发布) SLS or Prometheus multi-query expression.
 func (o GetAlertRulesV2RuleQueryConfigOutput) Expr() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleQueryConfig) string { return v.Expr }).(pulumi.StringOutput)
 }
@@ -15817,26 +22364,46 @@ func (o GetAlertRulesV2RuleQueryConfigOutput) FilterLists() GetAlertRulesV2RuleQ
 	}).(GetAlertRulesV2RuleQueryConfigFilterListArrayOutput)
 }
 
-// Resource group ID (used when type=CLOUD_MONITORING_QUERY and relationType=GROUP).
+// (List, Available since 待发布) Ordered SLS custom grouping field names returned when `groupType = "custom"`.
+func (o GetAlertRulesV2RuleQueryConfigOutput) GroupFieldLists() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleQueryConfig) []string { return v.GroupFieldLists }).(pulumi.StringArrayOutput)
+}
+
+// (String) Resource group ID (used when type=CLOUD_MONITORING_QUERY and relationType=GROUP).
 func (o GetAlertRulesV2RuleQueryConfigOutput) GroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleQueryConfig) string { return v.GroupId }).(pulumi.StringOutput)
 }
 
-// List of label filter conditions (type=UMODEL_METRICSET_QUERY).
+// (String, Available since 待发布) SLS query grouping type.
+func (o GetAlertRulesV2RuleQueryConfigOutput) GroupType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleQueryConfig) string { return v.GroupType }).(pulumi.StringOutput)
+}
+
+// (List, Available since 待发布) Positional SLS query joins. Index `0` joins queries `0` and `1`; index `1` joins queries `1` and `2`. See `joinings` below.
+func (o GetAlertRulesV2RuleQueryConfigOutput) Joinings() GetAlertRulesV2RuleQueryConfigJoiningArrayOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleQueryConfig) []GetAlertRulesV2RuleQueryConfigJoining { return v.Joinings }).(GetAlertRulesV2RuleQueryConfigJoiningArrayOutput)
+}
+
+// (List, Available since 待发布) Label filters for a UModel metric-set multi query. See `labelFilters` below.
 func (o GetAlertRulesV2RuleQueryConfigOutput) LabelFilters() GetAlertRulesV2RuleQueryConfigLabelFilterArrayOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleQueryConfig) []GetAlertRulesV2RuleQueryConfigLabelFilter {
 		return v.LabelFilters
 	}).(GetAlertRulesV2RuleQueryConfigLabelFilterArrayOutput)
 }
 
-// The raw V1 query JSON string returned when type=UNKNOWN_QUERY and parsing fails.
+// (String) The raw V1 query JSON string returned when type=UNKNOWN_QUERY and parsing fails.
 func (o GetAlertRulesV2RuleQueryConfigOutput) LegacyRaw() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleQueryConfig) string { return v.LegacyRaw }).(pulumi.StringOutput)
 }
 
-// Returned when type=UNKNOWN_QUERY, indicating that this rule cannot be edited through the new API.
+// (String) Returned when type=UNKNOWN_QUERY, indicating that this rule cannot be edited through the new API.
 func (o GetAlertRulesV2RuleQueryConfigOutput) LegacyType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleQueryConfig) string { return v.LegacyType }).(pulumi.StringOutput)
+}
+
+// (String, Available since 待发布) UModel log-set name.
+func (o GetAlertRulesV2RuleQueryConfigOutput) LogSet() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleQueryConfig) string { return v.LogSet }).(pulumi.StringOutput)
 }
 
 // APM measure configuration list (type=APM_MULTI_QUERY).
@@ -15846,39 +22413,54 @@ func (o GetAlertRulesV2RuleQueryConfigOutput) MeasureLists() GetAlertRulesV2Rule
 	}).(GetAlertRulesV2RuleQueryConfigMeasureListArrayOutput)
 }
 
-// Metric name (type=UMODEL_METRICSET_QUERY).
+// (String, Available since 待发布) UModel metric name for a multi query.
 func (o GetAlertRulesV2RuleQueryConfigOutput) Metric() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleQueryConfig) string { return v.Metric }).(pulumi.StringOutput)
 }
 
-// Metric set name (type=UMODEL_METRICSET_QUERY).
+// (String, Available since 待发布) UModel metric-set name for a multi query.
 func (o GetAlertRulesV2RuleQueryConfigOutput) MetricSet() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleQueryConfig) string { return v.MetricSet }).(pulumi.StringOutput)
 }
 
-// CloudMonitor namespace (cloud service name, type=CLOUD_MONITORING_QUERY).
+// (String) CloudMonitor namespace (cloud service name, type=CLOUD_MONITORING_QUERY).
 func (o GetAlertRulesV2RuleQueryConfigOutput) Namespace() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleQueryConfig) string { return v.Namespace }).(pulumi.StringOutput)
 }
 
-// [Deprecated] Legacy PromQL field.
+// (Int, Available since 待发布) UModel query window offset in seconds.
+func (o GetAlertRulesV2RuleQueryConfigOutput) OffsetSecs() pulumi.IntOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleQueryConfig) int { return v.OffsetSecs }).(pulumi.IntOutput)
+}
+
+// (String) [Deprecated] Legacy PromQL field.
 func (o GetAlertRulesV2RuleQueryConfigOutput) PromQl() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleQueryConfig) string { return v.PromQl }).(pulumi.StringOutput)
 }
 
-// Resource association type (type=CLOUD_MONITORING_QUERY).
+// (List, Available since 待发布) SLS positional subqueries or named Prometheus/UModel metric-set multi queries. See `queries` below.
+func (o GetAlertRulesV2RuleQueryConfigOutput) Queries() GetAlertRulesV2RuleQueryConfigQueryArrayOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleQueryConfig) []GetAlertRulesV2RuleQueryConfigQuery { return v.Queries }).(GetAlertRulesV2RuleQueryConfigQueryArrayOutput)
+}
+
+// (String) Resource association type (type=CLOUD_MONITORING_QUERY).
 func (o GetAlertRulesV2RuleQueryConfigOutput) RelationType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleQueryConfig) string { return v.RelationType }).(pulumi.StringOutput)
 }
 
-// Application Service ID List (type=APM_MULTI_QUERY).
+// (List) Application Service ID List (type=APM_MULTI_QUERY).
 func (o GetAlertRulesV2RuleQueryConfigOutput) ServiceIdLists() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleQueryConfig) []string { return v.ServiceIdLists }).(pulumi.StringArrayOutput)
 }
 
-// The scheduling type.
+// (String) The scheduling type.
 func (o GetAlertRulesV2RuleQueryConfigOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleQueryConfig) string { return v.Type }).(pulumi.StringOutput)
+}
+
+// (Int) Query Time Window (Seconds).
+func (o GetAlertRulesV2RuleQueryConfigOutput) WindowSecs() pulumi.IntOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleQueryConfig) int { return v.WindowSecs }).(pulumi.IntOutput)
 }
 
 type GetAlertRulesV2RuleQueryConfigArrayOutput struct{ *pulumi.OutputState }
@@ -15902,9 +22484,9 @@ func (o GetAlertRulesV2RuleQueryConfigArrayOutput) Index(i pulumi.IntInput) GetA
 }
 
 type GetAlertRulesV2RuleQueryConfigEntityField struct {
-	// The entity filter field name.
+	// (String) The entity filter field name.
 	Field string `pulumi:"field"`
-	// Label value.
+	// (String, Available since 待发布) Label value.
 	Value string `pulumi:"value"`
 }
 
@@ -15920,9 +22502,9 @@ type GetAlertRulesV2RuleQueryConfigEntityFieldInput interface {
 }
 
 type GetAlertRulesV2RuleQueryConfigEntityFieldArgs struct {
-	// The entity filter field name.
+	// (String) The entity filter field name.
 	Field pulumi.StringInput `pulumi:"field"`
-	// Label value.
+	// (String, Available since 待发布) Label value.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -15977,12 +22559,12 @@ func (o GetAlertRulesV2RuleQueryConfigEntityFieldOutput) ToGetAlertRulesV2RuleQu
 	return o
 }
 
-// The entity filter field name.
+// (String) The entity filter field name.
 func (o GetAlertRulesV2RuleQueryConfigEntityFieldOutput) Field() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleQueryConfigEntityField) string { return v.Field }).(pulumi.StringOutput)
 }
 
-// Label value.
+// (String, Available since 待发布) Label value.
 func (o GetAlertRulesV2RuleQueryConfigEntityFieldOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleQueryConfigEntityField) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -16008,11 +22590,11 @@ func (o GetAlertRulesV2RuleQueryConfigEntityFieldArrayOutput) Index(i pulumi.Int
 }
 
 type GetAlertRulesV2RuleQueryConfigEntityFilter struct {
-	// The entity filter field name.
+	// (String) The entity filter field name.
 	Field string `pulumi:"field"`
-	// Label filter operator.
+	// (String, Available since 待发布) Label comparison operator.
 	Operator string `pulumi:"operator"`
-	// Label value.
+	// (String, Available since 待发布) Label value.
 	Value string `pulumi:"value"`
 }
 
@@ -16028,11 +22610,11 @@ type GetAlertRulesV2RuleQueryConfigEntityFilterInput interface {
 }
 
 type GetAlertRulesV2RuleQueryConfigEntityFilterArgs struct {
-	// The entity filter field name.
+	// (String) The entity filter field name.
 	Field pulumi.StringInput `pulumi:"field"`
-	// Label filter operator.
+	// (String, Available since 待发布) Label comparison operator.
 	Operator pulumi.StringInput `pulumi:"operator"`
-	// Label value.
+	// (String, Available since 待发布) Label value.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -16087,17 +22669,17 @@ func (o GetAlertRulesV2RuleQueryConfigEntityFilterOutput) ToGetAlertRulesV2RuleQ
 	return o
 }
 
-// The entity filter field name.
+// (String) The entity filter field name.
 func (o GetAlertRulesV2RuleQueryConfigEntityFilterOutput) Field() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleQueryConfigEntityFilter) string { return v.Field }).(pulumi.StringOutput)
 }
 
-// Label filter operator.
+// (String, Available since 待发布) Label comparison operator.
 func (o GetAlertRulesV2RuleQueryConfigEntityFilterOutput) Operator() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleQueryConfigEntityFilter) string { return v.Operator }).(pulumi.StringOutput)
 }
 
-// Label value.
+// (String, Available since 待发布) Label value.
 func (o GetAlertRulesV2RuleQueryConfigEntityFilterOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleQueryConfigEntityFilter) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -16123,11 +22705,11 @@ func (o GetAlertRulesV2RuleQueryConfigEntityFilterArrayOutput) Index(i pulumi.In
 }
 
 type GetAlertRulesV2RuleQueryConfigFilterList struct {
-	// APM filter dimension key.
+	// (String) APM filter dimension key.
 	Key string `pulumi:"key"`
-	// The scheduling type.
+	// (String) The scheduling type.
 	Type string `pulumi:"type"`
-	// Label value.
+	// (String, Available since 待发布) Label value.
 	Value string `pulumi:"value"`
 }
 
@@ -16143,11 +22725,11 @@ type GetAlertRulesV2RuleQueryConfigFilterListInput interface {
 }
 
 type GetAlertRulesV2RuleQueryConfigFilterListArgs struct {
-	// APM filter dimension key.
+	// (String) APM filter dimension key.
 	Key pulumi.StringInput `pulumi:"key"`
-	// The scheduling type.
+	// (String) The scheduling type.
 	Type pulumi.StringInput `pulumi:"type"`
-	// Label value.
+	// (String, Available since 待发布) Label value.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -16202,17 +22784,17 @@ func (o GetAlertRulesV2RuleQueryConfigFilterListOutput) ToGetAlertRulesV2RuleQue
 	return o
 }
 
-// APM filter dimension key.
+// (String) APM filter dimension key.
 func (o GetAlertRulesV2RuleQueryConfigFilterListOutput) Key() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleQueryConfigFilterList) string { return v.Key }).(pulumi.StringOutput)
 }
 
-// The scheduling type.
+// (String) The scheduling type.
 func (o GetAlertRulesV2RuleQueryConfigFilterListOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleQueryConfigFilterList) string { return v.Type }).(pulumi.StringOutput)
 }
 
-// Label value.
+// (String, Available since 待发布) Label value.
 func (o GetAlertRulesV2RuleQueryConfigFilterListOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleQueryConfigFilterList) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -16237,12 +22819,235 @@ func (o GetAlertRulesV2RuleQueryConfigFilterListArrayOutput) Index(i pulumi.IntI
 	}).(GetAlertRulesV2RuleQueryConfigFilterListOutput)
 }
 
-type GetAlertRulesV2RuleQueryConfigLabelFilter struct {
-	// Label name.
-	Name string `pulumi:"name"`
-	// Label filter operator.
+type GetAlertRulesV2RuleQueryConfigJoining struct {
+	// (List, Available since 待发布) Join conditions. See `conditions` below.
+	Conditions []GetAlertRulesV2RuleQueryConfigJoiningCondition `pulumi:"conditions"`
+	// (String) The scheduling type.
+	Type string `pulumi:"type"`
+}
+
+// GetAlertRulesV2RuleQueryConfigJoiningInput is an input type that accepts GetAlertRulesV2RuleQueryConfigJoiningArgs and GetAlertRulesV2RuleQueryConfigJoiningOutput values.
+// You can construct a concrete instance of `GetAlertRulesV2RuleQueryConfigJoiningInput` via:
+//
+//	GetAlertRulesV2RuleQueryConfigJoiningArgs{...}
+type GetAlertRulesV2RuleQueryConfigJoiningInput interface {
+	pulumi.Input
+
+	ToGetAlertRulesV2RuleQueryConfigJoiningOutput() GetAlertRulesV2RuleQueryConfigJoiningOutput
+	ToGetAlertRulesV2RuleQueryConfigJoiningOutputWithContext(context.Context) GetAlertRulesV2RuleQueryConfigJoiningOutput
+}
+
+type GetAlertRulesV2RuleQueryConfigJoiningArgs struct {
+	// (List, Available since 待发布) Join conditions. See `conditions` below.
+	Conditions GetAlertRulesV2RuleQueryConfigJoiningConditionArrayInput `pulumi:"conditions"`
+	// (String) The scheduling type.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (GetAlertRulesV2RuleQueryConfigJoiningArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAlertRulesV2RuleQueryConfigJoining)(nil)).Elem()
+}
+
+func (i GetAlertRulesV2RuleQueryConfigJoiningArgs) ToGetAlertRulesV2RuleQueryConfigJoiningOutput() GetAlertRulesV2RuleQueryConfigJoiningOutput {
+	return i.ToGetAlertRulesV2RuleQueryConfigJoiningOutputWithContext(context.Background())
+}
+
+func (i GetAlertRulesV2RuleQueryConfigJoiningArgs) ToGetAlertRulesV2RuleQueryConfigJoiningOutputWithContext(ctx context.Context) GetAlertRulesV2RuleQueryConfigJoiningOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAlertRulesV2RuleQueryConfigJoiningOutput)
+}
+
+// GetAlertRulesV2RuleQueryConfigJoiningArrayInput is an input type that accepts GetAlertRulesV2RuleQueryConfigJoiningArray and GetAlertRulesV2RuleQueryConfigJoiningArrayOutput values.
+// You can construct a concrete instance of `GetAlertRulesV2RuleQueryConfigJoiningArrayInput` via:
+//
+//	GetAlertRulesV2RuleQueryConfigJoiningArray{ GetAlertRulesV2RuleQueryConfigJoiningArgs{...} }
+type GetAlertRulesV2RuleQueryConfigJoiningArrayInput interface {
+	pulumi.Input
+
+	ToGetAlertRulesV2RuleQueryConfigJoiningArrayOutput() GetAlertRulesV2RuleQueryConfigJoiningArrayOutput
+	ToGetAlertRulesV2RuleQueryConfigJoiningArrayOutputWithContext(context.Context) GetAlertRulesV2RuleQueryConfigJoiningArrayOutput
+}
+
+type GetAlertRulesV2RuleQueryConfigJoiningArray []GetAlertRulesV2RuleQueryConfigJoiningInput
+
+func (GetAlertRulesV2RuleQueryConfigJoiningArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAlertRulesV2RuleQueryConfigJoining)(nil)).Elem()
+}
+
+func (i GetAlertRulesV2RuleQueryConfigJoiningArray) ToGetAlertRulesV2RuleQueryConfigJoiningArrayOutput() GetAlertRulesV2RuleQueryConfigJoiningArrayOutput {
+	return i.ToGetAlertRulesV2RuleQueryConfigJoiningArrayOutputWithContext(context.Background())
+}
+
+func (i GetAlertRulesV2RuleQueryConfigJoiningArray) ToGetAlertRulesV2RuleQueryConfigJoiningArrayOutputWithContext(ctx context.Context) GetAlertRulesV2RuleQueryConfigJoiningArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAlertRulesV2RuleQueryConfigJoiningArrayOutput)
+}
+
+type GetAlertRulesV2RuleQueryConfigJoiningOutput struct{ *pulumi.OutputState }
+
+func (GetAlertRulesV2RuleQueryConfigJoiningOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAlertRulesV2RuleQueryConfigJoining)(nil)).Elem()
+}
+
+func (o GetAlertRulesV2RuleQueryConfigJoiningOutput) ToGetAlertRulesV2RuleQueryConfigJoiningOutput() GetAlertRulesV2RuleQueryConfigJoiningOutput {
+	return o
+}
+
+func (o GetAlertRulesV2RuleQueryConfigJoiningOutput) ToGetAlertRulesV2RuleQueryConfigJoiningOutputWithContext(ctx context.Context) GetAlertRulesV2RuleQueryConfigJoiningOutput {
+	return o
+}
+
+// (List, Available since 待发布) Join conditions. See `conditions` below.
+func (o GetAlertRulesV2RuleQueryConfigJoiningOutput) Conditions() GetAlertRulesV2RuleQueryConfigJoiningConditionArrayOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleQueryConfigJoining) []GetAlertRulesV2RuleQueryConfigJoiningCondition {
+		return v.Conditions
+	}).(GetAlertRulesV2RuleQueryConfigJoiningConditionArrayOutput)
+}
+
+// (String) The scheduling type.
+func (o GetAlertRulesV2RuleQueryConfigJoiningOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleQueryConfigJoining) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type GetAlertRulesV2RuleQueryConfigJoiningArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAlertRulesV2RuleQueryConfigJoiningArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAlertRulesV2RuleQueryConfigJoining)(nil)).Elem()
+}
+
+func (o GetAlertRulesV2RuleQueryConfigJoiningArrayOutput) ToGetAlertRulesV2RuleQueryConfigJoiningArrayOutput() GetAlertRulesV2RuleQueryConfigJoiningArrayOutput {
+	return o
+}
+
+func (o GetAlertRulesV2RuleQueryConfigJoiningArrayOutput) ToGetAlertRulesV2RuleQueryConfigJoiningArrayOutputWithContext(ctx context.Context) GetAlertRulesV2RuleQueryConfigJoiningArrayOutput {
+	return o
+}
+
+func (o GetAlertRulesV2RuleQueryConfigJoiningArrayOutput) Index(i pulumi.IntInput) GetAlertRulesV2RuleQueryConfigJoiningOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAlertRulesV2RuleQueryConfigJoining {
+		return vs[0].([]GetAlertRulesV2RuleQueryConfigJoining)[vs[1].(int)]
+	}).(GetAlertRulesV2RuleQueryConfigJoiningOutput)
+}
+
+type GetAlertRulesV2RuleQueryConfigJoiningCondition struct {
+	// (String, Available since 待发布) Left-hand field in `$<query_index>.<field>` format.
+	LhsField string `pulumi:"lhsField"`
+	// (String, Available since 待发布) Label comparison operator.
 	Operator string `pulumi:"operator"`
-	// Label value.
+	// (String, Available since 待发布) Right-hand field in `$<query_index>.<field>` format.
+	RhsField string `pulumi:"rhsField"`
+}
+
+// GetAlertRulesV2RuleQueryConfigJoiningConditionInput is an input type that accepts GetAlertRulesV2RuleQueryConfigJoiningConditionArgs and GetAlertRulesV2RuleQueryConfigJoiningConditionOutput values.
+// You can construct a concrete instance of `GetAlertRulesV2RuleQueryConfigJoiningConditionInput` via:
+//
+//	GetAlertRulesV2RuleQueryConfigJoiningConditionArgs{...}
+type GetAlertRulesV2RuleQueryConfigJoiningConditionInput interface {
+	pulumi.Input
+
+	ToGetAlertRulesV2RuleQueryConfigJoiningConditionOutput() GetAlertRulesV2RuleQueryConfigJoiningConditionOutput
+	ToGetAlertRulesV2RuleQueryConfigJoiningConditionOutputWithContext(context.Context) GetAlertRulesV2RuleQueryConfigJoiningConditionOutput
+}
+
+type GetAlertRulesV2RuleQueryConfigJoiningConditionArgs struct {
+	// (String, Available since 待发布) Left-hand field in `$<query_index>.<field>` format.
+	LhsField pulumi.StringInput `pulumi:"lhsField"`
+	// (String, Available since 待发布) Label comparison operator.
+	Operator pulumi.StringInput `pulumi:"operator"`
+	// (String, Available since 待发布) Right-hand field in `$<query_index>.<field>` format.
+	RhsField pulumi.StringInput `pulumi:"rhsField"`
+}
+
+func (GetAlertRulesV2RuleQueryConfigJoiningConditionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAlertRulesV2RuleQueryConfigJoiningCondition)(nil)).Elem()
+}
+
+func (i GetAlertRulesV2RuleQueryConfigJoiningConditionArgs) ToGetAlertRulesV2RuleQueryConfigJoiningConditionOutput() GetAlertRulesV2RuleQueryConfigJoiningConditionOutput {
+	return i.ToGetAlertRulesV2RuleQueryConfigJoiningConditionOutputWithContext(context.Background())
+}
+
+func (i GetAlertRulesV2RuleQueryConfigJoiningConditionArgs) ToGetAlertRulesV2RuleQueryConfigJoiningConditionOutputWithContext(ctx context.Context) GetAlertRulesV2RuleQueryConfigJoiningConditionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAlertRulesV2RuleQueryConfigJoiningConditionOutput)
+}
+
+// GetAlertRulesV2RuleQueryConfigJoiningConditionArrayInput is an input type that accepts GetAlertRulesV2RuleQueryConfigJoiningConditionArray and GetAlertRulesV2RuleQueryConfigJoiningConditionArrayOutput values.
+// You can construct a concrete instance of `GetAlertRulesV2RuleQueryConfigJoiningConditionArrayInput` via:
+//
+//	GetAlertRulesV2RuleQueryConfigJoiningConditionArray{ GetAlertRulesV2RuleQueryConfigJoiningConditionArgs{...} }
+type GetAlertRulesV2RuleQueryConfigJoiningConditionArrayInput interface {
+	pulumi.Input
+
+	ToGetAlertRulesV2RuleQueryConfigJoiningConditionArrayOutput() GetAlertRulesV2RuleQueryConfigJoiningConditionArrayOutput
+	ToGetAlertRulesV2RuleQueryConfigJoiningConditionArrayOutputWithContext(context.Context) GetAlertRulesV2RuleQueryConfigJoiningConditionArrayOutput
+}
+
+type GetAlertRulesV2RuleQueryConfigJoiningConditionArray []GetAlertRulesV2RuleQueryConfigJoiningConditionInput
+
+func (GetAlertRulesV2RuleQueryConfigJoiningConditionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAlertRulesV2RuleQueryConfigJoiningCondition)(nil)).Elem()
+}
+
+func (i GetAlertRulesV2RuleQueryConfigJoiningConditionArray) ToGetAlertRulesV2RuleQueryConfigJoiningConditionArrayOutput() GetAlertRulesV2RuleQueryConfigJoiningConditionArrayOutput {
+	return i.ToGetAlertRulesV2RuleQueryConfigJoiningConditionArrayOutputWithContext(context.Background())
+}
+
+func (i GetAlertRulesV2RuleQueryConfigJoiningConditionArray) ToGetAlertRulesV2RuleQueryConfigJoiningConditionArrayOutputWithContext(ctx context.Context) GetAlertRulesV2RuleQueryConfigJoiningConditionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAlertRulesV2RuleQueryConfigJoiningConditionArrayOutput)
+}
+
+type GetAlertRulesV2RuleQueryConfigJoiningConditionOutput struct{ *pulumi.OutputState }
+
+func (GetAlertRulesV2RuleQueryConfigJoiningConditionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAlertRulesV2RuleQueryConfigJoiningCondition)(nil)).Elem()
+}
+
+func (o GetAlertRulesV2RuleQueryConfigJoiningConditionOutput) ToGetAlertRulesV2RuleQueryConfigJoiningConditionOutput() GetAlertRulesV2RuleQueryConfigJoiningConditionOutput {
+	return o
+}
+
+func (o GetAlertRulesV2RuleQueryConfigJoiningConditionOutput) ToGetAlertRulesV2RuleQueryConfigJoiningConditionOutputWithContext(ctx context.Context) GetAlertRulesV2RuleQueryConfigJoiningConditionOutput {
+	return o
+}
+
+// (String, Available since 待发布) Left-hand field in `$<query_index>.<field>` format.
+func (o GetAlertRulesV2RuleQueryConfigJoiningConditionOutput) LhsField() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleQueryConfigJoiningCondition) string { return v.LhsField }).(pulumi.StringOutput)
+}
+
+// (String, Available since 待发布) Label comparison operator.
+func (o GetAlertRulesV2RuleQueryConfigJoiningConditionOutput) Operator() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleQueryConfigJoiningCondition) string { return v.Operator }).(pulumi.StringOutput)
+}
+
+// (String, Available since 待发布) Right-hand field in `$<query_index>.<field>` format.
+func (o GetAlertRulesV2RuleQueryConfigJoiningConditionOutput) RhsField() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleQueryConfigJoiningCondition) string { return v.RhsField }).(pulumi.StringOutput)
+}
+
+type GetAlertRulesV2RuleQueryConfigJoiningConditionArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAlertRulesV2RuleQueryConfigJoiningConditionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAlertRulesV2RuleQueryConfigJoiningCondition)(nil)).Elem()
+}
+
+func (o GetAlertRulesV2RuleQueryConfigJoiningConditionArrayOutput) ToGetAlertRulesV2RuleQueryConfigJoiningConditionArrayOutput() GetAlertRulesV2RuleQueryConfigJoiningConditionArrayOutput {
+	return o
+}
+
+func (o GetAlertRulesV2RuleQueryConfigJoiningConditionArrayOutput) ToGetAlertRulesV2RuleQueryConfigJoiningConditionArrayOutputWithContext(ctx context.Context) GetAlertRulesV2RuleQueryConfigJoiningConditionArrayOutput {
+	return o
+}
+
+func (o GetAlertRulesV2RuleQueryConfigJoiningConditionArrayOutput) Index(i pulumi.IntInput) GetAlertRulesV2RuleQueryConfigJoiningConditionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAlertRulesV2RuleQueryConfigJoiningCondition {
+		return vs[0].([]GetAlertRulesV2RuleQueryConfigJoiningCondition)[vs[1].(int)]
+	}).(GetAlertRulesV2RuleQueryConfigJoiningConditionOutput)
+}
+
+type GetAlertRulesV2RuleQueryConfigLabelFilter struct {
+	// (String, Available since 待发布) Label name.
+	Name string `pulumi:"name"`
+	// (String, Available since 待发布) Label comparison operator.
+	Operator string `pulumi:"operator"`
+	// (String, Available since 待发布) Label value.
 	Value string `pulumi:"value"`
 }
 
@@ -16258,11 +23063,11 @@ type GetAlertRulesV2RuleQueryConfigLabelFilterInput interface {
 }
 
 type GetAlertRulesV2RuleQueryConfigLabelFilterArgs struct {
-	// Label name.
+	// (String, Available since 待发布) Label name.
 	Name pulumi.StringInput `pulumi:"name"`
-	// Label filter operator.
+	// (String, Available since 待发布) Label comparison operator.
 	Operator pulumi.StringInput `pulumi:"operator"`
-	// Label value.
+	// (String, Available since 待发布) Label value.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -16317,17 +23122,17 @@ func (o GetAlertRulesV2RuleQueryConfigLabelFilterOutput) ToGetAlertRulesV2RuleQu
 	return o
 }
 
-// Label name.
+// (String, Available since 待发布) Label name.
 func (o GetAlertRulesV2RuleQueryConfigLabelFilterOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleQueryConfigLabelFilter) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// Label filter operator.
+// (String, Available since 待发布) Label comparison operator.
 func (o GetAlertRulesV2RuleQueryConfigLabelFilterOutput) Operator() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleQueryConfigLabelFilter) string { return v.Operator }).(pulumi.StringOutput)
 }
 
-// Label value.
+// (String, Available since 待发布) Label value.
 func (o GetAlertRulesV2RuleQueryConfigLabelFilterOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleQueryConfigLabelFilter) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -16353,11 +23158,11 @@ func (o GetAlertRulesV2RuleQueryConfigLabelFilterArrayOutput) Index(i pulumi.Int
 }
 
 type GetAlertRulesV2RuleQueryConfigMeasureList struct {
-	// Grouping dimension list.
+	// (List) Grouping dimension list.
 	GroupBies []string `pulumi:"groupBies"`
-	// APM metric code.
+	// (String) APM metric code.
 	MeasureCode string `pulumi:"measureCode"`
-	// Query Time Window (Seconds).
+	// (Int) Query Time Window (Seconds).
 	WindowSecs int `pulumi:"windowSecs"`
 }
 
@@ -16373,11 +23178,11 @@ type GetAlertRulesV2RuleQueryConfigMeasureListInput interface {
 }
 
 type GetAlertRulesV2RuleQueryConfigMeasureListArgs struct {
-	// Grouping dimension list.
+	// (List) Grouping dimension list.
 	GroupBies pulumi.StringArrayInput `pulumi:"groupBies"`
-	// APM metric code.
+	// (String) APM metric code.
 	MeasureCode pulumi.StringInput `pulumi:"measureCode"`
-	// Query Time Window (Seconds).
+	// (Int) Query Time Window (Seconds).
 	WindowSecs pulumi.IntInput `pulumi:"windowSecs"`
 }
 
@@ -16432,17 +23237,17 @@ func (o GetAlertRulesV2RuleQueryConfigMeasureListOutput) ToGetAlertRulesV2RuleQu
 	return o
 }
 
-// Grouping dimension list.
+// (List) Grouping dimension list.
 func (o GetAlertRulesV2RuleQueryConfigMeasureListOutput) GroupBies() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleQueryConfigMeasureList) []string { return v.GroupBies }).(pulumi.StringArrayOutput)
 }
 
-// APM metric code.
+// (String) APM metric code.
 func (o GetAlertRulesV2RuleQueryConfigMeasureListOutput) MeasureCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleQueryConfigMeasureList) string { return v.MeasureCode }).(pulumi.StringOutput)
 }
 
-// Query Time Window (Seconds).
+// (Int) Query Time Window (Seconds).
 func (o GetAlertRulesV2RuleQueryConfigMeasureListOutput) WindowSecs() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleQueryConfigMeasureList) int { return v.WindowSecs }).(pulumi.IntOutput)
 }
@@ -16467,10 +23272,402 @@ func (o GetAlertRulesV2RuleQueryConfigMeasureListArrayOutput) Index(i pulumi.Int
 	}).(GetAlertRulesV2RuleQueryConfigMeasureListOutput)
 }
 
+type GetAlertRulesV2RuleQueryConfigQuery struct {
+	// (Int, Available since 待发布) Integer SLS end offset in the selected time unit.
+	End int `pulumi:"end"`
+	// (String, Available since 待发布) SLS or Prometheus multi-query expression.
+	Expr string `pulumi:"expr"`
+	// (List, Available since 待发布) Label filters for a UModel metric-set multi query. See `labelFilters` below.
+	LabelFilters []GetAlertRulesV2RuleQueryConfigQueryLabelFilter `pulumi:"labelFilters"`
+	// (String, Available since 待发布) UModel metric name for a multi query.
+	Metric string `pulumi:"metric"`
+	// (String, Available since 待发布) UModel metric-set name for a multi query.
+	MetricSet string `pulumi:"metricSet"`
+	// (String, Available since 待发布) Label name.
+	Name string `pulumi:"name"`
+	// (Int, Available since 待发布) Integer SLS start offset in the selected time unit.
+	Start int `pulumi:"start"`
+	// (String, Available since 待发布) SLS subquery time unit: `day`, `hour`, `minute`, or `second`.
+	TimeUnit string `pulumi:"timeUnit"`
+	// (Int, Available since 待发布) Integer relative SLS query window, mutually exclusive with `start` and `end`.
+	Window int `pulumi:"window"`
+}
+
+// GetAlertRulesV2RuleQueryConfigQueryInput is an input type that accepts GetAlertRulesV2RuleQueryConfigQueryArgs and GetAlertRulesV2RuleQueryConfigQueryOutput values.
+// You can construct a concrete instance of `GetAlertRulesV2RuleQueryConfigQueryInput` via:
+//
+//	GetAlertRulesV2RuleQueryConfigQueryArgs{...}
+type GetAlertRulesV2RuleQueryConfigQueryInput interface {
+	pulumi.Input
+
+	ToGetAlertRulesV2RuleQueryConfigQueryOutput() GetAlertRulesV2RuleQueryConfigQueryOutput
+	ToGetAlertRulesV2RuleQueryConfigQueryOutputWithContext(context.Context) GetAlertRulesV2RuleQueryConfigQueryOutput
+}
+
+type GetAlertRulesV2RuleQueryConfigQueryArgs struct {
+	// (Int, Available since 待发布) Integer SLS end offset in the selected time unit.
+	End pulumi.IntInput `pulumi:"end"`
+	// (String, Available since 待发布) SLS or Prometheus multi-query expression.
+	Expr pulumi.StringInput `pulumi:"expr"`
+	// (List, Available since 待发布) Label filters for a UModel metric-set multi query. See `labelFilters` below.
+	LabelFilters GetAlertRulesV2RuleQueryConfigQueryLabelFilterArrayInput `pulumi:"labelFilters"`
+	// (String, Available since 待发布) UModel metric name for a multi query.
+	Metric pulumi.StringInput `pulumi:"metric"`
+	// (String, Available since 待发布) UModel metric-set name for a multi query.
+	MetricSet pulumi.StringInput `pulumi:"metricSet"`
+	// (String, Available since 待发布) Label name.
+	Name pulumi.StringInput `pulumi:"name"`
+	// (Int, Available since 待发布) Integer SLS start offset in the selected time unit.
+	Start pulumi.IntInput `pulumi:"start"`
+	// (String, Available since 待发布) SLS subquery time unit: `day`, `hour`, `minute`, or `second`.
+	TimeUnit pulumi.StringInput `pulumi:"timeUnit"`
+	// (Int, Available since 待发布) Integer relative SLS query window, mutually exclusive with `start` and `end`.
+	Window pulumi.IntInput `pulumi:"window"`
+}
+
+func (GetAlertRulesV2RuleQueryConfigQueryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAlertRulesV2RuleQueryConfigQuery)(nil)).Elem()
+}
+
+func (i GetAlertRulesV2RuleQueryConfigQueryArgs) ToGetAlertRulesV2RuleQueryConfigQueryOutput() GetAlertRulesV2RuleQueryConfigQueryOutput {
+	return i.ToGetAlertRulesV2RuleQueryConfigQueryOutputWithContext(context.Background())
+}
+
+func (i GetAlertRulesV2RuleQueryConfigQueryArgs) ToGetAlertRulesV2RuleQueryConfigQueryOutputWithContext(ctx context.Context) GetAlertRulesV2RuleQueryConfigQueryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAlertRulesV2RuleQueryConfigQueryOutput)
+}
+
+// GetAlertRulesV2RuleQueryConfigQueryArrayInput is an input type that accepts GetAlertRulesV2RuleQueryConfigQueryArray and GetAlertRulesV2RuleQueryConfigQueryArrayOutput values.
+// You can construct a concrete instance of `GetAlertRulesV2RuleQueryConfigQueryArrayInput` via:
+//
+//	GetAlertRulesV2RuleQueryConfigQueryArray{ GetAlertRulesV2RuleQueryConfigQueryArgs{...} }
+type GetAlertRulesV2RuleQueryConfigQueryArrayInput interface {
+	pulumi.Input
+
+	ToGetAlertRulesV2RuleQueryConfigQueryArrayOutput() GetAlertRulesV2RuleQueryConfigQueryArrayOutput
+	ToGetAlertRulesV2RuleQueryConfigQueryArrayOutputWithContext(context.Context) GetAlertRulesV2RuleQueryConfigQueryArrayOutput
+}
+
+type GetAlertRulesV2RuleQueryConfigQueryArray []GetAlertRulesV2RuleQueryConfigQueryInput
+
+func (GetAlertRulesV2RuleQueryConfigQueryArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAlertRulesV2RuleQueryConfigQuery)(nil)).Elem()
+}
+
+func (i GetAlertRulesV2RuleQueryConfigQueryArray) ToGetAlertRulesV2RuleQueryConfigQueryArrayOutput() GetAlertRulesV2RuleQueryConfigQueryArrayOutput {
+	return i.ToGetAlertRulesV2RuleQueryConfigQueryArrayOutputWithContext(context.Background())
+}
+
+func (i GetAlertRulesV2RuleQueryConfigQueryArray) ToGetAlertRulesV2RuleQueryConfigQueryArrayOutputWithContext(ctx context.Context) GetAlertRulesV2RuleQueryConfigQueryArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAlertRulesV2RuleQueryConfigQueryArrayOutput)
+}
+
+type GetAlertRulesV2RuleQueryConfigQueryOutput struct{ *pulumi.OutputState }
+
+func (GetAlertRulesV2RuleQueryConfigQueryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAlertRulesV2RuleQueryConfigQuery)(nil)).Elem()
+}
+
+func (o GetAlertRulesV2RuleQueryConfigQueryOutput) ToGetAlertRulesV2RuleQueryConfigQueryOutput() GetAlertRulesV2RuleQueryConfigQueryOutput {
+	return o
+}
+
+func (o GetAlertRulesV2RuleQueryConfigQueryOutput) ToGetAlertRulesV2RuleQueryConfigQueryOutputWithContext(ctx context.Context) GetAlertRulesV2RuleQueryConfigQueryOutput {
+	return o
+}
+
+// (Int, Available since 待发布) Integer SLS end offset in the selected time unit.
+func (o GetAlertRulesV2RuleQueryConfigQueryOutput) End() pulumi.IntOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleQueryConfigQuery) int { return v.End }).(pulumi.IntOutput)
+}
+
+// (String, Available since 待发布) SLS or Prometheus multi-query expression.
+func (o GetAlertRulesV2RuleQueryConfigQueryOutput) Expr() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleQueryConfigQuery) string { return v.Expr }).(pulumi.StringOutput)
+}
+
+// (List, Available since 待发布) Label filters for a UModel metric-set multi query. See `labelFilters` below.
+func (o GetAlertRulesV2RuleQueryConfigQueryOutput) LabelFilters() GetAlertRulesV2RuleQueryConfigQueryLabelFilterArrayOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleQueryConfigQuery) []GetAlertRulesV2RuleQueryConfigQueryLabelFilter {
+		return v.LabelFilters
+	}).(GetAlertRulesV2RuleQueryConfigQueryLabelFilterArrayOutput)
+}
+
+// (String, Available since 待发布) UModel metric name for a multi query.
+func (o GetAlertRulesV2RuleQueryConfigQueryOutput) Metric() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleQueryConfigQuery) string { return v.Metric }).(pulumi.StringOutput)
+}
+
+// (String, Available since 待发布) UModel metric-set name for a multi query.
+func (o GetAlertRulesV2RuleQueryConfigQueryOutput) MetricSet() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleQueryConfigQuery) string { return v.MetricSet }).(pulumi.StringOutput)
+}
+
+// (String, Available since 待发布) Label name.
+func (o GetAlertRulesV2RuleQueryConfigQueryOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleQueryConfigQuery) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// (Int, Available since 待发布) Integer SLS start offset in the selected time unit.
+func (o GetAlertRulesV2RuleQueryConfigQueryOutput) Start() pulumi.IntOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleQueryConfigQuery) int { return v.Start }).(pulumi.IntOutput)
+}
+
+// (String, Available since 待发布) SLS subquery time unit: `day`, `hour`, `minute`, or `second`.
+func (o GetAlertRulesV2RuleQueryConfigQueryOutput) TimeUnit() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleQueryConfigQuery) string { return v.TimeUnit }).(pulumi.StringOutput)
+}
+
+// (Int, Available since 待发布) Integer relative SLS query window, mutually exclusive with `start` and `end`.
+func (o GetAlertRulesV2RuleQueryConfigQueryOutput) Window() pulumi.IntOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleQueryConfigQuery) int { return v.Window }).(pulumi.IntOutput)
+}
+
+type GetAlertRulesV2RuleQueryConfigQueryArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAlertRulesV2RuleQueryConfigQueryArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAlertRulesV2RuleQueryConfigQuery)(nil)).Elem()
+}
+
+func (o GetAlertRulesV2RuleQueryConfigQueryArrayOutput) ToGetAlertRulesV2RuleQueryConfigQueryArrayOutput() GetAlertRulesV2RuleQueryConfigQueryArrayOutput {
+	return o
+}
+
+func (o GetAlertRulesV2RuleQueryConfigQueryArrayOutput) ToGetAlertRulesV2RuleQueryConfigQueryArrayOutputWithContext(ctx context.Context) GetAlertRulesV2RuleQueryConfigQueryArrayOutput {
+	return o
+}
+
+func (o GetAlertRulesV2RuleQueryConfigQueryArrayOutput) Index(i pulumi.IntInput) GetAlertRulesV2RuleQueryConfigQueryOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAlertRulesV2RuleQueryConfigQuery {
+		return vs[0].([]GetAlertRulesV2RuleQueryConfigQuery)[vs[1].(int)]
+	}).(GetAlertRulesV2RuleQueryConfigQueryOutput)
+}
+
+type GetAlertRulesV2RuleQueryConfigQueryLabelFilter struct {
+	// (String, Available since 待发布) Label name.
+	Name string `pulumi:"name"`
+	// (String, Available since 待发布) Label comparison operator.
+	Operator string `pulumi:"operator"`
+	// (String, Available since 待发布) Label value.
+	Value string `pulumi:"value"`
+}
+
+// GetAlertRulesV2RuleQueryConfigQueryLabelFilterInput is an input type that accepts GetAlertRulesV2RuleQueryConfigQueryLabelFilterArgs and GetAlertRulesV2RuleQueryConfigQueryLabelFilterOutput values.
+// You can construct a concrete instance of `GetAlertRulesV2RuleQueryConfigQueryLabelFilterInput` via:
+//
+//	GetAlertRulesV2RuleQueryConfigQueryLabelFilterArgs{...}
+type GetAlertRulesV2RuleQueryConfigQueryLabelFilterInput interface {
+	pulumi.Input
+
+	ToGetAlertRulesV2RuleQueryConfigQueryLabelFilterOutput() GetAlertRulesV2RuleQueryConfigQueryLabelFilterOutput
+	ToGetAlertRulesV2RuleQueryConfigQueryLabelFilterOutputWithContext(context.Context) GetAlertRulesV2RuleQueryConfigQueryLabelFilterOutput
+}
+
+type GetAlertRulesV2RuleQueryConfigQueryLabelFilterArgs struct {
+	// (String, Available since 待发布) Label name.
+	Name pulumi.StringInput `pulumi:"name"`
+	// (String, Available since 待发布) Label comparison operator.
+	Operator pulumi.StringInput `pulumi:"operator"`
+	// (String, Available since 待发布) Label value.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (GetAlertRulesV2RuleQueryConfigQueryLabelFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAlertRulesV2RuleQueryConfigQueryLabelFilter)(nil)).Elem()
+}
+
+func (i GetAlertRulesV2RuleQueryConfigQueryLabelFilterArgs) ToGetAlertRulesV2RuleQueryConfigQueryLabelFilterOutput() GetAlertRulesV2RuleQueryConfigQueryLabelFilterOutput {
+	return i.ToGetAlertRulesV2RuleQueryConfigQueryLabelFilterOutputWithContext(context.Background())
+}
+
+func (i GetAlertRulesV2RuleQueryConfigQueryLabelFilterArgs) ToGetAlertRulesV2RuleQueryConfigQueryLabelFilterOutputWithContext(ctx context.Context) GetAlertRulesV2RuleQueryConfigQueryLabelFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAlertRulesV2RuleQueryConfigQueryLabelFilterOutput)
+}
+
+// GetAlertRulesV2RuleQueryConfigQueryLabelFilterArrayInput is an input type that accepts GetAlertRulesV2RuleQueryConfigQueryLabelFilterArray and GetAlertRulesV2RuleQueryConfigQueryLabelFilterArrayOutput values.
+// You can construct a concrete instance of `GetAlertRulesV2RuleQueryConfigQueryLabelFilterArrayInput` via:
+//
+//	GetAlertRulesV2RuleQueryConfigQueryLabelFilterArray{ GetAlertRulesV2RuleQueryConfigQueryLabelFilterArgs{...} }
+type GetAlertRulesV2RuleQueryConfigQueryLabelFilterArrayInput interface {
+	pulumi.Input
+
+	ToGetAlertRulesV2RuleQueryConfigQueryLabelFilterArrayOutput() GetAlertRulesV2RuleQueryConfigQueryLabelFilterArrayOutput
+	ToGetAlertRulesV2RuleQueryConfigQueryLabelFilterArrayOutputWithContext(context.Context) GetAlertRulesV2RuleQueryConfigQueryLabelFilterArrayOutput
+}
+
+type GetAlertRulesV2RuleQueryConfigQueryLabelFilterArray []GetAlertRulesV2RuleQueryConfigQueryLabelFilterInput
+
+func (GetAlertRulesV2RuleQueryConfigQueryLabelFilterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAlertRulesV2RuleQueryConfigQueryLabelFilter)(nil)).Elem()
+}
+
+func (i GetAlertRulesV2RuleQueryConfigQueryLabelFilterArray) ToGetAlertRulesV2RuleQueryConfigQueryLabelFilterArrayOutput() GetAlertRulesV2RuleQueryConfigQueryLabelFilterArrayOutput {
+	return i.ToGetAlertRulesV2RuleQueryConfigQueryLabelFilterArrayOutputWithContext(context.Background())
+}
+
+func (i GetAlertRulesV2RuleQueryConfigQueryLabelFilterArray) ToGetAlertRulesV2RuleQueryConfigQueryLabelFilterArrayOutputWithContext(ctx context.Context) GetAlertRulesV2RuleQueryConfigQueryLabelFilterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAlertRulesV2RuleQueryConfigQueryLabelFilterArrayOutput)
+}
+
+type GetAlertRulesV2RuleQueryConfigQueryLabelFilterOutput struct{ *pulumi.OutputState }
+
+func (GetAlertRulesV2RuleQueryConfigQueryLabelFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAlertRulesV2RuleQueryConfigQueryLabelFilter)(nil)).Elem()
+}
+
+func (o GetAlertRulesV2RuleQueryConfigQueryLabelFilterOutput) ToGetAlertRulesV2RuleQueryConfigQueryLabelFilterOutput() GetAlertRulesV2RuleQueryConfigQueryLabelFilterOutput {
+	return o
+}
+
+func (o GetAlertRulesV2RuleQueryConfigQueryLabelFilterOutput) ToGetAlertRulesV2RuleQueryConfigQueryLabelFilterOutputWithContext(ctx context.Context) GetAlertRulesV2RuleQueryConfigQueryLabelFilterOutput {
+	return o
+}
+
+// (String, Available since 待发布) Label name.
+func (o GetAlertRulesV2RuleQueryConfigQueryLabelFilterOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleQueryConfigQueryLabelFilter) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// (String, Available since 待发布) Label comparison operator.
+func (o GetAlertRulesV2RuleQueryConfigQueryLabelFilterOutput) Operator() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleQueryConfigQueryLabelFilter) string { return v.Operator }).(pulumi.StringOutput)
+}
+
+// (String, Available since 待发布) Label value.
+func (o GetAlertRulesV2RuleQueryConfigQueryLabelFilterOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleQueryConfigQueryLabelFilter) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type GetAlertRulesV2RuleQueryConfigQueryLabelFilterArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAlertRulesV2RuleQueryConfigQueryLabelFilterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAlertRulesV2RuleQueryConfigQueryLabelFilter)(nil)).Elem()
+}
+
+func (o GetAlertRulesV2RuleQueryConfigQueryLabelFilterArrayOutput) ToGetAlertRulesV2RuleQueryConfigQueryLabelFilterArrayOutput() GetAlertRulesV2RuleQueryConfigQueryLabelFilterArrayOutput {
+	return o
+}
+
+func (o GetAlertRulesV2RuleQueryConfigQueryLabelFilterArrayOutput) ToGetAlertRulesV2RuleQueryConfigQueryLabelFilterArrayOutputWithContext(ctx context.Context) GetAlertRulesV2RuleQueryConfigQueryLabelFilterArrayOutput {
+	return o
+}
+
+func (o GetAlertRulesV2RuleQueryConfigQueryLabelFilterArrayOutput) Index(i pulumi.IntInput) GetAlertRulesV2RuleQueryConfigQueryLabelFilterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAlertRulesV2RuleQueryConfigQueryLabelFilter {
+		return vs[0].([]GetAlertRulesV2RuleQueryConfigQueryLabelFilter)[vs[1].(int)]
+	}).(GetAlertRulesV2RuleQueryConfigQueryLabelFilterOutput)
+}
+
+type GetAlertRulesV2RuleRcaConfig struct {
+	// (String, Available since 待发布) Digital employee name.
+	DigitalEmployeeName string `pulumi:"digitalEmployeeName"`
+	// (Bool, Available since 待发布) Whether root-cause analysis is enabled.
+	EnableRca bool `pulumi:"enableRca"`
+}
+
+// GetAlertRulesV2RuleRcaConfigInput is an input type that accepts GetAlertRulesV2RuleRcaConfigArgs and GetAlertRulesV2RuleRcaConfigOutput values.
+// You can construct a concrete instance of `GetAlertRulesV2RuleRcaConfigInput` via:
+//
+//	GetAlertRulesV2RuleRcaConfigArgs{...}
+type GetAlertRulesV2RuleRcaConfigInput interface {
+	pulumi.Input
+
+	ToGetAlertRulesV2RuleRcaConfigOutput() GetAlertRulesV2RuleRcaConfigOutput
+	ToGetAlertRulesV2RuleRcaConfigOutputWithContext(context.Context) GetAlertRulesV2RuleRcaConfigOutput
+}
+
+type GetAlertRulesV2RuleRcaConfigArgs struct {
+	// (String, Available since 待发布) Digital employee name.
+	DigitalEmployeeName pulumi.StringInput `pulumi:"digitalEmployeeName"`
+	// (Bool, Available since 待发布) Whether root-cause analysis is enabled.
+	EnableRca pulumi.BoolInput `pulumi:"enableRca"`
+}
+
+func (GetAlertRulesV2RuleRcaConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAlertRulesV2RuleRcaConfig)(nil)).Elem()
+}
+
+func (i GetAlertRulesV2RuleRcaConfigArgs) ToGetAlertRulesV2RuleRcaConfigOutput() GetAlertRulesV2RuleRcaConfigOutput {
+	return i.ToGetAlertRulesV2RuleRcaConfigOutputWithContext(context.Background())
+}
+
+func (i GetAlertRulesV2RuleRcaConfigArgs) ToGetAlertRulesV2RuleRcaConfigOutputWithContext(ctx context.Context) GetAlertRulesV2RuleRcaConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAlertRulesV2RuleRcaConfigOutput)
+}
+
+// GetAlertRulesV2RuleRcaConfigArrayInput is an input type that accepts GetAlertRulesV2RuleRcaConfigArray and GetAlertRulesV2RuleRcaConfigArrayOutput values.
+// You can construct a concrete instance of `GetAlertRulesV2RuleRcaConfigArrayInput` via:
+//
+//	GetAlertRulesV2RuleRcaConfigArray{ GetAlertRulesV2RuleRcaConfigArgs{...} }
+type GetAlertRulesV2RuleRcaConfigArrayInput interface {
+	pulumi.Input
+
+	ToGetAlertRulesV2RuleRcaConfigArrayOutput() GetAlertRulesV2RuleRcaConfigArrayOutput
+	ToGetAlertRulesV2RuleRcaConfigArrayOutputWithContext(context.Context) GetAlertRulesV2RuleRcaConfigArrayOutput
+}
+
+type GetAlertRulesV2RuleRcaConfigArray []GetAlertRulesV2RuleRcaConfigInput
+
+func (GetAlertRulesV2RuleRcaConfigArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAlertRulesV2RuleRcaConfig)(nil)).Elem()
+}
+
+func (i GetAlertRulesV2RuleRcaConfigArray) ToGetAlertRulesV2RuleRcaConfigArrayOutput() GetAlertRulesV2RuleRcaConfigArrayOutput {
+	return i.ToGetAlertRulesV2RuleRcaConfigArrayOutputWithContext(context.Background())
+}
+
+func (i GetAlertRulesV2RuleRcaConfigArray) ToGetAlertRulesV2RuleRcaConfigArrayOutputWithContext(ctx context.Context) GetAlertRulesV2RuleRcaConfigArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAlertRulesV2RuleRcaConfigArrayOutput)
+}
+
+type GetAlertRulesV2RuleRcaConfigOutput struct{ *pulumi.OutputState }
+
+func (GetAlertRulesV2RuleRcaConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAlertRulesV2RuleRcaConfig)(nil)).Elem()
+}
+
+func (o GetAlertRulesV2RuleRcaConfigOutput) ToGetAlertRulesV2RuleRcaConfigOutput() GetAlertRulesV2RuleRcaConfigOutput {
+	return o
+}
+
+func (o GetAlertRulesV2RuleRcaConfigOutput) ToGetAlertRulesV2RuleRcaConfigOutputWithContext(ctx context.Context) GetAlertRulesV2RuleRcaConfigOutput {
+	return o
+}
+
+// (String, Available since 待发布) Digital employee name.
+func (o GetAlertRulesV2RuleRcaConfigOutput) DigitalEmployeeName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleRcaConfig) string { return v.DigitalEmployeeName }).(pulumi.StringOutput)
+}
+
+// (Bool, Available since 待发布) Whether root-cause analysis is enabled.
+func (o GetAlertRulesV2RuleRcaConfigOutput) EnableRca() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetAlertRulesV2RuleRcaConfig) bool { return v.EnableRca }).(pulumi.BoolOutput)
+}
+
+type GetAlertRulesV2RuleRcaConfigArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAlertRulesV2RuleRcaConfigArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAlertRulesV2RuleRcaConfig)(nil)).Elem()
+}
+
+func (o GetAlertRulesV2RuleRcaConfigArrayOutput) ToGetAlertRulesV2RuleRcaConfigArrayOutput() GetAlertRulesV2RuleRcaConfigArrayOutput {
+	return o
+}
+
+func (o GetAlertRulesV2RuleRcaConfigArrayOutput) ToGetAlertRulesV2RuleRcaConfigArrayOutputWithContext(ctx context.Context) GetAlertRulesV2RuleRcaConfigArrayOutput {
+	return o
+}
+
+func (o GetAlertRulesV2RuleRcaConfigArrayOutput) Index(i pulumi.IntInput) GetAlertRulesV2RuleRcaConfigOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAlertRulesV2RuleRcaConfig {
+		return vs[0].([]GetAlertRulesV2RuleRcaConfig)[vs[1].(int)]
+	}).(GetAlertRulesV2RuleRcaConfigOutput)
+}
+
 type GetAlertRulesV2RuleScheduleConfig struct {
-	// The scheduling interval in seconds.
+	// (Int) The scheduling interval in seconds.
 	IntervalSecs int `pulumi:"intervalSecs"`
-	// The scheduling type.
+	// (String) The scheduling type.
 	Type string `pulumi:"type"`
 }
 
@@ -16486,9 +23683,9 @@ type GetAlertRulesV2RuleScheduleConfigInput interface {
 }
 
 type GetAlertRulesV2RuleScheduleConfigArgs struct {
-	// The scheduling interval in seconds.
+	// (Int) The scheduling interval in seconds.
 	IntervalSecs pulumi.IntInput `pulumi:"intervalSecs"`
-	// The scheduling type.
+	// (String) The scheduling type.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -16543,12 +23740,12 @@ func (o GetAlertRulesV2RuleScheduleConfigOutput) ToGetAlertRulesV2RuleScheduleCo
 	return o
 }
 
-// The scheduling interval in seconds.
+// (Int) The scheduling interval in seconds.
 func (o GetAlertRulesV2RuleScheduleConfigOutput) IntervalSecs() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleScheduleConfig) int { return v.IntervalSecs }).(pulumi.IntOutput)
 }
 
-// The scheduling type.
+// (String) The scheduling type.
 func (o GetAlertRulesV2RuleScheduleConfigOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2RuleScheduleConfig) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -16573,18 +23770,335 @@ func (o GetAlertRulesV2RuleScheduleConfigArrayOutput) Index(i pulumi.IntInput) G
 	}).(GetAlertRulesV2RuleScheduleConfigOutput)
 }
 
+type GetContactGroupsGroup struct {
+	// The ID of the contact group.
+	ContactGroupId string `pulumi:"contactGroupId"`
+	// The IDs of the contacts that belong to the contact group.
+	Contacts []string `pulumi:"contacts"`
+	// The name of the contact group.
+	Name string `pulumi:"name"`
+	// The name of the CMS workspace.
+	Workspace string `pulumi:"workspace"`
+}
+
+// GetContactGroupsGroupInput is an input type that accepts GetContactGroupsGroupArgs and GetContactGroupsGroupOutput values.
+// You can construct a concrete instance of `GetContactGroupsGroupInput` via:
+//
+//	GetContactGroupsGroupArgs{...}
+type GetContactGroupsGroupInput interface {
+	pulumi.Input
+
+	ToGetContactGroupsGroupOutput() GetContactGroupsGroupOutput
+	ToGetContactGroupsGroupOutputWithContext(context.Context) GetContactGroupsGroupOutput
+}
+
+type GetContactGroupsGroupArgs struct {
+	// The ID of the contact group.
+	ContactGroupId pulumi.StringInput `pulumi:"contactGroupId"`
+	// The IDs of the contacts that belong to the contact group.
+	Contacts pulumi.StringArrayInput `pulumi:"contacts"`
+	// The name of the contact group.
+	Name pulumi.StringInput `pulumi:"name"`
+	// The name of the CMS workspace.
+	Workspace pulumi.StringInput `pulumi:"workspace"`
+}
+
+func (GetContactGroupsGroupArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetContactGroupsGroup)(nil)).Elem()
+}
+
+func (i GetContactGroupsGroupArgs) ToGetContactGroupsGroupOutput() GetContactGroupsGroupOutput {
+	return i.ToGetContactGroupsGroupOutputWithContext(context.Background())
+}
+
+func (i GetContactGroupsGroupArgs) ToGetContactGroupsGroupOutputWithContext(ctx context.Context) GetContactGroupsGroupOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetContactGroupsGroupOutput)
+}
+
+// GetContactGroupsGroupArrayInput is an input type that accepts GetContactGroupsGroupArray and GetContactGroupsGroupArrayOutput values.
+// You can construct a concrete instance of `GetContactGroupsGroupArrayInput` via:
+//
+//	GetContactGroupsGroupArray{ GetContactGroupsGroupArgs{...} }
+type GetContactGroupsGroupArrayInput interface {
+	pulumi.Input
+
+	ToGetContactGroupsGroupArrayOutput() GetContactGroupsGroupArrayOutput
+	ToGetContactGroupsGroupArrayOutputWithContext(context.Context) GetContactGroupsGroupArrayOutput
+}
+
+type GetContactGroupsGroupArray []GetContactGroupsGroupInput
+
+func (GetContactGroupsGroupArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetContactGroupsGroup)(nil)).Elem()
+}
+
+func (i GetContactGroupsGroupArray) ToGetContactGroupsGroupArrayOutput() GetContactGroupsGroupArrayOutput {
+	return i.ToGetContactGroupsGroupArrayOutputWithContext(context.Background())
+}
+
+func (i GetContactGroupsGroupArray) ToGetContactGroupsGroupArrayOutputWithContext(ctx context.Context) GetContactGroupsGroupArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetContactGroupsGroupArrayOutput)
+}
+
+type GetContactGroupsGroupOutput struct{ *pulumi.OutputState }
+
+func (GetContactGroupsGroupOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetContactGroupsGroup)(nil)).Elem()
+}
+
+func (o GetContactGroupsGroupOutput) ToGetContactGroupsGroupOutput() GetContactGroupsGroupOutput {
+	return o
+}
+
+func (o GetContactGroupsGroupOutput) ToGetContactGroupsGroupOutputWithContext(ctx context.Context) GetContactGroupsGroupOutput {
+	return o
+}
+
+// The ID of the contact group.
+func (o GetContactGroupsGroupOutput) ContactGroupId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetContactGroupsGroup) string { return v.ContactGroupId }).(pulumi.StringOutput)
+}
+
+// The IDs of the contacts that belong to the contact group.
+func (o GetContactGroupsGroupOutput) Contacts() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetContactGroupsGroup) []string { return v.Contacts }).(pulumi.StringArrayOutput)
+}
+
+// The name of the contact group.
+func (o GetContactGroupsGroupOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetContactGroupsGroup) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// The name of the CMS workspace.
+func (o GetContactGroupsGroupOutput) Workspace() pulumi.StringOutput {
+	return o.ApplyT(func(v GetContactGroupsGroup) string { return v.Workspace }).(pulumi.StringOutput)
+}
+
+type GetContactGroupsGroupArrayOutput struct{ *pulumi.OutputState }
+
+func (GetContactGroupsGroupArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetContactGroupsGroup)(nil)).Elem()
+}
+
+func (o GetContactGroupsGroupArrayOutput) ToGetContactGroupsGroupArrayOutput() GetContactGroupsGroupArrayOutput {
+	return o
+}
+
+func (o GetContactGroupsGroupArrayOutput) ToGetContactGroupsGroupArrayOutputWithContext(ctx context.Context) GetContactGroupsGroupArrayOutput {
+	return o
+}
+
+func (o GetContactGroupsGroupArrayOutput) Index(i pulumi.IntInput) GetContactGroupsGroupOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetContactGroupsGroup {
+		return vs[0].([]GetContactGroupsGroup)[vs[1].(int)]
+	}).(GetContactGroupsGroupOutput)
+}
+
+type GetContactsContact struct {
+	// (String) The ID of the contact.
+	ContactId string `pulumi:"contactId"`
+	// The email address of the contact.
+	Email string `pulumi:"email"`
+	// (Bool) Whether the email address of the contact has been verified.
+	EmailVerify bool `pulumi:"emailVerify"`
+	// (List) The names of the contact groups the contact belongs to.
+	GroupLists []string `pulumi:"groupLists"`
+	// (Map) The IM user IDs of the contact. The map key is the IM type, such as `DING` or `WEIXIN`.
+	ImUserIds map[string]string `pulumi:"imUserIds"`
+	// (String) The language of the notification messages sent to the contact.
+	Lang string `pulumi:"lang"`
+	// The name of the contact.
+	Name string `pulumi:"name"`
+	// The phone number of the contact.
+	Phone string `pulumi:"phone"`
+	// (Bool) Whether the phone number of the contact has been verified.
+	PhoneVerify bool `pulumi:"phoneVerify"`
+	// (String) The last update time of the contact, in `yyyy-MM-dd HH:mm:ss` format.
+	UpdateTime string `pulumi:"updateTime"`
+	// The name of the CMS workspace.
+	//
+	// > **NOTE:** When `queryUngroupedContacts` is set, ListContacts ignores the `name`, `email`, and `phone` filters on the server side; the provider re-applies them locally, so the result is still the intersection of all configured filters.
+	Workspace string `pulumi:"workspace"`
+}
+
+// GetContactsContactInput is an input type that accepts GetContactsContactArgs and GetContactsContactOutput values.
+// You can construct a concrete instance of `GetContactsContactInput` via:
+//
+//	GetContactsContactArgs{...}
+type GetContactsContactInput interface {
+	pulumi.Input
+
+	ToGetContactsContactOutput() GetContactsContactOutput
+	ToGetContactsContactOutputWithContext(context.Context) GetContactsContactOutput
+}
+
+type GetContactsContactArgs struct {
+	// (String) The ID of the contact.
+	ContactId pulumi.StringInput `pulumi:"contactId"`
+	// The email address of the contact.
+	Email pulumi.StringInput `pulumi:"email"`
+	// (Bool) Whether the email address of the contact has been verified.
+	EmailVerify pulumi.BoolInput `pulumi:"emailVerify"`
+	// (List) The names of the contact groups the contact belongs to.
+	GroupLists pulumi.StringArrayInput `pulumi:"groupLists"`
+	// (Map) The IM user IDs of the contact. The map key is the IM type, such as `DING` or `WEIXIN`.
+	ImUserIds pulumi.StringMapInput `pulumi:"imUserIds"`
+	// (String) The language of the notification messages sent to the contact.
+	Lang pulumi.StringInput `pulumi:"lang"`
+	// The name of the contact.
+	Name pulumi.StringInput `pulumi:"name"`
+	// The phone number of the contact.
+	Phone pulumi.StringInput `pulumi:"phone"`
+	// (Bool) Whether the phone number of the contact has been verified.
+	PhoneVerify pulumi.BoolInput `pulumi:"phoneVerify"`
+	// (String) The last update time of the contact, in `yyyy-MM-dd HH:mm:ss` format.
+	UpdateTime pulumi.StringInput `pulumi:"updateTime"`
+	// The name of the CMS workspace.
+	//
+	// > **NOTE:** When `queryUngroupedContacts` is set, ListContacts ignores the `name`, `email`, and `phone` filters on the server side; the provider re-applies them locally, so the result is still the intersection of all configured filters.
+	Workspace pulumi.StringInput `pulumi:"workspace"`
+}
+
+func (GetContactsContactArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetContactsContact)(nil)).Elem()
+}
+
+func (i GetContactsContactArgs) ToGetContactsContactOutput() GetContactsContactOutput {
+	return i.ToGetContactsContactOutputWithContext(context.Background())
+}
+
+func (i GetContactsContactArgs) ToGetContactsContactOutputWithContext(ctx context.Context) GetContactsContactOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetContactsContactOutput)
+}
+
+// GetContactsContactArrayInput is an input type that accepts GetContactsContactArray and GetContactsContactArrayOutput values.
+// You can construct a concrete instance of `GetContactsContactArrayInput` via:
+//
+//	GetContactsContactArray{ GetContactsContactArgs{...} }
+type GetContactsContactArrayInput interface {
+	pulumi.Input
+
+	ToGetContactsContactArrayOutput() GetContactsContactArrayOutput
+	ToGetContactsContactArrayOutputWithContext(context.Context) GetContactsContactArrayOutput
+}
+
+type GetContactsContactArray []GetContactsContactInput
+
+func (GetContactsContactArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetContactsContact)(nil)).Elem()
+}
+
+func (i GetContactsContactArray) ToGetContactsContactArrayOutput() GetContactsContactArrayOutput {
+	return i.ToGetContactsContactArrayOutputWithContext(context.Background())
+}
+
+func (i GetContactsContactArray) ToGetContactsContactArrayOutputWithContext(ctx context.Context) GetContactsContactArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetContactsContactArrayOutput)
+}
+
+type GetContactsContactOutput struct{ *pulumi.OutputState }
+
+func (GetContactsContactOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetContactsContact)(nil)).Elem()
+}
+
+func (o GetContactsContactOutput) ToGetContactsContactOutput() GetContactsContactOutput {
+	return o
+}
+
+func (o GetContactsContactOutput) ToGetContactsContactOutputWithContext(ctx context.Context) GetContactsContactOutput {
+	return o
+}
+
+// (String) The ID of the contact.
+func (o GetContactsContactOutput) ContactId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetContactsContact) string { return v.ContactId }).(pulumi.StringOutput)
+}
+
+// The email address of the contact.
+func (o GetContactsContactOutput) Email() pulumi.StringOutput {
+	return o.ApplyT(func(v GetContactsContact) string { return v.Email }).(pulumi.StringOutput)
+}
+
+// (Bool) Whether the email address of the contact has been verified.
+func (o GetContactsContactOutput) EmailVerify() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetContactsContact) bool { return v.EmailVerify }).(pulumi.BoolOutput)
+}
+
+// (List) The names of the contact groups the contact belongs to.
+func (o GetContactsContactOutput) GroupLists() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetContactsContact) []string { return v.GroupLists }).(pulumi.StringArrayOutput)
+}
+
+// (Map) The IM user IDs of the contact. The map key is the IM type, such as `DING` or `WEIXIN`.
+func (o GetContactsContactOutput) ImUserIds() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetContactsContact) map[string]string { return v.ImUserIds }).(pulumi.StringMapOutput)
+}
+
+// (String) The language of the notification messages sent to the contact.
+func (o GetContactsContactOutput) Lang() pulumi.StringOutput {
+	return o.ApplyT(func(v GetContactsContact) string { return v.Lang }).(pulumi.StringOutput)
+}
+
+// The name of the contact.
+func (o GetContactsContactOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetContactsContact) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// The phone number of the contact.
+func (o GetContactsContactOutput) Phone() pulumi.StringOutput {
+	return o.ApplyT(func(v GetContactsContact) string { return v.Phone }).(pulumi.StringOutput)
+}
+
+// (Bool) Whether the phone number of the contact has been verified.
+func (o GetContactsContactOutput) PhoneVerify() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetContactsContact) bool { return v.PhoneVerify }).(pulumi.BoolOutput)
+}
+
+// (String) The last update time of the contact, in `yyyy-MM-dd HH:mm:ss` format.
+func (o GetContactsContactOutput) UpdateTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetContactsContact) string { return v.UpdateTime }).(pulumi.StringOutput)
+}
+
+// The name of the CMS workspace.
+//
+// > **NOTE:** When `queryUngroupedContacts` is set, ListContacts ignores the `name`, `email`, and `phone` filters on the server side; the provider re-applies them locally, so the result is still the intersection of all configured filters.
+func (o GetContactsContactOutput) Workspace() pulumi.StringOutput {
+	return o.ApplyT(func(v GetContactsContact) string { return v.Workspace }).(pulumi.StringOutput)
+}
+
+type GetContactsContactArrayOutput struct{ *pulumi.OutputState }
+
+func (GetContactsContactArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetContactsContact)(nil)).Elem()
+}
+
+func (o GetContactsContactArrayOutput) ToGetContactsContactArrayOutput() GetContactsContactArrayOutput {
+	return o
+}
+
+func (o GetContactsContactArrayOutput) ToGetContactsContactArrayOutputWithContext(ctx context.Context) GetContactsContactArrayOutput {
+	return o
+}
+
+func (o GetContactsContactArrayOutput) Index(i pulumi.IntInput) GetContactsContactOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetContactsContact {
+		return vs[0].([]GetContactsContact)[vs[1].(int)]
+	}).(GetContactsContactOutput)
+}
+
 type GetDatasetsDataset struct {
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime string `pulumi:"createTime"`
-	// The name of the resource.
+	// (String) The name of the resource.
 	DatasetName string `pulumi:"datasetName"`
-	// The description of the dataset.
+	// (String) The description of the dataset.
 	Description string `pulumi:"description"`
-	// The ID of the resource. It is formatted as `<workspace>:<dataset_name>`.
+	// (String) The ID of the resource. It is formatted as `<workspace>:<dataset_name>`.
 	Id string `pulumi:"id"`
-	// The region ID of the resource.
+	// (String) The region ID of the resource.
 	RegionId string `pulumi:"regionId"`
-	// The last modified time of the resource.
+	// (String) The last modified time of the resource.
 	UpdateTime string `pulumi:"updateTime"`
 	// The name of the workspace to which the datasets belong.
 	Workspace string `pulumi:"workspace"`
@@ -16602,17 +24116,17 @@ type GetDatasetsDatasetInput interface {
 }
 
 type GetDatasetsDatasetArgs struct {
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The name of the resource.
+	// (String) The name of the resource.
 	DatasetName pulumi.StringInput `pulumi:"datasetName"`
-	// The description of the dataset.
+	// (String) The description of the dataset.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the resource. It is formatted as `<workspace>:<dataset_name>`.
+	// (String) The ID of the resource. It is formatted as `<workspace>:<dataset_name>`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The region ID of the resource.
+	// (String) The region ID of the resource.
 	RegionId pulumi.StringInput `pulumi:"regionId"`
-	// The last modified time of the resource.
+	// (String) The last modified time of the resource.
 	UpdateTime pulumi.StringInput `pulumi:"updateTime"`
 	// The name of the workspace to which the datasets belong.
 	Workspace pulumi.StringInput `pulumi:"workspace"`
@@ -16669,32 +24183,32 @@ func (o GetDatasetsDatasetOutput) ToGetDatasetsDatasetOutputWithContext(ctx cont
 	return o
 }
 
-// The creation time of the resource.
+// (String) The creation time of the resource.
 func (o GetDatasetsDatasetOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDatasetsDataset) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The name of the resource.
+// (String) The name of the resource.
 func (o GetDatasetsDatasetOutput) DatasetName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDatasetsDataset) string { return v.DatasetName }).(pulumi.StringOutput)
 }
 
-// The description of the dataset.
+// (String) The description of the dataset.
 func (o GetDatasetsDatasetOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDatasetsDataset) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the resource. It is formatted as `<workspace>:<dataset_name>`.
+// (String) The ID of the resource. It is formatted as `<workspace>:<dataset_name>`.
 func (o GetDatasetsDatasetOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDatasetsDataset) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The region ID of the resource.
+// (String) The region ID of the resource.
 func (o GetDatasetsDatasetOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDatasetsDataset) string { return v.RegionId }).(pulumi.StringOutput)
 }
 
-// The last modified time of the resource.
+// (String) The last modified time of the resource.
 func (o GetDatasetsDatasetOutput) UpdateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDatasetsDataset) string { return v.UpdateTime }).(pulumi.StringOutput)
 }
@@ -16725,11 +24239,11 @@ func (o GetDatasetsDatasetArrayOutput) Index(i pulumi.IntInput) GetDatasetsDatas
 }
 
 type GetDynamicTagGroupsGroup struct {
-	// The ID of the tag rule.
+	// (String) The ID of the tag rule.
 	DynamicTagRuleId string `pulumi:"dynamicTagRuleId"`
-	// The ID of the Dynamic Tag Group.
+	// (String) The ID of the Dynamic Tag Group.
 	Id string `pulumi:"id"`
-	// The relationship between conditional expressions. Valid values: `and`, `or`.
+	// (String) The relationship between conditional expressions. Valid values: `and`, `or`.
 	MatchExpressFilterRelation string `pulumi:"matchExpressFilterRelation"`
 	// The label generates a matching expression that applies the grouping. See the following `Block matchExpress`.
 	MatchExpresses []GetDynamicTagGroupsGroupMatchExpress `pulumi:"matchExpresses"`
@@ -16751,11 +24265,11 @@ type GetDynamicTagGroupsGroupInput interface {
 }
 
 type GetDynamicTagGroupsGroupArgs struct {
-	// The ID of the tag rule.
+	// (String) The ID of the tag rule.
 	DynamicTagRuleId pulumi.StringInput `pulumi:"dynamicTagRuleId"`
-	// The ID of the Dynamic Tag Group.
+	// (String) The ID of the Dynamic Tag Group.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The relationship between conditional expressions. Valid values: `and`, `or`.
+	// (String) The relationship between conditional expressions. Valid values: `and`, `or`.
 	MatchExpressFilterRelation pulumi.StringInput `pulumi:"matchExpressFilterRelation"`
 	// The label generates a matching expression that applies the grouping. See the following `Block matchExpress`.
 	MatchExpresses GetDynamicTagGroupsGroupMatchExpressArrayInput `pulumi:"matchExpresses"`
@@ -16816,17 +24330,17 @@ func (o GetDynamicTagGroupsGroupOutput) ToGetDynamicTagGroupsGroupOutputWithCont
 	return o
 }
 
-// The ID of the tag rule.
+// (String) The ID of the tag rule.
 func (o GetDynamicTagGroupsGroupOutput) DynamicTagRuleId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDynamicTagGroupsGroup) string { return v.DynamicTagRuleId }).(pulumi.StringOutput)
 }
 
-// The ID of the Dynamic Tag Group.
+// (String) The ID of the Dynamic Tag Group.
 func (o GetDynamicTagGroupsGroupOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDynamicTagGroupsGroup) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The relationship between conditional expressions. Valid values: `and`, `or`.
+// (String) The relationship between conditional expressions. Valid values: `and`, `or`.
 func (o GetDynamicTagGroupsGroupOutput) MatchExpressFilterRelation() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDynamicTagGroupsGroup) string { return v.MatchExpressFilterRelation }).(pulumi.StringOutput)
 }
@@ -16867,9 +24381,9 @@ func (o GetDynamicTagGroupsGroupArrayOutput) Index(i pulumi.IntInput) GetDynamic
 }
 
 type GetDynamicTagGroupsGroupMatchExpress struct {
-	// The tag value. The Tag value must be used in conjunction with the tag value matching method TagValueMatchFunction.
+	// (String) The tag value. The Tag value must be used in conjunction with the tag value matching method TagValueMatchFunction.
 	TagValue string `pulumi:"tagValue"`
-	// Matching method of tag value. Valid values: `all`, `startWith`,`endWith`,`contains`,`notContains`,`equals`.
+	// (String) Matching method of tag value. Valid values: `all`, `startWith`,`endWith`,`contains`,`notContains`,`equals`.
 	TagValueMatchFunction string `pulumi:"tagValueMatchFunction"`
 }
 
@@ -16885,9 +24399,9 @@ type GetDynamicTagGroupsGroupMatchExpressInput interface {
 }
 
 type GetDynamicTagGroupsGroupMatchExpressArgs struct {
-	// The tag value. The Tag value must be used in conjunction with the tag value matching method TagValueMatchFunction.
+	// (String) The tag value. The Tag value must be used in conjunction with the tag value matching method TagValueMatchFunction.
 	TagValue pulumi.StringInput `pulumi:"tagValue"`
-	// Matching method of tag value. Valid values: `all`, `startWith`,`endWith`,`contains`,`notContains`,`equals`.
+	// (String) Matching method of tag value. Valid values: `all`, `startWith`,`endWith`,`contains`,`notContains`,`equals`.
 	TagValueMatchFunction pulumi.StringInput `pulumi:"tagValueMatchFunction"`
 }
 
@@ -16942,12 +24456,12 @@ func (o GetDynamicTagGroupsGroupMatchExpressOutput) ToGetDynamicTagGroupsGroupMa
 	return o
 }
 
-// The tag value. The Tag value must be used in conjunction with the tag value matching method TagValueMatchFunction.
+// (String) The tag value. The Tag value must be used in conjunction with the tag value matching method TagValueMatchFunction.
 func (o GetDynamicTagGroupsGroupMatchExpressOutput) TagValue() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDynamicTagGroupsGroupMatchExpress) string { return v.TagValue }).(pulumi.StringOutput)
 }
 
-// Matching method of tag value. Valid values: `all`, `startWith`,`endWith`,`contains`,`notContains`,`equals`.
+// (String) Matching method of tag value. Valid values: `all`, `startWith`,`endWith`,`contains`,`notContains`,`equals`.
 func (o GetDynamicTagGroupsGroupMatchExpressOutput) TagValueMatchFunction() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDynamicTagGroupsGroupMatchExpress) string { return v.TagValueMatchFunction }).(pulumi.StringOutput)
 }
@@ -16973,29 +24487,29 @@ func (o GetDynamicTagGroupsGroupMatchExpressArrayOutput) Index(i pulumi.IntInput
 }
 
 type GetEventNotifyPoliciesPolicy struct {
-	// The creation time.
+	// (String) The creation time.
 	CreateTime string `pulumi:"createTime"`
-	// The description.
+	// (String) The description.
 	Description string `pulumi:"description"`
-	// Indicates whether the policy is enabled.
+	// (Bool) Indicates whether the policy is enabled.
 	Enabled bool `pulumi:"enabled"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id string `pulumi:"id"`
 	// Filters results by fuzzy matching on the policy name.
 	Name string `pulumi:"name"`
 	// The notification strategy sub-entity, which includes grouping and merging settings, notification routing, channels, and custom templates.
 	NotifyStrategies []GetEventNotifyPoliciesPolicyNotifyStrategy `pulumi:"notifyStrategies"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. Response plan sub-entities: escalation, repeated notification, automatic recovery, and action integration.
+	// Response plan sub-entities: escalation, repeated notification, automatic recovery, and action integration.
 	ResponsePlans []GetEventNotifyPoliciesPolicyResponsePlan `pulumi:"responsePlans"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. Subscription sub-entities: event filtering, cross-workspace routing, and the switch for legacy product event subscription.
+	// Subscription sub-entities: event filtering, cross-workspace routing, and the switch for legacy product event subscription.
 	Subscriptions []GetEventNotifyPoliciesPolicySubscription `pulumi:"subscriptions"`
-	// The update time.
+	// (String) The update time.
 	UpdateTime string `pulumi:"updateTime"`
-	// The user ID.
+	// (String) The user ID.
 	UserId string `pulumi:"userId"`
-	// The unique identifier of the notification policy, which is returned by the creation API.
+	// (String) The unique identifier of the notification policy, which is returned by the creation API.
 	Uuid string `pulumi:"uuid"`
-	// Private parameter for update operation.
+	// (Int) Private parameter for update operation.
 	Version int `pulumi:"version"`
 	// The workspace ID, which is used to isolate notification policy resources for different business workspaces. Example: `default-cms-xxxx-cn-hangzhou`.
 	Workspace string `pulumi:"workspace"`
@@ -17013,29 +24527,29 @@ type GetEventNotifyPoliciesPolicyInput interface {
 }
 
 type GetEventNotifyPoliciesPolicyArgs struct {
-	// The creation time.
+	// (String) The creation time.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The description.
+	// (String) The description.
 	Description pulumi.StringInput `pulumi:"description"`
-	// Indicates whether the policy is enabled.
+	// (Bool) Indicates whether the policy is enabled.
 	Enabled pulumi.BoolInput `pulumi:"enabled"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id pulumi.StringInput `pulumi:"id"`
 	// Filters results by fuzzy matching on the policy name.
 	Name pulumi.StringInput `pulumi:"name"`
 	// The notification strategy sub-entity, which includes grouping and merging settings, notification routing, channels, and custom templates.
 	NotifyStrategies GetEventNotifyPoliciesPolicyNotifyStrategyArrayInput `pulumi:"notifyStrategies"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. Response plan sub-entities: escalation, repeated notification, automatic recovery, and action integration.
+	// Response plan sub-entities: escalation, repeated notification, automatic recovery, and action integration.
 	ResponsePlans GetEventNotifyPoliciesPolicyResponsePlanArrayInput `pulumi:"responsePlans"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. Subscription sub-entities: event filtering, cross-workspace routing, and the switch for legacy product event subscription.
+	// Subscription sub-entities: event filtering, cross-workspace routing, and the switch for legacy product event subscription.
 	Subscriptions GetEventNotifyPoliciesPolicySubscriptionArrayInput `pulumi:"subscriptions"`
-	// The update time.
+	// (String) The update time.
 	UpdateTime pulumi.StringInput `pulumi:"updateTime"`
-	// The user ID.
+	// (String) The user ID.
 	UserId pulumi.StringInput `pulumi:"userId"`
-	// The unique identifier of the notification policy, which is returned by the creation API.
+	// (String) The unique identifier of the notification policy, which is returned by the creation API.
 	Uuid pulumi.StringInput `pulumi:"uuid"`
-	// Private parameter for update operation.
+	// (Int) Private parameter for update operation.
 	Version pulumi.IntInput `pulumi:"version"`
 	// The workspace ID, which is used to isolate notification policy resources for different business workspaces. Example: `default-cms-xxxx-cn-hangzhou`.
 	Workspace pulumi.StringInput `pulumi:"workspace"`
@@ -17092,22 +24606,22 @@ func (o GetEventNotifyPoliciesPolicyOutput) ToGetEventNotifyPoliciesPolicyOutput
 	return o
 }
 
-// The creation time.
+// (String) The creation time.
 func (o GetEventNotifyPoliciesPolicyOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEventNotifyPoliciesPolicy) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The description.
+// (String) The description.
 func (o GetEventNotifyPoliciesPolicyOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEventNotifyPoliciesPolicy) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// Indicates whether the policy is enabled.
+// (Bool) Indicates whether the policy is enabled.
 func (o GetEventNotifyPoliciesPolicyOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetEventNotifyPoliciesPolicy) bool { return v.Enabled }).(pulumi.BoolOutput)
 }
 
-// The ID of the resource supplied above.
+// (String) The ID of the resource supplied above.
 func (o GetEventNotifyPoliciesPolicyOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEventNotifyPoliciesPolicy) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -17124,36 +24638,36 @@ func (o GetEventNotifyPoliciesPolicyOutput) NotifyStrategies() GetEventNotifyPol
 	}).(GetEventNotifyPoliciesPolicyNotifyStrategyArrayOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. Response plan sub-entities: escalation, repeated notification, automatic recovery, and action integration.
+// Response plan sub-entities: escalation, repeated notification, automatic recovery, and action integration.
 func (o GetEventNotifyPoliciesPolicyOutput) ResponsePlans() GetEventNotifyPoliciesPolicyResponsePlanArrayOutput {
 	return o.ApplyT(func(v GetEventNotifyPoliciesPolicy) []GetEventNotifyPoliciesPolicyResponsePlan {
 		return v.ResponsePlans
 	}).(GetEventNotifyPoliciesPolicyResponsePlanArrayOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. Subscription sub-entities: event filtering, cross-workspace routing, and the switch for legacy product event subscription.
+// Subscription sub-entities: event filtering, cross-workspace routing, and the switch for legacy product event subscription.
 func (o GetEventNotifyPoliciesPolicyOutput) Subscriptions() GetEventNotifyPoliciesPolicySubscriptionArrayOutput {
 	return o.ApplyT(func(v GetEventNotifyPoliciesPolicy) []GetEventNotifyPoliciesPolicySubscription {
 		return v.Subscriptions
 	}).(GetEventNotifyPoliciesPolicySubscriptionArrayOutput)
 }
 
-// The update time.
+// (String) The update time.
 func (o GetEventNotifyPoliciesPolicyOutput) UpdateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEventNotifyPoliciesPolicy) string { return v.UpdateTime }).(pulumi.StringOutput)
 }
 
-// The user ID.
+// (String) The user ID.
 func (o GetEventNotifyPoliciesPolicyOutput) UserId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEventNotifyPoliciesPolicy) string { return v.UserId }).(pulumi.StringOutput)
 }
 
-// The unique identifier of the notification policy, which is returned by the creation API.
+// (String) The unique identifier of the notification policy, which is returned by the creation API.
 func (o GetEventNotifyPoliciesPolicyOutput) Uuid() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEventNotifyPoliciesPolicy) string { return v.Uuid }).(pulumi.StringOutput)
 }
 
-// Private parameter for update operation.
+// (Int) Private parameter for update operation.
 func (o GetEventNotifyPoliciesPolicyOutput) Version() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEventNotifyPoliciesPolicy) int { return v.Version }).(pulumi.IntOutput)
 }
@@ -17186,11 +24700,11 @@ func (o GetEventNotifyPoliciesPolicyArrayOutput) Index(i pulumi.IntInput) GetEve
 type GetEventNotifyPoliciesPolicyNotifyStrategy struct {
 	// The list of custom notification templates.
 	CustomTemplateEntries []GetEventNotifyPoliciesPolicyNotifyStrategyCustomTemplateEntry `pulumi:"customTemplateEntries"`
-	// The description.
+	// (String) The description.
 	Description string `pulumi:"description"`
 	// The grouping and merging settings.
 	GroupingSettings []GetEventNotifyPoliciesPolicyNotifyStrategyGroupingSetting `pulumi:"groupingSettings"`
-	// Indicates whether to ignore notifications for recovered events. `true` means no recovery notification is sent.
+	// (Bool) Indicates whether to ignore notifications for recovered events. `true` means no recovery notification is sent.
 	IgnoreRestoredNotification bool `pulumi:"ignoreRestoredNotification"`
 	// The notification channel routing settings.
 	Routes []GetEventNotifyPoliciesPolicyNotifyStrategyRoute `pulumi:"routes"`
@@ -17210,11 +24724,11 @@ type GetEventNotifyPoliciesPolicyNotifyStrategyInput interface {
 type GetEventNotifyPoliciesPolicyNotifyStrategyArgs struct {
 	// The list of custom notification templates.
 	CustomTemplateEntries GetEventNotifyPoliciesPolicyNotifyStrategyCustomTemplateEntryArrayInput `pulumi:"customTemplateEntries"`
-	// The description.
+	// (String) The description.
 	Description pulumi.StringInput `pulumi:"description"`
 	// The grouping and merging settings.
 	GroupingSettings GetEventNotifyPoliciesPolicyNotifyStrategyGroupingSettingArrayInput `pulumi:"groupingSettings"`
-	// Indicates whether to ignore notifications for recovered events. `true` means no recovery notification is sent.
+	// (Bool) Indicates whether to ignore notifications for recovered events. `true` means no recovery notification is sent.
 	IgnoreRestoredNotification pulumi.BoolInput `pulumi:"ignoreRestoredNotification"`
 	// The notification channel routing settings.
 	Routes GetEventNotifyPoliciesPolicyNotifyStrategyRouteArrayInput `pulumi:"routes"`
@@ -17278,7 +24792,7 @@ func (o GetEventNotifyPoliciesPolicyNotifyStrategyOutput) CustomTemplateEntries(
 	}).(GetEventNotifyPoliciesPolicyNotifyStrategyCustomTemplateEntryArrayOutput)
 }
 
-// The description.
+// (String) The description.
 func (o GetEventNotifyPoliciesPolicyNotifyStrategyOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEventNotifyPoliciesPolicyNotifyStrategy) string { return v.Description }).(pulumi.StringOutput)
 }
@@ -17290,7 +24804,7 @@ func (o GetEventNotifyPoliciesPolicyNotifyStrategyOutput) GroupingSettings() Get
 	}).(GetEventNotifyPoliciesPolicyNotifyStrategyGroupingSettingArrayOutput)
 }
 
-// Indicates whether to ignore notifications for recovered events. `true` means no recovery notification is sent.
+// (Bool) Indicates whether to ignore notifications for recovered events. `true` means no recovery notification is sent.
 func (o GetEventNotifyPoliciesPolicyNotifyStrategyOutput) IgnoreRestoredNotification() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetEventNotifyPoliciesPolicyNotifyStrategy) bool { return v.IgnoreRestoredNotification }).(pulumi.BoolOutput)
 }
@@ -17323,7 +24837,7 @@ func (o GetEventNotifyPoliciesPolicyNotifyStrategyArrayOutput) Index(i pulumi.In
 }
 
 type GetEventNotifyPoliciesPolicyNotifyStrategyCustomTemplateEntry struct {
-	// The UUID of the template.
+	// (String) The UUID of the template.
 	TemplateUuid string `pulumi:"templateUuid"`
 }
 
@@ -17339,7 +24853,7 @@ type GetEventNotifyPoliciesPolicyNotifyStrategyCustomTemplateEntryInput interfac
 }
 
 type GetEventNotifyPoliciesPolicyNotifyStrategyCustomTemplateEntryArgs struct {
-	// The UUID of the template.
+	// (String) The UUID of the template.
 	TemplateUuid pulumi.StringInput `pulumi:"templateUuid"`
 }
 
@@ -17394,7 +24908,7 @@ func (o GetEventNotifyPoliciesPolicyNotifyStrategyCustomTemplateEntryOutput) ToG
 	return o
 }
 
-// The UUID of the template.
+// (String) The UUID of the template.
 func (o GetEventNotifyPoliciesPolicyNotifyStrategyCustomTemplateEntryOutput) TemplateUuid() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEventNotifyPoliciesPolicyNotifyStrategyCustomTemplateEntry) string { return v.TemplateUuid }).(pulumi.StringOutput)
 }
@@ -17420,13 +24934,13 @@ func (o GetEventNotifyPoliciesPolicyNotifyStrategyCustomTemplateEntryArrayOutput
 }
 
 type GetEventNotifyPoliciesPolicyNotifyStrategyGroupingSetting struct {
-	// The event fields used to group and merge notifications. Events sharing the same values are merged into a single notification.
+	// (List) The event fields used to group and merge notifications. Events sharing the same values are merged into a single notification.
 	GroupingKeys []string `pulumi:"groupingKeys"`
-	// The check period in minutes. This parameter does not take effect on this API.
+	// (Int) The check period in minutes. This parameter does not take effect on this API.
 	PeriodMin int `pulumi:"periodMin"`
-	// The silence duration in seconds. This parameter does not take effect on this API.
+	// (Int) The silence duration in seconds. This parameter does not take effect on this API.
 	SilenceSec int `pulumi:"silenceSec"`
-	// The number of triggers. This parameter does not take effect on this API.
+	// (Int) The number of triggers. This parameter does not take effect on this API.
 	Times int `pulumi:"times"`
 }
 
@@ -17442,13 +24956,13 @@ type GetEventNotifyPoliciesPolicyNotifyStrategyGroupingSettingInput interface {
 }
 
 type GetEventNotifyPoliciesPolicyNotifyStrategyGroupingSettingArgs struct {
-	// The event fields used to group and merge notifications. Events sharing the same values are merged into a single notification.
+	// (List) The event fields used to group and merge notifications. Events sharing the same values are merged into a single notification.
 	GroupingKeys pulumi.StringArrayInput `pulumi:"groupingKeys"`
-	// The check period in minutes. This parameter does not take effect on this API.
+	// (Int) The check period in minutes. This parameter does not take effect on this API.
 	PeriodMin pulumi.IntInput `pulumi:"periodMin"`
-	// The silence duration in seconds. This parameter does not take effect on this API.
+	// (Int) The silence duration in seconds. This parameter does not take effect on this API.
 	SilenceSec pulumi.IntInput `pulumi:"silenceSec"`
-	// The number of triggers. This parameter does not take effect on this API.
+	// (Int) The number of triggers. This parameter does not take effect on this API.
 	Times pulumi.IntInput `pulumi:"times"`
 }
 
@@ -17503,22 +25017,22 @@ func (o GetEventNotifyPoliciesPolicyNotifyStrategyGroupingSettingOutput) ToGetEv
 	return o
 }
 
-// The event fields used to group and merge notifications. Events sharing the same values are merged into a single notification.
+// (List) The event fields used to group and merge notifications. Events sharing the same values are merged into a single notification.
 func (o GetEventNotifyPoliciesPolicyNotifyStrategyGroupingSettingOutput) GroupingKeys() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEventNotifyPoliciesPolicyNotifyStrategyGroupingSetting) []string { return v.GroupingKeys }).(pulumi.StringArrayOutput)
 }
 
-// The check period in minutes. This parameter does not take effect on this API.
+// (Int) The check period in minutes. This parameter does not take effect on this API.
 func (o GetEventNotifyPoliciesPolicyNotifyStrategyGroupingSettingOutput) PeriodMin() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEventNotifyPoliciesPolicyNotifyStrategyGroupingSetting) int { return v.PeriodMin }).(pulumi.IntOutput)
 }
 
-// The silence duration in seconds. This parameter does not take effect on this API.
+// (Int) The silence duration in seconds. This parameter does not take effect on this API.
 func (o GetEventNotifyPoliciesPolicyNotifyStrategyGroupingSettingOutput) SilenceSec() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEventNotifyPoliciesPolicyNotifyStrategyGroupingSetting) int { return v.SilenceSec }).(pulumi.IntOutput)
 }
 
-// The number of triggers. This parameter does not take effect on this API.
+// (Int) The number of triggers. This parameter does not take effect on this API.
 func (o GetEventNotifyPoliciesPolicyNotifyStrategyGroupingSettingOutput) Times() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEventNotifyPoliciesPolicyNotifyStrategyGroupingSetting) int { return v.Times }).(pulumi.IntOutput)
 }
@@ -17546,11 +25060,11 @@ func (o GetEventNotifyPoliciesPolicyNotifyStrategyGroupingSettingArrayOutput) In
 type GetEventNotifyPoliciesPolicyNotifyStrategyRoute struct {
 	// The notification channels.
 	Channels []GetEventNotifyPoliciesPolicyNotifyStrategyRouteChannel `pulumi:"channels"`
-	// The name of the digital employee.
+	// (String) The name of the digital employee.
 	DigitalEmployeeName string `pulumi:"digitalEmployeeName"`
 	// The effective time range.
 	EffectTimeRanges []GetEventNotifyPoliciesPolicyNotifyStrategyRouteEffectTimeRange `pulumi:"effectTimeRanges"`
-	// Specifies whether to enable Root Cause Analysis (RCA).
+	// (Bool) Specifies whether to enable Root Cause Analysis (RCA).
 	EnableRca bool `pulumi:"enableRca"`
 	// Event content filtering.
 	FilterSettings []GetEventNotifyPoliciesPolicyNotifyStrategyRouteFilterSetting `pulumi:"filterSettings"`
@@ -17570,11 +25084,11 @@ type GetEventNotifyPoliciesPolicyNotifyStrategyRouteInput interface {
 type GetEventNotifyPoliciesPolicyNotifyStrategyRouteArgs struct {
 	// The notification channels.
 	Channels GetEventNotifyPoliciesPolicyNotifyStrategyRouteChannelArrayInput `pulumi:"channels"`
-	// The name of the digital employee.
+	// (String) The name of the digital employee.
 	DigitalEmployeeName pulumi.StringInput `pulumi:"digitalEmployeeName"`
 	// The effective time range.
 	EffectTimeRanges GetEventNotifyPoliciesPolicyNotifyStrategyRouteEffectTimeRangeArrayInput `pulumi:"effectTimeRanges"`
-	// Specifies whether to enable Root Cause Analysis (RCA).
+	// (Bool) Specifies whether to enable Root Cause Analysis (RCA).
 	EnableRca pulumi.BoolInput `pulumi:"enableRca"`
 	// Event content filtering.
 	FilterSettings GetEventNotifyPoliciesPolicyNotifyStrategyRouteFilterSettingArrayInput `pulumi:"filterSettings"`
@@ -17638,7 +25152,7 @@ func (o GetEventNotifyPoliciesPolicyNotifyStrategyRouteOutput) Channels() GetEve
 	}).(GetEventNotifyPoliciesPolicyNotifyStrategyRouteChannelArrayOutput)
 }
 
-// The name of the digital employee.
+// (String) The name of the digital employee.
 func (o GetEventNotifyPoliciesPolicyNotifyStrategyRouteOutput) DigitalEmployeeName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEventNotifyPoliciesPolicyNotifyStrategyRoute) string { return v.DigitalEmployeeName }).(pulumi.StringOutput)
 }
@@ -17650,7 +25164,7 @@ func (o GetEventNotifyPoliciesPolicyNotifyStrategyRouteOutput) EffectTimeRanges(
 	}).(GetEventNotifyPoliciesPolicyNotifyStrategyRouteEffectTimeRangeArrayOutput)
 }
 
-// Specifies whether to enable Root Cause Analysis (RCA).
+// (Bool) Specifies whether to enable Root Cause Analysis (RCA).
 func (o GetEventNotifyPoliciesPolicyNotifyStrategyRouteOutput) EnableRca() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetEventNotifyPoliciesPolicyNotifyStrategyRoute) bool { return v.EnableRca }).(pulumi.BoolOutput)
 }
@@ -17683,11 +25197,11 @@ func (o GetEventNotifyPoliciesPolicyNotifyStrategyRouteArrayOutput) Index(i pulu
 }
 
 type GetEventNotifyPoliciesPolicyNotifyStrategyRouteChannel struct {
-	// The channel type. Valid values: `DING`, `WEIXIN`, `FEISHU`, `SLACK`, `TEAMS`, `CONTACT`, `GROUP`, `DUTY`, `DING_COOL_APP`.
+	// (String) The channel type. Valid values: `DING`, `WEIXIN`, `FEISHU`, `SLACK`, `TEAMS`, `CONTACT`, `GROUP`, `DUTY`, `DING_COOL_APP`.
 	ChannelType string `pulumi:"channelType"`
-	// The enabled notification methods. Applies only when `channelType` is `CONTACT`, `GROUP` or `DUTY`. Valid values: `EMAIL`, `SMS`, `VOICE`, `DING`, `WEIXIN`, `FEISHU`, `WEBHOOK`.
+	// (List) The enabled notification methods. Applies only when `channelType` is `CONTACT`, `GROUP` or `DUTY`. Valid values: `EMAIL`, `SMS`, `VOICE`, `DING`, `WEIXIN`, `FEISHU`, `WEBHOOK`.
 	EnabledSubChannels []string `pulumi:"enabledSubChannels"`
-	// The list of recipients for the channel.
+	// (List) The list of recipients for the channel.
 	Receivers []string `pulumi:"receivers"`
 }
 
@@ -17703,11 +25217,11 @@ type GetEventNotifyPoliciesPolicyNotifyStrategyRouteChannelInput interface {
 }
 
 type GetEventNotifyPoliciesPolicyNotifyStrategyRouteChannelArgs struct {
-	// The channel type. Valid values: `DING`, `WEIXIN`, `FEISHU`, `SLACK`, `TEAMS`, `CONTACT`, `GROUP`, `DUTY`, `DING_COOL_APP`.
+	// (String) The channel type. Valid values: `DING`, `WEIXIN`, `FEISHU`, `SLACK`, `TEAMS`, `CONTACT`, `GROUP`, `DUTY`, `DING_COOL_APP`.
 	ChannelType pulumi.StringInput `pulumi:"channelType"`
-	// The enabled notification methods. Applies only when `channelType` is `CONTACT`, `GROUP` or `DUTY`. Valid values: `EMAIL`, `SMS`, `VOICE`, `DING`, `WEIXIN`, `FEISHU`, `WEBHOOK`.
+	// (List) The enabled notification methods. Applies only when `channelType` is `CONTACT`, `GROUP` or `DUTY`. Valid values: `EMAIL`, `SMS`, `VOICE`, `DING`, `WEIXIN`, `FEISHU`, `WEBHOOK`.
 	EnabledSubChannels pulumi.StringArrayInput `pulumi:"enabledSubChannels"`
-	// The list of recipients for the channel.
+	// (List) The list of recipients for the channel.
 	Receivers pulumi.StringArrayInput `pulumi:"receivers"`
 }
 
@@ -17762,17 +25276,17 @@ func (o GetEventNotifyPoliciesPolicyNotifyStrategyRouteChannelOutput) ToGetEvent
 	return o
 }
 
-// The channel type. Valid values: `DING`, `WEIXIN`, `FEISHU`, `SLACK`, `TEAMS`, `CONTACT`, `GROUP`, `DUTY`, `DING_COOL_APP`.
+// (String) The channel type. Valid values: `DING`, `WEIXIN`, `FEISHU`, `SLACK`, `TEAMS`, `CONTACT`, `GROUP`, `DUTY`, `DING_COOL_APP`.
 func (o GetEventNotifyPoliciesPolicyNotifyStrategyRouteChannelOutput) ChannelType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEventNotifyPoliciesPolicyNotifyStrategyRouteChannel) string { return v.ChannelType }).(pulumi.StringOutput)
 }
 
-// The enabled notification methods. Applies only when `channelType` is `CONTACT`, `GROUP` or `DUTY`. Valid values: `EMAIL`, `SMS`, `VOICE`, `DING`, `WEIXIN`, `FEISHU`, `WEBHOOK`.
+// (List) The enabled notification methods. Applies only when `channelType` is `CONTACT`, `GROUP` or `DUTY`. Valid values: `EMAIL`, `SMS`, `VOICE`, `DING`, `WEIXIN`, `FEISHU`, `WEBHOOK`.
 func (o GetEventNotifyPoliciesPolicyNotifyStrategyRouteChannelOutput) EnabledSubChannels() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEventNotifyPoliciesPolicyNotifyStrategyRouteChannel) []string { return v.EnabledSubChannels }).(pulumi.StringArrayOutput)
 }
 
-// The list of recipients for the channel.
+// (List) The list of recipients for the channel.
 func (o GetEventNotifyPoliciesPolicyNotifyStrategyRouteChannelOutput) Receivers() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEventNotifyPoliciesPolicyNotifyStrategyRouteChannel) []string { return v.Receivers }).(pulumi.StringArrayOutput)
 }
@@ -17798,13 +25312,13 @@ func (o GetEventNotifyPoliciesPolicyNotifyStrategyRouteChannelArrayOutput) Index
 }
 
 type GetEventNotifyPoliciesPolicyNotifyStrategyRouteEffectTimeRange struct {
-	// The effective days of the week.
+	// (List) The effective days of the week.
 	DayInWeeks []int `pulumi:"dayInWeeks"`
-	// The end time in minutes.
+	// (Int) The end time in minutes.
 	EndTimeInMinute int `pulumi:"endTimeInMinute"`
-	// The start time in minutes.
+	// (Int) The start time in minutes.
 	StartTimeInMinute int `pulumi:"startTimeInMinute"`
-	// The time zone, such as Asia/Shanghai.
+	// (String) The time zone, such as Asia/Shanghai.
 	TimeZone string `pulumi:"timeZone"`
 }
 
@@ -17820,13 +25334,13 @@ type GetEventNotifyPoliciesPolicyNotifyStrategyRouteEffectTimeRangeInput interfa
 }
 
 type GetEventNotifyPoliciesPolicyNotifyStrategyRouteEffectTimeRangeArgs struct {
-	// The effective days of the week.
+	// (List) The effective days of the week.
 	DayInWeeks pulumi.IntArrayInput `pulumi:"dayInWeeks"`
-	// The end time in minutes.
+	// (Int) The end time in minutes.
 	EndTimeInMinute pulumi.IntInput `pulumi:"endTimeInMinute"`
-	// The start time in minutes.
+	// (Int) The start time in minutes.
 	StartTimeInMinute pulumi.IntInput `pulumi:"startTimeInMinute"`
-	// The time zone, such as Asia/Shanghai.
+	// (String) The time zone, such as Asia/Shanghai.
 	TimeZone pulumi.StringInput `pulumi:"timeZone"`
 }
 
@@ -17881,22 +25395,22 @@ func (o GetEventNotifyPoliciesPolicyNotifyStrategyRouteEffectTimeRangeOutput) To
 	return o
 }
 
-// The effective days of the week.
+// (List) The effective days of the week.
 func (o GetEventNotifyPoliciesPolicyNotifyStrategyRouteEffectTimeRangeOutput) DayInWeeks() pulumi.IntArrayOutput {
 	return o.ApplyT(func(v GetEventNotifyPoliciesPolicyNotifyStrategyRouteEffectTimeRange) []int { return v.DayInWeeks }).(pulumi.IntArrayOutput)
 }
 
-// The end time in minutes.
+// (Int) The end time in minutes.
 func (o GetEventNotifyPoliciesPolicyNotifyStrategyRouteEffectTimeRangeOutput) EndTimeInMinute() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEventNotifyPoliciesPolicyNotifyStrategyRouteEffectTimeRange) int { return v.EndTimeInMinute }).(pulumi.IntOutput)
 }
 
-// The start time in minutes.
+// (Int) The start time in minutes.
 func (o GetEventNotifyPoliciesPolicyNotifyStrategyRouteEffectTimeRangeOutput) StartTimeInMinute() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEventNotifyPoliciesPolicyNotifyStrategyRouteEffectTimeRange) int { return v.StartTimeInMinute }).(pulumi.IntOutput)
 }
 
-// The time zone, such as Asia/Shanghai.
+// (String) The time zone, such as Asia/Shanghai.
 func (o GetEventNotifyPoliciesPolicyNotifyStrategyRouteEffectTimeRangeOutput) TimeZone() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEventNotifyPoliciesPolicyNotifyStrategyRouteEffectTimeRange) string { return v.TimeZone }).(pulumi.StringOutput)
 }
@@ -17924,9 +25438,9 @@ func (o GetEventNotifyPoliciesPolicyNotifyStrategyRouteEffectTimeRangeArrayOutpu
 type GetEventNotifyPoliciesPolicyNotifyStrategyRouteFilterSetting struct {
 	// The filter conditions.
 	Conditions []GetEventNotifyPoliciesPolicyNotifyStrategyRouteFilterSettingCondition `pulumi:"conditions"`
-	// The relational expression.
+	// (String) The relational expression.
 	Expression string `pulumi:"expression"`
-	// The condition relation.
+	// (String) The condition relation.
 	Relation string `pulumi:"relation"`
 }
 
@@ -17944,9 +25458,9 @@ type GetEventNotifyPoliciesPolicyNotifyStrategyRouteFilterSettingInput interface
 type GetEventNotifyPoliciesPolicyNotifyStrategyRouteFilterSettingArgs struct {
 	// The filter conditions.
 	Conditions GetEventNotifyPoliciesPolicyNotifyStrategyRouteFilterSettingConditionArrayInput `pulumi:"conditions"`
-	// The relational expression.
+	// (String) The relational expression.
 	Expression pulumi.StringInput `pulumi:"expression"`
-	// The condition relation.
+	// (String) The condition relation.
 	Relation pulumi.StringInput `pulumi:"relation"`
 }
 
@@ -18008,12 +25522,12 @@ func (o GetEventNotifyPoliciesPolicyNotifyStrategyRouteFilterSettingOutput) Cond
 	}).(GetEventNotifyPoliciesPolicyNotifyStrategyRouteFilterSettingConditionArrayOutput)
 }
 
-// The relational expression.
+// (String) The relational expression.
 func (o GetEventNotifyPoliciesPolicyNotifyStrategyRouteFilterSettingOutput) Expression() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEventNotifyPoliciesPolicyNotifyStrategyRouteFilterSetting) string { return v.Expression }).(pulumi.StringOutput)
 }
 
-// The condition relation.
+// (String) The condition relation.
 func (o GetEventNotifyPoliciesPolicyNotifyStrategyRouteFilterSettingOutput) Relation() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEventNotifyPoliciesPolicyNotifyStrategyRouteFilterSetting) string { return v.Relation }).(pulumi.StringOutput)
 }
@@ -18039,11 +25553,11 @@ func (o GetEventNotifyPoliciesPolicyNotifyStrategyRouteFilterSettingArrayOutput)
 }
 
 type GetEventNotifyPoliciesPolicyNotifyStrategyRouteFilterSettingCondition struct {
-	// The filter field.
+	// (String) The filter field.
 	Field string `pulumi:"field"`
-	// The filter operator.
+	// (String) The filter operator.
 	Op string `pulumi:"op"`
-	// The filter value.
+	// (String) The filter value.
 	Value string `pulumi:"value"`
 }
 
@@ -18059,11 +25573,11 @@ type GetEventNotifyPoliciesPolicyNotifyStrategyRouteFilterSettingConditionInput 
 }
 
 type GetEventNotifyPoliciesPolicyNotifyStrategyRouteFilterSettingConditionArgs struct {
-	// The filter field.
+	// (String) The filter field.
 	Field pulumi.StringInput `pulumi:"field"`
-	// The filter operator.
+	// (String) The filter operator.
 	Op pulumi.StringInput `pulumi:"op"`
-	// The filter value.
+	// (String) The filter value.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -18118,17 +25632,17 @@ func (o GetEventNotifyPoliciesPolicyNotifyStrategyRouteFilterSettingConditionOut
 	return o
 }
 
-// The filter field.
+// (String) The filter field.
 func (o GetEventNotifyPoliciesPolicyNotifyStrategyRouteFilterSettingConditionOutput) Field() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEventNotifyPoliciesPolicyNotifyStrategyRouteFilterSettingCondition) string { return v.Field }).(pulumi.StringOutput)
 }
 
-// The filter operator.
+// (String) The filter operator.
 func (o GetEventNotifyPoliciesPolicyNotifyStrategyRouteFilterSettingConditionOutput) Op() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEventNotifyPoliciesPolicyNotifyStrategyRouteFilterSettingCondition) string { return v.Op }).(pulumi.StringOutput)
 }
 
-// The filter value.
+// (String) The filter value.
 func (o GetEventNotifyPoliciesPolicyNotifyStrategyRouteFilterSettingConditionOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEventNotifyPoliciesPolicyNotifyStrategyRouteFilterSettingCondition) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -18154,9 +25668,9 @@ func (o GetEventNotifyPoliciesPolicyNotifyStrategyRouteFilterSettingConditionArr
 }
 
 type GetEventNotifyPoliciesPolicyResponsePlan struct {
-	// The auto-recovery duration in seconds. An event is recovered automatically when it is not triggered again within this duration.
+	// (Int) The auto-recovery duration in seconds. An event is recovered automatically when it is not triggered again within this duration.
 	AutoRecoverSeconds int `pulumi:"autoRecoverSeconds"`
-	// The list of escalation plan IDs.
+	// (List) The list of escalation plan IDs.
 	EscalationIds []string `pulumi:"escalationIds"`
 	// Action integration push settings.
 	PushingSettings []GetEventNotifyPoliciesPolicyResponsePlanPushingSetting `pulumi:"pushingSettings"`
@@ -18176,9 +25690,9 @@ type GetEventNotifyPoliciesPolicyResponsePlanInput interface {
 }
 
 type GetEventNotifyPoliciesPolicyResponsePlanArgs struct {
-	// The auto-recovery duration in seconds. An event is recovered automatically when it is not triggered again within this duration.
+	// (Int) The auto-recovery duration in seconds. An event is recovered automatically when it is not triggered again within this duration.
 	AutoRecoverSeconds pulumi.IntInput `pulumi:"autoRecoverSeconds"`
-	// The list of escalation plan IDs.
+	// (List) The list of escalation plan IDs.
 	EscalationIds pulumi.StringArrayInput `pulumi:"escalationIds"`
 	// Action integration push settings.
 	PushingSettings GetEventNotifyPoliciesPolicyResponsePlanPushingSettingArrayInput `pulumi:"pushingSettings"`
@@ -18237,12 +25751,12 @@ func (o GetEventNotifyPoliciesPolicyResponsePlanOutput) ToGetEventNotifyPolicies
 	return o
 }
 
-// The auto-recovery duration in seconds. An event is recovered automatically when it is not triggered again within this duration.
+// (Int) The auto-recovery duration in seconds. An event is recovered automatically when it is not triggered again within this duration.
 func (o GetEventNotifyPoliciesPolicyResponsePlanOutput) AutoRecoverSeconds() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEventNotifyPoliciesPolicyResponsePlan) int { return v.AutoRecoverSeconds }).(pulumi.IntOutput)
 }
 
-// The list of escalation plan IDs.
+// (List) The list of escalation plan IDs.
 func (o GetEventNotifyPoliciesPolicyResponsePlanOutput) EscalationIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEventNotifyPoliciesPolicyResponsePlan) []string { return v.EscalationIds }).(pulumi.StringArrayOutput)
 }
@@ -18282,9 +25796,9 @@ func (o GetEventNotifyPoliciesPolicyResponsePlanArrayOutput) Index(i pulumi.IntI
 }
 
 type GetEventNotifyPoliciesPolicyResponsePlanPushingSetting struct {
-	// The list of alert action integration IDs triggered by alerts.
+	// (List) The list of alert action integration IDs triggered by alerts.
 	AlertActionIds []string `pulumi:"alertActionIds"`
-	// The list of action integration IDs triggered upon recovery.
+	// (List) The list of action integration IDs triggered upon recovery.
 	RestoreActionIds []string `pulumi:"restoreActionIds"`
 }
 
@@ -18300,9 +25814,9 @@ type GetEventNotifyPoliciesPolicyResponsePlanPushingSettingInput interface {
 }
 
 type GetEventNotifyPoliciesPolicyResponsePlanPushingSettingArgs struct {
-	// The list of alert action integration IDs triggered by alerts.
+	// (List) The list of alert action integration IDs triggered by alerts.
 	AlertActionIds pulumi.StringArrayInput `pulumi:"alertActionIds"`
-	// The list of action integration IDs triggered upon recovery.
+	// (List) The list of action integration IDs triggered upon recovery.
 	RestoreActionIds pulumi.StringArrayInput `pulumi:"restoreActionIds"`
 }
 
@@ -18357,12 +25871,12 @@ func (o GetEventNotifyPoliciesPolicyResponsePlanPushingSettingOutput) ToGetEvent
 	return o
 }
 
-// The list of alert action integration IDs triggered by alerts.
+// (List) The list of alert action integration IDs triggered by alerts.
 func (o GetEventNotifyPoliciesPolicyResponsePlanPushingSettingOutput) AlertActionIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEventNotifyPoliciesPolicyResponsePlanPushingSetting) []string { return v.AlertActionIds }).(pulumi.StringArrayOutput)
 }
 
-// The list of action integration IDs triggered upon recovery.
+// (List) The list of action integration IDs triggered upon recovery.
 func (o GetEventNotifyPoliciesPolicyResponsePlanPushingSettingOutput) RestoreActionIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEventNotifyPoliciesPolicyResponsePlanPushingSetting) []string { return v.RestoreActionIds }).(pulumi.StringArrayOutput)
 }
@@ -18388,9 +25902,9 @@ func (o GetEventNotifyPoliciesPolicyResponsePlanPushingSettingArrayOutput) Index
 }
 
 type GetEventNotifyPoliciesPolicyResponsePlanRepeatNotifySetting struct {
-	// The incident state at which repeated notifications stop. For example: `RECOVERED`.
+	// (String) The incident state at which repeated notifications stop. For example: `RECOVERED`.
 	EndIncidentState string `pulumi:"endIncidentState"`
-	// The interval between repeated notifications, in seconds.
+	// (Int) The interval between repeated notifications, in seconds.
 	RepeatInterval int `pulumi:"repeatInterval"`
 }
 
@@ -18406,9 +25920,9 @@ type GetEventNotifyPoliciesPolicyResponsePlanRepeatNotifySettingInput interface 
 }
 
 type GetEventNotifyPoliciesPolicyResponsePlanRepeatNotifySettingArgs struct {
-	// The incident state at which repeated notifications stop. For example: `RECOVERED`.
+	// (String) The incident state at which repeated notifications stop. For example: `RECOVERED`.
 	EndIncidentState pulumi.StringInput `pulumi:"endIncidentState"`
-	// The interval between repeated notifications, in seconds.
+	// (Int) The interval between repeated notifications, in seconds.
 	RepeatInterval pulumi.IntInput `pulumi:"repeatInterval"`
 }
 
@@ -18463,12 +25977,12 @@ func (o GetEventNotifyPoliciesPolicyResponsePlanRepeatNotifySettingOutput) ToGet
 	return o
 }
 
-// The incident state at which repeated notifications stop. For example: `RECOVERED`.
+// (String) The incident state at which repeated notifications stop. For example: `RECOVERED`.
 func (o GetEventNotifyPoliciesPolicyResponsePlanRepeatNotifySettingOutput) EndIncidentState() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEventNotifyPoliciesPolicyResponsePlanRepeatNotifySetting) string { return v.EndIncidentState }).(pulumi.StringOutput)
 }
 
-// The interval between repeated notifications, in seconds.
+// (Int) The interval between repeated notifications, in seconds.
 func (o GetEventNotifyPoliciesPolicyResponsePlanRepeatNotifySettingOutput) RepeatInterval() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEventNotifyPoliciesPolicyResponsePlanRepeatNotifySetting) int { return v.RepeatInterval }).(pulumi.IntOutput)
 }
@@ -18496,7 +26010,7 @@ func (o GetEventNotifyPoliciesPolicyResponsePlanRepeatNotifySettingArrayOutput) 
 type GetEventNotifyPoliciesPolicySubscription struct {
 	// Event content filtering.
 	FilterSettings []GetEventNotifyPoliciesPolicySubscriptionFilterSetting `pulumi:"filterSettings"`
-	// Specifies whether to subscribe to legacy product events (events with an empty workspace, such as CMS 1.
+	// (Bool) Specifies whether to subscribe to legacy product events (events with an empty workspace, such as CMS 1.
 	SubscribeLegacyEvent bool `pulumi:"subscribeLegacyEvent"`
 	// Cross-workspace event routing (global subscription).
 	WorkspaceFilterSettings []GetEventNotifyPoliciesPolicySubscriptionWorkspaceFilterSetting `pulumi:"workspaceFilterSettings"`
@@ -18516,7 +26030,7 @@ type GetEventNotifyPoliciesPolicySubscriptionInput interface {
 type GetEventNotifyPoliciesPolicySubscriptionArgs struct {
 	// Event content filtering.
 	FilterSettings GetEventNotifyPoliciesPolicySubscriptionFilterSettingArrayInput `pulumi:"filterSettings"`
-	// Specifies whether to subscribe to legacy product events (events with an empty workspace, such as CMS 1.
+	// (Bool) Specifies whether to subscribe to legacy product events (events with an empty workspace, such as CMS 1.
 	SubscribeLegacyEvent pulumi.BoolInput `pulumi:"subscribeLegacyEvent"`
 	// Cross-workspace event routing (global subscription).
 	WorkspaceFilterSettings GetEventNotifyPoliciesPolicySubscriptionWorkspaceFilterSettingArrayInput `pulumi:"workspaceFilterSettings"`
@@ -18580,7 +26094,7 @@ func (o GetEventNotifyPoliciesPolicySubscriptionOutput) FilterSettings() GetEven
 	}).(GetEventNotifyPoliciesPolicySubscriptionFilterSettingArrayOutput)
 }
 
-// Specifies whether to subscribe to legacy product events (events with an empty workspace, such as CMS 1.
+// (Bool) Specifies whether to subscribe to legacy product events (events with an empty workspace, such as CMS 1.
 func (o GetEventNotifyPoliciesPolicySubscriptionOutput) SubscribeLegacyEvent() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetEventNotifyPoliciesPolicySubscription) bool { return v.SubscribeLegacyEvent }).(pulumi.BoolOutput)
 }
@@ -18615,9 +26129,9 @@ func (o GetEventNotifyPoliciesPolicySubscriptionArrayOutput) Index(i pulumi.IntI
 type GetEventNotifyPoliciesPolicySubscriptionFilterSetting struct {
 	// The filter conditions.
 	Conditions []GetEventNotifyPoliciesPolicySubscriptionFilterSettingCondition `pulumi:"conditions"`
-	// The relational expression.
+	// (String) The relational expression.
 	Expression string `pulumi:"expression"`
-	// The condition relation.
+	// (String) The condition relation.
 	Relation string `pulumi:"relation"`
 }
 
@@ -18635,9 +26149,9 @@ type GetEventNotifyPoliciesPolicySubscriptionFilterSettingInput interface {
 type GetEventNotifyPoliciesPolicySubscriptionFilterSettingArgs struct {
 	// The filter conditions.
 	Conditions GetEventNotifyPoliciesPolicySubscriptionFilterSettingConditionArrayInput `pulumi:"conditions"`
-	// The relational expression.
+	// (String) The relational expression.
 	Expression pulumi.StringInput `pulumi:"expression"`
-	// The condition relation.
+	// (String) The condition relation.
 	Relation pulumi.StringInput `pulumi:"relation"`
 }
 
@@ -18699,12 +26213,12 @@ func (o GetEventNotifyPoliciesPolicySubscriptionFilterSettingOutput) Conditions(
 	}).(GetEventNotifyPoliciesPolicySubscriptionFilterSettingConditionArrayOutput)
 }
 
-// The relational expression.
+// (String) The relational expression.
 func (o GetEventNotifyPoliciesPolicySubscriptionFilterSettingOutput) Expression() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEventNotifyPoliciesPolicySubscriptionFilterSetting) string { return v.Expression }).(pulumi.StringOutput)
 }
 
-// The condition relation.
+// (String) The condition relation.
 func (o GetEventNotifyPoliciesPolicySubscriptionFilterSettingOutput) Relation() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEventNotifyPoliciesPolicySubscriptionFilterSetting) string { return v.Relation }).(pulumi.StringOutput)
 }
@@ -18730,11 +26244,11 @@ func (o GetEventNotifyPoliciesPolicySubscriptionFilterSettingArrayOutput) Index(
 }
 
 type GetEventNotifyPoliciesPolicySubscriptionFilterSettingCondition struct {
-	// The filter field.
+	// (String) The filter field.
 	Field string `pulumi:"field"`
-	// The filter operator.
+	// (String) The filter operator.
 	Op string `pulumi:"op"`
-	// The filter value.
+	// (String) The filter value.
 	Value string `pulumi:"value"`
 }
 
@@ -18750,11 +26264,11 @@ type GetEventNotifyPoliciesPolicySubscriptionFilterSettingConditionInput interfa
 }
 
 type GetEventNotifyPoliciesPolicySubscriptionFilterSettingConditionArgs struct {
-	// The filter field.
+	// (String) The filter field.
 	Field pulumi.StringInput `pulumi:"field"`
-	// The filter operator.
+	// (String) The filter operator.
 	Op pulumi.StringInput `pulumi:"op"`
-	// The filter value.
+	// (String) The filter value.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -18809,17 +26323,17 @@ func (o GetEventNotifyPoliciesPolicySubscriptionFilterSettingConditionOutput) To
 	return o
 }
 
-// The filter field.
+// (String) The filter field.
 func (o GetEventNotifyPoliciesPolicySubscriptionFilterSettingConditionOutput) Field() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEventNotifyPoliciesPolicySubscriptionFilterSettingCondition) string { return v.Field }).(pulumi.StringOutput)
 }
 
-// The filter operator.
+// (String) The filter operator.
 func (o GetEventNotifyPoliciesPolicySubscriptionFilterSettingConditionOutput) Op() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEventNotifyPoliciesPolicySubscriptionFilterSettingCondition) string { return v.Op }).(pulumi.StringOutput)
 }
 
-// The filter value.
+// (String) The filter value.
 func (o GetEventNotifyPoliciesPolicySubscriptionFilterSettingConditionOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEventNotifyPoliciesPolicySubscriptionFilterSettingCondition) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -18847,7 +26361,7 @@ func (o GetEventNotifyPoliciesPolicySubscriptionFilterSettingConditionArrayOutpu
 type GetEventNotifyPoliciesPolicySubscriptionWorkspaceFilterSetting struct {
 	// The tag selector.
 	TagSelectors []GetEventNotifyPoliciesPolicySubscriptionWorkspaceFilterSettingTagSelector `pulumi:"tagSelectors"`
-	// The list of workspace UUIDs.
+	// (List) The list of workspace UUIDs.
 	WorkspaceUuids []string `pulumi:"workspaceUuids"`
 }
 
@@ -18865,7 +26379,7 @@ type GetEventNotifyPoliciesPolicySubscriptionWorkspaceFilterSettingInput interfa
 type GetEventNotifyPoliciesPolicySubscriptionWorkspaceFilterSettingArgs struct {
 	// The tag selector.
 	TagSelectors GetEventNotifyPoliciesPolicySubscriptionWorkspaceFilterSettingTagSelectorArrayInput `pulumi:"tagSelectors"`
-	// The list of workspace UUIDs.
+	// (List) The list of workspace UUIDs.
 	WorkspaceUuids pulumi.StringArrayInput `pulumi:"workspaceUuids"`
 }
 
@@ -18927,7 +26441,7 @@ func (o GetEventNotifyPoliciesPolicySubscriptionWorkspaceFilterSettingOutput) Ta
 	}).(GetEventNotifyPoliciesPolicySubscriptionWorkspaceFilterSettingTagSelectorArrayOutput)
 }
 
-// The list of workspace UUIDs.
+// (List) The list of workspace UUIDs.
 func (o GetEventNotifyPoliciesPolicySubscriptionWorkspaceFilterSettingOutput) WorkspaceUuids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEventNotifyPoliciesPolicySubscriptionWorkspaceFilterSetting) []string {
 		return v.WorkspaceUuids
@@ -18957,9 +26471,9 @@ func (o GetEventNotifyPoliciesPolicySubscriptionWorkspaceFilterSettingArrayOutpu
 type GetEventNotifyPoliciesPolicySubscriptionWorkspaceFilterSettingTagSelector struct {
 	// The filter conditions.
 	Conditions []GetEventNotifyPoliciesPolicySubscriptionWorkspaceFilterSettingTagSelectorCondition `pulumi:"conditions"`
-	// The relational expression.
+	// (String) The relational expression.
 	Expression string `pulumi:"expression"`
-	// The condition relation.
+	// (String) The condition relation.
 	Relation string `pulumi:"relation"`
 }
 
@@ -18977,9 +26491,9 @@ type GetEventNotifyPoliciesPolicySubscriptionWorkspaceFilterSettingTagSelectorIn
 type GetEventNotifyPoliciesPolicySubscriptionWorkspaceFilterSettingTagSelectorArgs struct {
 	// The filter conditions.
 	Conditions GetEventNotifyPoliciesPolicySubscriptionWorkspaceFilterSettingTagSelectorConditionArrayInput `pulumi:"conditions"`
-	// The relational expression.
+	// (String) The relational expression.
 	Expression pulumi.StringInput `pulumi:"expression"`
-	// The condition relation.
+	// (String) The condition relation.
 	Relation pulumi.StringInput `pulumi:"relation"`
 }
 
@@ -19041,14 +26555,14 @@ func (o GetEventNotifyPoliciesPolicySubscriptionWorkspaceFilterSettingTagSelecto
 	}).(GetEventNotifyPoliciesPolicySubscriptionWorkspaceFilterSettingTagSelectorConditionArrayOutput)
 }
 
-// The relational expression.
+// (String) The relational expression.
 func (o GetEventNotifyPoliciesPolicySubscriptionWorkspaceFilterSettingTagSelectorOutput) Expression() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEventNotifyPoliciesPolicySubscriptionWorkspaceFilterSettingTagSelector) string {
 		return v.Expression
 	}).(pulumi.StringOutput)
 }
 
-// The condition relation.
+// (String) The condition relation.
 func (o GetEventNotifyPoliciesPolicySubscriptionWorkspaceFilterSettingTagSelectorOutput) Relation() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEventNotifyPoliciesPolicySubscriptionWorkspaceFilterSettingTagSelector) string {
 		return v.Relation
@@ -19076,11 +26590,11 @@ func (o GetEventNotifyPoliciesPolicySubscriptionWorkspaceFilterSettingTagSelecto
 }
 
 type GetEventNotifyPoliciesPolicySubscriptionWorkspaceFilterSettingTagSelectorCondition struct {
-	// The filter field.
+	// (String) The filter field.
 	Field string `pulumi:"field"`
-	// The filter operator.
+	// (String) The filter operator.
 	Op string `pulumi:"op"`
-	// The filter value.
+	// (String) The filter value.
 	Value string `pulumi:"value"`
 }
 
@@ -19096,11 +26610,11 @@ type GetEventNotifyPoliciesPolicySubscriptionWorkspaceFilterSettingTagSelectorCo
 }
 
 type GetEventNotifyPoliciesPolicySubscriptionWorkspaceFilterSettingTagSelectorConditionArgs struct {
-	// The filter field.
+	// (String) The filter field.
 	Field pulumi.StringInput `pulumi:"field"`
-	// The filter operator.
+	// (String) The filter operator.
 	Op pulumi.StringInput `pulumi:"op"`
-	// The filter value.
+	// (String) The filter value.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -19155,21 +26669,21 @@ func (o GetEventNotifyPoliciesPolicySubscriptionWorkspaceFilterSettingTagSelecto
 	return o
 }
 
-// The filter field.
+// (String) The filter field.
 func (o GetEventNotifyPoliciesPolicySubscriptionWorkspaceFilterSettingTagSelectorConditionOutput) Field() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEventNotifyPoliciesPolicySubscriptionWorkspaceFilterSettingTagSelectorCondition) string {
 		return v.Field
 	}).(pulumi.StringOutput)
 }
 
-// The filter operator.
+// (String) The filter operator.
 func (o GetEventNotifyPoliciesPolicySubscriptionWorkspaceFilterSettingTagSelectorConditionOutput) Op() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEventNotifyPoliciesPolicySubscriptionWorkspaceFilterSettingTagSelectorCondition) string {
 		return v.Op
 	}).(pulumi.StringOutput)
 }
 
-// The filter value.
+// (String) The filter value.
 func (o GetEventNotifyPoliciesPolicySubscriptionWorkspaceFilterSettingTagSelectorConditionOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEventNotifyPoliciesPolicySubscriptionWorkspaceFilterSettingTagSelectorCondition) string {
 		return v.Value
@@ -19197,21 +26711,21 @@ func (o GetEventNotifyPoliciesPolicySubscriptionWorkspaceFilterSettingTagSelecto
 }
 
 type GetEventRulesRule struct {
-	// The description of the rule.
+	// (String) The description of the rule.
 	Description string `pulumi:"description"`
 	// Event mode, used to describe the trigger conditions for this event.
 	EventPatterns []GetEventRulesRuleEventPattern `pulumi:"eventPatterns"`
-	// The name of the event rule.
+	// (String) The name of the event rule.
 	EventRuleName string `pulumi:"eventRuleName"`
-	// The type of event.
+	// (String) The type of event.
 	EventType string `pulumi:"eventType"`
-	// The ID of the application Group.
+	// (String) The ID of the application Group.
 	GroupId string `pulumi:"groupId"`
-	// The ID of the Event Rule. Its value is same as Event Rule Name.
+	// (String) The ID of the Event Rule. Its value is same as Event Rule Name.
 	Id string `pulumi:"id"`
-	// The mute period during which new alerts are not sent even if the trigger conditions are met.
+	// (Int) The mute period during which new alerts are not sent even if the trigger conditions are met.
 	SilenceTime int `pulumi:"silenceTime"`
-	// The status of the resource.
+	// The status of the resource. Valid values: `DISABLED`, `ENABLED`.
 	Status string `pulumi:"status"`
 }
 
@@ -19227,21 +26741,21 @@ type GetEventRulesRuleInput interface {
 }
 
 type GetEventRulesRuleArgs struct {
-	// The description of the rule.
+	// (String) The description of the rule.
 	Description pulumi.StringInput `pulumi:"description"`
 	// Event mode, used to describe the trigger conditions for this event.
 	EventPatterns GetEventRulesRuleEventPatternArrayInput `pulumi:"eventPatterns"`
-	// The name of the event rule.
+	// (String) The name of the event rule.
 	EventRuleName pulumi.StringInput `pulumi:"eventRuleName"`
-	// The type of event.
+	// (String) The type of event.
 	EventType pulumi.StringInput `pulumi:"eventType"`
-	// The ID of the application Group.
+	// (String) The ID of the application Group.
 	GroupId pulumi.StringInput `pulumi:"groupId"`
-	// The ID of the Event Rule. Its value is same as Event Rule Name.
+	// (String) The ID of the Event Rule. Its value is same as Event Rule Name.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The mute period during which new alerts are not sent even if the trigger conditions are met.
+	// (Int) The mute period during which new alerts are not sent even if the trigger conditions are met.
 	SilenceTime pulumi.IntInput `pulumi:"silenceTime"`
-	// The status of the resource.
+	// The status of the resource. Valid values: `DISABLED`, `ENABLED`.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -19296,7 +26810,7 @@ func (o GetEventRulesRuleOutput) ToGetEventRulesRuleOutputWithContext(ctx contex
 	return o
 }
 
-// The description of the rule.
+// (String) The description of the rule.
 func (o GetEventRulesRuleOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEventRulesRule) string { return v.Description }).(pulumi.StringOutput)
 }
@@ -19306,32 +26820,32 @@ func (o GetEventRulesRuleOutput) EventPatterns() GetEventRulesRuleEventPatternAr
 	return o.ApplyT(func(v GetEventRulesRule) []GetEventRulesRuleEventPattern { return v.EventPatterns }).(GetEventRulesRuleEventPatternArrayOutput)
 }
 
-// The name of the event rule.
+// (String) The name of the event rule.
 func (o GetEventRulesRuleOutput) EventRuleName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEventRulesRule) string { return v.EventRuleName }).(pulumi.StringOutput)
 }
 
-// The type of event.
+// (String) The type of event.
 func (o GetEventRulesRuleOutput) EventType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEventRulesRule) string { return v.EventType }).(pulumi.StringOutput)
 }
 
-// The ID of the application Group.
+// (String) The ID of the application Group.
 func (o GetEventRulesRuleOutput) GroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEventRulesRule) string { return v.GroupId }).(pulumi.StringOutput)
 }
 
-// The ID of the Event Rule. Its value is same as Event Rule Name.
+// (String) The ID of the Event Rule. Its value is same as Event Rule Name.
 func (o GetEventRulesRuleOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEventRulesRule) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The mute period during which new alerts are not sent even if the trigger conditions are met.
+// (Int) The mute period during which new alerts are not sent even if the trigger conditions are met.
 func (o GetEventRulesRuleOutput) SilenceTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEventRulesRule) int { return v.SilenceTime }).(pulumi.IntOutput)
 }
 
-// The status of the resource.
+// The status of the resource. Valid values: `DISABLED`, `ENABLED`.
 func (o GetEventRulesRuleOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEventRulesRule) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -19357,17 +26871,17 @@ func (o GetEventRulesRuleArrayOutput) Index(i pulumi.IntInput) GetEventRulesRule
 }
 
 type GetEventRulesRuleEventPattern struct {
-	// The list of event types.
+	// (List) The list of event types.
 	EventTypeLists []string `pulumi:"eventTypeLists"`
 	// The filter keyword.
 	KeywordFilters []GetEventRulesRuleEventPatternKeywordFilter `pulumi:"keywordFilters"`
-	// The list of event levels.
+	// (List) The list of event levels.
 	LevelLists []string `pulumi:"levelLists"`
-	// The list of event names.
+	// (List) The list of event names.
 	NameLists []string `pulumi:"nameLists"`
-	// The type of the cloud service.
+	// (String) The type of the cloud service.
 	Product string `pulumi:"product"`
-	// The SQL condition that is used to filter events.
+	// (String) The SQL condition that is used to filter events.
 	SqlFilter string `pulumi:"sqlFilter"`
 }
 
@@ -19383,17 +26897,17 @@ type GetEventRulesRuleEventPatternInput interface {
 }
 
 type GetEventRulesRuleEventPatternArgs struct {
-	// The list of event types.
+	// (List) The list of event types.
 	EventTypeLists pulumi.StringArrayInput `pulumi:"eventTypeLists"`
 	// The filter keyword.
 	KeywordFilters GetEventRulesRuleEventPatternKeywordFilterArrayInput `pulumi:"keywordFilters"`
-	// The list of event levels.
+	// (List) The list of event levels.
 	LevelLists pulumi.StringArrayInput `pulumi:"levelLists"`
-	// The list of event names.
+	// (List) The list of event names.
 	NameLists pulumi.StringArrayInput `pulumi:"nameLists"`
-	// The type of the cloud service.
+	// (String) The type of the cloud service.
 	Product pulumi.StringInput `pulumi:"product"`
-	// The SQL condition that is used to filter events.
+	// (String) The SQL condition that is used to filter events.
 	SqlFilter pulumi.StringInput `pulumi:"sqlFilter"`
 }
 
@@ -19448,7 +26962,7 @@ func (o GetEventRulesRuleEventPatternOutput) ToGetEventRulesRuleEventPatternOutp
 	return o
 }
 
-// The list of event types.
+// (List) The list of event types.
 func (o GetEventRulesRuleEventPatternOutput) EventTypeLists() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEventRulesRuleEventPattern) []string { return v.EventTypeLists }).(pulumi.StringArrayOutput)
 }
@@ -19460,22 +26974,22 @@ func (o GetEventRulesRuleEventPatternOutput) KeywordFilters() GetEventRulesRuleE
 	}).(GetEventRulesRuleEventPatternKeywordFilterArrayOutput)
 }
 
-// The list of event levels.
+// (List) The list of event levels.
 func (o GetEventRulesRuleEventPatternOutput) LevelLists() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEventRulesRuleEventPattern) []string { return v.LevelLists }).(pulumi.StringArrayOutput)
 }
 
-// The list of event names.
+// (List) The list of event names.
 func (o GetEventRulesRuleEventPatternOutput) NameLists() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEventRulesRuleEventPattern) []string { return v.NameLists }).(pulumi.StringArrayOutput)
 }
 
-// The type of the cloud service.
+// (String) The type of the cloud service.
 func (o GetEventRulesRuleEventPatternOutput) Product() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEventRulesRuleEventPattern) string { return v.Product }).(pulumi.StringOutput)
 }
 
-// The SQL condition that is used to filter events.
+// (String) The SQL condition that is used to filter events.
 func (o GetEventRulesRuleEventPatternOutput) SqlFilter() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEventRulesRuleEventPattern) string { return v.SqlFilter }).(pulumi.StringOutput)
 }
@@ -19501,9 +27015,9 @@ func (o GetEventRulesRuleEventPatternArrayOutput) Index(i pulumi.IntInput) GetEv
 }
 
 type GetEventRulesRuleEventPatternKeywordFilter struct {
-	// The keywords that are used to match events.
+	// (List) The keywords that are used to match events.
 	KeyWords []string `pulumi:"keyWords"`
-	// The relationship between multiple keywords in a condition.
+	// (String) The relationship between multiple keywords in a condition.
 	Relation string `pulumi:"relation"`
 }
 
@@ -19519,9 +27033,9 @@ type GetEventRulesRuleEventPatternKeywordFilterInput interface {
 }
 
 type GetEventRulesRuleEventPatternKeywordFilterArgs struct {
-	// The keywords that are used to match events.
+	// (List) The keywords that are used to match events.
 	KeyWords pulumi.StringArrayInput `pulumi:"keyWords"`
-	// The relationship between multiple keywords in a condition.
+	// (String) The relationship between multiple keywords in a condition.
 	Relation pulumi.StringInput `pulumi:"relation"`
 }
 
@@ -19576,12 +27090,12 @@ func (o GetEventRulesRuleEventPatternKeywordFilterOutput) ToGetEventRulesRuleEve
 	return o
 }
 
-// The keywords that are used to match events.
+// (List) The keywords that are used to match events.
 func (o GetEventRulesRuleEventPatternKeywordFilterOutput) KeyWords() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEventRulesRuleEventPatternKeywordFilter) []string { return v.KeyWords }).(pulumi.StringArrayOutput)
 }
 
-// The relationship between multiple keywords in a condition.
+// (String) The relationship between multiple keywords in a condition.
 func (o GetEventRulesRuleEventPatternKeywordFilterOutput) Relation() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEventRulesRuleEventPatternKeywordFilter) string { return v.Relation }).(pulumi.StringOutput)
 }
@@ -19607,15 +27121,15 @@ func (o GetEventRulesRuleEventPatternKeywordFilterArrayOutput) Index(i pulumi.In
 }
 
 type GetGroupMetricRulesRule struct {
-	// Alarm contact group.
+	// (String) Alarm contact group.
 	ContactGroups string `pulumi:"contactGroups"`
 	// The dimensions that specify the resources to be associated with the alert rule.
 	Dimensions string `pulumi:"dimensions"`
-	// The time period during which the alert rule is effective.
+	// (String) The time period during which the alert rule is effective.
 	EffectiveInterval string `pulumi:"effectiveInterval"`
-	// The subject of the alert notification email.
+	// (String) The subject of the alert notification email.
 	EmailSubject string `pulumi:"emailSubject"`
-	// Indicates whether the alert rule is enabled.
+	// EnableState.
 	EnableState bool `pulumi:"enableState"`
 	// Alarm level.
 	Escalations []GetGroupMetricRulesRuleEscalation `pulumi:"escalations"`
@@ -19623,27 +27137,27 @@ type GetGroupMetricRulesRule struct {
 	GroupId string `pulumi:"groupId"`
 	// The name of the alert rule.
 	GroupMetricRuleName string `pulumi:"groupMetricRuleName"`
-	// The ID of the Group Metric Rule.
+	// (String) The ID of the Group Metric Rule.
 	Id string `pulumi:"id"`
 	// The name of the metric.
 	MetricName string `pulumi:"metricName"`
 	// The namespace of the service.
 	Namespace string `pulumi:"namespace"`
-	// The time period during which the alert rule is ineffective.
+	// (String) The time period during which the alert rule is ineffective.
 	NoEffectiveInterval string `pulumi:"noEffectiveInterval"`
-	// The aggregation period of the monitoring data. Unit: seconds. The value is an integral multiple of 60. Default value: `300`.
+	// (Int) The aggregation period of the monitoring data. Unit: seconds. The value is an integral multiple of 60. Default value: `300`.
 	Period int `pulumi:"period"`
-	// The resources that are associated with the alert rule.
+	// (String) The resources that are associated with the alert rule.
 	Resources string `pulumi:"resources"`
-	// The ID of the alert rule.
+	// (String) The ID of the alert rule.
 	RuleId string `pulumi:"ruleId"`
-	// The mute period during which new alerts are not reported even if the alert trigger conditions are met. Unit: seconds. Default value: `86400`, which is equivalent to one day.
+	// (Int) The mute period during which new alerts are not reported even if the alert trigger conditions are met. Unit: seconds. Default value: `86400`, which is equivalent to one day.
 	SilenceTime int `pulumi:"silenceTime"`
-	// The type of the alert rule. The value is fixed to METRIC, indicating an alert rule for time series metrics.
+	// (String) The type of the alert rule. The value is fixed to METRIC, indicating an alert rule for time series metrics.
 	SourceType string `pulumi:"sourceType"`
-	// The status of Group Metric Rule..
+	// The status of Group Metric Rule. Valid values: `ALARM`, `INSUFFICIENT_DATA`, `OK`.
 	Status string `pulumi:"status"`
-	// The callback URL.
+	// (String) The callback URL.
 	Webhook string `pulumi:"webhook"`
 }
 
@@ -19659,15 +27173,15 @@ type GetGroupMetricRulesRuleInput interface {
 }
 
 type GetGroupMetricRulesRuleArgs struct {
-	// Alarm contact group.
+	// (String) Alarm contact group.
 	ContactGroups pulumi.StringInput `pulumi:"contactGroups"`
 	// The dimensions that specify the resources to be associated with the alert rule.
 	Dimensions pulumi.StringInput `pulumi:"dimensions"`
-	// The time period during which the alert rule is effective.
+	// (String) The time period during which the alert rule is effective.
 	EffectiveInterval pulumi.StringInput `pulumi:"effectiveInterval"`
-	// The subject of the alert notification email.
+	// (String) The subject of the alert notification email.
 	EmailSubject pulumi.StringInput `pulumi:"emailSubject"`
-	// Indicates whether the alert rule is enabled.
+	// EnableState.
 	EnableState pulumi.BoolInput `pulumi:"enableState"`
 	// Alarm level.
 	Escalations GetGroupMetricRulesRuleEscalationArrayInput `pulumi:"escalations"`
@@ -19675,27 +27189,27 @@ type GetGroupMetricRulesRuleArgs struct {
 	GroupId pulumi.StringInput `pulumi:"groupId"`
 	// The name of the alert rule.
 	GroupMetricRuleName pulumi.StringInput `pulumi:"groupMetricRuleName"`
-	// The ID of the Group Metric Rule.
+	// (String) The ID of the Group Metric Rule.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The name of the metric.
 	MetricName pulumi.StringInput `pulumi:"metricName"`
 	// The namespace of the service.
 	Namespace pulumi.StringInput `pulumi:"namespace"`
-	// The time period during which the alert rule is ineffective.
+	// (String) The time period during which the alert rule is ineffective.
 	NoEffectiveInterval pulumi.StringInput `pulumi:"noEffectiveInterval"`
-	// The aggregation period of the monitoring data. Unit: seconds. The value is an integral multiple of 60. Default value: `300`.
+	// (Int) The aggregation period of the monitoring data. Unit: seconds. The value is an integral multiple of 60. Default value: `300`.
 	Period pulumi.IntInput `pulumi:"period"`
-	// The resources that are associated with the alert rule.
+	// (String) The resources that are associated with the alert rule.
 	Resources pulumi.StringInput `pulumi:"resources"`
-	// The ID of the alert rule.
+	// (String) The ID of the alert rule.
 	RuleId pulumi.StringInput `pulumi:"ruleId"`
-	// The mute period during which new alerts are not reported even if the alert trigger conditions are met. Unit: seconds. Default value: `86400`, which is equivalent to one day.
+	// (Int) The mute period during which new alerts are not reported even if the alert trigger conditions are met. Unit: seconds. Default value: `86400`, which is equivalent to one day.
 	SilenceTime pulumi.IntInput `pulumi:"silenceTime"`
-	// The type of the alert rule. The value is fixed to METRIC, indicating an alert rule for time series metrics.
+	// (String) The type of the alert rule. The value is fixed to METRIC, indicating an alert rule for time series metrics.
 	SourceType pulumi.StringInput `pulumi:"sourceType"`
-	// The status of Group Metric Rule..
+	// The status of Group Metric Rule. Valid values: `ALARM`, `INSUFFICIENT_DATA`, `OK`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The callback URL.
+	// (String) The callback URL.
 	Webhook pulumi.StringInput `pulumi:"webhook"`
 }
 
@@ -19750,7 +27264,7 @@ func (o GetGroupMetricRulesRuleOutput) ToGetGroupMetricRulesRuleOutputWithContex
 	return o
 }
 
-// Alarm contact group.
+// (String) Alarm contact group.
 func (o GetGroupMetricRulesRuleOutput) ContactGroups() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGroupMetricRulesRule) string { return v.ContactGroups }).(pulumi.StringOutput)
 }
@@ -19760,17 +27274,17 @@ func (o GetGroupMetricRulesRuleOutput) Dimensions() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGroupMetricRulesRule) string { return v.Dimensions }).(pulumi.StringOutput)
 }
 
-// The time period during which the alert rule is effective.
+// (String) The time period during which the alert rule is effective.
 func (o GetGroupMetricRulesRuleOutput) EffectiveInterval() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGroupMetricRulesRule) string { return v.EffectiveInterval }).(pulumi.StringOutput)
 }
 
-// The subject of the alert notification email.
+// (String) The subject of the alert notification email.
 func (o GetGroupMetricRulesRuleOutput) EmailSubject() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGroupMetricRulesRule) string { return v.EmailSubject }).(pulumi.StringOutput)
 }
 
-// Indicates whether the alert rule is enabled.
+// EnableState.
 func (o GetGroupMetricRulesRuleOutput) EnableState() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetGroupMetricRulesRule) bool { return v.EnableState }).(pulumi.BoolOutput)
 }
@@ -19790,7 +27304,7 @@ func (o GetGroupMetricRulesRuleOutput) GroupMetricRuleName() pulumi.StringOutput
 	return o.ApplyT(func(v GetGroupMetricRulesRule) string { return v.GroupMetricRuleName }).(pulumi.StringOutput)
 }
 
-// The ID of the Group Metric Rule.
+// (String) The ID of the Group Metric Rule.
 func (o GetGroupMetricRulesRuleOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGroupMetricRulesRule) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -19805,42 +27319,42 @@ func (o GetGroupMetricRulesRuleOutput) Namespace() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGroupMetricRulesRule) string { return v.Namespace }).(pulumi.StringOutput)
 }
 
-// The time period during which the alert rule is ineffective.
+// (String) The time period during which the alert rule is ineffective.
 func (o GetGroupMetricRulesRuleOutput) NoEffectiveInterval() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGroupMetricRulesRule) string { return v.NoEffectiveInterval }).(pulumi.StringOutput)
 }
 
-// The aggregation period of the monitoring data. Unit: seconds. The value is an integral multiple of 60. Default value: `300`.
+// (Int) The aggregation period of the monitoring data. Unit: seconds. The value is an integral multiple of 60. Default value: `300`.
 func (o GetGroupMetricRulesRuleOutput) Period() pulumi.IntOutput {
 	return o.ApplyT(func(v GetGroupMetricRulesRule) int { return v.Period }).(pulumi.IntOutput)
 }
 
-// The resources that are associated with the alert rule.
+// (String) The resources that are associated with the alert rule.
 func (o GetGroupMetricRulesRuleOutput) Resources() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGroupMetricRulesRule) string { return v.Resources }).(pulumi.StringOutput)
 }
 
-// The ID of the alert rule.
+// (String) The ID of the alert rule.
 func (o GetGroupMetricRulesRuleOutput) RuleId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGroupMetricRulesRule) string { return v.RuleId }).(pulumi.StringOutput)
 }
 
-// The mute period during which new alerts are not reported even if the alert trigger conditions are met. Unit: seconds. Default value: `86400`, which is equivalent to one day.
+// (Int) The mute period during which new alerts are not reported even if the alert trigger conditions are met. Unit: seconds. Default value: `86400`, which is equivalent to one day.
 func (o GetGroupMetricRulesRuleOutput) SilenceTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetGroupMetricRulesRule) int { return v.SilenceTime }).(pulumi.IntOutput)
 }
 
-// The type of the alert rule. The value is fixed to METRIC, indicating an alert rule for time series metrics.
+// (String) The type of the alert rule. The value is fixed to METRIC, indicating an alert rule for time series metrics.
 func (o GetGroupMetricRulesRuleOutput) SourceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGroupMetricRulesRule) string { return v.SourceType }).(pulumi.StringOutput)
 }
 
-// The status of Group Metric Rule..
+// The status of Group Metric Rule. Valid values: `ALARM`, `INSUFFICIENT_DATA`, `OK`.
 func (o GetGroupMetricRulesRuleOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGroupMetricRulesRule) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The callback URL.
+// (String) The callback URL.
 func (o GetGroupMetricRulesRuleOutput) Webhook() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGroupMetricRulesRule) string { return v.Webhook }).(pulumi.StringOutput)
 }
@@ -19983,13 +27497,13 @@ func (o GetGroupMetricRulesRuleEscalationArrayOutput) Index(i pulumi.IntInput) G
 }
 
 type GetGroupMetricRulesRuleEscalationCritical struct {
-	// The comparison operator of the threshold for critical-level alerts.
+	// (String) The comparison operator of the threshold for warn-level alerts.
 	ComparisonOperator string `pulumi:"comparisonOperator"`
-	// The statistical aggregation method for critical-level alerts.
+	// (String) The statistical aggregation method for warn-level alerts.
 	Statistics string `pulumi:"statistics"`
-	// The threshold for critical-level alerts.
+	// (String) The threshold for warn-level alerts.
 	Threshold string `pulumi:"threshold"`
-	// The consecutive number of times for which the metric value is measured before a critical-level alert is triggered.
+	// (Int) The consecutive number of times for which the metric value is measured before a warn-level alert is triggered.
 	Times int `pulumi:"times"`
 }
 
@@ -20005,13 +27519,13 @@ type GetGroupMetricRulesRuleEscalationCriticalInput interface {
 }
 
 type GetGroupMetricRulesRuleEscalationCriticalArgs struct {
-	// The comparison operator of the threshold for critical-level alerts.
+	// (String) The comparison operator of the threshold for warn-level alerts.
 	ComparisonOperator pulumi.StringInput `pulumi:"comparisonOperator"`
-	// The statistical aggregation method for critical-level alerts.
+	// (String) The statistical aggregation method for warn-level alerts.
 	Statistics pulumi.StringInput `pulumi:"statistics"`
-	// The threshold for critical-level alerts.
+	// (String) The threshold for warn-level alerts.
 	Threshold pulumi.StringInput `pulumi:"threshold"`
-	// The consecutive number of times for which the metric value is measured before a critical-level alert is triggered.
+	// (Int) The consecutive number of times for which the metric value is measured before a warn-level alert is triggered.
 	Times pulumi.IntInput `pulumi:"times"`
 }
 
@@ -20066,22 +27580,22 @@ func (o GetGroupMetricRulesRuleEscalationCriticalOutput) ToGetGroupMetricRulesRu
 	return o
 }
 
-// The comparison operator of the threshold for critical-level alerts.
+// (String) The comparison operator of the threshold for warn-level alerts.
 func (o GetGroupMetricRulesRuleEscalationCriticalOutput) ComparisonOperator() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGroupMetricRulesRuleEscalationCritical) string { return v.ComparisonOperator }).(pulumi.StringOutput)
 }
 
-// The statistical aggregation method for critical-level alerts.
+// (String) The statistical aggregation method for warn-level alerts.
 func (o GetGroupMetricRulesRuleEscalationCriticalOutput) Statistics() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGroupMetricRulesRuleEscalationCritical) string { return v.Statistics }).(pulumi.StringOutput)
 }
 
-// The threshold for critical-level alerts.
+// (String) The threshold for warn-level alerts.
 func (o GetGroupMetricRulesRuleEscalationCriticalOutput) Threshold() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGroupMetricRulesRuleEscalationCritical) string { return v.Threshold }).(pulumi.StringOutput)
 }
 
-// The consecutive number of times for which the metric value is measured before a critical-level alert is triggered.
+// (Int) The consecutive number of times for which the metric value is measured before a warn-level alert is triggered.
 func (o GetGroupMetricRulesRuleEscalationCriticalOutput) Times() pulumi.IntOutput {
 	return o.ApplyT(func(v GetGroupMetricRulesRuleEscalationCritical) int { return v.Times }).(pulumi.IntOutput)
 }
@@ -20107,13 +27621,13 @@ func (o GetGroupMetricRulesRuleEscalationCriticalArrayOutput) Index(i pulumi.Int
 }
 
 type GetGroupMetricRulesRuleEscalationInfo struct {
-	// The comparison operator of the threshold for info-level alerts.
+	// (String) The comparison operator of the threshold for warn-level alerts.
 	ComparisonOperator string `pulumi:"comparisonOperator"`
-	// The statistical aggregation method for info-level alerts.
+	// (String) The statistical aggregation method for warn-level alerts.
 	Statistics string `pulumi:"statistics"`
-	// The threshold for info-level alerts.
+	// (String) The threshold for warn-level alerts.
 	Threshold string `pulumi:"threshold"`
-	// The consecutive number of times for which the metric value is measured before a info-level alert is triggered.
+	// (Int) The consecutive number of times for which the metric value is measured before a warn-level alert is triggered.
 	Times int `pulumi:"times"`
 }
 
@@ -20129,13 +27643,13 @@ type GetGroupMetricRulesRuleEscalationInfoInput interface {
 }
 
 type GetGroupMetricRulesRuleEscalationInfoArgs struct {
-	// The comparison operator of the threshold for info-level alerts.
+	// (String) The comparison operator of the threshold for warn-level alerts.
 	ComparisonOperator pulumi.StringInput `pulumi:"comparisonOperator"`
-	// The statistical aggregation method for info-level alerts.
+	// (String) The statistical aggregation method for warn-level alerts.
 	Statistics pulumi.StringInput `pulumi:"statistics"`
-	// The threshold for info-level alerts.
+	// (String) The threshold for warn-level alerts.
 	Threshold pulumi.StringInput `pulumi:"threshold"`
-	// The consecutive number of times for which the metric value is measured before a info-level alert is triggered.
+	// (Int) The consecutive number of times for which the metric value is measured before a warn-level alert is triggered.
 	Times pulumi.IntInput `pulumi:"times"`
 }
 
@@ -20190,22 +27704,22 @@ func (o GetGroupMetricRulesRuleEscalationInfoOutput) ToGetGroupMetricRulesRuleEs
 	return o
 }
 
-// The comparison operator of the threshold for info-level alerts.
+// (String) The comparison operator of the threshold for warn-level alerts.
 func (o GetGroupMetricRulesRuleEscalationInfoOutput) ComparisonOperator() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGroupMetricRulesRuleEscalationInfo) string { return v.ComparisonOperator }).(pulumi.StringOutput)
 }
 
-// The statistical aggregation method for info-level alerts.
+// (String) The statistical aggregation method for warn-level alerts.
 func (o GetGroupMetricRulesRuleEscalationInfoOutput) Statistics() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGroupMetricRulesRuleEscalationInfo) string { return v.Statistics }).(pulumi.StringOutput)
 }
 
-// The threshold for info-level alerts.
+// (String) The threshold for warn-level alerts.
 func (o GetGroupMetricRulesRuleEscalationInfoOutput) Threshold() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGroupMetricRulesRuleEscalationInfo) string { return v.Threshold }).(pulumi.StringOutput)
 }
 
-// The consecutive number of times for which the metric value is measured before a info-level alert is triggered.
+// (Int) The consecutive number of times for which the metric value is measured before a warn-level alert is triggered.
 func (o GetGroupMetricRulesRuleEscalationInfoOutput) Times() pulumi.IntOutput {
 	return o.ApplyT(func(v GetGroupMetricRulesRuleEscalationInfo) int { return v.Times }).(pulumi.IntOutput)
 }
@@ -20231,13 +27745,13 @@ func (o GetGroupMetricRulesRuleEscalationInfoArrayOutput) Index(i pulumi.IntInpu
 }
 
 type GetGroupMetricRulesRuleEscalationWarn struct {
-	// The comparison operator of the threshold for warn-level alerts.
+	// (String) The comparison operator of the threshold for warn-level alerts.
 	ComparisonOperator string `pulumi:"comparisonOperator"`
-	// The statistical aggregation method for warn-level alerts.
+	// (String) The statistical aggregation method for warn-level alerts.
 	Statistics string `pulumi:"statistics"`
-	// The threshold for warn-level alerts.
+	// (String) The threshold for warn-level alerts.
 	Threshold string `pulumi:"threshold"`
-	// The consecutive number of times for which the metric value is measured before a warn-level alert is triggered.
+	// (Int) The consecutive number of times for which the metric value is measured before a warn-level alert is triggered.
 	Times int `pulumi:"times"`
 }
 
@@ -20253,13 +27767,13 @@ type GetGroupMetricRulesRuleEscalationWarnInput interface {
 }
 
 type GetGroupMetricRulesRuleEscalationWarnArgs struct {
-	// The comparison operator of the threshold for warn-level alerts.
+	// (String) The comparison operator of the threshold for warn-level alerts.
 	ComparisonOperator pulumi.StringInput `pulumi:"comparisonOperator"`
-	// The statistical aggregation method for warn-level alerts.
+	// (String) The statistical aggregation method for warn-level alerts.
 	Statistics pulumi.StringInput `pulumi:"statistics"`
-	// The threshold for warn-level alerts.
+	// (String) The threshold for warn-level alerts.
 	Threshold pulumi.StringInput `pulumi:"threshold"`
-	// The consecutive number of times for which the metric value is measured before a warn-level alert is triggered.
+	// (Int) The consecutive number of times for which the metric value is measured before a warn-level alert is triggered.
 	Times pulumi.IntInput `pulumi:"times"`
 }
 
@@ -20314,22 +27828,22 @@ func (o GetGroupMetricRulesRuleEscalationWarnOutput) ToGetGroupMetricRulesRuleEs
 	return o
 }
 
-// The comparison operator of the threshold for warn-level alerts.
+// (String) The comparison operator of the threshold for warn-level alerts.
 func (o GetGroupMetricRulesRuleEscalationWarnOutput) ComparisonOperator() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGroupMetricRulesRuleEscalationWarn) string { return v.ComparisonOperator }).(pulumi.StringOutput)
 }
 
-// The statistical aggregation method for warn-level alerts.
+// (String) The statistical aggregation method for warn-level alerts.
 func (o GetGroupMetricRulesRuleEscalationWarnOutput) Statistics() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGroupMetricRulesRuleEscalationWarn) string { return v.Statistics }).(pulumi.StringOutput)
 }
 
-// The threshold for warn-level alerts.
+// (String) The threshold for warn-level alerts.
 func (o GetGroupMetricRulesRuleEscalationWarnOutput) Threshold() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGroupMetricRulesRuleEscalationWarn) string { return v.Threshold }).(pulumi.StringOutput)
 }
 
-// The consecutive number of times for which the metric value is measured before a warn-level alert is triggered.
+// (Int) The consecutive number of times for which the metric value is measured before a warn-level alert is triggered.
 func (o GetGroupMetricRulesRuleEscalationWarnOutput) Times() pulumi.IntOutput {
 	return o.ApplyT(func(v GetGroupMetricRulesRuleEscalationWarn) int { return v.Times }).(pulumi.IntOutput)
 }
@@ -20357,7 +27871,7 @@ func (o GetGroupMetricRulesRuleEscalationWarnArrayOutput) Index(i pulumi.IntInpu
 type GetHybridMonitorDatasData struct {
 	// The label of the time dimension.
 	Labels []GetHybridMonitorDatasDataLabel `pulumi:"labels"`
-	// The name of the monitoring indicator.
+	// (String) The name of the monitoring indicator.
 	MetricName string `pulumi:"metricName"`
 	// The metric values that are collected at different timestamps.
 	Values []GetHybridMonitorDatasDataValue `pulumi:"values"`
@@ -20377,7 +27891,7 @@ type GetHybridMonitorDatasDataInput interface {
 type GetHybridMonitorDatasDataArgs struct {
 	// The label of the time dimension.
 	Labels GetHybridMonitorDatasDataLabelArrayInput `pulumi:"labels"`
-	// The name of the monitoring indicator.
+	// (String) The name of the monitoring indicator.
 	MetricName pulumi.StringInput `pulumi:"metricName"`
 	// The metric values that are collected at different timestamps.
 	Values GetHybridMonitorDatasDataValueArrayInput `pulumi:"values"`
@@ -20439,7 +27953,7 @@ func (o GetHybridMonitorDatasDataOutput) Labels() GetHybridMonitorDatasDataLabel
 	return o.ApplyT(func(v GetHybridMonitorDatasData) []GetHybridMonitorDatasDataLabel { return v.Labels }).(GetHybridMonitorDatasDataLabelArrayOutput)
 }
 
-// The name of the monitoring indicator.
+// (String) The name of the monitoring indicator.
 func (o GetHybridMonitorDatasDataOutput) MetricName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHybridMonitorDatasData) string { return v.MetricName }).(pulumi.StringOutput)
 }
@@ -20470,9 +27984,9 @@ func (o GetHybridMonitorDatasDataArrayOutput) Index(i pulumi.IntInput) GetHybrid
 }
 
 type GetHybridMonitorDatasDataLabel struct {
-	// Label key.
+	// (String) Label key.
 	Key string `pulumi:"key"`
-	// Label value.
+	// (String) Label value.
 	Value string `pulumi:"value"`
 }
 
@@ -20488,9 +28002,9 @@ type GetHybridMonitorDatasDataLabelInput interface {
 }
 
 type GetHybridMonitorDatasDataLabelArgs struct {
-	// Label key.
+	// (String) Label key.
 	Key pulumi.StringInput `pulumi:"key"`
-	// Label value.
+	// (String) Label value.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -20545,12 +28059,12 @@ func (o GetHybridMonitorDatasDataLabelOutput) ToGetHybridMonitorDatasDataLabelOu
 	return o
 }
 
-// Label key.
+// (String) Label key.
 func (o GetHybridMonitorDatasDataLabelOutput) Key() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHybridMonitorDatasDataLabel) string { return v.Key }).(pulumi.StringOutput)
 }
 
-// Label value.
+// (String) Label value.
 func (o GetHybridMonitorDatasDataLabelOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHybridMonitorDatasDataLabel) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -20576,9 +28090,9 @@ func (o GetHybridMonitorDatasDataLabelArrayOutput) Index(i pulumi.IntInput) GetH
 }
 
 type GetHybridMonitorDatasDataValue struct {
-	// The timestamp that indicates the time when the metric value is collected. Unit: seconds.
+	// (String) The timestamp that indicates the time when the metric value is collected. Unit: seconds.
 	Ts string `pulumi:"ts"`
-	// The value of the monitoring indicator.
+	// (String) Label value.
 	Value string `pulumi:"value"`
 }
 
@@ -20594,9 +28108,9 @@ type GetHybridMonitorDatasDataValueInput interface {
 }
 
 type GetHybridMonitorDatasDataValueArgs struct {
-	// The timestamp that indicates the time when the metric value is collected. Unit: seconds.
+	// (String) The timestamp that indicates the time when the metric value is collected. Unit: seconds.
 	Ts pulumi.StringInput `pulumi:"ts"`
-	// The value of the monitoring indicator.
+	// (String) Label value.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -20651,12 +28165,12 @@ func (o GetHybridMonitorDatasDataValueOutput) ToGetHybridMonitorDatasDataValueOu
 	return o
 }
 
-// The timestamp that indicates the time when the metric value is collected. Unit: seconds.
+// (String) The timestamp that indicates the time when the metric value is collected. Unit: seconds.
 func (o GetHybridMonitorDatasDataValueOutput) Ts() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHybridMonitorDatasDataValue) string { return v.Ts }).(pulumi.StringOutput)
 }
 
-// The value of the monitoring indicator.
+// (String) Label value.
 func (o GetHybridMonitorDatasDataValueOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHybridMonitorDatasDataValue) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -20682,17 +28196,17 @@ func (o GetHybridMonitorDatasDataValueArrayOutput) Index(i pulumi.IntInput) GetH
 }
 
 type GetHybridMonitorFcTasksTask struct {
-	// Create the timestamp of the monitoring task. Unit: milliseconds.
+	// (String) Create the timestamp of the monitoring task. Unit: milliseconds.
 	CreateTime string `pulumi:"createTime"`
-	// The ID of the monitoring task.
+	// (String) The ID of the monitoring task.
 	HybridMonitorFcTaskId string `pulumi:"hybridMonitorFcTaskId"`
-	// The ID of the Hybrid Monitor Fc Task. The value formats as `<hybrid_monitor_fc_task_id>:<namespace>`.
+	// (String) The ID of the Hybrid Monitor Fc Task. The value formats as `<hybrid_monitor_fc_task_id>:<namespace>`.
 	Id string `pulumi:"id"`
-	// The index warehouse where the host belongs.
+	// The name of the namespace.
 	Namespace string `pulumi:"namespace"`
-	// The ID of the member account.
+	// (String) The ID of the member account.
 	TargetUserId string `pulumi:"targetUserId"`
-	// The configuration file of the Alibaba Cloud service that you want to monitor by using Hybrid Cloud Monitoring.
+	// (String) The configuration file of the Alibaba Cloud service that you want to monitor by using Hybrid Cloud Monitoring.
 	YarmConfig string `pulumi:"yarmConfig"`
 }
 
@@ -20708,17 +28222,17 @@ type GetHybridMonitorFcTasksTaskInput interface {
 }
 
 type GetHybridMonitorFcTasksTaskArgs struct {
-	// Create the timestamp of the monitoring task. Unit: milliseconds.
+	// (String) Create the timestamp of the monitoring task. Unit: milliseconds.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The ID of the monitoring task.
+	// (String) The ID of the monitoring task.
 	HybridMonitorFcTaskId pulumi.StringInput `pulumi:"hybridMonitorFcTaskId"`
-	// The ID of the Hybrid Monitor Fc Task. The value formats as `<hybrid_monitor_fc_task_id>:<namespace>`.
+	// (String) The ID of the Hybrid Monitor Fc Task. The value formats as `<hybrid_monitor_fc_task_id>:<namespace>`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The index warehouse where the host belongs.
+	// The name of the namespace.
 	Namespace pulumi.StringInput `pulumi:"namespace"`
-	// The ID of the member account.
+	// (String) The ID of the member account.
 	TargetUserId pulumi.StringInput `pulumi:"targetUserId"`
-	// The configuration file of the Alibaba Cloud service that you want to monitor by using Hybrid Cloud Monitoring.
+	// (String) The configuration file of the Alibaba Cloud service that you want to monitor by using Hybrid Cloud Monitoring.
 	YarmConfig pulumi.StringInput `pulumi:"yarmConfig"`
 }
 
@@ -20773,32 +28287,32 @@ func (o GetHybridMonitorFcTasksTaskOutput) ToGetHybridMonitorFcTasksTaskOutputWi
 	return o
 }
 
-// Create the timestamp of the monitoring task. Unit: milliseconds.
+// (String) Create the timestamp of the monitoring task. Unit: milliseconds.
 func (o GetHybridMonitorFcTasksTaskOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHybridMonitorFcTasksTask) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The ID of the monitoring task.
+// (String) The ID of the monitoring task.
 func (o GetHybridMonitorFcTasksTaskOutput) HybridMonitorFcTaskId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHybridMonitorFcTasksTask) string { return v.HybridMonitorFcTaskId }).(pulumi.StringOutput)
 }
 
-// The ID of the Hybrid Monitor Fc Task. The value formats as `<hybrid_monitor_fc_task_id>:<namespace>`.
+// (String) The ID of the Hybrid Monitor Fc Task. The value formats as `<hybrid_monitor_fc_task_id>:<namespace>`.
 func (o GetHybridMonitorFcTasksTaskOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHybridMonitorFcTasksTask) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The index warehouse where the host belongs.
+// The name of the namespace.
 func (o GetHybridMonitorFcTasksTaskOutput) Namespace() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHybridMonitorFcTasksTask) string { return v.Namespace }).(pulumi.StringOutput)
 }
 
-// The ID of the member account.
+// (String) The ID of the member account.
 func (o GetHybridMonitorFcTasksTaskOutput) TargetUserId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHybridMonitorFcTasksTask) string { return v.TargetUserId }).(pulumi.StringOutput)
 }
 
-// The configuration file of the Alibaba Cloud service that you want to monitor by using Hybrid Cloud Monitoring.
+// (String) The configuration file of the Alibaba Cloud service that you want to monitor by using Hybrid Cloud Monitoring.
 func (o GetHybridMonitorFcTasksTaskOutput) YarmConfig() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHybridMonitorFcTasksTask) string { return v.YarmConfig }).(pulumi.StringOutput)
 }
@@ -20826,57 +28340,58 @@ func (o GetHybridMonitorFcTasksTaskArrayOutput) Index(i pulumi.IntInput) GetHybr
 type GetHybridMonitorSlsTasksTask struct {
 	// The tags of the metric import task.
 	AttachLabels []GetHybridMonitorSlsTasksTaskAttachLabel `pulumi:"attachLabels"`
-	// The interval between the cloud monitoring plug-in collecting host monitoring data.
+	// (Int) The interval between the cloud monitoring plug-in collecting host monitoring data.
 	CollectInterval int `pulumi:"collectInterval"`
-	// The address where the cloudmonitor Plug-In collects the monitoring data of the host.
+	// (String) The address where the cloudmonitor Plug-In collects the monitoring data of the host.
 	CollectTargetEndpoint string `pulumi:"collectTargetEndpoint"`
-	// When the cloud monitor Agent collects, the relative path of the collection.
+	// (String) When the cloud monitor Agent collects, the relative path of the collection.
 	CollectTargetPath string `pulumi:"collectTargetPath"`
-	// The type of the monitoring data. Valid values: Spring, Tomcat, Nginx, Tengine, JVM, Redis, MySQL, and AWS.
+	// (String) The type of the monitoring data. Valid values: `Spring`, `Tomcat`, `Nginx`, `Tengine`, `JVM`, `Redis`, `MySQL`, and `AWS`.
 	CollectTargetType string `pulumi:"collectTargetType"`
-	// The timeout period for the cloudmonitor plug-in to collect host monitoring data.
+	// (Int) The timeout period for the cloudmonitor plug-in to collect host monitoring data.
 	CollectTimout int `pulumi:"collectTimout"`
-	// Create the timestamp of the monitoring task. Unit: milliseconds.
+	// (String) Create the timestamp of the monitoring task. Unit: milliseconds.
 	CreateTime string `pulumi:"createTime"`
-	// Monitoring task description.
+	// (String) Monitoring task description.
 	Description string `pulumi:"description"`
-	// Additional information for the instance.
+	// (String) Additional information for the instance.
 	ExtraInfo string `pulumi:"extraInfo"`
-	// The ID of the application Group.
+	// (String) The ID of the application Group.
 	GroupId string `pulumi:"groupId"`
-	// The ID of the monitoring task.
+	// (String) The ID of the monitoring task.
 	HybridMonitorSlsTaskId string `pulumi:"hybridMonitorSlsTaskId"`
-	// The ID of the Hybrid Monitor Sls Task.
+	// (String) The ID of the Hybrid Monitor Sls Task.
 	Id string `pulumi:"id"`
-	// A list of instances where monitoring data is collected in batches.
+	// (List) A list of instances where monitoring data is collected in batches.
 	Instances []string `pulumi:"instances"`
-	// The path where on-premises log data is stored. On-premises log data is stored in the specified path of the host where CloudMonitor is deployed.
+	// (String) The path where on-premises log data is stored. On-premises log data is stored in the specified path of the host where CloudMonitor is deployed.
 	LogFilePath string `pulumi:"logFilePath"`
-	// Local Log Monitoring and calculation method.
+	// (String) Local Log Monitoring and calculation method.
 	LogProcess string `pulumi:"logProcess"`
-	// The sample on-premises log.
+	// (String) The sample on-premises log.
 	LogSample string `pulumi:"logSample"`
-	// The local log data is divided according to different matching patterns.
+	// (String) The local log data is divided according to different matching patterns.
 	LogSplit string `pulumi:"logSplit"`
-	// The filter condition of the instance of the monitoring task.
+	// (String) The filter condition of the instance of the monitoring task.
 	MatchExpressRelation string `pulumi:"matchExpressRelation"`
 	// The matching condition of the instance in the application Group.
 	MatchExpresses []GetHybridMonitorSlsTasksTaskMatchExpress `pulumi:"matchExpresses"`
-	// The namespace to which the host belongs.
+	// The name of the namespace.
 	Namespace string `pulumi:"namespace"`
-	// The network type of the host.
+	// (String) The network type of the host.
 	NetworkType string `pulumi:"networkType"`
-	// The configurations of the logs that are imported from Log Service.
+	// (String) The configurations of the logs that are imported from Log Service.
 	SlsProcess string `pulumi:"slsProcess"`
 	// The configurations of the logs that are imported from Log Service.
 	SlsProcessConfigs []GetHybridMonitorSlsTasksTaskSlsProcessConfig `pulumi:"slsProcessConfigs"`
-	// The name of the metric import task.
+	// (String) The name of the metric import task.
 	TaskName string `pulumi:"taskName"`
-	// Monitoring Task type.
+	// (String) Monitoring Task type.
 	TaskType string `pulumi:"taskType"`
-	// The region where the host resides.
+	// (String) The region where the host resides.
 	UploadRegion string `pulumi:"uploadRegion"`
-	YarmConfig   string `pulumi:"yarmConfig"`
+	// (String) The configuration file of the Alibaba Cloud service that you want to monitor by using Hybrid Cloud Monitoring.
+	YarmConfig string `pulumi:"yarmConfig"`
 }
 
 // GetHybridMonitorSlsTasksTaskInput is an input type that accepts GetHybridMonitorSlsTasksTaskArgs and GetHybridMonitorSlsTasksTaskOutput values.
@@ -20893,57 +28408,58 @@ type GetHybridMonitorSlsTasksTaskInput interface {
 type GetHybridMonitorSlsTasksTaskArgs struct {
 	// The tags of the metric import task.
 	AttachLabels GetHybridMonitorSlsTasksTaskAttachLabelArrayInput `pulumi:"attachLabels"`
-	// The interval between the cloud monitoring plug-in collecting host monitoring data.
+	// (Int) The interval between the cloud monitoring plug-in collecting host monitoring data.
 	CollectInterval pulumi.IntInput `pulumi:"collectInterval"`
-	// The address where the cloudmonitor Plug-In collects the monitoring data of the host.
+	// (String) The address where the cloudmonitor Plug-In collects the monitoring data of the host.
 	CollectTargetEndpoint pulumi.StringInput `pulumi:"collectTargetEndpoint"`
-	// When the cloud monitor Agent collects, the relative path of the collection.
+	// (String) When the cloud monitor Agent collects, the relative path of the collection.
 	CollectTargetPath pulumi.StringInput `pulumi:"collectTargetPath"`
-	// The type of the monitoring data. Valid values: Spring, Tomcat, Nginx, Tengine, JVM, Redis, MySQL, and AWS.
+	// (String) The type of the monitoring data. Valid values: `Spring`, `Tomcat`, `Nginx`, `Tengine`, `JVM`, `Redis`, `MySQL`, and `AWS`.
 	CollectTargetType pulumi.StringInput `pulumi:"collectTargetType"`
-	// The timeout period for the cloudmonitor plug-in to collect host monitoring data.
+	// (Int) The timeout period for the cloudmonitor plug-in to collect host monitoring data.
 	CollectTimout pulumi.IntInput `pulumi:"collectTimout"`
-	// Create the timestamp of the monitoring task. Unit: milliseconds.
+	// (String) Create the timestamp of the monitoring task. Unit: milliseconds.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// Monitoring task description.
+	// (String) Monitoring task description.
 	Description pulumi.StringInput `pulumi:"description"`
-	// Additional information for the instance.
+	// (String) Additional information for the instance.
 	ExtraInfo pulumi.StringInput `pulumi:"extraInfo"`
-	// The ID of the application Group.
+	// (String) The ID of the application Group.
 	GroupId pulumi.StringInput `pulumi:"groupId"`
-	// The ID of the monitoring task.
+	// (String) The ID of the monitoring task.
 	HybridMonitorSlsTaskId pulumi.StringInput `pulumi:"hybridMonitorSlsTaskId"`
-	// The ID of the Hybrid Monitor Sls Task.
+	// (String) The ID of the Hybrid Monitor Sls Task.
 	Id pulumi.StringInput `pulumi:"id"`
-	// A list of instances where monitoring data is collected in batches.
+	// (List) A list of instances where monitoring data is collected in batches.
 	Instances pulumi.StringArrayInput `pulumi:"instances"`
-	// The path where on-premises log data is stored. On-premises log data is stored in the specified path of the host where CloudMonitor is deployed.
+	// (String) The path where on-premises log data is stored. On-premises log data is stored in the specified path of the host where CloudMonitor is deployed.
 	LogFilePath pulumi.StringInput `pulumi:"logFilePath"`
-	// Local Log Monitoring and calculation method.
+	// (String) Local Log Monitoring and calculation method.
 	LogProcess pulumi.StringInput `pulumi:"logProcess"`
-	// The sample on-premises log.
+	// (String) The sample on-premises log.
 	LogSample pulumi.StringInput `pulumi:"logSample"`
-	// The local log data is divided according to different matching patterns.
+	// (String) The local log data is divided according to different matching patterns.
 	LogSplit pulumi.StringInput `pulumi:"logSplit"`
-	// The filter condition of the instance of the monitoring task.
+	// (String) The filter condition of the instance of the monitoring task.
 	MatchExpressRelation pulumi.StringInput `pulumi:"matchExpressRelation"`
 	// The matching condition of the instance in the application Group.
 	MatchExpresses GetHybridMonitorSlsTasksTaskMatchExpressArrayInput `pulumi:"matchExpresses"`
-	// The namespace to which the host belongs.
+	// The name of the namespace.
 	Namespace pulumi.StringInput `pulumi:"namespace"`
-	// The network type of the host.
+	// (String) The network type of the host.
 	NetworkType pulumi.StringInput `pulumi:"networkType"`
-	// The configurations of the logs that are imported from Log Service.
+	// (String) The configurations of the logs that are imported from Log Service.
 	SlsProcess pulumi.StringInput `pulumi:"slsProcess"`
 	// The configurations of the logs that are imported from Log Service.
 	SlsProcessConfigs GetHybridMonitorSlsTasksTaskSlsProcessConfigArrayInput `pulumi:"slsProcessConfigs"`
-	// The name of the metric import task.
+	// (String) The name of the metric import task.
 	TaskName pulumi.StringInput `pulumi:"taskName"`
-	// Monitoring Task type.
+	// (String) Monitoring Task type.
 	TaskType pulumi.StringInput `pulumi:"taskType"`
-	// The region where the host resides.
+	// (String) The region where the host resides.
 	UploadRegion pulumi.StringInput `pulumi:"uploadRegion"`
-	YarmConfig   pulumi.StringInput `pulumi:"yarmConfig"`
+	// (String) The configuration file of the Alibaba Cloud service that you want to monitor by using Hybrid Cloud Monitoring.
+	YarmConfig pulumi.StringInput `pulumi:"yarmConfig"`
 }
 
 func (GetHybridMonitorSlsTasksTaskArgs) ElementType() reflect.Type {
@@ -21002,87 +28518,87 @@ func (o GetHybridMonitorSlsTasksTaskOutput) AttachLabels() GetHybridMonitorSlsTa
 	return o.ApplyT(func(v GetHybridMonitorSlsTasksTask) []GetHybridMonitorSlsTasksTaskAttachLabel { return v.AttachLabels }).(GetHybridMonitorSlsTasksTaskAttachLabelArrayOutput)
 }
 
-// The interval between the cloud monitoring plug-in collecting host monitoring data.
+// (Int) The interval between the cloud monitoring plug-in collecting host monitoring data.
 func (o GetHybridMonitorSlsTasksTaskOutput) CollectInterval() pulumi.IntOutput {
 	return o.ApplyT(func(v GetHybridMonitorSlsTasksTask) int { return v.CollectInterval }).(pulumi.IntOutput)
 }
 
-// The address where the cloudmonitor Plug-In collects the monitoring data of the host.
+// (String) The address where the cloudmonitor Plug-In collects the monitoring data of the host.
 func (o GetHybridMonitorSlsTasksTaskOutput) CollectTargetEndpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHybridMonitorSlsTasksTask) string { return v.CollectTargetEndpoint }).(pulumi.StringOutput)
 }
 
-// When the cloud monitor Agent collects, the relative path of the collection.
+// (String) When the cloud monitor Agent collects, the relative path of the collection.
 func (o GetHybridMonitorSlsTasksTaskOutput) CollectTargetPath() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHybridMonitorSlsTasksTask) string { return v.CollectTargetPath }).(pulumi.StringOutput)
 }
 
-// The type of the monitoring data. Valid values: Spring, Tomcat, Nginx, Tengine, JVM, Redis, MySQL, and AWS.
+// (String) The type of the monitoring data. Valid values: `Spring`, `Tomcat`, `Nginx`, `Tengine`, `JVM`, `Redis`, `MySQL`, and `AWS`.
 func (o GetHybridMonitorSlsTasksTaskOutput) CollectTargetType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHybridMonitorSlsTasksTask) string { return v.CollectTargetType }).(pulumi.StringOutput)
 }
 
-// The timeout period for the cloudmonitor plug-in to collect host monitoring data.
+// (Int) The timeout period for the cloudmonitor plug-in to collect host monitoring data.
 func (o GetHybridMonitorSlsTasksTaskOutput) CollectTimout() pulumi.IntOutput {
 	return o.ApplyT(func(v GetHybridMonitorSlsTasksTask) int { return v.CollectTimout }).(pulumi.IntOutput)
 }
 
-// Create the timestamp of the monitoring task. Unit: milliseconds.
+// (String) Create the timestamp of the monitoring task. Unit: milliseconds.
 func (o GetHybridMonitorSlsTasksTaskOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHybridMonitorSlsTasksTask) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// Monitoring task description.
+// (String) Monitoring task description.
 func (o GetHybridMonitorSlsTasksTaskOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHybridMonitorSlsTasksTask) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// Additional information for the instance.
+// (String) Additional information for the instance.
 func (o GetHybridMonitorSlsTasksTaskOutput) ExtraInfo() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHybridMonitorSlsTasksTask) string { return v.ExtraInfo }).(pulumi.StringOutput)
 }
 
-// The ID of the application Group.
+// (String) The ID of the application Group.
 func (o GetHybridMonitorSlsTasksTaskOutput) GroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHybridMonitorSlsTasksTask) string { return v.GroupId }).(pulumi.StringOutput)
 }
 
-// The ID of the monitoring task.
+// (String) The ID of the monitoring task.
 func (o GetHybridMonitorSlsTasksTaskOutput) HybridMonitorSlsTaskId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHybridMonitorSlsTasksTask) string { return v.HybridMonitorSlsTaskId }).(pulumi.StringOutput)
 }
 
-// The ID of the Hybrid Monitor Sls Task.
+// (String) The ID of the Hybrid Monitor Sls Task.
 func (o GetHybridMonitorSlsTasksTaskOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHybridMonitorSlsTasksTask) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of instances where monitoring data is collected in batches.
+// (List) A list of instances where monitoring data is collected in batches.
 func (o GetHybridMonitorSlsTasksTaskOutput) Instances() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetHybridMonitorSlsTasksTask) []string { return v.Instances }).(pulumi.StringArrayOutput)
 }
 
-// The path where on-premises log data is stored. On-premises log data is stored in the specified path of the host where CloudMonitor is deployed.
+// (String) The path where on-premises log data is stored. On-premises log data is stored in the specified path of the host where CloudMonitor is deployed.
 func (o GetHybridMonitorSlsTasksTaskOutput) LogFilePath() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHybridMonitorSlsTasksTask) string { return v.LogFilePath }).(pulumi.StringOutput)
 }
 
-// Local Log Monitoring and calculation method.
+// (String) Local Log Monitoring and calculation method.
 func (o GetHybridMonitorSlsTasksTaskOutput) LogProcess() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHybridMonitorSlsTasksTask) string { return v.LogProcess }).(pulumi.StringOutput)
 }
 
-// The sample on-premises log.
+// (String) The sample on-premises log.
 func (o GetHybridMonitorSlsTasksTaskOutput) LogSample() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHybridMonitorSlsTasksTask) string { return v.LogSample }).(pulumi.StringOutput)
 }
 
-// The local log data is divided according to different matching patterns.
+// (String) The local log data is divided according to different matching patterns.
 func (o GetHybridMonitorSlsTasksTaskOutput) LogSplit() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHybridMonitorSlsTasksTask) string { return v.LogSplit }).(pulumi.StringOutput)
 }
 
-// The filter condition of the instance of the monitoring task.
+// (String) The filter condition of the instance of the monitoring task.
 func (o GetHybridMonitorSlsTasksTaskOutput) MatchExpressRelation() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHybridMonitorSlsTasksTask) string { return v.MatchExpressRelation }).(pulumi.StringOutput)
 }
@@ -21094,17 +28610,17 @@ func (o GetHybridMonitorSlsTasksTaskOutput) MatchExpresses() GetHybridMonitorSls
 	}).(GetHybridMonitorSlsTasksTaskMatchExpressArrayOutput)
 }
 
-// The namespace to which the host belongs.
+// The name of the namespace.
 func (o GetHybridMonitorSlsTasksTaskOutput) Namespace() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHybridMonitorSlsTasksTask) string { return v.Namespace }).(pulumi.StringOutput)
 }
 
-// The network type of the host.
+// (String) The network type of the host.
 func (o GetHybridMonitorSlsTasksTaskOutput) NetworkType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHybridMonitorSlsTasksTask) string { return v.NetworkType }).(pulumi.StringOutput)
 }
 
-// The configurations of the logs that are imported from Log Service.
+// (String) The configurations of the logs that are imported from Log Service.
 func (o GetHybridMonitorSlsTasksTaskOutput) SlsProcess() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHybridMonitorSlsTasksTask) string { return v.SlsProcess }).(pulumi.StringOutput)
 }
@@ -21116,21 +28632,22 @@ func (o GetHybridMonitorSlsTasksTaskOutput) SlsProcessConfigs() GetHybridMonitor
 	}).(GetHybridMonitorSlsTasksTaskSlsProcessConfigArrayOutput)
 }
 
-// The name of the metric import task.
+// (String) The name of the metric import task.
 func (o GetHybridMonitorSlsTasksTaskOutput) TaskName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHybridMonitorSlsTasksTask) string { return v.TaskName }).(pulumi.StringOutput)
 }
 
-// Monitoring Task type.
+// (String) Monitoring Task type.
 func (o GetHybridMonitorSlsTasksTaskOutput) TaskType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHybridMonitorSlsTasksTask) string { return v.TaskType }).(pulumi.StringOutput)
 }
 
-// The region where the host resides.
+// (String) The region where the host resides.
 func (o GetHybridMonitorSlsTasksTaskOutput) UploadRegion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHybridMonitorSlsTasksTask) string { return v.UploadRegion }).(pulumi.StringOutput)
 }
 
+// (String) The configuration file of the Alibaba Cloud service that you want to monitor by using Hybrid Cloud Monitoring.
 func (o GetHybridMonitorSlsTasksTaskOutput) YarmConfig() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHybridMonitorSlsTasksTask) string { return v.YarmConfig }).(pulumi.StringOutput)
 }
@@ -21156,9 +28673,9 @@ func (o GetHybridMonitorSlsTasksTaskArrayOutput) Index(i pulumi.IntInput) GetHyb
 }
 
 type GetHybridMonitorSlsTasksTaskAttachLabel struct {
-	// The key of the tag.
+	// (String) The name of the instance.
 	Name string `pulumi:"name"`
-	// The value of the tag.
+	// (String) The value of the key that is used to filter logs imported from Log Service.
 	Value string `pulumi:"value"`
 }
 
@@ -21174,9 +28691,9 @@ type GetHybridMonitorSlsTasksTaskAttachLabelInput interface {
 }
 
 type GetHybridMonitorSlsTasksTaskAttachLabelArgs struct {
-	// The key of the tag.
+	// (String) The name of the instance.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The value of the tag.
+	// (String) The value of the key that is used to filter logs imported from Log Service.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -21231,12 +28748,12 @@ func (o GetHybridMonitorSlsTasksTaskAttachLabelOutput) ToGetHybridMonitorSlsTask
 	return o
 }
 
-// The key of the tag.
+// (String) The name of the instance.
 func (o GetHybridMonitorSlsTasksTaskAttachLabelOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHybridMonitorSlsTasksTaskAttachLabel) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The value of the tag.
+// (String) The value of the key that is used to filter logs imported from Log Service.
 func (o GetHybridMonitorSlsTasksTaskAttachLabelOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHybridMonitorSlsTasksTaskAttachLabel) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -21262,11 +28779,11 @@ func (o GetHybridMonitorSlsTasksTaskAttachLabelArrayOutput) Index(i pulumi.IntIn
 }
 
 type GetHybridMonitorSlsTasksTaskMatchExpress struct {
-	// The method that is used to match the instance name.
+	// (String) The function that is used to aggregate log data within a statistical period.
 	Function string `pulumi:"function"`
-	// The name of the instance.
+	// (String) The name of the instance.
 	Name string `pulumi:"name"`
-	// The keyword that corresponds to the instance name.
+	// (String) The value of the key that is used to filter logs imported from Log Service.
 	Value string `pulumi:"value"`
 }
 
@@ -21282,11 +28799,11 @@ type GetHybridMonitorSlsTasksTaskMatchExpressInput interface {
 }
 
 type GetHybridMonitorSlsTasksTaskMatchExpressArgs struct {
-	// The method that is used to match the instance name.
+	// (String) The function that is used to aggregate log data within a statistical period.
 	Function pulumi.StringInput `pulumi:"function"`
-	// The name of the instance.
+	// (String) The name of the instance.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The keyword that corresponds to the instance name.
+	// (String) The value of the key that is used to filter logs imported from Log Service.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -21341,17 +28858,17 @@ func (o GetHybridMonitorSlsTasksTaskMatchExpressOutput) ToGetHybridMonitorSlsTas
 	return o
 }
 
-// The method that is used to match the instance name.
+// (String) The function that is used to aggregate log data within a statistical period.
 func (o GetHybridMonitorSlsTasksTaskMatchExpressOutput) Function() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHybridMonitorSlsTasksTaskMatchExpress) string { return v.Function }).(pulumi.StringOutput)
 }
 
-// The name of the instance.
+// (String) The name of the instance.
 func (o GetHybridMonitorSlsTasksTaskMatchExpressOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHybridMonitorSlsTasksTaskMatchExpress) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The keyword that corresponds to the instance name.
+// (String) The value of the key that is used to filter logs imported from Log Service.
 func (o GetHybridMonitorSlsTasksTaskMatchExpressOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHybridMonitorSlsTasksTaskMatchExpress) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -21377,6 +28894,7 @@ func (o GetHybridMonitorSlsTasksTaskMatchExpressArrayOutput) Index(i pulumi.IntI
 }
 
 type GetHybridMonitorSlsTasksTaskSlsProcessConfig struct {
+	// (String) The extended field that specifies the result of basic operations that are performed on aggregation results.
 	Expresses []GetHybridMonitorSlsTasksTaskSlsProcessConfigExpress `pulumi:"expresses"`
 	// The conditions that are used to filter logs imported from Log Service.
 	Filters []GetHybridMonitorSlsTasksTaskSlsProcessConfigFilter `pulumi:"filters"`
@@ -21398,6 +28916,7 @@ type GetHybridMonitorSlsTasksTaskSlsProcessConfigInput interface {
 }
 
 type GetHybridMonitorSlsTasksTaskSlsProcessConfigArgs struct {
+	// (String) The extended field that specifies the result of basic operations that are performed on aggregation results.
 	Expresses GetHybridMonitorSlsTasksTaskSlsProcessConfigExpressArrayInput `pulumi:"expresses"`
 	// The conditions that are used to filter logs imported from Log Service.
 	Filters GetHybridMonitorSlsTasksTaskSlsProcessConfigFilterArrayInput `pulumi:"filters"`
@@ -21458,6 +28977,7 @@ func (o GetHybridMonitorSlsTasksTaskSlsProcessConfigOutput) ToGetHybridMonitorSl
 	return o
 }
 
+// (String) The extended field that specifies the result of basic operations that are performed on aggregation results.
 func (o GetHybridMonitorSlsTasksTaskSlsProcessConfigOutput) Expresses() GetHybridMonitorSlsTasksTaskSlsProcessConfigExpressArrayOutput {
 	return o.ApplyT(func(v GetHybridMonitorSlsTasksTaskSlsProcessConfig) []GetHybridMonitorSlsTasksTaskSlsProcessConfigExpress {
 		return v.Expresses
@@ -21506,7 +29026,9 @@ func (o GetHybridMonitorSlsTasksTaskSlsProcessConfigArrayOutput) Index(i pulumi.
 }
 
 type GetHybridMonitorSlsTasksTaskSlsProcessConfigExpress struct {
-	Alias   string `pulumi:"alias"`
+	// (String) The alias of the aggregation result.
+	Alias string `pulumi:"alias"`
+	// (String) The extended field that specifies the result of basic operations that are performed on aggregation results.
 	Express string `pulumi:"express"`
 }
 
@@ -21522,7 +29044,9 @@ type GetHybridMonitorSlsTasksTaskSlsProcessConfigExpressInput interface {
 }
 
 type GetHybridMonitorSlsTasksTaskSlsProcessConfigExpressArgs struct {
-	Alias   pulumi.StringInput `pulumi:"alias"`
+	// (String) The alias of the aggregation result.
+	Alias pulumi.StringInput `pulumi:"alias"`
+	// (String) The extended field that specifies the result of basic operations that are performed on aggregation results.
 	Express pulumi.StringInput `pulumi:"express"`
 }
 
@@ -21577,10 +29101,12 @@ func (o GetHybridMonitorSlsTasksTaskSlsProcessConfigExpressOutput) ToGetHybridMo
 	return o
 }
 
+// (String) The alias of the aggregation result.
 func (o GetHybridMonitorSlsTasksTaskSlsProcessConfigExpressOutput) Alias() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHybridMonitorSlsTasksTaskSlsProcessConfigExpress) string { return v.Alias }).(pulumi.StringOutput)
 }
 
+// (String) The extended field that specifies the result of basic operations that are performed on aggregation results.
 func (o GetHybridMonitorSlsTasksTaskSlsProcessConfigExpressOutput) Express() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHybridMonitorSlsTasksTaskSlsProcessConfigExpress) string { return v.Express }).(pulumi.StringOutput)
 }
@@ -21608,7 +29134,7 @@ func (o GetHybridMonitorSlsTasksTaskSlsProcessConfigExpressArrayOutput) Index(i 
 type GetHybridMonitorSlsTasksTaskSlsProcessConfigFilter struct {
 	// The conditions that are used to filter logs imported from Log Service.
 	Filters []GetHybridMonitorSlsTasksTaskSlsProcessConfigFilterFilter `pulumi:"filters"`
-	// The relationship between multiple filter conditions.
+	// (String) The relationship between multiple filter conditions.
 	Relation string `pulumi:"relation"`
 }
 
@@ -21626,7 +29152,7 @@ type GetHybridMonitorSlsTasksTaskSlsProcessConfigFilterInput interface {
 type GetHybridMonitorSlsTasksTaskSlsProcessConfigFilterArgs struct {
 	// The conditions that are used to filter logs imported from Log Service.
 	Filters GetHybridMonitorSlsTasksTaskSlsProcessConfigFilterFilterArrayInput `pulumi:"filters"`
-	// The relationship between multiple filter conditions.
+	// (String) The relationship between multiple filter conditions.
 	Relation pulumi.StringInput `pulumi:"relation"`
 }
 
@@ -21688,7 +29214,7 @@ func (o GetHybridMonitorSlsTasksTaskSlsProcessConfigFilterOutput) Filters() GetH
 	}).(GetHybridMonitorSlsTasksTaskSlsProcessConfigFilterFilterArrayOutput)
 }
 
-// The relationship between multiple filter conditions.
+// (String) The relationship between multiple filter conditions.
 func (o GetHybridMonitorSlsTasksTaskSlsProcessConfigFilterOutput) Relation() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHybridMonitorSlsTasksTaskSlsProcessConfigFilter) string { return v.Relation }).(pulumi.StringOutput)
 }
@@ -21714,10 +29240,12 @@ func (o GetHybridMonitorSlsTasksTaskSlsProcessConfigFilterArrayOutput) Index(i p
 }
 
 type GetHybridMonitorSlsTasksTaskSlsProcessConfigFilterFilter struct {
-	// The method that is used to filter logs imported from Log Service.
-	Operator   string `pulumi:"operator"`
+	// (String) The method that is used to filter logs imported from Log Service.
+	Operator string `pulumi:"operator"`
+	// (String) The name of the key that is used to aggregate logs imported from Log Service.
 	SlsKeyName string `pulumi:"slsKeyName"`
-	Value      string `pulumi:"value"`
+	// (String) The value of the key that is used to filter logs imported from Log Service.
+	Value string `pulumi:"value"`
 }
 
 // GetHybridMonitorSlsTasksTaskSlsProcessConfigFilterFilterInput is an input type that accepts GetHybridMonitorSlsTasksTaskSlsProcessConfigFilterFilterArgs and GetHybridMonitorSlsTasksTaskSlsProcessConfigFilterFilterOutput values.
@@ -21732,10 +29260,12 @@ type GetHybridMonitorSlsTasksTaskSlsProcessConfigFilterFilterInput interface {
 }
 
 type GetHybridMonitorSlsTasksTaskSlsProcessConfigFilterFilterArgs struct {
-	// The method that is used to filter logs imported from Log Service.
-	Operator   pulumi.StringInput `pulumi:"operator"`
+	// (String) The method that is used to filter logs imported from Log Service.
+	Operator pulumi.StringInput `pulumi:"operator"`
+	// (String) The name of the key that is used to aggregate logs imported from Log Service.
 	SlsKeyName pulumi.StringInput `pulumi:"slsKeyName"`
-	Value      pulumi.StringInput `pulumi:"value"`
+	// (String) The value of the key that is used to filter logs imported from Log Service.
+	Value pulumi.StringInput `pulumi:"value"`
 }
 
 func (GetHybridMonitorSlsTasksTaskSlsProcessConfigFilterFilterArgs) ElementType() reflect.Type {
@@ -21789,15 +29319,17 @@ func (o GetHybridMonitorSlsTasksTaskSlsProcessConfigFilterFilterOutput) ToGetHyb
 	return o
 }
 
-// The method that is used to filter logs imported from Log Service.
+// (String) The method that is used to filter logs imported from Log Service.
 func (o GetHybridMonitorSlsTasksTaskSlsProcessConfigFilterFilterOutput) Operator() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHybridMonitorSlsTasksTaskSlsProcessConfigFilterFilter) string { return v.Operator }).(pulumi.StringOutput)
 }
 
+// (String) The name of the key that is used to aggregate logs imported from Log Service.
 func (o GetHybridMonitorSlsTasksTaskSlsProcessConfigFilterFilterOutput) SlsKeyName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHybridMonitorSlsTasksTaskSlsProcessConfigFilterFilter) string { return v.SlsKeyName }).(pulumi.StringOutput)
 }
 
+// (String) The value of the key that is used to filter logs imported from Log Service.
 func (o GetHybridMonitorSlsTasksTaskSlsProcessConfigFilterFilterOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHybridMonitorSlsTasksTaskSlsProcessConfigFilterFilter) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -21823,7 +29355,9 @@ func (o GetHybridMonitorSlsTasksTaskSlsProcessConfigFilterFilterArrayOutput) Ind
 }
 
 type GetHybridMonitorSlsTasksTaskSlsProcessConfigGroupBy struct {
-	Alias      string `pulumi:"alias"`
+	// (String) The alias of the aggregation result.
+	Alias string `pulumi:"alias"`
+	// (String) The name of the key that is used to aggregate logs imported from Log Service.
 	SlsKeyName string `pulumi:"slsKeyName"`
 }
 
@@ -21839,7 +29373,9 @@ type GetHybridMonitorSlsTasksTaskSlsProcessConfigGroupByInput interface {
 }
 
 type GetHybridMonitorSlsTasksTaskSlsProcessConfigGroupByArgs struct {
-	Alias      pulumi.StringInput `pulumi:"alias"`
+	// (String) The alias of the aggregation result.
+	Alias pulumi.StringInput `pulumi:"alias"`
+	// (String) The name of the key that is used to aggregate logs imported from Log Service.
 	SlsKeyName pulumi.StringInput `pulumi:"slsKeyName"`
 }
 
@@ -21894,10 +29430,12 @@ func (o GetHybridMonitorSlsTasksTaskSlsProcessConfigGroupByOutput) ToGetHybridMo
 	return o
 }
 
+// (String) The alias of the aggregation result.
 func (o GetHybridMonitorSlsTasksTaskSlsProcessConfigGroupByOutput) Alias() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHybridMonitorSlsTasksTaskSlsProcessConfigGroupBy) string { return v.Alias }).(pulumi.StringOutput)
 }
 
+// (String) The name of the key that is used to aggregate logs imported from Log Service.
 func (o GetHybridMonitorSlsTasksTaskSlsProcessConfigGroupByOutput) SlsKeyName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHybridMonitorSlsTasksTaskSlsProcessConfigGroupBy) string { return v.SlsKeyName }).(pulumi.StringOutput)
 }
@@ -21923,13 +29461,16 @@ func (o GetHybridMonitorSlsTasksTaskSlsProcessConfigGroupByArrayOutput) Index(i 
 }
 
 type GetHybridMonitorSlsTasksTaskSlsProcessConfigStatistic struct {
-	Alias    string `pulumi:"alias"`
+	// (String) The alias of the aggregation result.
+	Alias string `pulumi:"alias"`
+	// (String) The function that is used to aggregate log data within a statistical period.
 	Function string `pulumi:"function"`
-	// The value of the function that is used to aggregate logs imported from Log Service.
+	// (String) The value of the function that is used to aggregate logs imported from Log Service.
 	ParameterOne string `pulumi:"parameterOne"`
-	// The value of the function that is used to aggregate logs imported from Log Service.
+	// (String) The value of the function that is used to aggregate logs imported from Log Service.
 	ParameterTwo string `pulumi:"parameterTwo"`
-	SlsKeyName   string `pulumi:"slsKeyName"`
+	// (String) The name of the key that is used to aggregate logs imported from Log Service.
+	SlsKeyName string `pulumi:"slsKeyName"`
 }
 
 // GetHybridMonitorSlsTasksTaskSlsProcessConfigStatisticInput is an input type that accepts GetHybridMonitorSlsTasksTaskSlsProcessConfigStatisticArgs and GetHybridMonitorSlsTasksTaskSlsProcessConfigStatisticOutput values.
@@ -21944,13 +29485,16 @@ type GetHybridMonitorSlsTasksTaskSlsProcessConfigStatisticInput interface {
 }
 
 type GetHybridMonitorSlsTasksTaskSlsProcessConfigStatisticArgs struct {
-	Alias    pulumi.StringInput `pulumi:"alias"`
+	// (String) The alias of the aggregation result.
+	Alias pulumi.StringInput `pulumi:"alias"`
+	// (String) The function that is used to aggregate log data within a statistical period.
 	Function pulumi.StringInput `pulumi:"function"`
-	// The value of the function that is used to aggregate logs imported from Log Service.
+	// (String) The value of the function that is used to aggregate logs imported from Log Service.
 	ParameterOne pulumi.StringInput `pulumi:"parameterOne"`
-	// The value of the function that is used to aggregate logs imported from Log Service.
+	// (String) The value of the function that is used to aggregate logs imported from Log Service.
 	ParameterTwo pulumi.StringInput `pulumi:"parameterTwo"`
-	SlsKeyName   pulumi.StringInput `pulumi:"slsKeyName"`
+	// (String) The name of the key that is used to aggregate logs imported from Log Service.
+	SlsKeyName pulumi.StringInput `pulumi:"slsKeyName"`
 }
 
 func (GetHybridMonitorSlsTasksTaskSlsProcessConfigStatisticArgs) ElementType() reflect.Type {
@@ -22004,24 +29548,27 @@ func (o GetHybridMonitorSlsTasksTaskSlsProcessConfigStatisticOutput) ToGetHybrid
 	return o
 }
 
+// (String) The alias of the aggregation result.
 func (o GetHybridMonitorSlsTasksTaskSlsProcessConfigStatisticOutput) Alias() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHybridMonitorSlsTasksTaskSlsProcessConfigStatistic) string { return v.Alias }).(pulumi.StringOutput)
 }
 
+// (String) The function that is used to aggregate log data within a statistical period.
 func (o GetHybridMonitorSlsTasksTaskSlsProcessConfigStatisticOutput) Function() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHybridMonitorSlsTasksTaskSlsProcessConfigStatistic) string { return v.Function }).(pulumi.StringOutput)
 }
 
-// The value of the function that is used to aggregate logs imported from Log Service.
+// (String) The value of the function that is used to aggregate logs imported from Log Service.
 func (o GetHybridMonitorSlsTasksTaskSlsProcessConfigStatisticOutput) ParameterOne() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHybridMonitorSlsTasksTaskSlsProcessConfigStatistic) string { return v.ParameterOne }).(pulumi.StringOutput)
 }
 
-// The value of the function that is used to aggregate logs imported from Log Service.
+// (String) The value of the function that is used to aggregate logs imported from Log Service.
 func (o GetHybridMonitorSlsTasksTaskSlsProcessConfigStatisticOutput) ParameterTwo() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHybridMonitorSlsTasksTaskSlsProcessConfigStatistic) string { return v.ParameterTwo }).(pulumi.StringOutput)
 }
 
+// (String) The name of the key that is used to aggregate logs imported from Log Service.
 func (o GetHybridMonitorSlsTasksTaskSlsProcessConfigStatisticOutput) SlsKeyName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHybridMonitorSlsTasksTaskSlsProcessConfigStatistic) string { return v.SlsKeyName }).(pulumi.StringOutput)
 }
@@ -22046,33 +29593,212 @@ func (o GetHybridMonitorSlsTasksTaskSlsProcessConfigStatisticArrayOutput) Index(
 	}).(GetHybridMonitorSlsTasksTaskSlsProcessConfigStatisticOutput)
 }
 
+type GetMetricListDatapoint struct {
+	// (Float) The average of the metric values within the statistical period.
+	Average float64 `pulumi:"average"`
+	// (Float) The number of times that the metric value is collected within the statistical period.
+	Count float64 `pulumi:"count"`
+	// (String) The ID of the instance.
+	InstanceId string `pulumi:"instanceId"`
+	// (Float) The maximum metric value within the statistical period.
+	Maximum float64 `pulumi:"maximum"`
+	// The name of the monitoring metric.
+	MetricName string `pulumi:"metricName"`
+	// (Float) The minimum metric value within the statistical period.
+	Minimum float64 `pulumi:"minimum"`
+	// (Float) The sum of the metric values within the statistical period.
+	Sum float64 `pulumi:"sum"`
+	// (String) The timestamp that indicates when the metric value was collected.
+	Timestamp string `pulumi:"timestamp"`
+	// (String) The ID of the Alibaba Cloud user.
+	UserId string `pulumi:"userId"`
+	// (String) The unique identifier of the datapoint.
+	Uuid string `pulumi:"uuid"`
+}
+
+// GetMetricListDatapointInput is an input type that accepts GetMetricListDatapointArgs and GetMetricListDatapointOutput values.
+// You can construct a concrete instance of `GetMetricListDatapointInput` via:
+//
+//	GetMetricListDatapointArgs{...}
+type GetMetricListDatapointInput interface {
+	pulumi.Input
+
+	ToGetMetricListDatapointOutput() GetMetricListDatapointOutput
+	ToGetMetricListDatapointOutputWithContext(context.Context) GetMetricListDatapointOutput
+}
+
+type GetMetricListDatapointArgs struct {
+	// (Float) The average of the metric values within the statistical period.
+	Average pulumi.Float64Input `pulumi:"average"`
+	// (Float) The number of times that the metric value is collected within the statistical period.
+	Count pulumi.Float64Input `pulumi:"count"`
+	// (String) The ID of the instance.
+	InstanceId pulumi.StringInput `pulumi:"instanceId"`
+	// (Float) The maximum metric value within the statistical period.
+	Maximum pulumi.Float64Input `pulumi:"maximum"`
+	// The name of the monitoring metric.
+	MetricName pulumi.StringInput `pulumi:"metricName"`
+	// (Float) The minimum metric value within the statistical period.
+	Minimum pulumi.Float64Input `pulumi:"minimum"`
+	// (Float) The sum of the metric values within the statistical period.
+	Sum pulumi.Float64Input `pulumi:"sum"`
+	// (String) The timestamp that indicates when the metric value was collected.
+	Timestamp pulumi.StringInput `pulumi:"timestamp"`
+	// (String) The ID of the Alibaba Cloud user.
+	UserId pulumi.StringInput `pulumi:"userId"`
+	// (String) The unique identifier of the datapoint.
+	Uuid pulumi.StringInput `pulumi:"uuid"`
+}
+
+func (GetMetricListDatapointArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMetricListDatapoint)(nil)).Elem()
+}
+
+func (i GetMetricListDatapointArgs) ToGetMetricListDatapointOutput() GetMetricListDatapointOutput {
+	return i.ToGetMetricListDatapointOutputWithContext(context.Background())
+}
+
+func (i GetMetricListDatapointArgs) ToGetMetricListDatapointOutputWithContext(ctx context.Context) GetMetricListDatapointOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMetricListDatapointOutput)
+}
+
+// GetMetricListDatapointArrayInput is an input type that accepts GetMetricListDatapointArray and GetMetricListDatapointArrayOutput values.
+// You can construct a concrete instance of `GetMetricListDatapointArrayInput` via:
+//
+//	GetMetricListDatapointArray{ GetMetricListDatapointArgs{...} }
+type GetMetricListDatapointArrayInput interface {
+	pulumi.Input
+
+	ToGetMetricListDatapointArrayOutput() GetMetricListDatapointArrayOutput
+	ToGetMetricListDatapointArrayOutputWithContext(context.Context) GetMetricListDatapointArrayOutput
+}
+
+type GetMetricListDatapointArray []GetMetricListDatapointInput
+
+func (GetMetricListDatapointArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetMetricListDatapoint)(nil)).Elem()
+}
+
+func (i GetMetricListDatapointArray) ToGetMetricListDatapointArrayOutput() GetMetricListDatapointArrayOutput {
+	return i.ToGetMetricListDatapointArrayOutputWithContext(context.Background())
+}
+
+func (i GetMetricListDatapointArray) ToGetMetricListDatapointArrayOutputWithContext(ctx context.Context) GetMetricListDatapointArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMetricListDatapointArrayOutput)
+}
+
+type GetMetricListDatapointOutput struct{ *pulumi.OutputState }
+
+func (GetMetricListDatapointOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMetricListDatapoint)(nil)).Elem()
+}
+
+func (o GetMetricListDatapointOutput) ToGetMetricListDatapointOutput() GetMetricListDatapointOutput {
+	return o
+}
+
+func (o GetMetricListDatapointOutput) ToGetMetricListDatapointOutputWithContext(ctx context.Context) GetMetricListDatapointOutput {
+	return o
+}
+
+// (Float) The average of the metric values within the statistical period.
+func (o GetMetricListDatapointOutput) Average() pulumi.Float64Output {
+	return o.ApplyT(func(v GetMetricListDatapoint) float64 { return v.Average }).(pulumi.Float64Output)
+}
+
+// (Float) The number of times that the metric value is collected within the statistical period.
+func (o GetMetricListDatapointOutput) Count() pulumi.Float64Output {
+	return o.ApplyT(func(v GetMetricListDatapoint) float64 { return v.Count }).(pulumi.Float64Output)
+}
+
+// (String) The ID of the instance.
+func (o GetMetricListDatapointOutput) InstanceId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMetricListDatapoint) string { return v.InstanceId }).(pulumi.StringOutput)
+}
+
+// (Float) The maximum metric value within the statistical period.
+func (o GetMetricListDatapointOutput) Maximum() pulumi.Float64Output {
+	return o.ApplyT(func(v GetMetricListDatapoint) float64 { return v.Maximum }).(pulumi.Float64Output)
+}
+
+// The name of the monitoring metric.
+func (o GetMetricListDatapointOutput) MetricName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMetricListDatapoint) string { return v.MetricName }).(pulumi.StringOutput)
+}
+
+// (Float) The minimum metric value within the statistical period.
+func (o GetMetricListDatapointOutput) Minimum() pulumi.Float64Output {
+	return o.ApplyT(func(v GetMetricListDatapoint) float64 { return v.Minimum }).(pulumi.Float64Output)
+}
+
+// (Float) The sum of the metric values within the statistical period.
+func (o GetMetricListDatapointOutput) Sum() pulumi.Float64Output {
+	return o.ApplyT(func(v GetMetricListDatapoint) float64 { return v.Sum }).(pulumi.Float64Output)
+}
+
+// (String) The timestamp that indicates when the metric value was collected.
+func (o GetMetricListDatapointOutput) Timestamp() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMetricListDatapoint) string { return v.Timestamp }).(pulumi.StringOutput)
+}
+
+// (String) The ID of the Alibaba Cloud user.
+func (o GetMetricListDatapointOutput) UserId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMetricListDatapoint) string { return v.UserId }).(pulumi.StringOutput)
+}
+
+// (String) The unique identifier of the datapoint.
+func (o GetMetricListDatapointOutput) Uuid() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMetricListDatapoint) string { return v.Uuid }).(pulumi.StringOutput)
+}
+
+type GetMetricListDatapointArrayOutput struct{ *pulumi.OutputState }
+
+func (GetMetricListDatapointArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetMetricListDatapoint)(nil)).Elem()
+}
+
+func (o GetMetricListDatapointArrayOutput) ToGetMetricListDatapointArrayOutput() GetMetricListDatapointArrayOutput {
+	return o
+}
+
+func (o GetMetricListDatapointArrayOutput) ToGetMetricListDatapointArrayOutputWithContext(ctx context.Context) GetMetricListDatapointArrayOutput {
+	return o
+}
+
+func (o GetMetricListDatapointArrayOutput) Index(i pulumi.IntInput) GetMetricListDatapointOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetMetricListDatapoint {
+		return vs[0].([]GetMetricListDatapoint)[vs[1].(int)]
+	}).(GetMetricListDatapointOutput)
+}
+
 type GetMetricRuleBlackListsList struct {
-	// Cloud service classification. For example, Redis includes kvstore_standard, kvstore_sharding, and kvstore_splitrw.
+	// Cloud service classification. For example, Redis includes `kvstoreStandard`, `kvstoreSharding`, and `kvstoreSplitrw`.
 	Category string `pulumi:"category"`
-	// The timestamp for creating an alert blacklist policy.Unit: milliseconds.
+	// (String) The timestamp for creating an alert blacklist policy.Unit: milliseconds.
 	CreateTime string `pulumi:"createTime"`
-	// The effective time range of the alert blacklist policy.
+	// (String) The effective time range of the alert blacklist policy.
 	EffectiveTime string `pulumi:"effectiveTime"`
-	// The start timestamp of the alert blacklist policy.Unit: milliseconds.
+	// (String) The start timestamp of the alert blacklist policy.Unit: milliseconds.
 	EnableEndTime string `pulumi:"enableEndTime"`
-	// The end timestamp of the alert blacklist policy.Unit: milliseconds.
+	// (String) The end timestamp of the alert blacklist policy.Unit: milliseconds.
 	EnableStartTime string `pulumi:"enableStartTime"`
-	Id              string `pulumi:"id"`
-	// The list of instances of cloud services specified in the alert blacklist policy.
+	// (String) The ID of the Metric Rule Black List.
+	Id string `pulumi:"id"`
+	// (List) The list of instances of cloud services specified in the alert blacklist policy.
 	Instances []string `pulumi:"instances"`
-	// The status of the alert blacklist policy. Value:-true: enabled.-false: disabled.
+	// (Bool) The status of the alert blacklist policy. Value:-true: enabled.-false: disabled.
 	IsEnable bool `pulumi:"isEnable"`
 	// The first ID of the resource
 	MetricRuleBlackListId string `pulumi:"metricRuleBlackListId"`
-	// The name of the alert blacklist policy.
+	// (String) The name of the alert blacklist policy.
 	MetricRuleBlackListName string `pulumi:"metricRuleBlackListName"`
 	// Monitoring metrics in the instance.
 	Metrics []GetMetricRuleBlackListsListMetric `pulumi:"metrics"`
 	// The data namespace of the cloud service.
 	Namespace string `pulumi:"namespace"`
-	// The effective range of the alert blacklist policy. Value:-USER: The alert blacklist policy only takes effect in the current Alibaba cloud account.-GROUP: The alert blacklist policy takes effect in the specified application GROUP.
+	// (String) The effective range of the alert blacklist policy. Value:-USER: The alert blacklist policy only takes effect in the current Alibaba cloud account.-GROUP: The alert blacklist policy takes effect in the specified application GROUP.
 	ScopeType string `pulumi:"scopeType"`
-	// Application Group ID list. The format is JSON Array.> This parameter is displayed only when 'ScopeType' is 'GROUP.
+	// (List) Application Group ID list. The format is JSON Array. This parameter is displayed only when `ScopeType` is `GROUP`.
 	ScopeValues []string `pulumi:"scopeValues"`
 }
 
@@ -22088,32 +29814,33 @@ type GetMetricRuleBlackListsListInput interface {
 }
 
 type GetMetricRuleBlackListsListArgs struct {
-	// Cloud service classification. For example, Redis includes kvstore_standard, kvstore_sharding, and kvstore_splitrw.
+	// Cloud service classification. For example, Redis includes `kvstoreStandard`, `kvstoreSharding`, and `kvstoreSplitrw`.
 	Category pulumi.StringInput `pulumi:"category"`
-	// The timestamp for creating an alert blacklist policy.Unit: milliseconds.
+	// (String) The timestamp for creating an alert blacklist policy.Unit: milliseconds.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The effective time range of the alert blacklist policy.
+	// (String) The effective time range of the alert blacklist policy.
 	EffectiveTime pulumi.StringInput `pulumi:"effectiveTime"`
-	// The start timestamp of the alert blacklist policy.Unit: milliseconds.
+	// (String) The start timestamp of the alert blacklist policy.Unit: milliseconds.
 	EnableEndTime pulumi.StringInput `pulumi:"enableEndTime"`
-	// The end timestamp of the alert blacklist policy.Unit: milliseconds.
+	// (String) The end timestamp of the alert blacklist policy.Unit: milliseconds.
 	EnableStartTime pulumi.StringInput `pulumi:"enableStartTime"`
-	Id              pulumi.StringInput `pulumi:"id"`
-	// The list of instances of cloud services specified in the alert blacklist policy.
+	// (String) The ID of the Metric Rule Black List.
+	Id pulumi.StringInput `pulumi:"id"`
+	// (List) The list of instances of cloud services specified in the alert blacklist policy.
 	Instances pulumi.StringArrayInput `pulumi:"instances"`
-	// The status of the alert blacklist policy. Value:-true: enabled.-false: disabled.
+	// (Bool) The status of the alert blacklist policy. Value:-true: enabled.-false: disabled.
 	IsEnable pulumi.BoolInput `pulumi:"isEnable"`
 	// The first ID of the resource
 	MetricRuleBlackListId pulumi.StringInput `pulumi:"metricRuleBlackListId"`
-	// The name of the alert blacklist policy.
+	// (String) The name of the alert blacklist policy.
 	MetricRuleBlackListName pulumi.StringInput `pulumi:"metricRuleBlackListName"`
 	// Monitoring metrics in the instance.
 	Metrics GetMetricRuleBlackListsListMetricArrayInput `pulumi:"metrics"`
 	// The data namespace of the cloud service.
 	Namespace pulumi.StringInput `pulumi:"namespace"`
-	// The effective range of the alert blacklist policy. Value:-USER: The alert blacklist policy only takes effect in the current Alibaba cloud account.-GROUP: The alert blacklist policy takes effect in the specified application GROUP.
+	// (String) The effective range of the alert blacklist policy. Value:-USER: The alert blacklist policy only takes effect in the current Alibaba cloud account.-GROUP: The alert blacklist policy takes effect in the specified application GROUP.
 	ScopeType pulumi.StringInput `pulumi:"scopeType"`
-	// Application Group ID list. The format is JSON Array.> This parameter is displayed only when 'ScopeType' is 'GROUP.
+	// (List) Application Group ID list. The format is JSON Array. This parameter is displayed only when `ScopeType` is `GROUP`.
 	ScopeValues pulumi.StringArrayInput `pulumi:"scopeValues"`
 }
 
@@ -22168,41 +29895,42 @@ func (o GetMetricRuleBlackListsListOutput) ToGetMetricRuleBlackListsListOutputWi
 	return o
 }
 
-// Cloud service classification. For example, Redis includes kvstore_standard, kvstore_sharding, and kvstore_splitrw.
+// Cloud service classification. For example, Redis includes `kvstoreStandard`, `kvstoreSharding`, and `kvstoreSplitrw`.
 func (o GetMetricRuleBlackListsListOutput) Category() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMetricRuleBlackListsList) string { return v.Category }).(pulumi.StringOutput)
 }
 
-// The timestamp for creating an alert blacklist policy.Unit: milliseconds.
+// (String) The timestamp for creating an alert blacklist policy.Unit: milliseconds.
 func (o GetMetricRuleBlackListsListOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMetricRuleBlackListsList) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The effective time range of the alert blacklist policy.
+// (String) The effective time range of the alert blacklist policy.
 func (o GetMetricRuleBlackListsListOutput) EffectiveTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMetricRuleBlackListsList) string { return v.EffectiveTime }).(pulumi.StringOutput)
 }
 
-// The start timestamp of the alert blacklist policy.Unit: milliseconds.
+// (String) The start timestamp of the alert blacklist policy.Unit: milliseconds.
 func (o GetMetricRuleBlackListsListOutput) EnableEndTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMetricRuleBlackListsList) string { return v.EnableEndTime }).(pulumi.StringOutput)
 }
 
-// The end timestamp of the alert blacklist policy.Unit: milliseconds.
+// (String) The end timestamp of the alert blacklist policy.Unit: milliseconds.
 func (o GetMetricRuleBlackListsListOutput) EnableStartTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMetricRuleBlackListsList) string { return v.EnableStartTime }).(pulumi.StringOutput)
 }
 
+// (String) The ID of the Metric Rule Black List.
 func (o GetMetricRuleBlackListsListOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMetricRuleBlackListsList) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The list of instances of cloud services specified in the alert blacklist policy.
+// (List) The list of instances of cloud services specified in the alert blacklist policy.
 func (o GetMetricRuleBlackListsListOutput) Instances() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetMetricRuleBlackListsList) []string { return v.Instances }).(pulumi.StringArrayOutput)
 }
 
-// The status of the alert blacklist policy. Value:-true: enabled.-false: disabled.
+// (Bool) The status of the alert blacklist policy. Value:-true: enabled.-false: disabled.
 func (o GetMetricRuleBlackListsListOutput) IsEnable() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetMetricRuleBlackListsList) bool { return v.IsEnable }).(pulumi.BoolOutput)
 }
@@ -22212,7 +29940,7 @@ func (o GetMetricRuleBlackListsListOutput) MetricRuleBlackListId() pulumi.String
 	return o.ApplyT(func(v GetMetricRuleBlackListsList) string { return v.MetricRuleBlackListId }).(pulumi.StringOutput)
 }
 
-// The name of the alert blacklist policy.
+// (String) The name of the alert blacklist policy.
 func (o GetMetricRuleBlackListsListOutput) MetricRuleBlackListName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMetricRuleBlackListsList) string { return v.MetricRuleBlackListName }).(pulumi.StringOutput)
 }
@@ -22227,12 +29955,12 @@ func (o GetMetricRuleBlackListsListOutput) Namespace() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMetricRuleBlackListsList) string { return v.Namespace }).(pulumi.StringOutput)
 }
 
-// The effective range of the alert blacklist policy. Value:-USER: The alert blacklist policy only takes effect in the current Alibaba cloud account.-GROUP: The alert blacklist policy takes effect in the specified application GROUP.
+// (String) The effective range of the alert blacklist policy. Value:-USER: The alert blacklist policy only takes effect in the current Alibaba cloud account.-GROUP: The alert blacklist policy takes effect in the specified application GROUP.
 func (o GetMetricRuleBlackListsListOutput) ScopeType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMetricRuleBlackListsList) string { return v.ScopeType }).(pulumi.StringOutput)
 }
 
-// Application Group ID list. The format is JSON Array.> This parameter is displayed only when 'ScopeType' is 'GROUP.
+// (List) Application Group ID list. The format is JSON Array. This parameter is displayed only when `ScopeType` is `GROUP`.
 func (o GetMetricRuleBlackListsListOutput) ScopeValues() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetMetricRuleBlackListsList) []string { return v.ScopeValues }).(pulumi.StringArrayOutput)
 }
@@ -22258,9 +29986,9 @@ func (o GetMetricRuleBlackListsListArrayOutput) Index(i pulumi.IntInput) GetMetr
 }
 
 type GetMetricRuleBlackListsListMetric struct {
-	// The name of the monitoring indicator.
+	// (String) The name of the monitoring indicator.
 	MetricName string `pulumi:"metricName"`
-	// The extended dimension information of the instance. For example, '{"device":"C:"}' indicates that the blacklist policy is applied to all C disks under the ECS instance.
+	// (String) The extended dimension information of the instance. For example, '{"device":"C:"}' indicates that the blacklist policy is applied to all C disks under the ECS instance.
 	Resource string `pulumi:"resource"`
 }
 
@@ -22276,9 +30004,9 @@ type GetMetricRuleBlackListsListMetricInput interface {
 }
 
 type GetMetricRuleBlackListsListMetricArgs struct {
-	// The name of the monitoring indicator.
+	// (String) The name of the monitoring indicator.
 	MetricName pulumi.StringInput `pulumi:"metricName"`
-	// The extended dimension information of the instance. For example, '{"device":"C:"}' indicates that the blacklist policy is applied to all C disks under the ECS instance.
+	// (String) The extended dimension information of the instance. For example, '{"device":"C:"}' indicates that the blacklist policy is applied to all C disks under the ECS instance.
 	Resource pulumi.StringInput `pulumi:"resource"`
 }
 
@@ -22333,12 +30061,12 @@ func (o GetMetricRuleBlackListsListMetricOutput) ToGetMetricRuleBlackListsListMe
 	return o
 }
 
-// The name of the monitoring indicator.
+// (String) The name of the monitoring indicator.
 func (o GetMetricRuleBlackListsListMetricOutput) MetricName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMetricRuleBlackListsListMetric) string { return v.MetricName }).(pulumi.StringOutput)
 }
 
-// The extended dimension information of the instance. For example, '{"device":"C:"}' indicates that the blacklist policy is applied to all C disks under the ECS instance.
+// (String) The extended dimension information of the instance. For example, '{"device":"C:"}' indicates that the blacklist policy is applied to all C disks under the ECS instance.
 func (o GetMetricRuleBlackListsListMetricOutput) Resource() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMetricRuleBlackListsListMetric) string { return v.Resource }).(pulumi.StringOutput)
 }
@@ -22366,17 +30094,15 @@ func (o GetMetricRuleBlackListsListMetricArrayOutput) Index(i pulumi.IntInput) G
 type GetMetricRuleTemplatesTemplate struct {
 	// The details of alert rules that are generated based on the alert template.
 	AlertTemplates []GetMetricRuleTemplatesTemplateAlertTemplate `pulumi:"alertTemplates"`
-	// The description of the alert template.
+	// (String) The description of the alert template.
 	Description string `pulumi:"description"`
-	// GroupId.
+	// (String) GroupId.
 	GroupId string `pulumi:"groupId"`
-	// The ID of the Metric Rule Template.
+	// (String) The ID of the Metric Rule Template.
 	Id string `pulumi:"id"`
 	// The name of the alert template.
 	MetricRuleTemplateName string `pulumi:"metricRuleTemplateName"`
-	// The version of the alert template.
-	//
-	// > **NOTE:** The version changes with the number of times that the alert template is modified.
+	// (String) The version of the alert template.
 	RestVersion string `pulumi:"restVersion"`
 	// The ID of the alert template.
 	TemplateId string `pulumi:"templateId"`
@@ -22396,17 +30122,15 @@ type GetMetricRuleTemplatesTemplateInput interface {
 type GetMetricRuleTemplatesTemplateArgs struct {
 	// The details of alert rules that are generated based on the alert template.
 	AlertTemplates GetMetricRuleTemplatesTemplateAlertTemplateArrayInput `pulumi:"alertTemplates"`
-	// The description of the alert template.
+	// (String) The description of the alert template.
 	Description pulumi.StringInput `pulumi:"description"`
-	// GroupId.
+	// (String) GroupId.
 	GroupId pulumi.StringInput `pulumi:"groupId"`
-	// The ID of the Metric Rule Template.
+	// (String) The ID of the Metric Rule Template.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The name of the alert template.
 	MetricRuleTemplateName pulumi.StringInput `pulumi:"metricRuleTemplateName"`
-	// The version of the alert template.
-	//
-	// > **NOTE:** The version changes with the number of times that the alert template is modified.
+	// (String) The version of the alert template.
 	RestVersion pulumi.StringInput `pulumi:"restVersion"`
 	// The ID of the alert template.
 	TemplateId pulumi.StringInput `pulumi:"templateId"`
@@ -22470,17 +30194,17 @@ func (o GetMetricRuleTemplatesTemplateOutput) AlertTemplates() GetMetricRuleTemp
 	}).(GetMetricRuleTemplatesTemplateAlertTemplateArrayOutput)
 }
 
-// The description of the alert template.
+// (String) The description of the alert template.
 func (o GetMetricRuleTemplatesTemplateOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMetricRuleTemplatesTemplate) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// GroupId.
+// (String) GroupId.
 func (o GetMetricRuleTemplatesTemplateOutput) GroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMetricRuleTemplatesTemplate) string { return v.GroupId }).(pulumi.StringOutput)
 }
 
-// The ID of the Metric Rule Template.
+// (String) The ID of the Metric Rule Template.
 func (o GetMetricRuleTemplatesTemplateOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMetricRuleTemplatesTemplate) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -22490,9 +30214,7 @@ func (o GetMetricRuleTemplatesTemplateOutput) MetricRuleTemplateName() pulumi.St
 	return o.ApplyT(func(v GetMetricRuleTemplatesTemplate) string { return v.MetricRuleTemplateName }).(pulumi.StringOutput)
 }
 
-// The version of the alert template.
-//
-// > **NOTE:** The version changes with the number of times that the alert template is modified.
+// (String) The version of the alert template.
 func (o GetMetricRuleTemplatesTemplateOutput) RestVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMetricRuleTemplatesTemplate) string { return v.RestVersion }).(pulumi.StringOutput)
 }
@@ -22523,18 +30245,19 @@ func (o GetMetricRuleTemplatesTemplateArrayOutput) Index(i pulumi.IntInput) GetM
 }
 
 type GetMetricRuleTemplatesTemplateAlertTemplate struct {
-	// The abbreviation of the service name. Valid values: `ecs`, `rds`, `ads`, `slb`, `vpc`, `apigateway`, `cdn`, `cs`, `dcdn`, `ddos`, `eip`, `elasticsearch`, `emr`, `ess`, `hbase`, `iotEdge`, `kvstoreSharding`, `kvstoreSplitrw`, `kvstoreStandard`, `memcache`, `mns`, `mongodb`, `mongodbCluster`, `mongodbSharding`, `mqTopic`, `ocs`, `opensearch`, `oss`, `polardb`, `petadata`, `scdn`, `sharebandwidthpackages`, `sls`, `vpn`.
+	// (String) The abbreviation of the service name. Valid values: `ecs`, `rds`, `ads`, `slb`, `vpc`, `apigateway`, `cdn`, `cs`, `dcdn`, `ddos`, `eip`, `elasticsearch`, `emr`, `ess`, `hbase`, `iotEdge`, `kvstoreSharding`, `kvstoreSplitrw`, `kvstoreStandard`, `memcache`, `mns`, `mongodb`, `mongodbCluster`, `mongodbSharding`, `mqTopic`, `ocs`, `opensearch`, `oss`, `polardb`, `petadata`, `scdn`, `sharebandwidthpackages`, `sls`, `vpn`.
 	Category string `pulumi:"category"`
 	// The information about the trigger condition based on the alert level.
 	Escalations []GetMetricRuleTemplatesTemplateAlertTemplateEscalation `pulumi:"escalations"`
-	// The name of the metric.
+	// (String) The name of the metric.
 	MetricName string `pulumi:"metricName"`
-	// The namespace of the service.
+	// (String) The namespace of the service.
 	Namespace string `pulumi:"namespace"`
-	// The name of the alert rule.
+	// (String) The name of the alert rule.
 	RuleName string `pulumi:"ruleName"`
+	// (String) The extended dimension options of the alert.
 	Selector string `pulumi:"selector"`
-	// The callback URL to which a POST request is sent when an alert is triggered based on the alert rule.
+	// (String) The callback URL to which a POST request is sent when an alert is triggered based on the alert rule.
 	Webhook string `pulumi:"webhook"`
 }
 
@@ -22550,18 +30273,19 @@ type GetMetricRuleTemplatesTemplateAlertTemplateInput interface {
 }
 
 type GetMetricRuleTemplatesTemplateAlertTemplateArgs struct {
-	// The abbreviation of the service name. Valid values: `ecs`, `rds`, `ads`, `slb`, `vpc`, `apigateway`, `cdn`, `cs`, `dcdn`, `ddos`, `eip`, `elasticsearch`, `emr`, `ess`, `hbase`, `iotEdge`, `kvstoreSharding`, `kvstoreSplitrw`, `kvstoreStandard`, `memcache`, `mns`, `mongodb`, `mongodbCluster`, `mongodbSharding`, `mqTopic`, `ocs`, `opensearch`, `oss`, `polardb`, `petadata`, `scdn`, `sharebandwidthpackages`, `sls`, `vpn`.
+	// (String) The abbreviation of the service name. Valid values: `ecs`, `rds`, `ads`, `slb`, `vpc`, `apigateway`, `cdn`, `cs`, `dcdn`, `ddos`, `eip`, `elasticsearch`, `emr`, `ess`, `hbase`, `iotEdge`, `kvstoreSharding`, `kvstoreSplitrw`, `kvstoreStandard`, `memcache`, `mns`, `mongodb`, `mongodbCluster`, `mongodbSharding`, `mqTopic`, `ocs`, `opensearch`, `oss`, `polardb`, `petadata`, `scdn`, `sharebandwidthpackages`, `sls`, `vpn`.
 	Category pulumi.StringInput `pulumi:"category"`
 	// The information about the trigger condition based on the alert level.
 	Escalations GetMetricRuleTemplatesTemplateAlertTemplateEscalationArrayInput `pulumi:"escalations"`
-	// The name of the metric.
+	// (String) The name of the metric.
 	MetricName pulumi.StringInput `pulumi:"metricName"`
-	// The namespace of the service.
+	// (String) The namespace of the service.
 	Namespace pulumi.StringInput `pulumi:"namespace"`
-	// The name of the alert rule.
+	// (String) The name of the alert rule.
 	RuleName pulumi.StringInput `pulumi:"ruleName"`
+	// (String) The extended dimension options of the alert.
 	Selector pulumi.StringInput `pulumi:"selector"`
-	// The callback URL to which a POST request is sent when an alert is triggered based on the alert rule.
+	// (String) The callback URL to which a POST request is sent when an alert is triggered based on the alert rule.
 	Webhook pulumi.StringInput `pulumi:"webhook"`
 }
 
@@ -22616,7 +30340,7 @@ func (o GetMetricRuleTemplatesTemplateAlertTemplateOutput) ToGetMetricRuleTempla
 	return o
 }
 
-// The abbreviation of the service name. Valid values: `ecs`, `rds`, `ads`, `slb`, `vpc`, `apigateway`, `cdn`, `cs`, `dcdn`, `ddos`, `eip`, `elasticsearch`, `emr`, `ess`, `hbase`, `iotEdge`, `kvstoreSharding`, `kvstoreSplitrw`, `kvstoreStandard`, `memcache`, `mns`, `mongodb`, `mongodbCluster`, `mongodbSharding`, `mqTopic`, `ocs`, `opensearch`, `oss`, `polardb`, `petadata`, `scdn`, `sharebandwidthpackages`, `sls`, `vpn`.
+// (String) The abbreviation of the service name. Valid values: `ecs`, `rds`, `ads`, `slb`, `vpc`, `apigateway`, `cdn`, `cs`, `dcdn`, `ddos`, `eip`, `elasticsearch`, `emr`, `ess`, `hbase`, `iotEdge`, `kvstoreSharding`, `kvstoreSplitrw`, `kvstoreStandard`, `memcache`, `mns`, `mongodb`, `mongodbCluster`, `mongodbSharding`, `mqTopic`, `ocs`, `opensearch`, `oss`, `polardb`, `petadata`, `scdn`, `sharebandwidthpackages`, `sls`, `vpn`.
 func (o GetMetricRuleTemplatesTemplateAlertTemplateOutput) Category() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMetricRuleTemplatesTemplateAlertTemplate) string { return v.Category }).(pulumi.StringOutput)
 }
@@ -22628,26 +30352,27 @@ func (o GetMetricRuleTemplatesTemplateAlertTemplateOutput) Escalations() GetMetr
 	}).(GetMetricRuleTemplatesTemplateAlertTemplateEscalationArrayOutput)
 }
 
-// The name of the metric.
+// (String) The name of the metric.
 func (o GetMetricRuleTemplatesTemplateAlertTemplateOutput) MetricName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMetricRuleTemplatesTemplateAlertTemplate) string { return v.MetricName }).(pulumi.StringOutput)
 }
 
-// The namespace of the service.
+// (String) The namespace of the service.
 func (o GetMetricRuleTemplatesTemplateAlertTemplateOutput) Namespace() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMetricRuleTemplatesTemplateAlertTemplate) string { return v.Namespace }).(pulumi.StringOutput)
 }
 
-// The name of the alert rule.
+// (String) The name of the alert rule.
 func (o GetMetricRuleTemplatesTemplateAlertTemplateOutput) RuleName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMetricRuleTemplatesTemplateAlertTemplate) string { return v.RuleName }).(pulumi.StringOutput)
 }
 
+// (String) The extended dimension options of the alert.
 func (o GetMetricRuleTemplatesTemplateAlertTemplateOutput) Selector() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMetricRuleTemplatesTemplateAlertTemplate) string { return v.Selector }).(pulumi.StringOutput)
 }
 
-// The callback URL to which a POST request is sent when an alert is triggered based on the alert rule.
+// (String) The callback URL to which a POST request is sent when an alert is triggered based on the alert rule.
 func (o GetMetricRuleTemplatesTemplateAlertTemplateOutput) Webhook() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMetricRuleTemplatesTemplateAlertTemplate) string { return v.Webhook }).(pulumi.StringOutput)
 }
@@ -22794,14 +30519,13 @@ func (o GetMetricRuleTemplatesTemplateAlertTemplateEscalationArrayOutput) Index(
 }
 
 type GetMetricRuleTemplatesTemplateAlertTemplateEscalationCritical struct {
-	// The comparison operator of the threshold for critical-level alerts.Valid values: `GreaterThanOrEqualToThreshold`, `GreaterThanThreshold`, `LessThanOrEqualToThreshold`, `LessThanThreshold`, `NotEqualToThreshold`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`.
+	// (String) The comparison operator of the threshold for warn-level alerts.Valid values: `GreaterThanOrEqualToThreshold`, `GreaterThanThreshold`, `LessThanOrEqualToThreshold`, `LessThanThreshold`, `NotEqualToThreshold`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`.
 	ComparisonOperator string `pulumi:"comparisonOperator"`
-	// The statistical aggregation method for critical-level alerts.
+	// (String) The statistical aggregation method for warn-level alerts.
 	Statistics string `pulumi:"statistics"`
-	// The threshold for critical-level alerts.
+	// (String) The threshold for warn-level alerts.
 	Threshold string `pulumi:"threshold"`
-	// The consecutive number of times for which the metric value is measured before a
-	// critical-level alert is triggered.
+	// (String) The consecutive number of times for which the metric value is measured before a warn-level alert is triggered.
 	Times string `pulumi:"times"`
 }
 
@@ -22817,14 +30541,13 @@ type GetMetricRuleTemplatesTemplateAlertTemplateEscalationCriticalInput interfac
 }
 
 type GetMetricRuleTemplatesTemplateAlertTemplateEscalationCriticalArgs struct {
-	// The comparison operator of the threshold for critical-level alerts.Valid values: `GreaterThanOrEqualToThreshold`, `GreaterThanThreshold`, `LessThanOrEqualToThreshold`, `LessThanThreshold`, `NotEqualToThreshold`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`.
+	// (String) The comparison operator of the threshold for warn-level alerts.Valid values: `GreaterThanOrEqualToThreshold`, `GreaterThanThreshold`, `LessThanOrEqualToThreshold`, `LessThanThreshold`, `NotEqualToThreshold`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`.
 	ComparisonOperator pulumi.StringInput `pulumi:"comparisonOperator"`
-	// The statistical aggregation method for critical-level alerts.
+	// (String) The statistical aggregation method for warn-level alerts.
 	Statistics pulumi.StringInput `pulumi:"statistics"`
-	// The threshold for critical-level alerts.
+	// (String) The threshold for warn-level alerts.
 	Threshold pulumi.StringInput `pulumi:"threshold"`
-	// The consecutive number of times for which the metric value is measured before a
-	// critical-level alert is triggered.
+	// (String) The consecutive number of times for which the metric value is measured before a warn-level alert is triggered.
 	Times pulumi.StringInput `pulumi:"times"`
 }
 
@@ -22879,25 +30602,24 @@ func (o GetMetricRuleTemplatesTemplateAlertTemplateEscalationCriticalOutput) ToG
 	return o
 }
 
-// The comparison operator of the threshold for critical-level alerts.Valid values: `GreaterThanOrEqualToThreshold`, `GreaterThanThreshold`, `LessThanOrEqualToThreshold`, `LessThanThreshold`, `NotEqualToThreshold`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`.
+// (String) The comparison operator of the threshold for warn-level alerts.Valid values: `GreaterThanOrEqualToThreshold`, `GreaterThanThreshold`, `LessThanOrEqualToThreshold`, `LessThanThreshold`, `NotEqualToThreshold`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`.
 func (o GetMetricRuleTemplatesTemplateAlertTemplateEscalationCriticalOutput) ComparisonOperator() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMetricRuleTemplatesTemplateAlertTemplateEscalationCritical) string {
 		return v.ComparisonOperator
 	}).(pulumi.StringOutput)
 }
 
-// The statistical aggregation method for critical-level alerts.
+// (String) The statistical aggregation method for warn-level alerts.
 func (o GetMetricRuleTemplatesTemplateAlertTemplateEscalationCriticalOutput) Statistics() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMetricRuleTemplatesTemplateAlertTemplateEscalationCritical) string { return v.Statistics }).(pulumi.StringOutput)
 }
 
-// The threshold for critical-level alerts.
+// (String) The threshold for warn-level alerts.
 func (o GetMetricRuleTemplatesTemplateAlertTemplateEscalationCriticalOutput) Threshold() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMetricRuleTemplatesTemplateAlertTemplateEscalationCritical) string { return v.Threshold }).(pulumi.StringOutput)
 }
 
-// The consecutive number of times for which the metric value is measured before a
-// critical-level alert is triggered.
+// (String) The consecutive number of times for which the metric value is measured before a warn-level alert is triggered.
 func (o GetMetricRuleTemplatesTemplateAlertTemplateEscalationCriticalOutput) Times() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMetricRuleTemplatesTemplateAlertTemplateEscalationCritical) string { return v.Times }).(pulumi.StringOutput)
 }
@@ -22923,14 +30645,13 @@ func (o GetMetricRuleTemplatesTemplateAlertTemplateEscalationCriticalArrayOutput
 }
 
 type GetMetricRuleTemplatesTemplateAlertTemplateEscalationInfo struct {
-	// The comparison operator of the threshold for info-level alerts.Valid values: `GreaterThanOrEqualToThreshold`, `GreaterThanThreshold`, `LessThanOrEqualToThreshold`, `LessThanThreshold`, `NotEqualToThreshold`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`.
+	// (String) The comparison operator of the threshold for warn-level alerts.Valid values: `GreaterThanOrEqualToThreshold`, `GreaterThanThreshold`, `LessThanOrEqualToThreshold`, `LessThanThreshold`, `NotEqualToThreshold`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`.
 	ComparisonOperator string `pulumi:"comparisonOperator"`
-	// The statistical aggregation method for info-level alerts.
+	// (String) The statistical aggregation method for warn-level alerts.
 	Statistics string `pulumi:"statistics"`
-	// The threshold for info-level alerts.
+	// (String) The threshold for warn-level alerts.
 	Threshold string `pulumi:"threshold"`
-	// The consecutive number of times for which the metric value is measured before an info-level
-	// alert is triggered.
+	// (String) The consecutive number of times for which the metric value is measured before a warn-level alert is triggered.
 	Times string `pulumi:"times"`
 }
 
@@ -22946,14 +30667,13 @@ type GetMetricRuleTemplatesTemplateAlertTemplateEscalationInfoInput interface {
 }
 
 type GetMetricRuleTemplatesTemplateAlertTemplateEscalationInfoArgs struct {
-	// The comparison operator of the threshold for info-level alerts.Valid values: `GreaterThanOrEqualToThreshold`, `GreaterThanThreshold`, `LessThanOrEqualToThreshold`, `LessThanThreshold`, `NotEqualToThreshold`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`.
+	// (String) The comparison operator of the threshold for warn-level alerts.Valid values: `GreaterThanOrEqualToThreshold`, `GreaterThanThreshold`, `LessThanOrEqualToThreshold`, `LessThanThreshold`, `NotEqualToThreshold`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`.
 	ComparisonOperator pulumi.StringInput `pulumi:"comparisonOperator"`
-	// The statistical aggregation method for info-level alerts.
+	// (String) The statistical aggregation method for warn-level alerts.
 	Statistics pulumi.StringInput `pulumi:"statistics"`
-	// The threshold for info-level alerts.
+	// (String) The threshold for warn-level alerts.
 	Threshold pulumi.StringInput `pulumi:"threshold"`
-	// The consecutive number of times for which the metric value is measured before an info-level
-	// alert is triggered.
+	// (String) The consecutive number of times for which the metric value is measured before a warn-level alert is triggered.
 	Times pulumi.StringInput `pulumi:"times"`
 }
 
@@ -23008,23 +30728,22 @@ func (o GetMetricRuleTemplatesTemplateAlertTemplateEscalationInfoOutput) ToGetMe
 	return o
 }
 
-// The comparison operator of the threshold for info-level alerts.Valid values: `GreaterThanOrEqualToThreshold`, `GreaterThanThreshold`, `LessThanOrEqualToThreshold`, `LessThanThreshold`, `NotEqualToThreshold`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`.
+// (String) The comparison operator of the threshold for warn-level alerts.Valid values: `GreaterThanOrEqualToThreshold`, `GreaterThanThreshold`, `LessThanOrEqualToThreshold`, `LessThanThreshold`, `NotEqualToThreshold`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`.
 func (o GetMetricRuleTemplatesTemplateAlertTemplateEscalationInfoOutput) ComparisonOperator() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMetricRuleTemplatesTemplateAlertTemplateEscalationInfo) string { return v.ComparisonOperator }).(pulumi.StringOutput)
 }
 
-// The statistical aggregation method for info-level alerts.
+// (String) The statistical aggregation method for warn-level alerts.
 func (o GetMetricRuleTemplatesTemplateAlertTemplateEscalationInfoOutput) Statistics() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMetricRuleTemplatesTemplateAlertTemplateEscalationInfo) string { return v.Statistics }).(pulumi.StringOutput)
 }
 
-// The threshold for info-level alerts.
+// (String) The threshold for warn-level alerts.
 func (o GetMetricRuleTemplatesTemplateAlertTemplateEscalationInfoOutput) Threshold() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMetricRuleTemplatesTemplateAlertTemplateEscalationInfo) string { return v.Threshold }).(pulumi.StringOutput)
 }
 
-// The consecutive number of times for which the metric value is measured before an info-level
-// alert is triggered.
+// (String) The consecutive number of times for which the metric value is measured before a warn-level alert is triggered.
 func (o GetMetricRuleTemplatesTemplateAlertTemplateEscalationInfoOutput) Times() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMetricRuleTemplatesTemplateAlertTemplateEscalationInfo) string { return v.Times }).(pulumi.StringOutput)
 }
@@ -23050,14 +30769,13 @@ func (o GetMetricRuleTemplatesTemplateAlertTemplateEscalationInfoArrayOutput) In
 }
 
 type GetMetricRuleTemplatesTemplateAlertTemplateEscalationWarn struct {
-	// The comparison operator of the threshold for warn-level alerts.Valid values: `GreaterThanOrEqualToThreshold`, `GreaterThanThreshold`, `LessThanOrEqualToThreshold`, `LessThanThreshold`, `NotEqualToThreshold`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`.
+	// (String) The comparison operator of the threshold for warn-level alerts.Valid values: `GreaterThanOrEqualToThreshold`, `GreaterThanThreshold`, `LessThanOrEqualToThreshold`, `LessThanThreshold`, `NotEqualToThreshold`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`.
 	ComparisonOperator string `pulumi:"comparisonOperator"`
-	// The statistical aggregation method for warn-level alerts.
+	// (String) The statistical aggregation method for warn-level alerts.
 	Statistics string `pulumi:"statistics"`
-	// The threshold for warn-level alerts.
+	// (String) The threshold for warn-level alerts.
 	Threshold string `pulumi:"threshold"`
-	// The consecutive number of times for which the metric value is measured before a warn-level
-	// alert is triggered.
+	// (String) The consecutive number of times for which the metric value is measured before a warn-level alert is triggered.
 	Times string `pulumi:"times"`
 }
 
@@ -23073,14 +30791,13 @@ type GetMetricRuleTemplatesTemplateAlertTemplateEscalationWarnInput interface {
 }
 
 type GetMetricRuleTemplatesTemplateAlertTemplateEscalationWarnArgs struct {
-	// The comparison operator of the threshold for warn-level alerts.Valid values: `GreaterThanOrEqualToThreshold`, `GreaterThanThreshold`, `LessThanOrEqualToThreshold`, `LessThanThreshold`, `NotEqualToThreshold`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`.
+	// (String) The comparison operator of the threshold for warn-level alerts.Valid values: `GreaterThanOrEqualToThreshold`, `GreaterThanThreshold`, `LessThanOrEqualToThreshold`, `LessThanThreshold`, `NotEqualToThreshold`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`.
 	ComparisonOperator pulumi.StringInput `pulumi:"comparisonOperator"`
-	// The statistical aggregation method for warn-level alerts.
+	// (String) The statistical aggregation method for warn-level alerts.
 	Statistics pulumi.StringInput `pulumi:"statistics"`
-	// The threshold for warn-level alerts.
+	// (String) The threshold for warn-level alerts.
 	Threshold pulumi.StringInput `pulumi:"threshold"`
-	// The consecutive number of times for which the metric value is measured before a warn-level
-	// alert is triggered.
+	// (String) The consecutive number of times for which the metric value is measured before a warn-level alert is triggered.
 	Times pulumi.StringInput `pulumi:"times"`
 }
 
@@ -23135,23 +30852,22 @@ func (o GetMetricRuleTemplatesTemplateAlertTemplateEscalationWarnOutput) ToGetMe
 	return o
 }
 
-// The comparison operator of the threshold for warn-level alerts.Valid values: `GreaterThanOrEqualToThreshold`, `GreaterThanThreshold`, `LessThanOrEqualToThreshold`, `LessThanThreshold`, `NotEqualToThreshold`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`.
+// (String) The comparison operator of the threshold for warn-level alerts.Valid values: `GreaterThanOrEqualToThreshold`, `GreaterThanThreshold`, `LessThanOrEqualToThreshold`, `LessThanThreshold`, `NotEqualToThreshold`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`.
 func (o GetMetricRuleTemplatesTemplateAlertTemplateEscalationWarnOutput) ComparisonOperator() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMetricRuleTemplatesTemplateAlertTemplateEscalationWarn) string { return v.ComparisonOperator }).(pulumi.StringOutput)
 }
 
-// The statistical aggregation method for warn-level alerts.
+// (String) The statistical aggregation method for warn-level alerts.
 func (o GetMetricRuleTemplatesTemplateAlertTemplateEscalationWarnOutput) Statistics() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMetricRuleTemplatesTemplateAlertTemplateEscalationWarn) string { return v.Statistics }).(pulumi.StringOutput)
 }
 
-// The threshold for warn-level alerts.
+// (String) The threshold for warn-level alerts.
 func (o GetMetricRuleTemplatesTemplateAlertTemplateEscalationWarnOutput) Threshold() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMetricRuleTemplatesTemplateAlertTemplateEscalationWarn) string { return v.Threshold }).(pulumi.StringOutput)
 }
 
-// The consecutive number of times for which the metric value is measured before a warn-level
-// alert is triggered.
+// (String) The consecutive number of times for which the metric value is measured before a warn-level alert is triggered.
 func (o GetMetricRuleTemplatesTemplateAlertTemplateEscalationWarnOutput) Times() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMetricRuleTemplatesTemplateAlertTemplateEscalationWarn) string { return v.Times }).(pulumi.StringOutput)
 }
@@ -23177,6 +30893,7 @@ func (o GetMetricRuleTemplatesTemplateAlertTemplateEscalationWarnArrayOutput) In
 }
 
 type GetMonitorGroupInstancesInstance struct {
+	// Instance information added to the Cms Group.
 	Instances []GetMonitorGroupInstancesInstanceInstance `pulumi:"instances"`
 }
 
@@ -23192,6 +30909,7 @@ type GetMonitorGroupInstancesInstanceInput interface {
 }
 
 type GetMonitorGroupInstancesInstanceArgs struct {
+	// Instance information added to the Cms Group.
 	Instances GetMonitorGroupInstancesInstanceInstanceArrayInput `pulumi:"instances"`
 }
 
@@ -23246,6 +30964,7 @@ func (o GetMonitorGroupInstancesInstanceOutput) ToGetMonitorGroupInstancesInstan
 	return o
 }
 
+// Instance information added to the Cms Group.
 func (o GetMonitorGroupInstancesInstanceOutput) Instances() GetMonitorGroupInstancesInstanceInstanceArrayOutput {
 	return o.ApplyT(func(v GetMonitorGroupInstancesInstance) []GetMonitorGroupInstancesInstanceInstance {
 		return v.Instances
@@ -23273,10 +30992,14 @@ func (o GetMonitorGroupInstancesInstanceArrayOutput) Index(i pulumi.IntInput) Ge
 }
 
 type GetMonitorGroupInstancesInstanceInstance struct {
-	Category     string `pulumi:"category"`
-	InstanceId   string `pulumi:"instanceId"`
+	// (String) The category of instance.
+	Category string `pulumi:"category"`
+	// (String) The id of instance.
+	InstanceId string `pulumi:"instanceId"`
+	// (String) The name of instance.
 	InstanceName string `pulumi:"instanceName"`
-	RegionId     string `pulumi:"regionId"`
+	// (String) The region id of instance.
+	RegionId string `pulumi:"regionId"`
 }
 
 // GetMonitorGroupInstancesInstanceInstanceInput is an input type that accepts GetMonitorGroupInstancesInstanceInstanceArgs and GetMonitorGroupInstancesInstanceInstanceOutput values.
@@ -23291,10 +31014,14 @@ type GetMonitorGroupInstancesInstanceInstanceInput interface {
 }
 
 type GetMonitorGroupInstancesInstanceInstanceArgs struct {
-	Category     pulumi.StringInput `pulumi:"category"`
-	InstanceId   pulumi.StringInput `pulumi:"instanceId"`
+	// (String) The category of instance.
+	Category pulumi.StringInput `pulumi:"category"`
+	// (String) The id of instance.
+	InstanceId pulumi.StringInput `pulumi:"instanceId"`
+	// (String) The name of instance.
 	InstanceName pulumi.StringInput `pulumi:"instanceName"`
-	RegionId     pulumi.StringInput `pulumi:"regionId"`
+	// (String) The region id of instance.
+	RegionId pulumi.StringInput `pulumi:"regionId"`
 }
 
 func (GetMonitorGroupInstancesInstanceInstanceArgs) ElementType() reflect.Type {
@@ -23348,18 +31075,22 @@ func (o GetMonitorGroupInstancesInstanceInstanceOutput) ToGetMonitorGroupInstanc
 	return o
 }
 
+// (String) The category of instance.
 func (o GetMonitorGroupInstancesInstanceInstanceOutput) Category() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMonitorGroupInstancesInstanceInstance) string { return v.Category }).(pulumi.StringOutput)
 }
 
+// (String) The id of instance.
 func (o GetMonitorGroupInstancesInstanceInstanceOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMonitorGroupInstancesInstanceInstance) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
+// (String) The name of instance.
 func (o GetMonitorGroupInstancesInstanceInstanceOutput) InstanceName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMonitorGroupInstancesInstanceInstance) string { return v.InstanceName }).(pulumi.StringOutput)
 }
 
+// (String) The region id of instance.
 func (o GetMonitorGroupInstancesInstanceInstanceOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMonitorGroupInstancesInstanceInstance) string { return v.RegionId }).(pulumi.StringOutput)
 }
@@ -23385,29 +31116,29 @@ func (o GetMonitorGroupInstancesInstanceInstanceArrayOutput) Index(i pulumi.IntI
 }
 
 type GetMonitorGroupsGroup struct {
-	// The URL of the Kubernetes cluster from which the application group is synchronized.
+	// (String) The URL of the Kubernetes cluster from which the application group is synchronized.
 	BindUrl string `pulumi:"bindUrl"`
-	// The list of  alert groups that receive alert notifications for the application group.
+	// (List) The list of  alert groups that receive alert notifications for the application group.
 	ContactGroups []string `pulumi:"contactGroups"`
 	// The ID of the tag rule.
 	DynamicTagRuleId string `pulumi:"dynamicTagRuleId"`
-	// The time when the application group was created.
+	// (Int) The time when the application group was created.
 	GmtCreate int `pulumi:"gmtCreate"`
-	// The time when the application group was modified.
+	// (Int) The time when the application group was modified.
 	GmtModified int `pulumi:"gmtModified"`
-	// The ID of the application group.
+	// (String) The ID of the application group.
 	GroupId string `pulumi:"groupId"`
-	// The ID of the Monitor Group.
+	// (String) The ID of the Monitor Group.
 	Id string `pulumi:"id"`
 	// The name of the application group.
 	MonitorGroupName string `pulumi:"monitorGroupName"`
-	// The ID of the Alibaba Cloud service.
+	// (String) The ID of the Alibaba Cloud service.
 	ServiceId string `pulumi:"serviceId"`
-	// A map of tags assigned to the Cms Monitor Group.
+	// A mapping of tags to filter the Cms Monitor Group.
 	Tags map[string]string `pulumi:"tags"`
-	// The alert templates applied to the application group.
+	// (List) The alert templates applied to the application group.
 	TemplateIds []string `pulumi:"templateIds"`
-	// The type of the application group.
+	// The type of the application group. Valid values: `custom`, `ehpcCluster`, `kubernetes`.
 	Type string `pulumi:"type"`
 }
 
@@ -23423,29 +31154,29 @@ type GetMonitorGroupsGroupInput interface {
 }
 
 type GetMonitorGroupsGroupArgs struct {
-	// The URL of the Kubernetes cluster from which the application group is synchronized.
+	// (String) The URL of the Kubernetes cluster from which the application group is synchronized.
 	BindUrl pulumi.StringInput `pulumi:"bindUrl"`
-	// The list of  alert groups that receive alert notifications for the application group.
+	// (List) The list of  alert groups that receive alert notifications for the application group.
 	ContactGroups pulumi.StringArrayInput `pulumi:"contactGroups"`
 	// The ID of the tag rule.
 	DynamicTagRuleId pulumi.StringInput `pulumi:"dynamicTagRuleId"`
-	// The time when the application group was created.
+	// (Int) The time when the application group was created.
 	GmtCreate pulumi.IntInput `pulumi:"gmtCreate"`
-	// The time when the application group was modified.
+	// (Int) The time when the application group was modified.
 	GmtModified pulumi.IntInput `pulumi:"gmtModified"`
-	// The ID of the application group.
+	// (String) The ID of the application group.
 	GroupId pulumi.StringInput `pulumi:"groupId"`
-	// The ID of the Monitor Group.
+	// (String) The ID of the Monitor Group.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The name of the application group.
 	MonitorGroupName pulumi.StringInput `pulumi:"monitorGroupName"`
-	// The ID of the Alibaba Cloud service.
+	// (String) The ID of the Alibaba Cloud service.
 	ServiceId pulumi.StringInput `pulumi:"serviceId"`
-	// A map of tags assigned to the Cms Monitor Group.
+	// A mapping of tags to filter the Cms Monitor Group.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
-	// The alert templates applied to the application group.
+	// (List) The alert templates applied to the application group.
 	TemplateIds pulumi.StringArrayInput `pulumi:"templateIds"`
-	// The type of the application group.
+	// The type of the application group. Valid values: `custom`, `ehpcCluster`, `kubernetes`.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -23500,12 +31231,12 @@ func (o GetMonitorGroupsGroupOutput) ToGetMonitorGroupsGroupOutputWithContext(ct
 	return o
 }
 
-// The URL of the Kubernetes cluster from which the application group is synchronized.
+// (String) The URL of the Kubernetes cluster from which the application group is synchronized.
 func (o GetMonitorGroupsGroupOutput) BindUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMonitorGroupsGroup) string { return v.BindUrl }).(pulumi.StringOutput)
 }
 
-// The list of  alert groups that receive alert notifications for the application group.
+// (List) The list of  alert groups that receive alert notifications for the application group.
 func (o GetMonitorGroupsGroupOutput) ContactGroups() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetMonitorGroupsGroup) []string { return v.ContactGroups }).(pulumi.StringArrayOutput)
 }
@@ -23515,22 +31246,22 @@ func (o GetMonitorGroupsGroupOutput) DynamicTagRuleId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMonitorGroupsGroup) string { return v.DynamicTagRuleId }).(pulumi.StringOutput)
 }
 
-// The time when the application group was created.
+// (Int) The time when the application group was created.
 func (o GetMonitorGroupsGroupOutput) GmtCreate() pulumi.IntOutput {
 	return o.ApplyT(func(v GetMonitorGroupsGroup) int { return v.GmtCreate }).(pulumi.IntOutput)
 }
 
-// The time when the application group was modified.
+// (Int) The time when the application group was modified.
 func (o GetMonitorGroupsGroupOutput) GmtModified() pulumi.IntOutput {
 	return o.ApplyT(func(v GetMonitorGroupsGroup) int { return v.GmtModified }).(pulumi.IntOutput)
 }
 
-// The ID of the application group.
+// (String) The ID of the application group.
 func (o GetMonitorGroupsGroupOutput) GroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMonitorGroupsGroup) string { return v.GroupId }).(pulumi.StringOutput)
 }
 
-// The ID of the Monitor Group.
+// (String) The ID of the Monitor Group.
 func (o GetMonitorGroupsGroupOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMonitorGroupsGroup) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -23540,22 +31271,22 @@ func (o GetMonitorGroupsGroupOutput) MonitorGroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMonitorGroupsGroup) string { return v.MonitorGroupName }).(pulumi.StringOutput)
 }
 
-// The ID of the Alibaba Cloud service.
+// (String) The ID of the Alibaba Cloud service.
 func (o GetMonitorGroupsGroupOutput) ServiceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMonitorGroupsGroup) string { return v.ServiceId }).(pulumi.StringOutput)
 }
 
-// A map of tags assigned to the Cms Monitor Group.
+// A mapping of tags to filter the Cms Monitor Group.
 func (o GetMonitorGroupsGroupOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetMonitorGroupsGroup) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The alert templates applied to the application group.
+// (List) The alert templates applied to the application group.
 func (o GetMonitorGroupsGroupOutput) TemplateIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetMonitorGroupsGroup) []string { return v.TemplateIds }).(pulumi.StringArrayOutput)
 }
 
-// The type of the application group.
+// The type of the application group. Valid values: `custom`, `ehpcCluster`, `kubernetes`.
 func (o GetMonitorGroupsGroupOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMonitorGroupsGroup) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -23581,19 +31312,19 @@ func (o GetMonitorGroupsGroupArrayOutput) Index(i pulumi.IntInput) GetMonitorGro
 }
 
 type GetNamespacesNamespace struct {
-	// Create the timestamp of the indicator warehouse.
+	// (String) Create the timestamp of the indicator warehouse.
 	CreateTime string `pulumi:"createTime"`
-	// Description of indicator warehouse.
+	// (String) Description of indicator warehouse.
 	Description string `pulumi:"description"`
-	// The ID of the Namespace.
+	// (String) The ID of the Namespace.
 	Id string `pulumi:"id"`
-	// The timestamp of the last modification indicator warehouse.
+	// (String) The timestamp of the last modification indicator warehouse.
 	ModifyTime string `pulumi:"modifyTime"`
-	// Indicator warehouse name.
+	// (String) Indicator warehouse name.
 	Namespace string `pulumi:"namespace"`
-	// The ID of the Namespace.
+	// (String) The ID of the Namespace.
 	NamespaceId string `pulumi:"namespaceId"`
-	// Data storage duration.
+	// (String) Data storage duration.
 	Specification string `pulumi:"specification"`
 }
 
@@ -23609,19 +31340,19 @@ type GetNamespacesNamespaceInput interface {
 }
 
 type GetNamespacesNamespaceArgs struct {
-	// Create the timestamp of the indicator warehouse.
+	// (String) Create the timestamp of the indicator warehouse.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// Description of indicator warehouse.
+	// (String) Description of indicator warehouse.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the Namespace.
+	// (String) The ID of the Namespace.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The timestamp of the last modification indicator warehouse.
+	// (String) The timestamp of the last modification indicator warehouse.
 	ModifyTime pulumi.StringInput `pulumi:"modifyTime"`
-	// Indicator warehouse name.
+	// (String) Indicator warehouse name.
 	Namespace pulumi.StringInput `pulumi:"namespace"`
-	// The ID of the Namespace.
+	// (String) The ID of the Namespace.
 	NamespaceId pulumi.StringInput `pulumi:"namespaceId"`
-	// Data storage duration.
+	// (String) Data storage duration.
 	Specification pulumi.StringInput `pulumi:"specification"`
 }
 
@@ -23676,37 +31407,37 @@ func (o GetNamespacesNamespaceOutput) ToGetNamespacesNamespaceOutputWithContext(
 	return o
 }
 
-// Create the timestamp of the indicator warehouse.
+// (String) Create the timestamp of the indicator warehouse.
 func (o GetNamespacesNamespaceOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNamespacesNamespace) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// Description of indicator warehouse.
+// (String) Description of indicator warehouse.
 func (o GetNamespacesNamespaceOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNamespacesNamespace) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the Namespace.
+// (String) The ID of the Namespace.
 func (o GetNamespacesNamespaceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNamespacesNamespace) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The timestamp of the last modification indicator warehouse.
+// (String) The timestamp of the last modification indicator warehouse.
 func (o GetNamespacesNamespaceOutput) ModifyTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNamespacesNamespace) string { return v.ModifyTime }).(pulumi.StringOutput)
 }
 
-// Indicator warehouse name.
+// (String) Indicator warehouse name.
 func (o GetNamespacesNamespaceOutput) Namespace() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNamespacesNamespace) string { return v.Namespace }).(pulumi.StringOutput)
 }
 
-// The ID of the Namespace.
+// (String) The ID of the Namespace.
 func (o GetNamespacesNamespaceOutput) NamespaceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNamespacesNamespace) string { return v.NamespaceId }).(pulumi.StringOutput)
 }
 
-// Data storage duration.
+// (String) Data storage duration.
 func (o GetNamespacesNamespaceOutput) Specification() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNamespacesNamespace) string { return v.Specification }).(pulumi.StringOutput)
 }
@@ -23732,17 +31463,25 @@ func (o GetNamespacesNamespaceArrayOutput) Index(i pulumi.IntInput) GetNamespace
 }
 
 type GetSiteMonitorsMonitor struct {
-	// Address.
+	// (String) Address.
 	Address string `pulumi:"address"`
-	// CreateTime.
+	// (String) CreateTime.
 	CreateTime string `pulumi:"createTime"`
-	// Monitoring frequency.
+	// (String) Monitoring frequency.
 	Interval string `pulumi:"interval"`
 	// Task ID.
 	TaskId string `pulumi:"taskId"`
-	// Task Name.
+	// (String) Task Name.
 	TaskName string `pulumi:"taskName"`
-	// Task Type.
+	// The site monitoring task probe type. Supported values:
+	// - `HTTP`: HTTP probe.
+	// - `PING`: PING probe.
+	// - `TCP`: TCP probe.
+	// - `UDP`: UDP probe.
+	// - `DNS`: DNS probe.
+	// - `SMTP`: SMTP probe.
+	// - `POP3`: POP3 probe.
+	// - `FTP`: FTP probe.
 	TaskType string `pulumi:"taskType"`
 }
 
@@ -23758,17 +31497,25 @@ type GetSiteMonitorsMonitorInput interface {
 }
 
 type GetSiteMonitorsMonitorArgs struct {
-	// Address.
+	// (String) Address.
 	Address pulumi.StringInput `pulumi:"address"`
-	// CreateTime.
+	// (String) CreateTime.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// Monitoring frequency.
+	// (String) Monitoring frequency.
 	Interval pulumi.StringInput `pulumi:"interval"`
 	// Task ID.
 	TaskId pulumi.StringInput `pulumi:"taskId"`
-	// Task Name.
+	// (String) Task Name.
 	TaskName pulumi.StringInput `pulumi:"taskName"`
-	// Task Type.
+	// The site monitoring task probe type. Supported values:
+	// - `HTTP`: HTTP probe.
+	// - `PING`: PING probe.
+	// - `TCP`: TCP probe.
+	// - `UDP`: UDP probe.
+	// - `DNS`: DNS probe.
+	// - `SMTP`: SMTP probe.
+	// - `POP3`: POP3 probe.
+	// - `FTP`: FTP probe.
 	TaskType pulumi.StringInput `pulumi:"taskType"`
 }
 
@@ -23823,17 +31570,17 @@ func (o GetSiteMonitorsMonitorOutput) ToGetSiteMonitorsMonitorOutputWithContext(
 	return o
 }
 
-// Address.
+// (String) Address.
 func (o GetSiteMonitorsMonitorOutput) Address() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSiteMonitorsMonitor) string { return v.Address }).(pulumi.StringOutput)
 }
 
-// CreateTime.
+// (String) CreateTime.
 func (o GetSiteMonitorsMonitorOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSiteMonitorsMonitor) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// Monitoring frequency.
+// (String) Monitoring frequency.
 func (o GetSiteMonitorsMonitorOutput) Interval() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSiteMonitorsMonitor) string { return v.Interval }).(pulumi.StringOutput)
 }
@@ -23843,12 +31590,20 @@ func (o GetSiteMonitorsMonitorOutput) TaskId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSiteMonitorsMonitor) string { return v.TaskId }).(pulumi.StringOutput)
 }
 
-// Task Name.
+// (String) Task Name.
 func (o GetSiteMonitorsMonitorOutput) TaskName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSiteMonitorsMonitor) string { return v.TaskName }).(pulumi.StringOutput)
 }
 
-// Task Type.
+// The site monitoring task probe type. Supported values:
+// - `HTTP`: HTTP probe.
+// - `PING`: PING probe.
+// - `TCP`: TCP probe.
+// - `UDP`: UDP probe.
+// - `DNS`: DNS probe.
+// - `SMTP`: SMTP probe.
+// - `POP3`: POP3 probe.
+// - `FTP`: FTP probe.
 func (o GetSiteMonitorsMonitorOutput) TaskType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSiteMonitorsMonitor) string { return v.TaskType }).(pulumi.StringOutput)
 }
@@ -23874,15 +31629,15 @@ func (o GetSiteMonitorsMonitorArrayOutput) Index(i pulumi.IntInput) GetSiteMonit
 }
 
 type GetSlsGroupsGroup struct {
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime string `pulumi:"createTime"`
-	// The ID of the Sls Group. Its value is same as Queue Name.
+	// (String) The ID of the Sls Group. Its value is same as Queue Name.
 	Id string `pulumi:"id"`
 	// The Config of the Sls Group.
 	SlsGroupConfigs []GetSlsGroupsGroupSlsGroupConfig `pulumi:"slsGroupConfigs"`
-	// The Description of the Sls Group.
+	// (String) The Description of the Sls Group.
 	SlsGroupDescription string `pulumi:"slsGroupDescription"`
-	// The name of the resource.
+	// (String) The name of the resource.
 	SlsGroupName string `pulumi:"slsGroupName"`
 }
 
@@ -23898,15 +31653,15 @@ type GetSlsGroupsGroupInput interface {
 }
 
 type GetSlsGroupsGroupArgs struct {
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The ID of the Sls Group. Its value is same as Queue Name.
+	// (String) The ID of the Sls Group. Its value is same as Queue Name.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The Config of the Sls Group.
 	SlsGroupConfigs GetSlsGroupsGroupSlsGroupConfigArrayInput `pulumi:"slsGroupConfigs"`
-	// The Description of the Sls Group.
+	// (String) The Description of the Sls Group.
 	SlsGroupDescription pulumi.StringInput `pulumi:"slsGroupDescription"`
-	// The name of the resource.
+	// (String) The name of the resource.
 	SlsGroupName pulumi.StringInput `pulumi:"slsGroupName"`
 }
 
@@ -23961,12 +31716,12 @@ func (o GetSlsGroupsGroupOutput) ToGetSlsGroupsGroupOutputWithContext(ctx contex
 	return o
 }
 
-// The creation time of the resource.
+// (String) The creation time of the resource.
 func (o GetSlsGroupsGroupOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSlsGroupsGroup) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The ID of the Sls Group. Its value is same as Queue Name.
+// (String) The ID of the Sls Group. Its value is same as Queue Name.
 func (o GetSlsGroupsGroupOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSlsGroupsGroup) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -23976,12 +31731,12 @@ func (o GetSlsGroupsGroupOutput) SlsGroupConfigs() GetSlsGroupsGroupSlsGroupConf
 	return o.ApplyT(func(v GetSlsGroupsGroup) []GetSlsGroupsGroupSlsGroupConfig { return v.SlsGroupConfigs }).(GetSlsGroupsGroupSlsGroupConfigArrayOutput)
 }
 
-// The Description of the Sls Group.
+// (String) The Description of the Sls Group.
 func (o GetSlsGroupsGroupOutput) SlsGroupDescription() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSlsGroupsGroup) string { return v.SlsGroupDescription }).(pulumi.StringOutput)
 }
 
-// The name of the resource.
+// (String) The name of the resource.
 func (o GetSlsGroupsGroupOutput) SlsGroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSlsGroupsGroup) string { return v.SlsGroupName }).(pulumi.StringOutput)
 }
@@ -24007,13 +31762,13 @@ func (o GetSlsGroupsGroupArrayOutput) Index(i pulumi.IntInput) GetSlsGroupsGroup
 }
 
 type GetSlsGroupsGroupSlsGroupConfig struct {
-	// The name of the Log Store.
+	// (String) The name of the Log Store.
 	SlsLogstore string `pulumi:"slsLogstore"`
-	// The name of the Project.
+	// (String) The name of the Project.
 	SlsProject string `pulumi:"slsProject"`
-	// The Sls Region.
+	// (String) The Sls Region.
 	SlsRegion string `pulumi:"slsRegion"`
-	// The ID of the Sls User.
+	// (String) The ID of the Sls User.
 	SlsUserId string `pulumi:"slsUserId"`
 }
 
@@ -24029,13 +31784,13 @@ type GetSlsGroupsGroupSlsGroupConfigInput interface {
 }
 
 type GetSlsGroupsGroupSlsGroupConfigArgs struct {
-	// The name of the Log Store.
+	// (String) The name of the Log Store.
 	SlsLogstore pulumi.StringInput `pulumi:"slsLogstore"`
-	// The name of the Project.
+	// (String) The name of the Project.
 	SlsProject pulumi.StringInput `pulumi:"slsProject"`
-	// The Sls Region.
+	// (String) The Sls Region.
 	SlsRegion pulumi.StringInput `pulumi:"slsRegion"`
-	// The ID of the Sls User.
+	// (String) The ID of the Sls User.
 	SlsUserId pulumi.StringInput `pulumi:"slsUserId"`
 }
 
@@ -24090,22 +31845,22 @@ func (o GetSlsGroupsGroupSlsGroupConfigOutput) ToGetSlsGroupsGroupSlsGroupConfig
 	return o
 }
 
-// The name of the Log Store.
+// (String) The name of the Log Store.
 func (o GetSlsGroupsGroupSlsGroupConfigOutput) SlsLogstore() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSlsGroupsGroupSlsGroupConfig) string { return v.SlsLogstore }).(pulumi.StringOutput)
 }
 
-// The name of the Project.
+// (String) The name of the Project.
 func (o GetSlsGroupsGroupSlsGroupConfigOutput) SlsProject() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSlsGroupsGroupSlsGroupConfig) string { return v.SlsProject }).(pulumi.StringOutput)
 }
 
-// The Sls Region.
+// (String) The Sls Region.
 func (o GetSlsGroupsGroupSlsGroupConfigOutput) SlsRegion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSlsGroupsGroupSlsGroupConfig) string { return v.SlsRegion }).(pulumi.StringOutput)
 }
 
-// The ID of the Sls User.
+// (String) The ID of the Sls User.
 func (o GetSlsGroupsGroupSlsGroupConfigOutput) SlsUserId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSlsGroupsGroupSlsGroupConfig) string { return v.SlsUserId }).(pulumi.StringOutput)
 }
@@ -24131,6 +31886,14 @@ func (o GetSlsGroupsGroupSlsGroupConfigArrayOutput) Index(i pulumi.IntInput) Get
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*AddonReleaseEntityRulesInput)(nil)).Elem(), AddonReleaseEntityRulesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AddonReleaseEntityRulesPtrInput)(nil)).Elem(), AddonReleaseEntityRulesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AddonReleaseEntityRulesFieldRuleInput)(nil)).Elem(), AddonReleaseEntityRulesFieldRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AddonReleaseEntityRulesFieldRuleArrayInput)(nil)).Elem(), AddonReleaseEntityRulesFieldRuleArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AddonReleaseEntityRulesIpMatchRuleInput)(nil)).Elem(), AddonReleaseEntityRulesIpMatchRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AddonReleaseEntityRulesIpMatchRulePtrInput)(nil)).Elem(), AddonReleaseEntityRulesIpMatchRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AddonReleaseEntityRulesTagInput)(nil)).Elem(), AddonReleaseEntityRulesTagArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AddonReleaseEntityRulesTagArrayInput)(nil)).Elem(), AddonReleaseEntityRulesTagArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlarmCompositeExpressionInput)(nil)).Elem(), AlarmCompositeExpressionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlarmCompositeExpressionPtrInput)(nil)).Elem(), AlarmCompositeExpressionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlarmCompositeExpressionExpressionListInput)(nil)).Elem(), AlarmCompositeExpressionExpressionListArgs{})
@@ -24167,12 +31930,20 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleV2ConditionConfigSimpleEscalationEscalationArrayInput)(nil)).Elem(), AlertRuleV2ConditionConfigSimpleEscalationEscalationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleV2ConditionConfigThresholdListInput)(nil)).Elem(), AlertRuleV2ConditionConfigThresholdListArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleV2ConditionConfigThresholdListArrayInput)(nil)).Elem(), AlertRuleV2ConditionConfigThresholdListArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleV2ConditionConfigTriggerInput)(nil)).Elem(), AlertRuleV2ConditionConfigTriggerArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleV2ConditionConfigTriggerArrayInput)(nil)).Elem(), AlertRuleV2ConditionConfigTriggerArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleV2ConditionConfigTriggerConditionInput)(nil)).Elem(), AlertRuleV2ConditionConfigTriggerConditionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleV2ConditionConfigTriggerConditionArrayInput)(nil)).Elem(), AlertRuleV2ConditionConfigTriggerConditionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleV2DatasourceConfigInput)(nil)).Elem(), AlertRuleV2DatasourceConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleV2DatasourceConfigPtrInput)(nil)).Elem(), AlertRuleV2DatasourceConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleV2DatasourceConfigStoreInput)(nil)).Elem(), AlertRuleV2DatasourceConfigStoreArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleV2DatasourceConfigStoreArrayInput)(nil)).Elem(), AlertRuleV2DatasourceConfigStoreArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleV2NotifyConfigInput)(nil)).Elem(), AlertRuleV2NotifyConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleV2NotifyConfigPtrInput)(nil)).Elem(), AlertRuleV2NotifyConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleV2NotifyConfigChannelInput)(nil)).Elem(), AlertRuleV2NotifyConfigChannelArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleV2NotifyConfigChannelArrayInput)(nil)).Elem(), AlertRuleV2NotifyConfigChannelArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleV2ObserveResourceConfigInput)(nil)).Elem(), AlertRuleV2ObserveResourceConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleV2ObserveResourceConfigPtrInput)(nil)).Elem(), AlertRuleV2ObserveResourceConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleV2QueryConfigInput)(nil)).Elem(), AlertRuleV2QueryConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleV2QueryConfigPtrInput)(nil)).Elem(), AlertRuleV2QueryConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleV2QueryConfigEntityFieldInput)(nil)).Elem(), AlertRuleV2QueryConfigEntityFieldArgs{})
@@ -24181,14 +31952,30 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleV2QueryConfigEntityFilterArrayInput)(nil)).Elem(), AlertRuleV2QueryConfigEntityFilterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleV2QueryConfigFilterListInput)(nil)).Elem(), AlertRuleV2QueryConfigFilterListArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleV2QueryConfigFilterListArrayInput)(nil)).Elem(), AlertRuleV2QueryConfigFilterListArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleV2QueryConfigJoiningInput)(nil)).Elem(), AlertRuleV2QueryConfigJoiningArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleV2QueryConfigJoiningArrayInput)(nil)).Elem(), AlertRuleV2QueryConfigJoiningArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleV2QueryConfigJoiningConditionInput)(nil)).Elem(), AlertRuleV2QueryConfigJoiningConditionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleV2QueryConfigJoiningConditionArrayInput)(nil)).Elem(), AlertRuleV2QueryConfigJoiningConditionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleV2QueryConfigLabelFilterInput)(nil)).Elem(), AlertRuleV2QueryConfigLabelFilterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleV2QueryConfigLabelFilterArrayInput)(nil)).Elem(), AlertRuleV2QueryConfigLabelFilterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleV2QueryConfigMeasureListInput)(nil)).Elem(), AlertRuleV2QueryConfigMeasureListArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleV2QueryConfigMeasureListArrayInput)(nil)).Elem(), AlertRuleV2QueryConfigMeasureListArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleV2QueryConfigQueryInput)(nil)).Elem(), AlertRuleV2QueryConfigQueryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleV2QueryConfigQueryArrayInput)(nil)).Elem(), AlertRuleV2QueryConfigQueryArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleV2QueryConfigQueryLabelFilterInput)(nil)).Elem(), AlertRuleV2QueryConfigQueryLabelFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleV2QueryConfigQueryLabelFilterArrayInput)(nil)).Elem(), AlertRuleV2QueryConfigQueryLabelFilterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleV2RcaConfigInput)(nil)).Elem(), AlertRuleV2RcaConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleV2RcaConfigPtrInput)(nil)).Elem(), AlertRuleV2RcaConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleV2ScheduleConfigInput)(nil)).Elem(), AlertRuleV2ScheduleConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleV2ScheduleConfigPtrInput)(nil)).Elem(), AlertRuleV2ScheduleConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertWebhookTimeoutsInput)(nil)).Elem(), AlertWebhookTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertWebhookTimeoutsPtrInput)(nil)).Elem(), AlertWebhookTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CloudResourceTimeoutsInput)(nil)).Elem(), CloudResourceTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CloudResourceTimeoutsPtrInput)(nil)).Elem(), CloudResourceTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DynamicTagGroupMatchExpressInput)(nil)).Elem(), DynamicTagGroupMatchExpressArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DynamicTagGroupMatchExpressArrayInput)(nil)).Elem(), DynamicTagGroupMatchExpressArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EntityStoreTimeoutsInput)(nil)).Elem(), EntityStoreTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EntityStoreTimeoutsPtrInput)(nil)).Elem(), EntityStoreTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*EventNotifyPolicyNotifyStrategyInput)(nil)).Elem(), EventNotifyPolicyNotifyStrategyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*EventNotifyPolicyNotifyStrategyPtrInput)(nil)).Elem(), EventNotifyPolicyNotifyStrategyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*EventNotifyPolicyNotifyStrategyCustomTemplateEntryInput)(nil)).Elem(), EventNotifyPolicyNotifyStrategyCustomTemplateEntryArgs{})
@@ -24263,6 +32050,14 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*HybridMonitorSlsTaskSlsProcessConfigStatisticArrayInput)(nil)).Elem(), HybridMonitorSlsTaskSlsProcessConfigStatisticArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationPolicyEntityGroupInput)(nil)).Elem(), IntegrationPolicyEntityGroupArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationPolicyEntityGroupPtrInput)(nil)).Elem(), IntegrationPolicyEntityGroupArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*MaintainWindowEffectTimeRangeInput)(nil)).Elem(), MaintainWindowEffectTimeRangeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*MaintainWindowEffectTimeRangeArrayInput)(nil)).Elem(), MaintainWindowEffectTimeRangeArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*MaintainWindowFilterSettingInput)(nil)).Elem(), MaintainWindowFilterSettingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*MaintainWindowFilterSettingPtrInput)(nil)).Elem(), MaintainWindowFilterSettingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*MaintainWindowFilterSettingConditionInput)(nil)).Elem(), MaintainWindowFilterSettingConditionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*MaintainWindowFilterSettingConditionArrayInput)(nil)).Elem(), MaintainWindowFilterSettingConditionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*MaintainWindowTimeoutsInput)(nil)).Elem(), MaintainWindowTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*MaintainWindowTimeoutsPtrInput)(nil)).Elem(), MaintainWindowTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MetricRuleBlackListMetricInput)(nil)).Elem(), MetricRuleBlackListMetricArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MetricRuleBlackListMetricArrayInput)(nil)).Elem(), MetricRuleBlackListMetricArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MetricRuleTemplateAlertTemplateInput)(nil)).Elem(), MetricRuleTemplateAlertTemplateArgs{})
@@ -24289,10 +32084,34 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*SiteMonitorOptionJsonAssertionArrayInput)(nil)).Elem(), SiteMonitorOptionJsonAssertionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SlsGroupSlsGroupConfigInput)(nil)).Elem(), SlsGroupSlsGroupConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SlsGroupSlsGroupConfigArrayInput)(nil)).Elem(), SlsGroupSlsGroupConfigArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SubscriptionAgentConfigInput)(nil)).Elem(), SubscriptionAgentConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SubscriptionAgentConfigPtrInput)(nil)).Elem(), SubscriptionAgentConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SubscriptionAgentConfigRouteInput)(nil)).Elem(), SubscriptionAgentConfigRouteArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SubscriptionAgentConfigRouteArrayInput)(nil)).Elem(), SubscriptionAgentConfigRouteArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SubscriptionAgentConfigRouteChannelInput)(nil)).Elem(), SubscriptionAgentConfigRouteChannelArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SubscriptionAgentConfigRouteChannelArrayInput)(nil)).Elem(), SubscriptionAgentConfigRouteChannelArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SubscriptionAgentConfigRouteEffectTimeRangeInput)(nil)).Elem(), SubscriptionAgentConfigRouteEffectTimeRangeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SubscriptionAgentConfigRouteEffectTimeRangePtrInput)(nil)).Elem(), SubscriptionAgentConfigRouteEffectTimeRangeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SubscriptionFilterSettingInput)(nil)).Elem(), SubscriptionFilterSettingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SubscriptionFilterSettingPtrInput)(nil)).Elem(), SubscriptionFilterSettingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SubscriptionFilterSettingConditionInput)(nil)).Elem(), SubscriptionFilterSettingConditionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SubscriptionFilterSettingConditionArrayInput)(nil)).Elem(), SubscriptionFilterSettingConditionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SubscriptionPushingSettingInput)(nil)).Elem(), SubscriptionPushingSettingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SubscriptionPushingSettingPtrInput)(nil)).Elem(), SubscriptionPushingSettingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SubscriptionTimeoutsInput)(nil)).Elem(), SubscriptionTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SubscriptionTimeoutsPtrInput)(nil)).Elem(), SubscriptionTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SubscriptionWorkspaceFilterSettingInput)(nil)).Elem(), SubscriptionWorkspaceFilterSettingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SubscriptionWorkspaceFilterSettingPtrInput)(nil)).Elem(), SubscriptionWorkspaceFilterSettingArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlarmContactGroupsGroupInput)(nil)).Elem(), GetAlarmContactGroupsGroupArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlarmContactGroupsGroupArrayInput)(nil)).Elem(), GetAlarmContactGroupsGroupArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlarmContactsContactInput)(nil)).Elem(), GetAlarmContactsContactArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlarmContactsContactArrayInput)(nil)).Elem(), GetAlarmContactsContactArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertMetricGroupsGroupInput)(nil)).Elem(), GetAlertMetricGroupsGroupArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertMetricGroupsGroupArrayInput)(nil)).Elem(), GetAlertMetricGroupsGroupArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertMetricGroupsGroupFilterInput)(nil)).Elem(), GetAlertMetricGroupsGroupFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertMetricGroupsGroupFilterArrayInput)(nil)).Elem(), GetAlertMetricGroupsGroupFilterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertMetricGroupsGroupParamInput)(nil)).Elem(), GetAlertMetricGroupsGroupParamArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertMetricGroupsGroupParamArrayInput)(nil)).Elem(), GetAlertMetricGroupsGroupParamArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertRulesV2RuleInput)(nil)).Elem(), GetAlertRulesV2RuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertRulesV2RuleArrayInput)(nil)).Elem(), GetAlertRulesV2RuleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertRulesV2RuleActionIntegrationConfigInput)(nil)).Elem(), GetAlertRulesV2RuleActionIntegrationConfigArgs{})
@@ -24317,12 +32136,20 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertRulesV2RuleConditionConfigSimpleEscalationEscalationArrayInput)(nil)).Elem(), GetAlertRulesV2RuleConditionConfigSimpleEscalationEscalationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertRulesV2RuleConditionConfigThresholdListInput)(nil)).Elem(), GetAlertRulesV2RuleConditionConfigThresholdListArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertRulesV2RuleConditionConfigThresholdListArrayInput)(nil)).Elem(), GetAlertRulesV2RuleConditionConfigThresholdListArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertRulesV2RuleConditionConfigTriggerInput)(nil)).Elem(), GetAlertRulesV2RuleConditionConfigTriggerArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertRulesV2RuleConditionConfigTriggerArrayInput)(nil)).Elem(), GetAlertRulesV2RuleConditionConfigTriggerArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertRulesV2RuleConditionConfigTriggerConditionInput)(nil)).Elem(), GetAlertRulesV2RuleConditionConfigTriggerConditionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertRulesV2RuleConditionConfigTriggerConditionArrayInput)(nil)).Elem(), GetAlertRulesV2RuleConditionConfigTriggerConditionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertRulesV2RuleDatasourceConfigInput)(nil)).Elem(), GetAlertRulesV2RuleDatasourceConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertRulesV2RuleDatasourceConfigArrayInput)(nil)).Elem(), GetAlertRulesV2RuleDatasourceConfigArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertRulesV2RuleDatasourceConfigStoreInput)(nil)).Elem(), GetAlertRulesV2RuleDatasourceConfigStoreArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertRulesV2RuleDatasourceConfigStoreArrayInput)(nil)).Elem(), GetAlertRulesV2RuleDatasourceConfigStoreArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertRulesV2RuleNotifyConfigInput)(nil)).Elem(), GetAlertRulesV2RuleNotifyConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertRulesV2RuleNotifyConfigArrayInput)(nil)).Elem(), GetAlertRulesV2RuleNotifyConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertRulesV2RuleNotifyConfigChannelInput)(nil)).Elem(), GetAlertRulesV2RuleNotifyConfigChannelArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertRulesV2RuleNotifyConfigChannelArrayInput)(nil)).Elem(), GetAlertRulesV2RuleNotifyConfigChannelArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertRulesV2RuleObserveResourceConfigInput)(nil)).Elem(), GetAlertRulesV2RuleObserveResourceConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertRulesV2RuleObserveResourceConfigArrayInput)(nil)).Elem(), GetAlertRulesV2RuleObserveResourceConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertRulesV2RuleQueryConfigInput)(nil)).Elem(), GetAlertRulesV2RuleQueryConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertRulesV2RuleQueryConfigArrayInput)(nil)).Elem(), GetAlertRulesV2RuleQueryConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertRulesV2RuleQueryConfigEntityFieldInput)(nil)).Elem(), GetAlertRulesV2RuleQueryConfigEntityFieldArgs{})
@@ -24331,12 +32158,26 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertRulesV2RuleQueryConfigEntityFilterArrayInput)(nil)).Elem(), GetAlertRulesV2RuleQueryConfigEntityFilterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertRulesV2RuleQueryConfigFilterListInput)(nil)).Elem(), GetAlertRulesV2RuleQueryConfigFilterListArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertRulesV2RuleQueryConfigFilterListArrayInput)(nil)).Elem(), GetAlertRulesV2RuleQueryConfigFilterListArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertRulesV2RuleQueryConfigJoiningInput)(nil)).Elem(), GetAlertRulesV2RuleQueryConfigJoiningArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertRulesV2RuleQueryConfigJoiningArrayInput)(nil)).Elem(), GetAlertRulesV2RuleQueryConfigJoiningArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertRulesV2RuleQueryConfigJoiningConditionInput)(nil)).Elem(), GetAlertRulesV2RuleQueryConfigJoiningConditionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertRulesV2RuleQueryConfigJoiningConditionArrayInput)(nil)).Elem(), GetAlertRulesV2RuleQueryConfigJoiningConditionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertRulesV2RuleQueryConfigLabelFilterInput)(nil)).Elem(), GetAlertRulesV2RuleQueryConfigLabelFilterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertRulesV2RuleQueryConfigLabelFilterArrayInput)(nil)).Elem(), GetAlertRulesV2RuleQueryConfigLabelFilterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertRulesV2RuleQueryConfigMeasureListInput)(nil)).Elem(), GetAlertRulesV2RuleQueryConfigMeasureListArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertRulesV2RuleQueryConfigMeasureListArrayInput)(nil)).Elem(), GetAlertRulesV2RuleQueryConfigMeasureListArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertRulesV2RuleQueryConfigQueryInput)(nil)).Elem(), GetAlertRulesV2RuleQueryConfigQueryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertRulesV2RuleQueryConfigQueryArrayInput)(nil)).Elem(), GetAlertRulesV2RuleQueryConfigQueryArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertRulesV2RuleQueryConfigQueryLabelFilterInput)(nil)).Elem(), GetAlertRulesV2RuleQueryConfigQueryLabelFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertRulesV2RuleQueryConfigQueryLabelFilterArrayInput)(nil)).Elem(), GetAlertRulesV2RuleQueryConfigQueryLabelFilterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertRulesV2RuleRcaConfigInput)(nil)).Elem(), GetAlertRulesV2RuleRcaConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertRulesV2RuleRcaConfigArrayInput)(nil)).Elem(), GetAlertRulesV2RuleRcaConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertRulesV2RuleScheduleConfigInput)(nil)).Elem(), GetAlertRulesV2RuleScheduleConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertRulesV2RuleScheduleConfigArrayInput)(nil)).Elem(), GetAlertRulesV2RuleScheduleConfigArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetContactGroupsGroupInput)(nil)).Elem(), GetContactGroupsGroupArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetContactGroupsGroupArrayInput)(nil)).Elem(), GetContactGroupsGroupArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetContactsContactInput)(nil)).Elem(), GetContactsContactArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetContactsContactArrayInput)(nil)).Elem(), GetContactsContactArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDatasetsDatasetInput)(nil)).Elem(), GetDatasetsDatasetArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDatasetsDatasetArrayInput)(nil)).Elem(), GetDatasetsDatasetArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDynamicTagGroupsGroupInput)(nil)).Elem(), GetDynamicTagGroupsGroupArgs{})
@@ -24421,6 +32262,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetHybridMonitorSlsTasksTaskSlsProcessConfigGroupByArrayInput)(nil)).Elem(), GetHybridMonitorSlsTasksTaskSlsProcessConfigGroupByArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetHybridMonitorSlsTasksTaskSlsProcessConfigStatisticInput)(nil)).Elem(), GetHybridMonitorSlsTasksTaskSlsProcessConfigStatisticArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetHybridMonitorSlsTasksTaskSlsProcessConfigStatisticArrayInput)(nil)).Elem(), GetHybridMonitorSlsTasksTaskSlsProcessConfigStatisticArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMetricListDatapointInput)(nil)).Elem(), GetMetricListDatapointArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMetricListDatapointArrayInput)(nil)).Elem(), GetMetricListDatapointArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetMetricRuleBlackListsListInput)(nil)).Elem(), GetMetricRuleBlackListsListArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetMetricRuleBlackListsListArrayInput)(nil)).Elem(), GetMetricRuleBlackListsListArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetMetricRuleBlackListsListMetricInput)(nil)).Elem(), GetMetricRuleBlackListsListMetricArgs{})
@@ -24451,6 +32294,14 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSlsGroupsGroupArrayInput)(nil)).Elem(), GetSlsGroupsGroupArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSlsGroupsGroupSlsGroupConfigInput)(nil)).Elem(), GetSlsGroupsGroupSlsGroupConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSlsGroupsGroupSlsGroupConfigArrayInput)(nil)).Elem(), GetSlsGroupsGroupSlsGroupConfigArray{})
+	pulumi.RegisterOutputType(AddonReleaseEntityRulesOutput{})
+	pulumi.RegisterOutputType(AddonReleaseEntityRulesPtrOutput{})
+	pulumi.RegisterOutputType(AddonReleaseEntityRulesFieldRuleOutput{})
+	pulumi.RegisterOutputType(AddonReleaseEntityRulesFieldRuleArrayOutput{})
+	pulumi.RegisterOutputType(AddonReleaseEntityRulesIpMatchRuleOutput{})
+	pulumi.RegisterOutputType(AddonReleaseEntityRulesIpMatchRulePtrOutput{})
+	pulumi.RegisterOutputType(AddonReleaseEntityRulesTagOutput{})
+	pulumi.RegisterOutputType(AddonReleaseEntityRulesTagArrayOutput{})
 	pulumi.RegisterOutputType(AlarmCompositeExpressionOutput{})
 	pulumi.RegisterOutputType(AlarmCompositeExpressionPtrOutput{})
 	pulumi.RegisterOutputType(AlarmCompositeExpressionExpressionListOutput{})
@@ -24487,12 +32338,20 @@ func init() {
 	pulumi.RegisterOutputType(AlertRuleV2ConditionConfigSimpleEscalationEscalationArrayOutput{})
 	pulumi.RegisterOutputType(AlertRuleV2ConditionConfigThresholdListOutput{})
 	pulumi.RegisterOutputType(AlertRuleV2ConditionConfigThresholdListArrayOutput{})
+	pulumi.RegisterOutputType(AlertRuleV2ConditionConfigTriggerOutput{})
+	pulumi.RegisterOutputType(AlertRuleV2ConditionConfigTriggerArrayOutput{})
+	pulumi.RegisterOutputType(AlertRuleV2ConditionConfigTriggerConditionOutput{})
+	pulumi.RegisterOutputType(AlertRuleV2ConditionConfigTriggerConditionArrayOutput{})
 	pulumi.RegisterOutputType(AlertRuleV2DatasourceConfigOutput{})
 	pulumi.RegisterOutputType(AlertRuleV2DatasourceConfigPtrOutput{})
+	pulumi.RegisterOutputType(AlertRuleV2DatasourceConfigStoreOutput{})
+	pulumi.RegisterOutputType(AlertRuleV2DatasourceConfigStoreArrayOutput{})
 	pulumi.RegisterOutputType(AlertRuleV2NotifyConfigOutput{})
 	pulumi.RegisterOutputType(AlertRuleV2NotifyConfigPtrOutput{})
 	pulumi.RegisterOutputType(AlertRuleV2NotifyConfigChannelOutput{})
 	pulumi.RegisterOutputType(AlertRuleV2NotifyConfigChannelArrayOutput{})
+	pulumi.RegisterOutputType(AlertRuleV2ObserveResourceConfigOutput{})
+	pulumi.RegisterOutputType(AlertRuleV2ObserveResourceConfigPtrOutput{})
 	pulumi.RegisterOutputType(AlertRuleV2QueryConfigOutput{})
 	pulumi.RegisterOutputType(AlertRuleV2QueryConfigPtrOutput{})
 	pulumi.RegisterOutputType(AlertRuleV2QueryConfigEntityFieldOutput{})
@@ -24501,14 +32360,30 @@ func init() {
 	pulumi.RegisterOutputType(AlertRuleV2QueryConfigEntityFilterArrayOutput{})
 	pulumi.RegisterOutputType(AlertRuleV2QueryConfigFilterListOutput{})
 	pulumi.RegisterOutputType(AlertRuleV2QueryConfigFilterListArrayOutput{})
+	pulumi.RegisterOutputType(AlertRuleV2QueryConfigJoiningOutput{})
+	pulumi.RegisterOutputType(AlertRuleV2QueryConfigJoiningArrayOutput{})
+	pulumi.RegisterOutputType(AlertRuleV2QueryConfigJoiningConditionOutput{})
+	pulumi.RegisterOutputType(AlertRuleV2QueryConfigJoiningConditionArrayOutput{})
 	pulumi.RegisterOutputType(AlertRuleV2QueryConfigLabelFilterOutput{})
 	pulumi.RegisterOutputType(AlertRuleV2QueryConfigLabelFilterArrayOutput{})
 	pulumi.RegisterOutputType(AlertRuleV2QueryConfigMeasureListOutput{})
 	pulumi.RegisterOutputType(AlertRuleV2QueryConfigMeasureListArrayOutput{})
+	pulumi.RegisterOutputType(AlertRuleV2QueryConfigQueryOutput{})
+	pulumi.RegisterOutputType(AlertRuleV2QueryConfigQueryArrayOutput{})
+	pulumi.RegisterOutputType(AlertRuleV2QueryConfigQueryLabelFilterOutput{})
+	pulumi.RegisterOutputType(AlertRuleV2QueryConfigQueryLabelFilterArrayOutput{})
+	pulumi.RegisterOutputType(AlertRuleV2RcaConfigOutput{})
+	pulumi.RegisterOutputType(AlertRuleV2RcaConfigPtrOutput{})
 	pulumi.RegisterOutputType(AlertRuleV2ScheduleConfigOutput{})
 	pulumi.RegisterOutputType(AlertRuleV2ScheduleConfigPtrOutput{})
+	pulumi.RegisterOutputType(AlertWebhookTimeoutsOutput{})
+	pulumi.RegisterOutputType(AlertWebhookTimeoutsPtrOutput{})
+	pulumi.RegisterOutputType(CloudResourceTimeoutsOutput{})
+	pulumi.RegisterOutputType(CloudResourceTimeoutsPtrOutput{})
 	pulumi.RegisterOutputType(DynamicTagGroupMatchExpressOutput{})
 	pulumi.RegisterOutputType(DynamicTagGroupMatchExpressArrayOutput{})
+	pulumi.RegisterOutputType(EntityStoreTimeoutsOutput{})
+	pulumi.RegisterOutputType(EntityStoreTimeoutsPtrOutput{})
 	pulumi.RegisterOutputType(EventNotifyPolicyNotifyStrategyOutput{})
 	pulumi.RegisterOutputType(EventNotifyPolicyNotifyStrategyPtrOutput{})
 	pulumi.RegisterOutputType(EventNotifyPolicyNotifyStrategyCustomTemplateEntryOutput{})
@@ -24583,6 +32458,14 @@ func init() {
 	pulumi.RegisterOutputType(HybridMonitorSlsTaskSlsProcessConfigStatisticArrayOutput{})
 	pulumi.RegisterOutputType(IntegrationPolicyEntityGroupOutput{})
 	pulumi.RegisterOutputType(IntegrationPolicyEntityGroupPtrOutput{})
+	pulumi.RegisterOutputType(MaintainWindowEffectTimeRangeOutput{})
+	pulumi.RegisterOutputType(MaintainWindowEffectTimeRangeArrayOutput{})
+	pulumi.RegisterOutputType(MaintainWindowFilterSettingOutput{})
+	pulumi.RegisterOutputType(MaintainWindowFilterSettingPtrOutput{})
+	pulumi.RegisterOutputType(MaintainWindowFilterSettingConditionOutput{})
+	pulumi.RegisterOutputType(MaintainWindowFilterSettingConditionArrayOutput{})
+	pulumi.RegisterOutputType(MaintainWindowTimeoutsOutput{})
+	pulumi.RegisterOutputType(MaintainWindowTimeoutsPtrOutput{})
 	pulumi.RegisterOutputType(MetricRuleBlackListMetricOutput{})
 	pulumi.RegisterOutputType(MetricRuleBlackListMetricArrayOutput{})
 	pulumi.RegisterOutputType(MetricRuleTemplateAlertTemplateOutput{})
@@ -24609,10 +32492,34 @@ func init() {
 	pulumi.RegisterOutputType(SiteMonitorOptionJsonAssertionArrayOutput{})
 	pulumi.RegisterOutputType(SlsGroupSlsGroupConfigOutput{})
 	pulumi.RegisterOutputType(SlsGroupSlsGroupConfigArrayOutput{})
+	pulumi.RegisterOutputType(SubscriptionAgentConfigOutput{})
+	pulumi.RegisterOutputType(SubscriptionAgentConfigPtrOutput{})
+	pulumi.RegisterOutputType(SubscriptionAgentConfigRouteOutput{})
+	pulumi.RegisterOutputType(SubscriptionAgentConfigRouteArrayOutput{})
+	pulumi.RegisterOutputType(SubscriptionAgentConfigRouteChannelOutput{})
+	pulumi.RegisterOutputType(SubscriptionAgentConfigRouteChannelArrayOutput{})
+	pulumi.RegisterOutputType(SubscriptionAgentConfigRouteEffectTimeRangeOutput{})
+	pulumi.RegisterOutputType(SubscriptionAgentConfigRouteEffectTimeRangePtrOutput{})
+	pulumi.RegisterOutputType(SubscriptionFilterSettingOutput{})
+	pulumi.RegisterOutputType(SubscriptionFilterSettingPtrOutput{})
+	pulumi.RegisterOutputType(SubscriptionFilterSettingConditionOutput{})
+	pulumi.RegisterOutputType(SubscriptionFilterSettingConditionArrayOutput{})
+	pulumi.RegisterOutputType(SubscriptionPushingSettingOutput{})
+	pulumi.RegisterOutputType(SubscriptionPushingSettingPtrOutput{})
+	pulumi.RegisterOutputType(SubscriptionTimeoutsOutput{})
+	pulumi.RegisterOutputType(SubscriptionTimeoutsPtrOutput{})
+	pulumi.RegisterOutputType(SubscriptionWorkspaceFilterSettingOutput{})
+	pulumi.RegisterOutputType(SubscriptionWorkspaceFilterSettingPtrOutput{})
 	pulumi.RegisterOutputType(GetAlarmContactGroupsGroupOutput{})
 	pulumi.RegisterOutputType(GetAlarmContactGroupsGroupArrayOutput{})
 	pulumi.RegisterOutputType(GetAlarmContactsContactOutput{})
 	pulumi.RegisterOutputType(GetAlarmContactsContactArrayOutput{})
+	pulumi.RegisterOutputType(GetAlertMetricGroupsGroupOutput{})
+	pulumi.RegisterOutputType(GetAlertMetricGroupsGroupArrayOutput{})
+	pulumi.RegisterOutputType(GetAlertMetricGroupsGroupFilterOutput{})
+	pulumi.RegisterOutputType(GetAlertMetricGroupsGroupFilterArrayOutput{})
+	pulumi.RegisterOutputType(GetAlertMetricGroupsGroupParamOutput{})
+	pulumi.RegisterOutputType(GetAlertMetricGroupsGroupParamArrayOutput{})
 	pulumi.RegisterOutputType(GetAlertRulesV2RuleOutput{})
 	pulumi.RegisterOutputType(GetAlertRulesV2RuleArrayOutput{})
 	pulumi.RegisterOutputType(GetAlertRulesV2RuleActionIntegrationConfigOutput{})
@@ -24637,12 +32544,20 @@ func init() {
 	pulumi.RegisterOutputType(GetAlertRulesV2RuleConditionConfigSimpleEscalationEscalationArrayOutput{})
 	pulumi.RegisterOutputType(GetAlertRulesV2RuleConditionConfigThresholdListOutput{})
 	pulumi.RegisterOutputType(GetAlertRulesV2RuleConditionConfigThresholdListArrayOutput{})
+	pulumi.RegisterOutputType(GetAlertRulesV2RuleConditionConfigTriggerOutput{})
+	pulumi.RegisterOutputType(GetAlertRulesV2RuleConditionConfigTriggerArrayOutput{})
+	pulumi.RegisterOutputType(GetAlertRulesV2RuleConditionConfigTriggerConditionOutput{})
+	pulumi.RegisterOutputType(GetAlertRulesV2RuleConditionConfigTriggerConditionArrayOutput{})
 	pulumi.RegisterOutputType(GetAlertRulesV2RuleDatasourceConfigOutput{})
 	pulumi.RegisterOutputType(GetAlertRulesV2RuleDatasourceConfigArrayOutput{})
+	pulumi.RegisterOutputType(GetAlertRulesV2RuleDatasourceConfigStoreOutput{})
+	pulumi.RegisterOutputType(GetAlertRulesV2RuleDatasourceConfigStoreArrayOutput{})
 	pulumi.RegisterOutputType(GetAlertRulesV2RuleNotifyConfigOutput{})
 	pulumi.RegisterOutputType(GetAlertRulesV2RuleNotifyConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetAlertRulesV2RuleNotifyConfigChannelOutput{})
 	pulumi.RegisterOutputType(GetAlertRulesV2RuleNotifyConfigChannelArrayOutput{})
+	pulumi.RegisterOutputType(GetAlertRulesV2RuleObserveResourceConfigOutput{})
+	pulumi.RegisterOutputType(GetAlertRulesV2RuleObserveResourceConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetAlertRulesV2RuleQueryConfigOutput{})
 	pulumi.RegisterOutputType(GetAlertRulesV2RuleQueryConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetAlertRulesV2RuleQueryConfigEntityFieldOutput{})
@@ -24651,12 +32566,26 @@ func init() {
 	pulumi.RegisterOutputType(GetAlertRulesV2RuleQueryConfigEntityFilterArrayOutput{})
 	pulumi.RegisterOutputType(GetAlertRulesV2RuleQueryConfigFilterListOutput{})
 	pulumi.RegisterOutputType(GetAlertRulesV2RuleQueryConfigFilterListArrayOutput{})
+	pulumi.RegisterOutputType(GetAlertRulesV2RuleQueryConfigJoiningOutput{})
+	pulumi.RegisterOutputType(GetAlertRulesV2RuleQueryConfigJoiningArrayOutput{})
+	pulumi.RegisterOutputType(GetAlertRulesV2RuleQueryConfigJoiningConditionOutput{})
+	pulumi.RegisterOutputType(GetAlertRulesV2RuleQueryConfigJoiningConditionArrayOutput{})
 	pulumi.RegisterOutputType(GetAlertRulesV2RuleQueryConfigLabelFilterOutput{})
 	pulumi.RegisterOutputType(GetAlertRulesV2RuleQueryConfigLabelFilterArrayOutput{})
 	pulumi.RegisterOutputType(GetAlertRulesV2RuleQueryConfigMeasureListOutput{})
 	pulumi.RegisterOutputType(GetAlertRulesV2RuleQueryConfigMeasureListArrayOutput{})
+	pulumi.RegisterOutputType(GetAlertRulesV2RuleQueryConfigQueryOutput{})
+	pulumi.RegisterOutputType(GetAlertRulesV2RuleQueryConfigQueryArrayOutput{})
+	pulumi.RegisterOutputType(GetAlertRulesV2RuleQueryConfigQueryLabelFilterOutput{})
+	pulumi.RegisterOutputType(GetAlertRulesV2RuleQueryConfigQueryLabelFilterArrayOutput{})
+	pulumi.RegisterOutputType(GetAlertRulesV2RuleRcaConfigOutput{})
+	pulumi.RegisterOutputType(GetAlertRulesV2RuleRcaConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetAlertRulesV2RuleScheduleConfigOutput{})
 	pulumi.RegisterOutputType(GetAlertRulesV2RuleScheduleConfigArrayOutput{})
+	pulumi.RegisterOutputType(GetContactGroupsGroupOutput{})
+	pulumi.RegisterOutputType(GetContactGroupsGroupArrayOutput{})
+	pulumi.RegisterOutputType(GetContactsContactOutput{})
+	pulumi.RegisterOutputType(GetContactsContactArrayOutput{})
 	pulumi.RegisterOutputType(GetDatasetsDatasetOutput{})
 	pulumi.RegisterOutputType(GetDatasetsDatasetArrayOutput{})
 	pulumi.RegisterOutputType(GetDynamicTagGroupsGroupOutput{})
@@ -24741,6 +32670,8 @@ func init() {
 	pulumi.RegisterOutputType(GetHybridMonitorSlsTasksTaskSlsProcessConfigGroupByArrayOutput{})
 	pulumi.RegisterOutputType(GetHybridMonitorSlsTasksTaskSlsProcessConfigStatisticOutput{})
 	pulumi.RegisterOutputType(GetHybridMonitorSlsTasksTaskSlsProcessConfigStatisticArrayOutput{})
+	pulumi.RegisterOutputType(GetMetricListDatapointOutput{})
+	pulumi.RegisterOutputType(GetMetricListDatapointArrayOutput{})
 	pulumi.RegisterOutputType(GetMetricRuleBlackListsListOutput{})
 	pulumi.RegisterOutputType(GetMetricRuleBlackListsListArrayOutput{})
 	pulumi.RegisterOutputType(GetMetricRuleBlackListsListMetricOutput{})

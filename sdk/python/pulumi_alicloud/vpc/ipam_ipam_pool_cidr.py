@@ -91,7 +91,7 @@ class _IpamIpamPoolCidrState:
         :param pulumi.Input[_builtins.int] netmask_length: Preset Cidr for an address pool by using a mask, supporting sub-pools and public top pools
                
                > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         """
         if cidr is not None:
             pulumi.set(__self__, "cidr", cidr)
@@ -144,7 +144,7 @@ class _IpamIpamPoolCidrState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -320,7 +320,7 @@ class IpamIpamPoolCidr(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] netmask_length: Preset Cidr for an address pool by using a mask, supporting sub-pools and public top pools
                
                > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -376,7 +376,7 @@ class IpamIpamPoolCidr(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 

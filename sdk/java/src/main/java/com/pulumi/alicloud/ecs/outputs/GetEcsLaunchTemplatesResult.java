@@ -24,26 +24,25 @@ public final class GetEcsLaunchTemplatesResult {
     private String id;
     private List<String> ids;
     /**
-     * @return The name of the Launch Template.
+     * @return (String) The name of the Launch Template.
      * 
      */
     private @Nullable String launchTemplateName;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Launch Template names.
+     * @return (List) A list of Launch Template names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     private @Nullable String templateResourceGroupId;
     /**
-     * @return The tags of the launch template.
-     * &gt; **NOTE:** Except for the fields `id`, `launchTemplateId`, `launchTemplateName`, `defaultVersionNumber`, `latestVersionNumber`, `createdBy`, `modifiedTime`, `resourceGroupId`, `templateTags`, all other fields take effect only if `enableDetails` is set to `true`.
+     * @return (Map) The tags of the launch template.
      * 
      */
     private @Nullable Map<String,String> templateTags;
     /**
-     * @return A list of Ecs Launch Templates. Each element contains the following attributes:
+     * @return A list of Ecs Launch Templates.
      * 
      */
     private List<GetEcsLaunchTemplatesTemplate> templates;
@@ -63,7 +62,7 @@ public final class GetEcsLaunchTemplatesResult {
         return this.ids;
     }
     /**
-     * @return The name of the Launch Template.
+     * @return (String) The name of the Launch Template.
      * 
      */
     public Optional<String> launchTemplateName() {
@@ -73,7 +72,7 @@ public final class GetEcsLaunchTemplatesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Launch Template names.
+     * @return (List) A list of Launch Template names.
      * 
      */
     public List<String> names() {
@@ -86,15 +85,14 @@ public final class GetEcsLaunchTemplatesResult {
         return Optional.ofNullable(this.templateResourceGroupId);
     }
     /**
-     * @return The tags of the launch template.
-     * &gt; **NOTE:** Except for the fields `id`, `launchTemplateId`, `launchTemplateName`, `defaultVersionNumber`, `latestVersionNumber`, `createdBy`, `modifiedTime`, `resourceGroupId`, `templateTags`, all other fields take effect only if `enableDetails` is set to `true`.
+     * @return (Map) The tags of the launch template.
      * 
      */
     public Map<String,String> templateTags() {
         return this.templateTags == null ? Map.of() : this.templateTags;
     }
     /**
-     * @return A list of Ecs Launch Templates. Each element contains the following attributes:
+     * @return A list of Ecs Launch Templates.
      * 
      */
     public List<GetEcsLaunchTemplatesTemplate> templates() {

@@ -54,7 +54,7 @@ class GetEndpointAclPoliciesResult:
     @pulumi.getter(name="endpointType")
     def endpoint_type(self) -> _builtins.str:
         """
-        The type of endpoint.
+        (String) The type of endpoint.
         """
         return pulumi.get(self, "endpoint_type")
 
@@ -75,7 +75,7 @@ class GetEndpointAclPoliciesResult:
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        The ID of the CR Instance.
+        (String) The ID of the CR Instance.
         """
         return pulumi.get(self, "instance_id")
 
@@ -93,7 +93,7 @@ class GetEndpointAclPoliciesResult:
     @pulumi.getter
     def policies(self) -> Sequence['outputs.GetEndpointAclPoliciesPolicyResult']:
         """
-        A list of Cr Endpoint Acl Policies. Each element contains the following attributes:
+        A list of Cr Endpoint Acl Policies.
         """
         return pulumi.get(self, "policies")
 

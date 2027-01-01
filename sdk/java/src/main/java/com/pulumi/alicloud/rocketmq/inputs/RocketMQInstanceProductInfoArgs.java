@@ -20,14 +20,14 @@ public final class RocketMQInstanceProductInfoArgs extends com.pulumi.resources.
     public static final RocketMQInstanceProductInfoArgs Empty = new RocketMQInstanceProductInfoArgs();
 
     /**
-     * is open auto scaling.
+     * is open auto scaling. If not specified, the value on the server side is retained.
      * 
      */
     @Import(name="autoScaling")
     private @Nullable Output<Boolean> autoScaling;
 
     /**
-     * @return is open auto scaling.
+     * @return is open auto scaling. If not specified, the value on the server side is retained.
      * 
      */
     public Optional<Output<Boolean>> autoScaling() {
@@ -110,14 +110,14 @@ public final class RocketMQInstanceProductInfoArgs extends com.pulumi.resources.
     }
 
     /**
-     * is support auto scaling.
+     * (Bool) is support auto scaling.
      * 
      */
     @Import(name="supportAutoScaling")
     private @Nullable Output<Boolean> supportAutoScaling;
 
     /**
-     * @return is support auto scaling.
+     * @return (Bool) is support auto scaling.
      * 
      */
     public Optional<Output<Boolean>> supportAutoScaling() {
@@ -171,7 +171,7 @@ public final class RocketMQInstanceProductInfoArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param autoScaling is open auto scaling.
+         * @param autoScaling is open auto scaling. If not specified, the value on the server side is retained.
          * 
          * @return builder
          * 
@@ -182,7 +182,7 @@ public final class RocketMQInstanceProductInfoArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param autoScaling is open auto scaling.
+         * @param autoScaling is open auto scaling. If not specified, the value on the server side is retained.
          * 
          * @return builder
          * 
@@ -297,7 +297,7 @@ public final class RocketMQInstanceProductInfoArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param supportAutoScaling is support auto scaling.
+         * @param supportAutoScaling (Bool) is support auto scaling.
          * 
          * @return builder
          * 
@@ -308,7 +308,7 @@ public final class RocketMQInstanceProductInfoArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param supportAutoScaling is support auto scaling.
+         * @param supportAutoScaling (Bool) is support auto scaling.
          * 
          * @return builder
          * 

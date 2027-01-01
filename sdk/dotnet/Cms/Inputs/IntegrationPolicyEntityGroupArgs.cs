@@ -13,16 +13,39 @@ namespace Pulumi.AliCloud.Cms.Inputs
     public sealed class IntegrationPolicyEntityGroupArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The cluster entity type.
+        /// The entity type of the cluster. If you do not specify it, the value is computed from `ClusterId`. Valid values:
+        /// - `acs.ack.cluster`: ACK cluster.
+        /// - `acs.one.cluster`: ACK One cluster.
+        /// - `acs.asi.cluster`: ACS cluster.
         /// </summary>
         [Input("clusterEntityType")]
         public Input<string>? ClusterEntityType { get; set; }
 
         /// <summary>
-        /// The cluster ID.
+        /// The ID of the cluster to integrate.
         /// </summary>
         [Input("clusterId")]
         public Input<string>? ClusterId { get; set; }
+
+        /// <summary>
+        /// The namespace in which the add-on (probe) is deployed in the cluster, for example `arms-prom`.
+        /// 
+        /// &gt; **NOTE:** If `DisablePolicyShare` is set to `True`, you can create multiple policies for a container cluster, and `ClusterNamespace` is required.
+        /// </summary>
+        [Input("clusterNamespace")]
+        public Input<string>? ClusterNamespace { get; set; }
+
+        /// <summary>
+        /// Specifies whether to disable unique policy binding. Default Value: `False`. Valid values: `True`, `False`.
+        /// </summary>
+        [Input("disablePolicyShare")]
+        public Input<bool>? DisablePolicyShare { get; set; }
+
+        /// <summary>
+        /// The UID of the Alibaba Cloud account that owns the cluster. Specify it when the cluster belongs to another account, for example `data.alicloud_account.default.id` for a cluster in the current account.
+        /// </summary>
+        [Input("entityUserId")]
+        public Input<string>? EntityUserId { get; set; }
 
         public IntegrationPolicyEntityGroupArgs()
         {

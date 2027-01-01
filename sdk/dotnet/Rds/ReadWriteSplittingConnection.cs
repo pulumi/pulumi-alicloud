@@ -120,13 +120,13 @@ namespace Pulumi.AliCloud.Rds
     public partial class ReadWriteSplittingConnection : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to &lt;instance_id&gt; + 'rw'.
+        /// Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to `&lt;instance_id&gt;` + `Rw`.
         /// </summary>
         [Output("connectionPrefix")]
         public Output<string?> ConnectionPrefix { get; private set; } = null!;
 
         /// <summary>
-        /// Connection instance string.
+        /// (String) Connection instance string.
         /// </summary>
         [Output("connectionString")]
         public Output<string> ConnectionString { get; private set; } = null!;
@@ -144,19 +144,19 @@ namespace Pulumi.AliCloud.Rds
         public Output<string> InstanceId { get; private set; } = null!;
 
         /// <summary>
-        /// Delay threshold, in seconds. The value range is 0 to 7200. Default to 30. Read requests are not routed to the read-only instances with a delay greater than the threshold.
+        /// Delay threshold, in seconds. The value range is 0 to 7200. Default to `30`. Read requests are not routed to the read-only instances with a delay greater than the threshold.
         /// </summary>
         [Output("maxDelayTime")]
         public Output<int> MaxDelayTime { get; private set; } = null!;
 
         /// <summary>
-        /// Intranet connection port. Valid value: [3001-3999]. Default to 3306.
+        /// Intranet connection port. Valid value: `3001-3999`. Default to `3306`.
         /// </summary>
         [Output("port")]
         public Output<int> Port { get; private set; } = null!;
 
         /// <summary>
-        /// Read weight distribution. Read weights increase at a step of 100 up to 10,000. Enter weights in the following format: {"Instanceid":"Weight","Instanceid":"Weight"}. This parameter must be set when DistributionType is set to Custom.
+        /// Read weight distribution. Read weights increase at a step of 100 up to 10,000. Enter weights in the following format: {"Instanceid":"Weight","Instanceid":"Weight"}. This parameter must be set when `DistributionType` is set to Custom.
         /// </summary>
         [Output("weight")]
         public Output<ImmutableDictionary<string, string>?> Weight { get; private set; } = null!;
@@ -208,7 +208,7 @@ namespace Pulumi.AliCloud.Rds
     public sealed class ReadWriteSplittingConnectionArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to &lt;instance_id&gt; + 'rw'.
+        /// Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to `&lt;instance_id&gt;` + `Rw`.
         /// </summary>
         [Input("connectionPrefix")]
         public Input<string>? ConnectionPrefix { get; set; }
@@ -226,13 +226,13 @@ namespace Pulumi.AliCloud.Rds
         public Input<string> InstanceId { get; set; } = null!;
 
         /// <summary>
-        /// Delay threshold, in seconds. The value range is 0 to 7200. Default to 30. Read requests are not routed to the read-only instances with a delay greater than the threshold.
+        /// Delay threshold, in seconds. The value range is 0 to 7200. Default to `30`. Read requests are not routed to the read-only instances with a delay greater than the threshold.
         /// </summary>
         [Input("maxDelayTime")]
         public Input<int>? MaxDelayTime { get; set; }
 
         /// <summary>
-        /// Intranet connection port. Valid value: [3001-3999]. Default to 3306.
+        /// Intranet connection port. Valid value: `3001-3999`. Default to `3306`.
         /// </summary>
         [Input("port")]
         public Input<int>? Port { get; set; }
@@ -241,7 +241,7 @@ namespace Pulumi.AliCloud.Rds
         private InputMap<string>? _weight;
 
         /// <summary>
-        /// Read weight distribution. Read weights increase at a step of 100 up to 10,000. Enter weights in the following format: {"Instanceid":"Weight","Instanceid":"Weight"}. This parameter must be set when DistributionType is set to Custom.
+        /// Read weight distribution. Read weights increase at a step of 100 up to 10,000. Enter weights in the following format: {"Instanceid":"Weight","Instanceid":"Weight"}. This parameter must be set when `DistributionType` is set to Custom.
         /// </summary>
         public InputMap<string> Weight
         {
@@ -258,13 +258,13 @@ namespace Pulumi.AliCloud.Rds
     public sealed class ReadWriteSplittingConnectionState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to &lt;instance_id&gt; + 'rw'.
+        /// Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to `&lt;instance_id&gt;` + `Rw`.
         /// </summary>
         [Input("connectionPrefix")]
         public Input<string>? ConnectionPrefix { get; set; }
 
         /// <summary>
-        /// Connection instance string.
+        /// (String) Connection instance string.
         /// </summary>
         [Input("connectionString")]
         public Input<string>? ConnectionString { get; set; }
@@ -282,13 +282,13 @@ namespace Pulumi.AliCloud.Rds
         public Input<string>? InstanceId { get; set; }
 
         /// <summary>
-        /// Delay threshold, in seconds. The value range is 0 to 7200. Default to 30. Read requests are not routed to the read-only instances with a delay greater than the threshold.
+        /// Delay threshold, in seconds. The value range is 0 to 7200. Default to `30`. Read requests are not routed to the read-only instances with a delay greater than the threshold.
         /// </summary>
         [Input("maxDelayTime")]
         public Input<int>? MaxDelayTime { get; set; }
 
         /// <summary>
-        /// Intranet connection port. Valid value: [3001-3999]. Default to 3306.
+        /// Intranet connection port. Valid value: `3001-3999`. Default to `3306`.
         /// </summary>
         [Input("port")]
         public Input<int>? Port { get; set; }
@@ -297,7 +297,7 @@ namespace Pulumi.AliCloud.Rds
         private InputMap<string>? _weight;
 
         /// <summary>
-        /// Read weight distribution. Read weights increase at a step of 100 up to 10,000. Enter weights in the following format: {"Instanceid":"Weight","Instanceid":"Weight"}. This parameter must be set when DistributionType is set to Custom.
+        /// Read weight distribution. Read weights increase at a step of 100 up to 10,000. Enter weights in the following format: {"Instanceid":"Weight","Instanceid":"Weight"}. This parameter must be set when `DistributionType` is set to Custom.
         /// </summary>
         public InputMap<string> Weight
         {

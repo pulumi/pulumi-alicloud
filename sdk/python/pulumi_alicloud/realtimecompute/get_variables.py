@@ -75,7 +75,7 @@ class GetVariablesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Variable names.
+        (List) A list of Variable names.
         """
         return pulumi.get(self, "names")
 
@@ -83,7 +83,7 @@ class GetVariablesResult:
     @pulumi.getter
     def namespace(self) -> _builtins.str:
         """
-        The name of the namespace.
+        (String) The name of the namespace.
         """
         return pulumi.get(self, "namespace")
 
@@ -96,7 +96,7 @@ class GetVariablesResult:
     @pulumi.getter
     def variables(self) -> Sequence['outputs.GetVariablesVariableResult']:
         """
-        A list of Variables. Each element contains the following attributes:
+        A list of Variables.
         """
         return pulumi.get(self, "variables")
 
@@ -104,7 +104,7 @@ class GetVariablesResult:
     @pulumi.getter
     def workspace(self) -> _builtins.str:
         """
-        The workspace ID.
+        (String) The workspace ID.
         """
         return pulumi.get(self, "workspace")
 

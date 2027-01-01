@@ -13,86 +13,86 @@ import java.util.Objects;
 @CustomType
 public final class GetInstanceSpecificationsSpecification {
     /**
-     * @return CPU Size, Specifications for Micronucleus.
+     * @return (Int) CPU Size, Specifications for Micronucleus.
      * 
      */
     private Integer cpu;
     /**
-     * @return Whether the instance is available. The value description is as follows:
+     * @return (Bool) Whether the instance is available. `true` indicates that it is available, and `false` means unavailable.
      * 
      */
     private Boolean enable;
     /**
-     * @return The ID of the Instance Specification.
+     * @return (String) The ID of the Instance Specification.
      * 
      */
     private String id;
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     private String instanceSpecificationId;
     /**
-     * @return The Memory specifications for the MB.
+     * @return (Int) The Memory specifications for the MB.
      * 
      */
     private Integer memory;
     /**
-     * @return The specification configuration name.
+     * @return (String) The specification configuration name.
      * 
      */
     private String specInfo;
     /**
-     * @return The specification configuration version.
+     * @return (Int) The specification configuration version.
      * 
      */
     private Integer version;
 
     private GetInstanceSpecificationsSpecification() {}
     /**
-     * @return CPU Size, Specifications for Micronucleus.
+     * @return (Int) CPU Size, Specifications for Micronucleus.
      * 
      */
     public Integer cpu() {
         return this.cpu;
     }
     /**
-     * @return Whether the instance is available. The value description is as follows:
+     * @return (Bool) Whether the instance is available. `true` indicates that it is available, and `false` means unavailable.
      * 
      */
     public Boolean enable() {
         return this.enable;
     }
     /**
-     * @return The ID of the Instance Specification.
+     * @return (String) The ID of the Instance Specification.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public String instanceSpecificationId() {
         return this.instanceSpecificationId;
     }
     /**
-     * @return The Memory specifications for the MB.
+     * @return (Int) The Memory specifications for the MB.
      * 
      */
     public Integer memory() {
         return this.memory;
     }
     /**
-     * @return The specification configuration name.
+     * @return (String) The specification configuration name.
      * 
      */
     public String specInfo() {
         return this.specInfo;
     }
     /**
-     * @return The specification configuration version.
+     * @return (Int) The specification configuration version.
      * 
      */
     public Integer version() {

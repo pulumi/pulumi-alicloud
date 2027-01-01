@@ -117,7 +117,9 @@ export class Group extends pulumi.CustomResource {
      */
     declare public readonly autoRenew: pulumi.Output<boolean | undefined>;
     /**
-     * The billing type.
+     * The billing type. Supported values:
+     * - `PostPaid`: Pay-as-you-go.
+     * - `PrePaid`: Subscription.
      */
     declare public readonly chargeType: pulumi.Output<string | undefined>;
     /**
@@ -139,7 +141,7 @@ export class Group extends pulumi.CustomResource {
      */
     declare public readonly instanceGroupName: pulumi.Output<string | undefined>;
     /**
-     * Instance group specifications.
+     * The specification of the instance group. Available specifications are published by the `DescribeSpec` API; for example `acp.basic.small`.
      */
     declare public readonly instanceGroupSpec: pulumi.Output<string>;
     /**
@@ -157,7 +159,10 @@ export class Group extends pulumi.CustomResource {
      */
     declare public readonly period: pulumi.Output<number | undefined>;
     /**
-     * The unit of time for purchasing resources.
+     * The unit of time for purchasing resources. Supported values:
+     * - `Month`: Month.
+     * - `Year`: Year.
+     * - `Hour`: Hour. Only supported when `chargeType` is `PostPaid`.
      */
     declare public readonly periodUnit: pulumi.Output<string | undefined>;
     /**
@@ -165,7 +170,7 @@ export class Group extends pulumi.CustomResource {
      */
     declare public readonly policyGroupId: pulumi.Output<string | undefined>;
     /**
-     * Instance group status
+     * (String) Instance group status
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -247,7 +252,9 @@ export interface GroupState {
      */
     autoRenew?: pulumi.Input<boolean | undefined>;
     /**
-     * The billing type.
+     * The billing type. Supported values:
+     * - `PostPaid`: Pay-as-you-go.
+     * - `PrePaid`: Subscription.
      */
     chargeType?: pulumi.Input<string | undefined>;
     /**
@@ -269,7 +276,7 @@ export interface GroupState {
      */
     instanceGroupName?: pulumi.Input<string | undefined>;
     /**
-     * Instance group specifications.
+     * The specification of the instance group. Available specifications are published by the `DescribeSpec` API; for example `acp.basic.small`.
      */
     instanceGroupSpec?: pulumi.Input<string | undefined>;
     /**
@@ -287,7 +294,10 @@ export interface GroupState {
      */
     period?: pulumi.Input<number | undefined>;
     /**
-     * The unit of time for purchasing resources.
+     * The unit of time for purchasing resources. Supported values:
+     * - `Month`: Month.
+     * - `Year`: Year.
+     * - `Hour`: Hour. Only supported when `chargeType` is `PostPaid`.
      */
     periodUnit?: pulumi.Input<string | undefined>;
     /**
@@ -295,7 +305,7 @@ export interface GroupState {
      */
     policyGroupId?: pulumi.Input<string | undefined>;
     /**
-     * Instance group status
+     * (String) Instance group status
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -321,7 +331,9 @@ export interface GroupArgs {
      */
     autoRenew?: pulumi.Input<boolean | undefined>;
     /**
-     * The billing type.
+     * The billing type. Supported values:
+     * - `PostPaid`: Pay-as-you-go.
+     * - `PrePaid`: Subscription.
      */
     chargeType?: pulumi.Input<string | undefined>;
     /**
@@ -343,7 +355,7 @@ export interface GroupArgs {
      */
     instanceGroupName?: pulumi.Input<string | undefined>;
     /**
-     * Instance group specifications.
+     * The specification of the instance group. Available specifications are published by the `DescribeSpec` API; for example `acp.basic.small`.
      */
     instanceGroupSpec: pulumi.Input<string>;
     /**
@@ -361,7 +373,10 @@ export interface GroupArgs {
      */
     period?: pulumi.Input<number | undefined>;
     /**
-     * The unit of time for purchasing resources.
+     * The unit of time for purchasing resources. Supported values:
+     * - `Month`: Month.
+     * - `Year`: Year.
+     * - `Hour`: Hour. Only supported when `chargeType` is `PostPaid`.
      */
     periodUnit?: pulumi.Input<string | undefined>;
     /**

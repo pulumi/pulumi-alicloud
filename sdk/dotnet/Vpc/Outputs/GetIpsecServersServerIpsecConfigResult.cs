@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Vpc.Outputs
     public sealed class GetIpsecServersServerIpsecConfigResult
     {
         /// <summary>
-        /// IPsec authentication algorithm.
+        /// (String) IPsec authentication algorithm.
         /// </summary>
         public readonly string IpsecAuthAlg;
         /// <summary>
-        /// IPsec encryption algorithm.
+        /// (String) IPsec encryption algorithm.
         /// </summary>
         public readonly string IpsecEncAlg;
         /// <summary>
-        /// IPsec survival time. Unit: seconds.
+        /// (Int) IPsec survival time. Unit: seconds.
         /// </summary>
         public readonly int IpsecLifetime;
         /// <summary>
-        /// Diffie-Hellman key exchange algorithm.
+        /// (String) Diffie-Hellman key exchange algorithm.
         /// </summary>
         public readonly string IpsecPfs;
 

@@ -13,32 +13,32 @@ import java.util.Objects;
 @CustomType
 public final class GetArtifactLifecycleRulesRule {
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     private String artifactLifecycleRuleId;
     /**
-     * @return Whether to execute automatically.
+     * @return (Bool) Whether to execute automatically.
      * 
      */
     private Boolean auto;
     /**
-     * @return Creation time.
+     * @return (Int) Creation time.
      * 
      */
     private Integer createTime;
     /**
-     * @return Activate the delete tag function.
+     * @return (Bool) Activate the delete tag function.
      * 
      */
     private Boolean enableDeleteTag;
     /**
-     * @return Open garbage collection.
+     * @return (Bool) Open garbage collection.
      * 
      */
     private Boolean enableDeleteUntaggedManifest;
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     private String id;
@@ -48,79 +48,79 @@ public final class GetArtifactLifecycleRulesRule {
      */
     private String instanceId;
     /**
-     * @return Change time.
+     * @return (Int) Change time.
      * 
      */
     private Integer modifiedTime;
     /**
-     * @return Namespace name.
+     * @return (String) Namespace name.
      * 
      */
     private String namespaceName;
     /**
-     * @return Repository Name.
+     * @return (String) Repository Name.
      * 
      */
     private String repoName;
     /**
-     * @return Number of Retention Tags.
+     * @return (Int) Number of Retention Tags.
      * 
      */
     private Integer retentionTagCount;
     /**
-     * @return Execution cycle.
+     * @return (String) Execution cycle.
      * 
      */
     private String scheduleTime;
     /**
-     * @return Scope of cleaning.
+     * @return (String) Scope of cleaning.
      * 
      */
     private String scope;
     /**
-     * @return Retain regular expressions for mirrored versions.
+     * @return (String) Retain regular expressions for mirrored versions.
      * 
      */
     private String tagRegexp;
 
     private GetArtifactLifecycleRulesRule() {}
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public String artifactLifecycleRuleId() {
         return this.artifactLifecycleRuleId;
     }
     /**
-     * @return Whether to execute automatically.
+     * @return (Bool) Whether to execute automatically.
      * 
      */
     public Boolean auto() {
         return this.auto;
     }
     /**
-     * @return Creation time.
+     * @return (Int) Creation time.
      * 
      */
     public Integer createTime() {
         return this.createTime;
     }
     /**
-     * @return Activate the delete tag function.
+     * @return (Bool) Activate the delete tag function.
      * 
      */
     public Boolean enableDeleteTag() {
         return this.enableDeleteTag;
     }
     /**
-     * @return Open garbage collection.
+     * @return (Bool) Open garbage collection.
      * 
      */
     public Boolean enableDeleteUntaggedManifest() {
         return this.enableDeleteUntaggedManifest;
     }
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     public String id() {
@@ -134,49 +134,49 @@ public final class GetArtifactLifecycleRulesRule {
         return this.instanceId;
     }
     /**
-     * @return Change time.
+     * @return (Int) Change time.
      * 
      */
     public Integer modifiedTime() {
         return this.modifiedTime;
     }
     /**
-     * @return Namespace name.
+     * @return (String) Namespace name.
      * 
      */
     public String namespaceName() {
         return this.namespaceName;
     }
     /**
-     * @return Repository Name.
+     * @return (String) Repository Name.
      * 
      */
     public String repoName() {
         return this.repoName;
     }
     /**
-     * @return Number of Retention Tags.
+     * @return (Int) Number of Retention Tags.
      * 
      */
     public Integer retentionTagCount() {
         return this.retentionTagCount;
     }
     /**
-     * @return Execution cycle.
+     * @return (String) Execution cycle.
      * 
      */
     public String scheduleTime() {
         return this.scheduleTime;
     }
     /**
-     * @return Scope of cleaning.
+     * @return (String) Scope of cleaning.
      * 
      */
     public String scope() {
         return this.scope;
     }
     /**
-     * @return Retain regular expressions for mirrored versions.
+     * @return (String) Retain regular expressions for mirrored versions.
      * 
      */
     public String tagRegexp() {

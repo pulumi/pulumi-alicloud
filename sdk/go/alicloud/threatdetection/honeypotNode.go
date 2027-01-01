@@ -72,13 +72,13 @@ type HoneypotNode struct {
 	AllowHoneypotAccessInternet pulumi.BoolPtrOutput `pulumi:"allowHoneypotAccessInternet"`
 	// Number of probes available.
 	AvailableProbeNum pulumi.IntOutput `pulumi:"availableProbeNum"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Management node name.
 	NodeName pulumi.StringOutput `pulumi:"nodeName"`
 	// Release the collection of network segments.
 	SecurityGroupProbeIpLists pulumi.StringArrayOutput `pulumi:"securityGroupProbeIpLists"`
-	// The status of the resource
+	// (Int) The status of the resource
 	Status pulumi.IntOutput `pulumi:"status"`
 }
 
@@ -122,13 +122,13 @@ type honeypotNodeState struct {
 	AllowHoneypotAccessInternet *bool `pulumi:"allowHoneypotAccessInternet"`
 	// Number of probes available.
 	AvailableProbeNum *int `pulumi:"availableProbeNum"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime *string `pulumi:"createTime"`
 	// Management node name.
 	NodeName *string `pulumi:"nodeName"`
 	// Release the collection of network segments.
 	SecurityGroupProbeIpLists []string `pulumi:"securityGroupProbeIpLists"`
-	// The status of the resource
+	// (Int) The status of the resource
 	Status *int `pulumi:"status"`
 }
 
@@ -137,13 +137,13 @@ type HoneypotNodeState struct {
 	AllowHoneypotAccessInternet pulumi.BoolPtrInput
 	// Number of probes available.
 	AvailableProbeNum pulumi.IntPtrInput
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringPtrInput
 	// Management node name.
 	NodeName pulumi.StringPtrInput
 	// Release the collection of network segments.
 	SecurityGroupProbeIpLists pulumi.StringArrayInput
-	// The status of the resource
+	// (Int) The status of the resource
 	Status pulumi.IntPtrInput
 }
 
@@ -277,7 +277,7 @@ func (o HoneypotNodeOutput) AvailableProbeNum() pulumi.IntOutput {
 	return o.ApplyT(func(v *HoneypotNode) pulumi.IntOutput { return v.AvailableProbeNum }).(pulumi.IntOutput)
 }
 
-// The creation time of the resource
+// (String) The creation time of the resource
 func (o HoneypotNodeOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *HoneypotNode) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -292,7 +292,7 @@ func (o HoneypotNodeOutput) SecurityGroupProbeIpLists() pulumi.StringArrayOutput
 	return o.ApplyT(func(v *HoneypotNode) pulumi.StringArrayOutput { return v.SecurityGroupProbeIpLists }).(pulumi.StringArrayOutput)
 }
 
-// The status of the resource
+// (Int) The status of the resource
 func (o HoneypotNodeOutput) Status() pulumi.IntOutput {
 	return o.ApplyT(func(v *HoneypotNode) pulumi.IntOutput { return v.Status }).(pulumi.IntOutput)
 }

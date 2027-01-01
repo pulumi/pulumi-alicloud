@@ -51,7 +51,7 @@ class GetAlidnsDomainGroupsResult:
     @pulumi.getter
     def groups(self) -> Sequence['outputs.GetAlidnsDomainGroupsGroupResult']:
         """
-        A list of instances. Each element contains the following attributes:
+        A list of instances.
         """
         return pulumi.get(self, "groups")
 
@@ -67,7 +67,7 @@ class GetAlidnsDomainGroupsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of instance IDs.
+        (List) A list of instance IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -80,7 +80,7 @@ class GetAlidnsDomainGroupsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of domain group names.
+        (List) A list of domain group names.
         """
         return pulumi.get(self, "names")
 
@@ -111,7 +111,7 @@ def get_alidns_domain_groups(ids: Optional[Sequence[_builtins.str]] = None,
     """
     This data source provides a list of Alidns Domain Groups in an Alibaba Cloud account according to the specified filters.
 
-    > **NOTE:**  Available in 1.85.0+.
+    > **NOTE:** Available since v1.85.0.
 
     ## Example Usage
 
@@ -149,7 +149,7 @@ def get_alidns_domain_groups_output(ids: pulumi.Input[Optional[Sequence[pulumi.I
     """
     This data source provides a list of Alidns Domain Groups in an Alibaba Cloud account according to the specified filters.
 
-    > **NOTE:**  Available in 1.85.0+.
+    > **NOTE:** Available since v1.85.0.
 
     ## Example Usage
 

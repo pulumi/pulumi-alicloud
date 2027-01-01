@@ -13,7 +13,13 @@ namespace Pulumi.AliCloud.Dns.Outputs
     [OutputType]
     public sealed class GetDomainGroupsGroupResult
     {
+        /// <summary>
+        /// (String) The ID of the group.
+        /// </summary>
         public readonly string GroupId;
+        /// <summary>
+        /// (String) The name of the group.
+        /// </summary>
         public readonly string GroupName;
 
         [OutputConstructor]

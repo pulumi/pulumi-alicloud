@@ -88,7 +88,7 @@ namespace Pulumi.AliCloud.MongoDB
         public Output<string> DbInstanceId { get; private set; } = null!;
 
         /// <summary>
-        /// Private network SRV highly available connection address
+        /// (String) Private network SRV highly available connection address
         /// </summary>
         [Output("privateSrvConnectionStringUri")]
         public Output<string> PrivateSrvConnectionStringUri { get; private set; } = null!;
@@ -160,7 +160,7 @@ namespace Pulumi.AliCloud.MongoDB
         public Input<string>? DbInstanceId { get; set; }
 
         /// <summary>
-        /// Private network SRV highly available connection address
+        /// (String) Private network SRV highly available connection address
         /// </summary>
         [Input("privateSrvConnectionStringUri")]
         public Input<string>? PrivateSrvConnectionStringUri { get; set; }

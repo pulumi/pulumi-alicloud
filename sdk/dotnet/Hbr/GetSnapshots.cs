@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Hbr
         /// <summary>
         /// This data source provides the Hbr Snapshots of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.133.0+.
+        /// &gt; **NOTE:** Available since v1.133.0.
         /// 
         /// ## Example Usage
         /// 
@@ -82,7 +82,7 @@ namespace Pulumi.AliCloud.Hbr
         /// <summary>
         /// This data source provides the Hbr Snapshots of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.133.0+.
+        /// &gt; **NOTE:** Available since v1.133.0.
         /// 
         /// ## Example Usage
         /// 
@@ -150,7 +150,7 @@ namespace Pulumi.AliCloud.Hbr
         /// <summary>
         /// This data source provides the Hbr Snapshots of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.133.0+.
+        /// &gt; **NOTE:** Available since v1.133.0.
         /// 
         /// ## Example Usage
         /// 
@@ -220,31 +220,35 @@ namespace Pulumi.AliCloud.Hbr
     public sealed class GetSnapshotsArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// The bucket name of OSS. While SourceType equals `OSS`, this parameter must be set.
+        /// The bucket name of OSS. While `SourceType` equals `OSS`, this parameter must be set.
         /// </summary>
         [Input("bucket")]
         public string? Bucket { get; set; }
 
         /// <summary>
-        /// Timestamp of Snapshot completion. Note The time format of the API adopts the ISO 8601 format, such as 2021-07-09T15:45:30CST or 2021-07-09T07:45:30Z. **Note**: While `CompleteTimeChecker` equals `BETWEEN`, this field should be formatted such as `"2021-08-20T14:17:15CST,2021-08-26T14:17:15CST"`, The first part of this string is the start time, the second part is the end time, and the two parts should be separated by commas.
+        /// Timestamp of Snapshot completion. Note The time format of the API adopts the ISO 8601 format, such as 2021-07-09T15:45:30CST or 2021-07-09T07:45:30Z.
+        /// 
+        /// &gt; **NOTE:** : While `CompleteTimeChecker` equals `BETWEEN`, this field should be formatted such as `"2021-08-20T14:17:15CST,2021-08-26T14:17:15CST"`, The first part of this string is the start time, the second part is the end time, and the two parts should be separated by commas.
         /// </summary>
         [Input("completeTime")]
         public string? CompleteTime { get; set; }
 
         /// <summary>
-        /// Complete time filter operator. Optional values: `MATCH_TERM`, `GREATER_THAN`, `GREATER_THAN_OR_EQUAL`, `LESS_THAN`, `LESS_THAN_OR_EQUAL`, `BETWEEN`.
+        /// Complete time filter operator. Optional values: `MATCH_TERM`, `GREATER_THAN`, `GREATER_THAN_OR_EQUAL`, `LESS_THAN`, `LESS_THAN_OR_EQUAL`, `BETWEEN`. Valid values: `MATCH_TERM`, `GREATER_THAN`, `GREATER_THAN_OR_EQUAL`, `LESS_THAN`, `LESS_THAN_OR_EQUAL`, `BETWEEN`, `IN`, `NOT_IN`.
         /// </summary>
         [Input("completeTimeChecker")]
         public string? CompleteTimeChecker { get; set; }
 
         /// <summary>
-        /// File system creation timestamp of Nas. While SourceType equals `NAS`, this parameter must be set. **Note** The time format of the API adopts the ISO 8601 format, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
+        /// File system creation timestamp of Nas. While `SourceType` equals `NAS`, this parameter must be set.
+        /// 
+        /// &gt; **NOTE:** The time format of the API adopts the ISO 8601 format, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
         /// </summary>
         [Input("createTime")]
         public string? CreateTime { get; set; }
 
         /// <summary>
-        /// The File System ID of Nas. While SourceType equals `NAS`, this parameter must be set.
+        /// The File System ID of Nas. While `SourceType` equals `NAS`, this parameter must be set.
         /// </summary>
         [Input("fileSystemId")]
         public string? FileSystemId { get; set; }
@@ -262,11 +266,14 @@ namespace Pulumi.AliCloud.Hbr
         }
 
         /// <summary>
-        /// The ID of ECS instance. The ecs backup client must have been installed on the host. While SourceType equals `ECS_FILE`, this parameter must be set.
+        /// The ID of ECS instance. The ecs backup client must have been installed on the host. While `SourceType` equals `ECS_FILE`, this parameter must be set.
         /// </summary>
         [Input("instanceId")]
         public string? InstanceId { get; set; }
 
+        /// <summary>
+        /// The limit of snapshots to query.
+        /// </summary>
         [Input("limit")]
         public int? Limit { get; set; }
 
@@ -276,6 +283,9 @@ namespace Pulumi.AliCloud.Hbr
         [Input("outputFile")]
         public string? OutputFile { get; set; }
 
+        /// <summary>
+        /// The query string used to filter snapshots.
+        /// </summary>
         [Input("query")]
         public string? Query { get; set; }
 
@@ -306,31 +316,35 @@ namespace Pulumi.AliCloud.Hbr
     public sealed class GetSnapshotsInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// The bucket name of OSS. While SourceType equals `OSS`, this parameter must be set.
+        /// The bucket name of OSS. While `SourceType` equals `OSS`, this parameter must be set.
         /// </summary>
         [Input("bucket")]
         public Input<string>? Bucket { get; set; }
 
         /// <summary>
-        /// Timestamp of Snapshot completion. Note The time format of the API adopts the ISO 8601 format, such as 2021-07-09T15:45:30CST or 2021-07-09T07:45:30Z. **Note**: While `CompleteTimeChecker` equals `BETWEEN`, this field should be formatted such as `"2021-08-20T14:17:15CST,2021-08-26T14:17:15CST"`, The first part of this string is the start time, the second part is the end time, and the two parts should be separated by commas.
+        /// Timestamp of Snapshot completion. Note The time format of the API adopts the ISO 8601 format, such as 2021-07-09T15:45:30CST or 2021-07-09T07:45:30Z.
+        /// 
+        /// &gt; **NOTE:** : While `CompleteTimeChecker` equals `BETWEEN`, this field should be formatted such as `"2021-08-20T14:17:15CST,2021-08-26T14:17:15CST"`, The first part of this string is the start time, the second part is the end time, and the two parts should be separated by commas.
         /// </summary>
         [Input("completeTime")]
         public Input<string>? CompleteTime { get; set; }
 
         /// <summary>
-        /// Complete time filter operator. Optional values: `MATCH_TERM`, `GREATER_THAN`, `GREATER_THAN_OR_EQUAL`, `LESS_THAN`, `LESS_THAN_OR_EQUAL`, `BETWEEN`.
+        /// Complete time filter operator. Optional values: `MATCH_TERM`, `GREATER_THAN`, `GREATER_THAN_OR_EQUAL`, `LESS_THAN`, `LESS_THAN_OR_EQUAL`, `BETWEEN`. Valid values: `MATCH_TERM`, `GREATER_THAN`, `GREATER_THAN_OR_EQUAL`, `LESS_THAN`, `LESS_THAN_OR_EQUAL`, `BETWEEN`, `IN`, `NOT_IN`.
         /// </summary>
         [Input("completeTimeChecker")]
         public Input<string>? CompleteTimeChecker { get; set; }
 
         /// <summary>
-        /// File system creation timestamp of Nas. While SourceType equals `NAS`, this parameter must be set. **Note** The time format of the API adopts the ISO 8601 format, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
+        /// File system creation timestamp of Nas. While `SourceType` equals `NAS`, this parameter must be set.
+        /// 
+        /// &gt; **NOTE:** The time format of the API adopts the ISO 8601 format, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
 
         /// <summary>
-        /// The File System ID of Nas. While SourceType equals `NAS`, this parameter must be set.
+        /// The File System ID of Nas. While `SourceType` equals `NAS`, this parameter must be set.
         /// </summary>
         [Input("fileSystemId")]
         public Input<string>? FileSystemId { get; set; }
@@ -348,11 +362,14 @@ namespace Pulumi.AliCloud.Hbr
         }
 
         /// <summary>
-        /// The ID of ECS instance. The ecs backup client must have been installed on the host. While SourceType equals `ECS_FILE`, this parameter must be set.
+        /// The ID of ECS instance. The ecs backup client must have been installed on the host. While `SourceType` equals `ECS_FILE`, this parameter must be set.
         /// </summary>
         [Input("instanceId")]
         public Input<string>? InstanceId { get; set; }
 
+        /// <summary>
+        /// The limit of snapshots to query.
+        /// </summary>
         [Input("limit")]
         public Input<int>? Limit { get; set; }
 
@@ -362,6 +379,9 @@ namespace Pulumi.AliCloud.Hbr
         [Input("outputFile")]
         public Input<string>? OutputFile { get; set; }
 
+        /// <summary>
+        /// The query string used to filter snapshots.
+        /// </summary>
         [Input("query")]
         public Input<string>? Query { get; set; }
 
@@ -393,22 +413,46 @@ namespace Pulumi.AliCloud.Hbr
     [OutputType]
     public sealed class GetSnapshotsResult
     {
+        /// <summary>
+        /// (String) (OSS) The name of OSS bucket.
+        /// </summary>
         public readonly string? Bucket;
+        /// <summary>
+        /// (String) The time when the snapshot completed. UNIX time in seconds.
+        /// </summary>
         public readonly string? CompleteTime;
         public readonly string? CompleteTimeChecker;
+        /// <summary>
+        /// (String) (NAS) File System Creation Time of Nas. Unix Time Seconds.
+        /// </summary>
         public readonly string? CreateTime;
+        /// <summary>
+        /// (String) (NAS) The ID of NAS File system.
+        /// </summary>
         public readonly string? FileSystemId;
         /// <summary>
         /// The provider-assigned unique ID for this managed resource.
         /// </summary>
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
+        /// <summary>
+        /// (String) (ECS_FILE) The ID of ECS instance.
+        /// </summary>
         public readonly string? InstanceId;
         public readonly int? Limit;
         public readonly string? OutputFile;
         public readonly string? Query;
+        /// <summary>
+        /// A list of Hbr Snapshots.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetSnapshotsSnapshotResult> Snapshots;
+        /// <summary>
+        /// (String) Data source type, optional values: `ECS_FILE`, `OSS`, `NAS`.
+        /// </summary>
         public readonly string SourceType;
+        /// <summary>
+        /// (String) The status of snapshot execution. Possible values: `COMPLETE`, `PARTIAL_COMPLETE`, `FAILED`.
+        /// </summary>
         public readonly string? Status;
         public readonly string VaultId;
 

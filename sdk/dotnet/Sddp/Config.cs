@@ -63,7 +63,7 @@ namespace Pulumi.AliCloud.Sddp
         public Output<string> Description { get; private set; } = null!;
 
         /// <summary>
-        /// The language of the request and response. Valid values: `Zh`,`En`.
+        /// The language of the request and response. Valid values: `Zh`,`En`. Default Value: `Zh`.
         /// </summary>
         [Output("lang")]
         public Output<string?> Lang { get; private set; } = null!;
@@ -133,7 +133,7 @@ namespace Pulumi.AliCloud.Sddp
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The language of the request and response. Valid values: `Zh`,`En`.
+        /// The language of the request and response. Valid values: `Zh`,`En`. Default Value: `Zh`.
         /// </summary>
         [Input("lang")]
         public Input<string>? Lang { get; set; }
@@ -165,7 +165,7 @@ namespace Pulumi.AliCloud.Sddp
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The language of the request and response. Valid values: `Zh`,`En`.
+        /// The language of the request and response. Valid values: `Zh`,`En`. Default Value: `Zh`.
         /// </summary>
         [Input("lang")]
         public Input<string>? Lang { get; set; }

@@ -64,7 +64,7 @@ class GetKubernetesNodePoolsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Nodepool IDs.
+        (List) A list of Nodepool IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -72,7 +72,7 @@ class GetKubernetesNodePoolsResult:
     @pulumi.getter(name="nodePoolName")
     def node_pool_name(self) -> Optional[_builtins.str]:
         """
-        The name of node pool.
+        (String) The name of node pool.
         """
         return pulumi.get(self, "node_pool_name")
 
@@ -80,7 +80,7 @@ class GetKubernetesNodePoolsResult:
     @pulumi.getter
     def nodepools(self) -> Sequence['outputs.GetKubernetesNodePoolsNodepoolResult']:
         """
-        A list of Nodepool Entries. Each element contains the following attributes:
+        A list of Nodepool Entries.
         """
         return pulumi.get(self, "nodepools")
 

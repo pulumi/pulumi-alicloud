@@ -12,72 +12,72 @@ import java.util.Objects;
 @CustomType
 public final class GetServiceCertificatesCertificate {
     /**
-     * @return Whether the certificate was purchased from Aliyun. **Note:** From version 1.232.0, `buyInAliyun` takes effect only if `enableDetails` is set to `true`.
+     * @return (Bool) Whether the certificate was purchased from Aliyun.
      * 
      */
     private Boolean buyInAliyun;
     /**
-     * @return The Cert of the certificate. **Note:** `cert` takes effect only if `enableDetails` is set to `true`.
+     * @return (String) The Cert of the certificate.
      * 
      */
     private String cert;
     /**
-     * @return The ID of the certificate.
+     * @return (String) The ID of the certificate.
      * 
      */
     private String certId;
     /**
-     * @return The name of the certificate.
+     * @return (String) The name of the certificate.
      * 
      */
     private String certificateName;
     /**
-     * @return The city in which the organization is located.
+     * @return (String) The city in which the organization is located.
      * 
      */
     private String city;
     /**
-     * @return The parent domain name of the certificate.
+     * @return (String) The parent domain name of the certificate.
      * 
      */
     private String common;
     /**
-     * @return The code of the country in which the organization is located.
+     * @return (String) The code of the country in which the organization is located.
      * 
      */
     private String country;
     /**
-     * @return The time at which the certificate expires.
+     * @return (String) The time at which the certificate expires.
      * 
      */
     private String endDate;
     /**
-     * @return Whether the certificate has expired.
+     * @return (Bool) Whether the certificate has expired.
      * 
      */
     private Boolean expired;
     /**
-     * @return The fingerprint of the certificate.
+     * @return (String) The fingerprint of the certificate.
      * 
      */
     private String fingerprint;
     /**
-     * @return The ID of the Ssl Certificates Service Certificate.
+     * @return (String) The ID of the Ssl Certificates Service Certificate.
      * 
      */
     private String id;
     /**
-     * @return The issuer of the certificate.
+     * @return (String) The issuer of the certificate.
      * 
      */
     private String issuer;
     /**
-     * @return The Key of the certificate. **Note:** `key` takes effect only if `enableDetails` is set to `true`.
+     * @return (String) The Key of the certificate.
      * 
      */
     private String key;
     /**
-     * @return (Deprecated since v1.129.0) The name of the certificate. **Note:** Field `name` has been deprecated from provider version 1.129.0. New field `certificateName` instead.
+     * @return (Deprecated since v1.129.0, String) The name of the certificate. Use `certificateName` instead.
      * 
      * @deprecated Field `name` has been deprecated from provider version 1.129.0. New field `certificateName` instead.
      * 
@@ -85,120 +85,120 @@ public final class GetServiceCertificatesCertificate {
     @Deprecated
     private String name;
     /**
-     * @return The name of the organization that is associated with the certificate.
+     * @return (String) The name of the organization that is associated with the certificate.
      * 
      */
     private String orgName;
     /**
-     * @return The province or autonomous region in which the organization is located.
+     * @return (String) The province or autonomous region in which the organization is located.
      * 
      */
     private String province;
     /**
-     * @return All domain names that are bound to the certificate.
+     * @return (String) All domain names that are bound to the certificate.
      * 
      */
     private String sans;
     /**
-     * @return The time at which the certificate starts to take effect.
+     * @return (String) The time at which the certificate starts to take effect.
      * 
      */
     private String startDate;
 
     private GetServiceCertificatesCertificate() {}
     /**
-     * @return Whether the certificate was purchased from Aliyun. **Note:** From version 1.232.0, `buyInAliyun` takes effect only if `enableDetails` is set to `true`.
+     * @return (Bool) Whether the certificate was purchased from Aliyun.
      * 
      */
     public Boolean buyInAliyun() {
         return this.buyInAliyun;
     }
     /**
-     * @return The Cert of the certificate. **Note:** `cert` takes effect only if `enableDetails` is set to `true`.
+     * @return (String) The Cert of the certificate.
      * 
      */
     public String cert() {
         return this.cert;
     }
     /**
-     * @return The ID of the certificate.
+     * @return (String) The ID of the certificate.
      * 
      */
     public String certId() {
         return this.certId;
     }
     /**
-     * @return The name of the certificate.
+     * @return (String) The name of the certificate.
      * 
      */
     public String certificateName() {
         return this.certificateName;
     }
     /**
-     * @return The city in which the organization is located.
+     * @return (String) The city in which the organization is located.
      * 
      */
     public String city() {
         return this.city;
     }
     /**
-     * @return The parent domain name of the certificate.
+     * @return (String) The parent domain name of the certificate.
      * 
      */
     public String common() {
         return this.common;
     }
     /**
-     * @return The code of the country in which the organization is located.
+     * @return (String) The code of the country in which the organization is located.
      * 
      */
     public String country() {
         return this.country;
     }
     /**
-     * @return The time at which the certificate expires.
+     * @return (String) The time at which the certificate expires.
      * 
      */
     public String endDate() {
         return this.endDate;
     }
     /**
-     * @return Whether the certificate has expired.
+     * @return (Bool) Whether the certificate has expired.
      * 
      */
     public Boolean expired() {
         return this.expired;
     }
     /**
-     * @return The fingerprint of the certificate.
+     * @return (String) The fingerprint of the certificate.
      * 
      */
     public String fingerprint() {
         return this.fingerprint;
     }
     /**
-     * @return The ID of the Ssl Certificates Service Certificate.
+     * @return (String) The ID of the Ssl Certificates Service Certificate.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The issuer of the certificate.
+     * @return (String) The issuer of the certificate.
      * 
      */
     public String issuer() {
         return this.issuer;
     }
     /**
-     * @return The Key of the certificate. **Note:** `key` takes effect only if `enableDetails` is set to `true`.
+     * @return (String) The Key of the certificate.
      * 
      */
     public String key() {
         return this.key;
     }
     /**
-     * @return (Deprecated since v1.129.0) The name of the certificate. **Note:** Field `name` has been deprecated from provider version 1.129.0. New field `certificateName` instead.
+     * @return (Deprecated since v1.129.0, String) The name of the certificate. Use `certificateName` instead.
      * 
      * @deprecated Field `name` has been deprecated from provider version 1.129.0. New field `certificateName` instead.
      * 
@@ -208,28 +208,28 @@ public final class GetServiceCertificatesCertificate {
         return this.name;
     }
     /**
-     * @return The name of the organization that is associated with the certificate.
+     * @return (String) The name of the organization that is associated with the certificate.
      * 
      */
     public String orgName() {
         return this.orgName;
     }
     /**
-     * @return The province or autonomous region in which the organization is located.
+     * @return (String) The province or autonomous region in which the organization is located.
      * 
      */
     public String province() {
         return this.province;
     }
     /**
-     * @return All domain names that are bound to the certificate.
+     * @return (String) All domain names that are bound to the certificate.
      * 
      */
     public String sans() {
         return this.sans;
     }
     /**
-     * @return The time at which the certificate starts to take effect.
+     * @return (String) The time at which the certificate starts to take effect.
      * 
      */
     public String startDate() {

@@ -28,23 +28,38 @@ import (
 // import (
 //
 //	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/esa"
+//	"github.com/pulumi/pulumi-random/sdk/v4/go/random"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_default, err := esa.GetSites(ctx, &esa.GetSitesArgs{
-//				PlanSubscribeType: pulumi.StringRef("enterpriseplan"),
-//			}, nil)
+//			example, err := esa.NewRatePlanInstance(ctx, "example", &esa.RatePlanInstanceArgs{
+//				Type:        pulumi.String("NS"),
+//				AutoRenew:   pulumi.Bool(false),
+//				Period:      pulumi.Int(1),
+//				PaymentType: pulumi.String("Subscription"),
+//				Coverage:    pulumi.String("overseas"),
+//				AutoPay:     pulumi.Bool(true),
+//				PlanName:    pulumi.String("high"),
+//			})
 //			if err != nil {
 //				return err
 //			}
-//			example, err := esa.NewSite(ctx, "example", &esa.SiteArgs{
-//				SiteName:   pulumi.String("compression.example.com"),
-//				InstanceId: pulumi.String(_default.Sites[0].InstanceId),
-//				Coverage:   pulumi.String("domestic"),
-//				AccessType: pulumi.String("NS"),
+//			_default, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
+//				Min: 10000,
+//				Max: 99999,
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			exampleSite, err := esa.NewSite(ctx, "example", &esa.SiteArgs{
+//				SiteName:    pulumi.Sprintf("compression-%v.com", _default.Result),
+//				InstanceId:  example.ID(),
+//				Coverage:    pulumi.String("overseas"),
+//				AccessType:  pulumi.String("NS"),
+//				FlattenMode: pulumi.String("flatten_at_root"),
 //			})
 //			if err != nil {
 //				return err
@@ -55,7 +70,7 @@ import (
 //				Rule:        pulumi.String("http.host eq \"video.example.com\""),
 //				SiteVersion: pulumi.Int(0),
 //				RuleName:    pulumi.String("rule_example"),
-//				SiteId:      example.ID(),
+//				SiteId:      exampleSite.ID(),
 //				Zstd:        pulumi.String("off"),
 //				RuleEnable:  pulumi.String("off"),
 //			})
@@ -82,7 +97,7 @@ type CompressionRule struct {
 
 	// Brotli compression. Value range:
 	Brotli pulumi.StringPtrOutput `pulumi:"brotli"`
-	// Config Id
+	// (Int) Config Id
 	ConfigId pulumi.IntOutput `pulumi:"configId"`
 	// Gzip compression. Value range:
 	Gzip pulumi.StringPtrOutput `pulumi:"gzip"`
@@ -90,15 +105,15 @@ type CompressionRule struct {
 	// - Match all incoming requests: value set to true
 	// - Match specified request: Set the value to a custom expression, for example: (http.host eq \"video.example.com\")
 	Rule pulumi.StringPtrOutput `pulumi:"rule"`
-	// Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
-	RuleEnable pulumi.StringPtrOutput `pulumi:"ruleEnable"`
+	// Rule switch. When adding global configuration, this parameter does not need to be set. When the configuration leaves it out, the current server value is kept instead of sending an empty value, so an update never overwrites it with an invalid empty rule switch. Value range:
+	RuleEnable pulumi.StringOutput `pulumi:"ruleEnable"`
 	// Rule name. When adding global configuration, this parameter does not need to be set.
 	RuleName pulumi.StringPtrOutput `pulumi:"ruleName"`
 	// The rule execution order prioritizes lower numerical values. It is only applicable when setting or modifying the order of individual rule configurations.
 	Sequence pulumi.IntOutput `pulumi:"sequence"`
 	// The site ID, which can be obtained by calling the ListSites API.
 	SiteId pulumi.StringOutput `pulumi:"siteId"`
-	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
 	SiteVersion pulumi.IntPtrOutput `pulumi:"siteVersion"`
 	// Zstd compression. Value range:
 	Zstd pulumi.StringPtrOutput `pulumi:"zstd"`
@@ -139,7 +154,7 @@ func GetCompressionRule(ctx *pulumi.Context,
 type compressionRuleState struct {
 	// Brotli compression. Value range:
 	Brotli *string `pulumi:"brotli"`
-	// Config Id
+	// (Int) Config Id
 	ConfigId *int `pulumi:"configId"`
 	// Gzip compression. Value range:
 	Gzip *string `pulumi:"gzip"`
@@ -147,7 +162,7 @@ type compressionRuleState struct {
 	// - Match all incoming requests: value set to true
 	// - Match specified request: Set the value to a custom expression, for example: (http.host eq \"video.example.com\")
 	Rule *string `pulumi:"rule"`
-	// Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
+	// Rule switch. When adding global configuration, this parameter does not need to be set. When the configuration leaves it out, the current server value is kept instead of sending an empty value, so an update never overwrites it with an invalid empty rule switch. Value range:
 	RuleEnable *string `pulumi:"ruleEnable"`
 	// Rule name. When adding global configuration, this parameter does not need to be set.
 	RuleName *string `pulumi:"ruleName"`
@@ -155,7 +170,7 @@ type compressionRuleState struct {
 	Sequence *int `pulumi:"sequence"`
 	// The site ID, which can be obtained by calling the ListSites API.
 	SiteId *string `pulumi:"siteId"`
-	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
 	SiteVersion *int `pulumi:"siteVersion"`
 	// Zstd compression. Value range:
 	Zstd *string `pulumi:"zstd"`
@@ -164,7 +179,7 @@ type compressionRuleState struct {
 type CompressionRuleState struct {
 	// Brotli compression. Value range:
 	Brotli pulumi.StringPtrInput
-	// Config Id
+	// (Int) Config Id
 	ConfigId pulumi.IntPtrInput
 	// Gzip compression. Value range:
 	Gzip pulumi.StringPtrInput
@@ -172,7 +187,7 @@ type CompressionRuleState struct {
 	// - Match all incoming requests: value set to true
 	// - Match specified request: Set the value to a custom expression, for example: (http.host eq \"video.example.com\")
 	Rule pulumi.StringPtrInput
-	// Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
+	// Rule switch. When adding global configuration, this parameter does not need to be set. When the configuration leaves it out, the current server value is kept instead of sending an empty value, so an update never overwrites it with an invalid empty rule switch. Value range:
 	RuleEnable pulumi.StringPtrInput
 	// Rule name. When adding global configuration, this parameter does not need to be set.
 	RuleName pulumi.StringPtrInput
@@ -180,7 +195,7 @@ type CompressionRuleState struct {
 	Sequence pulumi.IntPtrInput
 	// The site ID, which can be obtained by calling the ListSites API.
 	SiteId pulumi.StringPtrInput
-	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
 	SiteVersion pulumi.IntPtrInput
 	// Zstd compression. Value range:
 	Zstd pulumi.StringPtrInput
@@ -205,7 +220,7 @@ type compressionRuleArgs struct {
 	// - Match all incoming requests: value set to true
 	// - Match specified request: Set the value to a custom expression, for example: (http.host eq \"video.example.com\")
 	Rule *string `pulumi:"rule"`
-	// Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
+	// Rule switch. When adding global configuration, this parameter does not need to be set. When the configuration leaves it out, the current server value is kept instead of sending an empty value, so an update never overwrites it with an invalid empty rule switch. Value range:
 	RuleEnable *string `pulumi:"ruleEnable"`
 	// Rule name. When adding global configuration, this parameter does not need to be set.
 	RuleName *string `pulumi:"ruleName"`
@@ -213,7 +228,7 @@ type compressionRuleArgs struct {
 	Sequence *int `pulumi:"sequence"`
 	// The site ID, which can be obtained by calling the ListSites API.
 	SiteId string `pulumi:"siteId"`
-	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
 	SiteVersion *int `pulumi:"siteVersion"`
 	// Zstd compression. Value range:
 	Zstd *string `pulumi:"zstd"`
@@ -229,7 +244,7 @@ type CompressionRuleArgs struct {
 	// - Match all incoming requests: value set to true
 	// - Match specified request: Set the value to a custom expression, for example: (http.host eq \"video.example.com\")
 	Rule pulumi.StringPtrInput
-	// Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
+	// Rule switch. When adding global configuration, this parameter does not need to be set. When the configuration leaves it out, the current server value is kept instead of sending an empty value, so an update never overwrites it with an invalid empty rule switch. Value range:
 	RuleEnable pulumi.StringPtrInput
 	// Rule name. When adding global configuration, this parameter does not need to be set.
 	RuleName pulumi.StringPtrInput
@@ -237,7 +252,7 @@ type CompressionRuleArgs struct {
 	Sequence pulumi.IntPtrInput
 	// The site ID, which can be obtained by calling the ListSites API.
 	SiteId pulumi.StringInput
-	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
 	SiteVersion pulumi.IntPtrInput
 	// Zstd compression. Value range:
 	Zstd pulumi.StringPtrInput
@@ -335,7 +350,7 @@ func (o CompressionRuleOutput) Brotli() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *CompressionRule) pulumi.StringPtrOutput { return v.Brotli }).(pulumi.StringPtrOutput)
 }
 
-// Config Id
+// (Int) Config Id
 func (o CompressionRuleOutput) ConfigId() pulumi.IntOutput {
 	return o.ApplyT(func(v *CompressionRule) pulumi.IntOutput { return v.ConfigId }).(pulumi.IntOutput)
 }
@@ -352,9 +367,9 @@ func (o CompressionRuleOutput) Rule() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *CompressionRule) pulumi.StringPtrOutput { return v.Rule }).(pulumi.StringPtrOutput)
 }
 
-// Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
-func (o CompressionRuleOutput) RuleEnable() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *CompressionRule) pulumi.StringPtrOutput { return v.RuleEnable }).(pulumi.StringPtrOutput)
+// Rule switch. When adding global configuration, this parameter does not need to be set. When the configuration leaves it out, the current server value is kept instead of sending an empty value, so an update never overwrites it with an invalid empty rule switch. Value range:
+func (o CompressionRuleOutput) RuleEnable() pulumi.StringOutput {
+	return o.ApplyT(func(v *CompressionRule) pulumi.StringOutput { return v.RuleEnable }).(pulumi.StringOutput)
 }
 
 // Rule name. When adding global configuration, this parameter does not need to be set.
@@ -372,7 +387,7 @@ func (o CompressionRuleOutput) SiteId() pulumi.StringOutput {
 	return o.ApplyT(func(v *CompressionRule) pulumi.StringOutput { return v.SiteId }).(pulumi.StringOutput)
 }
 
-// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
 func (o CompressionRuleOutput) SiteVersion() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *CompressionRule) pulumi.IntPtrOutput { return v.SiteVersion }).(pulumi.IntPtrOutput)
 }

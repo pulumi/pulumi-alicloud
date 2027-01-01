@@ -18,14 +18,14 @@ public final class GetVpcEndpointsPlainArgs extends com.pulumi.resources.InvokeA
     public static final GetVpcEndpointsPlainArgs Empty = new GetVpcEndpointsPlainArgs();
 
     /**
-     * The status of Connection.
+     * The status of Connection. Valid values: `Pending`, `Connecting`, `Connected`, `Disconnecting`, `Disconnected`, `Deleting`, `ServiceDeleted`.
      * 
      */
     @Import(name="connectionStatus")
     private @Nullable String connectionStatus;
 
     /**
-     * @return The status of Connection.
+     * @return The status of Connection. Valid values: `Pending`, `Connecting`, `Connected`, `Disconnecting`, `Disconnected`, `Deleting`, `ServiceDeleted`.
      * 
      */
     public Optional<String> connectionStatus() {
@@ -108,14 +108,14 @@ public final class GetVpcEndpointsPlainArgs extends com.pulumi.resources.InvokeA
     }
 
     /**
-     * The status of Vpc Endpoint.
+     * The status of Vpc Endpoint. Valid values: `Active`, `Creating`, `Deleted`, `Deleting`, `Inactive`, `Pending`.
      * 
      */
     @Import(name="status")
     private @Nullable String status;
 
     /**
-     * @return The status of Vpc Endpoint.
+     * @return The status of Vpc Endpoint. Valid values: `Active`, `Creating`, `Deleted`, `Deleting`, `Inactive`, `Pending`.
      * 
      */
     public Optional<String> status() {
@@ -201,7 +201,7 @@ public final class GetVpcEndpointsPlainArgs extends com.pulumi.resources.InvokeA
         }
 
         /**
-         * @param connectionStatus The status of Connection.
+         * @param connectionStatus The status of Connection. Valid values: `Pending`, `Connecting`, `Connected`, `Disconnecting`, `Disconnected`, `Deleting`, `ServiceDeleted`.
          * 
          * @return builder
          * 
@@ -277,7 +277,7 @@ public final class GetVpcEndpointsPlainArgs extends com.pulumi.resources.InvokeA
         }
 
         /**
-         * @param status The status of Vpc Endpoint.
+         * @param status The status of Vpc Endpoint. Valid values: `Active`, `Creating`, `Deleted`, `Deleting`, `Inactive`, `Pending`.
          * 
          * @return builder
          * 

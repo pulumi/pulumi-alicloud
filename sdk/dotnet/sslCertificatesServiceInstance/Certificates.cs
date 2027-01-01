@@ -197,15 +197,15 @@ namespace Pulumi.AliCloud.sslCertificatesServiceInstance
     public sealed class CertificatesResult
     {
         /// <summary>
-        /// The source of the certificate.
+        /// (String) The source of the certificate.
         /// </summary>
         public readonly string? CertificateSource;
         /// <summary>
-        /// The status of the certificate.
+        /// (String) The status of the certificate.
         /// </summary>
         public readonly string? CertificateStatus;
         /// <summary>
-        /// A list of Instance Certificate Entries. Each element contains the following attributes:
+        /// A list of Instance Certificate Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.CertificatesCertificateResult> Certificates;
         /// <summary>
@@ -213,11 +213,11 @@ namespace Pulumi.AliCloud.sslCertificatesServiceInstance
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Instance Certificate IDs.
+        /// (List) A list of Instance Certificate IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// The ID of the certificate instance that issued this certificate.
+        /// (String) The ID of the certificate instance that issued this certificate.
         /// </summary>
         public readonly string? InstanceId;
         public readonly string? OutputFile;

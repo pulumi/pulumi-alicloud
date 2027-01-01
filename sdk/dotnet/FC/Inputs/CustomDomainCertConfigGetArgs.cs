@@ -19,7 +19,7 @@ namespace Pulumi.AliCloud.FC.Inputs
         public Input<string> CertName { get; set; } = null!;
 
         /// <summary>
-        /// Certificate data of the HTTPS certificates, follow the 'pem' format.
+        /// Certificate data of the HTTPS certificates, follow the `Pem` format.
         /// </summary>
         [Input("certificate", required: true)]
         public Input<string> Certificate { get; set; } = null!;
@@ -28,7 +28,7 @@ namespace Pulumi.AliCloud.FC.Inputs
         private Input<string>? _privateKey;
 
         /// <summary>
-        /// Private key of the HTTPS certificates, follow the 'pem' format.
+        /// Private key of the HTTPS certificates, follow the `Pem` format.
         /// </summary>
         public Input<string>? PrivateKey
         {

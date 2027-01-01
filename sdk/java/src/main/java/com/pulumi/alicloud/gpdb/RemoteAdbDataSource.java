@@ -230,14 +230,14 @@ public class RemoteAdbDataSource extends com.pulumi.resources.CustomResource {
         return this.managerUserPassword;
     }
     /**
-     * The first ID of the resource
+     * (Int) The first ID of the resource
      * 
      */
     @Export(name="remoteAdbDataSourceId", refs={Integer.class}, tree="[0]")
     private Output<Integer> remoteAdbDataSourceId;
 
     /**
-     * @return The first ID of the resource
+     * @return (Int) The first ID of the resource
      * 
      */
     public Output<Integer> remoteAdbDataSourceId() {
@@ -272,14 +272,14 @@ public class RemoteAdbDataSource extends com.pulumi.resources.CustomResource {
         return this.remoteDbInstanceId;
     }
     /**
-     * The status of the resource
+     * (String) The status of the resource
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public Output<String> status() {

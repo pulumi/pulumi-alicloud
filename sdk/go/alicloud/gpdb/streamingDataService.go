@@ -110,19 +110,19 @@ import (
 type StreamingDataService struct {
 	pulumi.CustomResourceState
 
-	// Create time
+	// (String) Create time
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The ID of the associated instance.
 	DbInstanceId pulumi.StringOutput `pulumi:"dbInstanceId"`
 	// The description of the service.
 	ServiceDescription pulumi.StringPtrOutput `pulumi:"serviceDescription"`
-	// Service ID
+	// (String) Service ID
 	ServiceId pulumi.StringOutput `pulumi:"serviceId"`
 	// Service Name
 	ServiceName pulumi.StringOutput `pulumi:"serviceName"`
-	// Resource Specifications
+	// The resource specification in CU (compute units). Valid values are `2`, `4`, `8` and `16`.
 	ServiceSpec pulumi.StringOutput `pulumi:"serviceSpec"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -165,36 +165,36 @@ func GetStreamingDataService(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering StreamingDataService resources.
 type streamingDataServiceState struct {
-	// Create time
+	// (String) Create time
 	CreateTime *string `pulumi:"createTime"`
 	// The ID of the associated instance.
 	DbInstanceId *string `pulumi:"dbInstanceId"`
 	// The description of the service.
 	ServiceDescription *string `pulumi:"serviceDescription"`
-	// Service ID
+	// (String) Service ID
 	ServiceId *string `pulumi:"serviceId"`
 	// Service Name
 	ServiceName *string `pulumi:"serviceName"`
-	// Resource Specifications
+	// The resource specification in CU (compute units). Valid values are `2`, `4`, `8` and `16`.
 	ServiceSpec *string `pulumi:"serviceSpec"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status *string `pulumi:"status"`
 }
 
 type StreamingDataServiceState struct {
-	// Create time
+	// (String) Create time
 	CreateTime pulumi.StringPtrInput
 	// The ID of the associated instance.
 	DbInstanceId pulumi.StringPtrInput
 	// The description of the service.
 	ServiceDescription pulumi.StringPtrInput
-	// Service ID
+	// (String) Service ID
 	ServiceId pulumi.StringPtrInput
 	// Service Name
 	ServiceName pulumi.StringPtrInput
-	// Resource Specifications
+	// The resource specification in CU (compute units). Valid values are `2`, `4`, `8` and `16`.
 	ServiceSpec pulumi.StringPtrInput
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringPtrInput
 }
 
@@ -215,7 +215,7 @@ type streamingDataServiceArgs struct {
 	ServiceDescription *string `pulumi:"serviceDescription"`
 	// Service Name
 	ServiceName string `pulumi:"serviceName"`
-	// Resource Specifications
+	// The resource specification in CU (compute units). Valid values are `2`, `4`, `8` and `16`.
 	ServiceSpec string `pulumi:"serviceSpec"`
 }
 
@@ -227,7 +227,7 @@ type StreamingDataServiceArgs struct {
 	ServiceDescription pulumi.StringPtrInput
 	// Service Name
 	ServiceName pulumi.StringInput
-	// Resource Specifications
+	// The resource specification in CU (compute units). Valid values are `2`, `4`, `8` and `16`.
 	ServiceSpec pulumi.StringInput
 }
 
@@ -318,7 +318,7 @@ func (o StreamingDataServiceOutput) ToStreamingDataServiceOutputWithContext(ctx 
 	return o
 }
 
-// Create time
+// (String) Create time
 func (o StreamingDataServiceOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *StreamingDataService) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -333,7 +333,7 @@ func (o StreamingDataServiceOutput) ServiceDescription() pulumi.StringPtrOutput 
 	return o.ApplyT(func(v *StreamingDataService) pulumi.StringPtrOutput { return v.ServiceDescription }).(pulumi.StringPtrOutput)
 }
 
-// Service ID
+// (String) Service ID
 func (o StreamingDataServiceOutput) ServiceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *StreamingDataService) pulumi.StringOutput { return v.ServiceId }).(pulumi.StringOutput)
 }
@@ -343,12 +343,12 @@ func (o StreamingDataServiceOutput) ServiceName() pulumi.StringOutput {
 	return o.ApplyT(func(v *StreamingDataService) pulumi.StringOutput { return v.ServiceName }).(pulumi.StringOutput)
 }
 
-// Resource Specifications
+// The resource specification in CU (compute units). Valid values are `2`, `4`, `8` and `16`.
 func (o StreamingDataServiceOutput) ServiceSpec() pulumi.StringOutput {
 	return o.ApplyT(func(v *StreamingDataService) pulumi.StringOutput { return v.ServiceSpec }).(pulumi.StringOutput)
 }
 
-// The status of the resource
+// (String) The status of the resource
 func (o StreamingDataServiceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *StreamingDataService) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

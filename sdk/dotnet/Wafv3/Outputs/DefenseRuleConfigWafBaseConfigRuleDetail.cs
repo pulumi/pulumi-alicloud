@@ -18,7 +18,7 @@ namespace Pulumi.AliCloud.Wafv3.Outputs
         /// </summary>
         public readonly string? RuleAction;
         /// <summary>
-        /// The protection rule ID.
+        /// (Int) The protection rule ID.
         /// </summary>
         public readonly string? RuleId;
         /// <summary>

@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Alb.Outputs
     public sealed class GetAscriptsAscriptExtAttributeResult
     {
         /// <summary>
-        /// The key of the extended attribute.
+        /// (String) The key of the extended attribute.
         /// </summary>
         public readonly string AttributeKey;
         /// <summary>
-        /// The value of the extended attribute.
+        /// (String) The value of the extended attribute.
         /// </summary>
         public readonly string AttributeValue;
 

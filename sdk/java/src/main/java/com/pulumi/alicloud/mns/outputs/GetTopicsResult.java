@@ -21,13 +21,13 @@ public final class GetTopicsResult {
     private String id;
     private @Nullable String namePrefix;
     /**
-     * @return A list of topic names.
+     * @return (List) A list of topic names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return A list of topics. Each element contains the following attributes:
+     * @return A list of topics.
      * 
      */
     private List<GetTopicsTopic> topics;
@@ -44,7 +44,7 @@ public final class GetTopicsResult {
         return Optional.ofNullable(this.namePrefix);
     }
     /**
-     * @return A list of topic names.
+     * @return (List) A list of topic names.
      * 
      */
     public List<String> names() {
@@ -54,7 +54,7 @@ public final class GetTopicsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of topics. Each element contains the following attributes:
+     * @return A list of topics.
      * 
      */
     public List<GetTopicsTopic> topics() {

@@ -18,6 +18,8 @@ namespace Pulumi.AliCloud.Alb
     /// 
     /// &gt; **NOTE:** Available since v1.132.0.
     /// 
+    /// &gt; **NOTE:** Since February 25, 2025, new ALB instances are created as upgraded instances regardless of the mode specified, and upgraded instances no longer differ by IP mode.
+    /// 
     /// ## Example Usage
     /// 
     /// Basic Usage
@@ -96,6 +98,84 @@ namespace Pulumi.AliCloud.Alb
     /// });
     /// ```
     /// 
+    /// Enable WAF Protection
+    /// 
+    /// Create an ALB instance with the WAF-enhanced edition, or upgrade an existing `Basic`/`Standard` instance to `StandardWithWaf`:
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using AliCloud = Pulumi.AliCloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var config = new Config();
+    ///     var name = config.Get("name") ?? "terraform-example";
+    ///     var @default = AliCloud.ResourceManager.GetResourceGroups.Invoke();
+    /// 
+    ///     var defaultGetZones = AliCloud.Alb.GetZones.Invoke();
+    /// 
+    ///     var defaultNetwork = new AliCloud.Vpc.Network("default", new()
+    ///     {
+    ///         VpcName = name,
+    ///         CidrBlock = "10.4.0.0/16",
+    ///     });
+    /// 
+    ///     var default1 = new AliCloud.Vpc.Switch("default1", new()
+    ///     {
+    ///         VpcId = defaultNetwork.Id,
+    ///         CidrBlock = "10.4.1.0/24",
+    ///         ZoneId = defaultGetZones.Apply(getZonesResult =&gt; getZonesResult.Zones[0]?.Id),
+    ///         VswitchName = $"{name}_1",
+    ///     });
+    /// 
+    ///     var default2 = new AliCloud.Vpc.Switch("default2", new()
+    ///     {
+    ///         VpcId = defaultNetwork.Id,
+    ///         CidrBlock = "10.4.2.0/24",
+    ///         ZoneId = defaultGetZones.Apply(getZonesResult =&gt; getZonesResult.Zones[1]?.Id),
+    ///         VswitchName = $"{name}_2",
+    ///     });
+    /// 
+    ///     var defaultLoadBalancer = new AliCloud.Alb.LoadBalancer("default", new()
+    ///     {
+    ///         LoadBalancerEdition = "StandardWithWaf",
+    ///         AddressType = "Internet",
+    ///         VpcId = defaultNetwork.Id,
+    ///         AddressAllocatedMode = "Fixed",
+    ///         ResourceGroupId = @default.Apply(@default =&gt; @default.Apply(getResourceGroupsResult =&gt; getResourceGroupsResult.Groups[0]?.Id)),
+    ///         LoadBalancerName = name,
+    ///         LoadBalancerBillingConfig = new AliCloud.Alb.Inputs.LoadBalancerLoadBalancerBillingConfigArgs
+    ///         {
+    ///             PayType = "PayAsYouGo",
+    ///         },
+    ///         ModificationProtectionConfig = new AliCloud.Alb.Inputs.LoadBalancerModificationProtectionConfigArgs
+    ///         {
+    ///             Status = "NonProtection",
+    ///         },
+    ///         ZoneMappings = new[]
+    ///         {
+    ///             new AliCloud.Alb.Inputs.LoadBalancerZoneMappingArgs
+    ///             {
+    ///                 VswitchId = default1.Id,
+    ///                 ZoneId = defaultGetZones.Apply(getZonesResult =&gt; getZonesResult.Zones[0]?.Id),
+    ///             },
+    ///             new AliCloud.Alb.Inputs.LoadBalancerZoneMappingArgs
+    ///             {
+    ///                 VswitchId = default2.Id,
+    ///                 ZoneId = defaultGetZones.Apply(getZonesResult =&gt; getZonesResult.Zones[1]?.Id),
+    ///             },
+    ///         },
+    ///         Tags = 
+    ///         {
+    ///             { "Created", "TF" },
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
     /// 📚 Need more examples? VIEW MORE EXAMPLES
     /// 
     /// ## Import
@@ -116,7 +196,7 @@ namespace Pulumi.AliCloud.Alb
         public Output<Outputs.LoadBalancerAccessLogConfig?> AccessLogConfig { get; private set; } = null!;
 
         /// <summary>
-        /// The method in which IP addresses are assigned. Valid values:  Fixed: The ALB instance uses a fixed IP address. Dynamic (default): An IP address is dynamically assigned to each zone of the ALB instance.
+        /// The method in which IP addresses are assigned. Valid values: `Fixed`, `Dynamic`. `Fixed`: A fixed IP address is allocated to each zone of the ALB instance. `Dynamic`: An IP address is dynamically assigned to each zone of the ALB instance. If you do not specify this parameter, the API default value `Fixed` is used and the provider records the returned value in state; set this parameter explicitly to `Fixed` or `Dynamic` because omitting or removing it can force a replacement of the ALB instance on subsequent plans. Changing this parameter also forces the creation of a new ALB instance.
         /// </summary>
         [Output("addressAllocatedMode")]
         public Output<string?> AddressAllocatedMode { get; private set; } = null!;
@@ -130,19 +210,19 @@ namespace Pulumi.AliCloud.Alb
         public Output<string> AddressIpVersion { get; private set; } = null!;
 
         /// <summary>
-        /// The type of IP address that the SLB instance uses to provide services.
+        /// The type of IP address that the SLB instance uses to provide services. Valid values: `Internet`, `Intranet`.
         /// </summary>
         [Output("addressType")]
         public Output<string> AddressType { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the EIP bandwidth plan which is associated with an ALB instance that uses a public IP address.
+        /// The ID of the EIP bandwidth plan which is associated with an ALB instance that uses a public IP address. If you do not specify this parameter, the value is read back from the instance, including a bandwidth package attached by `alicloud.alb.LoadBalancerCommonBandwidthPackageAttachment`. Changing this parameter forces a new ALB instance to be created. Removing this parameter from the configuration keeps the current binding and does not detach the bandwidth package; to detach it, destroy the `alicloud.alb.LoadBalancerCommonBandwidthPackageAttachment` resource (which calls `DetachCommonBandwidthPackageFromLoadBalancer`) or detach it in the ALB console.
         /// </summary>
         [Output("bandwidthPackageId")]
-        public Output<string?> BandwidthPackageId { get; private set; } = null!;
+        public Output<string> BandwidthPackageId { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -160,7 +240,7 @@ namespace Pulumi.AliCloud.Alb
         public Output<bool> DeletionProtectionEnabled { get; private set; } = null!;
 
         /// <summary>
-        /// DNS Domain Name
+        /// (String) DNS Domain Name
         /// </summary>
         [Output("dnsName")]
         public Output<string> DnsName { get; private set; } = null!;
@@ -184,7 +264,10 @@ namespace Pulumi.AliCloud.Alb
         public Output<Outputs.LoadBalancerLoadBalancerBillingConfig> LoadBalancerBillingConfig { get; private set; } = null!;
 
         /// <summary>
-        /// The edition of the ALB instance.
+        /// The edition of the ALB instance. Valid values:
+        /// - `Basic`: the basic edition.
+        /// - `Standard`: the standard edition.
+        /// - `StandardWithWaf`: the WAF-enhanced edition, which enables the built-in WAF 3.0 protection for the ALB instance. You can upgrade an existing `Basic` or `Standard` instance to `StandardWithWaf` by changing this field.
         /// </summary>
         [Output("loadBalancerEdition")]
         public Output<string> LoadBalancerEdition { get; private set; } = null!;
@@ -202,7 +285,7 @@ namespace Pulumi.AliCloud.Alb
         public Output<Outputs.LoadBalancerModificationProtectionConfig> ModificationProtectionConfig { get; private set; } = null!;
 
         /// <summary>
-        /// The region ID of the resource
+        /// (String) The region ID of the resource
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
@@ -214,7 +297,19 @@ namespace Pulumi.AliCloud.Alb
         public Output<string> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// Server Load Balancer Instance Status:, indicating that the instance listener will no longer forward traffic.(default).
+        /// The types of ALB-created resources to retain when updating `ZoneMappings` or `AddressType`. Valid values: `Eip`. When a zone is removed from an Internet-facing ALB or the address type is changed, the value is sent with the `UpdateLoadBalancerZones` or `UpdateLoadBalancerAddressTypeConfig` request so that an EIP created and bound by ALB is retained; Anycast EIPs cannot be retained and EIPs that you bound yourself are retained automatically. This argument is a request option and is not returned by the query API. Omitting this argument or setting it to an empty set does not request retention.
+        /// </summary>
+        [Output("retainResourceTypes")]
+        public Output<ImmutableArray<string>> RetainResourceTypes { get; private set; } = null!;
+
+        /// <summary>
+        /// The IDs of the security groups associated with the ALB instance. If you do not specify this parameter, the value is read back from the instance, including security groups attached by `alicloud.alb.LoadBalancerSecurityGroupAttachment`. Changing this parameter forces a new ALB instance to be created and sends `SecurityGroupIds` on `CreateLoadBalancer`; as a safety guard, a non-empty configuration that is a strict subset of the current state (for example after security groups were bound through `alicloud.alb.LoadBalancerSecurityGroupAttachment`) is rejected at plan time instead of scheduling a replacement, so set this parameter to an empty list first and then to the desired list to replace the instance with fewer security groups. Removing this parameter from the configuration keeps the current bindings and does not detach the security groups; to bind or detach security groups without replacing the ALB instance, use `alicloud.alb.LoadBalancerSecurityGroupAttachment` instead. Do not combine this parameter with `alicloud.alb.LoadBalancerSecurityGroupAttachment` on the same ALB instance.
+        /// </summary>
+        [Output("securityGroupIds")]
+        public Output<ImmutableArray<string>> SecurityGroupIds { get; private set; } = null!;
+
+        /// <summary>
+        /// (String) Server Load Balancer Instance Status:, indicating that the instance listener will no longer forward traffic.(default).
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -232,7 +327,7 @@ namespace Pulumi.AliCloud.Alb
         public Output<string> VpcId { get; private set; } = null!;
 
         /// <summary>
-        /// The zones and vSwitches. You must specify at least two zones. See `ZoneMappings` below.
+        /// The zones and vSwitches. You must specify at least one zone when creating the load balancer; if the region supports two or more zones, specify at least two zones. For an existing load balancer, this argument can be omitted to keep the current zones. See `ZoneMappings` below.
         /// </summary>
         [Output("zoneMappings")]
         public Output<ImmutableArray<Outputs.LoadBalancerZoneMapping>> ZoneMappings { get; private set; } = null!;
@@ -290,7 +385,7 @@ namespace Pulumi.AliCloud.Alb
         public Input<Inputs.LoadBalancerAccessLogConfigArgs>? AccessLogConfig { get; set; }
 
         /// <summary>
-        /// The method in which IP addresses are assigned. Valid values:  Fixed: The ALB instance uses a fixed IP address. Dynamic (default): An IP address is dynamically assigned to each zone of the ALB instance.
+        /// The method in which IP addresses are assigned. Valid values: `Fixed`, `Dynamic`. `Fixed`: A fixed IP address is allocated to each zone of the ALB instance. `Dynamic`: An IP address is dynamically assigned to each zone of the ALB instance. If you do not specify this parameter, the API default value `Fixed` is used and the provider records the returned value in state; set this parameter explicitly to `Fixed` or `Dynamic` because omitting or removing it can force a replacement of the ALB instance on subsequent plans. Changing this parameter also forces the creation of a new ALB instance.
         /// </summary>
         [Input("addressAllocatedMode")]
         public Input<string>? AddressAllocatedMode { get; set; }
@@ -304,13 +399,13 @@ namespace Pulumi.AliCloud.Alb
         public Input<string>? AddressIpVersion { get; set; }
 
         /// <summary>
-        /// The type of IP address that the SLB instance uses to provide services.
+        /// The type of IP address that the SLB instance uses to provide services. Valid values: `Internet`, `Intranet`.
         /// </summary>
         [Input("addressType", required: true)]
         public Input<string> AddressType { get; set; } = null!;
 
         /// <summary>
-        /// The ID of the EIP bandwidth plan which is associated with an ALB instance that uses a public IP address.
+        /// The ID of the EIP bandwidth plan which is associated with an ALB instance that uses a public IP address. If you do not specify this parameter, the value is read back from the instance, including a bandwidth package attached by `alicloud.alb.LoadBalancerCommonBandwidthPackageAttachment`. Changing this parameter forces a new ALB instance to be created. Removing this parameter from the configuration keeps the current binding and does not detach the bandwidth package; to detach it, destroy the `alicloud.alb.LoadBalancerCommonBandwidthPackageAttachment` resource (which calls `DetachCommonBandwidthPackageFromLoadBalancer`) or detach it in the ALB console.
         /// </summary>
         [Input("bandwidthPackageId")]
         public Input<string>? BandwidthPackageId { get; set; }
@@ -346,7 +441,10 @@ namespace Pulumi.AliCloud.Alb
         public Input<Inputs.LoadBalancerLoadBalancerBillingConfigArgs> LoadBalancerBillingConfig { get; set; } = null!;
 
         /// <summary>
-        /// The edition of the ALB instance.
+        /// The edition of the ALB instance. Valid values:
+        /// - `Basic`: the basic edition.
+        /// - `Standard`: the standard edition.
+        /// - `StandardWithWaf`: the WAF-enhanced edition, which enables the built-in WAF 3.0 protection for the ALB instance. You can upgrade an existing `Basic` or `Standard` instance to `StandardWithWaf` by changing this field.
         /// </summary>
         [Input("loadBalancerEdition", required: true)]
         public Input<string> LoadBalancerEdition { get; set; } = null!;
@@ -369,6 +467,30 @@ namespace Pulumi.AliCloud.Alb
         [Input("resourceGroupId")]
         public Input<string>? ResourceGroupId { get; set; }
 
+        [Input("retainResourceTypes")]
+        private InputList<string>? _retainResourceTypes;
+
+        /// <summary>
+        /// The types of ALB-created resources to retain when updating `ZoneMappings` or `AddressType`. Valid values: `Eip`. When a zone is removed from an Internet-facing ALB or the address type is changed, the value is sent with the `UpdateLoadBalancerZones` or `UpdateLoadBalancerAddressTypeConfig` request so that an EIP created and bound by ALB is retained; Anycast EIPs cannot be retained and EIPs that you bound yourself are retained automatically. This argument is a request option and is not returned by the query API. Omitting this argument or setting it to an empty set does not request retention.
+        /// </summary>
+        public InputList<string> RetainResourceTypes
+        {
+            get => _retainResourceTypes ?? (_retainResourceTypes = new InputList<string>());
+            set => _retainResourceTypes = value;
+        }
+
+        [Input("securityGroupIds")]
+        private InputList<string>? _securityGroupIds;
+
+        /// <summary>
+        /// The IDs of the security groups associated with the ALB instance. If you do not specify this parameter, the value is read back from the instance, including security groups attached by `alicloud.alb.LoadBalancerSecurityGroupAttachment`. Changing this parameter forces a new ALB instance to be created and sends `SecurityGroupIds` on `CreateLoadBalancer`; as a safety guard, a non-empty configuration that is a strict subset of the current state (for example after security groups were bound through `alicloud.alb.LoadBalancerSecurityGroupAttachment`) is rejected at plan time instead of scheduling a replacement, so set this parameter to an empty list first and then to the desired list to replace the instance with fewer security groups. Removing this parameter from the configuration keeps the current bindings and does not detach the security groups; to bind or detach security groups without replacing the ALB instance, use `alicloud.alb.LoadBalancerSecurityGroupAttachment` instead. Do not combine this parameter with `alicloud.alb.LoadBalancerSecurityGroupAttachment` on the same ALB instance.
+        /// </summary>
+        public InputList<string> SecurityGroupIds
+        {
+            get => _securityGroupIds ?? (_securityGroupIds = new InputList<string>());
+            set => _securityGroupIds = value;
+        }
+
         [Input("tags")]
         private InputMap<string>? _tags;
 
@@ -387,11 +509,11 @@ namespace Pulumi.AliCloud.Alb
         [Input("vpcId", required: true)]
         public Input<string> VpcId { get; set; } = null!;
 
-        [Input("zoneMappings", required: true)]
+        [Input("zoneMappings")]
         private InputList<Inputs.LoadBalancerZoneMappingArgs>? _zoneMappings;
 
         /// <summary>
-        /// The zones and vSwitches. You must specify at least two zones. See `ZoneMappings` below.
+        /// The zones and vSwitches. You must specify at least one zone when creating the load balancer; if the region supports two or more zones, specify at least two zones. For an existing load balancer, this argument can be omitted to keep the current zones. See `ZoneMappings` below.
         /// </summary>
         public InputList<Inputs.LoadBalancerZoneMappingArgs> ZoneMappings
         {
@@ -414,7 +536,7 @@ namespace Pulumi.AliCloud.Alb
         public Input<Inputs.LoadBalancerAccessLogConfigGetArgs>? AccessLogConfig { get; set; }
 
         /// <summary>
-        /// The method in which IP addresses are assigned. Valid values:  Fixed: The ALB instance uses a fixed IP address. Dynamic (default): An IP address is dynamically assigned to each zone of the ALB instance.
+        /// The method in which IP addresses are assigned. Valid values: `Fixed`, `Dynamic`. `Fixed`: A fixed IP address is allocated to each zone of the ALB instance. `Dynamic`: An IP address is dynamically assigned to each zone of the ALB instance. If you do not specify this parameter, the API default value `Fixed` is used and the provider records the returned value in state; set this parameter explicitly to `Fixed` or `Dynamic` because omitting or removing it can force a replacement of the ALB instance on subsequent plans. Changing this parameter also forces the creation of a new ALB instance.
         /// </summary>
         [Input("addressAllocatedMode")]
         public Input<string>? AddressAllocatedMode { get; set; }
@@ -428,19 +550,19 @@ namespace Pulumi.AliCloud.Alb
         public Input<string>? AddressIpVersion { get; set; }
 
         /// <summary>
-        /// The type of IP address that the SLB instance uses to provide services.
+        /// The type of IP address that the SLB instance uses to provide services. Valid values: `Internet`, `Intranet`.
         /// </summary>
         [Input("addressType")]
         public Input<string>? AddressType { get; set; }
 
         /// <summary>
-        /// The ID of the EIP bandwidth plan which is associated with an ALB instance that uses a public IP address.
+        /// The ID of the EIP bandwidth plan which is associated with an ALB instance that uses a public IP address. If you do not specify this parameter, the value is read back from the instance, including a bandwidth package attached by `alicloud.alb.LoadBalancerCommonBandwidthPackageAttachment`. Changing this parameter forces a new ALB instance to be created. Removing this parameter from the configuration keeps the current binding and does not detach the bandwidth package; to detach it, destroy the `alicloud.alb.LoadBalancerCommonBandwidthPackageAttachment` resource (which calls `DetachCommonBandwidthPackageFromLoadBalancer`) or detach it in the ALB console.
         /// </summary>
         [Input("bandwidthPackageId")]
         public Input<string>? BandwidthPackageId { get; set; }
 
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -458,7 +580,7 @@ namespace Pulumi.AliCloud.Alb
         public Input<bool>? DeletionProtectionEnabled { get; set; }
 
         /// <summary>
-        /// DNS Domain Name
+        /// (String) DNS Domain Name
         /// </summary>
         [Input("dnsName")]
         public Input<string>? DnsName { get; set; }
@@ -482,7 +604,10 @@ namespace Pulumi.AliCloud.Alb
         public Input<Inputs.LoadBalancerLoadBalancerBillingConfigGetArgs>? LoadBalancerBillingConfig { get; set; }
 
         /// <summary>
-        /// The edition of the ALB instance.
+        /// The edition of the ALB instance. Valid values:
+        /// - `Basic`: the basic edition.
+        /// - `Standard`: the standard edition.
+        /// - `StandardWithWaf`: the WAF-enhanced edition, which enables the built-in WAF 3.0 protection for the ALB instance. You can upgrade an existing `Basic` or `Standard` instance to `StandardWithWaf` by changing this field.
         /// </summary>
         [Input("loadBalancerEdition")]
         public Input<string>? LoadBalancerEdition { get; set; }
@@ -500,7 +625,7 @@ namespace Pulumi.AliCloud.Alb
         public Input<Inputs.LoadBalancerModificationProtectionConfigGetArgs>? ModificationProtectionConfig { get; set; }
 
         /// <summary>
-        /// The region ID of the resource
+        /// (String) The region ID of the resource
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
@@ -511,8 +636,32 @@ namespace Pulumi.AliCloud.Alb
         [Input("resourceGroupId")]
         public Input<string>? ResourceGroupId { get; set; }
 
+        [Input("retainResourceTypes")]
+        private InputList<string>? _retainResourceTypes;
+
         /// <summary>
-        /// Server Load Balancer Instance Status:, indicating that the instance listener will no longer forward traffic.(default).
+        /// The types of ALB-created resources to retain when updating `ZoneMappings` or `AddressType`. Valid values: `Eip`. When a zone is removed from an Internet-facing ALB or the address type is changed, the value is sent with the `UpdateLoadBalancerZones` or `UpdateLoadBalancerAddressTypeConfig` request so that an EIP created and bound by ALB is retained; Anycast EIPs cannot be retained and EIPs that you bound yourself are retained automatically. This argument is a request option and is not returned by the query API. Omitting this argument or setting it to an empty set does not request retention.
+        /// </summary>
+        public InputList<string> RetainResourceTypes
+        {
+            get => _retainResourceTypes ?? (_retainResourceTypes = new InputList<string>());
+            set => _retainResourceTypes = value;
+        }
+
+        [Input("securityGroupIds")]
+        private InputList<string>? _securityGroupIds;
+
+        /// <summary>
+        /// The IDs of the security groups associated with the ALB instance. If you do not specify this parameter, the value is read back from the instance, including security groups attached by `alicloud.alb.LoadBalancerSecurityGroupAttachment`. Changing this parameter forces a new ALB instance to be created and sends `SecurityGroupIds` on `CreateLoadBalancer`; as a safety guard, a non-empty configuration that is a strict subset of the current state (for example after security groups were bound through `alicloud.alb.LoadBalancerSecurityGroupAttachment`) is rejected at plan time instead of scheduling a replacement, so set this parameter to an empty list first and then to the desired list to replace the instance with fewer security groups. Removing this parameter from the configuration keeps the current bindings and does not detach the security groups; to bind or detach security groups without replacing the ALB instance, use `alicloud.alb.LoadBalancerSecurityGroupAttachment` instead. Do not combine this parameter with `alicloud.alb.LoadBalancerSecurityGroupAttachment` on the same ALB instance.
+        /// </summary>
+        public InputList<string> SecurityGroupIds
+        {
+            get => _securityGroupIds ?? (_securityGroupIds = new InputList<string>());
+            set => _securityGroupIds = value;
+        }
+
+        /// <summary>
+        /// (String) Server Load Balancer Instance Status:, indicating that the instance listener will no longer forward traffic.(default).
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -539,7 +688,7 @@ namespace Pulumi.AliCloud.Alb
         private InputList<Inputs.LoadBalancerZoneMappingGetArgs>? _zoneMappings;
 
         /// <summary>
-        /// The zones and vSwitches. You must specify at least two zones. See `ZoneMappings` below.
+        /// The zones and vSwitches. You must specify at least one zone when creating the load balancer; if the region supports two or more zones, specify at least two zones. For an existing load balancer, this argument can be omitted to keep the current zones. See `ZoneMappings` below.
         /// </summary>
         public InputList<Inputs.LoadBalancerZoneMappingGetArgs> ZoneMappings
         {

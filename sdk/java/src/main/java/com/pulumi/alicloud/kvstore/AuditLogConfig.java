@@ -122,14 +122,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:kvstore/auditLogConfig:AuditLogConfig")
 public class AuditLogConfig extends com.pulumi.resources.CustomResource {
     /**
-     * Instance Creation Time.
+     * (String) Instance Creation Time.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return Instance Creation Time.
+     * @return (String) Instance Creation Time.
      * 
      */
     public Output<String> createTime() {
@@ -190,14 +190,14 @@ public class AuditLogConfig extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.retention);
     }
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Output<String> status() {

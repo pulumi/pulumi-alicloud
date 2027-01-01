@@ -69,7 +69,7 @@ type Network struct {
 
 	// The network segment of the network. You can use the following network segments or a subset of them as the network segment: `10.0.0.0/8` (default), `172.16.0.0/12`, `192.168.0.0/16`.
 	CidrBlock pulumi.StringOutput `pulumi:"cidrBlock"`
-	// Creation time, timestamp (MS).
+	// (String) Creation time, timestamp (MS).
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Description information.Rules:It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with `http://` or `https://`. Example value: this is my first network.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
@@ -77,7 +77,7 @@ type Network struct {
 	EnsRegionId pulumi.StringOutput `pulumi:"ensRegionId"`
 	// Name of the network instanceThe naming rules are as follows: 1. Length is 2~128 English or Chinese characters; 2. It must start with a large or small letter or Chinese, not with `http://` and `https://`; 3. Can contain numbers, colons (:), underscores (_), or dashes (-).
 	NetworkName pulumi.StringPtrOutput `pulumi:"networkName"`
-	// The status of the network instance. Pending: Configuring, Available: Available.
+	// (String) The status of the network instance. Pending: Configuring, Available: Available.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -119,7 +119,7 @@ func GetNetwork(ctx *pulumi.Context,
 type networkState struct {
 	// The network segment of the network. You can use the following network segments or a subset of them as the network segment: `10.0.0.0/8` (default), `172.16.0.0/12`, `192.168.0.0/16`.
 	CidrBlock *string `pulumi:"cidrBlock"`
-	// Creation time, timestamp (MS).
+	// (String) Creation time, timestamp (MS).
 	CreateTime *string `pulumi:"createTime"`
 	// Description information.Rules:It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with `http://` or `https://`. Example value: this is my first network.
 	Description *string `pulumi:"description"`
@@ -127,14 +127,14 @@ type networkState struct {
 	EnsRegionId *string `pulumi:"ensRegionId"`
 	// Name of the network instanceThe naming rules are as follows: 1. Length is 2~128 English or Chinese characters; 2. It must start with a large or small letter or Chinese, not with `http://` and `https://`; 3. Can contain numbers, colons (:), underscores (_), or dashes (-).
 	NetworkName *string `pulumi:"networkName"`
-	// The status of the network instance. Pending: Configuring, Available: Available.
+	// (String) The status of the network instance. Pending: Configuring, Available: Available.
 	Status *string `pulumi:"status"`
 }
 
 type NetworkState struct {
 	// The network segment of the network. You can use the following network segments or a subset of them as the network segment: `10.0.0.0/8` (default), `172.16.0.0/12`, `192.168.0.0/16`.
 	CidrBlock pulumi.StringPtrInput
-	// Creation time, timestamp (MS).
+	// (String) Creation time, timestamp (MS).
 	CreateTime pulumi.StringPtrInput
 	// Description information.Rules:It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with `http://` or `https://`. Example value: this is my first network.
 	Description pulumi.StringPtrInput
@@ -142,7 +142,7 @@ type NetworkState struct {
 	EnsRegionId pulumi.StringPtrInput
 	// Name of the network instanceThe naming rules are as follows: 1. Length is 2~128 English or Chinese characters; 2. It must start with a large or small letter or Chinese, not with `http://` and `https://`; 3. Can contain numbers, colons (:), underscores (_), or dashes (-).
 	NetworkName pulumi.StringPtrInput
-	// The status of the network instance. Pending: Configuring, Available: Available.
+	// (String) The status of the network instance. Pending: Configuring, Available: Available.
 	Status pulumi.StringPtrInput
 }
 
@@ -271,7 +271,7 @@ func (o NetworkOutput) CidrBlock() pulumi.StringOutput {
 	return o.ApplyT(func(v *Network) pulumi.StringOutput { return v.CidrBlock }).(pulumi.StringOutput)
 }
 
-// Creation time, timestamp (MS).
+// (String) Creation time, timestamp (MS).
 func (o NetworkOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Network) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -291,7 +291,7 @@ func (o NetworkOutput) NetworkName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Network) pulumi.StringPtrOutput { return v.NetworkName }).(pulumi.StringPtrOutput)
 }
 
-// The status of the network instance. Pending: Configuring, Available: Available.
+// (String) The status of the network instance. Pending: Configuring, Available: Available.
 func (o NetworkOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Network) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

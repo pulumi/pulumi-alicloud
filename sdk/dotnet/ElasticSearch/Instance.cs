@@ -16,6 +16,9 @@ namespace Pulumi.AliCloud.ElasticSearch
     /// 
     /// &gt; **NOTE:** Available since v1.30.0.
     /// 
+    /// &gt; **NOTE:** A `PayAsYouGo` instance is released through the Elasticsearch `DeleteInstance` API with the default protected release window: the instance stays in the instance list for 24 hours and can be restored during that window, while the Terraform state is removed once the release is accepted. An unexpired `Subscription` instance is unsubscribed through the BSS `RefundInstance` API with immediate release requested, so the unused part of the subscription is refunded according to the [unsubscription rules](https://www.alibabacloud.com/help/en/user-center/cancel-subscription/), and the instance is released after the request is accepted; transient failures of the Elasticsearch `DescribeInstance` API or the BSS APIs while the release is being confirmed are retried within the remaining `Delete` timeout instead of failing the destroy. Destroying an unexpired `Subscription` instance requires permission to call the BSS `RefundInstance` API (see the [API reference](https://www.alibabacloud.com/help/en/user-center/developer-reference/api-bssopenapi-2017-12-14-refundinstance)). An expired `Subscription` instance cannot be released through the `DeleteInstance` API: the release guard of that API only accepts pay-as-you-go instances, so `terraform destroy` on an expired `Subscription` instance fails with `ReleasePrepaidInstancePermissionDenied` and keeps the instance and the state. Release such an instance in the console as described in [Release an instance](https://www.alibabacloud.com/help/en/es/user-guide/release-a-cluster-1), or contact support, and run `terraform destroy` again after the instance is gone. Instance data cannot be recovered after the protected window ends or after an immediate release. If the refund is rejected, for example because the instance is not eligible for a refund, the refund quota is exhausted or the instance has an unsettled order, `terraform destroy` fails and the instance is kept so that the state still matches the cloud.
+    /// **NOTE:** The instance specifications (`Spec` of each node configuration) supported by an Elasticsearch instance vary by region. Before you create or update an instance, check the specifications that are supported in the target region. For more information, see [Elasticsearch node specifications](https://www.alibabacloud.com/help/es/product-overview/node-specifications). In the China (Beijing), China (Shanghai), China (Hangzhou), and China (Shenzhen) regions, when you create an instance whose data nodes use the new-generation cloud disk type, the data node `Spec` must be specified as a specification family with the `.new` suffix, such as `elasticsearch.sn1ne.large.new`. The `.new` suffix marks the new-generation cloud disk specification families.
+    /// 
     /// ## Example Usage
     /// 
     /// Basic Usage
@@ -53,12 +56,18 @@ namespace Pulumi.AliCloud.ElasticSearch
     ///         Password = "Examplw1234",
     ///         Version = "7.10_with_X-Pack",
     ///         PaymentType = "PayAsYouGo",
-    ///         DataNodeAmount = 2,
-    ///         DataNodeSpec = "elasticsearch.sn2ne.large",
-    ///         DataNodeDiskSize = 20,
-    ///         DataNodeDiskType = "cloud_ssd",
-    ///         KibanaNodeSpec = "elasticsearch.sn2ne.large",
-    ///         DataNodeDiskPerformanceLevel = "PL1",
+    ///         DataNodeConfiguration = new AliCloud.ElasticSearch.Inputs.InstanceDataNodeConfigurationArgs
+    ///         {
+    ///             Amount = 2,
+    ///             Spec = "elasticsearch.sn2ne.large",
+    ///             Disk = 20,
+    ///             DiskType = "cloud_essd",
+    ///             PerformanceLevel = "PL1",
+    ///         },
+    ///         KibanaConfiguration = new AliCloud.ElasticSearch.Inputs.InstanceKibanaConfigurationArgs
+    ///         {
+    ///             Spec = "elasticsearch.sn2ne.large",
+    ///         },
     ///         Tags = 
     ///         {
     ///             { "Created", "TF" },
@@ -83,7 +92,7 @@ namespace Pulumi.AliCloud.ElasticSearch
     public partial class Instance : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The deployment mode or architecture type:.
+        /// (String) The deployment mode or architecture type:.
         /// </summary>
         [Output("archType")]
         public Output<string> ArchType { get; private set; } = null!;
@@ -115,7 +124,7 @@ namespace Pulumi.AliCloud.ElasticSearch
         public Output<string> ClientNodeSpec { get; private set; } = null!;
 
         /// <summary>
-        /// The time when the instance was created.
+        /// (String) The time when the instance was created.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -155,7 +164,7 @@ namespace Pulumi.AliCloud.ElasticSearch
         public Output<int> DataNodeDiskSize { get; private set; } = null!;
 
         /// <summary>
-        /// The data node disk type. Supported values: cloud_ssd, cloud_efficiency.
+        /// The data node disk type. Supported values: `CloudSsd`, `CloudEfficiency`.
         /// </summary>
         [Output("dataNodeDiskType")]
         [Obsolete(@"Field 'data_node_disk_type' has been deprecated since provider version 1.262.0. New field 'data_node_configuration.disk_type' instead.")]
@@ -175,7 +184,7 @@ namespace Pulumi.AliCloud.ElasticSearch
         public Output<string> Description { get; private set; } = null!;
 
         /// <summary>
-        /// The internal network address of the instance.
+        /// (String) The internal network address of the instance.
         /// </summary>
         [Output("domain")]
         public Output<string> Domain { get; private set; } = null!;
@@ -215,15 +224,21 @@ namespace Pulumi.AliCloud.ElasticSearch
         public Output<bool?> Force { get; private set; } = null!;
 
         /// <summary>
+        /// Configuration of index nodes for the Elasticsearch cluster. Search (query) and index nodes are supported only on Elasticsearch `9.99` instances and cannot coexist with data nodes, cold nodes, or coordinator nodes; a `9.99` instance is composed of these node roles and they are set at creation. **Note: The `Spec` parameter is immutable after resource creation.** See `IndexNodeConfiguration` below.
+        /// </summary>
+        [Output("indexNodeConfiguration")]
+        public Output<Outputs.InstanceIndexNodeConfiguration> IndexNodeConfiguration { get; private set; } = null!;
+
+        /// <summary>
         /// Edition type:
-        /// - x-pack: Creates a commercial edition instance, or a kernel-enhanced edition instance without Indexing Service or OpenStore enabled.
-        /// - IS: Creates a kernel-enhanced edition instance with Indexing Service or OpenStore enabled.
+        /// - `x-pack`: Creates a commercial edition instance, or a kernel-enhanced edition instance without Indexing Service or OpenStore enabled.
+        /// - `IS`: Creates a kernel-enhanced edition instance with Indexing Service or OpenStore enabled.
         /// </summary>
         [Output("instanceCategory")]
         public Output<string> InstanceCategory { get; private set; } = null!;
 
         /// <summary>
-        /// Valid values are `PrePaid`, `PostPaid`. Default to `PostPaid`. From version 1.69.0, the Elasticsearch cluster allows you to update your InstanceChargeYpe from `PostPaid` to `PrePaid`, the following attributes are required: `Period`. Use `PaymentType` instead with values `PayAsYouGo` or `Subscription`.
+        /// Valid values are `PrePaid`, `PostPaid`. Default to `PostPaid`. From version 1.69.0, the Elasticsearch cluster allows you to update your `InstanceChargeType` between `PostPaid` and `PrePaid` in both directions. When you convert the instance to `PrePaid`, the following attribute is required: `Period`. Use `PaymentType` instead with values `PayAsYouGo` or `Subscription`.
         /// </summary>
         [Output("instanceChargeType")]
         [Obsolete(@"Field 'instance_charge_type' has been deprecated since provider version 1.262.0. New field 'payment_type' instead.")]
@@ -236,7 +251,7 @@ namespace Pulumi.AliCloud.ElasticSearch
         public Output<Outputs.InstanceKibanaConfiguration> KibanaConfiguration { get; private set; } = null!;
 
         /// <summary>
-        /// Kibana endpoint.
+        /// (String) Kibana endpoint.
         /// </summary>
         [Output("kibanaDomain")]
         public Output<string> KibanaDomain { get; private set; } = null!;
@@ -249,13 +264,13 @@ namespace Pulumi.AliCloud.ElasticSearch
         public Output<string> KibanaNodeSpec { get; private set; } = null!;
 
         /// <summary>
-        /// The access port for Kibana.
+        /// (Int) The access port for Kibana.
         /// </summary>
         [Output("kibanaPort")]
         public Output<int> KibanaPort { get; private set; } = null!;
 
         /// <summary>
-        /// The private endpoint of Kibana.
+        /// (String) The private endpoint of Kibana.
         /// </summary>
         [Output("kibanaPrivateDomain")]
         public Output<string> KibanaPrivateDomain { get; private set; } = null!;
@@ -279,7 +294,7 @@ namespace Pulumi.AliCloud.ElasticSearch
         public Output<ImmutableArray<string>> KibanaWhitelists { get; private set; } = null!;
 
         /// <summary>
-        /// An KMS encrypts password used to an instance. If the `Password` is filled in, this field will be ignored, but you have to specify one of `Password` and `KmsEncryptedPassword` fields.
+        /// An KMS encrypts password used to an instance. If the `Password` is filled in, this field will be ignored. You have to specify one of `Password`, `KmsEncryptedPassword` and `PasswordWo` fields when creating the instance. An in-place update does not require a password source unless you want to change the password, and removing `Password` or `KmsEncryptedPassword` from the configuration does not reset the instance password.
         /// </summary>
         [Output("kmsEncryptedPassword")]
         public Output<string?> KmsEncryptedPassword { get; private set; } = null!;
@@ -297,7 +312,7 @@ namespace Pulumi.AliCloud.ElasticSearch
         public Output<Outputs.InstanceMasterConfiguration> MasterConfiguration { get; private set; } = null!;
 
         /// <summary>
-        /// The single master node storage space. Valid values are `PrePaid`, `PostPaid`.
+        /// The single master node storage space. Valid values are `CloudSsd`, `CloudEssd`.
         /// </summary>
         [Output("masterNodeDiskType")]
         [Obsolete(@"Field 'master_node_disk_type' has been deprecated since provider version 1.262.0. New field 'master_configuration.disk_type' instead.")]
@@ -311,9 +326,9 @@ namespace Pulumi.AliCloud.ElasticSearch
         public Output<string> MasterNodeSpec { get; private set; } = null!;
 
         /// <summary>
-        /// Configuration change type. Valid values:
-        /// - upgrade (default): Upgrade configuration
-        /// - downgrade: Downgrade configuration.
+        /// Configuration change type. Supported values:
+        /// - `UPGRADE` (default): Upgrade configuration
+        /// - `DOWNGRADE`: Downgrade configuration.
         /// 
         /// &gt; **NOTE:** This parameter only takes effect when other resource properties are also modified. Changing this parameter alone will not trigger a resource update.
         /// </summary>
@@ -321,27 +336,42 @@ namespace Pulumi.AliCloud.ElasticSearch
         public Output<string?> OrderActionType { get; private set; } = null!;
 
         /// <summary>
-        /// The access password for the instance. It must be 8 to 32 characters in length and contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters (!@#$%^&amp;*()_+-=).
+        /// The access password for the instance. It must be 8 to 32 characters in length and contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters (!@#$%^&amp;*()_+-=). One of `Password`, `KmsEncryptedPassword` and `PasswordWo` is required when creating the instance. Removing `Password` from the configuration does not reset the instance password on later in-place updates.
         /// </summary>
         [Output("password")]
         public Output<string?> Password { get; private set; } = null!;
 
         /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// The write-only password of the account. It is only sent to the server when the resource is created or the `PasswordWoVersion` changes and is never stored in the state or plan. This parameter conflicts with `Password`, `KmsEncryptedPassword`. This parameter must be specified together with `PasswordWoVersion`.
+        /// </summary>
+        [Output("passwordWo")]
+        public Output<string?> PasswordWo { get; private set; } = null!;
+
+        /// <summary>
+        /// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `PasswordWo` changes. This parameter must be specified together with `PasswordWo`.
+        /// </summary>
+        [Output("passwordWoVersion")]
+        public Output<int?> PasswordWoVersion { get; private set; } = null!;
+
+        /// <summary>
         /// The billing method of the instance. Supported values:
         /// - `PayAsYouGo`: Pay-as-you-go
         /// - `Subscription`: Subscription
+        /// 
+        /// &gt; **NOTE:** The billing method of the instance can be converted in both directions between `PayAsYouGo` and `Subscription`. When you convert the instance to `Subscription`, the `Period` attribute is required.
         /// </summary>
         [Output("paymentType")]
         public Output<string> PaymentType { get; private set; } = null!;
 
         /// <summary>
-        /// The duration that you will buy Elasticsearch instance (in month). It is valid when PaymentType is `Subscription`. Valid values: [1~9], 12, 24, 36. Default to 1. From version 1.69.2, when to modify this value, the resource can renewal a `PrePaid` instance.
+        /// The duration that you will buy Elasticsearch instance (in month). It is valid when PaymentType is `Subscription`. Valid values: `1~9`, 12, 24, 36. Default to `1`. From version 1.69.2, when to modify this value, the resource can renewal a `PrePaid` instance.
         /// </summary>
         [Output("period")]
         public Output<int> Period { get; private set; } = null!;
 
         /// <summary>
-        /// Instance connection port.
+        /// (Int) Instance connection port.
         /// </summary>
         [Output("port")]
         public Output<int> Port { get; private set; } = null!;
@@ -353,19 +383,21 @@ namespace Pulumi.AliCloud.ElasticSearch
         public Output<ImmutableArray<string>> PrivateWhitelists { get; private set; } = null!;
 
         /// <summary>
-        /// The access protocol. Supported protocols: HTTP and HTTPS.
+        /// The access protocol. Supported protocols: HTTP and HTTPS. Valid values: `HTTP`, `HTTPS`.
+        /// 
+        /// &gt; **NOTE:** For instances of version 7.10 and earlier (region-dependent for 7.10), setting `Protocol` to `HTTPS` requires dedicated coordinating nodes. Without them, the creation fails with the `HttpsNeedClientNode` error, and coordinating nodes purchased on these versions cannot be disabled or removed afterwards. Set `ClientNodeConfiguration` (or the deprecated `ClientNodeSpec` and `ClientNodeAmount`) together with `Protocol` on affected versions. Instances of version 7.16 and later do not require coordinating nodes for `HTTPS`. For more information, see [FAQ about Alibaba Cloud Elasticsearch clusters](https://www.alibabacloud.com/help/en/es/support/faq-about-alibaba-cloud-elasticsearch-clusters).
         /// </summary>
         [Output("protocol")]
         public Output<string> Protocol { get; private set; } = null!;
 
         /// <summary>
-        /// The public endpoint of the instance.
+        /// (String) The public endpoint of the instance.
         /// </summary>
         [Output("publicDomain")]
         public Output<string> PublicDomain { get; private set; } = null!;
 
         /// <summary>
-        /// The public access port of the instance.
+        /// (Int) The public access port of the instance.
         /// </summary>
         [Output("publicPort")]
         public Output<int> PublicPort { get; private set; } = null!;
@@ -396,10 +428,16 @@ namespace Pulumi.AliCloud.ElasticSearch
         public Output<string> RenewalDurationUnit { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the resource group to which the instance belongs.
+        /// The ID of the resource group to which the instance belongs. Updating this field moves the instance to the target resource group via ResourceManager MoveResources.
         /// </summary>
         [Output("resourceGroupId")]
         public Output<string> ResourceGroupId { get; private set; } = null!;
+
+        /// <summary>
+        /// Configuration of search (query) nodes for the Elasticsearch cluster. Search (query) and index nodes are supported only on Elasticsearch `9.99` instances and cannot coexist with data nodes, cold nodes, or coordinator nodes; a `9.99` instance is composed of these node roles and they are set at creation. **Note: The `Spec` parameter is immutable after resource creation.** See `SearchNodeConfiguration` below.
+        /// </summary>
+        [Output("searchNodeConfiguration")]
+        public Output<Outputs.InstanceSearchNodeConfiguration> SearchNodeConfiguration { get; private set; } = null!;
 
         /// <summary>
         /// YML configuration file settings for the instance.
@@ -408,7 +446,7 @@ namespace Pulumi.AliCloud.ElasticSearch
         public Output<ImmutableDictionary<string, string>> SettingConfig { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the instance.
+        /// (String) The status of the instance.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -480,7 +518,7 @@ namespace Pulumi.AliCloud.ElasticSearch
         public Output<int> WarmNodeDiskSize { get; private set; } = null!;
 
         /// <summary>
-        /// The warm node disk type. Supported values:  cloud_efficiency.
+        /// The warm node disk type. Supported values:  `CloudEfficiency`.
         /// </summary>
         [Output("warmNodeDiskType")]
         [Obsolete(@"Field 'warm_node_amount' has been deprecated since provider version 1.262.0. New field 'warm_node_configuration.disk_type' instead.")]
@@ -494,7 +532,7 @@ namespace Pulumi.AliCloud.ElasticSearch
         public Output<string> WarmNodeSpec { get; private set; } = null!;
 
         /// <summary>
-        /// The number of zones for the instance. Valid values: 1, 2, and 3. Default value: 1.
+        /// The number of zones for the instance. Valid values: `1`, `2`, and `3`. Default value: `1`.
         /// 
         /// The following arguments will be discarded. Please use new fields as soon as possible:
         /// </summary>
@@ -527,6 +565,7 @@ namespace Pulumi.AliCloud.ElasticSearch
                 AdditionalSecretOutputs =
                 {
                     "password",
+                    "passwordWo",
                 },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
@@ -612,7 +651,7 @@ namespace Pulumi.AliCloud.ElasticSearch
         public Input<int>? DataNodeDiskSize { get; set; }
 
         /// <summary>
-        /// The data node disk type. Supported values: cloud_ssd, cloud_efficiency.
+        /// The data node disk type. Supported values: `CloudSsd`, `CloudEfficiency`.
         /// </summary>
         [Input("dataNodeDiskType")]
         [Obsolete(@"Field 'data_node_disk_type' has been deprecated since provider version 1.262.0. New field 'data_node_configuration.disk_type' instead.")]
@@ -666,15 +705,21 @@ namespace Pulumi.AliCloud.ElasticSearch
         public Input<bool>? Force { get; set; }
 
         /// <summary>
+        /// Configuration of index nodes for the Elasticsearch cluster. Search (query) and index nodes are supported only on Elasticsearch `9.99` instances and cannot coexist with data nodes, cold nodes, or coordinator nodes; a `9.99` instance is composed of these node roles and they are set at creation. **Note: The `Spec` parameter is immutable after resource creation.** See `IndexNodeConfiguration` below.
+        /// </summary>
+        [Input("indexNodeConfiguration")]
+        public Input<Inputs.InstanceIndexNodeConfigurationArgs>? IndexNodeConfiguration { get; set; }
+
+        /// <summary>
         /// Edition type:
-        /// - x-pack: Creates a commercial edition instance, or a kernel-enhanced edition instance without Indexing Service or OpenStore enabled.
-        /// - IS: Creates a kernel-enhanced edition instance with Indexing Service or OpenStore enabled.
+        /// - `x-pack`: Creates a commercial edition instance, or a kernel-enhanced edition instance without Indexing Service or OpenStore enabled.
+        /// - `IS`: Creates a kernel-enhanced edition instance with Indexing Service or OpenStore enabled.
         /// </summary>
         [Input("instanceCategory")]
         public Input<string>? InstanceCategory { get; set; }
 
         /// <summary>
-        /// Valid values are `PrePaid`, `PostPaid`. Default to `PostPaid`. From version 1.69.0, the Elasticsearch cluster allows you to update your InstanceChargeYpe from `PostPaid` to `PrePaid`, the following attributes are required: `Period`. Use `PaymentType` instead with values `PayAsYouGo` or `Subscription`.
+        /// Valid values are `PrePaid`, `PostPaid`. Default to `PostPaid`. From version 1.69.0, the Elasticsearch cluster allows you to update your `InstanceChargeType` between `PostPaid` and `PrePaid` in both directions. When you convert the instance to `PrePaid`, the following attribute is required: `Period`. Use `PaymentType` instead with values `PayAsYouGo` or `Subscription`.
         /// </summary>
         [Input("instanceChargeType")]
         [Obsolete(@"Field 'instance_charge_type' has been deprecated since provider version 1.262.0. New field 'payment_type' instead.")]
@@ -724,7 +769,7 @@ namespace Pulumi.AliCloud.ElasticSearch
         }
 
         /// <summary>
-        /// An KMS encrypts password used to an instance. If the `Password` is filled in, this field will be ignored, but you have to specify one of `Password` and `KmsEncryptedPassword` fields.
+        /// An KMS encrypts password used to an instance. If the `Password` is filled in, this field will be ignored. You have to specify one of `Password`, `KmsEncryptedPassword` and `PasswordWo` fields when creating the instance. An in-place update does not require a password source unless you want to change the password, and removing `Password` or `KmsEncryptedPassword` from the configuration does not reset the instance password.
         /// </summary>
         [Input("kmsEncryptedPassword")]
         public Input<string>? KmsEncryptedPassword { get; set; }
@@ -748,7 +793,7 @@ namespace Pulumi.AliCloud.ElasticSearch
         public Input<Inputs.InstanceMasterConfigurationArgs>? MasterConfiguration { get; set; }
 
         /// <summary>
-        /// The single master node storage space. Valid values are `PrePaid`, `PostPaid`.
+        /// The single master node storage space. Valid values are `CloudSsd`, `CloudEssd`.
         /// </summary>
         [Input("masterNodeDiskType")]
         [Obsolete(@"Field 'master_node_disk_type' has been deprecated since provider version 1.262.0. New field 'master_configuration.disk_type' instead.")]
@@ -762,9 +807,9 @@ namespace Pulumi.AliCloud.ElasticSearch
         public Input<string>? MasterNodeSpec { get; set; }
 
         /// <summary>
-        /// Configuration change type. Valid values:
-        /// - upgrade (default): Upgrade configuration
-        /// - downgrade: Downgrade configuration.
+        /// Configuration change type. Supported values:
+        /// - `UPGRADE` (default): Upgrade configuration
+        /// - `DOWNGRADE`: Downgrade configuration.
         /// 
         /// &gt; **NOTE:** This parameter only takes effect when other resource properties are also modified. Changing this parameter alone will not trigger a resource update.
         /// </summary>
@@ -775,7 +820,7 @@ namespace Pulumi.AliCloud.ElasticSearch
         private Input<string>? _password;
 
         /// <summary>
-        /// The access password for the instance. It must be 8 to 32 characters in length and contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters (!@#$%^&amp;*()_+-=).
+        /// The access password for the instance. It must be 8 to 32 characters in length and contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters (!@#$%^&amp;*()_+-=). One of `Password`, `KmsEncryptedPassword` and `PasswordWo` is required when creating the instance. Removing `Password` from the configuration does not reset the instance password on later in-place updates.
         /// </summary>
         public Input<string>? Password
         {
@@ -787,16 +832,41 @@ namespace Pulumi.AliCloud.ElasticSearch
             }
         }
 
+        [Input("passwordWo")]
+        private Input<string>? _passwordWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// The write-only password of the account. It is only sent to the server when the resource is created or the `PasswordWoVersion` changes and is never stored in the state or plan. This parameter conflicts with `Password`, `KmsEncryptedPassword`. This parameter must be specified together with `PasswordWoVersion`.
+        /// </summary>
+        public Input<string>? PasswordWo
+        {
+            get => _passwordWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _passwordWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `PasswordWo` changes. This parameter must be specified together with `PasswordWo`.
+        /// </summary>
+        [Input("passwordWoVersion")]
+        public Input<int>? PasswordWoVersion { get; set; }
+
         /// <summary>
         /// The billing method of the instance. Supported values:
         /// - `PayAsYouGo`: Pay-as-you-go
         /// - `Subscription`: Subscription
+        /// 
+        /// &gt; **NOTE:** The billing method of the instance can be converted in both directions between `PayAsYouGo` and `Subscription`. When you convert the instance to `Subscription`, the `Period` attribute is required.
         /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
 
         /// <summary>
-        /// The duration that you will buy Elasticsearch instance (in month). It is valid when PaymentType is `Subscription`. Valid values: [1~9], 12, 24, 36. Default to 1. From version 1.69.2, when to modify this value, the resource can renewal a `PrePaid` instance.
+        /// The duration that you will buy Elasticsearch instance (in month). It is valid when PaymentType is `Subscription`. Valid values: `1~9`, 12, 24, 36. Default to `1`. From version 1.69.2, when to modify this value, the resource can renewal a `PrePaid` instance.
         /// </summary>
         [Input("period")]
         public Input<int>? Period { get; set; }
@@ -814,7 +884,9 @@ namespace Pulumi.AliCloud.ElasticSearch
         }
 
         /// <summary>
-        /// The access protocol. Supported protocols: HTTP and HTTPS.
+        /// The access protocol. Supported protocols: HTTP and HTTPS. Valid values: `HTTP`, `HTTPS`.
+        /// 
+        /// &gt; **NOTE:** For instances of version 7.10 and earlier (region-dependent for 7.10), setting `Protocol` to `HTTPS` requires dedicated coordinating nodes. Without them, the creation fails with the `HttpsNeedClientNode` error, and coordinating nodes purchased on these versions cannot be disabled or removed afterwards. Set `ClientNodeConfiguration` (or the deprecated `ClientNodeSpec` and `ClientNodeAmount`) together with `Protocol` on affected versions. Instances of version 7.16 and later do not require coordinating nodes for `HTTPS`. For more information, see [FAQ about Alibaba Cloud Elasticsearch clusters](https://www.alibabacloud.com/help/en/es/support/faq-about-alibaba-cloud-elasticsearch-clusters).
         /// </summary>
         [Input("protocol")]
         public Input<string>? Protocol { get; set; }
@@ -851,10 +923,16 @@ namespace Pulumi.AliCloud.ElasticSearch
         public Input<string>? RenewalDurationUnit { get; set; }
 
         /// <summary>
-        /// The ID of the resource group to which the instance belongs.
+        /// The ID of the resource group to which the instance belongs. Updating this field moves the instance to the target resource group via ResourceManager MoveResources.
         /// </summary>
         [Input("resourceGroupId")]
         public Input<string>? ResourceGroupId { get; set; }
+
+        /// <summary>
+        /// Configuration of search (query) nodes for the Elasticsearch cluster. Search (query) and index nodes are supported only on Elasticsearch `9.99` instances and cannot coexist with data nodes, cold nodes, or coordinator nodes; a `9.99` instance is composed of these node roles and they are set at creation. **Note: The `Spec` parameter is immutable after resource creation.** See `SearchNodeConfiguration` below.
+        /// </summary>
+        [Input("searchNodeConfiguration")]
+        public Input<Inputs.InstanceSearchNodeConfigurationArgs>? SearchNodeConfiguration { get; set; }
 
         [Input("settingConfig")]
         private InputMap<string>? _settingConfig;
@@ -941,7 +1019,7 @@ namespace Pulumi.AliCloud.ElasticSearch
         public Input<int>? WarmNodeDiskSize { get; set; }
 
         /// <summary>
-        /// The warm node disk type. Supported values:  cloud_efficiency.
+        /// The warm node disk type. Supported values:  `CloudEfficiency`.
         /// </summary>
         [Input("warmNodeDiskType")]
         [Obsolete(@"Field 'warm_node_amount' has been deprecated since provider version 1.262.0. New field 'warm_node_configuration.disk_type' instead.")]
@@ -955,7 +1033,7 @@ namespace Pulumi.AliCloud.ElasticSearch
         public Input<string>? WarmNodeSpec { get; set; }
 
         /// <summary>
-        /// The number of zones for the instance. Valid values: 1, 2, and 3. Default value: 1.
+        /// The number of zones for the instance. Valid values: `1`, `2`, and `3`. Default value: `1`.
         /// 
         /// The following arguments will be discarded. Please use new fields as soon as possible:
         /// </summary>
@@ -971,7 +1049,7 @@ namespace Pulumi.AliCloud.ElasticSearch
     public sealed class InstanceState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The deployment mode or architecture type:.
+        /// (String) The deployment mode or architecture type:.
         /// </summary>
         [Input("archType")]
         public Input<string>? ArchType { get; set; }
@@ -1003,7 +1081,7 @@ namespace Pulumi.AliCloud.ElasticSearch
         public Input<string>? ClientNodeSpec { get; set; }
 
         /// <summary>
-        /// The time when the instance was created.
+        /// (String) The time when the instance was created.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -1043,7 +1121,7 @@ namespace Pulumi.AliCloud.ElasticSearch
         public Input<int>? DataNodeDiskSize { get; set; }
 
         /// <summary>
-        /// The data node disk type. Supported values: cloud_ssd, cloud_efficiency.
+        /// The data node disk type. Supported values: `CloudSsd`, `CloudEfficiency`.
         /// </summary>
         [Input("dataNodeDiskType")]
         [Obsolete(@"Field 'data_node_disk_type' has been deprecated since provider version 1.262.0. New field 'data_node_configuration.disk_type' instead.")]
@@ -1063,7 +1141,7 @@ namespace Pulumi.AliCloud.ElasticSearch
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The internal network address of the instance.
+        /// (String) The internal network address of the instance.
         /// </summary>
         [Input("domain")]
         public Input<string>? Domain { get; set; }
@@ -1103,15 +1181,21 @@ namespace Pulumi.AliCloud.ElasticSearch
         public Input<bool>? Force { get; set; }
 
         /// <summary>
+        /// Configuration of index nodes for the Elasticsearch cluster. Search (query) and index nodes are supported only on Elasticsearch `9.99` instances and cannot coexist with data nodes, cold nodes, or coordinator nodes; a `9.99` instance is composed of these node roles and they are set at creation. **Note: The `Spec` parameter is immutable after resource creation.** See `IndexNodeConfiguration` below.
+        /// </summary>
+        [Input("indexNodeConfiguration")]
+        public Input<Inputs.InstanceIndexNodeConfigurationGetArgs>? IndexNodeConfiguration { get; set; }
+
+        /// <summary>
         /// Edition type:
-        /// - x-pack: Creates a commercial edition instance, or a kernel-enhanced edition instance without Indexing Service or OpenStore enabled.
-        /// - IS: Creates a kernel-enhanced edition instance with Indexing Service or OpenStore enabled.
+        /// - `x-pack`: Creates a commercial edition instance, or a kernel-enhanced edition instance without Indexing Service or OpenStore enabled.
+        /// - `IS`: Creates a kernel-enhanced edition instance with Indexing Service or OpenStore enabled.
         /// </summary>
         [Input("instanceCategory")]
         public Input<string>? InstanceCategory { get; set; }
 
         /// <summary>
-        /// Valid values are `PrePaid`, `PostPaid`. Default to `PostPaid`. From version 1.69.0, the Elasticsearch cluster allows you to update your InstanceChargeYpe from `PostPaid` to `PrePaid`, the following attributes are required: `Period`. Use `PaymentType` instead with values `PayAsYouGo` or `Subscription`.
+        /// Valid values are `PrePaid`, `PostPaid`. Default to `PostPaid`. From version 1.69.0, the Elasticsearch cluster allows you to update your `InstanceChargeType` between `PostPaid` and `PrePaid` in both directions. When you convert the instance to `PrePaid`, the following attribute is required: `Period`. Use `PaymentType` instead with values `PayAsYouGo` or `Subscription`.
         /// </summary>
         [Input("instanceChargeType")]
         [Obsolete(@"Field 'instance_charge_type' has been deprecated since provider version 1.262.0. New field 'payment_type' instead.")]
@@ -1124,7 +1208,7 @@ namespace Pulumi.AliCloud.ElasticSearch
         public Input<Inputs.InstanceKibanaConfigurationGetArgs>? KibanaConfiguration { get; set; }
 
         /// <summary>
-        /// Kibana endpoint.
+        /// (String) Kibana endpoint.
         /// </summary>
         [Input("kibanaDomain")]
         public Input<string>? KibanaDomain { get; set; }
@@ -1137,13 +1221,13 @@ namespace Pulumi.AliCloud.ElasticSearch
         public Input<string>? KibanaNodeSpec { get; set; }
 
         /// <summary>
-        /// The access port for Kibana.
+        /// (Int) The access port for Kibana.
         /// </summary>
         [Input("kibanaPort")]
         public Input<int>? KibanaPort { get; set; }
 
         /// <summary>
-        /// The private endpoint of Kibana.
+        /// (String) The private endpoint of Kibana.
         /// </summary>
         [Input("kibanaPrivateDomain")]
         public Input<string>? KibanaPrivateDomain { get; set; }
@@ -1179,7 +1263,7 @@ namespace Pulumi.AliCloud.ElasticSearch
         }
 
         /// <summary>
-        /// An KMS encrypts password used to an instance. If the `Password` is filled in, this field will be ignored, but you have to specify one of `Password` and `KmsEncryptedPassword` fields.
+        /// An KMS encrypts password used to an instance. If the `Password` is filled in, this field will be ignored. You have to specify one of `Password`, `KmsEncryptedPassword` and `PasswordWo` fields when creating the instance. An in-place update does not require a password source unless you want to change the password, and removing `Password` or `KmsEncryptedPassword` from the configuration does not reset the instance password.
         /// </summary>
         [Input("kmsEncryptedPassword")]
         public Input<string>? KmsEncryptedPassword { get; set; }
@@ -1203,7 +1287,7 @@ namespace Pulumi.AliCloud.ElasticSearch
         public Input<Inputs.InstanceMasterConfigurationGetArgs>? MasterConfiguration { get; set; }
 
         /// <summary>
-        /// The single master node storage space. Valid values are `PrePaid`, `PostPaid`.
+        /// The single master node storage space. Valid values are `CloudSsd`, `CloudEssd`.
         /// </summary>
         [Input("masterNodeDiskType")]
         [Obsolete(@"Field 'master_node_disk_type' has been deprecated since provider version 1.262.0. New field 'master_configuration.disk_type' instead.")]
@@ -1217,9 +1301,9 @@ namespace Pulumi.AliCloud.ElasticSearch
         public Input<string>? MasterNodeSpec { get; set; }
 
         /// <summary>
-        /// Configuration change type. Valid values:
-        /// - upgrade (default): Upgrade configuration
-        /// - downgrade: Downgrade configuration.
+        /// Configuration change type. Supported values:
+        /// - `UPGRADE` (default): Upgrade configuration
+        /// - `DOWNGRADE`: Downgrade configuration.
         /// 
         /// &gt; **NOTE:** This parameter only takes effect when other resource properties are also modified. Changing this parameter alone will not trigger a resource update.
         /// </summary>
@@ -1230,7 +1314,7 @@ namespace Pulumi.AliCloud.ElasticSearch
         private Input<string>? _password;
 
         /// <summary>
-        /// The access password for the instance. It must be 8 to 32 characters in length and contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters (!@#$%^&amp;*()_+-=).
+        /// The access password for the instance. It must be 8 to 32 characters in length and contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters (!@#$%^&amp;*()_+-=). One of `Password`, `KmsEncryptedPassword` and `PasswordWo` is required when creating the instance. Removing `Password` from the configuration does not reset the instance password on later in-place updates.
         /// </summary>
         public Input<string>? Password
         {
@@ -1242,22 +1326,47 @@ namespace Pulumi.AliCloud.ElasticSearch
             }
         }
 
+        [Input("passwordWo")]
+        private Input<string>? _passwordWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// The write-only password of the account. It is only sent to the server when the resource is created or the `PasswordWoVersion` changes and is never stored in the state or plan. This parameter conflicts with `Password`, `KmsEncryptedPassword`. This parameter must be specified together with `PasswordWoVersion`.
+        /// </summary>
+        public Input<string>? PasswordWo
+        {
+            get => _passwordWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _passwordWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `PasswordWo` changes. This parameter must be specified together with `PasswordWo`.
+        /// </summary>
+        [Input("passwordWoVersion")]
+        public Input<int>? PasswordWoVersion { get; set; }
+
         /// <summary>
         /// The billing method of the instance. Supported values:
         /// - `PayAsYouGo`: Pay-as-you-go
         /// - `Subscription`: Subscription
+        /// 
+        /// &gt; **NOTE:** The billing method of the instance can be converted in both directions between `PayAsYouGo` and `Subscription`. When you convert the instance to `Subscription`, the `Period` attribute is required.
         /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
 
         /// <summary>
-        /// The duration that you will buy Elasticsearch instance (in month). It is valid when PaymentType is `Subscription`. Valid values: [1~9], 12, 24, 36. Default to 1. From version 1.69.2, when to modify this value, the resource can renewal a `PrePaid` instance.
+        /// The duration that you will buy Elasticsearch instance (in month). It is valid when PaymentType is `Subscription`. Valid values: `1~9`, 12, 24, 36. Default to `1`. From version 1.69.2, when to modify this value, the resource can renewal a `PrePaid` instance.
         /// </summary>
         [Input("period")]
         public Input<int>? Period { get; set; }
 
         /// <summary>
-        /// Instance connection port.
+        /// (Int) Instance connection port.
         /// </summary>
         [Input("port")]
         public Input<int>? Port { get; set; }
@@ -1275,19 +1384,21 @@ namespace Pulumi.AliCloud.ElasticSearch
         }
 
         /// <summary>
-        /// The access protocol. Supported protocols: HTTP and HTTPS.
+        /// The access protocol. Supported protocols: HTTP and HTTPS. Valid values: `HTTP`, `HTTPS`.
+        /// 
+        /// &gt; **NOTE:** For instances of version 7.10 and earlier (region-dependent for 7.10), setting `Protocol` to `HTTPS` requires dedicated coordinating nodes. Without them, the creation fails with the `HttpsNeedClientNode` error, and coordinating nodes purchased on these versions cannot be disabled or removed afterwards. Set `ClientNodeConfiguration` (or the deprecated `ClientNodeSpec` and `ClientNodeAmount`) together with `Protocol` on affected versions. Instances of version 7.16 and later do not require coordinating nodes for `HTTPS`. For more information, see [FAQ about Alibaba Cloud Elasticsearch clusters](https://www.alibabacloud.com/help/en/es/support/faq-about-alibaba-cloud-elasticsearch-clusters).
         /// </summary>
         [Input("protocol")]
         public Input<string>? Protocol { get; set; }
 
         /// <summary>
-        /// The public endpoint of the instance.
+        /// (String) The public endpoint of the instance.
         /// </summary>
         [Input("publicDomain")]
         public Input<string>? PublicDomain { get; set; }
 
         /// <summary>
-        /// The public access port of the instance.
+        /// (Int) The public access port of the instance.
         /// </summary>
         [Input("publicPort")]
         public Input<int>? PublicPort { get; set; }
@@ -1324,10 +1435,16 @@ namespace Pulumi.AliCloud.ElasticSearch
         public Input<string>? RenewalDurationUnit { get; set; }
 
         /// <summary>
-        /// The ID of the resource group to which the instance belongs.
+        /// The ID of the resource group to which the instance belongs. Updating this field moves the instance to the target resource group via ResourceManager MoveResources.
         /// </summary>
         [Input("resourceGroupId")]
         public Input<string>? ResourceGroupId { get; set; }
+
+        /// <summary>
+        /// Configuration of search (query) nodes for the Elasticsearch cluster. Search (query) and index nodes are supported only on Elasticsearch `9.99` instances and cannot coexist with data nodes, cold nodes, or coordinator nodes; a `9.99` instance is composed of these node roles and they are set at creation. **Note: The `Spec` parameter is immutable after resource creation.** See `SearchNodeConfiguration` below.
+        /// </summary>
+        [Input("searchNodeConfiguration")]
+        public Input<Inputs.InstanceSearchNodeConfigurationGetArgs>? SearchNodeConfiguration { get; set; }
 
         [Input("settingConfig")]
         private InputMap<string>? _settingConfig;
@@ -1342,7 +1459,7 @@ namespace Pulumi.AliCloud.ElasticSearch
         }
 
         /// <summary>
-        /// The status of the instance.
+        /// (String) The status of the instance.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -1420,7 +1537,7 @@ namespace Pulumi.AliCloud.ElasticSearch
         public Input<int>? WarmNodeDiskSize { get; set; }
 
         /// <summary>
-        /// The warm node disk type. Supported values:  cloud_efficiency.
+        /// The warm node disk type. Supported values:  `CloudEfficiency`.
         /// </summary>
         [Input("warmNodeDiskType")]
         [Obsolete(@"Field 'warm_node_amount' has been deprecated since provider version 1.262.0. New field 'warm_node_configuration.disk_type' instead.")]
@@ -1434,7 +1551,7 @@ namespace Pulumi.AliCloud.ElasticSearch
         public Input<string>? WarmNodeSpec { get; set; }
 
         /// <summary>
-        /// The number of zones for the instance. Valid values: 1, 2, and 3. Default value: 1.
+        /// The number of zones for the instance. Valid values: `1`, `2`, and `3`. Default value: `1`.
         /// 
         /// The following arguments will be discarded. Please use new fields as soon as possible:
         /// </summary>

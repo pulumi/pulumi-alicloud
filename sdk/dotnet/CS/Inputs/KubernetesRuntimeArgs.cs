@@ -13,7 +13,7 @@ namespace Pulumi.AliCloud.CS.Inputs
     public sealed class KubernetesRuntimeArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The name of the runtime. Supported runtimes can be queried by data source alicloud_cs_kubernetes_version.
+        /// The name of the runtime. Supported runtimes can be queried by data source `alicloud.cs.getKubernetesVersion`.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -23,7 +23,7 @@ namespace Pulumi.AliCloud.CS.Inputs
         /// 
         /// The following example is the definition of runtime block:
         /// 
-        /// ```
+        /// ```text
         /// runtime = {
         /// name = "containerd"
         /// version = "1.6.28"

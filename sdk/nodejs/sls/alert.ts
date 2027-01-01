@@ -219,7 +219,7 @@ export class Alert extends pulumi.CustomResource {
      */
     declare public readonly configuration: pulumi.Output<outputs.sls.AlertConfiguration>;
     /**
-     * Alarm rule creation time.
+     * (Int) Alarm rule creation time.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<number>;
     /**
@@ -239,7 +239,7 @@ export class Alert extends pulumi.CustomResource {
      */
     declare public readonly schedule: pulumi.Output<outputs.sls.AlertSchedule>;
     /**
-     * Resource attribute field representing alarm status.
+     * Resource attribute field representing alarm status. Valid values: `ENABLED`, `DISABLED`.
      */
     declare public readonly status: pulumi.Output<string>;
 
@@ -308,7 +308,7 @@ export interface AlertState {
      */
     configuration?: pulumi.Input<inputs.sls.AlertConfiguration | undefined>;
     /**
-     * Alarm rule creation time.
+     * (Int) Alarm rule creation time.
      */
     createTime?: pulumi.Input<number | undefined>;
     /**
@@ -328,7 +328,7 @@ export interface AlertState {
      */
     schedule?: pulumi.Input<inputs.sls.AlertSchedule | undefined>;
     /**
-     * Resource attribute field representing alarm status.
+     * Resource attribute field representing alarm status. Valid values: `ENABLED`, `DISABLED`.
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -362,7 +362,7 @@ export interface AlertArgs {
      */
     schedule: pulumi.Input<inputs.sls.AlertSchedule>;
     /**
-     * Resource attribute field representing alarm status.
+     * Resource attribute field representing alarm status. Valid values: `ENABLED`, `DISABLED`.
      */
     status?: pulumi.Input<string | undefined>;
 }

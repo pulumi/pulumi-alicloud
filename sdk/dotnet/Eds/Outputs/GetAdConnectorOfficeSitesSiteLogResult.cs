@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Eds.Outputs
     public sealed class GetAdConnectorOfficeSitesSiteLogResult
     {
         /// <summary>
-        /// Log Level. Possible Values: Info: Information Error: Error Warn: Warning.
+        /// (String) Log Level. Possible Values: Info: Information Error: Error Warn: Warning.
         /// </summary>
         public readonly string Level;
         /// <summary>
-        /// The Log Details.
+        /// (String) The Log Details.
         /// </summary>
         public readonly string Message;
         /// <summary>
-        /// Log Information Corresponding to the Step.
+        /// (String) Log Information Corresponding to the Step.
         /// </summary>
         public readonly string Step;
         /// <summary>
-        /// Log Print Time.
+        /// (String) Log Print Time.
         /// </summary>
         public readonly string TimeStamp;
 

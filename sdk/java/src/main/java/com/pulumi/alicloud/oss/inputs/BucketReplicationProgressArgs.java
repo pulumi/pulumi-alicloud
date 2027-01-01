@@ -16,14 +16,14 @@ public final class BucketReplicationProgressArgs extends com.pulumi.resources.Re
     public static final BucketReplicationProgressArgs Empty = new BucketReplicationProgressArgs();
 
     /**
-     * The percentage of the replicated historical data. This element is valid only when historicalObjectReplication is set to enabled.
+     * (String) The percentage of the replicated historical data. This element is valid only when `historicalObjectReplication` is set to enabled.
      * 
      */
     @Import(name="historicalObject")
     private @Nullable Output<String> historicalObject;
 
     /**
-     * @return The percentage of the replicated historical data. This element is valid only when historicalObjectReplication is set to enabled.
+     * @return (String) The percentage of the replicated historical data. This element is valid only when `historicalObjectReplication` is set to enabled.
      * 
      */
     public Optional<Output<String>> historicalObject() {
@@ -31,14 +31,14 @@ public final class BucketReplicationProgressArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * The time used to distinguish new data from historical data. Data that is written to the source bucket before the time is replicated to the destination bucket as new data. The value of this element is in GMT.
+     * (String) The time used to distinguish new data from historical data. Data that is written to the source bucket before the time is replicated to the destination bucket as new data. The value of this element is in GMT.
      * 
      */
     @Import(name="newObject")
     private @Nullable Output<String> newObject;
 
     /**
-     * @return The time used to distinguish new data from historical data. Data that is written to the source bucket before the time is replicated to the destination bucket as new data. The value of this element is in GMT.
+     * @return (String) The time used to distinguish new data from historical data. Data that is written to the source bucket before the time is replicated to the destination bucket as new data. The value of this element is in GMT.
      * 
      */
     public Optional<Output<String>> newObject() {
@@ -71,7 +71,7 @@ public final class BucketReplicationProgressArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param historicalObject The percentage of the replicated historical data. This element is valid only when historicalObjectReplication is set to enabled.
+         * @param historicalObject (String) The percentage of the replicated historical data. This element is valid only when `historicalObjectReplication` is set to enabled.
          * 
          * @return builder
          * 
@@ -82,7 +82,7 @@ public final class BucketReplicationProgressArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param historicalObject The percentage of the replicated historical data. This element is valid only when historicalObjectReplication is set to enabled.
+         * @param historicalObject (String) The percentage of the replicated historical data. This element is valid only when `historicalObjectReplication` is set to enabled.
          * 
          * @return builder
          * 
@@ -92,7 +92,7 @@ public final class BucketReplicationProgressArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param newObject The time used to distinguish new data from historical data. Data that is written to the source bucket before the time is replicated to the destination bucket as new data. The value of this element is in GMT.
+         * @param newObject (String) The time used to distinguish new data from historical data. Data that is written to the source bucket before the time is replicated to the destination bucket as new data. The value of this element is in GMT.
          * 
          * @return builder
          * 
@@ -103,7 +103,7 @@ public final class BucketReplicationProgressArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param newObject The time used to distinguish new data from historical data. Data that is written to the source bucket before the time is replicated to the destination bucket as new data. The value of this element is in GMT.
+         * @param newObject (String) The time used to distinguish new data from historical data. Data that is written to the source bucket before the time is replicated to the destination bucket as new data. The value of this element is in GMT.
          * 
          * @return builder
          * 

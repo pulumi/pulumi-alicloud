@@ -90,17 +90,17 @@ type InstanceCustomizedDomain struct {
 	CertId pulumi.StringOutput `pulumi:"certId"`
 	// The region to which the certificate belongs.
 	CertRegionId pulumi.StringPtrOutput `pulumi:"certRegionId"`
-	// The creation time.
+	// (Int) The creation time.
 	CreateTime pulumi.IntOutput `pulumi:"createTime"`
 	// The custom domain name.
 	Domain pulumi.StringOutput `pulumi:"domain"`
 	// The instance ID.
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
-	// The modification time.
+	// (Int) The modification time.
 	ModifiedTime pulumi.IntOutput `pulumi:"modifiedTime"`
 	// The custom module name.
 	ModuleName pulumi.StringOutput `pulumi:"moduleName"`
-	// The region ID.
+	// (String) The region ID.
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
 }
 
@@ -150,17 +150,17 @@ type instanceCustomizedDomainState struct {
 	CertId *string `pulumi:"certId"`
 	// The region to which the certificate belongs.
 	CertRegionId *string `pulumi:"certRegionId"`
-	// The creation time.
+	// (Int) The creation time.
 	CreateTime *int `pulumi:"createTime"`
 	// The custom domain name.
 	Domain *string `pulumi:"domain"`
 	// The instance ID.
 	InstanceId *string `pulumi:"instanceId"`
-	// The modification time.
+	// (Int) The modification time.
 	ModifiedTime *int `pulumi:"modifiedTime"`
 	// The custom module name.
 	ModuleName *string `pulumi:"moduleName"`
-	// The region ID.
+	// (String) The region ID.
 	RegionId *string `pulumi:"regionId"`
 }
 
@@ -169,17 +169,17 @@ type InstanceCustomizedDomainState struct {
 	CertId pulumi.StringPtrInput
 	// The region to which the certificate belongs.
 	CertRegionId pulumi.StringPtrInput
-	// The creation time.
+	// (Int) The creation time.
 	CreateTime pulumi.IntPtrInput
 	// The custom domain name.
 	Domain pulumi.StringPtrInput
 	// The instance ID.
 	InstanceId pulumi.StringPtrInput
-	// The modification time.
+	// (Int) The modification time.
 	ModifiedTime pulumi.IntPtrInput
 	// The custom module name.
 	ModuleName pulumi.StringPtrInput
-	// The region ID.
+	// (String) The region ID.
 	RegionId pulumi.StringPtrInput
 }
 
@@ -317,7 +317,7 @@ func (o InstanceCustomizedDomainOutput) CertRegionId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *InstanceCustomizedDomain) pulumi.StringPtrOutput { return v.CertRegionId }).(pulumi.StringPtrOutput)
 }
 
-// The creation time.
+// (Int) The creation time.
 func (o InstanceCustomizedDomainOutput) CreateTime() pulumi.IntOutput {
 	return o.ApplyT(func(v *InstanceCustomizedDomain) pulumi.IntOutput { return v.CreateTime }).(pulumi.IntOutput)
 }
@@ -332,7 +332,7 @@ func (o InstanceCustomizedDomainOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *InstanceCustomizedDomain) pulumi.StringOutput { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The modification time.
+// (Int) The modification time.
 func (o InstanceCustomizedDomainOutput) ModifiedTime() pulumi.IntOutput {
 	return o.ApplyT(func(v *InstanceCustomizedDomain) pulumi.IntOutput { return v.ModifiedTime }).(pulumi.IntOutput)
 }
@@ -342,7 +342,7 @@ func (o InstanceCustomizedDomainOutput) ModuleName() pulumi.StringOutput {
 	return o.ApplyT(func(v *InstanceCustomizedDomain) pulumi.StringOutput { return v.ModuleName }).(pulumi.StringOutput)
 }
 
-// The region ID.
+// (String) The region ID.
 func (o InstanceCustomizedDomainOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *InstanceCustomizedDomain) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }

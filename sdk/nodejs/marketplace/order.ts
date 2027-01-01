@@ -80,7 +80,7 @@ export class Order extends pulumi.CustomResource {
     }
 
     /**
-     * Service providers customize additional components.
+     * Service providers customize additional components. Default Value: `{}`.
      */
     declare public readonly components: pulumi.Output<{[key: string]: string} | undefined>;
     /**
@@ -88,7 +88,7 @@ export class Order extends pulumi.CustomResource {
      */
     declare public readonly couponId: pulumi.Output<string | undefined>;
     /**
-     * The number of purchase cycles.
+     * The number of purchase cycles. Default Value: `1`.
      */
     declare public readonly duration: pulumi.Output<number | undefined>;
     /**
@@ -104,11 +104,11 @@ export class Order extends pulumi.CustomResource {
      */
     declare public readonly pricingCycle: pulumi.Output<string>;
     /**
-     * The productCode of market place product.
+     * The `productCode` of market place product.
      */
     declare public readonly productCode: pulumi.Output<string>;
     /**
-     * The quantity of the market product will be purchased.
+     * The quantity of the market product will be purchased. Default Value: `1`.
      */
     declare public readonly quantity: pulumi.Output<number | undefined>;
 
@@ -163,7 +163,7 @@ export class Order extends pulumi.CustomResource {
  */
 export interface OrderState {
     /**
-     * Service providers customize additional components.
+     * Service providers customize additional components. Default Value: `{}`.
      */
     components?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
@@ -171,7 +171,7 @@ export interface OrderState {
      */
     couponId?: pulumi.Input<string | undefined>;
     /**
-     * The number of purchase cycles.
+     * The number of purchase cycles. Default Value: `1`.
      */
     duration?: pulumi.Input<number | undefined>;
     /**
@@ -187,11 +187,11 @@ export interface OrderState {
      */
     pricingCycle?: pulumi.Input<string | undefined>;
     /**
-     * The productCode of market place product.
+     * The `productCode` of market place product.
      */
     productCode?: pulumi.Input<string | undefined>;
     /**
-     * The quantity of the market product will be purchased.
+     * The quantity of the market product will be purchased. Default Value: `1`.
      */
     quantity?: pulumi.Input<number | undefined>;
 }
@@ -201,7 +201,7 @@ export interface OrderState {
  */
 export interface OrderArgs {
     /**
-     * Service providers customize additional components.
+     * Service providers customize additional components. Default Value: `{}`.
      */
     components?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
@@ -209,7 +209,7 @@ export interface OrderArgs {
      */
     couponId?: pulumi.Input<string | undefined>;
     /**
-     * The number of purchase cycles.
+     * The number of purchase cycles. Default Value: `1`.
      */
     duration?: pulumi.Input<number | undefined>;
     /**
@@ -225,11 +225,11 @@ export interface OrderArgs {
      */
     pricingCycle: pulumi.Input<string>;
     /**
-     * The productCode of market place product.
+     * The `productCode` of market place product.
      */
     productCode: pulumi.Input<string>;
     /**
-     * The quantity of the market product will be purchased.
+     * The quantity of the market product will be purchased. Default Value: `1`.
      */
     quantity?: pulumi.Input<number | undefined>;
 }

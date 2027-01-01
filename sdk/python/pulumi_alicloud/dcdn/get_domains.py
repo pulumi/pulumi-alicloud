@@ -95,7 +95,7 @@ class GetDomainsResult:
     @pulumi.getter
     def domains(self) -> Sequence['outputs.GetDomainsDomainResult']:
         """
-        A list of domains. Each element contains the following attributes:
+        A list of domains.
         """
         return pulumi.get(self, "domains")
 
@@ -116,7 +116,7 @@ class GetDomainsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list ids of DCDN Domain.
+        (List) A list ids of DCDN Domain.
         """
         return pulumi.get(self, "ids")
 
@@ -129,7 +129,7 @@ class GetDomainsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of DCDN Domain names.
+        (List) A list of DCDN Domain names.
         """
         return pulumi.get(self, "names")
 
@@ -142,7 +142,7 @@ class GetDomainsResult:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the resource group.
+        (String) The ID of the resource group.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -155,7 +155,7 @@ class GetDomainsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of DCDN Domain. Valid values: `online`, `offline`, `check_failed`, `checking`, `configure_failed`, `configuring`.
+        (String) The status of DCDN Domain. Valid values: `online`, `offline`, `check_failed`, `checking`, `configure_failed`, `configuring`.
         """
         return pulumi.get(self, "status")
 
@@ -197,7 +197,7 @@ def get_domains(change_end_time: Optional[_builtins.str] = None,
     """
     Provides a collection of DCDN Domains to the specified filters.
 
-    > **NOTE:** Available since 1.94.0.
+    > **NOTE:** Available since v1.94.0.
 
     ## Example Usage
 
@@ -212,14 +212,15 @@ def get_domains(change_end_time: Optional[_builtins.str] = None,
 
     :param _builtins.str change_end_time: The end time of the update. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
     :param _builtins.str change_start_time: The start time of the update. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
-    :param _builtins.bool check_domain_show: Specifies whether to display the domains in the checking, check_failed, or configure_failed status. Valid values: `true` or `false`.
+    :param _builtins.bool check_domain_show: Specifies whether to display the domains in the checking, `check_failed`, or `configure_failed` status. Valid values: `true` or `false`.
     :param _builtins.str domain_search_type: The search method. Default value: `fuzzy_match`. Valid values: `fuzzy_match`, `pre_match`, `suf_match`, `full_match`.
     :param _builtins.bool enable_details: Default to `false`. Set it to true can output more details.
     :param Sequence[_builtins.str] ids: A list ids of DCDN Domain.
     :param _builtins.str name_regex: A regex string to filter results by the DCDN Domain.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str resource_group_id: The ID of the resource group.
-    :param _builtins.str status: The status of DCDN Domain.
+    :param _builtins.str security_token: The security token.
+    :param _builtins.str status: The status of DCDN Domain. Valid values: `check_failed`, `checking`, `configure_failed`, `configuring`, `offline`, `online`.
     """
     __args__ = dict()
     __args__['changeEndTime'] = change_end_time
@@ -266,7 +267,7 @@ def get_domains_output(change_end_time: pulumi.Input[Optional[_builtins.str]] = 
     """
     Provides a collection of DCDN Domains to the specified filters.
 
-    > **NOTE:** Available since 1.94.0.
+    > **NOTE:** Available since v1.94.0.
 
     ## Example Usage
 
@@ -281,14 +282,15 @@ def get_domains_output(change_end_time: pulumi.Input[Optional[_builtins.str]] = 
 
     :param _builtins.str change_end_time: The end time of the update. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
     :param _builtins.str change_start_time: The start time of the update. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
-    :param _builtins.bool check_domain_show: Specifies whether to display the domains in the checking, check_failed, or configure_failed status. Valid values: `true` or `false`.
+    :param _builtins.bool check_domain_show: Specifies whether to display the domains in the checking, `check_failed`, or `configure_failed` status. Valid values: `true` or `false`.
     :param _builtins.str domain_search_type: The search method. Default value: `fuzzy_match`. Valid values: `fuzzy_match`, `pre_match`, `suf_match`, `full_match`.
     :param _builtins.bool enable_details: Default to `false`. Set it to true can output more details.
     :param Sequence[_builtins.str] ids: A list ids of DCDN Domain.
     :param _builtins.str name_regex: A regex string to filter results by the DCDN Domain.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str resource_group_id: The ID of the resource group.
-    :param _builtins.str status: The status of DCDN Domain.
+    :param _builtins.str security_token: The security token.
+    :param _builtins.str status: The status of DCDN Domain. Valid values: `check_failed`, `checking`, `configure_failed`, `configuring`, `offline`, `online`.
     """
     __args__ = dict()
     __args__['changeEndTime'] = change_end_time

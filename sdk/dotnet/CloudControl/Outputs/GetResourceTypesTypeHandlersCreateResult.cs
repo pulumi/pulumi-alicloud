@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.CloudControl.Outputs
     public sealed class GetResourceTypesTypeHandlersCreateResult
     {
         /// <summary>
-        /// The collection of required RAM permission information.
+        /// (List) The collection of required RAM permission information.
         /// </summary>
         public readonly ImmutableArray<string> Permissions;
 

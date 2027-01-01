@@ -54,7 +54,7 @@ class GetServiceResult:
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The current service enable status.
+        (String) The current service enable status.
         """
         return pulumi.get(self, "status")
 
@@ -77,7 +77,7 @@ def get_service(enable: Optional[_builtins.str] = None,
 
     For information about Cloud SSO and how to use it, see [What is Cloud SSO](https://www.alibabacloud.com/help/en/doc-detail/262819.html).
 
-    > **NOTE:** Available in v1.148.0+.
+    > **NOTE:** Available since v1.148.0+.
 
     > **NOTE:** Cloud SSO Only Support `cn-shanghai` And `us-west-1` Region.
 
@@ -113,7 +113,7 @@ def get_service_output(enable: pulumi.Input[Optional[_builtins.str]] = None,
 
     For information about Cloud SSO and how to use it, see [What is Cloud SSO](https://www.alibabacloud.com/help/en/doc-detail/262819.html).
 
-    > **NOTE:** Available in v1.148.0+.
+    > **NOTE:** Available since v1.148.0+.
 
     > **NOTE:** Cloud SSO Only Support `cn-shanghai` And `us-west-1` Region.
 

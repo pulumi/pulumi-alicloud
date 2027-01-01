@@ -114,13 +114,13 @@ type Plugin struct {
 	//
 	// > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
 	GatewayId pulumi.StringOutput `pulumi:"gatewayId"`
-	// The gateway name.
+	// (String) The gateway name.
 	GatewayName pulumi.StringOutput `pulumi:"gatewayName"`
 	// The plugin class ID.
 	//
 	// > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
 	PluginClassId pulumi.StringOutput `pulumi:"pluginClassId"`
-	// The filter parameter for the plugin class name.
+	// (String) The filter parameter for the plugin class name.
 	PluginClassName pulumi.StringOutput `pulumi:"pluginClassName"`
 }
 
@@ -164,13 +164,13 @@ type pluginState struct {
 	//
 	// > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
 	GatewayId *string `pulumi:"gatewayId"`
-	// The gateway name.
+	// (String) The gateway name.
 	GatewayName *string `pulumi:"gatewayName"`
 	// The plugin class ID.
 	//
 	// > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
 	PluginClassId *string `pulumi:"pluginClassId"`
-	// The filter parameter for the plugin class name.
+	// (String) The filter parameter for the plugin class name.
 	PluginClassName *string `pulumi:"pluginClassName"`
 }
 
@@ -179,13 +179,13 @@ type PluginState struct {
 	//
 	// > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
 	GatewayId pulumi.StringPtrInput
-	// The gateway name.
+	// (String) The gateway name.
 	GatewayName pulumi.StringPtrInput
 	// The plugin class ID.
 	//
 	// > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
 	PluginClassId pulumi.StringPtrInput
-	// The filter parameter for the plugin class name.
+	// (String) The filter parameter for the plugin class name.
 	PluginClassName pulumi.StringPtrInput
 }
 
@@ -316,7 +316,7 @@ func (o PluginOutput) GatewayId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Plugin) pulumi.StringOutput { return v.GatewayId }).(pulumi.StringOutput)
 }
 
-// The gateway name.
+// (String) The gateway name.
 func (o PluginOutput) GatewayName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Plugin) pulumi.StringOutput { return v.GatewayName }).(pulumi.StringOutput)
 }
@@ -328,7 +328,7 @@ func (o PluginOutput) PluginClassId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Plugin) pulumi.StringOutput { return v.PluginClassId }).(pulumi.StringOutput)
 }
 
-// The filter parameter for the plugin class name.
+// (String) The filter parameter for the plugin class name.
 func (o PluginOutput) PluginClassName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Plugin) pulumi.StringOutput { return v.PluginClassName }).(pulumi.StringOutput)
 }

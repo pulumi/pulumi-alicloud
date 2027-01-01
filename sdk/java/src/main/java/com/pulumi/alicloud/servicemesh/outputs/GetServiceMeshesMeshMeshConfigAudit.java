@@ -12,26 +12,26 @@ import java.util.Objects;
 @CustomType
 public final class GetServiceMeshesMeshMeshConfigAudit {
     /**
-     * @return Whether to enable CNI.
+     * @return (Bool) Whether to enable CNI.
      * 
      */
     private Boolean enabled;
     /**
-     * @return The Service grid audit that to the project.
+     * @return (String) The Service grid audit that to the project.
      * 
      */
     private String project;
 
     private GetServiceMeshesMeshMeshConfigAudit() {}
     /**
-     * @return Whether to enable CNI.
+     * @return (Bool) Whether to enable CNI.
      * 
      */
     public Boolean enabled() {
         return this.enabled;
     }
     /**
-     * @return The Service grid audit that to the project.
+     * @return (String) The Service grid audit that to the project.
      * 
      */
     public String project() {

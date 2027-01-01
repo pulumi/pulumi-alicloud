@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetStackGroupsGroupParameter {
     /**
-     * @return The parameter key.
+     * @return (String) The parameter key.
      * 
      */
     private String parameterKey;
     /**
-     * @return The parameter value.
+     * @return (String) The parameter value.
      * 
      */
     private String parameterValue;
 
     private GetStackGroupsGroupParameter() {}
     /**
-     * @return The parameter key.
+     * @return (String) The parameter key.
      * 
      */
     public String parameterKey() {
         return this.parameterKey;
     }
     /**
-     * @return The parameter value.
+     * @return (String) The parameter value.
      * 
      */
     public String parameterValue() {

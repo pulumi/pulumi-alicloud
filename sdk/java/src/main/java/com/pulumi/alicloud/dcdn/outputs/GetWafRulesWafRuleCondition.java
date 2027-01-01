@@ -11,50 +11,50 @@ import java.util.Objects;
 @CustomType
 public final class GetWafRulesWafRuleCondition {
     /**
-     * @return The match field.
+     * @return (String) The match field.
      * 
      */
     private String key;
     /**
-     * @return The logical symbol.
+     * @return (String) The logical symbol.
      * 
      */
     private String opValue;
     /**
-     * @return The subfield of the target field.
+     * @return (String) The subfield of the target field.
      * 
      */
     private String subKey;
     /**
-     * @return The match content. Separate multiple values with commas (,).
+     * @return (String) The match content. Separate multiple values with commas (,).
      * 
      */
     private String values;
 
     private GetWafRulesWafRuleCondition() {}
     /**
-     * @return The match field.
+     * @return (String) The match field.
      * 
      */
     public String key() {
         return this.key;
     }
     /**
-     * @return The logical symbol.
+     * @return (String) The logical symbol.
      * 
      */
     public String opValue() {
         return this.opValue;
     }
     /**
-     * @return The subfield of the target field.
+     * @return (String) The subfield of the target field.
      * 
      */
     public String subKey() {
         return this.subKey;
     }
     /**
-     * @return The match content. Separate multiple values with commas (,).
+     * @return (String) The match content. Separate multiple values with commas (,).
      * 
      */
     public String values() {

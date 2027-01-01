@@ -12,26 +12,26 @@ import java.util.Objects;
 @CustomType
 public final class GetZonesZone {
     /**
-     * @return The endpoint of the region.
+     * @return (String) The endpoint of the region.
      * 
      */
     private String regionEndpoint;
     /**
-     * @return The list of available zone ids.
+     * @return (List) The list of available zone ids.
      * 
      */
     private List<String> zoneIds;
 
     private GetZonesZone() {}
     /**
-     * @return The endpoint of the region.
+     * @return (String) The endpoint of the region.
      * 
      */
     public String regionEndpoint() {
         return this.regionEndpoint;
     }
     /**
-     * @return The list of available zone ids.
+     * @return (List) The list of available zone ids.
      * 
      */
     public List<String> zoneIds() {

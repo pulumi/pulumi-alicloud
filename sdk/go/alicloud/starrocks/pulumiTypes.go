@@ -659,6 +659,540 @@ func (o InstanceVswitchArrayOutput) Index(i pulumi.IntInput) InstanceVswitchOutp
 	}).(InstanceVswitchOutput)
 }
 
+type GetInstancesInstance struct {
+	// (String) The architecture of the instance.
+	Architecture string `pulumi:"architecture"`
+	// (Bool) Whether the compute-free tier is enabled for the instance.
+	ComputeFree bool `pulumi:"computeFree"`
+	// (Int) The creation time of the instance, in epoch milliseconds.
+	CreateTime int `pulumi:"createTime"`
+	// (Bool) Whether automatic minor version upgrades are enabled for the instance.
+	EnableAutoMinorVersionUpgrade bool `pulumi:"enableAutoMinorVersionUpgrade"`
+	// (Bool) Whether multi-AZ is enabled for the instance.
+	EnableMultiAz bool `pulumi:"enableMultiAz"`
+	// (Bool) Whether SSL is enabled for the instance.
+	EnableSsl bool `pulumi:"enableSsl"`
+	// (Bool) Whether the instance is encrypted.
+	Encrypted bool `pulumi:"encrypted"`
+	// (Int) The expiration time of the instance, in epoch milliseconds.
+	ExpireTime int `pulumi:"expireTime"`
+	// (String) The ID of the instance.
+	InstanceId string `pulumi:"instanceId"`
+	// (String) The name of the instance.
+	InstanceName string `pulumi:"instanceName"`
+	// (String) The ID of the Key Management Service (KMS) key used to encrypt the instance.
+	KmsKeyId string `pulumi:"kmsKeyId"`
+	// (String) The maintainable period of the instance.
+	MaintainablePeriod string `pulumi:"maintainablePeriod"`
+	// (String) The minor version of the instance.
+	MinorVersion string `pulumi:"minorVersion"`
+	// (String) The Object Storage Service (OSS) location used to store the data of the instance.
+	OssLocation string `pulumi:"ossLocation"`
+	// (String) The package type of the instance, e.g. `official`.
+	PackageType string `pulumi:"packageType"`
+	// (String) The payment type of the instance, e.g. `postPaid`.
+	PayType string `pulumi:"payType"`
+	// (String) The region ID of the instance.
+	RegionId string `pulumi:"regionId"`
+	// The ID of the resource group that the instances belong to. The value is sent to the server as the `ResourceGroupId` parameter and is also applied on the provider side, so a server that ignores the parameter cannot widen the result.
+	ResourceGroupId string `pulumi:"resourceGroupId"`
+	// (String) The run mode of the instance, e.g. `sharedData`.
+	RunMode string `pulumi:"runMode"`
+	// (Int) The running time of the instance, in seconds.
+	RunningTime int `pulumi:"runningTime"`
+	// The instance statuses that the server uses to filter instances, e.g. `running`. Multiple statuses are separated by commas, e.g. `running,creating`, matching the `InstanceStatus` parameter semantics. The value is sent to the server as the `InstanceStatus` parameter and is also applied on the provider side with the same comma-separated semantics, so a server that ignores the parameter cannot widen the result.
+	Status string `pulumi:"status"`
+	// A map of tags assigned to the instances. An instance must carry every configured tag to be returned. The values are sent to the server as the `Tag` parameter and are also applied on the provider side, so a server that ignores the parameter cannot widen the result.
+	Tags []GetInstancesInstanceTag `pulumi:"tags"`
+	// (String) The major version of the instance.
+	Version string `pulumi:"version"`
+	// (String) The ID of the VPC to which the instance belongs.
+	VpcId string `pulumi:"vpcId"`
+	// A list of vSwitches attached to the instance. Each element contains:
+	Vswitches []GetInstancesInstanceVswitch `pulumi:"vswitches"`
+}
+
+// GetInstancesInstanceInput is an input type that accepts GetInstancesInstanceArgs and GetInstancesInstanceOutput values.
+// You can construct a concrete instance of `GetInstancesInstanceInput` via:
+//
+//	GetInstancesInstanceArgs{...}
+type GetInstancesInstanceInput interface {
+	pulumi.Input
+
+	ToGetInstancesInstanceOutput() GetInstancesInstanceOutput
+	ToGetInstancesInstanceOutputWithContext(context.Context) GetInstancesInstanceOutput
+}
+
+type GetInstancesInstanceArgs struct {
+	// (String) The architecture of the instance.
+	Architecture pulumi.StringInput `pulumi:"architecture"`
+	// (Bool) Whether the compute-free tier is enabled for the instance.
+	ComputeFree pulumi.BoolInput `pulumi:"computeFree"`
+	// (Int) The creation time of the instance, in epoch milliseconds.
+	CreateTime pulumi.IntInput `pulumi:"createTime"`
+	// (Bool) Whether automatic minor version upgrades are enabled for the instance.
+	EnableAutoMinorVersionUpgrade pulumi.BoolInput `pulumi:"enableAutoMinorVersionUpgrade"`
+	// (Bool) Whether multi-AZ is enabled for the instance.
+	EnableMultiAz pulumi.BoolInput `pulumi:"enableMultiAz"`
+	// (Bool) Whether SSL is enabled for the instance.
+	EnableSsl pulumi.BoolInput `pulumi:"enableSsl"`
+	// (Bool) Whether the instance is encrypted.
+	Encrypted pulumi.BoolInput `pulumi:"encrypted"`
+	// (Int) The expiration time of the instance, in epoch milliseconds.
+	ExpireTime pulumi.IntInput `pulumi:"expireTime"`
+	// (String) The ID of the instance.
+	InstanceId pulumi.StringInput `pulumi:"instanceId"`
+	// (String) The name of the instance.
+	InstanceName pulumi.StringInput `pulumi:"instanceName"`
+	// (String) The ID of the Key Management Service (KMS) key used to encrypt the instance.
+	KmsKeyId pulumi.StringInput `pulumi:"kmsKeyId"`
+	// (String) The maintainable period of the instance.
+	MaintainablePeriod pulumi.StringInput `pulumi:"maintainablePeriod"`
+	// (String) The minor version of the instance.
+	MinorVersion pulumi.StringInput `pulumi:"minorVersion"`
+	// (String) The Object Storage Service (OSS) location used to store the data of the instance.
+	OssLocation pulumi.StringInput `pulumi:"ossLocation"`
+	// (String) The package type of the instance, e.g. `official`.
+	PackageType pulumi.StringInput `pulumi:"packageType"`
+	// (String) The payment type of the instance, e.g. `postPaid`.
+	PayType pulumi.StringInput `pulumi:"payType"`
+	// (String) The region ID of the instance.
+	RegionId pulumi.StringInput `pulumi:"regionId"`
+	// The ID of the resource group that the instances belong to. The value is sent to the server as the `ResourceGroupId` parameter and is also applied on the provider side, so a server that ignores the parameter cannot widen the result.
+	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
+	// (String) The run mode of the instance, e.g. `sharedData`.
+	RunMode pulumi.StringInput `pulumi:"runMode"`
+	// (Int) The running time of the instance, in seconds.
+	RunningTime pulumi.IntInput `pulumi:"runningTime"`
+	// The instance statuses that the server uses to filter instances, e.g. `running`. Multiple statuses are separated by commas, e.g. `running,creating`, matching the `InstanceStatus` parameter semantics. The value is sent to the server as the `InstanceStatus` parameter and is also applied on the provider side with the same comma-separated semantics, so a server that ignores the parameter cannot widen the result.
+	Status pulumi.StringInput `pulumi:"status"`
+	// A map of tags assigned to the instances. An instance must carry every configured tag to be returned. The values are sent to the server as the `Tag` parameter and are also applied on the provider side, so a server that ignores the parameter cannot widen the result.
+	Tags GetInstancesInstanceTagArrayInput `pulumi:"tags"`
+	// (String) The major version of the instance.
+	Version pulumi.StringInput `pulumi:"version"`
+	// (String) The ID of the VPC to which the instance belongs.
+	VpcId pulumi.StringInput `pulumi:"vpcId"`
+	// A list of vSwitches attached to the instance. Each element contains:
+	Vswitches GetInstancesInstanceVswitchArrayInput `pulumi:"vswitches"`
+}
+
+func (GetInstancesInstanceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInstancesInstance)(nil)).Elem()
+}
+
+func (i GetInstancesInstanceArgs) ToGetInstancesInstanceOutput() GetInstancesInstanceOutput {
+	return i.ToGetInstancesInstanceOutputWithContext(context.Background())
+}
+
+func (i GetInstancesInstanceArgs) ToGetInstancesInstanceOutputWithContext(ctx context.Context) GetInstancesInstanceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInstancesInstanceOutput)
+}
+
+// GetInstancesInstanceArrayInput is an input type that accepts GetInstancesInstanceArray and GetInstancesInstanceArrayOutput values.
+// You can construct a concrete instance of `GetInstancesInstanceArrayInput` via:
+//
+//	GetInstancesInstanceArray{ GetInstancesInstanceArgs{...} }
+type GetInstancesInstanceArrayInput interface {
+	pulumi.Input
+
+	ToGetInstancesInstanceArrayOutput() GetInstancesInstanceArrayOutput
+	ToGetInstancesInstanceArrayOutputWithContext(context.Context) GetInstancesInstanceArrayOutput
+}
+
+type GetInstancesInstanceArray []GetInstancesInstanceInput
+
+func (GetInstancesInstanceArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetInstancesInstance)(nil)).Elem()
+}
+
+func (i GetInstancesInstanceArray) ToGetInstancesInstanceArrayOutput() GetInstancesInstanceArrayOutput {
+	return i.ToGetInstancesInstanceArrayOutputWithContext(context.Background())
+}
+
+func (i GetInstancesInstanceArray) ToGetInstancesInstanceArrayOutputWithContext(ctx context.Context) GetInstancesInstanceArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInstancesInstanceArrayOutput)
+}
+
+type GetInstancesInstanceOutput struct{ *pulumi.OutputState }
+
+func (GetInstancesInstanceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInstancesInstance)(nil)).Elem()
+}
+
+func (o GetInstancesInstanceOutput) ToGetInstancesInstanceOutput() GetInstancesInstanceOutput {
+	return o
+}
+
+func (o GetInstancesInstanceOutput) ToGetInstancesInstanceOutputWithContext(ctx context.Context) GetInstancesInstanceOutput {
+	return o
+}
+
+// (String) The architecture of the instance.
+func (o GetInstancesInstanceOutput) Architecture() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstancesInstance) string { return v.Architecture }).(pulumi.StringOutput)
+}
+
+// (Bool) Whether the compute-free tier is enabled for the instance.
+func (o GetInstancesInstanceOutput) ComputeFree() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetInstancesInstance) bool { return v.ComputeFree }).(pulumi.BoolOutput)
+}
+
+// (Int) The creation time of the instance, in epoch milliseconds.
+func (o GetInstancesInstanceOutput) CreateTime() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstancesInstance) int { return v.CreateTime }).(pulumi.IntOutput)
+}
+
+// (Bool) Whether automatic minor version upgrades are enabled for the instance.
+func (o GetInstancesInstanceOutput) EnableAutoMinorVersionUpgrade() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetInstancesInstance) bool { return v.EnableAutoMinorVersionUpgrade }).(pulumi.BoolOutput)
+}
+
+// (Bool) Whether multi-AZ is enabled for the instance.
+func (o GetInstancesInstanceOutput) EnableMultiAz() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetInstancesInstance) bool { return v.EnableMultiAz }).(pulumi.BoolOutput)
+}
+
+// (Bool) Whether SSL is enabled for the instance.
+func (o GetInstancesInstanceOutput) EnableSsl() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetInstancesInstance) bool { return v.EnableSsl }).(pulumi.BoolOutput)
+}
+
+// (Bool) Whether the instance is encrypted.
+func (o GetInstancesInstanceOutput) Encrypted() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetInstancesInstance) bool { return v.Encrypted }).(pulumi.BoolOutput)
+}
+
+// (Int) The expiration time of the instance, in epoch milliseconds.
+func (o GetInstancesInstanceOutput) ExpireTime() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstancesInstance) int { return v.ExpireTime }).(pulumi.IntOutput)
+}
+
+// (String) The ID of the instance.
+func (o GetInstancesInstanceOutput) InstanceId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstancesInstance) string { return v.InstanceId }).(pulumi.StringOutput)
+}
+
+// (String) The name of the instance.
+func (o GetInstancesInstanceOutput) InstanceName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstancesInstance) string { return v.InstanceName }).(pulumi.StringOutput)
+}
+
+// (String) The ID of the Key Management Service (KMS) key used to encrypt the instance.
+func (o GetInstancesInstanceOutput) KmsKeyId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstancesInstance) string { return v.KmsKeyId }).(pulumi.StringOutput)
+}
+
+// (String) The maintainable period of the instance.
+func (o GetInstancesInstanceOutput) MaintainablePeriod() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstancesInstance) string { return v.MaintainablePeriod }).(pulumi.StringOutput)
+}
+
+// (String) The minor version of the instance.
+func (o GetInstancesInstanceOutput) MinorVersion() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstancesInstance) string { return v.MinorVersion }).(pulumi.StringOutput)
+}
+
+// (String) The Object Storage Service (OSS) location used to store the data of the instance.
+func (o GetInstancesInstanceOutput) OssLocation() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstancesInstance) string { return v.OssLocation }).(pulumi.StringOutput)
+}
+
+// (String) The package type of the instance, e.g. `official`.
+func (o GetInstancesInstanceOutput) PackageType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstancesInstance) string { return v.PackageType }).(pulumi.StringOutput)
+}
+
+// (String) The payment type of the instance, e.g. `postPaid`.
+func (o GetInstancesInstanceOutput) PayType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstancesInstance) string { return v.PayType }).(pulumi.StringOutput)
+}
+
+// (String) The region ID of the instance.
+func (o GetInstancesInstanceOutput) RegionId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstancesInstance) string { return v.RegionId }).(pulumi.StringOutput)
+}
+
+// The ID of the resource group that the instances belong to. The value is sent to the server as the `ResourceGroupId` parameter and is also applied on the provider side, so a server that ignores the parameter cannot widen the result.
+func (o GetInstancesInstanceOutput) ResourceGroupId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstancesInstance) string { return v.ResourceGroupId }).(pulumi.StringOutput)
+}
+
+// (String) The run mode of the instance, e.g. `sharedData`.
+func (o GetInstancesInstanceOutput) RunMode() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstancesInstance) string { return v.RunMode }).(pulumi.StringOutput)
+}
+
+// (Int) The running time of the instance, in seconds.
+func (o GetInstancesInstanceOutput) RunningTime() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstancesInstance) int { return v.RunningTime }).(pulumi.IntOutput)
+}
+
+// The instance statuses that the server uses to filter instances, e.g. `running`. Multiple statuses are separated by commas, e.g. `running,creating`, matching the `InstanceStatus` parameter semantics. The value is sent to the server as the `InstanceStatus` parameter and is also applied on the provider side with the same comma-separated semantics, so a server that ignores the parameter cannot widen the result.
+func (o GetInstancesInstanceOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstancesInstance) string { return v.Status }).(pulumi.StringOutput)
+}
+
+// A map of tags assigned to the instances. An instance must carry every configured tag to be returned. The values are sent to the server as the `Tag` parameter and are also applied on the provider side, so a server that ignores the parameter cannot widen the result.
+func (o GetInstancesInstanceOutput) Tags() GetInstancesInstanceTagArrayOutput {
+	return o.ApplyT(func(v GetInstancesInstance) []GetInstancesInstanceTag { return v.Tags }).(GetInstancesInstanceTagArrayOutput)
+}
+
+// (String) The major version of the instance.
+func (o GetInstancesInstanceOutput) Version() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstancesInstance) string { return v.Version }).(pulumi.StringOutput)
+}
+
+// (String) The ID of the VPC to which the instance belongs.
+func (o GetInstancesInstanceOutput) VpcId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstancesInstance) string { return v.VpcId }).(pulumi.StringOutput)
+}
+
+// A list of vSwitches attached to the instance. Each element contains:
+func (o GetInstancesInstanceOutput) Vswitches() GetInstancesInstanceVswitchArrayOutput {
+	return o.ApplyT(func(v GetInstancesInstance) []GetInstancesInstanceVswitch { return v.Vswitches }).(GetInstancesInstanceVswitchArrayOutput)
+}
+
+type GetInstancesInstanceArrayOutput struct{ *pulumi.OutputState }
+
+func (GetInstancesInstanceArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetInstancesInstance)(nil)).Elem()
+}
+
+func (o GetInstancesInstanceArrayOutput) ToGetInstancesInstanceArrayOutput() GetInstancesInstanceArrayOutput {
+	return o
+}
+
+func (o GetInstancesInstanceArrayOutput) ToGetInstancesInstanceArrayOutputWithContext(ctx context.Context) GetInstancesInstanceArrayOutput {
+	return o
+}
+
+func (o GetInstancesInstanceArrayOutput) Index(i pulumi.IntInput) GetInstancesInstanceOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInstancesInstance {
+		return vs[0].([]GetInstancesInstance)[vs[1].(int)]
+	}).(GetInstancesInstanceOutput)
+}
+
+type GetInstancesInstanceTag struct {
+	// (String) The tag key.
+	Key string `pulumi:"key"`
+	// (String) The tag value.
+	Value string `pulumi:"value"`
+}
+
+// GetInstancesInstanceTagInput is an input type that accepts GetInstancesInstanceTagArgs and GetInstancesInstanceTagOutput values.
+// You can construct a concrete instance of `GetInstancesInstanceTagInput` via:
+//
+//	GetInstancesInstanceTagArgs{...}
+type GetInstancesInstanceTagInput interface {
+	pulumi.Input
+
+	ToGetInstancesInstanceTagOutput() GetInstancesInstanceTagOutput
+	ToGetInstancesInstanceTagOutputWithContext(context.Context) GetInstancesInstanceTagOutput
+}
+
+type GetInstancesInstanceTagArgs struct {
+	// (String) The tag key.
+	Key pulumi.StringInput `pulumi:"key"`
+	// (String) The tag value.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (GetInstancesInstanceTagArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInstancesInstanceTag)(nil)).Elem()
+}
+
+func (i GetInstancesInstanceTagArgs) ToGetInstancesInstanceTagOutput() GetInstancesInstanceTagOutput {
+	return i.ToGetInstancesInstanceTagOutputWithContext(context.Background())
+}
+
+func (i GetInstancesInstanceTagArgs) ToGetInstancesInstanceTagOutputWithContext(ctx context.Context) GetInstancesInstanceTagOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInstancesInstanceTagOutput)
+}
+
+// GetInstancesInstanceTagArrayInput is an input type that accepts GetInstancesInstanceTagArray and GetInstancesInstanceTagArrayOutput values.
+// You can construct a concrete instance of `GetInstancesInstanceTagArrayInput` via:
+//
+//	GetInstancesInstanceTagArray{ GetInstancesInstanceTagArgs{...} }
+type GetInstancesInstanceTagArrayInput interface {
+	pulumi.Input
+
+	ToGetInstancesInstanceTagArrayOutput() GetInstancesInstanceTagArrayOutput
+	ToGetInstancesInstanceTagArrayOutputWithContext(context.Context) GetInstancesInstanceTagArrayOutput
+}
+
+type GetInstancesInstanceTagArray []GetInstancesInstanceTagInput
+
+func (GetInstancesInstanceTagArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetInstancesInstanceTag)(nil)).Elem()
+}
+
+func (i GetInstancesInstanceTagArray) ToGetInstancesInstanceTagArrayOutput() GetInstancesInstanceTagArrayOutput {
+	return i.ToGetInstancesInstanceTagArrayOutputWithContext(context.Background())
+}
+
+func (i GetInstancesInstanceTagArray) ToGetInstancesInstanceTagArrayOutputWithContext(ctx context.Context) GetInstancesInstanceTagArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInstancesInstanceTagArrayOutput)
+}
+
+type GetInstancesInstanceTagOutput struct{ *pulumi.OutputState }
+
+func (GetInstancesInstanceTagOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInstancesInstanceTag)(nil)).Elem()
+}
+
+func (o GetInstancesInstanceTagOutput) ToGetInstancesInstanceTagOutput() GetInstancesInstanceTagOutput {
+	return o
+}
+
+func (o GetInstancesInstanceTagOutput) ToGetInstancesInstanceTagOutputWithContext(ctx context.Context) GetInstancesInstanceTagOutput {
+	return o
+}
+
+// (String) The tag key.
+func (o GetInstancesInstanceTagOutput) Key() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstancesInstanceTag) string { return v.Key }).(pulumi.StringOutput)
+}
+
+// (String) The tag value.
+func (o GetInstancesInstanceTagOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstancesInstanceTag) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type GetInstancesInstanceTagArrayOutput struct{ *pulumi.OutputState }
+
+func (GetInstancesInstanceTagArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetInstancesInstanceTag)(nil)).Elem()
+}
+
+func (o GetInstancesInstanceTagArrayOutput) ToGetInstancesInstanceTagArrayOutput() GetInstancesInstanceTagArrayOutput {
+	return o
+}
+
+func (o GetInstancesInstanceTagArrayOutput) ToGetInstancesInstanceTagArrayOutputWithContext(ctx context.Context) GetInstancesInstanceTagArrayOutput {
+	return o
+}
+
+func (o GetInstancesInstanceTagArrayOutput) Index(i pulumi.IntInput) GetInstancesInstanceTagOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInstancesInstanceTag {
+		return vs[0].([]GetInstancesInstanceTag)[vs[1].(int)]
+	}).(GetInstancesInstanceTagOutput)
+}
+
+type GetInstancesInstanceVswitch struct {
+	// (Bool) Whether the vSwitch is the primary one of the zone.
+	Primary bool `pulumi:"primary"`
+	// (String) The ID of the vSwitch.
+	VswitchId string `pulumi:"vswitchId"`
+	// (String) The ID of the zone of the vSwitch.
+	ZoneId string `pulumi:"zoneId"`
+}
+
+// GetInstancesInstanceVswitchInput is an input type that accepts GetInstancesInstanceVswitchArgs and GetInstancesInstanceVswitchOutput values.
+// You can construct a concrete instance of `GetInstancesInstanceVswitchInput` via:
+//
+//	GetInstancesInstanceVswitchArgs{...}
+type GetInstancesInstanceVswitchInput interface {
+	pulumi.Input
+
+	ToGetInstancesInstanceVswitchOutput() GetInstancesInstanceVswitchOutput
+	ToGetInstancesInstanceVswitchOutputWithContext(context.Context) GetInstancesInstanceVswitchOutput
+}
+
+type GetInstancesInstanceVswitchArgs struct {
+	// (Bool) Whether the vSwitch is the primary one of the zone.
+	Primary pulumi.BoolInput `pulumi:"primary"`
+	// (String) The ID of the vSwitch.
+	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
+	// (String) The ID of the zone of the vSwitch.
+	ZoneId pulumi.StringInput `pulumi:"zoneId"`
+}
+
+func (GetInstancesInstanceVswitchArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInstancesInstanceVswitch)(nil)).Elem()
+}
+
+func (i GetInstancesInstanceVswitchArgs) ToGetInstancesInstanceVswitchOutput() GetInstancesInstanceVswitchOutput {
+	return i.ToGetInstancesInstanceVswitchOutputWithContext(context.Background())
+}
+
+func (i GetInstancesInstanceVswitchArgs) ToGetInstancesInstanceVswitchOutputWithContext(ctx context.Context) GetInstancesInstanceVswitchOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInstancesInstanceVswitchOutput)
+}
+
+// GetInstancesInstanceVswitchArrayInput is an input type that accepts GetInstancesInstanceVswitchArray and GetInstancesInstanceVswitchArrayOutput values.
+// You can construct a concrete instance of `GetInstancesInstanceVswitchArrayInput` via:
+//
+//	GetInstancesInstanceVswitchArray{ GetInstancesInstanceVswitchArgs{...} }
+type GetInstancesInstanceVswitchArrayInput interface {
+	pulumi.Input
+
+	ToGetInstancesInstanceVswitchArrayOutput() GetInstancesInstanceVswitchArrayOutput
+	ToGetInstancesInstanceVswitchArrayOutputWithContext(context.Context) GetInstancesInstanceVswitchArrayOutput
+}
+
+type GetInstancesInstanceVswitchArray []GetInstancesInstanceVswitchInput
+
+func (GetInstancesInstanceVswitchArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetInstancesInstanceVswitch)(nil)).Elem()
+}
+
+func (i GetInstancesInstanceVswitchArray) ToGetInstancesInstanceVswitchArrayOutput() GetInstancesInstanceVswitchArrayOutput {
+	return i.ToGetInstancesInstanceVswitchArrayOutputWithContext(context.Background())
+}
+
+func (i GetInstancesInstanceVswitchArray) ToGetInstancesInstanceVswitchArrayOutputWithContext(ctx context.Context) GetInstancesInstanceVswitchArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInstancesInstanceVswitchArrayOutput)
+}
+
+type GetInstancesInstanceVswitchOutput struct{ *pulumi.OutputState }
+
+func (GetInstancesInstanceVswitchOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInstancesInstanceVswitch)(nil)).Elem()
+}
+
+func (o GetInstancesInstanceVswitchOutput) ToGetInstancesInstanceVswitchOutput() GetInstancesInstanceVswitchOutput {
+	return o
+}
+
+func (o GetInstancesInstanceVswitchOutput) ToGetInstancesInstanceVswitchOutputWithContext(ctx context.Context) GetInstancesInstanceVswitchOutput {
+	return o
+}
+
+// (Bool) Whether the vSwitch is the primary one of the zone.
+func (o GetInstancesInstanceVswitchOutput) Primary() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetInstancesInstanceVswitch) bool { return v.Primary }).(pulumi.BoolOutput)
+}
+
+// (String) The ID of the vSwitch.
+func (o GetInstancesInstanceVswitchOutput) VswitchId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstancesInstanceVswitch) string { return v.VswitchId }).(pulumi.StringOutput)
+}
+
+// (String) The ID of the zone of the vSwitch.
+func (o GetInstancesInstanceVswitchOutput) ZoneId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstancesInstanceVswitch) string { return v.ZoneId }).(pulumi.StringOutput)
+}
+
+type GetInstancesInstanceVswitchArrayOutput struct{ *pulumi.OutputState }
+
+func (GetInstancesInstanceVswitchArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetInstancesInstanceVswitch)(nil)).Elem()
+}
+
+func (o GetInstancesInstanceVswitchArrayOutput) ToGetInstancesInstanceVswitchArrayOutput() GetInstancesInstanceVswitchArrayOutput {
+	return o
+}
+
+func (o GetInstancesInstanceVswitchArrayOutput) ToGetInstancesInstanceVswitchArrayOutputWithContext(ctx context.Context) GetInstancesInstanceVswitchArrayOutput {
+	return o
+}
+
+func (o GetInstancesInstanceVswitchArrayOutput) Index(i pulumi.IntInput) GetInstancesInstanceVswitchOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInstancesInstanceVswitch {
+		return vs[0].([]GetInstancesInstanceVswitch)[vs[1].(int)]
+	}).(GetInstancesInstanceVswitchOutput)
+}
+
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*InstanceBackendNodeGroupInput)(nil)).Elem(), InstanceBackendNodeGroupArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*InstanceBackendNodeGroupArrayInput)(nil)).Elem(), InstanceBackendNodeGroupArray{})
@@ -668,6 +1202,12 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*InstanceObserverNodeGroupArrayInput)(nil)).Elem(), InstanceObserverNodeGroupArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*InstanceVswitchInput)(nil)).Elem(), InstanceVswitchArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*InstanceVswitchArrayInput)(nil)).Elem(), InstanceVswitchArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInstancesInstanceInput)(nil)).Elem(), GetInstancesInstanceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInstancesInstanceArrayInput)(nil)).Elem(), GetInstancesInstanceArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInstancesInstanceTagInput)(nil)).Elem(), GetInstancesInstanceTagArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInstancesInstanceTagArrayInput)(nil)).Elem(), GetInstancesInstanceTagArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInstancesInstanceVswitchInput)(nil)).Elem(), GetInstancesInstanceVswitchArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInstancesInstanceVswitchArrayInput)(nil)).Elem(), GetInstancesInstanceVswitchArray{})
 	pulumi.RegisterOutputType(InstanceBackendNodeGroupOutput{})
 	pulumi.RegisterOutputType(InstanceBackendNodeGroupArrayOutput{})
 	pulumi.RegisterOutputType(InstanceFrontendNodeGroupOutput{})
@@ -676,4 +1216,10 @@ func init() {
 	pulumi.RegisterOutputType(InstanceObserverNodeGroupArrayOutput{})
 	pulumi.RegisterOutputType(InstanceVswitchOutput{})
 	pulumi.RegisterOutputType(InstanceVswitchArrayOutput{})
+	pulumi.RegisterOutputType(GetInstancesInstanceOutput{})
+	pulumi.RegisterOutputType(GetInstancesInstanceArrayOutput{})
+	pulumi.RegisterOutputType(GetInstancesInstanceTagOutput{})
+	pulumi.RegisterOutputType(GetInstancesInstanceTagArrayOutput{})
+	pulumi.RegisterOutputType(GetInstancesInstanceVswitchOutput{})
+	pulumi.RegisterOutputType(GetInstancesInstanceVswitchArrayOutput{})
 }

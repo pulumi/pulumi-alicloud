@@ -18,14 +18,14 @@ public final class IpamIpamState extends com.pulumi.resources.ResourceArgs {
     public static final IpamIpamState Empty = new IpamIpamState();
 
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -34,7 +34,7 @@ public final class IpamIpamState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * The description of IPAM.
-     * It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with &#39;http: // &#39;or &#39;https. If the description is not filled in, it is blank. The default value is blank.
+     * It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with `http://` or `https`. If the description is not filled in, it is blank. The default value is blank.
      * 
      */
     @Import(name="ipamDescription")
@@ -42,7 +42,7 @@ public final class IpamIpamState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return The description of IPAM.
-     * It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with &#39;http: // &#39;or &#39;https. If the description is not filled in, it is blank. The default value is blank.
+     * It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with `http://` or `https`. If the description is not filled in, it is blank. The default value is blank.
      * 
      */
     public Optional<Output<String>> ipamDescription() {
@@ -80,14 +80,14 @@ public final class IpamIpamState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * After an IPAM is created, the scope of the private network IPAM created by the system by default.
+     * (String) After an IPAM is created, the scope of the private network IPAM created by the system by default.
      * 
      */
     @Import(name="privateDefaultScopeId")
     private @Nullable Output<String> privateDefaultScopeId;
 
     /**
-     * @return After an IPAM is created, the scope of the private network IPAM created by the system by default.
+     * @return (String) After an IPAM is created, the scope of the private network IPAM created by the system by default.
      * 
      */
     public Optional<Output<String>> privateDefaultScopeId() {
@@ -95,14 +95,14 @@ public final class IpamIpamState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * After an IPAM is created, the public network IPAM is created by default.
+     * (String) After an IPAM is created, the public network IPAM is created by default.
      * 
      */
     @Import(name="publicDefaultScopeId")
     private @Nullable Output<String> publicDefaultScopeId;
 
     /**
-     * @return After an IPAM is created, the public network IPAM is created by default.
+     * @return (String) After an IPAM is created, the public network IPAM is created by default.
      * 
      */
     public Optional<Output<String>> publicDefaultScopeId() {
@@ -110,14 +110,14 @@ public final class IpamIpamState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The region ID of the resource.
+     * (String) The region ID of the resource.
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return The region ID of the resource.
+     * @return (String) The region ID of the resource.
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -140,14 +140,14 @@ public final class IpamIpamState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Optional<Output<String>> status() {
@@ -203,7 +203,7 @@ public final class IpamIpamState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the resource.
+         * @param createTime (String) The creation time of the resource.
          * 
          * @return builder
          * 
@@ -214,7 +214,7 @@ public final class IpamIpamState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the resource.
+         * @param createTime (String) The creation time of the resource.
          * 
          * @return builder
          * 
@@ -225,7 +225,7 @@ public final class IpamIpamState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param ipamDescription The description of IPAM.
-         * It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with &#39;http: // &#39;or &#39;https. If the description is not filled in, it is blank. The default value is blank.
+         * It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with `http://` or `https`. If the description is not filled in, it is blank. The default value is blank.
          * 
          * @return builder
          * 
@@ -237,7 +237,7 @@ public final class IpamIpamState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param ipamDescription The description of IPAM.
-         * It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with &#39;http: // &#39;or &#39;https. If the description is not filled in, it is blank. The default value is blank.
+         * It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with `http://` or `https`. If the description is not filled in, it is blank. The default value is blank.
          * 
          * @return builder
          * 
@@ -299,7 +299,7 @@ public final class IpamIpamState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param privateDefaultScopeId After an IPAM is created, the scope of the private network IPAM created by the system by default.
+         * @param privateDefaultScopeId (String) After an IPAM is created, the scope of the private network IPAM created by the system by default.
          * 
          * @return builder
          * 
@@ -310,7 +310,7 @@ public final class IpamIpamState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param privateDefaultScopeId After an IPAM is created, the scope of the private network IPAM created by the system by default.
+         * @param privateDefaultScopeId (String) After an IPAM is created, the scope of the private network IPAM created by the system by default.
          * 
          * @return builder
          * 
@@ -320,7 +320,7 @@ public final class IpamIpamState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param publicDefaultScopeId After an IPAM is created, the public network IPAM is created by default.
+         * @param publicDefaultScopeId (String) After an IPAM is created, the public network IPAM is created by default.
          * 
          * @return builder
          * 
@@ -331,7 +331,7 @@ public final class IpamIpamState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param publicDefaultScopeId After an IPAM is created, the public network IPAM is created by default.
+         * @param publicDefaultScopeId (String) After an IPAM is created, the public network IPAM is created by default.
          * 
          * @return builder
          * 
@@ -341,7 +341,7 @@ public final class IpamIpamState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId The region ID of the resource.
+         * @param regionId (String) The region ID of the resource.
          * 
          * @return builder
          * 
@@ -352,7 +352,7 @@ public final class IpamIpamState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId The region ID of the resource.
+         * @param regionId (String) The region ID of the resource.
          * 
          * @return builder
          * 
@@ -383,7 +383,7 @@ public final class IpamIpamState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status (String) The status of the resource.
          * 
          * @return builder
          * 
@@ -394,7 +394,7 @@ public final class IpamIpamState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status (String) The status of the resource.
          * 
          * @return builder
          * 

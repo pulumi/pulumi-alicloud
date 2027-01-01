@@ -11,38 +11,38 @@ import java.util.Objects;
 @CustomType
 public final class GetFunctionsFunctionCustomContainerConfig {
     /**
-     * @return The args field specifies the arguments passed to the command.
+     * @return (String) The args field specifies the arguments passed to the command.
      * 
      */
     private String args;
     /**
-     * @return The entry point of the container, which specifies the actual command run by the container.
+     * @return (String) The entry point of the container, which specifies the actual command run by the container.
      * 
      */
     private String command;
     /**
-     * @return The container image address.
+     * @return (String) The container image address.
      * 
      */
     private String image;
 
     private GetFunctionsFunctionCustomContainerConfig() {}
     /**
-     * @return The args field specifies the arguments passed to the command.
+     * @return (String) The args field specifies the arguments passed to the command.
      * 
      */
     public String args() {
         return this.args;
     }
     /**
-     * @return The entry point of the container, which specifies the actual command run by the container.
+     * @return (String) The entry point of the container, which specifies the actual command run by the container.
      * 
      */
     public String command() {
         return this.command;
     }
     /**
-     * @return The container image address.
+     * @return (String) The container image address.
      * 
      */
     public String image() {

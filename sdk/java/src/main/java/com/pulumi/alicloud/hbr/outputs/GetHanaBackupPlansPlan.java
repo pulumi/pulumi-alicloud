@@ -11,12 +11,12 @@ import java.util.Objects;
 @CustomType
 public final class GetHanaBackupPlansPlan {
     /**
-     * @return The backup prefix.
+     * @return (String) The backup prefix.
      * 
      */
     private String backupPrefix;
     /**
-     * @return The backup type.
+     * @return (String) The backup type.
      * 
      */
     private String backupType;
@@ -31,47 +31,51 @@ public final class GetHanaBackupPlansPlan {
      */
     private String databaseName;
     /**
-     * @return The ID of the resource.
+     * @return (String) The ID of the resource.
      * 
      */
     private String id;
+    /**
+     * @return (String) The total number of pages.
+     * 
+     */
     private String pageTotal;
     /**
-     * @return The ID of the backup plan.
+     * @return (String) The ID of the backup plan.
      * 
      */
     private String planId;
     /**
-     * @return The name of the backup plan.
+     * @return (String) The name of the backup plan.
      * 
      */
     private String planName;
     /**
-     * @return The backup policy.
+     * @return (String) The backup policy.
      * 
      */
     private String schedule;
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     private String status;
     /**
-     * @return The ID of the backup vault.
+     * @return The id of the vault.
      * 
      */
     private String vaultId;
 
     private GetHanaBackupPlansPlan() {}
     /**
-     * @return The backup prefix.
+     * @return (String) The backup prefix.
      * 
      */
     public String backupPrefix() {
         return this.backupPrefix;
     }
     /**
-     * @return The backup type.
+     * @return (String) The backup type.
      * 
      */
     public String backupType() {
@@ -92,45 +96,49 @@ public final class GetHanaBackupPlansPlan {
         return this.databaseName;
     }
     /**
-     * @return The ID of the resource.
+     * @return (String) The ID of the resource.
      * 
      */
     public String id() {
         return this.id;
     }
+    /**
+     * @return (String) The total number of pages.
+     * 
+     */
     public String pageTotal() {
         return this.pageTotal;
     }
     /**
-     * @return The ID of the backup plan.
+     * @return (String) The ID of the backup plan.
      * 
      */
     public String planId() {
         return this.planId;
     }
     /**
-     * @return The name of the backup plan.
+     * @return (String) The name of the backup plan.
      * 
      */
     public String planName() {
         return this.planName;
     }
     /**
-     * @return The backup policy.
+     * @return (String) The backup policy.
      * 
      */
     public String schedule() {
         return this.schedule;
     }
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The ID of the backup vault.
+     * @return The id of the vault.
      * 
      */
     public String vaultId() {

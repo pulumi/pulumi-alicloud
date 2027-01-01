@@ -163,7 +163,7 @@ namespace Pulumi.AliCloud.Arms
         public string? OutputFile { get; set; }
 
         /// <summary>
-        /// The robot type.
+        /// The robot type. Supported values:
         /// </summary>
         [Input("robotType")]
         public string? RobotType { get; set; }
@@ -207,7 +207,7 @@ namespace Pulumi.AliCloud.Arms
         public Input<string>? OutputFile { get; set; }
 
         /// <summary>
-        /// The robot type.
+        /// The robot type. Supported values:
         /// </summary>
         [Input("robotType")]
         public Input<string>? RobotType { get; set; }
@@ -228,21 +228,21 @@ namespace Pulumi.AliCloud.Arms
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Alert Robot IDs.
+        /// (List) A list of Alert Robot IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Alert Robot names.
+        /// (List) A list of Alert Robot names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The type of the robot.
+        /// (String) The type of the robot.
         /// </summary>
         public readonly string? RobotType;
         /// <summary>
-        /// A list of Arms Alert Robots. Each element contains the following attributes:
+        /// A list of Arms Alert Robots.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAlertRobotsRobotResult> Robots;
 

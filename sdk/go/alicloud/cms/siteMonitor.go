@@ -119,13 +119,15 @@ type SiteMonitor struct {
 	//
 	// Deprecated: Field `alertIds` has been deprecated from provider version 1.262.0.
 	AlertIds pulumi.StringArrayOutput `pulumi:"alertIds"`
-	// (Deprecated since v1.262.0) Field `createTime` has been deprecated from provider version 1.262.0.
+	// (Deprecated since v1.262.0, String) Field `createTime` has been deprecated from provider version 1.262.0.
 	//
 	// Deprecated: Field `createTime` has been deprecated from provider version 1.262.0.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Custom probing period. Only a certain period of time from Monday to Sunday can be selected for detection. See `customSchedule` below.
 	CustomSchedule SiteMonitorCustomSchedulePtrOutput `pulumi:"customSchedule"`
-	// The monitoring interval of the site monitoring task. Unit: minutes. Valid values: `1`, `5`, `15`, `30` and `60`. Default value: `1`. **NOTE:** From version 1.207.0, `interval` can be set to `30`, `60`.
+	// The monitoring interval of the site monitoring task. Unit: minutes. Valid values: `1`, `5`, `15`, `30` and `60`. Default value: `1`.
+	//
+	// > **NOTE:** From version 1.207.0, `interval` can be set to `30`, `60`.
 	Interval pulumi.StringOutput `pulumi:"interval"`
 	// The detection points in a JSON array. For example, `[{"city":"546","isp":"465"},{"city":"572","isp":"465"},{"city":"738","isp":"465"}]` indicates the detection points in Beijing, Hangzhou, and Qingdao respectively. You can call the [DescribeSiteMonitorISPCityList](https://www.alibabacloud.com/help/en/doc-detail/115045.htm) operation to query detection point information. If this parameter is not specified, three detection points will be chosen randomly for monitoring. See `ispCities` below.
 	IspCities SiteMonitorIspCityArrayOutput `pulumi:"ispCities"`
@@ -139,13 +141,13 @@ type SiteMonitor struct {
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The name of the site monitoring task. The name must be 4 to 100 characters in length. The name can contain the following types of characters: letters, digits, and underscores.
 	TaskName pulumi.StringOutput `pulumi:"taskName"`
-	// (Deprecated since v1.262.0) Field `taskState` has been deprecated from provider version 1.262.0. New field `status` instead.
+	// (Deprecated since v1.262.0, String) Field `taskState` has been deprecated from provider version 1.262.0. New field `status` instead.
 	//
 	// Deprecated: Field `taskState` has been deprecated from provider version 1.262.0. New field `status` instead.
 	TaskState pulumi.StringOutput `pulumi:"taskState"`
 	// The protocol of the site monitoring task. Currently, site monitoring supports the following protocols: HTTP, PING, TCP, UDP, DNS, SMTP, POP3, and FTP.
 	TaskType pulumi.StringOutput `pulumi:"taskType"`
-	// (Deprecated since v1.262.0) Field `updateTime` has been deprecated from provider version 1.262.0.
+	// (Deprecated since v1.262.0, String) Field `updateTime` has been deprecated from provider version 1.262.0.
 	//
 	// Deprecated: Field `updateTime` has been deprecated from provider version 1.262.0.
 	UpdateTime pulumi.StringOutput `pulumi:"updateTime"`
@@ -198,13 +200,15 @@ type siteMonitorState struct {
 	//
 	// Deprecated: Field `alertIds` has been deprecated from provider version 1.262.0.
 	AlertIds []string `pulumi:"alertIds"`
-	// (Deprecated since v1.262.0) Field `createTime` has been deprecated from provider version 1.262.0.
+	// (Deprecated since v1.262.0, String) Field `createTime` has been deprecated from provider version 1.262.0.
 	//
 	// Deprecated: Field `createTime` has been deprecated from provider version 1.262.0.
 	CreateTime *string `pulumi:"createTime"`
 	// Custom probing period. Only a certain period of time from Monday to Sunday can be selected for detection. See `customSchedule` below.
 	CustomSchedule *SiteMonitorCustomSchedule `pulumi:"customSchedule"`
-	// The monitoring interval of the site monitoring task. Unit: minutes. Valid values: `1`, `5`, `15`, `30` and `60`. Default value: `1`. **NOTE:** From version 1.207.0, `interval` can be set to `30`, `60`.
+	// The monitoring interval of the site monitoring task. Unit: minutes. Valid values: `1`, `5`, `15`, `30` and `60`. Default value: `1`.
+	//
+	// > **NOTE:** From version 1.207.0, `interval` can be set to `30`, `60`.
 	Interval *string `pulumi:"interval"`
 	// The detection points in a JSON array. For example, `[{"city":"546","isp":"465"},{"city":"572","isp":"465"},{"city":"738","isp":"465"}]` indicates the detection points in Beijing, Hangzhou, and Qingdao respectively. You can call the [DescribeSiteMonitorISPCityList](https://www.alibabacloud.com/help/en/doc-detail/115045.htm) operation to query detection point information. If this parameter is not specified, three detection points will be chosen randomly for monitoring. See `ispCities` below.
 	IspCities []SiteMonitorIspCity `pulumi:"ispCities"`
@@ -218,13 +222,13 @@ type siteMonitorState struct {
 	Status *string `pulumi:"status"`
 	// The name of the site monitoring task. The name must be 4 to 100 characters in length. The name can contain the following types of characters: letters, digits, and underscores.
 	TaskName *string `pulumi:"taskName"`
-	// (Deprecated since v1.262.0) Field `taskState` has been deprecated from provider version 1.262.0. New field `status` instead.
+	// (Deprecated since v1.262.0, String) Field `taskState` has been deprecated from provider version 1.262.0. New field `status` instead.
 	//
 	// Deprecated: Field `taskState` has been deprecated from provider version 1.262.0. New field `status` instead.
 	TaskState *string `pulumi:"taskState"`
 	// The protocol of the site monitoring task. Currently, site monitoring supports the following protocols: HTTP, PING, TCP, UDP, DNS, SMTP, POP3, and FTP.
 	TaskType *string `pulumi:"taskType"`
-	// (Deprecated since v1.262.0) Field `updateTime` has been deprecated from provider version 1.262.0.
+	// (Deprecated since v1.262.0, String) Field `updateTime` has been deprecated from provider version 1.262.0.
 	//
 	// Deprecated: Field `updateTime` has been deprecated from provider version 1.262.0.
 	UpdateTime *string `pulumi:"updateTime"`
@@ -239,13 +243,15 @@ type SiteMonitorState struct {
 	//
 	// Deprecated: Field `alertIds` has been deprecated from provider version 1.262.0.
 	AlertIds pulumi.StringArrayInput
-	// (Deprecated since v1.262.0) Field `createTime` has been deprecated from provider version 1.262.0.
+	// (Deprecated since v1.262.0, String) Field `createTime` has been deprecated from provider version 1.262.0.
 	//
 	// Deprecated: Field `createTime` has been deprecated from provider version 1.262.0.
 	CreateTime pulumi.StringPtrInput
 	// Custom probing period. Only a certain period of time from Monday to Sunday can be selected for detection. See `customSchedule` below.
 	CustomSchedule SiteMonitorCustomSchedulePtrInput
-	// The monitoring interval of the site monitoring task. Unit: minutes. Valid values: `1`, `5`, `15`, `30` and `60`. Default value: `1`. **NOTE:** From version 1.207.0, `interval` can be set to `30`, `60`.
+	// The monitoring interval of the site monitoring task. Unit: minutes. Valid values: `1`, `5`, `15`, `30` and `60`. Default value: `1`.
+	//
+	// > **NOTE:** From version 1.207.0, `interval` can be set to `30`, `60`.
 	Interval pulumi.StringPtrInput
 	// The detection points in a JSON array. For example, `[{"city":"546","isp":"465"},{"city":"572","isp":"465"},{"city":"738","isp":"465"}]` indicates the detection points in Beijing, Hangzhou, and Qingdao respectively. You can call the [DescribeSiteMonitorISPCityList](https://www.alibabacloud.com/help/en/doc-detail/115045.htm) operation to query detection point information. If this parameter is not specified, three detection points will be chosen randomly for monitoring. See `ispCities` below.
 	IspCities SiteMonitorIspCityArrayInput
@@ -259,13 +265,13 @@ type SiteMonitorState struct {
 	Status pulumi.StringPtrInput
 	// The name of the site monitoring task. The name must be 4 to 100 characters in length. The name can contain the following types of characters: letters, digits, and underscores.
 	TaskName pulumi.StringPtrInput
-	// (Deprecated since v1.262.0) Field `taskState` has been deprecated from provider version 1.262.0. New field `status` instead.
+	// (Deprecated since v1.262.0, String) Field `taskState` has been deprecated from provider version 1.262.0. New field `status` instead.
 	//
 	// Deprecated: Field `taskState` has been deprecated from provider version 1.262.0. New field `status` instead.
 	TaskState pulumi.StringPtrInput
 	// The protocol of the site monitoring task. Currently, site monitoring supports the following protocols: HTTP, PING, TCP, UDP, DNS, SMTP, POP3, and FTP.
 	TaskType pulumi.StringPtrInput
-	// (Deprecated since v1.262.0) Field `updateTime` has been deprecated from provider version 1.262.0.
+	// (Deprecated since v1.262.0, String) Field `updateTime` has been deprecated from provider version 1.262.0.
 	//
 	// Deprecated: Field `updateTime` has been deprecated from provider version 1.262.0.
 	UpdateTime pulumi.StringPtrInput
@@ -292,7 +298,9 @@ type siteMonitorArgs struct {
 	AlertIds []string `pulumi:"alertIds"`
 	// Custom probing period. Only a certain period of time from Monday to Sunday can be selected for detection. See `customSchedule` below.
 	CustomSchedule *SiteMonitorCustomSchedule `pulumi:"customSchedule"`
-	// The monitoring interval of the site monitoring task. Unit: minutes. Valid values: `1`, `5`, `15`, `30` and `60`. Default value: `1`. **NOTE:** From version 1.207.0, `interval` can be set to `30`, `60`.
+	// The monitoring interval of the site monitoring task. Unit: minutes. Valid values: `1`, `5`, `15`, `30` and `60`. Default value: `1`.
+	//
+	// > **NOTE:** From version 1.207.0, `interval` can be set to `30`, `60`.
 	Interval *string `pulumi:"interval"`
 	// The detection points in a JSON array. For example, `[{"city":"546","isp":"465"},{"city":"572","isp":"465"},{"city":"738","isp":"465"}]` indicates the detection points in Beijing, Hangzhou, and Qingdao respectively. You can call the [DescribeSiteMonitorISPCityList](https://www.alibabacloud.com/help/en/doc-detail/115045.htm) operation to query detection point information. If this parameter is not specified, three detection points will be chosen randomly for monitoring. See `ispCities` below.
 	IspCities []SiteMonitorIspCity `pulumi:"ispCities"`
@@ -322,7 +330,9 @@ type SiteMonitorArgs struct {
 	AlertIds pulumi.StringArrayInput
 	// Custom probing period. Only a certain period of time from Monday to Sunday can be selected for detection. See `customSchedule` below.
 	CustomSchedule SiteMonitorCustomSchedulePtrInput
-	// The monitoring interval of the site monitoring task. Unit: minutes. Valid values: `1`, `5`, `15`, `30` and `60`. Default value: `1`. **NOTE:** From version 1.207.0, `interval` can be set to `30`, `60`.
+	// The monitoring interval of the site monitoring task. Unit: minutes. Valid values: `1`, `5`, `15`, `30` and `60`. Default value: `1`.
+	//
+	// > **NOTE:** From version 1.207.0, `interval` can be set to `30`, `60`.
 	Interval pulumi.StringPtrInput
 	// The detection points in a JSON array. For example, `[{"city":"546","isp":"465"},{"city":"572","isp":"465"},{"city":"738","isp":"465"}]` indicates the detection points in Beijing, Hangzhou, and Qingdao respectively. You can call the [DescribeSiteMonitorISPCityList](https://www.alibabacloud.com/help/en/doc-detail/115045.htm) operation to query detection point information. If this parameter is not specified, three detection points will be chosen randomly for monitoring. See `ispCities` below.
 	IspCities SiteMonitorIspCityArrayInput
@@ -444,7 +454,7 @@ func (o SiteMonitorOutput) AlertIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *SiteMonitor) pulumi.StringArrayOutput { return v.AlertIds }).(pulumi.StringArrayOutput)
 }
 
-// (Deprecated since v1.262.0) Field `createTime` has been deprecated from provider version 1.262.0.
+// (Deprecated since v1.262.0, String) Field `createTime` has been deprecated from provider version 1.262.0.
 //
 // Deprecated: Field `createTime` has been deprecated from provider version 1.262.0.
 func (o SiteMonitorOutput) CreateTime() pulumi.StringOutput {
@@ -456,7 +466,9 @@ func (o SiteMonitorOutput) CustomSchedule() SiteMonitorCustomSchedulePtrOutput {
 	return o.ApplyT(func(v *SiteMonitor) SiteMonitorCustomSchedulePtrOutput { return v.CustomSchedule }).(SiteMonitorCustomSchedulePtrOutput)
 }
 
-// The monitoring interval of the site monitoring task. Unit: minutes. Valid values: `1`, `5`, `15`, `30` and `60`. Default value: `1`. **NOTE:** From version 1.207.0, `interval` can be set to `30`, `60`.
+// The monitoring interval of the site monitoring task. Unit: minutes. Valid values: `1`, `5`, `15`, `30` and `60`. Default value: `1`.
+//
+// > **NOTE:** From version 1.207.0, `interval` can be set to `30`, `60`.
 func (o SiteMonitorOutput) Interval() pulumi.StringOutput {
 	return o.ApplyT(func(v *SiteMonitor) pulumi.StringOutput { return v.Interval }).(pulumi.StringOutput)
 }
@@ -488,7 +500,7 @@ func (o SiteMonitorOutput) TaskName() pulumi.StringOutput {
 	return o.ApplyT(func(v *SiteMonitor) pulumi.StringOutput { return v.TaskName }).(pulumi.StringOutput)
 }
 
-// (Deprecated since v1.262.0) Field `taskState` has been deprecated from provider version 1.262.0. New field `status` instead.
+// (Deprecated since v1.262.0, String) Field `taskState` has been deprecated from provider version 1.262.0. New field `status` instead.
 //
 // Deprecated: Field `taskState` has been deprecated from provider version 1.262.0. New field `status` instead.
 func (o SiteMonitorOutput) TaskState() pulumi.StringOutput {
@@ -500,7 +512,7 @@ func (o SiteMonitorOutput) TaskType() pulumi.StringOutput {
 	return o.ApplyT(func(v *SiteMonitor) pulumi.StringOutput { return v.TaskType }).(pulumi.StringOutput)
 }
 
-// (Deprecated since v1.262.0) Field `updateTime` has been deprecated from provider version 1.262.0.
+// (Deprecated since v1.262.0, String) Field `updateTime` has been deprecated from provider version 1.262.0.
 //
 // Deprecated: Field `updateTime` has been deprecated from provider version 1.262.0.
 func (o SiteMonitorOutput) UpdateTime() pulumi.StringOutput {

@@ -17,7 +17,9 @@ public final class NatGatewayAccessMode {
      */
     private @Nullable String modeValue;
     /**
-     * @return The type of Tunnel. Valid values: `geneve`. **NOTE:** `tunnelType` takes effect only if `modeValue` is set to `tunnel`.
+     * @return The type of Tunnel. Valid values: `geneve`.
+     * 
+     * &gt; **NOTE:** `tunnelType` takes effect only if `modeValue` is set to `tunnel`.
      * 
      */
     private @Nullable String tunnelType;
@@ -31,7 +33,9 @@ public final class NatGatewayAccessMode {
         return Optional.ofNullable(this.modeValue);
     }
     /**
-     * @return The type of Tunnel. Valid values: `geneve`. **NOTE:** `tunnelType` takes effect only if `modeValue` is set to `tunnel`.
+     * @return The type of Tunnel. Valid values: `geneve`.
+     * 
+     * &gt; **NOTE:** `tunnelType` takes effect only if `modeValue` is set to `tunnel`.
      * 
      */
     public Optional<String> tunnelType() {

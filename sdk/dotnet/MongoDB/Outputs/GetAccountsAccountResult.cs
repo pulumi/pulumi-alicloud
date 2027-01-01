@@ -14,27 +14,27 @@ namespace Pulumi.AliCloud.MongoDB.Outputs
     public sealed class GetAccountsAccountResult
     {
         /// <summary>
-        /// The description of the account.
+        /// (String) The description of the account.
         /// </summary>
         public readonly string AccountDescription;
         /// <summary>
-        /// The name of the account.
+        /// The name of the account. Valid values: `Root`.
         /// </summary>
         public readonly string AccountName;
         /// <summary>
-        /// The role of the account. Valid values: `Db`, `Cs`, `Mongos`, `Logic`, `Normal`.
+        /// (String) The role of the account. Valid values: `Db`, `Cs`, `Mongos`, `Logic`, `Normal`.
         /// </summary>
         public readonly string CharacterType;
         /// <summary>
-        /// The ID of the Account. The value formats as `&lt;instance_id&gt;:&lt;account_name&gt;`.
+        /// (String) The ID of the Account. The value formats as `&lt;instance_id&gt;:&lt;account_name&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The id of the instance to which the account belongs.
+        /// The ID of the instance.
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// The status of the account. Valid values: `Unavailable`, `Available`.
+        /// (String) The status of the account. Valid values: `Unavailable`, `Available`.
         /// </summary>
         public readonly string Status;
 

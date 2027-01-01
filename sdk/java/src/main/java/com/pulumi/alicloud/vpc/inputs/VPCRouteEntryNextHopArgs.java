@@ -18,14 +18,14 @@ public final class VPCRouteEntryNextHopArgs extends com.pulumi.resources.Resourc
     public static final VPCRouteEntryNextHopArgs Empty = new VPCRouteEntryNextHopArgs();
 
     /**
-     * Whether the route is available.
+     * (Int) Whether the route is available.
      * 
      */
     @Import(name="enabled")
     private @Nullable Output<Integer> enabled;
 
     /**
-     * @return Whether the route is available.
+     * @return (Int) Whether the route is available.
      * 
      */
     public Optional<Output<Integer>> enabled() {
@@ -33,14 +33,14 @@ public final class VPCRouteEntryNextHopArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The region of the next instance.
+     * (String) The region of the next instance.
      * 
      */
     @Import(name="nextHopRegionId")
     private @Nullable Output<String> nextHopRegionId;
 
     /**
-     * @return The region of the next instance.
+     * @return (String) The region of the next instance.
      * 
      */
     public Optional<Output<String>> nextHopRegionId() {
@@ -137,7 +137,7 @@ public final class VPCRouteEntryNextHopArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param enabled Whether the route is available.
+         * @param enabled (Int) Whether the route is available.
          * 
          * @return builder
          * 
@@ -148,7 +148,7 @@ public final class VPCRouteEntryNextHopArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param enabled Whether the route is available.
+         * @param enabled (Int) Whether the route is available.
          * 
          * @return builder
          * 
@@ -158,7 +158,7 @@ public final class VPCRouteEntryNextHopArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param nextHopRegionId The region of the next instance.
+         * @param nextHopRegionId (String) The region of the next instance.
          * 
          * @return builder
          * 
@@ -169,7 +169,7 @@ public final class VPCRouteEntryNextHopArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param nextHopRegionId The region of the next instance.
+         * @param nextHopRegionId (String) The region of the next instance.
          * 
          * @return builder
          * 

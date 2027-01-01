@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Alidns Access Strategies of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.152.0+.
+ * > **NOTE:** Available since v1.152.0+.
  *
  * ## Example Usage
  *
@@ -90,18 +90,30 @@ export interface GetAccessStrategiesResult {
      */
     readonly id: string;
     readonly ids: string[];
+    /**
+     * (String) The Id of the associated instance.
+     */
     readonly instanceId: string;
     readonly lang?: string;
     readonly nameRegex?: string;
+    /**
+     * (List) A list of Access Strategy names.
+     */
     readonly names: string[];
     readonly outputFile?: string;
+    /**
+     * A list of Alidns Access Strategies.
+     */
     readonly strategies: outputs.dns.GetAccessStrategiesStrategy[];
+    /**
+     * (String) The type of the access policy.
+     */
     readonly strategyMode: string;
 }
 /**
  * This data source provides the Alidns Access Strategies of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.152.0+.
+ * > **NOTE:** Available since v1.152.0+.
  *
  * ## Example Usage
  *

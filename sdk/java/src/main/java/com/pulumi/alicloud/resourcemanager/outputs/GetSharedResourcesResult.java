@@ -22,17 +22,17 @@ public final class GetSharedResourcesResult {
     private List<String> ids;
     private @Nullable String outputFile;
     /**
-     * @return The resource share ID of resource manager.
+     * @return (String) The resource share ID of resource manager.
      * 
      */
     private @Nullable String resourceShareId;
     /**
-     * @return A list of Resource Manager Shared Resources. Each element contains the following attributes:
+     * @return A list of Resource Manager Shared Resources.
      * 
      */
     private List<GetSharedResourcesResource> resources;
     /**
-     * @return The status of shared resource.
+     * @return (String) The status of shared resource.
      * 
      */
     private @Nullable String status;
@@ -52,21 +52,21 @@ public final class GetSharedResourcesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The resource share ID of resource manager.
+     * @return (String) The resource share ID of resource manager.
      * 
      */
     public Optional<String> resourceShareId() {
         return Optional.ofNullable(this.resourceShareId);
     }
     /**
-     * @return A list of Resource Manager Shared Resources. Each element contains the following attributes:
+     * @return A list of Resource Manager Shared Resources.
      * 
      */
     public List<GetSharedResourcesResource> resources() {
         return this.resources;
     }
     /**
-     * @return The status of shared resource.
+     * @return (String) The status of shared resource.
      * 
      */
     public Optional<String> status() {

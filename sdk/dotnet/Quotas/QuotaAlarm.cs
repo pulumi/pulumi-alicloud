@@ -71,7 +71,7 @@ namespace Pulumi.AliCloud.Quotas
     public partial class QuotaAlarm : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -107,15 +107,13 @@ namespace Pulumi.AliCloud.Quotas
         public Output<double?> Threshold { get; private set; } = null!;
 
         /// <summary>
-        /// The threshold percent of Quota Alarm.
+        /// The threshold percent of Quota Alarm. Exactly one of `ThresholdPercent` and `Threshold` must be specified.
         /// </summary>
         [Output("thresholdPercent")]
         public Output<double?> ThresholdPercent { get; private set; } = null!;
 
         /// <summary>
-        /// Quota alarm type. Value:
-        /// - used: Quota used alarm.
-        /// - usable: alarm for the remaining available quota.
+        /// Quota alarm type. Supported values:
         /// </summary>
         [Output("thresholdType")]
         public Output<string> ThresholdType { get; private set; } = null!;
@@ -209,15 +207,13 @@ namespace Pulumi.AliCloud.Quotas
         public Input<double>? Threshold { get; set; }
 
         /// <summary>
-        /// The threshold percent of Quota Alarm.
+        /// The threshold percent of Quota Alarm. Exactly one of `ThresholdPercent` and `Threshold` must be specified.
         /// </summary>
         [Input("thresholdPercent")]
         public Input<double>? ThresholdPercent { get; set; }
 
         /// <summary>
-        /// Quota alarm type. Value:
-        /// - used: Quota used alarm.
-        /// - usable: alarm for the remaining available quota.
+        /// Quota alarm type. Supported values:
         /// </summary>
         [Input("thresholdType")]
         public Input<string>? ThresholdType { get; set; }
@@ -237,7 +233,7 @@ namespace Pulumi.AliCloud.Quotas
     public sealed class QuotaAlarmState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -279,15 +275,13 @@ namespace Pulumi.AliCloud.Quotas
         public Input<double>? Threshold { get; set; }
 
         /// <summary>
-        /// The threshold percent of Quota Alarm.
+        /// The threshold percent of Quota Alarm. Exactly one of `ThresholdPercent` and `Threshold` must be specified.
         /// </summary>
         [Input("thresholdPercent")]
         public Input<double>? ThresholdPercent { get; set; }
 
         /// <summary>
-        /// Quota alarm type. Value:
-        /// - used: Quota used alarm.
-        /// - usable: alarm for the remaining available quota.
+        /// Quota alarm type. Supported values:
         /// </summary>
         [Input("thresholdType")]
         public Input<string>? ThresholdType { get; set; }

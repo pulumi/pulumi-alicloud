@@ -18,14 +18,14 @@ public final class TrafficMirrorFilterIngressRuleState extends com.pulumi.resour
     public static final TrafficMirrorFilterIngressRuleState Empty = new TrafficMirrorFilterIngressRuleState();
 
     /**
-     * The collection policy of the inbound rule. Valid values: `accept` or `drop`. `accept`: collects network traffic. `drop`: does not collect network traffic.
+     * The collection policy of the inbound rule. Valid values: `accept` or `drop`. `accept`: collects network traffic. `drop`: does not collect network traffic. Exactly one of `action`, `ruleAction` must be specified.
      * 
      */
     @Import(name="action")
     private @Nullable Output<String> action;
 
     /**
-     * @return The collection policy of the inbound rule. Valid values: `accept` or `drop`. `accept`: collects network traffic. `drop`: does not collect network traffic.
+     * @return The collection policy of the inbound rule. Valid values: `accept` or `drop`. `accept`: collects network traffic. `drop`: does not collect network traffic. Exactly one of `action`, `ruleAction` must be specified.
      * 
      */
     public Optional<Output<String>> action() {
@@ -48,14 +48,18 @@ public final class TrafficMirrorFilterIngressRuleState extends com.pulumi.resour
     }
 
     /**
-     * The destination CIDR block of the inbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`. **NOTE:** When `protocol` is `ICMP`, this parameter is invalid.
+     * The destination CIDR block of the inbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`.
+     * 
+     * &gt; **NOTE:** When `protocol` is `ICMP`, this parameter is invalid.
      * 
      */
     @Import(name="destinationPortRange")
     private @Nullable Output<String> destinationPortRange;
 
     /**
-     * @return The destination CIDR block of the inbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`. **NOTE:** When `protocol` is `ICMP`, this parameter is invalid.
+     * @return The destination CIDR block of the inbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`.
+     * 
+     * &gt; **NOTE:** When `protocol` is `ICMP`, this parameter is invalid.
      * 
      */
     public Optional<Output<String>> destinationPortRange() {
@@ -64,7 +68,7 @@ public final class TrafficMirrorFilterIngressRuleState extends com.pulumi.resour
 
     /**
      * Whether to PreCheck this request only. Value:
-     * - **true**: sends a check request and does not create inbound or outbound rules. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code &#39;DryRunOperation&#39; is returned &#39;.
+     * - **true**: sends a check request and does not create inbound or outbound rules. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.
      * - **false** (default): Sends a normal request and directly creates an inbound or outbound direction rule after checking.
      * 
      */
@@ -73,7 +77,7 @@ public final class TrafficMirrorFilterIngressRuleState extends com.pulumi.resour
 
     /**
      * @return Whether to PreCheck this request only. Value:
-     * - **true**: sends a check request and does not create inbound or outbound rules. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code &#39;DryRunOperation&#39; is returned &#39;.
+     * - **true**: sends a check request and does not create inbound or outbound rules. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.
      * - **false** (default): Sends a normal request and directly creates an inbound or outbound direction rule after checking.
      * 
      */
@@ -112,7 +116,7 @@ public final class TrafficMirrorFilterIngressRuleState extends com.pulumi.resour
     }
 
     /**
-     * . Field &#39;rule_action&#39; has been deprecated from provider version 1.211.0. New field &#39;action&#39; instead.
+     * . Field `ruleAction` has been deprecated from provider version 1.211.0. New field `action` instead. Valid values: `accept`, `drop`.
      * 
      * @deprecated Field &#39;rule_action&#39; has been deprecated since provider version 1.211.0. New field &#39;action&#39; instead.
      * 
@@ -122,7 +126,7 @@ public final class TrafficMirrorFilterIngressRuleState extends com.pulumi.resour
     private @Nullable Output<String> ruleAction;
 
     /**
-     * @return . Field &#39;rule_action&#39; has been deprecated from provider version 1.211.0. New field &#39;action&#39; instead.
+     * @return . Field `ruleAction` has been deprecated from provider version 1.211.0. New field `action` instead. Valid values: `accept`, `drop`.
      * 
      * @deprecated Field &#39;rule_action&#39; has been deprecated since provider version 1.211.0. New field &#39;action&#39; instead.
      * 
@@ -148,14 +152,18 @@ public final class TrafficMirrorFilterIngressRuleState extends com.pulumi.resour
     }
 
     /**
-     * The source port range of the inbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`. **NOTE:** When `protocol` is `ICMP`, this parameter is invalid.
+     * The source port range of the inbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`.
+     * 
+     * &gt; **NOTE:** When `protocol` is `ICMP`, this parameter is invalid.
      * 
      */
     @Import(name="sourcePortRange")
     private @Nullable Output<String> sourcePortRange;
 
     /**
-     * @return The source port range of the inbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`. **NOTE:** When `protocol` is `ICMP`, this parameter is invalid.
+     * @return The source port range of the inbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`.
+     * 
+     * &gt; **NOTE:** When `protocol` is `ICMP`, this parameter is invalid.
      * 
      */
     public Optional<Output<String>> sourcePortRange() {
@@ -163,14 +171,14 @@ public final class TrafficMirrorFilterIngressRuleState extends com.pulumi.resour
     }
 
     /**
-     * The state of the inbound rule. `Creating`, `Created`, `Modifying` and `Deleting`.
+     * (String) The state of the inbound rule. `Creating`, `Created`, `Modifying` and `Deleting`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The state of the inbound rule. `Creating`, `Created`, `Modifying` and `Deleting`.
+     * @return (String) The state of the inbound rule. `Creating`, `Created`, `Modifying` and `Deleting`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -197,14 +205,14 @@ public final class TrafficMirrorFilterIngressRuleState extends com.pulumi.resour
     }
 
     /**
-     * The ID of the outbound rule.
+     * (String) The ID of the outbound rule.
      * 
      */
     @Import(name="trafficMirrorFilterIngressRuleId")
     private @Nullable Output<String> trafficMirrorFilterIngressRuleId;
 
     /**
-     * @return The ID of the outbound rule.
+     * @return (String) The ID of the outbound rule.
      * 
      */
     public Optional<Output<String>> trafficMirrorFilterIngressRuleId() {
@@ -247,7 +255,7 @@ public final class TrafficMirrorFilterIngressRuleState extends com.pulumi.resour
         }
 
         /**
-         * @param action The collection policy of the inbound rule. Valid values: `accept` or `drop`. `accept`: collects network traffic. `drop`: does not collect network traffic.
+         * @param action The collection policy of the inbound rule. Valid values: `accept` or `drop`. `accept`: collects network traffic. `drop`: does not collect network traffic. Exactly one of `action`, `ruleAction` must be specified.
          * 
          * @return builder
          * 
@@ -258,7 +266,7 @@ public final class TrafficMirrorFilterIngressRuleState extends com.pulumi.resour
         }
 
         /**
-         * @param action The collection policy of the inbound rule. Valid values: `accept` or `drop`. `accept`: collects network traffic. `drop`: does not collect network traffic.
+         * @param action The collection policy of the inbound rule. Valid values: `accept` or `drop`. `accept`: collects network traffic. `drop`: does not collect network traffic. Exactly one of `action`, `ruleAction` must be specified.
          * 
          * @return builder
          * 
@@ -289,7 +297,9 @@ public final class TrafficMirrorFilterIngressRuleState extends com.pulumi.resour
         }
 
         /**
-         * @param destinationPortRange The destination CIDR block of the inbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`. **NOTE:** When `protocol` is `ICMP`, this parameter is invalid.
+         * @param destinationPortRange The destination CIDR block of the inbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`.
+         * 
+         * &gt; **NOTE:** When `protocol` is `ICMP`, this parameter is invalid.
          * 
          * @return builder
          * 
@@ -300,7 +310,9 @@ public final class TrafficMirrorFilterIngressRuleState extends com.pulumi.resour
         }
 
         /**
-         * @param destinationPortRange The destination CIDR block of the inbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`. **NOTE:** When `protocol` is `ICMP`, this parameter is invalid.
+         * @param destinationPortRange The destination CIDR block of the inbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`.
+         * 
+         * &gt; **NOTE:** When `protocol` is `ICMP`, this parameter is invalid.
          * 
          * @return builder
          * 
@@ -311,7 +323,7 @@ public final class TrafficMirrorFilterIngressRuleState extends com.pulumi.resour
 
         /**
          * @param dryRun Whether to PreCheck this request only. Value:
-         * - **true**: sends a check request and does not create inbound or outbound rules. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code &#39;DryRunOperation&#39; is returned &#39;.
+         * - **true**: sends a check request and does not create inbound or outbound rules. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.
          * - **false** (default): Sends a normal request and directly creates an inbound or outbound direction rule after checking.
          * 
          * @return builder
@@ -324,7 +336,7 @@ public final class TrafficMirrorFilterIngressRuleState extends com.pulumi.resour
 
         /**
          * @param dryRun Whether to PreCheck this request only. Value:
-         * - **true**: sends a check request and does not create inbound or outbound rules. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code &#39;DryRunOperation&#39; is returned &#39;.
+         * - **true**: sends a check request and does not create inbound or outbound rules. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.
          * - **false** (default): Sends a normal request and directly creates an inbound or outbound direction rule after checking.
          * 
          * @return builder
@@ -377,7 +389,7 @@ public final class TrafficMirrorFilterIngressRuleState extends com.pulumi.resour
         }
 
         /**
-         * @param ruleAction . Field &#39;rule_action&#39; has been deprecated from provider version 1.211.0. New field &#39;action&#39; instead.
+         * @param ruleAction . Field `ruleAction` has been deprecated from provider version 1.211.0. New field `action` instead. Valid values: `accept`, `drop`.
          * 
          * @return builder
          * 
@@ -391,7 +403,7 @@ public final class TrafficMirrorFilterIngressRuleState extends com.pulumi.resour
         }
 
         /**
-         * @param ruleAction . Field &#39;rule_action&#39; has been deprecated from provider version 1.211.0. New field &#39;action&#39; instead.
+         * @param ruleAction . Field `ruleAction` has been deprecated from provider version 1.211.0. New field `action` instead. Valid values: `accept`, `drop`.
          * 
          * @return builder
          * 
@@ -425,7 +437,9 @@ public final class TrafficMirrorFilterIngressRuleState extends com.pulumi.resour
         }
 
         /**
-         * @param sourcePortRange The source port range of the inbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`. **NOTE:** When `protocol` is `ICMP`, this parameter is invalid.
+         * @param sourcePortRange The source port range of the inbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`.
+         * 
+         * &gt; **NOTE:** When `protocol` is `ICMP`, this parameter is invalid.
          * 
          * @return builder
          * 
@@ -436,7 +450,9 @@ public final class TrafficMirrorFilterIngressRuleState extends com.pulumi.resour
         }
 
         /**
-         * @param sourcePortRange The source port range of the inbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`. **NOTE:** When `protocol` is `ICMP`, this parameter is invalid.
+         * @param sourcePortRange The source port range of the inbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`.
+         * 
+         * &gt; **NOTE:** When `protocol` is `ICMP`, this parameter is invalid.
          * 
          * @return builder
          * 
@@ -446,7 +462,7 @@ public final class TrafficMirrorFilterIngressRuleState extends com.pulumi.resour
         }
 
         /**
-         * @param status The state of the inbound rule. `Creating`, `Created`, `Modifying` and `Deleting`.
+         * @param status (String) The state of the inbound rule. `Creating`, `Created`, `Modifying` and `Deleting`.
          * 
          * @return builder
          * 
@@ -457,7 +473,7 @@ public final class TrafficMirrorFilterIngressRuleState extends com.pulumi.resour
         }
 
         /**
-         * @param status The state of the inbound rule. `Creating`, `Created`, `Modifying` and `Deleting`.
+         * @param status (String) The state of the inbound rule. `Creating`, `Created`, `Modifying` and `Deleting`.
          * 
          * @return builder
          * 
@@ -492,7 +508,7 @@ public final class TrafficMirrorFilterIngressRuleState extends com.pulumi.resour
         }
 
         /**
-         * @param trafficMirrorFilterIngressRuleId The ID of the outbound rule.
+         * @param trafficMirrorFilterIngressRuleId (String) The ID of the outbound rule.
          * 
          * @return builder
          * 
@@ -503,7 +519,7 @@ public final class TrafficMirrorFilterIngressRuleState extends com.pulumi.resour
         }
 
         /**
-         * @param trafficMirrorFilterIngressRuleId The ID of the outbound rule.
+         * @param trafficMirrorFilterIngressRuleId (String) The ID of the outbound rule.
          * 
          * @return builder
          * 

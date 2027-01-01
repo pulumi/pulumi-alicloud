@@ -85,7 +85,9 @@ namespace Pulumi.AliCloud.Cen
     public partial class TransitRouterPrefixListAssociation : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The ID of the next hop. **NOTE:** If `NextHop` is set to `BlackHole`, you must set this parameter to `BlackHole`.
+        /// The ID of the next hop.
+        /// 
+        /// &gt; **NOTE:** If `NextHop` is set to `BlackHole`, you must set this parameter to `BlackHole`.
         /// </summary>
         [Output("nextHop")]
         public Output<string> NextHop { get; private set; } = null!;
@@ -113,7 +115,7 @@ namespace Pulumi.AliCloud.Cen
         public Output<string> PrefixListId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the prefix list.
+        /// (String) The status of the prefix list.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -177,7 +179,9 @@ namespace Pulumi.AliCloud.Cen
     public sealed class TransitRouterPrefixListAssociationArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ID of the next hop. **NOTE:** If `NextHop` is set to `BlackHole`, you must set this parameter to `BlackHole`.
+        /// The ID of the next hop.
+        /// 
+        /// &gt; **NOTE:** If `NextHop` is set to `BlackHole`, you must set this parameter to `BlackHole`.
         /// </summary>
         [Input("nextHop", required: true)]
         public Input<string> NextHop { get; set; } = null!;
@@ -225,7 +229,9 @@ namespace Pulumi.AliCloud.Cen
     public sealed class TransitRouterPrefixListAssociationState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ID of the next hop. **NOTE:** If `NextHop` is set to `BlackHole`, you must set this parameter to `BlackHole`.
+        /// The ID of the next hop.
+        /// 
+        /// &gt; **NOTE:** If `NextHop` is set to `BlackHole`, you must set this parameter to `BlackHole`.
         /// </summary>
         [Input("nextHop")]
         public Input<string>? NextHop { get; set; }
@@ -253,7 +259,7 @@ namespace Pulumi.AliCloud.Cen
         public Input<string>? PrefixListId { get; set; }
 
         /// <summary>
-        /// The status of the prefix list.
+        /// (String) The status of the prefix list.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

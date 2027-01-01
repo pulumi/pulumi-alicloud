@@ -98,7 +98,7 @@ namespace Pulumi.AliCloud.Esa
         public Output<string> AppId { get; private set; } = null!;
 
         /// <summary>
-        /// The time when the domain name was added. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ss format. The time is displayed in UTC.
+        /// (String) The time when the domain name was added. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ss format. The time is displayed in UTC.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -194,7 +194,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? AppId { get; set; }
 
         /// <summary>
-        /// The time when the domain name was added. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ss format. The time is displayed in UTC.
+        /// (String) The time when the domain name was added. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ss format. The time is displayed in UTC.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }

@@ -373,7 +373,7 @@ class LogtailPipelineConfig(pulumi.CustomResource):
             config_name=f"{name}-{default['result']}",
             inputs=[{
                 "Type": "input_file",
-                "FilePaths": "[\\\\\\"/home/*.log\\\\\\"]",
+                "FilePaths": "[\\"/home/*.log\\"]",
                 "EnableContainerDiscovery": "false",
                 "MaxDirSearchDepth": "0",
                 "FileEncoding": "utf8",
@@ -382,7 +382,7 @@ class LogtailPipelineConfig(pulumi.CustomResource):
                 "Type": "processor_parse_regex_native",
                 "SourceKey": "content",
                 "Regex": ".*",
-                "Keys": "[\\\\\\"key1\\\\\\",\\\\\\"key2\\\\\\"]",
+                "Keys": "[\\"key1\\",\\"key2\\"]",
             }],
             flushers=[{
                 "Type": "flusher_sls",
@@ -466,7 +466,7 @@ class LogtailPipelineConfig(pulumi.CustomResource):
             config_name=f"{name}-{default['result']}",
             inputs=[{
                 "Type": "input_file",
-                "FilePaths": "[\\\\\\"/home/*.log\\\\\\"]",
+                "FilePaths": "[\\"/home/*.log\\"]",
                 "EnableContainerDiscovery": "false",
                 "MaxDirSearchDepth": "0",
                 "FileEncoding": "utf8",
@@ -475,7 +475,7 @@ class LogtailPipelineConfig(pulumi.CustomResource):
                 "Type": "processor_parse_regex_native",
                 "SourceKey": "content",
                 "Regex": ".*",
-                "Keys": "[\\\\\\"key1\\\\\\",\\\\\\"key2\\\\\\"]",
+                "Keys": "[\\"key1\\",\\"key2\\"]",
             }],
             flushers=[{
                 "Type": "flusher_sls",

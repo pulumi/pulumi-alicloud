@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Cfg.Outputs
     public sealed class GetAggregateConfigRulesRuleComplianceResult
     {
         /// <summary>
-        /// The Compliance Type.
+        /// (String) The Compliance Type.
         /// </summary>
         public readonly string ComplianceType;
         /// <summary>
-        /// The Count.
+        /// (Int) The Count.
         /// </summary>
         public readonly int Count;
 

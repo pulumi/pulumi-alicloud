@@ -11,318 +11,334 @@ import java.util.Objects;
 @CustomType
 public final class GetSnapshotsSnapshot {
     /**
-     * @return The actual data volume of the snapshot. Unit byte.
+     * @return (String) The actual data volume of the snapshot. Unit byte.
      * 
      */
     private String actualBytes;
     /**
-     * @return The actual number of items in the snapshot. (Currently only file backup is available).
+     * @return (String) The actual number of items in the snapshot. (Currently only file backup is available).
      * 
      */
     private String actualItems;
     /**
-     * @return Backup type. Possible values: `COMPLETE` (full backup).
+     * @return (String) Backup type. Possible values: `COMPLETE` (full backup).
      * 
      */
     private String backupType;
     /**
-     * @return The name of OSS bucket.
+     * @return The bucket name of OSS. While `sourceType` equals `OSS`, this parameter must be set.
      * 
      */
     private String bucket;
     /**
-     * @return The incremental amount of backup data. Unit byte.
+     * @return (String) The incremental amount of backup data. Unit byte.
      * 
      */
     private String bytesDone;
     /**
-     * @return The total amount of data sources. Unit byte.
+     * @return (String) The total amount of data sources. Unit byte.
      * 
      */
     private String bytesTotal;
     /**
-     * @return The ID of ECS backup client.
+     * @return (String) (ECS_FILE) The ID of ECS backup client.
      * 
      */
     private String clientId;
     /**
-     * @return The time when the snapshot completed. UNIX time in seconds.
+     * @return Timestamp of Snapshot completion. Note The time format of the API adopts the ISO 8601 format, such as 2021-07-09T15:45:30CST or 2021-07-09T07:45:30Z.
+     * 
+     * &gt; **NOTE:** : While `completeTimeChecker` equals `BETWEEN`, this field should be formatted such as `&#34;2021-08-20T14:17:15CST,2021-08-26T14:17:15CST&#34;`, The first part of this string is the start time, the second part is the end time, and the two parts should be separated by commas.
      * 
      */
     private String completeTime;
     /**
-     * @return File System Creation Time of Nas. Unix Time Seconds.
+     * @return File system creation timestamp of Nas. While `sourceType` equals `NAS`, this parameter must be set.
+     * 
+     * &gt; **NOTE:** The time format of the API adopts the ISO 8601 format, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
      * 
      */
     private String createTime;
     /**
-     * @return Snapshot creation time. UNIX time in seconds.
+     * @return (String) Snapshot creation time. UNIX time in seconds.
      * 
      */
     private String createdTime;
+    /**
+     * @return (String) The error file of the snapshot.
+     * 
+     */
     private String errorFile;
     /**
-     * @return The ID of NAS File system.
+     * @return The File System ID of Nas. While `sourceType` equals `NAS`, this parameter must be set.
      * 
      */
     private String fileSystemId;
     /**
-     * @return The ID of the Snapshot.
+     * @return (String) The ID of the Snapshot.
      * 
      */
     private String id;
     /**
-     * @return The ID of ECS instance.
+     * @return The ID of ECS instance. The ecs backup client must have been installed on the host. While `sourceType` equals `ECS_FILE`, this parameter must be set.
      * 
      */
     private String instanceId;
     /**
-     * @return The number of backup items. (Currently only file backup is available).
+     * @return (String) The number of backup items. (Currently only file backup is available).
      * 
      */
     private String itemsDone;
     /**
-     * @return The total number of data source items. (Currently only file backup is available).
+     * @return (String) The total number of data source items. (Currently only file backup is available).
      * 
      */
     private String itemsTotal;
     /**
-     * @return The job ID of backup task.
+     * @return (String) The job ID of backup task.
      * 
      */
     private String jobId;
     /**
-     * @return The hashcode of parent backup snapshot.
+     * @return (String) The hashcode of parent backup snapshot.
      * 
      */
     private String parentSnapshotHash;
     /**
-     * @return Backup Path.
+     * @return (String) (ECS_FILE, NAS) Backup Path.
      * 
      */
     private String path;
     /**
-     * @return Backup file prefix.
+     * @return (String) (OSS) Backup file prefix.
      * 
      */
     private String prefix;
     /**
-     * @return The number of days to keep.
+     * @return (String) The number of days to keep.
      * 
      */
     private String retention;
     /**
-     * @return The hashcode of Snapshot.
+     * @return (String) The hashcode of Snapshot.
      * 
      */
     private String snapshotHash;
     /**
-     * @return The ID of the Snapshot.
+     * @return (String) The ID of the Snapshot.
      * 
      */
     private String snapshotId;
     /**
-     * @return Data source type, optional values: `ECS_FILE`, `OSS`, `NAS`.
+     * @return Data source type, valid values: `ECS_FILE`, `OSS`, `NAS`.
      * 
      */
     private String sourceType;
     /**
-     * @return The start time of the snapshot. UNIX time in seconds.
+     * @return (String) The start time of the snapshot. UNIX time in seconds.
      * 
      */
     private String startTime;
     /**
-     * @return The status of snapshot execution. Possible values: `COMPLETE`, `PARTIAL_COMPLETE`, `FAILED`.
+     * @return The status of snapshot, valid values: `COMPLETE`, `PARTIAL_COMPLETE`.
      * 
      */
     private String status;
     /**
-     * @return The update time of snapshot. UNIX time in seconds.
+     * @return (String) The update time of snapshot. UNIX time in seconds.
      * 
      */
     private String updatedTime;
 
     private GetSnapshotsSnapshot() {}
     /**
-     * @return The actual data volume of the snapshot. Unit byte.
+     * @return (String) The actual data volume of the snapshot. Unit byte.
      * 
      */
     public String actualBytes() {
         return this.actualBytes;
     }
     /**
-     * @return The actual number of items in the snapshot. (Currently only file backup is available).
+     * @return (String) The actual number of items in the snapshot. (Currently only file backup is available).
      * 
      */
     public String actualItems() {
         return this.actualItems;
     }
     /**
-     * @return Backup type. Possible values: `COMPLETE` (full backup).
+     * @return (String) Backup type. Possible values: `COMPLETE` (full backup).
      * 
      */
     public String backupType() {
         return this.backupType;
     }
     /**
-     * @return The name of OSS bucket.
+     * @return The bucket name of OSS. While `sourceType` equals `OSS`, this parameter must be set.
      * 
      */
     public String bucket() {
         return this.bucket;
     }
     /**
-     * @return The incremental amount of backup data. Unit byte.
+     * @return (String) The incremental amount of backup data. Unit byte.
      * 
      */
     public String bytesDone() {
         return this.bytesDone;
     }
     /**
-     * @return The total amount of data sources. Unit byte.
+     * @return (String) The total amount of data sources. Unit byte.
      * 
      */
     public String bytesTotal() {
         return this.bytesTotal;
     }
     /**
-     * @return The ID of ECS backup client.
+     * @return (String) (ECS_FILE) The ID of ECS backup client.
      * 
      */
     public String clientId() {
         return this.clientId;
     }
     /**
-     * @return The time when the snapshot completed. UNIX time in seconds.
+     * @return Timestamp of Snapshot completion. Note The time format of the API adopts the ISO 8601 format, such as 2021-07-09T15:45:30CST or 2021-07-09T07:45:30Z.
+     * 
+     * &gt; **NOTE:** : While `completeTimeChecker` equals `BETWEEN`, this field should be formatted such as `&#34;2021-08-20T14:17:15CST,2021-08-26T14:17:15CST&#34;`, The first part of this string is the start time, the second part is the end time, and the two parts should be separated by commas.
      * 
      */
     public String completeTime() {
         return this.completeTime;
     }
     /**
-     * @return File System Creation Time of Nas. Unix Time Seconds.
+     * @return File system creation timestamp of Nas. While `sourceType` equals `NAS`, this parameter must be set.
+     * 
+     * &gt; **NOTE:** The time format of the API adopts the ISO 8601 format, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return Snapshot creation time. UNIX time in seconds.
+     * @return (String) Snapshot creation time. UNIX time in seconds.
      * 
      */
     public String createdTime() {
         return this.createdTime;
     }
+    /**
+     * @return (String) The error file of the snapshot.
+     * 
+     */
     public String errorFile() {
         return this.errorFile;
     }
     /**
-     * @return The ID of NAS File system.
+     * @return The File System ID of Nas. While `sourceType` equals `NAS`, this parameter must be set.
      * 
      */
     public String fileSystemId() {
         return this.fileSystemId;
     }
     /**
-     * @return The ID of the Snapshot.
+     * @return (String) The ID of the Snapshot.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ID of ECS instance.
+     * @return The ID of ECS instance. The ecs backup client must have been installed on the host. While `sourceType` equals `ECS_FILE`, this parameter must be set.
      * 
      */
     public String instanceId() {
         return this.instanceId;
     }
     /**
-     * @return The number of backup items. (Currently only file backup is available).
+     * @return (String) The number of backup items. (Currently only file backup is available).
      * 
      */
     public String itemsDone() {
         return this.itemsDone;
     }
     /**
-     * @return The total number of data source items. (Currently only file backup is available).
+     * @return (String) The total number of data source items. (Currently only file backup is available).
      * 
      */
     public String itemsTotal() {
         return this.itemsTotal;
     }
     /**
-     * @return The job ID of backup task.
+     * @return (String) The job ID of backup task.
      * 
      */
     public String jobId() {
         return this.jobId;
     }
     /**
-     * @return The hashcode of parent backup snapshot.
+     * @return (String) The hashcode of parent backup snapshot.
      * 
      */
     public String parentSnapshotHash() {
         return this.parentSnapshotHash;
     }
     /**
-     * @return Backup Path.
+     * @return (String) (ECS_FILE, NAS) Backup Path.
      * 
      */
     public String path() {
         return this.path;
     }
     /**
-     * @return Backup file prefix.
+     * @return (String) (OSS) Backup file prefix.
      * 
      */
     public String prefix() {
         return this.prefix;
     }
     /**
-     * @return The number of days to keep.
+     * @return (String) The number of days to keep.
      * 
      */
     public String retention() {
         return this.retention;
     }
     /**
-     * @return The hashcode of Snapshot.
+     * @return (String) The hashcode of Snapshot.
      * 
      */
     public String snapshotHash() {
         return this.snapshotHash;
     }
     /**
-     * @return The ID of the Snapshot.
+     * @return (String) The ID of the Snapshot.
      * 
      */
     public String snapshotId() {
         return this.snapshotId;
     }
     /**
-     * @return Data source type, optional values: `ECS_FILE`, `OSS`, `NAS`.
+     * @return Data source type, valid values: `ECS_FILE`, `OSS`, `NAS`.
      * 
      */
     public String sourceType() {
         return this.sourceType;
     }
     /**
-     * @return The start time of the snapshot. UNIX time in seconds.
+     * @return (String) The start time of the snapshot. UNIX time in seconds.
      * 
      */
     public String startTime() {
         return this.startTime;
     }
     /**
-     * @return The status of snapshot execution. Possible values: `COMPLETE`, `PARTIAL_COMPLETE`, `FAILED`.
+     * @return The status of snapshot, valid values: `COMPLETE`, `PARTIAL_COMPLETE`.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The update time of snapshot. UNIX time in seconds.
+     * @return (String) The update time of snapshot. UNIX time in seconds.
      * 
      */
     public String updatedTime() {

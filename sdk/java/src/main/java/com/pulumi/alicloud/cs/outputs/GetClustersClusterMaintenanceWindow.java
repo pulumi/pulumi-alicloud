@@ -12,62 +12,62 @@ import java.util.Objects;
 @CustomType
 public final class GetClustersClusterMaintenanceWindow {
     /**
-     * @return The duration of the maintenance window.
+     * @return (String) The duration of the maintenance window.
      * 
      */
     private String duration;
     /**
-     * @return Indicates whether to enable the maintenance window.
+     * @return (Bool) Indicates whether to enable the maintenance window.
      * 
      */
     private Boolean enable;
     /**
-     * @return Maintenance start time.
+     * @return (String) Maintenance start time.
      * 
      */
     private String maintenanceTime;
     /**
-     * @return The recurrence rule for the maintenance window, defined using RFC5545 Recurrence Rule syntax.
+     * @return (String) The recurrence rule for the maintenance window, defined using RFC5545 Recurrence Rule syntax.
      * 
      */
     private String recurrence;
     /**
-     * @return The maintenance cycle.
+     * @return (String) The maintenance cycle.
      * 
      */
     private String weeklyPeriod;
 
     private GetClustersClusterMaintenanceWindow() {}
     /**
-     * @return The duration of the maintenance window.
+     * @return (String) The duration of the maintenance window.
      * 
      */
     public String duration() {
         return this.duration;
     }
     /**
-     * @return Indicates whether to enable the maintenance window.
+     * @return (Bool) Indicates whether to enable the maintenance window.
      * 
      */
     public Boolean enable() {
         return this.enable;
     }
     /**
-     * @return Maintenance start time.
+     * @return (String) Maintenance start time.
      * 
      */
     public String maintenanceTime() {
         return this.maintenanceTime;
     }
     /**
-     * @return The recurrence rule for the maintenance window, defined using RFC5545 Recurrence Rule syntax.
+     * @return (String) The recurrence rule for the maintenance window, defined using RFC5545 Recurrence Rule syntax.
      * 
      */
     public String recurrence() {
         return this.recurrence;
     }
     /**
-     * @return The maintenance cycle.
+     * @return (String) The maintenance cycle.
      * 
      */
     public String weeklyPeriod() {

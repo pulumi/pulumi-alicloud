@@ -166,13 +166,13 @@ type RemoteAdbDataSource struct {
 	ManagerUserName pulumi.StringOutput `pulumi:"managerUserName"`
 	// Password of the Manager user of the local instance
 	ManagerUserPassword pulumi.StringOutput `pulumi:"managerUserPassword"`
-	// The first ID of the resource
+	// (Int) The first ID of the resource
 	RemoteAdbDataSourceId pulumi.IntOutput `pulumi:"remoteAdbDataSourceId"`
 	// The database of the remote instance which provide data.
 	RemoteDatabase pulumi.StringOutput `pulumi:"remoteDatabase"`
 	// The instanceId of the remote instance which provide data.
 	RemoteDbInstanceId pulumi.StringOutput `pulumi:"remoteDbInstanceId"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The user name used to connect to the remote instance
 	UserName pulumi.StringOutput `pulumi:"userName"`
@@ -255,13 +255,13 @@ type remoteAdbDataSourceState struct {
 	ManagerUserName *string `pulumi:"managerUserName"`
 	// Password of the Manager user of the local instance
 	ManagerUserPassword *string `pulumi:"managerUserPassword"`
-	// The first ID of the resource
+	// (Int) The first ID of the resource
 	RemoteAdbDataSourceId *int `pulumi:"remoteAdbDataSourceId"`
 	// The database of the remote instance which provide data.
 	RemoteDatabase *string `pulumi:"remoteDatabase"`
 	// The instanceId of the remote instance which provide data.
 	RemoteDbInstanceId *string `pulumi:"remoteDbInstanceId"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status *string `pulumi:"status"`
 	// The user name used to connect to the remote instance
 	UserName *string `pulumi:"userName"`
@@ -280,13 +280,13 @@ type RemoteAdbDataSourceState struct {
 	ManagerUserName pulumi.StringPtrInput
 	// Password of the Manager user of the local instance
 	ManagerUserPassword pulumi.StringPtrInput
-	// The first ID of the resource
+	// (Int) The first ID of the resource
 	RemoteAdbDataSourceId pulumi.IntPtrInput
 	// The database of the remote instance which provide data.
 	RemoteDatabase pulumi.StringPtrInput
 	// The instanceId of the remote instance which provide data.
 	RemoteDbInstanceId pulumi.StringPtrInput
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringPtrInput
 	// The user name used to connect to the remote instance
 	UserName pulumi.StringPtrInput
@@ -459,7 +459,7 @@ func (o RemoteAdbDataSourceOutput) ManagerUserPassword() pulumi.StringOutput {
 	return o.ApplyT(func(v *RemoteAdbDataSource) pulumi.StringOutput { return v.ManagerUserPassword }).(pulumi.StringOutput)
 }
 
-// The first ID of the resource
+// (Int) The first ID of the resource
 func (o RemoteAdbDataSourceOutput) RemoteAdbDataSourceId() pulumi.IntOutput {
 	return o.ApplyT(func(v *RemoteAdbDataSource) pulumi.IntOutput { return v.RemoteAdbDataSourceId }).(pulumi.IntOutput)
 }
@@ -474,7 +474,7 @@ func (o RemoteAdbDataSourceOutput) RemoteDbInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *RemoteAdbDataSource) pulumi.StringOutput { return v.RemoteDbInstanceId }).(pulumi.StringOutput)
 }
 
-// The status of the resource
+// (String) The status of the resource
 func (o RemoteAdbDataSourceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *RemoteAdbDataSource) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

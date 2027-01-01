@@ -472,7 +472,7 @@ namespace Pulumi.AliCloud.Sls
     public sealed class GetLogtailConfigsResult
     {
         /// <summary>
-        /// A list of Logtail Config Entries. Each element contains the following attributes:
+        /// A list of Logtail Config Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetLogtailConfigsConfigResult> Configs;
         /// <summary>
@@ -480,17 +480,17 @@ namespace Pulumi.AliCloud.Sls
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Logtail Config IDs.
+        /// (List) A list of Logtail Config IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string LogstoreName;
         /// <summary>
-        /// The name of the resource
+        /// (String) The name of the resource
         /// </summary>
         public readonly string? LogtailConfigName;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of name of Logtail Configs.
+        /// (List) A list of name of Logtail Configs.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly int Offset;

@@ -14,29 +14,57 @@ namespace Pulumi.AliCloud.Cen.Outputs
     public sealed class GetBandwidthLimitsLimitResult
     {
         /// <summary>
-        /// The bandwidth limit configured for the interconnected regions communication.
+        /// (Int) The bandwidth limit configured for the interconnected regions communication.
         /// </summary>
         public readonly int BandwidthLimit;
         /// <summary>
-        /// ID of the CEN instance.
+        /// (String) The ID of the cross-region bandwidth package used by the interconnected regions.
+        /// </summary>
+        public readonly string BandwidthPackageId;
+        /// <summary>
+        /// (String) The bandwidth type of the interconnected regions. Valid value: `BandwidthPackage`.
+        /// </summary>
+        public readonly string BandwidthType;
+        /// <summary>
+        /// (String) The ID of the CEN instance.
+        /// </summary>
+        public readonly string CenId;
+        /// <summary>
+        /// (String) The ID of the geographic span of the interconnected regions.
+        /// </summary>
+        public readonly string GeographicSpanId;
+        /// <summary>
+        /// (String) ID of the CEN instance.
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// ID of local region.
+        /// (String) ID of local region.
         /// </summary>
         public readonly string LocalRegionId;
         /// <summary>
-        /// ID of opposite region.
+        /// (String) ID of opposite region.
         /// </summary>
         public readonly string OppositeRegionId;
         /// <summary>
-        /// Status of the CEN Bandwidth Limit, including "Active" and "Modifying".
+        /// (String) Status of the CEN Bandwidth Limit, including "Active" and "Modifying".
         /// </summary>
         public readonly string Status;
+        /// <summary>
+        /// (String) The ID of the transit router attachment associated with the bandwidth limit.
+        /// </summary>
+        public readonly string TransitRouterAttachmentId;
 
         [OutputConstructor]
         private GetBandwidthLimitsLimitResult(
             int bandwidthLimit,
+
+            string bandwidthPackageId,
+
+            string bandwidthType,
+
+            string cenId,
+
+            string geographicSpanId,
 
             string instanceId,
 
@@ -44,13 +72,20 @@ namespace Pulumi.AliCloud.Cen.Outputs
 
             string oppositeRegionId,
 
-            string status)
+            string status,
+
+            string transitRouterAttachmentId)
         {
             BandwidthLimit = bandwidthLimit;
+            BandwidthPackageId = bandwidthPackageId;
+            BandwidthType = bandwidthType;
+            CenId = cenId;
+            GeographicSpanId = geographicSpanId;
             InstanceId = instanceId;
             LocalRegionId = localRegionId;
             OppositeRegionId = oppositeRegionId;
             Status = status;
+            TransitRouterAttachmentId = transitRouterAttachmentId;
         }
     }
 }

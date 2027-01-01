@@ -14,7 +14,7 @@ import java.util.Objects;
 @CustomType
 public final class GetServiceMetricAlarmRulesRuleCompositeExpression {
     /**
-     * @return The logical relationship between multiple metric-based alert conditions.
+     * @return (String) The logical relationship between multiple metric-based alert conditions.
      * 
      */
     private String expressionListJoin;
@@ -24,24 +24,24 @@ public final class GetServiceMetricAlarmRulesRuleCompositeExpression {
      */
     private List<GetServiceMetricAlarmRulesRuleCompositeExpressionExpressionList> expressionLists;
     /**
-     * @return The alert condition created by an expression.
+     * @return (String) The alert condition created by an expression.
      * 
      */
     private String expressionRaw;
     /**
-     * @return Alert severity level.
+     * @return (String) Alert severity level.
      * 
      */
     private String level;
     /**
-     * @return The number of times the alert condition must be met before an alert notification is sent.
+     * @return (Int) The number of times the alert condition must be met before an alert notification is sent.
      * 
      */
     private Integer times;
 
     private GetServiceMetricAlarmRulesRuleCompositeExpression() {}
     /**
-     * @return The logical relationship between multiple metric-based alert conditions.
+     * @return (String) The logical relationship between multiple metric-based alert conditions.
      * 
      */
     public String expressionListJoin() {
@@ -55,21 +55,21 @@ public final class GetServiceMetricAlarmRulesRuleCompositeExpression {
         return this.expressionLists;
     }
     /**
-     * @return The alert condition created by an expression.
+     * @return (String) The alert condition created by an expression.
      * 
      */
     public String expressionRaw() {
         return this.expressionRaw;
     }
     /**
-     * @return Alert severity level.
+     * @return (String) Alert severity level.
      * 
      */
     public String level() {
         return this.level;
     }
     /**
-     * @return The number of times the alert condition must be met before an alert notification is sent.
+     * @return (Int) The number of times the alert condition must be met before an alert notification is sent.
      * 
      */
     public Integer times() {

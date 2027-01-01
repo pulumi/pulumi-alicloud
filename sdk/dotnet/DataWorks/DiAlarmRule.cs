@@ -213,7 +213,7 @@ namespace Pulumi.AliCloud.DataWorks
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// Resource attribute field representing resource level ID
+        /// (Int) Resource attribute field representing resource level ID
         /// </summary>
         [Output("diAlarmRuleId")]
         public Output<int> DiAlarmRuleId { get; private set; } = null!;
@@ -234,10 +234,10 @@ namespace Pulumi.AliCloud.DataWorks
         public Output<bool?> Enabled { get; private set; } = null!;
 
         /// <summary>
-        /// Alarm indicator type. Optional enumerated values:
-        /// - Heartbeat (task status alarm)
-        /// - FailoverCount(failover times alarm)
-        /// - Delay (task Delay alarm)
+        /// Alarm indicator type. Supported values:
+        /// - `Heartbeat`: Task status alarm.
+        /// - `FailoverCount`: Failover times alarm.
+        /// - `Delay`: Task delay alarm.
         /// </summary>
         [Output("metricType")]
         public Output<string> MetricType { get; private set; } = null!;
@@ -319,10 +319,10 @@ namespace Pulumi.AliCloud.DataWorks
         public Input<bool>? Enabled { get; set; }
 
         /// <summary>
-        /// Alarm indicator type. Optional enumerated values:
-        /// - Heartbeat (task status alarm)
-        /// - FailoverCount(failover times alarm)
-        /// - Delay (task Delay alarm)
+        /// Alarm indicator type. Supported values:
+        /// - `Heartbeat`: Task status alarm.
+        /// - `FailoverCount`: Failover times alarm.
+        /// - `Delay`: Task delay alarm.
         /// </summary>
         [Input("metricType", required: true)]
         public Input<string> MetricType { get; set; } = null!;
@@ -357,7 +357,7 @@ namespace Pulumi.AliCloud.DataWorks
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// Resource attribute field representing resource level ID
+        /// (Int) Resource attribute field representing resource level ID
         /// </summary>
         [Input("diAlarmRuleId")]
         public Input<int>? DiAlarmRuleId { get; set; }
@@ -378,10 +378,10 @@ namespace Pulumi.AliCloud.DataWorks
         public Input<bool>? Enabled { get; set; }
 
         /// <summary>
-        /// Alarm indicator type. Optional enumerated values:
-        /// - Heartbeat (task status alarm)
-        /// - FailoverCount(failover times alarm)
-        /// - Delay (task Delay alarm)
+        /// Alarm indicator type. Supported values:
+        /// - `Heartbeat`: Task status alarm.
+        /// - `FailoverCount`: Failover times alarm.
+        /// - `Delay`: Task delay alarm.
         /// </summary>
         [Input("metricType")]
         public Input<string>? MetricType { get; set; }

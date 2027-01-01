@@ -23,6 +23,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 	switch typ {
 	case "alicloud:tag/associatedRule:AssociatedRule":
 		r = &AssociatedRule{}
+	case "alicloud:tag/createdBy:CreatedBy":
+		r = &CreatedBy{}
 	case "alicloud:tag/metaTag:MetaTag":
 		r = &MetaTag{}
 	case "alicloud:tag/policy:Policy":
@@ -45,6 +47,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"alicloud",
 		"tag/associatedRule",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"tag/createdBy",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

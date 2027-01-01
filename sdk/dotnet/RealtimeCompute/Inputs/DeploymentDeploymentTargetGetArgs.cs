@@ -13,7 +13,7 @@ namespace Pulumi.AliCloud.RealtimeCompute.Inputs
     public sealed class DeploymentDeploymentTargetGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Deployment mode, valid values: PER_JOB or SESSION
+        /// Deployment mode, valid values: `PER_JOB` or `SESSION`
         /// </summary>
         [Input("mode", required: true)]
         public Input<string> Mode { get; set; } = null!;

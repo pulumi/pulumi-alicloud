@@ -12,9 +12,9 @@ namespace Pulumi.AliCloud.Vpc
     public static class GetPbrRouteEntries
     {
         /// <summary>
-        /// &gt; **NOTE:** Available in v1.162.0+.
-        /// 
         /// The data source lists a number of VPN Pbr Route Entries resource information owned by an Alicloud account.
+        /// 
+        /// &gt; **NOTE:** Available since v1.162.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -46,9 +46,9 @@ namespace Pulumi.AliCloud.Vpc
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetPbrRouteEntriesResult>("alicloud:vpc/getPbrRouteEntries:getPbrRouteEntries", args ?? new GetPbrRouteEntriesArgs(), options.WithDefaults());
 
         /// <summary>
-        /// &gt; **NOTE:** Available in v1.162.0+.
-        /// 
         /// The data source lists a number of VPN Pbr Route Entries resource information owned by an Alicloud account.
+        /// 
+        /// &gt; **NOTE:** Available since v1.162.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -80,9 +80,9 @@ namespace Pulumi.AliCloud.Vpc
             => global::Pulumi.Deployment.Instance.Invoke<GetPbrRouteEntriesResult>("alicloud:vpc/getPbrRouteEntries:getPbrRouteEntries", args ?? new GetPbrRouteEntriesInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// &gt; **NOTE:** Available in v1.162.0+.
-        /// 
         /// The data source lists a number of VPN Pbr Route Entries resource information owned by an Alicloud account.
+        /// 
+        /// &gt; **NOTE:** Available since v1.162.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -184,7 +184,7 @@ namespace Pulumi.AliCloud.Vpc
     public sealed class GetPbrRouteEntriesResult
     {
         /// <summary>
-        /// A list of VPN Pbr Route Entries. Each element contains the following attributes:
+        /// A list of VPN Pbr Route Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetPbrRouteEntriesEntryResult> Entries;
         /// <summary>
@@ -194,7 +194,7 @@ namespace Pulumi.AliCloud.Vpc
         public readonly ImmutableArray<string> Ids;
         public readonly string? OutputFile;
         /// <summary>
-        /// The ID of the vpn gateway.
+        /// (String) The ID of the vpn gateway.
         /// </summary>
         public readonly string VpnGatewayId;
 

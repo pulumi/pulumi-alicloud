@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Emr.Outputs
     public sealed class GetClustersClusterAccessInfoZkLinkResult
     {
         /// <summary>
-        /// The access link address of ZooKeeper.
+        /// (String) The access link address of ZooKeeper.
         /// </summary>
         public readonly string Link;
         /// <summary>
-        /// The port of ZooKeeper.
+        /// (String) The port of ZooKeeper.
         /// </summary>
         public readonly string Port;
 

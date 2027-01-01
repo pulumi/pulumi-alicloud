@@ -42,9 +42,11 @@ class CollectionPolicyArgs:
                - Its length must be between 3 and 63 characters.
         :param pulumi.Input[_builtins.str] product_code: Product code.
         :param pulumi.Input['CollectionPolicyCentralizeConfigArgs'] centralize_config: Centralized forwarding configuration. See `centralize_config` below.
-        :param pulumi.Input[_builtins.bool] centralize_enabled: Specifies whether to enable centralized forwarding. Default value: false.
+        :param pulumi.Input[_builtins.bool] centralize_enabled: Specifies whether to enable centralized forwarding. Default value: `false`.
         :param pulumi.Input['CollectionPolicyDataConfigArgs'] data_config: This parameter can be configured only when the log type is a global log type—for example, when productCode is sls. It indicates that global logs will be collected to the specified region upon initial configuration. See `data_config` below.
         :param pulumi.Input['CollectionPolicyResourceDirectoryArgs'] resource_directory: Resource Directory configuration. The account must have Resource Directory enabled and be either a management account or a delegated administrator. See `resource_directory` below.
+               
+               > **NOTE:** The SLS API does not support removing `resource_directory` from an existing policy. Removing the block from the configuration fails with an error, and subsequent plans keep showing the difference between the remote policy and the configuration until the block is added back or the policy is deleted and recreated.
         """
         pulumi.set(__self__, "data_code", data_code)
         pulumi.set(__self__, "enabled", enabled)
@@ -139,7 +141,7 @@ class CollectionPolicyArgs:
     @pulumi.getter(name="centralizeEnabled")
     def centralize_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether to enable centralized forwarding. Default value: false.
+        Specifies whether to enable centralized forwarding. Default value: `false`.
         """
         return pulumi.get(self, "centralize_enabled")
 
@@ -164,6 +166,8 @@ class CollectionPolicyArgs:
     def resource_directory(self) -> pulumi.Input[Optional['CollectionPolicyResourceDirectoryArgs']]:
         """
         Resource Directory configuration. The account must have Resource Directory enabled and be either a management account or a delegated administrator. See `resource_directory` below.
+
+        > **NOTE:** The SLS API does not support removing `resource_directory` from an existing policy. Removing the block from the configuration fails with an error, and subsequent plans keep showing the difference between the remote policy and the configuration until the block is added back or the policy is deleted and recreated.
         """
         return pulumi.get(self, "resource_directory")
 
@@ -188,7 +192,7 @@ class _CollectionPolicyState:
         Input properties used for looking up and filtering CollectionPolicy resources.
 
         :param pulumi.Input['CollectionPolicyCentralizeConfigArgs'] centralize_config: Centralized forwarding configuration. See `centralize_config` below.
-        :param pulumi.Input[_builtins.bool] centralize_enabled: Specifies whether to enable centralized forwarding. Default value: false.
+        :param pulumi.Input[_builtins.bool] centralize_enabled: Specifies whether to enable centralized forwarding. Default value: `false`.
         :param pulumi.Input[_builtins.str] data_code: Log type code.
         :param pulumi.Input['CollectionPolicyDataConfigArgs'] data_config: This parameter can be configured only when the log type is a global log type—for example, when productCode is sls. It indicates that global logs will be collected to the specified region upon initial configuration. See `data_config` below.
         :param pulumi.Input[_builtins.bool] enabled: Whether enabled.
@@ -199,6 +203,8 @@ class _CollectionPolicyState:
                - Its length must be between 3 and 63 characters.
         :param pulumi.Input[_builtins.str] product_code: Product code.
         :param pulumi.Input['CollectionPolicyResourceDirectoryArgs'] resource_directory: Resource Directory configuration. The account must have Resource Directory enabled and be either a management account or a delegated administrator. See `resource_directory` below.
+               
+               > **NOTE:** The SLS API does not support removing `resource_directory` from an existing policy. Removing the block from the configuration fails with an error, and subsequent plans keep showing the difference between the remote policy and the configuration until the block is added back or the policy is deleted and recreated.
         """
         if centralize_config is not None:
             pulumi.set(__self__, "centralize_config", centralize_config)
@@ -235,7 +241,7 @@ class _CollectionPolicyState:
     @pulumi.getter(name="centralizeEnabled")
     def centralize_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether to enable centralized forwarding. Default value: false.
+        Specifies whether to enable centralized forwarding. Default value: `false`.
         """
         return pulumi.get(self, "centralize_enabled")
 
@@ -323,6 +329,8 @@ class _CollectionPolicyState:
     def resource_directory(self) -> pulumi.Input[Optional['CollectionPolicyResourceDirectoryArgs']]:
         """
         Resource Directory configuration. The account must have Resource Directory enabled and be either a management account or a delegated administrator. See `resource_directory` below.
+
+        > **NOTE:** The SLS API does not support removing `resource_directory` from an existing policy. Removing the block from the configuration fails with an error, and subsequent plans keep showing the difference between the remote policy and the configuration until the block is added back or the policy is deleted and recreated.
         """
         return pulumi.get(self, "resource_directory")
 
@@ -352,7 +360,7 @@ class CollectionPolicy(pulumi.CustomResource):
 
         Orchestration policies for cloud product log collection.
 
-        For information about Log Service (SLS) Collection Policy and how to use it, see [What is Collection Policy](https://www.alibabacloud.com/help/zh/sls/developer-reference/api-sls-2020-12-30-upsertcollectionpolicy).
+        For information about Log Service (SLS) Collection Policy and how to use it, see [What is Collection Policy](https://www.alibabacloud.com/help/en/sls/developer-reference/api-sls-2020-12-30-upsertcollectionpolicy).
 
         > **NOTE:** Available since v1.232.0.
 
@@ -389,22 +397,6 @@ class CollectionPolicy(pulumi.CustomResource):
                     name,
                     default["result"],
                 ]).result)
-        update01 = alicloud.log.Project("update_01",
-            description=name,
-            project_name=std.format(input="%s2%s",
-                args=[
-                    name,
-                    default["result"],
-                ]).result)
-        logstore002 = alicloud.log.Store("logstore002",
-            retention_period=30,
-            shard_count=2,
-            project_name=update01.project_name,
-            logstore_name=std.format(input="%s2%s",
-                args=[
-                    name,
-                    default["result"],
-                ]).result)
         default_collection_policy = alicloud.sls.CollectionPolicy("default",
             policy_config={
                 "resource_mode": "all",
@@ -413,7 +405,8 @@ class CollectionPolicy(pulumi.CustomResource):
             data_code="metering_log",
             centralize_enabled=True,
             product_code="oss",
-            policy_name="xc-example-oss-01",
+            policy_name=std.format(input="xc-example-oss-%s",
+                args=[default["result"]]).result,
             enabled=True,
             data_config={
                 "data_region": "cn-hangzhou",
@@ -425,8 +418,7 @@ class CollectionPolicy(pulumi.CustomResource):
                 "dest_logstore": logstore_create01.logstore_name,
             },
             resource_directory={
-                "account_group_type": "custom",
-                "members": ["1936728897040477"],
+                "account_group_type": "all",
             })
         ```
 
@@ -445,38 +437,6 @@ class CollectionPolicy(pulumi.CustomResource):
         default = random.Integer("default",
             min=10000,
             max=99999)
-        project_create01 = alicloud.log.Project("project_create_01",
-            description=name,
-            project_name=std.format(input="%s1%s",
-                args=[
-                    name,
-                    default["result"],
-                ]).result)
-        logstore_create01 = alicloud.log.Store("logstore_create_01",
-            retention_period=30,
-            shard_count=2,
-            project_name=project_create01.project_name,
-            logstore_name=std.format(input="%s1%s",
-                args=[
-                    name,
-                    default["result"],
-                ]).result)
-        update01 = alicloud.log.Project("update_01",
-            description=name,
-            project_name=std.format(input="%s2%s",
-                args=[
-                    name,
-                    default["result"],
-                ]).result)
-        logstore002 = alicloud.log.Store("logstore002",
-            retention_period=30,
-            shard_count=2,
-            project_name=update01.project_name,
-            logstore_name=std.format(input="%s2%s",
-                args=[
-                    name,
-                    default["result"],
-                ]).result)
         bucket = alicloud.oss.Bucket("bucket", bucket=std.format(input="%s1%s",
             args=[
                 name,
@@ -490,7 +450,8 @@ class CollectionPolicy(pulumi.CustomResource):
             data_code="access_log",
             centralize_enabled=False,
             product_code="oss",
-            policy_name="xc-example-oss-01",
+            policy_name=std.format(input="xc-example-oss-%s",
+                args=[default["result"]]).result,
             enabled=True)
         ```
 
@@ -508,7 +469,7 @@ class CollectionPolicy(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union['CollectionPolicyCentralizeConfigArgs', 'CollectionPolicyCentralizeConfigArgsDict', 'outputs.CollectionPolicyCentralizeConfig']] centralize_config: Centralized forwarding configuration. See `centralize_config` below.
-        :param pulumi.Input[_builtins.bool] centralize_enabled: Specifies whether to enable centralized forwarding. Default value: false.
+        :param pulumi.Input[_builtins.bool] centralize_enabled: Specifies whether to enable centralized forwarding. Default value: `false`.
         :param pulumi.Input[_builtins.str] data_code: Log type code.
         :param pulumi.Input[Union['CollectionPolicyDataConfigArgs', 'CollectionPolicyDataConfigArgsDict', 'outputs.CollectionPolicyDataConfig']] data_config: This parameter can be configured only when the log type is a global log type—for example, when productCode is sls. It indicates that global logs will be collected to the specified region upon initial configuration. See `data_config` below.
         :param pulumi.Input[_builtins.bool] enabled: Whether enabled.
@@ -519,6 +480,8 @@ class CollectionPolicy(pulumi.CustomResource):
                - Its length must be between 3 and 63 characters.
         :param pulumi.Input[_builtins.str] product_code: Product code.
         :param pulumi.Input[Union['CollectionPolicyResourceDirectoryArgs', 'CollectionPolicyResourceDirectoryArgsDict', 'outputs.CollectionPolicyResourceDirectory']] resource_directory: Resource Directory configuration. The account must have Resource Directory enabled and be either a management account or a delegated administrator. See `resource_directory` below.
+               
+               > **NOTE:** The SLS API does not support removing `resource_directory` from an existing policy. Removing the block from the configuration fails with an error, and subsequent plans keep showing the difference between the remote policy and the configuration until the block is added back or the policy is deleted and recreated.
         """
         ...
     @overload
@@ -531,7 +494,7 @@ class CollectionPolicy(pulumi.CustomResource):
 
         Orchestration policies for cloud product log collection.
 
-        For information about Log Service (SLS) Collection Policy and how to use it, see [What is Collection Policy](https://www.alibabacloud.com/help/zh/sls/developer-reference/api-sls-2020-12-30-upsertcollectionpolicy).
+        For information about Log Service (SLS) Collection Policy and how to use it, see [What is Collection Policy](https://www.alibabacloud.com/help/en/sls/developer-reference/api-sls-2020-12-30-upsertcollectionpolicy).
 
         > **NOTE:** Available since v1.232.0.
 
@@ -568,22 +531,6 @@ class CollectionPolicy(pulumi.CustomResource):
                     name,
                     default["result"],
                 ]).result)
-        update01 = alicloud.log.Project("update_01",
-            description=name,
-            project_name=std.format(input="%s2%s",
-                args=[
-                    name,
-                    default["result"],
-                ]).result)
-        logstore002 = alicloud.log.Store("logstore002",
-            retention_period=30,
-            shard_count=2,
-            project_name=update01.project_name,
-            logstore_name=std.format(input="%s2%s",
-                args=[
-                    name,
-                    default["result"],
-                ]).result)
         default_collection_policy = alicloud.sls.CollectionPolicy("default",
             policy_config={
                 "resource_mode": "all",
@@ -592,7 +539,8 @@ class CollectionPolicy(pulumi.CustomResource):
             data_code="metering_log",
             centralize_enabled=True,
             product_code="oss",
-            policy_name="xc-example-oss-01",
+            policy_name=std.format(input="xc-example-oss-%s",
+                args=[default["result"]]).result,
             enabled=True,
             data_config={
                 "data_region": "cn-hangzhou",
@@ -604,8 +552,7 @@ class CollectionPolicy(pulumi.CustomResource):
                 "dest_logstore": logstore_create01.logstore_name,
             },
             resource_directory={
-                "account_group_type": "custom",
-                "members": ["1936728897040477"],
+                "account_group_type": "all",
             })
         ```
 
@@ -624,38 +571,6 @@ class CollectionPolicy(pulumi.CustomResource):
         default = random.Integer("default",
             min=10000,
             max=99999)
-        project_create01 = alicloud.log.Project("project_create_01",
-            description=name,
-            project_name=std.format(input="%s1%s",
-                args=[
-                    name,
-                    default["result"],
-                ]).result)
-        logstore_create01 = alicloud.log.Store("logstore_create_01",
-            retention_period=30,
-            shard_count=2,
-            project_name=project_create01.project_name,
-            logstore_name=std.format(input="%s1%s",
-                args=[
-                    name,
-                    default["result"],
-                ]).result)
-        update01 = alicloud.log.Project("update_01",
-            description=name,
-            project_name=std.format(input="%s2%s",
-                args=[
-                    name,
-                    default["result"],
-                ]).result)
-        logstore002 = alicloud.log.Store("logstore002",
-            retention_period=30,
-            shard_count=2,
-            project_name=update01.project_name,
-            logstore_name=std.format(input="%s2%s",
-                args=[
-                    name,
-                    default["result"],
-                ]).result)
         bucket = alicloud.oss.Bucket("bucket", bucket=std.format(input="%s1%s",
             args=[
                 name,
@@ -669,7 +584,8 @@ class CollectionPolicy(pulumi.CustomResource):
             data_code="access_log",
             centralize_enabled=False,
             product_code="oss",
-            policy_name="xc-example-oss-01",
+            policy_name=std.format(input="xc-example-oss-%s",
+                args=[default["result"]]).result,
             enabled=True)
         ```
 
@@ -763,7 +679,7 @@ class CollectionPolicy(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union['CollectionPolicyCentralizeConfigArgs', 'CollectionPolicyCentralizeConfigArgsDict', 'outputs.CollectionPolicyCentralizeConfig']] centralize_config: Centralized forwarding configuration. See `centralize_config` below.
-        :param pulumi.Input[_builtins.bool] centralize_enabled: Specifies whether to enable centralized forwarding. Default value: false.
+        :param pulumi.Input[_builtins.bool] centralize_enabled: Specifies whether to enable centralized forwarding. Default value: `false`.
         :param pulumi.Input[_builtins.str] data_code: Log type code.
         :param pulumi.Input[Union['CollectionPolicyDataConfigArgs', 'CollectionPolicyDataConfigArgsDict', 'outputs.CollectionPolicyDataConfig']] data_config: This parameter can be configured only when the log type is a global log type—for example, when productCode is sls. It indicates that global logs will be collected to the specified region upon initial configuration. See `data_config` below.
         :param pulumi.Input[_builtins.bool] enabled: Whether enabled.
@@ -774,6 +690,8 @@ class CollectionPolicy(pulumi.CustomResource):
                - Its length must be between 3 and 63 characters.
         :param pulumi.Input[_builtins.str] product_code: Product code.
         :param pulumi.Input[Union['CollectionPolicyResourceDirectoryArgs', 'CollectionPolicyResourceDirectoryArgsDict', 'outputs.CollectionPolicyResourceDirectory']] resource_directory: Resource Directory configuration. The account must have Resource Directory enabled and be either a management account or a delegated administrator. See `resource_directory` below.
+               
+               > **NOTE:** The SLS API does not support removing `resource_directory` from an existing policy. Removing the block from the configuration fails with an error, and subsequent plans keep showing the difference between the remote policy and the configuration until the block is added back or the policy is deleted and recreated.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -824,9 +742,9 @@ class CollectionPolicy(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="centralizeEnabled")
-    def centralize_enabled(self) -> pulumi.Output[Optional[_builtins.bool]]:
+    def centralize_enabled(self) -> pulumi.Output[_builtins.bool]:
         """
-        Specifies whether to enable centralized forwarding. Default value: false.
+        Specifies whether to enable centralized forwarding. Default value: `false`.
         """
         return pulumi.get(self, "centralize_enabled")
 
@@ -883,9 +801,11 @@ class CollectionPolicy(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="resourceDirectory")
-    def resource_directory(self) -> pulumi.Output['outputs.CollectionPolicyResourceDirectory']:
+    def resource_directory(self) -> pulumi.Output[Optional['outputs.CollectionPolicyResourceDirectory']]:
         """
         Resource Directory configuration. The account must have Resource Directory enabled and be either a management account or a delegated administrator. See `resource_directory` below.
+
+        > **NOTE:** The SLS API does not support removing `resource_directory` from an existing policy. Removing the block from the configuration fails with an error, and subsequent plans keep showing the difference between the remote policy and the configuration until the block is added back or the policy is deleted and recreated.
         """
         return pulumi.get(self, "resource_directory")
 

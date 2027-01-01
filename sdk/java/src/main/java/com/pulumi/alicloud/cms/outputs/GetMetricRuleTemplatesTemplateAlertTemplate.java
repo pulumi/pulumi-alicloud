@@ -13,7 +13,7 @@ import java.util.Objects;
 @CustomType
 public final class GetMetricRuleTemplatesTemplateAlertTemplate {
     /**
-     * @return The abbreviation of the service name. Valid values: `ecs`, `rds`, `ads`, `slb`, `vpc`, `apigateway`, `cdn`, `cs`, `dcdn`, `ddos`, `eip`, `elasticsearch`, `emr`, `ess`, `hbase`, `iotEdge`, `kvstoreSharding`, `kvstoreSplitrw`, `kvstoreStandard`, `memcache`, `mns`, `mongodb`, `mongodbCluster`, `mongodbSharding`, `mqTopic`, `ocs`, `opensearch`, `oss`, `polardb`, `petadata`, `scdn`, `sharebandwidthpackages`, `sls`, `vpn`.
+     * @return (String) The abbreviation of the service name. Valid values: `ecs`, `rds`, `ads`, `slb`, `vpc`, `apigateway`, `cdn`, `cs`, `dcdn`, `ddos`, `eip`, `elasticsearch`, `emr`, `ess`, `hbase`, `iotEdge`, `kvstoreSharding`, `kvstoreSplitrw`, `kvstoreStandard`, `memcache`, `mns`, `mongodb`, `mongodbCluster`, `mongodbSharding`, `mqTopic`, `ocs`, `opensearch`, `oss`, `polardb`, `petadata`, `scdn`, `sharebandwidthpackages`, `sls`, `vpn`.
      * 
      */
     private String category;
@@ -23,30 +23,34 @@ public final class GetMetricRuleTemplatesTemplateAlertTemplate {
      */
     private List<GetMetricRuleTemplatesTemplateAlertTemplateEscalation> escalations;
     /**
-     * @return The name of the metric.
+     * @return (String) The name of the metric.
      * 
      */
     private String metricName;
     /**
-     * @return The namespace of the service.
+     * @return (String) The namespace of the service.
      * 
      */
     private String namespace;
     /**
-     * @return The name of the alert rule.
+     * @return (String) The name of the alert rule.
      * 
      */
     private String ruleName;
+    /**
+     * @return (String) The extended dimension options of the alert.
+     * 
+     */
     private String selector;
     /**
-     * @return The callback URL to which a POST request is sent when an alert is triggered based on the alert rule.
+     * @return (String) The callback URL to which a POST request is sent when an alert is triggered based on the alert rule.
      * 
      */
     private String webhook;
 
     private GetMetricRuleTemplatesTemplateAlertTemplate() {}
     /**
-     * @return The abbreviation of the service name. Valid values: `ecs`, `rds`, `ads`, `slb`, `vpc`, `apigateway`, `cdn`, `cs`, `dcdn`, `ddos`, `eip`, `elasticsearch`, `emr`, `ess`, `hbase`, `iotEdge`, `kvstoreSharding`, `kvstoreSplitrw`, `kvstoreStandard`, `memcache`, `mns`, `mongodb`, `mongodbCluster`, `mongodbSharding`, `mqTopic`, `ocs`, `opensearch`, `oss`, `polardb`, `petadata`, `scdn`, `sharebandwidthpackages`, `sls`, `vpn`.
+     * @return (String) The abbreviation of the service name. Valid values: `ecs`, `rds`, `ads`, `slb`, `vpc`, `apigateway`, `cdn`, `cs`, `dcdn`, `ddos`, `eip`, `elasticsearch`, `emr`, `ess`, `hbase`, `iotEdge`, `kvstoreSharding`, `kvstoreSplitrw`, `kvstoreStandard`, `memcache`, `mns`, `mongodb`, `mongodbCluster`, `mongodbSharding`, `mqTopic`, `ocs`, `opensearch`, `oss`, `polardb`, `petadata`, `scdn`, `sharebandwidthpackages`, `sls`, `vpn`.
      * 
      */
     public String category() {
@@ -60,31 +64,35 @@ public final class GetMetricRuleTemplatesTemplateAlertTemplate {
         return this.escalations;
     }
     /**
-     * @return The name of the metric.
+     * @return (String) The name of the metric.
      * 
      */
     public String metricName() {
         return this.metricName;
     }
     /**
-     * @return The namespace of the service.
+     * @return (String) The namespace of the service.
      * 
      */
     public String namespace() {
         return this.namespace;
     }
     /**
-     * @return The name of the alert rule.
+     * @return (String) The name of the alert rule.
      * 
      */
     public String ruleName() {
         return this.ruleName;
     }
+    /**
+     * @return (String) The extended dimension options of the alert.
+     * 
+     */
     public String selector() {
         return this.selector;
     }
     /**
-     * @return The callback URL to which a POST request is sent when an alert is triggered based on the alert rule.
+     * @return (String) The callback URL to which a POST request is sent when an alert is triggered based on the alert rule.
      * 
      */
     public String webhook() {

@@ -124,7 +124,7 @@ namespace Pulumi.AliCloud.Kms
         private List<string>? _ids;
 
         /// <summary>
-        /// A list of KMS aliases IDs. The value is same as KMS alias_name.
+        /// A list of KMS aliases IDs. The value is same as KMS `AliasName`.
         /// </summary>
         public List<string> Ids
         {
@@ -156,7 +156,7 @@ namespace Pulumi.AliCloud.Kms
         private InputList<string>? _ids;
 
         /// <summary>
-        /// A list of KMS aliases IDs. The value is same as KMS alias_name.
+        /// A list of KMS aliases IDs. The value is same as KMS `AliasName`.
         /// </summary>
         public InputList<string> Ids
         {
@@ -187,7 +187,7 @@ namespace Pulumi.AliCloud.Kms
     public sealed class GetAliasesResult
     {
         /// <summary>
-        /// A list of KMS User alias. Each element contains the following attributes:
+        /// A list of KMS User alias.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAliasesAliasResult> Aliases;
         /// <summary>
@@ -195,12 +195,12 @@ namespace Pulumi.AliCloud.Kms
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of kms aliases IDs. The value is same as KMS alias_name.
+        /// (List) A list of kms aliases IDs. The value is same as KMS `AliasName`.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of KMS alias name.
+        /// (List) A list of KMS alias name.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;

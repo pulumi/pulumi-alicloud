@@ -94,7 +94,7 @@ namespace Pulumi.AliCloud.Dms
         public Output<ImmutableArray<string>> RoleNames { get; private set; } = null!;
 
         /// <summary>
-        /// The state of DMS Enterprise User. Valid values: `NORMAL`, `DISABLE`.
+        /// The state of DMS Enterprise User. Valid values: `NORMAL`, `DISABLE`. Default Value: `NORMAL`.
         /// </summary>
         [Output("status")]
         public Output<string?> Status { get; private set; } = null!;
@@ -201,7 +201,7 @@ namespace Pulumi.AliCloud.Dms
         }
 
         /// <summary>
-        /// The state of DMS Enterprise User. Valid values: `NORMAL`, `DISABLE`.
+        /// The state of DMS Enterprise User. Valid values: `NORMAL`, `DISABLE`. Default Value: `NORMAL`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -270,7 +270,7 @@ namespace Pulumi.AliCloud.Dms
         }
 
         /// <summary>
-        /// The state of DMS Enterprise User. Valid values: `NORMAL`, `DISABLE`.
+        /// The state of DMS Enterprise User. Valid values: `NORMAL`, `DISABLE`. Default Value: `NORMAL`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

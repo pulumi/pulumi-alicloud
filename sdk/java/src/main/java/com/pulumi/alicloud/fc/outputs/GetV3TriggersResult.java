@@ -21,19 +21,19 @@ public final class GetV3TriggersResult {
      */
     private String id;
     /**
-     * @return A list of Trigger IDs.
+     * @return (List) A list of Trigger IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of name of Triggers.
+     * @return (List) A list of name of Triggers.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return A list of Trigger Entries. Each element contains the following attributes:
+     * @return A list of Trigger Entries.
      * 
      */
     private List<GetV3TriggersTrigger> triggers;
@@ -50,7 +50,7 @@ public final class GetV3TriggersResult {
         return this.id;
     }
     /**
-     * @return A list of Trigger IDs.
+     * @return (List) A list of Trigger IDs.
      * 
      */
     public List<String> ids() {
@@ -60,7 +60,7 @@ public final class GetV3TriggersResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of name of Triggers.
+     * @return (List) A list of name of Triggers.
      * 
      */
     public List<String> names() {
@@ -70,7 +70,7 @@ public final class GetV3TriggersResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of Trigger Entries. Each element contains the following attributes:
+     * @return A list of Trigger Entries.
      * 
      */
     public List<GetV3TriggersTrigger> triggers() {

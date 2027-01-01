@@ -18,6 +18,10 @@ namespace Pulumi.AliCloud.CloudFirewall
     /// 
     /// &gt; **NOTE:** Available since v1.269.0.
     /// 
+    /// &gt; **NOTE:** The billing method of an existing Cloud Firewall instance cannot be converted through the API or Terraform. To convert a `PayAsYouGo` instance to `Subscription`, perform the smooth conversion in the [Cloud Firewall console](https://www.alibabacloud.com/help/en/cloud-firewall/cloudfirewall/product-overview/smoothly-change-the-billing-method-between-pay-as-you-go-and-subscription) (**Overview** &gt; **More** &gt; **Convert Pay-As-You-Go to Subscription**). Changing `PaymentType` on an existing instance that has not been converted returns an error, and the instance is never destroyed or recreated. When `PaymentType` changes together with `ProductType` or `Spec` (both ForceNew), the change is rejected during planning instead of planning a replacement. After the conversion, update `PaymentType`, `ProductType` and `Spec` in the configuration to match the converted instance (the instance ID is retained), or import the converted instance with `pulumi import`, and then run `pulumi preview` to confirm that no changes are pending. Changing only `Spec` or only `ProductType` still replaces the instance.
+    /// 
+    /// &gt; **NOTE:** Destroying an instance releases it immediately and cannot be undone. A `PayAsYouGo` instance is released through the Cloud Firewall `ReleasePostInstance` API. A `Subscription` instance is unsubscribed through the BSS `RefundInstance` API with immediate release, so the unused part of the subscription is refunded according to the [unsubscription rules](https://www.alibabacloud.com/help/en/user-center/cancel-subscription/). If the refund is rejected, for example because the instance is not eligible for a refund, the refund quota is exhausted or the instance has an unsettled order, `terraform destroy` fails and the instance is kept so that the state still matches the cloud.
+    /// 
     /// ## Example Usage
     /// 
     /// Basic Usage
@@ -61,31 +65,37 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Output<bool> CfwLog { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time.
+        /// (String) The creation time.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
 
         /// <summary>
-        /// The end time.
+        /// (String) The end time.
         /// </summary>
         [Output("endTime")]
         public Output<string> EndTime { get; private set; } = null!;
 
         /// <summary>
-        /// The type of modification. Valid values: `Upgrade`, `Downgrade`. **NOTE:** The `ModifyType` is required when you execute an update operation.
+        /// The type of modification. Valid values: `Upgrade`, `Downgrade`.
+        /// 
+        /// &gt; **NOTE:** The `ModifyType` is required when you execute an update operation.
         /// </summary>
         [Output("modifyType")]
         public Output<string?> ModifyType { get; private set; } = null!;
 
         /// <summary>
         /// The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
+        /// 
+        /// &gt; **NOTE:** The billing method of an existing instance cannot be converted through the API. Changing this value on an existing instance is rejected unless the instance has already been converted to the target billing method in the Cloud Firewall console; in that case the state is aligned with the converted instance without destroying or recreating it. A change of this value combined with a change of `ProductType` or `Spec` is rejected during planning, so no replacement is planned.
         /// </summary>
         [Output("paymentType")]
         public Output<string> PaymentType { get; private set; } = null!;
 
         /// <summary>
-        /// The prepaid period. **NOTE:** If `PaymentType` is set to `Subscription`, `Period` is required.
+        /// The prepaid period, in months. Supported values: integer months; for annual billing products, the value must be a multiple of `12`.
+        /// 
+        /// &gt; **NOTE:** If `PaymentType` is set to `Subscription`, `Period` is required.
         /// </summary>
         [Output("period")]
         public Output<int?> Period { get; private set; } = null!;
@@ -103,13 +113,15 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Output<string> ProductType { get; private set; } = null!;
 
         /// <summary>
-        /// The release time.
+        /// (String) The release time.
         /// </summary>
         [Output("releaseTime")]
         public Output<string> ReleaseTime { get; private set; } = null!;
 
         /// <summary>
-        /// The auto-renewal duration. **NOTE:** `RenewalDuration` takes effect only if `PaymentType` is set to `Subscription`, and `RenewalStatus` is set to `AutoRenewal`.
+        /// The auto-renewal duration.
+        /// 
+        /// &gt; **NOTE:** `RenewalDuration` takes effect only if `PaymentType` is set to `Subscription`, and `RenewalStatus` is set to `AutoRenewal`.
         /// </summary>
         [Output("renewalDuration")]
         public Output<int?> RenewalDuration { get; private set; } = null!;
@@ -139,18 +151,20 @@ namespace Pulumi.AliCloud.CloudFirewall
 
         /// <summary>
         /// The edition of the Cloud Firewall instance. Valid values: `PaygVersion`, `PremiumVersion`, `EnterpriseVersion`,`UltimateVersion`.
+        /// 
+        /// &gt; **NOTE:** Changing `Spec` replaces the instance; an in-place edition change of an existing instance is not supported through this resource.
         /// </summary>
         [Output("spec")]
         public Output<string> Spec { get; private set; } = null!;
 
         /// <summary>
-        /// The status of Cloud Firewall Instance.
+        /// (String) The status of Cloud Firewall Instance.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
-        /// The user status of Cloud Firewall Instance.
+        /// (String) The user status of Cloud Firewall Instance.
         /// </summary>
         [Output("userStatus")]
         public Output<string> UserStatus { get; private set; } = null!;
@@ -208,19 +222,25 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Input<bool>? CfwLog { get; set; }
 
         /// <summary>
-        /// The type of modification. Valid values: `Upgrade`, `Downgrade`. **NOTE:** The `ModifyType` is required when you execute an update operation.
+        /// The type of modification. Valid values: `Upgrade`, `Downgrade`.
+        /// 
+        /// &gt; **NOTE:** The `ModifyType` is required when you execute an update operation.
         /// </summary>
         [Input("modifyType")]
         public Input<string>? ModifyType { get; set; }
 
         /// <summary>
         /// The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
+        /// 
+        /// &gt; **NOTE:** The billing method of an existing instance cannot be converted through the API. Changing this value on an existing instance is rejected unless the instance has already been converted to the target billing method in the Cloud Firewall console; in that case the state is aligned with the converted instance without destroying or recreating it. A change of this value combined with a change of `ProductType` or `Spec` is rejected during planning, so no replacement is planned.
         /// </summary>
         [Input("paymentType", required: true)]
         public Input<string> PaymentType { get; set; } = null!;
 
         /// <summary>
-        /// The prepaid period. **NOTE:** If `PaymentType` is set to `Subscription`, `Period` is required.
+        /// The prepaid period, in months. Supported values: integer months; for annual billing products, the value must be a multiple of `12`.
+        /// 
+        /// &gt; **NOTE:** If `PaymentType` is set to `Subscription`, `Period` is required.
         /// </summary>
         [Input("period")]
         public Input<int>? Period { get; set; }
@@ -238,7 +258,9 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Input<string> ProductType { get; set; } = null!;
 
         /// <summary>
-        /// The auto-renewal duration. **NOTE:** `RenewalDuration` takes effect only if `PaymentType` is set to `Subscription`, and `RenewalStatus` is set to `AutoRenewal`.
+        /// The auto-renewal duration.
+        /// 
+        /// &gt; **NOTE:** `RenewalDuration` takes effect only if `PaymentType` is set to `Subscription`, and `RenewalStatus` is set to `AutoRenewal`.
         /// </summary>
         [Input("renewalDuration")]
         public Input<int>? RenewalDuration { get; set; }
@@ -268,6 +290,8 @@ namespace Pulumi.AliCloud.CloudFirewall
 
         /// <summary>
         /// The edition of the Cloud Firewall instance. Valid values: `PaygVersion`, `PremiumVersion`, `EnterpriseVersion`,`UltimateVersion`.
+        /// 
+        /// &gt; **NOTE:** Changing `Spec` replaces the instance; an in-place edition change of an existing instance is not supported through this resource.
         /// </summary>
         [Input("spec", required: true)]
         public Input<string> Spec { get; set; } = null!;
@@ -287,31 +311,37 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Input<bool>? CfwLog { get; set; }
 
         /// <summary>
-        /// The creation time.
+        /// (String) The creation time.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
 
         /// <summary>
-        /// The end time.
+        /// (String) The end time.
         /// </summary>
         [Input("endTime")]
         public Input<string>? EndTime { get; set; }
 
         /// <summary>
-        /// The type of modification. Valid values: `Upgrade`, `Downgrade`. **NOTE:** The `ModifyType` is required when you execute an update operation.
+        /// The type of modification. Valid values: `Upgrade`, `Downgrade`.
+        /// 
+        /// &gt; **NOTE:** The `ModifyType` is required when you execute an update operation.
         /// </summary>
         [Input("modifyType")]
         public Input<string>? ModifyType { get; set; }
 
         /// <summary>
         /// The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
+        /// 
+        /// &gt; **NOTE:** The billing method of an existing instance cannot be converted through the API. Changing this value on an existing instance is rejected unless the instance has already been converted to the target billing method in the Cloud Firewall console; in that case the state is aligned with the converted instance without destroying or recreating it. A change of this value combined with a change of `ProductType` or `Spec` is rejected during planning, so no replacement is planned.
         /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
 
         /// <summary>
-        /// The prepaid period. **NOTE:** If `PaymentType` is set to `Subscription`, `Period` is required.
+        /// The prepaid period, in months. Supported values: integer months; for annual billing products, the value must be a multiple of `12`.
+        /// 
+        /// &gt; **NOTE:** If `PaymentType` is set to `Subscription`, `Period` is required.
         /// </summary>
         [Input("period")]
         public Input<int>? Period { get; set; }
@@ -329,13 +359,15 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Input<string>? ProductType { get; set; }
 
         /// <summary>
-        /// The release time.
+        /// (String) The release time.
         /// </summary>
         [Input("releaseTime")]
         public Input<string>? ReleaseTime { get; set; }
 
         /// <summary>
-        /// The auto-renewal duration. **NOTE:** `RenewalDuration` takes effect only if `PaymentType` is set to `Subscription`, and `RenewalStatus` is set to `AutoRenewal`.
+        /// The auto-renewal duration.
+        /// 
+        /// &gt; **NOTE:** `RenewalDuration` takes effect only if `PaymentType` is set to `Subscription`, and `RenewalStatus` is set to `AutoRenewal`.
         /// </summary>
         [Input("renewalDuration")]
         public Input<int>? RenewalDuration { get; set; }
@@ -365,18 +397,20 @@ namespace Pulumi.AliCloud.CloudFirewall
 
         /// <summary>
         /// The edition of the Cloud Firewall instance. Valid values: `PaygVersion`, `PremiumVersion`, `EnterpriseVersion`,`UltimateVersion`.
+        /// 
+        /// &gt; **NOTE:** Changing `Spec` replaces the instance; an in-place edition change of an existing instance is not supported through this resource.
         /// </summary>
         [Input("spec")]
         public Input<string>? Spec { get; set; }
 
         /// <summary>
-        /// The status of Cloud Firewall Instance.
+        /// (String) The status of Cloud Firewall Instance.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// The user status of Cloud Firewall Instance.
+        /// (String) The user status of Cloud Firewall Instance.
         /// </summary>
         [Input("userStatus")]
         public Input<string>? UserStatus { get; set; }

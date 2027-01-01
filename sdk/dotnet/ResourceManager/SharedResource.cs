@@ -85,7 +85,7 @@ namespace Pulumi.AliCloud.ResourceManager
     public partial class SharedResource : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The time when the shared resource was associated with the resource share.
+        /// (String) The time when the shared resource was associated with the resource share.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -107,7 +107,7 @@ namespace Pulumi.AliCloud.ResourceManager
         /// <summary>
         /// Associated resource ARN.
         /// 
-        /// &gt; **NOTE:**  This parameter is not available when the association type 'AssociationType' is the resource consumer 'Target'.
+        /// &gt; **NOTE:**  This parameter is not available when the association type `AssociationType` is the resource consumer `Target`.
         /// </summary>
         [Output("resourceArn")]
         public Output<string> ResourceArn { get; private set; } = null!;
@@ -137,7 +137,7 @@ namespace Pulumi.AliCloud.ResourceManager
         public Output<string> ResourceType { get; private set; } = null!;
 
         /// <summary>
-        /// The association status.
+        /// (String) The association status.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -205,7 +205,7 @@ namespace Pulumi.AliCloud.ResourceManager
         /// <summary>
         /// Associated resource ARN.
         /// 
-        /// &gt; **NOTE:**  This parameter is not available when the association type 'AssociationType' is the resource consumer 'Target'.
+        /// &gt; **NOTE:**  This parameter is not available when the association type `AssociationType` is the resource consumer `Target`.
         /// </summary>
         [Input("resourceArn")]
         public Input<string>? ResourceArn { get; set; }
@@ -243,7 +243,7 @@ namespace Pulumi.AliCloud.ResourceManager
     public sealed class SharedResourceState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The time when the shared resource was associated with the resource share.
+        /// (String) The time when the shared resource was associated with the resource share.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -265,7 +265,7 @@ namespace Pulumi.AliCloud.ResourceManager
         /// <summary>
         /// Associated resource ARN.
         /// 
-        /// &gt; **NOTE:**  This parameter is not available when the association type 'AssociationType' is the resource consumer 'Target'.
+        /// &gt; **NOTE:**  This parameter is not available when the association type `AssociationType` is the resource consumer `Target`.
         /// </summary>
         [Input("resourceArn")]
         public Input<string>? ResourceArn { get; set; }
@@ -295,7 +295,7 @@ namespace Pulumi.AliCloud.ResourceManager
         public Input<string>? ResourceType { get; set; }
 
         /// <summary>
-        /// The association status.
+        /// (String) The association status.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.FC.Outputs
     public sealed class GetServicesServiceNasConfigResult
     {
         /// <summary>
-        /// The group id of the NAS file system.
+        /// (Int) The group id of the NAS file system.
         /// </summary>
         public readonly int GroupId;
         /// <summary>
-        /// The mount points configuration, including following attributes:
+        /// The mount points configuration.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetServicesServiceNasConfigMountPointResult> MountPoints;
         /// <summary>
-        /// The user id of the NAS file system.
+        /// (Int) The user id of the NAS file system.
         /// </summary>
         public readonly int UserId;
 

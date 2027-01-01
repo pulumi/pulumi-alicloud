@@ -33,14 +33,14 @@ public final class VersionArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
      * 
      */
     @Import(name="originVersion", required=true)
     private Output<Integer> originVersion;
 
     /**
-     * @return The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+     * @return The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
      * 
      */
     public Output<Integer> originVersion() {
@@ -110,7 +110,7 @@ public final class VersionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param originVersion The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+         * @param originVersion The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
          * 
          * @return builder
          * 
@@ -121,7 +121,7 @@ public final class VersionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param originVersion The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+         * @param originVersion The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
          * 
          * @return builder
          * 

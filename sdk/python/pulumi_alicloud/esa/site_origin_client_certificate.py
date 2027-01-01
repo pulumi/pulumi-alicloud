@@ -100,12 +100,12 @@ class _SiteOriginClientCertificateState:
         Input properties used for looking up and filtering SiteOriginClientCertificate resources.
 
         :param pulumi.Input[_builtins.str] certificate: The certificate content.
-        :param pulumi.Input[_builtins.str] create_time: The time when the certificate was created.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the certificate was created.
         :param pulumi.Input[_builtins.str] private_key: The private key of the certificate.
         :param pulumi.Input[_builtins.str] site_id: Site ID.
-        :param pulumi.Input[_builtins.str] site_origin_client_certificate_id: The certificate ID on ESA.
+        :param pulumi.Input[_builtins.str] site_origin_client_certificate_id: (String) The certificate ID on ESA.
         :param pulumi.Input[_builtins.str] site_origin_client_certificate_name: The certificate name.
-        :param pulumi.Input[_builtins.str] status: The status of the certificate.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the certificate.
         """
         if certificate is not None:
             pulumi.set(__self__, "certificate", certificate)
@@ -138,7 +138,7 @@ class _SiteOriginClientCertificateState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the certificate was created.
+        (String) The time when the certificate was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -174,7 +174,7 @@ class _SiteOriginClientCertificateState:
     @pulumi.getter(name="siteOriginClientCertificateId")
     def site_origin_client_certificate_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The certificate ID on ESA.
+        (String) The certificate ID on ESA.
         """
         return pulumi.get(self, "site_origin_client_certificate_id")
 
@@ -198,7 +198,7 @@ class _SiteOriginClientCertificateState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the certificate.
+        (String) The status of the certificate.
         """
         return pulumi.get(self, "status")
 
@@ -445,12 +445,12 @@ class SiteOriginClientCertificate(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] certificate: The certificate content.
-        :param pulumi.Input[_builtins.str] create_time: The time when the certificate was created.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the certificate was created.
         :param pulumi.Input[_builtins.str] private_key: The private key of the certificate.
         :param pulumi.Input[_builtins.str] site_id: Site ID.
-        :param pulumi.Input[_builtins.str] site_origin_client_certificate_id: The certificate ID on ESA.
+        :param pulumi.Input[_builtins.str] site_origin_client_certificate_id: (String) The certificate ID on ESA.
         :param pulumi.Input[_builtins.str] site_origin_client_certificate_name: The certificate name.
-        :param pulumi.Input[_builtins.str] status: The status of the certificate.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the certificate.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -497,7 +497,7 @@ class SiteOriginClientCertificate(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when the certificate was created.
+        (String) The time when the certificate was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -521,7 +521,7 @@ class SiteOriginClientCertificate(pulumi.CustomResource):
     @pulumi.getter(name="siteOriginClientCertificateId")
     def site_origin_client_certificate_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The certificate ID on ESA.
+        (String) The certificate ID on ESA.
         """
         return pulumi.get(self, "site_origin_client_certificate_id")
 
@@ -537,7 +537,7 @@ class SiteOriginClientCertificate(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the certificate.
+        (String) The status of the certificate.
         """
         return pulumi.get(self, "status")
 

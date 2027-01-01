@@ -12,7 +12,7 @@ import java.util.Objects;
 @CustomType
 public final class GetHanaBackupClientsHanaBackupClient {
     /**
-     * @return The alert settings.
+     * @return (String) The alert settings.
      * 
      */
     private String alertSetting;
@@ -22,17 +22,17 @@ public final class GetHanaBackupClientsHanaBackupClient {
      */
     private String clientId;
     /**
-     * @return The name of the backup client.
+     * @return (String) The name of the backup client.
      * 
      */
     private String clientName;
     /**
-     * @return The type of the backup client.
+     * @return (String) The type of the backup client.
      * 
      */
     private String clientType;
     /**
-     * @return The version number of the backup client.
+     * @return (String) The version number of the backup client.
      * 
      */
     private String clientVersion;
@@ -42,27 +42,27 @@ public final class GetHanaBackupClientsHanaBackupClient {
      */
     private String clusterId;
     /**
-     * @return The id of the Hana Backup Client. It formats as `&lt;vault_id&gt;:&lt;client_id&gt;`.
+     * @return (String) The id of the Hana Backup Client. It formats as `&lt;vault_id&gt;:&lt;client_id&gt;`.
      * 
      */
     private String id;
     /**
-     * @return The ID of the instance.
+     * @return (String) The ID of the instance.
      * 
      */
     private String instanceId;
     /**
-     * @return The name of the ECS instance.
+     * @return (String) The name of the ECS instance.
      * 
      */
     private String instanceName;
     /**
-     * @return The maximum version number of the backup client.
+     * @return (String) The maximum version number of the backup client.
      * 
      */
     private String maxVersion;
     /**
-     * @return The network type.
+     * @return (String) The network type.
      * 
      */
     private String networkType;
@@ -72,12 +72,12 @@ public final class GetHanaBackupClientsHanaBackupClient {
      */
     private String status;
     /**
-     * @return The status information.
+     * @return (String) The status information.
      * 
      */
     private String statusMessage;
     /**
-     * @return Indicates whether data is transmitted over HTTPS.
+     * @return (Bool) Indicates whether data is transmitted over HTTPS.
      * 
      */
     private Boolean useHttps;
@@ -89,7 +89,7 @@ public final class GetHanaBackupClientsHanaBackupClient {
 
     private GetHanaBackupClientsHanaBackupClient() {}
     /**
-     * @return The alert settings.
+     * @return (String) The alert settings.
      * 
      */
     public String alertSetting() {
@@ -103,21 +103,21 @@ public final class GetHanaBackupClientsHanaBackupClient {
         return this.clientId;
     }
     /**
-     * @return The name of the backup client.
+     * @return (String) The name of the backup client.
      * 
      */
     public String clientName() {
         return this.clientName;
     }
     /**
-     * @return The type of the backup client.
+     * @return (String) The type of the backup client.
      * 
      */
     public String clientType() {
         return this.clientType;
     }
     /**
-     * @return The version number of the backup client.
+     * @return (String) The version number of the backup client.
      * 
      */
     public String clientVersion() {
@@ -131,35 +131,35 @@ public final class GetHanaBackupClientsHanaBackupClient {
         return this.clusterId;
     }
     /**
-     * @return The id of the Hana Backup Client. It formats as `&lt;vault_id&gt;:&lt;client_id&gt;`.
+     * @return (String) The id of the Hana Backup Client. It formats as `&lt;vault_id&gt;:&lt;client_id&gt;`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ID of the instance.
+     * @return (String) The ID of the instance.
      * 
      */
     public String instanceId() {
         return this.instanceId;
     }
     /**
-     * @return The name of the ECS instance.
+     * @return (String) The name of the ECS instance.
      * 
      */
     public String instanceName() {
         return this.instanceName;
     }
     /**
-     * @return The maximum version number of the backup client.
+     * @return (String) The maximum version number of the backup client.
      * 
      */
     public String maxVersion() {
         return this.maxVersion;
     }
     /**
-     * @return The network type.
+     * @return (String) The network type.
      * 
      */
     public String networkType() {
@@ -173,14 +173,14 @@ public final class GetHanaBackupClientsHanaBackupClient {
         return this.status;
     }
     /**
-     * @return The status information.
+     * @return (String) The status information.
      * 
      */
     public String statusMessage() {
         return this.statusMessage;
     }
     /**
-     * @return Indicates whether data is transmitted over HTTPS.
+     * @return (Bool) Indicates whether data is transmitted over HTTPS.
      * 
      */
     public Boolean useHttps() {

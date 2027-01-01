@@ -17,14 +17,18 @@ public final class AddressBookAssetRegionResourceTypeArgs extends com.pulumi.res
     public static final AddressBookAssetRegionResourceTypeArgs Empty = new AddressBookAssetRegionResourceTypeArgs();
 
     /**
-     * The region ID of the assets. Set the value to `all` to specify all the regions. **NOTE:** `assetRegionId` cannot be modified after the Address Book is created.
+     * The region ID of the assets. Set the value to `all` to specify all the regions.
+     * 
+     * &gt; **NOTE:** `assetRegionId` cannot be modified after the Address Book is created.
      * 
      */
     @Import(name="assetRegionId")
     private @Nullable Output<String> assetRegionId;
 
     /**
-     * @return The region ID of the assets. Set the value to `all` to specify all the regions. **NOTE:** `assetRegionId` cannot be modified after the Address Book is created.
+     * @return The region ID of the assets. Set the value to `all` to specify all the regions.
+     * 
+     * &gt; **NOTE:** `assetRegionId` cannot be modified after the Address Book is created.
      * 
      */
     public Optional<Output<String>> assetRegionId() {
@@ -72,7 +76,9 @@ public final class AddressBookAssetRegionResourceTypeArgs extends com.pulumi.res
         }
 
         /**
-         * @param assetRegionId The region ID of the assets. Set the value to `all` to specify all the regions. **NOTE:** `assetRegionId` cannot be modified after the Address Book is created.
+         * @param assetRegionId The region ID of the assets. Set the value to `all` to specify all the regions.
+         * 
+         * &gt; **NOTE:** `assetRegionId` cannot be modified after the Address Book is created.
          * 
          * @return builder
          * 
@@ -83,7 +89,9 @@ public final class AddressBookAssetRegionResourceTypeArgs extends com.pulumi.res
         }
 
         /**
-         * @param assetRegionId The region ID of the assets. Set the value to `all` to specify all the regions. **NOTE:** `assetRegionId` cannot be modified after the Address Book is created.
+         * @param assetRegionId The region ID of the assets. Set the value to `all` to specify all the regions.
+         * 
+         * &gt; **NOTE:** `assetRegionId` cannot be modified after the Address Book is created.
          * 
          * @return builder
          * 

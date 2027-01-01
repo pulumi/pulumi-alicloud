@@ -30,12 +30,12 @@ class AppTemplateArgs:
         The set of arguments for constructing a AppTemplate resource.
 
         :param pulumi.Input[_builtins.str] app_template_name: The name of the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] component_lists: List of components. Its element valid values: ["component.live","component.liveRecord","component.liveBeauty","component.rtc","component.rtcRecord","component.im","component.whiteboard","component.liveSecurity","component.chatSecurity"].
-        :param pulumi.Input[Sequence[pulumi.Input['AppTemplateConfigListArgs']]] config_lists: Configuration list. It have several default configs after the resource is created. See the following `Block config_list`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] component_lists: List of components. Its element valid values: `component.live`, `component.liveRecord`, `component.liveBeauty`, `component.rtc`, `component.rtcRecord`, `component.im`, `component.whiteboard`, `component.liveSecurity`, `component.chatSecurity`.
+        :param pulumi.Input[Sequence[pulumi.Input['AppTemplateConfigListArgs']]] config_lists: Configuration list. It have several default configs after the resource is created. See `config_list` below.
         :param pulumi.Input[_builtins.str] integration_mode: Integration mode. Valid values:
-               * paasSDK: Integrated SDK.
-               * standardRoom: Model Room.
-        :param pulumi.Input[_builtins.str] scene: Application Template scenario. Valid values: ["business", "classroom"].
+               * `paasSDK`: Integrated SDK.
+               * `standardRoom`: Model Room.
+        :param pulumi.Input[_builtins.str] scene: Application Template scenario. Valid values: `business`, `classroom`.
         """
         pulumi.set(__self__, "app_template_name", app_template_name)
         pulumi.set(__self__, "component_lists", component_lists)
@@ -62,7 +62,7 @@ class AppTemplateArgs:
     @pulumi.getter(name="componentLists")
     def component_lists(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
-        List of components. Its element valid values: ["component.live","component.liveRecord","component.liveBeauty","component.rtc","component.rtcRecord","component.im","component.whiteboard","component.liveSecurity","component.chatSecurity"].
+        List of components. Its element valid values: `component.live`, `component.liveRecord`, `component.liveBeauty`, `component.rtc`, `component.rtcRecord`, `component.im`, `component.whiteboard`, `component.liveSecurity`, `component.chatSecurity`.
         """
         return pulumi.get(self, "component_lists")
 
@@ -74,7 +74,7 @@ class AppTemplateArgs:
     @pulumi.getter(name="configLists")
     def config_lists(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AppTemplateConfigListArgs']]]]:
         """
-        Configuration list. It have several default configs after the resource is created. See the following `Block config_list`.
+        Configuration list. It have several default configs after the resource is created. See `config_list` below.
         """
         return pulumi.get(self, "config_lists")
 
@@ -87,8 +87,8 @@ class AppTemplateArgs:
     def integration_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Integration mode. Valid values:
-        * paasSDK: Integrated SDK.
-        * standardRoom: Model Room.
+        * `paasSDK`: Integrated SDK.
+        * `standardRoom`: Model Room.
         """
         return pulumi.get(self, "integration_mode")
 
@@ -100,7 +100,7 @@ class AppTemplateArgs:
     @pulumi.getter
     def scene(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Application Template scenario. Valid values: ["business", "classroom"].
+        Application Template scenario. Valid values: `business`, `classroom`.
         """
         return pulumi.get(self, "scene")
 
@@ -122,13 +122,13 @@ class _AppTemplateState:
         Input properties used for looking up and filtering AppTemplate resources.
 
         :param pulumi.Input[_builtins.str] app_template_name: The name of the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] component_lists: List of components. Its element valid values: ["component.live","component.liveRecord","component.liveBeauty","component.rtc","component.rtcRecord","component.im","component.whiteboard","component.liveSecurity","component.chatSecurity"].
-        :param pulumi.Input[Sequence[pulumi.Input['AppTemplateConfigListArgs']]] config_lists: Configuration list. It have several default configs after the resource is created. See the following `Block config_list`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] component_lists: List of components. Its element valid values: `component.live`, `component.liveRecord`, `component.liveBeauty`, `component.rtc`, `component.rtcRecord`, `component.im`, `component.whiteboard`, `component.liveSecurity`, `component.chatSecurity`.
+        :param pulumi.Input[Sequence[pulumi.Input['AppTemplateConfigListArgs']]] config_lists: Configuration list. It have several default configs after the resource is created. See `config_list` below.
         :param pulumi.Input[_builtins.str] integration_mode: Integration mode. Valid values:
-               * paasSDK: Integrated SDK.
-               * standardRoom: Model Room.
-        :param pulumi.Input[_builtins.str] scene: Application Template scenario. Valid values: ["business", "classroom"].
-        :param pulumi.Input[_builtins.str] status: Application template usage status.
+               * `paasSDK`: Integrated SDK.
+               * `standardRoom`: Model Room.
+        :param pulumi.Input[_builtins.str] scene: Application Template scenario. Valid values: `business`, `classroom`.
+        :param pulumi.Input[_builtins.str] status: (String) Application template usage status.
         """
         if app_template_name is not None:
             pulumi.set(__self__, "app_template_name", app_template_name)
@@ -159,7 +159,7 @@ class _AppTemplateState:
     @pulumi.getter(name="componentLists")
     def component_lists(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        List of components. Its element valid values: ["component.live","component.liveRecord","component.liveBeauty","component.rtc","component.rtcRecord","component.im","component.whiteboard","component.liveSecurity","component.chatSecurity"].
+        List of components. Its element valid values: `component.live`, `component.liveRecord`, `component.liveBeauty`, `component.rtc`, `component.rtcRecord`, `component.im`, `component.whiteboard`, `component.liveSecurity`, `component.chatSecurity`.
         """
         return pulumi.get(self, "component_lists")
 
@@ -171,7 +171,7 @@ class _AppTemplateState:
     @pulumi.getter(name="configLists")
     def config_lists(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AppTemplateConfigListArgs']]]]:
         """
-        Configuration list. It have several default configs after the resource is created. See the following `Block config_list`.
+        Configuration list. It have several default configs after the resource is created. See `config_list` below.
         """
         return pulumi.get(self, "config_lists")
 
@@ -184,8 +184,8 @@ class _AppTemplateState:
     def integration_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Integration mode. Valid values:
-        * paasSDK: Integrated SDK.
-        * standardRoom: Model Room.
+        * `paasSDK`: Integrated SDK.
+        * `standardRoom`: Model Room.
         """
         return pulumi.get(self, "integration_mode")
 
@@ -197,7 +197,7 @@ class _AppTemplateState:
     @pulumi.getter
     def scene(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Application Template scenario. Valid values: ["business", "classroom"].
+        Application Template scenario. Valid values: `business`, `classroom`.
         """
         return pulumi.get(self, "scene")
 
@@ -209,7 +209,7 @@ class _AppTemplateState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Application template usage status.
+        (String) Application template usage status.
         """
         return pulumi.get(self, "status")
 
@@ -233,9 +233,9 @@ class AppTemplate(pulumi.CustomResource):
         """
         Provides a Apsara Agile Live (IMP) App Template resource.
 
-        For information about Apsara Agile Live (IMP) App Template and how to use it, see [What is App Template](https://help.aliyun.com/document_detail/270121.html).
+        For information about Apsara Agile Live (IMP) App Template and how to use it, see [What is App Template](https://www.alibabacloud.com/help/doc-detail/270121.html).
 
-        > **NOTE:** Available in v1.137.0+.
+        > **NOTE:** Available since v1.137.0.
 
         ## Example Usage
 
@@ -269,12 +269,12 @@ class AppTemplate(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] app_template_name: The name of the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] component_lists: List of components. Its element valid values: ["component.live","component.liveRecord","component.liveBeauty","component.rtc","component.rtcRecord","component.im","component.whiteboard","component.liveSecurity","component.chatSecurity"].
-        :param pulumi.Input[Sequence[pulumi.Input[Union['AppTemplateConfigListArgs', 'AppTemplateConfigListArgsDict', 'outputs.AppTemplateConfigList']]]] config_lists: Configuration list. It have several default configs after the resource is created. See the following `Block config_list`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] component_lists: List of components. Its element valid values: `component.live`, `component.liveRecord`, `component.liveBeauty`, `component.rtc`, `component.rtcRecord`, `component.im`, `component.whiteboard`, `component.liveSecurity`, `component.chatSecurity`.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['AppTemplateConfigListArgs', 'AppTemplateConfigListArgsDict', 'outputs.AppTemplateConfigList']]]] config_lists: Configuration list. It have several default configs after the resource is created. See `config_list` below.
         :param pulumi.Input[_builtins.str] integration_mode: Integration mode. Valid values:
-               * paasSDK: Integrated SDK.
-               * standardRoom: Model Room.
-        :param pulumi.Input[_builtins.str] scene: Application Template scenario. Valid values: ["business", "classroom"].
+               * `paasSDK`: Integrated SDK.
+               * `standardRoom`: Model Room.
+        :param pulumi.Input[_builtins.str] scene: Application Template scenario. Valid values: `business`, `classroom`.
         """
         ...
     @overload
@@ -285,9 +285,9 @@ class AppTemplate(pulumi.CustomResource):
         """
         Provides a Apsara Agile Live (IMP) App Template resource.
 
-        For information about Apsara Agile Live (IMP) App Template and how to use it, see [What is App Template](https://help.aliyun.com/document_detail/270121.html).
+        For information about Apsara Agile Live (IMP) App Template and how to use it, see [What is App Template](https://www.alibabacloud.com/help/doc-detail/270121.html).
 
-        > **NOTE:** Available in v1.137.0+.
+        > **NOTE:** Available since v1.137.0.
 
         ## Example Usage
 
@@ -381,13 +381,13 @@ class AppTemplate(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] app_template_name: The name of the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] component_lists: List of components. Its element valid values: ["component.live","component.liveRecord","component.liveBeauty","component.rtc","component.rtcRecord","component.im","component.whiteboard","component.liveSecurity","component.chatSecurity"].
-        :param pulumi.Input[Sequence[pulumi.Input[Union['AppTemplateConfigListArgs', 'AppTemplateConfigListArgsDict', 'outputs.AppTemplateConfigList']]]] config_lists: Configuration list. It have several default configs after the resource is created. See the following `Block config_list`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] component_lists: List of components. Its element valid values: `component.live`, `component.liveRecord`, `component.liveBeauty`, `component.rtc`, `component.rtcRecord`, `component.im`, `component.whiteboard`, `component.liveSecurity`, `component.chatSecurity`.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['AppTemplateConfigListArgs', 'AppTemplateConfigListArgsDict', 'outputs.AppTemplateConfigList']]]] config_lists: Configuration list. It have several default configs after the resource is created. See `config_list` below.
         :param pulumi.Input[_builtins.str] integration_mode: Integration mode. Valid values:
-               * paasSDK: Integrated SDK.
-               * standardRoom: Model Room.
-        :param pulumi.Input[_builtins.str] scene: Application Template scenario. Valid values: ["business", "classroom"].
-        :param pulumi.Input[_builtins.str] status: Application template usage status.
+               * `paasSDK`: Integrated SDK.
+               * `standardRoom`: Model Room.
+        :param pulumi.Input[_builtins.str] scene: Application Template scenario. Valid values: `business`, `classroom`.
+        :param pulumi.Input[_builtins.str] status: (String) Application template usage status.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -431,7 +431,7 @@ class AppTemplate(pulumi.CustomResource):
     @pulumi.getter(name="componentLists")
     def component_lists(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        List of components. Its element valid values: ["component.live","component.liveRecord","component.liveBeauty","component.rtc","component.rtcRecord","component.im","component.whiteboard","component.liveSecurity","component.chatSecurity"].
+        List of components. Its element valid values: `component.live`, `component.liveRecord`, `component.liveBeauty`, `component.rtc`, `component.rtcRecord`, `component.im`, `component.whiteboard`, `component.liveSecurity`, `component.chatSecurity`.
         """
         return pulumi.get(self, "component_lists")
 
@@ -439,7 +439,7 @@ class AppTemplate(pulumi.CustomResource):
     @pulumi.getter(name="configLists")
     def config_lists(self) -> pulumi.Output[Sequence['outputs.AppTemplateConfigList']]:
         """
-        Configuration list. It have several default configs after the resource is created. See the following `Block config_list`.
+        Configuration list. It have several default configs after the resource is created. See `config_list` below.
         """
         return pulumi.get(self, "config_lists")
 
@@ -448,8 +448,8 @@ class AppTemplate(pulumi.CustomResource):
     def integration_mode(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         Integration mode. Valid values:
-        * paasSDK: Integrated SDK.
-        * standardRoom: Model Room.
+        * `paasSDK`: Integrated SDK.
+        * `standardRoom`: Model Room.
         """
         return pulumi.get(self, "integration_mode")
 
@@ -457,7 +457,7 @@ class AppTemplate(pulumi.CustomResource):
     @pulumi.getter
     def scene(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Application Template scenario. Valid values: ["business", "classroom"].
+        Application Template scenario. Valid values: `business`, `classroom`.
         """
         return pulumi.get(self, "scene")
 
@@ -465,7 +465,7 @@ class AppTemplate(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Application template usage status.
+        (String) Application template usage status.
         """
         return pulumi.get(self, "status")
 

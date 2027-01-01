@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetCacheReserveInstancesResult {
     /**
-     * @return The ID of the Cache Reserve Instance.
+     * @return (String) The ID of the Cache Reserve Instance.
      * 
      */
     private @Nullable String cacheReserveInstanceId;
@@ -26,7 +26,7 @@ public final class GetCacheReserveInstancesResult {
     private String id;
     private @Nullable List<String> ids;
     /**
-     * @return A list of Cache Reserve Instances. Each element contains the following attributes:
+     * @return A list of Cache Reserve Instances.
      * 
      */
     private List<GetCacheReserveInstancesInstance> instances;
@@ -34,14 +34,14 @@ public final class GetCacheReserveInstancesResult {
     private @Nullable String sortBy;
     private @Nullable String sortOrder;
     /**
-     * @return The status of the instance.
+     * @return (String) The status of the instance.
      * 
      */
     private @Nullable String status;
 
     private GetCacheReserveInstancesResult() {}
     /**
-     * @return The ID of the Cache Reserve Instance.
+     * @return (String) The ID of the Cache Reserve Instance.
      * 
      */
     public Optional<String> cacheReserveInstanceId() {
@@ -58,7 +58,7 @@ public final class GetCacheReserveInstancesResult {
         return this.ids == null ? List.of() : this.ids;
     }
     /**
-     * @return A list of Cache Reserve Instances. Each element contains the following attributes:
+     * @return A list of Cache Reserve Instances.
      * 
      */
     public List<GetCacheReserveInstancesInstance> instances() {
@@ -74,7 +74,7 @@ public final class GetCacheReserveInstancesResult {
         return Optional.ofNullable(this.sortOrder);
     }
     /**
-     * @return The status of the instance.
+     * @return (String) The status of the instance.
      * 
      */
     public Optional<String> status() {

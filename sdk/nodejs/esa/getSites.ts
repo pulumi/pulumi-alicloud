@@ -112,11 +112,11 @@ export interface GetSitesArgs {
      */
     siteName?: string;
     /**
-     * The search match pattern for the site name. The default value is exact match. Valid values:-**prefix**: matches the prefix.-**suffix**: The suffix matches.-**exact**: exact match.-**fuzzy**: fuzzy match.
+     * The search match pattern for the site name. The default value is exact match. Valid values: `prefix` (matches the prefix), `suffix` (matches the suffix), `exact` (exact match) and `fuzzy` (fuzzy match).
      */
     siteSearchType?: string;
     /**
-     * The status of the resource
+     * The status of the site. Supported values:
      */
     status?: string;
     /**
@@ -130,11 +130,11 @@ export interface GetSitesArgs {
  */
 export interface GetSitesResult {
     /**
-     * Access type. Value:-**NS**: Managed access via NS.-**CNAME**: access through CNAME.
+     * (String) Access type. Value:-**NS**: Managed access via NS.-**CNAME**: access through CNAME.
      */
     readonly accessType?: string;
     /**
-     * Acceleration area
+     * (String) Acceleration area
      */
     readonly coverage?: string;
     /**
@@ -142,12 +142,12 @@ export interface GetSitesResult {
      */
     readonly id: string;
     /**
-     * A list of Site IDs.
+     * (List) A list of Site IDs.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of name of Sites.
+     * (List) A list of name of Sites.
      */
     readonly names: string[];
     readonly onlyEnterprise?: boolean;
@@ -156,20 +156,20 @@ export interface GetSitesResult {
     readonly pageSize?: number;
     readonly planSubscribeType?: string;
     /**
-     * The ID of the resource group
+     * (String) The ID of the resource group
      */
     readonly resourceGroupId?: string;
     /**
-     * Site Name
+     * (String) Site Name
      */
     readonly siteName?: string;
     readonly siteSearchType?: string;
     /**
-     * A list of Site Entries. Each element contains the following attributes:
+     * A list of Site Entries.
      */
     readonly sites: outputs.esa.GetSitesSite[];
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     readonly status?: string;
     readonly tags?: {[key: string]: string};
@@ -280,11 +280,11 @@ export interface GetSitesOutputArgs {
      */
     siteName?: pulumi.Input<string | undefined>;
     /**
-     * The search match pattern for the site name. The default value is exact match. Valid values:-**prefix**: matches the prefix.-**suffix**: The suffix matches.-**exact**: exact match.-**fuzzy**: fuzzy match.
+     * The search match pattern for the site name. The default value is exact match. Valid values: `prefix` (matches the prefix), `suffix` (matches the suffix), `exact` (exact match) and `fuzzy` (fuzzy match).
      */
     siteSearchType?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource
+     * The status of the site. Supported values:
      */
     status?: pulumi.Input<string | undefined>;
     /**

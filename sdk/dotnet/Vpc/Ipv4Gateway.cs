@@ -67,13 +67,13 @@ namespace Pulumi.AliCloud.Vpc
     public partial class Ipv4Gateway : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
 
         /// <summary>
-        /// Whether to PreCheck only this request. Value:-**true**: The check request is sent without creating an IPv4 Gateway. Check items include whether required parameters, request format, and business restrictions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.-**false** (default): Sends a normal request, returns an HTTP 2xx status code and directly creates an IPv4 Gateway.
+        /// Whether to PreCheck only this request. Value:-**true**: The check request is sent without creating an IPv4 Gateway. Check items include whether required parameters, request format, and business restrictions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.-**false** (default): Sends a normal request, returns an HTTP 2xx status code and directly creates an IPv4 Gateway.
         /// </summary>
         [Output("dryRun")]
         public Output<bool?> DryRun { get; private set; } = null!;
@@ -97,7 +97,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string?> Ipv4GatewayDescription { get; private set; } = null!;
 
         /// <summary>
-        /// Resource primary key field.
+        /// (String) Resource primary key field.
         /// </summary>
         [Output("ipv4GatewayId")]
         public Output<string> Ipv4GatewayId { get; private set; } = null!;
@@ -109,7 +109,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string?> Ipv4GatewayName { get; private set; } = null!;
 
         /// <summary>
-        /// ID of the route table associated with IPv4 Gateway
+        /// (String) ID of the route table associated with IPv4 Gateway
         /// </summary>
         [Output("ipv4GatewayRouteTableId")]
         public Output<string> Ipv4GatewayRouteTableId { get; private set; } = null!;
@@ -121,7 +121,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -185,7 +185,7 @@ namespace Pulumi.AliCloud.Vpc
     public sealed class Ipv4GatewayArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Whether to PreCheck only this request. Value:-**true**: The check request is sent without creating an IPv4 Gateway. Check items include whether required parameters, request format, and business restrictions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.-**false** (default): Sends a normal request, returns an HTTP 2xx status code and directly creates an IPv4 Gateway.
+        /// Whether to PreCheck only this request. Value:-**true**: The check request is sent without creating an IPv4 Gateway. Check items include whether required parameters, request format, and business restrictions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.-**false** (default): Sends a normal request, returns an HTTP 2xx status code and directly creates an IPv4 Gateway.
         /// </summary>
         [Input("dryRun")]
         public Input<bool>? DryRun { get; set; }
@@ -247,13 +247,13 @@ namespace Pulumi.AliCloud.Vpc
     public sealed class Ipv4GatewayState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
 
         /// <summary>
-        /// Whether to PreCheck only this request. Value:-**true**: The check request is sent without creating an IPv4 Gateway. Check items include whether required parameters, request format, and business restrictions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.-**false** (default): Sends a normal request, returns an HTTP 2xx status code and directly creates an IPv4 Gateway.
+        /// Whether to PreCheck only this request. Value:-**true**: The check request is sent without creating an IPv4 Gateway. Check items include whether required parameters, request format, and business restrictions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.-**false** (default): Sends a normal request, returns an HTTP 2xx status code and directly creates an IPv4 Gateway.
         /// </summary>
         [Input("dryRun")]
         public Input<bool>? DryRun { get; set; }
@@ -277,7 +277,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? Ipv4GatewayDescription { get; set; }
 
         /// <summary>
-        /// Resource primary key field.
+        /// (String) Resource primary key field.
         /// </summary>
         [Input("ipv4GatewayId")]
         public Input<string>? Ipv4GatewayId { get; set; }
@@ -289,7 +289,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? Ipv4GatewayName { get; set; }
 
         /// <summary>
-        /// ID of the route table associated with IPv4 Gateway
+        /// (String) ID of the route table associated with IPv4 Gateway
         /// </summary>
         [Input("ipv4GatewayRouteTableId")]
         public Input<string>? Ipv4GatewayRouteTableId { get; set; }
@@ -301,7 +301,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

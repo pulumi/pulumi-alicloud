@@ -136,12 +136,12 @@ class GetAccountsAccountResult(dict):
                  id: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str account_description: In Chinese, English letter. May contain Chinese and English characters, lowercase letters, numbers, and underscores (_), the dash (-). Cannot start with http:// and https:// at the beginning. Length is from 2 to 256 characters.
-        :param _builtins.str account_name: Account name: lowercase letters, numbers, underscores, lowercase letter; length no more than 16 characters.
-        :param _builtins.str account_type: The Valid Account type: `Normal`, `Super`.
+        :param _builtins.str account_description: (String) In Chinese, English letter. May contain Chinese and English characters, lowercase letters, numbers, and underscores (_), the dash (-). Cannot start with http:// and https:// at the beginning. Length is from 2 to 256 characters.
+        :param _builtins.str account_name: (String) Account name: lowercase letters, numbers, underscores, lowercase letter; length no more than 16 characters.
+        :param _builtins.str account_type: (String) The Valid Account type: `Normal`, `Super`.
         :param _builtins.str db_cluster_id: The DBCluster id.
-        :param _builtins.str id: The ID of the Account. Its value is same as Queue Name.
-        :param _builtins.str status: The status of the resource. Valid Status: `Creating`,`Available`,`Deleting`.
+        :param _builtins.str id: (String) The ID of the Account. Its value is same as Queue Name.
+        :param _builtins.str status: The status of the resource. Valid Status: `Creating`,`Available`,`Deleting`. Valid values: `Creating`, `Available`, `Deleting`.
         """
         pulumi.set(__self__, "account_description", account_description)
         pulumi.set(__self__, "account_name", account_name)
@@ -154,7 +154,7 @@ class GetAccountsAccountResult(dict):
     @pulumi.getter(name="accountDescription")
     def account_description(self) -> _builtins.str:
         """
-        In Chinese, English letter. May contain Chinese and English characters, lowercase letters, numbers, and underscores (_), the dash (-). Cannot start with http:// and https:// at the beginning. Length is from 2 to 256 characters.
+        (String) In Chinese, English letter. May contain Chinese and English characters, lowercase letters, numbers, and underscores (_), the dash (-). Cannot start with http:// and https:// at the beginning. Length is from 2 to 256 characters.
         """
         return pulumi.get(self, "account_description")
 
@@ -162,7 +162,7 @@ class GetAccountsAccountResult(dict):
     @pulumi.getter(name="accountName")
     def account_name(self) -> _builtins.str:
         """
-        Account name: lowercase letters, numbers, underscores, lowercase letter; length no more than 16 characters.
+        (String) Account name: lowercase letters, numbers, underscores, lowercase letter; length no more than 16 characters.
         """
         return pulumi.get(self, "account_name")
 
@@ -170,7 +170,7 @@ class GetAccountsAccountResult(dict):
     @pulumi.getter(name="accountType")
     def account_type(self) -> _builtins.str:
         """
-        The Valid Account type: `Normal`, `Super`.
+        (String) The Valid Account type: `Normal`, `Super`.
         """
         return pulumi.get(self, "account_type")
 
@@ -186,7 +186,7 @@ class GetAccountsAccountResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Account. Its value is same as Queue Name.
+        (String) The ID of the Account. Its value is same as Queue Name.
         """
         return pulumi.get(self, "id")
 
@@ -194,7 +194,7 @@ class GetAccountsAccountResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the resource. Valid Status: `Creating`,`Available`,`Deleting`.
+        The status of the resource. Valid Status: `Creating`,`Available`,`Deleting`. Valid values: `Creating`, `Available`, `Deleting`.
         """
         return pulumi.get(self, "status")
 
@@ -209,12 +209,12 @@ class GetBackupPoliciesPolicyResult(dict):
                  preferred_backup_time: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.int backup_retention_period: Data backup days. Valid values: `7` to `730`.
+        :param _builtins.int backup_retention_period: (Int) Data backup days. Valid values: `7` to `730`.
         :param _builtins.str db_cluster_id: The db cluster id.
-        :param _builtins.str id: The ID of the Backup Policy.
-        :param Sequence[_builtins.str] preferred_backup_periods: DBCluster Backup period.
-        :param _builtins.str preferred_backup_time: Backup Time, UTC time.
-        :param _builtins.str status: The status of the resource.
+        :param _builtins.str id: (String) The ID of the Backup Policy.
+        :param Sequence[_builtins.str] preferred_backup_periods: (Set) DBCluster Backup period.
+        :param _builtins.str preferred_backup_time: (String) Backup Time, UTC time.
+        :param _builtins.str status: (String) The status of the resource.
         """
         pulumi.set(__self__, "backup_retention_period", backup_retention_period)
         pulumi.set(__self__, "db_cluster_id", db_cluster_id)
@@ -227,7 +227,7 @@ class GetBackupPoliciesPolicyResult(dict):
     @pulumi.getter(name="backupRetentionPeriod")
     def backup_retention_period(self) -> _builtins.int:
         """
-        Data backup days. Valid values: `7` to `730`.
+        (Int) Data backup days. Valid values: `7` to `730`.
         """
         return pulumi.get(self, "backup_retention_period")
 
@@ -243,7 +243,7 @@ class GetBackupPoliciesPolicyResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Backup Policy.
+        (String) The ID of the Backup Policy.
         """
         return pulumi.get(self, "id")
 
@@ -251,7 +251,7 @@ class GetBackupPoliciesPolicyResult(dict):
     @pulumi.getter(name="preferredBackupPeriods")
     def preferred_backup_periods(self) -> Sequence[_builtins.str]:
         """
-        DBCluster Backup period.
+        (Set) DBCluster Backup period.
         """
         return pulumi.get(self, "preferred_backup_periods")
 
@@ -259,7 +259,7 @@ class GetBackupPoliciesPolicyResult(dict):
     @pulumi.getter(name="preferredBackupTime")
     def preferred_backup_time(self) -> _builtins.str:
         """
-        Backup Time, UTC time.
+        (String) Backup Time, UTC time.
         """
         return pulumi.get(self, "preferred_backup_time")
 
@@ -267,7 +267,7 @@ class GetBackupPoliciesPolicyResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -315,44 +315,45 @@ class GetDbClustersClusterResult(dict):
                  vswitch_id: _builtins.str,
                  zone_id: _builtins.str):
         """
-        :param _builtins.str ali_uid: Alibaba Cloud account Id.
-        :param _builtins.str bid: The ID of the business process flow.
-        :param _builtins.str category: Instance family values include: Basic: Basic edition; HighAvailability: high availability edition.
-        :param _builtins.str commodity_code: The Commodity Code of the DBCluster.
-        :param _builtins.str connection_string: Connection string.
-        :param _builtins.str control_version: The control version of the DBCluster.
-        :param _builtins.str create_time: The creation time of the resource.
+        :param _builtins.str ali_uid: (String) Alibaba Cloud account Id.
+        :param _builtins.str bid: (String) The ID of the business process flow.
+        :param _builtins.str category: (String) Instance family values include: Basic: Basic edition; HighAvailability: high availability edition.
+        :param _builtins.str commodity_code: (String) The Commodity Code of the DBCluster.
+        :param _builtins.str connection_string: (String) Connection string.
+        :param _builtins.str control_version: (String) The control version of the DBCluster.
+        :param _builtins.str create_time: (String) The creation time of the resource.
         :param Sequence['GetDbClustersClusterDbClusterAccessWhiteListArgs'] db_cluster_access_white_lists: The db cluster access white list.
         :param _builtins.str db_cluster_description: The DBCluster description.
-        :param _builtins.str db_cluster_network_type: The DBCluster network type.
-        :param _builtins.str db_cluster_type: The DBCluster type.
-        :param _builtins.str db_node_class: The node class of the DBCluster.
-        :param _builtins.str db_node_count: The node count of the DBCluster.
-        :param _builtins.str db_node_storage: The node storage of the DBCluster.
-        :param _builtins.str encryption_key: Key management service KMS key ID.
-        :param _builtins.str encryption_type: Currently only supports ECS disk encryption, with a value of CloudDisk, not encrypted when empty.
-        :param _builtins.str engine: The Engine of the DBCluster.
-        :param _builtins.str engine_version: The engine version of the DBCluster.
-        :param _builtins.str expire_time: The expiration time of the DBCluster.
-        :param _builtins.str id: The ID of the DBCluster.
-        :param _builtins.str is_expired: If the instance has expired.
-        :param _builtins.str lock_mode: The lock mode of the DBCluster.
-        :param _builtins.str lock_reason: Lock reason of the DBCluster.
-        :param _builtins.str maintain_time: Examples of the maintenance window, in the format of hh:mmZ-hh:mm Z.
-        :param _builtins.str payment_type: The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
-        :param _builtins.int port: Connection port.
-        :param _builtins.str public_connection_string: A public IP address for the connection.
-        :param _builtins.str public_port: Public network port.
+        :param _builtins.str db_cluster_id: (String) The ID of the DBCluster.
+        :param _builtins.str db_cluster_network_type: (String) The DBCluster network type.
+        :param _builtins.str db_cluster_type: (String) The DBCluster type.
+        :param _builtins.str db_node_class: (String) The node class of the DBCluster.
+        :param _builtins.str db_node_count: (String) The node count of the DBCluster.
+        :param _builtins.str db_node_storage: (String) The node storage of the DBCluster.
+        :param _builtins.str encryption_key: (String) Key management service KMS key ID.
+        :param _builtins.str encryption_type: (String) Currently only supports ECS disk encryption, with a value of CloudDisk, not encrypted when empty.
+        :param _builtins.str engine: (String) The Engine of the DBCluster.
+        :param _builtins.str engine_version: (String) The engine version of the DBCluster.
+        :param _builtins.str expire_time: (String) The expiration time of the DBCluster.
+        :param _builtins.str id: (String) The DBCluster id.
+        :param _builtins.str is_expired: (String) If the instance has expired.
+        :param _builtins.str lock_mode: (String) The lock mode of the DBCluster.
+        :param _builtins.str lock_reason: (String) Lock reason of the DBCluster.
+        :param _builtins.str maintain_time: (String) Examples of the maintenance window, in the format of hh:mmZ-hh:mm Z.
+        :param _builtins.str payment_type: (String) The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
+        :param _builtins.int port: (Int) Connection port.
+        :param _builtins.str public_connection_string: (String) A public IP address for the connection.
+        :param _builtins.str public_port: (String) Public network port.
         :param Sequence['GetDbClustersClusterScaleOutStatusArgs'] scale_out_statuses: Scale state.
-        :param _builtins.str status: The status of the DBCluster. Valid values: `Running`,`Creating`,`Deleting`,`Restarting`,`Preparing`.
-        :param _builtins.str storage_type: Storage type of DBCluster. Valid values: `cloud_essd`, `cloud_efficiency`, `cloud_essd_pl2`, `cloud_essd_pl3`.
-        :param _builtins.int support_backup: Support fallback scheme.
-        :param _builtins.bool support_https_port: The system supports http port number.
-        :param _builtins.bool support_mysql_port: Supports Mysql, and those of the ports.
-        :param _builtins.str vpc_cloud_instance_id: Virtual Private Cloud (VPC cloud instance ID.
-        :param _builtins.str vpc_id: The VPC ID of the DBCluster.
-        :param _builtins.str vswitch_id: The vswitch id of the DBCluster.
-        :param _builtins.str zone_id: The zone ID of the DBCluster.
+        :param _builtins.str status: The status of the resource. Valid values: `Running`,`Creating`,`Deleting`,`Restarting`,`Preparing`,.
+        :param _builtins.str storage_type: (String) Storage type of DBCluster. Valid values: `cloud_essd`, `cloud_efficiency`, `cloud_essd_pl2`, `cloud_essd_pl3`.
+        :param _builtins.int support_backup: (Int) Support fallback scheme.
+        :param _builtins.bool support_https_port: (Bool) The system supports http port number.
+        :param _builtins.bool support_mysql_port: (Bool) Supports Mysql, and those of the ports.
+        :param _builtins.str vpc_cloud_instance_id: (String) Virtual Private Cloud (VPC cloud instance ID.
+        :param _builtins.str vpc_id: (String) The VPC ID of the DBCluster.
+        :param _builtins.str vswitch_id: (String) The vswitch id of the DBCluster.
+        :param _builtins.str zone_id: (String) The zone ID of the DBCluster.
         """
         pulumi.set(__self__, "ali_uid", ali_uid)
         pulumi.set(__self__, "bid", bid)
@@ -398,7 +399,7 @@ class GetDbClustersClusterResult(dict):
     @pulumi.getter(name="aliUid")
     def ali_uid(self) -> _builtins.str:
         """
-        Alibaba Cloud account Id.
+        (String) Alibaba Cloud account Id.
         """
         return pulumi.get(self, "ali_uid")
 
@@ -406,7 +407,7 @@ class GetDbClustersClusterResult(dict):
     @pulumi.getter
     def bid(self) -> _builtins.str:
         """
-        The ID of the business process flow.
+        (String) The ID of the business process flow.
         """
         return pulumi.get(self, "bid")
 
@@ -414,7 +415,7 @@ class GetDbClustersClusterResult(dict):
     @pulumi.getter
     def category(self) -> _builtins.str:
         """
-        Instance family values include: Basic: Basic edition; HighAvailability: high availability edition.
+        (String) Instance family values include: Basic: Basic edition; HighAvailability: high availability edition.
         """
         return pulumi.get(self, "category")
 
@@ -422,7 +423,7 @@ class GetDbClustersClusterResult(dict):
     @pulumi.getter(name="commodityCode")
     def commodity_code(self) -> _builtins.str:
         """
-        The Commodity Code of the DBCluster.
+        (String) The Commodity Code of the DBCluster.
         """
         return pulumi.get(self, "commodity_code")
 
@@ -430,7 +431,7 @@ class GetDbClustersClusterResult(dict):
     @pulumi.getter(name="connectionString")
     def connection_string(self) -> _builtins.str:
         """
-        Connection string.
+        (String) Connection string.
         """
         return pulumi.get(self, "connection_string")
 
@@ -438,7 +439,7 @@ class GetDbClustersClusterResult(dict):
     @pulumi.getter(name="controlVersion")
     def control_version(self) -> _builtins.str:
         """
-        The control version of the DBCluster.
+        (String) The control version of the DBCluster.
         """
         return pulumi.get(self, "control_version")
 
@@ -446,7 +447,7 @@ class GetDbClustersClusterResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -469,13 +470,16 @@ class GetDbClustersClusterResult(dict):
     @_builtins.property
     @pulumi.getter(name="dbClusterId")
     def db_cluster_id(self) -> _builtins.str:
+        """
+        (String) The ID of the DBCluster.
+        """
         return pulumi.get(self, "db_cluster_id")
 
     @_builtins.property
     @pulumi.getter(name="dbClusterNetworkType")
     def db_cluster_network_type(self) -> _builtins.str:
         """
-        The DBCluster network type.
+        (String) The DBCluster network type.
         """
         return pulumi.get(self, "db_cluster_network_type")
 
@@ -483,7 +487,7 @@ class GetDbClustersClusterResult(dict):
     @pulumi.getter(name="dbClusterType")
     def db_cluster_type(self) -> _builtins.str:
         """
-        The DBCluster type.
+        (String) The DBCluster type.
         """
         return pulumi.get(self, "db_cluster_type")
 
@@ -491,7 +495,7 @@ class GetDbClustersClusterResult(dict):
     @pulumi.getter(name="dbNodeClass")
     def db_node_class(self) -> _builtins.str:
         """
-        The node class of the DBCluster.
+        (String) The node class of the DBCluster.
         """
         return pulumi.get(self, "db_node_class")
 
@@ -499,7 +503,7 @@ class GetDbClustersClusterResult(dict):
     @pulumi.getter(name="dbNodeCount")
     def db_node_count(self) -> _builtins.str:
         """
-        The node count of the DBCluster.
+        (String) The node count of the DBCluster.
         """
         return pulumi.get(self, "db_node_count")
 
@@ -507,7 +511,7 @@ class GetDbClustersClusterResult(dict):
     @pulumi.getter(name="dbNodeStorage")
     def db_node_storage(self) -> _builtins.str:
         """
-        The node storage of the DBCluster.
+        (String) The node storage of the DBCluster.
         """
         return pulumi.get(self, "db_node_storage")
 
@@ -515,7 +519,7 @@ class GetDbClustersClusterResult(dict):
     @pulumi.getter(name="encryptionKey")
     def encryption_key(self) -> _builtins.str:
         """
-        Key management service KMS key ID.
+        (String) Key management service KMS key ID.
         """
         return pulumi.get(self, "encryption_key")
 
@@ -523,7 +527,7 @@ class GetDbClustersClusterResult(dict):
     @pulumi.getter(name="encryptionType")
     def encryption_type(self) -> _builtins.str:
         """
-        Currently only supports ECS disk encryption, with a value of CloudDisk, not encrypted when empty.
+        (String) Currently only supports ECS disk encryption, with a value of CloudDisk, not encrypted when empty.
         """
         return pulumi.get(self, "encryption_type")
 
@@ -531,7 +535,7 @@ class GetDbClustersClusterResult(dict):
     @pulumi.getter
     def engine(self) -> _builtins.str:
         """
-        The Engine of the DBCluster.
+        (String) The Engine of the DBCluster.
         """
         return pulumi.get(self, "engine")
 
@@ -539,7 +543,7 @@ class GetDbClustersClusterResult(dict):
     @pulumi.getter(name="engineVersion")
     def engine_version(self) -> _builtins.str:
         """
-        The engine version of the DBCluster.
+        (String) The engine version of the DBCluster.
         """
         return pulumi.get(self, "engine_version")
 
@@ -547,7 +551,7 @@ class GetDbClustersClusterResult(dict):
     @pulumi.getter(name="expireTime")
     def expire_time(self) -> _builtins.str:
         """
-        The expiration time of the DBCluster.
+        (String) The expiration time of the DBCluster.
         """
         return pulumi.get(self, "expire_time")
 
@@ -555,7 +559,7 @@ class GetDbClustersClusterResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the DBCluster.
+        (String) The DBCluster id.
         """
         return pulumi.get(self, "id")
 
@@ -563,7 +567,7 @@ class GetDbClustersClusterResult(dict):
     @pulumi.getter(name="isExpired")
     def is_expired(self) -> _builtins.str:
         """
-        If the instance has expired.
+        (String) If the instance has expired.
         """
         return pulumi.get(self, "is_expired")
 
@@ -571,7 +575,7 @@ class GetDbClustersClusterResult(dict):
     @pulumi.getter(name="lockMode")
     def lock_mode(self) -> _builtins.str:
         """
-        The lock mode of the DBCluster.
+        (String) The lock mode of the DBCluster.
         """
         return pulumi.get(self, "lock_mode")
 
@@ -579,7 +583,7 @@ class GetDbClustersClusterResult(dict):
     @pulumi.getter(name="lockReason")
     def lock_reason(self) -> _builtins.str:
         """
-        Lock reason of the DBCluster.
+        (String) Lock reason of the DBCluster.
         """
         return pulumi.get(self, "lock_reason")
 
@@ -587,7 +591,7 @@ class GetDbClustersClusterResult(dict):
     @pulumi.getter(name="maintainTime")
     def maintain_time(self) -> _builtins.str:
         """
-        Examples of the maintenance window, in the format of hh:mmZ-hh:mm Z.
+        (String) Examples of the maintenance window, in the format of hh:mmZ-hh:mm Z.
         """
         return pulumi.get(self, "maintain_time")
 
@@ -595,7 +599,7 @@ class GetDbClustersClusterResult(dict):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> _builtins.str:
         """
-        The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
+        (String) The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -603,7 +607,7 @@ class GetDbClustersClusterResult(dict):
     @pulumi.getter
     def port(self) -> _builtins.int:
         """
-        Connection port.
+        (Int) Connection port.
         """
         return pulumi.get(self, "port")
 
@@ -611,7 +615,7 @@ class GetDbClustersClusterResult(dict):
     @pulumi.getter(name="publicConnectionString")
     def public_connection_string(self) -> _builtins.str:
         """
-        A public IP address for the connection.
+        (String) A public IP address for the connection.
         """
         return pulumi.get(self, "public_connection_string")
 
@@ -619,7 +623,7 @@ class GetDbClustersClusterResult(dict):
     @pulumi.getter(name="publicPort")
     def public_port(self) -> _builtins.str:
         """
-        Public network port.
+        (String) Public network port.
         """
         return pulumi.get(self, "public_port")
 
@@ -635,7 +639,7 @@ class GetDbClustersClusterResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the DBCluster. Valid values: `Running`,`Creating`,`Deleting`,`Restarting`,`Preparing`.
+        The status of the resource. Valid values: `Running`,`Creating`,`Deleting`,`Restarting`,`Preparing`,.
         """
         return pulumi.get(self, "status")
 
@@ -643,7 +647,7 @@ class GetDbClustersClusterResult(dict):
     @pulumi.getter(name="storageType")
     def storage_type(self) -> _builtins.str:
         """
-        Storage type of DBCluster. Valid values: `cloud_essd`, `cloud_efficiency`, `cloud_essd_pl2`, `cloud_essd_pl3`.
+        (String) Storage type of DBCluster. Valid values: `cloud_essd`, `cloud_efficiency`, `cloud_essd_pl2`, `cloud_essd_pl3`.
         """
         return pulumi.get(self, "storage_type")
 
@@ -651,7 +655,7 @@ class GetDbClustersClusterResult(dict):
     @pulumi.getter(name="supportBackup")
     def support_backup(self) -> _builtins.int:
         """
-        Support fallback scheme.
+        (Int) Support fallback scheme.
         """
         return pulumi.get(self, "support_backup")
 
@@ -659,7 +663,7 @@ class GetDbClustersClusterResult(dict):
     @pulumi.getter(name="supportHttpsPort")
     def support_https_port(self) -> _builtins.bool:
         """
-        The system supports http port number.
+        (Bool) The system supports http port number.
         """
         return pulumi.get(self, "support_https_port")
 
@@ -667,7 +671,7 @@ class GetDbClustersClusterResult(dict):
     @pulumi.getter(name="supportMysqlPort")
     def support_mysql_port(self) -> _builtins.bool:
         """
-        Supports Mysql, and those of the ports.
+        (Bool) Supports Mysql, and those of the ports.
         """
         return pulumi.get(self, "support_mysql_port")
 
@@ -675,7 +679,7 @@ class GetDbClustersClusterResult(dict):
     @pulumi.getter(name="vpcCloudInstanceId")
     def vpc_cloud_instance_id(self) -> _builtins.str:
         """
-        Virtual Private Cloud (VPC cloud instance ID.
+        (String) Virtual Private Cloud (VPC cloud instance ID.
         """
         return pulumi.get(self, "vpc_cloud_instance_id")
 
@@ -683,7 +687,7 @@ class GetDbClustersClusterResult(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        The VPC ID of the DBCluster.
+        (String) The VPC ID of the DBCluster.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -691,7 +695,7 @@ class GetDbClustersClusterResult(dict):
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> _builtins.str:
         """
-        The vswitch id of the DBCluster.
+        (String) The vswitch id of the DBCluster.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -699,7 +703,7 @@ class GetDbClustersClusterResult(dict):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> _builtins.str:
         """
-        The zone ID of the DBCluster.
+        (String) The zone ID of the DBCluster.
         """
         return pulumi.get(self, "zone_id")
 
@@ -710,8 +714,8 @@ class GetDbClustersClusterDbClusterAccessWhiteListResult(dict):
                  db_cluster_ip_array_name: _builtins.str,
                  security_ip_list: _builtins.str):
         """
-        :param _builtins.str db_cluster_ip_array_name: Whitelist group name.
-        :param _builtins.str security_ip_list: The IP address list under the whitelist group.
+        :param _builtins.str db_cluster_ip_array_name: (String) Whitelist group name.
+        :param _builtins.str security_ip_list: (String) The IP address list under the whitelist group.
         """
         pulumi.set(__self__, "db_cluster_ip_array_name", db_cluster_ip_array_name)
         pulumi.set(__self__, "security_ip_list", security_ip_list)
@@ -720,7 +724,7 @@ class GetDbClustersClusterDbClusterAccessWhiteListResult(dict):
     @pulumi.getter(name="dbClusterIpArrayName")
     def db_cluster_ip_array_name(self) -> _builtins.str:
         """
-        Whitelist group name.
+        (String) Whitelist group name.
         """
         return pulumi.get(self, "db_cluster_ip_array_name")
 
@@ -728,7 +732,7 @@ class GetDbClustersClusterDbClusterAccessWhiteListResult(dict):
     @pulumi.getter(name="securityIpList")
     def security_ip_list(self) -> _builtins.str:
         """
-        The IP address list under the whitelist group.
+        (String) The IP address list under the whitelist group.
         """
         return pulumi.get(self, "security_ip_list")
 
@@ -739,8 +743,8 @@ class GetDbClustersClusterScaleOutStatusResult(dict):
                  progress: _builtins.str,
                  ratio: _builtins.str):
         """
-        :param _builtins.str progress: Process.
-        :param _builtins.str ratio: Efficiency.
+        :param _builtins.str progress: (String) Process.
+        :param _builtins.str ratio: (String) Efficiency.
         """
         pulumi.set(__self__, "progress", progress)
         pulumi.set(__self__, "ratio", ratio)
@@ -749,7 +753,7 @@ class GetDbClustersClusterScaleOutStatusResult(dict):
     @pulumi.getter
     def progress(self) -> _builtins.str:
         """
-        Process.
+        (String) Process.
         """
         return pulumi.get(self, "progress")
 
@@ -757,7 +761,7 @@ class GetDbClustersClusterScaleOutStatusResult(dict):
     @pulumi.getter
     def ratio(self) -> _builtins.str:
         """
-        Efficiency.
+        (String) Efficiency.
         """
         return pulumi.get(self, "ratio")
 
@@ -768,8 +772,8 @@ class GetRegionsRegionResult(dict):
                  region_id: _builtins.str,
                  zone_ids: Sequence['outputs.GetRegionsRegionZoneIdResult']):
         """
-        :param _builtins.str region_id: The Region ID.
-        :param Sequence['GetRegionsRegionZoneIdArgs'] zone_ids: A list of available zone ids in the region_id.
+        :param _builtins.str region_id: You can use specified `region_id` to find the region and available zones information that supports ClickHouse. It conflicts with `current`.
+        :param Sequence['GetRegionsRegionZoneIdArgs'] zone_ids: A list of available zone ids in the `region_id`.
         """
         pulumi.set(__self__, "region_id", region_id)
         pulumi.set(__self__, "zone_ids", zone_ids)
@@ -778,7 +782,7 @@ class GetRegionsRegionResult(dict):
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
         """
-        The Region ID.
+        You can use specified `region_id` to find the region and available zones information that supports ClickHouse. It conflicts with `current`.
         """
         return pulumi.get(self, "region_id")
 
@@ -786,7 +790,7 @@ class GetRegionsRegionResult(dict):
     @pulumi.getter(name="zoneIds")
     def zone_ids(self) -> Sequence['outputs.GetRegionsRegionZoneIdResult']:
         """
-        A list of available zone ids in the region_id.
+        A list of available zone ids in the `region_id`.
         """
         return pulumi.get(self, "zone_ids")
 
@@ -797,8 +801,8 @@ class GetRegionsRegionZoneIdResult(dict):
                  vpc_enabled: _builtins.bool,
                  zone_id: _builtins.str):
         """
-        :param _builtins.bool vpc_enabled: Whether to support vpc network.
-        :param _builtins.str zone_id: The zone ID.
+        :param _builtins.bool vpc_enabled: (Bool) Whether to support vpc network.
+        :param _builtins.str zone_id: (String) The zone ID.
         """
         pulumi.set(__self__, "vpc_enabled", vpc_enabled)
         pulumi.set(__self__, "zone_id", zone_id)
@@ -807,7 +811,7 @@ class GetRegionsRegionZoneIdResult(dict):
     @pulumi.getter(name="vpcEnabled")
     def vpc_enabled(self) -> _builtins.bool:
         """
-        Whether to support vpc network.
+        (Bool) Whether to support vpc network.
         """
         return pulumi.get(self, "vpc_enabled")
 
@@ -815,7 +819,7 @@ class GetRegionsRegionZoneIdResult(dict):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> _builtins.str:
         """
-        The zone ID.
+        (String) The zone ID.
         """
         return pulumi.get(self, "zone_id")
 

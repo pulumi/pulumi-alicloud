@@ -14,59 +14,59 @@ namespace Pulumi.AliCloud.DatabaseFilesystem.Outputs
     public sealed class GetSnapshotsSnapshotResult
     {
         /// <summary>
-        /// The type of the Snapshot.
+        /// (String) The type of the Snapshot.
         /// </summary>
         public readonly string Category;
         /// <summary>
-        /// The creation time of the snapshot.
+        /// (String) The creation time of the snapshot.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The description of the snapshot.
+        /// (String) The description of the snapshot.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of the Snapshot.
+        /// (String) The ID of the Snapshot.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ID of the database file system.
+        /// (String) The ID of the database file system.
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// The last modification time of the snapshot.
+        /// (String) The last modification time of the snapshot.
         /// </summary>
         public readonly string LastModifiedTime;
         /// <summary>
-        /// The progress of the snapshot.
+        /// (String) The progress of the snapshot.
         /// </summary>
         public readonly string Progress;
         /// <summary>
-        /// The remaining completion time of the snapshot being created, in seconds.
+        /// (Int) The remaining completion time of the snapshot being created, in seconds.
         /// </summary>
         public readonly int RemainTime;
         /// <summary>
-        /// The retention days of the snapshot.
+        /// (Int) The retention days of the snapshot.
         /// </summary>
         public readonly int RetentionDays;
         /// <summary>
-        /// The ID of the snapshot.
+        /// (String) The ID of the snapshot.
         /// </summary>
         public readonly string SnapshotId;
         /// <summary>
-        /// The name of the snapshot.
+        /// (String) The name of the snapshot.
         /// </summary>
         public readonly string SnapshotName;
         /// <summary>
-        /// The creation of the snapshot.
+        /// (String) The creation of the snapshot.
         /// </summary>
         public readonly string SnapshotType;
         /// <summary>
-        /// Source database file system capacity.
+        /// (Int) Source database file system capacity.
         /// </summary>
         public readonly int SourceFsSize;
         /// <summary>
-        /// The status of the snapshot. Possible values: `Progressing`, `Accomplished`, `Failed`.
+        /// The status of the snapshot. Valid values: `Accomplished`, `Failed`, `Progressing`.
         /// </summary>
         public readonly string Status;
 

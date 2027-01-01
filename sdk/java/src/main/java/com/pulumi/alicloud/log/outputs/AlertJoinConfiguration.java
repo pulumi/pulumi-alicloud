@@ -16,7 +16,7 @@ public final class AlertJoinConfiguration {
      */
     private String condition;
     /**
-     * @return Join type, including cross_join, inner_join, left_join, right_join, full_join, left_exclude, right_exclude, concat, no_join.
+     * @return Join type, including `crossJoin`, `innerJoin`, `leftJoin`, `rightJoin`, `fullJoin`, `leftExclude`, `rightExclude`, concat, `noJoin`.
      * 
      */
     private String type;
@@ -30,7 +30,7 @@ public final class AlertJoinConfiguration {
         return this.condition;
     }
     /**
-     * @return Join type, including cross_join, inner_join, left_join, right_join, full_join, left_exclude, right_exclude, concat, no_join.
+     * @return Join type, including `crossJoin`, `innerJoin`, `leftJoin`, `rightJoin`, `fullJoin`, `leftExclude`, `rightExclude`, concat, `noJoin`.
      * 
      */
     public String type() {

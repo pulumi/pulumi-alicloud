@@ -13,22 +13,22 @@ import java.util.Objects;
 @CustomType
 public final class GetGatewayCacheDisksDisk {
     /**
-     * @return The category of eht cache disk.
+     * @return (String) The category of eht cache disk.
      * 
      */
     private String cacheDiskCategory;
     /**
-     * @return The size of the cache disk.
+     * @return (Int) The size of the cache disk.
      * 
      */
     private Integer cacheDiskSizeInGb;
     /**
-     * @return The ID of the cache disk.
+     * @return (String) The ID of the cache disk.
      * 
      */
     private String cacheId;
     /**
-     * @return The expiration time. Time stamp in seconds (s).
+     * @return (Int) The expiration time. Time stamp in seconds (s).
      * 
      */
     private Integer expiredTime;
@@ -38,60 +38,60 @@ public final class GetGatewayCacheDisksDisk {
      */
     private String gatewayId;
     /**
-     * @return The ID of the Gateway Cache Disk.
+     * @return (String) The ID of the Gateway Cache Disk.
      * 
      */
     private String id;
     /**
-     * @return Per second of the input output.
+     * @return (Int) Per second of the input output.
      * 
      */
     private Integer iops;
     /**
-     * @return Whether it is used.
+     * @return (Bool) Whether it is used.
      * 
      */
     private Boolean isUsed;
     /**
-     * @return The cache disk inside the device name.
+     * @return (String) The cache disk inside the device name.
      * 
      */
     private String localFilePath;
     /**
-     * @return A renewal link of the cache disk.
+     * @return (String) A renewal link of the cache disk.
      * 
      */
     private String renewUrl;
     /**
-     * @return The status of the resource.
+     * @return The status of the resource. Valid values: `0`, `1`, `2`. `0`: Normal. `1`: Is about to expire. `2`: Has expired.
      * 
      */
     private Integer status;
 
     private GetGatewayCacheDisksDisk() {}
     /**
-     * @return The category of eht cache disk.
+     * @return (String) The category of eht cache disk.
      * 
      */
     public String cacheDiskCategory() {
         return this.cacheDiskCategory;
     }
     /**
-     * @return The size of the cache disk.
+     * @return (Int) The size of the cache disk.
      * 
      */
     public Integer cacheDiskSizeInGb() {
         return this.cacheDiskSizeInGb;
     }
     /**
-     * @return The ID of the cache disk.
+     * @return (String) The ID of the cache disk.
      * 
      */
     public String cacheId() {
         return this.cacheId;
     }
     /**
-     * @return The expiration time. Time stamp in seconds (s).
+     * @return (Int) The expiration time. Time stamp in seconds (s).
      * 
      */
     public Integer expiredTime() {
@@ -105,42 +105,42 @@ public final class GetGatewayCacheDisksDisk {
         return this.gatewayId;
     }
     /**
-     * @return The ID of the Gateway Cache Disk.
+     * @return (String) The ID of the Gateway Cache Disk.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Per second of the input output.
+     * @return (Int) Per second of the input output.
      * 
      */
     public Integer iops() {
         return this.iops;
     }
     /**
-     * @return Whether it is used.
+     * @return (Bool) Whether it is used.
      * 
      */
     public Boolean isUsed() {
         return this.isUsed;
     }
     /**
-     * @return The cache disk inside the device name.
+     * @return (String) The cache disk inside the device name.
      * 
      */
     public String localFilePath() {
         return this.localFilePath;
     }
     /**
-     * @return A renewal link of the cache disk.
+     * @return (String) A renewal link of the cache disk.
      * 
      */
     public String renewUrl() {
         return this.renewUrl;
     }
     /**
-     * @return The status of the resource.
+     * @return The status of the resource. Valid values: `0`, `1`, `2`. `0`: Normal. `1`: Is about to expire. `2`: Has expired.
      * 
      */
     public Integer status() {

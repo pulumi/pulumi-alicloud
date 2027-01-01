@@ -18,7 +18,7 @@ namespace Pulumi.AliCloud.Dns.Outputs
         /// </summary>
         public readonly string DomainName;
         /// <summary>
-        /// Host record of the domain.
+        /// (String) Host record of the domain.
         /// </summary>
         public readonly string HostRecord;
         /// <summary>
@@ -26,31 +26,31 @@ namespace Pulumi.AliCloud.Dns.Outputs
         /// </summary>
         public readonly string Line;
         /// <summary>
-        /// Indicates whether the record is locked.
+        /// (Bool) Indicates whether the record is locked.
         /// </summary>
         public readonly bool Locked;
         /// <summary>
-        /// Priority of the `MX` record.
+        /// (Int) Priority of the `MX` record.
         /// </summary>
         public readonly int Priority;
         /// <summary>
-        /// ID of the record.
+        /// (String) ID of the record.
         /// </summary>
         public readonly string RecordId;
         /// <summary>
-        /// Record status. Valid items are `ENABLE` and `DISABLE`.
+        /// Record status. Valid items are `ENABLE` and `DISABLE`. Valid values: `Enable`, `Disable`.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// TTL of the record.
+        /// (Float) TTL of the record.
         /// </summary>
         public readonly double Ttl;
         /// <summary>
-        /// Record type. Valid items are `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `REDIRECT_URL`, `FORWORD_URL` .
+        /// Record type. Valid items are `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `REDIRECT_URL`, `FORWORD_URL` . Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `CAA`, `REDIRECT_URL`, `FORWORD_URL`.
         /// </summary>
         public readonly string Type;
         /// <summary>
-        /// Host record value of the domain.
+        /// (String) Host record value of the domain.
         /// </summary>
         public readonly string Value;
 

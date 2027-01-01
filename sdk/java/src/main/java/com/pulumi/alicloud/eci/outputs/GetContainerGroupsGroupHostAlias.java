@@ -12,26 +12,26 @@ import java.util.Objects;
 @CustomType
 public final class GetContainerGroupsGroupHostAlias {
     /**
-     * @return The name of the host.
+     * @return (List) The name of the host.
      * 
      */
     private List<String> hostnames;
     /**
-     * @return The IP address of the container.
+     * @return (String) The IP address of the container.
      * 
      */
     private String ip;
 
     private GetContainerGroupsGroupHostAlias() {}
     /**
-     * @return The name of the host.
+     * @return (List) The name of the host.
      * 
      */
     public List<String> hostnames() {
         return this.hostnames;
     }
     /**
-     * @return The IP address of the container.
+     * @return (String) The IP address of the container.
      * 
      */
     public String ip() {

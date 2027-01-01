@@ -14,27 +14,27 @@ namespace Pulumi.AliCloud.Vpc.Outputs
     public sealed class GetNetworkAclsAclEgressAclEntryResult
     {
         /// <summary>
-        /// Give the description information of the direction rule.
+        /// (String) Description of the entry direction rule.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The destination address segment.
+        /// (String) The destination address segment.
         /// </summary>
         public readonly string DestinationCidrIp;
         /// <summary>
-        /// The name of the entry for the direction rule.
+        /// (String) The name of the entry direction rule entry.
         /// </summary>
         public readonly string NetworkAclEntryName;
         /// <summary>
-        /// The  authorization policy.
+        /// (String) The authorization policy.
         /// </summary>
         public readonly string Policy;
         /// <summary>
-        /// Destination port range.
+        /// (String) Source port range.
         /// </summary>
         public readonly string Port;
         /// <summary>
-        /// Transport  layer protocol.
+        /// (String) Transport layer protocol.
         /// </summary>
         public readonly string Protocol;
 

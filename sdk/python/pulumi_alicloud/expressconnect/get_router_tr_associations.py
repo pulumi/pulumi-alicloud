@@ -63,7 +63,7 @@ class GetRouterTrAssociationsResult:
     @pulumi.getter(name="associationId")
     def association_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the association between the Express Connect Router and the TR.
+        (String) The ID of the association between the Express Connect Router and the TR.
         """
         return pulumi.get(self, "association_id")
 
@@ -76,7 +76,7 @@ class GetRouterTrAssociationsResult:
     @pulumi.getter
     def associations(self) -> Sequence['outputs.GetRouterTrAssociationsAssociationResult']:
         """
-        A list of Tr Associations. Each element contains the following attributes:
+        A list of Tr Associations.
         """
         return pulumi.get(self, "associations")
 
@@ -84,7 +84,7 @@ class GetRouterTrAssociationsResult:
     @pulumi.getter(name="cenId")
     def cen_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the CEN instance.
+        (String) The ID of the CEN instance.
         """
         return pulumi.get(self, "cen_id")
 
@@ -92,7 +92,7 @@ class GetRouterTrAssociationsResult:
     @pulumi.getter(name="ecrId")
     def ecr_id(self) -> _builtins.str:
         """
-        The ID of the Express Connect Router instance.
+        (String) The ID of the Express Connect Router instance.
         """
         return pulumi.get(self, "ecr_id")
 
@@ -118,7 +118,7 @@ class GetRouterTrAssociationsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the association.
+        (String) The status of the association.
         """
         return pulumi.get(self, "status")
 
@@ -126,7 +126,7 @@ class GetRouterTrAssociationsResult:
     @pulumi.getter(name="transitRouterId")
     def transit_router_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the TR instance.
+        (String) The ID of the TR instance.
         """
         return pulumi.get(self, "transit_router_id")
 

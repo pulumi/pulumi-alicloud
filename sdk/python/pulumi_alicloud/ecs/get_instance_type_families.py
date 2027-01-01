@@ -56,13 +56,16 @@ class GetInstanceTypeFamiliesResult:
     @_builtins.property
     @pulumi.getter
     def families(self) -> Sequence['outputs.GetInstanceTypeFamiliesFamilyResult']:
+        """
+        A list of instance type families.
+        """
         return pulumi.get(self, "families")
 
     @_builtins.property
     @pulumi.getter
     def generation(self) -> Optional[_builtins.str]:
         """
-        The generation of the instance type family.
+        (String) The generation of the instance type family.
         """
         return pulumi.get(self, "generation")
 
@@ -78,7 +81,7 @@ class GetInstanceTypeFamiliesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of instance type family IDs.
+        (List) A list of instance type family IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -128,7 +131,7 @@ def get_instance_type_families(generation: Optional[_builtins.str] = None,
     """
     This data source provides the ECS instance type families of Alibaba Cloud.
 
-    > **NOTE:** Available in 1.54.0+
+    > **NOTE:** Available since v1.54.0
 
     ## Example Usage
 
@@ -175,7 +178,7 @@ def get_instance_type_families_output(generation: pulumi.Input[Optional[_builtin
     """
     This data source provides the ECS instance type families of Alibaba Cloud.
 
-    > **NOTE:** Available in 1.54.0+
+    > **NOTE:** Available since v1.54.0
 
     ## Example Usage
 

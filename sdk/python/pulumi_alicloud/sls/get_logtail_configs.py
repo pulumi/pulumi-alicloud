@@ -66,7 +66,7 @@ class GetLogtailConfigsResult:
     @pulumi.getter
     def configs(self) -> Sequence['outputs.GetLogtailConfigsConfigResult']:
         """
-        A list of Logtail Config Entries. Each element contains the following attributes:
+        A list of Logtail Config Entries.
         """
         return pulumi.get(self, "configs")
 
@@ -82,7 +82,7 @@ class GetLogtailConfigsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Logtail Config IDs.
+        (List) A list of Logtail Config IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -95,7 +95,7 @@ class GetLogtailConfigsResult:
     @pulumi.getter(name="logtailConfigName")
     def logtail_config_name(self) -> Optional[_builtins.str]:
         """
-        The name of the resource
+        (String) The name of the resource
         """
         return pulumi.get(self, "logtail_config_name")
 
@@ -108,7 +108,7 @@ class GetLogtailConfigsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of name of Logtail Configs.
+        (List) A list of name of Logtail Configs.
         """
         return pulumi.get(self, "names")
 

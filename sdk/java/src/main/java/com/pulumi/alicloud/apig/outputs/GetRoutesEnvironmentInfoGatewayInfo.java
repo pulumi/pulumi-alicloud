@@ -11,38 +11,38 @@ import java.util.Objects;
 @CustomType
 public final class GetRoutesEnvironmentInfoGatewayInfo {
     /**
-     * @return The edition of the gateway instance.
+     * @return (String) The edition of the gateway instance.
      * 
      */
     private String gatewayEdition;
     /**
-     * @return The ID of the Cloud-native API Gateway.
+     * @return (String) The ID of the Cloud-native API Gateway.
      * 
      */
     private String gatewayId;
     /**
-     * @return The parameter name.
+     * @return (String) The parameter name.
      * 
      */
     private String name;
 
     private GetRoutesEnvironmentInfoGatewayInfo() {}
     /**
-     * @return The edition of the gateway instance.
+     * @return (String) The edition of the gateway instance.
      * 
      */
     public String gatewayEdition() {
         return this.gatewayEdition;
     }
     /**
-     * @return The ID of the Cloud-native API Gateway.
+     * @return (String) The ID of the Cloud-native API Gateway.
      * 
      */
     public String gatewayId() {
         return this.gatewayId;
     }
     /**
-     * @return The parameter name.
+     * @return (String) The parameter name.
      * 
      */
     public String name() {

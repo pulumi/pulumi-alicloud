@@ -32,14 +32,14 @@ public final class SyntheticTaskAvailableAssertionArgs extends com.pulumi.resour
     }
 
     /**
-     * Condition: gt: greater than; gte: greater than or equal to; lt: less than; te: less than or equal to; eq: equal to; neq: not equal to; ctn: contains; nctn: does not contain; exist: exists; n_exist: does not exist; belong: belongs to; reg_match: regular matching.
+     * Condition: gt: greater than; gte: greater than or equal to; lt: less than; te: less than or equal to; eq: equal to; neq: not equal to; ctn: contains; nctn: does not contain; exist: exists; `nExist`: does not exist; belong: belongs to; `regMatch`: regular matching.
      * 
      */
     @Import(name="operator", required=true)
     private Output<String> operator;
 
     /**
-     * @return Condition: gt: greater than; gte: greater than or equal to; lt: less than; te: less than or equal to; eq: equal to; neq: not equal to; ctn: contains; nctn: does not contain; exist: exists; n_exist: does not exist; belong: belongs to; reg_match: regular matching.
+     * @return Condition: gt: greater than; gte: greater than or equal to; lt: less than; te: less than or equal to; eq: equal to; neq: not equal to; ctn: contains; nctn: does not contain; exist: exists; `nExist`: does not exist; belong: belongs to; `regMatch`: regular matching.
      * 
      */
     public Output<String> operator() {
@@ -125,7 +125,7 @@ public final class SyntheticTaskAvailableAssertionArgs extends com.pulumi.resour
         }
 
         /**
-         * @param operator Condition: gt: greater than; gte: greater than or equal to; lt: less than; te: less than or equal to; eq: equal to; neq: not equal to; ctn: contains; nctn: does not contain; exist: exists; n_exist: does not exist; belong: belongs to; reg_match: regular matching.
+         * @param operator Condition: gt: greater than; gte: greater than or equal to; lt: less than; te: less than or equal to; eq: equal to; neq: not equal to; ctn: contains; nctn: does not contain; exist: exists; `nExist`: does not exist; belong: belongs to; `regMatch`: regular matching.
          * 
          * @return builder
          * 
@@ -136,7 +136,7 @@ public final class SyntheticTaskAvailableAssertionArgs extends com.pulumi.resour
         }
 
         /**
-         * @param operator Condition: gt: greater than; gte: greater than or equal to; lt: less than; te: less than or equal to; eq: equal to; neq: not equal to; ctn: contains; nctn: does not contain; exist: exists; n_exist: does not exist; belong: belongs to; reg_match: regular matching.
+         * @param operator Condition: gt: greater than; gte: greater than or equal to; lt: less than; te: less than or equal to; eq: equal to; neq: not equal to; ctn: contains; nctn: does not contain; exist: exists; `nExist`: does not exist; belong: belongs to; `regMatch`: regular matching.
          * 
          * @return builder
          * 

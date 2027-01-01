@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.FC.Outputs
     public sealed class GetV3FunctionsFunctionInstanceLifecycleConfigPreStopResult
     {
         /// <summary>
-        /// The execution entry of the callback method, which is similar to the request handler.
+        /// (String) The execution entry of the callback method, which is similar to the request handler.
         /// </summary>
         public readonly string Handler;
         /// <summary>
-        /// The maximum running time of the function, in seconds.
+        /// (Int) The timeout time of the callback method, in seconds.
         /// </summary>
         public readonly int Timeout;
 

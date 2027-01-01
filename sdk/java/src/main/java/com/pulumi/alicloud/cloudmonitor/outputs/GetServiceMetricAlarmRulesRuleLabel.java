@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetServiceMetricAlarmRulesRuleLabel {
     /**
-     * @return The key of the annotation.
+     * @return (String) The key of the annotation.
      * 
      */
     private String key;
     /**
-     * @return The value of the annotation.
+     * @return (String) The value of the annotation.
      * 
      */
     private String value;
 
     private GetServiceMetricAlarmRulesRuleLabel() {}
     /**
-     * @return The key of the annotation.
+     * @return (String) The key of the annotation.
      * 
      */
     public String key() {
         return this.key;
     }
     /**
-     * @return The value of the annotation.
+     * @return (String) The value of the annotation.
      * 
      */
     public String value() {

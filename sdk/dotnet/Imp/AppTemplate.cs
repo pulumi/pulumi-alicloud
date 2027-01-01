@@ -12,9 +12,9 @@ namespace Pulumi.AliCloud.Imp
     /// <summary>
     /// Provides a Apsara Agile Live (IMP) App Template resource.
     /// 
-    /// For information about Apsara Agile Live (IMP) App Template and how to use it, see [What is App Template](https://help.aliyun.com/document_detail/270121.html).
+    /// For information about Apsara Agile Live (IMP) App Template and how to use it, see [What is App Template](https://www.alibabacloud.com/help/doc-detail/270121.html).
     /// 
-    /// &gt; **NOTE:** Available in v1.137.0+.
+    /// &gt; **NOTE:** Available since v1.137.0.
     /// 
     /// ## Example Usage
     /// 
@@ -63,33 +63,33 @@ namespace Pulumi.AliCloud.Imp
         public Output<string> AppTemplateName { get; private set; } = null!;
 
         /// <summary>
-        /// List of components. Its element valid values: ["component.live","component.liveRecord","component.liveBeauty","component.rtc","component.rtcRecord","component.im","component.whiteboard","component.liveSecurity","component.chatSecurity"].
+        /// List of components. Its element valid values: `component.live`, `component.liveRecord`, `component.liveBeauty`, `component.rtc`, `component.rtcRecord`, `component.im`, `component.whiteboard`, `component.liveSecurity`, `component.chatSecurity`.
         /// </summary>
         [Output("componentLists")]
         public Output<ImmutableArray<string>> ComponentLists { get; private set; } = null!;
 
         /// <summary>
-        /// Configuration list. It have several default configs after the resource is created. See the following `Block ConfigList`.
+        /// Configuration list. It have several default configs after the resource is created. See `ConfigList` below.
         /// </summary>
         [Output("configLists")]
         public Output<ImmutableArray<Outputs.AppTemplateConfigList>> ConfigLists { get; private set; } = null!;
 
         /// <summary>
         /// Integration mode. Valid values:
-        /// * paasSDK: Integrated SDK.
-        /// * standardRoom: Model Room.
+        /// * `paasSDK`: Integrated SDK.
+        /// * `standardRoom`: Model Room.
         /// </summary>
         [Output("integrationMode")]
         public Output<string?> IntegrationMode { get; private set; } = null!;
 
         /// <summary>
-        /// Application Template scenario. Valid values: ["business", "classroom"].
+        /// Application Template scenario. Valid values: `Business`, `Classroom`.
         /// </summary>
         [Output("scene")]
         public Output<string?> Scene { get; private set; } = null!;
 
         /// <summary>
-        /// Application template usage status.
+        /// (String) Application template usage status.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -150,7 +150,7 @@ namespace Pulumi.AliCloud.Imp
         private InputList<string>? _componentLists;
 
         /// <summary>
-        /// List of components. Its element valid values: ["component.live","component.liveRecord","component.liveBeauty","component.rtc","component.rtcRecord","component.im","component.whiteboard","component.liveSecurity","component.chatSecurity"].
+        /// List of components. Its element valid values: `component.live`, `component.liveRecord`, `component.liveBeauty`, `component.rtc`, `component.rtcRecord`, `component.im`, `component.whiteboard`, `component.liveSecurity`, `component.chatSecurity`.
         /// </summary>
         public InputList<string> ComponentLists
         {
@@ -162,7 +162,7 @@ namespace Pulumi.AliCloud.Imp
         private InputList<Inputs.AppTemplateConfigListArgs>? _configLists;
 
         /// <summary>
-        /// Configuration list. It have several default configs after the resource is created. See the following `Block ConfigList`.
+        /// Configuration list. It have several default configs after the resource is created. See `ConfigList` below.
         /// </summary>
         public InputList<Inputs.AppTemplateConfigListArgs> ConfigLists
         {
@@ -172,14 +172,14 @@ namespace Pulumi.AliCloud.Imp
 
         /// <summary>
         /// Integration mode. Valid values:
-        /// * paasSDK: Integrated SDK.
-        /// * standardRoom: Model Room.
+        /// * `paasSDK`: Integrated SDK.
+        /// * `standardRoom`: Model Room.
         /// </summary>
         [Input("integrationMode")]
         public Input<string>? IntegrationMode { get; set; }
 
         /// <summary>
-        /// Application Template scenario. Valid values: ["business", "classroom"].
+        /// Application Template scenario. Valid values: `Business`, `Classroom`.
         /// </summary>
         [Input("scene")]
         public Input<string>? Scene { get; set; }
@@ -202,7 +202,7 @@ namespace Pulumi.AliCloud.Imp
         private InputList<string>? _componentLists;
 
         /// <summary>
-        /// List of components. Its element valid values: ["component.live","component.liveRecord","component.liveBeauty","component.rtc","component.rtcRecord","component.im","component.whiteboard","component.liveSecurity","component.chatSecurity"].
+        /// List of components. Its element valid values: `component.live`, `component.liveRecord`, `component.liveBeauty`, `component.rtc`, `component.rtcRecord`, `component.im`, `component.whiteboard`, `component.liveSecurity`, `component.chatSecurity`.
         /// </summary>
         public InputList<string> ComponentLists
         {
@@ -214,7 +214,7 @@ namespace Pulumi.AliCloud.Imp
         private InputList<Inputs.AppTemplateConfigListGetArgs>? _configLists;
 
         /// <summary>
-        /// Configuration list. It have several default configs after the resource is created. See the following `Block ConfigList`.
+        /// Configuration list. It have several default configs after the resource is created. See `ConfigList` below.
         /// </summary>
         public InputList<Inputs.AppTemplateConfigListGetArgs> ConfigLists
         {
@@ -224,20 +224,20 @@ namespace Pulumi.AliCloud.Imp
 
         /// <summary>
         /// Integration mode. Valid values:
-        /// * paasSDK: Integrated SDK.
-        /// * standardRoom: Model Room.
+        /// * `paasSDK`: Integrated SDK.
+        /// * `standardRoom`: Model Room.
         /// </summary>
         [Input("integrationMode")]
         public Input<string>? IntegrationMode { get; set; }
 
         /// <summary>
-        /// Application Template scenario. Valid values: ["business", "classroom"].
+        /// Application Template scenario. Valid values: `Business`, `Classroom`.
         /// </summary>
         [Input("scene")]
         public Input<string>? Scene { get; set; }
 
         /// <summary>
-        /// Application template usage status.
+        /// (String) Application template usage status.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

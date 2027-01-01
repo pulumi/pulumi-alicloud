@@ -11,38 +11,38 @@ import java.util.Objects;
 @CustomType
 public final class GetAggregatorsAggregatorAggregatorAccount {
     /**
-     * @return Aggregator account uid.
+     * @return (String) Aggregator account uid.
      * 
      */
     private String accountId;
     /**
-     * @return Aggregator account name.
+     * @return (String) Aggregator account name.
      * 
      */
     private String accountName;
     /**
-     * @return Aggregator account source type.
+     * @return (String) Aggregator account source type.
      * 
      */
     private String accountType;
 
     private GetAggregatorsAggregatorAggregatorAccount() {}
     /**
-     * @return Aggregator account uid.
+     * @return (String) Aggregator account uid.
      * 
      */
     public String accountId() {
         return this.accountId;
     }
     /**
-     * @return Aggregator account name.
+     * @return (String) Aggregator account name.
      * 
      */
     public String accountName() {
         return this.accountName;
     }
     /**
-     * @return Aggregator account source type.
+     * @return (String) Aggregator account source type.
      * 
      */
     public String accountType() {

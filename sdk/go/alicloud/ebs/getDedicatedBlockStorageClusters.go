@@ -13,7 +13,7 @@ import (
 
 // This data source provides Ebs Dedicated Block Storage Cluster available to the user.
 //
-// > **NOTE:** Available in 1.196.0+
+// > **NOTE:** Available since v1.196.0.
 //
 // ## Example Usage
 //
@@ -66,14 +66,14 @@ type GetDedicatedBlockStorageClustersArgs struct {
 
 // A collection of values returned by getDedicatedBlockStorageClusters.
 type GetDedicatedBlockStorageClustersResult struct {
-	// A list of Dedicated Block Storage Cluster Entries. Each element contains the following attributes:
+	// A list of Dedicated Block Storage Cluster Entries.
 	Clusters []GetDedicatedBlockStorageClustersCluster `pulumi:"clusters"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Dedicated Block Storage Cluster IDs.
+	// (List) A list of Dedicated Block Storage Cluster IDs.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of name of Dedicated Block Storage Clusters.
+	// (List) A list of name of Dedicated Block Storage Clusters.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
 }
@@ -112,7 +112,7 @@ func (o GetDedicatedBlockStorageClustersResultOutput) ToGetDedicatedBlockStorage
 	return o
 }
 
-// A list of Dedicated Block Storage Cluster Entries. Each element contains the following attributes:
+// A list of Dedicated Block Storage Cluster Entries.
 func (o GetDedicatedBlockStorageClustersResultOutput) Clusters() GetDedicatedBlockStorageClustersClusterArrayOutput {
 	return o.ApplyT(func(v GetDedicatedBlockStorageClustersResult) []GetDedicatedBlockStorageClustersCluster {
 		return v.Clusters
@@ -124,7 +124,7 @@ func (o GetDedicatedBlockStorageClustersResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDedicatedBlockStorageClustersResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Dedicated Block Storage Cluster IDs.
+// (List) A list of Dedicated Block Storage Cluster IDs.
 func (o GetDedicatedBlockStorageClustersResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDedicatedBlockStorageClustersResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -133,7 +133,7 @@ func (o GetDedicatedBlockStorageClustersResultOutput) NameRegex() pulumi.StringP
 	return o.ApplyT(func(v GetDedicatedBlockStorageClustersResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of name of Dedicated Block Storage Clusters.
+// (List) A list of name of Dedicated Block Storage Clusters.
 func (o GetDedicatedBlockStorageClustersResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDedicatedBlockStorageClustersResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }

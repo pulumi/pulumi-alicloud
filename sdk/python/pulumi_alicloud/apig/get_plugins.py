@@ -54,7 +54,7 @@ class GetPluginsResult:
     @pulumi.getter(name="gatewayId")
     def gateway_id(self) -> Optional[_builtins.str]:
         """
-        The filter parameter for the gateway instance ID.
+        (String) The filter parameter for the gateway instance ID.
         """
         return pulumi.get(self, "gateway_id")
 
@@ -70,7 +70,7 @@ class GetPluginsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Plugin IDs.
+        (List) A list of Plugin IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -83,7 +83,7 @@ class GetPluginsResult:
     @pulumi.getter(name="pluginClassId")
     def plugin_class_id(self) -> Optional[_builtins.str]:
         """
-        The plugin class ID.
+        (String) The plugin class ID.
         """
         return pulumi.get(self, "plugin_class_id")
 
@@ -91,7 +91,7 @@ class GetPluginsResult:
     @pulumi.getter(name="pluginClassName")
     def plugin_class_name(self) -> Optional[_builtins.str]:
         """
-        The filter parameter for the plugin class name.
+        (String) The filter parameter for the plugin class name.
         """
         return pulumi.get(self, "plugin_class_name")
 
@@ -99,7 +99,7 @@ class GetPluginsResult:
     @pulumi.getter
     def plugins(self) -> Sequence['outputs.GetPluginsPluginResult']:
         """
-        A list of Plugin Entries. Each element contains the following attributes:
+        A list of Plugin Entries.
         """
         return pulumi.get(self, "plugins")
 

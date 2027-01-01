@@ -13,27 +13,27 @@ import java.util.Objects;
 @CustomType
 public final class GetBackupPlansPlan {
     /**
-     * @return The ID of the backup gateway.
+     * @return (String) The ID of the backup gateway.
      * 
      */
     private String backupGatewayId;
     /**
-     * @return The Backup method.
+     * @return (String) The Backup method.
      * 
      */
     private String backupMethod;
     /**
-     * @return The backup object.
+     * @return (String) The backup object.
      * 
      */
     private String backupObjects;
     /**
-     * @return Full backup cycle.
+     * @return (String) Full backup cycle.
      * 
      */
     private String backupPeriod;
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     private String backupPlanId;
@@ -43,142 +43,142 @@ public final class GetBackupPlansPlan {
      */
     private String backupPlanName;
     /**
-     * @return The retention time of backup data.
+     * @return (Int) The retention time of backup data.
      * 
      */
     private Integer backupRetentionPeriod;
     /**
-     * @return The start time of full Backup.
+     * @return (String) The start time of full Backup.
      * 
      */
     private String backupStartTime;
     /**
-     * @return Built-in storage type.
+     * @return (String) Built-in storage type.
      * 
      */
     private String backupStorageType;
     /**
-     * @return The UID that is backed up across Alibaba cloud accounts.
+     * @return (String) The UID that is backed up across Alibaba cloud accounts.
      * 
      */
     private String crossAliyunId;
     /**
-     * @return The name of the RAM role that is backed up across Alibaba cloud accounts.
+     * @return (String) The name of the RAM role that is backed up across Alibaba cloud accounts.
      * 
      */
     private String crossRoleName;
     /**
-     * @return The database type.
+     * @return (String) The database type.
      * 
      */
     private String databaseType;
     /**
-     * @return The storage time for conversion to archive cold standby is 365 days by default.
+     * @return (Int) The storage time for conversion to archive cold standby is 365 days by default.
      * 
      */
     private Integer duplicationArchivePeriod;
     /**
-     * @return The storage time is converted to low-frequency access. The default time is 180 days.
+     * @return (Int) The storage time is converted to low-frequency access. The default time is 180 days.
      * 
      */
     private Integer duplicationInfrequentAccessPeriod;
     /**
-     * @return Whether to enable incremental log Backup.
+     * @return (Bool) Whether to enable incremental log Backup.
      * 
      */
     private Boolean enableBackupLog;
     /**
-     * @return The ID of the Backup Plan.
+     * @return (String) The ID of the Backup Plan.
      * 
      */
     private String id;
     /**
-     * @return The Instance class.
+     * @return (String) The Instance class.
      * 
      */
     private String instanceClass;
     /**
-     * @return The OSS Bucket name.
+     * @return (String) The OSS Bucket name.
      * 
      */
     private String ossBucketName;
     /**
-     * @return The payment type of the resource.
+     * @return (String) The payment type of the resource.
      * 
      */
     private String paymentType;
     /**
-     * @return The ID of the resource group.
+     * @return (String) The ID of the resource group.
      * 
      */
     private String resourceGroupId;
     /**
-     * @return The name of the database.
+     * @return (String) The name of the database.
      * 
      */
     private String sourceEndpointDatabaseName;
     /**
-     * @return The ID of the database instance.
+     * @return (String) The ID of the database instance.
      * 
      */
     private String sourceEndpointInstanceId;
     /**
-     * @return The location of the database.
+     * @return (String) The location of the database.
      * 
      */
     private String sourceEndpointInstanceType;
     /**
-     * @return The region of the database.
+     * @return (String) The region of the database.
      * 
      */
     private String sourceEndpointRegion;
     /**
-     * @return The Oracle SID name.
+     * @return (String) The Oracle SID name.
      * 
      */
     private String sourceEndpointSid;
     /**
-     * @return The source endpoint username.
+     * @return (String) The source endpoint username.
      * 
      */
     private String sourceEndpointUserName;
     /**
-     * @return The status of the resource.
+     * @return The status of the resource. Valid values: `checkPass`, `init`, `locked`, `pause`, `running`, `stop`, `wait`.
      * 
      */
     private String status;
 
     private GetBackupPlansPlan() {}
     /**
-     * @return The ID of the backup gateway.
+     * @return (String) The ID of the backup gateway.
      * 
      */
     public String backupGatewayId() {
         return this.backupGatewayId;
     }
     /**
-     * @return The Backup method.
+     * @return (String) The Backup method.
      * 
      */
     public String backupMethod() {
         return this.backupMethod;
     }
     /**
-     * @return The backup object.
+     * @return (String) The backup object.
      * 
      */
     public String backupObjects() {
         return this.backupObjects;
     }
     /**
-     * @return Full backup cycle.
+     * @return (String) Full backup cycle.
      * 
      */
     public String backupPeriod() {
         return this.backupPeriod;
     }
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public String backupPlanId() {
@@ -192,147 +192,147 @@ public final class GetBackupPlansPlan {
         return this.backupPlanName;
     }
     /**
-     * @return The retention time of backup data.
+     * @return (Int) The retention time of backup data.
      * 
      */
     public Integer backupRetentionPeriod() {
         return this.backupRetentionPeriod;
     }
     /**
-     * @return The start time of full Backup.
+     * @return (String) The start time of full Backup.
      * 
      */
     public String backupStartTime() {
         return this.backupStartTime;
     }
     /**
-     * @return Built-in storage type.
+     * @return (String) Built-in storage type.
      * 
      */
     public String backupStorageType() {
         return this.backupStorageType;
     }
     /**
-     * @return The UID that is backed up across Alibaba cloud accounts.
+     * @return (String) The UID that is backed up across Alibaba cloud accounts.
      * 
      */
     public String crossAliyunId() {
         return this.crossAliyunId;
     }
     /**
-     * @return The name of the RAM role that is backed up across Alibaba cloud accounts.
+     * @return (String) The name of the RAM role that is backed up across Alibaba cloud accounts.
      * 
      */
     public String crossRoleName() {
         return this.crossRoleName;
     }
     /**
-     * @return The database type.
+     * @return (String) The database type.
      * 
      */
     public String databaseType() {
         return this.databaseType;
     }
     /**
-     * @return The storage time for conversion to archive cold standby is 365 days by default.
+     * @return (Int) The storage time for conversion to archive cold standby is 365 days by default.
      * 
      */
     public Integer duplicationArchivePeriod() {
         return this.duplicationArchivePeriod;
     }
     /**
-     * @return The storage time is converted to low-frequency access. The default time is 180 days.
+     * @return (Int) The storage time is converted to low-frequency access. The default time is 180 days.
      * 
      */
     public Integer duplicationInfrequentAccessPeriod() {
         return this.duplicationInfrequentAccessPeriod;
     }
     /**
-     * @return Whether to enable incremental log Backup.
+     * @return (Bool) Whether to enable incremental log Backup.
      * 
      */
     public Boolean enableBackupLog() {
         return this.enableBackupLog;
     }
     /**
-     * @return The ID of the Backup Plan.
+     * @return (String) The ID of the Backup Plan.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The Instance class.
+     * @return (String) The Instance class.
      * 
      */
     public String instanceClass() {
         return this.instanceClass;
     }
     /**
-     * @return The OSS Bucket name.
+     * @return (String) The OSS Bucket name.
      * 
      */
     public String ossBucketName() {
         return this.ossBucketName;
     }
     /**
-     * @return The payment type of the resource.
+     * @return (String) The payment type of the resource.
      * 
      */
     public String paymentType() {
         return this.paymentType;
     }
     /**
-     * @return The ID of the resource group.
+     * @return (String) The ID of the resource group.
      * 
      */
     public String resourceGroupId() {
         return this.resourceGroupId;
     }
     /**
-     * @return The name of the database.
+     * @return (String) The name of the database.
      * 
      */
     public String sourceEndpointDatabaseName() {
         return this.sourceEndpointDatabaseName;
     }
     /**
-     * @return The ID of the database instance.
+     * @return (String) The ID of the database instance.
      * 
      */
     public String sourceEndpointInstanceId() {
         return this.sourceEndpointInstanceId;
     }
     /**
-     * @return The location of the database.
+     * @return (String) The location of the database.
      * 
      */
     public String sourceEndpointInstanceType() {
         return this.sourceEndpointInstanceType;
     }
     /**
-     * @return The region of the database.
+     * @return (String) The region of the database.
      * 
      */
     public String sourceEndpointRegion() {
         return this.sourceEndpointRegion;
     }
     /**
-     * @return The Oracle SID name.
+     * @return (String) The Oracle SID name.
      * 
      */
     public String sourceEndpointSid() {
         return this.sourceEndpointSid;
     }
     /**
-     * @return The source endpoint username.
+     * @return (String) The source endpoint username.
      * 
      */
     public String sourceEndpointUserName() {
         return this.sourceEndpointUserName;
     }
     /**
-     * @return The status of the resource.
+     * @return The status of the resource. Valid values: `checkPass`, `init`, `locked`, `pause`, `running`, `stop`, `wait`.
      * 
      */
     public String status() {

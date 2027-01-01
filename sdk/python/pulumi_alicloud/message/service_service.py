@@ -32,7 +32,7 @@ class _ServiceServiceState:
         """
         Input properties used for looking up and filtering ServiceService resources.
 
-        :param pulumi.Input[_builtins.str] status: The status of the Service.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Service.
         """
         if status is not None:
             pulumi.set(__self__, "status", status)
@@ -41,7 +41,7 @@ class _ServiceServiceState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the Service.
+        (String) The status of the Service.
         """
         return pulumi.get(self, "status")
 
@@ -87,6 +87,14 @@ class ServiceService(pulumi.CustomResource):
 
         📚 Need more examples? VIEW MORE EXAMPLES
 
+        ## Import
+
+        Message Service Service can be imported using the id, e.g.
+
+        ```sh
+        $ pulumi import alicloud:message/serviceService:ServiceService example <id>
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -126,6 +134,14 @@ class ServiceService(pulumi.CustomResource):
         Terraform cannot destroy resource `message.ServiceService`. Terraform will remove this resource from the state file, however resources may remain.
 
         📚 Need more examples? VIEW MORE EXAMPLES
+
+        ## Import
+
+        Message Service Service can be imported using the id, e.g.
+
+        ```sh
+        $ pulumi import alicloud:message/serviceService:ServiceService example <id>
+        ```
 
 
         :param str resource_name: The name of the resource.
@@ -171,7 +187,7 @@ class ServiceService(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] status: The status of the Service.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Service.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -192,7 +208,7 @@ class ServiceService(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the Service.
+        (String) The status of the Service.
         """
         return pulumi.get(self, "status")
 

@@ -90,7 +90,7 @@ export class BasicDefenseThreshold extends pulumi.CustomResource {
      */
     declare public readonly bps: pulumi.Output<number>;
     /**
-     * The type of the threshold to query. Valid values: `defense`,`blackhole`.
+     * The type of the threshold to query. Valid values: `defense`.
      */
     declare public readonly ddosType: pulumi.Output<string>;
     /**
@@ -98,7 +98,7 @@ export class BasicDefenseThreshold extends pulumi.CustomResource {
      */
     declare public readonly instanceId: pulumi.Output<string>;
     /**
-     * The instance type of the public IP address asset. Value: `ecs`,`slb`,`eip`.
+     * The instance type of the public IP address asset. Value: `ecs`,`slb`,`eip`. Valid values: `ecs`, `slb`, `eip`.
      */
     declare public readonly instanceType: pulumi.Output<string>;
     /**
@@ -110,11 +110,11 @@ export class BasicDefenseThreshold extends pulumi.CustomResource {
      */
     declare public readonly isAuto: pulumi.Output<boolean>;
     /**
-     * The maximum traffic scrubbing threshold. Unit: Mbit/s.
+     * (Int) The maximum traffic scrubbing threshold. Unit: Mbit/s.
      */
     declare public /*out*/ readonly maxBps: pulumi.Output<number>;
     /**
-     * The maximum packet scrubbing threshold. Unit: pps.
+     * (Int) The maximum packet scrubbing threshold. Unit: pps.
      */
     declare public /*out*/ readonly maxPps: pulumi.Output<number>;
     /**
@@ -179,7 +179,7 @@ export interface BasicDefenseThresholdState {
      */
     bps?: pulumi.Input<number | undefined>;
     /**
-     * The type of the threshold to query. Valid values: `defense`,`blackhole`.
+     * The type of the threshold to query. Valid values: `defense`.
      */
     ddosType?: pulumi.Input<string | undefined>;
     /**
@@ -187,7 +187,7 @@ export interface BasicDefenseThresholdState {
      */
     instanceId?: pulumi.Input<string | undefined>;
     /**
-     * The instance type of the public IP address asset. Value: `ecs`,`slb`,`eip`.
+     * The instance type of the public IP address asset. Value: `ecs`,`slb`,`eip`. Valid values: `ecs`, `slb`, `eip`.
      */
     instanceType?: pulumi.Input<string | undefined>;
     /**
@@ -199,11 +199,11 @@ export interface BasicDefenseThresholdState {
      */
     isAuto?: pulumi.Input<boolean | undefined>;
     /**
-     * The maximum traffic scrubbing threshold. Unit: Mbit/s.
+     * (Int) The maximum traffic scrubbing threshold. Unit: Mbit/s.
      */
     maxBps?: pulumi.Input<number | undefined>;
     /**
-     * The maximum packet scrubbing threshold. Unit: pps.
+     * (Int) The maximum packet scrubbing threshold. Unit: pps.
      */
     maxPps?: pulumi.Input<number | undefined>;
     /**
@@ -221,7 +221,7 @@ export interface BasicDefenseThresholdArgs {
      */
     bps?: pulumi.Input<number | undefined>;
     /**
-     * The type of the threshold to query. Valid values: `defense`,`blackhole`.
+     * The type of the threshold to query. Valid values: `defense`.
      */
     ddosType: pulumi.Input<string>;
     /**
@@ -229,7 +229,7 @@ export interface BasicDefenseThresholdArgs {
      */
     instanceId: pulumi.Input<string>;
     /**
-     * The instance type of the public IP address asset. Value: `ecs`,`slb`,`eip`.
+     * The instance type of the public IP address asset. Value: `ecs`,`slb`,`eip`. Valid values: `ecs`, `slb`, `eip`.
      */
     instanceType: pulumi.Input<string>;
     /**

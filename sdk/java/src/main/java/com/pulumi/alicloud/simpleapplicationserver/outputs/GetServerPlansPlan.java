@@ -33,7 +33,7 @@ public final class GetServerPlansPlan {
      */
     private Integer flow;
     /**
-     * @return The ID of the Instance Plan.
+     * @return (String) The ID of the Instance Plan.
      * 
      */
     private String id;
@@ -43,12 +43,12 @@ public final class GetServerPlansPlan {
      */
     private Double memory;
     /**
-     * @return The ID of the Instance Plan.
+     * @return (String) The ID of the Instance Plan.
      * 
      */
     private String planId;
     /**
-     * @return The platform of Plan supported.
+     * @return (String, Available in v1.161.0) The platform of Plan supported.
      * 
      */
     private String supportPlatform;
@@ -83,7 +83,7 @@ public final class GetServerPlansPlan {
         return this.flow;
     }
     /**
-     * @return The ID of the Instance Plan.
+     * @return (String) The ID of the Instance Plan.
      * 
      */
     public String id() {
@@ -97,14 +97,14 @@ public final class GetServerPlansPlan {
         return this.memory;
     }
     /**
-     * @return The ID of the Instance Plan.
+     * @return (String) The ID of the Instance Plan.
      * 
      */
     public String planId() {
         return this.planId;
     }
     /**
-     * @return The platform of Plan supported.
+     * @return (String, Available in v1.161.0) The platform of Plan supported.
      * 
      */
     public String supportPlatform() {

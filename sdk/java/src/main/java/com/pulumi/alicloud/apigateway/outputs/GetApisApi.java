@@ -16,7 +16,7 @@ public final class GetApisApi {
      */
     private String apiId;
     /**
-     * @return The description of the API.
+     * @return (String) The description of the API.
      * 
      */
     private String description;
@@ -26,22 +26,22 @@ public final class GetApisApi {
      */
     private String groupId;
     /**
-     * @return The name of the API group.
+     * @return (String) The name of the API group.
      * 
      */
     private String groupName;
     /**
-     * @return The resource ID in terraform of API. It formats as `&lt;group_id&gt;:&lt;api_id&gt;`.
+     * @return (String) The resource ID in terraform of API. It formats as `&lt;group_id&gt;:&lt;api_id&gt;`.
      * 
      */
     private String id;
     /**
-     * @return The name of the API.
+     * @return (String) The name of the API.
      * 
      */
     private String name;
     /**
-     * @return The region ID of the API.
+     * @return (String) The region ID of the API.
      * 
      */
     private String regionId;
@@ -55,7 +55,7 @@ public final class GetApisApi {
         return this.apiId;
     }
     /**
-     * @return The description of the API.
+     * @return (String) The description of the API.
      * 
      */
     public String description() {
@@ -69,28 +69,28 @@ public final class GetApisApi {
         return this.groupId;
     }
     /**
-     * @return The name of the API group.
+     * @return (String) The name of the API group.
      * 
      */
     public String groupName() {
         return this.groupName;
     }
     /**
-     * @return The resource ID in terraform of API. It formats as `&lt;group_id&gt;:&lt;api_id&gt;`.
+     * @return (String) The resource ID in terraform of API. It formats as `&lt;group_id&gt;:&lt;api_id&gt;`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The name of the API.
+     * @return (String) The name of the API.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return The region ID of the API.
+     * @return (String) The region ID of the API.
      * 
      */
     public String regionId() {

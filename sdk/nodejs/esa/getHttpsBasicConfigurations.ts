@@ -100,15 +100,15 @@ export interface GetHttpsBasicConfigurationsArgs {
  */
 export interface GetHttpsBasicConfigurationsResult {
     /**
-     * The ID of the Configuration.
+     * (String) The ID of the Configuration.
      */
     readonly configId?: string;
     /**
-     * The type of the Configuration.
+     * (String) The type of the Configuration.
      */
     readonly configType?: string;
     /**
-     * A list of Https Basic Configurations. Each element contains the following attributes:
+     * A list of Https Basic Configurations.
      */
     readonly configurations: outputs.esa.GetHttpsBasicConfigurationsConfiguration[];
     /**
@@ -118,12 +118,12 @@ export interface GetHttpsBasicConfigurationsResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of Https Basic Configuration names.
+     * (List) A list of Https Basic Configuration names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * Rule name.
+     * (String) Rule name.
      */
     readonly ruleName?: string;
     readonly siteId: string;

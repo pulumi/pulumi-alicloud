@@ -13,7 +13,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class DiAlarmRuleNotificationSettingsNotificationReceiver {
     /**
-     * @return The type of the receiver. Valid values: AliyunUid/DingToken/FeishuToken/WebHookUrl.
+     * @return The type of the receiver. Valid values: `AliyunUid`/`DingToken`/`FeishuToken`/`WebHookUrl`.
      * 
      */
     private @Nullable String receiverType;
@@ -25,7 +25,7 @@ public final class DiAlarmRuleNotificationSettingsNotificationReceiver {
 
     private DiAlarmRuleNotificationSettingsNotificationReceiver() {}
     /**
-     * @return The type of the receiver. Valid values: AliyunUid/DingToken/FeishuToken/WebHookUrl.
+     * @return The type of the receiver. Valid values: `AliyunUid`/`DingToken`/`FeishuToken`/`WebHookUrl`.
      * 
      */
     public Optional<String> receiverType() {

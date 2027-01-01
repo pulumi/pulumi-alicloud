@@ -73,7 +73,7 @@ class GetInstancesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of instance IDs.
+        (List) A list of instance IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -81,7 +81,7 @@ class GetInstancesResult:
     @pulumi.getter
     def instances(self) -> Sequence['outputs.GetInstancesInstanceResult']:
         """
-        A list of instances. Each element contains the following attributes:
+        A list of instances.
         """
         return pulumi.get(self, "instances")
 
@@ -94,7 +94,7 @@ class GetInstancesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of instance names.
+        (List) A list of instance names.
         """
         return pulumi.get(self, "names")
 
@@ -107,7 +107,7 @@ class GetInstancesResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.int]:
         """
-        The status of the instance. Read [Fields in InstanceVO](https://www.alibabacloud.com/help/doc-detail/106351.html) for further details.
+        (Int) The status of the instance. Read [Fields in InstanceVO](https://www.alibabacloud.com/help/doc-detail/106351.html) for further details.
         """
         return pulumi.get(self, "status")
 
@@ -115,7 +115,7 @@ class GetInstancesResult:
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        A map of tags assigned to the Ons instance.
+        (Map) A map of tags assigned to the Ons instance.
         """
         return pulumi.get(self, "tags")
 
@@ -147,7 +147,7 @@ def get_instances(enable_details: Optional[_builtins.bool] = None,
     """
     This data source provides a list of ONS Instances in an Alibaba Cloud account according to the specified filters.
 
-    > **NOTE:** Available in 1.52.0+
+    > **NOTE:** Available since v1.52.0.
 
     ## Example Usage
 
@@ -206,7 +206,7 @@ def get_instances_output(enable_details: pulumi.Input[Optional[_builtins.bool]] 
     """
     This data source provides a list of ONS Instances in an Alibaba Cloud account according to the specified filters.
 
-    > **NOTE:** Available in 1.52.0+
+    > **NOTE:** Available since v1.52.0.
 
     ## Example Usage
 

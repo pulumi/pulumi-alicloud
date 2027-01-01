@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Apig.Outputs
     public sealed class RouteEnvironmentInfoGatewayInfo
     {
         /// <summary>
-        /// The edition of the gateway instance.
+        /// (String) The edition of the gateway instance.
         /// </summary>
         public readonly string? GatewayEdition;
         /// <summary>
-        /// The ID of the Cloud-native API Gateway.
+        /// (String) The ID of the Cloud-native API Gateway.
         /// </summary>
         public readonly string? GatewayId;
         /// <summary>
-        /// The name of the second-level domain name.
+        /// (String) The name of the second-level domain name.
         /// </summary>
         public readonly string? Name;
 

@@ -20,6 +20,8 @@ import (
 //
 // # Basic Usage
 //
+// This example creates both a key and its alias and requires an available default customer-managed key slot in the provider region. To add only an alias to a key you already manage, omit the key resource and set `keyId` to that key's ID.
+//
 // ```go
 // package main
 //
@@ -63,7 +65,7 @@ import (
 type Alias struct {
 	pulumi.CustomResourceState
 
-	// The alias of CMK. `Encrypt`、`GenerateDataKey`、`DescribeKey` can be called using aliases. Length of characters other than prefixes: minimum length of 1 character and maximum length of 255 characters. Must contain prefix `alias/`.
+	// The alias of CMK. `Encrypt`、`GenerateDataKey`、`DescribeKey` can be called using aliases. Length of characters other than prefixes: minimum length of 1 character and maximum length of 255 characters. Must start with `alias/` and contain only letters, digits, underscores (_), hyphens (-), and forward slashes (/). The `alias/acs` prefix is reserved for service keys and cannot be used for a custom alias.
 	AliasName pulumi.StringOutput `pulumi:"aliasName"`
 	// The id of the key.
 	//
@@ -111,7 +113,7 @@ func GetAlias(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Alias resources.
 type aliasState struct {
-	// The alias of CMK. `Encrypt`、`GenerateDataKey`、`DescribeKey` can be called using aliases. Length of characters other than prefixes: minimum length of 1 character and maximum length of 255 characters. Must contain prefix `alias/`.
+	// The alias of CMK. `Encrypt`、`GenerateDataKey`、`DescribeKey` can be called using aliases. Length of characters other than prefixes: minimum length of 1 character and maximum length of 255 characters. Must start with `alias/` and contain only letters, digits, underscores (_), hyphens (-), and forward slashes (/). The `alias/acs` prefix is reserved for service keys and cannot be used for a custom alias.
 	AliasName *string `pulumi:"aliasName"`
 	// The id of the key.
 	//
@@ -124,7 +126,7 @@ type aliasState struct {
 }
 
 type AliasState struct {
-	// The alias of CMK. `Encrypt`、`GenerateDataKey`、`DescribeKey` can be called using aliases. Length of characters other than prefixes: minimum length of 1 character and maximum length of 255 characters. Must contain prefix `alias/`.
+	// The alias of CMK. `Encrypt`、`GenerateDataKey`、`DescribeKey` can be called using aliases. Length of characters other than prefixes: minimum length of 1 character and maximum length of 255 characters. Must start with `alias/` and contain only letters, digits, underscores (_), hyphens (-), and forward slashes (/). The `alias/acs` prefix is reserved for service keys and cannot be used for a custom alias.
 	AliasName pulumi.StringPtrInput
 	// The id of the key.
 	//
@@ -147,7 +149,7 @@ func AliasExists(ctx *pulumi.Context,
 }
 
 type aliasArgs struct {
-	// The alias of CMK. `Encrypt`、`GenerateDataKey`、`DescribeKey` can be called using aliases. Length of characters other than prefixes: minimum length of 1 character and maximum length of 255 characters. Must contain prefix `alias/`.
+	// The alias of CMK. `Encrypt`、`GenerateDataKey`、`DescribeKey` can be called using aliases. Length of characters other than prefixes: minimum length of 1 character and maximum length of 255 characters. Must start with `alias/` and contain only letters, digits, underscores (_), hyphens (-), and forward slashes (/). The `alias/acs` prefix is reserved for service keys and cannot be used for a custom alias.
 	AliasName string `pulumi:"aliasName"`
 	// The id of the key.
 	//
@@ -161,7 +163,7 @@ type aliasArgs struct {
 
 // The set of arguments for constructing a Alias resource.
 type AliasArgs struct {
-	// The alias of CMK. `Encrypt`、`GenerateDataKey`、`DescribeKey` can be called using aliases. Length of characters other than prefixes: minimum length of 1 character and maximum length of 255 characters. Must contain prefix `alias/`.
+	// The alias of CMK. `Encrypt`、`GenerateDataKey`、`DescribeKey` can be called using aliases. Length of characters other than prefixes: minimum length of 1 character and maximum length of 255 characters. Must start with `alias/` and contain only letters, digits, underscores (_), hyphens (-), and forward slashes (/). The `alias/acs` prefix is reserved for service keys and cannot be used for a custom alias.
 	AliasName pulumi.StringInput
 	// The id of the key.
 	//
@@ -260,7 +262,7 @@ func (o AliasOutput) ToAliasOutputWithContext(ctx context.Context) AliasOutput {
 	return o
 }
 
-// The alias of CMK. `Encrypt`、`GenerateDataKey`、`DescribeKey` can be called using aliases. Length of characters other than prefixes: minimum length of 1 character and maximum length of 255 characters. Must contain prefix `alias/`.
+// The alias of CMK. `Encrypt`、`GenerateDataKey`、`DescribeKey` can be called using aliases. Length of characters other than prefixes: minimum length of 1 character and maximum length of 255 characters. Must start with `alias/` and contain only letters, digits, underscores (_), hyphens (-), and forward slashes (/). The `alias/acs` prefix is reserved for service keys and cannot be used for a custom alias.
 func (o AliasOutput) AliasName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Alias) pulumi.StringOutput { return v.AliasName }).(pulumi.StringOutput)
 }

@@ -11,7 +11,7 @@ import java.util.Objects;
 @CustomType
 public final class GetLogtailConfigsConfig {
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     private String id;
@@ -23,7 +23,7 @@ public final class GetLogtailConfigsConfig {
 
     private GetLogtailConfigsConfig() {}
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     public String id() {

@@ -16,14 +16,14 @@ public final class VpdGrantRuleState extends com.pulumi.resources.ResourceArgs {
     public static final VpdGrantRuleState Empty = new VpdGrantRuleState();
 
     /**
-     * The Creation time.
+     * (String) The Creation time.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The Creation time.
+     * @return (String) The Creation time.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -76,14 +76,14 @@ public final class VpdGrantRuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The Region ID.
+     * (String) The Region ID.
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return The Region ID.
+     * @return (String) The Region ID.
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -119,7 +119,7 @@ public final class VpdGrantRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The Creation time.
+         * @param createTime (String) The Creation time.
          * 
          * @return builder
          * 
@@ -130,7 +130,7 @@ public final class VpdGrantRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The Creation time.
+         * @param createTime (String) The Creation time.
          * 
          * @return builder
          * 
@@ -203,7 +203,7 @@ public final class VpdGrantRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId The Region ID.
+         * @param regionId (String) The Region ID.
          * 
          * @return builder
          * 
@@ -214,7 +214,7 @@ public final class VpdGrantRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId The Region ID.
+         * @param regionId (String) The Region ID.
          * 
          * @return builder
          * 

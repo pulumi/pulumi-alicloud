@@ -52,7 +52,7 @@ class GetKubernetesAddonMetadataResult:
     @pulumi.getter(name="configSchema")
     def config_schema(self) -> _builtins.str:
         """
-        The addon configuration that can be customized. The returned format is the standard json schema. If return empty, it means that the addon does not support custom configuration yet.
+        (String) The addon configuration that can be customized. The returned format is the standard json schema. If return empty, it means that the addon does not support custom configuration yet.
         """
         return pulumi.get(self, "config_schema")
 
@@ -95,7 +95,7 @@ def get_kubernetes_addon_metadata(cluster_id: Optional[_builtins.str] = None,
     """
     This data source provides metadata of kubernetes cluster addons.
 
-    > **NOTE:** Available in 1.166.0+.
+    > **NOTE:** Available since v1.166.0.
 
     ## Example Usage
 
@@ -161,7 +161,7 @@ def get_kubernetes_addon_metadata_output(cluster_id: pulumi.Input[Optional[_buil
     """
     This data source provides metadata of kubernetes cluster addons.
 
-    > **NOTE:** Available in 1.166.0+.
+    > **NOTE:** Available since v1.166.0.
 
     ## Example Usage
 

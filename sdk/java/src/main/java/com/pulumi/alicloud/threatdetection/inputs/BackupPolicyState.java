@@ -77,14 +77,14 @@ public final class BackupPolicyState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the Backup Policy instance.
+     * (String) The status of the Backup Policy instance.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the Backup Policy instance.
+     * @return (String) The status of the Backup Policy instance.
      * 
      */
     public Optional<Output<String>> status() {
@@ -220,7 +220,7 @@ public final class BackupPolicyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the Backup Policy instance.
+         * @param status (String) The status of the Backup Policy instance.
          * 
          * @return builder
          * 
@@ -231,7 +231,7 @@ public final class BackupPolicyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the Backup Policy instance.
+         * @param status (String) The status of the Backup Policy instance.
          * 
          * @return builder
          * 

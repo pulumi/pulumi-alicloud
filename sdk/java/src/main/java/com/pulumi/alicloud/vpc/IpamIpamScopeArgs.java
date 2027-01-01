@@ -34,7 +34,7 @@ public final class IpamIpamScopeArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * The description of the IPAM&#39;s scope of action.
-     * It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with &#39;http:// &#39;or &#39;https. If it is not filled in, it is empty. The default value is empty.
+     * It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
      * 
      */
     @Import(name="ipamScopeDescription")
@@ -42,7 +42,7 @@ public final class IpamIpamScopeArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return The description of the IPAM&#39;s scope of action.
-     * It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with &#39;http:// &#39;or &#39;https. If it is not filled in, it is empty. The default value is empty.
+     * It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
      * 
      */
     public Optional<Output<String>> ipamScopeDescription() {
@@ -65,20 +65,14 @@ public final class IpamIpamScopeArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * IPAM scope of action type:
-     * `private`.
-     * 
-     * &gt; **NOTE:**  Currently, only the role scope of the private network is supported.
+     * The IPAM scope type. Supported values:
      * 
      */
     @Import(name="ipamScopeType")
     private @Nullable Output<String> ipamScopeType;
 
     /**
-     * @return IPAM scope of action type:
-     * `private`.
-     * 
-     * &gt; **NOTE:**  Currently, only the role scope of the private network is supported.
+     * @return The IPAM scope type. Supported values:
      * 
      */
     public Optional<Output<String>> ipamScopeType() {
@@ -167,7 +161,7 @@ public final class IpamIpamScopeArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param ipamScopeDescription The description of the IPAM&#39;s scope of action.
-         * It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with &#39;http:// &#39;or &#39;https. If it is not filled in, it is empty. The default value is empty.
+         * It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
          * 
          * @return builder
          * 
@@ -179,7 +173,7 @@ public final class IpamIpamScopeArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param ipamScopeDescription The description of the IPAM&#39;s scope of action.
-         * It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with &#39;http:// &#39;or &#39;https. If it is not filled in, it is empty. The default value is empty.
+         * It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
          * 
          * @return builder
          * 
@@ -210,10 +204,7 @@ public final class IpamIpamScopeArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ipamScopeType IPAM scope of action type:
-         * `private`.
-         * 
-         * &gt; **NOTE:**  Currently, only the role scope of the private network is supported.
+         * @param ipamScopeType The IPAM scope type. Supported values:
          * 
          * @return builder
          * 
@@ -224,10 +215,7 @@ public final class IpamIpamScopeArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ipamScopeType IPAM scope of action type:
-         * `private`.
-         * 
-         * &gt; **NOTE:**  Currently, only the role scope of the private network is supported.
+         * @param ipamScopeType The IPAM scope type. Supported values:
          * 
          * @return builder
          * 

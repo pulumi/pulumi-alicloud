@@ -81,17 +81,17 @@ public final class PatchBaselineArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * Operating system type. Supported values:
-     * - Windows
-     * - Ubuntu
-     * - CentOS
-     * - Debian
-     * - AliyunLinux
-     * - RedhatEnterpriseLinux
-     * - Anolis
-     * - Fedora
-     * - Suse
-     * - RockyLinux
-     * - AlmaLinux.
+     * - `Windows`
+     * - `Ubuntu`
+     * - `CentOS`
+     * - `Debian`
+     * - `AliyunLinux`
+     * - `RedhatEnterpriseLinux`
+     * - `Anolis`
+     * - `Fedora`
+     * - `Suse`
+     * - `RockyLinux`
+     * - `AlmaLinux`.
      * 
      */
     @Import(name="operationSystem", required=true)
@@ -99,17 +99,17 @@ public final class PatchBaselineArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return Operating system type. Supported values:
-     * - Windows
-     * - Ubuntu
-     * - CentOS
-     * - Debian
-     * - AliyunLinux
-     * - RedhatEnterpriseLinux
-     * - Anolis
-     * - Fedora
-     * - Suse
-     * - RockyLinux
-     * - AlmaLinux.
+     * - `Windows`
+     * - `Ubuntu`
+     * - `CentOS`
+     * - `Debian`
+     * - `AliyunLinux`
+     * - `RedhatEnterpriseLinux`
+     * - `Anolis`
+     * - `Fedora`
+     * - `Suse`
+     * - `RockyLinux`
+     * - `AlmaLinux`.
      * 
      */
     public Output<String> operationSystem() {
@@ -336,17 +336,17 @@ public final class PatchBaselineArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param operationSystem Operating system type. Supported values:
-         * - Windows
-         * - Ubuntu
-         * - CentOS
-         * - Debian
-         * - AliyunLinux
-         * - RedhatEnterpriseLinux
-         * - Anolis
-         * - Fedora
-         * - Suse
-         * - RockyLinux
-         * - AlmaLinux.
+         * - `Windows`
+         * - `Ubuntu`
+         * - `CentOS`
+         * - `Debian`
+         * - `AliyunLinux`
+         * - `RedhatEnterpriseLinux`
+         * - `Anolis`
+         * - `Fedora`
+         * - `Suse`
+         * - `RockyLinux`
+         * - `AlmaLinux`.
          * 
          * @return builder
          * 
@@ -358,17 +358,17 @@ public final class PatchBaselineArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param operationSystem Operating system type. Supported values:
-         * - Windows
-         * - Ubuntu
-         * - CentOS
-         * - Debian
-         * - AliyunLinux
-         * - RedhatEnterpriseLinux
-         * - Anolis
-         * - Fedora
-         * - Suse
-         * - RockyLinux
-         * - AlmaLinux.
+         * - `Windows`
+         * - `Ubuntu`
+         * - `CentOS`
+         * - `Debian`
+         * - `AliyunLinux`
+         * - `RedhatEnterpriseLinux`
+         * - `Anolis`
+         * - `Fedora`
+         * - `Suse`
+         * - `RockyLinux`
+         * - `AlmaLinux`.
          * 
          * @return builder
          * 

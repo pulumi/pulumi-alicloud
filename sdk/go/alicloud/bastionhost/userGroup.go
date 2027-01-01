@@ -114,7 +114,7 @@ type UserGroup struct {
 	Comment pulumi.StringPtrOutput `pulumi:"comment"`
 	// Specify the New Group of the Bastion Host of Instance Id.
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
-	// The User Group self ID.
+	// (String) The User Group self ID.
 	UserGroupId pulumi.StringOutput `pulumi:"userGroupId"`
 	// Specify the New Group Name. Supports up to 128 Characters.
 	UserGroupName pulumi.StringOutput `pulumi:"userGroupName"`
@@ -160,7 +160,7 @@ type userGroupState struct {
 	Comment *string `pulumi:"comment"`
 	// Specify the New Group of the Bastion Host of Instance Id.
 	InstanceId *string `pulumi:"instanceId"`
-	// The User Group self ID.
+	// (String) The User Group self ID.
 	UserGroupId *string `pulumi:"userGroupId"`
 	// Specify the New Group Name. Supports up to 128 Characters.
 	UserGroupName *string `pulumi:"userGroupName"`
@@ -171,7 +171,7 @@ type UserGroupState struct {
 	Comment pulumi.StringPtrInput
 	// Specify the New Group of the Bastion Host of Instance Id.
 	InstanceId pulumi.StringPtrInput
-	// The User Group self ID.
+	// (String) The User Group self ID.
 	UserGroupId pulumi.StringPtrInput
 	// Specify the New Group Name. Supports up to 128 Characters.
 	UserGroupName pulumi.StringPtrInput
@@ -303,7 +303,7 @@ func (o UserGroupOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *UserGroup) pulumi.StringOutput { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The User Group self ID.
+// (String) The User Group self ID.
 func (o UserGroupOutput) UserGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *UserGroup) pulumi.StringOutput { return v.UserGroupId }).(pulumi.StringOutput)
 }

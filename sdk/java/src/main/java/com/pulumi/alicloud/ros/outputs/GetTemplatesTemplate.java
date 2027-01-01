@@ -12,134 +12,134 @@ import java.util.Objects;
 @CustomType
 public final class GetTemplatesTemplate {
     /**
-     * @return The ID of the change set.
+     * @return (String) The ID of the change set.
      * 
      */
     private String changeSetId;
     /**
-     * @return The description of the template. The description can be up to 256 characters in length.
+     * @return (String) The description of the template. The description can be up to 256 characters in length.
      * 
      */
     private String description;
     /**
-     * @return The ID of the Template.
+     * @return (String) The ID of the Template.
      * 
      */
     private String id;
     /**
-     * @return Share Type.
+     * @return Share Type. Valid Values: `Private`, `Shared`
      * 
      */
     private String shareType;
     /**
-     * @return The name of the stack group. The name must be unique in a region.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+     * @return (String) The name of the stack group. The name must be unique in a region.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
      * 
      */
     private String stackGroupName;
     /**
-     * @return The ID of the stack.
+     * @return (String) The ID of the stack.
      * 
      */
     private String stackId;
     /**
-     * @return Tags.
+     * @return Query the resource bound to the tag. The format of the incoming value is `json` string, including `TagKey` and `TagValue`. `TagKey` cannot be null, and `TagValue` can be empty. Format example `{&#34;key1&#34;:&#34;value1&#34;}`.
      * 
      */
     private Map<String,String> tags;
     /**
-     * @return The structure that contains the template body. The template body must be 1 to 524,288 bytes in length.  If the length of the template body is longer than required, we recommend that you add parameters to the HTTP POST request body to avoid request failures due to excessive length of URLs.  You must specify one of the TemplateBody and TemplateURL parameters, but you cannot specify both of them.
+     * @return (String) The structure that contains the template body. The template body must be 1 to 524,288 bytes in length.  If the length of the template body is longer than required, we recommend that you add parameters to the HTTP POST request body to avoid request failures due to excessive length of URLs.  You must specify one of the TemplateBody and TemplateURL parameters, but you cannot specify both of them.
      * 
      */
     private String templateBody;
     /**
-     * @return The ID of the template.
+     * @return (String) The ID of the template.
      * 
      */
     private String templateId;
     /**
-     * @return The name of the template.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+     * @return The name of the template.  The name can be up to 255 characters in length and can contain digits, letters, Chinese characters, hyphens (-), and underscores (_). It must start with a letter or Chinese character.
      * 
      */
     private String templateName;
     /**
-     * @return Template Version.
+     * @return (String) Template Version.
      * 
      */
     private String templateVersion;
 
     private GetTemplatesTemplate() {}
     /**
-     * @return The ID of the change set.
+     * @return (String) The ID of the change set.
      * 
      */
     public String changeSetId() {
         return this.changeSetId;
     }
     /**
-     * @return The description of the template. The description can be up to 256 characters in length.
+     * @return (String) The description of the template. The description can be up to 256 characters in length.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of the Template.
+     * @return (String) The ID of the Template.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Share Type.
+     * @return Share Type. Valid Values: `Private`, `Shared`
      * 
      */
     public String shareType() {
         return this.shareType;
     }
     /**
-     * @return The name of the stack group. The name must be unique in a region.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+     * @return (String) The name of the stack group. The name must be unique in a region.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
      * 
      */
     public String stackGroupName() {
         return this.stackGroupName;
     }
     /**
-     * @return The ID of the stack.
+     * @return (String) The ID of the stack.
      * 
      */
     public String stackId() {
         return this.stackId;
     }
     /**
-     * @return Tags.
+     * @return Query the resource bound to the tag. The format of the incoming value is `json` string, including `TagKey` and `TagValue`. `TagKey` cannot be null, and `TagValue` can be empty. Format example `{&#34;key1&#34;:&#34;value1&#34;}`.
      * 
      */
     public Map<String,String> tags() {
         return this.tags;
     }
     /**
-     * @return The structure that contains the template body. The template body must be 1 to 524,288 bytes in length.  If the length of the template body is longer than required, we recommend that you add parameters to the HTTP POST request body to avoid request failures due to excessive length of URLs.  You must specify one of the TemplateBody and TemplateURL parameters, but you cannot specify both of them.
+     * @return (String) The structure that contains the template body. The template body must be 1 to 524,288 bytes in length.  If the length of the template body is longer than required, we recommend that you add parameters to the HTTP POST request body to avoid request failures due to excessive length of URLs.  You must specify one of the TemplateBody and TemplateURL parameters, but you cannot specify both of them.
      * 
      */
     public String templateBody() {
         return this.templateBody;
     }
     /**
-     * @return The ID of the template.
+     * @return (String) The ID of the template.
      * 
      */
     public String templateId() {
         return this.templateId;
     }
     /**
-     * @return The name of the template.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+     * @return The name of the template.  The name can be up to 255 characters in length and can contain digits, letters, Chinese characters, hyphens (-), and underscores (_). It must start with a letter or Chinese character.
      * 
      */
     public String templateName() {
         return this.templateName;
     }
     /**
-     * @return Template Version.
+     * @return (String) Template Version.
      * 
      */
     public String templateVersion() {

@@ -25,6 +25,11 @@ export const getVpcEndpointServiceUsers: typeof import("./getVpcEndpointServiceU
 export const getVpcEndpointServiceUsersOutput: typeof import("./getVpcEndpointServiceUsers").getVpcEndpointServiceUsersOutput = null as any;
 utilities.lazyLoad(exports, ["getVpcEndpointServiceUsers","getVpcEndpointServiceUsersOutput"], () => require("./getVpcEndpointServiceUsers"));
 
+export { GetVpcEndpointServiceZonesArgs, GetVpcEndpointServiceZonesResult, GetVpcEndpointServiceZonesOutputArgs } from "./getVpcEndpointServiceZones";
+export const getVpcEndpointServiceZones: typeof import("./getVpcEndpointServiceZones").getVpcEndpointServiceZones = null as any;
+export const getVpcEndpointServiceZonesOutput: typeof import("./getVpcEndpointServiceZones").getVpcEndpointServiceZonesOutput = null as any;
+utilities.lazyLoad(exports, ["getVpcEndpointServiceZones","getVpcEndpointServiceZonesOutput"], () => require("./getVpcEndpointServiceZones"));
+
 export { GetVpcEndpointServicesArgs, GetVpcEndpointServicesResult, GetVpcEndpointServicesOutputArgs } from "./getVpcEndpointServices";
 export const getVpcEndpointServices: typeof import("./getVpcEndpointServices").getVpcEndpointServices = null as any;
 export const getVpcEndpointServicesOutput: typeof import("./getVpcEndpointServices").getVpcEndpointServicesOutput = null as any;

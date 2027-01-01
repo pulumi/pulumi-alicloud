@@ -33,7 +33,7 @@ class AccountArgs:
         The set of arguments for constructing a Account resource.
 
         :param pulumi.Input[_builtins.str] display_name: Member name
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] abandon_able_check_ids: . Field 'abandon_able_check_id' has been deprecated from provider version 1.249.0. New field 'abandonable_check_id' instead.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] abandon_able_check_ids: . Field `abandon_able_check_id` has been deprecated from provider version 1.249.0. New field `abandonable_check_id` instead.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] abandonable_check_ids: The ID of the check item that can choose to abandon and continue to perform member deletion.
                The ID is obtained from the return parameter AbandonableChecks of GetAccountDeletionCheckResult.
         :param pulumi.Input[_builtins.str] account_name_prefix: Account name prefix. Empty the system randomly generated.
@@ -44,10 +44,6 @@ class AccountArgs:
         :param pulumi.Input[_builtins.bool] force_delete: Whether to force delete the account.
         :param pulumi.Input[_builtins.str] payer_account_id: The settlement account ID. If it is left blank, the newly created member will be used for self-settlement.
         :param pulumi.Input[_builtins.str] resell_account_type: The identity type of the member. Valid values:
-               - resell: The member is an account for a reseller. This is the default value. A relationship is automatically established between the member and the reseller. The management account of the resource directory must be used as the billing account of the member.
-               - non_resell: The member is not an account for a reseller. The member is an account that is not associated with a reseller. You can directly use the account to purchase Alibaba Cloud resources. The member is used as its own billing account.
-               
-               > **NOTE:**  This parameter is available only for resellers at the international site (alibabacloud.com).
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
         :param pulumi.Input[_builtins.str] type: Member type. The value of ResourceAccount indicates the resource account
                
@@ -93,7 +89,7 @@ class AccountArgs:
     @_utilities.deprecated("""Field 'abandon_able_check_id' has been deprecated since provider version 1.248.0. New field 'abandonable_check_id' instead.""")
     def abandon_able_check_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        . Field 'abandon_able_check_id' has been deprecated from provider version 1.249.0. New field 'abandonable_check_id' instead.
+        . Field `abandon_able_check_id` has been deprecated from provider version 1.249.0. New field `abandonable_check_id` instead.
         """
         return pulumi.get(self, "abandon_able_check_ids")
 
@@ -170,10 +166,6 @@ class AccountArgs:
     def resell_account_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The identity type of the member. Valid values:
-        - resell: The member is an account for a reseller. This is the default value. A relationship is automatically established between the member and the reseller. The management account of the resource directory must be used as the billing account of the member.
-        - non_resell: The member is not an account for a reseller. The member is an account that is not associated with a reseller. You can directly use the account to purchase Alibaba Cloud resources. The member is used as its own billing account.
-
-        > **NOTE:**  This parameter is available only for resellers at the international site (alibabacloud.com).
         """
         return pulumi.get(self, "resell_account_type")
 
@@ -229,7 +221,7 @@ class _AccountState:
         """
         Input properties used for looking up and filtering Account resources.
 
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] abandon_able_check_ids: . Field 'abandon_able_check_id' has been deprecated from provider version 1.249.0. New field 'abandonable_check_id' instead.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] abandon_able_check_ids: . Field `abandon_able_check_id` has been deprecated from provider version 1.249.0. New field `abandonable_check_id` instead.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] abandonable_check_ids: The ID of the check item that can choose to abandon and continue to perform member deletion.
                The ID is obtained from the return parameter AbandonableChecks of GetAccountDeletionCheckResult.
         :param pulumi.Input[_builtins.str] account_name_prefix: Account name prefix. Empty the system randomly generated.
@@ -239,17 +231,13 @@ class _AccountState:
         :param pulumi.Input[_builtins.str] display_name: Member name
         :param pulumi.Input[_builtins.str] folder_id: The ID of the parent folder
         :param pulumi.Input[_builtins.bool] force_delete: Whether to force delete the account.
-        :param pulumi.Input[_builtins.str] join_method: Ways for members to join the resource directory.  invited, created
-        :param pulumi.Input[_builtins.str] join_time: The time when the member joined the resource directory
-        :param pulumi.Input[_builtins.str] modify_time: The modification time of the invitation
+        :param pulumi.Input[_builtins.str] join_method: (String) Ways for members to join the resource directory.  invited, created
+        :param pulumi.Input[_builtins.str] join_time: (String) The time when the member joined the resource directory
+        :param pulumi.Input[_builtins.str] modify_time: (String) The modification time of the invitation
         :param pulumi.Input[_builtins.str] payer_account_id: The settlement account ID. If it is left blank, the newly created member will be used for self-settlement.
         :param pulumi.Input[_builtins.str] resell_account_type: The identity type of the member. Valid values:
-               - resell: The member is an account for a reseller. This is the default value. A relationship is automatically established between the member and the reseller. The management account of the resource directory must be used as the billing account of the member.
-               - non_resell: The member is not an account for a reseller. The member is an account that is not associated with a reseller. You can directly use the account to purchase Alibaba Cloud resources. The member is used as its own billing account.
-               
-               > **NOTE:**  This parameter is available only for resellers at the international site (alibabacloud.com).
-        :param pulumi.Input[_builtins.str] resource_directory_id: Resource directory ID
-        :param pulumi.Input[_builtins.str] status: Member joining status.  CreateSuccess,CreateVerifying,CreateFailed,CreateExpired,CreateCancelled,PromoteVerifying,PromoteFailed,PromoteExpired,PromoteCancelled,PromoteSuccess,InviteSuccess,Removed
+        :param pulumi.Input[_builtins.str] resource_directory_id: (String) Resource directory ID
+        :param pulumi.Input[_builtins.str] status: (String) Member joining status.  CreateSuccess,CreateVerifying,CreateFailed,CreateExpired,CreateCancelled,PromoteVerifying,PromoteFailed,PromoteExpired,PromoteCancelled,PromoteSuccess,InviteSuccess,Removed
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
         :param pulumi.Input[_builtins.str] type: Member type. The value of ResourceAccount indicates the resource account
                
@@ -294,7 +282,7 @@ class _AccountState:
     @_utilities.deprecated("""Field 'abandon_able_check_id' has been deprecated since provider version 1.248.0. New field 'abandonable_check_id' instead.""")
     def abandon_able_check_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        . Field 'abandon_able_check_id' has been deprecated from provider version 1.249.0. New field 'abandonable_check_id' instead.
+        . Field `abandon_able_check_id` has been deprecated from provider version 1.249.0. New field `abandonable_check_id` instead.
         """
         return pulumi.get(self, "abandon_able_check_ids")
 
@@ -370,7 +358,7 @@ class _AccountState:
     @pulumi.getter(name="joinMethod")
     def join_method(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Ways for members to join the resource directory.  invited, created
+        (String) Ways for members to join the resource directory.  invited, created
         """
         return pulumi.get(self, "join_method")
 
@@ -382,7 +370,7 @@ class _AccountState:
     @pulumi.getter(name="joinTime")
     def join_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the member joined the resource directory
+        (String) The time when the member joined the resource directory
         """
         return pulumi.get(self, "join_time")
 
@@ -394,7 +382,7 @@ class _AccountState:
     @pulumi.getter(name="modifyTime")
     def modify_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The modification time of the invitation
+        (String) The modification time of the invitation
         """
         return pulumi.get(self, "modify_time")
 
@@ -419,10 +407,6 @@ class _AccountState:
     def resell_account_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The identity type of the member. Valid values:
-        - resell: The member is an account for a reseller. This is the default value. A relationship is automatically established between the member and the reseller. The management account of the resource directory must be used as the billing account of the member.
-        - non_resell: The member is not an account for a reseller. The member is an account that is not associated with a reseller. You can directly use the account to purchase Alibaba Cloud resources. The member is used as its own billing account.
-
-        > **NOTE:**  This parameter is available only for resellers at the international site (alibabacloud.com).
         """
         return pulumi.get(self, "resell_account_type")
 
@@ -434,7 +418,7 @@ class _AccountState:
     @pulumi.getter(name="resourceDirectoryId")
     def resource_directory_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Resource directory ID
+        (String) Resource directory ID
         """
         return pulumi.get(self, "resource_directory_id")
 
@@ -446,7 +430,7 @@ class _AccountState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Member joining status.  CreateSuccess,CreateVerifying,CreateFailed,CreateExpired,CreateCancelled,PromoteVerifying,PromoteFailed,PromoteExpired,PromoteCancelled,PromoteSuccess,InviteSuccess,Removed
+        (String) Member joining status.  CreateSuccess,CreateVerifying,CreateFailed,CreateExpired,CreateCancelled,PromoteVerifying,PromoteFailed,PromoteExpired,PromoteCancelled,PromoteSuccess,InviteSuccess,Removed
         """
         return pulumi.get(self, "status")
 
@@ -543,7 +527,7 @@ class Account(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] abandon_able_check_ids: . Field 'abandon_able_check_id' has been deprecated from provider version 1.249.0. New field 'abandonable_check_id' instead.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] abandon_able_check_ids: . Field `abandon_able_check_id` has been deprecated from provider version 1.249.0. New field `abandonable_check_id` instead.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] abandonable_check_ids: The ID of the check item that can choose to abandon and continue to perform member deletion.
                The ID is obtained from the return parameter AbandonableChecks of GetAccountDeletionCheckResult.
         :param pulumi.Input[_builtins.str] account_name_prefix: Account name prefix. Empty the system randomly generated.
@@ -555,10 +539,6 @@ class Account(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] force_delete: Whether to force delete the account.
         :param pulumi.Input[_builtins.str] payer_account_id: The settlement account ID. If it is left blank, the newly created member will be used for self-settlement.
         :param pulumi.Input[_builtins.str] resell_account_type: The identity type of the member. Valid values:
-               - resell: The member is an account for a reseller. This is the default value. A relationship is automatically established between the member and the reseller. The management account of the resource directory must be used as the billing account of the member.
-               - non_resell: The member is not an account for a reseller. The member is an account that is not associated with a reseller. You can directly use the account to purchase Alibaba Cloud resources. The member is used as its own billing account.
-               
-               > **NOTE:**  This parameter is available only for resellers at the international site (alibabacloud.com).
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
         :param pulumi.Input[_builtins.str] type: Member type. The value of ResourceAccount indicates the resource account
                
@@ -696,7 +676,7 @@ class Account(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] abandon_able_check_ids: . Field 'abandon_able_check_id' has been deprecated from provider version 1.249.0. New field 'abandonable_check_id' instead.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] abandon_able_check_ids: . Field `abandon_able_check_id` has been deprecated from provider version 1.249.0. New field `abandonable_check_id` instead.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] abandonable_check_ids: The ID of the check item that can choose to abandon and continue to perform member deletion.
                The ID is obtained from the return parameter AbandonableChecks of GetAccountDeletionCheckResult.
         :param pulumi.Input[_builtins.str] account_name_prefix: Account name prefix. Empty the system randomly generated.
@@ -706,17 +686,13 @@ class Account(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] display_name: Member name
         :param pulumi.Input[_builtins.str] folder_id: The ID of the parent folder
         :param pulumi.Input[_builtins.bool] force_delete: Whether to force delete the account.
-        :param pulumi.Input[_builtins.str] join_method: Ways for members to join the resource directory.  invited, created
-        :param pulumi.Input[_builtins.str] join_time: The time when the member joined the resource directory
-        :param pulumi.Input[_builtins.str] modify_time: The modification time of the invitation
+        :param pulumi.Input[_builtins.str] join_method: (String) Ways for members to join the resource directory.  invited, created
+        :param pulumi.Input[_builtins.str] join_time: (String) The time when the member joined the resource directory
+        :param pulumi.Input[_builtins.str] modify_time: (String) The modification time of the invitation
         :param pulumi.Input[_builtins.str] payer_account_id: The settlement account ID. If it is left blank, the newly created member will be used for self-settlement.
         :param pulumi.Input[_builtins.str] resell_account_type: The identity type of the member. Valid values:
-               - resell: The member is an account for a reseller. This is the default value. A relationship is automatically established between the member and the reseller. The management account of the resource directory must be used as the billing account of the member.
-               - non_resell: The member is not an account for a reseller. The member is an account that is not associated with a reseller. You can directly use the account to purchase Alibaba Cloud resources. The member is used as its own billing account.
-               
-               > **NOTE:**  This parameter is available only for resellers at the international site (alibabacloud.com).
-        :param pulumi.Input[_builtins.str] resource_directory_id: Resource directory ID
-        :param pulumi.Input[_builtins.str] status: Member joining status.  CreateSuccess,CreateVerifying,CreateFailed,CreateExpired,CreateCancelled,PromoteVerifying,PromoteFailed,PromoteExpired,PromoteCancelled,PromoteSuccess,InviteSuccess,Removed
+        :param pulumi.Input[_builtins.str] resource_directory_id: (String) Resource directory ID
+        :param pulumi.Input[_builtins.str] status: (String) Member joining status.  CreateSuccess,CreateVerifying,CreateFailed,CreateExpired,CreateCancelled,PromoteVerifying,PromoteFailed,PromoteExpired,PromoteCancelled,PromoteSuccess,InviteSuccess,Removed
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
         :param pulumi.Input[_builtins.str] type: Member type. The value of ResourceAccount indicates the resource account
                
@@ -784,7 +760,7 @@ class Account(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'abandon_able_check_id' has been deprecated since provider version 1.248.0. New field 'abandonable_check_id' instead.""")
     def abandon_able_check_ids(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
         """
-        . Field 'abandon_able_check_id' has been deprecated from provider version 1.249.0. New field 'abandonable_check_id' instead.
+        . Field `abandon_able_check_id` has been deprecated from provider version 1.249.0. New field `abandonable_check_id` instead.
         """
         return pulumi.get(self, "abandon_able_check_ids")
 
@@ -836,7 +812,7 @@ class Account(pulumi.CustomResource):
     @pulumi.getter(name="joinMethod")
     def join_method(self) -> pulumi.Output[_builtins.str]:
         """
-        Ways for members to join the resource directory.  invited, created
+        (String) Ways for members to join the resource directory.  invited, created
         """
         return pulumi.get(self, "join_method")
 
@@ -844,7 +820,7 @@ class Account(pulumi.CustomResource):
     @pulumi.getter(name="joinTime")
     def join_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when the member joined the resource directory
+        (String) The time when the member joined the resource directory
         """
         return pulumi.get(self, "join_time")
 
@@ -852,7 +828,7 @@ class Account(pulumi.CustomResource):
     @pulumi.getter(name="modifyTime")
     def modify_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The modification time of the invitation
+        (String) The modification time of the invitation
         """
         return pulumi.get(self, "modify_time")
 
@@ -869,10 +845,6 @@ class Account(pulumi.CustomResource):
     def resell_account_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         The identity type of the member. Valid values:
-        - resell: The member is an account for a reseller. This is the default value. A relationship is automatically established between the member and the reseller. The management account of the resource directory must be used as the billing account of the member.
-        - non_resell: The member is not an account for a reseller. The member is an account that is not associated with a reseller. You can directly use the account to purchase Alibaba Cloud resources. The member is used as its own billing account.
-
-        > **NOTE:**  This parameter is available only for resellers at the international site (alibabacloud.com).
         """
         return pulumi.get(self, "resell_account_type")
 
@@ -880,7 +852,7 @@ class Account(pulumi.CustomResource):
     @pulumi.getter(name="resourceDirectoryId")
     def resource_directory_id(self) -> pulumi.Output[_builtins.str]:
         """
-        Resource directory ID
+        (String) Resource directory ID
         """
         return pulumi.get(self, "resource_directory_id")
 
@@ -888,7 +860,7 @@ class Account(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Member joining status.  CreateSuccess,CreateVerifying,CreateFailed,CreateExpired,CreateCancelled,PromoteVerifying,PromoteFailed,PromoteExpired,PromoteCancelled,PromoteSuccess,InviteSuccess,Removed
+        (String) Member joining status.  CreateSuccess,CreateVerifying,CreateFailed,CreateExpired,CreateCancelled,PromoteVerifying,PromoteFailed,PromoteExpired,PromoteCancelled,PromoteSuccess,InviteSuccess,Removed
         """
         return pulumi.get(self, "status")
 

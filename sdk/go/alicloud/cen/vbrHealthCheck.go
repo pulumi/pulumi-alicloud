@@ -125,21 +125,19 @@ type VbrHealthCheck struct {
 
 	// The ID of the CEN instance.
 	CenId pulumi.StringOutput `pulumi:"cenId"`
-	// Specifies the interval at which the health check sends continuous detection packets. Default value: 2. Value range: 2 to 3.
+	// Specifies the interval at which the health check sends continuous detection packets. Default value: `2`. Value range: 2 to 3.
 	HealthCheckInterval pulumi.IntPtrOutput `pulumi:"healthCheckInterval"`
 	// The source IP address of health checks.
 	HealthCheckSourceIp pulumi.StringOutput `pulumi:"healthCheckSourceIp"`
 	// The destination IP address of health checks.
 	HealthCheckTargetIp pulumi.StringOutput `pulumi:"healthCheckTargetIp"`
-	// Specifies the number of probe messages sent by the health check. Default value: 8. Value range: 3 to 8.
+	// Specifies the number of probe messages sent by the health check. Default value: `8`. Value range: 3 to 8.
 	HealthyThreshold pulumi.IntPtrOutput `pulumi:"healthyThreshold"`
 	// The ID of the VBR.
 	VbrInstanceId pulumi.StringOutput `pulumi:"vbrInstanceId"`
 	// The ID of the account to which the VBR belongs.
 	VbrInstanceOwnerId pulumi.IntPtrOutput `pulumi:"vbrInstanceOwnerId"`
 	// The ID of the region to which the VBR belongs.
-	//
-	// ->**NOTE:** The `cen.VbrHealthCheck` resource depends on the related `cen.InstanceAttachment` resource.
 	VbrInstanceRegionId pulumi.StringOutput `pulumi:"vbrInstanceRegionId"`
 }
 
@@ -187,42 +185,38 @@ func GetVbrHealthCheck(ctx *pulumi.Context,
 type vbrHealthCheckState struct {
 	// The ID of the CEN instance.
 	CenId *string `pulumi:"cenId"`
-	// Specifies the interval at which the health check sends continuous detection packets. Default value: 2. Value range: 2 to 3.
+	// Specifies the interval at which the health check sends continuous detection packets. Default value: `2`. Value range: 2 to 3.
 	HealthCheckInterval *int `pulumi:"healthCheckInterval"`
 	// The source IP address of health checks.
 	HealthCheckSourceIp *string `pulumi:"healthCheckSourceIp"`
 	// The destination IP address of health checks.
 	HealthCheckTargetIp *string `pulumi:"healthCheckTargetIp"`
-	// Specifies the number of probe messages sent by the health check. Default value: 8. Value range: 3 to 8.
+	// Specifies the number of probe messages sent by the health check. Default value: `8`. Value range: 3 to 8.
 	HealthyThreshold *int `pulumi:"healthyThreshold"`
 	// The ID of the VBR.
 	VbrInstanceId *string `pulumi:"vbrInstanceId"`
 	// The ID of the account to which the VBR belongs.
 	VbrInstanceOwnerId *int `pulumi:"vbrInstanceOwnerId"`
 	// The ID of the region to which the VBR belongs.
-	//
-	// ->**NOTE:** The `cen.VbrHealthCheck` resource depends on the related `cen.InstanceAttachment` resource.
 	VbrInstanceRegionId *string `pulumi:"vbrInstanceRegionId"`
 }
 
 type VbrHealthCheckState struct {
 	// The ID of the CEN instance.
 	CenId pulumi.StringPtrInput
-	// Specifies the interval at which the health check sends continuous detection packets. Default value: 2. Value range: 2 to 3.
+	// Specifies the interval at which the health check sends continuous detection packets. Default value: `2`. Value range: 2 to 3.
 	HealthCheckInterval pulumi.IntPtrInput
 	// The source IP address of health checks.
 	HealthCheckSourceIp pulumi.StringPtrInput
 	// The destination IP address of health checks.
 	HealthCheckTargetIp pulumi.StringPtrInput
-	// Specifies the number of probe messages sent by the health check. Default value: 8. Value range: 3 to 8.
+	// Specifies the number of probe messages sent by the health check. Default value: `8`. Value range: 3 to 8.
 	HealthyThreshold pulumi.IntPtrInput
 	// The ID of the VBR.
 	VbrInstanceId pulumi.StringPtrInput
 	// The ID of the account to which the VBR belongs.
 	VbrInstanceOwnerId pulumi.IntPtrInput
 	// The ID of the region to which the VBR belongs.
-	//
-	// ->**NOTE:** The `cen.VbrHealthCheck` resource depends on the related `cen.InstanceAttachment` resource.
 	VbrInstanceRegionId pulumi.StringPtrInput
 }
 
@@ -239,21 +233,19 @@ func VbrHealthCheckExists(ctx *pulumi.Context,
 type vbrHealthCheckArgs struct {
 	// The ID of the CEN instance.
 	CenId string `pulumi:"cenId"`
-	// Specifies the interval at which the health check sends continuous detection packets. Default value: 2. Value range: 2 to 3.
+	// Specifies the interval at which the health check sends continuous detection packets. Default value: `2`. Value range: 2 to 3.
 	HealthCheckInterval *int `pulumi:"healthCheckInterval"`
 	// The source IP address of health checks.
 	HealthCheckSourceIp *string `pulumi:"healthCheckSourceIp"`
 	// The destination IP address of health checks.
 	HealthCheckTargetIp string `pulumi:"healthCheckTargetIp"`
-	// Specifies the number of probe messages sent by the health check. Default value: 8. Value range: 3 to 8.
+	// Specifies the number of probe messages sent by the health check. Default value: `8`. Value range: 3 to 8.
 	HealthyThreshold *int `pulumi:"healthyThreshold"`
 	// The ID of the VBR.
 	VbrInstanceId string `pulumi:"vbrInstanceId"`
 	// The ID of the account to which the VBR belongs.
 	VbrInstanceOwnerId *int `pulumi:"vbrInstanceOwnerId"`
 	// The ID of the region to which the VBR belongs.
-	//
-	// ->**NOTE:** The `cen.VbrHealthCheck` resource depends on the related `cen.InstanceAttachment` resource.
 	VbrInstanceRegionId string `pulumi:"vbrInstanceRegionId"`
 }
 
@@ -261,21 +253,19 @@ type vbrHealthCheckArgs struct {
 type VbrHealthCheckArgs struct {
 	// The ID of the CEN instance.
 	CenId pulumi.StringInput
-	// Specifies the interval at which the health check sends continuous detection packets. Default value: 2. Value range: 2 to 3.
+	// Specifies the interval at which the health check sends continuous detection packets. Default value: `2`. Value range: 2 to 3.
 	HealthCheckInterval pulumi.IntPtrInput
 	// The source IP address of health checks.
 	HealthCheckSourceIp pulumi.StringPtrInput
 	// The destination IP address of health checks.
 	HealthCheckTargetIp pulumi.StringInput
-	// Specifies the number of probe messages sent by the health check. Default value: 8. Value range: 3 to 8.
+	// Specifies the number of probe messages sent by the health check. Default value: `8`. Value range: 3 to 8.
 	HealthyThreshold pulumi.IntPtrInput
 	// The ID of the VBR.
 	VbrInstanceId pulumi.StringInput
 	// The ID of the account to which the VBR belongs.
 	VbrInstanceOwnerId pulumi.IntPtrInput
 	// The ID of the region to which the VBR belongs.
-	//
-	// ->**NOTE:** The `cen.VbrHealthCheck` resource depends on the related `cen.InstanceAttachment` resource.
 	VbrInstanceRegionId pulumi.StringInput
 }
 
@@ -371,7 +361,7 @@ func (o VbrHealthCheckOutput) CenId() pulumi.StringOutput {
 	return o.ApplyT(func(v *VbrHealthCheck) pulumi.StringOutput { return v.CenId }).(pulumi.StringOutput)
 }
 
-// Specifies the interval at which the health check sends continuous detection packets. Default value: 2. Value range: 2 to 3.
+// Specifies the interval at which the health check sends continuous detection packets. Default value: `2`. Value range: 2 to 3.
 func (o VbrHealthCheckOutput) HealthCheckInterval() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *VbrHealthCheck) pulumi.IntPtrOutput { return v.HealthCheckInterval }).(pulumi.IntPtrOutput)
 }
@@ -386,7 +376,7 @@ func (o VbrHealthCheckOutput) HealthCheckTargetIp() pulumi.StringOutput {
 	return o.ApplyT(func(v *VbrHealthCheck) pulumi.StringOutput { return v.HealthCheckTargetIp }).(pulumi.StringOutput)
 }
 
-// Specifies the number of probe messages sent by the health check. Default value: 8. Value range: 3 to 8.
+// Specifies the number of probe messages sent by the health check. Default value: `8`. Value range: 3 to 8.
 func (o VbrHealthCheckOutput) HealthyThreshold() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *VbrHealthCheck) pulumi.IntPtrOutput { return v.HealthyThreshold }).(pulumi.IntPtrOutput)
 }
@@ -402,8 +392,6 @@ func (o VbrHealthCheckOutput) VbrInstanceOwnerId() pulumi.IntPtrOutput {
 }
 
 // The ID of the region to which the VBR belongs.
-//
-// ->**NOTE:** The `cen.VbrHealthCheck` resource depends on the related `cen.InstanceAttachment` resource.
 func (o VbrHealthCheckOutput) VbrInstanceRegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *VbrHealthCheck) pulumi.StringOutput { return v.VbrInstanceRegionId }).(pulumi.StringOutput)
 }

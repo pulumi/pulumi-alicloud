@@ -41,7 +41,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			example, err := mns.NewTopic(ctx, "example", &mns.TopicArgs{
-//				Name: pulumi.String("test-topic"),
+//				Name: pulumi.String("example-topic"),
 //			})
 //			if err != nil {
 //				return err

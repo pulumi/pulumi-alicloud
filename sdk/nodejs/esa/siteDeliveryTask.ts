@@ -24,18 +24,12 @@ import * as utilities from "../utilities";
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform-example";
  * const _default = alicloud.esa.getSites({
- *     planSubscribeType: "enterpriseplan",
- * });
- * const resourceSiteHttpExample = new alicloud.esa.Site("resource_Site_http_example", {
- *     siteName: "chenxin0116.site",
- *     instanceId: _default.then(_default => _default.sites?.[0]?.instanceId),
- *     coverage: "overseas",
- *     accessType: "NS",
+ *     planSubscribeType: "advancedplan",
  * });
  * const defaultSiteDeliveryTask = new alicloud.esa.SiteDeliveryTask("default", {
  *     httpDelivery: {
  *         standardAuthParam: {
- *             privateKey: "***",
+ *             privateKey: "terraform-example-key",
  *             urlPath: "v1/log/upload",
  *             expiredTime: 300,
  *         },
@@ -51,11 +45,11 @@ import * as utilities from "../utilities";
  *     },
  *     dataCenter: "global",
  *     discardRate: 0,
- *     taskName: "dcdn-example-task",
+ *     taskName: `${name}-task`,
  *     businessType: "dcdn_log_access_l1",
  *     fieldName: "ConsoleLog,CPUTime,Duration,ErrorCode,ErrorMessage,ResponseSize,ResponseStatus,RoutineName,ClientRequestID,LogTimestamp,FetchStatus,SubRequestID",
  *     deliveryType: "http",
- *     siteId: resourceSiteHttpExample.id,
+ *     siteId: output(_default.then(_default => _default.sites?.[0]?.id)).apply(x =>String(x)),
  * });
  * ```
  *
@@ -68,6 +62,18 @@ import * as utilities from "../utilities";
  * ```sh
  * $ pulumi import alicloud:esa/siteDeliveryTask:SiteDeliveryTask example <site_id>:<task_name>
  * ```
+ *
+ * The API can omit or mask `http_delivery.standard_auth_param.private_key`, `kafka_delivery.password`, `s3_delivery.secret_key`, and `s3_delivery.access_key`. Import therefore cannot recover those credentials. After importing an HTTP, Kafka, or S3 task, run `pulumi preview` and review any credential or delivery-block differences before applying.
+ *
+ * The API can also omit non-secret values. During a normal refresh, the provider retains existing configured values for omitted response fields. It also treats the observed HTTP `maxRetry = 0` and `standard_auth_param.expired_time = 0` responses, and Kafka `userName = ""` and `machanismType = ""` responses, as placeholders; other present response values remain authoritative. A new import has no prior configuration to retain, so it cannot faithfully reconstruct `http_delivery.max_retry`, `http_delivery.standard_auth_param.url_path`, `http_delivery.standard_auth_param.expired_time`, `oss_delivery.aliuid`, `kafka_delivery.user_name`, `kafka_delivery.machanism_type`, `s3_delivery.prefix_path`, or `s3_delivery.s3_cmpt` when the API omits them or returns these placeholders. Review those differences as well; do not suppress them in configuration.
+ *
+ * A normal apply rejects delivery-block changes because the update API cannot apply them. To adopt the credentials and delivery configuration from Terraform, deliberately replace the imported task and its interruption window:
+ *
+ * ```sh
+ * $ pulumi up -replace=alicloud_esa_site_delivery_task.example
+ * ```
+ *
+ * This destroys and recreates the task with the configured delivery values. You can instead run `terraform destroy` followed by `pulumi up`. Do not suppress these differences: after a successful replacement and refresh, a subsequent plan must be empty.
  */
 export class SiteDeliveryTask extends pulumi.CustomResource {
     /**
@@ -109,7 +115,7 @@ export class SiteDeliveryTask extends pulumi.CustomResource {
     }
 
     /**
-     * Real-time log type. Valid values:
+     * Real-time log type. The service does not apply in-place changes to this field. To change it, destroy and recreate the task; the provider rejects an in-place update instead of leaving the remote value unchanged. Valid values:
      * - `dcdnLogAccessL1 (default)`: access log.
      */
     declare public readonly businessType: pulumi.Output<string>;
@@ -132,25 +138,25 @@ export class SiteDeliveryTask extends pulumi.CustomResource {
     /**
      * HTTP delivery configuration parameters. See `httpDelivery` below.
      *
-     * > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+     * > **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
      */
     declare public readonly httpDelivery: pulumi.Output<outputs.esa.SiteDeliveryTaskHttpDelivery | undefined>;
     /**
      * Kafka delivery configuration parameters. See `kafkaDelivery` below.
      *
-     * > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+     * > **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
      */
     declare public readonly kafkaDelivery: pulumi.Output<outputs.esa.SiteDeliveryTaskKafkaDelivery | undefined>;
     /**
      * OSS delivery configuration. See `ossDelivery` below.
      *
-     * > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+     * > **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
      */
     declare public readonly ossDelivery: pulumi.Output<outputs.esa.SiteDeliveryTaskOssDelivery | undefined>;
     /**
      * S3/S3 compatible delivery configuration parameters. See `s3Delivery` below.
      *
-     * > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+     * > **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
      */
     declare public readonly s3Delivery: pulumi.Output<outputs.esa.SiteDeliveryTaskS3Delivery | undefined>;
     /**
@@ -160,7 +166,7 @@ export class SiteDeliveryTask extends pulumi.CustomResource {
     /**
      * SLS delivery configuration. See `slsDelivery` below.
      *
-     * > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+     * > **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
      */
     declare public readonly slsDelivery: pulumi.Output<outputs.esa.SiteDeliveryTaskSlsDelivery | undefined>;
     /**
@@ -242,7 +248,7 @@ export class SiteDeliveryTask extends pulumi.CustomResource {
  */
 export interface SiteDeliveryTaskState {
     /**
-     * Real-time log type. Valid values:
+     * Real-time log type. The service does not apply in-place changes to this field. To change it, destroy and recreate the task; the provider rejects an in-place update instead of leaving the remote value unchanged. Valid values:
      * - `dcdnLogAccessL1 (default)`: access log.
      */
     businessType?: pulumi.Input<string | undefined>;
@@ -265,25 +271,25 @@ export interface SiteDeliveryTaskState {
     /**
      * HTTP delivery configuration parameters. See `httpDelivery` below.
      *
-     * > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+     * > **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
      */
     httpDelivery?: pulumi.Input<inputs.esa.SiteDeliveryTaskHttpDelivery | undefined>;
     /**
      * Kafka delivery configuration parameters. See `kafkaDelivery` below.
      *
-     * > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+     * > **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
      */
     kafkaDelivery?: pulumi.Input<inputs.esa.SiteDeliveryTaskKafkaDelivery | undefined>;
     /**
      * OSS delivery configuration. See `ossDelivery` below.
      *
-     * > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+     * > **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
      */
     ossDelivery?: pulumi.Input<inputs.esa.SiteDeliveryTaskOssDelivery | undefined>;
     /**
      * S3/S3 compatible delivery configuration parameters. See `s3Delivery` below.
      *
-     * > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+     * > **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
      */
     s3Delivery?: pulumi.Input<inputs.esa.SiteDeliveryTaskS3Delivery | undefined>;
     /**
@@ -293,7 +299,7 @@ export interface SiteDeliveryTaskState {
     /**
      * SLS delivery configuration. See `slsDelivery` below.
      *
-     * > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+     * > **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
      */
     slsDelivery?: pulumi.Input<inputs.esa.SiteDeliveryTaskSlsDelivery | undefined>;
     /**
@@ -311,7 +317,7 @@ export interface SiteDeliveryTaskState {
  */
 export interface SiteDeliveryTaskArgs {
     /**
-     * Real-time log type. Valid values:
+     * Real-time log type. The service does not apply in-place changes to this field. To change it, destroy and recreate the task; the provider rejects an in-place update instead of leaving the remote value unchanged. Valid values:
      * - `dcdnLogAccessL1 (default)`: access log.
      */
     businessType: pulumi.Input<string>;
@@ -334,25 +340,25 @@ export interface SiteDeliveryTaskArgs {
     /**
      * HTTP delivery configuration parameters. See `httpDelivery` below.
      *
-     * > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+     * > **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
      */
     httpDelivery?: pulumi.Input<inputs.esa.SiteDeliveryTaskHttpDelivery | undefined>;
     /**
      * Kafka delivery configuration parameters. See `kafkaDelivery` below.
      *
-     * > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+     * > **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
      */
     kafkaDelivery?: pulumi.Input<inputs.esa.SiteDeliveryTaskKafkaDelivery | undefined>;
     /**
      * OSS delivery configuration. See `ossDelivery` below.
      *
-     * > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+     * > **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
      */
     ossDelivery?: pulumi.Input<inputs.esa.SiteDeliveryTaskOssDelivery | undefined>;
     /**
      * S3/S3 compatible delivery configuration parameters. See `s3Delivery` below.
      *
-     * > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+     * > **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
      */
     s3Delivery?: pulumi.Input<inputs.esa.SiteDeliveryTaskS3Delivery | undefined>;
     /**
@@ -362,7 +368,7 @@ export interface SiteDeliveryTaskArgs {
     /**
      * SLS delivery configuration. See `slsDelivery` below.
      *
-     * > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+     * > **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
      */
     slsDelivery?: pulumi.Input<inputs.esa.SiteDeliveryTaskSlsDelivery | undefined>;
     /**

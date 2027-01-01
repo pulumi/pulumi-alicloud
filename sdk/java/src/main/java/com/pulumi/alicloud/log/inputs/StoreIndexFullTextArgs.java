@@ -17,14 +17,14 @@ public final class StoreIndexFullTextArgs extends com.pulumi.resources.ResourceA
     public static final StoreIndexFullTextArgs Empty = new StoreIndexFullTextArgs();
 
     /**
-     * Whether the case sensitive. Default to false.
+     * Whether the case sensitive. Default to `false`.
      * 
      */
     @Import(name="caseSensitive")
     private @Nullable Output<Boolean> caseSensitive;
 
     /**
-     * @return Whether the case sensitive. Default to false.
+     * @return Whether the case sensitive. Default to `false`.
      * 
      */
     public Optional<Output<Boolean>> caseSensitive() {
@@ -32,14 +32,14 @@ public final class StoreIndexFullTextArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * Whether includes the chinese. Default to false.
+     * Whether includes the chinese. Default to `false`.
      * 
      */
     @Import(name="includeChinese")
     private @Nullable Output<Boolean> includeChinese;
 
     /**
-     * @return Whether includes the chinese. Default to false.
+     * @return Whether includes the chinese. Default to `false`.
      * 
      */
     public Optional<Output<Boolean>> includeChinese() {
@@ -88,7 +88,7 @@ public final class StoreIndexFullTextArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param caseSensitive Whether the case sensitive. Default to false.
+         * @param caseSensitive Whether the case sensitive. Default to `false`.
          * 
          * @return builder
          * 
@@ -99,7 +99,7 @@ public final class StoreIndexFullTextArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param caseSensitive Whether the case sensitive. Default to false.
+         * @param caseSensitive Whether the case sensitive. Default to `false`.
          * 
          * @return builder
          * 
@@ -109,7 +109,7 @@ public final class StoreIndexFullTextArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param includeChinese Whether includes the chinese. Default to false.
+         * @param includeChinese Whether includes the chinese. Default to `false`.
          * 
          * @return builder
          * 
@@ -120,7 +120,7 @@ public final class StoreIndexFullTextArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param includeChinese Whether includes the chinese. Default to false.
+         * @param includeChinese Whether includes the chinese. Default to `false`.
          * 
          * @return builder
          * 

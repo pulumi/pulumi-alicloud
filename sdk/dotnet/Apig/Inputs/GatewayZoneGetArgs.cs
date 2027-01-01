@@ -13,7 +13,7 @@ namespace Pulumi.AliCloud.Apig.Inputs
     public sealed class GatewayZoneGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The name of the availability zone for the gateway.
+        /// (String) The name of the availability zone for the gateway.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }

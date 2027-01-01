@@ -14,11 +14,11 @@ import (
 
 // Provides a Cloudauth Face Config resource.
 //
-// For information about Cloudauth Face Config and how to use it, see [What is Face Config](https://help.aliyun.com/zh/id-verification/cloudauth/product-overview/end-of-integration-announcement-on-id-verification).
+// For information about Cloudauth Face Config and how to use it, see [What is Face Config](https://www.alibabacloud.com/help/zh/id-verification/cloudauth/product-overview/end-of-integration-announcement-on-id-verification).
 //
 // > **NOTE:** Available since v1.137.0.
 //
-// > **NOTE:** In order to provide you with more perfect product capabilities, the real person certification service has stopped access, it is recommended that you use the upgraded version of the [real person certification financial real person certification service](https://help.aliyun.com/zh/id-verification/product-overview/what-is-id-verification-for-financial-services). Users that have access to real person authentication are not affected.
+// > **NOTE:** In order to provide you with more perfect product capabilities, the real person certification service has stopped access, it is recommended that you use the upgraded version of the [real person certification financial real person certification service](https://www.alibabacloud.com/help/zh/id-verification/product-overview/what-is-id-verification-for-financial-services). Users that have access to real person authentication are not affected.
 //
 // ## Example Usage
 //
@@ -96,9 +96,11 @@ type FaceConfig struct {
 
 	// Scene name.
 	BizName pulumi.StringOutput `pulumi:"bizName"`
-	// Scene type. **NOTE:** The bizType cannot exceed 32 characters and can only use English letters, numbers and dashes (-).
+	// Scene type.
+	//
+	// > **NOTE:** The bizType cannot exceed 32 characters and can only use English letters, numbers and dashes (-).
 	BizType pulumi.StringOutput `pulumi:"bizType"`
-	// Last Modified Date.
+	// (String) Last Modified Date.
 	GmtModified pulumi.StringOutput `pulumi:"gmtModified"`
 }
 
@@ -140,18 +142,22 @@ func GetFaceConfig(ctx *pulumi.Context,
 type faceConfigState struct {
 	// Scene name.
 	BizName *string `pulumi:"bizName"`
-	// Scene type. **NOTE:** The bizType cannot exceed 32 characters and can only use English letters, numbers and dashes (-).
+	// Scene type.
+	//
+	// > **NOTE:** The bizType cannot exceed 32 characters and can only use English letters, numbers and dashes (-).
 	BizType *string `pulumi:"bizType"`
-	// Last Modified Date.
+	// (String) Last Modified Date.
 	GmtModified *string `pulumi:"gmtModified"`
 }
 
 type FaceConfigState struct {
 	// Scene name.
 	BizName pulumi.StringPtrInput
-	// Scene type. **NOTE:** The bizType cannot exceed 32 characters and can only use English letters, numbers and dashes (-).
+	// Scene type.
+	//
+	// > **NOTE:** The bizType cannot exceed 32 characters and can only use English letters, numbers and dashes (-).
 	BizType pulumi.StringPtrInput
-	// Last Modified Date.
+	// (String) Last Modified Date.
 	GmtModified pulumi.StringPtrInput
 }
 
@@ -168,7 +174,9 @@ func FaceConfigExists(ctx *pulumi.Context,
 type faceConfigArgs struct {
 	// Scene name.
 	BizName string `pulumi:"bizName"`
-	// Scene type. **NOTE:** The bizType cannot exceed 32 characters and can only use English letters, numbers and dashes (-).
+	// Scene type.
+	//
+	// > **NOTE:** The bizType cannot exceed 32 characters and can only use English letters, numbers and dashes (-).
 	BizType string `pulumi:"bizType"`
 }
 
@@ -176,7 +184,9 @@ type faceConfigArgs struct {
 type FaceConfigArgs struct {
 	// Scene name.
 	BizName pulumi.StringInput
-	// Scene type. **NOTE:** The bizType cannot exceed 32 characters and can only use English letters, numbers and dashes (-).
+	// Scene type.
+	//
+	// > **NOTE:** The bizType cannot exceed 32 characters and can only use English letters, numbers and dashes (-).
 	BizType pulumi.StringInput
 }
 
@@ -272,12 +282,14 @@ func (o FaceConfigOutput) BizName() pulumi.StringOutput {
 	return o.ApplyT(func(v *FaceConfig) pulumi.StringOutput { return v.BizName }).(pulumi.StringOutput)
 }
 
-// Scene type. **NOTE:** The bizType cannot exceed 32 characters and can only use English letters, numbers and dashes (-).
+// Scene type.
+//
+// > **NOTE:** The bizType cannot exceed 32 characters and can only use English letters, numbers and dashes (-).
 func (o FaceConfigOutput) BizType() pulumi.StringOutput {
 	return o.ApplyT(func(v *FaceConfig) pulumi.StringOutput { return v.BizType }).(pulumi.StringOutput)
 }
 
-// Last Modified Date.
+// (String) Last Modified Date.
 func (o FaceConfigOutput) GmtModified() pulumi.StringOutput {
 	return o.ApplyT(func(v *FaceConfig) pulumi.StringOutput { return v.GmtModified }).(pulumi.StringOutput)
 }

@@ -114,14 +114,14 @@ public class LoadBalancer extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.backendServers);
     }
     /**
-     * The creation Time (UTC) of the load balancing instance.
+     * (String) The creation Time (UTC) of the load balancing instance.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation Time (UTC) of the load balancing instance.
+     * @return (String) The creation Time (UTC) of the load balancing instance.
      * 
      */
     public Output<String> createTime() {
@@ -184,28 +184,28 @@ public class LoadBalancer extends com.pulumi.resources.CustomResource {
         return this.networkId;
     }
     /**
-     * Server Load Balancer Instance Payment Type. Value:PayAsYouGo
+     * Server Load Balancer Instance Payment Type. Value:PayAsYouGo. Valid values: `PayAsYouGo`.
      * 
      */
     @Export(name="paymentType", refs={String.class}, tree="[0]")
     private Output<String> paymentType;
 
     /**
-     * @return Server Load Balancer Instance Payment Type. Value:PayAsYouGo
+     * @return Server Load Balancer Instance Payment Type. Value:PayAsYouGo. Valid values: `PayAsYouGo`.
      * 
      */
     public Output<String> paymentType() {
         return this.paymentType;
     }
     /**
-     * The status of the SLB instance.
+     * (String) The status of the SLB instance.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the SLB instance.
+     * @return (String) The status of the SLB instance.
      * 
      */
     public Output<String> status() {

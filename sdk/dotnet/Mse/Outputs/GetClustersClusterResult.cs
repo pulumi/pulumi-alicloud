@@ -14,47 +14,47 @@ namespace Pulumi.AliCloud.Mse.Outputs
     public sealed class GetClustersClusterResult
     {
         /// <summary>
-        /// The id of acl.
+        /// (String) The id of acl.
         /// </summary>
         public readonly string AclId;
         /// <summary>
-        /// The version of app.
+        /// (String) The version of app.
         /// </summary>
         public readonly string AppVersion;
         /// <summary>
-        /// ID of the MSE Cluster.
+        /// (String) ID of the MSE Cluster.
         /// </summary>
         public readonly string ClusterId;
         /// <summary>
-        /// ID of the OOS Executions.
+        /// (String) ID of the OOS Executions.
         /// </summary>
         public readonly string ClusterName;
         /// <summary>
-        /// The type of MSE Cluster.
+        /// (String) The type of MSE Cluster.
         /// </summary>
         public readonly string ClusterType;
         /// <summary>
-        /// The num of cpu.
+        /// (Int) The num of cpu.
         /// </summary>
         public readonly int Cpu;
         /// <summary>
-        /// The health status of the instance.
+        /// (String) The health status of the instance.
         /// </summary>
         public readonly string HealthStatus;
         /// <summary>
-        /// ID of the MSE Cluster.
+        /// (String) ID of the MSE Cluster.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Time-consuming to create.
+        /// (Int) Time-consuming to create.
         /// </summary>
         public readonly int InitCostTime;
         /// <summary>
-        /// The count of instance.
+        /// (Int) The count of instance.
         /// </summary>
         public readonly int InstanceCount;
         /// <summary>
-        /// ID of the MSE Cluster.
+        /// (String) ID of the MSE Cluster.
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
@@ -62,43 +62,43 @@ namespace Pulumi.AliCloud.Mse.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetClustersClusterInstanceModelResult> InstanceModels;
         /// <summary>
-        /// The address of public network.
+        /// (String) The address of public network.
         /// </summary>
         public readonly string InternetAddress;
         /// <summary>
-        /// The domain of public network.
+        /// (String) The domain of public network.
         /// </summary>
         public readonly string InternetDomain;
         /// <summary>
-        /// The port of public network.
+        /// (String) The port of public network.
         /// </summary>
         public readonly string InternetPort;
         /// <summary>
-        /// The address of private network.
+        /// (String) The address of private network.
         /// </summary>
         public readonly string IntranetAddress;
         /// <summary>
-        /// The domain of private network.
+        /// (String) The domain of private network.
         /// </summary>
         public readonly string IntranetDomain;
         /// <summary>
-        /// The port of private network.
+        /// (String) The port of private network.
         /// </summary>
         public readonly string IntranetPort;
         /// <summary>
-        /// The memory size.
+        /// (Int) The memory size.
         /// </summary>
         public readonly int MemoryCapacity;
         /// <summary>
-        /// The type of payment.
+        /// (String) The type of payment.
         /// </summary>
         public readonly string PayInfo;
         /// <summary>
-        /// The public network bandwidth.
+        /// (String) The public network bandwidth.
         /// </summary>
         public readonly string PubNetworkFlow;
         /// <summary>
-        /// The status of MSE Cluster. Valid: `DESTROY_FAILED`, `DESTROY_ING`, `DESTROY_SUCCESS`, `INIT_FAILED`, `INIT_ING`, `INIT_SUCCESS`, `INIT_TIME_OUT`, `RESTART_FAILED`, `RESTART_ING`, `RESTART_SUCCESS`, `SCALE_FAILED`, `SCALE_ING`, `SCALE_SUCCESS`
+        /// The status of MSE Cluster. Valid: `DESTROY_FAILED`, `DESTROY_ING`, `DESTROY_SUCCESS`, `INIT_FAILED`, `INIT_ING`, `INIT_SUCCESS`, `INIT_TIME_OUT`, `RESTART_FAILED`, `RESTART_ING`, `RESTART_SUCCESS`, `SCALE_FAILED`, `SCALE_ING`, `SCALE_SUCCESS` Valid values: `DESTROY_FAILED`, `DESTROY_ING`, `DESTROY_SUCCESS`, `INIT_FAILED`, `INIT_ING`, `INIT_SUCCESS`, `INIT_TIME_OUT`, `RESTART_FAILED`, `RESTART_ING`, `RESTART_SUCCESS`, `SCALE_FAILED`, `SCALE_ING`, `SCALE_SUCCESS`.
         /// </summary>
         public readonly string Status;
 

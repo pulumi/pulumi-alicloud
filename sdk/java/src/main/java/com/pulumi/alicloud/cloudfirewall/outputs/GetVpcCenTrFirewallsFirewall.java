@@ -17,7 +17,7 @@ public final class GetVpcCenTrFirewallsFirewall {
      */
     private String cenId;
     /**
-     * @return The name of the CEN instance.
+     * @return (String) The name of the CEN instance.
      * 
      */
     private String cenName;
@@ -37,7 +37,7 @@ public final class GetVpcCenTrFirewallsFirewall {
      */
     private String firewallSwitchStatus;
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     private String id;
@@ -47,7 +47,7 @@ public final class GetVpcCenTrFirewallsFirewall {
      */
     private GetVpcCenTrFirewallsFirewallIpsConfig ipsConfig;
     /**
-     * @return Whether the wall can be opened automatically. Value:-**passed**: can automatically open the wall-**failed**: The wall cannot be opened automatically-**unknown**: unknown status
+     * @return (String) Whether the wall can be opened automatically. Value:-**passed**: can automatically open the wall-**failed**: The wall cannot be opened automatically-**unknown**: unknown status
      * 
      */
     private String precheckStatus;
@@ -57,17 +57,17 @@ public final class GetVpcCenTrFirewallsFirewall {
      */
     private String regionNo;
     /**
-     * @return Geographically open. Value:-**enable**: enabled, indicating that the VPC border firewall can be configured for the region.-**disable**: Not enabled, indicating that the VPC boundary firewall is not allowed for the region.
+     * @return (String) Geographically open. Value:-**enable**: enabled, indicating that the VPC border firewall can be configured for the region.-**disable**: Not enabled, indicating that the VPC boundary firewall is not allowed for the region.
      * 
      */
     private String regionStatus;
     /**
-     * @return The operation result code of creating the VPC boundary firewall. Value:-**RegionDisable**: indicates that the region where the network instance is located is not supported by the VPC border firewall. You cannot create a VPC border firewall.-**Empty string**, indicating that the network instance can create a VPC firewall.
+     * @return (String) The operation result code of creating the VPC boundary firewall. Value:-**RegionDisable**: indicates that the region where the network instance is located is not supported by the VPC border firewall. You cannot create a VPC border firewall.-**Empty string**, indicating that the network instance can create a VPC firewall.
      * 
      */
     private String resultCode;
     /**
-     * @return The routing pattern. Value: managed: indicates automatic mode
+     * @return The routing mode. Supported values:
      * 
      */
     private String routeMode;
@@ -86,7 +86,7 @@ public final class GetVpcCenTrFirewallsFirewall {
         return this.cenId;
     }
     /**
-     * @return The name of the CEN instance.
+     * @return (String) The name of the CEN instance.
      * 
      */
     public String cenName() {
@@ -114,7 +114,7 @@ public final class GetVpcCenTrFirewallsFirewall {
         return this.firewallSwitchStatus;
     }
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     public String id() {
@@ -128,7 +128,7 @@ public final class GetVpcCenTrFirewallsFirewall {
         return this.ipsConfig;
     }
     /**
-     * @return Whether the wall can be opened automatically. Value:-**passed**: can automatically open the wall-**failed**: The wall cannot be opened automatically-**unknown**: unknown status
+     * @return (String) Whether the wall can be opened automatically. Value:-**passed**: can automatically open the wall-**failed**: The wall cannot be opened automatically-**unknown**: unknown status
      * 
      */
     public String precheckStatus() {
@@ -142,21 +142,21 @@ public final class GetVpcCenTrFirewallsFirewall {
         return this.regionNo;
     }
     /**
-     * @return Geographically open. Value:-**enable**: enabled, indicating that the VPC border firewall can be configured for the region.-**disable**: Not enabled, indicating that the VPC boundary firewall is not allowed for the region.
+     * @return (String) Geographically open. Value:-**enable**: enabled, indicating that the VPC border firewall can be configured for the region.-**disable**: Not enabled, indicating that the VPC boundary firewall is not allowed for the region.
      * 
      */
     public String regionStatus() {
         return this.regionStatus;
     }
     /**
-     * @return The operation result code of creating the VPC boundary firewall. Value:-**RegionDisable**: indicates that the region where the network instance is located is not supported by the VPC border firewall. You cannot create a VPC border firewall.-**Empty string**, indicating that the network instance can create a VPC firewall.
+     * @return (String) The operation result code of creating the VPC boundary firewall. Value:-**RegionDisable**: indicates that the region where the network instance is located is not supported by the VPC border firewall. You cannot create a VPC border firewall.-**Empty string**, indicating that the network instance can create a VPC firewall.
      * 
      */
     public String resultCode() {
         return this.resultCode;
     }
     /**
-     * @return The routing pattern. Value: managed: indicates automatic mode
+     * @return The routing mode. Supported values:
      * 
      */
     public String routeMode() {

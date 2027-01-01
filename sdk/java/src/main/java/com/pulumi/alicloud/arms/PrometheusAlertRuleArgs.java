@@ -155,14 +155,14 @@ public final class PrometheusAlertRuleArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * The type of the alert rule.
+     * The type of the alert rule. Supported values:
      * 
      */
     @Import(name="type")
     private @Nullable Output<String> type;
 
     /**
-     * @return The type of the alert rule.
+     * @return The type of the alert rule. Supported values:
      * 
      */
     public Optional<Output<String>> type() {
@@ -412,7 +412,7 @@ public final class PrometheusAlertRuleArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param type The type of the alert rule.
+         * @param type The type of the alert rule. Supported values:
          * 
          * @return builder
          * 
@@ -423,7 +423,7 @@ public final class PrometheusAlertRuleArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param type The type of the alert rule.
+         * @param type The type of the alert rule. Supported values:
          * 
          * @return builder
          * 

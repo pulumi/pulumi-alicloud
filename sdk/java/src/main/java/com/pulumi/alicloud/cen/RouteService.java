@@ -193,14 +193,14 @@ public class RouteService extends com.pulumi.resources.CustomResource {
         return this.hostVpcId;
     }
     /**
-     * The status of the cloud service.
+     * (String) The status of the cloud service.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the cloud service.
+     * @return (String) The status of the cloud service.
      * 
      */
     public Output<String> status() {

@@ -44,10 +44,8 @@ class CasterArgs:
         """
         The set of arguments for constructing a Caster resource.
 
-        :param pulumi.Input[_builtins.int] norm_type: Guide station specification type. Value:
-               - 0: Broadcast single type.
-               - 1: General purpose.
-        :param pulumi.Input[_builtins.str] payment_type: The paymen type of the resource
+        :param pulumi.Input[_builtins.int] norm_type: Guide station specification type. Supported values:
+        :param pulumi.Input[_builtins.str] payment_type: The paymen type of the resource. Valid values: `PayAsYouGo`.
         :param pulumi.Input[_builtins.str] auto_switch_urgent_config: Automatic standby broadcast configuration. eofThres: indicates that the broadcast is automatically cut and prepared after the flow interruption time, in seconds.
         :param pulumi.Input[_builtins.bool] auto_switch_urgent_on: Turn on the cut-off automatic switch for broadcast preparation.
                
@@ -75,9 +73,7 @@ class CasterArgs:
                - `Anchor mode`: hostResourceId: the video source of the anchor in Anchor mode.
                - `Conference mode`: no hostRsoureId field, only the resource ids in the resourceIds to be provided.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
-        :param pulumi.Input[_builtins.str] transcode_config: Transcoding configuration.
-               
-               JSON format string, Please capitalize the first letter of the internal field of the structure, hump format input. If this parameter is set to null, the transcoding configuration is cleared by default. If the transcoding template is null, an error is reported when the director starts.
+        :param pulumi.Input[_builtins.str] transcode_config: The transcoding configuration, in JSON format. The object contains the `casterTemplate` key, which specifies the transcoding template, for example `{"casterTemplate":"lp_ld"}`. If this parameter is set to null, the transcoding configuration is cleared by default. If the transcoding template is null, an error is reported when the director starts.
         :param pulumi.Input[_builtins.str] urgent_image_id: The ID of the picture material of the media library.
         :param pulumi.Input[_builtins.str] urgent_image_url: Prepare the URL of the picture material.
         :param pulumi.Input[_builtins.str] urgent_live_stream_url: The prepared live stream URL.
@@ -130,9 +126,7 @@ class CasterArgs:
     @pulumi.getter(name="normType")
     def norm_type(self) -> pulumi.Input[_builtins.int]:
         """
-        Guide station specification type. Value:
-        - 0: Broadcast single type.
-        - 1: General purpose.
+        Guide station specification type. Supported values:
         """
         return pulumi.get(self, "norm_type")
 
@@ -144,7 +138,7 @@ class CasterArgs:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The paymen type of the resource
+        The paymen type of the resource. Valid values: `PayAsYouGo`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -348,9 +342,7 @@ class CasterArgs:
     @pulumi.getter(name="transcodeConfig")
     def transcode_config(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Transcoding configuration.
-
-        JSON format string, Please capitalize the first letter of the internal field of the structure, hump format input. If this parameter is set to null, the transcoding configuration is cleared by default. If the transcoding template is null, an error is reported when the director starts.
+        The transcoding configuration, in JSON format. The object contains the `casterTemplate` key, which specifies the transcoding template, for example `{"casterTemplate":"lp_ld"}`. If this parameter is set to null, the transcoding configuration is cleared by default. If the transcoding template is null, an error is reported when the director starts.
         """
         return pulumi.get(self, "transcode_config")
 
@@ -444,13 +436,11 @@ class _CasterState:
                false: closed.
         :param pulumi.Input[_builtins.str] callback_url: The callback address of the user. To receive Callback Notifications, enter an available address and accept the HTTP protocol. If this parameter is set to null, the callback notification from the director Station is canceled by default.
         :param pulumi.Input[_builtins.str] caster_name: Guide station name.
-        :param pulumi.Input[_builtins.str] create_time: Creation time.
+        :param pulumi.Input[_builtins.str] create_time: (String) Creation time.
         :param pulumi.Input[_builtins.float] delay: Delayed playback. Time unit: seconds.
         :param pulumi.Input[_builtins.str] domain_name: Master play domain name.
-        :param pulumi.Input[_builtins.int] norm_type: Guide station specification type. Value:
-               - 0: Broadcast single type.
-               - 1: General purpose.
-        :param pulumi.Input[_builtins.str] payment_type: The paymen type of the resource
+        :param pulumi.Input[_builtins.int] norm_type: Guide station specification type. Supported values:
+        :param pulumi.Input[_builtins.str] payment_type: The paymen type of the resource. Valid values: `PayAsYouGo`.
         :param pulumi.Input[_builtins.int] program_effect: Carousel effective flag.
                
                0: Not in effect.
@@ -468,9 +458,7 @@ class _CasterState:
                - `Anchor mode`: hostResourceId: the video source of the anchor in Anchor mode.
                - `Conference mode`: no hostRsoureId field, only the resource ids in the resourceIds to be provided.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
-        :param pulumi.Input[_builtins.str] transcode_config: Transcoding configuration.
-               
-               JSON format string, Please capitalize the first letter of the internal field of the structure, hump format input. If this parameter is set to null, the transcoding configuration is cleared by default. If the transcoding template is null, an error is reported when the director starts.
+        :param pulumi.Input[_builtins.str] transcode_config: The transcoding configuration, in JSON format. The object contains the `casterTemplate` key, which specifies the transcoding template, for example `{"casterTemplate":"lp_ld"}`. If this parameter is set to null, the transcoding configuration is cleared by default. If the transcoding template is null, an error is reported when the director starts.
         :param pulumi.Input[_builtins.str] urgent_image_id: The ID of the picture material of the media library.
         :param pulumi.Input[_builtins.str] urgent_image_url: Prepare the URL of the picture material.
         :param pulumi.Input[_builtins.str] urgent_live_stream_url: The prepared live stream URL.
@@ -579,7 +567,7 @@ class _CasterState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Creation time.
+        (String) Creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -615,9 +603,7 @@ class _CasterState:
     @pulumi.getter(name="normType")
     def norm_type(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Guide station specification type. Value:
-        - 0: Broadcast single type.
-        - 1: General purpose.
+        Guide station specification type. Supported values:
         """
         return pulumi.get(self, "norm_type")
 
@@ -629,7 +615,7 @@ class _CasterState:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The paymen type of the resource
+        The paymen type of the resource. Valid values: `PayAsYouGo`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -757,9 +743,7 @@ class _CasterState:
     @pulumi.getter(name="transcodeConfig")
     def transcode_config(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Transcoding configuration.
-
-        JSON format string, Please capitalize the first letter of the internal field of the structure, hump format input. If this parameter is set to null, the transcoding configuration is cleared by default. If the transcoding template is null, an error is reported when the director starts.
+        The transcoding configuration, in JSON format. The object contains the `casterTemplate` key, which specifies the transcoding template, for example `{"casterTemplate":"lp_ld"}`. If this parameter is set to null, the transcoding configuration is cleared by default. If the transcoding template is null, an error is reported when the director starts.
         """
         return pulumi.get(self, "transcode_config")
 
@@ -895,10 +879,8 @@ class Caster(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] caster_name: Guide station name.
         :param pulumi.Input[_builtins.float] delay: Delayed playback. Time unit: seconds.
         :param pulumi.Input[_builtins.str] domain_name: Master play domain name.
-        :param pulumi.Input[_builtins.int] norm_type: Guide station specification type. Value:
-               - 0: Broadcast single type.
-               - 1: General purpose.
-        :param pulumi.Input[_builtins.str] payment_type: The paymen type of the resource
+        :param pulumi.Input[_builtins.int] norm_type: Guide station specification type. Supported values:
+        :param pulumi.Input[_builtins.str] payment_type: The paymen type of the resource. Valid values: `PayAsYouGo`.
         :param pulumi.Input[_builtins.int] program_effect: Carousel effective flag.
                
                0: Not in effect.
@@ -916,9 +898,7 @@ class Caster(pulumi.CustomResource):
                - `Anchor mode`: hostResourceId: the video source of the anchor in Anchor mode.
                - `Conference mode`: no hostRsoureId field, only the resource ids in the resourceIds to be provided.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
-        :param pulumi.Input[_builtins.str] transcode_config: Transcoding configuration.
-               
-               JSON format string, Please capitalize the first letter of the internal field of the structure, hump format input. If this parameter is set to null, the transcoding configuration is cleared by default. If the transcoding template is null, an error is reported when the director starts.
+        :param pulumi.Input[_builtins.str] transcode_config: The transcoding configuration, in JSON format. The object contains the `casterTemplate` key, which specifies the transcoding template, for example `{"casterTemplate":"lp_ld"}`. If this parameter is set to null, the transcoding configuration is cleared by default. If the transcoding template is null, an error is reported when the director starts.
         :param pulumi.Input[_builtins.str] urgent_image_id: The ID of the picture material of the media library.
         :param pulumi.Input[_builtins.str] urgent_image_url: Prepare the URL of the picture material.
         :param pulumi.Input[_builtins.str] urgent_live_stream_url: The prepared live stream URL.
@@ -1089,13 +1069,11 @@ class Caster(pulumi.CustomResource):
                false: closed.
         :param pulumi.Input[_builtins.str] callback_url: The callback address of the user. To receive Callback Notifications, enter an available address and accept the HTTP protocol. If this parameter is set to null, the callback notification from the director Station is canceled by default.
         :param pulumi.Input[_builtins.str] caster_name: Guide station name.
-        :param pulumi.Input[_builtins.str] create_time: Creation time.
+        :param pulumi.Input[_builtins.str] create_time: (String) Creation time.
         :param pulumi.Input[_builtins.float] delay: Delayed playback. Time unit: seconds.
         :param pulumi.Input[_builtins.str] domain_name: Master play domain name.
-        :param pulumi.Input[_builtins.int] norm_type: Guide station specification type. Value:
-               - 0: Broadcast single type.
-               - 1: General purpose.
-        :param pulumi.Input[_builtins.str] payment_type: The paymen type of the resource
+        :param pulumi.Input[_builtins.int] norm_type: Guide station specification type. Supported values:
+        :param pulumi.Input[_builtins.str] payment_type: The paymen type of the resource. Valid values: `PayAsYouGo`.
         :param pulumi.Input[_builtins.int] program_effect: Carousel effective flag.
                
                0: Not in effect.
@@ -1113,9 +1091,7 @@ class Caster(pulumi.CustomResource):
                - `Anchor mode`: hostResourceId: the video source of the anchor in Anchor mode.
                - `Conference mode`: no hostRsoureId field, only the resource ids in the resourceIds to be provided.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
-        :param pulumi.Input[_builtins.str] transcode_config: Transcoding configuration.
-               
-               JSON format string, Please capitalize the first letter of the internal field of the structure, hump format input. If this parameter is set to null, the transcoding configuration is cleared by default. If the transcoding template is null, an error is reported when the director starts.
+        :param pulumi.Input[_builtins.str] transcode_config: The transcoding configuration, in JSON format. The object contains the `casterTemplate` key, which specifies the transcoding template, for example `{"casterTemplate":"lp_ld"}`. If this parameter is set to null, the transcoding configuration is cleared by default. If the transcoding template is null, an error is reported when the director starts.
         :param pulumi.Input[_builtins.str] urgent_image_id: The ID of the picture material of the media library.
         :param pulumi.Input[_builtins.str] urgent_image_url: Prepare the URL of the picture material.
         :param pulumi.Input[_builtins.str] urgent_live_stream_url: The prepared live stream URL.
@@ -1242,7 +1218,7 @@ class Caster(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        Creation time.
+        (String) Creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -1266,9 +1242,7 @@ class Caster(pulumi.CustomResource):
     @pulumi.getter(name="normType")
     def norm_type(self) -> pulumi.Output[_builtins.int]:
         """
-        Guide station specification type. Value:
-        - 0: Broadcast single type.
-        - 1: General purpose.
+        Guide station specification type. Supported values:
         """
         return pulumi.get(self, "norm_type")
 
@@ -1276,7 +1250,7 @@ class Caster(pulumi.CustomResource):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The paymen type of the resource
+        The paymen type of the resource. Valid values: `PayAsYouGo`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -1364,9 +1338,7 @@ class Caster(pulumi.CustomResource):
     @pulumi.getter(name="transcodeConfig")
     def transcode_config(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Transcoding configuration.
-
-        JSON format string, Please capitalize the first letter of the internal field of the structure, hump format input. If this parameter is set to null, the transcoding configuration is cleared by default. If the transcoding template is null, an error is reported when the director starts.
+        The transcoding configuration, in JSON format. The object contains the `casterTemplate` key, which specifies the transcoding template, for example `{"casterTemplate":"lp_ld"}`. If this parameter is set to null, the transcoding configuration is cleared by default. If the transcoding template is null, an error is reported when the director starts.
         """
         return pulumi.get(self, "transcode_config")
 

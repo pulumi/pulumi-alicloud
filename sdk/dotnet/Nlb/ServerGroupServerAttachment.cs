@@ -130,7 +130,7 @@ namespace Pulumi.AliCloud.Nlb
         public Output<string> ServerType { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -142,7 +142,7 @@ namespace Pulumi.AliCloud.Nlb
         public Output<int> Weight { get; private set; } = null!;
 
         /// <summary>
-        /// The zone ID of the server.
+        /// (String) The zone ID of the server.
         /// </summary>
         [Output("zoneId")]
         public Output<string> ZoneId { get; private set; } = null!;
@@ -298,7 +298,7 @@ namespace Pulumi.AliCloud.Nlb
         public Input<string>? ServerType { get; set; }
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -310,7 +310,7 @@ namespace Pulumi.AliCloud.Nlb
         public Input<int>? Weight { get; set; }
 
         /// <summary>
-        /// The zone ID of the server.
+        /// (String) The zone ID of the server.
         /// </summary>
         [Input("zoneId")]
         public Input<string>? ZoneId { get; set; }

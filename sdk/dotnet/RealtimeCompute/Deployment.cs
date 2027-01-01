@@ -125,7 +125,7 @@ namespace Pulumi.AliCloud.RealtimeCompute
         public Output<Outputs.DeploymentBatchResourceSetting?> BatchResourceSetting { get; private set; } = null!;
 
         /// <summary>
-        /// Resource property field representing the primary resource ID
+        /// (String) Resource property field representing the primary resource ID
         /// </summary>
         [Output("deploymentId")]
         public Output<string> DeploymentId { get; private set; } = null!;
@@ -155,7 +155,7 @@ namespace Pulumi.AliCloud.RealtimeCompute
         public Output<string> EngineVersion { get; private set; } = null!;
 
         /// <summary>
-        /// Execution mode. Valid values: STREAMING or BATCH.
+        /// Execution mode. Valid values: `STREAMING` or `BATCH`.
         /// </summary>
         [Output("executionMode")]
         public Output<string> ExecutionMode { get; private set; } = null!;
@@ -285,7 +285,7 @@ namespace Pulumi.AliCloud.RealtimeCompute
         public Input<string>? EngineVersion { get; set; }
 
         /// <summary>
-        /// Execution mode. Valid values: STREAMING or BATCH.
+        /// Execution mode. Valid values: `STREAMING` or `BATCH`.
         /// </summary>
         [Input("executionMode", required: true)]
         public Input<string> ExecutionMode { get; set; } = null!;
@@ -371,7 +371,7 @@ namespace Pulumi.AliCloud.RealtimeCompute
         public Input<Inputs.DeploymentBatchResourceSettingGetArgs>? BatchResourceSetting { get; set; }
 
         /// <summary>
-        /// Resource property field representing the primary resource ID
+        /// (String) Resource property field representing the primary resource ID
         /// </summary>
         [Input("deploymentId")]
         public Input<string>? DeploymentId { get; set; }
@@ -401,7 +401,7 @@ namespace Pulumi.AliCloud.RealtimeCompute
         public Input<string>? EngineVersion { get; set; }
 
         /// <summary>
-        /// Execution mode. Valid values: STREAMING or BATCH.
+        /// Execution mode. Valid values: `STREAMING` or `BATCH`.
         /// </summary>
         [Input("executionMode")]
         public Input<string>? ExecutionMode { get; set; }

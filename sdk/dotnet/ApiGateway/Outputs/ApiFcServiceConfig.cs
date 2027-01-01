@@ -37,7 +37,7 @@ namespace Pulumi.AliCloud.ApiGateway.Outputs
         /// </summary>
         public readonly string? FunctionName;
         /// <summary>
-        /// The type of function compute service. Supports values of `FCEvent`,`HttpTrigger`. Default value: `FCEvent`.
+        /// The type of function compute service. Supports values of `FCEvent`,`HttpTrigger`. Default value: `FCEvent`. Valid values: `FCEvent`, `HttpTrigger`.
         /// </summary>
         public readonly string? FunctionType;
         /// <summary>

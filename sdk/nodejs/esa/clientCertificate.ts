@@ -80,11 +80,11 @@ export class ClientCertificate extends pulumi.CustomResource {
     }
 
     /**
-     * ClientCertificate Id
+     * (String) ClientCertificate Id
      */
     declare public /*out*/ readonly clientCertId: pulumi.Output<string>;
     /**
-     * The time when the certificate was created.
+     * (String) The time when the certificate was created.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -94,7 +94,9 @@ export class ClientCertificate extends pulumi.CustomResource {
      */
     declare public readonly csr: pulumi.Output<string | undefined>;
     /**
-     * The private key algorithm type.
+     * The private key algorithm type. Required when `csr` is not provided. Supported values:
+     * - `RSA`: RSA algorithm.
+     * - `ECC`: ECC algorithm.
      *
      * > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
      */
@@ -160,11 +162,11 @@ export class ClientCertificate extends pulumi.CustomResource {
  */
 export interface ClientCertificateState {
     /**
-     * ClientCertificate Id
+     * (String) ClientCertificate Id
      */
     clientCertId?: pulumi.Input<string | undefined>;
     /**
-     * The time when the certificate was created.
+     * (String) The time when the certificate was created.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -174,7 +176,9 @@ export interface ClientCertificateState {
      */
     csr?: pulumi.Input<string | undefined>;
     /**
-     * The private key algorithm type.
+     * The private key algorithm type. Required when `csr` is not provided. Supported values:
+     * - `RSA`: RSA algorithm.
+     * - `ECC`: ECC algorithm.
      *
      * > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
      */
@@ -206,7 +210,9 @@ export interface ClientCertificateArgs {
      */
     csr?: pulumi.Input<string | undefined>;
     /**
-     * The private key algorithm type.
+     * The private key algorithm type. Required when `csr` is not provided. Supported values:
+     * - `RSA`: RSA algorithm.
+     * - `ECC`: ECC algorithm.
      *
      * > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
      */

@@ -10,6 +10,7 @@ import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Export;
 import com.pulumi.core.annotations.ResourceType;
 import com.pulumi.core.internal.Codegen;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
 import java.util.Optional;
@@ -21,6 +22,8 @@ import javax.annotation.Nullable;
  * For information about Direct Mail Mail Address and how to use it, see [What is Mail Address](https://www.alibabacloud.com/help/en/directmail/latest/set-up-sender-addresses).
  * 
  * &gt; **NOTE:** Available since v1.134.0.
+ * 
+ * &gt; **NOTE:** The `passwordWo` and `passwordWoVersion` arguments require Terraform v1.11.0 or later.
  * 
  * ## Example Usage
  * 
@@ -74,7 +77,7 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
- * &gt; **Note:**
+ * &gt; **NOTE:**
  * A maximum of 10 mailing addresses can be added.
  * Individual users: Up to 10 mailing addresses can be deleted within a month.
  * Enterprise users: Up to 10 mailing addresses can be deleted within a month.
@@ -107,18 +110,62 @@ public class MailAddress extends com.pulumi.resources.CustomResource {
         return this.accountName;
     }
     /**
-     * Account password. The password must be length 10-20 string, contains numbers, uppercase letters, lowercase letters at the same time.
+     * The ID of the associated configuration set.
+     * 
+     */
+    @Export(name="configSetId", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> configSetId;
+
+    /**
+     * @return The ID of the associated configuration set.
+     * 
+     */
+    public Output<Optional<String>> configSetId() {
+        return Codegen.optional(this.configSetId);
+    }
+    /**
+     * Account password. The password must be length 10-20 string, contains numbers, uppercase letters, lowercase letters at the same time. It conflicts with `passwordWo`.
      * 
      */
     @Export(name="password", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> password;
 
     /**
-     * @return Account password. The password must be length 10-20 string, contains numbers, uppercase letters, lowercase letters at the same time.
+     * @return Account password. The password must be length 10-20 string, contains numbers, uppercase letters, lowercase letters at the same time. It conflicts with `passwordWo`.
      * 
      */
     public Output<Optional<String>> password() {
         return Codegen.optional(this.password);
+    }
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The write-only password. It is only sent to the server when the resource is created or the `passwordWoVersion` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `passwordWoVersion`. It conflicts with `password`.
+     * 
+     */
+    @Export(name="passwordWo", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> passwordWo;
+
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The write-only password. It is only sent to the server when the resource is created or the `passwordWoVersion` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `passwordWoVersion`. It conflicts with `password`.
+     * 
+     */
+    public Output<Optional<String>> passwordWo() {
+        return Codegen.optional(this.passwordWo);
+    }
+    /**
+     * The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `passwordWo` changes. This parameter must be specified together with `passwordWo`.
+     * 
+     */
+    @Export(name="passwordWoVersion", refs={Integer.class}, tree="[0]")
+    private Output</* @Nullable */ Integer> passwordWoVersion;
+
+    /**
+     * @return The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `passwordWo` changes. This parameter must be specified together with `passwordWo`.
+     * 
+     */
+    public Output<Optional<Integer>> passwordWoVersion() {
+        return Codegen.optional(this.passwordWoVersion);
     }
     /**
      * Return address.
@@ -149,14 +196,14 @@ public class MailAddress extends com.pulumi.resources.CustomResource {
         return this.sendtype;
     }
     /**
-     * Account Status freeze: 1, normal: 0.
+     * (String) Account Status freeze: 1, normal: 0.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Account Status freeze: 1, normal: 0.
+     * @return (String) Account Status freeze: 1, normal: 0.
      * 
      */
     public Output<String> status() {
@@ -203,7 +250,8 @@ public class MailAddress extends com.pulumi.resources.CustomResource {
         var defaultOptions = com.pulumi.resources.CustomResourceOptions.builder()
             .version(Utilities.getVersion())
             .additionalSecretOutputs(List.of(
-                "password"
+                "password",
+                "passwordWo"
             ))
             .build();
         return com.pulumi.resources.CustomResourceOptions.merge(defaultOptions, options, id);

@@ -124,12 +124,12 @@ export class VbrHa extends pulumi.CustomResource {
     }
 
     /**
-     * The creation time of the VBR.
+     * (String) The creation time of the VBR.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
      * The description of the VBR switching group.
-     * It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with 'http:// 'or 'https.
+     * It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with `http://` or `https`.
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
@@ -143,11 +143,11 @@ export class VbrHa extends pulumi.CustomResource {
      */
     declare public readonly peerVbrId: pulumi.Output<string>;
     /**
-     * The ID of the region to which the VBR belongs.
+     * (String) The ID of the region to which the VBR belongs.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
-     * Status of VBR switching Group
+     * (String) Status of VBR switching Group
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -207,12 +207,12 @@ export class VbrHa extends pulumi.CustomResource {
  */
 export interface VbrHaState {
     /**
-     * The creation time of the VBR.
+     * (String) The creation time of the VBR.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
      * The description of the VBR switching group.
-     * It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with 'http:// 'or 'https.
+     * It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with `http://` or `https`.
      */
     description?: pulumi.Input<string | undefined>;
     /**
@@ -226,11 +226,11 @@ export interface VbrHaState {
      */
     peerVbrId?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the region to which the VBR belongs.
+     * (String) The ID of the region to which the VBR belongs.
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
-     * Status of VBR switching Group
+     * (String) Status of VBR switching Group
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -249,7 +249,7 @@ export interface VbrHaState {
 export interface VbrHaArgs {
     /**
      * The description of the VBR switching group.
-     * It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with 'http:// 'or 'https.
+     * It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with `http://` or `https`.
      */
     description?: pulumi.Input<string | undefined>;
     /**

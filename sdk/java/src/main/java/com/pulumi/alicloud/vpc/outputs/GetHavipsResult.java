@@ -14,6 +14,10 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class GetHavipsResult {
+    /**
+     * @return A list of Havips.
+     * 
+     */
     private List<GetHavipsHavip> havips;
     /**
      * @return The provider-assigned unique ID for this managed resource.
@@ -22,11 +26,23 @@ public final class GetHavipsResult {
     private String id;
     private List<String> ids;
     private @Nullable String nameRegex;
+    /**
+     * @return (List) A list of Ha Vip names.
+     * 
+     */
     private List<String> names;
     private @Nullable String outputFile;
+    /**
+     * @return (String) The status.
+     * 
+     */
     private @Nullable String status;
 
     private GetHavipsResult() {}
+    /**
+     * @return A list of Havips.
+     * 
+     */
     public List<GetHavipsHavip> havips() {
         return this.havips;
     }
@@ -43,12 +59,20 @@ public final class GetHavipsResult {
     public Optional<String> nameRegex() {
         return Optional.ofNullable(this.nameRegex);
     }
+    /**
+     * @return (List) A list of Ha Vip names.
+     * 
+     */
     public List<String> names() {
         return this.names;
     }
     public Optional<String> outputFile() {
         return Optional.ofNullable(this.outputFile);
     }
+    /**
+     * @return (String) The status.
+     * 
+     */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }

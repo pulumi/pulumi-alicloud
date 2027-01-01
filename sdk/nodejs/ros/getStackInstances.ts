@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Ros Stack Instances of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.145.0+.
+ * > **NOTE:** Available since v1.145.0.
  *
  * ## Example Usage
  *
@@ -19,33 +19,58 @@ import * as utilities from "../utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as alicloud from "@pulumi/alicloud";
  *
- * const ids = alicloud.ros.getStackInstances({
- *     stackGroupName: "example_value",
- *     ids: [
- *         "example_value-1",
- *         "example_value-2",
+ * const config = new pulumi.Config();
+ * const name = config.get("name") || "tf-example-ds";
+ * const _this = alicloud.getAccount({});
+ * const defaultStackGroup = new alicloud.ros.StackGroup("default", {
+ *     stackGroupName: name,
+ *     templateBody: "{\"ROSTemplateFormatVersion\":\"2015-09-01\", \"Parameters\": {\"VpcName\": {\"Type\": \"String\"},\"InstanceType\": {\"Type\": \"String\"}}}",
+ *     description: "test for stack groups",
+ *     parameters: [
+ *         {
+ *             parameterKey: "VpcName",
+ *             parameterValue: "VpcName",
+ *         },
+ *         {
+ *             parameterKey: "InstanceType",
+ *             parameterValue: "InstanceType",
+ *         },
  *     ],
+ * });
+ * const _default = alicloud.ros.getRegions({});
+ * const defaultStackInstance = new alicloud.ros.StackInstance("default", {
+ *     stackInstanceAccountId: _this.then(_this => _this.id),
+ *     stackGroupName: defaultStackGroup.stackGroupName,
+ *     stackInstanceRegionId: _default.then(_default => _default.regions?.[0]?.regionId),
+ *     parameterOverrides: [{
+ *         parameterValue: "VpcName",
+ *         parameterKey: "VpcName",
+ *     }],
+ * });
+ * const ids = alicloud.ros.getStackInstancesOutput({
+ *     stackGroupName: defaultStackGroup.stackGroupName,
+ *     ids: [defaultStackInstance.id],
  *     enableDetails: true,
  * });
- * export const rosStackInstanceId1 = ids.then(ids => ids.instances?.[0]?.id);
- * const status = alicloud.ros.getStackInstances({
- *     stackGroupName: "example_value",
+ * export const rosStackInstanceId1 = ids.apply(ids => ids.instances?.[0]?.id);
+ * const status = alicloud.ros.getStackInstancesOutput({
+ *     stackGroupName: defaultStackInstance.stackGroupName,
  *     status: "CURRENT",
  *     enableDetails: true,
  * });
- * export const rosStackInstanceId2 = status.then(status => status.instances?.[0]?.id);
- * const regionId = alicloud.ros.getStackInstances({
- *     stackGroupName: "example_value",
- *     stackInstanceRegionId: "example_value",
+ * export const rosStackInstanceId2 = status.apply(status => status.instances?.[0]?.id);
+ * const regionId = alicloud.ros.getStackInstancesOutput({
+ *     stackGroupName: defaultStackInstance.stackGroupName,
+ *     stackInstanceRegionId: defaultStackInstance.stackInstanceRegionId,
  *     enableDetails: true,
  * });
- * export const rosStackInstanceId3 = regionId.then(regionId => regionId.instances?.[0]?.id);
- * const accountId = alicloud.ros.getStackInstances({
- *     stackGroupName: "example_value",
- *     stackInstanceAccountId: "example_value",
+ * export const rosStackInstanceId3 = regionId.apply(regionId => regionId.instances?.[0]?.id);
+ * const accountId = alicloud.ros.getStackInstancesOutput({
+ *     stackGroupName: defaultStackInstance.stackGroupName,
+ *     stackInstanceAccountId: defaultStackInstance.stackInstanceAccountId,
  *     enableDetails: true,
  * });
- * export const rosStackInstanceId4 = accountId.then(accountId => accountId.instances?.[0]?.id);
+ * export const rosStackInstanceId4 = accountId.apply(accountId => accountId.instances?.[0]?.id);
  * ```
  */
 export function getStackInstances(args: GetStackInstancesArgs, opts?: pulumi.InvokeOptions): Promise<GetStackInstancesResult> {
@@ -78,7 +103,7 @@ export interface GetStackInstancesArgs {
      */
     outputFile?: string;
     /**
-     * The name of the stack group.
+     * The name of the stack group. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
      */
     stackGroupName: string;
     /**
@@ -110,17 +135,32 @@ export interface GetStackInstancesResult {
      */
     readonly id: string;
     readonly ids: string[];
+    /**
+     * A list of Ros Stack Instances.
+     */
     readonly instances: outputs.ros.GetStackInstancesInstance[];
     readonly outputFile?: string;
+    /**
+     * (String) The name of the stack group.
+     */
     readonly stackGroupName: string;
+    /**
+     * (String) The account to which the stack instance belongs.
+     */
     readonly stackInstanceAccountId?: string;
+    /**
+     * (String) The region of the stack instance.
+     */
     readonly stackInstanceRegionId?: string;
+    /**
+     * (String) The status of the stack instance. Valid values: `CURRENT` or `OUTDATED`. `CURRENT` means the stack corresponding to the stack instance is up to date with the stack group. `OUTDATED` means the stack corresponding to the stack instance is not up to date with the stack group, which may be caused by: stack creation failures when CreateStackInstances is called; stack update failures or partial updates when UpdateStackInstances or UpdateStackGroup is called; or the create or update operation is not complete.
+     */
     readonly status?: string;
 }
 /**
  * This data source provides the Ros Stack Instances of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.145.0+.
+ * > **NOTE:** Available since v1.145.0.
  *
  * ## Example Usage
  *
@@ -130,33 +170,58 @@ export interface GetStackInstancesResult {
  * import * as pulumi from "@pulumi/pulumi";
  * import * as alicloud from "@pulumi/alicloud";
  *
- * const ids = alicloud.ros.getStackInstances({
- *     stackGroupName: "example_value",
- *     ids: [
- *         "example_value-1",
- *         "example_value-2",
+ * const config = new pulumi.Config();
+ * const name = config.get("name") || "tf-example-ds";
+ * const _this = alicloud.getAccount({});
+ * const defaultStackGroup = new alicloud.ros.StackGroup("default", {
+ *     stackGroupName: name,
+ *     templateBody: "{\"ROSTemplateFormatVersion\":\"2015-09-01\", \"Parameters\": {\"VpcName\": {\"Type\": \"String\"},\"InstanceType\": {\"Type\": \"String\"}}}",
+ *     description: "test for stack groups",
+ *     parameters: [
+ *         {
+ *             parameterKey: "VpcName",
+ *             parameterValue: "VpcName",
+ *         },
+ *         {
+ *             parameterKey: "InstanceType",
+ *             parameterValue: "InstanceType",
+ *         },
  *     ],
+ * });
+ * const _default = alicloud.ros.getRegions({});
+ * const defaultStackInstance = new alicloud.ros.StackInstance("default", {
+ *     stackInstanceAccountId: _this.then(_this => _this.id),
+ *     stackGroupName: defaultStackGroup.stackGroupName,
+ *     stackInstanceRegionId: _default.then(_default => _default.regions?.[0]?.regionId),
+ *     parameterOverrides: [{
+ *         parameterValue: "VpcName",
+ *         parameterKey: "VpcName",
+ *     }],
+ * });
+ * const ids = alicloud.ros.getStackInstancesOutput({
+ *     stackGroupName: defaultStackGroup.stackGroupName,
+ *     ids: [defaultStackInstance.id],
  *     enableDetails: true,
  * });
- * export const rosStackInstanceId1 = ids.then(ids => ids.instances?.[0]?.id);
- * const status = alicloud.ros.getStackInstances({
- *     stackGroupName: "example_value",
+ * export const rosStackInstanceId1 = ids.apply(ids => ids.instances?.[0]?.id);
+ * const status = alicloud.ros.getStackInstancesOutput({
+ *     stackGroupName: defaultStackInstance.stackGroupName,
  *     status: "CURRENT",
  *     enableDetails: true,
  * });
- * export const rosStackInstanceId2 = status.then(status => status.instances?.[0]?.id);
- * const regionId = alicloud.ros.getStackInstances({
- *     stackGroupName: "example_value",
- *     stackInstanceRegionId: "example_value",
+ * export const rosStackInstanceId2 = status.apply(status => status.instances?.[0]?.id);
+ * const regionId = alicloud.ros.getStackInstancesOutput({
+ *     stackGroupName: defaultStackInstance.stackGroupName,
+ *     stackInstanceRegionId: defaultStackInstance.stackInstanceRegionId,
  *     enableDetails: true,
  * });
- * export const rosStackInstanceId3 = regionId.then(regionId => regionId.instances?.[0]?.id);
- * const accountId = alicloud.ros.getStackInstances({
- *     stackGroupName: "example_value",
- *     stackInstanceAccountId: "example_value",
+ * export const rosStackInstanceId3 = regionId.apply(regionId => regionId.instances?.[0]?.id);
+ * const accountId = alicloud.ros.getStackInstancesOutput({
+ *     stackGroupName: defaultStackInstance.stackGroupName,
+ *     stackInstanceAccountId: defaultStackInstance.stackInstanceAccountId,
  *     enableDetails: true,
  * });
- * export const rosStackInstanceId4 = accountId.then(accountId => accountId.instances?.[0]?.id);
+ * export const rosStackInstanceId4 = accountId.apply(accountId => accountId.instances?.[0]?.id);
  * ```
  */
 export function getStackInstancesOutput(args: GetStackInstancesOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetStackInstancesResult> {
@@ -189,7 +254,7 @@ export interface GetStackInstancesOutputArgs {
      */
     outputFile?: pulumi.Input<string | undefined>;
     /**
-     * The name of the stack group.
+     * The name of the stack group. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
      */
     stackGroupName: pulumi.Input<string>;
     /**

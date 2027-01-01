@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Ros.Outputs
     public sealed class GetStackInstancesInstanceParameterOverrideResult
     {
         /// <summary>
-        /// The key of override parameter.
+        /// (String) The key of override parameter.
         /// </summary>
         public readonly string ParameterKey;
         /// <summary>
-        /// The value of override parameter.
+        /// (String) The value of override parameter.
         /// </summary>
         public readonly string ParameterValue;
 

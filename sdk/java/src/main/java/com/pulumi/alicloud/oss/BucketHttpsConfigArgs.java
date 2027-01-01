@@ -50,14 +50,14 @@ public final class BucketHttpsConfigArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * Specifies whether to enable TLS version management for the bucket. Valid values: true, false.
+     * Specifies whether to enable TLS version management for the bucket. Valid values: `true`, `false`.
      * 
      */
     @Import(name="enable", required=true)
     private Output<Boolean> enable;
 
     /**
-     * @return Specifies whether to enable TLS version management for the bucket. Valid values: true, false.
+     * @return Specifies whether to enable TLS version management for the bucket. Valid values: `true`, `false`.
      * 
      */
     public Output<Boolean> enable() {
@@ -149,7 +149,7 @@ public final class BucketHttpsConfigArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param enable Specifies whether to enable TLS version management for the bucket. Valid values: true, false.
+         * @param enable Specifies whether to enable TLS version management for the bucket. Valid values: `true`, `false`.
          * 
          * @return builder
          * 
@@ -160,7 +160,7 @@ public final class BucketHttpsConfigArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param enable Specifies whether to enable TLS version management for the bucket. Valid values: true, false.
+         * @param enable Specifies whether to enable TLS version management for the bucket. Valid values: `true`, `false`.
          * 
          * @return builder
          * 

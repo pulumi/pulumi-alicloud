@@ -103,11 +103,11 @@ export class Domain extends pulumi.CustomResource {
      */
     declare public readonly certName: pulumi.Output<string>;
     /**
-     * The region of the SSL certificate. This parameter takes effect only when `CertType` is set to `cas`. Default value: **cn-hangzhou**. Valid values: **cn-hangzhou** and **ap-southeast-1**.
+     * The region of the SSL certificate. This parameter takes effect only when `CertType` is set to `cas`. Default value: `cn-hangzhou`. Valid values: `cn-hangzhou` and **ap-southeast-1**.
      */
     declare public readonly certRegion: pulumi.Output<string>;
     /**
-     * The certificate type.
+     * The certificate type. Valid values: `upload`, `cas`, `free`.
      */
     declare public readonly certType: pulumi.Output<string>;
     /**
@@ -115,11 +115,11 @@ export class Domain extends pulumi.CustomResource {
      */
     declare public readonly checkUrl: pulumi.Output<string | undefined>;
     /**
-     * The CNAME domain name corresponding to the accelerated domain name.
+     * (String) The CNAME domain name corresponding to the accelerated domain name.
      */
     declare public /*out*/ readonly cname: pulumi.Output<string>;
     /**
-     * The time when the accelerated domain name was created.
+     * (String) The time when the accelerated domain name was created.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -155,7 +155,7 @@ export class Domain extends pulumi.CustomResource {
      */
     declare public readonly sslPri: pulumi.Output<string | undefined>;
     /**
-     * Specifies whether to enable the SSL certificate. Valid values:
+     * Specifies whether to enable the SSL certificate. Default Value: `off`. Valid values:
      */
     declare public readonly sslProtocol: pulumi.Output<string | undefined>;
     /**
@@ -254,11 +254,11 @@ export interface DomainState {
      */
     certName?: pulumi.Input<string | undefined>;
     /**
-     * The region of the SSL certificate. This parameter takes effect only when `CertType` is set to `cas`. Default value: **cn-hangzhou**. Valid values: **cn-hangzhou** and **ap-southeast-1**.
+     * The region of the SSL certificate. This parameter takes effect only when `CertType` is set to `cas`. Default value: `cn-hangzhou`. Valid values: `cn-hangzhou` and **ap-southeast-1**.
      */
     certRegion?: pulumi.Input<string | undefined>;
     /**
-     * The certificate type.
+     * The certificate type. Valid values: `upload`, `cas`, `free`.
      */
     certType?: pulumi.Input<string | undefined>;
     /**
@@ -266,11 +266,11 @@ export interface DomainState {
      */
     checkUrl?: pulumi.Input<string | undefined>;
     /**
-     * The CNAME domain name corresponding to the accelerated domain name.
+     * (String) The CNAME domain name corresponding to the accelerated domain name.
      */
     cname?: pulumi.Input<string | undefined>;
     /**
-     * The time when the accelerated domain name was created.
+     * (String) The time when the accelerated domain name was created.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -306,7 +306,7 @@ export interface DomainState {
      */
     sslPri?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to enable the SSL certificate. Valid values:
+     * Specifies whether to enable the SSL certificate. Default Value: `off`. Valid values:
      */
     sslProtocol?: pulumi.Input<string | undefined>;
     /**
@@ -340,11 +340,11 @@ export interface DomainArgs {
      */
     certName?: pulumi.Input<string | undefined>;
     /**
-     * The region of the SSL certificate. This parameter takes effect only when `CertType` is set to `cas`. Default value: **cn-hangzhou**. Valid values: **cn-hangzhou** and **ap-southeast-1**.
+     * The region of the SSL certificate. This parameter takes effect only when `CertType` is set to `cas`. Default value: `cn-hangzhou`. Valid values: `cn-hangzhou` and **ap-southeast-1**.
      */
     certRegion?: pulumi.Input<string | undefined>;
     /**
-     * The certificate type.
+     * The certificate type. Valid values: `upload`, `cas`, `free`.
      */
     certType?: pulumi.Input<string | undefined>;
     /**
@@ -384,7 +384,7 @@ export interface DomainArgs {
      */
     sslPri?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to enable the SSL certificate. Valid values:
+     * Specifies whether to enable the SSL certificate. Default Value: `off`. Valid values:
      */
     sslProtocol?: pulumi.Input<string | undefined>;
     /**

@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides MountTargets available to the user.
  *
- * > **NOTE**: Available in 1.35.0+
+ * > **NOTE:** Available since v1.35.0+.
  *
  * ## Example Usage
  *
@@ -17,11 +17,46 @@ import * as utilities from "../utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as alicloud from "@pulumi/alicloud";
  *
- * const example = alicloud.nas.getMountTargets({
- *     fileSystemId: "1a2sc4d",
- *     accessGroupName: "tf-testAccNasConfig",
+ * const _default = alicloud.nas.getZones({
+ *     fileSystemType: "extreme",
  * });
- * export const theFirstMountTargetDomain = example.then(example => example.targets?.[0]?.id);
+ * const countSize = _default.then(_default => _default.zones.length);
+ * const zoneId = pulumi.all([_default, countSize, _default.zones[countSize - 1]]).apply(([_default, countSize, obj]) => obj.zoneId);
+ * const exampleNetwork = new alicloud.vpc.Network("example", {
+ *     vpcName: "terraform-example",
+ *     cidrBlock: "172.17.3.0/24",
+ * });
+ * const exampleSwitch = new alicloud.vpc.Switch("example", {
+ *     vswitchName: exampleNetwork.vpcName,
+ *     cidrBlock: exampleNetwork.cidrBlock,
+ *     vpcId: exampleNetwork.id,
+ *     zoneId: zoneId,
+ * });
+ * const exampleFileSystem = new alicloud.nas.FileSystem("example", {
+ *     protocolType: "NFS",
+ *     storageType: "advance",
+ *     fileSystemType: "extreme",
+ *     capacity: 100,
+ *     zoneId: zoneId,
+ * });
+ * const exampleAccessGroup = new alicloud.nas.AccessGroup("example", {
+ *     accessGroupName: "access_group_xxx",
+ *     accessGroupType: "Vpc",
+ *     description: "test_access_group",
+ *     fileSystemType: "extreme",
+ * });
+ * const exampleMountTarget = new alicloud.nas.MountTarget("example", {
+ *     fileSystemId: exampleFileSystem.id,
+ *     accessGroupName: exampleAccessGroup.accessGroupName,
+ *     vswitchId: exampleSwitch.id,
+ *     vpcId: exampleNetwork.id,
+ *     networkType: exampleAccessGroup.accessGroupType,
+ * });
+ * const example = alicloud.nas.getMountTargetsOutput({
+ *     fileSystemId: exampleFileSystem.id,
+ *     accessGroupName: exampleMountTarget.accessGroupName,
+ * });
+ * export const theFirstMountTargetDomain = example.apply(example => example.targets?.[0]?.id);
  * ```
  */
 export function getMountTargets(args: GetMountTargetsArgs, opts?: pulumi.InvokeOptions): Promise<GetMountTargetsResult> {
@@ -63,7 +98,8 @@ export interface GetMountTargetsArgs {
      */
     mountTargetDomain?: string;
     /**
-     * Filter results by a specific NetworkType.
+     * Filter results by a specific network type. Supported values:
+     * - `Vpc`: Virtual Private Cloud.
      */
     networkType?: string;
     /**
@@ -95,7 +131,7 @@ export interface GetMountTargetsArgs {
  */
 export interface GetMountTargetsResult {
     /**
-     * AccessGroup of The MountTarget.
+     * (String) AccessGroup of The MountTarget.
      */
     readonly accessGroupName?: string;
     readonly fileSystemId: string;
@@ -104,47 +140,47 @@ export interface GetMountTargetsResult {
      */
     readonly id: string;
     /**
-     * A list of MountTargetDomain.
+     * (List) A list of MountTargetDomain.
      */
     readonly ids: string[];
     /**
-     * MountTargetDomain of the MountTarget.
+     * (String) MountTargetDomain of the MountTarget.
      *
      * @deprecated Field 'mount_target_domain' has been deprecated from provider version 1.53.0. New field 'ids' replaces it.
      */
     readonly mountTargetDomain?: string;
     /**
-     * (Available 1.95.0+) NetworkType of The MountTarget.
+     * (String, Available 1.95.0+) NetworkType of The MountTarget.
      */
     readonly networkType?: string;
     readonly outputFile?: string;
     /**
-     * (Available 1.95.0+) The status of the mount target.
+     * (String, Available 1.95.0+) The status of the mount target.
      */
     readonly status?: string;
     /**
-     * A list of MountTargetDomains. Each element contains the following attributes:
+     * A list of MountTargetDomains.
      */
     readonly targets: outputs.nas.GetMountTargetsTarget[];
     /**
-     * Field `type` has been deprecated from provider version 1.95.0. New field `networkType` replaces it.
+     * (String) Field `type` has been deprecated from provider version 1.95.0. New field `networkType` replaces it.
      *
      * @deprecated Field 'type' has been deprecated from provider version 1.95.0. New field 'network_type' replaces it.
      */
     readonly type?: string;
     /**
-     * VpcId of The MountTarget.
+     * (String) VpcId of The MountTarget.
      */
     readonly vpcId?: string;
     /**
-     * VSwitchId of The MountTarget.
+     * (String) VSwitchId of The MountTarget.
      */
     readonly vswitchId?: string;
 }
 /**
  * This data source provides MountTargets available to the user.
  *
- * > **NOTE**: Available in 1.35.0+
+ * > **NOTE:** Available since v1.35.0+.
  *
  * ## Example Usage
  *
@@ -152,11 +188,46 @@ export interface GetMountTargetsResult {
  * import * as pulumi from "@pulumi/pulumi";
  * import * as alicloud from "@pulumi/alicloud";
  *
- * const example = alicloud.nas.getMountTargets({
- *     fileSystemId: "1a2sc4d",
- *     accessGroupName: "tf-testAccNasConfig",
+ * const _default = alicloud.nas.getZones({
+ *     fileSystemType: "extreme",
  * });
- * export const theFirstMountTargetDomain = example.then(example => example.targets?.[0]?.id);
+ * const countSize = _default.then(_default => _default.zones.length);
+ * const zoneId = pulumi.all([_default, countSize, _default.zones[countSize - 1]]).apply(([_default, countSize, obj]) => obj.zoneId);
+ * const exampleNetwork = new alicloud.vpc.Network("example", {
+ *     vpcName: "terraform-example",
+ *     cidrBlock: "172.17.3.0/24",
+ * });
+ * const exampleSwitch = new alicloud.vpc.Switch("example", {
+ *     vswitchName: exampleNetwork.vpcName,
+ *     cidrBlock: exampleNetwork.cidrBlock,
+ *     vpcId: exampleNetwork.id,
+ *     zoneId: zoneId,
+ * });
+ * const exampleFileSystem = new alicloud.nas.FileSystem("example", {
+ *     protocolType: "NFS",
+ *     storageType: "advance",
+ *     fileSystemType: "extreme",
+ *     capacity: 100,
+ *     zoneId: zoneId,
+ * });
+ * const exampleAccessGroup = new alicloud.nas.AccessGroup("example", {
+ *     accessGroupName: "access_group_xxx",
+ *     accessGroupType: "Vpc",
+ *     description: "test_access_group",
+ *     fileSystemType: "extreme",
+ * });
+ * const exampleMountTarget = new alicloud.nas.MountTarget("example", {
+ *     fileSystemId: exampleFileSystem.id,
+ *     accessGroupName: exampleAccessGroup.accessGroupName,
+ *     vswitchId: exampleSwitch.id,
+ *     vpcId: exampleNetwork.id,
+ *     networkType: exampleAccessGroup.accessGroupType,
+ * });
+ * const example = alicloud.nas.getMountTargetsOutput({
+ *     fileSystemId: exampleFileSystem.id,
+ *     accessGroupName: exampleMountTarget.accessGroupName,
+ * });
+ * export const theFirstMountTargetDomain = example.apply(example => example.targets?.[0]?.id);
  * ```
  */
 export function getMountTargetsOutput(args: GetMountTargetsOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetMountTargetsResult> {
@@ -198,7 +269,8 @@ export interface GetMountTargetsOutputArgs {
      */
     mountTargetDomain?: pulumi.Input<string | undefined>;
     /**
-     * Filter results by a specific NetworkType.
+     * Filter results by a specific network type. Supported values:
+     * - `Vpc`: Virtual Private Cloud.
      */
     networkType?: pulumi.Input<string | undefined>;
     /**

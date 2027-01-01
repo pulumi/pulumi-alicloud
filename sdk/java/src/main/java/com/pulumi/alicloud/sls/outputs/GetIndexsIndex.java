@@ -14,12 +14,12 @@ import java.util.Objects;
 @CustomType
 public final class GetIndexsIndex {
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     private String id;
     /**
-     * @return Field index
+     * @return (String) Field index
      * 
      */
     private String keys;
@@ -29,36 +29,36 @@ public final class GetIndexsIndex {
      */
     private GetIndexsIndexLine line;
     /**
-     * @return The blacklist of the cluster fields of log clustering is filtered only when log clustering is enabled.
+     * @return (List) The blacklist of the cluster fields of log clustering is filtered only when log clustering is enabled.
      * 
      */
     private List<String> logReduceBlackLists;
     /**
-     * @return The whitelist of the cluster fields for log clustering. This filter is valid only when log clustering is enabled.
+     * @return (List) The whitelist of the cluster fields for log clustering. This filter is valid only when log clustering is enabled.
      * 
      */
     private List<String> logReduceWhiteLists;
     /**
-     * @return Maximum length of statistical field
+     * @return (Int) Maximum length of statistical field
      * 
      */
     private Integer maxTextLen;
     /**
-     * @return Log index storage time
+     * @return (Int) Log index storage time
      * 
      */
     private Integer ttl;
 
     private GetIndexsIndex() {}
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Field index
+     * @return (String) Field index
      * 
      */
     public String keys() {
@@ -72,28 +72,28 @@ public final class GetIndexsIndex {
         return this.line;
     }
     /**
-     * @return The blacklist of the cluster fields of log clustering is filtered only when log clustering is enabled.
+     * @return (List) The blacklist of the cluster fields of log clustering is filtered only when log clustering is enabled.
      * 
      */
     public List<String> logReduceBlackLists() {
         return this.logReduceBlackLists;
     }
     /**
-     * @return The whitelist of the cluster fields for log clustering. This filter is valid only when log clustering is enabled.
+     * @return (List) The whitelist of the cluster fields for log clustering. This filter is valid only when log clustering is enabled.
      * 
      */
     public List<String> logReduceWhiteLists() {
         return this.logReduceWhiteLists;
     }
     /**
-     * @return Maximum length of statistical field
+     * @return (Int) Maximum length of statistical field
      * 
      */
     public Integer maxTextLen() {
         return this.maxTextLen;
     }
     /**
-     * @return Log index storage time
+     * @return (Int) Log index storage time
      * 
      */
     public Integer ttl() {

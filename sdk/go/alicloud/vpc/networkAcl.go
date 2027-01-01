@@ -119,7 +119,7 @@ import (
 type NetworkAcl struct {
 	pulumi.CustomResourceState
 
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The description of the network ACL. The description must be 1 to 256 characters in length, and cannot start with `http://` or `https://`. Currently, the description is only returned by the API and is not displayed in the console. To configure the name displayed in the console, use `networkAclName`.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
@@ -127,7 +127,7 @@ type NetworkAcl struct {
 	EgressAclEntries NetworkAclEgressAclEntryArrayOutput `pulumi:"egressAclEntries"`
 	// Inward direction rule information. See `ingressAclEntries` below.
 	IngressAclEntries NetworkAclIngressAclEntryArrayOutput `pulumi:"ingressAclEntries"`
-	// . Field 'name' has been deprecated from provider version 1.122.0. New field 'network_acl_name' instead.
+	// . Field `name` has been deprecated from provider version 1.122.0. New field `networkAclName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated since provider version 1.122.0. New field 'network_acl_name' instead.
 	Name pulumi.StringOutput `pulumi:"name"`
@@ -138,7 +138,7 @@ type NetworkAcl struct {
 	Resources NetworkAclResourceArrayOutput `pulumi:"resources"`
 	// SOURCE NetworkAcl specified by CopyNetworkAclEntries
 	SourceNetworkAclId pulumi.StringPtrOutput `pulumi:"sourceNetworkAclId"`
-	// The state of the network ACL.
+	// (String) The state of the associated resource
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The tags of this resource.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -181,7 +181,7 @@ func GetNetworkAcl(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering NetworkAcl resources.
 type networkAclState struct {
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime *string `pulumi:"createTime"`
 	// The description of the network ACL. The description must be 1 to 256 characters in length, and cannot start with `http://` or `https://`. Currently, the description is only returned by the API and is not displayed in the console. To configure the name displayed in the console, use `networkAclName`.
 	Description *string `pulumi:"description"`
@@ -189,7 +189,7 @@ type networkAclState struct {
 	EgressAclEntries []NetworkAclEgressAclEntry `pulumi:"egressAclEntries"`
 	// Inward direction rule information. See `ingressAclEntries` below.
 	IngressAclEntries []NetworkAclIngressAclEntry `pulumi:"ingressAclEntries"`
-	// . Field 'name' has been deprecated from provider version 1.122.0. New field 'network_acl_name' instead.
+	// . Field `name` has been deprecated from provider version 1.122.0. New field `networkAclName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated since provider version 1.122.0. New field 'network_acl_name' instead.
 	Name *string `pulumi:"name"`
@@ -200,7 +200,7 @@ type networkAclState struct {
 	Resources []NetworkAclResource `pulumi:"resources"`
 	// SOURCE NetworkAcl specified by CopyNetworkAclEntries
 	SourceNetworkAclId *string `pulumi:"sourceNetworkAclId"`
-	// The state of the network ACL.
+	// (String) The state of the associated resource
 	Status *string `pulumi:"status"`
 	// The tags of this resource.
 	Tags map[string]string `pulumi:"tags"`
@@ -211,7 +211,7 @@ type networkAclState struct {
 }
 
 type NetworkAclState struct {
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringPtrInput
 	// The description of the network ACL. The description must be 1 to 256 characters in length, and cannot start with `http://` or `https://`. Currently, the description is only returned by the API and is not displayed in the console. To configure the name displayed in the console, use `networkAclName`.
 	Description pulumi.StringPtrInput
@@ -219,7 +219,7 @@ type NetworkAclState struct {
 	EgressAclEntries NetworkAclEgressAclEntryArrayInput
 	// Inward direction rule information. See `ingressAclEntries` below.
 	IngressAclEntries NetworkAclIngressAclEntryArrayInput
-	// . Field 'name' has been deprecated from provider version 1.122.0. New field 'network_acl_name' instead.
+	// . Field `name` has been deprecated from provider version 1.122.0. New field `networkAclName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated since provider version 1.122.0. New field 'network_acl_name' instead.
 	Name pulumi.StringPtrInput
@@ -230,7 +230,7 @@ type NetworkAclState struct {
 	Resources NetworkAclResourceArrayInput
 	// SOURCE NetworkAcl specified by CopyNetworkAclEntries
 	SourceNetworkAclId pulumi.StringPtrInput
-	// The state of the network ACL.
+	// (String) The state of the associated resource
 	Status pulumi.StringPtrInput
 	// The tags of this resource.
 	Tags pulumi.StringMapInput
@@ -257,7 +257,7 @@ type networkAclArgs struct {
 	EgressAclEntries []NetworkAclEgressAclEntry `pulumi:"egressAclEntries"`
 	// Inward direction rule information. See `ingressAclEntries` below.
 	IngressAclEntries []NetworkAclIngressAclEntry `pulumi:"ingressAclEntries"`
-	// . Field 'name' has been deprecated from provider version 1.122.0. New field 'network_acl_name' instead.
+	// . Field `name` has been deprecated from provider version 1.122.0. New field `networkAclName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated since provider version 1.122.0. New field 'network_acl_name' instead.
 	Name *string `pulumi:"name"`
@@ -284,7 +284,7 @@ type NetworkAclArgs struct {
 	EgressAclEntries NetworkAclEgressAclEntryArrayInput
 	// Inward direction rule information. See `ingressAclEntries` below.
 	IngressAclEntries NetworkAclIngressAclEntryArrayInput
-	// . Field 'name' has been deprecated from provider version 1.122.0. New field 'network_acl_name' instead.
+	// . Field `name` has been deprecated from provider version 1.122.0. New field `networkAclName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated since provider version 1.122.0. New field 'network_acl_name' instead.
 	Name pulumi.StringPtrInput
@@ -390,7 +390,7 @@ func (o NetworkAclOutput) ToNetworkAclOutputWithContext(ctx context.Context) Net
 	return o
 }
 
-// The creation time of the resource.
+// (String) The creation time of the resource.
 func (o NetworkAclOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *NetworkAcl) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -410,7 +410,7 @@ func (o NetworkAclOutput) IngressAclEntries() NetworkAclIngressAclEntryArrayOutp
 	return o.ApplyT(func(v *NetworkAcl) NetworkAclIngressAclEntryArrayOutput { return v.IngressAclEntries }).(NetworkAclIngressAclEntryArrayOutput)
 }
 
-// . Field 'name' has been deprecated from provider version 1.122.0. New field 'network_acl_name' instead.
+// . Field `name` has been deprecated from provider version 1.122.0. New field `networkAclName` instead.
 //
 // Deprecated: Field 'name' has been deprecated since provider version 1.122.0. New field 'network_acl_name' instead.
 func (o NetworkAclOutput) Name() pulumi.StringOutput {
@@ -433,7 +433,7 @@ func (o NetworkAclOutput) SourceNetworkAclId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *NetworkAcl) pulumi.StringPtrOutput { return v.SourceNetworkAclId }).(pulumi.StringPtrOutput)
 }
 
-// The state of the network ACL.
+// (String) The state of the associated resource
 func (o NetworkAclOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *NetworkAcl) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

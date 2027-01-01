@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.ServiceMesh.Outputs
     public sealed class ServiceMeshLoadBalancer
     {
         /// <summary>
-        /// The Instance ID of APIServer Load Balancer
+        /// (String) The Instance ID of APIServer Load Balancer
         /// </summary>
         public readonly string? ApiServerLoadbalancerId;
         /// <summary>
@@ -22,7 +22,9 @@ namespace Pulumi.AliCloud.ServiceMesh.Outputs
         /// </summary>
         public readonly bool? ApiServerPublicEip;
         /// <summary>
-        /// Indicates whether to use the IP address of a public network exposure Istio Pilot. **Note**: This field has been deprecated and is readonly as of 1.232.0. Use PilotPublicEipId instead.
+        /// Indicates whether to use the IP address of a public network exposure Istio Pilot.
+        /// 
+        /// &gt; **NOTE:** : This field has been deprecated and is readonly as of 1.232.0. Use PilotPublicEipId instead.
         /// </summary>
         public readonly bool? PilotPublicEip;
         /// <summary>
@@ -30,7 +32,7 @@ namespace Pulumi.AliCloud.ServiceMesh.Outputs
         /// </summary>
         public readonly string? PilotPublicEipId;
         /// <summary>
-        /// The Instance ID of Pilot Load Balancer
+        /// (String) The Instance ID of Pilot Load Balancer
         /// </summary>
         public readonly string? PilotPublicLoadbalancerId;
 

@@ -18,7 +18,7 @@ namespace Pulumi.AliCloud.ApiGateway.Outputs
         /// </summary>
         public readonly string ApiId;
         /// <summary>
-        /// The description of the API.
+        /// (String) The description of the API.
         /// </summary>
         public readonly string Description;
         /// <summary>
@@ -26,19 +26,19 @@ namespace Pulumi.AliCloud.ApiGateway.Outputs
         /// </summary>
         public readonly string GroupId;
         /// <summary>
-        /// The name of the API group.
+        /// (String) The name of the API group.
         /// </summary>
         public readonly string GroupName;
         /// <summary>
-        /// The resource ID in terraform of API. It formats as `&lt;group_id&gt;:&lt;api_id&gt;`.
+        /// (String) The resource ID in terraform of API. It formats as `&lt;group_id&gt;:&lt;api_id&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The name of the API.
+        /// (String) The name of the API.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The region ID of the API.
+        /// (String) The region ID of the API.
         /// </summary>
         public readonly string RegionId;
 

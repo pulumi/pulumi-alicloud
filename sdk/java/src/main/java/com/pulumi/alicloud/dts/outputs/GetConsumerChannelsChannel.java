@@ -12,86 +12,86 @@ import java.util.Objects;
 @CustomType
 public final class GetConsumerChannelsChannel {
     /**
-     * @return The ID of the consumer group.
+     * @return (String) The ID of the consumer group.
      * 
      */
     private String consumerGroupId;
     /**
-     * @return The name of the consumer group.
+     * @return (String) The name of the consumer group.
      * 
      */
     private String consumerGroupName;
     /**
-     * @return The username of the consumer group.
+     * @return (String) The username of the consumer group.
      * 
      */
     private String consumerGroupUserName;
     /**
-     * @return The time point when the client consumed the last message in the subscription channel.
+     * @return (String) The time point when the client consumed the last message in the subscription channel.
      * 
      */
     private String consumptionCheckpoint;
     /**
-     * @return The ID of the Consumer Channel.
+     * @return (String) The ID of the Consumer Channel.
      * 
      */
     private String id;
     /**
-     * @return The message delay time, for the current time data subscription channel in the earliest time of unconsumed messages of the difference, in Unix timestamp format, which is measured in seconds.
+     * @return (Int) The message delay time, for the current time data subscription channel in the earliest time of unconsumed messages of the difference, in Unix timestamp format, which is measured in seconds.
      * 
      */
     private Integer messageDelay;
     /**
-     * @return The total number of unconsumed messages.
+     * @return (Int) The total number of unconsumed messages.
      * 
      */
     private Integer unconsumedData;
 
     private GetConsumerChannelsChannel() {}
     /**
-     * @return The ID of the consumer group.
+     * @return (String) The ID of the consumer group.
      * 
      */
     public String consumerGroupId() {
         return this.consumerGroupId;
     }
     /**
-     * @return The name of the consumer group.
+     * @return (String) The name of the consumer group.
      * 
      */
     public String consumerGroupName() {
         return this.consumerGroupName;
     }
     /**
-     * @return The username of the consumer group.
+     * @return (String) The username of the consumer group.
      * 
      */
     public String consumerGroupUserName() {
         return this.consumerGroupUserName;
     }
     /**
-     * @return The time point when the client consumed the last message in the subscription channel.
+     * @return (String) The time point when the client consumed the last message in the subscription channel.
      * 
      */
     public String consumptionCheckpoint() {
         return this.consumptionCheckpoint;
     }
     /**
-     * @return The ID of the Consumer Channel.
+     * @return (String) The ID of the Consumer Channel.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The message delay time, for the current time data subscription channel in the earliest time of unconsumed messages of the difference, in Unix timestamp format, which is measured in seconds.
+     * @return (Int) The message delay time, for the current time data subscription channel in the earliest time of unconsumed messages of the difference, in Unix timestamp format, which is measured in seconds.
      * 
      */
     public Integer messageDelay() {
         return this.messageDelay;
     }
     /**
-     * @return The total number of unconsumed messages.
+     * @return (Int) The total number of unconsumed messages.
      * 
      */
     public Integer unconsumedData() {

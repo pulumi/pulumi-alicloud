@@ -7,6 +7,7 @@ import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Boolean;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
@@ -30,6 +31,36 @@ public final class NatIpArgs extends com.pulumi.resources.ResourceArgs {
      */
     public Optional<Output<Boolean>> dryRun() {
         return Optional.ofNullable(this.dryRun);
+    }
+
+    /**
+     * The IP prefix CIDR block to be created. The CIDR block must be located in the reserved CIDR block of the vSwitch to which the NAT gateway belongs, and the reserved CIDR block cannot be occupied. The CIDR block must also be contained in `natIpCidr`. The prefix mask must be `/28`. When `ipv4PrefixCount` is specified, the prefix is automatically allocated and returned by the API. This parameter is used during resource creation and, when present, is also sent during deletion as the prefix release selector. It cannot be modified.
+     * 
+     */
+    @Import(name="ipv4Prefix")
+    private @Nullable Output<String> ipv4Prefix;
+
+    /**
+     * @return The IP prefix CIDR block to be created. The CIDR block must be located in the reserved CIDR block of the vSwitch to which the NAT gateway belongs, and the reserved CIDR block cannot be occupied. The CIDR block must also be contained in `natIpCidr`. The prefix mask must be `/28`. When `ipv4PrefixCount` is specified, the prefix is automatically allocated and returned by the API. This parameter is used during resource creation and, when present, is also sent during deletion as the prefix release selector. It cannot be modified.
+     * 
+     */
+    public Optional<Output<String>> ipv4Prefix() {
+        return Optional.ofNullable(this.ipv4Prefix);
+    }
+
+    /**
+     * The number of IP prefixes to be automatically allocated. The IP prefixes are randomly allocated from the unallocated reserved CIDR blocks of the vSwitch to which the NAT gateway belongs. Valid values: `1`. Although the API accepts `1` to `10`, each `alicloud.vpc.NatIp` resource owns one prefix and one NAT IP identity; values greater than `1` would leave additional NAT IP addresses unmanaged, so they are rejected during plan. Use one `alicloud.vpc.NatIp` per prefix when more than one prefix is required. This parameter is only used during resource creation and is not returned by the API.
+     * 
+     */
+    @Import(name="ipv4PrefixCount")
+    private @Nullable Output<Integer> ipv4PrefixCount;
+
+    /**
+     * @return The number of IP prefixes to be automatically allocated. The IP prefixes are randomly allocated from the unallocated reserved CIDR blocks of the vSwitch to which the NAT gateway belongs. Valid values: `1`. Although the API accepts `1` to `10`, each `alicloud.vpc.NatIp` resource owns one prefix and one NAT IP identity; values greater than `1` would leave additional NAT IP addresses unmanaged, so they are rejected during plan. Use one `alicloud.vpc.NatIp` per prefix when more than one prefix is required. This parameter is only used during resource creation and is not returned by the API.
+     * 
+     */
+    public Optional<Output<Integer>> ipv4PrefixCount() {
+        return Optional.ofNullable(this.ipv4PrefixCount);
     }
 
     /**
@@ -111,6 +142,8 @@ public final class NatIpArgs extends com.pulumi.resources.ResourceArgs {
 
     private NatIpArgs(NatIpArgs $) {
         this.dryRun = $.dryRun;
+        this.ipv4Prefix = $.ipv4Prefix;
+        this.ipv4PrefixCount = $.ipv4PrefixCount;
         this.natGatewayId = $.natGatewayId;
         this.natIp = $.natIp;
         this.natIpCidr = $.natIpCidr;
@@ -155,6 +188,48 @@ public final class NatIpArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder dryRun(Boolean dryRun) {
             return dryRun(Output.of(dryRun));
+        }
+
+        /**
+         * @param ipv4Prefix The IP prefix CIDR block to be created. The CIDR block must be located in the reserved CIDR block of the vSwitch to which the NAT gateway belongs, and the reserved CIDR block cannot be occupied. The CIDR block must also be contained in `natIpCidr`. The prefix mask must be `/28`. When `ipv4PrefixCount` is specified, the prefix is automatically allocated and returned by the API. This parameter is used during resource creation and, when present, is also sent during deletion as the prefix release selector. It cannot be modified.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder ipv4Prefix(@Nullable Output<String> ipv4Prefix) {
+            $.ipv4Prefix = ipv4Prefix;
+            return this;
+        }
+
+        /**
+         * @param ipv4Prefix The IP prefix CIDR block to be created. The CIDR block must be located in the reserved CIDR block of the vSwitch to which the NAT gateway belongs, and the reserved CIDR block cannot be occupied. The CIDR block must also be contained in `natIpCidr`. The prefix mask must be `/28`. When `ipv4PrefixCount` is specified, the prefix is automatically allocated and returned by the API. This parameter is used during resource creation and, when present, is also sent during deletion as the prefix release selector. It cannot be modified.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder ipv4Prefix(String ipv4Prefix) {
+            return ipv4Prefix(Output.of(ipv4Prefix));
+        }
+
+        /**
+         * @param ipv4PrefixCount The number of IP prefixes to be automatically allocated. The IP prefixes are randomly allocated from the unallocated reserved CIDR blocks of the vSwitch to which the NAT gateway belongs. Valid values: `1`. Although the API accepts `1` to `10`, each `alicloud.vpc.NatIp` resource owns one prefix and one NAT IP identity; values greater than `1` would leave additional NAT IP addresses unmanaged, so they are rejected during plan. Use one `alicloud.vpc.NatIp` per prefix when more than one prefix is required. This parameter is only used during resource creation and is not returned by the API.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder ipv4PrefixCount(@Nullable Output<Integer> ipv4PrefixCount) {
+            $.ipv4PrefixCount = ipv4PrefixCount;
+            return this;
+        }
+
+        /**
+         * @param ipv4PrefixCount The number of IP prefixes to be automatically allocated. The IP prefixes are randomly allocated from the unallocated reserved CIDR blocks of the vSwitch to which the NAT gateway belongs. Valid values: `1`. Although the API accepts `1` to `10`, each `alicloud.vpc.NatIp` resource owns one prefix and one NAT IP identity; values greater than `1` would leave additional NAT IP addresses unmanaged, so they are rejected during plan. Use one `alicloud.vpc.NatIp` per prefix when more than one prefix is required. This parameter is only used during resource creation and is not returned by the API.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder ipv4PrefixCount(Integer ipv4PrefixCount) {
+            return ipv4PrefixCount(Output.of(ipv4PrefixCount));
         }
 
         /**

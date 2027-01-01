@@ -14,90 +14,122 @@ import java.util.Objects;
 @CustomType
 public final class GetEndpointGroupsGroupEndpointConfiguration {
     /**
-     * @return Indicates whether client IP addresses are reserved.
+     * @return (Bool) Indicates whether client IP addresses are reserved.
      * 
      */
     private Boolean enableClientipPreservation;
+    /**
+     * @return (Bool) Indicates whether the proxy protocol is enabled.
+     * 
+     */
     private Boolean enableProxyProtocol;
     /**
-     * @return The IP address or domain name of Endpoint N in the endpoint group.
+     * @return (String) The IP address or domain name of Endpoint N in the endpoint group.
      * 
      */
     private String endpoint;
     /**
-     * @return Probe Port.
+     * @return (Int) Probe Port.
      * 
      */
     private Integer probePort;
     /**
-     * @return Probe Protocol.
+     * @return (String) Probe Protocol.
      * 
      */
     private String probeProtocol;
+    /**
+     * @return (String) The sub address of the endpoint.
+     * 
+     */
     private String subAddress;
     /**
-     * @return The type of Endpoint N in the endpoint group.
+     * @return (String) The type of Endpoint N in the endpoint group.
      * 
      */
     private String type;
+    /**
+     * @return (String) The ID of the VPC to which the endpoint belongs.
+     * 
+     */
     private String vpcId;
+    /**
+     * @return (List) The IDs of the vSwitches to which the endpoint belongs.
+     * 
+     */
     private List<String> vswitchIds;
     /**
-     * @return The weight of Endpoint N in the endpoint group.
+     * @return (Int) The weight of Endpoint N in the endpoint group.
      * 
      */
     private Integer weight;
 
     private GetEndpointGroupsGroupEndpointConfiguration() {}
     /**
-     * @return Indicates whether client IP addresses are reserved.
+     * @return (Bool) Indicates whether client IP addresses are reserved.
      * 
      */
     public Boolean enableClientipPreservation() {
         return this.enableClientipPreservation;
     }
+    /**
+     * @return (Bool) Indicates whether the proxy protocol is enabled.
+     * 
+     */
     public Boolean enableProxyProtocol() {
         return this.enableProxyProtocol;
     }
     /**
-     * @return The IP address or domain name of Endpoint N in the endpoint group.
+     * @return (String) The IP address or domain name of Endpoint N in the endpoint group.
      * 
      */
     public String endpoint() {
         return this.endpoint;
     }
     /**
-     * @return Probe Port.
+     * @return (Int) Probe Port.
      * 
      */
     public Integer probePort() {
         return this.probePort;
     }
     /**
-     * @return Probe Protocol.
+     * @return (String) Probe Protocol.
      * 
      */
     public String probeProtocol() {
         return this.probeProtocol;
     }
+    /**
+     * @return (String) The sub address of the endpoint.
+     * 
+     */
     public String subAddress() {
         return this.subAddress;
     }
     /**
-     * @return The type of Endpoint N in the endpoint group.
+     * @return (String) The type of Endpoint N in the endpoint group.
      * 
      */
     public String type() {
         return this.type;
     }
+    /**
+     * @return (String) The ID of the VPC to which the endpoint belongs.
+     * 
+     */
     public String vpcId() {
         return this.vpcId;
     }
+    /**
+     * @return (List) The IDs of the vSwitches to which the endpoint belongs.
+     * 
+     */
     public List<String> vswitchIds() {
         return this.vswitchIds;
     }
     /**
-     * @return The weight of Endpoint N in the endpoint group.
+     * @return (Int) The weight of Endpoint N in the endpoint group.
      * 
      */
     public Integer weight() {

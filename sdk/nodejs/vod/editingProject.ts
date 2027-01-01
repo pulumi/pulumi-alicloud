@@ -107,7 +107,7 @@ export class EditingProject extends pulumi.CustomResource {
      */
     declare public readonly editingProjectName: pulumi.Output<string>;
     /**
-     * The Status of the resource.
+     * (String) The Status of the resource.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -172,7 +172,7 @@ export interface EditingProjectState {
      */
     editingProjectName?: pulumi.Input<string | undefined>;
     /**
-     * The Status of the resource.
+     * (String) The Status of the resource.
      */
     status?: pulumi.Input<string | undefined>;
     /**

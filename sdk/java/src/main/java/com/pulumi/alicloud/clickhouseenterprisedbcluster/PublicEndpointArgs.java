@@ -46,7 +46,7 @@ public final class PublicEndpointArgs extends com.pulumi.resources.ResourceArgs 
 
     /**
      * Network type of the connection address. Valid values:
-     * - Public: Public network.
+     * - `Public`: Public network.
      * 
      */
     @Import(name="netType", required=true)
@@ -54,7 +54,7 @@ public final class PublicEndpointArgs extends com.pulumi.resources.ResourceArgs 
 
     /**
      * @return Network type of the connection address. Valid values:
-     * - Public: Public network.
+     * - `Public`: Public network.
      * 
      */
     public Output<String> netType() {
@@ -131,7 +131,7 @@ public final class PublicEndpointArgs extends com.pulumi.resources.ResourceArgs 
 
         /**
          * @param netType Network type of the connection address. Valid values:
-         * - Public: Public network.
+         * - `Public`: Public network.
          * 
          * @return builder
          * 
@@ -143,7 +143,7 @@ public final class PublicEndpointArgs extends com.pulumi.resources.ResourceArgs 
 
         /**
          * @param netType Network type of the connection address. Valid values:
-         * - Public: Public network.
+         * - `Public`: Public network.
          * 
          * @return builder
          * 

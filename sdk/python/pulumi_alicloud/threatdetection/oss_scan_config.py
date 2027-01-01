@@ -42,8 +42,8 @@ class OssScanConfigArgs:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] scan_day_lists: The days when the check is performed. The value indicates the days of the week.
         :param pulumi.Input[_builtins.str] start_time: The start time of the check. The time is in the HH:mm:ss format.
         :param pulumi.Input[_builtins.bool] all_key_prefix: Specifies whether to match the prefixes of all objects.
-        :param pulumi.Input[_builtins.int] decompress_max_file_count: The maximum number of objects that can be extracted during decompression. Valid values: 1 to 1000. If the maximum number of objects that can be extracted is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
-        :param pulumi.Input[_builtins.int] decompress_max_layer: The maximum number of decompression levels when multi-level packages are decompressed. Valid values: 1 to 5. If the maximum number of decompression levels is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
+        :param pulumi.Input[_builtins.int] decompress_max_file_count: The maximum number of objects that can be extracted during decompression. Valid values: `1` to `1000`. If the maximum number of objects that can be extracted is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
+        :param pulumi.Input[_builtins.int] decompress_max_layer: The maximum number of decompression levels when multi-level packages are decompressed. Valid values: `1` to `5`. If the maximum number of decompression levels is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] decryption_lists: The decryption methods.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] key_prefix_lists: The prefixes of the objects.
         :param pulumi.Input[_builtins.int] last_modified_start_time: The timestamp when the object was last modified. The time must be later than the timestamp that you specify. Unit: milliseconds.
@@ -158,7 +158,7 @@ class OssScanConfigArgs:
     @pulumi.getter(name="decompressMaxFileCount")
     def decompress_max_file_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The maximum number of objects that can be extracted during decompression. Valid values: 1 to 1000. If the maximum number of objects that can be extracted is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
+        The maximum number of objects that can be extracted during decompression. Valid values: `1` to `1000`. If the maximum number of objects that can be extracted is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
         """
         return pulumi.get(self, "decompress_max_file_count")
 
@@ -170,7 +170,7 @@ class OssScanConfigArgs:
     @pulumi.getter(name="decompressMaxLayer")
     def decompress_max_layer(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The maximum number of decompression levels when multi-level packages are decompressed. Valid values: 1 to 5. If the maximum number of decompression levels is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
+        The maximum number of decompression levels when multi-level packages are decompressed. Valid values: `1` to `5`. If the maximum number of decompression levels is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
         """
         return pulumi.get(self, "decompress_max_layer")
 
@@ -248,8 +248,8 @@ class _OssScanConfigState:
 
         :param pulumi.Input[_builtins.bool] all_key_prefix: Specifies whether to match the prefixes of all objects.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] bucket_name_lists: The names of the buckets.
-        :param pulumi.Input[_builtins.int] decompress_max_file_count: The maximum number of objects that can be extracted during decompression. Valid values: 1 to 1000. If the maximum number of objects that can be extracted is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
-        :param pulumi.Input[_builtins.int] decompress_max_layer: The maximum number of decompression levels when multi-level packages are decompressed. Valid values: 1 to 5. If the maximum number of decompression levels is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
+        :param pulumi.Input[_builtins.int] decompress_max_file_count: The maximum number of objects that can be extracted during decompression. Valid values: `1` to `1000`. If the maximum number of objects that can be extracted is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
+        :param pulumi.Input[_builtins.int] decompress_max_layer: The maximum number of decompression levels when multi-level packages are decompressed. Valid values: `1` to `5`. If the maximum number of decompression levels is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] decryption_lists: The decryption methods.
         :param pulumi.Input[_builtins.int] enable: Indicates whether the check policy is enabled. Valid values:
         :param pulumi.Input[_builtins.str] end_time: The end time of the check. The time is in the HH:mm:ss format.
@@ -315,7 +315,7 @@ class _OssScanConfigState:
     @pulumi.getter(name="decompressMaxFileCount")
     def decompress_max_file_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The maximum number of objects that can be extracted during decompression. Valid values: 1 to 1000. If the maximum number of objects that can be extracted is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
+        The maximum number of objects that can be extracted during decompression. Valid values: `1` to `1000`. If the maximum number of objects that can be extracted is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
         """
         return pulumi.get(self, "decompress_max_file_count")
 
@@ -327,7 +327,7 @@ class _OssScanConfigState:
     @pulumi.getter(name="decompressMaxLayer")
     def decompress_max_layer(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The maximum number of decompression levels when multi-level packages are decompressed. Valid values: 1 to 5. If the maximum number of decompression levels is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
+        The maximum number of decompression levels when multi-level packages are decompressed. Valid values: `1` to `5`. If the maximum number of decompression levels is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
         """
         return pulumi.get(self, "decompress_max_layer")
 
@@ -546,8 +546,8 @@ class OssScanConfig(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] all_key_prefix: Specifies whether to match the prefixes of all objects.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] bucket_name_lists: The names of the buckets.
-        :param pulumi.Input[_builtins.int] decompress_max_file_count: The maximum number of objects that can be extracted during decompression. Valid values: 1 to 1000. If the maximum number of objects that can be extracted is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
-        :param pulumi.Input[_builtins.int] decompress_max_layer: The maximum number of decompression levels when multi-level packages are decompressed. Valid values: 1 to 5. If the maximum number of decompression levels is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
+        :param pulumi.Input[_builtins.int] decompress_max_file_count: The maximum number of objects that can be extracted during decompression. Valid values: `1` to `1000`. If the maximum number of objects that can be extracted is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
+        :param pulumi.Input[_builtins.int] decompress_max_layer: The maximum number of decompression levels when multi-level packages are decompressed. Valid values: `1` to `5`. If the maximum number of decompression levels is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] decryption_lists: The decryption methods.
         :param pulumi.Input[_builtins.int] enable: Indicates whether the check policy is enabled. Valid values:
         :param pulumi.Input[_builtins.str] end_time: The end time of the check. The time is in the HH:mm:ss format.
@@ -736,8 +736,8 @@ class OssScanConfig(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] all_key_prefix: Specifies whether to match the prefixes of all objects.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] bucket_name_lists: The names of the buckets.
-        :param pulumi.Input[_builtins.int] decompress_max_file_count: The maximum number of objects that can be extracted during decompression. Valid values: 1 to 1000. If the maximum number of objects that can be extracted is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
-        :param pulumi.Input[_builtins.int] decompress_max_layer: The maximum number of decompression levels when multi-level packages are decompressed. Valid values: 1 to 5. If the maximum number of decompression levels is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
+        :param pulumi.Input[_builtins.int] decompress_max_file_count: The maximum number of objects that can be extracted during decompression. Valid values: `1` to `1000`. If the maximum number of objects that can be extracted is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
+        :param pulumi.Input[_builtins.int] decompress_max_layer: The maximum number of decompression levels when multi-level packages are decompressed. Valid values: `1` to `5`. If the maximum number of decompression levels is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] decryption_lists: The decryption methods.
         :param pulumi.Input[_builtins.int] enable: Indicates whether the check policy is enabled. Valid values:
         :param pulumi.Input[_builtins.str] end_time: The end time of the check. The time is in the HH:mm:ss format.
@@ -819,7 +819,7 @@ class OssScanConfig(pulumi.CustomResource):
     @pulumi.getter(name="decompressMaxFileCount")
     def decompress_max_file_count(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The maximum number of objects that can be extracted during decompression. Valid values: 1 to 1000. If the maximum number of objects that can be extracted is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
+        The maximum number of objects that can be extracted during decompression. Valid values: `1` to `1000`. If the maximum number of objects that can be extracted is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
         """
         return pulumi.get(self, "decompress_max_file_count")
 
@@ -827,7 +827,7 @@ class OssScanConfig(pulumi.CustomResource):
     @pulumi.getter(name="decompressMaxLayer")
     def decompress_max_layer(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The maximum number of decompression levels when multi-level packages are decompressed. Valid values: 1 to 5. If the maximum number of decompression levels is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
+        The maximum number of decompression levels when multi-level packages are decompressed. Valid values: `1` to `5`. If the maximum number of decompression levels is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
         """
         return pulumi.get(self, "decompress_max_layer")
 

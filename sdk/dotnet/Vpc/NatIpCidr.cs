@@ -84,7 +84,7 @@ namespace Pulumi.AliCloud.Vpc
     public partial class NatIpCidr : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// (Available since v1.273.0) The time when the NAT IP CIDR block was created.
+        /// (String, Available since v1.273.0) The time when the NAT IP CIDR block was created.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -105,10 +105,11 @@ namespace Pulumi.AliCloud.Vpc
         /// The NAT IP CIDR block to create.
         /// 
         /// The newly created CIDR block must meet the following requirements:
-        /// - It must belong to the 10.0.0.0/8, 172.16.0.0/12, or 192.168.0.0/16 CIDR blocks or their subnets.
-        /// - The subnet mask length must be between 16 and 32 bits.
-        /// - It must not overlap with the private CIDR block of the VPC to which the VPC NAT gateway belongs. If you need to translate a private IP address to another address within the VPC's private CIDR block, create a vSwitch in the corresponding VPC private CIDR block and then create a new VPC NAT gateway in that vSwitch to provide private address translation.
-        /// - If you want to use a public CIDR block as the NAT IP CIDR block, the CIDR block must belong to the customer CIDR block of the VPC to which the VPC NAT gateway belongs. For more information about customer CIDR blocks, see [What is a customer CIDR block?](https://help.aliyun.com/document_detail/185311.html).
+        /// 
+        /// * It must belong to the 10.0.0.0/8, 172.16.0.0/12, or 192.168.0.0/16 CIDR blocks or their subnets.
+        /// * The subnet mask length must be between 16 and 32 bits.
+        /// * It must not overlap with the private CIDR block of the VPC to which the VPC NAT gateway belongs. If you need to translate a private IP address to another address within the VPC's private CIDR block, create a vSwitch in the corresponding VPC private CIDR block and then create a new VPC NAT gateway in that vSwitch to provide private address translation.
+        /// * If you want to use a public CIDR block as the NAT IP CIDR block, the CIDR block must belong to the customer CIDR block of the VPC to which the VPC NAT gateway belongs. For more information about customer CIDR blocks, see [What is a customer CIDR block?](https://help.aliyun.com/document_detail/185311.html).
         /// </summary>
         [Output("natIpCidr")]
         public Output<string> NatIpCidrBlock { get; private set; } = null!;
@@ -128,7 +129,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> NatIpCidrName { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the NAT IP CIDR block to query.
+        /// (String) The status of the NAT IP CIDR block to query.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -195,10 +196,11 @@ namespace Pulumi.AliCloud.Vpc
         /// The NAT IP CIDR block to create.
         /// 
         /// The newly created CIDR block must meet the following requirements:
-        /// - It must belong to the 10.0.0.0/8, 172.16.0.0/12, or 192.168.0.0/16 CIDR blocks or their subnets.
-        /// - The subnet mask length must be between 16 and 32 bits.
-        /// - It must not overlap with the private CIDR block of the VPC to which the VPC NAT gateway belongs. If you need to translate a private IP address to another address within the VPC's private CIDR block, create a vSwitch in the corresponding VPC private CIDR block and then create a new VPC NAT gateway in that vSwitch to provide private address translation.
-        /// - If you want to use a public CIDR block as the NAT IP CIDR block, the CIDR block must belong to the customer CIDR block of the VPC to which the VPC NAT gateway belongs. For more information about customer CIDR blocks, see [What is a customer CIDR block?](https://help.aliyun.com/document_detail/185311.html).
+        /// 
+        /// * It must belong to the 10.0.0.0/8, 172.16.0.0/12, or 192.168.0.0/16 CIDR blocks or their subnets.
+        /// * The subnet mask length must be between 16 and 32 bits.
+        /// * It must not overlap with the private CIDR block of the VPC to which the VPC NAT gateway belongs. If you need to translate a private IP address to another address within the VPC's private CIDR block, create a vSwitch in the corresponding VPC private CIDR block and then create a new VPC NAT gateway in that vSwitch to provide private address translation.
+        /// * If you want to use a public CIDR block as the NAT IP CIDR block, the CIDR block must belong to the customer CIDR block of the VPC to which the VPC NAT gateway belongs. For more information about customer CIDR blocks, see [What is a customer CIDR block?](https://help.aliyun.com/document_detail/185311.html).
         /// </summary>
         [Input("natIpCidr", required: true)]
         public Input<string> NatIpCidrBlock { get; set; } = null!;
@@ -226,7 +228,7 @@ namespace Pulumi.AliCloud.Vpc
     public sealed class NatIpCidrState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// (Available since v1.273.0) The time when the NAT IP CIDR block was created.
+        /// (String, Available since v1.273.0) The time when the NAT IP CIDR block was created.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -247,10 +249,11 @@ namespace Pulumi.AliCloud.Vpc
         /// The NAT IP CIDR block to create.
         /// 
         /// The newly created CIDR block must meet the following requirements:
-        /// - It must belong to the 10.0.0.0/8, 172.16.0.0/12, or 192.168.0.0/16 CIDR blocks or their subnets.
-        /// - The subnet mask length must be between 16 and 32 bits.
-        /// - It must not overlap with the private CIDR block of the VPC to which the VPC NAT gateway belongs. If you need to translate a private IP address to another address within the VPC's private CIDR block, create a vSwitch in the corresponding VPC private CIDR block and then create a new VPC NAT gateway in that vSwitch to provide private address translation.
-        /// - If you want to use a public CIDR block as the NAT IP CIDR block, the CIDR block must belong to the customer CIDR block of the VPC to which the VPC NAT gateway belongs. For more information about customer CIDR blocks, see [What is a customer CIDR block?](https://help.aliyun.com/document_detail/185311.html).
+        /// 
+        /// * It must belong to the 10.0.0.0/8, 172.16.0.0/12, or 192.168.0.0/16 CIDR blocks or their subnets.
+        /// * The subnet mask length must be between 16 and 32 bits.
+        /// * It must not overlap with the private CIDR block of the VPC to which the VPC NAT gateway belongs. If you need to translate a private IP address to another address within the VPC's private CIDR block, create a vSwitch in the corresponding VPC private CIDR block and then create a new VPC NAT gateway in that vSwitch to provide private address translation.
+        /// * If you want to use a public CIDR block as the NAT IP CIDR block, the CIDR block must belong to the customer CIDR block of the VPC to which the VPC NAT gateway belongs. For more information about customer CIDR blocks, see [What is a customer CIDR block?](https://help.aliyun.com/document_detail/185311.html).
         /// </summary>
         [Input("natIpCidr")]
         public Input<string>? NatIpCidrBlock { get; set; }
@@ -270,7 +273,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? NatIpCidrName { get; set; }
 
         /// <summary>
-        /// The status of the NAT IP CIDR block to query.
+        /// (String) The status of the NAT IP CIDR block to query.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

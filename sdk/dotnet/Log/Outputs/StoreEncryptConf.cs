@@ -22,7 +22,7 @@ namespace Pulumi.AliCloud.Log.Outputs
         /// </summary>
         public readonly string? EncryptType;
         /// <summary>
-        /// User bring your own key (BYOK) encryption Refer to details, the format is as follows. See UserCmkInfo below. `{ "CmkKeyId": "YourCmkKeyId", "arn": "YourRoleArn", "RegionId": "YouCmkRegionId" }`. See `UserCmkInfo` below.
+        /// User bring your own key (BYOK) encryption Refer to details, the format is as follows. See `UserCmkInfo` below. `{ "CmkKeyId": "YourCmkKeyId", "arn": "YourRoleArn", "RegionId": "YouCmkRegionId" }`. See `UserCmkInfo` below.
         /// </summary>
         public readonly Outputs.StoreEncryptConfUserCmkInfo? UserCmkInfo;
 

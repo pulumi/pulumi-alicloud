@@ -195,17 +195,17 @@ type DiAlarmRule struct {
 	pulumi.CustomResourceState
 
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// Resource attribute field representing resource level ID
+	// (Int) Resource attribute field representing resource level ID
 	DiAlarmRuleId pulumi.IntOutput `pulumi:"diAlarmRuleId"`
 	// Data Integration alarm rule name
 	DiAlarmRuleName pulumi.StringOutput `pulumi:"diAlarmRuleName"`
 	// Task ID: the ID of the task associated with the alert rule.
 	DiJobId pulumi.IntOutput     `pulumi:"diJobId"`
 	Enabled pulumi.BoolPtrOutput `pulumi:"enabled"`
-	// Alarm indicator type. Optional enumerated values:
-	// - Heartbeat (task status alarm)
-	// - FailoverCount(failover times alarm)
-	// - Delay (task Delay alarm)
+	// Alarm indicator type. Supported values:
+	// - `Heartbeat`: Task status alarm.
+	// - `FailoverCount`: Failover times alarm.
+	// - `Delay`: Task delay alarm.
 	MetricType pulumi.StringOutput `pulumi:"metricType"`
 	// Alarm notification settings See `notificationSettings` below.
 	NotificationSettings DiAlarmRuleNotificationSettingsOutput `pulumi:"notificationSettings"`
@@ -259,17 +259,17 @@ func GetDiAlarmRule(ctx *pulumi.Context,
 // Input properties used for looking up and filtering DiAlarmRule resources.
 type diAlarmRuleState struct {
 	Description *string `pulumi:"description"`
-	// Resource attribute field representing resource level ID
+	// (Int) Resource attribute field representing resource level ID
 	DiAlarmRuleId *int `pulumi:"diAlarmRuleId"`
 	// Data Integration alarm rule name
 	DiAlarmRuleName *string `pulumi:"diAlarmRuleName"`
 	// Task ID: the ID of the task associated with the alert rule.
 	DiJobId *int  `pulumi:"diJobId"`
 	Enabled *bool `pulumi:"enabled"`
-	// Alarm indicator type. Optional enumerated values:
-	// - Heartbeat (task status alarm)
-	// - FailoverCount(failover times alarm)
-	// - Delay (task Delay alarm)
+	// Alarm indicator type. Supported values:
+	// - `Heartbeat`: Task status alarm.
+	// - `FailoverCount`: Failover times alarm.
+	// - `Delay`: Task delay alarm.
 	MetricType *string `pulumi:"metricType"`
 	// Alarm notification settings See `notificationSettings` below.
 	NotificationSettings *DiAlarmRuleNotificationSettings `pulumi:"notificationSettings"`
@@ -279,17 +279,17 @@ type diAlarmRuleState struct {
 
 type DiAlarmRuleState struct {
 	Description pulumi.StringPtrInput
-	// Resource attribute field representing resource level ID
+	// (Int) Resource attribute field representing resource level ID
 	DiAlarmRuleId pulumi.IntPtrInput
 	// Data Integration alarm rule name
 	DiAlarmRuleName pulumi.StringPtrInput
 	// Task ID: the ID of the task associated with the alert rule.
 	DiJobId pulumi.IntPtrInput
 	Enabled pulumi.BoolPtrInput
-	// Alarm indicator type. Optional enumerated values:
-	// - Heartbeat (task status alarm)
-	// - FailoverCount(failover times alarm)
-	// - Delay (task Delay alarm)
+	// Alarm indicator type. Supported values:
+	// - `Heartbeat`: Task status alarm.
+	// - `FailoverCount`: Failover times alarm.
+	// - `Delay`: Task delay alarm.
 	MetricType pulumi.StringPtrInput
 	// Alarm notification settings See `notificationSettings` below.
 	NotificationSettings DiAlarmRuleNotificationSettingsPtrInput
@@ -314,10 +314,10 @@ type diAlarmRuleArgs struct {
 	// Task ID: the ID of the task associated with the alert rule.
 	DiJobId int   `pulumi:"diJobId"`
 	Enabled *bool `pulumi:"enabled"`
-	// Alarm indicator type. Optional enumerated values:
-	// - Heartbeat (task status alarm)
-	// - FailoverCount(failover times alarm)
-	// - Delay (task Delay alarm)
+	// Alarm indicator type. Supported values:
+	// - `Heartbeat`: Task status alarm.
+	// - `FailoverCount`: Failover times alarm.
+	// - `Delay`: Task delay alarm.
 	MetricType string `pulumi:"metricType"`
 	// Alarm notification settings See `notificationSettings` below.
 	NotificationSettings DiAlarmRuleNotificationSettings `pulumi:"notificationSettings"`
@@ -333,10 +333,10 @@ type DiAlarmRuleArgs struct {
 	// Task ID: the ID of the task associated with the alert rule.
 	DiJobId pulumi.IntInput
 	Enabled pulumi.BoolPtrInput
-	// Alarm indicator type. Optional enumerated values:
-	// - Heartbeat (task status alarm)
-	// - FailoverCount(failover times alarm)
-	// - Delay (task Delay alarm)
+	// Alarm indicator type. Supported values:
+	// - `Heartbeat`: Task status alarm.
+	// - `FailoverCount`: Failover times alarm.
+	// - `Delay`: Task delay alarm.
 	MetricType pulumi.StringInput
 	// Alarm notification settings See `notificationSettings` below.
 	NotificationSettings DiAlarmRuleNotificationSettingsInput
@@ -435,7 +435,7 @@ func (o DiAlarmRuleOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DiAlarmRule) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// Resource attribute field representing resource level ID
+// (Int) Resource attribute field representing resource level ID
 func (o DiAlarmRuleOutput) DiAlarmRuleId() pulumi.IntOutput {
 	return o.ApplyT(func(v *DiAlarmRule) pulumi.IntOutput { return v.DiAlarmRuleId }).(pulumi.IntOutput)
 }
@@ -454,10 +454,10 @@ func (o DiAlarmRuleOutput) Enabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *DiAlarmRule) pulumi.BoolPtrOutput { return v.Enabled }).(pulumi.BoolPtrOutput)
 }
 
-// Alarm indicator type. Optional enumerated values:
-// - Heartbeat (task status alarm)
-// - FailoverCount(failover times alarm)
-// - Delay (task Delay alarm)
+// Alarm indicator type. Supported values:
+// - `Heartbeat`: Task status alarm.
+// - `FailoverCount`: Failover times alarm.
+// - `Delay`: Task delay alarm.
 func (o DiAlarmRuleOutput) MetricType() pulumi.StringOutput {
 	return o.ApplyT(func(v *DiAlarmRule) pulumi.StringOutput { return v.MetricType }).(pulumi.StringOutput)
 }

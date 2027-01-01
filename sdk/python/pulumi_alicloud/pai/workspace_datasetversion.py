@@ -35,13 +35,13 @@ class WorkspaceDatasetversionArgs:
         """
         The set of arguments for constructing a WorkspaceDatasetversion resource.
 
-        :param pulumi.Input[_builtins.str] data_source_type: The data source type. The following values are supported:
-               - OSS: Alibaba Cloud Object Storage (OSS).
-               - NAS: Alibaba cloud file storage (NAS).
+        :param pulumi.Input[_builtins.str] data_source_type: The data source type. Supported values:
+               - `OSS`: Alibaba Cloud Object Storage (OSS).
+               - `NAS`: Alibaba Cloud File Storage (NAS).
         :param pulumi.Input[_builtins.str] dataset_id: The first ID of the resource
         :param pulumi.Input[_builtins.str] property: The properties of the dataset. The following values are supported:
-               - FILE: FILE.
-               - DIRECTORY: folder.
+               - `FILE`: FILE.
+               - `DIRECTORY`: folder.
         :param pulumi.Input[_builtins.str] uri: The Uri configuration sample is as follows:
                - The data source type is OSS:'oss:// bucket.endpoint/object'
                - The data source type is NAS:
@@ -57,11 +57,14 @@ class WorkspaceDatasetversionArgs:
         :param pulumi.Input[_builtins.int] data_size: Data size.
         :param pulumi.Input[_builtins.str] description: Description of dataset version.
         :param pulumi.Input[Sequence[pulumi.Input['WorkspaceDatasetversionLabelArgs']]] labels: The tag of the resource See `labels` below.
-        :param pulumi.Input[_builtins.str] options: The extended field, which is of the JsonString type.
-               
-               When DLC uses a dataset, you can specify the default Mount path for the dataset by configuring the mountPath field.
+        :param pulumi.Input[_builtins.str] options: The extended fields, as a JSON string. To set the default mount path used when DLC mounts the dataset version, set the `mountPath` key, for example `{"mountPath":"/mnt/data/version/"}`.
         :param pulumi.Input[_builtins.str] source_id: The data source ID.
-        :param pulumi.Input[_builtins.str] source_type: The data source type. The default value is USER.
+        :param pulumi.Input[_builtins.str] source_type: The data source type. Supported values:
+               - `PAI_PUBLIC_DATASET`: PAI public dataset.
+               - `ITAG`: A dataset generated from iTAG annotation results.
+               - `USER`: A user-registered dataset.
+               
+               Default value: `USER`.
         """
         pulumi.set(__self__, "data_source_type", data_source_type)
         pulumi.set(__self__, "dataset_id", dataset_id)
@@ -86,9 +89,9 @@ class WorkspaceDatasetversionArgs:
     @pulumi.getter(name="dataSourceType")
     def data_source_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The data source type. The following values are supported:
-        - OSS: Alibaba Cloud Object Storage (OSS).
-        - NAS: Alibaba cloud file storage (NAS).
+        The data source type. Supported values:
+        - `OSS`: Alibaba Cloud Object Storage (OSS).
+        - `NAS`: Alibaba Cloud File Storage (NAS).
         """
         return pulumi.get(self, "data_source_type")
 
@@ -113,8 +116,8 @@ class WorkspaceDatasetversionArgs:
     def property(self) -> pulumi.Input[_builtins.str]:
         """
         The properties of the dataset. The following values are supported:
-        - FILE: FILE.
-        - DIRECTORY: folder.
+        - `FILE`: FILE.
+        - `DIRECTORY`: folder.
         """
         return pulumi.get(self, "property")
 
@@ -196,9 +199,7 @@ class WorkspaceDatasetversionArgs:
     @pulumi.getter
     def options(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The extended field, which is of the JsonString type.
-
-        When DLC uses a dataset, you can specify the default Mount path for the dataset by configuring the mountPath field.
+        The extended fields, as a JSON string. To set the default mount path used when DLC mounts the dataset version, set the `mountPath` key, for example `{"mountPath":"/mnt/data/version/"}`.
         """
         return pulumi.get(self, "options")
 
@@ -222,7 +223,12 @@ class WorkspaceDatasetversionArgs:
     @pulumi.getter(name="sourceType")
     def source_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The data source type. The default value is USER.
+        The data source type. Supported values:
+        - `PAI_PUBLIC_DATASET`: PAI public dataset.
+        - `ITAG`: A dataset generated from iTAG annotation results.
+        - `USER`: A user-registered dataset.
+
+        Default value: `USER`.
         """
         return pulumi.get(self, "source_type")
 
@@ -250,23 +256,26 @@ class _WorkspaceDatasetversionState:
         """
         Input properties used for looking up and filtering WorkspaceDatasetversion resources.
 
-        :param pulumi.Input[_builtins.str] create_time: Update time.
+        :param pulumi.Input[_builtins.str] create_time: (String) Update time.
         :param pulumi.Input[_builtins.int] data_count: Data count.
         :param pulumi.Input[_builtins.int] data_size: Data size.
-        :param pulumi.Input[_builtins.str] data_source_type: The data source type. The following values are supported:
-               - OSS: Alibaba Cloud Object Storage (OSS).
-               - NAS: Alibaba cloud file storage (NAS).
+        :param pulumi.Input[_builtins.str] data_source_type: The data source type. Supported values:
+               - `OSS`: Alibaba Cloud Object Storage (OSS).
+               - `NAS`: Alibaba Cloud File Storage (NAS).
         :param pulumi.Input[_builtins.str] dataset_id: The first ID of the resource
         :param pulumi.Input[_builtins.str] description: Description of dataset version.
         :param pulumi.Input[Sequence[pulumi.Input['WorkspaceDatasetversionLabelArgs']]] labels: The tag of the resource See `labels` below.
-        :param pulumi.Input[_builtins.str] options: The extended field, which is of the JsonString type.
-               
-               When DLC uses a dataset, you can specify the default Mount path for the dataset by configuring the mountPath field.
+        :param pulumi.Input[_builtins.str] options: The extended fields, as a JSON string. To set the default mount path used when DLC mounts the dataset version, set the `mountPath` key, for example `{"mountPath":"/mnt/data/version/"}`.
         :param pulumi.Input[_builtins.str] property: The properties of the dataset. The following values are supported:
-               - FILE: FILE.
-               - DIRECTORY: folder.
+               - `FILE`: FILE.
+               - `DIRECTORY`: folder.
         :param pulumi.Input[_builtins.str] source_id: The data source ID.
-        :param pulumi.Input[_builtins.str] source_type: The data source type. The default value is USER.
+        :param pulumi.Input[_builtins.str] source_type: The data source type. Supported values:
+               - `PAI_PUBLIC_DATASET`: PAI public dataset.
+               - `ITAG`: A dataset generated from iTAG annotation results.
+               - `USER`: A user-registered dataset.
+               
+               Default value: `USER`.
         :param pulumi.Input[_builtins.str] uri: The Uri configuration sample is as follows:
                - The data source type is OSS:'oss:// bucket.endpoint/object'
                - The data source type is NAS:
@@ -278,7 +287,7 @@ class _WorkspaceDatasetversionState:
                CPFS2.0:'nas://.region//'.
                
                CPFS1.0 and CPFS2.0 are distinguished by the format of fsid: CPFS1.0 is cpfs-;CPFS2.0 is cpfs-.
-        :param pulumi.Input[_builtins.str] version_name: The name of the resource
+        :param pulumi.Input[_builtins.str] version_name: (String) The name of the resource
         """
         if create_time is not None:
             pulumi.set(__self__, "create_time", create_time)
@@ -311,7 +320,7 @@ class _WorkspaceDatasetversionState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Update time.
+        (String) Update time.
         """
         return pulumi.get(self, "create_time")
 
@@ -347,9 +356,9 @@ class _WorkspaceDatasetversionState:
     @pulumi.getter(name="dataSourceType")
     def data_source_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The data source type. The following values are supported:
-        - OSS: Alibaba Cloud Object Storage (OSS).
-        - NAS: Alibaba cloud file storage (NAS).
+        The data source type. Supported values:
+        - `OSS`: Alibaba Cloud Object Storage (OSS).
+        - `NAS`: Alibaba Cloud File Storage (NAS).
         """
         return pulumi.get(self, "data_source_type")
 
@@ -397,9 +406,7 @@ class _WorkspaceDatasetversionState:
     @pulumi.getter
     def options(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The extended field, which is of the JsonString type.
-
-        When DLC uses a dataset, you can specify the default Mount path for the dataset by configuring the mountPath field.
+        The extended fields, as a JSON string. To set the default mount path used when DLC mounts the dataset version, set the `mountPath` key, for example `{"mountPath":"/mnt/data/version/"}`.
         """
         return pulumi.get(self, "options")
 
@@ -412,8 +419,8 @@ class _WorkspaceDatasetversionState:
     def property(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The properties of the dataset. The following values are supported:
-        - FILE: FILE.
-        - DIRECTORY: folder.
+        - `FILE`: FILE.
+        - `DIRECTORY`: folder.
         """
         return pulumi.get(self, "property")
 
@@ -437,7 +444,12 @@ class _WorkspaceDatasetversionState:
     @pulumi.getter(name="sourceType")
     def source_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The data source type. The default value is USER.
+        The data source type. Supported values:
+        - `PAI_PUBLIC_DATASET`: PAI public dataset.
+        - `ITAG`: A dataset generated from iTAG annotation results.
+        - `USER`: A user-registered dataset.
+
+        Default value: `USER`.
         """
         return pulumi.get(self, "source_type")
 
@@ -471,7 +483,7 @@ class _WorkspaceDatasetversionState:
     @pulumi.getter(name="versionName")
     def version_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the resource
+        (String) The name of the resource
         """
         return pulumi.get(self, "version_name")
 
@@ -573,20 +585,23 @@ class WorkspaceDatasetversion(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.int] data_count: Data count.
         :param pulumi.Input[_builtins.int] data_size: Data size.
-        :param pulumi.Input[_builtins.str] data_source_type: The data source type. The following values are supported:
-               - OSS: Alibaba Cloud Object Storage (OSS).
-               - NAS: Alibaba cloud file storage (NAS).
+        :param pulumi.Input[_builtins.str] data_source_type: The data source type. Supported values:
+               - `OSS`: Alibaba Cloud Object Storage (OSS).
+               - `NAS`: Alibaba Cloud File Storage (NAS).
         :param pulumi.Input[_builtins.str] dataset_id: The first ID of the resource
         :param pulumi.Input[_builtins.str] description: Description of dataset version.
         :param pulumi.Input[Sequence[pulumi.Input[Union['WorkspaceDatasetversionLabelArgs', 'WorkspaceDatasetversionLabelArgsDict', 'outputs.WorkspaceDatasetversionLabel']]]] labels: The tag of the resource See `labels` below.
-        :param pulumi.Input[_builtins.str] options: The extended field, which is of the JsonString type.
-               
-               When DLC uses a dataset, you can specify the default Mount path for the dataset by configuring the mountPath field.
+        :param pulumi.Input[_builtins.str] options: The extended fields, as a JSON string. To set the default mount path used when DLC mounts the dataset version, set the `mountPath` key, for example `{"mountPath":"/mnt/data/version/"}`.
         :param pulumi.Input[_builtins.str] property: The properties of the dataset. The following values are supported:
-               - FILE: FILE.
-               - DIRECTORY: folder.
+               - `FILE`: FILE.
+               - `DIRECTORY`: folder.
         :param pulumi.Input[_builtins.str] source_id: The data source ID.
-        :param pulumi.Input[_builtins.str] source_type: The data source type. The default value is USER.
+        :param pulumi.Input[_builtins.str] source_type: The data source type. Supported values:
+               - `PAI_PUBLIC_DATASET`: PAI public dataset.
+               - `ITAG`: A dataset generated from iTAG annotation results.
+               - `USER`: A user-registered dataset.
+               
+               Default value: `USER`.
         :param pulumi.Input[_builtins.str] uri: The Uri configuration sample is as follows:
                - The data source type is OSS:'oss:// bucket.endpoint/object'
                - The data source type is NAS:
@@ -762,23 +777,26 @@ class WorkspaceDatasetversion(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: Update time.
+        :param pulumi.Input[_builtins.str] create_time: (String) Update time.
         :param pulumi.Input[_builtins.int] data_count: Data count.
         :param pulumi.Input[_builtins.int] data_size: Data size.
-        :param pulumi.Input[_builtins.str] data_source_type: The data source type. The following values are supported:
-               - OSS: Alibaba Cloud Object Storage (OSS).
-               - NAS: Alibaba cloud file storage (NAS).
+        :param pulumi.Input[_builtins.str] data_source_type: The data source type. Supported values:
+               - `OSS`: Alibaba Cloud Object Storage (OSS).
+               - `NAS`: Alibaba Cloud File Storage (NAS).
         :param pulumi.Input[_builtins.str] dataset_id: The first ID of the resource
         :param pulumi.Input[_builtins.str] description: Description of dataset version.
         :param pulumi.Input[Sequence[pulumi.Input[Union['WorkspaceDatasetversionLabelArgs', 'WorkspaceDatasetversionLabelArgsDict', 'outputs.WorkspaceDatasetversionLabel']]]] labels: The tag of the resource See `labels` below.
-        :param pulumi.Input[_builtins.str] options: The extended field, which is of the JsonString type.
-               
-               When DLC uses a dataset, you can specify the default Mount path for the dataset by configuring the mountPath field.
+        :param pulumi.Input[_builtins.str] options: The extended fields, as a JSON string. To set the default mount path used when DLC mounts the dataset version, set the `mountPath` key, for example `{"mountPath":"/mnt/data/version/"}`.
         :param pulumi.Input[_builtins.str] property: The properties of the dataset. The following values are supported:
-               - FILE: FILE.
-               - DIRECTORY: folder.
+               - `FILE`: FILE.
+               - `DIRECTORY`: folder.
         :param pulumi.Input[_builtins.str] source_id: The data source ID.
-        :param pulumi.Input[_builtins.str] source_type: The data source type. The default value is USER.
+        :param pulumi.Input[_builtins.str] source_type: The data source type. Supported values:
+               - `PAI_PUBLIC_DATASET`: PAI public dataset.
+               - `ITAG`: A dataset generated from iTAG annotation results.
+               - `USER`: A user-registered dataset.
+               
+               Default value: `USER`.
         :param pulumi.Input[_builtins.str] uri: The Uri configuration sample is as follows:
                - The data source type is OSS:'oss:// bucket.endpoint/object'
                - The data source type is NAS:
@@ -790,7 +808,7 @@ class WorkspaceDatasetversion(pulumi.CustomResource):
                CPFS2.0:'nas://.region//'.
                
                CPFS1.0 and CPFS2.0 are distinguished by the format of fsid: CPFS1.0 is cpfs-;CPFS2.0 is cpfs-.
-        :param pulumi.Input[_builtins.str] version_name: The name of the resource
+        :param pulumi.Input[_builtins.str] version_name: (String) The name of the resource
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -847,7 +865,7 @@ class WorkspaceDatasetversion(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        Update time.
+        (String) Update time.
         """
         return pulumi.get(self, "create_time")
 
@@ -871,9 +889,9 @@ class WorkspaceDatasetversion(pulumi.CustomResource):
     @pulumi.getter(name="dataSourceType")
     def data_source_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The data source type. The following values are supported:
-        - OSS: Alibaba Cloud Object Storage (OSS).
-        - NAS: Alibaba cloud file storage (NAS).
+        The data source type. Supported values:
+        - `OSS`: Alibaba Cloud Object Storage (OSS).
+        - `NAS`: Alibaba Cloud File Storage (NAS).
         """
         return pulumi.get(self, "data_source_type")
 
@@ -905,9 +923,7 @@ class WorkspaceDatasetversion(pulumi.CustomResource):
     @pulumi.getter
     def options(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The extended field, which is of the JsonString type.
-
-        When DLC uses a dataset, you can specify the default Mount path for the dataset by configuring the mountPath field.
+        The extended fields, as a JSON string. To set the default mount path used when DLC mounts the dataset version, set the `mountPath` key, for example `{"mountPath":"/mnt/data/version/"}`.
         """
         return pulumi.get(self, "options")
 
@@ -916,8 +932,8 @@ class WorkspaceDatasetversion(pulumi.CustomResource):
     def property(self) -> pulumi.Output[_builtins.str]:
         """
         The properties of the dataset. The following values are supported:
-        - FILE: FILE.
-        - DIRECTORY: folder.
+        - `FILE`: FILE.
+        - `DIRECTORY`: folder.
         """
         return pulumi.get(self, "property")
 
@@ -933,7 +949,12 @@ class WorkspaceDatasetversion(pulumi.CustomResource):
     @pulumi.getter(name="sourceType")
     def source_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The data source type. The default value is USER.
+        The data source type. Supported values:
+        - `PAI_PUBLIC_DATASET`: PAI public dataset.
+        - `ITAG`: A dataset generated from iTAG annotation results.
+        - `USER`: A user-registered dataset.
+
+        Default value: `USER`.
         """
         return pulumi.get(self, "source_type")
 
@@ -959,7 +980,7 @@ class WorkspaceDatasetversion(pulumi.CustomResource):
     @pulumi.getter(name="versionName")
     def version_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the resource
+        (String) The name of the resource
         """
         return pulumi.get(self, "version_name")
 

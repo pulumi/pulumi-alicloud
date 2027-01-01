@@ -26,7 +26,7 @@ import * as utilities from "../utilities";
  * const example = new alicloud.ros.StackGroup("example", {
  *     stackGroupName: "example_value",
  *     templateBody: `    {
- *     \\t\\"ROSTemplateFormatVersion\\": \\"2015-09-01\\"
+ *      \\"ROSTemplateFormatVersion\\": \\"2015-09-01\\"
  *     }
  * `,
  * });
@@ -99,7 +99,7 @@ export class StackGroup extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * The name of the RAM role that you specify for the execution account when you create the self-managed stack group. You can use the administrator role AliyunROSStackGroupAdministrationRole to assume the execution role. If you do not specify this parameter, the default value AliyunROSStackGroupExecutionRole is used. You can use this role in ROS to perform operations on the stacks that correspond to stack instances in the stack group.
+     * The name of the RAM role that you specify for the execution account when you create the self-managed stack group. The name must be 1 to 64 characters in length and can contain letters, digits, and hyphens (-). This parameter is required when `permissionModel` is set to `SELF_MANAGED`. You can use the administrator role AliyunROSStackGroupAdministrationRole to assume the execution role. If you do not specify this parameter, the default value AliyunROSStackGroupExecutionRole is used. You can use this role in ROS to perform operations on the stacks that correspond to stack instances in the stack group.
      */
     declare public readonly executionRoleName: pulumi.Output<string>;
     /**
@@ -107,7 +107,7 @@ export class StackGroup extends pulumi.CustomResource {
      */
     declare public readonly parameters: pulumi.Output<outputs.ros.StackGroupParameter[] | undefined>;
     /**
-     * The permission model.
+     * The permission model. Valid values: `SELF_MANAGED`, `SERVICE_MANAGED`.
      */
     declare public readonly permissionModel: pulumi.Output<string>;
     /**
@@ -115,7 +115,7 @@ export class StackGroup extends pulumi.CustomResource {
      */
     declare public readonly resourceGroupId: pulumi.Output<string>;
     /**
-     * The ID of stack group.
+     * (String) The ID of stack group.
      */
     declare public /*out*/ readonly stackGroupId: pulumi.Output<string>;
     /**
@@ -123,7 +123,7 @@ export class StackGroup extends pulumi.CustomResource {
      */
     declare public readonly stackGroupName: pulumi.Output<string>;
     /**
-     * The status of the stack group.
+     * (String) The status of the stack group.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -131,7 +131,7 @@ export class StackGroup extends pulumi.CustomResource {
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * The template body.
+     * The body of the ROS template, in JSON format. The template has a top-level `ROSTemplateFormatVersion` key, for example `{"ROSTemplateFormatVersion":"2015-09-01"}`. The body must be 1 to 524,288 bytes in length. You must and can specify only one of `templateBody`, `templateUrl` and `templateId`.
      */
     declare public readonly templateBody: pulumi.Output<string>;
     /**
@@ -227,7 +227,7 @@ export interface StackGroupState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The name of the RAM role that you specify for the execution account when you create the self-managed stack group. You can use the administrator role AliyunROSStackGroupAdministrationRole to assume the execution role. If you do not specify this parameter, the default value AliyunROSStackGroupExecutionRole is used. You can use this role in ROS to perform operations on the stacks that correspond to stack instances in the stack group.
+     * The name of the RAM role that you specify for the execution account when you create the self-managed stack group. The name must be 1 to 64 characters in length and can contain letters, digits, and hyphens (-). This parameter is required when `permissionModel` is set to `SELF_MANAGED`. You can use the administrator role AliyunROSStackGroupAdministrationRole to assume the execution role. If you do not specify this parameter, the default value AliyunROSStackGroupExecutionRole is used. You can use this role in ROS to perform operations on the stacks that correspond to stack instances in the stack group.
      */
     executionRoleName?: pulumi.Input<string | undefined>;
     /**
@@ -235,7 +235,7 @@ export interface StackGroupState {
      */
     parameters?: pulumi.Input<pulumi.Input<inputs.ros.StackGroupParameter>[] | undefined>;
     /**
-     * The permission model.
+     * The permission model. Valid values: `SELF_MANAGED`, `SERVICE_MANAGED`.
      */
     permissionModel?: pulumi.Input<string | undefined>;
     /**
@@ -243,7 +243,7 @@ export interface StackGroupState {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The ID of stack group.
+     * (String) The ID of stack group.
      */
     stackGroupId?: pulumi.Input<string | undefined>;
     /**
@@ -251,7 +251,7 @@ export interface StackGroupState {
      */
     stackGroupName?: pulumi.Input<string | undefined>;
     /**
-     * The status of the stack group.
+     * (String) The status of the stack group.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -259,7 +259,7 @@ export interface StackGroupState {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * The template body.
+     * The body of the ROS template, in JSON format. The template has a top-level `ROSTemplateFormatVersion` key, for example `{"ROSTemplateFormatVersion":"2015-09-01"}`. The body must be 1 to 524,288 bytes in length. You must and can specify only one of `templateBody`, `templateUrl` and `templateId`.
      */
     templateBody?: pulumi.Input<string | undefined>;
     /**
@@ -300,7 +300,7 @@ export interface StackGroupArgs {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The name of the RAM role that you specify for the execution account when you create the self-managed stack group. You can use the administrator role AliyunROSStackGroupAdministrationRole to assume the execution role. If you do not specify this parameter, the default value AliyunROSStackGroupExecutionRole is used. You can use this role in ROS to perform operations on the stacks that correspond to stack instances in the stack group.
+     * The name of the RAM role that you specify for the execution account when you create the self-managed stack group. The name must be 1 to 64 characters in length and can contain letters, digits, and hyphens (-). This parameter is required when `permissionModel` is set to `SELF_MANAGED`. You can use the administrator role AliyunROSStackGroupAdministrationRole to assume the execution role. If you do not specify this parameter, the default value AliyunROSStackGroupExecutionRole is used. You can use this role in ROS to perform operations on the stacks that correspond to stack instances in the stack group.
      */
     executionRoleName?: pulumi.Input<string | undefined>;
     /**
@@ -308,7 +308,7 @@ export interface StackGroupArgs {
      */
     parameters?: pulumi.Input<pulumi.Input<inputs.ros.StackGroupParameter>[] | undefined>;
     /**
-     * The permission model.
+     * The permission model. Valid values: `SELF_MANAGED`, `SERVICE_MANAGED`.
      */
     permissionModel?: pulumi.Input<string | undefined>;
     /**
@@ -324,7 +324,7 @@ export interface StackGroupArgs {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * The template body.
+     * The body of the ROS template, in JSON format. The template has a top-level `ROSTemplateFormatVersion` key, for example `{"ROSTemplateFormatVersion":"2015-09-01"}`. The body must be 1 to 524,288 bytes in length. You must and can specify only one of `templateBody`, `templateUrl` and `templateId`.
      */
     templateBody?: pulumi.Input<string | undefined>;
     /**

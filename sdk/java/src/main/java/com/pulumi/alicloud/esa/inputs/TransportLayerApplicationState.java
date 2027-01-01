@@ -19,14 +19,14 @@ public final class TransportLayerApplicationState extends com.pulumi.resources.R
     public static final TransportLayerApplicationState Empty = new TransportLayerApplicationState();
 
     /**
-     * Layer 4 application ID.
+     * (Int) Layer 4 application ID.
      * 
      */
     @Import(name="applicationId")
     private @Nullable Output<Integer> applicationId;
 
     /**
-     * @return Layer 4 application ID.
+     * @return (Int) Layer 4 application ID.
      * 
      */
     public Optional<Output<Integer>> applicationId() {
@@ -124,14 +124,14 @@ public final class TransportLayerApplicationState extends com.pulumi.resources.R
     }
 
     /**
-     * Status of the transport layer application, modification and deletion are not allowed.
+     * (String) Status of the transport layer application, modification and deletion are not allowed.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Status of the transport layer application, modification and deletion are not allowed.
+     * @return (String) Status of the transport layer application, modification and deletion are not allowed.
      * 
      */
     public Optional<Output<String>> status() {
@@ -170,7 +170,7 @@ public final class TransportLayerApplicationState extends com.pulumi.resources.R
         }
 
         /**
-         * @param applicationId Layer 4 application ID.
+         * @param applicationId (Int) Layer 4 application ID.
          * 
          * @return builder
          * 
@@ -181,7 +181,7 @@ public final class TransportLayerApplicationState extends com.pulumi.resources.R
         }
 
         /**
-         * @param applicationId Layer 4 application ID.
+         * @param applicationId (Int) Layer 4 application ID.
          * 
          * @return builder
          * 
@@ -327,7 +327,7 @@ public final class TransportLayerApplicationState extends com.pulumi.resources.R
         }
 
         /**
-         * @param status Status of the transport layer application, modification and deletion are not allowed.
+         * @param status (String) Status of the transport layer application, modification and deletion are not allowed.
          * 
          * @return builder
          * 
@@ -338,7 +338,7 @@ public final class TransportLayerApplicationState extends com.pulumi.resources.R
         }
 
         /**
-         * @param status Status of the transport layer application, modification and deletion are not allowed.
+         * @param status (String) Status of the transport layer application, modification and deletion are not allowed.
          * 
          * @return builder
          * 

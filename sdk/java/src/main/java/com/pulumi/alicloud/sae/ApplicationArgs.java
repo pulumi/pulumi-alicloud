@@ -33,14 +33,14 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
     public static final ApplicationArgs Empty = new ApplicationArgs();
 
     /**
-     * The ARN of the RAM role required when pulling images across accounts. Only necessary if the imageUrl is pointing to an ACR EE instance.
+     * The ARN of the RAM role required when pulling images across accounts. Only necessary if the `imageUrl` is pointing to an ACR EE instance.
      * 
      */
     @Import(name="acrAssumeRoleArn")
     private @Nullable Output<String> acrAssumeRoleArn;
 
     /**
-     * @return The ARN of the RAM role required when pulling images across accounts. Only necessary if the imageUrl is pointing to an ACR EE instance.
+     * @return The ARN of the RAM role required when pulling images across accounts. Only necessary if the `imageUrl` is pointing to an ACR EE instance.
      * 
      */
     public Optional<Output<String>> acrAssumeRoleArn() {
@@ -48,14 +48,14 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the ACR EE instance. Only necessary if the imageUrl is pointing to an ACR EE instance.
+     * The ID of the ACR EE instance. Only necessary if the `imageUrl` is pointing to an ACR EE instance.
      * 
      */
     @Import(name="acrInstanceId")
     private @Nullable Output<String> acrInstanceId;
 
     /**
-     * @return The ID of the ACR EE instance. Only necessary if the imageUrl is pointing to an ACR EE instance.
+     * @return The ID of the ACR EE instance. Only necessary if the `imageUrl` is pointing to an ACR EE instance.
      * 
      */
     public Optional<Output<String>> acrInstanceId() {
@@ -63,14 +63,18 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Application description information. No more than 1024 characters. **NOTE:** From version 1.211.0, `appDescription` can be modified.
+     * Application description information. No more than 1024 characters.
+     * 
+     * &gt; **NOTE:** From version 1.211.0, `appDescription` can be modified.
      * 
      */
     @Import(name="appDescription")
     private @Nullable Output<String> appDescription;
 
     /**
-     * @return Application description information. No more than 1024 characters. **NOTE:** From version 1.211.0, `appDescription` can be modified.
+     * @return Application description information. No more than 1024 characters.
+     * 
+     * &gt; **NOTE:** From version 1.211.0, `appDescription` can be modified.
      * 
      */
     public Optional<Output<String>> appDescription() {
@@ -168,7 +172,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Mirror startup command parameters. The parameters required for the above start command. For example: 1d. **NOTE:** Field `commandArgs` has been deprecated from provider version 1.211.0. New field `commandArgsV2` instead.
+     * Mirror startup command parameters. The parameters required for the above start command. For example: 1d. Use `commandArgsV2` instead. This parameter conflicts with `commandArgsV2`.
      * 
      * @deprecated Field `commandArgs` has been deprecated from provider version 1.211.0. New field `commandArgsV2` instead.
      * 
@@ -178,7 +182,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> commandArgs;
 
     /**
-     * @return Mirror startup command parameters. The parameters required for the above start command. For example: 1d. **NOTE:** Field `commandArgs` has been deprecated from provider version 1.211.0. New field `commandArgsV2` instead.
+     * @return Mirror startup command parameters. The parameters required for the above start command. For example: 1d. Use `commandArgsV2` instead. This parameter conflicts with `commandArgsV2`.
      * 
      * @deprecated Field `commandArgs` has been deprecated from provider version 1.211.0. New field `commandArgsV2` instead.
      * 
@@ -189,14 +193,14 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The parameters of the image startup command.
+     * The parameters of the image startup command. This parameter conflicts with `commandArgs`.
      * 
      */
     @Import(name="commandArgsV2s")
     private @Nullable Output<List<String>> commandArgsV2s;
 
     /**
-     * @return The parameters of the image startup command.
+     * @return The parameters of the image startup command. This parameter conflicts with `commandArgs`.
      * 
      */
     public Optional<Output<List<String>>> commandArgsV2s() {
@@ -204,7 +208,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * ConfigMap mount description. **NOTE:** Field `configMapMountDesc` has been deprecated from provider version 1.211.0. New field `configMapMountDescV2` instead.
+     * ConfigMap mount description. Use `configMapMountDescV2` instead. This parameter conflicts with `configMapMountDescV2`.
      * 
      * @deprecated Field `configMapMountDesc` has been deprecated from provider version 1.211.0. New field `configMapMountDescV2` instead.
      * 
@@ -214,7 +218,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> configMapMountDesc;
 
     /**
-     * @return ConfigMap mount description. **NOTE:** Field `configMapMountDesc` has been deprecated from provider version 1.211.0. New field `configMapMountDescV2` instead.
+     * @return ConfigMap mount description. Use `configMapMountDescV2` instead. This parameter conflicts with `configMapMountDescV2`.
      * 
      * @deprecated Field `configMapMountDesc` has been deprecated from provider version 1.211.0. New field `configMapMountDescV2` instead.
      * 
@@ -225,14 +229,14 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The description of the ConfigMap that is mounted to the application. A ConfigMap that is created on the ConfigMaps page of a namespace is used to inject configurations into containers. See `configMapMountDescV2` below.
+     * The description of the ConfigMap that is mounted to the application. A ConfigMap that is created on the ConfigMaps page of a namespace is used to inject configurations into containers. See `configMapMountDescV2` below. This parameter conflicts with `configMapMountDesc`.
      * 
      */
     @Import(name="configMapMountDescV2s")
     private @Nullable Output<List<ApplicationConfigMapMountDescV2Args>> configMapMountDescV2s;
 
     /**
-     * @return The description of the ConfigMap that is mounted to the application. A ConfigMap that is created on the ConfigMaps page of a namespace is used to inject configurations into containers. See `configMapMountDescV2` below.
+     * @return The description of the ConfigMap that is mounted to the application. A ConfigMap that is created on the ConfigMaps page of a namespace is used to inject configurations into containers. See `configMapMountDescV2` below. This parameter conflicts with `configMapMountDesc`.
      * 
      */
     public Optional<Output<List<ApplicationConfigMapMountDescV2Args>>> configMapMountDescV2s() {
@@ -255,7 +259,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Custom host mapping in the container. For example: [{`hostName`:`samplehost`,`ip`:`127.0.0.1`}]. **NOTE:** Field `customHostAlias` has been deprecated from provider version 1.211.0. New field `customHostAliasV2` instead.
+     * Custom host mapping in the container. For example: [{`hostName`:`samplehost`,`ip`:`127.0.0.1`}]. Use `customHostAliasV2` instead. This parameter conflicts with `customHostAliasV2`.
      * 
      * @deprecated Field `customHostAlias` has been deprecated from provider version 1.211.0. New field `customHostAliasV2` instead.
      * 
@@ -265,7 +269,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> customHostAlias;
 
     /**
-     * @return Custom host mapping in the container. For example: [{`hostName`:`samplehost`,`ip`:`127.0.0.1`}]. **NOTE:** Field `customHostAlias` has been deprecated from provider version 1.211.0. New field `customHostAliasV2` instead.
+     * @return Custom host mapping in the container. For example: [{`hostName`:`samplehost`,`ip`:`127.0.0.1`}]. Use `customHostAliasV2` instead. This parameter conflicts with `customHostAliasV2`.
      * 
      * @deprecated Field `customHostAlias` has been deprecated from provider version 1.211.0. New field `customHostAliasV2` instead.
      * 
@@ -276,14 +280,14 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The custom mapping between the hostname and IP address in the container. See `customHostAliasV2` below.
+     * The custom mapping between the hostname and IP address in the container. See `customHostAliasV2` below. This parameter conflicts with `customHostAlias`.
      * 
      */
     @Import(name="customHostAliasV2s")
     private @Nullable Output<List<ApplicationCustomHostAliasV2Args>> customHostAliasV2s;
 
     /**
-     * @return The custom mapping between the hostname and IP address in the container. See `customHostAliasV2` below.
+     * @return The custom mapping between the hostname and IP address in the container. See `customHostAliasV2` below. This parameter conflicts with `customHostAlias`.
      * 
      */
     public Optional<Output<List<ApplicationCustomHostAliasV2Args>>> customHostAliasV2s() {
@@ -351,14 +355,14 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Container environment variable parameters. For example,`	[{&#34;name&#34;:&#34;envtmp&#34;,&#34;value&#34;:&#34;0&#34;}]`. The value description is as follows:
+     * Container environment variable parameters. For example, `[{&#34;name&#34;:&#34;envtmp&#34;,&#34;value&#34;:&#34;0&#34;}]`. See `envs` below.
      * 
      */
     @Import(name="envs")
     private @Nullable Output<String> envs;
 
     /**
-     * @return Container environment variable parameters. For example,`	[{&#34;name&#34;:&#34;envtmp&#34;,&#34;value&#34;:&#34;0&#34;}]`. The value description is as follows:
+     * @return Container environment variable parameters. For example, `[{&#34;name&#34;:&#34;envtmp&#34;,&#34;value&#34;:&#34;0&#34;}]`. See `envs` below.
      * 
      */
     public Optional<Output<String>> envs() {
@@ -396,14 +400,14 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The JAR package starts application parameters. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS &#34;$package_path&#34; $JarStartArgs.
+     * The JAR package starts application parameters. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS &#34;$`packagePath`&#34; $JarStartArgs.
      * 
      */
     @Import(name="jarStartArgs")
     private @Nullable Output<String> jarStartArgs;
 
     /**
-     * @return The JAR package starts application parameters. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS &#34;$package_path&#34; $JarStartArgs.
+     * @return The JAR package starts application parameters. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS &#34;$`packagePath`&#34; $JarStartArgs.
      * 
      */
     public Optional<Output<String>> jarStartArgs() {
@@ -411,14 +415,14 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The JAR package starts the application option. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS &#34;$package_path&#34; $JarStartArgs.
+     * The JAR package starts the application option. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS &#34;$`packagePath`&#34; $JarStartArgs.
      * 
      */
     @Import(name="jarStartOptions")
     private @Nullable Output<String> jarStartOptions;
 
     /**
-     * @return The JAR package starts the application option. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS &#34;$package_path&#34; $JarStartArgs.
+     * @return The JAR package starts the application option. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS &#34;$`packagePath`&#34; $JarStartArgs.
      * 
      */
     public Optional<Output<String>> jarStartOptions() {
@@ -456,8 +460,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Container health check. Containers that fail the health check will be shut down and restored. Currently, only the method of issuing commands in the container is supported.
-     * **NOTE:** Field `liveness` has been deprecated from provider version 1.211.0. New field `livenessV2` instead.
+     * Container health check. Containers that fail the health check will be shut down and restored. Currently, only the method of issuing commands in the container is supported. Use `livenessV2` instead. This parameter conflicts with `livenessV2`.
      * 
      * @deprecated Field `liveness` has been deprecated from provider version 1.211.0. New field `livenessV2` instead.
      * 
@@ -467,8 +470,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> liveness;
 
     /**
-     * @return Container health check. Containers that fail the health check will be shut down and restored. Currently, only the method of issuing commands in the container is supported.
-     * **NOTE:** Field `liveness` has been deprecated from provider version 1.211.0. New field `livenessV2` instead.
+     * @return Container health check. Containers that fail the health check will be shut down and restored. Currently, only the method of issuing commands in the container is supported. Use `livenessV2` instead. This parameter conflicts with `livenessV2`.
      * 
      * @deprecated Field `liveness` has been deprecated from provider version 1.211.0. New field `livenessV2` instead.
      * 
@@ -479,14 +481,14 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The liveness check settings of the container. See `livenessV2` below.
+     * The liveness check settings of the container. See `livenessV2` below. This parameter conflicts with `liveness`.
      * 
      */
     @Import(name="livenessV2")
     private @Nullable Output<ApplicationLivenessV2Args> livenessV2;
 
     /**
-     * @return The liveness check settings of the container. See `livenessV2` below.
+     * @return The liveness check settings of the container. See `livenessV2` below. This parameter conflicts with `liveness`.
      * 
      */
     public Optional<Output<ApplicationLivenessV2Args>> livenessV2() {
@@ -524,7 +526,10 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Minimum Survival Instance Percentage. **NOTE:** When `minReadyInstances` and `minReadyInstanceRatio` are passed at the same time, and the value of `minReadyInstanceRatio` is not -1, the `minReadyInstanceRatio` parameter shall prevail. Assuming that `minReadyInstances` is 5 and `minReadyInstanceRatio` is 50, 50 is used to calculate the minimum number of surviving instances.The value description is as follows:
+     * Minimum Survival Instance Percentage.
+     * 
+     * &gt; **NOTE:** When `minReadyInstances` and `minReadyInstanceRatio` are passed at the same time, and the value of `minReadyInstanceRatio` is not -1, the `minReadyInstanceRatio` parameter shall prevail. Assuming that `minReadyInstances` is 5 and `minReadyInstanceRatio` is 50, 50 is used to calculate the minimum number of surviving instances.The value description is as follows:
+     * 
      * * `-1`: Initialization value, indicating that percentages are not used.
      * * `0~100`: The unit is percentage, rounded up. For example, if it is set to 50%, if there are currently 5 instances, the minimum number of surviving instances is 3.
      * 
@@ -533,7 +538,10 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<Integer> minReadyInstanceRatio;
 
     /**
-     * @return Minimum Survival Instance Percentage. **NOTE:** When `minReadyInstances` and `minReadyInstanceRatio` are passed at the same time, and the value of `minReadyInstanceRatio` is not -1, the `minReadyInstanceRatio` parameter shall prevail. Assuming that `minReadyInstances` is 5 and `minReadyInstanceRatio` is 50, 50 is used to calculate the minimum number of surviving instances.The value description is as follows:
+     * @return Minimum Survival Instance Percentage.
+     * 
+     * &gt; **NOTE:** When `minReadyInstances` and `minReadyInstanceRatio` are passed at the same time, and the value of `minReadyInstanceRatio` is not -1, the `minReadyInstanceRatio` parameter shall prevail. Assuming that `minReadyInstances` is 5 and `minReadyInstanceRatio` is 50, 50 is used to calculate the minimum number of surviving instances.The value description is as follows:
+     * 
      * * `-1`: Initialization value, indicating that percentages are not used.
      * * `0~100`: The unit is percentage, rounded up. For example, if it is set to 50%, if there are currently 5 instances, the minimum number of surviving instances is 3.
      * 
@@ -588,6 +596,21 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * The RAM role for the identity authentication service. You must create an OpenID Connect (OIDC) identity provider and an identity provider role in the same region in advance. For more information, see [Create an OIDC identity provider](https://www.alibabacloud.com/help/en/ram/developer-reference/api-ims-2019-08-15-createoidcprovider) and [Create a role-based SSO identity provider](https://www.alibabacloud.com/help/en/ram/developer-reference/api-ims-2019-08-15-createsamlprovider).
+     * 
+     */
+    @Import(name="oidcRoleName")
+    private @Nullable Output<String> oidcRoleName;
+
+    /**
+     * @return The RAM role for the identity authentication service. You must create an OpenID Connect (OIDC) identity provider and an identity provider role in the same region in advance. For more information, see [Create an OIDC identity provider](https://www.alibabacloud.com/help/en/ram/developer-reference/api-ims-2019-08-15-createoidcprovider) and [Create a role-based SSO identity provider](https://www.alibabacloud.com/help/en/ram/developer-reference/api-ims-2019-08-15-createsamlprovider).
+     * 
+     */
+    public Optional<Output<String>> oidcRoleName() {
+        return Optional.ofNullable(this.oidcRoleName);
+    }
+
+    /**
      * OSS AccessKey ID.
      * 
      */
@@ -618,7 +641,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * OSS mount description information. **NOTE:** Field `ossMountDescs` has been deprecated from provider version 1.211.0. New field `ossMountDescsV2` instead.
+     * OSS mount description information. Use `ossMountDescsV2` instead. This parameter conflicts with `ossMountDescsV2`.
      * 
      * @deprecated Field `ossMountDescs` has been deprecated from provider version 1.211.0. New field `ossMountDescsV2` instead.
      * 
@@ -628,7 +651,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> ossMountDescs;
 
     /**
-     * @return OSS mount description information. **NOTE:** Field `ossMountDescs` has been deprecated from provider version 1.211.0. New field `ossMountDescsV2` instead.
+     * @return OSS mount description information. Use `ossMountDescsV2` instead. This parameter conflicts with `ossMountDescsV2`.
      * 
      * @deprecated Field `ossMountDescs` has been deprecated from provider version 1.211.0. New field `ossMountDescsV2` instead.
      * 
@@ -639,14 +662,14 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The description of the mounted Object Storage Service (OSS) bucket. See `ossMountDescsV2` below.
+     * The description of the mounted Object Storage Service (OSS) bucket. See `ossMountDescsV2` below. This parameter conflicts with `ossMountDescs`.
      * 
      */
     @Import(name="ossMountDescsV2s")
     private @Nullable Output<List<ApplicationOssMountDescsV2Args>> ossMountDescsV2s;
 
     /**
-     * @return The description of the mounted Object Storage Service (OSS) bucket. See `ossMountDescsV2` below.
+     * @return The description of the mounted Object Storage Service (OSS) bucket. See `ossMountDescsV2` below. This parameter conflicts with `ossMountDescs`.
      * 
      */
     public Optional<Output<List<ApplicationOssMountDescsV2Args>>> ossMountDescsV2s() {
@@ -729,14 +752,14 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * PHP configuration file content.
+     * The content of the PHP configuration file that is mounted at `phpConfigLocation`, in `key=value` format. For example, `k1=v1`.
      * 
      */
     @Import(name="phpConfig")
     private @Nullable Output<String> phpConfig;
 
     /**
-     * @return PHP configuration file content.
+     * @return The content of the PHP configuration file that is mounted at `phpConfigLocation`, in `key=value` format. For example, `k1=v1`.
      * 
      */
     public Optional<Output<String>> phpConfig() {
@@ -759,7 +782,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Execute the script after startup, the format is like: {`exec`:{`command`:[`cat`,&#34;/etc/group&#34;]}}. **NOTE:** Field `postStart` has been deprecated from provider version 1.211.0. New field `postStartV2` instead.
+     * Execute the script after startup, the format is like: {`exec`:{`command`:[`cat`,&#34;/etc/group&#34;]}}. Use `postStartV2` instead. This parameter conflicts with `postStartV2`.
      * 
      * @deprecated Field `postStart` has been deprecated from provider version 1.211.0. New field `postStartV2` instead.
      * 
@@ -769,7 +792,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> postStart;
 
     /**
-     * @return Execute the script after startup, the format is like: {`exec`:{`command`:[`cat`,&#34;/etc/group&#34;]}}. **NOTE:** Field `postStart` has been deprecated from provider version 1.211.0. New field `postStartV2` instead.
+     * @return Execute the script after startup, the format is like: {`exec`:{`command`:[`cat`,&#34;/etc/group&#34;]}}. Use `postStartV2` instead. This parameter conflicts with `postStartV2`.
      * 
      * @deprecated Field `postStart` has been deprecated from provider version 1.211.0. New field `postStartV2` instead.
      * 
@@ -780,14 +803,14 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The script that is run immediately after the container is started. See `postStartV2` below.
+     * The script that is run immediately after the container is started. See `postStartV2` below. This parameter conflicts with `postStart`.
      * 
      */
     @Import(name="postStartV2")
     private @Nullable Output<ApplicationPostStartV2Args> postStartV2;
 
     /**
-     * @return The script that is run immediately after the container is started. See `postStartV2` below.
+     * @return The script that is run immediately after the container is started. See `postStartV2` below. This parameter conflicts with `postStart`.
      * 
      */
     public Optional<Output<ApplicationPostStartV2Args>> postStartV2() {
@@ -795,7 +818,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Execute the script before stopping, the format is like: {`exec`:{`command`:[`cat`,&#34;/etc/group&#34;]}}. **NOTE:** Field `preStop` has been deprecated from provider version 1.211.0. New field `preStopV2` instead.
+     * Execute the script before stopping, the format is like: {`exec`:{`command`:[`cat`,&#34;/etc/group&#34;]}}. Use `preStopV2` instead. This parameter conflicts with `preStopV2`.
      * 
      * @deprecated Field `preStop` has been deprecated from provider version 1.211.0. New field `preStopV2` instead.
      * 
@@ -805,7 +828,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> preStop;
 
     /**
-     * @return Execute the script before stopping, the format is like: {`exec`:{`command`:[`cat`,&#34;/etc/group&#34;]}}. **NOTE:** Field `preStop` has been deprecated from provider version 1.211.0. New field `preStopV2` instead.
+     * @return Execute the script before stopping, the format is like: {`exec`:{`command`:[`cat`,&#34;/etc/group&#34;]}}. Use `preStopV2` instead. This parameter conflicts with `preStopV2`.
      * 
      * @deprecated Field `preStop` has been deprecated from provider version 1.211.0. New field `preStopV2` instead.
      * 
@@ -816,14 +839,14 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The script that is run before the container is stopped. See `preStopV2` below.
+     * The script that is run before the container is stopped. See `preStopV2` below. This parameter conflicts with `preStop`.
      * 
      */
     @Import(name="preStopV2")
     private @Nullable Output<ApplicationPreStopV2Args> preStopV2;
 
     /**
-     * @return The script that is run before the container is stopped. See `preStopV2` below.
+     * @return The script that is run before the container is stopped. See `preStopV2` below. This parameter conflicts with `preStop`.
      * 
      */
     public Optional<Output<ApplicationPreStopV2Args>> preStopV2() {
@@ -861,8 +884,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Application startup status checks, containers that fail multiple health checks will be shut down and restarted. Containers that do not pass the health check will not receive SLB traffic. For example: {`exec`:{`command`:[`sh`,&#34;-c&#34;,&#34;cat /home/admin/start.sh&#34;]},`initialDelaySeconds`:30,`periodSeconds`:30,&#34;timeoutSeconds &#34;:2}. Valid values: `command`, `initialDelaySeconds`, `periodSeconds`, `timeoutSeconds`.
-     * **NOTE:** Field `readiness` has been deprecated from provider version 1.211.0. New field `readinessV2` instead.
+     * Application startup status checks, containers that fail multiple health checks will be shut down and restarted. Containers that do not pass the health check will not receive SLB traffic. For example: {`exec`:{`command`:[`sh`,&#34;-c&#34;,&#34;cat /home/admin/start.sh&#34;]},`initialDelaySeconds`:30,`periodSeconds`:30,&#34;timeoutSeconds &#34;:2}. Valid values: `command`, `initialDelaySeconds`, `periodSeconds`, `timeoutSeconds`. Use `readinessV2` instead. This parameter conflicts with `readinessV2`.
      * 
      * @deprecated Field `readiness` has been deprecated from provider version 1.211.0. New field `readinessV2` instead.
      * 
@@ -872,8 +894,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> readiness;
 
     /**
-     * @return Application startup status checks, containers that fail multiple health checks will be shut down and restarted. Containers that do not pass the health check will not receive SLB traffic. For example: {`exec`:{`command`:[`sh`,&#34;-c&#34;,&#34;cat /home/admin/start.sh&#34;]},`initialDelaySeconds`:30,`periodSeconds`:30,&#34;timeoutSeconds &#34;:2}. Valid values: `command`, `initialDelaySeconds`, `periodSeconds`, `timeoutSeconds`.
-     * **NOTE:** Field `readiness` has been deprecated from provider version 1.211.0. New field `readinessV2` instead.
+     * @return Application startup status checks, containers that fail multiple health checks will be shut down and restarted. Containers that do not pass the health check will not receive SLB traffic. For example: {`exec`:{`command`:[`sh`,&#34;-c&#34;,&#34;cat /home/admin/start.sh&#34;]},`initialDelaySeconds`:30,`periodSeconds`:30,&#34;timeoutSeconds &#34;:2}. Valid values: `command`, `initialDelaySeconds`, `periodSeconds`, `timeoutSeconds`. Use `readinessV2` instead. This parameter conflicts with `readinessV2`.
      * 
      * @deprecated Field `readiness` has been deprecated from provider version 1.211.0. New field `readinessV2` instead.
      * 
@@ -884,14 +905,14 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The readiness check settings of the container. If a container fails this health check multiple times, the container is stopped and then restarted. See `readinessV2` below.
+     * The readiness check settings of the container. If a container fails this health check multiple times, the container is stopped and then restarted. See `readinessV2` below. This parameter conflicts with `readiness`.
      * 
      */
     @Import(name="readinessV2")
     private @Nullable Output<ApplicationReadinessV2Args> readinessV2;
 
     /**
-     * @return The readiness check settings of the container. If a container fails this health check multiple times, the container is stopped and then restarted. See `readinessV2` below.
+     * @return The readiness check settings of the container. If a container fails this health check multiple times, the container is stopped and then restarted. See `readinessV2` below. This parameter conflicts with `readiness`.
      * 
      */
     public Optional<Output<ApplicationReadinessV2Args>> readinessV2() {
@@ -940,7 +961,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
      * - Using SAE automatically created SLS resources: [{&#34;logDir&#34;:&#34;&#34;,&#34;logType&#34;:&#34;stdout&#34;},{&#34;logDir&#34;:&#34;/tmp/a.log&#34;}].
      * - Using custom SLS resources: [{&#34;projectName&#34;:&#34;test-sls&#34;,&#34;logType&#34;:&#34;stdout&#34;,&#34;logDir&#34;:&#34;&#34;,&#34;logstoreName&#34;:&#34;sae&#34;,&#34;logtailName&#34;:&#34;&#34;},{&#34;projectName&#34;:&#34;test&#34;,&#34;logDir&#34;:&#34;/tmp/a.log&#34;,&#34;logstoreName&#34;:&#34;sae&#34;,&#34;logtailName&#34;:&#34;&#34;}].
      * 
-     * **NOTE:** Projects that are automatically created with applications will be deleted along with the application deletion. Therefore, when selecting existing projects, you cannot choose projects automatically created by SAE.
+     * &gt; **NOTE:** Projects that are automatically created with applications will be deleted along with the application deletion. Therefore, when selecting existing projects, you cannot choose projects automatically created by SAE.
      * 
      */
     @Import(name="slsConfigs")
@@ -958,7 +979,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
      * - Using SAE automatically created SLS resources: [{&#34;logDir&#34;:&#34;&#34;,&#34;logType&#34;:&#34;stdout&#34;},{&#34;logDir&#34;:&#34;/tmp/a.log&#34;}].
      * - Using custom SLS resources: [{&#34;projectName&#34;:&#34;test-sls&#34;,&#34;logType&#34;:&#34;stdout&#34;,&#34;logDir&#34;:&#34;&#34;,&#34;logstoreName&#34;:&#34;sae&#34;,&#34;logtailName&#34;:&#34;&#34;},{&#34;projectName&#34;:&#34;test&#34;,&#34;logDir&#34;:&#34;/tmp/a.log&#34;,&#34;logstoreName&#34;:&#34;sae&#34;,&#34;logtailName&#34;:&#34;&#34;}].
      * 
-     * **NOTE:** Projects that are automatically created with applications will be deleted along with the application deletion. Therefore, when selecting existing projects, you cannot choose projects automatically created by SAE.
+     * &gt; **NOTE:** Projects that are automatically created with applications will be deleted along with the application deletion. Therefore, when selecting existing projects, you cannot choose projects automatically created by SAE.
      * 
      */
     public Optional<Output<String>> slsConfigs() {
@@ -996,14 +1017,14 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Graceful offline timeout, the default is 30, the unit is seconds. The value range is 1~60. Valid values: [1,60].
+     * Graceful offline timeout, the default is 30, the unit is seconds. The value range is 1~60. Valid values: `1`, `60`.
      * 
      */
     @Import(name="terminationGracePeriodSeconds")
     private @Nullable Output<Integer> terminationGracePeriodSeconds;
 
     /**
-     * @return Graceful offline timeout, the default is 30, the unit is seconds. The value range is 1~60. Valid values: [1,60].
+     * @return Graceful offline timeout, the default is 30, the unit is seconds. The value range is 1~60. Valid values: `1`, `60`.
      * 
      */
     public Optional<Output<Integer>> terminationGracePeriodSeconds() {
@@ -1026,8 +1047,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Tomcat file configuration, set to &#34;{}&#34; means to delete the configuration:  useDefaultConfig: Whether to use a custom configuration, if it is true, it means that the custom configuration is not used; if it is false, it means that the custom configuration is used. If you do not use custom configuration, the following parameter configuration will not take effect.  contextInputType: Select the access path of the application.  war: No need to fill in the custom path, the access path of the application is the WAR package name. root: No need to fill in the custom path, the access path of the application is /. custom: You need to fill in the custom path in the custom path below. contextPath: custom path, this parameter only needs to be configured when the contextInputType type is custom.  httpPort: The port range is 1024~65535. Ports less than 1024 need Root permission to operate. Because the container is configured with Admin permissions, please fill in a port greater than 1024. If not configured, the default is 8080. maxThreads: Configure the number of connections in the connection pool, the default size is 400. uriEncoding: Tomcat encoding format, including UTF-8, ISO-8859-1, GBK and GB2312. If not set, the default is ISO-8859-1. useBodyEncoding: Whether to use BodyEncoding for URL. Valid values: `contextInputType`, `contextPath`, `httpPort`, `maxThreads`, `uriEncoding`, `useBodyEncoding`, `useDefaultConfig`.
-     * **NOTE:** Field `tomcatConfig` has been deprecated from provider version 1.211.0. New field `tomcatConfigV2` instead.
+     * Tomcat file configuration, set to &#34;{}&#34; means to delete the configuration:  useDefaultConfig: Whether to use a custom configuration, if it is true, it means that the custom configuration is not used; if it is false, it means that the custom configuration is used. If you do not use custom configuration, the following parameter configuration will not take effect.  contextInputType: Select the access path of the application.  war: No need to fill in the custom path, the access path of the application is the WAR package name. root: No need to fill in the custom path, the access path of the application is /. custom: You need to fill in the custom path in the custom path below. contextPath: custom path, this parameter only needs to be configured when the contextInputType type is custom.  httpPort: The port range is 1024~65535. Ports less than 1024 need Root permission to operate. Because the container is configured with Admin permissions, please fill in a port greater than 1024. If not configured, the default is 8080. maxThreads: Configure the number of connections in the connection pool, the default size is 400. uriEncoding: Tomcat encoding format, including UTF-8, ISO-8859-1, GBK and GB2312. If not set, the default is ISO-8859-1. useBodyEncoding: Whether to use BodyEncoding for URL. Valid values: `contextInputType`, `contextPath`, `httpPort`, `maxThreads`, `uriEncoding`, `useBodyEncoding`, `useDefaultConfig`. Use `tomcatConfigV2` instead. This parameter conflicts with `tomcatConfigV2`.
      * 
      * @deprecated Field `tomcatConfig` has been deprecated from provider version 1.211.0. New field `tomcatConfigV2` instead.
      * 
@@ -1037,8 +1057,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> tomcatConfig;
 
     /**
-     * @return Tomcat file configuration, set to &#34;{}&#34; means to delete the configuration:  useDefaultConfig: Whether to use a custom configuration, if it is true, it means that the custom configuration is not used; if it is false, it means that the custom configuration is used. If you do not use custom configuration, the following parameter configuration will not take effect.  contextInputType: Select the access path of the application.  war: No need to fill in the custom path, the access path of the application is the WAR package name. root: No need to fill in the custom path, the access path of the application is /. custom: You need to fill in the custom path in the custom path below. contextPath: custom path, this parameter only needs to be configured when the contextInputType type is custom.  httpPort: The port range is 1024~65535. Ports less than 1024 need Root permission to operate. Because the container is configured with Admin permissions, please fill in a port greater than 1024. If not configured, the default is 8080. maxThreads: Configure the number of connections in the connection pool, the default size is 400. uriEncoding: Tomcat encoding format, including UTF-8, ISO-8859-1, GBK and GB2312. If not set, the default is ISO-8859-1. useBodyEncoding: Whether to use BodyEncoding for URL. Valid values: `contextInputType`, `contextPath`, `httpPort`, `maxThreads`, `uriEncoding`, `useBodyEncoding`, `useDefaultConfig`.
-     * **NOTE:** Field `tomcatConfig` has been deprecated from provider version 1.211.0. New field `tomcatConfigV2` instead.
+     * @return Tomcat file configuration, set to &#34;{}&#34; means to delete the configuration:  useDefaultConfig: Whether to use a custom configuration, if it is true, it means that the custom configuration is not used; if it is false, it means that the custom configuration is used. If you do not use custom configuration, the following parameter configuration will not take effect.  contextInputType: Select the access path of the application.  war: No need to fill in the custom path, the access path of the application is the WAR package name. root: No need to fill in the custom path, the access path of the application is /. custom: You need to fill in the custom path in the custom path below. contextPath: custom path, this parameter only needs to be configured when the contextInputType type is custom.  httpPort: The port range is 1024~65535. Ports less than 1024 need Root permission to operate. Because the container is configured with Admin permissions, please fill in a port greater than 1024. If not configured, the default is 8080. maxThreads: Configure the number of connections in the connection pool, the default size is 400. uriEncoding: Tomcat encoding format, including UTF-8, ISO-8859-1, GBK and GB2312. If not set, the default is ISO-8859-1. useBodyEncoding: Whether to use BodyEncoding for URL. Valid values: `contextInputType`, `contextPath`, `httpPort`, `maxThreads`, `uriEncoding`, `useBodyEncoding`, `useDefaultConfig`. Use `tomcatConfigV2` instead. This parameter conflicts with `tomcatConfigV2`.
      * 
      * @deprecated Field `tomcatConfig` has been deprecated from provider version 1.211.0. New field `tomcatConfigV2` instead.
      * 
@@ -1049,14 +1068,14 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The Tomcat configuration. See `tomcatConfigV2` below.
+     * The Tomcat configuration. See `tomcatConfigV2` below. This parameter conflicts with `tomcatConfig`.
      * 
      */
     @Import(name="tomcatConfigV2")
     private @Nullable Output<ApplicationTomcatConfigV2Args> tomcatConfigV2;
 
     /**
-     * @return The Tomcat configuration. See `tomcatConfigV2` below.
+     * @return The Tomcat configuration. See `tomcatConfigV2` below. This parameter conflicts with `tomcatConfig`.
      * 
      */
     public Optional<Output<ApplicationTomcatConfigV2Args>> tomcatConfigV2() {
@@ -1064,7 +1083,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The update strategy. **NOTE:** Field `updateStrategy` has been deprecated from provider version 1.211.0. New field `updateStrategyV2` instead.
+     * The update strategy. Use `updateStrategyV2` instead. This parameter conflicts with `updateStrategyV2`.
      * 
      * @deprecated Field `updateStrategy` has been deprecated from provider version 1.211.0. New field `updateStrategyV2` instead.
      * 
@@ -1074,7 +1093,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> updateStrategy;
 
     /**
-     * @return The update strategy. **NOTE:** Field `updateStrategy` has been deprecated from provider version 1.211.0. New field `updateStrategyV2` instead.
+     * @return The update strategy. Use `updateStrategyV2` instead. This parameter conflicts with `updateStrategyV2`.
      * 
      * @deprecated Field `updateStrategy` has been deprecated from provider version 1.211.0. New field `updateStrategyV2` instead.
      * 
@@ -1085,14 +1104,14 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The release policy. See `updateStrategyV2` below.
+     * The release policy. See `updateStrategyV2` below. This parameter conflicts with `updateStrategy`.
      * 
      */
     @Import(name="updateStrategyV2")
     private @Nullable Output<ApplicationUpdateStrategyV2Args> updateStrategyV2;
 
     /**
-     * @return The release policy. See `updateStrategyV2` below.
+     * @return The release policy. See `updateStrategyV2` below. This parameter conflicts with `updateStrategy`.
      * 
      */
     public Optional<Output<ApplicationUpdateStrategyV2Args>> updateStrategyV2() {
@@ -1115,14 +1134,18 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The vswitch id. **NOTE:** From version 1.211.0, `vswitchId` can be modified.
+     * The vswitch id.
+     * 
+     * &gt; **NOTE:** From version 1.211.0, `vswitchId` can be modified.
      * 
      */
     @Import(name="vswitchId")
     private @Nullable Output<String> vswitchId;
 
     /**
-     * @return The vswitch id. **NOTE:** From version 1.211.0, `vswitchId` can be modified.
+     * @return The vswitch id.
+     * 
+     * &gt; **NOTE:** From version 1.211.0, `vswitchId` can be modified.
      * 
      */
     public Optional<Output<String>> vswitchId() {
@@ -1197,6 +1220,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         this.minReadyInstances = $.minReadyInstances;
         this.namespaceId = $.namespaceId;
         this.nasConfigs = $.nasConfigs;
+        this.oidcRoleName = $.oidcRoleName;
         this.ossAkId = $.ossAkId;
         this.ossAkSecret = $.ossAkSecret;
         this.ossMountDescs = $.ossMountDescs;
@@ -1252,7 +1276,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param acrAssumeRoleArn The ARN of the RAM role required when pulling images across accounts. Only necessary if the imageUrl is pointing to an ACR EE instance.
+         * @param acrAssumeRoleArn The ARN of the RAM role required when pulling images across accounts. Only necessary if the `imageUrl` is pointing to an ACR EE instance.
          * 
          * @return builder
          * 
@@ -1263,7 +1287,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param acrAssumeRoleArn The ARN of the RAM role required when pulling images across accounts. Only necessary if the imageUrl is pointing to an ACR EE instance.
+         * @param acrAssumeRoleArn The ARN of the RAM role required when pulling images across accounts. Only necessary if the `imageUrl` is pointing to an ACR EE instance.
          * 
          * @return builder
          * 
@@ -1273,7 +1297,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param acrInstanceId The ID of the ACR EE instance. Only necessary if the imageUrl is pointing to an ACR EE instance.
+         * @param acrInstanceId The ID of the ACR EE instance. Only necessary if the `imageUrl` is pointing to an ACR EE instance.
          * 
          * @return builder
          * 
@@ -1284,7 +1308,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param acrInstanceId The ID of the ACR EE instance. Only necessary if the imageUrl is pointing to an ACR EE instance.
+         * @param acrInstanceId The ID of the ACR EE instance. Only necessary if the `imageUrl` is pointing to an ACR EE instance.
          * 
          * @return builder
          * 
@@ -1294,7 +1318,9 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param appDescription Application description information. No more than 1024 characters. **NOTE:** From version 1.211.0, `appDescription` can be modified.
+         * @param appDescription Application description information. No more than 1024 characters.
+         * 
+         * &gt; **NOTE:** From version 1.211.0, `appDescription` can be modified.
          * 
          * @return builder
          * 
@@ -1305,7 +1331,9 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param appDescription Application description information. No more than 1024 characters. **NOTE:** From version 1.211.0, `appDescription` can be modified.
+         * @param appDescription Application description information. No more than 1024 characters.
+         * 
+         * &gt; **NOTE:** From version 1.211.0, `appDescription` can be modified.
          * 
          * @return builder
          * 
@@ -1441,7 +1469,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param commandArgs Mirror startup command parameters. The parameters required for the above start command. For example: 1d. **NOTE:** Field `commandArgs` has been deprecated from provider version 1.211.0. New field `commandArgsV2` instead.
+         * @param commandArgs Mirror startup command parameters. The parameters required for the above start command. For example: 1d. Use `commandArgsV2` instead. This parameter conflicts with `commandArgsV2`.
          * 
          * @return builder
          * 
@@ -1455,7 +1483,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param commandArgs Mirror startup command parameters. The parameters required for the above start command. For example: 1d. **NOTE:** Field `commandArgs` has been deprecated from provider version 1.211.0. New field `commandArgsV2` instead.
+         * @param commandArgs Mirror startup command parameters. The parameters required for the above start command. For example: 1d. Use `commandArgsV2` instead. This parameter conflicts with `commandArgsV2`.
          * 
          * @return builder
          * 
@@ -1468,7 +1496,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param commandArgsV2s The parameters of the image startup command.
+         * @param commandArgsV2s The parameters of the image startup command. This parameter conflicts with `commandArgs`.
          * 
          * @return builder
          * 
@@ -1479,7 +1507,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param commandArgsV2s The parameters of the image startup command.
+         * @param commandArgsV2s The parameters of the image startup command. This parameter conflicts with `commandArgs`.
          * 
          * @return builder
          * 
@@ -1489,7 +1517,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param commandArgsV2s The parameters of the image startup command.
+         * @param commandArgsV2s The parameters of the image startup command. This parameter conflicts with `commandArgs`.
          * 
          * @return builder
          * 
@@ -1499,7 +1527,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param configMapMountDesc ConfigMap mount description. **NOTE:** Field `configMapMountDesc` has been deprecated from provider version 1.211.0. New field `configMapMountDescV2` instead.
+         * @param configMapMountDesc ConfigMap mount description. Use `configMapMountDescV2` instead. This parameter conflicts with `configMapMountDescV2`.
          * 
          * @return builder
          * 
@@ -1513,7 +1541,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param configMapMountDesc ConfigMap mount description. **NOTE:** Field `configMapMountDesc` has been deprecated from provider version 1.211.0. New field `configMapMountDescV2` instead.
+         * @param configMapMountDesc ConfigMap mount description. Use `configMapMountDescV2` instead. This parameter conflicts with `configMapMountDescV2`.
          * 
          * @return builder
          * 
@@ -1526,7 +1554,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param configMapMountDescV2s The description of the ConfigMap that is mounted to the application. A ConfigMap that is created on the ConfigMaps page of a namespace is used to inject configurations into containers. See `configMapMountDescV2` below.
+         * @param configMapMountDescV2s The description of the ConfigMap that is mounted to the application. A ConfigMap that is created on the ConfigMaps page of a namespace is used to inject configurations into containers. See `configMapMountDescV2` below. This parameter conflicts with `configMapMountDesc`.
          * 
          * @return builder
          * 
@@ -1537,7 +1565,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param configMapMountDescV2s The description of the ConfigMap that is mounted to the application. A ConfigMap that is created on the ConfigMaps page of a namespace is used to inject configurations into containers. See `configMapMountDescV2` below.
+         * @param configMapMountDescV2s The description of the ConfigMap that is mounted to the application. A ConfigMap that is created on the ConfigMaps page of a namespace is used to inject configurations into containers. See `configMapMountDescV2` below. This parameter conflicts with `configMapMountDesc`.
          * 
          * @return builder
          * 
@@ -1547,7 +1575,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param configMapMountDescV2s The description of the ConfigMap that is mounted to the application. A ConfigMap that is created on the ConfigMaps page of a namespace is used to inject configurations into containers. See `configMapMountDescV2` below.
+         * @param configMapMountDescV2s The description of the ConfigMap that is mounted to the application. A ConfigMap that is created on the ConfigMaps page of a namespace is used to inject configurations into containers. See `configMapMountDescV2` below. This parameter conflicts with `configMapMountDesc`.
          * 
          * @return builder
          * 
@@ -1578,7 +1606,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param customHostAlias Custom host mapping in the container. For example: [{`hostName`:`samplehost`,`ip`:`127.0.0.1`}]. **NOTE:** Field `customHostAlias` has been deprecated from provider version 1.211.0. New field `customHostAliasV2` instead.
+         * @param customHostAlias Custom host mapping in the container. For example: [{`hostName`:`samplehost`,`ip`:`127.0.0.1`}]. Use `customHostAliasV2` instead. This parameter conflicts with `customHostAliasV2`.
          * 
          * @return builder
          * 
@@ -1592,7 +1620,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param customHostAlias Custom host mapping in the container. For example: [{`hostName`:`samplehost`,`ip`:`127.0.0.1`}]. **NOTE:** Field `customHostAlias` has been deprecated from provider version 1.211.0. New field `customHostAliasV2` instead.
+         * @param customHostAlias Custom host mapping in the container. For example: [{`hostName`:`samplehost`,`ip`:`127.0.0.1`}]. Use `customHostAliasV2` instead. This parameter conflicts with `customHostAliasV2`.
          * 
          * @return builder
          * 
@@ -1605,7 +1633,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param customHostAliasV2s The custom mapping between the hostname and IP address in the container. See `customHostAliasV2` below.
+         * @param customHostAliasV2s The custom mapping between the hostname and IP address in the container. See `customHostAliasV2` below. This parameter conflicts with `customHostAlias`.
          * 
          * @return builder
          * 
@@ -1616,7 +1644,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param customHostAliasV2s The custom mapping between the hostname and IP address in the container. See `customHostAliasV2` below.
+         * @param customHostAliasV2s The custom mapping between the hostname and IP address in the container. See `customHostAliasV2` below. This parameter conflicts with `customHostAlias`.
          * 
          * @return builder
          * 
@@ -1626,7 +1654,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param customHostAliasV2s The custom mapping between the hostname and IP address in the container. See `customHostAliasV2` below.
+         * @param customHostAliasV2s The custom mapping between the hostname and IP address in the container. See `customHostAliasV2` below. This parameter conflicts with `customHostAlias`.
          * 
          * @return builder
          * 
@@ -1720,7 +1748,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param envs Container environment variable parameters. For example,`	[{&#34;name&#34;:&#34;envtmp&#34;,&#34;value&#34;:&#34;0&#34;}]`. The value description is as follows:
+         * @param envs Container environment variable parameters. For example, `[{&#34;name&#34;:&#34;envtmp&#34;,&#34;value&#34;:&#34;0&#34;}]`. See `envs` below.
          * 
          * @return builder
          * 
@@ -1731,7 +1759,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param envs Container environment variable parameters. For example,`	[{&#34;name&#34;:&#34;envtmp&#34;,&#34;value&#34;:&#34;0&#34;}]`. The value description is as follows:
+         * @param envs Container environment variable parameters. For example, `[{&#34;name&#34;:&#34;envtmp&#34;,&#34;value&#34;:&#34;0&#34;}]`. See `envs` below.
          * 
          * @return builder
          * 
@@ -1783,7 +1811,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param jarStartArgs The JAR package starts application parameters. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS &#34;$package_path&#34; $JarStartArgs.
+         * @param jarStartArgs The JAR package starts application parameters. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS &#34;$`packagePath`&#34; $JarStartArgs.
          * 
          * @return builder
          * 
@@ -1794,7 +1822,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param jarStartArgs The JAR package starts application parameters. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS &#34;$package_path&#34; $JarStartArgs.
+         * @param jarStartArgs The JAR package starts application parameters. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS &#34;$`packagePath`&#34; $JarStartArgs.
          * 
          * @return builder
          * 
@@ -1804,7 +1832,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param jarStartOptions The JAR package starts the application option. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS &#34;$package_path&#34; $JarStartArgs.
+         * @param jarStartOptions The JAR package starts the application option. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS &#34;$`packagePath`&#34; $JarStartArgs.
          * 
          * @return builder
          * 
@@ -1815,7 +1843,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param jarStartOptions The JAR package starts the application option. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS &#34;$package_path&#34; $JarStartArgs.
+         * @param jarStartOptions The JAR package starts the application option. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS &#34;$`packagePath`&#34; $JarStartArgs.
          * 
          * @return builder
          * 
@@ -1867,8 +1895,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param liveness Container health check. Containers that fail the health check will be shut down and restored. Currently, only the method of issuing commands in the container is supported.
-         * **NOTE:** Field `liveness` has been deprecated from provider version 1.211.0. New field `livenessV2` instead.
+         * @param liveness Container health check. Containers that fail the health check will be shut down and restored. Currently, only the method of issuing commands in the container is supported. Use `livenessV2` instead. This parameter conflicts with `livenessV2`.
          * 
          * @return builder
          * 
@@ -1882,8 +1909,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param liveness Container health check. Containers that fail the health check will be shut down and restored. Currently, only the method of issuing commands in the container is supported.
-         * **NOTE:** Field `liveness` has been deprecated from provider version 1.211.0. New field `livenessV2` instead.
+         * @param liveness Container health check. Containers that fail the health check will be shut down and restored. Currently, only the method of issuing commands in the container is supported. Use `livenessV2` instead. This parameter conflicts with `livenessV2`.
          * 
          * @return builder
          * 
@@ -1896,7 +1922,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param livenessV2 The liveness check settings of the container. See `livenessV2` below.
+         * @param livenessV2 The liveness check settings of the container. See `livenessV2` below. This parameter conflicts with `liveness`.
          * 
          * @return builder
          * 
@@ -1907,7 +1933,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param livenessV2 The liveness check settings of the container. See `livenessV2` below.
+         * @param livenessV2 The liveness check settings of the container. See `livenessV2` below. This parameter conflicts with `liveness`.
          * 
          * @return builder
          * 
@@ -1959,7 +1985,10 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param minReadyInstanceRatio Minimum Survival Instance Percentage. **NOTE:** When `minReadyInstances` and `minReadyInstanceRatio` are passed at the same time, and the value of `minReadyInstanceRatio` is not -1, the `minReadyInstanceRatio` parameter shall prevail. Assuming that `minReadyInstances` is 5 and `minReadyInstanceRatio` is 50, 50 is used to calculate the minimum number of surviving instances.The value description is as follows:
+         * @param minReadyInstanceRatio Minimum Survival Instance Percentage.
+         * 
+         * &gt; **NOTE:** When `minReadyInstances` and `minReadyInstanceRatio` are passed at the same time, and the value of `minReadyInstanceRatio` is not -1, the `minReadyInstanceRatio` parameter shall prevail. Assuming that `minReadyInstances` is 5 and `minReadyInstanceRatio` is 50, 50 is used to calculate the minimum number of surviving instances.The value description is as follows:
+         * 
          * * `-1`: Initialization value, indicating that percentages are not used.
          * * `0~100`: The unit is percentage, rounded up. For example, if it is set to 50%, if there are currently 5 instances, the minimum number of surviving instances is 3.
          * 
@@ -1972,7 +2001,10 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param minReadyInstanceRatio Minimum Survival Instance Percentage. **NOTE:** When `minReadyInstances` and `minReadyInstanceRatio` are passed at the same time, and the value of `minReadyInstanceRatio` is not -1, the `minReadyInstanceRatio` parameter shall prevail. Assuming that `minReadyInstances` is 5 and `minReadyInstanceRatio` is 50, 50 is used to calculate the minimum number of surviving instances.The value description is as follows:
+         * @param minReadyInstanceRatio Minimum Survival Instance Percentage.
+         * 
+         * &gt; **NOTE:** When `minReadyInstances` and `minReadyInstanceRatio` are passed at the same time, and the value of `minReadyInstanceRatio` is not -1, the `minReadyInstanceRatio` parameter shall prevail. Assuming that `minReadyInstances` is 5 and `minReadyInstanceRatio` is 50, 50 is used to calculate the minimum number of surviving instances.The value description is as follows:
+         * 
          * * `-1`: Initialization value, indicating that percentages are not used.
          * * `0~100`: The unit is percentage, rounded up. For example, if it is set to 50%, if there are currently 5 instances, the minimum number of surviving instances is 3.
          * 
@@ -2057,6 +2089,27 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
+         * @param oidcRoleName The RAM role for the identity authentication service. You must create an OpenID Connect (OIDC) identity provider and an identity provider role in the same region in advance. For more information, see [Create an OIDC identity provider](https://www.alibabacloud.com/help/en/ram/developer-reference/api-ims-2019-08-15-createoidcprovider) and [Create a role-based SSO identity provider](https://www.alibabacloud.com/help/en/ram/developer-reference/api-ims-2019-08-15-createsamlprovider).
+         * 
+         * @return builder
+         * 
+         */
+        public Builder oidcRoleName(@Nullable Output<String> oidcRoleName) {
+            $.oidcRoleName = oidcRoleName;
+            return this;
+        }
+
+        /**
+         * @param oidcRoleName The RAM role for the identity authentication service. You must create an OpenID Connect (OIDC) identity provider and an identity provider role in the same region in advance. For more information, see [Create an OIDC identity provider](https://www.alibabacloud.com/help/en/ram/developer-reference/api-ims-2019-08-15-createoidcprovider) and [Create a role-based SSO identity provider](https://www.alibabacloud.com/help/en/ram/developer-reference/api-ims-2019-08-15-createsamlprovider).
+         * 
+         * @return builder
+         * 
+         */
+        public Builder oidcRoleName(String oidcRoleName) {
+            return oidcRoleName(Output.of(oidcRoleName));
+        }
+
+        /**
          * @param ossAkId OSS AccessKey ID.
          * 
          * @return builder
@@ -2099,7 +2152,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ossMountDescs OSS mount description information. **NOTE:** Field `ossMountDescs` has been deprecated from provider version 1.211.0. New field `ossMountDescsV2` instead.
+         * @param ossMountDescs OSS mount description information. Use `ossMountDescsV2` instead. This parameter conflicts with `ossMountDescsV2`.
          * 
          * @return builder
          * 
@@ -2113,7 +2166,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ossMountDescs OSS mount description information. **NOTE:** Field `ossMountDescs` has been deprecated from provider version 1.211.0. New field `ossMountDescsV2` instead.
+         * @param ossMountDescs OSS mount description information. Use `ossMountDescsV2` instead. This parameter conflicts with `ossMountDescsV2`.
          * 
          * @return builder
          * 
@@ -2126,7 +2179,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ossMountDescsV2s The description of the mounted Object Storage Service (OSS) bucket. See `ossMountDescsV2` below.
+         * @param ossMountDescsV2s The description of the mounted Object Storage Service (OSS) bucket. See `ossMountDescsV2` below. This parameter conflicts with `ossMountDescs`.
          * 
          * @return builder
          * 
@@ -2137,7 +2190,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ossMountDescsV2s The description of the mounted Object Storage Service (OSS) bucket. See `ossMountDescsV2` below.
+         * @param ossMountDescsV2s The description of the mounted Object Storage Service (OSS) bucket. See `ossMountDescsV2` below. This parameter conflicts with `ossMountDescs`.
          * 
          * @return builder
          * 
@@ -2147,7 +2200,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ossMountDescsV2s The description of the mounted Object Storage Service (OSS) bucket. See `ossMountDescsV2` below.
+         * @param ossMountDescsV2s The description of the mounted Object Storage Service (OSS) bucket. See `ossMountDescsV2` below. This parameter conflicts with `ossMountDescs`.
          * 
          * @return builder
          * 
@@ -2262,7 +2315,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param phpConfig PHP configuration file content.
+         * @param phpConfig The content of the PHP configuration file that is mounted at `phpConfigLocation`, in `key=value` format. For example, `k1=v1`.
          * 
          * @return builder
          * 
@@ -2273,7 +2326,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param phpConfig PHP configuration file content.
+         * @param phpConfig The content of the PHP configuration file that is mounted at `phpConfigLocation`, in `key=value` format. For example, `k1=v1`.
          * 
          * @return builder
          * 
@@ -2304,7 +2357,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param postStart Execute the script after startup, the format is like: {`exec`:{`command`:[`cat`,&#34;/etc/group&#34;]}}. **NOTE:** Field `postStart` has been deprecated from provider version 1.211.0. New field `postStartV2` instead.
+         * @param postStart Execute the script after startup, the format is like: {`exec`:{`command`:[`cat`,&#34;/etc/group&#34;]}}. Use `postStartV2` instead. This parameter conflicts with `postStartV2`.
          * 
          * @return builder
          * 
@@ -2318,7 +2371,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param postStart Execute the script after startup, the format is like: {`exec`:{`command`:[`cat`,&#34;/etc/group&#34;]}}. **NOTE:** Field `postStart` has been deprecated from provider version 1.211.0. New field `postStartV2` instead.
+         * @param postStart Execute the script after startup, the format is like: {`exec`:{`command`:[`cat`,&#34;/etc/group&#34;]}}. Use `postStartV2` instead. This parameter conflicts with `postStartV2`.
          * 
          * @return builder
          * 
@@ -2331,7 +2384,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param postStartV2 The script that is run immediately after the container is started. See `postStartV2` below.
+         * @param postStartV2 The script that is run immediately after the container is started. See `postStartV2` below. This parameter conflicts with `postStart`.
          * 
          * @return builder
          * 
@@ -2342,7 +2395,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param postStartV2 The script that is run immediately after the container is started. See `postStartV2` below.
+         * @param postStartV2 The script that is run immediately after the container is started. See `postStartV2` below. This parameter conflicts with `postStart`.
          * 
          * @return builder
          * 
@@ -2352,7 +2405,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param preStop Execute the script before stopping, the format is like: {`exec`:{`command`:[`cat`,&#34;/etc/group&#34;]}}. **NOTE:** Field `preStop` has been deprecated from provider version 1.211.0. New field `preStopV2` instead.
+         * @param preStop Execute the script before stopping, the format is like: {`exec`:{`command`:[`cat`,&#34;/etc/group&#34;]}}. Use `preStopV2` instead. This parameter conflicts with `preStopV2`.
          * 
          * @return builder
          * 
@@ -2366,7 +2419,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param preStop Execute the script before stopping, the format is like: {`exec`:{`command`:[`cat`,&#34;/etc/group&#34;]}}. **NOTE:** Field `preStop` has been deprecated from provider version 1.211.0. New field `preStopV2` instead.
+         * @param preStop Execute the script before stopping, the format is like: {`exec`:{`command`:[`cat`,&#34;/etc/group&#34;]}}. Use `preStopV2` instead. This parameter conflicts with `preStopV2`.
          * 
          * @return builder
          * 
@@ -2379,7 +2432,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param preStopV2 The script that is run before the container is stopped. See `preStopV2` below.
+         * @param preStopV2 The script that is run before the container is stopped. See `preStopV2` below. This parameter conflicts with `preStop`.
          * 
          * @return builder
          * 
@@ -2390,7 +2443,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param preStopV2 The script that is run before the container is stopped. See `preStopV2` below.
+         * @param preStopV2 The script that is run before the container is stopped. See `preStopV2` below. This parameter conflicts with `preStop`.
          * 
          * @return builder
          * 
@@ -2442,8 +2495,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param readiness Application startup status checks, containers that fail multiple health checks will be shut down and restarted. Containers that do not pass the health check will not receive SLB traffic. For example: {`exec`:{`command`:[`sh`,&#34;-c&#34;,&#34;cat /home/admin/start.sh&#34;]},`initialDelaySeconds`:30,`periodSeconds`:30,&#34;timeoutSeconds &#34;:2}. Valid values: `command`, `initialDelaySeconds`, `periodSeconds`, `timeoutSeconds`.
-         * **NOTE:** Field `readiness` has been deprecated from provider version 1.211.0. New field `readinessV2` instead.
+         * @param readiness Application startup status checks, containers that fail multiple health checks will be shut down and restarted. Containers that do not pass the health check will not receive SLB traffic. For example: {`exec`:{`command`:[`sh`,&#34;-c&#34;,&#34;cat /home/admin/start.sh&#34;]},`initialDelaySeconds`:30,`periodSeconds`:30,&#34;timeoutSeconds &#34;:2}. Valid values: `command`, `initialDelaySeconds`, `periodSeconds`, `timeoutSeconds`. Use `readinessV2` instead. This parameter conflicts with `readinessV2`.
          * 
          * @return builder
          * 
@@ -2457,8 +2509,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param readiness Application startup status checks, containers that fail multiple health checks will be shut down and restarted. Containers that do not pass the health check will not receive SLB traffic. For example: {`exec`:{`command`:[`sh`,&#34;-c&#34;,&#34;cat /home/admin/start.sh&#34;]},`initialDelaySeconds`:30,`periodSeconds`:30,&#34;timeoutSeconds &#34;:2}. Valid values: `command`, `initialDelaySeconds`, `periodSeconds`, `timeoutSeconds`.
-         * **NOTE:** Field `readiness` has been deprecated from provider version 1.211.0. New field `readinessV2` instead.
+         * @param readiness Application startup status checks, containers that fail multiple health checks will be shut down and restarted. Containers that do not pass the health check will not receive SLB traffic. For example: {`exec`:{`command`:[`sh`,&#34;-c&#34;,&#34;cat /home/admin/start.sh&#34;]},`initialDelaySeconds`:30,`periodSeconds`:30,&#34;timeoutSeconds &#34;:2}. Valid values: `command`, `initialDelaySeconds`, `periodSeconds`, `timeoutSeconds`. Use `readinessV2` instead. This parameter conflicts with `readinessV2`.
          * 
          * @return builder
          * 
@@ -2471,7 +2522,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param readinessV2 The readiness check settings of the container. If a container fails this health check multiple times, the container is stopped and then restarted. See `readinessV2` below.
+         * @param readinessV2 The readiness check settings of the container. If a container fails this health check multiple times, the container is stopped and then restarted. See `readinessV2` below. This parameter conflicts with `readiness`.
          * 
          * @return builder
          * 
@@ -2482,7 +2533,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param readinessV2 The readiness check settings of the container. If a container fails this health check multiple times, the container is stopped and then restarted. See `readinessV2` below.
+         * @param readinessV2 The readiness check settings of the container. If a container fails this health check multiple times, the container is stopped and then restarted. See `readinessV2` below. This parameter conflicts with `readiness`.
          * 
          * @return builder
          * 
@@ -2545,7 +2596,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
          * - Using SAE automatically created SLS resources: [{&#34;logDir&#34;:&#34;&#34;,&#34;logType&#34;:&#34;stdout&#34;},{&#34;logDir&#34;:&#34;/tmp/a.log&#34;}].
          * - Using custom SLS resources: [{&#34;projectName&#34;:&#34;test-sls&#34;,&#34;logType&#34;:&#34;stdout&#34;,&#34;logDir&#34;:&#34;&#34;,&#34;logstoreName&#34;:&#34;sae&#34;,&#34;logtailName&#34;:&#34;&#34;},{&#34;projectName&#34;:&#34;test&#34;,&#34;logDir&#34;:&#34;/tmp/a.log&#34;,&#34;logstoreName&#34;:&#34;sae&#34;,&#34;logtailName&#34;:&#34;&#34;}].
          * 
-         * **NOTE:** Projects that are automatically created with applications will be deleted along with the application deletion. Therefore, when selecting existing projects, you cannot choose projects automatically created by SAE.
+         * &gt; **NOTE:** Projects that are automatically created with applications will be deleted along with the application deletion. Therefore, when selecting existing projects, you cannot choose projects automatically created by SAE.
          * 
          * @return builder
          * 
@@ -2567,7 +2618,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
          * - Using SAE automatically created SLS resources: [{&#34;logDir&#34;:&#34;&#34;,&#34;logType&#34;:&#34;stdout&#34;},{&#34;logDir&#34;:&#34;/tmp/a.log&#34;}].
          * - Using custom SLS resources: [{&#34;projectName&#34;:&#34;test-sls&#34;,&#34;logType&#34;:&#34;stdout&#34;,&#34;logDir&#34;:&#34;&#34;,&#34;logstoreName&#34;:&#34;sae&#34;,&#34;logtailName&#34;:&#34;&#34;},{&#34;projectName&#34;:&#34;test&#34;,&#34;logDir&#34;:&#34;/tmp/a.log&#34;,&#34;logstoreName&#34;:&#34;sae&#34;,&#34;logtailName&#34;:&#34;&#34;}].
          * 
-         * **NOTE:** Projects that are automatically created with applications will be deleted along with the application deletion. Therefore, when selecting existing projects, you cannot choose projects automatically created by SAE.
+         * &gt; **NOTE:** Projects that are automatically created with applications will be deleted along with the application deletion. Therefore, when selecting existing projects, you cannot choose projects automatically created by SAE.
          * 
          * @return builder
          * 
@@ -2619,7 +2670,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param terminationGracePeriodSeconds Graceful offline timeout, the default is 30, the unit is seconds. The value range is 1~60. Valid values: [1,60].
+         * @param terminationGracePeriodSeconds Graceful offline timeout, the default is 30, the unit is seconds. The value range is 1~60. Valid values: `1`, `60`.
          * 
          * @return builder
          * 
@@ -2630,7 +2681,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param terminationGracePeriodSeconds Graceful offline timeout, the default is 30, the unit is seconds. The value range is 1~60. Valid values: [1,60].
+         * @param terminationGracePeriodSeconds Graceful offline timeout, the default is 30, the unit is seconds. The value range is 1~60. Valid values: `1`, `60`.
          * 
          * @return builder
          * 
@@ -2661,8 +2712,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tomcatConfig Tomcat file configuration, set to &#34;{}&#34; means to delete the configuration:  useDefaultConfig: Whether to use a custom configuration, if it is true, it means that the custom configuration is not used; if it is false, it means that the custom configuration is used. If you do not use custom configuration, the following parameter configuration will not take effect.  contextInputType: Select the access path of the application.  war: No need to fill in the custom path, the access path of the application is the WAR package name. root: No need to fill in the custom path, the access path of the application is /. custom: You need to fill in the custom path in the custom path below. contextPath: custom path, this parameter only needs to be configured when the contextInputType type is custom.  httpPort: The port range is 1024~65535. Ports less than 1024 need Root permission to operate. Because the container is configured with Admin permissions, please fill in a port greater than 1024. If not configured, the default is 8080. maxThreads: Configure the number of connections in the connection pool, the default size is 400. uriEncoding: Tomcat encoding format, including UTF-8, ISO-8859-1, GBK and GB2312. If not set, the default is ISO-8859-1. useBodyEncoding: Whether to use BodyEncoding for URL. Valid values: `contextInputType`, `contextPath`, `httpPort`, `maxThreads`, `uriEncoding`, `useBodyEncoding`, `useDefaultConfig`.
-         * **NOTE:** Field `tomcatConfig` has been deprecated from provider version 1.211.0. New field `tomcatConfigV2` instead.
+         * @param tomcatConfig Tomcat file configuration, set to &#34;{}&#34; means to delete the configuration:  useDefaultConfig: Whether to use a custom configuration, if it is true, it means that the custom configuration is not used; if it is false, it means that the custom configuration is used. If you do not use custom configuration, the following parameter configuration will not take effect.  contextInputType: Select the access path of the application.  war: No need to fill in the custom path, the access path of the application is the WAR package name. root: No need to fill in the custom path, the access path of the application is /. custom: You need to fill in the custom path in the custom path below. contextPath: custom path, this parameter only needs to be configured when the contextInputType type is custom.  httpPort: The port range is 1024~65535. Ports less than 1024 need Root permission to operate. Because the container is configured with Admin permissions, please fill in a port greater than 1024. If not configured, the default is 8080. maxThreads: Configure the number of connections in the connection pool, the default size is 400. uriEncoding: Tomcat encoding format, including UTF-8, ISO-8859-1, GBK and GB2312. If not set, the default is ISO-8859-1. useBodyEncoding: Whether to use BodyEncoding for URL. Valid values: `contextInputType`, `contextPath`, `httpPort`, `maxThreads`, `uriEncoding`, `useBodyEncoding`, `useDefaultConfig`. Use `tomcatConfigV2` instead. This parameter conflicts with `tomcatConfigV2`.
          * 
          * @return builder
          * 
@@ -2676,8 +2726,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tomcatConfig Tomcat file configuration, set to &#34;{}&#34; means to delete the configuration:  useDefaultConfig: Whether to use a custom configuration, if it is true, it means that the custom configuration is not used; if it is false, it means that the custom configuration is used. If you do not use custom configuration, the following parameter configuration will not take effect.  contextInputType: Select the access path of the application.  war: No need to fill in the custom path, the access path of the application is the WAR package name. root: No need to fill in the custom path, the access path of the application is /. custom: You need to fill in the custom path in the custom path below. contextPath: custom path, this parameter only needs to be configured when the contextInputType type is custom.  httpPort: The port range is 1024~65535. Ports less than 1024 need Root permission to operate. Because the container is configured with Admin permissions, please fill in a port greater than 1024. If not configured, the default is 8080. maxThreads: Configure the number of connections in the connection pool, the default size is 400. uriEncoding: Tomcat encoding format, including UTF-8, ISO-8859-1, GBK and GB2312. If not set, the default is ISO-8859-1. useBodyEncoding: Whether to use BodyEncoding for URL. Valid values: `contextInputType`, `contextPath`, `httpPort`, `maxThreads`, `uriEncoding`, `useBodyEncoding`, `useDefaultConfig`.
-         * **NOTE:** Field `tomcatConfig` has been deprecated from provider version 1.211.0. New field `tomcatConfigV2` instead.
+         * @param tomcatConfig Tomcat file configuration, set to &#34;{}&#34; means to delete the configuration:  useDefaultConfig: Whether to use a custom configuration, if it is true, it means that the custom configuration is not used; if it is false, it means that the custom configuration is used. If you do not use custom configuration, the following parameter configuration will not take effect.  contextInputType: Select the access path of the application.  war: No need to fill in the custom path, the access path of the application is the WAR package name. root: No need to fill in the custom path, the access path of the application is /. custom: You need to fill in the custom path in the custom path below. contextPath: custom path, this parameter only needs to be configured when the contextInputType type is custom.  httpPort: The port range is 1024~65535. Ports less than 1024 need Root permission to operate. Because the container is configured with Admin permissions, please fill in a port greater than 1024. If not configured, the default is 8080. maxThreads: Configure the number of connections in the connection pool, the default size is 400. uriEncoding: Tomcat encoding format, including UTF-8, ISO-8859-1, GBK and GB2312. If not set, the default is ISO-8859-1. useBodyEncoding: Whether to use BodyEncoding for URL. Valid values: `contextInputType`, `contextPath`, `httpPort`, `maxThreads`, `uriEncoding`, `useBodyEncoding`, `useDefaultConfig`. Use `tomcatConfigV2` instead. This parameter conflicts with `tomcatConfigV2`.
          * 
          * @return builder
          * 
@@ -2690,7 +2739,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tomcatConfigV2 The Tomcat configuration. See `tomcatConfigV2` below.
+         * @param tomcatConfigV2 The Tomcat configuration. See `tomcatConfigV2` below. This parameter conflicts with `tomcatConfig`.
          * 
          * @return builder
          * 
@@ -2701,7 +2750,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tomcatConfigV2 The Tomcat configuration. See `tomcatConfigV2` below.
+         * @param tomcatConfigV2 The Tomcat configuration. See `tomcatConfigV2` below. This parameter conflicts with `tomcatConfig`.
          * 
          * @return builder
          * 
@@ -2711,7 +2760,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param updateStrategy The update strategy. **NOTE:** Field `updateStrategy` has been deprecated from provider version 1.211.0. New field `updateStrategyV2` instead.
+         * @param updateStrategy The update strategy. Use `updateStrategyV2` instead. This parameter conflicts with `updateStrategyV2`.
          * 
          * @return builder
          * 
@@ -2725,7 +2774,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param updateStrategy The update strategy. **NOTE:** Field `updateStrategy` has been deprecated from provider version 1.211.0. New field `updateStrategyV2` instead.
+         * @param updateStrategy The update strategy. Use `updateStrategyV2` instead. This parameter conflicts with `updateStrategyV2`.
          * 
          * @return builder
          * 
@@ -2738,7 +2787,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param updateStrategyV2 The release policy. See `updateStrategyV2` below.
+         * @param updateStrategyV2 The release policy. See `updateStrategyV2` below. This parameter conflicts with `updateStrategy`.
          * 
          * @return builder
          * 
@@ -2749,7 +2798,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param updateStrategyV2 The release policy. See `updateStrategyV2` below.
+         * @param updateStrategyV2 The release policy. See `updateStrategyV2` below. This parameter conflicts with `updateStrategy`.
          * 
          * @return builder
          * 
@@ -2780,7 +2829,9 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param vswitchId The vswitch id. **NOTE:** From version 1.211.0, `vswitchId` can be modified.
+         * @param vswitchId The vswitch id.
+         * 
+         * &gt; **NOTE:** From version 1.211.0, `vswitchId` can be modified.
          * 
          * @return builder
          * 
@@ -2791,7 +2842,9 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param vswitchId The vswitch id. **NOTE:** From version 1.211.0, `vswitchId` can be modified.
+         * @param vswitchId The vswitch id.
+         * 
+         * &gt; **NOTE:** From version 1.211.0, `vswitchId` can be modified.
          * 
          * @return builder
          * 

@@ -17,7 +17,7 @@ import javax.annotation.Nullable;
 public final class GetGatewayEnhancedVpnGatewaysResult {
     private @Nullable Boolean enableDetails;
     /**
-     * @return A list of Enhanced Vpn Gateway Entries. Each element contains the following attributes:
+     * @return A list of Enhanced Vpn Gateway Entries.
      * 
      */
     private List<GetGatewayEnhancedVpnGatewaysGateway> gateways;
@@ -27,23 +27,23 @@ public final class GetGatewayEnhancedVpnGatewaysResult {
      */
     private String id;
     /**
-     * @return A list of Enhanced Vpn Gateway IDs.
+     * @return (List) A list of Enhanced Vpn Gateway IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String outputFile;
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     private @Nullable String status;
     /**
-     * @return The ID of the VPC to which the VPN gateway belongs.
+     * @return (String) The ID of the VPC to which the VPN gateway belongs.
      * 
      */
     private @Nullable String vpcId;
     /**
-     * @return The ID of the VPN gateway.
+     * @return (String) The ID of the VPN gateway.
      * 
      */
     private @Nullable String vpnInstanceId;
@@ -53,7 +53,7 @@ public final class GetGatewayEnhancedVpnGatewaysResult {
         return Optional.ofNullable(this.enableDetails);
     }
     /**
-     * @return A list of Enhanced Vpn Gateway Entries. Each element contains the following attributes:
+     * @return A list of Enhanced Vpn Gateway Entries.
      * 
      */
     public List<GetGatewayEnhancedVpnGatewaysGateway> gateways() {
@@ -67,7 +67,7 @@ public final class GetGatewayEnhancedVpnGatewaysResult {
         return this.id;
     }
     /**
-     * @return A list of Enhanced Vpn Gateway IDs.
+     * @return (List) A list of Enhanced Vpn Gateway IDs.
      * 
      */
     public List<String> ids() {
@@ -77,21 +77,21 @@ public final class GetGatewayEnhancedVpnGatewaysResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return The ID of the VPC to which the VPN gateway belongs.
+     * @return (String) The ID of the VPC to which the VPN gateway belongs.
      * 
      */
     public Optional<String> vpcId() {
         return Optional.ofNullable(this.vpcId);
     }
     /**
-     * @return The ID of the VPN gateway.
+     * @return (String) The ID of the VPN gateway.
      * 
      */
     public Optional<String> vpnInstanceId() {

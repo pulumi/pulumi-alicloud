@@ -14,35 +14,36 @@ namespace Pulumi.AliCloud.Ecs.Outputs
     public sealed class GetSecurityGroupsGroupResult
     {
         /// <summary>
-        /// Creation time of the security group.
+        /// (String) Creation time of the security group.
         /// </summary>
         public readonly string CreationTime;
         /// <summary>
-        /// The description of the security group.
+        /// (String) The description of the security group.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of the security group.
+        /// (String) The ID of the security group.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Whether to allow inner network access.
+        /// (Bool) Whether to allow inner network access.
         /// </summary>
         public readonly bool InnerAccess;
         /// <summary>
-        /// The name of the security group.
+        /// (String) The name of the security group.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The Id of resource group which the SecurityGroup belongs.
+        /// The Id of resource group which the `SecurityGroup` belongs.
         /// </summary>
         public readonly string ResourceGroupId;
         /// <summary>
-        /// The type of the security group.
+        /// (String) The type of the security group.
         /// </summary>
         public readonly string SecurityGroupType;
         /// <summary>
         /// A map of tags assigned to the ECS instances. It must be in the format:
+        /// 
         /// ```csharp
         /// using System.Collections.Generic;
         /// using System.Linq;

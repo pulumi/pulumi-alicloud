@@ -122,7 +122,7 @@ import (
 type DomainConfig struct {
 	pulumi.CustomResourceState
 
-	// The ID of the configuration.
+	// (String) The ID of the configuration.
 	ConfigId pulumi.StringOutput `pulumi:"configId"`
 	// Name of the accelerated domain. This name without suffix can have a string of 1 to 63 characters, must contain only alphanumeric characters or "-", and must not begin or end with "-", and "-" must not in the 3th and 4th character positions at the same time. Suffix `.sh` and `.tel` are not supported.
 	DomainName pulumi.StringOutput `pulumi:"domainName"`
@@ -132,7 +132,7 @@ type DomainConfig struct {
 	FunctionName pulumi.StringOutput `pulumi:"functionName"`
 	// By configuring the function condition (rule engine) in the domain name configuration function parameters, Rule conditions can be created (Rule conditions can match and filter user requests by identifying various parameters carried in user requests). After each rule condition is created, a corresponding ConfigId will be generated, and the ConfigId can be referenced by other functions as a ParentId parameter, in this way, the rule conditions can be combined with the functional configuration to form a more flexible configuration.
 	ParentId pulumi.StringOutput `pulumi:"parentId"`
-	// The status of the Config.
+	// (String) The status of the Config.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -175,7 +175,7 @@ func GetDomainConfig(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering DomainConfig resources.
 type domainConfigState struct {
-	// The ID of the configuration.
+	// (String) The ID of the configuration.
 	ConfigId *string `pulumi:"configId"`
 	// Name of the accelerated domain. This name without suffix can have a string of 1 to 63 characters, must contain only alphanumeric characters or "-", and must not begin or end with "-", and "-" must not in the 3th and 4th character positions at the same time. Suffix `.sh` and `.tel` are not supported.
 	DomainName *string `pulumi:"domainName"`
@@ -185,12 +185,12 @@ type domainConfigState struct {
 	FunctionName *string `pulumi:"functionName"`
 	// By configuring the function condition (rule engine) in the domain name configuration function parameters, Rule conditions can be created (Rule conditions can match and filter user requests by identifying various parameters carried in user requests). After each rule condition is created, a corresponding ConfigId will be generated, and the ConfigId can be referenced by other functions as a ParentId parameter, in this way, the rule conditions can be combined with the functional configuration to form a more flexible configuration.
 	ParentId *string `pulumi:"parentId"`
-	// The status of the Config.
+	// (String) The status of the Config.
 	Status *string `pulumi:"status"`
 }
 
 type DomainConfigState struct {
-	// The ID of the configuration.
+	// (String) The ID of the configuration.
 	ConfigId pulumi.StringPtrInput
 	// Name of the accelerated domain. This name without suffix can have a string of 1 to 63 characters, must contain only alphanumeric characters or "-", and must not begin or end with "-", and "-" must not in the 3th and 4th character positions at the same time. Suffix `.sh` and `.tel` are not supported.
 	DomainName pulumi.StringPtrInput
@@ -200,7 +200,7 @@ type DomainConfigState struct {
 	FunctionName pulumi.StringPtrInput
 	// By configuring the function condition (rule engine) in the domain name configuration function parameters, Rule conditions can be created (Rule conditions can match and filter user requests by identifying various parameters carried in user requests). After each rule condition is created, a corresponding ConfigId will be generated, and the ConfigId can be referenced by other functions as a ParentId parameter, in this way, the rule conditions can be combined with the functional configuration to form a more flexible configuration.
 	ParentId pulumi.StringPtrInput
-	// The status of the Config.
+	// (String) The status of the Config.
 	Status pulumi.StringPtrInput
 }
 
@@ -324,7 +324,7 @@ func (o DomainConfigOutput) ToDomainConfigOutputWithContext(ctx context.Context)
 	return o
 }
 
-// The ID of the configuration.
+// (String) The ID of the configuration.
 func (o DomainConfigOutput) ConfigId() pulumi.StringOutput {
 	return o.ApplyT(func(v *DomainConfig) pulumi.StringOutput { return v.ConfigId }).(pulumi.StringOutput)
 }
@@ -349,7 +349,7 @@ func (o DomainConfigOutput) ParentId() pulumi.StringOutput {
 	return o.ApplyT(func(v *DomainConfig) pulumi.StringOutput { return v.ParentId }).(pulumi.StringOutput)
 }
 
-// The status of the Config.
+// (String) The status of the Config.
 func (o DomainConfigOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *DomainConfig) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

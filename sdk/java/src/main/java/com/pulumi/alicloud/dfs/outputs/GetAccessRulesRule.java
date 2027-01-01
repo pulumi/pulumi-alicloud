@@ -17,37 +17,37 @@ public final class GetAccessRulesRule {
      */
     private String accessGroupId;
     /**
-     * @return The ID of the Access Rule.
+     * @return (String) The ID of the Access Rule.
      * 
      */
     private String accessRuleId;
     /**
-     * @return The created time of the Access Rule.
+     * @return (String) The created time of the Access Rule.
      * 
      */
     private String createTime;
     /**
-     * @return The description of the Access Rule.
+     * @return (String) The description of the Access Rule.
      * 
      */
     private String description;
     /**
-     * @return The resource ID of Access Rule.
+     * @return (String) The resource ID of Access Rule.
      * 
      */
     private String id;
     /**
-     * @return The NetworkSegment of the Access Rule.
+     * @return (String) The NetworkSegment of the Access Rule.
      * 
      */
     private String networkSegment;
     /**
-     * @return The priority of the Access Rule.
+     * @return (Int) The priority of the Access Rule.
      * 
      */
     private Integer priority;
     /**
-     * @return RWAccessType of the Access Rule. Valid values: `RDONLY`, `RDWR`.
+     * @return (String) RWAccessType of the Access Rule. Valid values: `RDONLY`, `RDWR`.
      * 
      */
     private String rwAccessType;
@@ -61,49 +61,49 @@ public final class GetAccessRulesRule {
         return this.accessGroupId;
     }
     /**
-     * @return The ID of the Access Rule.
+     * @return (String) The ID of the Access Rule.
      * 
      */
     public String accessRuleId() {
         return this.accessRuleId;
     }
     /**
-     * @return The created time of the Access Rule.
+     * @return (String) The created time of the Access Rule.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The description of the Access Rule.
+     * @return (String) The description of the Access Rule.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The resource ID of Access Rule.
+     * @return (String) The resource ID of Access Rule.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The NetworkSegment of the Access Rule.
+     * @return (String) The NetworkSegment of the Access Rule.
      * 
      */
     public String networkSegment() {
         return this.networkSegment;
     }
     /**
-     * @return The priority of the Access Rule.
+     * @return (Int) The priority of the Access Rule.
      * 
      */
     public Integer priority() {
         return this.priority;
     }
     /**
-     * @return RWAccessType of the Access Rule. Valid values: `RDONLY`, `RDWR`.
+     * @return (String) RWAccessType of the Access Rule. Valid values: `RDONLY`, `RDWR`.
      * 
      */
     public String rwAccessType() {

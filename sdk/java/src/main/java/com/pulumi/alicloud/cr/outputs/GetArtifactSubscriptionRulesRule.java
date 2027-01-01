@@ -14,22 +14,22 @@ import java.util.Objects;
 @CustomType
 public final class GetArtifactSubscriptionRulesRule {
     /**
-     * @return Whether to enable acceleration.
+     * @return (Bool) Whether to enable acceleration.
      * 
      */
     private Boolean accelerate;
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     private String artifactSubscriptionRuleId;
     /**
-     * @return Creation time.
+     * @return (String) Creation time.
      * 
      */
     private String createTime;
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     private String id;
@@ -39,7 +39,7 @@ public final class GetArtifactSubscriptionRulesRule {
      */
     private String instanceId;
     /**
-     * @return Modification time.
+     * @return (String) Modification time.
      * 
      */
     private String modifiedTime;
@@ -49,17 +49,17 @@ public final class GetArtifactSubscriptionRulesRule {
      */
     private String namespaceName;
     /**
-     * @return Whether to override existing tags.
+     * @return (Bool) Whether to override existing tags.
      * 
      */
     private Boolean override;
     /**
-     * @return Subscription platform list.
+     * @return (List) Subscription platform list.
      * 
      */
     private List<String> platforms;
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The region ID of the resource.
+     * @return (String) The region ID of the resource.
      * 
      */
     private String regionId;
@@ -69,60 +69,60 @@ public final class GetArtifactSubscriptionRulesRule {
      */
     private String repoName;
     /**
-     * @return Source domain.
+     * @return (String) Source domain.
      * 
      */
     private String sourceDomain;
     /**
-     * @return Source namespace name.
+     * @return (String) Source namespace name.
      * 
      */
     private String sourceNamespaceName;
     /**
-     * @return Source image registry provider, e.
+     * @return (String) Source image registry provider, e.
      * 
      */
     private String sourceProvider;
     /**
-     * @return Source repository name.
+     * @return (String) Source repository name.
      * 
      */
     private String sourceRepoName;
     /**
-     * @return Number of tags to subscribe.
+     * @return (Int) Number of tags to subscribe.
      * 
      */
     private Integer tagCount;
     /**
-     * @return Regular expression for subscribing tags.
+     * @return (String) Regular expression for subscribing tags.
      * 
      */
     private String tagRegexp;
 
     private GetArtifactSubscriptionRulesRule() {}
     /**
-     * @return Whether to enable acceleration.
+     * @return (Bool) Whether to enable acceleration.
      * 
      */
     public Boolean accelerate() {
         return this.accelerate;
     }
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public String artifactSubscriptionRuleId() {
         return this.artifactSubscriptionRuleId;
     }
     /**
-     * @return Creation time.
+     * @return (String) Creation time.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     public String id() {
@@ -136,7 +136,7 @@ public final class GetArtifactSubscriptionRulesRule {
         return this.instanceId;
     }
     /**
-     * @return Modification time.
+     * @return (String) Modification time.
      * 
      */
     public String modifiedTime() {
@@ -150,21 +150,21 @@ public final class GetArtifactSubscriptionRulesRule {
         return this.namespaceName;
     }
     /**
-     * @return Whether to override existing tags.
+     * @return (Bool) Whether to override existing tags.
      * 
      */
     public Boolean override() {
         return this.override;
     }
     /**
-     * @return Subscription platform list.
+     * @return (List) Subscription platform list.
      * 
      */
     public List<String> platforms() {
         return this.platforms;
     }
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The region ID of the resource.
+     * @return (String) The region ID of the resource.
      * 
      */
     public String regionId() {
@@ -178,42 +178,42 @@ public final class GetArtifactSubscriptionRulesRule {
         return this.repoName;
     }
     /**
-     * @return Source domain.
+     * @return (String) Source domain.
      * 
      */
     public String sourceDomain() {
         return this.sourceDomain;
     }
     /**
-     * @return Source namespace name.
+     * @return (String) Source namespace name.
      * 
      */
     public String sourceNamespaceName() {
         return this.sourceNamespaceName;
     }
     /**
-     * @return Source image registry provider, e.
+     * @return (String) Source image registry provider, e.
      * 
      */
     public String sourceProvider() {
         return this.sourceProvider;
     }
     /**
-     * @return Source repository name.
+     * @return (String) Source repository name.
      * 
      */
     public String sourceRepoName() {
         return this.sourceRepoName;
     }
     /**
-     * @return Number of tags to subscribe.
+     * @return (Int) Number of tags to subscribe.
      * 
      */
     public Integer tagCount() {
         return this.tagCount;
     }
     /**
-     * @return Regular expression for subscribing tags.
+     * @return (String) Regular expression for subscribing tags.
      * 
      */
     public String tagRegexp() {

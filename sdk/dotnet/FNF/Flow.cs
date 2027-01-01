@@ -91,13 +91,13 @@ namespace Pulumi.AliCloud.FNF
         public Output<string> Description { get; private set; } = null!;
 
         /// <summary>
-        /// The unique ID of the flow.
+        /// (String) The unique ID of the flow.
         /// </summary>
         [Output("flowId")]
         public Output<string> FlowId { get; private set; } = null!;
 
         /// <summary>
-        /// The time when the flow was last modified.
+        /// (String) The time when the flow was last modified.
         /// </summary>
         [Output("lastModifiedTime")]
         public Output<string> LastModifiedTime { get; private set; } = null!;
@@ -217,13 +217,13 @@ namespace Pulumi.AliCloud.FNF
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The unique ID of the flow.
+        /// (String) The unique ID of the flow.
         /// </summary>
         [Input("flowId")]
         public Input<string>? FlowId { get; set; }
 
         /// <summary>
-        /// The time when the flow was last modified.
+        /// (String) The time when the flow was last modified.
         /// </summary>
         [Input("lastModifiedTime")]
         public Input<string>? LastModifiedTime { get; set; }

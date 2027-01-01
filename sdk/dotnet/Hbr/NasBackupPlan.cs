@@ -16,7 +16,7 @@ namespace Pulumi.AliCloud.Hbr
     /// 
     /// &gt; **NOTE:** Available since v1.132.0.
     /// 
-    /// &gt; **NOTE:** Deprecated since v1.249.0.
+    /// &gt; **DEPRECATED:** Deprecated since v1.249.0.
     /// 
     /// &gt; **DEPRECATED:** This resource has been deprecated from version `1.249.0`. Please use new resource alicloud.hbr.Policy and alicloud_hbr_policy_binding.
     /// 
@@ -89,7 +89,9 @@ namespace Pulumi.AliCloud.Hbr
         public Output<string> BackupType { get; private set; } = null!;
 
         /// <summary>
-        /// This field has been deprecated from provider version 1.153.0+. The creation time of NAS file system. **Note** The time format of the API adopts the ISO 8601, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
+        /// This field has been deprecated from provider version 1.153.0+. The creation time of NAS file system.
+        /// 
+        /// &gt; **NOTE:** The time format of the API adopts the ISO 8601, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
         /// </summary>
         [Output("createTime")]
         [Obsolete(@"Field 'create_time' has been deprecated from provider version 1.153.0.")]
@@ -97,8 +99,6 @@ namespace Pulumi.AliCloud.Hbr
 
         /// <summary>
         /// The role name created in the original account RAM backup by the cross account managed by the current account.
-        /// 
-        /// &gt; **Note** `alicloud.hbr.NasBackupPlan` depends on the `alicloud.nas.FileSystem` and creates a mount point on the file system. If this dependency has not declared, the file system may not be deleted correctly.
         /// </summary>
         [Output("crossAccountRoleName")]
         public Output<string?> CrossAccountRoleName { get; private set; } = null!;
@@ -140,7 +140,9 @@ namespace Pulumi.AliCloud.Hbr
         public Output<string?> Options { get; private set; } = null!;
 
         /// <summary>
-        /// List of backup path. Up to 65536 characters. e.g.`["/home", "/var"]`. **Note** You should at least specify a backup path, empty array not allowed here.
+        /// List of backup path. Up to 65536 characters. e.g.`["/home", "/var"]`.
+        /// 
+        /// &gt; **NOTE:** You should at least specify a backup path, empty array not allowed here.
         /// </summary>
         [Output("paths")]
         public Output<ImmutableArray<string>> Paths { get; private set; } = null!;
@@ -217,7 +219,9 @@ namespace Pulumi.AliCloud.Hbr
         public Input<string> BackupType { get; set; } = null!;
 
         /// <summary>
-        /// This field has been deprecated from provider version 1.153.0+. The creation time of NAS file system. **Note** The time format of the API adopts the ISO 8601, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
+        /// This field has been deprecated from provider version 1.153.0+. The creation time of NAS file system.
+        /// 
+        /// &gt; **NOTE:** The time format of the API adopts the ISO 8601, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
         /// </summary>
         [Input("createTime")]
         [Obsolete(@"Field 'create_time' has been deprecated from provider version 1.153.0.")]
@@ -225,8 +229,6 @@ namespace Pulumi.AliCloud.Hbr
 
         /// <summary>
         /// The role name created in the original account RAM backup by the cross account managed by the current account.
-        /// 
-        /// &gt; **Note** `alicloud.hbr.NasBackupPlan` depends on the `alicloud.nas.FileSystem` and creates a mount point on the file system. If this dependency has not declared, the file system may not be deleted correctly.
         /// </summary>
         [Input("crossAccountRoleName")]
         public Input<string>? CrossAccountRoleName { get; set; }
@@ -271,7 +273,9 @@ namespace Pulumi.AliCloud.Hbr
         private InputList<string>? _paths;
 
         /// <summary>
-        /// List of backup path. Up to 65536 characters. e.g.`["/home", "/var"]`. **Note** You should at least specify a backup path, empty array not allowed here.
+        /// List of backup path. Up to 65536 characters. e.g.`["/home", "/var"]`.
+        /// 
+        /// &gt; **NOTE:** You should at least specify a backup path, empty array not allowed here.
         /// </summary>
         public InputList<string> Paths
         {
@@ -313,7 +317,9 @@ namespace Pulumi.AliCloud.Hbr
         public Input<string>? BackupType { get; set; }
 
         /// <summary>
-        /// This field has been deprecated from provider version 1.153.0+. The creation time of NAS file system. **Note** The time format of the API adopts the ISO 8601, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
+        /// This field has been deprecated from provider version 1.153.0+. The creation time of NAS file system.
+        /// 
+        /// &gt; **NOTE:** The time format of the API adopts the ISO 8601, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
         /// </summary>
         [Input("createTime")]
         [Obsolete(@"Field 'create_time' has been deprecated from provider version 1.153.0.")]
@@ -321,8 +327,6 @@ namespace Pulumi.AliCloud.Hbr
 
         /// <summary>
         /// The role name created in the original account RAM backup by the cross account managed by the current account.
-        /// 
-        /// &gt; **Note** `alicloud.hbr.NasBackupPlan` depends on the `alicloud.nas.FileSystem` and creates a mount point on the file system. If this dependency has not declared, the file system may not be deleted correctly.
         /// </summary>
         [Input("crossAccountRoleName")]
         public Input<string>? CrossAccountRoleName { get; set; }
@@ -367,7 +371,9 @@ namespace Pulumi.AliCloud.Hbr
         private InputList<string>? _paths;
 
         /// <summary>
-        /// List of backup path. Up to 65536 characters. e.g.`["/home", "/var"]`. **Note** You should at least specify a backup path, empty array not allowed here.
+        /// List of backup path. Up to 65536 characters. e.g.`["/home", "/var"]`.
+        /// 
+        /// &gt; **NOTE:** You should at least specify a backup path, empty array not allowed here.
         /// </summary>
         public InputList<string> Paths
         {

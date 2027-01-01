@@ -13,7 +13,7 @@ import (
 
 // This data source provides the Cen Transit Router Multicast Domain Associations of the current Alibaba Cloud user.
 //
-// > **NOTE:** Available in v1.195.0+.
+// > **NOTE:** Available since v1.195.0+.
 //
 // ## Example Usage
 //
@@ -64,9 +64,9 @@ type GetTransitRouterMulticastDomainAssociationsArgs struct {
 	OutputFile *string `pulumi:"outputFile"`
 	// The ID of the resource associated with the multicast domain.
 	ResourceId *string `pulumi:"resourceId"`
-	// The type of resource associated with the multicast domain. Valid Value: `VPC`.
+	// The type of resource associated with the multicast domain. Valid Value: `VPC`. Valid values: `VPC`.
 	ResourceType *string `pulumi:"resourceType"`
-	// The status of the associated resource. Valid Value: `Associated`, `Associating`, `Dissociating`.
+	// The status of the associated resource. Valid Value: `Associated`, `Associating`, `Dissociating`. Valid values: `Associated`, `Associating`, `Dissociating`.
 	Status *string `pulumi:"status"`
 	// The ID of the network instance connection.
 	TransitRouterAttachmentId *string `pulumi:"transitRouterAttachmentId"`
@@ -78,23 +78,23 @@ type GetTransitRouterMulticastDomainAssociationsArgs struct {
 
 // A collection of values returned by getTransitRouterMulticastDomainAssociations.
 type GetTransitRouterMulticastDomainAssociationsResult struct {
-	// A list of Cen Transit Router Multicast Domain Associations. Each element contains the following attributes:
+	// A list of Cen Transit Router Multicast Domain Associations.
 	Associations []GetTransitRouterMulticastDomainAssociationsAssociation `pulumi:"associations"`
 	// The provider-assigned unique ID for this managed resource.
 	Id         string   `pulumi:"id"`
 	Ids        []string `pulumi:"ids"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The ID of the resource associated with the multicast domain.
+	// (String) The ID of the resource associated with the multicast domain.
 	ResourceId *string `pulumi:"resourceId"`
-	// The type of resource associated with the multicast domain.
+	// (String) The type of resource associated with the multicast domain.
 	ResourceType *string `pulumi:"resourceType"`
-	// The status of the associated resource.
+	// (String) The status of the associated resource.
 	Status *string `pulumi:"status"`
-	// The ID of the network instance connection.
+	// (String) The ID of the network instance connection.
 	TransitRouterAttachmentId *string `pulumi:"transitRouterAttachmentId"`
-	// The ID of the multicast domain.
+	// (String) The ID of the multicast domain.
 	TransitRouterMulticastDomainId string `pulumi:"transitRouterMulticastDomainId"`
-	// The ID of the vSwitch.
+	// (String) The ID of the vSwitch.
 	VswitchId *string `pulumi:"vswitchId"`
 }
 
@@ -111,9 +111,9 @@ type GetTransitRouterMulticastDomainAssociationsOutputArgs struct {
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
 	// The ID of the resource associated with the multicast domain.
 	ResourceId pulumi.StringPtrInput `pulumi:"resourceId"`
-	// The type of resource associated with the multicast domain. Valid Value: `VPC`.
+	// The type of resource associated with the multicast domain. Valid Value: `VPC`. Valid values: `VPC`.
 	ResourceType pulumi.StringPtrInput `pulumi:"resourceType"`
-	// The status of the associated resource. Valid Value: `Associated`, `Associating`, `Dissociating`.
+	// The status of the associated resource. Valid Value: `Associated`, `Associating`, `Dissociating`. Valid values: `Associated`, `Associating`, `Dissociating`.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 	// The ID of the network instance connection.
 	TransitRouterAttachmentId pulumi.StringPtrInput `pulumi:"transitRouterAttachmentId"`
@@ -142,7 +142,7 @@ func (o GetTransitRouterMulticastDomainAssociationsResultOutput) ToGetTransitRou
 	return o
 }
 
-// A list of Cen Transit Router Multicast Domain Associations. Each element contains the following attributes:
+// A list of Cen Transit Router Multicast Domain Associations.
 func (o GetTransitRouterMulticastDomainAssociationsResultOutput) Associations() GetTransitRouterMulticastDomainAssociationsAssociationArrayOutput {
 	return o.ApplyT(func(v GetTransitRouterMulticastDomainAssociationsResult) []GetTransitRouterMulticastDomainAssociationsAssociation {
 		return v.Associations
@@ -162,34 +162,34 @@ func (o GetTransitRouterMulticastDomainAssociationsResultOutput) OutputFile() pu
 	return o.ApplyT(func(v GetTransitRouterMulticastDomainAssociationsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the resource associated with the multicast domain.
+// (String) The ID of the resource associated with the multicast domain.
 func (o GetTransitRouterMulticastDomainAssociationsResultOutput) ResourceId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetTransitRouterMulticastDomainAssociationsResult) *string { return v.ResourceId }).(pulumi.StringPtrOutput)
 }
 
-// The type of resource associated with the multicast domain.
+// (String) The type of resource associated with the multicast domain.
 func (o GetTransitRouterMulticastDomainAssociationsResultOutput) ResourceType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetTransitRouterMulticastDomainAssociationsResult) *string { return v.ResourceType }).(pulumi.StringPtrOutput)
 }
 
-// The status of the associated resource.
+// (String) The status of the associated resource.
 func (o GetTransitRouterMulticastDomainAssociationsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetTransitRouterMulticastDomainAssociationsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the network instance connection.
+// (String) The ID of the network instance connection.
 func (o GetTransitRouterMulticastDomainAssociationsResultOutput) TransitRouterAttachmentId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetTransitRouterMulticastDomainAssociationsResult) *string { return v.TransitRouterAttachmentId }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the multicast domain.
+// (String) The ID of the multicast domain.
 func (o GetTransitRouterMulticastDomainAssociationsResultOutput) TransitRouterMulticastDomainId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterMulticastDomainAssociationsResult) string {
 		return v.TransitRouterMulticastDomainId
 	}).(pulumi.StringOutput)
 }
 
-// The ID of the vSwitch.
+// (String) The ID of the vSwitch.
 func (o GetTransitRouterMulticastDomainAssociationsResultOutput) VswitchId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetTransitRouterMulticastDomainAssociationsResult) *string { return v.VswitchId }).(pulumi.StringPtrOutput)
 }

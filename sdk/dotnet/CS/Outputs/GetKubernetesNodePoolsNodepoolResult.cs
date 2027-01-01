@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.CS.Outputs
     public sealed class GetKubernetesNodePoolsNodepoolResult
     {
         /// <summary>
-        /// Whether to enable automatic renewal for nodes in the node pool takes effect only when `InstanceChargeType` is set to `PrePaid`. Default value: `False`. Valid values:- `True`: Automatic renewal. - `False`: Do not renew automatically.
+        /// (Bool) Whether to enable automatic renewal for nodes in the node pool takes effect only when `InstanceChargeType` is set to `PrePaid`. Default value: `False`. Valid values: `True` (automatic renewal) and `False` (do not renew automatically).
         /// </summary>
         public readonly bool AutoRenew;
         /// <summary>
-        /// The automatic renewal period of nodes in the node pool takes effect only when you select Prepaid and Automatic Renewal, and is a required value. When `PeriodUnit = Month`, the value range is {1, 2, 3, 6, 12}. Default value: 1.
+        /// (Int) The automatic renewal period of nodes in the node pool takes effect only when you select Prepaid and Automatic Renewal, and is a required value. When `PeriodUnit = Month`, the value range is {1, 2, 3, 6, 12}. Default value: `1`.
         /// </summary>
         public readonly int AutoRenewPeriod;
         /// <summary>
-        /// Whether enable worker node to support cis security reinforcement, its valid value `True` or `False`. Default to `False` and apply to AliyunLinux series. Use `SecurityHardeningOs` instead.
+        /// (Bool) Whether enable worker node to support cis security reinforcement, its valid value `True` or `False`. Default to `False` and apply to AliyunLinux series. Use `SecurityHardeningOs` instead.
         /// </summary>
         public readonly bool CisEnabled;
         /// <summary>
-        /// Specifies whether to automatically create pay-as-you-go instances to meet the required number of ECS instances if preemptible instances cannot be created due to reasons such as cost or insufficient inventory. This parameter takes effect when you set `MultiAzPolicy` to `COST_OPTIMIZED`. Valid values: `True`: automatically creates pay-as-you-go instances to meet the required number of ECS instances if preemptible instances cannot be created. `False`: does not create pay-as-you-go instances to meet the required number of ECS instances if preemptible instances cannot be created.
+        /// (Bool) Specifies whether to automatically create pay-as-you-go instances to meet the required number of ECS instances if preemptible instances cannot be created due to reasons such as cost or insufficient inventory. This parameter takes effect when you set `MultiAzPolicy` to `COST_OPTIMIZED`. Valid values: `True`: automatically creates pay-as-you-go instances to meet the required number of ECS instances if preemptible instances cannot be created. `False`: does not create pay-as-you-go instances to meet the required number of ECS instances if preemptible instances cannot be created.
         /// </summary>
         public readonly bool CompensateWithOnDemand;
         /// <summary>
-        /// Node CPU management policies. Default value: `None`. When the cluster version is 1.12.6 or later, the following two policies are supported:- `Static`: allows pods with certain resource characteristics on the node to enhance its CPU affinity and exclusivity.- `None`: Enables the existing default CPU affinity scheme.
+        /// (String) Node CPU management policies. Default value: `None`. When the cluster version is 1.12.6 or later, the following two policies are supported:- `Static`: allows pods with certain resource characteristics on the node to enhance its CPU affinity and exclusivity.- `None`: Enables the existing default CPU affinity scheme.
         /// </summary>
         public readonly string CpuPolicy;
         /// <summary>
@@ -38,47 +38,47 @@ namespace Pulumi.AliCloud.CS.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetKubernetesNodePoolsNodepoolDataDiskResult> DataDisks;
         /// <summary>
-        /// The deployment set of node pool. Specify the deploymentSet to ensure that the nodes in the node pool can be distributed on different physical machines.
+        /// (String) The deployment set of node pool. Specify the deploymentSet to ensure that the nodes in the node pool can be distributed on different physical machines.
         /// </summary>
         public readonly string DeploymentSetId;
         /// <summary>
-        /// Number of expected nodes in the node pool.
+        /// (String) Number of expected nodes in the node pool.
         /// </summary>
         public readonly string DesiredSize;
         /// <summary>
-        /// The custom image ID. The system-provided image is used by default.
+        /// (String) The custom image ID. The system-provided image is used by default.
         /// </summary>
         public readonly string ImageId;
         /// <summary>
-        /// The operating system image type and the `Platform` parameter can be selected from the following values:- `AliyunLinux` : Alinux2 image.- `AliyunLinux3` : Alinux3 image.- `AliyunLinux3Arm64` : Alinux3 image ARM version.- `AliyunLinuxUEFI` : Alinux2 Image UEFI version.- `CentOS` : CentOS image.- `Windows` : Windows image.- `WindowsCore` : WindowsCore image.- `ContainerOS` : container-optimized image.- `AliyunLinuxSecurity` : Alinux security-hardened image.- `Ubuntu`: Ubuntu image.- `AliyunLinux3ContainerOptimized`: Alinux3 container-optimized image.- `Custom`：Custom image.- `AliyunLinux4ContainerOptimized`：Alinux4 container-optimized image.- `AliyunLinux4`: Alinux4 image.- `AliyunLinux4Arm64`: Alinux4 image ARM version.- `AliyunLinux4Security`: Alinux4 security-hardened image.- `AliyunLinux4ContainerOptimizedArm64`: Alinux4 container-optimized image ARM version.
+        /// (String) The operating system image type and the `Platform` parameter can be selected from the following values:- `AliyunLinux` : Alinux2 image.- `AliyunLinux3` : Alinux3 image.- `AliyunLinux3Arm64` : Alinux3 image ARM version.- `AliyunLinuxUEFI` : Alinux2 Image UEFI version.- `CentOS` : CentOS image.- `Windows` : Windows image.- `WindowsCore` : WindowsCore image.- `ContainerOS` : container-optimized image.- `AliyunLinuxSecurity` : Alinux security-hardened image.- `Ubuntu`: Ubuntu image.- `AliyunLinux3ContainerOptimized`: Alinux3 container-optimized image.- `Custom`：Custom image.- `AliyunLinux4ContainerOptimized`：Alinux4 container-optimized image.- `AliyunLinux4`: Alinux4 image.- `AliyunLinux4Arm64`: Alinux4 image ARM version.- `AliyunLinux4Security`: Alinux4 security-hardened image.- `AliyunLinux4ContainerOptimizedArm64`: Alinux4 container-optimized image ARM version.
         /// </summary>
         public readonly string ImageType;
         /// <summary>
-        /// Whether to install cloud monitoring on the ECS node. After installation, you can view the monitoring information of the created ECS instance in the cloud monitoring console and recommend enable it. Default value: `False`. Valid values:- `True` : install cloud monitoring on the ECS node.- `False` : does not install cloud monitoring on the ECS node.
+        /// (Bool) Whether to install cloud monitoring on the ECS node. After installation, you can view the monitoring information of the created ECS instance in the cloud monitoring console and recommend enable it. Default value: `False`. Valid values: `True` (install cloud monitoring on the ECS node) and `False` (do not install cloud monitoring on the ECS node).
         /// </summary>
         public readonly bool InstallCloudMonitor;
         /// <summary>
-        /// Node payment type. Valid values: `PostPaid`, `PrePaid`, default is `PostPaid`. If value is `PrePaid`, the arguments `Period`, `PeriodUnit`, `AutoRenew` and `AutoRenewPeriod` are required.
+        /// (String) Node payment type. Valid values: `PostPaid`, `PrePaid`, default is `PostPaid`. If value is `PrePaid`, the arguments `Period`, `PeriodUnit`, `AutoRenew` and `AutoRenewPeriod` are required.
         /// </summary>
         public readonly string InstanceChargeType;
         /// <summary>
-        /// In the node instance specification list, you can select multiple instance specifications as alternatives. When each node is created, it will try to purchase from the first specification until it is created successfully. The final purchased instance specifications may vary with inventory changes.
+        /// (List) In the node instance specification list, you can select multiple instance specifications as alternatives. When each node is created, it will try to purchase from the first specification until it is created successfully. The final purchased instance specifications may vary with inventory changes.
         /// </summary>
         public readonly ImmutableArray<string> InstanceTypes;
         /// <summary>
-        /// The billing method for network usage. Valid values `PayByBandwidth` and `PayByTraffic`. Conflict with `EipInternetChargeType`, EIP and public network IP can only choose one.
+        /// (String) The billing method for network usage. Valid values `PayByBandwidth` and `PayByTraffic`. Conflict with `EipInternetChargeType`, EIP and public network IP can only choose one.
         /// </summary>
         public readonly string InternetChargeType;
         /// <summary>
-        /// The maximum bandwidth of the public IP address of the node. The unit is Mbps(Mega bit per second). The value range is:\[1,100\]
+        /// (Int) The maximum bandwidth of the public IP address of the node. The unit is Mbps(Mega bit per second). The value range is:\[1,100\]
         /// </summary>
         public readonly int InternetMaxBandwidthOut;
         /// <summary>
-        /// The name of the key pair. When the node pool is a managed node pool, only `KeyName` is supported.
+        /// (String) The name of the key pair. When the node pool is a managed node pool, only `KeyName` is supported.
         /// </summary>
         public readonly string KeyName;
         /// <summary>
-        /// Kubelet configuration parameters for worker nodes. See `KubeletConfiguration` below. More information in [Kubelet Configuration](https://kubernetes.io/docs/reference/config-api/kubelet-config.v1beta1/).
+        /// Kubelet configuration parameters for worker nodes. More information in [Kubelet Configuration](https://kubernetes.io/docs/reference/config-api/kubelet-config.v1beta1/).
         /// </summary>
         public readonly Outputs.GetKubernetesNodePoolsNodepoolKubeletConfigurationResult KubeletConfiguration;
         /// <summary>
@@ -86,7 +86,7 @@ namespace Pulumi.AliCloud.CS.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetKubernetesNodePoolsNodepoolLabelResult> Labels;
         /// <summary>
-        /// Whether the ECS instance is logged on as a ecs-user user. Valid value: `True` and `False`.
+        /// (Bool) Whether the ECS instance is logged on as a ecs-user user. Valid value: `True` and `False`.
         /// </summary>
         public readonly bool LoginAsNonRoot;
         /// <summary>
@@ -94,15 +94,15 @@ namespace Pulumi.AliCloud.CS.Outputs
         /// </summary>
         public readonly Outputs.GetKubernetesNodePoolsNodepoolManagementResult Management;
         /// <summary>
-        /// The scaling policy for ECS instances in a multi-zone scaling group. Valid value: `PRIORITY`, `COST_OPTIMIZED` and `BALANCE`. `PRIORITY`: scales the capacity according to the virtual switches you define (VSwitchIds.N). When an ECS instance cannot be created in the zone where the higher-priority vSwitch is located, the next-priority vSwitch is automatically used to create an ECS instance. `COST_OPTIMIZED`: try to create by vCPU unit price from low to high. When the scaling configuration is configured with multiple instances of preemptible billing, preemptible instances are created first. You can continue to use the `CompensateWithOnDemand` parameter to specify whether to automatically try to create a preemptible instance by paying for it. It takes effect only when the scaling configuration has multi-instance specifications or preemptible instances. `BALANCE`: distributes ECS instances evenly among the multi-zone specified by the scaling group. If the zones become unbalanced due to insufficient inventory, you can use the API RebalanceInstances to balance resources.
+        /// (String) The scaling policy for ECS instances in a multi-zone scaling group. Valid value: `PRIORITY`, `COST_OPTIMIZED` and `BALANCE`. `PRIORITY`: scales the capacity according to the virtual switches you define (VSwitchIds.N). When an ECS instance cannot be created in the zone where the higher-priority vSwitch is located, the next-priority vSwitch is automatically used to create an ECS instance. `COST_OPTIMIZED`: try to create by vCPU unit price from low to high. When the scaling configuration is configured with multiple instances of preemptible billing, preemptible instances are created first. You can continue to use the `CompensateWithOnDemand` parameter to specify whether to automatically try to create a preemptible instance by paying for it. It takes effect only when the scaling configuration has multi-instance specifications or preemptible instances. `BALANCE`: distributes ECS instances evenly among the multi-zone specified by the scaling group. If the zones become unbalanced due to insufficient inventory, you can use the API RebalanceInstances to balance resources.
         /// </summary>
         public readonly string MultiAzPolicy;
         /// <summary>
-        /// Each node name consists of a prefix, its private network IP, and a suffix, separated by commas. The input format is `customized,,ip,`.- The prefix and suffix can be composed of one or more parts separated by '.', each part can use lowercase letters, numbers and '-', and the beginning and end of the node name must be lowercase letters and numbers.- The node IP address is the complete private IP address of the node.- For example, if the string `customized,aliyun,ip,com` is passed in (where 'customized' and 'ip' are fixed strings, 'aliyun' is the prefix, and 'com' is the suffix), the name of the node is `aliyun192.168.xxx.xxxcom`.
+        /// (String) Each node name consists of a prefix, its private network IP, and a suffix, separated by commas. The input format is `customized,,ip,`.- The prefix and suffix can be composed of one or more parts separated by '.', each part can use lowercase letters, numbers and '-', and the beginning and end of the node name must be lowercase letters and numbers.- The node IP address is the complete private IP address of the node.- For example, if the string `customized,aliyun,ip,com` is passed in (where `Customized` and `Ip` are fixed strings, `Aliyun` is the prefix, and `Com` is the suffix), the name of the node is `aliyun192.168.xxx.xxxcom`.
         /// </summary>
         public readonly string NodeNameMode;
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         public readonly string NodePoolId;
         /// <summary>
@@ -110,31 +110,31 @@ namespace Pulumi.AliCloud.CS.Outputs
         /// </summary>
         public readonly string NodePoolName;
         /// <summary>
-        /// The minimum number of pay-as-you-go instances that must be kept in the scaling group. Valid values: 0 to 1000. If the number of pay-as-you-go instances is less than the value of this parameter, Auto Scaling preferably creates pay-as-you-go instances.
+        /// (String) The minimum number of pay-as-you-go instances that must be kept in the scaling group. Valid values: `0` to `1000`. If the number of pay-as-you-go instances is less than the value of this parameter, Auto Scaling preferably creates pay-as-you-go instances.
         /// </summary>
         public readonly string OnDemandBaseCapacity;
         /// <summary>
-        /// The percentage of pay-as-you-go instances among the extra instances that exceed the number specified by `OnDemandBaseCapacity`. Valid values: 0 to 100.
+        /// (String) The percentage of pay-as-you-go instances among the extra instances that exceed the number specified by `OnDemandBaseCapacity`. Valid values: `0` to `100`.
         /// </summary>
         public readonly string OnDemandPercentageAboveBaseCapacity;
         /// <summary>
-        /// The password of ssh login. You have to specify one of `Password` and `KeyName` fields. The password rule is 8 to 30 characters and contains at least three items (upper and lower case letters, numbers, and special symbols).
+        /// (Sensitive, String) The password of ssh login. You have to specify one of `Password` and `KeyName` fields. The password rule is 8 to 30 characters and contains at least three items (upper and lower case letters, numbers, and special symbols).
         /// </summary>
         public readonly string Password;
         /// <summary>
-        /// Node payment period. Its valid value is one of {1, 2, 3, 6, 12}.
+        /// (Int) Node payment period. Its valid value is one of {1, 2, 3, 6, 12}.
         /// </summary>
         public readonly int Period;
         /// <summary>
-        /// Node payment period unit, valid value: `Month`. Default is `Month`.
+        /// (String) Node payment period unit, valid value: `Month`. Default is `Month`.
         /// </summary>
         public readonly string PeriodUnit;
         /// <summary>
-        /// Operating system release, using `ImageType` instead.
+        /// (String) Operating system release, using `ImageType` instead.
         /// </summary>
         public readonly string Platform;
         /// <summary>
-        /// Node pre custom data, base64-encoded, the script executed before the node is initialized.
+        /// (String) Node pre custom data, base64-encoded, the script executed before the node is initialized.
         /// </summary>
         public readonly string PreUserData;
         /// <summary>
@@ -142,23 +142,23 @@ namespace Pulumi.AliCloud.CS.Outputs
         /// </summary>
         public readonly Outputs.GetKubernetesNodePoolsNodepoolPrivatePoolOptionsResult PrivatePoolOptions;
         /// <summary>
-        /// The name of the Worker RAM role.* If it is empty, the default Worker RAM role created in the cluster will be used.* If the specified RAM role is not empty, the specified RAM role must be a **Common Service role**, and its **trusted service** configuration must be **cloud server**. For more information, see [Create a common service role](https://help.aliyun.com/document_detail/116800.html). If the specified RAM role is not the default Worker RAM role created in the cluster, the role name cannot start with 'KubernetesMasterRole-'or 'KubernetesWorkerRole.&gt; **NOTE:**  This parameter is only supported for ACK-managed clusters of 1.22 or later versions.
+        /// (String) The name of the Worker RAM role.*If it is empty, the default Worker RAM role created in the cluster will be used.* If the specified RAM role is not empty, the specified RAM role must be a **Common Service role**, and its **trusted service** configuration must be **cloud server**. For more information, see [Create a common service role](https://help.aliyun.com/document_detail/116800.html). If the specified RAM role is not the default Worker RAM role created in the cluster, the role name cannot start with `KubernetesMasterRole-` or `KubernetesWorkerRole-`.
         /// </summary>
         public readonly string RamRoleName;
         /// <summary>
-        /// The list of RDS instances.
+        /// (List) The list of RDS instances.
         /// </summary>
         public readonly ImmutableArray<string> RdsInstances;
         /// <summary>
-        /// The ID of the resource group
+        /// (String) The ID of the resource group
         /// </summary>
         public readonly string ResourceGroupId;
         /// <summary>
-        /// The runtime name of containers. If not set, the cluster runtime will be used as the node pool runtime. If you select another container runtime, see [Comparison of Docker, containerd, and Sandboxed-Container](https://www.alibabacloud.com/help/doc-detail/160313.htm).
+        /// (String) The runtime name of containers. If not set, the cluster runtime will be used as the node pool runtime. If you select another container runtime, see [Comparison of Docker, containerd, and Sandboxed-Container](https://www.alibabacloud.com/help/doc-detail/160313.htm).
         /// </summary>
         public readonly string RuntimeName;
         /// <summary>
-        /// The runtime version of containers. If not set, the cluster runtime will be used as the node pool runtime.
+        /// (String) The runtime version of containers. If not set, the cluster runtime will be used as the node pool runtime.
         /// </summary>
         public readonly string RuntimeVersion;
         /// <summary>
@@ -166,35 +166,35 @@ namespace Pulumi.AliCloud.CS.Outputs
         /// </summary>
         public readonly Outputs.GetKubernetesNodePoolsNodepoolScalingConfigResult ScalingConfig;
         /// <summary>
-        /// The ID of the scaling group.
+        /// (String) The ID of the scaling group.
         /// </summary>
         public readonly string ScalingGroupId;
         /// <summary>
-        /// Scaling group mode, default value: `Release`. Valid values:- `Release`: in the standard mode, scaling is performed by creating and releasing ECS instances based on the usage of the application resource value.- `Recycle`: in the speed mode, scaling is performed through creation, shutdown, and startup to increase the speed of scaling again (computing resources are not charged during shutdown, only storage fees are charged, except for local disk models).
+        /// (String) Scaling group mode, default value: `Release`. Valid values: `Release` (standard mode, where scaling is performed by creating and releasing ECS instances based on the application resource usage) and `Recycle` (speed mode, where scaling is performed through creating, shutting down and starting instances to speed scaling up; computing resources are not charged while an instance is shut down, only storage fees are charged, except for local disk models).
         /// </summary>
         public readonly string ScalingPolicy;
         /// <summary>
-        /// The security group ID of the node pool. This field has been replaced by `SecurityGroupIds`, please use the `SecurityGroupIds` field instead.
+        /// (String) The security group ID of the node pool. This field has been replaced by `SecurityGroupIds`, please use the `SecurityGroupIds` field instead.
         /// </summary>
         public readonly string SecurityGroupId;
         /// <summary>
-        /// Multiple security groups can be configured for a node pool. If both `SecurityGroupIds` and `SecurityGroupId` are configured, `SecurityGroupIds` takes effect. This field cannot be modified.
+        /// (List) Multiple security groups can be configured for a node pool. If both `SecurityGroupIds` and `SecurityGroupId` are configured, `SecurityGroupIds` takes effect. This field cannot be modified.
         /// </summary>
         public readonly ImmutableArray<string> SecurityGroupIds;
         /// <summary>
-        /// Alibaba Cloud OS security reinforcement. Default value: `False`. Value:-`True`: enable Alibaba Cloud OS security reinforcement.-`False`: does not enable Alibaba Cloud OS security reinforcement.
+        /// (Bool) Alibaba Cloud OS security reinforcement. Default value: `False`. Value:-`True`: enable Alibaba Cloud OS security reinforcement.-`False`: does not enable Alibaba Cloud OS security reinforcement.
         /// </summary>
         public readonly bool SecurityHardeningOs;
         /// <summary>
-        /// Whether enable worker node to support soc security reinforcement, its valid value `True` or `False`. Default to `False` and apply to AliyunLinux series. See [SOC Reinforcement](https://help.aliyun.com/document_detail/196148.html).&gt; It is forbidden to set both `SecurityHardeningOs` and `SocEnabled` to `True` at the same time.
+        /// (Bool) Whether enable worker node to support soc security reinforcement, its valid value `True` or `False`. Default to `False` and apply to AliyunLinux series. See [SOC Reinforcement](https://help.aliyun.com/document_detail/196148.html).&gt; It is forbidden to set both `SecurityHardeningOs` and `SocEnabled` to `True` at the same time.
         /// </summary>
         public readonly bool SocEnabled;
         /// <summary>
-        /// The number of instance types that are available. Auto Scaling creates preemptible instances of multiple instance types that are available at the lowest cost. Valid values: 1 to 10.
+        /// (Int) The number of instance types that are available. Auto Scaling creates preemptible instances of multiple instance types that are available at the lowest cost. Valid values: `1` to `10`.
         /// </summary>
         public readonly int SpotInstancePools;
         /// <summary>
-        /// Specifies whether to supplement preemptible instances when the number of preemptible instances drops below the specified minimum number. If you set the value to true, Auto Scaling attempts to create a new preemptible instance when the system notifies that an existing preemptible instance is about to be reclaimed. Valid values: `True`: enables the supplementation of preemptible instances. `False`: disables the supplementation of preemptible instances.
+        /// (Bool) Specifies whether to supplement preemptible instances when the number of preemptible instances drops below the specified minimum number. If you set the value to true, Auto Scaling attempts to create a new preemptible instance when the system notifies that an existing preemptible instance is about to be reclaimed. Valid values: `True`: enables the supplementation of preemptible instances. `False`: disables the supplementation of preemptible instances.
         /// </summary>
         public readonly bool SpotInstanceRemedy;
         /// <summary>
@@ -202,51 +202,51 @@ namespace Pulumi.AliCloud.CS.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetKubernetesNodePoolsNodepoolSpotPriceLimitResult> SpotPriceLimits;
         /// <summary>
-        /// The preemptible instance type. Value:- `NoSpot` : Non-preemptible instance.- `SpotWithPriceLimit` : Set the upper limit of the preemptible instance price.- `SpotAsPriceGo` : The system automatically bids, following the actual price of the current market.
+        /// (String) The preemptible instance type. Value:- `NoSpot` : Non-preemptible instance.- `SpotWithPriceLimit` : Set the upper limit of the preemptible instance price.- `SpotAsPriceGo` : The system automatically bids, following the actual price of the current market.
         /// </summary>
         public readonly string SpotStrategy;
         /// <summary>
-        /// Specifies whether to enable the burst feature for system disks. Valid values:`True`: enables the burst feature. `False`: disables the burst feature. This parameter is supported only when `SystemDiskCategory` is set to `CloudAuto`.
+        /// (Bool) Specifies whether to enable the burst feature for system disks. Valid values:`True`: enables the burst feature. `False`: disables the burst feature. This parameter is supported only when `SystemDiskCategory` is set to `CloudAuto`.
         /// </summary>
         public readonly bool SystemDiskBurstingEnabled;
         /// <summary>
-        /// The multi-disk categories of the system disk. When a high-priority disk type cannot be used, Auto Scaling automatically tries to create a system disk with the next priority disk category. Valid values see `SystemDiskCategory`.
+        /// (List) The multi-disk categories of the system disk. When a high-priority disk type cannot be used, Auto Scaling automatically tries to create a system disk with the next priority disk category. Valid values see `SystemDiskCategory`.
         /// </summary>
         public readonly ImmutableArray<string> SystemDiskCategories;
         /// <summary>
-        /// The category of the system disk for nodes. Default value: `CloudEfficiency`. Valid values:- `Cloud`: basic disk.- `CloudEfficiency`: ultra disk.- `CloudSsd`: standard SSD.- `CloudEssd`: ESSD.- `CloudAuto`: ESSD AutoPL disk.- `CloudEssdEntry`: ESSD Entry disk.
+        /// (String) The category of the system disk for nodes. Default value: `CloudEfficiency`. Valid values: `Cloud` (basic disk), `CloudEfficiency` (ultra disk), `CloudSsd` (standard SSD), `CloudEssd` (ESSD), `CloudAuto` (ESSD AutoPL disk) and `CloudEssdEntry` (ESSD Entry disk).
         /// </summary>
         public readonly string SystemDiskCategory;
         /// <summary>
-        /// The encryption algorithm used by the system disk. Value range: aes-256.
+        /// (String) The encryption algorithm used by the system disk. Value range: aes-256.
         /// </summary>
         public readonly string SystemDiskEncryptAlgorithm;
         /// <summary>
-        /// Whether to encrypt the system disk. Value range: `True`: encryption. `False`: Do not encrypt.
+        /// (Bool) Whether to encrypt the system disk. Value range: `True`: encryption. `False`: Do not encrypt.
         /// </summary>
         public readonly bool SystemDiskEncrypted;
         /// <summary>
-        /// The ID of the KMS key used by the system disk.
+        /// (String) The ID of the KMS key used by the system disk.
         /// </summary>
         public readonly string SystemDiskKmsKey;
         /// <summary>
-        /// The system disk performance of the node takes effect only for the ESSD disk.- `PL0`: maximum random read/write IOPS 10000 for a single disk.- `PL1`: maximum random read/write IOPS 50000 for a single disk.- `PL2`: highest random read/write IOPS 100000 for a single disk.- `PL3`: maximum random read/write IOPS 1 million for a single disk.
+        /// (String) The system disk performance of the node takes effect only for the ESSD disk.- `PL0`: maximum random read/write IOPS 10000 for a single disk.- `PL1`: maximum random read/write IOPS 50000 for a single disk.- `PL2`: highest random read/write IOPS 100000 for a single disk.- `PL3`: maximum random read/write IOPS 1 million for a single disk.
         /// </summary>
         public readonly string SystemDiskPerformanceLevel;
         /// <summary>
-        /// The predefined IOPS of a system disk. Valid values: 0 to min{50,000, 1,000 × Capacity - Baseline IOPS}. Baseline IOPS = min{1,800 + 50 × Capacity, 50,000}. This parameter is supported only when `SystemDiskCategory` is set to `CloudAuto`.
+        /// (Int) The predefined IOPS of a system disk. Valid values: `0` to min{50,000, 1,000 × Capacity - Baseline IOPS}. Baseline IOPS = min{1,800 + 50 × Capacity, 50,000}. This parameter is supported only when `SystemDiskCategory` is set to `CloudAuto`.
         /// </summary>
         public readonly int SystemDiskProvisionedIops;
         /// <summary>
-        /// The size of the system disk. Unit: GiB. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: 40 or the size of the image, whichever is larger.- Basic disk: 20 to 500.- ESSD (cloud_essd): The valid values vary based on the performance level of the ESSD. PL0 ESSD: 1 to 2048. PL1 ESSD: 20 to 2048. PL2 ESSD: 461 to 2048. PL3 ESSD: 1261 to 2048.- ESSD AutoPL disk (cloud_auto): 1 to 2048.- Other disk categories: 20 to 2048.
+        /// (Int) The size of the system disk. Unit: GiB. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: `40` or the size of the image, whichever is larger.- Basic disk: 20 to 500.- ESSD (`CloudEssd`): The valid values vary based on the performance level of the ESSD. PL0 ESSD: 1 to 2048. PL1 ESSD: 20 to 2048. PL2 ESSD: 461 to 2048. PL3 ESSD: 1261 to 2048.- ESSD AutoPL disk (`CloudAuto`): 1 to 2048.- Other disk categories: 20 to 2048.
         /// </summary>
         public readonly int SystemDiskSize;
         /// <summary>
-        /// The ID of the automatic snapshot policy used by the system disk.
+        /// (String) The ID of the automatic snapshot policy used by the system disk.
         /// </summary>
         public readonly string SystemDiskSnapshotPolicyId;
         /// <summary>
-        /// Add tags only for ECS instances. The maximum length of the tag key is 128 characters. The tag key and value cannot start with aliyun or acs:, or contain https:// or http://.
+        /// (Map) Add tags only for ECS instances. The maximum length of the tag key is 128 characters. The tag key and value cannot start with aliyun or acs:, or contain https:// or http://.
         /// </summary>
         public readonly ImmutableDictionary<string, string> Tags;
         /// <summary>
@@ -258,15 +258,15 @@ namespace Pulumi.AliCloud.CS.Outputs
         /// </summary>
         public readonly Outputs.GetKubernetesNodePoolsNodepoolTeeConfigResult TeeConfig;
         /// <summary>
-        /// Whether the node after expansion can be scheduled.
+        /// (Bool) Whether the node after expansion can be scheduled.
         /// </summary>
         public readonly bool Unschedulable;
         /// <summary>
-        /// Node custom data, base64-encoded.
+        /// (String) Node custom data, base64-encoded.
         /// </summary>
         public readonly string UserData;
         /// <summary>
-        /// The vswitches used by node pool workers.
+        /// (List) The vswitches used by node pool workers.
         /// </summary>
         public readonly ImmutableArray<string> VswitchIds;
 

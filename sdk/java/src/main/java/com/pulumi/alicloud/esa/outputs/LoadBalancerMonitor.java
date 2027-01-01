@@ -49,7 +49,7 @@ public final class LoadBalancerMonitor {
      */
     private @Nullable String method;
     /**
-     * @return Probe Point Region, default to Global
+     * @return Probe Point Region, default to `Global`
      * - `Global`: Global.
      * - `ChineseMainland`: Chinese mainland.
      * - `OutsideChineseMainland`: Global (excluding the Chinese mainland).
@@ -128,7 +128,7 @@ public final class LoadBalancerMonitor {
         return Optional.ofNullable(this.method);
     }
     /**
-     * @return Probe Point Region, default to Global
+     * @return Probe Point Region, default to `Global`
      * - `Global`: Global.
      * - `ChineseMainland`: Chinese mainland.
      * - `OutsideChineseMainland`: Global (excluding the Chinese mainland).

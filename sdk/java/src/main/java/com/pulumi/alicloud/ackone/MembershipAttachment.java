@@ -52,7 +52,6 @@ import javax.annotation.Nullable;
  * import com.pulumi.alicloud.ackone.inputs.ClusterNetworkArgs;
  * import com.pulumi.alicloud.ackone.MembershipAttachment;
  * import com.pulumi.alicloud.ackone.MembershipAttachmentArgs;
- * import com.pulumi.resources.CustomResourceOptions;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -125,13 +124,11 @@ import javax.annotation.Nullable;
  * 
  *         var defaultCluster = new Cluster("defaultCluster", ClusterArgs.builder()
  *             .network(ClusterNetworkArgs.builder()
- *                 .vpcId(default_.id())
+ *                 .vpcId(defaultManagedKubernetes.vpcId())
  *                 .vswitches(defaultSwitch.id())
  *                 .build())
  *             .argocdEnabled(false)
- *             .build(), CustomResourceOptions.builder()
- *                 .dependsOn(defaultManagedKubernetes)
- *                 .build());
+ *             .build());
  * 
  *         var defaultMembershipAttachment = new MembershipAttachment("defaultMembershipAttachment", MembershipAttachmentArgs.builder()
  *             .clusterId(defaultCluster.id())

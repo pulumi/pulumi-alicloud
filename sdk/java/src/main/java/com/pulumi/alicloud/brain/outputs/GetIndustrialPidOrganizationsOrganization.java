@@ -12,62 +12,62 @@ import java.util.Objects;
 @CustomType
 public final class GetIndustrialPidOrganizationsOrganization {
     /**
-     * @return The ID of the Pid Organization.
+     * @return (String) The ID of the Pid Organization.
      * 
      */
     private String id;
     /**
-     * @return The parent organization id.
+     * @return (String) The parent organization id.
      * 
      */
     private String parentPidOrganizationId;
     /**
-     * @return The organization id.
+     * @return (String) The organization id.
      * 
      */
     private String pidOrganizationId;
     /**
-     * @return The organization level.
+     * @return (Int) The organization level.
      * 
      */
     private Integer pidOrganizationLevel;
     /**
-     * @return The organization name.
+     * @return (String) The organization name.
      * 
      */
     private String pidOrganizationName;
 
     private GetIndustrialPidOrganizationsOrganization() {}
     /**
-     * @return The ID of the Pid Organization.
+     * @return (String) The ID of the Pid Organization.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The parent organization id.
+     * @return (String) The parent organization id.
      * 
      */
     public String parentPidOrganizationId() {
         return this.parentPidOrganizationId;
     }
     /**
-     * @return The organization id.
+     * @return (String) The organization id.
      * 
      */
     public String pidOrganizationId() {
         return this.pidOrganizationId;
     }
     /**
-     * @return The organization level.
+     * @return (Int) The organization level.
      * 
      */
     public Integer pidOrganizationLevel() {
         return this.pidOrganizationLevel;
     }
     /**
-     * @return The organization name.
+     * @return (String) The organization name.
      * 
      */
     public String pidOrganizationName() {

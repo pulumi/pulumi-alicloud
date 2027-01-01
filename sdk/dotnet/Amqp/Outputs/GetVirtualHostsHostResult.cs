@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Amqp.Outputs
     public sealed class GetVirtualHostsHostResult
     {
         /// <summary>
-        /// The ID of the Virtual Host.
+        /// (String) The ID of the Virtual Host.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -22,7 +22,7 @@ namespace Pulumi.AliCloud.Amqp.Outputs
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// VirtualHostName.
+        /// (String) VirtualHostName.
         /// </summary>
         public readonly string VirtualHostName;
 

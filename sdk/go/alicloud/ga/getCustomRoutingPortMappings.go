@@ -71,20 +71,20 @@ type GetCustomRoutingPortMappingsArgs struct {
 
 // A collection of values returned by getCustomRoutingPortMappings.
 type GetCustomRoutingPortMappingsResult struct {
-	// The ID of the GA instance.
+	// (String) The ID of the GA instance.
 	AcceleratorId string `pulumi:"acceleratorId"`
-	// A list of Custom Routing Port Mappings. Each element contains the following attributes:
+	// A list of Custom Routing Port Mappings.
 	CustomRoutingPortMappings []GetCustomRoutingPortMappingsCustomRoutingPortMapping `pulumi:"customRoutingPortMappings"`
-	// The ID of the endpoint group.
+	// (String) The ID of the endpoint group.
 	EndpointGroupId *string `pulumi:"endpointGroupId"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// The ID of the listener.
+	// (String) The ID of the listener.
 	ListenerId *string `pulumi:"listenerId"`
 	OutputFile *string `pulumi:"outputFile"`
 	PageNumber *int    `pulumi:"pageNumber"`
 	PageSize   *int    `pulumi:"pageSize"`
-	// The access policy of traffic for the backend instance.
+	// (String) The access policy of traffic for the backend instance.
 	Status *string `pulumi:"status"`
 }
 
@@ -128,19 +128,19 @@ func (o GetCustomRoutingPortMappingsResultOutput) ToGetCustomRoutingPortMappings
 	return o
 }
 
-// The ID of the GA instance.
+// (String) The ID of the GA instance.
 func (o GetCustomRoutingPortMappingsResultOutput) AcceleratorId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCustomRoutingPortMappingsResult) string { return v.AcceleratorId }).(pulumi.StringOutput)
 }
 
-// A list of Custom Routing Port Mappings. Each element contains the following attributes:
+// A list of Custom Routing Port Mappings.
 func (o GetCustomRoutingPortMappingsResultOutput) CustomRoutingPortMappings() GetCustomRoutingPortMappingsCustomRoutingPortMappingArrayOutput {
 	return o.ApplyT(func(v GetCustomRoutingPortMappingsResult) []GetCustomRoutingPortMappingsCustomRoutingPortMapping {
 		return v.CustomRoutingPortMappings
 	}).(GetCustomRoutingPortMappingsCustomRoutingPortMappingArrayOutput)
 }
 
-// The ID of the endpoint group.
+// (String) The ID of the endpoint group.
 func (o GetCustomRoutingPortMappingsResultOutput) EndpointGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetCustomRoutingPortMappingsResult) *string { return v.EndpointGroupId }).(pulumi.StringPtrOutput)
 }
@@ -150,7 +150,7 @@ func (o GetCustomRoutingPortMappingsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCustomRoutingPortMappingsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the listener.
+// (String) The ID of the listener.
 func (o GetCustomRoutingPortMappingsResultOutput) ListenerId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetCustomRoutingPortMappingsResult) *string { return v.ListenerId }).(pulumi.StringPtrOutput)
 }
@@ -167,7 +167,7 @@ func (o GetCustomRoutingPortMappingsResultOutput) PageSize() pulumi.IntPtrOutput
 	return o.ApplyT(func(v GetCustomRoutingPortMappingsResult) *int { return v.PageSize }).(pulumi.IntPtrOutput)
 }
 
-// The access policy of traffic for the backend instance.
+// (String) The access policy of traffic for the backend instance.
 func (o GetCustomRoutingPortMappingsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetCustomRoutingPortMappingsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

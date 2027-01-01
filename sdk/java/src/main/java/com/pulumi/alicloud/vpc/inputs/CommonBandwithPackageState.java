@@ -52,14 +52,14 @@ public final class CommonBandwithPackageState extends com.pulumi.resources.Resou
     }
 
     /**
-     * The creation time.
+     * (String) The creation time.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time.
+     * @return (String) The creation time.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -114,7 +114,7 @@ public final class CommonBandwithPackageState extends com.pulumi.resources.Resou
     }
 
     /**
-     * Billing method of Internet Shared Bandwidth. Valid values:
+     * Billing method of Internet Shared Bandwidth. Valid values: `PayBy95`, `PayByBandwidth`, `PayByTraffic`, `PayByDominantTraffic`, `PayByOld95`.
      * `PayByTraffic`: billed by primary traffic.
      * 
      * - `PayByBandwidth` (default): Billing by bandwidth.
@@ -126,7 +126,7 @@ public final class CommonBandwithPackageState extends com.pulumi.resources.Resou
     private @Nullable Output<String> internetChargeType;
 
     /**
-     * @return Billing method of Internet Shared Bandwidth. Valid values:
+     * @return Billing method of Internet Shared Bandwidth. Valid values: `PayBy95`, `PayByBandwidth`, `PayByTraffic`, `PayByDominantTraffic`, `PayByOld95`.
      * `PayByTraffic`: billed by primary traffic.
      * 
      * - `PayByBandwidth` (default): Billing by bandwidth.
@@ -139,7 +139,7 @@ public final class CommonBandwithPackageState extends com.pulumi.resources.Resou
     }
 
     /**
-     * The line type. Valid values:
+     * The line type. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`, `BGP_FinanceCloud`, `BGP_International`.
      * 
      * - `BGP` (default) All regions support BGP (Multi-ISP).
      * - `BGP_PRO` BGP (Multi-ISP) Pro lines are available in the China (Hong Kong), Singapore, Japan (Tokyo), Philippines (Manila), Malaysia (Kuala Lumpur), Indonesia (Jakarta), and Thailand (Bangkok) regions.
@@ -160,7 +160,7 @@ public final class CommonBandwithPackageState extends com.pulumi.resources.Resou
     private @Nullable Output<String> isp;
 
     /**
-     * @return The line type. Valid values:
+     * @return The line type. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`, `BGP_FinanceCloud`, `BGP_International`.
      * 
      * - `BGP` (default) All regions support BGP (Multi-ISP).
      * - `BGP_PRO` BGP (Multi-ISP) Pro lines are available in the China (Hong Kong), Singapore, Japan (Tokyo), Philippines (Manila), Malaysia (Kuala Lumpur), Indonesia (Jakarta), and Thailand (Bangkok) regions.
@@ -182,7 +182,7 @@ public final class CommonBandwithPackageState extends com.pulumi.resources.Resou
     }
 
     /**
-     * . Field &#39;name&#39; has been deprecated from provider version 1.120.0. New field &#39;bandwidth_package_name&#39; instead.
+     * . Field `name` has been deprecated from provider version 1.120.0. New field `bandwidthPackageName` instead.
      * 
      * @deprecated Field &#39;name&#39; has been deprecated since provider version 1.120.0. New field &#39;bandwidth_package_name&#39; instead.
      * 
@@ -192,7 +192,7 @@ public final class CommonBandwithPackageState extends com.pulumi.resources.Resou
     private @Nullable Output<String> name;
 
     /**
-     * @return . Field &#39;name&#39; has been deprecated from provider version 1.120.0. New field &#39;bandwidth_package_name&#39; instead.
+     * @return . Field `name` has been deprecated from provider version 1.120.0. New field `bandwidthPackageName` instead.
      * 
      * @deprecated Field &#39;name&#39; has been deprecated since provider version 1.120.0. New field &#39;bandwidth_package_name&#39; instead.
      * 
@@ -203,14 +203,14 @@ public final class CommonBandwithPackageState extends com.pulumi.resources.Resou
     }
 
     /**
-     * The billing type of the Internet Shared Bandwidth instance. Valid values: `PayAsYouGo`, `Subscription`.
+     * (String) The billing type of the Internet Shared Bandwidth instance. Valid values: `PayAsYouGo`, `Subscription`.
      * 
      */
     @Import(name="paymentType")
     private @Nullable Output<String> paymentType;
 
     /**
-     * @return The billing type of the Internet Shared Bandwidth instance. Valid values: `PayAsYouGo`, `Subscription`.
+     * @return (String) The billing type of the Internet Shared Bandwidth instance. Valid values: `PayAsYouGo`, `Subscription`.
      * 
      */
     public Optional<Output<String>> paymentType() {
@@ -241,14 +241,14 @@ public final class CommonBandwithPackageState extends com.pulumi.resources.Resou
     }
 
     /**
-     * The pagination token that is used in the next request to retrieve a new page of results.
+     * (String) The pagination token that is used in the next request to retrieve a new page of results.
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return The pagination token that is used in the next request to retrieve a new page of results.
+     * @return (String) The pagination token that is used in the next request to retrieve a new page of results.
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -290,14 +290,14 @@ public final class CommonBandwithPackageState extends com.pulumi.resources.Resou
     }
 
     /**
-     * The status of the Internet Shared Bandwidth instance. Default value: `Available`.
+     * (String) The status of the Internet Shared Bandwidth instance. Default value: `Available`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the Internet Shared Bandwidth instance. Default value: `Available`.
+     * @return (String) The status of the Internet Shared Bandwidth instance. Default value: `Available`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -423,7 +423,7 @@ public final class CommonBandwithPackageState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param createTime The creation time.
+         * @param createTime (String) The creation time.
          * 
          * @return builder
          * 
@@ -434,7 +434,7 @@ public final class CommonBandwithPackageState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param createTime The creation time.
+         * @param createTime (String) The creation time.
          * 
          * @return builder
          * 
@@ -509,7 +509,7 @@ public final class CommonBandwithPackageState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param internetChargeType Billing method of Internet Shared Bandwidth. Valid values:
+         * @param internetChargeType Billing method of Internet Shared Bandwidth. Valid values: `PayBy95`, `PayByBandwidth`, `PayByTraffic`, `PayByDominantTraffic`, `PayByOld95`.
          * `PayByTraffic`: billed by primary traffic.
          * 
          * - `PayByBandwidth` (default): Billing by bandwidth.
@@ -525,7 +525,7 @@ public final class CommonBandwithPackageState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param internetChargeType Billing method of Internet Shared Bandwidth. Valid values:
+         * @param internetChargeType Billing method of Internet Shared Bandwidth. Valid values: `PayBy95`, `PayByBandwidth`, `PayByTraffic`, `PayByDominantTraffic`, `PayByOld95`.
          * `PayByTraffic`: billed by primary traffic.
          * 
          * - `PayByBandwidth` (default): Billing by bandwidth.
@@ -540,7 +540,7 @@ public final class CommonBandwithPackageState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param isp The line type. Valid values:
+         * @param isp The line type. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`, `BGP_FinanceCloud`, `BGP_International`.
          * 
          * - `BGP` (default) All regions support BGP (Multi-ISP).
          * - `BGP_PRO` BGP (Multi-ISP) Pro lines are available in the China (Hong Kong), Singapore, Japan (Tokyo), Philippines (Manila), Malaysia (Kuala Lumpur), Indonesia (Jakarta), and Thailand (Bangkok) regions.
@@ -565,7 +565,7 @@ public final class CommonBandwithPackageState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param isp The line type. Valid values:
+         * @param isp The line type. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`, `BGP_FinanceCloud`, `BGP_International`.
          * 
          * - `BGP` (default) All regions support BGP (Multi-ISP).
          * - `BGP_PRO` BGP (Multi-ISP) Pro lines are available in the China (Hong Kong), Singapore, Japan (Tokyo), Philippines (Manila), Malaysia (Kuala Lumpur), Indonesia (Jakarta), and Thailand (Bangkok) regions.
@@ -589,7 +589,7 @@ public final class CommonBandwithPackageState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param name . Field &#39;name&#39; has been deprecated from provider version 1.120.0. New field &#39;bandwidth_package_name&#39; instead.
+         * @param name . Field `name` has been deprecated from provider version 1.120.0. New field `bandwidthPackageName` instead.
          * 
          * @return builder
          * 
@@ -603,7 +603,7 @@ public final class CommonBandwithPackageState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param name . Field &#39;name&#39; has been deprecated from provider version 1.120.0. New field &#39;bandwidth_package_name&#39; instead.
+         * @param name . Field `name` has been deprecated from provider version 1.120.0. New field `bandwidthPackageName` instead.
          * 
          * @return builder
          * 
@@ -616,7 +616,7 @@ public final class CommonBandwithPackageState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param paymentType The billing type of the Internet Shared Bandwidth instance. Valid values: `PayAsYouGo`, `Subscription`.
+         * @param paymentType (String) The billing type of the Internet Shared Bandwidth instance. Valid values: `PayAsYouGo`, `Subscription`.
          * 
          * @return builder
          * 
@@ -627,7 +627,7 @@ public final class CommonBandwithPackageState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param paymentType The billing type of the Internet Shared Bandwidth instance. Valid values: `PayAsYouGo`, `Subscription`.
+         * @param paymentType (String) The billing type of the Internet Shared Bandwidth instance. Valid values: `PayAsYouGo`, `Subscription`.
          * 
          * @return builder
          * 
@@ -666,7 +666,7 @@ public final class CommonBandwithPackageState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param regionId The pagination token that is used in the next request to retrieve a new page of results.
+         * @param regionId (String) The pagination token that is used in the next request to retrieve a new page of results.
          * 
          * @return builder
          * 
@@ -677,7 +677,7 @@ public final class CommonBandwithPackageState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param regionId The pagination token that is used in the next request to retrieve a new page of results.
+         * @param regionId (String) The pagination token that is used in the next request to retrieve a new page of results.
          * 
          * @return builder
          * 
@@ -743,7 +743,7 @@ public final class CommonBandwithPackageState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param status The status of the Internet Shared Bandwidth instance. Default value: `Available`.
+         * @param status (String) The status of the Internet Shared Bandwidth instance. Default value: `Available`.
          * 
          * @return builder
          * 
@@ -754,7 +754,7 @@ public final class CommonBandwithPackageState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param status The status of the Internet Shared Bandwidth instance. Default value: `Available`.
+         * @param status (String) The status of the Internet Shared Bandwidth instance. Default value: `Available`.
          * 
          * @return builder
          * 

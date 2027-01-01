@@ -172,7 +172,9 @@ namespace Pulumi.AliCloud.ResourceManager
         public string? OutputFile { get; set; }
 
         /// <summary>
-        /// The ID of the parent folder. **NOTE:** If `ParentFolderId` is not set, the information of the first-level subfolders of the Root folder is queried.
+        /// The ID of the parent folder.
+        /// 
+        /// &gt; **NOTE:** If `ParentFolderId` is not set, the information of the first-level subfolders of the Root folder is queried.
         /// </summary>
         [Input("parentFolderId")]
         public string? ParentFolderId { get; set; }
@@ -222,7 +224,9 @@ namespace Pulumi.AliCloud.ResourceManager
         public Input<string>? OutputFile { get; set; }
 
         /// <summary>
-        /// The ID of the parent folder. **NOTE:** If `ParentFolderId` is not set, the information of the first-level subfolders of the Root folder is queried.
+        /// The ID of the parent folder.
+        /// 
+        /// &gt; **NOTE:** If `ParentFolderId` is not set, the information of the first-level subfolders of the Root folder is queried.
         /// </summary>
         [Input("parentFolderId")]
         public Input<string>? ParentFolderId { get; set; }
@@ -245,7 +249,7 @@ namespace Pulumi.AliCloud.ResourceManager
     {
         public readonly bool? EnableDetails;
         /// <summary>
-        /// A list of Folder. Each element contains the following attributes:
+        /// A list of Folder.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetFoldersFolderResult> Folders;
         /// <summary>
@@ -255,12 +259,12 @@ namespace Pulumi.AliCloud.ResourceManager
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Folder names.
+        /// (List) A list of Folder names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// (Available since v1.114.0) The ID of the parent folder. **Note:** `ParentFolderId` takes effect only if `EnableDetails` is set to `True`.
+        /// (String, Available since v1.114.0) The ID of the parent folder.
         /// </summary>
         public readonly string? ParentFolderId;
         public readonly string? QueryKeyword;

@@ -34,15 +34,16 @@ class GetGatewaysGatewayResult(dict):
                  status: _builtins.str,
                  user_id: _builtins.str):
         """
-        :param _builtins.str create_time: The creation time of Gateway.
-        :param _builtins.str gateway_desc: The description of Gateway.
-        :param _builtins.str gateway_name: The name of the Gateway.
-        :param _builtins.str hosts: A host of information.
-        :param _builtins.str id: The ID of Gateway.
-        :param _builtins.str modified_time: The Modify time of Gateway.
-        :param _builtins.str parent_id: The parent node Id of Gateway.
+        :param _builtins.str create_time: (String) The creation time of Gateway.
+        :param _builtins.str gateway_desc: (String) The description of Gateway.
+        :param Sequence['GetGatewaysGatewayGatewayInstanceArgs'] gateway_instances: Gateway instance List.
+        :param _builtins.str gateway_name: (String) The name of the Gateway.
+        :param _builtins.str hosts: (String) A host of information.
+        :param _builtins.str id: (String) The ID of Gateway.
+        :param _builtins.str modified_time: (String) The Modify time of Gateway.
+        :param _builtins.str parent_id: (String) The parent node Id of Gateway.
         :param _builtins.str status: The status of gateway. Valid values: `EXCEPTION`, `NEW`, `RUNNING`, `STOPPED`.
-        :param _builtins.str user_id: The user's id.
+        :param _builtins.str user_id: (String) The user's id.
         """
         pulumi.set(__self__, "create_time", create_time)
         pulumi.set(__self__, "gateway_desc", gateway_desc)
@@ -59,7 +60,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of Gateway.
+        (String) The creation time of Gateway.
         """
         return pulumi.get(self, "create_time")
 
@@ -67,20 +68,23 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter(name="gatewayDesc")
     def gateway_desc(self) -> _builtins.str:
         """
-        The description of Gateway.
+        (String) The description of Gateway.
         """
         return pulumi.get(self, "gateway_desc")
 
     @_builtins.property
     @pulumi.getter(name="gatewayInstances")
     def gateway_instances(self) -> Sequence['outputs.GetGatewaysGatewayGatewayInstanceResult']:
+        """
+        Gateway instance List.
+        """
         return pulumi.get(self, "gateway_instances")
 
     @_builtins.property
     @pulumi.getter(name="gatewayName")
     def gateway_name(self) -> _builtins.str:
         """
-        The name of the Gateway.
+        (String) The name of the Gateway.
         """
         return pulumi.get(self, "gateway_name")
 
@@ -88,7 +92,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter
     def hosts(self) -> _builtins.str:
         """
-        A host of information.
+        (String) A host of information.
         """
         return pulumi.get(self, "hosts")
 
@@ -96,7 +100,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of Gateway.
+        (String) The ID of Gateway.
         """
         return pulumi.get(self, "id")
 
@@ -104,7 +108,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter(name="modifiedTime")
     def modified_time(self) -> _builtins.str:
         """
-        The Modify time of Gateway.
+        (String) The Modify time of Gateway.
         """
         return pulumi.get(self, "modified_time")
 
@@ -112,7 +116,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter(name="parentId")
     def parent_id(self) -> _builtins.str:
         """
-        The parent node Id of Gateway.
+        (String) The parent node Id of Gateway.
         """
         return pulumi.get(self, "parent_id")
 
@@ -128,7 +132,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter(name="userId")
     def user_id(self) -> _builtins.str:
         """
-        The user's id.
+        (String) The user's id.
         """
         return pulumi.get(self, "user_id")
 
@@ -147,16 +151,16 @@ class GetGatewaysGatewayGatewayInstanceResult(dict):
                  message: _builtins.str,
                  output_ip: _builtins.str):
         """
-        :param _builtins.str connect_endpoint_type: The connection type of Gateway instance.
-        :param _builtins.str current_daemon_version: The process of version number of Gateway instance.
-        :param _builtins.str current_version: The version of Gateway instance.
-        :param _builtins.str end_point: The endpoint address of Gateway instance.
-        :param _builtins.str gateway_instance_id: The id of Gateway instance.
-        :param _builtins.str gateway_instance_status: The status of Gateway instance. Valid values: `EXCEPTION`, `NEW`, `RUNNING`, `STOPPED`.
-        :param _builtins.str last_update_time: The last Updated time stamp of Gateway instance.
-        :param _builtins.str local_ip: The Local IP ADDRESS of Gateway instance.
-        :param _builtins.str message: The prompt information of Gateway instance.
-        :param _builtins.str output_ip: The host of Gateway instance.
+        :param _builtins.str connect_endpoint_type: (String) The connection type of Gateway instance.
+        :param _builtins.str current_daemon_version: (String) The process of version number of Gateway instance.
+        :param _builtins.str current_version: (String) The version of Gateway instance.
+        :param _builtins.str end_point: (String) The endpoint address of Gateway instance.
+        :param _builtins.str gateway_instance_id: (String) The id of Gateway instance.
+        :param _builtins.str gateway_instance_status: (String) The status of Gateway instance. Valid values: `EXCEPTION`, `NEW`, `RUNNING`, `STOPPED`.
+        :param _builtins.str last_update_time: (String) The last Updated time stamp of Gateway instance.
+        :param _builtins.str local_ip: (String) The Local IP ADDRESS of Gateway instance.
+        :param _builtins.str message: (String) The prompt information of Gateway instance.
+        :param _builtins.str output_ip: (String) The host of Gateway instance.
         """
         pulumi.set(__self__, "connect_endpoint_type", connect_endpoint_type)
         pulumi.set(__self__, "current_daemon_version", current_daemon_version)
@@ -173,7 +177,7 @@ class GetGatewaysGatewayGatewayInstanceResult(dict):
     @pulumi.getter(name="connectEndpointType")
     def connect_endpoint_type(self) -> _builtins.str:
         """
-        The connection type of Gateway instance.
+        (String) The connection type of Gateway instance.
         """
         return pulumi.get(self, "connect_endpoint_type")
 
@@ -181,7 +185,7 @@ class GetGatewaysGatewayGatewayInstanceResult(dict):
     @pulumi.getter(name="currentDaemonVersion")
     def current_daemon_version(self) -> _builtins.str:
         """
-        The process of version number of Gateway instance.
+        (String) The process of version number of Gateway instance.
         """
         return pulumi.get(self, "current_daemon_version")
 
@@ -189,7 +193,7 @@ class GetGatewaysGatewayGatewayInstanceResult(dict):
     @pulumi.getter(name="currentVersion")
     def current_version(self) -> _builtins.str:
         """
-        The version of Gateway instance.
+        (String) The version of Gateway instance.
         """
         return pulumi.get(self, "current_version")
 
@@ -197,7 +201,7 @@ class GetGatewaysGatewayGatewayInstanceResult(dict):
     @pulumi.getter(name="endPoint")
     def end_point(self) -> _builtins.str:
         """
-        The endpoint address of Gateway instance.
+        (String) The endpoint address of Gateway instance.
         """
         return pulumi.get(self, "end_point")
 
@@ -205,7 +209,7 @@ class GetGatewaysGatewayGatewayInstanceResult(dict):
     @pulumi.getter(name="gatewayInstanceId")
     def gateway_instance_id(self) -> _builtins.str:
         """
-        The id of Gateway instance.
+        (String) The id of Gateway instance.
         """
         return pulumi.get(self, "gateway_instance_id")
 
@@ -213,7 +217,7 @@ class GetGatewaysGatewayGatewayInstanceResult(dict):
     @pulumi.getter(name="gatewayInstanceStatus")
     def gateway_instance_status(self) -> _builtins.str:
         """
-        The status of Gateway instance. Valid values: `EXCEPTION`, `NEW`, `RUNNING`, `STOPPED`.
+        (String) The status of Gateway instance. Valid values: `EXCEPTION`, `NEW`, `RUNNING`, `STOPPED`.
         """
         return pulumi.get(self, "gateway_instance_status")
 
@@ -221,7 +225,7 @@ class GetGatewaysGatewayGatewayInstanceResult(dict):
     @pulumi.getter(name="lastUpdateTime")
     def last_update_time(self) -> _builtins.str:
         """
-        The last Updated time stamp of Gateway instance.
+        (String) The last Updated time stamp of Gateway instance.
         """
         return pulumi.get(self, "last_update_time")
 
@@ -229,7 +233,7 @@ class GetGatewaysGatewayGatewayInstanceResult(dict):
     @pulumi.getter(name="localIp")
     def local_ip(self) -> _builtins.str:
         """
-        The Local IP ADDRESS of Gateway instance.
+        (String) The Local IP ADDRESS of Gateway instance.
         """
         return pulumi.get(self, "local_ip")
 
@@ -237,7 +241,7 @@ class GetGatewaysGatewayGatewayInstanceResult(dict):
     @pulumi.getter
     def message(self) -> _builtins.str:
         """
-        The prompt information of Gateway instance.
+        (String) The prompt information of Gateway instance.
         """
         return pulumi.get(self, "message")
 
@@ -245,7 +249,7 @@ class GetGatewaysGatewayGatewayInstanceResult(dict):
     @pulumi.getter(name="outputIp")
     def output_ip(self) -> _builtins.str:
         """
-        The host of Gateway instance.
+        (String) The host of Gateway instance.
         """
         return pulumi.get(self, "output_ip")
 

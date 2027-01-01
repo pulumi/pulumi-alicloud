@@ -82,37 +82,27 @@ type InstanceConfig struct {
 	pulumi.CustomResourceState
 
 	// The load balancing strategy among address pools:
-	// - round_robin: Round-robin. For any incoming DNS resolution request, all address pools are returned, and the order of these address pools is rotated with each request.
-	// - sequence: Sequential. For any incoming DNS resolution request, the address pool with the smallest sequence number is returned (the sequence number indicates the priority of the address pool, where a smaller number means higher priority). If the address pool with the smallest sequence number is unavailable, the next address pool with the next smallest sequence number is returned.
-	// - weight: Weighted. You can assign different weights to each address pool so that DNS queries return address pools in proportion to their weights.
-	// - source_nearest: Source proximity. This is the intelligent DNS resolution feature. GTM returns different address pools based on the geographic location of the DNS query source, enabling users to access the nearest available endpoint.
 	AddressPoolLbStrategy pulumi.StringPtrOutput `pulumi:"addressPoolLbStrategy"`
-	// The domain name instance configuration ID.
+	// (String) The domain name instance configuration ID.
 	ConfigId pulumi.StringOutput `pulumi:"configId"`
 	// The enable status of the domain instance:
-	// - enable: Enabled. The GTM instance's intelligent scheduling policy is active.
-	// - disable: Disabled. The GTM instance's intelligent scheduling policy is inactive.
 	EnableStatus pulumi.StringOutput `pulumi:"enableStatus"`
-	// The instance ID associated with the GTM 3.
+	// (String) The instance ID associated with the GTM 3.
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
 	// Remarks. The provided parameter value becomes the updated remark content.
 	Remark pulumi.StringPtrOutput `pulumi:"remark"`
 	// The host record of the GTM access domain.
 	ScheduleHostName pulumi.StringPtrOutput `pulumi:"scheduleHostName"`
 	// Record type for the access domain name:
-	// - A: IPv4 address
-	// - AAAA: IPv6 address
-	// - CNAME: domain name.
+	// - `A`: IPv4 address
+	// - `AAAA`: IPv6 address
+	// - `CNAME`: domain name.
 	ScheduleRrType pulumi.StringOutput `pulumi:"scheduleRrType"`
 	// Access domain name assignment mode:
-	// - custom: Custom access domain name. You define the host record and associate it with a primary or subdomain under the same account as the GTM instance to generate the access domain name.
-	// - sys_assign: System-assigned access domain name. This mode is no longer supported. Do not select it.
 	ScheduleZoneMode pulumi.StringOutput `pulumi:"scheduleZoneMode"`
 	// Zone name, which is the parent zone of the GTM access domain name. It is typically a hosted domain under the same account as the GTM instance in the Alibaba Cloud DNS console, and can be either a primary domain or a subdomain.
 	ScheduleZoneName pulumi.StringPtrOutput `pulumi:"scheduleZoneName"`
 	// When the load balancing policy between address pools is set to sequential mode, the service restoration mode for preceding resources after an anomaly is resolved is as follows:
-	// - preemptive: Preemptive mode. When a preceding resource recovers, the address pool with the smaller sequence number is prioritized.
-	// - non_preemptive: Non-preemptive mode. When a preceding resource recovers, the current address pool continues to be used.
 	SequenceLbStrategyMode pulumi.StringPtrOutput `pulumi:"sequenceLbStrategyMode"`
 	// Global TTL (in seconds). This value determines how long the DNS records resolving the access domain name to addresses in the address pool are cached by the ISP's LocalDNS. Custom TTL values are supported.
 	Ttl pulumi.IntOutput `pulumi:"ttl"`
@@ -161,37 +151,27 @@ func GetInstanceConfig(ctx *pulumi.Context,
 // Input properties used for looking up and filtering InstanceConfig resources.
 type instanceConfigState struct {
 	// The load balancing strategy among address pools:
-	// - round_robin: Round-robin. For any incoming DNS resolution request, all address pools are returned, and the order of these address pools is rotated with each request.
-	// - sequence: Sequential. For any incoming DNS resolution request, the address pool with the smallest sequence number is returned (the sequence number indicates the priority of the address pool, where a smaller number means higher priority). If the address pool with the smallest sequence number is unavailable, the next address pool with the next smallest sequence number is returned.
-	// - weight: Weighted. You can assign different weights to each address pool so that DNS queries return address pools in proportion to their weights.
-	// - source_nearest: Source proximity. This is the intelligent DNS resolution feature. GTM returns different address pools based on the geographic location of the DNS query source, enabling users to access the nearest available endpoint.
 	AddressPoolLbStrategy *string `pulumi:"addressPoolLbStrategy"`
-	// The domain name instance configuration ID.
+	// (String) The domain name instance configuration ID.
 	ConfigId *string `pulumi:"configId"`
 	// The enable status of the domain instance:
-	// - enable: Enabled. The GTM instance's intelligent scheduling policy is active.
-	// - disable: Disabled. The GTM instance's intelligent scheduling policy is inactive.
 	EnableStatus *string `pulumi:"enableStatus"`
-	// The instance ID associated with the GTM 3.
+	// (String) The instance ID associated with the GTM 3.
 	InstanceId *string `pulumi:"instanceId"`
 	// Remarks. The provided parameter value becomes the updated remark content.
 	Remark *string `pulumi:"remark"`
 	// The host record of the GTM access domain.
 	ScheduleHostName *string `pulumi:"scheduleHostName"`
 	// Record type for the access domain name:
-	// - A: IPv4 address
-	// - AAAA: IPv6 address
-	// - CNAME: domain name.
+	// - `A`: IPv4 address
+	// - `AAAA`: IPv6 address
+	// - `CNAME`: domain name.
 	ScheduleRrType *string `pulumi:"scheduleRrType"`
 	// Access domain name assignment mode:
-	// - custom: Custom access domain name. You define the host record and associate it with a primary or subdomain under the same account as the GTM instance to generate the access domain name.
-	// - sys_assign: System-assigned access domain name. This mode is no longer supported. Do not select it.
 	ScheduleZoneMode *string `pulumi:"scheduleZoneMode"`
 	// Zone name, which is the parent zone of the GTM access domain name. It is typically a hosted domain under the same account as the GTM instance in the Alibaba Cloud DNS console, and can be either a primary domain or a subdomain.
 	ScheduleZoneName *string `pulumi:"scheduleZoneName"`
 	// When the load balancing policy between address pools is set to sequential mode, the service restoration mode for preceding resources after an anomaly is resolved is as follows:
-	// - preemptive: Preemptive mode. When a preceding resource recovers, the address pool with the smaller sequence number is prioritized.
-	// - non_preemptive: Non-preemptive mode. When a preceding resource recovers, the current address pool continues to be used.
 	SequenceLbStrategyMode *string `pulumi:"sequenceLbStrategyMode"`
 	// Global TTL (in seconds). This value determines how long the DNS records resolving the access domain name to addresses in the address pool are cached by the ISP's LocalDNS. Custom TTL values are supported.
 	Ttl *int `pulumi:"ttl"`
@@ -199,37 +179,27 @@ type instanceConfigState struct {
 
 type InstanceConfigState struct {
 	// The load balancing strategy among address pools:
-	// - round_robin: Round-robin. For any incoming DNS resolution request, all address pools are returned, and the order of these address pools is rotated with each request.
-	// - sequence: Sequential. For any incoming DNS resolution request, the address pool with the smallest sequence number is returned (the sequence number indicates the priority of the address pool, where a smaller number means higher priority). If the address pool with the smallest sequence number is unavailable, the next address pool with the next smallest sequence number is returned.
-	// - weight: Weighted. You can assign different weights to each address pool so that DNS queries return address pools in proportion to their weights.
-	// - source_nearest: Source proximity. This is the intelligent DNS resolution feature. GTM returns different address pools based on the geographic location of the DNS query source, enabling users to access the nearest available endpoint.
 	AddressPoolLbStrategy pulumi.StringPtrInput
-	// The domain name instance configuration ID.
+	// (String) The domain name instance configuration ID.
 	ConfigId pulumi.StringPtrInput
 	// The enable status of the domain instance:
-	// - enable: Enabled. The GTM instance's intelligent scheduling policy is active.
-	// - disable: Disabled. The GTM instance's intelligent scheduling policy is inactive.
 	EnableStatus pulumi.StringPtrInput
-	// The instance ID associated with the GTM 3.
+	// (String) The instance ID associated with the GTM 3.
 	InstanceId pulumi.StringPtrInput
 	// Remarks. The provided parameter value becomes the updated remark content.
 	Remark pulumi.StringPtrInput
 	// The host record of the GTM access domain.
 	ScheduleHostName pulumi.StringPtrInput
 	// Record type for the access domain name:
-	// - A: IPv4 address
-	// - AAAA: IPv6 address
-	// - CNAME: domain name.
+	// - `A`: IPv4 address
+	// - `AAAA`: IPv6 address
+	// - `CNAME`: domain name.
 	ScheduleRrType pulumi.StringPtrInput
 	// Access domain name assignment mode:
-	// - custom: Custom access domain name. You define the host record and associate it with a primary or subdomain under the same account as the GTM instance to generate the access domain name.
-	// - sys_assign: System-assigned access domain name. This mode is no longer supported. Do not select it.
 	ScheduleZoneMode pulumi.StringPtrInput
 	// Zone name, which is the parent zone of the GTM access domain name. It is typically a hosted domain under the same account as the GTM instance in the Alibaba Cloud DNS console, and can be either a primary domain or a subdomain.
 	ScheduleZoneName pulumi.StringPtrInput
 	// When the load balancing policy between address pools is set to sequential mode, the service restoration mode for preceding resources after an anomaly is resolved is as follows:
-	// - preemptive: Preemptive mode. When a preceding resource recovers, the address pool with the smaller sequence number is prioritized.
-	// - non_preemptive: Non-preemptive mode. When a preceding resource recovers, the current address pool continues to be used.
 	SequenceLbStrategyMode pulumi.StringPtrInput
 	// Global TTL (in seconds). This value determines how long the DNS records resolving the access domain name to addresses in the address pool are cached by the ISP's LocalDNS. Custom TTL values are supported.
 	Ttl pulumi.IntPtrInput
@@ -247,33 +217,23 @@ func InstanceConfigExists(ctx *pulumi.Context,
 
 type instanceConfigArgs struct {
 	// The load balancing strategy among address pools:
-	// - round_robin: Round-robin. For any incoming DNS resolution request, all address pools are returned, and the order of these address pools is rotated with each request.
-	// - sequence: Sequential. For any incoming DNS resolution request, the address pool with the smallest sequence number is returned (the sequence number indicates the priority of the address pool, where a smaller number means higher priority). If the address pool with the smallest sequence number is unavailable, the next address pool with the next smallest sequence number is returned.
-	// - weight: Weighted. You can assign different weights to each address pool so that DNS queries return address pools in proportion to their weights.
-	// - source_nearest: Source proximity. This is the intelligent DNS resolution feature. GTM returns different address pools based on the geographic location of the DNS query source, enabling users to access the nearest available endpoint.
 	AddressPoolLbStrategy *string `pulumi:"addressPoolLbStrategy"`
 	// The enable status of the domain instance:
-	// - enable: Enabled. The GTM instance's intelligent scheduling policy is active.
-	// - disable: Disabled. The GTM instance's intelligent scheduling policy is inactive.
 	EnableStatus string `pulumi:"enableStatus"`
 	// Remarks. The provided parameter value becomes the updated remark content.
 	Remark *string `pulumi:"remark"`
 	// The host record of the GTM access domain.
 	ScheduleHostName *string `pulumi:"scheduleHostName"`
 	// Record type for the access domain name:
-	// - A: IPv4 address
-	// - AAAA: IPv6 address
-	// - CNAME: domain name.
+	// - `A`: IPv4 address
+	// - `AAAA`: IPv6 address
+	// - `CNAME`: domain name.
 	ScheduleRrType string `pulumi:"scheduleRrType"`
 	// Access domain name assignment mode:
-	// - custom: Custom access domain name. You define the host record and associate it with a primary or subdomain under the same account as the GTM instance to generate the access domain name.
-	// - sys_assign: System-assigned access domain name. This mode is no longer supported. Do not select it.
 	ScheduleZoneMode string `pulumi:"scheduleZoneMode"`
 	// Zone name, which is the parent zone of the GTM access domain name. It is typically a hosted domain under the same account as the GTM instance in the Alibaba Cloud DNS console, and can be either a primary domain or a subdomain.
 	ScheduleZoneName *string `pulumi:"scheduleZoneName"`
 	// When the load balancing policy between address pools is set to sequential mode, the service restoration mode for preceding resources after an anomaly is resolved is as follows:
-	// - preemptive: Preemptive mode. When a preceding resource recovers, the address pool with the smaller sequence number is prioritized.
-	// - non_preemptive: Non-preemptive mode. When a preceding resource recovers, the current address pool continues to be used.
 	SequenceLbStrategyMode *string `pulumi:"sequenceLbStrategyMode"`
 	// Global TTL (in seconds). This value determines how long the DNS records resolving the access domain name to addresses in the address pool are cached by the ISP's LocalDNS. Custom TTL values are supported.
 	Ttl int `pulumi:"ttl"`
@@ -282,33 +242,23 @@ type instanceConfigArgs struct {
 // The set of arguments for constructing a InstanceConfig resource.
 type InstanceConfigArgs struct {
 	// The load balancing strategy among address pools:
-	// - round_robin: Round-robin. For any incoming DNS resolution request, all address pools are returned, and the order of these address pools is rotated with each request.
-	// - sequence: Sequential. For any incoming DNS resolution request, the address pool with the smallest sequence number is returned (the sequence number indicates the priority of the address pool, where a smaller number means higher priority). If the address pool with the smallest sequence number is unavailable, the next address pool with the next smallest sequence number is returned.
-	// - weight: Weighted. You can assign different weights to each address pool so that DNS queries return address pools in proportion to their weights.
-	// - source_nearest: Source proximity. This is the intelligent DNS resolution feature. GTM returns different address pools based on the geographic location of the DNS query source, enabling users to access the nearest available endpoint.
 	AddressPoolLbStrategy pulumi.StringPtrInput
 	// The enable status of the domain instance:
-	// - enable: Enabled. The GTM instance's intelligent scheduling policy is active.
-	// - disable: Disabled. The GTM instance's intelligent scheduling policy is inactive.
 	EnableStatus pulumi.StringInput
 	// Remarks. The provided parameter value becomes the updated remark content.
 	Remark pulumi.StringPtrInput
 	// The host record of the GTM access domain.
 	ScheduleHostName pulumi.StringPtrInput
 	// Record type for the access domain name:
-	// - A: IPv4 address
-	// - AAAA: IPv6 address
-	// - CNAME: domain name.
+	// - `A`: IPv4 address
+	// - `AAAA`: IPv6 address
+	// - `CNAME`: domain name.
 	ScheduleRrType pulumi.StringInput
 	// Access domain name assignment mode:
-	// - custom: Custom access domain name. You define the host record and associate it with a primary or subdomain under the same account as the GTM instance to generate the access domain name.
-	// - sys_assign: System-assigned access domain name. This mode is no longer supported. Do not select it.
 	ScheduleZoneMode pulumi.StringInput
 	// Zone name, which is the parent zone of the GTM access domain name. It is typically a hosted domain under the same account as the GTM instance in the Alibaba Cloud DNS console, and can be either a primary domain or a subdomain.
 	ScheduleZoneName pulumi.StringPtrInput
 	// When the load balancing policy between address pools is set to sequential mode, the service restoration mode for preceding resources after an anomaly is resolved is as follows:
-	// - preemptive: Preemptive mode. When a preceding resource recovers, the address pool with the smaller sequence number is prioritized.
-	// - non_preemptive: Non-preemptive mode. When a preceding resource recovers, the current address pool continues to be used.
 	SequenceLbStrategyMode pulumi.StringPtrInput
 	// Global TTL (in seconds). This value determines how long the DNS records resolving the access domain name to addresses in the address pool are cached by the ISP's LocalDNS. Custom TTL values are supported.
 	Ttl pulumi.IntInput
@@ -402,27 +352,21 @@ func (o InstanceConfigOutput) ToInstanceConfigOutputWithContext(ctx context.Cont
 }
 
 // The load balancing strategy among address pools:
-// - round_robin: Round-robin. For any incoming DNS resolution request, all address pools are returned, and the order of these address pools is rotated with each request.
-// - sequence: Sequential. For any incoming DNS resolution request, the address pool with the smallest sequence number is returned (the sequence number indicates the priority of the address pool, where a smaller number means higher priority). If the address pool with the smallest sequence number is unavailable, the next address pool with the next smallest sequence number is returned.
-// - weight: Weighted. You can assign different weights to each address pool so that DNS queries return address pools in proportion to their weights.
-// - source_nearest: Source proximity. This is the intelligent DNS resolution feature. GTM returns different address pools based on the geographic location of the DNS query source, enabling users to access the nearest available endpoint.
 func (o InstanceConfigOutput) AddressPoolLbStrategy() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *InstanceConfig) pulumi.StringPtrOutput { return v.AddressPoolLbStrategy }).(pulumi.StringPtrOutput)
 }
 
-// The domain name instance configuration ID.
+// (String) The domain name instance configuration ID.
 func (o InstanceConfigOutput) ConfigId() pulumi.StringOutput {
 	return o.ApplyT(func(v *InstanceConfig) pulumi.StringOutput { return v.ConfigId }).(pulumi.StringOutput)
 }
 
 // The enable status of the domain instance:
-// - enable: Enabled. The GTM instance's intelligent scheduling policy is active.
-// - disable: Disabled. The GTM instance's intelligent scheduling policy is inactive.
 func (o InstanceConfigOutput) EnableStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v *InstanceConfig) pulumi.StringOutput { return v.EnableStatus }).(pulumi.StringOutput)
 }
 
-// The instance ID associated with the GTM 3.
+// (String) The instance ID associated with the GTM 3.
 func (o InstanceConfigOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *InstanceConfig) pulumi.StringOutput { return v.InstanceId }).(pulumi.StringOutput)
 }
@@ -438,16 +382,14 @@ func (o InstanceConfigOutput) ScheduleHostName() pulumi.StringPtrOutput {
 }
 
 // Record type for the access domain name:
-// - A: IPv4 address
-// - AAAA: IPv6 address
-// - CNAME: domain name.
+// - `A`: IPv4 address
+// - `AAAA`: IPv6 address
+// - `CNAME`: domain name.
 func (o InstanceConfigOutput) ScheduleRrType() pulumi.StringOutput {
 	return o.ApplyT(func(v *InstanceConfig) pulumi.StringOutput { return v.ScheduleRrType }).(pulumi.StringOutput)
 }
 
 // Access domain name assignment mode:
-// - custom: Custom access domain name. You define the host record and associate it with a primary or subdomain under the same account as the GTM instance to generate the access domain name.
-// - sys_assign: System-assigned access domain name. This mode is no longer supported. Do not select it.
 func (o InstanceConfigOutput) ScheduleZoneMode() pulumi.StringOutput {
 	return o.ApplyT(func(v *InstanceConfig) pulumi.StringOutput { return v.ScheduleZoneMode }).(pulumi.StringOutput)
 }
@@ -458,8 +400,6 @@ func (o InstanceConfigOutput) ScheduleZoneName() pulumi.StringPtrOutput {
 }
 
 // When the load balancing policy between address pools is set to sequential mode, the service restoration mode for preceding resources after an anomaly is resolved is as follows:
-// - preemptive: Preemptive mode. When a preceding resource recovers, the address pool with the smaller sequence number is prioritized.
-// - non_preemptive: Non-preemptive mode. When a preceding resource recovers, the current address pool continues to be used.
 func (o InstanceConfigOutput) SequenceLbStrategyMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *InstanceConfig) pulumi.StringPtrOutput { return v.SequenceLbStrategyMode }).(pulumi.StringPtrOutput)
 }

@@ -71,7 +71,7 @@ import (
 type Er struct {
 	pulumi.CustomResourceState
 
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Description.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
@@ -79,11 +79,11 @@ type Er struct {
 	ErName pulumi.StringOutput `pulumi:"erName"`
 	// Primary zone
 	MasterZoneId pulumi.StringOutput `pulumi:"masterZoneId"`
-	// region information
+	// (String) region information
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
 	// The ID of the resource group instance.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
-	// Status
+	// (String) Status
 	Status pulumi.StringOutput `pulumi:"status"`
 	// Label List
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -125,7 +125,7 @@ func GetEr(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Er resources.
 type erState struct {
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime *string `pulumi:"createTime"`
 	// Description.
 	Description *string `pulumi:"description"`
@@ -133,18 +133,18 @@ type erState struct {
 	ErName *string `pulumi:"erName"`
 	// Primary zone
 	MasterZoneId *string `pulumi:"masterZoneId"`
-	// region information
+	// (String) region information
 	RegionId *string `pulumi:"regionId"`
 	// The ID of the resource group instance.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// Status
+	// (String) Status
 	Status *string `pulumi:"status"`
 	// Label List
 	Tags map[string]string `pulumi:"tags"`
 }
 
 type ErState struct {
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringPtrInput
 	// Description.
 	Description pulumi.StringPtrInput
@@ -152,11 +152,11 @@ type ErState struct {
 	ErName pulumi.StringPtrInput
 	// Primary zone
 	MasterZoneId pulumi.StringPtrInput
-	// region information
+	// (String) region information
 	RegionId pulumi.StringPtrInput
 	// The ID of the resource group instance.
 	ResourceGroupId pulumi.StringPtrInput
-	// Status
+	// (String) Status
 	Status pulumi.StringPtrInput
 	// Label List
 	Tags pulumi.StringMapInput
@@ -286,7 +286,7 @@ func (o ErOutput) ToErOutputWithContext(ctx context.Context) ErOutput {
 	return o
 }
 
-// The creation time of the resource
+// (String) The creation time of the resource
 func (o ErOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Er) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -306,7 +306,7 @@ func (o ErOutput) MasterZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Er) pulumi.StringOutput { return v.MasterZoneId }).(pulumi.StringOutput)
 }
 
-// region information
+// (String) region information
 func (o ErOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Er) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }
@@ -316,7 +316,7 @@ func (o ErOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Er) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// Status
+// (String) Status
 func (o ErOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Er) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

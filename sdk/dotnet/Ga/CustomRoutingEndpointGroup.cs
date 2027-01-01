@@ -123,7 +123,7 @@ namespace Pulumi.AliCloud.Ga
         public Output<string> ListenerId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the Custom Routing Endpoint Group.
+        /// (String) The status of the Custom Routing Endpoint Group.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -243,7 +243,7 @@ namespace Pulumi.AliCloud.Ga
         public Input<string>? ListenerId { get; set; }
 
         /// <summary>
-        /// The status of the Custom Routing Endpoint Group.
+        /// (String) The status of the Custom Routing Endpoint Group.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

@@ -20,7 +20,7 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
     public static final SslCertificatesServiceInstanceState Empty = new SslCertificatesServiceInstanceState();
 
     /**
-     * Specifies whether to enable managed renewal.
+     * Specifies whether to enable managed renewal. Valid values: `enable`, `disable`.
      * enable: Enabled
      * disable: Disabled
      * 
@@ -31,7 +31,7 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
     private @Nullable Output<String> autoReissue;
 
     /**
-     * @return Specifies whether to enable managed renewal.
+     * @return Specifies whether to enable managed renewal. Valid values: `enable`, `disable`.
      * enable: Enabled
      * disable: Disabled
      * 
@@ -43,14 +43,14 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
     }
 
     /**
-     * Average waiting time for issuing a certificate of this specification, in seconds.
+     * (String) Average waiting time for issuing a certificate of this specification, in seconds.
      * 
      */
     @Import(name="averageWaitingTime")
     private @Nullable Output<String> averageWaitingTime;
 
     /**
-     * @return Average waiting time for issuing a certificate of this specification, in seconds.
+     * @return (String) Average waiting time for issuing a certificate of this specification, in seconds.
      * 
      */
     public Optional<Output<String>> averageWaitingTime() {
@@ -58,14 +58,14 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
     }
 
     /**
-     * The certificate brand.
+     * (String) The certificate brand.
      * 
      */
     @Import(name="brand")
     private @Nullable Output<String> brand;
 
     /**
-     * @return The certificate brand.
+     * @return (String) The certificate brand.
      * 
      */
     public Optional<Output<String>> brand() {
@@ -73,14 +73,14 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
     }
 
     /**
-     * The type of the certificate.
+     * (String) The type of the certificate.
      * 
      */
     @Import(name="certificateType")
     private @Nullable Output<String> certificateType;
 
     /**
-     * @return The type of the certificate.
+     * @return (String) The type of the certificate.
      * 
      */
     public Optional<Output<String>> certificateType() {
@@ -88,14 +88,14 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
     }
 
     /**
-     * The city of the address recorded on the instance.
+     * (String) The city of the address recorded on the instance.
      * 
      */
     @Import(name="city")
     private @Nullable Output<String> city;
 
     /**
-     * @return The city of the address recorded on the instance.
+     * @return (String) The city of the address recorded on the instance.
      * 
      */
     public Optional<Output<String>> city() {
@@ -204,14 +204,14 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
     }
 
     /**
-     * The number of single domain names included in the instance.
+     * (Int) The number of single domain names included in the instance.
      * 
      */
     @Import(name="fullDomainCount")
     private @Nullable Output<Integer> fullDomainCount;
 
     /**
-     * @return The number of single domain names included in the instance.
+     * @return (Int) The number of single domain names included in the instance.
      * 
      */
     public Optional<Output<Integer>> fullDomainCount() {
@@ -219,7 +219,7 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
     }
 
     /**
-     * The method used to generate the Certificate Signing Request (CSR). Default value: online.
+     * The method used to generate the Certificate Signing Request (CSR). Default value: `online`. Valid values: `online`, `upload`.
      * online: The system generates the CSR. In this case, the Csr parameter is ignored.
      * upload: You upload the CSR. In this case, the Csr parameter is required.
      * 
@@ -228,7 +228,7 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
     private @Nullable Output<String> generateCsrMethod;
 
     /**
-     * @return The method used to generate the Certificate Signing Request (CSR). Default value: online.
+     * @return The method used to generate the Certificate Signing Request (CSR). Default value: `online`. Valid values: `online`, `upload`.
      * online: The system generates the CSR. In this case, the Csr parameter is ignored.
      * upload: You upload the CSR. In this case, the Csr parameter is required.
      * 
@@ -238,14 +238,14 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
     }
 
     /**
-     * Instance expiration time, a UNIX timestamp in seconds.
+     * (Int) Instance expiration time, a UNIX timestamp in seconds.
      * 
      */
     @Import(name="instanceEndTime")
     private @Nullable Output<Integer> instanceEndTime;
 
     /**
-     * @return Instance expiration time, a UNIX timestamp in seconds.
+     * @return (Int) Instance expiration time, a UNIX timestamp in seconds.
      * 
      */
     public Optional<Output<Integer>> instanceEndTime() {
@@ -268,14 +268,14 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
     }
 
     /**
-     * Instance start time, a UNIX timestamp in seconds.
+     * (Int) Instance start time, a UNIX timestamp in seconds.
      * 
      */
     @Import(name="instanceStartTime")
     private @Nullable Output<Integer> instanceStartTime;
 
     /**
-     * @return Instance start time, a UNIX timestamp in seconds.
+     * @return (Int) Instance start time, a UNIX timestamp in seconds.
      * 
      */
     public Optional<Output<Integer>> instanceStartTime() {
@@ -283,14 +283,14 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
     }
 
     /**
-     * The instance type.
+     * (String) The instance type.
      * 
      */
     @Import(name="instanceType")
     private @Nullable Output<String> instanceType;
 
     /**
-     * @return The instance type.
+     * @return (String) The instance type.
      * 
      */
     public Optional<Output<String>> instanceType() {
@@ -298,7 +298,7 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
     }
 
     /**
-     * The certificate algorithm. Default value: RSA_2048.
+     * The certificate algorithm. Default value: `RSA_2048`.
      * - `RSA_2048`
      * - `RSA_3072`
      * - `RSA_4096`
@@ -310,7 +310,7 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
     private @Nullable Output<String> keyAlgorithm;
 
     /**
-     * @return The certificate algorithm. Default value: RSA_2048.
+     * @return The certificate algorithm. Default value: `RSA_2048`.
      * - `RSA_2048`
      * - `RSA_3072`
      * - `RSA_4096`
@@ -323,14 +323,14 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
     }
 
     /**
-     * Order end time, a UNIX timestamp in seconds.
+     * (Int) Order end time, a UNIX timestamp in seconds.
      * 
      */
     @Import(name="orderEndTime")
     private @Nullable Output<Integer> orderEndTime;
 
     /**
-     * @return Order end time, a UNIX timestamp in seconds.
+     * @return (Int) Order end time, a UNIX timestamp in seconds.
      * 
      */
     public Optional<Output<Integer>> orderEndTime() {
@@ -338,14 +338,14 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
     }
 
     /**
-     * Order start time, a UNIX timestamp in seconds.
+     * (Int) Order start time, a UNIX timestamp in seconds.
      * 
      */
     @Import(name="orderStartTime")
     private @Nullable Output<Integer> orderStartTime;
 
     /**
-     * @return Order start time, a UNIX timestamp in seconds.
+     * @return (Int) Order start time, a UNIX timestamp in seconds.
      * 
      */
     public Optional<Output<Integer>> orderStartTime() {
@@ -396,7 +396,7 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
      * - PricingCycle=2: The unit of the subscription period is month.
      * - PricingCycle=3: The unit of the subscription period is day.
      * 
-     * Default value: PricingCycle=2
+     * Default value: `PricingCycle=2`
      * 
      * This parameter applies only to specific product types (ProductType is ddos_originpre_public_cn, ddosDip, ddoscoo, ddos_originpre_public_intl, ddosDip_intl, or ddoscoo_intl).
      * 
@@ -412,7 +412,7 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
      * - PricingCycle=2: The unit of the subscription period is month.
      * - PricingCycle=3: The unit of the subscription period is day.
      * 
-     * Default value: PricingCycle=2
+     * Default value: `PricingCycle=2`
      * 
      * This parameter applies only to specific product types (ProductType is ddos_originpre_public_cn, ddosDip, ddoscoo, ddos_originpre_public_intl, ddosDip_intl, or ddoscoo_intl).
      * 
@@ -443,14 +443,14 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
     }
 
     /**
-     * The province or region of the address recorded on the instance.
+     * (String) The province or region of the address recorded on the instance.
      * 
      */
     @Import(name="province")
     private @Nullable Output<String> province;
 
     /**
-     * @return The province or region of the address recorded on the instance.
+     * @return (String) The province or region of the address recorded on the instance.
      * 
      */
     public Optional<Output<String>> province() {
@@ -473,14 +473,14 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
     }
 
     /**
-     * The specification of the purchased instance.
+     * (String) The specification of the purchased instance.
      * 
      */
     @Import(name="spec")
     private @Nullable Output<String> spec;
 
     /**
-     * @return The specification of the purchased instance.
+     * @return (String) The specification of the purchased instance.
      * 
      */
     public Optional<Output<String>> spec() {
@@ -488,14 +488,14 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
     }
 
     /**
-     * The instance status.
+     * (String) The instance status.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The instance status.
+     * @return (String) The instance status.
      * 
      */
     public Optional<Output<String>> status() {
@@ -518,14 +518,14 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
     }
 
     /**
-     * The upgrade status of the instance.
+     * (String) The upgrade status of the instance.
      * 
      */
     @Import(name="upgradeStatus")
     private @Nullable Output<String> upgradeStatus;
 
     /**
-     * @return The upgrade status of the instance.
+     * @return (String) The upgrade status of the instance.
      * 
      */
     public Optional<Output<String>> upgradeStatus() {
@@ -533,7 +533,7 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
     }
 
     /**
-     * The verification method for the certificate application.
+     * The verification method for the certificate application. Valid values: `DNS`, `HTTP`.
      * DNS: DNS verification, using TXT or CNAME records.
      * HTTP: File verification.
      * 
@@ -542,7 +542,7 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
     private @Nullable Output<String> validationMethod;
 
     /**
-     * @return The verification method for the certificate application.
+     * @return The verification method for the certificate application. Valid values: `DNS`, `HTTP`.
      * DNS: DNS verification, using TXT or CNAME records.
      * HTTP: File verification.
      * 
@@ -552,14 +552,14 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
     }
 
     /**
-     * The number of wildcard domain names included in the instance.
+     * (Int) The number of wildcard domain names included in the instance.
      * 
      */
     @Import(name="wildcardDomainCount")
     private @Nullable Output<Integer> wildcardDomainCount;
 
     /**
-     * @return The number of wildcard domain names included in the instance.
+     * @return (Int) The number of wildcard domain names included in the instance.
      * 
      */
     public Optional<Output<Integer>> wildcardDomainCount() {
@@ -621,7 +621,7 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
         }
 
         /**
-         * @param autoReissue Specifies whether to enable managed renewal.
+         * @param autoReissue Specifies whether to enable managed renewal. Valid values: `enable`, `disable`.
          * enable: Enabled
          * disable: Disabled
          * 
@@ -636,7 +636,7 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
         }
 
         /**
-         * @param autoReissue Specifies whether to enable managed renewal.
+         * @param autoReissue Specifies whether to enable managed renewal. Valid values: `enable`, `disable`.
          * enable: Enabled
          * disable: Disabled
          * 
@@ -650,7 +650,7 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
         }
 
         /**
-         * @param averageWaitingTime Average waiting time for issuing a certificate of this specification, in seconds.
+         * @param averageWaitingTime (String) Average waiting time for issuing a certificate of this specification, in seconds.
          * 
          * @return builder
          * 
@@ -661,7 +661,7 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
         }
 
         /**
-         * @param averageWaitingTime Average waiting time for issuing a certificate of this specification, in seconds.
+         * @param averageWaitingTime (String) Average waiting time for issuing a certificate of this specification, in seconds.
          * 
          * @return builder
          * 
@@ -671,7 +671,7 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
         }
 
         /**
-         * @param brand The certificate brand.
+         * @param brand (String) The certificate brand.
          * 
          * @return builder
          * 
@@ -682,7 +682,7 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
         }
 
         /**
-         * @param brand The certificate brand.
+         * @param brand (String) The certificate brand.
          * 
          * @return builder
          * 
@@ -692,7 +692,7 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
         }
 
         /**
-         * @param certificateType The type of the certificate.
+         * @param certificateType (String) The type of the certificate.
          * 
          * @return builder
          * 
@@ -703,7 +703,7 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
         }
 
         /**
-         * @param certificateType The type of the certificate.
+         * @param certificateType (String) The type of the certificate.
          * 
          * @return builder
          * 
@@ -713,7 +713,7 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
         }
 
         /**
-         * @param city The city of the address recorded on the instance.
+         * @param city (String) The city of the address recorded on the instance.
          * 
          * @return builder
          * 
@@ -724,7 +724,7 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
         }
 
         /**
-         * @param city The city of the address recorded on the instance.
+         * @param city (String) The city of the address recorded on the instance.
          * 
          * @return builder
          * 
@@ -875,7 +875,7 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
         }
 
         /**
-         * @param fullDomainCount The number of single domain names included in the instance.
+         * @param fullDomainCount (Int) The number of single domain names included in the instance.
          * 
          * @return builder
          * 
@@ -886,7 +886,7 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
         }
 
         /**
-         * @param fullDomainCount The number of single domain names included in the instance.
+         * @param fullDomainCount (Int) The number of single domain names included in the instance.
          * 
          * @return builder
          * 
@@ -896,7 +896,7 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
         }
 
         /**
-         * @param generateCsrMethod The method used to generate the Certificate Signing Request (CSR). Default value: online.
+         * @param generateCsrMethod The method used to generate the Certificate Signing Request (CSR). Default value: `online`. Valid values: `online`, `upload`.
          * online: The system generates the CSR. In this case, the Csr parameter is ignored.
          * upload: You upload the CSR. In this case, the Csr parameter is required.
          * 
@@ -909,7 +909,7 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
         }
 
         /**
-         * @param generateCsrMethod The method used to generate the Certificate Signing Request (CSR). Default value: online.
+         * @param generateCsrMethod The method used to generate the Certificate Signing Request (CSR). Default value: `online`. Valid values: `online`, `upload`.
          * online: The system generates the CSR. In this case, the Csr parameter is ignored.
          * upload: You upload the CSR. In this case, the Csr parameter is required.
          * 
@@ -921,7 +921,7 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
         }
 
         /**
-         * @param instanceEndTime Instance expiration time, a UNIX timestamp in seconds.
+         * @param instanceEndTime (Int) Instance expiration time, a UNIX timestamp in seconds.
          * 
          * @return builder
          * 
@@ -932,7 +932,7 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
         }
 
         /**
-         * @param instanceEndTime Instance expiration time, a UNIX timestamp in seconds.
+         * @param instanceEndTime (Int) Instance expiration time, a UNIX timestamp in seconds.
          * 
          * @return builder
          * 
@@ -963,7 +963,7 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
         }
 
         /**
-         * @param instanceStartTime Instance start time, a UNIX timestamp in seconds.
+         * @param instanceStartTime (Int) Instance start time, a UNIX timestamp in seconds.
          * 
          * @return builder
          * 
@@ -974,7 +974,7 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
         }
 
         /**
-         * @param instanceStartTime Instance start time, a UNIX timestamp in seconds.
+         * @param instanceStartTime (Int) Instance start time, a UNIX timestamp in seconds.
          * 
          * @return builder
          * 
@@ -984,7 +984,7 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
         }
 
         /**
-         * @param instanceType The instance type.
+         * @param instanceType (String) The instance type.
          * 
          * @return builder
          * 
@@ -995,7 +995,7 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
         }
 
         /**
-         * @param instanceType The instance type.
+         * @param instanceType (String) The instance type.
          * 
          * @return builder
          * 
@@ -1005,7 +1005,7 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
         }
 
         /**
-         * @param keyAlgorithm The certificate algorithm. Default value: RSA_2048.
+         * @param keyAlgorithm The certificate algorithm. Default value: `RSA_2048`.
          * - `RSA_2048`
          * - `RSA_3072`
          * - `RSA_4096`
@@ -1021,7 +1021,7 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
         }
 
         /**
-         * @param keyAlgorithm The certificate algorithm. Default value: RSA_2048.
+         * @param keyAlgorithm The certificate algorithm. Default value: `RSA_2048`.
          * - `RSA_2048`
          * - `RSA_3072`
          * - `RSA_4096`
@@ -1036,7 +1036,7 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
         }
 
         /**
-         * @param orderEndTime Order end time, a UNIX timestamp in seconds.
+         * @param orderEndTime (Int) Order end time, a UNIX timestamp in seconds.
          * 
          * @return builder
          * 
@@ -1047,7 +1047,7 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
         }
 
         /**
-         * @param orderEndTime Order end time, a UNIX timestamp in seconds.
+         * @param orderEndTime (Int) Order end time, a UNIX timestamp in seconds.
          * 
          * @return builder
          * 
@@ -1057,7 +1057,7 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
         }
 
         /**
-         * @param orderStartTime Order start time, a UNIX timestamp in seconds.
+         * @param orderStartTime (Int) Order start time, a UNIX timestamp in seconds.
          * 
          * @return builder
          * 
@@ -1068,7 +1068,7 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
         }
 
         /**
-         * @param orderStartTime Order start time, a UNIX timestamp in seconds.
+         * @param orderStartTime (Int) Order start time, a UNIX timestamp in seconds.
          * 
          * @return builder
          * 
@@ -1145,7 +1145,7 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
          * - PricingCycle=2: The unit of the subscription period is month.
          * - PricingCycle=3: The unit of the subscription period is day.
          * 
-         * Default value: PricingCycle=2
+         * Default value: `PricingCycle=2`
          * 
          * This parameter applies only to specific product types (ProductType is ddos_originpre_public_cn, ddosDip, ddoscoo, ddos_originpre_public_intl, ddosDip_intl, or ddoscoo_intl).
          * 
@@ -1165,7 +1165,7 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
          * - PricingCycle=2: The unit of the subscription period is month.
          * - PricingCycle=3: The unit of the subscription period is day.
          * 
-         * Default value: PricingCycle=2
+         * Default value: `PricingCycle=2`
          * 
          * This parameter applies only to specific product types (ProductType is ddos_originpre_public_cn, ddosDip, ddoscoo, ddos_originpre_public_intl, ddosDip_intl, or ddoscoo_intl).
          * 
@@ -1204,7 +1204,7 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
         }
 
         /**
-         * @param province The province or region of the address recorded on the instance.
+         * @param province (String) The province or region of the address recorded on the instance.
          * 
          * @return builder
          * 
@@ -1215,7 +1215,7 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
         }
 
         /**
-         * @param province The province or region of the address recorded on the instance.
+         * @param province (String) The province or region of the address recorded on the instance.
          * 
          * @return builder
          * 
@@ -1246,7 +1246,7 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
         }
 
         /**
-         * @param spec The specification of the purchased instance.
+         * @param spec (String) The specification of the purchased instance.
          * 
          * @return builder
          * 
@@ -1257,7 +1257,7 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
         }
 
         /**
-         * @param spec The specification of the purchased instance.
+         * @param spec (String) The specification of the purchased instance.
          * 
          * @return builder
          * 
@@ -1267,7 +1267,7 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
         }
 
         /**
-         * @param status The instance status.
+         * @param status (String) The instance status.
          * 
          * @return builder
          * 
@@ -1278,7 +1278,7 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
         }
 
         /**
-         * @param status The instance status.
+         * @param status (String) The instance status.
          * 
          * @return builder
          * 
@@ -1309,7 +1309,7 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
         }
 
         /**
-         * @param upgradeStatus The upgrade status of the instance.
+         * @param upgradeStatus (String) The upgrade status of the instance.
          * 
          * @return builder
          * 
@@ -1320,7 +1320,7 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
         }
 
         /**
-         * @param upgradeStatus The upgrade status of the instance.
+         * @param upgradeStatus (String) The upgrade status of the instance.
          * 
          * @return builder
          * 
@@ -1330,7 +1330,7 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
         }
 
         /**
-         * @param validationMethod The verification method for the certificate application.
+         * @param validationMethod The verification method for the certificate application. Valid values: `DNS`, `HTTP`.
          * DNS: DNS verification, using TXT or CNAME records.
          * HTTP: File verification.
          * 
@@ -1343,7 +1343,7 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
         }
 
         /**
-         * @param validationMethod The verification method for the certificate application.
+         * @param validationMethod The verification method for the certificate application. Valid values: `DNS`, `HTTP`.
          * DNS: DNS verification, using TXT or CNAME records.
          * HTTP: File verification.
          * 
@@ -1355,7 +1355,7 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
         }
 
         /**
-         * @param wildcardDomainCount The number of wildcard domain names included in the instance.
+         * @param wildcardDomainCount (Int) The number of wildcard domain names included in the instance.
          * 
          * @return builder
          * 
@@ -1366,7 +1366,7 @@ public final class SslCertificatesServiceInstanceState extends com.pulumi.resour
         }
 
         /**
-         * @param wildcardDomainCount The number of wildcard domain names included in the instance.
+         * @param wildcardDomainCount (Int) The number of wildcard domain names included in the instance.
          * 
          * @return builder
          * 

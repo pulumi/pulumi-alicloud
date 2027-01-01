@@ -66,7 +66,7 @@ class GetVpcEndpointServicesResult:
     @pulumi.getter(name="autoAcceptConnection")
     def auto_accept_connection(self) -> Optional[_builtins.bool]:
         """
-        Indicates whether endpoint connection requests are automatically accepted.
+        (Bool) Indicates whether endpoint connection requests are automatically accepted.
         """
         return pulumi.get(self, "auto_accept_connection")
 
@@ -92,7 +92,7 @@ class GetVpcEndpointServicesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Vpc Endpoint Service names.
+        (List) A list of Vpc Endpoint Service names.
         """
         return pulumi.get(self, "names")
 
@@ -105,7 +105,7 @@ class GetVpcEndpointServicesResult:
     @pulumi.getter(name="serviceBusinessStatus")
     def service_business_status(self) -> Optional[_builtins.str]:
         """
-        The service state of the endpoint service.
+        (String) The service state of the endpoint service.
         """
         return pulumi.get(self, "service_business_status")
 
@@ -113,7 +113,7 @@ class GetVpcEndpointServicesResult:
     @pulumi.getter
     def services(self) -> Sequence['outputs.GetVpcEndpointServicesServiceResult']:
         """
-        A list of Vpc Endpoint Services. Each element contains the following attributes:
+        A list of Vpc Endpoint Services.
         """
         return pulumi.get(self, "services")
 
@@ -121,7 +121,7 @@ class GetVpcEndpointServicesResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The state of the endpoint service.
+        (String) The state of the endpoint service.
         """
         return pulumi.get(self, "status")
 
@@ -129,7 +129,7 @@ class GetVpcEndpointServicesResult:
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        The tags added to the resource.
+        (Map) The tags added to the resource.
         """
         return pulumi.get(self, "tags")
 
@@ -137,7 +137,7 @@ class GetVpcEndpointServicesResult:
     @pulumi.getter(name="vpcEndpointServiceName")
     def vpc_endpoint_service_name(self) -> Optional[_builtins.str]:
         """
-        The name of the endpoint service.
+        (String) The name of the endpoint service.
         """
         return pulumi.get(self, "vpc_endpoint_service_name")
 

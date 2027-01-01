@@ -12,26 +12,26 @@ import java.util.Objects;
 @CustomType
 public final class GetV3FunctionsFunctionCustomContainerConfigRegistryConfigCertConfig {
     /**
-     * @return Specifies whether to skip certificate verification.
+     * @return (Bool) Specifies whether to skip certificate verification.
      * 
      */
     private Boolean insecure;
     /**
-     * @return The Base64-encoded root CA certificate of the image registry.
+     * @return (String) The Base64-encoded root CA certificate of the image registry.
      * 
      */
     private String rootCaCertBase64;
 
     private GetV3FunctionsFunctionCustomContainerConfigRegistryConfigCertConfig() {}
     /**
-     * @return Specifies whether to skip certificate verification.
+     * @return (Bool) Specifies whether to skip certificate verification.
      * 
      */
     public Boolean insecure() {
         return this.insecure;
     }
     /**
-     * @return The Base64-encoded root CA certificate of the image registry.
+     * @return (String) The Base64-encoded root CA certificate of the image registry.
      * 
      */
     public String rootCaCertBase64() {

@@ -22,23 +22,23 @@ public final class GetIndustrialPidProjectsResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Pid Project names.
+     * @return (List) A list of Pid Project names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The ID of Pid Organization.
+     * @return (String) The ID of Pid Organization.
      * 
      */
     private @Nullable String pidOrganizationId;
     /**
-     * @return The name of Pid Project.
+     * @return (String) The name of Pid Project.
      * 
      */
     private @Nullable String pidProjectName;
     /**
-     * @return A list of Brain Industrial Pid Projects. Each element contains the following attributes:
+     * @return A list of Brain Industrial Pid Projects.
      * 
      */
     private List<GetIndustrialPidProjectsProject> projects;
@@ -58,7 +58,7 @@ public final class GetIndustrialPidProjectsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Pid Project names.
+     * @return (List) A list of Pid Project names.
      * 
      */
     public List<String> names() {
@@ -68,21 +68,21 @@ public final class GetIndustrialPidProjectsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The ID of Pid Organization.
+     * @return (String) The ID of Pid Organization.
      * 
      */
     public Optional<String> pidOrganizationId() {
         return Optional.ofNullable(this.pidOrganizationId);
     }
     /**
-     * @return The name of Pid Project.
+     * @return (String) The name of Pid Project.
      * 
      */
     public Optional<String> pidProjectName() {
         return Optional.ofNullable(this.pidProjectName);
     }
     /**
-     * @return A list of Brain Industrial Pid Projects. Each element contains the following attributes:
+     * @return A list of Brain Industrial Pid Projects.
      * 
      */
     public List<GetIndustrialPidProjectsProject> projects() {

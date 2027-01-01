@@ -123,14 +123,14 @@ public final class GetBasicEndpointsArgs extends com.pulumi.resources.InvokeArgs
     }
 
     /**
-     * The status of the Global Accelerator Basic Endpoint. Valid Value: `init`, `active`, `updating`, `binding`, `unbinding`, `deleting`, `bound`.
+     * The status of the Global Accelerator Basic Endpoint. Valid Value: `init`, `active`, `updating`, `binding`, `unbinding`, `deleting`, `bound`. Valid values: `init`, `active`, `updating`, `binding`, `unbinding`, `deleting`, `bound`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the Global Accelerator Basic Endpoint. Valid Value: `init`, `active`, `updating`, `binding`, `unbinding`, `deleting`, `bound`.
+     * @return The status of the Global Accelerator Basic Endpoint. Valid Value: `init`, `active`, `updating`, `binding`, `unbinding`, `deleting`, `bound`. Valid values: `init`, `active`, `updating`, `binding`, `unbinding`, `deleting`, `bound`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -326,7 +326,7 @@ public final class GetBasicEndpointsArgs extends com.pulumi.resources.InvokeArgs
         }
 
         /**
-         * @param status The status of the Global Accelerator Basic Endpoint. Valid Value: `init`, `active`, `updating`, `binding`, `unbinding`, `deleting`, `bound`.
+         * @param status The status of the Global Accelerator Basic Endpoint. Valid Value: `init`, `active`, `updating`, `binding`, `unbinding`, `deleting`, `bound`. Valid values: `init`, `active`, `updating`, `binding`, `unbinding`, `deleting`, `bound`.
          * 
          * @return builder
          * 
@@ -337,7 +337,7 @@ public final class GetBasicEndpointsArgs extends com.pulumi.resources.InvokeArgs
         }
 
         /**
-         * @param status The status of the Global Accelerator Basic Endpoint. Valid Value: `init`, `active`, `updating`, `binding`, `unbinding`, `deleting`, `bound`.
+         * @param status The status of the Global Accelerator Basic Endpoint. Valid Value: `init`, `active`, `updating`, `binding`, `unbinding`, `deleting`, `bound`. Valid values: `init`, `active`, `updating`, `binding`, `unbinding`, `deleting`, `bound`.
          * 
          * @return builder
          * 

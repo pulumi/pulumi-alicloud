@@ -83,6 +83,7 @@ import javax.annotation.Nullable;
  * }
  * }
  * </pre>
+ * 
  * Creating a PayAsYouGo eflo node
  * 
  * <pre>
@@ -237,7 +238,7 @@ public class Node extends com.pulumi.resources.CustomResource {
         return this.clusterId;
     }
     /**
-     * Node Model
+     * Node Model. This parameter conflicts with `machineType`.
      * 
      * @deprecated Field &#39;computing_server&#39; has been deprecated from provider version 1.261.0. New field &#39;machine_type&#39; instead.
      * 
@@ -247,21 +248,21 @@ public class Node extends com.pulumi.resources.CustomResource {
     private Output<String> computingServer;
 
     /**
-     * @return Node Model
+     * @return Node Model. This parameter conflicts with `machineType`.
      * 
      */
     public Output<String> computingServer() {
         return this.computingServer;
     }
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Output<String> createTime() {
@@ -398,14 +399,22 @@ public class Node extends com.pulumi.resources.CustomResource {
         return this.nodeGroupId;
     }
     /**
-     * node type
+     * The node type. Supported values:
+     * - `zeroLeni-ebs`: EBS node specification `zeroLeni-ebs`.
+     * - `ebs-enhanced`: Enhanced EBS node specification.
+     * - `cpfs-enhanced`: Enhanced CPFS node specification.
+     * - `zeroLeni-cpfs`: CPFS node specification `zeroLeni-cpfs`.
      * 
      */
     @Export(name="nodeType", refs={String.class}, tree="[0]")
     private Output<String> nodeType;
 
     /**
-     * @return node type
+     * @return The node type. Supported values:
+     * - `zeroLeni-ebs`: EBS node specification `zeroLeni-ebs`.
+     * - `ebs-enhanced`: Enhanced EBS node specification.
+     * - `cpfs-enhanced`: Enhanced CPFS node specification.
+     * - `zeroLeni-cpfs`: CPFS node specification `zeroLeni-cpfs`.
      * 
      */
     public Output<String> nodeType() {
@@ -430,7 +439,7 @@ public class Node extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.paymentRatio);
     }
     /**
-     * The payment method of the node. Value range: Subscription: fixed fee installment; PayAsYouGo: pay by volume.
+     * The payment method of the node. Value range: Subscription: fixed fee installment; PayAsYouGo: pay by volume. Valid values: `Subscription`, `PayAsYouGo`.
      * The default is Subscription.
      * 
      */
@@ -438,7 +447,7 @@ public class Node extends com.pulumi.resources.CustomResource {
     private Output<String> paymentType;
 
     /**
-     * @return The payment method of the node. Value range: Subscription: fixed fee installment; PayAsYouGo: pay by volume.
+     * @return The payment method of the node. Value range: Subscription: fixed fee installment; PayAsYouGo: pay by volume. Valid values: `Subscription`, `PayAsYouGo`.
      * The default is Subscription.
      * 
      */
@@ -482,21 +491,21 @@ public class Node extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.productForm);
     }
     /**
-     * The region ID of the resource
+     * (String) The region ID of the resource
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return The region ID of the resource
+     * @return (String) The region ID of the resource
      * 
      */
     public Output<String> regionId() {
         return this.regionId;
     }
     /**
-     * Automatic renewal period, in months.
+     * Automatic renewal period, in months. Valid values: `1`, `2`, `3`, `6`, `12`.
      * 
      * &gt; **NOTE:**  When setting `RenewalStatus` to `AutoRenewal`, it must be set.
      * 
@@ -505,7 +514,7 @@ public class Node extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ Integer> renewPeriod;
 
     /**
-     * @return Automatic renewal period, in months.
+     * @return Automatic renewal period, in months. Valid values: `1`, `2`, `3`, `6`, `12`.
      * 
      * &gt; **NOTE:**  When setting `RenewalStatus` to `AutoRenewal`, it must be set.
      * 
@@ -515,8 +524,8 @@ public class Node extends com.pulumi.resources.CustomResource {
     }
     /**
      * Automatic renewal status, value:
-     * - AutoRenewal: automatic renewal.
-     * - ManualRenewal: manual renewal.
+     * - `AutoRenewal`: automatic renewal.
+     * - `ManualRenewal`: manual renewal.
      * 
      * The default ManualRenewal.
      * 
@@ -526,8 +535,8 @@ public class Node extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Automatic renewal status, value:
-     * - AutoRenewal: automatic renewal.
-     * - ManualRenewal: manual renewal.
+     * - `AutoRenewal`: automatic renewal.
+     * - `ManualRenewal`: manual renewal.
      * 
      * The default ManualRenewal.
      * 
@@ -586,14 +595,14 @@ public class Node extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.stageNum);
     }
     /**
-     * The status of the resource
+     * The status of the resource. Valid values: `Unused`, `Using`.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return The status of the resource. Valid values: `Unused`, `Using`.
      * 
      */
     public Output<String> status() {
@@ -614,14 +623,14 @@ public class Node extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.tags);
     }
     /**
-     * Custom Data
+     * The custom executable shell script of the node. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
      * 
      */
     @Export(name="userData", refs={String.class}, tree="[0]")
     private Output<String> userData;
 
     /**
-     * @return Custom Data
+     * @return The custom executable shell script of the node. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
      * 
      */
     public Output<String> userData() {

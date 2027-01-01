@@ -11,98 +11,98 @@ import java.util.Objects;
 @CustomType
 public final class GetProjectsProject {
     /**
-     * @return The description of the project.
+     * @return (String) The description of the project.
      * 
      */
     private String description;
     /**
-     * @return The ID of the project.
+     * @return (String) The ID of the project.
      * 
      */
     private String id;
     /**
-     * @return The last modify time of project.
+     * @return (String) The last modify time of project.
      * 
      */
     private String lastModifyTime;
     /**
-     * @return The owner of project.
+     * @return (String) The owner of project.
      * 
      */
     private String owner;
     /**
-     * @return The policy of project.
+     * @return (String, Available in 1.198.0+) The policy of project.
      * 
      */
     private String policy;
     /**
-     * @return The name of the project.
+     * @return (String) The name of the project.
      * 
      */
     private String projectName;
     /**
-     * @return The region of project.
+     * @return (String) The region of project.
      * 
      */
     private String region;
     /**
-     * @return The status of project.
+     * @return The status of log project. Valid values `Normal` and `Disable`.
      * 
      */
     private String status;
 
     private GetProjectsProject() {}
     /**
-     * @return The description of the project.
+     * @return (String) The description of the project.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of the project.
+     * @return (String) The ID of the project.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The last modify time of project.
+     * @return (String) The last modify time of project.
      * 
      */
     public String lastModifyTime() {
         return this.lastModifyTime;
     }
     /**
-     * @return The owner of project.
+     * @return (String) The owner of project.
      * 
      */
     public String owner() {
         return this.owner;
     }
     /**
-     * @return The policy of project.
+     * @return (String, Available in 1.198.0+) The policy of project.
      * 
      */
     public String policy() {
         return this.policy;
     }
     /**
-     * @return The name of the project.
+     * @return (String) The name of the project.
      * 
      */
     public String projectName() {
         return this.projectName;
     }
     /**
-     * @return The region of project.
+     * @return (String) The region of project.
      * 
      */
     public String region() {
         return this.region;
     }
     /**
-     * @return The status of project.
+     * @return The status of log project. Valid values `Normal` and `Disable`.
      * 
      */
     public String status() {

@@ -266,7 +266,7 @@ public final class DmsFunctions {
     /**
      * This data source provides a list of DMS Enterprise Instances in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:** Available in 1.88.0+
+     * &gt; **NOTE:** Available since v1.88.0.
      * 
      * ## Example Usage
      * 
@@ -314,7 +314,7 @@ public final class DmsFunctions {
     /**
      * This data source provides a list of DMS Enterprise Instances in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:** Available in 1.88.0+
+     * &gt; **NOTE:** Available since v1.88.0.
      * 
      * ## Example Usage
      * 
@@ -362,7 +362,7 @@ public final class DmsFunctions {
     /**
      * This data source provides a list of DMS Enterprise Instances in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:** Available in 1.88.0+
+     * &gt; **NOTE:** Available since v1.88.0.
      * 
      * ## Example Usage
      * 
@@ -410,7 +410,7 @@ public final class DmsFunctions {
     /**
      * This data source provides a list of DMS Enterprise Instances in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:** Available in 1.88.0+
+     * &gt; **NOTE:** Available since v1.88.0.
      * 
      * ## Example Usage
      * 
@@ -458,7 +458,7 @@ public final class DmsFunctions {
     /**
      * This data source provides a list of DMS Enterprise Instances in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:** Available in 1.88.0+
+     * &gt; **NOTE:** Available since v1.88.0.
      * 
      * ## Example Usage
      * 
@@ -506,7 +506,7 @@ public final class DmsFunctions {
     /**
      * This data source provides a list of DMS Enterprise Instances in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:** Available in 1.88.0+
+     * &gt; **NOTE:** Available since v1.88.0.
      * 
      * ## Example Usage
      * 
@@ -554,7 +554,7 @@ public final class DmsFunctions {
     /**
      * This data source provides a list of DMS Enterprise Instances in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:** Available in 1.88.0+
+     * &gt; **NOTE:** Available since v1.88.0.
      * 
      * ## Example Usage
      * 
@@ -637,7 +637,7 @@ public final class DmsFunctions {
      *             .build());
      * 
      *         final var default = DmsFunctions.getEnterpriseLogicDatabases(GetEnterpriseLogicDatabasesArgs.builder()
-     *             .instanceId(dmsEnterpriseInstancesDs.instances()[0].instanceId())
+     *             .outputFile("logic_databases.json")
      *             .build());
      * 
      *         ctx.export("alicloudDmsEnterpriseLogicDatabaseExampleId", default_.databases()[0].id());
@@ -688,7 +688,7 @@ public final class DmsFunctions {
      *             .build());
      * 
      *         final var default = DmsFunctions.getEnterpriseLogicDatabases(GetEnterpriseLogicDatabasesArgs.builder()
-     *             .instanceId(dmsEnterpriseInstancesDs.instances()[0].instanceId())
+     *             .outputFile("logic_databases.json")
      *             .build());
      * 
      *         ctx.export("alicloudDmsEnterpriseLogicDatabaseExampleId", default_.databases()[0].id());
@@ -739,7 +739,7 @@ public final class DmsFunctions {
      *             .build());
      * 
      *         final var default = DmsFunctions.getEnterpriseLogicDatabases(GetEnterpriseLogicDatabasesArgs.builder()
-     *             .instanceId(dmsEnterpriseInstancesDs.instances()[0].instanceId())
+     *             .outputFile("logic_databases.json")
      *             .build());
      * 
      *         ctx.export("alicloudDmsEnterpriseLogicDatabaseExampleId", default_.databases()[0].id());
@@ -790,7 +790,7 @@ public final class DmsFunctions {
      *             .build());
      * 
      *         final var default = DmsFunctions.getEnterpriseLogicDatabases(GetEnterpriseLogicDatabasesArgs.builder()
-     *             .instanceId(dmsEnterpriseInstancesDs.instances()[0].instanceId())
+     *             .outputFile("logic_databases.json")
      *             .build());
      * 
      *         ctx.export("alicloudDmsEnterpriseLogicDatabaseExampleId", default_.databases()[0].id());
@@ -841,7 +841,7 @@ public final class DmsFunctions {
      *             .build());
      * 
      *         final var default = DmsFunctions.getEnterpriseLogicDatabases(GetEnterpriseLogicDatabasesArgs.builder()
-     *             .instanceId(dmsEnterpriseInstancesDs.instances()[0].instanceId())
+     *             .outputFile("logic_databases.json")
      *             .build());
      * 
      *         ctx.export("alicloudDmsEnterpriseLogicDatabaseExampleId", default_.databases()[0].id());
@@ -892,7 +892,7 @@ public final class DmsFunctions {
      *             .build());
      * 
      *         final var default = DmsFunctions.getEnterpriseLogicDatabases(GetEnterpriseLogicDatabasesArgs.builder()
-     *             .instanceId(dmsEnterpriseInstancesDs.instances()[0].instanceId())
+     *             .outputFile("logic_databases.json")
      *             .build());
      * 
      *         ctx.export("alicloudDmsEnterpriseLogicDatabaseExampleId", default_.databases()[0].id());
@@ -943,7 +943,7 @@ public final class DmsFunctions {
      *             .build());
      * 
      *         final var default = DmsFunctions.getEnterpriseLogicDatabases(GetEnterpriseLogicDatabasesArgs.builder()
-     *             .instanceId(dmsEnterpriseInstancesDs.instances()[0].instanceId())
+     *             .outputFile("logic_databases.json")
      *             .build());
      * 
      *         ctx.export("alicloudDmsEnterpriseLogicDatabaseExampleId", default_.databases()[0].id());
@@ -959,7 +959,7 @@ public final class DmsFunctions {
     /**
      * This data source provides the Dms Enterprise Proxies of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.188.0+.
+     * &gt; **NOTE:** Available since v1.188.0+.
      * 
      * ## Example Usage
      * 
@@ -1003,7 +1003,7 @@ public final class DmsFunctions {
     /**
      * This data source provides the Dms Enterprise Proxies of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.188.0+.
+     * &gt; **NOTE:** Available since v1.188.0+.
      * 
      * ## Example Usage
      * 
@@ -1047,7 +1047,7 @@ public final class DmsFunctions {
     /**
      * This data source provides the Dms Enterprise Proxies of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.188.0+.
+     * &gt; **NOTE:** Available since v1.188.0+.
      * 
      * ## Example Usage
      * 
@@ -1091,7 +1091,7 @@ public final class DmsFunctions {
     /**
      * This data source provides the Dms Enterprise Proxies of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.188.0+.
+     * &gt; **NOTE:** Available since v1.188.0+.
      * 
      * ## Example Usage
      * 
@@ -1135,7 +1135,7 @@ public final class DmsFunctions {
     /**
      * This data source provides the Dms Enterprise Proxies of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.188.0+.
+     * &gt; **NOTE:** Available since v1.188.0+.
      * 
      * ## Example Usage
      * 
@@ -1179,7 +1179,7 @@ public final class DmsFunctions {
     /**
      * This data source provides the Dms Enterprise Proxies of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.188.0+.
+     * &gt; **NOTE:** Available since v1.188.0+.
      * 
      * ## Example Usage
      * 
@@ -1223,7 +1223,7 @@ public final class DmsFunctions {
     /**
      * This data source provides the Dms Enterprise Proxies of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.188.0+.
+     * &gt; **NOTE:** Available since v1.188.0+.
      * 
      * ## Example Usage
      * 
@@ -1532,7 +1532,7 @@ public final class DmsFunctions {
     /**
      * This data source provides a list of DMS Enterprise Users in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:** Available in 1.90.0+
+     * &gt; **NOTE:** Available since v1.90.0.
      * 
      * ## Example Usage
      * 
@@ -1578,7 +1578,7 @@ public final class DmsFunctions {
     /**
      * This data source provides a list of DMS Enterprise Users in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:** Available in 1.90.0+
+     * &gt; **NOTE:** Available since v1.90.0.
      * 
      * ## Example Usage
      * 
@@ -1624,7 +1624,7 @@ public final class DmsFunctions {
     /**
      * This data source provides a list of DMS Enterprise Users in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:** Available in 1.90.0+
+     * &gt; **NOTE:** Available since v1.90.0.
      * 
      * ## Example Usage
      * 
@@ -1670,7 +1670,7 @@ public final class DmsFunctions {
     /**
      * This data source provides a list of DMS Enterprise Users in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:** Available in 1.90.0+
+     * &gt; **NOTE:** Available since v1.90.0.
      * 
      * ## Example Usage
      * 
@@ -1716,7 +1716,7 @@ public final class DmsFunctions {
     /**
      * This data source provides a list of DMS Enterprise Users in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:** Available in 1.90.0+
+     * &gt; **NOTE:** Available since v1.90.0.
      * 
      * ## Example Usage
      * 
@@ -1762,7 +1762,7 @@ public final class DmsFunctions {
     /**
      * This data source provides a list of DMS Enterprise Users in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:** Available in 1.90.0+
+     * &gt; **NOTE:** Available since v1.90.0.
      * 
      * ## Example Usage
      * 
@@ -1808,7 +1808,7 @@ public final class DmsFunctions {
     /**
      * This data source provides a list of DMS Enterprise Users in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:** Available in 1.90.0+
+     * &gt; **NOTE:** Available since v1.90.0.
      * 
      * ## Example Usage
      * 
@@ -1854,7 +1854,7 @@ public final class DmsFunctions {
     /**
      * This data source provides a list of DMS User Tenants in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:** Available in 1.161.0+
+     * &gt; **NOTE:** Available since v1.161.0.
      * 
      * ## Example Usage
      * 
@@ -1898,7 +1898,7 @@ public final class DmsFunctions {
     /**
      * This data source provides a list of DMS User Tenants in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:** Available in 1.161.0+
+     * &gt; **NOTE:** Available since v1.161.0.
      * 
      * ## Example Usage
      * 
@@ -1942,7 +1942,7 @@ public final class DmsFunctions {
     /**
      * This data source provides a list of DMS User Tenants in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:** Available in 1.161.0+
+     * &gt; **NOTE:** Available since v1.161.0.
      * 
      * ## Example Usage
      * 
@@ -1986,7 +1986,7 @@ public final class DmsFunctions {
     /**
      * This data source provides a list of DMS User Tenants in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:** Available in 1.161.0+
+     * &gt; **NOTE:** Available since v1.161.0.
      * 
      * ## Example Usage
      * 
@@ -2030,7 +2030,7 @@ public final class DmsFunctions {
     /**
      * This data source provides a list of DMS User Tenants in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:** Available in 1.161.0+
+     * &gt; **NOTE:** Available since v1.161.0.
      * 
      * ## Example Usage
      * 
@@ -2074,7 +2074,7 @@ public final class DmsFunctions {
     /**
      * This data source provides a list of DMS User Tenants in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:** Available in 1.161.0+
+     * &gt; **NOTE:** Available since v1.161.0.
      * 
      * ## Example Usage
      * 
@@ -2118,7 +2118,7 @@ public final class DmsFunctions {
     /**
      * This data source provides a list of DMS User Tenants in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:** Available in 1.161.0+
+     * &gt; **NOTE:** Available since v1.161.0.
      * 
      * ## Example Usage
      * 

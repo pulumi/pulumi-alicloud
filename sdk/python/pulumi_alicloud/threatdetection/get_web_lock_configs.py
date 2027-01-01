@@ -63,7 +63,7 @@ class GetWebLockConfigsResult:
     @pulumi.getter
     def configs(self) -> Sequence['outputs.GetWebLockConfigsConfigResult']:
         """
-        A list of Web Lock Config Entries. Each element contains the following attributes:
+        A list of Web Lock Config Entries.
         """
         return pulumi.get(self, "configs")
 
@@ -79,7 +79,7 @@ class GetWebLockConfigsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Web Lock Config IDs.
+        (List) A list of Web Lock Config IDs.
         """
         return pulumi.get(self, "ids")
 

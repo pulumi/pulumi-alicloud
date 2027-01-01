@@ -5,6 +5,7 @@ package com.pulumi.alicloud.cms.inputs;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import java.lang.Boolean;
 import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
@@ -16,14 +17,20 @@ public final class IntegrationPolicyEntityGroupArgs extends com.pulumi.resources
     public static final IntegrationPolicyEntityGroupArgs Empty = new IntegrationPolicyEntityGroupArgs();
 
     /**
-     * The cluster entity type.
+     * The entity type of the cluster. If you do not specify it, the value is computed from `clusterId`. Valid values:
+     * - `acs.ack.cluster`: ACK cluster.
+     * - `acs.one.cluster`: ACK One cluster.
+     * - `acs.asi.cluster`: ACS cluster.
      * 
      */
     @Import(name="clusterEntityType")
     private @Nullable Output<String> clusterEntityType;
 
     /**
-     * @return The cluster entity type.
+     * @return The entity type of the cluster. If you do not specify it, the value is computed from `clusterId`. Valid values:
+     * - `acs.ack.cluster`: ACK cluster.
+     * - `acs.one.cluster`: ACK One cluster.
+     * - `acs.asi.cluster`: ACS cluster.
      * 
      */
     public Optional<Output<String>> clusterEntityType() {
@@ -31,18 +38,67 @@ public final class IntegrationPolicyEntityGroupArgs extends com.pulumi.resources
     }
 
     /**
-     * The cluster ID.
+     * The ID of the cluster to integrate.
      * 
      */
     @Import(name="clusterId")
     private @Nullable Output<String> clusterId;
 
     /**
-     * @return The cluster ID.
+     * @return The ID of the cluster to integrate.
      * 
      */
     public Optional<Output<String>> clusterId() {
         return Optional.ofNullable(this.clusterId);
+    }
+
+    /**
+     * The namespace in which the add-on (probe) is deployed in the cluster, for example `arms-prom`.
+     * 
+     * &gt; **NOTE:** If `disablePolicyShare` is set to `true`, you can create multiple policies for a container cluster, and `clusterNamespace` is required.
+     * 
+     */
+    @Import(name="clusterNamespace")
+    private @Nullable Output<String> clusterNamespace;
+
+    /**
+     * @return The namespace in which the add-on (probe) is deployed in the cluster, for example `arms-prom`.
+     * 
+     * &gt; **NOTE:** If `disablePolicyShare` is set to `true`, you can create multiple policies for a container cluster, and `clusterNamespace` is required.
+     * 
+     */
+    public Optional<Output<String>> clusterNamespace() {
+        return Optional.ofNullable(this.clusterNamespace);
+    }
+
+    /**
+     * Specifies whether to disable unique policy binding. Default Value: `false`. Valid values: `true`, `false`.
+     * 
+     */
+    @Import(name="disablePolicyShare")
+    private @Nullable Output<Boolean> disablePolicyShare;
+
+    /**
+     * @return Specifies whether to disable unique policy binding. Default Value: `false`. Valid values: `true`, `false`.
+     * 
+     */
+    public Optional<Output<Boolean>> disablePolicyShare() {
+        return Optional.ofNullable(this.disablePolicyShare);
+    }
+
+    /**
+     * The UID of the Alibaba Cloud account that owns the cluster. Specify it when the cluster belongs to another account, for example `data.alicloud_account.default.id` for a cluster in the current account.
+     * 
+     */
+    @Import(name="entityUserId")
+    private @Nullable Output<String> entityUserId;
+
+    /**
+     * @return The UID of the Alibaba Cloud account that owns the cluster. Specify it when the cluster belongs to another account, for example `data.alicloud_account.default.id` for a cluster in the current account.
+     * 
+     */
+    public Optional<Output<String>> entityUserId() {
+        return Optional.ofNullable(this.entityUserId);
     }
 
     private IntegrationPolicyEntityGroupArgs() {}
@@ -50,6 +106,9 @@ public final class IntegrationPolicyEntityGroupArgs extends com.pulumi.resources
     private IntegrationPolicyEntityGroupArgs(IntegrationPolicyEntityGroupArgs $) {
         this.clusterEntityType = $.clusterEntityType;
         this.clusterId = $.clusterId;
+        this.clusterNamespace = $.clusterNamespace;
+        this.disablePolicyShare = $.disablePolicyShare;
+        this.entityUserId = $.entityUserId;
     }
 
     public static Builder builder() {
@@ -71,7 +130,10 @@ public final class IntegrationPolicyEntityGroupArgs extends com.pulumi.resources
         }
 
         /**
-         * @param clusterEntityType The cluster entity type.
+         * @param clusterEntityType The entity type of the cluster. If you do not specify it, the value is computed from `clusterId`. Valid values:
+         * - `acs.ack.cluster`: ACK cluster.
+         * - `acs.one.cluster`: ACK One cluster.
+         * - `acs.asi.cluster`: ACS cluster.
          * 
          * @return builder
          * 
@@ -82,7 +144,10 @@ public final class IntegrationPolicyEntityGroupArgs extends com.pulumi.resources
         }
 
         /**
-         * @param clusterEntityType The cluster entity type.
+         * @param clusterEntityType The entity type of the cluster. If you do not specify it, the value is computed from `clusterId`. Valid values:
+         * - `acs.ack.cluster`: ACK cluster.
+         * - `acs.one.cluster`: ACK One cluster.
+         * - `acs.asi.cluster`: ACS cluster.
          * 
          * @return builder
          * 
@@ -92,7 +157,7 @@ public final class IntegrationPolicyEntityGroupArgs extends com.pulumi.resources
         }
 
         /**
-         * @param clusterId The cluster ID.
+         * @param clusterId The ID of the cluster to integrate.
          * 
          * @return builder
          * 
@@ -103,13 +168,80 @@ public final class IntegrationPolicyEntityGroupArgs extends com.pulumi.resources
         }
 
         /**
-         * @param clusterId The cluster ID.
+         * @param clusterId The ID of the cluster to integrate.
          * 
          * @return builder
          * 
          */
         public Builder clusterId(String clusterId) {
             return clusterId(Output.of(clusterId));
+        }
+
+        /**
+         * @param clusterNamespace The namespace in which the add-on (probe) is deployed in the cluster, for example `arms-prom`.
+         * 
+         * &gt; **NOTE:** If `disablePolicyShare` is set to `true`, you can create multiple policies for a container cluster, and `clusterNamespace` is required.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder clusterNamespace(@Nullable Output<String> clusterNamespace) {
+            $.clusterNamespace = clusterNamespace;
+            return this;
+        }
+
+        /**
+         * @param clusterNamespace The namespace in which the add-on (probe) is deployed in the cluster, for example `arms-prom`.
+         * 
+         * &gt; **NOTE:** If `disablePolicyShare` is set to `true`, you can create multiple policies for a container cluster, and `clusterNamespace` is required.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder clusterNamespace(String clusterNamespace) {
+            return clusterNamespace(Output.of(clusterNamespace));
+        }
+
+        /**
+         * @param disablePolicyShare Specifies whether to disable unique policy binding. Default Value: `false`. Valid values: `true`, `false`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder disablePolicyShare(@Nullable Output<Boolean> disablePolicyShare) {
+            $.disablePolicyShare = disablePolicyShare;
+            return this;
+        }
+
+        /**
+         * @param disablePolicyShare Specifies whether to disable unique policy binding. Default Value: `false`. Valid values: `true`, `false`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder disablePolicyShare(Boolean disablePolicyShare) {
+            return disablePolicyShare(Output.of(disablePolicyShare));
+        }
+
+        /**
+         * @param entityUserId The UID of the Alibaba Cloud account that owns the cluster. Specify it when the cluster belongs to another account, for example `data.alicloud_account.default.id` for a cluster in the current account.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder entityUserId(@Nullable Output<String> entityUserId) {
+            $.entityUserId = entityUserId;
+            return this;
+        }
+
+        /**
+         * @param entityUserId The UID of the Alibaba Cloud account that owns the cluster. Specify it when the cluster belongs to another account, for example `data.alicloud_account.default.id` for a cluster in the current account.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder entityUserId(String entityUserId) {
+            return entityUserId(Output.of(entityUserId));
         }
 
         public IntegrationPolicyEntityGroupArgs build() {

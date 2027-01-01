@@ -16,14 +16,14 @@ public final class StreamingDataServiceState extends com.pulumi.resources.Resour
     public static final StreamingDataServiceState Empty = new StreamingDataServiceState();
 
     /**
-     * Create time
+     * (String) Create time
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return Create time
+     * @return (String) Create time
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -61,14 +61,14 @@ public final class StreamingDataServiceState extends com.pulumi.resources.Resour
     }
 
     /**
-     * Service ID
+     * (String) Service ID
      * 
      */
     @Import(name="serviceId")
     private @Nullable Output<String> serviceId;
 
     /**
-     * @return Service ID
+     * @return (String) Service ID
      * 
      */
     public Optional<Output<String>> serviceId() {
@@ -91,14 +91,14 @@ public final class StreamingDataServiceState extends com.pulumi.resources.Resour
     }
 
     /**
-     * Resource Specifications
+     * The resource specification in CU (compute units). Valid values are `2`, `4`, `8` and `16`.
      * 
      */
     @Import(name="serviceSpec")
     private @Nullable Output<String> serviceSpec;
 
     /**
-     * @return Resource Specifications
+     * @return The resource specification in CU (compute units). Valid values are `2`, `4`, `8` and `16`.
      * 
      */
     public Optional<Output<String>> serviceSpec() {
@@ -106,14 +106,14 @@ public final class StreamingDataServiceState extends com.pulumi.resources.Resour
     }
 
     /**
-     * The status of the resource
+     * (String) The status of the resource
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public Optional<Output<String>> status() {
@@ -151,7 +151,7 @@ public final class StreamingDataServiceState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param createTime Create time
+         * @param createTime (String) Create time
          * 
          * @return builder
          * 
@@ -162,7 +162,7 @@ public final class StreamingDataServiceState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param createTime Create time
+         * @param createTime (String) Create time
          * 
          * @return builder
          * 
@@ -214,7 +214,7 @@ public final class StreamingDataServiceState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param serviceId Service ID
+         * @param serviceId (String) Service ID
          * 
          * @return builder
          * 
@@ -225,7 +225,7 @@ public final class StreamingDataServiceState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param serviceId Service ID
+         * @param serviceId (String) Service ID
          * 
          * @return builder
          * 
@@ -256,7 +256,7 @@ public final class StreamingDataServiceState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param serviceSpec Resource Specifications
+         * @param serviceSpec The resource specification in CU (compute units). Valid values are `2`, `4`, `8` and `16`.
          * 
          * @return builder
          * 
@@ -267,7 +267,7 @@ public final class StreamingDataServiceState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param serviceSpec Resource Specifications
+         * @param serviceSpec The resource specification in CU (compute units). Valid values are `2`, `4`, `8` and `16`.
          * 
          * @return builder
          * 
@@ -277,7 +277,7 @@ public final class StreamingDataServiceState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param status The status of the resource
+         * @param status (String) The status of the resource
          * 
          * @return builder
          * 
@@ -288,7 +288,7 @@ public final class StreamingDataServiceState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param status The status of the resource
+         * @param status (String) The status of the resource
          * 
          * @return builder
          * 

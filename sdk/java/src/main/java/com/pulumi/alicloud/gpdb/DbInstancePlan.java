@@ -105,14 +105,14 @@ public class DbInstancePlan extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.planEndDate);
     }
     /**
-     * The ID of the plan.
+     * (String) The ID of the plan.
      * 
      */
     @Export(name="planId", refs={String.class}, tree="[0]")
     private Output<String> planId;
 
     /**
-     * @return The ID of the plan.
+     * @return (String) The ID of the plan.
      * 
      */
     public Output<String> planId() {
@@ -147,14 +147,14 @@ public class DbInstancePlan extends com.pulumi.resources.CustomResource {
         return this.planStartDate;
     }
     /**
-     * The type of the Plan. Valid values: `PauseResume`, `Resize`.
+     * The type of the Plan. Valid values: `ModifySpec`, `PauseResume`, `Resize`.
      * 
      */
     @Export(name="planType", refs={String.class}, tree="[0]")
     private Output<String> planType;
 
     /**
-     * @return The type of the Plan. Valid values: `PauseResume`, `Resize`.
+     * @return The type of the Plan. Valid values: `ModifySpec`, `PauseResume`, `Resize`.
      * 
      */
     public Output<String> planType() {

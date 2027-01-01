@@ -120,7 +120,7 @@ type DwResourceGroup struct {
 
 	// Whether to automatically renew. The default value is false.
 	AutoRenew pulumi.BoolPtrOutput `pulumi:"autoRenew"`
-	// Resource group creation time
+	// (Int) Resource group creation time
 	CreateTime pulumi.IntOutput `pulumi:"createTime"`
 	// The VPC ID of the default network resource.
 	DefaultVpcId pulumi.StringOutput `pulumi:"defaultVpcId"`
@@ -140,7 +140,7 @@ type DwResourceGroup struct {
 	ResourceGroupName pulumi.StringPtrOutput `pulumi:"resourceGroupName"`
 	// Package year and package month resource group specifications, unit CU
 	Specification pulumi.IntPtrOutput `pulumi:"specification"`
-	// Resource group status:
+	// (String) Resource group status:
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The tag of the resource
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -187,7 +187,7 @@ func GetDwResourceGroup(ctx *pulumi.Context,
 type dwResourceGroupState struct {
 	// Whether to automatically renew. The default value is false.
 	AutoRenew *bool `pulumi:"autoRenew"`
-	// Resource group creation time
+	// (Int) Resource group creation time
 	CreateTime *int `pulumi:"createTime"`
 	// The VPC ID of the default network resource.
 	DefaultVpcId *string `pulumi:"defaultVpcId"`
@@ -207,7 +207,7 @@ type dwResourceGroupState struct {
 	ResourceGroupName *string `pulumi:"resourceGroupName"`
 	// Package year and package month resource group specifications, unit CU
 	Specification *int `pulumi:"specification"`
-	// Resource group status:
+	// (String) Resource group status:
 	Status *string `pulumi:"status"`
 	// The tag of the resource
 	Tags map[string]string `pulumi:"tags"`
@@ -216,7 +216,7 @@ type dwResourceGroupState struct {
 type DwResourceGroupState struct {
 	// Whether to automatically renew. The default value is false.
 	AutoRenew pulumi.BoolPtrInput
-	// Resource group creation time
+	// (Int) Resource group creation time
 	CreateTime pulumi.IntPtrInput
 	// The VPC ID of the default network resource.
 	DefaultVpcId pulumi.StringPtrInput
@@ -236,7 +236,7 @@ type DwResourceGroupState struct {
 	ResourceGroupName pulumi.StringPtrInput
 	// Package year and package month resource group specifications, unit CU
 	Specification pulumi.IntPtrInput
-	// Resource group status:
+	// (String) Resource group status:
 	Status pulumi.StringPtrInput
 	// The tag of the resource
 	Tags pulumi.StringMapInput
@@ -395,7 +395,7 @@ func (o DwResourceGroupOutput) AutoRenew() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *DwResourceGroup) pulumi.BoolPtrOutput { return v.AutoRenew }).(pulumi.BoolPtrOutput)
 }
 
-// Resource group creation time
+// (Int) Resource group creation time
 func (o DwResourceGroupOutput) CreateTime() pulumi.IntOutput {
 	return o.ApplyT(func(v *DwResourceGroup) pulumi.IntOutput { return v.CreateTime }).(pulumi.IntOutput)
 }
@@ -445,7 +445,7 @@ func (o DwResourceGroupOutput) Specification() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DwResourceGroup) pulumi.IntPtrOutput { return v.Specification }).(pulumi.IntPtrOutput)
 }
 
-// Resource group status:
+// (String) Resource group status:
 func (o DwResourceGroupOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *DwResourceGroup) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

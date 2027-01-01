@@ -145,11 +145,13 @@ export class Switch extends pulumi.CustomResource {
      */
     declare public readonly availabilityZone: pulumi.Output<string>;
     /**
-     * The IPv4 CIDR block of the VSwitch. The subnet mask must be `16` to `29` bits in length. **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `cidrBlock` is required.
+     * The IPv4 CIDR block of the VSwitch. The subnet mask must be `16` to `29` bits in length.
+     *
+     * > **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `cidrBlock` is required.
      */
     declare public readonly cidrBlock: pulumi.Output<string>;
     /**
-     * The creation time of the VSwitch.
+     * (String) The creation time of the VSwitch.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -161,7 +163,7 @@ export class Switch extends pulumi.CustomResource {
      */
     declare public readonly enableIpv6: pulumi.Output<boolean>;
     /**
-     * The IPv6 CIDR block of the VSwitch.
+     * (String) The IPv6 CIDR block of the VSwitch.
      */
     declare public /*out*/ readonly ipv6CidrBlock: pulumi.Output<string>;
     /**
@@ -182,7 +184,7 @@ export class Switch extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -190,7 +192,9 @@ export class Switch extends pulumi.CustomResource {
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * The VPC ID. **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `vpcId` is required.
+     * The VPC ID.
+     *
+     * > **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `vpcId` is required.
      */
     declare public readonly vpcId: pulumi.Output<string>;
     /**
@@ -204,7 +208,9 @@ export class Switch extends pulumi.CustomResource {
      */
     declare public readonly vswitchName: pulumi.Output<string>;
     /**
-     * The AZ for the VSwitch. **Note:** Required for a VPC VSwitch.
+     * The AZ for the VSwitch.
+     *
+     * > **NOTE:** Required for a VPC VSwitch.
      */
     declare public readonly zoneId: pulumi.Output<string>;
 
@@ -270,11 +276,13 @@ export interface SwitchState {
      */
     availabilityZone?: pulumi.Input<string | undefined>;
     /**
-     * The IPv4 CIDR block of the VSwitch. The subnet mask must be `16` to `29` bits in length. **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `cidrBlock` is required.
+     * The IPv4 CIDR block of the VSwitch. The subnet mask must be `16` to `29` bits in length.
+     *
+     * > **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `cidrBlock` is required.
      */
     cidrBlock?: pulumi.Input<string | undefined>;
     /**
-     * The creation time of the VSwitch.
+     * (String) The creation time of the VSwitch.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -286,7 +294,7 @@ export interface SwitchState {
      */
     enableIpv6?: pulumi.Input<boolean | undefined>;
     /**
-     * The IPv6 CIDR block of the VSwitch.
+     * (String) The IPv6 CIDR block of the VSwitch.
      */
     ipv6CidrBlock?: pulumi.Input<string | undefined>;
     /**
@@ -307,7 +315,7 @@ export interface SwitchState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -315,7 +323,9 @@ export interface SwitchState {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * The VPC ID. **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `vpcId` is required.
+     * The VPC ID.
+     *
+     * > **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `vpcId` is required.
      */
     vpcId?: pulumi.Input<string | undefined>;
     /**
@@ -329,7 +339,9 @@ export interface SwitchState {
      */
     vswitchName?: pulumi.Input<string | undefined>;
     /**
-     * The AZ for the VSwitch. **Note:** Required for a VPC VSwitch.
+     * The AZ for the VSwitch.
+     *
+     * > **NOTE:** Required for a VPC VSwitch.
      */
     zoneId?: pulumi.Input<string | undefined>;
 }
@@ -345,7 +357,9 @@ export interface SwitchArgs {
      */
     availabilityZone?: pulumi.Input<string | undefined>;
     /**
-     * The IPv4 CIDR block of the VSwitch. The subnet mask must be `16` to `29` bits in length. **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `cidrBlock` is required.
+     * The IPv4 CIDR block of the VSwitch. The subnet mask must be `16` to `29` bits in length.
+     *
+     * > **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `cidrBlock` is required.
      */
     cidrBlock?: pulumi.Input<string | undefined>;
     /**
@@ -378,7 +392,9 @@ export interface SwitchArgs {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * The VPC ID. **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `vpcId` is required.
+     * The VPC ID.
+     *
+     * > **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `vpcId` is required.
      */
     vpcId?: pulumi.Input<string | undefined>;
     /**
@@ -392,7 +408,9 @@ export interface SwitchArgs {
      */
     vswitchName?: pulumi.Input<string | undefined>;
     /**
-     * The AZ for the VSwitch. **Note:** Required for a VPC VSwitch.
+     * The AZ for the VSwitch.
+     *
+     * > **NOTE:** Required for a VPC VSwitch.
      */
     zoneId?: pulumi.Input<string | undefined>;
 }

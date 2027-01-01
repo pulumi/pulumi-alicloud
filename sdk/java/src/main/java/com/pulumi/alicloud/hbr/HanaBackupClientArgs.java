@@ -18,14 +18,14 @@ public final class HanaBackupClientArgs extends com.pulumi.resources.ResourceArg
     public static final HanaBackupClientArgs Empty = new HanaBackupClientArgs();
 
     /**
-     * The alert settings. Valid value: `INHERITED`.
+     * The alert settings. Valid value: `INHERITED`. Valid values: `INHERITED`.
      * 
      */
     @Import(name="alertSetting")
     private @Nullable Output<String> alertSetting;
 
     /**
-     * @return The alert settings. Valid value: `INHERITED`.
+     * @return The alert settings. Valid value: `INHERITED`. Valid values: `INHERITED`.
      * 
      */
     public Optional<Output<String>> alertSetting() {
@@ -105,7 +105,7 @@ public final class HanaBackupClientArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param alertSetting The alert settings. Valid value: `INHERITED`.
+         * @param alertSetting The alert settings. Valid value: `INHERITED`. Valid values: `INHERITED`.
          * 
          * @return builder
          * 
@@ -116,7 +116,7 @@ public final class HanaBackupClientArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param alertSetting The alert settings. Valid value: `INHERITED`.
+         * @param alertSetting The alert settings. Valid value: `INHERITED`. Valid values: `INHERITED`.
          * 
          * @return builder
          * 

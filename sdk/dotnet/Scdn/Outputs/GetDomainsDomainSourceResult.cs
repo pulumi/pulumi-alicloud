@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.Scdn.Outputs
     public sealed class GetDomainsDomainSourceResult
     {
         /// <summary>
-        /// The Back-to-Source Address.
+        /// (String) The Back-to-Source Address.
         /// </summary>
         public readonly string Content;
         /// <summary>
-        /// State.
+        /// (String) State.
         /// </summary>
         public readonly string Enabled;
         /// <summary>
-        /// Port.
+        /// (Int) Port.
         /// </summary>
         public readonly int Port;
         /// <summary>
-        /// Priority.
+        /// (String) Priority.
         /// </summary>
         public readonly string Priority;
         /// <summary>
-        /// the Origin Server Type. Valid Values: Ipaddr: IP Source Station Domain: the Domain Name, See Extra Domain Quota OSS: OSS Bucket as a Source Station.
+        /// (String) the Origin Server Type. Valid Values: `Ipaddr`: IP Source Station Domain: the Domain Name, See Extra Domain Quota OSS: OSS Bucket as a Source Station.
         /// </summary>
         public readonly string Type;
 

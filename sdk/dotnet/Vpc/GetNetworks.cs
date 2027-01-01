@@ -14,6 +14,8 @@ namespace Pulumi.AliCloud.Vpc
         /// <summary>
         /// This data source provides VPCs available to the user.
         /// 
+        /// &gt; **NOTE:** Available since v1.2.0.
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -44,6 +46,8 @@ namespace Pulumi.AliCloud.Vpc
         /// <summary>
         /// This data source provides VPCs available to the user.
         /// 
+        /// &gt; **NOTE:** Available since v1.2.0.
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -73,6 +77,8 @@ namespace Pulumi.AliCloud.Vpc
 
         /// <summary>
         /// This data source provides VPCs available to the user.
+        /// 
+        /// &gt; **NOTE:** Available since v1.2.0.
         /// 
         /// ## Example Usage
         /// 
@@ -172,7 +178,7 @@ namespace Pulumi.AliCloud.Vpc
         public string? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// Filter results by a specific status. Valid value are `Pending` and `Available`.
+        /// Filter results by a specific status. Valid value are `Pending` and `Available`. Valid values: `Available`, `Pending`.
         /// </summary>
         [Input("status")]
         public string? Status { get; set; }
@@ -282,7 +288,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// Filter results by a specific status. Valid value are `Pending` and `Available`.
+        /// Filter results by a specific status. Valid value are `Pending` and `Available`. Valid values: `Available`, `Pending`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -328,11 +334,11 @@ namespace Pulumi.AliCloud.Vpc
     public sealed class GetNetworksResult
     {
         /// <summary>
-        /// CIDR block of the VPC.
+        /// (String) CIDR block of the VPC.
         /// </summary>
         public readonly string? CidrBlock;
         /// <summary>
-        /// The ID of the DHCP options set.
+        /// (String) The ID of the DHCP options set.
         /// </summary>
         public readonly string? DhcpOptionsSetId;
         public readonly bool? DryRun;
@@ -342,38 +348,41 @@ namespace Pulumi.AliCloud.Vpc
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of VPC IDs.
+        /// (List) A list of VPC IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// Whether the VPC is the default VPC in the region.
+        /// (Bool) Whether the VPC is the default VPC in the region.
         /// </summary>
         public readonly bool? IsDefault;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of VPC names.
+        /// (List) A list of VPC names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         public readonly int? PageNumber;
         public readonly int? PageSize;
+        /// <summary>
+        /// (String) The ID of the resource group to which the VPC belongs.
+        /// </summary>
         public readonly string? ResourceGroupId;
         /// <summary>
-        /// Status of the VPC.
+        /// (String) Status of the VPC.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// A map of tags assigned to the VPC.
+        /// (Map) A map of tags assigned to the VPC.
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
         public readonly int TotalCount;
         /// <summary>
-        /// Name of the VPC.
+        /// (String) Name of the VPC.
         /// </summary>
         public readonly string? VpcName;
         public readonly int? VpcOwnerId;
         /// <summary>
-        /// A list of VPCs. Each element contains the following attributes:
+        /// A list of VPCs.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetNetworksVpcResult> Vpcs;
         public readonly string? VswitchId;

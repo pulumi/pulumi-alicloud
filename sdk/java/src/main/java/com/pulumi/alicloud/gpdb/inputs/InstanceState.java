@@ -22,7 +22,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     public static final InstanceState Empty = new InstanceState();
 
     /**
-     * Field `availabilityZone` has been deprecated from provider version 1.187.0. New field `zoneId` instead.
+     * Field `availabilityZone` has been deprecated from provider version 1.187.0. New field `zoneId` instead. This parameter conflicts with `zoneId`.
      * 
      * @deprecated Field &#39;availability_zone&#39; has been deprecated from version 1.187.0. Use &#39;zone_id&#39; instead.
      * 
@@ -32,7 +32,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> availabilityZone;
 
     /**
-     * @return Field `availabilityZone` has been deprecated from provider version 1.187.0. New field `zoneId` instead.
+     * @return Field `availabilityZone` has been deprecated from provider version 1.187.0. New field `zoneId` instead. This parameter conflicts with `zoneId`.
      * 
      * @deprecated Field &#39;availability_zone&#39; has been deprecated from version 1.187.0. Use &#39;zone_id&#39; instead.
      * 
@@ -58,14 +58,18 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The cache storage size, in GB. Valid values: `800` to `102400`. **NOTE:** `cacheStorageSize` is valid only when `dbInstanceMode` is set to `ServerlessPro`. The value can be modified in place for `ServerlessPro` instances.
+     * The cache storage size, in GB. Valid values: `800` to `102400`.
+     * 
+     * &gt; **NOTE:** `cacheStorageSize` is valid only when `dbInstanceMode` is set to `ServerlessPro`. The value can be modified in place for `ServerlessPro` instances.
      * 
      */
     @Import(name="cacheStorageSize")
     private @Nullable Output<Integer> cacheStorageSize;
 
     /**
-     * @return The cache storage size, in GB. Valid values: `800` to `102400`. **NOTE:** `cacheStorageSize` is valid only when `dbInstanceMode` is set to `ServerlessPro`. The value can be modified in place for `ServerlessPro` instances.
+     * @return The cache storage size, in GB. Valid values: `800` to `102400`.
+     * 
+     * &gt; **NOTE:** `cacheStorageSize` is valid only when `dbInstanceMode` is set to `ServerlessPro`. The value can be modified in place for `ServerlessPro` instances.
      * 
      */
     public Optional<Output<Integer>> cacheStorageSize() {
@@ -73,14 +77,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available since v1.196.0) The connection string of the instance.
+     * (String, Available since v1.196.0) The connection string of the instance.
      * 
      */
     @Import(name="connectionString")
     private @Nullable Output<String> connectionString;
 
     /**
-     * @return (Available since v1.196.0) The connection string of the instance.
+     * @return (String, Available since v1.196.0) The connection string of the instance.
      * 
      */
     public Optional<Output<String>> connectionString() {
@@ -190,6 +194,29 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * The effective time of an in-place upgrade task. It is sent with the [UpgradeDBVersion](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-upgradedbversion) and [UpgradeDBInstance](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-upgradedbinstance) operations when one of the upgradable attributes (`minorVersion`, `segNodeNum`, `masterNodeNum`, `instanceSpec`, `storageSize`, `serverlessResource`, `cacheStorageSize`, `segDiskPerformanceLevel`) is changed. Valid values:
+     * - `Immediate`: The upgrade takes effect immediately. This is the API default when the attribute is not set.
+     * - `MaintainTime`: The upgrade is scheduled into the maintenance window (configured via `maintainStartTime` and `maintainEndTime`) and takes effect within it.
+     * 
+     * &gt; **NOTE:** `effectiveTime` is a per-operation modifier and is not an instance attribute, so it is not read back from the API. When `MaintainTime` is used, the upgrade executes at the next maintenance window: until the upgrade task runs, the API keeps reporting the previous values of the upgraded attributes and the provider reports a plan diff for them. The provider does not wait for the value convergence in this case and returns after the upgrade request is accepted.
+     * 
+     */
+    @Import(name="effectiveTime")
+    private @Nullable Output<String> effectiveTime;
+
+    /**
+     * @return The effective time of an in-place upgrade task. It is sent with the [UpgradeDBVersion](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-upgradedbversion) and [UpgradeDBInstance](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-upgradedbinstance) operations when one of the upgradable attributes (`minorVersion`, `segNodeNum`, `masterNodeNum`, `instanceSpec`, `storageSize`, `serverlessResource`, `cacheStorageSize`, `segDiskPerformanceLevel`) is changed. Valid values:
+     * - `Immediate`: The upgrade takes effect immediately. This is the API default when the attribute is not set.
+     * - `MaintainTime`: The upgrade is scheduled into the maintenance window (configured via `maintainStartTime` and `maintainEndTime`) and takes effect within it.
+     * 
+     * &gt; **NOTE:** `effectiveTime` is a per-operation modifier and is not an instance attribute, so it is not read back from the API. When `MaintainTime` is used, the upgrade executes at the next maintenance window: until the upgrade task runs, the API keeps reporting the previous values of the upgraded attributes and the provider reports a plan diff for them. The provider does not wait for the value convergence in this case and returns after the upgrade request is accepted.
+     * 
+     */
+    public Optional<Output<String>> effectiveTime() {
+        return Optional.ofNullable(this.effectiveTime);
+    }
+
+    /**
      * The ID of the encryption key.
      * 
      * &gt; **NOTE:** If `encryptionType` is set to `CloudDisk`, you must specify an encryption key that resides in the same region as the cloud disk that is specified by EncryptionType. Otherwise, leave this parameter empty.
@@ -258,7 +285,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Field `instanceChargeType` has been deprecated from provider version 1.187.0. New field `paymentType` instead.
+     * Field `instanceChargeType` has been deprecated from provider version 1.187.0. New field `paymentType` instead. Valid values: `Prepaid`, `Postpaid`. This parameter conflicts with `paymentType`.
      * 
      * @deprecated Field `instanceChargeType` has been deprecated from version 1.187.0. Use `paymentType` instead.
      * 
@@ -268,7 +295,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> instanceChargeType;
 
     /**
-     * @return Field `instanceChargeType` has been deprecated from provider version 1.187.0. New field `paymentType` instead.
+     * @return Field `instanceChargeType` has been deprecated from provider version 1.187.0. New field `paymentType` instead. Valid values: `Prepaid`, `Postpaid`. This parameter conflicts with `paymentType`.
      * 
      * @deprecated Field `instanceChargeType` has been deprecated from version 1.187.0. Use `paymentType` instead.
      * 
@@ -315,7 +342,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
      * - If `dbInstanceMode` is set to `Serverless`. Valid values: `4C16G`, `8C32G`.
      * 
      * &gt; **NOTE:** This parameter must be passed to create a storage elastic mode instance and a serverless version instance.
-     * **NOTE:** For `ServerlessPro` instances, `instanceSpec` is a server-side placeholder (e.g. `1C8G`) returned by the API and is not user-configurable; sizing is controlled via `serverlessResource` and `cacheStorageSize`. The placeholder is read into state but should not be set in the configuration.
+     * 
+     * &gt; **NOTE:** For `ServerlessPro` instances, `instanceSpec` is a server-side placeholder (e.g. `1C8G`) returned by the API and is not user-configurable; sizing is controlled via `serverlessResource` and `cacheStorageSize`. The placeholder is read into state but should not be set in the configuration.
      * 
      */
     @Import(name="instanceSpec")
@@ -328,7 +356,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
      * - If `dbInstanceMode` is set to `Serverless`. Valid values: `4C16G`, `8C32G`.
      * 
      * &gt; **NOTE:** This parameter must be passed to create a storage elastic mode instance and a serverless version instance.
-     * **NOTE:** For `ServerlessPro` instances, `instanceSpec` is a server-side placeholder (e.g. `1C8G`) returned by the API and is not user-configurable; sizing is controlled via `serverlessResource` and `cacheStorageSize`. The placeholder is read into state but should not be set in the configuration.
+     * 
+     * &gt; **NOTE:** For `ServerlessPro` instances, `instanceSpec` is a server-side placeholder (e.g. `1C8G`) returned by the API and is not user-configurable; sizing is controlled via `serverlessResource` and `cacheStorageSize`. The placeholder is read into state but should not be set in the configuration.
      * 
      */
     public Optional<Output<String>> instanceSpec() {
@@ -337,7 +366,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * The ip whitelist. See `ipWhitelist` below.
-     * Default to creating a whitelist group with the group name &#34;default&#34; and securityIpList &#34;127.0.0.1&#34;.
+     * If not set, a whitelist group named `default` is created with `securityIpList` set to `127.0.0.1`. This parameter conflicts with `securityIpList`.
      * 
      */
     @Import(name="ipWhitelists")
@@ -345,7 +374,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return The ip whitelist. See `ipWhitelist` below.
-     * Default to creating a whitelist group with the group name &#34;default&#34; and securityIpList &#34;127.0.0.1&#34;.
+     * If not set, a whitelist group named `default` is created with `securityIpList` set to `127.0.0.1`. This parameter conflicts with `securityIpList`.
      * 
      */
     public Optional<Output<List<InstanceIpWhitelistArgs>>> ipWhitelists() {
@@ -398,7 +427,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The number of Master nodes. **NOTE:** Field `masterNodeNum` has been deprecated from provider version 1.213.0.
+     * The number of Master nodes.
      * 
      * @deprecated Field `masterNodeNum` has been deprecated from provider version 1.213.0.
      * 
@@ -408,7 +437,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<Integer> masterNodeNum;
 
     /**
-     * @return The number of Master nodes. **NOTE:** Field `masterNodeNum` has been deprecated from provider version 1.213.0.
+     * @return The number of Master nodes.
      * 
      * @deprecated Field `masterNodeNum` has been deprecated from provider version 1.213.0.
      * 
@@ -453,14 +482,18 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The billing method of the instance. Valid values: `Subscription`, `PayAsYouGo`. **NOTE:** From provider version 1.287.0, `paymentType` can be modified in both directions between `Subscription` and `PayAsYouGo`. When modifying the billing method of an instance to `Subscription`, `period` and `usedTime` are required; when modifying the billing method of an instance to `PayAsYouGo`, `period` and `usedTime` are not required. See [ModifyDBInstancePayType](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-modifydbinstancepaytype).
+     * The billing method of the instance. Valid values: `Subscription`, `PayAsYouGo`.
+     * 
+     * &gt; **NOTE:** From provider version 1.287.0, `paymentType` can be modified in both directions between `Subscription` and `PayAsYouGo`. When modifying the billing method of an instance to `Subscription`, `period` and `usedTime` are required; when modifying the billing method of an instance to `PayAsYouGo`, `period` and `usedTime` are not required. See [ModifyDBInstancePayType](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-modifydbinstancepaytype).
      * 
      */
     @Import(name="paymentType")
     private @Nullable Output<String> paymentType;
 
     /**
-     * @return The billing method of the instance. Valid values: `Subscription`, `PayAsYouGo`. **NOTE:** From provider version 1.287.0, `paymentType` can be modified in both directions between `Subscription` and `PayAsYouGo`. When modifying the billing method of an instance to `Subscription`, `period` and `usedTime` are required; when modifying the billing method of an instance to `PayAsYouGo`, `period` and `usedTime` are not required. See [ModifyDBInstancePayType](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-modifydbinstancepaytype).
+     * @return The billing method of the instance. Valid values: `Subscription`, `PayAsYouGo`.
+     * 
+     * &gt; **NOTE:** From provider version 1.287.0, `paymentType` can be modified in both directions between `Subscription` and `PayAsYouGo`. When modifying the billing method of an instance to `Subscription`, `period` and `usedTime` are required; when modifying the billing method of an instance to `PayAsYouGo`, `period` and `usedTime` are not required. See [ModifyDBInstancePayType](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-modifydbinstancepaytype).
      * 
      */
     public Optional<Output<String>> paymentType() {
@@ -483,14 +516,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available since v1.196.0) The connection port of the instance.
+     * (String, Available since v1.196.0) The connection port of the instance.
      * 
      */
     @Import(name="port")
     private @Nullable Output<String> port;
 
     /**
-     * @return (Available since v1.196.0) The connection port of the instance.
+     * @return (String, Available since v1.196.0) The connection port of the instance.
      * 
      */
     public Optional<Output<String>> port() {
@@ -498,7 +531,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The private ip address. **NOTE:** Field `privateIpAddress` has been deprecated from provider version 1.213.0.
+     * The private ip address.
      * 
      * @deprecated Field `privateIpAddress` has been deprecated from provider version 1.213.0.
      * 
@@ -508,7 +541,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> privateIpAddress;
 
     /**
-     * @return The private ip address. **NOTE:** Field `privateIpAddress` has been deprecated from provider version 1.213.0.
+     * @return The private ip address.
      * 
      * @deprecated Field `privateIpAddress` has been deprecated from provider version 1.213.0.
      * 
@@ -564,7 +597,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Field `securityIpList` has been deprecated from provider version 1.187.0. New field `ipWhitelist` instead.
+     * Field `securityIpList` has been deprecated from provider version 1.187.0. New field `ipWhitelist` instead. This parameter conflicts with `ipWhitelist`.
      * 
      * @deprecated Field &#39;security_ip_list&#39; has been deprecated from version 1.187.0. Use &#39;ip_whitelist&#39; instead.
      * 
@@ -574,7 +607,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<List<String>> securityIpLists;
 
     /**
-     * @return Field `securityIpList` has been deprecated from provider version 1.187.0. New field `ipWhitelist` instead.
+     * @return Field `securityIpList` has been deprecated from provider version 1.187.0. New field `ipWhitelist` instead. This parameter conflicts with `ipWhitelist`.
      * 
      * @deprecated Field &#39;security_ip_list&#39; has been deprecated from version 1.187.0. Use &#39;ip_whitelist&#39; instead.
      * 
@@ -619,14 +652,18 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The seg storage type. Valid values: `cloudEssd`. **NOTE:** If `dbInstanceMode` is set to `StorageElastic`, `segStorageType` is required. From version 1.233.1, `segStorageType` cannot be modified, or set to `cloudEfficiency`. `segStorageType` can only be set to `cloudEssd`.
+     * The seg storage type. Valid values: `cloudEssd`.
+     * 
+     * &gt; **NOTE:** If `dbInstanceMode` is set to `StorageElastic`, `segStorageType` is required. From version 1.233.1, `segStorageType` cannot be modified, or set to `cloudEfficiency`. `segStorageType` can only be set to `cloudEssd`.
      * 
      */
     @Import(name="segStorageType")
     private @Nullable Output<String> segStorageType;
 
     /**
-     * @return The seg storage type. Valid values: `cloudEssd`. **NOTE:** If `dbInstanceMode` is set to `StorageElastic`, `segStorageType` is required. From version 1.233.1, `segStorageType` cannot be modified, or set to `cloudEfficiency`. `segStorageType` can only be set to `cloudEssd`.
+     * @return The seg storage type. Valid values: `cloudEssd`.
+     * 
+     * &gt; **NOTE:** If `dbInstanceMode` is set to `StorageElastic`, `segStorageType` is required. From version 1.233.1, `segStorageType` cannot be modified, or set to `cloudEfficiency`. `segStorageType` can only be set to `cloudEssd`.
      * 
      */
     public Optional<Output<String>> segStorageType() {
@@ -634,14 +671,18 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The mode of the Serverless instance. Valid values: `Manual`, `Auto`. **NOTE:** `serverlessMode` is valid only when `dbInstanceMode` is set to `Serverless`.
+     * The mode of the Serverless instance. Valid values: `Manual`, `Auto`.
+     * 
+     * &gt; **NOTE:** `serverlessMode` is valid only when `dbInstanceMode` is set to `Serverless`.
      * 
      */
     @Import(name="serverlessMode")
     private @Nullable Output<String> serverlessMode;
 
     /**
-     * @return The mode of the Serverless instance. Valid values: `Manual`, `Auto`. **NOTE:** `serverlessMode` is valid only when `dbInstanceMode` is set to `Serverless`.
+     * @return The mode of the Serverless instance. Valid values: `Manual`, `Auto`.
+     * 
+     * &gt; **NOTE:** `serverlessMode` is valid only when `dbInstanceMode` is set to `Serverless`.
      * 
      */
     public Optional<Output<String>> serverlessMode() {
@@ -649,18 +690,49 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The computing resource threshold, in ACU. Valid values: `16` to `1024`. **NOTE:** `serverlessResource` is valid only when `dbInstanceMode` is set to `ServerlessPro`. The value can be modified in place for `ServerlessPro` instances.
+     * The computing resource threshold, in ACU. Valid values: `16` to `1024`.
+     * 
+     * &gt; **NOTE:** `serverlessResource` is valid only when `dbInstanceMode` is set to `ServerlessPro`. The value can be modified in place for `ServerlessPro` instances.
      * 
      */
     @Import(name="serverlessResource")
     private @Nullable Output<Integer> serverlessResource;
 
     /**
-     * @return The computing resource threshold, in ACU. Valid values: `16` to `1024`. **NOTE:** `serverlessResource` is valid only when `dbInstanceMode` is set to `ServerlessPro`. The value can be modified in place for `ServerlessPro` instances.
+     * @return The computing resource threshold, in ACU. Valid values: `16` to `1024`.
+     * 
+     * &gt; **NOTE:** `serverlessResource` is valid only when `dbInstanceMode` is set to `ServerlessPro`. The value can be modified in place for `ServerlessPro` instances.
      * 
      */
     public Optional<Output<Integer>> serverlessResource() {
         return Optional.ofNullable(this.serverlessResource);
+    }
+
+    /**
+     * Specifies whether to enable or disable SQL explorer (SQL collector). The provider calls the [ModifySQLCollectorPolicy](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-modifysqlcollectorpolicy) operation when this attribute is set or changed. Valid values:
+     * - `Enabled`: Enables SQL collector.
+     * - `Disabled`: Disables SQL collector.
+     * 
+     * &gt; **NOTE:** The ModifySQLCollectorPolicy operation is supported only by storage-reserved instances and the Serverless auto-scheduling version. Check the product documentation for the support scope of your instance mode.
+     * 
+     * &gt; **NOTE:** The GPDB API does not provide an operation to query the SQL collector status, so this attribute is write-only: it is not read back into state during `terraform refresh` or import. Removing the attribute from the configuration does not disable SQL collector either: the provider does not call ModifySQLCollectorPolicy in that case, so the cloud-side status stays unchanged. Set `sqlCollectorStatus = &#34;Disabled&#34;` explicitly to disable it.
+     * 
+     */
+    @Import(name="sqlCollectorStatus")
+    private @Nullable Output<String> sqlCollectorStatus;
+
+    /**
+     * @return Specifies whether to enable or disable SQL explorer (SQL collector). The provider calls the [ModifySQLCollectorPolicy](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-modifysqlcollectorpolicy) operation when this attribute is set or changed. Valid values:
+     * - `Enabled`: Enables SQL collector.
+     * - `Disabled`: Disables SQL collector.
+     * 
+     * &gt; **NOTE:** The ModifySQLCollectorPolicy operation is supported only by storage-reserved instances and the Serverless auto-scheduling version. Check the product documentation for the support scope of your instance mode.
+     * 
+     * &gt; **NOTE:** The GPDB API does not provide an operation to query the SQL collector status, so this attribute is write-only: it is not read back into state during `terraform refresh` or import. Removing the attribute from the configuration does not disable SQL collector either: the provider does not call ModifySQLCollectorPolicy in that case, so the cloud-side status stays unchanged. Set `sqlCollectorStatus = &#34;Disabled&#34;` explicitly to disable it.
+     * 
+     */
+    public Optional<Output<String>> sqlCollectorStatus() {
+        return Optional.ofNullable(this.sqlCollectorStatus);
     }
 
     /**
@@ -763,14 +835,18 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The used time. When the parameter `period` is `Year`, the `usedTime` value is `1` to `3`. When the parameter `period` is `Month`, the `usedTime` value is `1` to `9`. **NOTE:** From provider version 1.287.0, `usedTime` is required (together with `period`) when `paymentType` is modified to `Subscription`.
+     * The used time. When the parameter `period` is `Year`, the `usedTime` value is `1` to `3`. When the parameter `period` is `Month`, the `usedTime` value is `1` to `9`.
+     * 
+     * &gt; **NOTE:** From provider version 1.287.0, `usedTime` is required (together with `period`) when `paymentType` is modified to `Subscription`.
      * 
      */
     @Import(name="usedTime")
     private @Nullable Output<String> usedTime;
 
     /**
-     * @return The used time. When the parameter `period` is `Year`, the `usedTime` value is `1` to `3`. When the parameter `period` is `Month`, the `usedTime` value is `1` to `9`. **NOTE:** From provider version 1.287.0, `usedTime` is required (together with `period`) when `paymentType` is modified to `Subscription`.
+     * @return The used time. When the parameter `period` is `Year`, the `usedTime` value is `1` to `3`. When the parameter `period` is `Month`, the `usedTime` value is `1` to `9`.
+     * 
+     * &gt; **NOTE:** From provider version 1.287.0, `usedTime` is required (together with `period`) when `paymentType` is modified to `Subscription`.
      * 
      */
     public Optional<Output<String>> usedTime() {
@@ -850,6 +926,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         this.dbInstanceClass = $.dbInstanceClass;
         this.dbInstanceMode = $.dbInstanceMode;
         this.description = $.description;
+        this.effectiveTime = $.effectiveTime;
         this.encryptionKey = $.encryptionKey;
         this.encryptionType = $.encryptionType;
         this.engine = $.engine;
@@ -878,6 +955,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         this.segStorageType = $.segStorageType;
         this.serverlessMode = $.serverlessMode;
         this.serverlessResource = $.serverlessResource;
+        this.sqlCollectorStatus = $.sqlCollectorStatus;
         this.srcDbInstanceName = $.srcDbInstanceName;
         this.sslEnabled = $.sslEnabled;
         this.status = $.status;
@@ -909,7 +987,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param availabilityZone Field `availabilityZone` has been deprecated from provider version 1.187.0. New field `zoneId` instead.
+         * @param availabilityZone Field `availabilityZone` has been deprecated from provider version 1.187.0. New field `zoneId` instead. This parameter conflicts with `zoneId`.
          * 
          * @return builder
          * 
@@ -923,7 +1001,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param availabilityZone Field `availabilityZone` has been deprecated from provider version 1.187.0. New field `zoneId` instead.
+         * @param availabilityZone Field `availabilityZone` has been deprecated from provider version 1.187.0. New field `zoneId` instead. This parameter conflicts with `zoneId`.
          * 
          * @return builder
          * 
@@ -957,7 +1035,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param cacheStorageSize The cache storage size, in GB. Valid values: `800` to `102400`. **NOTE:** `cacheStorageSize` is valid only when `dbInstanceMode` is set to `ServerlessPro`. The value can be modified in place for `ServerlessPro` instances.
+         * @param cacheStorageSize The cache storage size, in GB. Valid values: `800` to `102400`.
+         * 
+         * &gt; **NOTE:** `cacheStorageSize` is valid only when `dbInstanceMode` is set to `ServerlessPro`. The value can be modified in place for `ServerlessPro` instances.
          * 
          * @return builder
          * 
@@ -968,7 +1048,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param cacheStorageSize The cache storage size, in GB. Valid values: `800` to `102400`. **NOTE:** `cacheStorageSize` is valid only when `dbInstanceMode` is set to `ServerlessPro`. The value can be modified in place for `ServerlessPro` instances.
+         * @param cacheStorageSize The cache storage size, in GB. Valid values: `800` to `102400`.
+         * 
+         * &gt; **NOTE:** `cacheStorageSize` is valid only when `dbInstanceMode` is set to `ServerlessPro`. The value can be modified in place for `ServerlessPro` instances.
          * 
          * @return builder
          * 
@@ -978,7 +1060,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param connectionString (Available since v1.196.0) The connection string of the instance.
+         * @param connectionString (String, Available since v1.196.0) The connection string of the instance.
          * 
          * @return builder
          * 
@@ -989,7 +1071,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param connectionString (Available since v1.196.0) The connection string of the instance.
+         * @param connectionString (String, Available since v1.196.0) The connection string of the instance.
          * 
          * @return builder
          * 
@@ -1137,6 +1219,35 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
+         * @param effectiveTime The effective time of an in-place upgrade task. It is sent with the [UpgradeDBVersion](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-upgradedbversion) and [UpgradeDBInstance](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-upgradedbinstance) operations when one of the upgradable attributes (`minorVersion`, `segNodeNum`, `masterNodeNum`, `instanceSpec`, `storageSize`, `serverlessResource`, `cacheStorageSize`, `segDiskPerformanceLevel`) is changed. Valid values:
+         * - `Immediate`: The upgrade takes effect immediately. This is the API default when the attribute is not set.
+         * - `MaintainTime`: The upgrade is scheduled into the maintenance window (configured via `maintainStartTime` and `maintainEndTime`) and takes effect within it.
+         * 
+         * &gt; **NOTE:** `effectiveTime` is a per-operation modifier and is not an instance attribute, so it is not read back from the API. When `MaintainTime` is used, the upgrade executes at the next maintenance window: until the upgrade task runs, the API keeps reporting the previous values of the upgraded attributes and the provider reports a plan diff for them. The provider does not wait for the value convergence in this case and returns after the upgrade request is accepted.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder effectiveTime(@Nullable Output<String> effectiveTime) {
+            $.effectiveTime = effectiveTime;
+            return this;
+        }
+
+        /**
+         * @param effectiveTime The effective time of an in-place upgrade task. It is sent with the [UpgradeDBVersion](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-upgradedbversion) and [UpgradeDBInstance](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-upgradedbinstance) operations when one of the upgradable attributes (`minorVersion`, `segNodeNum`, `masterNodeNum`, `instanceSpec`, `storageSize`, `serverlessResource`, `cacheStorageSize`, `segDiskPerformanceLevel`) is changed. Valid values:
+         * - `Immediate`: The upgrade takes effect immediately. This is the API default when the attribute is not set.
+         * - `MaintainTime`: The upgrade is scheduled into the maintenance window (configured via `maintainStartTime` and `maintainEndTime`) and takes effect within it.
+         * 
+         * &gt; **NOTE:** `effectiveTime` is a per-operation modifier and is not an instance attribute, so it is not read back from the API. When `MaintainTime` is used, the upgrade executes at the next maintenance window: until the upgrade task runs, the API keeps reporting the previous values of the upgraded attributes and the provider reports a plan diff for them. The provider does not wait for the value convergence in this case and returns after the upgrade request is accepted.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder effectiveTime(String effectiveTime) {
+            return effectiveTime(Output.of(effectiveTime));
+        }
+
+        /**
          * @param encryptionKey The ID of the encryption key.
          * 
          * &gt; **NOTE:** If `encryptionType` is set to `CloudDisk`, you must specify an encryption key that resides in the same region as the cloud disk that is specified by EncryptionType. Otherwise, leave this parameter empty.
@@ -1229,7 +1340,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param instanceChargeType Field `instanceChargeType` has been deprecated from provider version 1.187.0. New field `paymentType` instead.
+         * @param instanceChargeType Field `instanceChargeType` has been deprecated from provider version 1.187.0. New field `paymentType` instead. Valid values: `Prepaid`, `Postpaid`. This parameter conflicts with `paymentType`.
          * 
          * @return builder
          * 
@@ -1243,7 +1354,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param instanceChargeType Field `instanceChargeType` has been deprecated from provider version 1.187.0. New field `paymentType` instead.
+         * @param instanceChargeType Field `instanceChargeType` has been deprecated from provider version 1.187.0. New field `paymentType` instead. Valid values: `Prepaid`, `Postpaid`. This parameter conflicts with `paymentType`.
          * 
          * @return builder
          * 
@@ -1304,7 +1415,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
          * - If `dbInstanceMode` is set to `Serverless`. Valid values: `4C16G`, `8C32G`.
          * 
          * &gt; **NOTE:** This parameter must be passed to create a storage elastic mode instance and a serverless version instance.
-         * **NOTE:** For `ServerlessPro` instances, `instanceSpec` is a server-side placeholder (e.g. `1C8G`) returned by the API and is not user-configurable; sizing is controlled via `serverlessResource` and `cacheStorageSize`. The placeholder is read into state but should not be set in the configuration.
+         * 
+         * &gt; **NOTE:** For `ServerlessPro` instances, `instanceSpec` is a server-side placeholder (e.g. `1C8G`) returned by the API and is not user-configurable; sizing is controlled via `serverlessResource` and `cacheStorageSize`. The placeholder is read into state but should not be set in the configuration.
          * 
          * @return builder
          * 
@@ -1321,7 +1433,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
          * - If `dbInstanceMode` is set to `Serverless`. Valid values: `4C16G`, `8C32G`.
          * 
          * &gt; **NOTE:** This parameter must be passed to create a storage elastic mode instance and a serverless version instance.
-         * **NOTE:** For `ServerlessPro` instances, `instanceSpec` is a server-side placeholder (e.g. `1C8G`) returned by the API and is not user-configurable; sizing is controlled via `serverlessResource` and `cacheStorageSize`. The placeholder is read into state but should not be set in the configuration.
+         * 
+         * &gt; **NOTE:** For `ServerlessPro` instances, `instanceSpec` is a server-side placeholder (e.g. `1C8G`) returned by the API and is not user-configurable; sizing is controlled via `serverlessResource` and `cacheStorageSize`. The placeholder is read into state but should not be set in the configuration.
          * 
          * @return builder
          * 
@@ -1332,7 +1445,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param ipWhitelists The ip whitelist. See `ipWhitelist` below.
-         * Default to creating a whitelist group with the group name &#34;default&#34; and securityIpList &#34;127.0.0.1&#34;.
+         * If not set, a whitelist group named `default` is created with `securityIpList` set to `127.0.0.1`. This parameter conflicts with `securityIpList`.
          * 
          * @return builder
          * 
@@ -1344,7 +1457,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param ipWhitelists The ip whitelist. See `ipWhitelist` below.
-         * Default to creating a whitelist group with the group name &#34;default&#34; and securityIpList &#34;127.0.0.1&#34;.
+         * If not set, a whitelist group named `default` is created with `securityIpList` set to `127.0.0.1`. This parameter conflicts with `securityIpList`.
          * 
          * @return builder
          * 
@@ -1355,7 +1468,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param ipWhitelists The ip whitelist. See `ipWhitelist` below.
-         * Default to creating a whitelist group with the group name &#34;default&#34; and securityIpList &#34;127.0.0.1&#34;.
+         * If not set, a whitelist group named `default` is created with `securityIpList` set to `127.0.0.1`. This parameter conflicts with `securityIpList`.
          * 
          * @return builder
          * 
@@ -1428,7 +1541,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param masterNodeNum The number of Master nodes. **NOTE:** Field `masterNodeNum` has been deprecated from provider version 1.213.0.
+         * @param masterNodeNum The number of Master nodes.
          * 
          * @return builder
          * 
@@ -1442,7 +1555,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param masterNodeNum The number of Master nodes. **NOTE:** Field `masterNodeNum` has been deprecated from provider version 1.213.0.
+         * @param masterNodeNum The number of Master nodes.
          * 
          * @return builder
          * 
@@ -1511,7 +1624,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param paymentType The billing method of the instance. Valid values: `Subscription`, `PayAsYouGo`. **NOTE:** From provider version 1.287.0, `paymentType` can be modified in both directions between `Subscription` and `PayAsYouGo`. When modifying the billing method of an instance to `Subscription`, `period` and `usedTime` are required; when modifying the billing method of an instance to `PayAsYouGo`, `period` and `usedTime` are not required. See [ModifyDBInstancePayType](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-modifydbinstancepaytype).
+         * @param paymentType The billing method of the instance. Valid values: `Subscription`, `PayAsYouGo`.
+         * 
+         * &gt; **NOTE:** From provider version 1.287.0, `paymentType` can be modified in both directions between `Subscription` and `PayAsYouGo`. When modifying the billing method of an instance to `Subscription`, `period` and `usedTime` are required; when modifying the billing method of an instance to `PayAsYouGo`, `period` and `usedTime` are not required. See [ModifyDBInstancePayType](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-modifydbinstancepaytype).
          * 
          * @return builder
          * 
@@ -1522,7 +1637,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param paymentType The billing method of the instance. Valid values: `Subscription`, `PayAsYouGo`. **NOTE:** From provider version 1.287.0, `paymentType` can be modified in both directions between `Subscription` and `PayAsYouGo`. When modifying the billing method of an instance to `Subscription`, `period` and `usedTime` are required; when modifying the billing method of an instance to `PayAsYouGo`, `period` and `usedTime` are not required. See [ModifyDBInstancePayType](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-modifydbinstancepaytype).
+         * @param paymentType The billing method of the instance. Valid values: `Subscription`, `PayAsYouGo`.
+         * 
+         * &gt; **NOTE:** From provider version 1.287.0, `paymentType` can be modified in both directions between `Subscription` and `PayAsYouGo`. When modifying the billing method of an instance to `Subscription`, `period` and `usedTime` are required; when modifying the billing method of an instance to `PayAsYouGo`, `period` and `usedTime` are not required. See [ModifyDBInstancePayType](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-modifydbinstancepaytype).
          * 
          * @return builder
          * 
@@ -1553,7 +1670,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param port (Available since v1.196.0) The connection port of the instance.
+         * @param port (String, Available since v1.196.0) The connection port of the instance.
          * 
          * @return builder
          * 
@@ -1564,7 +1681,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param port (Available since v1.196.0) The connection port of the instance.
+         * @param port (String, Available since v1.196.0) The connection port of the instance.
          * 
          * @return builder
          * 
@@ -1574,7 +1691,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param privateIpAddress The private ip address. **NOTE:** Field `privateIpAddress` has been deprecated from provider version 1.213.0.
+         * @param privateIpAddress The private ip address.
          * 
          * @return builder
          * 
@@ -1588,7 +1705,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param privateIpAddress The private ip address. **NOTE:** Field `privateIpAddress` has been deprecated from provider version 1.213.0.
+         * @param privateIpAddress The private ip address.
          * 
          * @return builder
          * 
@@ -1664,7 +1781,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param securityIpLists Field `securityIpList` has been deprecated from provider version 1.187.0. New field `ipWhitelist` instead.
+         * @param securityIpLists Field `securityIpList` has been deprecated from provider version 1.187.0. New field `ipWhitelist` instead. This parameter conflicts with `ipWhitelist`.
          * 
          * @return builder
          * 
@@ -1678,7 +1795,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param securityIpLists Field `securityIpList` has been deprecated from provider version 1.187.0. New field `ipWhitelist` instead.
+         * @param securityIpLists Field `securityIpList` has been deprecated from provider version 1.187.0. New field `ipWhitelist` instead. This parameter conflicts with `ipWhitelist`.
          * 
          * @return builder
          * 
@@ -1691,7 +1808,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param securityIpLists Field `securityIpList` has been deprecated from provider version 1.187.0. New field `ipWhitelist` instead.
+         * @param securityIpLists Field `securityIpList` has been deprecated from provider version 1.187.0. New field `ipWhitelist` instead. This parameter conflicts with `ipWhitelist`.
          * 
          * @return builder
          * 
@@ -1750,7 +1867,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param segStorageType The seg storage type. Valid values: `cloudEssd`. **NOTE:** If `dbInstanceMode` is set to `StorageElastic`, `segStorageType` is required. From version 1.233.1, `segStorageType` cannot be modified, or set to `cloudEfficiency`. `segStorageType` can only be set to `cloudEssd`.
+         * @param segStorageType The seg storage type. Valid values: `cloudEssd`.
+         * 
+         * &gt; **NOTE:** If `dbInstanceMode` is set to `StorageElastic`, `segStorageType` is required. From version 1.233.1, `segStorageType` cannot be modified, or set to `cloudEfficiency`. `segStorageType` can only be set to `cloudEssd`.
          * 
          * @return builder
          * 
@@ -1761,7 +1880,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param segStorageType The seg storage type. Valid values: `cloudEssd`. **NOTE:** If `dbInstanceMode` is set to `StorageElastic`, `segStorageType` is required. From version 1.233.1, `segStorageType` cannot be modified, or set to `cloudEfficiency`. `segStorageType` can only be set to `cloudEssd`.
+         * @param segStorageType The seg storage type. Valid values: `cloudEssd`.
+         * 
+         * &gt; **NOTE:** If `dbInstanceMode` is set to `StorageElastic`, `segStorageType` is required. From version 1.233.1, `segStorageType` cannot be modified, or set to `cloudEfficiency`. `segStorageType` can only be set to `cloudEssd`.
          * 
          * @return builder
          * 
@@ -1771,7 +1892,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param serverlessMode The mode of the Serverless instance. Valid values: `Manual`, `Auto`. **NOTE:** `serverlessMode` is valid only when `dbInstanceMode` is set to `Serverless`.
+         * @param serverlessMode The mode of the Serverless instance. Valid values: `Manual`, `Auto`.
+         * 
+         * &gt; **NOTE:** `serverlessMode` is valid only when `dbInstanceMode` is set to `Serverless`.
          * 
          * @return builder
          * 
@@ -1782,7 +1905,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param serverlessMode The mode of the Serverless instance. Valid values: `Manual`, `Auto`. **NOTE:** `serverlessMode` is valid only when `dbInstanceMode` is set to `Serverless`.
+         * @param serverlessMode The mode of the Serverless instance. Valid values: `Manual`, `Auto`.
+         * 
+         * &gt; **NOTE:** `serverlessMode` is valid only when `dbInstanceMode` is set to `Serverless`.
          * 
          * @return builder
          * 
@@ -1792,7 +1917,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param serverlessResource The computing resource threshold, in ACU. Valid values: `16` to `1024`. **NOTE:** `serverlessResource` is valid only when `dbInstanceMode` is set to `ServerlessPro`. The value can be modified in place for `ServerlessPro` instances.
+         * @param serverlessResource The computing resource threshold, in ACU. Valid values: `16` to `1024`.
+         * 
+         * &gt; **NOTE:** `serverlessResource` is valid only when `dbInstanceMode` is set to `ServerlessPro`. The value can be modified in place for `ServerlessPro` instances.
          * 
          * @return builder
          * 
@@ -1803,13 +1930,48 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param serverlessResource The computing resource threshold, in ACU. Valid values: `16` to `1024`. **NOTE:** `serverlessResource` is valid only when `dbInstanceMode` is set to `ServerlessPro`. The value can be modified in place for `ServerlessPro` instances.
+         * @param serverlessResource The computing resource threshold, in ACU. Valid values: `16` to `1024`.
+         * 
+         * &gt; **NOTE:** `serverlessResource` is valid only when `dbInstanceMode` is set to `ServerlessPro`. The value can be modified in place for `ServerlessPro` instances.
          * 
          * @return builder
          * 
          */
         public Builder serverlessResource(Integer serverlessResource) {
             return serverlessResource(Output.of(serverlessResource));
+        }
+
+        /**
+         * @param sqlCollectorStatus Specifies whether to enable or disable SQL explorer (SQL collector). The provider calls the [ModifySQLCollectorPolicy](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-modifysqlcollectorpolicy) operation when this attribute is set or changed. Valid values:
+         * - `Enabled`: Enables SQL collector.
+         * - `Disabled`: Disables SQL collector.
+         * 
+         * &gt; **NOTE:** The ModifySQLCollectorPolicy operation is supported only by storage-reserved instances and the Serverless auto-scheduling version. Check the product documentation for the support scope of your instance mode.
+         * 
+         * &gt; **NOTE:** The GPDB API does not provide an operation to query the SQL collector status, so this attribute is write-only: it is not read back into state during `terraform refresh` or import. Removing the attribute from the configuration does not disable SQL collector either: the provider does not call ModifySQLCollectorPolicy in that case, so the cloud-side status stays unchanged. Set `sqlCollectorStatus = &#34;Disabled&#34;` explicitly to disable it.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder sqlCollectorStatus(@Nullable Output<String> sqlCollectorStatus) {
+            $.sqlCollectorStatus = sqlCollectorStatus;
+            return this;
+        }
+
+        /**
+         * @param sqlCollectorStatus Specifies whether to enable or disable SQL explorer (SQL collector). The provider calls the [ModifySQLCollectorPolicy](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-modifysqlcollectorpolicy) operation when this attribute is set or changed. Valid values:
+         * - `Enabled`: Enables SQL collector.
+         * - `Disabled`: Disables SQL collector.
+         * 
+         * &gt; **NOTE:** The ModifySQLCollectorPolicy operation is supported only by storage-reserved instances and the Serverless auto-scheduling version. Check the product documentation for the support scope of your instance mode.
+         * 
+         * &gt; **NOTE:** The GPDB API does not provide an operation to query the SQL collector status, so this attribute is write-only: it is not read back into state during `terraform refresh` or import. Removing the attribute from the configuration does not disable SQL collector either: the provider does not call ModifySQLCollectorPolicy in that case, so the cloud-side status stays unchanged. Set `sqlCollectorStatus = &#34;Disabled&#34;` explicitly to disable it.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder sqlCollectorStatus(String sqlCollectorStatus) {
+            return sqlCollectorStatus(Output.of(sqlCollectorStatus));
         }
 
         /**
@@ -1942,7 +2104,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param usedTime The used time. When the parameter `period` is `Year`, the `usedTime` value is `1` to `3`. When the parameter `period` is `Month`, the `usedTime` value is `1` to `9`. **NOTE:** From provider version 1.287.0, `usedTime` is required (together with `period`) when `paymentType` is modified to `Subscription`.
+         * @param usedTime The used time. When the parameter `period` is `Year`, the `usedTime` value is `1` to `3`. When the parameter `period` is `Month`, the `usedTime` value is `1` to `9`.
+         * 
+         * &gt; **NOTE:** From provider version 1.287.0, `usedTime` is required (together with `period`) when `paymentType` is modified to `Subscription`.
          * 
          * @return builder
          * 
@@ -1953,7 +2117,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param usedTime The used time. When the parameter `period` is `Year`, the `usedTime` value is `1` to `3`. When the parameter `period` is `Month`, the `usedTime` value is `1` to `9`. **NOTE:** From provider version 1.287.0, `usedTime` is required (together with `period`) when `paymentType` is modified to `Subscription`.
+         * @param usedTime The used time. When the parameter `period` is `Year`, the `usedTime` value is `1` to `3`. When the parameter `period` is `Month`, the `usedTime` value is `1` to `9`.
+         * 
+         * &gt; **NOTE:** From provider version 1.287.0, `usedTime` is required (together with `period`) when `paymentType` is modified to `Subscription`.
          * 
          * @return builder
          * 

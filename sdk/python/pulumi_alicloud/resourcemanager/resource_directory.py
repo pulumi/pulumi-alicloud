@@ -26,12 +26,16 @@ class ResourceDirectoryArgs:
         The set of arguments for constructing a ResourceDirectory resource.
 
         :param pulumi.Input[_builtins.str] member_account_display_name_sync_status: The status of the Member Display Name Synchronization feature. Valid values:
-               - Enabled
-               - Disabled
+               - `Enabled`
+               - `Disabled`
         :param pulumi.Input[_builtins.str] member_deletion_status: The status of the member deletion feature. Valid values:
-               - Enabled: The feature is enabled. You can call the DeleteAccount operation to delete members of the resource account type.
-               - Disabled: The feature is disabled. You cannot delete members of the resource account type.
-        :param pulumi.Input[_builtins.str] status: ScpStatus
+               - `Enabled`: The feature is enabled. You can call the DeleteAccount operation to delete members of the resource account type.
+               - `Disabled`: The feature is disabled. You cannot delete members of the resource account type.
+        :param pulumi.Input[_builtins.str] status: The control policy status. Supported values:
+               - `Enabled`: Enabled.
+               - `PendingEnable`: Enabling.
+               - `Disabled`: Disabled.
+               - `PendingDisable`: Disabling.
         """
         if member_account_display_name_sync_status is not None:
             pulumi.set(__self__, "member_account_display_name_sync_status", member_account_display_name_sync_status)
@@ -45,8 +49,8 @@ class ResourceDirectoryArgs:
     def member_account_display_name_sync_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The status of the Member Display Name Synchronization feature. Valid values:
-        - Enabled
-        - Disabled
+        - `Enabled`
+        - `Disabled`
         """
         return pulumi.get(self, "member_account_display_name_sync_status")
 
@@ -59,8 +63,8 @@ class ResourceDirectoryArgs:
     def member_deletion_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The status of the member deletion feature. Valid values:
-        - Enabled: The feature is enabled. You can call the DeleteAccount operation to delete members of the resource account type.
-        - Disabled: The feature is disabled. You cannot delete members of the resource account type.
+        - `Enabled`: The feature is enabled. You can call the DeleteAccount operation to delete members of the resource account type.
+        - `Disabled`: The feature is disabled. You cannot delete members of the resource account type.
         """
         return pulumi.get(self, "member_deletion_status")
 
@@ -72,7 +76,11 @@ class ResourceDirectoryArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        ScpStatus
+        The control policy status. Supported values:
+        - `Enabled`: Enabled.
+        - `PendingEnable`: Enabling.
+        - `Disabled`: Disabled.
+        - `PendingDisable`: Disabling.
         """
         return pulumi.get(self, "status")
 
@@ -94,17 +102,21 @@ class _ResourceDirectoryState:
         """
         Input properties used for looking up and filtering ResourceDirectory resources.
 
-        :param pulumi.Input[_builtins.str] create_time: The time when the resource directory was created
-        :param pulumi.Input[_builtins.str] master_account_id: The ID of the master account
-        :param pulumi.Input[_builtins.str] master_account_name: The name of the master account
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the resource directory was created
+        :param pulumi.Input[_builtins.str] master_account_id: (String) The ID of the master account
+        :param pulumi.Input[_builtins.str] master_account_name: (String) The name of the master account
         :param pulumi.Input[_builtins.str] member_account_display_name_sync_status: The status of the Member Display Name Synchronization feature. Valid values:
-               - Enabled
-               - Disabled
+               - `Enabled`
+               - `Disabled`
         :param pulumi.Input[_builtins.str] member_deletion_status: The status of the member deletion feature. Valid values:
-               - Enabled: The feature is enabled. You can call the DeleteAccount operation to delete members of the resource account type.
-               - Disabled: The feature is disabled. You cannot delete members of the resource account type.
-        :param pulumi.Input[_builtins.str] root_folder_id: The ID of the root folder
-        :param pulumi.Input[_builtins.str] status: ScpStatus
+               - `Enabled`: The feature is enabled. You can call the DeleteAccount operation to delete members of the resource account type.
+               - `Disabled`: The feature is disabled. You cannot delete members of the resource account type.
+        :param pulumi.Input[_builtins.str] root_folder_id: (String) The ID of the root folder
+        :param pulumi.Input[_builtins.str] status: The control policy status. Supported values:
+               - `Enabled`: Enabled.
+               - `PendingEnable`: Enabling.
+               - `Disabled`: Disabled.
+               - `PendingDisable`: Disabling.
         """
         if create_time is not None:
             pulumi.set(__self__, "create_time", create_time)
@@ -125,7 +137,7 @@ class _ResourceDirectoryState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the resource directory was created
+        (String) The time when the resource directory was created
         """
         return pulumi.get(self, "create_time")
 
@@ -137,7 +149,7 @@ class _ResourceDirectoryState:
     @pulumi.getter(name="masterAccountId")
     def master_account_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the master account
+        (String) The ID of the master account
         """
         return pulumi.get(self, "master_account_id")
 
@@ -149,7 +161,7 @@ class _ResourceDirectoryState:
     @pulumi.getter(name="masterAccountName")
     def master_account_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the master account
+        (String) The name of the master account
         """
         return pulumi.get(self, "master_account_name")
 
@@ -162,8 +174,8 @@ class _ResourceDirectoryState:
     def member_account_display_name_sync_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The status of the Member Display Name Synchronization feature. Valid values:
-        - Enabled
-        - Disabled
+        - `Enabled`
+        - `Disabled`
         """
         return pulumi.get(self, "member_account_display_name_sync_status")
 
@@ -176,8 +188,8 @@ class _ResourceDirectoryState:
     def member_deletion_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The status of the member deletion feature. Valid values:
-        - Enabled: The feature is enabled. You can call the DeleteAccount operation to delete members of the resource account type.
-        - Disabled: The feature is disabled. You cannot delete members of the resource account type.
+        - `Enabled`: The feature is enabled. You can call the DeleteAccount operation to delete members of the resource account type.
+        - `Disabled`: The feature is disabled. You cannot delete members of the resource account type.
         """
         return pulumi.get(self, "member_deletion_status")
 
@@ -189,7 +201,7 @@ class _ResourceDirectoryState:
     @pulumi.getter(name="rootFolderId")
     def root_folder_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the root folder
+        (String) The ID of the root folder
         """
         return pulumi.get(self, "root_folder_id")
 
@@ -201,7 +213,11 @@ class _ResourceDirectoryState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        ScpStatus
+        The control policy status. Supported values:
+        - `Enabled`: Enabled.
+        - `PendingEnable`: Enabling.
+        - `Disabled`: Disabled.
+        - `PendingDisable`: Disabling.
         """
         return pulumi.get(self, "status")
 
@@ -259,12 +275,16 @@ class ResourceDirectory(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] member_account_display_name_sync_status: The status of the Member Display Name Synchronization feature. Valid values:
-               - Enabled
-               - Disabled
+               - `Enabled`
+               - `Disabled`
         :param pulumi.Input[_builtins.str] member_deletion_status: The status of the member deletion feature. Valid values:
-               - Enabled: The feature is enabled. You can call the DeleteAccount operation to delete members of the resource account type.
-               - Disabled: The feature is disabled. You cannot delete members of the resource account type.
-        :param pulumi.Input[_builtins.str] status: ScpStatus
+               - `Enabled`: The feature is enabled. You can call the DeleteAccount operation to delete members of the resource account type.
+               - `Disabled`: The feature is disabled. You cannot delete members of the resource account type.
+        :param pulumi.Input[_builtins.str] status: The control policy status. Supported values:
+               - `Enabled`: Enabled.
+               - `PendingEnable`: Enabling.
+               - `Disabled`: Disabled.
+               - `PendingDisable`: Disabling.
         """
         ...
     @overload
@@ -366,17 +386,21 @@ class ResourceDirectory(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: The time when the resource directory was created
-        :param pulumi.Input[_builtins.str] master_account_id: The ID of the master account
-        :param pulumi.Input[_builtins.str] master_account_name: The name of the master account
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the resource directory was created
+        :param pulumi.Input[_builtins.str] master_account_id: (String) The ID of the master account
+        :param pulumi.Input[_builtins.str] master_account_name: (String) The name of the master account
         :param pulumi.Input[_builtins.str] member_account_display_name_sync_status: The status of the Member Display Name Synchronization feature. Valid values:
-               - Enabled
-               - Disabled
+               - `Enabled`
+               - `Disabled`
         :param pulumi.Input[_builtins.str] member_deletion_status: The status of the member deletion feature. Valid values:
-               - Enabled: The feature is enabled. You can call the DeleteAccount operation to delete members of the resource account type.
-               - Disabled: The feature is disabled. You cannot delete members of the resource account type.
-        :param pulumi.Input[_builtins.str] root_folder_id: The ID of the root folder
-        :param pulumi.Input[_builtins.str] status: ScpStatus
+               - `Enabled`: The feature is enabled. You can call the DeleteAccount operation to delete members of the resource account type.
+               - `Disabled`: The feature is disabled. You cannot delete members of the resource account type.
+        :param pulumi.Input[_builtins.str] root_folder_id: (String) The ID of the root folder
+        :param pulumi.Input[_builtins.str] status: The control policy status. Supported values:
+               - `Enabled`: Enabled.
+               - `PendingEnable`: Enabling.
+               - `Disabled`: Disabled.
+               - `PendingDisable`: Disabling.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -415,7 +439,7 @@ class ResourceDirectory(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when the resource directory was created
+        (String) The time when the resource directory was created
         """
         return pulumi.get(self, "create_time")
 
@@ -423,7 +447,7 @@ class ResourceDirectory(pulumi.CustomResource):
     @pulumi.getter(name="masterAccountId")
     def master_account_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the master account
+        (String) The ID of the master account
         """
         return pulumi.get(self, "master_account_id")
 
@@ -431,7 +455,7 @@ class ResourceDirectory(pulumi.CustomResource):
     @pulumi.getter(name="masterAccountName")
     def master_account_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the master account
+        (String) The name of the master account
         """
         return pulumi.get(self, "master_account_name")
 
@@ -440,8 +464,8 @@ class ResourceDirectory(pulumi.CustomResource):
     def member_account_display_name_sync_status(self) -> pulumi.Output[_builtins.str]:
         """
         The status of the Member Display Name Synchronization feature. Valid values:
-        - Enabled
-        - Disabled
+        - `Enabled`
+        - `Disabled`
         """
         return pulumi.get(self, "member_account_display_name_sync_status")
 
@@ -450,8 +474,8 @@ class ResourceDirectory(pulumi.CustomResource):
     def member_deletion_status(self) -> pulumi.Output[_builtins.str]:
         """
         The status of the member deletion feature. Valid values:
-        - Enabled: The feature is enabled. You can call the DeleteAccount operation to delete members of the resource account type.
-        - Disabled: The feature is disabled. You cannot delete members of the resource account type.
+        - `Enabled`: The feature is enabled. You can call the DeleteAccount operation to delete members of the resource account type.
+        - `Disabled`: The feature is disabled. You cannot delete members of the resource account type.
         """
         return pulumi.get(self, "member_deletion_status")
 
@@ -459,7 +483,7 @@ class ResourceDirectory(pulumi.CustomResource):
     @pulumi.getter(name="rootFolderId")
     def root_folder_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the root folder
+        (String) The ID of the root folder
         """
         return pulumi.get(self, "root_folder_id")
 
@@ -467,7 +491,11 @@ class ResourceDirectory(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        ScpStatus
+        The control policy status. Supported values:
+        - `Enabled`: Enabled.
+        - `PendingEnable`: Enabling.
+        - `Disabled`: Disabled.
+        - `PendingDisable`: Disabling.
         """
         return pulumi.get(self, "status")
 

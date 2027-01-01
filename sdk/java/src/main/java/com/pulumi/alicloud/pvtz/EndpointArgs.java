@@ -32,14 +32,18 @@ public final class EndpointArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The Ip Configs. See `ipConfigs` below. **NOTE:** In order to ensure high availability, add at least 2 and up to 6.
+     * The Ip Configs. See `ipConfigs` below.
+     * 
+     * &gt; **NOTE:** In order to ensure high availability, add at least 2 and up to 6.
      * 
      */
     @Import(name="ipConfigs", required=true)
     private Output<List<EndpointIpConfigArgs>> ipConfigs;
 
     /**
-     * @return The Ip Configs. See `ipConfigs` below. **NOTE:** In order to ensure high availability, add at least 2 and up to 6.
+     * @return The Ip Configs. See `ipConfigs` below.
+     * 
+     * &gt; **NOTE:** In order to ensure high availability, add at least 2 and up to 6.
      * 
      */
     public Output<List<EndpointIpConfigArgs>> ipConfigs() {
@@ -141,7 +145,9 @@ public final class EndpointArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ipConfigs The Ip Configs. See `ipConfigs` below. **NOTE:** In order to ensure high availability, add at least 2 and up to 6.
+         * @param ipConfigs The Ip Configs. See `ipConfigs` below.
+         * 
+         * &gt; **NOTE:** In order to ensure high availability, add at least 2 and up to 6.
          * 
          * @return builder
          * 
@@ -152,7 +158,9 @@ public final class EndpointArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ipConfigs The Ip Configs. See `ipConfigs` below. **NOTE:** In order to ensure high availability, add at least 2 and up to 6.
+         * @param ipConfigs The Ip Configs. See `ipConfigs` below.
+         * 
+         * &gt; **NOTE:** In order to ensure high availability, add at least 2 and up to 6.
          * 
          * @return builder
          * 
@@ -162,7 +170,9 @@ public final class EndpointArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ipConfigs The Ip Configs. See `ipConfigs` below. **NOTE:** In order to ensure high availability, add at least 2 and up to 6.
+         * @param ipConfigs The Ip Configs. See `ipConfigs` below.
+         * 
+         * &gt; **NOTE:** In order to ensure high availability, add at least 2 and up to 6.
          * 
          * @return builder
          * 

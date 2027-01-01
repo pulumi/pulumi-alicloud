@@ -101,7 +101,7 @@ export class BucketPolicy extends pulumi.CustomResource {
      */
     declare public readonly bucket: pulumi.Output<string>;
     /**
-     * Json-formatted authorization policies for buckets.
+     * The bucket authorization policy as a JSON string. Use `jsonencode` to encode a Terraform object or provide a JSON heredoc.
      */
     declare public readonly policy: pulumi.Output<string>;
 
@@ -145,7 +145,7 @@ export interface BucketPolicyState {
      */
     bucket?: pulumi.Input<string | undefined>;
     /**
-     * Json-formatted authorization policies for buckets.
+     * The bucket authorization policy as a JSON string. Use `jsonencode` to encode a Terraform object or provide a JSON heredoc.
      */
     policy?: pulumi.Input<string | undefined>;
 }
@@ -159,7 +159,7 @@ export interface BucketPolicyArgs {
      */
     bucket: pulumi.Input<string>;
     /**
-     * Json-formatted authorization policies for buckets.
+     * The bucket authorization policy as a JSON string. Use `jsonencode` to encode a Terraform object or provide a JSON heredoc.
      */
     policy: pulumi.Input<string>;
 }

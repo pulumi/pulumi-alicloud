@@ -76,7 +76,7 @@ namespace Pulumi.AliCloud.Oss
         public Output<string> Bucket { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies whether to enable transfer acceleration for the bucket. Valid values: true: transfer acceleration for the bucket is enabled. false: transfer acceleration for the bucket is disabled.
+        /// Specifies whether to enable transfer acceleration for the bucket. Valid values: `True`: transfer acceleration for the bucket is enabled. false: transfer acceleration for the bucket is disabled.
         /// </summary>
         [Output("enabled")]
         public Output<bool?> Enabled { get; private set; } = null!;
@@ -134,7 +134,7 @@ namespace Pulumi.AliCloud.Oss
         public Input<string> Bucket { get; set; } = null!;
 
         /// <summary>
-        /// Specifies whether to enable transfer acceleration for the bucket. Valid values: true: transfer acceleration for the bucket is enabled. false: transfer acceleration for the bucket is disabled.
+        /// Specifies whether to enable transfer acceleration for the bucket. Valid values: `True`: transfer acceleration for the bucket is enabled. false: transfer acceleration for the bucket is disabled.
         /// </summary>
         [Input("enabled")]
         public Input<bool>? Enabled { get; set; }
@@ -154,7 +154,7 @@ namespace Pulumi.AliCloud.Oss
         public Input<string>? Bucket { get; set; }
 
         /// <summary>
-        /// Specifies whether to enable transfer acceleration for the bucket. Valid values: true: transfer acceleration for the bucket is enabled. false: transfer acceleration for the bucket is disabled.
+        /// Specifies whether to enable transfer acceleration for the bucket. Valid values: `True`: transfer acceleration for the bucket is enabled. false: transfer acceleration for the bucket is disabled.
         /// </summary>
         [Input("enabled")]
         public Input<bool>? Enabled { get; set; }

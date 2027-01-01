@@ -22,6 +22,8 @@ import javax.annotation.Nullable;
  * 
  * Basic Usage
  * 
+ * This example creates both a key and its alias and requires an available default customer-managed key slot in the provider region. To add only an alias to a key you already manage, omit the key resource and set `keyId` to that key&#39;s ID.
+ * 
  * <pre>
  * {@code
  * package generated_program;
@@ -74,14 +76,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:kms/alias:Alias")
 public class Alias extends com.pulumi.resources.CustomResource {
     /**
-     * The alias of CMK. `Encrypt`、`GenerateDataKey`、`DescribeKey` can be called using aliases. Length of characters other than prefixes: minimum length of 1 character and maximum length of 255 characters. Must contain prefix `alias/`.
+     * The alias of CMK. `Encrypt`、`GenerateDataKey`、`DescribeKey` can be called using aliases. Length of characters other than prefixes: minimum length of 1 character and maximum length of 255 characters. Must start with `alias/` and contain only letters, digits, underscores (_), hyphens (-), and forward slashes (/). The `alias/acs` prefix is reserved for service keys and cannot be used for a custom alias.
      * 
      */
     @Export(name="aliasName", refs={String.class}, tree="[0]")
     private Output<String> aliasName;
 
     /**
-     * @return The alias of CMK. `Encrypt`、`GenerateDataKey`、`DescribeKey` can be called using aliases. Length of characters other than prefixes: minimum length of 1 character and maximum length of 255 characters. Must contain prefix `alias/`.
+     * @return The alias of CMK. `Encrypt`、`GenerateDataKey`、`DescribeKey` can be called using aliases. Length of characters other than prefixes: minimum length of 1 character and maximum length of 255 characters. Must start with `alias/` and contain only letters, digits, underscores (_), hyphens (-), and forward slashes (/). The `alias/acs` prefix is reserved for service keys and cannot be used for a custom alias.
      * 
      */
     public Output<String> aliasName() {

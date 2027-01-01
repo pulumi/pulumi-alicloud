@@ -76,14 +76,14 @@ public final class AddonReleaseState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Creation time.
+     * (String) Creation time.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return Creation time.
+     * @return (String) Creation time.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -235,7 +235,7 @@ public final class AddonReleaseState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime Creation time.
+         * @param createTime (String) Creation time.
          * 
          * @return builder
          * 
@@ -246,7 +246,7 @@ public final class AddonReleaseState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime Creation time.
+         * @param createTime (String) Creation time.
          * 
          * @return builder
          * 

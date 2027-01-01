@@ -62,7 +62,7 @@ class GetInstancesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        (Optional) A list of WAF instance IDs.
+        (Optional, List) A list of WAF instance IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -75,7 +75,7 @@ class GetInstancesResult:
     @pulumi.getter
     def instances(self) -> Sequence['outputs.GetInstancesInstanceResult']:
         """
-        A list of WAF instances. Each element contains the following attributes:
+        A list of WAF instances.
         """
         return pulumi.get(self, "instances")
 
@@ -93,7 +93,7 @@ class GetInstancesResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.int]:
         """
-        Indicates whether the WAF instance has expired.
+        (Int) Indicates whether the WAF instance has expired.
         """
         return pulumi.get(self, "status")
 

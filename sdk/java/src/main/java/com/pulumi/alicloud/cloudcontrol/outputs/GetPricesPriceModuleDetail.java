@@ -12,74 +12,74 @@ import java.util.Objects;
 @CustomType
 public final class GetPricesPriceModuleDetail {
     /**
-     * @return Preferential price.
+     * @return (Float) Preferential price.
      * 
      */
     private Double costAfterDiscount;
     /**
-     * @return Discount.
+     * @return (Float) Discount.
      * 
      */
     private Double invoiceDiscount;
     /**
-     * @return Valuation Module Identification.
+     * @return (String) Valuation Module Identification.
      * 
      */
     private String moduleCode;
     /**
-     * @return Pricing Module Name.
+     * @return (String) Pricing Module Name.
      * 
      */
     private String moduleName;
     /**
-     * @return Original Price.
+     * @return (Float) Original Price.
      * 
      */
     private Double originalCost;
     /**
-     * @return Price Type.
+     * @return (String) Price Type.
      * 
      */
     private String priceType;
 
     private GetPricesPriceModuleDetail() {}
     /**
-     * @return Preferential price.
+     * @return (Float) Preferential price.
      * 
      */
     public Double costAfterDiscount() {
         return this.costAfterDiscount;
     }
     /**
-     * @return Discount.
+     * @return (Float) Discount.
      * 
      */
     public Double invoiceDiscount() {
         return this.invoiceDiscount;
     }
     /**
-     * @return Valuation Module Identification.
+     * @return (String) Valuation Module Identification.
      * 
      */
     public String moduleCode() {
         return this.moduleCode;
     }
     /**
-     * @return Pricing Module Name.
+     * @return (String) Pricing Module Name.
      * 
      */
     public String moduleName() {
         return this.moduleName;
     }
     /**
-     * @return Original Price.
+     * @return (Float) Original Price.
      * 
      */
     public Double originalCost() {
         return this.originalCost;
     }
     /**
-     * @return Price Type.
+     * @return (String) Price Type.
      * 
      */
     public String priceType() {

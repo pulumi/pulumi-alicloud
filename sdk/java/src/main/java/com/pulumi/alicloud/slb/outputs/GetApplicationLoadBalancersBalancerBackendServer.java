@@ -12,7 +12,7 @@ import java.util.Objects;
 @CustomType
 public final class GetApplicationLoadBalancersBalancerBackendServer {
     /**
-     * @return The description of protocol.
+     * @return (String) The description of protocol.
      * 
      */
     private String description;
@@ -22,19 +22,19 @@ public final class GetApplicationLoadBalancersBalancerBackendServer {
      */
     private String serverId;
     /**
-     * @return The type of servers.
+     * @return (String) The type of servers.
      * 
      */
     private String type;
     /**
-     * @return The weight of servers.
+     * @return (Int) The weight of servers.
      * 
      */
     private Integer weight;
 
     private GetApplicationLoadBalancersBalancerBackendServer() {}
     /**
-     * @return The description of protocol.
+     * @return (String) The description of protocol.
      * 
      */
     public String description() {
@@ -48,14 +48,14 @@ public final class GetApplicationLoadBalancersBalancerBackendServer {
         return this.serverId;
     }
     /**
-     * @return The type of servers.
+     * @return (String) The type of servers.
      * 
      */
     public String type() {
         return this.type;
     }
     /**
-     * @return The weight of servers.
+     * @return (Int) The weight of servers.
      * 
      */
     public Integer weight() {

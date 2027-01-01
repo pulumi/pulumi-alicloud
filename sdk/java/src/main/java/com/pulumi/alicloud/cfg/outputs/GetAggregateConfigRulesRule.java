@@ -15,7 +15,7 @@ import java.util.Objects;
 @CustomType
 public final class GetAggregateConfigRulesRule {
     /**
-     * @return The Aliyun User ID.
+     * @return (String) The Aliyun User ID.
      * 
      */
     private String accountId;
@@ -30,7 +30,7 @@ public final class GetAggregateConfigRulesRule {
      */
     private String aggregatorId;
     /**
-     * @return The ID of Compliance Package.
+     * @return (String) The ID of Compliance Package.
      * 
      */
     private String compliancePackId;
@@ -40,82 +40,82 @@ public final class GetAggregateConfigRulesRule {
      */
     private List<GetAggregateConfigRulesRuleCompliance> compliances;
     /**
-     * @return The config rule arn.
+     * @return (String) The config rule arn.
      * 
      */
     private String configRuleArn;
     /**
-     * @return The ID of the rule.
+     * @return (String) The ID of the rule.
      * 
      */
     private String configRuleId;
     /**
-     * @return The trigger types of config rules.
+     * @return (String) The trigger types of config rules.
      * 
      */
     private String configRuleTriggerTypes;
     /**
-     * @return The description of the rule.
+     * @return (String) The description of the rule.
      * 
      */
     private String description;
     /**
-     * @return Event source of the Config Rule.
+     * @return (String) Event source of the Config Rule.
      * 
      */
     private String eventSource;
     /**
-     * @return The id of the resources to be evaluated against the rule.
+     * @return (String) The id of the resources to be evaluated against the rule.
      * 
      */
     private String excludeResourceIdsScope;
     /**
-     * @return The ID of the Aggregate Config Rule.
+     * @return (String) The ID of the Aggregate Config Rule.
      * 
      */
     private String id;
     /**
-     * @return The settings of the input parameters for the rule.
+     * @return (Map) The settings of the input parameters for the rule.
      * 
      */
     private Map<String,String> inputParameters;
     /**
-     * @return The frequency of the compliance evaluations.
+     * @return (String) The frequency of the compliance evaluations.
      * 
      */
     private String maximumExecutionFrequency;
     /**
-     * @return The timestamp when the rule was last modified.
+     * @return (String) The timestamp when the rule was last modified.
      * 
      */
     private String modifiedTimestamp;
     /**
-     * @return The scope of resource region ids.
+     * @return (String) The scope of resource region ids.
      * 
      */
     private String regionIdsScope;
     /**
-     * @return The scope of resource group ids.
+     * @return (String) The scope of resource group ids.
      * 
      */
     private String resourceGroupIdsScope;
     /**
-     * @return The types of resources evaluated by the rule.
+     * @return (List) The types of resources evaluated by the rule.
      * 
      */
     private List<String> resourceTypesScopes;
     /**
-     * @return The Risk Level. Valid values `1`: critical, `2`: warning, `3`: info.
+     * @return The risk level. Supported values:
      * 
      */
     private Integer riskLevel;
     /**
-     * @return The identifier of the managed rule or the arn of the custom function.
+     * @return (String) The identifier of the managed rule or the arn of the custom function.
      * 
      */
     private String sourceIdentifier;
     /**
-     * @return The source owner of the Config Rule.
+     * @return (String) The source owner of the Config Rule.
      * 
      */
     private String sourceOwner;
@@ -125,19 +125,19 @@ public final class GetAggregateConfigRulesRule {
      */
     private String status;
     /**
-     * @return The scope of tay key.
+     * @return (String) The scope of tay key.
      * 
      */
     private String tagKeyScope;
     /**
-     * @return The scope of tay value.
+     * @return (String) The scope of tay value.
      * 
      */
     private String tagValueScope;
 
     private GetAggregateConfigRulesRule() {}
     /**
-     * @return The Aliyun User ID.
+     * @return (String) The Aliyun User ID.
      * 
      */
     public String accountId() {
@@ -158,7 +158,7 @@ public final class GetAggregateConfigRulesRule {
         return this.aggregatorId;
     }
     /**
-     * @return The ID of Compliance Package.
+     * @return (String) The ID of Compliance Package.
      * 
      */
     public String compliancePackId() {
@@ -172,112 +172,112 @@ public final class GetAggregateConfigRulesRule {
         return this.compliances;
     }
     /**
-     * @return The config rule arn.
+     * @return (String) The config rule arn.
      * 
      */
     public String configRuleArn() {
         return this.configRuleArn;
     }
     /**
-     * @return The ID of the rule.
+     * @return (String) The ID of the rule.
      * 
      */
     public String configRuleId() {
         return this.configRuleId;
     }
     /**
-     * @return The trigger types of config rules.
+     * @return (String) The trigger types of config rules.
      * 
      */
     public String configRuleTriggerTypes() {
         return this.configRuleTriggerTypes;
     }
     /**
-     * @return The description of the rule.
+     * @return (String) The description of the rule.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return Event source of the Config Rule.
+     * @return (String) Event source of the Config Rule.
      * 
      */
     public String eventSource() {
         return this.eventSource;
     }
     /**
-     * @return The id of the resources to be evaluated against the rule.
+     * @return (String) The id of the resources to be evaluated against the rule.
      * 
      */
     public String excludeResourceIdsScope() {
         return this.excludeResourceIdsScope;
     }
     /**
-     * @return The ID of the Aggregate Config Rule.
+     * @return (String) The ID of the Aggregate Config Rule.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The settings of the input parameters for the rule.
+     * @return (Map) The settings of the input parameters for the rule.
      * 
      */
     public Map<String,String> inputParameters() {
         return this.inputParameters;
     }
     /**
-     * @return The frequency of the compliance evaluations.
+     * @return (String) The frequency of the compliance evaluations.
      * 
      */
     public String maximumExecutionFrequency() {
         return this.maximumExecutionFrequency;
     }
     /**
-     * @return The timestamp when the rule was last modified.
+     * @return (String) The timestamp when the rule was last modified.
      * 
      */
     public String modifiedTimestamp() {
         return this.modifiedTimestamp;
     }
     /**
-     * @return The scope of resource region ids.
+     * @return (String) The scope of resource region ids.
      * 
      */
     public String regionIdsScope() {
         return this.regionIdsScope;
     }
     /**
-     * @return The scope of resource group ids.
+     * @return (String) The scope of resource group ids.
      * 
      */
     public String resourceGroupIdsScope() {
         return this.resourceGroupIdsScope;
     }
     /**
-     * @return The types of resources evaluated by the rule.
+     * @return (List) The types of resources evaluated by the rule.
      * 
      */
     public List<String> resourceTypesScopes() {
         return this.resourceTypesScopes;
     }
     /**
-     * @return The Risk Level. Valid values `1`: critical, `2`: warning, `3`: info.
+     * @return The risk level. Supported values:
      * 
      */
     public Integer riskLevel() {
         return this.riskLevel;
     }
     /**
-     * @return The identifier of the managed rule or the arn of the custom function.
+     * @return (String) The identifier of the managed rule or the arn of the custom function.
      * 
      */
     public String sourceIdentifier() {
         return this.sourceIdentifier;
     }
     /**
-     * @return The source owner of the Config Rule.
+     * @return (String) The source owner of the Config Rule.
      * 
      */
     public String sourceOwner() {
@@ -291,14 +291,14 @@ public final class GetAggregateConfigRulesRule {
         return this.status;
     }
     /**
-     * @return The scope of tay key.
+     * @return (String) The scope of tay key.
      * 
      */
     public String tagKeyScope() {
         return this.tagKeyScope;
     }
     /**
-     * @return The scope of tay value.
+     * @return (String) The scope of tay value.
      * 
      */
     public String tagValueScope() {

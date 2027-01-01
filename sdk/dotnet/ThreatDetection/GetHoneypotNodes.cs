@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         /// <summary>
         /// This data source provides Threat Detection Honeypot Node available to the user.[What is Honeypot Node](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-createhoneypotnode)
         /// 
-        /// &gt; **NOTE:** Available in 1.195.0+
+        /// &gt; **NOTE:** Available since v1.195.0.
         /// 
         /// ## Example Usage
         /// 
@@ -47,7 +47,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         /// <summary>
         /// This data source provides Threat Detection Honeypot Node available to the user.[What is Honeypot Node](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-createhoneypotnode)
         /// 
-        /// &gt; **NOTE:** Available in 1.195.0+
+        /// &gt; **NOTE:** Available since v1.195.0.
         /// 
         /// ## Example Usage
         /// 
@@ -80,7 +80,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         /// <summary>
         /// This data source provides Threat Detection Honeypot Node available to the user.[What is Honeypot Node](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-createhoneypotnode)
         /// 
-        /// &gt; **NOTE:** Available in 1.195.0+
+        /// &gt; **NOTE:** Available since v1.195.0.
         /// 
         /// ## Example Usage
         /// 
@@ -221,24 +221,24 @@ namespace Pulumi.AliCloud.ThreatDetection
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Honeypot Node IDs.
+        /// (List) A list of Honeypot Node IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Honeypot Node names.
+        /// (List) A list of Honeypot Node names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         /// <summary>
-        /// Honeypot management node id.
+        /// (String) Honeypot management node id.
         /// </summary>
         public readonly string? NodeId;
         /// <summary>
-        /// Management node name.
+        /// (String) Management node name.
         /// </summary>
         public readonly string? NodeName;
         /// <summary>
-        /// A list of Honeypot Node Entries. Each element contains the following attributes:
+        /// A list of Honeypot Node Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetHoneypotNodesNodeResult> Nodes;
         public readonly string? OutputFile;

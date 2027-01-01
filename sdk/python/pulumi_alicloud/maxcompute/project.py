@@ -36,16 +36,17 @@ class ProjectArgs:
         The set of arguments for constructing a Project resource.
 
         :param pulumi.Input[_builtins.str] comment: Project description information. The length is 1 to 256 English or Chinese characters. The default value is blank.
-        :param pulumi.Input[_builtins.str] default_quota: Used to implement computing resource allocation. Valid values: subQuota Nickname
+        :param pulumi.Input[_builtins.str] default_quota: Used to implement computing resource allocation. Valid values: `subQuota` Nickname
                If the calculation Quota is not specified, the default Quota resource will be consumed by jobs initiated by the project. For more information about computing resource usage, see [Computing Resource Usage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources).
         :param pulumi.Input['ProjectIpWhiteListArgs'] ip_white_list: IP whitelist See `ip_white_list` below.
-        :param pulumi.Input[_builtins.str] is_logical: Whether to logically delete. Default value: true. Value: (ture/false),
+        :param pulumi.Input[_builtins.str] is_logical: Whether to logically delete. Default value: `true`. Value: (ture/false),
                
                > **NOTE:** -- ture: In this case, the project status will be changed to' deleting' and completely deleted after 14 days. -- false: delete immediately, that is, completely deleted and permanently irrecoverable.
+        :param pulumi.Input[_builtins.str] product_type: The product type of the MaxCompute project.
         :param pulumi.Input[_builtins.str] project_name: The name begins with a letter, containing letters, digits, and underscores (_). It can be 3 to 28 characters in length and is globally unique.
         :param pulumi.Input['ProjectPropertiesArgs'] properties: Project base attributes See `properties` below.
         :param pulumi.Input['ProjectSecurityPropertiesArgs'] security_properties: Security-related attributes See `security_properties` below.
-        :param pulumi.Input[_builtins.str] status: The project status. Default value: AVAILABLE. Value: (AVAILABLE/READONLY/FROZEN/DELETING)
+        :param pulumi.Input[_builtins.str] status: The project status. Default value: `AVAILABLE`. Value: (AVAILABLE/READONLY/FROZEN/DELETING) Valid values: `AVAILABLE`, `READONLY`, `DELETING`, `FROZEN`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
         :param pulumi.Input[_builtins.bool] three_tier_model: Indicates whether data storage by schema is supported. Valid values:
         """
@@ -88,7 +89,7 @@ class ProjectArgs:
     @pulumi.getter(name="defaultQuota")
     def default_quota(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Used to implement computing resource allocation. Valid values: subQuota Nickname
+        Used to implement computing resource allocation. Valid values: `subQuota` Nickname
         If the calculation Quota is not specified, the default Quota resource will be consumed by jobs initiated by the project. For more information about computing resource usage, see [Computing Resource Usage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources).
         """
         return pulumi.get(self, "default_quota")
@@ -113,7 +114,7 @@ class ProjectArgs:
     @pulumi.getter(name="isLogical")
     def is_logical(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Whether to logically delete. Default value: true. Value: (ture/false),
+        Whether to logically delete. Default value: `true`. Value: (ture/false),
 
         > **NOTE:** -- ture: In this case, the project status will be changed to' deleting' and completely deleted after 14 days. -- false: delete immediately, that is, completely deleted and permanently irrecoverable.
         """
@@ -126,6 +127,9 @@ class ProjectArgs:
     @_builtins.property
     @pulumi.getter(name="productType")
     def product_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The product type of the MaxCompute project.
+        """
         return pulumi.get(self, "product_type")
 
     @product_type.setter
@@ -172,7 +176,7 @@ class ProjectArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The project status. Default value: AVAILABLE. Value: (AVAILABLE/READONLY/FROZEN/DELETING)
+        The project status. Default value: `AVAILABLE`. Value: (AVAILABLE/READONLY/FROZEN/DELETING) Valid values: `AVAILABLE`, `READONLY`, `DELETING`, `FROZEN`.
         """
         return pulumi.get(self, "status")
 
@@ -227,22 +231,23 @@ class _ProjectState:
         Input properties used for looking up and filtering Project resources.
 
         :param pulumi.Input[_builtins.str] comment: Project description information. The length is 1 to 256 English or Chinese characters. The default value is blank.
-        :param pulumi.Input[_builtins.str] create_time: Represents the creation time of the project
-        :param pulumi.Input[_builtins.str] default_quota: Used to implement computing resource allocation. Valid values: subQuota Nickname
+        :param pulumi.Input[_builtins.str] create_time: (String) Represents the creation time of the project
+        :param pulumi.Input[_builtins.str] default_quota: Used to implement computing resource allocation. Valid values: `subQuota` Nickname
                If the calculation Quota is not specified, the default Quota resource will be consumed by jobs initiated by the project. For more information about computing resource usage, see [Computing Resource Usage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources).
         :param pulumi.Input['ProjectIpWhiteListArgs'] ip_white_list: IP whitelist See `ip_white_list` below.
-        :param pulumi.Input[_builtins.str] is_logical: Whether to logically delete. Default value: true. Value: (ture/false),
+        :param pulumi.Input[_builtins.str] is_logical: Whether to logically delete. Default value: `true`. Value: (ture/false),
                
                > **NOTE:** -- ture: In this case, the project status will be changed to' deleting' and completely deleted after 14 days. -- false: delete immediately, that is, completely deleted and permanently irrecoverable.
-        :param pulumi.Input[_builtins.str] owner: Project owner
+        :param pulumi.Input[_builtins.str] owner: (String) Project owner
+        :param pulumi.Input[_builtins.str] product_type: The product type of the MaxCompute project.
         :param pulumi.Input[_builtins.str] project_name: The name begins with a letter, containing letters, digits, and underscores (_). It can be 3 to 28 characters in length and is globally unique.
         :param pulumi.Input['ProjectPropertiesArgs'] properties: Project base attributes See `properties` below.
-        :param pulumi.Input[_builtins.str] region_id: The region ID of the resource
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID of the resource
         :param pulumi.Input['ProjectSecurityPropertiesArgs'] security_properties: Security-related attributes See `security_properties` below.
-        :param pulumi.Input[_builtins.str] status: The project status. Default value: AVAILABLE. Value: (AVAILABLE/READONLY/FROZEN/DELETING)
+        :param pulumi.Input[_builtins.str] status: The project status. Default value: `AVAILABLE`. Value: (AVAILABLE/READONLY/FROZEN/DELETING) Valid values: `AVAILABLE`, `READONLY`, `DELETING`, `FROZEN`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
         :param pulumi.Input[_builtins.bool] three_tier_model: Indicates whether data storage by schema is supported. Valid values:
-        :param pulumi.Input[_builtins.str] type: Project type
+        :param pulumi.Input[_builtins.str] type: (String) Project type
         """
         if comment is not None:
             pulumi.set(__self__, "comment", comment)
@@ -291,7 +296,7 @@ class _ProjectState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Represents the creation time of the project
+        (String) Represents the creation time of the project
         """
         return pulumi.get(self, "create_time")
 
@@ -303,7 +308,7 @@ class _ProjectState:
     @pulumi.getter(name="defaultQuota")
     def default_quota(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Used to implement computing resource allocation. Valid values: subQuota Nickname
+        Used to implement computing resource allocation. Valid values: `subQuota` Nickname
         If the calculation Quota is not specified, the default Quota resource will be consumed by jobs initiated by the project. For more information about computing resource usage, see [Computing Resource Usage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources).
         """
         return pulumi.get(self, "default_quota")
@@ -328,7 +333,7 @@ class _ProjectState:
     @pulumi.getter(name="isLogical")
     def is_logical(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Whether to logically delete. Default value: true. Value: (ture/false),
+        Whether to logically delete. Default value: `true`. Value: (ture/false),
 
         > **NOTE:** -- ture: In this case, the project status will be changed to' deleting' and completely deleted after 14 days. -- false: delete immediately, that is, completely deleted and permanently irrecoverable.
         """
@@ -342,7 +347,7 @@ class _ProjectState:
     @pulumi.getter
     def owner(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Project owner
+        (String) Project owner
         """
         return pulumi.get(self, "owner")
 
@@ -353,6 +358,9 @@ class _ProjectState:
     @_builtins.property
     @pulumi.getter(name="productType")
     def product_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The product type of the MaxCompute project.
+        """
         return pulumi.get(self, "product_type")
 
     @product_type.setter
@@ -387,7 +395,7 @@ class _ProjectState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The region ID of the resource
+        (String) The region ID of the resource
         """
         return pulumi.get(self, "region_id")
 
@@ -411,7 +419,7 @@ class _ProjectState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The project status. Default value: AVAILABLE. Value: (AVAILABLE/READONLY/FROZEN/DELETING)
+        The project status. Default value: `AVAILABLE`. Value: (AVAILABLE/READONLY/FROZEN/DELETING) Valid values: `AVAILABLE`, `READONLY`, `DELETING`, `FROZEN`.
         """
         return pulumi.get(self, "status")
 
@@ -447,7 +455,7 @@ class _ProjectState:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Project type
+        (String) Project type
         """
         return pulumi.get(self, "type")
 
@@ -515,16 +523,17 @@ class Project(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] comment: Project description information. The length is 1 to 256 English or Chinese characters. The default value is blank.
-        :param pulumi.Input[_builtins.str] default_quota: Used to implement computing resource allocation. Valid values: subQuota Nickname
+        :param pulumi.Input[_builtins.str] default_quota: Used to implement computing resource allocation. Valid values: `subQuota` Nickname
                If the calculation Quota is not specified, the default Quota resource will be consumed by jobs initiated by the project. For more information about computing resource usage, see [Computing Resource Usage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources).
         :param pulumi.Input[Union['ProjectIpWhiteListArgs', 'ProjectIpWhiteListArgsDict', 'outputs.ProjectIpWhiteList']] ip_white_list: IP whitelist See `ip_white_list` below.
-        :param pulumi.Input[_builtins.str] is_logical: Whether to logically delete. Default value: true. Value: (ture/false),
+        :param pulumi.Input[_builtins.str] is_logical: Whether to logically delete. Default value: `true`. Value: (ture/false),
                
                > **NOTE:** -- ture: In this case, the project status will be changed to' deleting' and completely deleted after 14 days. -- false: delete immediately, that is, completely deleted and permanently irrecoverable.
+        :param pulumi.Input[_builtins.str] product_type: The product type of the MaxCompute project.
         :param pulumi.Input[_builtins.str] project_name: The name begins with a letter, containing letters, digits, and underscores (_). It can be 3 to 28 characters in length and is globally unique.
         :param pulumi.Input[Union['ProjectPropertiesArgs', 'ProjectPropertiesArgsDict', 'outputs.ProjectProperties']] properties: Project base attributes See `properties` below.
         :param pulumi.Input[Union['ProjectSecurityPropertiesArgs', 'ProjectSecurityPropertiesArgsDict', 'outputs.ProjectSecurityProperties']] security_properties: Security-related attributes See `security_properties` below.
-        :param pulumi.Input[_builtins.str] status: The project status. Default value: AVAILABLE. Value: (AVAILABLE/READONLY/FROZEN/DELETING)
+        :param pulumi.Input[_builtins.str] status: The project status. Default value: `AVAILABLE`. Value: (AVAILABLE/READONLY/FROZEN/DELETING) Valid values: `AVAILABLE`, `READONLY`, `DELETING`, `FROZEN`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
         :param pulumi.Input[_builtins.bool] three_tier_model: Indicates whether data storage by schema is supported. Valid values:
         """
@@ -655,22 +664,23 @@ class Project(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] comment: Project description information. The length is 1 to 256 English or Chinese characters. The default value is blank.
-        :param pulumi.Input[_builtins.str] create_time: Represents the creation time of the project
-        :param pulumi.Input[_builtins.str] default_quota: Used to implement computing resource allocation. Valid values: subQuota Nickname
+        :param pulumi.Input[_builtins.str] create_time: (String) Represents the creation time of the project
+        :param pulumi.Input[_builtins.str] default_quota: Used to implement computing resource allocation. Valid values: `subQuota` Nickname
                If the calculation Quota is not specified, the default Quota resource will be consumed by jobs initiated by the project. For more information about computing resource usage, see [Computing Resource Usage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources).
         :param pulumi.Input[Union['ProjectIpWhiteListArgs', 'ProjectIpWhiteListArgsDict', 'outputs.ProjectIpWhiteList']] ip_white_list: IP whitelist See `ip_white_list` below.
-        :param pulumi.Input[_builtins.str] is_logical: Whether to logically delete. Default value: true. Value: (ture/false),
+        :param pulumi.Input[_builtins.str] is_logical: Whether to logically delete. Default value: `true`. Value: (ture/false),
                
                > **NOTE:** -- ture: In this case, the project status will be changed to' deleting' and completely deleted after 14 days. -- false: delete immediately, that is, completely deleted and permanently irrecoverable.
-        :param pulumi.Input[_builtins.str] owner: Project owner
+        :param pulumi.Input[_builtins.str] owner: (String) Project owner
+        :param pulumi.Input[_builtins.str] product_type: The product type of the MaxCompute project.
         :param pulumi.Input[_builtins.str] project_name: The name begins with a letter, containing letters, digits, and underscores (_). It can be 3 to 28 characters in length and is globally unique.
         :param pulumi.Input[Union['ProjectPropertiesArgs', 'ProjectPropertiesArgsDict', 'outputs.ProjectProperties']] properties: Project base attributes See `properties` below.
-        :param pulumi.Input[_builtins.str] region_id: The region ID of the resource
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID of the resource
         :param pulumi.Input[Union['ProjectSecurityPropertiesArgs', 'ProjectSecurityPropertiesArgsDict', 'outputs.ProjectSecurityProperties']] security_properties: Security-related attributes See `security_properties` below.
-        :param pulumi.Input[_builtins.str] status: The project status. Default value: AVAILABLE. Value: (AVAILABLE/READONLY/FROZEN/DELETING)
+        :param pulumi.Input[_builtins.str] status: The project status. Default value: `AVAILABLE`. Value: (AVAILABLE/READONLY/FROZEN/DELETING) Valid values: `AVAILABLE`, `READONLY`, `DELETING`, `FROZEN`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
         :param pulumi.Input[_builtins.bool] three_tier_model: Indicates whether data storage by schema is supported. Valid values:
-        :param pulumi.Input[_builtins.str] type: Project type
+        :param pulumi.Input[_builtins.str] type: (String) Project type
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -741,7 +751,7 @@ class Project(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        Represents the creation time of the project
+        (String) Represents the creation time of the project
         """
         return pulumi.get(self, "create_time")
 
@@ -749,7 +759,7 @@ class Project(pulumi.CustomResource):
     @pulumi.getter(name="defaultQuota")
     def default_quota(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Used to implement computing resource allocation. Valid values: subQuota Nickname
+        Used to implement computing resource allocation. Valid values: `subQuota` Nickname
         If the calculation Quota is not specified, the default Quota resource will be consumed by jobs initiated by the project. For more information about computing resource usage, see [Computing Resource Usage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources).
         """
         return pulumi.get(self, "default_quota")
@@ -766,7 +776,7 @@ class Project(pulumi.CustomResource):
     @pulumi.getter(name="isLogical")
     def is_logical(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Whether to logically delete. Default value: true. Value: (ture/false),
+        Whether to logically delete. Default value: `true`. Value: (ture/false),
 
         > **NOTE:** -- ture: In this case, the project status will be changed to' deleting' and completely deleted after 14 days. -- false: delete immediately, that is, completely deleted and permanently irrecoverable.
         """
@@ -776,13 +786,16 @@ class Project(pulumi.CustomResource):
     @pulumi.getter
     def owner(self) -> pulumi.Output[_builtins.str]:
         """
-        Project owner
+        (String) Project owner
         """
         return pulumi.get(self, "owner")
 
     @_builtins.property
     @pulumi.getter(name="productType")
     def product_type(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        The product type of the MaxCompute project.
+        """
         return pulumi.get(self, "product_type")
 
     @_builtins.property
@@ -805,7 +818,7 @@ class Project(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The region ID of the resource
+        (String) The region ID of the resource
         """
         return pulumi.get(self, "region_id")
 
@@ -821,7 +834,7 @@ class Project(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The project status. Default value: AVAILABLE. Value: (AVAILABLE/READONLY/FROZEN/DELETING)
+        The project status. Default value: `AVAILABLE`. Value: (AVAILABLE/READONLY/FROZEN/DELETING) Valid values: `AVAILABLE`, `READONLY`, `DELETING`, `FROZEN`.
         """
         return pulumi.get(self, "status")
 
@@ -845,7 +858,7 @@ class Project(pulumi.CustomResource):
     @pulumi.getter
     def type(self) -> pulumi.Output[_builtins.str]:
         """
-        Project type
+        (String) Project type
         """
         return pulumi.get(self, "type")
 

@@ -12,9 +12,9 @@ namespace Pulumi.AliCloud.VideoSurveillance
     /// <summary>
     /// Provides a Video Surveillance System Group resource.
     /// 
-    /// For information about Video Surveillance System Group and how to use it, see [What is Group](https://help.aliyun.com/product/108765.html).
+    /// For information about Video Surveillance System Group and how to use it, see [What is Group](https://www.alibabacloud.com/help/product/108765.html).
     /// 
-    /// &gt; **NOTE:** Available in v1.135.0+.
+    /// &gt; **NOTE:** Available since v1.135.0.
     /// 
     /// ## Example Usage
     /// 
@@ -60,31 +60,31 @@ namespace Pulumi.AliCloud.VideoSurveillance
         public Output<string?> Callback { get; private set; } = null!;
 
         /// <summary>
-        /// The capture image.
+        /// (Int) The capture image.
         /// </summary>
         [Output("captureImage")]
         public Output<int> CaptureImage { get; private set; } = null!;
 
         /// <summary>
-        /// The capture interval.
+        /// (Int) The capture interval.
         /// </summary>
         [Output("captureInterval")]
         public Output<int> CaptureInterval { get; private set; } = null!;
 
         /// <summary>
-        /// The capture oss bucket.
+        /// (String) The capture oss bucket.
         /// </summary>
         [Output("captureOssBucket")]
         public Output<string> CaptureOssBucket { get; private set; } = null!;
 
         /// <summary>
-        /// The capture oss path.
+        /// (String) The capture oss path.
         /// </summary>
         [Output("captureOssPath")]
         public Output<string> CaptureOssPath { get; private set; } = null!;
 
         /// <summary>
-        /// The capture video.
+        /// (Int) The capture video.
         /// </summary>
         [Output("captureVideo")]
         public Output<int> CaptureVideo { get; private set; } = null!;
@@ -114,7 +114,7 @@ namespace Pulumi.AliCloud.VideoSurveillance
         public Output<string> InProtocol { get; private set; } = null!;
 
         /// <summary>
-        /// Whether to enable on-demand streaming. Default value:`False`.
+        /// (Bool) Whether to enable on-demand streaming. Default value: `False`.
         /// </summary>
         [Output("lazyPull")]
         public Output<bool> LazyPull { get; private set; } = null!;
@@ -138,7 +138,7 @@ namespace Pulumi.AliCloud.VideoSurveillance
         public Output<string> PushDomain { get; private set; } = null!;
 
         /// <summary>
-        /// Whether to open Group. Valid values: `On`,`Off`.
+        /// (Bool) Whether to open Group. Valid values: `On`,`Off`.
         /// </summary>
         [Output("status")]
         public Output<bool> Status { get; private set; } = null!;
@@ -252,31 +252,31 @@ namespace Pulumi.AliCloud.VideoSurveillance
         public Input<string>? Callback { get; set; }
 
         /// <summary>
-        /// The capture image.
+        /// (Int) The capture image.
         /// </summary>
         [Input("captureImage")]
         public Input<int>? CaptureImage { get; set; }
 
         /// <summary>
-        /// The capture interval.
+        /// (Int) The capture interval.
         /// </summary>
         [Input("captureInterval")]
         public Input<int>? CaptureInterval { get; set; }
 
         /// <summary>
-        /// The capture oss bucket.
+        /// (String) The capture oss bucket.
         /// </summary>
         [Input("captureOssBucket")]
         public Input<string>? CaptureOssBucket { get; set; }
 
         /// <summary>
-        /// The capture oss path.
+        /// (String) The capture oss path.
         /// </summary>
         [Input("captureOssPath")]
         public Input<string>? CaptureOssPath { get; set; }
 
         /// <summary>
-        /// The capture video.
+        /// (Int) The capture video.
         /// </summary>
         [Input("captureVideo")]
         public Input<int>? CaptureVideo { get; set; }
@@ -306,7 +306,7 @@ namespace Pulumi.AliCloud.VideoSurveillance
         public Input<string>? InProtocol { get; set; }
 
         /// <summary>
-        /// Whether to enable on-demand streaming. Default value:`False`.
+        /// (Bool) Whether to enable on-demand streaming. Default value: `False`.
         /// </summary>
         [Input("lazyPull")]
         public Input<bool>? LazyPull { get; set; }
@@ -330,7 +330,7 @@ namespace Pulumi.AliCloud.VideoSurveillance
         public Input<string>? PushDomain { get; set; }
 
         /// <summary>
-        /// Whether to open Group. Valid values: `On`,`Off`.
+        /// (Bool) Whether to open Group. Valid values: `On`,`Off`.
         /// </summary>
         [Input("status")]
         public Input<bool>? Status { get; set; }

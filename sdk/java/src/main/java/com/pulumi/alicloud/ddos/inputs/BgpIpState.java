@@ -82,14 +82,14 @@ public final class BgpIpState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the IP address.
+     * (String) The status of the IP address.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the IP address.
+     * @return (String) The status of the IP address.
      * 
      */
     public Optional<Output<String>> status() {
@@ -215,7 +215,7 @@ public final class BgpIpState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the IP address.
+         * @param status (String) The status of the IP address.
          * 
          * @return builder
          * 
@@ -226,7 +226,7 @@ public final class BgpIpState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the IP address.
+         * @param status (String) The status of the IP address.
          * 
          * @return builder
          * 

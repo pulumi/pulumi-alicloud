@@ -33,14 +33,14 @@ public final class DBClusterLakeVersionState extends com.pulumi.resources.Resour
     }
 
     /**
-     * The name of the service.
+     * (String) The name of the service.
      * 
      */
     @Import(name="commodityCode")
     private @Nullable Output<String> commodityCode;
 
     /**
-     * @return The name of the service.
+     * @return (String) The name of the service.
      * 
      */
     public Optional<Output<String>> commodityCode() {
@@ -63,14 +63,14 @@ public final class DBClusterLakeVersionState extends com.pulumi.resources.Resour
     }
 
     /**
-     * The endpoint of the cluster.
+     * (String) The endpoint of the cluster.
      * 
      */
     @Import(name="connectionString")
     private @Nullable Output<String> connectionString;
 
     /**
-     * @return The endpoint of the cluster.
+     * @return (String) The endpoint of the cluster.
      * 
      */
     public Optional<Output<String>> connectionString() {
@@ -78,14 +78,14 @@ public final class DBClusterLakeVersionState extends com.pulumi.resources.Resour
     }
 
     /**
-     * The createTime of the cluster.
+     * (String) The createTime of the cluster.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The createTime of the cluster.
+     * @return (String) The createTime of the cluster.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -138,14 +138,14 @@ public final class DBClusterLakeVersionState extends com.pulumi.resources.Resour
     }
 
     /**
-     * Whether to enable default allocation of resources to userDefault resource groups.
+     * Whether to enable default allocation of resources to `userDefault` resource groups.
      * 
      */
     @Import(name="enableDefaultResourceGroup")
     private @Nullable Output<Boolean> enableDefaultResourceGroup;
 
     /**
-     * @return Whether to enable default allocation of resources to userDefault resource groups.
+     * @return Whether to enable default allocation of resources to `userDefault` resource groups.
      * 
      */
     public Optional<Output<Boolean>> enableDefaultResourceGroup() {
@@ -168,14 +168,14 @@ public final class DBClusterLakeVersionState extends com.pulumi.resources.Resour
     }
 
     /**
-     * The engine of the database.
+     * (String) The engine of the database.
      * 
      */
     @Import(name="engine")
     private @Nullable Output<String> engine;
 
     /**
-     * @return The engine of the database.
+     * @return (String) The engine of the database.
      * 
      */
     public Optional<Output<String>> engine() {
@@ -183,14 +183,14 @@ public final class DBClusterLakeVersionState extends com.pulumi.resources.Resour
     }
 
     /**
-     * The engine version of the database.
+     * (String) The engine version of the database.
      * 
      */
     @Import(name="engineVersion")
     private @Nullable Output<String> engineVersion;
 
     /**
-     * @return The engine version of the database.
+     * @return (String) The engine version of the database.
      * 
      */
     public Optional<Output<String>> engineVersion() {
@@ -198,14 +198,14 @@ public final class DBClusterLakeVersionState extends com.pulumi.resources.Resour
     }
 
     /**
-     * The time when the cluster expires.
+     * (String) The time when the cluster expires.
      * 
      */
     @Import(name="expireTime")
     private @Nullable Output<String> expireTime;
 
     /**
-     * @return The time when the cluster expires.
+     * @return (String) The time when the cluster expires.
      * 
      */
     public Optional<Output<String>> expireTime() {
@@ -213,14 +213,14 @@ public final class DBClusterLakeVersionState extends com.pulumi.resources.Resour
     }
 
     /**
-     * Indicates whether the cluster has expired.
+     * (Bool) Indicates whether the cluster has expired.
      * 
      */
     @Import(name="expired")
     private @Nullable Output<Boolean> expired;
 
     /**
-     * @return Indicates whether the cluster has expired.
+     * @return (Bool) Indicates whether the cluster has expired.
      * 
      */
     public Optional<Output<Boolean>> expired() {
@@ -243,14 +243,14 @@ public final class DBClusterLakeVersionState extends com.pulumi.resources.Resour
     }
 
     /**
-     * The lock mode of the cluster.
+     * (String) The lock mode of the cluster.
      * 
      */
     @Import(name="lockMode")
     private @Nullable Output<String> lockMode;
 
     /**
-     * @return The lock mode of the cluster.
+     * @return (String) The lock mode of the cluster.
      * 
      */
     public Optional<Output<String>> lockMode() {
@@ -258,14 +258,14 @@ public final class DBClusterLakeVersionState extends com.pulumi.resources.Resour
     }
 
     /**
-     * The reason why the cluster is locked.
+     * (String) The reason why the cluster is locked.
      * 
      */
     @Import(name="lockReason")
     private @Nullable Output<String> lockReason;
 
     /**
-     * @return The reason why the cluster is locked.
+     * @return (String) The reason why the cluster is locked.
      * 
      */
     public Optional<Output<String>> lockReason() {
@@ -273,14 +273,18 @@ public final class DBClusterLakeVersionState extends com.pulumi.resources.Resour
     }
 
     /**
-     * The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`. **NOTE:** From version 1.245.0, `paymentType` can be set to `Subscription`. From version 1.272.0, `paymentType` can be modified.
+     * The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
+     * 
+     * &gt; **NOTE:** From version 1.245.0, `paymentType` can be set to `Subscription`. From version 1.272.0, `paymentType` can be modified.
      * 
      */
     @Import(name="paymentType")
     private @Nullable Output<String> paymentType;
 
     /**
-     * @return The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`. **NOTE:** From version 1.245.0, `paymentType` can be set to `Subscription`. From version 1.272.0, `paymentType` can be modified.
+     * @return The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
+     * 
+     * &gt; **NOTE:** From version 1.245.0, `paymentType` can be set to `Subscription`. From version 1.272.0, `paymentType` can be modified.
      * 
      */
     public Optional<Output<String>> paymentType() {
@@ -303,14 +307,14 @@ public final class DBClusterLakeVersionState extends com.pulumi.resources.Resour
     }
 
     /**
-     * The port that is used to access the cluster.
+     * (String) The port that is used to access the cluster.
      * 
      */
     @Import(name="port")
     private @Nullable Output<String> port;
 
     /**
-     * @return The port that is used to access the cluster.
+     * @return (String) The port that is used to access the cluster.
      * 
      */
     public Optional<Output<String>> port() {
@@ -340,6 +344,7 @@ public final class DBClusterLakeVersionState extends com.pulumi.resources.Resour
      * The edition of the cluster. Valid values:
      * - `BasicVersion`: Basic Edition.
      * - `EnterpriseVersion`: Enterprise Edition.
+     * 
      * &gt; **NOTE:** `productVersion` must be specified only when `productForm` is set to `IntegrationForm`.
      * 
      */
@@ -350,6 +355,7 @@ public final class DBClusterLakeVersionState extends com.pulumi.resources.Resour
      * @return The edition of the cluster. Valid values:
      * - `BasicVersion`: Basic Edition.
      * - `EnterpriseVersion`: Enterprise Edition.
+     * 
      * &gt; **NOTE:** `productVersion` must be specified only when `productForm` is set to `IntegrationForm`.
      * 
      */
@@ -497,14 +503,14 @@ public final class DBClusterLakeVersionState extends com.pulumi.resources.Resour
     }
 
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Optional<Output<String>> status() {
@@ -652,7 +658,7 @@ public final class DBClusterLakeVersionState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param commodityCode The name of the service.
+         * @param commodityCode (String) The name of the service.
          * 
          * @return builder
          * 
@@ -663,7 +669,7 @@ public final class DBClusterLakeVersionState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param commodityCode The name of the service.
+         * @param commodityCode (String) The name of the service.
          * 
          * @return builder
          * 
@@ -694,7 +700,7 @@ public final class DBClusterLakeVersionState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param connectionString The endpoint of the cluster.
+         * @param connectionString (String) The endpoint of the cluster.
          * 
          * @return builder
          * 
@@ -705,7 +711,7 @@ public final class DBClusterLakeVersionState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param connectionString The endpoint of the cluster.
+         * @param connectionString (String) The endpoint of the cluster.
          * 
          * @return builder
          * 
@@ -715,7 +721,7 @@ public final class DBClusterLakeVersionState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param createTime The createTime of the cluster.
+         * @param createTime (String) The createTime of the cluster.
          * 
          * @return builder
          * 
@@ -726,7 +732,7 @@ public final class DBClusterLakeVersionState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param createTime The createTime of the cluster.
+         * @param createTime (String) The createTime of the cluster.
          * 
          * @return builder
          * 
@@ -799,7 +805,7 @@ public final class DBClusterLakeVersionState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param enableDefaultResourceGroup Whether to enable default allocation of resources to userDefault resource groups.
+         * @param enableDefaultResourceGroup Whether to enable default allocation of resources to `userDefault` resource groups.
          * 
          * @return builder
          * 
@@ -810,7 +816,7 @@ public final class DBClusterLakeVersionState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param enableDefaultResourceGroup Whether to enable default allocation of resources to userDefault resource groups.
+         * @param enableDefaultResourceGroup Whether to enable default allocation of resources to `userDefault` resource groups.
          * 
          * @return builder
          * 
@@ -841,7 +847,7 @@ public final class DBClusterLakeVersionState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param engine The engine of the database.
+         * @param engine (String) The engine of the database.
          * 
          * @return builder
          * 
@@ -852,7 +858,7 @@ public final class DBClusterLakeVersionState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param engine The engine of the database.
+         * @param engine (String) The engine of the database.
          * 
          * @return builder
          * 
@@ -862,7 +868,7 @@ public final class DBClusterLakeVersionState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param engineVersion The engine version of the database.
+         * @param engineVersion (String) The engine version of the database.
          * 
          * @return builder
          * 
@@ -873,7 +879,7 @@ public final class DBClusterLakeVersionState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param engineVersion The engine version of the database.
+         * @param engineVersion (String) The engine version of the database.
          * 
          * @return builder
          * 
@@ -883,7 +889,7 @@ public final class DBClusterLakeVersionState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param expireTime The time when the cluster expires.
+         * @param expireTime (String) The time when the cluster expires.
          * 
          * @return builder
          * 
@@ -894,7 +900,7 @@ public final class DBClusterLakeVersionState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param expireTime The time when the cluster expires.
+         * @param expireTime (String) The time when the cluster expires.
          * 
          * @return builder
          * 
@@ -904,7 +910,7 @@ public final class DBClusterLakeVersionState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param expired Indicates whether the cluster has expired.
+         * @param expired (Bool) Indicates whether the cluster has expired.
          * 
          * @return builder
          * 
@@ -915,7 +921,7 @@ public final class DBClusterLakeVersionState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param expired Indicates whether the cluster has expired.
+         * @param expired (Bool) Indicates whether the cluster has expired.
          * 
          * @return builder
          * 
@@ -946,7 +952,7 @@ public final class DBClusterLakeVersionState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param lockMode The lock mode of the cluster.
+         * @param lockMode (String) The lock mode of the cluster.
          * 
          * @return builder
          * 
@@ -957,7 +963,7 @@ public final class DBClusterLakeVersionState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param lockMode The lock mode of the cluster.
+         * @param lockMode (String) The lock mode of the cluster.
          * 
          * @return builder
          * 
@@ -967,7 +973,7 @@ public final class DBClusterLakeVersionState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param lockReason The reason why the cluster is locked.
+         * @param lockReason (String) The reason why the cluster is locked.
          * 
          * @return builder
          * 
@@ -978,7 +984,7 @@ public final class DBClusterLakeVersionState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param lockReason The reason why the cluster is locked.
+         * @param lockReason (String) The reason why the cluster is locked.
          * 
          * @return builder
          * 
@@ -988,7 +994,9 @@ public final class DBClusterLakeVersionState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param paymentType The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`. **NOTE:** From version 1.245.0, `paymentType` can be set to `Subscription`. From version 1.272.0, `paymentType` can be modified.
+         * @param paymentType The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
+         * 
+         * &gt; **NOTE:** From version 1.245.0, `paymentType` can be set to `Subscription`. From version 1.272.0, `paymentType` can be modified.
          * 
          * @return builder
          * 
@@ -999,7 +1007,9 @@ public final class DBClusterLakeVersionState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param paymentType The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`. **NOTE:** From version 1.245.0, `paymentType` can be set to `Subscription`. From version 1.272.0, `paymentType` can be modified.
+         * @param paymentType The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
+         * 
+         * &gt; **NOTE:** From version 1.245.0, `paymentType` can be set to `Subscription`. From version 1.272.0, `paymentType` can be modified.
          * 
          * @return builder
          * 
@@ -1030,7 +1040,7 @@ public final class DBClusterLakeVersionState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param port The port that is used to access the cluster.
+         * @param port (String) The port that is used to access the cluster.
          * 
          * @return builder
          * 
@@ -1041,7 +1051,7 @@ public final class DBClusterLakeVersionState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param port The port that is used to access the cluster.
+         * @param port (String) The port that is used to access the cluster.
          * 
          * @return builder
          * 
@@ -1079,6 +1089,7 @@ public final class DBClusterLakeVersionState extends com.pulumi.resources.Resour
          * @param productVersion The edition of the cluster. Valid values:
          * - `BasicVersion`: Basic Edition.
          * - `EnterpriseVersion`: Enterprise Edition.
+         * 
          * &gt; **NOTE:** `productVersion` must be specified only when `productForm` is set to `IntegrationForm`.
          * 
          * @return builder
@@ -1093,6 +1104,7 @@ public final class DBClusterLakeVersionState extends com.pulumi.resources.Resour
          * @param productVersion The edition of the cluster. Valid values:
          * - `BasicVersion`: Basic Edition.
          * - `EnterpriseVersion`: Enterprise Edition.
+         * 
          * &gt; **NOTE:** `productVersion` must be specified only when `productForm` is set to `IntegrationForm`.
          * 
          * @return builder
@@ -1296,7 +1308,7 @@ public final class DBClusterLakeVersionState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status (String) The status of the resource.
          * 
          * @return builder
          * 
@@ -1307,7 +1319,7 @@ public final class DBClusterLakeVersionState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status (String) The status of the resource.
          * 
          * @return builder
          * 

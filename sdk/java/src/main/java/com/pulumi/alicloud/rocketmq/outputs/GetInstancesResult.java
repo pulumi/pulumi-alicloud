@@ -24,29 +24,29 @@ public final class GetInstancesResult {
      */
     private String id;
     /**
-     * @return A list of instance IDs.
+     * @return (List) A list of instance IDs.
      * 
      */
     private List<String> ids;
     /**
-     * @return A list of instances. Each element contains the following attributes:
+     * @return A list of instances.
      * 
      */
     private List<GetInstancesInstance> instances;
     private @Nullable String nameRegex;
     /**
-     * @return A list of instance names.
+     * @return (List) A list of instance names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The status of the instance. Read [Fields in InstanceVO](https://www.alibabacloud.com/help/doc-detail/106351.html) for further details.
+     * @return (Int) The status of the instance. Read [Fields in InstanceVO](https://www.alibabacloud.com/help/doc-detail/106351.html) for further details.
      * 
      */
     private @Nullable Integer status;
     /**
-     * @return A map of tags assigned to the Ons instance.
+     * @return (Map) A map of tags assigned to the Ons instance.
      * 
      */
     private @Nullable Map<String,String> tags;
@@ -63,14 +63,14 @@ public final class GetInstancesResult {
         return this.id;
     }
     /**
-     * @return A list of instance IDs.
+     * @return (List) A list of instance IDs.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return A list of instances. Each element contains the following attributes:
+     * @return A list of instances.
      * 
      */
     public List<GetInstancesInstance> instances() {
@@ -80,7 +80,7 @@ public final class GetInstancesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of instance names.
+     * @return (List) A list of instance names.
      * 
      */
     public List<String> names() {
@@ -90,14 +90,14 @@ public final class GetInstancesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The status of the instance. Read [Fields in InstanceVO](https://www.alibabacloud.com/help/doc-detail/106351.html) for further details.
+     * @return (Int) The status of the instance. Read [Fields in InstanceVO](https://www.alibabacloud.com/help/doc-detail/106351.html) for further details.
      * 
      */
     public Optional<Integer> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return A map of tags assigned to the Ons instance.
+     * @return (Map) A map of tags assigned to the Ons instance.
      * 
      */
     public Map<String,String> tags() {

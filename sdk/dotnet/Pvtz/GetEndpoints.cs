@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Pvtz
         /// <summary>
         /// This data source provides the Pvtz Endpoints of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.143.0+.
+        /// &gt; **NOTE:** Available since v1.143.0.
         /// 
         /// ## Example Usage
         /// 
@@ -55,7 +55,7 @@ namespace Pulumi.AliCloud.Pvtz
         /// <summary>
         /// This data source provides the Pvtz Endpoints of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.143.0+.
+        /// &gt; **NOTE:** Available since v1.143.0.
         /// 
         /// ## Example Usage
         /// 
@@ -96,7 +96,7 @@ namespace Pulumi.AliCloud.Pvtz
         /// <summary>
         /// This data source provides the Pvtz Endpoints of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.143.0+.
+        /// &gt; **NOTE:** Available since v1.143.0.
         /// 
         /// ## Example Usage
         /// 
@@ -163,7 +163,7 @@ namespace Pulumi.AliCloud.Pvtz
         public string? OutputFile { get; set; }
 
         /// <summary>
-        /// The status of the resource. Valid values: `CHANGE_FAILED`, `CHANGE_INIT`, `EXCEPTION`, `FAILED`, `INIT`, `SUCCESS`.
+        /// The status of the resource. Valid values: `CHANGE_FAILED`, `EXCEPTION`, `FAILED`, `INIT`, `SUCCESS`.
         /// </summary>
         [Input("status")]
         public string? Status { get; set; }
@@ -201,7 +201,7 @@ namespace Pulumi.AliCloud.Pvtz
         public Input<string>? OutputFile { get; set; }
 
         /// <summary>
-        /// The status of the resource. Valid values: `CHANGE_FAILED`, `CHANGE_INIT`, `EXCEPTION`, `FAILED`, `INIT`, `SUCCESS`.
+        /// The status of the resource. Valid values: `CHANGE_FAILED`, `EXCEPTION`, `FAILED`, `INIT`, `SUCCESS`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -216,6 +216,9 @@ namespace Pulumi.AliCloud.Pvtz
     [OutputType]
     public sealed class GetEndpointsResult
     {
+        /// <summary>
+        /// A list of Pvtz Endpoints.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetEndpointsEndpointResult> Endpoints;
         /// <summary>
         /// The provider-assigned unique ID for this managed resource.
@@ -223,8 +226,14 @@ namespace Pulumi.AliCloud.Pvtz
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
+        /// <summary>
+        /// (List) A list of Endpoint names.
+        /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
+        /// <summary>
+        /// (String) The status of the resource. Valid values: `CHANGE_FAILED`, `CHANGE_INIT`, `EXCEPTION`, `FAILED`, `INIT`, `SUCCESS`.
+        /// </summary>
         public readonly string? Status;
 
         [OutputConstructor]

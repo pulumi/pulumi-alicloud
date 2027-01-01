@@ -71,7 +71,7 @@ import javax.annotation.Nullable;
  * RAM Security Preference can be imported using the id, e.g.
  * 
  * ```sh
- * $ terraform import alicloud_ram_security_preference.example 
+ * $ terraform import alicloud_ram_security_preference.example
  * ```
  * 
  */
@@ -168,6 +168,20 @@ public class SecurityPreference extends com.pulumi.resources.CustomResource {
         return this.allowUserToManagePersonalDingTalk;
     }
     /**
+     * Whether to allow RAM users to manage their own service credentials (API keys). Valid values:
+     * 
+     */
+    @Export(name="allowUserToManageServiceCredentials", refs={Boolean.class}, tree="[0]")
+    private Output<Boolean> allowUserToManageServiceCredentials;
+
+    /**
+     * @return Whether to allow RAM users to manage their own service credentials (API keys). Valid values:
+     * 
+     */
+    public Output<Boolean> allowUserToManageServiceCredentials() {
+        return this.allowUserToManageServiceCredentials;
+    }
+    /**
      * Whether to save the verification status of a RAM user after logging in using multi-factor authentication. The validity period is 7 days. Value:
      * - true: Allow.
      * - false (default): Not allowed.
@@ -232,8 +246,8 @@ public class SecurityPreference extends com.pulumi.resources.CustomResource {
     }
     /**
      * The validity period of the logon session of RAM users.
-     * Valid values: 1 to 24. Unit: hours.
-     * Default value: 6.
+     * Valid values: `1` to `24`. Unit: hours.
+     * Default value: `6`.
      * 
      */
     @Export(name="loginSessionDuration", refs={Integer.class}, tree="[0]")
@@ -241,8 +255,8 @@ public class SecurityPreference extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The validity period of the logon session of RAM users.
-     * Valid values: 1 to 24. Unit: hours.
-     * Default value: 6.
+     * Valid values: `1` to `24`. Unit: hours.
+     * Default value: `6`.
      * 
      */
     public Output<Integer> loginSessionDuration() {

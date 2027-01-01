@@ -32,14 +32,14 @@ public final class GetRdsBackupsPlainArgs extends com.pulumi.resources.InvokeArg
     }
 
     /**
-     * Backup task status. Valid values: `Automated` and `Manual`.
+     * Backup task status. Valid values: `Success` and `Failed`.
      * 
      */
     @Import(name="backupStatus")
     private @Nullable String backupStatus;
 
     /**
-     * @return Backup task status. Valid values: `Automated` and `Manual`.
+     * @return Backup task status. Valid values: `Success` and `Failed`.
      * 
      */
     public Optional<String> backupStatus() {
@@ -163,7 +163,7 @@ public final class GetRdsBackupsPlainArgs extends com.pulumi.resources.InvokeArg
         }
 
         /**
-         * @param backupStatus Backup task status. Valid values: `Automated` and `Manual`.
+         * @param backupStatus Backup task status. Valid values: `Success` and `Failed`.
          * 
          * @return builder
          * 

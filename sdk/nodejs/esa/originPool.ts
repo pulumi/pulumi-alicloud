@@ -141,7 +141,7 @@ export class OriginPool extends pulumi.CustomResource {
      */
     declare public readonly enabled: pulumi.Output<boolean>;
     /**
-     * OriginPool Id
+     * (String) OriginPool Id
      */
     declare public /*out*/ readonly originPoolId: pulumi.Output<string>;
     /**
@@ -203,7 +203,7 @@ export interface OriginPoolState {
      */
     enabled?: pulumi.Input<boolean | undefined>;
     /**
-     * OriginPool Id
+     * (String) OriginPool Id
      */
     originPoolId?: pulumi.Input<string | undefined>;
     /**

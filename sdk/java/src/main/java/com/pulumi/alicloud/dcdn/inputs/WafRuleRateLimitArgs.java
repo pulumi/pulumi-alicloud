@@ -63,14 +63,14 @@ public final class WafRuleRateLimitArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The statistical field for frequency control. Currently, `IP`, `Header`, `Query String Parameter`, `Cookie Name`, `Session` is supported.
+     * The statistical field for frequency control. Currently, `IP`, `Header`, `Query String Parameter`, `Cookie Name`, `Session` is supported. Valid values: `IP`, `Header`, `Query String Parameter`, `Cookie Name`, `Session`.
      * 
      */
     @Import(name="target")
     private @Nullable Output<String> target;
 
     /**
-     * @return The statistical field for frequency control. Currently, `IP`, `Header`, `Query String Parameter`, `Cookie Name`, `Session` is supported.
+     * @return The statistical field for frequency control. Currently, `IP`, `Header`, `Query String Parameter`, `Cookie Name`, `Session` is supported. Valid values: `IP`, `Header`, `Query String Parameter`, `Cookie Name`, `Session`.
      * 
      */
     public Optional<Output<String>> target() {
@@ -78,14 +78,14 @@ public final class WafRuleRateLimitArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The trigger threshold of rate limiting. Valid values: 2 to 500000. Unit: requests.
+     * The trigger threshold of rate limiting. Valid values: `2` to `500000`. Unit: requests.
      * 
      */
     @Import(name="threshold")
     private @Nullable Output<Integer> threshold;
 
     /**
-     * @return The trigger threshold of rate limiting. Valid values: 2 to 500000. Unit: requests.
+     * @return The trigger threshold of rate limiting. Valid values: `2` to `500000`. Unit: requests.
      * 
      */
     public Optional<Output<Integer>> threshold() {
@@ -93,14 +93,14 @@ public final class WafRuleRateLimitArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The validity period of the blacklist. Valid values: 60 to 86400. Unit: seconds.
+     * The validity period of the blacklist. Valid values: `60` to `86400`. Unit: seconds.
      * 
      */
     @Import(name="ttl")
     private @Nullable Output<Integer> ttl;
 
     /**
-     * @return The validity period of the blacklist. Valid values: 60 to 86400. Unit: seconds.
+     * @return The validity period of the blacklist. Valid values: `60` to `86400`. Unit: seconds.
      * 
      */
     public Optional<Output<Integer>> ttl() {
@@ -200,7 +200,7 @@ public final class WafRuleRateLimitArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param target The statistical field for frequency control. Currently, `IP`, `Header`, `Query String Parameter`, `Cookie Name`, `Session` is supported.
+         * @param target The statistical field for frequency control. Currently, `IP`, `Header`, `Query String Parameter`, `Cookie Name`, `Session` is supported. Valid values: `IP`, `Header`, `Query String Parameter`, `Cookie Name`, `Session`.
          * 
          * @return builder
          * 
@@ -211,7 +211,7 @@ public final class WafRuleRateLimitArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param target The statistical field for frequency control. Currently, `IP`, `Header`, `Query String Parameter`, `Cookie Name`, `Session` is supported.
+         * @param target The statistical field for frequency control. Currently, `IP`, `Header`, `Query String Parameter`, `Cookie Name`, `Session` is supported. Valid values: `IP`, `Header`, `Query String Parameter`, `Cookie Name`, `Session`.
          * 
          * @return builder
          * 
@@ -221,7 +221,7 @@ public final class WafRuleRateLimitArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param threshold The trigger threshold of rate limiting. Valid values: 2 to 500000. Unit: requests.
+         * @param threshold The trigger threshold of rate limiting. Valid values: `2` to `500000`. Unit: requests.
          * 
          * @return builder
          * 
@@ -232,7 +232,7 @@ public final class WafRuleRateLimitArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param threshold The trigger threshold of rate limiting. Valid values: 2 to 500000. Unit: requests.
+         * @param threshold The trigger threshold of rate limiting. Valid values: `2` to `500000`. Unit: requests.
          * 
          * @return builder
          * 
@@ -242,7 +242,7 @@ public final class WafRuleRateLimitArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param ttl The validity period of the blacklist. Valid values: 60 to 86400. Unit: seconds.
+         * @param ttl The validity period of the blacklist. Valid values: `60` to `86400`. Unit: seconds.
          * 
          * @return builder
          * 
@@ -253,7 +253,7 @@ public final class WafRuleRateLimitArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param ttl The validity period of the blacklist. Valid values: 60 to 86400. Unit: seconds.
+         * @param ttl The validity period of the blacklist. Valid values: `60` to `86400`. Unit: seconds.
          * 
          * @return builder
          * 

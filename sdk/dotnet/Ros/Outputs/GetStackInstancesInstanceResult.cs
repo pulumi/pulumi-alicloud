@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Ros.Outputs
     public sealed class GetStackInstancesInstanceResult
     {
         /// <summary>
-        /// The ID of the Stack Instance. The value formats as `&lt;stack_group_name&gt;:&lt;stack_instance_account_id&gt;:&lt;stack_instance_region_id&gt;`.
+        /// (String) The ID of the Stack Instance. The value formats as `&lt;stack_group_name&gt;:&lt;stack_instance_account_id&gt;:&lt;stack_instance_region_id&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -22,15 +22,15 @@ namespace Pulumi.AliCloud.Ros.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetStackInstancesInstanceParameterOverrideResult> ParameterOverrides;
         /// <summary>
-        /// The ID of the stack group.
+        /// (String) The ID of the stack group.
         /// </summary>
         public readonly string StackGroupId;
         /// <summary>
-        /// The name of the stack group.
+        /// The name of the stack group. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
         /// </summary>
         public readonly string StackGroupName;
         /// <summary>
-        /// The ID of the stack corresponding to the stack instance.
+        /// (String) The ID of the stack corresponding to the stack instance.
         /// </summary>
         public readonly string StackId;
         /// <summary>
@@ -51,7 +51,7 @@ namespace Pulumi.AliCloud.Ros.Outputs
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The reason why the stack is in its current state.
+        /// (String) The reason why the stack is in its current state.
         /// </summary>
         public readonly string StatusReason;
 

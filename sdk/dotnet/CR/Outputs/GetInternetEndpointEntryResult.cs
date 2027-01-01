@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.CR.Outputs
     public sealed class GetInternetEndpointEntryResult
     {
         /// <summary>
-        /// The comment of the entry.
+        /// (String) The comment of the entry.
         /// </summary>
         public readonly string Comment;
         /// <summary>
-        /// The CIDR-formatted IP address range that is allowed to access.
+        /// (String) The CIDR-formatted IP address range that is allowed to access.
         /// </summary>
         public readonly string Entry;
 

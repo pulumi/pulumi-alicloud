@@ -14,6 +14,7 @@ else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from .. import _utilities
 from . import outputs
+from ._inputs import *
 
 __all__ = [
     'GetTransitRouterRouteEntriesResult',
@@ -27,7 +28,7 @@ class GetTransitRouterRouteEntriesResult:
     """
     A collection of values returned by getTransitRouterRouteEntries.
     """
-    def __init__(__self__, entries=None, id=None, ids=None, name_regex=None, names=None, output_file=None, status=None, transit_router_route_entry_ids=None, transit_router_route_entry_names=None, transit_router_route_entry_status=None, transit_router_route_table_id=None):
+    def __init__(__self__, entries=None, id=None, ids=None, name_regex=None, names=None, output_file=None, prefix_list_id=None, route_filters=None, status=None, transit_router_route_entry_destination_cidr_block=None, transit_router_route_entry_ids=None, transit_router_route_entry_names=None, transit_router_route_entry_next_hop_id=None, transit_router_route_entry_next_hop_resource_id=None, transit_router_route_entry_next_hop_resource_type=None, transit_router_route_entry_next_hop_type=None, transit_router_route_entry_origin_resource_id=None, transit_router_route_entry_origin_resource_type=None, transit_router_route_entry_status=None, transit_router_route_entry_type=None, transit_router_route_table_id=None):
         if entries and not isinstance(entries, list):
             raise TypeError("Expected argument 'entries' to be a list")
         pulumi.set(__self__, "entries", entries)
@@ -46,18 +47,48 @@ class GetTransitRouterRouteEntriesResult:
         if output_file and not isinstance(output_file, str):
             raise TypeError("Expected argument 'output_file' to be a str")
         pulumi.set(__self__, "output_file", output_file)
+        if prefix_list_id and not isinstance(prefix_list_id, str):
+            raise TypeError("Expected argument 'prefix_list_id' to be a str")
+        pulumi.set(__self__, "prefix_list_id", prefix_list_id)
+        if route_filters and not isinstance(route_filters, list):
+            raise TypeError("Expected argument 'route_filters' to be a list")
+        pulumi.set(__self__, "route_filters", route_filters)
         if status and not isinstance(status, str):
             raise TypeError("Expected argument 'status' to be a str")
         pulumi.set(__self__, "status", status)
+        if transit_router_route_entry_destination_cidr_block and not isinstance(transit_router_route_entry_destination_cidr_block, str):
+            raise TypeError("Expected argument 'transit_router_route_entry_destination_cidr_block' to be a str")
+        pulumi.set(__self__, "transit_router_route_entry_destination_cidr_block", transit_router_route_entry_destination_cidr_block)
         if transit_router_route_entry_ids and not isinstance(transit_router_route_entry_ids, list):
             raise TypeError("Expected argument 'transit_router_route_entry_ids' to be a list")
         pulumi.set(__self__, "transit_router_route_entry_ids", transit_router_route_entry_ids)
         if transit_router_route_entry_names and not isinstance(transit_router_route_entry_names, list):
             raise TypeError("Expected argument 'transit_router_route_entry_names' to be a list")
         pulumi.set(__self__, "transit_router_route_entry_names", transit_router_route_entry_names)
+        if transit_router_route_entry_next_hop_id and not isinstance(transit_router_route_entry_next_hop_id, str):
+            raise TypeError("Expected argument 'transit_router_route_entry_next_hop_id' to be a str")
+        pulumi.set(__self__, "transit_router_route_entry_next_hop_id", transit_router_route_entry_next_hop_id)
+        if transit_router_route_entry_next_hop_resource_id and not isinstance(transit_router_route_entry_next_hop_resource_id, str):
+            raise TypeError("Expected argument 'transit_router_route_entry_next_hop_resource_id' to be a str")
+        pulumi.set(__self__, "transit_router_route_entry_next_hop_resource_id", transit_router_route_entry_next_hop_resource_id)
+        if transit_router_route_entry_next_hop_resource_type and not isinstance(transit_router_route_entry_next_hop_resource_type, str):
+            raise TypeError("Expected argument 'transit_router_route_entry_next_hop_resource_type' to be a str")
+        pulumi.set(__self__, "transit_router_route_entry_next_hop_resource_type", transit_router_route_entry_next_hop_resource_type)
+        if transit_router_route_entry_next_hop_type and not isinstance(transit_router_route_entry_next_hop_type, str):
+            raise TypeError("Expected argument 'transit_router_route_entry_next_hop_type' to be a str")
+        pulumi.set(__self__, "transit_router_route_entry_next_hop_type", transit_router_route_entry_next_hop_type)
+        if transit_router_route_entry_origin_resource_id and not isinstance(transit_router_route_entry_origin_resource_id, str):
+            raise TypeError("Expected argument 'transit_router_route_entry_origin_resource_id' to be a str")
+        pulumi.set(__self__, "transit_router_route_entry_origin_resource_id", transit_router_route_entry_origin_resource_id)
+        if transit_router_route_entry_origin_resource_type and not isinstance(transit_router_route_entry_origin_resource_type, str):
+            raise TypeError("Expected argument 'transit_router_route_entry_origin_resource_type' to be a str")
+        pulumi.set(__self__, "transit_router_route_entry_origin_resource_type", transit_router_route_entry_origin_resource_type)
         if transit_router_route_entry_status and not isinstance(transit_router_route_entry_status, str):
             raise TypeError("Expected argument 'transit_router_route_entry_status' to be a str")
         pulumi.set(__self__, "transit_router_route_entry_status", transit_router_route_entry_status)
+        if transit_router_route_entry_type and not isinstance(transit_router_route_entry_type, str):
+            raise TypeError("Expected argument 'transit_router_route_entry_type' to be a str")
+        pulumi.set(__self__, "transit_router_route_entry_type", transit_router_route_entry_type)
         if transit_router_route_table_id and not isinstance(transit_router_route_table_id, str):
             raise TypeError("Expected argument 'transit_router_route_table_id' to be a str")
         pulumi.set(__self__, "transit_router_route_table_id", transit_router_route_table_id)
@@ -66,7 +97,7 @@ class GetTransitRouterRouteEntriesResult:
     @pulumi.getter
     def entries(self) -> Sequence['outputs.GetTransitRouterRouteEntriesEntryResult']:
         """
-        A list of CEN Route Entries. Each element contains the following attributes:
+        A list of CEN Route Entries.
         """
         return pulumi.get(self, "entries")
 
@@ -82,7 +113,7 @@ class GetTransitRouterRouteEntriesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of CEN Transit Router Route Entry IDs.
+        (List) A list of CEN Transit Router Route Entry IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -95,7 +126,7 @@ class GetTransitRouterRouteEntriesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of CEN Transit Router Route Entry Names.
+        (List) A list of CEN Transit Router Route Entry Names.
         """
         return pulumi.get(self, "names")
 
@@ -105,9 +136,30 @@ class GetTransitRouterRouteEntriesResult:
         return pulumi.get(self, "output_file")
 
     @_builtins.property
+    @pulumi.getter(name="prefixListId")
+    def prefix_list_id(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "prefix_list_id")
+
+    @_builtins.property
+    @pulumi.getter(name="routeFilters")
+    def route_filters(self) -> Optional[Sequence['outputs.GetTransitRouterRouteEntriesRouteFilterResult']]:
+        return pulumi.get(self, "route_filters")
+
+    @_builtins.property
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
+        """
+        (String) The status of the route entry in CEN.
+        """
         return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter(name="transitRouterRouteEntryDestinationCidrBlock")
+    def transit_router_route_entry_destination_cidr_block(self) -> Optional[_builtins.str]:
+        """
+        (String) The destination CIDR block of the route entry.
+        """
+        return pulumi.get(self, "transit_router_route_entry_destination_cidr_block")
 
     @_builtins.property
     @pulumi.getter(name="transitRouterRouteEntryIds")
@@ -120,12 +172,65 @@ class GetTransitRouterRouteEntriesResult:
         return pulumi.get(self, "transit_router_route_entry_names")
 
     @_builtins.property
+    @pulumi.getter(name="transitRouterRouteEntryNextHopId")
+    def transit_router_route_entry_next_hop_id(self) -> Optional[_builtins.str]:
+        """
+        (String) ID of the next hop.
+        """
+        return pulumi.get(self, "transit_router_route_entry_next_hop_id")
+
+    @_builtins.property
+    @pulumi.getter(name="transitRouterRouteEntryNextHopResourceId")
+    def transit_router_route_entry_next_hop_resource_id(self) -> Optional[_builtins.str]:
+        """
+        (String) The resource ID of the next hop.
+        """
+        return pulumi.get(self, "transit_router_route_entry_next_hop_resource_id")
+
+    @_builtins.property
+    @pulumi.getter(name="transitRouterRouteEntryNextHopResourceType")
+    def transit_router_route_entry_next_hop_resource_type(self) -> Optional[_builtins.str]:
+        """
+        (String) The resource type of the next hop.
+        """
+        return pulumi.get(self, "transit_router_route_entry_next_hop_resource_type")
+
+    @_builtins.property
+    @pulumi.getter(name="transitRouterRouteEntryNextHopType")
+    def transit_router_route_entry_next_hop_type(self) -> Optional[_builtins.str]:
+        """
+        (String) Type of the next hop.
+        """
+        return pulumi.get(self, "transit_router_route_entry_next_hop_type")
+
+    @_builtins.property
+    @pulumi.getter(name="transitRouterRouteEntryOriginResourceId")
+    def transit_router_route_entry_origin_resource_id(self) -> Optional[_builtins.str]:
+        """
+        (String) The origin resource ID of the route entry.
+        """
+        return pulumi.get(self, "transit_router_route_entry_origin_resource_id")
+
+    @_builtins.property
+    @pulumi.getter(name="transitRouterRouteEntryOriginResourceType")
+    def transit_router_route_entry_origin_resource_type(self) -> Optional[_builtins.str]:
+        """
+        (String) The origin resource type of the route entry.
+        """
+        return pulumi.get(self, "transit_router_route_entry_origin_resource_type")
+
+    @_builtins.property
     @pulumi.getter(name="transitRouterRouteEntryStatus")
     def transit_router_route_entry_status(self) -> Optional[_builtins.str]:
-        """
-        The status of the route entry in CEN.
-        """
         return pulumi.get(self, "transit_router_route_entry_status")
+
+    @_builtins.property
+    @pulumi.getter(name="transitRouterRouteEntryType")
+    def transit_router_route_entry_type(self) -> Optional[_builtins.str]:
+        """
+        (String) Type of the route entry.
+        """
+        return pulumi.get(self, "transit_router_route_entry_type")
 
     @_builtins.property
     @pulumi.getter(name="transitRouterRouteTableId")
@@ -145,43 +250,87 @@ class AwaitableGetTransitRouterRouteEntriesResult(GetTransitRouterRouteEntriesRe
             name_regex=self.name_regex,
             names=self.names,
             output_file=self.output_file,
+            prefix_list_id=self.prefix_list_id,
+            route_filters=self.route_filters,
             status=self.status,
+            transit_router_route_entry_destination_cidr_block=self.transit_router_route_entry_destination_cidr_block,
             transit_router_route_entry_ids=self.transit_router_route_entry_ids,
             transit_router_route_entry_names=self.transit_router_route_entry_names,
+            transit_router_route_entry_next_hop_id=self.transit_router_route_entry_next_hop_id,
+            transit_router_route_entry_next_hop_resource_id=self.transit_router_route_entry_next_hop_resource_id,
+            transit_router_route_entry_next_hop_resource_type=self.transit_router_route_entry_next_hop_resource_type,
+            transit_router_route_entry_next_hop_type=self.transit_router_route_entry_next_hop_type,
+            transit_router_route_entry_origin_resource_id=self.transit_router_route_entry_origin_resource_id,
+            transit_router_route_entry_origin_resource_type=self.transit_router_route_entry_origin_resource_type,
             transit_router_route_entry_status=self.transit_router_route_entry_status,
+            transit_router_route_entry_type=self.transit_router_route_entry_type,
             transit_router_route_table_id=self.transit_router_route_table_id)
 
 
 def get_transit_router_route_entries(ids: Optional[Sequence[_builtins.str]] = None,
                                      name_regex: Optional[_builtins.str] = None,
                                      output_file: Optional[_builtins.str] = None,
+                                     prefix_list_id: Optional[_builtins.str] = None,
+                                     route_filters: Optional[Sequence[Union['GetTransitRouterRouteEntriesRouteFilterArgs', 'GetTransitRouterRouteEntriesRouteFilterArgsDict', 'outputs.GetTransitRouterRouteEntriesRouteFilterResult']]] = None,
                                      status: Optional[_builtins.str] = None,
+                                     transit_router_route_entry_destination_cidr_block: Optional[_builtins.str] = None,
                                      transit_router_route_entry_ids: Optional[Sequence[_builtins.str]] = None,
                                      transit_router_route_entry_names: Optional[Sequence[_builtins.str]] = None,
+                                     transit_router_route_entry_next_hop_id: Optional[_builtins.str] = None,
+                                     transit_router_route_entry_next_hop_resource_id: Optional[_builtins.str] = None,
+                                     transit_router_route_entry_next_hop_resource_type: Optional[_builtins.str] = None,
+                                     transit_router_route_entry_next_hop_type: Optional[_builtins.str] = None,
+                                     transit_router_route_entry_origin_resource_id: Optional[_builtins.str] = None,
+                                     transit_router_route_entry_origin_resource_type: Optional[_builtins.str] = None,
                                      transit_router_route_entry_status: Optional[_builtins.str] = None,
+                                     transit_router_route_entry_type: Optional[_builtins.str] = None,
                                      transit_router_route_table_id: Optional[_builtins.str] = None,
                                      opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetTransitRouterRouteEntriesResult:
     """
-    This data source provides CEN Transit Router Route Entries available to the user.[What is Cen Transit Router Route Entries](https://help.aliyun.com/document_detail/260941.html)
+    This data source provides CEN Transit Router Route Entries available to the user.[What is Cen Transit Router Route Entries](https://www.alibabacloud.com/help/doc-detail/260941.html)
 
-    > **NOTE:** Available in 1.126.0+
+    > **NOTE:** Available since v1.126.0+
 
 
     :param Sequence[_builtins.str] ids: A list of CEN Transit Router Route Entry IDs.
+    :param _builtins.str name_regex: A regex string to filter results by transit router route entry name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
+    :param _builtins.str prefix_list_id: The ID of the prefix list.
+    :param Sequence[Union['GetTransitRouterRouteEntriesRouteFilterArgs', 'GetTransitRouterRouteEntriesRouteFilterArgsDict', 'outputs.GetTransitRouterRouteEntriesRouteFilterResult']] route_filters: A list of route filters, up to 10 items. See `route_filter` below.
+    :param _builtins.str status: The status of the transit router route entry. Valid values: `Active`, `Creating`, `Deleting` and `Updating`.
+    :param _builtins.str transit_router_route_entry_destination_cidr_block: The destination CIDR block of the route entry.
+           
+           > **NOTE:** This parameter is about to be deprecated by the API. We recommend that you use `route_filter` instead.
     :param Sequence[_builtins.str] transit_router_route_entry_ids: A list of ID of the cen transit router route entry.
     :param Sequence[_builtins.str] transit_router_route_entry_names: A list of name of the cen transit router route entry.
-    :param _builtins.str transit_router_route_entry_status: The status of the resource.Valid values `Creating`, `Active` and `Deleting`.
+    :param _builtins.str transit_router_route_entry_next_hop_id: The ID of the next hop.
+    :param _builtins.str transit_router_route_entry_next_hop_resource_id: The resource ID of the next hop.
+    :param _builtins.str transit_router_route_entry_next_hop_resource_type: The resource type of the next hop. Valid values: `VPC`, `VBR`, `TR`, `VPN`.
+    :param _builtins.str transit_router_route_entry_next_hop_type: The type of the next hop. Valid values: `BlackHole`, `Attachment`.
+    :param _builtins.str transit_router_route_entry_origin_resource_id: The origin resource ID of the route entry.
+    :param _builtins.str transit_router_route_entry_origin_resource_type: The origin resource type of the route entry. Valid values: `VPC`, `VBR`, `TR`, `VPN`.
+    :param _builtins.str transit_router_route_entry_status: The status of the resource.Valid values `Active`, `Creating`, `Deleting`, `Updating`.
+    :param _builtins.str transit_router_route_entry_type: The type of the route entry. Valid values: `Static`, `Propagated`.
     :param _builtins.str transit_router_route_table_id: ID of the CEN Transit Router Route Table.
     """
     __args__ = dict()
     __args__['ids'] = ids
     __args__['nameRegex'] = name_regex
     __args__['outputFile'] = output_file
+    __args__['prefixListId'] = prefix_list_id
+    __args__['routeFilters'] = route_filters
     __args__['status'] = status
+    __args__['transitRouterRouteEntryDestinationCidrBlock'] = transit_router_route_entry_destination_cidr_block
     __args__['transitRouterRouteEntryIds'] = transit_router_route_entry_ids
     __args__['transitRouterRouteEntryNames'] = transit_router_route_entry_names
+    __args__['transitRouterRouteEntryNextHopId'] = transit_router_route_entry_next_hop_id
+    __args__['transitRouterRouteEntryNextHopResourceId'] = transit_router_route_entry_next_hop_resource_id
+    __args__['transitRouterRouteEntryNextHopResourceType'] = transit_router_route_entry_next_hop_resource_type
+    __args__['transitRouterRouteEntryNextHopType'] = transit_router_route_entry_next_hop_type
+    __args__['transitRouterRouteEntryOriginResourceId'] = transit_router_route_entry_origin_resource_id
+    __args__['transitRouterRouteEntryOriginResourceType'] = transit_router_route_entry_origin_resource_type
     __args__['transitRouterRouteEntryStatus'] = transit_router_route_entry_status
+    __args__['transitRouterRouteEntryType'] = transit_router_route_entry_type
     __args__['transitRouterRouteTableId'] = transit_router_route_table_id
     opts = pulumi.InvokeOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke('alicloud:cen/getTransitRouterRouteEntries:getTransitRouterRouteEntries', __args__, opts=opts, typ=GetTransitRouterRouteEntriesResult).value
@@ -193,41 +342,85 @@ def get_transit_router_route_entries(ids: Optional[Sequence[_builtins.str]] = No
         name_regex=pulumi.get(__ret__, 'name_regex'),
         names=pulumi.get(__ret__, 'names'),
         output_file=pulumi.get(__ret__, 'output_file'),
+        prefix_list_id=pulumi.get(__ret__, 'prefix_list_id'),
+        route_filters=pulumi.get(__ret__, 'route_filters'),
         status=pulumi.get(__ret__, 'status'),
+        transit_router_route_entry_destination_cidr_block=pulumi.get(__ret__, 'transit_router_route_entry_destination_cidr_block'),
         transit_router_route_entry_ids=pulumi.get(__ret__, 'transit_router_route_entry_ids'),
         transit_router_route_entry_names=pulumi.get(__ret__, 'transit_router_route_entry_names'),
+        transit_router_route_entry_next_hop_id=pulumi.get(__ret__, 'transit_router_route_entry_next_hop_id'),
+        transit_router_route_entry_next_hop_resource_id=pulumi.get(__ret__, 'transit_router_route_entry_next_hop_resource_id'),
+        transit_router_route_entry_next_hop_resource_type=pulumi.get(__ret__, 'transit_router_route_entry_next_hop_resource_type'),
+        transit_router_route_entry_next_hop_type=pulumi.get(__ret__, 'transit_router_route_entry_next_hop_type'),
+        transit_router_route_entry_origin_resource_id=pulumi.get(__ret__, 'transit_router_route_entry_origin_resource_id'),
+        transit_router_route_entry_origin_resource_type=pulumi.get(__ret__, 'transit_router_route_entry_origin_resource_type'),
         transit_router_route_entry_status=pulumi.get(__ret__, 'transit_router_route_entry_status'),
+        transit_router_route_entry_type=pulumi.get(__ret__, 'transit_router_route_entry_type'),
         transit_router_route_table_id=pulumi.get(__ret__, 'transit_router_route_table_id'))
 def get_transit_router_route_entries_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                             name_regex: pulumi.Input[Optional[_builtins.str]] = None,
                                             output_file: pulumi.Input[Optional[_builtins.str]] = None,
+                                            prefix_list_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                            route_filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetTransitRouterRouteEntriesRouteFilterArgs', 'GetTransitRouterRouteEntriesRouteFilterArgsDict', 'outputs.GetTransitRouterRouteEntriesRouteFilterResult']]]]] = None,
                                             status: pulumi.Input[Optional[_builtins.str]] = None,
+                                            transit_router_route_entry_destination_cidr_block: pulumi.Input[Optional[_builtins.str]] = None,
                                             transit_router_route_entry_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                             transit_router_route_entry_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                            transit_router_route_entry_next_hop_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                            transit_router_route_entry_next_hop_resource_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                            transit_router_route_entry_next_hop_resource_type: pulumi.Input[Optional[_builtins.str]] = None,
+                                            transit_router_route_entry_next_hop_type: pulumi.Input[Optional[_builtins.str]] = None,
+                                            transit_router_route_entry_origin_resource_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                            transit_router_route_entry_origin_resource_type: pulumi.Input[Optional[_builtins.str]] = None,
                                             transit_router_route_entry_status: pulumi.Input[Optional[_builtins.str]] = None,
+                                            transit_router_route_entry_type: pulumi.Input[Optional[_builtins.str]] = None,
                                             transit_router_route_table_id: pulumi.Input[Optional[_builtins.str]] = None,
                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetTransitRouterRouteEntriesResult]:
     """
-    This data source provides CEN Transit Router Route Entries available to the user.[What is Cen Transit Router Route Entries](https://help.aliyun.com/document_detail/260941.html)
+    This data source provides CEN Transit Router Route Entries available to the user.[What is Cen Transit Router Route Entries](https://www.alibabacloud.com/help/doc-detail/260941.html)
 
-    > **NOTE:** Available in 1.126.0+
+    > **NOTE:** Available since v1.126.0+
 
 
     :param Sequence[_builtins.str] ids: A list of CEN Transit Router Route Entry IDs.
+    :param _builtins.str name_regex: A regex string to filter results by transit router route entry name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
+    :param _builtins.str prefix_list_id: The ID of the prefix list.
+    :param Sequence[Union['GetTransitRouterRouteEntriesRouteFilterArgs', 'GetTransitRouterRouteEntriesRouteFilterArgsDict', 'outputs.GetTransitRouterRouteEntriesRouteFilterResult']] route_filters: A list of route filters, up to 10 items. See `route_filter` below.
+    :param _builtins.str status: The status of the transit router route entry. Valid values: `Active`, `Creating`, `Deleting` and `Updating`.
+    :param _builtins.str transit_router_route_entry_destination_cidr_block: The destination CIDR block of the route entry.
+           
+           > **NOTE:** This parameter is about to be deprecated by the API. We recommend that you use `route_filter` instead.
     :param Sequence[_builtins.str] transit_router_route_entry_ids: A list of ID of the cen transit router route entry.
     :param Sequence[_builtins.str] transit_router_route_entry_names: A list of name of the cen transit router route entry.
-    :param _builtins.str transit_router_route_entry_status: The status of the resource.Valid values `Creating`, `Active` and `Deleting`.
+    :param _builtins.str transit_router_route_entry_next_hop_id: The ID of the next hop.
+    :param _builtins.str transit_router_route_entry_next_hop_resource_id: The resource ID of the next hop.
+    :param _builtins.str transit_router_route_entry_next_hop_resource_type: The resource type of the next hop. Valid values: `VPC`, `VBR`, `TR`, `VPN`.
+    :param _builtins.str transit_router_route_entry_next_hop_type: The type of the next hop. Valid values: `BlackHole`, `Attachment`.
+    :param _builtins.str transit_router_route_entry_origin_resource_id: The origin resource ID of the route entry.
+    :param _builtins.str transit_router_route_entry_origin_resource_type: The origin resource type of the route entry. Valid values: `VPC`, `VBR`, `TR`, `VPN`.
+    :param _builtins.str transit_router_route_entry_status: The status of the resource.Valid values `Active`, `Creating`, `Deleting`, `Updating`.
+    :param _builtins.str transit_router_route_entry_type: The type of the route entry. Valid values: `Static`, `Propagated`.
     :param _builtins.str transit_router_route_table_id: ID of the CEN Transit Router Route Table.
     """
     __args__ = dict()
     __args__['ids'] = ids
     __args__['nameRegex'] = name_regex
     __args__['outputFile'] = output_file
+    __args__['prefixListId'] = prefix_list_id
+    __args__['routeFilters'] = route_filters
     __args__['status'] = status
+    __args__['transitRouterRouteEntryDestinationCidrBlock'] = transit_router_route_entry_destination_cidr_block
     __args__['transitRouterRouteEntryIds'] = transit_router_route_entry_ids
     __args__['transitRouterRouteEntryNames'] = transit_router_route_entry_names
+    __args__['transitRouterRouteEntryNextHopId'] = transit_router_route_entry_next_hop_id
+    __args__['transitRouterRouteEntryNextHopResourceId'] = transit_router_route_entry_next_hop_resource_id
+    __args__['transitRouterRouteEntryNextHopResourceType'] = transit_router_route_entry_next_hop_resource_type
+    __args__['transitRouterRouteEntryNextHopType'] = transit_router_route_entry_next_hop_type
+    __args__['transitRouterRouteEntryOriginResourceId'] = transit_router_route_entry_origin_resource_id
+    __args__['transitRouterRouteEntryOriginResourceType'] = transit_router_route_entry_origin_resource_type
     __args__['transitRouterRouteEntryStatus'] = transit_router_route_entry_status
+    __args__['transitRouterRouteEntryType'] = transit_router_route_entry_type
     __args__['transitRouterRouteTableId'] = transit_router_route_table_id
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('alicloud:cen/getTransitRouterRouteEntries:getTransitRouterRouteEntries', __args__, opts=opts, typ=GetTransitRouterRouteEntriesResult)
@@ -238,8 +431,18 @@ def get_transit_router_route_entries_output(ids: pulumi.Input[Optional[Sequence[
         name_regex=pulumi.get(__response__, 'name_regex'),
         names=pulumi.get(__response__, 'names'),
         output_file=pulumi.get(__response__, 'output_file'),
+        prefix_list_id=pulumi.get(__response__, 'prefix_list_id'),
+        route_filters=pulumi.get(__response__, 'route_filters'),
         status=pulumi.get(__response__, 'status'),
+        transit_router_route_entry_destination_cidr_block=pulumi.get(__response__, 'transit_router_route_entry_destination_cidr_block'),
         transit_router_route_entry_ids=pulumi.get(__response__, 'transit_router_route_entry_ids'),
         transit_router_route_entry_names=pulumi.get(__response__, 'transit_router_route_entry_names'),
+        transit_router_route_entry_next_hop_id=pulumi.get(__response__, 'transit_router_route_entry_next_hop_id'),
+        transit_router_route_entry_next_hop_resource_id=pulumi.get(__response__, 'transit_router_route_entry_next_hop_resource_id'),
+        transit_router_route_entry_next_hop_resource_type=pulumi.get(__response__, 'transit_router_route_entry_next_hop_resource_type'),
+        transit_router_route_entry_next_hop_type=pulumi.get(__response__, 'transit_router_route_entry_next_hop_type'),
+        transit_router_route_entry_origin_resource_id=pulumi.get(__response__, 'transit_router_route_entry_origin_resource_id'),
+        transit_router_route_entry_origin_resource_type=pulumi.get(__response__, 'transit_router_route_entry_origin_resource_type'),
         transit_router_route_entry_status=pulumi.get(__response__, 'transit_router_route_entry_status'),
+        transit_router_route_entry_type=pulumi.get(__response__, 'transit_router_route_entry_type'),
         transit_router_route_table_id=pulumi.get(__response__, 'transit_router_route_table_id')))

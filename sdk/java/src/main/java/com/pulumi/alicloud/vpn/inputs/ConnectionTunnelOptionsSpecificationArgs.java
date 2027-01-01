@@ -65,14 +65,14 @@ public final class ConnectionTunnelOptionsSpecificationArgs extends com.pulumi.r
     }
 
     /**
-     * The local internet IP in Tunnel.
+     * (String) The local internet IP in Tunnel.
      * 
      */
     @Import(name="internetIp")
     private @Nullable Output<String> internetIp;
 
     /**
-     * @return The local internet IP in Tunnel.
+     * @return (String) The local internet IP in Tunnel.
      * 
      */
     public Optional<Output<String>> internetIp() {
@@ -95,14 +95,14 @@ public final class ConnectionTunnelOptionsSpecificationArgs extends com.pulumi.r
     }
 
     /**
-     * The state of Tunnel.
+     * (String) The state of Tunnel.
      * 
      */
     @Import(name="state")
     private @Nullable Output<String> state;
 
     /**
-     * @return The state of Tunnel.
+     * @return (String) The state of Tunnel.
      * 
      */
     public Optional<Output<String>> state() {
@@ -110,14 +110,14 @@ public final class ConnectionTunnelOptionsSpecificationArgs extends com.pulumi.r
     }
 
     /**
-     * The negotiation status of Tunnel.
+     * (String) The negotiation status of Tunnel.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The negotiation status of Tunnel.
+     * @return (String) The negotiation status of Tunnel.
      * 
      */
     public Optional<Output<String>> status() {
@@ -140,14 +140,14 @@ public final class ConnectionTunnelOptionsSpecificationArgs extends com.pulumi.r
     }
 
     /**
-     * The tunnel ID of IPsec-VPN connection.
+     * (String) The tunnel ID of IPsec-VPN connection.
      * 
      */
     @Import(name="tunnelId")
     private @Nullable Output<String> tunnelId;
 
     /**
-     * @return The tunnel ID of IPsec-VPN connection.
+     * @return (String) The tunnel ID of IPsec-VPN connection.
      * 
      */
     public Optional<Output<String>> tunnelId() {
@@ -185,14 +185,14 @@ public final class ConnectionTunnelOptionsSpecificationArgs extends com.pulumi.r
     }
 
     /**
-     * The zoneNo of tunnel.
+     * (String) The zoneNo of tunnel.
      * 
      */
     @Import(name="zoneNo")
     private @Nullable Output<String> zoneNo;
 
     /**
-     * @return The zoneNo of tunnel.
+     * @return (String) The zoneNo of tunnel.
      * 
      */
     public Optional<Output<String>> zoneNo() {
@@ -298,7 +298,7 @@ public final class ConnectionTunnelOptionsSpecificationArgs extends com.pulumi.r
         }
 
         /**
-         * @param internetIp The local internet IP in Tunnel.
+         * @param internetIp (String) The local internet IP in Tunnel.
          * 
          * @return builder
          * 
@@ -309,7 +309,7 @@ public final class ConnectionTunnelOptionsSpecificationArgs extends com.pulumi.r
         }
 
         /**
-         * @param internetIp The local internet IP in Tunnel.
+         * @param internetIp (String) The local internet IP in Tunnel.
          * 
          * @return builder
          * 
@@ -340,7 +340,7 @@ public final class ConnectionTunnelOptionsSpecificationArgs extends com.pulumi.r
         }
 
         /**
-         * @param state The state of Tunnel.
+         * @param state (String) The state of Tunnel.
          * 
          * @return builder
          * 
@@ -351,7 +351,7 @@ public final class ConnectionTunnelOptionsSpecificationArgs extends com.pulumi.r
         }
 
         /**
-         * @param state The state of Tunnel.
+         * @param state (String) The state of Tunnel.
          * 
          * @return builder
          * 
@@ -361,7 +361,7 @@ public final class ConnectionTunnelOptionsSpecificationArgs extends com.pulumi.r
         }
 
         /**
-         * @param status The negotiation status of Tunnel.
+         * @param status (String) The negotiation status of Tunnel.
          * 
          * @return builder
          * 
@@ -372,7 +372,7 @@ public final class ConnectionTunnelOptionsSpecificationArgs extends com.pulumi.r
         }
 
         /**
-         * @param status The negotiation status of Tunnel.
+         * @param status (String) The negotiation status of Tunnel.
          * 
          * @return builder
          * 
@@ -403,7 +403,7 @@ public final class ConnectionTunnelOptionsSpecificationArgs extends com.pulumi.r
         }
 
         /**
-         * @param tunnelId The tunnel ID of IPsec-VPN connection.
+         * @param tunnelId (String) The tunnel ID of IPsec-VPN connection.
          * 
          * @return builder
          * 
@@ -414,7 +414,7 @@ public final class ConnectionTunnelOptionsSpecificationArgs extends com.pulumi.r
         }
 
         /**
-         * @param tunnelId The tunnel ID of IPsec-VPN connection.
+         * @param tunnelId (String) The tunnel ID of IPsec-VPN connection.
          * 
          * @return builder
          * 
@@ -466,7 +466,7 @@ public final class ConnectionTunnelOptionsSpecificationArgs extends com.pulumi.r
         }
 
         /**
-         * @param zoneNo The zoneNo of tunnel.
+         * @param zoneNo (String) The zoneNo of tunnel.
          * 
          * @return builder
          * 
@@ -477,7 +477,7 @@ public final class ConnectionTunnelOptionsSpecificationArgs extends com.pulumi.r
         }
 
         /**
-         * @param zoneNo The zoneNo of tunnel.
+         * @param zoneNo (String) The zoneNo of tunnel.
          * 
          * @return builder
          * 

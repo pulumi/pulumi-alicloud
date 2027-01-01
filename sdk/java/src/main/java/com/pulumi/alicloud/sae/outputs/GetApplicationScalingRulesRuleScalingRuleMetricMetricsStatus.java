@@ -20,27 +20,27 @@ public final class GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatus 
      */
     private List<GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusCurrentMetric> currentMetrics;
     /**
-     * @return The number of current instances.
+     * @return (Int) The number of current instances.
      * 
      */
     private Integer currentReplicas;
     /**
-     * @return The number of target instances.
+     * @return (Int) The number of target instances.
      * 
      */
     private Integer desiredReplicas;
     /**
-     * @return The time of the last elastic expansion.
+     * @return (String) The time of the last elastic expansion.
      * 
      */
     private String lastScaleTime;
     /**
-     * @return The maximum number of instances.
+     * @return (Int) The maximum number of instances.
      * 
      */
     private Integer maxReplicas;
     /**
-     * @return The minimum number of instances.
+     * @return (Int) The minimum number of instances.
      * 
      */
     private Integer minReplicas;
@@ -50,7 +50,7 @@ public final class GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatus 
      */
     private List<GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusNextScaleMetric> nextScaleMetrics;
     /**
-     * @return The next cycle of monitoring indicator elasticity.
+     * @return (Int) The next cycle of monitoring indicator elasticity.
      * 
      */
     private Integer nextScaleTimePeriod;
@@ -64,35 +64,35 @@ public final class GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatus 
         return this.currentMetrics;
     }
     /**
-     * @return The number of current instances.
+     * @return (Int) The number of current instances.
      * 
      */
     public Integer currentReplicas() {
         return this.currentReplicas;
     }
     /**
-     * @return The number of target instances.
+     * @return (Int) The number of target instances.
      * 
      */
     public Integer desiredReplicas() {
         return this.desiredReplicas;
     }
     /**
-     * @return The time of the last elastic expansion.
+     * @return (String) The time of the last elastic expansion.
      * 
      */
     public String lastScaleTime() {
         return this.lastScaleTime;
     }
     /**
-     * @return The maximum number of instances.
+     * @return (Int) The maximum number of instances.
      * 
      */
     public Integer maxReplicas() {
         return this.maxReplicas;
     }
     /**
-     * @return The minimum number of instances.
+     * @return (Int) The minimum number of instances.
      * 
      */
     public Integer minReplicas() {
@@ -106,7 +106,7 @@ public final class GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatus 
         return this.nextScaleMetrics;
     }
     /**
-     * @return The next cycle of monitoring indicator elasticity.
+     * @return (Int) The next cycle of monitoring indicator elasticity.
      * 
      */
     public Integer nextScaleTimePeriod() {

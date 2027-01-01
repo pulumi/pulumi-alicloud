@@ -98,7 +98,7 @@ type RouterGrantAssociation struct {
 	// - `VBR`: the VBR instance.
 	// - `VPC`: VPC instance.
 	InstanceType pulumi.StringOutput `pulumi:"instanceType"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -159,7 +159,7 @@ type routerGrantAssociationState struct {
 	// - `VBR`: the VBR instance.
 	// - `VPC`: VPC instance.
 	InstanceType *string `pulumi:"instanceType"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status *string `pulumi:"status"`
 }
 
@@ -176,7 +176,7 @@ type RouterGrantAssociationState struct {
 	// - `VBR`: the VBR instance.
 	// - `VPC`: VPC instance.
 	InstanceType pulumi.StringPtrInput
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringPtrInput
 }
 
@@ -335,7 +335,7 @@ func (o RouterGrantAssociationOutput) InstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v *RouterGrantAssociation) pulumi.StringOutput { return v.InstanceType }).(pulumi.StringOutput)
 }
 
-// The status of the resource
+// (String) The status of the resource
 func (o RouterGrantAssociationOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *RouterGrantAssociation) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

@@ -148,7 +148,9 @@ namespace Pulumi.AliCloud.Slb
         public Output<string> ServerId { get; private set; } = null!;
 
         /// <summary>
-        /// The type of backend server. Valid values: `Ecs`, `Eni`, `Eci`. **NOTE:** From version 1.246.0, `Type` can be set to `Eci`.
+        /// The type of backend server. Valid values: `Ecs`, `Eni`, `Eci`.
+        /// 
+        /// &gt; **NOTE:** From version 1.246.0, `Type` can be set to `Eci`.
         /// </summary>
         [Output("type")]
         public Output<string> Type { get; private set; } = null!;
@@ -230,7 +232,9 @@ namespace Pulumi.AliCloud.Slb
         public Input<string> ServerId { get; set; } = null!;
 
         /// <summary>
-        /// The type of backend server. Valid values: `Ecs`, `Eni`, `Eci`. **NOTE:** From version 1.246.0, `Type` can be set to `Eci`.
+        /// The type of backend server. Valid values: `Ecs`, `Eni`, `Eci`.
+        /// 
+        /// &gt; **NOTE:** From version 1.246.0, `Type` can be set to `Eci`.
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }
@@ -274,7 +278,9 @@ namespace Pulumi.AliCloud.Slb
         public Input<string>? ServerId { get; set; }
 
         /// <summary>
-        /// The type of backend server. Valid values: `Ecs`, `Eni`, `Eci`. **NOTE:** From version 1.246.0, `Type` can be set to `Eci`.
+        /// The type of backend server. Valid values: `Ecs`, `Eni`, `Eci`.
+        /// 
+        /// &gt; **NOTE:** From version 1.246.0, `Type` can be set to `Eci`.
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }

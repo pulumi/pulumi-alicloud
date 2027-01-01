@@ -21,28 +21,28 @@ public final class GetHoneypotNodesResult {
      */
     private String id;
     /**
-     * @return A list of Honeypot Node IDs.
+     * @return (List) A list of Honeypot Node IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Honeypot Node names.
+     * @return (List) A list of Honeypot Node names.
      * 
      */
     private List<String> names;
     /**
-     * @return Honeypot management node id.
+     * @return (String) Honeypot management node id.
      * 
      */
     private @Nullable String nodeId;
     /**
-     * @return Management node name.
+     * @return (String) Management node name.
      * 
      */
     private @Nullable String nodeName;
     /**
-     * @return A list of Honeypot Node Entries. Each element contains the following attributes:
+     * @return A list of Honeypot Node Entries.
      * 
      */
     private List<GetHoneypotNodesNode> nodes;
@@ -59,7 +59,7 @@ public final class GetHoneypotNodesResult {
         return this.id;
     }
     /**
-     * @return A list of Honeypot Node IDs.
+     * @return (List) A list of Honeypot Node IDs.
      * 
      */
     public List<String> ids() {
@@ -69,28 +69,28 @@ public final class GetHoneypotNodesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Honeypot Node names.
+     * @return (List) A list of Honeypot Node names.
      * 
      */
     public List<String> names() {
         return this.names;
     }
     /**
-     * @return Honeypot management node id.
+     * @return (String) Honeypot management node id.
      * 
      */
     public Optional<String> nodeId() {
         return Optional.ofNullable(this.nodeId);
     }
     /**
-     * @return Management node name.
+     * @return (String) Management node name.
      * 
      */
     public Optional<String> nodeName() {
         return Optional.ofNullable(this.nodeName);
     }
     /**
-     * @return A list of Honeypot Node Entries. Each element contains the following attributes:
+     * @return A list of Honeypot Node Entries.
      * 
      */
     public List<GetHoneypotNodesNode> nodes() {

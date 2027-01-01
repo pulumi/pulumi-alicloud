@@ -19,14 +19,14 @@ public final class EcsSnapshotState extends com.pulumi.resources.ResourceArgs {
     public static final EcsSnapshotState Empty = new EcsSnapshotState();
 
     /**
-     * Whether ECS reports the snapshot as available. This read-only value can be `true` while `status` is still `progressing`, allowing the operations described in the availability note above. It reflects the most recent refresh, not the configured `waitUntil` policy.
+     * (Bool) Whether ECS reports the snapshot as available. This read-only value can be `true` while `status` is still `progressing`, allowing the operations described in the availability note above. It reflects the most recent refresh, not the configured `waitUntil` policy.
      * 
      */
     @Import(name="available")
     private @Nullable Output<Boolean> available;
 
     /**
-     * @return Whether ECS reports the snapshot as available. This read-only value can be `true` while `status` is still `progressing`, allowing the operations described in the availability note above. It reflects the most recent refresh, not the configured `waitUntil` policy.
+     * @return (Bool) Whether ECS reports the snapshot as available. This read-only value can be `true` while `status` is still `progressing`, allowing the operations described in the availability note above. It reflects the most recent refresh, not the configured `waitUntil` policy.
      * 
      */
     public Optional<Output<Boolean>> available() {
@@ -49,14 +49,14 @@ public final class EcsSnapshotState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available since v1.239.0) The time when the snapshot was created.
+     * (String, Available since v1.239.0) The time when the snapshot was created.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return (Available since v1.239.0) The time when the snapshot was created.
+     * @return (String, Available since v1.239.0) The time when the snapshot was created.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -172,14 +172,14 @@ public final class EcsSnapshotState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available since v1.239.0) The region ID of the snapshot.
+     * (String, Available since v1.239.0) The region ID of the snapshot.
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return (Available since v1.239.0) The region ID of the snapshot.
+     * @return (String, Available since v1.239.0) The region ID of the snapshot.
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -187,14 +187,18 @@ public final class EcsSnapshotState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the resource group. **NOTE:** From version 1.239.0, `resourceGroupId` can be modified.
+     * The ID of the resource group.
+     * 
+     * &gt; **NOTE:** From version 1.239.0, `resourceGroupId` can be modified.
      * 
      */
     @Import(name="resourceGroupId")
     private @Nullable Output<String> resourceGroupId;
 
     /**
-     * @return The ID of the resource group. **NOTE:** From version 1.239.0, `resourceGroupId` can be modified.
+     * @return The ID of the resource group.
+     * 
+     * &gt; **NOTE:** From version 1.239.0, `resourceGroupId` can be modified.
      * 
      */
     public Optional<Output<String>> resourceGroupId() {
@@ -202,14 +206,18 @@ public final class EcsSnapshotState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The retention period of the snapshot. Valid values: `1` to `65536`. **NOTE:** From version 1.231.0, `retentionDays` can be modified.
+     * The retention period of the snapshot. Valid values: `1` to `65536`.
+     * 
+     * &gt; **NOTE:** From version 1.231.0, `retentionDays` can be modified.
      * 
      */
     @Import(name="retentionDays")
     private @Nullable Output<Integer> retentionDays;
 
     /**
-     * @return The retention period of the snapshot. Valid values: `1` to `65536`. **NOTE:** From version 1.231.0, `retentionDays` can be modified.
+     * @return The retention period of the snapshot. Valid values: `1` to `65536`.
+     * 
+     * &gt; **NOTE:** From version 1.231.0, `retentionDays` can be modified.
      * 
      */
     public Optional<Output<Integer>> retentionDays() {
@@ -232,14 +240,14 @@ public final class EcsSnapshotState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the Snapshot.
+     * (String) The status of the Snapshot.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the Snapshot.
+     * @return (String) The status of the Snapshot.
      * 
      */
     public Optional<Output<String>> status() {
@@ -262,14 +270,18 @@ public final class EcsSnapshotState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Local waiting policy for creation only. Valid values: `accomplished`, which waits for `Status=accomplished`, and `available`, which waits for `Available=true`. When omitted, creation still waits for `Status=accomplished`, but no default waiting policy is inserted into state, avoiding a new `waitUntil` default-value diff for existing configurations. This argument is not sent to ECS or read from ECS. Changing only `waitUntil` neither recreates nor modifies the snapshot and is not a readiness barrier; it affects subsequent creation only. Metadata updates (`snapshotName`, `name`, `description`) do not wait for background upload after ECS accepts the update; Read preserves the actual status. Resource-group and tag updates are also unaffected. **NOTE:** Independently of this policy, `retentionDays` changes, including mixed attribute updates, must wait for `Status=accomplished` before sending the update, with no additional wait afterward.
+     * Local waiting policy for creation only. Valid values: `accomplished`, `available`. When omitted, creation still waits for `Status=accomplished`, but no default waiting policy is inserted into state, avoiding a new `waitUntil` default-value diff for existing configurations. This argument is not sent to ECS or read from ECS. Changing only `waitUntil` neither recreates nor modifies the snapshot and is not a readiness barrier; it affects subsequent creation only. Metadata updates (`snapshotName`, `name`, `description`) do not wait for background upload after ECS accepts the update; Read preserves the actual status. Resource-group and tag updates are also unaffected.
+     * 
+     * &gt; **NOTE:** Independently of this policy, `retentionDays` changes, including mixed attribute updates, must wait for `Status=accomplished` before sending the update, with no additional wait afterward.
      * 
      */
     @Import(name="waitUntil")
     private @Nullable Output<String> waitUntil;
 
     /**
-     * @return Local waiting policy for creation only. Valid values: `accomplished`, which waits for `Status=accomplished`, and `available`, which waits for `Available=true`. When omitted, creation still waits for `Status=accomplished`, but no default waiting policy is inserted into state, avoiding a new `waitUntil` default-value diff for existing configurations. This argument is not sent to ECS or read from ECS. Changing only `waitUntil` neither recreates nor modifies the snapshot and is not a readiness barrier; it affects subsequent creation only. Metadata updates (`snapshotName`, `name`, `description`) do not wait for background upload after ECS accepts the update; Read preserves the actual status. Resource-group and tag updates are also unaffected. **NOTE:** Independently of this policy, `retentionDays` changes, including mixed attribute updates, must wait for `Status=accomplished` before sending the update, with no additional wait afterward.
+     * @return Local waiting policy for creation only. Valid values: `accomplished`, `available`. When omitted, creation still waits for `Status=accomplished`, but no default waiting policy is inserted into state, avoiding a new `waitUntil` default-value diff for existing configurations. This argument is not sent to ECS or read from ECS. Changing only `waitUntil` neither recreates nor modifies the snapshot and is not a readiness barrier; it affects subsequent creation only. Metadata updates (`snapshotName`, `name`, `description`) do not wait for background upload after ECS accepts the update; Read preserves the actual status. Resource-group and tag updates are also unaffected.
+     * 
+     * &gt; **NOTE:** Independently of this policy, `retentionDays` changes, including mixed attribute updates, must wait for `Status=accomplished` before sending the update, with no additional wait afterward.
      * 
      */
     public Optional<Output<String>> waitUntil() {
@@ -316,7 +328,7 @@ public final class EcsSnapshotState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param available Whether ECS reports the snapshot as available. This read-only value can be `true` while `status` is still `progressing`, allowing the operations described in the availability note above. It reflects the most recent refresh, not the configured `waitUntil` policy.
+         * @param available (Bool) Whether ECS reports the snapshot as available. This read-only value can be `true` while `status` is still `progressing`, allowing the operations described in the availability note above. It reflects the most recent refresh, not the configured `waitUntil` policy.
          * 
          * @return builder
          * 
@@ -327,7 +339,7 @@ public final class EcsSnapshotState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param available Whether ECS reports the snapshot as available. This read-only value can be `true` while `status` is still `progressing`, allowing the operations described in the availability note above. It reflects the most recent refresh, not the configured `waitUntil` policy.
+         * @param available (Bool) Whether ECS reports the snapshot as available. This read-only value can be `true` while `status` is still `progressing`, allowing the operations described in the availability note above. It reflects the most recent refresh, not the configured `waitUntil` policy.
          * 
          * @return builder
          * 
@@ -358,7 +370,7 @@ public final class EcsSnapshotState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime (Available since v1.239.0) The time when the snapshot was created.
+         * @param createTime (String, Available since v1.239.0) The time when the snapshot was created.
          * 
          * @return builder
          * 
@@ -369,7 +381,7 @@ public final class EcsSnapshotState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime (Available since v1.239.0) The time when the snapshot was created.
+         * @param createTime (String, Available since v1.239.0) The time when the snapshot was created.
          * 
          * @return builder
          * 
@@ -523,7 +535,7 @@ public final class EcsSnapshotState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId (Available since v1.239.0) The region ID of the snapshot.
+         * @param regionId (String, Available since v1.239.0) The region ID of the snapshot.
          * 
          * @return builder
          * 
@@ -534,7 +546,7 @@ public final class EcsSnapshotState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId (Available since v1.239.0) The region ID of the snapshot.
+         * @param regionId (String, Available since v1.239.0) The region ID of the snapshot.
          * 
          * @return builder
          * 
@@ -544,7 +556,9 @@ public final class EcsSnapshotState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resourceGroupId The ID of the resource group. **NOTE:** From version 1.239.0, `resourceGroupId` can be modified.
+         * @param resourceGroupId The ID of the resource group.
+         * 
+         * &gt; **NOTE:** From version 1.239.0, `resourceGroupId` can be modified.
          * 
          * @return builder
          * 
@@ -555,7 +569,9 @@ public final class EcsSnapshotState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resourceGroupId The ID of the resource group. **NOTE:** From version 1.239.0, `resourceGroupId` can be modified.
+         * @param resourceGroupId The ID of the resource group.
+         * 
+         * &gt; **NOTE:** From version 1.239.0, `resourceGroupId` can be modified.
          * 
          * @return builder
          * 
@@ -565,7 +581,9 @@ public final class EcsSnapshotState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param retentionDays The retention period of the snapshot. Valid values: `1` to `65536`. **NOTE:** From version 1.231.0, `retentionDays` can be modified.
+         * @param retentionDays The retention period of the snapshot. Valid values: `1` to `65536`.
+         * 
+         * &gt; **NOTE:** From version 1.231.0, `retentionDays` can be modified.
          * 
          * @return builder
          * 
@@ -576,7 +594,9 @@ public final class EcsSnapshotState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param retentionDays The retention period of the snapshot. Valid values: `1` to `65536`. **NOTE:** From version 1.231.0, `retentionDays` can be modified.
+         * @param retentionDays The retention period of the snapshot. Valid values: `1` to `65536`.
+         * 
+         * &gt; **NOTE:** From version 1.231.0, `retentionDays` can be modified.
          * 
          * @return builder
          * 
@@ -607,7 +627,7 @@ public final class EcsSnapshotState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the Snapshot.
+         * @param status (String) The status of the Snapshot.
          * 
          * @return builder
          * 
@@ -618,7 +638,7 @@ public final class EcsSnapshotState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the Snapshot.
+         * @param status (String) The status of the Snapshot.
          * 
          * @return builder
          * 
@@ -649,7 +669,9 @@ public final class EcsSnapshotState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param waitUntil Local waiting policy for creation only. Valid values: `accomplished`, which waits for `Status=accomplished`, and `available`, which waits for `Available=true`. When omitted, creation still waits for `Status=accomplished`, but no default waiting policy is inserted into state, avoiding a new `waitUntil` default-value diff for existing configurations. This argument is not sent to ECS or read from ECS. Changing only `waitUntil` neither recreates nor modifies the snapshot and is not a readiness barrier; it affects subsequent creation only. Metadata updates (`snapshotName`, `name`, `description`) do not wait for background upload after ECS accepts the update; Read preserves the actual status. Resource-group and tag updates are also unaffected. **NOTE:** Independently of this policy, `retentionDays` changes, including mixed attribute updates, must wait for `Status=accomplished` before sending the update, with no additional wait afterward.
+         * @param waitUntil Local waiting policy for creation only. Valid values: `accomplished`, `available`. When omitted, creation still waits for `Status=accomplished`, but no default waiting policy is inserted into state, avoiding a new `waitUntil` default-value diff for existing configurations. This argument is not sent to ECS or read from ECS. Changing only `waitUntil` neither recreates nor modifies the snapshot and is not a readiness barrier; it affects subsequent creation only. Metadata updates (`snapshotName`, `name`, `description`) do not wait for background upload after ECS accepts the update; Read preserves the actual status. Resource-group and tag updates are also unaffected.
+         * 
+         * &gt; **NOTE:** Independently of this policy, `retentionDays` changes, including mixed attribute updates, must wait for `Status=accomplished` before sending the update, with no additional wait afterward.
          * 
          * @return builder
          * 
@@ -660,7 +682,9 @@ public final class EcsSnapshotState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param waitUntil Local waiting policy for creation only. Valid values: `accomplished`, which waits for `Status=accomplished`, and `available`, which waits for `Available=true`. When omitted, creation still waits for `Status=accomplished`, but no default waiting policy is inserted into state, avoiding a new `waitUntil` default-value diff for existing configurations. This argument is not sent to ECS or read from ECS. Changing only `waitUntil` neither recreates nor modifies the snapshot and is not a readiness barrier; it affects subsequent creation only. Metadata updates (`snapshotName`, `name`, `description`) do not wait for background upload after ECS accepts the update; Read preserves the actual status. Resource-group and tag updates are also unaffected. **NOTE:** Independently of this policy, `retentionDays` changes, including mixed attribute updates, must wait for `Status=accomplished` before sending the update, with no additional wait afterward.
+         * @param waitUntil Local waiting policy for creation only. Valid values: `accomplished`, `available`. When omitted, creation still waits for `Status=accomplished`, but no default waiting policy is inserted into state, avoiding a new `waitUntil` default-value diff for existing configurations. This argument is not sent to ECS or read from ECS. Changing only `waitUntil` neither recreates nor modifies the snapshot and is not a readiness barrier; it affects subsequent creation only. Metadata updates (`snapshotName`, `name`, `description`) do not wait for background upload after ECS accepts the update; Read preserves the actual status. Resource-group and tag updates are also unaffected.
+         * 
+         * &gt; **NOTE:** Independently of this policy, `retentionDays` changes, including mixed attribute updates, must wait for `Status=accomplished` before sending the update, with no additional wait afterward.
          * 
          * @return builder
          * 

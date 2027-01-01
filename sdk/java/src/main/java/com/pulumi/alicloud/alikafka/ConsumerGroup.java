@@ -96,14 +96,14 @@ public class ConsumerGroup extends com.pulumi.resources.CustomResource {
         return this.consumerId;
     }
     /**
-     * (Available since v1.268.0) The timestamp of when the group was created.
+     * (Int, Available since v1.268.0) The timestamp of when the group was created.
      * 
      */
     @Export(name="createTime", refs={Integer.class}, tree="[0]")
     private Output<Integer> createTime;
 
     /**
-     * @return (Available since v1.268.0) The timestamp of when the group was created.
+     * @return (Int, Available since v1.268.0) The timestamp of when the group was created.
      * 
      */
     public Output<Integer> createTime() {
@@ -141,14 +141,14 @@ public class ConsumerGroup extends com.pulumi.resources.CustomResource {
         return this.instanceId;
     }
     /**
-     * (Available since v1.268.0) The region ID.
+     * (String, Available since v1.268.0) The region ID.
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return (Available since v1.268.0) The region ID.
+     * @return (String, Available since v1.268.0) The region ID.
      * 
      */
     public Output<String> regionId() {

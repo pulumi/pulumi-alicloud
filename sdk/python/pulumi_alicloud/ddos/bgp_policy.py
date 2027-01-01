@@ -28,7 +28,7 @@ class BgpPolicyArgs:
         The set of arguments for constructing a BgpPolicy resource.
 
         :param pulumi.Input[_builtins.str] policy_name: The name of the resource
-        :param pulumi.Input[_builtins.str] type: Type
+        :param pulumi.Input[_builtins.str] type: The type of the policy, for example `l4`.
         :param pulumi.Input['BgpPolicyContentArgs'] content: Configuration Content See `content` below.
         """
         pulumi.set(__self__, "policy_name", policy_name)
@@ -52,7 +52,7 @@ class BgpPolicyArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[_builtins.str]:
         """
-        Type
+        The type of the policy, for example `l4`.
         """
         return pulumi.get(self, "type")
 
@@ -84,7 +84,7 @@ class _BgpPolicyState:
 
         :param pulumi.Input['BgpPolicyContentArgs'] content: Configuration Content See `content` below.
         :param pulumi.Input[_builtins.str] policy_name: The name of the resource
-        :param pulumi.Input[_builtins.str] type: Type
+        :param pulumi.Input[_builtins.str] type: The type of the policy, for example `l4`.
         """
         if content is not None:
             pulumi.set(__self__, "content", content)
@@ -121,7 +121,7 @@ class _BgpPolicyState:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Type
+        The type of the policy, for example `l4`.
         """
         return pulumi.get(self, "type")
 
@@ -170,7 +170,7 @@ class BgpPolicy(pulumi.CustomResource):
                 "layer4_rule_lists": [{
                     "method": "hex",
                     "match": "1",
-                    "action": "1",
+                    "action": "block",
                     "limited": 0,
                     "condition_lists": [{
                         "arg": "3C",
@@ -200,7 +200,7 @@ class BgpPolicy(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union['BgpPolicyContentArgs', 'BgpPolicyContentArgsDict', 'outputs.BgpPolicyContent']] content: Configuration Content See `content` below.
         :param pulumi.Input[_builtins.str] policy_name: The name of the resource
-        :param pulumi.Input[_builtins.str] type: Type
+        :param pulumi.Input[_builtins.str] type: The type of the policy, for example `l4`.
         """
         ...
     @overload
@@ -238,7 +238,7 @@ class BgpPolicy(pulumi.CustomResource):
                 "layer4_rule_lists": [{
                     "method": "hex",
                     "match": "1",
-                    "action": "1",
+                    "action": "block",
                     "limited": 0,
                     "condition_lists": [{
                         "arg": "3C",
@@ -320,7 +320,7 @@ class BgpPolicy(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union['BgpPolicyContentArgs', 'BgpPolicyContentArgsDict', 'outputs.BgpPolicyContent']] content: Configuration Content See `content` below.
         :param pulumi.Input[_builtins.str] policy_name: The name of the resource
-        :param pulumi.Input[_builtins.str] type: Type
+        :param pulumi.Input[_builtins.str] type: The type of the policy, for example `l4`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -363,7 +363,7 @@ class BgpPolicy(pulumi.CustomResource):
     @pulumi.getter
     def type(self) -> pulumi.Output[_builtins.str]:
         """
-        Type
+        The type of the policy, for example `l4`.
         """
         return pulumi.get(self, "type")
 

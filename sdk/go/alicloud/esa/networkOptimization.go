@@ -90,7 +90,7 @@ import (
 type NetworkOptimization struct {
 	pulumi.CustomResourceState
 
-	// ConfigId of the configuration, which can be obtained by calling the ListNetworkOptimizations.
+	// (Int) ConfigId of the configuration, which can be obtained by calling the ListNetworkOptimizations.
 	ConfigId pulumi.IntOutput `pulumi:"configId"`
 	// Whether to enable GRPC, default is disabled. Value range:
 	Grpc pulumi.StringPtrOutput `pulumi:"grpc"`
@@ -108,11 +108,11 @@ type NetworkOptimization struct {
 	Sequence pulumi.IntOutput `pulumi:"sequence"`
 	// Site ID.
 	SiteId pulumi.StringOutput `pulumi:"siteId"`
-	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `0`.
 	SiteVersion pulumi.IntPtrOutput `pulumi:"siteVersion"`
 	// Whether to enable smart routing service, default is disabled. Value range:
 	SmartRouting pulumi.StringPtrOutput `pulumi:"smartRouting"`
-	// Maximum upload file size, in MB, value range: 100～500.
+	// Maximum upload file size, in MB, value range: `100～500`.
 	UploadMaxFilesize pulumi.StringPtrOutput `pulumi:"uploadMaxFilesize"`
 	// Whether to enable Websocket, default is enabled. Value range:
 	Websocket pulumi.StringPtrOutput `pulumi:"websocket"`
@@ -151,7 +151,7 @@ func GetNetworkOptimization(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering NetworkOptimization resources.
 type networkOptimizationState struct {
-	// ConfigId of the configuration, which can be obtained by calling the ListNetworkOptimizations.
+	// (Int) ConfigId of the configuration, which can be obtained by calling the ListNetworkOptimizations.
 	ConfigId *int `pulumi:"configId"`
 	// Whether to enable GRPC, default is disabled. Value range:
 	Grpc *string `pulumi:"grpc"`
@@ -169,18 +169,18 @@ type networkOptimizationState struct {
 	Sequence *int `pulumi:"sequence"`
 	// Site ID.
 	SiteId *string `pulumi:"siteId"`
-	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `0`.
 	SiteVersion *int `pulumi:"siteVersion"`
 	// Whether to enable smart routing service, default is disabled. Value range:
 	SmartRouting *string `pulumi:"smartRouting"`
-	// Maximum upload file size, in MB, value range: 100～500.
+	// Maximum upload file size, in MB, value range: `100～500`.
 	UploadMaxFilesize *string `pulumi:"uploadMaxFilesize"`
 	// Whether to enable Websocket, default is enabled. Value range:
 	Websocket *string `pulumi:"websocket"`
 }
 
 type NetworkOptimizationState struct {
-	// ConfigId of the configuration, which can be obtained by calling the ListNetworkOptimizations.
+	// (Int) ConfigId of the configuration, which can be obtained by calling the ListNetworkOptimizations.
 	ConfigId pulumi.IntPtrInput
 	// Whether to enable GRPC, default is disabled. Value range:
 	Grpc pulumi.StringPtrInput
@@ -198,11 +198,11 @@ type NetworkOptimizationState struct {
 	Sequence pulumi.IntPtrInput
 	// Site ID.
 	SiteId pulumi.StringPtrInput
-	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `0`.
 	SiteVersion pulumi.IntPtrInput
 	// Whether to enable smart routing service, default is disabled. Value range:
 	SmartRouting pulumi.StringPtrInput
-	// Maximum upload file size, in MB, value range: 100～500.
+	// Maximum upload file size, in MB, value range: `100～500`.
 	UploadMaxFilesize pulumi.StringPtrInput
 	// Whether to enable Websocket, default is enabled. Value range:
 	Websocket pulumi.StringPtrInput
@@ -235,11 +235,11 @@ type networkOptimizationArgs struct {
 	Sequence *int `pulumi:"sequence"`
 	// Site ID.
 	SiteId string `pulumi:"siteId"`
-	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `0`.
 	SiteVersion *int `pulumi:"siteVersion"`
 	// Whether to enable smart routing service, default is disabled. Value range:
 	SmartRouting *string `pulumi:"smartRouting"`
-	// Maximum upload file size, in MB, value range: 100～500.
+	// Maximum upload file size, in MB, value range: `100～500`.
 	UploadMaxFilesize *string `pulumi:"uploadMaxFilesize"`
 	// Whether to enable Websocket, default is enabled. Value range:
 	Websocket *string `pulumi:"websocket"`
@@ -263,11 +263,11 @@ type NetworkOptimizationArgs struct {
 	Sequence pulumi.IntPtrInput
 	// Site ID.
 	SiteId pulumi.StringInput
-	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `0`.
 	SiteVersion pulumi.IntPtrInput
 	// Whether to enable smart routing service, default is disabled. Value range:
 	SmartRouting pulumi.StringPtrInput
-	// Maximum upload file size, in MB, value range: 100～500.
+	// Maximum upload file size, in MB, value range: `100～500`.
 	UploadMaxFilesize pulumi.StringPtrInput
 	// Whether to enable Websocket, default is enabled. Value range:
 	Websocket pulumi.StringPtrInput
@@ -360,7 +360,7 @@ func (o NetworkOptimizationOutput) ToNetworkOptimizationOutputWithContext(ctx co
 	return o
 }
 
-// ConfigId of the configuration, which can be obtained by calling the ListNetworkOptimizations.
+// (Int) ConfigId of the configuration, which can be obtained by calling the ListNetworkOptimizations.
 func (o NetworkOptimizationOutput) ConfigId() pulumi.IntOutput {
 	return o.ApplyT(func(v *NetworkOptimization) pulumi.IntOutput { return v.ConfigId }).(pulumi.IntOutput)
 }
@@ -402,7 +402,7 @@ func (o NetworkOptimizationOutput) SiteId() pulumi.StringOutput {
 	return o.ApplyT(func(v *NetworkOptimization) pulumi.StringOutput { return v.SiteId }).(pulumi.StringOutput)
 }
 
-// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `0`.
 func (o NetworkOptimizationOutput) SiteVersion() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *NetworkOptimization) pulumi.IntPtrOutput { return v.SiteVersion }).(pulumi.IntPtrOutput)
 }
@@ -412,7 +412,7 @@ func (o NetworkOptimizationOutput) SmartRouting() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *NetworkOptimization) pulumi.StringPtrOutput { return v.SmartRouting }).(pulumi.StringPtrOutput)
 }
 
-// Maximum upload file size, in MB, value range: 100～500.
+// Maximum upload file size, in MB, value range: `100～500`.
 func (o NetworkOptimizationOutput) UploadMaxFilesize() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *NetworkOptimization) pulumi.StringPtrOutput { return v.UploadMaxFilesize }).(pulumi.StringPtrOutput)
 }

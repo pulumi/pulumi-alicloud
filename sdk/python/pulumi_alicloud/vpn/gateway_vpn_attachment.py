@@ -366,7 +366,7 @@ class _GatewayVpnAttachmentState:
 
         :param pulumi.Input['GatewayVpnAttachmentBgpConfigArgs'] bgp_config: Bgp configuration information.
                - This parameter is supported when you create an vpn attachment in single-tunnel mode. See `bgp_config` below.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
         :param pulumi.Input[_builtins.str] customer_gateway_id: Customer gateway ID.
                - This parameter is required when creating a single-tunnel mode vpn attachment.
         :param pulumi.Input[_builtins.bool] effect_immediately: Specifies whether to immediately start IPsec negotiations after the configuration takes effect. Valid values:
@@ -395,7 +395,7 @@ class _GatewayVpnAttachmentState:
                - If you set LocalSubnet and RemoteSubnet to 0.0.0.0/0, the routing mode of the IPsec-VPN connection is set to Destination Routing Mode.
                - If you set LocalSubnet and RemoteSubnet to specific CIDR blocks, the routing mode of the IPsec-VPN connection is set to Protected Data Flows.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group
-        :param pulumi.Input[_builtins.str] status: The negotiation status of Tunnel.
+        :param pulumi.Input[_builtins.str] status: (String) The negotiation status of Tunnel.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Tags
         :param pulumi.Input[_builtins.str] tunnel_bandwidth: The bandwidth specification of a single VPN tunnel. Valid values:
                - `Standard` (default): 1 Gbps.
@@ -461,7 +461,7 @@ class _GatewayVpnAttachmentState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -633,7 +633,7 @@ class _GatewayVpnAttachmentState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The negotiation status of Tunnel.
+        (String) The negotiation status of Tunnel.
         """
         return pulumi.get(self, "status")
 
@@ -739,9 +739,12 @@ class GatewayVpnAttachment(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "tf-example"
-        default = alicloud.vpn.CustomerGateway("default",
+        default = alicloud.ecs.EipAddress("default",
+            address_name=name,
+            payment_type="PayAsYouGo")
+        default_customer_gateway = alicloud.vpn.CustomerGateway("default",
             customer_gateway_name=name,
-            ip_address="42.104.22.210",
+            ip_address=default.ip_address,
             asn="45014",
             description=name)
         default_gateway_vpn_attachment = alicloud.vpn.GatewayVpnAttachment("default",
@@ -753,7 +756,7 @@ class GatewayVpnAttachment(pulumi.CustomResource):
             tunnel_options_specifications=[
                 {
                     "tunnel_index": 1,
-                    "customer_gateway_id": default.id,
+                    "customer_gateway_id": default_customer_gateway.id,
                     "enable_dpd": True,
                     "enable_nat_traversal": True,
                     "tunnel_ike_config": {
@@ -764,8 +767,8 @@ class GatewayVpnAttachment(pulumi.CustomResource):
                         "ike_pfs": "group2",
                         "ike_lifetime": 86400,
                         "psk": "tf-example-psk1",
-                        "local_id": "42.104.22.210",
-                        "remote_id": "42.104.22.210",
+                        "local_id": default.ip_address,
+                        "remote_id": default.ip_address,
                     },
                     "tunnel_ipsec_config": {
                         "ipsec_auth_alg": "sha256",
@@ -776,7 +779,7 @@ class GatewayVpnAttachment(pulumi.CustomResource):
                 },
                 {
                     "tunnel_index": 2,
-                    "customer_gateway_id": default.id,
+                    "customer_gateway_id": default_customer_gateway.id,
                     "enable_dpd": True,
                     "enable_nat_traversal": True,
                     "tunnel_ike_config": {
@@ -787,8 +790,8 @@ class GatewayVpnAttachment(pulumi.CustomResource):
                         "ike_pfs": "group2",
                         "ike_lifetime": 86400,
                         "psk": "tf-example-psk2",
-                        "local_id": "42.104.22.210",
-                        "remote_id": "42.104.22.210",
+                        "local_id": default.ip_address,
+                        "remote_id": default.ip_address,
                     },
                     "tunnel_ipsec_config": {
                         "ipsec_auth_alg": "sha256",
@@ -964,9 +967,12 @@ class GatewayVpnAttachment(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "tf-example"
-        default = alicloud.vpn.CustomerGateway("default",
+        default = alicloud.ecs.EipAddress("default",
+            address_name=name,
+            payment_type="PayAsYouGo")
+        default_customer_gateway = alicloud.vpn.CustomerGateway("default",
             customer_gateway_name=name,
-            ip_address="42.104.22.210",
+            ip_address=default.ip_address,
             asn="45014",
             description=name)
         default_gateway_vpn_attachment = alicloud.vpn.GatewayVpnAttachment("default",
@@ -978,7 +984,7 @@ class GatewayVpnAttachment(pulumi.CustomResource):
             tunnel_options_specifications=[
                 {
                     "tunnel_index": 1,
-                    "customer_gateway_id": default.id,
+                    "customer_gateway_id": default_customer_gateway.id,
                     "enable_dpd": True,
                     "enable_nat_traversal": True,
                     "tunnel_ike_config": {
@@ -989,8 +995,8 @@ class GatewayVpnAttachment(pulumi.CustomResource):
                         "ike_pfs": "group2",
                         "ike_lifetime": 86400,
                         "psk": "tf-example-psk1",
-                        "local_id": "42.104.22.210",
-                        "remote_id": "42.104.22.210",
+                        "local_id": default.ip_address,
+                        "remote_id": default.ip_address,
                     },
                     "tunnel_ipsec_config": {
                         "ipsec_auth_alg": "sha256",
@@ -1001,7 +1007,7 @@ class GatewayVpnAttachment(pulumi.CustomResource):
                 },
                 {
                     "tunnel_index": 2,
-                    "customer_gateway_id": default.id,
+                    "customer_gateway_id": default_customer_gateway.id,
                     "enable_dpd": True,
                     "enable_nat_traversal": True,
                     "tunnel_ike_config": {
@@ -1012,8 +1018,8 @@ class GatewayVpnAttachment(pulumi.CustomResource):
                         "ike_pfs": "group2",
                         "ike_lifetime": 86400,
                         "psk": "tf-example-psk2",
-                        "local_id": "42.104.22.210",
-                        "remote_id": "42.104.22.210",
+                        "local_id": default.ip_address,
+                        "remote_id": default.ip_address,
                     },
                     "tunnel_ipsec_config": {
                         "ipsec_auth_alg": "sha256",
@@ -1223,7 +1229,7 @@ class GatewayVpnAttachment(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union['GatewayVpnAttachmentBgpConfigArgs', 'GatewayVpnAttachmentBgpConfigArgsDict', 'outputs.GatewayVpnAttachmentBgpConfig']] bgp_config: Bgp configuration information.
                - This parameter is supported when you create an vpn attachment in single-tunnel mode. See `bgp_config` below.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
         :param pulumi.Input[_builtins.str] customer_gateway_id: Customer gateway ID.
                - This parameter is required when creating a single-tunnel mode vpn attachment.
         :param pulumi.Input[_builtins.bool] effect_immediately: Specifies whether to immediately start IPsec negotiations after the configuration takes effect. Valid values:
@@ -1252,7 +1258,7 @@ class GatewayVpnAttachment(pulumi.CustomResource):
                - If you set LocalSubnet and RemoteSubnet to 0.0.0.0/0, the routing mode of the IPsec-VPN connection is set to Destination Routing Mode.
                - If you set LocalSubnet and RemoteSubnet to specific CIDR blocks, the routing mode of the IPsec-VPN connection is set to Protected Data Flows.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group
-        :param pulumi.Input[_builtins.str] status: The negotiation status of Tunnel.
+        :param pulumi.Input[_builtins.str] status: (String) The negotiation status of Tunnel.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Tags
         :param pulumi.Input[_builtins.str] tunnel_bandwidth: The bandwidth specification of a single VPN tunnel. Valid values:
                - `Standard` (default): 1 Gbps.
@@ -1344,7 +1350,7 @@ class GatewayVpnAttachment(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -1464,7 +1470,7 @@ class GatewayVpnAttachment(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The negotiation status of Tunnel.
+        (String) The negotiation status of Tunnel.
         """
         return pulumi.get(self, "status")
 

@@ -38,7 +38,6 @@ import javax.annotation.Nullable;
  * import com.pulumi.alicloud.rocketmq.RocketMQInstance;
  * import com.pulumi.alicloud.rocketmq.RocketMQInstanceArgs;
  * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceProductInfoArgs;
- * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceSoftwareArgs;
  * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoArgs;
  * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoVpcInfoArgs;
  * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoVpcInfoVswitchArgs;
@@ -86,9 +85,6 @@ import javax.annotation.Nullable;
  *             .instanceName(name)
  *             .subSeriesCode("cluster_ha")
  *             .remark("example")
- *             .software(RocketMQInstanceSoftwareArgs.builder()
- *                 .maintainTime("02:00-06:00")
- *                 .build())
  *             .tags(Map.ofEntries(
  *                 Map.entry("Created", "TF"),
  *                 Map.entry("For", "example")
@@ -119,6 +115,7 @@ import javax.annotation.Nullable;
  *             .instanceId(default9hAb83.id())
  *             .username("tfexample")
  *             .password("1741835136")
+ *             .remark("remark-example")
  *             .build());
  * 
  *     }
@@ -180,6 +177,20 @@ public class Account extends com.pulumi.resources.CustomResource {
      */
     public Output<String> password() {
         return this.password;
+    }
+    /**
+     * The remark of the account. The length must be between 1 and 256 characters; an empty string is rejected during validation. When this argument is omitted or removed from the configuration, the existing remark on the server is retained and is not cleared.
+     * 
+     */
+    @Export(name="remark", refs={String.class}, tree="[0]")
+    private Output<String> remark;
+
+    /**
+     * @return The remark of the account. The length must be between 1 and 256 characters; an empty string is rejected during validation. When this argument is omitted or removed from the configuration, the existing remark on the server is retained and is not cleared.
+     * 
+     */
+    public Output<String> remark() {
+        return this.remark;
     }
     /**
      * The username of the account.

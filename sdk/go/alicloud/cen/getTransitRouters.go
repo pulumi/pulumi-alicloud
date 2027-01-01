@@ -11,36 +11,9 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// This data source provides CEN Transit Routers available to the user.[What is Cen Transit Routers](https://help.aliyun.com/document_detail/261219.html)
+// This data source provides CEN Transit Routers available to the user.[What is Cen Transit Routers](https://www.alibabacloud.com/help/doc-detail/261219.html)
 //
-// > **NOTE:** Available in 1.126.0+
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/cen"
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_default, err := cen.GetTransitRouters(ctx, &cen.GetTransitRoutersArgs{
-//				CenId: "cen-id1",
-//			}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			ctx.Export("firstTransitRoutersType", _default.TransitRouters[0].Type)
-//			return nil
-//		})
-//	}
-//
-// ```
+// > **NOTE:** Available since v1.126.0+
 func GetTransitRouters(ctx *pulumi.Context, args *GetTransitRoutersArgs, opts ...pulumi.InvokeOption) (*GetTransitRoutersResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetTransitRoutersResult
@@ -55,7 +28,7 @@ func GetTransitRouters(ctx *pulumi.Context, args *GetTransitRoutersArgs, opts ..
 type GetTransitRoutersArgs struct {
 	// The ID of the CEN instance.
 	CenId string `pulumi:"cenId"`
-	// A list of resource id. The element value is same as <cen_id>:<transit_router_id>`.
+	// A list of resource id. The element value is same as `<cen_id>:<transit_router_id>`.
 	Ids []string `pulumi:"ids"`
 	// A regex string to filter CEN Transit Routers by name.
 	NameRegex *string `pulumi:"nameRegex"`
@@ -71,21 +44,21 @@ type GetTransitRoutersArgs struct {
 
 // A collection of values returned by getTransitRouters.
 type GetTransitRoutersResult struct {
-	// The ID of the CEN instance.
+	// (String) The ID of the CEN instance.
 	CenId string `pulumi:"cenId"`
 	// The provider-assigned unique ID for this managed resource.
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of  CEN Transit Routers names.
+	// (List) A list of  CEN Transit Routers names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The status of the transit router attachment.
+	// (String) The status of the transit router attachment.
 	Status *string `pulumi:"status"`
-	// The ID of the transit router.
+	// (String) The ID of the transit router.
 	TransitRouterId  *string  `pulumi:"transitRouterId"`
 	TransitRouterIds []string `pulumi:"transitRouterIds"`
-	// A list of CEN Transit Routers. Each element contains the following attributes:
+	// A list of CEN Transit Routers.
 	TransitRouters []GetTransitRoutersTransitRouter `pulumi:"transitRouters"`
 }
 
@@ -98,7 +71,7 @@ func GetTransitRoutersOutput(ctx *pulumi.Context, args GetTransitRoutersOutputAr
 type GetTransitRoutersOutputArgs struct {
 	// The ID of the CEN instance.
 	CenId pulumi.StringInput `pulumi:"cenId"`
-	// A list of resource id. The element value is same as <cen_id>:<transit_router_id>`.
+	// A list of resource id. The element value is same as `<cen_id>:<transit_router_id>`.
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
 	// A regex string to filter CEN Transit Routers by name.
 	NameRegex pulumi.StringPtrInput `pulumi:"nameRegex"`
@@ -131,7 +104,7 @@ func (o GetTransitRoutersResultOutput) ToGetTransitRoutersResultOutputWithContex
 	return o
 }
 
-// The ID of the CEN instance.
+// (String) The ID of the CEN instance.
 func (o GetTransitRoutersResultOutput) CenId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRoutersResult) string { return v.CenId }).(pulumi.StringOutput)
 }
@@ -149,7 +122,7 @@ func (o GetTransitRoutersResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetTransitRoutersResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of  CEN Transit Routers names.
+// (List) A list of  CEN Transit Routers names.
 func (o GetTransitRoutersResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetTransitRoutersResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -158,12 +131,12 @@ func (o GetTransitRoutersResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetTransitRoutersResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The status of the transit router attachment.
+// (String) The status of the transit router attachment.
 func (o GetTransitRoutersResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetTransitRoutersResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the transit router.
+// (String) The ID of the transit router.
 func (o GetTransitRoutersResultOutput) TransitRouterId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetTransitRoutersResult) *string { return v.TransitRouterId }).(pulumi.StringPtrOutput)
 }
@@ -172,7 +145,7 @@ func (o GetTransitRoutersResultOutput) TransitRouterIds() pulumi.StringArrayOutp
 	return o.ApplyT(func(v GetTransitRoutersResult) []string { return v.TransitRouterIds }).(pulumi.StringArrayOutput)
 }
 
-// A list of CEN Transit Routers. Each element contains the following attributes:
+// A list of CEN Transit Routers.
 func (o GetTransitRoutersResultOutput) TransitRouters() GetTransitRoutersTransitRouterArrayOutput {
 	return o.ApplyT(func(v GetTransitRoutersResult) []GetTransitRoutersTransitRouter { return v.TransitRouters }).(GetTransitRoutersTransitRouterArrayOutput)
 }

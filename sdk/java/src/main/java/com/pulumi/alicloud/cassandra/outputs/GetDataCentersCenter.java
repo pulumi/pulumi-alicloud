@@ -17,73 +17,77 @@ public final class GetDataCentersCenter {
      */
     private String clusterId;
     /**
-     * @return The commodity ID of the Cassandra dataCenter.
+     * @return (String) The commodity ID of the Cassandra dataCenter.
      * 
      */
     private String commodityInstance;
+    /**
+     * @return (String) The created time of the dataCenter.
+     * 
+     */
     private String createdTime;
     /**
-     * @return The id of the Cassandra dataCenter.
+     * @return (String) The id of the Cassandra dataCenter.
      * 
      */
     private String dataCenterId;
     /**
-     * @return The name of the Cassandra dataCenter.
+     * @return (String) The name of the Cassandra dataCenter.
      * 
      */
     private String dataCenterName;
     /**
-     * @return One node disk size, unit:GB.
+     * @return (Int) One node disk size, unit:GB.
      * 
      */
     private Integer diskSize;
     /**
-     * @return Cloud_ssd or cloud_efficiency.
+     * @return (String) `cloudSsd` or `cloudEfficiency`.
      * 
      */
     private String diskType;
     /**
-     * @return The expire time of the dataCenter.
+     * @return (String) The expire time of the dataCenter.
      * 
      */
     private String expireTime;
     /**
-     * @return The instance type of the Cassandra dataCenter, eg: cassandra.c.large.
+     * @return (String) The instance type of the Cassandra dataCenter, eg: cassandra.c.large.
      * 
      */
     private String instanceType;
     /**
-     * @return The lock mode of the dataCenter.
+     * @return (String) The lock mode of the dataCenter.
      * 
      */
     private String lockMode;
     /**
-     * @return The node count of dataCenter.
+     * @return (Int) The node count of dataCenter.
      * 
      */
     private Integer nodeCount;
     /**
-     * @return Billing method. Value options are `Subscription` for Pay-As-You-Go and `PayAsYouGo` for yearly or monthly subscription.
+     * @return (String) Billing method. Value options are `Subscription` for Pay-As-You-Go and `PayAsYouGo` for yearly or monthly subscription.
      * 
      */
     private String payType;
     /**
-     * @return Status of the dataCenter.
+     * @return (String) Status of the dataCenter.
      * 
      */
     private String status;
     /**
-     * @return VPC ID the dataCenter belongs to.
+     * @return (String) VPC ID the dataCenter belongs to.
      * 
      */
     private String vpcId;
     /**
-     * @return VSwitch ID the dataCenter belongs to.
+     * @return (String) VSwitch ID the dataCenter belongs to.
      * 
      */
     private String vswitchId;
     /**
-     * @return Zone ID the dataCenter belongs to.
+     * @return (String) Zone ID the dataCenter belongs to.
      * 
      */
     private String zoneId;
@@ -97,101 +101,105 @@ public final class GetDataCentersCenter {
         return this.clusterId;
     }
     /**
-     * @return The commodity ID of the Cassandra dataCenter.
+     * @return (String) The commodity ID of the Cassandra dataCenter.
      * 
      */
     public String commodityInstance() {
         return this.commodityInstance;
     }
+    /**
+     * @return (String) The created time of the dataCenter.
+     * 
+     */
     public String createdTime() {
         return this.createdTime;
     }
     /**
-     * @return The id of the Cassandra dataCenter.
+     * @return (String) The id of the Cassandra dataCenter.
      * 
      */
     public String dataCenterId() {
         return this.dataCenterId;
     }
     /**
-     * @return The name of the Cassandra dataCenter.
+     * @return (String) The name of the Cassandra dataCenter.
      * 
      */
     public String dataCenterName() {
         return this.dataCenterName;
     }
     /**
-     * @return One node disk size, unit:GB.
+     * @return (Int) One node disk size, unit:GB.
      * 
      */
     public Integer diskSize() {
         return this.diskSize;
     }
     /**
-     * @return Cloud_ssd or cloud_efficiency.
+     * @return (String) `cloudSsd` or `cloudEfficiency`.
      * 
      */
     public String diskType() {
         return this.diskType;
     }
     /**
-     * @return The expire time of the dataCenter.
+     * @return (String) The expire time of the dataCenter.
      * 
      */
     public String expireTime() {
         return this.expireTime;
     }
     /**
-     * @return The instance type of the Cassandra dataCenter, eg: cassandra.c.large.
+     * @return (String) The instance type of the Cassandra dataCenter, eg: cassandra.c.large.
      * 
      */
     public String instanceType() {
         return this.instanceType;
     }
     /**
-     * @return The lock mode of the dataCenter.
+     * @return (String) The lock mode of the dataCenter.
      * 
      */
     public String lockMode() {
         return this.lockMode;
     }
     /**
-     * @return The node count of dataCenter.
+     * @return (Int) The node count of dataCenter.
      * 
      */
     public Integer nodeCount() {
         return this.nodeCount;
     }
     /**
-     * @return Billing method. Value options are `Subscription` for Pay-As-You-Go and `PayAsYouGo` for yearly or monthly subscription.
+     * @return (String) Billing method. Value options are `Subscription` for Pay-As-You-Go and `PayAsYouGo` for yearly or monthly subscription.
      * 
      */
     public String payType() {
         return this.payType;
     }
     /**
-     * @return Status of the dataCenter.
+     * @return (String) Status of the dataCenter.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return VPC ID the dataCenter belongs to.
+     * @return (String) VPC ID the dataCenter belongs to.
      * 
      */
     public String vpcId() {
         return this.vpcId;
     }
     /**
-     * @return VSwitch ID the dataCenter belongs to.
+     * @return (String) VSwitch ID the dataCenter belongs to.
      * 
      */
     public String vswitchId() {
         return this.vswitchId;
     }
     /**
-     * @return Zone ID the dataCenter belongs to.
+     * @return (String) Zone ID the dataCenter belongs to.
      * 
      */
     public String zoneId() {

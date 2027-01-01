@@ -129,14 +129,14 @@ public class EcFailoverTestJob extends com.pulumi.resources.CustomResource {
         return this.jobDuration;
     }
     /**
-     * Job type.
+     * Job type. Valid values: `StartNow`, `StartLater`.
      * 
      */
     @Export(name="jobType", refs={String.class}, tree="[0]")
     private Output<String> jobType;
 
     /**
-     * @return Job type.
+     * @return Job type. Valid values: `StartNow`, `StartLater`.
      * 
      */
     public Output<String> jobType() {
@@ -157,28 +157,28 @@ public class EcFailoverTestJob extends com.pulumi.resources.CustomResource {
         return this.resourceIds;
     }
     /**
-     * Resource type.
+     * Resource type. Valid values: `PHYSICALCONNECTION`.
      * 
      */
     @Export(name="resourceType", refs={String.class}, tree="[0]")
     private Output<String> resourceType;
 
     /**
-     * @return Resource type.
+     * @return Resource type. Valid values: `PHYSICALCONNECTION`.
      * 
      */
     public Output<String> resourceType() {
         return this.resourceType;
     }
     /**
-     * The status of the resource.
+     * The status of the resource. Valid values: `Init`, `Starting`, `Testing`, `Stopping`, `Stopped`, `Deleted`.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return The status of the resource. Valid values: `Init`, `Starting`, `Testing`, `Stopping`, `Stopped`, `Deleted`.
      * 
      */
     public Output<String> status() {

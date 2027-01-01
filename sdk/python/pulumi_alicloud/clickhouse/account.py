@@ -41,8 +41,8 @@ class AccountArgs:
         :param pulumi.Input[_builtins.str] allow_dictionaries: The list of dictionaries to which you want to grant permissions. Separate dictionaries with commas (,).
         :param pulumi.Input[_builtins.bool] ddl_authority: Specifies whether to grant DDL permissions to the database account. Valid values: `true` and `false`.
         :param pulumi.Input[_builtins.str] dml_authority: Specifies whether to grant DML permissions to the database account. Valid values: `all` and `readOnly,modify`.
-        :param pulumi.Input[_builtins.str] total_databases: The list of all databases. Separate databases with commas (,). Field 'total_databases' has been deprecated from provider version 1.223.1.
-        :param pulumi.Input[_builtins.str] total_dictionaries: The list of all dictionaries. Separate dictionaries with commas (,). Field 'total_dictionaries' has been deprecated from provider version 1.223.1.
+        :param pulumi.Input[_builtins.str] total_databases: The list of all databases. Separate databases with commas (,). Field `total_databases` has been deprecated from provider version 1.223.1.
+        :param pulumi.Input[_builtins.str] total_dictionaries: The list of all dictionaries. Separate dictionaries with commas (,). Field `total_dictionaries` has been deprecated from provider version 1.223.1.
         :param pulumi.Input[_builtins.str] type: The type of the database account. Valid values: `Normal` or `Super`.
         """
         pulumi.set(__self__, "account_name", account_name)
@@ -172,7 +172,7 @@ class AccountArgs:
     @_utilities.deprecated("""Field 'total_databases' has been deprecated from version 1.223.1 and it will be removed in the future version.""")
     def total_databases(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The list of all databases. Separate databases with commas (,). Field 'total_databases' has been deprecated from provider version 1.223.1.
+        The list of all databases. Separate databases with commas (,). Field `total_databases` has been deprecated from provider version 1.223.1.
         """
         return pulumi.get(self, "total_databases")
 
@@ -185,7 +185,7 @@ class AccountArgs:
     @_utilities.deprecated("""Field 'total_dictionaries' has been deprecated from version 1.223.1 and it will be removed in the future version.""")
     def total_dictionaries(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The list of all dictionaries. Separate dictionaries with commas (,). Field 'total_dictionaries' has been deprecated from provider version 1.223.1.
+        The list of all dictionaries. Separate dictionaries with commas (,). Field `total_dictionaries` has been deprecated from provider version 1.223.1.
         """
         return pulumi.get(self, "total_dictionaries")
 
@@ -232,9 +232,9 @@ class _AccountState:
         :param pulumi.Input[_builtins.str] db_cluster_id: The db cluster id.
         :param pulumi.Input[_builtins.bool] ddl_authority: Specifies whether to grant DDL permissions to the database account. Valid values: `true` and `false`.
         :param pulumi.Input[_builtins.str] dml_authority: Specifies whether to grant DML permissions to the database account. Valid values: `all` and `readOnly,modify`.
-        :param pulumi.Input[_builtins.str] status: The status of the resource. Valid Status: `Creating`,`Available`,`Deleting`.
-        :param pulumi.Input[_builtins.str] total_databases: The list of all databases. Separate databases with commas (,). Field 'total_databases' has been deprecated from provider version 1.223.1.
-        :param pulumi.Input[_builtins.str] total_dictionaries: The list of all dictionaries. Separate dictionaries with commas (,). Field 'total_dictionaries' has been deprecated from provider version 1.223.1.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource. Valid Status: `Creating`,`Available`,`Deleting`.
+        :param pulumi.Input[_builtins.str] total_databases: The list of all databases. Separate databases with commas (,). Field `total_databases` has been deprecated from provider version 1.223.1.
+        :param pulumi.Input[_builtins.str] total_dictionaries: The list of all dictionaries. Separate dictionaries with commas (,). Field `total_dictionaries` has been deprecated from provider version 1.223.1.
         :param pulumi.Input[_builtins.str] type: The type of the database account. Valid values: `Normal` or `Super`.
         """
         if account_description is not None:
@@ -368,7 +368,7 @@ class _AccountState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource. Valid Status: `Creating`,`Available`,`Deleting`.
+        (String) The status of the resource. Valid Status: `Creating`,`Available`,`Deleting`.
         """
         return pulumi.get(self, "status")
 
@@ -381,7 +381,7 @@ class _AccountState:
     @_utilities.deprecated("""Field 'total_databases' has been deprecated from version 1.223.1 and it will be removed in the future version.""")
     def total_databases(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The list of all databases. Separate databases with commas (,). Field 'total_databases' has been deprecated from provider version 1.223.1.
+        The list of all databases. Separate databases with commas (,). Field `total_databases` has been deprecated from provider version 1.223.1.
         """
         return pulumi.get(self, "total_databases")
 
@@ -394,7 +394,7 @@ class _AccountState:
     @_utilities.deprecated("""Field 'total_dictionaries' has been deprecated from version 1.223.1 and it will be removed in the future version.""")
     def total_dictionaries(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The list of all dictionaries. Separate dictionaries with commas (,). Field 'total_dictionaries' has been deprecated from provider version 1.223.1.
+        The list of all dictionaries. Separate dictionaries with commas (,). Field `total_dictionaries` has been deprecated from provider version 1.223.1.
         """
         return pulumi.get(self, "total_dictionaries")
 
@@ -504,8 +504,8 @@ class Account(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] db_cluster_id: The db cluster id.
         :param pulumi.Input[_builtins.bool] ddl_authority: Specifies whether to grant DDL permissions to the database account. Valid values: `true` and `false`.
         :param pulumi.Input[_builtins.str] dml_authority: Specifies whether to grant DML permissions to the database account. Valid values: `all` and `readOnly,modify`.
-        :param pulumi.Input[_builtins.str] total_databases: The list of all databases. Separate databases with commas (,). Field 'total_databases' has been deprecated from provider version 1.223.1.
-        :param pulumi.Input[_builtins.str] total_dictionaries: The list of all dictionaries. Separate dictionaries with commas (,). Field 'total_dictionaries' has been deprecated from provider version 1.223.1.
+        :param pulumi.Input[_builtins.str] total_databases: The list of all databases. Separate databases with commas (,). Field `total_databases` has been deprecated from provider version 1.223.1.
+        :param pulumi.Input[_builtins.str] total_dictionaries: The list of all dictionaries. Separate dictionaries with commas (,). Field `total_dictionaries` has been deprecated from provider version 1.223.1.
         :param pulumi.Input[_builtins.str] type: The type of the database account. Valid values: `Normal` or `Super`.
         """
         ...
@@ -665,9 +665,9 @@ class Account(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] db_cluster_id: The db cluster id.
         :param pulumi.Input[_builtins.bool] ddl_authority: Specifies whether to grant DDL permissions to the database account. Valid values: `true` and `false`.
         :param pulumi.Input[_builtins.str] dml_authority: Specifies whether to grant DML permissions to the database account. Valid values: `all` and `readOnly,modify`.
-        :param pulumi.Input[_builtins.str] status: The status of the resource. Valid Status: `Creating`,`Available`,`Deleting`.
-        :param pulumi.Input[_builtins.str] total_databases: The list of all databases. Separate databases with commas (,). Field 'total_databases' has been deprecated from provider version 1.223.1.
-        :param pulumi.Input[_builtins.str] total_dictionaries: The list of all dictionaries. Separate dictionaries with commas (,). Field 'total_dictionaries' has been deprecated from provider version 1.223.1.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource. Valid Status: `Creating`,`Available`,`Deleting`.
+        :param pulumi.Input[_builtins.str] total_databases: The list of all databases. Separate databases with commas (,). Field `total_databases` has been deprecated from provider version 1.223.1.
+        :param pulumi.Input[_builtins.str] total_dictionaries: The list of all dictionaries. Separate dictionaries with commas (,). Field `total_dictionaries` has been deprecated from provider version 1.223.1.
         :param pulumi.Input[_builtins.str] type: The type of the database account. Valid values: `Normal` or `Super`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -786,7 +786,7 @@ class Account(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource. Valid Status: `Creating`,`Available`,`Deleting`.
+        (String) The status of the resource. Valid Status: `Creating`,`Available`,`Deleting`.
         """
         return pulumi.get(self, "status")
 
@@ -795,7 +795,7 @@ class Account(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'total_databases' has been deprecated from version 1.223.1 and it will be removed in the future version.""")
     def total_databases(self) -> pulumi.Output[_builtins.str]:
         """
-        The list of all databases. Separate databases with commas (,). Field 'total_databases' has been deprecated from provider version 1.223.1.
+        The list of all databases. Separate databases with commas (,). Field `total_databases` has been deprecated from provider version 1.223.1.
         """
         return pulumi.get(self, "total_databases")
 
@@ -804,7 +804,7 @@ class Account(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'total_dictionaries' has been deprecated from version 1.223.1 and it will be removed in the future version.""")
     def total_dictionaries(self) -> pulumi.Output[_builtins.str]:
         """
-        The list of all dictionaries. Separate dictionaries with commas (,). Field 'total_dictionaries' has been deprecated from provider version 1.223.1.
+        The list of all dictionaries. Separate dictionaries with commas (,). Field `total_dictionaries` has been deprecated from provider version 1.223.1.
         """
         return pulumi.get(self, "total_dictionaries")
 

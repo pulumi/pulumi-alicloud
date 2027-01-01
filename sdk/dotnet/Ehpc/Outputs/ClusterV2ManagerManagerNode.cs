@@ -18,13 +18,13 @@ namespace Pulumi.AliCloud.Ehpc.Outputs
         public readonly int? Duration;
         public readonly bool? EnableHt;
         /// <summary>
-        /// The expiration time of the management node.
+        /// (String) The expiration time of the management node.
         /// </summary>
         public readonly string? ExpiredTime;
         public readonly string? ImageId;
         public readonly string? InstanceChargeType;
         /// <summary>
-        /// The instance ID of the management node.
+        /// (String) The instance ID of the management node.
         /// </summary>
         public readonly string? InstanceId;
         public readonly string? InstanceType;

@@ -17,14 +17,14 @@ public final class EnterpriseAuthorityTemplateState extends com.pulumi.resources
     public static final EnterpriseAuthorityTemplateState Empty = new EnterpriseAuthorityTemplateState();
 
     /**
-     * Permission template ID.
+     * (Int) Permission template ID.
      * 
      */
     @Import(name="authorityTemplateId")
     private @Nullable Output<Integer> authorityTemplateId;
 
     /**
-     * @return Permission template ID.
+     * @return (Int) Permission template ID.
      * 
      */
     public Optional<Output<Integer>> authorityTemplateId() {
@@ -47,14 +47,14 @@ public final class EnterpriseAuthorityTemplateState extends com.pulumi.resources
     }
 
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -120,7 +120,7 @@ public final class EnterpriseAuthorityTemplateState extends com.pulumi.resources
         }
 
         /**
-         * @param authorityTemplateId Permission template ID.
+         * @param authorityTemplateId (Int) Permission template ID.
          * 
          * @return builder
          * 
@@ -131,7 +131,7 @@ public final class EnterpriseAuthorityTemplateState extends com.pulumi.resources
         }
 
         /**
-         * @param authorityTemplateId Permission template ID.
+         * @param authorityTemplateId (Int) Permission template ID.
          * 
          * @return builder
          * 
@@ -162,7 +162,7 @@ public final class EnterpriseAuthorityTemplateState extends com.pulumi.resources
         }
 
         /**
-         * @param createTime The creation time of the resource.
+         * @param createTime (String) The creation time of the resource.
          * 
          * @return builder
          * 
@@ -173,7 +173,7 @@ public final class EnterpriseAuthorityTemplateState extends com.pulumi.resources
         }
 
         /**
-         * @param createTime The creation time of the resource.
+         * @param createTime (String) The creation time of the resource.
          * 
          * @return builder
          * 

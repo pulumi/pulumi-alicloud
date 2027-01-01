@@ -130,7 +130,7 @@ export class HAVipAttachment extends pulumi.CustomResource {
      */
     declare public readonly haVipId: pulumi.Output<string>;
     /**
-     * . Field 'havip_id' has been deprecated from provider version 1.259.0. New field 'ha_vip_id' instead.
+     * . Field `havipId` has been deprecated from provider version 1.259.0. New field `haVipId` instead.
      *
      * @deprecated Field 'havip_id' has been deprecated since provider version 1.211.0. New field 'ha_vip_id' instead.
      */
@@ -140,11 +140,11 @@ export class HAVipAttachment extends pulumi.CustomResource {
      */
     declare public readonly instanceId: pulumi.Output<string>;
     /**
-     * The type of the instance to be associated with the HAVIP. Valid values: * `EcsInstance`: an ECS instance * `NetworkInterface`: an ENI. If you want to associate the HAVIP with an ENI, this parameter is required.
+     * The type of the instance to be associated with the HAVIP. Valid values: `EcsInstance` (an ECS instance) and `NetworkInterface` (an ENI). If you want to associate the HAVIP with an ENI, this parameter is required.
      */
     declare public readonly instanceType: pulumi.Output<string>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -197,7 +197,7 @@ export interface HAVipAttachmentState {
      */
     haVipId?: pulumi.Input<string | undefined>;
     /**
-     * . Field 'havip_id' has been deprecated from provider version 1.259.0. New field 'ha_vip_id' instead.
+     * . Field `havipId` has been deprecated from provider version 1.259.0. New field `haVipId` instead.
      *
      * @deprecated Field 'havip_id' has been deprecated since provider version 1.211.0. New field 'ha_vip_id' instead.
      */
@@ -207,11 +207,11 @@ export interface HAVipAttachmentState {
      */
     instanceId?: pulumi.Input<string | undefined>;
     /**
-     * The type of the instance to be associated with the HAVIP. Valid values: * `EcsInstance`: an ECS instance * `NetworkInterface`: an ENI. If you want to associate the HAVIP with an ENI, this parameter is required.
+     * The type of the instance to be associated with the HAVIP. Valid values: `EcsInstance` (an ECS instance) and `NetworkInterface` (an ENI). If you want to associate the HAVIP with an ENI, this parameter is required.
      */
     instanceType?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -229,7 +229,7 @@ export interface HAVipAttachmentArgs {
      */
     haVipId?: pulumi.Input<string | undefined>;
     /**
-     * . Field 'havip_id' has been deprecated from provider version 1.259.0. New field 'ha_vip_id' instead.
+     * . Field `havipId` has been deprecated from provider version 1.259.0. New field `haVipId` instead.
      *
      * @deprecated Field 'havip_id' has been deprecated since provider version 1.211.0. New field 'ha_vip_id' instead.
      */
@@ -239,7 +239,7 @@ export interface HAVipAttachmentArgs {
      */
     instanceId: pulumi.Input<string>;
     /**
-     * The type of the instance to be associated with the HAVIP. Valid values: * `EcsInstance`: an ECS instance * `NetworkInterface`: an ENI. If you want to associate the HAVIP with an ENI, this parameter is required.
+     * The type of the instance to be associated with the HAVIP. Valid values: `EcsInstance` (an ECS instance) and `NetworkInterface` (an ENI). If you want to associate the HAVIP with an ENI, this parameter is required.
      */
     instanceType?: pulumi.Input<string | undefined>;
 }

@@ -20,14 +20,14 @@ public final class FirewallVpcFirewallCenLocalVpcArgs extends com.pulumi.resourc
     public static final FirewallVpcFirewallCenLocalVpcArgs Empty = new FirewallVpcFirewallCenLocalVpcArgs();
 
     /**
-     * The connection ID of the network instance.
+     * (String) The connection ID of the network instance.
      * 
      */
     @Import(name="attachmentId")
     private @Nullable Output<String> attachmentId;
 
     /**
-     * @return The connection ID of the network instance.
+     * @return (String) The connection ID of the network instance.
      * 
      */
     public Optional<Output<String>> attachmentId() {
@@ -35,14 +35,14 @@ public final class FirewallVpcFirewallCenLocalVpcArgs extends com.pulumi.resourc
     }
 
     /**
-     * The connection name of the network instance.
+     * (String) The connection name of the network instance.
      * 
      */
     @Import(name="attachmentName")
     private @Nullable Output<String> attachmentName;
 
     /**
-     * @return The connection name of the network instance.
+     * @return (String) The connection name of the network instance.
      * 
      */
     public Optional<Output<String>> attachmentName() {
@@ -50,14 +50,14 @@ public final class FirewallVpcFirewallCenLocalVpcArgs extends com.pulumi.resourc
     }
 
     /**
-     * The list of network segments protected by the VPC firewall.
+     * (List) The list of network segments protected by the VPC firewall.
      * 
      */
     @Import(name="defendCidrLists")
     private @Nullable Output<List<String>> defendCidrLists;
 
     /**
-     * @return The list of network segments protected by the VPC firewall.
+     * @return (List) The list of network segments protected by the VPC firewall.
      * 
      */
     public Optional<Output<List<String>>> defendCidrLists() {
@@ -80,14 +80,14 @@ public final class FirewallVpcFirewallCenLocalVpcArgs extends com.pulumi.resourc
     }
 
     /**
-     * The ID of the vSwitch specified when the routing mode is manual mode.
+     * (String) The ID of the vSwitch specified when the routing mode is manual mode.
      * 
      */
     @Import(name="manualVswitchId")
     private @Nullable Output<String> manualVswitchId;
 
     /**
-     * @return The ID of the vSwitch specified when the routing mode is manual mode.
+     * @return (String) The ID of the vSwitch specified when the routing mode is manual mode.
      * 
      */
     public Optional<Output<String>> manualVswitchId() {
@@ -110,14 +110,14 @@ public final class FirewallVpcFirewallCenLocalVpcArgs extends com.pulumi.resourc
     }
 
     /**
-     * The name of the network instance.
+     * (String) The name of the network instance.
      * 
      */
     @Import(name="networkInstanceName")
     private @Nullable Output<String> networkInstanceName;
 
     /**
-     * @return The name of the network instance.
+     * @return (String) The name of the network instance.
      * 
      */
     public Optional<Output<String>> networkInstanceName() {
@@ -125,14 +125,14 @@ public final class FirewallVpcFirewallCenLocalVpcArgs extends com.pulumi.resourc
     }
 
     /**
-     * The type of the network instance. Value: **VPC * *.
+     * (String) The type of the network instance. Value: **VPC**.
      * 
      */
     @Import(name="networkInstanceType")
     private @Nullable Output<String> networkInstanceType;
 
     /**
-     * @return The type of the network instance. Value: **VPC * *.
+     * @return (String) The type of the network instance. Value: **VPC**.
      * 
      */
     public Optional<Output<String>> networkInstanceType() {
@@ -140,14 +140,14 @@ public final class FirewallVpcFirewallCenLocalVpcArgs extends com.pulumi.resourc
     }
 
     /**
-     * The UID of the Alibaba Cloud account to which the VPC belongs.
+     * (String) The UID of the Alibaba Cloud account to which the VPC belongs.
      * 
      */
     @Import(name="ownerId")
     private @Nullable Output<String> ownerId;
 
     /**
-     * @return The UID of the Alibaba Cloud account to which the VPC belongs.
+     * @return (String) The UID of the Alibaba Cloud account to which the VPC belongs.
      * 
      */
     public Optional<Output<String>> ownerId() {
@@ -155,14 +155,14 @@ public final class FirewallVpcFirewallCenLocalVpcArgs extends com.pulumi.resourc
     }
 
     /**
-     * The region ID of the VPC.
+     * (String) The region ID of the VPC.
      * 
      */
     @Import(name="regionNo")
     private @Nullable Output<String> regionNo;
 
     /**
-     * @return The region ID of the VPC.
+     * @return (String) The region ID of the VPC.
      * 
      */
     public Optional<Output<String>> regionNo() {
@@ -170,14 +170,14 @@ public final class FirewallVpcFirewallCenLocalVpcArgs extends com.pulumi.resourc
     }
 
     /**
-     * Routing mode,. Value:-auto: indicates automatic mode.-manual: indicates manual mode.
+     * (String) Routing mode,. Value:-auto: indicates automatic mode.-manual: indicates manual mode.
      * 
      */
     @Import(name="routeMode")
     private @Nullable Output<String> routeMode;
 
     /**
-     * @return Routing mode,. Value:-auto: indicates automatic mode.-manual: indicates manual mode.
+     * @return (String) Routing mode,. Value:-auto: indicates automatic mode.-manual: indicates manual mode.
      * 
      */
     public Optional<Output<String>> routeMode() {
@@ -185,14 +185,14 @@ public final class FirewallVpcFirewallCenLocalVpcArgs extends com.pulumi.resourc
     }
 
     /**
-     * Whether routing mode supports manual mode. Value:-**1**: Supported.-**0**: Not supported.
+     * (String) Whether routing mode supports manual mode. Value:-**1**: Supported.-**0**: Not supported.
      * 
      */
     @Import(name="supportManualMode")
     private @Nullable Output<String> supportManualMode;
 
     /**
-     * @return Whether routing mode supports manual mode. Value:-**1**: Supported.-**0**: Not supported.
+     * @return (String) Whether routing mode supports manual mode. Value:-**1**: Supported.-**0**: Not supported.
      * 
      */
     public Optional<Output<String>> supportManualMode() {
@@ -200,14 +200,14 @@ public final class FirewallVpcFirewallCenLocalVpcArgs extends com.pulumi.resourc
     }
 
     /**
-     * The ID of the CEN-TR instance.
+     * (String) The ID of the CEN-TR instance.
      * 
      */
     @Import(name="transitRouterId")
     private @Nullable Output<String> transitRouterId;
 
     /**
-     * @return The ID of the CEN-TR instance.
+     * @return (String) The ID of the CEN-TR instance.
      * 
      */
     public Optional<Output<String>> transitRouterId() {
@@ -215,14 +215,14 @@ public final class FirewallVpcFirewallCenLocalVpcArgs extends com.pulumi.resourc
     }
 
     /**
-     * The version of the cloud enterprise network forwarding router (CEN-TR). Value:-**Basic**: Basic Edition.-**Enterprise**: Enterprise Edition.
+     * (String) The version of the cloud enterprise network forwarding router (CEN-TR). Value:-**Basic**: Basic Edition.-**Enterprise**: Enterprise Edition.
      * 
      */
     @Import(name="transitRouterType")
     private @Nullable Output<String> transitRouterType;
 
     /**
-     * @return The version of the cloud enterprise network forwarding router (CEN-TR). Value:-**Basic**: Basic Edition.-**Enterprise**: Enterprise Edition.
+     * @return (String) The version of the cloud enterprise network forwarding router (CEN-TR). Value:-**Basic**: Basic Edition.-**Enterprise**: Enterprise Edition.
      * 
      */
     public Optional<Output<String>> transitRouterType() {
@@ -245,14 +245,14 @@ public final class FirewallVpcFirewallCenLocalVpcArgs extends com.pulumi.resourc
     }
 
     /**
-     * The ID of the VPC instance.
+     * (String) The ID of the VPC instance.
      * 
      */
     @Import(name="vpcId")
     private @Nullable Output<String> vpcId;
 
     /**
-     * @return The ID of the VPC instance.
+     * @return (String) The ID of the VPC instance.
      * 
      */
     public Optional<Output<String>> vpcId() {
@@ -260,14 +260,14 @@ public final class FirewallVpcFirewallCenLocalVpcArgs extends com.pulumi.resourc
     }
 
     /**
-     * The instance name of the VPC.
+     * (String) The instance name of the VPC.
      * 
      */
     @Import(name="vpcName")
     private @Nullable Output<String> vpcName;
 
     /**
-     * @return The instance name of the VPC.
+     * @return (String) The instance name of the VPC.
      * 
      */
     public Optional<Output<String>> vpcName() {
@@ -315,7 +315,7 @@ public final class FirewallVpcFirewallCenLocalVpcArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param attachmentId The connection ID of the network instance.
+         * @param attachmentId (String) The connection ID of the network instance.
          * 
          * @return builder
          * 
@@ -326,7 +326,7 @@ public final class FirewallVpcFirewallCenLocalVpcArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param attachmentId The connection ID of the network instance.
+         * @param attachmentId (String) The connection ID of the network instance.
          * 
          * @return builder
          * 
@@ -336,7 +336,7 @@ public final class FirewallVpcFirewallCenLocalVpcArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param attachmentName The connection name of the network instance.
+         * @param attachmentName (String) The connection name of the network instance.
          * 
          * @return builder
          * 
@@ -347,7 +347,7 @@ public final class FirewallVpcFirewallCenLocalVpcArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param attachmentName The connection name of the network instance.
+         * @param attachmentName (String) The connection name of the network instance.
          * 
          * @return builder
          * 
@@ -357,7 +357,7 @@ public final class FirewallVpcFirewallCenLocalVpcArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param defendCidrLists The list of network segments protected by the VPC firewall.
+         * @param defendCidrLists (List) The list of network segments protected by the VPC firewall.
          * 
          * @return builder
          * 
@@ -368,7 +368,7 @@ public final class FirewallVpcFirewallCenLocalVpcArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param defendCidrLists The list of network segments protected by the VPC firewall.
+         * @param defendCidrLists (List) The list of network segments protected by the VPC firewall.
          * 
          * @return builder
          * 
@@ -378,7 +378,7 @@ public final class FirewallVpcFirewallCenLocalVpcArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param defendCidrLists The list of network segments protected by the VPC firewall.
+         * @param defendCidrLists (List) The list of network segments protected by the VPC firewall.
          * 
          * @return builder
          * 
@@ -419,7 +419,7 @@ public final class FirewallVpcFirewallCenLocalVpcArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param manualVswitchId The ID of the vSwitch specified when the routing mode is manual mode.
+         * @param manualVswitchId (String) The ID of the vSwitch specified when the routing mode is manual mode.
          * 
          * @return builder
          * 
@@ -430,7 +430,7 @@ public final class FirewallVpcFirewallCenLocalVpcArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param manualVswitchId The ID of the vSwitch specified when the routing mode is manual mode.
+         * @param manualVswitchId (String) The ID of the vSwitch specified when the routing mode is manual mode.
          * 
          * @return builder
          * 
@@ -461,7 +461,7 @@ public final class FirewallVpcFirewallCenLocalVpcArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param networkInstanceName The name of the network instance.
+         * @param networkInstanceName (String) The name of the network instance.
          * 
          * @return builder
          * 
@@ -472,7 +472,7 @@ public final class FirewallVpcFirewallCenLocalVpcArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param networkInstanceName The name of the network instance.
+         * @param networkInstanceName (String) The name of the network instance.
          * 
          * @return builder
          * 
@@ -482,7 +482,7 @@ public final class FirewallVpcFirewallCenLocalVpcArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param networkInstanceType The type of the network instance. Value: **VPC * *.
+         * @param networkInstanceType (String) The type of the network instance. Value: **VPC**.
          * 
          * @return builder
          * 
@@ -493,7 +493,7 @@ public final class FirewallVpcFirewallCenLocalVpcArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param networkInstanceType The type of the network instance. Value: **VPC * *.
+         * @param networkInstanceType (String) The type of the network instance. Value: **VPC**.
          * 
          * @return builder
          * 
@@ -503,7 +503,7 @@ public final class FirewallVpcFirewallCenLocalVpcArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param ownerId The UID of the Alibaba Cloud account to which the VPC belongs.
+         * @param ownerId (String) The UID of the Alibaba Cloud account to which the VPC belongs.
          * 
          * @return builder
          * 
@@ -514,7 +514,7 @@ public final class FirewallVpcFirewallCenLocalVpcArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param ownerId The UID of the Alibaba Cloud account to which the VPC belongs.
+         * @param ownerId (String) The UID of the Alibaba Cloud account to which the VPC belongs.
          * 
          * @return builder
          * 
@@ -524,7 +524,7 @@ public final class FirewallVpcFirewallCenLocalVpcArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param regionNo The region ID of the VPC.
+         * @param regionNo (String) The region ID of the VPC.
          * 
          * @return builder
          * 
@@ -535,7 +535,7 @@ public final class FirewallVpcFirewallCenLocalVpcArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param regionNo The region ID of the VPC.
+         * @param regionNo (String) The region ID of the VPC.
          * 
          * @return builder
          * 
@@ -545,7 +545,7 @@ public final class FirewallVpcFirewallCenLocalVpcArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param routeMode Routing mode,. Value:-auto: indicates automatic mode.-manual: indicates manual mode.
+         * @param routeMode (String) Routing mode,. Value:-auto: indicates automatic mode.-manual: indicates manual mode.
          * 
          * @return builder
          * 
@@ -556,7 +556,7 @@ public final class FirewallVpcFirewallCenLocalVpcArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param routeMode Routing mode,. Value:-auto: indicates automatic mode.-manual: indicates manual mode.
+         * @param routeMode (String) Routing mode,. Value:-auto: indicates automatic mode.-manual: indicates manual mode.
          * 
          * @return builder
          * 
@@ -566,7 +566,7 @@ public final class FirewallVpcFirewallCenLocalVpcArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param supportManualMode Whether routing mode supports manual mode. Value:-**1**: Supported.-**0**: Not supported.
+         * @param supportManualMode (String) Whether routing mode supports manual mode. Value:-**1**: Supported.-**0**: Not supported.
          * 
          * @return builder
          * 
@@ -577,7 +577,7 @@ public final class FirewallVpcFirewallCenLocalVpcArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param supportManualMode Whether routing mode supports manual mode. Value:-**1**: Supported.-**0**: Not supported.
+         * @param supportManualMode (String) Whether routing mode supports manual mode. Value:-**1**: Supported.-**0**: Not supported.
          * 
          * @return builder
          * 
@@ -587,7 +587,7 @@ public final class FirewallVpcFirewallCenLocalVpcArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param transitRouterId The ID of the CEN-TR instance.
+         * @param transitRouterId (String) The ID of the CEN-TR instance.
          * 
          * @return builder
          * 
@@ -598,7 +598,7 @@ public final class FirewallVpcFirewallCenLocalVpcArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param transitRouterId The ID of the CEN-TR instance.
+         * @param transitRouterId (String) The ID of the CEN-TR instance.
          * 
          * @return builder
          * 
@@ -608,7 +608,7 @@ public final class FirewallVpcFirewallCenLocalVpcArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param transitRouterType The version of the cloud enterprise network forwarding router (CEN-TR). Value:-**Basic**: Basic Edition.-**Enterprise**: Enterprise Edition.
+         * @param transitRouterType (String) The version of the cloud enterprise network forwarding router (CEN-TR). Value:-**Basic**: Basic Edition.-**Enterprise**: Enterprise Edition.
          * 
          * @return builder
          * 
@@ -619,7 +619,7 @@ public final class FirewallVpcFirewallCenLocalVpcArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param transitRouterType The version of the cloud enterprise network forwarding router (CEN-TR). Value:-**Basic**: Basic Edition.-**Enterprise**: Enterprise Edition.
+         * @param transitRouterType (String) The version of the cloud enterprise network forwarding router (CEN-TR). Value:-**Basic**: Basic Edition.-**Enterprise**: Enterprise Edition.
          * 
          * @return builder
          * 
@@ -660,7 +660,7 @@ public final class FirewallVpcFirewallCenLocalVpcArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param vpcId The ID of the VPC instance.
+         * @param vpcId (String) The ID of the VPC instance.
          * 
          * @return builder
          * 
@@ -671,7 +671,7 @@ public final class FirewallVpcFirewallCenLocalVpcArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param vpcId The ID of the VPC instance.
+         * @param vpcId (String) The ID of the VPC instance.
          * 
          * @return builder
          * 
@@ -681,7 +681,7 @@ public final class FirewallVpcFirewallCenLocalVpcArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param vpcName The instance name of the VPC.
+         * @param vpcName (String) The instance name of the VPC.
          * 
          * @return builder
          * 
@@ -692,7 +692,7 @@ public final class FirewallVpcFirewallCenLocalVpcArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param vpcName The instance name of the VPC.
+         * @param vpcName (String) The instance name of the VPC.
          * 
          * @return builder
          * 

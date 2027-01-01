@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.Cen.Outputs
     public sealed class GetInterRegionTrafficQosPoliciesPolicyResult
     {
         /// <summary>
-        /// The ID of the Inter Region Traffic Qos Policy.
+        /// (String) The ID of the Inter Region Traffic Qos Policy.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The description of the Inter Region Traffic Qos Policy.
+        /// (String) The description of the Inter Region Traffic Qos Policy.
         /// </summary>
         public readonly string InterRegionTrafficQosPolicyDescription;
         /// <summary>
-        /// The ID of the Inter Region Traffic Qos Policy.
+        /// (String) The ID of the Inter Region Traffic Qos Policy.
         /// </summary>
         public readonly string InterRegionTrafficQosPolicyId;
         /// <summary>
-        /// The name of the Inter Region Traffic Qos Policy.
+        /// (String) The name of the Inter Region Traffic Qos Policy.
         /// </summary>
         public readonly string InterRegionTrafficQosPolicyName;
         /// <summary>
-        /// The status of the traffic scheduling policy. Valid Value: `Creating`, `Active`, `Modifying`, `Deleting`, `Deleted`.
+        /// The status of the traffic scheduling policy. Valid Value: `Creating`, `Active`, `Modifying`, `Deleting`, `Deleted`. Valid values: `Creating`, `Active`, `Modifying`, `Deleting`, `Deleted`.
         /// </summary>
         public readonly string Status;
         /// <summary>

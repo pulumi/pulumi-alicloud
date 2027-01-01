@@ -10,6 +10,7 @@ from .get_service import *
 from .get_vpc_endpoint_connections import *
 from .get_vpc_endpoint_service_resources import *
 from .get_vpc_endpoint_service_users import *
+from .get_vpc_endpoint_service_zones import *
 from .get_vpc_endpoint_services import *
 from .get_vpc_endpoint_zones import *
 from .get_vpc_endpoints import *

@@ -69,7 +69,7 @@ namespace Pulumi.AliCloud.Esa
     public partial class UrlObservation : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Config Id
+        /// (Int) Config Id
         /// </summary>
         [Output("configId")]
         public Output<int> ConfigId { get; private set; } = null!;
@@ -165,7 +165,7 @@ namespace Pulumi.AliCloud.Esa
     public sealed class UrlObservationState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Config Id
+        /// (Int) Config Id
         /// </summary>
         [Input("configId")]
         public Input<int>? ConfigId { get; set; }

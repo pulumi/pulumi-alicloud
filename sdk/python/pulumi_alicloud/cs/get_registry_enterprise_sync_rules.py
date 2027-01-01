@@ -71,7 +71,7 @@ class GetRegistryEnterpriseSyncRulesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of matched Container Registry Enterprise Edition sync rules. Its element is a sync rule uuid.
+        (List) A list of matched Container Registry Enterprise Edition sync rules. Its element is a sync rule uuid.
         """
         return pulumi.get(self, "ids")
 
@@ -79,7 +79,7 @@ class GetRegistryEnterpriseSyncRulesResult:
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        ID of Container Registry Enterprise Edition local instance.
+        (String) ID of Container Registry Enterprise Edition local instance.
         """
         return pulumi.get(self, "instance_id")
 
@@ -92,7 +92,7 @@ class GetRegistryEnterpriseSyncRulesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of sync rule names.
+        (List) A list of sync rule names.
         """
         return pulumi.get(self, "names")
 
@@ -100,7 +100,7 @@ class GetRegistryEnterpriseSyncRulesResult:
     @pulumi.getter(name="namespaceName")
     def namespace_name(self) -> Optional[_builtins.str]:
         """
-        Name of Container Registry Enterprise Edition local namespace.
+        (String) Name of Container Registry Enterprise Edition local namespace.
         """
         return pulumi.get(self, "namespace_name")
 
@@ -113,7 +113,7 @@ class GetRegistryEnterpriseSyncRulesResult:
     @pulumi.getter(name="repoName")
     def repo_name(self) -> Optional[_builtins.str]:
         """
-        Name of Container Registry Enterprise Edition local repo.
+        (String) Name of Container Registry Enterprise Edition local repo.
         """
         return pulumi.get(self, "repo_name")
 
@@ -121,7 +121,7 @@ class GetRegistryEnterpriseSyncRulesResult:
     @pulumi.getter
     def rules(self) -> Sequence['outputs.GetRegistryEnterpriseSyncRulesRuleResult']:
         """
-        A list of matched Container Registry Enterprise Edition sync rules. Each element contains the following attributes:
+        A list of matched Container Registry Enterprise Edition sync rules.
         """
         return pulumi.get(self, "rules")
 
@@ -129,7 +129,7 @@ class GetRegistryEnterpriseSyncRulesResult:
     @pulumi.getter(name="targetInstanceId")
     def target_instance_id(self) -> Optional[_builtins.str]:
         """
-        ID of Container Registry Enterprise Edition target instance.
+        (String) ID of Container Registry Enterprise Edition target instance.
         """
         return pulumi.get(self, "target_instance_id")
 
@@ -163,7 +163,7 @@ def get_registry_enterprise_sync_rules(ids: Optional[Sequence[_builtins.str]] = 
     """
     This data source provides a list Container Registry Enterprise Edition sync rules on Alibaba Cloud.
 
-    > **NOTE:** Available in v1.90.0+
+    > **NOTE:** Available since v1.90.0+
 
     ## Example Usage
 
@@ -174,8 +174,8 @@ def get_registry_enterprise_sync_rules(ids: Optional[Sequence[_builtins.str]] = 
 
     # Declare the function
     my_sync_rules = alicloud.cs.get_registry_enterprise_sync_rules(instance_id="cri-xxx",
-        namespace_name="test-namespace",
-        repo_name="test-repo",
+        namespace_name="example-namespace",
+        repo_name="example-repo",
         target_instance_id="cri-yyy",
         name_regex="test-rule")
     pulumi.export("output", [__item.id for __item in typing.cast(typing.Iterable, my_sync_rules.rules)])
@@ -223,7 +223,7 @@ def get_registry_enterprise_sync_rules_output(ids: pulumi.Input[Optional[Sequenc
     """
     This data source provides a list Container Registry Enterprise Edition sync rules on Alibaba Cloud.
 
-    > **NOTE:** Available in v1.90.0+
+    > **NOTE:** Available since v1.90.0+
 
     ## Example Usage
 
@@ -234,8 +234,8 @@ def get_registry_enterprise_sync_rules_output(ids: pulumi.Input[Optional[Sequenc
 
     # Declare the function
     my_sync_rules = alicloud.cs.get_registry_enterprise_sync_rules(instance_id="cri-xxx",
-        namespace_name="test-namespace",
-        repo_name="test-repo",
+        namespace_name="example-namespace",
+        repo_name="example-repo",
         target_instance_id="cri-yyy",
         name_regex="test-rule")
     pulumi.export("output", [__item.id for __item in typing.cast(typing.Iterable, my_sync_rules.rules)])

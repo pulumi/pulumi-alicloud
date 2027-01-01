@@ -164,18 +164,22 @@ type GetInstanceTypesArgs struct {
 	InstanceChargeType *string `pulumi:"instanceChargeType"`
 	// Instance specifications. For more information, see instance Specification Family, or you can call the describe instance types interface to get the latest specification table.
 	InstanceType *string `pulumi:"instanceType"`
-	// Filter the results based on their family name. For example: 'ecs.n4'.
+	// Filter the results based on their family name. For example: `ecs.n4`.
 	InstanceTypeFamily *string `pulumi:"instanceTypeFamily"`
-	// If true, outdated instance types are included in the results. Default to false.
+	// If true, outdated instance types are included in the results. Default to `false`.
 	IsOutdated *bool `pulumi:"isOutdated"`
 	// Filter the result which is used to create a kubernetes cluster
 	// and managed kubernetes cluster. Optional Values: `Master` and `Worker`.
 	KubernetesNodeRole *string `pulumi:"kubernetesNodeRole"`
 	// Filter the results to a specific memory size in GB.
 	MemorySize *float64 `pulumi:"memorySize"`
-	// The minimum number of IPv6 addresses per ENI. **Note:** If an instance type supports fewer IPv6 addresses per ENI than the specified value, information about the instance type is not queried.
+	// The minimum number of IPv6 addresses per ENI.
+	//
+	// > **NOTE:** If an instance type supports fewer IPv6 addresses per ENI than the specified value, information about the instance type is not queried.
 	MinimumEniIpv6AddressQuantity *int `pulumi:"minimumEniIpv6AddressQuantity"`
-	// The minimum expected IPv4 address upper limit of a single ENI when querying instance specifications. **Note:** If an instance type supports fewer IPv4 addresses per ENI than the specified value, information about the instance type is not queried.
+	// The minimum expected IPv4 address upper limit of a single ENI when querying instance specifications.
+	//
+	// > **NOTE:** If an instance type supports fewer IPv4 addresses per ENI than the specified value, information about the instance type is not queried.
 	MinimumEniPrivateIpAddressQuantity *int `pulumi:"minimumEniPrivateIpAddressQuantity"`
 	// Filter the results by network type. Valid values: `Classic` and `Vpc`.
 	NetworkType *string `pulumi:"networkType"`
@@ -186,32 +190,33 @@ type GetInstanceTypesArgs struct {
 	// Filter the results by ECS spot type. Valid values: `NoSpot`, `SpotWithPriceLimit` and `SpotAsPriceGo`. Default to `NoSpot`.
 	SpotStrategy *string `pulumi:"spotStrategy"`
 	// Filter the results by system disk category. Valid values: `cloud`, `ephemeralSsd`, `cloudEssd`, `cloudEfficiency`, `cloudSsd`, `cloudEssdEntry`, `cloudAuto`.
-	// **NOTE**: Its default value `cloudEfficiency` has been removed from the version v1.150.0.
+	//
+	// > **NOTE:** Its default value `cloudEfficiency` has been removed from the version v1.150.0.
 	SystemDiskCategory *string `pulumi:"systemDiskCategory"`
 }
 
 // A collection of values returned by getInstanceTypes.
 type GetInstanceTypesResult struct {
 	AvailabilityZone *string `pulumi:"availabilityZone"`
-	// Number of CPU cores.
+	// (Int) Number of CPU cores.
 	CpuCoreCount *int `pulumi:"cpuCoreCount"`
-	// (Deprecated since v1.239.0) The maximum number of ENIs per instance. It sames as `eniQuantity`.
+	// (Int) The maximum number of ENIs per instance. It sames as `eniQuantity`.
 	EniAmount *int    `pulumi:"eniAmount"`
 	GpuAmount *int    `pulumi:"gpuAmount"`
 	GpuSpec   *string `pulumi:"gpuSpec"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of instance type IDs.
+	// (List) A list of instance type IDs.
 	Ids                []string `pulumi:"ids"`
 	ImageId            *string  `pulumi:"imageId"`
 	InstanceChargeType *string  `pulumi:"instanceChargeType"`
 	InstanceType       *string  `pulumi:"instanceType"`
 	InstanceTypeFamily *string  `pulumi:"instanceTypeFamily"`
-	// A list of image types. Each element contains the following attributes:
+	// A list of image types.
 	InstanceTypes      []GetInstanceTypesInstanceType `pulumi:"instanceTypes"`
 	IsOutdated         *bool                          `pulumi:"isOutdated"`
 	KubernetesNodeRole *string                        `pulumi:"kubernetesNodeRole"`
-	// Size of memory, measured in GB.
+	// (Float) Size of memory, measured in GB.
 	MemorySize                         *float64 `pulumi:"memorySize"`
 	MinimumEniIpv6AddressQuantity      *int     `pulumi:"minimumEniIpv6AddressQuantity"`
 	MinimumEniPrivateIpAddressQuantity *int     `pulumi:"minimumEniPrivateIpAddressQuantity"`
@@ -245,18 +250,22 @@ type GetInstanceTypesOutputArgs struct {
 	InstanceChargeType pulumi.StringPtrInput `pulumi:"instanceChargeType"`
 	// Instance specifications. For more information, see instance Specification Family, or you can call the describe instance types interface to get the latest specification table.
 	InstanceType pulumi.StringPtrInput `pulumi:"instanceType"`
-	// Filter the results based on their family name. For example: 'ecs.n4'.
+	// Filter the results based on their family name. For example: `ecs.n4`.
 	InstanceTypeFamily pulumi.StringPtrInput `pulumi:"instanceTypeFamily"`
-	// If true, outdated instance types are included in the results. Default to false.
+	// If true, outdated instance types are included in the results. Default to `false`.
 	IsOutdated pulumi.BoolPtrInput `pulumi:"isOutdated"`
 	// Filter the result which is used to create a kubernetes cluster
 	// and managed kubernetes cluster. Optional Values: `Master` and `Worker`.
 	KubernetesNodeRole pulumi.StringPtrInput `pulumi:"kubernetesNodeRole"`
 	// Filter the results to a specific memory size in GB.
 	MemorySize pulumi.Float64PtrInput `pulumi:"memorySize"`
-	// The minimum number of IPv6 addresses per ENI. **Note:** If an instance type supports fewer IPv6 addresses per ENI than the specified value, information about the instance type is not queried.
+	// The minimum number of IPv6 addresses per ENI.
+	//
+	// > **NOTE:** If an instance type supports fewer IPv6 addresses per ENI than the specified value, information about the instance type is not queried.
 	MinimumEniIpv6AddressQuantity pulumi.IntPtrInput `pulumi:"minimumEniIpv6AddressQuantity"`
-	// The minimum expected IPv4 address upper limit of a single ENI when querying instance specifications. **Note:** If an instance type supports fewer IPv4 addresses per ENI than the specified value, information about the instance type is not queried.
+	// The minimum expected IPv4 address upper limit of a single ENI when querying instance specifications.
+	//
+	// > **NOTE:** If an instance type supports fewer IPv4 addresses per ENI than the specified value, information about the instance type is not queried.
 	MinimumEniPrivateIpAddressQuantity pulumi.IntPtrInput `pulumi:"minimumEniPrivateIpAddressQuantity"`
 	// Filter the results by network type. Valid values: `Classic` and `Vpc`.
 	NetworkType pulumi.StringPtrInput `pulumi:"networkType"`
@@ -267,7 +276,8 @@ type GetInstanceTypesOutputArgs struct {
 	// Filter the results by ECS spot type. Valid values: `NoSpot`, `SpotWithPriceLimit` and `SpotAsPriceGo`. Default to `NoSpot`.
 	SpotStrategy pulumi.StringPtrInput `pulumi:"spotStrategy"`
 	// Filter the results by system disk category. Valid values: `cloud`, `ephemeralSsd`, `cloudEssd`, `cloudEfficiency`, `cloudSsd`, `cloudEssdEntry`, `cloudAuto`.
-	// **NOTE**: Its default value `cloudEfficiency` has been removed from the version v1.150.0.
+	//
+	// > **NOTE:** Its default value `cloudEfficiency` has been removed from the version v1.150.0.
 	SystemDiskCategory pulumi.StringPtrInput `pulumi:"systemDiskCategory"`
 }
 
@@ -294,12 +304,12 @@ func (o GetInstanceTypesResultOutput) AvailabilityZone() pulumi.StringPtrOutput 
 	return o.ApplyT(func(v GetInstanceTypesResult) *string { return v.AvailabilityZone }).(pulumi.StringPtrOutput)
 }
 
-// Number of CPU cores.
+// (Int) Number of CPU cores.
 func (o GetInstanceTypesResultOutput) CpuCoreCount() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetInstanceTypesResult) *int { return v.CpuCoreCount }).(pulumi.IntPtrOutput)
 }
 
-// (Deprecated since v1.239.0) The maximum number of ENIs per instance. It sames as `eniQuantity`.
+// (Int) The maximum number of ENIs per instance. It sames as `eniQuantity`.
 func (o GetInstanceTypesResultOutput) EniAmount() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetInstanceTypesResult) *int { return v.EniAmount }).(pulumi.IntPtrOutput)
 }
@@ -317,7 +327,7 @@ func (o GetInstanceTypesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceTypesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of instance type IDs.
+// (List) A list of instance type IDs.
 func (o GetInstanceTypesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetInstanceTypesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -338,7 +348,7 @@ func (o GetInstanceTypesResultOutput) InstanceTypeFamily() pulumi.StringPtrOutpu
 	return o.ApplyT(func(v GetInstanceTypesResult) *string { return v.InstanceTypeFamily }).(pulumi.StringPtrOutput)
 }
 
-// A list of image types. Each element contains the following attributes:
+// A list of image types.
 func (o GetInstanceTypesResultOutput) InstanceTypes() GetInstanceTypesInstanceTypeArrayOutput {
 	return o.ApplyT(func(v GetInstanceTypesResult) []GetInstanceTypesInstanceType { return v.InstanceTypes }).(GetInstanceTypesInstanceTypeArrayOutput)
 }
@@ -351,7 +361,7 @@ func (o GetInstanceTypesResultOutput) KubernetesNodeRole() pulumi.StringPtrOutpu
 	return o.ApplyT(func(v GetInstanceTypesResult) *string { return v.KubernetesNodeRole }).(pulumi.StringPtrOutput)
 }
 
-// Size of memory, measured in GB.
+// (Float) Size of memory, measured in GB.
 func (o GetInstanceTypesResultOutput) MemorySize() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v GetInstanceTypesResult) *float64 { return v.MemorySize }).(pulumi.Float64PtrOutput)
 }

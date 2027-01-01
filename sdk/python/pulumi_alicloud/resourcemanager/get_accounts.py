@@ -54,7 +54,7 @@ class GetAccountsResult:
     @pulumi.getter
     def accounts(self) -> Sequence['outputs.GetAccountsAccountResult']:
         """
-        A list of accounts. Each element contains the following attributes:
+        A list of accounts.
         """
         return pulumi.get(self, "accounts")
 
@@ -85,7 +85,7 @@ class GetAccountsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the member.
+        (String) The status of the member.
         """
         return pulumi.get(self, "status")
 
@@ -93,7 +93,7 @@ class GetAccountsResult:
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        (Available since v1.259.0) The tags that are added to the member.
+        (Map, Available since v1.259.0) The tags that are added to the member.
         """
         return pulumi.get(self, "tags")
 

@@ -100,7 +100,7 @@ export class Caster extends pulumi.CustomResource {
      */
     declare public readonly casterName: pulumi.Output<string | undefined>;
     /**
-     * Creation time.
+     * (String) Creation time.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -112,13 +112,11 @@ export class Caster extends pulumi.CustomResource {
      */
     declare public readonly domainName: pulumi.Output<string | undefined>;
     /**
-     * Guide station specification type. Value:
-     * - 0: Broadcast single type.
-     * - 1: General purpose.
+     * Guide station specification type. Supported values:
      */
     declare public readonly normType: pulumi.Output<number>;
     /**
-     * The paymen type of the resource
+     * The paymen type of the resource. Valid values: `PayAsYouGo`.
      */
     declare public readonly paymentType: pulumi.Output<string>;
     /**
@@ -166,9 +164,7 @@ export class Caster extends pulumi.CustomResource {
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * Transcoding configuration.
-     *
-     * JSON format string, Please capitalize the first letter of the internal field of the structure, hump format input. If this parameter is set to null, the transcoding configuration is cleared by default. If the transcoding template is null, an error is reported when the director starts.
+     * The transcoding configuration, in JSON format. The object contains the `casterTemplate` key, which specifies the transcoding template, for example `{"casterTemplate":"lpLd"}`. If this parameter is set to null, the transcoding configuration is cleared by default. If the transcoding template is null, an error is reported when the director starts.
      */
     declare public readonly transcodeConfig: pulumi.Output<string | undefined>;
     /**
@@ -286,7 +282,7 @@ export interface CasterState {
      */
     casterName?: pulumi.Input<string | undefined>;
     /**
-     * Creation time.
+     * (String) Creation time.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -298,13 +294,11 @@ export interface CasterState {
      */
     domainName?: pulumi.Input<string | undefined>;
     /**
-     * Guide station specification type. Value:
-     * - 0: Broadcast single type.
-     * - 1: General purpose.
+     * Guide station specification type. Supported values:
      */
     normType?: pulumi.Input<number | undefined>;
     /**
-     * The paymen type of the resource
+     * The paymen type of the resource. Valid values: `PayAsYouGo`.
      */
     paymentType?: pulumi.Input<string | undefined>;
     /**
@@ -352,9 +346,7 @@ export interface CasterState {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * Transcoding configuration.
-     *
-     * JSON format string, Please capitalize the first letter of the internal field of the structure, hump format input. If this parameter is set to null, the transcoding configuration is cleared by default. If the transcoding template is null, an error is reported when the director starts.
+     * The transcoding configuration, in JSON format. The object contains the `casterTemplate` key, which specifies the transcoding template, for example `{"casterTemplate":"lpLd"}`. If this parameter is set to null, the transcoding configuration is cleared by default. If the transcoding template is null, an error is reported when the director starts.
      */
     transcodeConfig?: pulumi.Input<string | undefined>;
     /**
@@ -408,13 +400,11 @@ export interface CasterArgs {
      */
     domainName?: pulumi.Input<string | undefined>;
     /**
-     * Guide station specification type. Value:
-     * - 0: Broadcast single type.
-     * - 1: General purpose.
+     * Guide station specification type. Supported values:
      */
     normType: pulumi.Input<number>;
     /**
-     * The paymen type of the resource
+     * The paymen type of the resource. Valid values: `PayAsYouGo`.
      */
     paymentType: pulumi.Input<string>;
     /**
@@ -462,9 +452,7 @@ export interface CasterArgs {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * Transcoding configuration.
-     *
-     * JSON format string, Please capitalize the first letter of the internal field of the structure, hump format input. If this parameter is set to null, the transcoding configuration is cleared by default. If the transcoding template is null, an error is reported when the director starts.
+     * The transcoding configuration, in JSON format. The object contains the `casterTemplate` key, which specifies the transcoding template, for example `{"casterTemplate":"lpLd"}`. If this parameter is set to null, the transcoding configuration is cleared by default. If the transcoding template is null, an error is reported when the director starts.
      */
     transcodeConfig?: pulumi.Input<string | undefined>;
     /**

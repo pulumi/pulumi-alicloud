@@ -59,18 +59,18 @@ namespace Pulumi.AliCloud
             set => _accountType.Set(value);
         }
 
-        private static readonly __Value<Pulumi.AliCloud.Config.Types.AssumeRole?> _assumeRole = new __Value<Pulumi.AliCloud.Config.Types.AssumeRole?>(() => __config.GetObject<Pulumi.AliCloud.Config.Types.AssumeRole>("assumeRole"));
-        public static Pulumi.AliCloud.Config.Types.AssumeRole? AssumeRole
-        {
-            get => _assumeRole.Get();
-            set => _assumeRole.Set(value);
-        }
-
         private static readonly __Value<Pulumi.AliCloud.Config.Types.AssumeRoleWithOidc?> _assumeRoleWithOidc = new __Value<Pulumi.AliCloud.Config.Types.AssumeRoleWithOidc?>(() => __config.GetObject<Pulumi.AliCloud.Config.Types.AssumeRoleWithOidc>("assumeRoleWithOidc"));
         public static Pulumi.AliCloud.Config.Types.AssumeRoleWithOidc? AssumeRoleWithOidc
         {
             get => _assumeRoleWithOidc.Get();
             set => _assumeRoleWithOidc.Set(value);
+        }
+
+        private static readonly __Value<ImmutableArray<Pulumi.AliCloud.Config.Types.AssumeRoles>> _assumeRoles = new __Value<ImmutableArray<Pulumi.AliCloud.Config.Types.AssumeRoles>>(() => __config.GetObject<ImmutableArray<Pulumi.AliCloud.Config.Types.AssumeRoles>>("assumeRoles"));
+        public static ImmutableArray<Pulumi.AliCloud.Config.Types.AssumeRoles> AssumeRoles
+        {
+            get => _assumeRoles.Get();
+            set => _assumeRoles.Set(value);
         }
 
         private static readonly __Value<int?> _clientConnectTimeout = new __Value<int?>(() => __config.GetInt32("clientConnectTimeout"));
@@ -286,27 +286,6 @@ namespace Pulumi.AliCloud
         public static class Types
         {
 
-             public class AssumeRole
-             {
-                public string? ExternalId { get; set; } = null!;
-            /// <summary>
-            /// The permissions applied when assuming a role. You cannot use, this policy to grant further permissions that are in excess to those of the, role that is being assumed.
-            /// </summary>
-                public string? Policy { get; set; } = null!;
-            /// <summary>
-            /// The ARN of a RAM role to assume prior to making API calls.
-            /// </summary>
-                public string RoleArn { get; set; }
-            /// <summary>
-            /// The time after which the established session for assuming role expires. Valid value range: [900-3600] seconds. Default to 0 (in this case Alicloud use own default value).
-            /// </summary>
-                public int? SessionExpiration { get; set; }
-            /// <summary>
-            /// The session name to use when assuming the role. If omitted, `Terraform` is passed to the AssumeRole call as session name.
-            /// </summary>
-                public string? SessionName { get; set; } = null!;
-            }
-
              public class AssumeRoleWithOidc
              {
             /// <summary>
@@ -331,9 +310,30 @@ namespace Pulumi.AliCloud
             /// </summary>
                 public string? RoleSessionName { get; set; } = null!;
             /// <summary>
-            /// The validity period of the STS token. Unit: seconds. Default value: 3600. Minimum value: 900. Maximum value: the value of the MaxSessionDuration parameter when creating a ram role.
+            /// The validity period of the STS token. Unit: seconds. Valid value range: 900 to 3600. Default value: 3600.
             /// </summary>
                 public int? SessionExpiration { get; set; }
+            }
+
+             public class AssumeRoles
+             {
+                public string? ExternalId { get; set; } = null!;
+            /// <summary>
+            /// The permissions applied when assuming a role. You cannot use, this policy to grant further permissions that are in excess to those of the, role that is being assumed.
+            /// </summary>
+                public string? Policy { get; set; } = null!;
+            /// <summary>
+            /// The ARN of a RAM role to assume prior to making API calls.
+            /// </summary>
+                public string? RoleArn { get; set; } = null!;
+            /// <summary>
+            /// The time after which the established session for assuming role expires. Valid value range: [900-3600] seconds. Default to 0 (in this case Alicloud use own default value).
+            /// </summary>
+                public int? SessionExpiration { get; set; }
+            /// <summary>
+            /// The session name to use when assuming the role. If omitted, `Terraform` is passed to the AssumeRole call as session name.
+            /// </summary>
+                public string? SessionName { get; set; } = null!;
             }
 
              public class Endpoints
@@ -718,8 +718,9 @@ namespace Pulumi.AliCloud
             /// </summary>
                 public string? Kms { get; set; } = null!;
             /// <summary>
-            /// Use this to override the default endpoint URL constructed from the `Region`. It's typically used to connect to custom R-KVStore endpoints.
+            /// Use this to override the default endpoint URL constructed from the `Region`. It's typically used to connect to custom R-KVStore endpoints. Deprecated: use `RKvstore` instead; this value still takes effect through the `RKvstore` fallback when `RKvstore` and `Redisa` are not set.
             /// </summary>
+                [Obsolete(@"Field 'kvstore' has been deprecated. Use 'r_kvstore' in the endpoints block instead.")]
                 public string? Kvstore { get; set; } = null!;
             /// <summary>
             /// Use this to override the default endpoint URL constructed from the `Region`. It's typically used to connect to custom Location Service endpoints.
@@ -794,9 +795,13 @@ namespace Pulumi.AliCloud
             /// </summary>
                 public string? Oss { get; set; } = null!;
             /// <summary>
-            /// Use this to override the default endpoint URL constructed from the `Region`. It's typically used to connect to custom Table Store endpoints.
+            /// Use this to override the endpoint of the Table Store data requests. The endpoint is used exactly as given, so a custom DNS, CNAME, or reverse proxy endpoint such as `ots-proxy.example.com:8443/api` keeps its scheme, port, and path and is not modified; an endpoint that already addresses one instance must simply point at that instance. Two forms identify a shared regional host and are expanded for each instance instead: an endpoint containing the `{instance}` placeholder, so `https://{instance}.ots.example.com:8443/api` is used as `https://myinstance.ots.example.com:8443/api` for the instance `Myinstance`, and the official regional shared host `{region}.ots.aliyuncs.com`, so `cn-hangzhou.ots.aliyuncs.com` is used as `myinstance.cn-hangzhou.ots.aliyuncs.com`. When this is not set, the endpoint is resolved from the `OTS_ENDPOINT` environment variable or the local endpoint file, and falls back to `{instance}.{region}.ots.aliyuncs.com` when neither provides one. Use `OtsOpenapi` to override the OTS openapi endpoint. Without it, the VPC attachment calls of `alicloud.ots.InstanceAttachment` fall back to this endpoint, and the instance lifecycle calls also fall back to it whenever it names a custom site and they sign with V4 (`SignVersion` default `V4` with `Ots` not overridden to `V1`; the legacy V1 chain has no such fallback), so a private deployment whose openapi is reachable only through the site keeps working with only `Ots` set; the two shared regional host forms described above — the `{instance}` template and the official regional shared host — address the data plane only, so they do not move the openapi, which keeps resolving its default `tablestore.{region}.aliyuncs.com` host. Set `OtsOpenapi` to move all instance openapi calls to one host. When this endpoint is used as the OTS openapi fallback, only the host and an optional port are accepted, so path, query, fragment, and userinfo components are rejected with an error.
             /// </summary>
                 public string? Ots { get; set; } = null!;
+            /// <summary>
+            /// Use this to override the endpoint of the OTS openapi requests, which are published under the `Tablestore` product code. It's typically used to connect to custom Table Store openapi endpoints. Only the host and an optional port are used, so a URL scheme is ignored, path, query, fragment, and userinfo components are rejected with an error, and an IPv4 or IPv6 endpoint is used unchanged without any instance name prefix. The same host-only rule applies when the endpoint is resolved from the `OTS_ENDPOINT` or `TABLESTORE_ENDPOINT` environment variables, the local endpoint file, or the `Ots` endpoint fallback, so those components are rejected there as well. The Table Store data requests use the `Ots` endpoint instead.
+            /// </summary>
+                public string? OtsOpenapi { get; set; } = null!;
             /// <summary>
             /// Use this to override the default endpoint URL constructed from the `Region`. It's typically used to connect to custom PolarDB endpoints.
             /// </summary>
@@ -826,7 +831,7 @@ namespace Pulumi.AliCloud
             /// </summary>
                 public string? Quotas { get; set; } = null!;
             /// <summary>
-            /// Use this to override the default endpoint URL constructed from the `Region`. It's typically used to connect to custom RKvstore endpoints.
+            /// Use this to override the default endpoint URL constructed from the `Region`. It's typically used to connect to custom R-KVStore endpoints. The deprecated `Kvstore` and `Redisa` keys are accepted aliases with lower precedence.
             /// </summary>
                 public string? RKvstore { get; set; } = null!;
             /// <summary>
@@ -838,8 +843,9 @@ namespace Pulumi.AliCloud
             /// </summary>
                 public string? Rds { get; set; } = null!;
             /// <summary>
-            /// Use this to override the default endpoint URL constructed from the `Region`. It's typically used to connect to custom redisa endpoints.
+            /// Use this to override the default endpoint URL constructed from the `Region`. It's typically used to connect to custom R-KVStore endpoints. Deprecated: use `RKvstore` instead; this value still takes effect through the `RKvstore` fallback when `RKvstore` is not set.
             /// </summary>
+                [Obsolete(@"Field 'redisa' has been deprecated. Use 'r_kvstore' in the endpoints block instead.")]
                 public string? Redisa { get; set; } = null!;
             /// <summary>
             /// Use this to override the default endpoint URL constructed from the `Region`. It's typically used to connect to custom resourcemanager endpoints.
@@ -968,8 +974,33 @@ namespace Pulumi.AliCloud
 
              public class SignVersion
              {
+            /// <summary>
+            /// Overrides the default request signature version for CMS calls.
+            /// </summary>
+                public string? Cms { get; set; } = null!;
+            /// <summary>
+            /// Default request signature version. V4 requires the physical signing region from provider configuration, the environment, or a CLI profile.
+            /// </summary>
+                public string? Default { get; set; } = null!;
+            /// <summary>
+            /// Overrides the default request signature version for ECS calls.
+            /// </summary>
+                public string? Ecs { get; set; } = null!;
+            /// <summary>
+            /// MNS data plane request signature version. The legacy HMAC-SHA1 signature is kept unless this is set to v4 (or sign_version.default = v4 is set); set v1 to opt the MNS data plane out of a default v4 selection.
+            /// </summary>
+                public string? Mns { get; set; } = null!;
+            /// <summary>
+            /// Overrides the default request signature version for NAS calls.
+            /// </summary>
+                public string? Nas { get; set; } = null!;
                 public string? Oss { get; set; } = null!;
+                public string? Ots { get; set; } = null!;
                 public string? Sls { get; set; } = null!;
+            /// <summary>
+            /// Overrides the default request signature version for the VPC calls made by the provider's own products (including the cross-product vswitch, route table, NAT gateway, VPN gateway and router interface lookups).
+            /// </summary>
+                public string? Vpc { get; set; } = null!;
             }
         }
     }

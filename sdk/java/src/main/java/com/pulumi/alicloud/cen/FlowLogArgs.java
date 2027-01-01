@@ -64,14 +64,14 @@ public final class FlowLogArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or **600 * *. Default value: **600 * *.
+     * The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or `600`. The default value is `600`.
      * 
      */
     @Import(name="interval")
     private @Nullable Output<Integer> interval;
 
     /**
-     * @return The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or **600 * *. Default value: **600 * *.
+     * @return The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or `600`. The default value is `600`.
      * 
      */
     public Optional<Output<Integer>> interval() {
@@ -126,7 +126,7 @@ public final class FlowLogArgs extends com.pulumi.resources.ResourceArgs {
     /**
      * The status of the flow log. Valid values:
      * - `Active`: started.
-     * - `InActive`: not started.
+     * - `Inactive`: not started.
      * 
      */
     @Import(name="status")
@@ -135,7 +135,7 @@ public final class FlowLogArgs extends com.pulumi.resources.ResourceArgs {
     /**
      * @return The status of the flow log. Valid values:
      * - `Active`: started.
-     * - `InActive`: not started.
+     * - `Inactive`: not started.
      * 
      */
     public Optional<Output<String>> status() {
@@ -289,7 +289,7 @@ public final class FlowLogArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param interval The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or **600 * *. Default value: **600 * *.
+         * @param interval The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or `600`. The default value is `600`.
          * 
          * @return builder
          * 
@@ -300,7 +300,7 @@ public final class FlowLogArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param interval The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or **600 * *. Default value: **600 * *.
+         * @param interval The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or `600`. The default value is `600`.
          * 
          * @return builder
          * 
@@ -375,7 +375,7 @@ public final class FlowLogArgs extends com.pulumi.resources.ResourceArgs {
         /**
          * @param status The status of the flow log. Valid values:
          * - `Active`: started.
-         * - `InActive`: not started.
+         * - `Inactive`: not started.
          * 
          * @return builder
          * 
@@ -388,7 +388,7 @@ public final class FlowLogArgs extends com.pulumi.resources.ResourceArgs {
         /**
          * @param status The status of the flow log. Valid values:
          * - `Active`: started.
-         * - `InActive`: not started.
+         * - `Inactive`: not started.
          * 
          * @return builder
          * 

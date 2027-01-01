@@ -14,51 +14,51 @@ namespace Pulumi.AliCloud.Ecs.Outputs
     public sealed class GetAutoSnapshotPoliciesPolicyResult
     {
         /// <summary>
-        /// The association type between the automatic snapshot policy and target resources.
+        /// (String) The association type between the automatic snapshot policy and target resources.
         /// </summary>
         public readonly string AssociationType;
         /// <summary>
-        /// The ID of the Auto Snapshot Policy.
+        /// (String) The ID of the Auto Snapshot Policy.
         /// </summary>
         public readonly string AutoSnapshotPolicyId;
         /// <summary>
-        /// The name of the automatic snapshot policy.
+        /// (String) The name of the automatic snapshot policy.
         /// </summary>
         public readonly string AutoSnapshotPolicyName;
         /// <summary>
-        /// The retention period of the snapshot copied across regions.
+        /// (Int) The retention period of the snapshot copied across regions.
         /// </summary>
         public readonly int CopiedSnapshotsRetentionDays;
         /// <summary>
-        /// The time when the automatic snapshot policy was created.
+        /// (String) The time when the automatic snapshot policy was created.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The number of disks to which the automatic snapshot policy is applied.
+        /// (Int) The number of disks to which the automatic snapshot policy is applied.
         /// </summary>
         public readonly int DiskNums;
         /// <summary>
-        /// Specifies whether to enable the system to automatically copy snapshots across regions.
+        /// (Bool) Specifies whether to enable the system to automatically copy snapshots across regions.
         /// </summary>
         public readonly bool EnableCrossRegionCopy;
         /// <summary>
-        /// The ID of the Auto Snapshot Policy.
+        /// (String) The ID of the Auto Snapshot Policy.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The total number of records.
+        /// (Int) The total number of records.
         /// </summary>
         public readonly int RecordTotal;
         /// <summary>
-        /// The region ID of the automatic snapshot policy.
+        /// (String) The region ID of the automatic snapshot policy.
         /// </summary>
         public readonly string RegionId;
         /// <summary>
-        /// The automatic snapshot repetition dates.
+        /// (List) The automatic snapshot repetition dates.
         /// </summary>
         public readonly ImmutableArray<string> RepeatWeekdays;
         /// <summary>
-        /// The snapshot retention time, and the unit of measurement is day.
+        /// (Int) The snapshot retention time, and the unit of measurement is day.
         /// </summary>
         public readonly int RetentionDays;
         /// <summary>
@@ -70,19 +70,19 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly ImmutableDictionary<string, string> Tags;
         /// <summary>
-        /// The destination region to which the snapshot is copied.
+        /// (List) The destination region to which the snapshot is copied.
         /// </summary>
         public readonly ImmutableArray<string> TargetCopyRegions;
         /// <summary>
-        /// The tags used to associate the automatic snapshot policy with ECS instances. Each element contains the following attributes:
+        /// The tags used to associate the automatic snapshot policy with ECS instances.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAutoSnapshotPoliciesPolicyTargetTagResult> TargetTags;
         /// <summary>
-        /// The automatic snapshot creation schedule, and the unit of measurement is hour.
+        /// (List) The automatic snapshot creation schedule, and the unit of measurement is hour.
         /// </summary>
         public readonly ImmutableArray<string> TimePoints;
         /// <summary>
-        /// The number of extended volumes on which this policy is enabled.
+        /// (Int) The number of extended volumes on which this policy is enabled.
         /// </summary>
         public readonly int VolumeNums;
 

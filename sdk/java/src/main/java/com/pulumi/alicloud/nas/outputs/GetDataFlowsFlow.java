@@ -12,22 +12,22 @@ import java.util.Objects;
 @CustomType
 public final class GetDataFlowsFlow {
     /**
-     * @return The time when Fileset was created. Executing the ISO8601 standard means that the return format is: &#39;yyyy-MM-ddTHH:mm:ssZ&#39;.
+     * @return (String) The time when Fileset was created. Executing the ISO8601 standard means that the return format is: &#39;yyyy-MM-ddTHH:mm:ssZ&#39;.
      * 
      */
     private String createTime;
     /**
-     * @return The ID of the Data Flow.
+     * @return (String) The ID of the Data Flow.
      * 
      */
     private String dataFlowId;
     /**
-     * @return The Description of data flow.
+     * @return (String) The Description of data flow.
      * 
      */
     private String description;
     /**
-     * @return Error message.
+     * @return (String) Error message.
      * 
      */
     private String errorMessage;
@@ -37,70 +37,70 @@ public final class GetDataFlowsFlow {
      */
     private String fileSystemId;
     /**
-     * @return The path of Fileset in the CPFS file system.
+     * @return (String) The path of Fileset in the CPFS file system.
      * 
      */
     private String fileSystemPath;
     /**
-     * @return Description of automatic update.
+     * @return (String) Description of automatic update.
      * 
      */
     private String fsetDescription;
     /**
-     * @return The ID of the Fileset.
+     * @return (String) The ID of the Fileset.
      * 
      */
     private String fsetId;
     /**
-     * @return The resource ID of the data flow. The value formats as `&lt;file_system_id&gt;:&lt;data_flow_id&gt;`.
+     * @return (String) The resource ID of the data flow. The value formats as `&lt;file_system_id&gt;:&lt;data_flow_id&gt;`.
      * 
      */
     private String id;
     /**
-     * @return The security protection type of the source storage.
+     * @return (String) The security protection type of the source storage.
      * 
      */
     private String sourceSecurityType;
     /**
-     * @return The access path of the source store. Format: `&lt;storage type&gt;://&lt;path&gt;`.
+     * @return (String) The access path of the source store. Format: `&lt;storage type&gt;://&lt;path&gt;`.
      * 
      */
     private String sourceStorage;
     /**
-     * @return The status of the Data flow.
+     * @return The status of the Data flow. Including: `Starting`, `Running`, `Updating`, `Deleting`, `Stopping`, `Stopped`, `Misconfigured`. Valid values: `Starting`, `Running`, `Stopped`, `Updating`, `Deleting`, `Stopping`, `Misconfigured`.
      * 
      */
     private String status;
     /**
-     * @return The maximum transmission bandwidth of data flow, unit: `MB/s`.
+     * @return (Int) The maximum transmission bandwidth of data flow, unit: `MB/s`.
      * 
      */
     private Integer throughput;
 
     private GetDataFlowsFlow() {}
     /**
-     * @return The time when Fileset was created. Executing the ISO8601 standard means that the return format is: &#39;yyyy-MM-ddTHH:mm:ssZ&#39;.
+     * @return (String) The time when Fileset was created. Executing the ISO8601 standard means that the return format is: &#39;yyyy-MM-ddTHH:mm:ssZ&#39;.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The ID of the Data Flow.
+     * @return (String) The ID of the Data Flow.
      * 
      */
     public String dataFlowId() {
         return this.dataFlowId;
     }
     /**
-     * @return The Description of data flow.
+     * @return (String) The Description of data flow.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return Error message.
+     * @return (String) Error message.
      * 
      */
     public String errorMessage() {
@@ -114,56 +114,56 @@ public final class GetDataFlowsFlow {
         return this.fileSystemId;
     }
     /**
-     * @return The path of Fileset in the CPFS file system.
+     * @return (String) The path of Fileset in the CPFS file system.
      * 
      */
     public String fileSystemPath() {
         return this.fileSystemPath;
     }
     /**
-     * @return Description of automatic update.
+     * @return (String) Description of automatic update.
      * 
      */
     public String fsetDescription() {
         return this.fsetDescription;
     }
     /**
-     * @return The ID of the Fileset.
+     * @return (String) The ID of the Fileset.
      * 
      */
     public String fsetId() {
         return this.fsetId;
     }
     /**
-     * @return The resource ID of the data flow. The value formats as `&lt;file_system_id&gt;:&lt;data_flow_id&gt;`.
+     * @return (String) The resource ID of the data flow. The value formats as `&lt;file_system_id&gt;:&lt;data_flow_id&gt;`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The security protection type of the source storage.
+     * @return (String) The security protection type of the source storage.
      * 
      */
     public String sourceSecurityType() {
         return this.sourceSecurityType;
     }
     /**
-     * @return The access path of the source store. Format: `&lt;storage type&gt;://&lt;path&gt;`.
+     * @return (String) The access path of the source store. Format: `&lt;storage type&gt;://&lt;path&gt;`.
      * 
      */
     public String sourceStorage() {
         return this.sourceStorage;
     }
     /**
-     * @return The status of the Data flow.
+     * @return The status of the Data flow. Including: `Starting`, `Running`, `Updating`, `Deleting`, `Stopping`, `Stopped`, `Misconfigured`. Valid values: `Starting`, `Running`, `Stopped`, `Updating`, `Deleting`, `Stopping`, `Misconfigured`.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The maximum transmission bandwidth of data flow, unit: `MB/s`.
+     * @return (Int) The maximum transmission bandwidth of data flow, unit: `MB/s`.
      * 
      */
     public Integer throughput() {

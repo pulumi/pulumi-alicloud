@@ -22,20 +22,21 @@ public final class GetRulesResult {
      */
     private String id;
     /**
-     * @return A list of SLB listener rules IDs.
+     * @return (List) A list of SLB listener rules IDs.
      * 
      */
     private List<String> ids;
+    private @Nullable String listenerProtocol;
     private String loadBalancerId;
     private @Nullable String nameRegex;
     /**
-     * @return A list of SLB listener rules names.
+     * @return (List) A list of SLB listener rules names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return A list of SLB listener rules. Each element contains the following attributes:
+     * @return A list of SLB listener rules.
      * 
      */
     private List<GetRulesSlbRule> slbRules;
@@ -52,11 +53,14 @@ public final class GetRulesResult {
         return this.id;
     }
     /**
-     * @return A list of SLB listener rules IDs.
+     * @return (List) A list of SLB listener rules IDs.
      * 
      */
     public List<String> ids() {
         return this.ids;
+    }
+    public Optional<String> listenerProtocol() {
+        return Optional.ofNullable(this.listenerProtocol);
     }
     public String loadBalancerId() {
         return this.loadBalancerId;
@@ -65,7 +69,7 @@ public final class GetRulesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of SLB listener rules names.
+     * @return (List) A list of SLB listener rules names.
      * 
      */
     public List<String> names() {
@@ -75,7 +79,7 @@ public final class GetRulesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of SLB listener rules. Each element contains the following attributes:
+     * @return A list of SLB listener rules.
      * 
      */
     public List<GetRulesSlbRule> slbRules() {
@@ -94,6 +98,7 @@ public final class GetRulesResult {
         private Integer frontendPort;
         private String id;
         private List<String> ids;
+        private @Nullable String listenerProtocol;
         private String loadBalancerId;
         private @Nullable String nameRegex;
         private List<String> names;
@@ -105,6 +110,7 @@ public final class GetRulesResult {
     	      this.frontendPort = defaults.frontendPort;
     	      this.id = defaults.id;
     	      this.ids = defaults.ids;
+    	      this.listenerProtocol = defaults.listenerProtocol;
     	      this.loadBalancerId = defaults.loadBalancerId;
     	      this.nameRegex = defaults.nameRegex;
     	      this.names = defaults.names;
@@ -138,6 +144,12 @@ public final class GetRulesResult {
         }
         public Builder ids(String... ids) {
             return ids(List.of(ids));
+        }
+        @CustomType.Setter
+        public Builder listenerProtocol(@Nullable String listenerProtocol) {
+
+            this.listenerProtocol = listenerProtocol;
+            return this;
         }
         @CustomType.Setter
         public Builder loadBalancerId(String loadBalancerId) {
@@ -186,6 +198,7 @@ public final class GetRulesResult {
             _resultValue.frontendPort = frontendPort;
             _resultValue.id = id;
             _resultValue.ids = ids;
+            _resultValue.listenerProtocol = listenerProtocol;
             _resultValue.loadBalancerId = loadBalancerId;
             _resultValue.nameRegex = nameRegex;
             _resultValue.names = names;

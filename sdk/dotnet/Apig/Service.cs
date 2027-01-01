@@ -56,7 +56,6 @@ namespace Pulumi.AliCloud.Apig
     ///         Vswitch = new AliCloud.Apig.Inputs.GatewayVswitchArgs
     ///         {
     ///             VswitchId = defaultvswitch.Id,
-    ///             Name = defaultvswitch.VswitchName,
     ///         },
     ///         ZoneConfig = new AliCloud.Apig.Inputs.GatewayZoneConfigArgs
     ///         {
@@ -113,7 +112,7 @@ namespace Pulumi.AliCloud.Apig
         public Output<ImmutableArray<string>> Addresses { get; private set; } = null!;
 
         /// <summary>
-        /// Creation timestamp.
+        /// (Int) Creation timestamp.
         /// </summary>
         [Output("createTimestamp")]
         public Output<int> CreateTimestamp { get; private set; } = null!;
@@ -143,7 +142,7 @@ namespace Pulumi.AliCloud.Apig
         public Output<Outputs.ServiceHealthCheckConfig> HealthCheckConfig { get; private set; } = null!;
 
         /// <summary>
-        /// Health status.
+        /// (String) Health status.
         /// </summary>
         [Output("healthStatus")]
         public Output<string> HealthStatus { get; private set; } = null!;
@@ -167,13 +166,13 @@ namespace Pulumi.AliCloud.Apig
         public Output<Outputs.ServiceOutlierDetectionConfig> OutlierDetectionConfig { get; private set; } = null!;
 
         /// <summary>
-        /// Outlier endpoints.
+        /// (List) Outlier endpoints.
         /// </summary>
         [Output("outlierEndpoints")]
         public Output<ImmutableArray<string>> OutlierEndpoints { get; private set; } = null!;
 
         /// <summary>
-        /// Port information derived by the gateway. Each element contains:
+        /// Port information derived by the gateway.
         /// </summary>
         [Output("ports")]
         public Output<ImmutableArray<Outputs.ServicePort>> Ports { get; private set; } = null!;
@@ -199,13 +198,13 @@ namespace Pulumi.AliCloud.Apig
         public Output<string> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// Runtime detail error code.
+        /// (String) Runtime detail error code.
         /// </summary>
         [Output("runtimeDetailErrorCode")]
         public Output<string> RuntimeDetailErrorCode { get; private set; } = null!;
 
         /// <summary>
-        /// Runtime detail status.
+        /// (String) Runtime detail status.
         /// </summary>
         [Output("runtimeDetailStatus")]
         public Output<string> RuntimeDetailStatus { get; private set; } = null!;
@@ -226,16 +225,22 @@ namespace Pulumi.AliCloud.Apig
         public Output<string?> SourceType { get; private set; } = null!;
 
         /// <summary>
-        /// Unhealthy endpoints.
+        /// (List) Unhealthy endpoints.
         /// </summary>
         [Output("unhealthyEndpoints")]
         public Output<ImmutableArray<string>> UnhealthyEndpoints { get; private set; } = null!;
 
         /// <summary>
-        /// Update timestamp.
+        /// (Int) Update timestamp.
         /// </summary>
         [Output("updateTimestamp")]
         public Output<int> UpdateTimestamp { get; private set; } = null!;
+
+        /// <summary>
+        /// Specifies whether to access the backend service through your VPC. When set to `True`, the service accesses backend services through your VPC; when set to `False`, it uses the shared gateway egress. If omitted when the service is created, the default value depends on the service source type; if the API does not return this value, the provider records `False` and the service keeps the historical egress rule. For an existing service, omitting or removing this argument keeps the current setting; set it explicitly to `True` or `False` to change it.
+        /// </summary>
+        [Output("useSocks5Proxy")]
+        public Output<bool> UseSocks5Proxy { get; private set; } = null!;
 
 
         /// <summary>
@@ -378,6 +383,12 @@ namespace Pulumi.AliCloud.Apig
         [Input("sourceType")]
         public Input<string>? SourceType { get; set; }
 
+        /// <summary>
+        /// Specifies whether to access the backend service through your VPC. When set to `True`, the service accesses backend services through your VPC; when set to `False`, it uses the shared gateway egress. If omitted when the service is created, the default value depends on the service source type; if the API does not return this value, the provider records `False` and the service keeps the historical egress rule. For an existing service, omitting or removing this argument keeps the current setting; set it explicitly to `True` or `False` to change it.
+        /// </summary>
+        [Input("useSocks5Proxy")]
+        public Input<bool>? UseSocks5Proxy { get; set; }
+
         public ServiceArgs()
         {
         }
@@ -399,7 +410,7 @@ namespace Pulumi.AliCloud.Apig
         }
 
         /// <summary>
-        /// Creation timestamp.
+        /// (Int) Creation timestamp.
         /// </summary>
         [Input("createTimestamp")]
         public Input<int>? CreateTimestamp { get; set; }
@@ -435,7 +446,7 @@ namespace Pulumi.AliCloud.Apig
         public Input<Inputs.ServiceHealthCheckConfigGetArgs>? HealthCheckConfig { get; set; }
 
         /// <summary>
-        /// Health status.
+        /// (String) Health status.
         /// </summary>
         [Input("healthStatus")]
         public Input<string>? HealthStatus { get; set; }
@@ -462,7 +473,7 @@ namespace Pulumi.AliCloud.Apig
         private InputList<string>? _outlierEndpoints;
 
         /// <summary>
-        /// Outlier endpoints.
+        /// (List) Outlier endpoints.
         /// </summary>
         public InputList<string> OutlierEndpoints
         {
@@ -474,7 +485,7 @@ namespace Pulumi.AliCloud.Apig
         private InputList<Inputs.ServicePortGetArgs>? _ports;
 
         /// <summary>
-        /// Port information derived by the gateway. Each element contains:
+        /// Port information derived by the gateway.
         /// </summary>
         public InputList<Inputs.ServicePortGetArgs> Ports
         {
@@ -503,13 +514,13 @@ namespace Pulumi.AliCloud.Apig
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// Runtime detail error code.
+        /// (String) Runtime detail error code.
         /// </summary>
         [Input("runtimeDetailErrorCode")]
         public Input<string>? RuntimeDetailErrorCode { get; set; }
 
         /// <summary>
-        /// Runtime detail status.
+        /// (String) Runtime detail status.
         /// </summary>
         [Input("runtimeDetailStatus")]
         public Input<string>? RuntimeDetailStatus { get; set; }
@@ -533,7 +544,7 @@ namespace Pulumi.AliCloud.Apig
         private InputList<string>? _unhealthyEndpoints;
 
         /// <summary>
-        /// Unhealthy endpoints.
+        /// (List) Unhealthy endpoints.
         /// </summary>
         public InputList<string> UnhealthyEndpoints
         {
@@ -542,10 +553,16 @@ namespace Pulumi.AliCloud.Apig
         }
 
         /// <summary>
-        /// Update timestamp.
+        /// (Int) Update timestamp.
         /// </summary>
         [Input("updateTimestamp")]
         public Input<int>? UpdateTimestamp { get; set; }
+
+        /// <summary>
+        /// Specifies whether to access the backend service through your VPC. When set to `True`, the service accesses backend services through your VPC; when set to `False`, it uses the shared gateway egress. If omitted when the service is created, the default value depends on the service source type; if the API does not return this value, the provider records `False` and the service keeps the historical egress rule. For an existing service, omitting or removing this argument keeps the current setting; set it explicitly to `True` or `False` to change it.
+        /// </summary>
+        [Input("useSocks5Proxy")]
+        public Input<bool>? UseSocks5Proxy { get; set; }
 
         public ServiceState()
         {

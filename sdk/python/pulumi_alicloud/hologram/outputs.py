@@ -52,12 +52,12 @@ class InstanceEndpoint(dict):
                  vpc_instance_id: Optional[_builtins.str] = None,
                  vswitch_id: Optional[_builtins.str] = None):
         """
-        :param _builtins.str alternative_endpoints: Some old instances have both AnyTunnel and SingleTunnel enabled. When switching from AnyTunnel to SingleTunnel, the endpoints of both are retained. Therefore, one more field is required to store the Endpoint.
-        :param _builtins.bool enabled: Whether to turn on the network.
-        :param _builtins.str endpoint: Domain name.
+        :param _builtins.str alternative_endpoints: (String) Some old instances have both AnyTunnel and SingleTunnel enabled. When switching from AnyTunnel to SingleTunnel, the endpoints of both are retained. Therefore, one more field is required to store the Endpoint.
+        :param _builtins.bool enabled: (Bool) Whether to turn on the network.
+        :param _builtins.str endpoint: (String) Domain name.
         :param _builtins.str type: The network type.
         :param _builtins.str vpc_id: VPC primary key.
-        :param _builtins.str vpc_instance_id: The vpc instance ID.
+        :param _builtins.str vpc_instance_id: (String) The vpc instance ID.
         :param _builtins.str vswitch_id: The ID of the virtual switch.
         """
         if alternative_endpoints is not None:
@@ -79,7 +79,7 @@ class InstanceEndpoint(dict):
     @pulumi.getter(name="alternativeEndpoints")
     def alternative_endpoints(self) -> Optional[_builtins.str]:
         """
-        Some old instances have both AnyTunnel and SingleTunnel enabled. When switching from AnyTunnel to SingleTunnel, the endpoints of both are retained. Therefore, one more field is required to store the Endpoint.
+        (String) Some old instances have both AnyTunnel and SingleTunnel enabled. When switching from AnyTunnel to SingleTunnel, the endpoints of both are retained. Therefore, one more field is required to store the Endpoint.
         """
         return pulumi.get(self, "alternative_endpoints")
 
@@ -87,7 +87,7 @@ class InstanceEndpoint(dict):
     @pulumi.getter
     def enabled(self) -> Optional[_builtins.bool]:
         """
-        Whether to turn on the network.
+        (Bool) Whether to turn on the network.
         """
         return pulumi.get(self, "enabled")
 
@@ -95,7 +95,7 @@ class InstanceEndpoint(dict):
     @pulumi.getter
     def endpoint(self) -> Optional[_builtins.str]:
         """
-        Domain name.
+        (String) Domain name.
         """
         return pulumi.get(self, "endpoint")
 
@@ -119,7 +119,7 @@ class InstanceEndpoint(dict):
     @pulumi.getter(name="vpcInstanceId")
     def vpc_instance_id(self) -> Optional[_builtins.str]:
         """
-        The vpc instance ID.
+        (String) The vpc instance ID.
         """
         return pulumi.get(self, "vpc_instance_id")
 

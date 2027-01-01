@@ -38,7 +38,7 @@ class V3CustomDomainArgs:
         :param pulumi.Input[_builtins.str] certificate_id: The ID of an SSL certificate managed by SSL Certificates Service (CAS). When set, the provider resolves the certificate and private key from the referenced SSL certificate and binds them as the HTTPS certificate for the custom domain, so that a certificate managed in SSL Certificates Service can be referenced without pasting the PEM material. It conflicts with `cert_config.0.certificate` and `cert_config.0.private_key`. The resolved private key is never persisted to state.
         :param pulumi.Input['V3CustomDomainCorsConfigArgs'] cors_config: Cross-Origin Resource Sharing (CORS) configuration, used to control which origins can access resources under the custom domain. See `cors_config` below.
         :param pulumi.Input[_builtins.str] custom_domain_name: The name of the resource
-        :param pulumi.Input[_builtins.str] protocol: The protocol type supported by the domain name. HTTP: only HTTP protocol is supported. HTTPS: only HTTPS is supported. HTTP,HTTPS: Supports HTTP and HTTPS protocols.
+        :param pulumi.Input[_builtins.str] protocol: The protocol type supported by the domain name. HTTP: only HTTP protocol is supported. HTTPS: only HTTPS is supported. HTTP,HTTPS: Supports HTTP and HTTPS protocols. Valid values: `HTTP`, `HTTPS`, `HTTP,HTTPS`.
         :param pulumi.Input['V3CustomDomainRouteConfigArgs'] route_config: Route matching rule configuration See `route_config` below.
         :param pulumi.Input['V3CustomDomainTlsConfigArgs'] tls_config: TLS configuration information See `tls_config` below.
         :param pulumi.Input['V3CustomDomainWafConfigArgs'] waf_config: Web application firewall configuration information See `waf_config` below.
@@ -126,7 +126,7 @@ class V3CustomDomainArgs:
     @pulumi.getter
     def protocol(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The protocol type supported by the domain name. HTTP: only HTTP protocol is supported. HTTPS: only HTTPS is supported. HTTP,HTTPS: Supports HTTP and HTTPS protocols.
+        The protocol type supported by the domain name. HTTP: only HTTP protocol is supported. HTTPS: only HTTPS is supported. HTTP,HTTPS: Supports HTTP and HTTPS protocols. Valid values: `HTTP`, `HTTPS`, `HTTP,HTTPS`.
         """
         return pulumi.get(self, "protocol")
 
@@ -191,18 +191,18 @@ class _V3CustomDomainState:
         """
         Input properties used for looking up and filtering V3CustomDomain resources.
 
-        :param pulumi.Input[_builtins.str] account_id: The ID of your Alibaba Cloud account (primary account).
-        :param pulumi.Input[_builtins.str] api_version: API version of Function Compute.
+        :param pulumi.Input[_builtins.str] account_id: (String) The ID of your Alibaba Cloud account (primary account).
+        :param pulumi.Input[_builtins.str] api_version: (String) API version of Function Compute.
         :param pulumi.Input['V3CustomDomainAuthConfigArgs'] auth_config: Permission authentication configuration See `auth_config` below.
         :param pulumi.Input['V3CustomDomainCertConfigArgs'] cert_config: HTTPS certificate information See `cert_config` below.
         :param pulumi.Input[_builtins.str] certificate_id: The ID of an SSL certificate managed by SSL Certificates Service (CAS). When set, the provider resolves the certificate and private key from the referenced SSL certificate and binds them as the HTTPS certificate for the custom domain, so that a certificate managed in SSL Certificates Service can be referenced without pasting the PEM material. It conflicts with `cert_config.0.certificate` and `cert_config.0.private_key`. The resolved private key is never persisted to state.
         :param pulumi.Input['V3CustomDomainCorsConfigArgs'] cors_config: Cross-Origin Resource Sharing (CORS) configuration, used to control which origins can access resources under the custom domain. See `cors_config` below.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource.
         :param pulumi.Input[_builtins.str] custom_domain_name: The name of the resource
-        :param pulumi.Input[_builtins.str] last_modified_time: The last time the custom domain name was Updated.
-        :param pulumi.Input[_builtins.str] protocol: The protocol type supported by the domain name. HTTP: only HTTP protocol is supported. HTTPS: only HTTPS is supported. HTTP,HTTPS: Supports HTTP and HTTPS protocols.
+        :param pulumi.Input[_builtins.str] last_modified_time: (String) The last time the custom domain name was Updated.
+        :param pulumi.Input[_builtins.str] protocol: The protocol type supported by the domain name. HTTP: only HTTP protocol is supported. HTTPS: only HTTPS is supported. HTTP,HTTPS: Supports HTTP and HTTPS protocols. Valid values: `HTTP`, `HTTPS`, `HTTP,HTTPS`.
         :param pulumi.Input['V3CustomDomainRouteConfigArgs'] route_config: Route matching rule configuration See `route_config` below.
-        :param pulumi.Input[_builtins.str] subdomain_count: Number of subdomains.
+        :param pulumi.Input[_builtins.str] subdomain_count: (String) Number of subdomains.
         :param pulumi.Input['V3CustomDomainTlsConfigArgs'] tls_config: TLS configuration information See `tls_config` below.
         :param pulumi.Input['V3CustomDomainWafConfigArgs'] waf_config: Web application firewall configuration information See `waf_config` below.
         """
@@ -239,7 +239,7 @@ class _V3CustomDomainState:
     @pulumi.getter(name="accountId")
     def account_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of your Alibaba Cloud account (primary account).
+        (String) The ID of your Alibaba Cloud account (primary account).
         """
         return pulumi.get(self, "account_id")
 
@@ -251,7 +251,7 @@ class _V3CustomDomainState:
     @pulumi.getter(name="apiVersion")
     def api_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        API version of Function Compute.
+        (String) API version of Function Compute.
         """
         return pulumi.get(self, "api_version")
 
@@ -311,7 +311,7 @@ class _V3CustomDomainState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -335,7 +335,7 @@ class _V3CustomDomainState:
     @pulumi.getter(name="lastModifiedTime")
     def last_modified_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The last time the custom domain name was Updated.
+        (String) The last time the custom domain name was Updated.
         """
         return pulumi.get(self, "last_modified_time")
 
@@ -347,7 +347,7 @@ class _V3CustomDomainState:
     @pulumi.getter
     def protocol(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The protocol type supported by the domain name. HTTP: only HTTP protocol is supported. HTTPS: only HTTPS is supported. HTTP,HTTPS: Supports HTTP and HTTPS protocols.
+        The protocol type supported by the domain name. HTTP: only HTTP protocol is supported. HTTPS: only HTTPS is supported. HTTP,HTTPS: Supports HTTP and HTTPS protocols. Valid values: `HTTP`, `HTTPS`, `HTTP,HTTPS`.
         """
         return pulumi.get(self, "protocol")
 
@@ -371,7 +371,7 @@ class _V3CustomDomainState:
     @pulumi.getter(name="subdomainCount")
     def subdomain_count(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Number of subdomains.
+        (String) Number of subdomains.
         """
         return pulumi.get(self, "subdomain_count")
 
@@ -658,7 +658,7 @@ class V3CustomDomain(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] certificate_id: The ID of an SSL certificate managed by SSL Certificates Service (CAS). When set, the provider resolves the certificate and private key from the referenced SSL certificate and binds them as the HTTPS certificate for the custom domain, so that a certificate managed in SSL Certificates Service can be referenced without pasting the PEM material. It conflicts with `cert_config.0.certificate` and `cert_config.0.private_key`. The resolved private key is never persisted to state.
         :param pulumi.Input[Union['V3CustomDomainCorsConfigArgs', 'V3CustomDomainCorsConfigArgsDict', 'outputs.V3CustomDomainCorsConfig']] cors_config: Cross-Origin Resource Sharing (CORS) configuration, used to control which origins can access resources under the custom domain. See `cors_config` below.
         :param pulumi.Input[_builtins.str] custom_domain_name: The name of the resource
-        :param pulumi.Input[_builtins.str] protocol: The protocol type supported by the domain name. HTTP: only HTTP protocol is supported. HTTPS: only HTTPS is supported. HTTP,HTTPS: Supports HTTP and HTTPS protocols.
+        :param pulumi.Input[_builtins.str] protocol: The protocol type supported by the domain name. HTTP: only HTTP protocol is supported. HTTPS: only HTTPS is supported. HTTP,HTTPS: Supports HTTP and HTTPS protocols. Valid values: `HTTP`, `HTTPS`, `HTTP,HTTPS`.
         :param pulumi.Input[Union['V3CustomDomainRouteConfigArgs', 'V3CustomDomainRouteConfigArgsDict', 'outputs.V3CustomDomainRouteConfig']] route_config: Route matching rule configuration See `route_config` below.
         :param pulumi.Input[Union['V3CustomDomainTlsConfigArgs', 'V3CustomDomainTlsConfigArgsDict', 'outputs.V3CustomDomainTlsConfig']] tls_config: TLS configuration information See `tls_config` below.
         :param pulumi.Input[Union['V3CustomDomainWafConfigArgs', 'V3CustomDomainWafConfigArgsDict', 'outputs.V3CustomDomainWafConfig']] waf_config: Web application firewall configuration information See `waf_config` below.
@@ -978,18 +978,18 @@ class V3CustomDomain(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] account_id: The ID of your Alibaba Cloud account (primary account).
-        :param pulumi.Input[_builtins.str] api_version: API version of Function Compute.
+        :param pulumi.Input[_builtins.str] account_id: (String) The ID of your Alibaba Cloud account (primary account).
+        :param pulumi.Input[_builtins.str] api_version: (String) API version of Function Compute.
         :param pulumi.Input[Union['V3CustomDomainAuthConfigArgs', 'V3CustomDomainAuthConfigArgsDict', 'outputs.V3CustomDomainAuthConfig']] auth_config: Permission authentication configuration See `auth_config` below.
         :param pulumi.Input[Union['V3CustomDomainCertConfigArgs', 'V3CustomDomainCertConfigArgsDict', 'outputs.V3CustomDomainCertConfig']] cert_config: HTTPS certificate information See `cert_config` below.
         :param pulumi.Input[_builtins.str] certificate_id: The ID of an SSL certificate managed by SSL Certificates Service (CAS). When set, the provider resolves the certificate and private key from the referenced SSL certificate and binds them as the HTTPS certificate for the custom domain, so that a certificate managed in SSL Certificates Service can be referenced without pasting the PEM material. It conflicts with `cert_config.0.certificate` and `cert_config.0.private_key`. The resolved private key is never persisted to state.
         :param pulumi.Input[Union['V3CustomDomainCorsConfigArgs', 'V3CustomDomainCorsConfigArgsDict', 'outputs.V3CustomDomainCorsConfig']] cors_config: Cross-Origin Resource Sharing (CORS) configuration, used to control which origins can access resources under the custom domain. See `cors_config` below.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource.
         :param pulumi.Input[_builtins.str] custom_domain_name: The name of the resource
-        :param pulumi.Input[_builtins.str] last_modified_time: The last time the custom domain name was Updated.
-        :param pulumi.Input[_builtins.str] protocol: The protocol type supported by the domain name. HTTP: only HTTP protocol is supported. HTTPS: only HTTPS is supported. HTTP,HTTPS: Supports HTTP and HTTPS protocols.
+        :param pulumi.Input[_builtins.str] last_modified_time: (String) The last time the custom domain name was Updated.
+        :param pulumi.Input[_builtins.str] protocol: The protocol type supported by the domain name. HTTP: only HTTP protocol is supported. HTTPS: only HTTPS is supported. HTTP,HTTPS: Supports HTTP and HTTPS protocols. Valid values: `HTTP`, `HTTPS`, `HTTP,HTTPS`.
         :param pulumi.Input[Union['V3CustomDomainRouteConfigArgs', 'V3CustomDomainRouteConfigArgsDict', 'outputs.V3CustomDomainRouteConfig']] route_config: Route matching rule configuration See `route_config` below.
-        :param pulumi.Input[_builtins.str] subdomain_count: Number of subdomains.
+        :param pulumi.Input[_builtins.str] subdomain_count: (String) Number of subdomains.
         :param pulumi.Input[Union['V3CustomDomainTlsConfigArgs', 'V3CustomDomainTlsConfigArgsDict', 'outputs.V3CustomDomainTlsConfig']] tls_config: TLS configuration information See `tls_config` below.
         :param pulumi.Input[Union['V3CustomDomainWafConfigArgs', 'V3CustomDomainWafConfigArgsDict', 'outputs.V3CustomDomainWafConfig']] waf_config: Web application firewall configuration information See `waf_config` below.
         """
@@ -1051,7 +1051,7 @@ class V3CustomDomain(pulumi.CustomResource):
     @pulumi.getter(name="accountId")
     def account_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of your Alibaba Cloud account (primary account).
+        (String) The ID of your Alibaba Cloud account (primary account).
         """
         return pulumi.get(self, "account_id")
 
@@ -1059,7 +1059,7 @@ class V3CustomDomain(pulumi.CustomResource):
     @pulumi.getter(name="apiVersion")
     def api_version(self) -> pulumi.Output[_builtins.str]:
         """
-        API version of Function Compute.
+        (String) API version of Function Compute.
         """
         return pulumi.get(self, "api_version")
 
@@ -1099,7 +1099,7 @@ class V3CustomDomain(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -1115,7 +1115,7 @@ class V3CustomDomain(pulumi.CustomResource):
     @pulumi.getter(name="lastModifiedTime")
     def last_modified_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The last time the custom domain name was Updated.
+        (String) The last time the custom domain name was Updated.
         """
         return pulumi.get(self, "last_modified_time")
 
@@ -1123,7 +1123,7 @@ class V3CustomDomain(pulumi.CustomResource):
     @pulumi.getter
     def protocol(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The protocol type supported by the domain name. HTTP: only HTTP protocol is supported. HTTPS: only HTTPS is supported. HTTP,HTTPS: Supports HTTP and HTTPS protocols.
+        The protocol type supported by the domain name. HTTP: only HTTP protocol is supported. HTTPS: only HTTPS is supported. HTTP,HTTPS: Supports HTTP and HTTPS protocols. Valid values: `HTTP`, `HTTPS`, `HTTP,HTTPS`.
         """
         return pulumi.get(self, "protocol")
 
@@ -1139,7 +1139,7 @@ class V3CustomDomain(pulumi.CustomResource):
     @pulumi.getter(name="subdomainCount")
     def subdomain_count(self) -> pulumi.Output[_builtins.str]:
         """
-        Number of subdomains.
+        (String) Number of subdomains.
         """
         return pulumi.get(self, "subdomain_count")
 

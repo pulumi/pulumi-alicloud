@@ -18,7 +18,7 @@ namespace Pulumi.AliCloud.Sls.Outputs
         /// </summary>
         public readonly int FromTime;
         /// <summary>
-        /// The syntax type used for data transformation.
+        /// The syntax type used for data transformation. Valid values: `SPL`.
         /// </summary>
         public readonly string Lang;
         /// <summary>

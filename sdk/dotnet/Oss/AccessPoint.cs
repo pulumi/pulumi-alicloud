@@ -92,10 +92,10 @@ namespace Pulumi.AliCloud.Oss
         /// Configuration of Access Point Blocking Public Access See `PublicAccessBlockConfiguration` below.
         /// </summary>
         [Output("publicAccessBlockConfiguration")]
-        public Output<Outputs.AccessPointPublicAccessBlockConfiguration?> PublicAccessBlockConfiguration { get; private set; } = null!;
+        public Output<Outputs.AccessPointPublicAccessBlockConfiguration> PublicAccessBlockConfiguration { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -219,7 +219,7 @@ namespace Pulumi.AliCloud.Oss
         public Input<Inputs.AccessPointPublicAccessBlockConfigurationGetArgs>? PublicAccessBlockConfiguration { get; set; }
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

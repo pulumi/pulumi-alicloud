@@ -13,6 +13,8 @@ import (
 
 // This data source provides the Function Compute triggers of the current Alibaba Cloud user.
 //
+// > **NOTE:** Available since v1.17.0+.
+//
 // ## Example Usage
 //
 // ```go
@@ -70,14 +72,14 @@ type GetTriggersResult struct {
 	FunctionName string `pulumi:"functionName"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of FC triggers ids.
+	// (List) A list of FC triggers ids.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of FC triggers names.
+	// (List) A list of FC triggers names.
 	Names       []string `pulumi:"names"`
 	OutputFile  *string  `pulumi:"outputFile"`
 	ServiceName string   `pulumi:"serviceName"`
-	// A list of FC triggers. Each element contains the following attributes:
+	// A list of FC triggers.
 	Triggers []GetTriggersTrigger `pulumi:"triggers"`
 }
 
@@ -128,7 +130,7 @@ func (o GetTriggersResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTriggersResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of FC triggers ids.
+// (List) A list of FC triggers ids.
 func (o GetTriggersResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetTriggersResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -137,7 +139,7 @@ func (o GetTriggersResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetTriggersResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of FC triggers names.
+// (List) A list of FC triggers names.
 func (o GetTriggersResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetTriggersResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -150,7 +152,7 @@ func (o GetTriggersResultOutput) ServiceName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTriggersResult) string { return v.ServiceName }).(pulumi.StringOutput)
 }
 
-// A list of FC triggers. Each element contains the following attributes:
+// A list of FC triggers.
 func (o GetTriggersResultOutput) Triggers() GetTriggersTriggerArrayOutput {
 	return o.ApplyT(func(v GetTriggersResult) []GetTriggersTrigger { return v.Triggers }).(GetTriggersTriggerArrayOutput)
 }

@@ -11,32 +11,32 @@ import java.util.Objects;
 @CustomType
 public final class GetTopicSubscriptionsSubscription {
     /**
-     * @return Describe the terminal address of the message received in this subscription.
+     * @return (String) Describe the terminal address of the message received in this subscription.
      * 
      */
     private String endpoint;
     /**
-     * @return A string to filter resulting messages of the topic by their message tag.
+     * @return (String) A string to filter resulting messages of the topic by their message tag.
      * 
      */
     private String filterTag;
     /**
-     * @return The ID of the topic subscription. The value is set to `name`.
+     * @return (String) The ID of the topic subscription. The value is set to `name`.
      * 
      */
     private String id;
     /**
-     * @return The name of the subscription.
+     * @return (String) The name of the subscription.
      * 
      */
     private String name;
     /**
-     * @return The NotifyContentFormat attribute of Subscription. This attribute specifies the content format of the messages pushed to users.
+     * @return (String) The NotifyContentFormat attribute of Subscription. This attribute specifies the content format of the messages pushed to users.
      * 
      */
     private String notifyContentFormat;
     /**
-     * @return The NotifyStrategy attribute of Subscription. This attribute specifies the retry strategy when message sending fails.
+     * @return (String) The NotifyStrategy attribute of Subscription. This attribute specifies the retry strategy when message sending fails.
      * 
      */
     private String notifyStrategy;
@@ -48,42 +48,42 @@ public final class GetTopicSubscriptionsSubscription {
 
     private GetTopicSubscriptionsSubscription() {}
     /**
-     * @return Describe the terminal address of the message received in this subscription.
+     * @return (String) Describe the terminal address of the message received in this subscription.
      * 
      */
     public String endpoint() {
         return this.endpoint;
     }
     /**
-     * @return A string to filter resulting messages of the topic by their message tag.
+     * @return (String) A string to filter resulting messages of the topic by their message tag.
      * 
      */
     public String filterTag() {
         return this.filterTag;
     }
     /**
-     * @return The ID of the topic subscription. The value is set to `name`.
+     * @return (String) The ID of the topic subscription. The value is set to `name`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The name of the subscription.
+     * @return (String) The name of the subscription.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return The NotifyContentFormat attribute of Subscription. This attribute specifies the content format of the messages pushed to users.
+     * @return (String) The NotifyContentFormat attribute of Subscription. This attribute specifies the content format of the messages pushed to users.
      * 
      */
     public String notifyContentFormat() {
         return this.notifyContentFormat;
     }
     /**
-     * @return The NotifyStrategy attribute of Subscription. This attribute specifies the retry strategy when message sending fails.
+     * @return (String) The NotifyStrategy attribute of Subscription. This attribute specifies the retry strategy when message sending fails.
      * 
      */
     public String notifyStrategy() {

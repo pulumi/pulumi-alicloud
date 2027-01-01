@@ -48,14 +48,14 @@ public final class GetInstancesPlainArgs extends com.pulumi.resources.InvokeArgs
     }
 
     /**
-     * The db instance modes.
+     * The DB instance modes. Supported values:
      * 
      */
     @Import(name="dbInstanceModes")
     private @Nullable String dbInstanceModes;
 
     /**
-     * @return The db instance modes.
+     * @return The DB instance modes. Supported values:
      * 
      */
     public Optional<String> dbInstanceModes() {
@@ -93,14 +93,14 @@ public final class GetInstancesPlainArgs extends com.pulumi.resources.InvokeArgs
     }
 
     /**
-     * The ids list of AnalyticDB for PostgreSQL instances.
+     * A list of DB Instance IDs.
      * 
      */
     @Import(name="ids")
     private @Nullable List<String> ids;
 
     /**
-     * @return The ids list of AnalyticDB for PostgreSQL instances.
+     * @return A list of DB Instance IDs.
      * 
      */
     public Optional<List<String>> ids() {
@@ -108,14 +108,18 @@ public final class GetInstancesPlainArgs extends com.pulumi.resources.InvokeArgs
     }
 
     /**
-     * The network type of the instance.
+     * The network type of the instance. Supported values:
+     * - `VPC`: Virtual Private Cloud.
+     * - `Classic`: Classic network.
      * 
      */
     @Import(name="instanceNetworkType")
     private @Nullable String instanceNetworkType;
 
     /**
-     * @return The network type of the instance.
+     * @return The network type of the instance. Supported values:
+     * - `VPC`: Virtual Private Cloud.
+     * - `Classic`: Classic network.
      * 
      */
     public Optional<String> instanceNetworkType() {
@@ -182,9 +186,17 @@ public final class GetInstancesPlainArgs extends com.pulumi.resources.InvokeArgs
         return Optional.ofNullable(this.status);
     }
 
+    /**
+     * A mapping of tags to assign to the resource.
+     * 
+     */
     @Import(name="tags")
     private @Nullable Map<String,String> tags;
 
+    /**
+     * @return A mapping of tags to assign to the resource.
+     * 
+     */
     public Optional<Map<String,String>> tags() {
         return Optional.ofNullable(this.tags);
     }
@@ -263,7 +275,7 @@ public final class GetInstancesPlainArgs extends com.pulumi.resources.InvokeArgs
         }
 
         /**
-         * @param dbInstanceModes The db instance modes.
+         * @param dbInstanceModes The DB instance modes. Supported values:
          * 
          * @return builder
          * 
@@ -296,7 +308,7 @@ public final class GetInstancesPlainArgs extends com.pulumi.resources.InvokeArgs
         }
 
         /**
-         * @param ids The ids list of AnalyticDB for PostgreSQL instances.
+         * @param ids A list of DB Instance IDs.
          * 
          * @return builder
          * 
@@ -307,7 +319,7 @@ public final class GetInstancesPlainArgs extends com.pulumi.resources.InvokeArgs
         }
 
         /**
-         * @param ids The ids list of AnalyticDB for PostgreSQL instances.
+         * @param ids A list of DB Instance IDs.
          * 
          * @return builder
          * 
@@ -317,7 +329,9 @@ public final class GetInstancesPlainArgs extends com.pulumi.resources.InvokeArgs
         }
 
         /**
-         * @param instanceNetworkType The network type of the instance.
+         * @param instanceNetworkType The network type of the instance. Supported values:
+         * - `VPC`: Virtual Private Cloud.
+         * - `Classic`: Classic network.
          * 
          * @return builder
          * 
@@ -371,6 +385,12 @@ public final class GetInstancesPlainArgs extends com.pulumi.resources.InvokeArgs
             return this;
         }
 
+        /**
+         * @param tags A mapping of tags to assign to the resource.
+         * 
+         * @return builder
+         * 
+         */
         public Builder tags(@Nullable Map<String,String> tags) {
             $.tags = tags;
             return this;

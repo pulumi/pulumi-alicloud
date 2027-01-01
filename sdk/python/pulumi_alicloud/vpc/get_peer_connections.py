@@ -60,7 +60,7 @@ class GetPeerConnectionsResult:
     @pulumi.getter
     def connections(self) -> Sequence['outputs.GetPeerConnectionsConnectionResult']:
         """
-        A list of Vpc Peer Connections. Each element contains the following attributes:
+        A list of Vpc Peer Connections.
         """
         return pulumi.get(self, "connections")
 
@@ -86,7 +86,7 @@ class GetPeerConnectionsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of PeerConnection names.
+        (List) A list of PeerConnection names.
         """
         return pulumi.get(self, "names")
 
@@ -99,7 +99,7 @@ class GetPeerConnectionsResult:
     @pulumi.getter(name="peerConnectionName")
     def peer_connection_name(self) -> Optional[_builtins.str]:
         """
-        The name of the resource.
+        (String) The name of the resource.
         """
         return pulumi.get(self, "peer_connection_name")
 
@@ -107,7 +107,7 @@ class GetPeerConnectionsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -115,7 +115,7 @@ class GetPeerConnectionsResult:
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the requester VPC.
+        (String) The ID of the requester VPC.
         """
         return pulumi.get(self, "vpc_id")
 

@@ -34,7 +34,7 @@ namespace Pulumi.AliCloud.Emrv2.Outputs
         /// </summary>
         public readonly ImmutableArray<string> NodeNames;
         /// <summary>
-        /// The bootstrap scripts execution target node select type. Supported value: NODE, NODEGROUP or CLUSTER.
+        /// The bootstrap scripts execution target node select type. Valid values: `CLUSTER`, `NODE_GROUP`, `NODE`.
         /// </summary>
         public readonly string NodeSelectType;
 

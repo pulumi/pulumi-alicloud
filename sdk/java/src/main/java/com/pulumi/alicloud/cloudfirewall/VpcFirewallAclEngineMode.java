@@ -150,14 +150,14 @@ public class VpcFirewallAclEngineMode extends com.pulumi.resources.CustomResourc
         return Codegen.optional(this.memberUid);
     }
     /**
-     * The mode of the ACL engine. Possible values are `0`, `1`.
+     * The mode of the ACL engine. Supported values:
      * 
      */
     @Export(name="strictMode", refs={Integer.class}, tree="[0]")
     private Output<Integer> strictMode;
 
     /**
-     * @return The mode of the ACL engine. Possible values are `0`, `1`.
+     * @return The mode of the ACL engine. Supported values:
      * 
      */
     public Output<Integer> strictMode() {

@@ -101,14 +101,14 @@ public final class ScanRuleArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Scan scope
+     * Scan scope. Valid values: `NAMESPACE`, `REPO`, `INSTANCE`.
      * 
      */
     @Import(name="scanScope", required=true)
     private Output<String> scanScope;
 
     /**
-     * @return Scan scope
+     * @return Scan scope. Valid values: `NAMESPACE`, `REPO`, `INSTANCE`.
      * 
      */
     public Output<String> scanScope() {
@@ -139,14 +139,14 @@ public final class ScanRuleArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Trigger type
+     * Trigger type. Valid values: `MANUAL`, `AUTO`.
      * 
      */
     @Import(name="triggerType", required=true)
     private Output<String> triggerType;
 
     /**
-     * @return Trigger type
+     * @return Trigger type. Valid values: `MANUAL`, `AUTO`.
      * 
      */
     public Output<String> triggerType() {
@@ -322,7 +322,7 @@ public final class ScanRuleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param scanScope Scan scope
+         * @param scanScope Scan scope. Valid values: `NAMESPACE`, `REPO`, `INSTANCE`.
          * 
          * @return builder
          * 
@@ -333,7 +333,7 @@ public final class ScanRuleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param scanScope Scan scope
+         * @param scanScope Scan scope. Valid values: `NAMESPACE`, `REPO`, `INSTANCE`.
          * 
          * @return builder
          * 
@@ -372,7 +372,7 @@ public final class ScanRuleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param triggerType Trigger type
+         * @param triggerType Trigger type. Valid values: `MANUAL`, `AUTO`.
          * 
          * @return builder
          * 
@@ -383,7 +383,7 @@ public final class ScanRuleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param triggerType Trigger type
+         * @param triggerType Trigger type. Valid values: `MANUAL`, `AUTO`.
          * 
          * @return builder
          * 

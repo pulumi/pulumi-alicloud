@@ -18,10 +18,6 @@ public final class InstanceConfigState extends com.pulumi.resources.ResourceArgs
 
     /**
      * The load balancing strategy among address pools:
-     * - round_robin: Round-robin. For any incoming DNS resolution request, all address pools are returned, and the order of these address pools is rotated with each request.
-     * - sequence: Sequential. For any incoming DNS resolution request, the address pool with the smallest sequence number is returned (the sequence number indicates the priority of the address pool, where a smaller number means higher priority). If the address pool with the smallest sequence number is unavailable, the next address pool with the next smallest sequence number is returned.
-     * - weight: Weighted. You can assign different weights to each address pool so that DNS queries return address pools in proportion to their weights.
-     * - source_nearest: Source proximity. This is the intelligent DNS resolution feature. GTM returns different address pools based on the geographic location of the DNS query source, enabling users to access the nearest available endpoint.
      * 
      */
     @Import(name="addressPoolLbStrategy")
@@ -29,10 +25,6 @@ public final class InstanceConfigState extends com.pulumi.resources.ResourceArgs
 
     /**
      * @return The load balancing strategy among address pools:
-     * - round_robin: Round-robin. For any incoming DNS resolution request, all address pools are returned, and the order of these address pools is rotated with each request.
-     * - sequence: Sequential. For any incoming DNS resolution request, the address pool with the smallest sequence number is returned (the sequence number indicates the priority of the address pool, where a smaller number means higher priority). If the address pool with the smallest sequence number is unavailable, the next address pool with the next smallest sequence number is returned.
-     * - weight: Weighted. You can assign different weights to each address pool so that DNS queries return address pools in proportion to their weights.
-     * - source_nearest: Source proximity. This is the intelligent DNS resolution feature. GTM returns different address pools based on the geographic location of the DNS query source, enabling users to access the nearest available endpoint.
      * 
      */
     public Optional<Output<String>> addressPoolLbStrategy() {
@@ -40,14 +32,14 @@ public final class InstanceConfigState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The domain name instance configuration ID.
+     * (String) The domain name instance configuration ID.
      * 
      */
     @Import(name="configId")
     private @Nullable Output<String> configId;
 
     /**
-     * @return The domain name instance configuration ID.
+     * @return (String) The domain name instance configuration ID.
      * 
      */
     public Optional<Output<String>> configId() {
@@ -56,8 +48,6 @@ public final class InstanceConfigState extends com.pulumi.resources.ResourceArgs
 
     /**
      * The enable status of the domain instance:
-     * - enable: Enabled. The GTM instance&#39;s intelligent scheduling policy is active.
-     * - disable: Disabled. The GTM instance&#39;s intelligent scheduling policy is inactive.
      * 
      */
     @Import(name="enableStatus")
@@ -65,8 +55,6 @@ public final class InstanceConfigState extends com.pulumi.resources.ResourceArgs
 
     /**
      * @return The enable status of the domain instance:
-     * - enable: Enabled. The GTM instance&#39;s intelligent scheduling policy is active.
-     * - disable: Disabled. The GTM instance&#39;s intelligent scheduling policy is inactive.
      * 
      */
     public Optional<Output<String>> enableStatus() {
@@ -74,14 +62,14 @@ public final class InstanceConfigState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The instance ID associated with the GTM 3.
+     * (String) The instance ID associated with the GTM 3.
      * 
      */
     @Import(name="instanceId")
     private @Nullable Output<String> instanceId;
 
     /**
-     * @return The instance ID associated with the GTM 3.
+     * @return (String) The instance ID associated with the GTM 3.
      * 
      */
     public Optional<Output<String>> instanceId() {
@@ -120,9 +108,9 @@ public final class InstanceConfigState extends com.pulumi.resources.ResourceArgs
 
     /**
      * Record type for the access domain name:
-     * - A: IPv4 address
-     * - AAAA: IPv6 address
-     * - CNAME: domain name.
+     * - `A`: IPv4 address
+     * - `AAAA`: IPv6 address
+     * - `CNAME`: domain name.
      * 
      */
     @Import(name="scheduleRrType")
@@ -130,9 +118,9 @@ public final class InstanceConfigState extends com.pulumi.resources.ResourceArgs
 
     /**
      * @return Record type for the access domain name:
-     * - A: IPv4 address
-     * - AAAA: IPv6 address
-     * - CNAME: domain name.
+     * - `A`: IPv4 address
+     * - `AAAA`: IPv6 address
+     * - `CNAME`: domain name.
      * 
      */
     public Optional<Output<String>> scheduleRrType() {
@@ -141,8 +129,6 @@ public final class InstanceConfigState extends com.pulumi.resources.ResourceArgs
 
     /**
      * Access domain name assignment mode:
-     * - custom: Custom access domain name. You define the host record and associate it with a primary or subdomain under the same account as the GTM instance to generate the access domain name.
-     * - sys_assign: System-assigned access domain name. This mode is no longer supported. Do not select it.
      * 
      */
     @Import(name="scheduleZoneMode")
@@ -150,8 +136,6 @@ public final class InstanceConfigState extends com.pulumi.resources.ResourceArgs
 
     /**
      * @return Access domain name assignment mode:
-     * - custom: Custom access domain name. You define the host record and associate it with a primary or subdomain under the same account as the GTM instance to generate the access domain name.
-     * - sys_assign: System-assigned access domain name. This mode is no longer supported. Do not select it.
      * 
      */
     public Optional<Output<String>> scheduleZoneMode() {
@@ -175,8 +159,6 @@ public final class InstanceConfigState extends com.pulumi.resources.ResourceArgs
 
     /**
      * When the load balancing policy between address pools is set to sequential mode, the service restoration mode for preceding resources after an anomaly is resolved is as follows:
-     * - preemptive: Preemptive mode. When a preceding resource recovers, the address pool with the smaller sequence number is prioritized.
-     * - non_preemptive: Non-preemptive mode. When a preceding resource recovers, the current address pool continues to be used.
      * 
      */
     @Import(name="sequenceLbStrategyMode")
@@ -184,8 +166,6 @@ public final class InstanceConfigState extends com.pulumi.resources.ResourceArgs
 
     /**
      * @return When the load balancing policy between address pools is set to sequential mode, the service restoration mode for preceding resources after an anomaly is resolved is as follows:
-     * - preemptive: Preemptive mode. When a preceding resource recovers, the address pool with the smaller sequence number is prioritized.
-     * - non_preemptive: Non-preemptive mode. When a preceding resource recovers, the current address pool continues to be used.
      * 
      */
     public Optional<Output<String>> sequenceLbStrategyMode() {
@@ -243,10 +223,6 @@ public final class InstanceConfigState extends com.pulumi.resources.ResourceArgs
 
         /**
          * @param addressPoolLbStrategy The load balancing strategy among address pools:
-         * - round_robin: Round-robin. For any incoming DNS resolution request, all address pools are returned, and the order of these address pools is rotated with each request.
-         * - sequence: Sequential. For any incoming DNS resolution request, the address pool with the smallest sequence number is returned (the sequence number indicates the priority of the address pool, where a smaller number means higher priority). If the address pool with the smallest sequence number is unavailable, the next address pool with the next smallest sequence number is returned.
-         * - weight: Weighted. You can assign different weights to each address pool so that DNS queries return address pools in proportion to their weights.
-         * - source_nearest: Source proximity. This is the intelligent DNS resolution feature. GTM returns different address pools based on the geographic location of the DNS query source, enabling users to access the nearest available endpoint.
          * 
          * @return builder
          * 
@@ -258,10 +234,6 @@ public final class InstanceConfigState extends com.pulumi.resources.ResourceArgs
 
         /**
          * @param addressPoolLbStrategy The load balancing strategy among address pools:
-         * - round_robin: Round-robin. For any incoming DNS resolution request, all address pools are returned, and the order of these address pools is rotated with each request.
-         * - sequence: Sequential. For any incoming DNS resolution request, the address pool with the smallest sequence number is returned (the sequence number indicates the priority of the address pool, where a smaller number means higher priority). If the address pool with the smallest sequence number is unavailable, the next address pool with the next smallest sequence number is returned.
-         * - weight: Weighted. You can assign different weights to each address pool so that DNS queries return address pools in proportion to their weights.
-         * - source_nearest: Source proximity. This is the intelligent DNS resolution feature. GTM returns different address pools based on the geographic location of the DNS query source, enabling users to access the nearest available endpoint.
          * 
          * @return builder
          * 
@@ -271,7 +243,7 @@ public final class InstanceConfigState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param configId The domain name instance configuration ID.
+         * @param configId (String) The domain name instance configuration ID.
          * 
          * @return builder
          * 
@@ -282,7 +254,7 @@ public final class InstanceConfigState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param configId The domain name instance configuration ID.
+         * @param configId (String) The domain name instance configuration ID.
          * 
          * @return builder
          * 
@@ -293,8 +265,6 @@ public final class InstanceConfigState extends com.pulumi.resources.ResourceArgs
 
         /**
          * @param enableStatus The enable status of the domain instance:
-         * - enable: Enabled. The GTM instance&#39;s intelligent scheduling policy is active.
-         * - disable: Disabled. The GTM instance&#39;s intelligent scheduling policy is inactive.
          * 
          * @return builder
          * 
@@ -306,8 +276,6 @@ public final class InstanceConfigState extends com.pulumi.resources.ResourceArgs
 
         /**
          * @param enableStatus The enable status of the domain instance:
-         * - enable: Enabled. The GTM instance&#39;s intelligent scheduling policy is active.
-         * - disable: Disabled. The GTM instance&#39;s intelligent scheduling policy is inactive.
          * 
          * @return builder
          * 
@@ -317,7 +285,7 @@ public final class InstanceConfigState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param instanceId The instance ID associated with the GTM 3.
+         * @param instanceId (String) The instance ID associated with the GTM 3.
          * 
          * @return builder
          * 
@@ -328,7 +296,7 @@ public final class InstanceConfigState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param instanceId The instance ID associated with the GTM 3.
+         * @param instanceId (String) The instance ID associated with the GTM 3.
          * 
          * @return builder
          * 
@@ -381,9 +349,9 @@ public final class InstanceConfigState extends com.pulumi.resources.ResourceArgs
 
         /**
          * @param scheduleRrType Record type for the access domain name:
-         * - A: IPv4 address
-         * - AAAA: IPv6 address
-         * - CNAME: domain name.
+         * - `A`: IPv4 address
+         * - `AAAA`: IPv6 address
+         * - `CNAME`: domain name.
          * 
          * @return builder
          * 
@@ -395,9 +363,9 @@ public final class InstanceConfigState extends com.pulumi.resources.ResourceArgs
 
         /**
          * @param scheduleRrType Record type for the access domain name:
-         * - A: IPv4 address
-         * - AAAA: IPv6 address
-         * - CNAME: domain name.
+         * - `A`: IPv4 address
+         * - `AAAA`: IPv6 address
+         * - `CNAME`: domain name.
          * 
          * @return builder
          * 
@@ -408,8 +376,6 @@ public final class InstanceConfigState extends com.pulumi.resources.ResourceArgs
 
         /**
          * @param scheduleZoneMode Access domain name assignment mode:
-         * - custom: Custom access domain name. You define the host record and associate it with a primary or subdomain under the same account as the GTM instance to generate the access domain name.
-         * - sys_assign: System-assigned access domain name. This mode is no longer supported. Do not select it.
          * 
          * @return builder
          * 
@@ -421,8 +387,6 @@ public final class InstanceConfigState extends com.pulumi.resources.ResourceArgs
 
         /**
          * @param scheduleZoneMode Access domain name assignment mode:
-         * - custom: Custom access domain name. You define the host record and associate it with a primary or subdomain under the same account as the GTM instance to generate the access domain name.
-         * - sys_assign: System-assigned access domain name. This mode is no longer supported. Do not select it.
          * 
          * @return builder
          * 
@@ -454,8 +418,6 @@ public final class InstanceConfigState extends com.pulumi.resources.ResourceArgs
 
         /**
          * @param sequenceLbStrategyMode When the load balancing policy between address pools is set to sequential mode, the service restoration mode for preceding resources after an anomaly is resolved is as follows:
-         * - preemptive: Preemptive mode. When a preceding resource recovers, the address pool with the smaller sequence number is prioritized.
-         * - non_preemptive: Non-preemptive mode. When a preceding resource recovers, the current address pool continues to be used.
          * 
          * @return builder
          * 
@@ -467,8 +429,6 @@ public final class InstanceConfigState extends com.pulumi.resources.ResourceArgs
 
         /**
          * @param sequenceLbStrategyMode When the load balancing policy between address pools is set to sequential mode, the service restoration mode for preceding resources after an anomaly is resolved is as follows:
-         * - preemptive: Preemptive mode. When a preceding resource recovers, the address pool with the smaller sequence number is prioritized.
-         * - non_preemptive: Non-preemptive mode. When a preceding resource recovers, the current address pool continues to be used.
          * 
          * @return builder
          * 

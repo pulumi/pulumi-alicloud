@@ -14,27 +14,27 @@ import java.util.Objects;
 @CustomType
 public final class GetClustersCluster {
     /**
-     * @return Billing method. Value options: `PostPaid` for Pay-As-You-Go and `PrePaid` for subscription.
+     * @return (String) Billing method. Value options: `PostPaid` for Pay-As-You-Go and `PrePaid` for subscription.
      * 
      */
     private String chargeType;
     /**
-     * @return PolarDB cluster connection string.
+     * @return (String) The private connection string of the cluster endpoint. When the cluster endpoint has no private address, the private address of the primary endpoint is returned. It is empty when the cluster has no private address.
      * 
      */
     private String connectionString;
     /**
-     * @return The createTime of the db_nodes.
+     * @return (String) The `createTime` of the `dbNodes`.
      * 
      */
     private String createTime;
     /**
-     * @return The dbNodeClass of the db_nodes.
+     * @return (String) The `dbNodeClass` of the `dbNodes`.
      * 
      */
     private String dbNodeClass;
     /**
-     * @return The DBNodeNumber of the PolarDB cluster.
+     * @return (Int) The DBNodeNumber of the PolarDB cluster.
      * 
      */
     private Integer dbNodeNumber;
@@ -44,62 +44,65 @@ public final class GetClustersCluster {
      */
     private List<GetClustersClusterDbNode> dbNodes;
     /**
-     * @return Database type. Options are `MySQL`, `Oracle` and `PostgreSQL`. If no value is specified, all types are returned.
+     * @return Database type. If no value is specified, all types are returned. Supported values:
+     * - `MySQL`: PolarDB for MySQL.
+     * - `PostgreSQL`: PolarDB for PostgreSQL.
+     * - `Oracle`: PolarDB for Oracle.
      * 
      */
     private String dbType;
     /**
-     * @return The DBVersion of the PolarDB cluster.
+     * @return (String) The DBVersion of the PolarDB cluster.
      * 
      */
     private String dbVersion;
     /**
-     * @return The DeleteLock of the PolarDB cluster.
+     * @return (Int) The DeleteLock of the PolarDB cluster.
      * 
      */
     private Integer deleteLock;
     /**
-     * @return The description of the PolarDB cluster.
+     * @return (String) The description of the PolarDB cluster.
      * 
      */
     private String description;
     /**
-     * @return The database engine of the cluster, example: POLARDB.
+     * @return (String) The database engine of the cluster, example: POLARDB.
      * 
      */
     private String engine;
     /**
-     * @return Expiration time. Pay-As-You-Go clusters never expire.
+     * @return (String) Expiration time. Pay-As-You-Go clusters never expire.
      * 
      */
     private String expireTime;
     /**
-     * @return The expired of the PolarDB cluster.
+     * @return (String) The expired of the PolarDB cluster.
      * 
      */
     private String expired;
     /**
-     * @return The ID of the PolarDB cluster.
+     * @return (String) The ID of the PolarDB cluster.
      * 
      */
     private String id;
     /**
-     * @return The LockMode of the PolarDB cluster.
+     * @return (String) The LockMode of the PolarDB cluster.
      * 
      */
     private String lockMode;
     /**
-     * @return The DBClusterNetworkType of the PolarDB cluster.
+     * @return (String) The DBClusterNetworkType of the PolarDB cluster.
      * 
      */
     private String networkType;
     /**
-     * @return PolarDB cluster connection port.
+     * @return (String) The port of the private connection string returned in `connectionString`.
      * 
      */
     private String port;
     /**
-     * @return The regionId of the db_nodes.
+     * @return (String) The `regionId` of the `dbNodes`.
      * 
      */
     private String regionId;
@@ -109,52 +112,52 @@ public final class GetClustersCluster {
      */
     private String status;
     /**
-     * @return The StorageUsed of the PolarDB cluster.
+     * @return (Int) The StorageUsed of the PolarDB cluster.
      * 
      */
     private Integer storageUsed;
     /**
-     * @return ID of the VPC the cluster belongs to.
+     * @return (String) ID of the VPC the cluster belongs to.
      * 
      */
     private String vpcId;
     /**
-     * @return The zoneId of the db_nodes.
+     * @return (String) The `zoneId` of the `dbNodes`.
      * 
      */
     private String zoneId;
 
     private GetClustersCluster() {}
     /**
-     * @return Billing method. Value options: `PostPaid` for Pay-As-You-Go and `PrePaid` for subscription.
+     * @return (String) Billing method. Value options: `PostPaid` for Pay-As-You-Go and `PrePaid` for subscription.
      * 
      */
     public String chargeType() {
         return this.chargeType;
     }
     /**
-     * @return PolarDB cluster connection string.
+     * @return (String) The private connection string of the cluster endpoint. When the cluster endpoint has no private address, the private address of the primary endpoint is returned. It is empty when the cluster has no private address.
      * 
      */
     public String connectionString() {
         return this.connectionString;
     }
     /**
-     * @return The createTime of the db_nodes.
+     * @return (String) The `createTime` of the `dbNodes`.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The dbNodeClass of the db_nodes.
+     * @return (String) The `dbNodeClass` of the `dbNodes`.
      * 
      */
     public String dbNodeClass() {
         return this.dbNodeClass;
     }
     /**
-     * @return The DBNodeNumber of the PolarDB cluster.
+     * @return (Int) The DBNodeNumber of the PolarDB cluster.
      * 
      */
     public Integer dbNodeNumber() {
@@ -168,84 +171,87 @@ public final class GetClustersCluster {
         return this.dbNodes;
     }
     /**
-     * @return Database type. Options are `MySQL`, `Oracle` and `PostgreSQL`. If no value is specified, all types are returned.
+     * @return Database type. If no value is specified, all types are returned. Supported values:
+     * - `MySQL`: PolarDB for MySQL.
+     * - `PostgreSQL`: PolarDB for PostgreSQL.
+     * - `Oracle`: PolarDB for Oracle.
      * 
      */
     public String dbType() {
         return this.dbType;
     }
     /**
-     * @return The DBVersion of the PolarDB cluster.
+     * @return (String) The DBVersion of the PolarDB cluster.
      * 
      */
     public String dbVersion() {
         return this.dbVersion;
     }
     /**
-     * @return The DeleteLock of the PolarDB cluster.
+     * @return (Int) The DeleteLock of the PolarDB cluster.
      * 
      */
     public Integer deleteLock() {
         return this.deleteLock;
     }
     /**
-     * @return The description of the PolarDB cluster.
+     * @return (String) The description of the PolarDB cluster.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The database engine of the cluster, example: POLARDB.
+     * @return (String) The database engine of the cluster, example: POLARDB.
      * 
      */
     public String engine() {
         return this.engine;
     }
     /**
-     * @return Expiration time. Pay-As-You-Go clusters never expire.
+     * @return (String) Expiration time. Pay-As-You-Go clusters never expire.
      * 
      */
     public String expireTime() {
         return this.expireTime;
     }
     /**
-     * @return The expired of the PolarDB cluster.
+     * @return (String) The expired of the PolarDB cluster.
      * 
      */
     public String expired() {
         return this.expired;
     }
     /**
-     * @return The ID of the PolarDB cluster.
+     * @return (String) The ID of the PolarDB cluster.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The LockMode of the PolarDB cluster.
+     * @return (String) The LockMode of the PolarDB cluster.
      * 
      */
     public String lockMode() {
         return this.lockMode;
     }
     /**
-     * @return The DBClusterNetworkType of the PolarDB cluster.
+     * @return (String) The DBClusterNetworkType of the PolarDB cluster.
      * 
      */
     public String networkType() {
         return this.networkType;
     }
     /**
-     * @return PolarDB cluster connection port.
+     * @return (String) The port of the private connection string returned in `connectionString`.
      * 
      */
     public String port() {
         return this.port;
     }
     /**
-     * @return The regionId of the db_nodes.
+     * @return (String) The `regionId` of the `dbNodes`.
      * 
      */
     public String regionId() {
@@ -259,21 +265,21 @@ public final class GetClustersCluster {
         return this.status;
     }
     /**
-     * @return The StorageUsed of the PolarDB cluster.
+     * @return (Int) The StorageUsed of the PolarDB cluster.
      * 
      */
     public Integer storageUsed() {
         return this.storageUsed;
     }
     /**
-     * @return ID of the VPC the cluster belongs to.
+     * @return (String) ID of the VPC the cluster belongs to.
      * 
      */
     public String vpcId() {
         return this.vpcId;
     }
     /**
-     * @return The zoneId of the db_nodes.
+     * @return (String) The `zoneId` of the `dbNodes`.
      * 
      */
     public String zoneId() {

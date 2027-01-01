@@ -93,17 +93,17 @@ type CompaniesArgs struct {
 
 // A collection of values returned by Companies.
 type CompaniesResult struct {
-	// A list of Company Entries. Each element contains the following attributes:
+	// A list of Company Entries.
 	Companies []CompaniesCompany `pulumi:"companies"`
-	// The ID of the company.
+	// (Int) The ID of the company.
 	CompanyId *int `pulumi:"companyId"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Company IDs.
+	// (List) A list of Company IDs.
 	Ids       []string `pulumi:"ids"`
 	Keyword   *string  `pulumi:"keyword"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of name of Companies.
+	// (List) A list of name of Companies.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
 }
@@ -146,12 +146,12 @@ func (o CompaniesResultOutput) ToCompaniesResultOutputWithContext(ctx context.Co
 	return o
 }
 
-// A list of Company Entries. Each element contains the following attributes:
+// A list of Company Entries.
 func (o CompaniesResultOutput) Companies() CompaniesCompanyArrayOutput {
 	return o.ApplyT(func(v CompaniesResult) []CompaniesCompany { return v.Companies }).(CompaniesCompanyArrayOutput)
 }
 
-// The ID of the company.
+// (Int) The ID of the company.
 func (o CompaniesResultOutput) CompanyId() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v CompaniesResult) *int { return v.CompanyId }).(pulumi.IntPtrOutput)
 }
@@ -161,7 +161,7 @@ func (o CompaniesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v CompaniesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Company IDs.
+// (List) A list of Company IDs.
 func (o CompaniesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v CompaniesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -174,7 +174,7 @@ func (o CompaniesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CompaniesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of name of Companies.
+// (List) A list of name of Companies.
 func (o CompaniesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v CompaniesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }

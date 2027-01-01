@@ -14,132 +14,132 @@ import java.util.Objects;
 @CustomType
 public final class GetEipAddressesAddress {
     /**
-     * @return The name of the EIP.
+     * @return The eip name.
      * 
      */
     private String addressName;
     /**
-     * @return The ID of the EIP.
+     * @return (String) The ID of the EIP.
      * 
      */
     private String allocationId;
     /**
-     * @return The ID of the region to which the EIP belongs.
+     * @return (List) The ID of the region to which the EIP belongs.
      * 
      */
     private List<String> availableRegions;
     /**
-     * @return The maximum bandwidth of the EIP. Unit: Mbit/s.
+     * @return (String) The maximum bandwidth of the EIP.
      * 
      */
     private String bandwidth;
     /**
-     * @return The bandwidth value of the EIP bandwidth plan with which the EIP is associated.
+     * @return (String) The bandwidth value of the EIP bandwidth plan with which the EIP is associated.
      * 
      */
     private String bandwidthPackageBandwidth;
     /**
-     * @return The ID of the EIP bandwidth plan.
+     * @return (String) The ID of the EIP bandwidth plan.
      * 
      */
     private String bandwidthPackageId;
     /**
-     * @return The type of the bandwidth. Only CommonBandwidthPackage (an EIP bandwidth plan) is returned.
+     * @return (String) The type of the bandwidth. Only CommonBandwidthPackage (an EIP bandwidth plan) is returned.
      * 
      */
     private String bandwidthPackageType;
     /**
-     * @return The time when the EIP was created.
+     * @return (String) The time when the EIP was created.
      * 
      */
     private String createTime;
     /**
-     * @return Indicates whether deletion protection is enabled.
+     * @return (Bool) Indicates whether deletion protection is enabled.
      * 
      */
     private Boolean deletionProtection;
     /**
-     * @return The description of the EIP.
+     * @return (String) The description of the EIP.
      * 
      */
     private String description;
     /**
-     * @return The expiration date. The time follows the ISO 8601 standard and is displayed in UTC. Format: YYYY-MM-DDThh:mmZ.
+     * @return (String) The expiration date. The time follows the ISO 8601 standard and is displayed in UTC. Format: YYYY-MM-DDThh:mmZ.
      * 
      */
     private String expiredTime;
     /**
-     * @return Indicates whether renewal data is included. This parameter returns true only when the parameter IncludeReservationData is set to true, and some orders have not taken effect.
+     * @return (String) Indicates whether renewal data is included. This parameter returns true only when the parameter IncludeReservationData is set to true, and some orders have not taken effect.
      * 
      */
     private String hasReservationData;
     /**
-     * @return Indicates whether fine-grained monitoring is enabled for the EIP.
+     * @return (String) Indicates whether fine-grained monitoring is enabled for the EIP.
      * 
      */
     private String hdMonitorStatus;
     /**
-     * @return The ID of the Address.
+     * @return (String) The ID of the EIP.
      * 
      */
     private String id;
     /**
-     * @return The ID of the instance with which the EIP is associated.
+     * @return (String) The ID of the instance with which the EIP is associated.
      * 
      */
     private String instanceId;
     /**
-     * @return The region ID of the associated resource.
+     * @return (String) The region ID of the associated resource.
      * 
      */
     private String instanceRegionId;
     /**
-     * @return The type of the instance with which the EIP is associated.
+     * @return (String) The type of the instance with which the EIP is associated.
      * 
      */
     private String instanceType;
     /**
-     * @return The metering method of the EIP.
+     * @return (String) The metering method of the EIP.
      * 
      */
     private String internetChargeType;
     /**
-     * @return The IP address of the EIP.
+     * @return The eip address.
      * 
      */
     private String ipAddress;
     /**
-     * @return The Internet service provider (ISP).
+     * @return The Internet service provider (ISP). Valid values `BGP` and `BGP_PRO`.
      * 
      */
     private String isp;
     /**
-     * @return The details about the locked EIP.
+     * @return (List) The details about the locked EIP.
      * 
      */
     private List<String> operationLocks;
     /**
-     * @return The billing method of the EIP.
+     * @return The billing method of the EIP. Valid values: `Subscription` and `PayAsYouGo`.
      * 
      */
     private String paymentType;
     /**
-     * @return The time when the renewal takes effect.
+     * @return (String) The time when the renewal takes effect.
      * 
      */
     private String reservationActiveTime;
     /**
-     * @return The bandwidth after the renewal takes effect.
+     * @return (String) The bandwidth after the renewal takes effect.
      * 
      */
     private String reservationBandwidth;
     /**
-     * @return The metering method of the renewal.
+     * @return (String) The metering method of the renewal.
      * 
      */
     private String reservationInternetChargeType;
     /**
-     * @return The type of the renewal order.
+     * @return (String) The type of the renewal order.
      * 
      */
     private String reservationOrderType;
@@ -149,204 +149,206 @@ public final class GetEipAddressesAddress {
      */
     private String resourceGroupId;
     /**
-     * @return Indicates whether level-2 throttling is configured.
+     * @return (Bool) Indicates whether level-2 throttling is configured.
      * 
      */
     private Boolean secondLimited;
     /**
-     * @return The IDs of the contiguous EIPs.
+     * @return The IDs of the contiguous EIPs.  This value is returned only when contiguous EIPs are specified.
      * 
      */
     private String segmentInstanceId;
     /**
-     * @return The status of the EIP.
+     * @return The status of the EIP. Valid values:  `Associating`, `Available`, `InUse`, `Unassociating`. `Unassociating`: The EIP is being disassociated. `InUse`: The EIP is allocated. `Available`:The EIP is available.
      * 
      */
     private String status;
     /**
      * @return A mapping of tags to assign to the resource.
      * 
+     * The following arguments will be discarded. Please use new fields as soon as possible:
+     * 
      */
     private Map<String,String> tags;
 
     private GetEipAddressesAddress() {}
     /**
-     * @return The name of the EIP.
+     * @return The eip name.
      * 
      */
     public String addressName() {
         return this.addressName;
     }
     /**
-     * @return The ID of the EIP.
+     * @return (String) The ID of the EIP.
      * 
      */
     public String allocationId() {
         return this.allocationId;
     }
     /**
-     * @return The ID of the region to which the EIP belongs.
+     * @return (List) The ID of the region to which the EIP belongs.
      * 
      */
     public List<String> availableRegions() {
         return this.availableRegions;
     }
     /**
-     * @return The maximum bandwidth of the EIP. Unit: Mbit/s.
+     * @return (String) The maximum bandwidth of the EIP.
      * 
      */
     public String bandwidth() {
         return this.bandwidth;
     }
     /**
-     * @return The bandwidth value of the EIP bandwidth plan with which the EIP is associated.
+     * @return (String) The bandwidth value of the EIP bandwidth plan with which the EIP is associated.
      * 
      */
     public String bandwidthPackageBandwidth() {
         return this.bandwidthPackageBandwidth;
     }
     /**
-     * @return The ID of the EIP bandwidth plan.
+     * @return (String) The ID of the EIP bandwidth plan.
      * 
      */
     public String bandwidthPackageId() {
         return this.bandwidthPackageId;
     }
     /**
-     * @return The type of the bandwidth. Only CommonBandwidthPackage (an EIP bandwidth plan) is returned.
+     * @return (String) The type of the bandwidth. Only CommonBandwidthPackage (an EIP bandwidth plan) is returned.
      * 
      */
     public String bandwidthPackageType() {
         return this.bandwidthPackageType;
     }
     /**
-     * @return The time when the EIP was created.
+     * @return (String) The time when the EIP was created.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return Indicates whether deletion protection is enabled.
+     * @return (Bool) Indicates whether deletion protection is enabled.
      * 
      */
     public Boolean deletionProtection() {
         return this.deletionProtection;
     }
     /**
-     * @return The description of the EIP.
+     * @return (String) The description of the EIP.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The expiration date. The time follows the ISO 8601 standard and is displayed in UTC. Format: YYYY-MM-DDThh:mmZ.
+     * @return (String) The expiration date. The time follows the ISO 8601 standard and is displayed in UTC. Format: YYYY-MM-DDThh:mmZ.
      * 
      */
     public String expiredTime() {
         return this.expiredTime;
     }
     /**
-     * @return Indicates whether renewal data is included. This parameter returns true only when the parameter IncludeReservationData is set to true, and some orders have not taken effect.
+     * @return (String) Indicates whether renewal data is included. This parameter returns true only when the parameter IncludeReservationData is set to true, and some orders have not taken effect.
      * 
      */
     public String hasReservationData() {
         return this.hasReservationData;
     }
     /**
-     * @return Indicates whether fine-grained monitoring is enabled for the EIP.
+     * @return (String) Indicates whether fine-grained monitoring is enabled for the EIP.
      * 
      */
     public String hdMonitorStatus() {
         return this.hdMonitorStatus;
     }
     /**
-     * @return The ID of the Address.
+     * @return (String) The ID of the EIP.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ID of the instance with which the EIP is associated.
+     * @return (String) The ID of the instance with which the EIP is associated.
      * 
      */
     public String instanceId() {
         return this.instanceId;
     }
     /**
-     * @return The region ID of the associated resource.
+     * @return (String) The region ID of the associated resource.
      * 
      */
     public String instanceRegionId() {
         return this.instanceRegionId;
     }
     /**
-     * @return The type of the instance with which the EIP is associated.
+     * @return (String) The type of the instance with which the EIP is associated.
      * 
      */
     public String instanceType() {
         return this.instanceType;
     }
     /**
-     * @return The metering method of the EIP.
+     * @return (String) The metering method of the EIP.
      * 
      */
     public String internetChargeType() {
         return this.internetChargeType;
     }
     /**
-     * @return The IP address of the EIP.
+     * @return The eip address.
      * 
      */
     public String ipAddress() {
         return this.ipAddress;
     }
     /**
-     * @return The Internet service provider (ISP).
+     * @return The Internet service provider (ISP). Valid values `BGP` and `BGP_PRO`.
      * 
      */
     public String isp() {
         return this.isp;
     }
     /**
-     * @return The details about the locked EIP.
+     * @return (List) The details about the locked EIP.
      * 
      */
     public List<String> operationLocks() {
         return this.operationLocks;
     }
     /**
-     * @return The billing method of the EIP.
+     * @return The billing method of the EIP. Valid values: `Subscription` and `PayAsYouGo`.
      * 
      */
     public String paymentType() {
         return this.paymentType;
     }
     /**
-     * @return The time when the renewal takes effect.
+     * @return (String) The time when the renewal takes effect.
      * 
      */
     public String reservationActiveTime() {
         return this.reservationActiveTime;
     }
     /**
-     * @return The bandwidth after the renewal takes effect.
+     * @return (String) The bandwidth after the renewal takes effect.
      * 
      */
     public String reservationBandwidth() {
         return this.reservationBandwidth;
     }
     /**
-     * @return The metering method of the renewal.
+     * @return (String) The metering method of the renewal.
      * 
      */
     public String reservationInternetChargeType() {
         return this.reservationInternetChargeType;
     }
     /**
-     * @return The type of the renewal order.
+     * @return (String) The type of the renewal order.
      * 
      */
     public String reservationOrderType() {
@@ -360,21 +362,21 @@ public final class GetEipAddressesAddress {
         return this.resourceGroupId;
     }
     /**
-     * @return Indicates whether level-2 throttling is configured.
+     * @return (Bool) Indicates whether level-2 throttling is configured.
      * 
      */
     public Boolean secondLimited() {
         return this.secondLimited;
     }
     /**
-     * @return The IDs of the contiguous EIPs.
+     * @return The IDs of the contiguous EIPs.  This value is returned only when contiguous EIPs are specified.
      * 
      */
     public String segmentInstanceId() {
         return this.segmentInstanceId;
     }
     /**
-     * @return The status of the EIP.
+     * @return The status of the EIP. Valid values:  `Associating`, `Available`, `InUse`, `Unassociating`. `Unassociating`: The EIP is being disassociated. `InUse`: The EIP is allocated. `Available`:The EIP is available.
      * 
      */
     public String status() {
@@ -382,6 +384,8 @@ public final class GetEipAddressesAddress {
     }
     /**
      * @return A mapping of tags to assign to the resource.
+     * 
+     * The following arguments will be discarded. Please use new fields as soon as possible:
      * 
      */
     public Map<String,String> tags() {

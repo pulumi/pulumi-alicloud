@@ -35,10 +35,8 @@ class StoreIndexArgs:
         :param pulumi.Input[_builtins.str] logstore: The log store name to the query index belongs.
         :param pulumi.Input[_builtins.str] project: The project name to the log store belongs.
         :param pulumi.Input[Sequence[pulumi.Input['StoreIndexFieldSearchArgs']]] field_searches: List configurations of field search index. See `field_search` below.
-               
-               > **Note:** At least one of the "full_text" and "field_search" should be specified.
         :param pulumi.Input['StoreIndexFullTextArgs'] full_text: The configuration of full text index. See `full_text` below.
-        :param pulumi.Input[_builtins.bool] log_reduce: Whether to enable log reduce. Default to false.
+        :param pulumi.Input[_builtins.bool] log_reduce: Whether to enable log reduce. Default to `false`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] log_reduce_black_lists: The black list of log reduce.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] log_reduce_white_lists: The white list of log reduce.
         :param pulumi.Input[_builtins.int] max_text_len: The max text length.
@@ -87,8 +85,6 @@ class StoreIndexArgs:
     def field_searches(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['StoreIndexFieldSearchArgs']]]]:
         """
         List configurations of field search index. See `field_search` below.
-
-        > **Note:** At least one of the "full_text" and "field_search" should be specified.
         """
         return pulumi.get(self, "field_searches")
 
@@ -112,7 +108,7 @@ class StoreIndexArgs:
     @pulumi.getter(name="logReduce")
     def log_reduce(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to enable log reduce. Default to false.
+        Whether to enable log reduce. Default to `false`.
         """
         return pulumi.get(self, "log_reduce")
 
@@ -172,10 +168,8 @@ class _StoreIndexState:
         Input properties used for looking up and filtering StoreIndex resources.
 
         :param pulumi.Input[Sequence[pulumi.Input['StoreIndexFieldSearchArgs']]] field_searches: List configurations of field search index. See `field_search` below.
-               
-               > **Note:** At least one of the "full_text" and "field_search" should be specified.
         :param pulumi.Input['StoreIndexFullTextArgs'] full_text: The configuration of full text index. See `full_text` below.
-        :param pulumi.Input[_builtins.bool] log_reduce: Whether to enable log reduce. Default to false.
+        :param pulumi.Input[_builtins.bool] log_reduce: Whether to enable log reduce. Default to `false`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] log_reduce_black_lists: The black list of log reduce.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] log_reduce_white_lists: The white list of log reduce.
         :param pulumi.Input[_builtins.str] logstore: The log store name to the query index belongs.
@@ -204,8 +198,6 @@ class _StoreIndexState:
     def field_searches(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['StoreIndexFieldSearchArgs']]]]:
         """
         List configurations of field search index. See `field_search` below.
-
-        > **Note:** At least one of the "full_text" and "field_search" should be specified.
         """
         return pulumi.get(self, "field_searches")
 
@@ -229,7 +221,7 @@ class _StoreIndexState:
     @pulumi.getter(name="logReduce")
     def log_reduce(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to enable log reduce. Default to false.
+        Whether to enable log reduce. Default to `false`.
         """
         return pulumi.get(self, "log_reduce")
 
@@ -377,10 +369,8 @@ class StoreIndex(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[Union['StoreIndexFieldSearchArgs', 'StoreIndexFieldSearchArgsDict', 'outputs.StoreIndexFieldSearch']]]] field_searches: List configurations of field search index. See `field_search` below.
-               
-               > **Note:** At least one of the "full_text" and "field_search" should be specified.
         :param pulumi.Input[Union['StoreIndexFullTextArgs', 'StoreIndexFullTextArgsDict', 'outputs.StoreIndexFullText']] full_text: The configuration of full text index. See `full_text` below.
-        :param pulumi.Input[_builtins.bool] log_reduce: Whether to enable log reduce. Default to false.
+        :param pulumi.Input[_builtins.bool] log_reduce: Whether to enable log reduce. Default to `false`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] log_reduce_black_lists: The black list of log reduce.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] log_reduce_white_lists: The white list of log reduce.
         :param pulumi.Input[_builtins.str] logstore: The log store name to the query index belongs.
@@ -524,10 +514,8 @@ class StoreIndex(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[Union['StoreIndexFieldSearchArgs', 'StoreIndexFieldSearchArgsDict', 'outputs.StoreIndexFieldSearch']]]] field_searches: List configurations of field search index. See `field_search` below.
-               
-               > **Note:** At least one of the "full_text" and "field_search" should be specified.
         :param pulumi.Input[Union['StoreIndexFullTextArgs', 'StoreIndexFullTextArgsDict', 'outputs.StoreIndexFullText']] full_text: The configuration of full text index. See `full_text` below.
-        :param pulumi.Input[_builtins.bool] log_reduce: Whether to enable log reduce. Default to false.
+        :param pulumi.Input[_builtins.bool] log_reduce: Whether to enable log reduce. Default to `false`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] log_reduce_black_lists: The black list of log reduce.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] log_reduce_white_lists: The white list of log reduce.
         :param pulumi.Input[_builtins.str] logstore: The log store name to the query index belongs.
@@ -575,8 +563,6 @@ class StoreIndex(pulumi.CustomResource):
     def field_searches(self) -> pulumi.Output[Optional[Sequence['outputs.StoreIndexFieldSearch']]]:
         """
         List configurations of field search index. See `field_search` below.
-
-        > **Note:** At least one of the "full_text" and "field_search" should be specified.
         """
         return pulumi.get(self, "field_searches")
 
@@ -592,7 +578,7 @@ class StoreIndex(pulumi.CustomResource):
     @pulumi.getter(name="logReduce")
     def log_reduce(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Whether to enable log reduce. Default to false.
+        Whether to enable log reduce. Default to `false`.
         """
         return pulumi.get(self, "log_reduce")
 

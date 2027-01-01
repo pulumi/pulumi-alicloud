@@ -70,7 +70,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> AssociateType { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the routing table
+        /// (String) The creation time of the routing table
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -82,14 +82,14 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// . Field 'name' has been deprecated from provider version 1.119.1. New field 'route_table_name' instead.
+        /// . Field `Name` has been deprecated from provider version 1.119.1. New field `RouteTableName` instead.
         /// </summary>
         [Output("name")]
         [Obsolete(@"Field 'name' has been deprecated since provider version 1.119.1. New field 'route_table_name' instead.")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// Resource group ID.
+        /// (String) Resource group ID.
         /// </summary>
         [Output("resourceGroupId")]
         public Output<string> ResourceGroupId { get; private set; } = null!;
@@ -107,7 +107,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> RouteTableName { get; private set; } = null!;
 
         /// <summary>
-        /// Routing table state
+        /// (String) Routing table state
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -187,7 +187,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// . Field 'name' has been deprecated from provider version 1.119.1. New field 'route_table_name' instead.
+        /// . Field `Name` has been deprecated from provider version 1.119.1. New field `RouteTableName` instead.
         /// </summary>
         [Input("name")]
         [Obsolete(@"Field 'name' has been deprecated since provider version 1.119.1. New field 'route_table_name' instead.")]
@@ -242,7 +242,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? AssociateType { get; set; }
 
         /// <summary>
-        /// The creation time of the routing table
+        /// (String) The creation time of the routing table
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -254,14 +254,14 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// . Field 'name' has been deprecated from provider version 1.119.1. New field 'route_table_name' instead.
+        /// . Field `Name` has been deprecated from provider version 1.119.1. New field `RouteTableName` instead.
         /// </summary>
         [Input("name")]
         [Obsolete(@"Field 'name' has been deprecated since provider version 1.119.1. New field 'route_table_name' instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// Resource group ID.
+        /// (String) Resource group ID.
         /// </summary>
         [Input("resourceGroupId")]
         public Input<string>? ResourceGroupId { get; set; }
@@ -279,7 +279,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? RouteTableName { get; set; }
 
         /// <summary>
-        /// Routing table state
+        /// (String) Routing table state
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

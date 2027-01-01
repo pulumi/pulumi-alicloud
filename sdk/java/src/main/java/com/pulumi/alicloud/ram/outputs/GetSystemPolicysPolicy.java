@@ -12,86 +12,86 @@ import java.util.Objects;
 @CustomType
 public final class GetSystemPolicysPolicy {
     /**
-     * @return Number of references.
+     * @return (Int) Number of references.
      * 
      */
     private Integer attachmentCount;
     /**
-     * @return Creation time.
+     * @return (String) Creation time.
      * 
      */
     private String createTime;
     /**
-     * @return The permission policy description.
+     * @return (String) The permission policy description.
      * 
      */
     private String description;
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     private String id;
     /**
-     * @return The permission policy name.
+     * @return (String) The permission policy name.
      * 
      */
     private String policyName;
     /**
-     * @return Permission policy type.
+     * @return (String) Permission policy type.
      * 
      */
     private String policyType;
     /**
-     * @return Modification time.
+     * @return (String) Modification time.
      * 
      */
     private String updateDate;
 
     private GetSystemPolicysPolicy() {}
     /**
-     * @return Number of references.
+     * @return (Int) Number of references.
      * 
      */
     public Integer attachmentCount() {
         return this.attachmentCount;
     }
     /**
-     * @return Creation time.
+     * @return (String) Creation time.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The permission policy description.
+     * @return (String) The permission policy description.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The permission policy name.
+     * @return (String) The permission policy name.
      * 
      */
     public String policyName() {
         return this.policyName;
     }
     /**
-     * @return Permission policy type.
+     * @return (String) Permission policy type.
      * 
      */
     public String policyType() {
         return this.policyType;
     }
     /**
-     * @return Modification time.
+     * @return (String) Modification time.
      * 
      */
     public String updateDate() {

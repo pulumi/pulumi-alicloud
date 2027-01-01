@@ -14,102 +14,110 @@ import java.util.Objects;
 @CustomType
 public final class GetEcsPrefixListsList {
     /**
-     * @return The address family of the prefix list. Valid values:`IPv4`,`IPv6`.
+     * @return The address family of the prefix list. Valid values: `IPv4`,`IPv6`. This parameter is empty by default, which indicates that all prefix lists are to be queried.
      * 
      */
     private String addressFamily;
     /**
-     * @return The amount of associated resources.
+     * @return (Int) The amount of associated resources.
      * 
      */
     private Integer associationCount;
     /**
-     * @return The time when the prefix list was created.
+     * @return (String) The time when the prefix list was created.
      * 
      */
     private String createTime;
     /**
-     * @return The description of the prefix list.
+     * @return (String) The description of the entry.
      * 
      */
     private String description;
+    /**
+     * @return The entries of the prefix list.
+     * 
+     */
     private List<GetEcsPrefixListsListEntry> entries;
     /**
-     * @return The ID of the prefix list.
+     * @return (String) The ID of the prefix list.
      * 
      */
     private String id;
     /**
-     * @return The maximum number of entries that the prefix list supports.
+     * @return (Int) The maximum number of entries that the prefix list supports.
      * 
      */
     private Integer maxEntries;
     /**
-     * @return The ID of the prefix list.
+     * @return (String) The ID of the prefix list.
      * 
      */
     private String prefixListId;
     /**
-     * @return The name of the prefix list.
+     * @return (String) The name of the prefix list.
      * 
      */
     private String prefixListName;
 
     private GetEcsPrefixListsList() {}
     /**
-     * @return The address family of the prefix list. Valid values:`IPv4`,`IPv6`.
+     * @return The address family of the prefix list. Valid values: `IPv4`,`IPv6`. This parameter is empty by default, which indicates that all prefix lists are to be queried.
      * 
      */
     public String addressFamily() {
         return this.addressFamily;
     }
     /**
-     * @return The amount of associated resources.
+     * @return (Int) The amount of associated resources.
      * 
      */
     public Integer associationCount() {
         return this.associationCount;
     }
     /**
-     * @return The time when the prefix list was created.
+     * @return (String) The time when the prefix list was created.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The description of the prefix list.
+     * @return (String) The description of the entry.
      * 
      */
     public String description() {
         return this.description;
     }
+    /**
+     * @return The entries of the prefix list.
+     * 
+     */
     public List<GetEcsPrefixListsListEntry> entries() {
         return this.entries;
     }
     /**
-     * @return The ID of the prefix list.
+     * @return (String) The ID of the prefix list.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The maximum number of entries that the prefix list supports.
+     * @return (Int) The maximum number of entries that the prefix list supports.
      * 
      */
     public Integer maxEntries() {
         return this.maxEntries;
     }
     /**
-     * @return The ID of the prefix list.
+     * @return (String) The ID of the prefix list.
      * 
      */
     public String prefixListId() {
         return this.prefixListId;
     }
     /**
-     * @return The name of the prefix list.
+     * @return (String) The name of the prefix list.
      * 
      */
     public String prefixListName() {

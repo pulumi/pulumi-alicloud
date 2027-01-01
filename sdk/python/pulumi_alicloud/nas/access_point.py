@@ -187,16 +187,16 @@ class _AccessPointState:
         Input properties used for looking up and filtering AccessPoint resources.
 
         :param pulumi.Input[_builtins.str] access_group: The name of the permission group.
-        :param pulumi.Input[_builtins.str] access_point_id: The ID of the access point.
+        :param pulumi.Input[_builtins.str] access_point_id: (String) The ID of the access point.
         :param pulumi.Input[_builtins.str] access_point_name: The name of the access point.
-        :param pulumi.Input[_builtins.str] create_time: The time when the access point was created.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the access point was created.
         :param pulumi.Input[_builtins.bool] enabled_ram: Specifies whether to enable the RAM policy. Default value: `false`. Valid values:
         :param pulumi.Input[_builtins.str] file_system_id: The ID of the file system.
         :param pulumi.Input['AccessPointPosixUserArgs'] posix_user: The Posix user. See `posix_user` below.
-        :param pulumi.Input[_builtins.str] region_id: (Available since v1.254.0) The region ID.
+        :param pulumi.Input[_builtins.str] region_id: (String, Available since v1.254.0) The region ID.
         :param pulumi.Input[_builtins.str] root_path: The root directory of the access point.
         :param pulumi.Input['AccessPointRootPathPermissionArgs'] root_path_permission: Root permissions. See `root_path_permission` below.
-        :param pulumi.Input[_builtins.str] status: The status of the access point.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the access point.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC.
         :param pulumi.Input[_builtins.str] vswitch_id: The vSwitch ID.
         """
@@ -243,7 +243,7 @@ class _AccessPointState:
     @pulumi.getter(name="accessPointId")
     def access_point_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the access point.
+        (String) The ID of the access point.
         """
         return pulumi.get(self, "access_point_id")
 
@@ -267,7 +267,7 @@ class _AccessPointState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the access point was created.
+        (String) The time when the access point was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -315,7 +315,7 @@ class _AccessPointState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.254.0) The region ID.
+        (String, Available since v1.254.0) The region ID.
         """
         return pulumi.get(self, "region_id")
 
@@ -351,7 +351,7 @@ class _AccessPointState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the access point.
+        (String) The status of the access point.
         """
         return pulumi.get(self, "status")
 
@@ -649,16 +649,16 @@ class AccessPoint(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] access_group: The name of the permission group.
-        :param pulumi.Input[_builtins.str] access_point_id: The ID of the access point.
+        :param pulumi.Input[_builtins.str] access_point_id: (String) The ID of the access point.
         :param pulumi.Input[_builtins.str] access_point_name: The name of the access point.
-        :param pulumi.Input[_builtins.str] create_time: The time when the access point was created.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the access point was created.
         :param pulumi.Input[_builtins.bool] enabled_ram: Specifies whether to enable the RAM policy. Default value: `false`. Valid values:
         :param pulumi.Input[_builtins.str] file_system_id: The ID of the file system.
         :param pulumi.Input[Union['AccessPointPosixUserArgs', 'AccessPointPosixUserArgsDict', 'outputs.AccessPointPosixUser']] posix_user: The Posix user. See `posix_user` below.
-        :param pulumi.Input[_builtins.str] region_id: (Available since v1.254.0) The region ID.
+        :param pulumi.Input[_builtins.str] region_id: (String, Available since v1.254.0) The region ID.
         :param pulumi.Input[_builtins.str] root_path: The root directory of the access point.
         :param pulumi.Input[Union['AccessPointRootPathPermissionArgs', 'AccessPointRootPathPermissionArgsDict', 'outputs.AccessPointRootPathPermission']] root_path_permission: Root permissions. See `root_path_permission` below.
-        :param pulumi.Input[_builtins.str] status: The status of the access point.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the access point.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC.
         :param pulumi.Input[_builtins.str] vswitch_id: The vSwitch ID.
         """
@@ -725,7 +725,7 @@ class AccessPoint(pulumi.CustomResource):
     @pulumi.getter(name="accessPointId")
     def access_point_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the access point.
+        (String) The ID of the access point.
         """
         return pulumi.get(self, "access_point_id")
 
@@ -741,7 +741,7 @@ class AccessPoint(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when the access point was created.
+        (String) The time when the access point was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -773,7 +773,7 @@ class AccessPoint(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.254.0) The region ID.
+        (String, Available since v1.254.0) The region ID.
         """
         return pulumi.get(self, "region_id")
 
@@ -797,7 +797,7 @@ class AccessPoint(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the access point.
+        (String) The status of the access point.
         """
         return pulumi.get(self, "status")
 

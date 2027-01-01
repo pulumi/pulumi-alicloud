@@ -120,15 +120,15 @@ export class DataSource extends pulumi.CustomResource {
      */
     declare public readonly connectionPropertiesMode: pulumi.Output<string>;
     /**
-     * The creation time of the resource
+     * (Int) The creation time of the resource
      */
     declare public /*out*/ readonly createTime: pulumi.Output<number>;
     /**
-     * Creator of the data source
+     * (String) Creator of the data source
      */
     declare public /*out*/ readonly createUser: pulumi.Output<string>;
     /**
-     * The first ID of the resource
+     * (Int) The first ID of the resource
      */
     declare public /*out*/ readonly dataSourceId: pulumi.Output<number>;
     /**
@@ -140,11 +140,11 @@ export class DataSource extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * Modification time
+     * (Int) Modification time
      */
     declare public /*out*/ readonly modifyTime: pulumi.Output<number>;
     /**
-     * Modifier of the data source
+     * (String) Modifier of the data source
      */
     declare public /*out*/ readonly modifyUser: pulumi.Output<string>;
     /**
@@ -152,7 +152,7 @@ export class DataSource extends pulumi.CustomResource {
      */
     declare public readonly projectId: pulumi.Output<number>;
     /**
-     * Business Unique Key of Data Source
+     * (String) Business Unique Key of Data Source
      */
     declare public /*out*/ readonly qualifiedName: pulumi.Output<string>;
     /**
@@ -235,15 +235,15 @@ export interface DataSourceState {
      */
     connectionPropertiesMode?: pulumi.Input<string | undefined>;
     /**
-     * The creation time of the resource
+     * (Int) The creation time of the resource
      */
     createTime?: pulumi.Input<number | undefined>;
     /**
-     * Creator of the data source
+     * (String) Creator of the data source
      */
     createUser?: pulumi.Input<string | undefined>;
     /**
-     * The first ID of the resource
+     * (Int) The first ID of the resource
      */
     dataSourceId?: pulumi.Input<number | undefined>;
     /**
@@ -255,11 +255,11 @@ export interface DataSourceState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * Modification time
+     * (Int) Modification time
      */
     modifyTime?: pulumi.Input<number | undefined>;
     /**
-     * Modifier of the data source
+     * (String) Modifier of the data source
      */
     modifyUser?: pulumi.Input<string | undefined>;
     /**
@@ -267,7 +267,7 @@ export interface DataSourceState {
      */
     projectId?: pulumi.Input<number | undefined>;
     /**
-     * Business Unique Key of Data Source
+     * (String) Business Unique Key of Data Source
      */
     qualifiedName?: pulumi.Input<string | undefined>;
     /**

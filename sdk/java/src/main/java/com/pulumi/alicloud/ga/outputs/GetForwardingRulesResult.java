@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 public final class GetForwardingRulesResult {
     private String acceleratorId;
     /**
-     * @return A list of Ga Forwarding Rules. Each element contains the following attributes:
+     * @return A list of Ga Forwarding Rules.
      * 
      */
     private List<GetForwardingRulesForwardingRule> forwardingRules;
@@ -27,7 +27,7 @@ public final class GetForwardingRulesResult {
     private String id;
     private List<String> ids;
     /**
-     * @return The ID of the listener.
+     * @return (String) The ID of the listener.
      * 
      */
     private String listenerId;
@@ -39,7 +39,7 @@ public final class GetForwardingRulesResult {
         return this.acceleratorId;
     }
     /**
-     * @return A list of Ga Forwarding Rules. Each element contains the following attributes:
+     * @return A list of Ga Forwarding Rules.
      * 
      */
     public List<GetForwardingRulesForwardingRule> forwardingRules() {
@@ -56,7 +56,7 @@ public final class GetForwardingRulesResult {
         return this.ids;
     }
     /**
-     * @return The ID of the listener.
+     * @return (String) The ID of the listener.
      * 
      */
     public String listenerId() {

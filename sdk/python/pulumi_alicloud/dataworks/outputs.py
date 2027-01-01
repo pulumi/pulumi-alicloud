@@ -172,7 +172,7 @@ class DiAlarmRuleNotificationSettingsNotificationReceiver(dict):
                  receiver_type: Optional[_builtins.str] = None,
                  receiver_values: Optional[Sequence[_builtins.str]] = None):
         """
-        :param _builtins.str receiver_type: The type of the receiver. Valid values: AliyunUid/DingToken/FeishuToken/WebHookUrl.
+        :param _builtins.str receiver_type: The type of the receiver. Valid values: `AliyunUid`/`DingToken`/`FeishuToken`/`WebHookUrl`.
         :param Sequence[_builtins.str] receiver_values: Receiver Value List
         """
         if receiver_type is not None:
@@ -184,7 +184,7 @@ class DiAlarmRuleNotificationSettingsNotificationReceiver(dict):
     @pulumi.getter(name="receiverType")
     def receiver_type(self) -> Optional[_builtins.str]:
         """
-        The type of the receiver. Valid values: AliyunUid/DingToken/FeishuToken/WebHookUrl.
+        The type of the receiver. Valid values: `AliyunUid`/`DingToken`/`FeishuToken`/`WebHookUrl`.
         """
         return pulumi.get(self, "receiver_type")
 
@@ -1013,8 +1013,8 @@ class DiJobTableMappingSourceObjectSelectionRule(dict):
                  expression_type: Optional[_builtins.str] = None,
                  object_type: Optional[_builtins.str] = None):
         """
-        :param _builtins.str expression: Expression, such as mysql_table_1
-        :param _builtins.str expression_type: Expression type, value range: Exact/Regex
+        :param _builtins.str expression: Expression, such as `mysql_table_1`
+        :param _builtins.str expression_type: Expression type. Valid values: `Exact`.
         :param _builtins.str object_type: Object type, optional enumeration value:
                
                Table (Table)
@@ -1039,7 +1039,7 @@ class DiJobTableMappingSourceObjectSelectionRule(dict):
     @pulumi.getter
     def expression(self) -> Optional[_builtins.str]:
         """
-        Expression, such as mysql_table_1
+        Expression, such as `mysql_table_1`
         """
         return pulumi.get(self, "expression")
 
@@ -1047,7 +1047,7 @@ class DiJobTableMappingSourceObjectSelectionRule(dict):
     @pulumi.getter(name="expressionType")
     def expression_type(self) -> Optional[_builtins.str]:
         """
-        Expression type, value range: Exact/Regex
+        Expression type. Valid values: `Exact`.
         """
         return pulumi.get(self, "expression_type")
 
@@ -1274,8 +1274,8 @@ class ProjectMemberRole(dict):
                  type: Optional[_builtins.str] = None):
         """
         :param _builtins.str code: Project Role Code.
-        :param _builtins.str name: project role name
-        :param _builtins.str type: project role type
+        :param _builtins.str name: (String) project role name
+        :param _builtins.str type: (String) project role type
         """
         if code is not None:
             pulumi.set(__self__, "code", code)
@@ -1296,7 +1296,7 @@ class ProjectMemberRole(dict):
     @pulumi.getter
     def name(self) -> Optional[_builtins.str]:
         """
-        project role name
+        (String) project role name
         """
         return pulumi.get(self, "name")
 
@@ -1304,7 +1304,7 @@ class ProjectMemberRole(dict):
     @pulumi.getter
     def type(self) -> Optional[_builtins.str]:
         """
-        project role type
+        (String) project role type
         """
         return pulumi.get(self, "type")
 
@@ -1317,8 +1317,9 @@ class GetFoldersFolderResult(dict):
                  id: _builtins.str,
                  project_id: _builtins.str):
         """
-        :param _builtins.str folder_path: Folder Path.
-        :param _builtins.str id: The Folder ID.
+        :param _builtins.str folder_id: (String) The ID of the Folder.
+        :param _builtins.str folder_path: (String) Folder Path.
+        :param _builtins.str id: (String) The Folder ID.
         :param _builtins.str project_id: The ID of the project.
         """
         pulumi.set(__self__, "folder_id", folder_id)
@@ -1329,13 +1330,16 @@ class GetFoldersFolderResult(dict):
     @_builtins.property
     @pulumi.getter(name="folderId")
     def folder_id(self) -> _builtins.str:
+        """
+        (String) The ID of the Folder.
+        """
         return pulumi.get(self, "folder_id")
 
     @_builtins.property
     @pulumi.getter(name="folderPath")
     def folder_path(self) -> _builtins.str:
         """
-        Folder Path.
+        (String) Folder Path.
         """
         return pulumi.get(self, "folder_path")
 
@@ -1343,7 +1347,7 @@ class GetFoldersFolderResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The Folder ID.
+        (String) The Folder ID.
         """
         return pulumi.get(self, "id")
 

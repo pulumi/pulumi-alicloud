@@ -15,7 +15,7 @@ import java.util.Objects;
 @CustomType
 public final class GetManagedKubernetesClustersCluster {
     /**
-     * @return The ID of availability zone.
+     * @return (String) The ID of availability zone.
      * 
      */
     private String availabilityZone;
@@ -25,17 +25,17 @@ public final class GetManagedKubernetesClustersCluster {
      */
     private List<GetManagedKubernetesClustersClusterConnection> connections;
     /**
-     * @return ID of the node.
+     * @return (String) ID of the node.
      * 
      */
     private String id;
     /**
-     * @return Node name.
+     * @return (String) Node name.
      * 
      */
     private String name;
     /**
-     * @return The ID of nat gateway used to launch kubernetes cluster.
+     * @return (String) The ID of nat gateway used to launch kubernetes cluster.
      * 
      */
     private String natGatewayId;
@@ -45,17 +45,17 @@ public final class GetManagedKubernetesClustersCluster {
      */
     private GetManagedKubernetesClustersClusterRrsaConfig rrsaConfig;
     /**
-     * @return The ID of security group where the current cluster worker node is located.
+     * @return (String) The ID of security group where the current cluster worker node is located.
      * 
      */
     private String securityGroupId;
     /**
-     * @return (Available since v1.245.0) The state of cluster.
+     * @return (String, Available since v1.245.0) The state of cluster.
      * 
      */
     private String state;
     /**
-     * @return The ID of VPC where the current cluster is located.
+     * @return (String) The ID of VPC where the current cluster is located.
      * 
      */
     private String vpcId;
@@ -67,7 +67,7 @@ public final class GetManagedKubernetesClustersCluster {
 
     private GetManagedKubernetesClustersCluster() {}
     /**
-     * @return The ID of availability zone.
+     * @return (String) The ID of availability zone.
      * 
      */
     public String availabilityZone() {
@@ -81,21 +81,21 @@ public final class GetManagedKubernetesClustersCluster {
         return this.connections;
     }
     /**
-     * @return ID of the node.
+     * @return (String) ID of the node.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Node name.
+     * @return (String) Node name.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return The ID of nat gateway used to launch kubernetes cluster.
+     * @return (String) The ID of nat gateway used to launch kubernetes cluster.
      * 
      */
     public String natGatewayId() {
@@ -109,21 +109,21 @@ public final class GetManagedKubernetesClustersCluster {
         return this.rrsaConfig;
     }
     /**
-     * @return The ID of security group where the current cluster worker node is located.
+     * @return (String) The ID of security group where the current cluster worker node is located.
      * 
      */
     public String securityGroupId() {
         return this.securityGroupId;
     }
     /**
-     * @return (Available since v1.245.0) The state of cluster.
+     * @return (String, Available since v1.245.0) The state of cluster.
      * 
      */
     public String state() {
         return this.state;
     }
     /**
-     * @return The ID of VPC where the current cluster is located.
+     * @return (String) The ID of VPC where the current cluster is located.
      * 
      */
     public String vpcId() {

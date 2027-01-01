@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetImageCachesResult {
     /**
-     * @return A list of caches. Each element contains the following attributes:
+     * @return A list of caches.
      * 
      */
     private List<GetImageCachesCache> caches;
@@ -25,37 +25,37 @@ public final class GetImageCachesResult {
      */
     private String id;
     /**
-     * @return A list ids of ECI Image Cache.
+     * @return (List) A list ids of ECI Image Cache.
      * 
      */
     private List<String> ids;
     private @Nullable String image;
     /**
-     * @return The name of the ECI Image Cache.
+     * @return (String) The name of the ECI Image Cache.
      * 
      */
     private @Nullable String imageCacheName;
     private @Nullable String nameRegex;
     /**
-     * @return A list of ECI Image Cache names.
+     * @return (List) A list of ECI Image Cache names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The id of snapshot.
+     * @return (String) The id of snapshot.
      * 
      */
     private @Nullable String snapshotId;
     /**
-     * @return The status of ECI Image Cache.
+     * @return (String) The status of ECI Image Cache.
      * 
      */
     private @Nullable String status;
 
     private GetImageCachesResult() {}
     /**
-     * @return A list of caches. Each element contains the following attributes:
+     * @return A list of caches.
      * 
      */
     public List<GetImageCachesCache> caches() {
@@ -69,7 +69,7 @@ public final class GetImageCachesResult {
         return this.id;
     }
     /**
-     * @return A list ids of ECI Image Cache.
+     * @return (List) A list ids of ECI Image Cache.
      * 
      */
     public List<String> ids() {
@@ -79,7 +79,7 @@ public final class GetImageCachesResult {
         return Optional.ofNullable(this.image);
     }
     /**
-     * @return The name of the ECI Image Cache.
+     * @return (String) The name of the ECI Image Cache.
      * 
      */
     public Optional<String> imageCacheName() {
@@ -89,7 +89,7 @@ public final class GetImageCachesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of ECI Image Cache names.
+     * @return (List) A list of ECI Image Cache names.
      * 
      */
     public List<String> names() {
@@ -99,14 +99,14 @@ public final class GetImageCachesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The id of snapshot.
+     * @return (String) The id of snapshot.
      * 
      */
     public Optional<String> snapshotId() {
         return Optional.ofNullable(this.snapshotId);
     }
     /**
-     * @return The status of ECI Image Cache.
+     * @return (String) The status of ECI Image Cache.
      * 
      */
     public Optional<String> status() {

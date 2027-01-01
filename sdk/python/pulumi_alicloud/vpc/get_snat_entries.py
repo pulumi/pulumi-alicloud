@@ -69,7 +69,7 @@ class GetSnatEntriesResult:
     @pulumi.getter
     def entries(self) -> Sequence['outputs.GetSnatEntriesEntryResult']:
         """
-        A list of Snat Entries. Each element contains the following attributes:
+        A list of Snat Entries.
         """
         return pulumi.get(self, "entries")
 
@@ -85,7 +85,7 @@ class GetSnatEntriesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        (Optional) A list of Snat Entries IDs.
+        (Optional, List) A list of Snat Entries IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -98,7 +98,7 @@ class GetSnatEntriesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Snat Entries names.
+        (List) A list of Snat Entries names.
         """
         return pulumi.get(self, "names")
 
@@ -111,7 +111,7 @@ class GetSnatEntriesResult:
     @pulumi.getter(name="snatEntryName")
     def snat_entry_name(self) -> Optional[_builtins.str]:
         """
-        The name of snat entry.
+        (String) The name of snat entry.
         """
         return pulumi.get(self, "snat_entry_name")
 
@@ -119,7 +119,7 @@ class GetSnatEntriesResult:
     @pulumi.getter(name="snatIp")
     def snat_ip(self) -> Optional[_builtins.str]:
         """
-        The public IP of the Snat Entry.
+        (String) The public IP of the Snat Entry.
         """
         return pulumi.get(self, "snat_ip")
 
@@ -132,7 +132,7 @@ class GetSnatEntriesResult:
     @pulumi.getter(name="sourceCidr")
     def source_cidr(self) -> Optional[_builtins.str]:
         """
-        The source CIDR block of the Snat Entry.
+        (String) The source CIDR block of the Snat Entry.
         """
         return pulumi.get(self, "source_cidr")
 
@@ -140,7 +140,7 @@ class GetSnatEntriesResult:
     @pulumi.getter(name="sourceVswitchId")
     def source_vswitch_id(self) -> Optional[_builtins.str]:
         """
-        The source vswitch ID.
+        (String) The source vswitch ID.
         """
         return pulumi.get(self, "source_vswitch_id")
 
@@ -148,7 +148,7 @@ class GetSnatEntriesResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the Snat Entry.
+        (String) The status of the Snat Entry.
         """
         return pulumi.get(self, "status")
 
@@ -186,7 +186,7 @@ def get_snat_entries(ids: Optional[Sequence[_builtins.str]] = None,
     """
     This data source provides a list of Snat Entries owned by an Alibaba Cloud account.
 
-    > **NOTE:** Available since 1.37.0+.
+    > **NOTE:** Available since v1.37.0.
 
     ## Example Usage
 
@@ -272,7 +272,7 @@ def get_snat_entries_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_bu
     """
     This data source provides a list of Snat Entries owned by an Alibaba Cloud account.
 
-    > **NOTE:** Available since 1.37.0+.
+    > **NOTE:** Available since v1.37.0.
 
     ## Example Usage
 

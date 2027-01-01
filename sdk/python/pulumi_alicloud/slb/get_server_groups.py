@@ -62,7 +62,7 @@ class GetServerGroupsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of SLB VServer groups IDs.
+        (List) A list of SLB VServer groups IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -80,7 +80,7 @@ class GetServerGroupsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of SLB VServer groups names.
+        (List) A list of SLB VServer groups names.
         """
         return pulumi.get(self, "names")
 
@@ -93,7 +93,7 @@ class GetServerGroupsResult:
     @pulumi.getter(name="slbServerGroups")
     def slb_server_groups(self) -> Sequence['outputs.GetServerGroupsSlbServerGroupResult']:
         """
-        A list of SLB VServer groups. Each element contains the following attributes:
+        A list of SLB VServer groups.
         """
         return pulumi.get(self, "slb_server_groups")
 
@@ -120,6 +120,8 @@ def get_server_groups(ids: Optional[Sequence[_builtins.str]] = None,
                       opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetServerGroupsResult:
     """
     This data source provides the VServer groups related to a server load balancer.
+
+    > **NOTE:** Available since v1.15.0.
 
     ## Example Usage
 
@@ -178,6 +180,8 @@ def get_server_groups_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_b
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetServerGroupsResult]:
     """
     This data source provides the VServer groups related to a server load balancer.
+
+    > **NOTE:** Available since v1.15.0.
 
     ## Example Usage
 

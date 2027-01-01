@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Mse.Outputs
     public sealed class GetGatewaysGatewayResult
     {
         /// <summary>
-        /// The backup vswitch id.
+        /// (String) The backup vswitch id.
         /// </summary>
         public readonly string BackupVswitchId;
         /// <summary>
@@ -22,19 +22,19 @@ namespace Pulumi.AliCloud.Mse.Outputs
         /// </summary>
         public readonly string GatewayName;
         /// <summary>
-        /// Gateway unique identification.
+        /// (String) Gateway unique identification.
         /// </summary>
         public readonly string GatewayUniqueId;
         /// <summary>
-        /// The ID of the Gateway.
+        /// (String) The ID of the Gateway.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The payment type of the resource.
+        /// (String) The payment type of the resource.
         /// </summary>
         public readonly string PaymentType;
         /// <summary>
-        /// Number of Gateway Nodes.
+        /// (String) Number of Gateway Nodes.
         /// </summary>
         public readonly string Replica;
         /// <summary>
@@ -42,19 +42,19 @@ namespace Pulumi.AliCloud.Mse.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetGatewaysGatewaySlbListResult> SlbLists;
         /// <summary>
-        /// Gateway Node Specifications.
+        /// (String) Gateway Node Specifications.
         /// </summary>
         public readonly string Spec;
         /// <summary>
-        /// The status of the gateway.
+        /// The status of the gateway. Valid values: `0`, `1`, `2`, `3`, `4`, `6`, `8`, `9`, `10`, `11`, `12`, `13`.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The ID of the vpc.
+        /// The ID of the VPC.
         /// </summary>
         public readonly string VpcId;
         /// <summary>
-        /// The ID of the vswitch.
+        /// (String) The ID of the vswitch.
         /// </summary>
         public readonly string VswitchId;
 

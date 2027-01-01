@@ -12,27 +12,27 @@ import java.util.Objects;
 @CustomType
 public final class GetPoliciesPolicy {
     /**
-     * @return The number of times the policy is referenced.
+     * @return (Int) The number of times the policy is referenced.
      * 
      */
     private Integer attachmentCount;
     /**
-     * @return The default version of the policy.
+     * @return (String) The default version of the policy.
      * 
      */
     private String defaultVersion;
     /**
-     * @return The description of the policy.
+     * @return (String) The description of the policy.
      * 
      */
     private String description;
     /**
-     * @return The ID of the policy.
+     * @return (String) The ID of the policy.
      * 
      */
     private String id;
     /**
-     * @return The name of the policy.
+     * @return (String) The name of the policy.
      * 
      */
     private String policyName;
@@ -42,42 +42,42 @@ public final class GetPoliciesPolicy {
      */
     private String policyType;
     /**
-     * @return The time when the policy was updated.
+     * @return (String) The time when the policy was updated.
      * 
      */
     private String updateDate;
 
     private GetPoliciesPolicy() {}
     /**
-     * @return The number of times the policy is referenced.
+     * @return (Int) The number of times the policy is referenced.
      * 
      */
     public Integer attachmentCount() {
         return this.attachmentCount;
     }
     /**
-     * @return The default version of the policy.
+     * @return (String) The default version of the policy.
      * 
      */
     public String defaultVersion() {
         return this.defaultVersion;
     }
     /**
-     * @return The description of the policy.
+     * @return (String) The description of the policy.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of the policy.
+     * @return (String) The ID of the policy.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The name of the policy.
+     * @return (String) The name of the policy.
      * 
      */
     public String policyName() {
@@ -91,7 +91,7 @@ public final class GetPoliciesPolicy {
         return this.policyType;
     }
     /**
-     * @return The time when the policy was updated.
+     * @return (String) The time when the policy was updated.
      * 
      */
     public String updateDate() {

@@ -16,12 +16,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetGatewaysResult {
     /**
-     * @return The business status of the VPN gateway.
+     * @return (String) The business status of the VPN gateway.
      * 
      */
     private @Nullable String businessStatus;
     /**
-     * @return Whether the ipsec function is enabled.
+     * @return (String) Whether the ipsec function is enabled.
      * 
      * @deprecated Field &#39;enable_ipsec&#39; has been deprecated from provider version 1.193.0 and it will be removed in the future version.
      * 
@@ -30,7 +30,7 @@ public final class GetGatewaysResult {
     private @Nullable Boolean enableIpsec;
     private @Nullable String gatewayType;
     /**
-     * @return A list of VPN gateways. Each element contains the following attributes:
+     * @return A list of VPN gateways.
      * 
      */
     private List<GetGatewaysGateway> gateways;
@@ -40,44 +40,44 @@ public final class GetGatewaysResult {
      */
     private String id;
     /**
-     * @return IDs of the VPN.
+     * @return (List) IDs of the VPN.
      * 
      */
     private List<String> ids;
     private @Nullable Boolean includeReservationData;
     private @Nullable String nameRegex;
     /**
-     * @return names of the VPN.
+     * @return (List) names of the VPN.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return Whether the ssl function is enabled.
+     * @return (String) Whether the ssl function is enabled.
      * 
      */
     private @Nullable String sslVpn;
     /**
-     * @return The status of the VPN
+     * @return (String) The status of the VPN
      * 
      */
     private @Nullable String status;
     /**
-     * @return ID of the VPC that the VPN belongs.
+     * @return (String) ID of the VPC that the VPN belongs.
      * 
      */
     private @Nullable String vpcId;
 
     private GetGatewaysResult() {}
     /**
-     * @return The business status of the VPN gateway.
+     * @return (String) The business status of the VPN gateway.
      * 
      */
     public Optional<String> businessStatus() {
         return Optional.ofNullable(this.businessStatus);
     }
     /**
-     * @return Whether the ipsec function is enabled.
+     * @return (String) Whether the ipsec function is enabled.
      * 
      * @deprecated Field &#39;enable_ipsec&#39; has been deprecated from provider version 1.193.0 and it will be removed in the future version.
      * 
@@ -90,7 +90,7 @@ public final class GetGatewaysResult {
         return Optional.ofNullable(this.gatewayType);
     }
     /**
-     * @return A list of VPN gateways. Each element contains the following attributes:
+     * @return A list of VPN gateways.
      * 
      */
     public List<GetGatewaysGateway> gateways() {
@@ -104,7 +104,7 @@ public final class GetGatewaysResult {
         return this.id;
     }
     /**
-     * @return IDs of the VPN.
+     * @return (List) IDs of the VPN.
      * 
      */
     public List<String> ids() {
@@ -117,7 +117,7 @@ public final class GetGatewaysResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return names of the VPN.
+     * @return (List) names of the VPN.
      * 
      */
     public List<String> names() {
@@ -127,21 +127,21 @@ public final class GetGatewaysResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return Whether the ssl function is enabled.
+     * @return (String) Whether the ssl function is enabled.
      * 
      */
     public Optional<String> sslVpn() {
         return Optional.ofNullable(this.sslVpn);
     }
     /**
-     * @return The status of the VPN
+     * @return (String) The status of the VPN
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return ID of the VPC that the VPN belongs.
+     * @return (String) ID of the VPC that the VPN belongs.
      * 
      */
     public Optional<String> vpcId() {

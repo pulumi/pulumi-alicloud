@@ -115,7 +115,7 @@ export class DbResourceGroup extends pulumi.CustomResource {
      */
     declare public readonly dbInstanceId: pulumi.Output<string>;
     /**
-     * Resource group configuration.
+     * The resource group configuration as a required JSON object. Each key is the name of a configuration item and each value is a number: `CpuRateLimit` (CPU limit, unit `%`), `MemoryLimit` (memory limit, unit `%`), `MemorySharedQuota` (shared memory quota, unit `%`, default `80`), `MemorySpillRatio` (memory spill threshold, unit `%`, default `0`) and `Concurrency` (maximum concurrency, default `20`). Provide all five keys in one object, for example `{"CpuRateLimit":10,"MemoryLimit":10,"MemorySharedQuota":80,"MemorySpillRatio":0,"Concurrency":10}`.
      */
     declare public readonly resourceGroupConfig: pulumi.Output<string>;
     /**
@@ -174,7 +174,7 @@ export interface DbResourceGroupState {
      */
     dbInstanceId?: pulumi.Input<string | undefined>;
     /**
-     * Resource group configuration.
+     * The resource group configuration as a required JSON object. Each key is the name of a configuration item and each value is a number: `CpuRateLimit` (CPU limit, unit `%`), `MemoryLimit` (memory limit, unit `%`), `MemorySharedQuota` (shared memory quota, unit `%`, default `80`), `MemorySpillRatio` (memory spill threshold, unit `%`, default `0`) and `Concurrency` (maximum concurrency, default `20`). Provide all five keys in one object, for example `{"CpuRateLimit":10,"MemoryLimit":10,"MemorySharedQuota":80,"MemorySpillRatio":0,"Concurrency":10}`.
      */
     resourceGroupConfig?: pulumi.Input<string | undefined>;
     /**
@@ -196,7 +196,7 @@ export interface DbResourceGroupArgs {
      */
     dbInstanceId: pulumi.Input<string>;
     /**
-     * Resource group configuration.
+     * The resource group configuration as a required JSON object. Each key is the name of a configuration item and each value is a number: `CpuRateLimit` (CPU limit, unit `%`), `MemoryLimit` (memory limit, unit `%`), `MemorySharedQuota` (shared memory quota, unit `%`, default `80`), `MemorySpillRatio` (memory spill threshold, unit `%`, default `0`) and `Concurrency` (maximum concurrency, default `20`). Provide all five keys in one object, for example `{"CpuRateLimit":10,"MemoryLimit":10,"MemorySharedQuota":80,"MemorySpillRatio":0,"Concurrency":10}`.
      */
     resourceGroupConfig: pulumi.Input<string>;
     /**

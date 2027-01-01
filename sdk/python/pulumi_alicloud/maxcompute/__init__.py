@@ -6,7 +6,9 @@ import builtins as _builtins
 from .. import _utilities
 import typing
 # Export this package's modules as members:
+from .get_job import *
 from .get_projects import *
+from .get_quotas import *
 from .get_service import *
 from .project import *
 from .quota import *

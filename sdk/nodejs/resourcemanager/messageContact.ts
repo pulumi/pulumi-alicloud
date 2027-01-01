@@ -82,12 +82,12 @@ export class MessageContact extends pulumi.CustomResource {
     }
 
     /**
-     * The time when the contact was created.
+     * (String) The time when the contact was created.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
      * The email address of the contact.
-     * After you specify an email address, you need to call SendEmailVerificationForMessageContact to send verification information to the email address. After the verification is passed, the email address takes effect.
+     * After you specify an email address, you need to call [SendEmailVerificationForMessageContact](https://www.alibabacloud.com/help/en/resource-management/resource-directory/developer-reference/api-resourcedirectorymaster-2022-04-19-sendemailverificationformessagecontact) to send verification information to the email address. After the verification is passed, the email address takes effect.
      */
     declare public readonly emailAddress: pulumi.Output<string>;
     /**
@@ -107,21 +107,20 @@ export class MessageContact extends pulumi.CustomResource {
      *
      * > **NOTE:**  Only mobile phone numbers in the `86-` format in the Chinese mainland are supported.
      *
-     * After you specify a mobile phone number, you need to call SendPhoneVerificationForMessageContact to send verification information to the mobile phone number. After the verification is passed, the mobile phone number takes effect.
+     * After you specify a mobile phone number, you need to call [SendPhoneVerificationForMessageContact](https://www.alibabacloud.com/help/en/resource-management/resource-directory/developer-reference/api-resourcedirectorymaster-2022-04-19-sendphoneverificationformessagecontact) to send verification information to the mobile phone number. After the verification is passed, the mobile phone number takes effect.
      */
     declare public readonly phoneNumber: pulumi.Output<string | undefined>;
     /**
-     * The status of the contact.
+     * (String) The status of the contact.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
      * The job title of the contact.Valid values:
-     * - FinanceDirector
-     * - TechnicalDirector
-     * - MaintenanceDirector
-     * - CEO
-     * - ProjectDirector
-     * - Other
+     * - `TechnicalDirector`
+     * - `MaintenanceDirector`
+     * - `CEO`
+     * - `ProjectDirector`
+     * - `Other`
      */
     declare public readonly title: pulumi.Output<string>;
 
@@ -177,12 +176,12 @@ export class MessageContact extends pulumi.CustomResource {
  */
 export interface MessageContactState {
     /**
-     * The time when the contact was created.
+     * (String) The time when the contact was created.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
      * The email address of the contact.
-     * After you specify an email address, you need to call SendEmailVerificationForMessageContact to send verification information to the email address. After the verification is passed, the email address takes effect.
+     * After you specify an email address, you need to call [SendEmailVerificationForMessageContact](https://www.alibabacloud.com/help/en/resource-management/resource-directory/developer-reference/api-resourcedirectorymaster-2022-04-19-sendemailverificationformessagecontact) to send verification information to the email address. After the verification is passed, the email address takes effect.
      */
     emailAddress?: pulumi.Input<string | undefined>;
     /**
@@ -202,21 +201,20 @@ export interface MessageContactState {
      *
      * > **NOTE:**  Only mobile phone numbers in the `86-` format in the Chinese mainland are supported.
      *
-     * After you specify a mobile phone number, you need to call SendPhoneVerificationForMessageContact to send verification information to the mobile phone number. After the verification is passed, the mobile phone number takes effect.
+     * After you specify a mobile phone number, you need to call [SendPhoneVerificationForMessageContact](https://www.alibabacloud.com/help/en/resource-management/resource-directory/developer-reference/api-resourcedirectorymaster-2022-04-19-sendphoneverificationformessagecontact) to send verification information to the mobile phone number. After the verification is passed, the mobile phone number takes effect.
      */
     phoneNumber?: pulumi.Input<string | undefined>;
     /**
-     * The status of the contact.
+     * (String) The status of the contact.
      */
     status?: pulumi.Input<string | undefined>;
     /**
      * The job title of the contact.Valid values:
-     * - FinanceDirector
-     * - TechnicalDirector
-     * - MaintenanceDirector
-     * - CEO
-     * - ProjectDirector
-     * - Other
+     * - `TechnicalDirector`
+     * - `MaintenanceDirector`
+     * - `CEO`
+     * - `ProjectDirector`
+     * - `Other`
      */
     title?: pulumi.Input<string | undefined>;
 }
@@ -227,7 +225,7 @@ export interface MessageContactState {
 export interface MessageContactArgs {
     /**
      * The email address of the contact.
-     * After you specify an email address, you need to call SendEmailVerificationForMessageContact to send verification information to the email address. After the verification is passed, the email address takes effect.
+     * After you specify an email address, you need to call [SendEmailVerificationForMessageContact](https://www.alibabacloud.com/help/en/resource-management/resource-directory/developer-reference/api-resourcedirectorymaster-2022-04-19-sendemailverificationformessagecontact) to send verification information to the email address. After the verification is passed, the email address takes effect.
      */
     emailAddress: pulumi.Input<string>;
     /**
@@ -247,17 +245,16 @@ export interface MessageContactArgs {
      *
      * > **NOTE:**  Only mobile phone numbers in the `86-` format in the Chinese mainland are supported.
      *
-     * After you specify a mobile phone number, you need to call SendPhoneVerificationForMessageContact to send verification information to the mobile phone number. After the verification is passed, the mobile phone number takes effect.
+     * After you specify a mobile phone number, you need to call [SendPhoneVerificationForMessageContact](https://www.alibabacloud.com/help/en/resource-management/resource-directory/developer-reference/api-resourcedirectorymaster-2022-04-19-sendphoneverificationformessagecontact) to send verification information to the mobile phone number. After the verification is passed, the mobile phone number takes effect.
      */
     phoneNumber?: pulumi.Input<string | undefined>;
     /**
      * The job title of the contact.Valid values:
-     * - FinanceDirector
-     * - TechnicalDirector
-     * - MaintenanceDirector
-     * - CEO
-     * - ProjectDirector
-     * - Other
+     * - `TechnicalDirector`
+     * - `MaintenanceDirector`
+     * - `CEO`
+     * - `ProjectDirector`
+     * - `Other`
      */
     title: pulumi.Input<string>;
 }

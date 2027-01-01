@@ -18,7 +18,7 @@ type InstanceClientNodeConfiguration struct {
 	Amount *int `pulumi:"amount"`
 	// Node storage capacity, in GB.
 	Disk *int `pulumi:"disk"`
-	// Storage type of the node. Only ultra disk (cloud_efficiency) is supported.
+	// Storage type of the node. Only ultra disk (`cloudEfficiency`) is supported. Valid values: `cloudEfficiency`.
 	DiskType *string `pulumi:"diskType"`
 	// Node specification. You can view specification details in [Product Specifications](https://help.aliyun.com/document_detail/271718.html).
 	Spec *string `pulumi:"spec"`
@@ -40,7 +40,7 @@ type InstanceClientNodeConfigurationArgs struct {
 	Amount pulumi.IntPtrInput `pulumi:"amount"`
 	// Node storage capacity, in GB.
 	Disk pulumi.IntPtrInput `pulumi:"disk"`
-	// Storage type of the node. Only ultra disk (cloud_efficiency) is supported.
+	// Storage type of the node. Only ultra disk (`cloudEfficiency`) is supported. Valid values: `cloudEfficiency`.
 	DiskType pulumi.StringPtrInput `pulumi:"diskType"`
 	// Node specification. You can view specification details in [Product Specifications](https://help.aliyun.com/document_detail/271718.html).
 	Spec pulumi.StringPtrInput `pulumi:"spec"`
@@ -133,7 +133,7 @@ func (o InstanceClientNodeConfigurationOutput) Disk() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v InstanceClientNodeConfiguration) *int { return v.Disk }).(pulumi.IntPtrOutput)
 }
 
-// Storage type of the node. Only ultra disk (cloud_efficiency) is supported.
+// Storage type of the node. Only ultra disk (`cloudEfficiency`) is supported. Valid values: `cloudEfficiency`.
 func (o InstanceClientNodeConfigurationOutput) DiskType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InstanceClientNodeConfiguration) *string { return v.DiskType }).(pulumi.StringPtrOutput)
 }
@@ -187,7 +187,7 @@ func (o InstanceClientNodeConfigurationPtrOutput) Disk() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// Storage type of the node. Only ultra disk (cloud_efficiency) is supported.
+// Storage type of the node. Only ultra disk (`cloudEfficiency`) is supported. Valid values: `cloudEfficiency`.
 func (o InstanceClientNodeConfigurationPtrOutput) DiskType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *InstanceClientNodeConfiguration) *string {
 		if v == nil {
@@ -208,7 +208,7 @@ func (o InstanceClientNodeConfigurationPtrOutput) Spec() pulumi.StringPtrOutput 
 }
 
 type InstanceDataNodeConfiguration struct {
-	// Number of data nodes. Valid values: 2 to 50.
+	// Number of data nodes. Valid values: `2` to `50`.
 	Amount *int `pulumi:"amount"`
 	// Storage capacity per node, in GB.
 	Disk *int `pulumi:"disk"`
@@ -220,9 +220,9 @@ type InstanceDataNodeConfiguration struct {
 	// - cloud_ssd: SSD cloud disk
 	// - cloud_efficiency: Ultra cloud disk.
 	DiskType *string `pulumi:"diskType"`
-	// Performance level of ESSD cloud disks. This parameter is required when diskType is set to cloud_essd. Supported values: PL1, PL2, PL3.
+	// Performance level of ESSD cloud disks. This parameter is required when diskType is set to `cloudEssd`. Supported values: PL1, PL2, PL3.
 	PerformanceLevel *string `pulumi:"performanceLevel"`
-	// Node specification. For more information about specifications, see [Product Specifications](https://help.aliyun.com/document_detail/271718.html).
+	// Node specification. The specifications supported vary by region. In the China (Beijing), China (Shanghai), China (Hangzhou), and China (Shenzhen) regions, data nodes that use the new-generation cloud disk type require a specification family with the `.new` suffix, such as `elasticsearch.sn1ne.large.new`. The `.new` suffix marks the new-generation cloud disk specification families. For more information, see [Elasticsearch node specifications](https://help.aliyun.com/zh/es/product-overview/node-specifications).
 	Spec string `pulumi:"spec"`
 }
 
@@ -238,7 +238,7 @@ type InstanceDataNodeConfigurationInput interface {
 }
 
 type InstanceDataNodeConfigurationArgs struct {
-	// Number of data nodes. Valid values: 2 to 50.
+	// Number of data nodes. Valid values: `2` to `50`.
 	Amount pulumi.IntPtrInput `pulumi:"amount"`
 	// Storage capacity per node, in GB.
 	Disk pulumi.IntPtrInput `pulumi:"disk"`
@@ -250,9 +250,9 @@ type InstanceDataNodeConfigurationArgs struct {
 	// - cloud_ssd: SSD cloud disk
 	// - cloud_efficiency: Ultra cloud disk.
 	DiskType pulumi.StringPtrInput `pulumi:"diskType"`
-	// Performance level of ESSD cloud disks. This parameter is required when diskType is set to cloud_essd. Supported values: PL1, PL2, PL3.
+	// Performance level of ESSD cloud disks. This parameter is required when diskType is set to `cloudEssd`. Supported values: PL1, PL2, PL3.
 	PerformanceLevel pulumi.StringPtrInput `pulumi:"performanceLevel"`
-	// Node specification. For more information about specifications, see [Product Specifications](https://help.aliyun.com/document_detail/271718.html).
+	// Node specification. The specifications supported vary by region. In the China (Beijing), China (Shanghai), China (Hangzhou), and China (Shenzhen) regions, data nodes that use the new-generation cloud disk type require a specification family with the `.new` suffix, such as `elasticsearch.sn1ne.large.new`. The `.new` suffix marks the new-generation cloud disk specification families. For more information, see [Elasticsearch node specifications](https://help.aliyun.com/zh/es/product-overview/node-specifications).
 	Spec pulumi.StringInput `pulumi:"spec"`
 }
 
@@ -333,7 +333,7 @@ func (o InstanceDataNodeConfigurationOutput) ToInstanceDataNodeConfigurationPtrO
 	}).(InstanceDataNodeConfigurationPtrOutput)
 }
 
-// Number of data nodes. Valid values: 2 to 50.
+// Number of data nodes. Valid values: `2` to `50`.
 func (o InstanceDataNodeConfigurationOutput) Amount() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v InstanceDataNodeConfiguration) *int { return v.Amount }).(pulumi.IntPtrOutput)
 }
@@ -357,12 +357,12 @@ func (o InstanceDataNodeConfigurationOutput) DiskType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InstanceDataNodeConfiguration) *string { return v.DiskType }).(pulumi.StringPtrOutput)
 }
 
-// Performance level of ESSD cloud disks. This parameter is required when diskType is set to cloud_essd. Supported values: PL1, PL2, PL3.
+// Performance level of ESSD cloud disks. This parameter is required when diskType is set to `cloudEssd`. Supported values: PL1, PL2, PL3.
 func (o InstanceDataNodeConfigurationOutput) PerformanceLevel() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InstanceDataNodeConfiguration) *string { return v.PerformanceLevel }).(pulumi.StringPtrOutput)
 }
 
-// Node specification. For more information about specifications, see [Product Specifications](https://help.aliyun.com/document_detail/271718.html).
+// Node specification. The specifications supported vary by region. In the China (Beijing), China (Shanghai), China (Hangzhou), and China (Shenzhen) regions, data nodes that use the new-generation cloud disk type require a specification family with the `.new` suffix, such as `elasticsearch.sn1ne.large.new`. The `.new` suffix marks the new-generation cloud disk specification families. For more information, see [Elasticsearch node specifications](https://help.aliyun.com/zh/es/product-overview/node-specifications).
 func (o InstanceDataNodeConfigurationOutput) Spec() pulumi.StringOutput {
 	return o.ApplyT(func(v InstanceDataNodeConfiguration) string { return v.Spec }).(pulumi.StringOutput)
 }
@@ -391,7 +391,7 @@ func (o InstanceDataNodeConfigurationPtrOutput) Elem() InstanceDataNodeConfigura
 	}).(InstanceDataNodeConfigurationOutput)
 }
 
-// Number of data nodes. Valid values: 2 to 50.
+// Number of data nodes. Valid values: `2` to `50`.
 func (o InstanceDataNodeConfigurationPtrOutput) Amount() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *InstanceDataNodeConfiguration) *int {
 		if v == nil {
@@ -435,7 +435,7 @@ func (o InstanceDataNodeConfigurationPtrOutput) DiskType() pulumi.StringPtrOutpu
 	}).(pulumi.StringPtrOutput)
 }
 
-// Performance level of ESSD cloud disks. This parameter is required when diskType is set to cloud_essd. Supported values: PL1, PL2, PL3.
+// Performance level of ESSD cloud disks. This parameter is required when diskType is set to `cloudEssd`. Supported values: PL1, PL2, PL3.
 func (o InstanceDataNodeConfigurationPtrOutput) PerformanceLevel() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *InstanceDataNodeConfiguration) *string {
 		if v == nil {
@@ -445,9 +445,222 @@ func (o InstanceDataNodeConfigurationPtrOutput) PerformanceLevel() pulumi.String
 	}).(pulumi.StringPtrOutput)
 }
 
-// Node specification. For more information about specifications, see [Product Specifications](https://help.aliyun.com/document_detail/271718.html).
+// Node specification. The specifications supported vary by region. In the China (Beijing), China (Shanghai), China (Hangzhou), and China (Shenzhen) regions, data nodes that use the new-generation cloud disk type require a specification family with the `.new` suffix, such as `elasticsearch.sn1ne.large.new`. The `.new` suffix marks the new-generation cloud disk specification families. For more information, see [Elasticsearch node specifications](https://help.aliyun.com/zh/es/product-overview/node-specifications).
 func (o InstanceDataNodeConfigurationPtrOutput) Spec() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *InstanceDataNodeConfiguration) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Spec
+	}).(pulumi.StringPtrOutput)
+}
+
+type InstanceIndexNodeConfiguration struct {
+	// Number of index nodes.
+	Amount *int `pulumi:"amount"`
+	// Storage capacity per node, in GB.
+	Disk *int `pulumi:"disk"`
+	// Storage type of the node. ESSD (`cloudEssd`) is supported. Changing this forces recreation.
+	DiskType *string `pulumi:"diskType"`
+	// Performance level of ESSD cloud disks. This parameter is required when diskType is set to `cloudEssd`. Supported values: PL1, PL2, PL3.
+	PerformanceLevel *string `pulumi:"performanceLevel"`
+	// Node specification. **Note: The parameter is immutable after resource creation.** For more information about specifications, see [Product Specifications](https://help.aliyun.com/document_detail/271718.html).
+	Spec string `pulumi:"spec"`
+}
+
+// InstanceIndexNodeConfigurationInput is an input type that accepts InstanceIndexNodeConfigurationArgs and InstanceIndexNodeConfigurationOutput values.
+// You can construct a concrete instance of `InstanceIndexNodeConfigurationInput` via:
+//
+//	InstanceIndexNodeConfigurationArgs{...}
+type InstanceIndexNodeConfigurationInput interface {
+	pulumi.Input
+
+	ToInstanceIndexNodeConfigurationOutput() InstanceIndexNodeConfigurationOutput
+	ToInstanceIndexNodeConfigurationOutputWithContext(context.Context) InstanceIndexNodeConfigurationOutput
+}
+
+type InstanceIndexNodeConfigurationArgs struct {
+	// Number of index nodes.
+	Amount pulumi.IntPtrInput `pulumi:"amount"`
+	// Storage capacity per node, in GB.
+	Disk pulumi.IntPtrInput `pulumi:"disk"`
+	// Storage type of the node. ESSD (`cloudEssd`) is supported. Changing this forces recreation.
+	DiskType pulumi.StringPtrInput `pulumi:"diskType"`
+	// Performance level of ESSD cloud disks. This parameter is required when diskType is set to `cloudEssd`. Supported values: PL1, PL2, PL3.
+	PerformanceLevel pulumi.StringPtrInput `pulumi:"performanceLevel"`
+	// Node specification. **Note: The parameter is immutable after resource creation.** For more information about specifications, see [Product Specifications](https://help.aliyun.com/document_detail/271718.html).
+	Spec pulumi.StringInput `pulumi:"spec"`
+}
+
+func (InstanceIndexNodeConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*InstanceIndexNodeConfiguration)(nil)).Elem()
+}
+
+func (i InstanceIndexNodeConfigurationArgs) ToInstanceIndexNodeConfigurationOutput() InstanceIndexNodeConfigurationOutput {
+	return i.ToInstanceIndexNodeConfigurationOutputWithContext(context.Background())
+}
+
+func (i InstanceIndexNodeConfigurationArgs) ToInstanceIndexNodeConfigurationOutputWithContext(ctx context.Context) InstanceIndexNodeConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InstanceIndexNodeConfigurationOutput)
+}
+
+func (i InstanceIndexNodeConfigurationArgs) ToInstanceIndexNodeConfigurationPtrOutput() InstanceIndexNodeConfigurationPtrOutput {
+	return i.ToInstanceIndexNodeConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i InstanceIndexNodeConfigurationArgs) ToInstanceIndexNodeConfigurationPtrOutputWithContext(ctx context.Context) InstanceIndexNodeConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InstanceIndexNodeConfigurationOutput).ToInstanceIndexNodeConfigurationPtrOutputWithContext(ctx)
+}
+
+// InstanceIndexNodeConfigurationPtrInput is an input type that accepts InstanceIndexNodeConfigurationArgs, InstanceIndexNodeConfigurationPtr and InstanceIndexNodeConfigurationPtrOutput values.
+// You can construct a concrete instance of `InstanceIndexNodeConfigurationPtrInput` via:
+//
+//	        InstanceIndexNodeConfigurationArgs{...}
+//
+//	or:
+//
+//	        nil
+type InstanceIndexNodeConfigurationPtrInput interface {
+	pulumi.Input
+
+	ToInstanceIndexNodeConfigurationPtrOutput() InstanceIndexNodeConfigurationPtrOutput
+	ToInstanceIndexNodeConfigurationPtrOutputWithContext(context.Context) InstanceIndexNodeConfigurationPtrOutput
+}
+
+type instanceIndexNodeConfigurationPtrType InstanceIndexNodeConfigurationArgs
+
+func InstanceIndexNodeConfigurationPtr(v *InstanceIndexNodeConfigurationArgs) InstanceIndexNodeConfigurationPtrInput {
+	return (*instanceIndexNodeConfigurationPtrType)(v)
+}
+
+func (*instanceIndexNodeConfigurationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**InstanceIndexNodeConfiguration)(nil)).Elem()
+}
+
+func (i *instanceIndexNodeConfigurationPtrType) ToInstanceIndexNodeConfigurationPtrOutput() InstanceIndexNodeConfigurationPtrOutput {
+	return i.ToInstanceIndexNodeConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i *instanceIndexNodeConfigurationPtrType) ToInstanceIndexNodeConfigurationPtrOutputWithContext(ctx context.Context) InstanceIndexNodeConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InstanceIndexNodeConfigurationPtrOutput)
+}
+
+type InstanceIndexNodeConfigurationOutput struct{ *pulumi.OutputState }
+
+func (InstanceIndexNodeConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*InstanceIndexNodeConfiguration)(nil)).Elem()
+}
+
+func (o InstanceIndexNodeConfigurationOutput) ToInstanceIndexNodeConfigurationOutput() InstanceIndexNodeConfigurationOutput {
+	return o
+}
+
+func (o InstanceIndexNodeConfigurationOutput) ToInstanceIndexNodeConfigurationOutputWithContext(ctx context.Context) InstanceIndexNodeConfigurationOutput {
+	return o
+}
+
+func (o InstanceIndexNodeConfigurationOutput) ToInstanceIndexNodeConfigurationPtrOutput() InstanceIndexNodeConfigurationPtrOutput {
+	return o.ToInstanceIndexNodeConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (o InstanceIndexNodeConfigurationOutput) ToInstanceIndexNodeConfigurationPtrOutputWithContext(ctx context.Context) InstanceIndexNodeConfigurationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v InstanceIndexNodeConfiguration) *InstanceIndexNodeConfiguration {
+		return &v
+	}).(InstanceIndexNodeConfigurationPtrOutput)
+}
+
+// Number of index nodes.
+func (o InstanceIndexNodeConfigurationOutput) Amount() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v InstanceIndexNodeConfiguration) *int { return v.Amount }).(pulumi.IntPtrOutput)
+}
+
+// Storage capacity per node, in GB.
+func (o InstanceIndexNodeConfigurationOutput) Disk() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v InstanceIndexNodeConfiguration) *int { return v.Disk }).(pulumi.IntPtrOutput)
+}
+
+// Storage type of the node. ESSD (`cloudEssd`) is supported. Changing this forces recreation.
+func (o InstanceIndexNodeConfigurationOutput) DiskType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v InstanceIndexNodeConfiguration) *string { return v.DiskType }).(pulumi.StringPtrOutput)
+}
+
+// Performance level of ESSD cloud disks. This parameter is required when diskType is set to `cloudEssd`. Supported values: PL1, PL2, PL3.
+func (o InstanceIndexNodeConfigurationOutput) PerformanceLevel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v InstanceIndexNodeConfiguration) *string { return v.PerformanceLevel }).(pulumi.StringPtrOutput)
+}
+
+// Node specification. **Note: The parameter is immutable after resource creation.** For more information about specifications, see [Product Specifications](https://help.aliyun.com/document_detail/271718.html).
+func (o InstanceIndexNodeConfigurationOutput) Spec() pulumi.StringOutput {
+	return o.ApplyT(func(v InstanceIndexNodeConfiguration) string { return v.Spec }).(pulumi.StringOutput)
+}
+
+type InstanceIndexNodeConfigurationPtrOutput struct{ *pulumi.OutputState }
+
+func (InstanceIndexNodeConfigurationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**InstanceIndexNodeConfiguration)(nil)).Elem()
+}
+
+func (o InstanceIndexNodeConfigurationPtrOutput) ToInstanceIndexNodeConfigurationPtrOutput() InstanceIndexNodeConfigurationPtrOutput {
+	return o
+}
+
+func (o InstanceIndexNodeConfigurationPtrOutput) ToInstanceIndexNodeConfigurationPtrOutputWithContext(ctx context.Context) InstanceIndexNodeConfigurationPtrOutput {
+	return o
+}
+
+func (o InstanceIndexNodeConfigurationPtrOutput) Elem() InstanceIndexNodeConfigurationOutput {
+	return o.ApplyT(func(v *InstanceIndexNodeConfiguration) InstanceIndexNodeConfiguration {
+		if v != nil {
+			return *v
+		}
+		var ret InstanceIndexNodeConfiguration
+		return ret
+	}).(InstanceIndexNodeConfigurationOutput)
+}
+
+// Number of index nodes.
+func (o InstanceIndexNodeConfigurationPtrOutput) Amount() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *InstanceIndexNodeConfiguration) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Amount
+	}).(pulumi.IntPtrOutput)
+}
+
+// Storage capacity per node, in GB.
+func (o InstanceIndexNodeConfigurationPtrOutput) Disk() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *InstanceIndexNodeConfiguration) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Disk
+	}).(pulumi.IntPtrOutput)
+}
+
+// Storage type of the node. ESSD (`cloudEssd`) is supported. Changing this forces recreation.
+func (o InstanceIndexNodeConfigurationPtrOutput) DiskType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *InstanceIndexNodeConfiguration) *string {
+		if v == nil {
+			return nil
+		}
+		return v.DiskType
+	}).(pulumi.StringPtrOutput)
+}
+
+// Performance level of ESSD cloud disks. This parameter is required when diskType is set to `cloudEssd`. Supported values: PL1, PL2, PL3.
+func (o InstanceIndexNodeConfigurationPtrOutput) PerformanceLevel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *InstanceIndexNodeConfiguration) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PerformanceLevel
+	}).(pulumi.StringPtrOutput)
+}
+
+// Node specification. **Note: The parameter is immutable after resource creation.** For more information about specifications, see [Product Specifications](https://help.aliyun.com/document_detail/271718.html).
+func (o InstanceIndexNodeConfigurationPtrOutput) Spec() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *InstanceIndexNodeConfiguration) *string {
 		if v == nil {
 			return nil
 		}
@@ -635,7 +848,7 @@ type InstanceMasterConfiguration struct {
 	Amount *int `pulumi:"amount"`
 	// Node storage capacity, in GB.
 	Disk *int `pulumi:"disk"`
-	// Node storage type. Only cloudSsd (SSD cloud disk) is supported.
+	// Node storage type. Only `cloudSsd` (SSD cloud disk) is supported.
 	DiskType *string `pulumi:"diskType"`
 	// Node specification. For specifications, see [Product Specifications](https://help.aliyun.com/document_detail/271718.html).
 	Spec *string `pulumi:"spec"`
@@ -657,7 +870,7 @@ type InstanceMasterConfigurationArgs struct {
 	Amount pulumi.IntPtrInput `pulumi:"amount"`
 	// Node storage capacity, in GB.
 	Disk pulumi.IntPtrInput `pulumi:"disk"`
-	// Node storage type. Only cloudSsd (SSD cloud disk) is supported.
+	// Node storage type. Only `cloudSsd` (SSD cloud disk) is supported.
 	DiskType pulumi.StringPtrInput `pulumi:"diskType"`
 	// Node specification. For specifications, see [Product Specifications](https://help.aliyun.com/document_detail/271718.html).
 	Spec pulumi.StringPtrInput `pulumi:"spec"`
@@ -750,7 +963,7 @@ func (o InstanceMasterConfigurationOutput) Disk() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v InstanceMasterConfiguration) *int { return v.Disk }).(pulumi.IntPtrOutput)
 }
 
-// Node storage type. Only cloudSsd (SSD cloud disk) is supported.
+// Node storage type. Only `cloudSsd` (SSD cloud disk) is supported.
 func (o InstanceMasterConfigurationOutput) DiskType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InstanceMasterConfiguration) *string { return v.DiskType }).(pulumi.StringPtrOutput)
 }
@@ -804,7 +1017,7 @@ func (o InstanceMasterConfigurationPtrOutput) Disk() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// Node storage type. Only cloudSsd (SSD cloud disk) is supported.
+// Node storage type. Only `cloudSsd` (SSD cloud disk) is supported.
 func (o InstanceMasterConfigurationPtrOutput) DiskType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *InstanceMasterConfiguration) *string {
 		if v == nil {
@@ -821,6 +1034,219 @@ func (o InstanceMasterConfigurationPtrOutput) Spec() pulumi.StringPtrOutput {
 			return nil
 		}
 		return v.Spec
+	}).(pulumi.StringPtrOutput)
+}
+
+type InstanceSearchNodeConfiguration struct {
+	// Number of search (query) nodes.
+	Amount *int `pulumi:"amount"`
+	// Storage capacity per node, in GB.
+	Disk *int `pulumi:"disk"`
+	// Storage type of the node. ESSD (`cloudEssd`) is supported. Changing this forces recreation.
+	DiskType *string `pulumi:"diskType"`
+	// Performance level of ESSD cloud disks. This parameter is required when diskType is set to `cloudEssd`. Supported values: PL1, PL2, PL3.
+	PerformanceLevel *string `pulumi:"performanceLevel"`
+	// Node specification. **Note: The parameter is immutable after resource creation.** For more information about specifications, see [Product Specifications](https://help.aliyun.com/document_detail/271718.html).
+	Spec string `pulumi:"spec"`
+}
+
+// InstanceSearchNodeConfigurationInput is an input type that accepts InstanceSearchNodeConfigurationArgs and InstanceSearchNodeConfigurationOutput values.
+// You can construct a concrete instance of `InstanceSearchNodeConfigurationInput` via:
+//
+//	InstanceSearchNodeConfigurationArgs{...}
+type InstanceSearchNodeConfigurationInput interface {
+	pulumi.Input
+
+	ToInstanceSearchNodeConfigurationOutput() InstanceSearchNodeConfigurationOutput
+	ToInstanceSearchNodeConfigurationOutputWithContext(context.Context) InstanceSearchNodeConfigurationOutput
+}
+
+type InstanceSearchNodeConfigurationArgs struct {
+	// Number of search (query) nodes.
+	Amount pulumi.IntPtrInput `pulumi:"amount"`
+	// Storage capacity per node, in GB.
+	Disk pulumi.IntPtrInput `pulumi:"disk"`
+	// Storage type of the node. ESSD (`cloudEssd`) is supported. Changing this forces recreation.
+	DiskType pulumi.StringPtrInput `pulumi:"diskType"`
+	// Performance level of ESSD cloud disks. This parameter is required when diskType is set to `cloudEssd`. Supported values: PL1, PL2, PL3.
+	PerformanceLevel pulumi.StringPtrInput `pulumi:"performanceLevel"`
+	// Node specification. **Note: The parameter is immutable after resource creation.** For more information about specifications, see [Product Specifications](https://help.aliyun.com/document_detail/271718.html).
+	Spec pulumi.StringInput `pulumi:"spec"`
+}
+
+func (InstanceSearchNodeConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*InstanceSearchNodeConfiguration)(nil)).Elem()
+}
+
+func (i InstanceSearchNodeConfigurationArgs) ToInstanceSearchNodeConfigurationOutput() InstanceSearchNodeConfigurationOutput {
+	return i.ToInstanceSearchNodeConfigurationOutputWithContext(context.Background())
+}
+
+func (i InstanceSearchNodeConfigurationArgs) ToInstanceSearchNodeConfigurationOutputWithContext(ctx context.Context) InstanceSearchNodeConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InstanceSearchNodeConfigurationOutput)
+}
+
+func (i InstanceSearchNodeConfigurationArgs) ToInstanceSearchNodeConfigurationPtrOutput() InstanceSearchNodeConfigurationPtrOutput {
+	return i.ToInstanceSearchNodeConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i InstanceSearchNodeConfigurationArgs) ToInstanceSearchNodeConfigurationPtrOutputWithContext(ctx context.Context) InstanceSearchNodeConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InstanceSearchNodeConfigurationOutput).ToInstanceSearchNodeConfigurationPtrOutputWithContext(ctx)
+}
+
+// InstanceSearchNodeConfigurationPtrInput is an input type that accepts InstanceSearchNodeConfigurationArgs, InstanceSearchNodeConfigurationPtr and InstanceSearchNodeConfigurationPtrOutput values.
+// You can construct a concrete instance of `InstanceSearchNodeConfigurationPtrInput` via:
+//
+//	        InstanceSearchNodeConfigurationArgs{...}
+//
+//	or:
+//
+//	        nil
+type InstanceSearchNodeConfigurationPtrInput interface {
+	pulumi.Input
+
+	ToInstanceSearchNodeConfigurationPtrOutput() InstanceSearchNodeConfigurationPtrOutput
+	ToInstanceSearchNodeConfigurationPtrOutputWithContext(context.Context) InstanceSearchNodeConfigurationPtrOutput
+}
+
+type instanceSearchNodeConfigurationPtrType InstanceSearchNodeConfigurationArgs
+
+func InstanceSearchNodeConfigurationPtr(v *InstanceSearchNodeConfigurationArgs) InstanceSearchNodeConfigurationPtrInput {
+	return (*instanceSearchNodeConfigurationPtrType)(v)
+}
+
+func (*instanceSearchNodeConfigurationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**InstanceSearchNodeConfiguration)(nil)).Elem()
+}
+
+func (i *instanceSearchNodeConfigurationPtrType) ToInstanceSearchNodeConfigurationPtrOutput() InstanceSearchNodeConfigurationPtrOutput {
+	return i.ToInstanceSearchNodeConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i *instanceSearchNodeConfigurationPtrType) ToInstanceSearchNodeConfigurationPtrOutputWithContext(ctx context.Context) InstanceSearchNodeConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InstanceSearchNodeConfigurationPtrOutput)
+}
+
+type InstanceSearchNodeConfigurationOutput struct{ *pulumi.OutputState }
+
+func (InstanceSearchNodeConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*InstanceSearchNodeConfiguration)(nil)).Elem()
+}
+
+func (o InstanceSearchNodeConfigurationOutput) ToInstanceSearchNodeConfigurationOutput() InstanceSearchNodeConfigurationOutput {
+	return o
+}
+
+func (o InstanceSearchNodeConfigurationOutput) ToInstanceSearchNodeConfigurationOutputWithContext(ctx context.Context) InstanceSearchNodeConfigurationOutput {
+	return o
+}
+
+func (o InstanceSearchNodeConfigurationOutput) ToInstanceSearchNodeConfigurationPtrOutput() InstanceSearchNodeConfigurationPtrOutput {
+	return o.ToInstanceSearchNodeConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (o InstanceSearchNodeConfigurationOutput) ToInstanceSearchNodeConfigurationPtrOutputWithContext(ctx context.Context) InstanceSearchNodeConfigurationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v InstanceSearchNodeConfiguration) *InstanceSearchNodeConfiguration {
+		return &v
+	}).(InstanceSearchNodeConfigurationPtrOutput)
+}
+
+// Number of search (query) nodes.
+func (o InstanceSearchNodeConfigurationOutput) Amount() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v InstanceSearchNodeConfiguration) *int { return v.Amount }).(pulumi.IntPtrOutput)
+}
+
+// Storage capacity per node, in GB.
+func (o InstanceSearchNodeConfigurationOutput) Disk() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v InstanceSearchNodeConfiguration) *int { return v.Disk }).(pulumi.IntPtrOutput)
+}
+
+// Storage type of the node. ESSD (`cloudEssd`) is supported. Changing this forces recreation.
+func (o InstanceSearchNodeConfigurationOutput) DiskType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v InstanceSearchNodeConfiguration) *string { return v.DiskType }).(pulumi.StringPtrOutput)
+}
+
+// Performance level of ESSD cloud disks. This parameter is required when diskType is set to `cloudEssd`. Supported values: PL1, PL2, PL3.
+func (o InstanceSearchNodeConfigurationOutput) PerformanceLevel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v InstanceSearchNodeConfiguration) *string { return v.PerformanceLevel }).(pulumi.StringPtrOutput)
+}
+
+// Node specification. **Note: The parameter is immutable after resource creation.** For more information about specifications, see [Product Specifications](https://help.aliyun.com/document_detail/271718.html).
+func (o InstanceSearchNodeConfigurationOutput) Spec() pulumi.StringOutput {
+	return o.ApplyT(func(v InstanceSearchNodeConfiguration) string { return v.Spec }).(pulumi.StringOutput)
+}
+
+type InstanceSearchNodeConfigurationPtrOutput struct{ *pulumi.OutputState }
+
+func (InstanceSearchNodeConfigurationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**InstanceSearchNodeConfiguration)(nil)).Elem()
+}
+
+func (o InstanceSearchNodeConfigurationPtrOutput) ToInstanceSearchNodeConfigurationPtrOutput() InstanceSearchNodeConfigurationPtrOutput {
+	return o
+}
+
+func (o InstanceSearchNodeConfigurationPtrOutput) ToInstanceSearchNodeConfigurationPtrOutputWithContext(ctx context.Context) InstanceSearchNodeConfigurationPtrOutput {
+	return o
+}
+
+func (o InstanceSearchNodeConfigurationPtrOutput) Elem() InstanceSearchNodeConfigurationOutput {
+	return o.ApplyT(func(v *InstanceSearchNodeConfiguration) InstanceSearchNodeConfiguration {
+		if v != nil {
+			return *v
+		}
+		var ret InstanceSearchNodeConfiguration
+		return ret
+	}).(InstanceSearchNodeConfigurationOutput)
+}
+
+// Number of search (query) nodes.
+func (o InstanceSearchNodeConfigurationPtrOutput) Amount() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *InstanceSearchNodeConfiguration) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Amount
+	}).(pulumi.IntPtrOutput)
+}
+
+// Storage capacity per node, in GB.
+func (o InstanceSearchNodeConfigurationPtrOutput) Disk() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *InstanceSearchNodeConfiguration) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Disk
+	}).(pulumi.IntPtrOutput)
+}
+
+// Storage type of the node. ESSD (`cloudEssd`) is supported. Changing this forces recreation.
+func (o InstanceSearchNodeConfigurationPtrOutput) DiskType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *InstanceSearchNodeConfiguration) *string {
+		if v == nil {
+			return nil
+		}
+		return v.DiskType
+	}).(pulumi.StringPtrOutput)
+}
+
+// Performance level of ESSD cloud disks. This parameter is required when diskType is set to `cloudEssd`. Supported values: PL1, PL2, PL3.
+func (o InstanceSearchNodeConfigurationPtrOutput) PerformanceLevel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *InstanceSearchNodeConfiguration) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PerformanceLevel
+	}).(pulumi.StringPtrOutput)
+}
+
+// Node specification. **Note: The parameter is immutable after resource creation.** For more information about specifications, see [Product Specifications](https://help.aliyun.com/document_detail/271718.html).
+func (o InstanceSearchNodeConfigurationPtrOutput) Spec() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *InstanceSearchNodeConfiguration) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Spec
 	}).(pulumi.StringPtrOutput)
 }
 
@@ -1046,19 +1472,32 @@ func (o InstanceWarmNodeConfigurationPtrOutput) Spec() pulumi.StringPtrOutput {
 }
 
 type GetInstancesInstance struct {
-	CreatedAt          string            `pulumi:"createdAt"`
-	DataNodeAmount     int               `pulumi:"dataNodeAmount"`
-	DataNodeDiskSize   int               `pulumi:"dataNodeDiskSize"`
-	DataNodeDiskType   string            `pulumi:"dataNodeDiskType"`
-	DataNodeSpec       string            `pulumi:"dataNodeSpec"`
-	Description        string            `pulumi:"description"`
-	Id                 string            `pulumi:"id"`
-	InstanceChargeType string            `pulumi:"instanceChargeType"`
-	Status             string            `pulumi:"status"`
-	Tags               map[string]string `pulumi:"tags"`
-	UpdatedAt          string            `pulumi:"updatedAt"`
-	Version            string            `pulumi:"version"`
-	VswitchId          string            `pulumi:"vswitchId"`
+	// (String) The creation time of the instance. It's a GTM format, such as: "2019-01-08T15:50:50.623Z".
+	CreatedAt string `pulumi:"createdAt"`
+	// (Int) The Elasticsearch cluster's data node quantity, between 2 and 50.
+	DataNodeAmount int `pulumi:"dataNodeAmount"`
+	// (Int) The single data node storage space. Unit: GB.
+	DataNodeDiskSize int `pulumi:"dataNodeDiskSize"`
+	// (String) The data node disk type. Included values: `cloudSsd` and `cloudEfficiency`.
+	DataNodeDiskType string `pulumi:"dataNodeDiskType"`
+	// (String) The data node specifications of the elasticsearch instance.
+	DataNodeSpec string `pulumi:"dataNodeSpec"`
+	// (String) The description of the Elasticsearch instance.
+	Description string `pulumi:"description"`
+	// (String) The ID of the Elasticsearch instance.
+	Id string `pulumi:"id"`
+	// (String) Billing method. Value options: `PostPaid` for  Pay-As-You-Go and `PrePaid` for subscription.
+	InstanceChargeType string `pulumi:"instanceChargeType"`
+	// (String) Status of the instance. It includes `active`, `activating`, `inactive`
+	Status string `pulumi:"status"`
+	// A map of tags assigned to instances.
+	Tags map[string]string `pulumi:"tags"`
+	// (String) The last modified time of the instance. It's a GMT format, such as: "2019-01-08T15:50:50.623Z".
+	UpdatedAt string `pulumi:"updatedAt"`
+	// Elasticsearch version. Options are `5.5.3_with_X-Pack`, `6.3.2_with_X-Pack` and `6.7.0_with_X-Pack`. If no value is specified, all versions are returned.
+	Version string `pulumi:"version"`
+	// (String) VSwitch ID the instance belongs to.
+	VswitchId string `pulumi:"vswitchId"`
 }
 
 // GetInstancesInstanceInput is an input type that accepts GetInstancesInstanceArgs and GetInstancesInstanceOutput values.
@@ -1073,19 +1512,32 @@ type GetInstancesInstanceInput interface {
 }
 
 type GetInstancesInstanceArgs struct {
-	CreatedAt          pulumi.StringInput    `pulumi:"createdAt"`
-	DataNodeAmount     pulumi.IntInput       `pulumi:"dataNodeAmount"`
-	DataNodeDiskSize   pulumi.IntInput       `pulumi:"dataNodeDiskSize"`
-	DataNodeDiskType   pulumi.StringInput    `pulumi:"dataNodeDiskType"`
-	DataNodeSpec       pulumi.StringInput    `pulumi:"dataNodeSpec"`
-	Description        pulumi.StringInput    `pulumi:"description"`
-	Id                 pulumi.StringInput    `pulumi:"id"`
-	InstanceChargeType pulumi.StringInput    `pulumi:"instanceChargeType"`
-	Status             pulumi.StringInput    `pulumi:"status"`
-	Tags               pulumi.StringMapInput `pulumi:"tags"`
-	UpdatedAt          pulumi.StringInput    `pulumi:"updatedAt"`
-	Version            pulumi.StringInput    `pulumi:"version"`
-	VswitchId          pulumi.StringInput    `pulumi:"vswitchId"`
+	// (String) The creation time of the instance. It's a GTM format, such as: "2019-01-08T15:50:50.623Z".
+	CreatedAt pulumi.StringInput `pulumi:"createdAt"`
+	// (Int) The Elasticsearch cluster's data node quantity, between 2 and 50.
+	DataNodeAmount pulumi.IntInput `pulumi:"dataNodeAmount"`
+	// (Int) The single data node storage space. Unit: GB.
+	DataNodeDiskSize pulumi.IntInput `pulumi:"dataNodeDiskSize"`
+	// (String) The data node disk type. Included values: `cloudSsd` and `cloudEfficiency`.
+	DataNodeDiskType pulumi.StringInput `pulumi:"dataNodeDiskType"`
+	// (String) The data node specifications of the elasticsearch instance.
+	DataNodeSpec pulumi.StringInput `pulumi:"dataNodeSpec"`
+	// (String) The description of the Elasticsearch instance.
+	Description pulumi.StringInput `pulumi:"description"`
+	// (String) The ID of the Elasticsearch instance.
+	Id pulumi.StringInput `pulumi:"id"`
+	// (String) Billing method. Value options: `PostPaid` for  Pay-As-You-Go and `PrePaid` for subscription.
+	InstanceChargeType pulumi.StringInput `pulumi:"instanceChargeType"`
+	// (String) Status of the instance. It includes `active`, `activating`, `inactive`
+	Status pulumi.StringInput `pulumi:"status"`
+	// A map of tags assigned to instances.
+	Tags pulumi.StringMapInput `pulumi:"tags"`
+	// (String) The last modified time of the instance. It's a GMT format, such as: "2019-01-08T15:50:50.623Z".
+	UpdatedAt pulumi.StringInput `pulumi:"updatedAt"`
+	// Elasticsearch version. Options are `5.5.3_with_X-Pack`, `6.3.2_with_X-Pack` and `6.7.0_with_X-Pack`. If no value is specified, all versions are returned.
+	Version pulumi.StringInput `pulumi:"version"`
+	// (String) VSwitch ID the instance belongs to.
+	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
 }
 
 func (GetInstancesInstanceArgs) ElementType() reflect.Type {
@@ -1139,54 +1591,67 @@ func (o GetInstancesInstanceOutput) ToGetInstancesInstanceOutputWithContext(ctx 
 	return o
 }
 
+// (String) The creation time of the instance. It's a GTM format, such as: "2019-01-08T15:50:50.623Z".
 func (o GetInstancesInstanceOutput) CreatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.CreatedAt }).(pulumi.StringOutput)
 }
 
+// (Int) The Elasticsearch cluster's data node quantity, between 2 and 50.
 func (o GetInstancesInstanceOutput) DataNodeAmount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstancesInstance) int { return v.DataNodeAmount }).(pulumi.IntOutput)
 }
 
+// (Int) The single data node storage space. Unit: GB.
 func (o GetInstancesInstanceOutput) DataNodeDiskSize() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstancesInstance) int { return v.DataNodeDiskSize }).(pulumi.IntOutput)
 }
 
+// (String) The data node disk type. Included values: `cloudSsd` and `cloudEfficiency`.
 func (o GetInstancesInstanceOutput) DataNodeDiskType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.DataNodeDiskType }).(pulumi.StringOutput)
 }
 
+// (String) The data node specifications of the elasticsearch instance.
 func (o GetInstancesInstanceOutput) DataNodeSpec() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.DataNodeSpec }).(pulumi.StringOutput)
 }
 
+// (String) The description of the Elasticsearch instance.
 func (o GetInstancesInstanceOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Description }).(pulumi.StringOutput)
 }
 
+// (String) The ID of the Elasticsearch instance.
 func (o GetInstancesInstanceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Id }).(pulumi.StringOutput)
 }
 
+// (String) Billing method. Value options: `PostPaid` for  Pay-As-You-Go and `PrePaid` for subscription.
 func (o GetInstancesInstanceOutput) InstanceChargeType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.InstanceChargeType }).(pulumi.StringOutput)
 }
 
+// (String) Status of the instance. It includes `active`, `activating`, `inactive`
 func (o GetInstancesInstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Status }).(pulumi.StringOutput)
 }
 
+// A map of tags assigned to instances.
 func (o GetInstancesInstanceOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetInstancesInstance) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
+// (String) The last modified time of the instance. It's a GMT format, such as: "2019-01-08T15:50:50.623Z".
 func (o GetInstancesInstanceOutput) UpdatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.UpdatedAt }).(pulumi.StringOutput)
 }
 
+// Elasticsearch version. Options are `5.5.3_with_X-Pack`, `6.3.2_with_X-Pack` and `6.7.0_with_X-Pack`. If no value is specified, all versions are returned.
 func (o GetInstancesInstanceOutput) Version() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Version }).(pulumi.StringOutput)
 }
 
+// (String) VSwitch ID the instance belongs to.
 func (o GetInstancesInstanceOutput) VswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.VswitchId }).(pulumi.StringOutput)
 }
@@ -1212,9 +1677,9 @@ func (o GetInstancesInstanceArrayOutput) Index(i pulumi.IntInput) GetInstancesIn
 }
 
 type GetZonesZone struct {
-	// ID of the zone.
+	// (String) ID of the zone.
 	Id string `pulumi:"id"`
-	// A list of zone ids in which the multi zone.
+	// (List) A list of zone ids in which the multi zone.
 	MultiZoneIds []string `pulumi:"multiZoneIds"`
 }
 
@@ -1230,9 +1695,9 @@ type GetZonesZoneInput interface {
 }
 
 type GetZonesZoneArgs struct {
-	// ID of the zone.
+	// (String) ID of the zone.
 	Id pulumi.StringInput `pulumi:"id"`
-	// A list of zone ids in which the multi zone.
+	// (List) A list of zone ids in which the multi zone.
 	MultiZoneIds pulumi.StringArrayInput `pulumi:"multiZoneIds"`
 }
 
@@ -1287,12 +1752,12 @@ func (o GetZonesZoneOutput) ToGetZonesZoneOutputWithContext(ctx context.Context)
 	return o
 }
 
-// ID of the zone.
+// (String) ID of the zone.
 func (o GetZonesZoneOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZonesZone) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of zone ids in which the multi zone.
+// (List) A list of zone ids in which the multi zone.
 func (o GetZonesZoneOutput) MultiZoneIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetZonesZone) []string { return v.MultiZoneIds }).(pulumi.StringArrayOutput)
 }
@@ -1322,10 +1787,14 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*InstanceClientNodeConfigurationPtrInput)(nil)).Elem(), InstanceClientNodeConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*InstanceDataNodeConfigurationInput)(nil)).Elem(), InstanceDataNodeConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*InstanceDataNodeConfigurationPtrInput)(nil)).Elem(), InstanceDataNodeConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*InstanceIndexNodeConfigurationInput)(nil)).Elem(), InstanceIndexNodeConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*InstanceIndexNodeConfigurationPtrInput)(nil)).Elem(), InstanceIndexNodeConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*InstanceKibanaConfigurationInput)(nil)).Elem(), InstanceKibanaConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*InstanceKibanaConfigurationPtrInput)(nil)).Elem(), InstanceKibanaConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*InstanceMasterConfigurationInput)(nil)).Elem(), InstanceMasterConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*InstanceMasterConfigurationPtrInput)(nil)).Elem(), InstanceMasterConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*InstanceSearchNodeConfigurationInput)(nil)).Elem(), InstanceSearchNodeConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*InstanceSearchNodeConfigurationPtrInput)(nil)).Elem(), InstanceSearchNodeConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*InstanceWarmNodeConfigurationInput)(nil)).Elem(), InstanceWarmNodeConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*InstanceWarmNodeConfigurationPtrInput)(nil)).Elem(), InstanceWarmNodeConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetInstancesInstanceInput)(nil)).Elem(), GetInstancesInstanceArgs{})
@@ -1336,10 +1805,14 @@ func init() {
 	pulumi.RegisterOutputType(InstanceClientNodeConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(InstanceDataNodeConfigurationOutput{})
 	pulumi.RegisterOutputType(InstanceDataNodeConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(InstanceIndexNodeConfigurationOutput{})
+	pulumi.RegisterOutputType(InstanceIndexNodeConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(InstanceKibanaConfigurationOutput{})
 	pulumi.RegisterOutputType(InstanceKibanaConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(InstanceMasterConfigurationOutput{})
 	pulumi.RegisterOutputType(InstanceMasterConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(InstanceSearchNodeConfigurationOutput{})
+	pulumi.RegisterOutputType(InstanceSearchNodeConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(InstanceWarmNodeConfigurationOutput{})
 	pulumi.RegisterOutputType(InstanceWarmNodeConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(GetInstancesInstanceOutput{})

@@ -14,13 +14,13 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type GetConsumerGroupsGroup struct {
-	// The name of the consumer group.
+	// (String) The name of the consumer group.
 	ConsumerId string `pulumi:"consumerId"`
-	// The ID of the consumer group, It is formatted to `<instance_id>:<consumer_id>`.
+	// (String) The ID of the consumer group, It is formatted to `<instance_id>:<consumer_id>`.
 	Id string `pulumi:"id"`
 	// ID of the ALIKAFKA Instance that owns the consumer groups.
 	InstanceId string `pulumi:"instanceId"`
-	// The remark of the consumer group.
+	// (String) The remark of the consumer group.
 	Remark string `pulumi:"remark"`
 	// A mapping of tags to assign to the consumer group.
 	Tags map[string]string `pulumi:"tags"`
@@ -38,13 +38,13 @@ type GetConsumerGroupsGroupInput interface {
 }
 
 type GetConsumerGroupsGroupArgs struct {
-	// The name of the consumer group.
+	// (String) The name of the consumer group.
 	ConsumerId pulumi.StringInput `pulumi:"consumerId"`
-	// The ID of the consumer group, It is formatted to `<instance_id>:<consumer_id>`.
+	// (String) The ID of the consumer group, It is formatted to `<instance_id>:<consumer_id>`.
 	Id pulumi.StringInput `pulumi:"id"`
 	// ID of the ALIKAFKA Instance that owns the consumer groups.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// The remark of the consumer group.
+	// (String) The remark of the consumer group.
 	Remark pulumi.StringInput `pulumi:"remark"`
 	// A mapping of tags to assign to the consumer group.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
@@ -101,12 +101,12 @@ func (o GetConsumerGroupsGroupOutput) ToGetConsumerGroupsGroupOutputWithContext(
 	return o
 }
 
-// The name of the consumer group.
+// (String) The name of the consumer group.
 func (o GetConsumerGroupsGroupOutput) ConsumerId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConsumerGroupsGroup) string { return v.ConsumerId }).(pulumi.StringOutput)
 }
 
-// The ID of the consumer group, It is formatted to `<instance_id>:<consumer_id>`.
+// (String) The ID of the consumer group, It is formatted to `<instance_id>:<consumer_id>`.
 func (o GetConsumerGroupsGroupOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConsumerGroupsGroup) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -116,7 +116,7 @@ func (o GetConsumerGroupsGroupOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConsumerGroupsGroup) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The remark of the consumer group.
+// (String) The remark of the consumer group.
 func (o GetConsumerGroupsGroupOutput) Remark() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConsumerGroupsGroup) string { return v.Remark }).(pulumi.StringOutput)
 }
@@ -147,25 +147,25 @@ func (o GetConsumerGroupsGroupArrayOutput) Index(i pulumi.IntInput) GetConsumerG
 }
 
 type GetHistoryDeliveryJobsJob struct {
-	// The time when the task was created.
+	// (String) The time when the task was created.
 	CreateTime string `pulumi:"createTime"`
-	// The time when the task ended.
+	// (String) The time when the task ended.
 	EndTime string `pulumi:"endTime"`
-	// The resource ID in terraform of History Delivery Job.
+	// (String) The resource ID in terraform of History Delivery Job.
 	HistoryDeliveryJobId string `pulumi:"historyDeliveryJobId"`
-	// The home region of the trail.
+	// (String) The home region of the trail.
 	HomeRegion string `pulumi:"homeRegion"`
-	// The ID of the History Delivery Job.
+	// (String) The ID of the History Delivery Job.
 	Id string `pulumi:"id"`
 	// Detail status of delivery job.
 	JobStatuses []GetHistoryDeliveryJobsJobJobStatus `pulumi:"jobStatuses"`
-	// The time when the task started.
+	// (String) The time when the task started.
 	StartTime string `pulumi:"startTime"`
 	// The status of the task. Valid values: `0`, `1`, `2`, `3`. `0`: The task is initializing. `1`: The task is delivering historical events. `2`: The delivery of historical events is complete. `3`: The task fails.
 	Status int `pulumi:"status"`
-	// The name of the trail.
+	// (String) The name of the trail.
 	TrailName string `pulumi:"trailName"`
-	// The time when the task was updated.
+	// (String) The time when the task was updated.
 	UpdatedTime string `pulumi:"updatedTime"`
 }
 
@@ -181,25 +181,25 @@ type GetHistoryDeliveryJobsJobInput interface {
 }
 
 type GetHistoryDeliveryJobsJobArgs struct {
-	// The time when the task was created.
+	// (String) The time when the task was created.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The time when the task ended.
+	// (String) The time when the task ended.
 	EndTime pulumi.StringInput `pulumi:"endTime"`
-	// The resource ID in terraform of History Delivery Job.
+	// (String) The resource ID in terraform of History Delivery Job.
 	HistoryDeliveryJobId pulumi.StringInput `pulumi:"historyDeliveryJobId"`
-	// The home region of the trail.
+	// (String) The home region of the trail.
 	HomeRegion pulumi.StringInput `pulumi:"homeRegion"`
-	// The ID of the History Delivery Job.
+	// (String) The ID of the History Delivery Job.
 	Id pulumi.StringInput `pulumi:"id"`
 	// Detail status of delivery job.
 	JobStatuses GetHistoryDeliveryJobsJobJobStatusArrayInput `pulumi:"jobStatuses"`
-	// The time when the task started.
+	// (String) The time when the task started.
 	StartTime pulumi.StringInput `pulumi:"startTime"`
 	// The status of the task. Valid values: `0`, `1`, `2`, `3`. `0`: The task is initializing. `1`: The task is delivering historical events. `2`: The delivery of historical events is complete. `3`: The task fails.
 	Status pulumi.IntInput `pulumi:"status"`
-	// The name of the trail.
+	// (String) The name of the trail.
 	TrailName pulumi.StringInput `pulumi:"trailName"`
-	// The time when the task was updated.
+	// (String) The time when the task was updated.
 	UpdatedTime pulumi.StringInput `pulumi:"updatedTime"`
 }
 
@@ -254,27 +254,27 @@ func (o GetHistoryDeliveryJobsJobOutput) ToGetHistoryDeliveryJobsJobOutputWithCo
 	return o
 }
 
-// The time when the task was created.
+// (String) The time when the task was created.
 func (o GetHistoryDeliveryJobsJobOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHistoryDeliveryJobsJob) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The time when the task ended.
+// (String) The time when the task ended.
 func (o GetHistoryDeliveryJobsJobOutput) EndTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHistoryDeliveryJobsJob) string { return v.EndTime }).(pulumi.StringOutput)
 }
 
-// The resource ID in terraform of History Delivery Job.
+// (String) The resource ID in terraform of History Delivery Job.
 func (o GetHistoryDeliveryJobsJobOutput) HistoryDeliveryJobId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHistoryDeliveryJobsJob) string { return v.HistoryDeliveryJobId }).(pulumi.StringOutput)
 }
 
-// The home region of the trail.
+// (String) The home region of the trail.
 func (o GetHistoryDeliveryJobsJobOutput) HomeRegion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHistoryDeliveryJobsJob) string { return v.HomeRegion }).(pulumi.StringOutput)
 }
 
-// The ID of the History Delivery Job.
+// (String) The ID of the History Delivery Job.
 func (o GetHistoryDeliveryJobsJobOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHistoryDeliveryJobsJob) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -284,7 +284,7 @@ func (o GetHistoryDeliveryJobsJobOutput) JobStatuses() GetHistoryDeliveryJobsJob
 	return o.ApplyT(func(v GetHistoryDeliveryJobsJob) []GetHistoryDeliveryJobsJobJobStatus { return v.JobStatuses }).(GetHistoryDeliveryJobsJobJobStatusArrayOutput)
 }
 
-// The time when the task started.
+// (String) The time when the task started.
 func (o GetHistoryDeliveryJobsJobOutput) StartTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHistoryDeliveryJobsJob) string { return v.StartTime }).(pulumi.StringOutput)
 }
@@ -294,12 +294,12 @@ func (o GetHistoryDeliveryJobsJobOutput) Status() pulumi.IntOutput {
 	return o.ApplyT(func(v GetHistoryDeliveryJobsJob) int { return v.Status }).(pulumi.IntOutput)
 }
 
-// The name of the trail.
+// (String) The name of the trail.
 func (o GetHistoryDeliveryJobsJobOutput) TrailName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHistoryDeliveryJobsJob) string { return v.TrailName }).(pulumi.StringOutput)
 }
 
-// The time when the task was updated.
+// (String) The time when the task was updated.
 func (o GetHistoryDeliveryJobsJobOutput) UpdatedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHistoryDeliveryJobsJob) string { return v.UpdatedTime }).(pulumi.StringOutput)
 }
@@ -325,7 +325,7 @@ func (o GetHistoryDeliveryJobsJobArrayOutput) Index(i pulumi.IntInput) GetHistor
 }
 
 type GetHistoryDeliveryJobsJobJobStatus struct {
-	// The region of the delivery job.
+	// (String) The region of the delivery job.
 	Region string `pulumi:"region"`
 	// The status of the task. Valid values: `0`, `1`, `2`, `3`. `0`: The task is initializing. `1`: The task is delivering historical events. `2`: The delivery of historical events is complete. `3`: The task fails.
 	Status int `pulumi:"status"`
@@ -343,7 +343,7 @@ type GetHistoryDeliveryJobsJobJobStatusInput interface {
 }
 
 type GetHistoryDeliveryJobsJobJobStatusArgs struct {
-	// The region of the delivery job.
+	// (String) The region of the delivery job.
 	Region pulumi.StringInput `pulumi:"region"`
 	// The status of the task. Valid values: `0`, `1`, `2`, `3`. `0`: The task is initializing. `1`: The task is delivering historical events. `2`: The delivery of historical events is complete. `3`: The task fails.
 	Status pulumi.IntInput `pulumi:"status"`
@@ -400,7 +400,7 @@ func (o GetHistoryDeliveryJobsJobJobStatusOutput) ToGetHistoryDeliveryJobsJobJob
 	return o
 }
 
-// The region of the delivery job.
+// (String) The region of the delivery job.
 func (o GetHistoryDeliveryJobsJobJobStatusOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHistoryDeliveryJobsJobJobStatus) string { return v.Region }).(pulumi.StringOutput)
 }
@@ -433,61 +433,61 @@ func (o GetHistoryDeliveryJobsJobJobStatusArrayOutput) Index(i pulumi.IntInput) 
 type GetInstancesInstance struct {
 	// The allowed list of the instance.
 	AllowedLists []GetInstancesInstanceAllowedList `pulumi:"allowedLists"`
-	// The config the instance.
+	// (String) The config the instance.
 	Config string `pulumi:"config"`
-	// The create time of the instance.
+	// (String) The create time of the instance.
 	CreateTime string `pulumi:"createTime"`
-	// The deployed type of the instance.
+	// (String) The deployed type of the instance.
 	DeployType int `pulumi:"deployType"`
-	// The disk size of the instance.
+	// (Int) The disk size of the instance.
 	DiskSize int `pulumi:"diskSize"`
-	// The disk type of the instance. 0: efficient cloud disk , 1: SSD.
+	// (Int) The disk type of the instance. 0: efficient cloud disk , 1: SSD.
 	DiskType int `pulumi:"diskType"`
-	// The domain point of the instance.
+	// (String) The domain point of the instance.
 	DomainEndpoint string `pulumi:"domainEndpoint"`
-	// The peak bandwidth of the instance.
+	// (Int) The peak bandwidth of the instance.
 	EipMax int `pulumi:"eipMax"`
-	// The endPoint to access the instance.
+	// (String) The endPoint to access the instance.
 	EndPoint string `pulumi:"endPoint"`
-	// The expired time  of the instance.
+	// (Int) The expired time  of the instance.
 	ExpiredTime int `pulumi:"expiredTime"`
-	// ID of the instance.
+	// (String) ID of the instance.
 	Id string `pulumi:"id"`
-	// The peak value of io of the instance.
+	// (Int) The peak value of io of the instance.
 	IoMax int `pulumi:"ioMax"`
-	// The msg retain of the instance.
+	// (Int) The msg retain of the instance.
 	MsgRetain int `pulumi:"msgRetain"`
-	// Name of the instance.
+	// (String) Name of the instance.
 	Name string `pulumi:"name"`
-	// The paid type of the instance.
+	// (String) The paid type of the instance.
 	PaidType string `pulumi:"paidType"`
-	// (Available in 1.194.0+) The number of partitions.
+	// (Int, Available in 1.194.0+) The number of partitions.
 	PartitionNum int `pulumi:"partitionNum"`
-	// The SASL domain point of the instance.
+	// (String) The SASL domain point of the instance.
 	SaslDomainEndpoint string `pulumi:"saslDomainEndpoint"`
-	// The security group of the instance.
+	// (String) The security group of the instance.
 	SecurityGroup string `pulumi:"securityGroup"`
-	// The current status of the instance. -1: unknown status, 0: wait deploy, 1: initializing, 2: preparing, 3 starting, 5: in service, 7: wait upgrade, 8: upgrading, 10: released, 15: freeze, 101: deploy error, 102: upgrade error.
+	// (Int) The current status of the instance. -1: unknown status, 0: wait deploy, 1: initializing, 2: preparing, 3 starting, 5: in service, 7: wait upgrade, 8: upgrading, 10: released, 15: freeze, 101: deploy error, 102: upgrade error.
 	ServiceStatus int `pulumi:"serviceStatus"`
-	// The kafka openSource version of the instance.
+	// (String) The kafka openSource version of the instance.
 	ServiceVersion string `pulumi:"serviceVersion"`
-	// The spec type of the instance.
+	// (String) The spec type of the instance.
 	SpecType string `pulumi:"specType"`
-	// The SSL domain point of the instance.
+	// (String) The SSL domain point of the instance.
 	SslDomainEndpoint string `pulumi:"sslDomainEndpoint"`
-	// The SSL end point of the instance.
+	// (String) The SSL end point of the instance.
 	SslEndPoint string `pulumi:"sslEndPoint"`
 	// A mapping of tags to assign to the instance.
 	Tags map[string]string `pulumi:"tags"`
-	// The max num of topic can be create of the instance.
+	// (Int) The max num of topic can be create of the instance.
 	TopicQuota int `pulumi:"topicQuota"`
 	// The UpgradeServiceDetailInfo List.
 	UpgradeServiceDetailInfos []GetInstancesInstanceUpgradeServiceDetailInfo `pulumi:"upgradeServiceDetailInfos"`
-	// The ID of attaching VPC to instance.
+	// (String) The ID of attaching VPC to instance.
 	VpcId string `pulumi:"vpcId"`
-	// The ID of attaching vswitch to instance.
+	// (String) The ID of attaching vswitch to instance.
 	VswitchId string `pulumi:"vswitchId"`
-	// The ID of attaching zone to instance.
+	// (String) The ID of attaching zone to instance.
 	ZoneId string `pulumi:"zoneId"`
 }
 
@@ -505,61 +505,61 @@ type GetInstancesInstanceInput interface {
 type GetInstancesInstanceArgs struct {
 	// The allowed list of the instance.
 	AllowedLists GetInstancesInstanceAllowedListArrayInput `pulumi:"allowedLists"`
-	// The config the instance.
+	// (String) The config the instance.
 	Config pulumi.StringInput `pulumi:"config"`
-	// The create time of the instance.
+	// (String) The create time of the instance.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The deployed type of the instance.
+	// (String) The deployed type of the instance.
 	DeployType pulumi.IntInput `pulumi:"deployType"`
-	// The disk size of the instance.
+	// (Int) The disk size of the instance.
 	DiskSize pulumi.IntInput `pulumi:"diskSize"`
-	// The disk type of the instance. 0: efficient cloud disk , 1: SSD.
+	// (Int) The disk type of the instance. 0: efficient cloud disk , 1: SSD.
 	DiskType pulumi.IntInput `pulumi:"diskType"`
-	// The domain point of the instance.
+	// (String) The domain point of the instance.
 	DomainEndpoint pulumi.StringInput `pulumi:"domainEndpoint"`
-	// The peak bandwidth of the instance.
+	// (Int) The peak bandwidth of the instance.
 	EipMax pulumi.IntInput `pulumi:"eipMax"`
-	// The endPoint to access the instance.
+	// (String) The endPoint to access the instance.
 	EndPoint pulumi.StringInput `pulumi:"endPoint"`
-	// The expired time  of the instance.
+	// (Int) The expired time  of the instance.
 	ExpiredTime pulumi.IntInput `pulumi:"expiredTime"`
-	// ID of the instance.
+	// (String) ID of the instance.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The peak value of io of the instance.
+	// (Int) The peak value of io of the instance.
 	IoMax pulumi.IntInput `pulumi:"ioMax"`
-	// The msg retain of the instance.
+	// (Int) The msg retain of the instance.
 	MsgRetain pulumi.IntInput `pulumi:"msgRetain"`
-	// Name of the instance.
+	// (String) Name of the instance.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The paid type of the instance.
+	// (String) The paid type of the instance.
 	PaidType pulumi.StringInput `pulumi:"paidType"`
-	// (Available in 1.194.0+) The number of partitions.
+	// (Int, Available in 1.194.0+) The number of partitions.
 	PartitionNum pulumi.IntInput `pulumi:"partitionNum"`
-	// The SASL domain point of the instance.
+	// (String) The SASL domain point of the instance.
 	SaslDomainEndpoint pulumi.StringInput `pulumi:"saslDomainEndpoint"`
-	// The security group of the instance.
+	// (String) The security group of the instance.
 	SecurityGroup pulumi.StringInput `pulumi:"securityGroup"`
-	// The current status of the instance. -1: unknown status, 0: wait deploy, 1: initializing, 2: preparing, 3 starting, 5: in service, 7: wait upgrade, 8: upgrading, 10: released, 15: freeze, 101: deploy error, 102: upgrade error.
+	// (Int) The current status of the instance. -1: unknown status, 0: wait deploy, 1: initializing, 2: preparing, 3 starting, 5: in service, 7: wait upgrade, 8: upgrading, 10: released, 15: freeze, 101: deploy error, 102: upgrade error.
 	ServiceStatus pulumi.IntInput `pulumi:"serviceStatus"`
-	// The kafka openSource version of the instance.
+	// (String) The kafka openSource version of the instance.
 	ServiceVersion pulumi.StringInput `pulumi:"serviceVersion"`
-	// The spec type of the instance.
+	// (String) The spec type of the instance.
 	SpecType pulumi.StringInput `pulumi:"specType"`
-	// The SSL domain point of the instance.
+	// (String) The SSL domain point of the instance.
 	SslDomainEndpoint pulumi.StringInput `pulumi:"sslDomainEndpoint"`
-	// The SSL end point of the instance.
+	// (String) The SSL end point of the instance.
 	SslEndPoint pulumi.StringInput `pulumi:"sslEndPoint"`
 	// A mapping of tags to assign to the instance.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
-	// The max num of topic can be create of the instance.
+	// (Int) The max num of topic can be create of the instance.
 	TopicQuota pulumi.IntInput `pulumi:"topicQuota"`
 	// The UpgradeServiceDetailInfo List.
 	UpgradeServiceDetailInfos GetInstancesInstanceUpgradeServiceDetailInfoArrayInput `pulumi:"upgradeServiceDetailInfos"`
-	// The ID of attaching VPC to instance.
+	// (String) The ID of attaching VPC to instance.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
-	// The ID of attaching vswitch to instance.
+	// (String) The ID of attaching vswitch to instance.
 	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
-	// The ID of attaching zone to instance.
+	// (String) The ID of attaching zone to instance.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
 }
 
@@ -619,112 +619,112 @@ func (o GetInstancesInstanceOutput) AllowedLists() GetInstancesInstanceAllowedLi
 	return o.ApplyT(func(v GetInstancesInstance) []GetInstancesInstanceAllowedList { return v.AllowedLists }).(GetInstancesInstanceAllowedListArrayOutput)
 }
 
-// The config the instance.
+// (String) The config the instance.
 func (o GetInstancesInstanceOutput) Config() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Config }).(pulumi.StringOutput)
 }
 
-// The create time of the instance.
+// (String) The create time of the instance.
 func (o GetInstancesInstanceOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The deployed type of the instance.
+// (String) The deployed type of the instance.
 func (o GetInstancesInstanceOutput) DeployType() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstancesInstance) int { return v.DeployType }).(pulumi.IntOutput)
 }
 
-// The disk size of the instance.
+// (Int) The disk size of the instance.
 func (o GetInstancesInstanceOutput) DiskSize() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstancesInstance) int { return v.DiskSize }).(pulumi.IntOutput)
 }
 
-// The disk type of the instance. 0: efficient cloud disk , 1: SSD.
+// (Int) The disk type of the instance. 0: efficient cloud disk , 1: SSD.
 func (o GetInstancesInstanceOutput) DiskType() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstancesInstance) int { return v.DiskType }).(pulumi.IntOutput)
 }
 
-// The domain point of the instance.
+// (String) The domain point of the instance.
 func (o GetInstancesInstanceOutput) DomainEndpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.DomainEndpoint }).(pulumi.StringOutput)
 }
 
-// The peak bandwidth of the instance.
+// (Int) The peak bandwidth of the instance.
 func (o GetInstancesInstanceOutput) EipMax() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstancesInstance) int { return v.EipMax }).(pulumi.IntOutput)
 }
 
-// The endPoint to access the instance.
+// (String) The endPoint to access the instance.
 func (o GetInstancesInstanceOutput) EndPoint() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.EndPoint }).(pulumi.StringOutput)
 }
 
-// The expired time  of the instance.
+// (Int) The expired time  of the instance.
 func (o GetInstancesInstanceOutput) ExpiredTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstancesInstance) int { return v.ExpiredTime }).(pulumi.IntOutput)
 }
 
-// ID of the instance.
+// (String) ID of the instance.
 func (o GetInstancesInstanceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The peak value of io of the instance.
+// (Int) The peak value of io of the instance.
 func (o GetInstancesInstanceOutput) IoMax() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstancesInstance) int { return v.IoMax }).(pulumi.IntOutput)
 }
 
-// The msg retain of the instance.
+// (Int) The msg retain of the instance.
 func (o GetInstancesInstanceOutput) MsgRetain() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstancesInstance) int { return v.MsgRetain }).(pulumi.IntOutput)
 }
 
-// Name of the instance.
+// (String) Name of the instance.
 func (o GetInstancesInstanceOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The paid type of the instance.
+// (String) The paid type of the instance.
 func (o GetInstancesInstanceOutput) PaidType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.PaidType }).(pulumi.StringOutput)
 }
 
-// (Available in 1.194.0+) The number of partitions.
+// (Int, Available in 1.194.0+) The number of partitions.
 func (o GetInstancesInstanceOutput) PartitionNum() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstancesInstance) int { return v.PartitionNum }).(pulumi.IntOutput)
 }
 
-// The SASL domain point of the instance.
+// (String) The SASL domain point of the instance.
 func (o GetInstancesInstanceOutput) SaslDomainEndpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.SaslDomainEndpoint }).(pulumi.StringOutput)
 }
 
-// The security group of the instance.
+// (String) The security group of the instance.
 func (o GetInstancesInstanceOutput) SecurityGroup() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.SecurityGroup }).(pulumi.StringOutput)
 }
 
-// The current status of the instance. -1: unknown status, 0: wait deploy, 1: initializing, 2: preparing, 3 starting, 5: in service, 7: wait upgrade, 8: upgrading, 10: released, 15: freeze, 101: deploy error, 102: upgrade error.
+// (Int) The current status of the instance. -1: unknown status, 0: wait deploy, 1: initializing, 2: preparing, 3 starting, 5: in service, 7: wait upgrade, 8: upgrading, 10: released, 15: freeze, 101: deploy error, 102: upgrade error.
 func (o GetInstancesInstanceOutput) ServiceStatus() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstancesInstance) int { return v.ServiceStatus }).(pulumi.IntOutput)
 }
 
-// The kafka openSource version of the instance.
+// (String) The kafka openSource version of the instance.
 func (o GetInstancesInstanceOutput) ServiceVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.ServiceVersion }).(pulumi.StringOutput)
 }
 
-// The spec type of the instance.
+// (String) The spec type of the instance.
 func (o GetInstancesInstanceOutput) SpecType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.SpecType }).(pulumi.StringOutput)
 }
 
-// The SSL domain point of the instance.
+// (String) The SSL domain point of the instance.
 func (o GetInstancesInstanceOutput) SslDomainEndpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.SslDomainEndpoint }).(pulumi.StringOutput)
 }
 
-// The SSL end point of the instance.
+// (String) The SSL end point of the instance.
 func (o GetInstancesInstanceOutput) SslEndPoint() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.SslEndPoint }).(pulumi.StringOutput)
 }
@@ -734,7 +734,7 @@ func (o GetInstancesInstanceOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetInstancesInstance) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The max num of topic can be create of the instance.
+// (Int) The max num of topic can be create of the instance.
 func (o GetInstancesInstanceOutput) TopicQuota() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstancesInstance) int { return v.TopicQuota }).(pulumi.IntOutput)
 }
@@ -746,17 +746,17 @@ func (o GetInstancesInstanceOutput) UpgradeServiceDetailInfos() GetInstancesInst
 	}).(GetInstancesInstanceUpgradeServiceDetailInfoArrayOutput)
 }
 
-// The ID of attaching VPC to instance.
+// (String) The ID of attaching VPC to instance.
 func (o GetInstancesInstanceOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.VpcId }).(pulumi.StringOutput)
 }
 
-// The ID of attaching vswitch to instance.
+// (String) The ID of attaching vswitch to instance.
 func (o GetInstancesInstanceOutput) VswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.VswitchId }).(pulumi.StringOutput)
 }
 
-// The ID of attaching zone to instance.
+// (String) The ID of attaching zone to instance.
 func (o GetInstancesInstanceOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.ZoneId }).(pulumi.StringOutput)
 }
@@ -782,7 +782,7 @@ func (o GetInstancesInstanceArrayOutput) Index(i pulumi.IntInput) GetInstancesIn
 }
 
 type GetInstancesInstanceAllowedList struct {
-	// The deployed type of the instance.
+	// (String) The deployed type of the instance.
 	DeployType string `pulumi:"deployType"`
 	// The internet list of the instance.
 	InternetLists []GetInstancesInstanceAllowedListInternetList `pulumi:"internetLists"`
@@ -802,7 +802,7 @@ type GetInstancesInstanceAllowedListInput interface {
 }
 
 type GetInstancesInstanceAllowedListArgs struct {
-	// The deployed type of the instance.
+	// (String) The deployed type of the instance.
 	DeployType pulumi.StringInput `pulumi:"deployType"`
 	// The internet list of the instance.
 	InternetLists GetInstancesInstanceAllowedListInternetListArrayInput `pulumi:"internetLists"`
@@ -861,7 +861,7 @@ func (o GetInstancesInstanceAllowedListOutput) ToGetInstancesInstanceAllowedList
 	return o
 }
 
-// The deployed type of the instance.
+// (String) The deployed type of the instance.
 func (o GetInstancesInstanceAllowedListOutput) DeployType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstanceAllowedList) string { return v.DeployType }).(pulumi.StringOutput)
 }
@@ -899,9 +899,9 @@ func (o GetInstancesInstanceAllowedListArrayOutput) Index(i pulumi.IntInput) Get
 }
 
 type GetInstancesInstanceAllowedListInternetList struct {
-	// The allowed ip list of the internet_list.
+	// (List) The allowed ip list of the `internetList`.
 	AllowedIpLists []string `pulumi:"allowedIpLists"`
-	// The port range of the internet_list.
+	// (String) The port range of the `internetList`.
 	PortRange string `pulumi:"portRange"`
 }
 
@@ -917,9 +917,9 @@ type GetInstancesInstanceAllowedListInternetListInput interface {
 }
 
 type GetInstancesInstanceAllowedListInternetListArgs struct {
-	// The allowed ip list of the internet_list.
+	// (List) The allowed ip list of the `internetList`.
 	AllowedIpLists pulumi.StringArrayInput `pulumi:"allowedIpLists"`
-	// The port range of the internet_list.
+	// (String) The port range of the `internetList`.
 	PortRange pulumi.StringInput `pulumi:"portRange"`
 }
 
@@ -974,12 +974,12 @@ func (o GetInstancesInstanceAllowedListInternetListOutput) ToGetInstancesInstanc
 	return o
 }
 
-// The allowed ip list of the internet_list.
+// (List) The allowed ip list of the `internetList`.
 func (o GetInstancesInstanceAllowedListInternetListOutput) AllowedIpLists() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetInstancesInstanceAllowedListInternetList) []string { return v.AllowedIpLists }).(pulumi.StringArrayOutput)
 }
 
-// The port range of the internet_list.
+// (String) The port range of the `internetList`.
 func (o GetInstancesInstanceAllowedListInternetListOutput) PortRange() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstanceAllowedListInternetList) string { return v.PortRange }).(pulumi.StringOutput)
 }
@@ -1005,9 +1005,9 @@ func (o GetInstancesInstanceAllowedListInternetListArrayOutput) Index(i pulumi.I
 }
 
 type GetInstancesInstanceAllowedListVpcList struct {
-	// The allowed ip list of the internet_list.
+	// (List) The allowed ip list of the `internetList`.
 	AllowedIpLists []string `pulumi:"allowedIpLists"`
-	// The port range of the internet_list.
+	// (String) The port range of the `internetList`.
 	PortRange string `pulumi:"portRange"`
 }
 
@@ -1023,9 +1023,9 @@ type GetInstancesInstanceAllowedListVpcListInput interface {
 }
 
 type GetInstancesInstanceAllowedListVpcListArgs struct {
-	// The allowed ip list of the internet_list.
+	// (List) The allowed ip list of the `internetList`.
 	AllowedIpLists pulumi.StringArrayInput `pulumi:"allowedIpLists"`
-	// The port range of the internet_list.
+	// (String) The port range of the `internetList`.
 	PortRange pulumi.StringInput `pulumi:"portRange"`
 }
 
@@ -1080,12 +1080,12 @@ func (o GetInstancesInstanceAllowedListVpcListOutput) ToGetInstancesInstanceAllo
 	return o
 }
 
-// The allowed ip list of the internet_list.
+// (List) The allowed ip list of the `internetList`.
 func (o GetInstancesInstanceAllowedListVpcListOutput) AllowedIpLists() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetInstancesInstanceAllowedListVpcList) []string { return v.AllowedIpLists }).(pulumi.StringArrayOutput)
 }
 
-// The port range of the internet_list.
+// (String) The port range of the `internetList`.
 func (o GetInstancesInstanceAllowedListVpcListOutput) PortRange() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstanceAllowedListVpcList) string { return v.PortRange }).(pulumi.StringOutput)
 }
@@ -1111,7 +1111,7 @@ func (o GetInstancesInstanceAllowedListVpcListArrayOutput) Index(i pulumi.IntInp
 }
 
 type GetInstancesInstanceUpgradeServiceDetailInfo struct {
-	// The Current2OpenSourceVersion of the instance.
+	// (String) The Current2OpenSourceVersion of the instance.
 	Current2OpenSourceVersion string `pulumi:"current2OpenSourceVersion"`
 }
 
@@ -1127,7 +1127,7 @@ type GetInstancesInstanceUpgradeServiceDetailInfoInput interface {
 }
 
 type GetInstancesInstanceUpgradeServiceDetailInfoArgs struct {
-	// The Current2OpenSourceVersion of the instance.
+	// (String) The Current2OpenSourceVersion of the instance.
 	Current2OpenSourceVersion pulumi.StringInput `pulumi:"current2OpenSourceVersion"`
 }
 
@@ -1182,7 +1182,7 @@ func (o GetInstancesInstanceUpgradeServiceDetailInfoOutput) ToGetInstancesInstan
 	return o
 }
 
-// The Current2OpenSourceVersion of the instance.
+// (String) The Current2OpenSourceVersion of the instance.
 func (o GetInstancesInstanceUpgradeServiceDetailInfoOutput) Current2OpenSourceVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstanceUpgradeServiceDetailInfo) string { return v.Current2OpenSourceVersion }).(pulumi.StringOutput)
 }
@@ -1208,17 +1208,17 @@ func (o GetInstancesInstanceUpgradeServiceDetailInfoArrayOutput) Index(i pulumi.
 }
 
 type GetSaslAclsAcl struct {
-	// The operation type of the sasl acl.
+	// (String) The operation type of the sasl acl.
 	AclOperationType string `pulumi:"aclOperationType"`
 	// Get results for the specified resource name.
 	AclResourceName string `pulumi:"aclResourceName"`
-	// The resource pattern type of the sasl acl.
+	// (String) The resource pattern type of the sasl acl.
 	AclResourcePatternType string `pulumi:"aclResourcePatternType"`
-	// Get results for the specified resource type.
+	// Get results for the specified resource type. Valid values: `Group`, `Topic`.
 	AclResourceType string `pulumi:"aclResourceType"`
-	// The host of the sasl acl.
+	// (String) The host of the sasl acl.
 	Host string `pulumi:"host"`
-	// (Available since v1.285.0) The resource ID in terraform of Sasl Acl. It formats as `<instance_id>:<username>:<acl_resource_type>:<acl_resource_name>:<acl_resource_pattern_type>:<acl_operation_type>`.
+	// (String, Available since v1.285.0) The resource ID in terraform of Sasl Acl. It formats as `<instance_id>:<username>:<acl_resource_type>:<acl_resource_name>:<acl_resource_pattern_type>:<acl_operation_type>`.
 	Id string `pulumi:"id"`
 	// Get results for the specified username.
 	Username string `pulumi:"username"`
@@ -1236,17 +1236,17 @@ type GetSaslAclsAclInput interface {
 }
 
 type GetSaslAclsAclArgs struct {
-	// The operation type of the sasl acl.
+	// (String) The operation type of the sasl acl.
 	AclOperationType pulumi.StringInput `pulumi:"aclOperationType"`
 	// Get results for the specified resource name.
 	AclResourceName pulumi.StringInput `pulumi:"aclResourceName"`
-	// The resource pattern type of the sasl acl.
+	// (String) The resource pattern type of the sasl acl.
 	AclResourcePatternType pulumi.StringInput `pulumi:"aclResourcePatternType"`
-	// Get results for the specified resource type.
+	// Get results for the specified resource type. Valid values: `Group`, `Topic`.
 	AclResourceType pulumi.StringInput `pulumi:"aclResourceType"`
-	// The host of the sasl acl.
+	// (String) The host of the sasl acl.
 	Host pulumi.StringInput `pulumi:"host"`
-	// (Available since v1.285.0) The resource ID in terraform of Sasl Acl. It formats as `<instance_id>:<username>:<acl_resource_type>:<acl_resource_name>:<acl_resource_pattern_type>:<acl_operation_type>`.
+	// (String, Available since v1.285.0) The resource ID in terraform of Sasl Acl. It formats as `<instance_id>:<username>:<acl_resource_type>:<acl_resource_name>:<acl_resource_pattern_type>:<acl_operation_type>`.
 	Id pulumi.StringInput `pulumi:"id"`
 	// Get results for the specified username.
 	Username pulumi.StringInput `pulumi:"username"`
@@ -1303,7 +1303,7 @@ func (o GetSaslAclsAclOutput) ToGetSaslAclsAclOutputWithContext(ctx context.Cont
 	return o
 }
 
-// The operation type of the sasl acl.
+// (String) The operation type of the sasl acl.
 func (o GetSaslAclsAclOutput) AclOperationType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSaslAclsAcl) string { return v.AclOperationType }).(pulumi.StringOutput)
 }
@@ -1313,22 +1313,22 @@ func (o GetSaslAclsAclOutput) AclResourceName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSaslAclsAcl) string { return v.AclResourceName }).(pulumi.StringOutput)
 }
 
-// The resource pattern type of the sasl acl.
+// (String) The resource pattern type of the sasl acl.
 func (o GetSaslAclsAclOutput) AclResourcePatternType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSaslAclsAcl) string { return v.AclResourcePatternType }).(pulumi.StringOutput)
 }
 
-// Get results for the specified resource type.
+// Get results for the specified resource type. Valid values: `Group`, `Topic`.
 func (o GetSaslAclsAclOutput) AclResourceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSaslAclsAcl) string { return v.AclResourceType }).(pulumi.StringOutput)
 }
 
-// The host of the sasl acl.
+// (String) The host of the sasl acl.
 func (o GetSaslAclsAclOutput) Host() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSaslAclsAcl) string { return v.Host }).(pulumi.StringOutput)
 }
 
-// (Available since v1.285.0) The resource ID in terraform of Sasl Acl. It formats as `<instance_id>:<username>:<acl_resource_type>:<acl_resource_name>:<acl_resource_pattern_type>:<acl_operation_type>`.
+// (String, Available since v1.285.0) The resource ID in terraform of Sasl Acl. It formats as `<instance_id>:<username>:<acl_resource_type>:<acl_resource_name>:<acl_resource_pattern_type>:<acl_operation_type>`.
 func (o GetSaslAclsAclOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSaslAclsAcl) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -1359,13 +1359,13 @@ func (o GetSaslAclsAclArrayOutput) Index(i pulumi.IntInput) GetSaslAclsAclOutput
 }
 
 type GetSaslUsersUser struct {
-	// (Available since v1.260.0) The resource ID in terraform of Sasl User. It formats as `<instance_id>:<username>`.
+	// (String, Available since v1.260.0) The resource ID in terraform of Sasl User. It formats as `<instance_id>:<username>`.
 	Id string `pulumi:"id"`
-	// The password of the user.
+	// (String) The password of the user.
 	Password string `pulumi:"password"`
-	// (Available since v1.260.0) The type of the user.
+	// (String, Available since v1.260.0) The type of the user.
 	Type string `pulumi:"type"`
-	// The username of the user.
+	// (String) The username of the user.
 	Username string `pulumi:"username"`
 }
 
@@ -1381,13 +1381,13 @@ type GetSaslUsersUserInput interface {
 }
 
 type GetSaslUsersUserArgs struct {
-	// (Available since v1.260.0) The resource ID in terraform of Sasl User. It formats as `<instance_id>:<username>`.
+	// (String, Available since v1.260.0) The resource ID in terraform of Sasl User. It formats as `<instance_id>:<username>`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The password of the user.
+	// (String) The password of the user.
 	Password pulumi.StringInput `pulumi:"password"`
-	// (Available since v1.260.0) The type of the user.
+	// (String, Available since v1.260.0) The type of the user.
 	Type pulumi.StringInput `pulumi:"type"`
-	// The username of the user.
+	// (String) The username of the user.
 	Username pulumi.StringInput `pulumi:"username"`
 }
 
@@ -1442,22 +1442,22 @@ func (o GetSaslUsersUserOutput) ToGetSaslUsersUserOutputWithContext(ctx context.
 	return o
 }
 
-// (Available since v1.260.0) The resource ID in terraform of Sasl User. It formats as `<instance_id>:<username>`.
+// (String, Available since v1.260.0) The resource ID in terraform of Sasl User. It formats as `<instance_id>:<username>`.
 func (o GetSaslUsersUserOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSaslUsersUser) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The password of the user.
+// (String) The password of the user.
 func (o GetSaslUsersUserOutput) Password() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSaslUsersUser) string { return v.Password }).(pulumi.StringOutput)
 }
 
-// (Available since v1.260.0) The type of the user.
+// (String, Available since v1.260.0) The type of the user.
 func (o GetSaslUsersUserOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSaslUsersUser) string { return v.Type }).(pulumi.StringOutput)
 }
 
-// The username of the user.
+// (String) The username of the user.
 func (o GetSaslUsersUserOutput) Username() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSaslUsersUser) string { return v.Username }).(pulumi.StringOutput)
 }
@@ -1483,23 +1483,23 @@ func (o GetSaslUsersUserArrayOutput) Index(i pulumi.IntInput) GetSaslUsersUserOu
 }
 
 type GetTopicsTopic struct {
-	// whether the current topic is kafka compact topic or not.
+	// (Bool) whether the current topic is kafka compact topic or not.
 	CompactTopic bool `pulumi:"compactTopic"`
-	// Time of creation.
+	// (String) Time of creation.
 	CreateTime string `pulumi:"createTime"`
-	// The ID of the topic, It is formatted to `<instance_id>:<topic>`.
+	// (String) The ID of the topic, It is formatted to `<instance_id>:<topic>`.
 	Id string `pulumi:"id"`
 	// ID of the instance.
 	InstanceId string `pulumi:"instanceId"`
-	// whether the current topic is kafka local topic or not.
+	// (Bool) whether the current topic is kafka local topic or not.
 	LocalTopic bool `pulumi:"localTopic"`
-	// Partition number of the topic.
+	// (Int) Partition number of the topic.
 	PartitionNum int `pulumi:"partitionNum"`
-	// Remark of the topic.
+	// (String) Remark of the topic.
 	Remark string `pulumi:"remark"`
-	// The current status code of the topic. There are three values to describe the topic status: 0 stands for the topic is in service, 1 stands for freezing and 2 stands for pause.
+	// (Int) The current status code of the topic. There are three values to describe the topic status: 0 stands for the topic is in service, 1 stands for freezing and 2 stands for pause.
 	Status int `pulumi:"status"`
-	// The statusName of the topic.
+	// (String) The `statusName` of the topic.
 	StatusName string `pulumi:"statusName"`
 	// A mapping of tags to assign to the topic.
 	Tags map[string]string `pulumi:"tags"`
@@ -1519,23 +1519,23 @@ type GetTopicsTopicInput interface {
 }
 
 type GetTopicsTopicArgs struct {
-	// whether the current topic is kafka compact topic or not.
+	// (Bool) whether the current topic is kafka compact topic or not.
 	CompactTopic pulumi.BoolInput `pulumi:"compactTopic"`
-	// Time of creation.
+	// (String) Time of creation.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The ID of the topic, It is formatted to `<instance_id>:<topic>`.
+	// (String) The ID of the topic, It is formatted to `<instance_id>:<topic>`.
 	Id pulumi.StringInput `pulumi:"id"`
 	// ID of the instance.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// whether the current topic is kafka local topic or not.
+	// (Bool) whether the current topic is kafka local topic or not.
 	LocalTopic pulumi.BoolInput `pulumi:"localTopic"`
-	// Partition number of the topic.
+	// (Int) Partition number of the topic.
 	PartitionNum pulumi.IntInput `pulumi:"partitionNum"`
-	// Remark of the topic.
+	// (String) Remark of the topic.
 	Remark pulumi.StringInput `pulumi:"remark"`
-	// The current status code of the topic. There are three values to describe the topic status: 0 stands for the topic is in service, 1 stands for freezing and 2 stands for pause.
+	// (Int) The current status code of the topic. There are three values to describe the topic status: 0 stands for the topic is in service, 1 stands for freezing and 2 stands for pause.
 	Status pulumi.IntInput `pulumi:"status"`
-	// The statusName of the topic.
+	// (String) The `statusName` of the topic.
 	StatusName pulumi.StringInput `pulumi:"statusName"`
 	// A mapping of tags to assign to the topic.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
@@ -1594,17 +1594,17 @@ func (o GetTopicsTopicOutput) ToGetTopicsTopicOutputWithContext(ctx context.Cont
 	return o
 }
 
-// whether the current topic is kafka compact topic or not.
+// (Bool) whether the current topic is kafka compact topic or not.
 func (o GetTopicsTopicOutput) CompactTopic() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetTopicsTopic) bool { return v.CompactTopic }).(pulumi.BoolOutput)
 }
 
-// Time of creation.
+// (String) Time of creation.
 func (o GetTopicsTopicOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTopicsTopic) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The ID of the topic, It is formatted to `<instance_id>:<topic>`.
+// (String) The ID of the topic, It is formatted to `<instance_id>:<topic>`.
 func (o GetTopicsTopicOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTopicsTopic) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -1614,27 +1614,27 @@ func (o GetTopicsTopicOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTopicsTopic) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// whether the current topic is kafka local topic or not.
+// (Bool) whether the current topic is kafka local topic or not.
 func (o GetTopicsTopicOutput) LocalTopic() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetTopicsTopic) bool { return v.LocalTopic }).(pulumi.BoolOutput)
 }
 
-// Partition number of the topic.
+// (Int) Partition number of the topic.
 func (o GetTopicsTopicOutput) PartitionNum() pulumi.IntOutput {
 	return o.ApplyT(func(v GetTopicsTopic) int { return v.PartitionNum }).(pulumi.IntOutput)
 }
 
-// Remark of the topic.
+// (String) Remark of the topic.
 func (o GetTopicsTopicOutput) Remark() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTopicsTopic) string { return v.Remark }).(pulumi.StringOutput)
 }
 
-// The current status code of the topic. There are three values to describe the topic status: 0 stands for the topic is in service, 1 stands for freezing and 2 stands for pause.
+// (Int) The current status code of the topic. There are three values to describe the topic status: 0 stands for the topic is in service, 1 stands for freezing and 2 stands for pause.
 func (o GetTopicsTopicOutput) Status() pulumi.IntOutput {
 	return o.ApplyT(func(v GetTopicsTopic) int { return v.Status }).(pulumi.IntOutput)
 }
 
-// The statusName of the topic.
+// (String) The `statusName` of the topic.
 func (o GetTopicsTopicOutput) StatusName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTopicsTopic) string { return v.StatusName }).(pulumi.StringOutput)
 }
@@ -1670,25 +1670,27 @@ func (o GetTopicsTopicArrayOutput) Index(i pulumi.IntInput) GetTopicsTopicOutput
 }
 
 type GetTrailsActiontrail struct {
-	// Indicates whether the event is a read or a write event.
+	// (String) Indicates whether the event is a read or a write event.
 	EventRw string `pulumi:"eventRw"`
-	// The id of the ActionTrail Trail. It is the same as trail name.
-	Id                  string `pulumi:"id"`
-	IsOrganizationTrail bool   `pulumi:"isOrganizationTrail"`
-	// The name of the specified OSS bucket.
+	// (String) The id of the ActionTrail Trail. It is the same as trail name.
+	Id string `pulumi:"id"`
+	// (Bool) Indicates whether the trail is a multi-account trail.
+	IsOrganizationTrail bool `pulumi:"isOrganizationTrail"`
+	// (String) The name of the specified OSS bucket.
 	OssBucketName string `pulumi:"ossBucketName"`
-	// The prefix of the specified OSS bucket name.
-	OssKeyPrefix    string `pulumi:"ossKeyPrefix"`
+	// (String) The prefix of the specified OSS bucket name.
+	OssKeyPrefix string `pulumi:"ossKeyPrefix"`
+	// (String) The RAM role ARN that ActionTrail assumes to access the OSS bucket.
 	OssWriteRoleArn string `pulumi:"ossWriteRoleArn"`
-	// The unique ARN of the Log Service project.
+	// (String) The unique ARN of the Log Service project.
 	SlsProjectArn string `pulumi:"slsProjectArn"`
-	// The unique ARN of the Log Service role.
+	// (String) The unique ARN of the Log Service role.
 	SlsWriteRoleArn string `pulumi:"slsWriteRoleArn"`
 	// Filter the results by status of the ActionTrail Trail. Valid values: `Disable`, `Enable`, `Fresh`.
 	Status string `pulumi:"status"`
-	// The name of the ActionTrail Trail.
+	// (String) The name of the ActionTrail Trail.
 	TrailName string `pulumi:"trailName"`
-	// The regions to which the trail is applied.
+	// (String) The regions to which the trail is applied.
 	TrailRegion string `pulumi:"trailRegion"`
 }
 
@@ -1704,25 +1706,27 @@ type GetTrailsActiontrailInput interface {
 }
 
 type GetTrailsActiontrailArgs struct {
-	// Indicates whether the event is a read or a write event.
+	// (String) Indicates whether the event is a read or a write event.
 	EventRw pulumi.StringInput `pulumi:"eventRw"`
-	// The id of the ActionTrail Trail. It is the same as trail name.
-	Id                  pulumi.StringInput `pulumi:"id"`
-	IsOrganizationTrail pulumi.BoolInput   `pulumi:"isOrganizationTrail"`
-	// The name of the specified OSS bucket.
+	// (String) The id of the ActionTrail Trail. It is the same as trail name.
+	Id pulumi.StringInput `pulumi:"id"`
+	// (Bool) Indicates whether the trail is a multi-account trail.
+	IsOrganizationTrail pulumi.BoolInput `pulumi:"isOrganizationTrail"`
+	// (String) The name of the specified OSS bucket.
 	OssBucketName pulumi.StringInput `pulumi:"ossBucketName"`
-	// The prefix of the specified OSS bucket name.
-	OssKeyPrefix    pulumi.StringInput `pulumi:"ossKeyPrefix"`
+	// (String) The prefix of the specified OSS bucket name.
+	OssKeyPrefix pulumi.StringInput `pulumi:"ossKeyPrefix"`
+	// (String) The RAM role ARN that ActionTrail assumes to access the OSS bucket.
 	OssWriteRoleArn pulumi.StringInput `pulumi:"ossWriteRoleArn"`
-	// The unique ARN of the Log Service project.
+	// (String) The unique ARN of the Log Service project.
 	SlsProjectArn pulumi.StringInput `pulumi:"slsProjectArn"`
-	// The unique ARN of the Log Service role.
+	// (String) The unique ARN of the Log Service role.
 	SlsWriteRoleArn pulumi.StringInput `pulumi:"slsWriteRoleArn"`
 	// Filter the results by status of the ActionTrail Trail. Valid values: `Disable`, `Enable`, `Fresh`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The name of the ActionTrail Trail.
+	// (String) The name of the ActionTrail Trail.
 	TrailName pulumi.StringInput `pulumi:"trailName"`
-	// The regions to which the trail is applied.
+	// (String) The regions to which the trail is applied.
 	TrailRegion pulumi.StringInput `pulumi:"trailRegion"`
 }
 
@@ -1777,40 +1781,42 @@ func (o GetTrailsActiontrailOutput) ToGetTrailsActiontrailOutputWithContext(ctx 
 	return o
 }
 
-// Indicates whether the event is a read or a write event.
+// (String) Indicates whether the event is a read or a write event.
 func (o GetTrailsActiontrailOutput) EventRw() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrailsActiontrail) string { return v.EventRw }).(pulumi.StringOutput)
 }
 
-// The id of the ActionTrail Trail. It is the same as trail name.
+// (String) The id of the ActionTrail Trail. It is the same as trail name.
 func (o GetTrailsActiontrailOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrailsActiontrail) string { return v.Id }).(pulumi.StringOutput)
 }
 
+// (Bool) Indicates whether the trail is a multi-account trail.
 func (o GetTrailsActiontrailOutput) IsOrganizationTrail() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetTrailsActiontrail) bool { return v.IsOrganizationTrail }).(pulumi.BoolOutput)
 }
 
-// The name of the specified OSS bucket.
+// (String) The name of the specified OSS bucket.
 func (o GetTrailsActiontrailOutput) OssBucketName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrailsActiontrail) string { return v.OssBucketName }).(pulumi.StringOutput)
 }
 
-// The prefix of the specified OSS bucket name.
+// (String) The prefix of the specified OSS bucket name.
 func (o GetTrailsActiontrailOutput) OssKeyPrefix() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrailsActiontrail) string { return v.OssKeyPrefix }).(pulumi.StringOutput)
 }
 
+// (String) The RAM role ARN that ActionTrail assumes to access the OSS bucket.
 func (o GetTrailsActiontrailOutput) OssWriteRoleArn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrailsActiontrail) string { return v.OssWriteRoleArn }).(pulumi.StringOutput)
 }
 
-// The unique ARN of the Log Service project.
+// (String) The unique ARN of the Log Service project.
 func (o GetTrailsActiontrailOutput) SlsProjectArn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrailsActiontrail) string { return v.SlsProjectArn }).(pulumi.StringOutput)
 }
 
-// The unique ARN of the Log Service role.
+// (String) The unique ARN of the Log Service role.
 func (o GetTrailsActiontrailOutput) SlsWriteRoleArn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrailsActiontrail) string { return v.SlsWriteRoleArn }).(pulumi.StringOutput)
 }
@@ -1820,12 +1826,12 @@ func (o GetTrailsActiontrailOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrailsActiontrail) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The name of the ActionTrail Trail.
+// (String) The name of the ActionTrail Trail.
 func (o GetTrailsActiontrailOutput) TrailName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrailsActiontrail) string { return v.TrailName }).(pulumi.StringOutput)
 }
 
-// The regions to which the trail is applied.
+// (String) The regions to which the trail is applied.
 func (o GetTrailsActiontrailOutput) TrailRegion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrailsActiontrail) string { return v.TrailRegion }).(pulumi.StringOutput)
 }
@@ -1851,22 +1857,28 @@ func (o GetTrailsActiontrailArrayOutput) Index(i pulumi.IntInput) GetTrailsActio
 }
 
 type GetTrailsDeprecatedActiontrail struct {
-	// Indicates whether the event is a read or a write event.
-	EventRw             string `pulumi:"eventRw"`
-	Id                  string `pulumi:"id"`
-	IsOrganizationTrail bool   `pulumi:"isOrganizationTrail"`
-	// The name of the specified OSS bucket.
+	// (String) Indicates whether the event is a read or a write event.
+	EventRw string `pulumi:"eventRw"`
+	// (String) The id of the ActionTrail Trail. It is the same as trail name.
+	Id string `pulumi:"id"`
+	// (Bool) Indicates whether the trail is a multi-account trail.
+	IsOrganizationTrail bool `pulumi:"isOrganizationTrail"`
+	// (String) The name of the specified OSS bucket.
 	OssBucketName string `pulumi:"ossBucketName"`
-	// The prefix of the specified OSS bucket name.
-	OssKeyPrefix    string `pulumi:"ossKeyPrefix"`
+	// (String) The prefix of the specified OSS bucket name.
+	OssKeyPrefix string `pulumi:"ossKeyPrefix"`
+	// (String) The RAM role ARN that ActionTrail assumes to access the OSS bucket.
 	OssWriteRoleArn string `pulumi:"ossWriteRoleArn"`
-	// The unique ARN of the Log Service project.
+	// (String) The unique ARN of the Log Service project.
 	SlsProjectArn string `pulumi:"slsProjectArn"`
-	// The unique ARN of the Log Service role.
+	// (String) The unique ARN of the Log Service role.
 	SlsWriteRoleArn string `pulumi:"slsWriteRoleArn"`
-	Status          string `pulumi:"status"`
-	TrailName       string `pulumi:"trailName"`
-	TrailRegion     string `pulumi:"trailRegion"`
+	// Filter the results by status of the ActionTrail Trail. Valid values: `Disable`, `Enable`, `Fresh`.
+	Status string `pulumi:"status"`
+	// (String) The name of the ActionTrail Trail.
+	TrailName string `pulumi:"trailName"`
+	// (String) The regions to which the trail is applied.
+	TrailRegion string `pulumi:"trailRegion"`
 }
 
 // GetTrailsDeprecatedActiontrailInput is an input type that accepts GetTrailsDeprecatedActiontrailArgs and GetTrailsDeprecatedActiontrailOutput values.
@@ -1881,22 +1893,28 @@ type GetTrailsDeprecatedActiontrailInput interface {
 }
 
 type GetTrailsDeprecatedActiontrailArgs struct {
-	// Indicates whether the event is a read or a write event.
-	EventRw             pulumi.StringInput `pulumi:"eventRw"`
-	Id                  pulumi.StringInput `pulumi:"id"`
-	IsOrganizationTrail pulumi.BoolInput   `pulumi:"isOrganizationTrail"`
-	// The name of the specified OSS bucket.
+	// (String) Indicates whether the event is a read or a write event.
+	EventRw pulumi.StringInput `pulumi:"eventRw"`
+	// (String) The id of the ActionTrail Trail. It is the same as trail name.
+	Id pulumi.StringInput `pulumi:"id"`
+	// (Bool) Indicates whether the trail is a multi-account trail.
+	IsOrganizationTrail pulumi.BoolInput `pulumi:"isOrganizationTrail"`
+	// (String) The name of the specified OSS bucket.
 	OssBucketName pulumi.StringInput `pulumi:"ossBucketName"`
-	// The prefix of the specified OSS bucket name.
-	OssKeyPrefix    pulumi.StringInput `pulumi:"ossKeyPrefix"`
+	// (String) The prefix of the specified OSS bucket name.
+	OssKeyPrefix pulumi.StringInput `pulumi:"ossKeyPrefix"`
+	// (String) The RAM role ARN that ActionTrail assumes to access the OSS bucket.
 	OssWriteRoleArn pulumi.StringInput `pulumi:"ossWriteRoleArn"`
-	// The unique ARN of the Log Service project.
+	// (String) The unique ARN of the Log Service project.
 	SlsProjectArn pulumi.StringInput `pulumi:"slsProjectArn"`
-	// The unique ARN of the Log Service role.
+	// (String) The unique ARN of the Log Service role.
 	SlsWriteRoleArn pulumi.StringInput `pulumi:"slsWriteRoleArn"`
-	Status          pulumi.StringInput `pulumi:"status"`
-	TrailName       pulumi.StringInput `pulumi:"trailName"`
-	TrailRegion     pulumi.StringInput `pulumi:"trailRegion"`
+	// Filter the results by status of the ActionTrail Trail. Valid values: `Disable`, `Enable`, `Fresh`.
+	Status pulumi.StringInput `pulumi:"status"`
+	// (String) The name of the ActionTrail Trail.
+	TrailName pulumi.StringInput `pulumi:"trailName"`
+	// (String) The regions to which the trail is applied.
+	TrailRegion pulumi.StringInput `pulumi:"trailRegion"`
 }
 
 func (GetTrailsDeprecatedActiontrailArgs) ElementType() reflect.Type {
@@ -1950,51 +1968,57 @@ func (o GetTrailsDeprecatedActiontrailOutput) ToGetTrailsDeprecatedActiontrailOu
 	return o
 }
 
-// Indicates whether the event is a read or a write event.
+// (String) Indicates whether the event is a read or a write event.
 func (o GetTrailsDeprecatedActiontrailOutput) EventRw() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrailsDeprecatedActiontrail) string { return v.EventRw }).(pulumi.StringOutput)
 }
 
+// (String) The id of the ActionTrail Trail. It is the same as trail name.
 func (o GetTrailsDeprecatedActiontrailOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrailsDeprecatedActiontrail) string { return v.Id }).(pulumi.StringOutput)
 }
 
+// (Bool) Indicates whether the trail is a multi-account trail.
 func (o GetTrailsDeprecatedActiontrailOutput) IsOrganizationTrail() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetTrailsDeprecatedActiontrail) bool { return v.IsOrganizationTrail }).(pulumi.BoolOutput)
 }
 
-// The name of the specified OSS bucket.
+// (String) The name of the specified OSS bucket.
 func (o GetTrailsDeprecatedActiontrailOutput) OssBucketName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrailsDeprecatedActiontrail) string { return v.OssBucketName }).(pulumi.StringOutput)
 }
 
-// The prefix of the specified OSS bucket name.
+// (String) The prefix of the specified OSS bucket name.
 func (o GetTrailsDeprecatedActiontrailOutput) OssKeyPrefix() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrailsDeprecatedActiontrail) string { return v.OssKeyPrefix }).(pulumi.StringOutput)
 }
 
+// (String) The RAM role ARN that ActionTrail assumes to access the OSS bucket.
 func (o GetTrailsDeprecatedActiontrailOutput) OssWriteRoleArn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrailsDeprecatedActiontrail) string { return v.OssWriteRoleArn }).(pulumi.StringOutput)
 }
 
-// The unique ARN of the Log Service project.
+// (String) The unique ARN of the Log Service project.
 func (o GetTrailsDeprecatedActiontrailOutput) SlsProjectArn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrailsDeprecatedActiontrail) string { return v.SlsProjectArn }).(pulumi.StringOutput)
 }
 
-// The unique ARN of the Log Service role.
+// (String) The unique ARN of the Log Service role.
 func (o GetTrailsDeprecatedActiontrailOutput) SlsWriteRoleArn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrailsDeprecatedActiontrail) string { return v.SlsWriteRoleArn }).(pulumi.StringOutput)
 }
 
+// Filter the results by status of the ActionTrail Trail. Valid values: `Disable`, `Enable`, `Fresh`.
 func (o GetTrailsDeprecatedActiontrailOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrailsDeprecatedActiontrail) string { return v.Status }).(pulumi.StringOutput)
 }
 
+// (String) The name of the ActionTrail Trail.
 func (o GetTrailsDeprecatedActiontrailOutput) TrailName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrailsDeprecatedActiontrail) string { return v.TrailName }).(pulumi.StringOutput)
 }
 
+// (String) The regions to which the trail is applied.
 func (o GetTrailsDeprecatedActiontrailOutput) TrailRegion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrailsDeprecatedActiontrail) string { return v.TrailRegion }).(pulumi.StringOutput)
 }
@@ -2020,22 +2044,28 @@ func (o GetTrailsDeprecatedActiontrailArrayOutput) Index(i pulumi.IntInput) GetT
 }
 
 type GetTrailsDeprecatedTrail struct {
-	// Indicates whether the event is a read or a write event.
-	EventRw             string `pulumi:"eventRw"`
-	Id                  string `pulumi:"id"`
-	IsOrganizationTrail bool   `pulumi:"isOrganizationTrail"`
-	// The name of the specified OSS bucket.
+	// (String) Indicates whether the event is a read or a write event.
+	EventRw string `pulumi:"eventRw"`
+	// (String) The id of the ActionTrail Trail. It is the same as trail name.
+	Id string `pulumi:"id"`
+	// (Bool) Indicates whether the trail is a multi-account trail.
+	IsOrganizationTrail bool `pulumi:"isOrganizationTrail"`
+	// (String) The name of the specified OSS bucket.
 	OssBucketName string `pulumi:"ossBucketName"`
-	// The prefix of the specified OSS bucket name.
-	OssKeyPrefix    string `pulumi:"ossKeyPrefix"`
+	// (String) The prefix of the specified OSS bucket name.
+	OssKeyPrefix string `pulumi:"ossKeyPrefix"`
+	// (String) The RAM role ARN that ActionTrail assumes to access the OSS bucket.
 	OssWriteRoleArn string `pulumi:"ossWriteRoleArn"`
-	// The unique ARN of the Log Service project.
+	// (String) The unique ARN of the Log Service project.
 	SlsProjectArn string `pulumi:"slsProjectArn"`
-	// The unique ARN of the Log Service role.
+	// (String) The unique ARN of the Log Service role.
 	SlsWriteRoleArn string `pulumi:"slsWriteRoleArn"`
-	Status          string `pulumi:"status"`
-	TrailName       string `pulumi:"trailName"`
-	TrailRegion     string `pulumi:"trailRegion"`
+	// Filter the results by status of the ActionTrail Trail. Valid values: `Disable`, `Enable`, `Fresh`.
+	Status string `pulumi:"status"`
+	// (String) The name of the ActionTrail Trail.
+	TrailName string `pulumi:"trailName"`
+	// (String) The regions to which the trail is applied.
+	TrailRegion string `pulumi:"trailRegion"`
 }
 
 // GetTrailsDeprecatedTrailInput is an input type that accepts GetTrailsDeprecatedTrailArgs and GetTrailsDeprecatedTrailOutput values.
@@ -2050,22 +2080,28 @@ type GetTrailsDeprecatedTrailInput interface {
 }
 
 type GetTrailsDeprecatedTrailArgs struct {
-	// Indicates whether the event is a read or a write event.
-	EventRw             pulumi.StringInput `pulumi:"eventRw"`
-	Id                  pulumi.StringInput `pulumi:"id"`
-	IsOrganizationTrail pulumi.BoolInput   `pulumi:"isOrganizationTrail"`
-	// The name of the specified OSS bucket.
+	// (String) Indicates whether the event is a read or a write event.
+	EventRw pulumi.StringInput `pulumi:"eventRw"`
+	// (String) The id of the ActionTrail Trail. It is the same as trail name.
+	Id pulumi.StringInput `pulumi:"id"`
+	// (Bool) Indicates whether the trail is a multi-account trail.
+	IsOrganizationTrail pulumi.BoolInput `pulumi:"isOrganizationTrail"`
+	// (String) The name of the specified OSS bucket.
 	OssBucketName pulumi.StringInput `pulumi:"ossBucketName"`
-	// The prefix of the specified OSS bucket name.
-	OssKeyPrefix    pulumi.StringInput `pulumi:"ossKeyPrefix"`
+	// (String) The prefix of the specified OSS bucket name.
+	OssKeyPrefix pulumi.StringInput `pulumi:"ossKeyPrefix"`
+	// (String) The RAM role ARN that ActionTrail assumes to access the OSS bucket.
 	OssWriteRoleArn pulumi.StringInput `pulumi:"ossWriteRoleArn"`
-	// The unique ARN of the Log Service project.
+	// (String) The unique ARN of the Log Service project.
 	SlsProjectArn pulumi.StringInput `pulumi:"slsProjectArn"`
-	// The unique ARN of the Log Service role.
+	// (String) The unique ARN of the Log Service role.
 	SlsWriteRoleArn pulumi.StringInput `pulumi:"slsWriteRoleArn"`
-	Status          pulumi.StringInput `pulumi:"status"`
-	TrailName       pulumi.StringInput `pulumi:"trailName"`
-	TrailRegion     pulumi.StringInput `pulumi:"trailRegion"`
+	// Filter the results by status of the ActionTrail Trail. Valid values: `Disable`, `Enable`, `Fresh`.
+	Status pulumi.StringInput `pulumi:"status"`
+	// (String) The name of the ActionTrail Trail.
+	TrailName pulumi.StringInput `pulumi:"trailName"`
+	// (String) The regions to which the trail is applied.
+	TrailRegion pulumi.StringInput `pulumi:"trailRegion"`
 }
 
 func (GetTrailsDeprecatedTrailArgs) ElementType() reflect.Type {
@@ -2119,51 +2155,57 @@ func (o GetTrailsDeprecatedTrailOutput) ToGetTrailsDeprecatedTrailOutputWithCont
 	return o
 }
 
-// Indicates whether the event is a read or a write event.
+// (String) Indicates whether the event is a read or a write event.
 func (o GetTrailsDeprecatedTrailOutput) EventRw() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrailsDeprecatedTrail) string { return v.EventRw }).(pulumi.StringOutput)
 }
 
+// (String) The id of the ActionTrail Trail. It is the same as trail name.
 func (o GetTrailsDeprecatedTrailOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrailsDeprecatedTrail) string { return v.Id }).(pulumi.StringOutput)
 }
 
+// (Bool) Indicates whether the trail is a multi-account trail.
 func (o GetTrailsDeprecatedTrailOutput) IsOrganizationTrail() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetTrailsDeprecatedTrail) bool { return v.IsOrganizationTrail }).(pulumi.BoolOutput)
 }
 
-// The name of the specified OSS bucket.
+// (String) The name of the specified OSS bucket.
 func (o GetTrailsDeprecatedTrailOutput) OssBucketName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrailsDeprecatedTrail) string { return v.OssBucketName }).(pulumi.StringOutput)
 }
 
-// The prefix of the specified OSS bucket name.
+// (String) The prefix of the specified OSS bucket name.
 func (o GetTrailsDeprecatedTrailOutput) OssKeyPrefix() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrailsDeprecatedTrail) string { return v.OssKeyPrefix }).(pulumi.StringOutput)
 }
 
+// (String) The RAM role ARN that ActionTrail assumes to access the OSS bucket.
 func (o GetTrailsDeprecatedTrailOutput) OssWriteRoleArn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrailsDeprecatedTrail) string { return v.OssWriteRoleArn }).(pulumi.StringOutput)
 }
 
-// The unique ARN of the Log Service project.
+// (String) The unique ARN of the Log Service project.
 func (o GetTrailsDeprecatedTrailOutput) SlsProjectArn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrailsDeprecatedTrail) string { return v.SlsProjectArn }).(pulumi.StringOutput)
 }
 
-// The unique ARN of the Log Service role.
+// (String) The unique ARN of the Log Service role.
 func (o GetTrailsDeprecatedTrailOutput) SlsWriteRoleArn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrailsDeprecatedTrail) string { return v.SlsWriteRoleArn }).(pulumi.StringOutput)
 }
 
+// Filter the results by status of the ActionTrail Trail. Valid values: `Disable`, `Enable`, `Fresh`.
 func (o GetTrailsDeprecatedTrailOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrailsDeprecatedTrail) string { return v.Status }).(pulumi.StringOutput)
 }
 
+// (String) The name of the ActionTrail Trail.
 func (o GetTrailsDeprecatedTrailOutput) TrailName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrailsDeprecatedTrail) string { return v.TrailName }).(pulumi.StringOutput)
 }
 
+// (String) The regions to which the trail is applied.
 func (o GetTrailsDeprecatedTrailOutput) TrailRegion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrailsDeprecatedTrail) string { return v.TrailRegion }).(pulumi.StringOutput)
 }
@@ -2189,25 +2231,27 @@ func (o GetTrailsDeprecatedTrailArrayOutput) Index(i pulumi.IntInput) GetTrailsD
 }
 
 type GetTrailsTrail struct {
-	// Indicates whether the event is a read or a write event.
+	// (String) Indicates whether the event is a read or a write event.
 	EventRw string `pulumi:"eventRw"`
-	// The id of the ActionTrail Trail. It is the same as trail name.
-	Id                  string `pulumi:"id"`
-	IsOrganizationTrail bool   `pulumi:"isOrganizationTrail"`
-	// The name of the specified OSS bucket.
+	// (String) The id of the ActionTrail Trail. It is the same as trail name.
+	Id string `pulumi:"id"`
+	// (Bool) Indicates whether the trail is a multi-account trail.
+	IsOrganizationTrail bool `pulumi:"isOrganizationTrail"`
+	// (String) The name of the specified OSS bucket.
 	OssBucketName string `pulumi:"ossBucketName"`
-	// The prefix of the specified OSS bucket name.
-	OssKeyPrefix    string `pulumi:"ossKeyPrefix"`
+	// (String) The prefix of the specified OSS bucket name.
+	OssKeyPrefix string `pulumi:"ossKeyPrefix"`
+	// (String) The RAM role ARN that ActionTrail assumes to access the OSS bucket.
 	OssWriteRoleArn string `pulumi:"ossWriteRoleArn"`
-	// The unique ARN of the Log Service project.
+	// (String) The unique ARN of the Log Service project.
 	SlsProjectArn string `pulumi:"slsProjectArn"`
-	// The unique ARN of the Log Service role.
+	// (String) The unique ARN of the Log Service role.
 	SlsWriteRoleArn string `pulumi:"slsWriteRoleArn"`
 	// Filter the results by status of the ActionTrail Trail. Valid values: `Disable`, `Enable`, `Fresh`.
 	Status string `pulumi:"status"`
-	// The name of the ActionTrail Trail.
+	// (String) The name of the ActionTrail Trail.
 	TrailName string `pulumi:"trailName"`
-	// The regions to which the trail is applied.
+	// (String) The regions to which the trail is applied.
 	TrailRegion string `pulumi:"trailRegion"`
 }
 
@@ -2223,25 +2267,27 @@ type GetTrailsTrailInput interface {
 }
 
 type GetTrailsTrailArgs struct {
-	// Indicates whether the event is a read or a write event.
+	// (String) Indicates whether the event is a read or a write event.
 	EventRw pulumi.StringInput `pulumi:"eventRw"`
-	// The id of the ActionTrail Trail. It is the same as trail name.
-	Id                  pulumi.StringInput `pulumi:"id"`
-	IsOrganizationTrail pulumi.BoolInput   `pulumi:"isOrganizationTrail"`
-	// The name of the specified OSS bucket.
+	// (String) The id of the ActionTrail Trail. It is the same as trail name.
+	Id pulumi.StringInput `pulumi:"id"`
+	// (Bool) Indicates whether the trail is a multi-account trail.
+	IsOrganizationTrail pulumi.BoolInput `pulumi:"isOrganizationTrail"`
+	// (String) The name of the specified OSS bucket.
 	OssBucketName pulumi.StringInput `pulumi:"ossBucketName"`
-	// The prefix of the specified OSS bucket name.
-	OssKeyPrefix    pulumi.StringInput `pulumi:"ossKeyPrefix"`
+	// (String) The prefix of the specified OSS bucket name.
+	OssKeyPrefix pulumi.StringInput `pulumi:"ossKeyPrefix"`
+	// (String) The RAM role ARN that ActionTrail assumes to access the OSS bucket.
 	OssWriteRoleArn pulumi.StringInput `pulumi:"ossWriteRoleArn"`
-	// The unique ARN of the Log Service project.
+	// (String) The unique ARN of the Log Service project.
 	SlsProjectArn pulumi.StringInput `pulumi:"slsProjectArn"`
-	// The unique ARN of the Log Service role.
+	// (String) The unique ARN of the Log Service role.
 	SlsWriteRoleArn pulumi.StringInput `pulumi:"slsWriteRoleArn"`
 	// Filter the results by status of the ActionTrail Trail. Valid values: `Disable`, `Enable`, `Fresh`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The name of the ActionTrail Trail.
+	// (String) The name of the ActionTrail Trail.
 	TrailName pulumi.StringInput `pulumi:"trailName"`
-	// The regions to which the trail is applied.
+	// (String) The regions to which the trail is applied.
 	TrailRegion pulumi.StringInput `pulumi:"trailRegion"`
 }
 
@@ -2296,40 +2342,42 @@ func (o GetTrailsTrailOutput) ToGetTrailsTrailOutputWithContext(ctx context.Cont
 	return o
 }
 
-// Indicates whether the event is a read or a write event.
+// (String) Indicates whether the event is a read or a write event.
 func (o GetTrailsTrailOutput) EventRw() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrailsTrail) string { return v.EventRw }).(pulumi.StringOutput)
 }
 
-// The id of the ActionTrail Trail. It is the same as trail name.
+// (String) The id of the ActionTrail Trail. It is the same as trail name.
 func (o GetTrailsTrailOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrailsTrail) string { return v.Id }).(pulumi.StringOutput)
 }
 
+// (Bool) Indicates whether the trail is a multi-account trail.
 func (o GetTrailsTrailOutput) IsOrganizationTrail() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetTrailsTrail) bool { return v.IsOrganizationTrail }).(pulumi.BoolOutput)
 }
 
-// The name of the specified OSS bucket.
+// (String) The name of the specified OSS bucket.
 func (o GetTrailsTrailOutput) OssBucketName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrailsTrail) string { return v.OssBucketName }).(pulumi.StringOutput)
 }
 
-// The prefix of the specified OSS bucket name.
+// (String) The prefix of the specified OSS bucket name.
 func (o GetTrailsTrailOutput) OssKeyPrefix() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrailsTrail) string { return v.OssKeyPrefix }).(pulumi.StringOutput)
 }
 
+// (String) The RAM role ARN that ActionTrail assumes to access the OSS bucket.
 func (o GetTrailsTrailOutput) OssWriteRoleArn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrailsTrail) string { return v.OssWriteRoleArn }).(pulumi.StringOutput)
 }
 
-// The unique ARN of the Log Service project.
+// (String) The unique ARN of the Log Service project.
 func (o GetTrailsTrailOutput) SlsProjectArn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrailsTrail) string { return v.SlsProjectArn }).(pulumi.StringOutput)
 }
 
-// The unique ARN of the Log Service role.
+// (String) The unique ARN of the Log Service role.
 func (o GetTrailsTrailOutput) SlsWriteRoleArn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrailsTrail) string { return v.SlsWriteRoleArn }).(pulumi.StringOutput)
 }
@@ -2339,12 +2387,12 @@ func (o GetTrailsTrailOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrailsTrail) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The name of the ActionTrail Trail.
+// (String) The name of the ActionTrail Trail.
 func (o GetTrailsTrailOutput) TrailName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrailsTrail) string { return v.TrailName }).(pulumi.StringOutput)
 }
 
-// The regions to which the trail is applied.
+// (String) The regions to which the trail is applied.
 func (o GetTrailsTrailOutput) TrailRegion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrailsTrail) string { return v.TrailRegion }).(pulumi.StringOutput)
 }

@@ -48,12 +48,12 @@ export interface GetEnhancedNatAvailableZonesResult {
      */
     readonly id: string;
     /**
-     * A list of available zones IDs by the enhanced NAT gateway.
+     * (List) A list of available zones IDs by the enhanced NAT gateway.
      */
     readonly ids: string[];
     readonly outputFile?: string;
     /**
-     * A list of available zones. Each element contains the following attributes:
+     * A list of available zones.
      */
     readonly zones: outputs.vpc.GetEnhancedNatAvailableZonesZone[];
 }

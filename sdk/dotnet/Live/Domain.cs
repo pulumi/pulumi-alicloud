@@ -65,7 +65,7 @@ namespace Pulumi.AliCloud.Live
         public Output<string?> CheckUrl { get; private set; } = null!;
 
         /// <summary>
-        /// Creation time.
+        /// (String) Creation time.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -243,7 +243,7 @@ namespace Pulumi.AliCloud.Live
         public Input<string>? CheckUrl { get; set; }
 
         /// <summary>
-        /// Creation time.
+        /// (String) Creation time.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }

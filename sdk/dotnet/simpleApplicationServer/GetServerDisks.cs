@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.simpleApplicationServer
         /// <summary>
         /// This data source provides the Simple Application Server Disks of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.143.0+.
+        /// &gt; **NOTE:** Available since v1.143.0.
         /// 
         /// ## Example Usage
         /// 
@@ -73,7 +73,7 @@ namespace Pulumi.AliCloud.simpleApplicationServer
         /// <summary>
         /// This data source provides the Simple Application Server Disks of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.143.0+.
+        /// &gt; **NOTE:** Available since v1.143.0.
         /// 
         /// ## Example Usage
         /// 
@@ -132,7 +132,7 @@ namespace Pulumi.AliCloud.simpleApplicationServer
         /// <summary>
         /// This data source provides the Simple Application Server Disks of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.143.0+.
+        /// &gt; **NOTE:** Available since v1.143.0.
         /// 
         /// ## Example Usage
         /// 
@@ -229,7 +229,7 @@ namespace Pulumi.AliCloud.simpleApplicationServer
         public string? OutputFile { get; set; }
 
         /// <summary>
-        /// The status of the disk. Valid values: `ReIniting`, `Creating`, `In_Use`, `Available`, `Attaching`, `Detaching`.
+        /// The status of the disk. Valid values: `ReIniting`, `Creating`, `In_use`, `Available`, `Attaching`, `Detaching`.
         /// </summary>
         [Input("status")]
         public string? Status { get; set; }
@@ -279,7 +279,7 @@ namespace Pulumi.AliCloud.simpleApplicationServer
         public Input<string>? OutputFile { get; set; }
 
         /// <summary>
-        /// The status of the disk. Valid values: `ReIniting`, `Creating`, `In_Use`, `Available`, `Attaching`, `Detaching`.
+        /// The status of the disk. Valid values: `ReIniting`, `Creating`, `In_use`, `Available`, `Attaching`, `Detaching`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -294,17 +294,32 @@ namespace Pulumi.AliCloud.simpleApplicationServer
     [OutputType]
     public sealed class GetServerDisksResult
     {
+        /// <summary>
+        /// (String) The type of the disk. Possible values: `System`, `Data`.
+        /// </summary>
         public readonly string? DiskType;
+        /// <summary>
+        /// A list of Simple Application Server Disks.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetServerDisksDiskResult> Disks;
         /// <summary>
         /// The provider-assigned unique ID for this managed resource.
         /// </summary>
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
+        /// <summary>
+        /// (String) Alibaba Cloud simple application server instance ID.
+        /// </summary>
         public readonly string? InstanceId;
         public readonly string? NameRegex;
+        /// <summary>
+        /// (List) A list of Disk names.
+        /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
+        /// <summary>
+        /// (String) The status of the disk. Valid values: `ReIniting`, `Creating`, `In_use`, `Available`, `Attaching`, `Detaching`.
+        /// </summary>
         public readonly string? Status;
 
         [OutputConstructor]

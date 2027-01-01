@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.AliCloud.DatabaseFilesystem
 {
     /// <summary>
-    /// &gt; **NOTE:** This resource has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS](https://help.aliyun.com/en/dbfs/).
+    /// &gt; **DEPRECATED:** This resource has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS API documentation](https://next.api.alibabacloud.com/product/DBFS).
     /// 
     /// Provides a Dbfs Auto Snap Shot Policy resource.
     /// 
@@ -61,25 +61,25 @@ namespace Pulumi.AliCloud.DatabaseFilesystem
     public partial class AutoSnapShotPolicy : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The number of database file systems set by the automatic snapshot policy.
+        /// (Int) The number of database file systems set by the automatic snapshot policy.
         /// </summary>
         [Output("appliedDbfsNumber")]
         public Output<int> AppliedDbfsNumber { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
 
         /// <summary>
-        /// Last modification time of automatic snapshot policy
+        /// (String) Last modification time of automatic snapshot policy
         /// </summary>
         [Output("lastModified")]
         public Output<string> LastModified { get; private set; } = null!;
 
         /// <summary>
-        /// Automatic snapshot policy ID
+        /// (String) Automatic snapshot policy ID
         /// </summary>
         [Output("policyId")]
         public Output<string> PolicyId { get; private set; } = null!;
@@ -103,13 +103,13 @@ namespace Pulumi.AliCloud.DatabaseFilesystem
         public Output<int> RetentionDays { get; private set; } = null!;
 
         /// <summary>
-        /// Automatic snapshot policy status
+        /// (String) Automatic snapshot policy status
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
-        /// Automatic snapshot policy status details
+        /// (String) Automatic snapshot policy status details
         /// </summary>
         [Output("statusDetail")]
         public Output<string> StatusDetail { get; private set; } = null!;
@@ -211,25 +211,25 @@ namespace Pulumi.AliCloud.DatabaseFilesystem
     public sealed class AutoSnapShotPolicyState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The number of database file systems set by the automatic snapshot policy.
+        /// (Int) The number of database file systems set by the automatic snapshot policy.
         /// </summary>
         [Input("appliedDbfsNumber")]
         public Input<int>? AppliedDbfsNumber { get; set; }
 
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
 
         /// <summary>
-        /// Last modification time of automatic snapshot policy
+        /// (String) Last modification time of automatic snapshot policy
         /// </summary>
         [Input("lastModified")]
         public Input<string>? LastModified { get; set; }
 
         /// <summary>
-        /// Automatic snapshot policy ID
+        /// (String) Automatic snapshot policy ID
         /// </summary>
         [Input("policyId")]
         public Input<string>? PolicyId { get; set; }
@@ -259,13 +259,13 @@ namespace Pulumi.AliCloud.DatabaseFilesystem
         public Input<int>? RetentionDays { get; set; }
 
         /// <summary>
-        /// Automatic snapshot policy status
+        /// (String) Automatic snapshot policy status
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// Automatic snapshot policy status details
+        /// (String) Automatic snapshot policy status details
         /// </summary>
         [Input("statusDetail")]
         public Input<string>? StatusDetail { get; set; }

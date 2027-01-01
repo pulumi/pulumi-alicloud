@@ -142,9 +142,9 @@ class _ListenerState:
                
                The description must be 2 to 256 characters in length, and can contain letters, digits, commas (,), periods (.), semicolons (;), forward slashes (/), at signs (@), underscores (\\_), and hyphens (-).
         :param pulumi.Input[_builtins.str] load_balancer_id: The GWLB instance ID.
-        :param pulumi.Input[_builtins.str] region_id: The region ID.
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID.
         :param pulumi.Input[_builtins.str] server_group_id: The server group ID.
-        :param pulumi.Input[_builtins.str] status: The status of the listener.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the listener.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags. You can specify at most 20 tags in each call.
         :param pulumi.Input[_builtins.int] tcp_idle_timeout: The timeout period of an idle TCP connection. Unit: seconds. Valid values: `60` to `6000`. Default value: `350`.
         """
@@ -207,7 +207,7 @@ class _ListenerState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The region ID.
+        (String) The region ID.
         """
         return pulumi.get(self, "region_id")
 
@@ -231,7 +231,7 @@ class _ListenerState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the listener.
+        (String) The status of the listener.
         """
         return pulumi.get(self, "status")
 
@@ -574,9 +574,9 @@ class Listener(pulumi.CustomResource):
                
                The description must be 2 to 256 characters in length, and can contain letters, digits, commas (,), periods (.), semicolons (;), forward slashes (/), at signs (@), underscores (\\_), and hyphens (-).
         :param pulumi.Input[_builtins.str] load_balancer_id: The GWLB instance ID.
-        :param pulumi.Input[_builtins.str] region_id: The region ID.
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID.
         :param pulumi.Input[_builtins.str] server_group_id: The server group ID.
-        :param pulumi.Input[_builtins.str] status: The status of the listener.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the listener.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags. You can specify at most 20 tags in each call.
         :param pulumi.Input[_builtins.int] tcp_idle_timeout: The timeout period of an idle TCP connection. Unit: seconds. Valid values: `60` to `6000`. Default value: `350`.
         """
@@ -646,7 +646,7 @@ class Listener(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The region ID.
+        (String) The region ID.
         """
         return pulumi.get(self, "region_id")
 
@@ -662,7 +662,7 @@ class Listener(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the listener.
+        (String) The status of the listener.
         """
         return pulumi.get(self, "status")
 

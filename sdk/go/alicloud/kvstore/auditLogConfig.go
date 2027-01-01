@@ -115,7 +115,7 @@ import (
 type AuditLogConfig struct {
 	pulumi.CustomResourceState
 
-	// Instance Creation Time.
+	// (String) Instance Creation Time.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Indicates Whether to Enable the Audit Log.  Valid value:
 	// * true: Default Value, Open.
@@ -129,7 +129,7 @@ type AuditLogConfig struct {
 	//
 	// > **NOTE:** When the Instance dbaudit Value Is Set to True, This Parameter Entry into Force. The Parameter Setting of the Current Region of All a Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance for a Data Entry into Force.
 	Retention pulumi.IntPtrOutput `pulumi:"retention"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -166,7 +166,7 @@ func GetAuditLogConfig(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering AuditLogConfig resources.
 type auditLogConfigState struct {
-	// Instance Creation Time.
+	// (String) Instance Creation Time.
 	CreateTime *string `pulumi:"createTime"`
 	// Indicates Whether to Enable the Audit Log.  Valid value:
 	// * true: Default Value, Open.
@@ -180,12 +180,12 @@ type auditLogConfigState struct {
 	//
 	// > **NOTE:** When the Instance dbaudit Value Is Set to True, This Parameter Entry into Force. The Parameter Setting of the Current Region of All a Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance for a Data Entry into Force.
 	Retention *int `pulumi:"retention"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status *string `pulumi:"status"`
 }
 
 type AuditLogConfigState struct {
-	// Instance Creation Time.
+	// (String) Instance Creation Time.
 	CreateTime pulumi.StringPtrInput
 	// Indicates Whether to Enable the Audit Log.  Valid value:
 	// * true: Default Value, Open.
@@ -199,7 +199,7 @@ type AuditLogConfigState struct {
 	//
 	// > **NOTE:** When the Instance dbaudit Value Is Set to True, This Parameter Entry into Force. The Parameter Setting of the Current Region of All a Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance for a Data Entry into Force.
 	Retention pulumi.IntPtrInput
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringPtrInput
 }
 
@@ -331,7 +331,7 @@ func (o AuditLogConfigOutput) ToAuditLogConfigOutputWithContext(ctx context.Cont
 	return o
 }
 
-// Instance Creation Time.
+// (String) Instance Creation Time.
 func (o AuditLogConfigOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *AuditLogConfig) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -357,7 +357,7 @@ func (o AuditLogConfigOutput) Retention() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *AuditLogConfig) pulumi.IntPtrOutput { return v.Retention }).(pulumi.IntPtrOutput)
 }
 
-// The status of the resource.
+// (String) The status of the resource.
 func (o AuditLogConfigOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *AuditLogConfig) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

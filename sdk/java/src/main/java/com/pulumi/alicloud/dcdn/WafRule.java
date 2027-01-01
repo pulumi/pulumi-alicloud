@@ -133,14 +133,18 @@ public class WafRule extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.action);
     }
     /**
-     * Specifies whether to enable rate limiting. Valid values: `on` and `off`. **NOTE:** This parameter is required when policy is of type `customAcl`.
+     * Specifies whether to enable rate limiting. Valid values: `on` and `off`.
+     * 
+     * &gt; **NOTE:** This parameter is required when policy is of type `customAcl`.
      * 
      */
     @Export(name="ccStatus", refs={String.class}, tree="[0]")
     private Output<String> ccStatus;
 
     /**
-     * @return Specifies whether to enable rate limiting. Valid values: `on` and `off`. **NOTE:** This parameter is required when policy is of type `customAcl`.
+     * @return Specifies whether to enable rate limiting. Valid values: `on` and `off`.
+     * 
+     * &gt; **NOTE:** This parameter is required when policy is of type `customAcl`.
      * 
      */
     public Output<String> ccStatus() {
@@ -161,28 +165,32 @@ public class WafRule extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.cnRegionList);
     }
     /**
-     * Conditions that trigger the rule. See `conditions` below. **NOTE:** This parameter is required when policy is of type `customAcl` or `whitelist`.
+     * Conditions that trigger the rule. See `conditions` below.
+     * 
+     * &gt; **NOTE:** This parameter is required when policy is of type `customAcl` or `whitelist`.
      * 
      */
     @Export(name="conditions", refs={List.class,WafRuleCondition.class}, tree="[0,1]")
     private Output</* @Nullable */ List<WafRuleCondition>> conditions;
 
     /**
-     * @return Conditions that trigger the rule. See `conditions` below. **NOTE:** This parameter is required when policy is of type `customAcl` or `whitelist`.
+     * @return Conditions that trigger the rule. See `conditions` below.
+     * 
+     * &gt; **NOTE:** This parameter is required when policy is of type `customAcl` or `whitelist`.
      * 
      */
     public Output<Optional<List<WafRuleCondition>>> conditions() {
         return Codegen.optional(this.conditions);
     }
     /**
-     * The type of protection policy. The following scenarios are supported:-waf_group:Web basic protection-custom_acl: Custom protection policy-whitelist: whitelist
+     * (String) The type of protection policy. The following scenarios are supported:-`wafGroup`:Web basic protection-`customAcl`: Custom protection policy-whitelist: whitelist
      * 
      */
     @Export(name="defenseScene", refs={String.class}, tree="[0]")
     private Output<String> defenseScene;
 
     /**
-     * @return The type of protection policy. The following scenarios are supported:-waf_group:Web basic protection-custom_acl: Custom protection policy-whitelist: whitelist
+     * @return (String) The type of protection policy. The following scenarios are supported:-`wafGroup`:Web basic protection-`customAcl`: Custom protection policy-whitelist: whitelist
      * 
      */
     public Output<String> defenseScene() {
@@ -203,14 +211,14 @@ public class WafRule extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.effect);
     }
     /**
-     * Revised the time. The date format is based on ISO8601 notation and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.
+     * (String) Revised the time. The date format is based on ISO8601 notation and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.
      * 
      */
     @Export(name="gmtModified", refs={String.class}, tree="[0]")
     private Output<String> gmtModified;
 
     /**
-     * @return Revised the time. The date format is based on ISO8601 notation and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.
+     * @return (String) Revised the time. The date format is based on ISO8601 notation and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.
      * 
      */
     public Output<String> gmtModified() {
@@ -259,28 +267,28 @@ public class WafRule extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.rateLimit);
     }
     /**
-     * The regular expression.e, when wafGroup appears in tags, this value can be filled in, and only one list of six digits in string format can appear with regultypes.
+     * The regular expression.e, when `wafGroup` appears in tags, this value can be filled in, and only one list of six digits in string format can appear with regultypes.
      * 
      */
     @Export(name="regularRules", refs={List.class,String.class}, tree="[0,1]")
     private Output</* @Nullable */ List<String>> regularRules;
 
     /**
-     * @return The regular expression.e, when wafGroup appears in tags, this value can be filled in, and only one list of six digits in string format can appear with regultypes.
+     * @return The regular expression.e, when `wafGroup` appears in tags, this value can be filled in, and only one list of six digits in string format can appear with regultypes.
      * 
      */
     public Output<Optional<List<String>>> regularRules() {
         return Codegen.optional(this.regularRules);
     }
     /**
-     * Regular rule type, when wafGroup appears in tags, this value can be filled in, optional values:[&#34;sqli&#34;, &#34;xss&#34;, &#34;codeExec&#34;, &#34;crlf&#34;, &#34;lfileii&#34;, &#34;rfileii&#34;, &#34;webshell&#34;, &#34;vvip&#34;, &#34;other&#34;]
+     * Regular rule type, when `wafGroup` appears in tags, this value can be filled in, optional values:[&#34;sqli&#34;, &#34;xss&#34;, &#34;`codeExec`&#34;, &#34;crlf&#34;, &#34;lfileii&#34;, &#34;rfileii&#34;, &#34;webshell&#34;, &#34;vvip&#34;, &#34;other&#34;]
      * 
      */
     @Export(name="regularTypes", refs={List.class,String.class}, tree="[0,1]")
     private Output</* @Nullable */ List<String>> regularTypes;
 
     /**
-     * @return Regular rule type, when wafGroup appears in tags, this value can be filled in, optional values:[&#34;sqli&#34;, &#34;xss&#34;, &#34;codeExec&#34;, &#34;crlf&#34;, &#34;lfileii&#34;, &#34;rfileii&#34;, &#34;webshell&#34;, &#34;vvip&#34;, &#34;other&#34;]
+     * @return Regular rule type, when `wafGroup` appears in tags, this value can be filled in, optional values:[&#34;sqli&#34;, &#34;xss&#34;, &#34;`codeExec`&#34;, &#34;crlf&#34;, &#34;lfileii&#34;, &#34;rfileii&#34;, &#34;webshell&#34;, &#34;vvip&#34;, &#34;other&#34;]
      * 
      */
     public Output<Optional<List<String>>> regularTypes() {
@@ -301,14 +309,18 @@ public class WafRule extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.remoteAddrs);
     }
     /**
-     * The name of the protection rule. The name can be up to 64 characters in length and can contain letters, digits, and underscores (_). **NOTE:** This parameter cannot be modified when policy is of type `regionBlock`.
+     * The name of the protection rule. The name can be up to 64 characters in length and can contain letters, digits, and underscores (_).
+     * 
+     * &gt; **NOTE:** This parameter cannot be modified when policy is of type `regionBlock`.
      * 
      */
     @Export(name="ruleName", refs={String.class}, tree="[0]")
     private Output<String> ruleName;
 
     /**
-     * @return The name of the protection rule. The name can be up to 64 characters in length and can contain letters, digits, and underscores (_). **NOTE:** This parameter cannot be modified when policy is of type `regionBlock`.
+     * @return The name of the protection rule. The name can be up to 64 characters in length and can contain letters, digits, and underscores (_).
+     * 
+     * &gt; **NOTE:** This parameter cannot be modified when policy is of type `regionBlock`.
      * 
      */
     public Output<String> ruleName() {
@@ -329,28 +341,32 @@ public class WafRule extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.scenes);
     }
     /**
-     * The status of the waf rule. Valid values: `on` and `off`. Default value: on.
+     * The status of the waf rule. Valid values: `on` and `off`. Default value: `on`.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the waf rule. Valid values: `on` and `off`. Default value: on.
+     * @return The status of the waf rule. Valid values: `on` and `off`. Default value: `on`.
      * 
      */
     public Output<String> status() {
         return this.status;
     }
     /**
-     * The id of the waf rule group. The default value is &#34;1012&#34;. Multiple rules are separated by commas. **NOTE:** This parameter is valid only when policy is of type `wafGroup`.
+     * The id of the waf rule group. The default value is &#34;1012&#34;. Multiple rules are separated by commas.
+     * 
+     * &gt; **NOTE:** This parameter is valid only when policy is of type `wafGroup`.
      * 
      */
     @Export(name="wafGroupIds", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> wafGroupIds;
 
     /**
-     * @return The id of the waf rule group. The default value is &#34;1012&#34;. Multiple rules are separated by commas. **NOTE:** This parameter is valid only when policy is of type `wafGroup`.
+     * @return The id of the waf rule group. The default value is &#34;1012&#34;. Multiple rules are separated by commas.
+     * 
+     * &gt; **NOTE:** This parameter is valid only when policy is of type `wafGroup`.
      * 
      */
     public Output<Optional<String>> wafGroupIds() {

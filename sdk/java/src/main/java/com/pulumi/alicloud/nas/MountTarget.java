@@ -139,8 +139,9 @@ public class MountTarget extends com.pulumi.resources.CustomResource {
      * Whether to create an IPv6 mount point.
      * 
      * Value:
-     * - true: create
-     * - false (default): not created
+     * 
+     * * true: create
+     * * false (default): not created
      * 
      * &gt; **NOTE:**  currently, only extreme NAS supports IPv6 function in various regions in mainland China, and IPv6 function needs to be turned on for this file system.
      * 
@@ -152,8 +153,9 @@ public class MountTarget extends com.pulumi.resources.CustomResource {
      * @return Whether to create an IPv6 mount point.
      * 
      * Value:
-     * - true: create
-     * - false (default): not created
+     * 
+     * * true: create
+     * * false (default): not created
      * 
      * &gt; **NOTE:**  currently, only extreme NAS supports IPv6 function in various regions in mainland China, and IPv6 function needs to be turned on for this file system.
      * 
@@ -176,28 +178,30 @@ public class MountTarget extends com.pulumi.resources.CustomResource {
         return this.fileSystemId;
     }
     /**
-     * The domain name of the Mount point.
+     * (String) The domain name of the Mount point.
      * 
      */
     @Export(name="mountTargetDomain", refs={String.class}, tree="[0]")
     private Output<String> mountTargetDomain;
 
     /**
-     * @return The domain name of the Mount point.
+     * @return (String) The domain name of the Mount point.
      * 
      */
     public Output<String> mountTargetDomain() {
         return this.mountTargetDomain;
     }
     /**
-     * Network type.
+     * Network type. Supported values:
+     * - `Vpc`: Virtual Private Cloud.
      * 
      */
     @Export(name="networkType", refs={String.class}, tree="[0]")
     private Output<String> networkType;
 
     /**
-     * @return Network type.
+     * @return Network type. Supported values:
+     * - `Vpc`: Virtual Private Cloud.
      * 
      */
     public Output<String> networkType() {

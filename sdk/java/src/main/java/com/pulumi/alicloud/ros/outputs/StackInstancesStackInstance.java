@@ -12,134 +12,134 @@ import javax.annotation.Nullable;
 @CustomType
 public final class StackInstancesStackInstance {
     /**
-     * @return The Alibaba Cloud account ID where the stack instance is deployed.
+     * @return (String) The Alibaba Cloud account ID where the stack instance is deployed.
      * 
      */
     private @Nullable String accountId;
     /**
-     * @return The timestamp when drift detection was last performed.
+     * @return (String) The timestamp when drift detection was last performed.
      * 
      */
     private @Nullable String driftDetectionTime;
     /**
-     * @return The ID of the last operation performed on this stack instance.
+     * @return (String) The ID of the last operation performed on this stack instance.
      * 
      */
     private @Nullable String lastOperationId;
     /**
-     * @return The Resource Directory folder ID (if applicable).
+     * @return (String) The Resource Directory folder ID (if applicable).
      * 
      */
     private @Nullable String rdFolderId;
     /**
-     * @return The region ID where the stack instance is deployed.
+     * @return (String) The region ID where the stack instance is deployed.
      * 
      */
     private @Nullable String regionId;
     /**
-     * @return The drift status of the stack. Valid values: `NOT_CHECKED`, `IN_SYNC`, `DRIFTED`, `CHECK_FAILED`, etc.
+     * @return (String) The drift status of the stack. Valid values: `NOT_CHECKED`, `IN_SYNC`, `DRIFTED`, `CHECK_FAILED`, etc.
      * 
      */
     private @Nullable String stackDriftStatus;
     /**
-     * @return The ID of the stack group to which this instance belongs.
+     * @return (String) The ID of the stack group to which this instance belongs.
      * 
      */
     private @Nullable String stackGroupId;
     /**
-     * @return The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation.
+     * @return The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
      * 
      */
     private @Nullable String stackGroupName;
     /**
-     * @return The ID of the underlying stack.
+     * @return (String) The ID of the underlying stack.
      * 
      */
     private @Nullable String stackId;
     /**
-     * @return The status of the stack instance. Valid values: `CURRENT`, `OUTDATED`, `INOPERABLE`, `RUNNING`, `FAILED`, `SUCCEEDED`, etc.
+     * @return (String) The status of the stack instance. Valid values: `CURRENT`, `OUTDATED`, `INOPERABLE`, `RUNNING`, `FAILED`, `SUCCEEDED`, etc.
      * 
      */
     private @Nullable String status;
     /**
-     * @return The reason for the current status of the stack instance.
+     * @return (String) The reason for the current status of the stack instance.
      * 
      */
     private @Nullable String statusReason;
 
     private StackInstancesStackInstance() {}
     /**
-     * @return The Alibaba Cloud account ID where the stack instance is deployed.
+     * @return (String) The Alibaba Cloud account ID where the stack instance is deployed.
      * 
      */
     public Optional<String> accountId() {
         return Optional.ofNullable(this.accountId);
     }
     /**
-     * @return The timestamp when drift detection was last performed.
+     * @return (String) The timestamp when drift detection was last performed.
      * 
      */
     public Optional<String> driftDetectionTime() {
         return Optional.ofNullable(this.driftDetectionTime);
     }
     /**
-     * @return The ID of the last operation performed on this stack instance.
+     * @return (String) The ID of the last operation performed on this stack instance.
      * 
      */
     public Optional<String> lastOperationId() {
         return Optional.ofNullable(this.lastOperationId);
     }
     /**
-     * @return The Resource Directory folder ID (if applicable).
+     * @return (String) The Resource Directory folder ID (if applicable).
      * 
      */
     public Optional<String> rdFolderId() {
         return Optional.ofNullable(this.rdFolderId);
     }
     /**
-     * @return The region ID where the stack instance is deployed.
+     * @return (String) The region ID where the stack instance is deployed.
      * 
      */
     public Optional<String> regionId() {
         return Optional.ofNullable(this.regionId);
     }
     /**
-     * @return The drift status of the stack. Valid values: `NOT_CHECKED`, `IN_SYNC`, `DRIFTED`, `CHECK_FAILED`, etc.
+     * @return (String) The drift status of the stack. Valid values: `NOT_CHECKED`, `IN_SYNC`, `DRIFTED`, `CHECK_FAILED`, etc.
      * 
      */
     public Optional<String> stackDriftStatus() {
         return Optional.ofNullable(this.stackDriftStatus);
     }
     /**
-     * @return The ID of the stack group to which this instance belongs.
+     * @return (String) The ID of the stack group to which this instance belongs.
      * 
      */
     public Optional<String> stackGroupId() {
         return Optional.ofNullable(this.stackGroupId);
     }
     /**
-     * @return The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation.
+     * @return The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
      * 
      */
     public Optional<String> stackGroupName() {
         return Optional.ofNullable(this.stackGroupName);
     }
     /**
-     * @return The ID of the underlying stack.
+     * @return (String) The ID of the underlying stack.
      * 
      */
     public Optional<String> stackId() {
         return Optional.ofNullable(this.stackId);
     }
     /**
-     * @return The status of the stack instance. Valid values: `CURRENT`, `OUTDATED`, `INOPERABLE`, `RUNNING`, `FAILED`, `SUCCEEDED`, etc.
+     * @return (String) The status of the stack instance. Valid values: `CURRENT`, `OUTDATED`, `INOPERABLE`, `RUNNING`, `FAILED`, `SUCCEEDED`, etc.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return The reason for the current status of the stack instance.
+     * @return (String) The reason for the current status of the stack instance.
      * 
      */
     public Optional<String> statusReason() {

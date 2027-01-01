@@ -13,19 +13,19 @@ namespace Pulumi.AliCloud.Hologram.Inputs
     public sealed class InstanceEndpointArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Some old instances have both AnyTunnel and SingleTunnel enabled. When switching from AnyTunnel to SingleTunnel, the endpoints of both are retained. Therefore, one more field is required to store the Endpoint.
+        /// (String) Some old instances have both AnyTunnel and SingleTunnel enabled. When switching from AnyTunnel to SingleTunnel, the endpoints of both are retained. Therefore, one more field is required to store the Endpoint.
         /// </summary>
         [Input("alternativeEndpoints")]
         public Input<string>? AlternativeEndpoints { get; set; }
 
         /// <summary>
-        /// Whether to turn on the network.
+        /// (Bool) Whether to turn on the network.
         /// </summary>
         [Input("enabled")]
         public Input<bool>? Enabled { get; set; }
 
         /// <summary>
-        /// Domain name.
+        /// (String) Domain name.
         /// </summary>
         [Input("endpoint")]
         public Input<string>? Endpoint { get; set; }
@@ -43,7 +43,7 @@ namespace Pulumi.AliCloud.Hologram.Inputs
         public Input<string>? VpcId { get; set; }
 
         /// <summary>
-        /// The vpc instance ID.
+        /// (String) The vpc instance ID.
         /// </summary>
         [Input("vpcInstanceId")]
         public Input<string>? VpcInstanceId { get; set; }

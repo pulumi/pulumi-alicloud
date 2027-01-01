@@ -544,11 +544,11 @@ namespace Pulumi.AliCloud.Arms
     public sealed class GetEnvFeaturesResult
     {
         /// <summary>
-        /// The ID of the environment instance.
+        /// (String) The ID of the environment instance.
         /// </summary>
         public readonly string EnvironmentId;
         /// <summary>
-        /// A list of ARMS Env Features. Each element contains the following attributes:
+        /// A list of ARMS Env Features.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEnvFeaturesFeatureResult> Features;
         /// <summary>
@@ -558,7 +558,7 @@ namespace Pulumi.AliCloud.Arms
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of ARMS Env Feature names.
+        /// (List) A list of ARMS Env Feature names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;

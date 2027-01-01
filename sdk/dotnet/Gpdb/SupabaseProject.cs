@@ -81,13 +81,17 @@ namespace Pulumi.AliCloud.Gpdb
         public Output<string> AccountPassword { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
 
         /// <summary>
-        /// cloud disk performance level
+        /// The cloud disk performance level. Default value: `PL0`. Supported values:
+        /// - `PL0`: PL0 performance level.
+        /// - `PL1`: PL1 performance level.
+        /// - `PL2`: PL2 performance level.
+        /// - `PL3`: PL3 performance level.
         /// </summary>
         [Output("diskPerformanceLevel")]
         public Output<string> DiskPerformanceLevel { get; private set; } = null!;
@@ -102,13 +106,13 @@ namespace Pulumi.AliCloud.Gpdb
         public Output<string> ProjectName { get; private set; } = null!;
 
         /// <summary>
-        /// The performance level of the Supabase instance.
+        /// The performance level of the Supabase instance, for example `1C2G` (1 core, 2 GB).
         /// </summary>
         [Output("projectSpec")]
         public Output<string> ProjectSpec { get; private set; } = null!;
 
         /// <summary>
-        /// The region ID.
+        /// (String) The region ID.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
@@ -120,7 +124,7 @@ namespace Pulumi.AliCloud.Gpdb
         public Output<ImmutableArray<string>> SecurityIpLists { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the Supabase instance.
+        /// (String) The status of the Supabase instance.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -219,7 +223,11 @@ namespace Pulumi.AliCloud.Gpdb
         }
 
         /// <summary>
-        /// cloud disk performance level
+        /// The cloud disk performance level. Default value: `PL0`. Supported values:
+        /// - `PL0`: PL0 performance level.
+        /// - `PL1`: PL1 performance level.
+        /// - `PL2`: PL2 performance level.
+        /// - `PL3`: PL3 performance level.
         /// </summary>
         [Input("diskPerformanceLevel")]
         public Input<string>? DiskPerformanceLevel { get; set; }
@@ -234,7 +242,7 @@ namespace Pulumi.AliCloud.Gpdb
         public Input<string> ProjectName { get; set; } = null!;
 
         /// <summary>
-        /// The performance level of the Supabase instance.
+        /// The performance level of the Supabase instance, for example `1C2G` (1 core, 2 GB).
         /// </summary>
         [Input("projectSpec", required: true)]
         public Input<string> ProjectSpec { get; set; } = null!;
@@ -303,13 +311,17 @@ namespace Pulumi.AliCloud.Gpdb
         }
 
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
 
         /// <summary>
-        /// cloud disk performance level
+        /// The cloud disk performance level. Default value: `PL0`. Supported values:
+        /// - `PL0`: PL0 performance level.
+        /// - `PL1`: PL1 performance level.
+        /// - `PL2`: PL2 performance level.
+        /// - `PL3`: PL3 performance level.
         /// </summary>
         [Input("diskPerformanceLevel")]
         public Input<string>? DiskPerformanceLevel { get; set; }
@@ -324,13 +336,13 @@ namespace Pulumi.AliCloud.Gpdb
         public Input<string>? ProjectName { get; set; }
 
         /// <summary>
-        /// The performance level of the Supabase instance.
+        /// The performance level of the Supabase instance, for example `1C2G` (1 core, 2 GB).
         /// </summary>
         [Input("projectSpec")]
         public Input<string>? ProjectSpec { get; set; }
 
         /// <summary>
-        /// The region ID.
+        /// (String) The region ID.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
@@ -348,7 +360,7 @@ namespace Pulumi.AliCloud.Gpdb
         }
 
         /// <summary>
-        /// The status of the Supabase instance.
+        /// (String) The status of the Supabase instance.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

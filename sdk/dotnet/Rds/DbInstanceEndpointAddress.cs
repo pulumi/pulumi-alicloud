@@ -136,7 +136,7 @@ namespace Pulumi.AliCloud.Rds
     public partial class DbInstanceEndpointAddress : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The endpoint of the instance.
+        /// (String) The endpoint of the instance.
         /// </summary>
         [Output("connectionString")]
         public Output<string> ConnectionString { get; private set; } = null!;
@@ -160,13 +160,13 @@ namespace Pulumi.AliCloud.Rds
         public Output<string> DbInstanceId { get; private set; } = null!;
 
         /// <summary>
-        /// The IP address of the endpoint.
+        /// (String) The IP address of the endpoint.
         /// </summary>
         [Output("ipAddress")]
         public Output<string> IpAddress { get; private set; } = null!;
 
         /// <summary>
-        /// The type of the IP address.
+        /// (String) The type of the IP address.
         /// </summary>
         [Output("ipType")]
         public Output<string> IpType { get; private set; } = null!;
@@ -256,7 +256,7 @@ namespace Pulumi.AliCloud.Rds
     public sealed class DbInstanceEndpointAddressState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The endpoint of the instance.
+        /// (String) The endpoint of the instance.
         /// </summary>
         [Input("connectionString")]
         public Input<string>? ConnectionString { get; set; }
@@ -280,13 +280,13 @@ namespace Pulumi.AliCloud.Rds
         public Input<string>? DbInstanceId { get; set; }
 
         /// <summary>
-        /// The IP address of the endpoint.
+        /// (String) The IP address of the endpoint.
         /// </summary>
         [Input("ipAddress")]
         public Input<string>? IpAddress { get; set; }
 
         /// <summary>
-        /// The type of the IP address.
+        /// (String) The type of the IP address.
         /// </summary>
         [Input("ipType")]
         public Input<string>? IpType { get; set; }

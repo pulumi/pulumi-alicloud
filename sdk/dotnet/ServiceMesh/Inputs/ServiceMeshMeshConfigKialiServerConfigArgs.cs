@@ -31,7 +31,7 @@ namespace Pulumi.AliCloud.ServiceMesh.Inputs
         public Input<string>? WebRoot { get; set; }
 
         /// <summary>
-        /// The protocol used when accessing the mesh topology in a custom way. Can only be http or https
+        /// The protocol used when accessing the mesh topology in a custom way. Can only be http or https. Valid values: `Http`, `Https`.
         /// </summary>
         [Input("webSchema")]
         public Input<string>? WebSchema { get; set; }

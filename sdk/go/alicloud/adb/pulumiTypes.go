@@ -306,68 +306,95 @@ func (o LakeAccountAccountPrivilegePrivilegeObjectPtrOutput) Table() pulumi.Stri
 }
 
 type GetClustersCluster struct {
-	AutoRenewPeriod         int                                        `pulumi:"autoRenewPeriod"`
+	// (Int) Auto-renewal period of an cluster, in the unit of the month.
+	AutoRenewPeriod int `pulumi:"autoRenewPeriod"`
+	// The minor versions to which you can update the current minor version of the cluster.
 	AvailableKernelVersions []GetClustersClusterAvailableKernelVersion `pulumi:"availableKernelVersions"`
-	// Billing method. Value options: `PostPaid` for Pay-As-You-Go and `PrePaid` for subscription.
-	ChargeType       string `pulumi:"chargeType"`
-	CommodityCode    string `pulumi:"commodityCode"`
-	ComputeResource  string `pulumi:"computeResource"`
+	// (String) The payment type of the resource.
+	ChargeType string `pulumi:"chargeType"`
+	// (String) The name of the service.
+	CommodityCode string `pulumi:"commodityCode"`
+	// (String) The specifications of computing resources in elastic mode. The increase of resources can speed up queries. AnalyticDB for MySQL automatically scales computing resources.
+	ComputeResource string `pulumi:"computeResource"`
+	// (String) The endpoint of the cluster.
 	ConnectionString string `pulumi:"connectionString"`
-	// The CreateTime of the ADB cluster.
-	CreateTime           string `pulumi:"createTime"`
-	DbClusterCategory    string `pulumi:"dbClusterCategory"`
-	DbClusterId          string `pulumi:"dbClusterId"`
+	// (String) The CreateTime of the ADB cluster.
+	CreateTime string `pulumi:"createTime"`
+	// (String) The db cluster category.
+	DbClusterCategory string `pulumi:"dbClusterCategory"`
+	// (String) The db cluster id.
+	DbClusterId string `pulumi:"dbClusterId"`
+	// (String) The db cluster network type.
 	DbClusterNetworkType string `pulumi:"dbClusterNetworkType"`
-	DbClusterType        string `pulumi:"dbClusterType"`
-	DbClusterVersion     string `pulumi:"dbClusterVersion"`
-	// The DBNodeClass of the ADB cluster.
+	// (String) The db cluster type.
+	DbClusterType string `pulumi:"dbClusterType"`
+	// (String) The db cluster version.
+	DbClusterVersion string `pulumi:"dbClusterVersion"`
+	// (String) The db node class.
 	DbNodeClass string `pulumi:"dbNodeClass"`
-	// The DBNodeCount of the ADB cluster.
+	// (Int) The db node count.
 	DbNodeCount int `pulumi:"dbNodeCount"`
-	// The DBNodeStorage of the ADB cluster.
+	// (Int) The db node storage.
 	DbNodeStorage int `pulumi:"dbNodeStorage"`
-	// The description of the ADB cluster.
-	Description       string `pulumi:"description"`
-	DiskType          string `pulumi:"diskType"`
-	DtsJobId          string `pulumi:"dtsJobId"`
-	ElasticIoResource int    `pulumi:"elasticIoResource"`
-	Engine            string `pulumi:"engine"`
-	EngineVersion     string `pulumi:"engineVersion"`
-	ExecutorCount     string `pulumi:"executorCount"`
-	// Expiration time. Pay-As-You-Go clusters never expire.
+	// The description of DBCluster.
+	Description string `pulumi:"description"`
+	// (String) The type of the disk.
+	DiskType string `pulumi:"diskType"`
+	// (String) The ID of the data synchronization task in Data Transmission Service (DTS). This parameter is valid only for analytic instances.
+	DtsJobId string `pulumi:"dtsJobId"`
+	// (Int) The elastic io resource.
+	ElasticIoResource int `pulumi:"elasticIoResource"`
+	// (String) The engine of the database.
+	Engine string `pulumi:"engine"`
+	// (String) The engine version of the database.
+	EngineVersion string `pulumi:"engineVersion"`
+	// (String) The number of nodes. The node resources are used for data computing in elastic mode.
+	ExecutorCount string `pulumi:"executorCount"`
+	// (String) The time when the cluster expires.
 	ExpireTime string `pulumi:"expireTime"`
-	// The expired of the ADB cluster.
+	// (String) Indicates whether the cluster has expired.
 	Expired string `pulumi:"expired"`
-	// The ID of the ADB cluster.
-	Id            string `pulumi:"id"`
+	// (String) The ID of the DBCluster.
+	Id string `pulumi:"id"`
+	// (String) The minor version. Example: 3.1.9.
 	KernelVersion string `pulumi:"kernelVersion"`
-	// The LockMode of the ADB cluster.
-	LockMode     string `pulumi:"lockMode"`
-	LockReason   string `pulumi:"lockReason"`
+	// (String) The lock mode of the cluster.
+	LockMode string `pulumi:"lockMode"`
+	// (String) The reason why the cluster is locked.
+	LockReason string `pulumi:"lockReason"`
+	// (String) The maintenance window of the cluster.
 	MaintainTime string `pulumi:"maintainTime"`
-	Mode         string `pulumi:"mode"`
-	// The DBClusterNetworkType of the ADB cluster.
-	NetworkType   string `pulumi:"networkType"`
-	PaymentType   string `pulumi:"paymentType"`
-	Port          int    `pulumi:"port"`
+	// (String) The lock mode of the cluster.
+	Mode string `pulumi:"mode"`
+	// (String) The db cluster network type.
+	NetworkType string `pulumi:"networkType"`
+	// (String) The payment type of the resource.
+	PaymentType string `pulumi:"paymentType"`
+	// (Int) The port that is used to access the cluster.
+	Port int `pulumi:"port"`
+	// (String) The ID of the ApsaraDB RDS instance from which data is synchronized to the cluster. This parameter is valid only for analytic instances.
 	RdsInstanceId string `pulumi:"rdsInstanceId"`
-	// Region ID the cluster belongs to.
-	RegionId        string   `pulumi:"regionId"`
-	RenewalStatus   string   `pulumi:"renewalStatus"`
-	ResourceGroupId string   `pulumi:"resourceGroupId"`
-	SecurityIps     []string `pulumi:"securityIps"`
-	// The status of the cluster. Valid values: `Preparing`, `Creating`, `Restoring`, `Running`, `Deleting`, `ClassChanging`, `NetAddressCreating`, `NetAddressDeleting`. For more information, see [Cluster status](https://www.alibabacloud.com/help/doc-detail/143075.htm).
-	Status          string `pulumi:"status"`
+	// (String) The region ID  of the resource.
+	RegionId string `pulumi:"regionId"`
+	// (String) The status of renewal.
+	RenewalStatus string `pulumi:"renewalStatus"`
+	// The ID of the resource group.
+	ResourceGroupId string `pulumi:"resourceGroupId"`
+	// (List) List of IP addresses allowed to access all databases of an cluster.
+	SecurityIps []string `pulumi:"securityIps"`
+	// The status of the resource. Valid values: `ClassChanging`, `Creating`, `Deleting`, `NetAddressCreating`, `NetAddressDeleting`, `Preparing`, `Restoring`, `Running`.
+	Status string `pulumi:"status"`
+	// (String) The specifications of storage resources in elastic mode. The resources are used for data read and write operations. The increase of resources can improve the read and write performance of your cluster.
 	StorageResource string `pulumi:"storageResource"`
-	// A mapping of tags to assign to the resource.
-	// - Key: It can be up to 64 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It cannot be a null string.
-	// - Value: It can be up to 128 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It can be a null string.
-	Tags               map[string]string `pulumi:"tags"`
-	VpcCloudInstanceId string            `pulumi:"vpcCloudInstanceId"`
-	// ID of the VPC the cluster belongs to.
-	VpcId     string `pulumi:"vpcId"`
+	// A map of tags assigned to the cluster.
+	Tags map[string]string `pulumi:"tags"`
+	// (String) The vpc cloud instance id.
+	VpcCloudInstanceId string `pulumi:"vpcCloudInstanceId"`
+	// (String) The vpc id.
+	VpcId string `pulumi:"vpcId"`
+	// (String) The vswitch id.
 	VswitchId string `pulumi:"vswitchId"`
-	// The ZoneId of the ADB cluster.
+	// (String) The zone ID  of the resource.
 	ZoneId string `pulumi:"zoneId"`
 }
 
@@ -383,68 +410,95 @@ type GetClustersClusterInput interface {
 }
 
 type GetClustersClusterArgs struct {
-	AutoRenewPeriod         pulumi.IntInput                                    `pulumi:"autoRenewPeriod"`
+	// (Int) Auto-renewal period of an cluster, in the unit of the month.
+	AutoRenewPeriod pulumi.IntInput `pulumi:"autoRenewPeriod"`
+	// The minor versions to which you can update the current minor version of the cluster.
 	AvailableKernelVersions GetClustersClusterAvailableKernelVersionArrayInput `pulumi:"availableKernelVersions"`
-	// Billing method. Value options: `PostPaid` for Pay-As-You-Go and `PrePaid` for subscription.
-	ChargeType       pulumi.StringInput `pulumi:"chargeType"`
-	CommodityCode    pulumi.StringInput `pulumi:"commodityCode"`
-	ComputeResource  pulumi.StringInput `pulumi:"computeResource"`
+	// (String) The payment type of the resource.
+	ChargeType pulumi.StringInput `pulumi:"chargeType"`
+	// (String) The name of the service.
+	CommodityCode pulumi.StringInput `pulumi:"commodityCode"`
+	// (String) The specifications of computing resources in elastic mode. The increase of resources can speed up queries. AnalyticDB for MySQL automatically scales computing resources.
+	ComputeResource pulumi.StringInput `pulumi:"computeResource"`
+	// (String) The endpoint of the cluster.
 	ConnectionString pulumi.StringInput `pulumi:"connectionString"`
-	// The CreateTime of the ADB cluster.
-	CreateTime           pulumi.StringInput `pulumi:"createTime"`
-	DbClusterCategory    pulumi.StringInput `pulumi:"dbClusterCategory"`
-	DbClusterId          pulumi.StringInput `pulumi:"dbClusterId"`
+	// (String) The CreateTime of the ADB cluster.
+	CreateTime pulumi.StringInput `pulumi:"createTime"`
+	// (String) The db cluster category.
+	DbClusterCategory pulumi.StringInput `pulumi:"dbClusterCategory"`
+	// (String) The db cluster id.
+	DbClusterId pulumi.StringInput `pulumi:"dbClusterId"`
+	// (String) The db cluster network type.
 	DbClusterNetworkType pulumi.StringInput `pulumi:"dbClusterNetworkType"`
-	DbClusterType        pulumi.StringInput `pulumi:"dbClusterType"`
-	DbClusterVersion     pulumi.StringInput `pulumi:"dbClusterVersion"`
-	// The DBNodeClass of the ADB cluster.
+	// (String) The db cluster type.
+	DbClusterType pulumi.StringInput `pulumi:"dbClusterType"`
+	// (String) The db cluster version.
+	DbClusterVersion pulumi.StringInput `pulumi:"dbClusterVersion"`
+	// (String) The db node class.
 	DbNodeClass pulumi.StringInput `pulumi:"dbNodeClass"`
-	// The DBNodeCount of the ADB cluster.
+	// (Int) The db node count.
 	DbNodeCount pulumi.IntInput `pulumi:"dbNodeCount"`
-	// The DBNodeStorage of the ADB cluster.
+	// (Int) The db node storage.
 	DbNodeStorage pulumi.IntInput `pulumi:"dbNodeStorage"`
-	// The description of the ADB cluster.
-	Description       pulumi.StringInput `pulumi:"description"`
-	DiskType          pulumi.StringInput `pulumi:"diskType"`
-	DtsJobId          pulumi.StringInput `pulumi:"dtsJobId"`
-	ElasticIoResource pulumi.IntInput    `pulumi:"elasticIoResource"`
-	Engine            pulumi.StringInput `pulumi:"engine"`
-	EngineVersion     pulumi.StringInput `pulumi:"engineVersion"`
-	ExecutorCount     pulumi.StringInput `pulumi:"executorCount"`
-	// Expiration time. Pay-As-You-Go clusters never expire.
+	// The description of DBCluster.
+	Description pulumi.StringInput `pulumi:"description"`
+	// (String) The type of the disk.
+	DiskType pulumi.StringInput `pulumi:"diskType"`
+	// (String) The ID of the data synchronization task in Data Transmission Service (DTS). This parameter is valid only for analytic instances.
+	DtsJobId pulumi.StringInput `pulumi:"dtsJobId"`
+	// (Int) The elastic io resource.
+	ElasticIoResource pulumi.IntInput `pulumi:"elasticIoResource"`
+	// (String) The engine of the database.
+	Engine pulumi.StringInput `pulumi:"engine"`
+	// (String) The engine version of the database.
+	EngineVersion pulumi.StringInput `pulumi:"engineVersion"`
+	// (String) The number of nodes. The node resources are used for data computing in elastic mode.
+	ExecutorCount pulumi.StringInput `pulumi:"executorCount"`
+	// (String) The time when the cluster expires.
 	ExpireTime pulumi.StringInput `pulumi:"expireTime"`
-	// The expired of the ADB cluster.
+	// (String) Indicates whether the cluster has expired.
 	Expired pulumi.StringInput `pulumi:"expired"`
-	// The ID of the ADB cluster.
-	Id            pulumi.StringInput `pulumi:"id"`
+	// (String) The ID of the DBCluster.
+	Id pulumi.StringInput `pulumi:"id"`
+	// (String) The minor version. Example: 3.1.9.
 	KernelVersion pulumi.StringInput `pulumi:"kernelVersion"`
-	// The LockMode of the ADB cluster.
-	LockMode     pulumi.StringInput `pulumi:"lockMode"`
-	LockReason   pulumi.StringInput `pulumi:"lockReason"`
+	// (String) The lock mode of the cluster.
+	LockMode pulumi.StringInput `pulumi:"lockMode"`
+	// (String) The reason why the cluster is locked.
+	LockReason pulumi.StringInput `pulumi:"lockReason"`
+	// (String) The maintenance window of the cluster.
 	MaintainTime pulumi.StringInput `pulumi:"maintainTime"`
-	Mode         pulumi.StringInput `pulumi:"mode"`
-	// The DBClusterNetworkType of the ADB cluster.
-	NetworkType   pulumi.StringInput `pulumi:"networkType"`
-	PaymentType   pulumi.StringInput `pulumi:"paymentType"`
-	Port          pulumi.IntInput    `pulumi:"port"`
+	// (String) The lock mode of the cluster.
+	Mode pulumi.StringInput `pulumi:"mode"`
+	// (String) The db cluster network type.
+	NetworkType pulumi.StringInput `pulumi:"networkType"`
+	// (String) The payment type of the resource.
+	PaymentType pulumi.StringInput `pulumi:"paymentType"`
+	// (Int) The port that is used to access the cluster.
+	Port pulumi.IntInput `pulumi:"port"`
+	// (String) The ID of the ApsaraDB RDS instance from which data is synchronized to the cluster. This parameter is valid only for analytic instances.
 	RdsInstanceId pulumi.StringInput `pulumi:"rdsInstanceId"`
-	// Region ID the cluster belongs to.
-	RegionId        pulumi.StringInput      `pulumi:"regionId"`
-	RenewalStatus   pulumi.StringInput      `pulumi:"renewalStatus"`
-	ResourceGroupId pulumi.StringInput      `pulumi:"resourceGroupId"`
-	SecurityIps     pulumi.StringArrayInput `pulumi:"securityIps"`
-	// The status of the cluster. Valid values: `Preparing`, `Creating`, `Restoring`, `Running`, `Deleting`, `ClassChanging`, `NetAddressCreating`, `NetAddressDeleting`. For more information, see [Cluster status](https://www.alibabacloud.com/help/doc-detail/143075.htm).
-	Status          pulumi.StringInput `pulumi:"status"`
+	// (String) The region ID  of the resource.
+	RegionId pulumi.StringInput `pulumi:"regionId"`
+	// (String) The status of renewal.
+	RenewalStatus pulumi.StringInput `pulumi:"renewalStatus"`
+	// The ID of the resource group.
+	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
+	// (List) List of IP addresses allowed to access all databases of an cluster.
+	SecurityIps pulumi.StringArrayInput `pulumi:"securityIps"`
+	// The status of the resource. Valid values: `ClassChanging`, `Creating`, `Deleting`, `NetAddressCreating`, `NetAddressDeleting`, `Preparing`, `Restoring`, `Running`.
+	Status pulumi.StringInput `pulumi:"status"`
+	// (String) The specifications of storage resources in elastic mode. The resources are used for data read and write operations. The increase of resources can improve the read and write performance of your cluster.
 	StorageResource pulumi.StringInput `pulumi:"storageResource"`
-	// A mapping of tags to assign to the resource.
-	// - Key: It can be up to 64 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It cannot be a null string.
-	// - Value: It can be up to 128 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It can be a null string.
-	Tags               pulumi.StringMapInput `pulumi:"tags"`
-	VpcCloudInstanceId pulumi.StringInput    `pulumi:"vpcCloudInstanceId"`
-	// ID of the VPC the cluster belongs to.
-	VpcId     pulumi.StringInput `pulumi:"vpcId"`
+	// A map of tags assigned to the cluster.
+	Tags pulumi.StringMapInput `pulumi:"tags"`
+	// (String) The vpc cloud instance id.
+	VpcCloudInstanceId pulumi.StringInput `pulumi:"vpcCloudInstanceId"`
+	// (String) The vpc id.
+	VpcId pulumi.StringInput `pulumi:"vpcId"`
+	// (String) The vswitch id.
 	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
-	// The ZoneId of the ADB cluster.
+	// (String) The zone ID  of the resource.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
 }
 
@@ -499,202 +553,229 @@ func (o GetClustersClusterOutput) ToGetClustersClusterOutputWithContext(ctx cont
 	return o
 }
 
+// (Int) Auto-renewal period of an cluster, in the unit of the month.
 func (o GetClustersClusterOutput) AutoRenewPeriod() pulumi.IntOutput {
 	return o.ApplyT(func(v GetClustersCluster) int { return v.AutoRenewPeriod }).(pulumi.IntOutput)
 }
 
+// The minor versions to which you can update the current minor version of the cluster.
 func (o GetClustersClusterOutput) AvailableKernelVersions() GetClustersClusterAvailableKernelVersionArrayOutput {
 	return o.ApplyT(func(v GetClustersCluster) []GetClustersClusterAvailableKernelVersion {
 		return v.AvailableKernelVersions
 	}).(GetClustersClusterAvailableKernelVersionArrayOutput)
 }
 
-// Billing method. Value options: `PostPaid` for Pay-As-You-Go and `PrePaid` for subscription.
+// (String) The payment type of the resource.
 func (o GetClustersClusterOutput) ChargeType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.ChargeType }).(pulumi.StringOutput)
 }
 
+// (String) The name of the service.
 func (o GetClustersClusterOutput) CommodityCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.CommodityCode }).(pulumi.StringOutput)
 }
 
+// (String) The specifications of computing resources in elastic mode. The increase of resources can speed up queries. AnalyticDB for MySQL automatically scales computing resources.
 func (o GetClustersClusterOutput) ComputeResource() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.ComputeResource }).(pulumi.StringOutput)
 }
 
+// (String) The endpoint of the cluster.
 func (o GetClustersClusterOutput) ConnectionString() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.ConnectionString }).(pulumi.StringOutput)
 }
 
-// The CreateTime of the ADB cluster.
+// (String) The CreateTime of the ADB cluster.
 func (o GetClustersClusterOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
+// (String) The db cluster category.
 func (o GetClustersClusterOutput) DbClusterCategory() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.DbClusterCategory }).(pulumi.StringOutput)
 }
 
+// (String) The db cluster id.
 func (o GetClustersClusterOutput) DbClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.DbClusterId }).(pulumi.StringOutput)
 }
 
+// (String) The db cluster network type.
 func (o GetClustersClusterOutput) DbClusterNetworkType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.DbClusterNetworkType }).(pulumi.StringOutput)
 }
 
+// (String) The db cluster type.
 func (o GetClustersClusterOutput) DbClusterType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.DbClusterType }).(pulumi.StringOutput)
 }
 
+// (String) The db cluster version.
 func (o GetClustersClusterOutput) DbClusterVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.DbClusterVersion }).(pulumi.StringOutput)
 }
 
-// The DBNodeClass of the ADB cluster.
+// (String) The db node class.
 func (o GetClustersClusterOutput) DbNodeClass() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.DbNodeClass }).(pulumi.StringOutput)
 }
 
-// The DBNodeCount of the ADB cluster.
+// (Int) The db node count.
 func (o GetClustersClusterOutput) DbNodeCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetClustersCluster) int { return v.DbNodeCount }).(pulumi.IntOutput)
 }
 
-// The DBNodeStorage of the ADB cluster.
+// (Int) The db node storage.
 func (o GetClustersClusterOutput) DbNodeStorage() pulumi.IntOutput {
 	return o.ApplyT(func(v GetClustersCluster) int { return v.DbNodeStorage }).(pulumi.IntOutput)
 }
 
-// The description of the ADB cluster.
+// The description of DBCluster.
 func (o GetClustersClusterOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.Description }).(pulumi.StringOutput)
 }
 
+// (String) The type of the disk.
 func (o GetClustersClusterOutput) DiskType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.DiskType }).(pulumi.StringOutput)
 }
 
+// (String) The ID of the data synchronization task in Data Transmission Service (DTS). This parameter is valid only for analytic instances.
 func (o GetClustersClusterOutput) DtsJobId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.DtsJobId }).(pulumi.StringOutput)
 }
 
+// (Int) The elastic io resource.
 func (o GetClustersClusterOutput) ElasticIoResource() pulumi.IntOutput {
 	return o.ApplyT(func(v GetClustersCluster) int { return v.ElasticIoResource }).(pulumi.IntOutput)
 }
 
+// (String) The engine of the database.
 func (o GetClustersClusterOutput) Engine() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.Engine }).(pulumi.StringOutput)
 }
 
+// (String) The engine version of the database.
 func (o GetClustersClusterOutput) EngineVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.EngineVersion }).(pulumi.StringOutput)
 }
 
+// (String) The number of nodes. The node resources are used for data computing in elastic mode.
 func (o GetClustersClusterOutput) ExecutorCount() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.ExecutorCount }).(pulumi.StringOutput)
 }
 
-// Expiration time. Pay-As-You-Go clusters never expire.
+// (String) The time when the cluster expires.
 func (o GetClustersClusterOutput) ExpireTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.ExpireTime }).(pulumi.StringOutput)
 }
 
-// The expired of the ADB cluster.
+// (String) Indicates whether the cluster has expired.
 func (o GetClustersClusterOutput) Expired() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.Expired }).(pulumi.StringOutput)
 }
 
-// The ID of the ADB cluster.
+// (String) The ID of the DBCluster.
 func (o GetClustersClusterOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.Id }).(pulumi.StringOutput)
 }
 
+// (String) The minor version. Example: 3.1.9.
 func (o GetClustersClusterOutput) KernelVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.KernelVersion }).(pulumi.StringOutput)
 }
 
-// The LockMode of the ADB cluster.
+// (String) The lock mode of the cluster.
 func (o GetClustersClusterOutput) LockMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.LockMode }).(pulumi.StringOutput)
 }
 
+// (String) The reason why the cluster is locked.
 func (o GetClustersClusterOutput) LockReason() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.LockReason }).(pulumi.StringOutput)
 }
 
+// (String) The maintenance window of the cluster.
 func (o GetClustersClusterOutput) MaintainTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.MaintainTime }).(pulumi.StringOutput)
 }
 
+// (String) The lock mode of the cluster.
 func (o GetClustersClusterOutput) Mode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.Mode }).(pulumi.StringOutput)
 }
 
-// The DBClusterNetworkType of the ADB cluster.
+// (String) The db cluster network type.
 func (o GetClustersClusterOutput) NetworkType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.NetworkType }).(pulumi.StringOutput)
 }
 
+// (String) The payment type of the resource.
 func (o GetClustersClusterOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.PaymentType }).(pulumi.StringOutput)
 }
 
+// (Int) The port that is used to access the cluster.
 func (o GetClustersClusterOutput) Port() pulumi.IntOutput {
 	return o.ApplyT(func(v GetClustersCluster) int { return v.Port }).(pulumi.IntOutput)
 }
 
+// (String) The ID of the ApsaraDB RDS instance from which data is synchronized to the cluster. This parameter is valid only for analytic instances.
 func (o GetClustersClusterOutput) RdsInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.RdsInstanceId }).(pulumi.StringOutput)
 }
 
-// Region ID the cluster belongs to.
+// (String) The region ID  of the resource.
 func (o GetClustersClusterOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.RegionId }).(pulumi.StringOutput)
 }
 
+// (String) The status of renewal.
 func (o GetClustersClusterOutput) RenewalStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.RenewalStatus }).(pulumi.StringOutput)
 }
 
+// The ID of the resource group.
 func (o GetClustersClusterOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
+// (List) List of IP addresses allowed to access all databases of an cluster.
 func (o GetClustersClusterOutput) SecurityIps() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetClustersCluster) []string { return v.SecurityIps }).(pulumi.StringArrayOutput)
 }
 
-// The status of the cluster. Valid values: `Preparing`, `Creating`, `Restoring`, `Running`, `Deleting`, `ClassChanging`, `NetAddressCreating`, `NetAddressDeleting`. For more information, see [Cluster status](https://www.alibabacloud.com/help/doc-detail/143075.htm).
+// The status of the resource. Valid values: `ClassChanging`, `Creating`, `Deleting`, `NetAddressCreating`, `NetAddressDeleting`, `Preparing`, `Restoring`, `Running`.
 func (o GetClustersClusterOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.Status }).(pulumi.StringOutput)
 }
 
+// (String) The specifications of storage resources in elastic mode. The resources are used for data read and write operations. The increase of resources can improve the read and write performance of your cluster.
 func (o GetClustersClusterOutput) StorageResource() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.StorageResource }).(pulumi.StringOutput)
 }
 
-// A mapping of tags to assign to the resource.
-// - Key: It can be up to 64 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It cannot be a null string.
-// - Value: It can be up to 128 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It can be a null string.
+// A map of tags assigned to the cluster.
 func (o GetClustersClusterOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetClustersCluster) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
+// (String) The vpc cloud instance id.
 func (o GetClustersClusterOutput) VpcCloudInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.VpcCloudInstanceId }).(pulumi.StringOutput)
 }
 
-// ID of the VPC the cluster belongs to.
+// (String) The vpc id.
 func (o GetClustersClusterOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.VpcId }).(pulumi.StringOutput)
 }
 
+// (String) The vswitch id.
 func (o GetClustersClusterOutput) VswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.VswitchId }).(pulumi.StringOutput)
 }
 
-// The ZoneId of the ADB cluster.
+// (String) The zone ID  of the resource.
 func (o GetClustersClusterOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.ZoneId }).(pulumi.StringOutput)
 }
@@ -720,9 +801,12 @@ func (o GetClustersClusterArrayOutput) Index(i pulumi.IntInput) GetClustersClust
 }
 
 type GetClustersClusterAvailableKernelVersion struct {
-	ExpireDate    string `pulumi:"expireDate"`
+	// (String) The maintenance expiration time of the version
+	ExpireDate string `pulumi:"expireDate"`
+	// (String) The minor version. Example: 3.1.9.
 	KernelVersion string `pulumi:"kernelVersion"`
-	ReleaseDate   string `pulumi:"releaseDate"`
+	// (String) The time when the minor version was released.
+	ReleaseDate string `pulumi:"releaseDate"`
 }
 
 // GetClustersClusterAvailableKernelVersionInput is an input type that accepts GetClustersClusterAvailableKernelVersionArgs and GetClustersClusterAvailableKernelVersionOutput values.
@@ -737,9 +821,12 @@ type GetClustersClusterAvailableKernelVersionInput interface {
 }
 
 type GetClustersClusterAvailableKernelVersionArgs struct {
-	ExpireDate    pulumi.StringInput `pulumi:"expireDate"`
+	// (String) The maintenance expiration time of the version
+	ExpireDate pulumi.StringInput `pulumi:"expireDate"`
+	// (String) The minor version. Example: 3.1.9.
 	KernelVersion pulumi.StringInput `pulumi:"kernelVersion"`
-	ReleaseDate   pulumi.StringInput `pulumi:"releaseDate"`
+	// (String) The time when the minor version was released.
+	ReleaseDate pulumi.StringInput `pulumi:"releaseDate"`
 }
 
 func (GetClustersClusterAvailableKernelVersionArgs) ElementType() reflect.Type {
@@ -793,14 +880,17 @@ func (o GetClustersClusterAvailableKernelVersionOutput) ToGetClustersClusterAvai
 	return o
 }
 
+// (String) The maintenance expiration time of the version
 func (o GetClustersClusterAvailableKernelVersionOutput) ExpireDate() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersClusterAvailableKernelVersion) string { return v.ExpireDate }).(pulumi.StringOutput)
 }
 
+// (String) The minor version. Example: 3.1.9.
 func (o GetClustersClusterAvailableKernelVersionOutput) KernelVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersClusterAvailableKernelVersion) string { return v.KernelVersion }).(pulumi.StringOutput)
 }
 
+// (String) The time when the minor version was released.
 func (o GetClustersClusterAvailableKernelVersionOutput) ReleaseDate() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersClusterAvailableKernelVersion) string { return v.ReleaseDate }).(pulumi.StringOutput)
 }
@@ -826,47 +916,47 @@ func (o GetClustersClusterAvailableKernelVersionArrayOutput) Index(i pulumi.IntI
 }
 
 type GetDBClusterLakeVersionsVersion struct {
-	// The name of the service.
+	// (String) The name of the service.
 	CommodityCode string `pulumi:"commodityCode"`
-	// The specifications of computing resources in elastic mode. The increase of resources can speed up queries.
+	// (String) The specifications of computing resources in elastic mode. The increase of resources can speed up queries.
 	ComputeResource string `pulumi:"computeResource"`
-	// The endpoint of the cluster.
+	// (String) The endpoint of the cluster.
 	ConnectionString string `pulumi:"connectionString"`
-	// The CreateTime of the ADB cluster.
+	// (String) The CreateTime of the ADB cluster.
 	CreateTime string `pulumi:"createTime"`
-	// The ID of the DBCluster.
+	// (String) The ID of the DBCluster.
 	DbClusterId string `pulumi:"dbClusterId"`
-	// The db cluster version.
+	// (String) The db cluster version.
 	DbClusterVersion string `pulumi:"dbClusterVersion"`
-	// The engine of the database.
+	// (String) The engine of the database.
 	Engine string `pulumi:"engine"`
-	// The engine version of the database.
+	// (String) The engine version of the database.
 	EngineVersion string `pulumi:"engineVersion"`
-	// The time when the cluster expires.
+	// (String) The time when the cluster expires.
 	ExpireTime string `pulumi:"expireTime"`
-	// Indicates whether the cluster has expired.
+	// (String) Indicates whether the cluster has expired.
 	Expired string `pulumi:"expired"`
-	// The ID of the DBCluster.
+	// (String) The ID of the DBCluster.
 	Id string `pulumi:"id"`
-	// The lock mode of the cluster.
+	// (String) The lock mode of the cluster.
 	LockMode string `pulumi:"lockMode"`
-	// The reason why the cluster is locked.
+	// (String) The reason why the cluster is locked.
 	LockReason string `pulumi:"lockReason"`
-	// The payment type of the resource.
+	// (String) The payment type of the resource.
 	PaymentType string `pulumi:"paymentType"`
-	// The port that is used to access the cluster.
+	// (String) The port that is used to access the cluster.
 	Port string `pulumi:"port"`
 	// The ID of the resource group.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
 	// The status of the resource. Valid values: `Preparing`, `Creating`, `Restoring`, `Running`, `Deleting`, `ClassChanging`, `NetAddressCreating`, `NetAddressDeleting`.
 	Status string `pulumi:"status"`
-	// The specifications of storage resources in elastic mode. The resources are used for data read and write operations.
+	// (String) The specifications of storage resources in elastic mode. The resources are used for data read and write operations.
 	StorageResource string `pulumi:"storageResource"`
-	// The vpc id.
+	// (String) The vpc id.
 	VpcId string `pulumi:"vpcId"`
-	// The vswitch id.
+	// (String) The vswitch id.
 	VswitchId string `pulumi:"vswitchId"`
-	// The zone ID  of the resource.
+	// (String) The zone ID  of the resource.
 	ZoneId string `pulumi:"zoneId"`
 }
 
@@ -882,47 +972,47 @@ type GetDBClusterLakeVersionsVersionInput interface {
 }
 
 type GetDBClusterLakeVersionsVersionArgs struct {
-	// The name of the service.
+	// (String) The name of the service.
 	CommodityCode pulumi.StringInput `pulumi:"commodityCode"`
-	// The specifications of computing resources in elastic mode. The increase of resources can speed up queries.
+	// (String) The specifications of computing resources in elastic mode. The increase of resources can speed up queries.
 	ComputeResource pulumi.StringInput `pulumi:"computeResource"`
-	// The endpoint of the cluster.
+	// (String) The endpoint of the cluster.
 	ConnectionString pulumi.StringInput `pulumi:"connectionString"`
-	// The CreateTime of the ADB cluster.
+	// (String) The CreateTime of the ADB cluster.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The ID of the DBCluster.
+	// (String) The ID of the DBCluster.
 	DbClusterId pulumi.StringInput `pulumi:"dbClusterId"`
-	// The db cluster version.
+	// (String) The db cluster version.
 	DbClusterVersion pulumi.StringInput `pulumi:"dbClusterVersion"`
-	// The engine of the database.
+	// (String) The engine of the database.
 	Engine pulumi.StringInput `pulumi:"engine"`
-	// The engine version of the database.
+	// (String) The engine version of the database.
 	EngineVersion pulumi.StringInput `pulumi:"engineVersion"`
-	// The time when the cluster expires.
+	// (String) The time when the cluster expires.
 	ExpireTime pulumi.StringInput `pulumi:"expireTime"`
-	// Indicates whether the cluster has expired.
+	// (String) Indicates whether the cluster has expired.
 	Expired pulumi.StringInput `pulumi:"expired"`
-	// The ID of the DBCluster.
+	// (String) The ID of the DBCluster.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The lock mode of the cluster.
+	// (String) The lock mode of the cluster.
 	LockMode pulumi.StringInput `pulumi:"lockMode"`
-	// The reason why the cluster is locked.
+	// (String) The reason why the cluster is locked.
 	LockReason pulumi.StringInput `pulumi:"lockReason"`
-	// The payment type of the resource.
+	// (String) The payment type of the resource.
 	PaymentType pulumi.StringInput `pulumi:"paymentType"`
-	// The port that is used to access the cluster.
+	// (String) The port that is used to access the cluster.
 	Port pulumi.StringInput `pulumi:"port"`
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
 	// The status of the resource. Valid values: `Preparing`, `Creating`, `Restoring`, `Running`, `Deleting`, `ClassChanging`, `NetAddressCreating`, `NetAddressDeleting`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The specifications of storage resources in elastic mode. The resources are used for data read and write operations.
+	// (String) The specifications of storage resources in elastic mode. The resources are used for data read and write operations.
 	StorageResource pulumi.StringInput `pulumi:"storageResource"`
-	// The vpc id.
+	// (String) The vpc id.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
-	// The vswitch id.
+	// (String) The vswitch id.
 	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
-	// The zone ID  of the resource.
+	// (String) The zone ID  of the resource.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
 }
 
@@ -977,77 +1067,77 @@ func (o GetDBClusterLakeVersionsVersionOutput) ToGetDBClusterLakeVersionsVersion
 	return o
 }
 
-// The name of the service.
+// (String) The name of the service.
 func (o GetDBClusterLakeVersionsVersionOutput) CommodityCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDBClusterLakeVersionsVersion) string { return v.CommodityCode }).(pulumi.StringOutput)
 }
 
-// The specifications of computing resources in elastic mode. The increase of resources can speed up queries.
+// (String) The specifications of computing resources in elastic mode. The increase of resources can speed up queries.
 func (o GetDBClusterLakeVersionsVersionOutput) ComputeResource() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDBClusterLakeVersionsVersion) string { return v.ComputeResource }).(pulumi.StringOutput)
 }
 
-// The endpoint of the cluster.
+// (String) The endpoint of the cluster.
 func (o GetDBClusterLakeVersionsVersionOutput) ConnectionString() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDBClusterLakeVersionsVersion) string { return v.ConnectionString }).(pulumi.StringOutput)
 }
 
-// The CreateTime of the ADB cluster.
+// (String) The CreateTime of the ADB cluster.
 func (o GetDBClusterLakeVersionsVersionOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDBClusterLakeVersionsVersion) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The ID of the DBCluster.
+// (String) The ID of the DBCluster.
 func (o GetDBClusterLakeVersionsVersionOutput) DbClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDBClusterLakeVersionsVersion) string { return v.DbClusterId }).(pulumi.StringOutput)
 }
 
-// The db cluster version.
+// (String) The db cluster version.
 func (o GetDBClusterLakeVersionsVersionOutput) DbClusterVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDBClusterLakeVersionsVersion) string { return v.DbClusterVersion }).(pulumi.StringOutput)
 }
 
-// The engine of the database.
+// (String) The engine of the database.
 func (o GetDBClusterLakeVersionsVersionOutput) Engine() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDBClusterLakeVersionsVersion) string { return v.Engine }).(pulumi.StringOutput)
 }
 
-// The engine version of the database.
+// (String) The engine version of the database.
 func (o GetDBClusterLakeVersionsVersionOutput) EngineVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDBClusterLakeVersionsVersion) string { return v.EngineVersion }).(pulumi.StringOutput)
 }
 
-// The time when the cluster expires.
+// (String) The time when the cluster expires.
 func (o GetDBClusterLakeVersionsVersionOutput) ExpireTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDBClusterLakeVersionsVersion) string { return v.ExpireTime }).(pulumi.StringOutput)
 }
 
-// Indicates whether the cluster has expired.
+// (String) Indicates whether the cluster has expired.
 func (o GetDBClusterLakeVersionsVersionOutput) Expired() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDBClusterLakeVersionsVersion) string { return v.Expired }).(pulumi.StringOutput)
 }
 
-// The ID of the DBCluster.
+// (String) The ID of the DBCluster.
 func (o GetDBClusterLakeVersionsVersionOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDBClusterLakeVersionsVersion) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The lock mode of the cluster.
+// (String) The lock mode of the cluster.
 func (o GetDBClusterLakeVersionsVersionOutput) LockMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDBClusterLakeVersionsVersion) string { return v.LockMode }).(pulumi.StringOutput)
 }
 
-// The reason why the cluster is locked.
+// (String) The reason why the cluster is locked.
 func (o GetDBClusterLakeVersionsVersionOutput) LockReason() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDBClusterLakeVersionsVersion) string { return v.LockReason }).(pulumi.StringOutput)
 }
 
-// The payment type of the resource.
+// (String) The payment type of the resource.
 func (o GetDBClusterLakeVersionsVersionOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDBClusterLakeVersionsVersion) string { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// The port that is used to access the cluster.
+// (String) The port that is used to access the cluster.
 func (o GetDBClusterLakeVersionsVersionOutput) Port() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDBClusterLakeVersionsVersion) string { return v.Port }).(pulumi.StringOutput)
 }
@@ -1062,22 +1152,22 @@ func (o GetDBClusterLakeVersionsVersionOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDBClusterLakeVersionsVersion) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The specifications of storage resources in elastic mode. The resources are used for data read and write operations.
+// (String) The specifications of storage resources in elastic mode. The resources are used for data read and write operations.
 func (o GetDBClusterLakeVersionsVersionOutput) StorageResource() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDBClusterLakeVersionsVersion) string { return v.StorageResource }).(pulumi.StringOutput)
 }
 
-// The vpc id.
+// (String) The vpc id.
 func (o GetDBClusterLakeVersionsVersionOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDBClusterLakeVersionsVersion) string { return v.VpcId }).(pulumi.StringOutput)
 }
 
-// The vswitch id.
+// (String) The vswitch id.
 func (o GetDBClusterLakeVersionsVersionOutput) VswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDBClusterLakeVersionsVersion) string { return v.VswitchId }).(pulumi.StringOutput)
 }
 
-// The zone ID  of the resource.
+// (String) The zone ID  of the resource.
 func (o GetDBClusterLakeVersionsVersionOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDBClusterLakeVersionsVersion) string { return v.ZoneId }).(pulumi.StringOutput)
 }
@@ -1103,95 +1193,95 @@ func (o GetDBClusterLakeVersionsVersionArrayOutput) Index(i pulumi.IntInput) Get
 }
 
 type GetDBClustersCluster struct {
-	// Auto-renewal period of an cluster, in the unit of the month.
+	// (Int) Auto-renewal period of an cluster, in the unit of the month.
 	AutoRenewPeriod int `pulumi:"autoRenewPeriod"`
 	// The minor versions to which you can update the current minor version of the cluster.
 	AvailableKernelVersions []GetDBClustersClusterAvailableKernelVersion `pulumi:"availableKernelVersions"`
-	// The payment type of the resource.
+	// (String) The payment type of the resource.
 	ChargeType string `pulumi:"chargeType"`
-	// The name of the service.
+	// (String) The name of the service.
 	CommodityCode string `pulumi:"commodityCode"`
-	// The specifications of computing resources in elastic mode. The increase of resources can speed up queries. AnalyticDB for MySQL automatically scales computing resources.
+	// (String) The specifications of computing resources in elastic mode. The increase of resources can speed up queries. AnalyticDB for MySQL automatically scales computing resources.
 	ComputeResource string `pulumi:"computeResource"`
-	// The endpoint of the cluster.
+	// (String) The endpoint of the cluster.
 	ConnectionString string `pulumi:"connectionString"`
-	// The CreateTime of the ADB cluster.
+	// (String) The CreateTime of the ADB cluster.
 	CreateTime string `pulumi:"createTime"`
-	// The db cluster category.
+	// (String) The db cluster category.
 	DbClusterCategory string `pulumi:"dbClusterCategory"`
-	// The db cluster id.
+	// (String) The db cluster id.
 	DbClusterId string `pulumi:"dbClusterId"`
-	// The db cluster network type.
+	// (String) The db cluster network type.
 	DbClusterNetworkType string `pulumi:"dbClusterNetworkType"`
-	// The db cluster type.
+	// (String) The db cluster type.
 	DbClusterType string `pulumi:"dbClusterType"`
-	// The db cluster version.
+	// (String) The db cluster version.
 	DbClusterVersion string `pulumi:"dbClusterVersion"`
-	// The db node class.
+	// (String) The db node class.
 	DbNodeClass string `pulumi:"dbNodeClass"`
-	// The db node count.
+	// (Int) The db node count.
 	DbNodeCount int `pulumi:"dbNodeCount"`
-	// The db node storage.
+	// (Int) The db node storage.
 	DbNodeStorage int `pulumi:"dbNodeStorage"`
 	// The description of DBCluster.
 	Description string `pulumi:"description"`
-	// The type of the disk.
+	// (String) The type of the disk.
 	DiskType string `pulumi:"diskType"`
-	// The ID of the data synchronization task in Data Transmission Service (DTS). This parameter is valid only for analytic instances.
+	// (String) The ID of the data synchronization task in Data Transmission Service (DTS). This parameter is valid only for analytic instances.
 	DtsJobId string `pulumi:"dtsJobId"`
-	// The elastic io resource.
+	// (Int) The elastic io resource.
 	ElasticIoResource int `pulumi:"elasticIoResource"`
-	// The engine of the database.
+	// (String) The engine of the database.
 	Engine string `pulumi:"engine"`
-	// The engine version of the database.
+	// (String) The engine version of the database.
 	EngineVersion string `pulumi:"engineVersion"`
-	// The number of nodes. The node resources are used for data computing in elastic mode.
+	// (String) The number of nodes. The node resources are used for data computing in elastic mode.
 	ExecutorCount string `pulumi:"executorCount"`
-	// The time when the cluster expires.
+	// (String) The time when the cluster expires.
 	ExpireTime string `pulumi:"expireTime"`
-	// Indicates whether the cluster has expired.
+	// (String) Indicates whether the cluster has expired.
 	Expired string `pulumi:"expired"`
-	// The ID of the DBCluster.
+	// (String) The ID of the DBCluster.
 	Id string `pulumi:"id"`
-	// The minor version. Example: 3.1.9.
+	// (String) The minor version. Example: 3.1.9.
 	KernelVersion string `pulumi:"kernelVersion"`
-	// The lock mode of the cluster.
+	// (String) The lock mode of the cluster.
 	LockMode string `pulumi:"lockMode"`
-	// The reason why the cluster is locked.
+	// (String) The reason why the cluster is locked.
 	LockReason string `pulumi:"lockReason"`
-	// The maintenance window of the cluster.
+	// (String) The maintenance window of the cluster.
 	MaintainTime string `pulumi:"maintainTime"`
-	// The lock mode of the cluster.
+	// (String) The lock mode of the cluster.
 	Mode string `pulumi:"mode"`
-	// The db cluster network type.
+	// (String) The db cluster network type.
 	NetworkType string `pulumi:"networkType"`
-	// The payment type of the resource.
+	// (String) The payment type of the resource.
 	PaymentType string `pulumi:"paymentType"`
-	// The port that is used to access the cluster.
+	// (Int) The port that is used to access the cluster.
 	Port int `pulumi:"port"`
-	// The ID of the ApsaraDB RDS instance from which data is synchronized to the cluster. This parameter is valid only for analytic instances.
+	// (String) The ID of the ApsaraDB RDS instance from which data is synchronized to the cluster. This parameter is valid only for analytic instances.
 	RdsInstanceId string `pulumi:"rdsInstanceId"`
-	// The region ID  of the resource.
+	// (String) The region ID  of the resource.
 	RegionId string `pulumi:"regionId"`
-	// The status of renewal.
+	// (String) The status of renewal.
 	RenewalStatus string `pulumi:"renewalStatus"`
 	// The ID of the resource group.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// List of IP addresses allowed to access all databases of an cluster.
+	// (List) List of IP addresses allowed to access all databases of an cluster.
 	SecurityIps []string `pulumi:"securityIps"`
-	// The status of the resource.
+	// The status of the resource. Valid values: `ClassChanging`, `Creating`, `Deleting`, `NetAddressCreating`, `NetAddressDeleting`, `Preparing`, `Restoring`, `Running`.
 	Status string `pulumi:"status"`
-	// The specifications of storage resources in elastic mode. The resources are used for data read and write operations. The increase of resources can improve the read and write performance of your cluster.
+	// (String) The specifications of storage resources in elastic mode. The resources are used for data read and write operations. The increase of resources can improve the read and write performance of your cluster.
 	StorageResource string `pulumi:"storageResource"`
 	// A map of tags assigned to the cluster.
 	Tags map[string]string `pulumi:"tags"`
-	// The vpc cloud instance id.
+	// (String) The vpc cloud instance id.
 	VpcCloudInstanceId string `pulumi:"vpcCloudInstanceId"`
-	// The vpc id.
+	// (String) The vpc id.
 	VpcId string `pulumi:"vpcId"`
-	// The vswitch id.
+	// (String) The vswitch id.
 	VswitchId string `pulumi:"vswitchId"`
-	// The zone ID  of the resource.
+	// (String) The zone ID  of the resource.
 	ZoneId string `pulumi:"zoneId"`
 }
 
@@ -1207,95 +1297,95 @@ type GetDBClustersClusterInput interface {
 }
 
 type GetDBClustersClusterArgs struct {
-	// Auto-renewal period of an cluster, in the unit of the month.
+	// (Int) Auto-renewal period of an cluster, in the unit of the month.
 	AutoRenewPeriod pulumi.IntInput `pulumi:"autoRenewPeriod"`
 	// The minor versions to which you can update the current minor version of the cluster.
 	AvailableKernelVersions GetDBClustersClusterAvailableKernelVersionArrayInput `pulumi:"availableKernelVersions"`
-	// The payment type of the resource.
+	// (String) The payment type of the resource.
 	ChargeType pulumi.StringInput `pulumi:"chargeType"`
-	// The name of the service.
+	// (String) The name of the service.
 	CommodityCode pulumi.StringInput `pulumi:"commodityCode"`
-	// The specifications of computing resources in elastic mode. The increase of resources can speed up queries. AnalyticDB for MySQL automatically scales computing resources.
+	// (String) The specifications of computing resources in elastic mode. The increase of resources can speed up queries. AnalyticDB for MySQL automatically scales computing resources.
 	ComputeResource pulumi.StringInput `pulumi:"computeResource"`
-	// The endpoint of the cluster.
+	// (String) The endpoint of the cluster.
 	ConnectionString pulumi.StringInput `pulumi:"connectionString"`
-	// The CreateTime of the ADB cluster.
+	// (String) The CreateTime of the ADB cluster.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The db cluster category.
+	// (String) The db cluster category.
 	DbClusterCategory pulumi.StringInput `pulumi:"dbClusterCategory"`
-	// The db cluster id.
+	// (String) The db cluster id.
 	DbClusterId pulumi.StringInput `pulumi:"dbClusterId"`
-	// The db cluster network type.
+	// (String) The db cluster network type.
 	DbClusterNetworkType pulumi.StringInput `pulumi:"dbClusterNetworkType"`
-	// The db cluster type.
+	// (String) The db cluster type.
 	DbClusterType pulumi.StringInput `pulumi:"dbClusterType"`
-	// The db cluster version.
+	// (String) The db cluster version.
 	DbClusterVersion pulumi.StringInput `pulumi:"dbClusterVersion"`
-	// The db node class.
+	// (String) The db node class.
 	DbNodeClass pulumi.StringInput `pulumi:"dbNodeClass"`
-	// The db node count.
+	// (Int) The db node count.
 	DbNodeCount pulumi.IntInput `pulumi:"dbNodeCount"`
-	// The db node storage.
+	// (Int) The db node storage.
 	DbNodeStorage pulumi.IntInput `pulumi:"dbNodeStorage"`
 	// The description of DBCluster.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The type of the disk.
+	// (String) The type of the disk.
 	DiskType pulumi.StringInput `pulumi:"diskType"`
-	// The ID of the data synchronization task in Data Transmission Service (DTS). This parameter is valid only for analytic instances.
+	// (String) The ID of the data synchronization task in Data Transmission Service (DTS). This parameter is valid only for analytic instances.
 	DtsJobId pulumi.StringInput `pulumi:"dtsJobId"`
-	// The elastic io resource.
+	// (Int) The elastic io resource.
 	ElasticIoResource pulumi.IntInput `pulumi:"elasticIoResource"`
-	// The engine of the database.
+	// (String) The engine of the database.
 	Engine pulumi.StringInput `pulumi:"engine"`
-	// The engine version of the database.
+	// (String) The engine version of the database.
 	EngineVersion pulumi.StringInput `pulumi:"engineVersion"`
-	// The number of nodes. The node resources are used for data computing in elastic mode.
+	// (String) The number of nodes. The node resources are used for data computing in elastic mode.
 	ExecutorCount pulumi.StringInput `pulumi:"executorCount"`
-	// The time when the cluster expires.
+	// (String) The time when the cluster expires.
 	ExpireTime pulumi.StringInput `pulumi:"expireTime"`
-	// Indicates whether the cluster has expired.
+	// (String) Indicates whether the cluster has expired.
 	Expired pulumi.StringInput `pulumi:"expired"`
-	// The ID of the DBCluster.
+	// (String) The ID of the DBCluster.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The minor version. Example: 3.1.9.
+	// (String) The minor version. Example: 3.1.9.
 	KernelVersion pulumi.StringInput `pulumi:"kernelVersion"`
-	// The lock mode of the cluster.
+	// (String) The lock mode of the cluster.
 	LockMode pulumi.StringInput `pulumi:"lockMode"`
-	// The reason why the cluster is locked.
+	// (String) The reason why the cluster is locked.
 	LockReason pulumi.StringInput `pulumi:"lockReason"`
-	// The maintenance window of the cluster.
+	// (String) The maintenance window of the cluster.
 	MaintainTime pulumi.StringInput `pulumi:"maintainTime"`
-	// The lock mode of the cluster.
+	// (String) The lock mode of the cluster.
 	Mode pulumi.StringInput `pulumi:"mode"`
-	// The db cluster network type.
+	// (String) The db cluster network type.
 	NetworkType pulumi.StringInput `pulumi:"networkType"`
-	// The payment type of the resource.
+	// (String) The payment type of the resource.
 	PaymentType pulumi.StringInput `pulumi:"paymentType"`
-	// The port that is used to access the cluster.
+	// (Int) The port that is used to access the cluster.
 	Port pulumi.IntInput `pulumi:"port"`
-	// The ID of the ApsaraDB RDS instance from which data is synchronized to the cluster. This parameter is valid only for analytic instances.
+	// (String) The ID of the ApsaraDB RDS instance from which data is synchronized to the cluster. This parameter is valid only for analytic instances.
 	RdsInstanceId pulumi.StringInput `pulumi:"rdsInstanceId"`
-	// The region ID  of the resource.
+	// (String) The region ID  of the resource.
 	RegionId pulumi.StringInput `pulumi:"regionId"`
-	// The status of renewal.
+	// (String) The status of renewal.
 	RenewalStatus pulumi.StringInput `pulumi:"renewalStatus"`
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// List of IP addresses allowed to access all databases of an cluster.
+	// (List) List of IP addresses allowed to access all databases of an cluster.
 	SecurityIps pulumi.StringArrayInput `pulumi:"securityIps"`
-	// The status of the resource.
+	// The status of the resource. Valid values: `ClassChanging`, `Creating`, `Deleting`, `NetAddressCreating`, `NetAddressDeleting`, `Preparing`, `Restoring`, `Running`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The specifications of storage resources in elastic mode. The resources are used for data read and write operations. The increase of resources can improve the read and write performance of your cluster.
+	// (String) The specifications of storage resources in elastic mode. The resources are used for data read and write operations. The increase of resources can improve the read and write performance of your cluster.
 	StorageResource pulumi.StringInput `pulumi:"storageResource"`
 	// A map of tags assigned to the cluster.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
-	// The vpc cloud instance id.
+	// (String) The vpc cloud instance id.
 	VpcCloudInstanceId pulumi.StringInput `pulumi:"vpcCloudInstanceId"`
-	// The vpc id.
+	// (String) The vpc id.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
-	// The vswitch id.
+	// (String) The vswitch id.
 	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
-	// The zone ID  of the resource.
+	// (String) The zone ID  of the resource.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
 }
 
@@ -1350,7 +1440,7 @@ func (o GetDBClustersClusterOutput) ToGetDBClustersClusterOutputWithContext(ctx 
 	return o
 }
 
-// Auto-renewal period of an cluster, in the unit of the month.
+// (Int) Auto-renewal period of an cluster, in the unit of the month.
 func (o GetDBClustersClusterOutput) AutoRenewPeriod() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDBClustersCluster) int { return v.AutoRenewPeriod }).(pulumi.IntOutput)
 }
@@ -1362,67 +1452,67 @@ func (o GetDBClustersClusterOutput) AvailableKernelVersions() GetDBClustersClust
 	}).(GetDBClustersClusterAvailableKernelVersionArrayOutput)
 }
 
-// The payment type of the resource.
+// (String) The payment type of the resource.
 func (o GetDBClustersClusterOutput) ChargeType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDBClustersCluster) string { return v.ChargeType }).(pulumi.StringOutput)
 }
 
-// The name of the service.
+// (String) The name of the service.
 func (o GetDBClustersClusterOutput) CommodityCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDBClustersCluster) string { return v.CommodityCode }).(pulumi.StringOutput)
 }
 
-// The specifications of computing resources in elastic mode. The increase of resources can speed up queries. AnalyticDB for MySQL automatically scales computing resources.
+// (String) The specifications of computing resources in elastic mode. The increase of resources can speed up queries. AnalyticDB for MySQL automatically scales computing resources.
 func (o GetDBClustersClusterOutput) ComputeResource() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDBClustersCluster) string { return v.ComputeResource }).(pulumi.StringOutput)
 }
 
-// The endpoint of the cluster.
+// (String) The endpoint of the cluster.
 func (o GetDBClustersClusterOutput) ConnectionString() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDBClustersCluster) string { return v.ConnectionString }).(pulumi.StringOutput)
 }
 
-// The CreateTime of the ADB cluster.
+// (String) The CreateTime of the ADB cluster.
 func (o GetDBClustersClusterOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDBClustersCluster) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The db cluster category.
+// (String) The db cluster category.
 func (o GetDBClustersClusterOutput) DbClusterCategory() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDBClustersCluster) string { return v.DbClusterCategory }).(pulumi.StringOutput)
 }
 
-// The db cluster id.
+// (String) The db cluster id.
 func (o GetDBClustersClusterOutput) DbClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDBClustersCluster) string { return v.DbClusterId }).(pulumi.StringOutput)
 }
 
-// The db cluster network type.
+// (String) The db cluster network type.
 func (o GetDBClustersClusterOutput) DbClusterNetworkType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDBClustersCluster) string { return v.DbClusterNetworkType }).(pulumi.StringOutput)
 }
 
-// The db cluster type.
+// (String) The db cluster type.
 func (o GetDBClustersClusterOutput) DbClusterType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDBClustersCluster) string { return v.DbClusterType }).(pulumi.StringOutput)
 }
 
-// The db cluster version.
+// (String) The db cluster version.
 func (o GetDBClustersClusterOutput) DbClusterVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDBClustersCluster) string { return v.DbClusterVersion }).(pulumi.StringOutput)
 }
 
-// The db node class.
+// (String) The db node class.
 func (o GetDBClustersClusterOutput) DbNodeClass() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDBClustersCluster) string { return v.DbNodeClass }).(pulumi.StringOutput)
 }
 
-// The db node count.
+// (Int) The db node count.
 func (o GetDBClustersClusterOutput) DbNodeCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDBClustersCluster) int { return v.DbNodeCount }).(pulumi.IntOutput)
 }
 
-// The db node storage.
+// (Int) The db node storage.
 func (o GetDBClustersClusterOutput) DbNodeStorage() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDBClustersCluster) int { return v.DbNodeStorage }).(pulumi.IntOutput)
 }
@@ -1432,102 +1522,102 @@ func (o GetDBClustersClusterOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDBClustersCluster) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The type of the disk.
+// (String) The type of the disk.
 func (o GetDBClustersClusterOutput) DiskType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDBClustersCluster) string { return v.DiskType }).(pulumi.StringOutput)
 }
 
-// The ID of the data synchronization task in Data Transmission Service (DTS). This parameter is valid only for analytic instances.
+// (String) The ID of the data synchronization task in Data Transmission Service (DTS). This parameter is valid only for analytic instances.
 func (o GetDBClustersClusterOutput) DtsJobId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDBClustersCluster) string { return v.DtsJobId }).(pulumi.StringOutput)
 }
 
-// The elastic io resource.
+// (Int) The elastic io resource.
 func (o GetDBClustersClusterOutput) ElasticIoResource() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDBClustersCluster) int { return v.ElasticIoResource }).(pulumi.IntOutput)
 }
 
-// The engine of the database.
+// (String) The engine of the database.
 func (o GetDBClustersClusterOutput) Engine() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDBClustersCluster) string { return v.Engine }).(pulumi.StringOutput)
 }
 
-// The engine version of the database.
+// (String) The engine version of the database.
 func (o GetDBClustersClusterOutput) EngineVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDBClustersCluster) string { return v.EngineVersion }).(pulumi.StringOutput)
 }
 
-// The number of nodes. The node resources are used for data computing in elastic mode.
+// (String) The number of nodes. The node resources are used for data computing in elastic mode.
 func (o GetDBClustersClusterOutput) ExecutorCount() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDBClustersCluster) string { return v.ExecutorCount }).(pulumi.StringOutput)
 }
 
-// The time when the cluster expires.
+// (String) The time when the cluster expires.
 func (o GetDBClustersClusterOutput) ExpireTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDBClustersCluster) string { return v.ExpireTime }).(pulumi.StringOutput)
 }
 
-// Indicates whether the cluster has expired.
+// (String) Indicates whether the cluster has expired.
 func (o GetDBClustersClusterOutput) Expired() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDBClustersCluster) string { return v.Expired }).(pulumi.StringOutput)
 }
 
-// The ID of the DBCluster.
+// (String) The ID of the DBCluster.
 func (o GetDBClustersClusterOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDBClustersCluster) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The minor version. Example: 3.1.9.
+// (String) The minor version. Example: 3.1.9.
 func (o GetDBClustersClusterOutput) KernelVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDBClustersCluster) string { return v.KernelVersion }).(pulumi.StringOutput)
 }
 
-// The lock mode of the cluster.
+// (String) The lock mode of the cluster.
 func (o GetDBClustersClusterOutput) LockMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDBClustersCluster) string { return v.LockMode }).(pulumi.StringOutput)
 }
 
-// The reason why the cluster is locked.
+// (String) The reason why the cluster is locked.
 func (o GetDBClustersClusterOutput) LockReason() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDBClustersCluster) string { return v.LockReason }).(pulumi.StringOutput)
 }
 
-// The maintenance window of the cluster.
+// (String) The maintenance window of the cluster.
 func (o GetDBClustersClusterOutput) MaintainTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDBClustersCluster) string { return v.MaintainTime }).(pulumi.StringOutput)
 }
 
-// The lock mode of the cluster.
+// (String) The lock mode of the cluster.
 func (o GetDBClustersClusterOutput) Mode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDBClustersCluster) string { return v.Mode }).(pulumi.StringOutput)
 }
 
-// The db cluster network type.
+// (String) The db cluster network type.
 func (o GetDBClustersClusterOutput) NetworkType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDBClustersCluster) string { return v.NetworkType }).(pulumi.StringOutput)
 }
 
-// The payment type of the resource.
+// (String) The payment type of the resource.
 func (o GetDBClustersClusterOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDBClustersCluster) string { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// The port that is used to access the cluster.
+// (Int) The port that is used to access the cluster.
 func (o GetDBClustersClusterOutput) Port() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDBClustersCluster) int { return v.Port }).(pulumi.IntOutput)
 }
 
-// The ID of the ApsaraDB RDS instance from which data is synchronized to the cluster. This parameter is valid only for analytic instances.
+// (String) The ID of the ApsaraDB RDS instance from which data is synchronized to the cluster. This parameter is valid only for analytic instances.
 func (o GetDBClustersClusterOutput) RdsInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDBClustersCluster) string { return v.RdsInstanceId }).(pulumi.StringOutput)
 }
 
-// The region ID  of the resource.
+// (String) The region ID  of the resource.
 func (o GetDBClustersClusterOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDBClustersCluster) string { return v.RegionId }).(pulumi.StringOutput)
 }
 
-// The status of renewal.
+// (String) The status of renewal.
 func (o GetDBClustersClusterOutput) RenewalStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDBClustersCluster) string { return v.RenewalStatus }).(pulumi.StringOutput)
 }
@@ -1537,17 +1627,17 @@ func (o GetDBClustersClusterOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDBClustersCluster) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// List of IP addresses allowed to access all databases of an cluster.
+// (List) List of IP addresses allowed to access all databases of an cluster.
 func (o GetDBClustersClusterOutput) SecurityIps() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDBClustersCluster) []string { return v.SecurityIps }).(pulumi.StringArrayOutput)
 }
 
-// The status of the resource.
+// The status of the resource. Valid values: `ClassChanging`, `Creating`, `Deleting`, `NetAddressCreating`, `NetAddressDeleting`, `Preparing`, `Restoring`, `Running`.
 func (o GetDBClustersClusterOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDBClustersCluster) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The specifications of storage resources in elastic mode. The resources are used for data read and write operations. The increase of resources can improve the read and write performance of your cluster.
+// (String) The specifications of storage resources in elastic mode. The resources are used for data read and write operations. The increase of resources can improve the read and write performance of your cluster.
 func (o GetDBClustersClusterOutput) StorageResource() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDBClustersCluster) string { return v.StorageResource }).(pulumi.StringOutput)
 }
@@ -1557,22 +1647,22 @@ func (o GetDBClustersClusterOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetDBClustersCluster) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The vpc cloud instance id.
+// (String) The vpc cloud instance id.
 func (o GetDBClustersClusterOutput) VpcCloudInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDBClustersCluster) string { return v.VpcCloudInstanceId }).(pulumi.StringOutput)
 }
 
-// The vpc id.
+// (String) The vpc id.
 func (o GetDBClustersClusterOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDBClustersCluster) string { return v.VpcId }).(pulumi.StringOutput)
 }
 
-// The vswitch id.
+// (String) The vswitch id.
 func (o GetDBClustersClusterOutput) VswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDBClustersCluster) string { return v.VswitchId }).(pulumi.StringOutput)
 }
 
-// The zone ID  of the resource.
+// (String) The zone ID  of the resource.
 func (o GetDBClustersClusterOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDBClustersCluster) string { return v.ZoneId }).(pulumi.StringOutput)
 }
@@ -1598,11 +1688,11 @@ func (o GetDBClustersClusterArrayOutput) Index(i pulumi.IntInput) GetDBClustersC
 }
 
 type GetDBClustersClusterAvailableKernelVersion struct {
-	// The maintenance expiration time of the version
+	// (String) The maintenance expiration time of the version
 	ExpireDate string `pulumi:"expireDate"`
-	// The minor version. Example: 3.1.9.
+	// (String) The minor version. Example: 3.1.9.
 	KernelVersion string `pulumi:"kernelVersion"`
-	// The time when the minor version was released.
+	// (String) The time when the minor version was released.
 	ReleaseDate string `pulumi:"releaseDate"`
 }
 
@@ -1618,11 +1708,11 @@ type GetDBClustersClusterAvailableKernelVersionInput interface {
 }
 
 type GetDBClustersClusterAvailableKernelVersionArgs struct {
-	// The maintenance expiration time of the version
+	// (String) The maintenance expiration time of the version
 	ExpireDate pulumi.StringInput `pulumi:"expireDate"`
-	// The minor version. Example: 3.1.9.
+	// (String) The minor version. Example: 3.1.9.
 	KernelVersion pulumi.StringInput `pulumi:"kernelVersion"`
-	// The time when the minor version was released.
+	// (String) The time when the minor version was released.
 	ReleaseDate pulumi.StringInput `pulumi:"releaseDate"`
 }
 
@@ -1677,17 +1767,17 @@ func (o GetDBClustersClusterAvailableKernelVersionOutput) ToGetDBClustersCluster
 	return o
 }
 
-// The maintenance expiration time of the version
+// (String) The maintenance expiration time of the version
 func (o GetDBClustersClusterAvailableKernelVersionOutput) ExpireDate() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDBClustersClusterAvailableKernelVersion) string { return v.ExpireDate }).(pulumi.StringOutput)
 }
 
-// The minor version. Example: 3.1.9.
+// (String) The minor version. Example: 3.1.9.
 func (o GetDBClustersClusterAvailableKernelVersionOutput) KernelVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDBClustersClusterAvailableKernelVersion) string { return v.KernelVersion }).(pulumi.StringOutput)
 }
 
-// The time when the minor version was released.
+// (String) The time when the minor version was released.
 func (o GetDBClustersClusterAvailableKernelVersionOutput) ReleaseDate() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDBClustersClusterAvailableKernelVersion) string { return v.ReleaseDate }).(pulumi.StringOutput)
 }
@@ -1713,22 +1803,22 @@ func (o GetDBClustersClusterAvailableKernelVersionArrayOutput) Index(i pulumi.In
 }
 
 type GetResourceGroupsGroup struct {
-	// Creation time.
+	// (String) Creation time.
 	CreateTime string `pulumi:"createTime"`
 	// DBClusterId
 	DbClusterId string `pulumi:"dbClusterId"`
 	// The name of the resource pool, which cannot exceed 64 bytes in length.
 	GroupName string `pulumi:"groupName"`
-	// Query type, value description:
+	// (String) Query type, value description:
 	// * **etl**: Batch query mode.
 	// * **interactive**: interactive Query mode
 	// * **default_type**: the default query mode.
 	GroupType string `pulumi:"groupType"`
-	// The `key` of the resource supplied above.The value is formulated as `<db_cluster_id>:<group_name>`.
+	// (String) The `key` of the resource supplied above.The value is formulated as `<db_cluster_id>:<group_name>`.
 	Id string `pulumi:"id"`
-	// The number of nodes. The default number of nodes is 0. The number of nodes must be less than or equal to the number of nodes whose resource name is USER_DEFAULT.
+	// (Int) The number of nodes. The default number of nodes is 0. The number of nodes must be less than or equal to the number of nodes whose resource name is USER_DEFAULT.
 	NodeNum int `pulumi:"nodeNum"`
-	// Binding User.
+	// (String) Binding User.
 	User string `pulumi:"user"`
 }
 
@@ -1744,22 +1834,22 @@ type GetResourceGroupsGroupInput interface {
 }
 
 type GetResourceGroupsGroupArgs struct {
-	// Creation time.
+	// (String) Creation time.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
 	// DBClusterId
 	DbClusterId pulumi.StringInput `pulumi:"dbClusterId"`
 	// The name of the resource pool, which cannot exceed 64 bytes in length.
 	GroupName pulumi.StringInput `pulumi:"groupName"`
-	// Query type, value description:
+	// (String) Query type, value description:
 	// * **etl**: Batch query mode.
 	// * **interactive**: interactive Query mode
 	// * **default_type**: the default query mode.
 	GroupType pulumi.StringInput `pulumi:"groupType"`
-	// The `key` of the resource supplied above.The value is formulated as `<db_cluster_id>:<group_name>`.
+	// (String) The `key` of the resource supplied above.The value is formulated as `<db_cluster_id>:<group_name>`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The number of nodes. The default number of nodes is 0. The number of nodes must be less than or equal to the number of nodes whose resource name is USER_DEFAULT.
+	// (Int) The number of nodes. The default number of nodes is 0. The number of nodes must be less than or equal to the number of nodes whose resource name is USER_DEFAULT.
 	NodeNum pulumi.IntInput `pulumi:"nodeNum"`
-	// Binding User.
+	// (String) Binding User.
 	User pulumi.StringInput `pulumi:"user"`
 }
 
@@ -1814,7 +1904,7 @@ func (o GetResourceGroupsGroupOutput) ToGetResourceGroupsGroupOutputWithContext(
 	return o
 }
 
-// Creation time.
+// (String) Creation time.
 func (o GetResourceGroupsGroupOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetResourceGroupsGroup) string { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -1829,7 +1919,7 @@ func (o GetResourceGroupsGroupOutput) GroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetResourceGroupsGroup) string { return v.GroupName }).(pulumi.StringOutput)
 }
 
-// Query type, value description:
+// (String) Query type, value description:
 // * **etl**: Batch query mode.
 // * **interactive**: interactive Query mode
 // * **default_type**: the default query mode.
@@ -1837,17 +1927,17 @@ func (o GetResourceGroupsGroupOutput) GroupType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetResourceGroupsGroup) string { return v.GroupType }).(pulumi.StringOutput)
 }
 
-// The `key` of the resource supplied above.The value is formulated as `<db_cluster_id>:<group_name>`.
+// (String) The `key` of the resource supplied above.The value is formulated as `<db_cluster_id>:<group_name>`.
 func (o GetResourceGroupsGroupOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetResourceGroupsGroup) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The number of nodes. The default number of nodes is 0. The number of nodes must be less than or equal to the number of nodes whose resource name is USER_DEFAULT.
+// (Int) The number of nodes. The default number of nodes is 0. The number of nodes must be less than or equal to the number of nodes whose resource name is USER_DEFAULT.
 func (o GetResourceGroupsGroupOutput) NodeNum() pulumi.IntOutput {
 	return o.ApplyT(func(v GetResourceGroupsGroup) int { return v.NodeNum }).(pulumi.IntOutput)
 }
 
-// Binding User.
+// (String) Binding User.
 func (o GetResourceGroupsGroupOutput) User() pulumi.StringOutput {
 	return o.ApplyT(func(v GetResourceGroupsGroup) string { return v.User }).(pulumi.StringOutput)
 }
@@ -1873,9 +1963,9 @@ func (o GetResourceGroupsGroupArrayOutput) Index(i pulumi.IntInput) GetResourceG
 }
 
 type GetZonesZone struct {
-	// ID of the zone.
+	// (String) ID of the zone.
 	Id string `pulumi:"id"`
-	// A list of zone ids in which the multi zone.
+	// (List) A list of zone ids in which the multi zone.
 	MultiZoneIds []string `pulumi:"multiZoneIds"`
 }
 
@@ -1891,9 +1981,9 @@ type GetZonesZoneInput interface {
 }
 
 type GetZonesZoneArgs struct {
-	// ID of the zone.
+	// (String) ID of the zone.
 	Id pulumi.StringInput `pulumi:"id"`
-	// A list of zone ids in which the multi zone.
+	// (List) A list of zone ids in which the multi zone.
 	MultiZoneIds pulumi.StringArrayInput `pulumi:"multiZoneIds"`
 }
 
@@ -1948,12 +2038,12 @@ func (o GetZonesZoneOutput) ToGetZonesZoneOutputWithContext(ctx context.Context)
 	return o
 }
 
-// ID of the zone.
+// (String) ID of the zone.
 func (o GetZonesZoneOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZonesZone) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of zone ids in which the multi zone.
+// (List) A list of zone ids in which the multi zone.
 func (o GetZonesZoneOutput) MultiZoneIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetZonesZone) []string { return v.MultiZoneIds }).(pulumi.StringArrayOutput)
 }

@@ -74,17 +74,17 @@ class GetAutoSnapShotPoliciesAutoSnapShotPolicyResult(dict):
                  status_detail: _builtins.str,
                  time_points: Sequence[_builtins.str]):
         """
-        :param _builtins.int applied_dbfs_number: The number of database file systems set by the automatic snapshot policy.
-        :param _builtins.str create_time: The creation time of the resource
-        :param _builtins.str id: The ID of the policy.
-        :param _builtins.str last_modified: Last modification time of automatic snapshot policy
-        :param _builtins.str policy_id: Automatic snapshot policy ID
-        :param _builtins.str policy_name: Automatic snapshot policy name
-        :param Sequence[_builtins.str] repeat_weekdays: A collection of automatic snapshots performed on several days of the week.
-        :param _builtins.int retention_days: Automatic snapshot retention days
-        :param _builtins.str status: Automatic snapshot policy status
-        :param _builtins.str status_detail: Automatic snapshot policy status details
-        :param Sequence[_builtins.str] time_points: The set of times at which the snapshot is taken on the day the automatic snapshot is executed.
+        :param _builtins.int applied_dbfs_number: (Int) The number of database file systems set by the automatic snapshot policy.
+        :param _builtins.str create_time: (String) The creation time of the resource
+        :param _builtins.str id: (String) The ID of the policy.
+        :param _builtins.str last_modified: (String) Last modification time of automatic snapshot policy
+        :param _builtins.str policy_id: (String) Automatic snapshot policy ID
+        :param _builtins.str policy_name: (String) Automatic snapshot policy name
+        :param Sequence[_builtins.str] repeat_weekdays: (List) A collection of automatic snapshots performed on several days of the week.
+        :param _builtins.int retention_days: (Int) Automatic snapshot retention days
+        :param _builtins.str status: (String) Automatic snapshot policy status
+        :param _builtins.str status_detail: (String) Automatic snapshot policy status details
+        :param Sequence[_builtins.str] time_points: (List) The set of times at which the snapshot is taken on the day the automatic snapshot is executed.
         """
         pulumi.set(__self__, "applied_dbfs_number", applied_dbfs_number)
         pulumi.set(__self__, "create_time", create_time)
@@ -102,7 +102,7 @@ class GetAutoSnapShotPoliciesAutoSnapShotPolicyResult(dict):
     @pulumi.getter(name="appliedDbfsNumber")
     def applied_dbfs_number(self) -> _builtins.int:
         """
-        The number of database file systems set by the automatic snapshot policy.
+        (Int) The number of database file systems set by the automatic snapshot policy.
         """
         return pulumi.get(self, "applied_dbfs_number")
 
@@ -110,7 +110,7 @@ class GetAutoSnapShotPoliciesAutoSnapShotPolicyResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -118,7 +118,7 @@ class GetAutoSnapShotPoliciesAutoSnapShotPolicyResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the policy.
+        (String) The ID of the policy.
         """
         return pulumi.get(self, "id")
 
@@ -126,7 +126,7 @@ class GetAutoSnapShotPoliciesAutoSnapShotPolicyResult(dict):
     @pulumi.getter(name="lastModified")
     def last_modified(self) -> _builtins.str:
         """
-        Last modification time of automatic snapshot policy
+        (String) Last modification time of automatic snapshot policy
         """
         return pulumi.get(self, "last_modified")
 
@@ -134,7 +134,7 @@ class GetAutoSnapShotPoliciesAutoSnapShotPolicyResult(dict):
     @pulumi.getter(name="policyId")
     def policy_id(self) -> _builtins.str:
         """
-        Automatic snapshot policy ID
+        (String) Automatic snapshot policy ID
         """
         return pulumi.get(self, "policy_id")
 
@@ -142,7 +142,7 @@ class GetAutoSnapShotPoliciesAutoSnapShotPolicyResult(dict):
     @pulumi.getter(name="policyName")
     def policy_name(self) -> _builtins.str:
         """
-        Automatic snapshot policy name
+        (String) Automatic snapshot policy name
         """
         return pulumi.get(self, "policy_name")
 
@@ -150,7 +150,7 @@ class GetAutoSnapShotPoliciesAutoSnapShotPolicyResult(dict):
     @pulumi.getter(name="repeatWeekdays")
     def repeat_weekdays(self) -> Sequence[_builtins.str]:
         """
-        A collection of automatic snapshots performed on several days of the week.
+        (List) A collection of automatic snapshots performed on several days of the week.
         """
         return pulumi.get(self, "repeat_weekdays")
 
@@ -158,7 +158,7 @@ class GetAutoSnapShotPoliciesAutoSnapShotPolicyResult(dict):
     @pulumi.getter(name="retentionDays")
     def retention_days(self) -> _builtins.int:
         """
-        Automatic snapshot retention days
+        (Int) Automatic snapshot retention days
         """
         return pulumi.get(self, "retention_days")
 
@@ -166,7 +166,7 @@ class GetAutoSnapShotPoliciesAutoSnapShotPolicyResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        Automatic snapshot policy status
+        (String) Automatic snapshot policy status
         """
         return pulumi.get(self, "status")
 
@@ -174,7 +174,7 @@ class GetAutoSnapShotPoliciesAutoSnapShotPolicyResult(dict):
     @pulumi.getter(name="statusDetail")
     def status_detail(self) -> _builtins.str:
         """
-        Automatic snapshot policy status details
+        (String) Automatic snapshot policy status details
         """
         return pulumi.get(self, "status_detail")
 
@@ -182,7 +182,7 @@ class GetAutoSnapShotPoliciesAutoSnapShotPolicyResult(dict):
     @pulumi.getter(name="timePoints")
     def time_points(self) -> Sequence[_builtins.str]:
         """
-        The set of times at which the snapshot is taken on the day the automatic snapshot is executed.
+        (List) The set of times at which the snapshot is taken on the day the automatic snapshot is executed.
         """
         return pulumi.get(self, "time_points")
 
@@ -208,23 +208,23 @@ class GetInstancesInstanceResult(dict):
                  status: _builtins.str,
                  zone_id: _builtins.str):
         """
-        :param _builtins.int attach_node_number: the number of nodes of the Database file system.
-        :param _builtins.str category: The type of the Database file system. Valid values: `standard`.
-        :param _builtins.str create_time: The create time of the Database file system.
-        :param _builtins.str dbfs_cluster_id: The cluster ID of the Database file system.
+        :param _builtins.int attach_node_number: (Int) the number of nodes of the Database file system.
+        :param _builtins.str category: (String) The type of the Database file system. Valid values: `standard`.
+        :param _builtins.str create_time: (String) The create time of the Database file system.
+        :param _builtins.str dbfs_cluster_id: (String) The cluster ID of the Database file system.
         :param Sequence['GetInstancesInstanceEcsListArgs'] ecs_lists: The collection of ECS instances mounted to the Database file system.
-        :param _builtins.bool enable_raid: Whether to create the Database file system in RAID way. Valid values : `true` anf `false`.
-        :param _builtins.bool encryption: Whether to encrypt the Database file system. Valid values: `true` and `false`.
-        :param _builtins.str id: The ID of the Instance.
-        :param _builtins.str instance_id: The ID of the Database File System
-        :param _builtins.str instance_name: The name of the Database file system.
-        :param _builtins.str kms_key_id: The KMS key ID of the Database file system used. This parameter is valid When `encryption` parameter is set to `true`.
-        :param _builtins.str payment_type: Thr payment type of the Database file system. Valid value: `PayAsYouGo`.
-        :param _builtins.str performance_level: The performance level of the Database file system. Valid values: `PL0`, `PL1`, `PL2`, `PL3`.
-        :param _builtins.str raid_stripe_unit_number: The number of strip . When `enable_raid` parameter is set to `true` will transfer. This parameter is valid When `enable_raid` parameter is set to `true`.
-        :param _builtins.int size: The size Of the Database file system. Unit: GiB.
-        :param _builtins.str status: The status of the Database file system.
-        :param _builtins.str zone_id: The Zone ID of the Database file system.
+        :param _builtins.bool enable_raid: (Bool) Whether to create the Database file system in RAID way. Valid values : `true` anf `false`.
+        :param _builtins.bool encryption: (Bool) Whether to encrypt the Database file system. Valid values: `true` and `false`.
+        :param _builtins.str id: (String) The ID of the Instance.
+        :param _builtins.str instance_id: (String) The ID of the Database File System
+        :param _builtins.str instance_name: (String) The name of the Database file system.
+        :param _builtins.str kms_key_id: (String) The KMS key ID of the Database file system used. This parameter is valid When `encryption` parameter is set to `true`.
+        :param _builtins.str payment_type: (String) Thr payment type of the Database file system. Valid value: `PayAsYouGo`.
+        :param _builtins.str performance_level: (String) The performance level of the Database file system. Valid values: `PL0`, `PL1`, `PL2`, `PL3`.
+        :param _builtins.str raid_stripe_unit_number: (String) The number of strip . When `enable_raid` parameter is set to `true` will transfer. This parameter is valid When `enable_raid` parameter is set to `true`.
+        :param _builtins.int size: (Int) The size Of the Database file system. Unit: GiB.
+        :param _builtins.str status: Database file system state. Valid values: `attached`, `attaching`, `creating`, `deleted`, `deleting`, `detaching`, `resizing`, `snapshotting`, `unattached`, `upgrading`.
+        :param _builtins.str zone_id: (String) The Zone ID of the Database file system.
         """
         pulumi.set(__self__, "attach_node_number", attach_node_number)
         pulumi.set(__self__, "category", category)
@@ -248,7 +248,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="attachNodeNumber")
     def attach_node_number(self) -> _builtins.int:
         """
-        the number of nodes of the Database file system.
+        (Int) the number of nodes of the Database file system.
         """
         return pulumi.get(self, "attach_node_number")
 
@@ -256,7 +256,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def category(self) -> _builtins.str:
         """
-        The type of the Database file system. Valid values: `standard`.
+        (String) The type of the Database file system. Valid values: `standard`.
         """
         return pulumi.get(self, "category")
 
@@ -264,7 +264,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The create time of the Database file system.
+        (String) The create time of the Database file system.
         """
         return pulumi.get(self, "create_time")
 
@@ -272,7 +272,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="dbfsClusterId")
     def dbfs_cluster_id(self) -> _builtins.str:
         """
-        The cluster ID of the Database file system.
+        (String) The cluster ID of the Database file system.
         """
         return pulumi.get(self, "dbfs_cluster_id")
 
@@ -288,7 +288,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="enableRaid")
     def enable_raid(self) -> _builtins.bool:
         """
-        Whether to create the Database file system in RAID way. Valid values : `true` anf `false`.
+        (Bool) Whether to create the Database file system in RAID way. Valid values : `true` anf `false`.
         """
         return pulumi.get(self, "enable_raid")
 
@@ -296,7 +296,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def encryption(self) -> _builtins.bool:
         """
-        Whether to encrypt the Database file system. Valid values: `true` and `false`.
+        (Bool) Whether to encrypt the Database file system. Valid values: `true` and `false`.
         """
         return pulumi.get(self, "encryption")
 
@@ -304,7 +304,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Instance.
+        (String) The ID of the Instance.
         """
         return pulumi.get(self, "id")
 
@@ -312,7 +312,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        The ID of the Database File System
+        (String) The ID of the Database File System
         """
         return pulumi.get(self, "instance_id")
 
@@ -320,7 +320,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="instanceName")
     def instance_name(self) -> _builtins.str:
         """
-        The name of the Database file system.
+        (String) The name of the Database file system.
         """
         return pulumi.get(self, "instance_name")
 
@@ -328,7 +328,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="kmsKeyId")
     def kms_key_id(self) -> _builtins.str:
         """
-        The KMS key ID of the Database file system used. This parameter is valid When `encryption` parameter is set to `true`.
+        (String) The KMS key ID of the Database file system used. This parameter is valid When `encryption` parameter is set to `true`.
         """
         return pulumi.get(self, "kms_key_id")
 
@@ -336,7 +336,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> _builtins.str:
         """
-        Thr payment type of the Database file system. Valid value: `PayAsYouGo`.
+        (String) Thr payment type of the Database file system. Valid value: `PayAsYouGo`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -344,7 +344,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="performanceLevel")
     def performance_level(self) -> _builtins.str:
         """
-        The performance level of the Database file system. Valid values: `PL0`, `PL1`, `PL2`, `PL3`.
+        (String) The performance level of the Database file system. Valid values: `PL0`, `PL1`, `PL2`, `PL3`.
         """
         return pulumi.get(self, "performance_level")
 
@@ -352,7 +352,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="raidStripeUnitNumber")
     def raid_stripe_unit_number(self) -> _builtins.str:
         """
-        The number of strip . When `enable_raid` parameter is set to `true` will transfer. This parameter is valid When `enable_raid` parameter is set to `true`.
+        (String) The number of strip . When `enable_raid` parameter is set to `true` will transfer. This parameter is valid When `enable_raid` parameter is set to `true`.
         """
         return pulumi.get(self, "raid_stripe_unit_number")
 
@@ -360,7 +360,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def size(self) -> _builtins.int:
         """
-        The size Of the Database file system. Unit: GiB.
+        (Int) The size Of the Database file system. Unit: GiB.
         """
         return pulumi.get(self, "size")
 
@@ -368,7 +368,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the Database file system.
+        Database file system state. Valid values: `attached`, `attaching`, `creating`, `deleted`, `deleting`, `detaching`, `resizing`, `snapshotting`, `unattached`, `upgrading`.
         """
         return pulumi.get(self, "status")
 
@@ -376,7 +376,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> _builtins.str:
         """
-        The Zone ID of the Database file system.
+        (String) The Zone ID of the Database file system.
         """
         return pulumi.get(self, "zone_id")
 
@@ -386,7 +386,7 @@ class GetInstancesInstanceEcsListResult(dict):
     def __init__(__self__, *,
                  ecs_id: _builtins.str):
         """
-        :param _builtins.str ecs_id: The ID of the ECS instance.
+        :param _builtins.str ecs_id: (String) The ID of the ECS instance.
         """
         pulumi.set(__self__, "ecs_id", ecs_id)
 
@@ -394,7 +394,7 @@ class GetInstancesInstanceEcsListResult(dict):
     @pulumi.getter(name="ecsId")
     def ecs_id(self) -> _builtins.str:
         """
-        The ID of the ECS instance.
+        (String) The ID of the ECS instance.
         """
         return pulumi.get(self, "ecs_id")
 
@@ -417,20 +417,20 @@ class GetSnapshotsSnapshotResult(dict):
                  source_fs_size: _builtins.int,
                  status: _builtins.str):
         """
-        :param _builtins.str category: The type of the Snapshot.
-        :param _builtins.str create_time: The creation time of the snapshot.
-        :param _builtins.str description: The description of the snapshot.
-        :param _builtins.str id: The ID of the Snapshot.
-        :param _builtins.str instance_id: The ID of the database file system.
-        :param _builtins.str last_modified_time: The last modification time of the snapshot.
-        :param _builtins.str progress: The progress of the snapshot.
-        :param _builtins.int remain_time: The remaining completion time of the snapshot being created, in seconds.
-        :param _builtins.int retention_days: The retention days of the snapshot.
-        :param _builtins.str snapshot_id: The ID of the snapshot.
-        :param _builtins.str snapshot_name: The name of the snapshot.
-        :param _builtins.str snapshot_type: The creation of the snapshot.
-        :param _builtins.int source_fs_size: Source database file system capacity.
-        :param _builtins.str status: The status of the snapshot. Possible values: `progressing`, `accomplished`, `failed`.
+        :param _builtins.str category: (String) The type of the Snapshot.
+        :param _builtins.str create_time: (String) The creation time of the snapshot.
+        :param _builtins.str description: (String) The description of the snapshot.
+        :param _builtins.str id: (String) The ID of the Snapshot.
+        :param _builtins.str instance_id: (String) The ID of the database file system.
+        :param _builtins.str last_modified_time: (String) The last modification time of the snapshot.
+        :param _builtins.str progress: (String) The progress of the snapshot.
+        :param _builtins.int remain_time: (Int) The remaining completion time of the snapshot being created, in seconds.
+        :param _builtins.int retention_days: (Int) The retention days of the snapshot.
+        :param _builtins.str snapshot_id: (String) The ID of the snapshot.
+        :param _builtins.str snapshot_name: (String) The name of the snapshot.
+        :param _builtins.str snapshot_type: (String) The creation of the snapshot.
+        :param _builtins.int source_fs_size: (Int) Source database file system capacity.
+        :param _builtins.str status: The status of the snapshot. Valid values: `accomplished`, `failed`, `progressing`.
         """
         pulumi.set(__self__, "category", category)
         pulumi.set(__self__, "create_time", create_time)
@@ -451,7 +451,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter
     def category(self) -> _builtins.str:
         """
-        The type of the Snapshot.
+        (String) The type of the Snapshot.
         """
         return pulumi.get(self, "category")
 
@@ -459,7 +459,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of the snapshot.
+        (String) The creation time of the snapshot.
         """
         return pulumi.get(self, "create_time")
 
@@ -467,7 +467,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the snapshot.
+        (String) The description of the snapshot.
         """
         return pulumi.get(self, "description")
 
@@ -475,7 +475,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Snapshot.
+        (String) The ID of the Snapshot.
         """
         return pulumi.get(self, "id")
 
@@ -483,7 +483,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        The ID of the database file system.
+        (String) The ID of the database file system.
         """
         return pulumi.get(self, "instance_id")
 
@@ -491,7 +491,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="lastModifiedTime")
     def last_modified_time(self) -> _builtins.str:
         """
-        The last modification time of the snapshot.
+        (String) The last modification time of the snapshot.
         """
         return pulumi.get(self, "last_modified_time")
 
@@ -499,7 +499,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter
     def progress(self) -> _builtins.str:
         """
-        The progress of the snapshot.
+        (String) The progress of the snapshot.
         """
         return pulumi.get(self, "progress")
 
@@ -507,7 +507,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="remainTime")
     def remain_time(self) -> _builtins.int:
         """
-        The remaining completion time of the snapshot being created, in seconds.
+        (Int) The remaining completion time of the snapshot being created, in seconds.
         """
         return pulumi.get(self, "remain_time")
 
@@ -515,7 +515,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="retentionDays")
     def retention_days(self) -> _builtins.int:
         """
-        The retention days of the snapshot.
+        (Int) The retention days of the snapshot.
         """
         return pulumi.get(self, "retention_days")
 
@@ -523,7 +523,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="snapshotId")
     def snapshot_id(self) -> _builtins.str:
         """
-        The ID of the snapshot.
+        (String) The ID of the snapshot.
         """
         return pulumi.get(self, "snapshot_id")
 
@@ -531,7 +531,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="snapshotName")
     def snapshot_name(self) -> _builtins.str:
         """
-        The name of the snapshot.
+        (String) The name of the snapshot.
         """
         return pulumi.get(self, "snapshot_name")
 
@@ -539,7 +539,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="snapshotType")
     def snapshot_type(self) -> _builtins.str:
         """
-        The creation of the snapshot.
+        (String) The creation of the snapshot.
         """
         return pulumi.get(self, "snapshot_type")
 
@@ -547,7 +547,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="sourceFsSize")
     def source_fs_size(self) -> _builtins.int:
         """
-        Source database file system capacity.
+        (Int) Source database file system capacity.
         """
         return pulumi.get(self, "source_fs_size")
 
@@ -555,7 +555,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the snapshot. Possible values: `progressing`, `accomplished`, `failed`.
+        The status of the snapshot. Valid values: `accomplished`, `failed`, `progressing`.
         """
         return pulumi.get(self, "status")
 

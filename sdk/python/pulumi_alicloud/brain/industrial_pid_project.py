@@ -155,7 +155,7 @@ class IndustrialPidProject(pulumi.CustomResource):
 
         example = alicloud.brain.IndustrialPidProject("example",
             pid_organization_id="3e74e684-cbb5-xxxx",
-            pid_project_name="tf-testAcc")
+            pid_project_name="tf-example")
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -198,7 +198,7 @@ class IndustrialPidProject(pulumi.CustomResource):
 
         example = alicloud.brain.IndustrialPidProject("example",
             pid_organization_id="3e74e684-cbb5-xxxx",
-            pid_project_name="tf-testAcc")
+            pid_project_name="tf-example")
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES

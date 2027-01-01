@@ -12,37 +12,37 @@ import java.util.Objects;
 @CustomType
 public final class GetAddonReleasesRelease {
     /**
-     * @return The name of the add-on.
+     * @return (String) The name of the add-on.
      * 
      */
     private String addonName;
     /**
-     * @return The name of the Addon Release.
+     * @return (String) The name of the Addon Release.
      * 
      */
     private String addonReleaseName;
     /**
-     * @return The version of the add-on.
+     * @return (String) The version of the add-on.
      * 
      */
     private String addonVersion;
     /**
-     * @return The number of alert rules.
+     * @return (Int) The number of alert rules.
      * 
      */
     private Integer alertRuleCount;
     /**
-     * @return The language.
+     * @return (String) The language.
      * 
      */
     private String aliyunLang;
     /**
-     * @return The time when the add-on was created.
+     * @return (String) The time when the add-on was created.
      * 
      */
     private String createTime;
     /**
-     * @return The number of dashboards.
+     * @return (Int) The number of dashboards.
      * 
      */
     private Integer dashboardCount;
@@ -52,66 +52,66 @@ public final class GetAddonReleasesRelease {
      */
     private String environmentId;
     /**
-     * @return The number of exporters.
+     * @return (Int) The number of exporters.
      * 
      */
     private Integer exporterCount;
     /**
-     * @return The ID of the Addon Release. It formats as `&lt;environment_id&gt;:&lt;addon_release_name&gt;`.
+     * @return (String) The ID of the Addon Release. It formats as `&lt;environment_id&gt;:&lt;addon_release_name&gt;`.
      * 
      */
     private String id;
     /**
-     * @return The region ID.
+     * @return (String) The region ID.
      * 
      */
     private String regionId;
 
     private GetAddonReleasesRelease() {}
     /**
-     * @return The name of the add-on.
+     * @return (String) The name of the add-on.
      * 
      */
     public String addonName() {
         return this.addonName;
     }
     /**
-     * @return The name of the Addon Release.
+     * @return (String) The name of the Addon Release.
      * 
      */
     public String addonReleaseName() {
         return this.addonReleaseName;
     }
     /**
-     * @return The version of the add-on.
+     * @return (String) The version of the add-on.
      * 
      */
     public String addonVersion() {
         return this.addonVersion;
     }
     /**
-     * @return The number of alert rules.
+     * @return (Int) The number of alert rules.
      * 
      */
     public Integer alertRuleCount() {
         return this.alertRuleCount;
     }
     /**
-     * @return The language.
+     * @return (String) The language.
      * 
      */
     public String aliyunLang() {
         return this.aliyunLang;
     }
     /**
-     * @return The time when the add-on was created.
+     * @return (String) The time when the add-on was created.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The number of dashboards.
+     * @return (Int) The number of dashboards.
      * 
      */
     public Integer dashboardCount() {
@@ -125,21 +125,21 @@ public final class GetAddonReleasesRelease {
         return this.environmentId;
     }
     /**
-     * @return The number of exporters.
+     * @return (Int) The number of exporters.
      * 
      */
     public Integer exporterCount() {
         return this.exporterCount;
     }
     /**
-     * @return The ID of the Addon Release. It formats as `&lt;environment_id&gt;:&lt;addon_release_name&gt;`.
+     * @return (String) The ID of the Addon Release. It formats as `&lt;environment_id&gt;:&lt;addon_release_name&gt;`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The region ID.
+     * @return (String) The region ID.
      * 
      */
     public String regionId() {

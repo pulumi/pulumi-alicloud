@@ -54,7 +54,7 @@ class GetFunctionsResult:
     @pulumi.getter
     def functions(self) -> Sequence['outputs.GetFunctionsFunctionResult']:
         """
-        A list of functions. Each element contains the following attributes:
+        A list of functions.
         """
         return pulumi.get(self, "functions")
 
@@ -70,7 +70,7 @@ class GetFunctionsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of functions ids.
+        (List) A list of functions ids.
         """
         return pulumi.get(self, "ids")
 
@@ -83,7 +83,7 @@ class GetFunctionsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of functions names.
+        (List) A list of functions names.
         """
         return pulumi.get(self, "names")
 
@@ -120,6 +120,8 @@ def get_functions(ids: Optional[Sequence[_builtins.str]] = None,
                   opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetFunctionsResult:
     """
     This data source provides the Function Compute functions of the current Alibaba Cloud user.
+
+    > **NOTE:** Available since v1.17.0.
 
     ## Example Usage
 
@@ -161,6 +163,8 @@ def get_functions_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_built
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFunctionsResult]:
     """
     This data source provides the Function Compute functions of the current Alibaba Cloud user.
+
+    > **NOTE:** Available since v1.17.0.
 
     ## Example Usage
 

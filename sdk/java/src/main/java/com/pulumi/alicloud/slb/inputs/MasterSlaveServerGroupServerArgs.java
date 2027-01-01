@@ -18,6 +18,21 @@ public final class MasterSlaveServerGroupServerArgs extends com.pulumi.resources
     public static final MasterSlaveServerGroupServerArgs Empty = new MasterSlaveServerGroupServerArgs();
 
     /**
+     * The description of the backend server. It must be 1 to 80 characters in length and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.) and underscores (_). Available since v2.4.0.
+     * 
+     */
+    @Import(name="description")
+    private @Nullable Output<String> description;
+
+    /**
+     * @return The description of the backend server. It must be 1 to 80 characters in length and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.) and underscores (_). Available since v2.4.0.
+     * 
+     */
+    public Optional<Output<String>> description() {
+        return Optional.ofNullable(this.description);
+    }
+
+    /**
      * The port used by the backend server. Valid value range: [1-65535].
      * 
      */
@@ -33,14 +48,14 @@ public final class MasterSlaveServerGroupServerArgs extends com.pulumi.resources
     }
 
     /**
-     * A list backend server ID (ECS instance ID).
+     * A backend server ID (ECS instance ID, ENI ID or ECI container group ID).
      * 
      */
     @Import(name="serverId", required=true)
     private Output<String> serverId;
 
     /**
-     * @return A list backend server ID (ECS instance ID).
+     * @return A backend server ID (ECS instance ID, ENI ID or ECI container group ID).
      * 
      */
     public Output<String> serverId() {
@@ -48,14 +63,14 @@ public final class MasterSlaveServerGroupServerArgs extends com.pulumi.resources
     }
 
     /**
-     * The server type of the backend server. Valid value Master, Slave.
+     * The server type of the backend server. Valid value Master, Slave. Valid values: `Master`, `Slave`.
      * 
      */
     @Import(name="serverType")
     private @Nullable Output<String> serverType;
 
     /**
-     * @return The server type of the backend server. Valid value Master, Slave.
+     * @return The server type of the backend server. Valid value Master, Slave. Valid values: `Master`, `Slave`.
      * 
      */
     public Optional<Output<String>> serverType() {
@@ -63,14 +78,14 @@ public final class MasterSlaveServerGroupServerArgs extends com.pulumi.resources
     }
 
     /**
-     * Type of the backend server. Valid value ecs, eni. Default to eni.
+     * Type of the backend server. Valid value ecs, eni, eci. Default to `ecs`. Valid values: `eni`, `ecs`, `eci`.
      * 
      */
     @Import(name="type")
     private @Nullable Output<String> type;
 
     /**
-     * @return Type of the backend server. Valid value ecs, eni. Default to eni.
+     * @return Type of the backend server. Valid value ecs, eni, eci. Default to `ecs`. Valid values: `eni`, `ecs`, `eci`.
      * 
      */
     public Optional<Output<String>> type() {
@@ -78,14 +93,14 @@ public final class MasterSlaveServerGroupServerArgs extends com.pulumi.resources
     }
 
     /**
-     * Weight of the backend server. Valid value range: [0-100]. Default to 100.
+     * Weight of the backend server. Valid value range: [0-100]. Default to `100`.
      * 
      */
     @Import(name="weight")
     private @Nullable Output<Integer> weight;
 
     /**
-     * @return Weight of the backend server. Valid value range: [0-100]. Default to 100.
+     * @return Weight of the backend server. Valid value range: [0-100]. Default to `100`.
      * 
      */
     public Optional<Output<Integer>> weight() {
@@ -95,6 +110,7 @@ public final class MasterSlaveServerGroupServerArgs extends com.pulumi.resources
     private MasterSlaveServerGroupServerArgs() {}
 
     private MasterSlaveServerGroupServerArgs(MasterSlaveServerGroupServerArgs $) {
+        this.description = $.description;
         this.port = $.port;
         this.serverId = $.serverId;
         this.serverType = $.serverType;
@@ -121,6 +137,27 @@ public final class MasterSlaveServerGroupServerArgs extends com.pulumi.resources
         }
 
         /**
+         * @param description The description of the backend server. It must be 1 to 80 characters in length and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.) and underscores (_). Available since v2.4.0.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder description(@Nullable Output<String> description) {
+            $.description = description;
+            return this;
+        }
+
+        /**
+         * @param description The description of the backend server. It must be 1 to 80 characters in length and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.) and underscores (_). Available since v2.4.0.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder description(String description) {
+            return description(Output.of(description));
+        }
+
+        /**
          * @param port The port used by the backend server. Valid value range: [1-65535].
          * 
          * @return builder
@@ -142,7 +179,7 @@ public final class MasterSlaveServerGroupServerArgs extends com.pulumi.resources
         }
 
         /**
-         * @param serverId A list backend server ID (ECS instance ID).
+         * @param serverId A backend server ID (ECS instance ID, ENI ID or ECI container group ID).
          * 
          * @return builder
          * 
@@ -153,7 +190,7 @@ public final class MasterSlaveServerGroupServerArgs extends com.pulumi.resources
         }
 
         /**
-         * @param serverId A list backend server ID (ECS instance ID).
+         * @param serverId A backend server ID (ECS instance ID, ENI ID or ECI container group ID).
          * 
          * @return builder
          * 
@@ -163,7 +200,7 @@ public final class MasterSlaveServerGroupServerArgs extends com.pulumi.resources
         }
 
         /**
-         * @param serverType The server type of the backend server. Valid value Master, Slave.
+         * @param serverType The server type of the backend server. Valid value Master, Slave. Valid values: `Master`, `Slave`.
          * 
          * @return builder
          * 
@@ -174,7 +211,7 @@ public final class MasterSlaveServerGroupServerArgs extends com.pulumi.resources
         }
 
         /**
-         * @param serverType The server type of the backend server. Valid value Master, Slave.
+         * @param serverType The server type of the backend server. Valid value Master, Slave. Valid values: `Master`, `Slave`.
          * 
          * @return builder
          * 
@@ -184,7 +221,7 @@ public final class MasterSlaveServerGroupServerArgs extends com.pulumi.resources
         }
 
         /**
-         * @param type Type of the backend server. Valid value ecs, eni. Default to eni.
+         * @param type Type of the backend server. Valid value ecs, eni, eci. Default to `ecs`. Valid values: `eni`, `ecs`, `eci`.
          * 
          * @return builder
          * 
@@ -195,7 +232,7 @@ public final class MasterSlaveServerGroupServerArgs extends com.pulumi.resources
         }
 
         /**
-         * @param type Type of the backend server. Valid value ecs, eni. Default to eni.
+         * @param type Type of the backend server. Valid value ecs, eni, eci. Default to `ecs`. Valid values: `eni`, `ecs`, `eci`.
          * 
          * @return builder
          * 
@@ -205,7 +242,7 @@ public final class MasterSlaveServerGroupServerArgs extends com.pulumi.resources
         }
 
         /**
-         * @param weight Weight of the backend server. Valid value range: [0-100]. Default to 100.
+         * @param weight Weight of the backend server. Valid value range: [0-100]. Default to `100`.
          * 
          * @return builder
          * 
@@ -216,7 +253,7 @@ public final class MasterSlaveServerGroupServerArgs extends com.pulumi.resources
         }
 
         /**
-         * @param weight Weight of the backend server. Valid value range: [0-100]. Default to 100.
+         * @param weight Weight of the backend server. Valid value range: [0-100]. Default to `100`.
          * 
          * @return builder
          * 

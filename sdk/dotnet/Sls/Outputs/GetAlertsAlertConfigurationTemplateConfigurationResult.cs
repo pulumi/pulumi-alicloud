@@ -14,27 +14,27 @@ namespace Pulumi.AliCloud.Sls.Outputs
     public sealed class GetAlertsAlertConfigurationTemplateConfigurationResult
     {
         /// <summary>
-        /// Template Annotations.
+        /// (Map) Template Annotations.
         /// </summary>
         public readonly ImmutableDictionary<string, string> Annotations;
         /// <summary>
-        /// Template Language.
+        /// (String) Template Language.
         /// </summary>
         public readonly string Lang;
         /// <summary>
-        /// Template ID.
+        /// (String) Template ID.
         /// </summary>
         public readonly string TemplateId;
         /// <summary>
-        /// Template Variables.
+        /// (Map) Template Variables.
         /// </summary>
         public readonly ImmutableDictionary<string, string> Tokens;
         /// <summary>
-        /// Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
+        /// (String) Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
         /// </summary>
         public readonly string Type;
         /// <summary>
-        /// Fixed as 2.0.
+        /// (String) Template Version.
         /// </summary>
         public readonly string Version;
 

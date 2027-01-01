@@ -16,9 +16,17 @@ public final class GetInstancesArgs extends com.pulumi.resources.InvokeArgs {
 
     public static final GetInstancesArgs Empty = new GetInstancesArgs();
 
+    /**
+     * The type of the domain name.
+     * 
+     */
     @Import(name="domainType")
     private @Nullable Output<String> domainType;
 
+    /**
+     * @return The type of the domain name.
+     * 
+     */
     public Optional<Output<String>> domainType() {
         return Optional.ofNullable(this.domainType);
     }
@@ -38,9 +46,17 @@ public final class GetInstancesArgs extends com.pulumi.resources.InvokeArgs {
         return Optional.ofNullable(this.ids);
     }
 
+    /**
+     * The language of the user.
+     * 
+     */
     @Import(name="lang")
     private @Nullable Output<String> lang;
 
+    /**
+     * @return The language of the user.
+     * 
+     */
     public Optional<Output<String>> lang() {
         return Optional.ofNullable(this.lang);
     }
@@ -60,9 +76,17 @@ public final class GetInstancesArgs extends com.pulumi.resources.InvokeArgs {
         return Optional.ofNullable(this.outputFile);
     }
 
+    /**
+     * The IP address of the user client.
+     * 
+     */
     @Import(name="userClientIp")
     private @Nullable Output<String> userClientIp;
 
+    /**
+     * @return The IP address of the user client.
+     * 
+     */
     public Optional<Output<String>> userClientIp() {
         return Optional.ofNullable(this.userClientIp);
     }
@@ -95,11 +119,23 @@ public final class GetInstancesArgs extends com.pulumi.resources.InvokeArgs {
             $ = new GetInstancesArgs(Objects.requireNonNull(defaults));
         }
 
+        /**
+         * @param domainType The type of the domain name.
+         * 
+         * @return builder
+         * 
+         */
         public Builder domainType(@Nullable Output<String> domainType) {
             $.domainType = domainType;
             return this;
         }
 
+        /**
+         * @param domainType The type of the domain name.
+         * 
+         * @return builder
+         * 
+         */
         public Builder domainType(String domainType) {
             return domainType(Output.of(domainType));
         }
@@ -135,11 +171,23 @@ public final class GetInstancesArgs extends com.pulumi.resources.InvokeArgs {
             return ids(List.of(ids));
         }
 
+        /**
+         * @param lang The language of the user.
+         * 
+         * @return builder
+         * 
+         */
         public Builder lang(@Nullable Output<String> lang) {
             $.lang = lang;
             return this;
         }
 
+        /**
+         * @param lang The language of the user.
+         * 
+         * @return builder
+         * 
+         */
         public Builder lang(String lang) {
             return lang(Output.of(lang));
         }
@@ -165,11 +213,23 @@ public final class GetInstancesArgs extends com.pulumi.resources.InvokeArgs {
             return outputFile(Output.of(outputFile));
         }
 
+        /**
+         * @param userClientIp The IP address of the user client.
+         * 
+         * @return builder
+         * 
+         */
         public Builder userClientIp(@Nullable Output<String> userClientIp) {
             $.userClientIp = userClientIp;
             return this;
         }
 
+        /**
+         * @param userClientIp The IP address of the user client.
+         * 
+         * @return builder
+         * 
+         */
         public Builder userClientIp(String userClientIp) {
             return userClientIp(Output.of(userClientIp));
         }

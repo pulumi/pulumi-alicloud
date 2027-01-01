@@ -32,7 +32,7 @@ class ScheduleArgs:
         :param pulumi.Input[_builtins.str] flow_name: The name of the flow bound to the time-based schedule you want to create.
         :param pulumi.Input[_builtins.str] schedule_name: The name of the time-based schedule to be created.
         :param pulumi.Input[_builtins.str] description: The description of the time-based schedule to be created.
-        :param pulumi.Input[_builtins.bool] enable: Specifies whether to enable the time-based schedule you want to create. Valid values: `false`, `true`.
+        :param pulumi.Input[_builtins.bool] enable: Specifies whether to enable the time-based schedule you want to create. Valid values: `false`, `true`. Default Value: `true`.
         :param pulumi.Input[_builtins.str] payload: The trigger message of the time-based schedule to be created. It must be in JSON object format.
         """
         pulumi.set(__self__, "cron_expression", cron_expression)
@@ -97,7 +97,7 @@ class ScheduleArgs:
     @pulumi.getter
     def enable(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether to enable the time-based schedule you want to create. Valid values: `false`, `true`.
+        Specifies whether to enable the time-based schedule you want to create. Valid values: `false`, `true`. Default Value: `true`.
         """
         return pulumi.get(self, "enable")
 
@@ -134,11 +134,11 @@ class _ScheduleState:
 
         :param pulumi.Input[_builtins.str] cron_expression: The CRON expression of the time-based schedule to be created.
         :param pulumi.Input[_builtins.str] description: The description of the time-based schedule to be created.
-        :param pulumi.Input[_builtins.bool] enable: Specifies whether to enable the time-based schedule you want to create. Valid values: `false`, `true`.
+        :param pulumi.Input[_builtins.bool] enable: Specifies whether to enable the time-based schedule you want to create. Valid values: `false`, `true`. Default Value: `true`.
         :param pulumi.Input[_builtins.str] flow_name: The name of the flow bound to the time-based schedule you want to create.
-        :param pulumi.Input[_builtins.str] last_modified_time: The time when the time-based schedule was last updated.
+        :param pulumi.Input[_builtins.str] last_modified_time: (String) The time when the time-based schedule was last updated.
         :param pulumi.Input[_builtins.str] payload: The trigger message of the time-based schedule to be created. It must be in JSON object format.
-        :param pulumi.Input[_builtins.str] schedule_id: The ID of the time-based schedule.
+        :param pulumi.Input[_builtins.str] schedule_id: (String) The ID of the time-based schedule.
         :param pulumi.Input[_builtins.str] schedule_name: The name of the time-based schedule to be created.
         """
         if cron_expression is not None:
@@ -186,7 +186,7 @@ class _ScheduleState:
     @pulumi.getter
     def enable(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether to enable the time-based schedule you want to create. Valid values: `false`, `true`.
+        Specifies whether to enable the time-based schedule you want to create. Valid values: `false`, `true`. Default Value: `true`.
         """
         return pulumi.get(self, "enable")
 
@@ -210,7 +210,7 @@ class _ScheduleState:
     @pulumi.getter(name="lastModifiedTime")
     def last_modified_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the time-based schedule was last updated.
+        (String) The time when the time-based schedule was last updated.
         """
         return pulumi.get(self, "last_modified_time")
 
@@ -234,7 +234,7 @@ class _ScheduleState:
     @pulumi.getter(name="scheduleId")
     def schedule_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the time-based schedule.
+        (String) The ID of the time-based schedule.
         """
         return pulumi.get(self, "schedule_id")
 
@@ -284,11 +284,11 @@ class Schedule(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
 
         example = alicloud.fnf.Flow("example",
-            definition=\"\"\"  version: v1beta1
-          type: flow
-          steps:
-            - type: pass
-              name: helloworld
+            definition=\"\"\"version: v1beta1
+        type: flow
+        steps:
+          - type: pass
+            name: helloworld
         \"\"\",
             description="tf-exampleFnFFlow983041",
             name="tf-exampleSchedule",
@@ -317,7 +317,7 @@ class Schedule(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] cron_expression: The CRON expression of the time-based schedule to be created.
         :param pulumi.Input[_builtins.str] description: The description of the time-based schedule to be created.
-        :param pulumi.Input[_builtins.bool] enable: Specifies whether to enable the time-based schedule you want to create. Valid values: `false`, `true`.
+        :param pulumi.Input[_builtins.bool] enable: Specifies whether to enable the time-based schedule you want to create. Valid values: `false`, `true`. Default Value: `true`.
         :param pulumi.Input[_builtins.str] flow_name: The name of the flow bound to the time-based schedule you want to create.
         :param pulumi.Input[_builtins.str] payload: The trigger message of the time-based schedule to be created. It must be in JSON object format.
         :param pulumi.Input[_builtins.str] schedule_name: The name of the time-based schedule to be created.
@@ -344,11 +344,11 @@ class Schedule(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
 
         example = alicloud.fnf.Flow("example",
-            definition=\"\"\"  version: v1beta1
-          type: flow
-          steps:
-            - type: pass
-              name: helloworld
+            definition=\"\"\"version: v1beta1
+        type: flow
+        steps:
+          - type: pass
+            name: helloworld
         \"\"\",
             description="tf-exampleFnFFlow983041",
             name="tf-exampleSchedule",
@@ -444,11 +444,11 @@ class Schedule(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] cron_expression: The CRON expression of the time-based schedule to be created.
         :param pulumi.Input[_builtins.str] description: The description of the time-based schedule to be created.
-        :param pulumi.Input[_builtins.bool] enable: Specifies whether to enable the time-based schedule you want to create. Valid values: `false`, `true`.
+        :param pulumi.Input[_builtins.bool] enable: Specifies whether to enable the time-based schedule you want to create. Valid values: `false`, `true`. Default Value: `true`.
         :param pulumi.Input[_builtins.str] flow_name: The name of the flow bound to the time-based schedule you want to create.
-        :param pulumi.Input[_builtins.str] last_modified_time: The time when the time-based schedule was last updated.
+        :param pulumi.Input[_builtins.str] last_modified_time: (String) The time when the time-based schedule was last updated.
         :param pulumi.Input[_builtins.str] payload: The trigger message of the time-based schedule to be created. It must be in JSON object format.
-        :param pulumi.Input[_builtins.str] schedule_id: The ID of the time-based schedule.
+        :param pulumi.Input[_builtins.str] schedule_id: (String) The ID of the time-based schedule.
         :param pulumi.Input[_builtins.str] schedule_name: The name of the time-based schedule to be created.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -507,7 +507,7 @@ class Schedule(pulumi.CustomResource):
     @pulumi.getter
     def enable(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Specifies whether to enable the time-based schedule you want to create. Valid values: `false`, `true`.
+        Specifies whether to enable the time-based schedule you want to create. Valid values: `false`, `true`. Default Value: `true`.
         """
         return pulumi.get(self, "enable")
 
@@ -523,7 +523,7 @@ class Schedule(pulumi.CustomResource):
     @pulumi.getter(name="lastModifiedTime")
     def last_modified_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when the time-based schedule was last updated.
+        (String) The time when the time-based schedule was last updated.
         """
         return pulumi.get(self, "last_modified_time")
 
@@ -539,7 +539,7 @@ class Schedule(pulumi.CustomResource):
     @pulumi.getter(name="scheduleId")
     def schedule_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the time-based schedule.
+        (String) The ID of the time-based schedule.
         """
         return pulumi.get(self, "schedule_id")
 

@@ -123,14 +123,14 @@ public class MetricStore extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.autoSplit);
     }
     /**
-     * The time when the MetricStore was created.
+     * (Int) The time when the MetricStore was created.
      * 
      */
     @Export(name="createTime", refs={Integer.class}, tree="[0]")
     private Output<Integer> createTime;
 
     /**
-     * @return The time when the MetricStore was created.
+     * @return (Int) The time when the MetricStore was created.
      * 
      */
     public Output<Integer> createTime() {
@@ -179,14 +179,14 @@ public class MetricStore extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.infrequentAccessTtl);
     }
     /**
-     * The time when the MetricStore was last modified.
+     * (Int) The time when the MetricStore was last modified.
      * 
      */
     @Export(name="lastModifyTime", refs={Integer.class}, tree="[0]")
     private Output<Integer> lastModifyTime;
 
     /**
-     * @return The time when the MetricStore was last modified.
+     * @return (Int) The time when the MetricStore was last modified.
      * 
      */
     public Output<Integer> lastModifyTime() {

@@ -28,22 +28,27 @@ namespace Pulumi.AliCloud.Cen
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     // Create a cen flowlog resource and use it to publish a route entry pointing to an ECS.
+    ///     // Create a flow log for a CEN Enterprise Edition transit router and store its logs in an SLS project and Logstore.
     ///     var @default = new AliCloud.Cen.Instance("default", new()
     ///     {
-    ///         Name = "my-cen",
+    ///         CenInstanceName = "my-cen",
+    ///     });
+    /// 
+    ///     var defaultTransitRouter = new AliCloud.Cen.TransitRouter("default", new()
+    ///     {
+    ///         CenId = @default.Id,
     ///     });
     /// 
     ///     var defaultProject = new AliCloud.Log.Project("default", new()
     ///     {
-    ///         Name = "sls-for-flowlog",
+    ///         ProjectName = "sls-for-flowlog",
     ///         Description = "create by terraform",
     ///     });
     /// 
     ///     var defaultStore = new AliCloud.Log.Store("default", new()
     ///     {
-    ///         Project = defaultProject.Name,
-    ///         Name = "sls-for-flowlog",
+    ///         ProjectName = defaultProject.ProjectName,
+    ///         LogstoreName = "sls-for-flowlog",
     ///         RetentionPeriod = 3650,
     ///         ShardCount = 3,
     ///         AutoSplit = true,
@@ -55,12 +60,17 @@ namespace Pulumi.AliCloud.Cen
     ///     {
     ///         FlowLogName = "my-flowlog",
     ///         CenId = @default.Id,
-    ///         ProjectName = defaultProject.Name,
-    ///         LogStoreName = defaultStore.Name,
+    ///         TransitRouterId = defaultTransitRouter.TransitRouterId,
+    ///         ProjectName = defaultProject.ProjectName,
+    ///         LogStoreName = defaultStore.LogstoreName,
+    ///         Interval = 600,
+    ///         LogFormatString = "${srcaddr}${dstaddr}${bytes}",
     ///     });
     /// 
     /// });
     /// ```
+    /// 
+    /// The example sets `LogFormatString` to record only the `Srcaddr`, `Dstaddr` and `Bytes` fields. If you set this argument, the value must start with `${srcaddr}${dstaddr}${bytes}`, and you can append more fields after this prefix. If you omit the argument, the flow log records all default fields, but the provider reads the server-side value back into state; because the argument is ForceNew, the resulting difference on a later plan would replace the flow log. Set the argument explicitly, as the example does, to avoid that. Each placeholder in this value must be written as `$${...}`.
     /// 
     /// 📚 Need more examples? VIEW MORE EXAMPLES
     /// 
@@ -82,7 +92,7 @@ namespace Pulumi.AliCloud.Cen
         public Output<string> CenId { get; private set; } = null!;
 
         /// <summary>
-        /// CreateTime
+        /// (String) CreateTime
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -100,7 +110,7 @@ namespace Pulumi.AliCloud.Cen
         public Output<string?> FlowLogName { get; private set; } = null!;
 
         /// <summary>
-        /// The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or **600 * *. Default value: **600 * *.
+        /// The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or `600`. The default value is `600`.
         /// </summary>
         [Output("interval")]
         public Output<int?> Interval { get; private set; } = null!;
@@ -124,7 +134,7 @@ namespace Pulumi.AliCloud.Cen
         public Output<string> ProjectName { get; private set; } = null!;
 
         /// <summary>
-        /// region id
+        /// (String) region id
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
@@ -132,7 +142,7 @@ namespace Pulumi.AliCloud.Cen
         /// <summary>
         /// The status of the flow log. Valid values:
         /// - `Active`: started.
-        /// - `InActive`: not started.
+        /// - `Inactive`: not started.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -222,7 +232,7 @@ namespace Pulumi.AliCloud.Cen
         public Input<string>? FlowLogName { get; set; }
 
         /// <summary>
-        /// The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or **600 * *. Default value: **600 * *.
+        /// The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or `600`. The default value is `600`.
         /// </summary>
         [Input("interval")]
         public Input<int>? Interval { get; set; }
@@ -248,7 +258,7 @@ namespace Pulumi.AliCloud.Cen
         /// <summary>
         /// The status of the flow log. Valid values:
         /// - `Active`: started.
-        /// - `InActive`: not started.
+        /// - `Inactive`: not started.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -294,7 +304,7 @@ namespace Pulumi.AliCloud.Cen
         public Input<string>? CenId { get; set; }
 
         /// <summary>
-        /// CreateTime
+        /// (String) CreateTime
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -312,7 +322,7 @@ namespace Pulumi.AliCloud.Cen
         public Input<string>? FlowLogName { get; set; }
 
         /// <summary>
-        /// The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or **600 * *. Default value: **600 * *.
+        /// The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or `600`. The default value is `600`.
         /// </summary>
         [Input("interval")]
         public Input<int>? Interval { get; set; }
@@ -336,7 +346,7 @@ namespace Pulumi.AliCloud.Cen
         public Input<string>? ProjectName { get; set; }
 
         /// <summary>
-        /// region id
+        /// (String) region id
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
@@ -344,7 +354,7 @@ namespace Pulumi.AliCloud.Cen
         /// <summary>
         /// The status of the flow log. Valid values:
         /// - `Active`: started.
-        /// - `InActive`: not started.
+        /// - `Inactive`: not started.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

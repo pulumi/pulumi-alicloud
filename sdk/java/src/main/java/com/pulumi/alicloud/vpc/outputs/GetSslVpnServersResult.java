@@ -20,24 +20,24 @@ public final class GetSslVpnServersResult {
      */
     private String id;
     /**
-     * @return A list of SSL-VPN server IDs.
+     * @return (List) A list of SSL-VPN server IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of SSL-VPN server names.
+     * @return (List) A list of SSL-VPN server names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return A list of SSL-VPN servers. Each element contains the following attributes:
+     * @return A list of SSL-VPN servers.
      * 
      */
     private List<GetSslVpnServersServer> servers;
     /**
-     * @return The ID of the VPN gateway instance.
+     * @return (String) The ID of the VPN gateway instance.
      * 
      */
     private @Nullable String vpnGatewayId;
@@ -51,7 +51,7 @@ public final class GetSslVpnServersResult {
         return this.id;
     }
     /**
-     * @return A list of SSL-VPN server IDs.
+     * @return (List) A list of SSL-VPN server IDs.
      * 
      */
     public List<String> ids() {
@@ -61,7 +61,7 @@ public final class GetSslVpnServersResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of SSL-VPN server names.
+     * @return (List) A list of SSL-VPN server names.
      * 
      */
     public List<String> names() {
@@ -71,14 +71,14 @@ public final class GetSslVpnServersResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of SSL-VPN servers. Each element contains the following attributes:
+     * @return A list of SSL-VPN servers.
      * 
      */
     public List<GetSslVpnServersServer> servers() {
         return this.servers;
     }
     /**
-     * @return The ID of the VPN gateway instance.
+     * @return (String) The ID of the VPN gateway instance.
      * 
      */
     public Optional<String> vpnGatewayId() {

@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Eci.Outputs
     public sealed class GetContainerGroupsGroupContainerEnvironmentVarResult
     {
         /// <summary>
-        /// The name of the variable.
+        /// (String) The name of the variable.
         /// </summary>
         public readonly string Key;
         /// <summary>
-        /// The value of the variable.
+        /// (String) The value of the variable.
         /// </summary>
         public readonly string Value;
 

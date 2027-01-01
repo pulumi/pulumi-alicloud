@@ -14,31 +14,31 @@ namespace Pulumi.AliCloud.Ess.Outputs
     public sealed class GetScalingConfigurationsConfigurationInstancePatternInfoResult
     {
         /// <summary>
-        /// Architecture N of instance type N. Valid values: X86, Heterogeneous, BareMetal, Arm, SuperComputeCluster.
+        /// (List) Architecture N of instance type N. Valid values: `X86`, `Heterogeneous`, `BareMetal`, `Arm`, `SuperComputeCluster`.
         /// </summary>
         public readonly ImmutableArray<string> Architectures;
         /// <summary>
-        /// Specifies whether to include burstable instance types.  Valid values: Exclude, Include, Required.
+        /// (String) Specifies whether to include burstable instance types.  Valid values: `Exclude`, `Include`, `Required`.
         /// </summary>
         public readonly string BurstablePerformance;
         /// <summary>
-        /// The number of vCPUs that are specified for an instance type in instancePatternInfo.
+        /// (Int) The number of vCPUs that are specified for an instance type in instancePatternInfo.
         /// </summary>
         public readonly int Cores;
         /// <summary>
-        /// Instance type N that you want to exclude. You can use wildcard characters, such as an asterisk (*), to exclude an instance type or an instance family.
+        /// (List) Instance type N that you want to exclude. You can use wildcard characters, such as an asterisk (*), to exclude an instance type or an instance family.
         /// </summary>
         public readonly ImmutableArray<string> ExcludedInstanceTypes;
         /// <summary>
-        /// The instance family level in instancePatternInfo.
+        /// (String) The instance family level in instancePatternInfo.
         /// </summary>
         public readonly string InstanceFamilyLevel;
         /// <summary>
-        /// The maximum hourly price for a pay-as-you-go instance or a preemptible instance in instancePatternInfo.
+        /// (Float) The maximum hourly price for a pay-as-you-go instance or a preemptible instance in instancePatternInfo.
         /// </summary>
         public readonly double MaxPrice;
         /// <summary>
-        /// The memory size that is specified for an instance type in instancePatternInfo.
+        /// (Float) The memory size that is specified for an instance type in instancePatternInfo.
         /// </summary>
         public readonly double Memory;
 

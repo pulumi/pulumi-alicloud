@@ -70,7 +70,7 @@ class GetClustersResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of cluster IDs.
+        (List) A list of cluster IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -88,7 +88,7 @@ class GetClustersResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of cluster names.
+        (List) A list of cluster names.
         """
         return pulumi.get(self, "names")
 
@@ -121,7 +121,7 @@ def get_clusters(ids: Optional[Sequence[_builtins.str]] = None,
     """
     This data source provides a list of EDAS clusters in an Alibaba Cloud account according to the specified filters.
 
-    > **NOTE:** Available in 1.82.0+
+    > **NOTE:** Available since v1.82.0+.
 
     ## Example Usage
 
@@ -165,7 +165,7 @@ def get_clusters_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builti
     """
     This data source provides a list of EDAS clusters in an Alibaba Cloud account according to the specified filters.
 
-    > **NOTE:** Available in 1.82.0+
+    > **NOTE:** Available since v1.82.0+.
 
     ## Example Usage
 

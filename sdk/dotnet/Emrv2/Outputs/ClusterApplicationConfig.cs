@@ -34,7 +34,7 @@ namespace Pulumi.AliCloud.Emrv2.Outputs
         /// </summary>
         public readonly string ConfigItemValue;
         /// <summary>
-        /// The configuration scope of emr cluster. Supported value: CLUSTER or NODEGROUP.
+        /// The configuration scope of emr cluster. Valid values: `CLUSTER`, `NODE_GROUP`.
         /// </summary>
         public readonly string? ConfigScope;
         /// <summary>

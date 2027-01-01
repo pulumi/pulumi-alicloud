@@ -13,6 +13,8 @@ import * as utilities from "../utilities";
  *
  * > **NOTE:** Available since v1.213.0.
  *
+ * > **NOTE:** Destroying a `Subscription` instance fails with an error since v2.1.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
+ *
  * ## Example Usage
  *
  * Basic Usage
@@ -112,11 +114,13 @@ export class Instance extends pulumi.CustomResource {
      * Whether to pay automatically. The default value is true. Value:
      * - true: automatic payment
      * - false: only generate orders, not pay
+     *
      * > **NOTE:**  The default value is true. If the balance of your payment method is insufficient, you can set the parameter AutoPay to false, and an unpaid order will be generated. You can log in to the user Center to pay by yourself.
      */
     declare public readonly autoPay: pulumi.Output<boolean | undefined>;
     /**
      * Instance low-frequency storage space. Unit: GB.
+     *
      * > **NOTE:**  PayAsYouGo (PostPaid) instances ignore this parameter.
      */
     declare public readonly coldStorageSize: pulumi.Output<number | undefined>;
@@ -128,11 +132,12 @@ export class Instance extends pulumi.CustomResource {
      * - 64 core 256 GB (number of compute nodes: 4)
      * - 96 core 384 GB (number of computing nodes: 6)
      * - 128 core 512 GB (number of compute nodes: 8)
+     *
      * > **NOTE:** Just fill in the audit number. Please submit a work order application for purchasing 1024 or above specifications. Shared instance types do not need to specify specifications. The specification of - 8 core 32GB (number of computing nodes: 1) is only for experience use and cannot be used for production.
      */
     declare public readonly cpu: pulumi.Output<number>;
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -161,11 +166,11 @@ export class Instance extends pulumi.CustomResource {
     declare public readonly instanceName: pulumi.Output<string>;
     /**
      * The instance type. Value:
-     * - Standard: Universal.
-     * - Follower: Read-only slave instance.
-     * - Warehouse: calculation group type.
-     * - Shared: Shared.
-     * - Serverless: (Available since v1.259.0) Serverless.
+     * - `Standard`: Universal.
+     * - `Follower`: Read-only slave instance.
+     * - `Warehouse`: calculation group type.
+     * - `Shared`: Shared.
+     * - `Serverless`: (Available since v1.259.0) Serverless.
      */
     declare public readonly instanceType: pulumi.Output<string>;
     /**
@@ -173,18 +178,19 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly leaderInstanceId: pulumi.Output<string | undefined>;
     /**
-     * The payment type of the resource.
+     * The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
      */
     declare public readonly paymentType: pulumi.Output<string>;
     /**
      * Billing cycle. Value:
-     * - Month: monthly billing
-     * - Hour: hourly billing
+     * - `Month`: monthly billing
+     * - `Hour`: hourly billing
+     *
      * > **NOTE:**  Subscription instances (PrePaid) only supports Month. PayAsYouGo instances (PostPaid) only supports Hour. The Shared type is automatically set to Hour without specifying it.
      */
     declare public readonly pricingCycle: pulumi.Output<string | undefined>;
     /**
-     * (Available since v1.259.0) The region ID.
+     * (String, Available since v1.259.0) The region ID.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
@@ -193,17 +199,19 @@ export class Instance extends pulumi.CustomResource {
     declare public readonly resourceGroupId: pulumi.Output<string>;
     /**
      * Change matching type. Value:
-     * - UPGRADE: UPGRADE
-     * - DOWNGRADE: Downgrading
+     * - `UPGRADE`: UPGRADE
+     * - `DOWNGRADE`: Downgrading
+     *
      * > **NOTE:** The upgrade specification cannot be less than the original specification. A blank field indicates that the original specification remains unchanged. On this basis, at least one specification is larger than the original specification. The downgrading specification cannot be greater than the original specification. A blank field indicates that the original specification remains unchanged. On this basis, at least one specification is smaller than the original specification.
      */
     declare public readonly scaleType: pulumi.Output<string | undefined>;
     /**
-     * The status of the resource.
+     * The status of the resource. Valid values: `Running`, `Allocating`, `Suspended`, `Creating`.
      */
     declare public readonly status: pulumi.Output<string>;
     /**
      * The standard storage space of the instance. Unit: GB.
+     *
      * > **NOTE:**  PayAsYouGo instances (PostPaid) ignore this parameter.
      */
     declare public readonly storageSize: pulumi.Output<number | undefined>;
@@ -299,11 +307,13 @@ export interface InstanceState {
      * Whether to pay automatically. The default value is true. Value:
      * - true: automatic payment
      * - false: only generate orders, not pay
+     *
      * > **NOTE:**  The default value is true. If the balance of your payment method is insufficient, you can set the parameter AutoPay to false, and an unpaid order will be generated. You can log in to the user Center to pay by yourself.
      */
     autoPay?: pulumi.Input<boolean | undefined>;
     /**
      * Instance low-frequency storage space. Unit: GB.
+     *
      * > **NOTE:**  PayAsYouGo (PostPaid) instances ignore this parameter.
      */
     coldStorageSize?: pulumi.Input<number | undefined>;
@@ -315,11 +325,12 @@ export interface InstanceState {
      * - 64 core 256 GB (number of compute nodes: 4)
      * - 96 core 384 GB (number of computing nodes: 6)
      * - 128 core 512 GB (number of compute nodes: 8)
+     *
      * > **NOTE:** Just fill in the audit number. Please submit a work order application for purchasing 1024 or above specifications. Shared instance types do not need to specify specifications. The specification of - 8 core 32GB (number of computing nodes: 1) is only for experience use and cannot be used for production.
      */
     cpu?: pulumi.Input<number | undefined>;
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -348,11 +359,11 @@ export interface InstanceState {
     instanceName?: pulumi.Input<string | undefined>;
     /**
      * The instance type. Value:
-     * - Standard: Universal.
-     * - Follower: Read-only slave instance.
-     * - Warehouse: calculation group type.
-     * - Shared: Shared.
-     * - Serverless: (Available since v1.259.0) Serverless.
+     * - `Standard`: Universal.
+     * - `Follower`: Read-only slave instance.
+     * - `Warehouse`: calculation group type.
+     * - `Shared`: Shared.
+     * - `Serverless`: (Available since v1.259.0) Serverless.
      */
     instanceType?: pulumi.Input<string | undefined>;
     /**
@@ -360,18 +371,19 @@ export interface InstanceState {
      */
     leaderInstanceId?: pulumi.Input<string | undefined>;
     /**
-     * The payment type of the resource.
+     * The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
      */
     paymentType?: pulumi.Input<string | undefined>;
     /**
      * Billing cycle. Value:
-     * - Month: monthly billing
-     * - Hour: hourly billing
+     * - `Month`: monthly billing
+     * - `Hour`: hourly billing
+     *
      * > **NOTE:**  Subscription instances (PrePaid) only supports Month. PayAsYouGo instances (PostPaid) only supports Hour. The Shared type is automatically set to Hour without specifying it.
      */
     pricingCycle?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.259.0) The region ID.
+     * (String, Available since v1.259.0) The region ID.
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
@@ -380,17 +392,19 @@ export interface InstanceState {
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
      * Change matching type. Value:
-     * - UPGRADE: UPGRADE
-     * - DOWNGRADE: Downgrading
+     * - `UPGRADE`: UPGRADE
+     * - `DOWNGRADE`: Downgrading
+     *
      * > **NOTE:** The upgrade specification cannot be less than the original specification. A blank field indicates that the original specification remains unchanged. On this basis, at least one specification is larger than the original specification. The downgrading specification cannot be greater than the original specification. A blank field indicates that the original specification remains unchanged. On this basis, at least one specification is smaller than the original specification.
      */
     scaleType?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource.
+     * The status of the resource. Valid values: `Running`, `Allocating`, `Suspended`, `Creating`.
      */
     status?: pulumi.Input<string | undefined>;
     /**
      * The standard storage space of the instance. Unit: GB.
+     *
      * > **NOTE:**  PayAsYouGo instances (PostPaid) ignore this parameter.
      */
     storageSize?: pulumi.Input<number | undefined>;
@@ -412,11 +426,13 @@ export interface InstanceArgs {
      * Whether to pay automatically. The default value is true. Value:
      * - true: automatic payment
      * - false: only generate orders, not pay
+     *
      * > **NOTE:**  The default value is true. If the balance of your payment method is insufficient, you can set the parameter AutoPay to false, and an unpaid order will be generated. You can log in to the user Center to pay by yourself.
      */
     autoPay?: pulumi.Input<boolean | undefined>;
     /**
      * Instance low-frequency storage space. Unit: GB.
+     *
      * > **NOTE:**  PayAsYouGo (PostPaid) instances ignore this parameter.
      */
     coldStorageSize?: pulumi.Input<number | undefined>;
@@ -428,6 +444,7 @@ export interface InstanceArgs {
      * - 64 core 256 GB (number of compute nodes: 4)
      * - 96 core 384 GB (number of computing nodes: 6)
      * - 128 core 512 GB (number of compute nodes: 8)
+     *
      * > **NOTE:** Just fill in the audit number. Please submit a work order application for purchasing 1024 or above specifications. Shared instance types do not need to specify specifications. The specification of - 8 core 32GB (number of computing nodes: 1) is only for experience use and cannot be used for production.
      */
     cpu?: pulumi.Input<number | undefined>;
@@ -457,11 +474,11 @@ export interface InstanceArgs {
     instanceName: pulumi.Input<string>;
     /**
      * The instance type. Value:
-     * - Standard: Universal.
-     * - Follower: Read-only slave instance.
-     * - Warehouse: calculation group type.
-     * - Shared: Shared.
-     * - Serverless: (Available since v1.259.0) Serverless.
+     * - `Standard`: Universal.
+     * - `Follower`: Read-only slave instance.
+     * - `Warehouse`: calculation group type.
+     * - `Shared`: Shared.
+     * - `Serverless`: (Available since v1.259.0) Serverless.
      */
     instanceType: pulumi.Input<string>;
     /**
@@ -469,13 +486,14 @@ export interface InstanceArgs {
      */
     leaderInstanceId?: pulumi.Input<string | undefined>;
     /**
-     * The payment type of the resource.
+     * The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
      */
     paymentType: pulumi.Input<string>;
     /**
      * Billing cycle. Value:
-     * - Month: monthly billing
-     * - Hour: hourly billing
+     * - `Month`: monthly billing
+     * - `Hour`: hourly billing
+     *
      * > **NOTE:**  Subscription instances (PrePaid) only supports Month. PayAsYouGo instances (PostPaid) only supports Hour. The Shared type is automatically set to Hour without specifying it.
      */
     pricingCycle?: pulumi.Input<string | undefined>;
@@ -485,17 +503,19 @@ export interface InstanceArgs {
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
      * Change matching type. Value:
-     * - UPGRADE: UPGRADE
-     * - DOWNGRADE: Downgrading
+     * - `UPGRADE`: UPGRADE
+     * - `DOWNGRADE`: Downgrading
+     *
      * > **NOTE:** The upgrade specification cannot be less than the original specification. A blank field indicates that the original specification remains unchanged. On this basis, at least one specification is larger than the original specification. The downgrading specification cannot be greater than the original specification. A blank field indicates that the original specification remains unchanged. On this basis, at least one specification is smaller than the original specification.
      */
     scaleType?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource.
+     * The status of the resource. Valid values: `Running`, `Allocating`, `Suspended`, `Creating`.
      */
     status?: pulumi.Input<string | undefined>;
     /**
      * The standard storage space of the instance. Unit: GB.
+     *
      * > **NOTE:**  PayAsYouGo instances (PostPaid) ignore this parameter.
      */
     storageSize?: pulumi.Input<number | undefined>;

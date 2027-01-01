@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Ecs.Outputs
     public sealed class GetInstanceTypesInstanceTypeBurstableInstanceResult
     {
         /// <summary>
-        /// The compute performance benchmark CPU credit of a burstable instance.
+        /// (String) The compute performance benchmark CPU credit of a burstable instance.
         /// </summary>
         public readonly string BaselineCredit;
         /// <summary>
-        /// The initial CPU credit of a burstable instance.
+        /// (String) The initial CPU credit of a burstable instance.
         /// </summary>
         public readonly string InitialCredit;
 

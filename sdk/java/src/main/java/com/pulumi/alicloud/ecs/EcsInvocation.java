@@ -221,35 +221,37 @@ public class EcsInvocation extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.parameters);
     }
     /**
-     * Specifies how to run the command. Valid values: `Once`, `Period`, `NextRebootOnly`, `EveryReboot`. Default value: When `frequency` is not specified, the default value of `repeatMode` is `Once`. When `frequency` is specified, `Period` is used as the value of `repeatMode` regardless of whether `repeatMode` is specified.
+     * Specifies how to run the command. Valid values: `Once`, `Period`, `NextRebootOnly`, `EveryReboot`. The default value is `Once` when `frequency` is not specified. When `frequency` is specified, `Period` is used as the value of `repeatMode` regardless of whether `repeatMode` is specified.
      * 
      */
     @Export(name="repeatMode", refs={String.class}, tree="[0]")
     private Output<String> repeatMode;
 
     /**
-     * @return Specifies how to run the command. Valid values: `Once`, `Period`, `NextRebootOnly`, `EveryReboot`. Default value: When `frequency` is not specified, the default value of `repeatMode` is `Once`. When `frequency` is specified, `Period` is used as the value of `repeatMode` regardless of whether `repeatMode` is specified.
+     * @return Specifies how to run the command. Valid values: `Once`, `Period`, `NextRebootOnly`, `EveryReboot`. The default value is `Once` when `frequency` is not specified. When `frequency` is specified, `Period` is used as the value of `repeatMode` regardless of whether `repeatMode` is specified.
      * 
      */
     public Output<String> repeatMode() {
         return this.repeatMode;
     }
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Output<String> status() {
         return this.status;
     }
     /**
-     * Specifies whether to periodically run the command. Default value: `false`. **NOTE:** This parameter has been deprecated by the ECS API and no longer takes effect. To run a command periodically, set `repeatMode` to `Period` and specify `frequency` instead. Existing configurations in which `timed` is set to `true` together with `frequency` are not affected because the command runs periodically as long as `frequency` is specified.
+     * Specifies whether to periodically run the command. Default value: `false`.
+     * 
+     * &gt; **NOTE:** This parameter has been deprecated by the ECS API and no longer takes effect. To run a command periodically, set `repeatMode` to `Period` and specify `frequency` instead. Existing configurations in which `timed` is set to `true` together with `frequency` are not affected because the command runs periodically as long as `frequency` is specified.
      * 
      * @deprecated Field `timed` has been deprecated because it is deprecated in the ECS API and takes no effect. To run a command periodically, set `repeatMode` to `Period` and specify `frequency`.
      * 
@@ -259,7 +261,9 @@ public class EcsInvocation extends com.pulumi.resources.CustomResource {
     private Output<Boolean> timed;
 
     /**
-     * @return Specifies whether to periodically run the command. Default value: `false`. **NOTE:** This parameter has been deprecated by the ECS API and no longer takes effect. To run a command periodically, set `repeatMode` to `Period` and specify `frequency` instead. Existing configurations in which `timed` is set to `true` together with `frequency` are not affected because the command runs periodically as long as `frequency` is specified.
+     * @return Specifies whether to periodically run the command. Default value: `false`.
+     * 
+     * &gt; **NOTE:** This parameter has been deprecated by the ECS API and no longer takes effect. To run a command periodically, set `repeatMode` to `Period` and specify `frequency` instead. Existing configurations in which `timed` is set to `true` together with `frequency` are not affected because the command runs periodically as long as `frequency` is specified.
      * 
      */
     public Output<Boolean> timed() {

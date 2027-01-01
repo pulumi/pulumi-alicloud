@@ -66,14 +66,14 @@ public final class VpcEndpointLinkedVpcState extends com.pulumi.resources.Resour
     }
 
     /**
-     * The status of the Vpc Endpoint Linked Vpc.
+     * (String) The status of the Vpc Endpoint Linked Vpc.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the Vpc Endpoint Linked Vpc.
+     * @return (String) The status of the Vpc Endpoint Linked Vpc.
      * 
      */
     public Optional<Output<String>> status() {
@@ -207,7 +207,7 @@ public final class VpcEndpointLinkedVpcState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param status The status of the Vpc Endpoint Linked Vpc.
+         * @param status (String) The status of the Vpc Endpoint Linked Vpc.
          * 
          * @return builder
          * 
@@ -218,7 +218,7 @@ public final class VpcEndpointLinkedVpcState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param status The status of the Vpc Endpoint Linked Vpc.
+         * @param status (String) The status of the Vpc Endpoint Linked Vpc.
          * 
          * @return builder
          * 

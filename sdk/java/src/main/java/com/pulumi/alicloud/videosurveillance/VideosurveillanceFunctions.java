@@ -21,9 +21,9 @@ public final class VideosurveillanceFunctions {
     /**
      * Using this data source can open Video Surveillance System service automatically. If the service has been opened, it will return opened.
      * 
-     * For information about Video Surveillance System and how to use it, see [What is VS](https://help.aliyun.com/product/108765.html).
+     * For information about Video Surveillance System and how to use it, see [What is VS](https://www.alibabacloud.com/help/product/108765.html).
      * 
-     * &gt; **NOTE:** Available in v1.116.0+
+     * &gt; **NOTE:** Available since v1.116.0.
      * 
      * &gt; **NOTE:** The Video Surveillance System service is not support in the international site.
      * 
@@ -67,9 +67,9 @@ public final class VideosurveillanceFunctions {
     /**
      * Using this data source can open Video Surveillance System service automatically. If the service has been opened, it will return opened.
      * 
-     * For information about Video Surveillance System and how to use it, see [What is VS](https://help.aliyun.com/product/108765.html).
+     * For information about Video Surveillance System and how to use it, see [What is VS](https://www.alibabacloud.com/help/product/108765.html).
      * 
-     * &gt; **NOTE:** Available in v1.116.0+
+     * &gt; **NOTE:** Available since v1.116.0.
      * 
      * &gt; **NOTE:** The Video Surveillance System service is not support in the international site.
      * 
@@ -113,9 +113,9 @@ public final class VideosurveillanceFunctions {
     /**
      * Using this data source can open Video Surveillance System service automatically. If the service has been opened, it will return opened.
      * 
-     * For information about Video Surveillance System and how to use it, see [What is VS](https://help.aliyun.com/product/108765.html).
+     * For information about Video Surveillance System and how to use it, see [What is VS](https://www.alibabacloud.com/help/product/108765.html).
      * 
-     * &gt; **NOTE:** Available in v1.116.0+
+     * &gt; **NOTE:** Available since v1.116.0.
      * 
      * &gt; **NOTE:** The Video Surveillance System service is not support in the international site.
      * 
@@ -159,9 +159,9 @@ public final class VideosurveillanceFunctions {
     /**
      * Using this data source can open Video Surveillance System service automatically. If the service has been opened, it will return opened.
      * 
-     * For information about Video Surveillance System and how to use it, see [What is VS](https://help.aliyun.com/product/108765.html).
+     * For information about Video Surveillance System and how to use it, see [What is VS](https://www.alibabacloud.com/help/product/108765.html).
      * 
-     * &gt; **NOTE:** Available in v1.116.0+
+     * &gt; **NOTE:** Available since v1.116.0.
      * 
      * &gt; **NOTE:** The Video Surveillance System service is not support in the international site.
      * 
@@ -205,9 +205,9 @@ public final class VideosurveillanceFunctions {
     /**
      * Using this data source can open Video Surveillance System service automatically. If the service has been opened, it will return opened.
      * 
-     * For information about Video Surveillance System and how to use it, see [What is VS](https://help.aliyun.com/product/108765.html).
+     * For information about Video Surveillance System and how to use it, see [What is VS](https://www.alibabacloud.com/help/product/108765.html).
      * 
-     * &gt; **NOTE:** Available in v1.116.0+
+     * &gt; **NOTE:** Available since v1.116.0.
      * 
      * &gt; **NOTE:** The Video Surveillance System service is not support in the international site.
      * 
@@ -251,9 +251,9 @@ public final class VideosurveillanceFunctions {
     /**
      * Using this data source can open Video Surveillance System service automatically. If the service has been opened, it will return opened.
      * 
-     * For information about Video Surveillance System and how to use it, see [What is VS](https://help.aliyun.com/product/108765.html).
+     * For information about Video Surveillance System and how to use it, see [What is VS](https://www.alibabacloud.com/help/product/108765.html).
      * 
-     * &gt; **NOTE:** Available in v1.116.0+
+     * &gt; **NOTE:** Available since v1.116.0.
      * 
      * &gt; **NOTE:** The Video Surveillance System service is not support in the international site.
      * 
@@ -297,9 +297,9 @@ public final class VideosurveillanceFunctions {
     /**
      * Using this data source can open Video Surveillance System service automatically. If the service has been opened, it will return opened.
      * 
-     * For information about Video Surveillance System and how to use it, see [What is VS](https://help.aliyun.com/product/108765.html).
+     * For information about Video Surveillance System and how to use it, see [What is VS](https://www.alibabacloud.com/help/product/108765.html).
      * 
-     * &gt; **NOTE:** Available in v1.116.0+
+     * &gt; **NOTE:** Available since v1.116.0.
      * 
      * &gt; **NOTE:** The Video Surveillance System service is not support in the international site.
      * 
@@ -343,7 +343,7 @@ public final class VideosurveillanceFunctions {
     /**
      * This data source provides the Video Surveillance System Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.135.0+.
+     * &gt; **NOTE:** Available since v1.135.0.
      * 
      * ## Example Usage
      * 
@@ -398,7 +398,7 @@ public final class VideosurveillanceFunctions {
     /**
      * This data source provides the Video Surveillance System Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.135.0+.
+     * &gt; **NOTE:** Available since v1.135.0.
      * 
      * ## Example Usage
      * 
@@ -453,7 +453,7 @@ public final class VideosurveillanceFunctions {
     /**
      * This data source provides the Video Surveillance System Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.135.0+.
+     * &gt; **NOTE:** Available since v1.135.0.
      * 
      * ## Example Usage
      * 
@@ -508,7 +508,7 @@ public final class VideosurveillanceFunctions {
     /**
      * This data source provides the Video Surveillance System Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.135.0+.
+     * &gt; **NOTE:** Available since v1.135.0.
      * 
      * ## Example Usage
      * 
@@ -563,7 +563,7 @@ public final class VideosurveillanceFunctions {
     /**
      * This data source provides the Video Surveillance System Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.135.0+.
+     * &gt; **NOTE:** Available since v1.135.0.
      * 
      * ## Example Usage
      * 
@@ -618,7 +618,7 @@ public final class VideosurveillanceFunctions {
     /**
      * This data source provides the Video Surveillance System Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.135.0+.
+     * &gt; **NOTE:** Available since v1.135.0.
      * 
      * ## Example Usage
      * 
@@ -673,7 +673,7 @@ public final class VideosurveillanceFunctions {
     /**
      * This data source provides the Video Surveillance System Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.135.0+.
+     * &gt; **NOTE:** Available since v1.135.0.
      * 
      * ## Example Usage
      * 

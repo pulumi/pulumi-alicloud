@@ -11,14 +11,14 @@ import java.util.Objects;
 @CustomType
 public final class GetInstancesInstance {
     /**
-     * @return The first ID of the resource
+     * @return (String) The first ID of the resource
      * 
      */
     private String instanceId;
 
     private GetInstancesInstance() {}
     /**
-     * @return The first ID of the resource
+     * @return (String) The first ID of the resource
      * 
      */
     public String instanceId() {

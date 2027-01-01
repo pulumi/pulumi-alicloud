@@ -13,47 +13,47 @@ import java.util.Objects;
 @CustomType
 public final class GetHealthCheckTemplatesTemplate {
     /**
-     * @return The HTTP status code that indicates a successful health check.
+     * @return (List) The HTTP status code that indicates a successful health check.
      * 
      */
     private List<String> healthCheckCodes;
     /**
-     * @return The number of the port that is used for health checks.  Valid values: `0` to `65535`.  Default value:`  0 `. This default value indicates that the backend server is used for health checks.
+     * @return (Int) The number of the port that is used for health checks.  Valid values: `0` to `65535`.  Default value:`0`. This default value indicates that the backend server is used for health checks.
      * 
      */
     private Integer healthCheckConnectPort;
     /**
-     * @return The domain name that is used for health checks. Default value:  `$SERVER_IP`. The domain name must be 1 to 80 characters in length.
+     * @return (String) The domain name that is used for health checks. Default value:  `$SERVER_IP`. The domain name must be 1 to 80 characters in length.
      * 
      */
     private String healthCheckHost;
     /**
-     * @return The version of the HTTP protocol.  Valid values: `HTTP1.0` and `HTTP1.1`.  Default value: `HTTP1.1`.
+     * @return (String) The version of the HTTP protocol.  Valid values: `HTTP1.0` and `HTTP1.1`.  Default value: `HTTP1.1`.
      * 
      */
     private String healthCheckHttpVersion;
     /**
-     * @return The time interval between two consecutive health checks.  Valid values: `1` to `50`. Unit: seconds.  Default value: `2`.
+     * @return (Int) The time interval between two consecutive health checks.  Valid values: `1` to `50`. Unit: seconds.  Default value: `2`.
      * 
      */
     private Integer healthCheckInterval;
     /**
-     * @return The health check method.  Valid values: `GET` and `HEAD`.  Default value: `HEAD`.
+     * @return (String) The health check method.  Valid values: `GET` and `HEAD`.  Default value: `HEAD`.
      * 
      */
     private String healthCheckMethod;
     /**
-     * @return The URL that is used for health checks.  The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&amp;). The URL can also contain the following extended characters: `  _ ; ~ ! ( )* [ ] {@literal @} $ ^ : &#39; , +. The URL must start with a forward slash (/) `.
+     * @return (String) The URL that is used for health checks.  The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&amp;). The URL can also contain the following extended characters: `_ ; ~ ! ( ) * [ ] {@literal @} $ ^ : &#39; , +`. The URL must start with a forward slash (/).
      * 
      */
     private String healthCheckPath;
     /**
-     * @return The protocol that is used for health checks.  Valid values: HTTP and TCP.  Default value: HTTP.
+     * @return (String) The protocol that is used for health checks.  Valid values: `HTTP` and `TCP`.  Default value: `HTTP`.
      * 
      */
     private String healthCheckProtocol;
     /**
-     * @return The ID of the resource.
+     * @return (String) The ID of the resource.
      * 
      */
     private String healthCheckTemplateId;
@@ -63,85 +63,85 @@ public final class GetHealthCheckTemplatesTemplate {
      */
     private String healthCheckTemplateName;
     /**
-     * @return The timeout period of a health check response. If the backend Elastic Compute Service (ECS) instance does not send an expected response within the specified period of time, the health check fails.  Valid values: `1` to `300`. Unit: seconds.  Default value: `5`.
+     * @return (Int) The timeout period of a health check response. If the backend Elastic Compute Service (ECS) instance does not send an expected response within the specified period of time, the health check fails.  Valid values: `1` to `300`. Unit: seconds.  Default value: `5`.
      * 
      */
     private Integer healthCheckTimeout;
     /**
-     * @return The number of times that an unhealthy backend server must consecutively pass health checks before it is declared healthy (from fail to success). Valid values: `2` to `10`.  Default value: `3`. Unit: seconds.
+     * @return (Int) The number of times that an unhealthy backend server must consecutively pass health checks before it is declared healthy (from fail to success). Valid values: `2` to `10`.  Default value: `3`. Unit: seconds.
      * 
      */
     private Integer healthyThreshold;
     /**
-     * @return The ID of the Health Check Template.
+     * @return (String) The ID of the Health Check Template.
      * 
      */
     private String id;
     /**
-     * @return The number of times that an healthy backend server must consecutively fail health checks before it is declared unhealthy (from success to fail). Valid values: `2` to `10`.  Default value: `3`. Unit: seconds.
+     * @return (Int) The number of times that an healthy backend server must consecutively fail health checks before it is declared unhealthy (from success to fail). Valid values: `2` to `10`.  Default value: `3`. Unit: seconds.
      * 
      */
     private Integer unhealthyThreshold;
 
     private GetHealthCheckTemplatesTemplate() {}
     /**
-     * @return The HTTP status code that indicates a successful health check.
+     * @return (List) The HTTP status code that indicates a successful health check.
      * 
      */
     public List<String> healthCheckCodes() {
         return this.healthCheckCodes;
     }
     /**
-     * @return The number of the port that is used for health checks.  Valid values: `0` to `65535`.  Default value:`  0 `. This default value indicates that the backend server is used for health checks.
+     * @return (Int) The number of the port that is used for health checks.  Valid values: `0` to `65535`.  Default value:`0`. This default value indicates that the backend server is used for health checks.
      * 
      */
     public Integer healthCheckConnectPort() {
         return this.healthCheckConnectPort;
     }
     /**
-     * @return The domain name that is used for health checks. Default value:  `$SERVER_IP`. The domain name must be 1 to 80 characters in length.
+     * @return (String) The domain name that is used for health checks. Default value:  `$SERVER_IP`. The domain name must be 1 to 80 characters in length.
      * 
      */
     public String healthCheckHost() {
         return this.healthCheckHost;
     }
     /**
-     * @return The version of the HTTP protocol.  Valid values: `HTTP1.0` and `HTTP1.1`.  Default value: `HTTP1.1`.
+     * @return (String) The version of the HTTP protocol.  Valid values: `HTTP1.0` and `HTTP1.1`.  Default value: `HTTP1.1`.
      * 
      */
     public String healthCheckHttpVersion() {
         return this.healthCheckHttpVersion;
     }
     /**
-     * @return The time interval between two consecutive health checks.  Valid values: `1` to `50`. Unit: seconds.  Default value: `2`.
+     * @return (Int) The time interval between two consecutive health checks.  Valid values: `1` to `50`. Unit: seconds.  Default value: `2`.
      * 
      */
     public Integer healthCheckInterval() {
         return this.healthCheckInterval;
     }
     /**
-     * @return The health check method.  Valid values: `GET` and `HEAD`.  Default value: `HEAD`.
+     * @return (String) The health check method.  Valid values: `GET` and `HEAD`.  Default value: `HEAD`.
      * 
      */
     public String healthCheckMethod() {
         return this.healthCheckMethod;
     }
     /**
-     * @return The URL that is used for health checks.  The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&amp;). The URL can also contain the following extended characters: `  _ ; ~ ! ( )* [ ] {@literal @} $ ^ : &#39; , +. The URL must start with a forward slash (/) `.
+     * @return (String) The URL that is used for health checks.  The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&amp;). The URL can also contain the following extended characters: `_ ; ~ ! ( ) * [ ] {@literal @} $ ^ : &#39; , +`. The URL must start with a forward slash (/).
      * 
      */
     public String healthCheckPath() {
         return this.healthCheckPath;
     }
     /**
-     * @return The protocol that is used for health checks.  Valid values: HTTP and TCP.  Default value: HTTP.
+     * @return (String) The protocol that is used for health checks.  Valid values: `HTTP` and `TCP`.  Default value: `HTTP`.
      * 
      */
     public String healthCheckProtocol() {
         return this.healthCheckProtocol;
     }
     /**
-     * @return The ID of the resource.
+     * @return (String) The ID of the resource.
      * 
      */
     public String healthCheckTemplateId() {
@@ -155,28 +155,28 @@ public final class GetHealthCheckTemplatesTemplate {
         return this.healthCheckTemplateName;
     }
     /**
-     * @return The timeout period of a health check response. If the backend Elastic Compute Service (ECS) instance does not send an expected response within the specified period of time, the health check fails.  Valid values: `1` to `300`. Unit: seconds.  Default value: `5`.
+     * @return (Int) The timeout period of a health check response. If the backend Elastic Compute Service (ECS) instance does not send an expected response within the specified period of time, the health check fails.  Valid values: `1` to `300`. Unit: seconds.  Default value: `5`.
      * 
      */
     public Integer healthCheckTimeout() {
         return this.healthCheckTimeout;
     }
     /**
-     * @return The number of times that an unhealthy backend server must consecutively pass health checks before it is declared healthy (from fail to success). Valid values: `2` to `10`.  Default value: `3`. Unit: seconds.
+     * @return (Int) The number of times that an unhealthy backend server must consecutively pass health checks before it is declared healthy (from fail to success). Valid values: `2` to `10`.  Default value: `3`. Unit: seconds.
      * 
      */
     public Integer healthyThreshold() {
         return this.healthyThreshold;
     }
     /**
-     * @return The ID of the Health Check Template.
+     * @return (String) The ID of the Health Check Template.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The number of times that an healthy backend server must consecutively fail health checks before it is declared unhealthy (from success to fail). Valid values: `2` to `10`.  Default value: `3`. Unit: seconds.
+     * @return (Int) The number of times that an healthy backend server must consecutively fail health checks before it is declared unhealthy (from success to fail). Valid values: `2` to `10`.  Default value: `3`. Unit: seconds.
      * 
      */
     public Integer unhealthyThreshold() {

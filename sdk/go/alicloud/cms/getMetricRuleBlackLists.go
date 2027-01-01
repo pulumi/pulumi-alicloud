@@ -13,7 +13,7 @@ import (
 
 // This data source provides Cloud Monitor Service Metric Rule Black List available to the user.[What is Metric Rule Black List](https://www.alibabacloud.com/help/en/cloudmonitor/latest/describemetricruleblacklist)
 //
-// > **NOTE:** Available in 1.194.0+
+// > **NOTE:** Available since v1.194.0+
 //
 // ## Example Usage
 //
@@ -57,7 +57,7 @@ func GetMetricRuleBlackLists(ctx *pulumi.Context, args *GetMetricRuleBlackListsA
 
 // A collection of arguments for invoking getMetricRuleBlackLists.
 type GetMetricRuleBlackListsArgs struct {
-	// Cloud service classification. For example, Redis includes kvstore_standard, kvstore_sharding, and kvstore_splitrw.
+	// Cloud service classification. For example, Redis includes `kvstoreStandard`, `kvstoreSharding`, and `kvstoreSplitrw`.
 	Category *string `pulumi:"category"`
 	// A list of Metric Rule Black List IDs.
 	Ids []string `pulumi:"ids"`
@@ -67,7 +67,8 @@ type GetMetricRuleBlackListsArgs struct {
 	NameRegex *string `pulumi:"nameRegex"`
 	// The data namespace of the cloud service.
 	Namespace *string `pulumi:"namespace"`
-	Order     *int    `pulumi:"order"`
+	// The order of the Metric Rule Black List.
+	Order *int `pulumi:"order"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
 	PageNumber *int    `pulumi:"pageNumber"`
@@ -76,20 +77,20 @@ type GetMetricRuleBlackListsArgs struct {
 
 // A collection of values returned by getMetricRuleBlackLists.
 type GetMetricRuleBlackListsResult struct {
-	// Cloud service classification. For example, Redis includes kvstore_standard, kvstore_sharding, and kvstore_splitrw.
+	// (String) Cloud service classification. For example, Redis includes `kvstoreStandard`, `kvstoreSharding`, and `kvstoreSplitrw`.
 	Category *string `pulumi:"category"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Metric Rule Black List IDs.
+	// (List) A list of Metric Rule Black List IDs.
 	Ids []string `pulumi:"ids"`
-	// A list of Metric Rule Black List Entries. Each element contains the following attributes:
+	// A list of Metric Rule Black List Entries.
 	Lists []GetMetricRuleBlackListsList `pulumi:"lists"`
-	// The first ID of the resource
+	// (String) The first ID of the resource
 	MetricRuleBlackListId *string `pulumi:"metricRuleBlackListId"`
 	NameRegex             *string `pulumi:"nameRegex"`
-	// A list of name of Metric Rule Black Lists.
+	// (List) A list of name of Metric Rule Black Lists.
 	Names []string `pulumi:"names"`
-	// The data namespace of the cloud service.
+	// (String) The data namespace of the cloud service.
 	Namespace  *string `pulumi:"namespace"`
 	Order      *int    `pulumi:"order"`
 	OutputFile *string `pulumi:"outputFile"`
@@ -104,7 +105,7 @@ func GetMetricRuleBlackListsOutput(ctx *pulumi.Context, args GetMetricRuleBlackL
 
 // A collection of arguments for invoking getMetricRuleBlackLists.
 type GetMetricRuleBlackListsOutputArgs struct {
-	// Cloud service classification. For example, Redis includes kvstore_standard, kvstore_sharding, and kvstore_splitrw.
+	// Cloud service classification. For example, Redis includes `kvstoreStandard`, `kvstoreSharding`, and `kvstoreSplitrw`.
 	Category pulumi.StringPtrInput `pulumi:"category"`
 	// A list of Metric Rule Black List IDs.
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
@@ -114,7 +115,8 @@ type GetMetricRuleBlackListsOutputArgs struct {
 	NameRegex pulumi.StringPtrInput `pulumi:"nameRegex"`
 	// The data namespace of the cloud service.
 	Namespace pulumi.StringPtrInput `pulumi:"namespace"`
-	Order     pulumi.IntPtrInput    `pulumi:"order"`
+	// The order of the Metric Rule Black List.
+	Order pulumi.IntPtrInput `pulumi:"order"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
 	PageNumber pulumi.IntPtrInput    `pulumi:"pageNumber"`
@@ -140,7 +142,7 @@ func (o GetMetricRuleBlackListsResultOutput) ToGetMetricRuleBlackListsResultOutp
 	return o
 }
 
-// Cloud service classification. For example, Redis includes kvstore_standard, kvstore_sharding, and kvstore_splitrw.
+// (String) Cloud service classification. For example, Redis includes `kvstoreStandard`, `kvstoreSharding`, and `kvstoreSplitrw`.
 func (o GetMetricRuleBlackListsResultOutput) Category() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetMetricRuleBlackListsResult) *string { return v.Category }).(pulumi.StringPtrOutput)
 }
@@ -150,17 +152,17 @@ func (o GetMetricRuleBlackListsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMetricRuleBlackListsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Metric Rule Black List IDs.
+// (List) A list of Metric Rule Black List IDs.
 func (o GetMetricRuleBlackListsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetMetricRuleBlackListsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// A list of Metric Rule Black List Entries. Each element contains the following attributes:
+// A list of Metric Rule Black List Entries.
 func (o GetMetricRuleBlackListsResultOutput) Lists() GetMetricRuleBlackListsListArrayOutput {
 	return o.ApplyT(func(v GetMetricRuleBlackListsResult) []GetMetricRuleBlackListsList { return v.Lists }).(GetMetricRuleBlackListsListArrayOutput)
 }
 
-// The first ID of the resource
+// (String) The first ID of the resource
 func (o GetMetricRuleBlackListsResultOutput) MetricRuleBlackListId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetMetricRuleBlackListsResult) *string { return v.MetricRuleBlackListId }).(pulumi.StringPtrOutput)
 }
@@ -169,12 +171,12 @@ func (o GetMetricRuleBlackListsResultOutput) NameRegex() pulumi.StringPtrOutput 
 	return o.ApplyT(func(v GetMetricRuleBlackListsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of name of Metric Rule Black Lists.
+// (List) A list of name of Metric Rule Black Lists.
 func (o GetMetricRuleBlackListsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetMetricRuleBlackListsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
 
-// The data namespace of the cloud service.
+// (String) The data namespace of the cloud service.
 func (o GetMetricRuleBlackListsResultOutput) Namespace() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetMetricRuleBlackListsResult) *string { return v.Namespace }).(pulumi.StringPtrOutput)
 }

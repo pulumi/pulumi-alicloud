@@ -21,8 +21,16 @@ public final class GetProductsResult {
     private String id;
     private List<String> ids;
     private @Nullable String nameRegex;
+    /**
+     * @return (List) A list of Product names.
+     * 
+     */
     private List<String> names;
     private @Nullable String outputFile;
+    /**
+     * @return A list of Mhub Products.
+     * 
+     */
     private List<GetProductsProduct> products;
 
     private GetProductsResult() {}
@@ -39,12 +47,20 @@ public final class GetProductsResult {
     public Optional<String> nameRegex() {
         return Optional.ofNullable(this.nameRegex);
     }
+    /**
+     * @return (List) A list of Product names.
+     * 
+     */
     public List<String> names() {
         return this.names;
     }
     public Optional<String> outputFile() {
         return Optional.ofNullable(this.outputFile);
     }
+    /**
+     * @return A list of Mhub Products.
+     * 
+     */
     public List<GetProductsProduct> products() {
         return this.products;
     }

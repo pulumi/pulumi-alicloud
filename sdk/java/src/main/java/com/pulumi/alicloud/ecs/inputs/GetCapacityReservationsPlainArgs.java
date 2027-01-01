@@ -16,9 +16,17 @@ public final class GetCapacityReservationsPlainArgs extends com.pulumi.resources
 
     public static final GetCapacityReservationsPlainArgs Empty = new GetCapacityReservationsPlainArgs();
 
+    /**
+     * A list of Capacity Reservation IDs.
+     * 
+     */
     @Import(name="capacityReservationIds")
     private @Nullable List<String> capacityReservationIds;
 
+    /**
+     * @return A list of Capacity Reservation IDs.
+     * 
+     */
     public Optional<List<String>> capacityReservationIds() {
         return Optional.ofNullable(this.capacityReservationIds);
     }
@@ -84,14 +92,14 @@ public final class GetCapacityReservationsPlainArgs extends com.pulumi.resources
     }
 
     /**
-     * The payment type of the resource. value range `PostPaid`, `PrePaid`.
+     * The payment type of the resource. value range `PostPaid`, `PrePaid`. Valid values: `PostPaid`, `PrePaid`.
      * 
      */
     @Import(name="paymentType")
     private @Nullable String paymentType;
 
     /**
-     * @return The payment type of the resource. value range `PostPaid`, `PrePaid`.
+     * @return The payment type of the resource. value range `PostPaid`, `PrePaid`. Valid values: `PostPaid`, `PrePaid`.
      * 
      */
     public Optional<String> paymentType() {
@@ -99,14 +107,14 @@ public final class GetCapacityReservationsPlainArgs extends com.pulumi.resources
     }
 
     /**
-     * platform of the capacity reservation , value range `windows`, `linux`, `all`.
+     * platform of the capacity reservation , value range `windows`, `linux`, `all`. Valid values: `windows`, `linux`, `all`.
      * 
      */
     @Import(name="platform")
     private @Nullable String platform;
 
     /**
-     * @return platform of the capacity reservation , value range `windows`, `linux`, `all`.
+     * @return platform of the capacity reservation , value range `windows`, `linux`, `all`. Valid values: `windows`, `linux`, `all`.
      * 
      */
     public Optional<String> platform() {
@@ -129,14 +137,14 @@ public final class GetCapacityReservationsPlainArgs extends com.pulumi.resources
     }
 
     /**
-     * The status of the capacity reservation. value range `All`, `Pending`, `Preparing`, `Prepared`, `Active`, `Released`.
+     * The status of the capacity reservation. value range `All`, `Pending`, `Preparing`, `Prepared`, `Active`, `Released`. Valid values: `All`, `Pending`, `Preparing`, `Prepared`, `Active`, `Released`.
      * 
      */
     @Import(name="status")
     private @Nullable String status;
 
     /**
-     * @return The status of the capacity reservation. value range `All`, `Pending`, `Preparing`, `Prepared`, `Active`, `Released`.
+     * @return The status of the capacity reservation. value range `All`, `Pending`, `Preparing`, `Prepared`, `Active`, `Released`. Valid values: `All`, `Pending`, `Preparing`, `Prepared`, `Active`, `Released`.
      * 
      */
     public Optional<String> status() {
@@ -191,11 +199,23 @@ public final class GetCapacityReservationsPlainArgs extends com.pulumi.resources
             $ = new GetCapacityReservationsPlainArgs(Objects.requireNonNull(defaults));
         }
 
+        /**
+         * @param capacityReservationIds A list of Capacity Reservation IDs.
+         * 
+         * @return builder
+         * 
+         */
         public Builder capacityReservationIds(@Nullable List<String> capacityReservationIds) {
             $.capacityReservationIds = capacityReservationIds;
             return this;
         }
 
+        /**
+         * @param capacityReservationIds A list of Capacity Reservation IDs.
+         * 
+         * @return builder
+         * 
+         */
         public Builder capacityReservationIds(String... capacityReservationIds) {
             return capacityReservationIds(List.of(capacityReservationIds));
         }
@@ -255,7 +275,7 @@ public final class GetCapacityReservationsPlainArgs extends com.pulumi.resources
         }
 
         /**
-         * @param paymentType The payment type of the resource. value range `PostPaid`, `PrePaid`.
+         * @param paymentType The payment type of the resource. value range `PostPaid`, `PrePaid`. Valid values: `PostPaid`, `PrePaid`.
          * 
          * @return builder
          * 
@@ -266,7 +286,7 @@ public final class GetCapacityReservationsPlainArgs extends com.pulumi.resources
         }
 
         /**
-         * @param platform platform of the capacity reservation , value range `windows`, `linux`, `all`.
+         * @param platform platform of the capacity reservation , value range `windows`, `linux`, `all`. Valid values: `windows`, `linux`, `all`.
          * 
          * @return builder
          * 
@@ -288,7 +308,7 @@ public final class GetCapacityReservationsPlainArgs extends com.pulumi.resources
         }
 
         /**
-         * @param status The status of the capacity reservation. value range `All`, `Pending`, `Preparing`, `Prepared`, `Active`, `Released`.
+         * @param status The status of the capacity reservation. value range `All`, `Pending`, `Preparing`, `Prepared`, `Active`, `Released`. Valid values: `All`, `Pending`, `Preparing`, `Prepared`, `Active`, `Released`.
          * 
          * @return builder
          * 

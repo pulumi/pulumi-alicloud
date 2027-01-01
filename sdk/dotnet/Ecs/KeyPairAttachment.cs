@@ -107,6 +107,14 @@ namespace Pulumi.AliCloud.Ecs
     /// ```
     /// 
     /// 📚 Need more examples? VIEW MORE EXAMPLES
+    /// 
+    /// ## Import
+    /// 
+    /// Key Pair Attachment can be imported using the id, e.g.
+    /// 
+    /// ```sh
+    /// $ pulumi import alicloud:ecs/keyPairAttachment:KeyPairAttachment example &lt;id&gt;
+    /// ```
     /// </summary>
     [AliCloudResourceType("alicloud:ecs/keyPairAttachment:KeyPairAttachment")]
     public partial class KeyPairAttachment : global::Pulumi.CustomResource
@@ -130,6 +138,9 @@ namespace Pulumi.AliCloud.Ecs
         [Obsolete(@"Field `KeyName` has been deprecated from provider version 1.121.0. New field `KeyPairName` instead.")]
         public Output<string> KeyName { get; private set; } = null!;
 
+        /// <summary>
+        /// The name of key pair used to bind.
+        /// </summary>
         [Output("keyPairName")]
         public Output<string> KeyPairName { get; private set; } = null!;
 
@@ -204,6 +215,9 @@ namespace Pulumi.AliCloud.Ecs
         [Obsolete(@"Field `KeyName` has been deprecated from provider version 1.121.0. New field `KeyPairName` instead.")]
         public Input<string>? KeyName { get; set; }
 
+        /// <summary>
+        /// The name of key pair used to bind.
+        /// </summary>
         [Input("keyPairName")]
         public Input<string>? KeyPairName { get; set; }
 
@@ -240,6 +254,9 @@ namespace Pulumi.AliCloud.Ecs
         [Obsolete(@"Field `KeyName` has been deprecated from provider version 1.121.0. New field `KeyPairName` instead.")]
         public Input<string>? KeyName { get; set; }
 
+        /// <summary>
+        /// The name of key pair used to bind.
+        /// </summary>
         [Input("keyPairName")]
         public Input<string>? KeyPairName { get; set; }
 

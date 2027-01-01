@@ -61,9 +61,9 @@ class ProvisionedProductOutput(dict):
                  output_key: Optional[_builtins.str] = None,
                  output_value: Optional[_builtins.str] = None):
         """
-        :param _builtins.str description: Description of the output value defined in the template.
-        :param _builtins.str output_key: The name of the output value defined in the template.
-        :param _builtins.str output_value: The content of the output value defined in the template.
+        :param _builtins.str description: (String) Description of the output value defined in the template.
+        :param _builtins.str output_key: (String) The name of the output value defined in the template.
+        :param _builtins.str output_value: (String) The content of the output value defined in the template.
         """
         if description is not None:
             pulumi.set(__self__, "description", description)
@@ -76,7 +76,7 @@ class ProvisionedProductOutput(dict):
     @pulumi.getter
     def description(self) -> Optional[_builtins.str]:
         """
-        Description of the output value defined in the template.
+        (String) Description of the output value defined in the template.
         """
         return pulumi.get(self, "description")
 
@@ -84,7 +84,7 @@ class ProvisionedProductOutput(dict):
     @pulumi.getter(name="outputKey")
     def output_key(self) -> Optional[_builtins.str]:
         """
-        The name of the output value defined in the template.
+        (String) The name of the output value defined in the template.
         """
         return pulumi.get(self, "output_key")
 
@@ -92,7 +92,7 @@ class ProvisionedProductOutput(dict):
     @pulumi.getter(name="outputValue")
     def output_value(self) -> Optional[_builtins.str]:
         """
-        The content of the output value defined in the template.
+        (String) The content of the output value defined in the template.
         """
         return pulumi.get(self, "output_value")
 
@@ -160,15 +160,15 @@ class GetEndUserProductsEndUserProductResult(dict):
                  product_type: _builtins.str,
                  provider_name: _builtins.str):
         """
-        :param _builtins.str create_time: Product creation time.According to ISO8601 standard, UTC time is used in the format: YYYY-MM-DDThh:mm:ssZ.
-        :param _builtins.str description: Product description.
-        :param _builtins.bool has_default_launch_option: Whether there is a default Startup option. Value:-true: There is a default Startup option, and there is no need to fill in the portfolio when starting the product or updating the instance.-false: there is no default Startup option. You must fill in the portfolio when starting the product or updating the instance. For more information about how to obtain the portfolio, see ListLaunchOptions.> If the product is added to only one product portfolio, there will be a default Startup option. If the product is added to multiple product combinations, there will be multiple startup options at the same time, but there is no default Startup option at this time.
-        :param _builtins.str id: ID of product, Its value is the same as `product_id`.
-        :param _builtins.str product_arn: Product ARN.
-        :param _builtins.str product_id: Product ID.
-        :param _builtins.str product_name: Product name.
-        :param _builtins.str product_type: Type of product.The value is Ros, which indicates the resource orchestration service (ROS).
-        :param _builtins.str provider_name: Product provider.
+        :param _builtins.str create_time: (String) Product creation time.According to ISO8601 standard, UTC time is used in the format: YYYY-MM-DDThh:mm:ssZ.
+        :param _builtins.str description: (String) Product description.
+        :param _builtins.bool has_default_launch_option: (Bool) Whether there is a default Startup option. Value:-true: There is a default Startup option, and there is no need to fill in the portfolio when starting the product or updating the instance.-false: there is no default Startup option. You must fill in the portfolio when starting the product or updating the instance. For more information about how to obtain the portfolio, see ListLaunchOptions.> If the product is added to only one product portfolio, there will be a default Startup option. If the product is added to multiple product combinations, there will be multiple startup options at the same time, but there is no default Startup option at this time.
+        :param _builtins.str id: (String) ID of product, Its value is the same as `product_id`.
+        :param _builtins.str product_arn: (String) Product ARN.
+        :param _builtins.str product_id: (String) Product ID.
+        :param _builtins.str product_name: (String) Product name.
+        :param _builtins.str product_type: (String) Type of product.The value is Ros, which indicates the resource orchestration service (ROS).
+        :param _builtins.str provider_name: (String) Product provider.
         """
         pulumi.set(__self__, "create_time", create_time)
         pulumi.set(__self__, "description", description)
@@ -184,7 +184,7 @@ class GetEndUserProductsEndUserProductResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        Product creation time.According to ISO8601 standard, UTC time is used in the format: YYYY-MM-DDThh:mm:ssZ.
+        (String) Product creation time.According to ISO8601 standard, UTC time is used in the format: YYYY-MM-DDThh:mm:ssZ.
         """
         return pulumi.get(self, "create_time")
 
@@ -192,7 +192,7 @@ class GetEndUserProductsEndUserProductResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        Product description.
+        (String) Product description.
         """
         return pulumi.get(self, "description")
 
@@ -200,7 +200,7 @@ class GetEndUserProductsEndUserProductResult(dict):
     @pulumi.getter(name="hasDefaultLaunchOption")
     def has_default_launch_option(self) -> _builtins.bool:
         """
-        Whether there is a default Startup option. Value:-true: There is a default Startup option, and there is no need to fill in the portfolio when starting the product or updating the instance.-false: there is no default Startup option. You must fill in the portfolio when starting the product or updating the instance. For more information about how to obtain the portfolio, see ListLaunchOptions.> If the product is added to only one product portfolio, there will be a default Startup option. If the product is added to multiple product combinations, there will be multiple startup options at the same time, but there is no default Startup option at this time.
+        (Bool) Whether there is a default Startup option. Value:-true: There is a default Startup option, and there is no need to fill in the portfolio when starting the product or updating the instance.-false: there is no default Startup option. You must fill in the portfolio when starting the product or updating the instance. For more information about how to obtain the portfolio, see ListLaunchOptions.> If the product is added to only one product portfolio, there will be a default Startup option. If the product is added to multiple product combinations, there will be multiple startup options at the same time, but there is no default Startup option at this time.
         """
         return pulumi.get(self, "has_default_launch_option")
 
@@ -208,7 +208,7 @@ class GetEndUserProductsEndUserProductResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of product, Its value is the same as `product_id`.
+        (String) ID of product, Its value is the same as `product_id`.
         """
         return pulumi.get(self, "id")
 
@@ -216,7 +216,7 @@ class GetEndUserProductsEndUserProductResult(dict):
     @pulumi.getter(name="productArn")
     def product_arn(self) -> _builtins.str:
         """
-        Product ARN.
+        (String) Product ARN.
         """
         return pulumi.get(self, "product_arn")
 
@@ -224,7 +224,7 @@ class GetEndUserProductsEndUserProductResult(dict):
     @pulumi.getter(name="productId")
     def product_id(self) -> _builtins.str:
         """
-        Product ID.
+        (String) Product ID.
         """
         return pulumi.get(self, "product_id")
 
@@ -232,7 +232,7 @@ class GetEndUserProductsEndUserProductResult(dict):
     @pulumi.getter(name="productName")
     def product_name(self) -> _builtins.str:
         """
-        Product name.
+        (String) Product name.
         """
         return pulumi.get(self, "product_name")
 
@@ -240,7 +240,7 @@ class GetEndUserProductsEndUserProductResult(dict):
     @pulumi.getter(name="productType")
     def product_type(self) -> _builtins.str:
         """
-        Type of product.The value is Ros, which indicates the resource orchestration service (ROS).
+        (String) Type of product.The value is Ros, which indicates the resource orchestration service (ROS).
         """
         return pulumi.get(self, "product_type")
 
@@ -248,7 +248,7 @@ class GetEndUserProductsEndUserProductResult(dict):
     @pulumi.getter(name="providerName")
     def provider_name(self) -> _builtins.str:
         """
-        Product provider.
+        (String) Product provider.
         """
         return pulumi.get(self, "provider_name")
 
@@ -262,9 +262,9 @@ class GetLaunchOptionsLaunchOptionResult(dict):
                  portfolio_name: _builtins.str):
         """
         :param Sequence['GetLaunchOptionsLaunchOptionConstraintSummaryArgs'] constraint_summaries: List of constraints.
-        :param _builtins.str id: ID of Service Catalog Launch Option.
-        :param _builtins.str portfolio_id: Product mix ID.
-        :param _builtins.str portfolio_name: Product portfolio name.
+        :param _builtins.str id: (String) ID of Service Catalog Launch Option.
+        :param _builtins.str portfolio_id: (String) Product mix ID.
+        :param _builtins.str portfolio_name: (String) Product portfolio name.
         """
         pulumi.set(__self__, "constraint_summaries", constraint_summaries)
         pulumi.set(__self__, "id", id)
@@ -283,7 +283,7 @@ class GetLaunchOptionsLaunchOptionResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of Service Catalog Launch Option.
+        (String) ID of Service Catalog Launch Option.
         """
         return pulumi.get(self, "id")
 
@@ -291,7 +291,7 @@ class GetLaunchOptionsLaunchOptionResult(dict):
     @pulumi.getter(name="portfolioId")
     def portfolio_id(self) -> _builtins.str:
         """
-        Product mix ID.
+        (String) Product mix ID.
         """
         return pulumi.get(self, "portfolio_id")
 
@@ -299,7 +299,7 @@ class GetLaunchOptionsLaunchOptionResult(dict):
     @pulumi.getter(name="portfolioName")
     def portfolio_name(self) -> _builtins.str:
         """
-        Product portfolio name.
+        (String) Product portfolio name.
         """
         return pulumi.get(self, "portfolio_name")
 
@@ -310,8 +310,8 @@ class GetLaunchOptionsLaunchOptionConstraintSummaryResult(dict):
                  constraint_type: _builtins.str,
                  description: _builtins.str):
         """
-        :param _builtins.str constraint_type: Constraint type.The value is Launch, which indicates that the constraint is started.
-        :param _builtins.str description: Constraint description.
+        :param _builtins.str constraint_type: (String) Constraint type.The value is Launch, which indicates that the constraint is started.
+        :param _builtins.str description: (String) Constraint description.
         """
         pulumi.set(__self__, "constraint_type", constraint_type)
         pulumi.set(__self__, "description", description)
@@ -320,7 +320,7 @@ class GetLaunchOptionsLaunchOptionConstraintSummaryResult(dict):
     @pulumi.getter(name="constraintType")
     def constraint_type(self) -> _builtins.str:
         """
-        Constraint type.The value is Launch, which indicates that the constraint is started.
+        (String) Constraint type.The value is Launch, which indicates that the constraint is started.
         """
         return pulumi.get(self, "constraint_type")
 
@@ -328,7 +328,7 @@ class GetLaunchOptionsLaunchOptionConstraintSummaryResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        Constraint description.
+        (String) Constraint description.
         """
         return pulumi.get(self, "description")
 
@@ -342,9 +342,9 @@ class GetLaunchOptionsOptionResult(dict):
                  portfolio_name: _builtins.str):
         """
         :param Sequence['GetLaunchOptionsOptionConstraintSummaryArgs'] constraint_summaries: List of constraints.
-        :param _builtins.str id: ID of Service Catalog Launch Option.
-        :param _builtins.str portfolio_id: Product mix ID.
-        :param _builtins.str portfolio_name: Product portfolio name.
+        :param _builtins.str id: (String) ID of Service Catalog Launch Option.
+        :param _builtins.str portfolio_id: (String) Product mix ID.
+        :param _builtins.str portfolio_name: (String) Product portfolio name.
         """
         pulumi.set(__self__, "constraint_summaries", constraint_summaries)
         pulumi.set(__self__, "id", id)
@@ -363,7 +363,7 @@ class GetLaunchOptionsOptionResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of Service Catalog Launch Option.
+        (String) ID of Service Catalog Launch Option.
         """
         return pulumi.get(self, "id")
 
@@ -371,7 +371,7 @@ class GetLaunchOptionsOptionResult(dict):
     @pulumi.getter(name="portfolioId")
     def portfolio_id(self) -> _builtins.str:
         """
-        Product mix ID.
+        (String) Product mix ID.
         """
         return pulumi.get(self, "portfolio_id")
 
@@ -379,7 +379,7 @@ class GetLaunchOptionsOptionResult(dict):
     @pulumi.getter(name="portfolioName")
     def portfolio_name(self) -> _builtins.str:
         """
-        Product portfolio name.
+        (String) Product portfolio name.
         """
         return pulumi.get(self, "portfolio_name")
 
@@ -390,8 +390,8 @@ class GetLaunchOptionsOptionConstraintSummaryResult(dict):
                  constraint_type: _builtins.str,
                  description: _builtins.str):
         """
-        :param _builtins.str constraint_type: Constraint type.The value is Launch, which indicates that the constraint is started.
-        :param _builtins.str description: Constraint description.
+        :param _builtins.str constraint_type: (String) Constraint type.The value is Launch, which indicates that the constraint is started.
+        :param _builtins.str description: (String) Constraint description.
         """
         pulumi.set(__self__, "constraint_type", constraint_type)
         pulumi.set(__self__, "description", description)
@@ -400,7 +400,7 @@ class GetLaunchOptionsOptionConstraintSummaryResult(dict):
     @pulumi.getter(name="constraintType")
     def constraint_type(self) -> _builtins.str:
         """
-        Constraint type.The value is Launch, which indicates that the constraint is started.
+        (String) Constraint type.The value is Launch, which indicates that the constraint is started.
         """
         return pulumi.get(self, "constraint_type")
 
@@ -408,7 +408,7 @@ class GetLaunchOptionsOptionConstraintSummaryResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        Constraint description.
+        (String) Constraint description.
         """
         return pulumi.get(self, "description")
 
@@ -424,13 +424,13 @@ class GetPortfoliosPortfolioResult(dict):
                  portfolio_name: _builtins.str,
                  provider_name: _builtins.str):
         """
-        :param _builtins.str create_time: The creation time of the portfolio
-        :param _builtins.str description: The description of the portfolio
-        :param _builtins.str id: The ID of the portfolio
-        :param _builtins.str portfolio_arn: The ARN of the portfolio
-        :param _builtins.str portfolio_id: The ID of the portfolio
-        :param _builtins.str portfolio_name: The name of the portfolio
-        :param _builtins.str provider_name: The provider name of the portfolio
+        :param _builtins.str create_time: (String) The creation time of the portfolio
+        :param _builtins.str description: (String) The description of the portfolio
+        :param _builtins.str id: (String) The ID of the portfolio
+        :param _builtins.str portfolio_arn: (String) The ARN of the portfolio
+        :param _builtins.str portfolio_id: (String) The ID of the portfolio
+        :param _builtins.str portfolio_name: (String) The name of the portfolio
+        :param _builtins.str provider_name: (String) The provider name of the portfolio
         """
         pulumi.set(__self__, "create_time", create_time)
         pulumi.set(__self__, "description", description)
@@ -444,7 +444,7 @@ class GetPortfoliosPortfolioResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of the portfolio
+        (String) The creation time of the portfolio
         """
         return pulumi.get(self, "create_time")
 
@@ -452,7 +452,7 @@ class GetPortfoliosPortfolioResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the portfolio
+        (String) The description of the portfolio
         """
         return pulumi.get(self, "description")
 
@@ -460,7 +460,7 @@ class GetPortfoliosPortfolioResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the portfolio
+        (String) The ID of the portfolio
         """
         return pulumi.get(self, "id")
 
@@ -468,7 +468,7 @@ class GetPortfoliosPortfolioResult(dict):
     @pulumi.getter(name="portfolioArn")
     def portfolio_arn(self) -> _builtins.str:
         """
-        The ARN of the portfolio
+        (String) The ARN of the portfolio
         """
         return pulumi.get(self, "portfolio_arn")
 
@@ -476,7 +476,7 @@ class GetPortfoliosPortfolioResult(dict):
     @pulumi.getter(name="portfolioId")
     def portfolio_id(self) -> _builtins.str:
         """
-        The ID of the portfolio
+        (String) The ID of the portfolio
         """
         return pulumi.get(self, "portfolio_id")
 
@@ -484,7 +484,7 @@ class GetPortfoliosPortfolioResult(dict):
     @pulumi.getter(name="portfolioName")
     def portfolio_name(self) -> _builtins.str:
         """
-        The name of the portfolio
+        (String) The name of the portfolio
         """
         return pulumi.get(self, "portfolio_name")
 
@@ -492,7 +492,7 @@ class GetPortfoliosPortfolioResult(dict):
     @pulumi.getter(name="providerName")
     def provider_name(self) -> _builtins.str:
         """
-        The provider name of the portfolio
+        (String) The provider name of the portfolio
         """
         return pulumi.get(self, "provider_name")
 
@@ -510,15 +510,15 @@ class GetProductAsEndUsersUserResult(dict):
                  product_type: _builtins.str,
                  provider_name: _builtins.str):
         """
-        :param _builtins.str create_time: Product creation time.According to ISO8601 standard, UTC time is used in the format: YYYY-MM-DDThh:mm:ssZ.
-        :param _builtins.str description: Product description.
-        :param _builtins.bool has_default_launch_option: Whether there is a default Startup option. Value:-true: There is a default Startup option, and there is no need to fill in the portfolio when starting the product or updating the instance.-false: there is no default Startup option. You must fill in the portfolio when starting the product or updating the instance. > If the product is added to only one product portfolio, there will be a default Startup option. If the product is added to multiple product combinations, there will be multiple startup options at the same time, but there is no default Startup option at this time.
-        :param _builtins.str id: ID of product, Its value is the same as `product_id`.
-        :param _builtins.str product_arn: Product ARN.
-        :param _builtins.str product_id: Product ID.
-        :param _builtins.str product_name: Product name.
-        :param _builtins.str product_type: Type of product.The value is Ros, which indicates the resource orchestration service (ROS).
-        :param _builtins.str provider_name: Product provider.
+        :param _builtins.str create_time: (String) Product creation time.According to ISO8601 standard, UTC time is used in the format: YYYY-MM-DDThh:mm:ssZ.
+        :param _builtins.str description: (String) Product description.
+        :param _builtins.bool has_default_launch_option: (Bool) Whether there is a default Startup option. Value:-true: There is a default Startup option, and there is no need to fill in the portfolio when starting the product or updating the instance.-false: there is no default Startup option. You must fill in the portfolio when starting the product or updating the instance. > If the product is added to only one product portfolio, there will be a default Startup option. If the product is added to multiple product combinations, there will be multiple startup options at the same time, but there is no default Startup option at this time.
+        :param _builtins.str id: (String) ID of product, Its value is the same as `product_id`.
+        :param _builtins.str product_arn: (String) Product ARN.
+        :param _builtins.str product_id: (String) Product ID.
+        :param _builtins.str product_name: (String) Product name.
+        :param _builtins.str product_type: (String) Type of product.The value is Ros, which indicates the resource orchestration service (ROS).
+        :param _builtins.str provider_name: (String) Product provider.
         """
         pulumi.set(__self__, "create_time", create_time)
         pulumi.set(__self__, "description", description)
@@ -534,7 +534,7 @@ class GetProductAsEndUsersUserResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        Product creation time.According to ISO8601 standard, UTC time is used in the format: YYYY-MM-DDThh:mm:ssZ.
+        (String) Product creation time.According to ISO8601 standard, UTC time is used in the format: YYYY-MM-DDThh:mm:ssZ.
         """
         return pulumi.get(self, "create_time")
 
@@ -542,7 +542,7 @@ class GetProductAsEndUsersUserResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        Product description.
+        (String) Product description.
         """
         return pulumi.get(self, "description")
 
@@ -550,7 +550,7 @@ class GetProductAsEndUsersUserResult(dict):
     @pulumi.getter(name="hasDefaultLaunchOption")
     def has_default_launch_option(self) -> _builtins.bool:
         """
-        Whether there is a default Startup option. Value:-true: There is a default Startup option, and there is no need to fill in the portfolio when starting the product or updating the instance.-false: there is no default Startup option. You must fill in the portfolio when starting the product or updating the instance. > If the product is added to only one product portfolio, there will be a default Startup option. If the product is added to multiple product combinations, there will be multiple startup options at the same time, but there is no default Startup option at this time.
+        (Bool) Whether there is a default Startup option. Value:-true: There is a default Startup option, and there is no need to fill in the portfolio when starting the product or updating the instance.-false: there is no default Startup option. You must fill in the portfolio when starting the product or updating the instance. > If the product is added to only one product portfolio, there will be a default Startup option. If the product is added to multiple product combinations, there will be multiple startup options at the same time, but there is no default Startup option at this time.
         """
         return pulumi.get(self, "has_default_launch_option")
 
@@ -558,7 +558,7 @@ class GetProductAsEndUsersUserResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of product, Its value is the same as `product_id`.
+        (String) ID of product, Its value is the same as `product_id`.
         """
         return pulumi.get(self, "id")
 
@@ -566,7 +566,7 @@ class GetProductAsEndUsersUserResult(dict):
     @pulumi.getter(name="productArn")
     def product_arn(self) -> _builtins.str:
         """
-        Product ARN.
+        (String) Product ARN.
         """
         return pulumi.get(self, "product_arn")
 
@@ -574,7 +574,7 @@ class GetProductAsEndUsersUserResult(dict):
     @pulumi.getter(name="productId")
     def product_id(self) -> _builtins.str:
         """
-        Product ID.
+        (String) Product ID.
         """
         return pulumi.get(self, "product_id")
 
@@ -582,7 +582,7 @@ class GetProductAsEndUsersUserResult(dict):
     @pulumi.getter(name="productName")
     def product_name(self) -> _builtins.str:
         """
-        Product name.
+        (String) Product name.
         """
         return pulumi.get(self, "product_name")
 
@@ -590,7 +590,7 @@ class GetProductAsEndUsersUserResult(dict):
     @pulumi.getter(name="productType")
     def product_type(self) -> _builtins.str:
         """
-        Type of product.The value is Ros, which indicates the resource orchestration service (ROS).
+        (String) Type of product.The value is Ros, which indicates the resource orchestration service (ROS).
         """
         return pulumi.get(self, "product_type")
 
@@ -598,7 +598,7 @@ class GetProductAsEndUsersUserResult(dict):
     @pulumi.getter(name="providerName")
     def provider_name(self) -> _builtins.str:
         """
-        Product provider.
+        (String) Product provider.
         """
         return pulumi.get(self, "provider_name")
 
@@ -617,16 +617,16 @@ class GetProductVersionsProductVersionResult(dict):
                  template_type: _builtins.str,
                  template_url: _builtins.str):
         """
-        :param _builtins.bool active: Whether the version is activated
-        :param _builtins.str create_time: The creation time of the resource
-        :param _builtins.str description: Version description
-        :param _builtins.str guidance: Administrator guidance
-        :param _builtins.str id: ID of product version.
+        :param _builtins.bool active: (Bool) Whether the version is activated
+        :param _builtins.str create_time: (String) The creation time of the resource
+        :param _builtins.str description: (String) Version description
+        :param _builtins.str guidance: (String) Administrator guidance
+        :param _builtins.str id: (String) ID of product version.
         :param _builtins.str product_id: Product ID
-        :param _builtins.str product_version_id: The first ID of the resource
-        :param _builtins.str product_version_name: The name of the resource
-        :param _builtins.str template_type: Template Type
-        :param _builtins.str template_url: Template URL
+        :param _builtins.str product_version_id: (String) The first ID of the resource
+        :param _builtins.str product_version_name: (String) The name of the resource
+        :param _builtins.str template_type: (String) Template Type
+        :param _builtins.str template_url: (String) Template URL
         """
         pulumi.set(__self__, "active", active)
         pulumi.set(__self__, "create_time", create_time)
@@ -643,7 +643,7 @@ class GetProductVersionsProductVersionResult(dict):
     @pulumi.getter
     def active(self) -> _builtins.bool:
         """
-        Whether the version is activated
+        (Bool) Whether the version is activated
         """
         return pulumi.get(self, "active")
 
@@ -651,7 +651,7 @@ class GetProductVersionsProductVersionResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -659,7 +659,7 @@ class GetProductVersionsProductVersionResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        Version description
+        (String) Version description
         """
         return pulumi.get(self, "description")
 
@@ -667,7 +667,7 @@ class GetProductVersionsProductVersionResult(dict):
     @pulumi.getter
     def guidance(self) -> _builtins.str:
         """
-        Administrator guidance
+        (String) Administrator guidance
         """
         return pulumi.get(self, "guidance")
 
@@ -675,7 +675,7 @@ class GetProductVersionsProductVersionResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of product version.
+        (String) ID of product version.
         """
         return pulumi.get(self, "id")
 
@@ -691,7 +691,7 @@ class GetProductVersionsProductVersionResult(dict):
     @pulumi.getter(name="productVersionId")
     def product_version_id(self) -> _builtins.str:
         """
-        The first ID of the resource
+        (String) The first ID of the resource
         """
         return pulumi.get(self, "product_version_id")
 
@@ -699,7 +699,7 @@ class GetProductVersionsProductVersionResult(dict):
     @pulumi.getter(name="productVersionName")
     def product_version_name(self) -> _builtins.str:
         """
-        The name of the resource
+        (String) The name of the resource
         """
         return pulumi.get(self, "product_version_name")
 
@@ -707,7 +707,7 @@ class GetProductVersionsProductVersionResult(dict):
     @pulumi.getter(name="templateType")
     def template_type(self) -> _builtins.str:
         """
-        Template Type
+        (String) Template Type
         """
         return pulumi.get(self, "template_type")
 
@@ -715,7 +715,7 @@ class GetProductVersionsProductVersionResult(dict):
     @pulumi.getter(name="templateUrl")
     def template_url(self) -> _builtins.str:
         """
-        Template URL
+        (String) Template URL
         """
         return pulumi.get(self, "template_url")
 
@@ -734,16 +734,16 @@ class GetProductVersionsVersionResult(dict):
                  template_type: _builtins.str,
                  template_url: _builtins.str):
         """
-        :param _builtins.bool active: Whether the version is activated
-        :param _builtins.str create_time: The creation time of the resource
-        :param _builtins.str description: Version description
-        :param _builtins.str guidance: Administrator guidance
-        :param _builtins.str id: ID of product version.
+        :param _builtins.bool active: (Bool) Whether the version is activated
+        :param _builtins.str create_time: (String) The creation time of the resource
+        :param _builtins.str description: (String) Version description
+        :param _builtins.str guidance: (String) Administrator guidance
+        :param _builtins.str id: (String) ID of product version.
         :param _builtins.str product_id: Product ID
-        :param _builtins.str product_version_id: The first ID of the resource
-        :param _builtins.str product_version_name: The name of the resource
-        :param _builtins.str template_type: Template Type
-        :param _builtins.str template_url: Template URL
+        :param _builtins.str product_version_id: (String) The first ID of the resource
+        :param _builtins.str product_version_name: (String) The name of the resource
+        :param _builtins.str template_type: (String) Template Type
+        :param _builtins.str template_url: (String) Template URL
         """
         pulumi.set(__self__, "active", active)
         pulumi.set(__self__, "create_time", create_time)
@@ -760,7 +760,7 @@ class GetProductVersionsVersionResult(dict):
     @pulumi.getter
     def active(self) -> _builtins.bool:
         """
-        Whether the version is activated
+        (Bool) Whether the version is activated
         """
         return pulumi.get(self, "active")
 
@@ -768,7 +768,7 @@ class GetProductVersionsVersionResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -776,7 +776,7 @@ class GetProductVersionsVersionResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        Version description
+        (String) Version description
         """
         return pulumi.get(self, "description")
 
@@ -784,7 +784,7 @@ class GetProductVersionsVersionResult(dict):
     @pulumi.getter
     def guidance(self) -> _builtins.str:
         """
-        Administrator guidance
+        (String) Administrator guidance
         """
         return pulumi.get(self, "guidance")
 
@@ -792,7 +792,7 @@ class GetProductVersionsVersionResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of product version.
+        (String) ID of product version.
         """
         return pulumi.get(self, "id")
 
@@ -808,7 +808,7 @@ class GetProductVersionsVersionResult(dict):
     @pulumi.getter(name="productVersionId")
     def product_version_id(self) -> _builtins.str:
         """
-        The first ID of the resource
+        (String) The first ID of the resource
         """
         return pulumi.get(self, "product_version_id")
 
@@ -816,7 +816,7 @@ class GetProductVersionsVersionResult(dict):
     @pulumi.getter(name="productVersionName")
     def product_version_name(self) -> _builtins.str:
         """
-        The name of the resource
+        (String) The name of the resource
         """
         return pulumi.get(self, "product_version_name")
 
@@ -824,7 +824,7 @@ class GetProductVersionsVersionResult(dict):
     @pulumi.getter(name="templateType")
     def template_type(self) -> _builtins.str:
         """
-        Template Type
+        (String) Template Type
         """
         return pulumi.get(self, "template_type")
 
@@ -832,7 +832,7 @@ class GetProductVersionsVersionResult(dict):
     @pulumi.getter(name="templateUrl")
     def template_url(self) -> _builtins.str:
         """
-        Template URL
+        (String) Template URL
         """
         return pulumi.get(self, "template_url")
 
@@ -862,27 +862,31 @@ class GetProvisionedProductsProductResult(dict):
                  stack_region_id: _builtins.str,
                  status: _builtins.str,
                  status_message: _builtins.str,
-                 tags: Optional[Mapping[str, _builtins.str]] = None):
+                 tags: Mapping[str, _builtins.str]):
         """
-        :param _builtins.str create_time: The creation time of the product instance
-        :param _builtins.str last_provisioning_task_id: The ID of the last instance operation task
-        :param _builtins.str last_successful_provisioning_task_id: The ID of the last successful instance operation task
-        :param _builtins.str last_task_id: The ID of the last task
-        :param _builtins.str owner_principal_id: The RAM entity ID of the owner
-        :param _builtins.str owner_principal_type: The RAM entity type of the owner
-        :param _builtins.str portfolio_id: Product mix ID.> When there is a default Startup option, there is no need to fill in the portfolio. When there is no default Startup option, you must fill in the portfolio.
-        :param _builtins.str product_id: Product ID.
-        :param _builtins.str product_name: The name of the product
-        :param _builtins.str product_version_id: Product version ID.
-        :param _builtins.str product_version_name: The name of the product version
-        :param _builtins.str provisioned_product_arn: The ARN of the product instance
-        :param _builtins.str provisioned_product_id: The ID of the instance.
-        :param _builtins.str provisioned_product_name: The name of the instance.The length is 1~128 characters.
-        :param _builtins.str provisioned_product_type: Instance type.The value is RosStack, which indicates the stack of Alibaba Cloud resource orchestration service (ROS).
-        :param _builtins.str stack_id: The ID of the ROS stack
-        :param _builtins.str stack_region_id: The ID of the region to which the resource stack of the Alibaba Cloud resource orchestration service (ROS) belongs.
-        :param _builtins.str status: Instance status
-        :param _builtins.str status_message: The status message of the product instance
+        :param _builtins.str create_time: (String) The creation time of the product instance
+        :param _builtins.str id: (String) The ID of the provisioned product.
+        :param _builtins.str last_provisioning_task_id: (String) The ID of the last instance operation task
+        :param _builtins.str last_successful_provisioning_task_id: (String) The ID of the last successful instance operation task
+        :param _builtins.str last_task_id: (String) The ID of the last task
+        :param Sequence['GetProvisionedProductsProductOutputArgs'] outputs: The output value of the template.
+        :param _builtins.str owner_principal_id: (String) The RAM entity ID of the owner
+        :param _builtins.str owner_principal_type: (String) The RAM entity type of the owner
+        :param Sequence['GetProvisionedProductsProductParameterArgs'] parameters: The template parameters entered by the user.
+        :param _builtins.str portfolio_id: (String) Product mix ID.
+        :param _builtins.str product_id: (String) Product ID.
+        :param _builtins.str product_name: (String) The name of the product
+        :param _builtins.str product_version_id: (String) Product version ID.
+        :param _builtins.str product_version_name: (String) The name of the product version
+        :param _builtins.str provisioned_product_arn: (String) The ARN of the product instance
+        :param _builtins.str provisioned_product_id: (String) The ID of the instance.
+        :param _builtins.str provisioned_product_name: (String) The name of the instance.
+        :param _builtins.str provisioned_product_type: (String) Instance type.
+        :param _builtins.str stack_id: (String) The ID of the ROS stack
+        :param _builtins.str stack_region_id: (String) The ID of the region to which the resource stack belongs.
+        :param _builtins.str status: (String) Instance status
+        :param _builtins.str status_message: (String) The status message of the product instance
+        :param Mapping[str, _builtins.str] tags: (Map) A mapping of tags of the provisioned product.
         """
         pulumi.set(__self__, "create_time", create_time)
         pulumi.set(__self__, "id", id)
@@ -906,27 +910,29 @@ class GetProvisionedProductsProductResult(dict):
         pulumi.set(__self__, "stack_region_id", stack_region_id)
         pulumi.set(__self__, "status", status)
         pulumi.set(__self__, "status_message", status_message)
-        if tags is not None:
-            pulumi.set(__self__, "tags", tags)
+        pulumi.set(__self__, "tags", tags)
 
     @_builtins.property
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of the product instance
+        (String) The creation time of the product instance
         """
         return pulumi.get(self, "create_time")
 
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
+        """
+        (String) The ID of the provisioned product.
+        """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter(name="lastProvisioningTaskId")
     def last_provisioning_task_id(self) -> _builtins.str:
         """
-        The ID of the last instance operation task
+        (String) The ID of the last instance operation task
         """
         return pulumi.get(self, "last_provisioning_task_id")
 
@@ -934,7 +940,7 @@ class GetProvisionedProductsProductResult(dict):
     @pulumi.getter(name="lastSuccessfulProvisioningTaskId")
     def last_successful_provisioning_task_id(self) -> _builtins.str:
         """
-        The ID of the last successful instance operation task
+        (String) The ID of the last successful instance operation task
         """
         return pulumi.get(self, "last_successful_provisioning_task_id")
 
@@ -942,20 +948,23 @@ class GetProvisionedProductsProductResult(dict):
     @pulumi.getter(name="lastTaskId")
     def last_task_id(self) -> _builtins.str:
         """
-        The ID of the last task
+        (String) The ID of the last task
         """
         return pulumi.get(self, "last_task_id")
 
     @_builtins.property
     @pulumi.getter
     def outputs(self) -> Sequence['outputs.GetProvisionedProductsProductOutputResult']:
+        """
+        The output value of the template.
+        """
         return pulumi.get(self, "outputs")
 
     @_builtins.property
     @pulumi.getter(name="ownerPrincipalId")
     def owner_principal_id(self) -> _builtins.str:
         """
-        The RAM entity ID of the owner
+        (String) The RAM entity ID of the owner
         """
         return pulumi.get(self, "owner_principal_id")
 
@@ -963,20 +972,23 @@ class GetProvisionedProductsProductResult(dict):
     @pulumi.getter(name="ownerPrincipalType")
     def owner_principal_type(self) -> _builtins.str:
         """
-        The RAM entity type of the owner
+        (String) The RAM entity type of the owner
         """
         return pulumi.get(self, "owner_principal_type")
 
     @_builtins.property
     @pulumi.getter
     def parameters(self) -> Sequence['outputs.GetProvisionedProductsProductParameterResult']:
+        """
+        The template parameters entered by the user.
+        """
         return pulumi.get(self, "parameters")
 
     @_builtins.property
     @pulumi.getter(name="portfolioId")
     def portfolio_id(self) -> _builtins.str:
         """
-        Product mix ID.> When there is a default Startup option, there is no need to fill in the portfolio. When there is no default Startup option, you must fill in the portfolio.
+        (String) Product mix ID.
         """
         return pulumi.get(self, "portfolio_id")
 
@@ -984,7 +996,7 @@ class GetProvisionedProductsProductResult(dict):
     @pulumi.getter(name="productId")
     def product_id(self) -> _builtins.str:
         """
-        Product ID.
+        (String) Product ID.
         """
         return pulumi.get(self, "product_id")
 
@@ -992,7 +1004,7 @@ class GetProvisionedProductsProductResult(dict):
     @pulumi.getter(name="productName")
     def product_name(self) -> _builtins.str:
         """
-        The name of the product
+        (String) The name of the product
         """
         return pulumi.get(self, "product_name")
 
@@ -1000,7 +1012,7 @@ class GetProvisionedProductsProductResult(dict):
     @pulumi.getter(name="productVersionId")
     def product_version_id(self) -> _builtins.str:
         """
-        Product version ID.
+        (String) Product version ID.
         """
         return pulumi.get(self, "product_version_id")
 
@@ -1008,7 +1020,7 @@ class GetProvisionedProductsProductResult(dict):
     @pulumi.getter(name="productVersionName")
     def product_version_name(self) -> _builtins.str:
         """
-        The name of the product version
+        (String) The name of the product version
         """
         return pulumi.get(self, "product_version_name")
 
@@ -1016,7 +1028,7 @@ class GetProvisionedProductsProductResult(dict):
     @pulumi.getter(name="provisionedProductArn")
     def provisioned_product_arn(self) -> _builtins.str:
         """
-        The ARN of the product instance
+        (String) The ARN of the product instance
         """
         return pulumi.get(self, "provisioned_product_arn")
 
@@ -1024,7 +1036,7 @@ class GetProvisionedProductsProductResult(dict):
     @pulumi.getter(name="provisionedProductId")
     def provisioned_product_id(self) -> _builtins.str:
         """
-        The ID of the instance.
+        (String) The ID of the instance.
         """
         return pulumi.get(self, "provisioned_product_id")
 
@@ -1032,7 +1044,7 @@ class GetProvisionedProductsProductResult(dict):
     @pulumi.getter(name="provisionedProductName")
     def provisioned_product_name(self) -> _builtins.str:
         """
-        The name of the instance.The length is 1~128 characters.
+        (String) The name of the instance.
         """
         return pulumi.get(self, "provisioned_product_name")
 
@@ -1040,7 +1052,7 @@ class GetProvisionedProductsProductResult(dict):
     @pulumi.getter(name="provisionedProductType")
     def provisioned_product_type(self) -> _builtins.str:
         """
-        Instance type.The value is RosStack, which indicates the stack of Alibaba Cloud resource orchestration service (ROS).
+        (String) Instance type.
         """
         return pulumi.get(self, "provisioned_product_type")
 
@@ -1048,7 +1060,7 @@ class GetProvisionedProductsProductResult(dict):
     @pulumi.getter(name="stackId")
     def stack_id(self) -> _builtins.str:
         """
-        The ID of the ROS stack
+        (String) The ID of the ROS stack
         """
         return pulumi.get(self, "stack_id")
 
@@ -1056,7 +1068,7 @@ class GetProvisionedProductsProductResult(dict):
     @pulumi.getter(name="stackRegionId")
     def stack_region_id(self) -> _builtins.str:
         """
-        The ID of the region to which the resource stack of the Alibaba Cloud resource orchestration service (ROS) belongs.
+        (String) The ID of the region to which the resource stack belongs.
         """
         return pulumi.get(self, "stack_region_id")
 
@@ -1064,7 +1076,7 @@ class GetProvisionedProductsProductResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        Instance status
+        (String) Instance status
         """
         return pulumi.get(self, "status")
 
@@ -1072,13 +1084,16 @@ class GetProvisionedProductsProductResult(dict):
     @pulumi.getter(name="statusMessage")
     def status_message(self) -> _builtins.str:
         """
-        The status message of the product instance
+        (String) The status message of the product instance
         """
         return pulumi.get(self, "status_message")
 
     @_builtins.property
     @pulumi.getter
-    def tags(self) -> Optional[Mapping[str, _builtins.str]]:
+    def tags(self) -> Mapping[str, _builtins.str]:
+        """
+        (Map) A mapping of tags of the provisioned product.
+        """
         return pulumi.get(self, "tags")
 
 
@@ -1088,6 +1103,11 @@ class GetProvisionedProductsProductOutputResult(dict):
                  description: _builtins.str,
                  output_key: _builtins.str,
                  output_value: _builtins.str):
+        """
+        :param _builtins.str description: (String) Description of the output value defined in the template.
+        :param _builtins.str output_key: (String) The name of the output value defined in the template.
+        :param _builtins.str output_value: (String) The content of the output value defined in the template.
+        """
         pulumi.set(__self__, "description", description)
         pulumi.set(__self__, "output_key", output_key)
         pulumi.set(__self__, "output_value", output_value)
@@ -1095,16 +1115,25 @@ class GetProvisionedProductsProductOutputResult(dict):
     @_builtins.property
     @pulumi.getter
     def description(self) -> _builtins.str:
+        """
+        (String) Description of the output value defined in the template.
+        """
         return pulumi.get(self, "description")
 
     @_builtins.property
     @pulumi.getter(name="outputKey")
     def output_key(self) -> _builtins.str:
+        """
+        (String) The name of the output value defined in the template.
+        """
         return pulumi.get(self, "output_key")
 
     @_builtins.property
     @pulumi.getter(name="outputValue")
     def output_value(self) -> _builtins.str:
+        """
+        (String) The content of the output value defined in the template.
+        """
         return pulumi.get(self, "output_value")
 
 
@@ -1113,17 +1142,27 @@ class GetProvisionedProductsProductParameterResult(dict):
     def __init__(__self__, *,
                  parameter_key: _builtins.str,
                  parameter_value: _builtins.str):
+        """
+        :param _builtins.str parameter_key: (String) The name of the parameter defined in the template.
+        :param _builtins.str parameter_value: (String) The Template parameter value entered by the user.
+        """
         pulumi.set(__self__, "parameter_key", parameter_key)
         pulumi.set(__self__, "parameter_value", parameter_value)
 
     @_builtins.property
     @pulumi.getter(name="parameterKey")
     def parameter_key(self) -> _builtins.str:
+        """
+        (String) The name of the parameter defined in the template.
+        """
         return pulumi.get(self, "parameter_key")
 
     @_builtins.property
     @pulumi.getter(name="parameterValue")
     def parameter_value(self) -> _builtins.str:
+        """
+        (String) The Template parameter value entered by the user.
+        """
         return pulumi.get(self, "parameter_value")
 
 
@@ -1152,27 +1191,31 @@ class GetProvisionedProductsProvisionedProductResult(dict):
                  stack_region_id: _builtins.str,
                  status: _builtins.str,
                  status_message: _builtins.str,
-                 tags: Optional[Mapping[str, _builtins.str]] = None):
+                 tags: Mapping[str, _builtins.str]):
         """
-        :param _builtins.str create_time: The creation time of the product instance
-        :param _builtins.str last_provisioning_task_id: The ID of the last instance operation task
-        :param _builtins.str last_successful_provisioning_task_id: The ID of the last successful instance operation task
-        :param _builtins.str last_task_id: The ID of the last task
-        :param _builtins.str owner_principal_id: The RAM entity ID of the owner
-        :param _builtins.str owner_principal_type: The RAM entity type of the owner
-        :param _builtins.str portfolio_id: Product mix ID.> When there is a default Startup option, there is no need to fill in the portfolio. When there is no default Startup option, you must fill in the portfolio.
-        :param _builtins.str product_id: Product ID.
-        :param _builtins.str product_name: The name of the product
-        :param _builtins.str product_version_id: Product version ID.
-        :param _builtins.str product_version_name: The name of the product version
-        :param _builtins.str provisioned_product_arn: The ARN of the product instance
-        :param _builtins.str provisioned_product_id: The ID of the instance.
-        :param _builtins.str provisioned_product_name: The name of the instance.The length is 1~128 characters.
-        :param _builtins.str provisioned_product_type: Instance type.The value is RosStack, which indicates the stack of Alibaba Cloud resource orchestration service (ROS).
-        :param _builtins.str stack_id: The ID of the ROS stack
-        :param _builtins.str stack_region_id: The ID of the region to which the resource stack of the Alibaba Cloud resource orchestration service (ROS) belongs.
-        :param _builtins.str status: Instance status
-        :param _builtins.str status_message: The status message of the product instance
+        :param _builtins.str create_time: (String) The creation time of the product instance
+        :param _builtins.str id: (String) The ID of the provisioned product.
+        :param _builtins.str last_provisioning_task_id: (String) The ID of the last instance operation task
+        :param _builtins.str last_successful_provisioning_task_id: (String) The ID of the last successful instance operation task
+        :param _builtins.str last_task_id: (String) The ID of the last task
+        :param Sequence['GetProvisionedProductsProvisionedProductOutputArgs'] outputs: The output value of the template.
+        :param _builtins.str owner_principal_id: (String) The RAM entity ID of the owner
+        :param _builtins.str owner_principal_type: (String) The RAM entity type of the owner
+        :param Sequence['GetProvisionedProductsProvisionedProductParameterArgs'] parameters: The template parameters entered by the user.
+        :param _builtins.str portfolio_id: (String) Product mix ID.
+        :param _builtins.str product_id: (String) Product ID.
+        :param _builtins.str product_name: (String) The name of the product
+        :param _builtins.str product_version_id: (String) Product version ID.
+        :param _builtins.str product_version_name: (String) The name of the product version
+        :param _builtins.str provisioned_product_arn: (String) The ARN of the product instance
+        :param _builtins.str provisioned_product_id: (String) The ID of the instance.
+        :param _builtins.str provisioned_product_name: (String) The name of the instance.
+        :param _builtins.str provisioned_product_type: (String) Instance type.
+        :param _builtins.str stack_id: (String) The ID of the ROS stack
+        :param _builtins.str stack_region_id: (String) The ID of the region to which the resource stack belongs.
+        :param _builtins.str status: (String) Instance status
+        :param _builtins.str status_message: (String) The status message of the product instance
+        :param Mapping[str, _builtins.str] tags: (Map) A mapping of tags of the provisioned product.
         """
         pulumi.set(__self__, "create_time", create_time)
         pulumi.set(__self__, "id", id)
@@ -1196,27 +1239,29 @@ class GetProvisionedProductsProvisionedProductResult(dict):
         pulumi.set(__self__, "stack_region_id", stack_region_id)
         pulumi.set(__self__, "status", status)
         pulumi.set(__self__, "status_message", status_message)
-        if tags is not None:
-            pulumi.set(__self__, "tags", tags)
+        pulumi.set(__self__, "tags", tags)
 
     @_builtins.property
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of the product instance
+        (String) The creation time of the product instance
         """
         return pulumi.get(self, "create_time")
 
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
+        """
+        (String) The ID of the provisioned product.
+        """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter(name="lastProvisioningTaskId")
     def last_provisioning_task_id(self) -> _builtins.str:
         """
-        The ID of the last instance operation task
+        (String) The ID of the last instance operation task
         """
         return pulumi.get(self, "last_provisioning_task_id")
 
@@ -1224,7 +1269,7 @@ class GetProvisionedProductsProvisionedProductResult(dict):
     @pulumi.getter(name="lastSuccessfulProvisioningTaskId")
     def last_successful_provisioning_task_id(self) -> _builtins.str:
         """
-        The ID of the last successful instance operation task
+        (String) The ID of the last successful instance operation task
         """
         return pulumi.get(self, "last_successful_provisioning_task_id")
 
@@ -1232,20 +1277,23 @@ class GetProvisionedProductsProvisionedProductResult(dict):
     @pulumi.getter(name="lastTaskId")
     def last_task_id(self) -> _builtins.str:
         """
-        The ID of the last task
+        (String) The ID of the last task
         """
         return pulumi.get(self, "last_task_id")
 
     @_builtins.property
     @pulumi.getter
     def outputs(self) -> Sequence['outputs.GetProvisionedProductsProvisionedProductOutputResult']:
+        """
+        The output value of the template.
+        """
         return pulumi.get(self, "outputs")
 
     @_builtins.property
     @pulumi.getter(name="ownerPrincipalId")
     def owner_principal_id(self) -> _builtins.str:
         """
-        The RAM entity ID of the owner
+        (String) The RAM entity ID of the owner
         """
         return pulumi.get(self, "owner_principal_id")
 
@@ -1253,20 +1301,23 @@ class GetProvisionedProductsProvisionedProductResult(dict):
     @pulumi.getter(name="ownerPrincipalType")
     def owner_principal_type(self) -> _builtins.str:
         """
-        The RAM entity type of the owner
+        (String) The RAM entity type of the owner
         """
         return pulumi.get(self, "owner_principal_type")
 
     @_builtins.property
     @pulumi.getter
     def parameters(self) -> Sequence['outputs.GetProvisionedProductsProvisionedProductParameterResult']:
+        """
+        The template parameters entered by the user.
+        """
         return pulumi.get(self, "parameters")
 
     @_builtins.property
     @pulumi.getter(name="portfolioId")
     def portfolio_id(self) -> _builtins.str:
         """
-        Product mix ID.> When there is a default Startup option, there is no need to fill in the portfolio. When there is no default Startup option, you must fill in the portfolio.
+        (String) Product mix ID.
         """
         return pulumi.get(self, "portfolio_id")
 
@@ -1274,7 +1325,7 @@ class GetProvisionedProductsProvisionedProductResult(dict):
     @pulumi.getter(name="productId")
     def product_id(self) -> _builtins.str:
         """
-        Product ID.
+        (String) Product ID.
         """
         return pulumi.get(self, "product_id")
 
@@ -1282,7 +1333,7 @@ class GetProvisionedProductsProvisionedProductResult(dict):
     @pulumi.getter(name="productName")
     def product_name(self) -> _builtins.str:
         """
-        The name of the product
+        (String) The name of the product
         """
         return pulumi.get(self, "product_name")
 
@@ -1290,7 +1341,7 @@ class GetProvisionedProductsProvisionedProductResult(dict):
     @pulumi.getter(name="productVersionId")
     def product_version_id(self) -> _builtins.str:
         """
-        Product version ID.
+        (String) Product version ID.
         """
         return pulumi.get(self, "product_version_id")
 
@@ -1298,7 +1349,7 @@ class GetProvisionedProductsProvisionedProductResult(dict):
     @pulumi.getter(name="productVersionName")
     def product_version_name(self) -> _builtins.str:
         """
-        The name of the product version
+        (String) The name of the product version
         """
         return pulumi.get(self, "product_version_name")
 
@@ -1306,7 +1357,7 @@ class GetProvisionedProductsProvisionedProductResult(dict):
     @pulumi.getter(name="provisionedProductArn")
     def provisioned_product_arn(self) -> _builtins.str:
         """
-        The ARN of the product instance
+        (String) The ARN of the product instance
         """
         return pulumi.get(self, "provisioned_product_arn")
 
@@ -1314,7 +1365,7 @@ class GetProvisionedProductsProvisionedProductResult(dict):
     @pulumi.getter(name="provisionedProductId")
     def provisioned_product_id(self) -> _builtins.str:
         """
-        The ID of the instance.
+        (String) The ID of the instance.
         """
         return pulumi.get(self, "provisioned_product_id")
 
@@ -1322,7 +1373,7 @@ class GetProvisionedProductsProvisionedProductResult(dict):
     @pulumi.getter(name="provisionedProductName")
     def provisioned_product_name(self) -> _builtins.str:
         """
-        The name of the instance.The length is 1~128 characters.
+        (String) The name of the instance.
         """
         return pulumi.get(self, "provisioned_product_name")
 
@@ -1330,7 +1381,7 @@ class GetProvisionedProductsProvisionedProductResult(dict):
     @pulumi.getter(name="provisionedProductType")
     def provisioned_product_type(self) -> _builtins.str:
         """
-        Instance type.The value is RosStack, which indicates the stack of Alibaba Cloud resource orchestration service (ROS).
+        (String) Instance type.
         """
         return pulumi.get(self, "provisioned_product_type")
 
@@ -1338,7 +1389,7 @@ class GetProvisionedProductsProvisionedProductResult(dict):
     @pulumi.getter(name="stackId")
     def stack_id(self) -> _builtins.str:
         """
-        The ID of the ROS stack
+        (String) The ID of the ROS stack
         """
         return pulumi.get(self, "stack_id")
 
@@ -1346,7 +1397,7 @@ class GetProvisionedProductsProvisionedProductResult(dict):
     @pulumi.getter(name="stackRegionId")
     def stack_region_id(self) -> _builtins.str:
         """
-        The ID of the region to which the resource stack of the Alibaba Cloud resource orchestration service (ROS) belongs.
+        (String) The ID of the region to which the resource stack belongs.
         """
         return pulumi.get(self, "stack_region_id")
 
@@ -1354,7 +1405,7 @@ class GetProvisionedProductsProvisionedProductResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        Instance status
+        (String) Instance status
         """
         return pulumi.get(self, "status")
 
@@ -1362,13 +1413,16 @@ class GetProvisionedProductsProvisionedProductResult(dict):
     @pulumi.getter(name="statusMessage")
     def status_message(self) -> _builtins.str:
         """
-        The status message of the product instance
+        (String) The status message of the product instance
         """
         return pulumi.get(self, "status_message")
 
     @_builtins.property
     @pulumi.getter
-    def tags(self) -> Optional[Mapping[str, _builtins.str]]:
+    def tags(self) -> Mapping[str, _builtins.str]:
+        """
+        (Map) A mapping of tags of the provisioned product.
+        """
         return pulumi.get(self, "tags")
 
 
@@ -1378,6 +1432,11 @@ class GetProvisionedProductsProvisionedProductOutputResult(dict):
                  description: _builtins.str,
                  output_key: _builtins.str,
                  output_value: _builtins.str):
+        """
+        :param _builtins.str description: (String) Description of the output value defined in the template.
+        :param _builtins.str output_key: (String) The name of the output value defined in the template.
+        :param _builtins.str output_value: (String) The content of the output value defined in the template.
+        """
         pulumi.set(__self__, "description", description)
         pulumi.set(__self__, "output_key", output_key)
         pulumi.set(__self__, "output_value", output_value)
@@ -1385,16 +1444,25 @@ class GetProvisionedProductsProvisionedProductOutputResult(dict):
     @_builtins.property
     @pulumi.getter
     def description(self) -> _builtins.str:
+        """
+        (String) Description of the output value defined in the template.
+        """
         return pulumi.get(self, "description")
 
     @_builtins.property
     @pulumi.getter(name="outputKey")
     def output_key(self) -> _builtins.str:
+        """
+        (String) The name of the output value defined in the template.
+        """
         return pulumi.get(self, "output_key")
 
     @_builtins.property
     @pulumi.getter(name="outputValue")
     def output_value(self) -> _builtins.str:
+        """
+        (String) The content of the output value defined in the template.
+        """
         return pulumi.get(self, "output_value")
 
 
@@ -1403,17 +1471,27 @@ class GetProvisionedProductsProvisionedProductParameterResult(dict):
     def __init__(__self__, *,
                  parameter_key: _builtins.str,
                  parameter_value: _builtins.str):
+        """
+        :param _builtins.str parameter_key: (String) The name of the parameter defined in the template.
+        :param _builtins.str parameter_value: (String) The Template parameter value entered by the user.
+        """
         pulumi.set(__self__, "parameter_key", parameter_key)
         pulumi.set(__self__, "parameter_value", parameter_value)
 
     @_builtins.property
     @pulumi.getter(name="parameterKey")
     def parameter_key(self) -> _builtins.str:
+        """
+        (String) The name of the parameter defined in the template.
+        """
         return pulumi.get(self, "parameter_key")
 
     @_builtins.property
     @pulumi.getter(name="parameterValue")
     def parameter_value(self) -> _builtins.str:
+        """
+        (String) The Template parameter value entered by the user.
+        """
         return pulumi.get(self, "parameter_value")
 
 

@@ -15,37 +15,37 @@ import java.util.Objects;
 @CustomType
 public final class GetServicesService {
     /**
-     * @return FC service creation time.
+     * @return (String) FC service creation time.
      * 
      */
     private String creationTime;
     /**
-     * @return FC service description.
+     * @return (String) FC service description.
      * 
      */
     private String description;
     /**
-     * @return FC service ID.
+     * @return (String) FC service ID.
      * 
      */
     private String id;
     /**
-     * @return Indicate whether the service can access to internet or not.
+     * @return (Bool) Indicate whether the service can access to internet or not.
      * 
      */
     private Boolean internetAccess;
     /**
-     * @return FC service last modification time.
+     * @return (String) FC service last modification time.
      * 
      */
     private String lastModificationTime;
     /**
-     * @return A list of one element containing information about the associated log store. It contains the following attributes:
+     * @return A list of one element containing information about the associated log store.
      * 
      */
     private GetServicesServiceLogConfig logConfig;
     /**
-     * @return FC service name.
+     * @return (String) FC service name.
      * 
      */
     private String name;
@@ -55,61 +55,61 @@ public final class GetServicesService {
      */
     private GetServicesServiceNasConfig nasConfig;
     /**
-     * @return FC service role ARN.
+     * @return (String) FC service role ARN.
      * 
      */
     private String role;
     /**
-     * @return A list of one element containing information about accessible VPC resources. It contains the following attributes:
+     * @return A list of one element containing information about accessible VPC resources.
      * 
      */
     private GetServicesServiceVpcConfig vpcConfig;
 
     private GetServicesService() {}
     /**
-     * @return FC service creation time.
+     * @return (String) FC service creation time.
      * 
      */
     public String creationTime() {
         return this.creationTime;
     }
     /**
-     * @return FC service description.
+     * @return (String) FC service description.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return FC service ID.
+     * @return (String) FC service ID.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Indicate whether the service can access to internet or not.
+     * @return (Bool) Indicate whether the service can access to internet or not.
      * 
      */
     public Boolean internetAccess() {
         return this.internetAccess;
     }
     /**
-     * @return FC service last modification time.
+     * @return (String) FC service last modification time.
      * 
      */
     public String lastModificationTime() {
         return this.lastModificationTime;
     }
     /**
-     * @return A list of one element containing information about the associated log store. It contains the following attributes:
+     * @return A list of one element containing information about the associated log store.
      * 
      */
     public GetServicesServiceLogConfig logConfig() {
         return this.logConfig;
     }
     /**
-     * @return FC service name.
+     * @return (String) FC service name.
      * 
      */
     public String name() {
@@ -123,14 +123,14 @@ public final class GetServicesService {
         return this.nasConfig;
     }
     /**
-     * @return FC service role ARN.
+     * @return (String) FC service role ARN.
      * 
      */
     public String role() {
         return this.role;
     }
     /**
-     * @return A list of one element containing information about accessible VPC resources. It contains the following attributes:
+     * @return A list of one element containing information about accessible VPC resources.
      * 
      */
     public GetServicesServiceVpcConfig vpcConfig() {

@@ -59,7 +59,7 @@ class GetSiteMonitorsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Site Monitor IDs.
+        (List) A list of Site Monitor IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -67,7 +67,7 @@ class GetSiteMonitorsResult:
     @pulumi.getter
     def monitors(self) -> Sequence['outputs.GetSiteMonitorsMonitorResult']:
         """
-        A list of Site Monitor Entries. Each element contains the following attributes:
+        A list of Site Monitor Entries.
         """
         return pulumi.get(self, "monitors")
 
@@ -80,7 +80,7 @@ class GetSiteMonitorsResult:
     @pulumi.getter(name="taskId")
     def task_id(self) -> Optional[_builtins.str]:
         """
-        Task Id.
+        (String) Task Id.
         """
         return pulumi.get(self, "task_id")
 
@@ -88,7 +88,7 @@ class GetSiteMonitorsResult:
     @pulumi.getter(name="taskType")
     def task_type(self) -> Optional[_builtins.str]:
         """
-        Task Type.
+        (String) Task Type.
         """
         return pulumi.get(self, "task_type")
 
@@ -165,7 +165,15 @@ def get_site_monitors(ids: Optional[Sequence[_builtins.str]] = None,
     :param Sequence[_builtins.str] ids: A list of Site Monitor IDs.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str task_id: Task ID.
-    :param _builtins.str task_type: Task Type.
+    :param _builtins.str task_type: The site monitoring task probe type. Supported values:
+           - `HTTP`: HTTP probe.
+           - `PING`: PING probe.
+           - `TCP`: TCP probe.
+           - `UDP`: UDP probe.
+           - `DNS`: DNS probe.
+           - `SMTP`: SMTP probe.
+           - `POP3`: POP3 probe.
+           - `FTP`: FTP probe.
     """
     __args__ = dict()
     __args__['ids'] = ids
@@ -240,7 +248,15 @@ def get_site_monitors_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_b
     :param Sequence[_builtins.str] ids: A list of Site Monitor IDs.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str task_id: Task ID.
-    :param _builtins.str task_type: Task Type.
+    :param _builtins.str task_type: The site monitoring task probe type. Supported values:
+           - `HTTP`: HTTP probe.
+           - `PING`: PING probe.
+           - `TCP`: TCP probe.
+           - `UDP`: UDP probe.
+           - `DNS`: DNS probe.
+           - `SMTP`: SMTP probe.
+           - `POP3`: POP3 probe.
+           - `FTP`: FTP probe.
     """
     __args__ = dict()
     __args__['ids'] = ids

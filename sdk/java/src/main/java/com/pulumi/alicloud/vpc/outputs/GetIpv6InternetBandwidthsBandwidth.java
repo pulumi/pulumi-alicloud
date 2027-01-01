@@ -12,17 +12,17 @@ import java.util.Objects;
 @CustomType
 public final class GetIpv6InternetBandwidthsBandwidth {
     /**
-     * @return The amount of Internet bandwidth resources of the IPv6 address, Unit: `Mbit/s`.
+     * @return (Int) The amount of Internet bandwidth resources of the IPv6 address, Unit: `Mbit/s`.
      * 
      */
     private Integer bandwidth;
     /**
-     * @return The ID of the Ipv6 Internet Bandwidth.
+     * @return (String) The ID of the Ipv6 Internet Bandwidth.
      * 
      */
     private String id;
     /**
-     * @return The metering method of the Internet bandwidth resources of the IPv6 gateway.
+     * @return (String) The metering method of the Internet bandwidth resources of the IPv6 gateway.
      * 
      */
     private String internetChargeType;
@@ -32,7 +32,7 @@ public final class GetIpv6InternetBandwidthsBandwidth {
      */
     private String ipv6AddressId;
     /**
-     * @return The ID of the IPv6 gateway.
+     * @return (String) The ID of the IPv6 gateway.
      * 
      */
     private String ipv6GatewayId;
@@ -42,33 +42,33 @@ public final class GetIpv6InternetBandwidthsBandwidth {
      */
     private String ipv6InternetBandwidthId;
     /**
-     * @return The payment type of the resource.
+     * @return (String) The payment type of the resource.
      * 
      */
     private String paymentType;
     /**
-     * @return The status of the resource. Valid values: `Normal`, `FinancialLocked` and `SecurityLocked`.
+     * @return The status of the resource. Valid values: `FinacialLocked`, `Normal`, `SecurityLocked`.
      * 
      */
     private String status;
 
     private GetIpv6InternetBandwidthsBandwidth() {}
     /**
-     * @return The amount of Internet bandwidth resources of the IPv6 address, Unit: `Mbit/s`.
+     * @return (Int) The amount of Internet bandwidth resources of the IPv6 address, Unit: `Mbit/s`.
      * 
      */
     public Integer bandwidth() {
         return this.bandwidth;
     }
     /**
-     * @return The ID of the Ipv6 Internet Bandwidth.
+     * @return (String) The ID of the Ipv6 Internet Bandwidth.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The metering method of the Internet bandwidth resources of the IPv6 gateway.
+     * @return (String) The metering method of the Internet bandwidth resources of the IPv6 gateway.
      * 
      */
     public String internetChargeType() {
@@ -82,7 +82,7 @@ public final class GetIpv6InternetBandwidthsBandwidth {
         return this.ipv6AddressId;
     }
     /**
-     * @return The ID of the IPv6 gateway.
+     * @return (String) The ID of the IPv6 gateway.
      * 
      */
     public String ipv6GatewayId() {
@@ -96,14 +96,14 @@ public final class GetIpv6InternetBandwidthsBandwidth {
         return this.ipv6InternetBandwidthId;
     }
     /**
-     * @return The payment type of the resource.
+     * @return (String) The payment type of the resource.
      * 
      */
     public String paymentType() {
         return this.paymentType;
     }
     /**
-     * @return The status of the resource. Valid values: `Normal`, `FinancialLocked` and `SecurityLocked`.
+     * @return The status of the resource. Valid values: `FinacialLocked`, `Normal`, `SecurityLocked`.
      * 
      */
     public String status() {

@@ -27,44 +27,30 @@ namespace Pulumi.AliCloud.FC
     /// using System.Linq;
     /// using Pulumi;
     /// using AliCloud = Pulumi.AliCloud;
-    /// using Random = Pulumi.Random;
-    /// using Time = Pulumi.Time;
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
     ///     var config = new Config();
-    ///     var name = config.Get("name") ?? "terraform-example";
-    ///     var @default = new Random.Integer("default", new()
-    ///     {
-    ///         Min = 10000,
-    ///         Max = 99999,
-    ///     });
+    ///     // Use a distinct lowercase prefix for each deployment in the same account.
+    ///     var name = config.Get("name") ?? "tf-fcv3-provision";
+    ///     var current = AliCloud.GetAccount.Invoke();
     /// 
-    ///     var defaultProject = new AliCloud.Log.Project("default", new()
+    ///     var exampleName = $"{name}-{current.Apply(getAccountResult =&gt; getAccountResult.Id)}";
+    /// 
+    ///     var @default = new AliCloud.Log.Project("default", new()
     ///     {
-    ///         ProjectName = $"{name}-{@default.Result}",
+    ///         ProjectName = exampleName,
     ///         Description = name,
     ///     });
     /// 
     ///     var defaultStore = new AliCloud.Log.Store("default", new()
     ///     {
-    ///         ProjectName = defaultProject.Name,
-    ///         LogstoreName = $"{name}-{@default.Result}",
+    ///         ProjectName = @default.ProjectName,
+    ///         LogstoreName = exampleName,
     ///         ShardCount = 3,
     ///         AutoSplit = true,
     ///         MaxSplitShardCount = 60,
     ///         AppendMeta = true,
-    ///     });
-    /// 
-    ///     var wait10Minutes = new Time.Sleep("wait_10_minutes", new()
-    ///     {
-    ///         CreateDuration = "10m",
-    ///     }, new CustomResourceOptions
-    ///     {
-    ///         DependsOn =
-    ///         {
-    ///             defaultStore,
-    ///         },
     ///     });
     /// 
     ///     var function = new AliCloud.FC.V3Function("function", new()
@@ -72,7 +58,7 @@ namespace Pulumi.AliCloud.FC
     ///         MemorySize = 512,
     ///         Cpu = 0.5,
     ///         Handler = "index.handler",
-    ///         FunctionName = $"{name}-{@default.Result}",
+    ///         FunctionName = exampleName,
     ///         Runtime = "python3.10",
     ///         DiskSize = 512,
     ///         Code = new AliCloud.FC.Inputs.V3FunctionCodeArgs
@@ -83,15 +69,9 @@ namespace Pulumi.AliCloud.FC
     ///         {
     ///             EnableInstanceMetrics = true,
     ///             EnableRequestMetrics = true,
-    ///             Project = defaultProject.ProjectName,
+    ///             Project = @default.ProjectName,
     ///             Logstore = defaultStore.LogstoreName,
     ///             LogBeginRule = "None",
-    ///         },
-    ///     }, new CustomResourceOptions
-    ///     {
-    ///         DependsOn =
-    ///         {
-    ///             wait10Minutes,
     ///         },
     ///     });
     /// 
@@ -173,41 +153,43 @@ namespace Pulumi.AliCloud.FC
     /// 
     /// ## Import
     /// 
-    /// FCV3 Provision Config can be imported using the id, e.g.
+    /// FCV3 Provision Config can be imported using the function name, e.g.
     /// 
     /// ```sh
-    /// $ pulumi import alicloud:fc/v3ProvisionConfig:V3ProvisionConfig example &lt;id&gt;
+    /// $ pulumi import alicloud:fc/v3ProvisionConfig:V3ProvisionConfig example &lt;function_name&gt;
     /// ```
+    /// 
+    /// A function-name import reads the `LATEST` provision configuration and stores `qualifier = "LATEST"`. Existing state with an omitted qualifier remains compatible and is not replaced. A function name alone does not identify or import a named alias's configuration.
     /// </summary>
     [AliCloudResourceType("alicloud:fc/v3ProvisionConfig:V3ProvisionConfig")]
     public partial class V3ProvisionConfig : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Whether the CPU is always allocated. The default value is true.
+        /// Whether the CPU is always allocated. Defaults to `True`. If you omit the argument, the value returned by the service is stored and no diff is generated; removing the argument does not trigger an update.
         /// </summary>
         [Output("alwaysAllocateCpu")]
-        public Output<bool?> AlwaysAllocateCpu { get; private set; } = null!;
+        public Output<bool> AlwaysAllocateCpu { get; private set; } = null!;
 
         /// <summary>
-        /// Whether to always assign GPU to function instance
+        /// Whether to always assign GPU to function instance. Defaults to `True`. For a function without GPU, the service keeps this value consistent with `AlwaysAllocateCpu`, so configure both arguments with the same value in that case; different values produce a persistent diff. If you omit the argument, the value returned by the service is stored and no diff is generated; removing the argument does not trigger an update.
         /// </summary>
         [Output("alwaysAllocateGpu")]
-        public Output<bool?> AlwaysAllocateGpu { get; private set; } = null!;
+        public Output<bool> AlwaysAllocateGpu { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.234.0) Number of actual resources
+        /// (Int, Available since v1.234.0) Number of actual resources
         /// </summary>
         [Output("current")]
         public Output<int> Current { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.234.0) Error message when a Reserved Instance creation fails
+        /// (String, Available since v1.234.0) Error message when a Reserved Instance creation fails
         /// </summary>
         [Output("currentError")]
         public Output<string> CurrentError { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.234.0) Resource Description of the function
+        /// (String, Available since v1.234.0) Resource Description of the function
         /// </summary>
         [Output("functionArn")]
         public Output<string> FunctionArn { get; private set; } = null!;
@@ -219,7 +201,7 @@ namespace Pulumi.AliCloud.FC
         public Output<string> FunctionName { get; private set; } = null!;
 
         /// <summary>
-        /// The function alias or LATEST.
+        /// The function alias or `LATEST`. Defaults to `LATEST`. Omitting it is equivalent to setting it explicitly, and switching between those forms does not replace the resource. Changing between different qualifiers plans a replacement: Terraform deletes the old qualifier's configuration and creates the new one. Replacement requires `FunctionName` and `Qualifier` to be known during planning. Planning rejects the switch if the target qualifier already has an independent provision configuration. Replacement checks again before deleting the old configuration, including for tainted state, and creation checks once more before calling the upsert API so an existing target is not overwritten. Changing `Target` or other mutable arguments within the same qualifier remains an in-place update. The resource ID remains the function name for state and import compatibility, so do not manage multiple qualifiers of the same function as separate resources.
         /// </summary>
         [Output("qualifier")]
         public Output<string?> Qualifier { get; private set; } = null!;
@@ -231,10 +213,10 @@ namespace Pulumi.AliCloud.FC
         public Output<ImmutableArray<Outputs.V3ProvisionConfigScheduledAction>> ScheduledActions { get; private set; } = null!;
 
         /// <summary>
-        /// Number of reserved target resources. The value range is [0,10000].
+        /// Default number of reserved instances. Valid values: `0-10000`. The API requires `Target` on every write, so set it when you create the resource; creating the resource without `Target` fails. This argument maps to the API `defaultTarget` and is written through both the required `Target` field and `defaultTarget`. While a target tracking policy or a scheduled action is active, the service reports the policy-computed runtime target separately and Read does not map that runtime value into `Target`, so an update triggered by another argument keeps the configured default instead of turning the temporary policy target into the new default. If an older Provider version already stored a runtime value in state, that legacy value can remain until an authoritative default is available; the next update recovers the default from the same qualifier instead of trusting the legacy value. Omitting the argument is supported only for an existing resource (for example after an import, or after you remove the argument from the configuration), where the next update reads the current default from the same qualifier instead of `0`. If the service response omits `defaultTarget` and no safe fallback is available, the update fails instead of writing `0` as the new default; set `Target` explicitly in that case.
         /// </summary>
         [Output("target")]
-        public Output<int?> Target { get; private set; } = null!;
+        public Output<int> Target { get; private set; } = null!;
 
         /// <summary>
         /// Metric tracking scaling policy configuration See `TargetTrackingPolicies` below.
@@ -289,13 +271,13 @@ namespace Pulumi.AliCloud.FC
     public sealed class V3ProvisionConfigArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Whether the CPU is always allocated. The default value is true.
+        /// Whether the CPU is always allocated. Defaults to `True`. If you omit the argument, the value returned by the service is stored and no diff is generated; removing the argument does not trigger an update.
         /// </summary>
         [Input("alwaysAllocateCpu")]
         public Input<bool>? AlwaysAllocateCpu { get; set; }
 
         /// <summary>
-        /// Whether to always assign GPU to function instance
+        /// Whether to always assign GPU to function instance. Defaults to `True`. For a function without GPU, the service keeps this value consistent with `AlwaysAllocateCpu`, so configure both arguments with the same value in that case; different values produce a persistent diff. If you omit the argument, the value returned by the service is stored and no diff is generated; removing the argument does not trigger an update.
         /// </summary>
         [Input("alwaysAllocateGpu")]
         public Input<bool>? AlwaysAllocateGpu { get; set; }
@@ -307,7 +289,7 @@ namespace Pulumi.AliCloud.FC
         public Input<string> FunctionName { get; set; } = null!;
 
         /// <summary>
-        /// The function alias or LATEST.
+        /// The function alias or `LATEST`. Defaults to `LATEST`. Omitting it is equivalent to setting it explicitly, and switching between those forms does not replace the resource. Changing between different qualifiers plans a replacement: Terraform deletes the old qualifier's configuration and creates the new one. Replacement requires `FunctionName` and `Qualifier` to be known during planning. Planning rejects the switch if the target qualifier already has an independent provision configuration. Replacement checks again before deleting the old configuration, including for tainted state, and creation checks once more before calling the upsert API so an existing target is not overwritten. Changing `Target` or other mutable arguments within the same qualifier remains an in-place update. The resource ID remains the function name for state and import compatibility, so do not manage multiple qualifiers of the same function as separate resources.
         /// </summary>
         [Input("qualifier")]
         public Input<string>? Qualifier { get; set; }
@@ -325,7 +307,7 @@ namespace Pulumi.AliCloud.FC
         }
 
         /// <summary>
-        /// Number of reserved target resources. The value range is [0,10000].
+        /// Default number of reserved instances. Valid values: `0-10000`. The API requires `Target` on every write, so set it when you create the resource; creating the resource without `Target` fails. This argument maps to the API `defaultTarget` and is written through both the required `Target` field and `defaultTarget`. While a target tracking policy or a scheduled action is active, the service reports the policy-computed runtime target separately and Read does not map that runtime value into `Target`, so an update triggered by another argument keeps the configured default instead of turning the temporary policy target into the new default. If an older Provider version already stored a runtime value in state, that legacy value can remain until an authoritative default is available; the next update recovers the default from the same qualifier instead of trusting the legacy value. Omitting the argument is supported only for an existing resource (for example after an import, or after you remove the argument from the configuration), where the next update reads the current default from the same qualifier instead of `0`. If the service response omits `defaultTarget` and no safe fallback is available, the update fails instead of writing `0` as the new default; set `Target` explicitly in that case.
         /// </summary>
         [Input("target")]
         public Input<int>? Target { get; set; }
@@ -351,31 +333,31 @@ namespace Pulumi.AliCloud.FC
     public sealed class V3ProvisionConfigState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Whether the CPU is always allocated. The default value is true.
+        /// Whether the CPU is always allocated. Defaults to `True`. If you omit the argument, the value returned by the service is stored and no diff is generated; removing the argument does not trigger an update.
         /// </summary>
         [Input("alwaysAllocateCpu")]
         public Input<bool>? AlwaysAllocateCpu { get; set; }
 
         /// <summary>
-        /// Whether to always assign GPU to function instance
+        /// Whether to always assign GPU to function instance. Defaults to `True`. For a function without GPU, the service keeps this value consistent with `AlwaysAllocateCpu`, so configure both arguments with the same value in that case; different values produce a persistent diff. If you omit the argument, the value returned by the service is stored and no diff is generated; removing the argument does not trigger an update.
         /// </summary>
         [Input("alwaysAllocateGpu")]
         public Input<bool>? AlwaysAllocateGpu { get; set; }
 
         /// <summary>
-        /// (Available since v1.234.0) Number of actual resources
+        /// (Int, Available since v1.234.0) Number of actual resources
         /// </summary>
         [Input("current")]
         public Input<int>? Current { get; set; }
 
         /// <summary>
-        /// (Available since v1.234.0) Error message when a Reserved Instance creation fails
+        /// (String, Available since v1.234.0) Error message when a Reserved Instance creation fails
         /// </summary>
         [Input("currentError")]
         public Input<string>? CurrentError { get; set; }
 
         /// <summary>
-        /// (Available since v1.234.0) Resource Description of the function
+        /// (String, Available since v1.234.0) Resource Description of the function
         /// </summary>
         [Input("functionArn")]
         public Input<string>? FunctionArn { get; set; }
@@ -387,7 +369,7 @@ namespace Pulumi.AliCloud.FC
         public Input<string>? FunctionName { get; set; }
 
         /// <summary>
-        /// The function alias or LATEST.
+        /// The function alias or `LATEST`. Defaults to `LATEST`. Omitting it is equivalent to setting it explicitly, and switching between those forms does not replace the resource. Changing between different qualifiers plans a replacement: Terraform deletes the old qualifier's configuration and creates the new one. Replacement requires `FunctionName` and `Qualifier` to be known during planning. Planning rejects the switch if the target qualifier already has an independent provision configuration. Replacement checks again before deleting the old configuration, including for tainted state, and creation checks once more before calling the upsert API so an existing target is not overwritten. Changing `Target` or other mutable arguments within the same qualifier remains an in-place update. The resource ID remains the function name for state and import compatibility, so do not manage multiple qualifiers of the same function as separate resources.
         /// </summary>
         [Input("qualifier")]
         public Input<string>? Qualifier { get; set; }
@@ -405,7 +387,7 @@ namespace Pulumi.AliCloud.FC
         }
 
         /// <summary>
-        /// Number of reserved target resources. The value range is [0,10000].
+        /// Default number of reserved instances. Valid values: `0-10000`. The API requires `Target` on every write, so set it when you create the resource; creating the resource without `Target` fails. This argument maps to the API `defaultTarget` and is written through both the required `Target` field and `defaultTarget`. While a target tracking policy or a scheduled action is active, the service reports the policy-computed runtime target separately and Read does not map that runtime value into `Target`, so an update triggered by another argument keeps the configured default instead of turning the temporary policy target into the new default. If an older Provider version already stored a runtime value in state, that legacy value can remain until an authoritative default is available; the next update recovers the default from the same qualifier instead of trusting the legacy value. Omitting the argument is supported only for an existing resource (for example after an import, or after you remove the argument from the configuration), where the next update reads the current default from the same qualifier instead of `0`. If the service response omits `defaultTarget` and no safe fallback is available, the update fails instead of writing `0` as the new default; set `Target` explicitly in that case.
         /// </summary>
         [Input("target")]
         public Input<int>? Target { get; set; }

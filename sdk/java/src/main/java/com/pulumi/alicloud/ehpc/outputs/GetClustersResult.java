@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetClustersResult {
     /**
-     * @return A list of Ehpc Clusters. Each element contains the following attributes:
+     * @return A list of Ehpc Clusters.
      * 
      */
     private List<GetClustersCluster> clusters;
@@ -29,20 +29,20 @@ public final class GetClustersResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Cluster names.
+     * @return (List) A list of Cluster names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     private @Nullable String status;
 
     private GetClustersResult() {}
     /**
-     * @return A list of Ehpc Clusters. Each element contains the following attributes:
+     * @return A list of Ehpc Clusters.
      * 
      */
     public List<GetClustersCluster> clusters() {
@@ -65,7 +65,7 @@ public final class GetClustersResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Cluster names.
+     * @return (List) A list of Cluster names.
      * 
      */
     public List<String> names() {
@@ -75,7 +75,7 @@ public final class GetClustersResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Optional<String> status() {

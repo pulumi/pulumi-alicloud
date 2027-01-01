@@ -75,7 +75,7 @@ class Group(pulumi.CustomResource):
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        > **DEPRECATED:**  This resource  has been deprecated from version `1.84.0`. Please use new resource alicloud_alidns_domain_group.
+        > **DEPRECATED:** This resource has been deprecated from version `1.84.0`. Please use new resource alicloud_alidns_domain_group.
 
         Provides a DNS Group resource.
 
@@ -86,7 +86,7 @@ class Group(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
 
         # Add a new Domain group.
-        group = alicloud.dns.Group("group", name="testgroup")
+        group = alicloud.dns.Group("group", name="example-group")
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -103,7 +103,7 @@ class Group(pulumi.CustomResource):
                  args: Optional[GroupArgs] = None,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        > **DEPRECATED:**  This resource  has been deprecated from version `1.84.0`. Please use new resource alicloud_alidns_domain_group.
+        > **DEPRECATED:** This resource has been deprecated from version `1.84.0`. Please use new resource alicloud_alidns_domain_group.
 
         Provides a DNS Group resource.
 
@@ -114,7 +114,7 @@ class Group(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
 
         # Add a new Domain group.
-        group = alicloud.dns.Group("group", name="testgroup")
+        group = alicloud.dns.Group("group", name="example-group")
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES

@@ -15,12 +15,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class QuotaSubQuotaInfoListParameter {
     /**
-     * @return Enable priority. Valid values: true/false, default: false
+     * @return Enable priority. Valid values: `true`/`false`, default: `false`
      * 
      */
     private @Nullable Boolean enablePriority;
     /**
-     * @return Exclusive or not. Valid values: true/false, default: false
+     * @return Exclusive or not. Valid values: `true`/`false`, default: `false`
      * 
      */
     private @Nullable Boolean forceReservedMin;
@@ -39,12 +39,12 @@ public final class QuotaSubQuotaInfoListParameter {
      */
     private Integer minCu;
     /**
-     * @return Scheduling policy. Valid values: Fifo/Fair, default: Fifo
+     * @return Scheduling policy. Valid values: `Fifo`/`Fair`, default: `Fifo`
      * 
      */
     private @Nullable String schedulerType;
     /**
-     * @return Single job CU upper limit. Valid value: greater than or equal to 1
+     * @return Single job CU upper limit. Valid value: `greater` than or equal to 1
      * 
      * &gt; **NOTE:** -- If you want to not restrict SingleJobCuLimit, please make sure that this parameter is not included in the configuration at all. That is, do not configure SingleJobCuLimit to &#34;null&#34; or any other invalid value
      * 
@@ -53,14 +53,14 @@ public final class QuotaSubQuotaInfoListParameter {
 
     private QuotaSubQuotaInfoListParameter() {}
     /**
-     * @return Enable priority. Valid values: true/false, default: false
+     * @return Enable priority. Valid values: `true`/`false`, default: `false`
      * 
      */
     public Optional<Boolean> enablePriority() {
         return Optional.ofNullable(this.enablePriority);
     }
     /**
-     * @return Exclusive or not. Valid values: true/false, default: false
+     * @return Exclusive or not. Valid values: `true`/`false`, default: `false`
      * 
      */
     public Optional<Boolean> forceReservedMin() {
@@ -85,14 +85,14 @@ public final class QuotaSubQuotaInfoListParameter {
         return this.minCu;
     }
     /**
-     * @return Scheduling policy. Valid values: Fifo/Fair, default: Fifo
+     * @return Scheduling policy. Valid values: `Fifo`/`Fair`, default: `Fifo`
      * 
      */
     public Optional<String> schedulerType() {
         return Optional.ofNullable(this.schedulerType);
     }
     /**
-     * @return Single job CU upper limit. Valid value: greater than or equal to 1
+     * @return Single job CU upper limit. Valid value: `greater` than or equal to 1
      * 
      * &gt; **NOTE:** -- If you want to not restrict SingleJobCuLimit, please make sure that this parameter is not included in the configuration at all. That is, do not configure SingleJobCuLimit to &#34;null&#34; or any other invalid value
      * 

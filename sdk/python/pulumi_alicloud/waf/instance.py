@@ -38,27 +38,27 @@ class InstanceArgs:
         """
         The set of arguments for constructing a Instance resource.
 
-        :param pulumi.Input[_builtins.str] big_screen: Specify whether big screen is supported. Valid values: ["0", "1"]. "0" for false and "1" for true.
+        :param pulumi.Input[_builtins.str] big_screen: Specify whether big screen is supported. Valid values: `0`, `1`. "0" for false and "1" for true.
         :param pulumi.Input[_builtins.str] exclusive_ip_package: Specify the number of exclusive WAF IP addresses.
-        :param pulumi.Input[_builtins.str] ext_bandwidth: The extra bandwidth. Unit: Mbit/s.
+        :param pulumi.Input[_builtins.str] ext_bandwidth: The extra bandwidth. Unit: Mbit/s. Valid values: `0` to `5000`. The value must be a multiple of `50`.
         :param pulumi.Input[_builtins.str] ext_domain_package: The number of extra domains.
-        :param pulumi.Input[_builtins.str] log_storage: Log storage size. Unit: T. Valid values: [3, 5, 10, 20, 50].
-        :param pulumi.Input[_builtins.str] log_time: Log storage period. Unit: day. Valid values: [180, 360].
+        :param pulumi.Input[_builtins.str] log_storage: Log storage size. Unit: T. Valid values: `3`, `5`, `10`, `20`, `50`.
+        :param pulumi.Input[_builtins.str] log_time: Log storage period. Unit: day. Valid values: `180`, `360`.
         :param pulumi.Input[_builtins.str] package_code: Subscription plan:
-               * China site customers can purchase the following versions of China Mainland region, valid values: ["version_3", "version_4", "version_5"].
-               * China site customers can purchase the following versions of International region, valid values: ["version_pro_asia", "version_business_asia", "version_enterprise_asia"]
+               * China site customers can purchase the following versions of China Mainland region, valid values: `version_3`, `version_4`, `version_5`.
+               * China site customers can purchase the following versions of International region, valid values: `version_pro_asia`, `version_business_asia`, `version_enterprise_asia`
                * International site customers can purchase the following versions of China Mainland region: ["version_pro_china", "version_business_china", "version_enterprise_china"]
                * International site customers can purchase the following versions of International region: ["version_pro", "version_business", "version_enterprise"].
-        :param pulumi.Input[_builtins.str] prefessional_service: Specify whether professional service is supported. Valid values: ["true", "false"]
-        :param pulumi.Input[_builtins.str] subscription_type: Subscription of WAF service. Valid values: ["Subscription", "PayAsYouGo"].
-        :param pulumi.Input[_builtins.str] waf_log: Specify whether Log service is supported. Valid values: ["true", "false"]
-        :param pulumi.Input[_builtins.str] modify_type: Type of configuration change. Valid value: Upgrade.
+        :param pulumi.Input[_builtins.str] prefessional_service: Specify whether professional service is supported. Valid values: `true`, `false`
+        :param pulumi.Input[_builtins.str] subscription_type: Subscription of WAF service. Valid values: `Subscription`, `PayAsYouGo`.
+        :param pulumi.Input[_builtins.str] waf_log: Specify whether Log service is supported. Valid values: `true`, `false`
+        :param pulumi.Input[_builtins.str] modify_type: Type of configuration change. Valid value: `Upgrade`.
         :param pulumi.Input[_builtins.int] period: Service time of Web Application Firewall.
         :param pulumi.Input[_builtins.str] region: The instance region ID.
         :param pulumi.Input[_builtins.int] renew_period: Renewal period of WAF service. Unit: month
         :param pulumi.Input[_builtins.str] renewal_status: Renewal status of WAF service. Valid values:
                * AutoRenewal: The service time of WAF is renewed automatically.
-               * ManualRenewal (default): The service time of WAF is renewed manually.Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: "On" and "Off". Default to "Off".
+               * ManualRenewal (default): The service time of WAF is renewed manually.Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: `On` and `Off`. Default to `Off`.
         :param pulumi.Input[_builtins.str] resource_group_id: The resource group ID.
         """
         pulumi.set(__self__, "big_screen", big_screen)
@@ -88,7 +88,7 @@ class InstanceArgs:
     @pulumi.getter(name="bigScreen")
     def big_screen(self) -> pulumi.Input[_builtins.str]:
         """
-        Specify whether big screen is supported. Valid values: ["0", "1"]. "0" for false and "1" for true.
+        Specify whether big screen is supported. Valid values: `0`, `1`. "0" for false and "1" for true.
         """
         return pulumi.get(self, "big_screen")
 
@@ -112,7 +112,7 @@ class InstanceArgs:
     @pulumi.getter(name="extBandwidth")
     def ext_bandwidth(self) -> pulumi.Input[_builtins.str]:
         """
-        The extra bandwidth. Unit: Mbit/s.
+        The extra bandwidth. Unit: Mbit/s. Valid values: `0` to `5000`. The value must be a multiple of `50`.
         """
         return pulumi.get(self, "ext_bandwidth")
 
@@ -136,7 +136,7 @@ class InstanceArgs:
     @pulumi.getter(name="logStorage")
     def log_storage(self) -> pulumi.Input[_builtins.str]:
         """
-        Log storage size. Unit: T. Valid values: [3, 5, 10, 20, 50].
+        Log storage size. Unit: T. Valid values: `3`, `5`, `10`, `20`, `50`.
         """
         return pulumi.get(self, "log_storage")
 
@@ -148,7 +148,7 @@ class InstanceArgs:
     @pulumi.getter(name="logTime")
     def log_time(self) -> pulumi.Input[_builtins.str]:
         """
-        Log storage period. Unit: day. Valid values: [180, 360].
+        Log storage period. Unit: day. Valid values: `180`, `360`.
         """
         return pulumi.get(self, "log_time")
 
@@ -161,8 +161,8 @@ class InstanceArgs:
     def package_code(self) -> pulumi.Input[_builtins.str]:
         """
         Subscription plan:
-        * China site customers can purchase the following versions of China Mainland region, valid values: ["version_3", "version_4", "version_5"].
-        * China site customers can purchase the following versions of International region, valid values: ["version_pro_asia", "version_business_asia", "version_enterprise_asia"]
+        * China site customers can purchase the following versions of China Mainland region, valid values: `version_3`, `version_4`, `version_5`.
+        * China site customers can purchase the following versions of International region, valid values: `version_pro_asia`, `version_business_asia`, `version_enterprise_asia`
         * International site customers can purchase the following versions of China Mainland region: ["version_pro_china", "version_business_china", "version_enterprise_china"]
         * International site customers can purchase the following versions of International region: ["version_pro", "version_business", "version_enterprise"].
         """
@@ -176,7 +176,7 @@ class InstanceArgs:
     @pulumi.getter(name="prefessionalService")
     def prefessional_service(self) -> pulumi.Input[_builtins.str]:
         """
-        Specify whether professional service is supported. Valid values: ["true", "false"]
+        Specify whether professional service is supported. Valid values: `true`, `false`
         """
         return pulumi.get(self, "prefessional_service")
 
@@ -188,7 +188,7 @@ class InstanceArgs:
     @pulumi.getter(name="subscriptionType")
     def subscription_type(self) -> pulumi.Input[_builtins.str]:
         """
-        Subscription of WAF service. Valid values: ["Subscription", "PayAsYouGo"].
+        Subscription of WAF service. Valid values: `Subscription`, `PayAsYouGo`.
         """
         return pulumi.get(self, "subscription_type")
 
@@ -200,7 +200,7 @@ class InstanceArgs:
     @pulumi.getter(name="wafLog")
     def waf_log(self) -> pulumi.Input[_builtins.str]:
         """
-        Specify whether Log service is supported. Valid values: ["true", "false"]
+        Specify whether Log service is supported. Valid values: `true`, `false`
         """
         return pulumi.get(self, "waf_log")
 
@@ -212,7 +212,7 @@ class InstanceArgs:
     @pulumi.getter(name="modifyType")
     def modify_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Type of configuration change. Valid value: Upgrade.
+        Type of configuration change. Valid value: `Upgrade`.
         """
         return pulumi.get(self, "modify_type")
 
@@ -262,7 +262,7 @@ class InstanceArgs:
         """
         Renewal status of WAF service. Valid values:
         * AutoRenewal: The service time of WAF is renewed automatically.
-        * ManualRenewal (default): The service time of WAF is renewed manually.Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: "On" and "Off". Default to "Off".
+        * ManualRenewal (default): The service time of WAF is renewed manually.Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: `On` and `Off`. Default to `Off`.
         """
         return pulumi.get(self, "renewal_status")
 
@@ -306,29 +306,29 @@ class _InstanceState:
         """
         Input properties used for looking up and filtering Instance resources.
 
-        :param pulumi.Input[_builtins.str] big_screen: Specify whether big screen is supported. Valid values: ["0", "1"]. "0" for false and "1" for true.
+        :param pulumi.Input[_builtins.str] big_screen: Specify whether big screen is supported. Valid values: `0`, `1`. "0" for false and "1" for true.
         :param pulumi.Input[_builtins.str] exclusive_ip_package: Specify the number of exclusive WAF IP addresses.
-        :param pulumi.Input[_builtins.str] ext_bandwidth: The extra bandwidth. Unit: Mbit/s.
+        :param pulumi.Input[_builtins.str] ext_bandwidth: The extra bandwidth. Unit: Mbit/s. Valid values: `0` to `5000`. The value must be a multiple of `50`.
         :param pulumi.Input[_builtins.str] ext_domain_package: The number of extra domains.
-        :param pulumi.Input[_builtins.str] log_storage: Log storage size. Unit: T. Valid values: [3, 5, 10, 20, 50].
-        :param pulumi.Input[_builtins.str] log_time: Log storage period. Unit: day. Valid values: [180, 360].
-        :param pulumi.Input[_builtins.str] modify_type: Type of configuration change. Valid value: Upgrade.
+        :param pulumi.Input[_builtins.str] log_storage: Log storage size. Unit: T. Valid values: `3`, `5`, `10`, `20`, `50`.
+        :param pulumi.Input[_builtins.str] log_time: Log storage period. Unit: day. Valid values: `180`, `360`.
+        :param pulumi.Input[_builtins.str] modify_type: Type of configuration change. Valid value: `Upgrade`.
         :param pulumi.Input[_builtins.str] package_code: Subscription plan:
-               * China site customers can purchase the following versions of China Mainland region, valid values: ["version_3", "version_4", "version_5"].
-               * China site customers can purchase the following versions of International region, valid values: ["version_pro_asia", "version_business_asia", "version_enterprise_asia"]
+               * China site customers can purchase the following versions of China Mainland region, valid values: `version_3`, `version_4`, `version_5`.
+               * China site customers can purchase the following versions of International region, valid values: `version_pro_asia`, `version_business_asia`, `version_enterprise_asia`
                * International site customers can purchase the following versions of China Mainland region: ["version_pro_china", "version_business_china", "version_enterprise_china"]
                * International site customers can purchase the following versions of International region: ["version_pro", "version_business", "version_enterprise"].
         :param pulumi.Input[_builtins.int] period: Service time of Web Application Firewall.
-        :param pulumi.Input[_builtins.str] prefessional_service: Specify whether professional service is supported. Valid values: ["true", "false"]
+        :param pulumi.Input[_builtins.str] prefessional_service: Specify whether professional service is supported. Valid values: `true`, `false`
         :param pulumi.Input[_builtins.str] region: The instance region ID.
         :param pulumi.Input[_builtins.int] renew_period: Renewal period of WAF service. Unit: month
         :param pulumi.Input[_builtins.str] renewal_status: Renewal status of WAF service. Valid values:
                * AutoRenewal: The service time of WAF is renewed automatically.
-               * ManualRenewal (default): The service time of WAF is renewed manually.Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: "On" and "Off". Default to "Off".
+               * ManualRenewal (default): The service time of WAF is renewed manually.Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: `On` and `Off`. Default to `Off`.
         :param pulumi.Input[_builtins.str] resource_group_id: The resource group ID.
-        :param pulumi.Input[_builtins.int] status: The status of the instance.
-        :param pulumi.Input[_builtins.str] subscription_type: Subscription of WAF service. Valid values: ["Subscription", "PayAsYouGo"].
-        :param pulumi.Input[_builtins.str] waf_log: Specify whether Log service is supported. Valid values: ["true", "false"]
+        :param pulumi.Input[_builtins.int] status: (Int) The status of the instance.
+        :param pulumi.Input[_builtins.str] subscription_type: Subscription of WAF service. Valid values: `Subscription`, `PayAsYouGo`.
+        :param pulumi.Input[_builtins.str] waf_log: Specify whether Log service is supported. Valid values: `true`, `false`
         """
         if big_screen is not None:
             pulumi.set(__self__, "big_screen", big_screen)
@@ -369,7 +369,7 @@ class _InstanceState:
     @pulumi.getter(name="bigScreen")
     def big_screen(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specify whether big screen is supported. Valid values: ["0", "1"]. "0" for false and "1" for true.
+        Specify whether big screen is supported. Valid values: `0`, `1`. "0" for false and "1" for true.
         """
         return pulumi.get(self, "big_screen")
 
@@ -393,7 +393,7 @@ class _InstanceState:
     @pulumi.getter(name="extBandwidth")
     def ext_bandwidth(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The extra bandwidth. Unit: Mbit/s.
+        The extra bandwidth. Unit: Mbit/s. Valid values: `0` to `5000`. The value must be a multiple of `50`.
         """
         return pulumi.get(self, "ext_bandwidth")
 
@@ -417,7 +417,7 @@ class _InstanceState:
     @pulumi.getter(name="logStorage")
     def log_storage(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Log storage size. Unit: T. Valid values: [3, 5, 10, 20, 50].
+        Log storage size. Unit: T. Valid values: `3`, `5`, `10`, `20`, `50`.
         """
         return pulumi.get(self, "log_storage")
 
@@ -429,7 +429,7 @@ class _InstanceState:
     @pulumi.getter(name="logTime")
     def log_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Log storage period. Unit: day. Valid values: [180, 360].
+        Log storage period. Unit: day. Valid values: `180`, `360`.
         """
         return pulumi.get(self, "log_time")
 
@@ -441,7 +441,7 @@ class _InstanceState:
     @pulumi.getter(name="modifyType")
     def modify_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Type of configuration change. Valid value: Upgrade.
+        Type of configuration change. Valid value: `Upgrade`.
         """
         return pulumi.get(self, "modify_type")
 
@@ -454,8 +454,8 @@ class _InstanceState:
     def package_code(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Subscription plan:
-        * China site customers can purchase the following versions of China Mainland region, valid values: ["version_3", "version_4", "version_5"].
-        * China site customers can purchase the following versions of International region, valid values: ["version_pro_asia", "version_business_asia", "version_enterprise_asia"]
+        * China site customers can purchase the following versions of China Mainland region, valid values: `version_3`, `version_4`, `version_5`.
+        * China site customers can purchase the following versions of International region, valid values: `version_pro_asia`, `version_business_asia`, `version_enterprise_asia`
         * International site customers can purchase the following versions of China Mainland region: ["version_pro_china", "version_business_china", "version_enterprise_china"]
         * International site customers can purchase the following versions of International region: ["version_pro", "version_business", "version_enterprise"].
         """
@@ -481,7 +481,7 @@ class _InstanceState:
     @pulumi.getter(name="prefessionalService")
     def prefessional_service(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specify whether professional service is supported. Valid values: ["true", "false"]
+        Specify whether professional service is supported. Valid values: `true`, `false`
         """
         return pulumi.get(self, "prefessional_service")
 
@@ -519,7 +519,7 @@ class _InstanceState:
         """
         Renewal status of WAF service. Valid values:
         * AutoRenewal: The service time of WAF is renewed automatically.
-        * ManualRenewal (default): The service time of WAF is renewed manually.Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: "On" and "Off". Default to "Off".
+        * ManualRenewal (default): The service time of WAF is renewed manually.Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: `On` and `Off`. Default to `Off`.
         """
         return pulumi.get(self, "renewal_status")
 
@@ -543,7 +543,7 @@ class _InstanceState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The status of the instance.
+        (Int) The status of the instance.
         """
         return pulumi.get(self, "status")
 
@@ -555,7 +555,7 @@ class _InstanceState:
     @pulumi.getter(name="subscriptionType")
     def subscription_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Subscription of WAF service. Valid values: ["Subscription", "PayAsYouGo"].
+        Subscription of WAF service. Valid values: `Subscription`, `PayAsYouGo`.
         """
         return pulumi.get(self, "subscription_type")
 
@@ -567,7 +567,7 @@ class _InstanceState:
     @pulumi.getter(name="wafLog")
     def waf_log(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specify whether Log service is supported. Valid values: ["true", "false"]
+        Specify whether Log service is supported. Valid values: `true`, `false`
         """
         return pulumi.get(self, "waf_log")
 
@@ -655,28 +655,28 @@ class Instance(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] big_screen: Specify whether big screen is supported. Valid values: ["0", "1"]. "0" for false and "1" for true.
+        :param pulumi.Input[_builtins.str] big_screen: Specify whether big screen is supported. Valid values: `0`, `1`. "0" for false and "1" for true.
         :param pulumi.Input[_builtins.str] exclusive_ip_package: Specify the number of exclusive WAF IP addresses.
-        :param pulumi.Input[_builtins.str] ext_bandwidth: The extra bandwidth. Unit: Mbit/s.
+        :param pulumi.Input[_builtins.str] ext_bandwidth: The extra bandwidth. Unit: Mbit/s. Valid values: `0` to `5000`. The value must be a multiple of `50`.
         :param pulumi.Input[_builtins.str] ext_domain_package: The number of extra domains.
-        :param pulumi.Input[_builtins.str] log_storage: Log storage size. Unit: T. Valid values: [3, 5, 10, 20, 50].
-        :param pulumi.Input[_builtins.str] log_time: Log storage period. Unit: day. Valid values: [180, 360].
-        :param pulumi.Input[_builtins.str] modify_type: Type of configuration change. Valid value: Upgrade.
+        :param pulumi.Input[_builtins.str] log_storage: Log storage size. Unit: T. Valid values: `3`, `5`, `10`, `20`, `50`.
+        :param pulumi.Input[_builtins.str] log_time: Log storage period. Unit: day. Valid values: `180`, `360`.
+        :param pulumi.Input[_builtins.str] modify_type: Type of configuration change. Valid value: `Upgrade`.
         :param pulumi.Input[_builtins.str] package_code: Subscription plan:
-               * China site customers can purchase the following versions of China Mainland region, valid values: ["version_3", "version_4", "version_5"].
-               * China site customers can purchase the following versions of International region, valid values: ["version_pro_asia", "version_business_asia", "version_enterprise_asia"]
+               * China site customers can purchase the following versions of China Mainland region, valid values: `version_3`, `version_4`, `version_5`.
+               * China site customers can purchase the following versions of International region, valid values: `version_pro_asia`, `version_business_asia`, `version_enterprise_asia`
                * International site customers can purchase the following versions of China Mainland region: ["version_pro_china", "version_business_china", "version_enterprise_china"]
                * International site customers can purchase the following versions of International region: ["version_pro", "version_business", "version_enterprise"].
         :param pulumi.Input[_builtins.int] period: Service time of Web Application Firewall.
-        :param pulumi.Input[_builtins.str] prefessional_service: Specify whether professional service is supported. Valid values: ["true", "false"]
+        :param pulumi.Input[_builtins.str] prefessional_service: Specify whether professional service is supported. Valid values: `true`, `false`
         :param pulumi.Input[_builtins.str] region: The instance region ID.
         :param pulumi.Input[_builtins.int] renew_period: Renewal period of WAF service. Unit: month
         :param pulumi.Input[_builtins.str] renewal_status: Renewal status of WAF service. Valid values:
                * AutoRenewal: The service time of WAF is renewed automatically.
-               * ManualRenewal (default): The service time of WAF is renewed manually.Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: "On" and "Off". Default to "Off".
+               * ManualRenewal (default): The service time of WAF is renewed manually.Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: `On` and `Off`. Default to `Off`.
         :param pulumi.Input[_builtins.str] resource_group_id: The resource group ID.
-        :param pulumi.Input[_builtins.str] subscription_type: Subscription of WAF service. Valid values: ["Subscription", "PayAsYouGo"].
-        :param pulumi.Input[_builtins.str] waf_log: Specify whether Log service is supported. Valid values: ["true", "false"]
+        :param pulumi.Input[_builtins.str] subscription_type: Subscription of WAF service. Valid values: `Subscription`, `PayAsYouGo`.
+        :param pulumi.Input[_builtins.str] waf_log: Specify whether Log service is supported. Valid values: `true`, `false`
         """
         ...
     @overload
@@ -849,29 +849,29 @@ class Instance(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] big_screen: Specify whether big screen is supported. Valid values: ["0", "1"]. "0" for false and "1" for true.
+        :param pulumi.Input[_builtins.str] big_screen: Specify whether big screen is supported. Valid values: `0`, `1`. "0" for false and "1" for true.
         :param pulumi.Input[_builtins.str] exclusive_ip_package: Specify the number of exclusive WAF IP addresses.
-        :param pulumi.Input[_builtins.str] ext_bandwidth: The extra bandwidth. Unit: Mbit/s.
+        :param pulumi.Input[_builtins.str] ext_bandwidth: The extra bandwidth. Unit: Mbit/s. Valid values: `0` to `5000`. The value must be a multiple of `50`.
         :param pulumi.Input[_builtins.str] ext_domain_package: The number of extra domains.
-        :param pulumi.Input[_builtins.str] log_storage: Log storage size. Unit: T. Valid values: [3, 5, 10, 20, 50].
-        :param pulumi.Input[_builtins.str] log_time: Log storage period. Unit: day. Valid values: [180, 360].
-        :param pulumi.Input[_builtins.str] modify_type: Type of configuration change. Valid value: Upgrade.
+        :param pulumi.Input[_builtins.str] log_storage: Log storage size. Unit: T. Valid values: `3`, `5`, `10`, `20`, `50`.
+        :param pulumi.Input[_builtins.str] log_time: Log storage period. Unit: day. Valid values: `180`, `360`.
+        :param pulumi.Input[_builtins.str] modify_type: Type of configuration change. Valid value: `Upgrade`.
         :param pulumi.Input[_builtins.str] package_code: Subscription plan:
-               * China site customers can purchase the following versions of China Mainland region, valid values: ["version_3", "version_4", "version_5"].
-               * China site customers can purchase the following versions of International region, valid values: ["version_pro_asia", "version_business_asia", "version_enterprise_asia"]
+               * China site customers can purchase the following versions of China Mainland region, valid values: `version_3`, `version_4`, `version_5`.
+               * China site customers can purchase the following versions of International region, valid values: `version_pro_asia`, `version_business_asia`, `version_enterprise_asia`
                * International site customers can purchase the following versions of China Mainland region: ["version_pro_china", "version_business_china", "version_enterprise_china"]
                * International site customers can purchase the following versions of International region: ["version_pro", "version_business", "version_enterprise"].
         :param pulumi.Input[_builtins.int] period: Service time of Web Application Firewall.
-        :param pulumi.Input[_builtins.str] prefessional_service: Specify whether professional service is supported. Valid values: ["true", "false"]
+        :param pulumi.Input[_builtins.str] prefessional_service: Specify whether professional service is supported. Valid values: `true`, `false`
         :param pulumi.Input[_builtins.str] region: The instance region ID.
         :param pulumi.Input[_builtins.int] renew_period: Renewal period of WAF service. Unit: month
         :param pulumi.Input[_builtins.str] renewal_status: Renewal status of WAF service. Valid values:
                * AutoRenewal: The service time of WAF is renewed automatically.
-               * ManualRenewal (default): The service time of WAF is renewed manually.Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: "On" and "Off". Default to "Off".
+               * ManualRenewal (default): The service time of WAF is renewed manually.Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: `On` and `Off`. Default to `Off`.
         :param pulumi.Input[_builtins.str] resource_group_id: The resource group ID.
-        :param pulumi.Input[_builtins.int] status: The status of the instance.
-        :param pulumi.Input[_builtins.str] subscription_type: Subscription of WAF service. Valid values: ["Subscription", "PayAsYouGo"].
-        :param pulumi.Input[_builtins.str] waf_log: Specify whether Log service is supported. Valid values: ["true", "false"]
+        :param pulumi.Input[_builtins.int] status: (Int) The status of the instance.
+        :param pulumi.Input[_builtins.str] subscription_type: Subscription of WAF service. Valid values: `Subscription`, `PayAsYouGo`.
+        :param pulumi.Input[_builtins.str] waf_log: Specify whether Log service is supported. Valid values: `true`, `false`
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -940,7 +940,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="bigScreen")
     def big_screen(self) -> pulumi.Output[_builtins.str]:
         """
-        Specify whether big screen is supported. Valid values: ["0", "1"]. "0" for false and "1" for true.
+        Specify whether big screen is supported. Valid values: `0`, `1`. "0" for false and "1" for true.
         """
         return pulumi.get(self, "big_screen")
 
@@ -956,7 +956,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="extBandwidth")
     def ext_bandwidth(self) -> pulumi.Output[_builtins.str]:
         """
-        The extra bandwidth. Unit: Mbit/s.
+        The extra bandwidth. Unit: Mbit/s. Valid values: `0` to `5000`. The value must be a multiple of `50`.
         """
         return pulumi.get(self, "ext_bandwidth")
 
@@ -972,7 +972,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="logStorage")
     def log_storage(self) -> pulumi.Output[_builtins.str]:
         """
-        Log storage size. Unit: T. Valid values: [3, 5, 10, 20, 50].
+        Log storage size. Unit: T. Valid values: `3`, `5`, `10`, `20`, `50`.
         """
         return pulumi.get(self, "log_storage")
 
@@ -980,7 +980,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="logTime")
     def log_time(self) -> pulumi.Output[_builtins.str]:
         """
-        Log storage period. Unit: day. Valid values: [180, 360].
+        Log storage period. Unit: day. Valid values: `180`, `360`.
         """
         return pulumi.get(self, "log_time")
 
@@ -988,7 +988,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="modifyType")
     def modify_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Type of configuration change. Valid value: Upgrade.
+        Type of configuration change. Valid value: `Upgrade`.
         """
         return pulumi.get(self, "modify_type")
 
@@ -997,8 +997,8 @@ class Instance(pulumi.CustomResource):
     def package_code(self) -> pulumi.Output[_builtins.str]:
         """
         Subscription plan:
-        * China site customers can purchase the following versions of China Mainland region, valid values: ["version_3", "version_4", "version_5"].
-        * China site customers can purchase the following versions of International region, valid values: ["version_pro_asia", "version_business_asia", "version_enterprise_asia"]
+        * China site customers can purchase the following versions of China Mainland region, valid values: `version_3`, `version_4`, `version_5`.
+        * China site customers can purchase the following versions of International region, valid values: `version_pro_asia`, `version_business_asia`, `version_enterprise_asia`
         * International site customers can purchase the following versions of China Mainland region: ["version_pro_china", "version_business_china", "version_enterprise_china"]
         * International site customers can purchase the following versions of International region: ["version_pro", "version_business", "version_enterprise"].
         """
@@ -1016,7 +1016,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="prefessionalService")
     def prefessional_service(self) -> pulumi.Output[_builtins.str]:
         """
-        Specify whether professional service is supported. Valid values: ["true", "false"]
+        Specify whether professional service is supported. Valid values: `true`, `false`
         """
         return pulumi.get(self, "prefessional_service")
 
@@ -1042,7 +1042,7 @@ class Instance(pulumi.CustomResource):
         """
         Renewal status of WAF service. Valid values:
         * AutoRenewal: The service time of WAF is renewed automatically.
-        * ManualRenewal (default): The service time of WAF is renewed manually.Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: "On" and "Off". Default to "Off".
+        * ManualRenewal (default): The service time of WAF is renewed manually.Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: `On` and `Off`. Default to `Off`.
         """
         return pulumi.get(self, "renewal_status")
 
@@ -1058,7 +1058,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.int]:
         """
-        The status of the instance.
+        (Int) The status of the instance.
         """
         return pulumi.get(self, "status")
 
@@ -1066,7 +1066,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="subscriptionType")
     def subscription_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Subscription of WAF service. Valid values: ["Subscription", "PayAsYouGo"].
+        Subscription of WAF service. Valid values: `Subscription`, `PayAsYouGo`.
         """
         return pulumi.get(self, "subscription_type")
 
@@ -1074,7 +1074,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="wafLog")
     def waf_log(self) -> pulumi.Output[_builtins.str]:
         """
-        Specify whether Log service is supported. Valid values: ["true", "false"]
+        Specify whether Log service is supported. Valid values: `true`, `false`
         """
         return pulumi.get(self, "waf_log")
 

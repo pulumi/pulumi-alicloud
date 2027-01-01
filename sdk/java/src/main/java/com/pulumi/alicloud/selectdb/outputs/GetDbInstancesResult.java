@@ -22,7 +22,7 @@ public final class GetDbInstancesResult {
     private String id;
     private List<String> ids;
     /**
-     * @return A list of SelectDB DBInstance. Each element contains the following attributes:
+     * @return A list of SelectDB DBInstance.
      * 
      */
     private List<GetDbInstancesInstance> instances;
@@ -41,7 +41,7 @@ public final class GetDbInstancesResult {
         return this.ids;
     }
     /**
-     * @return A list of SelectDB DBInstance. Each element contains the following attributes:
+     * @return A list of SelectDB DBInstance.
      * 
      */
     public List<GetDbInstancesInstance> instances() {

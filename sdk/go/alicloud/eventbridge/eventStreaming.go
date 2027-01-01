@@ -134,7 +134,7 @@ type EventStreaming struct {
 	Sink pulumi.StringOutput `pulumi:"sink"`
 	// The event provider, which is also known as the event source. You must and can specify only one event source. The value is a JSON string, for example `{"SourceMNSParameters":{"QueueName":"example","RegionId":"cn-hangzhou","IsBase64Decode":true}}`.
 	Source pulumi.StringOutput `pulumi:"source"`
-	// The expected status of the event streaming. Valid values: `RUNNING` and `PAUSED`. If you set this parameter to `RUNNING`, the event streaming is started. If you set this parameter to `PAUSED`, the event streaming is paused. If you do not set this parameter, the event streaming stays in the `READY` status after it is created.
+	// The expected status of the event streaming. Valid values `PAUSED`, `RUNNING`. If you set this parameter to `RUNNING`, the event streaming is started. If you set this parameter to `PAUSED`, the event streaming is paused. If you do not set this parameter, the event streaming stays in the `READY` status after it is created. When read back from the service, possible values are `READY`, `STARTING`, `STARTING_FAILED`, `RUNNING`, `RUNNING_FAILED` and `PAUSED`.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -196,7 +196,7 @@ type eventStreamingState struct {
 	Sink *string `pulumi:"sink"`
 	// The event provider, which is also known as the event source. You must and can specify only one event source. The value is a JSON string, for example `{"SourceMNSParameters":{"QueueName":"example","RegionId":"cn-hangzhou","IsBase64Decode":true}}`.
 	Source *string `pulumi:"source"`
-	// The expected status of the event streaming. Valid values: `RUNNING` and `PAUSED`. If you set this parameter to `RUNNING`, the event streaming is started. If you set this parameter to `PAUSED`, the event streaming is paused. If you do not set this parameter, the event streaming stays in the `READY` status after it is created.
+	// The expected status of the event streaming. Valid values `PAUSED`, `RUNNING`. If you set this parameter to `RUNNING`, the event streaming is started. If you set this parameter to `PAUSED`, the event streaming is paused. If you do not set this parameter, the event streaming stays in the `READY` status after it is created. When read back from the service, possible values are `READY`, `STARTING`, `STARTING_FAILED`, `RUNNING`, `RUNNING_FAILED` and `PAUSED`.
 	Status *string `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
@@ -217,7 +217,7 @@ type EventStreamingState struct {
 	Sink pulumi.StringPtrInput
 	// The event provider, which is also known as the event source. You must and can specify only one event source. The value is a JSON string, for example `{"SourceMNSParameters":{"QueueName":"example","RegionId":"cn-hangzhou","IsBase64Decode":true}}`.
 	Source pulumi.StringPtrInput
-	// The expected status of the event streaming. Valid values: `RUNNING` and `PAUSED`. If you set this parameter to `RUNNING`, the event streaming is started. If you set this parameter to `PAUSED`, the event streaming is paused. If you do not set this parameter, the event streaming stays in the `READY` status after it is created.
+	// The expected status of the event streaming. Valid values `PAUSED`, `RUNNING`. If you set this parameter to `RUNNING`, the event streaming is started. If you set this parameter to `PAUSED`, the event streaming is paused. If you do not set this parameter, the event streaming stays in the `READY` status after it is created. When read back from the service, possible values are `READY`, `STARTING`, `STARTING_FAILED`, `RUNNING`, `RUNNING_FAILED` and `PAUSED`.
 	Status pulumi.StringPtrInput
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput
@@ -248,7 +248,7 @@ type eventStreamingArgs struct {
 	Sink string `pulumi:"sink"`
 	// The event provider, which is also known as the event source. You must and can specify only one event source. The value is a JSON string, for example `{"SourceMNSParameters":{"QueueName":"example","RegionId":"cn-hangzhou","IsBase64Decode":true}}`.
 	Source string `pulumi:"source"`
-	// The expected status of the event streaming. Valid values: `RUNNING` and `PAUSED`. If you set this parameter to `RUNNING`, the event streaming is started. If you set this parameter to `PAUSED`, the event streaming is paused. If you do not set this parameter, the event streaming stays in the `READY` status after it is created.
+	// The expected status of the event streaming. Valid values `PAUSED`, `RUNNING`. If you set this parameter to `RUNNING`, the event streaming is started. If you set this parameter to `PAUSED`, the event streaming is paused. If you do not set this parameter, the event streaming stays in the `READY` status after it is created. When read back from the service, possible values are `READY`, `STARTING`, `STARTING_FAILED`, `RUNNING`, `RUNNING_FAILED` and `PAUSED`.
 	Status *string `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
@@ -270,7 +270,7 @@ type EventStreamingArgs struct {
 	Sink pulumi.StringInput
 	// The event provider, which is also known as the event source. You must and can specify only one event source. The value is a JSON string, for example `{"SourceMNSParameters":{"QueueName":"example","RegionId":"cn-hangzhou","IsBase64Decode":true}}`.
 	Source pulumi.StringInput
-	// The expected status of the event streaming. Valid values: `RUNNING` and `PAUSED`. If you set this parameter to `RUNNING`, the event streaming is started. If you set this parameter to `PAUSED`, the event streaming is paused. If you do not set this parameter, the event streaming stays in the `READY` status after it is created.
+	// The expected status of the event streaming. Valid values `PAUSED`, `RUNNING`. If you set this parameter to `RUNNING`, the event streaming is started. If you set this parameter to `PAUSED`, the event streaming is paused. If you do not set this parameter, the event streaming stays in the `READY` status after it is created. When read back from the service, possible values are `READY`, `STARTING`, `STARTING_FAILED`, `RUNNING`, `RUNNING_FAILED` and `PAUSED`.
 	Status pulumi.StringPtrInput
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput
@@ -395,7 +395,7 @@ func (o EventStreamingOutput) Source() pulumi.StringOutput {
 	return o.ApplyT(func(v *EventStreaming) pulumi.StringOutput { return v.Source }).(pulumi.StringOutput)
 }
 
-// The expected status of the event streaming. Valid values: `RUNNING` and `PAUSED`. If you set this parameter to `RUNNING`, the event streaming is started. If you set this parameter to `PAUSED`, the event streaming is paused. If you do not set this parameter, the event streaming stays in the `READY` status after it is created.
+// The expected status of the event streaming. Valid values `PAUSED`, `RUNNING`. If you set this parameter to `RUNNING`, the event streaming is started. If you set this parameter to `PAUSED`, the event streaming is paused. If you do not set this parameter, the event streaming stays in the `READY` status after it is created. When read back from the service, possible values are `READY`, `STARTING`, `STARTING_FAILED`, `RUNNING`, `RUNNING_FAILED` and `PAUSED`.
 func (o EventStreamingOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *EventStreaming) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

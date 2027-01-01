@@ -11,12 +11,12 @@ import java.util.Objects;
 @CustomType
 public final class GetSharedResourcesResource {
     /**
-     * @return The ID of the Shared Resource. It formats as `&lt;resource_id&gt;:&lt;resource_type&gt;`.
+     * @return (String) The ID of the Shared Resource. It formats as `&lt;resource_id&gt;:&lt;resource_type&gt;`.
      * 
      */
     private String id;
     /**
-     * @return The ID of the shared resource.
+     * @return (String) The ID of the shared resource.
      * 
      */
     private String resourceId;
@@ -26,7 +26,7 @@ public final class GetSharedResourcesResource {
      */
     private String resourceShareId;
     /**
-     * @return The type of shared resource.
+     * @return (String) The type of shared resource.
      * 
      */
     private String resourceType;
@@ -38,14 +38,14 @@ public final class GetSharedResourcesResource {
 
     private GetSharedResourcesResource() {}
     /**
-     * @return The ID of the Shared Resource. It formats as `&lt;resource_id&gt;:&lt;resource_type&gt;`.
+     * @return (String) The ID of the Shared Resource. It formats as `&lt;resource_id&gt;:&lt;resource_type&gt;`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ID of the shared resource.
+     * @return (String) The ID of the shared resource.
      * 
      */
     public String resourceId() {
@@ -59,7 +59,7 @@ public final class GetSharedResourcesResource {
         return this.resourceShareId;
     }
     /**
-     * @return The type of shared resource.
+     * @return (String) The type of shared resource.
      * 
      */
     public String resourceType() {

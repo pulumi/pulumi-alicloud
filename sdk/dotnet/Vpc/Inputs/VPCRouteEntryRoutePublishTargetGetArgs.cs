@@ -13,7 +13,7 @@ namespace Pulumi.AliCloud.Vpc.Inputs
     public sealed class VPCRouteEntryRoutePublishTargetGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Route Publish Status
+        /// (String) Route Publish Status
         /// </summary>
         [Input("publishStatus")]
         public Input<string>? PublishStatus { get; set; }
@@ -25,7 +25,7 @@ namespace Pulumi.AliCloud.Vpc.Inputs
         public Input<string>? TargetInstanceId { get; set; }
 
         /// <summary>
-        /// Route publish target type
+        /// Route publish target type. Valid values: `ECR`.
         /// </summary>
         [Input("targetType", required: true)]
         public Input<string> TargetType { get; set; } = null!;

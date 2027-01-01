@@ -316,11 +316,11 @@ namespace Pulumi.AliCloud.MongoDB
     public sealed class GetShardingAuditFiltersResult
     {
         /// <summary>
-        /// The ID of the sharding cluster instance.
+        /// (String) The ID of the sharding cluster instance.
         /// </summary>
         public readonly string DbInstanceId;
         /// <summary>
-        /// A list of Sharding Audit Filter. Each element contains the following attributes:
+        /// A list of Sharding Audit Filter.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetShardingAuditFiltersFilterResult> Filters;
         /// <summary>

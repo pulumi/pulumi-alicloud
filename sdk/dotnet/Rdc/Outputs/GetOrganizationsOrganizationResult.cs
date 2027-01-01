@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Rdc.Outputs
     public sealed class GetOrganizationsOrganizationResult
     {
         /// <summary>
-        /// The ID of the Organization.
+        /// (String) The ID of the Organization.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         public readonly string OrganizationId;
         /// <summary>
-        /// Company name.
+        /// (String) Company name.
         /// </summary>
         public readonly string OrganizationName;
 

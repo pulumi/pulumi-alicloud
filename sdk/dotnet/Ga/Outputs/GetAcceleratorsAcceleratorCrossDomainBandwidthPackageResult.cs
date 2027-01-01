@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Ga.Outputs
     public sealed class GetAcceleratorsAcceleratorCrossDomainBandwidthPackageResult
     {
         /// <summary>
-        /// Bandwidth value of cross-domain acceleration package.
+        /// (Int) Bandwidth value of cross-domain acceleration package.
         /// </summary>
         public readonly int Bandwidth;
         /// <summary>
-        /// Instance ID of the cross-domain acceleration package.
+        /// (String) Instance ID of the cross-domain acceleration package.
         /// </summary>
         public readonly string InstanceId;
 

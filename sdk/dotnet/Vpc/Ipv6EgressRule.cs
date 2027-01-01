@@ -153,7 +153,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> InstanceType { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the IPv6 EgressRule.
+        /// (String) The ID of the IPv6 EgressRule.
         /// </summary>
         [Output("ipv6EgressRuleId")]
         public Output<string> Ipv6EgressRuleId { get; private set; } = null!;
@@ -171,7 +171,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> Ipv6GatewayId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -279,7 +279,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? InstanceType { get; set; }
 
         /// <summary>
-        /// The ID of the IPv6 EgressRule.
+        /// (String) The ID of the IPv6 EgressRule.
         /// </summary>
         [Input("ipv6EgressRuleId")]
         public Input<string>? Ipv6EgressRuleId { get; set; }
@@ -297,7 +297,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? Ipv6GatewayId { get; set; }
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

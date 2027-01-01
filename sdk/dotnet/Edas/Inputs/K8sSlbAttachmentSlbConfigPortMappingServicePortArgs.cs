@@ -19,7 +19,7 @@ namespace Pulumi.AliCloud.Edas.Inputs
         public Input<int> Port { get; set; } = null!;
 
         /// <summary>
-        /// The protocol of k8s service, values can be 'TCP' or 'UDP'.
+        /// The protocol of k8s service, values can be `TCP` or `UDP`. Valid values: `TCP`, `UDP`.
         /// </summary>
         [Input("protocol", required: true)]
         public Input<string> Protocol { get; set; } = null!;

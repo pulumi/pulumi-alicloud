@@ -307,23 +307,23 @@ namespace Pulumi.AliCloud.Esa
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Waf Ruleset names.
+        /// (List) A list of Waf Ruleset names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The WAF operation phase.
+        /// (String) The WAF operation phase.
         /// </summary>
         public readonly string Phase;
         public readonly Outputs.GetWafRulesetsQueryArgsResult? QueryArgs;
         /// <summary>
-        /// A list of Waf Rulesets. Each element contains the following attributes:
+        /// A list of Waf Rulesets.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetWafRulesetsSetResult> Sets;
         public readonly string SiteId;
         public readonly int SiteVersion;
         /// <summary>
-        /// The status of the rule set.
+        /// (String) The status of the rule set.
         /// </summary>
         public readonly string? Status;
 

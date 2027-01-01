@@ -11,50 +11,50 @@ import java.util.Objects;
 @CustomType
 public final class GetDefenseRulesRuleConfigCondition {
     /**
-     * @return Match field.
+     * @return (String) Match field.
      * 
      */
     private String key;
     /**
-     * @return Logical character.
+     * @return (String) Logical character.
      * 
      */
     private String opValue;
     /**
-     * @return The characteristics of the statistical object.
+     * @return (String) The characteristics of the statistical object.
      * 
      */
     private String subKey;
     /**
-     * @return Match the content and fill in the corresponding content as needed.
+     * @return (String) Match the content and fill in the corresponding content as needed.
      * 
      */
     private String values;
 
     private GetDefenseRulesRuleConfigCondition() {}
     /**
-     * @return Match field.
+     * @return (String) Match field.
      * 
      */
     public String key() {
         return this.key;
     }
     /**
-     * @return Logical character.
+     * @return (String) Logical character.
      * 
      */
     public String opValue() {
         return this.opValue;
     }
     /**
-     * @return The characteristics of the statistical object.
+     * @return (String) The characteristics of the statistical object.
      * 
      */
     public String subKey() {
         return this.subKey;
     }
     /**
-     * @return Match the content and fill in the corresponding content as needed.
+     * @return (String) Match the content and fill in the corresponding content as needed.
      * 
      */
     public String values() {

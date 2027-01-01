@@ -100,11 +100,11 @@ class _ImageState:
         """
         Input properties used for looking up and filtering Image resources.
 
-        :param pulumi.Input[_builtins.str] create_time: The image creation time.
+        :param pulumi.Input[_builtins.str] create_time: (String) The image creation time.
         :param pulumi.Input[_builtins.str] delete_after_image_upload: Specifies whether to automatically release the instance after the image is packaged and uploaded. Only image builders are supported. Default value: `false`. Valid values:
         :param pulumi.Input[_builtins.str] image_name: The name of the image. The name must be 2 to 128 characters in length. The name can contain letters, digits, colons (:), underscores (_), and hyphens (-). It must start with a letter but cannot start with http:// or https://. The name can contain letters, digits, colons (:), underscores (_), and hyphens (-).
         :param pulumi.Input[_builtins.str] instance_id: The ID of the instance.
-        :param pulumi.Input[_builtins.str] status: The state of the image.
+        :param pulumi.Input[_builtins.str] status: (String) The state of the image.
         :param pulumi.Input[_builtins.str] target_oss_region_id: The region of the target OSS where the image is to be stored.
         """
         if create_time is not None:
@@ -124,7 +124,7 @@ class _ImageState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The image creation time.
+        (String) The image creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -172,7 +172,7 @@ class _ImageState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The state of the image.
+        (String) The state of the image.
         """
         return pulumi.get(self, "status")
 
@@ -378,11 +378,11 @@ class Image(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: The image creation time.
+        :param pulumi.Input[_builtins.str] create_time: (String) The image creation time.
         :param pulumi.Input[_builtins.str] delete_after_image_upload: Specifies whether to automatically release the instance after the image is packaged and uploaded. Only image builders are supported. Default value: `false`. Valid values:
         :param pulumi.Input[_builtins.str] image_name: The name of the image. The name must be 2 to 128 characters in length. The name can contain letters, digits, colons (:), underscores (_), and hyphens (-). It must start with a letter but cannot start with http:// or https://. The name can contain letters, digits, colons (:), underscores (_), and hyphens (-).
         :param pulumi.Input[_builtins.str] instance_id: The ID of the instance.
-        :param pulumi.Input[_builtins.str] status: The state of the image.
+        :param pulumi.Input[_builtins.str] status: (String) The state of the image.
         :param pulumi.Input[_builtins.str] target_oss_region_id: The region of the target OSS where the image is to be stored.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -419,7 +419,7 @@ class Image(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The image creation time.
+        (String) The image creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -451,7 +451,7 @@ class Image(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The state of the image.
+        (String) The state of the image.
         """
         return pulumi.get(self, "status")
 

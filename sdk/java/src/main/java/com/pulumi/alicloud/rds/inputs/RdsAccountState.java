@@ -19,7 +19,7 @@ public final class RdsAccountState extends com.pulumi.resources.ResourceArgs {
     public static final RdsAccountState Empty = new RdsAccountState();
 
     /**
-     * The description of the account. The value must be 2 to 256 characters in length. The value can contain letters, digits, underscores (_), and hyphens (-), and must start with a letter.
+     * The description of the account. The value must be 2 to 256 characters in length. The value can contain letters, digits, underscores (_), and hyphens (-), and must start with a letter. This parameter conflicts with `description`.
      * 
      * &gt; **NOTE:** The name cannot start with http:// or https://.
      * 
@@ -28,7 +28,7 @@ public final class RdsAccountState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> accountDescription;
 
     /**
-     * @return The description of the account. The value must be 2 to 256 characters in length. The value can contain letters, digits, underscores (_), and hyphens (-), and must start with a letter.
+     * @return The description of the account. The value must be 2 to 256 characters in length. The value can contain letters, digits, underscores (_), and hyphens (-), and must start with a letter. This parameter conflicts with `description`.
      * 
      * &gt; **NOTE:** The name cannot start with http:// or https://.
      * 
@@ -115,14 +115,14 @@ public final class RdsAccountState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes.
+     * The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes. This parameter must be specified together with `accountPasswordWo`.
      * 
      */
     @Import(name="accountPasswordWoVersion")
     private @Nullable Output<Integer> accountPasswordWoVersion;
 
     /**
-     * @return The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes.
+     * @return The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes. This parameter must be specified together with `accountPasswordWo`.
      * 
      */
     public Optional<Output<Integer>> accountPasswordWoVersion() {
@@ -130,10 +130,10 @@ public final class RdsAccountState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The account type. Valid values:
-     * * Normal: standard account (default).
-     * * Super: privileged account.
-     * * Sysadmin: system admin account. The account type is available only for ApsaraDB RDS for SQL Server instances.
+     * The account type. This parameter conflicts with `type`. Valid values:
+     * * `Normal`: standard account (default).
+     * * `Super`: privileged account.
+     * * `Sysadmin`: system admin account. The account type is available only for ApsaraDB RDS for SQL Server instances.
      * 
      * &gt; **NOTE:** Before you create a system admin account, check whether the RDS instance meets all prerequisites. For more information, See [Create a system admin account](https://help.aliyun.com/zh/rds/apsaradb-rds-for-sql-server/create-a-system-admin-account-for-an-apsaradb-rds-for-sql-server-instance?spm=api-workbench.API%20Document.0.0.529e2defHKoZ3o).
      * 
@@ -142,10 +142,10 @@ public final class RdsAccountState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> accountType;
 
     /**
-     * @return The account type. Valid values:
-     * * Normal: standard account (default).
-     * * Super: privileged account.
-     * * Sysadmin: system admin account. The account type is available only for ApsaraDB RDS for SQL Server instances.
+     * @return The account type. This parameter conflicts with `type`. Valid values:
+     * * `Normal`: standard account (default).
+     * * `Super`: privileged account.
+     * * `Sysadmin`: system admin account. The account type is available only for ApsaraDB RDS for SQL Server instances.
      * 
      * &gt; **NOTE:** Before you create a system admin account, check whether the RDS instance meets all prerequisites. For more information, See [Create a system admin account](https://help.aliyun.com/zh/rds/apsaradb-rds-for-sql-server/create-a-system-admin-account-for-an-apsaradb-rds-for-sql-server-instance?spm=api-workbench.API%20Document.0.0.529e2defHKoZ3o).
      * 
@@ -329,9 +329,9 @@ public final class RdsAccountState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The attribute has been deprecated from 1.120.0 and using `accountType` instead.
+     * The attribute has been deprecated from 1.120.0 and using `accountType` instead. Valid values: `Normal`, `Super`. This parameter conflicts with `accountType`.
      * 
-     * &gt; **NOTE**: Only MySQL engine is supported resets permissions of the privileged account.
+     * &gt; **NOTE:** Only MySQL engine is supported resets permissions of the privileged account.
      * 
      * @deprecated Field &#39;type&#39; has been deprecated from provider version 1.120.0. New field &#39;account_type&#39; instead.
      * 
@@ -341,9 +341,9 @@ public final class RdsAccountState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> type;
 
     /**
-     * @return The attribute has been deprecated from 1.120.0 and using `accountType` instead.
+     * @return The attribute has been deprecated from 1.120.0 and using `accountType` instead. Valid values: `Normal`, `Super`. This parameter conflicts with `accountType`.
      * 
-     * &gt; **NOTE**: Only MySQL engine is supported resets permissions of the privileged account.
+     * &gt; **NOTE:** Only MySQL engine is supported resets permissions of the privileged account.
      * 
      * @deprecated Field &#39;type&#39; has been deprecated from provider version 1.120.0. New field &#39;account_type&#39; instead.
      * 
@@ -394,7 +394,7 @@ public final class RdsAccountState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param accountDescription The description of the account. The value must be 2 to 256 characters in length. The value can contain letters, digits, underscores (_), and hyphens (-), and must start with a letter.
+         * @param accountDescription The description of the account. The value must be 2 to 256 characters in length. The value can contain letters, digits, underscores (_), and hyphens (-), and must start with a letter. This parameter conflicts with `description`.
          * 
          * &gt; **NOTE:** The name cannot start with http:// or https://.
          * 
@@ -407,7 +407,7 @@ public final class RdsAccountState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param accountDescription The description of the account. The value must be 2 to 256 characters in length. The value can contain letters, digits, underscores (_), and hyphens (-), and must start with a letter.
+         * @param accountDescription The description of the account. The value must be 2 to 256 characters in length. The value can contain letters, digits, underscores (_), and hyphens (-), and must start with a letter. This parameter conflicts with `description`.
          * 
          * &gt; **NOTE:** The name cannot start with http:// or https://.
          * 
@@ -514,7 +514,7 @@ public final class RdsAccountState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param accountPasswordWoVersion The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes.
+         * @param accountPasswordWoVersion The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes. This parameter must be specified together with `accountPasswordWo`.
          * 
          * @return builder
          * 
@@ -525,7 +525,7 @@ public final class RdsAccountState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param accountPasswordWoVersion The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes.
+         * @param accountPasswordWoVersion The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes. This parameter must be specified together with `accountPasswordWo`.
          * 
          * @return builder
          * 
@@ -535,10 +535,10 @@ public final class RdsAccountState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param accountType The account type. Valid values:
-         * * Normal: standard account (default).
-         * * Super: privileged account.
-         * * Sysadmin: system admin account. The account type is available only for ApsaraDB RDS for SQL Server instances.
+         * @param accountType The account type. This parameter conflicts with `type`. Valid values:
+         * * `Normal`: standard account (default).
+         * * `Super`: privileged account.
+         * * `Sysadmin`: system admin account. The account type is available only for ApsaraDB RDS for SQL Server instances.
          * 
          * &gt; **NOTE:** Before you create a system admin account, check whether the RDS instance meets all prerequisites. For more information, See [Create a system admin account](https://help.aliyun.com/zh/rds/apsaradb-rds-for-sql-server/create-a-system-admin-account-for-an-apsaradb-rds-for-sql-server-instance?spm=api-workbench.API%20Document.0.0.529e2defHKoZ3o).
          * 
@@ -551,10 +551,10 @@ public final class RdsAccountState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param accountType The account type. Valid values:
-         * * Normal: standard account (default).
-         * * Super: privileged account.
-         * * Sysadmin: system admin account. The account type is available only for ApsaraDB RDS for SQL Server instances.
+         * @param accountType The account type. This parameter conflicts with `type`. Valid values:
+         * * `Normal`: standard account (default).
+         * * `Super`: privileged account.
+         * * `Sysadmin`: system admin account. The account type is available only for ApsaraDB RDS for SQL Server instances.
          * 
          * &gt; **NOTE:** Before you create a system admin account, check whether the RDS instance meets all prerequisites. For more information, See [Create a system admin account](https://help.aliyun.com/zh/rds/apsaradb-rds-for-sql-server/create-a-system-admin-account-for-an-apsaradb-rds-for-sql-server-instance?spm=api-workbench.API%20Document.0.0.529e2defHKoZ3o).
          * 
@@ -800,9 +800,9 @@ public final class RdsAccountState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param type The attribute has been deprecated from 1.120.0 and using `accountType` instead.
+         * @param type The attribute has been deprecated from 1.120.0 and using `accountType` instead. Valid values: `Normal`, `Super`. This parameter conflicts with `accountType`.
          * 
-         * &gt; **NOTE**: Only MySQL engine is supported resets permissions of the privileged account.
+         * &gt; **NOTE:** Only MySQL engine is supported resets permissions of the privileged account.
          * 
          * @return builder
          * 
@@ -816,9 +816,9 @@ public final class RdsAccountState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param type The attribute has been deprecated from 1.120.0 and using `accountType` instead.
+         * @param type The attribute has been deprecated from 1.120.0 and using `accountType` instead. Valid values: `Normal`, `Super`. This parameter conflicts with `accountType`.
          * 
-         * &gt; **NOTE**: Only MySQL engine is supported resets permissions of the privileged account.
+         * &gt; **NOTE:** Only MySQL engine is supported resets permissions of the privileged account.
          * 
          * @return builder
          * 

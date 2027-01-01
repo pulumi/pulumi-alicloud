@@ -99,7 +99,7 @@ class _ApiKeyState:
         Input properties used for looking up and filtering ApiKey resources.
 
         :param pulumi.Input[_builtins.str] description: The description of the API key.
-        :param pulumi.Input[_builtins.str] key_id: The ID of the API key.
+        :param pulumi.Input[_builtins.str] key_id: (String) The ID of the API key.
         :param pulumi.Input[_builtins.str] key_name: The name of the API key.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] service_ids: The list of SaaS service IDs that the API key is authorized to access.
         :param pulumi.Input[_builtins.str] workspace_id: The ID of the workspace.
@@ -131,7 +131,7 @@ class _ApiKeyState:
     @pulumi.getter(name="keyId")
     def key_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the API key.
+        (String) The ID of the API key.
         """
         return pulumi.get(self, "key_id")
 
@@ -342,7 +342,7 @@ class ApiKey(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] description: The description of the API key.
-        :param pulumi.Input[_builtins.str] key_id: The ID of the API key.
+        :param pulumi.Input[_builtins.str] key_id: (String) The ID of the API key.
         :param pulumi.Input[_builtins.str] key_name: The name of the API key.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] service_ids: The list of SaaS service IDs that the API key is authorized to access.
         :param pulumi.Input[_builtins.str] workspace_id: The ID of the workspace.
@@ -386,7 +386,7 @@ class ApiKey(pulumi.CustomResource):
     @pulumi.getter(name="keyId")
     def key_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the API key.
+        (String) The ID of the API key.
         """
         return pulumi.get(self, "key_id")
 

@@ -295,7 +295,7 @@ namespace Pulumi.AliCloud.ClickHouse
         public string? OutputFile { get; set; }
 
         /// <summary>
-        /// The status of the resource. Valid Status: `Creating`,`Available`,`Deleting`.
+        /// The status of the resource. Valid Status: `Creating`,`Available`,`Deleting`. Valid values: `Creating`, `Available`, `Deleting`.
         /// </summary>
         [Input("status")]
         public string? Status { get; set; }
@@ -339,7 +339,7 @@ namespace Pulumi.AliCloud.ClickHouse
         public Input<string>? OutputFile { get; set; }
 
         /// <summary>
-        /// The status of the resource. Valid Status: `Creating`,`Available`,`Deleting`.
+        /// The status of the resource. Valid Status: `Creating`,`Available`,`Deleting`. Valid values: `Creating`, `Available`, `Deleting`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -355,11 +355,11 @@ namespace Pulumi.AliCloud.ClickHouse
     public sealed class GetAccountsResult
     {
         /// <summary>
-        /// A list of Click House Accounts. Each element contains the following attributes:
+        /// A list of Click House Accounts.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAccountsAccountResult> Accounts;
         /// <summary>
-        /// The DBCluster id.
+        /// (String) The DBCluster id.
         /// </summary>
         public readonly string DbClusterId;
         /// <summary>
@@ -369,12 +369,12 @@ namespace Pulumi.AliCloud.ClickHouse
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Account names.
+        /// (List) A list of Account names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         public readonly string? Status;
 

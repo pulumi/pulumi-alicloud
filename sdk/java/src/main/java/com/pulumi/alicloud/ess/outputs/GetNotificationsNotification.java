@@ -12,24 +12,24 @@ import java.util.Objects;
 @CustomType
 public final class GetNotificationsNotification {
     /**
-     * @return ID of the notification.
+     * @return (String) ID of the notification.
      * 
      */
     private String id;
     /**
-     * @return (Optional,Available since v1.283.0) The encoding format for the message content. Valid values:
+     * @return (Computed, String, Available since v1.283.0) The encoding format for the message content. Valid values:
      * - `PlainText`: PlainText: The content is in plaintext. No need to be encoded.
      * - `Base64`: The content is Base64-encoded.
      * 
      */
     private String messageEncoding;
     /**
-     * @return The Alibaba Cloud Resource Name (ARN) for the notification object.
+     * @return (String) The Alibaba Cloud Resource Name (ARN) for the notification object.
      * 
      */
     private String notificationArn;
     /**
-     * @return The notification types of Auto Scaling events and resource changes.
+     * @return (Set) The notification types of Auto Scaling events and resource changes.
      * 
      */
     private List<String> notificationTypes;
@@ -39,21 +39,21 @@ public final class GetNotificationsNotification {
      */
     private String scalingGroupId;
     /**
-     * @return (Optional,Available since v1.283.0) The time zone of notifications. The value is displayed in UTC. For example, a value of UTC+8 indicates that the time is 8 hours ahead of Coordinated Universal Time, and a value of UTC-7 indicates that the time is 7 hours behind Coordinated Universal Time.
+     * @return (Computed, String, Available since v1.283.0) The time zone of notifications. The value is displayed in UTC. For example, a value of UTC+8 indicates that the time is 8 hours ahead of Coordinated Universal Time, and a value of UTC-7 indicates that the time is 7 hours behind Coordinated Universal Time.
      * 
      */
     private String timeZone;
 
     private GetNotificationsNotification() {}
     /**
-     * @return ID of the notification.
+     * @return (String) ID of the notification.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return (Optional,Available since v1.283.0) The encoding format for the message content. Valid values:
+     * @return (Computed, String, Available since v1.283.0) The encoding format for the message content. Valid values:
      * - `PlainText`: PlainText: The content is in plaintext. No need to be encoded.
      * - `Base64`: The content is Base64-encoded.
      * 
@@ -62,14 +62,14 @@ public final class GetNotificationsNotification {
         return this.messageEncoding;
     }
     /**
-     * @return The Alibaba Cloud Resource Name (ARN) for the notification object.
+     * @return (String) The Alibaba Cloud Resource Name (ARN) for the notification object.
      * 
      */
     public String notificationArn() {
         return this.notificationArn;
     }
     /**
-     * @return The notification types of Auto Scaling events and resource changes.
+     * @return (Set) The notification types of Auto Scaling events and resource changes.
      * 
      */
     public List<String> notificationTypes() {
@@ -83,7 +83,7 @@ public final class GetNotificationsNotification {
         return this.scalingGroupId;
     }
     /**
-     * @return (Optional,Available since v1.283.0) The time zone of notifications. The value is displayed in UTC. For example, a value of UTC+8 indicates that the time is 8 hours ahead of Coordinated Universal Time, and a value of UTC-7 indicates that the time is 7 hours behind Coordinated Universal Time.
+     * @return (Computed, String, Available since v1.283.0) The time zone of notifications. The value is displayed in UTC. For example, a value of UTC+8 indicates that the time is 8 hours ahead of Coordinated Universal Time, and a value of UTC-7 indicates that the time is 7 hours behind Coordinated Universal Time.
      * 
      */
     public String timeZone() {

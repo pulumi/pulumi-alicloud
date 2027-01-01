@@ -140,17 +140,17 @@ type GetDispatchRulesArgs struct {
 
 // A collection of values returned by getDispatchRules.
 type GetDispatchRulesResult struct {
-	// The name of the dispatch rule.
+	// (String) The name of the dispatch rule.
 	DispatchRuleName *string `pulumi:"dispatchRuleName"`
 	EnableDetails    *bool   `pulumi:"enableDetails"`
 	// The provider-assigned unique ID for this managed resource.
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Dispatch Rule names.
+	// (List) A list of Dispatch Rule names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of Arms Dispatch Rules. Each element contains the following attributes:
+	// A list of Arms Dispatch Rules.
 	Rules []GetDispatchRulesRule `pulumi:"rules"`
 }
 
@@ -192,7 +192,7 @@ func (o GetDispatchRulesResultOutput) ToGetDispatchRulesResultOutputWithContext(
 	return o
 }
 
-// The name of the dispatch rule.
+// (String) The name of the dispatch rule.
 func (o GetDispatchRulesResultOutput) DispatchRuleName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDispatchRulesResult) *string { return v.DispatchRuleName }).(pulumi.StringPtrOutput)
 }
@@ -214,7 +214,7 @@ func (o GetDispatchRulesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDispatchRulesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Dispatch Rule names.
+// (List) A list of Dispatch Rule names.
 func (o GetDispatchRulesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDispatchRulesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -223,7 +223,7 @@ func (o GetDispatchRulesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDispatchRulesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of Arms Dispatch Rules. Each element contains the following attributes:
+// A list of Arms Dispatch Rules.
 func (o GetDispatchRulesResultOutput) Rules() GetDispatchRulesRuleArrayOutput {
 	return o.ApplyT(func(v GetDispatchRulesResult) []GetDispatchRulesRule { return v.Rules }).(GetDispatchRulesRuleArrayOutput)
 }

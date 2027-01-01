@@ -18,11 +18,11 @@ namespace Pulumi.AliCloud.Oss.Outputs
         /// </summary>
         public readonly int? Days;
         /// <summary>
-        /// Compliance retention mode.
+        /// Compliance retention mode. Valid values: `COMPLIANCE`.
         /// </summary>
         public readonly string? Mode;
         /// <summary>
-        /// Default retention period in years. Valid values: 1 to 100. You can specify either Days or Years, but not both.
+        /// Default retention period in years. Valid values: `1` to `100`. You can specify either Days or Years, but not both.
         /// </summary>
         public readonly int? Years;
 

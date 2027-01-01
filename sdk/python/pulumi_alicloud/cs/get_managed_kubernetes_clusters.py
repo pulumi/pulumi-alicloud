@@ -57,7 +57,7 @@ class GetManagedKubernetesClustersResult:
     @pulumi.getter
     def clusters(self) -> Sequence['outputs.GetManagedKubernetesClustersClusterResult']:
         """
-        A list of matched Kubernetes clusters. Each element contains the following attributes:
+        A list of matched Kubernetes clusters.
         """
         return pulumi.get(self, "clusters")
 
@@ -78,7 +78,7 @@ class GetManagedKubernetesClustersResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of matched Kubernetes clusters' ids.
+        (List) A list of matched Kubernetes clusters' ids.
         """
         return pulumi.get(self, "ids")
 
@@ -97,7 +97,7 @@ class GetManagedKubernetesClustersResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of matched Kubernetes clusters' names.
+        (List) A list of matched Kubernetes clusters' names.
         """
         return pulumi.get(self, "names")
 
@@ -130,7 +130,7 @@ def get_managed_kubernetes_clusters(enable_details: Optional[_builtins.bool] = N
                                     output_file: Optional[_builtins.str] = None,
                                     opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetManagedKubernetesClustersResult:
     """
-    > **DEPRECATION NOTICE:** This data source has been deprecated since v1.276.0 and will be removed in a future release. Please use `cs_get_clusters` instead.
+    > **DEPRECATED:** This data source has been deprecated since v1.276.0 and will be removed in a future release. Please use `cs_get_clusters` instead.
 
     This data source provides a list Container Service Managed Kubernetes Clusters on Alibaba Cloud.
 
@@ -154,7 +154,7 @@ def get_managed_kubernetes_clusters(enable_details: Optional[_builtins.bool] = N
 
     :param _builtins.bool enable_details: Boolean, false by default, only `id` and `name` are exported. Set to true if more details are needed, e.g., `master_disk_category`, `slb_internet_enabled`, `connections`. See full list in attributes.
     :param Sequence[_builtins.str] ids: Cluster IDs to filter.
-    :param _builtins.str kube_config_file_prefix: The path prefix of kube config. You could store kube config in a specified directory by specifying this field, like `~/.kube/managed`, then it will be named with `~/.kube/managed-clusterID-kubeconfig`. From version 1.243.0, kube_config will not export kube_config if this field is not set. Please use the attribute output_file of new DataSource `cs_get_cluster_credential` to replace it
+    :param _builtins.str kube_config_file_prefix: The path prefix of kube config. You could store kube config in a specified directory by specifying this field, like `~/.kube/managed`, then it will be named with `~/.kube/managed-clusterID-kubeconfig`. From version 1.243.0, `kube_config` will not export `kube_config` if this field is not set. Please use the attribute `output_file` of new DataSource `cs_get_cluster_credential` to replace it
     :param _builtins.str name_regex: A regex string to filter results by cluster name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     """
@@ -183,7 +183,7 @@ def get_managed_kubernetes_clusters_output(enable_details: pulumi.Input[Optional
                                            output_file: pulumi.Input[Optional[_builtins.str]] = None,
                                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetManagedKubernetesClustersResult]:
     """
-    > **DEPRECATION NOTICE:** This data source has been deprecated since v1.276.0 and will be removed in a future release. Please use `cs_get_clusters` instead.
+    > **DEPRECATED:** This data source has been deprecated since v1.276.0 and will be removed in a future release. Please use `cs_get_clusters` instead.
 
     This data source provides a list Container Service Managed Kubernetes Clusters on Alibaba Cloud.
 
@@ -207,7 +207,7 @@ def get_managed_kubernetes_clusters_output(enable_details: pulumi.Input[Optional
 
     :param _builtins.bool enable_details: Boolean, false by default, only `id` and `name` are exported. Set to true if more details are needed, e.g., `master_disk_category`, `slb_internet_enabled`, `connections`. See full list in attributes.
     :param Sequence[_builtins.str] ids: Cluster IDs to filter.
-    :param _builtins.str kube_config_file_prefix: The path prefix of kube config. You could store kube config in a specified directory by specifying this field, like `~/.kube/managed`, then it will be named with `~/.kube/managed-clusterID-kubeconfig`. From version 1.243.0, kube_config will not export kube_config if this field is not set. Please use the attribute output_file of new DataSource `cs_get_cluster_credential` to replace it
+    :param _builtins.str kube_config_file_prefix: The path prefix of kube config. You could store kube config in a specified directory by specifying this field, like `~/.kube/managed`, then it will be named with `~/.kube/managed-clusterID-kubeconfig`. From version 1.243.0, `kube_config` will not export `kube_config` if this field is not set. Please use the attribute `output_file` of new DataSource `cs_get_cluster_credential` to replace it
     :param _builtins.str name_regex: A regex string to filter results by cluster name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     """

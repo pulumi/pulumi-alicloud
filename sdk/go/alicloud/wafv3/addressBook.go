@@ -78,7 +78,7 @@ import (
 type AddressBook struct {
 	pulumi.CustomResourceState
 
-	// The ID of the Address Book.
+	// (String) The ID of the Address Book.
 	AddressBookId pulumi.StringOutput `pulumi:"addressBookId"`
 	// The name of the Address Book.
 	AddressBookName pulumi.StringPtrOutput `pulumi:"addressBookName"`
@@ -130,7 +130,7 @@ func GetAddressBook(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering AddressBook resources.
 type addressBookState struct {
-	// The ID of the Address Book.
+	// (String) The ID of the Address Book.
 	AddressBookId *string `pulumi:"addressBookId"`
 	// The name of the Address Book.
 	AddressBookName *string `pulumi:"addressBookName"`
@@ -147,7 +147,7 @@ type addressBookState struct {
 }
 
 type AddressBookState struct {
-	// The ID of the Address Book.
+	// (String) The ID of the Address Book.
 	AddressBookId pulumi.StringPtrInput
 	// The name of the Address Book.
 	AddressBookName pulumi.StringPtrInput
@@ -291,7 +291,7 @@ func (o AddressBookOutput) ToAddressBookOutputWithContext(ctx context.Context) A
 	return o
 }
 
-// The ID of the Address Book.
+// (String) The ID of the Address Book.
 func (o AddressBookOutput) AddressBookId() pulumi.StringOutput {
 	return o.ApplyT(func(v *AddressBook) pulumi.StringOutput { return v.AddressBookId }).(pulumi.StringOutput)
 }

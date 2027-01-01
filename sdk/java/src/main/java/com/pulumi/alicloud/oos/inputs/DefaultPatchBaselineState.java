@@ -16,14 +16,14 @@ public final class DefaultPatchBaselineState extends com.pulumi.resources.Resour
     public static final DefaultPatchBaselineState Empty = new DefaultPatchBaselineState();
 
     /**
-     * The ID of the patch baseline.
+     * (String) The ID of the patch baseline.
      * 
      */
     @Import(name="patchBaselineId")
     private @Nullable Output<String> patchBaselineId;
 
     /**
-     * @return The ID of the patch baseline.
+     * @return (String) The ID of the patch baseline.
      * 
      */
     public Optional<Output<String>> patchBaselineId() {
@@ -71,7 +71,7 @@ public final class DefaultPatchBaselineState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param patchBaselineId The ID of the patch baseline.
+         * @param patchBaselineId (String) The ID of the patch baseline.
          * 
          * @return builder
          * 
@@ -82,7 +82,7 @@ public final class DefaultPatchBaselineState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param patchBaselineId The ID of the patch baseline.
+         * @param patchBaselineId (String) The ID of the patch baseline.
          * 
          * @return builder
          * 

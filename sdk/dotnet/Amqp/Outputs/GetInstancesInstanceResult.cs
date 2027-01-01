@@ -14,55 +14,55 @@ namespace Pulumi.AliCloud.Amqp.Outputs
     public sealed class GetInstancesInstanceResult
     {
         /// <summary>
-        /// The timestamp that indicates when the order was created.
+        /// (String) The timestamp that indicates when the order was created.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The timestamp that indicates when the instance expires.
+        /// (String) The timestamp that indicates when the instance expires.
         /// </summary>
         public readonly string ExpireTime;
         /// <summary>
-        /// The ID of the Instance.
+        /// (String) The ID of the Instance.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// THe instance Id.
+        /// (String) THe instance Id.
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// THe instance name.
+        /// (String) THe instance name.
         /// </summary>
         public readonly string InstanceName;
         /// <summary>
-        /// The instance type.
+        /// (String) The instance type.
         /// </summary>
         public readonly string InstanceType;
         /// <summary>
-        /// The billing method of the instance. **Note:** `PaymentType` takes effect only if `EnableDetails` is set to `True`.
+        /// (String) The billing method of the instance.
         /// </summary>
         public readonly string PaymentType;
         /// <summary>
-        /// The virtual private cloud (VPC) endpoint of the instance.
+        /// (String) The virtual private cloud (VPC) endpoint of the instance.
         /// </summary>
         public readonly string PrivateEndPoint;
         /// <summary>
-        /// The public endpoint of the instance.
+        /// (String) The public endpoint of the instance.
         /// </summary>
         public readonly string PublicEndpoint;
         /// <summary>
-        /// Auto renewal period of an instance. **Note:** `RenewalDuration` takes effect only if `EnableDetails` is set to `True`.
+        /// (Int) Auto renewal period of an instance.
         /// </summary>
         public readonly int RenewalDuration;
         /// <summary>
-        /// Automatic renewal period unit. **Note:** `RenewalDurationUnit` takes effect only if `EnableDetails` is set to `True`.
+        /// (String) Automatic renewal period unit.
         /// </summary>
         public readonly string RenewalDurationUnit;
         /// <summary>
-        /// Whether to renew an instance automatically or not. **Note:** `RenewalStatus` takes effect only if `EnableDetails` is set to `True`.
+        /// (String) Whether to renew an instance automatically or not.
         /// </summary>
         public readonly string RenewalStatus;
         /// <summary>
-        /// (Available since v1.283.0) Whether the Serverless elastic capability is enabled on the instance.
+        /// (Bool, Available since v1.283.0) Whether the Serverless elastic capability is enabled on the instance.
         /// </summary>
         public readonly bool ServerlessSwitch;
         /// <summary>
@@ -70,7 +70,7 @@ namespace Pulumi.AliCloud.Amqp.Outputs
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// Indicates whether the instance supports elastic IP addresses (EIPs).
+        /// (Bool) Indicates whether the instance supports elastic IP addresses (EIPs).
         /// </summary>
         public readonly bool SupportEip;
 

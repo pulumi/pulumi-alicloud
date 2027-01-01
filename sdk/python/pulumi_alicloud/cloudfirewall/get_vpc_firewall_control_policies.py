@@ -81,7 +81,7 @@ class GetVpcFirewallControlPoliciesResult:
     @pulumi.getter(name="aclAction")
     def acl_action(self) -> Optional[_builtins.str]:
         """
-        Access control over VPC firewalls are set in the access traffic via Alibaba cloud firewall way (ACT).
+        (String) Access control over VPC firewalls are set in the access traffic via Alibaba cloud firewall way (ACT).
         """
         return pulumi.get(self, "acl_action")
 
@@ -89,7 +89,7 @@ class GetVpcFirewallControlPoliciesResult:
     @pulumi.getter(name="aclUuid")
     def acl_uuid(self) -> Optional[_builtins.str]:
         """
-        Access control over VPC firewalls strategy unique identifier.
+        (String) Access control over VPC firewalls strategy unique identifier.
         """
         return pulumi.get(self, "acl_uuid")
 
@@ -97,7 +97,7 @@ class GetVpcFirewallControlPoliciesResult:
     @pulumi.getter
     def description(self) -> Optional[_builtins.str]:
         """
-        Access control over VPC firewalls description of the strategy information.
+        (String) Access control over VPC firewalls description of the strategy information.
         """
         return pulumi.get(self, "description")
 
@@ -105,7 +105,7 @@ class GetVpcFirewallControlPoliciesResult:
     @pulumi.getter
     def destination(self) -> Optional[_builtins.str]:
         """
-        Access control over VPC firewalls strategy the destination address in.
+        (String) Access control over VPC firewalls strategy the destination address in.
         """
         return pulumi.get(self, "destination")
 
@@ -131,7 +131,7 @@ class GetVpcFirewallControlPoliciesResult:
     @pulumi.getter(name="memberUid")
     def member_uid(self) -> Optional[_builtins.str]:
         """
-        The UID of the member account of the current Alibaba cloud account.
+        (String) The UID of the member account of the current Alibaba cloud account.
         """
         return pulumi.get(self, "member_uid")
 
@@ -154,7 +154,7 @@ class GetVpcFirewallControlPoliciesResult:
     @pulumi.getter
     def policies(self) -> Sequence['outputs.GetVpcFirewallControlPoliciesPolicyResult']:
         """
-        A list of Cloud Firewall Vpc Firewall Control Policies. Each element contains the following attributes:
+        A list of Cloud Firewall Vpc Firewall Control Policies.
         """
         return pulumi.get(self, "policies")
 
@@ -162,7 +162,7 @@ class GetVpcFirewallControlPoliciesResult:
     @pulumi.getter
     def proto(self) -> Optional[_builtins.str]:
         """
-        Access control over VPC firewalls strategy access traffic of the protocol type.
+        (String) Access control over VPC firewalls strategy access traffic of the protocol type.
         """
         return pulumi.get(self, "proto")
 
@@ -170,7 +170,7 @@ class GetVpcFirewallControlPoliciesResult:
     @pulumi.getter
     def release(self) -> Optional[_builtins.bool]:
         """
-        The enabled status of the access control policy. The policy is enabled by default after it is created. Value:
+        (Bool) The enabled status of the access control policy. The policy is enabled by default after it is created. Value:
         """
         return pulumi.get(self, "release")
 
@@ -178,7 +178,7 @@ class GetVpcFirewallControlPoliciesResult:
     @pulumi.getter
     def source(self) -> Optional[_builtins.str]:
         """
-        Access control over VPC firewalls strategy in the source address.
+        (String) Access control over VPC firewalls strategy in the source address.
         """
         return pulumi.get(self, "source")
 
@@ -186,7 +186,7 @@ class GetVpcFirewallControlPoliciesResult:
     @pulumi.getter(name="vpcFirewallId")
     def vpc_firewall_id(self) -> _builtins.str:
         """
-        The ID of the VPC firewall instance.
+        (String) The ID of the VPC firewall instance.
         """
         return pulumi.get(self, "vpc_firewall_id")
 
@@ -260,7 +260,7 @@ def get_vpc_firewall_control_policies(acl_action: Optional[_builtins.str] = None
     :param _builtins.str lang: The language of the content within the request and response. Valid values: `zh`, `en`.
     :param _builtins.str member_uid: The UID of the member account of the current Alibaba cloud account.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str proto: Access control over VPC firewalls strategy access traffic of the protocol type.
+    :param _builtins.str proto: Access control over VPC firewalls strategy access traffic of the protocol type. Valid values: `ANY`, `TCP`, `UDP`, `ICMP`.
     :param _builtins.bool release: The enabled status of the access control policy. The policy is enabled by default after it is created. Value:
            - **true**: Enable access control policies
            - **false**: does not enable access control policies.
@@ -349,7 +349,7 @@ def get_vpc_firewall_control_policies_output(acl_action: pulumi.Input[Optional[_
     :param _builtins.str lang: The language of the content within the request and response. Valid values: `zh`, `en`.
     :param _builtins.str member_uid: The UID of the member account of the current Alibaba cloud account.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str proto: Access control over VPC firewalls strategy access traffic of the protocol type.
+    :param _builtins.str proto: Access control over VPC firewalls strategy access traffic of the protocol type. Valid values: `ANY`, `TCP`, `UDP`, `ICMP`.
     :param _builtins.bool release: The enabled status of the access control policy. The policy is enabled by default after it is created. Value:
            - **true**: Enable access control policies
            - **false**: does not enable access control policies.

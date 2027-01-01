@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.ResourceManager.Outputs
     public sealed class GetPolicyAttachmentsAttachmentResult
     {
         /// <summary>
-        /// The time when the policy was attached.
+        /// (String) The time when the policy was attached.
         /// </summary>
         public readonly string AttachDate;
         /// <summary>
-        /// The description of the policy.
+        /// (String) The description of the policy.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of the Resource Manager Policy Attachment.
+        /// (String) The ID of the Resource Manager Policy Attachment.
         /// </summary>
         public readonly string Id;
         /// <summary>

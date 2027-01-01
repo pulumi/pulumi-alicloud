@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Arms
         /// <summary>
         /// This data source provides the Arms Integration Exporters of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.203.0+.
+        /// &gt; **NOTE:** Available since v1.203.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -51,7 +51,7 @@ namespace Pulumi.AliCloud.Arms
         /// <summary>
         /// This data source provides the Arms Integration Exporters of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.203.0+.
+        /// &gt; **NOTE:** Available since v1.203.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -88,7 +88,7 @@ namespace Pulumi.AliCloud.Arms
         /// <summary>
         /// This data source provides the Arms Integration Exporters of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.203.0+.
+        /// &gt; **NOTE:** Available since v1.203.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -145,7 +145,7 @@ namespace Pulumi.AliCloud.Arms
         }
 
         /// <summary>
-        /// The type of prometheus integration.
+        /// The type of prometheus integration. Supported values:
         /// </summary>
         [Input("integrationType", required: true)]
         public string IntegrationType { get; set; } = null!;
@@ -183,7 +183,7 @@ namespace Pulumi.AliCloud.Arms
         }
 
         /// <summary>
-        /// The type of prometheus integration.
+        /// The type of prometheus integration. Supported values:
         /// </summary>
         [Input("integrationType", required: true)]
         public Input<string> IntegrationType { get; set; } = null!;
@@ -205,7 +205,7 @@ namespace Pulumi.AliCloud.Arms
     public sealed class GetIntegrationExportersResult
     {
         /// <summary>
-        /// The ID of the Prometheus instance.
+        /// (String) The ID of the Prometheus instance.
         /// </summary>
         public readonly string ClusterId;
         /// <summary>
@@ -214,11 +214,11 @@ namespace Pulumi.AliCloud.Arms
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// A list of Integration Exporters. Each element contains the following attributes:
+        /// A list of Integration Exporters.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetIntegrationExportersIntegrationExporterResult> IntegrationExporters;
         /// <summary>
-        /// The type of prometheus integration.
+        /// (String) The type of prometheus integration.
         /// </summary>
         public readonly string IntegrationType;
         public readonly string? OutputFile;

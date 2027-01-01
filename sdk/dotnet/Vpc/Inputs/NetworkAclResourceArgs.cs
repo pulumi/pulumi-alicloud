@@ -25,7 +25,7 @@ namespace Pulumi.AliCloud.Vpc.Inputs
         public Input<string> ResourceType { get; set; } = null!;
 
         /// <summary>
-        /// The state of the network ACL.
+        /// (String) The state of the associated resource
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

@@ -229,14 +229,14 @@ public class EnvServiceMonitor extends com.pulumi.resources.CustomResource {
         return this.configYaml;
     }
     /**
-     * The name of the resource.
+     * (String) The name of the resource.
      * 
      */
     @Export(name="envServiceMonitorName", refs={String.class}, tree="[0]")
     private Output<String> envServiceMonitorName;
 
     /**
-     * @return The name of the resource.
+     * @return (String) The name of the resource.
      * 
      */
     public Output<String> envServiceMonitorName() {
@@ -257,28 +257,28 @@ public class EnvServiceMonitor extends com.pulumi.resources.CustomResource {
         return this.environmentId;
     }
     /**
-     * The namespace where the resource is located.
+     * (String) The namespace where the resource is located.
      * 
      */
     @Export(name="namespace", refs={String.class}, tree="[0]")
     private Output<String> namespace;
 
     /**
-     * @return The namespace where the resource is located.
+     * @return (String) The namespace where the resource is located.
      * 
      */
     public Output<String> namespace() {
         return this.namespace;
     }
     /**
-     * Status: run, stop.
+     * (String) Status: run, stop.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Status: run, stop.
+     * @return (String) Status: run, stop.
      * 
      */
     public Output<String> status() {

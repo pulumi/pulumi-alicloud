@@ -153,14 +153,14 @@ public final class GetGroupMetricRulesArgs extends com.pulumi.resources.InvokeAr
     }
 
     /**
-     * The status of Group Metric Rule.
+     * The status of Group Metric Rule. Valid values: `ALARM`, `INSUFFICIENT_DATA`, `OK`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of Group Metric Rule.
+     * @return The status of Group Metric Rule. Valid values: `ALARM`, `INSUFFICIENT_DATA`, `OK`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -400,7 +400,7 @@ public final class GetGroupMetricRulesArgs extends com.pulumi.resources.InvokeAr
         }
 
         /**
-         * @param status The status of Group Metric Rule.
+         * @param status The status of Group Metric Rule. Valid values: `ALARM`, `INSUFFICIENT_DATA`, `OK`.
          * 
          * @return builder
          * 
@@ -411,7 +411,7 @@ public final class GetGroupMetricRulesArgs extends com.pulumi.resources.InvokeAr
         }
 
         /**
-         * @param status The status of Group Metric Rule.
+         * @param status The status of Group Metric Rule. Valid values: `ALARM`, `INSUFFICIENT_DATA`, `OK`.
          * 
          * @return builder
          * 

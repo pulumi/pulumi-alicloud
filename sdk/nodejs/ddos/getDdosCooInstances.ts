@@ -63,12 +63,12 @@ export interface GetDdosCooInstancesResult {
     readonly id: string;
     readonly ids: string[];
     /**
-     * A list of apis. Each element contains the following attributes:
+     * A list of apis.
      */
     readonly instances: outputs.ddos.GetDdosCooInstancesInstance[];
     readonly nameRegex?: string;
     /**
-     * A list of instance names.
+     * (List) A list of instance names.
      */
     readonly names: string[];
     readonly outputFile?: string;

@@ -85,7 +85,7 @@ class GetRoutesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Route IDs.
+        (List) A list of Route IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -98,7 +98,7 @@ class GetRoutesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of name of Routes.
+        (List) A list of name of Routes.
         """
         return pulumi.get(self, "names")
 
@@ -111,7 +111,7 @@ class GetRoutesResult:
     @pulumi.getter(name="routeName")
     def route_name(self) -> Optional[_builtins.str]:
         """
-        The name of the route.
+        (String) The name of the route.
         """
         return pulumi.get(self, "route_name")
 
@@ -119,7 +119,7 @@ class GetRoutesResult:
     @pulumi.getter
     def routes(self) -> Sequence['outputs.GetRoutesRouteResult']:
         """
-        A list of Route Entries. Each element contains the following attributes:
+        A list of Route Entries.
         """
         return pulumi.get(self, "routes")
 
@@ -127,7 +127,7 @@ class GetRoutesResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The deployment status of the route.
+        (String) The deployment status of the route.
         """
         return pulumi.get(self, "status")
 
@@ -256,7 +256,16 @@ def get_routes(environment_info: Optional[Union['GetRoutesEnvironmentInfoArgs', 
     :param _builtins.str name_regex: A regex string to filter results by Route name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str route_name: The name of the route.
-    :param _builtins.str status: The deployment status of the route.
+    :param _builtins.str status: The deployment status of the route. Supported values:
+           - `Deploying`: Deploying.
+           - `DeployedWithChanges`: Deployed with changes.
+           - `Undeploying`: Undeploying.
+           - `NotDeployed`: Not deployed.
+           - `Deployed`: Deployed.
+           - `UndeployFailed`: Undeploy failed.
+           - `DeployFailed`: Deploy failed.
+           
+           > **NOTE:** When `status` is used as a filter, it is sent as the `deployStatuses` query parameter; the filter may accept only a subset of the status values returned in the response.
     """
     __args__ = dict()
     __args__['environmentInfo'] = environment_info
@@ -386,7 +395,16 @@ def get_routes_output(environment_info: pulumi.Input[Optional[Union['GetRoutesEn
     :param _builtins.str name_regex: A regex string to filter results by Route name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str route_name: The name of the route.
-    :param _builtins.str status: The deployment status of the route.
+    :param _builtins.str status: The deployment status of the route. Supported values:
+           - `Deploying`: Deploying.
+           - `DeployedWithChanges`: Deployed with changes.
+           - `Undeploying`: Undeploying.
+           - `NotDeployed`: Not deployed.
+           - `Deployed`: Deployed.
+           - `UndeployFailed`: Undeploy failed.
+           - `DeployFailed`: Deploy failed.
+           
+           > **NOTE:** When `status` is used as a filter, it is sent as the `deployStatuses` query parameter; the filter may accept only a subset of the status values returned in the response.
     """
     __args__ = dict()
     __args__['environmentInfo'] = environment_info

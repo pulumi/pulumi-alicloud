@@ -107,7 +107,7 @@ namespace Pulumi.AliCloud.Gpdb
         public Output<string> DbInstanceId { get; private set; } = null!;
 
         /// <summary>
-        /// The default is empty. To distinguish between different attribute values, the console does not display groups with the 'hidden' attribute.
+        /// The default is empty. To distinguish between different attribute values, the console does not display groups with the `Hidden` attribute.
         /// </summary>
         [Output("dbInstanceIpArrayAttribute")]
         public Output<string?> DbInstanceIpArrayAttribute { get; private set; } = null!;
@@ -194,7 +194,7 @@ namespace Pulumi.AliCloud.Gpdb
         public Input<string> DbInstanceId { get; set; } = null!;
 
         /// <summary>
-        /// The default is empty. To distinguish between different attribute values, the console does not display groups with the 'hidden' attribute.
+        /// The default is empty. To distinguish between different attribute values, the console does not display groups with the `Hidden` attribute.
         /// </summary>
         [Input("dbInstanceIpArrayAttribute")]
         public Input<string>? DbInstanceIpArrayAttribute { get; set; }
@@ -249,7 +249,7 @@ namespace Pulumi.AliCloud.Gpdb
         public Input<string>? DbInstanceId { get; set; }
 
         /// <summary>
-        /// The default is empty. To distinguish between different attribute values, the console does not display groups with the 'hidden' attribute.
+        /// The default is empty. To distinguish between different attribute values, the console does not display groups with the `Hidden` attribute.
         /// </summary>
         [Input("dbInstanceIpArrayAttribute")]
         public Input<string>? DbInstanceIpArrayAttribute { get; set; }

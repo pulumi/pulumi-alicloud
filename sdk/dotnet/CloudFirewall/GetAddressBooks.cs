@@ -167,7 +167,8 @@ namespace Pulumi.AliCloud.CloudFirewall
     {
         /// <summary>
         /// The type of the Address Book. Valid values: `Ip`, `Ipv6`, `Domain`, `Port`, `Tag`, `Asset`, `assetIpv6`.
-        /// **NOTE:** From version 1.213.1, `GroupType` can be set to `Ipv6`, `Domain`, `Port`. From version 1.286.0, `GroupType` can be set to `Asset`, `assetIpv6`.
+        /// 
+        /// &gt; **NOTE:** From version 1.213.1, `GroupType` can be set to `Ipv6`, `Domain`, `Port`. From version 1.286.0, `GroupType` can be set to `Asset`, `assetIpv6`.
         /// </summary>
         [Input("groupType")]
         public string? GroupType { get; set; }
@@ -206,7 +207,8 @@ namespace Pulumi.AliCloud.CloudFirewall
     {
         /// <summary>
         /// The type of the Address Book. Valid values: `Ip`, `Ipv6`, `Domain`, `Port`, `Tag`, `Asset`, `assetIpv6`.
-        /// **NOTE:** From version 1.213.1, `GroupType` can be set to `Ipv6`, `Domain`, `Port`. From version 1.286.0, `GroupType` can be set to `Asset`, `assetIpv6`.
+        /// 
+        /// &gt; **NOTE:** From version 1.213.1, `GroupType` can be set to `Ipv6`, `Domain`, `Port`. From version 1.286.0, `GroupType` can be set to `Asset`, `assetIpv6`.
         /// </summary>
         [Input("groupType")]
         public Input<string>? GroupType { get; set; }
@@ -246,11 +248,11 @@ namespace Pulumi.AliCloud.CloudFirewall
     public sealed class GetAddressBooksResult
     {
         /// <summary>
-        /// A list of Cloud Firewall Address Books. Each element contains the following attributes:
+        /// A list of Cloud Firewall Address Books.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAddressBooksBookResult> Books;
         /// <summary>
-        /// The type of the Address Book.
+        /// (String) The type of the Address Book.
         /// </summary>
         public readonly string? GroupType;
         /// <summary>
@@ -260,7 +262,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Address Book names.
+        /// (List) A list of Address Book names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;

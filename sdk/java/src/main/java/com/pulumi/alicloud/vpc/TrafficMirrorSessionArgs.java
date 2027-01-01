@@ -22,7 +22,7 @@ public final class TrafficMirrorSessionArgs extends com.pulumi.resources.Resourc
 
     /**
      * Whether to PreCheck only this request, value:
-     * - **true**: sends a check request and does not create a mirror session. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code &#39;DryRunOperation&#39; is returned &#39;.
+     * - **true**: sends a check request and does not create a mirror session. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.
      * - **false** (default): Sends a normal request and directly creates a mirror session after checking.
      * 
      */
@@ -31,7 +31,7 @@ public final class TrafficMirrorSessionArgs extends com.pulumi.resources.Resourc
 
     /**
      * @return Whether to PreCheck only this request, value:
-     * - **true**: sends a check request and does not create a mirror session. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code &#39;DryRunOperation&#39; is returned &#39;.
+     * - **true**: sends a check request and does not create a mirror session. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.
      * - **false** (default): Sends a normal request and directly creates a mirror session after checking.
      * 
      */
@@ -257,7 +257,7 @@ public final class TrafficMirrorSessionArgs extends com.pulumi.resources.Resourc
 
         /**
          * @param dryRun Whether to PreCheck only this request, value:
-         * - **true**: sends a check request and does not create a mirror session. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code &#39;DryRunOperation&#39; is returned &#39;.
+         * - **true**: sends a check request and does not create a mirror session. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.
          * - **false** (default): Sends a normal request and directly creates a mirror session after checking.
          * 
          * @return builder
@@ -270,7 +270,7 @@ public final class TrafficMirrorSessionArgs extends com.pulumi.resources.Resourc
 
         /**
          * @param dryRun Whether to PreCheck only this request, value:
-         * - **true**: sends a check request and does not create a mirror session. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code &#39;DryRunOperation&#39; is returned &#39;.
+         * - **true**: sends a check request and does not create a mirror session. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.
          * - **false** (default): Sends a normal request and directly creates a mirror session after checking.
          * 
          * @return builder

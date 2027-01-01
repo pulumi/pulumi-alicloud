@@ -32,14 +32,14 @@ namespace Pulumi.AliCloud.Ens.Inputs
         public Input<string>? DestCidrIp { get; set; }
 
         /// <summary>
-        /// Authorized direction
+        /// Authorized direction. Valid values: `Ingress`, `Egress`.
         /// Example value: ingress
         /// </summary>
         [Input("direction")]
         public Input<string>? Direction { get; set; }
 
         /// <summary>
-        /// IP protocol
+        /// IP protocol. Valid values: `TCP`, `UDP`, `ICMP`, `ALL`.
         /// Example value: TCP
         /// </summary>
         [Input("ipProtocol")]
@@ -58,7 +58,7 @@ namespace Pulumi.AliCloud.Ens.Inputs
         public Input<string>? Ipv6SourceCidrIp { get; set; }
 
         /// <summary>
-        /// Authorization Policy
+        /// Authorization Policy. Valid values: `Accept`, `Drop`.
         /// Example value: Accept
         /// </summary>
         [Input("policy")]

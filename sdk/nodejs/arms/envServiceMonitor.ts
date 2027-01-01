@@ -181,7 +181,7 @@ export class EnvServiceMonitor extends pulumi.CustomResource {
      */
     declare public readonly configYaml: pulumi.Output<string>;
     /**
-     * The name of the resource.
+     * (String) The name of the resource.
      */
     declare public /*out*/ readonly envServiceMonitorName: pulumi.Output<string>;
     /**
@@ -189,11 +189,11 @@ export class EnvServiceMonitor extends pulumi.CustomResource {
      */
     declare public readonly environmentId: pulumi.Output<string>;
     /**
-     * The namespace where the resource is located.
+     * (String) The namespace where the resource is located.
      */
     declare public /*out*/ readonly namespace: pulumi.Output<string>;
     /**
-     * Status: run, stop.
+     * (String) Status: run, stop.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -249,7 +249,7 @@ export interface EnvServiceMonitorState {
      */
     configYaml?: pulumi.Input<string | undefined>;
     /**
-     * The name of the resource.
+     * (String) The name of the resource.
      */
     envServiceMonitorName?: pulumi.Input<string | undefined>;
     /**
@@ -257,11 +257,11 @@ export interface EnvServiceMonitorState {
      */
     environmentId?: pulumi.Input<string | undefined>;
     /**
-     * The namespace where the resource is located.
+     * (String) The namespace where the resource is located.
      */
     namespace?: pulumi.Input<string | undefined>;
     /**
-     * Status: run, stop.
+     * (String) Status: run, stop.
      */
     status?: pulumi.Input<string | undefined>;
 }

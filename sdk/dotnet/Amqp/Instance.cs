@@ -201,9 +201,11 @@ namespace Pulumi.AliCloud.Amqp
     /// 
     /// ### Deleting `alicloud.amqp.Instance` or removing it from your configuration
     /// 
-    /// The `alicloud.amqp.Instance` resource allows you to manage  `PaymentType = "PayAsYouGo"`  instance, but Terraform cannot destroy it.
-    /// Deleting the subscription resource or removing it from your configuration will remove it from your state file and management, but will not destroy the Instance.
-    /// You can resume managing the subscription instance via the AlibabaCloud Console.
+    /// This resource supports destroying both post-paid and subscription instances. Post-paid instances (`PaymentType = "PayAsYouGo"`, including Serverless instances) are released through the `amqp-open DeleteInstance` API, and subscription (`PaymentType = "Subscription"`) instances are unsubscribed through the BSS `RefundInstance` API. Deleting the resource or removing it from your configuration removes it from your state file and releases the instance; Terraform waits until the instance no longer exists before completing.
+    /// 
+    /// &gt; **NOTE:** To keep the instance managed outside of Terraform without releasing it, use `lifecycle { PreventDestroy = true }` or `terraform state rm` instead of removing the resource block; simply removing the block releases the instance.
+    /// 
+    /// &gt; **NOTE:** Unsubscribing a subscription instance is subject to BSS business rules (for example, an existing refunding order blocks a new refund) and may take longer than the default `Delete` timeout (5 minutes, of which 3 minutes are a fixed initial delay before polling). If the refund is slow to take effect, raise `timeouts { delete = ... }` accordingly. Destroy is idempotent: re-running destroy after the instance is already released or the refund order already exists succeeds without error.
     /// 
     /// 📚 Need more examples? VIEW MORE EXAMPLES
     /// 
@@ -231,7 +233,7 @@ namespace Pulumi.AliCloud.Amqp
         public Output<bool?> AutoRenew { get; private set; } = null!;
 
         /// <summary>
-        /// The time when the order was created. Unix timestamp, to millisecond level.
+        /// (String) The time when the order was created. Unix timestamp, to millisecond level.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -260,11 +262,6 @@ namespace Pulumi.AliCloud.Amqp
 
         /// <summary>
         /// Instance type. Valid values:
-        /// - professional: professional Edition
-        /// - enterprise: enterprise Edition
-        /// - vip: Platinum Edition.
-        /// - serverless: Serverless Edition.
-        /// &gt; **NOTE:** Do not set `InstanceType` when creating a serverless instance. Set `PaymentType = "PayAsYouGo"` and choose `ServerlessChargeType = "onDemand"` or `ServerlessChargeType = "provisioned"`.
         /// </summary>
         [Output("instanceType")]
         public Output<string> InstanceType { get; private set; } = null!;
@@ -301,16 +298,16 @@ namespace Pulumi.AliCloud.Amqp
 
         /// <summary>
         /// This parameter must be provided while you change the instance specification. Type of instance lifting and lowering:
-        /// - Upgrade: Upgrade
-        /// - Downgrade: Downgrading.
+        /// - `Upgrade`: Upgrade
+        /// - `Downgrade`: Downgrading.
         /// </summary>
         [Output("modifyType")]
         public Output<string?> ModifyType { get; private set; } = null!;
 
         /// <summary>
         /// The Payment type. Valid value:
-        /// - Subscription: Pre-paid.
-        /// - PayAsYouGo: Post-paid, and for serverless Edition.
+        /// - `Subscription`: Pre-paid.
+        /// - `PayAsYouGo`: Post-paid, and for serverless Edition.
         /// </summary>
         [Output("paymentType")]
         public Output<string> PaymentType { get; private set; } = null!;
@@ -322,7 +319,7 @@ namespace Pulumi.AliCloud.Amqp
         public Output<int?> Period { get; private set; } = null!;
 
         /// <summary>
-        /// Prepaid cycle units. Value: Month, Year.
+        /// Prepaid cycle units. Value: Month, Year. Valid values: `Month`, `Year`.
         /// </summary>
         [Output("periodCycle")]
         public Output<string?> PeriodCycle { get; private set; } = null!;
@@ -346,19 +343,21 @@ namespace Pulumi.AliCloud.Amqp
         public Output<int> RenewalDuration { get; private set; } = null!;
 
         /// <summary>
-        /// Auto-Renewal Cycle Unit Values Include: Month: Month. Year: Years.
+        /// Auto-Renewal Cycle Unit Values Include: Month: Month. Year: Years. Valid values: `Month`, `Year`.
         /// </summary>
         [Output("renewalDurationUnit")]
         public Output<string> RenewalDurationUnit { get; private set; } = null!;
 
         /// <summary>
-        /// The renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. NotRenewal: no renewal.
+        /// The renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. NotRenewal: no renewal. Valid values: `AutoRenewal`, `ManualRenewal`, `NotRenewal`.
         /// </summary>
         [Output("renewalStatus")]
         public Output<string> RenewalStatus { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the security group. **NOTE:** From version 1.274.0, `SecurityGroupId` is required.
+        /// The ID of the security group.
+        /// 
+        /// &gt; **NOTE:** From version 1.274.0, `SecurityGroupId` is required.
         /// </summary>
         [Output("securityGroupId")]
         public Output<string?> SecurityGroupId { get; private set; } = null!;
@@ -376,7 +375,7 @@ namespace Pulumi.AliCloud.Amqp
         public Output<bool> ServerlessSwitch { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -412,13 +411,17 @@ namespace Pulumi.AliCloud.Amqp
         public Output<int> TracingStorageTime { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the VPC. **NOTE:** From version 1.274.0, `VpcId` is required.
+        /// The ID of the VPC.
+        /// 
+        /// &gt; **NOTE:** From version 1.274.0, `VpcId` is required.
         /// </summary>
         [Output("vpcId")]
         public Output<string?> VpcId { get; private set; } = null!;
 
         /// <summary>
-        /// The IDs of the vSwitches with which the instance is associated. `VswitchIds` only supports setting two values. **NOTE:** From version 1.274.0, `VswitchIds` is required.
+        /// The IDs of the vSwitches with which the instance is associated. `VswitchIds` only supports setting two values.
+        /// 
+        /// &gt; **NOTE:** From version 1.274.0, `VswitchIds` is required.
         /// </summary>
         [Output("vswitchIds")]
         public Output<ImmutableArray<string>> VswitchIds { get; private set; } = null!;
@@ -505,11 +508,6 @@ namespace Pulumi.AliCloud.Amqp
 
         /// <summary>
         /// Instance type. Valid values:
-        /// - professional: professional Edition
-        /// - enterprise: enterprise Edition
-        /// - vip: Platinum Edition.
-        /// - serverless: Serverless Edition.
-        /// &gt; **NOTE:** Do not set `InstanceType` when creating a serverless instance. Set `PaymentType = "PayAsYouGo"` and choose `ServerlessChargeType = "onDemand"` or `ServerlessChargeType = "provisioned"`.
         /// </summary>
         [Input("instanceType")]
         public Input<string>? InstanceType { get; set; }
@@ -546,16 +544,16 @@ namespace Pulumi.AliCloud.Amqp
 
         /// <summary>
         /// This parameter must be provided while you change the instance specification. Type of instance lifting and lowering:
-        /// - Upgrade: Upgrade
-        /// - Downgrade: Downgrading.
+        /// - `Upgrade`: Upgrade
+        /// - `Downgrade`: Downgrading.
         /// </summary>
         [Input("modifyType")]
         public Input<string>? ModifyType { get; set; }
 
         /// <summary>
         /// The Payment type. Valid value:
-        /// - Subscription: Pre-paid.
-        /// - PayAsYouGo: Post-paid, and for serverless Edition.
+        /// - `Subscription`: Pre-paid.
+        /// - `PayAsYouGo`: Post-paid, and for serverless Edition.
         /// </summary>
         [Input("paymentType", required: true)]
         public Input<string> PaymentType { get; set; } = null!;
@@ -567,7 +565,7 @@ namespace Pulumi.AliCloud.Amqp
         public Input<int>? Period { get; set; }
 
         /// <summary>
-        /// Prepaid cycle units. Value: Month, Year.
+        /// Prepaid cycle units. Value: Month, Year. Valid values: `Month`, `Year`.
         /// </summary>
         [Input("periodCycle")]
         public Input<string>? PeriodCycle { get; set; }
@@ -591,19 +589,21 @@ namespace Pulumi.AliCloud.Amqp
         public Input<int>? RenewalDuration { get; set; }
 
         /// <summary>
-        /// Auto-Renewal Cycle Unit Values Include: Month: Month. Year: Years.
+        /// Auto-Renewal Cycle Unit Values Include: Month: Month. Year: Years. Valid values: `Month`, `Year`.
         /// </summary>
         [Input("renewalDurationUnit")]
         public Input<string>? RenewalDurationUnit { get; set; }
 
         /// <summary>
-        /// The renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. NotRenewal: no renewal.
+        /// The renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. NotRenewal: no renewal. Valid values: `AutoRenewal`, `ManualRenewal`, `NotRenewal`.
         /// </summary>
         [Input("renewalStatus")]
         public Input<string>? RenewalStatus { get; set; }
 
         /// <summary>
-        /// The ID of the security group. **NOTE:** From version 1.274.0, `SecurityGroupId` is required.
+        /// The ID of the security group.
+        /// 
+        /// &gt; **NOTE:** From version 1.274.0, `SecurityGroupId` is required.
         /// </summary>
         [Input("securityGroupId")]
         public Input<string>? SecurityGroupId { get; set; }
@@ -657,7 +657,9 @@ namespace Pulumi.AliCloud.Amqp
         public Input<int>? TracingStorageTime { get; set; }
 
         /// <summary>
-        /// The ID of the VPC. **NOTE:** From version 1.274.0, `VpcId` is required.
+        /// The ID of the VPC.
+        /// 
+        /// &gt; **NOTE:** From version 1.274.0, `VpcId` is required.
         /// </summary>
         [Input("vpcId")]
         public Input<string>? VpcId { get; set; }
@@ -666,7 +668,9 @@ namespace Pulumi.AliCloud.Amqp
         private InputList<string>? _vswitchIds;
 
         /// <summary>
-        /// The IDs of the vSwitches with which the instance is associated. `VswitchIds` only supports setting two values. **NOTE:** From version 1.274.0, `VswitchIds` is required.
+        /// The IDs of the vSwitches with which the instance is associated. `VswitchIds` only supports setting two values.
+        /// 
+        /// &gt; **NOTE:** From version 1.274.0, `VswitchIds` is required.
         /// </summary>
         public InputList<string> VswitchIds
         {
@@ -695,7 +699,7 @@ namespace Pulumi.AliCloud.Amqp
         public Input<bool>? AutoRenew { get; set; }
 
         /// <summary>
-        /// The time when the order was created. Unix timestamp, to millisecond level.
+        /// (String) The time when the order was created. Unix timestamp, to millisecond level.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -724,11 +728,6 @@ namespace Pulumi.AliCloud.Amqp
 
         /// <summary>
         /// Instance type. Valid values:
-        /// - professional: professional Edition
-        /// - enterprise: enterprise Edition
-        /// - vip: Platinum Edition.
-        /// - serverless: Serverless Edition.
-        /// &gt; **NOTE:** Do not set `InstanceType` when creating a serverless instance. Set `PaymentType = "PayAsYouGo"` and choose `ServerlessChargeType = "onDemand"` or `ServerlessChargeType = "provisioned"`.
         /// </summary>
         [Input("instanceType")]
         public Input<string>? InstanceType { get; set; }
@@ -765,16 +764,16 @@ namespace Pulumi.AliCloud.Amqp
 
         /// <summary>
         /// This parameter must be provided while you change the instance specification. Type of instance lifting and lowering:
-        /// - Upgrade: Upgrade
-        /// - Downgrade: Downgrading.
+        /// - `Upgrade`: Upgrade
+        /// - `Downgrade`: Downgrading.
         /// </summary>
         [Input("modifyType")]
         public Input<string>? ModifyType { get; set; }
 
         /// <summary>
         /// The Payment type. Valid value:
-        /// - Subscription: Pre-paid.
-        /// - PayAsYouGo: Post-paid, and for serverless Edition.
+        /// - `Subscription`: Pre-paid.
+        /// - `PayAsYouGo`: Post-paid, and for serverless Edition.
         /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
@@ -786,7 +785,7 @@ namespace Pulumi.AliCloud.Amqp
         public Input<int>? Period { get; set; }
 
         /// <summary>
-        /// Prepaid cycle units. Value: Month, Year.
+        /// Prepaid cycle units. Value: Month, Year. Valid values: `Month`, `Year`.
         /// </summary>
         [Input("periodCycle")]
         public Input<string>? PeriodCycle { get; set; }
@@ -810,19 +809,21 @@ namespace Pulumi.AliCloud.Amqp
         public Input<int>? RenewalDuration { get; set; }
 
         /// <summary>
-        /// Auto-Renewal Cycle Unit Values Include: Month: Month. Year: Years.
+        /// Auto-Renewal Cycle Unit Values Include: Month: Month. Year: Years. Valid values: `Month`, `Year`.
         /// </summary>
         [Input("renewalDurationUnit")]
         public Input<string>? RenewalDurationUnit { get; set; }
 
         /// <summary>
-        /// The renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. NotRenewal: no renewal.
+        /// The renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. NotRenewal: no renewal. Valid values: `AutoRenewal`, `ManualRenewal`, `NotRenewal`.
         /// </summary>
         [Input("renewalStatus")]
         public Input<string>? RenewalStatus { get; set; }
 
         /// <summary>
-        /// The ID of the security group. **NOTE:** From version 1.274.0, `SecurityGroupId` is required.
+        /// The ID of the security group.
+        /// 
+        /// &gt; **NOTE:** From version 1.274.0, `SecurityGroupId` is required.
         /// </summary>
         [Input("securityGroupId")]
         public Input<string>? SecurityGroupId { get; set; }
@@ -840,7 +841,7 @@ namespace Pulumi.AliCloud.Amqp
         public Input<bool>? ServerlessSwitch { get; set; }
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -882,7 +883,9 @@ namespace Pulumi.AliCloud.Amqp
         public Input<int>? TracingStorageTime { get; set; }
 
         /// <summary>
-        /// The ID of the VPC. **NOTE:** From version 1.274.0, `VpcId` is required.
+        /// The ID of the VPC.
+        /// 
+        /// &gt; **NOTE:** From version 1.274.0, `VpcId` is required.
         /// </summary>
         [Input("vpcId")]
         public Input<string>? VpcId { get; set; }
@@ -891,7 +894,9 @@ namespace Pulumi.AliCloud.Amqp
         private InputList<string>? _vswitchIds;
 
         /// <summary>
-        /// The IDs of the vSwitches with which the instance is associated. `VswitchIds` only supports setting two values. **NOTE:** From version 1.274.0, `VswitchIds` is required.
+        /// The IDs of the vSwitches with which the instance is associated. `VswitchIds` only supports setting two values.
+        /// 
+        /// &gt; **NOTE:** From version 1.274.0, `VswitchIds` is required.
         /// </summary>
         public InputList<string> VswitchIds
         {

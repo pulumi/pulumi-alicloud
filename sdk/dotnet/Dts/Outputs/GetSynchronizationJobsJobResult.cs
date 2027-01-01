@@ -14,123 +14,135 @@ namespace Pulumi.AliCloud.Dts.Outputs
     public sealed class GetSynchronizationJobsJobResult
     {
         /// <summary>
-        /// Start time in Unix timestamp format.
+        /// (String) Start time in Unix timestamp format.
         /// </summary>
         public readonly string Checkpoint;
+        /// <summary>
+        /// (String) The creation time of synchronization job.
+        /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// Whether to execute DTS supports schema migration, full data migration, or full-data initialization.
+        /// (Bool) Whether to execute DTS supports schema migration, full data migration, or full-data initialization.
         /// </summary>
         public readonly bool DataInitialization;
         /// <summary>
-        /// Whether to perform incremental data migration for migration types or synchronization.
+        /// (Bool) Whether to perform incremental data migration for migration types or synchronization.
         /// </summary>
         public readonly bool DataSynchronization;
         /// <summary>
-        /// Migration object, in the format of JSON strings. For detailed definition instructions, please refer to [the description of migration, synchronization or subscription objects](https://help.aliyun.com/document_detail/209545.html).
+        /// (String) Migration object, in the format of JSON strings. For detailed definition instructions, please refer to [the description of migration, synchronization or subscription objects](https://help.aliyun.com/document_detail/209545.html).
         /// </summary>
         public readonly string DbList;
         /// <summary>
-        /// The name of migrate the database.
+        /// (String) The name of migrate the database.
         /// </summary>
         public readonly string DestinationEndpointDataBaseName;
         /// <summary>
-        /// The type of destination database. Valid values: `ADB20`, `ADB30`, `AS400`, `DATAHUB`, `DB2`, `GREENPLUM`, `KAFKA`, `MONGODB`, `MSSQL`, `MySQL`, `ORACLE`, `PolarDB`, `POLARDBX20`, `POLARDB_O`, `PostgreSQL`.
+        /// (String) The type of destination database. Valid values: `ADB20`, `ADB30`, `AS400`, `DATAHUB`, `DB2`, `GREENPLUM`, `KAFKA`, `MONGODB`, `MSSQL`, `MySQL`, `ORACLE`, `PolarDB`, `POLARDBX20`, `POLARDB_O`, `PostgreSQL`.
         /// </summary>
         public readonly string DestinationEndpointEngineName;
         /// <summary>
-        /// The ID of destination instance.
+        /// (String) The ID of destination instance.
         /// </summary>
         public readonly string DestinationEndpointInstanceId;
         /// <summary>
-        /// The type of destination instance. Valid values: `Ads`, `CEN`, `DATAHUB`, `DG`, `ECS`, `EXPRESS`, `GREENPLUM`, `MONGODB`, `OTHER`, `PolarDB`, `POLARDBX20`, `RDS`.
+        /// (String) The type of destination instance. Valid values: `Ads`, `CEN`, `DATAHUB`, `DG`, `ECS`, `EXPRESS`, `GREENPLUM`, `MONGODB`, `OTHER`, `PolarDB`, `POLARDBX20`, `RDS`.
         /// </summary>
         public readonly string DestinationEndpointInstanceType;
         /// <summary>
-        /// The ip of source endpoint.
+        /// (String) The ip of source endpoint.
         /// </summary>
         public readonly string DestinationEndpointIp;
         /// <summary>
-        /// The SID of Oracle database.
+        /// (String) The SID of Oracle database.
         /// </summary>
         public readonly string DestinationEndpointOracleSid;
         /// <summary>
-        /// The port of source endpoint.
+        /// (String) The port of source endpoint.
         /// </summary>
         public readonly string DestinationEndpointPort;
         /// <summary>
-        /// The region of destination instance.
+        /// (String) The region of destination instance.
         /// </summary>
         public readonly string DestinationEndpointRegion;
         /// <summary>
-        /// The username of database account.
+        /// (String) The username of database account.
         /// </summary>
         public readonly string DestinationEndpointUserName;
+        /// <summary>
+        /// (String) The ID of synchronization instance.
+        /// </summary>
         public readonly string DtsInstanceId;
+        /// <summary>
+        /// (String) The ID of synchronization job.
+        /// </summary>
         public readonly string DtsJobId;
         /// <summary>
-        /// The name of synchronization job.
+        /// (String) The name of synchronization job.
         /// </summary>
         public readonly string DtsJobName;
+        /// <summary>
+        /// (String) The expiration time. Formatting with yyyy-MM-ddTHH:mm:ssZ(UTC time).
+        /// </summary>
         public readonly string ExpireTime;
         /// <summary>
-        /// The ID of synchronizing instance. It's the ID of resource `alicloud.dts.SynchronizationInstance`.
+        /// (String) The ID of synchronizing instance. It's the ID of resource `alicloud.dts.SynchronizationInstance`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The name of migrate the database.
+        /// (String) The name of migrate the database.
         /// </summary>
         public readonly string SourceEndpointDatabaseName;
         /// <summary>
-        /// The type of source database. Valid values: `AS400`, `DB2`, `DMSPOLARDB`, `HBASE`, `MONGODB`, `MSSQL`, `MySQL`, `ORACLE`, `PolarDB`, `POLARDBX20`, `POLARDB_O`, `POSTGRESQL`, `TERADATA`.
+        /// (String) The type of source database. Valid values: `AS400`, `DB2`, `DMSPOLARDB`, `HBASE`, `MONGODB`, `MSSQL`, `MySQL`, `ORACLE`, `PolarDB`, `POLARDBX20`, `POLARDB_O`, `POSTGRESQL`, `TERADATA`.
         /// </summary>
         public readonly string SourceEndpointEngineName;
         /// <summary>
-        /// The ID of source instance.
+        /// (String) The ID of source instance.
         /// </summary>
         public readonly string SourceEndpointInstanceId;
         /// <summary>
-        /// The type of source instance. Valid values: `CEN`, `DG`, `DISTRIBUTED_DMSLOGICDB`, `ECS`, `EXPRESS`, `MONGODB`, `OTHER`, `PolarDB`, `POLARDBX20`, `RDS`.
+        /// (String) The type of source instance. Valid values: `CEN`, `DG`, `DISTRIBUTED_DMSLOGICDB`, `ECS`, `EXPRESS`, `MONGODB`, `OTHER`, `PolarDB`, `POLARDBX20`, `RDS`.
         /// </summary>
         public readonly string SourceEndpointInstanceType;
         /// <summary>
-        /// The ip of source endpoint.
+        /// (String) The ip of source endpoint.
         /// </summary>
         public readonly string SourceEndpointIp;
         /// <summary>
-        /// The SID of Oracle database.
+        /// (String) The SID of Oracle database.
         /// </summary>
         public readonly string SourceEndpointOracleSid;
         /// <summary>
-        /// The Alibaba Cloud account ID to which the source instance belongs.
+        /// (String) The Alibaba Cloud account ID to which the source instance belongs.
         /// </summary>
         public readonly string SourceEndpointOwnerId;
         /// <summary>
-        /// The port of source endpoint.
+        /// (String) The port of source endpoint.
         /// </summary>
         public readonly string SourceEndpointPort;
         /// <summary>
-        /// The region of source instance.
+        /// (String) The region of source instance.
         /// </summary>
         public readonly string SourceEndpointRegion;
         /// <summary>
-        /// The name of the role configured for the cloud account to which the source instance belongs.
+        /// (String) The name of the role configured for the cloud account to which the source instance belongs.
         /// </summary>
         public readonly string SourceEndpointRole;
         /// <summary>
-        /// The username of database account.
+        /// (String) The username of database account.
         /// </summary>
         public readonly string SourceEndpointUserName;
         /// <summary>
-        /// The status of the resource. Valid values: `Synchronizing`, `Suspending`. You can stop the task by specifying `Suspending` and start the task by specifying `Synchronizing`.
+        /// The status of the resource. Valid values: `Downgrade`, `Failed`, `Finished`, `InitializeFailed`, `Initializing`, `Locked`, `Modifying`, `NotConfigured`, `NotStarted`, `PreCheckPass`, `PrecheckFailed`, `Prechecking`, `Retrying`, `Suspending`, `Synchronizing`, `Upgrade`. `Downgrade`, `Failed`, `Finished`, `InitializeFailed`, `Locked`, `Modifying`, `NotConfigured`, `NotStarted`, `PreCheckPass`, `PrecheckFailed`, `Prechecking`, `Retrying`, `Upgrade`.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// Whether to perform a database table structure to migrate or initialization values include:
+        /// (Bool) Whether to perform a database table structure to migrate or initialization values include:
         /// </summary>
         public readonly bool StructureInitialization;
         /// <summary>
-        /// Synchronization direction. Valid values: `Forward`, `Reverse`. Only when the property `SyncArchitecture` of the `alicloud.dts.SynchronizationInstance` was `Bidirectional` this parameter should be passed, otherwise this parameter should not be specified.
+        /// (String) Synchronization direction. Valid values: `Forward`, `Reverse`. Only when the property `SyncArchitecture` of the `alicloud.dts.SynchronizationInstance` was `Bidirectional` this parameter should be passed, otherwise this parameter should not be specified.
         /// </summary>
         public readonly string SynchronizationDirection;
 

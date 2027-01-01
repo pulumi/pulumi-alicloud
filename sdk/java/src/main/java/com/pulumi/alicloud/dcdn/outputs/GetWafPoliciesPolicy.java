@@ -12,42 +12,42 @@ import java.util.Objects;
 @CustomType
 public final class GetWafPoliciesPolicy {
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     private String dcdnWafPolicyId;
     /**
-     * @return The type of protection policy.
+     * @return (String) The type of protection policy.
      * 
      */
     private String defenseScene;
     /**
-     * @return The number of domain names that use this protection policy.
+     * @return (Int) The number of domain names that use this protection policy.
      * 
      */
     private Integer domainCount;
     /**
-     * @return The time when the protection policy was modified.
+     * @return (String) The time when the protection policy was modified.
      * 
      */
     private String gmtModified;
     /**
-     * @return The ID of the Waf Policy.
+     * @return (String) The ID of the Waf Policy.
      * 
      */
     private String id;
     /**
-     * @return The name of the protection policy.
+     * @return (String) The name of the protection policy.
      * 
      */
     private String policyName;
     /**
-     * @return The type of the protection policy.
+     * @return (String) The type of the protection policy.
      * 
      */
     private String policyType;
     /**
-     * @return The number of protection rules in this protection policy.
+     * @return (String) The number of protection rules in this protection policy.
      * 
      */
     private String ruleCount;
@@ -59,56 +59,56 @@ public final class GetWafPoliciesPolicy {
 
     private GetWafPoliciesPolicy() {}
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public String dcdnWafPolicyId() {
         return this.dcdnWafPolicyId;
     }
     /**
-     * @return The type of protection policy.
+     * @return (String) The type of protection policy.
      * 
      */
     public String defenseScene() {
         return this.defenseScene;
     }
     /**
-     * @return The number of domain names that use this protection policy.
+     * @return (Int) The number of domain names that use this protection policy.
      * 
      */
     public Integer domainCount() {
         return this.domainCount;
     }
     /**
-     * @return The time when the protection policy was modified.
+     * @return (String) The time when the protection policy was modified.
      * 
      */
     public String gmtModified() {
         return this.gmtModified;
     }
     /**
-     * @return The ID of the Waf Policy.
+     * @return (String) The ID of the Waf Policy.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The name of the protection policy.
+     * @return (String) The name of the protection policy.
      * 
      */
     public String policyName() {
         return this.policyName;
     }
     /**
-     * @return The type of the protection policy.
+     * @return (String) The type of the protection policy.
      * 
      */
     public String policyType() {
         return this.policyType;
     }
     /**
-     * @return The number of protection rules in this protection policy.
+     * @return (String) The number of protection rules in this protection policy.
      * 
      */
     public String ruleCount() {

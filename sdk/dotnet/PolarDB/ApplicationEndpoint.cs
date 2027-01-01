@@ -67,7 +67,7 @@ namespace Pulumi.AliCloud.PolarDB
         public Output<string> EndpointId { get; private set; } = null!;
 
         /// <summary>
-        /// The network type of the endpoint. Valid value: `Public`.
+        /// The network type of the endpoint. Valid value: `Public`. Valid values: `Public`.
         /// </summary>
         [Output("netType")]
         public Output<string> NetType { get; private set; } = null!;
@@ -131,7 +131,7 @@ namespace Pulumi.AliCloud.PolarDB
         public Input<string> EndpointId { get; set; } = null!;
 
         /// <summary>
-        /// The network type of the endpoint. Valid value: `Public`.
+        /// The network type of the endpoint. Valid value: `Public`. Valid values: `Public`.
         /// </summary>
         [Input("netType", required: true)]
         public Input<string> NetType { get; set; } = null!;
@@ -157,7 +157,7 @@ namespace Pulumi.AliCloud.PolarDB
         public Input<string>? EndpointId { get; set; }
 
         /// <summary>
-        /// The network type of the endpoint. Valid value: `Public`.
+        /// The network type of the endpoint. Valid value: `Public`. Valid values: `Public`.
         /// </summary>
         [Input("netType")]
         public Input<string>? NetType { get; set; }

@@ -128,7 +128,7 @@ export interface GetScalingConfigurationsArgs {
  */
 export interface GetScalingConfigurationsResult {
     /**
-     * A list of scaling rules. Each element contains the following attributes:
+     * A list of scaling rules.
      */
     readonly configurations: outputs.ess.GetScalingConfigurationsConfiguration[];
     /**
@@ -136,17 +136,17 @@ export interface GetScalingConfigurationsResult {
      */
     readonly id: string;
     /**
-     * A list of scaling configuration ids.
+     * (List) A list of scaling configuration ids.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of scaling configuration names.
+     * (List) A list of scaling configuration names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * ID of the scaling group.
+     * (String) ID of the scaling group.
      */
     readonly scalingGroupId?: string;
 }

@@ -42,6 +42,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
+ * import com.pulumi.alicloud.ecs.EipAddress;
+ * import com.pulumi.alicloud.ecs.EipAddressArgs;
  * import com.pulumi.alicloud.vpn.CustomerGateway;
  * import com.pulumi.alicloud.vpn.CustomerGatewayArgs;
  * import com.pulumi.alicloud.vpn.GatewayVpnAttachment;
@@ -64,9 +66,14 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         final var config = ctx.config();
  *         final var name = config.get("name").orElse("tf-example");
- *         var default_ = new CustomerGateway("default", CustomerGatewayArgs.builder()
+ *         var default_ = new EipAddress("default", EipAddressArgs.builder()
+ *             .addressName(name)
+ *             .paymentType("PayAsYouGo")
+ *             .build());
+ * 
+ *         var defaultCustomerGateway = new CustomerGateway("defaultCustomerGateway", CustomerGatewayArgs.builder()
  *             .customerGatewayName(name)
- *             .ipAddress("42.104.22.210")
+ *             .ipAddress(default_.ipAddress())
  *             .asn("45014")
  *             .description(name)
  *             .build());
@@ -80,7 +87,7 @@ import javax.annotation.Nullable;
  *             .tunnelOptionsSpecifications(            
  *                 GatewayVpnAttachmentTunnelOptionsSpecificationArgs.builder()
  *                     .tunnelIndex(1)
- *                     .customerGatewayId(default_.id())
+ *                     .customerGatewayId(defaultCustomerGateway.id())
  *                     .enableDpd(true)
  *                     .enableNatTraversal(true)
  *                     .tunnelIkeConfig(GatewayVpnAttachmentTunnelOptionsSpecificationTunnelIkeConfigArgs.builder()
@@ -91,8 +98,8 @@ import javax.annotation.Nullable;
  *                         .ikePfs("group2")
  *                         .ikeLifetime(86400)
  *                         .psk("tf-example-psk1")
- *                         .localId("42.104.22.210")
- *                         .remoteId("42.104.22.210")
+ *                         .localId(default_.ipAddress())
+ *                         .remoteId(default_.ipAddress())
  *                         .build())
  *                     .tunnelIpsecConfig(GatewayVpnAttachmentTunnelOptionsSpecificationTunnelIpsecConfigArgs.builder()
  *                         .ipsecAuthAlg("sha256")
@@ -103,7 +110,7 @@ import javax.annotation.Nullable;
  *                     .build(),
  *                 GatewayVpnAttachmentTunnelOptionsSpecificationArgs.builder()
  *                     .tunnelIndex(2)
- *                     .customerGatewayId(default_.id())
+ *                     .customerGatewayId(defaultCustomerGateway.id())
  *                     .enableDpd(true)
  *                     .enableNatTraversal(true)
  *                     .tunnelIkeConfig(GatewayVpnAttachmentTunnelOptionsSpecificationTunnelIkeConfigArgs.builder()
@@ -114,8 +121,8 @@ import javax.annotation.Nullable;
  *                         .ikePfs("group2")
  *                         .ikeLifetime(86400)
  *                         .psk("tf-example-psk2")
- *                         .localId("42.104.22.210")
- *                         .remoteId("42.104.22.210")
+ *                         .localId(default_.ipAddress())
+ *                         .remoteId(default_.ipAddress())
  *                         .build())
  *                     .tunnelIpsecConfig(GatewayVpnAttachmentTunnelOptionsSpecificationTunnelIpsecConfigArgs.builder()
  *                         .ipsecAuthAlg("sha256")
@@ -280,14 +287,14 @@ public class GatewayVpnAttachment extends com.pulumi.resources.CustomResource {
         return this.bgpConfig;
     }
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Output<String> createTime() {
@@ -494,14 +501,14 @@ public class GatewayVpnAttachment extends com.pulumi.resources.CustomResource {
         return this.resourceGroupId;
     }
     /**
-     * The negotiation status of Tunnel.
+     * (String) The negotiation status of Tunnel.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The negotiation status of Tunnel.
+     * @return (String) The negotiation status of Tunnel.
      * 
      */
     public Output<String> status() {

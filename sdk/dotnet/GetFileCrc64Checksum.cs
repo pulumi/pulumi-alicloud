@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud
         /// <summary>
         /// This data source compute file crc64 checksum.
         /// 
-        /// &gt; **NOTE:** Available in 1.59.0+.
+        /// &gt; **NOTE:** Available since v1.59.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -44,7 +44,7 @@ namespace Pulumi.AliCloud
         /// <summary>
         /// This data source compute file crc64 checksum.
         /// 
-        /// &gt; **NOTE:** Available in 1.59.0+.
+        /// &gt; **NOTE:** Available since v1.59.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -74,7 +74,7 @@ namespace Pulumi.AliCloud
         /// <summary>
         /// This data source compute file crc64 checksum.
         /// 
-        /// &gt; **NOTE:** Available in 1.59.0+.
+        /// &gt; **NOTE:** Available since v1.59.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -111,6 +111,9 @@ namespace Pulumi.AliCloud
         [Input("filename", required: true)]
         public string Filename { get; set; } = null!;
 
+        /// <summary>
+        /// File name where to save data source results (after running `pulumi preview`).
+        /// </summary>
         [Input("outputFile")]
         public string? OutputFile { get; set; }
 
@@ -128,6 +131,9 @@ namespace Pulumi.AliCloud
         [Input("filename", required: true)]
         public Input<string> Filename { get; set; } = null!;
 
+        /// <summary>
+        /// File name where to save data source results (after running `pulumi preview`).
+        /// </summary>
         [Input("outputFile")]
         public Input<string>? OutputFile { get; set; }
 
@@ -142,7 +148,7 @@ namespace Pulumi.AliCloud
     public sealed class GetFileCrc64ChecksumResult
     {
         /// <summary>
-        /// the file checksum of crc64.
+        /// (String) the file checksum of crc64.
         /// </summary>
         public readonly string Checksum;
         public readonly string Filename;

@@ -37,7 +37,7 @@ class EnterpriseUserArgs:
         :param pulumi.Input[_builtins.str] mobile: The DingTalk number or mobile number of the user.
         :param pulumi.Input[_builtins.str] nick_name: It has been deprecated from 1.100.0 and use `user_name` instead.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] role_names: The roles that the user plays.
-        :param pulumi.Input[_builtins.str] status: The state of DMS Enterprise User. Valid values: `NORMAL`, `DISABLE`.
+        :param pulumi.Input[_builtins.str] status: The state of DMS Enterprise User. Valid values: `NORMAL`, `DISABLE`. Default Value: `NORMAL`.
         :param pulumi.Input[_builtins.int] tid: The tenant ID.
         :param pulumi.Input[_builtins.str] user_name: The nickname of the user.
         """
@@ -139,7 +139,7 @@ class EnterpriseUserArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The state of DMS Enterprise User. Valid values: `NORMAL`, `DISABLE`.
+        The state of DMS Enterprise User. Valid values: `NORMAL`, `DISABLE`. Default Value: `NORMAL`.
         """
         return pulumi.get(self, "status")
 
@@ -192,7 +192,7 @@ class _EnterpriseUserState:
         :param pulumi.Input[_builtins.str] mobile: The DingTalk number or mobile number of the user.
         :param pulumi.Input[_builtins.str] nick_name: It has been deprecated from 1.100.0 and use `user_name` instead.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] role_names: The roles that the user plays.
-        :param pulumi.Input[_builtins.str] status: The state of DMS Enterprise User. Valid values: `NORMAL`, `DISABLE`.
+        :param pulumi.Input[_builtins.str] status: The state of DMS Enterprise User. Valid values: `NORMAL`, `DISABLE`. Default Value: `NORMAL`.
         :param pulumi.Input[_builtins.int] tid: The tenant ID.
         :param pulumi.Input[_builtins.str] uid: The Alibaba Cloud unique ID (UID) of the user to add.
         :param pulumi.Input[_builtins.str] user_name: The nickname of the user.
@@ -284,7 +284,7 @@ class _EnterpriseUserState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The state of DMS Enterprise User. Valid values: `NORMAL`, `DISABLE`.
+        The state of DMS Enterprise User. Valid values: `NORMAL`, `DISABLE`. Default Value: `NORMAL`.
         """
         return pulumi.get(self, "status")
 
@@ -391,7 +391,7 @@ class EnterpriseUser(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] mobile: The DingTalk number or mobile number of the user.
         :param pulumi.Input[_builtins.str] nick_name: It has been deprecated from 1.100.0 and use `user_name` instead.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] role_names: The roles that the user plays.
-        :param pulumi.Input[_builtins.str] status: The state of DMS Enterprise User. Valid values: `NORMAL`, `DISABLE`.
+        :param pulumi.Input[_builtins.str] status: The state of DMS Enterprise User. Valid values: `NORMAL`, `DISABLE`. Default Value: `NORMAL`.
         :param pulumi.Input[_builtins.int] tid: The tenant ID.
         :param pulumi.Input[_builtins.str] uid: The Alibaba Cloud unique ID (UID) of the user to add.
         :param pulumi.Input[_builtins.str] user_name: The nickname of the user.
@@ -516,7 +516,7 @@ class EnterpriseUser(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] mobile: The DingTalk number or mobile number of the user.
         :param pulumi.Input[_builtins.str] nick_name: It has been deprecated from 1.100.0 and use `user_name` instead.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] role_names: The roles that the user plays.
-        :param pulumi.Input[_builtins.str] status: The state of DMS Enterprise User. Valid values: `NORMAL`, `DISABLE`.
+        :param pulumi.Input[_builtins.str] status: The state of DMS Enterprise User. Valid values: `NORMAL`, `DISABLE`. Default Value: `NORMAL`.
         :param pulumi.Input[_builtins.int] tid: The tenant ID.
         :param pulumi.Input[_builtins.str] uid: The Alibaba Cloud unique ID (UID) of the user to add.
         :param pulumi.Input[_builtins.str] user_name: The nickname of the user.
@@ -605,7 +605,7 @@ class EnterpriseUser(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The state of DMS Enterprise User. Valid values: `NORMAL`, `DISABLE`.
+        The state of DMS Enterprise User. Valid values: `NORMAL`, `DISABLE`. Default Value: `NORMAL`.
         """
         return pulumi.get(self, "status")
 

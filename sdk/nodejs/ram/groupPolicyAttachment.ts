@@ -115,7 +115,7 @@ export class GroupPolicyAttachment extends pulumi.CustomResource {
      */
     declare public readonly policyName: pulumi.Output<string>;
     /**
-     * Policy type.
+     * Policy type. Valid values: `System`, `Custom`.
      * - Custom: Custom policy.
      * - System: System policy.
      */
@@ -170,7 +170,7 @@ export interface GroupPolicyAttachmentState {
      */
     policyName?: pulumi.Input<string | undefined>;
     /**
-     * Policy type.
+     * Policy type. Valid values: `System`, `Custom`.
      * - Custom: Custom policy.
      * - System: System policy.
      */
@@ -190,7 +190,7 @@ export interface GroupPolicyAttachmentArgs {
      */
     policyName: pulumi.Input<string>;
     /**
-     * Policy type.
+     * Policy type. Valid values: `System`, `Custom`.
      * - Custom: Custom policy.
      * - System: System policy.
      */

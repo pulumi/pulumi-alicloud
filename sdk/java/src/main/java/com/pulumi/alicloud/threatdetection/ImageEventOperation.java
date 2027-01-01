@@ -92,14 +92,18 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:threatdetection/imageEventOperation:ImageEventOperation")
 public class ImageEventOperation extends com.pulumi.resources.CustomResource {
     /**
-     * The rule conditions. The value is in the JSON format. For more information, see [How to use it](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-addimageeventoperation). **NOTE:** From version 1.255.0, `conditions` can be modified.
+     * The rule conditions. The value is in the JSON format. For more information, see [How to use it](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-addimageeventoperation).
+     * 
+     * &gt; **NOTE:** From version 1.255.0, `conditions` can be modified.
      * 
      */
     @Export(name="conditions", refs={String.class}, tree="[0]")
     private Output<String> conditions;
 
     /**
-     * @return The rule conditions. The value is in the JSON format. For more information, see [How to use it](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-addimageeventoperation). **NOTE:** From version 1.255.0, `conditions` can be modified.
+     * @return The rule conditions. The value is in the JSON format. For more information, see [How to use it](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-addimageeventoperation).
+     * 
+     * &gt; **NOTE:** From version 1.255.0, `conditions` can be modified.
      * 
      */
     public Output<String> conditions() {
@@ -134,14 +138,14 @@ public class ImageEventOperation extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.eventName);
     }
     /**
-     * The alert type.
+     * The alert type. Valid values: `sensitiveFile`, `maliciousFile`, `buildRisk`.
      * 
      */
     @Export(name="eventType", refs={String.class}, tree="[0]")
     private Output<String> eventType;
 
     /**
-     * @return The alert type.
+     * @return The alert type. Valid values: `sensitiveFile`, `maliciousFile`, `buildRisk`.
      * 
      */
     public Output<String> eventType() {
@@ -162,14 +166,14 @@ public class ImageEventOperation extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.note);
     }
     /**
-     * The operation code.
+     * The operation code. Valid values: `whitelist`.
      * 
      */
     @Export(name="operationCode", refs={String.class}, tree="[0]")
     private Output<String> operationCode;
 
     /**
-     * @return The operation code.
+     * @return The operation code. Valid values: `whitelist`.
      * 
      */
     public Output<String> operationCode() {

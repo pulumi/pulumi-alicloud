@@ -32,7 +32,7 @@ class InstanceArgs:
         """
         The set of arguments for constructing a Instance resource.
 
-        :param pulumi.Input[_builtins.str] instance_class: The specification of the instance.
+        :param pulumi.Input[_builtins.str] instance_class: The specification of the instance. Valid values: `influxdata.n1.16xlarge`, `influxdata.n1.16xlarge_ha`, `influxdata.n1.2xlarge`, `influxdata.n1.2xlarge_ha`, `influxdata.n1.4xlarge`, `influxdata.n1.4xlarge_ha`, `influxdata.n1.8xlarge`, `influxdata.n1.8xlarge_ha`, `influxdata.n1.mxlarge`, `influxdata.n1.mxlarge_ha`, `influxdata.n1.xlarge`, `influxdata.n1.xlarge_ha`, `tsdb.12x.standard`, `tsdb.1x.basic`, `tsdb.24x.standard`, `tsdb.3x.basic`, `tsdb.48x.large`, `tsdb.4x.basic`, `tsdb.96x.large`, `tsdb.iot.1x.small`.
                - Following enumerative value for TSDB for InfluxDB️ standart edition:
                - `influxdata.n1.mxlarge` refers to 2 CPU 8GB memory;
                - `influxdata.n1.xlarge` refers to 4 CPU 16GB memory;
@@ -61,7 +61,7 @@ class InstanceArgs:
         :param pulumi.Input[_builtins.str] app_key: The app key.
         :param pulumi.Input[_builtins.str] disk_category: The disk type of instance. Valid when the engine type is `tsdb_influxdb`. `cloud_ssd` refers to SSD disk, `cloud_efficiency` refers to efficiency disk, `cloud_essd` refers to ESSD PL1 disk. Valid values: `cloud_efficiency`, `cloud_essd`, `cloud_ssd`.
         :param pulumi.Input[_builtins.str] duration: The duration.
-        :param pulumi.Input[_builtins.str] engine_type: The engine type of instance Enumerative: `tsdb_tsdb` refers to TSDB, `tsdb_influxdb` refers to TSDB for InfluxDB️.
+        :param pulumi.Input[_builtins.str] engine_type: The engine type of instance Enumerative: `tsdb_tsdb` refers to TSDB, `tsdb_influxdb` refers to TSDB for InfluxDB️. Valid values: `tsdb_influxdb`, `tsdb_tsdb`.
         :param pulumi.Input[_builtins.str] instance_alias: The alias of the instance.
         :param pulumi.Input[_builtins.str] zone_id: The zone ID of the instance.
         """
@@ -86,7 +86,7 @@ class InstanceArgs:
     @pulumi.getter(name="instanceClass")
     def instance_class(self) -> pulumi.Input[_builtins.str]:
         """
-        The specification of the instance.
+        The specification of the instance. Valid values: `influxdata.n1.16xlarge`, `influxdata.n1.16xlarge_ha`, `influxdata.n1.2xlarge`, `influxdata.n1.2xlarge_ha`, `influxdata.n1.4xlarge`, `influxdata.n1.4xlarge_ha`, `influxdata.n1.8xlarge`, `influxdata.n1.8xlarge_ha`, `influxdata.n1.mxlarge`, `influxdata.n1.mxlarge_ha`, `influxdata.n1.xlarge`, `influxdata.n1.xlarge_ha`, `tsdb.12x.standard`, `tsdb.1x.basic`, `tsdb.24x.standard`, `tsdb.3x.basic`, `tsdb.48x.large`, `tsdb.4x.basic`, `tsdb.96x.large`, `tsdb.iot.1x.small`.
         - Following enumerative value for TSDB for InfluxDB️ standart edition:
         - `influxdata.n1.mxlarge` refers to 2 CPU 8GB memory;
         - `influxdata.n1.xlarge` refers to 4 CPU 16GB memory;
@@ -192,7 +192,7 @@ class InstanceArgs:
     @pulumi.getter(name="engineType")
     def engine_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The engine type of instance Enumerative: `tsdb_tsdb` refers to TSDB, `tsdb_influxdb` refers to TSDB for InfluxDB️.
+        The engine type of instance Enumerative: `tsdb_tsdb` refers to TSDB, `tsdb_influxdb` refers to TSDB for InfluxDB️. Valid values: `tsdb_influxdb`, `tsdb_tsdb`.
         """
         return pulumi.get(self, "engine_type")
 
@@ -245,9 +245,9 @@ class _InstanceState:
         :param pulumi.Input[_builtins.str] app_key: The app key.
         :param pulumi.Input[_builtins.str] disk_category: The disk type of instance. Valid when the engine type is `tsdb_influxdb`. `cloud_ssd` refers to SSD disk, `cloud_efficiency` refers to efficiency disk, `cloud_essd` refers to ESSD PL1 disk. Valid values: `cloud_efficiency`, `cloud_essd`, `cloud_ssd`.
         :param pulumi.Input[_builtins.str] duration: The duration.
-        :param pulumi.Input[_builtins.str] engine_type: The engine type of instance Enumerative: `tsdb_tsdb` refers to TSDB, `tsdb_influxdb` refers to TSDB for InfluxDB️.
+        :param pulumi.Input[_builtins.str] engine_type: The engine type of instance Enumerative: `tsdb_tsdb` refers to TSDB, `tsdb_influxdb` refers to TSDB for InfluxDB️. Valid values: `tsdb_influxdb`, `tsdb_tsdb`.
         :param pulumi.Input[_builtins.str] instance_alias: The alias of the instance.
-        :param pulumi.Input[_builtins.str] instance_class: The specification of the instance.
+        :param pulumi.Input[_builtins.str] instance_class: The specification of the instance. Valid values: `influxdata.n1.16xlarge`, `influxdata.n1.16xlarge_ha`, `influxdata.n1.2xlarge`, `influxdata.n1.2xlarge_ha`, `influxdata.n1.4xlarge`, `influxdata.n1.4xlarge_ha`, `influxdata.n1.8xlarge`, `influxdata.n1.8xlarge_ha`, `influxdata.n1.mxlarge`, `influxdata.n1.mxlarge_ha`, `influxdata.n1.xlarge`, `influxdata.n1.xlarge_ha`, `tsdb.12x.standard`, `tsdb.1x.basic`, `tsdb.24x.standard`, `tsdb.3x.basic`, `tsdb.48x.large`, `tsdb.4x.basic`, `tsdb.96x.large`, `tsdb.iot.1x.small`.
                - Following enumerative value for TSDB for InfluxDB️ standart edition:
                - `influxdata.n1.mxlarge` refers to 2 CPU 8GB memory;
                - `influxdata.n1.xlarge` refers to 4 CPU 16GB memory;
@@ -272,7 +272,7 @@ class _InstanceState:
                - `tsdb.96x.large` refers to ultimate edition II.
         :param pulumi.Input[_builtins.str] instance_storage: The storage capacity of the instance. Unit: GB. For example, the value 50 indicates 50 GB. Does not support shrink storage.
         :param pulumi.Input[_builtins.str] payment_type: The billing method. Valid values: `PayAsYouGo` and `Subscription`. The `PayAsYouGo` value indicates the pay-as-you-go method, and the `Subscription` value indicates the subscription method.
-        :param pulumi.Input[_builtins.str] status: Instance status, enumerative: `ACTIVATION`, `DELETED`, `CREATING`, `CLASS_CHANGING`, `LOCKED`.
+        :param pulumi.Input[_builtins.str] status: (String) Instance status, enumerative: `ACTIVATION`, `DELETED`, `CREATING`, `CLASS_CHANGING`, `LOCKED`.
         :param pulumi.Input[_builtins.str] vswitch_id: The vswitch id.
         :param pulumi.Input[_builtins.str] zone_id: The zone ID of the instance.
         """
@@ -339,7 +339,7 @@ class _InstanceState:
     @pulumi.getter(name="engineType")
     def engine_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The engine type of instance Enumerative: `tsdb_tsdb` refers to TSDB, `tsdb_influxdb` refers to TSDB for InfluxDB️.
+        The engine type of instance Enumerative: `tsdb_tsdb` refers to TSDB, `tsdb_influxdb` refers to TSDB for InfluxDB️. Valid values: `tsdb_influxdb`, `tsdb_tsdb`.
         """
         return pulumi.get(self, "engine_type")
 
@@ -363,7 +363,7 @@ class _InstanceState:
     @pulumi.getter(name="instanceClass")
     def instance_class(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The specification of the instance.
+        The specification of the instance. Valid values: `influxdata.n1.16xlarge`, `influxdata.n1.16xlarge_ha`, `influxdata.n1.2xlarge`, `influxdata.n1.2xlarge_ha`, `influxdata.n1.4xlarge`, `influxdata.n1.4xlarge_ha`, `influxdata.n1.8xlarge`, `influxdata.n1.8xlarge_ha`, `influxdata.n1.mxlarge`, `influxdata.n1.mxlarge_ha`, `influxdata.n1.xlarge`, `influxdata.n1.xlarge_ha`, `tsdb.12x.standard`, `tsdb.1x.basic`, `tsdb.24x.standard`, `tsdb.3x.basic`, `tsdb.48x.large`, `tsdb.4x.basic`, `tsdb.96x.large`, `tsdb.iot.1x.small`.
         - Following enumerative value for TSDB for InfluxDB️ standart edition:
         - `influxdata.n1.mxlarge` refers to 2 CPU 8GB memory;
         - `influxdata.n1.xlarge` refers to 4 CPU 16GB memory;
@@ -421,7 +421,7 @@ class _InstanceState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Instance status, enumerative: `ACTIVATION`, `DELETED`, `CREATING`, `CLASS_CHANGING`, `LOCKED`.
+        (String) Instance status, enumerative: `ACTIVATION`, `DELETED`, `CREATING`, `CLASS_CHANGING`, `LOCKED`.
         """
         return pulumi.get(self, "status")
 
@@ -491,7 +491,7 @@ class Instance(pulumi.CustomResource):
         example = alicloud.tsdb.get_zones()
         example_network = alicloud.vpc.Network("example",
             cidr_block="192.168.0.0/16",
-            name="tf-testaccTsdbInstance")
+            name="tf-exampleaccTsdbInstance")
         example_switch = alicloud.vpc.Switch("example",
             availability_zone=example.ids[0],
             cidr_block="192.168.1.0/24",
@@ -502,7 +502,7 @@ class Instance(pulumi.CustomResource):
             instance_storage="50",
             instance_class="tsdb.1x.basic",
             engine_type="tsdb_tsdb",
-            instance_alias="tf-testaccTsdbInstance")
+            instance_alias="tf-exampleaccTsdbInstance")
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -521,9 +521,9 @@ class Instance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] app_key: The app key.
         :param pulumi.Input[_builtins.str] disk_category: The disk type of instance. Valid when the engine type is `tsdb_influxdb`. `cloud_ssd` refers to SSD disk, `cloud_efficiency` refers to efficiency disk, `cloud_essd` refers to ESSD PL1 disk. Valid values: `cloud_efficiency`, `cloud_essd`, `cloud_ssd`.
         :param pulumi.Input[_builtins.str] duration: The duration.
-        :param pulumi.Input[_builtins.str] engine_type: The engine type of instance Enumerative: `tsdb_tsdb` refers to TSDB, `tsdb_influxdb` refers to TSDB for InfluxDB️.
+        :param pulumi.Input[_builtins.str] engine_type: The engine type of instance Enumerative: `tsdb_tsdb` refers to TSDB, `tsdb_influxdb` refers to TSDB for InfluxDB️. Valid values: `tsdb_influxdb`, `tsdb_tsdb`.
         :param pulumi.Input[_builtins.str] instance_alias: The alias of the instance.
-        :param pulumi.Input[_builtins.str] instance_class: The specification of the instance.
+        :param pulumi.Input[_builtins.str] instance_class: The specification of the instance. Valid values: `influxdata.n1.16xlarge`, `influxdata.n1.16xlarge_ha`, `influxdata.n1.2xlarge`, `influxdata.n1.2xlarge_ha`, `influxdata.n1.4xlarge`, `influxdata.n1.4xlarge_ha`, `influxdata.n1.8xlarge`, `influxdata.n1.8xlarge_ha`, `influxdata.n1.mxlarge`, `influxdata.n1.mxlarge_ha`, `influxdata.n1.xlarge`, `influxdata.n1.xlarge_ha`, `tsdb.12x.standard`, `tsdb.1x.basic`, `tsdb.24x.standard`, `tsdb.3x.basic`, `tsdb.48x.large`, `tsdb.4x.basic`, `tsdb.96x.large`, `tsdb.iot.1x.small`.
                - Following enumerative value for TSDB for InfluxDB️ standart edition:
                - `influxdata.n1.mxlarge` refers to 2 CPU 8GB memory;
                - `influxdata.n1.xlarge` refers to 4 CPU 16GB memory;
@@ -577,7 +577,7 @@ class Instance(pulumi.CustomResource):
         example = alicloud.tsdb.get_zones()
         example_network = alicloud.vpc.Network("example",
             cidr_block="192.168.0.0/16",
-            name="tf-testaccTsdbInstance")
+            name="tf-exampleaccTsdbInstance")
         example_switch = alicloud.vpc.Switch("example",
             availability_zone=example.ids[0],
             cidr_block="192.168.1.0/24",
@@ -588,7 +588,7 @@ class Instance(pulumi.CustomResource):
             instance_storage="50",
             instance_class="tsdb.1x.basic",
             engine_type="tsdb_tsdb",
-            instance_alias="tf-testaccTsdbInstance")
+            instance_alias="tf-exampleaccTsdbInstance")
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -686,9 +686,9 @@ class Instance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] app_key: The app key.
         :param pulumi.Input[_builtins.str] disk_category: The disk type of instance. Valid when the engine type is `tsdb_influxdb`. `cloud_ssd` refers to SSD disk, `cloud_efficiency` refers to efficiency disk, `cloud_essd` refers to ESSD PL1 disk. Valid values: `cloud_efficiency`, `cloud_essd`, `cloud_ssd`.
         :param pulumi.Input[_builtins.str] duration: The duration.
-        :param pulumi.Input[_builtins.str] engine_type: The engine type of instance Enumerative: `tsdb_tsdb` refers to TSDB, `tsdb_influxdb` refers to TSDB for InfluxDB️.
+        :param pulumi.Input[_builtins.str] engine_type: The engine type of instance Enumerative: `tsdb_tsdb` refers to TSDB, `tsdb_influxdb` refers to TSDB for InfluxDB️. Valid values: `tsdb_influxdb`, `tsdb_tsdb`.
         :param pulumi.Input[_builtins.str] instance_alias: The alias of the instance.
-        :param pulumi.Input[_builtins.str] instance_class: The specification of the instance.
+        :param pulumi.Input[_builtins.str] instance_class: The specification of the instance. Valid values: `influxdata.n1.16xlarge`, `influxdata.n1.16xlarge_ha`, `influxdata.n1.2xlarge`, `influxdata.n1.2xlarge_ha`, `influxdata.n1.4xlarge`, `influxdata.n1.4xlarge_ha`, `influxdata.n1.8xlarge`, `influxdata.n1.8xlarge_ha`, `influxdata.n1.mxlarge`, `influxdata.n1.mxlarge_ha`, `influxdata.n1.xlarge`, `influxdata.n1.xlarge_ha`, `tsdb.12x.standard`, `tsdb.1x.basic`, `tsdb.24x.standard`, `tsdb.3x.basic`, `tsdb.48x.large`, `tsdb.4x.basic`, `tsdb.96x.large`, `tsdb.iot.1x.small`.
                - Following enumerative value for TSDB for InfluxDB️ standart edition:
                - `influxdata.n1.mxlarge` refers to 2 CPU 8GB memory;
                - `influxdata.n1.xlarge` refers to 4 CPU 16GB memory;
@@ -713,7 +713,7 @@ class Instance(pulumi.CustomResource):
                - `tsdb.96x.large` refers to ultimate edition II.
         :param pulumi.Input[_builtins.str] instance_storage: The storage capacity of the instance. Unit: GB. For example, the value 50 indicates 50 GB. Does not support shrink storage.
         :param pulumi.Input[_builtins.str] payment_type: The billing method. Valid values: `PayAsYouGo` and `Subscription`. The `PayAsYouGo` value indicates the pay-as-you-go method, and the `Subscription` value indicates the subscription method.
-        :param pulumi.Input[_builtins.str] status: Instance status, enumerative: `ACTIVATION`, `DELETED`, `CREATING`, `CLASS_CHANGING`, `LOCKED`.
+        :param pulumi.Input[_builtins.str] status: (String) Instance status, enumerative: `ACTIVATION`, `DELETED`, `CREATING`, `CLASS_CHANGING`, `LOCKED`.
         :param pulumi.Input[_builtins.str] vswitch_id: The vswitch id.
         :param pulumi.Input[_builtins.str] zone_id: The zone ID of the instance.
         """
@@ -790,7 +790,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="engineType")
     def engine_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The engine type of instance Enumerative: `tsdb_tsdb` refers to TSDB, `tsdb_influxdb` refers to TSDB for InfluxDB️.
+        The engine type of instance Enumerative: `tsdb_tsdb` refers to TSDB, `tsdb_influxdb` refers to TSDB for InfluxDB️. Valid values: `tsdb_influxdb`, `tsdb_tsdb`.
         """
         return pulumi.get(self, "engine_type")
 
@@ -806,7 +806,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="instanceClass")
     def instance_class(self) -> pulumi.Output[_builtins.str]:
         """
-        The specification of the instance.
+        The specification of the instance. Valid values: `influxdata.n1.16xlarge`, `influxdata.n1.16xlarge_ha`, `influxdata.n1.2xlarge`, `influxdata.n1.2xlarge_ha`, `influxdata.n1.4xlarge`, `influxdata.n1.4xlarge_ha`, `influxdata.n1.8xlarge`, `influxdata.n1.8xlarge_ha`, `influxdata.n1.mxlarge`, `influxdata.n1.mxlarge_ha`, `influxdata.n1.xlarge`, `influxdata.n1.xlarge_ha`, `tsdb.12x.standard`, `tsdb.1x.basic`, `tsdb.24x.standard`, `tsdb.3x.basic`, `tsdb.48x.large`, `tsdb.4x.basic`, `tsdb.96x.large`, `tsdb.iot.1x.small`.
         - Following enumerative value for TSDB for InfluxDB️ standart edition:
         - `influxdata.n1.mxlarge` refers to 2 CPU 8GB memory;
         - `influxdata.n1.xlarge` refers to 4 CPU 16GB memory;
@@ -852,7 +852,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Instance status, enumerative: `ACTIVATION`, `DELETED`, `CREATING`, `CLASS_CHANGING`, `LOCKED`.
+        (String) Instance status, enumerative: `ACTIVATION`, `DELETED`, `CREATING`, `CLASS_CHANGING`, `LOCKED`.
         """
         return pulumi.get(self, "status")
 

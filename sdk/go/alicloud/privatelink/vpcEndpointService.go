@@ -65,13 +65,13 @@ import (
 type VpcEndpointService struct {
 	pulumi.CustomResourceState
 
-	// The IP address version.
+	// The IP address version. Valid values: `IPv4`, `IPv6`, `DualStack`.
 	AddressIpVersion pulumi.StringOutput `pulumi:"addressIpVersion"`
 	// Indicates whether the endpoint service automatically accepts endpoint connection requests. Valid values:
 	AutoAcceptConnection pulumi.BoolPtrOutput `pulumi:"autoAcceptConnection"`
-	// The default bandwidth of the endpoint connection. Valid values: 100 to 10240. Unit: Mbit/s. When `serviceResourceType` is `slb`, this field can be read from the remote API. When `serviceResourceType` is `nlb`, `alb`, or `gwlb`, this field can be configured but is not returned by the remote API.
+	// The default bandwidth of the endpoint connection. Valid values: `100` to `10240`. Unit: Mbit/s. When `serviceResourceType` is `slb`, this field can be read from the remote API. When `serviceResourceType` is `nlb`, `alb`, or `gwlb`, this field can be configured but is not returned by the remote API.
 	ConnectBandwidth pulumi.IntOutput `pulumi:"connectBandwidth"`
-	// The time when the endpoint service was created.
+	// (String) The time when the endpoint service was created.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Specifies whether to perform only a dry run, without performing the actual request.
 	DryRun pulumi.BoolPtrOutput `pulumi:"dryRun"`
@@ -79,29 +79,29 @@ type VpcEndpointService struct {
 	// - `Endpoint`: the service consumer.
 	// - `EndpointService`: the service provider.
 	Payer pulumi.StringOutput `pulumi:"payer"`
-	// The ID of the region to which the endpoint service belongs.
+	// (String) The ID of the region to which the endpoint service belongs.
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
 	// The resource group ID.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
 	// The service resources to associate with the endpoint service when it is created. A maximum of 10 service resources can be specified at creation. See `resource` below. This argument manages the full lifecycle of the associated service resources; do not use it together with the standalone `privatelink.VpcEndpointServiceResource` resource for the same endpoint service, as the two would conflict.
 	Resources VpcEndpointServiceResourceTypeArrayOutput `pulumi:"resources"`
-	// The service state of the endpoint service.
+	// (String) The service state of the endpoint service.
 	ServiceBusinessStatus pulumi.StringOutput `pulumi:"serviceBusinessStatus"`
 	// The description of the endpoint service.
 	ServiceDescription pulumi.StringPtrOutput `pulumi:"serviceDescription"`
-	// The domain name of the endpoint service.
+	// (String) The domain name of the endpoint service.
 	ServiceDomain pulumi.StringOutput `pulumi:"serviceDomain"`
 	// The service resource type. Value:
 	ServiceResourceType pulumi.StringOutput `pulumi:"serviceResourceType"`
 	// Specifies whether to enable IPv6 for the endpoint service. Valid values:
 	ServiceSupportIpv6 pulumi.BoolOutput `pulumi:"serviceSupportIpv6"`
-	// The state of the endpoint service.
+	// (String) The state of the endpoint service.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The list of remote region IDs that are supported by the endpoint service.
 	SupportedRegionLists pulumi.StringArrayOutput `pulumi:"supportedRegionLists"`
 	// The list of tags.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
-	// The name of the endpoint service.
+	// (String) The name of the endpoint service.
 	VpcEndpointServiceName pulumi.StringOutput `pulumi:"vpcEndpointServiceName"`
 	// Specifies whether to first resolve the domain name of the nearest endpoint that is associated with the endpoint service. Valid values:
 	ZoneAffinityEnabled pulumi.BoolOutput `pulumi:"zoneAffinityEnabled"`
@@ -137,13 +137,13 @@ func GetVpcEndpointService(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering VpcEndpointService resources.
 type vpcEndpointServiceState struct {
-	// The IP address version.
+	// The IP address version. Valid values: `IPv4`, `IPv6`, `DualStack`.
 	AddressIpVersion *string `pulumi:"addressIpVersion"`
 	// Indicates whether the endpoint service automatically accepts endpoint connection requests. Valid values:
 	AutoAcceptConnection *bool `pulumi:"autoAcceptConnection"`
-	// The default bandwidth of the endpoint connection. Valid values: 100 to 10240. Unit: Mbit/s. When `serviceResourceType` is `slb`, this field can be read from the remote API. When `serviceResourceType` is `nlb`, `alb`, or `gwlb`, this field can be configured but is not returned by the remote API.
+	// The default bandwidth of the endpoint connection. Valid values: `100` to `10240`. Unit: Mbit/s. When `serviceResourceType` is `slb`, this field can be read from the remote API. When `serviceResourceType` is `nlb`, `alb`, or `gwlb`, this field can be configured but is not returned by the remote API.
 	ConnectBandwidth *int `pulumi:"connectBandwidth"`
-	// The time when the endpoint service was created.
+	// (String) The time when the endpoint service was created.
 	CreateTime *string `pulumi:"createTime"`
 	// Specifies whether to perform only a dry run, without performing the actual request.
 	DryRun *bool `pulumi:"dryRun"`
@@ -151,42 +151,42 @@ type vpcEndpointServiceState struct {
 	// - `Endpoint`: the service consumer.
 	// - `EndpointService`: the service provider.
 	Payer *string `pulumi:"payer"`
-	// The ID of the region to which the endpoint service belongs.
+	// (String) The ID of the region to which the endpoint service belongs.
 	RegionId *string `pulumi:"regionId"`
 	// The resource group ID.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// The service resources to associate with the endpoint service when it is created. A maximum of 10 service resources can be specified at creation. See `resource` below. This argument manages the full lifecycle of the associated service resources; do not use it together with the standalone `privatelink.VpcEndpointServiceResource` resource for the same endpoint service, as the two would conflict.
 	Resources []VpcEndpointServiceResourceType `pulumi:"resources"`
-	// The service state of the endpoint service.
+	// (String) The service state of the endpoint service.
 	ServiceBusinessStatus *string `pulumi:"serviceBusinessStatus"`
 	// The description of the endpoint service.
 	ServiceDescription *string `pulumi:"serviceDescription"`
-	// The domain name of the endpoint service.
+	// (String) The domain name of the endpoint service.
 	ServiceDomain *string `pulumi:"serviceDomain"`
 	// The service resource type. Value:
 	ServiceResourceType *string `pulumi:"serviceResourceType"`
 	// Specifies whether to enable IPv6 for the endpoint service. Valid values:
 	ServiceSupportIpv6 *bool `pulumi:"serviceSupportIpv6"`
-	// The state of the endpoint service.
+	// (String) The state of the endpoint service.
 	Status *string `pulumi:"status"`
 	// The list of remote region IDs that are supported by the endpoint service.
 	SupportedRegionLists []string `pulumi:"supportedRegionLists"`
 	// The list of tags.
 	Tags map[string]string `pulumi:"tags"`
-	// The name of the endpoint service.
+	// (String) The name of the endpoint service.
 	VpcEndpointServiceName *string `pulumi:"vpcEndpointServiceName"`
 	// Specifies whether to first resolve the domain name of the nearest endpoint that is associated with the endpoint service. Valid values:
 	ZoneAffinityEnabled *bool `pulumi:"zoneAffinityEnabled"`
 }
 
 type VpcEndpointServiceState struct {
-	// The IP address version.
+	// The IP address version. Valid values: `IPv4`, `IPv6`, `DualStack`.
 	AddressIpVersion pulumi.StringPtrInput
 	// Indicates whether the endpoint service automatically accepts endpoint connection requests. Valid values:
 	AutoAcceptConnection pulumi.BoolPtrInput
-	// The default bandwidth of the endpoint connection. Valid values: 100 to 10240. Unit: Mbit/s. When `serviceResourceType` is `slb`, this field can be read from the remote API. When `serviceResourceType` is `nlb`, `alb`, or `gwlb`, this field can be configured but is not returned by the remote API.
+	// The default bandwidth of the endpoint connection. Valid values: `100` to `10240`. Unit: Mbit/s. When `serviceResourceType` is `slb`, this field can be read from the remote API. When `serviceResourceType` is `nlb`, `alb`, or `gwlb`, this field can be configured but is not returned by the remote API.
 	ConnectBandwidth pulumi.IntPtrInput
-	// The time when the endpoint service was created.
+	// (String) The time when the endpoint service was created.
 	CreateTime pulumi.StringPtrInput
 	// Specifies whether to perform only a dry run, without performing the actual request.
 	DryRun pulumi.BoolPtrInput
@@ -194,29 +194,29 @@ type VpcEndpointServiceState struct {
 	// - `Endpoint`: the service consumer.
 	// - `EndpointService`: the service provider.
 	Payer pulumi.StringPtrInput
-	// The ID of the region to which the endpoint service belongs.
+	// (String) The ID of the region to which the endpoint service belongs.
 	RegionId pulumi.StringPtrInput
 	// The resource group ID.
 	ResourceGroupId pulumi.StringPtrInput
 	// The service resources to associate with the endpoint service when it is created. A maximum of 10 service resources can be specified at creation. See `resource` below. This argument manages the full lifecycle of the associated service resources; do not use it together with the standalone `privatelink.VpcEndpointServiceResource` resource for the same endpoint service, as the two would conflict.
 	Resources VpcEndpointServiceResourceTypeArrayInput
-	// The service state of the endpoint service.
+	// (String) The service state of the endpoint service.
 	ServiceBusinessStatus pulumi.StringPtrInput
 	// The description of the endpoint service.
 	ServiceDescription pulumi.StringPtrInput
-	// The domain name of the endpoint service.
+	// (String) The domain name of the endpoint service.
 	ServiceDomain pulumi.StringPtrInput
 	// The service resource type. Value:
 	ServiceResourceType pulumi.StringPtrInput
 	// Specifies whether to enable IPv6 for the endpoint service. Valid values:
 	ServiceSupportIpv6 pulumi.BoolPtrInput
-	// The state of the endpoint service.
+	// (String) The state of the endpoint service.
 	Status pulumi.StringPtrInput
 	// The list of remote region IDs that are supported by the endpoint service.
 	SupportedRegionLists pulumi.StringArrayInput
 	// The list of tags.
 	Tags pulumi.StringMapInput
-	// The name of the endpoint service.
+	// (String) The name of the endpoint service.
 	VpcEndpointServiceName pulumi.StringPtrInput
 	// Specifies whether to first resolve the domain name of the nearest endpoint that is associated with the endpoint service. Valid values:
 	ZoneAffinityEnabled pulumi.BoolPtrInput
@@ -233,11 +233,11 @@ func VpcEndpointServiceExists(ctx *pulumi.Context,
 }
 
 type vpcEndpointServiceArgs struct {
-	// The IP address version.
+	// The IP address version. Valid values: `IPv4`, `IPv6`, `DualStack`.
 	AddressIpVersion *string `pulumi:"addressIpVersion"`
 	// Indicates whether the endpoint service automatically accepts endpoint connection requests. Valid values:
 	AutoAcceptConnection *bool `pulumi:"autoAcceptConnection"`
-	// The default bandwidth of the endpoint connection. Valid values: 100 to 10240. Unit: Mbit/s. When `serviceResourceType` is `slb`, this field can be read from the remote API. When `serviceResourceType` is `nlb`, `alb`, or `gwlb`, this field can be configured but is not returned by the remote API.
+	// The default bandwidth of the endpoint connection. Valid values: `100` to `10240`. Unit: Mbit/s. When `serviceResourceType` is `slb`, this field can be read from the remote API. When `serviceResourceType` is `nlb`, `alb`, or `gwlb`, this field can be configured but is not returned by the remote API.
 	ConnectBandwidth *int `pulumi:"connectBandwidth"`
 	// Specifies whether to perform only a dry run, without performing the actual request.
 	DryRun *bool `pulumi:"dryRun"`
@@ -265,11 +265,11 @@ type vpcEndpointServiceArgs struct {
 
 // The set of arguments for constructing a VpcEndpointService resource.
 type VpcEndpointServiceArgs struct {
-	// The IP address version.
+	// The IP address version. Valid values: `IPv4`, `IPv6`, `DualStack`.
 	AddressIpVersion pulumi.StringPtrInput
 	// Indicates whether the endpoint service automatically accepts endpoint connection requests. Valid values:
 	AutoAcceptConnection pulumi.BoolPtrInput
-	// The default bandwidth of the endpoint connection. Valid values: 100 to 10240. Unit: Mbit/s. When `serviceResourceType` is `slb`, this field can be read from the remote API. When `serviceResourceType` is `nlb`, `alb`, or `gwlb`, this field can be configured but is not returned by the remote API.
+	// The default bandwidth of the endpoint connection. Valid values: `100` to `10240`. Unit: Mbit/s. When `serviceResourceType` is `slb`, this field can be read from the remote API. When `serviceResourceType` is `nlb`, `alb`, or `gwlb`, this field can be configured but is not returned by the remote API.
 	ConnectBandwidth pulumi.IntPtrInput
 	// Specifies whether to perform only a dry run, without performing the actual request.
 	DryRun pulumi.BoolPtrInput
@@ -382,7 +382,7 @@ func (o VpcEndpointServiceOutput) ToVpcEndpointServiceOutputWithContext(ctx cont
 	return o
 }
 
-// The IP address version.
+// The IP address version. Valid values: `IPv4`, `IPv6`, `DualStack`.
 func (o VpcEndpointServiceOutput) AddressIpVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *VpcEndpointService) pulumi.StringOutput { return v.AddressIpVersion }).(pulumi.StringOutput)
 }
@@ -392,12 +392,12 @@ func (o VpcEndpointServiceOutput) AutoAcceptConnection() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *VpcEndpointService) pulumi.BoolPtrOutput { return v.AutoAcceptConnection }).(pulumi.BoolPtrOutput)
 }
 
-// The default bandwidth of the endpoint connection. Valid values: 100 to 10240. Unit: Mbit/s. When `serviceResourceType` is `slb`, this field can be read from the remote API. When `serviceResourceType` is `nlb`, `alb`, or `gwlb`, this field can be configured but is not returned by the remote API.
+// The default bandwidth of the endpoint connection. Valid values: `100` to `10240`. Unit: Mbit/s. When `serviceResourceType` is `slb`, this field can be read from the remote API. When `serviceResourceType` is `nlb`, `alb`, or `gwlb`, this field can be configured but is not returned by the remote API.
 func (o VpcEndpointServiceOutput) ConnectBandwidth() pulumi.IntOutput {
 	return o.ApplyT(func(v *VpcEndpointService) pulumi.IntOutput { return v.ConnectBandwidth }).(pulumi.IntOutput)
 }
 
-// The time when the endpoint service was created.
+// (String) The time when the endpoint service was created.
 func (o VpcEndpointServiceOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *VpcEndpointService) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -414,7 +414,7 @@ func (o VpcEndpointServiceOutput) Payer() pulumi.StringOutput {
 	return o.ApplyT(func(v *VpcEndpointService) pulumi.StringOutput { return v.Payer }).(pulumi.StringOutput)
 }
 
-// The ID of the region to which the endpoint service belongs.
+// (String) The ID of the region to which the endpoint service belongs.
 func (o VpcEndpointServiceOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *VpcEndpointService) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }
@@ -429,7 +429,7 @@ func (o VpcEndpointServiceOutput) Resources() VpcEndpointServiceResourceTypeArra
 	return o.ApplyT(func(v *VpcEndpointService) VpcEndpointServiceResourceTypeArrayOutput { return v.Resources }).(VpcEndpointServiceResourceTypeArrayOutput)
 }
 
-// The service state of the endpoint service.
+// (String) The service state of the endpoint service.
 func (o VpcEndpointServiceOutput) ServiceBusinessStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v *VpcEndpointService) pulumi.StringOutput { return v.ServiceBusinessStatus }).(pulumi.StringOutput)
 }
@@ -439,7 +439,7 @@ func (o VpcEndpointServiceOutput) ServiceDescription() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *VpcEndpointService) pulumi.StringPtrOutput { return v.ServiceDescription }).(pulumi.StringPtrOutput)
 }
 
-// The domain name of the endpoint service.
+// (String) The domain name of the endpoint service.
 func (o VpcEndpointServiceOutput) ServiceDomain() pulumi.StringOutput {
 	return o.ApplyT(func(v *VpcEndpointService) pulumi.StringOutput { return v.ServiceDomain }).(pulumi.StringOutput)
 }
@@ -454,7 +454,7 @@ func (o VpcEndpointServiceOutput) ServiceSupportIpv6() pulumi.BoolOutput {
 	return o.ApplyT(func(v *VpcEndpointService) pulumi.BoolOutput { return v.ServiceSupportIpv6 }).(pulumi.BoolOutput)
 }
 
-// The state of the endpoint service.
+// (String) The state of the endpoint service.
 func (o VpcEndpointServiceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *VpcEndpointService) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
@@ -469,7 +469,7 @@ func (o VpcEndpointServiceOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *VpcEndpointService) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The name of the endpoint service.
+// (String) The name of the endpoint service.
 func (o VpcEndpointServiceOutput) VpcEndpointServiceName() pulumi.StringOutput {
 	return o.ApplyT(func(v *VpcEndpointService) pulumi.StringOutput { return v.VpcEndpointServiceName }).(pulumi.StringOutput)
 }

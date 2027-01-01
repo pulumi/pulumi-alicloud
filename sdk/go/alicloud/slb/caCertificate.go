@@ -37,27 +37,29 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := slb.NewCaCertificate(ctx, "foo", &slb.CaCertificateArgs{
-//				CaCertificateName: pulumi.String("tf-testAccSlbCACertificate"),
+//				CaCertificateName: pulumi.String("tf-exampleSlbCACertificate"),
 //				CaCertificate: pulumi.String(`-----BEGIN CERTIFICATE-----
 //
-// MIIDRjCCAq+gAwIBAgIJAJn3ox4K13PoMA0GCSqGSIb3DQEBBQUAMHYxCzAJBgNV
-// BAYTAkNOMQswCQYDVQQIEwJCSjELMAkGA1UEBxMCQkoxDDAKBgNVBAoTA0FMSTEP
-// MA0GA1UECxMGQUxJWVVOMQ0wCwYDVQQDEwR0ZXN0MR8wHQYJKoZIhvcNAQkBFhB0
-// ZXN0QGhvdG1haWwuY29tMB4XDTE0MTEyNDA2MDQyNVoXDTI0MTEyMTA2MDQyNVow
-// djELMAkGA1UEBhMCQ04xCzAJBgNVBAgTAkJKMQswCQYDVQQHEwJCSjEMMAoGA1UE
-// ChMDQUxJMQ8wDQYDVQQLEwZBTElZVU4xDTALBgNVBAMTBHRlc3QxHzAdBgkqhkiG
-// 9w0BCQEWEHRlc3RAaG90bWFpbC5jb20wgZ8wDQYJKoZIhvcNAQEBBQADgY0AMIGJ
-// AoGBAM7SS3e9+Nj0HKAsRuIDNSsS3UK6b+62YQb2uuhKrp1HMrOx61WSDR2qkAnB
-// coG00Uz38EE+9DLYNUVQBK7aSgLP5M1Ak4wr4GqGyCgjejzzh3DshUzLCCy2rook
-// KOyRTlPX+Q5l7rE1fcSNzgepcae5i2sE1XXXzLRIDIvQxcspAgMBAAGjgdswgdgw
-// HQYDVR0OBBYEFBdy+OuMsvbkV7R14f0OyoLoh2z4MIGoBgNVHSMEgaAwgZ2AFBdy
-// +OuMsvbkV7R14f0OyoLoh2z4oXqkeDB2MQswCQYDVQQGEwJDTjELMAkGA1UECBMC
-// QkoxCzAJBgNVBAcTAkJKMQwwCgYDVQQKEwNBTEkxDzANBgNVBAsTBkFMSVlVTjEN
-// MAsGA1UEAxMEdGVzdDEfMB0GCSqGSIb3DQEJARYQdGVzdEBob3RtYWlsLmNvbYIJ
-// AJn3ox4K13PoMAwGA1UdEwQFMAMBAf8wDQYJKoZIhvcNAQEFBQADgYEAY7KOsnyT
-// cQzfhiiG7ASjiPakw5wXoycHt5GCvLG5htp2TKVzgv9QTliA3gtfv6oV4zRZx7X1
-// Ofi6hVgErtHaXJheuPVeW6eAW8mHBoEfvDAfU3y9waYrtUevSl07643bzKL6v+Qd
-// DUBTxOAvSYfXTtI90EAxEG/bJJyOm5LqoiA=
+// MIIDqjCCApKgAwIBAgIUVb/BVEMwkWhkXYtaaiBwgbEN0HwwDQYJKoZIhvcNAQEL
+// BQAwdTELMAkGA1UEBhMCQ04xEDAOBgNVBAgMB0JlaWppbmcxEDAOBgNVBAcMB0Jl
+// aWppbmcxEDAOBgNVBAoMB0V4YW1wbGUxEjAQBgNVBAsMCVRlcnJhZm9ybTEcMBoG
+// A1UEAwwTc2xiLWNhLWV4YW1wbGUudGVzdDAeFw0yNjEyMDEwODIzMTRaFw0zNjEx
+// MjgwODIzMTRaMHUxCzAJBgNVBAYTAkNOMRAwDgYDVQQIDAdCZWlqaW5nMRAwDgYD
+// VQQHDAdCZWlqaW5nMRAwDgYDVQQKDAdFeGFtcGxlMRIwEAYDVQQLDAlUZXJyYWZv
+// cm0xHDAaBgNVBAMME3NsYi1jYS1leGFtcGxlLnRlc3QwggEiMA0GCSqGSIb3DQEB
+// AQUAA4IBDwAwggEKAoIBAQCj9ihos8jS1sidCihZO6DZHTPWbwp+vtrwCUA6nQZC
+// SyuWhex1k/eCnpP2Z/LCoMy/+/RNWi7R4WH+sCLPs+bf9v1kLwXRxfCshzHjVzh9
+// 0LVfvFnGJ5Jx6eVZVtzojB+ux2NgsoT5CkXqwj+jGs0Le8v+nVk7fAl7VR+yqVaC
+// uPhSJ/DPHX0D67Nt4B5DLk2uFcrRBPoAILZI9qIvRh1OFk8OjBt3lBuEX6abpOmD
+// jJ4+ZJPp6fWl0J239nPwz0jYywQQRSH4FLQItCYRi5kGnVdelhHwk7XBczFBlGAM
+// sHAJbRIjAGsfUwMOsY9OOhG7OuS6Tebceu3Pyafzv4DtAgMBAAGjMjAwMB0GA1Ud
+// DgQWBBQC5OzNL9oZz1H1cZGvyvHwYt6qxjAPBgNVHRMBAf8EBTADAQH/MA0GCSqG
+// SIb3DQEBCwUAA4IBAQADaY9caDA6ya8LfHbQkTwDD4U3n0upxkRYQNNEQQuhHgr+
+// MDJAudHfCCsotIRA8R4MPDqUYH2FDwp+dKH2V80/T1JkuKRAVXGYy1ZPLjaz3YPC
+// skWtkSNMcUmfOfYHDNuczFhlwHSmVRX7EqyFxW7QcXr75MTxiNyxXOxZIhBxjx/y
+// Q1moU5tk+xfxZHJA5p3cL/W00JW7sYSFCyIXes57g45lhiF9/1FoJWwcHdashqSO
+// vRJJG9qwaOp++CKkC2ps0wG5rOh6Am2tfLXczwtxc96m1b3PBWFneJqklugIzkq6
+// 2GTBVOwcxJxxDV89MCOKumR650Z3LQNRwZgHYPZQ
 // -----END CERTIFICATE-----`),
 //
 //			})
@@ -70,7 +72,58 @@ import (
 //
 // ```
 //
-// * using CA certificate file
+// * using CA certificate content with a heredoc
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/slb"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := slb.NewCaCertificate(ctx, "foo-heredoc", &slb.CaCertificateArgs{
+//				CaCertificateName: pulumi.String("tf-exampleSlbCACertificate"),
+//				CaCertificate: pulumi.String(`-----BEGIN CERTIFICATE-----
+//
+// MIIDqjCCApKgAwIBAgIUVb/BVEMwkWhkXYtaaiBwgbEN0HwwDQYJKoZIhvcNAQEL
+// BQAwdTELMAkGA1UEBhMCQ04xEDAOBgNVBAgMB0JlaWppbmcxEDAOBgNVBAcMB0Jl
+// aWppbmcxEDAOBgNVBAoMB0V4YW1wbGUxEjAQBgNVBAsMCVRlcnJhZm9ybTEcMBoG
+// A1UEAwwTc2xiLWNhLWV4YW1wbGUudGVzdDAeFw0yNjEyMDEwODIzMTRaFw0zNjEx
+// MjgwODIzMTRaMHUxCzAJBgNVBAYTAkNOMRAwDgYDVQQIDAdCZWlqaW5nMRAwDgYD
+// VQQHDAdCZWlqaW5nMRAwDgYDVQQKDAdFeGFtcGxlMRIwEAYDVQQLDAlUZXJyYWZv
+// cm0xHDAaBgNVBAMME3NsYi1jYS1leGFtcGxlLnRlc3QwggEiMA0GCSqGSIb3DQEB
+// AQUAA4IBDwAwggEKAoIBAQCj9ihos8jS1sidCihZO6DZHTPWbwp+vtrwCUA6nQZC
+// SyuWhex1k/eCnpP2Z/LCoMy/+/RNWi7R4WH+sCLPs+bf9v1kLwXRxfCshzHjVzh9
+// 0LVfvFnGJ5Jx6eVZVtzojB+ux2NgsoT5CkXqwj+jGs0Le8v+nVk7fAl7VR+yqVaC
+// uPhSJ/DPHX0D67Nt4B5DLk2uFcrRBPoAILZI9qIvRh1OFk8OjBt3lBuEX6abpOmD
+// jJ4+ZJPp6fWl0J239nPwz0jYywQQRSH4FLQItCYRi5kGnVdelhHwk7XBczFBlGAM
+// sHAJbRIjAGsfUwMOsY9OOhG7OuS6Tebceu3Pyafzv4DtAgMBAAGjMjAwMB0GA1Ud
+// DgQWBBQC5OzNL9oZz1H1cZGvyvHwYt6qxjAPBgNVHRMBAf8EBTADAQH/MA0GCSqG
+// SIb3DQEBCwUAA4IBAQADaY9caDA6ya8LfHbQkTwDD4U3n0upxkRYQNNEQQuhHgr+
+// MDJAudHfCCsotIRA8R4MPDqUYH2FDwp+dKH2V80/T1JkuKRAVXGYy1ZPLjaz3YPC
+// skWtkSNMcUmfOfYHDNuczFhlwHSmVRX7EqyFxW7QcXr75MTxiNyxXOxZIhBxjx/y
+// Q1moU5tk+xfxZHJA5p3cL/W00JW7sYSFCyIXes57g45lhiF9/1FoJWwcHdashqSO
+// vRJJG9qwaOp++CKkC2ps0wG5rOh6Am2tfLXczwtxc96m1b3PBWFneJqklugIzkq6
+// 2GTBVOwcxJxxDV89MCOKumR650Z3LQNRwZgHYPZQ
+// -----END CERTIFICATE-----
+// `),
+//
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// 📚 Need more examples? VIEW MORE EXAMPLES
 //
 // ## Import
 //
@@ -90,7 +143,7 @@ type CaCertificate struct {
 	//
 	// Deprecated: Field 'name' has been deprecated from provider version 1.123.1. New field 'ca_certificate_name' instead
 	Name pulumi.StringOutput `pulumi:"name"`
-	// The Id of resource group which the slbCa certificate belongs.
+	// The Id of resource group which the `slbCa` certificate belongs.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -137,7 +190,7 @@ type caCertificateState struct {
 	//
 	// Deprecated: Field 'name' has been deprecated from provider version 1.123.1. New field 'ca_certificate_name' instead
 	Name *string `pulumi:"name"`
-	// The Id of resource group which the slbCa certificate belongs.
+	// The Id of resource group which the `slbCa` certificate belongs.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
@@ -152,7 +205,7 @@ type CaCertificateState struct {
 	//
 	// Deprecated: Field 'name' has been deprecated from provider version 1.123.1. New field 'ca_certificate_name' instead
 	Name pulumi.StringPtrInput
-	// The Id of resource group which the slbCa certificate belongs.
+	// The Id of resource group which the `slbCa` certificate belongs.
 	ResourceGroupId pulumi.StringPtrInput
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput
@@ -177,7 +230,7 @@ type caCertificateArgs struct {
 	//
 	// Deprecated: Field 'name' has been deprecated from provider version 1.123.1. New field 'ca_certificate_name' instead
 	Name *string `pulumi:"name"`
-	// The Id of resource group which the slbCa certificate belongs.
+	// The Id of resource group which the `slbCa` certificate belongs.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
@@ -193,7 +246,7 @@ type CaCertificateArgs struct {
 	//
 	// Deprecated: Field 'name' has been deprecated from provider version 1.123.1. New field 'ca_certificate_name' instead
 	Name pulumi.StringPtrInput
-	// The Id of resource group which the slbCa certificate belongs.
+	// The Id of resource group which the `slbCa` certificate belongs.
 	ResourceGroupId pulumi.StringPtrInput
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput
@@ -303,7 +356,7 @@ func (o CaCertificateOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *CaCertificate) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// The Id of resource group which the slbCa certificate belongs.
+// The Id of resource group which the `slbCa` certificate belongs.
 func (o CaCertificateOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *CaCertificate) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
 }

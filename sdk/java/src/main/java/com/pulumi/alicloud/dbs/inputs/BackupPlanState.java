@@ -123,14 +123,14 @@ public final class BackupPlanState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The retention time of backup data. Valid values: 0 to 1825. Default value: 730 days.
+     * The retention time of backup data. Valid values: `0` to `1825`. Default value: `730` days.
      * 
      */
     @Import(name="backupRetentionPeriod")
     private @Nullable Output<Integer> backupRetentionPeriod;
 
     /**
-     * @return The retention time of backup data. Valid values: 0 to 1825. Default value: 730 days.
+     * @return The retention time of backup data. Valid values: `0` to `1825`. Default value: `730` days.
      * 
      */
     public Optional<Output<Integer>> backupRetentionPeriod() {
@@ -796,7 +796,7 @@ public final class BackupPlanState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param backupRetentionPeriod The retention time of backup data. Valid values: 0 to 1825. Default value: 730 days.
+         * @param backupRetentionPeriod The retention time of backup data. Valid values: `0` to `1825`. Default value: `730` days.
          * 
          * @return builder
          * 
@@ -807,7 +807,7 @@ public final class BackupPlanState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param backupRetentionPeriod The retention time of backup data. Valid values: 0 to 1825. Default value: 730 days.
+         * @param backupRetentionPeriod The retention time of backup data. Valid values: `0` to `1825`. Default value: `730` days.
          * 
          * @return builder
          * 

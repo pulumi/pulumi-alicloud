@@ -37,7 +37,7 @@ class RewriteUrlRuleArgs:
         :param pulumi.Input[_builtins.str] rewrite_query_string_type: Query string rewrite type. Value range:
         :param pulumi.Input[_builtins.str] rewrite_uri_type: URI rewrite type. Value range:
         :param pulumi.Input[_builtins.str] rule: The rule execution order prioritizes lower numerical values. It is only applicable when setting or modifying the order of individual rule configurations.
-        :param pulumi.Input[_builtins.str] rule_enable: Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
+        :param pulumi.Input[_builtins.str] rule_enable: Rule switch. When adding global configuration, this parameter does not need to be set. Value range: Valid values: `on`, `off`.
                ‒ on: open.
                ‒ off: close.
         :param pulumi.Input[_builtins.str] rule_name: Rule name. When adding global configuration, this parameter does not need to be set.
@@ -129,7 +129,7 @@ class RewriteUrlRuleArgs:
     @pulumi.getter(name="ruleEnable")
     def rule_enable(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
+        Rule switch. When adding global configuration, this parameter does not need to be set. Value range: Valid values: `on`, `off`.
         ‒ on: open.
         ‒ off: close.
         """
@@ -205,12 +205,12 @@ class _RewriteUrlRuleState:
         """
         Input properties used for looking up and filtering RewriteUrlRule resources.
 
-        :param pulumi.Input[_builtins.int] config_id: ConfigId
+        :param pulumi.Input[_builtins.int] config_id: (Int) ConfigId
         :param pulumi.Input[_builtins.str] query_string: The desired query string to which you want to rewrite the query string in the original request.
         :param pulumi.Input[_builtins.str] rewrite_query_string_type: Query string rewrite type. Value range:
         :param pulumi.Input[_builtins.str] rewrite_uri_type: URI rewrite type. Value range:
         :param pulumi.Input[_builtins.str] rule: The rule execution order prioritizes lower numerical values. It is only applicable when setting or modifying the order of individual rule configurations.
-        :param pulumi.Input[_builtins.str] rule_enable: Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
+        :param pulumi.Input[_builtins.str] rule_enable: Rule switch. When adding global configuration, this parameter does not need to be set. Value range: Valid values: `on`, `off`.
                ‒ on: open.
                ‒ off: close.
         :param pulumi.Input[_builtins.str] rule_name: Rule name. When adding global configuration, this parameter does not need to be set.
@@ -246,7 +246,7 @@ class _RewriteUrlRuleState:
     @pulumi.getter(name="configId")
     def config_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        ConfigId
+        (Int) ConfigId
         """
         return pulumi.get(self, "config_id")
 
@@ -306,7 +306,7 @@ class _RewriteUrlRuleState:
     @pulumi.getter(name="ruleEnable")
     def rule_enable(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
+        Rule switch. When adding global configuration, this parameter does not need to be set. Value range: Valid values: `on`, `off`.
         ‒ on: open.
         ‒ off: close.
         """
@@ -459,7 +459,7 @@ class RewriteUrlRule(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] rewrite_query_string_type: Query string rewrite type. Value range:
         :param pulumi.Input[_builtins.str] rewrite_uri_type: URI rewrite type. Value range:
         :param pulumi.Input[_builtins.str] rule: The rule execution order prioritizes lower numerical values. It is only applicable when setting or modifying the order of individual rule configurations.
-        :param pulumi.Input[_builtins.str] rule_enable: Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
+        :param pulumi.Input[_builtins.str] rule_enable: Rule switch. When adding global configuration, this parameter does not need to be set. Value range: Valid values: `on`, `off`.
                ‒ on: open.
                ‒ off: close.
         :param pulumi.Input[_builtins.str] rule_name: Rule name. When adding global configuration, this parameter does not need to be set.
@@ -608,12 +608,12 @@ class RewriteUrlRule(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.int] config_id: ConfigId
+        :param pulumi.Input[_builtins.int] config_id: (Int) ConfigId
         :param pulumi.Input[_builtins.str] query_string: The desired query string to which you want to rewrite the query string in the original request.
         :param pulumi.Input[_builtins.str] rewrite_query_string_type: Query string rewrite type. Value range:
         :param pulumi.Input[_builtins.str] rewrite_uri_type: URI rewrite type. Value range:
         :param pulumi.Input[_builtins.str] rule: The rule execution order prioritizes lower numerical values. It is only applicable when setting or modifying the order of individual rule configurations.
-        :param pulumi.Input[_builtins.str] rule_enable: Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
+        :param pulumi.Input[_builtins.str] rule_enable: Rule switch. When adding global configuration, this parameter does not need to be set. Value range: Valid values: `on`, `off`.
                ‒ on: open.
                ‒ off: close.
         :param pulumi.Input[_builtins.str] rule_name: Rule name. When adding global configuration, this parameter does not need to be set.
@@ -671,7 +671,7 @@ class RewriteUrlRule(pulumi.CustomResource):
     @pulumi.getter(name="configId")
     def config_id(self) -> pulumi.Output[_builtins.int]:
         """
-        ConfigId
+        (Int) ConfigId
         """
         return pulumi.get(self, "config_id")
 
@@ -711,7 +711,7 @@ class RewriteUrlRule(pulumi.CustomResource):
     @pulumi.getter(name="ruleEnable")
     def rule_enable(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
+        Rule switch. When adding global configuration, this parameter does not need to be set. Value range: Valid values: `on`, `off`.
         ‒ on: open.
         ‒ off: close.
         """

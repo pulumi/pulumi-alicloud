@@ -106,7 +106,7 @@ class _LoginProfileState:
         """
         Input properties used for looking up and filtering LoginProfile resources.
 
-        :param pulumi.Input[_builtins.str] create_time: Creation time.
+        :param pulumi.Input[_builtins.str] create_time: (String) Creation time.
         :param pulumi.Input[_builtins.bool] mfa_bind_required: Specifies whether to forcefully enable multi-factor authentication (MFA) for the RAM user. Valid values:
                - true: forcefully enables MFA for the RAM user. The RAM user must bind an MFA device upon the next logon.
                - false (default): does not forcefully enable MFA for the RAM user.
@@ -131,7 +131,7 @@ class _LoginProfileState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Creation time.
+        (String) Creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -355,7 +355,7 @@ class LoginProfile(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: Creation time.
+        :param pulumi.Input[_builtins.str] create_time: (String) Creation time.
         :param pulumi.Input[_builtins.bool] mfa_bind_required: Specifies whether to forcefully enable multi-factor authentication (MFA) for the RAM user. Valid values:
                - true: forcefully enables MFA for the RAM user. The RAM user must bind an MFA device upon the next logon.
                - false (default): does not forcefully enable MFA for the RAM user.
@@ -396,7 +396,7 @@ class LoginProfile(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        Creation time.
+        (String) Creation time.
         """
         return pulumi.get(self, "create_time")
 

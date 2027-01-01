@@ -64,14 +64,14 @@ public final class TransitRouterCidrState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The ID of the CIDR block.
+     * (String) The ID of the CIDR block.
      * 
      */
     @Import(name="transitRouterCidrId")
     private @Nullable Output<String> transitRouterCidrId;
 
     /**
-     * @return The ID of the CIDR block.
+     * @return (String) The ID of the CIDR block.
      * 
      */
     public Optional<Output<String>> transitRouterCidrId() {
@@ -205,7 +205,7 @@ public final class TransitRouterCidrState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param transitRouterCidrId The ID of the CIDR block.
+         * @param transitRouterCidrId (String) The ID of the CIDR block.
          * 
          * @return builder
          * 
@@ -216,7 +216,7 @@ public final class TransitRouterCidrState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param transitRouterCidrId The ID of the CIDR block.
+         * @param transitRouterCidrId (String) The ID of the CIDR block.
          * 
          * @return builder
          * 

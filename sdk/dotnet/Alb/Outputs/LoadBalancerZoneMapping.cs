@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Alb.Outputs
     public sealed class LoadBalancerZoneMapping
     {
         /// <summary>
-        /// An IP address of the IPv4 type.
+        /// (String) An IP address of the IPv4 type.
         /// </summary>
         public readonly string? Address;
         /// <summary>
@@ -22,7 +22,7 @@ namespace Pulumi.AliCloud.Alb.Outputs
         /// </summary>
         public readonly string? AllocationId;
         /// <summary>
-        /// The type of the EIP instance.
+        /// The type of the EIP instance. Valid values: `Common`, `Anycast`. When omitted during creation, the API default `Common` is used. For an existing or imported load balancer, omitting this field keeps the current state value; the provider populates the attribute from the API response during read, and the value can be empty when the response omits the EIP type (for example, an Intranet load balancer).
         /// </summary>
         public readonly string? EipType;
         /// <summary>
@@ -30,7 +30,7 @@ namespace Pulumi.AliCloud.Alb.Outputs
         /// </summary>
         public readonly string? IntranetAddress;
         /// <summary>
-        /// An IP address of the IPv6 type.
+        /// (String) An IP address of the IPv6 type.
         /// </summary>
         public readonly string? Ipv6Address;
         /// <summary>

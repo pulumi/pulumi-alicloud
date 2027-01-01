@@ -17,54 +17,74 @@ namespace Pulumi.AliCloud.Gpdb.Outputs
         /// Instance availability zone.
         /// </summary>
         public readonly string AvailabilityZone;
+        /// <summary>
+        /// (String) The billing method of the instance.
+        /// </summary>
         public readonly string ChargeType;
         /// <summary>
-        /// The connection string of the instance.
+        /// (String) The endpoint of the instance.
         /// </summary>
         public readonly string ConnectionString;
         /// <summary>
-        /// The number of CPU cores of the computing node. Unit: Core.
+        /// (String) The number of CPU cores of the computing node. Unit: Core.
         /// </summary>
         public readonly string CpuCores;
         /// <summary>
-        /// The time when the instance was created. The time is in the YYYY-MM-DDThh:mm:ssZ format, such as 2011-05-30T12:11:4Z.
+        /// (String) The time when the instance was created. The time is in the YYYY-MM-DDThh:mm:ssZ format, such as 2011-05-30T12:11:4Z.
         /// </summary>
         public readonly string CreateTime;
+        /// <summary>
+        /// (String) The time when the instance was created.
+        /// </summary>
         public readonly string CreationTime;
         /// <summary>
-        /// The db instance category. Valid values: `HighAvailability`, `Basic`.
+        /// (String) The db instance category. Valid values: `HighAvailability`, `Basic`.
         /// </summary>
         public readonly string DbInstanceCategory;
         /// <summary>
-        /// The db instance class.
+        /// (String) The db instance class.
         /// </summary>
         public readonly string DbInstanceClass;
         /// <summary>
-        /// The db instance id.
+        /// (String) The db instance id.
         /// </summary>
         public readonly string DbInstanceId;
         /// <summary>
-        /// The db instance mode. Valid values: `StorageElastic`, `Serverless`, `Classic`.
+        /// (String) The db instance mode. Valid values: `StorageElastic`, `Serverless`, `Classic`.
         /// </summary>
         public readonly string DbInstanceMode;
+        /// <summary>
+        /// (String) The network interface type of the instance. Valid values: `0` (public network), `1` (internal network), `2` (VPC).
+        /// </summary>
+        public readonly string DbInstanceNetType;
         /// <summary>
         /// The description of the instance.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The database engine used by the instance.
+        /// (String) The database engine used by the instance.
         /// </summary>
         public readonly string Engine;
         /// <summary>
-        /// The version of the database engine used by the instance.
+        /// (String) The version of the database engine used by the instance.
         /// </summary>
         public readonly string EngineVersion;
         /// <summary>
-        /// The ID of the db Instance.
+        /// (String) The expiration time of the instance. The time is in the YYYY-MM-DDThh:mm:ssZ format. This parameter is empty for pay-as-you-go instances.
+        /// </summary>
+        public readonly string ExpireTime;
+        /// <summary>
+        /// (String) The ID of the db Instance.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The network type of the instance.
+        /// (String) The deployment type of the instance.
+        /// </summary>
+        public readonly string InstanceDeployType;
+        /// <summary>
+        /// The network type of the instance. Supported values:
+        /// - `VPC`: Virtual Private Cloud.
+        /// - `Classic`: Classic network.
         /// </summary>
         public readonly string InstanceNetworkType;
         /// <summary>
@@ -72,31 +92,39 @@ namespace Pulumi.AliCloud.Gpdb.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetInstancesInstanceIpWhitelistResult> IpWhitelists;
         /// <summary>
-        /// The end time of the maintenance window for the instance.
+        /// (String) The lock mode of the instance. Valid values: `Unlock`, `ManualLock`, `LockByExpiration`, `LockByRestoration`, `LockByDiskQuota`, `LockReadInstanceByDiskQuota`.
+        /// </summary>
+        public readonly string LockMode;
+        /// <summary>
+        /// (String) The reason why the instance is locked.
+        /// </summary>
+        public readonly string LockReason;
+        /// <summary>
+        /// (String) The end time of the maintenance window for the instance.
         /// </summary>
         public readonly string MaintainEndTime;
         /// <summary>
-        /// The start time of the maintenance window for the instance.
+        /// (String) The start time of the maintenance window for the instance.
         /// </summary>
         public readonly string MaintainStartTime;
         /// <summary>
-        /// The number of Master nodes. Valid values: 1 to 2. if it is not filled in, the default value is 1 Master node.
+        /// (String) The number of Master nodes. Valid values: `1` to `2`. if it is not filled in, the default value is 1 Master node.
         /// </summary>
         public readonly string MasterNodeNum;
         /// <summary>
-        /// The memory size of the compute node.
+        /// (String) The memory size of the compute node.
         /// </summary>
         public readonly string MemorySize;
         /// <summary>
-        /// The billing method of the instance. Valid values: `Subscription`, `PayAsYouGo`.
+        /// (String) The billing method of the instance. Valid values: `Subscription`, `PayAsYouGo`.
         /// </summary>
         public readonly string PaymentType;
         /// <summary>
-        /// Region ID the instance belongs to.
+        /// (String) Region ID the instance belongs to.
         /// </summary>
         public readonly string RegionId;
         /// <summary>
-        /// Calculate the number of nodes. The value range of the high-availability version of the storage elastic mode is 4 to 512, and the value must be a multiple of 4. The value range of the basic version of the storage elastic mode is 2 to 512, and the value must be a multiple of 2. The-Serverless version has a value range of 2 to 512. The value must be a multiple of 2.
+        /// (String) Calculate the number of nodes. The value range of the high-availability version of the storage elastic mode is 4 to 512, and the value must be a multiple of 4. The value range of the basic version of the storage elastic mode is 2 to 512, and the value must be a multiple of 2. The-Serverless version has a value range of 2 to 512. The value must be a multiple of 2.
         /// </summary>
         public readonly string SegNodeNum;
         /// <summary>
@@ -104,27 +132,27 @@ namespace Pulumi.AliCloud.Gpdb.Outputs
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The storage capacity. Unit: GB. Value: `50` to `4000`.
+        /// (Int) The storage capacity. Unit: GB. Value: `50` to `4000`.
         /// </summary>
         public readonly int StorageSize;
         /// <summary>
-        /// The type of disks. Valid values: `CloudEssd`, `CloudEfficiency`.
+        /// (String) The type of disks. Valid values: `CloudEssd`, `CloudEfficiency`.
         /// </summary>
         public readonly string StorageType;
         /// <summary>
-        /// The tags of the instance.
+        /// A mapping of tags to assign to the resource.
         /// </summary>
         public readonly ImmutableDictionary<string, string> Tags;
         /// <summary>
-        /// The ID of the VPC。.
+        /// (String) The ID of the VPC.
         /// </summary>
         public readonly string VpcId;
         /// <summary>
-        /// The vswitch id.
+        /// Used to retrieve instances belong to specified `Vswitch` resources.
         /// </summary>
         public readonly string VswitchId;
         /// <summary>
-        /// The zone ID of the instance.
+        /// (String) The zone ID of the instance.
         /// </summary>
         public readonly string ZoneId;
 
@@ -150,17 +178,27 @@ namespace Pulumi.AliCloud.Gpdb.Outputs
 
             string dbInstanceMode,
 
+            string dbInstanceNetType,
+
             string description,
 
             string engine,
 
             string engineVersion,
 
+            string expireTime,
+
             string id,
+
+            string instanceDeployType,
 
             string instanceNetworkType,
 
             ImmutableArray<Outputs.GetInstancesInstanceIpWhitelistResult> ipWhitelists,
+
+            string lockMode,
+
+            string lockReason,
 
             string maintainEndTime,
 
@@ -200,12 +238,17 @@ namespace Pulumi.AliCloud.Gpdb.Outputs
             DbInstanceClass = dbInstanceClass;
             DbInstanceId = dbInstanceId;
             DbInstanceMode = dbInstanceMode;
+            DbInstanceNetType = dbInstanceNetType;
             Description = description;
             Engine = engine;
             EngineVersion = engineVersion;
+            ExpireTime = expireTime;
             Id = id;
+            InstanceDeployType = instanceDeployType;
             InstanceNetworkType = instanceNetworkType;
             IpWhitelists = ipWhitelists;
+            LockMode = lockMode;
+            LockReason = lockReason;
             MaintainEndTime = maintainEndTime;
             MaintainStartTime = maintainStartTime;
             MasterNodeNum = masterNodeNum;

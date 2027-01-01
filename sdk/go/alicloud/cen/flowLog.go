@@ -35,23 +35,29 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			// Create a cen flowlog resource and use it to publish a route entry pointing to an ECS.
+//			// Create a flow log for a CEN Enterprise Edition transit router and store its logs in an SLS project and Logstore.
 //			_default, err := cen.NewInstance(ctx, "default", &cen.InstanceArgs{
-//				Name: pulumi.String("my-cen"),
+//				CenInstanceName: pulumi.String("my-cen"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			defaultTransitRouter, err := cen.NewTransitRouter(ctx, "default", &cen.TransitRouterArgs{
+//				CenId: _default.ID(),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			defaultProject, err := log.NewProject(ctx, "default", &log.ProjectArgs{
-//				Name:        pulumi.String("sls-for-flowlog"),
+//				ProjectName: pulumi.String("sls-for-flowlog"),
 //				Description: pulumi.String("create by terraform"),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			defaultStore, err := log.NewStore(ctx, "default", &log.StoreArgs{
-//				Project:            defaultProject.Name,
-//				Name:               pulumi.String("sls-for-flowlog"),
+//				ProjectName:        defaultProject.ProjectName,
+//				LogstoreName:       pulumi.String("sls-for-flowlog"),
 //				RetentionPeriod:    pulumi.Int(3650),
 //				ShardCount:         pulumi.Int(3),
 //				AutoSplit:          pulumi.Bool(true),
@@ -62,10 +68,13 @@ import (
 //				return err
 //			}
 //			_, err = cen.NewFlowLog(ctx, "default", &cen.FlowLogArgs{
-//				FlowLogName:  pulumi.String("my-flowlog"),
-//				CenId:        _default.ID(),
-//				ProjectName:  defaultProject.Name,
-//				LogStoreName: defaultStore.Name,
+//				FlowLogName:     pulumi.String("my-flowlog"),
+//				CenId:           _default.ID(),
+//				TransitRouterId: defaultTransitRouter.TransitRouterId,
+//				ProjectName:     defaultProject.ProjectName,
+//				LogStoreName:    defaultStore.LogstoreName,
+//				Interval:        pulumi.Int(600),
+//				LogFormatString: pulumi.String("${srcaddr}${dstaddr}${bytes}"),
 //			})
 //			if err != nil {
 //				return err
@@ -75,6 +84,8 @@ import (
 //	}
 //
 // ```
+//
+// The example sets `logFormatString` to record only the `srcaddr`, `dstaddr` and `bytes` fields. If you set this argument, the value must start with `${srcaddr}${dstaddr}${bytes}`, and you can append more fields after this prefix. If you omit the argument, the flow log records all default fields, but the provider reads the server-side value back into state; because the argument is ForceNew, the resulting difference on a later plan would replace the flow log. Set the argument explicitly, as the example does, to avoid that. Each placeholder in this value must be written as `$${...}`.
 //
 // 📚 Need more examples? VIEW MORE EXAMPLES
 //
@@ -90,13 +101,13 @@ type FlowLog struct {
 
 	// cen id
 	CenId pulumi.StringOutput `pulumi:"cenId"`
-	// CreateTime
+	// (String) CreateTime
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The description of the flowlog.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
 	// The name of the flowlog.
 	FlowLogName pulumi.StringPtrOutput `pulumi:"flowLogName"`
-	// The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or **600 * *. Default value: **600 * *.
+	// The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or `600`. The default value is `600`.
 	Interval pulumi.IntPtrOutput `pulumi:"interval"`
 	// Log Format
 	LogFormatString pulumi.StringPtrOutput `pulumi:"logFormatString"`
@@ -104,11 +115,11 @@ type FlowLog struct {
 	LogStoreName pulumi.StringOutput `pulumi:"logStoreName"`
 	// The Project that stores the flowlog.
 	ProjectName pulumi.StringOutput `pulumi:"projectName"`
-	// region id
+	// (String) region id
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
 	// The status of the flow log. Valid values:
 	// - `Active`: started.
-	// - `InActive`: not started.
+	// - `Inactive`: not started.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The tag of the resource
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -161,13 +172,13 @@ func GetFlowLog(ctx *pulumi.Context,
 type flowLogState struct {
 	// cen id
 	CenId *string `pulumi:"cenId"`
-	// CreateTime
+	// (String) CreateTime
 	CreateTime *string `pulumi:"createTime"`
 	// The description of the flowlog.
 	Description *string `pulumi:"description"`
 	// The name of the flowlog.
 	FlowLogName *string `pulumi:"flowLogName"`
-	// The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or **600 * *. Default value: **600 * *.
+	// The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or `600`. The default value is `600`.
 	Interval *int `pulumi:"interval"`
 	// Log Format
 	LogFormatString *string `pulumi:"logFormatString"`
@@ -175,11 +186,11 @@ type flowLogState struct {
 	LogStoreName *string `pulumi:"logStoreName"`
 	// The Project that stores the flowlog.
 	ProjectName *string `pulumi:"projectName"`
-	// region id
+	// (String) region id
 	RegionId *string `pulumi:"regionId"`
 	// The status of the flow log. Valid values:
 	// - `Active`: started.
-	// - `InActive`: not started.
+	// - `Inactive`: not started.
 	Status *string `pulumi:"status"`
 	// The tag of the resource
 	Tags map[string]string `pulumi:"tags"`
@@ -194,13 +205,13 @@ type flowLogState struct {
 type FlowLogState struct {
 	// cen id
 	CenId pulumi.StringPtrInput
-	// CreateTime
+	// (String) CreateTime
 	CreateTime pulumi.StringPtrInput
 	// The description of the flowlog.
 	Description pulumi.StringPtrInput
 	// The name of the flowlog.
 	FlowLogName pulumi.StringPtrInput
-	// The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or **600 * *. Default value: **600 * *.
+	// The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or `600`. The default value is `600`.
 	Interval pulumi.IntPtrInput
 	// Log Format
 	LogFormatString pulumi.StringPtrInput
@@ -208,11 +219,11 @@ type FlowLogState struct {
 	LogStoreName pulumi.StringPtrInput
 	// The Project that stores the flowlog.
 	ProjectName pulumi.StringPtrInput
-	// region id
+	// (String) region id
 	RegionId pulumi.StringPtrInput
 	// The status of the flow log. Valid values:
 	// - `Active`: started.
-	// - `InActive`: not started.
+	// - `Inactive`: not started.
 	Status pulumi.StringPtrInput
 	// The tag of the resource
 	Tags pulumi.StringMapInput
@@ -241,7 +252,7 @@ type flowLogArgs struct {
 	Description *string `pulumi:"description"`
 	// The name of the flowlog.
 	FlowLogName *string `pulumi:"flowLogName"`
-	// The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or **600 * *. Default value: **600 * *.
+	// The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or `600`. The default value is `600`.
 	Interval *int `pulumi:"interval"`
 	// Log Format
 	LogFormatString *string `pulumi:"logFormatString"`
@@ -251,7 +262,7 @@ type flowLogArgs struct {
 	ProjectName string `pulumi:"projectName"`
 	// The status of the flow log. Valid values:
 	// - `Active`: started.
-	// - `InActive`: not started.
+	// - `Inactive`: not started.
 	Status *string `pulumi:"status"`
 	// The tag of the resource
 	Tags map[string]string `pulumi:"tags"`
@@ -271,7 +282,7 @@ type FlowLogArgs struct {
 	Description pulumi.StringPtrInput
 	// The name of the flowlog.
 	FlowLogName pulumi.StringPtrInput
-	// The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or **600 * *. Default value: **600 * *.
+	// The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or `600`. The default value is `600`.
 	Interval pulumi.IntPtrInput
 	// Log Format
 	LogFormatString pulumi.StringPtrInput
@@ -281,7 +292,7 @@ type FlowLogArgs struct {
 	ProjectName pulumi.StringInput
 	// The status of the flow log. Valid values:
 	// - `Active`: started.
-	// - `InActive`: not started.
+	// - `Inactive`: not started.
 	Status pulumi.StringPtrInput
 	// The tag of the resource
 	Tags pulumi.StringMapInput
@@ -385,7 +396,7 @@ func (o FlowLogOutput) CenId() pulumi.StringOutput {
 	return o.ApplyT(func(v *FlowLog) pulumi.StringOutput { return v.CenId }).(pulumi.StringOutput)
 }
 
-// CreateTime
+// (String) CreateTime
 func (o FlowLogOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *FlowLog) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -400,7 +411,7 @@ func (o FlowLogOutput) FlowLogName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *FlowLog) pulumi.StringPtrOutput { return v.FlowLogName }).(pulumi.StringPtrOutput)
 }
 
-// The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or **600 * *. Default value: **600 * *.
+// The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or `600`. The default value is `600`.
 func (o FlowLogOutput) Interval() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *FlowLog) pulumi.IntPtrOutput { return v.Interval }).(pulumi.IntPtrOutput)
 }
@@ -420,14 +431,14 @@ func (o FlowLogOutput) ProjectName() pulumi.StringOutput {
 	return o.ApplyT(func(v *FlowLog) pulumi.StringOutput { return v.ProjectName }).(pulumi.StringOutput)
 }
 
-// region id
+// (String) region id
 func (o FlowLogOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *FlowLog) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }
 
 // The status of the flow log. Valid values:
 // - `Active`: started.
-// - `InActive`: not started.
+// - `Inactive`: not started.
 func (o FlowLogOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *FlowLog) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

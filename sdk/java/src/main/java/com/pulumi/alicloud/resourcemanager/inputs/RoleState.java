@@ -17,14 +17,14 @@ public final class RoleState extends com.pulumi.resources.ResourceArgs {
     public static final RoleState Empty = new RoleState();
 
     /**
-     * The resource descriptor of the role.
+     * (String) The resource descriptor of the role.
      * 
      */
     @Import(name="arn")
     private @Nullable Output<String> arn;
 
     /**
-     * @return The resource descriptor of the role.
+     * @return (String) The resource descriptor of the role.
      * 
      */
     public Optional<Output<String>> arn() {
@@ -62,14 +62,14 @@ public final class RoleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Role maximum session time. Valid values: [3600-43200]. Default to `3600`.
+     * Role maximum session time. Valid values: `3600-43200`. Default to `3600`.
      * 
      */
     @Import(name="maxSessionDuration")
     private @Nullable Output<Integer> maxSessionDuration;
 
     /**
-     * @return Role maximum session time. Valid values: [3600-43200]. Default to `3600`.
+     * @return Role maximum session time. Valid values: `3600-43200`. Default to `3600`.
      * 
      */
     public Optional<Output<Integer>> maxSessionDuration() {
@@ -77,14 +77,14 @@ public final class RoleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * This ID of Resource Manager role. The value is set to `roleName`.
+     * (String) This ID of Resource Manager role. The value is set to `roleName`.
      * 
      */
     @Import(name="roleId")
     private @Nullable Output<String> roleId;
 
     /**
-     * @return This ID of Resource Manager role. The value is set to `roleName`.
+     * @return (String) This ID of Resource Manager role. The value is set to `roleName`.
      * 
      */
     public Optional<Output<String>> roleId() {
@@ -93,10 +93,6 @@ public final class RoleState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * Role Name. The length is 1 ~ 64 characters, which can include English letters, numbers, dots &#34;.&#34; and dashes &#34;-&#34;.
-     * _
-     * _## Attributes Reference
-     * 
-     * The following attributes are exported:
      * 
      */
     @Import(name="roleName")
@@ -104,10 +100,6 @@ public final class RoleState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return Role Name. The length is 1 ~ 64 characters, which can include English letters, numbers, dots &#34;.&#34; and dashes &#34;-&#34;.
-     * _
-     * _## Attributes Reference
-     * 
-     * The following attributes are exported:
      * 
      */
     public Optional<Output<String>> roleName() {
@@ -115,14 +107,14 @@ public final class RoleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Role update time.
+     * (String) Role update time.
      * 
      */
     @Import(name="updateDate")
     private @Nullable Output<String> updateDate;
 
     /**
-     * @return Role update time.
+     * @return (String) Role update time.
      * 
      */
     public Optional<Output<String>> updateDate() {
@@ -160,7 +152,7 @@ public final class RoleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param arn The resource descriptor of the role.
+         * @param arn (String) The resource descriptor of the role.
          * 
          * @return builder
          * 
@@ -171,7 +163,7 @@ public final class RoleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param arn The resource descriptor of the role.
+         * @param arn (String) The resource descriptor of the role.
          * 
          * @return builder
          * 
@@ -223,7 +215,7 @@ public final class RoleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param maxSessionDuration Role maximum session time. Valid values: [3600-43200]. Default to `3600`.
+         * @param maxSessionDuration Role maximum session time. Valid values: `3600-43200`. Default to `3600`.
          * 
          * @return builder
          * 
@@ -234,7 +226,7 @@ public final class RoleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param maxSessionDuration Role maximum session time. Valid values: [3600-43200]. Default to `3600`.
+         * @param maxSessionDuration Role maximum session time. Valid values: `3600-43200`. Default to `3600`.
          * 
          * @return builder
          * 
@@ -244,7 +236,7 @@ public final class RoleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param roleId This ID of Resource Manager role. The value is set to `roleName`.
+         * @param roleId (String) This ID of Resource Manager role. The value is set to `roleName`.
          * 
          * @return builder
          * 
@@ -255,7 +247,7 @@ public final class RoleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param roleId This ID of Resource Manager role. The value is set to `roleName`.
+         * @param roleId (String) This ID of Resource Manager role. The value is set to `roleName`.
          * 
          * @return builder
          * 
@@ -266,10 +258,6 @@ public final class RoleState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param roleName Role Name. The length is 1 ~ 64 characters, which can include English letters, numbers, dots &#34;.&#34; and dashes &#34;-&#34;.
-         * _
-         * _## Attributes Reference
-         * 
-         * The following attributes are exported:
          * 
          * @return builder
          * 
@@ -281,10 +269,6 @@ public final class RoleState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param roleName Role Name. The length is 1 ~ 64 characters, which can include English letters, numbers, dots &#34;.&#34; and dashes &#34;-&#34;.
-         * _
-         * _## Attributes Reference
-         * 
-         * The following attributes are exported:
          * 
          * @return builder
          * 
@@ -294,7 +278,7 @@ public final class RoleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param updateDate Role update time.
+         * @param updateDate (String) Role update time.
          * 
          * @return builder
          * 
@@ -305,7 +289,7 @@ public final class RoleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param updateDate Role update time.
+         * @param updateDate (String) Role update time.
          * 
          * @return builder
          * 

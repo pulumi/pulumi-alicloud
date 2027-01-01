@@ -75,7 +75,7 @@ class GetInstancesResult:
     @pulumi.getter
     def instances(self) -> Sequence['outputs.GetInstancesInstanceResult']:
         """
-        A list of Amqp Instances. Each element contains the following attributes:
+        A list of Amqp Instances.
         """
         return pulumi.get(self, "instances")
 
@@ -88,7 +88,7 @@ class GetInstancesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Instance names.
+        (List) A list of Instance names.
         """
         return pulumi.get(self, "names")
 
@@ -101,7 +101,7 @@ class GetInstancesResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the instance.
+        (String) The status of the instance.
         """
         return pulumi.get(self, "status")
 

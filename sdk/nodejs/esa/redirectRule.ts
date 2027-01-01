@@ -104,7 +104,7 @@ export class RedirectRule extends pulumi.CustomResource {
     }
 
     /**
-     * Config Id
+     * (Int) Config Id
      */
     declare public /*out*/ readonly configId: pulumi.Output<number>;
     /**
@@ -137,7 +137,7 @@ export class RedirectRule extends pulumi.CustomResource {
      */
     declare public readonly siteId: pulumi.Output<string>;
     /**
-     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
      */
     declare public readonly siteVersion: pulumi.Output<number | undefined>;
     /**
@@ -156,8 +156,6 @@ export class RedirectRule extends pulumi.CustomResource {
     declare public readonly targetUrl: pulumi.Output<string>;
     /**
      * The redirection type. Value range:
-     * - static: static mode.
-     * - dynamic: dynamic mode.
      */
     declare public readonly type: pulumi.Output<string>;
 
@@ -224,7 +222,7 @@ export class RedirectRule extends pulumi.CustomResource {
  */
 export interface RedirectRuleState {
     /**
-     * Config Id
+     * (Int) Config Id
      */
     configId?: pulumi.Input<number | undefined>;
     /**
@@ -257,7 +255,7 @@ export interface RedirectRuleState {
      */
     siteId?: pulumi.Input<string | undefined>;
     /**
-     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
      */
     siteVersion?: pulumi.Input<number | undefined>;
     /**
@@ -276,8 +274,6 @@ export interface RedirectRuleState {
     targetUrl?: pulumi.Input<string | undefined>;
     /**
      * The redirection type. Value range:
-     * - static: static mode.
-     * - dynamic: dynamic mode.
      */
     type?: pulumi.Input<string | undefined>;
 }
@@ -316,7 +312,7 @@ export interface RedirectRuleArgs {
      */
     siteId: pulumi.Input<string>;
     /**
-     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
      */
     siteVersion?: pulumi.Input<number | undefined>;
     /**
@@ -335,8 +331,6 @@ export interface RedirectRuleArgs {
     targetUrl: pulumi.Input<string>;
     /**
      * The redirection type. Value range:
-     * - static: static mode.
-     * - dynamic: dynamic mode.
      */
     type: pulumi.Input<string>;
 }

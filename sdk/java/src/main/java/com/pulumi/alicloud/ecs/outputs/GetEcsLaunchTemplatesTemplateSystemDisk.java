@@ -13,86 +13,86 @@ import java.util.Objects;
 @CustomType
 public final class GetEcsLaunchTemplatesTemplateSystemDisk {
     /**
-     * @return The category of the system disk.
+     * @return (String) The category of the system disk.
      * 
      */
     private String category;
     /**
-     * @return Specifies whether to release the system disk when the instance is released.
+     * @return (Bool) Specifies whether to release the system disk when the instance is released.
      * 
      */
     private Boolean deleteWithInstance;
     /**
-     * @return System disk description.
+     * @return (String) System disk description.
      * 
      */
     private String description;
     /**
-     * @return The Iops.
+     * @return (String) The Iops.
      * 
      */
     private String iops;
     /**
-     * @return System disk name.
+     * @return (String) System disk name.
      * 
      */
     private String name;
     /**
-     * @return The performance level of the ESSD used as the system disk.
+     * @return (String) The performance level of the ESSD used as the system disk.
      * 
      */
     private String performanceLevel;
     /**
-     * @return Size of the system disk, measured in GB.
+     * @return (Int) Size of the system disk, measured in GB.
      * 
      */
     private Integer size;
 
     private GetEcsLaunchTemplatesTemplateSystemDisk() {}
     /**
-     * @return The category of the system disk.
+     * @return (String) The category of the system disk.
      * 
      */
     public String category() {
         return this.category;
     }
     /**
-     * @return Specifies whether to release the system disk when the instance is released.
+     * @return (Bool) Specifies whether to release the system disk when the instance is released.
      * 
      */
     public Boolean deleteWithInstance() {
         return this.deleteWithInstance;
     }
     /**
-     * @return System disk description.
+     * @return (String) System disk description.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The Iops.
+     * @return (String) The Iops.
      * 
      */
     public String iops() {
         return this.iops;
     }
     /**
-     * @return System disk name.
+     * @return (String) System disk name.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return The performance level of the ESSD used as the system disk.
+     * @return (String) The performance level of the ESSD used as the system disk.
      * 
      */
     public String performanceLevel() {
         return this.performanceLevel;
     }
     /**
-     * @return Size of the system disk, measured in GB.
+     * @return (Int) Size of the system disk, measured in GB.
      * 
      */
     public Integer size() {

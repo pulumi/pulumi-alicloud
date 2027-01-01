@@ -64,7 +64,7 @@ class GetDdosCooDomainResourcesResult:
     @pulumi.getter(name="instanceIds")
     def instance_ids(self) -> Optional[Sequence[_builtins.str]]:
         """
-        A list ID of instance that you want to associate.
+        (List) A list ID of instance that you want to associate.
         """
         return pulumi.get(self, "instance_ids")
 
@@ -82,7 +82,7 @@ class GetDdosCooDomainResourcesResult:
     @pulumi.getter
     def resources(self) -> Sequence['outputs.GetDdosCooDomainResourcesResourceResult']:
         """
-        A list of Ddoscoo Domain Resources. Each element contains the following attributes:
+        A list of Ddoscoo Domain Resources.
         """
         return pulumi.get(self, "resources")
 
@@ -127,7 +127,7 @@ def get_ddos_coo_domain_resources(ids: Optional[Sequence[_builtins.str]] = None,
     :param Sequence[_builtins.str] ids: A list of Domain Resource IDs.
     :param Sequence[_builtins.str] instance_ids: A ID list of Ddoscoo instance.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str query_domain_pattern: Match the pattern.
+    :param _builtins.str query_domain_pattern: Match the pattern. Valid values: `fuzzy`, `exact`.
     """
     __args__ = dict()
     __args__['ids'] = ids
@@ -170,7 +170,7 @@ def get_ddos_coo_domain_resources_output(ids: pulumi.Input[Optional[Sequence[pul
     :param Sequence[_builtins.str] ids: A list of Domain Resource IDs.
     :param Sequence[_builtins.str] instance_ids: A ID list of Ddoscoo instance.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str query_domain_pattern: Match the pattern.
+    :param _builtins.str query_domain_pattern: Match the pattern. Valid values: `fuzzy`, `exact`.
     """
     __args__ = dict()
     __args__['ids'] = ids

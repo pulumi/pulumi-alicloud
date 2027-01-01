@@ -13,7 +13,7 @@ import (
 
 // This data source provides the Cloudauth Face Configs of the current Alibaba Cloud user.
 //
-// > **NOTE:** Available in v1.137.0+.
+// > **NOTE:** Available since v1.137.0+.
 //
 // ## Example Usage
 //
@@ -67,7 +67,7 @@ func GetFaceConfigs(ctx *pulumi.Context, args *GetFaceConfigsArgs, opts ...pulum
 type GetFaceConfigsArgs struct {
 	// A list of Face Config IDs.
 	Ids []string `pulumi:"ids"`
-	// A regex string to filter results by biz_name.
+	// A regex string to filter results by `bizName`.
 	NameRegex *string `pulumi:"nameRegex"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
@@ -75,11 +75,13 @@ type GetFaceConfigsArgs struct {
 
 // A collection of values returned by getFaceConfigs.
 type GetFaceConfigsResult struct {
+	// A list of Cloudauth Face Configs.
 	Configs []GetFaceConfigsConfig `pulumi:"configs"`
 	// The provider-assigned unique ID for this managed resource.
-	Id         string   `pulumi:"id"`
-	Ids        []string `pulumi:"ids"`
-	NameRegex  *string  `pulumi:"nameRegex"`
+	Id        string   `pulumi:"id"`
+	Ids       []string `pulumi:"ids"`
+	NameRegex *string  `pulumi:"nameRegex"`
+	// (List) A list of Face Config names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
 }
@@ -93,7 +95,7 @@ func GetFaceConfigsOutput(ctx *pulumi.Context, args GetFaceConfigsOutputArgs, op
 type GetFaceConfigsOutputArgs struct {
 	// A list of Face Config IDs.
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
-	// A regex string to filter results by biz_name.
+	// A regex string to filter results by `bizName`.
 	NameRegex pulumi.StringPtrInput `pulumi:"nameRegex"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
@@ -118,6 +120,7 @@ func (o GetFaceConfigsResultOutput) ToGetFaceConfigsResultOutputWithContext(ctx 
 	return o
 }
 
+// A list of Cloudauth Face Configs.
 func (o GetFaceConfigsResultOutput) Configs() GetFaceConfigsConfigArrayOutput {
 	return o.ApplyT(func(v GetFaceConfigsResult) []GetFaceConfigsConfig { return v.Configs }).(GetFaceConfigsConfigArrayOutput)
 }
@@ -135,6 +138,7 @@ func (o GetFaceConfigsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetFaceConfigsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
+// (List) A list of Face Config names.
 func (o GetFaceConfigsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetFaceConfigsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }

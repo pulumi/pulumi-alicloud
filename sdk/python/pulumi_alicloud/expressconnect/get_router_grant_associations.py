@@ -60,7 +60,7 @@ class GetRouterGrantAssociationsResult:
     @pulumi.getter
     def associations(self) -> Sequence['outputs.GetRouterGrantAssociationsAssociationResult']:
         """
-        A list of Grant Associations. Each element contains the following attributes:
+        A list of Grant Associations.
         """
         return pulumi.get(self, "associations")
 
@@ -73,7 +73,7 @@ class GetRouterGrantAssociationsResult:
     @pulumi.getter(name="ecrId")
     def ecr_id(self) -> _builtins.str:
         """
-        The ID of the Express Connect Router instance.
+        (String) The ID of the Express Connect Router instance.
         """
         return pulumi.get(self, "ecr_id")
 
@@ -94,7 +94,7 @@ class GetRouterGrantAssociationsResult:
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the authorized instance.
+        (String) The ID of the authorized instance.
         """
         return pulumi.get(self, "instance_id")
 
@@ -102,7 +102,7 @@ class GetRouterGrantAssociationsResult:
     @pulumi.getter(name="instanceRegionId")
     def instance_region_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the region to which the authorized instance belongs.
+        (String) The ID of the region to which the authorized instance belongs.
         """
         return pulumi.get(self, "instance_region_id")
 
@@ -110,7 +110,7 @@ class GetRouterGrantAssociationsResult:
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> Optional[_builtins.str]:
         """
-        The type of the network instance.
+        (String) The type of the network instance.
         """
         return pulumi.get(self, "instance_type")
 

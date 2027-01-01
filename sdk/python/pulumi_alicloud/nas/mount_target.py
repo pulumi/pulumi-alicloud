@@ -35,11 +35,13 @@ class MountTargetArgs:
         :param pulumi.Input[_builtins.bool] dual_stack: Whether to create an IPv6 mount point.
                
                Value:
-               - true: create
-               - false (default): not created
+               
+               * true: create
+               * false (default): not created
                
                > **NOTE:**  currently, only extreme NAS supports IPv6 function in various regions in mainland China, and IPv6 function needs to be turned on for this file system.
-        :param pulumi.Input[_builtins.str] network_type: Network type.
+        :param pulumi.Input[_builtins.str] network_type: Network type. Supported values:
+               - `Vpc`: Virtual Private Cloud.
         :param pulumi.Input[_builtins.str] security_group_id: The ID of the security group.
         :param pulumi.Input[_builtins.str] status: The current status of the Mount point, including Active and Inactive, can be used to mount the file system only when the status is Active.
         :param pulumi.Input[_builtins.str] vpc_id: VPC ID.
@@ -92,8 +94,9 @@ class MountTargetArgs:
         Whether to create an IPv6 mount point.
 
         Value:
-        - true: create
-        - false (default): not created
+
+        * true: create
+        * false (default): not created
 
         > **NOTE:**  currently, only extreme NAS supports IPv6 function in various regions in mainland China, and IPv6 function needs to be turned on for this file system.
         """
@@ -107,7 +110,8 @@ class MountTargetArgs:
     @pulumi.getter(name="networkType")
     def network_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Network type.
+        Network type. Supported values:
+        - `Vpc`: Virtual Private Cloud.
         """
         return pulumi.get(self, "network_type")
 
@@ -183,13 +187,15 @@ class _MountTargetState:
         :param pulumi.Input[_builtins.bool] dual_stack: Whether to create an IPv6 mount point.
                
                Value:
-               - true: create
-               - false (default): not created
+               
+               * true: create
+               * false (default): not created
                
                > **NOTE:**  currently, only extreme NAS supports IPv6 function in various regions in mainland China, and IPv6 function needs to be turned on for this file system.
         :param pulumi.Input[_builtins.str] file_system_id: The ID of the file system.
-        :param pulumi.Input[_builtins.str] mount_target_domain: The domain name of the Mount point.
-        :param pulumi.Input[_builtins.str] network_type: Network type.
+        :param pulumi.Input[_builtins.str] mount_target_domain: (String) The domain name of the Mount point.
+        :param pulumi.Input[_builtins.str] network_type: Network type. Supported values:
+               - `Vpc`: Virtual Private Cloud.
         :param pulumi.Input[_builtins.str] security_group_id: The ID of the security group.
         :param pulumi.Input[_builtins.str] status: The current status of the Mount point, including Active and Inactive, can be used to mount the file system only when the status is Active.
         :param pulumi.Input[_builtins.str] vpc_id: VPC ID.
@@ -233,8 +239,9 @@ class _MountTargetState:
         Whether to create an IPv6 mount point.
 
         Value:
-        - true: create
-        - false (default): not created
+
+        * true: create
+        * false (default): not created
 
         > **NOTE:**  currently, only extreme NAS supports IPv6 function in various regions in mainland China, and IPv6 function needs to be turned on for this file system.
         """
@@ -260,7 +267,7 @@ class _MountTargetState:
     @pulumi.getter(name="mountTargetDomain")
     def mount_target_domain(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The domain name of the Mount point.
+        (String) The domain name of the Mount point.
         """
         return pulumi.get(self, "mount_target_domain")
 
@@ -272,7 +279,8 @@ class _MountTargetState:
     @pulumi.getter(name="networkType")
     def network_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Network type.
+        Network type. Supported values:
+        - `Vpc`: Virtual Private Cloud.
         """
         return pulumi.get(self, "network_type")
 
@@ -408,12 +416,14 @@ class MountTarget(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] dual_stack: Whether to create an IPv6 mount point.
                
                Value:
-               - true: create
-               - false (default): not created
+               
+               * true: create
+               * false (default): not created
                
                > **NOTE:**  currently, only extreme NAS supports IPv6 function in various regions in mainland China, and IPv6 function needs to be turned on for this file system.
         :param pulumi.Input[_builtins.str] file_system_id: The ID of the file system.
-        :param pulumi.Input[_builtins.str] network_type: Network type.
+        :param pulumi.Input[_builtins.str] network_type: Network type. Supported values:
+               - `Vpc`: Virtual Private Cloud.
         :param pulumi.Input[_builtins.str] security_group_id: The ID of the security group.
         :param pulumi.Input[_builtins.str] status: The current status of the Mount point, including Active and Inactive, can be used to mount the file system only when the status is Active.
         :param pulumi.Input[_builtins.str] vpc_id: VPC ID.
@@ -556,13 +566,15 @@ class MountTarget(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] dual_stack: Whether to create an IPv6 mount point.
                
                Value:
-               - true: create
-               - false (default): not created
+               
+               * true: create
+               * false (default): not created
                
                > **NOTE:**  currently, only extreme NAS supports IPv6 function in various regions in mainland China, and IPv6 function needs to be turned on for this file system.
         :param pulumi.Input[_builtins.str] file_system_id: The ID of the file system.
-        :param pulumi.Input[_builtins.str] mount_target_domain: The domain name of the Mount point.
-        :param pulumi.Input[_builtins.str] network_type: Network type.
+        :param pulumi.Input[_builtins.str] mount_target_domain: (String) The domain name of the Mount point.
+        :param pulumi.Input[_builtins.str] network_type: Network type. Supported values:
+               - `Vpc`: Virtual Private Cloud.
         :param pulumi.Input[_builtins.str] security_group_id: The ID of the security group.
         :param pulumi.Input[_builtins.str] status: The current status of the Mount point, including Active and Inactive, can be used to mount the file system only when the status is Active.
         :param pulumi.Input[_builtins.str] vpc_id: VPC ID.
@@ -622,8 +634,9 @@ class MountTarget(pulumi.CustomResource):
         Whether to create an IPv6 mount point.
 
         Value:
-        - true: create
-        - false (default): not created
+
+        * true: create
+        * false (default): not created
 
         > **NOTE:**  currently, only extreme NAS supports IPv6 function in various regions in mainland China, and IPv6 function needs to be turned on for this file system.
         """
@@ -641,7 +654,7 @@ class MountTarget(pulumi.CustomResource):
     @pulumi.getter(name="mountTargetDomain")
     def mount_target_domain(self) -> pulumi.Output[_builtins.str]:
         """
-        The domain name of the Mount point.
+        (String) The domain name of the Mount point.
         """
         return pulumi.get(self, "mount_target_domain")
 
@@ -649,7 +662,8 @@ class MountTarget(pulumi.CustomResource):
     @pulumi.getter(name="networkType")
     def network_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Network type.
+        Network type. Supported values:
+        - `Vpc`: Virtual Private Cloud.
         """
         return pulumi.get(self, "network_type")
 

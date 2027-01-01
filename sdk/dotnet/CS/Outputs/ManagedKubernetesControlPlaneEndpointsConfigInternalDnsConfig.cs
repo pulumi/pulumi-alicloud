@@ -18,7 +18,7 @@ namespace Pulumi.AliCloud.CS.Outputs
         /// </summary>
         public readonly ImmutableArray<string> BindVpcs;
         /// <summary>
-        /// Whether the RRSA feature has been enabled.
+        /// (Bool) Whether the RRSA feature has been enabled.
         /// </summary>
         public readonly bool? Enabled;
 

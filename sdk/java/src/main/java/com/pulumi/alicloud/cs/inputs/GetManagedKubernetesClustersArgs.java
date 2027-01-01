@@ -48,7 +48,7 @@ public final class GetManagedKubernetesClustersArgs extends com.pulumi.resources
     }
 
     /**
-     * The path prefix of kube config. You could store kube config in a specified directory by specifying this field, like `~/.kube/managed`, then it will be named with `~/.kube/managed-clusterID-kubeconfig`. From version 1.243.0, kubeConfig will not export kubeConfig if this field is not set. Please use the attribute outputFile of new DataSource `alicloud.cs.getClusterCredential` to replace it
+     * The path prefix of kube config. You could store kube config in a specified directory by specifying this field, like `~/.kube/managed`, then it will be named with `~/.kube/managed-clusterID-kubeconfig`. From version 1.243.0, `kubeConfig` will not export `kubeConfig` if this field is not set. Please use the attribute `outputFile` of new DataSource `alicloud.cs.getClusterCredential` to replace it
      * 
      * @deprecated Field &#39;kube_config_file_prefix&#39; has been deprecated from provider version 1.243.0. From version 1.243.0, please use the attribute &#39;output_file&#39; of new DataSource &#39;alicloud_cs_cluster_credential&#39; to replace it.
      * 
@@ -58,7 +58,7 @@ public final class GetManagedKubernetesClustersArgs extends com.pulumi.resources
     private @Nullable Output<String> kubeConfigFilePrefix;
 
     /**
-     * @return The path prefix of kube config. You could store kube config in a specified directory by specifying this field, like `~/.kube/managed`, then it will be named with `~/.kube/managed-clusterID-kubeconfig`. From version 1.243.0, kubeConfig will not export kubeConfig if this field is not set. Please use the attribute outputFile of new DataSource `alicloud.cs.getClusterCredential` to replace it
+     * @return The path prefix of kube config. You could store kube config in a specified directory by specifying this field, like `~/.kube/managed`, then it will be named with `~/.kube/managed-clusterID-kubeconfig`. From version 1.243.0, `kubeConfig` will not export `kubeConfig` if this field is not set. Please use the attribute `outputFile` of new DataSource `alicloud.cs.getClusterCredential` to replace it
      * 
      * @deprecated Field &#39;kube_config_file_prefix&#39; has been deprecated from provider version 1.243.0. From version 1.243.0, please use the attribute &#39;output_file&#39; of new DataSource &#39;alicloud_cs_cluster_credential&#39; to replace it.
      * 
@@ -179,7 +179,7 @@ public final class GetManagedKubernetesClustersArgs extends com.pulumi.resources
         }
 
         /**
-         * @param kubeConfigFilePrefix The path prefix of kube config. You could store kube config in a specified directory by specifying this field, like `~/.kube/managed`, then it will be named with `~/.kube/managed-clusterID-kubeconfig`. From version 1.243.0, kubeConfig will not export kubeConfig if this field is not set. Please use the attribute outputFile of new DataSource `alicloud.cs.getClusterCredential` to replace it
+         * @param kubeConfigFilePrefix The path prefix of kube config. You could store kube config in a specified directory by specifying this field, like `~/.kube/managed`, then it will be named with `~/.kube/managed-clusterID-kubeconfig`. From version 1.243.0, `kubeConfig` will not export `kubeConfig` if this field is not set. Please use the attribute `outputFile` of new DataSource `alicloud.cs.getClusterCredential` to replace it
          * 
          * @return builder
          * 
@@ -193,7 +193,7 @@ public final class GetManagedKubernetesClustersArgs extends com.pulumi.resources
         }
 
         /**
-         * @param kubeConfigFilePrefix The path prefix of kube config. You could store kube config in a specified directory by specifying this field, like `~/.kube/managed`, then it will be named with `~/.kube/managed-clusterID-kubeconfig`. From version 1.243.0, kubeConfig will not export kubeConfig if this field is not set. Please use the attribute outputFile of new DataSource `alicloud.cs.getClusterCredential` to replace it
+         * @param kubeConfigFilePrefix The path prefix of kube config. You could store kube config in a specified directory by specifying this field, like `~/.kube/managed`, then it will be named with `~/.kube/managed-clusterID-kubeconfig`. From version 1.243.0, `kubeConfig` will not export `kubeConfig` if this field is not set. Please use the attribute `outputFile` of new DataSource `alicloud.cs.getClusterCredential` to replace it
          * 
          * @return builder
          * 

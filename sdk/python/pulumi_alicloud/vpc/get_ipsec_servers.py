@@ -70,7 +70,7 @@ class GetIpsecServersResult:
     @pulumi.getter(name="ipsecServerName")
     def ipsec_server_name(self) -> Optional[_builtins.str]:
         """
-        The name of the IPsec server.
+        (String) The name of the IPsec server.
         """
         return pulumi.get(self, "ipsec_server_name")
 
@@ -83,7 +83,7 @@ class GetIpsecServersResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Ipsec Server names.
+        (List) A list of Ipsec Server names.
         """
         return pulumi.get(self, "names")
 
@@ -96,7 +96,7 @@ class GetIpsecServersResult:
     @pulumi.getter
     def servers(self) -> Sequence['outputs.GetIpsecServersServerResult']:
         """
-        A list of Vpn Ipsec Servers. Each element contains the following attributes:
+        A list of Vpn Ipsec Servers.
         """
         return pulumi.get(self, "servers")
 
@@ -104,7 +104,7 @@ class GetIpsecServersResult:
     @pulumi.getter(name="vpnGatewayId")
     def vpn_gateway_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the VPN gateway.
+        (String) The ID of the VPN gateway.
         """
         return pulumi.get(self, "vpn_gateway_id")
 

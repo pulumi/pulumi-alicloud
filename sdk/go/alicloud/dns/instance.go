@@ -16,7 +16,7 @@ import (
 //
 // > **DEPRECATED:** This resource has been renamed to dns.AlidnsInstance from version 1.95.0.
 //
-// > **NOTE:** Available in v1.80.0+.
+// > **NOTE:** Available since v1.80.0.
 //
 // ## Example Usage
 //
@@ -66,8 +66,9 @@ type Instance struct {
 	// DNS security level. Valid values: `no`, `basic`, `advanced`.
 	DnsSecurity pulumi.StringOutput `pulumi:"dnsSecurity"`
 	// Number of domain names bound.
-	DomainNumbers pulumi.StringOutput    `pulumi:"domainNumbers"`
-	PaymentType   pulumi.StringPtrOutput `pulumi:"paymentType"`
+	DomainNumbers pulumi.StringOutput `pulumi:"domainNumbers"`
+	// The billing method of the DNS instance. Valid values: `Subscription`. Default value: `Subscription`.
+	PaymentType pulumi.StringPtrOutput `pulumi:"paymentType"`
 	// Creating a pre-paid instance, it must be set, the unit is month, please enter an integer multiple of 12 for annually paid products.
 	Period pulumi.IntPtrOutput `pulumi:"period"`
 	// Automatic renewal period, the unit is month. When setting RenewalStatus to AutoRenewal, it must be set.
@@ -76,7 +77,7 @@ type Instance struct {
 	RenewalStatus pulumi.StringOutput `pulumi:"renewalStatus"`
 	// Paid package version. Valid values: `versionPersonal`, `versionEnterpriseBasic`, `versionEnterpriseAdvanced`.
 	VersionCode pulumi.StringOutput `pulumi:"versionCode"`
-	// Paid package version name.
+	// (String) Paid package version name.
 	VersionName pulumi.StringOutput `pulumi:"versionName"`
 }
 
@@ -123,7 +124,8 @@ type instanceState struct {
 	DnsSecurity *string `pulumi:"dnsSecurity"`
 	// Number of domain names bound.
 	DomainNumbers *string `pulumi:"domainNumbers"`
-	PaymentType   *string `pulumi:"paymentType"`
+	// The billing method of the DNS instance. Valid values: `Subscription`. Default value: `Subscription`.
+	PaymentType *string `pulumi:"paymentType"`
 	// Creating a pre-paid instance, it must be set, the unit is month, please enter an integer multiple of 12 for annually paid products.
 	Period *int `pulumi:"period"`
 	// Automatic renewal period, the unit is month. When setting RenewalStatus to AutoRenewal, it must be set.
@@ -132,7 +134,7 @@ type instanceState struct {
 	RenewalStatus *string `pulumi:"renewalStatus"`
 	// Paid package version. Valid values: `versionPersonal`, `versionEnterpriseBasic`, `versionEnterpriseAdvanced`.
 	VersionCode *string `pulumi:"versionCode"`
-	// Paid package version name.
+	// (String) Paid package version name.
 	VersionName *string `pulumi:"versionName"`
 }
 
@@ -141,7 +143,8 @@ type InstanceState struct {
 	DnsSecurity pulumi.StringPtrInput
 	// Number of domain names bound.
 	DomainNumbers pulumi.StringPtrInput
-	PaymentType   pulumi.StringPtrInput
+	// The billing method of the DNS instance. Valid values: `Subscription`. Default value: `Subscription`.
+	PaymentType pulumi.StringPtrInput
 	// Creating a pre-paid instance, it must be set, the unit is month, please enter an integer multiple of 12 for annually paid products.
 	Period pulumi.IntPtrInput
 	// Automatic renewal period, the unit is month. When setting RenewalStatus to AutoRenewal, it must be set.
@@ -150,7 +153,7 @@ type InstanceState struct {
 	RenewalStatus pulumi.StringPtrInput
 	// Paid package version. Valid values: `versionPersonal`, `versionEnterpriseBasic`, `versionEnterpriseAdvanced`.
 	VersionCode pulumi.StringPtrInput
-	// Paid package version name.
+	// (String) Paid package version name.
 	VersionName pulumi.StringPtrInput
 }
 
@@ -168,8 +171,9 @@ type instanceArgs struct {
 	// DNS security level. Valid values: `no`, `basic`, `advanced`.
 	DnsSecurity string `pulumi:"dnsSecurity"`
 	// Number of domain names bound.
-	DomainNumbers string  `pulumi:"domainNumbers"`
-	PaymentType   *string `pulumi:"paymentType"`
+	DomainNumbers string `pulumi:"domainNumbers"`
+	// The billing method of the DNS instance. Valid values: `Subscription`. Default value: `Subscription`.
+	PaymentType *string `pulumi:"paymentType"`
 	// Creating a pre-paid instance, it must be set, the unit is month, please enter an integer multiple of 12 for annually paid products.
 	Period *int `pulumi:"period"`
 	// Automatic renewal period, the unit is month. When setting RenewalStatus to AutoRenewal, it must be set.
@@ -186,7 +190,8 @@ type InstanceArgs struct {
 	DnsSecurity pulumi.StringInput
 	// Number of domain names bound.
 	DomainNumbers pulumi.StringInput
-	PaymentType   pulumi.StringPtrInput
+	// The billing method of the DNS instance. Valid values: `Subscription`. Default value: `Subscription`.
+	PaymentType pulumi.StringPtrInput
 	// Creating a pre-paid instance, it must be set, the unit is month, please enter an integer multiple of 12 for annually paid products.
 	Period pulumi.IntPtrInput
 	// Automatic renewal period, the unit is month. When setting RenewalStatus to AutoRenewal, it must be set.
@@ -294,6 +299,7 @@ func (o InstanceOutput) DomainNumbers() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.DomainNumbers }).(pulumi.StringOutput)
 }
 
+// The billing method of the DNS instance. Valid values: `Subscription`. Default value: `Subscription`.
 func (o InstanceOutput) PaymentType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.PaymentType }).(pulumi.StringPtrOutput)
 }
@@ -318,7 +324,7 @@ func (o InstanceOutput) VersionCode() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.VersionCode }).(pulumi.StringOutput)
 }
 
-// Paid package version name.
+// (String) Paid package version name.
 func (o InstanceOutput) VersionName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.VersionName }).(pulumi.StringOutput)
 }

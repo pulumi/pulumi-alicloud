@@ -82,14 +82,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:graphdatabase/dbInstance:DbInstance")
 public class DbInstance extends com.pulumi.resources.CustomResource {
     /**
-     * (Available in 1.196.0+)  The connection string of the instance.
+     * (String, Available in 1.196.0+)  The connection string of the instance.
      * 
      */
     @Export(name="connectionString", refs={String.class}, tree="[0]")
     private Output<String> connectionString;
 
     /**
-     * @return (Available in 1.196.0+)  The connection string of the instance.
+     * @return (String, Available in 1.196.0+)  The connection string of the instance.
      * 
      */
     public Output<String> connectionString() {
@@ -222,28 +222,28 @@ public class DbInstance extends com.pulumi.resources.CustomResource {
         return this.paymentType;
     }
     /**
-     * (Available in 1.196.0+) The connection port of the instance.
+     * (String, Available in 1.196.0+) The connection port of the instance.
      * 
      */
     @Export(name="port", refs={String.class}, tree="[0]")
     private Output<String> port;
 
     /**
-     * @return (Available in 1.196.0+) The connection port of the instance.
+     * @return (String, Available in 1.196.0+) The connection port of the instance.
      * 
      */
     public Output<String> port() {
         return this.port;
     }
     /**
-     * Instance status. Value range: `Creating`, `Running`, `Deleting`, `Rebooting`, `DBInstanceClassChanging`, `NetAddressCreating` and `NetAddressDeleting`.
+     * (String) Instance status. Value range: `Creating`, `Running`, `Deleting`, `Rebooting`, `DBInstanceClassChanging`, `NetAddressCreating` and `NetAddressDeleting`.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Instance status. Value range: `Creating`, `Running`, `Deleting`, `Rebooting`, `DBInstanceClassChanging`, `NetAddressCreating` and `NetAddressDeleting`.
+     * @return (String) Instance status. Value range: `Creating`, `Running`, `Deleting`, `Rebooting`, `DBInstanceClassChanging`, `NetAddressCreating` and `NetAddressDeleting`.
      * 
      */
     public Output<String> status() {

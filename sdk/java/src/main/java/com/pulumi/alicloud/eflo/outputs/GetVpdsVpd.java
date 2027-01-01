@@ -11,22 +11,22 @@ import java.util.Objects;
 @CustomType
 public final class GetVpdsVpd {
     /**
-     * @return CIDR network segment
+     * @return (String) CIDR network segment
      * 
      */
     private String cidr;
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     private String createTime;
     /**
-     * @return Modification time
+     * @return (String) Modification time
      * 
      */
     private String gmtModified;
     /**
-     * @return The id of the vpd.
+     * @return (String) The id of the vpd.
      * 
      */
     private String id;
@@ -53,28 +53,28 @@ public final class GetVpdsVpd {
 
     private GetVpdsVpd() {}
     /**
-     * @return CIDR network segment
+     * @return (String) CIDR network segment
      * 
      */
     public String cidr() {
         return this.cidr;
     }
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return Modification time
+     * @return (String) Modification time
      * 
      */
     public String gmtModified() {
         return this.gmtModified;
     }
     /**
-     * @return The id of the vpd.
+     * @return (String) The id of the vpd.
      * 
      */
     public String id() {

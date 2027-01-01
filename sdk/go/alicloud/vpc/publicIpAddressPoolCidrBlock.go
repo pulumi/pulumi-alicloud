@@ -85,13 +85,14 @@ type PublicIpAddressPoolCidrBlock struct {
 	// The CIDR block.
 	CidrBlock pulumi.StringOutput `pulumi:"cidrBlock"`
 	// IP address and network segment mask. After you enter the mask, the system automatically allocates the IP address network segment. Value range: **24** to **28**.
+	//
 	// > **NOTE:**  **CidrBlock** and **CidrMask** cannot be configured at the same time. Select one of them to configure.
 	CidrMask pulumi.IntPtrOutput `pulumi:"cidrMask"`
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The ID of the VPC Public IP address pool.
 	PublicIpAddressPoolId pulumi.StringOutput `pulumi:"publicIpAddressPoolId"`
-	// The status of the VPC Public Ip Address Pool Cidr Block.
+	// (String) The status of the VPC Public Ip Address Pool Cidr Block.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -131,13 +132,14 @@ type publicIpAddressPoolCidrBlockState struct {
 	// The CIDR block.
 	CidrBlock *string `pulumi:"cidrBlock"`
 	// IP address and network segment mask. After you enter the mask, the system automatically allocates the IP address network segment. Value range: **24** to **28**.
+	//
 	// > **NOTE:**  **CidrBlock** and **CidrMask** cannot be configured at the same time. Select one of them to configure.
 	CidrMask *int `pulumi:"cidrMask"`
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime *string `pulumi:"createTime"`
 	// The ID of the VPC Public IP address pool.
 	PublicIpAddressPoolId *string `pulumi:"publicIpAddressPoolId"`
-	// The status of the VPC Public Ip Address Pool Cidr Block.
+	// (String) The status of the VPC Public Ip Address Pool Cidr Block.
 	Status *string `pulumi:"status"`
 }
 
@@ -145,13 +147,14 @@ type PublicIpAddressPoolCidrBlockState struct {
 	// The CIDR block.
 	CidrBlock pulumi.StringPtrInput
 	// IP address and network segment mask. After you enter the mask, the system automatically allocates the IP address network segment. Value range: **24** to **28**.
+	//
 	// > **NOTE:**  **CidrBlock** and **CidrMask** cannot be configured at the same time. Select one of them to configure.
 	CidrMask pulumi.IntPtrInput
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringPtrInput
 	// The ID of the VPC Public IP address pool.
 	PublicIpAddressPoolId pulumi.StringPtrInput
-	// The status of the VPC Public Ip Address Pool Cidr Block.
+	// (String) The status of the VPC Public Ip Address Pool Cidr Block.
 	Status pulumi.StringPtrInput
 }
 
@@ -169,6 +172,7 @@ type publicIpAddressPoolCidrBlockArgs struct {
 	// The CIDR block.
 	CidrBlock *string `pulumi:"cidrBlock"`
 	// IP address and network segment mask. After you enter the mask, the system automatically allocates the IP address network segment. Value range: **24** to **28**.
+	//
 	// > **NOTE:**  **CidrBlock** and **CidrMask** cannot be configured at the same time. Select one of them to configure.
 	CidrMask *int `pulumi:"cidrMask"`
 	// The ID of the VPC Public IP address pool.
@@ -180,6 +184,7 @@ type PublicIpAddressPoolCidrBlockArgs struct {
 	// The CIDR block.
 	CidrBlock pulumi.StringPtrInput
 	// IP address and network segment mask. After you enter the mask, the system automatically allocates the IP address network segment. Value range: **24** to **28**.
+	//
 	// > **NOTE:**  **CidrBlock** and **CidrMask** cannot be configured at the same time. Select one of them to configure.
 	CidrMask pulumi.IntPtrInput
 	// The ID of the VPC Public IP address pool.
@@ -279,12 +284,13 @@ func (o PublicIpAddressPoolCidrBlockOutput) CidrBlock() pulumi.StringOutput {
 }
 
 // IP address and network segment mask. After you enter the mask, the system automatically allocates the IP address network segment. Value range: **24** to **28**.
+//
 // > **NOTE:**  **CidrBlock** and **CidrMask** cannot be configured at the same time. Select one of them to configure.
 func (o PublicIpAddressPoolCidrBlockOutput) CidrMask() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *PublicIpAddressPoolCidrBlock) pulumi.IntPtrOutput { return v.CidrMask }).(pulumi.IntPtrOutput)
 }
 
-// The creation time of the resource.
+// (String) The creation time of the resource.
 func (o PublicIpAddressPoolCidrBlockOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *PublicIpAddressPoolCidrBlock) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -294,7 +300,7 @@ func (o PublicIpAddressPoolCidrBlockOutput) PublicIpAddressPoolId() pulumi.Strin
 	return o.ApplyT(func(v *PublicIpAddressPoolCidrBlock) pulumi.StringOutput { return v.PublicIpAddressPoolId }).(pulumi.StringOutput)
 }
 
-// The status of the VPC Public Ip Address Pool Cidr Block.
+// (String) The status of the VPC Public Ip Address Pool Cidr Block.
 func (o PublicIpAddressPoolCidrBlockOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *PublicIpAddressPoolCidrBlock) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

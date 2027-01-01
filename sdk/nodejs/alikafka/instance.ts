@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * Provides an AliKafka instance resource.
  *
- * For information about Kafka instance and how to use it, see [What is alikafka instance](https://www.alibabacloud.com/help/en/message-queue-for-apache-kafka/latest/api-alikafka-2019-09-16-startinstance).
+ * For information about Kafka instance and how to use it, see [CreatePostPayOrder](https://www.alibabacloud.com/help/en/apsaramq-for-kafka/cloud-message-queue-for-kafka/developer-reference/api-alikafka-2019-09-16-createpostpayorder).
  *
  * > **NOTE:** Available since v1.59.0.
  *
@@ -124,6 +124,7 @@ export class Instance extends pulumi.CustomResource {
     declare public readonly config: pulumi.Output<string>;
     /**
      * The configurations of Confluent. See `confluentConfig` below.
+     *
      * > **NOTE:** If `instanceType` is set to `alikafkaConfluent`, `confluentConfig` is required.
      */
     declare public readonly confluentConfig: pulumi.Output<outputs.alikafka.InstanceConfluentConfig>;
@@ -132,11 +133,14 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly defaultTopicPartitionNum: pulumi.Output<number>;
     /**
-     * The deployment type of the instance. **NOTE:** From version 1.161.0, this attribute supports to be updated. Valid values:
+     * The deployment type of the instance.
+     *
+     * > **NOTE:** From version 1.161.0, this attribute supports to be updated. Valid values:
      */
     declare public readonly deployType: pulumi.Output<number>;
     /**
      * The disk size of the instance. When modify this value, it only supports adjust to a greater value.
+     *
      * > **NOTE:** If `instanceType` is set to `alikafka`, `diskSize` is required.
      */
     declare public readonly diskSize: pulumi.Output<number | undefined>;
@@ -145,7 +149,7 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly diskType: pulumi.Output<number | undefined>;
     /**
-     * (Available since v1.234.0) The default endpoint of the instance in domain name mode.
+     * (String, Available since v1.234.0) The default endpoint of the instance in domain name mode.
      */
     declare public /*out*/ readonly domainEndpoint: pulumi.Output<string>;
     /**
@@ -161,15 +165,15 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly enableAutoTopic: pulumi.Output<string>;
     /**
-     * The EndPoint to access the kafka instance.
+     * (String) The EndPoint to access the kafka instance.
      */
     declare public /*out*/ readonly endPoint: pulumi.Output<string>;
     /**
-     * (Available since v1.214.1) The number of available groups.
+     * (Int, Available since v1.214.1) The number of available groups.
      */
     declare public /*out*/ readonly groupLeft: pulumi.Output<number>;
     /**
-     * (Available since v1.214.1) The number of used groups.
+     * (Int, Available since v1.214.1) The number of used groups.
      */
     declare public /*out*/ readonly groupUsed: pulumi.Output<number>;
     /**
@@ -187,7 +191,7 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly ioMaxSpec: pulumi.Output<string>;
     /**
-     * (Available since v1.214.1) The method that you use to purchase partitions.
+     * (Int, Available since v1.214.1) The method that you use to purchase partitions.
      */
     declare public /*out*/ readonly isPartitionBuy: pulumi.Output<number>;
     /**
@@ -196,14 +200,18 @@ export class Instance extends pulumi.CustomResource {
     declare public readonly kmsKeyId: pulumi.Output<string | undefined>;
     /**
      * Name of your Kafka instance. The length should between 3 and 64 characters. If not set, will use instance id as instance name.
+     *
+     * > **NOTE:** If `instanceType` is set to `alikafkaServerless`, this parameter is not supported. The name of a serverless instance cannot be specified and is managed by the system.
      */
     declare public readonly name: pulumi.Output<string>;
     /**
      * The billing method of the instance. Default value: `PostPaid`. Valid values: `PostPaid`, `PrePaid`. When modify this value, it only support adjust from `PostPaid` to `PrePaid`.
+     *
+     * > **NOTE:** When you create an instance, the provider maps `paidType` and `instanceType` to the `PaidType` parameter of the corresponding order API. `PostPaid` instances are created by calling the `CreatePostPayOrder` API, with `PaidType` set to `1` when `instanceType` is `alikafka` or `alikafkaConfluent` and `3` when `instanceType` is `alikafkaServerless`. `PrePaid` instances are created by calling the `CreatePrePayOrder` API, with `PaidType` set to `0` when `instanceType` is `alikafka` or `alikafkaServerless` and `4` when `instanceType` is `alikafkaConfluent`. After creation, adjusting the billing method from `PostPaid` to `PrePaid` is performed by calling the `ConvertPostPayOrder` API.
      */
     declare public readonly paidType: pulumi.Output<string | undefined>;
     /**
-     * (Available since v1.214.1) The number of available partitions.
+     * (Int, Available since v1.214.1) The number of available partitions.
      */
     declare public /*out*/ readonly partitionLeft: pulumi.Output<number>;
     /**
@@ -211,19 +219,23 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly partitionNum: pulumi.Output<number | undefined>;
     /**
-     * (Available since v1.214.1) The number of used partitions.
+     * (Int, Available since v1.214.1) The number of used partitions.
      */
     declare public /*out*/ readonly partitionUsed: pulumi.Output<number>;
     /**
-     * The instance password. **NOTE:** If `instanceType` is set to `alikafkaConfluent`, `password` is required.
+     * The instance password.
+     *
+     * > **NOTE:** If `instanceType` is set to `alikafkaConfluent`, `password` is required.
      */
     declare public readonly password: pulumi.Output<string | undefined>;
     /**
-     * The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+     * The ID of the resource group.
+     *
+     * > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
      */
     declare public readonly resourceGroupId: pulumi.Output<string>;
     /**
-     * (Available since v1.234.0) The Simple Authentication and Security Layer (SASL) endpoint of the instance in domain name mode.
+     * (String, Available since v1.234.0) The Simple Authentication and Security Layer (SASL) endpoint of the instance in domain name mode.
      */
     declare public /*out*/ readonly saslDomainEndpoint: pulumi.Output<string>;
     /**
@@ -236,6 +248,7 @@ export class Instance extends pulumi.CustomResource {
     declare public readonly selectedZones: pulumi.Output<string[] | undefined>;
     /**
      * The parameters configured for the serverless ApsaraMQ for Kafka instance. See `serverlessConfig` below.
+     *
      * > **NOTE:** If `instanceType` is set to `alikafkaServerless`, `serverlessConfig` is required.
      */
     declare public readonly serverlessConfig: pulumi.Output<outputs.alikafka.InstanceServerlessConfig>;
@@ -249,20 +262,24 @@ export class Instance extends pulumi.CustomResource {
     /**
      * The instance edition. Default value: `normal`. Valid values:
      * - If `instanceType` is set to `alikafka`. Valid values: `normal`, `professional`, `professionalForHighRead`.
-     * - If `instanceType` is set to `alikafkaServerless`. Valid values: `basic`, `normal`, `professional`. **NOTE:** `basic` is not supported when `paidType` is set to `PrePaid`.
+     * - If `instanceType` is set to `alikafkaServerless`. Valid values: `basic`, `normal`, `professional`.
      * - If `instanceType` is set to `alikafkaConfluent`. Valid values: `professional`, `enterprise`.
+     *
+     * > **NOTE:** `basic` is not supported when `paidType` is set to `PrePaid`.
+     *
+     * > **NOTE:** If `specType` is `basic`, `serverlessConfig` must use the larger minimum capacities of the `basic` edition. See `serverlessConfig` below.
      */
     declare public readonly specType: pulumi.Output<string | undefined>;
     /**
-     * (Available since v1.234.0) The SSL endpoint of the instance in domain name mode.
+     * (String, Available since v1.234.0) The SSL endpoint of the instance in domain name mode.
      */
     declare public /*out*/ readonly sslDomainEndpoint: pulumi.Output<string>;
     /**
-     * (Available since v1.234.0) The Secure Sockets Layer (SSL) endpoint of the instance in IP address mode.
+     * (String, Available since v1.234.0) The Secure Sockets Layer (SSL) endpoint of the instance in IP address mode.
      */
     declare public /*out*/ readonly sslEndpoint: pulumi.Output<string>;
     /**
-     * The status of the instance.
+     * (Int) The status of the instance.
      */
     declare public /*out*/ readonly status: pulumi.Output<number>;
     /**
@@ -270,11 +287,11 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * (Available since v1.214.1) The number of available topics.
+     * (Int, Available since v1.214.1) The number of available topics.
      */
     declare public /*out*/ readonly topicLeft: pulumi.Output<number>;
     /**
-     * (Available since v1.214.1) The number of purchased topics.
+     * (Int, Available since v1.214.1) The number of purchased topics.
      */
     declare public /*out*/ readonly topicNumOfBuy: pulumi.Output<number>;
     /**
@@ -287,7 +304,7 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly topicQuota: pulumi.Output<number>;
     /**
-     * (Available since v1.214.1) The number of used topics.
+     * (Int, Available since v1.214.1) The number of used topics.
      */
     declare public /*out*/ readonly topicUsed: pulumi.Output<number>;
     /**
@@ -295,7 +312,7 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly vpcId: pulumi.Output<string>;
     /**
-     * (Available since v1.283.0) The IP-based endpoint for SASL access over a VPC.
+     * (String, Available since v1.283.0) The IP-based endpoint for SASL access over a VPC.
      */
     declare public /*out*/ readonly vpcSaslDomainEndpoint: pulumi.Output<string>;
     /**
@@ -304,11 +321,14 @@ export class Instance extends pulumi.CustomResource {
     declare public readonly vswitchId: pulumi.Output<string>;
     /**
      * The IDs of the vSwitches with which the instance is associated.
+     *
      * > **NOTE:** If `instanceType` is set to `alikafka` or `alikafkaServerless`, `vswitchIds` is required. When `instanceType` is set to `alikafkaConfluent`, you must specify at least one of the `vswitchId` and `vswitchIds`, and if you specify both `vswitchId` and `vswitchIds`, only the `vswitchIds` takes effect.
      */
     declare public readonly vswitchIds: pulumi.Output<string[]>;
     /**
-     * The zone ID of the instance. The value can be in zone x or region id-x format. **NOTE**: When the available zone is insufficient, another availability zone may be deployed.
+     * The zone ID of the instance. The value can be in zone x or region id-x format.
+     *
+     * > **NOTE:** : When the available zone is insufficient, another availability zone may be deployed.
      */
     declare public readonly zoneId: pulumi.Output<string>;
 
@@ -434,6 +454,7 @@ export interface InstanceState {
     config?: pulumi.Input<string | undefined>;
     /**
      * The configurations of Confluent. See `confluentConfig` below.
+     *
      * > **NOTE:** If `instanceType` is set to `alikafkaConfluent`, `confluentConfig` is required.
      */
     confluentConfig?: pulumi.Input<inputs.alikafka.InstanceConfluentConfig | undefined>;
@@ -442,11 +463,14 @@ export interface InstanceState {
      */
     defaultTopicPartitionNum?: pulumi.Input<number | undefined>;
     /**
-     * The deployment type of the instance. **NOTE:** From version 1.161.0, this attribute supports to be updated. Valid values:
+     * The deployment type of the instance.
+     *
+     * > **NOTE:** From version 1.161.0, this attribute supports to be updated. Valid values:
      */
     deployType?: pulumi.Input<number | undefined>;
     /**
      * The disk size of the instance. When modify this value, it only supports adjust to a greater value.
+     *
      * > **NOTE:** If `instanceType` is set to `alikafka`, `diskSize` is required.
      */
     diskSize?: pulumi.Input<number | undefined>;
@@ -455,7 +479,7 @@ export interface InstanceState {
      */
     diskType?: pulumi.Input<number | undefined>;
     /**
-     * (Available since v1.234.0) The default endpoint of the instance in domain name mode.
+     * (String, Available since v1.234.0) The default endpoint of the instance in domain name mode.
      */
     domainEndpoint?: pulumi.Input<string | undefined>;
     /**
@@ -471,15 +495,15 @@ export interface InstanceState {
      */
     enableAutoTopic?: pulumi.Input<string | undefined>;
     /**
-     * The EndPoint to access the kafka instance.
+     * (String) The EndPoint to access the kafka instance.
      */
     endPoint?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.214.1) The number of available groups.
+     * (Int, Available since v1.214.1) The number of available groups.
      */
     groupLeft?: pulumi.Input<number | undefined>;
     /**
-     * (Available since v1.214.1) The number of used groups.
+     * (Int, Available since v1.214.1) The number of used groups.
      */
     groupUsed?: pulumi.Input<number | undefined>;
     /**
@@ -497,7 +521,7 @@ export interface InstanceState {
      */
     ioMaxSpec?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.214.1) The method that you use to purchase partitions.
+     * (Int, Available since v1.214.1) The method that you use to purchase partitions.
      */
     isPartitionBuy?: pulumi.Input<number | undefined>;
     /**
@@ -506,14 +530,18 @@ export interface InstanceState {
     kmsKeyId?: pulumi.Input<string | undefined>;
     /**
      * Name of your Kafka instance. The length should between 3 and 64 characters. If not set, will use instance id as instance name.
+     *
+     * > **NOTE:** If `instanceType` is set to `alikafkaServerless`, this parameter is not supported. The name of a serverless instance cannot be specified and is managed by the system.
      */
     name?: pulumi.Input<string | undefined>;
     /**
      * The billing method of the instance. Default value: `PostPaid`. Valid values: `PostPaid`, `PrePaid`. When modify this value, it only support adjust from `PostPaid` to `PrePaid`.
+     *
+     * > **NOTE:** When you create an instance, the provider maps `paidType` and `instanceType` to the `PaidType` parameter of the corresponding order API. `PostPaid` instances are created by calling the `CreatePostPayOrder` API, with `PaidType` set to `1` when `instanceType` is `alikafka` or `alikafkaConfluent` and `3` when `instanceType` is `alikafkaServerless`. `PrePaid` instances are created by calling the `CreatePrePayOrder` API, with `PaidType` set to `0` when `instanceType` is `alikafka` or `alikafkaServerless` and `4` when `instanceType` is `alikafkaConfluent`. After creation, adjusting the billing method from `PostPaid` to `PrePaid` is performed by calling the `ConvertPostPayOrder` API.
      */
     paidType?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.214.1) The number of available partitions.
+     * (Int, Available since v1.214.1) The number of available partitions.
      */
     partitionLeft?: pulumi.Input<number | undefined>;
     /**
@@ -521,19 +549,23 @@ export interface InstanceState {
      */
     partitionNum?: pulumi.Input<number | undefined>;
     /**
-     * (Available since v1.214.1) The number of used partitions.
+     * (Int, Available since v1.214.1) The number of used partitions.
      */
     partitionUsed?: pulumi.Input<number | undefined>;
     /**
-     * The instance password. **NOTE:** If `instanceType` is set to `alikafkaConfluent`, `password` is required.
+     * The instance password.
+     *
+     * > **NOTE:** If `instanceType` is set to `alikafkaConfluent`, `password` is required.
      */
     password?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+     * The ID of the resource group.
+     *
+     * > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.234.0) The Simple Authentication and Security Layer (SASL) endpoint of the instance in domain name mode.
+     * (String, Available since v1.234.0) The Simple Authentication and Security Layer (SASL) endpoint of the instance in domain name mode.
      */
     saslDomainEndpoint?: pulumi.Input<string | undefined>;
     /**
@@ -546,6 +578,7 @@ export interface InstanceState {
     selectedZones?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * The parameters configured for the serverless ApsaraMQ for Kafka instance. See `serverlessConfig` below.
+     *
      * > **NOTE:** If `instanceType` is set to `alikafkaServerless`, `serverlessConfig` is required.
      */
     serverlessConfig?: pulumi.Input<inputs.alikafka.InstanceServerlessConfig | undefined>;
@@ -559,20 +592,24 @@ export interface InstanceState {
     /**
      * The instance edition. Default value: `normal`. Valid values:
      * - If `instanceType` is set to `alikafka`. Valid values: `normal`, `professional`, `professionalForHighRead`.
-     * - If `instanceType` is set to `alikafkaServerless`. Valid values: `basic`, `normal`, `professional`. **NOTE:** `basic` is not supported when `paidType` is set to `PrePaid`.
+     * - If `instanceType` is set to `alikafkaServerless`. Valid values: `basic`, `normal`, `professional`.
      * - If `instanceType` is set to `alikafkaConfluent`. Valid values: `professional`, `enterprise`.
+     *
+     * > **NOTE:** `basic` is not supported when `paidType` is set to `PrePaid`.
+     *
+     * > **NOTE:** If `specType` is `basic`, `serverlessConfig` must use the larger minimum capacities of the `basic` edition. See `serverlessConfig` below.
      */
     specType?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.234.0) The SSL endpoint of the instance in domain name mode.
+     * (String, Available since v1.234.0) The SSL endpoint of the instance in domain name mode.
      */
     sslDomainEndpoint?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.234.0) The Secure Sockets Layer (SSL) endpoint of the instance in IP address mode.
+     * (String, Available since v1.234.0) The Secure Sockets Layer (SSL) endpoint of the instance in IP address mode.
      */
     sslEndpoint?: pulumi.Input<string | undefined>;
     /**
-     * The status of the instance.
+     * (Int) The status of the instance.
      */
     status?: pulumi.Input<number | undefined>;
     /**
@@ -580,11 +617,11 @@ export interface InstanceState {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * (Available since v1.214.1) The number of available topics.
+     * (Int, Available since v1.214.1) The number of available topics.
      */
     topicLeft?: pulumi.Input<number | undefined>;
     /**
-     * (Available since v1.214.1) The number of purchased topics.
+     * (Int, Available since v1.214.1) The number of purchased topics.
      */
     topicNumOfBuy?: pulumi.Input<number | undefined>;
     /**
@@ -597,7 +634,7 @@ export interface InstanceState {
      */
     topicQuota?: pulumi.Input<number | undefined>;
     /**
-     * (Available since v1.214.1) The number of used topics.
+     * (Int, Available since v1.214.1) The number of used topics.
      */
     topicUsed?: pulumi.Input<number | undefined>;
     /**
@@ -605,7 +642,7 @@ export interface InstanceState {
      */
     vpcId?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.283.0) The IP-based endpoint for SASL access over a VPC.
+     * (String, Available since v1.283.0) The IP-based endpoint for SASL access over a VPC.
      */
     vpcSaslDomainEndpoint?: pulumi.Input<string | undefined>;
     /**
@@ -614,11 +651,14 @@ export interface InstanceState {
     vswitchId?: pulumi.Input<string | undefined>;
     /**
      * The IDs of the vSwitches with which the instance is associated.
+     *
      * > **NOTE:** If `instanceType` is set to `alikafka` or `alikafkaServerless`, `vswitchIds` is required. When `instanceType` is set to `alikafkaConfluent`, you must specify at least one of the `vswitchId` and `vswitchIds`, and if you specify both `vswitchId` and `vswitchIds`, only the `vswitchIds` takes effect.
      */
     vswitchIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The zone ID of the instance. The value can be in zone x or region id-x format. **NOTE**: When the available zone is insufficient, another availability zone may be deployed.
+     * The zone ID of the instance. The value can be in zone x or region id-x format.
+     *
+     * > **NOTE:** : When the available zone is insufficient, another availability zone may be deployed.
      */
     zoneId?: pulumi.Input<string | undefined>;
 }
@@ -633,6 +673,7 @@ export interface InstanceArgs {
     config?: pulumi.Input<string | undefined>;
     /**
      * The configurations of Confluent. See `confluentConfig` below.
+     *
      * > **NOTE:** If `instanceType` is set to `alikafkaConfluent`, `confluentConfig` is required.
      */
     confluentConfig?: pulumi.Input<inputs.alikafka.InstanceConfluentConfig | undefined>;
@@ -641,11 +682,14 @@ export interface InstanceArgs {
      */
     defaultTopicPartitionNum?: pulumi.Input<number | undefined>;
     /**
-     * The deployment type of the instance. **NOTE:** From version 1.161.0, this attribute supports to be updated. Valid values:
+     * The deployment type of the instance.
+     *
+     * > **NOTE:** From version 1.161.0, this attribute supports to be updated. Valid values:
      */
     deployType: pulumi.Input<number>;
     /**
      * The disk size of the instance. When modify this value, it only supports adjust to a greater value.
+     *
      * > **NOTE:** If `instanceType` is set to `alikafka`, `diskSize` is required.
      */
     diskSize?: pulumi.Input<number | undefined>;
@@ -685,10 +729,14 @@ export interface InstanceArgs {
     kmsKeyId?: pulumi.Input<string | undefined>;
     /**
      * Name of your Kafka instance. The length should between 3 and 64 characters. If not set, will use instance id as instance name.
+     *
+     * > **NOTE:** If `instanceType` is set to `alikafkaServerless`, this parameter is not supported. The name of a serverless instance cannot be specified and is managed by the system.
      */
     name?: pulumi.Input<string | undefined>;
     /**
      * The billing method of the instance. Default value: `PostPaid`. Valid values: `PostPaid`, `PrePaid`. When modify this value, it only support adjust from `PostPaid` to `PrePaid`.
+     *
+     * > **NOTE:** When you create an instance, the provider maps `paidType` and `instanceType` to the `PaidType` parameter of the corresponding order API. `PostPaid` instances are created by calling the `CreatePostPayOrder` API, with `PaidType` set to `1` when `instanceType` is `alikafka` or `alikafkaConfluent` and `3` when `instanceType` is `alikafkaServerless`. `PrePaid` instances are created by calling the `CreatePrePayOrder` API, with `PaidType` set to `0` when `instanceType` is `alikafka` or `alikafkaServerless` and `4` when `instanceType` is `alikafkaConfluent`. After creation, adjusting the billing method from `PostPaid` to `PrePaid` is performed by calling the `ConvertPostPayOrder` API.
      */
     paidType?: pulumi.Input<string | undefined>;
     /**
@@ -696,11 +744,15 @@ export interface InstanceArgs {
      */
     partitionNum?: pulumi.Input<number | undefined>;
     /**
-     * The instance password. **NOTE:** If `instanceType` is set to `alikafkaConfluent`, `password` is required.
+     * The instance password.
+     *
+     * > **NOTE:** If `instanceType` is set to `alikafkaConfluent`, `password` is required.
      */
     password?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+     * The ID of the resource group.
+     *
+     * > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
@@ -713,6 +765,7 @@ export interface InstanceArgs {
     selectedZones?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * The parameters configured for the serverless ApsaraMQ for Kafka instance. See `serverlessConfig` below.
+     *
      * > **NOTE:** If `instanceType` is set to `alikafkaServerless`, `serverlessConfig` is required.
      */
     serverlessConfig?: pulumi.Input<inputs.alikafka.InstanceServerlessConfig | undefined>;
@@ -726,8 +779,12 @@ export interface InstanceArgs {
     /**
      * The instance edition. Default value: `normal`. Valid values:
      * - If `instanceType` is set to `alikafka`. Valid values: `normal`, `professional`, `professionalForHighRead`.
-     * - If `instanceType` is set to `alikafkaServerless`. Valid values: `basic`, `normal`, `professional`. **NOTE:** `basic` is not supported when `paidType` is set to `PrePaid`.
+     * - If `instanceType` is set to `alikafkaServerless`. Valid values: `basic`, `normal`, `professional`.
      * - If `instanceType` is set to `alikafkaConfluent`. Valid values: `professional`, `enterprise`.
+     *
+     * > **NOTE:** `basic` is not supported when `paidType` is set to `PrePaid`.
+     *
+     * > **NOTE:** If `specType` is `basic`, `serverlessConfig` must use the larger minimum capacities of the `basic` edition. See `serverlessConfig` below.
      */
     specType?: pulumi.Input<string | undefined>;
     /**
@@ -753,11 +810,14 @@ export interface InstanceArgs {
     vswitchId?: pulumi.Input<string | undefined>;
     /**
      * The IDs of the vSwitches with which the instance is associated.
+     *
      * > **NOTE:** If `instanceType` is set to `alikafka` or `alikafkaServerless`, `vswitchIds` is required. When `instanceType` is set to `alikafkaConfluent`, you must specify at least one of the `vswitchId` and `vswitchIds`, and if you specify both `vswitchId` and `vswitchIds`, only the `vswitchIds` takes effect.
      */
     vswitchIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The zone ID of the instance. The value can be in zone x or region id-x format. **NOTE**: When the available zone is insufficient, another availability zone may be deployed.
+     * The zone ID of the instance. The value can be in zone x or region id-x format.
+     *
+     * > **NOTE:** : When the available zone is insufficient, another availability zone may be deployed.
      */
     zoneId?: pulumi.Input<string | undefined>;
 }

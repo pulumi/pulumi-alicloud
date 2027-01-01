@@ -88,7 +88,7 @@ export class Eip extends pulumi.CustomResource {
      */
     declare public readonly bandwidth: pulumi.Output<number>;
     /**
-     * The creation time of the EIP instance.
+     * (String) The creation time of the EIP instance.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -104,7 +104,7 @@ export class Eip extends pulumi.CustomResource {
      */
     declare public readonly ensRegionId: pulumi.Output<string>;
     /**
-     * The metering method of the EIP. Valid value: `95BandwidthByMonth`.
+     * The metering method of the EIP. Valid value: `95BandwidthByMonth`. Valid values: `95BandwidthByMonth`.
      */
     declare public readonly internetChargeType: pulumi.Output<string>;
     /**
@@ -112,11 +112,11 @@ export class Eip extends pulumi.CustomResource {
      */
     declare public readonly isp: pulumi.Output<string>;
     /**
-     * The billing method of the EIP. Valid value: `PayAsYouGo`.
+     * The billing method of the EIP. Valid value: `PayAsYouGo`. Valid values: `PayAsYouGo`.
      */
     declare public readonly paymentType: pulumi.Output<string>;
     /**
-     * The status of the EIP.
+     * (String) The status of the EIP.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -177,7 +177,7 @@ export interface EipState {
      */
     bandwidth?: pulumi.Input<number | undefined>;
     /**
-     * The creation time of the EIP instance.
+     * (String) The creation time of the EIP instance.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -193,7 +193,7 @@ export interface EipState {
      */
     ensRegionId?: pulumi.Input<string | undefined>;
     /**
-     * The metering method of the EIP. Valid value: `95BandwidthByMonth`.
+     * The metering method of the EIP. Valid value: `95BandwidthByMonth`. Valid values: `95BandwidthByMonth`.
      */
     internetChargeType?: pulumi.Input<string | undefined>;
     /**
@@ -201,11 +201,11 @@ export interface EipState {
      */
     isp?: pulumi.Input<string | undefined>;
     /**
-     * The billing method of the EIP. Valid value: `PayAsYouGo`.
+     * The billing method of the EIP. Valid value: `PayAsYouGo`. Valid values: `PayAsYouGo`.
      */
     paymentType?: pulumi.Input<string | undefined>;
     /**
-     * The status of the EIP.
+     * (String) The status of the EIP.
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -231,7 +231,7 @@ export interface EipArgs {
      */
     ensRegionId: pulumi.Input<string>;
     /**
-     * The metering method of the EIP. Valid value: `95BandwidthByMonth`.
+     * The metering method of the EIP. Valid value: `95BandwidthByMonth`. Valid values: `95BandwidthByMonth`.
      */
     internetChargeType: pulumi.Input<string>;
     /**
@@ -239,7 +239,7 @@ export interface EipArgs {
      */
     isp?: pulumi.Input<string | undefined>;
     /**
-     * The billing method of the EIP. Valid value: `PayAsYouGo`.
+     * The billing method of the EIP. Valid value: `PayAsYouGo`. Valid values: `PayAsYouGo`.
      */
     paymentType: pulumi.Input<string>;
 }

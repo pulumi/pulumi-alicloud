@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Service Mesh Extension Providers of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.191.0+.
+ * > **NOTE:** Available since v1.191.0+.
  *
  * ## Example Usage
  *
@@ -81,27 +81,27 @@ export interface GetExtensionProvidersResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of Extension Provider names.
+     * (List) A list of Extension Provider names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * A list of Service Mesh Extension Providers. Each element contains the following attributes:
+     * A list of Service Mesh Extension Providers.
      */
     readonly providers: outputs.servicemesh.GetExtensionProvidersProvider[];
     /**
-     * The ID of the Service Mesh.
+     * (String) The ID of the Service Mesh.
      */
     readonly serviceMeshId: string;
     /**
-     * The type of the Service Mesh Extension Provider.
+     * (String) The type of the Service Mesh Extension Provider.
      */
     readonly type: string;
 }
 /**
  * This data source provides the Service Mesh Extension Providers of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.191.0+.
+ * > **NOTE:** Available since v1.191.0+.
  *
  * ## Example Usage
  *

@@ -84,7 +84,7 @@ export class Ipv4CidrBlock extends pulumi.CustomResource {
      */
     declare public readonly ipv4IpamPoolId: pulumi.Output<string | undefined>;
     /**
-     * The ID of the region where the VPC resides.
+     * (String) The ID of the region where the VPC resides.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
@@ -145,7 +145,7 @@ export interface Ipv4CidrBlockState {
      */
     ipv4IpamPoolId?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the region where the VPC resides.
+     * (String) The ID of the region where the VPC resides.
      */
     regionId?: pulumi.Input<string | undefined>;
     /**

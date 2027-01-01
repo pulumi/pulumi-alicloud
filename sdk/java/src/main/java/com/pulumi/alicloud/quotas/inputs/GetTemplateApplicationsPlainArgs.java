@@ -91,14 +91,20 @@ public final class GetTemplateApplicationsPlainArgs extends com.pulumi.resources
     }
 
     /**
-     * The quota type. Value: `CommonQuota`, `FlowControl` and `WhiteListLabel`.
+     * The quota type. Supported values:
+     * - `CommonQuota`: Common quota.
+     * - `FlowControl`: Flow control.
+     * - `WhiteListLabel`: Whitelist label.
      * 
      */
     @Import(name="quotaCategory")
     private @Nullable String quotaCategory;
 
     /**
-     * @return The quota type. Value: `CommonQuota`, `FlowControl` and `WhiteListLabel`.
+     * @return The quota type. Supported values:
+     * - `CommonQuota`: Common quota.
+     * - `FlowControl`: Flow control.
+     * - `WhiteListLabel`: Whitelist label.
      * 
      */
     public Optional<String> quotaCategory() {
@@ -200,7 +206,10 @@ public final class GetTemplateApplicationsPlainArgs extends com.pulumi.resources
         }
 
         /**
-         * @param quotaCategory The quota type. Value: `CommonQuota`, `FlowControl` and `WhiteListLabel`.
+         * @param quotaCategory The quota type. Supported values:
+         * - `CommonQuota`: Common quota.
+         * - `FlowControl`: Flow control.
+         * - `WhiteListLabel`: Whitelist label.
          * 
          * @return builder
          * 

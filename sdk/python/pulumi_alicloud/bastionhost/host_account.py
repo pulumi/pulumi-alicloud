@@ -32,10 +32,14 @@ class HostAccountArgs:
         :param pulumi.Input[_builtins.str] host_account_name: The name of the host account. The name can be up to 128 characters in length.
         :param pulumi.Input[_builtins.str] host_id: The ID of the host for which you want to create an account.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the Bastionhost instance where you want to create an account for the host.
-        :param pulumi.Input[_builtins.str] protocol_name: The protocol used by the host account. Valid values: SSH,RDP
-        :param pulumi.Input[_builtins.str] pass_phrase: The passphrase of the private key for the host account. **NOTE:** It is valid when the attribute `protocol_name` is `SSH`.
+        :param pulumi.Input[_builtins.str] protocol_name: The protocol used by the host account. Valid values: `SSH`,`RDP`
+        :param pulumi.Input[_builtins.str] pass_phrase: The passphrase of the private key for the host account.
+               
+               > **NOTE:** It is valid when the attribute `protocol_name` is `SSH`.
         :param pulumi.Input[_builtins.str] password: The password of the host account.
-        :param pulumi.Input[_builtins.str] private_key: The private key of the host account. The value is a Base64-encoded string. **NOTE:** It is valid when the attribute `protocol_name` is `SSH`
+        :param pulumi.Input[_builtins.str] private_key: The private key of the host account. The value is a Base64-encoded string.
+               
+               > **NOTE:** It is valid when the attribute `protocol_name` is `SSH`
         """
         pulumi.set(__self__, "host_account_name", host_account_name)
         pulumi.set(__self__, "host_id", host_id)
@@ -88,7 +92,7 @@ class HostAccountArgs:
     @pulumi.getter(name="protocolName")
     def protocol_name(self) -> pulumi.Input[_builtins.str]:
         """
-        The protocol used by the host account. Valid values: SSH,RDP
+        The protocol used by the host account. Valid values: `SSH`,`RDP`
         """
         return pulumi.get(self, "protocol_name")
 
@@ -100,7 +104,9 @@ class HostAccountArgs:
     @pulumi.getter(name="passPhrase")
     def pass_phrase(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The passphrase of the private key for the host account. **NOTE:** It is valid when the attribute `protocol_name` is `SSH`.
+        The passphrase of the private key for the host account.
+
+        > **NOTE:** It is valid when the attribute `protocol_name` is `SSH`.
         """
         return pulumi.get(self, "pass_phrase")
 
@@ -124,7 +130,9 @@ class HostAccountArgs:
     @pulumi.getter(name="privateKey")
     def private_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The private key of the host account. The value is a Base64-encoded string. **NOTE:** It is valid when the attribute `protocol_name` is `SSH`
+        The private key of the host account. The value is a Base64-encoded string.
+
+        > **NOTE:** It is valid when the attribute `protocol_name` is `SSH`
         """
         return pulumi.get(self, "private_key")
 
@@ -147,14 +155,18 @@ class _HostAccountState:
         """
         Input properties used for looking up and filtering HostAccount resources.
 
-        :param pulumi.Input[_builtins.str] host_account_id: Hosting account ID.
+        :param pulumi.Input[_builtins.str] host_account_id: (String) Hosting account ID.
         :param pulumi.Input[_builtins.str] host_account_name: The name of the host account. The name can be up to 128 characters in length.
         :param pulumi.Input[_builtins.str] host_id: The ID of the host for which you want to create an account.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the Bastionhost instance where you want to create an account for the host.
-        :param pulumi.Input[_builtins.str] pass_phrase: The passphrase of the private key for the host account. **NOTE:** It is valid when the attribute `protocol_name` is `SSH`.
+        :param pulumi.Input[_builtins.str] pass_phrase: The passphrase of the private key for the host account.
+               
+               > **NOTE:** It is valid when the attribute `protocol_name` is `SSH`.
         :param pulumi.Input[_builtins.str] password: The password of the host account.
-        :param pulumi.Input[_builtins.str] private_key: The private key of the host account. The value is a Base64-encoded string. **NOTE:** It is valid when the attribute `protocol_name` is `SSH`
-        :param pulumi.Input[_builtins.str] protocol_name: The protocol used by the host account. Valid values: SSH,RDP
+        :param pulumi.Input[_builtins.str] private_key: The private key of the host account. The value is a Base64-encoded string.
+               
+               > **NOTE:** It is valid when the attribute `protocol_name` is `SSH`
+        :param pulumi.Input[_builtins.str] protocol_name: The protocol used by the host account. Valid values: `SSH`,`RDP`
         """
         if host_account_id is not None:
             pulumi.set(__self__, "host_account_id", host_account_id)
@@ -177,7 +189,7 @@ class _HostAccountState:
     @pulumi.getter(name="hostAccountId")
     def host_account_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Hosting account ID.
+        (String) Hosting account ID.
         """
         return pulumi.get(self, "host_account_id")
 
@@ -225,7 +237,9 @@ class _HostAccountState:
     @pulumi.getter(name="passPhrase")
     def pass_phrase(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The passphrase of the private key for the host account. **NOTE:** It is valid when the attribute `protocol_name` is `SSH`.
+        The passphrase of the private key for the host account.
+
+        > **NOTE:** It is valid when the attribute `protocol_name` is `SSH`.
         """
         return pulumi.get(self, "pass_phrase")
 
@@ -249,7 +263,9 @@ class _HostAccountState:
     @pulumi.getter(name="privateKey")
     def private_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The private key of the host account. The value is a Base64-encoded string. **NOTE:** It is valid when the attribute `protocol_name` is `SSH`
+        The private key of the host account. The value is a Base64-encoded string.
+
+        > **NOTE:** It is valid when the attribute `protocol_name` is `SSH`
         """
         return pulumi.get(self, "private_key")
 
@@ -261,7 +277,7 @@ class _HostAccountState:
     @pulumi.getter(name="protocolName")
     def protocol_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The protocol used by the host account. Valid values: SSH,RDP
+        The protocol used by the host account. Valid values: `SSH`,`RDP`
         """
         return pulumi.get(self, "protocol_name")
 
@@ -350,10 +366,14 @@ class HostAccount(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] host_account_name: The name of the host account. The name can be up to 128 characters in length.
         :param pulumi.Input[_builtins.str] host_id: The ID of the host for which you want to create an account.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the Bastionhost instance where you want to create an account for the host.
-        :param pulumi.Input[_builtins.str] pass_phrase: The passphrase of the private key for the host account. **NOTE:** It is valid when the attribute `protocol_name` is `SSH`.
+        :param pulumi.Input[_builtins.str] pass_phrase: The passphrase of the private key for the host account.
+               
+               > **NOTE:** It is valid when the attribute `protocol_name` is `SSH`.
         :param pulumi.Input[_builtins.str] password: The password of the host account.
-        :param pulumi.Input[_builtins.str] private_key: The private key of the host account. The value is a Base64-encoded string. **NOTE:** It is valid when the attribute `protocol_name` is `SSH`
-        :param pulumi.Input[_builtins.str] protocol_name: The protocol used by the host account. Valid values: SSH,RDP
+        :param pulumi.Input[_builtins.str] private_key: The private key of the host account. The value is a Base64-encoded string.
+               
+               > **NOTE:** It is valid when the attribute `protocol_name` is `SSH`
+        :param pulumi.Input[_builtins.str] protocol_name: The protocol used by the host account. Valid values: `SSH`,`RDP`
         """
         ...
     @overload
@@ -496,14 +516,18 @@ class HostAccount(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] host_account_id: Hosting account ID.
+        :param pulumi.Input[_builtins.str] host_account_id: (String) Hosting account ID.
         :param pulumi.Input[_builtins.str] host_account_name: The name of the host account. The name can be up to 128 characters in length.
         :param pulumi.Input[_builtins.str] host_id: The ID of the host for which you want to create an account.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the Bastionhost instance where you want to create an account for the host.
-        :param pulumi.Input[_builtins.str] pass_phrase: The passphrase of the private key for the host account. **NOTE:** It is valid when the attribute `protocol_name` is `SSH`.
+        :param pulumi.Input[_builtins.str] pass_phrase: The passphrase of the private key for the host account.
+               
+               > **NOTE:** It is valid when the attribute `protocol_name` is `SSH`.
         :param pulumi.Input[_builtins.str] password: The password of the host account.
-        :param pulumi.Input[_builtins.str] private_key: The private key of the host account. The value is a Base64-encoded string. **NOTE:** It is valid when the attribute `protocol_name` is `SSH`
-        :param pulumi.Input[_builtins.str] protocol_name: The protocol used by the host account. Valid values: SSH,RDP
+        :param pulumi.Input[_builtins.str] private_key: The private key of the host account. The value is a Base64-encoded string.
+               
+               > **NOTE:** It is valid when the attribute `protocol_name` is `SSH`
+        :param pulumi.Input[_builtins.str] protocol_name: The protocol used by the host account. Valid values: `SSH`,`RDP`
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -545,7 +569,7 @@ class HostAccount(pulumi.CustomResource):
     @pulumi.getter(name="hostAccountId")
     def host_account_id(self) -> pulumi.Output[_builtins.str]:
         """
-        Hosting account ID.
+        (String) Hosting account ID.
         """
         return pulumi.get(self, "host_account_id")
 
@@ -577,7 +601,9 @@ class HostAccount(pulumi.CustomResource):
     @pulumi.getter(name="passPhrase")
     def pass_phrase(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The passphrase of the private key for the host account. **NOTE:** It is valid when the attribute `protocol_name` is `SSH`.
+        The passphrase of the private key for the host account.
+
+        > **NOTE:** It is valid when the attribute `protocol_name` is `SSH`.
         """
         return pulumi.get(self, "pass_phrase")
 
@@ -593,7 +619,9 @@ class HostAccount(pulumi.CustomResource):
     @pulumi.getter(name="privateKey")
     def private_key(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The private key of the host account. The value is a Base64-encoded string. **NOTE:** It is valid when the attribute `protocol_name` is `SSH`
+        The private key of the host account. The value is a Base64-encoded string.
+
+        > **NOTE:** It is valid when the attribute `protocol_name` is `SSH`
         """
         return pulumi.get(self, "private_key")
 
@@ -601,7 +629,7 @@ class HostAccount(pulumi.CustomResource):
     @pulumi.getter(name="protocolName")
     def protocol_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The protocol used by the host account. Valid values: SSH,RDP
+        The protocol used by the host account. Valid values: `SSH`,`RDP`
         """
         return pulumi.get(self, "protocol_name")
 

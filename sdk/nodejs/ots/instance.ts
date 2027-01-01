@@ -89,7 +89,7 @@ export class Instance extends pulumi.CustomResource {
      * * `Vpc` - Only can the attached VPC allow to access the instance.
      * * `ConsoleOrVpc` - Allow web console or the attached VPC to access the instance.
      *
-     * Default to "Any".
+     * Default to `Any`.
      */
     declare public readonly accessedBy: pulumi.Output<string>;
     /**
@@ -97,7 +97,7 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * The type of instance. Valid values are "Capacity" and "HighPerformance". Default to "HighPerformance".
+     * The type of instance. Valid values are "Capacity" and "HighPerformance". Default to `HighPerformance`.
      */
     declare public readonly instanceType: pulumi.Output<string | undefined>;
     /**
@@ -108,7 +108,7 @@ export class Instance extends pulumi.CustomResource {
      * The set of request sources that are allowed access. Valid optional values:
      * * `TRUST_PROXY` - Trusted proxy, usually the Alibaba Cloud console.
      *
-     * Default to ["TRUST_PROXY"].
+     * Default to `TRUST_PROXY`.
      */
     declare public readonly networkSourceAcls: pulumi.Output<string[]>;
     /**
@@ -117,12 +117,12 @@ export class Instance extends pulumi.CustomResource {
      * * `VPC` - VPC network.
      * * `INTERNET` - Public internet.
      *
-     * Default to ["VPC", "CLASSIC", "INTERNET"].
+     * Default to `VPC`, `CLASSIC`, `INTERNET`.
      */
     declare public readonly networkTypeAcls: pulumi.Output<string[]>;
     /**
      * The resource group the instance belongs to.
-     * Default to Alibaba Cloud default resource group.
+     * If not set, the Alibaba Cloud default resource group is used.
      */
     declare public readonly resourceGroupId: pulumi.Output<string>;
     /**
@@ -177,7 +177,7 @@ export interface InstanceState {
      * * `Vpc` - Only can the attached VPC allow to access the instance.
      * * `ConsoleOrVpc` - Allow web console or the attached VPC to access the instance.
      *
-     * Default to "Any".
+     * Default to `Any`.
      */
     accessedBy?: pulumi.Input<string | undefined>;
     /**
@@ -185,7 +185,7 @@ export interface InstanceState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The type of instance. Valid values are "Capacity" and "HighPerformance". Default to "HighPerformance".
+     * The type of instance. Valid values are "Capacity" and "HighPerformance". Default to `HighPerformance`.
      */
     instanceType?: pulumi.Input<string | undefined>;
     /**
@@ -196,7 +196,7 @@ export interface InstanceState {
      * The set of request sources that are allowed access. Valid optional values:
      * * `TRUST_PROXY` - Trusted proxy, usually the Alibaba Cloud console.
      *
-     * Default to ["TRUST_PROXY"].
+     * Default to `TRUST_PROXY`.
      */
     networkSourceAcls?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -205,12 +205,12 @@ export interface InstanceState {
      * * `VPC` - VPC network.
      * * `INTERNET` - Public internet.
      *
-     * Default to ["VPC", "CLASSIC", "INTERNET"].
+     * Default to `VPC`, `CLASSIC`, `INTERNET`.
      */
     networkTypeAcls?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * The resource group the instance belongs to.
-     * Default to Alibaba Cloud default resource group.
+     * If not set, the Alibaba Cloud default resource group is used.
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
@@ -229,7 +229,7 @@ export interface InstanceArgs {
      * * `Vpc` - Only can the attached VPC allow to access the instance.
      * * `ConsoleOrVpc` - Allow web console or the attached VPC to access the instance.
      *
-     * Default to "Any".
+     * Default to `Any`.
      */
     accessedBy?: pulumi.Input<string | undefined>;
     /**
@@ -237,7 +237,7 @@ export interface InstanceArgs {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The type of instance. Valid values are "Capacity" and "HighPerformance". Default to "HighPerformance".
+     * The type of instance. Valid values are "Capacity" and "HighPerformance". Default to `HighPerformance`.
      */
     instanceType?: pulumi.Input<string | undefined>;
     /**
@@ -248,7 +248,7 @@ export interface InstanceArgs {
      * The set of request sources that are allowed access. Valid optional values:
      * * `TRUST_PROXY` - Trusted proxy, usually the Alibaba Cloud console.
      *
-     * Default to ["TRUST_PROXY"].
+     * Default to `TRUST_PROXY`.
      */
     networkSourceAcls?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -257,12 +257,12 @@ export interface InstanceArgs {
      * * `VPC` - VPC network.
      * * `INTERNET` - Public internet.
      *
-     * Default to ["VPC", "CLASSIC", "INTERNET"].
+     * Default to `VPC`, `CLASSIC`, `INTERNET`.
      */
     networkTypeAcls?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * The resource group the instance belongs to.
-     * Default to Alibaba Cloud default resource group.
+     * If not set, the Alibaba Cloud default resource group is used.
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**

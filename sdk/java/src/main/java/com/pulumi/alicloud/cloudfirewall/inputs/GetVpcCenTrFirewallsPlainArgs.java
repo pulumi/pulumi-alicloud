@@ -167,14 +167,14 @@ public final class GetVpcCenTrFirewallsPlainArgs extends com.pulumi.resources.In
     }
 
     /**
-     * The routing pattern. Value: managed: indicates automatic mode
+     * The routing mode. Supported values:
      * 
      */
     @Import(name="routeMode")
     private @Nullable String routeMode;
 
     /**
-     * @return The routing pattern. Value: managed: indicates automatic mode
+     * @return The routing mode. Supported values:
      * 
      */
     public Optional<String> routeMode() {
@@ -352,7 +352,7 @@ public final class GetVpcCenTrFirewallsPlainArgs extends com.pulumi.resources.In
         }
 
         /**
-         * @param routeMode The routing pattern. Value: managed: indicates automatic mode
+         * @param routeMode The routing mode. Supported values:
          * 
          * @return builder
          * 

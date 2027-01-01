@@ -128,13 +128,13 @@ namespace Pulumi.AliCloud.ThreatDetection
         public Output<ImmutableArray<string>> BucketNameLists { get; private set; } = null!;
 
         /// <summary>
-        /// The maximum number of objects that can be extracted during decompression. Valid values: 1 to 1000. If the maximum number of objects that can be extracted is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
+        /// The maximum number of objects that can be extracted during decompression. Valid values: `1` to `1000`. If the maximum number of objects that can be extracted is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
         /// </summary>
         [Output("decompressMaxFileCount")]
         public Output<int?> DecompressMaxFileCount { get; private set; } = null!;
 
         /// <summary>
-        /// The maximum number of decompression levels when multi-level packages are decompressed. Valid values: 1 to 5. If the maximum number of decompression levels is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
+        /// The maximum number of decompression levels when multi-level packages are decompressed. Valid values: `1` to `5`. If the maximum number of decompression levels is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
         /// </summary>
         [Output("decompressMaxLayer")]
         public Output<int?> DecompressMaxLayer { get; private set; } = null!;
@@ -258,13 +258,13 @@ namespace Pulumi.AliCloud.ThreatDetection
         }
 
         /// <summary>
-        /// The maximum number of objects that can be extracted during decompression. Valid values: 1 to 1000. If the maximum number of objects that can be extracted is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
+        /// The maximum number of objects that can be extracted during decompression. Valid values: `1` to `1000`. If the maximum number of objects that can be extracted is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
         /// </summary>
         [Input("decompressMaxFileCount")]
         public Input<int>? DecompressMaxFileCount { get; set; }
 
         /// <summary>
-        /// The maximum number of decompression levels when multi-level packages are decompressed. Valid values: 1 to 5. If the maximum number of decompression levels is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
+        /// The maximum number of decompression levels when multi-level packages are decompressed. Valid values: `1` to `5`. If the maximum number of decompression levels is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
         /// </summary>
         [Input("decompressMaxLayer")]
         public Input<int>? DecompressMaxLayer { get; set; }
@@ -374,13 +374,13 @@ namespace Pulumi.AliCloud.ThreatDetection
         }
 
         /// <summary>
-        /// The maximum number of objects that can be extracted during decompression. Valid values: 1 to 1000. If the maximum number of objects that can be extracted is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
+        /// The maximum number of objects that can be extracted during decompression. Valid values: `1` to `1000`. If the maximum number of objects that can be extracted is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
         /// </summary>
         [Input("decompressMaxFileCount")]
         public Input<int>? DecompressMaxFileCount { get; set; }
 
         /// <summary>
-        /// The maximum number of decompression levels when multi-level packages are decompressed. Valid values: 1 to 5. If the maximum number of decompression levels is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
+        /// The maximum number of decompression levels when multi-level packages are decompressed. Valid values: `1` to `5`. If the maximum number of decompression levels is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
         /// </summary>
         [Input("decompressMaxLayer")]
         public Input<int>? DecompressMaxLayer { get; set; }

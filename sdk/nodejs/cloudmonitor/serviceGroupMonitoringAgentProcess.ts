@@ -121,7 +121,7 @@ export class ServiceGroupMonitoringAgentProcess extends pulumi.CustomResource {
      */
     declare public readonly groupId: pulumi.Output<string>;
     /**
-     * The ID of the Group Monitoring Agent Process.
+     * (String) The ID of the Group Monitoring Agent Process.
      */
     declare public /*out*/ readonly groupMonitoringAgentProcessId: pulumi.Output<string>;
     /**
@@ -192,7 +192,7 @@ export interface ServiceGroupMonitoringAgentProcessState {
      */
     groupId?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the Group Monitoring Agent Process.
+     * (String) The ID of the Group Monitoring Agent Process.
      */
     groupMonitoringAgentProcessId?: pulumi.Input<string | undefined>;
     /**

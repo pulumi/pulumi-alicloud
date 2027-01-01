@@ -19,14 +19,14 @@ public final class OrderArgs extends com.pulumi.resources.ResourceArgs {
     public static final OrderArgs Empty = new OrderArgs();
 
     /**
-     * Service providers customize additional components.
+     * Service providers customize additional components. Default Value: `{}`.
      * 
      */
     @Import(name="components")
     private @Nullable Output<Map<String,String>> components;
 
     /**
-     * @return Service providers customize additional components.
+     * @return Service providers customize additional components. Default Value: `{}`.
      * 
      */
     public Optional<Output<Map<String,String>>> components() {
@@ -49,14 +49,14 @@ public final class OrderArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The number of purchase cycles.
+     * The number of purchase cycles. Default Value: `1`.
      * 
      */
     @Import(name="duration")
     private @Nullable Output<Integer> duration;
 
     /**
-     * @return The number of purchase cycles.
+     * @return The number of purchase cycles. Default Value: `1`.
      * 
      */
     public Optional<Output<Integer>> duration() {
@@ -109,14 +109,14 @@ public final class OrderArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The productCode of market place product.
+     * The `productCode` of market place product.
      * 
      */
     @Import(name="productCode", required=true)
     private Output<String> productCode;
 
     /**
-     * @return The productCode of market place product.
+     * @return The `productCode` of market place product.
      * 
      */
     public Output<String> productCode() {
@@ -124,14 +124,14 @@ public final class OrderArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The quantity of the market product will be purchased.
+     * The quantity of the market product will be purchased. Default Value: `1`.
      * 
      */
     @Import(name="quantity")
     private @Nullable Output<Integer> quantity;
 
     /**
-     * @return The quantity of the market product will be purchased.
+     * @return The quantity of the market product will be purchased. Default Value: `1`.
      * 
      */
     public Optional<Output<Integer>> quantity() {
@@ -170,7 +170,7 @@ public final class OrderArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param components Service providers customize additional components.
+         * @param components Service providers customize additional components. Default Value: `{}`.
          * 
          * @return builder
          * 
@@ -181,7 +181,7 @@ public final class OrderArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param components Service providers customize additional components.
+         * @param components Service providers customize additional components. Default Value: `{}`.
          * 
          * @return builder
          * 
@@ -212,7 +212,7 @@ public final class OrderArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param duration The number of purchase cycles.
+         * @param duration The number of purchase cycles. Default Value: `1`.
          * 
          * @return builder
          * 
@@ -223,7 +223,7 @@ public final class OrderArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param duration The number of purchase cycles.
+         * @param duration The number of purchase cycles. Default Value: `1`.
          * 
          * @return builder
          * 
@@ -296,7 +296,7 @@ public final class OrderArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param productCode The productCode of market place product.
+         * @param productCode The `productCode` of market place product.
          * 
          * @return builder
          * 
@@ -307,7 +307,7 @@ public final class OrderArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param productCode The productCode of market place product.
+         * @param productCode The `productCode` of market place product.
          * 
          * @return builder
          * 
@@ -317,7 +317,7 @@ public final class OrderArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param quantity The quantity of the market product will be purchased.
+         * @param quantity The quantity of the market product will be purchased. Default Value: `1`.
          * 
          * @return builder
          * 
@@ -328,7 +328,7 @@ public final class OrderArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param quantity The quantity of the market product will be purchased.
+         * @param quantity The quantity of the market product will be purchased. Default Value: `1`.
          * 
          * @return builder
          * 

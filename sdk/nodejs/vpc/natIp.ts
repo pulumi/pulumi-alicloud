@@ -13,6 +13,8 @@ import * as utilities from "../utilities";
  *
  * > **NOTE:** Available since v1.136.0.
  *
+ * > **NOTE:** `ipv4Prefix` and `ipv4PrefixCount` require a reserved CIDR block on the vSwitch, which can be created with `alicloud.vpc.VswitchCidrReservation`. Destroying a resource created with a prefix releases the whole `/28` prefix block (16 NAT IP addresses).
+ *
  * ## Example Usage
  *
  * Basic Usage
@@ -112,6 +114,14 @@ export class NatIp extends pulumi.CustomResource {
      */
     declare public readonly dryRun: pulumi.Output<boolean | undefined>;
     /**
+     * The IP prefix CIDR block to be created. The CIDR block must be located in the reserved CIDR block of the vSwitch to which the NAT gateway belongs, and the reserved CIDR block cannot be occupied. The CIDR block must also be contained in `natIpCidr`. The prefix mask must be `/28`. When `ipv4PrefixCount` is specified, the prefix is automatically allocated and returned by the API. This parameter is used during resource creation and, when present, is also sent during deletion as the prefix release selector. It cannot be modified.
+     */
+    declare public readonly ipv4Prefix: pulumi.Output<string>;
+    /**
+     * The number of IP prefixes to be automatically allocated. The IP prefixes are randomly allocated from the unallocated reserved CIDR blocks of the vSwitch to which the NAT gateway belongs. Valid values: `1`. Although the API accepts `1` to `10`, each `alicloud.vpc.NatIp` resource owns one prefix and one NAT IP identity; values greater than `1` would leave additional NAT IP addresses unmanaged, so they are rejected during plan. Use one `alicloud.vpc.NatIp` per prefix when more than one prefix is required. This parameter is only used during resource creation and is not returned by the API.
+     */
+    declare public readonly ipv4PrefixCount: pulumi.Output<number | undefined>;
+    /**
      * The ID of the Virtual Private Cloud (VPC) NAT gateway for which you want to create the NAT IP address.
      */
     declare public readonly natGatewayId: pulumi.Output<string>;
@@ -128,7 +138,7 @@ export class NatIp extends pulumi.CustomResource {
      */
     declare public readonly natIpDescription: pulumi.Output<string | undefined>;
     /**
-     * Ihe ID of the Nat Ip.
+     * (String) Ihe ID of the Nat Ip.
      */
     declare public /*out*/ readonly natIpId: pulumi.Output<string>;
     /**
@@ -136,7 +146,7 @@ export class NatIp extends pulumi.CustomResource {
      */
     declare public readonly natIpName: pulumi.Output<string | undefined>;
     /**
-     * The status of the NAT IP address.
+     * (String) The status of the NAT IP address.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -154,6 +164,8 @@ export class NatIp extends pulumi.CustomResource {
         if (opts.id) {
             const state = argsOrState as NatIpState | undefined;
             resourceInputs["dryRun"] = state?.dryRun;
+            resourceInputs["ipv4Prefix"] = state?.ipv4Prefix;
+            resourceInputs["ipv4PrefixCount"] = state?.ipv4PrefixCount;
             resourceInputs["natGatewayId"] = state?.natGatewayId;
             resourceInputs["natIp"] = state?.natIp;
             resourceInputs["natIpCidr"] = state?.natIpCidr;
@@ -170,6 +182,8 @@ export class NatIp extends pulumi.CustomResource {
                 throw new Error("Missing required property 'natIpCidr'");
             }
             resourceInputs["dryRun"] = args?.dryRun;
+            resourceInputs["ipv4Prefix"] = args?.ipv4Prefix;
+            resourceInputs["ipv4PrefixCount"] = args?.ipv4PrefixCount;
             resourceInputs["natGatewayId"] = args?.natGatewayId;
             resourceInputs["natIp"] = args?.natIp;
             resourceInputs["natIpCidr"] = args?.natIpCidr;
@@ -192,6 +206,14 @@ export interface NatIpState {
      */
     dryRun?: pulumi.Input<boolean | undefined>;
     /**
+     * The IP prefix CIDR block to be created. The CIDR block must be located in the reserved CIDR block of the vSwitch to which the NAT gateway belongs, and the reserved CIDR block cannot be occupied. The CIDR block must also be contained in `natIpCidr`. The prefix mask must be `/28`. When `ipv4PrefixCount` is specified, the prefix is automatically allocated and returned by the API. This parameter is used during resource creation and, when present, is also sent during deletion as the prefix release selector. It cannot be modified.
+     */
+    ipv4Prefix?: pulumi.Input<string | undefined>;
+    /**
+     * The number of IP prefixes to be automatically allocated. The IP prefixes are randomly allocated from the unallocated reserved CIDR blocks of the vSwitch to which the NAT gateway belongs. Valid values: `1`. Although the API accepts `1` to `10`, each `alicloud.vpc.NatIp` resource owns one prefix and one NAT IP identity; values greater than `1` would leave additional NAT IP addresses unmanaged, so they are rejected during plan. Use one `alicloud.vpc.NatIp` per prefix when more than one prefix is required. This parameter is only used during resource creation and is not returned by the API.
+     */
+    ipv4PrefixCount?: pulumi.Input<number | undefined>;
+    /**
      * The ID of the Virtual Private Cloud (VPC) NAT gateway for which you want to create the NAT IP address.
      */
     natGatewayId?: pulumi.Input<string | undefined>;
@@ -208,7 +230,7 @@ export interface NatIpState {
      */
     natIpDescription?: pulumi.Input<string | undefined>;
     /**
-     * Ihe ID of the Nat Ip.
+     * (String) Ihe ID of the Nat Ip.
      */
     natIpId?: pulumi.Input<string | undefined>;
     /**
@@ -216,7 +238,7 @@ export interface NatIpState {
      */
     natIpName?: pulumi.Input<string | undefined>;
     /**
-     * The status of the NAT IP address.
+     * (String) The status of the NAT IP address.
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -229,6 +251,14 @@ export interface NatIpArgs {
      * Specifies whether to only precheck the request. Valid values:
      */
     dryRun?: pulumi.Input<boolean | undefined>;
+    /**
+     * The IP prefix CIDR block to be created. The CIDR block must be located in the reserved CIDR block of the vSwitch to which the NAT gateway belongs, and the reserved CIDR block cannot be occupied. The CIDR block must also be contained in `natIpCidr`. The prefix mask must be `/28`. When `ipv4PrefixCount` is specified, the prefix is automatically allocated and returned by the API. This parameter is used during resource creation and, when present, is also sent during deletion as the prefix release selector. It cannot be modified.
+     */
+    ipv4Prefix?: pulumi.Input<string | undefined>;
+    /**
+     * The number of IP prefixes to be automatically allocated. The IP prefixes are randomly allocated from the unallocated reserved CIDR blocks of the vSwitch to which the NAT gateway belongs. Valid values: `1`. Although the API accepts `1` to `10`, each `alicloud.vpc.NatIp` resource owns one prefix and one NAT IP identity; values greater than `1` would leave additional NAT IP addresses unmanaged, so they are rejected during plan. Use one `alicloud.vpc.NatIp` per prefix when more than one prefix is required. This parameter is only used during resource creation and is not returned by the API.
+     */
+    ipv4PrefixCount?: pulumi.Input<number | undefined>;
     /**
      * The ID of the Virtual Private Cloud (VPC) NAT gateway for which you want to create the NAT IP address.
      */

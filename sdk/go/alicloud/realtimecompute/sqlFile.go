@@ -120,7 +120,7 @@ import (
 type SqlFile struct {
 	pulumi.CustomResourceState
 
-	// Whether the SQL query script runs in batch mode.
+	// Whether the SQL query script runs in batch mode. Supported values:
 	BatchMode pulumi.StringOutput `pulumi:"batchMode"`
 	// The description of the SQL file.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
@@ -132,9 +132,9 @@ type SqlFile struct {
 	ParentId pulumi.StringOutput `pulumi:"parentId"`
 	// The name of the session cluster that runs the SQL query script.
 	SessionClusterName pulumi.StringOutput `pulumi:"sessionClusterName"`
-	// The ID of the SQL file.
+	// (String) The ID of the SQL file.
 	SqlFileId pulumi.StringOutput `pulumi:"sqlFileId"`
-	// The SQL script content.
+	// The content of the SQL query script that runs in the session cluster, for example `SELECT * FROM orders;` or `SELECT 1;`.
 	SqlScript pulumi.StringOutput `pulumi:"sqlScript"`
 	// The ID of the workspace.
 	Workspace pulumi.StringOutput `pulumi:"workspace"`
@@ -179,7 +179,7 @@ func GetSqlFile(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering SqlFile resources.
 type sqlFileState struct {
-	// Whether the SQL query script runs in batch mode.
+	// Whether the SQL query script runs in batch mode. Supported values:
 	BatchMode *string `pulumi:"batchMode"`
 	// The description of the SQL file.
 	Description *string `pulumi:"description"`
@@ -191,16 +191,16 @@ type sqlFileState struct {
 	ParentId *string `pulumi:"parentId"`
 	// The name of the session cluster that runs the SQL query script.
 	SessionClusterName *string `pulumi:"sessionClusterName"`
-	// The ID of the SQL file.
+	// (String) The ID of the SQL file.
 	SqlFileId *string `pulumi:"sqlFileId"`
-	// The SQL script content.
+	// The content of the SQL query script that runs in the session cluster, for example `SELECT * FROM orders;` or `SELECT 1;`.
 	SqlScript *string `pulumi:"sqlScript"`
 	// The ID of the workspace.
 	Workspace *string `pulumi:"workspace"`
 }
 
 type SqlFileState struct {
-	// Whether the SQL query script runs in batch mode.
+	// Whether the SQL query script runs in batch mode. Supported values:
 	BatchMode pulumi.StringPtrInput
 	// The description of the SQL file.
 	Description pulumi.StringPtrInput
@@ -212,9 +212,9 @@ type SqlFileState struct {
 	ParentId pulumi.StringPtrInput
 	// The name of the session cluster that runs the SQL query script.
 	SessionClusterName pulumi.StringPtrInput
-	// The ID of the SQL file.
+	// (String) The ID of the SQL file.
 	SqlFileId pulumi.StringPtrInput
-	// The SQL script content.
+	// The content of the SQL query script that runs in the session cluster, for example `SELECT * FROM orders;` or `SELECT 1;`.
 	SqlScript pulumi.StringPtrInput
 	// The ID of the workspace.
 	Workspace pulumi.StringPtrInput
@@ -231,7 +231,7 @@ func SqlFileExists(ctx *pulumi.Context,
 }
 
 type sqlFileArgs struct {
-	// Whether the SQL query script runs in batch mode.
+	// Whether the SQL query script runs in batch mode. Supported values:
 	BatchMode *string `pulumi:"batchMode"`
 	// The description of the SQL file.
 	Description *string `pulumi:"description"`
@@ -243,7 +243,7 @@ type sqlFileArgs struct {
 	ParentId *string `pulumi:"parentId"`
 	// The name of the session cluster that runs the SQL query script.
 	SessionClusterName string `pulumi:"sessionClusterName"`
-	// The SQL script content.
+	// The content of the SQL query script that runs in the session cluster, for example `SELECT * FROM orders;` or `SELECT 1;`.
 	SqlScript string `pulumi:"sqlScript"`
 	// The ID of the workspace.
 	Workspace *string `pulumi:"workspace"`
@@ -251,7 +251,7 @@ type sqlFileArgs struct {
 
 // The set of arguments for constructing a SqlFile resource.
 type SqlFileArgs struct {
-	// Whether the SQL query script runs in batch mode.
+	// Whether the SQL query script runs in batch mode. Supported values:
 	BatchMode pulumi.StringPtrInput
 	// The description of the SQL file.
 	Description pulumi.StringPtrInput
@@ -263,7 +263,7 @@ type SqlFileArgs struct {
 	ParentId pulumi.StringPtrInput
 	// The name of the session cluster that runs the SQL query script.
 	SessionClusterName pulumi.StringInput
-	// The SQL script content.
+	// The content of the SQL query script that runs in the session cluster, for example `SELECT * FROM orders;` or `SELECT 1;`.
 	SqlScript pulumi.StringInput
 	// The ID of the workspace.
 	Workspace pulumi.StringPtrInput
@@ -356,7 +356,7 @@ func (o SqlFileOutput) ToSqlFileOutputWithContext(ctx context.Context) SqlFileOu
 	return o
 }
 
-// Whether the SQL query script runs in batch mode.
+// Whether the SQL query script runs in batch mode. Supported values:
 func (o SqlFileOutput) BatchMode() pulumi.StringOutput {
 	return o.ApplyT(func(v *SqlFile) pulumi.StringOutput { return v.BatchMode }).(pulumi.StringOutput)
 }
@@ -386,12 +386,12 @@ func (o SqlFileOutput) SessionClusterName() pulumi.StringOutput {
 	return o.ApplyT(func(v *SqlFile) pulumi.StringOutput { return v.SessionClusterName }).(pulumi.StringOutput)
 }
 
-// The ID of the SQL file.
+// (String) The ID of the SQL file.
 func (o SqlFileOutput) SqlFileId() pulumi.StringOutput {
 	return o.ApplyT(func(v *SqlFile) pulumi.StringOutput { return v.SqlFileId }).(pulumi.StringOutput)
 }
 
-// The SQL script content.
+// The content of the SQL query script that runs in the session cluster, for example `SELECT * FROM orders;` or `SELECT 1;`.
 func (o SqlFileOutput) SqlScript() pulumi.StringOutput {
 	return o.ApplyT(func(v *SqlFile) pulumi.StringOutput { return v.SqlScript }).(pulumi.StringOutput)
 }

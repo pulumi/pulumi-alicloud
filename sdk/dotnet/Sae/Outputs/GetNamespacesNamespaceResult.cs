@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Sae.Outputs
     public sealed class GetNamespacesNamespaceResult
     {
         /// <summary>
-        /// The ID of the Namespace.
+        /// (String) The ID of the Namespace.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The Description of Namespace.
+        /// (String) The Description of Namespace.
         /// </summary>
         public readonly string NamespaceDescription;
         /// <summary>
-        /// The Id of Namespace.It can contain 2 to 32 characters.The value is in format {RegionId}:{namespace}.
+        /// (String) The Id of Namespace.It can contain 2 to 32 characters.The value is in format {RegionId}:{namespace}.
         /// </summary>
         public readonly string NamespaceId;
         /// <summary>
-        /// The Name of Namespace.
+        /// (String) The Name of Namespace.
         /// </summary>
         public readonly string NamespaceName;
 

@@ -54,7 +54,7 @@ class GetAlertsResult:
     @pulumi.getter
     def alerts(self) -> Sequence['outputs.GetAlertsAlertResult']:
         """
-        A list of Alert Entries. Each element contains the following attributes:
+        A list of Alert Entries.
         """
         return pulumi.get(self, "alerts")
 
@@ -70,7 +70,7 @@ class GetAlertsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Alert IDs.
+        (List) A list of Alert IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -83,7 +83,7 @@ class GetAlertsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of name of Alerts.
+        (List) A list of name of Alerts.
         """
         return pulumi.get(self, "names")
 

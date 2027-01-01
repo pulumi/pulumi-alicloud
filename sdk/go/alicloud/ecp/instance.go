@@ -18,6 +18,8 @@ import (
 //
 // > **NOTE:** Available since v1.158.0.
 //
+// > **NOTE:** Destroying a `Subscription` instance fails with an error since v2.1.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
+//
 // ## Example Usage
 //
 // # Basic Usage
@@ -127,7 +129,9 @@ type Instance struct {
 	AutoRenew pulumi.BoolPtrOutput `pulumi:"autoRenew"`
 	// The description of the ECP instance. The description must be `2` to `256` characters in length and cannot start with `http://` or `https://`.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// The bandwidth of the elastic IP address (EIP). **NOTE:** From version 1.232.0, `eipBandwidth` cannot be modified.
+	// The bandwidth of the elastic IP address (EIP).
+	//
+	// > **NOTE:** From version 1.232.0, `eipBandwidth` cannot be modified.
 	EipBandwidth pulumi.IntPtrOutput `pulumi:"eipBandwidth"`
 	// Specifies whether to forcefully stop and release the instance. Default value: `false`. Valid values:
 	Force pulumi.BoolPtrOutput `pulumi:"force"`
@@ -139,7 +143,9 @@ type Instance struct {
 	InstanceType pulumi.StringOutput `pulumi:"instanceType"`
 	// The name of the key pair that you want to use to connect to the instance.
 	KeyPairName pulumi.StringPtrOutput `pulumi:"keyPairName"`
-	// The billing method of the ECP instance. Default value: `PayAsYouGo`. Valid values: `PayAsYouGo`,`Subscription`. **NOTE:** From version 1.232.0, `paymentType` cannot be modified.
+	// The billing method of the ECP instance. Default value: `PayAsYouGo`. Valid values: `PayAsYouGo`,`Subscription`.
+	//
+	// > **NOTE:** From version 1.232.0, `paymentType` cannot be modified.
 	PaymentType pulumi.StringOutput `pulumi:"paymentType"`
 	// The subscription duration. Default value: `1`. Valid values:
 	// - If `periodUnit` is set to `Month`. Valid values: `1`, `2`, `3`, and `6`.
@@ -147,7 +153,13 @@ type Instance struct {
 	Period pulumi.StringPtrOutput `pulumi:"period"`
 	// The unit of the subscription duration. Default value: `Month`. Valid values: `Month`, `Year`.
 	PeriodUnit pulumi.StringPtrOutput `pulumi:"periodUnit"`
-	// The resolution that you want to select for the ECP instance. **NOTE:** From version 1.232.0, `resolution` can be modified.
+	// (String, Available since v2.5.0) The private IP address of the instance.
+	PrivateIp pulumi.StringOutput `pulumi:"privateIp"`
+	// (String, Available since v2.5.0) The elastic public IP address of the instance. It is empty if no EIP is allocated.
+	PublicIp pulumi.StringOutput `pulumi:"publicIp"`
+	// The resolution that you want to select for the ECP instance.
+	//
+	// > **NOTE:** From version 1.232.0, `resolution` can be modified.
 	Resolution pulumi.StringOutput `pulumi:"resolution"`
 	// The ID of the security group.
 	SecurityGroupId pulumi.StringOutput `pulumi:"securityGroupId"`
@@ -214,7 +226,9 @@ type instanceState struct {
 	AutoRenew *bool `pulumi:"autoRenew"`
 	// The description of the ECP instance. The description must be `2` to `256` characters in length and cannot start with `http://` or `https://`.
 	Description *string `pulumi:"description"`
-	// The bandwidth of the elastic IP address (EIP). **NOTE:** From version 1.232.0, `eipBandwidth` cannot be modified.
+	// The bandwidth of the elastic IP address (EIP).
+	//
+	// > **NOTE:** From version 1.232.0, `eipBandwidth` cannot be modified.
 	EipBandwidth *int `pulumi:"eipBandwidth"`
 	// Specifies whether to forcefully stop and release the instance. Default value: `false`. Valid values:
 	Force *bool `pulumi:"force"`
@@ -226,7 +240,9 @@ type instanceState struct {
 	InstanceType *string `pulumi:"instanceType"`
 	// The name of the key pair that you want to use to connect to the instance.
 	KeyPairName *string `pulumi:"keyPairName"`
-	// The billing method of the ECP instance. Default value: `PayAsYouGo`. Valid values: `PayAsYouGo`,`Subscription`. **NOTE:** From version 1.232.0, `paymentType` cannot be modified.
+	// The billing method of the ECP instance. Default value: `PayAsYouGo`. Valid values: `PayAsYouGo`,`Subscription`.
+	//
+	// > **NOTE:** From version 1.232.0, `paymentType` cannot be modified.
 	PaymentType *string `pulumi:"paymentType"`
 	// The subscription duration. Default value: `1`. Valid values:
 	// - If `periodUnit` is set to `Month`. Valid values: `1`, `2`, `3`, and `6`.
@@ -234,7 +250,13 @@ type instanceState struct {
 	Period *string `pulumi:"period"`
 	// The unit of the subscription duration. Default value: `Month`. Valid values: `Month`, `Year`.
 	PeriodUnit *string `pulumi:"periodUnit"`
-	// The resolution that you want to select for the ECP instance. **NOTE:** From version 1.232.0, `resolution` can be modified.
+	// (String, Available since v2.5.0) The private IP address of the instance.
+	PrivateIp *string `pulumi:"privateIp"`
+	// (String, Available since v2.5.0) The elastic public IP address of the instance. It is empty if no EIP is allocated.
+	PublicIp *string `pulumi:"publicIp"`
+	// The resolution that you want to select for the ECP instance.
+	//
+	// > **NOTE:** From version 1.232.0, `resolution` can be modified.
 	Resolution *string `pulumi:"resolution"`
 	// The ID of the security group.
 	SecurityGroupId *string `pulumi:"securityGroupId"`
@@ -253,7 +275,9 @@ type InstanceState struct {
 	AutoRenew pulumi.BoolPtrInput
 	// The description of the ECP instance. The description must be `2` to `256` characters in length and cannot start with `http://` or `https://`.
 	Description pulumi.StringPtrInput
-	// The bandwidth of the elastic IP address (EIP). **NOTE:** From version 1.232.0, `eipBandwidth` cannot be modified.
+	// The bandwidth of the elastic IP address (EIP).
+	//
+	// > **NOTE:** From version 1.232.0, `eipBandwidth` cannot be modified.
 	EipBandwidth pulumi.IntPtrInput
 	// Specifies whether to forcefully stop and release the instance. Default value: `false`. Valid values:
 	Force pulumi.BoolPtrInput
@@ -265,7 +289,9 @@ type InstanceState struct {
 	InstanceType pulumi.StringPtrInput
 	// The name of the key pair that you want to use to connect to the instance.
 	KeyPairName pulumi.StringPtrInput
-	// The billing method of the ECP instance. Default value: `PayAsYouGo`. Valid values: `PayAsYouGo`,`Subscription`. **NOTE:** From version 1.232.0, `paymentType` cannot be modified.
+	// The billing method of the ECP instance. Default value: `PayAsYouGo`. Valid values: `PayAsYouGo`,`Subscription`.
+	//
+	// > **NOTE:** From version 1.232.0, `paymentType` cannot be modified.
 	PaymentType pulumi.StringPtrInput
 	// The subscription duration. Default value: `1`. Valid values:
 	// - If `periodUnit` is set to `Month`. Valid values: `1`, `2`, `3`, and `6`.
@@ -273,7 +299,13 @@ type InstanceState struct {
 	Period pulumi.StringPtrInput
 	// The unit of the subscription duration. Default value: `Month`. Valid values: `Month`, `Year`.
 	PeriodUnit pulumi.StringPtrInput
-	// The resolution that you want to select for the ECP instance. **NOTE:** From version 1.232.0, `resolution` can be modified.
+	// (String, Available since v2.5.0) The private IP address of the instance.
+	PrivateIp pulumi.StringPtrInput
+	// (String, Available since v2.5.0) The elastic public IP address of the instance. It is empty if no EIP is allocated.
+	PublicIp pulumi.StringPtrInput
+	// The resolution that you want to select for the ECP instance.
+	//
+	// > **NOTE:** From version 1.232.0, `resolution` can be modified.
 	Resolution pulumi.StringPtrInput
 	// The ID of the security group.
 	SecurityGroupId pulumi.StringPtrInput
@@ -302,7 +334,9 @@ type instanceArgs struct {
 	AutoRenew *bool `pulumi:"autoRenew"`
 	// The description of the ECP instance. The description must be `2` to `256` characters in length and cannot start with `http://` or `https://`.
 	Description *string `pulumi:"description"`
-	// The bandwidth of the elastic IP address (EIP). **NOTE:** From version 1.232.0, `eipBandwidth` cannot be modified.
+	// The bandwidth of the elastic IP address (EIP).
+	//
+	// > **NOTE:** From version 1.232.0, `eipBandwidth` cannot be modified.
 	EipBandwidth *int `pulumi:"eipBandwidth"`
 	// Specifies whether to forcefully stop and release the instance. Default value: `false`. Valid values:
 	Force *bool `pulumi:"force"`
@@ -314,7 +348,9 @@ type instanceArgs struct {
 	InstanceType string `pulumi:"instanceType"`
 	// The name of the key pair that you want to use to connect to the instance.
 	KeyPairName *string `pulumi:"keyPairName"`
-	// The billing method of the ECP instance. Default value: `PayAsYouGo`. Valid values: `PayAsYouGo`,`Subscription`. **NOTE:** From version 1.232.0, `paymentType` cannot be modified.
+	// The billing method of the ECP instance. Default value: `PayAsYouGo`. Valid values: `PayAsYouGo`,`Subscription`.
+	//
+	// > **NOTE:** From version 1.232.0, `paymentType` cannot be modified.
 	PaymentType *string `pulumi:"paymentType"`
 	// The subscription duration. Default value: `1`. Valid values:
 	// - If `periodUnit` is set to `Month`. Valid values: `1`, `2`, `3`, and `6`.
@@ -322,7 +358,9 @@ type instanceArgs struct {
 	Period *string `pulumi:"period"`
 	// The unit of the subscription duration. Default value: `Month`. Valid values: `Month`, `Year`.
 	PeriodUnit *string `pulumi:"periodUnit"`
-	// The resolution that you want to select for the ECP instance. **NOTE:** From version 1.232.0, `resolution` can be modified.
+	// The resolution that you want to select for the ECP instance.
+	//
+	// > **NOTE:** From version 1.232.0, `resolution` can be modified.
 	Resolution *string `pulumi:"resolution"`
 	// The ID of the security group.
 	SecurityGroupId string `pulumi:"securityGroupId"`
@@ -342,7 +380,9 @@ type InstanceArgs struct {
 	AutoRenew pulumi.BoolPtrInput
 	// The description of the ECP instance. The description must be `2` to `256` characters in length and cannot start with `http://` or `https://`.
 	Description pulumi.StringPtrInput
-	// The bandwidth of the elastic IP address (EIP). **NOTE:** From version 1.232.0, `eipBandwidth` cannot be modified.
+	// The bandwidth of the elastic IP address (EIP).
+	//
+	// > **NOTE:** From version 1.232.0, `eipBandwidth` cannot be modified.
 	EipBandwidth pulumi.IntPtrInput
 	// Specifies whether to forcefully stop and release the instance. Default value: `false`. Valid values:
 	Force pulumi.BoolPtrInput
@@ -354,7 +394,9 @@ type InstanceArgs struct {
 	InstanceType pulumi.StringInput
 	// The name of the key pair that you want to use to connect to the instance.
 	KeyPairName pulumi.StringPtrInput
-	// The billing method of the ECP instance. Default value: `PayAsYouGo`. Valid values: `PayAsYouGo`,`Subscription`. **NOTE:** From version 1.232.0, `paymentType` cannot be modified.
+	// The billing method of the ECP instance. Default value: `PayAsYouGo`. Valid values: `PayAsYouGo`,`Subscription`.
+	//
+	// > **NOTE:** From version 1.232.0, `paymentType` cannot be modified.
 	PaymentType pulumi.StringPtrInput
 	// The subscription duration. Default value: `1`. Valid values:
 	// - If `periodUnit` is set to `Month`. Valid values: `1`, `2`, `3`, and `6`.
@@ -362,7 +404,9 @@ type InstanceArgs struct {
 	Period pulumi.StringPtrInput
 	// The unit of the subscription duration. Default value: `Month`. Valid values: `Month`, `Year`.
 	PeriodUnit pulumi.StringPtrInput
-	// The resolution that you want to select for the ECP instance. **NOTE:** From version 1.232.0, `resolution` can be modified.
+	// The resolution that you want to select for the ECP instance.
+	//
+	// > **NOTE:** From version 1.232.0, `resolution` can be modified.
 	Resolution pulumi.StringPtrInput
 	// The ID of the security group.
 	SecurityGroupId pulumi.StringInput
@@ -476,7 +520,9 @@ func (o InstanceOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// The bandwidth of the elastic IP address (EIP). **NOTE:** From version 1.232.0, `eipBandwidth` cannot be modified.
+// The bandwidth of the elastic IP address (EIP).
+//
+// > **NOTE:** From version 1.232.0, `eipBandwidth` cannot be modified.
 func (o InstanceOutput) EipBandwidth() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.IntPtrOutput { return v.EipBandwidth }).(pulumi.IntPtrOutput)
 }
@@ -506,7 +552,9 @@ func (o InstanceOutput) KeyPairName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.KeyPairName }).(pulumi.StringPtrOutput)
 }
 
-// The billing method of the ECP instance. Default value: `PayAsYouGo`. Valid values: `PayAsYouGo`,`Subscription`. **NOTE:** From version 1.232.0, `paymentType` cannot be modified.
+// The billing method of the ECP instance. Default value: `PayAsYouGo`. Valid values: `PayAsYouGo`,`Subscription`.
+//
+// > **NOTE:** From version 1.232.0, `paymentType` cannot be modified.
 func (o InstanceOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.PaymentType }).(pulumi.StringOutput)
 }
@@ -523,7 +571,19 @@ func (o InstanceOutput) PeriodUnit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.PeriodUnit }).(pulumi.StringPtrOutput)
 }
 
-// The resolution that you want to select for the ECP instance. **NOTE:** From version 1.232.0, `resolution` can be modified.
+// (String, Available since v2.5.0) The private IP address of the instance.
+func (o InstanceOutput) PrivateIp() pulumi.StringOutput {
+	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.PrivateIp }).(pulumi.StringOutput)
+}
+
+// (String, Available since v2.5.0) The elastic public IP address of the instance. It is empty if no EIP is allocated.
+func (o InstanceOutput) PublicIp() pulumi.StringOutput {
+	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.PublicIp }).(pulumi.StringOutput)
+}
+
+// The resolution that you want to select for the ECP instance.
+//
+// > **NOTE:** From version 1.232.0, `resolution` can be modified.
 func (o InstanceOutput) Resolution() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.Resolution }).(pulumi.StringOutput)
 }

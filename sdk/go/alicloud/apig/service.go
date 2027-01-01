@@ -74,7 +74,6 @@ import (
 //				},
 //				Vswitch: &apig.GatewayVswitchArgs{
 //					VswitchId: defaultvswitch.ID(),
-//					Name:      defaultvswitch.VswitchName,
 //				},
 //				ZoneConfig: &apig.GatewayZoneConfigArgs{
 //					SelectOption: pulumi.String("Auto"),
@@ -126,7 +125,7 @@ type Service struct {
 
 	// A list of domain names or fixed addresses.
 	Addresses pulumi.StringArrayOutput `pulumi:"addresses"`
-	// Creation timestamp.
+	// (Int) Creation timestamp.
 	CreateTimestamp pulumi.IntOutput `pulumi:"createTimestamp"`
 	// The list of DNS server addresses. Used when `sourceType` is `DNS`.
 	DnsServers pulumi.StringArrayOutput `pulumi:"dnsServers"`
@@ -136,7 +135,7 @@ type Service struct {
 	GatewayId pulumi.StringPtrOutput `pulumi:"gatewayId"`
 	// Health check configuration See `healthCheckConfig` below.
 	HealthCheckConfig ServiceHealthCheckConfigOutput `pulumi:"healthCheckConfig"`
-	// Health status.
+	// (String) Health status.
 	HealthStatus pulumi.StringOutput `pulumi:"healthStatus"`
 	// Healthy panic threshold
 	HealthyPanicThreshold pulumi.Float64Output `pulumi:"healthyPanicThreshold"`
@@ -144,9 +143,9 @@ type Service struct {
 	Namespace pulumi.StringPtrOutput `pulumi:"namespace"`
 	// Outlier detection configuration See `outlierDetectionConfig` below.
 	OutlierDetectionConfig ServiceOutlierDetectionConfigOutput `pulumi:"outlierDetectionConfig"`
-	// Outlier endpoints.
+	// (List) Outlier endpoints.
 	OutlierEndpoints pulumi.StringArrayOutput `pulumi:"outlierEndpoints"`
-	// Port information derived by the gateway. Each element contains:
+	// Port information derived by the gateway.
 	Ports ServicePortArrayOutput `pulumi:"ports"`
 	// Service protocol.
 	//
@@ -156,9 +155,9 @@ type Service struct {
 	Qualifier pulumi.StringPtrOutput `pulumi:"qualifier"`
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
-	// Runtime detail error code.
+	// (String) Runtime detail error code.
 	RuntimeDetailErrorCode pulumi.StringOutput `pulumi:"runtimeDetailErrorCode"`
-	// Runtime detail status.
+	// (String) Runtime detail status.
 	RuntimeDetailStatus pulumi.StringOutput `pulumi:"runtimeDetailStatus"`
 	// The service name.
 	ServiceName pulumi.StringPtrOutput `pulumi:"serviceName"`
@@ -167,10 +166,12 @@ type Service struct {
 	// - `DNS`: a DNS domain service (set `addresses`, optionally `dnsServers`).
 	// - `FC3`: a Function Compute service (set `qualifier`).
 	SourceType pulumi.StringPtrOutput `pulumi:"sourceType"`
-	// Unhealthy endpoints.
+	// (List) Unhealthy endpoints.
 	UnhealthyEndpoints pulumi.StringArrayOutput `pulumi:"unhealthyEndpoints"`
-	// Update timestamp.
+	// (Int) Update timestamp.
 	UpdateTimestamp pulumi.IntOutput `pulumi:"updateTimestamp"`
+	// Specifies whether to access the backend service through your VPC. When set to `true`, the service accesses backend services through your VPC; when set to `false`, it uses the shared gateway egress. If omitted when the service is created, the default value depends on the service source type; if the API does not return this value, the provider records `false` and the service keeps the historical egress rule. For an existing service, omitting or removing this argument keeps the current setting; set it explicitly to `true` or `false` to change it.
+	UseSocks5Proxy pulumi.BoolOutput `pulumi:"useSocks5Proxy"`
 }
 
 // NewService registers a new resource with the given unique name, arguments, and options.
@@ -205,7 +206,7 @@ func GetService(ctx *pulumi.Context,
 type serviceState struct {
 	// A list of domain names or fixed addresses.
 	Addresses []string `pulumi:"addresses"`
-	// Creation timestamp.
+	// (Int) Creation timestamp.
 	CreateTimestamp *int `pulumi:"createTimestamp"`
 	// The list of DNS server addresses. Used when `sourceType` is `DNS`.
 	DnsServers []string `pulumi:"dnsServers"`
@@ -215,7 +216,7 @@ type serviceState struct {
 	GatewayId *string `pulumi:"gatewayId"`
 	// Health check configuration See `healthCheckConfig` below.
 	HealthCheckConfig *ServiceHealthCheckConfig `pulumi:"healthCheckConfig"`
-	// Health status.
+	// (String) Health status.
 	HealthStatus *string `pulumi:"healthStatus"`
 	// Healthy panic threshold
 	HealthyPanicThreshold *float64 `pulumi:"healthyPanicThreshold"`
@@ -223,9 +224,9 @@ type serviceState struct {
 	Namespace *string `pulumi:"namespace"`
 	// Outlier detection configuration See `outlierDetectionConfig` below.
 	OutlierDetectionConfig *ServiceOutlierDetectionConfig `pulumi:"outlierDetectionConfig"`
-	// Outlier endpoints.
+	// (List) Outlier endpoints.
 	OutlierEndpoints []string `pulumi:"outlierEndpoints"`
-	// Port information derived by the gateway. Each element contains:
+	// Port information derived by the gateway.
 	Ports []ServicePort `pulumi:"ports"`
 	// Service protocol.
 	//
@@ -235,9 +236,9 @@ type serviceState struct {
 	Qualifier *string `pulumi:"qualifier"`
 	// The ID of the resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// Runtime detail error code.
+	// (String) Runtime detail error code.
 	RuntimeDetailErrorCode *string `pulumi:"runtimeDetailErrorCode"`
-	// Runtime detail status.
+	// (String) Runtime detail status.
 	RuntimeDetailStatus *string `pulumi:"runtimeDetailStatus"`
 	// The service name.
 	ServiceName *string `pulumi:"serviceName"`
@@ -246,16 +247,18 @@ type serviceState struct {
 	// - `DNS`: a DNS domain service (set `addresses`, optionally `dnsServers`).
 	// - `FC3`: a Function Compute service (set `qualifier`).
 	SourceType *string `pulumi:"sourceType"`
-	// Unhealthy endpoints.
+	// (List) Unhealthy endpoints.
 	UnhealthyEndpoints []string `pulumi:"unhealthyEndpoints"`
-	// Update timestamp.
+	// (Int) Update timestamp.
 	UpdateTimestamp *int `pulumi:"updateTimestamp"`
+	// Specifies whether to access the backend service through your VPC. When set to `true`, the service accesses backend services through your VPC; when set to `false`, it uses the shared gateway egress. If omitted when the service is created, the default value depends on the service source type; if the API does not return this value, the provider records `false` and the service keeps the historical egress rule. For an existing service, omitting or removing this argument keeps the current setting; set it explicitly to `true` or `false` to change it.
+	UseSocks5Proxy *bool `pulumi:"useSocks5Proxy"`
 }
 
 type ServiceState struct {
 	// A list of domain names or fixed addresses.
 	Addresses pulumi.StringArrayInput
-	// Creation timestamp.
+	// (Int) Creation timestamp.
 	CreateTimestamp pulumi.IntPtrInput
 	// The list of DNS server addresses. Used when `sourceType` is `DNS`.
 	DnsServers pulumi.StringArrayInput
@@ -265,7 +268,7 @@ type ServiceState struct {
 	GatewayId pulumi.StringPtrInput
 	// Health check configuration See `healthCheckConfig` below.
 	HealthCheckConfig ServiceHealthCheckConfigPtrInput
-	// Health status.
+	// (String) Health status.
 	HealthStatus pulumi.StringPtrInput
 	// Healthy panic threshold
 	HealthyPanicThreshold pulumi.Float64PtrInput
@@ -273,9 +276,9 @@ type ServiceState struct {
 	Namespace pulumi.StringPtrInput
 	// Outlier detection configuration See `outlierDetectionConfig` below.
 	OutlierDetectionConfig ServiceOutlierDetectionConfigPtrInput
-	// Outlier endpoints.
+	// (List) Outlier endpoints.
 	OutlierEndpoints pulumi.StringArrayInput
-	// Port information derived by the gateway. Each element contains:
+	// Port information derived by the gateway.
 	Ports ServicePortArrayInput
 	// Service protocol.
 	//
@@ -285,9 +288,9 @@ type ServiceState struct {
 	Qualifier pulumi.StringPtrInput
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringPtrInput
-	// Runtime detail error code.
+	// (String) Runtime detail error code.
 	RuntimeDetailErrorCode pulumi.StringPtrInput
-	// Runtime detail status.
+	// (String) Runtime detail status.
 	RuntimeDetailStatus pulumi.StringPtrInput
 	// The service name.
 	ServiceName pulumi.StringPtrInput
@@ -296,10 +299,12 @@ type ServiceState struct {
 	// - `DNS`: a DNS domain service (set `addresses`, optionally `dnsServers`).
 	// - `FC3`: a Function Compute service (set `qualifier`).
 	SourceType pulumi.StringPtrInput
-	// Unhealthy endpoints.
+	// (List) Unhealthy endpoints.
 	UnhealthyEndpoints pulumi.StringArrayInput
-	// Update timestamp.
+	// (Int) Update timestamp.
 	UpdateTimestamp pulumi.IntPtrInput
+	// Specifies whether to access the backend service through your VPC. When set to `true`, the service accesses backend services through your VPC; when set to `false`, it uses the shared gateway egress. If omitted when the service is created, the default value depends on the service source type; if the API does not return this value, the provider records `false` and the service keeps the historical egress rule. For an existing service, omitting or removing this argument keeps the current setting; set it explicitly to `true` or `false` to change it.
+	UseSocks5Proxy pulumi.BoolPtrInput
 }
 
 func (ServiceState) ElementType() reflect.Type {
@@ -344,6 +349,8 @@ type serviceArgs struct {
 	// - `DNS`: a DNS domain service (set `addresses`, optionally `dnsServers`).
 	// - `FC3`: a Function Compute service (set `qualifier`).
 	SourceType *string `pulumi:"sourceType"`
+	// Specifies whether to access the backend service through your VPC. When set to `true`, the service accesses backend services through your VPC; when set to `false`, it uses the shared gateway egress. If omitted when the service is created, the default value depends on the service source type; if the API does not return this value, the provider records `false` and the service keeps the historical egress rule. For an existing service, omitting or removing this argument keeps the current setting; set it explicitly to `true` or `false` to change it.
+	UseSocks5Proxy *bool `pulumi:"useSocks5Proxy"`
 }
 
 // The set of arguments for constructing a Service resource.
@@ -379,6 +386,8 @@ type ServiceArgs struct {
 	// - `DNS`: a DNS domain service (set `addresses`, optionally `dnsServers`).
 	// - `FC3`: a Function Compute service (set `qualifier`).
 	SourceType pulumi.StringPtrInput
+	// Specifies whether to access the backend service through your VPC. When set to `true`, the service accesses backend services through your VPC; when set to `false`, it uses the shared gateway egress. If omitted when the service is created, the default value depends on the service source type; if the API does not return this value, the provider records `false` and the service keeps the historical egress rule. For an existing service, omitting or removing this argument keeps the current setting; set it explicitly to `true` or `false` to change it.
+	UseSocks5Proxy pulumi.BoolPtrInput
 }
 
 func (ServiceArgs) ElementType() reflect.Type {
@@ -473,7 +482,7 @@ func (o ServiceOutput) Addresses() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Service) pulumi.StringArrayOutput { return v.Addresses }).(pulumi.StringArrayOutput)
 }
 
-// Creation timestamp.
+// (Int) Creation timestamp.
 func (o ServiceOutput) CreateTimestamp() pulumi.IntOutput {
 	return o.ApplyT(func(v *Service) pulumi.IntOutput { return v.CreateTimestamp }).(pulumi.IntOutput)
 }
@@ -498,7 +507,7 @@ func (o ServiceOutput) HealthCheckConfig() ServiceHealthCheckConfigOutput {
 	return o.ApplyT(func(v *Service) ServiceHealthCheckConfigOutput { return v.HealthCheckConfig }).(ServiceHealthCheckConfigOutput)
 }
 
-// Health status.
+// (String) Health status.
 func (o ServiceOutput) HealthStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v *Service) pulumi.StringOutput { return v.HealthStatus }).(pulumi.StringOutput)
 }
@@ -518,12 +527,12 @@ func (o ServiceOutput) OutlierDetectionConfig() ServiceOutlierDetectionConfigOut
 	return o.ApplyT(func(v *Service) ServiceOutlierDetectionConfigOutput { return v.OutlierDetectionConfig }).(ServiceOutlierDetectionConfigOutput)
 }
 
-// Outlier endpoints.
+// (List) Outlier endpoints.
 func (o ServiceOutput) OutlierEndpoints() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Service) pulumi.StringArrayOutput { return v.OutlierEndpoints }).(pulumi.StringArrayOutput)
 }
 
-// Port information derived by the gateway. Each element contains:
+// Port information derived by the gateway.
 func (o ServiceOutput) Ports() ServicePortArrayOutput {
 	return o.ApplyT(func(v *Service) ServicePortArrayOutput { return v.Ports }).(ServicePortArrayOutput)
 }
@@ -545,12 +554,12 @@ func (o ServiceOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Service) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// Runtime detail error code.
+// (String) Runtime detail error code.
 func (o ServiceOutput) RuntimeDetailErrorCode() pulumi.StringOutput {
 	return o.ApplyT(func(v *Service) pulumi.StringOutput { return v.RuntimeDetailErrorCode }).(pulumi.StringOutput)
 }
 
-// Runtime detail status.
+// (String) Runtime detail status.
 func (o ServiceOutput) RuntimeDetailStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v *Service) pulumi.StringOutput { return v.RuntimeDetailStatus }).(pulumi.StringOutput)
 }
@@ -568,14 +577,19 @@ func (o ServiceOutput) SourceType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Service) pulumi.StringPtrOutput { return v.SourceType }).(pulumi.StringPtrOutput)
 }
 
-// Unhealthy endpoints.
+// (List) Unhealthy endpoints.
 func (o ServiceOutput) UnhealthyEndpoints() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Service) pulumi.StringArrayOutput { return v.UnhealthyEndpoints }).(pulumi.StringArrayOutput)
 }
 
-// Update timestamp.
+// (Int) Update timestamp.
 func (o ServiceOutput) UpdateTimestamp() pulumi.IntOutput {
 	return o.ApplyT(func(v *Service) pulumi.IntOutput { return v.UpdateTimestamp }).(pulumi.IntOutput)
+}
+
+// Specifies whether to access the backend service through your VPC. When set to `true`, the service accesses backend services through your VPC; when set to `false`, it uses the shared gateway egress. If omitted when the service is created, the default value depends on the service source type; if the API does not return this value, the provider records `false` and the service keeps the historical egress rule. For an existing service, omitting or removing this argument keeps the current setting; set it explicitly to `true` or `false` to change it.
+func (o ServiceOutput) UseSocks5Proxy() pulumi.BoolOutput {
+	return o.ApplyT(func(v *Service) pulumi.BoolOutput { return v.UseSocks5Proxy }).(pulumi.BoolOutput)
 }
 
 type ServiceArrayOutput struct{ *pulumi.OutputState }

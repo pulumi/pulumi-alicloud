@@ -305,7 +305,7 @@ namespace Pulumi.AliCloud.Cms
     {
         public readonly string? DatasetNameRegex;
         /// <summary>
-        /// A list of Cms Datasets. Each element contains the following attributes:
+        /// A list of Cms Datasets.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDatasetsDatasetResult> Datasets;
         /// <summary>
@@ -315,7 +315,7 @@ namespace Pulumi.AliCloud.Cms
         public readonly ImmutableArray<string> Ids;
         public readonly string? OutputFile;
         /// <summary>
-        /// The name of the workspace to which the dataset belongs.
+        /// (String) The name of the workspace to which the dataset belongs.
         /// </summary>
         public readonly string Workspace;
 

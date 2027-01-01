@@ -68,7 +68,7 @@ class GetDomainsResult:
     @pulumi.getter
     def domain(self) -> Optional[_builtins.str]:
         """
-        The name of the domain.
+        (String) The name of the domain.
         """
         return pulumi.get(self, "domain")
 
@@ -76,7 +76,7 @@ class GetDomainsResult:
     @pulumi.getter
     def domains(self) -> Sequence['outputs.GetDomainsDomainResult']:
         """
-        A list of Domain Entries. Each element contains the following attributes:
+        A list of Domain Entries.
         """
         return pulumi.get(self, "domains")
 

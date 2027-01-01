@@ -11,132 +11,132 @@ import java.util.Objects;
 @CustomType
 public final class GetDomainsDomain {
     /**
-     * @return Indicates whether your ownership of the domain is verified.
+     * @return (String) Indicates whether your ownership of the domain is verified.
      * 
      */
     private String cnameAuthStatus;
     /**
-     * @return Indicates whether the CNAME record is successfully verified. **Note:** `cnameConfirmStatus` takes effect only if `enableDetails` is set to `true`.
+     * @return (String) Indicates whether the CNAME record is successfully verified.
      * 
      */
     private String cnameConfirmStatus;
     /**
-     * @return The value of the CNAME record. **Note:** `cnameRecord` takes effect only if `enableDetails` is set to `true`.
+     * @return (String) The value of the CNAME record.
      * 
      */
     private String cnameRecord;
     /**
-     * @return The time when the DNS record was created.
+     * @return (String) The time when the DNS record was created.
      * 
      */
     private String createTime;
     /**
-     * @return The default domain name. **Note:** `defaultDomain` takes effect only if `enableDetails` is set to `true`.
+     * @return (String) The default domain name.
      * 
      */
     private String defaultDomain;
     /**
-     * @return (Available since v1.227.1) The DKIM validation flag. **Note:** `dkimAuthStatus` takes effect only if `enableDetails` is set to `true`.
+     * @return (String, Available since v1.227.1) The DKIM validation flag.
      * 
      */
     private String dkimAuthStatus;
     /**
-     * @return (Available since v1.227.1) The DKIM public key. **Note:** `dkimPublicKey` takes effect only if `enableDetails` is set to `true`.
+     * @return (String, Available since v1.227.1) The DKIM public key.
      * 
      */
     private String dkimPublicKey;
     /**
-     * @return (Available since v1.227.1) The DKIM Host Record. **Note:** `dkimRr` takes effect only if `enableDetails` is set to `true`.
+     * @return (String, Available since v1.227.1) The DKIM Host Record.
      * 
      */
     private String dkimRr;
     /**
-     * @return (Available since v1.227.1) The DMARC validation flag. **Note:** `dmarcAuthStatus` takes effect only if `enableDetails` is set to `true`.
+     * @return (String, Available since v1.227.1) The DMARC validation flag.
      * 
      */
     private String dmarcAuthStatus;
     /**
-     * @return (Available since v1.227.1) The DMARC Host Record. **Note:** `dmarcHostRecord` takes effect only if `enableDetails` is set to `true`.
+     * @return (String, Available since v1.227.1) The DMARC Host Record.
      * 
      */
     private String dmarcHostRecord;
     /**
-     * @return (Available since v1.227.1) The DMARC record. **Note:** `dmarcRecord` takes effect only if `enableDetails` is set to `true`.
+     * @return (String, Available since v1.227.1) The DMARC record.
      * 
      */
     private String dmarcRecord;
     /**
-     * @return (Available since v1.227.1) The DMARC record value resolved through public DNS. **Note:** `dnsDmarc` takes effect only if `enableDetails` is set to `true`.
+     * @return (String, Available since v1.227.1) The DMARC record value resolved through public DNS.
      * 
      */
     private String dnsDmarc;
     /**
-     * @return The MX record value resolved through public DNS. **Note:** `dnsMx` takes effect only if `enableDetails` is set to `true`.
+     * @return (String) The MX record value resolved through public DNS.
      * 
      */
     private String dnsMx;
     /**
-     * @return The SPF record value resolved through public DNS. **Note:** `dnsSpf` takes effect only if `enableDetails` is set to `true`.
+     * @return (String) The SPF record value resolved through public DNS.
      * 
      */
     private String dnsSpf;
     /**
-     * @return The TXT record value resolved through public DNS. **Note:** `dnsTxt` takes effect only if `enableDetails` is set to `true`.
+     * @return (String) The TXT record value resolved through public DNS.
      * 
      */
     private String dnsTxt;
     /**
-     * @return The ID of the domain name.
+     * @return (String) The ID of the domain name.
      * 
      */
     private String domainId;
     /**
-     * @return The domain name.
+     * @return (String) The domain name.
      * 
      */
     private String domainName;
     /**
-     * @return (Available since v1.227.1) The value of the Domain record.
+     * @return (String, Available since v1.227.1) The value of the Domain record.
      * 
      */
     private String domainRecord;
     /**
-     * @return The type of the domain. **Note:** `domainType` takes effect only if `enableDetails` is set to `true`.
+     * @return (String) The type of the domain.
      * 
      */
     private String domainType;
     /**
-     * @return (Available since v1.227.1) The value of the host record. **Note:** `hostRecord` takes effect only if `enableDetails` is set to `true`.
+     * @return (String, Available since v1.227.1) The value of the host record.
      * 
      */
     private String hostRecord;
     /**
-     * @return The status of ICP filing.
+     * @return (String) The status of ICP filing.
      * 
      */
     private String icpStatus;
     /**
-     * @return The ID of the Domain.
+     * @return (String) The ID of the Domain.
      * 
      */
     private String id;
     /**
-     * @return Indicates whether the MX record is successfully verified.
+     * @return (String) Indicates whether the MX record is successfully verified.
      * 
      */
     private String mxAuthStatus;
     /**
-     * @return The MX verification record provided by the Direct Mail console. **Note:** `mxRecord` takes effect only if `enableDetails` is set to `true`.
+     * @return (String) The MX verification record provided by the Direct Mail console.
      * 
      */
     private String mxRecord;
     /**
-     * @return Indicates whether the SPF record is successfully verified.
+     * @return (String) Indicates whether the SPF record is successfully verified.
      * 
      */
     private String spfAuthStatus;
     /**
-     * @return The SPF verification record provided by the Direct Mail console. **Note:** `spfRecord` takes effect only if `enableDetails` is set to `true`.
+     * @return (String) The SPF verification record provided by the Direct Mail console.
      * 
      */
     private String spfRecord;
@@ -146,194 +146,194 @@ public final class GetDomainsDomain {
      */
     private String status;
     /**
-     * @return The primary domain name. **Note:** `tlDomainName` takes effect only if `enableDetails` is set to `true`.
+     * @return (String) The primary domain name.
      * 
      */
     private String tlDomainName;
     /**
-     * @return The CNAME verification record provided by the Direct Mail console. **Note:** `tracefRecord` takes effect only if `enableDetails` is set to `true`.
+     * @return (String) The CNAME verification record provided by the Direct Mail console.
      * 
      */
     private String tracefRecord;
 
     private GetDomainsDomain() {}
     /**
-     * @return Indicates whether your ownership of the domain is verified.
+     * @return (String) Indicates whether your ownership of the domain is verified.
      * 
      */
     public String cnameAuthStatus() {
         return this.cnameAuthStatus;
     }
     /**
-     * @return Indicates whether the CNAME record is successfully verified. **Note:** `cnameConfirmStatus` takes effect only if `enableDetails` is set to `true`.
+     * @return (String) Indicates whether the CNAME record is successfully verified.
      * 
      */
     public String cnameConfirmStatus() {
         return this.cnameConfirmStatus;
     }
     /**
-     * @return The value of the CNAME record. **Note:** `cnameRecord` takes effect only if `enableDetails` is set to `true`.
+     * @return (String) The value of the CNAME record.
      * 
      */
     public String cnameRecord() {
         return this.cnameRecord;
     }
     /**
-     * @return The time when the DNS record was created.
+     * @return (String) The time when the DNS record was created.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The default domain name. **Note:** `defaultDomain` takes effect only if `enableDetails` is set to `true`.
+     * @return (String) The default domain name.
      * 
      */
     public String defaultDomain() {
         return this.defaultDomain;
     }
     /**
-     * @return (Available since v1.227.1) The DKIM validation flag. **Note:** `dkimAuthStatus` takes effect only if `enableDetails` is set to `true`.
+     * @return (String, Available since v1.227.1) The DKIM validation flag.
      * 
      */
     public String dkimAuthStatus() {
         return this.dkimAuthStatus;
     }
     /**
-     * @return (Available since v1.227.1) The DKIM public key. **Note:** `dkimPublicKey` takes effect only if `enableDetails` is set to `true`.
+     * @return (String, Available since v1.227.1) The DKIM public key.
      * 
      */
     public String dkimPublicKey() {
         return this.dkimPublicKey;
     }
     /**
-     * @return (Available since v1.227.1) The DKIM Host Record. **Note:** `dkimRr` takes effect only if `enableDetails` is set to `true`.
+     * @return (String, Available since v1.227.1) The DKIM Host Record.
      * 
      */
     public String dkimRr() {
         return this.dkimRr;
     }
     /**
-     * @return (Available since v1.227.1) The DMARC validation flag. **Note:** `dmarcAuthStatus` takes effect only if `enableDetails` is set to `true`.
+     * @return (String, Available since v1.227.1) The DMARC validation flag.
      * 
      */
     public String dmarcAuthStatus() {
         return this.dmarcAuthStatus;
     }
     /**
-     * @return (Available since v1.227.1) The DMARC Host Record. **Note:** `dmarcHostRecord` takes effect only if `enableDetails` is set to `true`.
+     * @return (String, Available since v1.227.1) The DMARC Host Record.
      * 
      */
     public String dmarcHostRecord() {
         return this.dmarcHostRecord;
     }
     /**
-     * @return (Available since v1.227.1) The DMARC record. **Note:** `dmarcRecord` takes effect only if `enableDetails` is set to `true`.
+     * @return (String, Available since v1.227.1) The DMARC record.
      * 
      */
     public String dmarcRecord() {
         return this.dmarcRecord;
     }
     /**
-     * @return (Available since v1.227.1) The DMARC record value resolved through public DNS. **Note:** `dnsDmarc` takes effect only if `enableDetails` is set to `true`.
+     * @return (String, Available since v1.227.1) The DMARC record value resolved through public DNS.
      * 
      */
     public String dnsDmarc() {
         return this.dnsDmarc;
     }
     /**
-     * @return The MX record value resolved through public DNS. **Note:** `dnsMx` takes effect only if `enableDetails` is set to `true`.
+     * @return (String) The MX record value resolved through public DNS.
      * 
      */
     public String dnsMx() {
         return this.dnsMx;
     }
     /**
-     * @return The SPF record value resolved through public DNS. **Note:** `dnsSpf` takes effect only if `enableDetails` is set to `true`.
+     * @return (String) The SPF record value resolved through public DNS.
      * 
      */
     public String dnsSpf() {
         return this.dnsSpf;
     }
     /**
-     * @return The TXT record value resolved through public DNS. **Note:** `dnsTxt` takes effect only if `enableDetails` is set to `true`.
+     * @return (String) The TXT record value resolved through public DNS.
      * 
      */
     public String dnsTxt() {
         return this.dnsTxt;
     }
     /**
-     * @return The ID of the domain name.
+     * @return (String) The ID of the domain name.
      * 
      */
     public String domainId() {
         return this.domainId;
     }
     /**
-     * @return The domain name.
+     * @return (String) The domain name.
      * 
      */
     public String domainName() {
         return this.domainName;
     }
     /**
-     * @return (Available since v1.227.1) The value of the Domain record.
+     * @return (String, Available since v1.227.1) The value of the Domain record.
      * 
      */
     public String domainRecord() {
         return this.domainRecord;
     }
     /**
-     * @return The type of the domain. **Note:** `domainType` takes effect only if `enableDetails` is set to `true`.
+     * @return (String) The type of the domain.
      * 
      */
     public String domainType() {
         return this.domainType;
     }
     /**
-     * @return (Available since v1.227.1) The value of the host record. **Note:** `hostRecord` takes effect only if `enableDetails` is set to `true`.
+     * @return (String, Available since v1.227.1) The value of the host record.
      * 
      */
     public String hostRecord() {
         return this.hostRecord;
     }
     /**
-     * @return The status of ICP filing.
+     * @return (String) The status of ICP filing.
      * 
      */
     public String icpStatus() {
         return this.icpStatus;
     }
     /**
-     * @return The ID of the Domain.
+     * @return (String) The ID of the Domain.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Indicates whether the MX record is successfully verified.
+     * @return (String) Indicates whether the MX record is successfully verified.
      * 
      */
     public String mxAuthStatus() {
         return this.mxAuthStatus;
     }
     /**
-     * @return The MX verification record provided by the Direct Mail console. **Note:** `mxRecord` takes effect only if `enableDetails` is set to `true`.
+     * @return (String) The MX verification record provided by the Direct Mail console.
      * 
      */
     public String mxRecord() {
         return this.mxRecord;
     }
     /**
-     * @return Indicates whether the SPF record is successfully verified.
+     * @return (String) Indicates whether the SPF record is successfully verified.
      * 
      */
     public String spfAuthStatus() {
         return this.spfAuthStatus;
     }
     /**
-     * @return The SPF verification record provided by the Direct Mail console. **Note:** `spfRecord` takes effect only if `enableDetails` is set to `true`.
+     * @return (String) The SPF verification record provided by the Direct Mail console.
      * 
      */
     public String spfRecord() {
@@ -347,14 +347,14 @@ public final class GetDomainsDomain {
         return this.status;
     }
     /**
-     * @return The primary domain name. **Note:** `tlDomainName` takes effect only if `enableDetails` is set to `true`.
+     * @return (String) The primary domain name.
      * 
      */
     public String tlDomainName() {
         return this.tlDomainName;
     }
     /**
-     * @return The CNAME verification record provided by the Direct Mail console. **Note:** `tracefRecord` takes effect only if `enableDetails` is set to `true`.
+     * @return (String) The CNAME verification record provided by the Direct Mail console.
      * 
      */
     public String tracefRecord() {

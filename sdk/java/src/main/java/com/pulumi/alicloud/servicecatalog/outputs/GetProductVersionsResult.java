@@ -23,24 +23,30 @@ public final class GetProductVersionsResult {
      */
     private String id;
     /**
-     * @return A list of Product Version IDs.
+     * @return (List) A list of Product Version IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of name of Product Versions.
+     * @return (List) A list of name of Product Versions.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
+    /**
+     * @return (String) Product ID.
+     * 
+     */
     private String productId;
     /**
-     * @return A list of Product Version Entries. Each element contains the following attributes:
+     * @return A list of Product Version Entries.
      * 
      */
     private List<GetProductVersionsProductVersion> productVersions;
     /**
+     * @return (Deprecated since v1.197.0) A list of Product Version Entries.
+     * 
      * @deprecated Field &#39;versions&#39; has been deprecated from provider version 1.197.0.
      * 
      */
@@ -59,7 +65,7 @@ public final class GetProductVersionsResult {
         return this.id;
     }
     /**
-     * @return A list of Product Version IDs.
+     * @return (List) A list of Product Version IDs.
      * 
      */
     public List<String> ids() {
@@ -69,7 +75,7 @@ public final class GetProductVersionsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of name of Product Versions.
+     * @return (List) A list of name of Product Versions.
      * 
      */
     public List<String> names() {
@@ -78,17 +84,23 @@ public final class GetProductVersionsResult {
     public Optional<String> outputFile() {
         return Optional.ofNullable(this.outputFile);
     }
+    /**
+     * @return (String) Product ID.
+     * 
+     */
     public String productId() {
         return this.productId;
     }
     /**
-     * @return A list of Product Version Entries. Each element contains the following attributes:
+     * @return A list of Product Version Entries.
      * 
      */
     public List<GetProductVersionsProductVersion> productVersions() {
         return this.productVersions;
     }
     /**
+     * @return (Deprecated since v1.197.0) A list of Product Version Entries.
+     * 
      * @deprecated Field &#39;versions&#39; has been deprecated from provider version 1.197.0.
      * 
      */

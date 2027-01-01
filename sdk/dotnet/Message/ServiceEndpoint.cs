@@ -62,7 +62,6 @@ namespace Pulumi.AliCloud.Message
 
         /// <summary>
         /// Access point type. Value:
-        /// - public: indicates a public access point. (Currently only public is supported)
         /// </summary>
         [Output("endpointType")]
         public Output<string> EndpointType { get; private set; } = null!;
@@ -121,7 +120,6 @@ namespace Pulumi.AliCloud.Message
 
         /// <summary>
         /// Access point type. Value:
-        /// - public: indicates a public access point. (Currently only public is supported)
         /// </summary>
         [Input("endpointType", required: true)]
         public Input<string> EndpointType { get; set; } = null!;
@@ -142,7 +140,6 @@ namespace Pulumi.AliCloud.Message
 
         /// <summary>
         /// Access point type. Value:
-        /// - public: indicates a public access point. (Currently only public is supported)
         /// </summary>
         [Input("endpointType")]
         public Input<string>? EndpointType { get; set; }

@@ -22,19 +22,19 @@ public final class GetRolesResult {
      */
     private String id;
     /**
-     * @return A list of role IDs.
+     * @return (List) A list of role IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of role names.
+     * @return (List) A list of role names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return A list of roles. Each element contains the following attributes:
+     * @return A list of roles.
      * 
      */
     private List<GetRolesRole> roles;
@@ -51,7 +51,7 @@ public final class GetRolesResult {
         return this.id;
     }
     /**
-     * @return A list of role IDs.
+     * @return (List) A list of role IDs.
      * 
      */
     public List<String> ids() {
@@ -61,7 +61,7 @@ public final class GetRolesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of role names.
+     * @return (List) A list of role names.
      * 
      */
     public List<String> names() {
@@ -71,7 +71,7 @@ public final class GetRolesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of roles. Each element contains the following attributes:
+     * @return A list of roles.
      * 
      */
     public List<GetRolesRole> roles() {

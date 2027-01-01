@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Cms.Outputs
     public sealed class EventNotifyPolicyNotifyStrategyRouteEffectTimeRange
     {
         /// <summary>
-        /// The effective days of the week. Valid values: 0 to 6 (0 indicates Sunday and 6 indicates Saturday).
+        /// The effective days of the week. Valid values: `0` to `6` (0 indicates Sunday and 6 indicates Saturday).
         /// </summary>
         public readonly ImmutableArray<int> DayInWeeks;
         /// <summary>
-        /// The end time in minutes. Valid values: 0 to 1439.
+        /// The end time in minutes. Valid values: `0` to `1439`.
         /// </summary>
         public readonly int? EndTimeInMinute;
         /// <summary>
-        /// The start time in minutes. Valid values: 0 to 1438.
+        /// The start time in minutes. Valid values: `0` to `1438`.
         /// </summary>
         public readonly int? StartTimeInMinute;
         /// <summary>

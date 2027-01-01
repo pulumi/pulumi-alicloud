@@ -13,7 +13,7 @@ import (
 
 // This data source provides the Function Compute custom domains of the current Alibaba Cloud user.
 //
-// > **NOTE:** Available in 1.98.0+
+// > **NOTE:** Available since v1.98.0
 //
 // ## Example Usage
 //
@@ -63,14 +63,14 @@ type GetCustomDomainsArgs struct {
 
 // A collection of values returned by getCustomDomains.
 type GetCustomDomainsResult struct {
-	// A list of custom domains, including the following attributes:
+	// A list of custom domains.
 	Domains []GetCustomDomainsDomain `pulumi:"domains"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of custom domain ids.
+	// (List) A list of custom domain ids.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of custom domain names.
+	// (List) A list of custom domain names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
 }
@@ -109,7 +109,7 @@ func (o GetCustomDomainsResultOutput) ToGetCustomDomainsResultOutputWithContext(
 	return o
 }
 
-// A list of custom domains, including the following attributes:
+// A list of custom domains.
 func (o GetCustomDomainsResultOutput) Domains() GetCustomDomainsDomainArrayOutput {
 	return o.ApplyT(func(v GetCustomDomainsResult) []GetCustomDomainsDomain { return v.Domains }).(GetCustomDomainsDomainArrayOutput)
 }
@@ -119,7 +119,7 @@ func (o GetCustomDomainsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCustomDomainsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of custom domain ids.
+// (List) A list of custom domain ids.
 func (o GetCustomDomainsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetCustomDomainsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -128,7 +128,7 @@ func (o GetCustomDomainsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetCustomDomainsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of custom domain names.
+// (List) A list of custom domain names.
 func (o GetCustomDomainsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetCustomDomainsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }

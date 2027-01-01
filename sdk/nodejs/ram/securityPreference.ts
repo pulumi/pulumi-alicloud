@@ -36,7 +36,7 @@ import * as utilities from "../utilities";
  * RAM Security Preference can be imported using the id, e.g.
  *
  * ```sh
- * $ terraform import alicloud_ram_security_preference.example 
+ * $ terraform import alicloud_ram_security_preference.example
  * ```
  */
 export class SecurityPreference extends pulumi.CustomResource {
@@ -109,6 +109,10 @@ export class SecurityPreference extends pulumi.CustomResource {
      */
     declare public readonly allowUserToManagePersonalDingTalk: pulumi.Output<boolean>;
     /**
+     * Whether to allow RAM users to manage their own service credentials (API keys). Valid values:
+     */
+    declare public readonly allowUserToManageServiceCredentials: pulumi.Output<boolean>;
+    /**
      * Whether to save the verification status of a RAM user after logging in using multi-factor authentication. The validity period is 7 days. Value:
      * - true: Allow.
      * - false (default): Not allowed.
@@ -133,8 +137,8 @@ export class SecurityPreference extends pulumi.CustomResource {
     declare public readonly loginNetworkMasks: pulumi.Output<string | undefined>;
     /**
      * The validity period of the logon session of RAM users.
-     * Valid values: 1 to 24. Unit: hours.
-     * Default value: 6.
+     * Valid values: `1` to `24`. Unit: hours.
+     * Default value: `6`.
      */
     declare public readonly loginSessionDuration: pulumi.Output<number>;
     /**
@@ -185,6 +189,7 @@ export class SecurityPreference extends pulumi.CustomResource {
             resourceInputs["allowUserToManageAccessKeys"] = state?.allowUserToManageAccessKeys;
             resourceInputs["allowUserToManageMfaDevices"] = state?.allowUserToManageMfaDevices;
             resourceInputs["allowUserToManagePersonalDingTalk"] = state?.allowUserToManagePersonalDingTalk;
+            resourceInputs["allowUserToManageServiceCredentials"] = state?.allowUserToManageServiceCredentials;
             resourceInputs["enableSaveMfaTicket"] = state?.enableSaveMfaTicket;
             resourceInputs["enforceMfaForLogin"] = state?.enforceMfaForLogin;
             resourceInputs["loginNetworkMasks"] = state?.loginNetworkMasks;
@@ -201,6 +206,7 @@ export class SecurityPreference extends pulumi.CustomResource {
             resourceInputs["allowUserToManageAccessKeys"] = args?.allowUserToManageAccessKeys;
             resourceInputs["allowUserToManageMfaDevices"] = args?.allowUserToManageMfaDevices;
             resourceInputs["allowUserToManagePersonalDingTalk"] = args?.allowUserToManagePersonalDingTalk;
+            resourceInputs["allowUserToManageServiceCredentials"] = args?.allowUserToManageServiceCredentials;
             resourceInputs["enableSaveMfaTicket"] = args?.enableSaveMfaTicket;
             resourceInputs["enforceMfaForLogin"] = args?.enforceMfaForLogin;
             resourceInputs["loginNetworkMasks"] = args?.loginNetworkMasks;
@@ -251,6 +257,10 @@ export interface SecurityPreferenceState {
      */
     allowUserToManagePersonalDingTalk?: pulumi.Input<boolean | undefined>;
     /**
+     * Whether to allow RAM users to manage their own service credentials (API keys). Valid values:
+     */
+    allowUserToManageServiceCredentials?: pulumi.Input<boolean | undefined>;
+    /**
      * Whether to save the verification status of a RAM user after logging in using multi-factor authentication. The validity period is 7 days. Value:
      * - true: Allow.
      * - false (default): Not allowed.
@@ -275,8 +285,8 @@ export interface SecurityPreferenceState {
     loginNetworkMasks?: pulumi.Input<string | undefined>;
     /**
      * The validity period of the logon session of RAM users.
-     * Valid values: 1 to 24. Unit: hours.
-     * Default value: 6.
+     * Valid values: `1` to `24`. Unit: hours.
+     * Default value: `6`.
      */
     loginSessionDuration?: pulumi.Input<number | undefined>;
     /**
@@ -345,6 +355,10 @@ export interface SecurityPreferenceArgs {
      */
     allowUserToManagePersonalDingTalk?: pulumi.Input<boolean | undefined>;
     /**
+     * Whether to allow RAM users to manage their own service credentials (API keys). Valid values:
+     */
+    allowUserToManageServiceCredentials?: pulumi.Input<boolean | undefined>;
+    /**
      * Whether to save the verification status of a RAM user after logging in using multi-factor authentication. The validity period is 7 days. Value:
      * - true: Allow.
      * - false (default): Not allowed.
@@ -369,8 +383,8 @@ export interface SecurityPreferenceArgs {
     loginNetworkMasks?: pulumi.Input<string | undefined>;
     /**
      * The validity period of the logon session of RAM users.
-     * Valid values: 1 to 24. Unit: hours.
-     * Default value: 6.
+     * Valid values: `1` to `24`. Unit: hours.
+     * Default value: `6`.
      */
     loginSessionDuration?: pulumi.Input<number | undefined>;
     /**

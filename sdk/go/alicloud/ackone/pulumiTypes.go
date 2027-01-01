@@ -14,7 +14,7 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type ClusterNetwork struct {
-	// Security group to which the cluster belongs.
+	// (List) Security group to which the cluster belongs.
 	SecurityGroupIds []string `pulumi:"securityGroupIds"`
 	// VpcId to which the cluster belongs.
 	VpcId string `pulumi:"vpcId"`
@@ -34,7 +34,7 @@ type ClusterNetworkInput interface {
 }
 
 type ClusterNetworkArgs struct {
-	// Security group to which the cluster belongs.
+	// (List) Security group to which the cluster belongs.
 	SecurityGroupIds pulumi.StringArrayInput `pulumi:"securityGroupIds"`
 	// VpcId to which the cluster belongs.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
@@ -119,7 +119,7 @@ func (o ClusterNetworkOutput) ToClusterNetworkPtrOutputWithContext(ctx context.C
 	}).(ClusterNetworkPtrOutput)
 }
 
-// Security group to which the cluster belongs.
+// (List) Security group to which the cluster belongs.
 func (o ClusterNetworkOutput) SecurityGroupIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v ClusterNetwork) []string { return v.SecurityGroupIds }).(pulumi.StringArrayOutput)
 }
@@ -158,7 +158,7 @@ func (o ClusterNetworkPtrOutput) Elem() ClusterNetworkOutput {
 	}).(ClusterNetworkOutput)
 }
 
-// Security group to which the cluster belongs.
+// (List) Security group to which the cluster belongs.
 func (o ClusterNetworkPtrOutput) SecurityGroupIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *ClusterNetwork) []string {
 		if v == nil {

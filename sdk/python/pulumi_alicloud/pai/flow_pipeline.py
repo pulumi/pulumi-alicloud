@@ -24,7 +24,7 @@ class FlowPipelineArgs:
         """
         The set of arguments for constructing a FlowPipeline resource.
 
-        :param pulumi.Input[_builtins.str] manifest: The pipeline definition. For more information, see the sample pipeline definition).
+        :param pulumi.Input[_builtins.str] manifest: The pipeline definition. For more information, see the [sample pipeline definition](https://www.alibabacloud.com/help/en/pai/developer-reference/api-paiflow-2021-02-02-createpipeline).
         :param pulumi.Input[_builtins.str] workspace_id: The ID of the workspace.
         """
         pulumi.set(__self__, "manifest", manifest)
@@ -34,7 +34,7 @@ class FlowPipelineArgs:
     @pulumi.getter
     def manifest(self) -> pulumi.Input[_builtins.str]:
         """
-        The pipeline definition. For more information, see the sample pipeline definition).
+        The pipeline definition. For more information, see the [sample pipeline definition](https://www.alibabacloud.com/help/en/pai/developer-reference/api-paiflow-2021-02-02-createpipeline).
         """
         return pulumi.get(self, "manifest")
 
@@ -64,8 +64,8 @@ class _FlowPipelineState:
         """
         Input properties used for looking up and filtering FlowPipeline resources.
 
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource.
-        :param pulumi.Input[_builtins.str] manifest: The pipeline definition. For more information, see the sample pipeline definition).
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource.
+        :param pulumi.Input[_builtins.str] manifest: The pipeline definition. For more information, see the [sample pipeline definition](https://www.alibabacloud.com/help/en/pai/developer-reference/api-paiflow-2021-02-02-createpipeline).
         :param pulumi.Input[_builtins.str] workspace_id: The ID of the workspace.
         """
         if create_time is not None:
@@ -79,7 +79,7 @@ class _FlowPipelineState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -91,7 +91,7 @@ class _FlowPipelineState:
     @pulumi.getter
     def manifest(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The pipeline definition. For more information, see the sample pipeline definition).
+        The pipeline definition. For more information, see the [sample pipeline definition](https://www.alibabacloud.com/help/en/pai/developer-reference/api-paiflow-2021-02-02-createpipeline).
         """
         return pulumi.get(self, "manifest")
 
@@ -259,7 +259,7 @@ class FlowPipeline(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] manifest: The pipeline definition. For more information, see the sample pipeline definition).
+        :param pulumi.Input[_builtins.str] manifest: The pipeline definition. For more information, see the [sample pipeline definition](https://www.alibabacloud.com/help/en/pai/developer-reference/api-paiflow-2021-02-02-createpipeline).
         :param pulumi.Input[_builtins.str] workspace_id: The ID of the workspace.
         """
         ...
@@ -457,8 +457,8 @@ class FlowPipeline(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource.
-        :param pulumi.Input[_builtins.str] manifest: The pipeline definition. For more information, see the sample pipeline definition).
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource.
+        :param pulumi.Input[_builtins.str] manifest: The pipeline definition. For more information, see the [sample pipeline definition](https://www.alibabacloud.com/help/en/pai/developer-reference/api-paiflow-2021-02-02-createpipeline).
         :param pulumi.Input[_builtins.str] workspace_id: The ID of the workspace.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -486,7 +486,7 @@ class FlowPipeline(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -494,7 +494,7 @@ class FlowPipeline(pulumi.CustomResource):
     @pulumi.getter
     def manifest(self) -> pulumi.Output[_builtins.str]:
         """
-        The pipeline definition. For more information, see the sample pipeline definition).
+        The pipeline definition. For more information, see the [sample pipeline definition](https://www.alibabacloud.com/help/en/pai/developer-reference/api-paiflow-2021-02-02-createpipeline).
         """
         return pulumi.get(self, "manifest")
 

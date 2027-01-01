@@ -202,7 +202,7 @@ namespace Pulumi.AliCloud.Dcdn
         public readonly int? PageSize;
         public readonly string? QueryArgs;
         /// <summary>
-        /// A list of Waf Rule Entries. Each element contains the following attributes:
+        /// A list of Waf Rule Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetWafRulesWafRuleResult> WafRules;
 

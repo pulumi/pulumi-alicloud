@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides Service Catalog Portfolio available to the user.[What is Portfolio](https://www.alibabacloud.com/help/en/service-catalog/developer-reference/api-servicecatalog-2021-09-01-createportfolio)
  *
- * > **NOTE:** Available in 1.204.0+
+ * > **NOTE:** Available since v1.204.0+
  *
  * ## Example Usage
  *
@@ -67,7 +67,7 @@ export interface GetPortfoliosArgs {
      */
     scope?: string;
     /**
-     * The field that is used to sort the queried data. The value is fixed as CreateTime, which specifies the creation time of product portfolios.
+     * The field that is used to sort the queried data. The value is fixed as CreateTime, which specifies the creation time of product portfolios. Valid values: `CreateTime`.
      */
     sortBy?: string;
     /**
@@ -85,19 +85,19 @@ export interface GetPortfoliosResult {
      */
     readonly id: string;
     /**
-     * A list of Portfolio IDs.
+     * (List) A list of Portfolio IDs.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of name of Portfolios.
+     * (List) A list of name of Portfolios.
      */
     readonly names: string[];
     readonly outputFile?: string;
     readonly pageNumber?: number;
     readonly pageSize?: number;
     /**
-     * A list of Portfolio Entries. Each element contains the following attributes:
+     * A list of Portfolio Entries.
      */
     readonly portfolios: outputs.servicecatalog.GetPortfoliosPortfolio[];
     readonly productId?: string;
@@ -108,7 +108,7 @@ export interface GetPortfoliosResult {
 /**
  * This data source provides Service Catalog Portfolio available to the user.[What is Portfolio](https://www.alibabacloud.com/help/en/service-catalog/developer-reference/api-servicecatalog-2021-09-01-createportfolio)
  *
- * > **NOTE:** Available in 1.204.0+
+ * > **NOTE:** Available since v1.204.0+
  *
  * ## Example Usage
  *
@@ -166,7 +166,7 @@ export interface GetPortfoliosOutputArgs {
      */
     scope?: pulumi.Input<string | undefined>;
     /**
-     * The field that is used to sort the queried data. The value is fixed as CreateTime, which specifies the creation time of product portfolios.
+     * The field that is used to sort the queried data. The value is fixed as CreateTime, which specifies the creation time of product portfolios. Valid values: `CreateTime`.
      */
     sortBy?: pulumi.Input<string | undefined>;
     /**

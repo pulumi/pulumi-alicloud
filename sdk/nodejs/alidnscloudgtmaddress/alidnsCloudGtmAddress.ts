@@ -176,7 +176,7 @@ export class AlidnsCloudGtmAddress extends pulumi.CustomResource {
      */
     declare public readonly availableMode: pulumi.Output<string>;
     /**
-     * The creation time of the address.
+     * (String) The creation time of the address.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -277,7 +277,7 @@ export interface AlidnsCloudGtmAddressState {
      */
     availableMode?: pulumi.Input<string | undefined>;
     /**
-     * The creation time of the address.
+     * (String) The creation time of the address.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**

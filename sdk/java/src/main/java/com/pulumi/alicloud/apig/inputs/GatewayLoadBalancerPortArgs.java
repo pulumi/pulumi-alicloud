@@ -17,14 +17,14 @@ public final class GatewayLoadBalancerPortArgs extends com.pulumi.resources.Reso
     public static final GatewayLoadBalancerPortArgs Empty = new GatewayLoadBalancerPortArgs();
 
     /**
-     * The port number of the load balancer listener.
+     * (Int) The port number of the load balancer listener.
      * 
      */
     @Import(name="port")
     private @Nullable Output<Integer> port;
 
     /**
-     * @return The port number of the load balancer listener.
+     * @return (Int) The port number of the load balancer listener.
      * 
      */
     public Optional<Output<Integer>> port() {
@@ -32,14 +32,14 @@ public final class GatewayLoadBalancerPortArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * The protocol of the load balancer listener.
+     * (String) The protocol of the load balancer listener.
      * 
      */
     @Import(name="protocol")
     private @Nullable Output<String> protocol;
 
     /**
-     * @return The protocol of the load balancer listener.
+     * @return (String) The protocol of the load balancer listener.
      * 
      */
     public Optional<Output<String>> protocol() {
@@ -72,7 +72,7 @@ public final class GatewayLoadBalancerPortArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param port The port number of the load balancer listener.
+         * @param port (Int) The port number of the load balancer listener.
          * 
          * @return builder
          * 
@@ -83,7 +83,7 @@ public final class GatewayLoadBalancerPortArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param port The port number of the load balancer listener.
+         * @param port (Int) The port number of the load balancer listener.
          * 
          * @return builder
          * 
@@ -93,7 +93,7 @@ public final class GatewayLoadBalancerPortArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param protocol The protocol of the load balancer listener.
+         * @param protocol (String) The protocol of the load balancer listener.
          * 
          * @return builder
          * 
@@ -104,7 +104,7 @@ public final class GatewayLoadBalancerPortArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param protocol The protocol of the load balancer listener.
+         * @param protocol (String) The protocol of the load balancer listener.
          * 
          * @return builder
          * 

@@ -179,7 +179,7 @@ export class DiJob extends pulumi.CustomResource {
      */
     declare public readonly destinationDataSourceType: pulumi.Output<string>;
     /**
-     * Integration Task Id
+     * (Int) Integration Task Id
      */
     declare public /*out*/ readonly diJobId: pulumi.Output<number>;
     /**
@@ -191,17 +191,12 @@ export class DiJob extends pulumi.CustomResource {
      */
     declare public readonly jobSettings: pulumi.Output<outputs.dataworks.DiJobJobSettings | undefined>;
     /**
-     * Synchronization type, optional enumeration values are:
-     *
-     * Fulllandrealtimeincremental (full and real-time incremental)
-     *
-     * RealtimeIncremental
-     *
-     * Full
-     *
-     * Offflineincremental
-     *
-     * FullAndOfflineIncremental (full amount + offline increment)
+     * Synchronization type. Supported values:
+     * - `Fulllandrealtimeincremental`: Full and real-time incremental.
+     * - `RealtimeIncremental`: Real-time incremental.
+     * - `Full`: Full.
+     * - `Offflineincremental`: Offline incremental.
+     * - `FullAndOfflineIncremental`: Full amount plus offline incremental.
      */
     declare public readonly migrationType: pulumi.Output<string>;
     /**
@@ -317,7 +312,7 @@ export interface DiJobState {
      */
     destinationDataSourceType?: pulumi.Input<string | undefined>;
     /**
-     * Integration Task Id
+     * (Int) Integration Task Id
      */
     diJobId?: pulumi.Input<number | undefined>;
     /**
@@ -329,17 +324,12 @@ export interface DiJobState {
      */
     jobSettings?: pulumi.Input<inputs.dataworks.DiJobJobSettings | undefined>;
     /**
-     * Synchronization type, optional enumeration values are:
-     *
-     * Fulllandrealtimeincremental (full and real-time incremental)
-     *
-     * RealtimeIncremental
-     *
-     * Full
-     *
-     * Offflineincremental
-     *
-     * FullAndOfflineIncremental (full amount + offline increment)
+     * Synchronization type. Supported values:
+     * - `Fulllandrealtimeincremental`: Full and real-time incremental.
+     * - `RealtimeIncremental`: Real-time incremental.
+     * - `Full`: Full.
+     * - `Offflineincremental`: Offline incremental.
+     * - `FullAndOfflineIncremental`: Full amount plus offline incremental.
      */
     migrationType?: pulumi.Input<string | undefined>;
     /**
@@ -393,17 +383,12 @@ export interface DiJobArgs {
      */
     jobSettings?: pulumi.Input<inputs.dataworks.DiJobJobSettings | undefined>;
     /**
-     * Synchronization type, optional enumeration values are:
-     *
-     * Fulllandrealtimeincremental (full and real-time incremental)
-     *
-     * RealtimeIncremental
-     *
-     * Full
-     *
-     * Offflineincremental
-     *
-     * FullAndOfflineIncremental (full amount + offline increment)
+     * Synchronization type. Supported values:
+     * - `Fulllandrealtimeincremental`: Full and real-time incremental.
+     * - `RealtimeIncremental`: Real-time incremental.
+     * - `Full`: Full.
+     * - `Offflineincremental`: Offline incremental.
+     * - `FullAndOfflineIncremental`: Full amount plus offline incremental.
      */
     migrationType: pulumi.Input<string>;
     /**

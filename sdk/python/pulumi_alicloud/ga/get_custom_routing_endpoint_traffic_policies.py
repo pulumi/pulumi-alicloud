@@ -66,7 +66,7 @@ class GetCustomRoutingEndpointTrafficPoliciesResult:
     @pulumi.getter(name="acceleratorId")
     def accelerator_id(self) -> _builtins.str:
         """
-        The ID of the GA instance to which the endpoint belongs.
+        (String) The ID of the GA instance to which the endpoint belongs.
         """
         return pulumi.get(self, "accelerator_id")
 
@@ -74,7 +74,7 @@ class GetCustomRoutingEndpointTrafficPoliciesResult:
     @pulumi.getter
     def address(self) -> Optional[_builtins.str]:
         """
-        The IP address of the traffic policy.
+        (String) The IP address of the traffic policy.
         """
         return pulumi.get(self, "address")
 
@@ -82,7 +82,7 @@ class GetCustomRoutingEndpointTrafficPoliciesResult:
     @pulumi.getter(name="customRoutingEndpointTrafficPolicies")
     def custom_routing_endpoint_traffic_policies(self) -> Sequence['outputs.GetCustomRoutingEndpointTrafficPoliciesCustomRoutingEndpointTrafficPolicyResult']:
         """
-        A list of Custom Routing Endpoint Traffic Policies. Each element contains the following attributes:
+        A list of Custom Routing Endpoint Traffic Policies.
         """
         return pulumi.get(self, "custom_routing_endpoint_traffic_policies")
 
@@ -90,7 +90,7 @@ class GetCustomRoutingEndpointTrafficPoliciesResult:
     @pulumi.getter(name="endpointGroupId")
     def endpoint_group_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the Custom Routing Endpoint Group.
+        (String) The ID of the Custom Routing Endpoint Group.
         """
         return pulumi.get(self, "endpoint_group_id")
 
@@ -98,7 +98,7 @@ class GetCustomRoutingEndpointTrafficPoliciesResult:
     @pulumi.getter(name="endpointId")
     def endpoint_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the Custom Routing Endpoint.
+        (String) The ID of the Custom Routing Endpoint.
         """
         return pulumi.get(self, "endpoint_id")
 
@@ -119,7 +119,7 @@ class GetCustomRoutingEndpointTrafficPoliciesResult:
     @pulumi.getter(name="listenerId")
     def listener_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the custom routing listener to which the endpoint belongs.
+        (String) The ID of the custom routing listener to which the endpoint belongs.
         """
         return pulumi.get(self, "listener_id")
 

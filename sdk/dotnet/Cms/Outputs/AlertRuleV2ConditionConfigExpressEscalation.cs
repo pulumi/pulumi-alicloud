@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Cms.Outputs
     public sealed class AlertRuleV2ConditionConfigExpressEscalation
     {
         /// <summary>
-        /// Raw Expression
+        /// Raw expression.
         /// </summary>
         public readonly string? RawExpression;
         /// <summary>
-        /// Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+        /// Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
         /// </summary>
         public readonly string? Severity;
         /// <summary>
-        /// Consecutive Trigger Count
+        /// Consecutive trigger count.
         /// </summary>
         public readonly int? Times;
 

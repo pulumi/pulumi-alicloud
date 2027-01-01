@@ -110,7 +110,7 @@ export class VirtualBorderRouter extends pulumi.CustomResource {
      */
     declare public readonly circuitCode: pulumi.Output<string | undefined>;
     /**
-     * (Available since v1.263.0) The creation time of the VBR.
+     * (String, Available since v1.263.0) The creation time of the VBR.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -120,7 +120,7 @@ export class VirtualBorderRouter extends pulumi.CustomResource {
     /**
      * Multiple of detection time.
      * That is, the maximum number of connection packet losses allowed by the receiver to send messages, which is used to detect whether the link is normal.
-     * Valid values: **3 to 10 * *.
+     * Valid values: `3` to `10`.
      */
     declare public readonly detectMultiplier: pulumi.Output<number>;
     /**
@@ -172,7 +172,7 @@ export class VirtualBorderRouter extends pulumi.CustomResource {
      */
     declare public readonly resourceGroupId: pulumi.Output<string>;
     /**
-     * (Available since v1.263.0) The ID of the route table of the VBR.
+     * (String, Available since v1.263.0) The ID of the route table of the VBR.
      */
     declare public /*out*/ readonly routeTableId: pulumi.Output<string>;
     /**
@@ -180,7 +180,7 @@ export class VirtualBorderRouter extends pulumi.CustomResource {
      */
     declare public readonly sitelinkEnable: pulumi.Output<boolean | undefined>;
     /**
-     * Status of the VBR
+     * The status of the VBR. Supported values:
      */
     declare public readonly status: pulumi.Output<string>;
     /**
@@ -310,7 +310,7 @@ export interface VirtualBorderRouterState {
      */
     circuitCode?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.263.0) The creation time of the VBR.
+     * (String, Available since v1.263.0) The creation time of the VBR.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -320,7 +320,7 @@ export interface VirtualBorderRouterState {
     /**
      * Multiple of detection time.
      * That is, the maximum number of connection packet losses allowed by the receiver to send messages, which is used to detect whether the link is normal.
-     * Valid values: **3 to 10 * *.
+     * Valid values: `3` to `10`.
      */
     detectMultiplier?: pulumi.Input<number | undefined>;
     /**
@@ -372,7 +372,7 @@ export interface VirtualBorderRouterState {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.263.0) The ID of the route table of the VBR.
+     * (String, Available since v1.263.0) The ID of the route table of the VBR.
      */
     routeTableId?: pulumi.Input<string | undefined>;
     /**
@@ -380,7 +380,7 @@ export interface VirtualBorderRouterState {
      */
     sitelinkEnable?: pulumi.Input<boolean | undefined>;
     /**
-     * Status of the VBR
+     * The status of the VBR. Supported values:
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -431,7 +431,7 @@ export interface VirtualBorderRouterArgs {
     /**
      * Multiple of detection time.
      * That is, the maximum number of connection packet losses allowed by the receiver to send messages, which is used to detect whether the link is normal.
-     * Valid values: **3 to 10 * *.
+     * Valid values: `3` to `10`.
      */
     detectMultiplier?: pulumi.Input<number | undefined>;
     /**
@@ -487,7 +487,7 @@ export interface VirtualBorderRouterArgs {
      */
     sitelinkEnable?: pulumi.Input<boolean | undefined>;
     /**
-     * Status of the VBR
+     * The status of the VBR. Supported values:
      */
     status?: pulumi.Input<string | undefined>;
     /**

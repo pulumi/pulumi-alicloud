@@ -409,19 +409,19 @@ namespace Pulumi.AliCloud.Vpc
     public sealed class GetForwardEntriesResult
     {
         /// <summary>
-        /// A list of Forward Entries. Each element contains the following attributes:
+        /// A list of Forward Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetForwardEntriesEntryResult> Entries;
         /// <summary>
-        /// The public IP address.
+        /// (String) The public IP address.
         /// </summary>
         public readonly string? ExternalIp;
         /// <summary>
-        /// The public port.
+        /// (String) The public port.
         /// </summary>
         public readonly string? ExternalPort;
         /// <summary>
-        /// The name of forward entry.
+        /// (String) The name of forward entry.
         /// </summary>
         public readonly string? ForwardEntryName;
         public readonly string ForwardTableId;
@@ -430,29 +430,29 @@ namespace Pulumi.AliCloud.Vpc
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Forward Entries IDs.
+        /// (List) A list of Forward Entries IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// The private IP address.
+        /// (String) The private IP address.
         /// </summary>
         public readonly string? InternalIp;
         /// <summary>
-        /// The private port.
+        /// (String) The private port.
         /// </summary>
         public readonly string? InternalPort;
         /// <summary>
-        /// The protocol type.
+        /// (String) The protocol type.
         /// </summary>
         public readonly string? IpProtocol;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Forward Entries names.
+        /// (List) A list of Forward Entries names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The status of the Forward Entry.
+        /// (String) The status of the Forward Entry.
         /// </summary>
         public readonly string? Status;
 

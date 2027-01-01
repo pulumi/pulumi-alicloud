@@ -64,7 +64,7 @@ class GetDdosCooInstancesResult:
     @pulumi.getter
     def instances(self) -> Sequence['outputs.GetDdosCooInstancesInstanceResult']:
         """
-        A list of apis. Each element contains the following attributes:
+        A list of apis.
         """
         return pulumi.get(self, "instances")
 
@@ -77,7 +77,7 @@ class GetDdosCooInstancesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of instance names.
+        (List) A list of instance names.
         """
         return pulumi.get(self, "names")
 

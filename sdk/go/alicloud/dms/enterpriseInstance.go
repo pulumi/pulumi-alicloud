@@ -178,7 +178,7 @@ type EnterpriseInstance struct {
 	DatabaseUser pulumi.StringOutput `pulumi:"databaseUser"`
 	// The dba id of the database instance.
 	DbaId pulumi.StringOutput `pulumi:"dbaId"`
-	// The instance dba nickname.
+	// (String) The instance dba nickname.
 	DbaNickName pulumi.StringOutput `pulumi:"dbaNickName"`
 	// The DBA of the instance is passed into the Alibaba Cloud uid of the DBA.
 	DbaUid pulumi.IntOutput `pulumi:"dbaUid"`
@@ -218,17 +218,17 @@ type EnterpriseInstance struct {
 	SafeRuleId pulumi.StringOutput `pulumi:"safeRuleId"`
 	// Whether to enable the security hosting feature for the database instance. Possible values: `true`, `false`.
 	//
-	// ~>**NOTE:** The `databaseUser` will be encrypted if `sellTrust` set to `false`.
+	// > **NOTE:** The `databaseUser` will be encrypted if `sellTrust` set to `false`.
 	SellTrust pulumi.BoolOutput `pulumi:"sellTrust"`
 	// The SID. This value must be passed when InstanceType is PostgreSQL or Oracle.
 	Sid pulumi.StringPtrOutput `pulumi:"sid"`
 	// Whether the instance ignores test connectivity. Valid values: `true`, `false`.
 	SkipTest pulumi.BoolPtrOutput `pulumi:"skipTest"`
-	// It has been deprecated from provider version 1.100.0 and 'status' instead.
+	// It has been deprecated from provider version 1.100.0 and `status` instead.
 	//
 	// Deprecated: Field 'state' has been deprecated from version 1.100.0. Use 'status' instead.
 	State pulumi.StringOutput `pulumi:"state"`
-	// The instance status.
+	// (String) The instance status.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The tenant ID.
 	Tid pulumi.IntPtrOutput `pulumi:"tid"`
@@ -322,7 +322,7 @@ type enterpriseInstanceState struct {
 	DatabaseUser *string `pulumi:"databaseUser"`
 	// The dba id of the database instance.
 	DbaId *string `pulumi:"dbaId"`
-	// The instance dba nickname.
+	// (String) The instance dba nickname.
 	DbaNickName *string `pulumi:"dbaNickName"`
 	// The DBA of the instance is passed into the Alibaba Cloud uid of the DBA.
 	DbaUid *int `pulumi:"dbaUid"`
@@ -362,17 +362,17 @@ type enterpriseInstanceState struct {
 	SafeRuleId *string `pulumi:"safeRuleId"`
 	// Whether to enable the security hosting feature for the database instance. Possible values: `true`, `false`.
 	//
-	// ~>**NOTE:** The `databaseUser` will be encrypted if `sellTrust` set to `false`.
+	// > **NOTE:** The `databaseUser` will be encrypted if `sellTrust` set to `false`.
 	SellTrust *bool `pulumi:"sellTrust"`
 	// The SID. This value must be passed when InstanceType is PostgreSQL or Oracle.
 	Sid *string `pulumi:"sid"`
 	// Whether the instance ignores test connectivity. Valid values: `true`, `false`.
 	SkipTest *bool `pulumi:"skipTest"`
-	// It has been deprecated from provider version 1.100.0 and 'status' instead.
+	// It has been deprecated from provider version 1.100.0 and `status` instead.
 	//
 	// Deprecated: Field 'state' has been deprecated from version 1.100.0. Use 'status' instead.
 	State *string `pulumi:"state"`
-	// The instance status.
+	// (String) The instance status.
 	Status *string `pulumi:"status"`
 	// The tenant ID.
 	Tid *int `pulumi:"tid"`
@@ -391,7 +391,7 @@ type EnterpriseInstanceState struct {
 	DatabaseUser pulumi.StringPtrInput
 	// The dba id of the database instance.
 	DbaId pulumi.StringPtrInput
-	// The instance dba nickname.
+	// (String) The instance dba nickname.
 	DbaNickName pulumi.StringPtrInput
 	// The DBA of the instance is passed into the Alibaba Cloud uid of the DBA.
 	DbaUid pulumi.IntPtrInput
@@ -431,17 +431,17 @@ type EnterpriseInstanceState struct {
 	SafeRuleId pulumi.StringPtrInput
 	// Whether to enable the security hosting feature for the database instance. Possible values: `true`, `false`.
 	//
-	// ~>**NOTE:** The `databaseUser` will be encrypted if `sellTrust` set to `false`.
+	// > **NOTE:** The `databaseUser` will be encrypted if `sellTrust` set to `false`.
 	SellTrust pulumi.BoolPtrInput
 	// The SID. This value must be passed when InstanceType is PostgreSQL or Oracle.
 	Sid pulumi.StringPtrInput
 	// Whether the instance ignores test connectivity. Valid values: `true`, `false`.
 	SkipTest pulumi.BoolPtrInput
-	// It has been deprecated from provider version 1.100.0 and 'status' instead.
+	// It has been deprecated from provider version 1.100.0 and `status` instead.
 	//
 	// Deprecated: Field 'state' has been deprecated from version 1.100.0. Use 'status' instead.
 	State pulumi.StringPtrInput
-	// The instance status.
+	// (String) The instance status.
 	Status pulumi.StringPtrInput
 	// The tenant ID.
 	Tid pulumi.IntPtrInput
@@ -508,7 +508,7 @@ type enterpriseInstanceArgs struct {
 	SafeRuleId *string `pulumi:"safeRuleId"`
 	// Whether to enable the security hosting feature for the database instance. Possible values: `true`, `false`.
 	//
-	// ~>**NOTE:** The `databaseUser` will be encrypted if `sellTrust` set to `false`.
+	// > **NOTE:** The `databaseUser` will be encrypted if `sellTrust` set to `false`.
 	SellTrust bool `pulumi:"sellTrust"`
 	// The SID. This value must be passed when InstanceType is PostgreSQL or Oracle.
 	Sid *string `pulumi:"sid"`
@@ -570,7 +570,7 @@ type EnterpriseInstanceArgs struct {
 	SafeRuleId pulumi.StringPtrInput
 	// Whether to enable the security hosting feature for the database instance. Possible values: `true`, `false`.
 	//
-	// ~>**NOTE:** The `databaseUser` will be encrypted if `sellTrust` set to `false`.
+	// > **NOTE:** The `databaseUser` will be encrypted if `sellTrust` set to `false`.
 	SellTrust pulumi.BoolInput
 	// The SID. This value must be passed when InstanceType is PostgreSQL or Oracle.
 	Sid pulumi.StringPtrInput
@@ -691,7 +691,7 @@ func (o EnterpriseInstanceOutput) DbaId() pulumi.StringOutput {
 	return o.ApplyT(func(v *EnterpriseInstance) pulumi.StringOutput { return v.DbaId }).(pulumi.StringOutput)
 }
 
-// The instance dba nickname.
+// (String) The instance dba nickname.
 func (o EnterpriseInstanceOutput) DbaNickName() pulumi.StringOutput {
 	return o.ApplyT(func(v *EnterpriseInstance) pulumi.StringOutput { return v.DbaNickName }).(pulumi.StringOutput)
 }
@@ -785,7 +785,7 @@ func (o EnterpriseInstanceOutput) SafeRuleId() pulumi.StringOutput {
 
 // Whether to enable the security hosting feature for the database instance. Possible values: `true`, `false`.
 //
-// ~>**NOTE:** The `databaseUser` will be encrypted if `sellTrust` set to `false`.
+// > **NOTE:** The `databaseUser` will be encrypted if `sellTrust` set to `false`.
 func (o EnterpriseInstanceOutput) SellTrust() pulumi.BoolOutput {
 	return o.ApplyT(func(v *EnterpriseInstance) pulumi.BoolOutput { return v.SellTrust }).(pulumi.BoolOutput)
 }
@@ -800,14 +800,14 @@ func (o EnterpriseInstanceOutput) SkipTest() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *EnterpriseInstance) pulumi.BoolPtrOutput { return v.SkipTest }).(pulumi.BoolPtrOutput)
 }
 
-// It has been deprecated from provider version 1.100.0 and 'status' instead.
+// It has been deprecated from provider version 1.100.0 and `status` instead.
 //
 // Deprecated: Field 'state' has been deprecated from version 1.100.0. Use 'status' instead.
 func (o EnterpriseInstanceOutput) State() pulumi.StringOutput {
 	return o.ApplyT(func(v *EnterpriseInstance) pulumi.StringOutput { return v.State }).(pulumi.StringOutput)
 }
 
-// The instance status.
+// (String) The instance status.
 func (o EnterpriseInstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *EnterpriseInstance) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

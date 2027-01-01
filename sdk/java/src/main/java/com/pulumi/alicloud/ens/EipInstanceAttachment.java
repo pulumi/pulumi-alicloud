@@ -181,14 +181,14 @@ public class EipInstanceAttachment extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.standby);
     }
     /**
-     * The status of the EIP.
+     * (String) The status of the EIP.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the EIP.
+     * @return (String) The status of the EIP.
      * 
      */
     public Output<String> status() {

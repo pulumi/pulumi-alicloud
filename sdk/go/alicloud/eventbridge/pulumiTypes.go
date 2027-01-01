@@ -1576,7 +1576,9 @@ func (o ConnectionAuthParametersOauthParametersOauthHttpParametersQueryStringPar
 }
 
 type ConnectionNetworkParameters struct {
-	// The network type. Valid values: `PublicNetwork`, `PrivateNetwork`. **NOTE:** If you set `networkType` to `PrivateNetwork`, you must configure `vpcId`, `vswitcheId`, and `securityGroupId`.
+	// The network type. Valid values: `PublicNetwork`, `PrivateNetwork`.
+	//
+	// > **NOTE:** If you set `networkType` to `PrivateNetwork`, you must configure `vpcId`, `vswitcheId`, and `securityGroupId`.
 	NetworkType string `pulumi:"networkType"`
 	// The ID of the security group.
 	SecurityGroupId *string `pulumi:"securityGroupId"`
@@ -1598,7 +1600,9 @@ type ConnectionNetworkParametersInput interface {
 }
 
 type ConnectionNetworkParametersArgs struct {
-	// The network type. Valid values: `PublicNetwork`, `PrivateNetwork`. **NOTE:** If you set `networkType` to `PrivateNetwork`, you must configure `vpcId`, `vswitcheId`, and `securityGroupId`.
+	// The network type. Valid values: `PublicNetwork`, `PrivateNetwork`.
+	//
+	// > **NOTE:** If you set `networkType` to `PrivateNetwork`, you must configure `vpcId`, `vswitcheId`, and `securityGroupId`.
 	NetworkType pulumi.StringInput `pulumi:"networkType"`
 	// The ID of the security group.
 	SecurityGroupId pulumi.StringPtrInput `pulumi:"securityGroupId"`
@@ -1685,7 +1689,9 @@ func (o ConnectionNetworkParametersOutput) ToConnectionNetworkParametersPtrOutpu
 	}).(ConnectionNetworkParametersPtrOutput)
 }
 
-// The network type. Valid values: `PublicNetwork`, `PrivateNetwork`. **NOTE:** If you set `networkType` to `PrivateNetwork`, you must configure `vpcId`, `vswitcheId`, and `securityGroupId`.
+// The network type. Valid values: `PublicNetwork`, `PrivateNetwork`.
+//
+// > **NOTE:** If you set `networkType` to `PrivateNetwork`, you must configure `vpcId`, `vswitcheId`, and `securityGroupId`.
 func (o ConnectionNetworkParametersOutput) NetworkType() pulumi.StringOutput {
 	return o.ApplyT(func(v ConnectionNetworkParameters) string { return v.NetworkType }).(pulumi.StringOutput)
 }
@@ -1729,7 +1735,9 @@ func (o ConnectionNetworkParametersPtrOutput) Elem() ConnectionNetworkParameters
 	}).(ConnectionNetworkParametersOutput)
 }
 
-// The network type. Valid values: `PublicNetwork`, `PrivateNetwork`. **NOTE:** If you set `networkType` to `PrivateNetwork`, you must configure `vpcId`, `vswitcheId`, and `securityGroupId`.
+// The network type. Valid values: `PublicNetwork`, `PrivateNetwork`.
+//
+// > **NOTE:** If you set `networkType` to `PrivateNetwork`, you must configure `vpcId`, `vswitcheId`, and `securityGroupId`.
 func (o ConnectionNetworkParametersPtrOutput) NetworkType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ConnectionNetworkParameters) *string {
 		if v == nil {
@@ -1783,7 +1791,7 @@ type EventSourceV2SourceHttpEventParameters struct {
 	// - TRACE
 	// - CONNECT
 	Methods []string `pulumi:"methods"`
-	// The public network request URL.
+	// (List) The public network request URL.
 	PublicWebHookUrls []string `pulumi:"publicWebHookUrls"`
 	// Security domain name configuration. This parameter must be set only when SecurityConfig is set to referer. You can fill in the domain name.
 	Referers []string `pulumi:"referers"`
@@ -1797,7 +1805,7 @@ type EventSourceV2SourceHttpEventParameters struct {
 	// - HTTPS
 	// - HTTP&HTTPS
 	Type *string `pulumi:"type"`
-	// The intranet request URL.
+	// (List) The intranet request URL.
 	VpcWebHookUrls []string `pulumi:"vpcWebHookUrls"`
 }
 
@@ -1826,7 +1834,7 @@ type EventSourceV2SourceHttpEventParametersArgs struct {
 	// - TRACE
 	// - CONNECT
 	Methods pulumi.StringArrayInput `pulumi:"methods"`
-	// The public network request URL.
+	// (List) The public network request URL.
 	PublicWebHookUrls pulumi.StringArrayInput `pulumi:"publicWebHookUrls"`
 	// Security domain name configuration. This parameter must be set only when SecurityConfig is set to referer. You can fill in the domain name.
 	Referers pulumi.StringArrayInput `pulumi:"referers"`
@@ -1840,7 +1848,7 @@ type EventSourceV2SourceHttpEventParametersArgs struct {
 	// - HTTPS
 	// - HTTP&HTTPS
 	Type pulumi.StringPtrInput `pulumi:"type"`
-	// The intranet request URL.
+	// (List) The intranet request URL.
 	VpcWebHookUrls pulumi.StringArrayInput `pulumi:"vpcWebHookUrls"`
 }
 
@@ -1940,7 +1948,7 @@ func (o EventSourceV2SourceHttpEventParametersOutput) Methods() pulumi.StringArr
 	return o.ApplyT(func(v EventSourceV2SourceHttpEventParameters) []string { return v.Methods }).(pulumi.StringArrayOutput)
 }
 
-// The public network request URL.
+// (List) The public network request URL.
 func (o EventSourceV2SourceHttpEventParametersOutput) PublicWebHookUrls() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v EventSourceV2SourceHttpEventParameters) []string { return v.PublicWebHookUrls }).(pulumi.StringArrayOutput)
 }
@@ -1966,7 +1974,7 @@ func (o EventSourceV2SourceHttpEventParametersOutput) Type() pulumi.StringPtrOut
 	return o.ApplyT(func(v EventSourceV2SourceHttpEventParameters) *string { return v.Type }).(pulumi.StringPtrOutput)
 }
 
-// The intranet request URL.
+// (List) The intranet request URL.
 func (o EventSourceV2SourceHttpEventParametersOutput) VpcWebHookUrls() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v EventSourceV2SourceHttpEventParameters) []string { return v.VpcWebHookUrls }).(pulumi.StringArrayOutput)
 }
@@ -2024,7 +2032,7 @@ func (o EventSourceV2SourceHttpEventParametersPtrOutput) Methods() pulumi.String
 	}).(pulumi.StringArrayOutput)
 }
 
-// The public network request URL.
+// (List) The public network request URL.
 func (o EventSourceV2SourceHttpEventParametersPtrOutput) PublicWebHookUrls() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *EventSourceV2SourceHttpEventParameters) []string {
 		if v == nil {
@@ -2070,7 +2078,7 @@ func (o EventSourceV2SourceHttpEventParametersPtrOutput) Type() pulumi.StringPtr
 	}).(pulumi.StringPtrOutput)
 }
 
-// The intranet request URL.
+// (List) The intranet request URL.
 func (o EventSourceV2SourceHttpEventParametersPtrOutput) VpcWebHookUrls() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *EventSourceV2SourceHttpEventParameters) []string {
 		if v == nil {
@@ -3848,7 +3856,8 @@ type RuleTarget struct {
 	// The ID of the custom event target.
 	TargetId string `pulumi:"targetId"`
 	// The type of the event target. Valid values: `acs.alikafka`, `acs.api.destination`, `acs.arms.loki`, `acs.datahub`, `acs.dingtalk`, `acs.eventbridge`, `acs.eventbridge.olap`, `acs.eventbus.SLSCloudLens`, `acs.fc.function`, `acs.fnf`, `acs.k8s`, `acs.mail`, `acs.mns.queue`, `acs.mns.topic`, `acs.openapi`, `acs.rabbitmq`, `acs.rds.mysql`, `acs.rocketmq`, `acs.sae`, `acs.sls`, `acs.sms`, `ApacheKafkaSelf`, `http`,`https` and `mysql`.
-	// **NOTE:** From version 1.208.1, `type` can be set to `acs.alikafka`, `acs.api.destination`, `acs.arms.loki`, `acs.datahub`, `acs.eventbridge.olap`, `acs.eventbus.SLSCloudLens`, `acs.fnf`, `acs.k8s`, `acs.openapi`, `acs.rds.mysql`, `acs.sae`, `acs.sls`, `mysql`.
+	//
+	// > **NOTE:** From version 1.208.1, `type` can be set to `acs.alikafka`, `acs.api.destination`, `acs.arms.loki`, `acs.datahub`, `acs.eventbridge.olap`, `acs.eventbus.SLSCloudLens`, `acs.fnf`, `acs.k8s`, `acs.openapi`, `acs.rds.mysql`, `acs.sae`, `acs.sls`, `mysql`.
 	Type string `pulumi:"type"`
 }
 
@@ -3877,7 +3886,8 @@ type RuleTargetArgs struct {
 	// The ID of the custom event target.
 	TargetId pulumi.StringInput `pulumi:"targetId"`
 	// The type of the event target. Valid values: `acs.alikafka`, `acs.api.destination`, `acs.arms.loki`, `acs.datahub`, `acs.dingtalk`, `acs.eventbridge`, `acs.eventbridge.olap`, `acs.eventbus.SLSCloudLens`, `acs.fc.function`, `acs.fnf`, `acs.k8s`, `acs.mail`, `acs.mns.queue`, `acs.mns.topic`, `acs.openapi`, `acs.rabbitmq`, `acs.rds.mysql`, `acs.rocketmq`, `acs.sae`, `acs.sls`, `acs.sms`, `ApacheKafkaSelf`, `http`,`https` and `mysql`.
-	// **NOTE:** From version 1.208.1, `type` can be set to `acs.alikafka`, `acs.api.destination`, `acs.arms.loki`, `acs.datahub`, `acs.eventbridge.olap`, `acs.eventbus.SLSCloudLens`, `acs.fnf`, `acs.k8s`, `acs.openapi`, `acs.rds.mysql`, `acs.sae`, `acs.sls`, `mysql`.
+	//
+	// > **NOTE:** From version 1.208.1, `type` can be set to `acs.alikafka`, `acs.api.destination`, `acs.arms.loki`, `acs.datahub`, `acs.eventbridge.olap`, `acs.eventbus.SLSCloudLens`, `acs.fnf`, `acs.k8s`, `acs.openapi`, `acs.rds.mysql`, `acs.sae`, `acs.sls`, `mysql`.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -3960,7 +3970,8 @@ func (o RuleTargetOutput) TargetId() pulumi.StringOutput {
 }
 
 // The type of the event target. Valid values: `acs.alikafka`, `acs.api.destination`, `acs.arms.loki`, `acs.datahub`, `acs.dingtalk`, `acs.eventbridge`, `acs.eventbridge.olap`, `acs.eventbus.SLSCloudLens`, `acs.fc.function`, `acs.fnf`, `acs.k8s`, `acs.mail`, `acs.mns.queue`, `acs.mns.topic`, `acs.openapi`, `acs.rabbitmq`, `acs.rds.mysql`, `acs.rocketmq`, `acs.sae`, `acs.sls`, `acs.sms`, `ApacheKafkaSelf`, `http`,`https` and `mysql`.
-// **NOTE:** From version 1.208.1, `type` can be set to `acs.alikafka`, `acs.api.destination`, `acs.arms.loki`, `acs.datahub`, `acs.eventbridge.olap`, `acs.eventbus.SLSCloudLens`, `acs.fnf`, `acs.k8s`, `acs.openapi`, `acs.rds.mysql`, `acs.sae`, `acs.sls`, `mysql`.
+//
+// > **NOTE:** From version 1.208.1, `type` can be set to `acs.alikafka`, `acs.api.destination`, `acs.arms.loki`, `acs.datahub`, `acs.eventbridge.olap`, `acs.eventbus.SLSCloudLens`, `acs.fnf`, `acs.k8s`, `acs.openapi`, `acs.rds.mysql`, `acs.sae`, `acs.sls`, `mysql`.
 func (o RuleTargetOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v RuleTarget) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -4131,10 +4142,7 @@ type RuleTargetParamList struct {
 	Template *string `pulumi:"template"`
 	// The value of the event target parameter.
 	//
-	// > **NOTE:** There exists a potential diff error that the backend service will return a default param as following:
-	//
-	// In order to fix the diff, from version 1.160.0, this resource has removed the param which `resourceKey = "IsBase64Encode"` and `value = "false"`.
-	// If you want to set `resourceKey = "IsBase64Encode"`, please avoid to set `value = "false"`.
+	// > **NOTE:** The backend service returns a completed effective param list that contains server-side default params which were not part of the request, e.g. `InvocationType = "Sync"` and `DataFormat = "Object"` are added for `acs.fc.function` targets and `IsBase64Encode` is added for queue targets:
 	Value *string `pulumi:"value"`
 }
 
@@ -4158,10 +4166,7 @@ type RuleTargetParamListArgs struct {
 	Template pulumi.StringPtrInput `pulumi:"template"`
 	// The value of the event target parameter.
 	//
-	// > **NOTE:** There exists a potential diff error that the backend service will return a default param as following:
-	//
-	// In order to fix the diff, from version 1.160.0, this resource has removed the param which `resourceKey = "IsBase64Encode"` and `value = "false"`.
-	// If you want to set `resourceKey = "IsBase64Encode"`, please avoid to set `value = "false"`.
+	// > **NOTE:** The backend service returns a completed effective param list that contains server-side default params which were not part of the request, e.g. `InvocationType = "Sync"` and `DataFormat = "Object"` are added for `acs.fc.function` targets and `IsBase64Encode` is added for queue targets:
 	Value pulumi.StringPtrInput `pulumi:"value"`
 }
 
@@ -4233,10 +4238,7 @@ func (o RuleTargetParamListOutput) Template() pulumi.StringPtrOutput {
 
 // The value of the event target parameter.
 //
-// > **NOTE:** There exists a potential diff error that the backend service will return a default param as following:
-//
-// In order to fix the diff, from version 1.160.0, this resource has removed the param which `resourceKey = "IsBase64Encode"` and `value = "false"`.
-// If you want to set `resourceKey = "IsBase64Encode"`, please avoid to set `value = "false"`.
+// > **NOTE:** The backend service returns a completed effective param list that contains server-side default params which were not part of the request, e.g. `InvocationType = "Sync"` and `DataFormat = "Object"` are added for `acs.fc.function` targets and `IsBase64Encode` is added for queue targets:
 func (o RuleTargetParamListOutput) Value() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RuleTargetParamList) *string { return v.Value }).(pulumi.StringPtrOutput)
 }
@@ -4262,13 +4264,13 @@ func (o RuleTargetParamListArrayOutput) Index(i pulumi.IntInput) RuleTargetParam
 }
 
 type GetEventBusesBus struct {
-	// The time of this bus was created.
+	// (String) The time of this bus was created.
 	CreateTime string `pulumi:"createTime"`
-	// The description of event bus.
+	// (String) The description of event bus.
 	Description string `pulumi:"description"`
-	// The name of event bus.
+	// (String) The name of event bus.
 	EventBusName string `pulumi:"eventBusName"`
-	// The ID of the Event Bus. Its value is same as Queue Name.
+	// (String) The ID of the Event Bus. Its value is same as Queue Name.
 	Id string `pulumi:"id"`
 }
 
@@ -4284,13 +4286,13 @@ type GetEventBusesBusInput interface {
 }
 
 type GetEventBusesBusArgs struct {
-	// The time of this bus was created.
+	// (String) The time of this bus was created.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The description of event bus.
+	// (String) The description of event bus.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The name of event bus.
+	// (String) The name of event bus.
 	EventBusName pulumi.StringInput `pulumi:"eventBusName"`
-	// The ID of the Event Bus. Its value is same as Queue Name.
+	// (String) The ID of the Event Bus. Its value is same as Queue Name.
 	Id pulumi.StringInput `pulumi:"id"`
 }
 
@@ -4345,22 +4347,22 @@ func (o GetEventBusesBusOutput) ToGetEventBusesBusOutputWithContext(ctx context.
 	return o
 }
 
-// The time of this bus was created.
+// (String) The time of this bus was created.
 func (o GetEventBusesBusOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEventBusesBus) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The description of event bus.
+// (String) The description of event bus.
 func (o GetEventBusesBusOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEventBusesBus) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The name of event bus.
+// (String) The name of event bus.
 func (o GetEventBusesBusOutput) EventBusName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEventBusesBus) string { return v.EventBusName }).(pulumi.StringOutput)
 }
 
-// The ID of the Event Bus. Its value is same as Queue Name.
+// (String) The ID of the Event Bus. Its value is same as Queue Name.
 func (o GetEventBusesBusOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEventBusesBus) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -4386,19 +4388,20 @@ func (o GetEventBusesBusArrayOutput) Index(i pulumi.IntInput) GetEventBusesBusOu
 }
 
 type GetEventSourcesSource struct {
-	// The detail describe of event source.
+	// (String) The detail describe of event source.
 	Description string `pulumi:"description"`
-	// The code name of event source.
+	// (String) The code name of event source.
 	EventSourceName string `pulumi:"eventSourceName"`
-	// The config of external data source.
+	// (Map) The config of external data source.
 	ExternalSourceConfig map[string]string `pulumi:"externalSourceConfig"`
-	// The type of external data source.
+	// (String) The type of external data source.
 	ExternalSourceType string `pulumi:"externalSourceType"`
-	// The ID of the Event Source.
+	// (String) The ID of the Event Source.
 	Id string `pulumi:"id"`
-	// Whether to connect to an external data source.
-	LinkedExternalSource bool   `pulumi:"linkedExternalSource"`
-	Type                 string `pulumi:"type"`
+	// (Bool) Whether to connect to an external data source.
+	LinkedExternalSource bool `pulumi:"linkedExternalSource"`
+	// (String) The type of the event source.
+	Type string `pulumi:"type"`
 }
 
 // GetEventSourcesSourceInput is an input type that accepts GetEventSourcesSourceArgs and GetEventSourcesSourceOutput values.
@@ -4413,19 +4416,20 @@ type GetEventSourcesSourceInput interface {
 }
 
 type GetEventSourcesSourceArgs struct {
-	// The detail describe of event source.
+	// (String) The detail describe of event source.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The code name of event source.
+	// (String) The code name of event source.
 	EventSourceName pulumi.StringInput `pulumi:"eventSourceName"`
-	// The config of external data source.
+	// (Map) The config of external data source.
 	ExternalSourceConfig pulumi.StringMapInput `pulumi:"externalSourceConfig"`
-	// The type of external data source.
+	// (String) The type of external data source.
 	ExternalSourceType pulumi.StringInput `pulumi:"externalSourceType"`
-	// The ID of the Event Source.
+	// (String) The ID of the Event Source.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Whether to connect to an external data source.
-	LinkedExternalSource pulumi.BoolInput   `pulumi:"linkedExternalSource"`
-	Type                 pulumi.StringInput `pulumi:"type"`
+	// (Bool) Whether to connect to an external data source.
+	LinkedExternalSource pulumi.BoolInput `pulumi:"linkedExternalSource"`
+	// (String) The type of the event source.
+	Type pulumi.StringInput `pulumi:"type"`
 }
 
 func (GetEventSourcesSourceArgs) ElementType() reflect.Type {
@@ -4479,36 +4483,37 @@ func (o GetEventSourcesSourceOutput) ToGetEventSourcesSourceOutputWithContext(ct
 	return o
 }
 
-// The detail describe of event source.
+// (String) The detail describe of event source.
 func (o GetEventSourcesSourceOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEventSourcesSource) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The code name of event source.
+// (String) The code name of event source.
 func (o GetEventSourcesSourceOutput) EventSourceName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEventSourcesSource) string { return v.EventSourceName }).(pulumi.StringOutput)
 }
 
-// The config of external data source.
+// (Map) The config of external data source.
 func (o GetEventSourcesSourceOutput) ExternalSourceConfig() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetEventSourcesSource) map[string]string { return v.ExternalSourceConfig }).(pulumi.StringMapOutput)
 }
 
-// The type of external data source.
+// (String) The type of external data source.
 func (o GetEventSourcesSourceOutput) ExternalSourceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEventSourcesSource) string { return v.ExternalSourceType }).(pulumi.StringOutput)
 }
 
-// The ID of the Event Source.
+// (String) The ID of the Event Source.
 func (o GetEventSourcesSourceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEventSourcesSource) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Whether to connect to an external data source.
+// (Bool) Whether to connect to an external data source.
 func (o GetEventSourcesSourceOutput) LinkedExternalSource() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetEventSourcesSource) bool { return v.LinkedExternalSource }).(pulumi.BoolOutput)
 }
 
+// (String) The type of the event source.
 func (o GetEventSourcesSourceOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEventSourcesSource) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -4534,17 +4539,17 @@ func (o GetEventSourcesSourceArrayOutput) Index(i pulumi.IntInput) GetEventSourc
 }
 
 type GetRulesRule struct {
-	// The description of rule.
+	// (String) The description of rule.
 	Description string `pulumi:"description"`
 	// The name of event bus.
 	EventBusName string `pulumi:"eventBusName"`
-	// The pattern to match interested events.
+	// (String) The pattern to match interested events.
 	FilterPattern string `pulumi:"filterPattern"`
-	// The ID of the Rule.
+	// (String) The ID of the Rule.
 	Id string `pulumi:"id"`
-	// The name of rule.
+	// (String) The name of rule.
 	RuleName string `pulumi:"ruleName"`
-	// Rule status, either Enable or Disable.
+	// Rule status, either Enable or Disable. Valid values: `DISABLE`, `ENABLE`.
 	Status string `pulumi:"status"`
 	// The target for rule.
 	Targets []GetRulesRuleTarget `pulumi:"targets"`
@@ -4562,17 +4567,17 @@ type GetRulesRuleInput interface {
 }
 
 type GetRulesRuleArgs struct {
-	// The description of rule.
+	// (String) The description of rule.
 	Description pulumi.StringInput `pulumi:"description"`
 	// The name of event bus.
 	EventBusName pulumi.StringInput `pulumi:"eventBusName"`
-	// The pattern to match interested events.
+	// (String) The pattern to match interested events.
 	FilterPattern pulumi.StringInput `pulumi:"filterPattern"`
-	// The ID of the Rule.
+	// (String) The ID of the Rule.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The name of rule.
+	// (String) The name of rule.
 	RuleName pulumi.StringInput `pulumi:"ruleName"`
-	// Rule status, either Enable or Disable.
+	// Rule status, either Enable or Disable. Valid values: `DISABLE`, `ENABLE`.
 	Status pulumi.StringInput `pulumi:"status"`
 	// The target for rule.
 	Targets GetRulesRuleTargetArrayInput `pulumi:"targets"`
@@ -4629,7 +4634,7 @@ func (o GetRulesRuleOutput) ToGetRulesRuleOutputWithContext(ctx context.Context)
 	return o
 }
 
-// The description of rule.
+// (String) The description of rule.
 func (o GetRulesRuleOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRule) string { return v.Description }).(pulumi.StringOutput)
 }
@@ -4639,22 +4644,22 @@ func (o GetRulesRuleOutput) EventBusName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRule) string { return v.EventBusName }).(pulumi.StringOutput)
 }
 
-// The pattern to match interested events.
+// (String) The pattern to match interested events.
 func (o GetRulesRuleOutput) FilterPattern() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRule) string { return v.FilterPattern }).(pulumi.StringOutput)
 }
 
-// The ID of the Rule.
+// (String) The ID of the Rule.
 func (o GetRulesRuleOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRule) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The name of rule.
+// (String) The name of rule.
 func (o GetRulesRuleOutput) RuleName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRule) string { return v.RuleName }).(pulumi.StringOutput)
 }
 
-// Rule status, either Enable or Disable.
+// Rule status, either Enable or Disable. Valid values: `DISABLE`, `ENABLE`.
 func (o GetRulesRuleOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRule) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -4685,11 +4690,11 @@ func (o GetRulesRuleArrayOutput) Index(i pulumi.IntInput) GetRulesRuleOutput {
 }
 
 type GetRulesRuleTarget struct {
-	// The endpoint.
+	// (String) The endpoint.
 	Endpoint string `pulumi:"endpoint"`
-	// The id of target.
+	// (String) The id of target.
 	TargetId string `pulumi:"targetId"`
-	// The type of target.
+	// (String) The type of target.
 	Type string `pulumi:"type"`
 }
 
@@ -4705,11 +4710,11 @@ type GetRulesRuleTargetInput interface {
 }
 
 type GetRulesRuleTargetArgs struct {
-	// The endpoint.
+	// (String) The endpoint.
 	Endpoint pulumi.StringInput `pulumi:"endpoint"`
-	// The id of target.
+	// (String) The id of target.
 	TargetId pulumi.StringInput `pulumi:"targetId"`
-	// The type of target.
+	// (String) The type of target.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -4764,17 +4769,17 @@ func (o GetRulesRuleTargetOutput) ToGetRulesRuleTargetOutputWithContext(ctx cont
 	return o
 }
 
-// The endpoint.
+// (String) The endpoint.
 func (o GetRulesRuleTargetOutput) Endpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRuleTarget) string { return v.Endpoint }).(pulumi.StringOutput)
 }
 
-// The id of target.
+// (String) The id of target.
 func (o GetRulesRuleTargetOutput) TargetId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRuleTarget) string { return v.TargetId }).(pulumi.StringOutput)
 }
 
-// The type of target.
+// (String) The type of target.
 func (o GetRulesRuleTargetOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRuleTarget) string { return v.Type }).(pulumi.StringOutput)
 }

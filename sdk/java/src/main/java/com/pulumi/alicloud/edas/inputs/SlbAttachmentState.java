@@ -77,14 +77,14 @@ public final class SlbAttachmentState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Running Status of SLB instance. Inactive：The instance is stopped, and listener will not monitor and forward traffic. Active：The instance is running. After the instance is created, the default state is active. Locked：The instance is locked, the instance has been owed or locked by Alibaba Cloud. Expired: The instance has expired.
+     * (String) Running Status of SLB instance. Inactive：The instance is stopped, and listener will not monitor and forward traffic. Active：The instance is running. After the instance is created, the default state is active. Locked：The instance is locked, the instance has been owed or locked by Alibaba Cloud. Expired: The instance has expired.
      * 
      */
     @Import(name="slbStatus")
     private @Nullable Output<String> slbStatus;
 
     /**
-     * @return Running Status of SLB instance. Inactive：The instance is stopped, and listener will not monitor and forward traffic. Active：The instance is running. After the instance is created, the default state is active. Locked：The instance is locked, the instance has been owed or locked by Alibaba Cloud. Expired: The instance has expired.
+     * @return (String) Running Status of SLB instance. Inactive：The instance is stopped, and listener will not monitor and forward traffic. Active：The instance is running. After the instance is created, the default state is active. Locked：The instance is locked, the instance has been owed or locked by Alibaba Cloud. Expired: The instance has expired.
      * 
      */
     public Optional<Output<String>> slbStatus() {
@@ -92,14 +92,14 @@ public final class SlbAttachmentState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The type of the bound SLB instance.
+     * The type of the bound SLB instance. Valid values: `internet`, `intranet`.
      * 
      */
     @Import(name="type")
     private @Nullable Output<String> type;
 
     /**
-     * @return The type of the bound SLB instance.
+     * @return The type of the bound SLB instance. Valid values: `internet`, `intranet`.
      * 
      */
     public Optional<Output<String>> type() {
@@ -122,14 +122,14 @@ public final class SlbAttachmentState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * VPC related vswitch ID.
+     * (String) VPC related vswitch ID.
      * 
      */
     @Import(name="vswitchId")
     private @Nullable Output<String> vswitchId;
 
     /**
-     * @return VPC related vswitch ID.
+     * @return (String) VPC related vswitch ID.
      * 
      */
     public Optional<Output<String>> vswitchId() {
@@ -252,7 +252,7 @@ public final class SlbAttachmentState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param slbStatus Running Status of SLB instance. Inactive：The instance is stopped, and listener will not monitor and forward traffic. Active：The instance is running. After the instance is created, the default state is active. Locked：The instance is locked, the instance has been owed or locked by Alibaba Cloud. Expired: The instance has expired.
+         * @param slbStatus (String) Running Status of SLB instance. Inactive：The instance is stopped, and listener will not monitor and forward traffic. Active：The instance is running. After the instance is created, the default state is active. Locked：The instance is locked, the instance has been owed or locked by Alibaba Cloud. Expired: The instance has expired.
          * 
          * @return builder
          * 
@@ -263,7 +263,7 @@ public final class SlbAttachmentState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param slbStatus Running Status of SLB instance. Inactive：The instance is stopped, and listener will not monitor and forward traffic. Active：The instance is running. After the instance is created, the default state is active. Locked：The instance is locked, the instance has been owed or locked by Alibaba Cloud. Expired: The instance has expired.
+         * @param slbStatus (String) Running Status of SLB instance. Inactive：The instance is stopped, and listener will not monitor and forward traffic. Active：The instance is running. After the instance is created, the default state is active. Locked：The instance is locked, the instance has been owed or locked by Alibaba Cloud. Expired: The instance has expired.
          * 
          * @return builder
          * 
@@ -273,7 +273,7 @@ public final class SlbAttachmentState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param type The type of the bound SLB instance.
+         * @param type The type of the bound SLB instance. Valid values: `internet`, `intranet`.
          * 
          * @return builder
          * 
@@ -284,7 +284,7 @@ public final class SlbAttachmentState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param type The type of the bound SLB instance.
+         * @param type The type of the bound SLB instance. Valid values: `internet`, `intranet`.
          * 
          * @return builder
          * 
@@ -315,7 +315,7 @@ public final class SlbAttachmentState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param vswitchId VPC related vswitch ID.
+         * @param vswitchId (String) VPC related vswitch ID.
          * 
          * @return builder
          * 
@@ -326,7 +326,7 @@ public final class SlbAttachmentState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param vswitchId VPC related vswitch ID.
+         * @param vswitchId (String) VPC related vswitch ID.
          * 
          * @return builder
          * 

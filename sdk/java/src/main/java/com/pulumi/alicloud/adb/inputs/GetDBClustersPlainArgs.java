@@ -123,14 +123,14 @@ public final class GetDBClustersPlainArgs extends com.pulumi.resources.InvokeArg
     }
 
     /**
-     * The status of the resource.
+     * The status of the resource. Valid values: `ClassChanging`, `Creating`, `Deleting`, `NetAddressCreating`, `NetAddressDeleting`, `Preparing`, `Restoring`, `Running`.
      * 
      */
     @Import(name="status")
     private @Nullable String status;
 
     /**
-     * @return The status of the resource.
+     * @return The status of the resource. Valid values: `ClassChanging`, `Creating`, `Deleting`, `NetAddressCreating`, `NetAddressDeleting`, `Preparing`, `Restoring`, `Running`.
      * 
      */
     public Optional<String> status() {
@@ -272,7 +272,7 @@ public final class GetDBClustersPlainArgs extends com.pulumi.resources.InvokeArg
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status The status of the resource. Valid values: `ClassChanging`, `Creating`, `Deleting`, `NetAddressCreating`, `NetAddressDeleting`, `Preparing`, `Restoring`, `Running`.
          * 
          * @return builder
          * 

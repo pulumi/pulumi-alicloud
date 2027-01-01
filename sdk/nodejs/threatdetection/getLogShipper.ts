@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
  *
  * For information about Threat Detection Log Shipper and how to use it, see [What is Log Shipper](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-modifyopenlogshipper).
  *
- * > **NOTE:** Available in v1.195.0+.
+ * > **NOTE:** Available since v1.195.0+.
  *
  * ## Example Usage
  *
@@ -49,11 +49,11 @@ export interface GetLogShipperArgs {
  */
 export interface GetLogShipperResult {
     /**
-     * Log Analysis Service authorization status.
+     * (String) Log Analysis Service authorization status.
      */
     readonly authStatus: string;
     /**
-     * Cloud Security Center purchase status.
+     * (String) Cloud Security Center purchase status.
      */
     readonly buyStatus: string;
     readonly enable?: string;
@@ -62,19 +62,19 @@ export interface GetLogShipperResult {
      */
     readonly id: string;
     /**
-     * Log analysis shipping activation status.
+     * (String) Log analysis shipping activation status.
      */
     readonly openStatus: string;
     /**
-     * Log analysis project status.
+     * (String) Log analysis project status.
      */
     readonly slsProjectStatus: string;
     /**
-     * Log Analysis Service is activated.
+     * (String) Log Analysis Service is activated.
      */
     readonly slsServiceStatus: string;
     /**
-     * The current service enable status.
+     * (String) The current service enable status.
      */
     readonly status: string;
 }
@@ -83,7 +83,7 @@ export interface GetLogShipperResult {
  *
  * For information about Threat Detection Log Shipper and how to use it, see [What is Log Shipper](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-modifyopenlogshipper).
  *
- * > **NOTE:** Available in v1.195.0+.
+ * > **NOTE:** Available since v1.195.0+.
  *
  * ## Example Usage
  *

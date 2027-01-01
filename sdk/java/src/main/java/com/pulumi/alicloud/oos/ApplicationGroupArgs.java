@@ -17,14 +17,14 @@ public final class ApplicationGroupArgs extends com.pulumi.resources.ResourceArg
     public static final ApplicationGroupArgs Empty = new ApplicationGroupArgs();
 
     /**
-     * The name of the Application group.
+     * The name of the application group.
      * 
      */
     @Import(name="applicationGroupName", required=true)
     private Output<String> applicationGroupName;
 
     /**
-     * @return The name of the Application group.
+     * @return The name of the application group.
      * 
      */
     public Output<String> applicationGroupName() {
@@ -32,14 +32,14 @@ public final class ApplicationGroupArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The name of the Application.
+     * The name of the application.
      * 
      */
     @Import(name="applicationName", required=true)
     private Output<String> applicationName;
 
     /**
-     * @return The name of the Application.
+     * @return The name of the application.
      * 
      */
     public Output<String> applicationName() {
@@ -47,14 +47,29 @@ public final class ApplicationGroupArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The region ID of the deployment.
+     * The ID of the CloudMonitor application group. Use the `id` of an `alicloud.cms.MonitorGroup` resource or an existing CloudMonitor group ID. Changing this argument to a different non-empty value forces resource replacement. After a non-empty value is set, removing this argument or setting it to `&#34;&#34;` retains the current CloudMonitor binding and does not replace the resource.
+     * 
+     */
+    @Import(name="cmsGroupId")
+    private @Nullable Output<String> cmsGroupId;
+
+    /**
+     * @return The ID of the CloudMonitor application group. Use the `id` of an `alicloud.cms.MonitorGroup` resource or an existing CloudMonitor group ID. Changing this argument to a different non-empty value forces resource replacement. After a non-empty value is set, removing this argument or setting it to `&#34;&#34;` retains the current CloudMonitor binding and does not replace the resource.
+     * 
+     */
+    public Optional<Output<String>> cmsGroupId() {
+        return Optional.ofNullable(this.cmsGroupId);
+    }
+
+    /**
+     * The ID of the region in which the related resources reside.
      * 
      */
     @Import(name="deployRegionId", required=true)
     private Output<String> deployRegionId;
 
     /**
-     * @return The region ID of the deployment.
+     * @return The ID of the region in which the related resources reside.
      * 
      */
     public Output<String> deployRegionId() {
@@ -62,14 +77,14 @@ public final class ApplicationGroupArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Application group description information.
+     * The description of the application group.
      * 
      */
     @Import(name="description")
     private @Nullable Output<String> description;
 
     /**
-     * @return Application group description information.
+     * @return The description of the application group.
      * 
      */
     public Optional<Output<String>> description() {
@@ -77,14 +92,14 @@ public final class ApplicationGroupArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The tag key must be passed in at the same time as the tag value (import_tag_value) or none, not just one. If both `importTagKey` and `importTagValue` are left empty, the default is app-{ApplicationName} (application name).
+     * The key of the tag. You must set both `importTagKey` and `importTagValue`, or leave both of them empty. If you do not set `importTagKey` and `importTagValue`, the default key is `app-{ApplicationName}`.
      * 
      */
     @Import(name="importTagKey")
     private @Nullable Output<String> importTagKey;
 
     /**
-     * @return The tag key must be passed in at the same time as the tag value (import_tag_value) or none, not just one. If both `importTagKey` and `importTagValue` are left empty, the default is app-{ApplicationName} (application name).
+     * @return The key of the tag. You must set both `importTagKey` and `importTagValue`, or leave both of them empty. If you do not set `importTagKey` and `importTagValue`, the default key is `app-{ApplicationName}`.
      * 
      */
     public Optional<Output<String>> importTagKey() {
@@ -92,16 +107,14 @@ public final class ApplicationGroupArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The tag value must be passed in at the same time as the tag key (import_tag_key) or none, not just one. If both `importTagKey` and `importTagValue` are left empty, the default is application group name.
-     * .
+     * The value of the tag. You must set both `importTagKey` and `importTagValue`, or leave both of them empty. If you do not set `importTagKey` and `importTagValue`, the application group name is used for this parameter by default.
      * 
      */
     @Import(name="importTagValue")
     private @Nullable Output<String> importTagValue;
 
     /**
-     * @return The tag value must be passed in at the same time as the tag key (import_tag_key) or none, not just one. If both `importTagKey` and `importTagValue` are left empty, the default is application group name.
-     * .
+     * @return The value of the tag. You must set both `importTagKey` and `importTagValue`, or leave both of them empty. If you do not set `importTagKey` and `importTagValue`, the application group name is used for this parameter by default.
      * 
      */
     public Optional<Output<String>> importTagValue() {
@@ -113,6 +126,7 @@ public final class ApplicationGroupArgs extends com.pulumi.resources.ResourceArg
     private ApplicationGroupArgs(ApplicationGroupArgs $) {
         this.applicationGroupName = $.applicationGroupName;
         this.applicationName = $.applicationName;
+        this.cmsGroupId = $.cmsGroupId;
         this.deployRegionId = $.deployRegionId;
         this.description = $.description;
         this.importTagKey = $.importTagKey;
@@ -138,7 +152,7 @@ public final class ApplicationGroupArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param applicationGroupName The name of the Application group.
+         * @param applicationGroupName The name of the application group.
          * 
          * @return builder
          * 
@@ -149,7 +163,7 @@ public final class ApplicationGroupArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param applicationGroupName The name of the Application group.
+         * @param applicationGroupName The name of the application group.
          * 
          * @return builder
          * 
@@ -159,7 +173,7 @@ public final class ApplicationGroupArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param applicationName The name of the Application.
+         * @param applicationName The name of the application.
          * 
          * @return builder
          * 
@@ -170,7 +184,7 @@ public final class ApplicationGroupArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param applicationName The name of the Application.
+         * @param applicationName The name of the application.
          * 
          * @return builder
          * 
@@ -180,7 +194,28 @@ public final class ApplicationGroupArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param deployRegionId The region ID of the deployment.
+         * @param cmsGroupId The ID of the CloudMonitor application group. Use the `id` of an `alicloud.cms.MonitorGroup` resource or an existing CloudMonitor group ID. Changing this argument to a different non-empty value forces resource replacement. After a non-empty value is set, removing this argument or setting it to `&#34;&#34;` retains the current CloudMonitor binding and does not replace the resource.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder cmsGroupId(@Nullable Output<String> cmsGroupId) {
+            $.cmsGroupId = cmsGroupId;
+            return this;
+        }
+
+        /**
+         * @param cmsGroupId The ID of the CloudMonitor application group. Use the `id` of an `alicloud.cms.MonitorGroup` resource or an existing CloudMonitor group ID. Changing this argument to a different non-empty value forces resource replacement. After a non-empty value is set, removing this argument or setting it to `&#34;&#34;` retains the current CloudMonitor binding and does not replace the resource.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder cmsGroupId(String cmsGroupId) {
+            return cmsGroupId(Output.of(cmsGroupId));
+        }
+
+        /**
+         * @param deployRegionId The ID of the region in which the related resources reside.
          * 
          * @return builder
          * 
@@ -191,7 +226,7 @@ public final class ApplicationGroupArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param deployRegionId The region ID of the deployment.
+         * @param deployRegionId The ID of the region in which the related resources reside.
          * 
          * @return builder
          * 
@@ -201,7 +236,7 @@ public final class ApplicationGroupArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param description Application group description information.
+         * @param description The description of the application group.
          * 
          * @return builder
          * 
@@ -212,7 +247,7 @@ public final class ApplicationGroupArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param description Application group description information.
+         * @param description The description of the application group.
          * 
          * @return builder
          * 
@@ -222,7 +257,7 @@ public final class ApplicationGroupArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param importTagKey The tag key must be passed in at the same time as the tag value (import_tag_value) or none, not just one. If both `importTagKey` and `importTagValue` are left empty, the default is app-{ApplicationName} (application name).
+         * @param importTagKey The key of the tag. You must set both `importTagKey` and `importTagValue`, or leave both of them empty. If you do not set `importTagKey` and `importTagValue`, the default key is `app-{ApplicationName}`.
          * 
          * @return builder
          * 
@@ -233,7 +268,7 @@ public final class ApplicationGroupArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param importTagKey The tag key must be passed in at the same time as the tag value (import_tag_value) or none, not just one. If both `importTagKey` and `importTagValue` are left empty, the default is app-{ApplicationName} (application name).
+         * @param importTagKey The key of the tag. You must set both `importTagKey` and `importTagValue`, or leave both of them empty. If you do not set `importTagKey` and `importTagValue`, the default key is `app-{ApplicationName}`.
          * 
          * @return builder
          * 
@@ -243,8 +278,7 @@ public final class ApplicationGroupArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param importTagValue The tag value must be passed in at the same time as the tag key (import_tag_key) or none, not just one. If both `importTagKey` and `importTagValue` are left empty, the default is application group name.
-         * .
+         * @param importTagValue The value of the tag. You must set both `importTagKey` and `importTagValue`, or leave both of them empty. If you do not set `importTagKey` and `importTagValue`, the application group name is used for this parameter by default.
          * 
          * @return builder
          * 
@@ -255,8 +289,7 @@ public final class ApplicationGroupArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param importTagValue The tag value must be passed in at the same time as the tag key (import_tag_key) or none, not just one. If both `importTagKey` and `importTagValue` are left empty, the default is application group name.
-         * .
+         * @param importTagValue The value of the tag. You must set both `importTagKey` and `importTagValue`, or leave both of them empty. If you do not set `importTagKey` and `importTagValue`, the application group name is used for this parameter by default.
          * 
          * @return builder
          * 

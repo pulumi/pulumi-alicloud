@@ -18,6 +18,9 @@ import (
 //
 // > **NOTE:** Available since v1.30.0.
 //
+// > **NOTE:** A `PayAsYouGo` instance is released through the Elasticsearch `DeleteInstance` API with the default protected release window: the instance stays in the instance list for 24 hours and can be restored during that window, while the Terraform state is removed once the release is accepted. An unexpired `Subscription` instance is unsubscribed through the BSS `RefundInstance` API with immediate release requested, so the unused part of the subscription is refunded according to the [unsubscription rules](https://www.alibabacloud.com/help/en/user-center/cancel-subscription/), and the instance is released after the request is accepted; transient failures of the Elasticsearch `DescribeInstance` API or the BSS APIs while the release is being confirmed are retried within the remaining `delete` timeout instead of failing the destroy. Destroying an unexpired `Subscription` instance requires permission to call the BSS `RefundInstance` API (see the [API reference](https://www.alibabacloud.com/help/en/user-center/developer-reference/api-bssopenapi-2017-12-14-refundinstance)). An expired `Subscription` instance cannot be released through the `DeleteInstance` API: the release guard of that API only accepts pay-as-you-go instances, so `terraform destroy` on an expired `Subscription` instance fails with `ReleasePrepaidInstancePermissionDenied` and keeps the instance and the state. Release such an instance in the console as described in [Release an instance](https://www.alibabacloud.com/help/en/es/user-guide/release-a-cluster-1), or contact support, and run `terraform destroy` again after the instance is gone. Instance data cannot be recovered after the protected window ends or after an immediate release. If the refund is rejected, for example because the instance is not eligible for a refund, the refund quota is exhausted or the instance has an unsettled order, `terraform destroy` fails and the instance is kept so that the state still matches the cloud.
+// **NOTE:** The instance specifications (`spec` of each node configuration) supported by an Elasticsearch instance vary by region. Before you create or update an instance, check the specifications that are supported in the target region. For more information, see [Elasticsearch node specifications](https://www.alibabacloud.com/help/es/product-overview/node-specifications). In the China (Beijing), China (Shanghai), China (Hangzhou), and China (Shenzhen) regions, when you create an instance whose data nodes use the new-generation cloud disk type, the data node `spec` must be specified as a specification family with the `.new` suffix, such as `elasticsearch.sn1ne.large.new`. The `.new` suffix marks the new-generation cloud disk specification families.
+//
 // ## Example Usage
 //
 // # Basic Usage
@@ -62,17 +65,21 @@ import (
 //				return err
 //			}
 //			_, err = elasticsearch.NewInstance(ctx, "default", &elasticsearch.InstanceArgs{
-//				Description:                  pulumi.String(name),
-//				VswitchId:                    defaultSwitch.ID(),
-//				Password:                     pulumi.String("Examplw1234"),
-//				Version:                      pulumi.String("7.10_with_X-Pack"),
-//				PaymentType:                  pulumi.String("PayAsYouGo"),
-//				DataNodeAmount:               pulumi.Int(2),
-//				DataNodeSpec:                 pulumi.String("elasticsearch.sn2ne.large"),
-//				DataNodeDiskSize:             pulumi.Int(20),
-//				DataNodeDiskType:             pulumi.String("cloud_ssd"),
-//				KibanaNodeSpec:               pulumi.String("elasticsearch.sn2ne.large"),
-//				DataNodeDiskPerformanceLevel: pulumi.String("PL1"),
+//				Description: pulumi.String(name),
+//				VswitchId:   defaultSwitch.ID(),
+//				Password:    pulumi.String("Examplw1234"),
+//				Version:     pulumi.String("7.10_with_X-Pack"),
+//				PaymentType: pulumi.String("PayAsYouGo"),
+//				DataNodeConfiguration: &elasticsearch.InstanceDataNodeConfigurationArgs{
+//					Amount:           pulumi.Int(2),
+//					Spec:             pulumi.String("elasticsearch.sn2ne.large"),
+//					Disk:             pulumi.Int(20),
+//					DiskType:         pulumi.String("cloud_essd"),
+//					PerformanceLevel: pulumi.String("PL1"),
+//				},
+//				KibanaConfiguration: &elasticsearch.InstanceKibanaConfigurationArgs{
+//					Spec: pulumi.String("elasticsearch.sn2ne.large"),
+//				},
 //				Tags: pulumi.StringMap{
 //					"Created": pulumi.String("TF"),
 //					"For":     pulumi.String("example"),
@@ -99,7 +106,7 @@ import (
 type Instance struct {
 	pulumi.CustomResourceState
 
-	// The deployment mode or architecture type:.
+	// (String) The deployment mode or architecture type:.
 	ArchType pulumi.StringOutput `pulumi:"archType"`
 	// Number of auto-renewal periods.
 	AutoRenewDuration pulumi.IntPtrOutput `pulumi:"autoRenewDuration"`
@@ -113,7 +120,7 @@ type Instance struct {
 	//
 	// Deprecated: Field 'client_node_spec' has been deprecated since provider version 1.262.0. New field 'client_node_configuration.spec' instead.
 	ClientNodeSpec pulumi.StringOutput `pulumi:"clientNodeSpec"`
-	// The time when the instance was created.
+	// (String) The time when the instance was created.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The Elasticsearch cluster's data node quantity, between 2 and 50.
 	//
@@ -133,7 +140,7 @@ type Instance struct {
 	//
 	// Deprecated: Field 'data_node_disk_size' has been deprecated since provider version 1.262.0. New field 'data_node_configuration.disk' instead.
 	DataNodeDiskSize pulumi.IntOutput `pulumi:"dataNodeDiskSize"`
-	// The data node disk type. Supported values: cloud_ssd, cloud_efficiency.
+	// The data node disk type. Supported values: `cloudSsd`, `cloudEfficiency`.
 	//
 	// Deprecated: Field 'data_node_disk_type' has been deprecated since provider version 1.262.0. New field 'data_node_configuration.disk_type' instead.
 	DataNodeDiskType pulumi.StringOutput `pulumi:"dataNodeDiskType"`
@@ -143,7 +150,7 @@ type Instance struct {
 	DataNodeSpec pulumi.StringOutput `pulumi:"dataNodeSpec"`
 	// Instance name, which supports fuzzy search. For example, searching for all instances containing `abc` may return instances named `abc`, `abcde`, `xyabc`, or `xabcy`.
 	Description pulumi.StringOutput `pulumi:"description"`
-	// The internal network address of the instance.
+	// (String) The internal network address of the instance.
 	Domain pulumi.StringOutput `pulumi:"domain"`
 	// Indicates whether private network access to Kibana is enabled. Valid values:
 	// - true: Enabled
@@ -163,25 +170,27 @@ type Instance struct {
 	//
 	// > **NOTE:** This parameter only takes effect when other resource properties are also modified. Changing this parameter alone will not trigger a resource update.
 	Force pulumi.BoolPtrOutput `pulumi:"force"`
+	// Configuration of index nodes for the Elasticsearch cluster. Search (query) and index nodes are supported only on Elasticsearch `9.99` instances and cannot coexist with data nodes, cold nodes, or coordinator nodes; a `9.99` instance is composed of these node roles and they are set at creation. **Note: The `spec` parameter is immutable after resource creation.** See `indexNodeConfiguration` below.
+	IndexNodeConfiguration InstanceIndexNodeConfigurationOutput `pulumi:"indexNodeConfiguration"`
 	// Edition type:
-	// - x-pack: Creates a commercial edition instance, or a kernel-enhanced edition instance without Indexing Service or OpenStore enabled.
-	// - IS: Creates a kernel-enhanced edition instance with Indexing Service or OpenStore enabled.
+	// - `x-pack`: Creates a commercial edition instance, or a kernel-enhanced edition instance without Indexing Service or OpenStore enabled.
+	// - `IS`: Creates a kernel-enhanced edition instance with Indexing Service or OpenStore enabled.
 	InstanceCategory pulumi.StringOutput `pulumi:"instanceCategory"`
-	// Valid values are `PrePaid`, `PostPaid`. Default to `PostPaid`. From version 1.69.0, the Elasticsearch cluster allows you to update your instanceChargeYpe from `PostPaid` to `PrePaid`, the following attributes are required: `period`. Use `paymentType` instead with values `PayAsYouGo` or `Subscription`.
+	// Valid values are `PrePaid`, `PostPaid`. Default to `PostPaid`. From version 1.69.0, the Elasticsearch cluster allows you to update your `instanceChargeType` between `PostPaid` and `PrePaid` in both directions. When you convert the instance to `PrePaid`, the following attribute is required: `period`. Use `paymentType` instead with values `PayAsYouGo` or `Subscription`.
 	//
 	// Deprecated: Field 'instance_charge_type' has been deprecated since provider version 1.262.0. New field 'payment_type' instead.
 	InstanceChargeType pulumi.StringOutput `pulumi:"instanceChargeType"`
 	// The configuration of Elasticsearch Kibana nodes. See `kibanaConfiguration` below.
 	KibanaConfiguration InstanceKibanaConfigurationOutput `pulumi:"kibanaConfiguration"`
-	// Kibana endpoint.
+	// (String) Kibana endpoint.
 	KibanaDomain pulumi.StringOutput `pulumi:"kibanaDomain"`
 	// The kibana node specifications of the Elasticsearch instance. Default is `elasticsearch.n4.small`.
 	//
 	// Deprecated: Field 'kibana_node_spec' has been deprecated since provider version 1.262.0. New field 'kibana_configuration.spec' instead.
 	KibanaNodeSpec pulumi.StringOutput `pulumi:"kibanaNodeSpec"`
-	// The access port for Kibana.
+	// (Int) The access port for Kibana.
 	KibanaPort pulumi.IntOutput `pulumi:"kibanaPort"`
-	// The private endpoint of Kibana.
+	// (String) The private endpoint of Kibana.
 	KibanaPrivateDomain pulumi.StringOutput `pulumi:"kibanaPrivateDomain"`
 	// List of security groups.
 	KibanaPrivateSecurityGroupId pulumi.StringPtrOutput `pulumi:"kibanaPrivateSecurityGroupId"`
@@ -189,13 +198,13 @@ type Instance struct {
 	KibanaPrivateWhitelists pulumi.StringArrayOutput `pulumi:"kibanaPrivateWhitelists"`
 	// The list of IP addresses in the whitelist. This parameter is available when whiteIpGroup is empty and modifies the default group's whitelist.
 	KibanaWhitelists pulumi.StringArrayOutput `pulumi:"kibanaWhitelists"`
-	// An KMS encrypts password used to an instance. If the `password` is filled in, this field will be ignored, but you have to specify one of `password` and `kmsEncryptedPassword` fields.
+	// An KMS encrypts password used to an instance. If the `password` is filled in, this field will be ignored. You have to specify one of `password`, `kmsEncryptedPassword` and `passwordWo` fields when creating the instance. An in-place update does not require a password source unless you want to change the password, and removing `password` or `kmsEncryptedPassword` from the configuration does not reset the instance password.
 	KmsEncryptedPassword pulumi.StringPtrOutput `pulumi:"kmsEncryptedPassword"`
 	// An KMS encryption context used to decrypt `kmsEncryptedPassword` before creating or updating instance with `kmsEncryptedPassword`. See [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm). It is valid when `kmsEncryptedPassword` is set.
 	KmsEncryptionContext pulumi.StringMapOutput `pulumi:"kmsEncryptionContext"`
 	// Configuration information for Elasticsearch dedicated master nodes. See `masterConfiguration` below.
 	MasterConfiguration InstanceMasterConfigurationOutput `pulumi:"masterConfiguration"`
-	// The single master node storage space. Valid values are `PrePaid`, `PostPaid`.
+	// The single master node storage space. Valid values are `cloudSsd`, `cloudEssd`.
 	//
 	// Deprecated: Field 'master_node_disk_type' has been deprecated since provider version 1.262.0. New field 'master_configuration.disk_type' instead.
 	MasterNodeDiskType pulumi.StringOutput `pulumi:"masterNodeDiskType"`
@@ -203,29 +212,38 @@ type Instance struct {
 	//
 	// Deprecated: Field 'master_node_spec' has been deprecated since provider version 1.262.0. New field 'master_configuration.spec' instead.
 	MasterNodeSpec pulumi.StringOutput `pulumi:"masterNodeSpec"`
-	// Configuration change type. Valid values:
-	// - upgrade (default): Upgrade configuration
-	// - downgrade: Downgrade configuration.
+	// Configuration change type. Supported values:
+	// - `UPGRADE` (default): Upgrade configuration
+	// - `DOWNGRADE`: Downgrade configuration.
 	//
 	// > **NOTE:** This parameter only takes effect when other resource properties are also modified. Changing this parameter alone will not trigger a resource update.
 	OrderActionType pulumi.StringPtrOutput `pulumi:"orderActionType"`
-	// The access password for the instance. It must be 8 to 32 characters in length and contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters (!@#$%^&*()_+-=).
+	// The access password for the instance. It must be 8 to 32 characters in length and contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters (!@#$%^&*()_+-=). One of `password`, `kmsEncryptedPassword` and `passwordWo` is required when creating the instance. Removing `password` from the configuration does not reset the instance password on later in-place updates.
 	Password pulumi.StringPtrOutput `pulumi:"password"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The write-only password of the account. It is only sent to the server when the resource is created or the `passwordWoVersion` changes and is never stored in the state or plan. This parameter conflicts with `password`, `kmsEncryptedPassword`. This parameter must be specified together with `passwordWoVersion`.
+	PasswordWo pulumi.StringPtrOutput `pulumi:"passwordWo"`
+	// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `passwordWo` changes. This parameter must be specified together with `passwordWo`.
+	PasswordWoVersion pulumi.IntPtrOutput `pulumi:"passwordWoVersion"`
 	// The billing method of the instance. Supported values:
 	// - `PayAsYouGo`: Pay-as-you-go
 	// - `Subscription`: Subscription
+	//
+	// > **NOTE:** The billing method of the instance can be converted in both directions between `PayAsYouGo` and `Subscription`. When you convert the instance to `Subscription`, the `period` attribute is required.
 	PaymentType pulumi.StringOutput `pulumi:"paymentType"`
-	// The duration that you will buy Elasticsearch instance (in month). It is valid when PaymentType is `Subscription`. Valid values: [1~9], 12, 24, 36. Default to 1. From version 1.69.2, when to modify this value, the resource can renewal a `PrePaid` instance.
+	// The duration that you will buy Elasticsearch instance (in month). It is valid when PaymentType is `Subscription`. Valid values: `1~9`, 12, 24, 36. Default to `1`. From version 1.69.2, when to modify this value, the resource can renewal a `PrePaid` instance.
 	Period pulumi.IntOutput `pulumi:"period"`
-	// Instance connection port.
+	// (Int) Instance connection port.
 	Port pulumi.IntOutput `pulumi:"port"`
 	// The list of IP addresses in the whitelist. This parameter is available when whiteIpGroup is empty and modifies the default group's whitelist.
 	PrivateWhitelists pulumi.StringArrayOutput `pulumi:"privateWhitelists"`
-	// The access protocol. Supported protocols: HTTP and HTTPS.
+	// The access protocol. Supported protocols: HTTP and HTTPS. Valid values: `HTTP`, `HTTPS`.
+	//
+	// > **NOTE:** For instances of version 7.10 and earlier (region-dependent for 7.10), setting `protocol` to `HTTPS` requires dedicated coordinating nodes. Without them, the creation fails with the `HttpsNeedClientNode` error, and coordinating nodes purchased on these versions cannot be disabled or removed afterwards. Set `clientNodeConfiguration` (or the deprecated `clientNodeSpec` and `clientNodeAmount`) together with `protocol` on affected versions. Instances of version 7.16 and later do not require coordinating nodes for `HTTPS`. For more information, see [FAQ about Alibaba Cloud Elasticsearch clusters](https://www.alibabacloud.com/help/en/es/support/faq-about-alibaba-cloud-elasticsearch-clusters).
 	Protocol pulumi.StringOutput `pulumi:"protocol"`
-	// The public endpoint of the instance.
+	// (String) The public endpoint of the instance.
 	PublicDomain pulumi.StringOutput `pulumi:"publicDomain"`
-	// The public access port of the instance.
+	// (Int) The public access port of the instance.
 	PublicPort pulumi.IntOutput `pulumi:"publicPort"`
 	// The IP address whitelist. This parameter is available when whiteIpGroup is empty and is used to modify the default group's whitelist.
 	PublicWhitelists pulumi.StringArrayOutput `pulumi:"publicWhitelists"`
@@ -240,11 +258,13 @@ type Instance struct {
 	//
 	// > **NOTE:**  This parameter is required when RenewalStatus is set to AutoRenewal.
 	RenewalDurationUnit pulumi.StringOutput `pulumi:"renewalDurationUnit"`
-	// The ID of the resource group to which the instance belongs.
+	// The ID of the resource group to which the instance belongs. Updating this field moves the instance to the target resource group via ResourceManager MoveResources.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
+	// Configuration of search (query) nodes for the Elasticsearch cluster. Search (query) and index nodes are supported only on Elasticsearch `9.99` instances and cannot coexist with data nodes, cold nodes, or coordinator nodes; a `9.99` instance is composed of these node roles and they are set at creation. **Note: The `spec` parameter is immutable after resource creation.** See `searchNodeConfiguration` below.
+	SearchNodeConfiguration InstanceSearchNodeConfigurationOutput `pulumi:"searchNodeConfiguration"`
 	// YML configuration file settings for the instance.
 	SettingConfig pulumi.StringMapOutput `pulumi:"settingConfig"`
-	// The status of the instance.
+	// (String) The status of the instance.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// Instance tag group.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -283,7 +303,7 @@ type Instance struct {
 	//
 	// Deprecated: Field 'warm_node_amount' has been deprecated since provider version 1.262.0. New field 'warm_node_configuration.disk' instead.
 	WarmNodeDiskSize pulumi.IntOutput `pulumi:"warmNodeDiskSize"`
-	// The warm node disk type. Supported values:  cloud_efficiency.
+	// The warm node disk type. Supported values:  `cloudEfficiency`.
 	//
 	// Deprecated: Field 'warm_node_amount' has been deprecated since provider version 1.262.0. New field 'warm_node_configuration.disk_type' instead.
 	WarmNodeDiskType pulumi.StringOutput `pulumi:"warmNodeDiskType"`
@@ -291,7 +311,7 @@ type Instance struct {
 	//
 	// Deprecated: Field 'warm_node_amount' has been deprecated since provider version 1.262.0. New field 'warm_node_configuration.spec' instead.
 	WarmNodeSpec pulumi.StringOutput `pulumi:"warmNodeSpec"`
-	// The number of zones for the instance. Valid values: 1, 2, and 3. Default value: 1.
+	// The number of zones for the instance. Valid values: `1`, `2`, and `3`. Default value: `1`.
 	//
 	// The following arguments will be discarded. Please use new fields as soon as possible:
 	ZoneCount pulumi.IntOutput `pulumi:"zoneCount"`
@@ -313,8 +333,12 @@ func NewInstance(ctx *pulumi.Context,
 	if args.Password != nil {
 		args.Password = pulumi.ToSecret(args.Password).(pulumi.StringPtrInput)
 	}
+	if args.PasswordWo != nil {
+		args.PasswordWo = pulumi.ToSecret(args.PasswordWo).(pulumi.StringPtrInput)
+	}
 	secrets := pulumi.AdditionalSecretOutputs([]string{
 		"password",
+		"passwordWo",
 	})
 	opts = append(opts, secrets)
 	opts = internal.PkgResourceDefaultOpts(opts)
@@ -340,7 +364,7 @@ func GetInstance(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Instance resources.
 type instanceState struct {
-	// The deployment mode or architecture type:.
+	// (String) The deployment mode or architecture type:.
 	ArchType *string `pulumi:"archType"`
 	// Number of auto-renewal periods.
 	AutoRenewDuration *int `pulumi:"autoRenewDuration"`
@@ -354,7 +378,7 @@ type instanceState struct {
 	//
 	// Deprecated: Field 'client_node_spec' has been deprecated since provider version 1.262.0. New field 'client_node_configuration.spec' instead.
 	ClientNodeSpec *string `pulumi:"clientNodeSpec"`
-	// The time when the instance was created.
+	// (String) The time when the instance was created.
 	CreateTime *string `pulumi:"createTime"`
 	// The Elasticsearch cluster's data node quantity, between 2 and 50.
 	//
@@ -374,7 +398,7 @@ type instanceState struct {
 	//
 	// Deprecated: Field 'data_node_disk_size' has been deprecated since provider version 1.262.0. New field 'data_node_configuration.disk' instead.
 	DataNodeDiskSize *int `pulumi:"dataNodeDiskSize"`
-	// The data node disk type. Supported values: cloud_ssd, cloud_efficiency.
+	// The data node disk type. Supported values: `cloudSsd`, `cloudEfficiency`.
 	//
 	// Deprecated: Field 'data_node_disk_type' has been deprecated since provider version 1.262.0. New field 'data_node_configuration.disk_type' instead.
 	DataNodeDiskType *string `pulumi:"dataNodeDiskType"`
@@ -384,7 +408,7 @@ type instanceState struct {
 	DataNodeSpec *string `pulumi:"dataNodeSpec"`
 	// Instance name, which supports fuzzy search. For example, searching for all instances containing `abc` may return instances named `abc`, `abcde`, `xyabc`, or `xabcy`.
 	Description *string `pulumi:"description"`
-	// The internal network address of the instance.
+	// (String) The internal network address of the instance.
 	Domain *string `pulumi:"domain"`
 	// Indicates whether private network access to Kibana is enabled. Valid values:
 	// - true: Enabled
@@ -404,25 +428,27 @@ type instanceState struct {
 	//
 	// > **NOTE:** This parameter only takes effect when other resource properties are also modified. Changing this parameter alone will not trigger a resource update.
 	Force *bool `pulumi:"force"`
+	// Configuration of index nodes for the Elasticsearch cluster. Search (query) and index nodes are supported only on Elasticsearch `9.99` instances and cannot coexist with data nodes, cold nodes, or coordinator nodes; a `9.99` instance is composed of these node roles and they are set at creation. **Note: The `spec` parameter is immutable after resource creation.** See `indexNodeConfiguration` below.
+	IndexNodeConfiguration *InstanceIndexNodeConfiguration `pulumi:"indexNodeConfiguration"`
 	// Edition type:
-	// - x-pack: Creates a commercial edition instance, or a kernel-enhanced edition instance without Indexing Service or OpenStore enabled.
-	// - IS: Creates a kernel-enhanced edition instance with Indexing Service or OpenStore enabled.
+	// - `x-pack`: Creates a commercial edition instance, or a kernel-enhanced edition instance without Indexing Service or OpenStore enabled.
+	// - `IS`: Creates a kernel-enhanced edition instance with Indexing Service or OpenStore enabled.
 	InstanceCategory *string `pulumi:"instanceCategory"`
-	// Valid values are `PrePaid`, `PostPaid`. Default to `PostPaid`. From version 1.69.0, the Elasticsearch cluster allows you to update your instanceChargeYpe from `PostPaid` to `PrePaid`, the following attributes are required: `period`. Use `paymentType` instead with values `PayAsYouGo` or `Subscription`.
+	// Valid values are `PrePaid`, `PostPaid`. Default to `PostPaid`. From version 1.69.0, the Elasticsearch cluster allows you to update your `instanceChargeType` between `PostPaid` and `PrePaid` in both directions. When you convert the instance to `PrePaid`, the following attribute is required: `period`. Use `paymentType` instead with values `PayAsYouGo` or `Subscription`.
 	//
 	// Deprecated: Field 'instance_charge_type' has been deprecated since provider version 1.262.0. New field 'payment_type' instead.
 	InstanceChargeType *string `pulumi:"instanceChargeType"`
 	// The configuration of Elasticsearch Kibana nodes. See `kibanaConfiguration` below.
 	KibanaConfiguration *InstanceKibanaConfiguration `pulumi:"kibanaConfiguration"`
-	// Kibana endpoint.
+	// (String) Kibana endpoint.
 	KibanaDomain *string `pulumi:"kibanaDomain"`
 	// The kibana node specifications of the Elasticsearch instance. Default is `elasticsearch.n4.small`.
 	//
 	// Deprecated: Field 'kibana_node_spec' has been deprecated since provider version 1.262.0. New field 'kibana_configuration.spec' instead.
 	KibanaNodeSpec *string `pulumi:"kibanaNodeSpec"`
-	// The access port for Kibana.
+	// (Int) The access port for Kibana.
 	KibanaPort *int `pulumi:"kibanaPort"`
-	// The private endpoint of Kibana.
+	// (String) The private endpoint of Kibana.
 	KibanaPrivateDomain *string `pulumi:"kibanaPrivateDomain"`
 	// List of security groups.
 	KibanaPrivateSecurityGroupId *string `pulumi:"kibanaPrivateSecurityGroupId"`
@@ -430,13 +456,13 @@ type instanceState struct {
 	KibanaPrivateWhitelists []string `pulumi:"kibanaPrivateWhitelists"`
 	// The list of IP addresses in the whitelist. This parameter is available when whiteIpGroup is empty and modifies the default group's whitelist.
 	KibanaWhitelists []string `pulumi:"kibanaWhitelists"`
-	// An KMS encrypts password used to an instance. If the `password` is filled in, this field will be ignored, but you have to specify one of `password` and `kmsEncryptedPassword` fields.
+	// An KMS encrypts password used to an instance. If the `password` is filled in, this field will be ignored. You have to specify one of `password`, `kmsEncryptedPassword` and `passwordWo` fields when creating the instance. An in-place update does not require a password source unless you want to change the password, and removing `password` or `kmsEncryptedPassword` from the configuration does not reset the instance password.
 	KmsEncryptedPassword *string `pulumi:"kmsEncryptedPassword"`
 	// An KMS encryption context used to decrypt `kmsEncryptedPassword` before creating or updating instance with `kmsEncryptedPassword`. See [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm). It is valid when `kmsEncryptedPassword` is set.
 	KmsEncryptionContext map[string]string `pulumi:"kmsEncryptionContext"`
 	// Configuration information for Elasticsearch dedicated master nodes. See `masterConfiguration` below.
 	MasterConfiguration *InstanceMasterConfiguration `pulumi:"masterConfiguration"`
-	// The single master node storage space. Valid values are `PrePaid`, `PostPaid`.
+	// The single master node storage space. Valid values are `cloudSsd`, `cloudEssd`.
 	//
 	// Deprecated: Field 'master_node_disk_type' has been deprecated since provider version 1.262.0. New field 'master_configuration.disk_type' instead.
 	MasterNodeDiskType *string `pulumi:"masterNodeDiskType"`
@@ -444,29 +470,38 @@ type instanceState struct {
 	//
 	// Deprecated: Field 'master_node_spec' has been deprecated since provider version 1.262.0. New field 'master_configuration.spec' instead.
 	MasterNodeSpec *string `pulumi:"masterNodeSpec"`
-	// Configuration change type. Valid values:
-	// - upgrade (default): Upgrade configuration
-	// - downgrade: Downgrade configuration.
+	// Configuration change type. Supported values:
+	// - `UPGRADE` (default): Upgrade configuration
+	// - `DOWNGRADE`: Downgrade configuration.
 	//
 	// > **NOTE:** This parameter only takes effect when other resource properties are also modified. Changing this parameter alone will not trigger a resource update.
 	OrderActionType *string `pulumi:"orderActionType"`
-	// The access password for the instance. It must be 8 to 32 characters in length and contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters (!@#$%^&*()_+-=).
+	// The access password for the instance. It must be 8 to 32 characters in length and contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters (!@#$%^&*()_+-=). One of `password`, `kmsEncryptedPassword` and `passwordWo` is required when creating the instance. Removing `password` from the configuration does not reset the instance password on later in-place updates.
 	Password *string `pulumi:"password"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The write-only password of the account. It is only sent to the server when the resource is created or the `passwordWoVersion` changes and is never stored in the state or plan. This parameter conflicts with `password`, `kmsEncryptedPassword`. This parameter must be specified together with `passwordWoVersion`.
+	PasswordWo *string `pulumi:"passwordWo"`
+	// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `passwordWo` changes. This parameter must be specified together with `passwordWo`.
+	PasswordWoVersion *int `pulumi:"passwordWoVersion"`
 	// The billing method of the instance. Supported values:
 	// - `PayAsYouGo`: Pay-as-you-go
 	// - `Subscription`: Subscription
+	//
+	// > **NOTE:** The billing method of the instance can be converted in both directions between `PayAsYouGo` and `Subscription`. When you convert the instance to `Subscription`, the `period` attribute is required.
 	PaymentType *string `pulumi:"paymentType"`
-	// The duration that you will buy Elasticsearch instance (in month). It is valid when PaymentType is `Subscription`. Valid values: [1~9], 12, 24, 36. Default to 1. From version 1.69.2, when to modify this value, the resource can renewal a `PrePaid` instance.
+	// The duration that you will buy Elasticsearch instance (in month). It is valid when PaymentType is `Subscription`. Valid values: `1~9`, 12, 24, 36. Default to `1`. From version 1.69.2, when to modify this value, the resource can renewal a `PrePaid` instance.
 	Period *int `pulumi:"period"`
-	// Instance connection port.
+	// (Int) Instance connection port.
 	Port *int `pulumi:"port"`
 	// The list of IP addresses in the whitelist. This parameter is available when whiteIpGroup is empty and modifies the default group's whitelist.
 	PrivateWhitelists []string `pulumi:"privateWhitelists"`
-	// The access protocol. Supported protocols: HTTP and HTTPS.
+	// The access protocol. Supported protocols: HTTP and HTTPS. Valid values: `HTTP`, `HTTPS`.
+	//
+	// > **NOTE:** For instances of version 7.10 and earlier (region-dependent for 7.10), setting `protocol` to `HTTPS` requires dedicated coordinating nodes. Without them, the creation fails with the `HttpsNeedClientNode` error, and coordinating nodes purchased on these versions cannot be disabled or removed afterwards. Set `clientNodeConfiguration` (or the deprecated `clientNodeSpec` and `clientNodeAmount`) together with `protocol` on affected versions. Instances of version 7.16 and later do not require coordinating nodes for `HTTPS`. For more information, see [FAQ about Alibaba Cloud Elasticsearch clusters](https://www.alibabacloud.com/help/en/es/support/faq-about-alibaba-cloud-elasticsearch-clusters).
 	Protocol *string `pulumi:"protocol"`
-	// The public endpoint of the instance.
+	// (String) The public endpoint of the instance.
 	PublicDomain *string `pulumi:"publicDomain"`
-	// The public access port of the instance.
+	// (Int) The public access port of the instance.
 	PublicPort *int `pulumi:"publicPort"`
 	// The IP address whitelist. This parameter is available when whiteIpGroup is empty and is used to modify the default group's whitelist.
 	PublicWhitelists []string `pulumi:"publicWhitelists"`
@@ -481,11 +516,13 @@ type instanceState struct {
 	//
 	// > **NOTE:**  This parameter is required when RenewalStatus is set to AutoRenewal.
 	RenewalDurationUnit *string `pulumi:"renewalDurationUnit"`
-	// The ID of the resource group to which the instance belongs.
+	// The ID of the resource group to which the instance belongs. Updating this field moves the instance to the target resource group via ResourceManager MoveResources.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
+	// Configuration of search (query) nodes for the Elasticsearch cluster. Search (query) and index nodes are supported only on Elasticsearch `9.99` instances and cannot coexist with data nodes, cold nodes, or coordinator nodes; a `9.99` instance is composed of these node roles and they are set at creation. **Note: The `spec` parameter is immutable after resource creation.** See `searchNodeConfiguration` below.
+	SearchNodeConfiguration *InstanceSearchNodeConfiguration `pulumi:"searchNodeConfiguration"`
 	// YML configuration file settings for the instance.
 	SettingConfig map[string]string `pulumi:"settingConfig"`
-	// The status of the instance.
+	// (String) The status of the instance.
 	Status *string `pulumi:"status"`
 	// Instance tag group.
 	Tags map[string]string `pulumi:"tags"`
@@ -524,7 +561,7 @@ type instanceState struct {
 	//
 	// Deprecated: Field 'warm_node_amount' has been deprecated since provider version 1.262.0. New field 'warm_node_configuration.disk' instead.
 	WarmNodeDiskSize *int `pulumi:"warmNodeDiskSize"`
-	// The warm node disk type. Supported values:  cloud_efficiency.
+	// The warm node disk type. Supported values:  `cloudEfficiency`.
 	//
 	// Deprecated: Field 'warm_node_amount' has been deprecated since provider version 1.262.0. New field 'warm_node_configuration.disk_type' instead.
 	WarmNodeDiskType *string `pulumi:"warmNodeDiskType"`
@@ -532,14 +569,14 @@ type instanceState struct {
 	//
 	// Deprecated: Field 'warm_node_amount' has been deprecated since provider version 1.262.0. New field 'warm_node_configuration.spec' instead.
 	WarmNodeSpec *string `pulumi:"warmNodeSpec"`
-	// The number of zones for the instance. Valid values: 1, 2, and 3. Default value: 1.
+	// The number of zones for the instance. Valid values: `1`, `2`, and `3`. Default value: `1`.
 	//
 	// The following arguments will be discarded. Please use new fields as soon as possible:
 	ZoneCount *int `pulumi:"zoneCount"`
 }
 
 type InstanceState struct {
-	// The deployment mode or architecture type:.
+	// (String) The deployment mode or architecture type:.
 	ArchType pulumi.StringPtrInput
 	// Number of auto-renewal periods.
 	AutoRenewDuration pulumi.IntPtrInput
@@ -553,7 +590,7 @@ type InstanceState struct {
 	//
 	// Deprecated: Field 'client_node_spec' has been deprecated since provider version 1.262.0. New field 'client_node_configuration.spec' instead.
 	ClientNodeSpec pulumi.StringPtrInput
-	// The time when the instance was created.
+	// (String) The time when the instance was created.
 	CreateTime pulumi.StringPtrInput
 	// The Elasticsearch cluster's data node quantity, between 2 and 50.
 	//
@@ -573,7 +610,7 @@ type InstanceState struct {
 	//
 	// Deprecated: Field 'data_node_disk_size' has been deprecated since provider version 1.262.0. New field 'data_node_configuration.disk' instead.
 	DataNodeDiskSize pulumi.IntPtrInput
-	// The data node disk type. Supported values: cloud_ssd, cloud_efficiency.
+	// The data node disk type. Supported values: `cloudSsd`, `cloudEfficiency`.
 	//
 	// Deprecated: Field 'data_node_disk_type' has been deprecated since provider version 1.262.0. New field 'data_node_configuration.disk_type' instead.
 	DataNodeDiskType pulumi.StringPtrInput
@@ -583,7 +620,7 @@ type InstanceState struct {
 	DataNodeSpec pulumi.StringPtrInput
 	// Instance name, which supports fuzzy search. For example, searching for all instances containing `abc` may return instances named `abc`, `abcde`, `xyabc`, or `xabcy`.
 	Description pulumi.StringPtrInput
-	// The internal network address of the instance.
+	// (String) The internal network address of the instance.
 	Domain pulumi.StringPtrInput
 	// Indicates whether private network access to Kibana is enabled. Valid values:
 	// - true: Enabled
@@ -603,25 +640,27 @@ type InstanceState struct {
 	//
 	// > **NOTE:** This parameter only takes effect when other resource properties are also modified. Changing this parameter alone will not trigger a resource update.
 	Force pulumi.BoolPtrInput
+	// Configuration of index nodes for the Elasticsearch cluster. Search (query) and index nodes are supported only on Elasticsearch `9.99` instances and cannot coexist with data nodes, cold nodes, or coordinator nodes; a `9.99` instance is composed of these node roles and they are set at creation. **Note: The `spec` parameter is immutable after resource creation.** See `indexNodeConfiguration` below.
+	IndexNodeConfiguration InstanceIndexNodeConfigurationPtrInput
 	// Edition type:
-	// - x-pack: Creates a commercial edition instance, or a kernel-enhanced edition instance without Indexing Service or OpenStore enabled.
-	// - IS: Creates a kernel-enhanced edition instance with Indexing Service or OpenStore enabled.
+	// - `x-pack`: Creates a commercial edition instance, or a kernel-enhanced edition instance without Indexing Service or OpenStore enabled.
+	// - `IS`: Creates a kernel-enhanced edition instance with Indexing Service or OpenStore enabled.
 	InstanceCategory pulumi.StringPtrInput
-	// Valid values are `PrePaid`, `PostPaid`. Default to `PostPaid`. From version 1.69.0, the Elasticsearch cluster allows you to update your instanceChargeYpe from `PostPaid` to `PrePaid`, the following attributes are required: `period`. Use `paymentType` instead with values `PayAsYouGo` or `Subscription`.
+	// Valid values are `PrePaid`, `PostPaid`. Default to `PostPaid`. From version 1.69.0, the Elasticsearch cluster allows you to update your `instanceChargeType` between `PostPaid` and `PrePaid` in both directions. When you convert the instance to `PrePaid`, the following attribute is required: `period`. Use `paymentType` instead with values `PayAsYouGo` or `Subscription`.
 	//
 	// Deprecated: Field 'instance_charge_type' has been deprecated since provider version 1.262.0. New field 'payment_type' instead.
 	InstanceChargeType pulumi.StringPtrInput
 	// The configuration of Elasticsearch Kibana nodes. See `kibanaConfiguration` below.
 	KibanaConfiguration InstanceKibanaConfigurationPtrInput
-	// Kibana endpoint.
+	// (String) Kibana endpoint.
 	KibanaDomain pulumi.StringPtrInput
 	// The kibana node specifications of the Elasticsearch instance. Default is `elasticsearch.n4.small`.
 	//
 	// Deprecated: Field 'kibana_node_spec' has been deprecated since provider version 1.262.0. New field 'kibana_configuration.spec' instead.
 	KibanaNodeSpec pulumi.StringPtrInput
-	// The access port for Kibana.
+	// (Int) The access port for Kibana.
 	KibanaPort pulumi.IntPtrInput
-	// The private endpoint of Kibana.
+	// (String) The private endpoint of Kibana.
 	KibanaPrivateDomain pulumi.StringPtrInput
 	// List of security groups.
 	KibanaPrivateSecurityGroupId pulumi.StringPtrInput
@@ -629,13 +668,13 @@ type InstanceState struct {
 	KibanaPrivateWhitelists pulumi.StringArrayInput
 	// The list of IP addresses in the whitelist. This parameter is available when whiteIpGroup is empty and modifies the default group's whitelist.
 	KibanaWhitelists pulumi.StringArrayInput
-	// An KMS encrypts password used to an instance. If the `password` is filled in, this field will be ignored, but you have to specify one of `password` and `kmsEncryptedPassword` fields.
+	// An KMS encrypts password used to an instance. If the `password` is filled in, this field will be ignored. You have to specify one of `password`, `kmsEncryptedPassword` and `passwordWo` fields when creating the instance. An in-place update does not require a password source unless you want to change the password, and removing `password` or `kmsEncryptedPassword` from the configuration does not reset the instance password.
 	KmsEncryptedPassword pulumi.StringPtrInput
 	// An KMS encryption context used to decrypt `kmsEncryptedPassword` before creating or updating instance with `kmsEncryptedPassword`. See [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm). It is valid when `kmsEncryptedPassword` is set.
 	KmsEncryptionContext pulumi.StringMapInput
 	// Configuration information for Elasticsearch dedicated master nodes. See `masterConfiguration` below.
 	MasterConfiguration InstanceMasterConfigurationPtrInput
-	// The single master node storage space. Valid values are `PrePaid`, `PostPaid`.
+	// The single master node storage space. Valid values are `cloudSsd`, `cloudEssd`.
 	//
 	// Deprecated: Field 'master_node_disk_type' has been deprecated since provider version 1.262.0. New field 'master_configuration.disk_type' instead.
 	MasterNodeDiskType pulumi.StringPtrInput
@@ -643,29 +682,38 @@ type InstanceState struct {
 	//
 	// Deprecated: Field 'master_node_spec' has been deprecated since provider version 1.262.0. New field 'master_configuration.spec' instead.
 	MasterNodeSpec pulumi.StringPtrInput
-	// Configuration change type. Valid values:
-	// - upgrade (default): Upgrade configuration
-	// - downgrade: Downgrade configuration.
+	// Configuration change type. Supported values:
+	// - `UPGRADE` (default): Upgrade configuration
+	// - `DOWNGRADE`: Downgrade configuration.
 	//
 	// > **NOTE:** This parameter only takes effect when other resource properties are also modified. Changing this parameter alone will not trigger a resource update.
 	OrderActionType pulumi.StringPtrInput
-	// The access password for the instance. It must be 8 to 32 characters in length and contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters (!@#$%^&*()_+-=).
+	// The access password for the instance. It must be 8 to 32 characters in length and contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters (!@#$%^&*()_+-=). One of `password`, `kmsEncryptedPassword` and `passwordWo` is required when creating the instance. Removing `password` from the configuration does not reset the instance password on later in-place updates.
 	Password pulumi.StringPtrInput
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The write-only password of the account. It is only sent to the server when the resource is created or the `passwordWoVersion` changes and is never stored in the state or plan. This parameter conflicts with `password`, `kmsEncryptedPassword`. This parameter must be specified together with `passwordWoVersion`.
+	PasswordWo pulumi.StringPtrInput
+	// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `passwordWo` changes. This parameter must be specified together with `passwordWo`.
+	PasswordWoVersion pulumi.IntPtrInput
 	// The billing method of the instance. Supported values:
 	// - `PayAsYouGo`: Pay-as-you-go
 	// - `Subscription`: Subscription
+	//
+	// > **NOTE:** The billing method of the instance can be converted in both directions between `PayAsYouGo` and `Subscription`. When you convert the instance to `Subscription`, the `period` attribute is required.
 	PaymentType pulumi.StringPtrInput
-	// The duration that you will buy Elasticsearch instance (in month). It is valid when PaymentType is `Subscription`. Valid values: [1~9], 12, 24, 36. Default to 1. From version 1.69.2, when to modify this value, the resource can renewal a `PrePaid` instance.
+	// The duration that you will buy Elasticsearch instance (in month). It is valid when PaymentType is `Subscription`. Valid values: `1~9`, 12, 24, 36. Default to `1`. From version 1.69.2, when to modify this value, the resource can renewal a `PrePaid` instance.
 	Period pulumi.IntPtrInput
-	// Instance connection port.
+	// (Int) Instance connection port.
 	Port pulumi.IntPtrInput
 	// The list of IP addresses in the whitelist. This parameter is available when whiteIpGroup is empty and modifies the default group's whitelist.
 	PrivateWhitelists pulumi.StringArrayInput
-	// The access protocol. Supported protocols: HTTP and HTTPS.
+	// The access protocol. Supported protocols: HTTP and HTTPS. Valid values: `HTTP`, `HTTPS`.
+	//
+	// > **NOTE:** For instances of version 7.10 and earlier (region-dependent for 7.10), setting `protocol` to `HTTPS` requires dedicated coordinating nodes. Without them, the creation fails with the `HttpsNeedClientNode` error, and coordinating nodes purchased on these versions cannot be disabled or removed afterwards. Set `clientNodeConfiguration` (or the deprecated `clientNodeSpec` and `clientNodeAmount`) together with `protocol` on affected versions. Instances of version 7.16 and later do not require coordinating nodes for `HTTPS`. For more information, see [FAQ about Alibaba Cloud Elasticsearch clusters](https://www.alibabacloud.com/help/en/es/support/faq-about-alibaba-cloud-elasticsearch-clusters).
 	Protocol pulumi.StringPtrInput
-	// The public endpoint of the instance.
+	// (String) The public endpoint of the instance.
 	PublicDomain pulumi.StringPtrInput
-	// The public access port of the instance.
+	// (Int) The public access port of the instance.
 	PublicPort pulumi.IntPtrInput
 	// The IP address whitelist. This parameter is available when whiteIpGroup is empty and is used to modify the default group's whitelist.
 	PublicWhitelists pulumi.StringArrayInput
@@ -680,11 +728,13 @@ type InstanceState struct {
 	//
 	// > **NOTE:**  This parameter is required when RenewalStatus is set to AutoRenewal.
 	RenewalDurationUnit pulumi.StringPtrInput
-	// The ID of the resource group to which the instance belongs.
+	// The ID of the resource group to which the instance belongs. Updating this field moves the instance to the target resource group via ResourceManager MoveResources.
 	ResourceGroupId pulumi.StringPtrInput
+	// Configuration of search (query) nodes for the Elasticsearch cluster. Search (query) and index nodes are supported only on Elasticsearch `9.99` instances and cannot coexist with data nodes, cold nodes, or coordinator nodes; a `9.99` instance is composed of these node roles and they are set at creation. **Note: The `spec` parameter is immutable after resource creation.** See `searchNodeConfiguration` below.
+	SearchNodeConfiguration InstanceSearchNodeConfigurationPtrInput
 	// YML configuration file settings for the instance.
 	SettingConfig pulumi.StringMapInput
-	// The status of the instance.
+	// (String) The status of the instance.
 	Status pulumi.StringPtrInput
 	// Instance tag group.
 	Tags pulumi.StringMapInput
@@ -723,7 +773,7 @@ type InstanceState struct {
 	//
 	// Deprecated: Field 'warm_node_amount' has been deprecated since provider version 1.262.0. New field 'warm_node_configuration.disk' instead.
 	WarmNodeDiskSize pulumi.IntPtrInput
-	// The warm node disk type. Supported values:  cloud_efficiency.
+	// The warm node disk type. Supported values:  `cloudEfficiency`.
 	//
 	// Deprecated: Field 'warm_node_amount' has been deprecated since provider version 1.262.0. New field 'warm_node_configuration.disk_type' instead.
 	WarmNodeDiskType pulumi.StringPtrInput
@@ -731,7 +781,7 @@ type InstanceState struct {
 	//
 	// Deprecated: Field 'warm_node_amount' has been deprecated since provider version 1.262.0. New field 'warm_node_configuration.spec' instead.
 	WarmNodeSpec pulumi.StringPtrInput
-	// The number of zones for the instance. Valid values: 1, 2, and 3. Default value: 1.
+	// The number of zones for the instance. Valid values: `1`, `2`, and `3`. Default value: `1`.
 	//
 	// The following arguments will be discarded. Please use new fields as soon as possible:
 	ZoneCount pulumi.IntPtrInput
@@ -778,7 +828,7 @@ type instanceArgs struct {
 	//
 	// Deprecated: Field 'data_node_disk_size' has been deprecated since provider version 1.262.0. New field 'data_node_configuration.disk' instead.
 	DataNodeDiskSize *int `pulumi:"dataNodeDiskSize"`
-	// The data node disk type. Supported values: cloud_ssd, cloud_efficiency.
+	// The data node disk type. Supported values: `cloudSsd`, `cloudEfficiency`.
 	//
 	// Deprecated: Field 'data_node_disk_type' has been deprecated since provider version 1.262.0. New field 'data_node_configuration.disk_type' instead.
 	DataNodeDiskType *string `pulumi:"dataNodeDiskType"`
@@ -806,11 +856,13 @@ type instanceArgs struct {
 	//
 	// > **NOTE:** This parameter only takes effect when other resource properties are also modified. Changing this parameter alone will not trigger a resource update.
 	Force *bool `pulumi:"force"`
+	// Configuration of index nodes for the Elasticsearch cluster. Search (query) and index nodes are supported only on Elasticsearch `9.99` instances and cannot coexist with data nodes, cold nodes, or coordinator nodes; a `9.99` instance is composed of these node roles and they are set at creation. **Note: The `spec` parameter is immutable after resource creation.** See `indexNodeConfiguration` below.
+	IndexNodeConfiguration *InstanceIndexNodeConfiguration `pulumi:"indexNodeConfiguration"`
 	// Edition type:
-	// - x-pack: Creates a commercial edition instance, or a kernel-enhanced edition instance without Indexing Service or OpenStore enabled.
-	// - IS: Creates a kernel-enhanced edition instance with Indexing Service or OpenStore enabled.
+	// - `x-pack`: Creates a commercial edition instance, or a kernel-enhanced edition instance without Indexing Service or OpenStore enabled.
+	// - `IS`: Creates a kernel-enhanced edition instance with Indexing Service or OpenStore enabled.
 	InstanceCategory *string `pulumi:"instanceCategory"`
-	// Valid values are `PrePaid`, `PostPaid`. Default to `PostPaid`. From version 1.69.0, the Elasticsearch cluster allows you to update your instanceChargeYpe from `PostPaid` to `PrePaid`, the following attributes are required: `period`. Use `paymentType` instead with values `PayAsYouGo` or `Subscription`.
+	// Valid values are `PrePaid`, `PostPaid`. Default to `PostPaid`. From version 1.69.0, the Elasticsearch cluster allows you to update your `instanceChargeType` between `PostPaid` and `PrePaid` in both directions. When you convert the instance to `PrePaid`, the following attribute is required: `period`. Use `paymentType` instead with values `PayAsYouGo` or `Subscription`.
 	//
 	// Deprecated: Field 'instance_charge_type' has been deprecated since provider version 1.262.0. New field 'payment_type' instead.
 	InstanceChargeType *string `pulumi:"instanceChargeType"`
@@ -826,13 +878,13 @@ type instanceArgs struct {
 	KibanaPrivateWhitelists []string `pulumi:"kibanaPrivateWhitelists"`
 	// The list of IP addresses in the whitelist. This parameter is available when whiteIpGroup is empty and modifies the default group's whitelist.
 	KibanaWhitelists []string `pulumi:"kibanaWhitelists"`
-	// An KMS encrypts password used to an instance. If the `password` is filled in, this field will be ignored, but you have to specify one of `password` and `kmsEncryptedPassword` fields.
+	// An KMS encrypts password used to an instance. If the `password` is filled in, this field will be ignored. You have to specify one of `password`, `kmsEncryptedPassword` and `passwordWo` fields when creating the instance. An in-place update does not require a password source unless you want to change the password, and removing `password` or `kmsEncryptedPassword` from the configuration does not reset the instance password.
 	KmsEncryptedPassword *string `pulumi:"kmsEncryptedPassword"`
 	// An KMS encryption context used to decrypt `kmsEncryptedPassword` before creating or updating instance with `kmsEncryptedPassword`. See [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm). It is valid when `kmsEncryptedPassword` is set.
 	KmsEncryptionContext map[string]string `pulumi:"kmsEncryptionContext"`
 	// Configuration information for Elasticsearch dedicated master nodes. See `masterConfiguration` below.
 	MasterConfiguration *InstanceMasterConfiguration `pulumi:"masterConfiguration"`
-	// The single master node storage space. Valid values are `PrePaid`, `PostPaid`.
+	// The single master node storage space. Valid values are `cloudSsd`, `cloudEssd`.
 	//
 	// Deprecated: Field 'master_node_disk_type' has been deprecated since provider version 1.262.0. New field 'master_configuration.disk_type' instead.
 	MasterNodeDiskType *string `pulumi:"masterNodeDiskType"`
@@ -840,23 +892,32 @@ type instanceArgs struct {
 	//
 	// Deprecated: Field 'master_node_spec' has been deprecated since provider version 1.262.0. New field 'master_configuration.spec' instead.
 	MasterNodeSpec *string `pulumi:"masterNodeSpec"`
-	// Configuration change type. Valid values:
-	// - upgrade (default): Upgrade configuration
-	// - downgrade: Downgrade configuration.
+	// Configuration change type. Supported values:
+	// - `UPGRADE` (default): Upgrade configuration
+	// - `DOWNGRADE`: Downgrade configuration.
 	//
 	// > **NOTE:** This parameter only takes effect when other resource properties are also modified. Changing this parameter alone will not trigger a resource update.
 	OrderActionType *string `pulumi:"orderActionType"`
-	// The access password for the instance. It must be 8 to 32 characters in length and contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters (!@#$%^&*()_+-=).
+	// The access password for the instance. It must be 8 to 32 characters in length and contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters (!@#$%^&*()_+-=). One of `password`, `kmsEncryptedPassword` and `passwordWo` is required when creating the instance. Removing `password` from the configuration does not reset the instance password on later in-place updates.
 	Password *string `pulumi:"password"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The write-only password of the account. It is only sent to the server when the resource is created or the `passwordWoVersion` changes and is never stored in the state or plan. This parameter conflicts with `password`, `kmsEncryptedPassword`. This parameter must be specified together with `passwordWoVersion`.
+	PasswordWo *string `pulumi:"passwordWo"`
+	// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `passwordWo` changes. This parameter must be specified together with `passwordWo`.
+	PasswordWoVersion *int `pulumi:"passwordWoVersion"`
 	// The billing method of the instance. Supported values:
 	// - `PayAsYouGo`: Pay-as-you-go
 	// - `Subscription`: Subscription
+	//
+	// > **NOTE:** The billing method of the instance can be converted in both directions between `PayAsYouGo` and `Subscription`. When you convert the instance to `Subscription`, the `period` attribute is required.
 	PaymentType *string `pulumi:"paymentType"`
-	// The duration that you will buy Elasticsearch instance (in month). It is valid when PaymentType is `Subscription`. Valid values: [1~9], 12, 24, 36. Default to 1. From version 1.69.2, when to modify this value, the resource can renewal a `PrePaid` instance.
+	// The duration that you will buy Elasticsearch instance (in month). It is valid when PaymentType is `Subscription`. Valid values: `1~9`, 12, 24, 36. Default to `1`. From version 1.69.2, when to modify this value, the resource can renewal a `PrePaid` instance.
 	Period *int `pulumi:"period"`
 	// The list of IP addresses in the whitelist. This parameter is available when whiteIpGroup is empty and modifies the default group's whitelist.
 	PrivateWhitelists []string `pulumi:"privateWhitelists"`
-	// The access protocol. Supported protocols: HTTP and HTTPS.
+	// The access protocol. Supported protocols: HTTP and HTTPS. Valid values: `HTTP`, `HTTPS`.
+	//
+	// > **NOTE:** For instances of version 7.10 and earlier (region-dependent for 7.10), setting `protocol` to `HTTPS` requires dedicated coordinating nodes. Without them, the creation fails with the `HttpsNeedClientNode` error, and coordinating nodes purchased on these versions cannot be disabled or removed afterwards. Set `clientNodeConfiguration` (or the deprecated `clientNodeSpec` and `clientNodeAmount`) together with `protocol` on affected versions. Instances of version 7.16 and later do not require coordinating nodes for `HTTPS`. For more information, see [FAQ about Alibaba Cloud Elasticsearch clusters](https://www.alibabacloud.com/help/en/es/support/faq-about-alibaba-cloud-elasticsearch-clusters).
 	Protocol *string `pulumi:"protocol"`
 	// The IP address whitelist. This parameter is available when whiteIpGroup is empty and is used to modify the default group's whitelist.
 	PublicWhitelists []string `pulumi:"publicWhitelists"`
@@ -871,8 +932,10 @@ type instanceArgs struct {
 	//
 	// > **NOTE:**  This parameter is required when RenewalStatus is set to AutoRenewal.
 	RenewalDurationUnit *string `pulumi:"renewalDurationUnit"`
-	// The ID of the resource group to which the instance belongs.
+	// The ID of the resource group to which the instance belongs. Updating this field moves the instance to the target resource group via ResourceManager MoveResources.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
+	// Configuration of search (query) nodes for the Elasticsearch cluster. Search (query) and index nodes are supported only on Elasticsearch `9.99` instances and cannot coexist with data nodes, cold nodes, or coordinator nodes; a `9.99` instance is composed of these node roles and they are set at creation. **Note: The `spec` parameter is immutable after resource creation.** See `searchNodeConfiguration` below.
+	SearchNodeConfiguration *InstanceSearchNodeConfiguration `pulumi:"searchNodeConfiguration"`
 	// YML configuration file settings for the instance.
 	SettingConfig map[string]string `pulumi:"settingConfig"`
 	// Instance tag group.
@@ -912,7 +975,7 @@ type instanceArgs struct {
 	//
 	// Deprecated: Field 'warm_node_amount' has been deprecated since provider version 1.262.0. New field 'warm_node_configuration.disk' instead.
 	WarmNodeDiskSize *int `pulumi:"warmNodeDiskSize"`
-	// The warm node disk type. Supported values:  cloud_efficiency.
+	// The warm node disk type. Supported values:  `cloudEfficiency`.
 	//
 	// Deprecated: Field 'warm_node_amount' has been deprecated since provider version 1.262.0. New field 'warm_node_configuration.disk_type' instead.
 	WarmNodeDiskType *string `pulumi:"warmNodeDiskType"`
@@ -920,7 +983,7 @@ type instanceArgs struct {
 	//
 	// Deprecated: Field 'warm_node_amount' has been deprecated since provider version 1.262.0. New field 'warm_node_configuration.spec' instead.
 	WarmNodeSpec *string `pulumi:"warmNodeSpec"`
-	// The number of zones for the instance. Valid values: 1, 2, and 3. Default value: 1.
+	// The number of zones for the instance. Valid values: `1`, `2`, and `3`. Default value: `1`.
 	//
 	// The following arguments will be discarded. Please use new fields as soon as possible:
 	ZoneCount *int `pulumi:"zoneCount"`
@@ -958,7 +1021,7 @@ type InstanceArgs struct {
 	//
 	// Deprecated: Field 'data_node_disk_size' has been deprecated since provider version 1.262.0. New field 'data_node_configuration.disk' instead.
 	DataNodeDiskSize pulumi.IntPtrInput
-	// The data node disk type. Supported values: cloud_ssd, cloud_efficiency.
+	// The data node disk type. Supported values: `cloudSsd`, `cloudEfficiency`.
 	//
 	// Deprecated: Field 'data_node_disk_type' has been deprecated since provider version 1.262.0. New field 'data_node_configuration.disk_type' instead.
 	DataNodeDiskType pulumi.StringPtrInput
@@ -986,11 +1049,13 @@ type InstanceArgs struct {
 	//
 	// > **NOTE:** This parameter only takes effect when other resource properties are also modified. Changing this parameter alone will not trigger a resource update.
 	Force pulumi.BoolPtrInput
+	// Configuration of index nodes for the Elasticsearch cluster. Search (query) and index nodes are supported only on Elasticsearch `9.99` instances and cannot coexist with data nodes, cold nodes, or coordinator nodes; a `9.99` instance is composed of these node roles and they are set at creation. **Note: The `spec` parameter is immutable after resource creation.** See `indexNodeConfiguration` below.
+	IndexNodeConfiguration InstanceIndexNodeConfigurationPtrInput
 	// Edition type:
-	// - x-pack: Creates a commercial edition instance, or a kernel-enhanced edition instance without Indexing Service or OpenStore enabled.
-	// - IS: Creates a kernel-enhanced edition instance with Indexing Service or OpenStore enabled.
+	// - `x-pack`: Creates a commercial edition instance, or a kernel-enhanced edition instance without Indexing Service or OpenStore enabled.
+	// - `IS`: Creates a kernel-enhanced edition instance with Indexing Service or OpenStore enabled.
 	InstanceCategory pulumi.StringPtrInput
-	// Valid values are `PrePaid`, `PostPaid`. Default to `PostPaid`. From version 1.69.0, the Elasticsearch cluster allows you to update your instanceChargeYpe from `PostPaid` to `PrePaid`, the following attributes are required: `period`. Use `paymentType` instead with values `PayAsYouGo` or `Subscription`.
+	// Valid values are `PrePaid`, `PostPaid`. Default to `PostPaid`. From version 1.69.0, the Elasticsearch cluster allows you to update your `instanceChargeType` between `PostPaid` and `PrePaid` in both directions. When you convert the instance to `PrePaid`, the following attribute is required: `period`. Use `paymentType` instead with values `PayAsYouGo` or `Subscription`.
 	//
 	// Deprecated: Field 'instance_charge_type' has been deprecated since provider version 1.262.0. New field 'payment_type' instead.
 	InstanceChargeType pulumi.StringPtrInput
@@ -1006,13 +1071,13 @@ type InstanceArgs struct {
 	KibanaPrivateWhitelists pulumi.StringArrayInput
 	// The list of IP addresses in the whitelist. This parameter is available when whiteIpGroup is empty and modifies the default group's whitelist.
 	KibanaWhitelists pulumi.StringArrayInput
-	// An KMS encrypts password used to an instance. If the `password` is filled in, this field will be ignored, but you have to specify one of `password` and `kmsEncryptedPassword` fields.
+	// An KMS encrypts password used to an instance. If the `password` is filled in, this field will be ignored. You have to specify one of `password`, `kmsEncryptedPassword` and `passwordWo` fields when creating the instance. An in-place update does not require a password source unless you want to change the password, and removing `password` or `kmsEncryptedPassword` from the configuration does not reset the instance password.
 	KmsEncryptedPassword pulumi.StringPtrInput
 	// An KMS encryption context used to decrypt `kmsEncryptedPassword` before creating or updating instance with `kmsEncryptedPassword`. See [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm). It is valid when `kmsEncryptedPassword` is set.
 	KmsEncryptionContext pulumi.StringMapInput
 	// Configuration information for Elasticsearch dedicated master nodes. See `masterConfiguration` below.
 	MasterConfiguration InstanceMasterConfigurationPtrInput
-	// The single master node storage space. Valid values are `PrePaid`, `PostPaid`.
+	// The single master node storage space. Valid values are `cloudSsd`, `cloudEssd`.
 	//
 	// Deprecated: Field 'master_node_disk_type' has been deprecated since provider version 1.262.0. New field 'master_configuration.disk_type' instead.
 	MasterNodeDiskType pulumi.StringPtrInput
@@ -1020,23 +1085,32 @@ type InstanceArgs struct {
 	//
 	// Deprecated: Field 'master_node_spec' has been deprecated since provider version 1.262.0. New field 'master_configuration.spec' instead.
 	MasterNodeSpec pulumi.StringPtrInput
-	// Configuration change type. Valid values:
-	// - upgrade (default): Upgrade configuration
-	// - downgrade: Downgrade configuration.
+	// Configuration change type. Supported values:
+	// - `UPGRADE` (default): Upgrade configuration
+	// - `DOWNGRADE`: Downgrade configuration.
 	//
 	// > **NOTE:** This parameter only takes effect when other resource properties are also modified. Changing this parameter alone will not trigger a resource update.
 	OrderActionType pulumi.StringPtrInput
-	// The access password for the instance. It must be 8 to 32 characters in length and contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters (!@#$%^&*()_+-=).
+	// The access password for the instance. It must be 8 to 32 characters in length and contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters (!@#$%^&*()_+-=). One of `password`, `kmsEncryptedPassword` and `passwordWo` is required when creating the instance. Removing `password` from the configuration does not reset the instance password on later in-place updates.
 	Password pulumi.StringPtrInput
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The write-only password of the account. It is only sent to the server when the resource is created or the `passwordWoVersion` changes and is never stored in the state or plan. This parameter conflicts with `password`, `kmsEncryptedPassword`. This parameter must be specified together with `passwordWoVersion`.
+	PasswordWo pulumi.StringPtrInput
+	// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `passwordWo` changes. This parameter must be specified together with `passwordWo`.
+	PasswordWoVersion pulumi.IntPtrInput
 	// The billing method of the instance. Supported values:
 	// - `PayAsYouGo`: Pay-as-you-go
 	// - `Subscription`: Subscription
+	//
+	// > **NOTE:** The billing method of the instance can be converted in both directions between `PayAsYouGo` and `Subscription`. When you convert the instance to `Subscription`, the `period` attribute is required.
 	PaymentType pulumi.StringPtrInput
-	// The duration that you will buy Elasticsearch instance (in month). It is valid when PaymentType is `Subscription`. Valid values: [1~9], 12, 24, 36. Default to 1. From version 1.69.2, when to modify this value, the resource can renewal a `PrePaid` instance.
+	// The duration that you will buy Elasticsearch instance (in month). It is valid when PaymentType is `Subscription`. Valid values: `1~9`, 12, 24, 36. Default to `1`. From version 1.69.2, when to modify this value, the resource can renewal a `PrePaid` instance.
 	Period pulumi.IntPtrInput
 	// The list of IP addresses in the whitelist. This parameter is available when whiteIpGroup is empty and modifies the default group's whitelist.
 	PrivateWhitelists pulumi.StringArrayInput
-	// The access protocol. Supported protocols: HTTP and HTTPS.
+	// The access protocol. Supported protocols: HTTP and HTTPS. Valid values: `HTTP`, `HTTPS`.
+	//
+	// > **NOTE:** For instances of version 7.10 and earlier (region-dependent for 7.10), setting `protocol` to `HTTPS` requires dedicated coordinating nodes. Without them, the creation fails with the `HttpsNeedClientNode` error, and coordinating nodes purchased on these versions cannot be disabled or removed afterwards. Set `clientNodeConfiguration` (or the deprecated `clientNodeSpec` and `clientNodeAmount`) together with `protocol` on affected versions. Instances of version 7.16 and later do not require coordinating nodes for `HTTPS`. For more information, see [FAQ about Alibaba Cloud Elasticsearch clusters](https://www.alibabacloud.com/help/en/es/support/faq-about-alibaba-cloud-elasticsearch-clusters).
 	Protocol pulumi.StringPtrInput
 	// The IP address whitelist. This parameter is available when whiteIpGroup is empty and is used to modify the default group's whitelist.
 	PublicWhitelists pulumi.StringArrayInput
@@ -1051,8 +1125,10 @@ type InstanceArgs struct {
 	//
 	// > **NOTE:**  This parameter is required when RenewalStatus is set to AutoRenewal.
 	RenewalDurationUnit pulumi.StringPtrInput
-	// The ID of the resource group to which the instance belongs.
+	// The ID of the resource group to which the instance belongs. Updating this field moves the instance to the target resource group via ResourceManager MoveResources.
 	ResourceGroupId pulumi.StringPtrInput
+	// Configuration of search (query) nodes for the Elasticsearch cluster. Search (query) and index nodes are supported only on Elasticsearch `9.99` instances and cannot coexist with data nodes, cold nodes, or coordinator nodes; a `9.99` instance is composed of these node roles and they are set at creation. **Note: The `spec` parameter is immutable after resource creation.** See `searchNodeConfiguration` below.
+	SearchNodeConfiguration InstanceSearchNodeConfigurationPtrInput
 	// YML configuration file settings for the instance.
 	SettingConfig pulumi.StringMapInput
 	// Instance tag group.
@@ -1092,7 +1168,7 @@ type InstanceArgs struct {
 	//
 	// Deprecated: Field 'warm_node_amount' has been deprecated since provider version 1.262.0. New field 'warm_node_configuration.disk' instead.
 	WarmNodeDiskSize pulumi.IntPtrInput
-	// The warm node disk type. Supported values:  cloud_efficiency.
+	// The warm node disk type. Supported values:  `cloudEfficiency`.
 	//
 	// Deprecated: Field 'warm_node_amount' has been deprecated since provider version 1.262.0. New field 'warm_node_configuration.disk_type' instead.
 	WarmNodeDiskType pulumi.StringPtrInput
@@ -1100,7 +1176,7 @@ type InstanceArgs struct {
 	//
 	// Deprecated: Field 'warm_node_amount' has been deprecated since provider version 1.262.0. New field 'warm_node_configuration.spec' instead.
 	WarmNodeSpec pulumi.StringPtrInput
-	// The number of zones for the instance. Valid values: 1, 2, and 3. Default value: 1.
+	// The number of zones for the instance. Valid values: `1`, `2`, and `3`. Default value: `1`.
 	//
 	// The following arguments will be discarded. Please use new fields as soon as possible:
 	ZoneCount pulumi.IntPtrInput
@@ -1193,7 +1269,7 @@ func (o InstanceOutput) ToInstanceOutputWithContext(ctx context.Context) Instanc
 	return o
 }
 
-// The deployment mode or architecture type:.
+// (String) The deployment mode or architecture type:.
 func (o InstanceOutput) ArchType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.ArchType }).(pulumi.StringOutput)
 }
@@ -1222,7 +1298,7 @@ func (o InstanceOutput) ClientNodeSpec() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.ClientNodeSpec }).(pulumi.StringOutput)
 }
 
-// The time when the instance was created.
+// (String) The time when the instance was created.
 func (o InstanceOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -1260,7 +1336,7 @@ func (o InstanceOutput) DataNodeDiskSize() pulumi.IntOutput {
 	return o.ApplyT(func(v *Instance) pulumi.IntOutput { return v.DataNodeDiskSize }).(pulumi.IntOutput)
 }
 
-// The data node disk type. Supported values: cloud_ssd, cloud_efficiency.
+// The data node disk type. Supported values: `cloudSsd`, `cloudEfficiency`.
 //
 // Deprecated: Field 'data_node_disk_type' has been deprecated since provider version 1.262.0. New field 'data_node_configuration.disk_type' instead.
 func (o InstanceOutput) DataNodeDiskType() pulumi.StringOutput {
@@ -1279,7 +1355,7 @@ func (o InstanceOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.Description }).(pulumi.StringOutput)
 }
 
-// The internal network address of the instance.
+// (String) The internal network address of the instance.
 func (o InstanceOutput) Domain() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.Domain }).(pulumi.StringOutput)
 }
@@ -1314,14 +1390,19 @@ func (o InstanceOutput) Force() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.BoolPtrOutput { return v.Force }).(pulumi.BoolPtrOutput)
 }
 
+// Configuration of index nodes for the Elasticsearch cluster. Search (query) and index nodes are supported only on Elasticsearch `9.99` instances and cannot coexist with data nodes, cold nodes, or coordinator nodes; a `9.99` instance is composed of these node roles and they are set at creation. **Note: The `spec` parameter is immutable after resource creation.** See `indexNodeConfiguration` below.
+func (o InstanceOutput) IndexNodeConfiguration() InstanceIndexNodeConfigurationOutput {
+	return o.ApplyT(func(v *Instance) InstanceIndexNodeConfigurationOutput { return v.IndexNodeConfiguration }).(InstanceIndexNodeConfigurationOutput)
+}
+
 // Edition type:
-// - x-pack: Creates a commercial edition instance, or a kernel-enhanced edition instance without Indexing Service or OpenStore enabled.
-// - IS: Creates a kernel-enhanced edition instance with Indexing Service or OpenStore enabled.
+// - `x-pack`: Creates a commercial edition instance, or a kernel-enhanced edition instance without Indexing Service or OpenStore enabled.
+// - `IS`: Creates a kernel-enhanced edition instance with Indexing Service or OpenStore enabled.
 func (o InstanceOutput) InstanceCategory() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.InstanceCategory }).(pulumi.StringOutput)
 }
 
-// Valid values are `PrePaid`, `PostPaid`. Default to `PostPaid`. From version 1.69.0, the Elasticsearch cluster allows you to update your instanceChargeYpe from `PostPaid` to `PrePaid`, the following attributes are required: `period`. Use `paymentType` instead with values `PayAsYouGo` or `Subscription`.
+// Valid values are `PrePaid`, `PostPaid`. Default to `PostPaid`. From version 1.69.0, the Elasticsearch cluster allows you to update your `instanceChargeType` between `PostPaid` and `PrePaid` in both directions. When you convert the instance to `PrePaid`, the following attribute is required: `period`. Use `paymentType` instead with values `PayAsYouGo` or `Subscription`.
 //
 // Deprecated: Field 'instance_charge_type' has been deprecated since provider version 1.262.0. New field 'payment_type' instead.
 func (o InstanceOutput) InstanceChargeType() pulumi.StringOutput {
@@ -1333,7 +1414,7 @@ func (o InstanceOutput) KibanaConfiguration() InstanceKibanaConfigurationOutput 
 	return o.ApplyT(func(v *Instance) InstanceKibanaConfigurationOutput { return v.KibanaConfiguration }).(InstanceKibanaConfigurationOutput)
 }
 
-// Kibana endpoint.
+// (String) Kibana endpoint.
 func (o InstanceOutput) KibanaDomain() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.KibanaDomain }).(pulumi.StringOutput)
 }
@@ -1345,12 +1426,12 @@ func (o InstanceOutput) KibanaNodeSpec() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.KibanaNodeSpec }).(pulumi.StringOutput)
 }
 
-// The access port for Kibana.
+// (Int) The access port for Kibana.
 func (o InstanceOutput) KibanaPort() pulumi.IntOutput {
 	return o.ApplyT(func(v *Instance) pulumi.IntOutput { return v.KibanaPort }).(pulumi.IntOutput)
 }
 
-// The private endpoint of Kibana.
+// (String) The private endpoint of Kibana.
 func (o InstanceOutput) KibanaPrivateDomain() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.KibanaPrivateDomain }).(pulumi.StringOutput)
 }
@@ -1370,7 +1451,7 @@ func (o InstanceOutput) KibanaWhitelists() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringArrayOutput { return v.KibanaWhitelists }).(pulumi.StringArrayOutput)
 }
 
-// An KMS encrypts password used to an instance. If the `password` is filled in, this field will be ignored, but you have to specify one of `password` and `kmsEncryptedPassword` fields.
+// An KMS encrypts password used to an instance. If the `password` is filled in, this field will be ignored. You have to specify one of `password`, `kmsEncryptedPassword` and `passwordWo` fields when creating the instance. An in-place update does not require a password source unless you want to change the password, and removing `password` or `kmsEncryptedPassword` from the configuration does not reset the instance password.
 func (o InstanceOutput) KmsEncryptedPassword() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.KmsEncryptedPassword }).(pulumi.StringPtrOutput)
 }
@@ -1385,7 +1466,7 @@ func (o InstanceOutput) MasterConfiguration() InstanceMasterConfigurationOutput 
 	return o.ApplyT(func(v *Instance) InstanceMasterConfigurationOutput { return v.MasterConfiguration }).(InstanceMasterConfigurationOutput)
 }
 
-// The single master node storage space. Valid values are `PrePaid`, `PostPaid`.
+// The single master node storage space. Valid values are `cloudSsd`, `cloudEssd`.
 //
 // Deprecated: Field 'master_node_disk_type' has been deprecated since provider version 1.262.0. New field 'master_configuration.disk_type' instead.
 func (o InstanceOutput) MasterNodeDiskType() pulumi.StringOutput {
@@ -1399,33 +1480,46 @@ func (o InstanceOutput) MasterNodeSpec() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.MasterNodeSpec }).(pulumi.StringOutput)
 }
 
-// Configuration change type. Valid values:
-// - upgrade (default): Upgrade configuration
-// - downgrade: Downgrade configuration.
+// Configuration change type. Supported values:
+// - `UPGRADE` (default): Upgrade configuration
+// - `DOWNGRADE`: Downgrade configuration.
 //
 // > **NOTE:** This parameter only takes effect when other resource properties are also modified. Changing this parameter alone will not trigger a resource update.
 func (o InstanceOutput) OrderActionType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.OrderActionType }).(pulumi.StringPtrOutput)
 }
 
-// The access password for the instance. It must be 8 to 32 characters in length and contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters (!@#$%^&*()_+-=).
+// The access password for the instance. It must be 8 to 32 characters in length and contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters (!@#$%^&*()_+-=). One of `password`, `kmsEncryptedPassword` and `passwordWo` is required when creating the instance. Removing `password` from the configuration does not reset the instance password on later in-place updates.
 func (o InstanceOutput) Password() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.Password }).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// The write-only password of the account. It is only sent to the server when the resource is created or the `passwordWoVersion` changes and is never stored in the state or plan. This parameter conflicts with `password`, `kmsEncryptedPassword`. This parameter must be specified together with `passwordWoVersion`.
+func (o InstanceOutput) PasswordWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.PasswordWo }).(pulumi.StringPtrOutput)
+}
+
+// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `passwordWo` changes. This parameter must be specified together with `passwordWo`.
+func (o InstanceOutput) PasswordWoVersion() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *Instance) pulumi.IntPtrOutput { return v.PasswordWoVersion }).(pulumi.IntPtrOutput)
 }
 
 // The billing method of the instance. Supported values:
 // - `PayAsYouGo`: Pay-as-you-go
 // - `Subscription`: Subscription
+//
+// > **NOTE:** The billing method of the instance can be converted in both directions between `PayAsYouGo` and `Subscription`. When you convert the instance to `Subscription`, the `period` attribute is required.
 func (o InstanceOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// The duration that you will buy Elasticsearch instance (in month). It is valid when PaymentType is `Subscription`. Valid values: [1~9], 12, 24, 36. Default to 1. From version 1.69.2, when to modify this value, the resource can renewal a `PrePaid` instance.
+// The duration that you will buy Elasticsearch instance (in month). It is valid when PaymentType is `Subscription`. Valid values: `1~9`, 12, 24, 36. Default to `1`. From version 1.69.2, when to modify this value, the resource can renewal a `PrePaid` instance.
 func (o InstanceOutput) Period() pulumi.IntOutput {
 	return o.ApplyT(func(v *Instance) pulumi.IntOutput { return v.Period }).(pulumi.IntOutput)
 }
 
-// Instance connection port.
+// (Int) Instance connection port.
 func (o InstanceOutput) Port() pulumi.IntOutput {
 	return o.ApplyT(func(v *Instance) pulumi.IntOutput { return v.Port }).(pulumi.IntOutput)
 }
@@ -1435,17 +1529,19 @@ func (o InstanceOutput) PrivateWhitelists() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringArrayOutput { return v.PrivateWhitelists }).(pulumi.StringArrayOutput)
 }
 
-// The access protocol. Supported protocols: HTTP and HTTPS.
+// The access protocol. Supported protocols: HTTP and HTTPS. Valid values: `HTTP`, `HTTPS`.
+//
+// > **NOTE:** For instances of version 7.10 and earlier (region-dependent for 7.10), setting `protocol` to `HTTPS` requires dedicated coordinating nodes. Without them, the creation fails with the `HttpsNeedClientNode` error, and coordinating nodes purchased on these versions cannot be disabled or removed afterwards. Set `clientNodeConfiguration` (or the deprecated `clientNodeSpec` and `clientNodeAmount`) together with `protocol` on affected versions. Instances of version 7.16 and later do not require coordinating nodes for `HTTPS`. For more information, see [FAQ about Alibaba Cloud Elasticsearch clusters](https://www.alibabacloud.com/help/en/es/support/faq-about-alibaba-cloud-elasticsearch-clusters).
 func (o InstanceOutput) Protocol() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.Protocol }).(pulumi.StringOutput)
 }
 
-// The public endpoint of the instance.
+// (String) The public endpoint of the instance.
 func (o InstanceOutput) PublicDomain() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.PublicDomain }).(pulumi.StringOutput)
 }
 
-// The public access port of the instance.
+// (Int) The public access port of the instance.
 func (o InstanceOutput) PublicPort() pulumi.IntOutput {
 	return o.ApplyT(func(v *Instance) pulumi.IntOutput { return v.PublicPort }).(pulumi.IntOutput)
 }
@@ -1472,9 +1568,14 @@ func (o InstanceOutput) RenewalDurationUnit() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.RenewalDurationUnit }).(pulumi.StringOutput)
 }
 
-// The ID of the resource group to which the instance belongs.
+// The ID of the resource group to which the instance belongs. Updating this field moves the instance to the target resource group via ResourceManager MoveResources.
 func (o InstanceOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
+}
+
+// Configuration of search (query) nodes for the Elasticsearch cluster. Search (query) and index nodes are supported only on Elasticsearch `9.99` instances and cannot coexist with data nodes, cold nodes, or coordinator nodes; a `9.99` instance is composed of these node roles and they are set at creation. **Note: The `spec` parameter is immutable after resource creation.** See `searchNodeConfiguration` below.
+func (o InstanceOutput) SearchNodeConfiguration() InstanceSearchNodeConfigurationOutput {
+	return o.ApplyT(func(v *Instance) InstanceSearchNodeConfigurationOutput { return v.SearchNodeConfiguration }).(InstanceSearchNodeConfigurationOutput)
 }
 
 // YML configuration file settings for the instance.
@@ -1482,7 +1583,7 @@ func (o InstanceOutput) SettingConfig() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringMapOutput { return v.SettingConfig }).(pulumi.StringMapOutput)
 }
 
-// The status of the instance.
+// (String) The status of the instance.
 func (o InstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
@@ -1548,7 +1649,7 @@ func (o InstanceOutput) WarmNodeDiskSize() pulumi.IntOutput {
 	return o.ApplyT(func(v *Instance) pulumi.IntOutput { return v.WarmNodeDiskSize }).(pulumi.IntOutput)
 }
 
-// The warm node disk type. Supported values:  cloud_efficiency.
+// The warm node disk type. Supported values:  `cloudEfficiency`.
 //
 // Deprecated: Field 'warm_node_amount' has been deprecated since provider version 1.262.0. New field 'warm_node_configuration.disk_type' instead.
 func (o InstanceOutput) WarmNodeDiskType() pulumi.StringOutput {
@@ -1562,7 +1663,7 @@ func (o InstanceOutput) WarmNodeSpec() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.WarmNodeSpec }).(pulumi.StringOutput)
 }
 
-// The number of zones for the instance. Valid values: 1, 2, and 3. Default value: 1.
+// The number of zones for the instance. Valid values: `1`, `2`, and `3`. Default value: `1`.
 //
 // The following arguments will be discarded. Please use new fields as soon as possible:
 func (o InstanceOutput) ZoneCount() pulumi.IntOutput {

@@ -95,14 +95,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:simpleapplicationserver/firewallRule:FirewallRule")
 public class FirewallRule extends com.pulumi.resources.CustomResource {
     /**
-     * The ID of the firewall rule.
+     * (String) The ID of the firewall rule.
      * 
      */
     @Export(name="firewallRuleId", refs={String.class}, tree="[0]")
     private Output<String> firewallRuleId;
 
     /**
-     * @return The ID of the firewall rule.
+     * @return (String) The ID of the firewall rule.
      * 
      */
     public Output<String> firewallRuleId() {

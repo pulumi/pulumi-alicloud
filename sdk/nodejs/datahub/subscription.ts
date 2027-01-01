@@ -88,15 +88,15 @@ export class Subscription extends pulumi.CustomResource {
     }
 
     /**
-     * Comment of the datahub subscription. It cannot be longer than 255 characters.
+     * Comment of the datahub subscription. It cannot be longer than 255 characters. Default Value: `subscription added by terraform`.
      */
     declare public readonly comment: pulumi.Output<string | undefined>;
     /**
-     * Create time of the datahub subscription. It is a human-readable string rather than 64-bits UTC.
+     * (String) Create time of the datahub subscription. It is a human-readable string rather than 64-bits UTC.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
-     * Last modify time of the datahub subscription. It is the same as *create_time* at the beginning. It is also a human-readable string rather than 64-bits UTC.
+     * (String) Last modify time of the datahub subscription. It is the same as `createTime` at the beginning. It is also a human-readable string rather than 64-bits UTC.
      */
     declare public /*out*/ readonly lastModifyTime: pulumi.Output<string>;
     /**
@@ -104,7 +104,7 @@ export class Subscription extends pulumi.CustomResource {
      */
     declare public readonly projectName: pulumi.Output<string>;
     /**
-     * The identidy of the subscription, generate from server side.
+     * (String) The identidy of the subscription, generate from server side.
      */
     declare public /*out*/ readonly subId: pulumi.Output<string>;
     /**
@@ -156,15 +156,15 @@ export class Subscription extends pulumi.CustomResource {
  */
 export interface SubscriptionState {
     /**
-     * Comment of the datahub subscription. It cannot be longer than 255 characters.
+     * Comment of the datahub subscription. It cannot be longer than 255 characters. Default Value: `subscription added by terraform`.
      */
     comment?: pulumi.Input<string | undefined>;
     /**
-     * Create time of the datahub subscription. It is a human-readable string rather than 64-bits UTC.
+     * (String) Create time of the datahub subscription. It is a human-readable string rather than 64-bits UTC.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
-     * Last modify time of the datahub subscription. It is the same as *create_time* at the beginning. It is also a human-readable string rather than 64-bits UTC.
+     * (String) Last modify time of the datahub subscription. It is the same as `createTime` at the beginning. It is also a human-readable string rather than 64-bits UTC.
      */
     lastModifyTime?: pulumi.Input<string | undefined>;
     /**
@@ -172,7 +172,7 @@ export interface SubscriptionState {
      */
     projectName?: pulumi.Input<string | undefined>;
     /**
-     * The identidy of the subscription, generate from server side.
+     * (String) The identidy of the subscription, generate from server side.
      */
     subId?: pulumi.Input<string | undefined>;
     /**
@@ -186,7 +186,7 @@ export interface SubscriptionState {
  */
 export interface SubscriptionArgs {
     /**
-     * Comment of the datahub subscription. It cannot be longer than 255 characters.
+     * Comment of the datahub subscription. It cannot be longer than 255 characters. Default Value: `subscription added by terraform`.
      */
     comment?: pulumi.Input<string | undefined>;
     /**

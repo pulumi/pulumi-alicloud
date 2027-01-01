@@ -32,8 +32,8 @@ class SqlFileArgs:
 
         :param pulumi.Input[_builtins.str] namespace: The name of the namespace.
         :param pulumi.Input[_builtins.str] session_cluster_name: The name of the session cluster that runs the SQL query script.
-        :param pulumi.Input[_builtins.str] sql_script: The SQL script content.
-        :param pulumi.Input[_builtins.str] batch_mode: Whether the SQL query script runs in batch mode.
+        :param pulumi.Input[_builtins.str] sql_script: The content of the SQL query script that runs in the session cluster, for example `SELECT * FROM orders;` or `SELECT 1;`.
+        :param pulumi.Input[_builtins.str] batch_mode: Whether the SQL query script runs in batch mode. Supported values:
         :param pulumi.Input[_builtins.str] description: The description of the SQL file.
         :param pulumi.Input[_builtins.str] name: The name of the SQL file.
         :param pulumi.Input[_builtins.str] parent_id: The ID of the parent folder of the SQL file. If not specified, the SQL file is created under the root folder of SQL scripts.
@@ -81,7 +81,7 @@ class SqlFileArgs:
     @pulumi.getter(name="sqlScript")
     def sql_script(self) -> pulumi.Input[_builtins.str]:
         """
-        The SQL script content.
+        The content of the SQL query script that runs in the session cluster, for example `SELECT * FROM orders;` or `SELECT 1;`.
         """
         return pulumi.get(self, "sql_script")
 
@@ -93,7 +93,7 @@ class SqlFileArgs:
     @pulumi.getter(name="batchMode")
     def batch_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Whether the SQL query script runs in batch mode.
+        Whether the SQL query script runs in batch mode. Supported values:
         """
         return pulumi.get(self, "batch_mode")
 
@@ -165,14 +165,14 @@ class _SqlFileState:
         """
         Input properties used for looking up and filtering SqlFile resources.
 
-        :param pulumi.Input[_builtins.str] batch_mode: Whether the SQL query script runs in batch mode.
+        :param pulumi.Input[_builtins.str] batch_mode: Whether the SQL query script runs in batch mode. Supported values:
         :param pulumi.Input[_builtins.str] description: The description of the SQL file.
         :param pulumi.Input[_builtins.str] name: The name of the SQL file.
         :param pulumi.Input[_builtins.str] namespace: The name of the namespace.
         :param pulumi.Input[_builtins.str] parent_id: The ID of the parent folder of the SQL file. If not specified, the SQL file is created under the root folder of SQL scripts.
         :param pulumi.Input[_builtins.str] session_cluster_name: The name of the session cluster that runs the SQL query script.
-        :param pulumi.Input[_builtins.str] sql_file_id: The ID of the SQL file.
-        :param pulumi.Input[_builtins.str] sql_script: The SQL script content.
+        :param pulumi.Input[_builtins.str] sql_file_id: (String) The ID of the SQL file.
+        :param pulumi.Input[_builtins.str] sql_script: The content of the SQL query script that runs in the session cluster, for example `SELECT * FROM orders;` or `SELECT 1;`.
         :param pulumi.Input[_builtins.str] workspace: The ID of the workspace.
         """
         if batch_mode is not None:
@@ -198,7 +198,7 @@ class _SqlFileState:
     @pulumi.getter(name="batchMode")
     def batch_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Whether the SQL query script runs in batch mode.
+        Whether the SQL query script runs in batch mode. Supported values:
         """
         return pulumi.get(self, "batch_mode")
 
@@ -270,7 +270,7 @@ class _SqlFileState:
     @pulumi.getter(name="sqlFileId")
     def sql_file_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the SQL file.
+        (String) The ID of the SQL file.
         """
         return pulumi.get(self, "sql_file_id")
 
@@ -282,7 +282,7 @@ class _SqlFileState:
     @pulumi.getter(name="sqlScript")
     def sql_script(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The SQL script content.
+        The content of the SQL query script that runs in the session cluster, for example `SELECT * FROM orders;` or `SELECT 1;`.
         """
         return pulumi.get(self, "sql_script")
 
@@ -387,13 +387,13 @@ class SqlFile(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] batch_mode: Whether the SQL query script runs in batch mode.
+        :param pulumi.Input[_builtins.str] batch_mode: Whether the SQL query script runs in batch mode. Supported values:
         :param pulumi.Input[_builtins.str] description: The description of the SQL file.
         :param pulumi.Input[_builtins.str] name: The name of the SQL file.
         :param pulumi.Input[_builtins.str] namespace: The name of the namespace.
         :param pulumi.Input[_builtins.str] parent_id: The ID of the parent folder of the SQL file. If not specified, the SQL file is created under the root folder of SQL scripts.
         :param pulumi.Input[_builtins.str] session_cluster_name: The name of the session cluster that runs the SQL query script.
-        :param pulumi.Input[_builtins.str] sql_script: The SQL script content.
+        :param pulumi.Input[_builtins.str] sql_script: The content of the SQL query script that runs in the session cluster, for example `SELECT * FROM orders;` or `SELECT 1;`.
         :param pulumi.Input[_builtins.str] workspace: The ID of the workspace.
         """
         ...
@@ -542,14 +542,14 @@ class SqlFile(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] batch_mode: Whether the SQL query script runs in batch mode.
+        :param pulumi.Input[_builtins.str] batch_mode: Whether the SQL query script runs in batch mode. Supported values:
         :param pulumi.Input[_builtins.str] description: The description of the SQL file.
         :param pulumi.Input[_builtins.str] name: The name of the SQL file.
         :param pulumi.Input[_builtins.str] namespace: The name of the namespace.
         :param pulumi.Input[_builtins.str] parent_id: The ID of the parent folder of the SQL file. If not specified, the SQL file is created under the root folder of SQL scripts.
         :param pulumi.Input[_builtins.str] session_cluster_name: The name of the session cluster that runs the SQL query script.
-        :param pulumi.Input[_builtins.str] sql_file_id: The ID of the SQL file.
-        :param pulumi.Input[_builtins.str] sql_script: The SQL script content.
+        :param pulumi.Input[_builtins.str] sql_file_id: (String) The ID of the SQL file.
+        :param pulumi.Input[_builtins.str] sql_script: The content of the SQL query script that runs in the session cluster, for example `SELECT * FROM orders;` or `SELECT 1;`.
         :param pulumi.Input[_builtins.str] workspace: The ID of the workspace.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -595,7 +595,7 @@ class SqlFile(pulumi.CustomResource):
     @pulumi.getter(name="batchMode")
     def batch_mode(self) -> pulumi.Output[_builtins.str]:
         """
-        Whether the SQL query script runs in batch mode.
+        Whether the SQL query script runs in batch mode. Supported values:
         """
         return pulumi.get(self, "batch_mode")
 
@@ -643,7 +643,7 @@ class SqlFile(pulumi.CustomResource):
     @pulumi.getter(name="sqlFileId")
     def sql_file_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the SQL file.
+        (String) The ID of the SQL file.
         """
         return pulumi.get(self, "sql_file_id")
 
@@ -651,7 +651,7 @@ class SqlFile(pulumi.CustomResource):
     @pulumi.getter(name="sqlScript")
     def sql_script(self) -> pulumi.Output[_builtins.str]:
         """
-        The SQL script content.
+        The content of the SQL query script that runs in the session cluster, for example `SELECT * FROM orders;` or `SELECT 1;`.
         """
         return pulumi.get(self, "sql_script")
 

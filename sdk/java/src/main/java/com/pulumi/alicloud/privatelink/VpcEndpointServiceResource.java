@@ -11,6 +11,7 @@ import com.pulumi.core.annotations.Export;
 import com.pulumi.core.annotations.ResourceType;
 import com.pulumi.core.internal.Codegen;
 import java.lang.Boolean;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -98,6 +99,7 @@ import javax.annotation.Nullable;
  *             .vswitchId(exampleSwitch.id())
  *             .loadBalancerSpec("slb.s2.small")
  *             .addressType("intranet")
+ *             .deleteProtection("on")
  *             .build());
  * 
  *         var exampleVpcEndpoint = new VpcEndpoint("exampleVpcEndpoint", VpcEndpointArgs.builder()
@@ -111,6 +113,7 @@ import javax.annotation.Nullable;
  *             .serviceId(exampleVpcEndpointService.id())
  *             .resourceId(exampleApplicationLoadBalancer.id())
  *             .resourceType("slb")
+ *             .autoAllocatedEnabled(true)
  *             .build());
  * 
  *     }
@@ -132,6 +135,20 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:privatelink/vpcEndpointServiceResource:VpcEndpointServiceResource")
 public class VpcEndpointServiceResource extends com.pulumi.resources.CustomResource {
     /**
+     * Specifies whether the service resource is automatically allocated. A zone must keep at least one automatically allocated service resource: disabling or detaching the last one while other service resources remain in the zone is rejected, so when several service resources in one zone are removed, keep the automatically allocated one for last. Removing this argument keeps the current server-side value unchanged. Valid values:
+     * 
+     */
+    @Export(name="autoAllocatedEnabled", refs={Boolean.class}, tree="[0]")
+    private Output<Boolean> autoAllocatedEnabled;
+
+    /**
+     * @return Specifies whether the service resource is automatically allocated. A zone must keep at least one automatically allocated service resource: disabling or detaching the last one while other service resources remain in the zone is rejected, so when several service resources in one zone are removed, keep the automatically allocated one for last. Removing this argument keeps the current server-side value unchanged. Valid values:
+     * 
+     */
+    public Output<Boolean> autoAllocatedEnabled() {
+        return this.autoAllocatedEnabled;
+    }
+    /**
      * Specifies whether to perform only a dry run, without performing the actual request. Valid values:
      * 
      */
@@ -146,18 +163,60 @@ public class VpcEndpointServiceResource extends com.pulumi.resources.CustomResou
         return Codegen.optional(this.dryRun);
     }
     /**
-     * (Available since v1.235.0) The ID of the region where the service resource is deployed.
+     * (String, Available since 待发布) The IP address of the service resource.
+     * 
+     */
+    @Export(name="ip", refs={String.class}, tree="[0]")
+    private Output<String> ip;
+
+    /**
+     * @return (String, Available since 待发布) The IP address of the service resource.
+     * 
+     */
+    public Output<String> ip() {
+        return this.ip;
+    }
+    /**
+     * (String, Available since v1.235.0) The ID of the region where the service resource is deployed.
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return (Available since v1.235.0) The ID of the region where the service resource is deployed.
+     * @return (String, Available since v1.235.0) The ID of the region where the service resource is deployed.
      * 
      */
     public Output<String> regionId() {
         return this.regionId;
+    }
+    /**
+     * (Int, Available since 待发布) The number of endpoint connections, in a smooth migration, that are associated with the replaced service resource.
+     * 
+     */
+    @Export(name="relatedDeprecatedEndpointCount", refs={Integer.class}, tree="[0]")
+    private Output<Integer> relatedDeprecatedEndpointCount;
+
+    /**
+     * @return (Int, Available since 待发布) The number of endpoint connections, in a smooth migration, that are associated with the replaced service resource.
+     * 
+     */
+    public Output<Integer> relatedDeprecatedEndpointCount() {
+        return this.relatedDeprecatedEndpointCount;
+    }
+    /**
+     * (Int, Available since 待发布) The number of endpoint connections associated with the service resource.
+     * 
+     */
+    @Export(name="relatedEndpointCount", refs={Integer.class}, tree="[0]")
+    private Output<Integer> relatedEndpointCount;
+
+    /**
+     * @return (Int, Available since 待发布) The number of endpoint connections associated with the service resource.
+     * 
+     */
+    public Output<Integer> relatedEndpointCount() {
+        return this.relatedEndpointCount;
     }
     /**
      * The service resource ID.
@@ -172,6 +231,20 @@ public class VpcEndpointServiceResource extends com.pulumi.resources.CustomResou
      */
     public Output<String> resourceId() {
         return this.resourceId;
+    }
+    /**
+     * (Bool, Available since 待发布) Whether the endpoint service supports IPv6.
+     * 
+     */
+    @Export(name="resourceSupportIpv6", refs={Boolean.class}, tree="[0]")
+    private Output<Boolean> resourceSupportIpv6;
+
+    /**
+     * @return (Bool, Available since 待发布) Whether the endpoint service supports IPv6.
+     * 
+     */
+    public Output<Boolean> resourceSupportIpv6() {
+        return this.resourceSupportIpv6;
     }
     /**
      * Service resource type, value:
@@ -200,6 +273,34 @@ public class VpcEndpointServiceResource extends com.pulumi.resources.CustomResou
      */
     public Output<String> serviceId() {
         return this.serviceId;
+    }
+    /**
+     * (String, Available since 待发布) The ID of the VPC to which the service resource belongs.
+     * 
+     */
+    @Export(name="vpcId", refs={String.class}, tree="[0]")
+    private Output<String> vpcId;
+
+    /**
+     * @return (String, Available since 待发布) The ID of the VPC to which the service resource belongs.
+     * 
+     */
+    public Output<String> vpcId() {
+        return this.vpcId;
+    }
+    /**
+     * (String, Available since 待发布) The ID of the vSwitch to which the service resource belongs.
+     * 
+     */
+    @Export(name="vswitchId", refs={String.class}, tree="[0]")
+    private Output<String> vswitchId;
+
+    /**
+     * @return (String, Available since 待发布) The ID of the vSwitch to which the service resource belongs.
+     * 
+     */
+    public Output<String> vswitchId() {
+        return this.vswitchId;
     }
     /**
      * The ID of the zone to which the service resource belongs. (valid when the resource type is nlb/alb).

@@ -18,14 +18,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     public static final InstanceState Empty = new InstanceState();
 
     /**
-     * Whether the required RAM authorization is configured.
+     * (Bool) Whether the required RAM authorization is configured.
      * 
      */
     @Import(name="authed")
     private @Nullable Output<Boolean> authed;
 
     /**
-     * @return Whether the required RAM authorization is configured.
+     * @return (Bool) Whether the required RAM authorization is configured.
      * 
      */
     public Optional<Output<Boolean>> authed() {
@@ -48,14 +48,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The dataphin count. Valid values: 1 to 20.
+     * The dataphin count. Valid values: `1` to `20`.
      * 
      */
     @Import(name="dataphinCount")
     private @Nullable Output<String> dataphinCount;
 
     /**
-     * @return The dataphin count. Valid values: 1 to 20.
+     * @return The dataphin count. Valid values: `1` to `20`.
      * 
      */
     public Optional<Output<String>> dataphinCount() {
@@ -63,14 +63,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The number of instances.
+     * (String) The number of instances.
      * 
      */
     @Import(name="instanceNum")
     private @Nullable Output<String> instanceNum;
 
     /**
-     * @return The number of instances.
+     * @return (String) The number of instances.
      * 
      */
     public Optional<Output<String>> instanceNum() {
@@ -93,14 +93,18 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The modify type. Valid values: `Upgrade`, `Downgrade`.  **NOTE:** The `modifyType` is required when you execute a update operation.
+     * The modify type. Valid values: `Upgrade`, `Downgrade`.
+     * 
+     * &gt; **NOTE:** The `modifyType` is required when you execute a update operation.
      * 
      */
     @Import(name="modifyType")
     private @Nullable Output<String> modifyType;
 
     /**
-     * @return The modify type. Valid values: `Upgrade`, `Downgrade`.  **NOTE:** The `modifyType` is required when you execute a update operation.
+     * @return The modify type. Valid values: `Upgrade`, `Downgrade`.
+     * 
+     * &gt; **NOTE:** The `modifyType` is required when you execute a update operation.
      * 
      */
     public Optional<Output<String>> modifyType() {
@@ -108,14 +112,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Whether the authorized MaxCompute (ODPS) assets.
+     * (Bool) Whether the authorized MaxCompute (ODPS) assets.
      * 
      */
     @Import(name="odpsSet")
     private @Nullable Output<Boolean> odpsSet;
 
     /**
-     * @return Whether the authorized MaxCompute (ODPS) assets.
+     * @return (Bool) Whether the authorized MaxCompute (ODPS) assets.
      * 
      */
     public Optional<Output<Boolean>> odpsSet() {
@@ -123,14 +127,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Whether the authorized oss assets.
+     * (Bool) Whether the authorized oss assets.
      * 
      */
     @Import(name="ossBucketSet")
     private @Nullable Output<Boolean> ossBucketSet;
 
     /**
-     * @return Whether the authorized oss assets.
+     * @return (Bool) Whether the authorized oss assets.
      * 
      */
     public Optional<Output<Boolean>> ossBucketSet() {
@@ -183,14 +187,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Whether the authorized rds assets.
+     * (Bool) Whether the authorized rds assets.
      * 
      */
     @Import(name="rdsSet")
     private @Nullable Output<Boolean> rdsSet;
 
     /**
-     * @return Whether the authorized rds assets.
+     * @return (Bool) Whether the authorized rds assets.
      * 
      */
     public Optional<Output<Boolean>> rdsSet() {
@@ -198,14 +202,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The remaining days of the protection period of the assets in the current login account.
+     * (String) The remaining days of the protection period of the assets in the current login account.
      * 
      */
     @Import(name="remainDays")
     private @Nullable Output<String> remainDays;
 
     /**
-     * @return The remaining days of the protection period of the assets in the current login account.
+     * @return (String) The remaining days of the protection period of the assets in the current login account.
      * 
      */
     public Optional<Output<String>> remainDays() {
@@ -213,14 +217,18 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Automatic renewal period. **NOTE:** The `renewPeriod` is required under the condition that renewalStatus is `AutoRenewal`,
+     * Automatic renewal period. Valid values: `1` to `12`.
+     * 
+     * &gt; **NOTE:** The `renewPeriod` is required under the condition that renewalStatus is `AutoRenewal`,
      * 
      */
     @Import(name="renewPeriod")
     private @Nullable Output<Integer> renewPeriod;
 
     /**
-     * @return Automatic renewal period. **NOTE:** The `renewPeriod` is required under the condition that renewalStatus is `AutoRenewal`,
+     * @return Automatic renewal period. Valid values: `1` to `12`.
+     * 
+     * &gt; **NOTE:** The `renewPeriod` is required under the condition that renewalStatus is `AutoRenewal`,
      * 
      */
     public Optional<Output<Integer>> renewPeriod() {
@@ -288,14 +296,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Optional<Output<String>> status() {
@@ -377,7 +385,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param authed Whether the required RAM authorization is configured.
+         * @param authed (Bool) Whether the required RAM authorization is configured.
          * 
          * @return builder
          * 
@@ -388,7 +396,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param authed Whether the required RAM authorization is configured.
+         * @param authed (Bool) Whether the required RAM authorization is configured.
          * 
          * @return builder
          * 
@@ -419,7 +427,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dataphinCount The dataphin count. Valid values: 1 to 20.
+         * @param dataphinCount The dataphin count. Valid values: `1` to `20`.
          * 
          * @return builder
          * 
@@ -430,7 +438,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dataphinCount The dataphin count. Valid values: 1 to 20.
+         * @param dataphinCount The dataphin count. Valid values: `1` to `20`.
          * 
          * @return builder
          * 
@@ -440,7 +448,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param instanceNum The number of instances.
+         * @param instanceNum (String) The number of instances.
          * 
          * @return builder
          * 
@@ -451,7 +459,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param instanceNum The number of instances.
+         * @param instanceNum (String) The number of instances.
          * 
          * @return builder
          * 
@@ -482,7 +490,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param modifyType The modify type. Valid values: `Upgrade`, `Downgrade`.  **NOTE:** The `modifyType` is required when you execute a update operation.
+         * @param modifyType The modify type. Valid values: `Upgrade`, `Downgrade`.
+         * 
+         * &gt; **NOTE:** The `modifyType` is required when you execute a update operation.
          * 
          * @return builder
          * 
@@ -493,7 +503,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param modifyType The modify type. Valid values: `Upgrade`, `Downgrade`.  **NOTE:** The `modifyType` is required when you execute a update operation.
+         * @param modifyType The modify type. Valid values: `Upgrade`, `Downgrade`.
+         * 
+         * &gt; **NOTE:** The `modifyType` is required when you execute a update operation.
          * 
          * @return builder
          * 
@@ -503,7 +515,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param odpsSet Whether the authorized MaxCompute (ODPS) assets.
+         * @param odpsSet (Bool) Whether the authorized MaxCompute (ODPS) assets.
          * 
          * @return builder
          * 
@@ -514,7 +526,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param odpsSet Whether the authorized MaxCompute (ODPS) assets.
+         * @param odpsSet (Bool) Whether the authorized MaxCompute (ODPS) assets.
          * 
          * @return builder
          * 
@@ -524,7 +536,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ossBucketSet Whether the authorized oss assets.
+         * @param ossBucketSet (Bool) Whether the authorized oss assets.
          * 
          * @return builder
          * 
@@ -535,7 +547,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ossBucketSet Whether the authorized oss assets.
+         * @param ossBucketSet (Bool) Whether the authorized oss assets.
          * 
          * @return builder
          * 
@@ -608,7 +620,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param rdsSet Whether the authorized rds assets.
+         * @param rdsSet (Bool) Whether the authorized rds assets.
          * 
          * @return builder
          * 
@@ -619,7 +631,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param rdsSet Whether the authorized rds assets.
+         * @param rdsSet (Bool) Whether the authorized rds assets.
          * 
          * @return builder
          * 
@@ -629,7 +641,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param remainDays The remaining days of the protection period of the assets in the current login account.
+         * @param remainDays (String) The remaining days of the protection period of the assets in the current login account.
          * 
          * @return builder
          * 
@@ -640,7 +652,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param remainDays The remaining days of the protection period of the assets in the current login account.
+         * @param remainDays (String) The remaining days of the protection period of the assets in the current login account.
          * 
          * @return builder
          * 
@@ -650,7 +662,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param renewPeriod Automatic renewal period. **NOTE:** The `renewPeriod` is required under the condition that renewalStatus is `AutoRenewal`,
+         * @param renewPeriod Automatic renewal period. Valid values: `1` to `12`.
+         * 
+         * &gt; **NOTE:** The `renewPeriod` is required under the condition that renewalStatus is `AutoRenewal`,
          * 
          * @return builder
          * 
@@ -661,7 +675,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param renewPeriod Automatic renewal period. **NOTE:** The `renewPeriod` is required under the condition that renewalStatus is `AutoRenewal`,
+         * @param renewPeriod Automatic renewal period. Valid values: `1` to `12`.
+         * 
+         * &gt; **NOTE:** The `renewPeriod` is required under the condition that renewalStatus is `AutoRenewal`,
          * 
          * @return builder
          * 
@@ -755,7 +771,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status (String) The status of the resource.
          * 
          * @return builder
          * 
@@ -766,7 +782,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status (String) The status of the resource.
          * 
          * @return builder
          * 

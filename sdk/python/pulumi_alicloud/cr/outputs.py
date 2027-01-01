@@ -25,7 +25,9 @@ __all__ = [
     'ChainChainConfigRouterTo',
     'InternetEndpointEntry',
     'RegistryEnterpriseInstanceInstanceEndpoint',
+    'RegistryEnterpriseInstanceInstanceEndpointAclEntry',
     'RegistryEnterpriseInstanceInstanceEndpointDomain',
+    'RegistryEnterpriseInstanceInstanceEndpointLinkedVpc',
     'RepoDomainList',
     'StorageDomainRoutingRuleRoute',
     'GetArtifactLifecycleRulesRuleResult',
@@ -168,7 +170,9 @@ class ChainChainConfigNodeNodeConfig(dict):
     def __init__(__self__, *,
                  deny_policies: Optional[Sequence['outputs.ChainChainConfigNodeNodeConfigDenyPolicy']] = None):
         """
-        :param Sequence['ChainChainConfigNodeNodeConfigDenyPolicyArgs'] deny_policies: Blocking rules for scanning nodes in delivery chain nodes. See `deny_policy` below. **Note:** When `node_name` is `VULNERABILITY_SCANNING`, the parameters in `deny_policy` need to be filled in.
+        :param Sequence['ChainChainConfigNodeNodeConfigDenyPolicyArgs'] deny_policies: Blocking rules for scanning nodes in delivery chain nodes. See `deny_policy` below.
+               
+               > **NOTE:** When `node_name` is `VULNERABILITY_SCANNING`, the parameters in `deny_policy` need to be filled in.
         """
         if deny_policies is not None:
             pulumi.set(__self__, "deny_policies", deny_policies)
@@ -177,7 +181,9 @@ class ChainChainConfigNodeNodeConfig(dict):
     @pulumi.getter(name="denyPolicies")
     def deny_policies(self) -> Optional[Sequence['outputs.ChainChainConfigNodeNodeConfigDenyPolicy']]:
         """
-        Blocking rules for scanning nodes in delivery chain nodes. See `deny_policy` below. **Note:** When `node_name` is `VULNERABILITY_SCANNING`, the parameters in `deny_policy` need to be filled in.
+        Blocking rules for scanning nodes in delivery chain nodes. See `deny_policy` below.
+
+        > **NOTE:** When `node_name` is `VULNERABILITY_SCANNING`, the parameters in `deny_policy` need to be filled in.
         """
         return pulumi.get(self, "deny_policies")
 
@@ -399,8 +405,14 @@ class RegistryEnterpriseInstanceInstanceEndpoint(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "endpointType":
+        if key == "aclEnable":
+            suggest = "acl_enable"
+        elif key == "aclEntries":
+            suggest = "acl_entries"
+        elif key == "endpointType":
             suggest = "endpoint_type"
+        elif key == "linkedVpcs":
+            suggest = "linked_vpcs"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in RegistryEnterpriseInstanceInstanceEndpoint. Access the value via the '{suggest}' property getter instead.")
@@ -414,20 +426,52 @@ class RegistryEnterpriseInstanceInstanceEndpoint(dict):
         return super().get(key, default)
 
     def __init__(__self__, *,
+                 acl_enable: Optional[_builtins.bool] = None,
+                 acl_entries: Optional[Sequence['outputs.RegistryEnterpriseInstanceInstanceEndpointAclEntry']] = None,
                  domains: Optional[Sequence['outputs.RegistryEnterpriseInstanceInstanceEndpointDomain']] = None,
                  enable: Optional[_builtins.bool] = None,
-                 endpoint_type: Optional[_builtins.str] = None):
+                 endpoint_type: Optional[_builtins.str] = None,
+                 linked_vpcs: Optional[Sequence['outputs.RegistryEnterpriseInstanceInstanceEndpointLinkedVpc']] = None,
+                 status: Optional[_builtins.str] = None):
         """
+        :param _builtins.bool acl_enable: (Bool, Available since v2.3.0) Whether ACL is enabled for the endpoint. It is only returned for the `internet` endpoint type.
+        :param Sequence['RegistryEnterpriseInstanceInstanceEndpointAclEntryArgs'] acl_entries: (List, Available since v2.3.0) The ACL entries of the endpoint. It is only returned after the ACL is configured.
         :param Sequence['RegistryEnterpriseInstanceInstanceEndpointDomainArgs'] domains: Domain List
-        :param _builtins.bool enable: enable
-        :param _builtins.str endpoint_type: Network Access Endpoint Type
+        :param _builtins.bool enable: (Bool) enable
+        :param _builtins.str endpoint_type: (String) Network Access Endpoint Type
+        :param Sequence['RegistryEnterpriseInstanceInstanceEndpointLinkedVpcArgs'] linked_vpcs: (List, Available since v2.3.0) The VPCs linked to the endpoint.
+        :param _builtins.str status: (String, Available since v2.3.0) The status of the endpoint, e.g. `RUNNING`. It may be empty for newly created instances.
         """
+        if acl_enable is not None:
+            pulumi.set(__self__, "acl_enable", acl_enable)
+        if acl_entries is not None:
+            pulumi.set(__self__, "acl_entries", acl_entries)
         if domains is not None:
             pulumi.set(__self__, "domains", domains)
         if enable is not None:
             pulumi.set(__self__, "enable", enable)
         if endpoint_type is not None:
             pulumi.set(__self__, "endpoint_type", endpoint_type)
+        if linked_vpcs is not None:
+            pulumi.set(__self__, "linked_vpcs", linked_vpcs)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+
+    @_builtins.property
+    @pulumi.getter(name="aclEnable")
+    def acl_enable(self) -> Optional[_builtins.bool]:
+        """
+        (Bool, Available since v2.3.0) Whether ACL is enabled for the endpoint. It is only returned for the `internet` endpoint type.
+        """
+        return pulumi.get(self, "acl_enable")
+
+    @_builtins.property
+    @pulumi.getter(name="aclEntries")
+    def acl_entries(self) -> Optional[Sequence['outputs.RegistryEnterpriseInstanceInstanceEndpointAclEntry']]:
+        """
+        (List, Available since v2.3.0) The ACL entries of the endpoint. It is only returned after the ACL is configured.
+        """
+        return pulumi.get(self, "acl_entries")
 
     @_builtins.property
     @pulumi.getter
@@ -441,7 +485,7 @@ class RegistryEnterpriseInstanceInstanceEndpoint(dict):
     @pulumi.getter
     def enable(self) -> Optional[_builtins.bool]:
         """
-        enable
+        (Bool) enable
         """
         return pulumi.get(self, "enable")
 
@@ -449,9 +493,44 @@ class RegistryEnterpriseInstanceInstanceEndpoint(dict):
     @pulumi.getter(name="endpointType")
     def endpoint_type(self) -> Optional[_builtins.str]:
         """
-        Network Access Endpoint Type
+        (String) Network Access Endpoint Type
         """
         return pulumi.get(self, "endpoint_type")
+
+    @_builtins.property
+    @pulumi.getter(name="linkedVpcs")
+    def linked_vpcs(self) -> Optional[Sequence['outputs.RegistryEnterpriseInstanceInstanceEndpointLinkedVpc']]:
+        """
+        (List, Available since v2.3.0) The VPCs linked to the endpoint.
+        """
+        return pulumi.get(self, "linked_vpcs")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> Optional[_builtins.str]:
+        """
+        (String, Available since v2.3.0) The status of the endpoint, e.g. `RUNNING`. It may be empty for newly created instances.
+        """
+        return pulumi.get(self, "status")
+
+
+@pulumi.output_type
+class RegistryEnterpriseInstanceInstanceEndpointAclEntry(dict):
+    def __init__(__self__, *,
+                 entry: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str entry: (String) The ACL entry, e.g. an IP address or CIDR block.
+        """
+        if entry is not None:
+            pulumi.set(__self__, "entry", entry)
+
+    @_builtins.property
+    @pulumi.getter
+    def entry(self) -> Optional[_builtins.str]:
+        """
+        (String) The ACL entry, e.g. an IP address or CIDR block.
+        """
+        return pulumi.get(self, "entry")
 
 
 @pulumi.output_type
@@ -460,8 +539,8 @@ class RegistryEnterpriseInstanceInstanceEndpointDomain(dict):
                  domain: Optional[_builtins.str] = None,
                  type: Optional[_builtins.str] = None):
         """
-        :param _builtins.str domain: Domain
-        :param _builtins.str type: Domain Type
+        :param _builtins.str domain: (String) Domain
+        :param _builtins.str type: (String) Domain Type
         """
         if domain is not None:
             pulumi.set(__self__, "domain", domain)
@@ -472,7 +551,7 @@ class RegistryEnterpriseInstanceInstanceEndpointDomain(dict):
     @pulumi.getter
     def domain(self) -> Optional[_builtins.str]:
         """
-        Domain
+        (String) Domain
         """
         return pulumi.get(self, "domain")
 
@@ -480,9 +559,45 @@ class RegistryEnterpriseInstanceInstanceEndpointDomain(dict):
     @pulumi.getter
     def type(self) -> Optional[_builtins.str]:
         """
-        Domain Type
+        (String) Domain Type
         """
         return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class RegistryEnterpriseInstanceInstanceEndpointLinkedVpc(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "vpcId":
+            suggest = "vpc_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in RegistryEnterpriseInstanceInstanceEndpointLinkedVpc. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        RegistryEnterpriseInstanceInstanceEndpointLinkedVpc.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        RegistryEnterpriseInstanceInstanceEndpointLinkedVpc.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 vpc_id: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str vpc_id: (String) The ID of the linked VPC.
+        """
+        if vpc_id is not None:
+            pulumi.set(__self__, "vpc_id", vpc_id)
+
+    @_builtins.property
+    @pulumi.getter(name="vpcId")
+    def vpc_id(self) -> Optional[_builtins.str]:
+        """
+        (String) The ID of the linked VPC.
+        """
+        return pulumi.get(self, "vpc_id")
 
 
 @pulumi.output_type
@@ -492,9 +607,9 @@ class RepoDomainList(dict):
                  public: Optional[_builtins.str] = None,
                  vpc: Optional[_builtins.str] = None):
         """
-        :param _builtins.str internal: Domain of internal endpoint, only in some regions.
-        :param _builtins.str public: Domain of public endpoint.
-        :param _builtins.str vpc: Domain of vpc endpoint.
+        :param _builtins.str internal: (String) Domain of internal endpoint, only in some regions.
+        :param _builtins.str public: (String) Domain of public endpoint.
+        :param _builtins.str vpc: (String) Domain of vpc endpoint.
         """
         if internal is not None:
             pulumi.set(__self__, "internal", internal)
@@ -507,7 +622,7 @@ class RepoDomainList(dict):
     @pulumi.getter
     def internal(self) -> Optional[_builtins.str]:
         """
-        Domain of internal endpoint, only in some regions.
+        (String) Domain of internal endpoint, only in some regions.
         """
         return pulumi.get(self, "internal")
 
@@ -515,7 +630,7 @@ class RepoDomainList(dict):
     @pulumi.getter
     def public(self) -> Optional[_builtins.str]:
         """
-        Domain of public endpoint.
+        (String) Domain of public endpoint.
         """
         return pulumi.get(self, "public")
 
@@ -523,7 +638,7 @@ class RepoDomainList(dict):
     @pulumi.getter
     def vpc(self) -> Optional[_builtins.str]:
         """
-        Domain of vpc endpoint.
+        (String) Domain of vpc endpoint.
         """
         return pulumi.get(self, "vpc")
 
@@ -607,20 +722,20 @@ class GetArtifactLifecycleRulesRuleResult(dict):
                  scope: _builtins.str,
                  tag_regexp: _builtins.str):
         """
-        :param _builtins.str artifact_lifecycle_rule_id: The first ID of the resource.
-        :param _builtins.bool auto: Whether to execute automatically.
-        :param _builtins.int create_time: Creation time.
-        :param _builtins.bool enable_delete_tag: Activate the delete tag function.
-        :param _builtins.bool enable_delete_untagged_manifest: Open garbage collection.
-        :param _builtins.str id: The ID of the resource supplied above.
+        :param _builtins.str artifact_lifecycle_rule_id: (String) The first ID of the resource.
+        :param _builtins.bool auto: (Bool) Whether to execute automatically.
+        :param _builtins.int create_time: (Int) Creation time.
+        :param _builtins.bool enable_delete_tag: (Bool) Activate the delete tag function.
+        :param _builtins.bool enable_delete_untagged_manifest: (Bool) Open garbage collection.
+        :param _builtins.str id: (String) The ID of the resource supplied above.
         :param _builtins.str instance_id: Instance ID
-        :param _builtins.int modified_time: Change time.
-        :param _builtins.str namespace_name: Namespace name.
-        :param _builtins.str repo_name: Repository Name.
-        :param _builtins.int retention_tag_count: Number of Retention Tags.
-        :param _builtins.str schedule_time: Execution cycle.
-        :param _builtins.str scope: Scope of cleaning.
-        :param _builtins.str tag_regexp: Retain regular expressions for mirrored versions.
+        :param _builtins.int modified_time: (Int) Change time.
+        :param _builtins.str namespace_name: (String) Namespace name.
+        :param _builtins.str repo_name: (String) Repository Name.
+        :param _builtins.int retention_tag_count: (Int) Number of Retention Tags.
+        :param _builtins.str schedule_time: (String) Execution cycle.
+        :param _builtins.str scope: (String) Scope of cleaning.
+        :param _builtins.str tag_regexp: (String) Retain regular expressions for mirrored versions.
         """
         pulumi.set(__self__, "artifact_lifecycle_rule_id", artifact_lifecycle_rule_id)
         pulumi.set(__self__, "auto", auto)
@@ -641,7 +756,7 @@ class GetArtifactLifecycleRulesRuleResult(dict):
     @pulumi.getter(name="artifactLifecycleRuleId")
     def artifact_lifecycle_rule_id(self) -> _builtins.str:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "artifact_lifecycle_rule_id")
 
@@ -649,7 +764,7 @@ class GetArtifactLifecycleRulesRuleResult(dict):
     @pulumi.getter
     def auto(self) -> _builtins.bool:
         """
-        Whether to execute automatically.
+        (Bool) Whether to execute automatically.
         """
         return pulumi.get(self, "auto")
 
@@ -657,7 +772,7 @@ class GetArtifactLifecycleRulesRuleResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.int:
         """
-        Creation time.
+        (Int) Creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -665,7 +780,7 @@ class GetArtifactLifecycleRulesRuleResult(dict):
     @pulumi.getter(name="enableDeleteTag")
     def enable_delete_tag(self) -> _builtins.bool:
         """
-        Activate the delete tag function.
+        (Bool) Activate the delete tag function.
         """
         return pulumi.get(self, "enable_delete_tag")
 
@@ -673,7 +788,7 @@ class GetArtifactLifecycleRulesRuleResult(dict):
     @pulumi.getter(name="enableDeleteUntaggedManifest")
     def enable_delete_untagged_manifest(self) -> _builtins.bool:
         """
-        Open garbage collection.
+        (Bool) Open garbage collection.
         """
         return pulumi.get(self, "enable_delete_untagged_manifest")
 
@@ -681,7 +796,7 @@ class GetArtifactLifecycleRulesRuleResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the resource supplied above.
+        (String) The ID of the resource supplied above.
         """
         return pulumi.get(self, "id")
 
@@ -697,7 +812,7 @@ class GetArtifactLifecycleRulesRuleResult(dict):
     @pulumi.getter(name="modifiedTime")
     def modified_time(self) -> _builtins.int:
         """
-        Change time.
+        (Int) Change time.
         """
         return pulumi.get(self, "modified_time")
 
@@ -705,7 +820,7 @@ class GetArtifactLifecycleRulesRuleResult(dict):
     @pulumi.getter(name="namespaceName")
     def namespace_name(self) -> _builtins.str:
         """
-        Namespace name.
+        (String) Namespace name.
         """
         return pulumi.get(self, "namespace_name")
 
@@ -713,7 +828,7 @@ class GetArtifactLifecycleRulesRuleResult(dict):
     @pulumi.getter(name="repoName")
     def repo_name(self) -> _builtins.str:
         """
-        Repository Name.
+        (String) Repository Name.
         """
         return pulumi.get(self, "repo_name")
 
@@ -721,7 +836,7 @@ class GetArtifactLifecycleRulesRuleResult(dict):
     @pulumi.getter(name="retentionTagCount")
     def retention_tag_count(self) -> _builtins.int:
         """
-        Number of Retention Tags.
+        (Int) Number of Retention Tags.
         """
         return pulumi.get(self, "retention_tag_count")
 
@@ -729,7 +844,7 @@ class GetArtifactLifecycleRulesRuleResult(dict):
     @pulumi.getter(name="scheduleTime")
     def schedule_time(self) -> _builtins.str:
         """
-        Execution cycle.
+        (String) Execution cycle.
         """
         return pulumi.get(self, "schedule_time")
 
@@ -737,7 +852,7 @@ class GetArtifactLifecycleRulesRuleResult(dict):
     @pulumi.getter
     def scope(self) -> _builtins.str:
         """
-        Scope of cleaning.
+        (String) Scope of cleaning.
         """
         return pulumi.get(self, "scope")
 
@@ -745,7 +860,7 @@ class GetArtifactLifecycleRulesRuleResult(dict):
     @pulumi.getter(name="tagRegexp")
     def tag_regexp(self) -> _builtins.str:
         """
-        Retain regular expressions for mirrored versions.
+        (String) Retain regular expressions for mirrored versions.
         """
         return pulumi.get(self, "tag_regexp")
 
@@ -771,23 +886,23 @@ class GetArtifactSubscriptionRulesRuleResult(dict):
                  tag_count: _builtins.int,
                  tag_regexp: _builtins.str):
         """
-        :param _builtins.bool accelerate: Whether to enable acceleration.
-        :param _builtins.str artifact_subscription_rule_id: The first ID of the resource.
-        :param _builtins.str create_time: Creation time.
-        :param _builtins.str id: The ID of the resource supplied above.
+        :param _builtins.bool accelerate: (Bool) Whether to enable acceleration.
+        :param _builtins.str artifact_subscription_rule_id: (String) The first ID of the resource.
+        :param _builtins.str create_time: (String) Creation time.
+        :param _builtins.str id: (String) The ID of the resource supplied above.
         :param _builtins.str instance_id: Instance ID
-        :param _builtins.str modified_time: Modification time.
+        :param _builtins.str modified_time: (String) Modification time.
         :param _builtins.str namespace_name: Namespace name
-        :param _builtins.bool override: Whether to override existing tags.
-        :param Sequence[_builtins.str] platforms: Subscription platform list.
-        :param _builtins.str region_id: **NOTE:** This field is only available when `enable_details` is `true`. The region ID of the resource.
+        :param _builtins.bool override: (Bool) Whether to override existing tags.
+        :param Sequence[_builtins.str] platforms: (List) Subscription platform list.
+        :param _builtins.str region_id: (String) The region ID of the resource.
         :param _builtins.str repo_name: Repository name
-        :param _builtins.str source_domain: Source domain.
-        :param _builtins.str source_namespace_name: Source namespace name.
-        :param _builtins.str source_provider: Source image registry provider, e.
-        :param _builtins.str source_repo_name: Source repository name.
-        :param _builtins.int tag_count: Number of tags to subscribe.
-        :param _builtins.str tag_regexp: Regular expression for subscribing tags.
+        :param _builtins.str source_domain: (String) Source domain.
+        :param _builtins.str source_namespace_name: (String) Source namespace name.
+        :param _builtins.str source_provider: (String) Source image registry provider, e.
+        :param _builtins.str source_repo_name: (String) Source repository name.
+        :param _builtins.int tag_count: (Int) Number of tags to subscribe.
+        :param _builtins.str tag_regexp: (String) Regular expression for subscribing tags.
         """
         pulumi.set(__self__, "accelerate", accelerate)
         pulumi.set(__self__, "artifact_subscription_rule_id", artifact_subscription_rule_id)
@@ -811,7 +926,7 @@ class GetArtifactSubscriptionRulesRuleResult(dict):
     @pulumi.getter
     def accelerate(self) -> _builtins.bool:
         """
-        Whether to enable acceleration.
+        (Bool) Whether to enable acceleration.
         """
         return pulumi.get(self, "accelerate")
 
@@ -819,7 +934,7 @@ class GetArtifactSubscriptionRulesRuleResult(dict):
     @pulumi.getter(name="artifactSubscriptionRuleId")
     def artifact_subscription_rule_id(self) -> _builtins.str:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "artifact_subscription_rule_id")
 
@@ -827,7 +942,7 @@ class GetArtifactSubscriptionRulesRuleResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        Creation time.
+        (String) Creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -835,7 +950,7 @@ class GetArtifactSubscriptionRulesRuleResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the resource supplied above.
+        (String) The ID of the resource supplied above.
         """
         return pulumi.get(self, "id")
 
@@ -851,7 +966,7 @@ class GetArtifactSubscriptionRulesRuleResult(dict):
     @pulumi.getter(name="modifiedTime")
     def modified_time(self) -> _builtins.str:
         """
-        Modification time.
+        (String) Modification time.
         """
         return pulumi.get(self, "modified_time")
 
@@ -867,7 +982,7 @@ class GetArtifactSubscriptionRulesRuleResult(dict):
     @pulumi.getter
     def override(self) -> _builtins.bool:
         """
-        Whether to override existing tags.
+        (Bool) Whether to override existing tags.
         """
         return pulumi.get(self, "override")
 
@@ -875,7 +990,7 @@ class GetArtifactSubscriptionRulesRuleResult(dict):
     @pulumi.getter
     def platforms(self) -> Sequence[_builtins.str]:
         """
-        Subscription platform list.
+        (List) Subscription platform list.
         """
         return pulumi.get(self, "platforms")
 
@@ -883,7 +998,7 @@ class GetArtifactSubscriptionRulesRuleResult(dict):
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
         """
-        **NOTE:** This field is only available when `enable_details` is `true`. The region ID of the resource.
+        (String) The region ID of the resource.
         """
         return pulumi.get(self, "region_id")
 
@@ -899,7 +1014,7 @@ class GetArtifactSubscriptionRulesRuleResult(dict):
     @pulumi.getter(name="sourceDomain")
     def source_domain(self) -> _builtins.str:
         """
-        Source domain.
+        (String) Source domain.
         """
         return pulumi.get(self, "source_domain")
 
@@ -907,7 +1022,7 @@ class GetArtifactSubscriptionRulesRuleResult(dict):
     @pulumi.getter(name="sourceNamespaceName")
     def source_namespace_name(self) -> _builtins.str:
         """
-        Source namespace name.
+        (String) Source namespace name.
         """
         return pulumi.get(self, "source_namespace_name")
 
@@ -915,7 +1030,7 @@ class GetArtifactSubscriptionRulesRuleResult(dict):
     @pulumi.getter(name="sourceProvider")
     def source_provider(self) -> _builtins.str:
         """
-        Source image registry provider, e.
+        (String) Source image registry provider, e.
         """
         return pulumi.get(self, "source_provider")
 
@@ -923,7 +1038,7 @@ class GetArtifactSubscriptionRulesRuleResult(dict):
     @pulumi.getter(name="sourceRepoName")
     def source_repo_name(self) -> _builtins.str:
         """
-        Source repository name.
+        (String) Source repository name.
         """
         return pulumi.get(self, "source_repo_name")
 
@@ -931,7 +1046,7 @@ class GetArtifactSubscriptionRulesRuleResult(dict):
     @pulumi.getter(name="tagCount")
     def tag_count(self) -> _builtins.int:
         """
-        Number of tags to subscribe.
+        (Int) Number of tags to subscribe.
         """
         return pulumi.get(self, "tag_count")
 
@@ -939,7 +1054,7 @@ class GetArtifactSubscriptionRulesRuleResult(dict):
     @pulumi.getter(name="tagRegexp")
     def tag_regexp(self) -> _builtins.str:
         """
-        Regular expression for subscribing tags.
+        (String) Regular expression for subscribing tags.
         """
         return pulumi.get(self, "tag_regexp")
 
@@ -959,15 +1074,15 @@ class GetChainsChainResult(dict):
                  scope_type: _builtins.str):
         """
         :param Sequence['GetChainsChainChainConfigArgs'] chain_configs: The configuration of delivery chain.
-        :param _builtins.str chain_id: The ID of delivery chain.
-        :param _builtins.str chain_name: The name of delivery chain.
-        :param _builtins.str create_time: The creation time of delivery chain.
-        :param _builtins.str description: The description of delivery chain.
-        :param _builtins.str id: The resource ID of the delivery chain. The value formats as `<instance_id>:<chain_id>`.
+        :param _builtins.str chain_id: (String) The ID of delivery chain.
+        :param _builtins.str chain_name: (String) The name of delivery chain.
+        :param _builtins.str create_time: (String) The creation time of delivery chain.
+        :param _builtins.str description: (String) The description of delivery chain.
+        :param _builtins.str id: (String) The resource ID of the delivery chain. The value formats as `<instance_id>:<chain_id>`.
         :param _builtins.str instance_id: The ID of CR Enterprise Edition instance.
-        :param _builtins.str modified_time: The modification time of delivery chain description.
-        :param _builtins.str scope_id: Delivery chain scope ID.
-        :param _builtins.str scope_type: Delivery chain scope type.
+        :param _builtins.str modified_time: (String) The modification time of delivery chain description.
+        :param _builtins.str scope_id: (String) Delivery chain scope ID.
+        :param _builtins.str scope_type: (String) Delivery chain scope type.
         """
         pulumi.set(__self__, "chain_configs", chain_configs)
         pulumi.set(__self__, "chain_id", chain_id)
@@ -992,7 +1107,7 @@ class GetChainsChainResult(dict):
     @pulumi.getter(name="chainId")
     def chain_id(self) -> _builtins.str:
         """
-        The ID of delivery chain.
+        (String) The ID of delivery chain.
         """
         return pulumi.get(self, "chain_id")
 
@@ -1000,7 +1115,7 @@ class GetChainsChainResult(dict):
     @pulumi.getter(name="chainName")
     def chain_name(self) -> _builtins.str:
         """
-        The name of delivery chain.
+        (String) The name of delivery chain.
         """
         return pulumi.get(self, "chain_name")
 
@@ -1008,7 +1123,7 @@ class GetChainsChainResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of delivery chain.
+        (String) The creation time of delivery chain.
         """
         return pulumi.get(self, "create_time")
 
@@ -1016,7 +1131,7 @@ class GetChainsChainResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of delivery chain.
+        (String) The description of delivery chain.
         """
         return pulumi.get(self, "description")
 
@@ -1024,7 +1139,7 @@ class GetChainsChainResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The resource ID of the delivery chain. The value formats as `<instance_id>:<chain_id>`.
+        (String) The resource ID of the delivery chain. The value formats as `<instance_id>:<chain_id>`.
         """
         return pulumi.get(self, "id")
 
@@ -1040,7 +1155,7 @@ class GetChainsChainResult(dict):
     @pulumi.getter(name="modifiedTime")
     def modified_time(self) -> _builtins.str:
         """
-        The modification time of delivery chain description.
+        (String) The modification time of delivery chain description.
         """
         return pulumi.get(self, "modified_time")
 
@@ -1048,7 +1163,7 @@ class GetChainsChainResult(dict):
     @pulumi.getter(name="scopeId")
     def scope_id(self) -> _builtins.str:
         """
-        Delivery chain scope ID.
+        (String) Delivery chain scope ID.
         """
         return pulumi.get(self, "scope_id")
 
@@ -1056,7 +1171,7 @@ class GetChainsChainResult(dict):
     @pulumi.getter(name="scopeType")
     def scope_type(self) -> _builtins.str:
         """
-        Delivery chain scope type.
+        (String) Delivery chain scope type.
         """
         return pulumi.get(self, "scope_type")
 
@@ -1097,9 +1212,9 @@ class GetChainsChainChainConfigNodeResult(dict):
                  node_configs: Sequence['outputs.GetChainsChainChainConfigNodeNodeConfigResult'],
                  node_name: _builtins.str):
         """
-        :param _builtins.bool enable: Whether to enable the delivery chain node. Valid values: `true`, `false`.
+        :param _builtins.bool enable: (Bool) Whether to enable the delivery chain node. Valid values: `true`, `false`.
         :param Sequence['GetChainsChainChainConfigNodeNodeConfigArgs'] node_configs: The configuration of delivery chain node.
-        :param _builtins.str node_name: The name of delivery chain node.
+        :param _builtins.str node_name: (String) The name of delivery chain node.
         """
         pulumi.set(__self__, "enable", enable)
         pulumi.set(__self__, "node_configs", node_configs)
@@ -1109,7 +1224,7 @@ class GetChainsChainChainConfigNodeResult(dict):
     @pulumi.getter
     def enable(self) -> _builtins.bool:
         """
-        Whether to enable the delivery chain node. Valid values: `true`, `false`.
+        (Bool) Whether to enable the delivery chain node. Valid values: `true`, `false`.
         """
         return pulumi.get(self, "enable")
 
@@ -1125,7 +1240,7 @@ class GetChainsChainChainConfigNodeResult(dict):
     @pulumi.getter(name="nodeName")
     def node_name(self) -> _builtins.str:
         """
-        The name of delivery chain node.
+        (String) The name of delivery chain node.
         """
         return pulumi.get(self, "node_name")
 
@@ -1135,7 +1250,7 @@ class GetChainsChainChainConfigNodeNodeConfigResult(dict):
     def __init__(__self__, *,
                  deny_policies: Sequence['outputs.GetChainsChainChainConfigNodeNodeConfigDenyPolicyResult']):
         """
-        :param Sequence['GetChainsChainChainConfigNodeNodeConfigDenyPolicyArgs'] deny_policies: Blocking rules for scanning nodes in delivery chain nodes. **Note:** When `node_name` is `VULNERABILITY_SCANNING`, the parameters in `deny_policy` need to be filled in.
+        :param Sequence['GetChainsChainChainConfigNodeNodeConfigDenyPolicyArgs'] deny_policies: Blocking rules for scanning nodes in delivery chain nodes.
         """
         pulumi.set(__self__, "deny_policies", deny_policies)
 
@@ -1143,7 +1258,7 @@ class GetChainsChainChainConfigNodeNodeConfigResult(dict):
     @pulumi.getter(name="denyPolicies")
     def deny_policies(self) -> Sequence['outputs.GetChainsChainChainConfigNodeNodeConfigDenyPolicyResult']:
         """
-        Blocking rules for scanning nodes in delivery chain nodes. **Note:** When `node_name` is `VULNERABILITY_SCANNING`, the parameters in `deny_policy` need to be filled in.
+        Blocking rules for scanning nodes in delivery chain nodes.
         """
         return pulumi.get(self, "deny_policies")
 
@@ -1156,10 +1271,10 @@ class GetChainsChainChainConfigNodeNodeConfigDenyPolicyResult(dict):
                  logic: _builtins.str,
                  action: Optional[_builtins.str] = None):
         """
-        :param _builtins.str issue_count: The count of scanning vulnerabilities that triggers blocking.
-        :param _builtins.str issue_level: The level of scanning vulnerability that triggers blocking. Valid values: `LOW`, `MEDIUM`, `HIGH`, `UNKNOWN`.
-        :param _builtins.str logic: The logic of trigger blocking. Valid values: `AND`, `OR`.
-        :param _builtins.str action: The action of trigger blocking. Valid values: `BLOCK`, `BLOCK_RETAG`, `BLOCK_DELETE_TAG`. While `Block` means block the delivery chain from continuing to execute, `BLOCK_RETAG` means block overwriting push image tag, `BLOCK_DELETE_TAG` means block deletion of mirror tags.
+        :param _builtins.str issue_count: (String) The count of scanning vulnerabilities that triggers blocking.
+        :param _builtins.str issue_level: (String) The level of scanning vulnerability that triggers blocking. Valid values: `LOW`, `MEDIUM`, `HIGH`, `UNKNOWN`.
+        :param _builtins.str logic: (String) The logic of trigger blocking. Valid values: `AND`, `OR`.
+        :param _builtins.str action: (Optional, String) The action of trigger blocking. Valid values: `BLOCK`, `BLOCK_RETAG`, `BLOCK_DELETE_TAG`. While `Block` means block the delivery chain from continuing to execute, `BLOCK_RETAG` means block overwriting push image tag, `BLOCK_DELETE_TAG` means block deletion of mirror tags.
         """
         pulumi.set(__self__, "issue_count", issue_count)
         pulumi.set(__self__, "issue_level", issue_level)
@@ -1171,7 +1286,7 @@ class GetChainsChainChainConfigNodeNodeConfigDenyPolicyResult(dict):
     @pulumi.getter(name="issueCount")
     def issue_count(self) -> _builtins.str:
         """
-        The count of scanning vulnerabilities that triggers blocking.
+        (String) The count of scanning vulnerabilities that triggers blocking.
         """
         return pulumi.get(self, "issue_count")
 
@@ -1179,7 +1294,7 @@ class GetChainsChainChainConfigNodeNodeConfigDenyPolicyResult(dict):
     @pulumi.getter(name="issueLevel")
     def issue_level(self) -> _builtins.str:
         """
-        The level of scanning vulnerability that triggers blocking. Valid values: `LOW`, `MEDIUM`, `HIGH`, `UNKNOWN`.
+        (String) The level of scanning vulnerability that triggers blocking. Valid values: `LOW`, `MEDIUM`, `HIGH`, `UNKNOWN`.
         """
         return pulumi.get(self, "issue_level")
 
@@ -1187,7 +1302,7 @@ class GetChainsChainChainConfigNodeNodeConfigDenyPolicyResult(dict):
     @pulumi.getter
     def logic(self) -> _builtins.str:
         """
-        The logic of trigger blocking. Valid values: `AND`, `OR`.
+        (String) The logic of trigger blocking. Valid values: `AND`, `OR`.
         """
         return pulumi.get(self, "logic")
 
@@ -1195,7 +1310,7 @@ class GetChainsChainChainConfigNodeNodeConfigDenyPolicyResult(dict):
     @pulumi.getter
     def action(self) -> Optional[_builtins.str]:
         """
-        The action of trigger blocking. Valid values: `BLOCK`, `BLOCK_RETAG`, `BLOCK_DELETE_TAG`. While `Block` means block the delivery chain from continuing to execute, `BLOCK_RETAG` means block overwriting push image tag, `BLOCK_DELETE_TAG` means block deletion of mirror tags.
+        (Optional, String) The action of trigger blocking. Valid values: `BLOCK`, `BLOCK_RETAG`, `BLOCK_DELETE_TAG`. While `Block` means block the delivery chain from continuing to execute, `BLOCK_RETAG` means block overwriting push image tag, `BLOCK_DELETE_TAG` means block deletion of mirror tags.
         """
         return pulumi.get(self, "action")
 
@@ -1234,7 +1349,7 @@ class GetChainsChainChainConfigRouterFromResult(dict):
     def __init__(__self__, *,
                  node_name: _builtins.str):
         """
-        :param _builtins.str node_name: The name of delivery chain node.
+        :param _builtins.str node_name: (String) The name of delivery chain node.
         """
         pulumi.set(__self__, "node_name", node_name)
 
@@ -1242,7 +1357,7 @@ class GetChainsChainChainConfigRouterFromResult(dict):
     @pulumi.getter(name="nodeName")
     def node_name(self) -> _builtins.str:
         """
-        The name of delivery chain node.
+        (String) The name of delivery chain node.
         """
         return pulumi.get(self, "node_name")
 
@@ -1252,7 +1367,7 @@ class GetChainsChainChainConfigRouterToResult(dict):
     def __init__(__self__, *,
                  node_name: _builtins.str):
         """
-        :param _builtins.str node_name: The name of delivery chain node.
+        :param _builtins.str node_name: (String) The name of delivery chain node.
         """
         pulumi.set(__self__, "node_name", node_name)
 
@@ -1260,7 +1375,7 @@ class GetChainsChainChainConfigRouterToResult(dict):
     @pulumi.getter(name="nodeName")
     def node_name(self) -> _builtins.str:
         """
-        The name of delivery chain node.
+        (String) The name of delivery chain node.
         """
         return pulumi.get(self, "node_name")
 
@@ -1275,12 +1390,12 @@ class GetChartNamespacesNamespaceResult(dict):
                  instance_id: _builtins.str,
                  namespace_name: _builtins.str):
         """
-        :param _builtins.bool auto_create_repo: Indicates whether a repository is automatically created when an image is pushed to the namespace.
-        :param _builtins.str chart_namespace_id: The ID of the namespace.
-        :param _builtins.str default_repo_type: The default repository type. Valid values: `PUBLIC`,`PRIVATE`.
-        :param _builtins.str id: The ID of the Chart Namespace.
-        :param _builtins.str instance_id: The ID of the namespace.
-        :param _builtins.str namespace_name: The name of the namespace.
+        :param _builtins.bool auto_create_repo: (Bool) Indicates whether a repository is automatically created when an image is pushed to the namespace.
+        :param _builtins.str chart_namespace_id: (String) The ID of the namespace.
+        :param _builtins.str default_repo_type: (String) The default repository type. Valid values: `PUBLIC`,`PRIVATE`.
+        :param _builtins.str id: (String) The ID of the Chart Namespace.
+        :param _builtins.str instance_id: The ID of the Container Registry instance.
+        :param _builtins.str namespace_name: (String) The name of the namespace.
         """
         pulumi.set(__self__, "auto_create_repo", auto_create_repo)
         pulumi.set(__self__, "chart_namespace_id", chart_namespace_id)
@@ -1293,7 +1408,7 @@ class GetChartNamespacesNamespaceResult(dict):
     @pulumi.getter(name="autoCreateRepo")
     def auto_create_repo(self) -> _builtins.bool:
         """
-        Indicates whether a repository is automatically created when an image is pushed to the namespace.
+        (Bool) Indicates whether a repository is automatically created when an image is pushed to the namespace.
         """
         return pulumi.get(self, "auto_create_repo")
 
@@ -1301,7 +1416,7 @@ class GetChartNamespacesNamespaceResult(dict):
     @pulumi.getter(name="chartNamespaceId")
     def chart_namespace_id(self) -> _builtins.str:
         """
-        The ID of the namespace.
+        (String) The ID of the namespace.
         """
         return pulumi.get(self, "chart_namespace_id")
 
@@ -1309,7 +1424,7 @@ class GetChartNamespacesNamespaceResult(dict):
     @pulumi.getter(name="defaultRepoType")
     def default_repo_type(self) -> _builtins.str:
         """
-        The default repository type. Valid values: `PUBLIC`,`PRIVATE`.
+        (String) The default repository type. Valid values: `PUBLIC`,`PRIVATE`.
         """
         return pulumi.get(self, "default_repo_type")
 
@@ -1317,7 +1432,7 @@ class GetChartNamespacesNamespaceResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Chart Namespace.
+        (String) The ID of the Chart Namespace.
         """
         return pulumi.get(self, "id")
 
@@ -1325,7 +1440,7 @@ class GetChartNamespacesNamespaceResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        The ID of the namespace.
+        The ID of the Container Registry instance.
         """
         return pulumi.get(self, "instance_id")
 
@@ -1333,7 +1448,7 @@ class GetChartNamespacesNamespaceResult(dict):
     @pulumi.getter(name="namespaceName")
     def namespace_name(self) -> _builtins.str:
         """
-        The name of the namespace.
+        (String) The name of the namespace.
         """
         return pulumi.get(self, "namespace_name")
 
@@ -1350,14 +1465,14 @@ class GetChartRepositoriesRepositoryResult(dict):
                  repo_type: _builtins.str,
                  summary: _builtins.str):
         """
-        :param _builtins.str chart_repository_id: The first ID of the resource.
-        :param _builtins.str create_time: The creation time of the resource.
-        :param _builtins.str id: The ID of the Chart Repository.
-        :param _builtins.str instance_id: The ID of the Container Registry instance.
-        :param _builtins.str repo_name: The name of the repository.
-        :param _builtins.str repo_namespace_name: The namespace to which the repository belongs.
-        :param _builtins.str repo_type: The type of the repository. Valid values: `PUBLIC`,`PRIVATE`.
-        :param _builtins.str summary: The summary about the repository.
+        :param _builtins.str chart_repository_id: (String) The first ID of the resource.
+        :param _builtins.str create_time: (String) The creation time of the resource.
+        :param _builtins.str id: (String) The ID of the Chart Repository.
+        :param _builtins.str instance_id: InstanceId.
+        :param _builtins.str repo_name: (String) The name of the repository.
+        :param _builtins.str repo_namespace_name: (String) The namespace to which the repository belongs.
+        :param _builtins.str repo_type: (String) The type of the repository. Valid values: `PUBLIC`,`PRIVATE`.
+        :param _builtins.str summary: (String) The summary about the repository.
         """
         pulumi.set(__self__, "chart_repository_id", chart_repository_id)
         pulumi.set(__self__, "create_time", create_time)
@@ -1372,7 +1487,7 @@ class GetChartRepositoriesRepositoryResult(dict):
     @pulumi.getter(name="chartRepositoryId")
     def chart_repository_id(self) -> _builtins.str:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "chart_repository_id")
 
@@ -1380,7 +1495,7 @@ class GetChartRepositoriesRepositoryResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -1388,7 +1503,7 @@ class GetChartRepositoriesRepositoryResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Chart Repository.
+        (String) The ID of the Chart Repository.
         """
         return pulumi.get(self, "id")
 
@@ -1396,7 +1511,7 @@ class GetChartRepositoriesRepositoryResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        The ID of the Container Registry instance.
+        InstanceId.
         """
         return pulumi.get(self, "instance_id")
 
@@ -1404,7 +1519,7 @@ class GetChartRepositoriesRepositoryResult(dict):
     @pulumi.getter(name="repoName")
     def repo_name(self) -> _builtins.str:
         """
-        The name of the repository.
+        (String) The name of the repository.
         """
         return pulumi.get(self, "repo_name")
 
@@ -1412,7 +1527,7 @@ class GetChartRepositoriesRepositoryResult(dict):
     @pulumi.getter(name="repoNamespaceName")
     def repo_namespace_name(self) -> _builtins.str:
         """
-        The namespace to which the repository belongs.
+        (String) The namespace to which the repository belongs.
         """
         return pulumi.get(self, "repo_namespace_name")
 
@@ -1420,7 +1535,7 @@ class GetChartRepositoriesRepositoryResult(dict):
     @pulumi.getter(name="repoType")
     def repo_type(self) -> _builtins.str:
         """
-        The type of the repository. Valid values: `PUBLIC`,`PRIVATE`.
+        (String) The type of the repository. Valid values: `PUBLIC`,`PRIVATE`.
         """
         return pulumi.get(self, "repo_type")
 
@@ -1428,7 +1543,7 @@ class GetChartRepositoriesRepositoryResult(dict):
     @pulumi.getter
     def summary(self) -> _builtins.str:
         """
-        The summary about the repository.
+        (String) The summary about the repository.
         """
         return pulumi.get(self, "summary")
 
@@ -1442,10 +1557,10 @@ class GetEndpointAclPoliciesPolicyResult(dict):
                  id: _builtins.str,
                  instance_id: _builtins.str):
         """
-        :param _builtins.str description: The description of the entry.
+        :param _builtins.str description: (String) The description of the entry.
         :param _builtins.str endpoint_type: The type of endpoint. Valid values: `internet`, `Internet`. The value is normalized to lowercase `internet` in the attributes.
-        :param _builtins.str entry: The IP segment that allowed to access.
-        :param _builtins.str id: The ID of the Endpoint Acl Policy.
+        :param _builtins.str entry: (String) The IP segment that allowed to access.
+        :param _builtins.str id: (String) The ID of the Endpoint Acl Policy.
         :param _builtins.str instance_id: The ID of the CR Instance.
         """
         pulumi.set(__self__, "description", description)
@@ -1458,7 +1573,7 @@ class GetEndpointAclPoliciesPolicyResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the entry.
+        (String) The description of the entry.
         """
         return pulumi.get(self, "description")
 
@@ -1474,7 +1589,7 @@ class GetEndpointAclPoliciesPolicyResult(dict):
     @pulumi.getter
     def entry(self) -> _builtins.str:
         """
-        The IP segment that allowed to access.
+        (String) The IP segment that allowed to access.
         """
         return pulumi.get(self, "entry")
 
@@ -1482,7 +1597,7 @@ class GetEndpointAclPoliciesPolicyResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Endpoint Acl Policy.
+        (String) The ID of the Endpoint Acl Policy.
         """
         return pulumi.get(self, "id")
 
@@ -1501,8 +1616,8 @@ class GetInternetEndpointEntryResult(dict):
                  comment: _builtins.str,
                  entry: _builtins.str):
         """
-        :param _builtins.str comment: The comment of the entry.
-        :param _builtins.str entry: The CIDR-formatted IP address range that is allowed to access.
+        :param _builtins.str comment: (String) The comment of the entry.
+        :param _builtins.str entry: (String) The CIDR-formatted IP address range that is allowed to access.
         """
         pulumi.set(__self__, "comment", comment)
         pulumi.set(__self__, "entry", entry)
@@ -1511,7 +1626,7 @@ class GetInternetEndpointEntryResult(dict):
     @pulumi.getter
     def comment(self) -> _builtins.str:
         """
-        The comment of the entry.
+        (String) The comment of the entry.
         """
         return pulumi.get(self, "comment")
 
@@ -1519,7 +1634,7 @@ class GetInternetEndpointEntryResult(dict):
     @pulumi.getter
     def entry(self) -> _builtins.str:
         """
-        The CIDR-formatted IP address range that is allowed to access.
+        (String) The CIDR-formatted IP address range that is allowed to access.
         """
         return pulumi.get(self, "entry")
 
@@ -1531,9 +1646,9 @@ class GetNamespacesNamespaceResult(dict):
                  default_visibility: _builtins.str,
                  name: _builtins.str):
         """
-        :param _builtins.bool auto_create: Boolean, when it set to true, repositories are automatically created when pushing new images. If it set to false, you create repository for images before pushing.
-        :param _builtins.str default_visibility: `PUBLIC` or `PRIVATE`, default repository visibility in this namespace.
-        :param _builtins.str name: Name of Container Registry namespace.
+        :param _builtins.bool auto_create: (Bool) Boolean, when it set to true, repositories are automatically created when pushing new images. If it set to false, you create repository for images before pushing.
+        :param _builtins.str default_visibility: (String) `PUBLIC` or `PRIVATE`, default repository visibility in this namespace.
+        :param _builtins.str name: (String) Name of Container Registry namespace.
         """
         pulumi.set(__self__, "auto_create", auto_create)
         pulumi.set(__self__, "default_visibility", default_visibility)
@@ -1543,7 +1658,7 @@ class GetNamespacesNamespaceResult(dict):
     @pulumi.getter(name="autoCreate")
     def auto_create(self) -> _builtins.bool:
         """
-        Boolean, when it set to true, repositories are automatically created when pushing new images. If it set to false, you create repository for images before pushing.
+        (Bool) Boolean, when it set to true, repositories are automatically created when pushing new images. If it set to false, you create repository for images before pushing.
         """
         return pulumi.get(self, "auto_create")
 
@@ -1551,7 +1666,7 @@ class GetNamespacesNamespaceResult(dict):
     @pulumi.getter(name="defaultVisibility")
     def default_visibility(self) -> _builtins.str:
         """
-        `PUBLIC` or `PRIVATE`, default repository visibility in this namespace.
+        (String) `PUBLIC` or `PRIVATE`, default repository visibility in this namespace.
         """
         return pulumi.get(self, "default_visibility")
 
@@ -1559,7 +1674,7 @@ class GetNamespacesNamespaceResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Name of Container Registry namespace.
+        (String) Name of Container Registry namespace.
         """
         return pulumi.get(self, "name")
 
@@ -1574,12 +1689,12 @@ class GetReposRepoResult(dict):
                  summary: _builtins.str,
                  tags: Sequence['outputs.GetReposRepoTagResult']):
         """
-        :param Sequence['GetReposRepoDomainListArgs'] domain_lists: A list of repository domain:
-        :param _builtins.str name: Name of container registry namespace.
+        :param Sequence['GetReposRepoDomainListArgs'] domain_lists: A list of repository domain.
+        :param _builtins.str name: (String) Name of container registry namespace.
         :param _builtins.str namespace: Name of container registry namespace where the repositories are located in.
-        :param _builtins.str repo_type: `PUBLIC` or `PRIVATE`, repository's visibility.
-        :param _builtins.str summary: The repository general information.
-        :param Sequence['GetReposRepoTagArgs'] tags: A list of image tags belong to this repository. Each contains several attributes, see `Block Tag`.
+        :param _builtins.str repo_type: (String) `PUBLIC` or `PRIVATE`, repository's visibility.
+        :param _builtins.str summary: (String) The repository general information.
+        :param Sequence['GetReposRepoTagArgs'] tags: A list of image tags belong to this repository. Each contains several attributes.
         """
         pulumi.set(__self__, "domain_lists", domain_lists)
         pulumi.set(__self__, "name", name)
@@ -1592,7 +1707,7 @@ class GetReposRepoResult(dict):
     @pulumi.getter(name="domainLists")
     def domain_lists(self) -> Sequence['outputs.GetReposRepoDomainListResult']:
         """
-        A list of repository domain:
+        A list of repository domain.
         """
         return pulumi.get(self, "domain_lists")
 
@@ -1600,7 +1715,7 @@ class GetReposRepoResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Name of container registry namespace.
+        (String) Name of container registry namespace.
         """
         return pulumi.get(self, "name")
 
@@ -1616,7 +1731,7 @@ class GetReposRepoResult(dict):
     @pulumi.getter(name="repoType")
     def repo_type(self) -> _builtins.str:
         """
-        `PUBLIC` or `PRIVATE`, repository's visibility.
+        (String) `PUBLIC` or `PRIVATE`, repository's visibility.
         """
         return pulumi.get(self, "repo_type")
 
@@ -1624,7 +1739,7 @@ class GetReposRepoResult(dict):
     @pulumi.getter
     def summary(self) -> _builtins.str:
         """
-        The repository general information.
+        (String) The repository general information.
         """
         return pulumi.get(self, "summary")
 
@@ -1632,7 +1747,7 @@ class GetReposRepoResult(dict):
     @pulumi.getter
     def tags(self) -> Sequence['outputs.GetReposRepoTagResult']:
         """
-        A list of image tags belong to this repository. Each contains several attributes, see `Block Tag`.
+        A list of image tags belong to this repository. Each contains several attributes.
         """
         return pulumi.get(self, "tags")
 
@@ -1644,9 +1759,9 @@ class GetReposRepoDomainListResult(dict):
                  public: _builtins.str,
                  vpc: _builtins.str):
         """
-        :param _builtins.str internal: Domain of internal endpoint, only in some regions.
-        :param _builtins.str public: Domain of public endpoint.
-        :param _builtins.str vpc: Domain of vpc endpoint.
+        :param _builtins.str internal: (String) Domain of internal endpoint, only in some regions.
+        :param _builtins.str public: (String) Domain of public endpoint.
+        :param _builtins.str vpc: (String) Domain of vpc endpoint.
         """
         pulumi.set(__self__, "internal", internal)
         pulumi.set(__self__, "public", public)
@@ -1656,7 +1771,7 @@ class GetReposRepoDomainListResult(dict):
     @pulumi.getter
     def internal(self) -> _builtins.str:
         """
-        Domain of internal endpoint, only in some regions.
+        (String) Domain of internal endpoint, only in some regions.
         """
         return pulumi.get(self, "internal")
 
@@ -1664,7 +1779,7 @@ class GetReposRepoDomainListResult(dict):
     @pulumi.getter
     def public(self) -> _builtins.str:
         """
-        Domain of public endpoint.
+        (String) Domain of public endpoint.
         """
         return pulumi.get(self, "public")
 
@@ -1672,7 +1787,7 @@ class GetReposRepoDomainListResult(dict):
     @pulumi.getter
     def vpc(self) -> _builtins.str:
         """
-        Domain of vpc endpoint.
+        (String) Domain of vpc endpoint.
         """
         return pulumi.get(self, "vpc")
 
@@ -1688,13 +1803,13 @@ class GetReposRepoTagResult(dict):
                  status: _builtins.str,
                  tag: _builtins.str):
         """
-        :param _builtins.str digest: Digest of this image.
-        :param _builtins.int image_create: Create time of this image, unix time in nanoseconds.
-        :param _builtins.str image_id: Id of this image.
-        :param _builtins.int image_size: Status of this image, in bytes.
-        :param _builtins.int image_update: Last update time of this image, unix time in nanoseconds.
-        :param _builtins.str status: Status of this image.
-        :param _builtins.str tag: Tag of this image.
+        :param _builtins.str digest: (String) Digest of this image.
+        :param _builtins.int image_create: (Int) Create time of this image, unix time in nanoseconds.
+        :param _builtins.str image_id: (String) Id of this image.
+        :param _builtins.int image_size: (Int) Status of this image, in bytes.
+        :param _builtins.int image_update: (Int) Last update time of this image, unix time in nanoseconds.
+        :param _builtins.str status: (String) Status of this image.
+        :param _builtins.str tag: (String) Tag of this image.
         """
         pulumi.set(__self__, "digest", digest)
         pulumi.set(__self__, "image_create", image_create)
@@ -1708,7 +1823,7 @@ class GetReposRepoTagResult(dict):
     @pulumi.getter
     def digest(self) -> _builtins.str:
         """
-        Digest of this image.
+        (String) Digest of this image.
         """
         return pulumi.get(self, "digest")
 
@@ -1716,7 +1831,7 @@ class GetReposRepoTagResult(dict):
     @pulumi.getter(name="imageCreate")
     def image_create(self) -> _builtins.int:
         """
-        Create time of this image, unix time in nanoseconds.
+        (Int) Create time of this image, unix time in nanoseconds.
         """
         return pulumi.get(self, "image_create")
 
@@ -1724,7 +1839,7 @@ class GetReposRepoTagResult(dict):
     @pulumi.getter(name="imageId")
     def image_id(self) -> _builtins.str:
         """
-        Id of this image.
+        (String) Id of this image.
         """
         return pulumi.get(self, "image_id")
 
@@ -1732,7 +1847,7 @@ class GetReposRepoTagResult(dict):
     @pulumi.getter(name="imageSize")
     def image_size(self) -> _builtins.int:
         """
-        Status of this image, in bytes.
+        (Int) Status of this image, in bytes.
         """
         return pulumi.get(self, "image_size")
 
@@ -1740,7 +1855,7 @@ class GetReposRepoTagResult(dict):
     @pulumi.getter(name="imageUpdate")
     def image_update(self) -> _builtins.int:
         """
-        Last update time of this image, unix time in nanoseconds.
+        (Int) Last update time of this image, unix time in nanoseconds.
         """
         return pulumi.get(self, "image_update")
 
@@ -1748,7 +1863,7 @@ class GetReposRepoTagResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        Status of this image.
+        (String) Status of this image.
         """
         return pulumi.get(self, "status")
 
@@ -1756,7 +1871,7 @@ class GetReposRepoTagResult(dict):
     @pulumi.getter
     def tag(self) -> _builtins.str:
         """
-        Tag of this image.
+        (String) Tag of this image.
         """
         return pulumi.get(self, "tag")
 
@@ -1773,16 +1888,16 @@ class GetVpcEndpointLinkedVpcsVpcEndpointLinkedVpcResult(dict):
                  vpc_id: _builtins.str,
                  vswitch_id: _builtins.str):
         """
-        :param _builtins.bool default_access: Indicates whether the default policy is used to access the instance.
-        :param _builtins.str id: The ID of the Vpc Endpoint Linked Vpc. It formats as `<instance_id>:<vpc_id>:<vswitch_id>:<module_name>`.
+        :param _builtins.bool default_access: (Bool) Indicates whether the default policy is used to access the instance.
+        :param _builtins.str id: (String) The ID of the Vpc Endpoint Linked Vpc. It formats as `<instance_id>:<vpc_id>:<vswitch_id>:<module_name>`.
         :param _builtins.str instance_id: The ID of the instance.
-        :param _builtins.str ip: IP address.
+        :param _builtins.str ip: (String) IP address.
         :param _builtins.str module_name: The name of the module that you want to access. Valid Values:
                - `Registry`: the image repository.
                - `Chart`: a Helm chart.
         :param _builtins.str status: The status of the Vpc Endpoint Linked Vpc. Valid Values: `CREATING`, `RUNNING`.
-        :param _builtins.str vpc_id: The ID of the VPC.
-        :param _builtins.str vswitch_id: The ID of the vSwitch.
+        :param _builtins.str vpc_id: (String) The ID of the VPC.
+        :param _builtins.str vswitch_id: (String) The ID of the vSwitch.
         """
         pulumi.set(__self__, "default_access", default_access)
         pulumi.set(__self__, "id", id)
@@ -1797,7 +1912,7 @@ class GetVpcEndpointLinkedVpcsVpcEndpointLinkedVpcResult(dict):
     @pulumi.getter(name="defaultAccess")
     def default_access(self) -> _builtins.bool:
         """
-        Indicates whether the default policy is used to access the instance.
+        (Bool) Indicates whether the default policy is used to access the instance.
         """
         return pulumi.get(self, "default_access")
 
@@ -1805,7 +1920,7 @@ class GetVpcEndpointLinkedVpcsVpcEndpointLinkedVpcResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Vpc Endpoint Linked Vpc. It formats as `<instance_id>:<vpc_id>:<vswitch_id>:<module_name>`.
+        (String) The ID of the Vpc Endpoint Linked Vpc. It formats as `<instance_id>:<vpc_id>:<vswitch_id>:<module_name>`.
         """
         return pulumi.get(self, "id")
 
@@ -1821,7 +1936,7 @@ class GetVpcEndpointLinkedVpcsVpcEndpointLinkedVpcResult(dict):
     @pulumi.getter
     def ip(self) -> _builtins.str:
         """
-        IP address.
+        (String) IP address.
         """
         return pulumi.get(self, "ip")
 
@@ -1847,7 +1962,7 @@ class GetVpcEndpointLinkedVpcsVpcEndpointLinkedVpcResult(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        The ID of the VPC.
+        (String) The ID of the VPC.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -1855,7 +1970,7 @@ class GetVpcEndpointLinkedVpcsVpcEndpointLinkedVpcResult(dict):
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> _builtins.str:
         """
-        The ID of the vSwitch.
+        (String) The ID of the vSwitch.
         """
         return pulumi.get(self, "vswitch_id")
 

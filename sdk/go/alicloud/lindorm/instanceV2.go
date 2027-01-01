@@ -130,6 +130,7 @@ type InstanceV2 struct {
 	// Deployment Scenario
 	//
 	// Enumeration value:
+	//
 	// - **1.0**: Single Zone
 	// - **2.0**: Multi-AZ Basic Edition
 	// - **3.0**: Multi-AZ High Availability Edition
@@ -153,6 +154,7 @@ type InstanceV2 struct {
 	// Cloud storage type, the sales page storage type supports cloud storage and local sites. If you select cloud storage, this parameter is required.
 	//
 	// Enumeration value:
+	//
 	// - `StandardStorage`: Standard cloud storage
 	// - **Performance storage**: Performance-based cloud storage
 	// - **Capacity Storage**: Capacity-based cloud storage
@@ -170,10 +172,13 @@ type InstanceV2 struct {
 	// Resource attribute fields representing payment types
 	//
 	// Enumeration value:
+	//
 	// - `PREPAY`: Prepaid mode
 	// - `POSTPAY`: Postpay mode
 	PaymentType pulumi.StringOutput `pulumi:"paymentType"`
-	// Purchase duration unit: Month, Year
+	// Purchase duration unit. Supported values:
+	// - `Month`: Month.
+	// - `Year`: Year.
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	PricingCycle pulumi.StringPtrOutput `pulumi:"pricingCycle"`
@@ -181,7 +186,7 @@ type InstanceV2 struct {
 	PrimaryVswitchId pulumi.StringPtrOutput `pulumi:"primaryVswitchId"`
 	// Primary zone ZoneID
 	PrimaryZoneId pulumi.StringPtrOutput `pulumi:"primaryZoneId"`
-	// The region ID of the resource
+	// (String) The region ID of the resource
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
 	// Standby zone VswitchId
 	StandbyVswitchId pulumi.StringPtrOutput `pulumi:"standbyVswitchId"`
@@ -255,6 +260,7 @@ type instanceV2State struct {
 	// Deployment Scenario
 	//
 	// Enumeration value:
+	//
 	// - **1.0**: Single Zone
 	// - **2.0**: Multi-AZ Basic Edition
 	// - **3.0**: Multi-AZ High Availability Edition
@@ -278,6 +284,7 @@ type instanceV2State struct {
 	// Cloud storage type, the sales page storage type supports cloud storage and local sites. If you select cloud storage, this parameter is required.
 	//
 	// Enumeration value:
+	//
 	// - `StandardStorage`: Standard cloud storage
 	// - **Performance storage**: Performance-based cloud storage
 	// - **Capacity Storage**: Capacity-based cloud storage
@@ -295,10 +302,13 @@ type instanceV2State struct {
 	// Resource attribute fields representing payment types
 	//
 	// Enumeration value:
+	//
 	// - `PREPAY`: Prepaid mode
 	// - `POSTPAY`: Postpay mode
 	PaymentType *string `pulumi:"paymentType"`
-	// Purchase duration unit: Month, Year
+	// Purchase duration unit. Supported values:
+	// - `Month`: Month.
+	// - `Year`: Year.
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	PricingCycle *string `pulumi:"pricingCycle"`
@@ -306,7 +316,7 @@ type instanceV2State struct {
 	PrimaryVswitchId *string `pulumi:"primaryVswitchId"`
 	// Primary zone ZoneID
 	PrimaryZoneId *string `pulumi:"primaryZoneId"`
-	// The region ID of the resource
+	// (String) The region ID of the resource
 	RegionId *string `pulumi:"regionId"`
 	// Standby zone VswitchId
 	StandbyVswitchId *string `pulumi:"standbyVswitchId"`
@@ -330,6 +340,7 @@ type InstanceV2State struct {
 	// Deployment Scenario
 	//
 	// Enumeration value:
+	//
 	// - **1.0**: Single Zone
 	// - **2.0**: Multi-AZ Basic Edition
 	// - **3.0**: Multi-AZ High Availability Edition
@@ -353,6 +364,7 @@ type InstanceV2State struct {
 	// Cloud storage type, the sales page storage type supports cloud storage and local sites. If you select cloud storage, this parameter is required.
 	//
 	// Enumeration value:
+	//
 	// - `StandardStorage`: Standard cloud storage
 	// - **Performance storage**: Performance-based cloud storage
 	// - **Capacity Storage**: Capacity-based cloud storage
@@ -370,10 +382,13 @@ type InstanceV2State struct {
 	// Resource attribute fields representing payment types
 	//
 	// Enumeration value:
+	//
 	// - `PREPAY`: Prepaid mode
 	// - `POSTPAY`: Postpay mode
 	PaymentType pulumi.StringPtrInput
-	// Purchase duration unit: Month, Year
+	// Purchase duration unit. Supported values:
+	// - `Month`: Month.
+	// - `Year`: Year.
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	PricingCycle pulumi.StringPtrInput
@@ -381,7 +396,7 @@ type InstanceV2State struct {
 	PrimaryVswitchId pulumi.StringPtrInput
 	// Primary zone ZoneID
 	PrimaryZoneId pulumi.StringPtrInput
-	// The region ID of the resource
+	// (String) The region ID of the resource
 	RegionId pulumi.StringPtrInput
 	// Standby zone VswitchId
 	StandbyVswitchId pulumi.StringPtrInput
@@ -415,6 +430,7 @@ type instanceV2Args struct {
 	// Deployment Scenario
 	//
 	// Enumeration value:
+	//
 	// - **1.0**: Single Zone
 	// - **2.0**: Multi-AZ Basic Edition
 	// - **3.0**: Multi-AZ High Availability Edition
@@ -438,6 +454,7 @@ type instanceV2Args struct {
 	// Cloud storage type, the sales page storage type supports cloud storage and local sites. If you select cloud storage, this parameter is required.
 	//
 	// Enumeration value:
+	//
 	// - `StandardStorage`: Standard cloud storage
 	// - **Performance storage**: Performance-based cloud storage
 	// - **Capacity Storage**: Capacity-based cloud storage
@@ -455,10 +472,13 @@ type instanceV2Args struct {
 	// Resource attribute fields representing payment types
 	//
 	// Enumeration value:
+	//
 	// - `PREPAY`: Prepaid mode
 	// - `POSTPAY`: Postpay mode
 	PaymentType string `pulumi:"paymentType"`
-	// Purchase duration unit: Month, Year
+	// Purchase duration unit. Supported values:
+	// - `Month`: Month.
+	// - `Year`: Year.
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	PricingCycle *string `pulumi:"pricingCycle"`
@@ -489,6 +509,7 @@ type InstanceV2Args struct {
 	// Deployment Scenario
 	//
 	// Enumeration value:
+	//
 	// - **1.0**: Single Zone
 	// - **2.0**: Multi-AZ Basic Edition
 	// - **3.0**: Multi-AZ High Availability Edition
@@ -512,6 +533,7 @@ type InstanceV2Args struct {
 	// Cloud storage type, the sales page storage type supports cloud storage and local sites. If you select cloud storage, this parameter is required.
 	//
 	// Enumeration value:
+	//
 	// - `StandardStorage`: Standard cloud storage
 	// - **Performance storage**: Performance-based cloud storage
 	// - **Capacity Storage**: Capacity-based cloud storage
@@ -529,10 +551,13 @@ type InstanceV2Args struct {
 	// Resource attribute fields representing payment types
 	//
 	// Enumeration value:
+	//
 	// - `PREPAY`: Prepaid mode
 	// - `POSTPAY`: Postpay mode
 	PaymentType pulumi.StringInput
-	// Purchase duration unit: Month, Year
+	// Purchase duration unit. Supported values:
+	// - `Month`: Month.
+	// - `Year`: Year.
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	PricingCycle pulumi.StringPtrInput
@@ -654,6 +679,7 @@ func (o InstanceV2Output) ArbiterZoneId() pulumi.StringPtrOutput {
 // Deployment Scenario
 //
 // Enumeration value:
+//
 // - **1.0**: Single Zone
 // - **2.0**: Multi-AZ Basic Edition
 // - **3.0**: Multi-AZ High Availability Edition
@@ -689,6 +715,7 @@ func (o InstanceV2Output) CloudStorageSize() pulumi.IntPtrOutput {
 // Cloud storage type, the sales page storage type supports cloud storage and local sites. If you select cloud storage, this parameter is required.
 //
 // Enumeration value:
+//
 // - `StandardStorage`: Standard cloud storage
 // - **Performance storage**: Performance-based cloud storage
 // - **Capacity Storage**: Capacity-based cloud storage
@@ -721,13 +748,16 @@ func (o InstanceV2Output) InstanceAlias() pulumi.StringOutput {
 // Resource attribute fields representing payment types
 //
 // Enumeration value:
+//
 // - `PREPAY`: Prepaid mode
 // - `POSTPAY`: Postpay mode
 func (o InstanceV2Output) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v *InstanceV2) pulumi.StringOutput { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// Purchase duration unit: Month, Year
+// Purchase duration unit. Supported values:
+// - `Month`: Month.
+// - `Year`: Year.
 //
 // > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 func (o InstanceV2Output) PricingCycle() pulumi.StringPtrOutput {
@@ -744,7 +774,7 @@ func (o InstanceV2Output) PrimaryZoneId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *InstanceV2) pulumi.StringPtrOutput { return v.PrimaryZoneId }).(pulumi.StringPtrOutput)
 }
 
-// The region ID of the resource
+// (String) The region ID of the resource
 func (o InstanceV2Output) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *InstanceV2) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }

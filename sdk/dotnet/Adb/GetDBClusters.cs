@@ -160,7 +160,7 @@ namespace Pulumi.AliCloud.Adb
         public string? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The status of the resource.
+        /// The status of the resource. Valid values: `ClassChanging`, `Creating`, `Deleting`, `NetAddressCreating`, `NetAddressDeleting`, `Preparing`, `Restoring`, `Running`.
         /// </summary>
         [Input("status")]
         public string? Status { get; set; }
@@ -234,7 +234,7 @@ namespace Pulumi.AliCloud.Adb
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The status of the resource.
+        /// The status of the resource. Valid values: `ClassChanging`, `Creating`, `Deleting`, `NetAddressCreating`, `NetAddressDeleting`, `Preparing`, `Restoring`, `Running`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -262,16 +262,16 @@ namespace Pulumi.AliCloud.Adb
     public sealed class GetDBClustersResult
     {
         /// <summary>
-        /// A list of Adb Db Clusters. Each element contains the following attributes:
+        /// A list of Adb Db Clusters.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDBClustersClusterResult> Clusters;
         /// <summary>
-        /// The description of DBCluster.
+        /// (String) The description of DBCluster.
         /// </summary>
         public readonly string? Description;
         public readonly string? DescriptionRegex;
         /// <summary>
-        /// A list of DBCluster descriptions.
+        /// (List) A list of DBCluster descriptions.
         /// </summary>
         public readonly ImmutableArray<string> Descriptions;
         public readonly bool? EnableDetails;
@@ -284,15 +284,15 @@ namespace Pulumi.AliCloud.Adb
         public readonly int? PageNumber;
         public readonly int? PageSize;
         /// <summary>
-        /// The ID of the resource group.
+        /// (String) The ID of the resource group.
         /// </summary>
         public readonly string? ResourceGroupId;
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// The tags of the resource.
+        /// (Map) The tags of the resource.
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
         public readonly int TotalCount;

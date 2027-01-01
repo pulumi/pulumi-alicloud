@@ -18,7 +18,7 @@ namespace Pulumi.AliCloud.Dfs.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetZonesZoneOptionResult> Options;
         /// <summary>
-        /// The zone ID.
+        /// (String) The zone ID.
         /// </summary>
         public readonly string ZoneId;
 

@@ -115,7 +115,7 @@ namespace Pulumi.AliCloud.Wafv3
         public Output<string?> DefenseOrigin { get; private set; } = null!;
 
         /// <summary>
-        /// The WAF protection scenario to be created.
+        /// The WAF protection scenario to be created. Valid values: `IpBlacklist`, `CustomAcl`, `Whitelist`, `RegionBlock`, `Cc`, `Tamperproof`, `Dlp`, `SpikeThrottle`, `AccountIdentifier`, `WafBase`, `WafCodec`.
         /// 
         /// When the protection rule type `DefenseType` is set to `Template`, the value is as follows:
         /// </summary>
@@ -129,7 +129,7 @@ namespace Pulumi.AliCloud.Wafv3
         public Output<string> DefenseType { get; private set; } = null!;
 
         /// <summary>
-        /// The modification time of the protection rule.
+        /// (String) The modification time of the protection rule.
         /// </summary>
         [Output("gmtModified")]
         public Output<string> GmtModified { get; private set; } = null!;
@@ -149,7 +149,7 @@ namespace Pulumi.AliCloud.Wafv3
         public Output<string> Resource { get; private set; } = null!;
 
         /// <summary>
-        /// The protection rule ID.
+        /// (Int) The protection rule ID.
         /// </summary>
         [Output("ruleId")]
         public Output<int> RuleId { get; private set; } = null!;
@@ -234,7 +234,7 @@ namespace Pulumi.AliCloud.Wafv3
         public Input<string>? DefenseOrigin { get; set; }
 
         /// <summary>
-        /// The WAF protection scenario to be created.
+        /// The WAF protection scenario to be created. Valid values: `IpBlacklist`, `CustomAcl`, `Whitelist`, `RegionBlock`, `Cc`, `Tamperproof`, `Dlp`, `SpikeThrottle`, `AccountIdentifier`, `WafBase`, `WafCodec`.
         /// 
         /// When the protection rule type `DefenseType` is set to `Template`, the value is as follows:
         /// </summary>
@@ -303,7 +303,7 @@ namespace Pulumi.AliCloud.Wafv3
         public Input<string>? DefenseOrigin { get; set; }
 
         /// <summary>
-        /// The WAF protection scenario to be created.
+        /// The WAF protection scenario to be created. Valid values: `IpBlacklist`, `CustomAcl`, `Whitelist`, `RegionBlock`, `Cc`, `Tamperproof`, `Dlp`, `SpikeThrottle`, `AccountIdentifier`, `WafBase`, `WafCodec`.
         /// 
         /// When the protection rule type `DefenseType` is set to `Template`, the value is as follows:
         /// </summary>
@@ -317,7 +317,7 @@ namespace Pulumi.AliCloud.Wafv3
         public Input<string>? DefenseType { get; set; }
 
         /// <summary>
-        /// The modification time of the protection rule.
+        /// (String) The modification time of the protection rule.
         /// </summary>
         [Input("gmtModified")]
         public Input<string>? GmtModified { get; set; }
@@ -337,7 +337,7 @@ namespace Pulumi.AliCloud.Wafv3
         public Input<string>? Resource { get; set; }
 
         /// <summary>
-        /// The protection rule ID.
+        /// (Int) The protection rule ID.
         /// </summary>
         [Input("ruleId")]
         public Input<int>? RuleId { get; set; }

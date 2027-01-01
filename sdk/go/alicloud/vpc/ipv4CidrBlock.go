@@ -75,7 +75,7 @@ type Ipv4CidrBlock struct {
 
 	// The ID of the IP Address Manager (IPAM) pool that contains IPv4 addresses.
 	Ipv4IpamPoolId pulumi.StringPtrOutput `pulumi:"ipv4IpamPoolId"`
-	// The ID of the region where the VPC resides.
+	// (String) The ID of the region where the VPC resides.
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
 	// Additional network segment information.
 	SecondaryCidrBlock pulumi.StringOutput `pulumi:"secondaryCidrBlock"`
@@ -122,7 +122,7 @@ func GetIpv4CidrBlock(ctx *pulumi.Context,
 type ipv4CidrBlockState struct {
 	// The ID of the IP Address Manager (IPAM) pool that contains IPv4 addresses.
 	Ipv4IpamPoolId *string `pulumi:"ipv4IpamPoolId"`
-	// The ID of the region where the VPC resides.
+	// (String) The ID of the region where the VPC resides.
 	RegionId *string `pulumi:"regionId"`
 	// Additional network segment information.
 	SecondaryCidrBlock *string `pulumi:"secondaryCidrBlock"`
@@ -137,7 +137,7 @@ type ipv4CidrBlockState struct {
 type Ipv4CidrBlockState struct {
 	// The ID of the IP Address Manager (IPAM) pool that contains IPv4 addresses.
 	Ipv4IpamPoolId pulumi.StringPtrInput
-	// The ID of the region where the VPC resides.
+	// (String) The ID of the region where the VPC resides.
 	RegionId pulumi.StringPtrInput
 	// Additional network segment information.
 	SecondaryCidrBlock pulumi.StringPtrInput
@@ -278,7 +278,7 @@ func (o Ipv4CidrBlockOutput) Ipv4IpamPoolId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Ipv4CidrBlock) pulumi.StringPtrOutput { return v.Ipv4IpamPoolId }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the region where the VPC resides.
+// (String) The ID of the region where the VPC resides.
 func (o Ipv4CidrBlockOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Ipv4CidrBlock) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }

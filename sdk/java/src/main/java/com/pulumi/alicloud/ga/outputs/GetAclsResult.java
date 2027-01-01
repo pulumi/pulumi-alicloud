@@ -16,12 +16,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetAclsResult {
     /**
-     * @return The name of the acl.
+     * @return (String) The name of the acl.
      * 
      */
     private @Nullable String aclName;
     /**
-     * @return A list of Ga Acls. Each element contains the following attributes:
+     * @return A list of Ga Acls.
      * 
      */
     private List<GetAclsAcl> acls;
@@ -34,27 +34,27 @@ public final class GetAclsResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Acl names.
+     * @return (List) A list of Acl names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     private @Nullable String status;
 
     private GetAclsResult() {}
     /**
-     * @return The name of the acl.
+     * @return (String) The name of the acl.
      * 
      */
     public Optional<String> aclName() {
         return Optional.ofNullable(this.aclName);
     }
     /**
-     * @return A list of Ga Acls. Each element contains the following attributes:
+     * @return A list of Ga Acls.
      * 
      */
     public List<GetAclsAcl> acls() {
@@ -77,7 +77,7 @@ public final class GetAclsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Acl names.
+     * @return (List) A list of Acl names.
      * 
      */
     public List<String> names() {
@@ -87,7 +87,7 @@ public final class GetAclsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Optional<String> status() {

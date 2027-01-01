@@ -63,14 +63,14 @@ public final class DynamicTagGroupState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The status of the Dynamic Tag Group.
+     * (String) The status of the Dynamic Tag Group.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the Dynamic Tag Group.
+     * @return (String) The status of the Dynamic Tag Group.
      * 
      */
     public Optional<Output<String>> status() {
@@ -220,7 +220,7 @@ public final class DynamicTagGroupState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param status The status of the Dynamic Tag Group.
+         * @param status (String) The status of the Dynamic Tag Group.
          * 
          * @return builder
          * 
@@ -231,7 +231,7 @@ public final class DynamicTagGroupState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param status The status of the Dynamic Tag Group.
+         * @param status (String) The status of the Dynamic Tag Group.
          * 
          * @return builder
          * 

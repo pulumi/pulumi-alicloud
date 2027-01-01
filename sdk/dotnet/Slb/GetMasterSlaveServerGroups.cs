@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Slb
         /// <summary>
         /// This data source provides the master slave server groups related to a server load balancer.
         /// 
-        /// &gt; **NOTE:** Available in 1.54.0+
+        /// &gt; **NOTE:** Available since v1.54.0.
         /// </summary>
         public static Task<GetMasterSlaveServerGroupsResult> InvokeAsync(GetMasterSlaveServerGroupsArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetMasterSlaveServerGroupsResult>("alicloud:slb/getMasterSlaveServerGroups:getMasterSlaveServerGroups", args ?? new GetMasterSlaveServerGroupsArgs(), options.WithDefaults());
@@ -22,7 +22,7 @@ namespace Pulumi.AliCloud.Slb
         /// <summary>
         /// This data source provides the master slave server groups related to a server load balancer.
         /// 
-        /// &gt; **NOTE:** Available in 1.54.0+
+        /// &gt; **NOTE:** Available since v1.54.0.
         /// </summary>
         public static Output<GetMasterSlaveServerGroupsResult> Invoke(GetMasterSlaveServerGroupsInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetMasterSlaveServerGroupsResult>("alicloud:slb/getMasterSlaveServerGroups:getMasterSlaveServerGroups", args ?? new GetMasterSlaveServerGroupsInvokeArgs(), options.WithDefaults());
@@ -30,7 +30,7 @@ namespace Pulumi.AliCloud.Slb
         /// <summary>
         /// This data source provides the master slave server groups related to a server load balancer.
         /// 
-        /// &gt; **NOTE:** Available in 1.54.0+
+        /// &gt; **NOTE:** Available since v1.54.0.
         /// </summary>
         public static Output<GetMasterSlaveServerGroupsResult> Invoke(GetMasterSlaveServerGroupsInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetMasterSlaveServerGroupsResult>("alicloud:slb/getMasterSlaveServerGroups:getMasterSlaveServerGroups", args ?? new GetMasterSlaveServerGroupsInvokeArgs(), options.WithDefaults());
@@ -118,7 +118,7 @@ namespace Pulumi.AliCloud.Slb
     public sealed class GetMasterSlaveServerGroupsResult
     {
         /// <summary>
-        /// A list of SLB master slave server groups. Each element contains the following attributes:
+        /// A list of SLB master slave server groups.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetMasterSlaveServerGroupsGroupResult> Groups;
         /// <summary>
@@ -126,13 +126,13 @@ namespace Pulumi.AliCloud.Slb
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of SLB master slave server groups IDs.
+        /// (List) A list of SLB master slave server groups IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string LoadBalancerId;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of SLB master slave server groups names.
+        /// (List) A list of SLB master slave server groups names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;

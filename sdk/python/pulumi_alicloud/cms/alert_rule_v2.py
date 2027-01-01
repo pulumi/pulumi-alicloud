@@ -31,7 +31,9 @@ class AlertRuleV2Args:
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  notify_config: pulumi.Input[Optional['AlertRuleV2NotifyConfigArgs']] = None,
+                 observe_resource_config: pulumi.Input[Optional['AlertRuleV2ObserveResourceConfigArgs']] = None,
                  query_config: pulumi.Input[Optional['AlertRuleV2QueryConfigArgs']] = None,
+                 rca_config: pulumi.Input[Optional['AlertRuleV2RcaConfigArgs']] = None,
                  schedule_config: pulumi.Input[Optional['AlertRuleV2ScheduleConfigArgs']] = None,
                  workspace: pulumi.Input[Optional[_builtins.str]] = None):
         """
@@ -41,15 +43,17 @@ class AlertRuleV2Args:
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] annotations: Annotations.
         :param pulumi.Input['AlertRuleV2ArmsIntegrationConfigArgs'] arms_integration_config: ARMS integration configuration. See `arms_integration_config` below.
         :param pulumi.Input['AlertRuleV2ConditionConfigArgs'] condition_config: Unified alert condition configuration. See `condition_config` below.
-        :param pulumi.Input[_builtins.str] content_template: The alert content template.
+        :param pulumi.Input[_builtins.str] content_template: The alert content template. The template is plain text that may reference alert fields through `${...}` placeholders resolved when the alert fires, for example `umodel test alert on ${metric}`.
         :param pulumi.Input['AlertRuleV2DatasourceConfigArgs'] datasource_config: Unified data source configuration. See `datasource_config` below.
         :param pulumi.Input[_builtins.str] display_name: The display name of the alert rule.
         :param pulumi.Input[_builtins.bool] enabled: Specifies whether the alert rule is enabled.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Labels.
         :param pulumi.Input['AlertRuleV2NotifyConfigArgs'] notify_config: Unified notification configuration. See `notify_config` below.
+        :param pulumi.Input['AlertRuleV2ObserveResourceConfigArgs'] observe_resource_config: Observable resource configuration. See `observe_resource_config` below.
         :param pulumi.Input['AlertRuleV2QueryConfigArgs'] query_config: Unified query configuration. See `query_config` below.
+        :param pulumi.Input['AlertRuleV2RcaConfigArgs'] rca_config: RCA configuration. See `rca_config` below.
         :param pulumi.Input['AlertRuleV2ScheduleConfigArgs'] schedule_config: Unified scheduling configuration. See `schedule_config` below.
-        :param pulumi.Input[_builtins.str] workspace: Workspace.
+        :param pulumi.Input[_builtins.str] workspace: Workspace. The example creates and references a CloudMonitor workspace.
         """
         if action_integration_config is not None:
             pulumi.set(__self__, "action_integration_config", action_integration_config)
@@ -71,8 +75,12 @@ class AlertRuleV2Args:
             pulumi.set(__self__, "labels", labels)
         if notify_config is not None:
             pulumi.set(__self__, "notify_config", notify_config)
+        if observe_resource_config is not None:
+            pulumi.set(__self__, "observe_resource_config", observe_resource_config)
         if query_config is not None:
             pulumi.set(__self__, "query_config", query_config)
+        if rca_config is not None:
+            pulumi.set(__self__, "rca_config", rca_config)
         if schedule_config is not None:
             pulumi.set(__self__, "schedule_config", schedule_config)
         if workspace is not None:
@@ -130,7 +138,7 @@ class AlertRuleV2Args:
     @pulumi.getter(name="contentTemplate")
     def content_template(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The alert content template.
+        The alert content template. The template is plain text that may reference alert fields through `${...}` placeholders resolved when the alert fires, for example `umodel test alert on ${metric}`.
         """
         return pulumi.get(self, "content_template")
 
@@ -199,6 +207,18 @@ class AlertRuleV2Args:
         pulumi.set(self, "notify_config", value)
 
     @_builtins.property
+    @pulumi.getter(name="observeResourceConfig")
+    def observe_resource_config(self) -> pulumi.Input[Optional['AlertRuleV2ObserveResourceConfigArgs']]:
+        """
+        Observable resource configuration. See `observe_resource_config` below.
+        """
+        return pulumi.get(self, "observe_resource_config")
+
+    @observe_resource_config.setter
+    def observe_resource_config(self, value: pulumi.Input[Optional['AlertRuleV2ObserveResourceConfigArgs']]):
+        pulumi.set(self, "observe_resource_config", value)
+
+    @_builtins.property
     @pulumi.getter(name="queryConfig")
     def query_config(self) -> pulumi.Input[Optional['AlertRuleV2QueryConfigArgs']]:
         """
@@ -209,6 +229,18 @@ class AlertRuleV2Args:
     @query_config.setter
     def query_config(self, value: pulumi.Input[Optional['AlertRuleV2QueryConfigArgs']]):
         pulumi.set(self, "query_config", value)
+
+    @_builtins.property
+    @pulumi.getter(name="rcaConfig")
+    def rca_config(self) -> pulumi.Input[Optional['AlertRuleV2RcaConfigArgs']]:
+        """
+        RCA configuration. See `rca_config` below.
+        """
+        return pulumi.get(self, "rca_config")
+
+    @rca_config.setter
+    def rca_config(self, value: pulumi.Input[Optional['AlertRuleV2RcaConfigArgs']]):
+        pulumi.set(self, "rca_config", value)
 
     @_builtins.property
     @pulumi.getter(name="scheduleConfig")
@@ -226,7 +258,7 @@ class AlertRuleV2Args:
     @pulumi.getter
     def workspace(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Workspace.
+        Workspace. The example creates and references a CloudMonitor workspace.
         """
         return pulumi.get(self, "workspace")
 
@@ -252,10 +284,12 @@ class _AlertRuleV2State:
                  labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  notify_config: pulumi.Input[Optional['AlertRuleV2NotifyConfigArgs']] = None,
                  notify_strategy_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 observe_resource_config: pulumi.Input[Optional['AlertRuleV2ObserveResourceConfigArgs']] = None,
                  observe_resource_global_scope: pulumi.Input[Optional[_builtins.bool]] = None,
                  observe_resource_type: pulumi.Input[Optional[_builtins.str]] = None,
                  partition_key: pulumi.Input[Optional[_builtins.str]] = None,
                  query_config: pulumi.Input[Optional['AlertRuleV2QueryConfigArgs']] = None,
+                 rca_config: pulumi.Input[Optional['AlertRuleV2RcaConfigArgs']] = None,
                  schedule_config: pulumi.Input[Optional['AlertRuleV2ScheduleConfigArgs']] = None,
                  severity_levels: pulumi.Input[Optional[_builtins.str]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None,
@@ -265,28 +299,30 @@ class _AlertRuleV2State:
         Input properties used for looking up and filtering AlertRuleV2 resources.
 
         :param pulumi.Input['AlertRuleV2ActionIntegrationConfigArgs'] action_integration_config: Action integration configuration. See `action_integration_config` below.
-        :param pulumi.Input[_builtins.str] alert_rule_v2_id: The unique identifier of the alert rule, mapped to a UUID (system-generated).
+        :param pulumi.Input[_builtins.str] alert_rule_v2_id: (Computed, String) The unique identifier of the alert rule, mapped to a UUID (system-generated).
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] annotations: Annotations.
         :param pulumi.Input['AlertRuleV2ArmsIntegrationConfigArgs'] arms_integration_config: ARMS integration configuration. See `arms_integration_config` below.
         :param pulumi.Input['AlertRuleV2ConditionConfigArgs'] condition_config: Unified alert condition configuration. See `condition_config` below.
-        :param pulumi.Input[_builtins.str] content_template: The alert content template.
-        :param pulumi.Input[_builtins.str] created_at: Creation time (read-only), in ISO 8601 format.
+        :param pulumi.Input[_builtins.str] content_template: The alert content template. The template is plain text that may reference alert fields through `${...}` placeholders resolved when the alert fires, for example `umodel test alert on ${metric}`.
+        :param pulumi.Input[_builtins.str] created_at: (String) Creation time (read-only), in ISO 8601 format.
         :param pulumi.Input['AlertRuleV2DatasourceConfigArgs'] datasource_config: Unified data source configuration. See `datasource_config` below.
-        :param pulumi.Input[_builtins.str] datasource_type: Data source type (read-only, derived).
+        :param pulumi.Input[_builtins.str] datasource_type: (String) Data source type (read-only, derived).
         :param pulumi.Input[_builtins.str] display_name: The display name of the alert rule.
         :param pulumi.Input[_builtins.bool] enabled: Specifies whether the alert rule is enabled.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Labels.
         :param pulumi.Input['AlertRuleV2NotifyConfigArgs'] notify_config: Unified notification configuration. See `notify_config` below.
-        :param pulumi.Input[_builtins.str] notify_strategy_id: Notification policy ID (read-only, derived).
-        :param pulumi.Input[_builtins.bool] observe_resource_global_scope: Indicates whether the rule applies to all resources of this resource type (read-only, derived).
-        :param pulumi.Input[_builtins.str] observe_resource_type: Observable resource type (read-only, derived).
-        :param pulumi.Input[_builtins.str] partition_key: The partition key.
+        :param pulumi.Input[_builtins.str] notify_strategy_id: (String) Notification policy ID (read-only, derived).
+        :param pulumi.Input['AlertRuleV2ObserveResourceConfigArgs'] observe_resource_config: Observable resource configuration. See `observe_resource_config` below.
+        :param pulumi.Input[_builtins.bool] observe_resource_global_scope: (Bool) Indicates whether the rule applies to all resources of this resource type (read-only, derived).
+        :param pulumi.Input[_builtins.str] observe_resource_type: (String) Observable resource type (read-only, derived).
+        :param pulumi.Input[_builtins.str] partition_key: (String) The partition key.
         :param pulumi.Input['AlertRuleV2QueryConfigArgs'] query_config: Unified query configuration. See `query_config` below.
+        :param pulumi.Input['AlertRuleV2RcaConfigArgs'] rca_config: RCA configuration. See `rca_config` below.
         :param pulumi.Input['AlertRuleV2ScheduleConfigArgs'] schedule_config: Unified scheduling configuration. See `schedule_config` below.
-        :param pulumi.Input[_builtins.str] severity_levels: The severity levels covered by this rule, separated by commas (read-only derived).
-        :param pulumi.Input[_builtins.str] status: Alert status (read-only).
-        :param pulumi.Input[_builtins.str] updated_at: The update time (read-only), in ISO 8601 format.
-        :param pulumi.Input[_builtins.str] workspace: Workspace.
+        :param pulumi.Input[_builtins.str] severity_levels: (String) The severity levels covered by this rule, separated by commas (read-only derived).
+        :param pulumi.Input[_builtins.str] status: (String) Alert status (read-only).
+        :param pulumi.Input[_builtins.str] updated_at: (String) The update time (read-only), in ISO 8601 format.
+        :param pulumi.Input[_builtins.str] workspace: Workspace. The example creates and references a CloudMonitor workspace.
         """
         if action_integration_config is not None:
             pulumi.set(__self__, "action_integration_config", action_integration_config)
@@ -316,6 +352,8 @@ class _AlertRuleV2State:
             pulumi.set(__self__, "notify_config", notify_config)
         if notify_strategy_id is not None:
             pulumi.set(__self__, "notify_strategy_id", notify_strategy_id)
+        if observe_resource_config is not None:
+            pulumi.set(__self__, "observe_resource_config", observe_resource_config)
         if observe_resource_global_scope is not None:
             pulumi.set(__self__, "observe_resource_global_scope", observe_resource_global_scope)
         if observe_resource_type is not None:
@@ -324,6 +362,8 @@ class _AlertRuleV2State:
             pulumi.set(__self__, "partition_key", partition_key)
         if query_config is not None:
             pulumi.set(__self__, "query_config", query_config)
+        if rca_config is not None:
+            pulumi.set(__self__, "rca_config", rca_config)
         if schedule_config is not None:
             pulumi.set(__self__, "schedule_config", schedule_config)
         if severity_levels is not None:
@@ -351,7 +391,7 @@ class _AlertRuleV2State:
     @pulumi.getter(name="alertRuleV2Id")
     def alert_rule_v2_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The unique identifier of the alert rule, mapped to a UUID (system-generated).
+        (Computed, String) The unique identifier of the alert rule, mapped to a UUID (system-generated).
         """
         return pulumi.get(self, "alert_rule_v2_id")
 
@@ -399,7 +439,7 @@ class _AlertRuleV2State:
     @pulumi.getter(name="contentTemplate")
     def content_template(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The alert content template.
+        The alert content template. The template is plain text that may reference alert fields through `${...}` placeholders resolved when the alert fires, for example `umodel test alert on ${metric}`.
         """
         return pulumi.get(self, "content_template")
 
@@ -411,7 +451,7 @@ class _AlertRuleV2State:
     @pulumi.getter(name="createdAt")
     def created_at(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Creation time (read-only), in ISO 8601 format.
+        (String) Creation time (read-only), in ISO 8601 format.
         """
         return pulumi.get(self, "created_at")
 
@@ -435,7 +475,7 @@ class _AlertRuleV2State:
     @pulumi.getter(name="datasourceType")
     def datasource_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Data source type (read-only, derived).
+        (String) Data source type (read-only, derived).
         """
         return pulumi.get(self, "datasource_type")
 
@@ -495,7 +535,7 @@ class _AlertRuleV2State:
     @pulumi.getter(name="notifyStrategyId")
     def notify_strategy_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Notification policy ID (read-only, derived).
+        (String) Notification policy ID (read-only, derived).
         """
         return pulumi.get(self, "notify_strategy_id")
 
@@ -504,10 +544,22 @@ class _AlertRuleV2State:
         pulumi.set(self, "notify_strategy_id", value)
 
     @_builtins.property
+    @pulumi.getter(name="observeResourceConfig")
+    def observe_resource_config(self) -> pulumi.Input[Optional['AlertRuleV2ObserveResourceConfigArgs']]:
+        """
+        Observable resource configuration. See `observe_resource_config` below.
+        """
+        return pulumi.get(self, "observe_resource_config")
+
+    @observe_resource_config.setter
+    def observe_resource_config(self, value: pulumi.Input[Optional['AlertRuleV2ObserveResourceConfigArgs']]):
+        pulumi.set(self, "observe_resource_config", value)
+
+    @_builtins.property
     @pulumi.getter(name="observeResourceGlobalScope")
     def observe_resource_global_scope(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Indicates whether the rule applies to all resources of this resource type (read-only, derived).
+        (Bool) Indicates whether the rule applies to all resources of this resource type (read-only, derived).
         """
         return pulumi.get(self, "observe_resource_global_scope")
 
@@ -519,7 +571,7 @@ class _AlertRuleV2State:
     @pulumi.getter(name="observeResourceType")
     def observe_resource_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Observable resource type (read-only, derived).
+        (String) Observable resource type (read-only, derived).
         """
         return pulumi.get(self, "observe_resource_type")
 
@@ -531,7 +583,7 @@ class _AlertRuleV2State:
     @pulumi.getter(name="partitionKey")
     def partition_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The partition key.
+        (String) The partition key.
         """
         return pulumi.get(self, "partition_key")
 
@@ -552,6 +604,18 @@ class _AlertRuleV2State:
         pulumi.set(self, "query_config", value)
 
     @_builtins.property
+    @pulumi.getter(name="rcaConfig")
+    def rca_config(self) -> pulumi.Input[Optional['AlertRuleV2RcaConfigArgs']]:
+        """
+        RCA configuration. See `rca_config` below.
+        """
+        return pulumi.get(self, "rca_config")
+
+    @rca_config.setter
+    def rca_config(self, value: pulumi.Input[Optional['AlertRuleV2RcaConfigArgs']]):
+        pulumi.set(self, "rca_config", value)
+
+    @_builtins.property
     @pulumi.getter(name="scheduleConfig")
     def schedule_config(self) -> pulumi.Input[Optional['AlertRuleV2ScheduleConfigArgs']]:
         """
@@ -567,7 +631,7 @@ class _AlertRuleV2State:
     @pulumi.getter(name="severityLevels")
     def severity_levels(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The severity levels covered by this rule, separated by commas (read-only derived).
+        (String) The severity levels covered by this rule, separated by commas (read-only derived).
         """
         return pulumi.get(self, "severity_levels")
 
@@ -579,7 +643,7 @@ class _AlertRuleV2State:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Alert status (read-only).
+        (String) Alert status (read-only).
         """
         return pulumi.get(self, "status")
 
@@ -591,7 +655,7 @@ class _AlertRuleV2State:
     @pulumi.getter(name="updatedAt")
     def updated_at(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The update time (read-only), in ISO 8601 format.
+        (String) The update time (read-only), in ISO 8601 format.
         """
         return pulumi.get(self, "updated_at")
 
@@ -603,7 +667,7 @@ class _AlertRuleV2State:
     @pulumi.getter
     def workspace(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Workspace.
+        Workspace. The example creates and references a CloudMonitor workspace.
         """
         return pulumi.get(self, "workspace")
 
@@ -628,7 +692,9 @@ class AlertRuleV2(pulumi.CustomResource):
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  notify_config: pulumi.Input[Optional[Union['AlertRuleV2NotifyConfigArgs', 'AlertRuleV2NotifyConfigArgsDict', 'outputs.AlertRuleV2NotifyConfig']]] = None,
+                 observe_resource_config: pulumi.Input[Optional[Union['AlertRuleV2ObserveResourceConfigArgs', 'AlertRuleV2ObserveResourceConfigArgsDict', 'outputs.AlertRuleV2ObserveResourceConfig']]] = None,
                  query_config: pulumi.Input[Optional[Union['AlertRuleV2QueryConfigArgs', 'AlertRuleV2QueryConfigArgsDict', 'outputs.AlertRuleV2QueryConfig']]] = None,
+                 rca_config: pulumi.Input[Optional[Union['AlertRuleV2RcaConfigArgs', 'AlertRuleV2RcaConfigArgsDict', 'outputs.AlertRuleV2RcaConfig']]] = None,
                  schedule_config: pulumi.Input[Optional[Union['AlertRuleV2ScheduleConfigArgs', 'AlertRuleV2ScheduleConfigArgsDict', 'outputs.AlertRuleV2ScheduleConfig']]] = None,
                  workspace: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
@@ -641,6 +707,8 @@ class AlertRuleV2(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.285.0.
 
+        > **NOTE:** The newly added fields under `condition_config`, `datasource_config`, `observe_resource_config`, `query_config`, and `rca_config.enable_rca` are replacement fields. Adding or changing them after upgrading the provider plans a destroy and recreate of the alert rule. An unchanged existing configuration does not require a state migration. Review the plan and allow replacement before applying; see Upgrade compatibility.
+
         ## Example Usage
 
         Basic Usage
@@ -652,8 +720,12 @@ class AlertRuleV2(pulumi.CustomResource):
         config = pulumi.Config()
         name = config.get("name")
         if name is None:
-            name = "terraform-example"
-        default = alicloud.cms.AlertRuleV2("default",
+            name = "tf-cms-alert-v2-r"
+        default = alicloud.log.Project("default", project_name=f"{name}-sls")
+        default_workspace = alicloud.cms.Workspace("default",
+            workspace_name=name,
+            sls_project=default.project_name)
+        default_alert_rule_v2 = alicloud.cms.AlertRuleV2("default",
             content_template="umodel example alert on ${metric}",
             schedule_config={
                 "type": "FIXED",
@@ -669,10 +741,12 @@ class AlertRuleV2(pulumi.CustomResource):
                 "enabled": False,
             },
             query_config={
-                "entity_type": "instance",
+                "entity_type": "apm.service",
                 "type": "UMODEL_METRICSET_QUERY",
-                "entity_domain": "ecs",
-                "metric": "CPUUtilization",
+                "entity_domain": "apm",
+                "metric": "request_count",
+                "window_secs": 60,
+                "aggregate": "AVG",
                 "label_filters": [
                     {
                         "operator": "=",
@@ -685,27 +759,47 @@ class AlertRuleV2(pulumi.CustomResource):
                         "name": "env",
                     },
                 ],
-                "metric_set": "acs_ecs_dashboard",
+                "metric_set": "apm.metric.apm.service",
             },
-            display_name="regression-umodel-10",
+            display_name=name,
             enabled=True,
-            notify_config={
-                "type": "DIRECT_NOTIFY",
-                "channels": [{
-                    "type": "GROUP",
-                    "identifiers": ["regression-example"],
-                }],
-            },
+            workspace=default_workspace.id,
             condition_config={
                 "operator": "GT",
                 "type": "UMODEL_METRICSET_CONDITION",
                 "severity": "CRITICAL",
                 "duration_secs": 60,
                 "threshold": float(90),
+            },
+            observe_resource_config={
+                "relation_type": "ALL",
+                "resources": [],
+            },
+            rca_config={
+                "enable_rca": False,
+                "digital_employee_name": "employee-a",
             })
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
+
+        ## Upgrade compatibility
+
+        The following newly added field groups use `ForceNew`. Changing an existing rule by adding or modifying any of these fields replaces that rule. Leaving a valid previous configuration unchanged produces no replacement solely because the provider was upgraded. Older configurations must first satisfy the documented conditional requirements, including `query_config.window_secs` and `aggregate` for UModel metric-set queries, `window_secs`, `log_set`, and `expr` for UModel log-set queries, and the fields required by the selected condition type.
+
+        | Configuration group | Replacement fields |
+        | --- | --- |
+        | `condition_config` | `no_data_alert_severity`, `no_data_alert_level`, `no_data_duration_secs`, `no_data_append_value`, `match_operator`, `match_field`, `match_value`, `count_operator`, `count_threshold`, `alert_count`, `min`, `max`, `sensitivity`, `abs_deviation`, `baseline_period`, `enable_severity_suppression` |
+        | `condition_config.triggers` | `triggers`, `expression_type`, `query_name`, `operator`, `threshold`, `min`, `max`, `logic_operator`, `conditions`, `condition`, `count_condition`, `match_field`, `match_operator`, `match_value`, `count_operator`, `count_threshold`, `duration_secs`, `severity` |
+        | `condition_config.triggers.conditions` | `expression_type`, `query_name`, `operator`, `threshold`, `min`, `max`, `sensitivity`, `abs_deviation`, `baseline_period` |
+        | `datasource_config` | `project`, `stores`, `stores.store`, `stores.store_type` |
+        | `observe_resource_config` | the block itself, `entity_domain`, `entity_type`, `resources`, `relation_type`, `namespace`, `product_category` |
+        | `query_config` | `log_set`, `window_secs`, `offset_secs`, `aggregate`, `group_type`, `group_field_list` |
+        | `query_config.queries` | `queries`, `name`, `expr`, `metric_set`, `metric`, `label_filters`, `label_filters.name`, `label_filters.operator`, `label_filters.value`, `time_unit`, `start`, `end`, `window` |
+        | `query_config.joinings` | `joinings`, `type`, `conditions`, `conditions.lhs_field`, `conditions.rhs_field`, `conditions.operator` |
+        | `rca_config` | `enable_rca` |
+
+        Before applying an upgrade or configuration change, run `pulumi preview` and confirm that the rule's destroy/recreate action is acceptable. Apply the plan only when replacement is intended. Existing state remains in the current schema; no manual state edit is required.
 
         ## Import
 
@@ -722,15 +816,17 @@ class AlertRuleV2(pulumi.CustomResource):
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] annotations: Annotations.
         :param pulumi.Input[Union['AlertRuleV2ArmsIntegrationConfigArgs', 'AlertRuleV2ArmsIntegrationConfigArgsDict', 'outputs.AlertRuleV2ArmsIntegrationConfig']] arms_integration_config: ARMS integration configuration. See `arms_integration_config` below.
         :param pulumi.Input[Union['AlertRuleV2ConditionConfigArgs', 'AlertRuleV2ConditionConfigArgsDict', 'outputs.AlertRuleV2ConditionConfig']] condition_config: Unified alert condition configuration. See `condition_config` below.
-        :param pulumi.Input[_builtins.str] content_template: The alert content template.
+        :param pulumi.Input[_builtins.str] content_template: The alert content template. The template is plain text that may reference alert fields through `${...}` placeholders resolved when the alert fires, for example `umodel test alert on ${metric}`.
         :param pulumi.Input[Union['AlertRuleV2DatasourceConfigArgs', 'AlertRuleV2DatasourceConfigArgsDict', 'outputs.AlertRuleV2DatasourceConfig']] datasource_config: Unified data source configuration. See `datasource_config` below.
         :param pulumi.Input[_builtins.str] display_name: The display name of the alert rule.
         :param pulumi.Input[_builtins.bool] enabled: Specifies whether the alert rule is enabled.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Labels.
         :param pulumi.Input[Union['AlertRuleV2NotifyConfigArgs', 'AlertRuleV2NotifyConfigArgsDict', 'outputs.AlertRuleV2NotifyConfig']] notify_config: Unified notification configuration. See `notify_config` below.
+        :param pulumi.Input[Union['AlertRuleV2ObserveResourceConfigArgs', 'AlertRuleV2ObserveResourceConfigArgsDict', 'outputs.AlertRuleV2ObserveResourceConfig']] observe_resource_config: Observable resource configuration. See `observe_resource_config` below.
         :param pulumi.Input[Union['AlertRuleV2QueryConfigArgs', 'AlertRuleV2QueryConfigArgsDict', 'outputs.AlertRuleV2QueryConfig']] query_config: Unified query configuration. See `query_config` below.
+        :param pulumi.Input[Union['AlertRuleV2RcaConfigArgs', 'AlertRuleV2RcaConfigArgsDict', 'outputs.AlertRuleV2RcaConfig']] rca_config: RCA configuration. See `rca_config` below.
         :param pulumi.Input[Union['AlertRuleV2ScheduleConfigArgs', 'AlertRuleV2ScheduleConfigArgsDict', 'outputs.AlertRuleV2ScheduleConfig']] schedule_config: Unified scheduling configuration. See `schedule_config` below.
-        :param pulumi.Input[_builtins.str] workspace: Workspace.
+        :param pulumi.Input[_builtins.str] workspace: Workspace. The example creates and references a CloudMonitor workspace.
         """
         ...
     @overload
@@ -747,6 +843,8 @@ class AlertRuleV2(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.285.0.
 
+        > **NOTE:** The newly added fields under `condition_config`, `datasource_config`, `observe_resource_config`, `query_config`, and `rca_config.enable_rca` are replacement fields. Adding or changing them after upgrading the provider plans a destroy and recreate of the alert rule. An unchanged existing configuration does not require a state migration. Review the plan and allow replacement before applying; see Upgrade compatibility.
+
         ## Example Usage
 
         Basic Usage
@@ -758,8 +856,12 @@ class AlertRuleV2(pulumi.CustomResource):
         config = pulumi.Config()
         name = config.get("name")
         if name is None:
-            name = "terraform-example"
-        default = alicloud.cms.AlertRuleV2("default",
+            name = "tf-cms-alert-v2-r"
+        default = alicloud.log.Project("default", project_name=f"{name}-sls")
+        default_workspace = alicloud.cms.Workspace("default",
+            workspace_name=name,
+            sls_project=default.project_name)
+        default_alert_rule_v2 = alicloud.cms.AlertRuleV2("default",
             content_template="umodel example alert on ${metric}",
             schedule_config={
                 "type": "FIXED",
@@ -775,10 +877,12 @@ class AlertRuleV2(pulumi.CustomResource):
                 "enabled": False,
             },
             query_config={
-                "entity_type": "instance",
+                "entity_type": "apm.service",
                 "type": "UMODEL_METRICSET_QUERY",
-                "entity_domain": "ecs",
-                "metric": "CPUUtilization",
+                "entity_domain": "apm",
+                "metric": "request_count",
+                "window_secs": 60,
+                "aggregate": "AVG",
                 "label_filters": [
                     {
                         "operator": "=",
@@ -791,27 +895,47 @@ class AlertRuleV2(pulumi.CustomResource):
                         "name": "env",
                     },
                 ],
-                "metric_set": "acs_ecs_dashboard",
+                "metric_set": "apm.metric.apm.service",
             },
-            display_name="regression-umodel-10",
+            display_name=name,
             enabled=True,
-            notify_config={
-                "type": "DIRECT_NOTIFY",
-                "channels": [{
-                    "type": "GROUP",
-                    "identifiers": ["regression-example"],
-                }],
-            },
+            workspace=default_workspace.id,
             condition_config={
                 "operator": "GT",
                 "type": "UMODEL_METRICSET_CONDITION",
                 "severity": "CRITICAL",
                 "duration_secs": 60,
                 "threshold": float(90),
+            },
+            observe_resource_config={
+                "relation_type": "ALL",
+                "resources": [],
+            },
+            rca_config={
+                "enable_rca": False,
+                "digital_employee_name": "employee-a",
             })
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
+
+        ## Upgrade compatibility
+
+        The following newly added field groups use `ForceNew`. Changing an existing rule by adding or modifying any of these fields replaces that rule. Leaving a valid previous configuration unchanged produces no replacement solely because the provider was upgraded. Older configurations must first satisfy the documented conditional requirements, including `query_config.window_secs` and `aggregate` for UModel metric-set queries, `window_secs`, `log_set`, and `expr` for UModel log-set queries, and the fields required by the selected condition type.
+
+        | Configuration group | Replacement fields |
+        | --- | --- |
+        | `condition_config` | `no_data_alert_severity`, `no_data_alert_level`, `no_data_duration_secs`, `no_data_append_value`, `match_operator`, `match_field`, `match_value`, `count_operator`, `count_threshold`, `alert_count`, `min`, `max`, `sensitivity`, `abs_deviation`, `baseline_period`, `enable_severity_suppression` |
+        | `condition_config.triggers` | `triggers`, `expression_type`, `query_name`, `operator`, `threshold`, `min`, `max`, `logic_operator`, `conditions`, `condition`, `count_condition`, `match_field`, `match_operator`, `match_value`, `count_operator`, `count_threshold`, `duration_secs`, `severity` |
+        | `condition_config.triggers.conditions` | `expression_type`, `query_name`, `operator`, `threshold`, `min`, `max`, `sensitivity`, `abs_deviation`, `baseline_period` |
+        | `datasource_config` | `project`, `stores`, `stores.store`, `stores.store_type` |
+        | `observe_resource_config` | the block itself, `entity_domain`, `entity_type`, `resources`, `relation_type`, `namespace`, `product_category` |
+        | `query_config` | `log_set`, `window_secs`, `offset_secs`, `aggregate`, `group_type`, `group_field_list` |
+        | `query_config.queries` | `queries`, `name`, `expr`, `metric_set`, `metric`, `label_filters`, `label_filters.name`, `label_filters.operator`, `label_filters.value`, `time_unit`, `start`, `end`, `window` |
+        | `query_config.joinings` | `joinings`, `type`, `conditions`, `conditions.lhs_field`, `conditions.rhs_field`, `conditions.operator` |
+        | `rca_config` | `enable_rca` |
+
+        Before applying an upgrade or configuration change, run `pulumi preview` and confirm that the rule's destroy/recreate action is acceptable. Apply the plan only when replacement is intended. Existing state remains in the current schema; no manual state edit is required.
 
         ## Import
 
@@ -847,7 +971,9 @@ class AlertRuleV2(pulumi.CustomResource):
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  notify_config: pulumi.Input[Optional[Union['AlertRuleV2NotifyConfigArgs', 'AlertRuleV2NotifyConfigArgsDict', 'outputs.AlertRuleV2NotifyConfig']]] = None,
+                 observe_resource_config: pulumi.Input[Optional[Union['AlertRuleV2ObserveResourceConfigArgs', 'AlertRuleV2ObserveResourceConfigArgsDict', 'outputs.AlertRuleV2ObserveResourceConfig']]] = None,
                  query_config: pulumi.Input[Optional[Union['AlertRuleV2QueryConfigArgs', 'AlertRuleV2QueryConfigArgsDict', 'outputs.AlertRuleV2QueryConfig']]] = None,
+                 rca_config: pulumi.Input[Optional[Union['AlertRuleV2RcaConfigArgs', 'AlertRuleV2RcaConfigArgsDict', 'outputs.AlertRuleV2RcaConfig']]] = None,
                  schedule_config: pulumi.Input[Optional[Union['AlertRuleV2ScheduleConfigArgs', 'AlertRuleV2ScheduleConfigArgsDict', 'outputs.AlertRuleV2ScheduleConfig']]] = None,
                  workspace: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
@@ -869,7 +995,9 @@ class AlertRuleV2(pulumi.CustomResource):
             __props__.__dict__["enabled"] = enabled
             __props__.__dict__["labels"] = labels
             __props__.__dict__["notify_config"] = notify_config
+            __props__.__dict__["observe_resource_config"] = observe_resource_config
             __props__.__dict__["query_config"] = query_config
+            __props__.__dict__["rca_config"] = rca_config
             __props__.__dict__["schedule_config"] = schedule_config
             __props__.__dict__["workspace"] = workspace
             __props__.__dict__["alert_rule_v2_id"] = None
@@ -906,10 +1034,12 @@ class AlertRuleV2(pulumi.CustomResource):
             labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             notify_config: pulumi.Input[Optional[Union['AlertRuleV2NotifyConfigArgs', 'AlertRuleV2NotifyConfigArgsDict', 'outputs.AlertRuleV2NotifyConfig']]] = None,
             notify_strategy_id: pulumi.Input[Optional[_builtins.str]] = None,
+            observe_resource_config: pulumi.Input[Optional[Union['AlertRuleV2ObserveResourceConfigArgs', 'AlertRuleV2ObserveResourceConfigArgsDict', 'outputs.AlertRuleV2ObserveResourceConfig']]] = None,
             observe_resource_global_scope: pulumi.Input[Optional[_builtins.bool]] = None,
             observe_resource_type: pulumi.Input[Optional[_builtins.str]] = None,
             partition_key: pulumi.Input[Optional[_builtins.str]] = None,
             query_config: pulumi.Input[Optional[Union['AlertRuleV2QueryConfigArgs', 'AlertRuleV2QueryConfigArgsDict', 'outputs.AlertRuleV2QueryConfig']]] = None,
+            rca_config: pulumi.Input[Optional[Union['AlertRuleV2RcaConfigArgs', 'AlertRuleV2RcaConfigArgsDict', 'outputs.AlertRuleV2RcaConfig']]] = None,
             schedule_config: pulumi.Input[Optional[Union['AlertRuleV2ScheduleConfigArgs', 'AlertRuleV2ScheduleConfigArgsDict', 'outputs.AlertRuleV2ScheduleConfig']]] = None,
             severity_levels: pulumi.Input[Optional[_builtins.str]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
@@ -923,28 +1053,30 @@ class AlertRuleV2(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union['AlertRuleV2ActionIntegrationConfigArgs', 'AlertRuleV2ActionIntegrationConfigArgsDict', 'outputs.AlertRuleV2ActionIntegrationConfig']] action_integration_config: Action integration configuration. See `action_integration_config` below.
-        :param pulumi.Input[_builtins.str] alert_rule_v2_id: The unique identifier of the alert rule, mapped to a UUID (system-generated).
+        :param pulumi.Input[_builtins.str] alert_rule_v2_id: (Computed, String) The unique identifier of the alert rule, mapped to a UUID (system-generated).
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] annotations: Annotations.
         :param pulumi.Input[Union['AlertRuleV2ArmsIntegrationConfigArgs', 'AlertRuleV2ArmsIntegrationConfigArgsDict', 'outputs.AlertRuleV2ArmsIntegrationConfig']] arms_integration_config: ARMS integration configuration. See `arms_integration_config` below.
         :param pulumi.Input[Union['AlertRuleV2ConditionConfigArgs', 'AlertRuleV2ConditionConfigArgsDict', 'outputs.AlertRuleV2ConditionConfig']] condition_config: Unified alert condition configuration. See `condition_config` below.
-        :param pulumi.Input[_builtins.str] content_template: The alert content template.
-        :param pulumi.Input[_builtins.str] created_at: Creation time (read-only), in ISO 8601 format.
+        :param pulumi.Input[_builtins.str] content_template: The alert content template. The template is plain text that may reference alert fields through `${...}` placeholders resolved when the alert fires, for example `umodel test alert on ${metric}`.
+        :param pulumi.Input[_builtins.str] created_at: (String) Creation time (read-only), in ISO 8601 format.
         :param pulumi.Input[Union['AlertRuleV2DatasourceConfigArgs', 'AlertRuleV2DatasourceConfigArgsDict', 'outputs.AlertRuleV2DatasourceConfig']] datasource_config: Unified data source configuration. See `datasource_config` below.
-        :param pulumi.Input[_builtins.str] datasource_type: Data source type (read-only, derived).
+        :param pulumi.Input[_builtins.str] datasource_type: (String) Data source type (read-only, derived).
         :param pulumi.Input[_builtins.str] display_name: The display name of the alert rule.
         :param pulumi.Input[_builtins.bool] enabled: Specifies whether the alert rule is enabled.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Labels.
         :param pulumi.Input[Union['AlertRuleV2NotifyConfigArgs', 'AlertRuleV2NotifyConfigArgsDict', 'outputs.AlertRuleV2NotifyConfig']] notify_config: Unified notification configuration. See `notify_config` below.
-        :param pulumi.Input[_builtins.str] notify_strategy_id: Notification policy ID (read-only, derived).
-        :param pulumi.Input[_builtins.bool] observe_resource_global_scope: Indicates whether the rule applies to all resources of this resource type (read-only, derived).
-        :param pulumi.Input[_builtins.str] observe_resource_type: Observable resource type (read-only, derived).
-        :param pulumi.Input[_builtins.str] partition_key: The partition key.
+        :param pulumi.Input[_builtins.str] notify_strategy_id: (String) Notification policy ID (read-only, derived).
+        :param pulumi.Input[Union['AlertRuleV2ObserveResourceConfigArgs', 'AlertRuleV2ObserveResourceConfigArgsDict', 'outputs.AlertRuleV2ObserveResourceConfig']] observe_resource_config: Observable resource configuration. See `observe_resource_config` below.
+        :param pulumi.Input[_builtins.bool] observe_resource_global_scope: (Bool) Indicates whether the rule applies to all resources of this resource type (read-only, derived).
+        :param pulumi.Input[_builtins.str] observe_resource_type: (String) Observable resource type (read-only, derived).
+        :param pulumi.Input[_builtins.str] partition_key: (String) The partition key.
         :param pulumi.Input[Union['AlertRuleV2QueryConfigArgs', 'AlertRuleV2QueryConfigArgsDict', 'outputs.AlertRuleV2QueryConfig']] query_config: Unified query configuration. See `query_config` below.
+        :param pulumi.Input[Union['AlertRuleV2RcaConfigArgs', 'AlertRuleV2RcaConfigArgsDict', 'outputs.AlertRuleV2RcaConfig']] rca_config: RCA configuration. See `rca_config` below.
         :param pulumi.Input[Union['AlertRuleV2ScheduleConfigArgs', 'AlertRuleV2ScheduleConfigArgsDict', 'outputs.AlertRuleV2ScheduleConfig']] schedule_config: Unified scheduling configuration. See `schedule_config` below.
-        :param pulumi.Input[_builtins.str] severity_levels: The severity levels covered by this rule, separated by commas (read-only derived).
-        :param pulumi.Input[_builtins.str] status: Alert status (read-only).
-        :param pulumi.Input[_builtins.str] updated_at: The update time (read-only), in ISO 8601 format.
-        :param pulumi.Input[_builtins.str] workspace: Workspace.
+        :param pulumi.Input[_builtins.str] severity_levels: (String) The severity levels covered by this rule, separated by commas (read-only derived).
+        :param pulumi.Input[_builtins.str] status: (String) Alert status (read-only).
+        :param pulumi.Input[_builtins.str] updated_at: (String) The update time (read-only), in ISO 8601 format.
+        :param pulumi.Input[_builtins.str] workspace: Workspace. The example creates and references a CloudMonitor workspace.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -964,10 +1096,12 @@ class AlertRuleV2(pulumi.CustomResource):
         __props__.__dict__["labels"] = labels
         __props__.__dict__["notify_config"] = notify_config
         __props__.__dict__["notify_strategy_id"] = notify_strategy_id
+        __props__.__dict__["observe_resource_config"] = observe_resource_config
         __props__.__dict__["observe_resource_global_scope"] = observe_resource_global_scope
         __props__.__dict__["observe_resource_type"] = observe_resource_type
         __props__.__dict__["partition_key"] = partition_key
         __props__.__dict__["query_config"] = query_config
+        __props__.__dict__["rca_config"] = rca_config
         __props__.__dict__["schedule_config"] = schedule_config
         __props__.__dict__["severity_levels"] = severity_levels
         __props__.__dict__["status"] = status
@@ -992,10 +1126,12 @@ class AlertRuleV2(pulumi.CustomResource):
             labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             notify_config: pulumi.Input[Optional[Union['AlertRuleV2NotifyConfigArgs', 'AlertRuleV2NotifyConfigArgsDict', 'outputs.AlertRuleV2NotifyConfig']]] = None,
             notify_strategy_id: pulumi.Input[Optional[_builtins.str]] = None,
+            observe_resource_config: pulumi.Input[Optional[Union['AlertRuleV2ObserveResourceConfigArgs', 'AlertRuleV2ObserveResourceConfigArgsDict', 'outputs.AlertRuleV2ObserveResourceConfig']]] = None,
             observe_resource_global_scope: pulumi.Input[Optional[_builtins.bool]] = None,
             observe_resource_type: pulumi.Input[Optional[_builtins.str]] = None,
             partition_key: pulumi.Input[Optional[_builtins.str]] = None,
             query_config: pulumi.Input[Optional[Union['AlertRuleV2QueryConfigArgs', 'AlertRuleV2QueryConfigArgsDict', 'outputs.AlertRuleV2QueryConfig']]] = None,
+            rca_config: pulumi.Input[Optional[Union['AlertRuleV2RcaConfigArgs', 'AlertRuleV2RcaConfigArgsDict', 'outputs.AlertRuleV2RcaConfig']]] = None,
             schedule_config: pulumi.Input[Optional[Union['AlertRuleV2ScheduleConfigArgs', 'AlertRuleV2ScheduleConfigArgsDict', 'outputs.AlertRuleV2ScheduleConfig']]] = None,
             severity_levels: pulumi.Input[Optional[_builtins.str]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1016,10 +1152,12 @@ class AlertRuleV2(pulumi.CustomResource):
         __props__["labels"] = labels
         __props__["notifyConfig"] = notify_config
         __props__["notifyStrategyId"] = notify_strategy_id
+        __props__["observeResourceConfig"] = observe_resource_config
         __props__["observeResourceGlobalScope"] = observe_resource_global_scope
         __props__["observeResourceType"] = observe_resource_type
         __props__["partitionKey"] = partition_key
         __props__["queryConfig"] = query_config
+        __props__["rcaConfig"] = rca_config
         __props__["scheduleConfig"] = schedule_config
         __props__["severityLevels"] = severity_levels
         __props__["status"] = status
@@ -1039,7 +1177,7 @@ class AlertRuleV2(pulumi.CustomResource):
     @pulumi.getter(name="alertRuleV2Id")
     def alert_rule_v2_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The unique identifier of the alert rule, mapped to a UUID (system-generated).
+        (Computed, String) The unique identifier of the alert rule, mapped to a UUID (system-generated).
         """
         return pulumi.get(self, "alert_rule_v2_id")
 
@@ -1071,7 +1209,7 @@ class AlertRuleV2(pulumi.CustomResource):
     @pulumi.getter(name="contentTemplate")
     def content_template(self) -> pulumi.Output[_builtins.str]:
         """
-        The alert content template.
+        The alert content template. The template is plain text that may reference alert fields through `${...}` placeholders resolved when the alert fires, for example `umodel test alert on ${metric}`.
         """
         return pulumi.get(self, "content_template")
 
@@ -1079,7 +1217,7 @@ class AlertRuleV2(pulumi.CustomResource):
     @pulumi.getter(name="createdAt")
     def created_at(self) -> pulumi.Output[_builtins.str]:
         """
-        Creation time (read-only), in ISO 8601 format.
+        (String) Creation time (read-only), in ISO 8601 format.
         """
         return pulumi.get(self, "created_at")
 
@@ -1095,7 +1233,7 @@ class AlertRuleV2(pulumi.CustomResource):
     @pulumi.getter(name="datasourceType")
     def datasource_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Data source type (read-only, derived).
+        (String) Data source type (read-only, derived).
         """
         return pulumi.get(self, "datasource_type")
 
@@ -1135,15 +1273,23 @@ class AlertRuleV2(pulumi.CustomResource):
     @pulumi.getter(name="notifyStrategyId")
     def notify_strategy_id(self) -> pulumi.Output[_builtins.str]:
         """
-        Notification policy ID (read-only, derived).
+        (String) Notification policy ID (read-only, derived).
         """
         return pulumi.get(self, "notify_strategy_id")
+
+    @_builtins.property
+    @pulumi.getter(name="observeResourceConfig")
+    def observe_resource_config(self) -> pulumi.Output['outputs.AlertRuleV2ObserveResourceConfig']:
+        """
+        Observable resource configuration. See `observe_resource_config` below.
+        """
+        return pulumi.get(self, "observe_resource_config")
 
     @_builtins.property
     @pulumi.getter(name="observeResourceGlobalScope")
     def observe_resource_global_scope(self) -> pulumi.Output[_builtins.bool]:
         """
-        Indicates whether the rule applies to all resources of this resource type (read-only, derived).
+        (Bool) Indicates whether the rule applies to all resources of this resource type (read-only, derived).
         """
         return pulumi.get(self, "observe_resource_global_scope")
 
@@ -1151,7 +1297,7 @@ class AlertRuleV2(pulumi.CustomResource):
     @pulumi.getter(name="observeResourceType")
     def observe_resource_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Observable resource type (read-only, derived).
+        (String) Observable resource type (read-only, derived).
         """
         return pulumi.get(self, "observe_resource_type")
 
@@ -1159,7 +1305,7 @@ class AlertRuleV2(pulumi.CustomResource):
     @pulumi.getter(name="partitionKey")
     def partition_key(self) -> pulumi.Output[_builtins.str]:
         """
-        The partition key.
+        (String) The partition key.
         """
         return pulumi.get(self, "partition_key")
 
@@ -1170,6 +1316,14 @@ class AlertRuleV2(pulumi.CustomResource):
         Unified query configuration. See `query_config` below.
         """
         return pulumi.get(self, "query_config")
+
+    @_builtins.property
+    @pulumi.getter(name="rcaConfig")
+    def rca_config(self) -> pulumi.Output['outputs.AlertRuleV2RcaConfig']:
+        """
+        RCA configuration. See `rca_config` below.
+        """
+        return pulumi.get(self, "rca_config")
 
     @_builtins.property
     @pulumi.getter(name="scheduleConfig")
@@ -1183,7 +1337,7 @@ class AlertRuleV2(pulumi.CustomResource):
     @pulumi.getter(name="severityLevels")
     def severity_levels(self) -> pulumi.Output[_builtins.str]:
         """
-        The severity levels covered by this rule, separated by commas (read-only derived).
+        (String) The severity levels covered by this rule, separated by commas (read-only derived).
         """
         return pulumi.get(self, "severity_levels")
 
@@ -1191,7 +1345,7 @@ class AlertRuleV2(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Alert status (read-only).
+        (String) Alert status (read-only).
         """
         return pulumi.get(self, "status")
 
@@ -1199,7 +1353,7 @@ class AlertRuleV2(pulumi.CustomResource):
     @pulumi.getter(name="updatedAt")
     def updated_at(self) -> pulumi.Output[_builtins.str]:
         """
-        The update time (read-only), in ISO 8601 format.
+        (String) The update time (read-only), in ISO 8601 format.
         """
         return pulumi.get(self, "updated_at")
 
@@ -1207,7 +1361,7 @@ class AlertRuleV2(pulumi.CustomResource):
     @pulumi.getter
     def workspace(self) -> pulumi.Output[_builtins.str]:
         """
-        Workspace.
+        Workspace. The example creates and references a CloudMonitor workspace.
         """
         return pulumi.get(self, "workspace")
 

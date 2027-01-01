@@ -9,6 +9,10 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the rules associated with a server load balancer listener.
  *
+ * > **NOTE:** Available since v1.15.0.
+ *
+ * > **NOTE:** The `listenerProtocol` argument is only a query filter. The API does not return the listener protocol in rule results, so this data source does not export it.
+ *
  * ## Example Usage
  *
  * ```typescript
@@ -22,7 +26,7 @@ import * as utilities from "../utilities";
  *     availableResourceCreation: "VSwitch",
  * });
  * const defaultNetwork = new alicloud.vpc.Network("default", {
- *     name: name,
+ *     vpcName: name,
  *     cidrBlock: "172.16.0.0/16",
  * });
  * const defaultSwitch = new alicloud.vpc.Switch("default", {
@@ -34,6 +38,7 @@ import * as utilities from "../utilities";
  * const defaultApplicationLoadBalancer = new alicloud.slb.ApplicationLoadBalancer("default", {
  *     loadBalancerName: name,
  *     vswitchId: defaultSwitch.id,
+ *     instanceChargeType: "PayByCLCU",
  * });
  * const defaultListener = new alicloud.slb.Listener("default", {
  *     loadBalancerId: defaultApplicationLoadBalancer.id,
@@ -53,8 +58,8 @@ import * as utilities from "../utilities";
  *     serverGroupId: defaultServerGroup.id,
  * });
  * const sampleDs = alicloud.slb.getRulesOutput({
- *     loadBalancerId: defaultApplicationLoadBalancer.id,
- *     frontendPort: 22,
+ *     loadBalancerId: defaultRule.loadBalancerId,
+ *     frontendPort: defaultRule.frontendPort,
  * });
  * export const firstSlbRuleId = sampleDs.apply(sampleDs => sampleDs.slbRules?.[0]?.id);
  * ```
@@ -64,6 +69,7 @@ export function getRules(args: GetRulesArgs, opts?: pulumi.InvokeOptions): Promi
     return pulumi.runtime.invoke("alicloud:slb/getRules:getRules", {
         "frontendPort": args.frontendPort,
         "ids": args.ids,
+        "listenerProtocol": args.listenerProtocol,
         "loadBalancerId": args.loadBalancerId,
         "nameRegex": args.nameRegex,
         "outputFile": args.outputFile,
@@ -82,6 +88,10 @@ export interface GetRulesArgs {
      * A list of rules IDs to filter results.
      */
     ids?: string[];
+    /**
+     * The protocol of the listener whose rules are queried. Valid values: `tcp`, `udp`, `http`, `https`. This argument is required when the target listener cannot be uniquely selected by `loadBalancerId` and `frontendPort`, which can happen when listeners with different protocols use the same `frontendPort`; otherwise, omitting it preserves the existing behavior. Forwarding rules are supported only on HTTP/HTTPS listeners, so filtering for `tcp` or `udp` returns no rules.
+     */
+    listenerProtocol?: string;
     /**
      * ID of the SLB with listener rules.
      */
@@ -106,23 +116,28 @@ export interface GetRulesResult {
      */
     readonly id: string;
     /**
-     * A list of SLB listener rules IDs.
+     * (List) A list of SLB listener rules IDs.
      */
     readonly ids: string[];
+    readonly listenerProtocol?: string;
     readonly loadBalancerId: string;
     readonly nameRegex?: string;
     /**
-     * A list of SLB listener rules names.
+     * (List) A list of SLB listener rules names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * A list of SLB listener rules. Each element contains the following attributes:
+     * A list of SLB listener rules.
      */
     readonly slbRules: outputs.slb.GetRulesSlbRule[];
 }
 /**
  * This data source provides the rules associated with a server load balancer listener.
+ *
+ * > **NOTE:** Available since v1.15.0.
+ *
+ * > **NOTE:** The `listenerProtocol` argument is only a query filter. The API does not return the listener protocol in rule results, so this data source does not export it.
  *
  * ## Example Usage
  *
@@ -137,7 +152,7 @@ export interface GetRulesResult {
  *     availableResourceCreation: "VSwitch",
  * });
  * const defaultNetwork = new alicloud.vpc.Network("default", {
- *     name: name,
+ *     vpcName: name,
  *     cidrBlock: "172.16.0.0/16",
  * });
  * const defaultSwitch = new alicloud.vpc.Switch("default", {
@@ -149,6 +164,7 @@ export interface GetRulesResult {
  * const defaultApplicationLoadBalancer = new alicloud.slb.ApplicationLoadBalancer("default", {
  *     loadBalancerName: name,
  *     vswitchId: defaultSwitch.id,
+ *     instanceChargeType: "PayByCLCU",
  * });
  * const defaultListener = new alicloud.slb.Listener("default", {
  *     loadBalancerId: defaultApplicationLoadBalancer.id,
@@ -168,8 +184,8 @@ export interface GetRulesResult {
  *     serverGroupId: defaultServerGroup.id,
  * });
  * const sampleDs = alicloud.slb.getRulesOutput({
- *     loadBalancerId: defaultApplicationLoadBalancer.id,
- *     frontendPort: 22,
+ *     loadBalancerId: defaultRule.loadBalancerId,
+ *     frontendPort: defaultRule.frontendPort,
  * });
  * export const firstSlbRuleId = sampleDs.apply(sampleDs => sampleDs.slbRules?.[0]?.id);
  * ```
@@ -179,6 +195,7 @@ export function getRulesOutput(args: GetRulesOutputArgs, opts?: pulumi.InvokeOut
     return pulumi.runtime.invokeOutput("alicloud:slb/getRules:getRules", {
         "frontendPort": args.frontendPort,
         "ids": args.ids,
+        "listenerProtocol": args.listenerProtocol,
         "loadBalancerId": args.loadBalancerId,
         "nameRegex": args.nameRegex,
         "outputFile": args.outputFile,
@@ -197,6 +214,10 @@ export interface GetRulesOutputArgs {
      * A list of rules IDs to filter results.
      */
     ids?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * The protocol of the listener whose rules are queried. Valid values: `tcp`, `udp`, `http`, `https`. This argument is required when the target listener cannot be uniquely selected by `loadBalancerId` and `frontendPort`, which can happen when listeners with different protocols use the same `frontendPort`; otherwise, omitting it preserves the existing behavior. Forwarding rules are supported only on HTTP/HTTPS listeners, so filtering for `tcp` or `udp` returns no rules.
+     */
+    listenerProtocol?: pulumi.Input<string | undefined>;
     /**
      * ID of the SLB with listener rules.
      */

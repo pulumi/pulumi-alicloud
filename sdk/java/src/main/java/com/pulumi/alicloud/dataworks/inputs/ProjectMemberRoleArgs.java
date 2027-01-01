@@ -31,14 +31,14 @@ public final class ProjectMemberRoleArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * project role name
+     * (String) project role name
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return project role name
+     * @return (String) project role name
      * 
      */
     public Optional<Output<String>> name() {
@@ -46,14 +46,14 @@ public final class ProjectMemberRoleArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * project role type
+     * (String) project role type
      * 
      */
     @Import(name="type")
     private @Nullable Output<String> type;
 
     /**
-     * @return project role type
+     * @return (String) project role type
      * 
      */
     public Optional<Output<String>> type() {
@@ -108,7 +108,7 @@ public final class ProjectMemberRoleArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param name project role name
+         * @param name (String) project role name
          * 
          * @return builder
          * 
@@ -119,7 +119,7 @@ public final class ProjectMemberRoleArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param name project role name
+         * @param name (String) project role name
          * 
          * @return builder
          * 
@@ -129,7 +129,7 @@ public final class ProjectMemberRoleArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param type project role type
+         * @param type (String) project role type
          * 
          * @return builder
          * 
@@ -140,7 +140,7 @@ public final class ProjectMemberRoleArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param type project role type
+         * @param type (String) project role type
          * 
          * @return builder
          * 

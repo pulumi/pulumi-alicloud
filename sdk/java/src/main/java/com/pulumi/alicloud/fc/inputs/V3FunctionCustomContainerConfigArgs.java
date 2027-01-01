@@ -42,7 +42,7 @@ public final class V3FunctionCustomContainerConfigArgs extends com.pulumi.resour
     }
 
     /**
-     * Whether to enable Image acceleration. Default: The Default value, indicating that image acceleration is enabled. None: indicates that image acceleration is disabled. (Obsolete)
+     * Whether to enable Image acceleration. Valid values: `Default` (image acceleration is enabled) and `None` (image acceleration is disabled). (Obsolete)
      * 
      * @deprecated Field &#39;acceleration_type&#39; has been deprecated from provider version 1.228.0. Whether to enable Image acceleration. Default: The Default value, indicating that image acceleration is enabled. None: indicates that image acceleration is disabled. (Obsolete)
      * 
@@ -52,7 +52,7 @@ public final class V3FunctionCustomContainerConfigArgs extends com.pulumi.resour
     private @Nullable Output<String> accelerationType;
 
     /**
-     * @return Whether to enable Image acceleration. Default: The Default value, indicating that image acceleration is enabled. None: indicates that image acceleration is disabled. (Obsolete)
+     * @return Whether to enable Image acceleration. Valid values: `Default` (image acceleration is enabled) and `None` (image acceleration is disabled). (Obsolete)
      * 
      * @deprecated Field &#39;acceleration_type&#39; has been deprecated from provider version 1.228.0. Whether to enable Image acceleration. Default: The Default value, indicating that image acceleration is enabled. None: indicates that image acceleration is disabled. (Obsolete)
      * 
@@ -174,14 +174,14 @@ public final class V3FunctionCustomContainerConfigArgs extends com.pulumi.resour
     }
 
     /**
-     * The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
+     * (String) The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
      * 
      */
     @Import(name="resolvedImageUri")
     private @Nullable Output<String> resolvedImageUri;
 
     /**
-     * @return The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
+     * @return (String) The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
      * 
      */
     public Optional<Output<String>> resolvedImageUri() {
@@ -249,7 +249,7 @@ public final class V3FunctionCustomContainerConfigArgs extends com.pulumi.resour
         }
 
         /**
-         * @param accelerationType Whether to enable Image acceleration. Default: The Default value, indicating that image acceleration is enabled. None: indicates that image acceleration is disabled. (Obsolete)
+         * @param accelerationType Whether to enable Image acceleration. Valid values: `Default` (image acceleration is enabled) and `None` (image acceleration is disabled). (Obsolete)
          * 
          * @return builder
          * 
@@ -263,7 +263,7 @@ public final class V3FunctionCustomContainerConfigArgs extends com.pulumi.resour
         }
 
         /**
-         * @param accelerationType Whether to enable Image acceleration. Default: The Default value, indicating that image acceleration is enabled. None: indicates that image acceleration is disabled. (Obsolete)
+         * @param accelerationType Whether to enable Image acceleration. Valid values: `Default` (image acceleration is enabled) and `None` (image acceleration is disabled). (Obsolete)
          * 
          * @return builder
          * 
@@ -449,7 +449,7 @@ public final class V3FunctionCustomContainerConfigArgs extends com.pulumi.resour
         }
 
         /**
-         * @param resolvedImageUri The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
+         * @param resolvedImageUri (String) The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
          * 
          * @return builder
          * 
@@ -460,7 +460,7 @@ public final class V3FunctionCustomContainerConfigArgs extends com.pulumi.resour
         }
 
         /**
-         * @param resolvedImageUri The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
+         * @param resolvedImageUri (String) The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
          * 
          * @return builder
          * 

@@ -22,32 +22,32 @@ public final class GetInstancesInstance {
      */
     private String availabilityZone;
     /**
-     * @return The billing method of the instance.
+     * @return (String) The billing method of the instance.
      * 
      */
     private String chargeType;
     /**
-     * @return The time when the instance was created.
+     * @return (String) The time when the instance was created.
      * 
      */
     private String creationTime;
     /**
-     * @return The database engine.
+     * @return (String) The database engine.
      * 
      */
     private String engine;
     /**
-     * @return The database engine version.
+     * @return (String) The database engine version.
      * 
      */
     private String engineVersion;
     /**
-     * @return The time when the instance expires.
+     * @return (String) The time when the instance expires.
      * 
      */
     private String expirationTime;
     /**
-     * @return The instance ID.
+     * @return (String) The instance ID.
      * 
      */
     private String id;
@@ -62,42 +62,42 @@ public final class GetInstancesInstance {
      */
     private String instanceType;
     /**
-     * @return The lock status of the instance.
+     * @return (String) The lock status of the instance.
      * 
      */
     private String lockMode;
     /**
-     * @return The mongo nodes of the instance. **Note:** `mongos` takes effect only if `instanceType` is set to `sharding`.
+     * @return The mongo nodes of the instance.
      * 
      */
     private List<GetInstancesInstanceMongo> mongos;
     /**
-     * @return The name of the instance.
+     * @return (String) The name of the instance.
      * 
      */
     private String name;
     /**
-     * @return The network type of the instance.
+     * @return (String) The network type of the instance.
      * 
      */
     private String networkType;
     /**
-     * @return The region ID of the instance.
+     * @return (String) The region ID of the instance.
      * 
      */
     private String regionId;
     /**
-     * @return The number of nodes in the instance.
+     * @return (String) The number of nodes in the instance.
      * 
      */
     private String replication;
     /**
-     * @return (Available since v1.271.0) A list of time ranges available for point-in-time recovery. **Note:** `restoreRanges` takes effect only if `enableDetails` is set to `true`.
+     * @return (Available since v1.271.0) A list of time ranges available for point-in-time recovery.
      * 
      */
     private List<GetInstancesInstanceRestoreRange> restoreRanges;
     /**
-     * @return The information of the shard node. **Note:** `shards` takes effect only if `instanceType` is set to `sharding`.
+     * @return The information of the shard node.
      * 
      */
     private List<GetInstancesInstanceShard> shards;
@@ -107,7 +107,7 @@ public final class GetInstancesInstance {
      */
     private String status;
     /**
-     * @return The storage space of the shard node.
+     * @return (Int) The storage space of the shard node.
      * 
      */
     private Integer storage;
@@ -126,42 +126,42 @@ public final class GetInstancesInstance {
         return this.availabilityZone;
     }
     /**
-     * @return The billing method of the instance.
+     * @return (String) The billing method of the instance.
      * 
      */
     public String chargeType() {
         return this.chargeType;
     }
     /**
-     * @return The time when the instance was created.
+     * @return (String) The time when the instance was created.
      * 
      */
     public String creationTime() {
         return this.creationTime;
     }
     /**
-     * @return The database engine.
+     * @return (String) The database engine.
      * 
      */
     public String engine() {
         return this.engine;
     }
     /**
-     * @return The database engine version.
+     * @return (String) The database engine version.
      * 
      */
     public String engineVersion() {
         return this.engineVersion;
     }
     /**
-     * @return The time when the instance expires.
+     * @return (String) The time when the instance expires.
      * 
      */
     public String expirationTime() {
         return this.expirationTime;
     }
     /**
-     * @return The instance ID.
+     * @return (String) The instance ID.
      * 
      */
     public String id() {
@@ -182,56 +182,56 @@ public final class GetInstancesInstance {
         return this.instanceType;
     }
     /**
-     * @return The lock status of the instance.
+     * @return (String) The lock status of the instance.
      * 
      */
     public String lockMode() {
         return this.lockMode;
     }
     /**
-     * @return The mongo nodes of the instance. **Note:** `mongos` takes effect only if `instanceType` is set to `sharding`.
+     * @return The mongo nodes of the instance.
      * 
      */
     public List<GetInstancesInstanceMongo> mongos() {
         return this.mongos;
     }
     /**
-     * @return The name of the instance.
+     * @return (String) The name of the instance.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return The network type of the instance.
+     * @return (String) The network type of the instance.
      * 
      */
     public String networkType() {
         return this.networkType;
     }
     /**
-     * @return The region ID of the instance.
+     * @return (String) The region ID of the instance.
      * 
      */
     public String regionId() {
         return this.regionId;
     }
     /**
-     * @return The number of nodes in the instance.
+     * @return (String) The number of nodes in the instance.
      * 
      */
     public String replication() {
         return this.replication;
     }
     /**
-     * @return (Available since v1.271.0) A list of time ranges available for point-in-time recovery. **Note:** `restoreRanges` takes effect only if `enableDetails` is set to `true`.
+     * @return (Available since v1.271.0) A list of time ranges available for point-in-time recovery.
      * 
      */
     public List<GetInstancesInstanceRestoreRange> restoreRanges() {
         return this.restoreRanges;
     }
     /**
-     * @return The information of the shard node. **Note:** `shards` takes effect only if `instanceType` is set to `sharding`.
+     * @return The information of the shard node.
      * 
      */
     public List<GetInstancesInstanceShard> shards() {
@@ -245,7 +245,7 @@ public final class GetInstancesInstance {
         return this.status;
     }
     /**
-     * @return The storage space of the shard node.
+     * @return (Int) The storage space of the shard node.
      * 
      */
     public Integer storage() {

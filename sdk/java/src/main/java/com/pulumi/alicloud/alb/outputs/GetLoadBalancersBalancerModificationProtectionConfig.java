@@ -11,7 +11,7 @@ import java.util.Objects;
 @CustomType
 public final class GetLoadBalancersBalancerModificationProtectionConfig {
     /**
-     * @return The reason for modification protection.
+     * @return (String) The reason for modification protection.
      * 
      */
     private String reason;
@@ -23,7 +23,7 @@ public final class GetLoadBalancersBalancerModificationProtectionConfig {
 
     private GetLoadBalancersBalancerModificationProtectionConfig() {}
     /**
-     * @return The reason for modification protection.
+     * @return (String) The reason for modification protection.
      * 
      */
     public String reason() {

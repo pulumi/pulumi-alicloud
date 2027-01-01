@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Mhub.Outputs
     public sealed class GetProductsProductResult
     {
         /// <summary>
-        /// The ID of the Product.
+        /// (String) The ID of the Product.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ID of the Product.
+        /// (String) The ID of the Product.
         /// </summary>
         public readonly string ProductId;
         /// <summary>
-        /// The name of the Product.
+        /// (String) The name of the Product.
         /// </summary>
         public readonly string ProductName;
 

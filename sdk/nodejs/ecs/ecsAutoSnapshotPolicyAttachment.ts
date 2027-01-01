@@ -108,7 +108,7 @@ export class EcsAutoSnapshotPolicyAttachment extends pulumi.CustomResource {
      */
     declare public readonly diskId: pulumi.Output<string>;
     /**
-     * (Available since v1.271.0) The ID of the region where the automatic snapshot policy and the cloud disk are located.
+     * (String, Available since v1.271.0) The ID of the region where the automatic snapshot policy and the cloud disk are located.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
 
@@ -158,7 +158,7 @@ export interface EcsAutoSnapshotPolicyAttachmentState {
      */
     diskId?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.271.0) The ID of the region where the automatic snapshot policy and the cloud disk are located.
+     * (String, Available since v1.271.0) The ID of the region where the automatic snapshot policy and the cloud disk are located.
      */
     regionId?: pulumi.Input<string | undefined>;
 }

@@ -94,7 +94,7 @@ export class BucketRequestPayment extends pulumi.CustomResource {
      */
     declare public readonly bucket: pulumi.Output<string>;
     /**
-     * The payer of the request and traffic fees.Valid values: BucketOwner: request and traffic fees are paid by the bucket owner. Requester: request and traffic fees are paid by the requester.
+     * The payer of the request and traffic fees.Valid values: `BucketOwner`, `Requester`. Requester: request and traffic fees are paid by the requester.
      */
     declare public readonly payer: pulumi.Output<string>;
 
@@ -135,7 +135,7 @@ export interface BucketRequestPaymentState {
      */
     bucket?: pulumi.Input<string | undefined>;
     /**
-     * The payer of the request and traffic fees.Valid values: BucketOwner: request and traffic fees are paid by the bucket owner. Requester: request and traffic fees are paid by the requester.
+     * The payer of the request and traffic fees.Valid values: `BucketOwner`, `Requester`. Requester: request and traffic fees are paid by the requester.
      */
     payer?: pulumi.Input<string | undefined>;
 }
@@ -149,7 +149,7 @@ export interface BucketRequestPaymentArgs {
      */
     bucket: pulumi.Input<string>;
     /**
-     * The payer of the request and traffic fees.Valid values: BucketOwner: request and traffic fees are paid by the bucket owner. Requester: request and traffic fees are paid by the requester.
+     * The payer of the request and traffic fees.Valid values: `BucketOwner`, `Requester`. Requester: request and traffic fees are paid by the requester.
      */
     payer?: pulumi.Input<string | undefined>;
 }

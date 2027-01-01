@@ -21,6 +21,8 @@ import javax.annotation.Nullable;
  * 
  * &gt; **NOTE:** Available since v1.93.0.
  * 
+ * &gt; **NOTE:** For executions launched by a trigger task (e.g. `ACS::TimerTrigger`, `ACS::EventTrigger` or `ACS::AlarmTrigger`), the parent execution stays in `Waiting` until the trigger end date and only reaches `Success` at that time. Terraform completes the creation as soon as such an execution reaches `Waiting` or `Running` instead of waiting for a terminal state, and destroying it cancels and removes the waiting execution with force.
+ * 
  * ## Example Usage
  * 
  * <pre>
@@ -91,7 +93,7 @@ import javax.annotation.Nullable;
  *             .templateName(defaultTemplate.templateName())
  *             .description("From TF Test")
  *             .parameters("""
- * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}{&#92;{@code "Status}&#92;{@code ":}&#92;{@code "Running}&#92;{@code "}}{@code
+ *     }{&#92;{@code "Status}&#92;{@code ":}&#92;{@code "Running}&#92;{@code "}}{@code
  *             """)
  *             .tags(Map.ofEntries(
  *                 Map.entry("Created", "TF"),
@@ -118,28 +120,28 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:oos/execution:Execution")
 public class Execution extends com.pulumi.resources.CustomResource {
     /**
-     * The counters of OOS Execution.
+     * (String) The counters of OOS Execution.
      * 
      */
     @Export(name="counters", refs={String.class}, tree="[0]")
     private Output<String> counters;
 
     /**
-     * @return The counters of OOS Execution.
+     * @return (String) The counters of OOS Execution.
      * 
      */
     public Output<String> counters() {
         return this.counters;
     }
     /**
-     * The time when the execution was created.
+     * (String) The time when the execution was created.
      * 
      */
     @Export(name="createDate", refs={String.class}, tree="[0]")
     private Output<String> createDate;
 
     /**
-     * @return The time when the execution was created.
+     * @return (String) The time when the execution was created.
      * 
      */
     public Output<String> createDate() {
@@ -160,84 +162,90 @@ public class Execution extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.description);
     }
     /**
-     * The time when the execution was ended.
+     * (String) The time when the execution was ended.
      * 
      */
     @Export(name="endDate", refs={String.class}, tree="[0]")
     private Output<String> endDate;
 
     /**
-     * @return The time when the execution was ended.
+     * @return (String) The time when the execution was ended.
      * 
      */
     public Output<String> endDate() {
         return this.endDate;
     }
     /**
-     * The user who execute the template.
+     * (String) The user who execute the template.
      * 
      */
     @Export(name="executedBy", refs={String.class}, tree="[0]")
     private Output<String> executedBy;
 
     /**
-     * @return The user who execute the template.
+     * @return (String) The user who execute the template.
      * 
      */
     public Output<String> executedBy() {
         return this.executedBy;
     }
     /**
-     * Whether to include subtasks.
+     * (Bool) Whether to include subtasks.
      * 
      */
     @Export(name="isParent", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> isParent;
 
     /**
-     * @return Whether to include subtasks.
+     * @return (Bool) Whether to include subtasks.
      * 
      */
     public Output<Boolean> isParent() {
         return this.isParent;
     }
     /**
-     * The loop mode of OOS Execution.
+     * The loop mode of OOS execution. Supported values:
+     * - `Automatic`: Do not pause (default).
+     * - `FirstBatchPause`: Pause after the first batch.
+     * - `EveryBatchPause`: Pause after each batch.
      * 
      */
     @Export(name="loopMode", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> loopMode;
 
     /**
-     * @return The loop mode of OOS Execution.
+     * @return The loop mode of OOS execution. Supported values:
+     * - `Automatic`: Do not pause (default).
+     * - `FirstBatchPause`: Pause after the first batch.
+     * - `EveryBatchPause`: Pause after each batch.
      * 
      */
     public Output<Optional<String>> loopMode() {
         return Codegen.optional(this.loopMode);
     }
     /**
-     * The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default to `Automatic`.
+     * The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default to `Automatic`. Valid values: `Automatic`, `Debug`.
      * 
      */
     @Export(name="mode", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> mode;
 
     /**
-     * @return The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default to `Automatic`.
+     * @return The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default to `Automatic`. Valid values: `Automatic`, `Debug`.
      * 
      */
     public Output<Optional<String>> mode() {
         return Codegen.optional(this.mode);
     }
     /**
-     * The outputs of OOS Execution.
+     * (String) The outputs of OOS Execution.
      * 
      */
     @Export(name="outputs", refs={String.class}, tree="[0]")
     private Output<String> outputs;
 
     /**
-     * @return The outputs of OOS Execution.
+     * @return (String) The outputs of OOS Execution.
      * 
      */
     public Output<String> outputs() {
@@ -272,70 +280,70 @@ public class Execution extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.parentExecutionId);
     }
     /**
-     * The role that executes the current template.
+     * (String) The role that executes the current template.
      * 
      */
     @Export(name="ramRole", refs={String.class}, tree="[0]")
     private Output<String> ramRole;
 
     /**
-     * @return The role that executes the current template.
+     * @return (String) The role that executes the current template.
      * 
      */
     public Output<String> ramRole() {
         return this.ramRole;
     }
     /**
-     * The mode of safety check.
+     * The mode of safety check. If not specified, the mode returned by the server is used.
      * 
      */
     @Export(name="safetyCheck", refs={String.class}, tree="[0]")
-    private Output</* @Nullable */ String> safetyCheck;
+    private Output<String> safetyCheck;
 
     /**
-     * @return The mode of safety check.
+     * @return The mode of safety check. If not specified, the mode returned by the server is used.
      * 
      */
-    public Output<Optional<String>> safetyCheck() {
-        return Codegen.optional(this.safetyCheck);
+    public Output<String> safetyCheck() {
+        return this.safetyCheck;
     }
     /**
-     * The time when the execution was started.
+     * (String) The time when the execution was started.
      * 
      */
     @Export(name="startDate", refs={String.class}, tree="[0]")
     private Output<String> startDate;
 
     /**
-     * @return The time when the execution was started.
+     * @return (String) The time when the execution was started.
      * 
      */
     public Output<String> startDate() {
         return this.startDate;
     }
     /**
-     * The status of OOS Execution.
+     * (String) The status of OOS Execution.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of OOS Execution.
+     * @return (String) The status of OOS Execution.
      * 
      */
     public Output<String> status() {
         return this.status;
     }
     /**
-     * The message of status.
+     * (String) The message of status.
      * 
      */
     @Export(name="statusMessage", refs={String.class}, tree="[0]")
     private Output<String> statusMessage;
 
     /**
-     * @return The message of status.
+     * @return (String) The message of status.
      * 
      */
     public Output<String> statusMessage() {
@@ -370,14 +378,14 @@ public class Execution extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.templateContent);
     }
     /**
-     * The id of template.
+     * (String) The id of template.
      * 
      */
     @Export(name="templateId", refs={String.class}, tree="[0]")
     private Output<String> templateId;
 
     /**
-     * @return The id of template.
+     * @return (String) The id of template.
      * 
      */
     public Output<String> templateId() {
@@ -412,14 +420,14 @@ public class Execution extends com.pulumi.resources.CustomResource {
         return this.templateVersion;
     }
     /**
-     * The time when the execution was updated.
+     * (String) The time when the execution was updated.
      * 
      */
     @Export(name="updateDate", refs={String.class}, tree="[0]")
     private Output<String> updateDate;
 
     /**
-     * @return The time when the execution was updated.
+     * @return (String) The time when the execution was updated.
      * 
      */
     public Output<String> updateDate() {

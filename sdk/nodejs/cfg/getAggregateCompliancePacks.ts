@@ -82,16 +82,16 @@ export interface GetAggregateCompliancePacksResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of Config Aggregate Compliance Pack names.
+     * (List) A list of Config Aggregate Compliance Pack names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * A list of Config Aggregate Compliance Packs. Each element contains the following attributes:
+     * A list of Config Aggregate Compliance Packs.
      */
     readonly packs: outputs.cfg.GetAggregateCompliancePacksPack[];
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     readonly status?: string;
 }

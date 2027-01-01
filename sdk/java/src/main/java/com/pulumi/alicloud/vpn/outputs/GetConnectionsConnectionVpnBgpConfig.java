@@ -13,86 +13,86 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetConnectionsConnectionVpnBgpConfig {
     /**
-     * @return The authentication keys for BGP routing protocols.
+     * @return (Optional, String) The authentication keys for BGP routing protocols.
      * 
      */
     private @Nullable String authKey;
     /**
-     * @return Local asn.
+     * @return (String) Local asn.
      * 
      */
     private @Nullable Integer localAsn;
     /**
-     * @return Local bgp IP.
+     * @return (String) Local bgp IP.
      * 
      */
     private @Nullable String localBgpIp;
     /**
-     * @return The counterpart autonomous system number.
+     * @return (String) The peer ASN.
      * 
      */
     private @Nullable Integer peerAsn;
     /**
-     * @return The BGP address on the other side.
+     * @return (String) The peer BGP IP.
      * 
      */
     private @Nullable String peerBgpIp;
     /**
-     * @return The negotiation status of the BGP routing protocol. Valid values: `success`, `false`.
+     * @return (String) The status of the tunnel.
      * 
      */
     private @Nullable String status;
     /**
-     * @return BGP Tunnel CIDR.
+     * @return (String) BGP Tunnel CIDR.
      * 
      */
     private @Nullable String tunnelCidr;
 
     private GetConnectionsConnectionVpnBgpConfig() {}
     /**
-     * @return The authentication keys for BGP routing protocols.
+     * @return (Optional, String) The authentication keys for BGP routing protocols.
      * 
      */
     public Optional<String> authKey() {
         return Optional.ofNullable(this.authKey);
     }
     /**
-     * @return Local asn.
+     * @return (String) Local asn.
      * 
      */
     public Optional<Integer> localAsn() {
         return Optional.ofNullable(this.localAsn);
     }
     /**
-     * @return Local bgp IP.
+     * @return (String) Local bgp IP.
      * 
      */
     public Optional<String> localBgpIp() {
         return Optional.ofNullable(this.localBgpIp);
     }
     /**
-     * @return The counterpart autonomous system number.
+     * @return (String) The peer ASN.
      * 
      */
     public Optional<Integer> peerAsn() {
         return Optional.ofNullable(this.peerAsn);
     }
     /**
-     * @return The BGP address on the other side.
+     * @return (String) The peer BGP IP.
      * 
      */
     public Optional<String> peerBgpIp() {
         return Optional.ofNullable(this.peerBgpIp);
     }
     /**
-     * @return The negotiation status of the BGP routing protocol. Valid values: `success`, `false`.
+     * @return (String) The status of the tunnel.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return BGP Tunnel CIDR.
+     * @return (String) BGP Tunnel CIDR.
      * 
      */
     public Optional<String> tunnelCidr() {

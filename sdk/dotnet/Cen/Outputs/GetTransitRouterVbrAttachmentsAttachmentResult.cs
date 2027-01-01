@@ -14,33 +14,39 @@ namespace Pulumi.AliCloud.Cen.Outputs
     public sealed class GetTransitRouterVbrAttachmentsAttachmentResult
     {
         /// <summary>
-        /// ID of the region where the conflicted VBR is located.
+        /// (Bool) Auto publish route enabled.
         /// </summary>
         public readonly bool AutoPublishRouteEnabled;
+        /// <summary>
+        /// (String) The ID of the CEN Transit Router VBR Attachment.
+        /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Type of the resource.
+        /// (String) Type of the resource.
         /// </summary>
         public readonly string ResourceType;
         /// <summary>
         /// The status of the resource. Valid values `Attached`, `Attaching` and `Detaching`.
         /// </summary>
         public readonly string Status;
+        /// <summary>
+        /// (String) The description of the transit router attachment.
+        /// </summary>
         public readonly string TransitRouterAttachmentDescription;
         /// <summary>
-        /// ID of the transit router VBR attachment.
+        /// (String) ID of the transit router attachment.
         /// </summary>
         public readonly string TransitRouterAttachmentId;
         /// <summary>
-        /// Name of the transit router attachment.
+        /// (String) Name of the transit router attachment.
         /// </summary>
         public readonly string TransitRouterAttachmentName;
         /// <summary>
-        /// ID of the VBR.
+        /// (String) ID of the VBR.
         /// </summary>
         public readonly string VbrId;
         /// <summary>
-        /// The Owner ID of the VBR.
+        /// (String) The Owner ID of the VBR.
         /// </summary>
         public readonly string VbrOwnerId;
 

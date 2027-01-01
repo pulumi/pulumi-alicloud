@@ -17,14 +17,14 @@ public final class AlertRuleV2ConditionConfigSimpleEscalationEscalationArgs exte
     public static final AlertRuleV2ConditionConfigSimpleEscalationEscalationArgs Empty = new AlertRuleV2ConditionConfigSimpleEscalationEscalationArgs();
 
     /**
-     * Comparison operator
+     * Comparison operator.
      * 
      */
     @Import(name="comparisonOperator")
     private @Nullable Output<String> comparisonOperator;
 
     /**
-     * @return Comparison operator
+     * @return Comparison operator.
      * 
      */
     public Optional<Output<String>> comparisonOperator() {
@@ -32,14 +32,14 @@ public final class AlertRuleV2ConditionConfigSimpleEscalationEscalationArgs exte
     }
 
     /**
-     * Precondition
+     * Precondition.
      * 
      */
     @Import(name="preCondition")
     private @Nullable Output<String> preCondition;
 
     /**
-     * @return Precondition
+     * @return Precondition.
      * 
      */
     public Optional<Output<String>> preCondition() {
@@ -47,14 +47,14 @@ public final class AlertRuleV2ConditionConfigSimpleEscalationEscalationArgs exte
     }
 
     /**
-     * Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+     * Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
      * 
      */
     @Import(name="severity")
     private @Nullable Output<String> severity;
 
     /**
-     * @return Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+     * @return Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
      * 
      */
     public Optional<Output<String>> severity() {
@@ -62,14 +62,14 @@ public final class AlertRuleV2ConditionConfigSimpleEscalationEscalationArgs exte
     }
 
     /**
-     * Statistical Method
+     * Statistical method.
      * 
      */
     @Import(name="statistics")
     private @Nullable Output<String> statistics;
 
     /**
-     * @return Statistical Method
+     * @return Statistical method.
      * 
      */
     public Optional<Output<String>> statistics() {
@@ -77,14 +77,14 @@ public final class AlertRuleV2ConditionConfigSimpleEscalationEscalationArgs exte
     }
 
     /**
-     * Threshold
+     * Threshold.
      * 
      */
     @Import(name="threshold")
     private @Nullable Output<String> threshold;
 
     /**
-     * @return Threshold
+     * @return Threshold.
      * 
      */
     public Optional<Output<String>> threshold() {
@@ -92,14 +92,14 @@ public final class AlertRuleV2ConditionConfigSimpleEscalationEscalationArgs exte
     }
 
     /**
-     * Consecutive Trigger Count
+     * Consecutive trigger count.
      * 
      */
     @Import(name="times")
     private @Nullable Output<Integer> times;
 
     /**
-     * @return Consecutive Trigger Count
+     * @return Consecutive trigger count.
      * 
      */
     public Optional<Output<Integer>> times() {
@@ -136,7 +136,7 @@ public final class AlertRuleV2ConditionConfigSimpleEscalationEscalationArgs exte
         }
 
         /**
-         * @param comparisonOperator Comparison operator
+         * @param comparisonOperator Comparison operator.
          * 
          * @return builder
          * 
@@ -147,7 +147,7 @@ public final class AlertRuleV2ConditionConfigSimpleEscalationEscalationArgs exte
         }
 
         /**
-         * @param comparisonOperator Comparison operator
+         * @param comparisonOperator Comparison operator.
          * 
          * @return builder
          * 
@@ -157,7 +157,7 @@ public final class AlertRuleV2ConditionConfigSimpleEscalationEscalationArgs exte
         }
 
         /**
-         * @param preCondition Precondition
+         * @param preCondition Precondition.
          * 
          * @return builder
          * 
@@ -168,7 +168,7 @@ public final class AlertRuleV2ConditionConfigSimpleEscalationEscalationArgs exte
         }
 
         /**
-         * @param preCondition Precondition
+         * @param preCondition Precondition.
          * 
          * @return builder
          * 
@@ -178,7 +178,7 @@ public final class AlertRuleV2ConditionConfigSimpleEscalationEscalationArgs exte
         }
 
         /**
-         * @param severity Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+         * @param severity Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
          * 
          * @return builder
          * 
@@ -189,7 +189,7 @@ public final class AlertRuleV2ConditionConfigSimpleEscalationEscalationArgs exte
         }
 
         /**
-         * @param severity Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+         * @param severity Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
          * 
          * @return builder
          * 
@@ -199,7 +199,7 @@ public final class AlertRuleV2ConditionConfigSimpleEscalationEscalationArgs exte
         }
 
         /**
-         * @param statistics Statistical Method
+         * @param statistics Statistical method.
          * 
          * @return builder
          * 
@@ -210,7 +210,7 @@ public final class AlertRuleV2ConditionConfigSimpleEscalationEscalationArgs exte
         }
 
         /**
-         * @param statistics Statistical Method
+         * @param statistics Statistical method.
          * 
          * @return builder
          * 
@@ -220,7 +220,7 @@ public final class AlertRuleV2ConditionConfigSimpleEscalationEscalationArgs exte
         }
 
         /**
-         * @param threshold Threshold
+         * @param threshold Threshold.
          * 
          * @return builder
          * 
@@ -231,7 +231,7 @@ public final class AlertRuleV2ConditionConfigSimpleEscalationEscalationArgs exte
         }
 
         /**
-         * @param threshold Threshold
+         * @param threshold Threshold.
          * 
          * @return builder
          * 
@@ -241,7 +241,7 @@ public final class AlertRuleV2ConditionConfigSimpleEscalationEscalationArgs exte
         }
 
         /**
-         * @param times Consecutive Trigger Count
+         * @param times Consecutive trigger count.
          * 
          * @return builder
          * 
@@ -252,7 +252,7 @@ public final class AlertRuleV2ConditionConfigSimpleEscalationEscalationArgs exte
         }
 
         /**
-         * @param times Consecutive Trigger Count
+         * @param times Consecutive trigger count.
          * 
          * @return builder
          * 

@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Ess.Outputs
     public sealed class GetEciScalingConfigurationsConfigurationDnsConfigOptionResult
     {
         /// <summary>
-        /// Name of the volume.
+        /// (String) Name of the volume.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// Value of the environment variable.
+        /// (String) Value of the environment variable.
         /// </summary>
         public readonly string Value;
 

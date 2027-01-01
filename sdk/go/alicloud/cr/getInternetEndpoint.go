@@ -66,12 +66,12 @@ type LookupInternetEndpointArgs struct {
 
 // A collection of values returned by getInternetEndpoint.
 type LookupInternetEndpointResult struct {
-	// The ACL entries of the Internet endpoint. Each element contains:
+	// The ACL entries of the Internet endpoint.
 	Entries []GetInternetEndpointEntry `pulumi:"entries"`
 	// The provider-assigned unique ID for this managed resource.
 	Id         string `pulumi:"id"`
 	InstanceId string `pulumi:"instanceId"`
-	// The status of the Internet endpoint.
+	// (String) The status of the Internet endpoint.
 	Status string `pulumi:"status"`
 }
 
@@ -105,7 +105,7 @@ func (o LookupInternetEndpointResultOutput) ToLookupInternetEndpointResultOutput
 	return o
 }
 
-// The ACL entries of the Internet endpoint. Each element contains:
+// The ACL entries of the Internet endpoint.
 func (o LookupInternetEndpointResultOutput) Entries() GetInternetEndpointEntryArrayOutput {
 	return o.ApplyT(func(v LookupInternetEndpointResult) []GetInternetEndpointEntry { return v.Entries }).(GetInternetEndpointEntryArrayOutput)
 }
@@ -119,7 +119,7 @@ func (o LookupInternetEndpointResultOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupInternetEndpointResult) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The status of the Internet endpoint.
+// (String) The status of the Internet endpoint.
 func (o LookupInternetEndpointResultOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupInternetEndpointResult) string { return v.Status }).(pulumi.StringOutput)
 }

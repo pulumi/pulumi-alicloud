@@ -30,27 +30,19 @@ type ServiceMesh struct {
 
 	// List of clusters.
 	ClusterIds pulumi.StringArrayOutput `pulumi:"clusterIds"`
-	// Cluster specification
+	// Cluster specification. Valid values: `standard`, `enterprise`, `ultimate`.
 	ClusterSpec pulumi.StringOutput `pulumi:"clusterSpec"`
-	// Service grid creation time
+	// (String) Service grid creation time
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Whether to customize Prometheus. Value:
-	// -'true': custom Prometheus.
-	// -'false': Do not customize Prometheus.
-	//
-	// Default value: 'false '.
 	CustomizedPrometheus pulumi.BoolPtrOutput `pulumi:"customizedPrometheus"`
-	// Grid instance version type (for example: the standard, the Pro version, etc.)
+	// Grid instance version type (for example: the standard, the Pro version, etc.) Valid values: `Default`, `Pro`.
 	Edition pulumi.StringPtrOutput `pulumi:"edition"`
 	// Data plane KubeAPI access capability See `extraConfiguration` below.
 	ExtraConfiguration ServiceMeshExtraConfigurationOutput `pulumi:"extraConfiguration"`
 	// Whether to forcibly delete the ASM instance. Value:
-	// -'true': force deletion of ASM instance
-	// -'false': no forced deletion of ASM instance
-	//
-	// Default value: false
 	Force pulumi.BoolPtrOutput `pulumi:"force"`
-	// Kubeconfig configuration content
+	// (String) Kubeconfig configuration content
 	Kubeconfig pulumi.StringOutput `pulumi:"kubeconfig"`
 	// Load balancing information See `loadBalancer` below.
 	LoadBalancer ServiceMeshLoadBalancerOutput `pulumi:"loadBalancer"`
@@ -62,7 +54,7 @@ type ServiceMesh struct {
 	PrometheusUrl pulumi.StringPtrOutput `pulumi:"prometheusUrl"`
 	// ServiceMeshName
 	ServiceMeshName pulumi.StringPtrOutput `pulumi:"serviceMeshName"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The tag of the resource
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -105,27 +97,19 @@ func GetServiceMesh(ctx *pulumi.Context,
 type serviceMeshState struct {
 	// List of clusters.
 	ClusterIds []string `pulumi:"clusterIds"`
-	// Cluster specification
+	// Cluster specification. Valid values: `standard`, `enterprise`, `ultimate`.
 	ClusterSpec *string `pulumi:"clusterSpec"`
-	// Service grid creation time
+	// (String) Service grid creation time
 	CreateTime *string `pulumi:"createTime"`
 	// Whether to customize Prometheus. Value:
-	// -'true': custom Prometheus.
-	// -'false': Do not customize Prometheus.
-	//
-	// Default value: 'false '.
 	CustomizedPrometheus *bool `pulumi:"customizedPrometheus"`
-	// Grid instance version type (for example: the standard, the Pro version, etc.)
+	// Grid instance version type (for example: the standard, the Pro version, etc.) Valid values: `Default`, `Pro`.
 	Edition *string `pulumi:"edition"`
 	// Data plane KubeAPI access capability See `extraConfiguration` below.
 	ExtraConfiguration *ServiceMeshExtraConfiguration `pulumi:"extraConfiguration"`
 	// Whether to forcibly delete the ASM instance. Value:
-	// -'true': force deletion of ASM instance
-	// -'false': no forced deletion of ASM instance
-	//
-	// Default value: false
 	Force *bool `pulumi:"force"`
-	// Kubeconfig configuration content
+	// (String) Kubeconfig configuration content
 	Kubeconfig *string `pulumi:"kubeconfig"`
 	// Load balancing information See `loadBalancer` below.
 	LoadBalancer *ServiceMeshLoadBalancer `pulumi:"loadBalancer"`
@@ -137,7 +121,7 @@ type serviceMeshState struct {
 	PrometheusUrl *string `pulumi:"prometheusUrl"`
 	// ServiceMeshName
 	ServiceMeshName *string `pulumi:"serviceMeshName"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status *string `pulumi:"status"`
 	// The tag of the resource
 	Tags map[string]string `pulumi:"tags"`
@@ -148,27 +132,19 @@ type serviceMeshState struct {
 type ServiceMeshState struct {
 	// List of clusters.
 	ClusterIds pulumi.StringArrayInput
-	// Cluster specification
+	// Cluster specification. Valid values: `standard`, `enterprise`, `ultimate`.
 	ClusterSpec pulumi.StringPtrInput
-	// Service grid creation time
+	// (String) Service grid creation time
 	CreateTime pulumi.StringPtrInput
 	// Whether to customize Prometheus. Value:
-	// -'true': custom Prometheus.
-	// -'false': Do not customize Prometheus.
-	//
-	// Default value: 'false '.
 	CustomizedPrometheus pulumi.BoolPtrInput
-	// Grid instance version type (for example: the standard, the Pro version, etc.)
+	// Grid instance version type (for example: the standard, the Pro version, etc.) Valid values: `Default`, `Pro`.
 	Edition pulumi.StringPtrInput
 	// Data plane KubeAPI access capability See `extraConfiguration` below.
 	ExtraConfiguration ServiceMeshExtraConfigurationPtrInput
 	// Whether to forcibly delete the ASM instance. Value:
-	// -'true': force deletion of ASM instance
-	// -'false': no forced deletion of ASM instance
-	//
-	// Default value: false
 	Force pulumi.BoolPtrInput
-	// Kubeconfig configuration content
+	// (String) Kubeconfig configuration content
 	Kubeconfig pulumi.StringPtrInput
 	// Load balancing information See `loadBalancer` below.
 	LoadBalancer ServiceMeshLoadBalancerPtrInput
@@ -180,7 +156,7 @@ type ServiceMeshState struct {
 	PrometheusUrl pulumi.StringPtrInput
 	// ServiceMeshName
 	ServiceMeshName pulumi.StringPtrInput
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringPtrInput
 	// The tag of the resource
 	Tags pulumi.StringMapInput
@@ -201,23 +177,15 @@ func ServiceMeshExists(ctx *pulumi.Context,
 type serviceMeshArgs struct {
 	// List of clusters.
 	ClusterIds []string `pulumi:"clusterIds"`
-	// Cluster specification
+	// Cluster specification. Valid values: `standard`, `enterprise`, `ultimate`.
 	ClusterSpec *string `pulumi:"clusterSpec"`
 	// Whether to customize Prometheus. Value:
-	// -'true': custom Prometheus.
-	// -'false': Do not customize Prometheus.
-	//
-	// Default value: 'false '.
 	CustomizedPrometheus *bool `pulumi:"customizedPrometheus"`
-	// Grid instance version type (for example: the standard, the Pro version, etc.)
+	// Grid instance version type (for example: the standard, the Pro version, etc.) Valid values: `Default`, `Pro`.
 	Edition *string `pulumi:"edition"`
 	// Data plane KubeAPI access capability See `extraConfiguration` below.
 	ExtraConfiguration *ServiceMeshExtraConfiguration `pulumi:"extraConfiguration"`
 	// Whether to forcibly delete the ASM instance. Value:
-	// -'true': force deletion of ASM instance
-	// -'false': no forced deletion of ASM instance
-	//
-	// Default value: false
 	Force *bool `pulumi:"force"`
 	// Load balancing information See `loadBalancer` below.
 	LoadBalancer *ServiceMeshLoadBalancer `pulumi:"loadBalancer"`
@@ -239,23 +207,15 @@ type serviceMeshArgs struct {
 type ServiceMeshArgs struct {
 	// List of clusters.
 	ClusterIds pulumi.StringArrayInput
-	// Cluster specification
+	// Cluster specification. Valid values: `standard`, `enterprise`, `ultimate`.
 	ClusterSpec pulumi.StringPtrInput
 	// Whether to customize Prometheus. Value:
-	// -'true': custom Prometheus.
-	// -'false': Do not customize Prometheus.
-	//
-	// Default value: 'false '.
 	CustomizedPrometheus pulumi.BoolPtrInput
-	// Grid instance version type (for example: the standard, the Pro version, etc.)
+	// Grid instance version type (for example: the standard, the Pro version, etc.) Valid values: `Default`, `Pro`.
 	Edition pulumi.StringPtrInput
 	// Data plane KubeAPI access capability See `extraConfiguration` below.
 	ExtraConfiguration ServiceMeshExtraConfigurationPtrInput
 	// Whether to forcibly delete the ASM instance. Value:
-	// -'true': force deletion of ASM instance
-	// -'false': no forced deletion of ASM instance
-	//
-	// Default value: false
 	Force pulumi.BoolPtrInput
 	// Load balancing information See `loadBalancer` below.
 	LoadBalancer ServiceMeshLoadBalancerPtrInput
@@ -365,26 +325,22 @@ func (o ServiceMeshOutput) ClusterIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *ServiceMesh) pulumi.StringArrayOutput { return v.ClusterIds }).(pulumi.StringArrayOutput)
 }
 
-// Cluster specification
+// Cluster specification. Valid values: `standard`, `enterprise`, `ultimate`.
 func (o ServiceMeshOutput) ClusterSpec() pulumi.StringOutput {
 	return o.ApplyT(func(v *ServiceMesh) pulumi.StringOutput { return v.ClusterSpec }).(pulumi.StringOutput)
 }
 
-// Service grid creation time
+// (String) Service grid creation time
 func (o ServiceMeshOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *ServiceMesh) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
 
 // Whether to customize Prometheus. Value:
-// -'true': custom Prometheus.
-// -'false': Do not customize Prometheus.
-//
-// Default value: 'false '.
 func (o ServiceMeshOutput) CustomizedPrometheus() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *ServiceMesh) pulumi.BoolPtrOutput { return v.CustomizedPrometheus }).(pulumi.BoolPtrOutput)
 }
 
-// Grid instance version type (for example: the standard, the Pro version, etc.)
+// Grid instance version type (for example: the standard, the Pro version, etc.) Valid values: `Default`, `Pro`.
 func (o ServiceMeshOutput) Edition() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ServiceMesh) pulumi.StringPtrOutput { return v.Edition }).(pulumi.StringPtrOutput)
 }
@@ -395,15 +351,11 @@ func (o ServiceMeshOutput) ExtraConfiguration() ServiceMeshExtraConfigurationOut
 }
 
 // Whether to forcibly delete the ASM instance. Value:
-// -'true': force deletion of ASM instance
-// -'false': no forced deletion of ASM instance
-//
-// Default value: false
 func (o ServiceMeshOutput) Force() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *ServiceMesh) pulumi.BoolPtrOutput { return v.Force }).(pulumi.BoolPtrOutput)
 }
 
-// Kubeconfig configuration content
+// (String) Kubeconfig configuration content
 func (o ServiceMeshOutput) Kubeconfig() pulumi.StringOutput {
 	return o.ApplyT(func(v *ServiceMesh) pulumi.StringOutput { return v.Kubeconfig }).(pulumi.StringOutput)
 }
@@ -433,7 +385,7 @@ func (o ServiceMeshOutput) ServiceMeshName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ServiceMesh) pulumi.StringPtrOutput { return v.ServiceMeshName }).(pulumi.StringPtrOutput)
 }
 
-// The status of the resource
+// (String) The status of the resource
 func (o ServiceMeshOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *ServiceMesh) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

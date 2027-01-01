@@ -18,14 +18,14 @@ public final class AlertScheduleArgs extends com.pulumi.resources.ResourceArgs {
     public static final AlertScheduleArgs Empty = new AlertScheduleArgs();
 
     /**
-     * Cron expression, the minimum accuracy is minutes, 24 hours. For example, 0 0/1 * * * means that the check is conducted every 1 hour from 00:00. When type is set to Cron, cronExpression must be set.
+     * Cron expression, the minimum accuracy is minutes, 24 hours. For example, 0 0/1 ** * means that the check is conducted every 1 hour from 00:00. When type is set to Cron, cronExpression must be set.
      * 
      */
     @Import(name="cronExpression")
     private @Nullable Output<String> cronExpression;
 
     /**
-     * @return Cron expression, the minimum accuracy is minutes, 24 hours. For example, 0 0/1 * * * means that the check is conducted every 1 hour from 00:00. When type is set to Cron, cronExpression must be set.
+     * @return Cron expression, the minimum accuracy is minutes, 24 hours. For example, 0 0/1 ** * means that the check is conducted every 1 hour from 00:00. When type is set to Cron, cronExpression must be set.
      * 
      */
     public Optional<Output<String>> cronExpression() {
@@ -137,7 +137,7 @@ public final class AlertScheduleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param cronExpression Cron expression, the minimum accuracy is minutes, 24 hours. For example, 0 0/1 * * * means that the check is conducted every 1 hour from 00:00. When type is set to Cron, cronExpression must be set.
+         * @param cronExpression Cron expression, the minimum accuracy is minutes, 24 hours. For example, 0 0/1 ** * means that the check is conducted every 1 hour from 00:00. When type is set to Cron, cronExpression must be set.
          * 
          * @return builder
          * 
@@ -148,7 +148,7 @@ public final class AlertScheduleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param cronExpression Cron expression, the minimum accuracy is minutes, 24 hours. For example, 0 0/1 * * * means that the check is conducted every 1 hour from 00:00. When type is set to Cron, cronExpression must be set.
+         * @param cronExpression Cron expression, the minimum accuracy is minutes, 24 hours. For example, 0 0/1 ** * means that the check is conducted every 1 hour from 00:00. When type is set to Cron, cronExpression must be set.
          * 
          * @return builder
          * 

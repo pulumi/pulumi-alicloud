@@ -12,62 +12,62 @@ import javax.annotation.Nullable;
 @CustomType
 public final class DbInstanceSecurityIpList {
     /**
-     * @return Security group name.
+     * @return (String) Security group name.
      * 
      */
     private @Nullable String groupName;
     /**
-     * @return The tag of Security group.
+     * @return (String) The tag of Security group.
      * 
      */
     private @Nullable String groupTag;
     /**
-     * @return The network type of Security group.
+     * @return (String) The network type of Security group.
      * 
      */
     private @Nullable String listNetType;
     /**
-     * @return The IP list of Security group. Each single IP value should be Separated by comma.
+     * @return (String) The IP list of Security group. Each single IP value should be Separated by comma.
      * 
      */
     private @Nullable String securityIpList;
     /**
-     * @return The IP address type. Valid values: `ipv4`, `ipv6` (not supported).
+     * @return (String) The IP address type. Valid values: `ipv4`, `ipv6` (not supported).
      * 
      */
     private @Nullable String securityIpType;
 
     private DbInstanceSecurityIpList() {}
     /**
-     * @return Security group name.
+     * @return (String) Security group name.
      * 
      */
     public Optional<String> groupName() {
         return Optional.ofNullable(this.groupName);
     }
     /**
-     * @return The tag of Security group.
+     * @return (String) The tag of Security group.
      * 
      */
     public Optional<String> groupTag() {
         return Optional.ofNullable(this.groupTag);
     }
     /**
-     * @return The network type of Security group.
+     * @return (String) The network type of Security group.
      * 
      */
     public Optional<String> listNetType() {
         return Optional.ofNullable(this.listNetType);
     }
     /**
-     * @return The IP list of Security group. Each single IP value should be Separated by comma.
+     * @return (String) The IP list of Security group. Each single IP value should be Separated by comma.
      * 
      */
     public Optional<String> securityIpList() {
         return Optional.ofNullable(this.securityIpList);
     }
     /**
-     * @return The IP address type. Valid values: `ipv4`, `ipv6` (not supported).
+     * @return (String) The IP address type. Valid values: `ipv4`, `ipv6` (not supported).
      * 
      */
     public Optional<String> securityIpType() {

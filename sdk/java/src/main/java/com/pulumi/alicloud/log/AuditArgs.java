@@ -64,14 +64,14 @@ public final class AuditArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Resource Directory type. Optional values are all or custom. If the value is custom, argument multiAccount should be provided.
+     * Resource Directory type. Optional values are all or custom. If the value is custom, argument `multiAccount` should be provided. Valid values: `custom`, `all`.
      * 
      */
     @Import(name="resourceDirectoryType")
     private @Nullable Output<String> resourceDirectoryType;
 
     /**
-     * @return Resource Directory type. Optional values are all or custom. If the value is custom, argument multiAccount should be provided.
+     * @return Resource Directory type. Optional values are all or custom. If the value is custom, argument `multiAccount` should be provided. Valid values: `custom`, `all`.
      * 
      */
     public Optional<Output<String>> resourceDirectoryType() {
@@ -195,7 +195,7 @@ public final class AuditArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resourceDirectoryType Resource Directory type. Optional values are all or custom. If the value is custom, argument multiAccount should be provided.
+         * @param resourceDirectoryType Resource Directory type. Optional values are all or custom. If the value is custom, argument `multiAccount` should be provided. Valid values: `custom`, `all`.
          * 
          * @return builder
          * 
@@ -206,7 +206,7 @@ public final class AuditArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resourceDirectoryType Resource Directory type. Optional values are all or custom. If the value is custom, argument multiAccount should be provided.
+         * @param resourceDirectoryType Resource Directory type. Optional values are all or custom. If the value is custom, argument `multiAccount` should be provided. Valid values: `custom`, `all`.
          * 
          * @return builder
          * 

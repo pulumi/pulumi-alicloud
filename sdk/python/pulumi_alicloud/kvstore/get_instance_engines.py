@@ -54,7 +54,7 @@ class GetInstanceEnginesResult:
     @pulumi.getter
     def engine(self) -> Optional[_builtins.str]:
         """
-        Database type.
+        (String) Database type.
         """
         return pulumi.get(self, "engine")
 
@@ -62,7 +62,7 @@ class GetInstanceEnginesResult:
     @pulumi.getter(name="engineVersion")
     def engine_version(self) -> Optional[_builtins.str]:
         """
-        Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance version.
+        (String) Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance version.
         """
         return pulumi.get(self, "engine_version")
 
@@ -83,7 +83,7 @@ class GetInstanceEnginesResult:
     @pulumi.getter(name="instanceEngines")
     def instance_engines(self) -> Sequence['outputs.GetInstanceEnginesInstanceEngineResult']:
         """
-        A list of Tair (Redis OSS-Compatible) And Memcache (KVStore) available instance engines. Each element contains the following attributes:
+        A list of Tair (Redis OSS-Compatible) And Memcache (KVStore) available instance engines.
         """
         return pulumi.get(self, "instance_engines")
 
@@ -96,7 +96,7 @@ class GetInstanceEnginesResult:
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> _builtins.str:
         """
-        The Zone to launch the Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance.
+        (String) The Zone to launch the Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance.
         """
         return pulumi.get(self, "zone_id")
 

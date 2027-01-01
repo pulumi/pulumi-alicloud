@@ -85,28 +85,28 @@ public class ReplicaGroupDrill extends com.pulumi.resources.CustomResource {
         return this.groupId;
     }
     /**
-     * The first ID of the resource.
+     * (String) The first ID of the resource.
      * 
      */
     @Export(name="replicaGroupDrillId", refs={String.class}, tree="[0]")
     private Output<String> replicaGroupDrillId;
 
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public Output<String> replicaGroupDrillId() {
         return this.replicaGroupDrillId;
     }
     /**
-     * Walkthrough status. _failed: Execution failed._failed: Cleanup failed.
+     * (String) Walkthrough status. _failed: Execution failed._failed: Cleanup failed.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Walkthrough status. _failed: Execution failed._failed: Cleanup failed.
+     * @return (String) Walkthrough status. _failed: Execution failed._failed: Cleanup failed.
      * 
      */
     public Output<String> status() {

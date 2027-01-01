@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Cdn.Outputs
     public sealed class GetBlockedRegionsRegionResult
     {
         /// <summary>
-        /// The region to which the country belongs.
+        /// (String) The region to which the country belongs.
         /// </summary>
         public readonly string Continent;
         /// <summary>
-        /// National region abbreviation.
+        /// (String) National region abbreviation.
         /// </summary>
         public readonly string CountriesAndRegions;
         /// <summary>
-        /// The name of the country and region.
+        /// (String) The name of the country and region.
         /// </summary>
         public readonly string CountriesAndRegionsName;
 

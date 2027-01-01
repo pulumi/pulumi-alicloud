@@ -11,50 +11,50 @@ import java.util.Objects;
 @CustomType
 public final class GetRamDirectoriesDirectoryLog {
     /**
-     * @return The level of log.
+     * @return (String) The level of log.
      * 
      */
     private String level;
     /**
-     * @return The message of log.
+     * @return (String) The message of log.
      * 
      */
     private String message;
     /**
-     * @return The step of log.
+     * @return (String) The step of log.
      * 
      */
     private String step;
     /**
-     * @return The time stamp of log.
+     * @return (String) The time stamp of log.
      * 
      */
     private String timeStamp;
 
     private GetRamDirectoriesDirectoryLog() {}
     /**
-     * @return The level of log.
+     * @return (String) The level of log.
      * 
      */
     public String level() {
         return this.level;
     }
     /**
-     * @return The message of log.
+     * @return (String) The message of log.
      * 
      */
     public String message() {
         return this.message;
     }
     /**
-     * @return The step of log.
+     * @return (String) The step of log.
      * 
      */
     public String step() {
         return this.step;
     }
     /**
-     * @return The time stamp of log.
+     * @return (String) The time stamp of log.
      * 
      */
     public String timeStamp() {

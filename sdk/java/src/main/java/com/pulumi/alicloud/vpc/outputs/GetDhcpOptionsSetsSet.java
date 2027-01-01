@@ -12,48 +12,44 @@ import java.util.Objects;
 @CustomType
 public final class GetDhcpOptionsSetsSet {
     /**
-     * @return The Number of VPCs bound by the DHCP option set.
+     * @return (Int) The Number of VPCs bound by the DHCP option set.
      * 
      */
     private Integer associateVpcCount;
     /**
-     * @return The description of the DHCP options set. The description must be 2 to 256
+     * @return (String) The description of the DHCP options set. The description must be 2 to 256
      * characters in length and cannot start with `http://` or `https://`.
      * 
      */
     private String dhcpOptionsSetDescription;
     /**
-     * @return The resource ID in terraform of Dhcp Options Set.
+     * @return (String) The resource ID in terraform of Dhcp Options Set.
      * 
      */
     private String dhcpOptionsSetId;
     /**
-     * @return The root domain, for example, example.com. After a DHCP options set is associated with a
-     * Virtual Private Cloud (VPC) network, the root domain in the DHCP options set is automatically synchronized to the
-     * ECS instances in the VPC network.
+     * @return The name of the DHCP options set.The name must be 2 to 128 characters in length and can contain letters, Chinese characters, digits, underscores (_), and hyphens (-). It must start with a letter or a Chinese character.
      * 
      */
     private String dhcpOptionsSetName;
     /**
-     * @return The root domain, for example, example.com. After a DHCP options set is associated with a Virtual
-     * Private Cloud (VPC) network, the root domain in the DHCP options set is automatically synchronized to the ECS
-     * instances in the VPC network.
+     * @return The root domain, for example, example.com. After a DHCP options set is associated with a Virtual Private Cloud (VPC) network, the root domain in the DHCP options set is automatically synchronized to the ECS instances in the VPC network.
      * 
      */
     private String domainName;
     /**
-     * @return The DNS server IP addresses. Up to four DNS server IP addresses can be specified. IP
+     * @return (String) The DNS server IP addresses. Up to four DNS server IP addresses can be specified. IP
      * addresses must be separated with commas (,).
      * 
      */
     private String domainNameServers;
     /**
-     * @return The resource ID in terraform of Dhcp Options Set.
+     * @return (String) The resource ID in terraform of Dhcp Options Set.
      * 
      */
     private String id;
     /**
-     * @return The ID of the account to which the DHCP options set belongs.
+     * @return (String) The ID of the account to which the DHCP options set belongs.
      * 
      */
     private String ownerId;
@@ -65,14 +61,14 @@ public final class GetDhcpOptionsSetsSet {
 
     private GetDhcpOptionsSetsSet() {}
     /**
-     * @return The Number of VPCs bound by the DHCP option set.
+     * @return (Int) The Number of VPCs bound by the DHCP option set.
      * 
      */
     public Integer associateVpcCount() {
         return this.associateVpcCount;
     }
     /**
-     * @return The description of the DHCP options set. The description must be 2 to 256
+     * @return (String) The description of the DHCP options set. The description must be 2 to 256
      * characters in length and cannot start with `http://` or `https://`.
      * 
      */
@@ -80,32 +76,28 @@ public final class GetDhcpOptionsSetsSet {
         return this.dhcpOptionsSetDescription;
     }
     /**
-     * @return The resource ID in terraform of Dhcp Options Set.
+     * @return (String) The resource ID in terraform of Dhcp Options Set.
      * 
      */
     public String dhcpOptionsSetId() {
         return this.dhcpOptionsSetId;
     }
     /**
-     * @return The root domain, for example, example.com. After a DHCP options set is associated with a
-     * Virtual Private Cloud (VPC) network, the root domain in the DHCP options set is automatically synchronized to the
-     * ECS instances in the VPC network.
+     * @return The name of the DHCP options set.The name must be 2 to 128 characters in length and can contain letters, Chinese characters, digits, underscores (_), and hyphens (-). It must start with a letter or a Chinese character.
      * 
      */
     public String dhcpOptionsSetName() {
         return this.dhcpOptionsSetName;
     }
     /**
-     * @return The root domain, for example, example.com. After a DHCP options set is associated with a Virtual
-     * Private Cloud (VPC) network, the root domain in the DHCP options set is automatically synchronized to the ECS
-     * instances in the VPC network.
+     * @return The root domain, for example, example.com. After a DHCP options set is associated with a Virtual Private Cloud (VPC) network, the root domain in the DHCP options set is automatically synchronized to the ECS instances in the VPC network.
      * 
      */
     public String domainName() {
         return this.domainName;
     }
     /**
-     * @return The DNS server IP addresses. Up to four DNS server IP addresses can be specified. IP
+     * @return (String) The DNS server IP addresses. Up to four DNS server IP addresses can be specified. IP
      * addresses must be separated with commas (,).
      * 
      */
@@ -113,14 +105,14 @@ public final class GetDhcpOptionsSetsSet {
         return this.domainNameServers;
     }
     /**
-     * @return The resource ID in terraform of Dhcp Options Set.
+     * @return (String) The resource ID in terraform of Dhcp Options Set.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ID of the account to which the DHCP options set belongs.
+     * @return (String) The ID of the account to which the DHCP options set belongs.
      * 
      */
     public String ownerId() {

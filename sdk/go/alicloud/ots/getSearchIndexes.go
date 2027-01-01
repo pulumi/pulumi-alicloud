@@ -11,11 +11,11 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// This data source provides the ots search index of the current Alibaba Cloud user.
+// This data source provides the OTS search indexes of the current Alibaba Cloud user.
 //
 // For information about OTS search index and how to use it, see [Search index overview](https://www.alibabacloud.com/help/en/tablestore/latest/search-index-overview).
 //
-// > **NOTE:** Available in v1.187.0+.
+// > **NOTE:** Available since v1.187.0+.
 //
 // ## Example Usage
 //
@@ -35,12 +35,12 @@ import (
 //				InstanceName: "sample-instance",
 //				TableName:    "sample-table",
 //				NameRegex:    pulumi.StringRef("sample-search-index"),
-//				OutputFile:   pulumi.StringRef("search-indexs.txt"),
+//				OutputFile:   pulumi.StringRef("search-indexes.txt"),
 //			}, nil)
 //			if err != nil {
 //				return err
 //			}
-//			ctx.Export("firstSearchIndexId", pulumi.Any(searchIndexDs.Indexs[0].Id))
+//			ctx.Export("firstSearchIndexId", searchIndexDs.Indexes[0].Id)
 //			return nil
 //		})
 //	}
@@ -74,17 +74,17 @@ type GetSearchIndexesArgs struct {
 type GetSearchIndexesResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of search index IDs.
+	// (List) A list of search index IDs.
 	Ids []string `pulumi:"ids"`
-	// A list of indexes. Each element contains the following attributes:
+	// A list of indexes.
 	Indexes []GetSearchIndexesIndex `pulumi:"indexes"`
-	// The OTS instance name.
+	// (String) The OTS instance name.
 	InstanceName string  `pulumi:"instanceName"`
 	NameRegex    *string `pulumi:"nameRegex"`
-	// A list of search index  names.
+	// (List) A list of search index  names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The table name of the OTS which could not be changed.
+	// (String) The table name of the OTS which could not be changed.
 	TableName string `pulumi:"tableName"`
 }
 
@@ -131,17 +131,17 @@ func (o GetSearchIndexesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSearchIndexesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of search index IDs.
+// (List) A list of search index IDs.
 func (o GetSearchIndexesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetSearchIndexesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// A list of indexes. Each element contains the following attributes:
+// A list of indexes.
 func (o GetSearchIndexesResultOutput) Indexes() GetSearchIndexesIndexArrayOutput {
 	return o.ApplyT(func(v GetSearchIndexesResult) []GetSearchIndexesIndex { return v.Indexes }).(GetSearchIndexesIndexArrayOutput)
 }
 
-// The OTS instance name.
+// (String) The OTS instance name.
 func (o GetSearchIndexesResultOutput) InstanceName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSearchIndexesResult) string { return v.InstanceName }).(pulumi.StringOutput)
 }
@@ -150,7 +150,7 @@ func (o GetSearchIndexesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSearchIndexesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of search index  names.
+// (List) A list of search index  names.
 func (o GetSearchIndexesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetSearchIndexesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -159,7 +159,7 @@ func (o GetSearchIndexesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSearchIndexesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The table name of the OTS which could not be changed.
+// (String) The table name of the OTS which could not be changed.
 func (o GetSearchIndexesResultOutput) TableName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSearchIndexesResult) string { return v.TableName }).(pulumi.StringOutput)
 }

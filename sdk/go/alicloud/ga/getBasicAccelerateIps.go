@@ -68,25 +68,25 @@ type GetBasicAccelerateIpsArgs struct {
 	IpSetId string `pulumi:"ipSetId"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
-	// The status of the Global Accelerator Basic Accelerate IP instance. Valid Value: `active`, `binding`, `bound`, `unbinding`, `deleting`.
+	// The status of the Global Accelerator Basic Accelerate IP instance. Valid Value: `active`, `binding`, `bound`, `unbinding`, `deleting`. Valid values: `active`, `binding`, `bound`, `unbinding`, `deleting`.
 	Status *string `pulumi:"status"`
 }
 
 // A collection of values returned by getBasicAccelerateIps.
 type GetBasicAccelerateIpsResult struct {
-	// The address of the Basic Accelerate IP.
+	// (String) The address of the Basic Accelerate IP.
 	AccelerateIpAddress *string `pulumi:"accelerateIpAddress"`
-	// The id of the Basic Accelerate IP.
+	// (String) The id of the Basic Accelerate IP.
 	AccelerateIpId *string `pulumi:"accelerateIpId"`
 	// The provider-assigned unique ID for this managed resource.
 	Id  string   `pulumi:"id"`
 	Ids []string `pulumi:"ids"`
-	// The ID of the Basic Ip Set.
+	// (String) The ID of the Basic Ip Set.
 	IpSetId string `pulumi:"ipSetId"`
-	// A list of Global Accelerator Basic Accelerate IPs. Each element contains the following attributes:
+	// A list of Global Accelerator Basic Accelerate IPs.
 	Ips        []GetBasicAccelerateIpsIp `pulumi:"ips"`
 	OutputFile *string                   `pulumi:"outputFile"`
-	// The status of the Basic Accelerate IP instance.
+	// (String) The status of the Basic Accelerate IP instance.
 	Status *string `pulumi:"status"`
 }
 
@@ -107,7 +107,7 @@ type GetBasicAccelerateIpsOutputArgs struct {
 	IpSetId pulumi.StringInput `pulumi:"ipSetId"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
-	// The status of the Global Accelerator Basic Accelerate IP instance. Valid Value: `active`, `binding`, `bound`, `unbinding`, `deleting`.
+	// The status of the Global Accelerator Basic Accelerate IP instance. Valid Value: `active`, `binding`, `bound`, `unbinding`, `deleting`. Valid values: `active`, `binding`, `bound`, `unbinding`, `deleting`.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 }
 
@@ -130,12 +130,12 @@ func (o GetBasicAccelerateIpsResultOutput) ToGetBasicAccelerateIpsResultOutputWi
 	return o
 }
 
-// The address of the Basic Accelerate IP.
+// (String) The address of the Basic Accelerate IP.
 func (o GetBasicAccelerateIpsResultOutput) AccelerateIpAddress() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetBasicAccelerateIpsResult) *string { return v.AccelerateIpAddress }).(pulumi.StringPtrOutput)
 }
 
-// The id of the Basic Accelerate IP.
+// (String) The id of the Basic Accelerate IP.
 func (o GetBasicAccelerateIpsResultOutput) AccelerateIpId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetBasicAccelerateIpsResult) *string { return v.AccelerateIpId }).(pulumi.StringPtrOutput)
 }
@@ -149,12 +149,12 @@ func (o GetBasicAccelerateIpsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetBasicAccelerateIpsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// The ID of the Basic Ip Set.
+// (String) The ID of the Basic Ip Set.
 func (o GetBasicAccelerateIpsResultOutput) IpSetId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBasicAccelerateIpsResult) string { return v.IpSetId }).(pulumi.StringOutput)
 }
 
-// A list of Global Accelerator Basic Accelerate IPs. Each element contains the following attributes:
+// A list of Global Accelerator Basic Accelerate IPs.
 func (o GetBasicAccelerateIpsResultOutput) Ips() GetBasicAccelerateIpsIpArrayOutput {
 	return o.ApplyT(func(v GetBasicAccelerateIpsResult) []GetBasicAccelerateIpsIp { return v.Ips }).(GetBasicAccelerateIpsIpArrayOutput)
 }
@@ -163,7 +163,7 @@ func (o GetBasicAccelerateIpsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetBasicAccelerateIpsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The status of the Basic Accelerate IP instance.
+// (String) The status of the Basic Accelerate IP instance.
 func (o GetBasicAccelerateIpsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetBasicAccelerateIpsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

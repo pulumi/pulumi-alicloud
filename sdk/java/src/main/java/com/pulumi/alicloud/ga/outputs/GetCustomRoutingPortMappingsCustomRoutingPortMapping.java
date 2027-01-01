@@ -19,7 +19,7 @@ public final class GetCustomRoutingPortMappingsCustomRoutingPortMapping {
      */
     private String acceleratorId;
     /**
-     * @return The acceleration port.
+     * @return (Int) The acceleration port.
      * 
      */
     private Integer acceleratorPort;
@@ -34,12 +34,12 @@ public final class GetCustomRoutingPortMappingsCustomRoutingPortMapping {
      */
     private String endpointGroupId;
     /**
-     * @return The ID of the region in which the endpoint group resides.
+     * @return (String) The ID of the region in which the endpoint group resides.
      * 
      */
     private String endpointGroupRegion;
     /**
-     * @return The ID of the endpoint.
+     * @return (String) The ID of the endpoint.
      * 
      */
     private String endpointId;
@@ -49,7 +49,7 @@ public final class GetCustomRoutingPortMappingsCustomRoutingPortMapping {
      */
     private String listenerId;
     /**
-     * @return The protocol of the backend service.
+     * @return (List) The protocol of the backend service.
      * 
      */
     private List<String> protocols;
@@ -59,7 +59,7 @@ public final class GetCustomRoutingPortMappingsCustomRoutingPortMapping {
      */
     private String status;
     /**
-     * @return The ID of the endpoint (vSwitch).
+     * @return (String) The ID of the endpoint (vSwitch).
      * 
      */
     private String vswitch;
@@ -73,7 +73,7 @@ public final class GetCustomRoutingPortMappingsCustomRoutingPortMapping {
         return this.acceleratorId;
     }
     /**
-     * @return The acceleration port.
+     * @return (Int) The acceleration port.
      * 
      */
     public Integer acceleratorPort() {
@@ -94,14 +94,14 @@ public final class GetCustomRoutingPortMappingsCustomRoutingPortMapping {
         return this.endpointGroupId;
     }
     /**
-     * @return The ID of the region in which the endpoint group resides.
+     * @return (String) The ID of the region in which the endpoint group resides.
      * 
      */
     public String endpointGroupRegion() {
         return this.endpointGroupRegion;
     }
     /**
-     * @return The ID of the endpoint.
+     * @return (String) The ID of the endpoint.
      * 
      */
     public String endpointId() {
@@ -115,7 +115,7 @@ public final class GetCustomRoutingPortMappingsCustomRoutingPortMapping {
         return this.listenerId;
     }
     /**
-     * @return The protocol of the backend service.
+     * @return (List) The protocol of the backend service.
      * 
      */
     public List<String> protocols() {
@@ -129,7 +129,7 @@ public final class GetCustomRoutingPortMappingsCustomRoutingPortMapping {
         return this.status;
     }
     /**
-     * @return The ID of the endpoint (vSwitch).
+     * @return (String) The ID of the endpoint (vSwitch).
      * 
      */
     public String vswitch() {

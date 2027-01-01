@@ -11,38 +11,38 @@ import java.util.Objects;
 @CustomType
 public final class GetAlertsAlertConfigurationPolicyConfiguration {
     /**
-     * @return The ID of the action policy used.If the alert policy is in advanced mode and the selected alert policy is not configured with a dynamic action policy, set the actionPolicyId to an empty string.
+     * @return (String) The ID of the action policy used.If the alert policy is in advanced mode and the selected alert policy is not configured with a dynamic action policy, set the actionPolicyId to an empty string.
      * 
      */
     private String actionPolicyId;
     /**
-     * @return Alarm policy ID.If it is in simple mode or normal mode, set it to sls.builtin.dynamic (dynamic alarm policy built into the system).For advanced mode, set it to the specified alarm policy ID.
+     * @return (String) Alarm policy ID.If it is in simple mode or normal mode, set it to sls.builtin.dynamic (dynamic alarm policy built into the system).For advanced mode, set it to the specified alarm policy ID.
      * 
      */
     private String alertPolicyId;
     /**
-     * @return Repeat the waiting time. For example, 5m, 1H, etc.
+     * @return (String) Repeat the waiting time. For example, 5m, 1H, etc.
      * 
      */
     private String repeatInterval;
 
     private GetAlertsAlertConfigurationPolicyConfiguration() {}
     /**
-     * @return The ID of the action policy used.If the alert policy is in advanced mode and the selected alert policy is not configured with a dynamic action policy, set the actionPolicyId to an empty string.
+     * @return (String) The ID of the action policy used.If the alert policy is in advanced mode and the selected alert policy is not configured with a dynamic action policy, set the actionPolicyId to an empty string.
      * 
      */
     public String actionPolicyId() {
         return this.actionPolicyId;
     }
     /**
-     * @return Alarm policy ID.If it is in simple mode or normal mode, set it to sls.builtin.dynamic (dynamic alarm policy built into the system).For advanced mode, set it to the specified alarm policy ID.
+     * @return (String) Alarm policy ID.If it is in simple mode or normal mode, set it to sls.builtin.dynamic (dynamic alarm policy built into the system).For advanced mode, set it to the specified alarm policy ID.
      * 
      */
     public String alertPolicyId() {
         return this.alertPolicyId;
     }
     /**
-     * @return Repeat the waiting time. For example, 5m, 1H, etc.
+     * @return (String) Repeat the waiting time. For example, 5m, 1H, etc.
      * 
      */
     public String repeatInterval() {

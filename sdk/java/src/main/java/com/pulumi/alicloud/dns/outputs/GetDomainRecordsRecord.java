@@ -13,45 +13,125 @@ import java.util.Objects;
 
 @CustomType
 public final class GetDomainRecordsRecord {
+    /**
+     * @return The domain name associated with the records.
+     * 
+     */
     private String domainName;
+    /**
+     * @return (String) The host record.
+     * 
+     */
     private String hostRecord;
+    /**
+     * @return The ISP line of the record.
+     * 
+     */
     private String line;
+    /**
+     * @return (Bool) Whether the record is locked.
+     * 
+     */
     private Boolean locked;
+    /**
+     * @return (Int) The priority of the MX record.
+     * 
+     */
     private Integer priority;
+    /**
+     * @return (String) The ID of the record.
+     * 
+     */
     private String recordId;
+    /**
+     * @return The status of the record. Valid values: `enable` and `disable`.
+     * 
+     */
     private String status;
+    /**
+     * @return (Float) The TTL of the record.
+     * 
+     */
     private Double ttl;
+    /**
+     * @return The type of the domain record. Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `CAA`, `REDIRECT_URL` and `FORWORD_URL`.
+     * 
+     */
     private String type;
+    /**
+     * @return (String) The value of the record.
+     * 
+     */
     private String value;
 
     private GetDomainRecordsRecord() {}
+    /**
+     * @return The domain name associated with the records.
+     * 
+     */
     public String domainName() {
         return this.domainName;
     }
+    /**
+     * @return (String) The host record.
+     * 
+     */
     public String hostRecord() {
         return this.hostRecord;
     }
+    /**
+     * @return The ISP line of the record.
+     * 
+     */
     public String line() {
         return this.line;
     }
+    /**
+     * @return (Bool) Whether the record is locked.
+     * 
+     */
     public Boolean locked() {
         return this.locked;
     }
+    /**
+     * @return (Int) The priority of the MX record.
+     * 
+     */
     public Integer priority() {
         return this.priority;
     }
+    /**
+     * @return (String) The ID of the record.
+     * 
+     */
     public String recordId() {
         return this.recordId;
     }
+    /**
+     * @return The status of the record. Valid values: `enable` and `disable`.
+     * 
+     */
     public String status() {
         return this.status;
     }
+    /**
+     * @return (Float) The TTL of the record.
+     * 
+     */
     public Double ttl() {
         return this.ttl;
     }
+    /**
+     * @return The type of the domain record. Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `CAA`, `REDIRECT_URL` and `FORWORD_URL`.
+     * 
+     */
     public String type() {
         return this.type;
     }
+    /**
+     * @return (String) The value of the record.
+     * 
+     */
     public String value() {
         return this.value;
     }

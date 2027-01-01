@@ -12,12 +12,12 @@ import java.util.Objects;
 @CustomType
 public final class GetInstanceTypesType {
     /**
-     * @return The ID of the instance type.
+     * @return (String) The ID of the instance type.
      * 
      */
     private String id;
     /**
-     * @return Local capacity of the applied ecs instance for emr cluster. Unit: GB.
+     * @return (Int) Local capacity of the applied ecs instance for emr cluster. Unit: GB.
      * 
      */
     private Integer localStorageCapacity;
@@ -29,14 +29,14 @@ public final class GetInstanceTypesType {
 
     private GetInstanceTypesType() {}
     /**
-     * @return The ID of the instance type.
+     * @return (String) The ID of the instance type.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Local capacity of the applied ecs instance for emr cluster. Unit: GB.
+     * @return (Int) Local capacity of the applied ecs instance for emr cluster. Unit: GB.
      * 
      */
     public Integer localStorageCapacity() {

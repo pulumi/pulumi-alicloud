@@ -108,35 +108,35 @@ type GetSwitchesArgs struct {
 
 // A collection of values returned by getSwitches.
 type GetSwitchesResult struct {
-	// CIDR block of the vSwitch.
+	// (String) CIDR block of the vSwitch.
 	CidrBlock *string `pulumi:"cidrBlock"`
 	DryRun    *bool   `pulumi:"dryRun"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of vSwitch IDs.
+	// (List) A list of vSwitch IDs.
 	Ids []string `pulumi:"ids"`
-	// Whether the vSwitch is the default one in the region.
+	// (Bool) Whether the vSwitch is the default one in the region.
 	IsDefault *bool   `pulumi:"isDefault"`
 	NameRegex *string `pulumi:"nameRegex"`
-	// A list of vSwitch names.
+	// (List) A list of vSwitch names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The resource group ID of the vSwitch.
+	// (String) The resource group ID of the vSwitch.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The route table ID of the vSwitch.
+	// (String) The route table ID of the vSwitch.
 	RouteTableId *string `pulumi:"routeTableId"`
-	// The status of the vSwitch.
+	// (String) The status of the vSwitch.
 	Status *string `pulumi:"status"`
-	// The Tags of the vSwitch.
+	// (Map) The Tags of the vSwitch.
 	Tags map[string]string `pulumi:"tags"`
-	// ID of the VPC that owns the vSwitch.
+	// (String) ID of the VPC that owns the vSwitch.
 	VpcId *string `pulumi:"vpcId"`
-	// Name of the vSwitch.
+	// (String) Name of the vSwitch.
 	VswitchName    *string `pulumi:"vswitchName"`
 	VswitchOwnerId *int    `pulumi:"vswitchOwnerId"`
-	// A list of VSwitches. Each element contains the following attributes:
+	// A list of VSwitches.
 	Vswitches []GetSwitchesVswitch `pulumi:"vswitches"`
-	// ID of the availability zone where the vSwitch is located.
+	// (String) ID of the availability zone where the vSwitch is located.
 	ZoneId *string `pulumi:"zoneId"`
 }
 
@@ -196,7 +196,7 @@ func (o GetSwitchesResultOutput) ToGetSwitchesResultOutputWithContext(ctx contex
 	return o
 }
 
-// CIDR block of the vSwitch.
+// (String) CIDR block of the vSwitch.
 func (o GetSwitchesResultOutput) CidrBlock() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSwitchesResult) *string { return v.CidrBlock }).(pulumi.StringPtrOutput)
 }
@@ -210,12 +210,12 @@ func (o GetSwitchesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSwitchesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of vSwitch IDs.
+// (List) A list of vSwitch IDs.
 func (o GetSwitchesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetSwitchesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// Whether the vSwitch is the default one in the region.
+// (Bool) Whether the vSwitch is the default one in the region.
 func (o GetSwitchesResultOutput) IsDefault() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetSwitchesResult) *bool { return v.IsDefault }).(pulumi.BoolPtrOutput)
 }
@@ -224,7 +224,7 @@ func (o GetSwitchesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSwitchesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of vSwitch names.
+// (List) A list of vSwitch names.
 func (o GetSwitchesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetSwitchesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -233,32 +233,32 @@ func (o GetSwitchesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSwitchesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The resource group ID of the vSwitch.
+// (String) The resource group ID of the vSwitch.
 func (o GetSwitchesResultOutput) ResourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSwitchesResult) *string { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }
 
-// The route table ID of the vSwitch.
+// (String) The route table ID of the vSwitch.
 func (o GetSwitchesResultOutput) RouteTableId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSwitchesResult) *string { return v.RouteTableId }).(pulumi.StringPtrOutput)
 }
 
-// The status of the vSwitch.
+// (String) The status of the vSwitch.
 func (o GetSwitchesResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSwitchesResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// The Tags of the vSwitch.
+// (Map) The Tags of the vSwitch.
 func (o GetSwitchesResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetSwitchesResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// ID of the VPC that owns the vSwitch.
+// (String) ID of the VPC that owns the vSwitch.
 func (o GetSwitchesResultOutput) VpcId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSwitchesResult) *string { return v.VpcId }).(pulumi.StringPtrOutput)
 }
 
-// Name of the vSwitch.
+// (String) Name of the vSwitch.
 func (o GetSwitchesResultOutput) VswitchName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSwitchesResult) *string { return v.VswitchName }).(pulumi.StringPtrOutput)
 }
@@ -267,12 +267,12 @@ func (o GetSwitchesResultOutput) VswitchOwnerId() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetSwitchesResult) *int { return v.VswitchOwnerId }).(pulumi.IntPtrOutput)
 }
 
-// A list of VSwitches. Each element contains the following attributes:
+// A list of VSwitches.
 func (o GetSwitchesResultOutput) Vswitches() GetSwitchesVswitchArrayOutput {
 	return o.ApplyT(func(v GetSwitchesResult) []GetSwitchesVswitch { return v.Vswitches }).(GetSwitchesVswitchArrayOutput)
 }
 
-// ID of the availability zone where the vSwitch is located.
+// (String) ID of the availability zone where the vSwitch is located.
 func (o GetSwitchesResultOutput) ZoneId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSwitchesResult) *string { return v.ZoneId }).(pulumi.StringPtrOutput)
 }

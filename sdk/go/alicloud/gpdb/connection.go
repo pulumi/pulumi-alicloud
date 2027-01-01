@@ -113,15 +113,15 @@ import (
 type Connection struct {
 	pulumi.CustomResourceState
 
-	// Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to <instance_id> + '-tf'.
+	// Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to `<instance_id>` + '-tf'.
 	ConnectionPrefix pulumi.StringOutput `pulumi:"connectionPrefix"`
-	// Connection instance string.
+	// (Computed, String) Connection instance string.
 	ConnectionString pulumi.StringOutput `pulumi:"connectionString"`
 	// The Id of instance that can run database.
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
-	// The ip address of connection string.
+	// (Computed, String) The ip address of connection string.
 	IpAddress pulumi.StringOutput `pulumi:"ipAddress"`
-	// Internet connection port. Valid value: [3200-3999]. Default to 3306.
+	// Internet connection port. Valid value: `3200-3999`. Default to `3306`.
 	Port pulumi.StringPtrOutput `pulumi:"port"`
 }
 
@@ -158,28 +158,28 @@ func GetConnection(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Connection resources.
 type connectionState struct {
-	// Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to <instance_id> + '-tf'.
+	// Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to `<instance_id>` + '-tf'.
 	ConnectionPrefix *string `pulumi:"connectionPrefix"`
-	// Connection instance string.
+	// (Computed, String) Connection instance string.
 	ConnectionString *string `pulumi:"connectionString"`
 	// The Id of instance that can run database.
 	InstanceId *string `pulumi:"instanceId"`
-	// The ip address of connection string.
+	// (Computed, String) The ip address of connection string.
 	IpAddress *string `pulumi:"ipAddress"`
-	// Internet connection port. Valid value: [3200-3999]. Default to 3306.
+	// Internet connection port. Valid value: `3200-3999`. Default to `3306`.
 	Port *string `pulumi:"port"`
 }
 
 type ConnectionState struct {
-	// Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to <instance_id> + '-tf'.
+	// Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to `<instance_id>` + '-tf'.
 	ConnectionPrefix pulumi.StringPtrInput
-	// Connection instance string.
+	// (Computed, String) Connection instance string.
 	ConnectionString pulumi.StringPtrInput
 	// The Id of instance that can run database.
 	InstanceId pulumi.StringPtrInput
-	// The ip address of connection string.
+	// (Computed, String) The ip address of connection string.
 	IpAddress pulumi.StringPtrInput
-	// Internet connection port. Valid value: [3200-3999]. Default to 3306.
+	// Internet connection port. Valid value: `3200-3999`. Default to `3306`.
 	Port pulumi.StringPtrInput
 }
 
@@ -194,21 +194,21 @@ func ConnectionExists(ctx *pulumi.Context,
 }
 
 type connectionArgs struct {
-	// Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to <instance_id> + '-tf'.
+	// Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to `<instance_id>` + '-tf'.
 	ConnectionPrefix *string `pulumi:"connectionPrefix"`
 	// The Id of instance that can run database.
 	InstanceId string `pulumi:"instanceId"`
-	// Internet connection port. Valid value: [3200-3999]. Default to 3306.
+	// Internet connection port. Valid value: `3200-3999`. Default to `3306`.
 	Port *string `pulumi:"port"`
 }
 
 // The set of arguments for constructing a Connection resource.
 type ConnectionArgs struct {
-	// Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to <instance_id> + '-tf'.
+	// Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to `<instance_id>` + '-tf'.
 	ConnectionPrefix pulumi.StringPtrInput
 	// The Id of instance that can run database.
 	InstanceId pulumi.StringInput
-	// Internet connection port. Valid value: [3200-3999]. Default to 3306.
+	// Internet connection port. Valid value: `3200-3999`. Default to `3306`.
 	Port pulumi.StringPtrInput
 }
 
@@ -299,12 +299,12 @@ func (o ConnectionOutput) ToConnectionOutputWithContext(ctx context.Context) Con
 	return o
 }
 
-// Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to <instance_id> + '-tf'.
+// Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to `<instance_id>` + '-tf'.
 func (o ConnectionOutput) ConnectionPrefix() pulumi.StringOutput {
 	return o.ApplyT(func(v *Connection) pulumi.StringOutput { return v.ConnectionPrefix }).(pulumi.StringOutput)
 }
 
-// Connection instance string.
+// (Computed, String) Connection instance string.
 func (o ConnectionOutput) ConnectionString() pulumi.StringOutput {
 	return o.ApplyT(func(v *Connection) pulumi.StringOutput { return v.ConnectionString }).(pulumi.StringOutput)
 }
@@ -314,12 +314,12 @@ func (o ConnectionOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Connection) pulumi.StringOutput { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The ip address of connection string.
+// (Computed, String) The ip address of connection string.
 func (o ConnectionOutput) IpAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v *Connection) pulumi.StringOutput { return v.IpAddress }).(pulumi.StringOutput)
 }
 
-// Internet connection port. Valid value: [3200-3999]. Default to 3306.
+// Internet connection port. Valid value: `3200-3999`. Default to `3306`.
 func (o ConnectionOutput) Port() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Connection) pulumi.StringPtrOutput { return v.Port }).(pulumi.StringPtrOutput)
 }

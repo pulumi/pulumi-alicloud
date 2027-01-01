@@ -184,14 +184,14 @@ public class ClientInstanceAttachment extends com.pulumi.resources.CustomResourc
         return this.clientInstanceId;
     }
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Output<String> createTime() {
@@ -226,28 +226,50 @@ public class ClientInstanceAttachment extends com.pulumi.resources.CustomResourc
         return this.instanceId;
     }
     /**
-     * The region ID of the resource
+     * (String) The region ID of the resource
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return The region ID of the resource
+     * @return (String) The region ID of the resource
      * 
      */
     public Output<String> regionId() {
         return this.regionId;
     }
     /**
-     * The status of the resource
+     * The status of the EAIS instance. Supported values:
+     * - `Attaching`: The instance is being attached.
+     * - `Available`: The instance is available.
+     * - `Bindable`: The instance is ready to be bound.
+     * - `Bound`: The instance is bound.
+     * - `Detaching`: The instance is being detached.
+     * - `InUse`: The instance is in use.
+     * - `Starting`: The instance is starting.
+     * - `Stopped`: The instance is stopped.
+     * - `Unavailable`: The instance is unavailable.
+     * 
+     * &gt; **NOTE:** Setting `status` takes effect only when `category` is `ei` — set it to `InUse` to start the EI instance, or to `Bound` to stop it. When `category` is `eais` (the default) or not set, changes to `status` are ignored.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return The status of the EAIS instance. Supported values:
+     * - `Attaching`: The instance is being attached.
+     * - `Available`: The instance is available.
+     * - `Bindable`: The instance is ready to be bound.
+     * - `Bound`: The instance is bound.
+     * - `Detaching`: The instance is being detached.
+     * - `InUse`: The instance is in use.
+     * - `Starting`: The instance is starting.
+     * - `Stopped`: The instance is stopped.
+     * - `Unavailable`: The instance is unavailable.
+     * 
+     * &gt; **NOTE:** Setting `status` takes effect only when `category` is `ei` — set it to `InUse` to start the EI instance, or to `Bound` to stop it. When `category` is `eais` (the default) or not set, changes to `status` are ignored.
      * 
      */
     public Output<String> status() {

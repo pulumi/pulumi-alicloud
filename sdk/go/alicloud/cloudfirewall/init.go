@@ -25,10 +25,14 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &AddressBook{}
 	case "alicloud:cloudfirewall/aiTrafficAnalysisStatus:AiTrafficAnalysisStatus":
 		r = &AiTrafficAnalysisStatus{}
+	case "alicloud:cloudfirewall/asset:Asset":
+		r = &Asset{}
 	case "alicloud:cloudfirewall/controlPolicy:ControlPolicy":
 		r = &ControlPolicy{}
 	case "alicloud:cloudfirewall/controlPolicyOrder:ControlPolicyOrder":
 		r = &ControlPolicyOrder{}
+	case "alicloud:cloudfirewall/explicitProxyConfig:ExplicitProxyConfig":
+		r = &ExplicitProxyConfig{}
 	case "alicloud:cloudfirewall/firewallVpcFirewall:FirewallVpcFirewall":
 		r = &FirewallVpcFirewall{}
 	case "alicloud:cloudfirewall/firewallVpcFirewallCen:FirewallVpcFirewallCen":
@@ -92,12 +96,22 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"alicloud",
+		"cloudfirewall/asset",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
 		"cloudfirewall/controlPolicy",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
 		"alicloud",
 		"cloudfirewall/controlPolicyOrder",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"cloudfirewall/explicitProxyConfig",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

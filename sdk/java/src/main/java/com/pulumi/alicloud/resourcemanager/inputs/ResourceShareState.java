@@ -40,14 +40,14 @@ public final class ResourceShareState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The create time of resource share.
+     * (String) The create time of resource share.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The create time of resource share.
+     * @return (String) The create time of resource share.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -138,14 +138,14 @@ public final class ResourceShareState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The owner of resource share,  `Self` and `OtherAccounts`.
+     * (String) The owner of resource share,  `Self` and `OtherAccounts`.
      * 
      */
     @Import(name="resourceShareOwner")
     private @Nullable Output<String> resourceShareOwner;
 
     /**
-     * @return The owner of resource share,  `Self` and `OtherAccounts`.
+     * @return (String) The owner of resource share,  `Self` and `OtherAccounts`.
      * 
      */
     public Optional<Output<String>> resourceShareOwner() {
@@ -172,14 +172,14 @@ public final class ResourceShareState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The status of resource share.  `Active`,`Deleted` and `Deleting`.
+     * (String) The status of resource share.  `Active`,`Deleted` and `Deleting`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of resource share.  `Active`,`Deleted` and `Deleting`.
+     * @return (String) The status of resource share.  `Active`,`Deleted` and `Deleting`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -281,7 +281,7 @@ public final class ResourceShareState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param createTime The create time of resource share.
+         * @param createTime (String) The create time of resource share.
          * 
          * @return builder
          * 
@@ -292,7 +292,7 @@ public final class ResourceShareState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param createTime The create time of resource share.
+         * @param createTime (String) The create time of resource share.
          * 
          * @return builder
          * 
@@ -449,7 +449,7 @@ public final class ResourceShareState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param resourceShareOwner The owner of resource share,  `Self` and `OtherAccounts`.
+         * @param resourceShareOwner (String) The owner of resource share,  `Self` and `OtherAccounts`.
          * 
          * @return builder
          * 
@@ -460,7 +460,7 @@ public final class ResourceShareState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param resourceShareOwner The owner of resource share,  `Self` and `OtherAccounts`.
+         * @param resourceShareOwner (String) The owner of resource share,  `Self` and `OtherAccounts`.
          * 
          * @return builder
          * 
@@ -507,7 +507,7 @@ public final class ResourceShareState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param status The status of resource share.  `Active`,`Deleted` and `Deleting`.
+         * @param status (String) The status of resource share.  `Active`,`Deleted` and `Deleting`.
          * 
          * @return builder
          * 
@@ -518,7 +518,7 @@ public final class ResourceShareState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param status The status of resource share.  `Active`,`Deleted` and `Deleting`.
+         * @param status (String) The status of resource share.  `Active`,`Deleted` and `Deleting`.
          * 
          * @return builder
          * 

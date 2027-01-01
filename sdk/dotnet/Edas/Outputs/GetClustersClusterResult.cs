@@ -14,55 +14,55 @@ namespace Pulumi.AliCloud.Edas.Outputs
     public sealed class GetClustersClusterResult
     {
         /// <summary>
-        /// The ID of the cluster that you want to create the application.
+        /// (String) The ID of the cluster that you want to create the application.
         /// </summary>
         public readonly string ClusterId;
         /// <summary>
-        /// The name of the cluster.
+        /// (String) The name of the cluster.
         /// </summary>
         public readonly string ClusterName;
         /// <summary>
-        /// The type of the cluster, Valid values: 1: Swarm cluster. 2: ECS cluster. 3: Kubernetes cluster.
+        /// (Int) The type of the cluster, Valid values: `1`: Swarm cluster. 2: ECS cluster. 3: Kubernetes cluster.
         /// </summary>
         public readonly int ClusterType;
         /// <summary>
-        /// The total number of CPUs in the cluster.
+        /// (Int) The total number of CPUs in the cluster.
         /// </summary>
         public readonly int Cpu;
         /// <summary>
-        /// The number of used CPUs in the cluster.
+        /// (Int) The number of used CPUs in the cluster.
         /// </summary>
         public readonly int CpuUsed;
         /// <summary>
-        /// Cluster's creation time.
+        /// (Int) Cluster's creation time.
         /// </summary>
         public readonly int CreateTime;
         /// <summary>
-        /// The total amount of memory in the cluser. Unit: MB.
+        /// (Int) The total amount of memory in the cluser. Unit: MB.
         /// </summary>
         public readonly int Mem;
         /// <summary>
-        /// The amount of used memory in the cluser. Unit: MB.
+        /// (Int) The amount of used memory in the cluser. Unit: MB.
         /// </summary>
         public readonly int MemUsed;
         /// <summary>
-        /// The network type of the cluster. Valid values: 1: classic network. 2: VPC.
+        /// (Int) The network type of the cluster. Valid values: `1`: classic network. 2: VPC.
         /// </summary>
         public readonly int NetworkMode;
         /// <summary>
-        /// The number of the Elastic Compute Service (ECS) instances that are deployed to the cluster.
+        /// (Int) The number of the Elastic Compute Service (ECS) instances that are deployed to the cluster.
         /// </summary>
         public readonly int NodeNum;
         /// <summary>
-        /// The ID of the namespace the application belongs to.
+        /// (String) The ID of the namespace the application belongs to.
         /// </summary>
         public readonly string RegionId;
         /// <summary>
-        /// The time when the cluster was last updated.
+        /// (Int) The time when the cluster was last updated.
         /// </summary>
         public readonly int UpdateTime;
         /// <summary>
-        /// The ID of the Virtual Private Cloud (VPC) for the cluster.
+        /// (String) The ID of the Virtual Private Cloud (VPC) for the cluster.
         /// </summary>
         public readonly string VpcId;
 

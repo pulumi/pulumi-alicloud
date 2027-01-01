@@ -34,13 +34,13 @@ class ZonalEndpointArgs:
         The set of arguments for constructing a ZonalEndpoint resource.
 
         :param pulumi.Input[_builtins.str] db_cluster_id: The Id of cluster that can run database.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] db_cluster_nodes_ids: referenced from the db_cluster_nodes_ids attribute of alicloud_polardb_zonal_db_cluster..
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] db_cluster_nodes_ids: referenced from the `db_cluster_nodes_ids` attribute of `polardb.ZonalDbCluster`..
         :param pulumi.Input[_builtins.str] auto_add_new_nodes: Whether the new node automatically joins the default cluster address. Valid values are `Enable`, `Disable`. When creating a new custom endpoint, default to `Enable`.
         :param pulumi.Input[_builtins.str] db_endpoint_description: The name of the endpoint.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] endpoint_config: The advanced settings of the endpoint of Apsara PolarDB clusters are in JSON format. Including the settings of consistency level, transaction splitting, connection pool, and offload reads from primary node. For more details, see the [description of EndpointConfig in the Request parameters table for details](https://www.alibabacloud.com/help/doc-detail/116593.htm).
         :param pulumi.Input[_builtins.str] endpoint_type: Type of the endpoint. Valid values are `Custom`, `Cluster`, `Primary`, default to `Custom`. However when creating a new endpoint, it also only can be `Custom`.
-        :param pulumi.Input[_builtins.str] net_type: The network type of the endpoint address.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] nodes_keys: The list of backend nodes for the endpoint, with the attribute values derived from the map key of db_cluster_nodes_ids.
+        :param pulumi.Input[_builtins.str] net_type: The network type of the endpoint address. Valid values: `Private`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] nodes_keys: The list of backend nodes for the endpoint, with the attribute values derived from the map key of `db_cluster_nodes_ids`.
         :param pulumi.Input[_builtins.str] read_write_mode: Read or write mode. Valid values are `ReadWrite`, `ReadOnly`. When creating a new custom endpoint, default to `ReadOnly`.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of ENS VPC where to use the DB.
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of ENS virtual switch where to use the DB.
@@ -82,7 +82,7 @@ class ZonalEndpointArgs:
     @pulumi.getter(name="dbClusterNodesIds")
     def db_cluster_nodes_ids(self) -> pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]:
         """
-        referenced from the db_cluster_nodes_ids attribute of alicloud_polardb_zonal_db_cluster..
+        referenced from the `db_cluster_nodes_ids` attribute of `polardb.ZonalDbCluster`..
         """
         return pulumi.get(self, "db_cluster_nodes_ids")
 
@@ -142,7 +142,7 @@ class ZonalEndpointArgs:
     @pulumi.getter(name="netType")
     def net_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The network type of the endpoint address.
+        The network type of the endpoint address. Valid values: `Private`.
         """
         return pulumi.get(self, "net_type")
 
@@ -154,7 +154,7 @@ class ZonalEndpointArgs:
     @pulumi.getter(name="nodesKeys")
     def nodes_keys(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The list of backend nodes for the endpoint, with the attribute values derived from the map key of db_cluster_nodes_ids.
+        The list of backend nodes for the endpoint, with the attribute values derived from the map key of `db_cluster_nodes_ids`.
         """
         return pulumi.get(self, "nodes_keys")
 
@@ -221,17 +221,17 @@ class _ZonalEndpointState:
         Input properties used for looking up and filtering ZonalEndpoint resources.
 
         :param pulumi.Input[_builtins.str] auto_add_new_nodes: Whether the new node automatically joins the default cluster address. Valid values are `Enable`, `Disable`. When creating a new custom endpoint, default to `Enable`.
-        :param pulumi.Input[_builtins.str] connection_prefix: Prefix of the specified endpoint. The prefix must be 6 to 30 characters in length, and can contain lowercase letters, digits, and hyphens (-), must start with a letter and end with a digit or letter.
+        :param pulumi.Input[_builtins.str] connection_prefix: (Computed, String) Prefix of the specified endpoint. The prefix must be 6 to 30 characters in length, and can contain lowercase letters, digits, and hyphens (-), must start with a letter and end with a digit or letter.
         :param pulumi.Input[_builtins.str] db_cluster_id: The Id of cluster that can run database.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] db_cluster_nodes_ids: referenced from the db_cluster_nodes_ids attribute of alicloud_polardb_zonal_db_cluster..
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] db_cluster_nodes_ids: referenced from the `db_cluster_nodes_ids` attribute of `polardb.ZonalDbCluster`..
         :param pulumi.Input[_builtins.str] db_endpoint_description: The name of the endpoint.
-        :param pulumi.Input[_builtins.str] db_endpoint_id: The ID of the cluster endpoint.
+        :param pulumi.Input[_builtins.str] db_endpoint_id: (String) The ID of the cluster endpoint.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] endpoint_config: The advanced settings of the endpoint of Apsara PolarDB clusters are in JSON format. Including the settings of consistency level, transaction splitting, connection pool, and offload reads from primary node. For more details, see the [description of EndpointConfig in the Request parameters table for details](https://www.alibabacloud.com/help/doc-detail/116593.htm).
         :param pulumi.Input[_builtins.str] endpoint_type: Type of the endpoint. Valid values are `Custom`, `Cluster`, `Primary`, default to `Custom`. However when creating a new endpoint, it also only can be `Custom`.
-        :param pulumi.Input[_builtins.str] net_type: The network type of the endpoint address.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] nodes: Node id list for endpoint configuration.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] nodes_keys: The list of backend nodes for the endpoint, with the attribute values derived from the map key of db_cluster_nodes_ids.
-        :param pulumi.Input[_builtins.str] port: Port of the specified endpoint. Valid values: 3000 to 5999.
+        :param pulumi.Input[_builtins.str] net_type: The network type of the endpoint address. Valid values: `Private`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] nodes: (Computed, Set) Node id list for endpoint configuration.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] nodes_keys: The list of backend nodes for the endpoint, with the attribute values derived from the map key of `db_cluster_nodes_ids`.
+        :param pulumi.Input[_builtins.str] port: (Computed, String) Port of the specified endpoint. Valid values: `3000` to `5999`.
         :param pulumi.Input[_builtins.str] read_write_mode: Read or write mode. Valid values are `ReadWrite`, `ReadOnly`. When creating a new custom endpoint, default to `ReadOnly`.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of ENS VPC where to use the DB.
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of ENS virtual switch where to use the DB.
@@ -283,7 +283,7 @@ class _ZonalEndpointState:
     @pulumi.getter(name="connectionPrefix")
     def connection_prefix(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Prefix of the specified endpoint. The prefix must be 6 to 30 characters in length, and can contain lowercase letters, digits, and hyphens (-), must start with a letter and end with a digit or letter.
+        (Computed, String) Prefix of the specified endpoint. The prefix must be 6 to 30 characters in length, and can contain lowercase letters, digits, and hyphens (-), must start with a letter and end with a digit or letter.
         """
         return pulumi.get(self, "connection_prefix")
 
@@ -307,7 +307,7 @@ class _ZonalEndpointState:
     @pulumi.getter(name="dbClusterNodesIds")
     def db_cluster_nodes_ids(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        referenced from the db_cluster_nodes_ids attribute of alicloud_polardb_zonal_db_cluster..
+        referenced from the `db_cluster_nodes_ids` attribute of `polardb.ZonalDbCluster`..
         """
         return pulumi.get(self, "db_cluster_nodes_ids")
 
@@ -331,7 +331,7 @@ class _ZonalEndpointState:
     @pulumi.getter(name="dbEndpointId")
     def db_endpoint_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the cluster endpoint.
+        (String) The ID of the cluster endpoint.
         """
         return pulumi.get(self, "db_endpoint_id")
 
@@ -367,7 +367,7 @@ class _ZonalEndpointState:
     @pulumi.getter(name="netType")
     def net_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The network type of the endpoint address.
+        The network type of the endpoint address. Valid values: `Private`.
         """
         return pulumi.get(self, "net_type")
 
@@ -379,7 +379,7 @@ class _ZonalEndpointState:
     @pulumi.getter
     def nodes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Node id list for endpoint configuration.
+        (Computed, Set) Node id list for endpoint configuration.
         """
         return pulumi.get(self, "nodes")
 
@@ -391,7 +391,7 @@ class _ZonalEndpointState:
     @pulumi.getter(name="nodesKeys")
     def nodes_keys(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The list of backend nodes for the endpoint, with the attribute values derived from the map key of db_cluster_nodes_ids.
+        The list of backend nodes for the endpoint, with the attribute values derived from the map key of `db_cluster_nodes_ids`.
         """
         return pulumi.get(self, "nodes_keys")
 
@@ -403,7 +403,7 @@ class _ZonalEndpointState:
     @pulumi.getter
     def port(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Port of the specified endpoint. Valid values: 3000 to 5999.
+        (Computed, String) Port of the specified endpoint. Valid values: `3000` to `5999`.
         """
         return pulumi.get(self, "port")
 
@@ -541,12 +541,12 @@ class ZonalEndpoint(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] auto_add_new_nodes: Whether the new node automatically joins the default cluster address. Valid values are `Enable`, `Disable`. When creating a new custom endpoint, default to `Enable`.
         :param pulumi.Input[_builtins.str] db_cluster_id: The Id of cluster that can run database.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] db_cluster_nodes_ids: referenced from the db_cluster_nodes_ids attribute of alicloud_polardb_zonal_db_cluster..
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] db_cluster_nodes_ids: referenced from the `db_cluster_nodes_ids` attribute of `polardb.ZonalDbCluster`..
         :param pulumi.Input[_builtins.str] db_endpoint_description: The name of the endpoint.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] endpoint_config: The advanced settings of the endpoint of Apsara PolarDB clusters are in JSON format. Including the settings of consistency level, transaction splitting, connection pool, and offload reads from primary node. For more details, see the [description of EndpointConfig in the Request parameters table for details](https://www.alibabacloud.com/help/doc-detail/116593.htm).
         :param pulumi.Input[_builtins.str] endpoint_type: Type of the endpoint. Valid values are `Custom`, `Cluster`, `Primary`, default to `Custom`. However when creating a new endpoint, it also only can be `Custom`.
-        :param pulumi.Input[_builtins.str] net_type: The network type of the endpoint address.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] nodes_keys: The list of backend nodes for the endpoint, with the attribute values derived from the map key of db_cluster_nodes_ids.
+        :param pulumi.Input[_builtins.str] net_type: The network type of the endpoint address. Valid values: `Private`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] nodes_keys: The list of backend nodes for the endpoint, with the attribute values derived from the map key of `db_cluster_nodes_ids`.
         :param pulumi.Input[_builtins.str] read_write_mode: Read or write mode. Valid values are `ReadWrite`, `ReadOnly`. When creating a new custom endpoint, default to `ReadOnly`.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of ENS VPC where to use the DB.
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of ENS virtual switch where to use the DB.
@@ -715,17 +715,17 @@ class ZonalEndpoint(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] auto_add_new_nodes: Whether the new node automatically joins the default cluster address. Valid values are `Enable`, `Disable`. When creating a new custom endpoint, default to `Enable`.
-        :param pulumi.Input[_builtins.str] connection_prefix: Prefix of the specified endpoint. The prefix must be 6 to 30 characters in length, and can contain lowercase letters, digits, and hyphens (-), must start with a letter and end with a digit or letter.
+        :param pulumi.Input[_builtins.str] connection_prefix: (Computed, String) Prefix of the specified endpoint. The prefix must be 6 to 30 characters in length, and can contain lowercase letters, digits, and hyphens (-), must start with a letter and end with a digit or letter.
         :param pulumi.Input[_builtins.str] db_cluster_id: The Id of cluster that can run database.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] db_cluster_nodes_ids: referenced from the db_cluster_nodes_ids attribute of alicloud_polardb_zonal_db_cluster..
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] db_cluster_nodes_ids: referenced from the `db_cluster_nodes_ids` attribute of `polardb.ZonalDbCluster`..
         :param pulumi.Input[_builtins.str] db_endpoint_description: The name of the endpoint.
-        :param pulumi.Input[_builtins.str] db_endpoint_id: The ID of the cluster endpoint.
+        :param pulumi.Input[_builtins.str] db_endpoint_id: (String) The ID of the cluster endpoint.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] endpoint_config: The advanced settings of the endpoint of Apsara PolarDB clusters are in JSON format. Including the settings of consistency level, transaction splitting, connection pool, and offload reads from primary node. For more details, see the [description of EndpointConfig in the Request parameters table for details](https://www.alibabacloud.com/help/doc-detail/116593.htm).
         :param pulumi.Input[_builtins.str] endpoint_type: Type of the endpoint. Valid values are `Custom`, `Cluster`, `Primary`, default to `Custom`. However when creating a new endpoint, it also only can be `Custom`.
-        :param pulumi.Input[_builtins.str] net_type: The network type of the endpoint address.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] nodes: Node id list for endpoint configuration.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] nodes_keys: The list of backend nodes for the endpoint, with the attribute values derived from the map key of db_cluster_nodes_ids.
-        :param pulumi.Input[_builtins.str] port: Port of the specified endpoint. Valid values: 3000 to 5999.
+        :param pulumi.Input[_builtins.str] net_type: The network type of the endpoint address. Valid values: `Private`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] nodes: (Computed, Set) Node id list for endpoint configuration.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] nodes_keys: The list of backend nodes for the endpoint, with the attribute values derived from the map key of `db_cluster_nodes_ids`.
+        :param pulumi.Input[_builtins.str] port: (Computed, String) Port of the specified endpoint. Valid values: `3000` to `5999`.
         :param pulumi.Input[_builtins.str] read_write_mode: Read or write mode. Valid values are `ReadWrite`, `ReadOnly`. When creating a new custom endpoint, default to `ReadOnly`.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of ENS VPC where to use the DB.
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of ENS virtual switch where to use the DB.
@@ -799,7 +799,7 @@ class ZonalEndpoint(pulumi.CustomResource):
     @pulumi.getter(name="connectionPrefix")
     def connection_prefix(self) -> pulumi.Output[_builtins.str]:
         """
-        Prefix of the specified endpoint. The prefix must be 6 to 30 characters in length, and can contain lowercase letters, digits, and hyphens (-), must start with a letter and end with a digit or letter.
+        (Computed, String) Prefix of the specified endpoint. The prefix must be 6 to 30 characters in length, and can contain lowercase letters, digits, and hyphens (-), must start with a letter and end with a digit or letter.
         """
         return pulumi.get(self, "connection_prefix")
 
@@ -815,7 +815,7 @@ class ZonalEndpoint(pulumi.CustomResource):
     @pulumi.getter(name="dbClusterNodesIds")
     def db_cluster_nodes_ids(self) -> pulumi.Output[Mapping[str, _builtins.str]]:
         """
-        referenced from the db_cluster_nodes_ids attribute of alicloud_polardb_zonal_db_cluster..
+        referenced from the `db_cluster_nodes_ids` attribute of `polardb.ZonalDbCluster`..
         """
         return pulumi.get(self, "db_cluster_nodes_ids")
 
@@ -831,7 +831,7 @@ class ZonalEndpoint(pulumi.CustomResource):
     @pulumi.getter(name="dbEndpointId")
     def db_endpoint_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the cluster endpoint.
+        (String) The ID of the cluster endpoint.
         """
         return pulumi.get(self, "db_endpoint_id")
 
@@ -855,7 +855,7 @@ class ZonalEndpoint(pulumi.CustomResource):
     @pulumi.getter(name="netType")
     def net_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The network type of the endpoint address.
+        The network type of the endpoint address. Valid values: `Private`.
         """
         return pulumi.get(self, "net_type")
 
@@ -863,7 +863,7 @@ class ZonalEndpoint(pulumi.CustomResource):
     @pulumi.getter
     def nodes(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        Node id list for endpoint configuration.
+        (Computed, Set) Node id list for endpoint configuration.
         """
         return pulumi.get(self, "nodes")
 
@@ -871,7 +871,7 @@ class ZonalEndpoint(pulumi.CustomResource):
     @pulumi.getter(name="nodesKeys")
     def nodes_keys(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
         """
-        The list of backend nodes for the endpoint, with the attribute values derived from the map key of db_cluster_nodes_ids.
+        The list of backend nodes for the endpoint, with the attribute values derived from the map key of `db_cluster_nodes_ids`.
         """
         return pulumi.get(self, "nodes_keys")
 
@@ -879,7 +879,7 @@ class ZonalEndpoint(pulumi.CustomResource):
     @pulumi.getter
     def port(self) -> pulumi.Output[_builtins.str]:
         """
-        Port of the specified endpoint. Valid values: 3000 to 5999.
+        (Computed, String) Port of the specified endpoint. Valid values: `3000` to `5999`.
         """
         return pulumi.get(self, "port")
 

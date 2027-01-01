@@ -17,14 +17,14 @@ public final class ValueAddedServiceState extends com.pulumi.resources.ResourceA
     public static final ValueAddedServiceState Empty = new ValueAddedServiceState();
 
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -32,14 +32,14 @@ public final class ValueAddedServiceState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The payment type of the resource
+     * The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
      * 
      */
     @Import(name="paymentType")
     private @Nullable Output<String> paymentType;
 
     /**
-     * @return The payment type of the resource
+     * @return The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
      * 
      */
     public Optional<Output<String>> paymentType() {
@@ -47,7 +47,7 @@ public final class ValueAddedServiceState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * Prepaid cycle. Unit for year
+     * Prepaid cycle. Unit for year. Valid values: `0` to `3`.
      * 
      * &gt; **NOTE:** This parameter only applies during resource creation, update. If modified in isolation without other property changes, Terraform will not trigger any action.
      * 
@@ -56,7 +56,7 @@ public final class ValueAddedServiceState extends com.pulumi.resources.ResourceA
     private @Nullable Output<Integer> period;
 
     /**
-     * @return Prepaid cycle. Unit for year
+     * @return Prepaid cycle. Unit for year. Valid values: `0` to `3`.
      * 
      * &gt; **NOTE:** This parameter only applies during resource creation, update. If modified in isolation without other property changes, Terraform will not trigger any action.
      * 
@@ -66,14 +66,14 @@ public final class ValueAddedServiceState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The region ID of the resource
+     * (String) The region ID of the resource
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return The region ID of the resource
+     * @return (String) The region ID of the resource
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -81,7 +81,7 @@ public final class ValueAddedServiceState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * Automatic renewal period, in years.
+     * Automatic renewal period, in years. Valid values: `0` to `3`.
      * 
      * &gt; **NOTE:**  When setting `RenewalStatus` to `AutoRenewal`, it must be set.
      * 
@@ -90,7 +90,7 @@ public final class ValueAddedServiceState extends com.pulumi.resources.ResourceA
     private @Nullable Output<Integer> renewPeriod;
 
     /**
-     * @return Automatic renewal period, in years.
+     * @return Automatic renewal period, in years. Valid values: `0` to `3`.
      * 
      * &gt; **NOTE:**  When setting `RenewalStatus` to `AutoRenewal`, it must be set.
      * 
@@ -123,14 +123,14 @@ public final class ValueAddedServiceState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The status of the resource
+     * (String) The status of the resource
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public Optional<Output<String>> status() {
@@ -184,7 +184,7 @@ public final class ValueAddedServiceState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 
@@ -195,7 +195,7 @@ public final class ValueAddedServiceState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 
@@ -205,7 +205,7 @@ public final class ValueAddedServiceState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param paymentType The payment type of the resource
+         * @param paymentType The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
          * 
          * @return builder
          * 
@@ -216,7 +216,7 @@ public final class ValueAddedServiceState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param paymentType The payment type of the resource
+         * @param paymentType The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
          * 
          * @return builder
          * 
@@ -226,7 +226,7 @@ public final class ValueAddedServiceState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param period Prepaid cycle. Unit for year
+         * @param period Prepaid cycle. Unit for year. Valid values: `0` to `3`.
          * 
          * &gt; **NOTE:** This parameter only applies during resource creation, update. If modified in isolation without other property changes, Terraform will not trigger any action.
          * 
@@ -239,7 +239,7 @@ public final class ValueAddedServiceState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param period Prepaid cycle. Unit for year
+         * @param period Prepaid cycle. Unit for year. Valid values: `0` to `3`.
          * 
          * &gt; **NOTE:** This parameter only applies during resource creation, update. If modified in isolation without other property changes, Terraform will not trigger any action.
          * 
@@ -251,7 +251,7 @@ public final class ValueAddedServiceState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param regionId The region ID of the resource
+         * @param regionId (String) The region ID of the resource
          * 
          * @return builder
          * 
@@ -262,7 +262,7 @@ public final class ValueAddedServiceState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param regionId The region ID of the resource
+         * @param regionId (String) The region ID of the resource
          * 
          * @return builder
          * 
@@ -272,7 +272,7 @@ public final class ValueAddedServiceState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param renewPeriod Automatic renewal period, in years.
+         * @param renewPeriod Automatic renewal period, in years. Valid values: `0` to `3`.
          * 
          * &gt; **NOTE:**  When setting `RenewalStatus` to `AutoRenewal`, it must be set.
          * 
@@ -285,7 +285,7 @@ public final class ValueAddedServiceState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param renewPeriod Automatic renewal period, in years.
+         * @param renewPeriod Automatic renewal period, in years. Valid values: `0` to `3`.
          * 
          * &gt; **NOTE:**  When setting `RenewalStatus` to `AutoRenewal`, it must be set.
          * 
@@ -326,7 +326,7 @@ public final class ValueAddedServiceState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param status The status of the resource
+         * @param status (String) The status of the resource
          * 
          * @return builder
          * 
@@ -337,7 +337,7 @@ public final class ValueAddedServiceState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param status The status of the resource
+         * @param status (String) The status of the resource
          * 
          * @return builder
          * 

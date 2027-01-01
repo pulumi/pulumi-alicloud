@@ -179,14 +179,14 @@ public class ShardingNetworkPrivateAddress extends com.pulumi.resources.CustomRe
         return this.dbInstanceId;
     }
     /**
-     * The connection string of the instance.
+     * (String) The connection string of the instance.
      * 
      */
     @Export(name="networkAddresses", refs={List.class,ShardingNetworkPrivateAddressNetworkAddress.class}, tree="[0,1]")
     private Output<List<ShardingNetworkPrivateAddressNetworkAddress>> networkAddresses;
 
     /**
-     * @return The connection string of the instance.
+     * @return (String) The connection string of the instance.
      * 
      */
     public Output<List<ShardingNetworkPrivateAddressNetworkAddress>> networkAddresses() {

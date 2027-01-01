@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// > **DEPRECATION NOTICE:** This resource is deprecated and will be removed in a future release.
+// > **DEPRECATED:** This resource has been deprecated since v1.276.0 and will be removed in a future release.
 //
 // This resource will help you to manager Container Registry repositories, see [What is Repository](https://www.alibabacloud.com/help/en/acr/developer-reference/api-cr-2018-12-01-createrepository).
 //
@@ -80,13 +80,15 @@ type Repo struct {
 
 	// The repository specific information. MarkDown format is supported, and the length limit is 2000.
 	Detail pulumi.StringPtrOutput `pulumi:"detail"`
-	// (Optional) A list of repository domain.
+	// (Computed) A list of repository domain.
 	DomainLists RepoDomainListArrayOutput `pulumi:"domainLists"`
 	// Name of container registry repository.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// Name of container registry namespace where repository is located.
 	Namespace pulumi.StringOutput `pulumi:"namespace"`
-	// `PUBLIC` or `PRIVATE`, repo's visibility.
+	// The visibility of the repository. Supported values:
+	// - `PUBLIC`: Public repository.
+	// - `PRIVATE`: Private repository.
 	RepoType pulumi.StringOutput `pulumi:"repoType"`
 	// The repository general information. It can contain 1 to 80 characters.
 	Summary pulumi.StringOutput `pulumi:"summary"`
@@ -133,13 +135,15 @@ func GetRepo(ctx *pulumi.Context,
 type repoState struct {
 	// The repository specific information. MarkDown format is supported, and the length limit is 2000.
 	Detail *string `pulumi:"detail"`
-	// (Optional) A list of repository domain.
+	// (Computed) A list of repository domain.
 	DomainLists []RepoDomainList `pulumi:"domainLists"`
 	// Name of container registry repository.
 	Name *string `pulumi:"name"`
 	// Name of container registry namespace where repository is located.
 	Namespace *string `pulumi:"namespace"`
-	// `PUBLIC` or `PRIVATE`, repo's visibility.
+	// The visibility of the repository. Supported values:
+	// - `PUBLIC`: Public repository.
+	// - `PRIVATE`: Private repository.
 	RepoType *string `pulumi:"repoType"`
 	// The repository general information. It can contain 1 to 80 characters.
 	Summary *string `pulumi:"summary"`
@@ -148,13 +152,15 @@ type repoState struct {
 type RepoState struct {
 	// The repository specific information. MarkDown format is supported, and the length limit is 2000.
 	Detail pulumi.StringPtrInput
-	// (Optional) A list of repository domain.
+	// (Computed) A list of repository domain.
 	DomainLists RepoDomainListArrayInput
 	// Name of container registry repository.
 	Name pulumi.StringPtrInput
 	// Name of container registry namespace where repository is located.
 	Namespace pulumi.StringPtrInput
-	// `PUBLIC` or `PRIVATE`, repo's visibility.
+	// The visibility of the repository. Supported values:
+	// - `PUBLIC`: Public repository.
+	// - `PRIVATE`: Private repository.
 	RepoType pulumi.StringPtrInput
 	// The repository general information. It can contain 1 to 80 characters.
 	Summary pulumi.StringPtrInput
@@ -177,7 +183,9 @@ type repoArgs struct {
 	Name *string `pulumi:"name"`
 	// Name of container registry namespace where repository is located.
 	Namespace string `pulumi:"namespace"`
-	// `PUBLIC` or `PRIVATE`, repo's visibility.
+	// The visibility of the repository. Supported values:
+	// - `PUBLIC`: Public repository.
+	// - `PRIVATE`: Private repository.
 	RepoType string `pulumi:"repoType"`
 	// The repository general information. It can contain 1 to 80 characters.
 	Summary string `pulumi:"summary"`
@@ -191,7 +199,9 @@ type RepoArgs struct {
 	Name pulumi.StringPtrInput
 	// Name of container registry namespace where repository is located.
 	Namespace pulumi.StringInput
-	// `PUBLIC` or `PRIVATE`, repo's visibility.
+	// The visibility of the repository. Supported values:
+	// - `PUBLIC`: Public repository.
+	// - `PRIVATE`: Private repository.
 	RepoType pulumi.StringInput
 	// The repository general information. It can contain 1 to 80 characters.
 	Summary pulumi.StringInput
@@ -289,7 +299,7 @@ func (o RepoOutput) Detail() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Repo) pulumi.StringPtrOutput { return v.Detail }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) A list of repository domain.
+// (Computed) A list of repository domain.
 func (o RepoOutput) DomainLists() RepoDomainListArrayOutput {
 	return o.ApplyT(func(v *Repo) RepoDomainListArrayOutput { return v.DomainLists }).(RepoDomainListArrayOutput)
 }
@@ -304,7 +314,9 @@ func (o RepoOutput) Namespace() pulumi.StringOutput {
 	return o.ApplyT(func(v *Repo) pulumi.StringOutput { return v.Namespace }).(pulumi.StringOutput)
 }
 
-// `PUBLIC` or `PRIVATE`, repo's visibility.
+// The visibility of the repository. Supported values:
+// - `PUBLIC`: Public repository.
+// - `PRIVATE`: Private repository.
 func (o RepoOutput) RepoType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Repo) pulumi.StringOutput { return v.RepoType }).(pulumi.StringOutput)
 }

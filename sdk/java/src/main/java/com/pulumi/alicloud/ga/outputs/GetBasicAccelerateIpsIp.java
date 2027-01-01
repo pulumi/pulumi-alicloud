@@ -21,12 +21,12 @@ public final class GetBasicAccelerateIpsIp {
      */
     private String accelerateIpId;
     /**
-     * @return The id of the Global Accelerator Basic Accelerator instance.
+     * @return (String) The id of the Global Accelerator Basic Accelerator instance.
      * 
      */
     private String acceleratorId;
     /**
-     * @return The id of the Basic Accelerate IP.
+     * @return (String) The id of the Basic Accelerate IP.
      * 
      */
     private String id;
@@ -36,7 +36,7 @@ public final class GetBasicAccelerateIpsIp {
      */
     private String ipSetId;
     /**
-     * @return The status of the Global Accelerator Basic Accelerate IP instance. Valid Value: `active`, `binding`, `bound`, `unbinding`, `deleting`.
+     * @return The status of the Global Accelerator Basic Accelerate IP instance. Valid Value: `active`, `binding`, `bound`, `unbinding`, `deleting`. Valid values: `active`, `binding`, `bound`, `unbinding`, `deleting`.
      * 
      */
     private String status;
@@ -57,14 +57,14 @@ public final class GetBasicAccelerateIpsIp {
         return this.accelerateIpId;
     }
     /**
-     * @return The id of the Global Accelerator Basic Accelerator instance.
+     * @return (String) The id of the Global Accelerator Basic Accelerator instance.
      * 
      */
     public String acceleratorId() {
         return this.acceleratorId;
     }
     /**
-     * @return The id of the Basic Accelerate IP.
+     * @return (String) The id of the Basic Accelerate IP.
      * 
      */
     public String id() {
@@ -78,7 +78,7 @@ public final class GetBasicAccelerateIpsIp {
         return this.ipSetId;
     }
     /**
-     * @return The status of the Global Accelerator Basic Accelerate IP instance. Valid Value: `active`, `binding`, `bound`, `unbinding`, `deleting`.
+     * @return The status of the Global Accelerator Basic Accelerate IP instance. Valid Value: `active`, `binding`, `bound`, `unbinding`, `deleting`. Valid values: `active`, `binding`, `bound`, `unbinding`, `deleting`.
      * 
      */
     public String status() {

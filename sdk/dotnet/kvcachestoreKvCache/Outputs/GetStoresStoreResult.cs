@@ -14,27 +14,27 @@ namespace Pulumi.AliCloud.kvcachestoreKvCache.Outputs
     public sealed class GetStoresStoreResult
     {
         /// <summary>
-        /// The storage capacity of the instance. Unit: GiB.
+        /// (Int) The storage capacity of the instance. Unit: GiB.
         /// </summary>
         public readonly int Capacity;
         /// <summary>
-        /// The creation time of the instance (ISO 8601).
+        /// (String) The creation time of the instance (ISO 8601).
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The description of the instance.
+        /// (String) The description of the instance.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The cluster ID (HPN zone) of the instance.
+        /// (String) The cluster ID (HPN zone) of the instance.
         /// </summary>
         public readonly string HpnZone;
         /// <summary>
-        /// The ID of the instance. The value is the same as `KvcsId`.
+        /// (String) The ID of the instance. The value is the same as `KvcsId`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ID of the instance.
+        /// (String) The ID of the instance.
         /// </summary>
         public readonly string KvcsId;
         /// <summary>
@@ -42,11 +42,11 @@ namespace Pulumi.AliCloud.kvcachestoreKvCache.Outputs
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The payment type of the instance.
+        /// (String) The payment type of the instance.
         /// </summary>
         public readonly string PaymentType;
         /// <summary>
-        /// The region ID of the instance.
+        /// (String) The region ID of the instance.
         /// </summary>
         public readonly string RegionId;
         /// <summary>

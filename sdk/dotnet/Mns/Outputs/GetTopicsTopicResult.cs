@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Mns.Outputs
     public sealed class GetTopicsTopicResult
     {
         /// <summary>
-        /// The id of the topic. The value is set to `Name`.
+        /// (String) The id of the topic. The value is set to `Name`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Whether to enable logging.
+        /// (Bool) Whether to enable logging.
         /// </summary>
         public readonly bool LoggingEnabled;
         /// <summary>
-        /// This indicates the maximum length, in bytes, of any message body sent to the topic.
+        /// (Int) This indicates the maximum length, in bytes, of any message body sent to the topic.
         /// </summary>
         public readonly int MaximumMessageSize;
         /// <summary>
-        /// The name of the topic.
+        /// (String) The name of the topic.
         /// </summary>
         public readonly string Name;
 

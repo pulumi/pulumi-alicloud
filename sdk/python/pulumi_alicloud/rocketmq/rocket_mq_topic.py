@@ -21,20 +21,24 @@ class RocketMQTopicArgs:
     def __init__(__self__, *,
                  instance_id: pulumi.Input[_builtins.str],
                  topic_name: pulumi.Input[_builtins.str],
+                 lite_topic_expiration: pulumi.Input[Optional[_builtins.int]] = None,
                  max_send_tps: pulumi.Input[Optional[_builtins.int]] = None,
                  message_type: pulumi.Input[Optional[_builtins.str]] = None,
                  remark: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a RocketMQTopic resource.
 
-        :param pulumi.Input[_builtins.str] instance_id: Instance ID.
-        :param pulumi.Input[_builtins.str] topic_name: Topic name and identification.
+        :param pulumi.Input[_builtins.str] instance_id: The ID of the instance to which the topic belongs.
+        :param pulumi.Input[_builtins.str] topic_name: The name of the topic to be created, used for identifying the topic, and it must be globally unique. The name supports letters `a` to `z` or `A` to `Z`, numbers `0` to `9`, and underscores (`_`), hyphens (`-`). Length restrictions: `1` to `60` characters.
+        :param pulumi.Input[_builtins.int] lite_topic_expiration: The expiration time of a LITE topic, in minutes. Valid values: `-1` and integers from `30` to `720`. Defaults to `-1`. When omitted during creation, the topic never expires and this attribute is `-1` in state. Removing this argument after configuration retains the current remote value; set `lite_topic_expiration = -1` explicitly to restore permanent retention. Only valid when `message_type` is set to `LITE`; this attribute is not set for non-LITE topics.
         :param pulumi.Input[_builtins.int] max_send_tps: The maximum TPS for message sending.
-        :param pulumi.Input[_builtins.str] message_type: Message type.
-        :param pulumi.Input[_builtins.str] remark: Custom remarks.
+        :param pulumi.Input[_builtins.str] message_type: The type of messages in the topic that you want to create. Valid values: `NORMAL`, `FIFO`, `DELAY`, `TRANSACTION`, `LITE`.
+        :param pulumi.Input[_builtins.str] remark: The description of the topic that you want to create.
         """
         pulumi.set(__self__, "instance_id", instance_id)
         pulumi.set(__self__, "topic_name", topic_name)
+        if lite_topic_expiration is not None:
+            pulumi.set(__self__, "lite_topic_expiration", lite_topic_expiration)
         if max_send_tps is not None:
             pulumi.set(__self__, "max_send_tps", max_send_tps)
         if message_type is not None:
@@ -46,7 +50,7 @@ class RocketMQTopicArgs:
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> pulumi.Input[_builtins.str]:
         """
-        Instance ID.
+        The ID of the instance to which the topic belongs.
         """
         return pulumi.get(self, "instance_id")
 
@@ -58,13 +62,25 @@ class RocketMQTopicArgs:
     @pulumi.getter(name="topicName")
     def topic_name(self) -> pulumi.Input[_builtins.str]:
         """
-        Topic name and identification.
+        The name of the topic to be created, used for identifying the topic, and it must be globally unique. The name supports letters `a` to `z` or `A` to `Z`, numbers `0` to `9`, and underscores (`_`), hyphens (`-`). Length restrictions: `1` to `60` characters.
         """
         return pulumi.get(self, "topic_name")
 
     @topic_name.setter
     def topic_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "topic_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="liteTopicExpiration")
+    def lite_topic_expiration(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The expiration time of a LITE topic, in minutes. Valid values: `-1` and integers from `30` to `720`. Defaults to `-1`. When omitted during creation, the topic never expires and this attribute is `-1` in state. Removing this argument after configuration retains the current remote value; set `lite_topic_expiration = -1` explicitly to restore permanent retention. Only valid when `message_type` is set to `LITE`; this attribute is not set for non-LITE topics.
+        """
+        return pulumi.get(self, "lite_topic_expiration")
+
+    @lite_topic_expiration.setter
+    def lite_topic_expiration(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "lite_topic_expiration", value)
 
     @_builtins.property
     @pulumi.getter(name="maxSendTps")
@@ -82,7 +98,7 @@ class RocketMQTopicArgs:
     @pulumi.getter(name="messageType")
     def message_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Message type.
+        The type of messages in the topic that you want to create. Valid values: `NORMAL`, `FIFO`, `DELAY`, `TRANSACTION`, `LITE`.
         """
         return pulumi.get(self, "message_type")
 
@@ -94,7 +110,7 @@ class RocketMQTopicArgs:
     @pulumi.getter
     def remark(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Custom remarks.
+        The description of the topic that you want to create.
         """
         return pulumi.get(self, "remark")
 
@@ -108,6 +124,7 @@ class _RocketMQTopicState:
     def __init__(__self__, *,
                  create_time: pulumi.Input[Optional[_builtins.str]] = None,
                  instance_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 lite_topic_expiration: pulumi.Input[Optional[_builtins.int]] = None,
                  max_send_tps: pulumi.Input[Optional[_builtins.int]] = None,
                  message_type: pulumi.Input[Optional[_builtins.str]] = None,
                  region_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -117,19 +134,22 @@ class _RocketMQTopicState:
         """
         Input properties used for looking up and filtering RocketMQTopic resources.
 
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource.
-        :param pulumi.Input[_builtins.str] instance_id: Instance ID.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource.
+        :param pulumi.Input[_builtins.str] instance_id: The ID of the instance to which the topic belongs.
+        :param pulumi.Input[_builtins.int] lite_topic_expiration: The expiration time of a LITE topic, in minutes. Valid values: `-1` and integers from `30` to `720`. Defaults to `-1`. When omitted during creation, the topic never expires and this attribute is `-1` in state. Removing this argument after configuration retains the current remote value; set `lite_topic_expiration = -1` explicitly to restore permanent retention. Only valid when `message_type` is set to `LITE`; this attribute is not set for non-LITE topics.
         :param pulumi.Input[_builtins.int] max_send_tps: The maximum TPS for message sending.
-        :param pulumi.Input[_builtins.str] message_type: Message type.
-        :param pulumi.Input[_builtins.str] region_id: (Available since v1.247.0) The region ID to which the instance belongs.
-        :param pulumi.Input[_builtins.str] remark: Custom remarks.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
-        :param pulumi.Input[_builtins.str] topic_name: Topic name and identification.
+        :param pulumi.Input[_builtins.str] message_type: The type of messages in the topic that you want to create. Valid values: `NORMAL`, `FIFO`, `DELAY`, `TRANSACTION`, `LITE`.
+        :param pulumi.Input[_builtins.str] region_id: (String, Available since v1.247.0) The region ID to which the instance belongs.
+        :param pulumi.Input[_builtins.str] remark: The description of the topic that you want to create.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
+        :param pulumi.Input[_builtins.str] topic_name: The name of the topic to be created, used for identifying the topic, and it must be globally unique. The name supports letters `a` to `z` or `A` to `Z`, numbers `0` to `9`, and underscores (`_`), hyphens (`-`). Length restrictions: `1` to `60` characters.
         """
         if create_time is not None:
             pulumi.set(__self__, "create_time", create_time)
         if instance_id is not None:
             pulumi.set(__self__, "instance_id", instance_id)
+        if lite_topic_expiration is not None:
+            pulumi.set(__self__, "lite_topic_expiration", lite_topic_expiration)
         if max_send_tps is not None:
             pulumi.set(__self__, "max_send_tps", max_send_tps)
         if message_type is not None:
@@ -147,7 +167,7 @@ class _RocketMQTopicState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -159,13 +179,25 @@ class _RocketMQTopicState:
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Instance ID.
+        The ID of the instance to which the topic belongs.
         """
         return pulumi.get(self, "instance_id")
 
     @instance_id.setter
     def instance_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "instance_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="liteTopicExpiration")
+    def lite_topic_expiration(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The expiration time of a LITE topic, in minutes. Valid values: `-1` and integers from `30` to `720`. Defaults to `-1`. When omitted during creation, the topic never expires and this attribute is `-1` in state. Removing this argument after configuration retains the current remote value; set `lite_topic_expiration = -1` explicitly to restore permanent retention. Only valid when `message_type` is set to `LITE`; this attribute is not set for non-LITE topics.
+        """
+        return pulumi.get(self, "lite_topic_expiration")
+
+    @lite_topic_expiration.setter
+    def lite_topic_expiration(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "lite_topic_expiration", value)
 
     @_builtins.property
     @pulumi.getter(name="maxSendTps")
@@ -183,7 +215,7 @@ class _RocketMQTopicState:
     @pulumi.getter(name="messageType")
     def message_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Message type.
+        The type of messages in the topic that you want to create. Valid values: `NORMAL`, `FIFO`, `DELAY`, `TRANSACTION`, `LITE`.
         """
         return pulumi.get(self, "message_type")
 
@@ -195,7 +227,7 @@ class _RocketMQTopicState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.247.0) The region ID to which the instance belongs.
+        (String, Available since v1.247.0) The region ID to which the instance belongs.
         """
         return pulumi.get(self, "region_id")
 
@@ -207,7 +239,7 @@ class _RocketMQTopicState:
     @pulumi.getter
     def remark(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Custom remarks.
+        The description of the topic that you want to create.
         """
         return pulumi.get(self, "remark")
 
@@ -219,7 +251,7 @@ class _RocketMQTopicState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -231,7 +263,7 @@ class _RocketMQTopicState:
     @pulumi.getter(name="topicName")
     def topic_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Topic name and identification.
+        The name of the topic to be created, used for identifying the topic, and it must be globally unique. The name supports letters `a` to `z` or `A` to `Z`, numbers `0` to `9`, and underscores (`_`), hyphens (`-`). Length restrictions: `1` to `60` characters.
         """
         return pulumi.get(self, "topic_name")
 
@@ -247,6 +279,7 @@ class RocketMQTopic(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  instance_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 lite_topic_expiration: pulumi.Input[Optional[_builtins.int]] = None,
                  max_send_tps: pulumi.Input[Optional[_builtins.int]] = None,
                  message_type: pulumi.Input[Optional[_builtins.str]] = None,
                  remark: pulumi.Input[Optional[_builtins.str]] = None,
@@ -298,9 +331,6 @@ class RocketMQTopic(pulumi.CustomResource):
                 "10.10.0.0/16",
                 "172.168.0.0/16",
             ],
-            software={
-                "maintain_time": "02:00-06:00",
-            },
             tags={
                 "Created": "TF",
                 "For": "example",
@@ -339,11 +369,12 @@ class RocketMQTopic(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] instance_id: Instance ID.
+        :param pulumi.Input[_builtins.str] instance_id: The ID of the instance to which the topic belongs.
+        :param pulumi.Input[_builtins.int] lite_topic_expiration: The expiration time of a LITE topic, in minutes. Valid values: `-1` and integers from `30` to `720`. Defaults to `-1`. When omitted during creation, the topic never expires and this attribute is `-1` in state. Removing this argument after configuration retains the current remote value; set `lite_topic_expiration = -1` explicitly to restore permanent retention. Only valid when `message_type` is set to `LITE`; this attribute is not set for non-LITE topics.
         :param pulumi.Input[_builtins.int] max_send_tps: The maximum TPS for message sending.
-        :param pulumi.Input[_builtins.str] message_type: Message type.
-        :param pulumi.Input[_builtins.str] remark: Custom remarks.
-        :param pulumi.Input[_builtins.str] topic_name: Topic name and identification.
+        :param pulumi.Input[_builtins.str] message_type: The type of messages in the topic that you want to create. Valid values: `NORMAL`, `FIFO`, `DELAY`, `TRANSACTION`, `LITE`.
+        :param pulumi.Input[_builtins.str] remark: The description of the topic that you want to create.
+        :param pulumi.Input[_builtins.str] topic_name: The name of the topic to be created, used for identifying the topic, and it must be globally unique. The name supports letters `a` to `z` or `A` to `Z`, numbers `0` to `9`, and underscores (`_`), hyphens (`-`). Length restrictions: `1` to `60` characters.
         """
         ...
     @overload
@@ -397,9 +428,6 @@ class RocketMQTopic(pulumi.CustomResource):
                 "10.10.0.0/16",
                 "172.168.0.0/16",
             ],
-            software={
-                "maintain_time": "02:00-06:00",
-            },
             tags={
                 "Created": "TF",
                 "For": "example",
@@ -452,6 +480,7 @@ class RocketMQTopic(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  instance_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 lite_topic_expiration: pulumi.Input[Optional[_builtins.int]] = None,
                  max_send_tps: pulumi.Input[Optional[_builtins.int]] = None,
                  message_type: pulumi.Input[Optional[_builtins.str]] = None,
                  remark: pulumi.Input[Optional[_builtins.str]] = None,
@@ -468,6 +497,7 @@ class RocketMQTopic(pulumi.CustomResource):
             if instance_id is None and not opts.urn:
                 raise TypeError("Missing required property 'instance_id'")
             __props__.__dict__["instance_id"] = instance_id
+            __props__.__dict__["lite_topic_expiration"] = lite_topic_expiration
             __props__.__dict__["max_send_tps"] = max_send_tps
             __props__.__dict__["message_type"] = message_type
             __props__.__dict__["remark"] = remark
@@ -489,6 +519,7 @@ class RocketMQTopic(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             create_time: pulumi.Input[Optional[_builtins.str]] = None,
             instance_id: pulumi.Input[Optional[_builtins.str]] = None,
+            lite_topic_expiration: pulumi.Input[Optional[_builtins.int]] = None,
             max_send_tps: pulumi.Input[Optional[_builtins.int]] = None,
             message_type: pulumi.Input[Optional[_builtins.str]] = None,
             region_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -502,14 +533,15 @@ class RocketMQTopic(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource.
-        :param pulumi.Input[_builtins.str] instance_id: Instance ID.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource.
+        :param pulumi.Input[_builtins.str] instance_id: The ID of the instance to which the topic belongs.
+        :param pulumi.Input[_builtins.int] lite_topic_expiration: The expiration time of a LITE topic, in minutes. Valid values: `-1` and integers from `30` to `720`. Defaults to `-1`. When omitted during creation, the topic never expires and this attribute is `-1` in state. Removing this argument after configuration retains the current remote value; set `lite_topic_expiration = -1` explicitly to restore permanent retention. Only valid when `message_type` is set to `LITE`; this attribute is not set for non-LITE topics.
         :param pulumi.Input[_builtins.int] max_send_tps: The maximum TPS for message sending.
-        :param pulumi.Input[_builtins.str] message_type: Message type.
-        :param pulumi.Input[_builtins.str] region_id: (Available since v1.247.0) The region ID to which the instance belongs.
-        :param pulumi.Input[_builtins.str] remark: Custom remarks.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
-        :param pulumi.Input[_builtins.str] topic_name: Topic name and identification.
+        :param pulumi.Input[_builtins.str] message_type: The type of messages in the topic that you want to create. Valid values: `NORMAL`, `FIFO`, `DELAY`, `TRANSACTION`, `LITE`.
+        :param pulumi.Input[_builtins.str] region_id: (String, Available since v1.247.0) The region ID to which the instance belongs.
+        :param pulumi.Input[_builtins.str] remark: The description of the topic that you want to create.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
+        :param pulumi.Input[_builtins.str] topic_name: The name of the topic to be created, used for identifying the topic, and it must be globally unique. The name supports letters `a` to `z` or `A` to `Z`, numbers `0` to `9`, and underscores (`_`), hyphens (`-`). Length restrictions: `1` to `60` characters.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -517,6 +549,7 @@ class RocketMQTopic(pulumi.CustomResource):
 
         __props__.__dict__["create_time"] = create_time
         __props__.__dict__["instance_id"] = instance_id
+        __props__.__dict__["lite_topic_expiration"] = lite_topic_expiration
         __props__.__dict__["max_send_tps"] = max_send_tps
         __props__.__dict__["message_type"] = message_type
         __props__.__dict__["region_id"] = region_id
@@ -530,6 +563,7 @@ class RocketMQTopic(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             create_time: pulumi.Input[Optional[_builtins.str]] = None,
             instance_id: pulumi.Input[Optional[_builtins.str]] = None,
+            lite_topic_expiration: pulumi.Input[Optional[_builtins.int]] = None,
             max_send_tps: pulumi.Input[Optional[_builtins.int]] = None,
             message_type: pulumi.Input[Optional[_builtins.str]] = None,
             region_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -539,6 +573,7 @@ class RocketMQTopic(pulumi.CustomResource):
         __props__: dict = {}
         __props__["createTime"] = create_time
         __props__["instanceId"] = instance_id
+        __props__["liteTopicExpiration"] = lite_topic_expiration
         __props__["maxSendTps"] = max_send_tps
         __props__["messageType"] = message_type
         __props__["regionId"] = region_id
@@ -551,7 +586,7 @@ class RocketMQTopic(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -559,9 +594,17 @@ class RocketMQTopic(pulumi.CustomResource):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> pulumi.Output[_builtins.str]:
         """
-        Instance ID.
+        The ID of the instance to which the topic belongs.
         """
         return pulumi.get(self, "instance_id")
+
+    @_builtins.property
+    @pulumi.getter(name="liteTopicExpiration")
+    def lite_topic_expiration(self) -> pulumi.Output[_builtins.int]:
+        """
+        The expiration time of a LITE topic, in minutes. Valid values: `-1` and integers from `30` to `720`. Defaults to `-1`. When omitted during creation, the topic never expires and this attribute is `-1` in state. Removing this argument after configuration retains the current remote value; set `lite_topic_expiration = -1` explicitly to restore permanent retention. Only valid when `message_type` is set to `LITE`; this attribute is not set for non-LITE topics.
+        """
+        return pulumi.get(self, "lite_topic_expiration")
 
     @_builtins.property
     @pulumi.getter(name="maxSendTps")
@@ -575,7 +618,7 @@ class RocketMQTopic(pulumi.CustomResource):
     @pulumi.getter(name="messageType")
     def message_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Message type.
+        The type of messages in the topic that you want to create. Valid values: `NORMAL`, `FIFO`, `DELAY`, `TRANSACTION`, `LITE`.
         """
         return pulumi.get(self, "message_type")
 
@@ -583,7 +626,7 @@ class RocketMQTopic(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.247.0) The region ID to which the instance belongs.
+        (String, Available since v1.247.0) The region ID to which the instance belongs.
         """
         return pulumi.get(self, "region_id")
 
@@ -591,7 +634,7 @@ class RocketMQTopic(pulumi.CustomResource):
     @pulumi.getter
     def remark(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Custom remarks.
+        The description of the topic that you want to create.
         """
         return pulumi.get(self, "remark")
 
@@ -599,7 +642,7 @@ class RocketMQTopic(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -607,7 +650,7 @@ class RocketMQTopic(pulumi.CustomResource):
     @pulumi.getter(name="topicName")
     def topic_name(self) -> pulumi.Output[_builtins.str]:
         """
-        Topic name and identification.
+        The name of the topic to be created, used for identifying the topic, and it must be globally unique. The name supports letters `a` to `z` or `A` to `Z`, numbers `0` to `9`, and underscores (`_`), hyphens (`-`). Length restrictions: `1` to `60` characters.
         """
         return pulumi.get(self, "topic_name")
 

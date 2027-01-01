@@ -14,27 +14,27 @@ namespace Pulumi.AliCloud.CR.Outputs
     public sealed class GetArtifactLifecycleRulesRuleResult
     {
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         public readonly string ArtifactLifecycleRuleId;
         /// <summary>
-        /// Whether to execute automatically.
+        /// (Bool) Whether to execute automatically.
         /// </summary>
         public readonly bool Auto;
         /// <summary>
-        /// Creation time.
+        /// (Int) Creation time.
         /// </summary>
         public readonly int CreateTime;
         /// <summary>
-        /// Activate the delete tag function.
+        /// (Bool) Activate the delete tag function.
         /// </summary>
         public readonly bool EnableDeleteTag;
         /// <summary>
-        /// Open garbage collection.
+        /// (Bool) Open garbage collection.
         /// </summary>
         public readonly bool EnableDeleteUntaggedManifest;
         /// <summary>
-        /// The ID of the resource supplied above.
+        /// (String) The ID of the resource supplied above.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -42,31 +42,31 @@ namespace Pulumi.AliCloud.CR.Outputs
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// Change time.
+        /// (Int) Change time.
         /// </summary>
         public readonly int ModifiedTime;
         /// <summary>
-        /// Namespace name.
+        /// (String) Namespace name.
         /// </summary>
         public readonly string NamespaceName;
         /// <summary>
-        /// Repository Name.
+        /// (String) Repository Name.
         /// </summary>
         public readonly string RepoName;
         /// <summary>
-        /// Number of Retention Tags.
+        /// (Int) Number of Retention Tags.
         /// </summary>
         public readonly int RetentionTagCount;
         /// <summary>
-        /// Execution cycle.
+        /// (String) Execution cycle.
         /// </summary>
         public readonly string ScheduleTime;
         /// <summary>
-        /// Scope of cleaning.
+        /// (String) Scope of cleaning.
         /// </summary>
         public readonly string Scope;
         /// <summary>
-        /// Retain regular expressions for mirrored versions.
+        /// (String) Retain regular expressions for mirrored versions.
         /// </summary>
         public readonly string TagRegexp;
 

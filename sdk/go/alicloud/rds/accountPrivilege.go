@@ -137,11 +137,11 @@ type AccountPrivilege struct {
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
 	// The privilege of one account access database. Valid values:
 	// - ReadOnly: This value is only for MySQL, MariaDB and SQL Server
-	// - ReadWrite: This value is only for MySQL, MariaDB and SQL Server
-	// - DDLOnly: (Available in 1.64.0+) This value is only for MySQL and MariaDB
-	// - DMLOnly: (Available in 1.64.0+) This value is only for MySQL and MariaDB
-	// - DBOwner: (Available in 1.64.0+) This value is only for SQL Server and PostgreSQL.
-	//   Default to "ReadOnly".
+	// - `ReadWrite`: This value is only for MySQL, MariaDB and SQL Server
+	// - `DDLOnly`: (Available in 1.64.0+) This value is only for MySQL and MariaDB
+	// - `DMLOnly`: (Available in 1.64.0+) This value is only for MySQL and MariaDB
+	// - `DBOwner`: (Available in 1.64.0+) This value is only for SQL Server and PostgreSQL.
+	//   Default to `ReadOnly`.
 	Privilege pulumi.StringPtrOutput `pulumi:"privilege"`
 }
 
@@ -192,11 +192,11 @@ type accountPrivilegeState struct {
 	InstanceId *string `pulumi:"instanceId"`
 	// The privilege of one account access database. Valid values:
 	// - ReadOnly: This value is only for MySQL, MariaDB and SQL Server
-	// - ReadWrite: This value is only for MySQL, MariaDB and SQL Server
-	// - DDLOnly: (Available in 1.64.0+) This value is only for MySQL and MariaDB
-	// - DMLOnly: (Available in 1.64.0+) This value is only for MySQL and MariaDB
-	// - DBOwner: (Available in 1.64.0+) This value is only for SQL Server and PostgreSQL.
-	//   Default to "ReadOnly".
+	// - `ReadWrite`: This value is only for MySQL, MariaDB and SQL Server
+	// - `DDLOnly`: (Available in 1.64.0+) This value is only for MySQL and MariaDB
+	// - `DMLOnly`: (Available in 1.64.0+) This value is only for MySQL and MariaDB
+	// - `DBOwner`: (Available in 1.64.0+) This value is only for SQL Server and PostgreSQL.
+	//   Default to `ReadOnly`.
 	Privilege *string `pulumi:"privilege"`
 }
 
@@ -209,11 +209,11 @@ type AccountPrivilegeState struct {
 	InstanceId pulumi.StringPtrInput
 	// The privilege of one account access database. Valid values:
 	// - ReadOnly: This value is only for MySQL, MariaDB and SQL Server
-	// - ReadWrite: This value is only for MySQL, MariaDB and SQL Server
-	// - DDLOnly: (Available in 1.64.0+) This value is only for MySQL and MariaDB
-	// - DMLOnly: (Available in 1.64.0+) This value is only for MySQL and MariaDB
-	// - DBOwner: (Available in 1.64.0+) This value is only for SQL Server and PostgreSQL.
-	//   Default to "ReadOnly".
+	// - `ReadWrite`: This value is only for MySQL, MariaDB and SQL Server
+	// - `DDLOnly`: (Available in 1.64.0+) This value is only for MySQL and MariaDB
+	// - `DMLOnly`: (Available in 1.64.0+) This value is only for MySQL and MariaDB
+	// - `DBOwner`: (Available in 1.64.0+) This value is only for SQL Server and PostgreSQL.
+	//   Default to `ReadOnly`.
 	Privilege pulumi.StringPtrInput
 }
 
@@ -236,11 +236,11 @@ type accountPrivilegeArgs struct {
 	InstanceId string `pulumi:"instanceId"`
 	// The privilege of one account access database. Valid values:
 	// - ReadOnly: This value is only for MySQL, MariaDB and SQL Server
-	// - ReadWrite: This value is only for MySQL, MariaDB and SQL Server
-	// - DDLOnly: (Available in 1.64.0+) This value is only for MySQL and MariaDB
-	// - DMLOnly: (Available in 1.64.0+) This value is only for MySQL and MariaDB
-	// - DBOwner: (Available in 1.64.0+) This value is only for SQL Server and PostgreSQL.
-	//   Default to "ReadOnly".
+	// - `ReadWrite`: This value is only for MySQL, MariaDB and SQL Server
+	// - `DDLOnly`: (Available in 1.64.0+) This value is only for MySQL and MariaDB
+	// - `DMLOnly`: (Available in 1.64.0+) This value is only for MySQL and MariaDB
+	// - `DBOwner`: (Available in 1.64.0+) This value is only for SQL Server and PostgreSQL.
+	//   Default to `ReadOnly`.
 	Privilege *string `pulumi:"privilege"`
 }
 
@@ -254,11 +254,11 @@ type AccountPrivilegeArgs struct {
 	InstanceId pulumi.StringInput
 	// The privilege of one account access database. Valid values:
 	// - ReadOnly: This value is only for MySQL, MariaDB and SQL Server
-	// - ReadWrite: This value is only for MySQL, MariaDB and SQL Server
-	// - DDLOnly: (Available in 1.64.0+) This value is only for MySQL and MariaDB
-	// - DMLOnly: (Available in 1.64.0+) This value is only for MySQL and MariaDB
-	// - DBOwner: (Available in 1.64.0+) This value is only for SQL Server and PostgreSQL.
-	//   Default to "ReadOnly".
+	// - `ReadWrite`: This value is only for MySQL, MariaDB and SQL Server
+	// - `DDLOnly`: (Available in 1.64.0+) This value is only for MySQL and MariaDB
+	// - `DMLOnly`: (Available in 1.64.0+) This value is only for MySQL and MariaDB
+	// - `DBOwner`: (Available in 1.64.0+) This value is only for SQL Server and PostgreSQL.
+	//   Default to `ReadOnly`.
 	Privilege pulumi.StringPtrInput
 }
 
@@ -366,11 +366,11 @@ func (o AccountPrivilegeOutput) InstanceId() pulumi.StringOutput {
 
 // The privilege of one account access database. Valid values:
 //   - ReadOnly: This value is only for MySQL, MariaDB and SQL Server
-//   - ReadWrite: This value is only for MySQL, MariaDB and SQL Server
-//   - DDLOnly: (Available in 1.64.0+) This value is only for MySQL and MariaDB
-//   - DMLOnly: (Available in 1.64.0+) This value is only for MySQL and MariaDB
-//   - DBOwner: (Available in 1.64.0+) This value is only for SQL Server and PostgreSQL.
-//     Default to "ReadOnly".
+//   - `ReadWrite`: This value is only for MySQL, MariaDB and SQL Server
+//   - `DDLOnly`: (Available in 1.64.0+) This value is only for MySQL and MariaDB
+//   - `DMLOnly`: (Available in 1.64.0+) This value is only for MySQL and MariaDB
+//   - `DBOwner`: (Available in 1.64.0+) This value is only for SQL Server and PostgreSQL.
+//     Default to `ReadOnly`.
 func (o AccountPrivilegeOutput) Privilege() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AccountPrivilege) pulumi.StringPtrOutput { return v.Privilege }).(pulumi.StringPtrOutput)
 }

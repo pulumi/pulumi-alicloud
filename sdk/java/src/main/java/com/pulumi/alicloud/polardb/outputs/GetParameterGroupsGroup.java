@@ -12,12 +12,12 @@ import java.util.Objects;
 @CustomType
 public final class GetParameterGroupsGroup {
     /**
-     * @return The time when the parameter template was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+     * @return (String) The time when the parameter template was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
      * 
      */
     private String createTime;
     /**
-     * @return The type of the database engine. Only `MySQL` is supported.
+     * @return The type of the database engine. Only `MySQL` is supported. Valid values: `MySQL`.
      * 
      */
     private String dbType;
@@ -27,51 +27,51 @@ public final class GetParameterGroupsGroup {
      */
     private String dbVersion;
     /**
-     * @return Indicates whether to restart the cluster when this parameter template is applied.
+     * @return (String) Indicates whether to restart the cluster when this parameter template is applied.
      * 
      */
     private String forceRestart;
     /**
-     * @return The ID of the Parameter Group.
+     * @return (String) The ID of the Parameter Group.
      * 
      */
     private String id;
     /**
-     * @return The number of parameters in the parameter template.
+     * @return (Int) The number of parameters in the parameter template.
      * 
      */
     private Integer parameterCounts;
     /**
-     * @return The description of the parameter template.
+     * @return (String) The description of the parameter template.
      * 
      */
     private String parameterGroupDesc;
     /**
-     * @return The ID of the Parameter Group.
+     * @return (String) The ID of the Parameter Group.
      * 
      */
     private String parameterGroupId;
     /**
-     * @return The name of the parameter template.
+     * @return (String) The name of the parameter template.
      * 
      */
     private String parameterGroupName;
     /**
-     * @return The type of the parameter template.
+     * @return (String) The type of the parameter template.
      * 
      */
     private String parameterGroupType;
 
     private GetParameterGroupsGroup() {}
     /**
-     * @return The time when the parameter template was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+     * @return (String) The time when the parameter template was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The type of the database engine. Only `MySQL` is supported.
+     * @return The type of the database engine. Only `MySQL` is supported. Valid values: `MySQL`.
      * 
      */
     public String dbType() {
@@ -85,49 +85,49 @@ public final class GetParameterGroupsGroup {
         return this.dbVersion;
     }
     /**
-     * @return Indicates whether to restart the cluster when this parameter template is applied.
+     * @return (String) Indicates whether to restart the cluster when this parameter template is applied.
      * 
      */
     public String forceRestart() {
         return this.forceRestart;
     }
     /**
-     * @return The ID of the Parameter Group.
+     * @return (String) The ID of the Parameter Group.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The number of parameters in the parameter template.
+     * @return (Int) The number of parameters in the parameter template.
      * 
      */
     public Integer parameterCounts() {
         return this.parameterCounts;
     }
     /**
-     * @return The description of the parameter template.
+     * @return (String) The description of the parameter template.
      * 
      */
     public String parameterGroupDesc() {
         return this.parameterGroupDesc;
     }
     /**
-     * @return The ID of the Parameter Group.
+     * @return (String) The ID of the Parameter Group.
      * 
      */
     public String parameterGroupId() {
         return this.parameterGroupId;
     }
     /**
-     * @return The name of the parameter template.
+     * @return (String) The name of the parameter template.
      * 
      */
     public String parameterGroupName() {
         return this.parameterGroupName;
     }
     /**
-     * @return The type of the parameter template.
+     * @return (String) The type of the parameter template.
      * 
      */
     public String parameterGroupType() {

@@ -63,7 +63,7 @@ class GetImageCachesResult:
     @pulumi.getter
     def caches(self) -> Sequence['outputs.GetImageCachesCacheResult']:
         """
-        A list of caches. Each element contains the following attributes:
+        A list of caches.
         """
         return pulumi.get(self, "caches")
 
@@ -79,7 +79,7 @@ class GetImageCachesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list ids of ECI Image Cache.
+        (List) A list ids of ECI Image Cache.
         """
         return pulumi.get(self, "ids")
 
@@ -92,7 +92,7 @@ class GetImageCachesResult:
     @pulumi.getter(name="imageCacheName")
     def image_cache_name(self) -> Optional[_builtins.str]:
         """
-        The name of the ECI Image Cache.
+        (String) The name of the ECI Image Cache.
         """
         return pulumi.get(self, "image_cache_name")
 
@@ -105,7 +105,7 @@ class GetImageCachesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of ECI Image Cache names.
+        (List) A list of ECI Image Cache names.
         """
         return pulumi.get(self, "names")
 
@@ -118,7 +118,7 @@ class GetImageCachesResult:
     @pulumi.getter(name="snapshotId")
     def snapshot_id(self) -> Optional[_builtins.str]:
         """
-        The id of snapshot.
+        (String) The id of snapshot.
         """
         return pulumi.get(self, "snapshot_id")
 
@@ -126,7 +126,7 @@ class GetImageCachesResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of ECI Image Cache.
+        (String) The status of ECI Image Cache.
         """
         return pulumi.get(self, "status")
 
@@ -160,7 +160,7 @@ def get_image_caches(ids: Optional[Sequence[_builtins.str]] = None,
     """
     Provides a collection of ECI Image Cache to the specified filters.
 
-    > **NOTE:** Available in 1.90.0+.
+    > **NOTE:** Available since v1.90.0.
 
     ## Example Usage
 
@@ -179,7 +179,7 @@ def get_image_caches(ids: Optional[Sequence[_builtins.str]] = None,
     :param _builtins.str name_regex: A regex string to filter results by the image cache name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str snapshot_id: The id of snapshot.
-    :param _builtins.str status: The status of ECI Image Cache.
+    :param _builtins.str status: The status of ECI Image Cache. Valid values: `Creating`, `Failed`, `Preparing`, `Ready`.
     """
     __args__ = dict()
     __args__['ids'] = ids
@@ -214,7 +214,7 @@ def get_image_caches_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_bu
     """
     Provides a collection of ECI Image Cache to the specified filters.
 
-    > **NOTE:** Available in 1.90.0+.
+    > **NOTE:** Available since v1.90.0.
 
     ## Example Usage
 
@@ -233,7 +233,7 @@ def get_image_caches_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_bu
     :param _builtins.str name_regex: A regex string to filter results by the image cache name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str snapshot_id: The id of snapshot.
-    :param _builtins.str status: The status of ECI Image Cache.
+    :param _builtins.str status: The status of ECI Image Cache. Valid values: `Creating`, `Failed`, `Preparing`, `Ready`.
     """
     __args__ = dict()
     __args__['ids'] = ids

@@ -18,7 +18,7 @@ namespace Pulumi.AliCloud.Ecs
     /// 
     /// &gt; **NOTE:** After creating an ECS instance using a shared image, once the custom image owner releases the image sharing relationship or deletes the custom image, the instance cannot initialize the system disk.
     /// 
-    /// &gt; **NOTE:** Available in 1.68.0+.
+    /// &gt; **NOTE:** Available since v1.68.0.
     /// 
     /// ## Example Usage
     /// 
@@ -106,12 +106,6 @@ namespace Pulumi.AliCloud.Ecs
     /// ```
     /// 
     /// 📚 Need more examples? VIEW MORE EXAMPLES
-    /// 
-    /// ## Attributes Reference0
-    /// 
-    ///  The following attributes are exported:
-    /// 
-    /// * `Id` - ID of the image. It formats as `&lt;image_id&gt;:&lt;account_id&gt;`
     /// 
     /// ## Import
     /// 

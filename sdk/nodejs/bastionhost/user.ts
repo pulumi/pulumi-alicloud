@@ -140,25 +140,25 @@ export class User extends pulumi.CustomResource {
     declare public readonly mobile: pulumi.Output<string | undefined>;
     /**
      * Specify the New Create User Mobile Phone Number of the International Domain Name. The Default Value Is the CN. Valid Values:
-     * * CN: Mainland China (+86)
-     * * HK: hong Kong, China (+852)
-     * * MO: Macau, China (+853)
-     * * TW: Taiwan, China (+886)
-     * * RU: Russian (+7)
-     * * SG: Singapore (+65)
-     * * MY: malaysia (+60)
-     * * ID: Indonesia (+62)
-     * * DE: Germany (+49)
-     * * AU: Australia (+61)
-     * * US: United States (+1)
-     * * AE: dubai (+971)
-     * * JP: Japan (+81) Introducing the Long-Range
-     * * GB: United Kingdom (+44)
-     * * IN: India (+91)
-     * * KR: South Korea (+82)
-     * * PH: philippines (+63)
-     * * CH: Switzerland (+41)
-     * * SE: Sweden (+46)
+     * * `CN`: Mainland China (+86)
+     * * `HK`: hong Kong, China (+852)
+     * * `MO`: Macau, China (+853)
+     * * `TW`: Taiwan, China (+886)
+     * * `RU`: Russian (+7)
+     * * `SG`: Singapore (+65)
+     * * `MY`: malaysia (+60)
+     * * `ID`: Indonesia (+62)
+     * * `DE`: Germany (+49)
+     * * `AU`: Australia (+61)
+     * * `US`: United States (+1)
+     * * `AE`: dubai (+971)
+     * * `JP`: Japan (+81) Introducing the Long-Range
+     * * `GB`: United Kingdom (+44)
+     * * `IN`: India (+91)
+     * * `KR`: South Korea (+82)
+     * * `PH`: philippines (+63)
+     * * `CH`: Switzerland (+41)
+     * * `SE`: Sweden (+46)
      */
     declare public readonly mobileCountryCode: pulumi.Output<string>;
     /**
@@ -167,10 +167,11 @@ export class User extends pulumi.CustomResource {
     declare public readonly password: pulumi.Output<string | undefined>;
     /**
      * Specify the New of the User That Created the Source. Valid Values:
-     * * Local: Local User
-     * * Ram: Ram User
+     * * `Local`: Local User
+     * * `Ram`: Ram User
      * * AD: AD-authenticated User
      * * LDAP: LDAP-authenticated User
+     *
      * > **NOTE:** From version 1.199.0, `source` can be set to `AD`, `LDAP`.
      */
     declare public readonly source: pulumi.Output<string>;
@@ -185,7 +186,7 @@ export class User extends pulumi.CustomResource {
      */
     declare public readonly status: pulumi.Output<string>;
     /**
-     * The User ID.
+     * (String) The User ID.
      */
     declare public /*out*/ readonly userId: pulumi.Output<string>;
     /**
@@ -275,25 +276,25 @@ export interface UserState {
     mobile?: pulumi.Input<string | undefined>;
     /**
      * Specify the New Create User Mobile Phone Number of the International Domain Name. The Default Value Is the CN. Valid Values:
-     * * CN: Mainland China (+86)
-     * * HK: hong Kong, China (+852)
-     * * MO: Macau, China (+853)
-     * * TW: Taiwan, China (+886)
-     * * RU: Russian (+7)
-     * * SG: Singapore (+65)
-     * * MY: malaysia (+60)
-     * * ID: Indonesia (+62)
-     * * DE: Germany (+49)
-     * * AU: Australia (+61)
-     * * US: United States (+1)
-     * * AE: dubai (+971)
-     * * JP: Japan (+81) Introducing the Long-Range
-     * * GB: United Kingdom (+44)
-     * * IN: India (+91)
-     * * KR: South Korea (+82)
-     * * PH: philippines (+63)
-     * * CH: Switzerland (+41)
-     * * SE: Sweden (+46)
+     * * `CN`: Mainland China (+86)
+     * * `HK`: hong Kong, China (+852)
+     * * `MO`: Macau, China (+853)
+     * * `TW`: Taiwan, China (+886)
+     * * `RU`: Russian (+7)
+     * * `SG`: Singapore (+65)
+     * * `MY`: malaysia (+60)
+     * * `ID`: Indonesia (+62)
+     * * `DE`: Germany (+49)
+     * * `AU`: Australia (+61)
+     * * `US`: United States (+1)
+     * * `AE`: dubai (+971)
+     * * `JP`: Japan (+81) Introducing the Long-Range
+     * * `GB`: United Kingdom (+44)
+     * * `IN`: India (+91)
+     * * `KR`: South Korea (+82)
+     * * `PH`: philippines (+63)
+     * * `CH`: Switzerland (+41)
+     * * `SE`: Sweden (+46)
      */
     mobileCountryCode?: pulumi.Input<string | undefined>;
     /**
@@ -302,10 +303,11 @@ export interface UserState {
     password?: pulumi.Input<string | undefined>;
     /**
      * Specify the New of the User That Created the Source. Valid Values:
-     * * Local: Local User
-     * * Ram: Ram User
+     * * `Local`: Local User
+     * * `Ram`: Ram User
      * * AD: AD-authenticated User
      * * LDAP: LDAP-authenticated User
+     *
      * > **NOTE:** From version 1.199.0, `source` can be set to `AD`, `LDAP`.
      */
     source?: pulumi.Input<string | undefined>;
@@ -320,7 +322,7 @@ export interface UserState {
      */
     status?: pulumi.Input<string | undefined>;
     /**
-     * The User ID.
+     * (String) The User ID.
      */
     userId?: pulumi.Input<string | undefined>;
     /**
@@ -355,25 +357,25 @@ export interface UserArgs {
     mobile?: pulumi.Input<string | undefined>;
     /**
      * Specify the New Create User Mobile Phone Number of the International Domain Name. The Default Value Is the CN. Valid Values:
-     * * CN: Mainland China (+86)
-     * * HK: hong Kong, China (+852)
-     * * MO: Macau, China (+853)
-     * * TW: Taiwan, China (+886)
-     * * RU: Russian (+7)
-     * * SG: Singapore (+65)
-     * * MY: malaysia (+60)
-     * * ID: Indonesia (+62)
-     * * DE: Germany (+49)
-     * * AU: Australia (+61)
-     * * US: United States (+1)
-     * * AE: dubai (+971)
-     * * JP: Japan (+81) Introducing the Long-Range
-     * * GB: United Kingdom (+44)
-     * * IN: India (+91)
-     * * KR: South Korea (+82)
-     * * PH: philippines (+63)
-     * * CH: Switzerland (+41)
-     * * SE: Sweden (+46)
+     * * `CN`: Mainland China (+86)
+     * * `HK`: hong Kong, China (+852)
+     * * `MO`: Macau, China (+853)
+     * * `TW`: Taiwan, China (+886)
+     * * `RU`: Russian (+7)
+     * * `SG`: Singapore (+65)
+     * * `MY`: malaysia (+60)
+     * * `ID`: Indonesia (+62)
+     * * `DE`: Germany (+49)
+     * * `AU`: Australia (+61)
+     * * `US`: United States (+1)
+     * * `AE`: dubai (+971)
+     * * `JP`: Japan (+81) Introducing the Long-Range
+     * * `GB`: United Kingdom (+44)
+     * * `IN`: India (+91)
+     * * `KR`: South Korea (+82)
+     * * `PH`: philippines (+63)
+     * * `CH`: Switzerland (+41)
+     * * `SE`: Sweden (+46)
      */
     mobileCountryCode?: pulumi.Input<string | undefined>;
     /**
@@ -382,10 +384,11 @@ export interface UserArgs {
     password?: pulumi.Input<string | undefined>;
     /**
      * Specify the New of the User That Created the Source. Valid Values:
-     * * Local: Local User
-     * * Ram: Ram User
+     * * `Local`: Local User
+     * * `Ram`: Ram User
      * * AD: AD-authenticated User
      * * LDAP: LDAP-authenticated User
+     *
      * > **NOTE:** From version 1.199.0, `source` can be set to `AD`, `LDAP`.
      */
     source: pulumi.Input<string>;

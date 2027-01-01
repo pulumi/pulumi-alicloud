@@ -205,7 +205,7 @@ namespace Pulumi.AliCloud.Vpc
         public string? RouteTableName { get; set; }
 
         /// <summary>
-        /// The route table type.
+        /// The route table type. Valid values: `System`, `Custom`.
         /// </summary>
         [Input("routeTableType")]
         public string? RouteTableType { get; set; }
@@ -297,7 +297,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? RouteTableName { get; set; }
 
         /// <summary>
-        /// The route table type.
+        /// The route table type. Valid values: `System`, `Custom`.
         /// </summary>
         [Input("routeTableType")]
         public Input<string>? RouteTableType { get; set; }
@@ -353,52 +353,52 @@ namespace Pulumi.AliCloud.Vpc
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// (Optional) A list of Route Tables IDs.
+        /// (Optional, List) A list of Route Tables IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Route Tables names.
+        /// (List) A list of Route Tables names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         public readonly int? PageNumber;
         public readonly int? PageSize;
         /// <summary>
-        /// The Id of resource group which route tables belongs.
+        /// (String) The Id of resource group which route tables belongs.
         /// </summary>
         public readonly string? ResourceGroupId;
         /// <summary>
-        /// The route table name.
+        /// (String) The route table name.
         /// </summary>
         public readonly string? RouteTableName;
         /// <summary>
-        /// The type of route table.
+        /// (String) The type of route table.
         /// </summary>
         public readonly string? RouteTableType;
         /// <summary>
-        /// Router Id of the route table.
+        /// (String) Router Id of the route table.
         /// </summary>
         public readonly string? RouterId;
         /// <summary>
-        /// The route type.
+        /// (String) The route type.
         /// </summary>
         public readonly string? RouterType;
         /// <summary>
-        /// The status of route table.
+        /// (String) The status of route table.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// A list of Route Tables. Each element contains the following attributes:
+        /// A list of Route Tables.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetRouteTablesTableResult> Tables;
         /// <summary>
-        /// A mapping of tags to assign to the resource.
+        /// (Map) A mapping of tags to assign to the resource.
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
         public readonly int TotalCount;
         /// <summary>
-        /// The VPC ID.
+        /// (String) The VPC ID.
         /// </summary>
         public readonly string? VpcId;
 

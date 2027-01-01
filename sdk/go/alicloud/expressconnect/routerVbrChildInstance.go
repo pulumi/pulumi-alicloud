@@ -103,15 +103,16 @@ type RouterVbrChildInstance struct {
 	ChildInstanceOwnerId pulumi.StringOutput `pulumi:"childInstanceOwnerId"`
 	// Region of the leased line gateway sub-instance
 	ChildInstanceRegionId pulumi.StringOutput `pulumi:"childInstanceRegionId"`
-	// The type of the network instance. Value: `VBR`: VBR instance.
+	// The type of the network instance. Supported values:
+	// - `VBR`: VBR instance.
 	ChildInstanceType pulumi.StringOutput `pulumi:"childInstanceType"`
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Resource attribute fields that represent descriptive information
 	Description pulumi.StringPtrOutput `pulumi:"description"`
 	// ID of the representative leased line gateway instance.
 	EcrId pulumi.StringOutput `pulumi:"ecrId"`
-	// Binding relationship status of leased line gateway subinstances.
+	// (String) Binding relationship status of leased line gateway subinstances.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -165,15 +166,16 @@ type routerVbrChildInstanceState struct {
 	ChildInstanceOwnerId *string `pulumi:"childInstanceOwnerId"`
 	// Region of the leased line gateway sub-instance
 	ChildInstanceRegionId *string `pulumi:"childInstanceRegionId"`
-	// The type of the network instance. Value: `VBR`: VBR instance.
+	// The type of the network instance. Supported values:
+	// - `VBR`: VBR instance.
 	ChildInstanceType *string `pulumi:"childInstanceType"`
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime *string `pulumi:"createTime"`
 	// Resource attribute fields that represent descriptive information
 	Description *string `pulumi:"description"`
 	// ID of the representative leased line gateway instance.
 	EcrId *string `pulumi:"ecrId"`
-	// Binding relationship status of leased line gateway subinstances.
+	// (String) Binding relationship status of leased line gateway subinstances.
 	Status *string `pulumi:"status"`
 }
 
@@ -186,15 +188,16 @@ type RouterVbrChildInstanceState struct {
 	ChildInstanceOwnerId pulumi.StringPtrInput
 	// Region of the leased line gateway sub-instance
 	ChildInstanceRegionId pulumi.StringPtrInput
-	// The type of the network instance. Value: `VBR`: VBR instance.
+	// The type of the network instance. Supported values:
+	// - `VBR`: VBR instance.
 	ChildInstanceType pulumi.StringPtrInput
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringPtrInput
 	// Resource attribute fields that represent descriptive information
 	Description pulumi.StringPtrInput
 	// ID of the representative leased line gateway instance.
 	EcrId pulumi.StringPtrInput
-	// Binding relationship status of leased line gateway subinstances.
+	// (String) Binding relationship status of leased line gateway subinstances.
 	Status pulumi.StringPtrInput
 }
 
@@ -217,7 +220,8 @@ type routerVbrChildInstanceArgs struct {
 	ChildInstanceOwnerId *string `pulumi:"childInstanceOwnerId"`
 	// Region of the leased line gateway sub-instance
 	ChildInstanceRegionId string `pulumi:"childInstanceRegionId"`
-	// The type of the network instance. Value: `VBR`: VBR instance.
+	// The type of the network instance. Supported values:
+	// - `VBR`: VBR instance.
 	ChildInstanceType string `pulumi:"childInstanceType"`
 	// Resource attribute fields that represent descriptive information
 	Description *string `pulumi:"description"`
@@ -235,7 +239,8 @@ type RouterVbrChildInstanceArgs struct {
 	ChildInstanceOwnerId pulumi.StringPtrInput
 	// Region of the leased line gateway sub-instance
 	ChildInstanceRegionId pulumi.StringInput
-	// The type of the network instance. Value: `VBR`: VBR instance.
+	// The type of the network instance. Supported values:
+	// - `VBR`: VBR instance.
 	ChildInstanceType pulumi.StringInput
 	// Resource attribute fields that represent descriptive information
 	Description pulumi.StringPtrInput
@@ -347,12 +352,13 @@ func (o RouterVbrChildInstanceOutput) ChildInstanceRegionId() pulumi.StringOutpu
 	return o.ApplyT(func(v *RouterVbrChildInstance) pulumi.StringOutput { return v.ChildInstanceRegionId }).(pulumi.StringOutput)
 }
 
-// The type of the network instance. Value: `VBR`: VBR instance.
+// The type of the network instance. Supported values:
+// - `VBR`: VBR instance.
 func (o RouterVbrChildInstanceOutput) ChildInstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v *RouterVbrChildInstance) pulumi.StringOutput { return v.ChildInstanceType }).(pulumi.StringOutput)
 }
 
-// The creation time of the resource.
+// (String) The creation time of the resource.
 func (o RouterVbrChildInstanceOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *RouterVbrChildInstance) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -367,7 +373,7 @@ func (o RouterVbrChildInstanceOutput) EcrId() pulumi.StringOutput {
 	return o.ApplyT(func(v *RouterVbrChildInstance) pulumi.StringOutput { return v.EcrId }).(pulumi.StringOutput)
 }
 
-// Binding relationship status of leased line gateway subinstances.
+// (String) Binding relationship status of leased line gateway subinstances.
 func (o RouterVbrChildInstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *RouterVbrChildInstance) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

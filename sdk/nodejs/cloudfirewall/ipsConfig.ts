@@ -17,14 +17,15 @@ import * as utilities from "../utilities";
  *
  * Basic Usage
  *
+ * Before applying this configuration, create a Cloud Firewall instance and wait until it is available.
+ *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
  * import * as alicloud from "@pulumi/alicloud";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform-example";
- * const _default = new alicloud.cloudfirewall.Instance("default", {paymentType: "PayAsYouGo"});
- * const defaultIpsConfig = new alicloud.cloudfirewall.IpsConfig("default", {
+ * const _default = new alicloud.cloudfirewall.IpsConfig("default", {
  *     lang: "zh",
  *     maxSdl: 1000,
  *     basicRules: 1,
@@ -32,8 +33,6 @@ import * as utilities from "../utilities";
  *     ctiRules: 0,
  *     patchRules: 0,
  *     ruleClass: 1,
- * }, {
- *     dependsOn: [_default],
  * });
  * ```
  *
@@ -48,7 +47,7 @@ import * as utilities from "../utilities";
  * Cloud Firewall IPS Config can be imported using the id, e.g.
  *
  * ```sh
- * $ terraform import alicloud_cloud_firewall_ips_config.example 
+ * $ terraform import alicloud_cloud_firewall_ips_config.example
  * ```
  */
 export class IpsConfig extends pulumi.CustomResource {
@@ -91,15 +90,11 @@ export class IpsConfig extends pulumi.CustomResource {
     }
 
     /**
-     * Basic rule switch. Value:
-     * - 1: Open.
-     * - 0: Closed (Default).
+     * Basic rule switch. Valid values:
      */
     declare public readonly basicRules: pulumi.Output<number | undefined>;
     /**
-     * Threat intelligence. Value:
-     * - 1: Open.
-     * - 0: Closed (Default).
+     * Threat intelligence. Valid values:
      */
     declare public readonly ctiRules: pulumi.Output<number | undefined>;
     /**
@@ -107,26 +102,19 @@ export class IpsConfig extends pulumi.CustomResource {
      */
     declare public readonly lang: pulumi.Output<string | undefined>;
     /**
-     * Sensitive data detection Daily detection traffic limit. Defaults to 0.
+     * Sensitive data detection Daily detection traffic limit. Defaults to `0`.
      */
     declare public readonly maxSdl: pulumi.Output<number | undefined>;
     /**
-     * Virtual patch switch. Value:
-     * - 1: Open.
-     * - 0: Closed (Default).
+     * Virtual patch switch. Valid values:
      */
     declare public readonly patchRules: pulumi.Output<number | undefined>;
     /**
-     * The IPS rule Group. Value:
-     * - 1: loose rule Group.
-     * - 2: Medium rule Group.
-     * - 3: Strict rule groups.
+     * The IPS rule group. Supported values:
      */
     declare public readonly ruleClass: pulumi.Output<number | undefined>;
     /**
-     * IPS defense mode. Value:
-     * - 1: Intercept mode.
-     * - 0: Observation mode (Default).
+     * The IPS defense mode. Supported values:
      */
     declare public readonly runMode: pulumi.Output<number | undefined>;
 
@@ -170,15 +158,11 @@ export class IpsConfig extends pulumi.CustomResource {
  */
 export interface IpsConfigState {
     /**
-     * Basic rule switch. Value:
-     * - 1: Open.
-     * - 0: Closed (Default).
+     * Basic rule switch. Valid values:
      */
     basicRules?: pulumi.Input<number | undefined>;
     /**
-     * Threat intelligence. Value:
-     * - 1: Open.
-     * - 0: Closed (Default).
+     * Threat intelligence. Valid values:
      */
     ctiRules?: pulumi.Input<number | undefined>;
     /**
@@ -186,26 +170,19 @@ export interface IpsConfigState {
      */
     lang?: pulumi.Input<string | undefined>;
     /**
-     * Sensitive data detection Daily detection traffic limit. Defaults to 0.
+     * Sensitive data detection Daily detection traffic limit. Defaults to `0`.
      */
     maxSdl?: pulumi.Input<number | undefined>;
     /**
-     * Virtual patch switch. Value:
-     * - 1: Open.
-     * - 0: Closed (Default).
+     * Virtual patch switch. Valid values:
      */
     patchRules?: pulumi.Input<number | undefined>;
     /**
-     * The IPS rule Group. Value:
-     * - 1: loose rule Group.
-     * - 2: Medium rule Group.
-     * - 3: Strict rule groups.
+     * The IPS rule group. Supported values:
      */
     ruleClass?: pulumi.Input<number | undefined>;
     /**
-     * IPS defense mode. Value:
-     * - 1: Intercept mode.
-     * - 0: Observation mode (Default).
+     * The IPS defense mode. Supported values:
      */
     runMode?: pulumi.Input<number | undefined>;
 }
@@ -215,15 +192,11 @@ export interface IpsConfigState {
  */
 export interface IpsConfigArgs {
     /**
-     * Basic rule switch. Value:
-     * - 1: Open.
-     * - 0: Closed (Default).
+     * Basic rule switch. Valid values:
      */
     basicRules?: pulumi.Input<number | undefined>;
     /**
-     * Threat intelligence. Value:
-     * - 1: Open.
-     * - 0: Closed (Default).
+     * Threat intelligence. Valid values:
      */
     ctiRules?: pulumi.Input<number | undefined>;
     /**
@@ -231,26 +204,19 @@ export interface IpsConfigArgs {
      */
     lang?: pulumi.Input<string | undefined>;
     /**
-     * Sensitive data detection Daily detection traffic limit. Defaults to 0.
+     * Sensitive data detection Daily detection traffic limit. Defaults to `0`.
      */
     maxSdl?: pulumi.Input<number | undefined>;
     /**
-     * Virtual patch switch. Value:
-     * - 1: Open.
-     * - 0: Closed (Default).
+     * Virtual patch switch. Valid values:
      */
     patchRules?: pulumi.Input<number | undefined>;
     /**
-     * The IPS rule Group. Value:
-     * - 1: loose rule Group.
-     * - 2: Medium rule Group.
-     * - 3: Strict rule groups.
+     * The IPS rule group. Supported values:
      */
     ruleClass?: pulumi.Input<number | undefined>;
     /**
-     * IPS defense mode. Value:
-     * - 1: Intercept mode.
-     * - 0: Observation mode (Default).
+     * The IPS defense mode. Supported values:
      */
     runMode?: pulumi.Input<number | undefined>;
 }

@@ -21,6 +21,7 @@ namespace Pulumi.AliCloud.Lindorm.Outputs
         /// Engine
         /// 
         /// Enumeration value:
+        /// 
         /// - `TABLE`: Wide table engine
         /// - `TSDB`: Time series Engine
         /// - `LSEARCH`: Search engine
@@ -35,11 +36,11 @@ namespace Pulumi.AliCloud.Lindorm.Outputs
         /// </summary>
         public readonly string EngineType;
         /// <summary>
-        /// Whether it is the latest version
+        /// (Bool) Whether it is the latest version
         /// </summary>
         public readonly bool? IsLastVersion;
         /// <summary>
-        /// Latest Version
+        /// (String) Latest Version
         /// </summary>
         public readonly string? LatestVersion;
         /// <summary>
@@ -47,7 +48,7 @@ namespace Pulumi.AliCloud.Lindorm.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.InstanceV2EngineListNodeGroup> NodeGroups;
         /// <summary>
-        /// Engine Version
+        /// (String) Engine Version
         /// </summary>
         public readonly string? Version;
 

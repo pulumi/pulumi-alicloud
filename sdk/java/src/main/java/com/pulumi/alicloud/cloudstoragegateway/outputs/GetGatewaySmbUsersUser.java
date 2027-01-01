@@ -16,12 +16,12 @@ public final class GetGatewaySmbUsersUser {
      */
     private String gatewayId;
     /**
-     * @return The ID of the Gateway SMB User.
+     * @return (String) The ID of the Gateway SMB User.
      * 
      */
     private String id;
     /**
-     * @return The username of the Gateway SMB User.
+     * @return (String) The username of the Gateway SMB User.
      * 
      */
     private String username;
@@ -35,14 +35,14 @@ public final class GetGatewaySmbUsersUser {
         return this.gatewayId;
     }
     /**
-     * @return The ID of the Gateway SMB User.
+     * @return (String) The ID of the Gateway SMB User.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The username of the Gateway SMB User.
+     * @return (String) The username of the Gateway SMB User.
      * 
      */
     public String username() {

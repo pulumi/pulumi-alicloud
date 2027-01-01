@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.CloudFirewall.Outputs
     public sealed class GetVpcFirewallsFirewallResult
     {
         /// <summary>
-        /// Bandwidth specifications for high-speed channels. Unit: Mbps.
+        /// (Int) Bandwidth specifications for high-speed channels. Unit: Mbps.
         /// </summary>
         public readonly int Bandwidth;
         /// <summary>
-        /// The communication type of the VPC firewall. Valid value: **expressconnect**, which indicates Express Connect.
+        /// (String) The communication type of the VPC firewall. Valid value: `Expressconnect`, which indicates Express Connect.
         /// </summary>
         public readonly string ConnectType;
         /// <summary>
-        /// The name of the VPC firewall instance and the value same as `VpcFirewallId`.
+        /// (String) The name of the VPC firewall instance and the value same as `VpcFirewallId`.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -34,11 +34,11 @@ namespace Pulumi.AliCloud.CloudFirewall.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetVpcFirewallsFirewallPeerVpcResult> PeerVpcs;
         /// <summary>
-        /// The region is open. Value:-**enable**: is enabled, indicating that VPC firewall can be configured in this region.-**disable**: indicates that VPC firewall cannot be configured in this region.
+        /// (String) The region is open. Value:-**enable**: is enabled, indicating that VPC firewall can be configured in this region.-**disable**: indicates that VPC firewall cannot be configured in this region.
         /// </summary>
         public readonly string RegionStatus;
         /// <summary>
-        /// The status of the resource
+        /// The status of the VPC firewall. Supported values:
         /// </summary>
         public readonly string Status;
         /// <summary>

@@ -76,7 +76,7 @@ export interface GetDomainsArgs {
  */
 export interface GetDomainsResult {
     /**
-     * A list of Domains. Each element contains the following attributes:
+     * A list of Domains.
      */
     readonly domains: outputs.directmail.GetDomainsDomain[];
     readonly enableDetails?: boolean;
@@ -88,12 +88,12 @@ export interface GetDomainsResult {
     readonly keyWord?: string;
     readonly nameRegex?: string;
     /**
-     * A list of Domain names.
+     * (List) A list of Domain names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The status of the domain name.
+     * (String) The status of the domain name.
      */
     readonly status?: string;
 }

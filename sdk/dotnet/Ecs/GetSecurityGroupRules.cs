@@ -16,6 +16,8 @@ namespace Pulumi.AliCloud.Ecs
         /// Each collection item represents a single `Ingress` or `Egress` permission rule.
         /// The ID of the security group can be provided via a variable or the result from the other data source `alicloud.ecs.getSecurityGroups`.
         /// 
+        /// &gt; **NOTE:** Available since v1.9.1+.
+        /// 
         /// ## Example Usage
         /// 
         /// The following example shows how to obtain details about a security group rule and how to pass its data to an instance at launch time.
@@ -63,6 +65,8 @@ namespace Pulumi.AliCloud.Ecs
         /// Each collection item represents a single `Ingress` or `Egress` permission rule.
         /// The ID of the security group can be provided via a variable or the result from the other data source `alicloud.ecs.getSecurityGroups`.
         /// 
+        /// &gt; **NOTE:** Available since v1.9.1+.
+        /// 
         /// ## Example Usage
         /// 
         /// The following example shows how to obtain details about a security group rule and how to pass its data to an instance at launch time.
@@ -109,6 +113,8 @@ namespace Pulumi.AliCloud.Ecs
         /// The `alicloud.ecs.getSecurityGroupRules` data source provides a collection of security permissions of a specific security group.
         /// Each collection item represents a single `Ingress` or `Egress` permission rule.
         /// The ID of the security group can be provided via a variable or the result from the other data source `alicloud.ecs.getSecurityGroups`.
+        /// 
+        /// &gt; **NOTE:** Available since v1.9.1+.
         /// 
         /// ## Example Usage
         /// 
@@ -169,13 +175,13 @@ namespace Pulumi.AliCloud.Ecs
         public string GroupId { get; set; } = null!;
 
         /// <summary>
-        /// The IP protocol. Valid values are: `Tcp`, `Udp`, `Icmp`, `Gre` and `All`.
+        /// The IP protocol. Supported values:
         /// </summary>
         [Input("ipProtocol")]
         public string? IpProtocol { get; set; }
 
         /// <summary>
-        /// Refers to the network type. Can be either `Internet` or `Intranet`. The default value is `Internet`.
+        /// Refers to the network type. Can be either `Internet` or `Intranet`. The default value is `Internet`. Valid values: `Internet`, `Intranet`.
         /// </summary>
         [Input("nicType")]
         public string? NicType { get; set; }
@@ -187,7 +193,7 @@ namespace Pulumi.AliCloud.Ecs
         public string? OutputFile { get; set; }
 
         /// <summary>
-        /// Authorization policy. Can be either `Accept` or `Drop`. The default value is `Accept`.
+        /// Authorization policy. Can be either `Accept` or `Drop`. The default value is `Accept`. Valid values: `Accept`, `Drop`.
         /// </summary>
         [Input("policy")]
         public string? Policy { get; set; }
@@ -213,13 +219,13 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string> GroupId { get; set; } = null!;
 
         /// <summary>
-        /// The IP protocol. Valid values are: `Tcp`, `Udp`, `Icmp`, `Gre` and `All`.
+        /// The IP protocol. Supported values:
         /// </summary>
         [Input("ipProtocol")]
         public Input<string>? IpProtocol { get; set; }
 
         /// <summary>
-        /// Refers to the network type. Can be either `Internet` or `Intranet`. The default value is `Internet`.
+        /// Refers to the network type. Can be either `Internet` or `Intranet`. The default value is `Internet`. Valid values: `Internet`, `Intranet`.
         /// </summary>
         [Input("nicType")]
         public Input<string>? NicType { get; set; }
@@ -231,7 +237,7 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? OutputFile { get; set; }
 
         /// <summary>
-        /// Authorization policy. Can be either `Accept` or `Drop`. The default value is `Accept`.
+        /// Authorization policy. Can be either `Accept` or `Drop`. The default value is `Accept`. Valid values: `Accept`, `Drop`.
         /// </summary>
         [Input("policy")]
         public Input<string>? Policy { get; set; }
@@ -247,16 +253,16 @@ namespace Pulumi.AliCloud.Ecs
     public sealed class GetSecurityGroupRulesResult
     {
         /// <summary>
-        /// Authorization direction, `Ingress` or `Egress`.
+        /// (String) Authorization direction, `Ingress` or `Egress`.
         /// </summary>
         public readonly string? Direction;
         /// <summary>
-        /// The description of the security group that owns the rules.
+        /// (String) The description of the security group that owns the rules.
         /// </summary>
         public readonly string GroupDesc;
         public readonly string GroupId;
         /// <summary>
-        /// The name of the security group that owns the rules.
+        /// (String) The name of the security group that owns the rules.
         /// </summary>
         public readonly string GroupName;
         /// <summary>
@@ -264,20 +270,20 @@ namespace Pulumi.AliCloud.Ecs
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The protocol. Can be `Tcp`, `Udp`, `Icmp`, `Gre` or `All`.
+        /// (String) The protocol. Can be `Tcp`, `Udp`, `Icmp`, `Gre` or `All`.
         /// </summary>
         public readonly string? IpProtocol;
         /// <summary>
-        /// Network type, `Internet` or `Intranet`.
+        /// (String) Network type, `Internet` or `Intranet`.
         /// </summary>
         public readonly string? NicType;
         public readonly string? OutputFile;
         /// <summary>
-        /// Authorization policy. Can be either `Accept` or `Drop`.
+        /// (String) Authorization policy. Can be either `Accept` or `Drop`.
         /// </summary>
         public readonly string? Policy;
         /// <summary>
-        /// A list of security group rules. Each element contains the following attributes:
+        /// A list of security group rules.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetSecurityGroupRulesRuleResult> Rules;
 

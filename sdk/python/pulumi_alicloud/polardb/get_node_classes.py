@@ -68,7 +68,7 @@ class GetNodeClassesResult:
     @pulumi.getter
     def classes(self) -> Sequence['outputs.GetNodeClassesClassResult']:
         """
-        A list of PolarDB node classes. Each element contains the following attributes:
+        A list of PolarDB node classes.
         """
         return pulumi.get(self, "classes")
 
@@ -76,7 +76,7 @@ class GetNodeClassesResult:
     @pulumi.getter(name="dbNodeClass")
     def db_node_class(self) -> Optional[_builtins.str]:
         """
-        PolarDB node available class.
+        (String) PolarDB node available class.
         """
         return pulumi.get(self, "db_node_class")
 
@@ -117,7 +117,7 @@ class GetNodeClassesResult:
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> Optional[_builtins.str]:
         """
-        The Zone to launch the PolarDB cluster.
+        (String) The Zone to launch the PolarDB cluster.
         """
         return pulumi.get(self, "zone_id")
 
@@ -168,10 +168,13 @@ def get_node_classes(category: Optional[_builtins.str] = None,
     ```
 
 
-    :param _builtins.str category: The PolarDB node cluster series.
-    :param _builtins.str db_node_class: The PolarDB node class type by the user.
-    :param _builtins.str db_type: Database type. Options are `MySQL`, `PostgreSQL`, `Oracle`. If db_type is set, db_version also needs to be set.
-    :param _builtins.str db_version: Database version required by the user. Value options can refer to the latest docs [detail info](https://www.alibabacloud.com/help/doc-detail/98169.htm) `DBVersion`. If db_version is set, db_type also needs to be set.
+    :param _builtins.str category: The PolarDB node cluster series. Valid values: `Normal`, `Basic`, `ArchiveNormal`, `NormalMultimaster`, `SENormal`.
+    :param _builtins.str db_node_class: The PolarDB node class. The available specifications vary by region, zone, engine, and engine version. Refer to `DescribeDBClusterAvailableResources` and its `AvailableZones[].SupportedEngines[].AvailableResources[].DBNodeClass` field for the supported values; this data source returns them in `classes`.
+    :param _builtins.str db_type: Database type. If `db_type` is set, `db_version` also needs to be set. Supported values:
+           - `MySQL`: PolarDB for MySQL.
+           - `PostgreSQL`: PolarDB for PostgreSQL.
+           - `Oracle`: PolarDB for Oracle.
+    :param _builtins.str db_version: Database version required by the user. Value options can refer to the latest docs [detail info](https://www.alibabacloud.com/help/doc-detail/98169.htm) `DBVersion`. If `db_version` is set, `db_type` also needs to be set.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi up`).
     :param _builtins.str pay_type: Filter the results by charge type. Valid values: `PrePaid` and `PostPaid`.
     :param _builtins.str region_id: The Region to launch the PolarDB cluster.
@@ -228,10 +231,13 @@ def get_node_classes_output(category: pulumi.Input[Optional[_builtins.str]] = No
     ```
 
 
-    :param _builtins.str category: The PolarDB node cluster series.
-    :param _builtins.str db_node_class: The PolarDB node class type by the user.
-    :param _builtins.str db_type: Database type. Options are `MySQL`, `PostgreSQL`, `Oracle`. If db_type is set, db_version also needs to be set.
-    :param _builtins.str db_version: Database version required by the user. Value options can refer to the latest docs [detail info](https://www.alibabacloud.com/help/doc-detail/98169.htm) `DBVersion`. If db_version is set, db_type also needs to be set.
+    :param _builtins.str category: The PolarDB node cluster series. Valid values: `Normal`, `Basic`, `ArchiveNormal`, `NormalMultimaster`, `SENormal`.
+    :param _builtins.str db_node_class: The PolarDB node class. The available specifications vary by region, zone, engine, and engine version. Refer to `DescribeDBClusterAvailableResources` and its `AvailableZones[].SupportedEngines[].AvailableResources[].DBNodeClass` field for the supported values; this data source returns them in `classes`.
+    :param _builtins.str db_type: Database type. If `db_type` is set, `db_version` also needs to be set. Supported values:
+           - `MySQL`: PolarDB for MySQL.
+           - `PostgreSQL`: PolarDB for PostgreSQL.
+           - `Oracle`: PolarDB for Oracle.
+    :param _builtins.str db_version: Database version required by the user. Value options can refer to the latest docs [detail info](https://www.alibabacloud.com/help/doc-detail/98169.htm) `DBVersion`. If `db_version` is set, `db_type` also needs to be set.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi up`).
     :param _builtins.str pay_type: Filter the results by charge type. Valid values: `PrePaid` and `PostPaid`.
     :param _builtins.str region_id: The Region to launch the PolarDB cluster.

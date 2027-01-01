@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Vpc.Outputs
     public sealed class VPCRouteEntryNextHop
     {
         /// <summary>
-        /// Whether the route is available.
+        /// (Int) Whether the route is available.
         /// </summary>
         public readonly int? Enabled;
         /// <summary>
-        /// The region of the next instance.
+        /// (String) The region of the next instance.
         /// </summary>
         public readonly string? NextHopRegionId;
         /// <summary>

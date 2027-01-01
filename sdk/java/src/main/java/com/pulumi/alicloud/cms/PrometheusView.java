@@ -113,28 +113,32 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:cms/prometheusView:PrometheusView")
 public class PrometheusView extends com.pulumi.resources.CustomResource {
     /**
-     * Read password-free address whitelist policy.
+     * Read password-free address whitelist policy, as a JSON string. For example: `{&#34;SourceIp&#34;:[&#34;192.168.1.0/24&#34;,&#34;172.168.2.22&#34;],&#34;SourceVpc&#34;:[&#34;vpc-xx1&#34;,&#34;vpc-xx2&#34;]}`. The API currently marks this parameter as deprecated.
+     * - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free read access.
+     * - `SourceVpc`: A list of VPC IDs allowed for password-free read access.
      * 
      */
     @Export(name="authFreeReadPolicy", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> authFreeReadPolicy;
 
     /**
-     * @return Read password-free address whitelist policy.
+     * @return Read password-free address whitelist policy, as a JSON string. For example: `{&#34;SourceIp&#34;:[&#34;192.168.1.0/24&#34;,&#34;172.168.2.22&#34;],&#34;SourceVpc&#34;:[&#34;vpc-xx1&#34;,&#34;vpc-xx2&#34;]}`. The API currently marks this parameter as deprecated.
+     * - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free read access.
+     * - `SourceVpc`: A list of VPC IDs allowed for password-free read access.
      * 
      */
     public Output<Optional<String>> authFreeReadPolicy() {
         return Codegen.optional(this.authFreeReadPolicy);
     }
     /**
-     * The time when the instance was created.
+     * (String) The time when the instance was created.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The time when the instance was created.
+     * @return (String) The time when the instance was created.
      * 
      */
     public Output<String> createTime() {
@@ -183,14 +187,14 @@ public class PrometheusView extends com.pulumi.resources.CustomResource {
         return this.prometheusViewName;
     }
     /**
-     * The region ID.
+     * (String) The region ID.
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return The region ID.
+     * @return (String) The region ID.
      * 
      */
     public Output<String> regionId() {

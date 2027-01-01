@@ -31,7 +31,7 @@ namespace Pulumi.AliCloud.CS.Inputs
         public Input<bool>? IsRamRole { get; set; }
 
         /// <summary>
-        /// The namespace to which the permissions are scoped. This parameter is required only if you set RoleType to namespace.
+        /// The namespace to which the permissions are scoped. This parameter is required only if you set `RoleType` to namespace.
         /// </summary>
         [Input("namespace")]
         public Input<string>? Namespace { get; set; }

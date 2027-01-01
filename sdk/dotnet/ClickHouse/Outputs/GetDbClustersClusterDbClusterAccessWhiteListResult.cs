@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.ClickHouse.Outputs
     public sealed class GetDbClustersClusterDbClusterAccessWhiteListResult
     {
         /// <summary>
-        /// Whitelist group name.
+        /// (String) Whitelist group name.
         /// </summary>
         public readonly string DbClusterIpArrayName;
         /// <summary>
-        /// The IP address list under the whitelist group.
+        /// (String) The IP address list under the whitelist group.
         /// </summary>
         public readonly string SecurityIpList;
 

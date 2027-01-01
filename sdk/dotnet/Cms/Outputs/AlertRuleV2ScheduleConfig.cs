@@ -18,7 +18,7 @@ namespace Pulumi.AliCloud.Cms.Outputs
         /// </summary>
         public readonly int? IntervalSecs;
         /// <summary>
-        /// The scheduling type. Valid values: FIXED and CRON.
+        /// The scheduling type. Valid values: `FIXED`.
         /// </summary>
         public readonly string Type;
 

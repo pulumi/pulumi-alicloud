@@ -18,17 +18,17 @@ public final class GetMetricRuleTemplatesTemplate {
      */
     private List<GetMetricRuleTemplatesTemplateAlertTemplate> alertTemplates;
     /**
-     * @return The description of the alert template.
+     * @return (String) The description of the alert template.
      * 
      */
     private String description;
     /**
-     * @return GroupId.
+     * @return (String) GroupId.
      * 
      */
     private String groupId;
     /**
-     * @return The ID of the Metric Rule Template.
+     * @return (String) The ID of the Metric Rule Template.
      * 
      */
     private String id;
@@ -38,9 +38,7 @@ public final class GetMetricRuleTemplatesTemplate {
      */
     private String metricRuleTemplateName;
     /**
-     * @return The version of the alert template.
-     * 
-     * &gt; **NOTE:** The version changes with the number of times that the alert template is modified.
+     * @return (String) The version of the alert template.
      * 
      */
     private String restVersion;
@@ -59,21 +57,21 @@ public final class GetMetricRuleTemplatesTemplate {
         return this.alertTemplates;
     }
     /**
-     * @return The description of the alert template.
+     * @return (String) The description of the alert template.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return GroupId.
+     * @return (String) GroupId.
      * 
      */
     public String groupId() {
         return this.groupId;
     }
     /**
-     * @return The ID of the Metric Rule Template.
+     * @return (String) The ID of the Metric Rule Template.
      * 
      */
     public String id() {
@@ -87,9 +85,7 @@ public final class GetMetricRuleTemplatesTemplate {
         return this.metricRuleTemplateName;
     }
     /**
-     * @return The version of the alert template.
-     * 
-     * &gt; **NOTE:** The version changes with the number of times that the alert template is modified.
+     * @return (String) The version of the alert template.
      * 
      */
     public String restVersion() {

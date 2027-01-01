@@ -75,9 +75,17 @@ public final class GetResolutionLinesPlainArgs extends com.pulumi.resources.Invo
         return Optional.ofNullable(this.lineDisplayNames);
     }
 
+    /**
+     * A list of line names.
+     * 
+     */
     @Import(name="lineNames")
     private @Nullable List<String> lineNames;
 
+    /**
+     * @return A list of line names.
+     * 
+     */
     public Optional<List<String>> lineNames() {
         return Optional.ofNullable(this.lineNames);
     }
@@ -206,11 +214,23 @@ public final class GetResolutionLinesPlainArgs extends com.pulumi.resources.Invo
             return lineDisplayNames(List.of(lineDisplayNames));
         }
 
+        /**
+         * @param lineNames A list of line names.
+         * 
+         * @return builder
+         * 
+         */
         public Builder lineNames(@Nullable List<String> lineNames) {
             $.lineNames = lineNames;
             return this;
         }
 
+        /**
+         * @param lineNames A list of line names.
+         * 
+         * @return builder
+         * 
+         */
         public Builder lineNames(String... lineNames) {
             return lineNames(List.of(lineNames));
         }

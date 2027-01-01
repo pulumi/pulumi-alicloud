@@ -410,11 +410,11 @@ namespace Pulumi.AliCloud.Sls
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Index IDs.
+        /// (List) A list of Index IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// A list of Index Entries. Each element contains the following attributes:
+        /// A list of Index Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetIndexsIndexResult> Indexs;
         public readonly string LogstoreName;

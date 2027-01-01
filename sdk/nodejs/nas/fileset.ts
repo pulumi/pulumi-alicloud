@@ -100,7 +100,7 @@ export class Fileset extends pulumi.CustomResource {
     }
 
     /**
-     * The time when Fileset was created.
+     * (String) The time when Fileset was created.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -126,11 +126,11 @@ export class Fileset extends pulumi.CustomResource {
      */
     declare public readonly fileSystemPath: pulumi.Output<string>;
     /**
-     * Fileset ID
+     * (String) Fileset ID
      */
     declare public /*out*/ readonly filesetId: pulumi.Output<string>;
     /**
-     * The status of Fileset. Includes:
+     * (String) The status of Fileset. Includes:
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -182,7 +182,7 @@ export class Fileset extends pulumi.CustomResource {
  */
 export interface FilesetState {
     /**
-     * The time when Fileset was created.
+     * (String) The time when Fileset was created.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -208,11 +208,11 @@ export interface FilesetState {
      */
     fileSystemPath?: pulumi.Input<string | undefined>;
     /**
-     * Fileset ID
+     * (String) Fileset ID
      */
     filesetId?: pulumi.Input<string | undefined>;
     /**
-     * The status of Fileset. Includes:
+     * (String) The status of Fileset. Includes:
      */
     status?: pulumi.Input<string | undefined>;
 }

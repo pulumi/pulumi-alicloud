@@ -143,18 +143,18 @@ class _ApplyState:
         """
         Input properties used for looking up and filtering Apply resources.
 
-        :param pulumi.Input[_builtins.str] cert_identifier: The global certificate identifier of the certificate produced by this application. Populated only after the certificate has been issued.
-        :param pulumi.Input[_builtins.int] certificate_id: The ID of the certificate produced by this application. Populated only after the certificate has been issued.
-        :param pulumi.Input[_builtins.str] certificate_status: The status of the certificate this application produces.
+        :param pulumi.Input[_builtins.str] cert_identifier: (String) The global certificate identifier of the certificate produced by this application. Populated only after the certificate has been issued.
+        :param pulumi.Input[_builtins.int] certificate_id: (Int) The ID of the certificate produced by this application. Populated only after the certificate has been issued.
+        :param pulumi.Input[_builtins.str] certificate_status: (String) The status of the certificate this application produces.
         :param pulumi.Input[_builtins.str] csr: The content of the certificate signing request.
         :param pulumi.Input[_builtins.str] domain: The domain names the certificate is requested for, separated by commas.
-        :param pulumi.Input[Sequence[pulumi.Input['ApplyDomainValidationListArgs']]] domain_validation_lists: The domain ownership validation records that have to be published before the certificate authority can validate the domains. It contains the following attributes:
+        :param pulumi.Input[Sequence[pulumi.Input['ApplyDomainValidationListArgs']]] domain_validation_lists: The domain ownership validation records that have to be published before the certificate authority can validate the domains.
         :param pulumi.Input[_builtins.str] generate_csr_method: How the certificate signing request is produced. Valid values: `online` and `upload`.
                
                > **NOTE:** The five application settings above are stored on the certificate instance and are written there by the instance resource. `ApplyCertificate` accepts none of them — it submits whatever the instance holds at that moment. They are accepted here so that changing one of them replaces this resource and resubmits the application, since a different configuration means a different certificate is being requested. **Reference the corresponding attribute of `sslcertificatesserviceinstance.SslCertificatesServiceInstance` rather than hardcoding a value**; a configured value that disagrees with the instance is rejected when the resource is created.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the certificate instance to submit the application on.
         :param pulumi.Input[_builtins.str] key_algorithm: The key algorithm the certificate is issued with, such as `RSA_2048`, `RSA_4096`, `ECC_256` or `SM2`.
-        :param pulumi.Input[_builtins.str] pending_result: The reason the application is pending, if the review has not passed.
+        :param pulumi.Input[_builtins.str] pending_result: (String) The reason the application is pending, if the review has not passed.
         :param pulumi.Input[_builtins.str] validation_method: The domain ownership validation method. Valid values: `DNS` and `HTTP`.
         """
         if cert_identifier is not None:
@@ -184,7 +184,7 @@ class _ApplyState:
     @pulumi.getter(name="certIdentifier")
     def cert_identifier(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The global certificate identifier of the certificate produced by this application. Populated only after the certificate has been issued.
+        (String) The global certificate identifier of the certificate produced by this application. Populated only after the certificate has been issued.
         """
         return pulumi.get(self, "cert_identifier")
 
@@ -196,7 +196,7 @@ class _ApplyState:
     @pulumi.getter(name="certificateId")
     def certificate_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The ID of the certificate produced by this application. Populated only after the certificate has been issued.
+        (Int) The ID of the certificate produced by this application. Populated only after the certificate has been issued.
         """
         return pulumi.get(self, "certificate_id")
 
@@ -208,7 +208,7 @@ class _ApplyState:
     @pulumi.getter(name="certificateStatus")
     def certificate_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the certificate this application produces.
+        (String) The status of the certificate this application produces.
         """
         return pulumi.get(self, "certificate_status")
 
@@ -244,7 +244,7 @@ class _ApplyState:
     @pulumi.getter(name="domainValidationLists")
     def domain_validation_lists(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ApplyDomainValidationListArgs']]]]:
         """
-        The domain ownership validation records that have to be published before the certificate authority can validate the domains. It contains the following attributes:
+        The domain ownership validation records that have to be published before the certificate authority can validate the domains.
         """
         return pulumi.get(self, "domain_validation_lists")
 
@@ -294,7 +294,7 @@ class _ApplyState:
     @pulumi.getter(name="pendingResult")
     def pending_result(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The reason the application is pending, if the review has not passed.
+        (String) The reason the application is pending, if the review has not passed.
         """
         return pulumi.get(self, "pending_result")
 
@@ -536,18 +536,18 @@ class Apply(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] cert_identifier: The global certificate identifier of the certificate produced by this application. Populated only after the certificate has been issued.
-        :param pulumi.Input[_builtins.int] certificate_id: The ID of the certificate produced by this application. Populated only after the certificate has been issued.
-        :param pulumi.Input[_builtins.str] certificate_status: The status of the certificate this application produces.
+        :param pulumi.Input[_builtins.str] cert_identifier: (String) The global certificate identifier of the certificate produced by this application. Populated only after the certificate has been issued.
+        :param pulumi.Input[_builtins.int] certificate_id: (Int) The ID of the certificate produced by this application. Populated only after the certificate has been issued.
+        :param pulumi.Input[_builtins.str] certificate_status: (String) The status of the certificate this application produces.
         :param pulumi.Input[_builtins.str] csr: The content of the certificate signing request.
         :param pulumi.Input[_builtins.str] domain: The domain names the certificate is requested for, separated by commas.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ApplyDomainValidationListArgs', 'ApplyDomainValidationListArgsDict', 'outputs.ApplyDomainValidationList']]]] domain_validation_lists: The domain ownership validation records that have to be published before the certificate authority can validate the domains. It contains the following attributes:
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ApplyDomainValidationListArgs', 'ApplyDomainValidationListArgsDict', 'outputs.ApplyDomainValidationList']]]] domain_validation_lists: The domain ownership validation records that have to be published before the certificate authority can validate the domains.
         :param pulumi.Input[_builtins.str] generate_csr_method: How the certificate signing request is produced. Valid values: `online` and `upload`.
                
                > **NOTE:** The five application settings above are stored on the certificate instance and are written there by the instance resource. `ApplyCertificate` accepts none of them — it submits whatever the instance holds at that moment. They are accepted here so that changing one of them replaces this resource and resubmits the application, since a different configuration means a different certificate is being requested. **Reference the corresponding attribute of `sslcertificatesserviceinstance.SslCertificatesServiceInstance` rather than hardcoding a value**; a configured value that disagrees with the instance is rejected when the resource is created.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the certificate instance to submit the application on.
         :param pulumi.Input[_builtins.str] key_algorithm: The key algorithm the certificate is issued with, such as `RSA_2048`, `RSA_4096`, `ECC_256` or `SM2`.
-        :param pulumi.Input[_builtins.str] pending_result: The reason the application is pending, if the review has not passed.
+        :param pulumi.Input[_builtins.str] pending_result: (String) The reason the application is pending, if the review has not passed.
         :param pulumi.Input[_builtins.str] validation_method: The domain ownership validation method. Valid values: `DNS` and `HTTP`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -599,7 +599,7 @@ class Apply(pulumi.CustomResource):
     @pulumi.getter(name="certIdentifier")
     def cert_identifier(self) -> pulumi.Output[_builtins.str]:
         """
-        The global certificate identifier of the certificate produced by this application. Populated only after the certificate has been issued.
+        (String) The global certificate identifier of the certificate produced by this application. Populated only after the certificate has been issued.
         """
         return pulumi.get(self, "cert_identifier")
 
@@ -607,7 +607,7 @@ class Apply(pulumi.CustomResource):
     @pulumi.getter(name="certificateId")
     def certificate_id(self) -> pulumi.Output[_builtins.int]:
         """
-        The ID of the certificate produced by this application. Populated only after the certificate has been issued.
+        (Int) The ID of the certificate produced by this application. Populated only after the certificate has been issued.
         """
         return pulumi.get(self, "certificate_id")
 
@@ -615,7 +615,7 @@ class Apply(pulumi.CustomResource):
     @pulumi.getter(name="certificateStatus")
     def certificate_status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the certificate this application produces.
+        (String) The status of the certificate this application produces.
         """
         return pulumi.get(self, "certificate_status")
 
@@ -639,7 +639,7 @@ class Apply(pulumi.CustomResource):
     @pulumi.getter(name="domainValidationLists")
     def domain_validation_lists(self) -> pulumi.Output[Sequence['outputs.ApplyDomainValidationList']]:
         """
-        The domain ownership validation records that have to be published before the certificate authority can validate the domains. It contains the following attributes:
+        The domain ownership validation records that have to be published before the certificate authority can validate the domains.
         """
         return pulumi.get(self, "domain_validation_lists")
 
@@ -673,7 +673,7 @@ class Apply(pulumi.CustomResource):
     @pulumi.getter(name="pendingResult")
     def pending_result(self) -> pulumi.Output[_builtins.str]:
         """
-        The reason the application is pending, if the review has not passed.
+        (String) The reason the application is pending, if the review has not passed.
         """
         return pulumi.get(self, "pending_result")
 

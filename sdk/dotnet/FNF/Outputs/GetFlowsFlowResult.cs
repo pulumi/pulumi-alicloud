@@ -14,35 +14,35 @@ namespace Pulumi.AliCloud.FNF.Outputs
     public sealed class GetFlowsFlowResult
     {
         /// <summary>
-        /// The definition of the flow. It must comply with the Flow Definition Language (FDL) syntax.
+        /// (String) The definition of the flow. It must comply with the Flow Definition Language (FDL) syntax.
         /// </summary>
         public readonly string Definition;
         /// <summary>
-        /// The description of the flow.
+        /// (String) The description of the flow.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The unique ID of the flow.
+        /// (String) The unique ID of the flow.
         /// </summary>
         public readonly string FlowId;
         /// <summary>
-        /// The ID of the Flow.
+        /// (String) The ID of the Flow.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The time when the flow was last modified.
+        /// (String) The time when the flow was last modified.
         /// </summary>
         public readonly string LastModifiedTime;
         /// <summary>
-        /// The name of the flow. The name must be unique in an Alibaba Cloud account.
+        /// (String) The name of the flow. The name must be unique in an Alibaba Cloud account.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The ARN of the specified RAM role that Serverless Workflow uses to assume the role when Serverless Workflow executes a flow.
+        /// (String) The ARN of the specified RAM role that Serverless Workflow uses to assume the role when Serverless Workflow executes a flow.
         /// </summary>
         public readonly string RoleArn;
         /// <summary>
-        /// The type of the flow. Set the value to `FDL`.
+        /// (String) The type of the flow. Set the value to `FDL`.
         /// </summary>
         public readonly string Type;
 

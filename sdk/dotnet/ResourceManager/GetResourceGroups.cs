@@ -142,7 +142,9 @@ namespace Pulumi.AliCloud.ResourceManager
         public string? OutputFile { get; set; }
 
         /// <summary>
-        /// The status of the resource group. Valid values: `Creating`, `Deleted`, `Deleting`, `OK` and `PendingDelete`. **NOTE:** From version 1.114.0, `Status` can be set to `Deleting`.
+        /// The status of the resource group. Valid values: `Creating`, `Deleted`, `Deleting`, `OK` and `PendingDelete`.
+        /// 
+        /// &gt; **NOTE:** From version 1.114.0, `Status` can be set to `Deleting`.
         /// </summary>
         [Input("status")]
         public string? Status { get; set; }
@@ -186,7 +188,9 @@ namespace Pulumi.AliCloud.ResourceManager
         public Input<string>? OutputFile { get; set; }
 
         /// <summary>
-        /// The status of the resource group. Valid values: `Creating`, `Deleted`, `Deleting`, `OK` and `PendingDelete`. **NOTE:** From version 1.114.0, `Status` can be set to `Deleting`.
+        /// The status of the resource group. Valid values: `Creating`, `Deleted`, `Deleting`, `OK` and `PendingDelete`.
+        /// 
+        /// &gt; **NOTE:** From version 1.114.0, `Status` can be set to `Deleting`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -203,7 +207,7 @@ namespace Pulumi.AliCloud.ResourceManager
     {
         public readonly bool? EnableDetails;
         /// <summary>
-        /// A list of resource groups. Each element contains the following attributes:
+        /// A list of resource groups.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetResourceGroupsGroupResult> Groups;
         /// <summary>
@@ -216,12 +220,12 @@ namespace Pulumi.AliCloud.ResourceManager
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of resource group identifiers.
+        /// (List) A list of resource group identifiers.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The status of the regional resource group.
+        /// (String) The status of the regional resource group.
         /// </summary>
         public readonly string? Status;
 

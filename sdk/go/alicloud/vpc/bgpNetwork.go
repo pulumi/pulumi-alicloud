@@ -98,7 +98,7 @@ type BgpNetwork struct {
 	DstCidrBlock pulumi.StringOutput `pulumi:"dstCidrBlock"`
 	// The region ID of the virtual border router (VBR) group.
 	RouterId pulumi.StringOutput `pulumi:"routerId"`
-	// The state of the advertised BGP network.
+	// (String) The state of the advertised BGP network.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The ID of the VPC.
 	VpcId pulumi.StringPtrOutput `pulumi:"vpcId"`
@@ -144,7 +144,7 @@ type bgpNetworkState struct {
 	DstCidrBlock *string `pulumi:"dstCidrBlock"`
 	// The region ID of the virtual border router (VBR) group.
 	RouterId *string `pulumi:"routerId"`
-	// The state of the advertised BGP network.
+	// (String) The state of the advertised BGP network.
 	Status *string `pulumi:"status"`
 	// The ID of the VPC.
 	VpcId *string `pulumi:"vpcId"`
@@ -155,7 +155,7 @@ type BgpNetworkState struct {
 	DstCidrBlock pulumi.StringPtrInput
 	// The region ID of the virtual border router (VBR) group.
 	RouterId pulumi.StringPtrInput
-	// The state of the advertised BGP network.
+	// (String) The state of the advertised BGP network.
 	Status pulumi.StringPtrInput
 	// The ID of the VPC.
 	VpcId pulumi.StringPtrInput
@@ -287,7 +287,7 @@ func (o BgpNetworkOutput) RouterId() pulumi.StringOutput {
 	return o.ApplyT(func(v *BgpNetwork) pulumi.StringOutput { return v.RouterId }).(pulumi.StringOutput)
 }
 
-// The state of the advertised BGP network.
+// (String) The state of the advertised BGP network.
 func (o BgpNetworkOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *BgpNetwork) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

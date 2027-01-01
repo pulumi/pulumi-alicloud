@@ -18,12 +18,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetNetworksResult {
     /**
-     * @return CIDR block of the VPC.
+     * @return (String) CIDR block of the VPC.
      * 
      */
     private @Nullable String cidrBlock;
     /**
-     * @return The ID of the DHCP options set.
+     * @return (String) The ID of the DHCP options set.
      * 
      */
     private @Nullable String dhcpOptionsSetId;
@@ -35,44 +35,48 @@ public final class GetNetworksResult {
      */
     private String id;
     /**
-     * @return A list of VPC IDs.
+     * @return (List) A list of VPC IDs.
      * 
      */
     private List<String> ids;
     /**
-     * @return Whether the VPC is the default VPC in the region.
+     * @return (Bool) Whether the VPC is the default VPC in the region.
      * 
      */
     private @Nullable Boolean isDefault;
     private @Nullable String nameRegex;
     /**
-     * @return A list of VPC names.
+     * @return (List) A list of VPC names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     private @Nullable Integer pageNumber;
     private @Nullable Integer pageSize;
+    /**
+     * @return (String) The ID of the resource group to which the VPC belongs.
+     * 
+     */
     private @Nullable String resourceGroupId;
     /**
-     * @return Status of the VPC.
+     * @return (String) Status of the VPC.
      * 
      */
     private @Nullable String status;
     /**
-     * @return A map of tags assigned to the VPC.
+     * @return (Map) A map of tags assigned to the VPC.
      * 
      */
     private @Nullable Map<String,String> tags;
     private Integer totalCount;
     /**
-     * @return Name of the VPC.
+     * @return (String) Name of the VPC.
      * 
      */
     private @Nullable String vpcName;
     private @Nullable Integer vpcOwnerId;
     /**
-     * @return A list of VPCs. Each element contains the following attributes:
+     * @return A list of VPCs.
      * 
      */
     private List<GetNetworksVpc> vpcs;
@@ -80,14 +84,14 @@ public final class GetNetworksResult {
 
     private GetNetworksResult() {}
     /**
-     * @return CIDR block of the VPC.
+     * @return (String) CIDR block of the VPC.
      * 
      */
     public Optional<String> cidrBlock() {
         return Optional.ofNullable(this.cidrBlock);
     }
     /**
-     * @return The ID of the DHCP options set.
+     * @return (String) The ID of the DHCP options set.
      * 
      */
     public Optional<String> dhcpOptionsSetId() {
@@ -107,14 +111,14 @@ public final class GetNetworksResult {
         return this.id;
     }
     /**
-     * @return A list of VPC IDs.
+     * @return (List) A list of VPC IDs.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return Whether the VPC is the default VPC in the region.
+     * @return (Bool) Whether the VPC is the default VPC in the region.
      * 
      */
     public Optional<Boolean> isDefault() {
@@ -124,7 +128,7 @@ public final class GetNetworksResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of VPC names.
+     * @return (List) A list of VPC names.
      * 
      */
     public List<String> names() {
@@ -139,18 +143,22 @@ public final class GetNetworksResult {
     public Optional<Integer> pageSize() {
         return Optional.ofNullable(this.pageSize);
     }
+    /**
+     * @return (String) The ID of the resource group to which the VPC belongs.
+     * 
+     */
     public Optional<String> resourceGroupId() {
         return Optional.ofNullable(this.resourceGroupId);
     }
     /**
-     * @return Status of the VPC.
+     * @return (String) Status of the VPC.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return A map of tags assigned to the VPC.
+     * @return (Map) A map of tags assigned to the VPC.
      * 
      */
     public Map<String,String> tags() {
@@ -160,7 +168,7 @@ public final class GetNetworksResult {
         return this.totalCount;
     }
     /**
-     * @return Name of the VPC.
+     * @return (String) Name of the VPC.
      * 
      */
     public Optional<String> vpcName() {
@@ -170,7 +178,7 @@ public final class GetNetworksResult {
         return Optional.ofNullable(this.vpcOwnerId);
     }
     /**
-     * @return A list of VPCs. Each element contains the following attributes:
+     * @return A list of VPCs.
      * 
      */
     public List<GetNetworksVpc> vpcs() {

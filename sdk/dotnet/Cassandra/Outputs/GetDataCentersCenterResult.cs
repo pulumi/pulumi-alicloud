@@ -18,60 +18,63 @@ namespace Pulumi.AliCloud.Cassandra.Outputs
         /// </summary>
         public readonly string ClusterId;
         /// <summary>
-        /// The commodity ID of the Cassandra dataCenter.
+        /// (String) The commodity ID of the Cassandra dataCenter.
         /// </summary>
         public readonly string CommodityInstance;
+        /// <summary>
+        /// (String) The created time of the dataCenter.
+        /// </summary>
         public readonly string CreatedTime;
         /// <summary>
-        /// The id of the Cassandra dataCenter.
+        /// (String) The id of the Cassandra dataCenter.
         /// </summary>
         public readonly string DataCenterId;
         /// <summary>
-        /// The name of the Cassandra dataCenter.
+        /// (String) The name of the Cassandra dataCenter.
         /// </summary>
         public readonly string DataCenterName;
         /// <summary>
-        /// One node disk size, unit:GB.
+        /// (Int) One node disk size, unit:GB.
         /// </summary>
         public readonly int DiskSize;
         /// <summary>
-        /// Cloud_ssd or cloud_efficiency.
+        /// (String) `CloudSsd` or `CloudEfficiency`.
         /// </summary>
         public readonly string DiskType;
         /// <summary>
-        /// The expire time of the dataCenter.
+        /// (String) The expire time of the dataCenter.
         /// </summary>
         public readonly string ExpireTime;
         /// <summary>
-        /// The instance type of the Cassandra dataCenter, eg: cassandra.c.large.
+        /// (String) The instance type of the Cassandra dataCenter, eg: cassandra.c.large.
         /// </summary>
         public readonly string InstanceType;
         /// <summary>
-        /// The lock mode of the dataCenter.
+        /// (String) The lock mode of the dataCenter.
         /// </summary>
         public readonly string LockMode;
         /// <summary>
-        /// The node count of dataCenter.
+        /// (Int) The node count of dataCenter.
         /// </summary>
         public readonly int NodeCount;
         /// <summary>
-        /// Billing method. Value options are `Subscription` for Pay-As-You-Go and `PayAsYouGo` for yearly or monthly subscription.
+        /// (String) Billing method. Value options are `Subscription` for Pay-As-You-Go and `PayAsYouGo` for yearly or monthly subscription.
         /// </summary>
         public readonly string PayType;
         /// <summary>
-        /// Status of the dataCenter.
+        /// (String) Status of the dataCenter.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// VPC ID the dataCenter belongs to.
+        /// (String) VPC ID the dataCenter belongs to.
         /// </summary>
         public readonly string VpcId;
         /// <summary>
-        /// VSwitch ID the dataCenter belongs to.
+        /// (String) VSwitch ID the dataCenter belongs to.
         /// </summary>
         public readonly string VswitchId;
         /// <summary>
-        /// Zone ID the dataCenter belongs to.
+        /// (String) Zone ID the dataCenter belongs to.
         /// </summary>
         public readonly string ZoneId;
 

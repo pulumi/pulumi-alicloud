@@ -99,14 +99,14 @@ public final class BgpPolicyContentArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Smart mode. Valid values: weak, hard, and default.
+     * Smart mode. Valid values: `weak`, `hard`, and `default`.
      * 
      */
     @Import(name="intelligenceLevel")
     private @Nullable Output<String> intelligenceLevel;
 
     /**
-     * @return Smart mode. Valid values: weak, hard, and default.
+     * @return Smart mode. Valid values: `weak`, `hard`, and `default`.
      * 
      */
     public Optional<Output<String>> intelligenceLevel() {
@@ -386,7 +386,7 @@ public final class BgpPolicyContentArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param intelligenceLevel Smart mode. Valid values: weak, hard, and default.
+         * @param intelligenceLevel Smart mode. Valid values: `weak`, `hard`, and `default`.
          * 
          * @return builder
          * 
@@ -397,7 +397,7 @@ public final class BgpPolicyContentArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param intelligenceLevel Smart mode. Valid values: weak, hard, and default.
+         * @param intelligenceLevel Smart mode. Valid values: `weak`, `hard`, and `default`.
          * 
          * @return builder
          * 

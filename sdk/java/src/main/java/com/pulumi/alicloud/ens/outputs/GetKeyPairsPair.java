@@ -11,17 +11,17 @@ import java.util.Objects;
 @CustomType
 public final class GetKeyPairsPair {
     /**
-     * @return The creation time of the key pair. The date format is in accordance with ISO8601 notation and uses UTC time. The format is yyyy-MM-ddTHH:mm:ssZ.
+     * @return (String) The creation time of the key pair. The date format is in accordance with ISO8601 notation and uses UTC time. The format is yyyy-MM-ddTHH:mm:ssZ.
      * 
      */
     private String createTime;
     /**
-     * @return The ID of the Key Pair.
+     * @return (String) The ID of the Key Pair.
      * 
      */
     private String id;
     /**
-     * @return Fingerprint of the key pair.
+     * @return (String) Fingerprint of the key pair.
      * 
      */
     private String keyPairFingerPrint;
@@ -38,21 +38,21 @@ public final class GetKeyPairsPair {
 
     private GetKeyPairsPair() {}
     /**
-     * @return The creation time of the key pair. The date format is in accordance with ISO8601 notation and uses UTC time. The format is yyyy-MM-ddTHH:mm:ssZ.
+     * @return (String) The creation time of the key pair. The date format is in accordance with ISO8601 notation and uses UTC time. The format is yyyy-MM-ddTHH:mm:ssZ.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The ID of the Key Pair.
+     * @return (String) The ID of the Key Pair.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Fingerprint of the key pair.
+     * @return (String) Fingerprint of the key pair.
      * 
      */
     public String keyPairFingerPrint() {

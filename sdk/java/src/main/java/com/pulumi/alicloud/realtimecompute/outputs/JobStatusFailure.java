@@ -13,38 +13,38 @@ import javax.annotation.Nullable;
 @CustomType
 public final class JobStatusFailure {
     /**
-     * @return Job failure time
+     * @return (Int) Job failure time
      * 
      */
     private @Nullable Integer failedAt;
     /**
-     * @return Failure Information Details
+     * @return (String) Failure Information Details
      * 
      */
     private @Nullable String message;
     /**
-     * @return Failure Reason
+     * @return (String) Failure Reason
      * 
      */
     private @Nullable String reason;
 
     private JobStatusFailure() {}
     /**
-     * @return Job failure time
+     * @return (Int) Job failure time
      * 
      */
     public Optional<Integer> failedAt() {
         return Optional.ofNullable(this.failedAt);
     }
     /**
-     * @return Failure Information Details
+     * @return (String) Failure Information Details
      * 
      */
     public Optional<String> message() {
         return Optional.ofNullable(this.message);
     }
     /**
-     * @return Failure Reason
+     * @return (String) Failure Reason
      * 
      */
     public Optional<String> reason() {

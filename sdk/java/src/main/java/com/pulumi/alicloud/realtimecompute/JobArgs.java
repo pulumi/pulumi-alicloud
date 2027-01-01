@@ -130,7 +130,7 @@ public final class JobArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Job Stop Policy
+     * Job Stop Policy. Valid values: `NONE`, `STOP_WITH_SAVEPOINT`, `STOP_WITH_DRAIN`.
      * 
      * &gt; **NOTE:** This parameter only applies during resource update. If modified in isolation without other property changes, Terraform will not trigger any action.
      * 
@@ -139,7 +139,7 @@ public final class JobArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> stopStrategy;
 
     /**
-     * @return Job Stop Policy
+     * @return Job Stop Policy. Valid values: `NONE`, `STOP_WITH_SAVEPOINT`, `STOP_WITH_DRAIN`.
      * 
      * &gt; **NOTE:** This parameter only applies during resource update. If modified in isolation without other property changes, Terraform will not trigger any action.
      * 
@@ -341,7 +341,7 @@ public final class JobArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param stopStrategy Job Stop Policy
+         * @param stopStrategy Job Stop Policy. Valid values: `NONE`, `STOP_WITH_SAVEPOINT`, `STOP_WITH_DRAIN`.
          * 
          * &gt; **NOTE:** This parameter only applies during resource update. If modified in isolation without other property changes, Terraform will not trigger any action.
          * 
@@ -354,7 +354,7 @@ public final class JobArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param stopStrategy Job Stop Policy
+         * @param stopStrategy Job Stop Policy. Valid values: `NONE`, `STOP_WITH_SAVEPOINT`, `STOP_WITH_DRAIN`.
          * 
          * &gt; **NOTE:** This parameter only applies during resource update. If modified in isolation without other property changes, Terraform will not trigger any action.
          * 

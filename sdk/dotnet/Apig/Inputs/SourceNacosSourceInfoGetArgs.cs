@@ -13,13 +13,13 @@ namespace Pulumi.AliCloud.Apig.Inputs
     public sealed class SourceNacosSourceInfoGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The access address of the Nacos instance.
+        /// (String) The access address of the Nacos instance.
         /// </summary>
         [Input("address")]
         public Input<string>? Address { get; set; }
 
         /// <summary>
-        /// The ID of the Nacos cluster.
+        /// (String) The ID of the Nacos cluster.
         /// </summary>
         [Input("clusterId")]
         public Input<string>? ClusterId { get; set; }

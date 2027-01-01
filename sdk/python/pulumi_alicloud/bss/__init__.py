@@ -6,6 +6,10 @@ import builtins as _builtins
 from .. import _utilities
 import typing
 # Export this package's modules as members:
+from .get_open_api_account_bill import *
+from .get_open_api_instance_bill import *
 from .get_open_api_pricing_modules import *
 from .get_open_api_products import *
+from .get_open_api_report_definitions import *
+from .open_api_report_definition import *
 from . import outputs

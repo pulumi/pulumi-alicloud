@@ -108,7 +108,7 @@ export class ImageCache extends pulumi.CustomResource {
     }
 
     /**
-     * The ID of the container group job that is used to create the image cache.
+     * (String) The ID of the container group job that is used to create the image cache.
      */
     declare public /*out*/ readonly containerGroupId: pulumi.Output<string>;
     /**
@@ -144,7 +144,7 @@ export class ImageCache extends pulumi.CustomResource {
      */
     declare public readonly securityGroupId: pulumi.Output<string>;
     /**
-     * The status of the image cache.
+     * (String) The status of the image cache.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -218,7 +218,7 @@ export class ImageCache extends pulumi.CustomResource {
  */
 export interface ImageCacheState {
     /**
-     * The ID of the container group job that is used to create the image cache.
+     * (String) The ID of the container group job that is used to create the image cache.
      */
     containerGroupId?: pulumi.Input<string | undefined>;
     /**
@@ -254,7 +254,7 @@ export interface ImageCacheState {
      */
     securityGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the image cache.
+     * (String) The status of the image cache.
      */
     status?: pulumi.Input<string | undefined>;
     /**

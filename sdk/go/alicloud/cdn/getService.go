@@ -66,18 +66,18 @@ type GetServiceArgs struct {
 
 // A collection of values returned by getService.
 type GetServiceResult struct {
-	// The time when the metering method for the next cycle takes effect. The time is displayed in GMT.
+	// (String) The time when the metering method for the next cycle takes effect. The time is displayed in GMT.
 	ChangingAffectTime string `pulumi:"changingAffectTime"`
-	// The metering method for the next cycle.
+	// (String) The metering method for the next cycle.
 	ChangingChargeType string  `pulumi:"changingChargeType"`
 	Enable             *string `pulumi:"enable"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// The current billing method of the opened service, read back from the CDN service.
+	// (String) The current billing method of the opened service, read back from the CDN service.
 	InternetChargeType *string `pulumi:"internetChargeType"`
-	// The time when the CDN service was activated. The time follows the ISO 8601 standard in the yyyy-MM-ddThh:mmZ format.
+	// (String) The time when the CDN service was activated. The time follows the ISO 8601 standard in the yyyy-MM-ddThh:mmZ format.
 	OpeningTime string `pulumi:"openingTime"`
-	// The current service enable status.
+	// (String) The current service enable status.
 	Status string `pulumi:"status"`
 }
 
@@ -116,12 +116,12 @@ func (o GetServiceResultOutput) ToGetServiceResultOutputWithContext(ctx context.
 	return o
 }
 
-// The time when the metering method for the next cycle takes effect. The time is displayed in GMT.
+// (String) The time when the metering method for the next cycle takes effect. The time is displayed in GMT.
 func (o GetServiceResultOutput) ChangingAffectTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceResult) string { return v.ChangingAffectTime }).(pulumi.StringOutput)
 }
 
-// The metering method for the next cycle.
+// (String) The metering method for the next cycle.
 func (o GetServiceResultOutput) ChangingChargeType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceResult) string { return v.ChangingChargeType }).(pulumi.StringOutput)
 }
@@ -135,17 +135,17 @@ func (o GetServiceResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The current billing method of the opened service, read back from the CDN service.
+// (String) The current billing method of the opened service, read back from the CDN service.
 func (o GetServiceResultOutput) InternetChargeType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetServiceResult) *string { return v.InternetChargeType }).(pulumi.StringPtrOutput)
 }
 
-// The time when the CDN service was activated. The time follows the ISO 8601 standard in the yyyy-MM-ddThh:mmZ format.
+// (String) The time when the CDN service was activated. The time follows the ISO 8601 standard in the yyyy-MM-ddThh:mmZ format.
 func (o GetServiceResultOutput) OpeningTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceResult) string { return v.OpeningTime }).(pulumi.StringOutput)
 }
 
-// The current service enable status.
+// (String) The current service enable status.
 func (o GetServiceResultOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceResult) string { return v.Status }).(pulumi.StringOutput)
 }

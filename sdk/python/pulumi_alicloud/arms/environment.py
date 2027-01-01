@@ -35,15 +35,19 @@ class EnvironmentArgs:
                - Type of CS: ACK is currently supported. ManagedKubernetes, Kubernetes, ExternalKubernetes, and One are also supported.
                - Type of ECS: currently supports ECS.
                - Type of Cloud: currently supports Cloud.
-        :param pulumi.Input[_builtins.str] environment_type: Type of environment.
+               - `ECS`
+               - `ACK`
+               - `Cloud`
+               - `ManagedKubernetes`
+               - `Kubernetes`
+               - `ExternalKubernetes`
+               - `One`
+        :param pulumi.Input[_builtins.str] environment_type: Type of environment. Valid values: `ECS`, `CS`, `Cloud`.
         :param pulumi.Input[_builtins.str] aliyun_lang: The locale. The default is Chinese zh | en.
         :param pulumi.Input[_builtins.str] bind_resource_id: The id or vpcId of the bound container instance.
         :param pulumi.Input[_builtins.str] drop_metrics: List of abandoned indicators.
         :param pulumi.Input[_builtins.str] environment_name: The name of the resource.
         :param pulumi.Input[_builtins.str] managed_type: Hosting type:
-               - none: unmanaged. The default value of the ACK cluster.
-               - agent: Managed agent (including ksm). Default values of ASK, ACS, and Acone clusters.
-               - agent-exproter: Managed agent and exporter. The default value of the cloud service type.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource.
         """
@@ -72,6 +76,13 @@ class EnvironmentArgs:
         - Type of CS: ACK is currently supported. ManagedKubernetes, Kubernetes, ExternalKubernetes, and One are also supported.
         - Type of ECS: currently supports ECS.
         - Type of Cloud: currently supports Cloud.
+        - `ECS`
+        - `ACK`
+        - `Cloud`
+        - `ManagedKubernetes`
+        - `Kubernetes`
+        - `ExternalKubernetes`
+        - `One`
         """
         return pulumi.get(self, "environment_sub_type")
 
@@ -83,7 +94,7 @@ class EnvironmentArgs:
     @pulumi.getter(name="environmentType")
     def environment_type(self) -> pulumi.Input[_builtins.str]:
         """
-        Type of environment.
+        Type of environment. Valid values: `ECS`, `CS`, `Cloud`.
         """
         return pulumi.get(self, "environment_type")
 
@@ -144,9 +155,6 @@ class EnvironmentArgs:
     def managed_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Hosting type:
-        - none: unmanaged. The default value of the ACK cluster.
-        - agent: Managed agent (including ksm). Default values of ASK, ACS, and Acone clusters.
-        - agent-exproter: Managed agent and exporter. The default value of the cloud service type.
         """
         return pulumi.get(self, "managed_type")
 
@@ -198,17 +206,21 @@ class _EnvironmentState:
         :param pulumi.Input[_builtins.str] aliyun_lang: The locale. The default is Chinese zh | en.
         :param pulumi.Input[_builtins.str] bind_resource_id: The id or vpcId of the bound container instance.
         :param pulumi.Input[_builtins.str] drop_metrics: List of abandoned indicators.
-        :param pulumi.Input[_builtins.str] environment_id: The first ID of the resource.
+        :param pulumi.Input[_builtins.str] environment_id: (String) The first ID of the resource.
         :param pulumi.Input[_builtins.str] environment_name: The name of the resource.
         :param pulumi.Input[_builtins.str] environment_sub_type: Subtype of environment:
                - Type of CS: ACK is currently supported. ManagedKubernetes, Kubernetes, ExternalKubernetes, and One are also supported.
                - Type of ECS: currently supports ECS.
                - Type of Cloud: currently supports Cloud.
-        :param pulumi.Input[_builtins.str] environment_type: Type of environment.
+               - `ECS`
+               - `ACK`
+               - `Cloud`
+               - `ManagedKubernetes`
+               - `Kubernetes`
+               - `ExternalKubernetes`
+               - `One`
+        :param pulumi.Input[_builtins.str] environment_type: Type of environment. Valid values: `ECS`, `CS`, `Cloud`.
         :param pulumi.Input[_builtins.str] managed_type: Hosting type:
-               - none: unmanaged. The default value of the ACK cluster.
-               - agent: Managed agent (including ksm). Default values of ASK, ACS, and Acone clusters.
-               - agent-exproter: Managed agent and exporter. The default value of the cloud service type.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource.
         """
@@ -273,7 +285,7 @@ class _EnvironmentState:
     @pulumi.getter(name="environmentId")
     def environment_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "environment_id")
 
@@ -301,6 +313,13 @@ class _EnvironmentState:
         - Type of CS: ACK is currently supported. ManagedKubernetes, Kubernetes, ExternalKubernetes, and One are also supported.
         - Type of ECS: currently supports ECS.
         - Type of Cloud: currently supports Cloud.
+        - `ECS`
+        - `ACK`
+        - `Cloud`
+        - `ManagedKubernetes`
+        - `Kubernetes`
+        - `ExternalKubernetes`
+        - `One`
         """
         return pulumi.get(self, "environment_sub_type")
 
@@ -312,7 +331,7 @@ class _EnvironmentState:
     @pulumi.getter(name="environmentType")
     def environment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Type of environment.
+        Type of environment. Valid values: `ECS`, `CS`, `Cloud`.
         """
         return pulumi.get(self, "environment_type")
 
@@ -325,9 +344,6 @@ class _EnvironmentState:
     def managed_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Hosting type:
-        - none: unmanaged. The default value of the ACK cluster.
-        - agent: Managed agent (including ksm). Default values of ASK, ACS, and Acone clusters.
-        - agent-exproter: Managed agent and exporter. The default value of the cloud service type.
         """
         return pulumi.get(self, "managed_type")
 
@@ -479,11 +495,15 @@ class Environment(pulumi.CustomResource):
                - Type of CS: ACK is currently supported. ManagedKubernetes, Kubernetes, ExternalKubernetes, and One are also supported.
                - Type of ECS: currently supports ECS.
                - Type of Cloud: currently supports Cloud.
-        :param pulumi.Input[_builtins.str] environment_type: Type of environment.
+               - `ECS`
+               - `ACK`
+               - `Cloud`
+               - `ManagedKubernetes`
+               - `Kubernetes`
+               - `ExternalKubernetes`
+               - `One`
+        :param pulumi.Input[_builtins.str] environment_type: Type of environment. Valid values: `ECS`, `CS`, `Cloud`.
         :param pulumi.Input[_builtins.str] managed_type: Hosting type:
-               - none: unmanaged. The default value of the ACK cluster.
-               - agent: Managed agent (including ksm). Default values of ASK, ACS, and Acone clusters.
-               - agent-exproter: Managed agent and exporter. The default value of the cloud service type.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource.
         """
@@ -663,17 +683,21 @@ class Environment(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] aliyun_lang: The locale. The default is Chinese zh | en.
         :param pulumi.Input[_builtins.str] bind_resource_id: The id or vpcId of the bound container instance.
         :param pulumi.Input[_builtins.str] drop_metrics: List of abandoned indicators.
-        :param pulumi.Input[_builtins.str] environment_id: The first ID of the resource.
+        :param pulumi.Input[_builtins.str] environment_id: (String) The first ID of the resource.
         :param pulumi.Input[_builtins.str] environment_name: The name of the resource.
         :param pulumi.Input[_builtins.str] environment_sub_type: Subtype of environment:
                - Type of CS: ACK is currently supported. ManagedKubernetes, Kubernetes, ExternalKubernetes, and One are also supported.
                - Type of ECS: currently supports ECS.
                - Type of Cloud: currently supports Cloud.
-        :param pulumi.Input[_builtins.str] environment_type: Type of environment.
+               - `ECS`
+               - `ACK`
+               - `Cloud`
+               - `ManagedKubernetes`
+               - `Kubernetes`
+               - `ExternalKubernetes`
+               - `One`
+        :param pulumi.Input[_builtins.str] environment_type: Type of environment. Valid values: `ECS`, `CS`, `Cloud`.
         :param pulumi.Input[_builtins.str] managed_type: Hosting type:
-               - none: unmanaged. The default value of the ACK cluster.
-               - agent: Managed agent (including ksm). Default values of ASK, ACS, and Acone clusters.
-               - agent-exproter: Managed agent and exporter. The default value of the cloud service type.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource.
         """
@@ -747,7 +771,7 @@ class Environment(pulumi.CustomResource):
     @pulumi.getter(name="environmentId")
     def environment_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "environment_id")
 
@@ -767,6 +791,13 @@ class Environment(pulumi.CustomResource):
         - Type of CS: ACK is currently supported. ManagedKubernetes, Kubernetes, ExternalKubernetes, and One are also supported.
         - Type of ECS: currently supports ECS.
         - Type of Cloud: currently supports Cloud.
+        - `ECS`
+        - `ACK`
+        - `Cloud`
+        - `ManagedKubernetes`
+        - `Kubernetes`
+        - `ExternalKubernetes`
+        - `One`
         """
         return pulumi.get(self, "environment_sub_type")
 
@@ -774,7 +805,7 @@ class Environment(pulumi.CustomResource):
     @pulumi.getter(name="environmentType")
     def environment_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Type of environment.
+        Type of environment. Valid values: `ECS`, `CS`, `Cloud`.
         """
         return pulumi.get(self, "environment_type")
 
@@ -783,9 +814,6 @@ class Environment(pulumi.CustomResource):
     def managed_type(self) -> pulumi.Output[_builtins.str]:
         """
         Hosting type:
-        - none: unmanaged. The default value of the ACK cluster.
-        - agent: Managed agent (including ksm). Default values of ASK, ACS, and Acone clusters.
-        - agent-exproter: Managed agent and exporter. The default value of the cloud service type.
         """
         return pulumi.get(self, "managed_type")
 

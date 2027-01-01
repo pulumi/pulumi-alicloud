@@ -18,7 +18,7 @@ public final class GetEndpointsEndpoint {
      */
     private List<GetEndpointsEndpointAddressItem> addressItems;
     /**
-     * @return Whether the new node is automatically added to the default cluster address.Options are `Enable` and `Disable`.
+     * @return (String) Whether the new node is automatically added to the default cluster address. Options are `Enable` and `Disable`.
      * 
      */
     private String autoAddNewNodes;
@@ -28,22 +28,22 @@ public final class GetEndpointsEndpoint {
      */
     private String dbEndpointId;
     /**
-     * @return The Endpoint configuration. `ConsistLevel`: session consistency level, value:`0`: final consistency,`1`: session consistency;`LoadBalanceStrategy`: load balancing strategy. Based on the automatic scheduling of load, the value is: `load`.
+     * @return (String) The Endpoint configuration. `ConsistLevel`: session consistency level, value: `0`: final consistency, `1`: session consistency; `LoadBalanceStrategy`: load balancing strategy. Based on the automatic scheduling of load, the value is: `load`.
      * 
      */
     private String endpointConfig;
     /**
-     * @return Cluster address type.`Cluster`: the default address of the Cluster.`Primary`: Primary address.`Custom`: Custom cluster addresses.
+     * @return (String) Cluster address type. `Cluster`: the default address of the Cluster. `Primary`: Primary address. `Custom`: Custom cluster addresses.
      * 
      */
     private String endpointType;
     /**
-     * @return A list of nodes that connect to the address configuration.
+     * @return (String) A list of nodes that connect to the address configuration.
      * 
      */
     private String nodes;
     /**
-     * @return Read-write mode:`ReadWrite`: readable and writable (automatic read-write separation).`ReadOnly`: ReadOnly.
+     * @return (String) Read-write mode: `ReadWrite`: readable and writable (automatic read-write separation). `ReadOnly`: ReadOnly.
      * 
      */
     private String readWriteMode;
@@ -57,7 +57,7 @@ public final class GetEndpointsEndpoint {
         return this.addressItems;
     }
     /**
-     * @return Whether the new node is automatically added to the default cluster address.Options are `Enable` and `Disable`.
+     * @return (String) Whether the new node is automatically added to the default cluster address. Options are `Enable` and `Disable`.
      * 
      */
     public String autoAddNewNodes() {
@@ -71,28 +71,28 @@ public final class GetEndpointsEndpoint {
         return this.dbEndpointId;
     }
     /**
-     * @return The Endpoint configuration. `ConsistLevel`: session consistency level, value:`0`: final consistency,`1`: session consistency;`LoadBalanceStrategy`: load balancing strategy. Based on the automatic scheduling of load, the value is: `load`.
+     * @return (String) The Endpoint configuration. `ConsistLevel`: session consistency level, value: `0`: final consistency, `1`: session consistency; `LoadBalanceStrategy`: load balancing strategy. Based on the automatic scheduling of load, the value is: `load`.
      * 
      */
     public String endpointConfig() {
         return this.endpointConfig;
     }
     /**
-     * @return Cluster address type.`Cluster`: the default address of the Cluster.`Primary`: Primary address.`Custom`: Custom cluster addresses.
+     * @return (String) Cluster address type. `Cluster`: the default address of the Cluster. `Primary`: Primary address. `Custom`: Custom cluster addresses.
      * 
      */
     public String endpointType() {
         return this.endpointType;
     }
     /**
-     * @return A list of nodes that connect to the address configuration.
+     * @return (String) A list of nodes that connect to the address configuration.
      * 
      */
     public String nodes() {
         return this.nodes;
     }
     /**
-     * @return Read-write mode:`ReadWrite`: readable and writable (automatic read-write separation).`ReadOnly`: ReadOnly.
+     * @return (String) Read-write mode: `ReadWrite`: readable and writable (automatic read-write separation). `ReadOnly`: ReadOnly.
      * 
      */
     public String readWriteMode() {

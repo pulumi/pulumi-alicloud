@@ -106,42 +106,42 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:fc/layerVersion:LayerVersion")
 public class LayerVersion extends com.pulumi.resources.CustomResource {
     /**
-     * The access mode of Layer Version.
+     * (String) The access mode of Layer Version.
      * 
      */
     @Export(name="acl", refs={String.class}, tree="[0]")
     private Output<String> acl;
 
     /**
-     * @return The access mode of Layer Version.
+     * @return (String) The access mode of Layer Version.
      * 
      */
     public Output<String> acl() {
         return this.acl;
     }
     /**
-     * The arn of Layer Version.
+     * (String) The arn of Layer Version.
      * 
      */
     @Export(name="arn", refs={String.class}, tree="[0]")
     private Output<String> arn;
 
     /**
-     * @return The arn of Layer Version.
+     * @return (String) The arn of Layer Version.
      * 
      */
     public Output<String> arn() {
         return this.arn;
     }
     /**
-     * The checksum of the layer code package.
+     * (String) The checksum of the layer code package.
      * 
      */
     @Export(name="codeCheckSum", refs={String.class}, tree="[0]")
     private Output<String> codeCheckSum;
 
     /**
-     * @return The checksum of the layer code package.
+     * @return (String) The checksum of the layer code package.
      * 
      */
     public Output<String> codeCheckSum() {
@@ -190,28 +190,28 @@ public class LayerVersion extends com.pulumi.resources.CustomResource {
         return this.layerName;
     }
     /**
-     * The name of the OSS bucket that stores the ZIP package of the function code.
+     * The name of the OSS bucket that stores the ZIP package of the function code. It conflicts with `zipFile`.
      * 
      */
     @Export(name="ossBucketName", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> ossBucketName;
 
     /**
-     * @return The name of the OSS bucket that stores the ZIP package of the function code.
+     * @return The name of the OSS bucket that stores the ZIP package of the function code. It conflicts with `zipFile`.
      * 
      */
     public Output<Optional<String>> ossBucketName() {
         return Codegen.optional(this.ossBucketName);
     }
     /**
-     * The name of the OSS object (ZIP package) that contains the function code.
+     * The name of the OSS object (ZIP package) that contains the function code. It conflicts with `zipFile`.
      * 
      */
     @Export(name="ossObjectName", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> ossObjectName;
 
     /**
-     * @return The name of the OSS object (ZIP package) that contains the function code.
+     * @return The name of the OSS object (ZIP package) that contains the function code. It conflicts with `zipFile`.
      * 
      */
     public Output<Optional<String>> ossObjectName() {
@@ -232,21 +232,21 @@ public class LayerVersion extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.skipDestroy);
     }
     /**
-     * The version of Layer Version.
+     * (String) The version of Layer Version.
      * 
      */
     @Export(name="version", refs={String.class}, tree="[0]")
     private Output<String> version;
 
     /**
-     * @return The version of Layer Version.
+     * @return (String) The version of Layer Version.
      * 
      */
     public Output<String> version() {
         return this.version;
     }
     /**
-     * The ZIP package of the function code that is encoded in the Base64 format.
+     * The ZIP package of the function code that is encoded in the Base64 format. It conflicts with `ossObjectName` and `ossBucketName`.
      * 
      * &gt; **NOTE:** `zipFile` and `ossBucketName`, `ossObjectName` cannot be used together.
      * 
@@ -255,7 +255,7 @@ public class LayerVersion extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ String> zipFile;
 
     /**
-     * @return The ZIP package of the function code that is encoded in the Base64 format.
+     * @return The ZIP package of the function code that is encoded in the Base64 format. It conflicts with `ossObjectName` and `ossBucketName`.
      * 
      * &gt; **NOTE:** `zipFile` and `ossBucketName`, `ossObjectName` cannot be used together.
      * 

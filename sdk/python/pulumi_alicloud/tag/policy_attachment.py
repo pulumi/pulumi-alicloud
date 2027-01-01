@@ -25,9 +25,9 @@ class PolicyAttachmentArgs:
         """
         The set of arguments for constructing a PolicyAttachment resource.
 
-        :param pulumi.Input[_builtins.str] policy_id: The ID of the tag policy.
-        :param pulumi.Input[_builtins.str] target_id: The ID of the object.
-        :param pulumi.Input[_builtins.str] target_type: The type of the object. Valid values: `USER`, `ROOT`, `FOLDER`, `ACCOUNT`.
+        :param pulumi.Input[_builtins.str] policy_id: The tag policy ID, for example `alicloud_tag_policy.example.id`.
+        :param pulumi.Input[_builtins.str] target_id: The target ID. For `USER`, use the current Alibaba Cloud account ID, for example `data.alicloud_account.default.id`. For `ROOT` or `FOLDER`, use the corresponding resource directory folder ID. For `ACCOUNT`, use the member account ID. This argument is required by the provider in every mode.
+        :param pulumi.Input[_builtins.str] target_type: The target type. Valid values: `USER` for the current account in single-account mode; `ROOT` for the root folder, `FOLDER` for a non-root folder, and `ACCOUNT` for a member account in resource directory mode. Match this value to the mode of the tag policy.
         """
         pulumi.set(__self__, "policy_id", policy_id)
         pulumi.set(__self__, "target_id", target_id)
@@ -37,7 +37,7 @@ class PolicyAttachmentArgs:
     @pulumi.getter(name="policyId")
     def policy_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The ID of the tag policy.
+        The tag policy ID, for example `alicloud_tag_policy.example.id`.
         """
         return pulumi.get(self, "policy_id")
 
@@ -49,7 +49,7 @@ class PolicyAttachmentArgs:
     @pulumi.getter(name="targetId")
     def target_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The ID of the object.
+        The target ID. For `USER`, use the current Alibaba Cloud account ID, for example `data.alicloud_account.default.id`. For `ROOT` or `FOLDER`, use the corresponding resource directory folder ID. For `ACCOUNT`, use the member account ID. This argument is required by the provider in every mode.
         """
         return pulumi.get(self, "target_id")
 
@@ -61,7 +61,7 @@ class PolicyAttachmentArgs:
     @pulumi.getter(name="targetType")
     def target_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The type of the object. Valid values: `USER`, `ROOT`, `FOLDER`, `ACCOUNT`.
+        The target type. Valid values: `USER` for the current account in single-account mode; `ROOT` for the root folder, `FOLDER` for a non-root folder, and `ACCOUNT` for a member account in resource directory mode. Match this value to the mode of the tag policy.
         """
         return pulumi.get(self, "target_type")
 
@@ -79,9 +79,9 @@ class _PolicyAttachmentState:
         """
         Input properties used for looking up and filtering PolicyAttachment resources.
 
-        :param pulumi.Input[_builtins.str] policy_id: The ID of the tag policy.
-        :param pulumi.Input[_builtins.str] target_id: The ID of the object.
-        :param pulumi.Input[_builtins.str] target_type: The type of the object. Valid values: `USER`, `ROOT`, `FOLDER`, `ACCOUNT`.
+        :param pulumi.Input[_builtins.str] policy_id: The tag policy ID, for example `alicloud_tag_policy.example.id`.
+        :param pulumi.Input[_builtins.str] target_id: The target ID. For `USER`, use the current Alibaba Cloud account ID, for example `data.alicloud_account.default.id`. For `ROOT` or `FOLDER`, use the corresponding resource directory folder ID. For `ACCOUNT`, use the member account ID. This argument is required by the provider in every mode.
+        :param pulumi.Input[_builtins.str] target_type: The target type. Valid values: `USER` for the current account in single-account mode; `ROOT` for the root folder, `FOLDER` for a non-root folder, and `ACCOUNT` for a member account in resource directory mode. Match this value to the mode of the tag policy.
         """
         if policy_id is not None:
             pulumi.set(__self__, "policy_id", policy_id)
@@ -94,7 +94,7 @@ class _PolicyAttachmentState:
     @pulumi.getter(name="policyId")
     def policy_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the tag policy.
+        The tag policy ID, for example `alicloud_tag_policy.example.id`.
         """
         return pulumi.get(self, "policy_id")
 
@@ -106,7 +106,7 @@ class _PolicyAttachmentState:
     @pulumi.getter(name="targetId")
     def target_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the object.
+        The target ID. For `USER`, use the current Alibaba Cloud account ID, for example `data.alicloud_account.default.id`. For `ROOT` or `FOLDER`, use the corresponding resource directory folder ID. For `ACCOUNT`, use the member account ID. This argument is required by the provider in every mode.
         """
         return pulumi.get(self, "target_id")
 
@@ -118,7 +118,7 @@ class _PolicyAttachmentState:
     @pulumi.getter(name="targetType")
     def target_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the object. Valid values: `USER`, `ROOT`, `FOLDER`, `ACCOUNT`.
+        The target type. Valid values: `USER` for the current account in single-account mode; `ROOT` for the root folder, `FOLDER` for a non-root folder, and `ACCOUNT` for a member account in resource directory mode. Match this value to the mode of the tag policy.
         """
         return pulumi.get(self, "target_type")
 
@@ -138,11 +138,13 @@ class PolicyAttachment(pulumi.CustomResource):
                  target_type: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Provides a Tag Policy Attachment resource to attaches a policy to an object. After you attach a tag policy to an object.
+        Attaches a tag policy to an account or a resource directory object. Destroying this resource detaches the policy; it does not delete the policy or the target object.
         For information about Tag Policy Attachment and how to use it,
         see [What is Policy Attachment](https://www.alibabacloud.com/help/en/resource-management/latest/attach-policy).
 
         > **NOTE:** Available since v1.204.0.
+
+        > **NOTE:** Configure the provider for `cn-shanghai` and [enable the applicable Tag Policy mode](https://www.alibabacloud.com/help/en/resource-management/tag/user-guide/enable-the-tag-policy-feature) before using this resource.
 
         ## Example Usage
 
@@ -155,13 +157,13 @@ class PolicyAttachment(pulumi.CustomResource):
         config = pulumi.Config()
         name = config.get("name")
         if name is None:
-            name = "tf-example"
+            name = "tf_example"
         default = alicloud.get_account()
         example = alicloud.tag.Policy("example",
             policy_name=name,
             policy_desc=name,
             user_type="USER",
-            policy_content="\\\\t\\\\t{\\\\\\"tags\\\\\\":{\\\\\\"CostCenter\\\\\\":{\\\\\\"tag_value\\\\\\":{\\\\\\"@@assign\\\\\\":[\\\\\\"Beijing\\\\\\",\\\\\\"Shanghai\\\\\\"]},\\\\\\"tag_key\\\\\\":{\\\\\\"@@assign\\\\\\":\\\\\\"CostCenter\\\\\\"}}}}\\n")
+            policy_content="{\\\\\\"tags\\\\\\":{\\\\\\"costcenter\\\\\\":{\\\\\\"tag_value\\\\\\":{\\\\\\"@@assign\\\\\\":[\\\\\\"Beijing\\\\\\",\\\\\\"Shanghai\\\\\\"]},\\\\\\"tag_key\\\\\\":{\\\\\\"@@assign\\\\\\":\\\\\\"CostCenter\\\\\\"}}}}\\n")
         example_policy_attachment = alicloud.tag.PolicyAttachment("example",
             policy_id=example.id,
             target_id=default.id,
@@ -181,9 +183,9 @@ class PolicyAttachment(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] policy_id: The ID of the tag policy.
-        :param pulumi.Input[_builtins.str] target_id: The ID of the object.
-        :param pulumi.Input[_builtins.str] target_type: The type of the object. Valid values: `USER`, `ROOT`, `FOLDER`, `ACCOUNT`.
+        :param pulumi.Input[_builtins.str] policy_id: The tag policy ID, for example `alicloud_tag_policy.example.id`.
+        :param pulumi.Input[_builtins.str] target_id: The target ID. For `USER`, use the current Alibaba Cloud account ID, for example `data.alicloud_account.default.id`. For `ROOT` or `FOLDER`, use the corresponding resource directory folder ID. For `ACCOUNT`, use the member account ID. This argument is required by the provider in every mode.
+        :param pulumi.Input[_builtins.str] target_type: The target type. Valid values: `USER` for the current account in single-account mode; `ROOT` for the root folder, `FOLDER` for a non-root folder, and `ACCOUNT` for a member account in resource directory mode. Match this value to the mode of the tag policy.
         """
         ...
     @overload
@@ -192,11 +194,13 @@ class PolicyAttachment(pulumi.CustomResource):
                  args: PolicyAttachmentArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Provides a Tag Policy Attachment resource to attaches a policy to an object. After you attach a tag policy to an object.
+        Attaches a tag policy to an account or a resource directory object. Destroying this resource detaches the policy; it does not delete the policy or the target object.
         For information about Tag Policy Attachment and how to use it,
         see [What is Policy Attachment](https://www.alibabacloud.com/help/en/resource-management/latest/attach-policy).
 
         > **NOTE:** Available since v1.204.0.
+
+        > **NOTE:** Configure the provider for `cn-shanghai` and [enable the applicable Tag Policy mode](https://www.alibabacloud.com/help/en/resource-management/tag/user-guide/enable-the-tag-policy-feature) before using this resource.
 
         ## Example Usage
 
@@ -209,13 +213,13 @@ class PolicyAttachment(pulumi.CustomResource):
         config = pulumi.Config()
         name = config.get("name")
         if name is None:
-            name = "tf-example"
+            name = "tf_example"
         default = alicloud.get_account()
         example = alicloud.tag.Policy("example",
             policy_name=name,
             policy_desc=name,
             user_type="USER",
-            policy_content="\\\\t\\\\t{\\\\\\"tags\\\\\\":{\\\\\\"CostCenter\\\\\\":{\\\\\\"tag_value\\\\\\":{\\\\\\"@@assign\\\\\\":[\\\\\\"Beijing\\\\\\",\\\\\\"Shanghai\\\\\\"]},\\\\\\"tag_key\\\\\\":{\\\\\\"@@assign\\\\\\":\\\\\\"CostCenter\\\\\\"}}}}\\n")
+            policy_content="{\\\\\\"tags\\\\\\":{\\\\\\"costcenter\\\\\\":{\\\\\\"tag_value\\\\\\":{\\\\\\"@@assign\\\\\\":[\\\\\\"Beijing\\\\\\",\\\\\\"Shanghai\\\\\\"]},\\\\\\"tag_key\\\\\\":{\\\\\\"@@assign\\\\\\":\\\\\\"CostCenter\\\\\\"}}}}\\n")
         example_policy_attachment = alicloud.tag.PolicyAttachment("example",
             policy_id=example.id,
             target_id=default.id,
@@ -289,9 +293,9 @@ class PolicyAttachment(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] policy_id: The ID of the tag policy.
-        :param pulumi.Input[_builtins.str] target_id: The ID of the object.
-        :param pulumi.Input[_builtins.str] target_type: The type of the object. Valid values: `USER`, `ROOT`, `FOLDER`, `ACCOUNT`.
+        :param pulumi.Input[_builtins.str] policy_id: The tag policy ID, for example `alicloud_tag_policy.example.id`.
+        :param pulumi.Input[_builtins.str] target_id: The target ID. For `USER`, use the current Alibaba Cloud account ID, for example `data.alicloud_account.default.id`. For `ROOT` or `FOLDER`, use the corresponding resource directory folder ID. For `ACCOUNT`, use the member account ID. This argument is required by the provider in every mode.
+        :param pulumi.Input[_builtins.str] target_type: The target type. Valid values: `USER` for the current account in single-account mode; `ROOT` for the root folder, `FOLDER` for a non-root folder, and `ACCOUNT` for a member account in resource directory mode. Match this value to the mode of the tag policy.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -318,7 +322,7 @@ class PolicyAttachment(pulumi.CustomResource):
     @pulumi.getter(name="policyId")
     def policy_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the tag policy.
+        The tag policy ID, for example `alicloud_tag_policy.example.id`.
         """
         return pulumi.get(self, "policy_id")
 
@@ -326,7 +330,7 @@ class PolicyAttachment(pulumi.CustomResource):
     @pulumi.getter(name="targetId")
     def target_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the object.
+        The target ID. For `USER`, use the current Alibaba Cloud account ID, for example `data.alicloud_account.default.id`. For `ROOT` or `FOLDER`, use the corresponding resource directory folder ID. For `ACCOUNT`, use the member account ID. This argument is required by the provider in every mode.
         """
         return pulumi.get(self, "target_id")
 
@@ -334,7 +338,7 @@ class PolicyAttachment(pulumi.CustomResource):
     @pulumi.getter(name="targetType")
     def target_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of the object. Valid values: `USER`, `ROOT`, `FOLDER`, `ACCOUNT`.
+        The target type. Valid values: `USER` for the current account in single-account mode; `ROOT` for the root folder, `FOLDER` for a non-root folder, and `ACCOUNT` for a member account in resource directory mode. Match this value to the mode of the tag policy.
         """
         return pulumi.get(self, "target_type")
 

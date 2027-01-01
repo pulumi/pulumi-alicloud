@@ -42,7 +42,7 @@ namespace Pulumi.AliCloud.ApiGateway.Outputs
         /// </summary>
         public readonly string Required;
         /// <summary>
-        /// Parameter type which supports values of 'STRING','INT','BOOLEAN','LONG',"FLOAT" and "DOUBLE".
+        /// Parameter type which supports values of `STRING`,`INT`,`BOOLEAN`,`LONG`,"FLOAT" and "DOUBLE".
         /// </summary>
         public readonly string Type;
 

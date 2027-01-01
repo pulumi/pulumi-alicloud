@@ -32,7 +32,7 @@ class _ResourceDirectorySharingState:
         """
         Input properties used for looking up and filtering ResourceDirectorySharing resources.
 
-        :param pulumi.Input[_builtins.bool] enable_sharing_with_rd: Indicates whether sharing with the resource directory is enabled.
+        :param pulumi.Input[_builtins.bool] enable_sharing_with_rd: (Bool) Indicates whether sharing with the resource directory is enabled.
         """
         if enable_sharing_with_rd is not None:
             pulumi.set(__self__, "enable_sharing_with_rd", enable_sharing_with_rd)
@@ -41,7 +41,7 @@ class _ResourceDirectorySharingState:
     @pulumi.getter(name="enableSharingWithRd")
     def enable_sharing_with_rd(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Indicates whether sharing with the resource directory is enabled.
+        (Bool) Indicates whether sharing with the resource directory is enabled.
         """
         return pulumi.get(self, "enable_sharing_with_rd")
 
@@ -183,7 +183,7 @@ class ResourceDirectorySharing(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.bool] enable_sharing_with_rd: Indicates whether sharing with the resource directory is enabled.
+        :param pulumi.Input[_builtins.bool] enable_sharing_with_rd: (Bool) Indicates whether sharing with the resource directory is enabled.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -204,7 +204,7 @@ class ResourceDirectorySharing(pulumi.CustomResource):
     @pulumi.getter(name="enableSharingWithRd")
     def enable_sharing_with_rd(self) -> pulumi.Output[_builtins.bool]:
         """
-        Indicates whether sharing with the resource directory is enabled.
+        (Bool) Indicates whether sharing with the resource directory is enabled.
         """
         return pulumi.get(self, "enable_sharing_with_rd")
 

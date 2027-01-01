@@ -160,7 +160,7 @@ namespace Pulumi.AliCloud.Ga
         public string? OutputFile { get; set; }
 
         /// <summary>
-        /// The status of the Global Accelerator Basic Accelerate IP instance. Valid Value: `Active`, `Binding`, `Bound`, `Unbinding`, `Deleting`.
+        /// The status of the Global Accelerator Basic Accelerate IP instance. Valid Value: `Active`, `Binding`, `Bound`, `Unbinding`, `Deleting`. Valid values: `Active`, `Binding`, `Bound`, `Unbinding`, `Deleting`.
         /// </summary>
         [Input("status")]
         public string? Status { get; set; }
@@ -210,7 +210,7 @@ namespace Pulumi.AliCloud.Ga
         public Input<string>? OutputFile { get; set; }
 
         /// <summary>
-        /// The status of the Global Accelerator Basic Accelerate IP instance. Valid Value: `Active`, `Binding`, `Bound`, `Unbinding`, `Deleting`.
+        /// The status of the Global Accelerator Basic Accelerate IP instance. Valid Value: `Active`, `Binding`, `Bound`, `Unbinding`, `Deleting`. Valid values: `Active`, `Binding`, `Bound`, `Unbinding`, `Deleting`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -226,11 +226,11 @@ namespace Pulumi.AliCloud.Ga
     public sealed class GetBasicAccelerateIpsResult
     {
         /// <summary>
-        /// The address of the Basic Accelerate IP.
+        /// (String) The address of the Basic Accelerate IP.
         /// </summary>
         public readonly string? AccelerateIpAddress;
         /// <summary>
-        /// The id of the Basic Accelerate IP.
+        /// (String) The id of the Basic Accelerate IP.
         /// </summary>
         public readonly string? AccelerateIpId;
         /// <summary>
@@ -239,16 +239,16 @@ namespace Pulumi.AliCloud.Ga
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// The ID of the Basic Ip Set.
+        /// (String) The ID of the Basic Ip Set.
         /// </summary>
         public readonly string IpSetId;
         /// <summary>
-        /// A list of Global Accelerator Basic Accelerate IPs. Each element contains the following attributes:
+        /// A list of Global Accelerator Basic Accelerate IPs.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetBasicAccelerateIpsIpResult> Ips;
         public readonly string? OutputFile;
         /// <summary>
-        /// The status of the Basic Accelerate IP instance.
+        /// (String) The status of the Basic Accelerate IP instance.
         /// </summary>
         public readonly string? Status;
 

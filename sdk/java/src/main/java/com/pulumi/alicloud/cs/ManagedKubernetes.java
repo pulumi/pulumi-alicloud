@@ -57,10 +57,10 @@ import javax.annotation.Nullable;
  * &gt; **NOTE:** From version 1.120.0, Support for cluster migration from Standard cluster to professional.
  * 
  * &gt; **NOTE:** From version 1.177.0, `runtime`,`enableSsh`,`rdsInstances`,`excludeAutoscalerNodes`,`workerNumber`,`workerInstanceTypes`,`password`,`keyName`,`kmsEncryptedPassword`,`kmsEncryptionContext`,`workerInstanceChargeType`,`workerPeriod`,`workerPeriodUnit`,`workerAutoRenew`,`workerAutoRenewPeriod`,`workerDiskCategory`,`workerDiskSize`,`workerDataDisks`,`nodeNameMode`,`nodePortRange`,`osType`,`platform`,`imageId`,`cpuPolicy`,`userData`,`taints`,`workerDiskPerformanceLevel`,`workerDiskSnapshotPolicyId`,`installCloudMonitor` are deprecated.
- * We Suggest you using resource **`alicloud.cs.NodePool`** to manage your cluster worker nodes.
+ * We Suggest you using resource `alicloud.cs.NodePool` to manage your cluster worker nodes.
  * 
  * &gt; **NOTE:** From version 1.212.0, `runtime`,`enableSsh`,`rdsInstances`,`excludeAutoscalerNodes`,`workerNumber`,`workerInstanceTypes`,`password`,`keyName`,`kmsEncryptedPassword`,`kmsEncryptionContext`,`workerInstanceChargeType`,`workerPeriod`,`workerPeriodUnit`,`workerAutoRenew`,`workerAutoRenewPeriod`,`workerDiskCategory`,`workerDiskSize`,`workerDataDisks`,`nodeNameMode`,`nodePortRange`,`osType`,`platform`,`imageId`,`cpuPolicy`,`userData`,`taints`,`workerDiskPerformanceLevel`,`workerDiskSnapshotPolicyId`,`installCloudMonitor`,`kubeConfig`,`availabilityZone` are removed.
- * Please use resource **`alicloud.cs.NodePool`** to manage your cluster worker nodes.
+ * Please use resource `alicloud.cs.NodePool` to manage your cluster worker nodes.
  * 
  * ## Example Usage
  * 
@@ -492,6 +492,46 @@ import javax.annotation.Nullable;
  * 
  * 📚 Need more examples? VIEW MORE EXAMPLES
  * 
+ * ### Extended version support
+ * 
+ * Set `supportPolicy = &#34;Extended&#34;` on an ACK Pro cluster to enable extended version support. The same argument can be added to an existing cluster to update its policy without recreating it.
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.alicloud.cs.CsFunctions;
+ * import com.pulumi.alicloud.cs.inputs.GetKubernetesVersionArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         final var extended = CsFunctions.getKubernetesVersion(GetKubernetesVersionArgs.builder()
+ *             .clusterType("ManagedKubernetes")
+ *             .profile("Default")
+ *             .supportPolicy("Extended")
+ *             .kubernetesVersion(kubernetesVersion)
+ *             .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
+ * Query results depend on ACK&#39;s current version lifecycle and regional availability. Use the exact version you intend to deploy rather than a fixed index into the metadata list.
+ * 
  * ## Import
  * 
  * Kubernetes managed cluster can be imported using the id, e.g. Then complete the main.tf accords to the result of `pulumi preview`.
@@ -504,14 +544,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:cs/managedKubernetes:ManagedKubernetes")
 public class ManagedKubernetes extends com.pulumi.resources.CustomResource {
     /**
-     * The addon you want to install in cluster. See `addons` below. Only works for **Create** Operation, use resource csKubernetesAddon to manage addons if cluster is created.
+     * The addon you want to install in cluster. See `addons` below. Only works for **Create** Operation, use resource `csKubernetesAddon` to manage addons if cluster is created.
      * 
      */
     @Export(name="addons", refs={List.class,ManagedKubernetesAddon.class}, tree="[0,1]")
     private Output</* @Nullable */ List<ManagedKubernetesAddon>> addons;
 
     /**
-     * @return The addon you want to install in cluster. See `addons` below. Only works for **Create** Operation, use resource csKubernetesAddon to manage addons if cluster is created.
+     * @return The addon you want to install in cluster. See `addons` below. Only works for **Create** Operation, use resource `csKubernetesAddon` to manage addons if cluster is created.
      * 
      */
     public Output<Optional<List<ManagedKubernetesAddon>>> addons() {
@@ -560,7 +600,7 @@ public class ManagedKubernetes extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.autoMode);
     }
     /**
-     * (List, Deprecated from v1.248.0) Nested attribute containing certificate authority data for your cluster. Please use the attribute certificateAuthority of new DataSource `alicloud.cs.getClusterCredential` to replace it.
+     * (List, Deprecated from v1.248.0) Nested attribute containing certificate authority data for your cluster. Please use the attribute `certificateAuthority` of new DataSource `alicloud.cs.getClusterCredential` to replace it.
      * 
      * @deprecated Field &#39;certificate_authority&#39; has been deprecated from provider version 1.248.0. Please use the attribute &#39;certificate_authority&#39; of new DataSource &#39;alicloud_cs_cluster_credential&#39; to replace it.
      * 
@@ -570,14 +610,14 @@ public class ManagedKubernetes extends com.pulumi.resources.CustomResource {
     private Output<List<ManagedKubernetesCertificateAuthority>> certificateAuthorities;
 
     /**
-     * @return (List, Deprecated from v1.248.0) Nested attribute containing certificate authority data for your cluster. Please use the attribute certificateAuthority of new DataSource `alicloud.cs.getClusterCredential` to replace it.
+     * @return (List, Deprecated from v1.248.0) Nested attribute containing certificate authority data for your cluster. Please use the attribute `certificateAuthority` of new DataSource `alicloud.cs.getClusterCredential` to replace it.
      * 
      */
     public Output<List<ManagedKubernetesCertificateAuthority>> certificateAuthorities() {
         return this.certificateAuthorities;
     }
     /**
-     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
+     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the `certificate_authority.client_cert` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
      * 
      * @deprecated Field &#39;client_cert&#39; has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource &#39;alicloud_cs_cluster_credential&#39; is recommended to manage cluster&#39;s kubeconfig, you can also save the &#39;certificate_authority.client_cert&#39; attribute content of new DataSource &#39;alicloud_cs_cluster_credential&#39; to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
      * 
@@ -587,14 +627,14 @@ public class ManagedKubernetes extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ String> clientCert;
 
     /**
-     * @return From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
+     * @return From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the `certificate_authority.client_cert` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
      * 
      */
     public Output<Optional<String>> clientCert() {
         return Codegen.optional(this.clientCert);
     }
     /**
-     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
+     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the `certificate_authority.client_key` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
      * 
      * @deprecated Field &#39;client_key&#39; has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource &#39;alicloud_cs_cluster_credential&#39; is recommended to manage cluster&#39;s kubeconfig, you can also save the &#39;certificate_authority.client_key&#39; attribute content of new DataSource &#39;alicloud_cs_cluster_credential&#39; to an appropriate path(like ~/.kube/client-key.pem) for replace it.
      * 
@@ -604,16 +644,14 @@ public class ManagedKubernetes extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ String> clientKey;
 
     /**
-     * @return From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
+     * @return From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the `certificate_authority.client_key` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
      * 
      */
     public Output<Optional<String>> clientKey() {
         return Codegen.optional(this.clientKey);
     }
     /**
-     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the certificate_authority.cluster_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
-     * 
-     * *Removed params*
+     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the `certificate_authority.cluster_cert` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
      * 
      * @deprecated Field &#39;cluster_ca_cert&#39; has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource &#39;alicloud_cs_cluster_credential&#39; is recommended to manage cluster&#39;s kubeconfig, you can also save the &#39;certificate_authority.cluster_cert&#39; attribute content of new DataSource &#39;alicloud_cs_cluster_credential&#39; to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
      * 
@@ -623,9 +661,7 @@ public class ManagedKubernetes extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ String> clusterCaCert;
 
     /**
-     * @return From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the certificate_authority.cluster_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
-     * 
-     * *Removed params*
+     * @return From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the `certificate_authority.cluster_cert` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
      * 
      */
     public Output<Optional<String>> clusterCaCert() {
@@ -647,11 +683,11 @@ public class ManagedKubernetes extends com.pulumi.resources.CustomResource {
     }
     /**
      * The cluster specifications of kubernetes cluster, which can be empty. Valid values:
-     * * ack.standard : Basic managed clusters.
-     * * ack.pro.small : Professional managed clusters.
-     * * ack.pro.xlarge : ACK Pro Provisioned Control Plane (Pro XL).
-     * * ack.pro.2xlarge : ACK Pro Provisioned Control Plane (Pro 2XL).
-     * * ack.pro.4xlarge : ACK Pro Provisioned Control Plane (Pro 4XL). Requires whitelist access from customer service.
+     * * `ack.standard` : Basic managed clusters.
+     * * `ack.pro.small` : Professional managed clusters.
+     * * `ack.pro.xlarge` : ACK Pro Provisioned Control Plane (Pro XL).
+     * * `ack.pro.2xlarge` : ACK Pro Provisioned Control Plane (Pro 2XL).
+     * * `ack.pro.4xlarge` : ACK Pro Provisioned Control Plane (Pro 4XL). Requires whitelist access from customer service.
      * 
      * ACK Pro Provisioned Control Plane (Pro XL/2XL/4XL) tiers pre-allocate and dedicate control plane resources to ensure consistently high API concurrency and pod scheduling performance, making them suitable for AI training/inference, ultra-large-scale clusters, and mission-critical workloads. For details, see [Cluster management fees](https://www.alibabacloud.com/help/en/ack/ack-managed-and-ack-dedicated/product-overview/cluster-management-fee) and [ACK Pro Provisioned Control Plane](https://www.alibabacloud.com/help/en/ack/ack-managed-and-ack-dedicated/user-guide/ack-pro-provisioned-control-plane).
      * 
@@ -661,11 +697,11 @@ public class ManagedKubernetes extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The cluster specifications of kubernetes cluster, which can be empty. Valid values:
-     * * ack.standard : Basic managed clusters.
-     * * ack.pro.small : Professional managed clusters.
-     * * ack.pro.xlarge : ACK Pro Provisioned Control Plane (Pro XL).
-     * * ack.pro.2xlarge : ACK Pro Provisioned Control Plane (Pro 2XL).
-     * * ack.pro.4xlarge : ACK Pro Provisioned Control Plane (Pro 4XL). Requires whitelist access from customer service.
+     * * `ack.standard` : Basic managed clusters.
+     * * `ack.pro.small` : Professional managed clusters.
+     * * `ack.pro.xlarge` : ACK Pro Provisioned Control Plane (Pro XL).
+     * * `ack.pro.2xlarge` : ACK Pro Provisioned Control Plane (Pro 2XL).
+     * * `ack.pro.4xlarge` : ACK Pro Provisioned Control Plane (Pro 4XL). Requires whitelist access from customer service.
      * 
      * ACK Pro Provisioned Control Plane (Pro XL/2XL/4XL) tiers pre-allocate and dedicate control plane resources to ensure consistently high API concurrency and pod scheduling performance, making them suitable for AI training/inference, ultra-large-scale clusters, and mission-critical workloads. For details, see [Cluster management fees](https://www.alibabacloud.com/help/en/ack/ack-managed-and-ack-dedicated/product-overview/cluster-management-fee) and [ACK Pro Provisioned Control Plane](https://www.alibabacloud.com/help/en/ack/ack-managed-and-ack-dedicated/user-guide/ack-pro-provisioned-control-plane).
      * 
@@ -792,7 +828,7 @@ public class ManagedKubernetes extends com.pulumi.resources.CustomResource {
     /**
      * Whether to disable encryption for Kubernetes Secrets. Default value is `false`. Set to `true` to disable encryption.
      * 
-     * &gt; **Note:** When enabling encryption, you must explicitly set `disableEncryption = false` along with `encryptionProviderKey`. When disabling encryption, you only need to set `disableEncryption = true`, and the `encryptionProviderKey` will be ignored.
+     * &gt; **NOTE:** When enabling encryption, you must explicitly set `disableEncryption = false` along with `encryptionProviderKey`. When disabling encryption, you only need to set `disableEncryption = true`, and the `encryptionProviderKey` will be ignored.
      * 
      */
     @Export(name="disableEncryption", refs={Boolean.class}, tree="[0]")
@@ -801,7 +837,7 @@ public class ManagedKubernetes extends com.pulumi.resources.CustomResource {
     /**
      * @return Whether to disable encryption for Kubernetes Secrets. Default value is `false`. Set to `true` to disable encryption.
      * 
-     * &gt; **Note:** When enabling encryption, you must explicitly set `disableEncryption = false` along with `encryptionProviderKey`. When disabling encryption, you only need to set `disableEncryption = true`, and the `encryptionProviderKey` will be ignored.
+     * &gt; **NOTE:** When enabling encryption, you must explicitly set `disableEncryption = false` along with `encryptionProviderKey`. When disabling encryption, you only need to set `disableEncryption = true`, and the `encryptionProviderKey` will be ignored.
      * 
      */
     public Output<Boolean> disableEncryption() {
@@ -824,7 +860,7 @@ public class ManagedKubernetes extends com.pulumi.resources.CustomResource {
     /**
      * The ID of the Key Management Service (KMS) key that is used to encrypt Kubernetes Secrets.
      * 
-     * &gt; **Note:** To enable encryption, you must specify both `encryptionProviderKey` and `disableEncryption = false`. When `disableEncryption` is set to `true`, changes to `encryptionProviderKey` will be ignored.
+     * &gt; **NOTE:** To enable encryption, you must specify both `encryptionProviderKey` and `disableEncryption = false`. When `disableEncryption` is set to `true`, changes to `encryptionProviderKey` will be ignored.
      * 
      */
     @Export(name="encryptionProviderKey", refs={String.class}, tree="[0]")
@@ -833,7 +869,7 @@ public class ManagedKubernetes extends com.pulumi.resources.CustomResource {
     /**
      * @return The ID of the Key Management Service (KMS) key that is used to encrypt Kubernetes Secrets.
      * 
-     * &gt; **Note:** To enable encryption, you must specify both `encryptionProviderKey` and `disableEncryption = false`. When `disableEncryption` is set to `true`, changes to `encryptionProviderKey` will be ignored.
+     * &gt; **NOTE:** To enable encryption, you must specify both `encryptionProviderKey` and `disableEncryption = false`. When `disableEncryption` is set to `true`, changes to `encryptionProviderKey` will be ignored.
      * 
      */
     public Output<Optional<String>> encryptionProviderKey() {
@@ -854,21 +890,21 @@ public class ManagedKubernetes extends com.pulumi.resources.CustomResource {
         return this.ipStack;
     }
     /**
-     * Enable to create advanced security group. default: false. Only works for **Create** Operation. See [Advanced security group](https://www.alibabacloud.com/help/doc-detail/120621.htm).
+     * Enable to create advanced security group. default: `false`. Only works for **Create** Operation. See [Advanced security group](https://www.alibabacloud.com/help/doc-detail/120621.htm). It conflicts with `securityGroupId`.
      * 
      */
     @Export(name="isEnterpriseSecurityGroup", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> isEnterpriseSecurityGroup;
 
     /**
-     * @return Enable to create advanced security group. default: false. Only works for **Create** Operation. See [Advanced security group](https://www.alibabacloud.com/help/doc-detail/120621.htm).
+     * @return Enable to create advanced security group. default: `false`. Only works for **Create** Operation. See [Advanced security group](https://www.alibabacloud.com/help/doc-detail/120621.htm). It conflicts with `securityGroupId`.
      * 
      */
     public Output<Boolean> isEnterpriseSecurityGroup() {
         return this.isEnterpriseSecurityGroup;
     }
     /**
-     * The cluster api server load balancer instance specification. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation. The spec will not take effect because the charge of the load balancer has been changed to PayByCLCU.
+     * The cluster api server load balancer instance specification. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation. The spec will not take effect because the charge of the load balancer has been changed to PayByCLCU. Valid values: `slb.s1.small`, `slb.s2.small`, `slb.s2.medium`, `slb.s3.small`, `slb.s3.medium`, `slb.s3.large`.
      * 
      * @deprecated Field &#39;load_balancer_spec&#39; has been deprecated from provider version 1.232.0. The spec will not take effect because the charge of the load balancer has been changed to PayByCLCU
      * 
@@ -878,7 +914,7 @@ public class ManagedKubernetes extends com.pulumi.resources.CustomResource {
     private Output<String> loadBalancerSpec;
 
     /**
-     * @return The cluster api server load balancer instance specification. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation. The spec will not take effect because the charge of the load balancer has been changed to PayByCLCU.
+     * @return The cluster api server load balancer instance specification. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation. The spec will not take effect because the charge of the load balancer has been changed to PayByCLCU. Valid values: `slb.s1.small`, `slb.s2.small`, `slb.s2.medium`, `slb.s3.small`, `slb.s3.medium`, `slb.s3.large`.
      * 
      */
     public Output<String> loadBalancerSpec() {
@@ -913,56 +949,56 @@ public class ManagedKubernetes extends com.pulumi.resources.CustomResource {
         return this.name;
     }
     /**
-     * The kubernetes cluster name&#39;s prefix. It is conflict with `name`. If it is specified, terraform will use it to build the only cluster name. Default to &#34;Terraform-Creation&#34;.
+     * The kubernetes cluster name&#39;s prefix. It is conflict with `name`. If it is specified, terraform will use it to build the only cluster name. Default to `Terraform-Creation`.
      * 
      */
     @Export(name="namePrefix", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> namePrefix;
 
     /**
-     * @return The kubernetes cluster name&#39;s prefix. It is conflict with `name`. If it is specified, terraform will use it to build the only cluster name. Default to &#34;Terraform-Creation&#34;.
+     * @return The kubernetes cluster name&#39;s prefix. It is conflict with `name`. If it is specified, terraform will use it to build the only cluster name. Default to `Terraform-Creation`.
      * 
      */
     public Output<Optional<String>> namePrefix() {
         return Codegen.optional(this.namePrefix);
     }
     /**
-     * The ID of nat gateway used to launch kubernetes cluster.
+     * (String) The ID of nat gateway used to launch kubernetes cluster.
      * 
      */
     @Export(name="natGatewayId", refs={String.class}, tree="[0]")
     private Output<String> natGatewayId;
 
     /**
-     * @return The ID of nat gateway used to launch kubernetes cluster.
+     * @return (String) The ID of nat gateway used to launch kubernetes cluster.
      * 
      */
     public Output<String> natGatewayId() {
         return this.natGatewayId;
     }
     /**
-     * Whether to create a new nat gateway while creating kubernetes cluster. Default to true. Then openapi in Alibaba Cloud are not all on intranet, So turn this option on is a good choice. Only works for **Create** Operation.
+     * Whether to create a new nat gateway while creating kubernetes cluster. Default to `true`. Then openapi in Alibaba Cloud are not all on intranet, So turn this option on is a good choice. Only works for **Create** Operation.
      * 
      */
     @Export(name="newNatGateway", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> newNatGateway;
 
     /**
-     * @return Whether to create a new nat gateway while creating kubernetes cluster. Default to true. Then openapi in Alibaba Cloud are not all on intranet, So turn this option on is a good choice. Only works for **Create** Operation.
+     * @return Whether to create a new nat gateway while creating kubernetes cluster. Default to `true`. Then openapi in Alibaba Cloud are not all on intranet, So turn this option on is a good choice. Only works for **Create** Operation.
      * 
      */
     public Output<Optional<Boolean>> newNatGateway() {
         return Codegen.optional(this.newNatGateway);
     }
     /**
-     * The node cidr block to specific how many pods can run on single node. 24-28 is allowed. 24 means 2^(32-24)-1=255 and the node can run at most 255 pods. default: 24
+     * The node cidr block to specific how many pods can run on single node. 24-28 is allowed. 24 means 2^(32-24)-1=255 and the node can run at most 255 pods. default: `24`
      * 
      */
     @Export(name="nodeCidrMask", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> nodeCidrMask;
 
     /**
-     * @return The node cidr block to specific how many pods can run on single node. 24-28 is allowed. 24 means 2^(32-24)-1=255 and the node can run at most 255 pods. default: 24
+     * @return The node cidr block to specific how many pods can run on single node. 24-28 is allowed. 24 means 2^(32-24)-1=255 and the node can run at most 255 pods. default: `24`
      * 
      */
     public Output<Optional<Integer>> nodeCidrMask() {
@@ -1075,14 +1111,14 @@ public class ManagedKubernetes extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.retainResources);
     }
     /**
-     * (Optional, Available since v1.185.0) Nested attribute containing RRSA related data for your cluster.
+     * (Computed, Available since v1.185.0) Nested attribute containing RRSA related data for your cluster.
      * 
      */
     @Export(name="rrsaMetadata", refs={ManagedKubernetesRrsaMetadata.class}, tree="[0]")
     private Output<ManagedKubernetesRrsaMetadata> rrsaMetadata;
 
     /**
-     * @return (Optional, Available since v1.185.0) Nested attribute containing RRSA related data for your cluster.
+     * @return (Computed, Available since v1.185.0) Nested attribute containing RRSA related data for your cluster.
      * 
      */
     public Output<ManagedKubernetesRrsaMetadata> rrsaMetadata() {
@@ -1141,74 +1177,88 @@ public class ManagedKubernetes extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.serviceCidr);
     }
     /**
-     * Configure whether to save certificate authority data for your cluster to attribute `certificateAuthority`. For cluster security, recommended configuration as `true`. Will be removed with attribute certificateAuthority removed.
+     * Configure whether to save certificate authority data for your cluster to attribute `certificateAuthority`. For cluster security, recommended configuration as `true`. Will be removed with attribute `certificateAuthority` removed.
      * 
      */
     @Export(name="skipSetCertificateAuthority", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> skipSetCertificateAuthority;
 
     /**
-     * @return Configure whether to save certificate authority data for your cluster to attribute `certificateAuthority`. For cluster security, recommended configuration as `true`. Will be removed with attribute certificateAuthority removed.
+     * @return Configure whether to save certificate authority data for your cluster to attribute `certificateAuthority`. For cluster security, recommended configuration as `true`. Will be removed with attribute `certificateAuthority` removed.
      * 
      */
     public Output<Optional<Boolean>> skipSetCertificateAuthority() {
         return Codegen.optional(this.skipSetCertificateAuthority);
     }
     /**
-     * The ID of APIServer load balancer.
+     * (String) The ID of APIServer load balancer.
      * 
      */
     @Export(name="slbId", refs={String.class}, tree="[0]")
     private Output<String> slbId;
 
     /**
-     * @return The ID of APIServer load balancer.
+     * @return (String) The ID of APIServer load balancer.
      * 
      */
     public Output<String> slbId() {
         return this.slbId;
     }
     /**
-     * The public ip of load balancer.
+     * (String) The public ip of load balancer.
      * 
      */
     @Export(name="slbInternet", refs={String.class}, tree="[0]")
     private Output<String> slbInternet;
 
     /**
-     * @return The public ip of load balancer.
+     * @return (String) The public ip of load balancer.
      * 
      */
     public Output<String> slbInternet() {
         return this.slbInternet;
     }
     /**
-     * Whether to create internet load balancer for API Server. Default to true. Only works for **Create** Operation.
+     * Whether to create internet load balancer for API Server. Default to `true`. Only works for **Create** Operation.
      * 
      */
     @Export(name="slbInternetEnabled", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> slbInternetEnabled;
 
     /**
-     * @return Whether to create internet load balancer for API Server. Default to true. Only works for **Create** Operation.
+     * @return Whether to create internet load balancer for API Server. Default to `true`. Only works for **Create** Operation.
      * 
      */
     public Output<Optional<Boolean>> slbInternetEnabled() {
         return Codegen.optional(this.slbInternetEnabled);
     }
     /**
-     * The ID of private load balancer where the current cluster master node is located.
+     * (String) The ID of private load balancer where the current cluster master node is located.
      * 
      */
     @Export(name="slbIntranet", refs={String.class}, tree="[0]")
     private Output<String> slbIntranet;
 
     /**
-     * @return The ID of private load balancer where the current cluster master node is located.
+     * @return (String) The ID of private load balancer where the current cluster master node is located.
      * 
      */
     public Output<String> slbIntranet() {
         return this.slbIntranet;
+    }
+    /**
+     * Kubernetes version support policy. Valid values: `Standard` and `Extended`. `Extended` is available only for ACK Pro clusters using the Default profile. When omitted during creation, ACK chooses its configured default; Terraform reads the effective value from the cluster. Existing clusters can change the policy without recreation. ACK validates whether disabling extended support is allowed for the current version. Enabling this policy may incur extended support charges when the version enters its extended support period.
+     * 
+     */
+    @Export(name="supportPolicy", refs={String.class}, tree="[0]")
+    private Output<String> supportPolicy;
+
+    /**
+     * @return Kubernetes version support policy. Valid values: `Standard` and `Extended`. `Extended` is available only for ACK Pro clusters using the Default profile. When omitted during creation, ACK chooses its configured default; Terraform reads the effective value from the cluster. Existing clusters can change the policy without recreation. ACK validates whether disabling extended support is allowed for the current version. Enabling this policy may incur extended support charges when the version enters its extended support period.
+     * 
+     */
+    public Output<String> supportPolicy() {
+        return this.supportPolicy;
     }
     /**
      * Default nil, A map of tags assigned to the kubernetes cluster and work nodes. See `tags` below.
@@ -1253,7 +1303,7 @@ public class ManagedKubernetes extends com.pulumi.resources.CustomResource {
      * 
      * &gt; **NOTE:** This parameter only applies during resource update.
      * 
-     * *Network params*
+     * Network params
      * 
      */
     @Export(name="upgradePolicy", refs={ManagedKubernetesUpgradePolicy.class}, tree="[0]")
@@ -1264,7 +1314,7 @@ public class ManagedKubernetes extends com.pulumi.resources.CustomResource {
      * 
      * &gt; **NOTE:** This parameter only applies during resource update.
      * 
-     * *Network params*
+     * Network params
      * 
      */
     public Output<Optional<ManagedKubernetesUpgradePolicy>> upgradePolicy() {
@@ -1285,35 +1335,35 @@ public class ManagedKubernetes extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.userCa);
     }
     /**
-     * Desired Kubernetes version. If you do not specify a value, the latest available version at resource creation is used and no upgrades will occur except you set a higher version number. The value must be configured and increased to upgrade the version when desired. Downgrades are not supported by ACK. Do not specify if cluster auto upgrade is enabled, see clusterAutoUpgrade for more information.
+     * Desired Kubernetes version. If you do not specify a value, the latest available version at resource creation is used and no upgrades will occur except you set a higher version number. The value must be configured and increased to upgrade the version when desired. Downgrades are not supported by ACK. Do not specify if cluster auto upgrade is enabled, see `clusterAutoUpgrade` for more information.
      * 
      */
     @Export(name="version", refs={String.class}, tree="[0]")
     private Output<String> version;
 
     /**
-     * @return Desired Kubernetes version. If you do not specify a value, the latest available version at resource creation is used and no upgrades will occur except you set a higher version number. The value must be configured and increased to upgrade the version when desired. Downgrades are not supported by ACK. Do not specify if cluster auto upgrade is enabled, see clusterAutoUpgrade for more information.
+     * @return Desired Kubernetes version. If you do not specify a value, the latest available version at resource creation is used and no upgrades will occur except you set a higher version number. The value must be configured and increased to upgrade the version when desired. Downgrades are not supported by ACK. Do not specify if cluster auto upgrade is enabled, see `clusterAutoUpgrade` for more information.
      * 
      */
     public Output<String> version() {
         return this.version;
     }
     /**
-     * The ID of VPC where the current cluster is located.
+     * (String) The ID of VPC where the current cluster is located.
      * 
      */
     @Export(name="vpcId", refs={String.class}, tree="[0]")
     private Output<String> vpcId;
 
     /**
-     * @return The ID of VPC where the current cluster is located.
+     * @return (String) The ID of VPC where the current cluster is located.
      * 
      */
     public Output<String> vpcId() {
         return this.vpcId;
     }
     /**
-     * The vSwitches of the control plane.
+     * The vSwitches of the control plane. Exactly one of `vswitchIds`, `workerVswitchIds`, `zoneIds` must be specified.
      * 
      * &gt; **NOTE:** Please take of note before updating the `vswitchIds`:
      * * This parameter overwrites the existing configuration. You must specify all vSwitches of the control plane.
@@ -1326,7 +1376,7 @@ public class ManagedKubernetes extends com.pulumi.resources.CustomResource {
     private Output<List<String>> vswitchIds;
 
     /**
-     * @return The vSwitches of the control plane.
+     * @return The vSwitches of the control plane. Exactly one of `vswitchIds`, `workerVswitchIds`, `zoneIds` must be specified.
      * 
      * &gt; **NOTE:** Please take of note before updating the `vswitchIds`:
      * * This parameter overwrites the existing configuration. You must specify all vSwitches of the control plane.
@@ -1339,14 +1389,14 @@ public class ManagedKubernetes extends com.pulumi.resources.CustomResource {
         return this.vswitchIds;
     }
     /**
-     * The RamRole Name attached to worker node.
+     * (String) The RamRole Name attached to worker node.
      * 
      */
     @Export(name="workerRamRoleName", refs={String.class}, tree="[0]")
     private Output<String> workerRamRoleName;
 
     /**
-     * @return The RamRole Name attached to worker node.
+     * @return (String) The RamRole Name attached to worker node.
      * 
      */
     public Output<String> workerRamRoleName() {

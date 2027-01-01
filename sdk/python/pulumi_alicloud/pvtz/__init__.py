@@ -13,6 +13,7 @@ from .get_rules import *
 from .get_service import *
 from .get_zone_records import *
 from .get_zones import *
+from .inbound_endpoint import *
 from .rule import *
 from .rule_attachment import *
 from .user_vpc_authorization import *

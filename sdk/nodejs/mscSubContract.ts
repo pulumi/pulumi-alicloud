@@ -9,6 +9,8 @@ import * as utilities from "./utilities";
  *
  * > **NOTE:** Available since v1.132.0.
  *
+ * > **NOTE:** When the user creates a contact, the user should use `alicloud.getMscSubContactVerificationMessage` to receive the verification message and confirm it.
+ *
  * ## Example Usage
  *
  * Basic Usage
@@ -77,7 +79,9 @@ export class MscSubContract extends pulumi.CustomResource {
     }
 
     /**
-     * The User's Contact Name. **Note:** The name must be 2 to 12 characters in length.
+     * The User's Contact Name.
+     *
+     * > **NOTE:** The name must be 2 to 12 characters in length.
      */
     declare public readonly contactName: pulumi.Output<string>;
     /**
@@ -90,8 +94,6 @@ export class MscSubContract extends pulumi.CustomResource {
     declare public readonly mobile: pulumi.Output<string>;
     /**
      * The User's Position. Valid values: `CEO`, `Technical Director`, `Maintenance Director`, `Project Director`,`Finance Director` and `Other`.
-     *
-     * > **NOTE:** When the user creates a contact, the user should use `alicloud.getMscSubContactVerificationMessage` to receive the verification message and confirm it.
      */
     declare public readonly position: pulumi.Output<string>;
 
@@ -141,7 +143,9 @@ export class MscSubContract extends pulumi.CustomResource {
  */
 export interface MscSubContractState {
     /**
-     * The User's Contact Name. **Note:** The name must be 2 to 12 characters in length.
+     * The User's Contact Name.
+     *
+     * > **NOTE:** The name must be 2 to 12 characters in length.
      */
     contactName?: pulumi.Input<string | undefined>;
     /**
@@ -154,8 +158,6 @@ export interface MscSubContractState {
     mobile?: pulumi.Input<string | undefined>;
     /**
      * The User's Position. Valid values: `CEO`, `Technical Director`, `Maintenance Director`, `Project Director`,`Finance Director` and `Other`.
-     *
-     * > **NOTE:** When the user creates a contact, the user should use `alicloud.getMscSubContactVerificationMessage` to receive the verification message and confirm it.
      */
     position?: pulumi.Input<string | undefined>;
 }
@@ -165,7 +167,9 @@ export interface MscSubContractState {
  */
 export interface MscSubContractArgs {
     /**
-     * The User's Contact Name. **Note:** The name must be 2 to 12 characters in length.
+     * The User's Contact Name.
+     *
+     * > **NOTE:** The name must be 2 to 12 characters in length.
      */
     contactName: pulumi.Input<string>;
     /**
@@ -178,8 +182,6 @@ export interface MscSubContractArgs {
     mobile: pulumi.Input<string>;
     /**
      * The User's Position. Valid values: `CEO`, `Technical Director`, `Maintenance Director`, `Project Director`,`Finance Director` and `Other`.
-     *
-     * > **NOTE:** When the user creates a contact, the user should use `alicloud.getMscSubContactVerificationMessage` to receive the verification message and confirm it.
      */
     position: pulumi.Input<string>;
 }

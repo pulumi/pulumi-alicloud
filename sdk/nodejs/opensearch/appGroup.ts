@@ -11,7 +11,7 @@ import * as utilities from "../utilities";
  *
  * For information about Open Search App Group and how to use it, see [What is App Group](https://www.aliyun.com/product/opensearch).
  *
- * > **NOTE:** Available in v1.136.0+.
+ * > **NOTE:** Available since v1.136.0.
  *
  * ## Example Usage
  *
@@ -101,7 +101,7 @@ export class AppGroup extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * The instance id.
+     * (String) The instance id.
      */
     declare public /*out*/ readonly instanceId: pulumi.Output<string>;
     /**
@@ -109,7 +109,7 @@ export class AppGroup extends pulumi.CustomResource {
      */
     declare public readonly orderType: pulumi.Output<string>;
     /**
-     * Order cycle information. The details see Block order.
+     * Order cycle information. See `order` below.
      */
     declare public readonly orders: pulumi.Output<outputs.opensearch.AppGroupOrder[] | undefined>;
     /**
@@ -117,11 +117,11 @@ export class AppGroup extends pulumi.CustomResource {
      */
     declare public readonly paymentType: pulumi.Output<string>;
     /**
-     * Quota information.  The details see Block quota.
+     * Quota information. See `quota` below.
      */
     declare public readonly quota: pulumi.Output<outputs.opensearch.AppGroupQuota>;
     /**
-     * The status of the resource. Valid values: `producing`,`reviewPending`,`configPending`,`normal`,`frozen`.
+     * (String) The status of the resource. Valid values: `producing`,`reviewPending`,`configPending`,`normal`,`frozen`.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -205,7 +205,7 @@ export interface AppGroupState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The instance id.
+     * (String) The instance id.
      */
     instanceId?: pulumi.Input<string | undefined>;
     /**
@@ -213,7 +213,7 @@ export interface AppGroupState {
      */
     orderType?: pulumi.Input<string | undefined>;
     /**
-     * Order cycle information. The details see Block order.
+     * Order cycle information. See `order` below.
      */
     orders?: pulumi.Input<pulumi.Input<inputs.opensearch.AppGroupOrder>[] | undefined>;
     /**
@@ -221,11 +221,11 @@ export interface AppGroupState {
      */
     paymentType?: pulumi.Input<string | undefined>;
     /**
-     * Quota information.  The details see Block quota.
+     * Quota information. See `quota` below.
      */
     quota?: pulumi.Input<inputs.opensearch.AppGroupQuota | undefined>;
     /**
-     * The status of the resource. Valid values: `producing`,`reviewPending`,`configPending`,`normal`,`frozen`.
+     * (String) The status of the resource. Valid values: `producing`,`reviewPending`,`configPending`,`normal`,`frozen`.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -259,7 +259,7 @@ export interface AppGroupArgs {
      */
     orderType?: pulumi.Input<string | undefined>;
     /**
-     * Order cycle information. The details see Block order.
+     * Order cycle information. See `order` below.
      */
     orders?: pulumi.Input<pulumi.Input<inputs.opensearch.AppGroupOrder>[] | undefined>;
     /**
@@ -267,7 +267,7 @@ export interface AppGroupArgs {
      */
     paymentType: pulumi.Input<string>;
     /**
-     * Quota information.  The details see Block quota.
+     * Quota information. See `quota` below.
      */
     quota: pulumi.Input<inputs.opensearch.AppGroupQuota>;
     /**

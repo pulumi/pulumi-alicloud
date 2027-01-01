@@ -54,7 +54,7 @@ class GetSslVpnClientCertsResult:
     @pulumi.getter
     def certs(self) -> Sequence['outputs.GetSslVpnClientCertsCertResult']:
         """
-        A list of SSL-VPN client certificates. Each element contains the following attributes:
+        A list of SSL-VPN client certificates.
         """
         return pulumi.get(self, "certs")
 
@@ -70,7 +70,7 @@ class GetSslVpnClientCertsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of SSL-VPN client cert IDs.
+        (List) A list of SSL-VPN client cert IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -83,7 +83,7 @@ class GetSslVpnClientCertsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of SSL-VPN client cert names.
+        (List) A list of SSL-VPN client cert names.
         """
         return pulumi.get(self, "names")
 
@@ -96,7 +96,7 @@ class GetSslVpnClientCertsResult:
     @pulumi.getter(name="sslVpnServerId")
     def ssl_vpn_server_id(self) -> Optional[_builtins.str]:
         """
-        ID of the SSL-VPN Server.
+        (String) ID of the SSL-VPN Server.
         """
         return pulumi.get(self, "ssl_vpn_server_id")
 
@@ -123,6 +123,8 @@ def get_ssl_vpn_client_certs(ids: Optional[Sequence[_builtins.str]] = None,
                              opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetSslVpnClientCertsResult:
     """
     The SSL-VPN client certificates data source lists lots of SSL-VPN client certificates resource information owned by an Alicloud account.
+
+    > **NOTE:** Available since v1.39.0+.
 
     ## Example Usage
 
@@ -165,6 +167,8 @@ def get_ssl_vpn_client_certs_output(ids: pulumi.Input[Optional[Sequence[pulumi.I
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSslVpnClientCertsResult]:
     """
     The SSL-VPN client certificates data source lists lots of SSL-VPN client certificates resource information owned by an Alicloud account.
+
+    > **NOTE:** Available since v1.39.0+.
 
     ## Example Usage
 

@@ -63,7 +63,7 @@ class GetHttpsBasicConfigurationsResult:
     @pulumi.getter(name="configId")
     def config_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the Configuration.
+        (String) The ID of the Configuration.
         """
         return pulumi.get(self, "config_id")
 
@@ -71,7 +71,7 @@ class GetHttpsBasicConfigurationsResult:
     @pulumi.getter(name="configType")
     def config_type(self) -> Optional[_builtins.str]:
         """
-        The type of the Configuration.
+        (String) The type of the Configuration.
         """
         return pulumi.get(self, "config_type")
 
@@ -79,7 +79,7 @@ class GetHttpsBasicConfigurationsResult:
     @pulumi.getter
     def configurations(self) -> Sequence['outputs.GetHttpsBasicConfigurationsConfigurationResult']:
         """
-        A list of Https Basic Configurations. Each element contains the following attributes:
+        A list of Https Basic Configurations.
         """
         return pulumi.get(self, "configurations")
 
@@ -105,7 +105,7 @@ class GetHttpsBasicConfigurationsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Https Basic Configuration names.
+        (List) A list of Https Basic Configuration names.
         """
         return pulumi.get(self, "names")
 
@@ -118,7 +118,7 @@ class GetHttpsBasicConfigurationsResult:
     @pulumi.getter(name="ruleName")
     def rule_name(self) -> Optional[_builtins.str]:
         """
-        Rule name.
+        (String) Rule name.
         """
         return pulumi.get(self, "rule_name")
 

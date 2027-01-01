@@ -46,16 +46,22 @@ class InstanceArgs:
         :param pulumi.Input[_builtins.bool] auto_pay: Specifies whether to enable the auto-payment feature. Valid values:
         :param pulumi.Input[_builtins.bool] auto_renew: Specifies whether to enable the auto-renewal feature. Valid values:
         :param pulumi.Input[_builtins.str] description: The description of the ECP instance. The description must be `2` to `256` characters in length and cannot start with `http://` or `https://`.
-        :param pulumi.Input[_builtins.int] eip_bandwidth: The bandwidth of the elastic IP address (EIP). **NOTE:** From version 1.232.0, `eip_bandwidth` cannot be modified.
+        :param pulumi.Input[_builtins.int] eip_bandwidth: The bandwidth of the elastic IP address (EIP).
+               
+               > **NOTE:** From version 1.232.0, `eip_bandwidth` cannot be modified.
         :param pulumi.Input[_builtins.bool] force: Specifies whether to forcefully stop and release the instance. Default value: `false`. Valid values:
         :param pulumi.Input[_builtins.str] instance_name: The name of the ECP instance. The name must be `2` to `128` characters in length. It must start with a letter but cannot start with `http://` or `https://`. It can contain letters, digits, colons (:), underscores (_), periods (.), and hyphens (-).
         :param pulumi.Input[_builtins.str] key_pair_name: The name of the key pair that you want to use to connect to the instance.
-        :param pulumi.Input[_builtins.str] payment_type: The billing method of the ECP instance. Default value: `PayAsYouGo`. Valid values: `PayAsYouGo`,`Subscription`. **NOTE:** From version 1.232.0, `payment_type` cannot be modified.
+        :param pulumi.Input[_builtins.str] payment_type: The billing method of the ECP instance. Default value: `PayAsYouGo`. Valid values: `PayAsYouGo`,`Subscription`.
+               
+               > **NOTE:** From version 1.232.0, `payment_type` cannot be modified.
         :param pulumi.Input[_builtins.str] period: The subscription duration. Default value: `1`. Valid values:
                - If `period_unit` is set to `Month`. Valid values: `1`, `2`, `3`, and `6`.
                - If `period_unit` is set to `Year`. Valid values: `1` to `5`.
         :param pulumi.Input[_builtins.str] period_unit: The unit of the subscription duration. Default value: `Month`. Valid values: `Month`, `Year`.
-        :param pulumi.Input[_builtins.str] resolution: The resolution that you want to select for the ECP instance. **NOTE:** From version 1.232.0, `resolution` can be modified.
+        :param pulumi.Input[_builtins.str] resolution: The resolution that you want to select for the ECP instance.
+               
+               > **NOTE:** From version 1.232.0, `resolution` can be modified.
         :param pulumi.Input[_builtins.str] status: The status of the Instance. Valid values: `Running`, `Stopped`.
         :param pulumi.Input[_builtins.str] vnc_password: The VNC password of the instance. The password must be `6` characters in length and can contain only uppercase letters, lowercase letters, and digits.
         """
@@ -178,7 +184,9 @@ class InstanceArgs:
     @pulumi.getter(name="eipBandwidth")
     def eip_bandwidth(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The bandwidth of the elastic IP address (EIP). **NOTE:** From version 1.232.0, `eip_bandwidth` cannot be modified.
+        The bandwidth of the elastic IP address (EIP).
+
+        > **NOTE:** From version 1.232.0, `eip_bandwidth` cannot be modified.
         """
         return pulumi.get(self, "eip_bandwidth")
 
@@ -226,7 +234,9 @@ class InstanceArgs:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The billing method of the ECP instance. Default value: `PayAsYouGo`. Valid values: `PayAsYouGo`,`Subscription`. **NOTE:** From version 1.232.0, `payment_type` cannot be modified.
+        The billing method of the ECP instance. Default value: `PayAsYouGo`. Valid values: `PayAsYouGo`,`Subscription`.
+
+        > **NOTE:** From version 1.232.0, `payment_type` cannot be modified.
         """
         return pulumi.get(self, "payment_type")
 
@@ -264,7 +274,9 @@ class InstanceArgs:
     @pulumi.getter
     def resolution(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The resolution that you want to select for the ECP instance. **NOTE:** From version 1.232.0, `resolution` can be modified.
+        The resolution that you want to select for the ECP instance.
+
+        > **NOTE:** From version 1.232.0, `resolution` can be modified.
         """
         return pulumi.get(self, "resolution")
 
@@ -312,6 +324,8 @@ class _InstanceState:
                  payment_type: pulumi.Input[Optional[_builtins.str]] = None,
                  period: pulumi.Input[Optional[_builtins.str]] = None,
                  period_unit: pulumi.Input[Optional[_builtins.str]] = None,
+                 private_ip: pulumi.Input[Optional[_builtins.str]] = None,
+                 public_ip: pulumi.Input[Optional[_builtins.str]] = None,
                  resolution: pulumi.Input[Optional[_builtins.str]] = None,
                  security_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None,
@@ -323,18 +337,26 @@ class _InstanceState:
         :param pulumi.Input[_builtins.bool] auto_pay: Specifies whether to enable the auto-payment feature. Valid values:
         :param pulumi.Input[_builtins.bool] auto_renew: Specifies whether to enable the auto-renewal feature. Valid values:
         :param pulumi.Input[_builtins.str] description: The description of the ECP instance. The description must be `2` to `256` characters in length and cannot start with `http://` or `https://`.
-        :param pulumi.Input[_builtins.int] eip_bandwidth: The bandwidth of the elastic IP address (EIP). **NOTE:** From version 1.232.0, `eip_bandwidth` cannot be modified.
+        :param pulumi.Input[_builtins.int] eip_bandwidth: The bandwidth of the elastic IP address (EIP).
+               
+               > **NOTE:** From version 1.232.0, `eip_bandwidth` cannot be modified.
         :param pulumi.Input[_builtins.bool] force: Specifies whether to forcefully stop and release the instance. Default value: `false`. Valid values:
         :param pulumi.Input[_builtins.str] image_id: The ID of the image.
         :param pulumi.Input[_builtins.str] instance_name: The name of the ECP instance. The name must be `2` to `128` characters in length. It must start with a letter but cannot start with `http://` or `https://`. It can contain letters, digits, colons (:), underscores (_), periods (.), and hyphens (-).
         :param pulumi.Input[_builtins.str] instance_type: The specifications of the ECP instance.
         :param pulumi.Input[_builtins.str] key_pair_name: The name of the key pair that you want to use to connect to the instance.
-        :param pulumi.Input[_builtins.str] payment_type: The billing method of the ECP instance. Default value: `PayAsYouGo`. Valid values: `PayAsYouGo`,`Subscription`. **NOTE:** From version 1.232.0, `payment_type` cannot be modified.
+        :param pulumi.Input[_builtins.str] payment_type: The billing method of the ECP instance. Default value: `PayAsYouGo`. Valid values: `PayAsYouGo`,`Subscription`.
+               
+               > **NOTE:** From version 1.232.0, `payment_type` cannot be modified.
         :param pulumi.Input[_builtins.str] period: The subscription duration. Default value: `1`. Valid values:
                - If `period_unit` is set to `Month`. Valid values: `1`, `2`, `3`, and `6`.
                - If `period_unit` is set to `Year`. Valid values: `1` to `5`.
         :param pulumi.Input[_builtins.str] period_unit: The unit of the subscription duration. Default value: `Month`. Valid values: `Month`, `Year`.
-        :param pulumi.Input[_builtins.str] resolution: The resolution that you want to select for the ECP instance. **NOTE:** From version 1.232.0, `resolution` can be modified.
+        :param pulumi.Input[_builtins.str] private_ip: (String, Available since v2.5.0) The private IP address of the instance.
+        :param pulumi.Input[_builtins.str] public_ip: (String, Available since v2.5.0) The elastic public IP address of the instance. It is empty if no EIP is allocated.
+        :param pulumi.Input[_builtins.str] resolution: The resolution that you want to select for the ECP instance.
+               
+               > **NOTE:** From version 1.232.0, `resolution` can be modified.
         :param pulumi.Input[_builtins.str] security_group_id: The ID of the security group.
         :param pulumi.Input[_builtins.str] status: The status of the Instance. Valid values: `Running`, `Stopped`.
         :param pulumi.Input[_builtins.str] vnc_password: The VNC password of the instance. The password must be `6` characters in length and can contain only uppercase letters, lowercase letters, and digits.
@@ -364,6 +386,10 @@ class _InstanceState:
             pulumi.set(__self__, "period", period)
         if period_unit is not None:
             pulumi.set(__self__, "period_unit", period_unit)
+        if private_ip is not None:
+            pulumi.set(__self__, "private_ip", private_ip)
+        if public_ip is not None:
+            pulumi.set(__self__, "public_ip", public_ip)
         if resolution is not None:
             pulumi.set(__self__, "resolution", resolution)
         if security_group_id is not None:
@@ -415,7 +441,9 @@ class _InstanceState:
     @pulumi.getter(name="eipBandwidth")
     def eip_bandwidth(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The bandwidth of the elastic IP address (EIP). **NOTE:** From version 1.232.0, `eip_bandwidth` cannot be modified.
+        The bandwidth of the elastic IP address (EIP).
+
+        > **NOTE:** From version 1.232.0, `eip_bandwidth` cannot be modified.
         """
         return pulumi.get(self, "eip_bandwidth")
 
@@ -487,7 +515,9 @@ class _InstanceState:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The billing method of the ECP instance. Default value: `PayAsYouGo`. Valid values: `PayAsYouGo`,`Subscription`. **NOTE:** From version 1.232.0, `payment_type` cannot be modified.
+        The billing method of the ECP instance. Default value: `PayAsYouGo`. Valid values: `PayAsYouGo`,`Subscription`.
+
+        > **NOTE:** From version 1.232.0, `payment_type` cannot be modified.
         """
         return pulumi.get(self, "payment_type")
 
@@ -522,10 +552,36 @@ class _InstanceState:
         pulumi.set(self, "period_unit", value)
 
     @_builtins.property
+    @pulumi.getter(name="privateIp")
+    def private_ip(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (String, Available since v2.5.0) The private IP address of the instance.
+        """
+        return pulumi.get(self, "private_ip")
+
+    @private_ip.setter
+    def private_ip(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "private_ip", value)
+
+    @_builtins.property
+    @pulumi.getter(name="publicIp")
+    def public_ip(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (String, Available since v2.5.0) The elastic public IP address of the instance. It is empty if no EIP is allocated.
+        """
+        return pulumi.get(self, "public_ip")
+
+    @public_ip.setter
+    def public_ip(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "public_ip", value)
+
+    @_builtins.property
     @pulumi.getter
     def resolution(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The resolution that you want to select for the ECP instance. **NOTE:** From version 1.232.0, `resolution` can be modified.
+        The resolution that you want to select for the ECP instance.
+
+        > **NOTE:** From version 1.232.0, `resolution` can be modified.
         """
         return pulumi.get(self, "resolution")
 
@@ -613,6 +669,8 @@ class Instance(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.158.0.
 
+        > **NOTE:** Destroying a `Subscription` instance fails with an error since v2.1.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
+
         ## Example Usage
 
         Basic Usage
@@ -674,18 +732,24 @@ class Instance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] auto_pay: Specifies whether to enable the auto-payment feature. Valid values:
         :param pulumi.Input[_builtins.bool] auto_renew: Specifies whether to enable the auto-renewal feature. Valid values:
         :param pulumi.Input[_builtins.str] description: The description of the ECP instance. The description must be `2` to `256` characters in length and cannot start with `http://` or `https://`.
-        :param pulumi.Input[_builtins.int] eip_bandwidth: The bandwidth of the elastic IP address (EIP). **NOTE:** From version 1.232.0, `eip_bandwidth` cannot be modified.
+        :param pulumi.Input[_builtins.int] eip_bandwidth: The bandwidth of the elastic IP address (EIP).
+               
+               > **NOTE:** From version 1.232.0, `eip_bandwidth` cannot be modified.
         :param pulumi.Input[_builtins.bool] force: Specifies whether to forcefully stop and release the instance. Default value: `false`. Valid values:
         :param pulumi.Input[_builtins.str] image_id: The ID of the image.
         :param pulumi.Input[_builtins.str] instance_name: The name of the ECP instance. The name must be `2` to `128` characters in length. It must start with a letter but cannot start with `http://` or `https://`. It can contain letters, digits, colons (:), underscores (_), periods (.), and hyphens (-).
         :param pulumi.Input[_builtins.str] instance_type: The specifications of the ECP instance.
         :param pulumi.Input[_builtins.str] key_pair_name: The name of the key pair that you want to use to connect to the instance.
-        :param pulumi.Input[_builtins.str] payment_type: The billing method of the ECP instance. Default value: `PayAsYouGo`. Valid values: `PayAsYouGo`,`Subscription`. **NOTE:** From version 1.232.0, `payment_type` cannot be modified.
+        :param pulumi.Input[_builtins.str] payment_type: The billing method of the ECP instance. Default value: `PayAsYouGo`. Valid values: `PayAsYouGo`,`Subscription`.
+               
+               > **NOTE:** From version 1.232.0, `payment_type` cannot be modified.
         :param pulumi.Input[_builtins.str] period: The subscription duration. Default value: `1`. Valid values:
                - If `period_unit` is set to `Month`. Valid values: `1`, `2`, `3`, and `6`.
                - If `period_unit` is set to `Year`. Valid values: `1` to `5`.
         :param pulumi.Input[_builtins.str] period_unit: The unit of the subscription duration. Default value: `Month`. Valid values: `Month`, `Year`.
-        :param pulumi.Input[_builtins.str] resolution: The resolution that you want to select for the ECP instance. **NOTE:** From version 1.232.0, `resolution` can be modified.
+        :param pulumi.Input[_builtins.str] resolution: The resolution that you want to select for the ECP instance.
+               
+               > **NOTE:** From version 1.232.0, `resolution` can be modified.
         :param pulumi.Input[_builtins.str] security_group_id: The ID of the security group.
         :param pulumi.Input[_builtins.str] status: The status of the Instance. Valid values: `Running`, `Stopped`.
         :param pulumi.Input[_builtins.str] vnc_password: The VNC password of the instance. The password must be `6` characters in length and can contain only uppercase letters, lowercase letters, and digits.
@@ -703,6 +767,8 @@ class Instance(pulumi.CustomResource):
         For information about Elastic Cloud Phone (ECP) Instance and how to use it, see [What is Instance](https://next.api.aliyun.com/document/cloudphone/2020-12-30/RunInstances).
 
         > **NOTE:** Available since v1.158.0.
+
+        > **NOTE:** Destroying a `Subscription` instance fails with an error since v2.1.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
 
         ## Example Usage
 
@@ -826,6 +892,8 @@ class Instance(pulumi.CustomResource):
             if vswitch_id is None and not opts.urn:
                 raise TypeError("Missing required property 'vswitch_id'")
             __props__.__dict__["vswitch_id"] = vswitch_id
+            __props__.__dict__["private_ip"] = None
+            __props__.__dict__["public_ip"] = None
         secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["vncPassword"])
         opts = pulumi.ResourceOptions.merge(opts, secret_opts)
         super(Instance, __self__).__init__(
@@ -850,6 +918,8 @@ class Instance(pulumi.CustomResource):
             payment_type: pulumi.Input[Optional[_builtins.str]] = None,
             period: pulumi.Input[Optional[_builtins.str]] = None,
             period_unit: pulumi.Input[Optional[_builtins.str]] = None,
+            private_ip: pulumi.Input[Optional[_builtins.str]] = None,
+            public_ip: pulumi.Input[Optional[_builtins.str]] = None,
             resolution: pulumi.Input[Optional[_builtins.str]] = None,
             security_group_id: pulumi.Input[Optional[_builtins.str]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
@@ -865,18 +935,26 @@ class Instance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] auto_pay: Specifies whether to enable the auto-payment feature. Valid values:
         :param pulumi.Input[_builtins.bool] auto_renew: Specifies whether to enable the auto-renewal feature. Valid values:
         :param pulumi.Input[_builtins.str] description: The description of the ECP instance. The description must be `2` to `256` characters in length and cannot start with `http://` or `https://`.
-        :param pulumi.Input[_builtins.int] eip_bandwidth: The bandwidth of the elastic IP address (EIP). **NOTE:** From version 1.232.0, `eip_bandwidth` cannot be modified.
+        :param pulumi.Input[_builtins.int] eip_bandwidth: The bandwidth of the elastic IP address (EIP).
+               
+               > **NOTE:** From version 1.232.0, `eip_bandwidth` cannot be modified.
         :param pulumi.Input[_builtins.bool] force: Specifies whether to forcefully stop and release the instance. Default value: `false`. Valid values:
         :param pulumi.Input[_builtins.str] image_id: The ID of the image.
         :param pulumi.Input[_builtins.str] instance_name: The name of the ECP instance. The name must be `2` to `128` characters in length. It must start with a letter but cannot start with `http://` or `https://`. It can contain letters, digits, colons (:), underscores (_), periods (.), and hyphens (-).
         :param pulumi.Input[_builtins.str] instance_type: The specifications of the ECP instance.
         :param pulumi.Input[_builtins.str] key_pair_name: The name of the key pair that you want to use to connect to the instance.
-        :param pulumi.Input[_builtins.str] payment_type: The billing method of the ECP instance. Default value: `PayAsYouGo`. Valid values: `PayAsYouGo`,`Subscription`. **NOTE:** From version 1.232.0, `payment_type` cannot be modified.
+        :param pulumi.Input[_builtins.str] payment_type: The billing method of the ECP instance. Default value: `PayAsYouGo`. Valid values: `PayAsYouGo`,`Subscription`.
+               
+               > **NOTE:** From version 1.232.0, `payment_type` cannot be modified.
         :param pulumi.Input[_builtins.str] period: The subscription duration. Default value: `1`. Valid values:
                - If `period_unit` is set to `Month`. Valid values: `1`, `2`, `3`, and `6`.
                - If `period_unit` is set to `Year`. Valid values: `1` to `5`.
         :param pulumi.Input[_builtins.str] period_unit: The unit of the subscription duration. Default value: `Month`. Valid values: `Month`, `Year`.
-        :param pulumi.Input[_builtins.str] resolution: The resolution that you want to select for the ECP instance. **NOTE:** From version 1.232.0, `resolution` can be modified.
+        :param pulumi.Input[_builtins.str] private_ip: (String, Available since v2.5.0) The private IP address of the instance.
+        :param pulumi.Input[_builtins.str] public_ip: (String, Available since v2.5.0) The elastic public IP address of the instance. It is empty if no EIP is allocated.
+        :param pulumi.Input[_builtins.str] resolution: The resolution that you want to select for the ECP instance.
+               
+               > **NOTE:** From version 1.232.0, `resolution` can be modified.
         :param pulumi.Input[_builtins.str] security_group_id: The ID of the security group.
         :param pulumi.Input[_builtins.str] status: The status of the Instance. Valid values: `Running`, `Stopped`.
         :param pulumi.Input[_builtins.str] vnc_password: The VNC password of the instance. The password must be `6` characters in length and can contain only uppercase letters, lowercase letters, and digits.
@@ -898,6 +976,8 @@ class Instance(pulumi.CustomResource):
         __props__.__dict__["payment_type"] = payment_type
         __props__.__dict__["period"] = period
         __props__.__dict__["period_unit"] = period_unit
+        __props__.__dict__["private_ip"] = private_ip
+        __props__.__dict__["public_ip"] = public_ip
         __props__.__dict__["resolution"] = resolution
         __props__.__dict__["security_group_id"] = security_group_id
         __props__.__dict__["status"] = status
@@ -920,6 +1000,8 @@ class Instance(pulumi.CustomResource):
             payment_type: pulumi.Input[Optional[_builtins.str]] = None,
             period: pulumi.Input[Optional[_builtins.str]] = None,
             period_unit: pulumi.Input[Optional[_builtins.str]] = None,
+            private_ip: pulumi.Input[Optional[_builtins.str]] = None,
+            public_ip: pulumi.Input[Optional[_builtins.str]] = None,
             resolution: pulumi.Input[Optional[_builtins.str]] = None,
             security_group_id: pulumi.Input[Optional[_builtins.str]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
@@ -938,6 +1020,8 @@ class Instance(pulumi.CustomResource):
         __props__["paymentType"] = payment_type
         __props__["period"] = period
         __props__["periodUnit"] = period_unit
+        __props__["privateIp"] = private_ip
+        __props__["publicIp"] = public_ip
         __props__["resolution"] = resolution
         __props__["securityGroupId"] = security_group_id
         __props__["status"] = status
@@ -973,7 +1057,9 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="eipBandwidth")
     def eip_bandwidth(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The bandwidth of the elastic IP address (EIP). **NOTE:** From version 1.232.0, `eip_bandwidth` cannot be modified.
+        The bandwidth of the elastic IP address (EIP).
+
+        > **NOTE:** From version 1.232.0, `eip_bandwidth` cannot be modified.
         """
         return pulumi.get(self, "eip_bandwidth")
 
@@ -1021,7 +1107,9 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The billing method of the ECP instance. Default value: `PayAsYouGo`. Valid values: `PayAsYouGo`,`Subscription`. **NOTE:** From version 1.232.0, `payment_type` cannot be modified.
+        The billing method of the ECP instance. Default value: `PayAsYouGo`. Valid values: `PayAsYouGo`,`Subscription`.
+
+        > **NOTE:** From version 1.232.0, `payment_type` cannot be modified.
         """
         return pulumi.get(self, "payment_type")
 
@@ -1044,10 +1132,28 @@ class Instance(pulumi.CustomResource):
         return pulumi.get(self, "period_unit")
 
     @_builtins.property
+    @pulumi.getter(name="privateIp")
+    def private_ip(self) -> pulumi.Output[_builtins.str]:
+        """
+        (String, Available since v2.5.0) The private IP address of the instance.
+        """
+        return pulumi.get(self, "private_ip")
+
+    @_builtins.property
+    @pulumi.getter(name="publicIp")
+    def public_ip(self) -> pulumi.Output[_builtins.str]:
+        """
+        (String, Available since v2.5.0) The elastic public IP address of the instance. It is empty if no EIP is allocated.
+        """
+        return pulumi.get(self, "public_ip")
+
+    @_builtins.property
     @pulumi.getter
     def resolution(self) -> pulumi.Output[_builtins.str]:
         """
-        The resolution that you want to select for the ECP instance. **NOTE:** From version 1.232.0, `resolution` can be modified.
+        The resolution that you want to select for the ECP instance.
+
+        > **NOTE:** From version 1.232.0, `resolution` can be modified.
         """
         return pulumi.get(self, "resolution")
 

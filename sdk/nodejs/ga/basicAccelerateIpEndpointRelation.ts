@@ -145,7 +145,7 @@ export class BasicAccelerateIpEndpointRelation extends pulumi.CustomResource {
      */
     declare public readonly endpointId: pulumi.Output<string>;
     /**
-     * The status of the Basic Accelerate Ip Endpoint Relation.
+     * (String) The status of the Basic Accelerate Ip Endpoint Relation.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -204,7 +204,7 @@ export interface BasicAccelerateIpEndpointRelationState {
      */
     endpointId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the Basic Accelerate Ip Endpoint Relation.
+     * (String) The status of the Basic Accelerate Ip Endpoint Relation.
      */
     status?: pulumi.Input<string | undefined>;
 }

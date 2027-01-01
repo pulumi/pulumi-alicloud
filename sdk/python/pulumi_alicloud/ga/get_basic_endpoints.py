@@ -66,7 +66,7 @@ class GetBasicEndpointsResult:
     @pulumi.getter(name="endpointGroupId")
     def endpoint_group_id(self) -> _builtins.str:
         """
-        The ID of the Basic Endpoint Group.
+        (String) The ID of the Basic Endpoint Group.
         """
         return pulumi.get(self, "endpoint_group_id")
 
@@ -74,7 +74,7 @@ class GetBasicEndpointsResult:
     @pulumi.getter(name="endpointId")
     def endpoint_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the Basic Endpoint.
+        (String) The ID of the Basic Endpoint.
         """
         return pulumi.get(self, "endpoint_id")
 
@@ -82,7 +82,7 @@ class GetBasicEndpointsResult:
     @pulumi.getter(name="endpointType")
     def endpoint_type(self) -> Optional[_builtins.str]:
         """
-        The type of the Basic Endpoint.
+        (String) The type of the Basic Endpoint.
         """
         return pulumi.get(self, "endpoint_type")
 
@@ -90,7 +90,7 @@ class GetBasicEndpointsResult:
     @pulumi.getter
     def endpoints(self) -> Sequence['outputs.GetBasicEndpointsEndpointResult']:
         """
-        A list of Global Accelerator Basic Endpoints. Each element contains the following attributes:
+        A list of Global Accelerator Basic Endpoints.
         """
         return pulumi.get(self, "endpoints")
 
@@ -121,7 +121,7 @@ class GetBasicEndpointsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Global Accelerator Basic Endpoint names.
+        (List) A list of Global Accelerator Basic Endpoint names.
         """
         return pulumi.get(self, "names")
 
@@ -134,7 +134,7 @@ class GetBasicEndpointsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the Basic Endpoint.
+        (String) The status of the Basic Endpoint.
         """
         return pulumi.get(self, "status")
 
@@ -196,7 +196,7 @@ def get_basic_endpoints(endpoint_group_id: Optional[_builtins.str] = None,
     :param _builtins.str name: The name of the Basic Endpoint.
     :param _builtins.str name_regex: A regex string to filter results by Global Accelerator Basic Endpoints name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str status: The status of the Global Accelerator Basic Endpoint. Valid Value: `init`, `active`, `updating`, `binding`, `unbinding`, `deleting`, `bound`.
+    :param _builtins.str status: The status of the Global Accelerator Basic Endpoint. Valid Value: `init`, `active`, `updating`, `binding`, `unbinding`, `deleting`, `bound`. Valid values: `init`, `active`, `updating`, `binding`, `unbinding`, `deleting`, `bound`.
     """
     __args__ = dict()
     __args__['endpointGroupId'] = endpoint_group_id
@@ -260,7 +260,7 @@ def get_basic_endpoints_output(endpoint_group_id: pulumi.Input[Optional[_builtin
     :param _builtins.str name: The name of the Basic Endpoint.
     :param _builtins.str name_regex: A regex string to filter results by Global Accelerator Basic Endpoints name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str status: The status of the Global Accelerator Basic Endpoint. Valid Value: `init`, `active`, `updating`, `binding`, `unbinding`, `deleting`, `bound`.
+    :param _builtins.str status: The status of the Global Accelerator Basic Endpoint. Valid Value: `init`, `active`, `updating`, `binding`, `unbinding`, `deleting`, `bound`. Valid values: `init`, `active`, `updating`, `binding`, `unbinding`, `deleting`, `bound`.
     """
     __args__ = dict()
     __args__['endpointGroupId'] = endpoint_group_id

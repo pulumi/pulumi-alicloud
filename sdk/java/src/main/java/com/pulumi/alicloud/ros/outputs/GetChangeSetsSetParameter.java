@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetChangeSetsSetParameter {
     /**
-     * @return The parameters.
+     * @return (String) The parameters.
      * 
      */
     private String parameterKey;
     /**
-     * @return The parameters.
+     * @return (String) The parameters.
      * 
      */
     private String parameterValue;
 
     private GetChangeSetsSetParameter() {}
     /**
-     * @return The parameters.
+     * @return (String) The parameters.
      * 
      */
     public String parameterKey() {
         return this.parameterKey;
     }
     /**
-     * @return The parameters.
+     * @return (String) The parameters.
      * 
      */
     public String parameterValue() {

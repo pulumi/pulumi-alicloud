@@ -52,23 +52,23 @@ class OssExportArgs:
         :param pulumi.Input[_builtins.str] bucket: The name of the oss bucket.
         :param pulumi.Input[_builtins.int] buffer_interval: How often is it delivered every interval.
         :param pulumi.Input[_builtins.int] buffer_size: Automatically control the creation interval of delivery tasks and set the upper limit of an OSS object size (calculated in uncompressed), unit: `MB`.
-        :param pulumi.Input[_builtins.str] content_type: Storage format, only supports three types: `json`, `parquet`, `orc`, `csv`.
+        :param pulumi.Input[_builtins.str] content_type: Storage format, only supports three types: `json`, `parquet`, `orc`, `csv`. Valid values: `json`, `parquet`, `csv`, `orc`.
                **According to the different format, please select the following parameters**
         :param pulumi.Input[_builtins.str] export_name: Delivery configuration name, it can only contain lowercase letters, numbers, dashes `-` and underscores `_`. It must start and end with lowercase letters or numbers, and the name must be 2 to 128 characters long.
         :param pulumi.Input[_builtins.str] logstore_name: The name of the log logstore.
         :param pulumi.Input[_builtins.str] path_format: The OSS Bucket directory is dynamically generated according to the creation time of the export task, it cannot start with a forward slash `/`, the default value is `%Y/%m/%d/%H/%M`.
         :param pulumi.Input[_builtins.str] project_name: The name of the log project. It is the only in one Alicloud account.
         :param pulumi.Input[_builtins.str] time_zone: This time zone that is used to format the time, `+0800` e.g.
-        :param pulumi.Input[_builtins.str] compress_type: OSS data storage compression method, support: `none`, `snappy`, `zstd`, `gzip`. Among them, none means that the original data is not compressed, and snappy means that the data is compressed using the snappy algorithm, which can reduce the storage space usage of the `OSS Bucket`.
-        :param pulumi.Input[Sequence[pulumi.Input['OssExportConfigColumnArgs']]] config_columns: Configure columns when `content_type` is `parquet` or `orc`.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] csv_config_columns: Field configuration in csv content_type.
-        :param pulumi.Input[_builtins.str] csv_config_delimiter: Separator configuration in csv content_type.
-        :param pulumi.Input[_builtins.str] csv_config_escape: escape in csv content_type.
+        :param pulumi.Input[_builtins.str] compress_type: OSS data storage compression method, support: `none`, `snappy`, `zstd`, `gzip`. Among them, none means that the original data is not compressed, and snappy means that the data is compressed using the snappy algorithm, which can reduce the storage space usage of the `OSS Bucket`. Valid values: `none`, `zstd`, `gzip`, `snappy`.
+        :param pulumi.Input[Sequence[pulumi.Input['OssExportConfigColumnArgs']]] config_columns: Configure columns when `content_type` is `parquet` or `orc`. See `config_columns` below.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] csv_config_columns: Field configuration in csv `content_type`.
+        :param pulumi.Input[_builtins.str] csv_config_delimiter: Separator configuration in csv `content_type`.
+        :param pulumi.Input[_builtins.str] csv_config_escape: The escape character in csv `content_type`, used to escape the `csv_config_quote` character when it occurs inside a quoted field. This argument exists only in the old OSS export interface. The new interface used by `sls.OssExportSink` has no escape field in the csv contentDetail, where `quote` is used to specify the custom escape character.
         :param pulumi.Input[_builtins.bool] csv_config_header: Indicates whether to write the field name to the CSV file, the default value is `false`.
-        :param pulumi.Input[_builtins.str] csv_config_linefeed: lineFeed in csv content_type.
-        :param pulumi.Input[_builtins.str] csv_config_null: Invalid field content in csv content_type.
-        :param pulumi.Input[_builtins.str] csv_config_quote: Escape character in csv content_type.
-        :param pulumi.Input[_builtins.str] display_name: The display name for oss export.
+        :param pulumi.Input[_builtins.str] csv_config_linefeed: The line feed character in csv `content_type`. The provider sends an empty string when this argument is omitted, and the server treats the empty string as a valid value instead of applying the `\\n` default. Set `csv_config_linefeed = "\\n"` explicitly if a newline is required.
+        :param pulumi.Input[_builtins.str] csv_config_null: Invalid field content in csv `content_type`.
+        :param pulumi.Input[_builtins.str] csv_config_quote: The quote character in csv `content_type`, used to enclose fields that contain the `csv_config_delimiter` or other special characters.
+        :param pulumi.Input[_builtins.str] display_name: The display name for oss export. Note: although this argument is marked as Optional in the schema, it is required on the server side. The SLS OSS export API rejects the delivery job if no display name is specified, so we recommend that you always set `display_name` explicitly. The corresponding `display_name` argument of the new resource `sls.OssExportSink` is declared as Required.
         :param pulumi.Input[_builtins.int] from_time: The log from when to export to oss.
         :param pulumi.Input[_builtins.bool] json_enable_tag: Whether to deliver the label when `content_type` = `json`.
         :param pulumi.Input[_builtins.str] log_read_role_arn: Used for logstore reading, the role should have log read policy, such as `acs:ram::13234:role/logrole`, if `log_read_role_arn` is not set, `role_arn` is used to read logstore.
@@ -158,7 +158,7 @@ class OssExportArgs:
     @pulumi.getter(name="contentType")
     def content_type(self) -> pulumi.Input[_builtins.str]:
         """
-        Storage format, only supports three types: `json`, `parquet`, `orc`, `csv`.
+        Storage format, only supports three types: `json`, `parquet`, `orc`, `csv`. Valid values: `json`, `parquet`, `csv`, `orc`.
         **According to the different format, please select the following parameters**
         """
         return pulumi.get(self, "content_type")
@@ -231,7 +231,7 @@ class OssExportArgs:
     @pulumi.getter(name="compressType")
     def compress_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        OSS data storage compression method, support: `none`, `snappy`, `zstd`, `gzip`. Among them, none means that the original data is not compressed, and snappy means that the data is compressed using the snappy algorithm, which can reduce the storage space usage of the `OSS Bucket`.
+        OSS data storage compression method, support: `none`, `snappy`, `zstd`, `gzip`. Among them, none means that the original data is not compressed, and snappy means that the data is compressed using the snappy algorithm, which can reduce the storage space usage of the `OSS Bucket`. Valid values: `none`, `zstd`, `gzip`, `snappy`.
         """
         return pulumi.get(self, "compress_type")
 
@@ -243,7 +243,7 @@ class OssExportArgs:
     @pulumi.getter(name="configColumns")
     def config_columns(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['OssExportConfigColumnArgs']]]]:
         """
-        Configure columns when `content_type` is `parquet` or `orc`.
+        Configure columns when `content_type` is `parquet` or `orc`. See `config_columns` below.
         """
         return pulumi.get(self, "config_columns")
 
@@ -255,7 +255,7 @@ class OssExportArgs:
     @pulumi.getter(name="csvConfigColumns")
     def csv_config_columns(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Field configuration in csv content_type.
+        Field configuration in csv `content_type`.
         """
         return pulumi.get(self, "csv_config_columns")
 
@@ -267,7 +267,7 @@ class OssExportArgs:
     @pulumi.getter(name="csvConfigDelimiter")
     def csv_config_delimiter(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Separator configuration in csv content_type.
+        Separator configuration in csv `content_type`.
         """
         return pulumi.get(self, "csv_config_delimiter")
 
@@ -279,7 +279,7 @@ class OssExportArgs:
     @pulumi.getter(name="csvConfigEscape")
     def csv_config_escape(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        escape in csv content_type.
+        The escape character in csv `content_type`, used to escape the `csv_config_quote` character when it occurs inside a quoted field. This argument exists only in the old OSS export interface. The new interface used by `sls.OssExportSink` has no escape field in the csv contentDetail, where `quote` is used to specify the custom escape character.
         """
         return pulumi.get(self, "csv_config_escape")
 
@@ -303,7 +303,7 @@ class OssExportArgs:
     @pulumi.getter(name="csvConfigLinefeed")
     def csv_config_linefeed(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        lineFeed in csv content_type.
+        The line feed character in csv `content_type`. The provider sends an empty string when this argument is omitted, and the server treats the empty string as a valid value instead of applying the `\\n` default. Set `csv_config_linefeed = "\\n"` explicitly if a newline is required.
         """
         return pulumi.get(self, "csv_config_linefeed")
 
@@ -315,7 +315,7 @@ class OssExportArgs:
     @pulumi.getter(name="csvConfigNull")
     def csv_config_null(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Invalid field content in csv content_type.
+        Invalid field content in csv `content_type`.
         """
         return pulumi.get(self, "csv_config_null")
 
@@ -327,7 +327,7 @@ class OssExportArgs:
     @pulumi.getter(name="csvConfigQuote")
     def csv_config_quote(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Escape character in csv content_type.
+        The quote character in csv `content_type`, used to enclose fields that contain the `csv_config_delimiter` or other special characters.
         """
         return pulumi.get(self, "csv_config_quote")
 
@@ -339,7 +339,7 @@ class OssExportArgs:
     @pulumi.getter(name="displayName")
     def display_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The display name for oss export.
+        The display name for oss export. Note: although this argument is marked as Optional in the schema, it is required on the server side. The SLS OSS export API rejects the delivery job if no display name is specified, so we recommend that you always set `display_name` explicitly. The corresponding `display_name` argument of the new resource `sls.OssExportSink` is declared as Required.
         """
         return pulumi.get(self, "display_name")
 
@@ -454,18 +454,18 @@ class _OssExportState:
         :param pulumi.Input[_builtins.str] bucket: The name of the oss bucket.
         :param pulumi.Input[_builtins.int] buffer_interval: How often is it delivered every interval.
         :param pulumi.Input[_builtins.int] buffer_size: Automatically control the creation interval of delivery tasks and set the upper limit of an OSS object size (calculated in uncompressed), unit: `MB`.
-        :param pulumi.Input[_builtins.str] compress_type: OSS data storage compression method, support: `none`, `snappy`, `zstd`, `gzip`. Among them, none means that the original data is not compressed, and snappy means that the data is compressed using the snappy algorithm, which can reduce the storage space usage of the `OSS Bucket`.
-        :param pulumi.Input[Sequence[pulumi.Input['OssExportConfigColumnArgs']]] config_columns: Configure columns when `content_type` is `parquet` or `orc`.
-        :param pulumi.Input[_builtins.str] content_type: Storage format, only supports three types: `json`, `parquet`, `orc`, `csv`.
+        :param pulumi.Input[_builtins.str] compress_type: OSS data storage compression method, support: `none`, `snappy`, `zstd`, `gzip`. Among them, none means that the original data is not compressed, and snappy means that the data is compressed using the snappy algorithm, which can reduce the storage space usage of the `OSS Bucket`. Valid values: `none`, `zstd`, `gzip`, `snappy`.
+        :param pulumi.Input[Sequence[pulumi.Input['OssExportConfigColumnArgs']]] config_columns: Configure columns when `content_type` is `parquet` or `orc`. See `config_columns` below.
+        :param pulumi.Input[_builtins.str] content_type: Storage format, only supports three types: `json`, `parquet`, `orc`, `csv`. Valid values: `json`, `parquet`, `csv`, `orc`.
                **According to the different format, please select the following parameters**
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] csv_config_columns: Field configuration in csv content_type.
-        :param pulumi.Input[_builtins.str] csv_config_delimiter: Separator configuration in csv content_type.
-        :param pulumi.Input[_builtins.str] csv_config_escape: escape in csv content_type.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] csv_config_columns: Field configuration in csv `content_type`.
+        :param pulumi.Input[_builtins.str] csv_config_delimiter: Separator configuration in csv `content_type`.
+        :param pulumi.Input[_builtins.str] csv_config_escape: The escape character in csv `content_type`, used to escape the `csv_config_quote` character when it occurs inside a quoted field. This argument exists only in the old OSS export interface. The new interface used by `sls.OssExportSink` has no escape field in the csv contentDetail, where `quote` is used to specify the custom escape character.
         :param pulumi.Input[_builtins.bool] csv_config_header: Indicates whether to write the field name to the CSV file, the default value is `false`.
-        :param pulumi.Input[_builtins.str] csv_config_linefeed: lineFeed in csv content_type.
-        :param pulumi.Input[_builtins.str] csv_config_null: Invalid field content in csv content_type.
-        :param pulumi.Input[_builtins.str] csv_config_quote: Escape character in csv content_type.
-        :param pulumi.Input[_builtins.str] display_name: The display name for oss export.
+        :param pulumi.Input[_builtins.str] csv_config_linefeed: The line feed character in csv `content_type`. The provider sends an empty string when this argument is omitted, and the server treats the empty string as a valid value instead of applying the `\\n` default. Set `csv_config_linefeed = "\\n"` explicitly if a newline is required.
+        :param pulumi.Input[_builtins.str] csv_config_null: Invalid field content in csv `content_type`.
+        :param pulumi.Input[_builtins.str] csv_config_quote: The quote character in csv `content_type`, used to enclose fields that contain the `csv_config_delimiter` or other special characters.
+        :param pulumi.Input[_builtins.str] display_name: The display name for oss export. Note: although this argument is marked as Optional in the schema, it is required on the server side. The SLS OSS export API rejects the delivery job if no display name is specified, so we recommend that you always set `display_name` explicitly. The corresponding `display_name` argument of the new resource `sls.OssExportSink` is declared as Required.
         :param pulumi.Input[_builtins.str] export_name: Delivery configuration name, it can only contain lowercase letters, numbers, dashes `-` and underscores `_`. It must start and end with lowercase letters or numbers, and the name must be 2 to 128 characters long.
         :param pulumi.Input[_builtins.int] from_time: The log from when to export to oss.
         :param pulumi.Input[_builtins.bool] json_enable_tag: Whether to deliver the label when `content_type` = `json`.
@@ -569,7 +569,7 @@ class _OssExportState:
     @pulumi.getter(name="compressType")
     def compress_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        OSS data storage compression method, support: `none`, `snappy`, `zstd`, `gzip`. Among them, none means that the original data is not compressed, and snappy means that the data is compressed using the snappy algorithm, which can reduce the storage space usage of the `OSS Bucket`.
+        OSS data storage compression method, support: `none`, `snappy`, `zstd`, `gzip`. Among them, none means that the original data is not compressed, and snappy means that the data is compressed using the snappy algorithm, which can reduce the storage space usage of the `OSS Bucket`. Valid values: `none`, `zstd`, `gzip`, `snappy`.
         """
         return pulumi.get(self, "compress_type")
 
@@ -581,7 +581,7 @@ class _OssExportState:
     @pulumi.getter(name="configColumns")
     def config_columns(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['OssExportConfigColumnArgs']]]]:
         """
-        Configure columns when `content_type` is `parquet` or `orc`.
+        Configure columns when `content_type` is `parquet` or `orc`. See `config_columns` below.
         """
         return pulumi.get(self, "config_columns")
 
@@ -593,7 +593,7 @@ class _OssExportState:
     @pulumi.getter(name="contentType")
     def content_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Storage format, only supports three types: `json`, `parquet`, `orc`, `csv`.
+        Storage format, only supports three types: `json`, `parquet`, `orc`, `csv`. Valid values: `json`, `parquet`, `csv`, `orc`.
         **According to the different format, please select the following parameters**
         """
         return pulumi.get(self, "content_type")
@@ -606,7 +606,7 @@ class _OssExportState:
     @pulumi.getter(name="csvConfigColumns")
     def csv_config_columns(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Field configuration in csv content_type.
+        Field configuration in csv `content_type`.
         """
         return pulumi.get(self, "csv_config_columns")
 
@@ -618,7 +618,7 @@ class _OssExportState:
     @pulumi.getter(name="csvConfigDelimiter")
     def csv_config_delimiter(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Separator configuration in csv content_type.
+        Separator configuration in csv `content_type`.
         """
         return pulumi.get(self, "csv_config_delimiter")
 
@@ -630,7 +630,7 @@ class _OssExportState:
     @pulumi.getter(name="csvConfigEscape")
     def csv_config_escape(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        escape in csv content_type.
+        The escape character in csv `content_type`, used to escape the `csv_config_quote` character when it occurs inside a quoted field. This argument exists only in the old OSS export interface. The new interface used by `sls.OssExportSink` has no escape field in the csv contentDetail, where `quote` is used to specify the custom escape character.
         """
         return pulumi.get(self, "csv_config_escape")
 
@@ -654,7 +654,7 @@ class _OssExportState:
     @pulumi.getter(name="csvConfigLinefeed")
     def csv_config_linefeed(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        lineFeed in csv content_type.
+        The line feed character in csv `content_type`. The provider sends an empty string when this argument is omitted, and the server treats the empty string as a valid value instead of applying the `\\n` default. Set `csv_config_linefeed = "\\n"` explicitly if a newline is required.
         """
         return pulumi.get(self, "csv_config_linefeed")
 
@@ -666,7 +666,7 @@ class _OssExportState:
     @pulumi.getter(name="csvConfigNull")
     def csv_config_null(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Invalid field content in csv content_type.
+        Invalid field content in csv `content_type`.
         """
         return pulumi.get(self, "csv_config_null")
 
@@ -678,7 +678,7 @@ class _OssExportState:
     @pulumi.getter(name="csvConfigQuote")
     def csv_config_quote(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Escape character in csv content_type.
+        The quote character in csv `content_type`, used to enclose fields that contain the `csv_config_delimiter` or other special characters.
         """
         return pulumi.get(self, "csv_config_quote")
 
@@ -690,7 +690,7 @@ class _OssExportState:
     @pulumi.getter(name="displayName")
     def display_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The display name for oss export.
+        The display name for oss export. Note: although this argument is marked as Optional in the schema, it is required on the server side. The SLS OSS export API rejects the delivery job if no display name is specified, so we recommend that you always set `display_name` explicitly. The corresponding `display_name` argument of the new resource `sls.OssExportSink` is declared as Required.
         """
         return pulumi.get(self, "display_name")
 
@@ -933,18 +933,18 @@ class OssExport(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] bucket: The name of the oss bucket.
         :param pulumi.Input[_builtins.int] buffer_interval: How often is it delivered every interval.
         :param pulumi.Input[_builtins.int] buffer_size: Automatically control the creation interval of delivery tasks and set the upper limit of an OSS object size (calculated in uncompressed), unit: `MB`.
-        :param pulumi.Input[_builtins.str] compress_type: OSS data storage compression method, support: `none`, `snappy`, `zstd`, `gzip`. Among them, none means that the original data is not compressed, and snappy means that the data is compressed using the snappy algorithm, which can reduce the storage space usage of the `OSS Bucket`.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['OssExportConfigColumnArgs', 'OssExportConfigColumnArgsDict', 'outputs.OssExportConfigColumn']]]] config_columns: Configure columns when `content_type` is `parquet` or `orc`.
-        :param pulumi.Input[_builtins.str] content_type: Storage format, only supports three types: `json`, `parquet`, `orc`, `csv`.
+        :param pulumi.Input[_builtins.str] compress_type: OSS data storage compression method, support: `none`, `snappy`, `zstd`, `gzip`. Among them, none means that the original data is not compressed, and snappy means that the data is compressed using the snappy algorithm, which can reduce the storage space usage of the `OSS Bucket`. Valid values: `none`, `zstd`, `gzip`, `snappy`.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['OssExportConfigColumnArgs', 'OssExportConfigColumnArgsDict', 'outputs.OssExportConfigColumn']]]] config_columns: Configure columns when `content_type` is `parquet` or `orc`. See `config_columns` below.
+        :param pulumi.Input[_builtins.str] content_type: Storage format, only supports three types: `json`, `parquet`, `orc`, `csv`. Valid values: `json`, `parquet`, `csv`, `orc`.
                **According to the different format, please select the following parameters**
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] csv_config_columns: Field configuration in csv content_type.
-        :param pulumi.Input[_builtins.str] csv_config_delimiter: Separator configuration in csv content_type.
-        :param pulumi.Input[_builtins.str] csv_config_escape: escape in csv content_type.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] csv_config_columns: Field configuration in csv `content_type`.
+        :param pulumi.Input[_builtins.str] csv_config_delimiter: Separator configuration in csv `content_type`.
+        :param pulumi.Input[_builtins.str] csv_config_escape: The escape character in csv `content_type`, used to escape the `csv_config_quote` character when it occurs inside a quoted field. This argument exists only in the old OSS export interface. The new interface used by `sls.OssExportSink` has no escape field in the csv contentDetail, where `quote` is used to specify the custom escape character.
         :param pulumi.Input[_builtins.bool] csv_config_header: Indicates whether to write the field name to the CSV file, the default value is `false`.
-        :param pulumi.Input[_builtins.str] csv_config_linefeed: lineFeed in csv content_type.
-        :param pulumi.Input[_builtins.str] csv_config_null: Invalid field content in csv content_type.
-        :param pulumi.Input[_builtins.str] csv_config_quote: Escape character in csv content_type.
-        :param pulumi.Input[_builtins.str] display_name: The display name for oss export.
+        :param pulumi.Input[_builtins.str] csv_config_linefeed: The line feed character in csv `content_type`. The provider sends an empty string when this argument is omitted, and the server treats the empty string as a valid value instead of applying the `\\n` default. Set `csv_config_linefeed = "\\n"` explicitly if a newline is required.
+        :param pulumi.Input[_builtins.str] csv_config_null: Invalid field content in csv `content_type`.
+        :param pulumi.Input[_builtins.str] csv_config_quote: The quote character in csv `content_type`, used to enclose fields that contain the `csv_config_delimiter` or other special characters.
+        :param pulumi.Input[_builtins.str] display_name: The display name for oss export. Note: although this argument is marked as Optional in the schema, it is required on the server side. The SLS OSS export API rejects the delivery job if no display name is specified, so we recommend that you always set `display_name` explicitly. The corresponding `display_name` argument of the new resource `sls.OssExportSink` is declared as Required.
         :param pulumi.Input[_builtins.str] export_name: Delivery configuration name, it can only contain lowercase letters, numbers, dashes `-` and underscores `_`. It must start and end with lowercase letters or numbers, and the name must be 2 to 128 characters long.
         :param pulumi.Input[_builtins.int] from_time: The log from when to export to oss.
         :param pulumi.Input[_builtins.bool] json_enable_tag: Whether to deliver the label when `content_type` = `json`.
@@ -1165,18 +1165,18 @@ class OssExport(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] bucket: The name of the oss bucket.
         :param pulumi.Input[_builtins.int] buffer_interval: How often is it delivered every interval.
         :param pulumi.Input[_builtins.int] buffer_size: Automatically control the creation interval of delivery tasks and set the upper limit of an OSS object size (calculated in uncompressed), unit: `MB`.
-        :param pulumi.Input[_builtins.str] compress_type: OSS data storage compression method, support: `none`, `snappy`, `zstd`, `gzip`. Among them, none means that the original data is not compressed, and snappy means that the data is compressed using the snappy algorithm, which can reduce the storage space usage of the `OSS Bucket`.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['OssExportConfigColumnArgs', 'OssExportConfigColumnArgsDict', 'outputs.OssExportConfigColumn']]]] config_columns: Configure columns when `content_type` is `parquet` or `orc`.
-        :param pulumi.Input[_builtins.str] content_type: Storage format, only supports three types: `json`, `parquet`, `orc`, `csv`.
+        :param pulumi.Input[_builtins.str] compress_type: OSS data storage compression method, support: `none`, `snappy`, `zstd`, `gzip`. Among them, none means that the original data is not compressed, and snappy means that the data is compressed using the snappy algorithm, which can reduce the storage space usage of the `OSS Bucket`. Valid values: `none`, `zstd`, `gzip`, `snappy`.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['OssExportConfigColumnArgs', 'OssExportConfigColumnArgsDict', 'outputs.OssExportConfigColumn']]]] config_columns: Configure columns when `content_type` is `parquet` or `orc`. See `config_columns` below.
+        :param pulumi.Input[_builtins.str] content_type: Storage format, only supports three types: `json`, `parquet`, `orc`, `csv`. Valid values: `json`, `parquet`, `csv`, `orc`.
                **According to the different format, please select the following parameters**
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] csv_config_columns: Field configuration in csv content_type.
-        :param pulumi.Input[_builtins.str] csv_config_delimiter: Separator configuration in csv content_type.
-        :param pulumi.Input[_builtins.str] csv_config_escape: escape in csv content_type.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] csv_config_columns: Field configuration in csv `content_type`.
+        :param pulumi.Input[_builtins.str] csv_config_delimiter: Separator configuration in csv `content_type`.
+        :param pulumi.Input[_builtins.str] csv_config_escape: The escape character in csv `content_type`, used to escape the `csv_config_quote` character when it occurs inside a quoted field. This argument exists only in the old OSS export interface. The new interface used by `sls.OssExportSink` has no escape field in the csv contentDetail, where `quote` is used to specify the custom escape character.
         :param pulumi.Input[_builtins.bool] csv_config_header: Indicates whether to write the field name to the CSV file, the default value is `false`.
-        :param pulumi.Input[_builtins.str] csv_config_linefeed: lineFeed in csv content_type.
-        :param pulumi.Input[_builtins.str] csv_config_null: Invalid field content in csv content_type.
-        :param pulumi.Input[_builtins.str] csv_config_quote: Escape character in csv content_type.
-        :param pulumi.Input[_builtins.str] display_name: The display name for oss export.
+        :param pulumi.Input[_builtins.str] csv_config_linefeed: The line feed character in csv `content_type`. The provider sends an empty string when this argument is omitted, and the server treats the empty string as a valid value instead of applying the `\\n` default. Set `csv_config_linefeed = "\\n"` explicitly if a newline is required.
+        :param pulumi.Input[_builtins.str] csv_config_null: Invalid field content in csv `content_type`.
+        :param pulumi.Input[_builtins.str] csv_config_quote: The quote character in csv `content_type`, used to enclose fields that contain the `csv_config_delimiter` or other special characters.
+        :param pulumi.Input[_builtins.str] display_name: The display name for oss export. Note: although this argument is marked as Optional in the schema, it is required on the server side. The SLS OSS export API rejects the delivery job if no display name is specified, so we recommend that you always set `display_name` explicitly. The corresponding `display_name` argument of the new resource `sls.OssExportSink` is declared as Required.
         :param pulumi.Input[_builtins.str] export_name: Delivery configuration name, it can only contain lowercase letters, numbers, dashes `-` and underscores `_`. It must start and end with lowercase letters or numbers, and the name must be 2 to 128 characters long.
         :param pulumi.Input[_builtins.int] from_time: The log from when to export to oss.
         :param pulumi.Input[_builtins.bool] json_enable_tag: Whether to deliver the label when `content_type` = `json`.
@@ -1304,7 +1304,7 @@ class OssExport(pulumi.CustomResource):
     @pulumi.getter(name="compressType")
     def compress_type(self) -> pulumi.Output[_builtins.str]:
         """
-        OSS data storage compression method, support: `none`, `snappy`, `zstd`, `gzip`. Among them, none means that the original data is not compressed, and snappy means that the data is compressed using the snappy algorithm, which can reduce the storage space usage of the `OSS Bucket`.
+        OSS data storage compression method, support: `none`, `snappy`, `zstd`, `gzip`. Among them, none means that the original data is not compressed, and snappy means that the data is compressed using the snappy algorithm, which can reduce the storage space usage of the `OSS Bucket`. Valid values: `none`, `zstd`, `gzip`, `snappy`.
         """
         return pulumi.get(self, "compress_type")
 
@@ -1312,7 +1312,7 @@ class OssExport(pulumi.CustomResource):
     @pulumi.getter(name="configColumns")
     def config_columns(self) -> pulumi.Output[Optional[Sequence['outputs.OssExportConfigColumn']]]:
         """
-        Configure columns when `content_type` is `parquet` or `orc`.
+        Configure columns when `content_type` is `parquet` or `orc`. See `config_columns` below.
         """
         return pulumi.get(self, "config_columns")
 
@@ -1320,7 +1320,7 @@ class OssExport(pulumi.CustomResource):
     @pulumi.getter(name="contentType")
     def content_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Storage format, only supports three types: `json`, `parquet`, `orc`, `csv`.
+        Storage format, only supports three types: `json`, `parquet`, `orc`, `csv`. Valid values: `json`, `parquet`, `csv`, `orc`.
         **According to the different format, please select the following parameters**
         """
         return pulumi.get(self, "content_type")
@@ -1329,7 +1329,7 @@ class OssExport(pulumi.CustomResource):
     @pulumi.getter(name="csvConfigColumns")
     def csv_config_columns(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
         """
-        Field configuration in csv content_type.
+        Field configuration in csv `content_type`.
         """
         return pulumi.get(self, "csv_config_columns")
 
@@ -1337,7 +1337,7 @@ class OssExport(pulumi.CustomResource):
     @pulumi.getter(name="csvConfigDelimiter")
     def csv_config_delimiter(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Separator configuration in csv content_type.
+        Separator configuration in csv `content_type`.
         """
         return pulumi.get(self, "csv_config_delimiter")
 
@@ -1345,7 +1345,7 @@ class OssExport(pulumi.CustomResource):
     @pulumi.getter(name="csvConfigEscape")
     def csv_config_escape(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        escape in csv content_type.
+        The escape character in csv `content_type`, used to escape the `csv_config_quote` character when it occurs inside a quoted field. This argument exists only in the old OSS export interface. The new interface used by `sls.OssExportSink` has no escape field in the csv contentDetail, where `quote` is used to specify the custom escape character.
         """
         return pulumi.get(self, "csv_config_escape")
 
@@ -1361,7 +1361,7 @@ class OssExport(pulumi.CustomResource):
     @pulumi.getter(name="csvConfigLinefeed")
     def csv_config_linefeed(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        lineFeed in csv content_type.
+        The line feed character in csv `content_type`. The provider sends an empty string when this argument is omitted, and the server treats the empty string as a valid value instead of applying the `\\n` default. Set `csv_config_linefeed = "\\n"` explicitly if a newline is required.
         """
         return pulumi.get(self, "csv_config_linefeed")
 
@@ -1369,7 +1369,7 @@ class OssExport(pulumi.CustomResource):
     @pulumi.getter(name="csvConfigNull")
     def csv_config_null(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Invalid field content in csv content_type.
+        Invalid field content in csv `content_type`.
         """
         return pulumi.get(self, "csv_config_null")
 
@@ -1377,7 +1377,7 @@ class OssExport(pulumi.CustomResource):
     @pulumi.getter(name="csvConfigQuote")
     def csv_config_quote(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Escape character in csv content_type.
+        The quote character in csv `content_type`, used to enclose fields that contain the `csv_config_delimiter` or other special characters.
         """
         return pulumi.get(self, "csv_config_quote")
 
@@ -1385,7 +1385,7 @@ class OssExport(pulumi.CustomResource):
     @pulumi.getter(name="displayName")
     def display_name(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The display name for oss export.
+        The display name for oss export. Note: although this argument is marked as Optional in the schema, it is required on the server side. The SLS OSS export API rejects the delivery job if no display name is specified, so we recommend that you always set `display_name` explicitly. The corresponding `display_name` argument of the new resource `sls.OssExportSink` is declared as Required.
         """
         return pulumi.get(self, "display_name")
 

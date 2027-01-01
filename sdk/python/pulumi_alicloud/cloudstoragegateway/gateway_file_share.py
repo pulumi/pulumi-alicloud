@@ -59,35 +59,61 @@ class GatewayFileShareArgs:
         :param pulumi.Input[_builtins.str] gateway_id: The ID of the gateway.
         :param pulumi.Input[_builtins.str] local_path: The cache disk inside the device name.
         :param pulumi.Input[_builtins.str] oss_bucket_name: The name of the OSS Bucket.
-        :param pulumi.Input[_builtins.str] oss_endpoint: The gateway file share corresponds to the Object Storage SERVICE (OSS), Bucket Endpoint. **NOTE:** distinguish between intranet and internet Endpoint. We recommend that if the OSS Bucket and the gateway is in the same Region is use the RDS intranet IP Endpoint: `oss-cn-hangzhou-internal.aliyuncs.com`.
+        :param pulumi.Input[_builtins.str] oss_endpoint: The gateway file share corresponds to the Object Storage SERVICE (OSS), Bucket Endpoint.
+               
+               > **NOTE:** distinguish between intranet and internet Endpoint. We recommend that if the OSS Bucket and the gateway is in the same Region is use the RDS intranet IP Endpoint: `oss-cn-hangzhou-internal.aliyuncs.com`.
         :param pulumi.Input[_builtins.str] protocol: Share types. Valid values: `SMB`, `NFS`.
-        :param pulumi.Input[_builtins.bool] access_based_enumeration: Whether to enable Windows ABE, the prime minister, need windowsAcl parameter is set to true in the entry into force of. Default value: `false`. **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version >= 1.0.45 above support.
-        :param pulumi.Input[_builtins.int] backend_limit: The Max upload speed of the gateway file share. Unit: `MB/s`, 0 means unlimited. Value range: `0` ~ `1280`. Default value: `0`. **NOTE:** at the same time if you have to limit the maximum write speed, maximum upload speed is no less than the maximum write speed.
+        :param pulumi.Input[_builtins.bool] access_based_enumeration: Whether to enable Windows ABE, the prime minister, need windowsAcl parameter is set to true in the entry into force of. Default value: `false`.
+               
+               > **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version >= 1.0.45 above support.
+        :param pulumi.Input[_builtins.int] backend_limit: The Max upload speed of the gateway file share. Unit: `MB/s`, 0 means unlimited. Value range: `0` ~ `1280`. Default value: `0`.
+               
+               > **NOTE:** at the same time if you have to limit the maximum write speed, maximum upload speed is no less than the maximum write speed.
         :param pulumi.Input[_builtins.bool] browsable: The whether browsable of the gateway file share (that is, in the network neighborhood of whether you can find). The attribute is valid when the attribute `protocol` is `SMB`. Default value: `true`.
         :param pulumi.Input[_builtins.bool] bypass_cache_read: Direct reading OSS of the gateway file share.
         :param pulumi.Input[_builtins.str] cache_mode: The set up gateway file share cache mode. Valid values: `Cache` or `Sync`. `Cache`: cached mode. `Sync`: replication mode are available. Default value: `Cache`.
         :param pulumi.Input[_builtins.bool] direct_io: File sharing Whether to enable DirectIO (direct I/O mode for data transmission). Default value: `false`.
-        :param pulumi.Input[_builtins.int] download_limit: The maximum download speed of the gateway file share. Unit: `MB/s`. `0` means unlimited. Value range: `0` ~ `1280`. **NOTE:** only in copy mode and enable download file data can be set. only when the shared opens the reverse synchronization or acceded to by the speed synchronization Group when, this parameter will not take effect. Gateway version >= 1.3.0 above support.
-        :param pulumi.Input[_builtins.bool] fast_reclaim: The whether to enable Upload optimization of the gateway file share, which is suitable for data pure backup migration scenarios. Default value: `false`. **NOTE:** Gateway version >= 1.0.39 above support.
+        :param pulumi.Input[_builtins.int] download_limit: The maximum download speed of the gateway file share. Unit: `MB/s`. `0` means unlimited. Value range: `0` ~ `1280`.
+               
+               > **NOTE:** only in copy mode and enable download file data can be set. only when the shared opens the reverse synchronization or acceded to by the speed synchronization Group when, this parameter will not take effect. Gateway version >= 1.3.0 above support.
+        :param pulumi.Input[_builtins.bool] fast_reclaim: The whether to enable Upload optimization of the gateway file share, which is suitable for data pure backup migration scenarios. Default value: `false`.
+               
+               > **NOTE:** Gateway version >= 1.0.39 above support.
         :param pulumi.Input[_builtins.int] fe_limit: The maximum write speed of the gateway file share. Unit: `MB/s`, `0` means unlimited. Value range: `0` ~ `1280`. Default value: `0`.
-        :param pulumi.Input[_builtins.bool] ignore_delete: The whether to ignore deleted of the gateway file share. After the opening of the Gateway side delete file or delete cloud (OSS) corresponding to the file. Default value: `false`. **NOTE:** `ignore_delete` and `remote_sync` cannot be enabled simultaneously. Gateway version >= 1.0.40 above support.
+        :param pulumi.Input[_builtins.bool] ignore_delete: The whether to ignore deleted of the gateway file share. After the opening of the Gateway side delete file or delete cloud (OSS) corresponding to the file. Default value: `false`.
+               
+               > **NOTE:** `ignore_delete` and `remote_sync` cannot be enabled simultaneously. Gateway version >= 1.0.40 above support.
         :param pulumi.Input[_builtins.bool] in_place: The whether debris optimization of the gateway file share. Default value: `false`.
-        :param pulumi.Input[_builtins.int] lag_period: The synchronization delay, I.e. gateway local cache sync to Alibaba Cloud Object Storage Service (oss) of the delay time. Unit: `Seconds`. Value range: `5` ~ `120`. Default value: `5`. **NOTE:** Gateway version >= 1.0.40 above support.
-        :param pulumi.Input[_builtins.bool] nfs_v4_optimization: The set up gateway file share NFS protocol, whether to enable NFS v4 optimization improve Mount Upload efficiency. Default value: `false`. **NOTE:** If it is enabled, NFS V3 cannot be mounted. The attribute is valid when the attribute `protocol` is `NFS`. Gateway version >= 1.2.0 above support.
+        :param pulumi.Input[_builtins.int] lag_period: The synchronization delay, I.e. gateway local cache sync to Alibaba Cloud Object Storage Service (oss) of the delay time. Unit: `Seconds`. Value range: `5` ~ `120`. Default value: `5`.
+               
+               > **NOTE:** Gateway version >= 1.0.40 above support.
+        :param pulumi.Input[_builtins.bool] nfs_v4_optimization: The set up gateway file share NFS protocol, whether to enable NFS v4 optimization improve Mount Upload efficiency. Default value: `false`.
+               
+               > **NOTE:** If it is enabled, NFS V3 cannot be mounted. The attribute is valid when the attribute `protocol` is `NFS`. Gateway version >= 1.2.0 above support.
         :param pulumi.Input[_builtins.bool] oss_bucket_ssl: Whether they are using SSL connect to OSS Bucket.
         :param pulumi.Input[_builtins.str] partial_sync_paths: In part mode, the directory path group JSON format.
         :param pulumi.Input[_builtins.str] path_prefix: The subdirectory path under the object storage (OSS) bucket corresponding to the file share. If it is blank, it means the root directory of the bucket.
-        :param pulumi.Input[_builtins.int] polling_interval: The reverse synchronization time intervals of the gateway file share. Value range: `15` ~ `36000`. **NOTE:** in copy mode + reverse synchronization is enabled Download file data, value range: `3600` ~ `36000`.
+        :param pulumi.Input[_builtins.int] polling_interval: The reverse synchronization time intervals of the gateway file share. Value range: `15` ~ `36000`.
+               
+               > **NOTE:** in copy mode + reverse synchronization is enabled Download file data, value range: `3600` ~ `36000`.
         :param pulumi.Input[_builtins.bool] remote_sync: Whether to enable reverse synchronization of the gateway file share. Default value: `false`.
-        :param pulumi.Input[_builtins.bool] remote_sync_download: Copy mode, whether to download the file data. Default value: `false`. **NOTE:** only when the attribute `remote_sync` is `true` or acceded to by the speed synchronization group, this parameter will not take effect.
+        :param pulumi.Input[_builtins.bool] remote_sync_download: Copy mode, whether to download the file data. Default value: `false`.
+               
+               > **NOTE:** only when the attribute `remote_sync` is `true` or acceded to by the speed synchronization group, this parameter will not take effect.
         :param pulumi.Input[_builtins.str] ro_client_list: File sharing NFS read-only client list (IP address or IP address range). Use commas (,) to separate multiple clients.
         :param pulumi.Input[_builtins.str] ro_user_list: The read-only client list. When Protocol for Server Message Block (SMB) to go back to.
         :param pulumi.Input[_builtins.str] rw_client_list: Read and write the client list. When Protocol NFS is returned when the status is.
         :param pulumi.Input[_builtins.str] rw_user_list: Read-write user list. When Protocol for Server Message Block (SMB) to go back to.
-        :param pulumi.Input[_builtins.str] squash: The NFS protocol user mapping of the gateway file share. Valid values: `none`, `root_squash`, `all_squash`, `all_anonymous`. Default value: `none`. **NOTE:** The attribute is valid when the attribute `protocol` is `NFS`.
+        :param pulumi.Input[_builtins.str] squash: The NFS protocol user mapping of the gateway file share. Valid values: `none`, `root_squash`, `all_squash`, `all_anonymous`. Default value: `none`.
+               
+               > **NOTE:** The attribute is valid when the attribute `protocol` is `NFS`.
         :param pulumi.Input[_builtins.bool] support_archive: Whether to support the archive transparent read.
-        :param pulumi.Input[_builtins.bool] transfer_acceleration: The set up gateway file share whether to enable transmission acceleration needs corresponding OSS Bucket enabled transport acceleration. **NOTE:** Gateway version >= 1.3.0 above support.
-        :param pulumi.Input[_builtins.bool] windows_acl: Whether to enable by Windows access list (requires AD domain) the permissions control. Default value: `false`. **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version >= 1.0.45 above support.
+        :param pulumi.Input[_builtins.bool] transfer_acceleration: The set up gateway file share whether to enable transmission acceleration needs corresponding OSS Bucket enabled transport acceleration.
+               
+               > **NOTE:** Gateway version >= 1.3.0 above support.
+        :param pulumi.Input[_builtins.bool] windows_acl: Whether to enable by Windows access list (requires AD domain) the permissions control. Default value: `false`.
+               
+               > **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version >= 1.0.45 above support.
         """
         pulumi.set(__self__, "gateway_file_share_name", gateway_file_share_name)
         pulumi.set(__self__, "gateway_id", gateway_id)
@@ -202,7 +228,9 @@ class GatewayFileShareArgs:
     @pulumi.getter(name="ossEndpoint")
     def oss_endpoint(self) -> pulumi.Input[_builtins.str]:
         """
-        The gateway file share corresponds to the Object Storage SERVICE (OSS), Bucket Endpoint. **NOTE:** distinguish between intranet and internet Endpoint. We recommend that if the OSS Bucket and the gateway is in the same Region is use the RDS intranet IP Endpoint: `oss-cn-hangzhou-internal.aliyuncs.com`.
+        The gateway file share corresponds to the Object Storage SERVICE (OSS), Bucket Endpoint.
+
+        > **NOTE:** distinguish between intranet and internet Endpoint. We recommend that if the OSS Bucket and the gateway is in the same Region is use the RDS intranet IP Endpoint: `oss-cn-hangzhou-internal.aliyuncs.com`.
         """
         return pulumi.get(self, "oss_endpoint")
 
@@ -226,7 +254,9 @@ class GatewayFileShareArgs:
     @pulumi.getter(name="accessBasedEnumeration")
     def access_based_enumeration(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to enable Windows ABE, the prime minister, need windowsAcl parameter is set to true in the entry into force of. Default value: `false`. **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version >= 1.0.45 above support.
+        Whether to enable Windows ABE, the prime minister, need windowsAcl parameter is set to true in the entry into force of. Default value: `false`.
+
+        > **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version >= 1.0.45 above support.
         """
         return pulumi.get(self, "access_based_enumeration")
 
@@ -238,7 +268,9 @@ class GatewayFileShareArgs:
     @pulumi.getter(name="backendLimit")
     def backend_limit(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The Max upload speed of the gateway file share. Unit: `MB/s`, 0 means unlimited. Value range: `0` ~ `1280`. Default value: `0`. **NOTE:** at the same time if you have to limit the maximum write speed, maximum upload speed is no less than the maximum write speed.
+        The Max upload speed of the gateway file share. Unit: `MB/s`, 0 means unlimited. Value range: `0` ~ `1280`. Default value: `0`.
+
+        > **NOTE:** at the same time if you have to limit the maximum write speed, maximum upload speed is no less than the maximum write speed.
         """
         return pulumi.get(self, "backend_limit")
 
@@ -298,7 +330,9 @@ class GatewayFileShareArgs:
     @pulumi.getter(name="downloadLimit")
     def download_limit(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The maximum download speed of the gateway file share. Unit: `MB/s`. `0` means unlimited. Value range: `0` ~ `1280`. **NOTE:** only in copy mode and enable download file data can be set. only when the shared opens the reverse synchronization or acceded to by the speed synchronization Group when, this parameter will not take effect. Gateway version >= 1.3.0 above support.
+        The maximum download speed of the gateway file share. Unit: `MB/s`. `0` means unlimited. Value range: `0` ~ `1280`.
+
+        > **NOTE:** only in copy mode and enable download file data can be set. only when the shared opens the reverse synchronization or acceded to by the speed synchronization Group when, this parameter will not take effect. Gateway version >= 1.3.0 above support.
         """
         return pulumi.get(self, "download_limit")
 
@@ -310,7 +344,9 @@ class GatewayFileShareArgs:
     @pulumi.getter(name="fastReclaim")
     def fast_reclaim(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        The whether to enable Upload optimization of the gateway file share, which is suitable for data pure backup migration scenarios. Default value: `false`. **NOTE:** Gateway version >= 1.0.39 above support.
+        The whether to enable Upload optimization of the gateway file share, which is suitable for data pure backup migration scenarios. Default value: `false`.
+
+        > **NOTE:** Gateway version >= 1.0.39 above support.
         """
         return pulumi.get(self, "fast_reclaim")
 
@@ -334,7 +370,9 @@ class GatewayFileShareArgs:
     @pulumi.getter(name="ignoreDelete")
     def ignore_delete(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        The whether to ignore deleted of the gateway file share. After the opening of the Gateway side delete file or delete cloud (OSS) corresponding to the file. Default value: `false`. **NOTE:** `ignore_delete` and `remote_sync` cannot be enabled simultaneously. Gateway version >= 1.0.40 above support.
+        The whether to ignore deleted of the gateway file share. After the opening of the Gateway side delete file or delete cloud (OSS) corresponding to the file. Default value: `false`.
+
+        > **NOTE:** `ignore_delete` and `remote_sync` cannot be enabled simultaneously. Gateway version >= 1.0.40 above support.
         """
         return pulumi.get(self, "ignore_delete")
 
@@ -358,7 +396,9 @@ class GatewayFileShareArgs:
     @pulumi.getter(name="lagPeriod")
     def lag_period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The synchronization delay, I.e. gateway local cache sync to Alibaba Cloud Object Storage Service (oss) of the delay time. Unit: `Seconds`. Value range: `5` ~ `120`. Default value: `5`. **NOTE:** Gateway version >= 1.0.40 above support.
+        The synchronization delay, I.e. gateway local cache sync to Alibaba Cloud Object Storage Service (oss) of the delay time. Unit: `Seconds`. Value range: `5` ~ `120`. Default value: `5`.
+
+        > **NOTE:** Gateway version >= 1.0.40 above support.
         """
         return pulumi.get(self, "lag_period")
 
@@ -370,7 +410,9 @@ class GatewayFileShareArgs:
     @pulumi.getter(name="nfsV4Optimization")
     def nfs_v4_optimization(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        The set up gateway file share NFS protocol, whether to enable NFS v4 optimization improve Mount Upload efficiency. Default value: `false`. **NOTE:** If it is enabled, NFS V3 cannot be mounted. The attribute is valid when the attribute `protocol` is `NFS`. Gateway version >= 1.2.0 above support.
+        The set up gateway file share NFS protocol, whether to enable NFS v4 optimization improve Mount Upload efficiency. Default value: `false`.
+
+        > **NOTE:** If it is enabled, NFS V3 cannot be mounted. The attribute is valid when the attribute `protocol` is `NFS`. Gateway version >= 1.2.0 above support.
         """
         return pulumi.get(self, "nfs_v4_optimization")
 
@@ -418,7 +460,9 @@ class GatewayFileShareArgs:
     @pulumi.getter(name="pollingInterval")
     def polling_interval(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The reverse synchronization time intervals of the gateway file share. Value range: `15` ~ `36000`. **NOTE:** in copy mode + reverse synchronization is enabled Download file data, value range: `3600` ~ `36000`.
+        The reverse synchronization time intervals of the gateway file share. Value range: `15` ~ `36000`.
+
+        > **NOTE:** in copy mode + reverse synchronization is enabled Download file data, value range: `3600` ~ `36000`.
         """
         return pulumi.get(self, "polling_interval")
 
@@ -442,7 +486,9 @@ class GatewayFileShareArgs:
     @pulumi.getter(name="remoteSyncDownload")
     def remote_sync_download(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Copy mode, whether to download the file data. Default value: `false`. **NOTE:** only when the attribute `remote_sync` is `true` or acceded to by the speed synchronization group, this parameter will not take effect.
+        Copy mode, whether to download the file data. Default value: `false`.
+
+        > **NOTE:** only when the attribute `remote_sync` is `true` or acceded to by the speed synchronization group, this parameter will not take effect.
         """
         return pulumi.get(self, "remote_sync_download")
 
@@ -502,7 +548,9 @@ class GatewayFileShareArgs:
     @pulumi.getter
     def squash(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The NFS protocol user mapping of the gateway file share. Valid values: `none`, `root_squash`, `all_squash`, `all_anonymous`. Default value: `none`. **NOTE:** The attribute is valid when the attribute `protocol` is `NFS`.
+        The NFS protocol user mapping of the gateway file share. Valid values: `none`, `root_squash`, `all_squash`, `all_anonymous`. Default value: `none`.
+
+        > **NOTE:** The attribute is valid when the attribute `protocol` is `NFS`.
         """
         return pulumi.get(self, "squash")
 
@@ -526,7 +574,9 @@ class GatewayFileShareArgs:
     @pulumi.getter(name="transferAcceleration")
     def transfer_acceleration(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        The set up gateway file share whether to enable transmission acceleration needs corresponding OSS Bucket enabled transport acceleration. **NOTE:** Gateway version >= 1.3.0 above support.
+        The set up gateway file share whether to enable transmission acceleration needs corresponding OSS Bucket enabled transport acceleration.
+
+        > **NOTE:** Gateway version >= 1.3.0 above support.
         """
         return pulumi.get(self, "transfer_acceleration")
 
@@ -538,7 +588,9 @@ class GatewayFileShareArgs:
     @pulumi.getter(name="windowsAcl")
     def windows_acl(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to enable by Windows access list (requires AD domain) the permissions control. Default value: `false`. **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version >= 1.0.45 above support.
+        Whether to enable by Windows access list (requires AD domain) the permissions control. Default value: `false`.
+
+        > **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version >= 1.0.45 above support.
         """
         return pulumi.get(self, "windows_acl")
 
@@ -587,40 +639,66 @@ class _GatewayFileShareState:
         """
         Input properties used for looking up and filtering GatewayFileShare resources.
 
-        :param pulumi.Input[_builtins.bool] access_based_enumeration: Whether to enable Windows ABE, the prime minister, need windowsAcl parameter is set to true in the entry into force of. Default value: `false`. **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version >= 1.0.45 above support.
-        :param pulumi.Input[_builtins.int] backend_limit: The Max upload speed of the gateway file share. Unit: `MB/s`, 0 means unlimited. Value range: `0` ~ `1280`. Default value: `0`. **NOTE:** at the same time if you have to limit the maximum write speed, maximum upload speed is no less than the maximum write speed.
+        :param pulumi.Input[_builtins.bool] access_based_enumeration: Whether to enable Windows ABE, the prime minister, need windowsAcl parameter is set to true in the entry into force of. Default value: `false`.
+               
+               > **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version >= 1.0.45 above support.
+        :param pulumi.Input[_builtins.int] backend_limit: The Max upload speed of the gateway file share. Unit: `MB/s`, 0 means unlimited. Value range: `0` ~ `1280`. Default value: `0`.
+               
+               > **NOTE:** at the same time if you have to limit the maximum write speed, maximum upload speed is no less than the maximum write speed.
         :param pulumi.Input[_builtins.bool] browsable: The whether browsable of the gateway file share (that is, in the network neighborhood of whether you can find). The attribute is valid when the attribute `protocol` is `SMB`. Default value: `true`.
         :param pulumi.Input[_builtins.bool] bypass_cache_read: Direct reading OSS of the gateway file share.
         :param pulumi.Input[_builtins.str] cache_mode: The set up gateway file share cache mode. Valid values: `Cache` or `Sync`. `Cache`: cached mode. `Sync`: replication mode are available. Default value: `Cache`.
         :param pulumi.Input[_builtins.bool] direct_io: File sharing Whether to enable DirectIO (direct I/O mode for data transmission). Default value: `false`.
-        :param pulumi.Input[_builtins.int] download_limit: The maximum download speed of the gateway file share. Unit: `MB/s`. `0` means unlimited. Value range: `0` ~ `1280`. **NOTE:** only in copy mode and enable download file data can be set. only when the shared opens the reverse synchronization or acceded to by the speed synchronization Group when, this parameter will not take effect. Gateway version >= 1.3.0 above support.
-        :param pulumi.Input[_builtins.bool] fast_reclaim: The whether to enable Upload optimization of the gateway file share, which is suitable for data pure backup migration scenarios. Default value: `false`. **NOTE:** Gateway version >= 1.0.39 above support.
+        :param pulumi.Input[_builtins.int] download_limit: The maximum download speed of the gateway file share. Unit: `MB/s`. `0` means unlimited. Value range: `0` ~ `1280`.
+               
+               > **NOTE:** only in copy mode and enable download file data can be set. only when the shared opens the reverse synchronization or acceded to by the speed synchronization Group when, this parameter will not take effect. Gateway version >= 1.3.0 above support.
+        :param pulumi.Input[_builtins.bool] fast_reclaim: The whether to enable Upload optimization of the gateway file share, which is suitable for data pure backup migration scenarios. Default value: `false`.
+               
+               > **NOTE:** Gateway version >= 1.0.39 above support.
         :param pulumi.Input[_builtins.int] fe_limit: The maximum write speed of the gateway file share. Unit: `MB/s`, `0` means unlimited. Value range: `0` ~ `1280`. Default value: `0`.
         :param pulumi.Input[_builtins.str] gateway_file_share_name: The name of the file share. Length from `1` to `255` characters can contain lowercase letters, digits, (.), (_) Or (-), at the same time, must start with a lowercase letter.
         :param pulumi.Input[_builtins.str] gateway_id: The ID of the gateway.
-        :param pulumi.Input[_builtins.bool] ignore_delete: The whether to ignore deleted of the gateway file share. After the opening of the Gateway side delete file or delete cloud (OSS) corresponding to the file. Default value: `false`. **NOTE:** `ignore_delete` and `remote_sync` cannot be enabled simultaneously. Gateway version >= 1.0.40 above support.
+        :param pulumi.Input[_builtins.bool] ignore_delete: The whether to ignore deleted of the gateway file share. After the opening of the Gateway side delete file or delete cloud (OSS) corresponding to the file. Default value: `false`.
+               
+               > **NOTE:** `ignore_delete` and `remote_sync` cannot be enabled simultaneously. Gateway version >= 1.0.40 above support.
         :param pulumi.Input[_builtins.bool] in_place: The whether debris optimization of the gateway file share. Default value: `false`.
-        :param pulumi.Input[_builtins.str] index_id: The ID of the file share.
-        :param pulumi.Input[_builtins.int] lag_period: The synchronization delay, I.e. gateway local cache sync to Alibaba Cloud Object Storage Service (oss) of the delay time. Unit: `Seconds`. Value range: `5` ~ `120`. Default value: `5`. **NOTE:** Gateway version >= 1.0.40 above support.
+        :param pulumi.Input[_builtins.str] index_id: (String) The ID of the file share.
+        :param pulumi.Input[_builtins.int] lag_period: The synchronization delay, I.e. gateway local cache sync to Alibaba Cloud Object Storage Service (oss) of the delay time. Unit: `Seconds`. Value range: `5` ~ `120`. Default value: `5`.
+               
+               > **NOTE:** Gateway version >= 1.0.40 above support.
         :param pulumi.Input[_builtins.str] local_path: The cache disk inside the device name.
-        :param pulumi.Input[_builtins.bool] nfs_v4_optimization: The set up gateway file share NFS protocol, whether to enable NFS v4 optimization improve Mount Upload efficiency. Default value: `false`. **NOTE:** If it is enabled, NFS V3 cannot be mounted. The attribute is valid when the attribute `protocol` is `NFS`. Gateway version >= 1.2.0 above support.
+        :param pulumi.Input[_builtins.bool] nfs_v4_optimization: The set up gateway file share NFS protocol, whether to enable NFS v4 optimization improve Mount Upload efficiency. Default value: `false`.
+               
+               > **NOTE:** If it is enabled, NFS V3 cannot be mounted. The attribute is valid when the attribute `protocol` is `NFS`. Gateway version >= 1.2.0 above support.
         :param pulumi.Input[_builtins.str] oss_bucket_name: The name of the OSS Bucket.
         :param pulumi.Input[_builtins.bool] oss_bucket_ssl: Whether they are using SSL connect to OSS Bucket.
-        :param pulumi.Input[_builtins.str] oss_endpoint: The gateway file share corresponds to the Object Storage SERVICE (OSS), Bucket Endpoint. **NOTE:** distinguish between intranet and internet Endpoint. We recommend that if the OSS Bucket and the gateway is in the same Region is use the RDS intranet IP Endpoint: `oss-cn-hangzhou-internal.aliyuncs.com`.
+        :param pulumi.Input[_builtins.str] oss_endpoint: The gateway file share corresponds to the Object Storage SERVICE (OSS), Bucket Endpoint.
+               
+               > **NOTE:** distinguish between intranet and internet Endpoint. We recommend that if the OSS Bucket and the gateway is in the same Region is use the RDS intranet IP Endpoint: `oss-cn-hangzhou-internal.aliyuncs.com`.
         :param pulumi.Input[_builtins.str] partial_sync_paths: In part mode, the directory path group JSON format.
         :param pulumi.Input[_builtins.str] path_prefix: The subdirectory path under the object storage (OSS) bucket corresponding to the file share. If it is blank, it means the root directory of the bucket.
-        :param pulumi.Input[_builtins.int] polling_interval: The reverse synchronization time intervals of the gateway file share. Value range: `15` ~ `36000`. **NOTE:** in copy mode + reverse synchronization is enabled Download file data, value range: `3600` ~ `36000`.
+        :param pulumi.Input[_builtins.int] polling_interval: The reverse synchronization time intervals of the gateway file share. Value range: `15` ~ `36000`.
+               
+               > **NOTE:** in copy mode + reverse synchronization is enabled Download file data, value range: `3600` ~ `36000`.
         :param pulumi.Input[_builtins.str] protocol: Share types. Valid values: `SMB`, `NFS`.
         :param pulumi.Input[_builtins.bool] remote_sync: Whether to enable reverse synchronization of the gateway file share. Default value: `false`.
-        :param pulumi.Input[_builtins.bool] remote_sync_download: Copy mode, whether to download the file data. Default value: `false`. **NOTE:** only when the attribute `remote_sync` is `true` or acceded to by the speed synchronization group, this parameter will not take effect.
+        :param pulumi.Input[_builtins.bool] remote_sync_download: Copy mode, whether to download the file data. Default value: `false`.
+               
+               > **NOTE:** only when the attribute `remote_sync` is `true` or acceded to by the speed synchronization group, this parameter will not take effect.
         :param pulumi.Input[_builtins.str] ro_client_list: File sharing NFS read-only client list (IP address or IP address range). Use commas (,) to separate multiple clients.
         :param pulumi.Input[_builtins.str] ro_user_list: The read-only client list. When Protocol for Server Message Block (SMB) to go back to.
         :param pulumi.Input[_builtins.str] rw_client_list: Read and write the client list. When Protocol NFS is returned when the status is.
         :param pulumi.Input[_builtins.str] rw_user_list: Read-write user list. When Protocol for Server Message Block (SMB) to go back to.
-        :param pulumi.Input[_builtins.str] squash: The NFS protocol user mapping of the gateway file share. Valid values: `none`, `root_squash`, `all_squash`, `all_anonymous`. Default value: `none`. **NOTE:** The attribute is valid when the attribute `protocol` is `NFS`.
+        :param pulumi.Input[_builtins.str] squash: The NFS protocol user mapping of the gateway file share. Valid values: `none`, `root_squash`, `all_squash`, `all_anonymous`. Default value: `none`.
+               
+               > **NOTE:** The attribute is valid when the attribute `protocol` is `NFS`.
         :param pulumi.Input[_builtins.bool] support_archive: Whether to support the archive transparent read.
-        :param pulumi.Input[_builtins.bool] transfer_acceleration: The set up gateway file share whether to enable transmission acceleration needs corresponding OSS Bucket enabled transport acceleration. **NOTE:** Gateway version >= 1.3.0 above support.
-        :param pulumi.Input[_builtins.bool] windows_acl: Whether to enable by Windows access list (requires AD domain) the permissions control. Default value: `false`. **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version >= 1.0.45 above support.
+        :param pulumi.Input[_builtins.bool] transfer_acceleration: The set up gateway file share whether to enable transmission acceleration needs corresponding OSS Bucket enabled transport acceleration.
+               
+               > **NOTE:** Gateway version >= 1.3.0 above support.
+        :param pulumi.Input[_builtins.bool] windows_acl: Whether to enable by Windows access list (requires AD domain) the permissions control. Default value: `false`.
+               
+               > **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version >= 1.0.45 above support.
         """
         if access_based_enumeration is not None:
             pulumi.set(__self__, "access_based_enumeration", access_based_enumeration)
@@ -695,7 +773,9 @@ class _GatewayFileShareState:
     @pulumi.getter(name="accessBasedEnumeration")
     def access_based_enumeration(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to enable Windows ABE, the prime minister, need windowsAcl parameter is set to true in the entry into force of. Default value: `false`. **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version >= 1.0.45 above support.
+        Whether to enable Windows ABE, the prime minister, need windowsAcl parameter is set to true in the entry into force of. Default value: `false`.
+
+        > **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version >= 1.0.45 above support.
         """
         return pulumi.get(self, "access_based_enumeration")
 
@@ -707,7 +787,9 @@ class _GatewayFileShareState:
     @pulumi.getter(name="backendLimit")
     def backend_limit(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The Max upload speed of the gateway file share. Unit: `MB/s`, 0 means unlimited. Value range: `0` ~ `1280`. Default value: `0`. **NOTE:** at the same time if you have to limit the maximum write speed, maximum upload speed is no less than the maximum write speed.
+        The Max upload speed of the gateway file share. Unit: `MB/s`, 0 means unlimited. Value range: `0` ~ `1280`. Default value: `0`.
+
+        > **NOTE:** at the same time if you have to limit the maximum write speed, maximum upload speed is no less than the maximum write speed.
         """
         return pulumi.get(self, "backend_limit")
 
@@ -767,7 +849,9 @@ class _GatewayFileShareState:
     @pulumi.getter(name="downloadLimit")
     def download_limit(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The maximum download speed of the gateway file share. Unit: `MB/s`. `0` means unlimited. Value range: `0` ~ `1280`. **NOTE:** only in copy mode and enable download file data can be set. only when the shared opens the reverse synchronization or acceded to by the speed synchronization Group when, this parameter will not take effect. Gateway version >= 1.3.0 above support.
+        The maximum download speed of the gateway file share. Unit: `MB/s`. `0` means unlimited. Value range: `0` ~ `1280`.
+
+        > **NOTE:** only in copy mode and enable download file data can be set. only when the shared opens the reverse synchronization or acceded to by the speed synchronization Group when, this parameter will not take effect. Gateway version >= 1.3.0 above support.
         """
         return pulumi.get(self, "download_limit")
 
@@ -779,7 +863,9 @@ class _GatewayFileShareState:
     @pulumi.getter(name="fastReclaim")
     def fast_reclaim(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        The whether to enable Upload optimization of the gateway file share, which is suitable for data pure backup migration scenarios. Default value: `false`. **NOTE:** Gateway version >= 1.0.39 above support.
+        The whether to enable Upload optimization of the gateway file share, which is suitable for data pure backup migration scenarios. Default value: `false`.
+
+        > **NOTE:** Gateway version >= 1.0.39 above support.
         """
         return pulumi.get(self, "fast_reclaim")
 
@@ -827,7 +913,9 @@ class _GatewayFileShareState:
     @pulumi.getter(name="ignoreDelete")
     def ignore_delete(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        The whether to ignore deleted of the gateway file share. After the opening of the Gateway side delete file or delete cloud (OSS) corresponding to the file. Default value: `false`. **NOTE:** `ignore_delete` and `remote_sync` cannot be enabled simultaneously. Gateway version >= 1.0.40 above support.
+        The whether to ignore deleted of the gateway file share. After the opening of the Gateway side delete file or delete cloud (OSS) corresponding to the file. Default value: `false`.
+
+        > **NOTE:** `ignore_delete` and `remote_sync` cannot be enabled simultaneously. Gateway version >= 1.0.40 above support.
         """
         return pulumi.get(self, "ignore_delete")
 
@@ -851,7 +939,7 @@ class _GatewayFileShareState:
     @pulumi.getter(name="indexId")
     def index_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the file share.
+        (String) The ID of the file share.
         """
         return pulumi.get(self, "index_id")
 
@@ -863,7 +951,9 @@ class _GatewayFileShareState:
     @pulumi.getter(name="lagPeriod")
     def lag_period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The synchronization delay, I.e. gateway local cache sync to Alibaba Cloud Object Storage Service (oss) of the delay time. Unit: `Seconds`. Value range: `5` ~ `120`. Default value: `5`. **NOTE:** Gateway version >= 1.0.40 above support.
+        The synchronization delay, I.e. gateway local cache sync to Alibaba Cloud Object Storage Service (oss) of the delay time. Unit: `Seconds`. Value range: `5` ~ `120`. Default value: `5`.
+
+        > **NOTE:** Gateway version >= 1.0.40 above support.
         """
         return pulumi.get(self, "lag_period")
 
@@ -887,7 +977,9 @@ class _GatewayFileShareState:
     @pulumi.getter(name="nfsV4Optimization")
     def nfs_v4_optimization(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        The set up gateway file share NFS protocol, whether to enable NFS v4 optimization improve Mount Upload efficiency. Default value: `false`. **NOTE:** If it is enabled, NFS V3 cannot be mounted. The attribute is valid when the attribute `protocol` is `NFS`. Gateway version >= 1.2.0 above support.
+        The set up gateway file share NFS protocol, whether to enable NFS v4 optimization improve Mount Upload efficiency. Default value: `false`.
+
+        > **NOTE:** If it is enabled, NFS V3 cannot be mounted. The attribute is valid when the attribute `protocol` is `NFS`. Gateway version >= 1.2.0 above support.
         """
         return pulumi.get(self, "nfs_v4_optimization")
 
@@ -923,7 +1015,9 @@ class _GatewayFileShareState:
     @pulumi.getter(name="ossEndpoint")
     def oss_endpoint(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The gateway file share corresponds to the Object Storage SERVICE (OSS), Bucket Endpoint. **NOTE:** distinguish between intranet and internet Endpoint. We recommend that if the OSS Bucket and the gateway is in the same Region is use the RDS intranet IP Endpoint: `oss-cn-hangzhou-internal.aliyuncs.com`.
+        The gateway file share corresponds to the Object Storage SERVICE (OSS), Bucket Endpoint.
+
+        > **NOTE:** distinguish between intranet and internet Endpoint. We recommend that if the OSS Bucket and the gateway is in the same Region is use the RDS intranet IP Endpoint: `oss-cn-hangzhou-internal.aliyuncs.com`.
         """
         return pulumi.get(self, "oss_endpoint")
 
@@ -959,7 +1053,9 @@ class _GatewayFileShareState:
     @pulumi.getter(name="pollingInterval")
     def polling_interval(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The reverse synchronization time intervals of the gateway file share. Value range: `15` ~ `36000`. **NOTE:** in copy mode + reverse synchronization is enabled Download file data, value range: `3600` ~ `36000`.
+        The reverse synchronization time intervals of the gateway file share. Value range: `15` ~ `36000`.
+
+        > **NOTE:** in copy mode + reverse synchronization is enabled Download file data, value range: `3600` ~ `36000`.
         """
         return pulumi.get(self, "polling_interval")
 
@@ -995,7 +1091,9 @@ class _GatewayFileShareState:
     @pulumi.getter(name="remoteSyncDownload")
     def remote_sync_download(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Copy mode, whether to download the file data. Default value: `false`. **NOTE:** only when the attribute `remote_sync` is `true` or acceded to by the speed synchronization group, this parameter will not take effect.
+        Copy mode, whether to download the file data. Default value: `false`.
+
+        > **NOTE:** only when the attribute `remote_sync` is `true` or acceded to by the speed synchronization group, this parameter will not take effect.
         """
         return pulumi.get(self, "remote_sync_download")
 
@@ -1055,7 +1153,9 @@ class _GatewayFileShareState:
     @pulumi.getter
     def squash(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The NFS protocol user mapping of the gateway file share. Valid values: `none`, `root_squash`, `all_squash`, `all_anonymous`. Default value: `none`. **NOTE:** The attribute is valid when the attribute `protocol` is `NFS`.
+        The NFS protocol user mapping of the gateway file share. Valid values: `none`, `root_squash`, `all_squash`, `all_anonymous`. Default value: `none`.
+
+        > **NOTE:** The attribute is valid when the attribute `protocol` is `NFS`.
         """
         return pulumi.get(self, "squash")
 
@@ -1079,7 +1179,9 @@ class _GatewayFileShareState:
     @pulumi.getter(name="transferAcceleration")
     def transfer_acceleration(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        The set up gateway file share whether to enable transmission acceleration needs corresponding OSS Bucket enabled transport acceleration. **NOTE:** Gateway version >= 1.3.0 above support.
+        The set up gateway file share whether to enable transmission acceleration needs corresponding OSS Bucket enabled transport acceleration.
+
+        > **NOTE:** Gateway version >= 1.3.0 above support.
         """
         return pulumi.get(self, "transfer_acceleration")
 
@@ -1091,7 +1193,9 @@ class _GatewayFileShareState:
     @pulumi.getter(name="windowsAcl")
     def windows_acl(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to enable by Windows access list (requires AD domain) the permissions control. Default value: `false`. **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version >= 1.0.45 above support.
+        Whether to enable by Windows access list (requires AD domain) the permissions control. Default value: `false`.
+
+        > **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version >= 1.0.45 above support.
         """
         return pulumi.get(self, "windows_acl")
 
@@ -1225,39 +1329,65 @@ class GatewayFileShare(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.bool] access_based_enumeration: Whether to enable Windows ABE, the prime minister, need windowsAcl parameter is set to true in the entry into force of. Default value: `false`. **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version >= 1.0.45 above support.
-        :param pulumi.Input[_builtins.int] backend_limit: The Max upload speed of the gateway file share. Unit: `MB/s`, 0 means unlimited. Value range: `0` ~ `1280`. Default value: `0`. **NOTE:** at the same time if you have to limit the maximum write speed, maximum upload speed is no less than the maximum write speed.
+        :param pulumi.Input[_builtins.bool] access_based_enumeration: Whether to enable Windows ABE, the prime minister, need windowsAcl parameter is set to true in the entry into force of. Default value: `false`.
+               
+               > **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version >= 1.0.45 above support.
+        :param pulumi.Input[_builtins.int] backend_limit: The Max upload speed of the gateway file share. Unit: `MB/s`, 0 means unlimited. Value range: `0` ~ `1280`. Default value: `0`.
+               
+               > **NOTE:** at the same time if you have to limit the maximum write speed, maximum upload speed is no less than the maximum write speed.
         :param pulumi.Input[_builtins.bool] browsable: The whether browsable of the gateway file share (that is, in the network neighborhood of whether you can find). The attribute is valid when the attribute `protocol` is `SMB`. Default value: `true`.
         :param pulumi.Input[_builtins.bool] bypass_cache_read: Direct reading OSS of the gateway file share.
         :param pulumi.Input[_builtins.str] cache_mode: The set up gateway file share cache mode. Valid values: `Cache` or `Sync`. `Cache`: cached mode. `Sync`: replication mode are available. Default value: `Cache`.
         :param pulumi.Input[_builtins.bool] direct_io: File sharing Whether to enable DirectIO (direct I/O mode for data transmission). Default value: `false`.
-        :param pulumi.Input[_builtins.int] download_limit: The maximum download speed of the gateway file share. Unit: `MB/s`. `0` means unlimited. Value range: `0` ~ `1280`. **NOTE:** only in copy mode and enable download file data can be set. only when the shared opens the reverse synchronization or acceded to by the speed synchronization Group when, this parameter will not take effect. Gateway version >= 1.3.0 above support.
-        :param pulumi.Input[_builtins.bool] fast_reclaim: The whether to enable Upload optimization of the gateway file share, which is suitable for data pure backup migration scenarios. Default value: `false`. **NOTE:** Gateway version >= 1.0.39 above support.
+        :param pulumi.Input[_builtins.int] download_limit: The maximum download speed of the gateway file share. Unit: `MB/s`. `0` means unlimited. Value range: `0` ~ `1280`.
+               
+               > **NOTE:** only in copy mode and enable download file data can be set. only when the shared opens the reverse synchronization or acceded to by the speed synchronization Group when, this parameter will not take effect. Gateway version >= 1.3.0 above support.
+        :param pulumi.Input[_builtins.bool] fast_reclaim: The whether to enable Upload optimization of the gateway file share, which is suitable for data pure backup migration scenarios. Default value: `false`.
+               
+               > **NOTE:** Gateway version >= 1.0.39 above support.
         :param pulumi.Input[_builtins.int] fe_limit: The maximum write speed of the gateway file share. Unit: `MB/s`, `0` means unlimited. Value range: `0` ~ `1280`. Default value: `0`.
         :param pulumi.Input[_builtins.str] gateway_file_share_name: The name of the file share. Length from `1` to `255` characters can contain lowercase letters, digits, (.), (_) Or (-), at the same time, must start with a lowercase letter.
         :param pulumi.Input[_builtins.str] gateway_id: The ID of the gateway.
-        :param pulumi.Input[_builtins.bool] ignore_delete: The whether to ignore deleted of the gateway file share. After the opening of the Gateway side delete file or delete cloud (OSS) corresponding to the file. Default value: `false`. **NOTE:** `ignore_delete` and `remote_sync` cannot be enabled simultaneously. Gateway version >= 1.0.40 above support.
+        :param pulumi.Input[_builtins.bool] ignore_delete: The whether to ignore deleted of the gateway file share. After the opening of the Gateway side delete file or delete cloud (OSS) corresponding to the file. Default value: `false`.
+               
+               > **NOTE:** `ignore_delete` and `remote_sync` cannot be enabled simultaneously. Gateway version >= 1.0.40 above support.
         :param pulumi.Input[_builtins.bool] in_place: The whether debris optimization of the gateway file share. Default value: `false`.
-        :param pulumi.Input[_builtins.int] lag_period: The synchronization delay, I.e. gateway local cache sync to Alibaba Cloud Object Storage Service (oss) of the delay time. Unit: `Seconds`. Value range: `5` ~ `120`. Default value: `5`. **NOTE:** Gateway version >= 1.0.40 above support.
+        :param pulumi.Input[_builtins.int] lag_period: The synchronization delay, I.e. gateway local cache sync to Alibaba Cloud Object Storage Service (oss) of the delay time. Unit: `Seconds`. Value range: `5` ~ `120`. Default value: `5`.
+               
+               > **NOTE:** Gateway version >= 1.0.40 above support.
         :param pulumi.Input[_builtins.str] local_path: The cache disk inside the device name.
-        :param pulumi.Input[_builtins.bool] nfs_v4_optimization: The set up gateway file share NFS protocol, whether to enable NFS v4 optimization improve Mount Upload efficiency. Default value: `false`. **NOTE:** If it is enabled, NFS V3 cannot be mounted. The attribute is valid when the attribute `protocol` is `NFS`. Gateway version >= 1.2.0 above support.
+        :param pulumi.Input[_builtins.bool] nfs_v4_optimization: The set up gateway file share NFS protocol, whether to enable NFS v4 optimization improve Mount Upload efficiency. Default value: `false`.
+               
+               > **NOTE:** If it is enabled, NFS V3 cannot be mounted. The attribute is valid when the attribute `protocol` is `NFS`. Gateway version >= 1.2.0 above support.
         :param pulumi.Input[_builtins.str] oss_bucket_name: The name of the OSS Bucket.
         :param pulumi.Input[_builtins.bool] oss_bucket_ssl: Whether they are using SSL connect to OSS Bucket.
-        :param pulumi.Input[_builtins.str] oss_endpoint: The gateway file share corresponds to the Object Storage SERVICE (OSS), Bucket Endpoint. **NOTE:** distinguish between intranet and internet Endpoint. We recommend that if the OSS Bucket and the gateway is in the same Region is use the RDS intranet IP Endpoint: `oss-cn-hangzhou-internal.aliyuncs.com`.
+        :param pulumi.Input[_builtins.str] oss_endpoint: The gateway file share corresponds to the Object Storage SERVICE (OSS), Bucket Endpoint.
+               
+               > **NOTE:** distinguish between intranet and internet Endpoint. We recommend that if the OSS Bucket and the gateway is in the same Region is use the RDS intranet IP Endpoint: `oss-cn-hangzhou-internal.aliyuncs.com`.
         :param pulumi.Input[_builtins.str] partial_sync_paths: In part mode, the directory path group JSON format.
         :param pulumi.Input[_builtins.str] path_prefix: The subdirectory path under the object storage (OSS) bucket corresponding to the file share. If it is blank, it means the root directory of the bucket.
-        :param pulumi.Input[_builtins.int] polling_interval: The reverse synchronization time intervals of the gateway file share. Value range: `15` ~ `36000`. **NOTE:** in copy mode + reverse synchronization is enabled Download file data, value range: `3600` ~ `36000`.
+        :param pulumi.Input[_builtins.int] polling_interval: The reverse synchronization time intervals of the gateway file share. Value range: `15` ~ `36000`.
+               
+               > **NOTE:** in copy mode + reverse synchronization is enabled Download file data, value range: `3600` ~ `36000`.
         :param pulumi.Input[_builtins.str] protocol: Share types. Valid values: `SMB`, `NFS`.
         :param pulumi.Input[_builtins.bool] remote_sync: Whether to enable reverse synchronization of the gateway file share. Default value: `false`.
-        :param pulumi.Input[_builtins.bool] remote_sync_download: Copy mode, whether to download the file data. Default value: `false`. **NOTE:** only when the attribute `remote_sync` is `true` or acceded to by the speed synchronization group, this parameter will not take effect.
+        :param pulumi.Input[_builtins.bool] remote_sync_download: Copy mode, whether to download the file data. Default value: `false`.
+               
+               > **NOTE:** only when the attribute `remote_sync` is `true` or acceded to by the speed synchronization group, this parameter will not take effect.
         :param pulumi.Input[_builtins.str] ro_client_list: File sharing NFS read-only client list (IP address or IP address range). Use commas (,) to separate multiple clients.
         :param pulumi.Input[_builtins.str] ro_user_list: The read-only client list. When Protocol for Server Message Block (SMB) to go back to.
         :param pulumi.Input[_builtins.str] rw_client_list: Read and write the client list. When Protocol NFS is returned when the status is.
         :param pulumi.Input[_builtins.str] rw_user_list: Read-write user list. When Protocol for Server Message Block (SMB) to go back to.
-        :param pulumi.Input[_builtins.str] squash: The NFS protocol user mapping of the gateway file share. Valid values: `none`, `root_squash`, `all_squash`, `all_anonymous`. Default value: `none`. **NOTE:** The attribute is valid when the attribute `protocol` is `NFS`.
+        :param pulumi.Input[_builtins.str] squash: The NFS protocol user mapping of the gateway file share. Valid values: `none`, `root_squash`, `all_squash`, `all_anonymous`. Default value: `none`.
+               
+               > **NOTE:** The attribute is valid when the attribute `protocol` is `NFS`.
         :param pulumi.Input[_builtins.bool] support_archive: Whether to support the archive transparent read.
-        :param pulumi.Input[_builtins.bool] transfer_acceleration: The set up gateway file share whether to enable transmission acceleration needs corresponding OSS Bucket enabled transport acceleration. **NOTE:** Gateway version >= 1.3.0 above support.
-        :param pulumi.Input[_builtins.bool] windows_acl: Whether to enable by Windows access list (requires AD domain) the permissions control. Default value: `false`. **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version >= 1.0.45 above support.
+        :param pulumi.Input[_builtins.bool] transfer_acceleration: The set up gateway file share whether to enable transmission acceleration needs corresponding OSS Bucket enabled transport acceleration.
+               
+               > **NOTE:** Gateway version >= 1.3.0 above support.
+        :param pulumi.Input[_builtins.bool] windows_acl: Whether to enable by Windows access list (requires AD domain) the permissions control. Default value: `false`.
+               
+               > **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version >= 1.0.45 above support.
         """
         ...
     @overload
@@ -1502,40 +1632,66 @@ class GatewayFileShare(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.bool] access_based_enumeration: Whether to enable Windows ABE, the prime minister, need windowsAcl parameter is set to true in the entry into force of. Default value: `false`. **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version >= 1.0.45 above support.
-        :param pulumi.Input[_builtins.int] backend_limit: The Max upload speed of the gateway file share. Unit: `MB/s`, 0 means unlimited. Value range: `0` ~ `1280`. Default value: `0`. **NOTE:** at the same time if you have to limit the maximum write speed, maximum upload speed is no less than the maximum write speed.
+        :param pulumi.Input[_builtins.bool] access_based_enumeration: Whether to enable Windows ABE, the prime minister, need windowsAcl parameter is set to true in the entry into force of. Default value: `false`.
+               
+               > **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version >= 1.0.45 above support.
+        :param pulumi.Input[_builtins.int] backend_limit: The Max upload speed of the gateway file share. Unit: `MB/s`, 0 means unlimited. Value range: `0` ~ `1280`. Default value: `0`.
+               
+               > **NOTE:** at the same time if you have to limit the maximum write speed, maximum upload speed is no less than the maximum write speed.
         :param pulumi.Input[_builtins.bool] browsable: The whether browsable of the gateway file share (that is, in the network neighborhood of whether you can find). The attribute is valid when the attribute `protocol` is `SMB`. Default value: `true`.
         :param pulumi.Input[_builtins.bool] bypass_cache_read: Direct reading OSS of the gateway file share.
         :param pulumi.Input[_builtins.str] cache_mode: The set up gateway file share cache mode. Valid values: `Cache` or `Sync`. `Cache`: cached mode. `Sync`: replication mode are available. Default value: `Cache`.
         :param pulumi.Input[_builtins.bool] direct_io: File sharing Whether to enable DirectIO (direct I/O mode for data transmission). Default value: `false`.
-        :param pulumi.Input[_builtins.int] download_limit: The maximum download speed of the gateway file share. Unit: `MB/s`. `0` means unlimited. Value range: `0` ~ `1280`. **NOTE:** only in copy mode and enable download file data can be set. only when the shared opens the reverse synchronization or acceded to by the speed synchronization Group when, this parameter will not take effect. Gateway version >= 1.3.0 above support.
-        :param pulumi.Input[_builtins.bool] fast_reclaim: The whether to enable Upload optimization of the gateway file share, which is suitable for data pure backup migration scenarios. Default value: `false`. **NOTE:** Gateway version >= 1.0.39 above support.
+        :param pulumi.Input[_builtins.int] download_limit: The maximum download speed of the gateway file share. Unit: `MB/s`. `0` means unlimited. Value range: `0` ~ `1280`.
+               
+               > **NOTE:** only in copy mode and enable download file data can be set. only when the shared opens the reverse synchronization or acceded to by the speed synchronization Group when, this parameter will not take effect. Gateway version >= 1.3.0 above support.
+        :param pulumi.Input[_builtins.bool] fast_reclaim: The whether to enable Upload optimization of the gateway file share, which is suitable for data pure backup migration scenarios. Default value: `false`.
+               
+               > **NOTE:** Gateway version >= 1.0.39 above support.
         :param pulumi.Input[_builtins.int] fe_limit: The maximum write speed of the gateway file share. Unit: `MB/s`, `0` means unlimited. Value range: `0` ~ `1280`. Default value: `0`.
         :param pulumi.Input[_builtins.str] gateway_file_share_name: The name of the file share. Length from `1` to `255` characters can contain lowercase letters, digits, (.), (_) Or (-), at the same time, must start with a lowercase letter.
         :param pulumi.Input[_builtins.str] gateway_id: The ID of the gateway.
-        :param pulumi.Input[_builtins.bool] ignore_delete: The whether to ignore deleted of the gateway file share. After the opening of the Gateway side delete file or delete cloud (OSS) corresponding to the file. Default value: `false`. **NOTE:** `ignore_delete` and `remote_sync` cannot be enabled simultaneously. Gateway version >= 1.0.40 above support.
+        :param pulumi.Input[_builtins.bool] ignore_delete: The whether to ignore deleted of the gateway file share. After the opening of the Gateway side delete file or delete cloud (OSS) corresponding to the file. Default value: `false`.
+               
+               > **NOTE:** `ignore_delete` and `remote_sync` cannot be enabled simultaneously. Gateway version >= 1.0.40 above support.
         :param pulumi.Input[_builtins.bool] in_place: The whether debris optimization of the gateway file share. Default value: `false`.
-        :param pulumi.Input[_builtins.str] index_id: The ID of the file share.
-        :param pulumi.Input[_builtins.int] lag_period: The synchronization delay, I.e. gateway local cache sync to Alibaba Cloud Object Storage Service (oss) of the delay time. Unit: `Seconds`. Value range: `5` ~ `120`. Default value: `5`. **NOTE:** Gateway version >= 1.0.40 above support.
+        :param pulumi.Input[_builtins.str] index_id: (String) The ID of the file share.
+        :param pulumi.Input[_builtins.int] lag_period: The synchronization delay, I.e. gateway local cache sync to Alibaba Cloud Object Storage Service (oss) of the delay time. Unit: `Seconds`. Value range: `5` ~ `120`. Default value: `5`.
+               
+               > **NOTE:** Gateway version >= 1.0.40 above support.
         :param pulumi.Input[_builtins.str] local_path: The cache disk inside the device name.
-        :param pulumi.Input[_builtins.bool] nfs_v4_optimization: The set up gateway file share NFS protocol, whether to enable NFS v4 optimization improve Mount Upload efficiency. Default value: `false`. **NOTE:** If it is enabled, NFS V3 cannot be mounted. The attribute is valid when the attribute `protocol` is `NFS`. Gateway version >= 1.2.0 above support.
+        :param pulumi.Input[_builtins.bool] nfs_v4_optimization: The set up gateway file share NFS protocol, whether to enable NFS v4 optimization improve Mount Upload efficiency. Default value: `false`.
+               
+               > **NOTE:** If it is enabled, NFS V3 cannot be mounted. The attribute is valid when the attribute `protocol` is `NFS`. Gateway version >= 1.2.0 above support.
         :param pulumi.Input[_builtins.str] oss_bucket_name: The name of the OSS Bucket.
         :param pulumi.Input[_builtins.bool] oss_bucket_ssl: Whether they are using SSL connect to OSS Bucket.
-        :param pulumi.Input[_builtins.str] oss_endpoint: The gateway file share corresponds to the Object Storage SERVICE (OSS), Bucket Endpoint. **NOTE:** distinguish between intranet and internet Endpoint. We recommend that if the OSS Bucket and the gateway is in the same Region is use the RDS intranet IP Endpoint: `oss-cn-hangzhou-internal.aliyuncs.com`.
+        :param pulumi.Input[_builtins.str] oss_endpoint: The gateway file share corresponds to the Object Storage SERVICE (OSS), Bucket Endpoint.
+               
+               > **NOTE:** distinguish between intranet and internet Endpoint. We recommend that if the OSS Bucket and the gateway is in the same Region is use the RDS intranet IP Endpoint: `oss-cn-hangzhou-internal.aliyuncs.com`.
         :param pulumi.Input[_builtins.str] partial_sync_paths: In part mode, the directory path group JSON format.
         :param pulumi.Input[_builtins.str] path_prefix: The subdirectory path under the object storage (OSS) bucket corresponding to the file share. If it is blank, it means the root directory of the bucket.
-        :param pulumi.Input[_builtins.int] polling_interval: The reverse synchronization time intervals of the gateway file share. Value range: `15` ~ `36000`. **NOTE:** in copy mode + reverse synchronization is enabled Download file data, value range: `3600` ~ `36000`.
+        :param pulumi.Input[_builtins.int] polling_interval: The reverse synchronization time intervals of the gateway file share. Value range: `15` ~ `36000`.
+               
+               > **NOTE:** in copy mode + reverse synchronization is enabled Download file data, value range: `3600` ~ `36000`.
         :param pulumi.Input[_builtins.str] protocol: Share types. Valid values: `SMB`, `NFS`.
         :param pulumi.Input[_builtins.bool] remote_sync: Whether to enable reverse synchronization of the gateway file share. Default value: `false`.
-        :param pulumi.Input[_builtins.bool] remote_sync_download: Copy mode, whether to download the file data. Default value: `false`. **NOTE:** only when the attribute `remote_sync` is `true` or acceded to by the speed synchronization group, this parameter will not take effect.
+        :param pulumi.Input[_builtins.bool] remote_sync_download: Copy mode, whether to download the file data. Default value: `false`.
+               
+               > **NOTE:** only when the attribute `remote_sync` is `true` or acceded to by the speed synchronization group, this parameter will not take effect.
         :param pulumi.Input[_builtins.str] ro_client_list: File sharing NFS read-only client list (IP address or IP address range). Use commas (,) to separate multiple clients.
         :param pulumi.Input[_builtins.str] ro_user_list: The read-only client list. When Protocol for Server Message Block (SMB) to go back to.
         :param pulumi.Input[_builtins.str] rw_client_list: Read and write the client list. When Protocol NFS is returned when the status is.
         :param pulumi.Input[_builtins.str] rw_user_list: Read-write user list. When Protocol for Server Message Block (SMB) to go back to.
-        :param pulumi.Input[_builtins.str] squash: The NFS protocol user mapping of the gateway file share. Valid values: `none`, `root_squash`, `all_squash`, `all_anonymous`. Default value: `none`. **NOTE:** The attribute is valid when the attribute `protocol` is `NFS`.
+        :param pulumi.Input[_builtins.str] squash: The NFS protocol user mapping of the gateway file share. Valid values: `none`, `root_squash`, `all_squash`, `all_anonymous`. Default value: `none`.
+               
+               > **NOTE:** The attribute is valid when the attribute `protocol` is `NFS`.
         :param pulumi.Input[_builtins.bool] support_archive: Whether to support the archive transparent read.
-        :param pulumi.Input[_builtins.bool] transfer_acceleration: The set up gateway file share whether to enable transmission acceleration needs corresponding OSS Bucket enabled transport acceleration. **NOTE:** Gateway version >= 1.3.0 above support.
-        :param pulumi.Input[_builtins.bool] windows_acl: Whether to enable by Windows access list (requires AD domain) the permissions control. Default value: `false`. **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version >= 1.0.45 above support.
+        :param pulumi.Input[_builtins.bool] transfer_acceleration: The set up gateway file share whether to enable transmission acceleration needs corresponding OSS Bucket enabled transport acceleration.
+               
+               > **NOTE:** Gateway version >= 1.3.0 above support.
+        :param pulumi.Input[_builtins.bool] windows_acl: Whether to enable by Windows access list (requires AD domain) the permissions control. Default value: `false`.
+               
+               > **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version >= 1.0.45 above support.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -1655,7 +1811,9 @@ class GatewayFileShare(pulumi.CustomResource):
     @pulumi.getter(name="accessBasedEnumeration")
     def access_based_enumeration(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether to enable Windows ABE, the prime minister, need windowsAcl parameter is set to true in the entry into force of. Default value: `false`. **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version >= 1.0.45 above support.
+        Whether to enable Windows ABE, the prime minister, need windowsAcl parameter is set to true in the entry into force of. Default value: `false`.
+
+        > **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version >= 1.0.45 above support.
         """
         return pulumi.get(self, "access_based_enumeration")
 
@@ -1663,7 +1821,9 @@ class GatewayFileShare(pulumi.CustomResource):
     @pulumi.getter(name="backendLimit")
     def backend_limit(self) -> pulumi.Output[_builtins.int]:
         """
-        The Max upload speed of the gateway file share. Unit: `MB/s`, 0 means unlimited. Value range: `0` ~ `1280`. Default value: `0`. **NOTE:** at the same time if you have to limit the maximum write speed, maximum upload speed is no less than the maximum write speed.
+        The Max upload speed of the gateway file share. Unit: `MB/s`, 0 means unlimited. Value range: `0` ~ `1280`. Default value: `0`.
+
+        > **NOTE:** at the same time if you have to limit the maximum write speed, maximum upload speed is no less than the maximum write speed.
         """
         return pulumi.get(self, "backend_limit")
 
@@ -1703,7 +1863,9 @@ class GatewayFileShare(pulumi.CustomResource):
     @pulumi.getter(name="downloadLimit")
     def download_limit(self) -> pulumi.Output[_builtins.int]:
         """
-        The maximum download speed of the gateway file share. Unit: `MB/s`. `0` means unlimited. Value range: `0` ~ `1280`. **NOTE:** only in copy mode and enable download file data can be set. only when the shared opens the reverse synchronization or acceded to by the speed synchronization Group when, this parameter will not take effect. Gateway version >= 1.3.0 above support.
+        The maximum download speed of the gateway file share. Unit: `MB/s`. `0` means unlimited. Value range: `0` ~ `1280`.
+
+        > **NOTE:** only in copy mode and enable download file data can be set. only when the shared opens the reverse synchronization or acceded to by the speed synchronization Group when, this parameter will not take effect. Gateway version >= 1.3.0 above support.
         """
         return pulumi.get(self, "download_limit")
 
@@ -1711,7 +1873,9 @@ class GatewayFileShare(pulumi.CustomResource):
     @pulumi.getter(name="fastReclaim")
     def fast_reclaim(self) -> pulumi.Output[_builtins.bool]:
         """
-        The whether to enable Upload optimization of the gateway file share, which is suitable for data pure backup migration scenarios. Default value: `false`. **NOTE:** Gateway version >= 1.0.39 above support.
+        The whether to enable Upload optimization of the gateway file share, which is suitable for data pure backup migration scenarios. Default value: `false`.
+
+        > **NOTE:** Gateway version >= 1.0.39 above support.
         """
         return pulumi.get(self, "fast_reclaim")
 
@@ -1743,7 +1907,9 @@ class GatewayFileShare(pulumi.CustomResource):
     @pulumi.getter(name="ignoreDelete")
     def ignore_delete(self) -> pulumi.Output[_builtins.bool]:
         """
-        The whether to ignore deleted of the gateway file share. After the opening of the Gateway side delete file or delete cloud (OSS) corresponding to the file. Default value: `false`. **NOTE:** `ignore_delete` and `remote_sync` cannot be enabled simultaneously. Gateway version >= 1.0.40 above support.
+        The whether to ignore deleted of the gateway file share. After the opening of the Gateway side delete file or delete cloud (OSS) corresponding to the file. Default value: `false`.
+
+        > **NOTE:** `ignore_delete` and `remote_sync` cannot be enabled simultaneously. Gateway version >= 1.0.40 above support.
         """
         return pulumi.get(self, "ignore_delete")
 
@@ -1759,7 +1925,7 @@ class GatewayFileShare(pulumi.CustomResource):
     @pulumi.getter(name="indexId")
     def index_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the file share.
+        (String) The ID of the file share.
         """
         return pulumi.get(self, "index_id")
 
@@ -1767,7 +1933,9 @@ class GatewayFileShare(pulumi.CustomResource):
     @pulumi.getter(name="lagPeriod")
     def lag_period(self) -> pulumi.Output[_builtins.int]:
         """
-        The synchronization delay, I.e. gateway local cache sync to Alibaba Cloud Object Storage Service (oss) of the delay time. Unit: `Seconds`. Value range: `5` ~ `120`. Default value: `5`. **NOTE:** Gateway version >= 1.0.40 above support.
+        The synchronization delay, I.e. gateway local cache sync to Alibaba Cloud Object Storage Service (oss) of the delay time. Unit: `Seconds`. Value range: `5` ~ `120`. Default value: `5`.
+
+        > **NOTE:** Gateway version >= 1.0.40 above support.
         """
         return pulumi.get(self, "lag_period")
 
@@ -1783,7 +1951,9 @@ class GatewayFileShare(pulumi.CustomResource):
     @pulumi.getter(name="nfsV4Optimization")
     def nfs_v4_optimization(self) -> pulumi.Output[_builtins.bool]:
         """
-        The set up gateway file share NFS protocol, whether to enable NFS v4 optimization improve Mount Upload efficiency. Default value: `false`. **NOTE:** If it is enabled, NFS V3 cannot be mounted. The attribute is valid when the attribute `protocol` is `NFS`. Gateway version >= 1.2.0 above support.
+        The set up gateway file share NFS protocol, whether to enable NFS v4 optimization improve Mount Upload efficiency. Default value: `false`.
+
+        > **NOTE:** If it is enabled, NFS V3 cannot be mounted. The attribute is valid when the attribute `protocol` is `NFS`. Gateway version >= 1.2.0 above support.
         """
         return pulumi.get(self, "nfs_v4_optimization")
 
@@ -1807,7 +1977,9 @@ class GatewayFileShare(pulumi.CustomResource):
     @pulumi.getter(name="ossEndpoint")
     def oss_endpoint(self) -> pulumi.Output[_builtins.str]:
         """
-        The gateway file share corresponds to the Object Storage SERVICE (OSS), Bucket Endpoint. **NOTE:** distinguish between intranet and internet Endpoint. We recommend that if the OSS Bucket and the gateway is in the same Region is use the RDS intranet IP Endpoint: `oss-cn-hangzhou-internal.aliyuncs.com`.
+        The gateway file share corresponds to the Object Storage SERVICE (OSS), Bucket Endpoint.
+
+        > **NOTE:** distinguish between intranet and internet Endpoint. We recommend that if the OSS Bucket and the gateway is in the same Region is use the RDS intranet IP Endpoint: `oss-cn-hangzhou-internal.aliyuncs.com`.
         """
         return pulumi.get(self, "oss_endpoint")
 
@@ -1831,7 +2003,9 @@ class GatewayFileShare(pulumi.CustomResource):
     @pulumi.getter(name="pollingInterval")
     def polling_interval(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The reverse synchronization time intervals of the gateway file share. Value range: `15` ~ `36000`. **NOTE:** in copy mode + reverse synchronization is enabled Download file data, value range: `3600` ~ `36000`.
+        The reverse synchronization time intervals of the gateway file share. Value range: `15` ~ `36000`.
+
+        > **NOTE:** in copy mode + reverse synchronization is enabled Download file data, value range: `3600` ~ `36000`.
         """
         return pulumi.get(self, "polling_interval")
 
@@ -1855,7 +2029,9 @@ class GatewayFileShare(pulumi.CustomResource):
     @pulumi.getter(name="remoteSyncDownload")
     def remote_sync_download(self) -> pulumi.Output[_builtins.bool]:
         """
-        Copy mode, whether to download the file data. Default value: `false`. **NOTE:** only when the attribute `remote_sync` is `true` or acceded to by the speed synchronization group, this parameter will not take effect.
+        Copy mode, whether to download the file data. Default value: `false`.
+
+        > **NOTE:** only when the attribute `remote_sync` is `true` or acceded to by the speed synchronization group, this parameter will not take effect.
         """
         return pulumi.get(self, "remote_sync_download")
 
@@ -1895,7 +2071,9 @@ class GatewayFileShare(pulumi.CustomResource):
     @pulumi.getter
     def squash(self) -> pulumi.Output[_builtins.str]:
         """
-        The NFS protocol user mapping of the gateway file share. Valid values: `none`, `root_squash`, `all_squash`, `all_anonymous`. Default value: `none`. **NOTE:** The attribute is valid when the attribute `protocol` is `NFS`.
+        The NFS protocol user mapping of the gateway file share. Valid values: `none`, `root_squash`, `all_squash`, `all_anonymous`. Default value: `none`.
+
+        > **NOTE:** The attribute is valid when the attribute `protocol` is `NFS`.
         """
         return pulumi.get(self, "squash")
 
@@ -1911,7 +2089,9 @@ class GatewayFileShare(pulumi.CustomResource):
     @pulumi.getter(name="transferAcceleration")
     def transfer_acceleration(self) -> pulumi.Output[_builtins.bool]:
         """
-        The set up gateway file share whether to enable transmission acceleration needs corresponding OSS Bucket enabled transport acceleration. **NOTE:** Gateway version >= 1.3.0 above support.
+        The set up gateway file share whether to enable transmission acceleration needs corresponding OSS Bucket enabled transport acceleration.
+
+        > **NOTE:** Gateway version >= 1.3.0 above support.
         """
         return pulumi.get(self, "transfer_acceleration")
 
@@ -1919,7 +2099,9 @@ class GatewayFileShare(pulumi.CustomResource):
     @pulumi.getter(name="windowsAcl")
     def windows_acl(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether to enable by Windows access list (requires AD domain) the permissions control. Default value: `false`. **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version >= 1.0.45 above support.
+        Whether to enable by Windows access list (requires AD domain) the permissions control. Default value: `false`.
+
+        > **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version >= 1.0.45 above support.
         """
         return pulumi.get(self, "windows_acl")
 

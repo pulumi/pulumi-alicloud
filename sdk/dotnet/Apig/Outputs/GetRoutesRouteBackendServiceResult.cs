@@ -14,27 +14,27 @@ namespace Pulumi.AliCloud.Apig.Outputs
     public sealed class GetRoutesRouteBackendServiceResult
     {
         /// <summary>
-        /// The parameter name.
+        /// (String) The parameter name.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// Service port.
+        /// (Int) Service port.
         /// </summary>
         public readonly int Port;
         /// <summary>
-        /// The domain protocol, such as HTTP or HTTPS.
+        /// (String) The domain protocol, such as HTTP or HTTPS.
         /// </summary>
         public readonly string Protocol;
         /// <summary>
-        /// Service ID.
+        /// (String) Service ID.
         /// </summary>
         public readonly string ServiceId;
         /// <summary>
-        /// Service version.
+        /// (String) Service version.
         /// </summary>
         public readonly string Version;
         /// <summary>
-        /// The percentage value of the traffic ratio.
+        /// (Int) The percentage value of the traffic ratio.
         /// </summary>
         public readonly int Weight;
 

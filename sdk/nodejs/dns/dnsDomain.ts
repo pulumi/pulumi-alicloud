@@ -11,7 +11,7 @@ import * as utilities from "../utilities";
  *
  * > **NOTE:** The domain name which you want to add must be already registered and had not added by another account. Every domain name can only exist in a unique group.
  *
- * > **NOTE:** Available in v1.81.0+.
+ * > **NOTE:** Available since v1.81.0+.
  *
  * ## Example Usage
  *
@@ -79,9 +79,12 @@ export class DnsDomain extends pulumi.CustomResource {
         return obj['__pulumiType'] === DnsDomain.__pulumiType;
     }
 
+    /**
+     * (Set) A list of the dns servers.
+     */
     declare public /*out*/ readonly dnsServers: pulumi.Output<string[]>;
     /**
-     * The domain ID.
+     * (String) The domain ID.
      */
     declare public /*out*/ readonly domainId: pulumi.Output<string>;
     /**
@@ -92,11 +95,17 @@ export class DnsDomain extends pulumi.CustomResource {
      * Id of the group in which the domain will add. If not supplied, then use default group.
      */
     declare public readonly groupId: pulumi.Output<string | undefined>;
+    /**
+     * (String) The group name of the domain.
+     */
     declare public /*out*/ readonly groupName: pulumi.Output<string>;
     /**
      * User language.
      */
     declare public readonly lang: pulumi.Output<string | undefined>;
+    /**
+     * (String) The punycode of the domain.
+     */
     declare public /*out*/ readonly punyCode: pulumi.Output<string>;
     /**
      * Remarks information for your domain name.
@@ -161,9 +170,12 @@ export class DnsDomain extends pulumi.CustomResource {
  * Input properties used for looking up and filtering DnsDomain resources.
  */
 export interface DnsDomainState {
+    /**
+     * (Set) A list of the dns servers.
+     */
     dnsServers?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The domain ID.
+     * (String) The domain ID.
      */
     domainId?: pulumi.Input<string | undefined>;
     /**
@@ -174,11 +186,17 @@ export interface DnsDomainState {
      * Id of the group in which the domain will add. If not supplied, then use default group.
      */
     groupId?: pulumi.Input<string | undefined>;
+    /**
+     * (String) The group name of the domain.
+     */
     groupName?: pulumi.Input<string | undefined>;
     /**
      * User language.
      */
     lang?: pulumi.Input<string | undefined>;
+    /**
+     * (String) The punycode of the domain.
+     */
     punyCode?: pulumi.Input<string | undefined>;
     /**
      * Remarks information for your domain name.

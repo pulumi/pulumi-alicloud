@@ -124,7 +124,7 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:maxcompute/quota:Quota")
 public class Quota extends com.pulumi.resources.CustomResource {
     /**
-     * Valid values: odps_intl/odpsplus_intl/odps/odpsplus
+     * Valid values: `odps_intl/odpsplus_intl/odps/odpsplus`
      * - *NOTE:** --odps_intl: International Station standard post-payment -- odpsplus_intl: International Station standard pre-payment -- odps: China Station standard post-payment -- odpsplus: China Station standard pre-payment
      * 
      */
@@ -132,7 +132,7 @@ public class Quota extends com.pulumi.resources.CustomResource {
     private Output<String> commodityCode;
 
     /**
-     * @return Valid values: odps_intl/odpsplus_intl/odps/odpsplus
+     * @return Valid values: `odps_intl/odpsplus_intl/odps/odpsplus`
      * - *NOTE:** --odps_intl: International Station standard post-payment -- odpsplus_intl: International Station standard pre-payment -- odps: China Station standard post-payment -- odpsplus: China Station standard pre-payment
      * 
      */
@@ -140,7 +140,7 @@ public class Quota extends com.pulumi.resources.CustomResource {
         return this.commodityCode;
     }
     /**
-     * Define quota rules when creating quotas, for example:{&#34;CU&#34;:50,&#34;ordTime&#34;:&#34;1:Month&#34;,&#34;autoRenew&#34;:false}.
+     * Define quota rules when creating quotas, for example:{&#34;CU&#34;:50,&#34;`ordTime`&#34;:&#34;1:Month&#34;,&#34;autoRenew&#34;:false}.
      * CU (minimum quota resource size is 50)
      * ordTime 1:Month/Year (1 means quantity: Month/Year is the unit)
      * autoRenew (whether to enable automatic renewal)
@@ -151,7 +151,7 @@ public class Quota extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ String> commodityData;
 
     /**
-     * @return Define quota rules when creating quotas, for example:{&#34;CU&#34;:50,&#34;ordTime&#34;:&#34;1:Month&#34;,&#34;autoRenew&#34;:false}.
+     * @return Define quota rules when creating quotas, for example:{&#34;CU&#34;:50,&#34;`ordTime`&#34;:&#34;1:Month&#34;,&#34;autoRenew&#34;:false}.
      * CU (minimum quota resource size is 50)
      * ordTime 1:Month/Year (1 means quantity: Month/Year is the unit)
      * autoRenew (whether to enable automatic renewal)
@@ -180,7 +180,7 @@ public class Quota extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.partNickName);
     }
     /**
-     * Payment type. Valid values: Subscription/PayAsYouGo
+     * Payment type. Valid values: `Subscription`/`PayAsYouGo`
      * 
      * &gt; **NOTE:** -- PayAsYouGo only needs to be opened once per region. Since the pay-as-you-go quota cannot be deleted, creating this resource with `paymentType = &#34;PayAsYouGo&#34;` adopts the existing pay-as-you-go quota of the region when it has already been opened
      * 
@@ -189,7 +189,7 @@ public class Quota extends com.pulumi.resources.CustomResource {
     private Output<String> paymentType;
 
     /**
-     * @return Payment type. Valid values: Subscription/PayAsYouGo
+     * @return Payment type. Valid values: `Subscription`/`PayAsYouGo`
      * 
      * &gt; **NOTE:** -- PayAsYouGo only needs to be opened once per region. Since the pay-as-you-go quota cannot be deleted, creating this resource with `paymentType = &#34;PayAsYouGo&#34;` adopts the existing pay-as-you-go quota of the region when it has already been opened
      * 

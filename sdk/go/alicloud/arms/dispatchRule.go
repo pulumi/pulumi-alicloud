@@ -137,11 +137,11 @@ type DispatchRule struct {
 
 	// The name of the dispatch policy.
 	DispatchRuleName pulumi.StringOutput `pulumi:"dispatchRuleName"`
-	// The alert handling method. Valid values: CREATE_ALERT: generates an alert. DISCARD_ALERT: discards the alert event and generates no alert.
+	// The alert handling method. Valid values: `CREATE_ALERT`, `DISCARD_ALERT`. DISCARD_ALERT: discards the alert event and generates no alert.
 	DispatchType pulumi.StringPtrOutput `pulumi:"dispatchType"`
 	// Sets the event group. See `groupRules` below. It will be ignored  when `dispatchType = "DISCARD_ALERT"`.
 	GroupRules DispatchRuleGroupRuleArrayOutput `pulumi:"groupRules"`
-	// Specifies whether to send the restored alert. Valid values: true: sends the alert. false: does not send the alert.
+	// Specifies whether to send the restored alert. Valid values: `true`: sends the alert. false: does not send the alert.
 	IsRecover pulumi.BoolPtrOutput `pulumi:"isRecover"`
 	// Sets the dispatch rule. See `labelMatchExpressionGrid` below.
 	LabelMatchExpressionGrids DispatchRuleLabelMatchExpressionGridArrayOutput `pulumi:"labelMatchExpressionGrids"`
@@ -149,7 +149,7 @@ type DispatchRule struct {
 	NotifyRules DispatchRuleNotifyRuleArrayOutput `pulumi:"notifyRules"`
 	// Sets the notification template. See `notifyTemplate` below.
 	NotifyTemplates DispatchRuleNotifyTemplateArrayOutput `pulumi:"notifyTemplates"`
-	// The resource status of Alert Dispatch Rule.
+	// (String) The resource status of Alert Dispatch Rule.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -197,11 +197,11 @@ func GetDispatchRule(ctx *pulumi.Context,
 type dispatchRuleState struct {
 	// The name of the dispatch policy.
 	DispatchRuleName *string `pulumi:"dispatchRuleName"`
-	// The alert handling method. Valid values: CREATE_ALERT: generates an alert. DISCARD_ALERT: discards the alert event and generates no alert.
+	// The alert handling method. Valid values: `CREATE_ALERT`, `DISCARD_ALERT`. DISCARD_ALERT: discards the alert event and generates no alert.
 	DispatchType *string `pulumi:"dispatchType"`
 	// Sets the event group. See `groupRules` below. It will be ignored  when `dispatchType = "DISCARD_ALERT"`.
 	GroupRules []DispatchRuleGroupRule `pulumi:"groupRules"`
-	// Specifies whether to send the restored alert. Valid values: true: sends the alert. false: does not send the alert.
+	// Specifies whether to send the restored alert. Valid values: `true`: sends the alert. false: does not send the alert.
 	IsRecover *bool `pulumi:"isRecover"`
 	// Sets the dispatch rule. See `labelMatchExpressionGrid` below.
 	LabelMatchExpressionGrids []DispatchRuleLabelMatchExpressionGrid `pulumi:"labelMatchExpressionGrids"`
@@ -209,18 +209,18 @@ type dispatchRuleState struct {
 	NotifyRules []DispatchRuleNotifyRule `pulumi:"notifyRules"`
 	// Sets the notification template. See `notifyTemplate` below.
 	NotifyTemplates []DispatchRuleNotifyTemplate `pulumi:"notifyTemplates"`
-	// The resource status of Alert Dispatch Rule.
+	// (String) The resource status of Alert Dispatch Rule.
 	Status *string `pulumi:"status"`
 }
 
 type DispatchRuleState struct {
 	// The name of the dispatch policy.
 	DispatchRuleName pulumi.StringPtrInput
-	// The alert handling method. Valid values: CREATE_ALERT: generates an alert. DISCARD_ALERT: discards the alert event and generates no alert.
+	// The alert handling method. Valid values: `CREATE_ALERT`, `DISCARD_ALERT`. DISCARD_ALERT: discards the alert event and generates no alert.
 	DispatchType pulumi.StringPtrInput
 	// Sets the event group. See `groupRules` below. It will be ignored  when `dispatchType = "DISCARD_ALERT"`.
 	GroupRules DispatchRuleGroupRuleArrayInput
-	// Specifies whether to send the restored alert. Valid values: true: sends the alert. false: does not send the alert.
+	// Specifies whether to send the restored alert. Valid values: `true`: sends the alert. false: does not send the alert.
 	IsRecover pulumi.BoolPtrInput
 	// Sets the dispatch rule. See `labelMatchExpressionGrid` below.
 	LabelMatchExpressionGrids DispatchRuleLabelMatchExpressionGridArrayInput
@@ -228,7 +228,7 @@ type DispatchRuleState struct {
 	NotifyRules DispatchRuleNotifyRuleArrayInput
 	// Sets the notification template. See `notifyTemplate` below.
 	NotifyTemplates DispatchRuleNotifyTemplateArrayInput
-	// The resource status of Alert Dispatch Rule.
+	// (String) The resource status of Alert Dispatch Rule.
 	Status pulumi.StringPtrInput
 }
 
@@ -245,11 +245,11 @@ func DispatchRuleExists(ctx *pulumi.Context,
 type dispatchRuleArgs struct {
 	// The name of the dispatch policy.
 	DispatchRuleName string `pulumi:"dispatchRuleName"`
-	// The alert handling method. Valid values: CREATE_ALERT: generates an alert. DISCARD_ALERT: discards the alert event and generates no alert.
+	// The alert handling method. Valid values: `CREATE_ALERT`, `DISCARD_ALERT`. DISCARD_ALERT: discards the alert event and generates no alert.
 	DispatchType *string `pulumi:"dispatchType"`
 	// Sets the event group. See `groupRules` below. It will be ignored  when `dispatchType = "DISCARD_ALERT"`.
 	GroupRules []DispatchRuleGroupRule `pulumi:"groupRules"`
-	// Specifies whether to send the restored alert. Valid values: true: sends the alert. false: does not send the alert.
+	// Specifies whether to send the restored alert. Valid values: `true`: sends the alert. false: does not send the alert.
 	IsRecover *bool `pulumi:"isRecover"`
 	// Sets the dispatch rule. See `labelMatchExpressionGrid` below.
 	LabelMatchExpressionGrids []DispatchRuleLabelMatchExpressionGrid `pulumi:"labelMatchExpressionGrids"`
@@ -263,11 +263,11 @@ type dispatchRuleArgs struct {
 type DispatchRuleArgs struct {
 	// The name of the dispatch policy.
 	DispatchRuleName pulumi.StringInput
-	// The alert handling method. Valid values: CREATE_ALERT: generates an alert. DISCARD_ALERT: discards the alert event and generates no alert.
+	// The alert handling method. Valid values: `CREATE_ALERT`, `DISCARD_ALERT`. DISCARD_ALERT: discards the alert event and generates no alert.
 	DispatchType pulumi.StringPtrInput
 	// Sets the event group. See `groupRules` below. It will be ignored  when `dispatchType = "DISCARD_ALERT"`.
 	GroupRules DispatchRuleGroupRuleArrayInput
-	// Specifies whether to send the restored alert. Valid values: true: sends the alert. false: does not send the alert.
+	// Specifies whether to send the restored alert. Valid values: `true`: sends the alert. false: does not send the alert.
 	IsRecover pulumi.BoolPtrInput
 	// Sets the dispatch rule. See `labelMatchExpressionGrid` below.
 	LabelMatchExpressionGrids DispatchRuleLabelMatchExpressionGridArrayInput
@@ -369,7 +369,7 @@ func (o DispatchRuleOutput) DispatchRuleName() pulumi.StringOutput {
 	return o.ApplyT(func(v *DispatchRule) pulumi.StringOutput { return v.DispatchRuleName }).(pulumi.StringOutput)
 }
 
-// The alert handling method. Valid values: CREATE_ALERT: generates an alert. DISCARD_ALERT: discards the alert event and generates no alert.
+// The alert handling method. Valid values: `CREATE_ALERT`, `DISCARD_ALERT`. DISCARD_ALERT: discards the alert event and generates no alert.
 func (o DispatchRuleOutput) DispatchType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DispatchRule) pulumi.StringPtrOutput { return v.DispatchType }).(pulumi.StringPtrOutput)
 }
@@ -379,7 +379,7 @@ func (o DispatchRuleOutput) GroupRules() DispatchRuleGroupRuleArrayOutput {
 	return o.ApplyT(func(v *DispatchRule) DispatchRuleGroupRuleArrayOutput { return v.GroupRules }).(DispatchRuleGroupRuleArrayOutput)
 }
 
-// Specifies whether to send the restored alert. Valid values: true: sends the alert. false: does not send the alert.
+// Specifies whether to send the restored alert. Valid values: `true`: sends the alert. false: does not send the alert.
 func (o DispatchRuleOutput) IsRecover() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *DispatchRule) pulumi.BoolPtrOutput { return v.IsRecover }).(pulumi.BoolPtrOutput)
 }
@@ -401,7 +401,7 @@ func (o DispatchRuleOutput) NotifyTemplates() DispatchRuleNotifyTemplateArrayOut
 	return o.ApplyT(func(v *DispatchRule) DispatchRuleNotifyTemplateArrayOutput { return v.NotifyTemplates }).(DispatchRuleNotifyTemplateArrayOutput)
 }
 
-// The resource status of Alert Dispatch Rule.
+// (String) The resource status of Alert Dispatch Rule.
 func (o DispatchRuleOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *DispatchRule) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

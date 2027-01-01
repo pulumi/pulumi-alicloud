@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
  *
  * For information about WAF Certificate and how to use it, see [What is Certificate](https://www.alibabacloud.com/help/doc-detail/28517.htm).
  *
- * > **NOTE:** Available in v1.135.0+.
+ * > **NOTE:** Available since v1.135.0+.
  *
  * ## Example Usage
  *
@@ -87,7 +87,9 @@ export class Certificate extends pulumi.CustomResource {
      */
     declare public readonly certificate: pulumi.Output<string | undefined>;
     /**
-     * The certificate id is automatically generated when you upload your certificate content.**NOTE:** you can also use Certificate ID saved in SSL.
+     * The certificate id is automatically generated when you upload your certificate content.
+     *
+     * > **NOTE:** you can also use Certificate ID saved in SSL.
      */
     declare public readonly certificateId: pulumi.Output<string>;
     /**
@@ -155,7 +157,9 @@ export interface CertificateState {
      */
     certificate?: pulumi.Input<string | undefined>;
     /**
-     * The certificate id is automatically generated when you upload your certificate content.**NOTE:** you can also use Certificate ID saved in SSL.
+     * The certificate id is automatically generated when you upload your certificate content.
+     *
+     * > **NOTE:** you can also use Certificate ID saved in SSL.
      */
     certificateId?: pulumi.Input<string | undefined>;
     /**
@@ -185,7 +189,9 @@ export interface CertificateArgs {
      */
     certificate?: pulumi.Input<string | undefined>;
     /**
-     * The certificate id is automatically generated when you upload your certificate content.**NOTE:** you can also use Certificate ID saved in SSL.
+     * The certificate id is automatically generated when you upload your certificate content.
+     *
+     * > **NOTE:** you can also use Certificate ID saved in SSL.
      */
     certificateId?: pulumi.Input<string | undefined>;
     /**

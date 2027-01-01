@@ -16,67 +16,6 @@ namespace Pulumi.AliCloud.Cfg
     /// 
     /// &gt; **NOTE:** Available since v1.124.0.
     /// 
-    /// ## Example Usage
-    /// 
-    /// Basic Usage
-    /// 
-    /// ```csharp
-    /// using System.Collections.Generic;
-    /// using System.Linq;
-    /// using Pulumi;
-    /// using AliCloud = Pulumi.AliCloud;
-    /// 
-    /// return await Deployment.RunAsync(() =&gt; 
-    /// {
-    ///     var config = new Config();
-    ///     var name = config.Get("name") ?? "tf-example";
-    ///     var @default = AliCloud.ResourceManager.GetAccounts.Invoke(new()
-    ///     {
-    ///         Status = "CreateSuccess",
-    ///     });
-    /// 
-    ///     var last = @default.Apply(@default =&gt; @default.Apply(getAccountsResult =&gt; getAccountsResult.Accounts).Length).Apply(length =&gt; length - 1);
-    /// 
-    ///     var defaultAggregator = new AliCloud.Cfg.Aggregator("default", new()
-    ///     {
-    ///         AggregatorAccounts = new[]
-    ///         {
-    ///             new AliCloud.Cfg.Inputs.AggregatorAggregatorAccountArgs
-    ///             {
-    ///                 AccountId = @default.Apply(@default =&gt; @default.Apply(getAccountsResult =&gt; getAccountsResult.Accounts)[last].AccountId),
-    ///                 AccountName = @default.Apply(@default =&gt; @default.Apply(getAccountsResult =&gt; getAccountsResult.Accounts)[last].DisplayName),
-    ///                 AccountType = "ResourceDirectory",
-    ///             },
-    ///         },
-    ///         AggregatorName = name,
-    ///         Description = name,
-    ///         AggregatorType = "CUSTOM",
-    ///     });
-    /// 
-    ///     var defaultAggregateConfigRule = new AliCloud.Cfg.AggregateConfigRule("default", new()
-    ///     {
-    ///         AggregateConfigRuleName = "contains-tag",
-    ///         AggregatorId = defaultAggregator.Id,
-    ///         ConfigRuleTriggerTypes = "ConfigurationItemChangeNotification",
-    ///         SourceOwner = "ALIYUN",
-    ///         SourceIdentifier = "contains-tag",
-    ///         RiskLevel = 1,
-    ///         ResourceTypesScopes = new[]
-    ///         {
-    ///             "ACS::ECS::Instance",
-    ///         },
-    ///         InputParameters = 
-    ///         {
-    ///             { "key", "example" },
-    ///             { "value", "example" },
-    ///         },
-    ///     });
-    /// 
-    /// });
-    /// ```
-    /// 
-    /// 📚 Need more examples? VIEW MORE EXAMPLES
-    /// 
     /// ## Import
     /// 
     /// Cloud Config Aggregate Config Rule can be imported using the id, which consists of AggregatorId and config_rule_id, e.g.
@@ -101,7 +40,7 @@ namespace Pulumi.AliCloud.Cfg
         public Output<string> AggregatorId { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.141.0) The rule ID of Aggregate Config Rule.
+        /// (String, Available since v1.141.0) The rule ID of Aggregate Config Rule.
         /// </summary>
         [Output("configRuleId")]
         public Output<string> ConfigRuleId { get; private set; } = null!;
@@ -110,6 +49,7 @@ namespace Pulumi.AliCloud.Cfg
         /// The trigger type of the rule. Valid values:
         /// - `ConfigurationItemChangeNotification`: The rule is triggered by configuration changes.
         /// - `ScheduledNotification`: The rule is periodically triggered.
+        /// 
         /// &gt; **NOTE:** Separate multiple trigger types with commas (,).
         /// </summary>
         [Output("configRuleTriggerTypes")]
@@ -128,13 +68,13 @@ namespace Pulumi.AliCloud.Cfg
         public Output<string?> ExcludeResourceIdsScope { get; private set; } = null!;
 
         /// <summary>
-        /// The rule monitors excluded tags, only applies to rules created based on managed rules. See `ExcludeTagsScope` below for details.
+        /// Tag key-value pairs used to exclude resources from evaluation. Applies only to managed rules. See `ExcludeTagsScope` below for details.
         /// </summary>
         [Output("excludeTagsScopes")]
         public Output<ImmutableArray<Outputs.AggregateConfigRuleExcludeTagsScope>> ExcludeTagsScopes { get; private set; } = null!;
 
         /// <summary>
-        /// The settings map of the input parameters for the rule.
+        /// The input parameter names and values required by the selected rule template.
         /// </summary>
         [Output("inputParameters")]
         public Output<ImmutableDictionary<string, string>?> InputParameters { get; private set; } = null!;
@@ -158,7 +98,7 @@ namespace Pulumi.AliCloud.Cfg
         public Output<string?> ResourceGroupIdsScope { get; private set; } = null!;
 
         /// <summary>
-        /// Resource types to be evaluated. [Alibaba Cloud services that support Cloud Config.](https://www.alibabacloud.com/help/en/doc-detail/127411.htm)
+        /// The resource types to evaluate, such as `["ACS::ECS::Instance"]`. [Alibaba Cloud services that support Cloud Config.](https://www.alibabacloud.com/help/en/doc-detail/127411.htm)
         /// </summary>
         [Output("resourceTypesScopes")]
         public Output<ImmutableArray<string>> ResourceTypesScopes { get; private set; } = null!;
@@ -176,7 +116,7 @@ namespace Pulumi.AliCloud.Cfg
         public Output<string> SourceIdentifier { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies whether you or Alibaba Cloud owns and manages the rule. Valid values: `CUSTOM_FC`: The rule is a custom rule and you own the rule. `ALIYUN`: The rule is a managed rule and Alibaba Cloud owns the rule.
+        /// Specifies whether you or Alibaba Cloud owns and manages the rule. Valid values: `ALIYUN`, `CUSTOM_FC`. `ALIYUN`: The rule is a managed rule and Alibaba Cloud owns the rule.
         /// </summary>
         [Output("sourceOwner")]
         public Output<string> SourceOwner { get; private set; } = null!;
@@ -261,6 +201,7 @@ namespace Pulumi.AliCloud.Cfg
         /// The trigger type of the rule. Valid values:
         /// - `ConfigurationItemChangeNotification`: The rule is triggered by configuration changes.
         /// - `ScheduledNotification`: The rule is periodically triggered.
+        /// 
         /// &gt; **NOTE:** Separate multiple trigger types with commas (,).
         /// </summary>
         [Input("configRuleTriggerTypes", required: true)]
@@ -282,7 +223,7 @@ namespace Pulumi.AliCloud.Cfg
         private InputList<Inputs.AggregateConfigRuleExcludeTagsScopeArgs>? _excludeTagsScopes;
 
         /// <summary>
-        /// The rule monitors excluded tags, only applies to rules created based on managed rules. See `ExcludeTagsScope` below for details.
+        /// Tag key-value pairs used to exclude resources from evaluation. Applies only to managed rules. See `ExcludeTagsScope` below for details.
         /// </summary>
         public InputList<Inputs.AggregateConfigRuleExcludeTagsScopeArgs> ExcludeTagsScopes
         {
@@ -294,7 +235,7 @@ namespace Pulumi.AliCloud.Cfg
         private InputMap<string>? _inputParameters;
 
         /// <summary>
-        /// The settings map of the input parameters for the rule.
+        /// The input parameter names and values required by the selected rule template.
         /// </summary>
         public InputMap<string> InputParameters
         {
@@ -324,7 +265,7 @@ namespace Pulumi.AliCloud.Cfg
         private InputList<string>? _resourceTypesScopes;
 
         /// <summary>
-        /// Resource types to be evaluated. [Alibaba Cloud services that support Cloud Config.](https://www.alibabacloud.com/help/en/doc-detail/127411.htm)
+        /// The resource types to evaluate, such as `["ACS::ECS::Instance"]`. [Alibaba Cloud services that support Cloud Config.](https://www.alibabacloud.com/help/en/doc-detail/127411.htm)
         /// </summary>
         public InputList<string> ResourceTypesScopes
         {
@@ -345,7 +286,7 @@ namespace Pulumi.AliCloud.Cfg
         public Input<string> SourceIdentifier { get; set; } = null!;
 
         /// <summary>
-        /// Specifies whether you or Alibaba Cloud owns and manages the rule. Valid values: `CUSTOM_FC`: The rule is a custom rule and you own the rule. `ALIYUN`: The rule is a managed rule and Alibaba Cloud owns the rule.
+        /// Specifies whether you or Alibaba Cloud owns and manages the rule. Valid values: `ALIYUN`, `CUSTOM_FC`. `ALIYUN`: The rule is a managed rule and Alibaba Cloud owns the rule.
         /// </summary>
         [Input("sourceOwner", required: true)]
         public Input<string> SourceOwner { get; set; } = null!;
@@ -389,7 +330,7 @@ namespace Pulumi.AliCloud.Cfg
         public Input<string>? AggregatorId { get; set; }
 
         /// <summary>
-        /// (Available since v1.141.0) The rule ID of Aggregate Config Rule.
+        /// (String, Available since v1.141.0) The rule ID of Aggregate Config Rule.
         /// </summary>
         [Input("configRuleId")]
         public Input<string>? ConfigRuleId { get; set; }
@@ -398,6 +339,7 @@ namespace Pulumi.AliCloud.Cfg
         /// The trigger type of the rule. Valid values:
         /// - `ConfigurationItemChangeNotification`: The rule is triggered by configuration changes.
         /// - `ScheduledNotification`: The rule is periodically triggered.
+        /// 
         /// &gt; **NOTE:** Separate multiple trigger types with commas (,).
         /// </summary>
         [Input("configRuleTriggerTypes")]
@@ -419,7 +361,7 @@ namespace Pulumi.AliCloud.Cfg
         private InputList<Inputs.AggregateConfigRuleExcludeTagsScopeGetArgs>? _excludeTagsScopes;
 
         /// <summary>
-        /// The rule monitors excluded tags, only applies to rules created based on managed rules. See `ExcludeTagsScope` below for details.
+        /// Tag key-value pairs used to exclude resources from evaluation. Applies only to managed rules. See `ExcludeTagsScope` below for details.
         /// </summary>
         public InputList<Inputs.AggregateConfigRuleExcludeTagsScopeGetArgs> ExcludeTagsScopes
         {
@@ -431,7 +373,7 @@ namespace Pulumi.AliCloud.Cfg
         private InputMap<string>? _inputParameters;
 
         /// <summary>
-        /// The settings map of the input parameters for the rule.
+        /// The input parameter names and values required by the selected rule template.
         /// </summary>
         public InputMap<string> InputParameters
         {
@@ -461,7 +403,7 @@ namespace Pulumi.AliCloud.Cfg
         private InputList<string>? _resourceTypesScopes;
 
         /// <summary>
-        /// Resource types to be evaluated. [Alibaba Cloud services that support Cloud Config.](https://www.alibabacloud.com/help/en/doc-detail/127411.htm)
+        /// The resource types to evaluate, such as `["ACS::ECS::Instance"]`. [Alibaba Cloud services that support Cloud Config.](https://www.alibabacloud.com/help/en/doc-detail/127411.htm)
         /// </summary>
         public InputList<string> ResourceTypesScopes
         {
@@ -482,7 +424,7 @@ namespace Pulumi.AliCloud.Cfg
         public Input<string>? SourceIdentifier { get; set; }
 
         /// <summary>
-        /// Specifies whether you or Alibaba Cloud owns and manages the rule. Valid values: `CUSTOM_FC`: The rule is a custom rule and you own the rule. `ALIYUN`: The rule is a managed rule and Alibaba Cloud owns the rule.
+        /// Specifies whether you or Alibaba Cloud owns and manages the rule. Valid values: `ALIYUN`, `CUSTOM_FC`. `ALIYUN`: The rule is a managed rule and Alibaba Cloud owns the rule.
         /// </summary>
         [Input("sourceOwner")]
         public Input<string>? SourceOwner { get; set; }

@@ -118,42 +118,42 @@ public class AclRule extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.description);
     }
     /**
-     * The destination address. It is an IPv4 address range in CIDR format. Default value: 0.0.0.0/0.
+     * The destination address. It is an IPv4 address range in CIDR format. Default value: `0.0.0.0/0`.
      * 
      */
     @Export(name="destCidr", refs={String.class}, tree="[0]")
     private Output<String> destCidr;
 
     /**
-     * @return The destination address. It is an IPv4 address range in CIDR format. Default value: 0.0.0.0/0.
+     * @return The destination address. It is an IPv4 address range in CIDR format. Default value: `0.0.0.0/0`.
      * 
      */
     public Output<String> destCidr() {
         return this.destCidr;
     }
     /**
-     * The range of the destination port. Valid value: 80/80.
+     * The range of the destination port. Valid value: `80/80`.
      * 
      */
     @Export(name="destPortRange", refs={String.class}, tree="[0]")
     private Output<String> destPortRange;
 
     /**
-     * @return The range of the destination port. Valid value: 80/80.
+     * @return The range of the destination port. Valid value: `80/80`.
      * 
      */
     public Output<String> destPortRange() {
         return this.destPortRange;
     }
     /**
-     * The direction of the ACL rule. Valid values: in|out.
+     * The direction of the ACL rule. Valid values: `in` or `out`
      * 
      */
     @Export(name="direction", refs={String.class}, tree="[0]")
     private Output<String> direction;
 
     /**
-     * @return The direction of the ACL rule. Valid values: in|out.
+     * @return The direction of the ACL rule. Valid values: `in` or `out`
      * 
      */
     public Output<String> direction() {
@@ -174,14 +174,14 @@ public class AclRule extends com.pulumi.resources.CustomResource {
         return this.ipProtocol;
     }
     /**
-     * The policy used by the ACL rule. Valid values: accept|drop.
+     * The policy used by the ACL rule. Valid values: `accept` or `drop`
      * 
      */
     @Export(name="policy", refs={String.class}, tree="[0]")
     private Output<String> policy;
 
     /**
-     * @return The policy used by the ACL rule. Valid values: accept|drop.
+     * @return The policy used by the ACL rule. Valid values: `accept` or `drop`
      * 
      */
     public Output<String> policy() {
@@ -202,28 +202,28 @@ public class AclRule extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.priority);
     }
     /**
-     * The source address. It is an IPv4 address range in the CIDR format. Default value: 0.0.0.0/0.
+     * The source address. It is an IPv4 address range in the CIDR format. Default value: `0.0.0.0/0`.
      * 
      */
     @Export(name="sourceCidr", refs={String.class}, tree="[0]")
     private Output<String> sourceCidr;
 
     /**
-     * @return The source address. It is an IPv4 address range in the CIDR format. Default value: 0.0.0.0/0.
+     * @return The source address. It is an IPv4 address range in the CIDR format. Default value: `0.0.0.0/0`.
      * 
      */
     public Output<String> sourceCidr() {
         return this.sourceCidr;
     }
     /**
-     * The range of the source port. Valid value: 80/80.
+     * The range of the source port. Valid value: `80/80`.
      * 
      */
     @Export(name="sourcePortRange", refs={String.class}, tree="[0]")
     private Output<String> sourcePortRange;
 
     /**
-     * @return The range of the source port. Valid value: 80/80.
+     * @return The range of the source port. Valid value: `80/80`.
      * 
      */
     public Output<String> sourcePortRange() {

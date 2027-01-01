@@ -16,14 +16,14 @@ public final class TransitRouterMulticastDomainAssociationState extends com.pulu
     public static final TransitRouterMulticastDomainAssociationState Empty = new TransitRouterMulticastDomainAssociationState();
 
     /**
-     * The status of the Transit Router Multicast Domain Association.
+     * (String) The status of the Transit Router Multicast Domain Association.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the Transit Router Multicast Domain Association.
+     * @return (String) The status of the Transit Router Multicast Domain Association.
      * 
      */
     public Optional<Output<String>> status() {
@@ -103,7 +103,7 @@ public final class TransitRouterMulticastDomainAssociationState extends com.pulu
         }
 
         /**
-         * @param status The status of the Transit Router Multicast Domain Association.
+         * @param status (String) The status of the Transit Router Multicast Domain Association.
          * 
          * @return builder
          * 
@@ -114,7 +114,7 @@ public final class TransitRouterMulticastDomainAssociationState extends com.pulu
         }
 
         /**
-         * @param status The status of the Transit Router Multicast Domain Association.
+         * @param status (String) The status of the Transit Router Multicast Domain Association.
          * 
          * @return builder
          * 

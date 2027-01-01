@@ -263,9 +263,11 @@ import (
 //
 // ### Deleting `amqp.Instance` or removing it from your configuration
 //
-// The `amqp.Instance` resource allows you to manage  `paymentType = "PayAsYouGo"`  instance, but Terraform cannot destroy it.
-// Deleting the subscription resource or removing it from your configuration will remove it from your state file and management, but will not destroy the Instance.
-// You can resume managing the subscription instance via the AlibabaCloud Console.
+// This resource supports destroying both post-paid and subscription instances. Post-paid instances (`paymentType = "PayAsYouGo"`, including Serverless instances) are released through the `amqp-open DeleteInstance` API, and subscription (`paymentType = "Subscription"`) instances are unsubscribed through the BSS `RefundInstance` API. Deleting the resource or removing it from your configuration removes it from your state file and releases the instance; Terraform waits until the instance no longer exists before completing.
+//
+// > **NOTE:** To keep the instance managed outside of Terraform without releasing it, use `lifecycle { preventDestroy = true }` or `terraform state rm` instead of removing the resource block; simply removing the block releases the instance.
+//
+// > **NOTE:** Unsubscribing a subscription instance is subject to BSS business rules (for example, an existing refunding order blocks a new refund) and may take longer than the default `delete` timeout (5 minutes, of which 3 minutes are a fixed initial delay before polling). If the refund is slow to take effect, raise `timeouts { delete = ... }` accordingly. Destroy is idempotent: re-running destroy after the instance is already released or the refund order already exists succeeds without error.
 //
 // 📚 Need more examples? VIEW MORE EXAMPLES
 //
@@ -283,7 +285,7 @@ type Instance struct {
 	AuthModel pulumi.StringPtrOutput `pulumi:"authModel"`
 	// Renewal method. Automatic renewal: true; Manual renewal: false. When RenewalStatus has a value, the value of RenewalStatus shall prevail.
 	AutoRenew pulumi.BoolPtrOutput `pulumi:"autoRenew"`
-	// The time when the order was created. Unix timestamp, to millisecond level.
+	// (String) The time when the order was created. Unix timestamp, to millisecond level.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The deployment architecture for Serverless instances. Valid values:
 	Edition pulumi.StringOutput `pulumi:"edition"`
@@ -296,11 +298,6 @@ type Instance struct {
 	// The instance name.
 	InstanceName pulumi.StringOutput `pulumi:"instanceName"`
 	// Instance type. Valid values:
-	// - professional: professional Edition
-	// - enterprise: enterprise Edition
-	// - vip: Platinum Edition.
-	// - serverless: Serverless Edition.
-	// > **NOTE:** Do not set `instanceType` when creating a serverless instance. Set `paymentType = "PayAsYouGo"` and choose `serverlessChargeType = "onDemand"` or `serverlessChargeType = "provisioned"`.
 	InstanceType pulumi.StringOutput `pulumi:"instanceType"`
 	// The ID of the KMS key used for storage encryption. The key must be in the same region as the instance, enabled, symmetric, and usable for encryption and decryption. This argument must be specified together with `encryptedInstance = true` when the instance is created. Changing `kmsKeyId` replaces the instance.
 	KmsKeyId pulumi.StringPtrOutput `pulumi:"kmsKeyId"`
@@ -313,16 +310,16 @@ type Instance struct {
 	// Configure the private network TPS traffic peak, please set the value according to the cloud message queue RabbitMQ version of the console purchase page given.
 	MaxTps pulumi.StringOutput `pulumi:"maxTps"`
 	// This parameter must be provided while you change the instance specification. Type of instance lifting and lowering:
-	// - Upgrade: Upgrade
-	// - Downgrade: Downgrading.
+	// - `Upgrade`: Upgrade
+	// - `Downgrade`: Downgrading.
 	ModifyType pulumi.StringPtrOutput `pulumi:"modifyType"`
 	// The Payment type. Valid value:
-	// - Subscription: Pre-paid.
-	// - PayAsYouGo: Post-paid, and for serverless Edition.
+	// - `Subscription`: Pre-paid.
+	// - `PayAsYouGo`: Post-paid, and for serverless Edition.
 	PaymentType pulumi.StringOutput `pulumi:"paymentType"`
 	// Prepayment cycle, unit: periodCycle. This parameter is valid when PaymentType is set to Subscription.
 	Period pulumi.IntPtrOutput `pulumi:"period"`
-	// Prepaid cycle units. Value: Month, Year.
+	// Prepaid cycle units. Value: Month, Year. Valid values: `Month`, `Year`.
 	PeriodCycle pulumi.StringPtrOutput `pulumi:"periodCycle"`
 	// The provisioned TPS capacity for reserved + elastic instances.
 	ProvisionedCapacity pulumi.IntPtrOutput `pulumi:"provisionedCapacity"`
@@ -330,17 +327,19 @@ type Instance struct {
 	QueueCapacity pulumi.StringOutput `pulumi:"queueCapacity"`
 	// The number of automatic renewal cycles.
 	RenewalDuration pulumi.IntOutput `pulumi:"renewalDuration"`
-	// Auto-Renewal Cycle Unit Values Include: Month: Month. Year: Years.
+	// Auto-Renewal Cycle Unit Values Include: Month: Month. Year: Years. Valid values: `Month`, `Year`.
 	RenewalDurationUnit pulumi.StringOutput `pulumi:"renewalDurationUnit"`
-	// The renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. NotRenewal: no renewal.
+	// The renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. NotRenewal: no renewal. Valid values: `AutoRenewal`, `ManualRenewal`, `NotRenewal`.
 	RenewalStatus pulumi.StringOutput `pulumi:"renewalStatus"`
-	// The ID of the security group. **NOTE:** From version 1.274.0, `securityGroupId` is required.
+	// The ID of the security group.
+	//
+	// > **NOTE:** From version 1.274.0, `securityGroupId` is required.
 	SecurityGroupId pulumi.StringPtrOutput `pulumi:"securityGroupId"`
 	// The billing type of the serverless instance. Valid values: `onDemand`, `provisioned`.
 	ServerlessChargeType pulumi.StringPtrOutput `pulumi:"serverlessChargeType"`
 	// Whether to enable the Serverless elastic capability on the instance.
 	ServerlessSwitch pulumi.BoolOutput `pulumi:"serverlessSwitch"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// Configure the message storage space. Unit: GB. The value is as follows:  Professional Edition and Enterprise Edition: Fixed to 0. Description A value of 0 indicates that the Professional Edition and Enterprise Edition instances do not charge storage fees, but do not have storage space. Platinum version example: m × 100, where the value range of m is [7,28].
 	StorageSize pulumi.StringOutput `pulumi:"storageSize"`
@@ -352,9 +351,13 @@ type Instance struct {
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
 	// Configure the storage duration of message traces. Unit: Days. The value is as follows:  3:3 days 7:7 days 15:15 days This parameter is valid when SupportTracing is true.
 	TracingStorageTime pulumi.IntOutput `pulumi:"tracingStorageTime"`
-	// The ID of the VPC. **NOTE:** From version 1.274.0, `vpcId` is required.
+	// The ID of the VPC.
+	//
+	// > **NOTE:** From version 1.274.0, `vpcId` is required.
 	VpcId pulumi.StringPtrOutput `pulumi:"vpcId"`
-	// The IDs of the vSwitches with which the instance is associated. `vswitchIds` only supports setting two values. **NOTE:** From version 1.274.0, `vswitchIds` is required.
+	// The IDs of the vSwitches with which the instance is associated. `vswitchIds` only supports setting two values.
+	//
+	// > **NOTE:** From version 1.274.0, `vswitchIds` is required.
 	VswitchIds pulumi.StringArrayOutput `pulumi:"vswitchIds"`
 }
 
@@ -395,7 +398,7 @@ type instanceState struct {
 	AuthModel *string `pulumi:"authModel"`
 	// Renewal method. Automatic renewal: true; Manual renewal: false. When RenewalStatus has a value, the value of RenewalStatus shall prevail.
 	AutoRenew *bool `pulumi:"autoRenew"`
-	// The time when the order was created. Unix timestamp, to millisecond level.
+	// (String) The time when the order was created. Unix timestamp, to millisecond level.
 	CreateTime *string `pulumi:"createTime"`
 	// The deployment architecture for Serverless instances. Valid values:
 	Edition *string `pulumi:"edition"`
@@ -408,11 +411,6 @@ type instanceState struct {
 	// The instance name.
 	InstanceName *string `pulumi:"instanceName"`
 	// Instance type. Valid values:
-	// - professional: professional Edition
-	// - enterprise: enterprise Edition
-	// - vip: Platinum Edition.
-	// - serverless: Serverless Edition.
-	// > **NOTE:** Do not set `instanceType` when creating a serverless instance. Set `paymentType = "PayAsYouGo"` and choose `serverlessChargeType = "onDemand"` or `serverlessChargeType = "provisioned"`.
 	InstanceType *string `pulumi:"instanceType"`
 	// The ID of the KMS key used for storage encryption. The key must be in the same region as the instance, enabled, symmetric, and usable for encryption and decryption. This argument must be specified together with `encryptedInstance = true` when the instance is created. Changing `kmsKeyId` replaces the instance.
 	KmsKeyId *string `pulumi:"kmsKeyId"`
@@ -425,16 +423,16 @@ type instanceState struct {
 	// Configure the private network TPS traffic peak, please set the value according to the cloud message queue RabbitMQ version of the console purchase page given.
 	MaxTps *string `pulumi:"maxTps"`
 	// This parameter must be provided while you change the instance specification. Type of instance lifting and lowering:
-	// - Upgrade: Upgrade
-	// - Downgrade: Downgrading.
+	// - `Upgrade`: Upgrade
+	// - `Downgrade`: Downgrading.
 	ModifyType *string `pulumi:"modifyType"`
 	// The Payment type. Valid value:
-	// - Subscription: Pre-paid.
-	// - PayAsYouGo: Post-paid, and for serverless Edition.
+	// - `Subscription`: Pre-paid.
+	// - `PayAsYouGo`: Post-paid, and for serverless Edition.
 	PaymentType *string `pulumi:"paymentType"`
 	// Prepayment cycle, unit: periodCycle. This parameter is valid when PaymentType is set to Subscription.
 	Period *int `pulumi:"period"`
-	// Prepaid cycle units. Value: Month, Year.
+	// Prepaid cycle units. Value: Month, Year. Valid values: `Month`, `Year`.
 	PeriodCycle *string `pulumi:"periodCycle"`
 	// The provisioned TPS capacity for reserved + elastic instances.
 	ProvisionedCapacity *int `pulumi:"provisionedCapacity"`
@@ -442,17 +440,19 @@ type instanceState struct {
 	QueueCapacity *string `pulumi:"queueCapacity"`
 	// The number of automatic renewal cycles.
 	RenewalDuration *int `pulumi:"renewalDuration"`
-	// Auto-Renewal Cycle Unit Values Include: Month: Month. Year: Years.
+	// Auto-Renewal Cycle Unit Values Include: Month: Month. Year: Years. Valid values: `Month`, `Year`.
 	RenewalDurationUnit *string `pulumi:"renewalDurationUnit"`
-	// The renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. NotRenewal: no renewal.
+	// The renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. NotRenewal: no renewal. Valid values: `AutoRenewal`, `ManualRenewal`, `NotRenewal`.
 	RenewalStatus *string `pulumi:"renewalStatus"`
-	// The ID of the security group. **NOTE:** From version 1.274.0, `securityGroupId` is required.
+	// The ID of the security group.
+	//
+	// > **NOTE:** From version 1.274.0, `securityGroupId` is required.
 	SecurityGroupId *string `pulumi:"securityGroupId"`
 	// The billing type of the serverless instance. Valid values: `onDemand`, `provisioned`.
 	ServerlessChargeType *string `pulumi:"serverlessChargeType"`
 	// Whether to enable the Serverless elastic capability on the instance.
 	ServerlessSwitch *bool `pulumi:"serverlessSwitch"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status *string `pulumi:"status"`
 	// Configure the message storage space. Unit: GB. The value is as follows:  Professional Edition and Enterprise Edition: Fixed to 0. Description A value of 0 indicates that the Professional Edition and Enterprise Edition instances do not charge storage fees, but do not have storage space. Platinum version example: m × 100, where the value range of m is [7,28].
 	StorageSize *string `pulumi:"storageSize"`
@@ -464,9 +464,13 @@ type instanceState struct {
 	Tags map[string]string `pulumi:"tags"`
 	// Configure the storage duration of message traces. Unit: Days. The value is as follows:  3:3 days 7:7 days 15:15 days This parameter is valid when SupportTracing is true.
 	TracingStorageTime *int `pulumi:"tracingStorageTime"`
-	// The ID of the VPC. **NOTE:** From version 1.274.0, `vpcId` is required.
+	// The ID of the VPC.
+	//
+	// > **NOTE:** From version 1.274.0, `vpcId` is required.
 	VpcId *string `pulumi:"vpcId"`
-	// The IDs of the vSwitches with which the instance is associated. `vswitchIds` only supports setting two values. **NOTE:** From version 1.274.0, `vswitchIds` is required.
+	// The IDs of the vSwitches with which the instance is associated. `vswitchIds` only supports setting two values.
+	//
+	// > **NOTE:** From version 1.274.0, `vswitchIds` is required.
 	VswitchIds []string `pulumi:"vswitchIds"`
 }
 
@@ -475,7 +479,7 @@ type InstanceState struct {
 	AuthModel pulumi.StringPtrInput
 	// Renewal method. Automatic renewal: true; Manual renewal: false. When RenewalStatus has a value, the value of RenewalStatus shall prevail.
 	AutoRenew pulumi.BoolPtrInput
-	// The time when the order was created. Unix timestamp, to millisecond level.
+	// (String) The time when the order was created. Unix timestamp, to millisecond level.
 	CreateTime pulumi.StringPtrInput
 	// The deployment architecture for Serverless instances. Valid values:
 	Edition pulumi.StringPtrInput
@@ -488,11 +492,6 @@ type InstanceState struct {
 	// The instance name.
 	InstanceName pulumi.StringPtrInput
 	// Instance type. Valid values:
-	// - professional: professional Edition
-	// - enterprise: enterprise Edition
-	// - vip: Platinum Edition.
-	// - serverless: Serverless Edition.
-	// > **NOTE:** Do not set `instanceType` when creating a serverless instance. Set `paymentType = "PayAsYouGo"` and choose `serverlessChargeType = "onDemand"` or `serverlessChargeType = "provisioned"`.
 	InstanceType pulumi.StringPtrInput
 	// The ID of the KMS key used for storage encryption. The key must be in the same region as the instance, enabled, symmetric, and usable for encryption and decryption. This argument must be specified together with `encryptedInstance = true` when the instance is created. Changing `kmsKeyId` replaces the instance.
 	KmsKeyId pulumi.StringPtrInput
@@ -505,16 +504,16 @@ type InstanceState struct {
 	// Configure the private network TPS traffic peak, please set the value according to the cloud message queue RabbitMQ version of the console purchase page given.
 	MaxTps pulumi.StringPtrInput
 	// This parameter must be provided while you change the instance specification. Type of instance lifting and lowering:
-	// - Upgrade: Upgrade
-	// - Downgrade: Downgrading.
+	// - `Upgrade`: Upgrade
+	// - `Downgrade`: Downgrading.
 	ModifyType pulumi.StringPtrInput
 	// The Payment type. Valid value:
-	// - Subscription: Pre-paid.
-	// - PayAsYouGo: Post-paid, and for serverless Edition.
+	// - `Subscription`: Pre-paid.
+	// - `PayAsYouGo`: Post-paid, and for serverless Edition.
 	PaymentType pulumi.StringPtrInput
 	// Prepayment cycle, unit: periodCycle. This parameter is valid when PaymentType is set to Subscription.
 	Period pulumi.IntPtrInput
-	// Prepaid cycle units. Value: Month, Year.
+	// Prepaid cycle units. Value: Month, Year. Valid values: `Month`, `Year`.
 	PeriodCycle pulumi.StringPtrInput
 	// The provisioned TPS capacity for reserved + elastic instances.
 	ProvisionedCapacity pulumi.IntPtrInput
@@ -522,17 +521,19 @@ type InstanceState struct {
 	QueueCapacity pulumi.StringPtrInput
 	// The number of automatic renewal cycles.
 	RenewalDuration pulumi.IntPtrInput
-	// Auto-Renewal Cycle Unit Values Include: Month: Month. Year: Years.
+	// Auto-Renewal Cycle Unit Values Include: Month: Month. Year: Years. Valid values: `Month`, `Year`.
 	RenewalDurationUnit pulumi.StringPtrInput
-	// The renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. NotRenewal: no renewal.
+	// The renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. NotRenewal: no renewal. Valid values: `AutoRenewal`, `ManualRenewal`, `NotRenewal`.
 	RenewalStatus pulumi.StringPtrInput
-	// The ID of the security group. **NOTE:** From version 1.274.0, `securityGroupId` is required.
+	// The ID of the security group.
+	//
+	// > **NOTE:** From version 1.274.0, `securityGroupId` is required.
 	SecurityGroupId pulumi.StringPtrInput
 	// The billing type of the serverless instance. Valid values: `onDemand`, `provisioned`.
 	ServerlessChargeType pulumi.StringPtrInput
 	// Whether to enable the Serverless elastic capability on the instance.
 	ServerlessSwitch pulumi.BoolPtrInput
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringPtrInput
 	// Configure the message storage space. Unit: GB. The value is as follows:  Professional Edition and Enterprise Edition: Fixed to 0. Description A value of 0 indicates that the Professional Edition and Enterprise Edition instances do not charge storage fees, but do not have storage space. Platinum version example: m × 100, where the value range of m is [7,28].
 	StorageSize pulumi.StringPtrInput
@@ -544,9 +545,13 @@ type InstanceState struct {
 	Tags pulumi.StringMapInput
 	// Configure the storage duration of message traces. Unit: Days. The value is as follows:  3:3 days 7:7 days 15:15 days This parameter is valid when SupportTracing is true.
 	TracingStorageTime pulumi.IntPtrInput
-	// The ID of the VPC. **NOTE:** From version 1.274.0, `vpcId` is required.
+	// The ID of the VPC.
+	//
+	// > **NOTE:** From version 1.274.0, `vpcId` is required.
 	VpcId pulumi.StringPtrInput
-	// The IDs of the vSwitches with which the instance is associated. `vswitchIds` only supports setting two values. **NOTE:** From version 1.274.0, `vswitchIds` is required.
+	// The IDs of the vSwitches with which the instance is associated. `vswitchIds` only supports setting two values.
+	//
+	// > **NOTE:** From version 1.274.0, `vswitchIds` is required.
 	VswitchIds pulumi.StringArrayInput
 }
 
@@ -576,11 +581,6 @@ type instanceArgs struct {
 	// The instance name.
 	InstanceName *string `pulumi:"instanceName"`
 	// Instance type. Valid values:
-	// - professional: professional Edition
-	// - enterprise: enterprise Edition
-	// - vip: Platinum Edition.
-	// - serverless: Serverless Edition.
-	// > **NOTE:** Do not set `instanceType` when creating a serverless instance. Set `paymentType = "PayAsYouGo"` and choose `serverlessChargeType = "onDemand"` or `serverlessChargeType = "provisioned"`.
 	InstanceType *string `pulumi:"instanceType"`
 	// The ID of the KMS key used for storage encryption. The key must be in the same region as the instance, enabled, symmetric, and usable for encryption and decryption. This argument must be specified together with `encryptedInstance = true` when the instance is created. Changing `kmsKeyId` replaces the instance.
 	KmsKeyId *string `pulumi:"kmsKeyId"`
@@ -593,16 +593,16 @@ type instanceArgs struct {
 	// Configure the private network TPS traffic peak, please set the value according to the cloud message queue RabbitMQ version of the console purchase page given.
 	MaxTps *string `pulumi:"maxTps"`
 	// This parameter must be provided while you change the instance specification. Type of instance lifting and lowering:
-	// - Upgrade: Upgrade
-	// - Downgrade: Downgrading.
+	// - `Upgrade`: Upgrade
+	// - `Downgrade`: Downgrading.
 	ModifyType *string `pulumi:"modifyType"`
 	// The Payment type. Valid value:
-	// - Subscription: Pre-paid.
-	// - PayAsYouGo: Post-paid, and for serverless Edition.
+	// - `Subscription`: Pre-paid.
+	// - `PayAsYouGo`: Post-paid, and for serverless Edition.
 	PaymentType string `pulumi:"paymentType"`
 	// Prepayment cycle, unit: periodCycle. This parameter is valid when PaymentType is set to Subscription.
 	Period *int `pulumi:"period"`
-	// Prepaid cycle units. Value: Month, Year.
+	// Prepaid cycle units. Value: Month, Year. Valid values: `Month`, `Year`.
 	PeriodCycle *string `pulumi:"periodCycle"`
 	// The provisioned TPS capacity for reserved + elastic instances.
 	ProvisionedCapacity *int `pulumi:"provisionedCapacity"`
@@ -610,11 +610,13 @@ type instanceArgs struct {
 	QueueCapacity *string `pulumi:"queueCapacity"`
 	// The number of automatic renewal cycles.
 	RenewalDuration *int `pulumi:"renewalDuration"`
-	// Auto-Renewal Cycle Unit Values Include: Month: Month. Year: Years.
+	// Auto-Renewal Cycle Unit Values Include: Month: Month. Year: Years. Valid values: `Month`, `Year`.
 	RenewalDurationUnit *string `pulumi:"renewalDurationUnit"`
-	// The renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. NotRenewal: no renewal.
+	// The renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. NotRenewal: no renewal. Valid values: `AutoRenewal`, `ManualRenewal`, `NotRenewal`.
 	RenewalStatus *string `pulumi:"renewalStatus"`
-	// The ID of the security group. **NOTE:** From version 1.274.0, `securityGroupId` is required.
+	// The ID of the security group.
+	//
+	// > **NOTE:** From version 1.274.0, `securityGroupId` is required.
 	SecurityGroupId *string `pulumi:"securityGroupId"`
 	// The billing type of the serverless instance. Valid values: `onDemand`, `provisioned`.
 	ServerlessChargeType *string `pulumi:"serverlessChargeType"`
@@ -630,9 +632,13 @@ type instanceArgs struct {
 	Tags map[string]string `pulumi:"tags"`
 	// Configure the storage duration of message traces. Unit: Days. The value is as follows:  3:3 days 7:7 days 15:15 days This parameter is valid when SupportTracing is true.
 	TracingStorageTime *int `pulumi:"tracingStorageTime"`
-	// The ID of the VPC. **NOTE:** From version 1.274.0, `vpcId` is required.
+	// The ID of the VPC.
+	//
+	// > **NOTE:** From version 1.274.0, `vpcId` is required.
 	VpcId *string `pulumi:"vpcId"`
-	// The IDs of the vSwitches with which the instance is associated. `vswitchIds` only supports setting two values. **NOTE:** From version 1.274.0, `vswitchIds` is required.
+	// The IDs of the vSwitches with which the instance is associated. `vswitchIds` only supports setting two values.
+	//
+	// > **NOTE:** From version 1.274.0, `vswitchIds` is required.
 	VswitchIds []string `pulumi:"vswitchIds"`
 }
 
@@ -653,11 +659,6 @@ type InstanceArgs struct {
 	// The instance name.
 	InstanceName pulumi.StringPtrInput
 	// Instance type. Valid values:
-	// - professional: professional Edition
-	// - enterprise: enterprise Edition
-	// - vip: Platinum Edition.
-	// - serverless: Serverless Edition.
-	// > **NOTE:** Do not set `instanceType` when creating a serverless instance. Set `paymentType = "PayAsYouGo"` and choose `serverlessChargeType = "onDemand"` or `serverlessChargeType = "provisioned"`.
 	InstanceType pulumi.StringPtrInput
 	// The ID of the KMS key used for storage encryption. The key must be in the same region as the instance, enabled, symmetric, and usable for encryption and decryption. This argument must be specified together with `encryptedInstance = true` when the instance is created. Changing `kmsKeyId` replaces the instance.
 	KmsKeyId pulumi.StringPtrInput
@@ -670,16 +671,16 @@ type InstanceArgs struct {
 	// Configure the private network TPS traffic peak, please set the value according to the cloud message queue RabbitMQ version of the console purchase page given.
 	MaxTps pulumi.StringPtrInput
 	// This parameter must be provided while you change the instance specification. Type of instance lifting and lowering:
-	// - Upgrade: Upgrade
-	// - Downgrade: Downgrading.
+	// - `Upgrade`: Upgrade
+	// - `Downgrade`: Downgrading.
 	ModifyType pulumi.StringPtrInput
 	// The Payment type. Valid value:
-	// - Subscription: Pre-paid.
-	// - PayAsYouGo: Post-paid, and for serverless Edition.
+	// - `Subscription`: Pre-paid.
+	// - `PayAsYouGo`: Post-paid, and for serverless Edition.
 	PaymentType pulumi.StringInput
 	// Prepayment cycle, unit: periodCycle. This parameter is valid when PaymentType is set to Subscription.
 	Period pulumi.IntPtrInput
-	// Prepaid cycle units. Value: Month, Year.
+	// Prepaid cycle units. Value: Month, Year. Valid values: `Month`, `Year`.
 	PeriodCycle pulumi.StringPtrInput
 	// The provisioned TPS capacity for reserved + elastic instances.
 	ProvisionedCapacity pulumi.IntPtrInput
@@ -687,11 +688,13 @@ type InstanceArgs struct {
 	QueueCapacity pulumi.StringPtrInput
 	// The number of automatic renewal cycles.
 	RenewalDuration pulumi.IntPtrInput
-	// Auto-Renewal Cycle Unit Values Include: Month: Month. Year: Years.
+	// Auto-Renewal Cycle Unit Values Include: Month: Month. Year: Years. Valid values: `Month`, `Year`.
 	RenewalDurationUnit pulumi.StringPtrInput
-	// The renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. NotRenewal: no renewal.
+	// The renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. NotRenewal: no renewal. Valid values: `AutoRenewal`, `ManualRenewal`, `NotRenewal`.
 	RenewalStatus pulumi.StringPtrInput
-	// The ID of the security group. **NOTE:** From version 1.274.0, `securityGroupId` is required.
+	// The ID of the security group.
+	//
+	// > **NOTE:** From version 1.274.0, `securityGroupId` is required.
 	SecurityGroupId pulumi.StringPtrInput
 	// The billing type of the serverless instance. Valid values: `onDemand`, `provisioned`.
 	ServerlessChargeType pulumi.StringPtrInput
@@ -707,9 +710,13 @@ type InstanceArgs struct {
 	Tags pulumi.StringMapInput
 	// Configure the storage duration of message traces. Unit: Days. The value is as follows:  3:3 days 7:7 days 15:15 days This parameter is valid when SupportTracing is true.
 	TracingStorageTime pulumi.IntPtrInput
-	// The ID of the VPC. **NOTE:** From version 1.274.0, `vpcId` is required.
+	// The ID of the VPC.
+	//
+	// > **NOTE:** From version 1.274.0, `vpcId` is required.
 	VpcId pulumi.StringPtrInput
-	// The IDs of the vSwitches with which the instance is associated. `vswitchIds` only supports setting two values. **NOTE:** From version 1.274.0, `vswitchIds` is required.
+	// The IDs of the vSwitches with which the instance is associated. `vswitchIds` only supports setting two values.
+	//
+	// > **NOTE:** From version 1.274.0, `vswitchIds` is required.
 	VswitchIds pulumi.StringArrayInput
 }
 
@@ -810,7 +817,7 @@ func (o InstanceOutput) AutoRenew() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.BoolPtrOutput { return v.AutoRenew }).(pulumi.BoolPtrOutput)
 }
 
-// The time when the order was created. Unix timestamp, to millisecond level.
+// (String) The time when the order was created. Unix timestamp, to millisecond level.
 func (o InstanceOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -835,11 +842,6 @@ func (o InstanceOutput) InstanceName() pulumi.StringOutput {
 }
 
 // Instance type. Valid values:
-// - professional: professional Edition
-// - enterprise: enterprise Edition
-// - vip: Platinum Edition.
-// - serverless: Serverless Edition.
-// > **NOTE:** Do not set `instanceType` when creating a serverless instance. Set `paymentType = "PayAsYouGo"` and choose `serverlessChargeType = "onDemand"` or `serverlessChargeType = "provisioned"`.
 func (o InstanceOutput) InstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.InstanceType }).(pulumi.StringOutput)
 }
@@ -870,15 +872,15 @@ func (o InstanceOutput) MaxTps() pulumi.StringOutput {
 }
 
 // This parameter must be provided while you change the instance specification. Type of instance lifting and lowering:
-// - Upgrade: Upgrade
-// - Downgrade: Downgrading.
+// - `Upgrade`: Upgrade
+// - `Downgrade`: Downgrading.
 func (o InstanceOutput) ModifyType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.ModifyType }).(pulumi.StringPtrOutput)
 }
 
 // The Payment type. Valid value:
-// - Subscription: Pre-paid.
-// - PayAsYouGo: Post-paid, and for serverless Edition.
+// - `Subscription`: Pre-paid.
+// - `PayAsYouGo`: Post-paid, and for serverless Edition.
 func (o InstanceOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.PaymentType }).(pulumi.StringOutput)
 }
@@ -888,7 +890,7 @@ func (o InstanceOutput) Period() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.IntPtrOutput { return v.Period }).(pulumi.IntPtrOutput)
 }
 
-// Prepaid cycle units. Value: Month, Year.
+// Prepaid cycle units. Value: Month, Year. Valid values: `Month`, `Year`.
 func (o InstanceOutput) PeriodCycle() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.PeriodCycle }).(pulumi.StringPtrOutput)
 }
@@ -908,17 +910,19 @@ func (o InstanceOutput) RenewalDuration() pulumi.IntOutput {
 	return o.ApplyT(func(v *Instance) pulumi.IntOutput { return v.RenewalDuration }).(pulumi.IntOutput)
 }
 
-// Auto-Renewal Cycle Unit Values Include: Month: Month. Year: Years.
+// Auto-Renewal Cycle Unit Values Include: Month: Month. Year: Years. Valid values: `Month`, `Year`.
 func (o InstanceOutput) RenewalDurationUnit() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.RenewalDurationUnit }).(pulumi.StringOutput)
 }
 
-// The renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. NotRenewal: no renewal.
+// The renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. NotRenewal: no renewal. Valid values: `AutoRenewal`, `ManualRenewal`, `NotRenewal`.
 func (o InstanceOutput) RenewalStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.RenewalStatus }).(pulumi.StringOutput)
 }
 
-// The ID of the security group. **NOTE:** From version 1.274.0, `securityGroupId` is required.
+// The ID of the security group.
+//
+// > **NOTE:** From version 1.274.0, `securityGroupId` is required.
 func (o InstanceOutput) SecurityGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.SecurityGroupId }).(pulumi.StringPtrOutput)
 }
@@ -933,7 +937,7 @@ func (o InstanceOutput) ServerlessSwitch() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Instance) pulumi.BoolOutput { return v.ServerlessSwitch }).(pulumi.BoolOutput)
 }
 
-// The status of the resource.
+// (String) The status of the resource.
 func (o InstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
@@ -963,12 +967,16 @@ func (o InstanceOutput) TracingStorageTime() pulumi.IntOutput {
 	return o.ApplyT(func(v *Instance) pulumi.IntOutput { return v.TracingStorageTime }).(pulumi.IntOutput)
 }
 
-// The ID of the VPC. **NOTE:** From version 1.274.0, `vpcId` is required.
+// The ID of the VPC.
+//
+// > **NOTE:** From version 1.274.0, `vpcId` is required.
 func (o InstanceOutput) VpcId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.VpcId }).(pulumi.StringPtrOutput)
 }
 
-// The IDs of the vSwitches with which the instance is associated. `vswitchIds` only supports setting two values. **NOTE:** From version 1.274.0, `vswitchIds` is required.
+// The IDs of the vSwitches with which the instance is associated. `vswitchIds` only supports setting two values.
+//
+// > **NOTE:** From version 1.274.0, `vswitchIds` is required.
 func (o InstanceOutput) VswitchIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringArrayOutput { return v.VswitchIds }).(pulumi.StringArrayOutput)
 }

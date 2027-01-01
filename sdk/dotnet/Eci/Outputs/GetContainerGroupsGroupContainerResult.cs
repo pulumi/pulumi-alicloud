@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Eci.Outputs
     public sealed class GetContainerGroupsGroupContainerResult
     {
         /// <summary>
-        /// The arguments passed to the commands. Maximum: `10`.
+        /// (List) The arguments passed to the commands.
         /// </summary>
         public readonly ImmutableArray<string> Args;
         /// <summary>
-        /// The commands run by the container. You can define a maximum of 20 commands. Minimum length per string: 256 characters.
+        /// (List) The commands run by the container.
         /// </summary>
         public readonly ImmutableArray<string> Commands;
         /// <summary>
-        /// The amount of CPU resources allocated to the container.
+        /// (Float) The amount of CPU resources allocated to the container.
         /// </summary>
         public readonly double Cpu;
         /// <summary>
@@ -30,35 +30,35 @@ namespace Pulumi.AliCloud.Eci.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetContainerGroupsGroupContainerEnvironmentVarResult> EnvironmentVars;
         /// <summary>
-        /// The amount of GPU resources allocated to the container.
+        /// (Int) The amount of GPU resources allocated to the container.
         /// </summary>
         public readonly int Gpu;
         /// <summary>
-        /// The image of the container.
+        /// (String) The image of the container.
         /// </summary>
         public readonly string Image;
         /// <summary>
-        /// The policy for pulling an image.
+        /// (String) The policy for pulling an image.
         /// </summary>
         public readonly string ImagePullPolicy;
         /// <summary>
-        /// The amount of memory resources allocated to the container.
+        /// (Float) The amount of memory resources allocated to the container.
         /// </summary>
         public readonly double Memory;
         /// <summary>
-        /// The name of the container.
+        /// (String) The name of the volume.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The list of exposed ports and protocols. Maximum: 100.
+        /// The exposed ports and protocols. Maximum: `100`.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetContainerGroupsGroupContainerPortResult> Ports;
         /// <summary>
-        /// Indicates whether the container is ready.
+        /// (Bool) Indicates whether the container is ready.
         /// </summary>
         public readonly bool Ready;
         /// <summary>
-        /// The number of times that the container has restarted.
+        /// (Int) The number of times that the container has restarted.
         /// </summary>
         public readonly int RestartCount;
         /// <summary>
@@ -66,7 +66,7 @@ namespace Pulumi.AliCloud.Eci.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetContainerGroupsGroupContainerVolumeMountResult> VolumeMounts;
         /// <summary>
-        /// The working directory of the container.
+        /// (String) The working directory of the container.
         /// </summary>
         public readonly string WorkingDir;
 

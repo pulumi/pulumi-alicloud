@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetGroupsGroup {
     /**
-     * @return Comments of the group.
+     * @return (String) Comments of the group.
      * 
      */
     private String comments;
     /**
-     * @return Name of the group.
+     * @return (String) Name of the group.
      * 
      */
     private String name;
 
     private GetGroupsGroup() {}
     /**
-     * @return Comments of the group.
+     * @return (String) Comments of the group.
      * 
      */
     public String comments() {
         return this.comments;
     }
     /**
-     * @return Name of the group.
+     * @return (String) Name of the group.
      * 
      */
     public String name() {

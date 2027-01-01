@@ -13,47 +13,47 @@ import java.util.Objects;
 @CustomType
 public final class GetPoliciesPolicy {
     /**
-     * @return The number of references to the policy.
+     * @return (Int) The number of references to the policy.
      * 
      */
     private Integer attachmentCount;
     /**
-     * @return The time when the policy was created.
+     * @return (String) The time when the policy was created.
      * 
      */
     private String createDate;
     /**
-     * @return The default version of the policy.
+     * @return (String) The default version of the policy.
      * 
      */
     private String defaultVersion;
     /**
-     * @return The description of the policy.
+     * @return (String) The description of the policy.
      * 
      */
     private String description;
     /**
-     * @return The document of the policy. **Note:** `document` takes effect only if `enableDetails` is set to `true`.
+     * @return (String) The document of the policy.
      * 
      */
     private String document;
     /**
-     * @return (Available since v1.114.0) The ID of the Policy.
+     * @return (String, Available since v1.114.0) The ID of the Policy.
      * 
      */
     private String id;
     /**
-     * @return The name of the policy.
+     * @return (String) The name of the policy.
      * 
      */
     private String name;
     /**
-     * @return (Available since v1.114.0) The document of the policy. **Note:** `policyDocument` takes effect only if `enableDetails` is set to `true`.
+     * @return (String, Available since v1.114.0) The document of the policy.
      * 
      */
     private String policyDocument;
     /**
-     * @return (Available since v1.114.0) The name of the policy.
+     * @return (String, Available since v1.114.0) The name of the policy.
      * 
      */
     private String policyName;
@@ -68,75 +68,75 @@ public final class GetPoliciesPolicy {
      */
     private String type;
     /**
-     * @return The time when the policy was updated.
+     * @return (String) The time when the policy was updated.
      * 
      */
     private String updateDate;
     /**
-     * @return (Available since v1.114.0) The ID of the default policy version. **Note:** `versionId` takes effect only if `enableDetails` is set to `true`.
+     * @return (String, Available since v1.114.0) The ID of the default policy version.
      * 
      */
     private String versionId;
 
     private GetPoliciesPolicy() {}
     /**
-     * @return The number of references to the policy.
+     * @return (Int) The number of references to the policy.
      * 
      */
     public Integer attachmentCount() {
         return this.attachmentCount;
     }
     /**
-     * @return The time when the policy was created.
+     * @return (String) The time when the policy was created.
      * 
      */
     public String createDate() {
         return this.createDate;
     }
     /**
-     * @return The default version of the policy.
+     * @return (String) The default version of the policy.
      * 
      */
     public String defaultVersion() {
         return this.defaultVersion;
     }
     /**
-     * @return The description of the policy.
+     * @return (String) The description of the policy.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The document of the policy. **Note:** `document` takes effect only if `enableDetails` is set to `true`.
+     * @return (String) The document of the policy.
      * 
      */
     public String document() {
         return this.document;
     }
     /**
-     * @return (Available since v1.114.0) The ID of the Policy.
+     * @return (String, Available since v1.114.0) The ID of the Policy.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The name of the policy.
+     * @return (String) The name of the policy.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return (Available since v1.114.0) The document of the policy. **Note:** `policyDocument` takes effect only if `enableDetails` is set to `true`.
+     * @return (String, Available since v1.114.0) The document of the policy.
      * 
      */
     public String policyDocument() {
         return this.policyDocument;
     }
     /**
-     * @return (Available since v1.114.0) The name of the policy.
+     * @return (String, Available since v1.114.0) The name of the policy.
      * 
      */
     public String policyName() {
@@ -157,14 +157,14 @@ public final class GetPoliciesPolicy {
         return this.type;
     }
     /**
-     * @return The time when the policy was updated.
+     * @return (String) The time when the policy was updated.
      * 
      */
     public String updateDate() {
         return this.updateDate;
     }
     /**
-     * @return (Available since v1.114.0) The ID of the default policy version. **Note:** `versionId` takes effect only if `enableDetails` is set to `true`.
+     * @return (String, Available since v1.114.0) The ID of the default policy version.
      * 
      */
     public String versionId() {

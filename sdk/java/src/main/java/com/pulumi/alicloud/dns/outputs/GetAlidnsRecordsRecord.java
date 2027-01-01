@@ -18,57 +18,57 @@ public final class GetAlidnsRecordsRecord {
      */
     private String domainName;
     /**
-     * @return ID of the resource.
+     * @return (String) ID of the resource.
      * 
      */
     private String id;
     /**
-     * @return ISP line. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/dns/resolve-line-enumeration)
+     * @return ISP line. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/dns/resolve-line-enumeration) Default Value: `default`.
      * 
      */
     private String line;
     /**
-     * @return Indicates whether the record is locked.
+     * @return (Bool) Indicates whether the record is locked.
      * 
      */
     private Boolean locked;
     /**
-     * @return Priority of the `MX` record.
+     * @return (Int) Priority of the `MX` record.
      * 
      */
     private Integer priority;
     /**
-     * @return ID of the record.
+     * @return (String) ID of the record.
      * 
      */
     private String recordId;
     /**
-     * @return The remark of the domain record.  **NOTE:** Available in 1.144.0+.
+     * @return (String) The remark of the domain record.
      * 
      */
     private String remark;
     /**
-     * @return Host record of the domain.
+     * @return (String) Host record of the domain.
      * 
      */
     private String rr;
     /**
-     * @return Record status. Valid values: `ENABLE` and `DISABLE`.
+     * @return Record status. Valid values: `ENABLE` and `DISABLE`. Default Value: `ENABLE`.
      * 
      */
     private String status;
     /**
-     * @return TTL of the record.
+     * @return (Int) TTL of the record.
      * 
      */
     private Integer ttl;
     /**
-     * @return Record type. Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `REDIRECT_URL`, `FORWORD_URL` .
+     * @return Record type. Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `CAA`, `REDIRECT_URL`, `FORWORD_URL`.
      * 
      */
     private String type;
     /**
-     * @return Host record value of the domain.
+     * @return (String) Host record value of the domain.
      * 
      */
     private String value;
@@ -82,77 +82,77 @@ public final class GetAlidnsRecordsRecord {
         return this.domainName;
     }
     /**
-     * @return ID of the resource.
+     * @return (String) ID of the resource.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return ISP line. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/dns/resolve-line-enumeration)
+     * @return ISP line. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/dns/resolve-line-enumeration) Default Value: `default`.
      * 
      */
     public String line() {
         return this.line;
     }
     /**
-     * @return Indicates whether the record is locked.
+     * @return (Bool) Indicates whether the record is locked.
      * 
      */
     public Boolean locked() {
         return this.locked;
     }
     /**
-     * @return Priority of the `MX` record.
+     * @return (Int) Priority of the `MX` record.
      * 
      */
     public Integer priority() {
         return this.priority;
     }
     /**
-     * @return ID of the record.
+     * @return (String) ID of the record.
      * 
      */
     public String recordId() {
         return this.recordId;
     }
     /**
-     * @return The remark of the domain record.  **NOTE:** Available in 1.144.0+.
+     * @return (String) The remark of the domain record.
      * 
      */
     public String remark() {
         return this.remark;
     }
     /**
-     * @return Host record of the domain.
+     * @return (String) Host record of the domain.
      * 
      */
     public String rr() {
         return this.rr;
     }
     /**
-     * @return Record status. Valid values: `ENABLE` and `DISABLE`.
+     * @return Record status. Valid values: `ENABLE` and `DISABLE`. Default Value: `ENABLE`.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return TTL of the record.
+     * @return (Int) TTL of the record.
      * 
      */
     public Integer ttl() {
         return this.ttl;
     }
     /**
-     * @return Record type. Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `REDIRECT_URL`, `FORWORD_URL` .
+     * @return Record type. Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `CAA`, `REDIRECT_URL`, `FORWORD_URL`.
      * 
      */
     public String type() {
         return this.type;
     }
     /**
-     * @return Host record value of the domain.
+     * @return (String) Host record value of the domain.
      * 
      */
     public String value() {

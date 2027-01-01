@@ -64,14 +64,14 @@ public final class GetStackInstancesArgs extends com.pulumi.resources.InvokeArgs
     }
 
     /**
-     * The name of the stack group.
+     * The name of the stack group. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
      * 
      */
     @Import(name="stackGroupName", required=true)
     private Output<String> stackGroupName;
 
     /**
-     * @return The name of the stack group.
+     * @return The name of the stack group. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
      * 
      */
     public Output<String> stackGroupName() {
@@ -237,7 +237,7 @@ public final class GetStackInstancesArgs extends com.pulumi.resources.InvokeArgs
         }
 
         /**
-         * @param stackGroupName The name of the stack group.
+         * @param stackGroupName The name of the stack group. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
          * 
          * @return builder
          * 
@@ -248,7 +248,7 @@ public final class GetStackInstancesArgs extends com.pulumi.resources.InvokeArgs
         }
 
         /**
-         * @param stackGroupName The name of the stack group.
+         * @param stackGroupName The name of the stack group. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
          * 
          * @return builder
          * 

@@ -85,7 +85,7 @@ class GetZonesResult:
     @pulumi.getter(name="availableResourceCreation")
     def available_resource_creation(self) -> Optional[_builtins.str]:
         """
-        Type of resources that can be created.
+        (List) Type of resources that can be created.
         """
         return pulumi.get(self, "available_resource_creation")
 
@@ -116,7 +116,7 @@ class GetZonesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of zone IDs.
+        (List) A list of zone IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -149,7 +149,7 @@ class GetZonesResult:
     @pulumi.getter
     def zones(self) -> Sequence['outputs.GetZonesZoneResult']:
         """
-        A list of availability zones. Each element contains the following attributes:
+        A list of availability zones.
         """
         return pulumi.get(self, "zones")
 
@@ -191,6 +191,8 @@ def get_zones(available_disk_category: Optional[_builtins.str] = None,
     """
     This data source provides availability zones that can be accessed by an Alibaba Cloud account within the region configured in the provider.
 
+    > **NOTE:** Available since v0.1.0
+
     > **NOTE:** If one zone is sold out, it will not be exported.
 
     ## Example Usage
@@ -205,8 +207,8 @@ def get_zones(available_disk_category: Optional[_builtins.str] = None,
     ```
 
 
-    :param _builtins.str available_disk_category: Filter the results by a specific disk category. Can be either `cloud`, `cloud_efficiency`, `cloud_ssd`, `ephemeral_ssd`.
-    :param _builtins.str available_instance_type: Filter the results by a specific instance type.
+    :param _builtins.str available_disk_category: Filter the results by a specific disk category. Can be either `cloud`, `cloud_efficiency`, `cloud_ssd`, `ephemeral_ssd`. Valid values: `all`, `cloud`, `ephemeral_ssd`, `cloud_essd`, `cloud_efficiency`, `cloud_ssd`, `local_disk`.
+    :param _builtins.str available_instance_type: Filter the results by a specific instance type. The value must start with `ecs.`, for example `ecs.g6.large`.
     :param _builtins.str available_resource_creation: Filter the results by a specific resource type.
            Valid values: `Instance`, `Disk`, `VSwitch`, `Rds`, `KVStore`, `FunctionCompute`, `Elasticsearch`, `Slb`.
            
@@ -216,12 +218,12 @@ def get_zones(available_disk_category: Optional[_builtins.str] = None,
            
            > **NOTE:** The disk category `cloud` has been outdated and can only be used by non-I/O Optimized ECS instances. Many availability zones don't support it. It is recommended to use `cloud_efficiency` or `cloud_ssd`.
     :param _builtins.str available_slb_address_type: Filter the results by a slb instance address type. Can be either `Vpc`, `classic_internet` or `classic_intranet`
-    :param _builtins.bool enable_details: Default to false and only output `id` in the `zones` block. Set it to true can output more details.
+    :param _builtins.bool enable_details: Default to `false` and only output `id` in the `zones` block. Set it to true can output more details.
     :param _builtins.str instance_charge_type: Filter the results by a specific ECS instance charge type. Valid values: `PrePaid` and `PostPaid`. Default to `PostPaid`.
     :param _builtins.bool multi: Indicate whether the zones can be used in a multi AZ configuration. Default to `false`. Multi AZ is usually used to launch RDS instances.
     :param _builtins.str network_type: Filter the results by a specific network type. Valid values: `Classic` and `Vpc`.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str spot_strategy: - (Optional) Filter the results by a specific ECS spot type. Valid values: `NoSpot`, `SpotWithPriceLimit` and `SpotAsPriceGo`. Default to `NoSpot`.
+    :param _builtins.str spot_strategy: Filter the results by a specific ECS spot type. Valid values: `NoSpot`, `SpotWithPriceLimit` and `SpotAsPriceGo`. Default to `NoSpot`.
     """
     __args__ = dict()
     __args__['availableDiskCategory'] = available_disk_category
@@ -268,6 +270,8 @@ def get_zones_output(available_disk_category: pulumi.Input[Optional[_builtins.st
     """
     This data source provides availability zones that can be accessed by an Alibaba Cloud account within the region configured in the provider.
 
+    > **NOTE:** Available since v0.1.0
+
     > **NOTE:** If one zone is sold out, it will not be exported.
 
     ## Example Usage
@@ -282,8 +286,8 @@ def get_zones_output(available_disk_category: pulumi.Input[Optional[_builtins.st
     ```
 
 
-    :param _builtins.str available_disk_category: Filter the results by a specific disk category. Can be either `cloud`, `cloud_efficiency`, `cloud_ssd`, `ephemeral_ssd`.
-    :param _builtins.str available_instance_type: Filter the results by a specific instance type.
+    :param _builtins.str available_disk_category: Filter the results by a specific disk category. Can be either `cloud`, `cloud_efficiency`, `cloud_ssd`, `ephemeral_ssd`. Valid values: `all`, `cloud`, `ephemeral_ssd`, `cloud_essd`, `cloud_efficiency`, `cloud_ssd`, `local_disk`.
+    :param _builtins.str available_instance_type: Filter the results by a specific instance type. The value must start with `ecs.`, for example `ecs.g6.large`.
     :param _builtins.str available_resource_creation: Filter the results by a specific resource type.
            Valid values: `Instance`, `Disk`, `VSwitch`, `Rds`, `KVStore`, `FunctionCompute`, `Elasticsearch`, `Slb`.
            
@@ -293,12 +297,12 @@ def get_zones_output(available_disk_category: pulumi.Input[Optional[_builtins.st
            
            > **NOTE:** The disk category `cloud` has been outdated and can only be used by non-I/O Optimized ECS instances. Many availability zones don't support it. It is recommended to use `cloud_efficiency` or `cloud_ssd`.
     :param _builtins.str available_slb_address_type: Filter the results by a slb instance address type. Can be either `Vpc`, `classic_internet` or `classic_intranet`
-    :param _builtins.bool enable_details: Default to false and only output `id` in the `zones` block. Set it to true can output more details.
+    :param _builtins.bool enable_details: Default to `false` and only output `id` in the `zones` block. Set it to true can output more details.
     :param _builtins.str instance_charge_type: Filter the results by a specific ECS instance charge type. Valid values: `PrePaid` and `PostPaid`. Default to `PostPaid`.
     :param _builtins.bool multi: Indicate whether the zones can be used in a multi AZ configuration. Default to `false`. Multi AZ is usually used to launch RDS instances.
     :param _builtins.str network_type: Filter the results by a specific network type. Valid values: `Classic` and `Vpc`.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str spot_strategy: - (Optional) Filter the results by a specific ECS spot type. Valid values: `NoSpot`, `SpotWithPriceLimit` and `SpotAsPriceGo`. Default to `NoSpot`.
+    :param _builtins.str spot_strategy: Filter the results by a specific ECS spot type. Valid values: `NoSpot`, `SpotWithPriceLimit` and `SpotAsPriceGo`. Default to `NoSpot`.
     """
     __args__ = dict()
     __args__['availableDiskCategory'] = available_disk_category

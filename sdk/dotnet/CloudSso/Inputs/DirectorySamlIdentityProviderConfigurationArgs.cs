@@ -22,7 +22,7 @@ namespace Pulumi.AliCloud.CloudSso.Inputs
         private InputList<string>? _certificateIds;
 
         /// <summary>
-        /// Certificate ID list
+        /// (List) Certificate ID list
         /// </summary>
         public InputList<string> CertificateIds
         {
@@ -31,7 +31,7 @@ namespace Pulumi.AliCloud.CloudSso.Inputs
         }
 
         /// <summary>
-        /// CreateTime
+        /// (String) CreateTime
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -65,13 +65,13 @@ namespace Pulumi.AliCloud.CloudSso.Inputs
         public Input<string>? LoginUrl { get; set; }
 
         /// <summary>
-        /// SSOStatus
+        /// SSOStatus. Valid values: `Disabled`, `Enabled`.
         /// </summary>
         [Input("ssoStatus")]
         public Input<string>? SsoStatus { get; set; }
 
         /// <summary>
-        /// UpdateTime
+        /// (String) UpdateTime
         /// </summary>
         [Input("updateTime")]
         public Input<string>? UpdateTime { get; set; }

@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Cms.Outputs
     public sealed class GetAlertRulesV2RuleConditionConfigThresholdListResult
     {
         /// <summary>
-        /// Severity Level.
+        /// (String, Available since 待发布) Trigger severity level.
         /// </summary>
         public readonly string Severity;
         /// <summary>
-        /// Threshold.
+        /// (Float, Available since 待发布) Child numeric threshold.
         /// </summary>
         public readonly double Threshold;
 

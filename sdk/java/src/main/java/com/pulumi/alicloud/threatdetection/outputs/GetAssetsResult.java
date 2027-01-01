@@ -17,7 +17,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetAssetsResult {
     /**
-     * @return A list of Asset Entries. Each element contains the following attributes:
+     * @return A list of Asset Entries.
      * 
      */
     private List<GetAssetsAsset> assets;
@@ -28,7 +28,7 @@ public final class GetAssetsResult {
      */
     private String id;
     /**
-     * @return A list of Asset IDs.
+     * @return (List) A list of Asset IDs.
      * 
      */
     private List<String> ids;
@@ -42,7 +42,7 @@ public final class GetAssetsResult {
 
     private GetAssetsResult() {}
     /**
-     * @return A list of Asset Entries. Each element contains the following attributes:
+     * @return A list of Asset Entries.
      * 
      */
     public List<GetAssetsAsset> assets() {
@@ -59,7 +59,7 @@ public final class GetAssetsResult {
         return this.id;
     }
     /**
-     * @return A list of Asset IDs.
+     * @return (List) A list of Asset IDs.
      * 
      */
     public List<String> ids() {

@@ -82,14 +82,14 @@ public final class BucketReplicationState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * Specifies whether to replicate historical data from the source bucket to the destination bucket before data replication is enabled. Can be `enabled` or `disabled`. Defaults to `enabled`.
+     * Specifies whether to replicate historical data from the source bucket to the destination bucket before data replication is enabled. Can be `enabled` or `disabled`. Defaults to `enabled`. Valid values: `enabled`, `disabled`.
      * 
      */
     @Import(name="historicalObjectReplication")
     private @Nullable Output<String> historicalObjectReplication;
 
     /**
-     * @return Specifies whether to replicate historical data from the source bucket to the destination bucket before data replication is enabled. Can be `enabled` or `disabled`. Defaults to `enabled`.
+     * @return Specifies whether to replicate historical data from the source bucket to the destination bucket before data replication is enabled. Can be `enabled` or `disabled`. Defaults to `enabled`. Valid values: `enabled`, `disabled`.
      * 
      */
     public Optional<Output<String>> historicalObjectReplication() {
@@ -142,14 +142,14 @@ public final class BucketReplicationState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The ID of the data replication rule.
+     * (String) The ID of the data replication rule.
      * 
      */
     @Import(name="ruleId")
     private @Nullable Output<String> ruleId;
 
     /**
-     * @return The ID of the data replication rule.
+     * @return (String) The ID of the data replication rule.
      * 
      */
     public Optional<Output<String>> ruleId() {
@@ -172,14 +172,14 @@ public final class BucketReplicationState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The status of the data replication task. Can be starting, doing and closing.
+     * (String) The status of the data replication task. Can be starting, doing and closing.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the data replication task. Can be starting, doing and closing.
+     * @return (String) The status of the data replication task. Can be starting, doing and closing.
      * 
      */
     public Optional<Output<String>> status() {
@@ -321,7 +321,7 @@ public final class BucketReplicationState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param historicalObjectReplication Specifies whether to replicate historical data from the source bucket to the destination bucket before data replication is enabled. Can be `enabled` or `disabled`. Defaults to `enabled`.
+         * @param historicalObjectReplication Specifies whether to replicate historical data from the source bucket to the destination bucket before data replication is enabled. Can be `enabled` or `disabled`. Defaults to `enabled`. Valid values: `enabled`, `disabled`.
          * 
          * @return builder
          * 
@@ -332,7 +332,7 @@ public final class BucketReplicationState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param historicalObjectReplication Specifies whether to replicate historical data from the source bucket to the destination bucket before data replication is enabled. Can be `enabled` or `disabled`. Defaults to `enabled`.
+         * @param historicalObjectReplication Specifies whether to replicate historical data from the source bucket to the destination bucket before data replication is enabled. Can be `enabled` or `disabled`. Defaults to `enabled`. Valid values: `enabled`, `disabled`.
          * 
          * @return builder
          * 
@@ -405,7 +405,7 @@ public final class BucketReplicationState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param ruleId The ID of the data replication rule.
+         * @param ruleId (String) The ID of the data replication rule.
          * 
          * @return builder
          * 
@@ -416,7 +416,7 @@ public final class BucketReplicationState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param ruleId The ID of the data replication rule.
+         * @param ruleId (String) The ID of the data replication rule.
          * 
          * @return builder
          * 
@@ -447,7 +447,7 @@ public final class BucketReplicationState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param status The status of the data replication task. Can be starting, doing and closing.
+         * @param status (String) The status of the data replication task. Can be starting, doing and closing.
          * 
          * @return builder
          * 
@@ -458,7 +458,7 @@ public final class BucketReplicationState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param status The status of the data replication task. Can be starting, doing and closing.
+         * @param status (String) The status of the data replication task. Can be starting, doing and closing.
          * 
          * @return builder
          * 

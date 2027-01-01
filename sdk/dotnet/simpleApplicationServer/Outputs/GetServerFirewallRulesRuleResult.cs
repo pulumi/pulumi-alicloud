@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.simpleApplicationServer.Outputs
     public sealed class GetServerFirewallRulesRuleResult
     {
         /// <summary>
-        /// The ID of the firewall rule.
+        /// (String) The ID of the firewall rule.
         /// </summary>
         public readonly string FirewallRuleId;
         /// <summary>
-        /// The ID of the Firewall Rule. The value formats as `&lt;instance_id&gt;:&lt;firewall_rule_id&gt;`.
+        /// (String) The ID of the Firewall Rule. The value formats as `&lt;instance_id&gt;:&lt;firewall_rule_id&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -26,15 +26,15 @@ namespace Pulumi.AliCloud.simpleApplicationServer.Outputs
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// The port range of the firewall rule.
+        /// (String) The port range of the firewall rule.
         /// </summary>
         public readonly string Port;
         /// <summary>
-        /// The remarks of the firewall rule.
+        /// (String) The remarks of the firewall rule.
         /// </summary>
         public readonly string Remark;
         /// <summary>
-        /// The transport layer protocol. Valid values: `Tcp`, `Udp`, `TcpAndUdp`.
+        /// (String) The transport layer protocol. Valid values: `Tcp`, `Udp`, `TcpAndUdp`.
         /// </summary>
         public readonly string RuleProtocol;
 

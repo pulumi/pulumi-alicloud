@@ -12,50 +12,50 @@ import java.util.Objects;
 @CustomType
 public final class GetEciScalingConfigurationsConfigurationAcrRegistryInfo {
     /**
-     * @return Domains of the ACR registry.
+     * @return (List) Domains of the ACR registry.
      * 
      */
     private List<String> domains;
     /**
-     * @return ID of the ACR instance.
+     * @return (String) ID of the ACR instance.
      * 
      */
     private String instanceId;
     /**
-     * @return Name of the ACR instance.
+     * @return (String) Name of the ACR instance.
      * 
      */
     private String instanceName;
     /**
-     * @return Region ID of the ACR instance.
+     * @return (String) Region ID of the ACR instance.
      * 
      */
     private String regionId;
 
     private GetEciScalingConfigurationsConfigurationAcrRegistryInfo() {}
     /**
-     * @return Domains of the ACR registry.
+     * @return (List) Domains of the ACR registry.
      * 
      */
     public List<String> domains() {
         return this.domains;
     }
     /**
-     * @return ID of the ACR instance.
+     * @return (String) ID of the ACR instance.
      * 
      */
     public String instanceId() {
         return this.instanceId;
     }
     /**
-     * @return Name of the ACR instance.
+     * @return (String) Name of the ACR instance.
      * 
      */
     public String instanceName() {
         return this.instanceName;
     }
     /**
-     * @return Region ID of the ACR instance.
+     * @return (String) Region ID of the ACR instance.
      * 
      */
     public String regionId() {

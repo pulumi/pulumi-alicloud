@@ -223,17 +223,17 @@ namespace Pulumi.AliCloud.Ga
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// A list of Ga Listeners. Each element contains the following attributes:
+        /// A list of Ga Listeners.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetListenersListenerResult> Listeners;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Listener names.
+        /// (List) A list of Listener names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The status of the listener.
+        /// (String) The status of the listener.
         /// </summary>
         public readonly string? Status;
 

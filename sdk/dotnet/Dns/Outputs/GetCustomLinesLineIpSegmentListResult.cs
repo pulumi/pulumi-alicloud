@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Dns.Outputs
     public sealed class GetCustomLinesLineIpSegmentListResult
     {
         /// <summary>
-        /// The end IP address of the CIDR block.
+        /// (String) The end IP address of the CIDR block.
         /// </summary>
         public readonly string EndIp;
         /// <summary>
-        /// The start IP address of the CIDR block.
+        /// (String) The start IP address of the CIDR block.
         /// </summary>
         public readonly string StartIp;
 

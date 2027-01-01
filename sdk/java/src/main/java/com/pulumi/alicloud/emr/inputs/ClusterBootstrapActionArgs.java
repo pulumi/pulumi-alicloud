@@ -31,14 +31,14 @@ public final class ClusterBootstrapActionArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * bootstrap action execution fail strategy, ’FAILED_BLOCKED’ or ‘FAILED_CONTINUE’ . Default value: &#34;FAILED_BLOCKED
+     * bootstrap action execution fail strategy, ’FAILED_BLOCKED’ or ‘FAILED_CONTINUE’ . Default value: `FAILED_BLOCKED` Valid values: `FAILED_BLOCKED`, `FAILED_CONTINUE`.
      * 
      */
     @Import(name="executionFailStrategy")
     private @Nullable Output<String> executionFailStrategy;
 
     /**
-     * @return bootstrap action execution fail strategy, ’FAILED_BLOCKED’ or ‘FAILED_CONTINUE’ . Default value: &#34;FAILED_BLOCKED
+     * @return bootstrap action execution fail strategy, ’FAILED_BLOCKED’ or ‘FAILED_CONTINUE’ . Default value: `FAILED_BLOCKED` Valid values: `FAILED_BLOCKED`, `FAILED_CONTINUE`.
      * 
      */
     public Optional<Output<String>> executionFailStrategy() {
@@ -46,14 +46,14 @@ public final class ClusterBootstrapActionArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * bootstrap action execution moment, ’BEFORE_INSTALL’ or ‘AFTER_STARTED’ . Default value: &#34;BEFORE_INSTALL&#34;.
+     * bootstrap action execution moment, ’BEFORE_INSTALL’ or ‘AFTER_STARTED’ . Default value: `BEFORE_INSTALL`. Valid values: `BEFORE_INSTALL`, `AFTER_STARTED`.
      * 
      */
     @Import(name="executionMoment")
     private @Nullable Output<String> executionMoment;
 
     /**
-     * @return bootstrap action execution moment, ’BEFORE_INSTALL’ or ‘AFTER_STARTED’ . Default value: &#34;BEFORE_INSTALL&#34;.
+     * @return bootstrap action execution moment, ’BEFORE_INSTALL’ or ‘AFTER_STARTED’ . Default value: `BEFORE_INSTALL`. Valid values: `BEFORE_INSTALL`, `AFTER_STARTED`.
      * 
      */
     public Optional<Output<String>> executionMoment() {
@@ -61,14 +61,14 @@ public final class ClusterBootstrapActionArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * bootstrap action execution target, you can specify the host group name, e.g. &#34;coreGroup&#34;. If this is not specified, the bootstrap action execution target is whole cluster.
+     * bootstrap action execution target, you can specify the host group name, e.g. &#34;`coreGroup`&#34;. If this is not specified, the bootstrap action execution target is whole cluster.
      * 
      */
     @Import(name="executionTarget")
     private @Nullable Output<String> executionTarget;
 
     /**
-     * @return bootstrap action execution target, you can specify the host group name, e.g. &#34;coreGroup&#34;. If this is not specified, the bootstrap action execution target is whole cluster.
+     * @return bootstrap action execution target, you can specify the host group name, e.g. &#34;`coreGroup`&#34;. If this is not specified, the bootstrap action execution target is whole cluster.
      * 
      */
     public Optional<Output<String>> executionTarget() {
@@ -76,14 +76,14 @@ public final class ClusterBootstrapActionArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * The name of emr cluster. The name length must be less than 64. Supported characters: chinese character, english character, number, &#34;-&#34;, &#34;_&#34;.
+     * bootstrap action name.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return The name of emr cluster. The name length must be less than 64. Supported characters: chinese character, english character, number, &#34;-&#34;, &#34;_&#34;.
+     * @return bootstrap action name.
      * 
      */
     public Optional<Output<String>> name() {
@@ -156,7 +156,7 @@ public final class ClusterBootstrapActionArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param executionFailStrategy bootstrap action execution fail strategy, ’FAILED_BLOCKED’ or ‘FAILED_CONTINUE’ . Default value: &#34;FAILED_BLOCKED
+         * @param executionFailStrategy bootstrap action execution fail strategy, ’FAILED_BLOCKED’ or ‘FAILED_CONTINUE’ . Default value: `FAILED_BLOCKED` Valid values: `FAILED_BLOCKED`, `FAILED_CONTINUE`.
          * 
          * @return builder
          * 
@@ -167,7 +167,7 @@ public final class ClusterBootstrapActionArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param executionFailStrategy bootstrap action execution fail strategy, ’FAILED_BLOCKED’ or ‘FAILED_CONTINUE’ . Default value: &#34;FAILED_BLOCKED
+         * @param executionFailStrategy bootstrap action execution fail strategy, ’FAILED_BLOCKED’ or ‘FAILED_CONTINUE’ . Default value: `FAILED_BLOCKED` Valid values: `FAILED_BLOCKED`, `FAILED_CONTINUE`.
          * 
          * @return builder
          * 
@@ -177,7 +177,7 @@ public final class ClusterBootstrapActionArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param executionMoment bootstrap action execution moment, ’BEFORE_INSTALL’ or ‘AFTER_STARTED’ . Default value: &#34;BEFORE_INSTALL&#34;.
+         * @param executionMoment bootstrap action execution moment, ’BEFORE_INSTALL’ or ‘AFTER_STARTED’ . Default value: `BEFORE_INSTALL`. Valid values: `BEFORE_INSTALL`, `AFTER_STARTED`.
          * 
          * @return builder
          * 
@@ -188,7 +188,7 @@ public final class ClusterBootstrapActionArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param executionMoment bootstrap action execution moment, ’BEFORE_INSTALL’ or ‘AFTER_STARTED’ . Default value: &#34;BEFORE_INSTALL&#34;.
+         * @param executionMoment bootstrap action execution moment, ’BEFORE_INSTALL’ or ‘AFTER_STARTED’ . Default value: `BEFORE_INSTALL`. Valid values: `BEFORE_INSTALL`, `AFTER_STARTED`.
          * 
          * @return builder
          * 
@@ -198,7 +198,7 @@ public final class ClusterBootstrapActionArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param executionTarget bootstrap action execution target, you can specify the host group name, e.g. &#34;coreGroup&#34;. If this is not specified, the bootstrap action execution target is whole cluster.
+         * @param executionTarget bootstrap action execution target, you can specify the host group name, e.g. &#34;`coreGroup`&#34;. If this is not specified, the bootstrap action execution target is whole cluster.
          * 
          * @return builder
          * 
@@ -209,7 +209,7 @@ public final class ClusterBootstrapActionArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param executionTarget bootstrap action execution target, you can specify the host group name, e.g. &#34;coreGroup&#34;. If this is not specified, the bootstrap action execution target is whole cluster.
+         * @param executionTarget bootstrap action execution target, you can specify the host group name, e.g. &#34;`coreGroup`&#34;. If this is not specified, the bootstrap action execution target is whole cluster.
          * 
          * @return builder
          * 
@@ -219,7 +219,7 @@ public final class ClusterBootstrapActionArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param name The name of emr cluster. The name length must be less than 64. Supported characters: chinese character, english character, number, &#34;-&#34;, &#34;_&#34;.
+         * @param name bootstrap action name.
          * 
          * @return builder
          * 
@@ -230,7 +230,7 @@ public final class ClusterBootstrapActionArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param name The name of emr cluster. The name length must be less than 64. Supported characters: chinese character, english character, number, &#34;-&#34;, &#34;_&#34;.
+         * @param name bootstrap action name.
          * 
          * @return builder
          * 

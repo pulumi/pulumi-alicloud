@@ -30,6 +30,7 @@ import * as utilities from "../utilities";
  *     alertLevel: 0,
  *     switchId: "FILE_PROTECT_RULE_SWITCH_TYPE_1693474122929",
  *     ruleName: "rule_example",
+ *     platform: "linux",
  * });
  * ```
  *
@@ -83,7 +84,7 @@ export class ClientFileProtect extends pulumi.CustomResource {
     }
 
     /**
-     * 0 no alert 1 info 2 suspicious 3 critical.
+     * The alert notification level. Supported values:
      */
     declare public readonly alertLevel: pulumi.Output<number | undefined>;
     /**
@@ -95,11 +96,15 @@ export class ClientFileProtect extends pulumi.CustomResource {
      */
     declare public readonly filePaths: pulumi.Output<string[]>;
     /**
+     * The type of the operating system. Valid values: `windows`, `linux`. If you do not specify this parameter, the value assigned by the service is used. Removing this parameter from the configuration retains the existing value; explicitly changing this value forces a new resource to be created.
+     */
+    declare public readonly platform: pulumi.Output<string>;
+    /**
      * process path.
      */
     declare public readonly procPaths: pulumi.Output<string[]>;
     /**
-     * rule action, pass or alert.
+     * rule action, pass or alert. Valid values: `pass`, `alert`.
      */
     declare public readonly ruleAction: pulumi.Output<string>;
     /**
@@ -107,7 +112,7 @@ export class ClientFileProtect extends pulumi.CustomResource {
      */
     declare public readonly ruleName: pulumi.Output<string>;
     /**
-     * rule status 0 is disable 1 is enable.
+     * The rule status. Supported values:
      */
     declare public readonly status: pulumi.Output<number>;
     /**
@@ -131,6 +136,7 @@ export class ClientFileProtect extends pulumi.CustomResource {
             resourceInputs["alertLevel"] = state?.alertLevel;
             resourceInputs["fileOps"] = state?.fileOps;
             resourceInputs["filePaths"] = state?.filePaths;
+            resourceInputs["platform"] = state?.platform;
             resourceInputs["procPaths"] = state?.procPaths;
             resourceInputs["ruleAction"] = state?.ruleAction;
             resourceInputs["ruleName"] = state?.ruleName;
@@ -156,6 +162,7 @@ export class ClientFileProtect extends pulumi.CustomResource {
             resourceInputs["alertLevel"] = args?.alertLevel;
             resourceInputs["fileOps"] = args?.fileOps;
             resourceInputs["filePaths"] = args?.filePaths;
+            resourceInputs["platform"] = args?.platform;
             resourceInputs["procPaths"] = args?.procPaths;
             resourceInputs["ruleAction"] = args?.ruleAction;
             resourceInputs["ruleName"] = args?.ruleName;
@@ -172,7 +179,7 @@ export class ClientFileProtect extends pulumi.CustomResource {
  */
 export interface ClientFileProtectState {
     /**
-     * 0 no alert 1 info 2 suspicious 3 critical.
+     * The alert notification level. Supported values:
      */
     alertLevel?: pulumi.Input<number | undefined>;
     /**
@@ -184,11 +191,15 @@ export interface ClientFileProtectState {
      */
     filePaths?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
+     * The type of the operating system. Valid values: `windows`, `linux`. If you do not specify this parameter, the value assigned by the service is used. Removing this parameter from the configuration retains the existing value; explicitly changing this value forces a new resource to be created.
+     */
+    platform?: pulumi.Input<string | undefined>;
+    /**
      * process path.
      */
     procPaths?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * rule action, pass or alert.
+     * rule action, pass or alert. Valid values: `pass`, `alert`.
      */
     ruleAction?: pulumi.Input<string | undefined>;
     /**
@@ -196,7 +207,7 @@ export interface ClientFileProtectState {
      */
     ruleName?: pulumi.Input<string | undefined>;
     /**
-     * rule status 0 is disable 1 is enable.
+     * The rule status. Supported values:
      */
     status?: pulumi.Input<number | undefined>;
     /**
@@ -210,7 +221,7 @@ export interface ClientFileProtectState {
  */
 export interface ClientFileProtectArgs {
     /**
-     * 0 no alert 1 info 2 suspicious 3 critical.
+     * The alert notification level. Supported values:
      */
     alertLevel?: pulumi.Input<number | undefined>;
     /**
@@ -222,11 +233,15 @@ export interface ClientFileProtectArgs {
      */
     filePaths: pulumi.Input<pulumi.Input<string>[]>;
     /**
+     * The type of the operating system. Valid values: `windows`, `linux`. If you do not specify this parameter, the value assigned by the service is used. Removing this parameter from the configuration retains the existing value; explicitly changing this value forces a new resource to be created.
+     */
+    platform?: pulumi.Input<string | undefined>;
+    /**
      * process path.
      */
     procPaths: pulumi.Input<pulumi.Input<string>[]>;
     /**
-     * rule action, pass or alert.
+     * rule action, pass or alert. Valid values: `pass`, `alert`.
      */
     ruleAction: pulumi.Input<string>;
     /**
@@ -234,7 +249,7 @@ export interface ClientFileProtectArgs {
      */
     ruleName: pulumi.Input<string>;
     /**
-     * rule status 0 is disable 1 is enable.
+     * The rule status. Supported values:
      */
     status?: pulumi.Input<number | undefined>;
     /**

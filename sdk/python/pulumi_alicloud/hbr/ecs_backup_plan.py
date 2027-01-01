@@ -53,10 +53,13 @@ class EcsBackupPlanArgs:
         :param pulumi.Input[_builtins.bool] disabled: Whether to disable the backup task. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.str] exclude: Exclude path. String of Json list, up to 255 characters. e.g. `"[\\"/home/work\\"]"`
         :param pulumi.Input[_builtins.str] include: Include path. String of Json list, up to 255 characters. e.g. `"[\\"/var\\"]"`
-        :param pulumi.Input[_builtins.str] options: Windows operating system with application consistency using VSS, e.g: `{\\"UseVSS\\":false}`.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] paths: List of backup path. e.g. `["/home", "/var"]`. **Note** If `path` is empty, it means that all directories will be backed up.
+        :param pulumi.Input[_builtins.str] options: Windows operating system with application consistency using VSS, for example `{"UseVSS":false}`.
+               - `UseVSS`: Specifies whether to use VSS to define backup paths for Windows ECS instances. Set it to `true` when application consistency is required. After VSS is enabled, multiple backup directories cannot be backed up at the same time.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] paths: List of backup path. e.g. `["/home", "/var"]`.
+               
+               > **NOTE:** If `path` is empty, it means that all directories will be backed up.
         :param pulumi.Input[_builtins.str] speed_limit: Flow control. The format is: `{start}|{end}|{bandwidth}`. Use `|` to separate multiple flow control configurations, multiple flow control configurations not allowed to have overlapping times.
-        :param pulumi.Input[_builtins.bool] update_paths: Attribute update_paths has been deprecated in v1.139.0+, and you do not need to set it anymore.
+        :param pulumi.Input[_builtins.bool] update_paths: Attribute `update_paths` has been deprecated in v1.139.0+, and you do not need to set it anymore.
         """
         pulumi.set(__self__, "backup_type", backup_type)
         pulumi.set(__self__, "ecs_backup_plan_name", ecs_backup_plan_name)
@@ -251,7 +254,8 @@ class EcsBackupPlanArgs:
     @pulumi.getter
     def options(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Windows operating system with application consistency using VSS, e.g: `{\\"UseVSS\\":false}`.
+        Windows operating system with application consistency using VSS, for example `{"UseVSS":false}`.
+        - `UseVSS`: Specifies whether to use VSS to define backup paths for Windows ECS instances. Set it to `true` when application consistency is required. After VSS is enabled, multiple backup directories cannot be backed up at the same time.
         """
         return pulumi.get(self, "options")
 
@@ -263,7 +267,9 @@ class EcsBackupPlanArgs:
     @pulumi.getter
     def paths(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        List of backup path. e.g. `["/home", "/var"]`. **Note** If `path` is empty, it means that all directories will be backed up.
+        List of backup path. e.g. `["/home", "/var"]`.
+
+        > **NOTE:** If `path` is empty, it means that all directories will be backed up.
         """
         return pulumi.get(self, "paths")
 
@@ -288,7 +294,7 @@ class EcsBackupPlanArgs:
     @_utilities.deprecated("""Attribute update_paths has been deprecated in v1.139.0+ and you do not need to set it anymore.""")
     def update_paths(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Attribute update_paths has been deprecated in v1.139.0+, and you do not need to set it anymore.
+        Attribute `update_paths` has been deprecated in v1.139.0+, and you do not need to set it anymore.
         """
         return pulumi.get(self, "update_paths")
 
@@ -330,13 +336,16 @@ class _EcsBackupPlanState:
         :param pulumi.Input[_builtins.str] exclude: Exclude path. String of Json list, up to 255 characters. e.g. `"[\\"/home/work\\"]"`
         :param pulumi.Input[_builtins.str] include: Include path. String of Json list, up to 255 characters. e.g. `"[\\"/var\\"]"`
         :param pulumi.Input[_builtins.str] instance_id: The ID of ECS instance. The ecs backup client must have been installed on the host.
-        :param pulumi.Input[_builtins.str] options: Windows operating system with application consistency using VSS, e.g: `{\\"UseVSS\\":false}`.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] paths: List of backup path. e.g. `["/home", "/var"]`. **Note** If `path` is empty, it means that all directories will be backed up.
+        :param pulumi.Input[_builtins.str] options: Windows operating system with application consistency using VSS, for example `{"UseVSS":false}`.
+               - `UseVSS`: Specifies whether to use VSS to define backup paths for Windows ECS instances. Set it to `true` when application consistency is required. After VSS is enabled, multiple backup directories cannot be backed up at the same time.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] paths: List of backup path. e.g. `["/home", "/var"]`.
+               
+               > **NOTE:** If `path` is empty, it means that all directories will be backed up.
         :param pulumi.Input[_builtins.str] retention: Backup retention days, the minimum is 1.
         :param pulumi.Input[_builtins.str] schedule: Backup strategy. Optional format: `I|{startTime}|{interval}`. It means to execute a backup task every `{interval}` starting from `{startTime}`. The backup task for the elapsed time will not be compensated. If the last backup task has not completed yet, the next backup task will not be triggered.
                * `startTime` Backup start time, UNIX time seconds.
         :param pulumi.Input[_builtins.str] speed_limit: Flow control. The format is: `{start}|{end}|{bandwidth}`. Use `|` to separate multiple flow control configurations, multiple flow control configurations not allowed to have overlapping times.
-        :param pulumi.Input[_builtins.bool] update_paths: Attribute update_paths has been deprecated in v1.139.0+, and you do not need to set it anymore.
+        :param pulumi.Input[_builtins.bool] update_paths: Attribute `update_paths` has been deprecated in v1.139.0+, and you do not need to set it anymore.
         :param pulumi.Input[_builtins.str] vault_id: The ID of Backup vault.
         """
         if backup_type is not None:
@@ -501,7 +510,8 @@ class _EcsBackupPlanState:
     @pulumi.getter
     def options(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Windows operating system with application consistency using VSS, e.g: `{\\"UseVSS\\":false}`.
+        Windows operating system with application consistency using VSS, for example `{"UseVSS":false}`.
+        - `UseVSS`: Specifies whether to use VSS to define backup paths for Windows ECS instances. Set it to `true` when application consistency is required. After VSS is enabled, multiple backup directories cannot be backed up at the same time.
         """
         return pulumi.get(self, "options")
 
@@ -513,7 +523,9 @@ class _EcsBackupPlanState:
     @pulumi.getter
     def paths(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        List of backup path. e.g. `["/home", "/var"]`. **Note** If `path` is empty, it means that all directories will be backed up.
+        List of backup path. e.g. `["/home", "/var"]`.
+
+        > **NOTE:** If `path` is empty, it means that all directories will be backed up.
         """
         return pulumi.get(self, "paths")
 
@@ -563,7 +575,7 @@ class _EcsBackupPlanState:
     @_utilities.deprecated("""Attribute update_paths has been deprecated in v1.139.0+ and you do not need to set it anymore.""")
     def update_paths(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Attribute update_paths has been deprecated in v1.139.0+, and you do not need to set it anymore.
+        Attribute `update_paths` has been deprecated in v1.139.0+, and you do not need to set it anymore.
         """
         return pulumi.get(self, "update_paths")
 
@@ -615,7 +627,7 @@ class EcsBackupPlan(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.132.0.
 
-        > **NOTE:** Deprecated since v1.249.0.
+        > **DEPRECATED:** Deprecated since v1.249.0.
 
         > **DEPRECATED:** This resource has been deprecated from version `1.249.0`. Please use new resource hbr.Policy and alicloud_hbr_policy_binding.
 
@@ -678,15 +690,18 @@ class EcsBackupPlan(pulumi.CustomResource):
         ## Notice
 
         **About Backup path rules:**
+
         1. If there is no wildcard `*`, you can enter 8 items of path.
         2. When using wildcard `*`, only one item of path can be input, and wildcards like `/*/*` are supported.
         3. Each item of path only supports absolute paths, for example starting with `/`, `\\`, `C:\\`, `D:\\`.
 
         **About Restrictions:**
+
         1. When using `VSS`: multiple paths, UNC paths, wildcards, and excluded files not supported.
         2. When using `UNC`: VSS not supported, wildcards not supported, and files to be excluded are not supported.
 
         **About include/exclude path rules:**
+
         1. Supports up to 8 paths, including paths using wildcards `*`.
         2. If the path does not contain `/`, then `*` matches multiple path names or file names, for example `*abc*` will match `/abc/`, `/d/eabcd/`, `/a/abc`; `*.txt` will match all files with an extension `.txt`.
         3. If the path contains `/`, each `*` only matches a single-level path or file name. For example, `/a/*/*/` share will match `/a/b/c/share`, but not `/a/d/share`.
@@ -714,13 +729,16 @@ class EcsBackupPlan(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] exclude: Exclude path. String of Json list, up to 255 characters. e.g. `"[\\"/home/work\\"]"`
         :param pulumi.Input[_builtins.str] include: Include path. String of Json list, up to 255 characters. e.g. `"[\\"/var\\"]"`
         :param pulumi.Input[_builtins.str] instance_id: The ID of ECS instance. The ecs backup client must have been installed on the host.
-        :param pulumi.Input[_builtins.str] options: Windows operating system with application consistency using VSS, e.g: `{\\"UseVSS\\":false}`.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] paths: List of backup path. e.g. `["/home", "/var"]`. **Note** If `path` is empty, it means that all directories will be backed up.
+        :param pulumi.Input[_builtins.str] options: Windows operating system with application consistency using VSS, for example `{"UseVSS":false}`.
+               - `UseVSS`: Specifies whether to use VSS to define backup paths for Windows ECS instances. Set it to `true` when application consistency is required. After VSS is enabled, multiple backup directories cannot be backed up at the same time.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] paths: List of backup path. e.g. `["/home", "/var"]`.
+               
+               > **NOTE:** If `path` is empty, it means that all directories will be backed up.
         :param pulumi.Input[_builtins.str] retention: Backup retention days, the minimum is 1.
         :param pulumi.Input[_builtins.str] schedule: Backup strategy. Optional format: `I|{startTime}|{interval}`. It means to execute a backup task every `{interval}` starting from `{startTime}`. The backup task for the elapsed time will not be compensated. If the last backup task has not completed yet, the next backup task will not be triggered.
                * `startTime` Backup start time, UNIX time seconds.
         :param pulumi.Input[_builtins.str] speed_limit: Flow control. The format is: `{start}|{end}|{bandwidth}`. Use `|` to separate multiple flow control configurations, multiple flow control configurations not allowed to have overlapping times.
-        :param pulumi.Input[_builtins.bool] update_paths: Attribute update_paths has been deprecated in v1.139.0+, and you do not need to set it anymore.
+        :param pulumi.Input[_builtins.bool] update_paths: Attribute `update_paths` has been deprecated in v1.139.0+, and you do not need to set it anymore.
         :param pulumi.Input[_builtins.str] vault_id: The ID of Backup vault.
         """
         ...
@@ -736,7 +754,7 @@ class EcsBackupPlan(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.132.0.
 
-        > **NOTE:** Deprecated since v1.249.0.
+        > **DEPRECATED:** Deprecated since v1.249.0.
 
         > **DEPRECATED:** This resource has been deprecated from version `1.249.0`. Please use new resource hbr.Policy and alicloud_hbr_policy_binding.
 
@@ -799,15 +817,18 @@ class EcsBackupPlan(pulumi.CustomResource):
         ## Notice
 
         **About Backup path rules:**
+
         1. If there is no wildcard `*`, you can enter 8 items of path.
         2. When using wildcard `*`, only one item of path can be input, and wildcards like `/*/*` are supported.
         3. Each item of path only supports absolute paths, for example starting with `/`, `\\`, `C:\\`, `D:\\`.
 
         **About Restrictions:**
+
         1. When using `VSS`: multiple paths, UNC paths, wildcards, and excluded files not supported.
         2. When using `UNC`: VSS not supported, wildcards not supported, and files to be excluded are not supported.
 
         **About include/exclude path rules:**
+
         1. Supports up to 8 paths, including paths using wildcards `*`.
         2. If the path does not contain `/`, then `*` matches multiple path names or file names, for example `*abc*` will match `/abc/`, `/d/eabcd/`, `/a/abc`; `*.txt` will match all files with an extension `.txt`.
         3. If the path contains `/`, each `*` only matches a single-level path or file name. For example, `/a/*/*/` share will match `/a/b/c/share`, but not `/a/d/share`.
@@ -937,13 +958,16 @@ class EcsBackupPlan(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] exclude: Exclude path. String of Json list, up to 255 characters. e.g. `"[\\"/home/work\\"]"`
         :param pulumi.Input[_builtins.str] include: Include path. String of Json list, up to 255 characters. e.g. `"[\\"/var\\"]"`
         :param pulumi.Input[_builtins.str] instance_id: The ID of ECS instance. The ecs backup client must have been installed on the host.
-        :param pulumi.Input[_builtins.str] options: Windows operating system with application consistency using VSS, e.g: `{\\"UseVSS\\":false}`.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] paths: List of backup path. e.g. `["/home", "/var"]`. **Note** If `path` is empty, it means that all directories will be backed up.
+        :param pulumi.Input[_builtins.str] options: Windows operating system with application consistency using VSS, for example `{"UseVSS":false}`.
+               - `UseVSS`: Specifies whether to use VSS to define backup paths for Windows ECS instances. Set it to `true` when application consistency is required. After VSS is enabled, multiple backup directories cannot be backed up at the same time.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] paths: List of backup path. e.g. `["/home", "/var"]`.
+               
+               > **NOTE:** If `path` is empty, it means that all directories will be backed up.
         :param pulumi.Input[_builtins.str] retention: Backup retention days, the minimum is 1.
         :param pulumi.Input[_builtins.str] schedule: Backup strategy. Optional format: `I|{startTime}|{interval}`. It means to execute a backup task every `{interval}` starting from `{startTime}`. The backup task for the elapsed time will not be compensated. If the last backup task has not completed yet, the next backup task will not be triggered.
                * `startTime` Backup start time, UNIX time seconds.
         :param pulumi.Input[_builtins.str] speed_limit: Flow control. The format is: `{start}|{end}|{bandwidth}`. Use `|` to separate multiple flow control configurations, multiple flow control configurations not allowed to have overlapping times.
-        :param pulumi.Input[_builtins.bool] update_paths: Attribute update_paths has been deprecated in v1.139.0+, and you do not need to set it anymore.
+        :param pulumi.Input[_builtins.bool] update_paths: Attribute `update_paths` has been deprecated in v1.139.0+, and you do not need to set it anymore.
         :param pulumi.Input[_builtins.str] vault_id: The ID of Backup vault.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -1093,7 +1117,8 @@ class EcsBackupPlan(pulumi.CustomResource):
     @pulumi.getter
     def options(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Windows operating system with application consistency using VSS, e.g: `{\\"UseVSS\\":false}`.
+        Windows operating system with application consistency using VSS, for example `{"UseVSS":false}`.
+        - `UseVSS`: Specifies whether to use VSS to define backup paths for Windows ECS instances. Set it to `true` when application consistency is required. After VSS is enabled, multiple backup directories cannot be backed up at the same time.
         """
         return pulumi.get(self, "options")
 
@@ -1101,7 +1126,9 @@ class EcsBackupPlan(pulumi.CustomResource):
     @pulumi.getter
     def paths(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
         """
-        List of backup path. e.g. `["/home", "/var"]`. **Note** If `path` is empty, it means that all directories will be backed up.
+        List of backup path. e.g. `["/home", "/var"]`.
+
+        > **NOTE:** If `path` is empty, it means that all directories will be backed up.
         """
         return pulumi.get(self, "paths")
 
@@ -1135,7 +1162,7 @@ class EcsBackupPlan(pulumi.CustomResource):
     @_utilities.deprecated("""Attribute update_paths has been deprecated in v1.139.0+ and you do not need to set it anymore.""")
     def update_paths(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Attribute update_paths has been deprecated in v1.139.0+, and you do not need to set it anymore.
+        Attribute `update_paths` has been deprecated in v1.139.0+, and you do not need to set it anymore.
         """
         return pulumi.get(self, "update_paths")
 

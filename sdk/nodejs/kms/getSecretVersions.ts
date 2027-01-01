@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides a list of KMS Secret Versions in an Alibaba Cloud account according to the specified filters.
  *
- * > **NOTE:** Available in v1.88.0+.
+ * > **NOTE:** Available since v1.88.0+.
  *
  * ## Example Usage
  *
@@ -42,7 +42,7 @@ export function getSecretVersions(args: GetSecretVersionsArgs, opts?: pulumi.Inv
  */
 export interface GetSecretVersionsArgs {
     /**
-     * Default to false and only output `secretName`, `versionId`, `versionStages`. Set it to true can output more details.
+     * Default to `false` and only output `secretName`, `versionId`, `versionStages`. Set it to true can output more details.
      */
     enableDetails?: boolean;
     /**
@@ -77,25 +77,25 @@ export interface GetSecretVersionsResult {
      */
     readonly id: string;
     /**
-     * A list of Kms Secret Version ids.
+     * (List) A list of Kms Secret Version ids.
      */
     readonly ids: string[];
     readonly includeDeprecated?: string;
     readonly outputFile?: string;
     /**
-     * The name of the secret.
+     * (String) The name of the secret.
      */
     readonly secretName: string;
     readonly versionStage?: string;
     /**
-     * A list of KMS Secret Versions. Each element contains the following attributes:
+     * A list of KMS Secret Versions.
      */
     readonly versions: outputs.kms.GetSecretVersionsVersion[];
 }
 /**
  * This data source provides a list of KMS Secret Versions in an Alibaba Cloud account according to the specified filters.
  *
- * > **NOTE:** Available in v1.88.0+.
+ * > **NOTE:** Available since v1.88.0+.
  *
  * ## Example Usage
  *
@@ -128,7 +128,7 @@ export function getSecretVersionsOutput(args: GetSecretVersionsOutputArgs, opts?
  */
 export interface GetSecretVersionsOutputArgs {
     /**
-     * Default to false and only output `secretName`, `versionId`, `versionStages`. Set it to true can output more details.
+     * Default to `false` and only output `secretName`, `versionId`, `versionStages`. Set it to true can output more details.
      */
     enableDetails?: pulumi.Input<boolean | undefined>;
     /**

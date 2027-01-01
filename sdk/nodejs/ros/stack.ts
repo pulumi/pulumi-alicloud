@@ -22,18 +22,18 @@ import * as utilities from "../utilities";
  * import * as alicloud from "@pulumi/alicloud";
  *
  * const example = new alicloud.ros.Stack("example", {
- *     stackName: "tf-testaccstack",
+ *     stackName: "tfaccstack",
  *     templateBody: `    {
- *     \\t\\"ROSTemplateFormatVersion\\": \\"2015-09-01\\"
+ *       \\"ROSTemplateFormatVersion\\": \\"2015-09-01\\"
  *     }
  * `,
  *     stackPolicyBody: `    {
- *     \\t\\"Statement\\": [{
- *     \\t\\t\\"Action\\": \\"Update:Delete\\",
- *     \\t\\t\\"Resource\\": \\"*\\",
- *     \\t\\t\\"Effect\\": \\"Allow\\",
- *     \\t\\t\\"Principal\\": \\"*\\"
- *     \\t}]
+ *       \\"Statement\\": [{
+ *         \\"Action\\": \\"Update:Delete\\",
+ *         \\"Resource\\": \\"*\\",
+ *         \\"Effect\\": \\"Allow\\",
+ *         \\"Principal\\": \\"*\\"
+ *       }]
  *     }
  * `,
  * });
@@ -89,7 +89,7 @@ export class Stack extends pulumi.CustomResource {
     }
 
     /**
-     * Specifies whether to delete the stack after it is created.
+     * Specifies whether to delete the stack after it is created. Valid values: `KeepStackOnCreationComplete`, `AbandonStackOnCreationComplete`, `AbandonStackOnCreationRollbackComplete`, `ManuallyPay`, `RetryOnNoStock`. Defaults to `KeepStackOnCreationComplete`.
      */
     declare public readonly createOption: pulumi.Output<string | undefined>;
     /**
@@ -105,7 +105,7 @@ export class Stack extends pulumi.CustomResource {
      */
     declare public readonly notificationUrls: pulumi.Output<string[] | undefined>;
     /**
-     * The parameters. If the parameter name and value are not specified, ROS will use the default value specified in the template.
+     * The parameters. If the parameter name and value are not specified, ROS will use the default value specified in the template. See `parameters` below.
      */
     declare public readonly parameters: pulumi.Output<outputs.ros.StackParameter[] | undefined>;
     /**
@@ -125,7 +125,7 @@ export class Stack extends pulumi.CustomResource {
      */
     declare public readonly retainResources: pulumi.Output<string[] | undefined>;
     /**
-     * The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+     * The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.
      */
     declare public readonly stackName: pulumi.Output<string>;
     /**
@@ -145,7 +145,7 @@ export class Stack extends pulumi.CustomResource {
      */
     declare public readonly stackPolicyUrl: pulumi.Output<string | undefined>;
     /**
-     * The status of Stack.
+     * (String) The status of Stack.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -244,7 +244,7 @@ export class Stack extends pulumi.CustomResource {
  */
 export interface StackState {
     /**
-     * Specifies whether to delete the stack after it is created.
+     * Specifies whether to delete the stack after it is created. Valid values: `KeepStackOnCreationComplete`, `AbandonStackOnCreationComplete`, `AbandonStackOnCreationRollbackComplete`, `ManuallyPay`, `RetryOnNoStock`. Defaults to `KeepStackOnCreationComplete`.
      */
     createOption?: pulumi.Input<string | undefined>;
     /**
@@ -260,7 +260,7 @@ export interface StackState {
      */
     notificationUrls?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The parameters. If the parameter name and value are not specified, ROS will use the default value specified in the template.
+     * The parameters. If the parameter name and value are not specified, ROS will use the default value specified in the template. See `parameters` below.
      */
     parameters?: pulumi.Input<pulumi.Input<inputs.ros.StackParameter>[] | undefined>;
     /**
@@ -280,7 +280,7 @@ export interface StackState {
      */
     retainResources?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+     * The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.
      */
     stackName?: pulumi.Input<string | undefined>;
     /**
@@ -300,7 +300,7 @@ export interface StackState {
      */
     stackPolicyUrl?: pulumi.Input<string | undefined>;
     /**
-     * The status of Stack.
+     * (String) The status of Stack.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -334,7 +334,7 @@ export interface StackState {
  */
 export interface StackArgs {
     /**
-     * Specifies whether to delete the stack after it is created.
+     * Specifies whether to delete the stack after it is created. Valid values: `KeepStackOnCreationComplete`, `AbandonStackOnCreationComplete`, `AbandonStackOnCreationRollbackComplete`, `ManuallyPay`, `RetryOnNoStock`. Defaults to `KeepStackOnCreationComplete`.
      */
     createOption?: pulumi.Input<string | undefined>;
     /**
@@ -350,7 +350,7 @@ export interface StackArgs {
      */
     notificationUrls?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The parameters. If the parameter name and value are not specified, ROS will use the default value specified in the template.
+     * The parameters. If the parameter name and value are not specified, ROS will use the default value specified in the template. See `parameters` below.
      */
     parameters?: pulumi.Input<pulumi.Input<inputs.ros.StackParameter>[] | undefined>;
     /**
@@ -370,7 +370,7 @@ export interface StackArgs {
      */
     retainResources?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+     * The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.
      */
     stackName: pulumi.Input<string>;
     /**

@@ -18,7 +18,7 @@ namespace Pulumi.AliCloud.PolarDB.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetNodeClassesClassSupportedEngineAvailableResourceResult> AvailableResources;
         /// <summary>
-        /// In the zone, the database type supports classes in the following available_resources.
+        /// (String) In the zone, the database type supports classes in the following `AvailableResources`.
         /// </summary>
         public readonly string Engine;
 

@@ -40,7 +40,7 @@ class SslCertificatesServiceInstanceArgs:
         """
         The set of arguments for constructing a SslCertificatesServiceInstance resource.
 
-        :param pulumi.Input[_builtins.str] auto_reissue: Specifies whether to enable managed renewal.
+        :param pulumi.Input[_builtins.str] auto_reissue: Specifies whether to enable managed renewal. Valid values: `enable`, `disable`.
                enable: Enabled
                disable: Disabled
                
@@ -63,11 +63,11 @@ class SslCertificatesServiceInstanceArgs:
                | --- | --- |
                | `online` | The system generates the CSR and `domain` is used as you set it. Leave `csr` unset; the generated value is read back into state. |
                | `upload` | The domain is taken from the `CN` field of the CSR you upload, so leave `domain` unset and let it be read back from the certificate. Setting it to a value that disagrees with the CSR is rejected by the API. |
-        :param pulumi.Input[_builtins.str] generate_csr_method: The method used to generate the Certificate Signing Request (CSR). Default value: online.
+        :param pulumi.Input[_builtins.str] generate_csr_method: The method used to generate the Certificate Signing Request (CSR). Default value: `online`. Valid values: `online`, `upload`.
                online: The system generates the CSR. In this case, the Csr parameter is ignored.
                upload: You upload the CSR. In this case, the Csr parameter is required.
         :param pulumi.Input[_builtins.str] instance_name: The name of the instance. When a certificate is issued, this value is used as the default name of the certificate.
-        :param pulumi.Input[_builtins.str] key_algorithm: The certificate algorithm. Default value: RSA_2048.
+        :param pulumi.Input[_builtins.str] key_algorithm: The certificate algorithm. Default value: `RSA_2048`.
                - `RSA_2048`
                - `RSA_3072`
                - `RSA_4096`
@@ -84,7 +84,7 @@ class SslCertificatesServiceInstanceArgs:
                - PricingCycle=2: The unit of the subscription period is month.
                - PricingCycle=3: The unit of the subscription period is day.
                
-               Default value: PricingCycle=2
+               Default value: `PricingCycle=2`
                
                This parameter applies only to specific product types (ProductType is ddos_originpre_public_cn, ddosDip, ddoscoo, ddos_originpre_public_intl, ddosDip_intl, or ddoscoo_intl).
                
@@ -94,7 +94,7 @@ class SslCertificatesServiceInstanceArgs:
                > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The list of tags.
-        :param pulumi.Input[_builtins.str] validation_method: The verification method for the certificate application.
+        :param pulumi.Input[_builtins.str] validation_method: The verification method for the certificate application. Valid values: `DNS`, `HTTP`.
                DNS: DNS verification, using TXT or CNAME records.
                HTTP: File verification.
         """
@@ -135,7 +135,7 @@ class SslCertificatesServiceInstanceArgs:
     @pulumi.getter(name="autoReissue")
     def auto_reissue(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies whether to enable managed renewal.
+        Specifies whether to enable managed renewal. Valid values: `enable`, `disable`.
         enable: Enabled
         disable: Disabled
 
@@ -224,7 +224,7 @@ class SslCertificatesServiceInstanceArgs:
     @pulumi.getter(name="generateCsrMethod")
     def generate_csr_method(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The method used to generate the Certificate Signing Request (CSR). Default value: online.
+        The method used to generate the Certificate Signing Request (CSR). Default value: `online`. Valid values: `online`, `upload`.
         online: The system generates the CSR. In this case, the Csr parameter is ignored.
         upload: You upload the CSR. In this case, the Csr parameter is required.
         """
@@ -250,7 +250,7 @@ class SslCertificatesServiceInstanceArgs:
     @pulumi.getter(name="keyAlgorithm")
     def key_algorithm(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The certificate algorithm. Default value: RSA_2048.
+        The certificate algorithm. Default value: `RSA_2048`.
         - `RSA_2048`
         - `RSA_3072`
         - `RSA_4096`
@@ -300,7 +300,7 @@ class SslCertificatesServiceInstanceArgs:
         - PricingCycle=2: The unit of the subscription period is month.
         - PricingCycle=3: The unit of the subscription period is day.
 
-        Default value: PricingCycle=2
+        Default value: `PricingCycle=2`
 
         This parameter applies only to specific product types (ProductType is ddos_originpre_public_cn, ddosDip, ddoscoo, ddos_originpre_public_intl, ddosDip_intl, or ddoscoo_intl).
 
@@ -354,7 +354,7 @@ class SslCertificatesServiceInstanceArgs:
     @pulumi.getter(name="validationMethod")
     def validation_method(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The verification method for the certificate application.
+        The verification method for the certificate application. Valid values: `DNS`, `HTTP`.
         DNS: DNS verification, using TXT or CNAME records.
         HTTP: File verification.
         """
@@ -402,15 +402,15 @@ class _SslCertificatesServiceInstanceState:
         """
         Input properties used for looking up and filtering SslCertificatesServiceInstance resources.
 
-        :param pulumi.Input[_builtins.str] auto_reissue: Specifies whether to enable managed renewal.
+        :param pulumi.Input[_builtins.str] auto_reissue: Specifies whether to enable managed renewal. Valid values: `enable`, `disable`.
                enable: Enabled
                disable: Disabled
                
                > **NOTE:** When managed renewal is enabled, the certificate authority issues a **new certificate** for the instance instead of extending the existing one. The renewed certificate has a different certificate ID and certificate identifier, so any value read from this instance or referenced by downstream resources changes after a renewal. Make sure the resources that consume the certificate take their value from the certificate attributes rather than from a hardcoded ID.
-        :param pulumi.Input[_builtins.str] average_waiting_time: Average waiting time for issuing a certificate of this specification, in seconds.
-        :param pulumi.Input[_builtins.str] brand: The certificate brand.
-        :param pulumi.Input[_builtins.str] certificate_type: The type of the certificate.
-        :param pulumi.Input[_builtins.str] city: The city of the address recorded on the instance.
+        :param pulumi.Input[_builtins.str] average_waiting_time: (String) Average waiting time for issuing a certificate of this specification, in seconds.
+        :param pulumi.Input[_builtins.str] brand: (String) The certificate brand.
+        :param pulumi.Input[_builtins.str] certificate_type: (String) The type of the certificate.
+        :param pulumi.Input[_builtins.str] city: (String) The city of the address recorded on the instance.
         :param pulumi.Input[_builtins.str] company_id: The company information ID. Required for OV and EV certificates — without it the certificate application cannot be submitted for this instance.
                
                > **NOTE:** The address recorded on the instance — `city` and `province` — comes from the company referenced by `company_id`, and from a server-side default when no company is referenced. Certificate authorities reject non-standard addresses, so the address is taken from the company record rather than accepted per instance; set it on `sslcertificatesservice.Company` instead. Both attributes are read-only here.
@@ -429,22 +429,22 @@ class _SslCertificatesServiceInstanceState:
                | --- | --- |
                | `online` | The system generates the CSR and `domain` is used as you set it. Leave `csr` unset; the generated value is read back into state. |
                | `upload` | The domain is taken from the `CN` field of the CSR you upload, so leave `domain` unset and let it be read back from the certificate. Setting it to a value that disagrees with the CSR is rejected by the API. |
-        :param pulumi.Input[_builtins.int] full_domain_count: The number of single domain names included in the instance.
-        :param pulumi.Input[_builtins.str] generate_csr_method: The method used to generate the Certificate Signing Request (CSR). Default value: online.
+        :param pulumi.Input[_builtins.int] full_domain_count: (Int) The number of single domain names included in the instance.
+        :param pulumi.Input[_builtins.str] generate_csr_method: The method used to generate the Certificate Signing Request (CSR). Default value: `online`. Valid values: `online`, `upload`.
                online: The system generates the CSR. In this case, the Csr parameter is ignored.
                upload: You upload the CSR. In this case, the Csr parameter is required.
-        :param pulumi.Input[_builtins.int] instance_end_time: Instance expiration time, a UNIX timestamp in seconds.
+        :param pulumi.Input[_builtins.int] instance_end_time: (Int) Instance expiration time, a UNIX timestamp in seconds.
         :param pulumi.Input[_builtins.str] instance_name: The name of the instance. When a certificate is issued, this value is used as the default name of the certificate.
-        :param pulumi.Input[_builtins.int] instance_start_time: Instance start time, a UNIX timestamp in seconds.
-        :param pulumi.Input[_builtins.str] instance_type: The instance type.
-        :param pulumi.Input[_builtins.str] key_algorithm: The certificate algorithm. Default value: RSA_2048.
+        :param pulumi.Input[_builtins.int] instance_start_time: (Int) Instance start time, a UNIX timestamp in seconds.
+        :param pulumi.Input[_builtins.str] instance_type: (String) The instance type.
+        :param pulumi.Input[_builtins.str] key_algorithm: The certificate algorithm. Default value: `RSA_2048`.
                - `RSA_2048`
                - `RSA_3072`
                - `RSA_4096`
                - `ECC_256`
                - `SM2`
-        :param pulumi.Input[_builtins.int] order_end_time: Order end time, a UNIX timestamp in seconds.
-        :param pulumi.Input[_builtins.int] order_start_time: Order start time, a UNIX timestamp in seconds.
+        :param pulumi.Input[_builtins.int] order_end_time: (Int) Order end time, a UNIX timestamp in seconds.
+        :param pulumi.Input[_builtins.int] order_start_time: (Int) Order start time, a UNIX timestamp in seconds.
         :param pulumi.Input[Sequence[pulumi.Input['SslCertificatesServiceInstanceParameterArgs']]] parameters: The list of modules. See `parameter` below.
                
                > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
@@ -456,7 +456,7 @@ class _SslCertificatesServiceInstanceState:
                - PricingCycle=2: The unit of the subscription period is month.
                - PricingCycle=3: The unit of the subscription period is day.
                
-               Default value: PricingCycle=2
+               Default value: `PricingCycle=2`
                
                This parameter applies only to specific product types (ProductType is ddos_originpre_public_cn, ddosDip, ddoscoo, ddos_originpre_public_intl, ddosDip_intl, or ddoscoo_intl).
                
@@ -464,16 +464,16 @@ class _SslCertificatesServiceInstanceState:
         :param pulumi.Input[_builtins.str] product_type: The product type. Valid values: `cas` (China site) and `cas_intl` (international site). Defaults to `cas_intl` for international accounts and `cas` otherwise.
                
                > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
-        :param pulumi.Input[_builtins.str] province: The province or region of the address recorded on the instance.
+        :param pulumi.Input[_builtins.str] province: (String) The province or region of the address recorded on the instance.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
-        :param pulumi.Input[_builtins.str] spec: The specification of the purchased instance.
-        :param pulumi.Input[_builtins.str] status: The instance status.
+        :param pulumi.Input[_builtins.str] spec: (String) The specification of the purchased instance.
+        :param pulumi.Input[_builtins.str] status: (String) The instance status.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The list of tags.
-        :param pulumi.Input[_builtins.str] upgrade_status: The upgrade status of the instance.
-        :param pulumi.Input[_builtins.str] validation_method: The verification method for the certificate application.
+        :param pulumi.Input[_builtins.str] upgrade_status: (String) The upgrade status of the instance.
+        :param pulumi.Input[_builtins.str] validation_method: The verification method for the certificate application. Valid values: `DNS`, `HTTP`.
                DNS: DNS verification, using TXT or CNAME records.
                HTTP: File verification.
-        :param pulumi.Input[_builtins.int] wildcard_domain_count: The number of wildcard domain names included in the instance.
+        :param pulumi.Input[_builtins.int] wildcard_domain_count: (Int) The number of wildcard domain names included in the instance.
         """
         if auto_reissue is not None:
             pulumi.set(__self__, "auto_reissue", auto_reissue)
@@ -542,7 +542,7 @@ class _SslCertificatesServiceInstanceState:
     @pulumi.getter(name="autoReissue")
     def auto_reissue(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies whether to enable managed renewal.
+        Specifies whether to enable managed renewal. Valid values: `enable`, `disable`.
         enable: Enabled
         disable: Disabled
 
@@ -558,7 +558,7 @@ class _SslCertificatesServiceInstanceState:
     @pulumi.getter(name="averageWaitingTime")
     def average_waiting_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Average waiting time for issuing a certificate of this specification, in seconds.
+        (String) Average waiting time for issuing a certificate of this specification, in seconds.
         """
         return pulumi.get(self, "average_waiting_time")
 
@@ -570,7 +570,7 @@ class _SslCertificatesServiceInstanceState:
     @pulumi.getter
     def brand(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The certificate brand.
+        (String) The certificate brand.
         """
         return pulumi.get(self, "brand")
 
@@ -582,7 +582,7 @@ class _SslCertificatesServiceInstanceState:
     @pulumi.getter(name="certificateType")
     def certificate_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the certificate.
+        (String) The type of the certificate.
         """
         return pulumi.get(self, "certificate_type")
 
@@ -594,7 +594,7 @@ class _SslCertificatesServiceInstanceState:
     @pulumi.getter
     def city(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The city of the address recorded on the instance.
+        (String) The city of the address recorded on the instance.
         """
         return pulumi.get(self, "city")
 
@@ -679,7 +679,7 @@ class _SslCertificatesServiceInstanceState:
     @pulumi.getter(name="fullDomainCount")
     def full_domain_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of single domain names included in the instance.
+        (Int) The number of single domain names included in the instance.
         """
         return pulumi.get(self, "full_domain_count")
 
@@ -691,7 +691,7 @@ class _SslCertificatesServiceInstanceState:
     @pulumi.getter(name="generateCsrMethod")
     def generate_csr_method(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The method used to generate the Certificate Signing Request (CSR). Default value: online.
+        The method used to generate the Certificate Signing Request (CSR). Default value: `online`. Valid values: `online`, `upload`.
         online: The system generates the CSR. In this case, the Csr parameter is ignored.
         upload: You upload the CSR. In this case, the Csr parameter is required.
         """
@@ -705,7 +705,7 @@ class _SslCertificatesServiceInstanceState:
     @pulumi.getter(name="instanceEndTime")
     def instance_end_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Instance expiration time, a UNIX timestamp in seconds.
+        (Int) Instance expiration time, a UNIX timestamp in seconds.
         """
         return pulumi.get(self, "instance_end_time")
 
@@ -729,7 +729,7 @@ class _SslCertificatesServiceInstanceState:
     @pulumi.getter(name="instanceStartTime")
     def instance_start_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Instance start time, a UNIX timestamp in seconds.
+        (Int) Instance start time, a UNIX timestamp in seconds.
         """
         return pulumi.get(self, "instance_start_time")
 
@@ -741,7 +741,7 @@ class _SslCertificatesServiceInstanceState:
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The instance type.
+        (String) The instance type.
         """
         return pulumi.get(self, "instance_type")
 
@@ -753,7 +753,7 @@ class _SslCertificatesServiceInstanceState:
     @pulumi.getter(name="keyAlgorithm")
     def key_algorithm(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The certificate algorithm. Default value: RSA_2048.
+        The certificate algorithm. Default value: `RSA_2048`.
         - `RSA_2048`
         - `RSA_3072`
         - `RSA_4096`
@@ -770,7 +770,7 @@ class _SslCertificatesServiceInstanceState:
     @pulumi.getter(name="orderEndTime")
     def order_end_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Order end time, a UNIX timestamp in seconds.
+        (Int) Order end time, a UNIX timestamp in seconds.
         """
         return pulumi.get(self, "order_end_time")
 
@@ -782,7 +782,7 @@ class _SslCertificatesServiceInstanceState:
     @pulumi.getter(name="orderStartTime")
     def order_start_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Order start time, a UNIX timestamp in seconds.
+        (Int) Order start time, a UNIX timestamp in seconds.
         """
         return pulumi.get(self, "order_start_time")
 
@@ -827,7 +827,7 @@ class _SslCertificatesServiceInstanceState:
         - PricingCycle=2: The unit of the subscription period is month.
         - PricingCycle=3: The unit of the subscription period is day.
 
-        Default value: PricingCycle=2
+        Default value: `PricingCycle=2`
 
         This parameter applies only to specific product types (ProductType is ddos_originpre_public_cn, ddosDip, ddoscoo, ddos_originpre_public_intl, ddosDip_intl, or ddoscoo_intl).
 
@@ -857,7 +857,7 @@ class _SslCertificatesServiceInstanceState:
     @pulumi.getter
     def province(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The province or region of the address recorded on the instance.
+        (String) The province or region of the address recorded on the instance.
         """
         return pulumi.get(self, "province")
 
@@ -881,7 +881,7 @@ class _SslCertificatesServiceInstanceState:
     @pulumi.getter
     def spec(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The specification of the purchased instance.
+        (String) The specification of the purchased instance.
         """
         return pulumi.get(self, "spec")
 
@@ -893,7 +893,7 @@ class _SslCertificatesServiceInstanceState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The instance status.
+        (String) The instance status.
         """
         return pulumi.get(self, "status")
 
@@ -917,7 +917,7 @@ class _SslCertificatesServiceInstanceState:
     @pulumi.getter(name="upgradeStatus")
     def upgrade_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The upgrade status of the instance.
+        (String) The upgrade status of the instance.
         """
         return pulumi.get(self, "upgrade_status")
 
@@ -929,7 +929,7 @@ class _SslCertificatesServiceInstanceState:
     @pulumi.getter(name="validationMethod")
     def validation_method(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The verification method for the certificate application.
+        The verification method for the certificate application. Valid values: `DNS`, `HTTP`.
         DNS: DNS verification, using TXT or CNAME records.
         HTTP: File verification.
         """
@@ -943,7 +943,7 @@ class _SslCertificatesServiceInstanceState:
     @pulumi.getter(name="wildcardDomainCount")
     def wildcard_domain_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of wildcard domain names included in the instance.
+        (Int) The number of wildcard domain names included in the instance.
         """
         return pulumi.get(self, "wildcard_domain_count")
 
@@ -1028,7 +1028,7 @@ class SslCertificatesServiceInstance(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] auto_reissue: Specifies whether to enable managed renewal.
+        :param pulumi.Input[_builtins.str] auto_reissue: Specifies whether to enable managed renewal. Valid values: `enable`, `disable`.
                enable: Enabled
                disable: Disabled
                
@@ -1051,11 +1051,11 @@ class SslCertificatesServiceInstance(pulumi.CustomResource):
                | --- | --- |
                | `online` | The system generates the CSR and `domain` is used as you set it. Leave `csr` unset; the generated value is read back into state. |
                | `upload` | The domain is taken from the `CN` field of the CSR you upload, so leave `domain` unset and let it be read back from the certificate. Setting it to a value that disagrees with the CSR is rejected by the API. |
-        :param pulumi.Input[_builtins.str] generate_csr_method: The method used to generate the Certificate Signing Request (CSR). Default value: online.
+        :param pulumi.Input[_builtins.str] generate_csr_method: The method used to generate the Certificate Signing Request (CSR). Default value: `online`. Valid values: `online`, `upload`.
                online: The system generates the CSR. In this case, the Csr parameter is ignored.
                upload: You upload the CSR. In this case, the Csr parameter is required.
         :param pulumi.Input[_builtins.str] instance_name: The name of the instance. When a certificate is issued, this value is used as the default name of the certificate.
-        :param pulumi.Input[_builtins.str] key_algorithm: The certificate algorithm. Default value: RSA_2048.
+        :param pulumi.Input[_builtins.str] key_algorithm: The certificate algorithm. Default value: `RSA_2048`.
                - `RSA_2048`
                - `RSA_3072`
                - `RSA_4096`
@@ -1072,7 +1072,7 @@ class SslCertificatesServiceInstance(pulumi.CustomResource):
                - PricingCycle=2: The unit of the subscription period is month.
                - PricingCycle=3: The unit of the subscription period is day.
                
-               Default value: PricingCycle=2
+               Default value: `PricingCycle=2`
                
                This parameter applies only to specific product types (ProductType is ddos_originpre_public_cn, ddosDip, ddoscoo, ddos_originpre_public_intl, ddosDip_intl, or ddoscoo_intl).
                
@@ -1082,7 +1082,7 @@ class SslCertificatesServiceInstance(pulumi.CustomResource):
                > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The list of tags.
-        :param pulumi.Input[_builtins.str] validation_method: The verification method for the certificate application.
+        :param pulumi.Input[_builtins.str] validation_method: The verification method for the certificate application. Valid values: `DNS`, `HTTP`.
                DNS: DNS verification, using TXT or CNAME records.
                HTTP: File verification.
         """
@@ -1262,15 +1262,15 @@ class SslCertificatesServiceInstance(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] auto_reissue: Specifies whether to enable managed renewal.
+        :param pulumi.Input[_builtins.str] auto_reissue: Specifies whether to enable managed renewal. Valid values: `enable`, `disable`.
                enable: Enabled
                disable: Disabled
                
                > **NOTE:** When managed renewal is enabled, the certificate authority issues a **new certificate** for the instance instead of extending the existing one. The renewed certificate has a different certificate ID and certificate identifier, so any value read from this instance or referenced by downstream resources changes after a renewal. Make sure the resources that consume the certificate take their value from the certificate attributes rather than from a hardcoded ID.
-        :param pulumi.Input[_builtins.str] average_waiting_time: Average waiting time for issuing a certificate of this specification, in seconds.
-        :param pulumi.Input[_builtins.str] brand: The certificate brand.
-        :param pulumi.Input[_builtins.str] certificate_type: The type of the certificate.
-        :param pulumi.Input[_builtins.str] city: The city of the address recorded on the instance.
+        :param pulumi.Input[_builtins.str] average_waiting_time: (String) Average waiting time for issuing a certificate of this specification, in seconds.
+        :param pulumi.Input[_builtins.str] brand: (String) The certificate brand.
+        :param pulumi.Input[_builtins.str] certificate_type: (String) The type of the certificate.
+        :param pulumi.Input[_builtins.str] city: (String) The city of the address recorded on the instance.
         :param pulumi.Input[_builtins.str] company_id: The company information ID. Required for OV and EV certificates — without it the certificate application cannot be submitted for this instance.
                
                > **NOTE:** The address recorded on the instance — `city` and `province` — comes from the company referenced by `company_id`, and from a server-side default when no company is referenced. Certificate authorities reject non-standard addresses, so the address is taken from the company record rather than accepted per instance; set it on `sslcertificatesservice.Company` instead. Both attributes are read-only here.
@@ -1289,22 +1289,22 @@ class SslCertificatesServiceInstance(pulumi.CustomResource):
                | --- | --- |
                | `online` | The system generates the CSR and `domain` is used as you set it. Leave `csr` unset; the generated value is read back into state. |
                | `upload` | The domain is taken from the `CN` field of the CSR you upload, so leave `domain` unset and let it be read back from the certificate. Setting it to a value that disagrees with the CSR is rejected by the API. |
-        :param pulumi.Input[_builtins.int] full_domain_count: The number of single domain names included in the instance.
-        :param pulumi.Input[_builtins.str] generate_csr_method: The method used to generate the Certificate Signing Request (CSR). Default value: online.
+        :param pulumi.Input[_builtins.int] full_domain_count: (Int) The number of single domain names included in the instance.
+        :param pulumi.Input[_builtins.str] generate_csr_method: The method used to generate the Certificate Signing Request (CSR). Default value: `online`. Valid values: `online`, `upload`.
                online: The system generates the CSR. In this case, the Csr parameter is ignored.
                upload: You upload the CSR. In this case, the Csr parameter is required.
-        :param pulumi.Input[_builtins.int] instance_end_time: Instance expiration time, a UNIX timestamp in seconds.
+        :param pulumi.Input[_builtins.int] instance_end_time: (Int) Instance expiration time, a UNIX timestamp in seconds.
         :param pulumi.Input[_builtins.str] instance_name: The name of the instance. When a certificate is issued, this value is used as the default name of the certificate.
-        :param pulumi.Input[_builtins.int] instance_start_time: Instance start time, a UNIX timestamp in seconds.
-        :param pulumi.Input[_builtins.str] instance_type: The instance type.
-        :param pulumi.Input[_builtins.str] key_algorithm: The certificate algorithm. Default value: RSA_2048.
+        :param pulumi.Input[_builtins.int] instance_start_time: (Int) Instance start time, a UNIX timestamp in seconds.
+        :param pulumi.Input[_builtins.str] instance_type: (String) The instance type.
+        :param pulumi.Input[_builtins.str] key_algorithm: The certificate algorithm. Default value: `RSA_2048`.
                - `RSA_2048`
                - `RSA_3072`
                - `RSA_4096`
                - `ECC_256`
                - `SM2`
-        :param pulumi.Input[_builtins.int] order_end_time: Order end time, a UNIX timestamp in seconds.
-        :param pulumi.Input[_builtins.int] order_start_time: Order start time, a UNIX timestamp in seconds.
+        :param pulumi.Input[_builtins.int] order_end_time: (Int) Order end time, a UNIX timestamp in seconds.
+        :param pulumi.Input[_builtins.int] order_start_time: (Int) Order start time, a UNIX timestamp in seconds.
         :param pulumi.Input[Sequence[pulumi.Input[Union['SslCertificatesServiceInstanceParameterArgs', 'SslCertificatesServiceInstanceParameterArgsDict', 'outputs.SslCertificatesServiceInstanceParameter']]]] parameters: The list of modules. See `parameter` below.
                
                > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
@@ -1316,7 +1316,7 @@ class SslCertificatesServiceInstance(pulumi.CustomResource):
                - PricingCycle=2: The unit of the subscription period is month.
                - PricingCycle=3: The unit of the subscription period is day.
                
-               Default value: PricingCycle=2
+               Default value: `PricingCycle=2`
                
                This parameter applies only to specific product types (ProductType is ddos_originpre_public_cn, ddosDip, ddoscoo, ddos_originpre_public_intl, ddosDip_intl, or ddoscoo_intl).
                
@@ -1324,16 +1324,16 @@ class SslCertificatesServiceInstance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] product_type: The product type. Valid values: `cas` (China site) and `cas_intl` (international site). Defaults to `cas_intl` for international accounts and `cas` otherwise.
                
                > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
-        :param pulumi.Input[_builtins.str] province: The province or region of the address recorded on the instance.
+        :param pulumi.Input[_builtins.str] province: (String) The province or region of the address recorded on the instance.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
-        :param pulumi.Input[_builtins.str] spec: The specification of the purchased instance.
-        :param pulumi.Input[_builtins.str] status: The instance status.
+        :param pulumi.Input[_builtins.str] spec: (String) The specification of the purchased instance.
+        :param pulumi.Input[_builtins.str] status: (String) The instance status.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The list of tags.
-        :param pulumi.Input[_builtins.str] upgrade_status: The upgrade status of the instance.
-        :param pulumi.Input[_builtins.str] validation_method: The verification method for the certificate application.
+        :param pulumi.Input[_builtins.str] upgrade_status: (String) The upgrade status of the instance.
+        :param pulumi.Input[_builtins.str] validation_method: The verification method for the certificate application. Valid values: `DNS`, `HTTP`.
                DNS: DNS verification, using TXT or CNAME records.
                HTTP: File verification.
-        :param pulumi.Input[_builtins.int] wildcard_domain_count: The number of wildcard domain names included in the instance.
+        :param pulumi.Input[_builtins.int] wildcard_domain_count: (Int) The number of wildcard domain names included in the instance.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -1444,7 +1444,7 @@ class SslCertificatesServiceInstance(pulumi.CustomResource):
     @pulumi.getter(name="autoReissue")
     def auto_reissue(self) -> pulumi.Output[_builtins.str]:
         """
-        Specifies whether to enable managed renewal.
+        Specifies whether to enable managed renewal. Valid values: `enable`, `disable`.
         enable: Enabled
         disable: Disabled
 
@@ -1456,7 +1456,7 @@ class SslCertificatesServiceInstance(pulumi.CustomResource):
     @pulumi.getter(name="averageWaitingTime")
     def average_waiting_time(self) -> pulumi.Output[_builtins.str]:
         """
-        Average waiting time for issuing a certificate of this specification, in seconds.
+        (String) Average waiting time for issuing a certificate of this specification, in seconds.
         """
         return pulumi.get(self, "average_waiting_time")
 
@@ -1464,7 +1464,7 @@ class SslCertificatesServiceInstance(pulumi.CustomResource):
     @pulumi.getter
     def brand(self) -> pulumi.Output[_builtins.str]:
         """
-        The certificate brand.
+        (String) The certificate brand.
         """
         return pulumi.get(self, "brand")
 
@@ -1472,7 +1472,7 @@ class SslCertificatesServiceInstance(pulumi.CustomResource):
     @pulumi.getter(name="certificateType")
     def certificate_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of the certificate.
+        (String) The type of the certificate.
         """
         return pulumi.get(self, "certificate_type")
 
@@ -1480,7 +1480,7 @@ class SslCertificatesServiceInstance(pulumi.CustomResource):
     @pulumi.getter
     def city(self) -> pulumi.Output[_builtins.str]:
         """
-        The city of the address recorded on the instance.
+        (String) The city of the address recorded on the instance.
         """
         return pulumi.get(self, "city")
 
@@ -1541,7 +1541,7 @@ class SslCertificatesServiceInstance(pulumi.CustomResource):
     @pulumi.getter(name="fullDomainCount")
     def full_domain_count(self) -> pulumi.Output[_builtins.int]:
         """
-        The number of single domain names included in the instance.
+        (Int) The number of single domain names included in the instance.
         """
         return pulumi.get(self, "full_domain_count")
 
@@ -1549,7 +1549,7 @@ class SslCertificatesServiceInstance(pulumi.CustomResource):
     @pulumi.getter(name="generateCsrMethod")
     def generate_csr_method(self) -> pulumi.Output[_builtins.str]:
         """
-        The method used to generate the Certificate Signing Request (CSR). Default value: online.
+        The method used to generate the Certificate Signing Request (CSR). Default value: `online`. Valid values: `online`, `upload`.
         online: The system generates the CSR. In this case, the Csr parameter is ignored.
         upload: You upload the CSR. In this case, the Csr parameter is required.
         """
@@ -1559,7 +1559,7 @@ class SslCertificatesServiceInstance(pulumi.CustomResource):
     @pulumi.getter(name="instanceEndTime")
     def instance_end_time(self) -> pulumi.Output[_builtins.int]:
         """
-        Instance expiration time, a UNIX timestamp in seconds.
+        (Int) Instance expiration time, a UNIX timestamp in seconds.
         """
         return pulumi.get(self, "instance_end_time")
 
@@ -1575,7 +1575,7 @@ class SslCertificatesServiceInstance(pulumi.CustomResource):
     @pulumi.getter(name="instanceStartTime")
     def instance_start_time(self) -> pulumi.Output[_builtins.int]:
         """
-        Instance start time, a UNIX timestamp in seconds.
+        (Int) Instance start time, a UNIX timestamp in seconds.
         """
         return pulumi.get(self, "instance_start_time")
 
@@ -1583,7 +1583,7 @@ class SslCertificatesServiceInstance(pulumi.CustomResource):
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The instance type.
+        (String) The instance type.
         """
         return pulumi.get(self, "instance_type")
 
@@ -1591,7 +1591,7 @@ class SslCertificatesServiceInstance(pulumi.CustomResource):
     @pulumi.getter(name="keyAlgorithm")
     def key_algorithm(self) -> pulumi.Output[_builtins.str]:
         """
-        The certificate algorithm. Default value: RSA_2048.
+        The certificate algorithm. Default value: `RSA_2048`.
         - `RSA_2048`
         - `RSA_3072`
         - `RSA_4096`
@@ -1604,7 +1604,7 @@ class SslCertificatesServiceInstance(pulumi.CustomResource):
     @pulumi.getter(name="orderEndTime")
     def order_end_time(self) -> pulumi.Output[_builtins.int]:
         """
-        Order end time, a UNIX timestamp in seconds.
+        (Int) Order end time, a UNIX timestamp in seconds.
         """
         return pulumi.get(self, "order_end_time")
 
@@ -1612,7 +1612,7 @@ class SslCertificatesServiceInstance(pulumi.CustomResource):
     @pulumi.getter(name="orderStartTime")
     def order_start_time(self) -> pulumi.Output[_builtins.int]:
         """
-        Order start time, a UNIX timestamp in seconds.
+        (Int) Order start time, a UNIX timestamp in seconds.
         """
         return pulumi.get(self, "order_start_time")
 
@@ -1645,7 +1645,7 @@ class SslCertificatesServiceInstance(pulumi.CustomResource):
         - PricingCycle=2: The unit of the subscription period is month.
         - PricingCycle=3: The unit of the subscription period is day.
 
-        Default value: PricingCycle=2
+        Default value: `PricingCycle=2`
 
         This parameter applies only to specific product types (ProductType is ddos_originpre_public_cn, ddosDip, ddoscoo, ddos_originpre_public_intl, ddosDip_intl, or ddoscoo_intl).
 
@@ -1667,7 +1667,7 @@ class SslCertificatesServiceInstance(pulumi.CustomResource):
     @pulumi.getter
     def province(self) -> pulumi.Output[_builtins.str]:
         """
-        The province or region of the address recorded on the instance.
+        (String) The province or region of the address recorded on the instance.
         """
         return pulumi.get(self, "province")
 
@@ -1683,7 +1683,7 @@ class SslCertificatesServiceInstance(pulumi.CustomResource):
     @pulumi.getter
     def spec(self) -> pulumi.Output[_builtins.str]:
         """
-        The specification of the purchased instance.
+        (String) The specification of the purchased instance.
         """
         return pulumi.get(self, "spec")
 
@@ -1691,7 +1691,7 @@ class SslCertificatesServiceInstance(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The instance status.
+        (String) The instance status.
         """
         return pulumi.get(self, "status")
 
@@ -1707,7 +1707,7 @@ class SslCertificatesServiceInstance(pulumi.CustomResource):
     @pulumi.getter(name="upgradeStatus")
     def upgrade_status(self) -> pulumi.Output[_builtins.str]:
         """
-        The upgrade status of the instance.
+        (String) The upgrade status of the instance.
         """
         return pulumi.get(self, "upgrade_status")
 
@@ -1715,7 +1715,7 @@ class SslCertificatesServiceInstance(pulumi.CustomResource):
     @pulumi.getter(name="validationMethod")
     def validation_method(self) -> pulumi.Output[_builtins.str]:
         """
-        The verification method for the certificate application.
+        The verification method for the certificate application. Valid values: `DNS`, `HTTP`.
         DNS: DNS verification, using TXT or CNAME records.
         HTTP: File verification.
         """
@@ -1725,7 +1725,7 @@ class SslCertificatesServiceInstance(pulumi.CustomResource):
     @pulumi.getter(name="wildcardDomainCount")
     def wildcard_domain_count(self) -> pulumi.Output[_builtins.int]:
         """
-        The number of wildcard domain names included in the instance.
+        (Int) The number of wildcard domain names included in the instance.
         """
         return pulumi.get(self, "wildcard_domain_count")
 

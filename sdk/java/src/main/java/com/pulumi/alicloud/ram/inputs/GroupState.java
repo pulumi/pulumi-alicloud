@@ -32,14 +32,14 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available since v1.245.0) The create time of the group.
+     * (String, Available since v1.245.0) The create time of the group.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return (Available since v1.245.0) The create time of the group.
+     * @return (String, Available since v1.245.0) The create time of the group.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -83,7 +83,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * . Field &#39;name&#39; has been deprecated from provider version 1.120.0. New field &#39;group_name&#39; instead.
+     * . Field `name` has been deprecated from provider version 1.120.0. New field `groupName` instead.
      * 
      * @deprecated Field `name` has been deprecated from provider version 1.245.0. New field `groupName` instead.
      * 
@@ -93,7 +93,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> name;
 
     /**
-     * @return . Field &#39;name&#39; has been deprecated from provider version 1.120.0. New field &#39;group_name&#39; instead.
+     * @return . Field `name` has been deprecated from provider version 1.120.0. New field `groupName` instead.
      * 
      * @deprecated Field `name` has been deprecated from provider version 1.245.0. New field `groupName` instead.
      * 
@@ -153,7 +153,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime (Available since v1.245.0) The create time of the group.
+         * @param createTime (String, Available since v1.245.0) The create time of the group.
          * 
          * @return builder
          * 
@@ -164,7 +164,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime (Available since v1.245.0) The create time of the group.
+         * @param createTime (String, Available since v1.245.0) The create time of the group.
          * 
          * @return builder
          * 
@@ -222,7 +222,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name . Field &#39;name&#39; has been deprecated from provider version 1.120.0. New field &#39;group_name&#39; instead.
+         * @param name . Field `name` has been deprecated from provider version 1.120.0. New field `groupName` instead.
          * 
          * @return builder
          * 
@@ -236,7 +236,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name . Field &#39;name&#39; has been deprecated from provider version 1.120.0. New field &#39;group_name&#39; instead.
+         * @param name . Field `name` has been deprecated from provider version 1.120.0. New field `groupName` instead.
          * 
          * @return builder
          * 

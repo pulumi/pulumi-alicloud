@@ -395,15 +395,15 @@ namespace Pulumi.AliCloud.Apig
     {
         public readonly bool? EnableDetails;
         /// <summary>
-        /// Cloud-native API gateway ID.
+        /// (String) Cloud-native API gateway ID.
         /// </summary>
         public readonly string? GatewayId;
         /// <summary>
-        /// Query by exact match of the gateway name.
+        /// (String) Query by exact match of the gateway name.
         /// </summary>
         public readonly string? GatewayName;
         /// <summary>
-        /// A list of Gateway Entries. Each element contains the following attributes:
+        /// A list of Gateway Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetGatewaysGatewayResult> Gateways;
         /// <summary>
@@ -411,21 +411,21 @@ namespace Pulumi.AliCloud.Apig
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Gateway IDs.
+        /// (List) A list of Gateway IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of name of Gateways.
+        /// (List) A list of name of Gateways.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The ID of the destination resource group.
+        /// (String) The ID of the destination resource group.
         /// </summary>
         public readonly string? ResourceGroupId;
         /// <summary>
-        /// The tag of the resource.
+        /// (Map) The tag of the resource.
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
 

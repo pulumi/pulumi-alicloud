@@ -32,14 +32,18 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The content of the sensitive data detection rule. **NOTE:** From version 1.222.0, `content` can be modified.
+     * The content of the sensitive data detection rule, in JSON array format. Each element contains a `rule` array of matching conditions and a `ruleRelation` key. Each matching condition contains `operator` (the match operator, such as `contains`), `target` (the matched field) and `value` (the match value). For example, `[{&#34;rule&#34;:[{&#34;operator&#34;:&#34;contains&#34;,&#34;target&#34;:&#34;content&#34;,&#34;value&#34;:&#34;example-content&#34;}],&#34;ruleRelation&#34;:&#34;AND&#34;}]`.
+     * 
+     * &gt; **NOTE:** From version 1.222.0, `content` can be modified.
      * 
      */
     @Import(name="content")
     private @Nullable Output<String> content;
 
     /**
-     * @return The content of the sensitive data detection rule. **NOTE:** From version 1.222.0, `content` can be modified.
+     * @return The content of the sensitive data detection rule, in JSON array format. Each element contains a `rule` array of matching conditions and a `ruleRelation` key. Each matching condition contains `operator` (the match operator, such as `contains`), `target` (the matched field) and `value` (the match value). For example, `[{&#34;rule&#34;:[{&#34;operator&#34;:&#34;contains&#34;,&#34;target&#34;:&#34;content&#34;,&#34;value&#34;:&#34;example-content&#34;}],&#34;ruleRelation&#34;:&#34;AND&#34;}]`.
+     * 
+     * &gt; **NOTE:** From version 1.222.0, `content` can be modified.
      * 
      */
     public Optional<Output<String>> content() {
@@ -47,14 +51,18 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The type of the content in the sensitive data detection rule. **NOTE:** From version 1.222.0, `contentCategory` cannot be modified.
+     * The type of the content in the sensitive data detection rule.
+     * 
+     * &gt; **NOTE:** From version 1.222.0, `contentCategory` cannot be modified.
      * 
      */
     @Import(name="contentCategory")
     private @Nullable Output<String> contentCategory;
 
     /**
-     * @return The type of the content in the sensitive data detection rule. **NOTE:** From version 1.222.0, `contentCategory` cannot be modified.
+     * @return The type of the content in the sensitive data detection rule.
+     * 
+     * &gt; **NOTE:** From version 1.222.0, `contentCategory` cannot be modified.
      * 
      */
     public Optional<Output<String>> contentCategory() {
@@ -62,14 +70,14 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The type of the sensitive data detection rule. **NOTE:** From version 1.222.0, `customType` cannot be specified when create Rule.
+     * (Int) The type of the sensitive data detection rule.
      * 
      */
     @Import(name="customType")
     private @Nullable Output<Integer> customType;
 
     /**
-     * @return The type of the sensitive data detection rule. **NOTE:** From version 1.222.0, `customType` cannot be specified when create Rule.
+     * @return (Int) The type of the sensitive data detection rule.
      * 
      */
     public Optional<Output<Integer>> customType() {
@@ -77,14 +85,18 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The description of the rule. **NOTE:** From version 1.222.0, `description` cannot be modified.
+     * The description of the rule.
+     * 
+     * &gt; **NOTE:** From version 1.222.0, `description` cannot be modified.
      * 
      */
     @Import(name="description")
     private @Nullable Output<String> description;
 
     /**
-     * @return The description of the rule. **NOTE:** From version 1.222.0, `description` cannot be modified.
+     * @return The description of the rule.
+     * 
+     * &gt; **NOTE:** From version 1.222.0, `description` cannot be modified.
      * 
      */
     public Optional<Output<String>> description() {
@@ -152,14 +164,18 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name of the sensitive data detection rule. **NOTE:** From version 1.222.0, `ruleName` can be modified.
+     * The name of the sensitive data detection rule.
+     * 
+     * &gt; **NOTE:** From version 1.222.0, `ruleName` can be modified.
      * 
      */
     @Import(name="ruleName")
     private @Nullable Output<String> ruleName;
 
     /**
-     * @return The name of the sensitive data detection rule. **NOTE:** From version 1.222.0, `ruleName` can be modified.
+     * @return The name of the sensitive data detection rule.
+     * 
+     * &gt; **NOTE:** From version 1.222.0, `ruleName` can be modified.
      * 
      */
     public Optional<Output<String>> ruleName() {
@@ -182,14 +198,18 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The statistical expression. **NOTE:** From version 1.222.0, `statExpress` cannot be modified.
+     * The statistical expression.
+     * 
+     * &gt; **NOTE:** From version 1.222.0, `statExpress` cannot be modified.
      * 
      */
     @Import(name="statExpress")
     private @Nullable Output<String> statExpress;
 
     /**
-     * @return The statistical expression. **NOTE:** From version 1.222.0, `statExpress` cannot be modified.
+     * @return The statistical expression.
+     * 
+     * &gt; **NOTE:** From version 1.222.0, `statExpress` cannot be modified.
      * 
      */
     public Optional<Output<String>> statExpress() {
@@ -212,14 +232,18 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The code of the service to which the sensitive data detection rule is applied. **NOTE:** From version 1.222.0, `target` cannot be modified.
+     * The code of the service to which the sensitive data detection rule is applied.
+     * 
+     * &gt; **NOTE:** From version 1.222.0, `target` cannot be modified.
      * 
      */
     @Import(name="target")
     private @Nullable Output<String> target;
 
     /**
-     * @return The code of the service to which the sensitive data detection rule is applied. **NOTE:** From version 1.222.0, `target` cannot be modified.
+     * @return The code of the service to which the sensitive data detection rule is applied.
+     * 
+     * &gt; **NOTE:** From version 1.222.0, `target` cannot be modified.
      * 
      */
     public Optional<Output<String>> target() {
@@ -301,7 +325,9 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param content The content of the sensitive data detection rule. **NOTE:** From version 1.222.0, `content` can be modified.
+         * @param content The content of the sensitive data detection rule, in JSON array format. Each element contains a `rule` array of matching conditions and a `ruleRelation` key. Each matching condition contains `operator` (the match operator, such as `contains`), `target` (the matched field) and `value` (the match value). For example, `[{&#34;rule&#34;:[{&#34;operator&#34;:&#34;contains&#34;,&#34;target&#34;:&#34;content&#34;,&#34;value&#34;:&#34;example-content&#34;}],&#34;ruleRelation&#34;:&#34;AND&#34;}]`.
+         * 
+         * &gt; **NOTE:** From version 1.222.0, `content` can be modified.
          * 
          * @return builder
          * 
@@ -312,7 +338,9 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param content The content of the sensitive data detection rule. **NOTE:** From version 1.222.0, `content` can be modified.
+         * @param content The content of the sensitive data detection rule, in JSON array format. Each element contains a `rule` array of matching conditions and a `ruleRelation` key. Each matching condition contains `operator` (the match operator, such as `contains`), `target` (the matched field) and `value` (the match value). For example, `[{&#34;rule&#34;:[{&#34;operator&#34;:&#34;contains&#34;,&#34;target&#34;:&#34;content&#34;,&#34;value&#34;:&#34;example-content&#34;}],&#34;ruleRelation&#34;:&#34;AND&#34;}]`.
+         * 
+         * &gt; **NOTE:** From version 1.222.0, `content` can be modified.
          * 
          * @return builder
          * 
@@ -322,7 +350,9 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param contentCategory The type of the content in the sensitive data detection rule. **NOTE:** From version 1.222.0, `contentCategory` cannot be modified.
+         * @param contentCategory The type of the content in the sensitive data detection rule.
+         * 
+         * &gt; **NOTE:** From version 1.222.0, `contentCategory` cannot be modified.
          * 
          * @return builder
          * 
@@ -333,7 +363,9 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param contentCategory The type of the content in the sensitive data detection rule. **NOTE:** From version 1.222.0, `contentCategory` cannot be modified.
+         * @param contentCategory The type of the content in the sensitive data detection rule.
+         * 
+         * &gt; **NOTE:** From version 1.222.0, `contentCategory` cannot be modified.
          * 
          * @return builder
          * 
@@ -343,7 +375,7 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param customType The type of the sensitive data detection rule. **NOTE:** From version 1.222.0, `customType` cannot be specified when create Rule.
+         * @param customType (Int) The type of the sensitive data detection rule.
          * 
          * @return builder
          * 
@@ -354,7 +386,7 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param customType The type of the sensitive data detection rule. **NOTE:** From version 1.222.0, `customType` cannot be specified when create Rule.
+         * @param customType (Int) The type of the sensitive data detection rule.
          * 
          * @return builder
          * 
@@ -364,7 +396,9 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param description The description of the rule. **NOTE:** From version 1.222.0, `description` cannot be modified.
+         * @param description The description of the rule.
+         * 
+         * &gt; **NOTE:** From version 1.222.0, `description` cannot be modified.
          * 
          * @return builder
          * 
@@ -375,7 +409,9 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param description The description of the rule. **NOTE:** From version 1.222.0, `description` cannot be modified.
+         * @param description The description of the rule.
+         * 
+         * &gt; **NOTE:** From version 1.222.0, `description` cannot be modified.
          * 
          * @return builder
          * 
@@ -469,7 +505,9 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ruleName The name of the sensitive data detection rule. **NOTE:** From version 1.222.0, `ruleName` can be modified.
+         * @param ruleName The name of the sensitive data detection rule.
+         * 
+         * &gt; **NOTE:** From version 1.222.0, `ruleName` can be modified.
          * 
          * @return builder
          * 
@@ -480,7 +518,9 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ruleName The name of the sensitive data detection rule. **NOTE:** From version 1.222.0, `ruleName` can be modified.
+         * @param ruleName The name of the sensitive data detection rule.
+         * 
+         * &gt; **NOTE:** From version 1.222.0, `ruleName` can be modified.
          * 
          * @return builder
          * 
@@ -511,7 +551,9 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param statExpress The statistical expression. **NOTE:** From version 1.222.0, `statExpress` cannot be modified.
+         * @param statExpress The statistical expression.
+         * 
+         * &gt; **NOTE:** From version 1.222.0, `statExpress` cannot be modified.
          * 
          * @return builder
          * 
@@ -522,7 +564,9 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param statExpress The statistical expression. **NOTE:** From version 1.222.0, `statExpress` cannot be modified.
+         * @param statExpress The statistical expression.
+         * 
+         * &gt; **NOTE:** From version 1.222.0, `statExpress` cannot be modified.
          * 
          * @return builder
          * 
@@ -553,7 +597,9 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param target The code of the service to which the sensitive data detection rule is applied. **NOTE:** From version 1.222.0, `target` cannot be modified.
+         * @param target The code of the service to which the sensitive data detection rule is applied.
+         * 
+         * &gt; **NOTE:** From version 1.222.0, `target` cannot be modified.
          * 
          * @return builder
          * 
@@ -564,7 +610,9 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param target The code of the service to which the sensitive data detection rule is applied. **NOTE:** From version 1.222.0, `target` cannot be modified.
+         * @param target The code of the service to which the sensitive data detection rule is applied.
+         * 
+         * &gt; **NOTE:** From version 1.222.0, `target` cannot be modified.
          * 
          * @return builder
          * 

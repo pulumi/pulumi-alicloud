@@ -96,11 +96,11 @@ export class AutoSnapshotPolicy extends pulumi.CustomResource {
      */
     declare public readonly autoSnapshotPolicyName: pulumi.Output<string | undefined>;
     /**
-     * Creation time.
+     * (String) Creation time.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
-     * The file system type.
+     * The file system type. Valid values: `extreme`.
      */
     declare public readonly fileSystemType: pulumi.Output<string>;
     /**
@@ -115,7 +115,7 @@ export class AutoSnapshotPolicy extends pulumi.CustomResource {
      */
     declare public readonly retentionDays: pulumi.Output<number>;
     /**
-     * The status of the automatic snapshot policy.
+     * (String) The status of the automatic snapshot policy.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -179,11 +179,11 @@ export interface AutoSnapshotPolicyState {
      */
     autoSnapshotPolicyName?: pulumi.Input<string | undefined>;
     /**
-     * Creation time.
+     * (String) Creation time.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
-     * The file system type.
+     * The file system type. Valid values: `extreme`.
      */
     fileSystemType?: pulumi.Input<string | undefined>;
     /**
@@ -198,7 +198,7 @@ export interface AutoSnapshotPolicyState {
      */
     retentionDays?: pulumi.Input<number | undefined>;
     /**
-     * The status of the automatic snapshot policy.
+     * (String) The status of the automatic snapshot policy.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -222,7 +222,7 @@ export interface AutoSnapshotPolicyArgs {
      */
     autoSnapshotPolicyName?: pulumi.Input<string | undefined>;
     /**
-     * The file system type.
+     * The file system type. Valid values: `extreme`.
      */
     fileSystemType?: pulumi.Input<string | undefined>;
     /**

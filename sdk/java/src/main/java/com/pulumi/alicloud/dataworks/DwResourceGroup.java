@@ -131,14 +131,14 @@ public class DwResourceGroup extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.autoRenew);
     }
     /**
-     * Resource group creation time
+     * (Int) Resource group creation time
      * 
      */
     @Export(name="createTime", refs={Integer.class}, tree="[0]")
     private Output<Integer> createTime;
 
     /**
-     * @return Resource group creation time
+     * @return (Int) Resource group creation time
      * 
      */
     public Output<Integer> createTime() {
@@ -271,14 +271,14 @@ public class DwResourceGroup extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.specification);
     }
     /**
-     * Resource group status:
+     * (String) Resource group status:
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Resource group status:
+     * @return (String) Resource group status:
      * 
      */
     public Output<String> status() {

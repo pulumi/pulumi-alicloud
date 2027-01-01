@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// > **NOTE:** This resource has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS](https://help.aliyun.com/en/dbfs/).
+// > **DEPRECATED:** This resource has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS](https://www.alibabacloud.com/help/en/dbfs/).
 //
 // Provides a DBFS Dbfs Instance resource. An instance of a database file system is equivalent to a file system and can store data of file types.
 //
@@ -74,38 +74,40 @@ type Instance struct {
 
 	// The number of CPU cores and the upper limit of memory used by the database file storage instance.
 	AdvancedFeatures pulumi.StringOutput `pulumi:"advancedFeatures"`
-	// Category of database file system.
+	// Category of database file system. Valid values: `standard`, `enterprise`.
 	Category pulumi.StringOutput `pulumi:"category"`
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Whether to delete the original snapshot after creating DBFS using the snapshot.
 	DeleteSnapshot pulumi.BoolPtrOutput `pulumi:"deleteSnapshot"`
-	// The collection of ECS instances mounted to the Database file system. See `ecsList` below.  **NOTE:** Field 'ecs_list' has been deprecated from provider version 1.156.0 and it will be removed in the future version. Please use the new resource 'alicloud_dbfs_instance_attachment' to attach ECS and DBFS. See `ecsList` below.
+	// The collection of ECS instances mounted to the Database file system. See `ecsList` below.
+	//
+	// > **NOTE:** Field `ecsList` has been deprecated from provider version 1.156.0 and it will be removed in the future version. Please use the new resource `databasefilesystem.InstanceAttachment` to attach ECS and DBFS. See `ecsList` below.
 	//
 	// Deprecated: Field 'ecs_list' has been deprecated from provider version 1.156.0 and it will be removed in the future version. Please use the new resource 'alicloud_dbfs_instance_attachment' to attach ECS and DBFS.
 	EcsLists InstanceEcsListArrayOutput `pulumi:"ecsLists"`
-	// Whether to create DBFS in RAID mode. If created in RAID mode, the capacity is at least 66GB.Valid values: true or false. Default value: false.
+	// Whether to create DBFS in RAID mode. If created in RAID mode, the capacity is at least 66GB.Valid values: `true` or `false`. Default value: `false`.
 	EnableRaid pulumi.BoolPtrOutput `pulumi:"enableRaid"`
-	// Whether to encrypt DBFS.Valid values: true or false. Default value: false.
+	// Whether to encrypt DBFS.Valid values: `true` or `false`. Default value: `false`.
 	Encryption pulumi.BoolPtrOutput `pulumi:"encryption"`
 	// Database file system name.
 	FsName pulumi.StringOutput `pulumi:"fsName"`
-	// . Field 'instance_name' has been deprecated from provider version 1.212.0. New field 'fs_name' instead.
+	// . Field `instanceName` has been deprecated from provider version 1.212.0. New field `fsName` instead.
 	//
 	// Deprecated: Field 'instance_name' has been deprecated since provider version 1.212.0. New field 'fs_name' instead.
 	InstanceName pulumi.StringOutput `pulumi:"instanceName"`
 	// Instance type. Value range:
-	// - dbfs.small
-	// - dbfs.medium
-	// - dbfs.large (default)
+	// - `dbfs.small`
+	// - `dbfs.medium`
+	// - `dbfs.large` (default)
 	InstanceType pulumi.StringPtrOutput `pulumi:"instanceType"`
 	// The ID of the KMS key used by DBFS.
 	KmsKeyId pulumi.StringPtrOutput `pulumi:"kmsKeyId"`
 	// When you create a DBFS instance, set the performance level of the DBFS instance. Value range:
-	// - PL0: single disk maximum random read-write IOPS 10000
-	// - PL1: highest random read-write IOPS 50000 per disk (default)
-	// - PL2: single disk maximum random read-write IOPS 100000
-	// - PL3: single disk maximum random read-write IOPS 1 million.
+	// - `PL0`: single disk maximum random read-write IOPS 10000
+	// - `PL1`: highest random read-write IOPS 50000 per disk (default)
+	// - `PL2`: single disk maximum random read-write IOPS 100000
+	// - `PL3`: single disk maximum random read-write IOPS 1 million.
 	PerformanceLevel pulumi.StringOutput `pulumi:"performanceLevel"`
 	// Number of strips. Required when the EnableRaid parameter is true.Value range: Currently, only 8 stripes are supported.
 	RaidStripeUnitNumber pulumi.IntPtrOutput `pulumi:"raidStripeUnitNumber"`
@@ -113,16 +115,17 @@ type Instance struct {
 	Size pulumi.IntOutput `pulumi:"size"`
 	// The ID of the snapshot used to create the DBFS instance.
 	SnapshotId pulumi.StringOutput `pulumi:"snapshotId"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	//
 	// The following arguments will be discarded. Please use new fields as soon as possible:
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
 	// The usage scenario of DBFS. Value range:
-	// - MySQL 5.7
-	// - PostgreSQL
-	// - MongoDB.
+	// - `MySQL 5.7`
+	// - `PostgreSQL`
+	// - `MongoDB`.
+	// - `DataCube`
 	UsedScene pulumi.StringPtrOutput `pulumi:"usedScene"`
 	// The ID of the zone to which the database file system belongs.
 	ZoneId pulumi.StringOutput `pulumi:"zoneId"`
@@ -169,38 +172,40 @@ func GetInstance(ctx *pulumi.Context,
 type instanceState struct {
 	// The number of CPU cores and the upper limit of memory used by the database file storage instance.
 	AdvancedFeatures *string `pulumi:"advancedFeatures"`
-	// Category of database file system.
+	// Category of database file system. Valid values: `standard`, `enterprise`.
 	Category *string `pulumi:"category"`
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime *string `pulumi:"createTime"`
 	// Whether to delete the original snapshot after creating DBFS using the snapshot.
 	DeleteSnapshot *bool `pulumi:"deleteSnapshot"`
-	// The collection of ECS instances mounted to the Database file system. See `ecsList` below.  **NOTE:** Field 'ecs_list' has been deprecated from provider version 1.156.0 and it will be removed in the future version. Please use the new resource 'alicloud_dbfs_instance_attachment' to attach ECS and DBFS. See `ecsList` below.
+	// The collection of ECS instances mounted to the Database file system. See `ecsList` below.
+	//
+	// > **NOTE:** Field `ecsList` has been deprecated from provider version 1.156.0 and it will be removed in the future version. Please use the new resource `databasefilesystem.InstanceAttachment` to attach ECS and DBFS. See `ecsList` below.
 	//
 	// Deprecated: Field 'ecs_list' has been deprecated from provider version 1.156.0 and it will be removed in the future version. Please use the new resource 'alicloud_dbfs_instance_attachment' to attach ECS and DBFS.
 	EcsLists []InstanceEcsList `pulumi:"ecsLists"`
-	// Whether to create DBFS in RAID mode. If created in RAID mode, the capacity is at least 66GB.Valid values: true or false. Default value: false.
+	// Whether to create DBFS in RAID mode. If created in RAID mode, the capacity is at least 66GB.Valid values: `true` or `false`. Default value: `false`.
 	EnableRaid *bool `pulumi:"enableRaid"`
-	// Whether to encrypt DBFS.Valid values: true or false. Default value: false.
+	// Whether to encrypt DBFS.Valid values: `true` or `false`. Default value: `false`.
 	Encryption *bool `pulumi:"encryption"`
 	// Database file system name.
 	FsName *string `pulumi:"fsName"`
-	// . Field 'instance_name' has been deprecated from provider version 1.212.0. New field 'fs_name' instead.
+	// . Field `instanceName` has been deprecated from provider version 1.212.0. New field `fsName` instead.
 	//
 	// Deprecated: Field 'instance_name' has been deprecated since provider version 1.212.0. New field 'fs_name' instead.
 	InstanceName *string `pulumi:"instanceName"`
 	// Instance type. Value range:
-	// - dbfs.small
-	// - dbfs.medium
-	// - dbfs.large (default)
+	// - `dbfs.small`
+	// - `dbfs.medium`
+	// - `dbfs.large` (default)
 	InstanceType *string `pulumi:"instanceType"`
 	// The ID of the KMS key used by DBFS.
 	KmsKeyId *string `pulumi:"kmsKeyId"`
 	// When you create a DBFS instance, set the performance level of the DBFS instance. Value range:
-	// - PL0: single disk maximum random read-write IOPS 10000
-	// - PL1: highest random read-write IOPS 50000 per disk (default)
-	// - PL2: single disk maximum random read-write IOPS 100000
-	// - PL3: single disk maximum random read-write IOPS 1 million.
+	// - `PL0`: single disk maximum random read-write IOPS 10000
+	// - `PL1`: highest random read-write IOPS 50000 per disk (default)
+	// - `PL2`: single disk maximum random read-write IOPS 100000
+	// - `PL3`: single disk maximum random read-write IOPS 1 million.
 	PerformanceLevel *string `pulumi:"performanceLevel"`
 	// Number of strips. Required when the EnableRaid parameter is true.Value range: Currently, only 8 stripes are supported.
 	RaidStripeUnitNumber *int `pulumi:"raidStripeUnitNumber"`
@@ -208,16 +213,17 @@ type instanceState struct {
 	Size *int `pulumi:"size"`
 	// The ID of the snapshot used to create the DBFS instance.
 	SnapshotId *string `pulumi:"snapshotId"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status *string `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	//
 	// The following arguments will be discarded. Please use new fields as soon as possible:
 	Tags map[string]string `pulumi:"tags"`
 	// The usage scenario of DBFS. Value range:
-	// - MySQL 5.7
-	// - PostgreSQL
-	// - MongoDB.
+	// - `MySQL 5.7`
+	// - `PostgreSQL`
+	// - `MongoDB`.
+	// - `DataCube`
 	UsedScene *string `pulumi:"usedScene"`
 	// The ID of the zone to which the database file system belongs.
 	ZoneId *string `pulumi:"zoneId"`
@@ -226,38 +232,40 @@ type instanceState struct {
 type InstanceState struct {
 	// The number of CPU cores and the upper limit of memory used by the database file storage instance.
 	AdvancedFeatures pulumi.StringPtrInput
-	// Category of database file system.
+	// Category of database file system. Valid values: `standard`, `enterprise`.
 	Category pulumi.StringPtrInput
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringPtrInput
 	// Whether to delete the original snapshot after creating DBFS using the snapshot.
 	DeleteSnapshot pulumi.BoolPtrInput
-	// The collection of ECS instances mounted to the Database file system. See `ecsList` below.  **NOTE:** Field 'ecs_list' has been deprecated from provider version 1.156.0 and it will be removed in the future version. Please use the new resource 'alicloud_dbfs_instance_attachment' to attach ECS and DBFS. See `ecsList` below.
+	// The collection of ECS instances mounted to the Database file system. See `ecsList` below.
+	//
+	// > **NOTE:** Field `ecsList` has been deprecated from provider version 1.156.0 and it will be removed in the future version. Please use the new resource `databasefilesystem.InstanceAttachment` to attach ECS and DBFS. See `ecsList` below.
 	//
 	// Deprecated: Field 'ecs_list' has been deprecated from provider version 1.156.0 and it will be removed in the future version. Please use the new resource 'alicloud_dbfs_instance_attachment' to attach ECS and DBFS.
 	EcsLists InstanceEcsListArrayInput
-	// Whether to create DBFS in RAID mode. If created in RAID mode, the capacity is at least 66GB.Valid values: true or false. Default value: false.
+	// Whether to create DBFS in RAID mode. If created in RAID mode, the capacity is at least 66GB.Valid values: `true` or `false`. Default value: `false`.
 	EnableRaid pulumi.BoolPtrInput
-	// Whether to encrypt DBFS.Valid values: true or false. Default value: false.
+	// Whether to encrypt DBFS.Valid values: `true` or `false`. Default value: `false`.
 	Encryption pulumi.BoolPtrInput
 	// Database file system name.
 	FsName pulumi.StringPtrInput
-	// . Field 'instance_name' has been deprecated from provider version 1.212.0. New field 'fs_name' instead.
+	// . Field `instanceName` has been deprecated from provider version 1.212.0. New field `fsName` instead.
 	//
 	// Deprecated: Field 'instance_name' has been deprecated since provider version 1.212.0. New field 'fs_name' instead.
 	InstanceName pulumi.StringPtrInput
 	// Instance type. Value range:
-	// - dbfs.small
-	// - dbfs.medium
-	// - dbfs.large (default)
+	// - `dbfs.small`
+	// - `dbfs.medium`
+	// - `dbfs.large` (default)
 	InstanceType pulumi.StringPtrInput
 	// The ID of the KMS key used by DBFS.
 	KmsKeyId pulumi.StringPtrInput
 	// When you create a DBFS instance, set the performance level of the DBFS instance. Value range:
-	// - PL0: single disk maximum random read-write IOPS 10000
-	// - PL1: highest random read-write IOPS 50000 per disk (default)
-	// - PL2: single disk maximum random read-write IOPS 100000
-	// - PL3: single disk maximum random read-write IOPS 1 million.
+	// - `PL0`: single disk maximum random read-write IOPS 10000
+	// - `PL1`: highest random read-write IOPS 50000 per disk (default)
+	// - `PL2`: single disk maximum random read-write IOPS 100000
+	// - `PL3`: single disk maximum random read-write IOPS 1 million.
 	PerformanceLevel pulumi.StringPtrInput
 	// Number of strips. Required when the EnableRaid parameter is true.Value range: Currently, only 8 stripes are supported.
 	RaidStripeUnitNumber pulumi.IntPtrInput
@@ -265,16 +273,17 @@ type InstanceState struct {
 	Size pulumi.IntPtrInput
 	// The ID of the snapshot used to create the DBFS instance.
 	SnapshotId pulumi.StringPtrInput
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringPtrInput
 	// A mapping of tags to assign to the resource.
 	//
 	// The following arguments will be discarded. Please use new fields as soon as possible:
 	Tags pulumi.StringMapInput
 	// The usage scenario of DBFS. Value range:
-	// - MySQL 5.7
-	// - PostgreSQL
-	// - MongoDB.
+	// - `MySQL 5.7`
+	// - `PostgreSQL`
+	// - `MongoDB`.
+	// - `DataCube`
 	UsedScene pulumi.StringPtrInput
 	// The ID of the zone to which the database file system belongs.
 	ZoneId pulumi.StringPtrInput
@@ -293,36 +302,38 @@ func InstanceExists(ctx *pulumi.Context,
 type instanceArgs struct {
 	// The number of CPU cores and the upper limit of memory used by the database file storage instance.
 	AdvancedFeatures *string `pulumi:"advancedFeatures"`
-	// Category of database file system.
+	// Category of database file system. Valid values: `standard`, `enterprise`.
 	Category string `pulumi:"category"`
 	// Whether to delete the original snapshot after creating DBFS using the snapshot.
 	DeleteSnapshot *bool `pulumi:"deleteSnapshot"`
-	// The collection of ECS instances mounted to the Database file system. See `ecsList` below.  **NOTE:** Field 'ecs_list' has been deprecated from provider version 1.156.0 and it will be removed in the future version. Please use the new resource 'alicloud_dbfs_instance_attachment' to attach ECS and DBFS. See `ecsList` below.
+	// The collection of ECS instances mounted to the Database file system. See `ecsList` below.
+	//
+	// > **NOTE:** Field `ecsList` has been deprecated from provider version 1.156.0 and it will be removed in the future version. Please use the new resource `databasefilesystem.InstanceAttachment` to attach ECS and DBFS. See `ecsList` below.
 	//
 	// Deprecated: Field 'ecs_list' has been deprecated from provider version 1.156.0 and it will be removed in the future version. Please use the new resource 'alicloud_dbfs_instance_attachment' to attach ECS and DBFS.
 	EcsLists []InstanceEcsList `pulumi:"ecsLists"`
-	// Whether to create DBFS in RAID mode. If created in RAID mode, the capacity is at least 66GB.Valid values: true or false. Default value: false.
+	// Whether to create DBFS in RAID mode. If created in RAID mode, the capacity is at least 66GB.Valid values: `true` or `false`. Default value: `false`.
 	EnableRaid *bool `pulumi:"enableRaid"`
-	// Whether to encrypt DBFS.Valid values: true or false. Default value: false.
+	// Whether to encrypt DBFS.Valid values: `true` or `false`. Default value: `false`.
 	Encryption *bool `pulumi:"encryption"`
 	// Database file system name.
 	FsName *string `pulumi:"fsName"`
-	// . Field 'instance_name' has been deprecated from provider version 1.212.0. New field 'fs_name' instead.
+	// . Field `instanceName` has been deprecated from provider version 1.212.0. New field `fsName` instead.
 	//
 	// Deprecated: Field 'instance_name' has been deprecated since provider version 1.212.0. New field 'fs_name' instead.
 	InstanceName *string `pulumi:"instanceName"`
 	// Instance type. Value range:
-	// - dbfs.small
-	// - dbfs.medium
-	// - dbfs.large (default)
+	// - `dbfs.small`
+	// - `dbfs.medium`
+	// - `dbfs.large` (default)
 	InstanceType *string `pulumi:"instanceType"`
 	// The ID of the KMS key used by DBFS.
 	KmsKeyId *string `pulumi:"kmsKeyId"`
 	// When you create a DBFS instance, set the performance level of the DBFS instance. Value range:
-	// - PL0: single disk maximum random read-write IOPS 10000
-	// - PL1: highest random read-write IOPS 50000 per disk (default)
-	// - PL2: single disk maximum random read-write IOPS 100000
-	// - PL3: single disk maximum random read-write IOPS 1 million.
+	// - `PL0`: single disk maximum random read-write IOPS 10000
+	// - `PL1`: highest random read-write IOPS 50000 per disk (default)
+	// - `PL2`: single disk maximum random read-write IOPS 100000
+	// - `PL3`: single disk maximum random read-write IOPS 1 million.
 	PerformanceLevel *string `pulumi:"performanceLevel"`
 	// Number of strips. Required when the EnableRaid parameter is true.Value range: Currently, only 8 stripes are supported.
 	RaidStripeUnitNumber *int `pulumi:"raidStripeUnitNumber"`
@@ -335,9 +346,10 @@ type instanceArgs struct {
 	// The following arguments will be discarded. Please use new fields as soon as possible:
 	Tags map[string]string `pulumi:"tags"`
 	// The usage scenario of DBFS. Value range:
-	// - MySQL 5.7
-	// - PostgreSQL
-	// - MongoDB.
+	// - `MySQL 5.7`
+	// - `PostgreSQL`
+	// - `MongoDB`.
+	// - `DataCube`
 	UsedScene *string `pulumi:"usedScene"`
 	// The ID of the zone to which the database file system belongs.
 	ZoneId string `pulumi:"zoneId"`
@@ -347,36 +359,38 @@ type instanceArgs struct {
 type InstanceArgs struct {
 	// The number of CPU cores and the upper limit of memory used by the database file storage instance.
 	AdvancedFeatures pulumi.StringPtrInput
-	// Category of database file system.
+	// Category of database file system. Valid values: `standard`, `enterprise`.
 	Category pulumi.StringInput
 	// Whether to delete the original snapshot after creating DBFS using the snapshot.
 	DeleteSnapshot pulumi.BoolPtrInput
-	// The collection of ECS instances mounted to the Database file system. See `ecsList` below.  **NOTE:** Field 'ecs_list' has been deprecated from provider version 1.156.0 and it will be removed in the future version. Please use the new resource 'alicloud_dbfs_instance_attachment' to attach ECS and DBFS. See `ecsList` below.
+	// The collection of ECS instances mounted to the Database file system. See `ecsList` below.
+	//
+	// > **NOTE:** Field `ecsList` has been deprecated from provider version 1.156.0 and it will be removed in the future version. Please use the new resource `databasefilesystem.InstanceAttachment` to attach ECS and DBFS. See `ecsList` below.
 	//
 	// Deprecated: Field 'ecs_list' has been deprecated from provider version 1.156.0 and it will be removed in the future version. Please use the new resource 'alicloud_dbfs_instance_attachment' to attach ECS and DBFS.
 	EcsLists InstanceEcsListArrayInput
-	// Whether to create DBFS in RAID mode. If created in RAID mode, the capacity is at least 66GB.Valid values: true or false. Default value: false.
+	// Whether to create DBFS in RAID mode. If created in RAID mode, the capacity is at least 66GB.Valid values: `true` or `false`. Default value: `false`.
 	EnableRaid pulumi.BoolPtrInput
-	// Whether to encrypt DBFS.Valid values: true or false. Default value: false.
+	// Whether to encrypt DBFS.Valid values: `true` or `false`. Default value: `false`.
 	Encryption pulumi.BoolPtrInput
 	// Database file system name.
 	FsName pulumi.StringPtrInput
-	// . Field 'instance_name' has been deprecated from provider version 1.212.0. New field 'fs_name' instead.
+	// . Field `instanceName` has been deprecated from provider version 1.212.0. New field `fsName` instead.
 	//
 	// Deprecated: Field 'instance_name' has been deprecated since provider version 1.212.0. New field 'fs_name' instead.
 	InstanceName pulumi.StringPtrInput
 	// Instance type. Value range:
-	// - dbfs.small
-	// - dbfs.medium
-	// - dbfs.large (default)
+	// - `dbfs.small`
+	// - `dbfs.medium`
+	// - `dbfs.large` (default)
 	InstanceType pulumi.StringPtrInput
 	// The ID of the KMS key used by DBFS.
 	KmsKeyId pulumi.StringPtrInput
 	// When you create a DBFS instance, set the performance level of the DBFS instance. Value range:
-	// - PL0: single disk maximum random read-write IOPS 10000
-	// - PL1: highest random read-write IOPS 50000 per disk (default)
-	// - PL2: single disk maximum random read-write IOPS 100000
-	// - PL3: single disk maximum random read-write IOPS 1 million.
+	// - `PL0`: single disk maximum random read-write IOPS 10000
+	// - `PL1`: highest random read-write IOPS 50000 per disk (default)
+	// - `PL2`: single disk maximum random read-write IOPS 100000
+	// - `PL3`: single disk maximum random read-write IOPS 1 million.
 	PerformanceLevel pulumi.StringPtrInput
 	// Number of strips. Required when the EnableRaid parameter is true.Value range: Currently, only 8 stripes are supported.
 	RaidStripeUnitNumber pulumi.IntPtrInput
@@ -389,9 +403,10 @@ type InstanceArgs struct {
 	// The following arguments will be discarded. Please use new fields as soon as possible:
 	Tags pulumi.StringMapInput
 	// The usage scenario of DBFS. Value range:
-	// - MySQL 5.7
-	// - PostgreSQL
-	// - MongoDB.
+	// - `MySQL 5.7`
+	// - `PostgreSQL`
+	// - `MongoDB`.
+	// - `DataCube`
 	UsedScene pulumi.StringPtrInput
 	// The ID of the zone to which the database file system belongs.
 	ZoneId pulumi.StringInput
@@ -489,12 +504,12 @@ func (o InstanceOutput) AdvancedFeatures() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.AdvancedFeatures }).(pulumi.StringOutput)
 }
 
-// Category of database file system.
+// Category of database file system. Valid values: `standard`, `enterprise`.
 func (o InstanceOutput) Category() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.Category }).(pulumi.StringOutput)
 }
 
-// The creation time of the resource.
+// (String) The creation time of the resource.
 func (o InstanceOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -504,19 +519,21 @@ func (o InstanceOutput) DeleteSnapshot() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.BoolPtrOutput { return v.DeleteSnapshot }).(pulumi.BoolPtrOutput)
 }
 
-// The collection of ECS instances mounted to the Database file system. See `ecsList` below.  **NOTE:** Field 'ecs_list' has been deprecated from provider version 1.156.0 and it will be removed in the future version. Please use the new resource 'alicloud_dbfs_instance_attachment' to attach ECS and DBFS. See `ecsList` below.
+// The collection of ECS instances mounted to the Database file system. See `ecsList` below.
+//
+// > **NOTE:** Field `ecsList` has been deprecated from provider version 1.156.0 and it will be removed in the future version. Please use the new resource `databasefilesystem.InstanceAttachment` to attach ECS and DBFS. See `ecsList` below.
 //
 // Deprecated: Field 'ecs_list' has been deprecated from provider version 1.156.0 and it will be removed in the future version. Please use the new resource 'alicloud_dbfs_instance_attachment' to attach ECS and DBFS.
 func (o InstanceOutput) EcsLists() InstanceEcsListArrayOutput {
 	return o.ApplyT(func(v *Instance) InstanceEcsListArrayOutput { return v.EcsLists }).(InstanceEcsListArrayOutput)
 }
 
-// Whether to create DBFS in RAID mode. If created in RAID mode, the capacity is at least 66GB.Valid values: true or false. Default value: false.
+// Whether to create DBFS in RAID mode. If created in RAID mode, the capacity is at least 66GB.Valid values: `true` or `false`. Default value: `false`.
 func (o InstanceOutput) EnableRaid() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.BoolPtrOutput { return v.EnableRaid }).(pulumi.BoolPtrOutput)
 }
 
-// Whether to encrypt DBFS.Valid values: true or false. Default value: false.
+// Whether to encrypt DBFS.Valid values: `true` or `false`. Default value: `false`.
 func (o InstanceOutput) Encryption() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.BoolPtrOutput { return v.Encryption }).(pulumi.BoolPtrOutput)
 }
@@ -526,7 +543,7 @@ func (o InstanceOutput) FsName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.FsName }).(pulumi.StringOutput)
 }
 
-// . Field 'instance_name' has been deprecated from provider version 1.212.0. New field 'fs_name' instead.
+// . Field `instanceName` has been deprecated from provider version 1.212.0. New field `fsName` instead.
 //
 // Deprecated: Field 'instance_name' has been deprecated since provider version 1.212.0. New field 'fs_name' instead.
 func (o InstanceOutput) InstanceName() pulumi.StringOutput {
@@ -534,9 +551,9 @@ func (o InstanceOutput) InstanceName() pulumi.StringOutput {
 }
 
 // Instance type. Value range:
-// - dbfs.small
-// - dbfs.medium
-// - dbfs.large (default)
+// - `dbfs.small`
+// - `dbfs.medium`
+// - `dbfs.large` (default)
 func (o InstanceOutput) InstanceType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.InstanceType }).(pulumi.StringPtrOutput)
 }
@@ -547,10 +564,10 @@ func (o InstanceOutput) KmsKeyId() pulumi.StringPtrOutput {
 }
 
 // When you create a DBFS instance, set the performance level of the DBFS instance. Value range:
-// - PL0: single disk maximum random read-write IOPS 10000
-// - PL1: highest random read-write IOPS 50000 per disk (default)
-// - PL2: single disk maximum random read-write IOPS 100000
-// - PL3: single disk maximum random read-write IOPS 1 million.
+// - `PL0`: single disk maximum random read-write IOPS 10000
+// - `PL1`: highest random read-write IOPS 50000 per disk (default)
+// - `PL2`: single disk maximum random read-write IOPS 100000
+// - `PL3`: single disk maximum random read-write IOPS 1 million.
 func (o InstanceOutput) PerformanceLevel() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.PerformanceLevel }).(pulumi.StringOutput)
 }
@@ -570,7 +587,7 @@ func (o InstanceOutput) SnapshotId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.SnapshotId }).(pulumi.StringOutput)
 }
 
-// The status of the resource.
+// (String) The status of the resource.
 func (o InstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
@@ -583,9 +600,10 @@ func (o InstanceOutput) Tags() pulumi.StringMapOutput {
 }
 
 // The usage scenario of DBFS. Value range:
-// - MySQL 5.7
-// - PostgreSQL
-// - MongoDB.
+// - `MySQL 5.7`
+// - `PostgreSQL`
+// - `MongoDB`.
+// - `DataCube`
 func (o InstanceOutput) UsedScene() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.UsedScene }).(pulumi.StringPtrOutput)
 }

@@ -10,20 +10,6 @@ import * as utilities from "../utilities";
  * This data source provides FileSystems available to the user.
  *
  * > **NOTE:** Available since v1.35.0+
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as alicloud from "@pulumi/alicloud";
- *
- * const fs = alicloud.nas.getFileSystems({
- *     protocolType: "NFS",
- *     fileSystemType: "standard",
- *     descriptionRegex: foo.description,
- * });
- * export const alicloudNasFileSystemsId = fs.then(fs => fs.systems?.[0]?.id);
- * ```
  */
 export function getFileSystems(args?: GetFileSystemsArgs, opts?: pulumi.InvokeOptions): Promise<GetFileSystemsResult> {
     args = args || {};
@@ -85,11 +71,11 @@ export interface GetFileSystemsArgs {
 export interface GetFileSystemsResult {
     readonly descriptionRegex?: string;
     /**
-     * A list of FileSystem descriptions.
+     * (List) A list of FileSystem descriptions.
      */
     readonly descriptions: string[];
     /**
-     * (Optional, Available in v1.140.0+) The type of the file system.
+     * (Computed, String, Available in v1.140.0+) The type of the file system.
      * Valid values:
      * `standard`,
      * `extreme`,
@@ -102,20 +88,20 @@ export interface GetFileSystemsResult {
      */
     readonly id: string;
     /**
-     * A list of FileSystem Id.
+     * (List) A list of FileSystem Id.
      */
     readonly ids: string[];
     readonly outputFile?: string;
     /**
-     * ProtocolType block of the FileSystem
+     * (String) ProtocolType block of the FileSystem
      */
     readonly protocolType?: string;
     /**
-     * StorageType block of the FileSystem.
+     * (String) StorageType block of the FileSystem.
      */
     readonly storageType?: string;
     /**
-     * A list of VPCs. Each element contains the following attributes:
+     * A list of VPCs.
      */
     readonly systems: outputs.nas.GetFileSystemsSystem[];
 }
@@ -123,20 +109,6 @@ export interface GetFileSystemsResult {
  * This data source provides FileSystems available to the user.
  *
  * > **NOTE:** Available since v1.35.0+
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as alicloud from "@pulumi/alicloud";
- *
- * const fs = alicloud.nas.getFileSystems({
- *     protocolType: "NFS",
- *     fileSystemType: "standard",
- *     descriptionRegex: foo.description,
- * });
- * export const alicloudNasFileSystemsId = fs.then(fs => fs.systems?.[0]?.id);
- * ```
  */
 export function getFileSystemsOutput(args?: GetFileSystemsOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetFileSystemsResult> {
     args = args || {};

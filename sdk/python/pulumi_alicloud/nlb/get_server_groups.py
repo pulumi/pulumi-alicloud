@@ -66,7 +66,7 @@ class GetServerGroupsResult:
     @pulumi.getter
     def groups(self) -> Sequence['outputs.GetServerGroupsGroupResult']:
         """
-        A list of Nlb Server Groups. Each element contains the following attributes:
+        A list of Nlb Server Groups.
         """
         return pulumi.get(self, "groups")
 
@@ -92,7 +92,7 @@ class GetServerGroupsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Server Group names.
+        (List) A list of Server Group names.
         """
         return pulumi.get(self, "names")
 
@@ -105,7 +105,7 @@ class GetServerGroupsResult:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the resource group to which the security group belongs.
+        (String) The ID of the resource group to which the security group belongs.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -118,7 +118,7 @@ class GetServerGroupsResult:
     @pulumi.getter(name="serverGroupType")
     def server_group_type(self) -> Optional[_builtins.str]:
         """
-        The type of the server group.
+        (String) The type of the server group.
         """
         return pulumi.get(self, "server_group_type")
 
@@ -126,7 +126,7 @@ class GetServerGroupsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the server group.
+        (String) The status of the server group.
         """
         return pulumi.get(self, "status")
 
@@ -134,7 +134,7 @@ class GetServerGroupsResult:
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        A mapping of tags to assign to the resource.
+        (Map) A mapping of tags to assign to the resource.
         """
         return pulumi.get(self, "tags")
 

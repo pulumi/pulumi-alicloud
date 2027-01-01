@@ -15,17 +15,17 @@ import java.util.Objects;
 @CustomType
 public final class GetVpcFirewallsFirewall {
     /**
-     * @return Bandwidth specifications for high-speed channels. Unit: Mbps.
+     * @return (Int) Bandwidth specifications for high-speed channels. Unit: Mbps.
      * 
      */
     private Integer bandwidth;
     /**
-     * @return The communication type of the VPC firewall. Valid value: **expressconnect**, which indicates Express Connect.
+     * @return (String) The communication type of the VPC firewall. Valid value: `expressconnect`, which indicates Express Connect.
      * 
      */
     private String connectType;
     /**
-     * @return The name of the VPC firewall instance and the value same as `vpcFirewallId`.
+     * @return (String) The name of the VPC firewall instance and the value same as `vpcFirewallId`.
      * 
      */
     private String id;
@@ -40,12 +40,12 @@ public final class GetVpcFirewallsFirewall {
      */
     private List<GetVpcFirewallsFirewallPeerVpc> peerVpcs;
     /**
-     * @return The region is open. Value:-**enable**: is enabled, indicating that VPC firewall can be configured in this region.-**disable**: indicates that VPC firewall cannot be configured in this region.
+     * @return (String) The region is open. Value:-**enable**: is enabled, indicating that VPC firewall can be configured in this region.-**disable**: indicates that VPC firewall cannot be configured in this region.
      * 
      */
     private String regionStatus;
     /**
-     * @return The status of the resource
+     * @return The status of the VPC firewall. Supported values:
      * 
      */
     private String status;
@@ -62,21 +62,21 @@ public final class GetVpcFirewallsFirewall {
 
     private GetVpcFirewallsFirewall() {}
     /**
-     * @return Bandwidth specifications for high-speed channels. Unit: Mbps.
+     * @return (Int) Bandwidth specifications for high-speed channels. Unit: Mbps.
      * 
      */
     public Integer bandwidth() {
         return this.bandwidth;
     }
     /**
-     * @return The communication type of the VPC firewall. Valid value: **expressconnect**, which indicates Express Connect.
+     * @return (String) The communication type of the VPC firewall. Valid value: `expressconnect`, which indicates Express Connect.
      * 
      */
     public String connectType() {
         return this.connectType;
     }
     /**
-     * @return The name of the VPC firewall instance and the value same as `vpcFirewallId`.
+     * @return (String) The name of the VPC firewall instance and the value same as `vpcFirewallId`.
      * 
      */
     public String id() {
@@ -97,14 +97,14 @@ public final class GetVpcFirewallsFirewall {
         return this.peerVpcs;
     }
     /**
-     * @return The region is open. Value:-**enable**: is enabled, indicating that VPC firewall can be configured in this region.-**disable**: indicates that VPC firewall cannot be configured in this region.
+     * @return (String) The region is open. Value:-**enable**: is enabled, indicating that VPC firewall can be configured in this region.-**disable**: indicates that VPC firewall cannot be configured in this region.
      * 
      */
     public String regionStatus() {
         return this.regionStatus;
     }
     /**
-     * @return The status of the resource
+     * @return The status of the VPC firewall. Supported values:
      * 
      */
     public String status() {

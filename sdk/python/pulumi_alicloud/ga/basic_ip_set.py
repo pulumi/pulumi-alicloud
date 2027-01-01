@@ -102,7 +102,7 @@ class _BasicIpSetState:
         :param pulumi.Input[_builtins.str] accelerator_id: The ID of the basic GA instance.
         :param pulumi.Input[_builtins.int] bandwidth: The bandwidth of the acceleration region. Unit: Mbit/s.
         :param pulumi.Input[_builtins.str] isp_type: The line type of the elastic IP address (EIP) in the acceleration region. Default value: `BGP`. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`.
-        :param pulumi.Input[_builtins.str] status: The status of the Basic Ip Set instance.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Basic Ip Set instance.
         """
         if accelerate_region_id is not None:
             pulumi.set(__self__, "accelerate_region_id", accelerate_region_id)
@@ -167,7 +167,7 @@ class _BasicIpSetState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the Basic Ip Set instance.
+        (String) The status of the Basic Ip Set instance.
         """
         return pulumi.get(self, "status")
 
@@ -353,7 +353,7 @@ class BasicIpSet(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] accelerator_id: The ID of the basic GA instance.
         :param pulumi.Input[_builtins.int] bandwidth: The bandwidth of the acceleration region. Unit: Mbit/s.
         :param pulumi.Input[_builtins.str] isp_type: The line type of the elastic IP address (EIP) in the acceleration region. Default value: `BGP`. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`.
-        :param pulumi.Input[_builtins.str] status: The status of the Basic Ip Set instance.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Basic Ip Set instance.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -418,7 +418,7 @@ class BasicIpSet(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the Basic Ip Set instance.
+        (String) The status of the Basic Ip Set instance.
         """
         return pulumi.get(self, "status")
 

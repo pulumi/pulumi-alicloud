@@ -51,7 +51,7 @@ import javax.annotation.Nullable;
  *         var default_ = new StorageCapacityUnit("default", StorageCapacityUnitArgs.builder()
  *             .capacity(20)
  *             .description("tftestdescription")
- *             .storageCapacityUnitName("tftestname")
+ *             .storageCapacityUnitName("tf-example-name")
  *             .build());
  * 
  *     }
@@ -133,28 +133,32 @@ public class StorageCapacityUnit extends com.pulumi.resources.CustomResource {
         return this.periodUnit;
     }
     /**
-     * The time when the Storage Capacity Unit takes effect. It cannot be earlier than or more than six months later than the time when the Storage Capacity Unit is created. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC. **NOTE:** This parameter is empty by default. The Storage Capacity Unit immediately takes effect after it is created.
+     * The time when the Storage Capacity Unit takes effect. It cannot be earlier than or more than six months later than the time when the Storage Capacity Unit is created. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
+     * 
+     * &gt; **NOTE:** This parameter is empty by default. The Storage Capacity Unit immediately takes effect after it is created.
      * 
      */
     @Export(name="startTime", refs={String.class}, tree="[0]")
     private Output<String> startTime;
 
     /**
-     * @return The time when the Storage Capacity Unit takes effect. It cannot be earlier than or more than six months later than the time when the Storage Capacity Unit is created. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC. **NOTE:** This parameter is empty by default. The Storage Capacity Unit immediately takes effect after it is created.
+     * @return The time when the Storage Capacity Unit takes effect. It cannot be earlier than or more than six months later than the time when the Storage Capacity Unit is created. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
+     * 
+     * &gt; **NOTE:** This parameter is empty by default. The Storage Capacity Unit immediately takes effect after it is created.
      * 
      */
     public Output<String> startTime() {
         return this.startTime;
     }
     /**
-     * The status of Storage Capacity Unit.
+     * (String) The status of Storage Capacity Unit.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of Storage Capacity Unit.
+     * @return (String) The status of Storage Capacity Unit.
      * 
      */
     public Output<String> status() {

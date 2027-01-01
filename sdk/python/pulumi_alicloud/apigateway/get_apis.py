@@ -57,7 +57,7 @@ class GetApisResult:
     @pulumi.getter(name="apiId")
     def api_id(self) -> Optional[_builtins.str]:
         """
-        (Available since v1.224.0) The ID of the API.
+        (String, Available since v1.224.0) The ID of the API.
         """
         return pulumi.get(self, "api_id")
 
@@ -65,7 +65,7 @@ class GetApisResult:
     @pulumi.getter
     def apis(self) -> Sequence['outputs.GetApisApiResult']:
         """
-        A list of APIs. Each element contains the following attributes:
+        A list of APIs.
         """
         return pulumi.get(self, "apis")
 
@@ -73,7 +73,7 @@ class GetApisResult:
     @pulumi.getter(name="groupId")
     def group_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the API group.
+        (String) The ID of the API group.
         """
         return pulumi.get(self, "group_id")
 
@@ -99,7 +99,7 @@ class GetApisResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of API names.
+        (List) A list of API names.
         """
         return pulumi.get(self, "names")
 

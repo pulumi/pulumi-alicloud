@@ -14,19 +14,19 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type GetQueuesQueue struct {
-	// This attribute defines the length of time, in seconds, after which every message sent to the queue is dequeued.
+	// (Int) This attribute defines the length of time, in seconds, after which every message sent to the queue is dequeued.
 	DelaySeconds int `pulumi:"delaySeconds"`
-	// The id of the queue, The value is set to `name`.
+	// (String) The id of the queue, The value is set to `name`.
 	Id string `pulumi:"id"`
-	// This indicates the maximum length, in bytes, of any message body sent to the queue.
+	// (Int) This indicates the maximum length, in bytes, of any message body sent to the queue.
 	MaximumMessageSize int `pulumi:"maximumMessageSize"`
-	// Messages are deleted from the queue after a specified length of time, whether they have been activated or not. This attribute defines the viability period, in seconds, for every message in the queue.
+	// (Int) Messages are deleted from the queue after a specified length of time, whether they have been activated or not. This attribute defines the viability period, in seconds, for every message in the queue.
 	MessageRetentionPeriod int `pulumi:"messageRetentionPeriod"`
-	// The name of the queue
+	// (String) The name of the queue
 	Name string `pulumi:"name"`
-	// Long polling is measured in seconds. When this attribute is set to 0, long polling is disabled. When it is not set to 0, long polling is enabled and message dequeue requests will be processed only when valid messages are received or when long polling times out.
+	// (Int) Long polling is measured in seconds. When this attribute is set to 0, long polling is disabled. When it is not set to 0, long polling is enabled and message dequeue requests will be processed only when valid messages are received or when long polling times out.
 	PollingWaitSeconds int `pulumi:"pollingWaitSeconds"`
-	// Dequeued messages change from active (visible) status to inactive (invisible) status. This attribute defines the length of time, in seconds, that messages remain invisible. Messages return to active status after the set period.
+	// (Int) Dequeued messages change from active (visible) status to inactive (invisible) status. This attribute defines the length of time, in seconds, that messages remain invisible. Messages return to active status after the set period.
 	VisibilityTimeouts int `pulumi:"visibilityTimeouts"`
 }
 
@@ -42,19 +42,19 @@ type GetQueuesQueueInput interface {
 }
 
 type GetQueuesQueueArgs struct {
-	// This attribute defines the length of time, in seconds, after which every message sent to the queue is dequeued.
+	// (Int) This attribute defines the length of time, in seconds, after which every message sent to the queue is dequeued.
 	DelaySeconds pulumi.IntInput `pulumi:"delaySeconds"`
-	// The id of the queue, The value is set to `name`.
+	// (String) The id of the queue, The value is set to `name`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// This indicates the maximum length, in bytes, of any message body sent to the queue.
+	// (Int) This indicates the maximum length, in bytes, of any message body sent to the queue.
 	MaximumMessageSize pulumi.IntInput `pulumi:"maximumMessageSize"`
-	// Messages are deleted from the queue after a specified length of time, whether they have been activated or not. This attribute defines the viability period, in seconds, for every message in the queue.
+	// (Int) Messages are deleted from the queue after a specified length of time, whether they have been activated or not. This attribute defines the viability period, in seconds, for every message in the queue.
 	MessageRetentionPeriod pulumi.IntInput `pulumi:"messageRetentionPeriod"`
-	// The name of the queue
+	// (String) The name of the queue
 	Name pulumi.StringInput `pulumi:"name"`
-	// Long polling is measured in seconds. When this attribute is set to 0, long polling is disabled. When it is not set to 0, long polling is enabled and message dequeue requests will be processed only when valid messages are received or when long polling times out.
+	// (Int) Long polling is measured in seconds. When this attribute is set to 0, long polling is disabled. When it is not set to 0, long polling is enabled and message dequeue requests will be processed only when valid messages are received or when long polling times out.
 	PollingWaitSeconds pulumi.IntInput `pulumi:"pollingWaitSeconds"`
-	// Dequeued messages change from active (visible) status to inactive (invisible) status. This attribute defines the length of time, in seconds, that messages remain invisible. Messages return to active status after the set period.
+	// (Int) Dequeued messages change from active (visible) status to inactive (invisible) status. This attribute defines the length of time, in seconds, that messages remain invisible. Messages return to active status after the set period.
 	VisibilityTimeouts pulumi.IntInput `pulumi:"visibilityTimeouts"`
 }
 
@@ -109,37 +109,37 @@ func (o GetQueuesQueueOutput) ToGetQueuesQueueOutputWithContext(ctx context.Cont
 	return o
 }
 
-// This attribute defines the length of time, in seconds, after which every message sent to the queue is dequeued.
+// (Int) This attribute defines the length of time, in seconds, after which every message sent to the queue is dequeued.
 func (o GetQueuesQueueOutput) DelaySeconds() pulumi.IntOutput {
 	return o.ApplyT(func(v GetQueuesQueue) int { return v.DelaySeconds }).(pulumi.IntOutput)
 }
 
-// The id of the queue, The value is set to `name`.
+// (String) The id of the queue, The value is set to `name`.
 func (o GetQueuesQueueOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetQueuesQueue) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// This indicates the maximum length, in bytes, of any message body sent to the queue.
+// (Int) This indicates the maximum length, in bytes, of any message body sent to the queue.
 func (o GetQueuesQueueOutput) MaximumMessageSize() pulumi.IntOutput {
 	return o.ApplyT(func(v GetQueuesQueue) int { return v.MaximumMessageSize }).(pulumi.IntOutput)
 }
 
-// Messages are deleted from the queue after a specified length of time, whether they have been activated or not. This attribute defines the viability period, in seconds, for every message in the queue.
+// (Int) Messages are deleted from the queue after a specified length of time, whether they have been activated or not. This attribute defines the viability period, in seconds, for every message in the queue.
 func (o GetQueuesQueueOutput) MessageRetentionPeriod() pulumi.IntOutput {
 	return o.ApplyT(func(v GetQueuesQueue) int { return v.MessageRetentionPeriod }).(pulumi.IntOutput)
 }
 
-// The name of the queue
+// (String) The name of the queue
 func (o GetQueuesQueueOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetQueuesQueue) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// Long polling is measured in seconds. When this attribute is set to 0, long polling is disabled. When it is not set to 0, long polling is enabled and message dequeue requests will be processed only when valid messages are received or when long polling times out.
+// (Int) Long polling is measured in seconds. When this attribute is set to 0, long polling is disabled. When it is not set to 0, long polling is enabled and message dequeue requests will be processed only when valid messages are received or when long polling times out.
 func (o GetQueuesQueueOutput) PollingWaitSeconds() pulumi.IntOutput {
 	return o.ApplyT(func(v GetQueuesQueue) int { return v.PollingWaitSeconds }).(pulumi.IntOutput)
 }
 
-// Dequeued messages change from active (visible) status to inactive (invisible) status. This attribute defines the length of time, in seconds, that messages remain invisible. Messages return to active status after the set period.
+// (Int) Dequeued messages change from active (visible) status to inactive (invisible) status. This attribute defines the length of time, in seconds, that messages remain invisible. Messages return to active status after the set period.
 func (o GetQueuesQueueOutput) VisibilityTimeouts() pulumi.IntOutput {
 	return o.ApplyT(func(v GetQueuesQueue) int { return v.VisibilityTimeouts }).(pulumi.IntOutput)
 }
@@ -165,17 +165,17 @@ func (o GetQueuesQueueArrayOutput) Index(i pulumi.IntInput) GetQueuesQueueOutput
 }
 
 type GetTopicSubscriptionsSubscription struct {
-	// Describe the terminal address of the message received in this subscription.
+	// (String) Describe the terminal address of the message received in this subscription.
 	Endpoint string `pulumi:"endpoint"`
-	// A string to filter resulting messages of the topic by their message tag.
+	// (String) A string to filter resulting messages of the topic by their message tag.
 	FilterTag string `pulumi:"filterTag"`
-	// The ID of the topic subscription. The value is set to `name`.
+	// (String) The ID of the topic subscription. The value is set to `name`.
 	Id string `pulumi:"id"`
-	// The name of the subscription.
+	// (String) The name of the subscription.
 	Name string `pulumi:"name"`
-	// The NotifyContentFormat attribute of Subscription. This attribute specifies the content format of the messages pushed to users.
+	// (String) The NotifyContentFormat attribute of Subscription. This attribute specifies the content format of the messages pushed to users.
 	NotifyContentFormat string `pulumi:"notifyContentFormat"`
-	// The NotifyStrategy attribute of Subscription. This attribute specifies the retry strategy when message sending fails.
+	// (String) The NotifyStrategy attribute of Subscription. This attribute specifies the retry strategy when message sending fails.
 	NotifyStrategy string `pulumi:"notifyStrategy"`
 	// Two topics on a single account in the same region cannot have the same name. A topic name must start with an English letter or a digit, and can contain English letters, digits, and hyphens, with the length not exceeding 256 characters.
 	TopicName string `pulumi:"topicName"`
@@ -193,17 +193,17 @@ type GetTopicSubscriptionsSubscriptionInput interface {
 }
 
 type GetTopicSubscriptionsSubscriptionArgs struct {
-	// Describe the terminal address of the message received in this subscription.
+	// (String) Describe the terminal address of the message received in this subscription.
 	Endpoint pulumi.StringInput `pulumi:"endpoint"`
-	// A string to filter resulting messages of the topic by their message tag.
+	// (String) A string to filter resulting messages of the topic by their message tag.
 	FilterTag pulumi.StringInput `pulumi:"filterTag"`
-	// The ID of the topic subscription. The value is set to `name`.
+	// (String) The ID of the topic subscription. The value is set to `name`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The name of the subscription.
+	// (String) The name of the subscription.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The NotifyContentFormat attribute of Subscription. This attribute specifies the content format of the messages pushed to users.
+	// (String) The NotifyContentFormat attribute of Subscription. This attribute specifies the content format of the messages pushed to users.
 	NotifyContentFormat pulumi.StringInput `pulumi:"notifyContentFormat"`
-	// The NotifyStrategy attribute of Subscription. This attribute specifies the retry strategy when message sending fails.
+	// (String) The NotifyStrategy attribute of Subscription. This attribute specifies the retry strategy when message sending fails.
 	NotifyStrategy pulumi.StringInput `pulumi:"notifyStrategy"`
 	// Two topics on a single account in the same region cannot have the same name. A topic name must start with an English letter or a digit, and can contain English letters, digits, and hyphens, with the length not exceeding 256 characters.
 	TopicName pulumi.StringInput `pulumi:"topicName"`
@@ -260,32 +260,32 @@ func (o GetTopicSubscriptionsSubscriptionOutput) ToGetTopicSubscriptionsSubscrip
 	return o
 }
 
-// Describe the terminal address of the message received in this subscription.
+// (String) Describe the terminal address of the message received in this subscription.
 func (o GetTopicSubscriptionsSubscriptionOutput) Endpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTopicSubscriptionsSubscription) string { return v.Endpoint }).(pulumi.StringOutput)
 }
 
-// A string to filter resulting messages of the topic by their message tag.
+// (String) A string to filter resulting messages of the topic by their message tag.
 func (o GetTopicSubscriptionsSubscriptionOutput) FilterTag() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTopicSubscriptionsSubscription) string { return v.FilterTag }).(pulumi.StringOutput)
 }
 
-// The ID of the topic subscription. The value is set to `name`.
+// (String) The ID of the topic subscription. The value is set to `name`.
 func (o GetTopicSubscriptionsSubscriptionOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTopicSubscriptionsSubscription) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The name of the subscription.
+// (String) The name of the subscription.
 func (o GetTopicSubscriptionsSubscriptionOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTopicSubscriptionsSubscription) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The NotifyContentFormat attribute of Subscription. This attribute specifies the content format of the messages pushed to users.
+// (String) The NotifyContentFormat attribute of Subscription. This attribute specifies the content format of the messages pushed to users.
 func (o GetTopicSubscriptionsSubscriptionOutput) NotifyContentFormat() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTopicSubscriptionsSubscription) string { return v.NotifyContentFormat }).(pulumi.StringOutput)
 }
 
-// The NotifyStrategy attribute of Subscription. This attribute specifies the retry strategy when message sending fails.
+// (String) The NotifyStrategy attribute of Subscription. This attribute specifies the retry strategy when message sending fails.
 func (o GetTopicSubscriptionsSubscriptionOutput) NotifyStrategy() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTopicSubscriptionsSubscription) string { return v.NotifyStrategy }).(pulumi.StringOutput)
 }
@@ -316,13 +316,13 @@ func (o GetTopicSubscriptionsSubscriptionArrayOutput) Index(i pulumi.IntInput) G
 }
 
 type GetTopicsTopic struct {
-	// The id of the topic. The value is set to `name`.
+	// (String) The id of the topic. The value is set to `name`.
 	Id string `pulumi:"id"`
-	// Whether to enable logging.
+	// (Bool) Whether to enable logging.
 	LoggingEnabled bool `pulumi:"loggingEnabled"`
-	// This indicates the maximum length, in bytes, of any message body sent to the topic.
+	// (Int) This indicates the maximum length, in bytes, of any message body sent to the topic.
 	MaximumMessageSize int `pulumi:"maximumMessageSize"`
-	// The name of the topic.
+	// (String) The name of the topic.
 	Name string `pulumi:"name"`
 }
 
@@ -338,13 +338,13 @@ type GetTopicsTopicInput interface {
 }
 
 type GetTopicsTopicArgs struct {
-	// The id of the topic. The value is set to `name`.
+	// (String) The id of the topic. The value is set to `name`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Whether to enable logging.
+	// (Bool) Whether to enable logging.
 	LoggingEnabled pulumi.BoolInput `pulumi:"loggingEnabled"`
-	// This indicates the maximum length, in bytes, of any message body sent to the topic.
+	// (Int) This indicates the maximum length, in bytes, of any message body sent to the topic.
 	MaximumMessageSize pulumi.IntInput `pulumi:"maximumMessageSize"`
-	// The name of the topic.
+	// (String) The name of the topic.
 	Name pulumi.StringInput `pulumi:"name"`
 }
 
@@ -399,22 +399,22 @@ func (o GetTopicsTopicOutput) ToGetTopicsTopicOutputWithContext(ctx context.Cont
 	return o
 }
 
-// The id of the topic. The value is set to `name`.
+// (String) The id of the topic. The value is set to `name`.
 func (o GetTopicsTopicOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTopicsTopic) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Whether to enable logging.
+// (Bool) Whether to enable logging.
 func (o GetTopicsTopicOutput) LoggingEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetTopicsTopic) bool { return v.LoggingEnabled }).(pulumi.BoolOutput)
 }
 
-// This indicates the maximum length, in bytes, of any message body sent to the topic.
+// (Int) This indicates the maximum length, in bytes, of any message body sent to the topic.
 func (o GetTopicsTopicOutput) MaximumMessageSize() pulumi.IntOutput {
 	return o.ApplyT(func(v GetTopicsTopic) int { return v.MaximumMessageSize }).(pulumi.IntOutput)
 }
 
-// The name of the topic.
+// (String) The name of the topic.
 func (o GetTopicsTopicOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTopicsTopic) string { return v.Name }).(pulumi.StringOutput)
 }

@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
  *
  * For information about Web Application Firewall(WAF) Protection Module and how to use it, see [What is Protection Module](https://www.alibabacloud.com/help/en/doc-detail/160775.htm).
  *
- * > **NOTE:** Available in v1.141.0+.
+ * > **NOTE:** Available since v1.141.0+.
  *
  * ## Example Usage
  *
@@ -108,12 +108,7 @@ export class ProtectionModule extends pulumi.CustomResource {
      */
     declare public readonly instanceId: pulumi.Output<string>;
     /**
-     * The protection mode of the specified protection module. **NOTE:** The value of the Mode parameter varies based on the value of the `defenseType` parameter.
-     * * The `defenseType` is `waf`. `0`: block mode. `1`: warn mode.
-     * * The `defenseType` is `dld`. `0`: warn mode. `1`: block mode.
-     * * The `defenseType` is `acCc`. `0`: prevention mode. `1`: protection-emergency mode.
-     * * The `defenseType` is `antifraud`. `0`: warn mode. `1`: block mode. `2`: strict interception mode.
-     * * The `defenseType` is `normalized`. `0`: warn mode. `1`: block mode.
+     * The protection mode of the specified protection module. Supported values:
      */
     declare public readonly mode: pulumi.Output<number>;
     /**
@@ -181,12 +176,7 @@ export interface ProtectionModuleState {
      */
     instanceId?: pulumi.Input<string | undefined>;
     /**
-     * The protection mode of the specified protection module. **NOTE:** The value of the Mode parameter varies based on the value of the `defenseType` parameter.
-     * * The `defenseType` is `waf`. `0`: block mode. `1`: warn mode.
-     * * The `defenseType` is `dld`. `0`: warn mode. `1`: block mode.
-     * * The `defenseType` is `acCc`. `0`: prevention mode. `1`: protection-emergency mode.
-     * * The `defenseType` is `antifraud`. `0`: warn mode. `1`: block mode. `2`: strict interception mode.
-     * * The `defenseType` is `normalized`. `0`: warn mode. `1`: block mode.
+     * The protection mode of the specified protection module. Supported values:
      */
     mode?: pulumi.Input<number | undefined>;
     /**
@@ -212,12 +202,7 @@ export interface ProtectionModuleArgs {
      */
     instanceId: pulumi.Input<string>;
     /**
-     * The protection mode of the specified protection module. **NOTE:** The value of the Mode parameter varies based on the value of the `defenseType` parameter.
-     * * The `defenseType` is `waf`. `0`: block mode. `1`: warn mode.
-     * * The `defenseType` is `dld`. `0`: warn mode. `1`: block mode.
-     * * The `defenseType` is `acCc`. `0`: prevention mode. `1`: protection-emergency mode.
-     * * The `defenseType` is `antifraud`. `0`: warn mode. `1`: block mode. `2`: strict interception mode.
-     * * The `defenseType` is `normalized`. `0`: warn mode. `1`: block mode.
+     * The protection mode of the specified protection module. Supported values:
      */
     mode: pulumi.Input<number>;
     /**

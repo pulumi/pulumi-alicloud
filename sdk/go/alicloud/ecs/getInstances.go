@@ -75,9 +75,10 @@ type GetInstancesArgs struct {
 	RamRoleName *string `pulumi:"ramRoleName"`
 	// The ID of resource group which the instance belongs.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// Instance status. Valid values: "Creating", "Starting", "Running", "Stopping" and "Stopped". If undefined, all statuses are considered.
+	// Instance status. Valid values: `Disabled`, `Pending`, `Resetting`, `Running`, `Starting`, `Stopped`, `Stopping`, `Upgrading`. If undefined, all statuses are considered.
 	Status *string `pulumi:"status"`
 	// A map of tags assigned to the ECS instances. It must be in the format:
+	//
 	// ```go
 	// package main
 	//
@@ -110,35 +111,35 @@ type GetInstancesArgs struct {
 
 // A collection of values returned by getInstances.
 type GetInstancesResult struct {
-	// Availability zone the instance belongs to.
+	// (String) Availability zone the instance belongs to.
 	AvailabilityZone *string `pulumi:"availabilityZone"`
 	EnableDetails    *bool   `pulumi:"enableDetails"`
 	// The provider-assigned unique ID for this managed resource.
 	Id  string   `pulumi:"id"`
 	Ids []string `pulumi:"ids"`
-	// Image ID the instance is using.
+	// (String) Image ID the instance is using.
 	ImageId      *string `pulumi:"imageId"`
 	InstanceName *string `pulumi:"instanceName"`
-	// A list of instances. Each element contains the following attributes:
+	// A list of instances.
 	Instances []GetInstancesInstance `pulumi:"instances"`
 	NameRegex *string                `pulumi:"nameRegex"`
-	// A list of instances names.
+	// (List) A list of instances names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
 	PageNumber *int     `pulumi:"pageNumber"`
 	PageSize   *int     `pulumi:"pageSize"`
-	// The Ram role name.
+	// (String) The Ram role name.
 	RamRoleName *string `pulumi:"ramRoleName"`
-	// The Id of resource group.
+	// (String) The Id of resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// Instance current status.
+	// (String) Instance current status.
 	Status *string `pulumi:"status"`
-	// A map of tags assigned to the ECS instance.
+	// (Map) A map of tags assigned to the ECS instance.
 	Tags       map[string]string `pulumi:"tags"`
 	TotalCount int               `pulumi:"totalCount"`
-	// ID of the VPC the instance belongs to.
+	// (String) ID of the VPC the instance belongs to.
 	VpcId *string `pulumi:"vpcId"`
-	// ID of the vSwitch the instance belongs to.
+	// (String) ID of the vSwitch the instance belongs to.
 	VswitchId *string `pulumi:"vswitchId"`
 }
 
@@ -169,9 +170,10 @@ type GetInstancesOutputArgs struct {
 	RamRoleName pulumi.StringPtrInput `pulumi:"ramRoleName"`
 	// The ID of resource group which the instance belongs.
 	ResourceGroupId pulumi.StringPtrInput `pulumi:"resourceGroupId"`
-	// Instance status. Valid values: "Creating", "Starting", "Running", "Stopping" and "Stopped". If undefined, all statuses are considered.
+	// Instance status. Valid values: `Disabled`, `Pending`, `Resetting`, `Running`, `Starting`, `Stopped`, `Stopping`, `Upgrading`. If undefined, all statuses are considered.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 	// A map of tags assigned to the ECS instances. It must be in the format:
+	//
 	// ```go
 	// package main
 	//
@@ -221,7 +223,7 @@ func (o GetInstancesResultOutput) ToGetInstancesResultOutputWithContext(ctx cont
 	return o
 }
 
-// Availability zone the instance belongs to.
+// (String) Availability zone the instance belongs to.
 func (o GetInstancesResultOutput) AvailabilityZone() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstancesResult) *string { return v.AvailabilityZone }).(pulumi.StringPtrOutput)
 }
@@ -239,7 +241,7 @@ func (o GetInstancesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetInstancesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// Image ID the instance is using.
+// (String) Image ID the instance is using.
 func (o GetInstancesResultOutput) ImageId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstancesResult) *string { return v.ImageId }).(pulumi.StringPtrOutput)
 }
@@ -248,7 +250,7 @@ func (o GetInstancesResultOutput) InstanceName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstancesResult) *string { return v.InstanceName }).(pulumi.StringPtrOutput)
 }
 
-// A list of instances. Each element contains the following attributes:
+// A list of instances.
 func (o GetInstancesResultOutput) Instances() GetInstancesInstanceArrayOutput {
 	return o.ApplyT(func(v GetInstancesResult) []GetInstancesInstance { return v.Instances }).(GetInstancesInstanceArrayOutput)
 }
@@ -257,7 +259,7 @@ func (o GetInstancesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstancesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of instances names.
+// (List) A list of instances names.
 func (o GetInstancesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetInstancesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -274,22 +276,22 @@ func (o GetInstancesResultOutput) PageSize() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetInstancesResult) *int { return v.PageSize }).(pulumi.IntPtrOutput)
 }
 
-// The Ram role name.
+// (String) The Ram role name.
 func (o GetInstancesResultOutput) RamRoleName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstancesResult) *string { return v.RamRoleName }).(pulumi.StringPtrOutput)
 }
 
-// The Id of resource group.
+// (String) The Id of resource group.
 func (o GetInstancesResultOutput) ResourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstancesResult) *string { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }
 
-// Instance current status.
+// (String) Instance current status.
 func (o GetInstancesResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstancesResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// A map of tags assigned to the ECS instance.
+// (Map) A map of tags assigned to the ECS instance.
 func (o GetInstancesResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetInstancesResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
@@ -298,12 +300,12 @@ func (o GetInstancesResultOutput) TotalCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstancesResult) int { return v.TotalCount }).(pulumi.IntOutput)
 }
 
-// ID of the VPC the instance belongs to.
+// (String) ID of the VPC the instance belongs to.
 func (o GetInstancesResultOutput) VpcId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstancesResult) *string { return v.VpcId }).(pulumi.StringPtrOutput)
 }
 
-// ID of the vSwitch the instance belongs to.
+// (String) ID of the vSwitch the instance belongs to.
 func (o GetInstancesResultOutput) VswitchId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstancesResult) *string { return v.VswitchId }).(pulumi.StringPtrOutput)
 }

@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.ServiceCatalog.Outputs
     public sealed class GetLaunchOptionsOptionConstraintSummaryResult
     {
         /// <summary>
-        /// Constraint type.The value is Launch, which indicates that the constraint is started.
+        /// (String) Constraint type.The value is Launch, which indicates that the constraint is started.
         /// </summary>
         public readonly string ConstraintType;
         /// <summary>
-        /// Constraint description.
+        /// (String) Constraint description.
         /// </summary>
         public readonly string Description;
 

@@ -108,7 +108,7 @@ export class Connection extends pulumi.CustomResource {
     }
 
     /**
-     * The public connection string of Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance.
+     * (String) The public connection string of Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance.
      */
     declare public /*out*/ readonly connectionString: pulumi.Output<string>;
     /**
@@ -167,7 +167,7 @@ export class Connection extends pulumi.CustomResource {
  */
 export interface ConnectionState {
     /**
-     * The public connection string of Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance.
+     * (String) The public connection string of Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance.
      */
     connectionString?: pulumi.Input<string | undefined>;
     /**

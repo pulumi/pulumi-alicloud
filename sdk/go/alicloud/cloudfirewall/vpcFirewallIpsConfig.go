@@ -88,7 +88,7 @@ type VpcFirewallIpsConfig struct {
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	MemberUid pulumi.StringPtrOutput `pulumi:"memberUid"`
-	// IPS rule Group
+	// The IPS rule group. Supported values:
 	RuleClass pulumi.StringPtrOutput `pulumi:"ruleClass"`
 	// IPS defense mode. Value:
 	RunMode pulumi.IntOutput `pulumi:"runMode"`
@@ -152,7 +152,7 @@ type vpcFirewallIpsConfigState struct {
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	MemberUid *string `pulumi:"memberUid"`
-	// IPS rule Group
+	// The IPS rule group. Supported values:
 	RuleClass *string `pulumi:"ruleClass"`
 	// IPS defense mode. Value:
 	RunMode *int `pulumi:"runMode"`
@@ -175,7 +175,7 @@ type VpcFirewallIpsConfigState struct {
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	MemberUid pulumi.StringPtrInput
-	// IPS rule Group
+	// The IPS rule group. Supported values:
 	RuleClass pulumi.StringPtrInput
 	// IPS defense mode. Value:
 	RunMode pulumi.IntPtrInput
@@ -208,7 +208,7 @@ type vpcFirewallIpsConfigArgs struct {
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	MemberUid *string `pulumi:"memberUid"`
-	// IPS rule Group
+	// The IPS rule group. Supported values:
 	RuleClass *string `pulumi:"ruleClass"`
 	// IPS defense mode. Value:
 	RunMode int `pulumi:"runMode"`
@@ -232,7 +232,7 @@ type VpcFirewallIpsConfigArgs struct {
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	MemberUid pulumi.StringPtrInput
-	// IPS rule Group
+	// The IPS rule group. Supported values:
 	RuleClass pulumi.StringPtrInput
 	// IPS defense mode. Value:
 	RunMode pulumi.IntInput
@@ -353,7 +353,7 @@ func (o VpcFirewallIpsConfigOutput) MemberUid() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *VpcFirewallIpsConfig) pulumi.StringPtrOutput { return v.MemberUid }).(pulumi.StringPtrOutput)
 }
 
-// IPS rule Group
+// The IPS rule group. Supported values:
 func (o VpcFirewallIpsConfigOutput) RuleClass() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *VpcFirewallIpsConfig) pulumi.StringPtrOutput { return v.RuleClass }).(pulumi.StringPtrOutput)
 }

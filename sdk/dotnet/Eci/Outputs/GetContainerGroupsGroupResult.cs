@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Eci.Outputs
     public sealed class GetContainerGroupsGroupResult
     {
         /// <summary>
-        /// The id if ContainerGroup.
+        /// (String) The id if ContainerGroup.
         /// </summary>
         public readonly string ContainerGroupId;
         /// <summary>
@@ -22,13 +22,16 @@ namespace Pulumi.AliCloud.Eci.Outputs
         /// </summary>
         public readonly string ContainerGroupName;
         /// <summary>
-        /// A list of containers. Each element contains the following attributes:
+        /// A list of containers.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetContainerGroupsGroupContainerResult> Containers;
         /// <summary>
-        /// The amount of CPU resources allocated to the container group.
+        /// (Float) The amount of CPU resources allocated to the container.
         /// </summary>
         public readonly double Cpu;
+        /// <summary>
+        /// (Int) The discount of the container group.
+        /// </summary>
         public readonly int Discount;
         /// <summary>
         /// The DNS settings.
@@ -39,7 +42,7 @@ namespace Pulumi.AliCloud.Eci.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetContainerGroupsGroupEciSecurityContextResult> EciSecurityContexts;
         /// <summary>
-        /// The ID of the ENI instance.
+        /// (String) The ID of the ENI instance.
         /// </summary>
         public readonly string EniInstanceId;
         /// <summary>
@@ -47,11 +50,11 @@ namespace Pulumi.AliCloud.Eci.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetContainerGroupsGroupEventResult> Events;
         /// <summary>
-        /// The time when the container group failed to run due to overdue payments. The timestamp follows the UTC and RFC3339 formats.
+        /// (String) The time when the container group failed to run due to overdue payments. The timestamp follows the UTC and RFC3339 formats.
         /// </summary>
         public readonly string ExpiredTime;
         /// <summary>
-        /// The time when the container failed to run tasks. The timestamp follows the UTC and RFC3339 formats.
+        /// (String) The time when the container failed to run tasks. The timestamp follows the UTC and RFC3339 formats.
         /// </summary>
         public readonly string FailedTime;
         /// <summary>
@@ -59,35 +62,35 @@ namespace Pulumi.AliCloud.Eci.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetContainerGroupsGroupHostAliasResult> HostAliases;
         /// <summary>
-        /// The ID of the Container Group.
+        /// (String) The ID of the Container Group.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of init containers. Each element contains the following attributes:
+        /// A list of init containers.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetContainerGroupsGroupInitContainerResult> InitContainers;
         /// <summary>
-        /// The type of the ECS instance.
+        /// (String) The type of the ECS instance.
         /// </summary>
         public readonly string InstanceType;
         /// <summary>
-        /// The public IP address of the container group.
+        /// (String) The public IP address of the container group.
         /// </summary>
         public readonly string InternetIp;
         /// <summary>
-        /// The internal IP address of the container group.
+        /// (String) The internal IP address of the container group.
         /// </summary>
         public readonly string IntranetIp;
         /// <summary>
-        /// The IPv6 address.
+        /// (String) The IPv6 address.
         /// </summary>
         public readonly string Ipv6Address;
         /// <summary>
-        /// The amount of memory resources allocated to the container group.
+        /// (Float) The amount of memory resources allocated to the container.
         /// </summary>
         public readonly double Memory;
         /// <summary>
-        /// The RAM role that the container group assumes. ECI and ECS share the same RAM role.
+        /// (String) The RAM role that the container group assumes. ECI and ECS share the same RAM role.
         /// </summary>
         public readonly string RamRoleName;
         /// <summary>
@@ -95,23 +98,23 @@ namespace Pulumi.AliCloud.Eci.Outputs
         /// </summary>
         public readonly string ResourceGroupId;
         /// <summary>
-        /// The restart policy of the container group.
+        /// (String) The restart policy of the container group.
         /// </summary>
         public readonly string RestartPolicy;
         /// <summary>
-        /// The ID of the security group.
+        /// (String) The ID of the security group.
         /// </summary>
         public readonly string SecurityGroupId;
         /// <summary>
-        /// The status of container.
+        /// The status list. For more information, see the description of ContainerGroup arrays. Valid values: `Pending`, `Running`, `ScheduleFailed`, `Scheduling`, `Succeeded`.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The time when all containers in the container group completed running the specified tasks. The timestamp follows the UTC and RFC 3339 formats. For example, 2018-08-02T15:00:00Z.
+        /// (String) The time when all containers in the container group completed running the specified tasks. The timestamp follows the UTC and RFC 3339 formats. For example, 2018-08-02T15:00:00Z.
         /// </summary>
         public readonly string SucceededTime;
         /// <summary>
-        /// The tags attached to the container group. Each tag is a key-value pair. You can attach up to 20 tags to a container group.
+        /// A mapping of tags to assign to the resource.
         /// </summary>
         public readonly ImmutableDictionary<string, string> Tags;
         /// <summary>
@@ -119,15 +122,15 @@ namespace Pulumi.AliCloud.Eci.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetContainerGroupsGroupVolumeResult> Volumes;
         /// <summary>
-        /// The if of vpc.
+        /// (String) The if of vpc.
         /// </summary>
         public readonly string VpcId;
         /// <summary>
-        /// The vswitch id.
+        /// The ID of the vSwitch. Currently, container groups can only be deployed in VPC networks.
         /// </summary>
         public readonly string VswitchId;
         /// <summary>
-        /// The IDs of the zones where the container groups are deployed. If this parameter is not set, the system automatically selects the zones. By default, no value is specified.
+        /// The ID of the zone where you want to deploy the container group. If no value is specified, the system assigns a zone to the container group. By default, no value is specified.
         /// </summary>
         public readonly string ZoneId;
 

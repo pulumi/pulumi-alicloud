@@ -15,12 +15,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetUserProvisioningEventsResult {
     /**
-     * @return Directory ID
+     * @return (String) Directory ID
      * 
      */
     private String directoryId;
     /**
-     * @return A list of User Provisioning Event Entries. Each element contains the following attributes:
+     * @return A list of User Provisioning Event Entries.
      * 
      */
     private List<GetUserProvisioningEventsEvent> events;
@@ -30,27 +30,27 @@ public final class GetUserProvisioningEventsResult {
      */
     private String id;
     /**
-     * @return A list of User Provisioning Event IDs.
+     * @return (List) A list of User Provisioning Event IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String outputFile;
     /**
-     * @return The ID of the User Provisioning.
+     * @return (String) The ID of the User Provisioning.
      * 
      */
     private @Nullable String userProvisioningId;
 
     private GetUserProvisioningEventsResult() {}
     /**
-     * @return Directory ID
+     * @return (String) Directory ID
      * 
      */
     public String directoryId() {
         return this.directoryId;
     }
     /**
-     * @return A list of User Provisioning Event Entries. Each element contains the following attributes:
+     * @return A list of User Provisioning Event Entries.
      * 
      */
     public List<GetUserProvisioningEventsEvent> events() {
@@ -64,7 +64,7 @@ public final class GetUserProvisioningEventsResult {
         return this.id;
     }
     /**
-     * @return A list of User Provisioning Event IDs.
+     * @return (List) A list of User Provisioning Event IDs.
      * 
      */
     public List<String> ids() {
@@ -74,7 +74,7 @@ public final class GetUserProvisioningEventsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The ID of the User Provisioning.
+     * @return (String) The ID of the User Provisioning.
      * 
      */
     public Optional<String> userProvisioningId() {

@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Apig.Outputs
     public sealed class GetGatewaysGatewayLoadBalancerPortResult
     {
         /// <summary>
-        /// The port number of the load balancer listener.
+        /// (Int) The port number of the load balancer listener.
         /// </summary>
         public readonly int Port;
         /// <summary>
-        /// The protocol used by the secondary domain name.
+        /// (String) The protocol used by the secondary domain name.
         /// </summary>
         public readonly string Protocol;
 

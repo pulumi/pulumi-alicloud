@@ -97,7 +97,7 @@ namespace Pulumi.AliCloud.Cen
         public Output<string?> InterRegionTrafficQosPolicyName { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the traffic scheduling policy.
+        /// (String) The status of the traffic scheduling policy.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -217,7 +217,7 @@ namespace Pulumi.AliCloud.Cen
         public Input<string>? InterRegionTrafficQosPolicyName { get; set; }
 
         /// <summary>
-        /// The status of the traffic scheduling policy.
+        /// (String) The status of the traffic scheduling policy.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

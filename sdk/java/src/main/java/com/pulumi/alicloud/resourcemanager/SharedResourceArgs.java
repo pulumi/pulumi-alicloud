@@ -53,7 +53,7 @@ public final class SharedResourceArgs extends com.pulumi.resources.ResourceArgs 
     /**
      * Associated resource ARN.
      * 
-     * &gt; **NOTE:**  This parameter is not available when the association type &#39;AssociationType&#39; is the resource consumer &#39;Target&#39;.
+     * &gt; **NOTE:**  This parameter is not available when the association type `AssociationType` is the resource consumer `Target`.
      * 
      */
     @Import(name="resourceArn")
@@ -62,7 +62,7 @@ public final class SharedResourceArgs extends com.pulumi.resources.ResourceArgs 
     /**
      * @return Associated resource ARN.
      * 
-     * &gt; **NOTE:**  This parameter is not available when the association type &#39;AssociationType&#39; is the resource consumer &#39;Target&#39;.
+     * &gt; **NOTE:**  This parameter is not available when the association type `AssociationType` is the resource consumer `Target`.
      * 
      */
     public Optional<Output<String>> resourceArn() {
@@ -208,7 +208,7 @@ public final class SharedResourceArgs extends com.pulumi.resources.ResourceArgs 
         /**
          * @param resourceArn Associated resource ARN.
          * 
-         * &gt; **NOTE:**  This parameter is not available when the association type &#39;AssociationType&#39; is the resource consumer &#39;Target&#39;.
+         * &gt; **NOTE:**  This parameter is not available when the association type `AssociationType` is the resource consumer `Target`.
          * 
          * @return builder
          * 
@@ -221,7 +221,7 @@ public final class SharedResourceArgs extends com.pulumi.resources.ResourceArgs 
         /**
          * @param resourceArn Associated resource ARN.
          * 
-         * &gt; **NOTE:**  This parameter is not available when the association type &#39;AssociationType&#39; is the resource consumer &#39;Target&#39;.
+         * &gt; **NOTE:**  This parameter is not available when the association type `AssociationType` is the resource consumer `Target`.
          * 
          * @return builder
          * 

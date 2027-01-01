@@ -87,7 +87,7 @@ type Cluster struct {
 	ClusterType pulumi.IntOutput `pulumi:"clusterType"`
 	// The ID of the namespace where you want to create the application. You can call the ListUserDefineRegion operation to query the namespace ID.
 	LogicalRegionId pulumi.StringPtrOutput `pulumi:"logicalRegionId"`
-	// The network type of the cluster that you want to create. Valid values: 1: classic network. 2: VPC.
+	// The network type of the cluster that you want to create. Valid values: `1`: classic network. 2: VPC.
 	NetworkMode pulumi.IntOutput `pulumi:"networkMode"`
 	// The ID of the Virtual Private Cloud (VPC) for the cluster.
 	VpcId pulumi.StringPtrOutput `pulumi:"vpcId"`
@@ -138,7 +138,7 @@ type clusterState struct {
 	ClusterType *int `pulumi:"clusterType"`
 	// The ID of the namespace where you want to create the application. You can call the ListUserDefineRegion operation to query the namespace ID.
 	LogicalRegionId *string `pulumi:"logicalRegionId"`
-	// The network type of the cluster that you want to create. Valid values: 1: classic network. 2: VPC.
+	// The network type of the cluster that you want to create. Valid values: `1`: classic network. 2: VPC.
 	NetworkMode *int `pulumi:"networkMode"`
 	// The ID of the Virtual Private Cloud (VPC) for the cluster.
 	VpcId *string `pulumi:"vpcId"`
@@ -151,7 +151,7 @@ type ClusterState struct {
 	ClusterType pulumi.IntPtrInput
 	// The ID of the namespace where you want to create the application. You can call the ListUserDefineRegion operation to query the namespace ID.
 	LogicalRegionId pulumi.StringPtrInput
-	// The network type of the cluster that you want to create. Valid values: 1: classic network. 2: VPC.
+	// The network type of the cluster that you want to create. Valid values: `1`: classic network. 2: VPC.
 	NetworkMode pulumi.IntPtrInput
 	// The ID of the Virtual Private Cloud (VPC) for the cluster.
 	VpcId pulumi.StringPtrInput
@@ -174,7 +174,7 @@ type clusterArgs struct {
 	ClusterType int `pulumi:"clusterType"`
 	// The ID of the namespace where you want to create the application. You can call the ListUserDefineRegion operation to query the namespace ID.
 	LogicalRegionId *string `pulumi:"logicalRegionId"`
-	// The network type of the cluster that you want to create. Valid values: 1: classic network. 2: VPC.
+	// The network type of the cluster that you want to create. Valid values: `1`: classic network. 2: VPC.
 	NetworkMode int `pulumi:"networkMode"`
 	// The ID of the Virtual Private Cloud (VPC) for the cluster.
 	VpcId *string `pulumi:"vpcId"`
@@ -188,7 +188,7 @@ type ClusterArgs struct {
 	ClusterType pulumi.IntInput
 	// The ID of the namespace where you want to create the application. You can call the ListUserDefineRegion operation to query the namespace ID.
 	LogicalRegionId pulumi.StringPtrInput
-	// The network type of the cluster that you want to create. Valid values: 1: classic network. 2: VPC.
+	// The network type of the cluster that you want to create. Valid values: `1`: classic network. 2: VPC.
 	NetworkMode pulumi.IntInput
 	// The ID of the Virtual Private Cloud (VPC) for the cluster.
 	VpcId pulumi.StringPtrInput
@@ -296,7 +296,7 @@ func (o ClusterOutput) LogicalRegionId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.StringPtrOutput { return v.LogicalRegionId }).(pulumi.StringPtrOutput)
 }
 
-// The network type of the cluster that you want to create. Valid values: 1: classic network. 2: VPC.
+// The network type of the cluster that you want to create. Valid values: `1`: classic network. 2: VPC.
 func (o ClusterOutput) NetworkMode() pulumi.IntOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.IntOutput { return v.NetworkMode }).(pulumi.IntOutput)
 }

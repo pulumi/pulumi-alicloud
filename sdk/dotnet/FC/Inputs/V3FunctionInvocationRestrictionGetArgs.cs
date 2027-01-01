@@ -19,7 +19,7 @@ namespace Pulumi.AliCloud.FC.Inputs
         public Input<bool>? Disable { get; set; }
 
         /// <summary>
-        /// Last time the function was Updated
+        /// (String) Last modified time of invocation restriction
         /// </summary>
         [Input("lastModifiedTime")]
         public Input<string>? LastModifiedTime { get; set; }

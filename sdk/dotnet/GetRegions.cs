@@ -14,6 +14,8 @@ namespace Pulumi.AliCloud
         /// <summary>
         /// This data source provides Alibaba Cloud regions.
         /// 
+        /// &gt; **NOTE:** Available since v0.1.0
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -42,6 +44,8 @@ namespace Pulumi.AliCloud
         /// <summary>
         /// This data source provides Alibaba Cloud regions.
         /// 
+        /// &gt; **NOTE:** Available since v0.1.0
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -69,6 +73,8 @@ namespace Pulumi.AliCloud
 
         /// <summary>
         /// This data source provides Alibaba Cloud regions.
+        /// 
+        /// &gt; **NOTE:** Available since v0.1.0
         /// 
         /// ## Example Usage
         /// 
@@ -165,13 +171,13 @@ namespace Pulumi.AliCloud
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of region IDs.
+        /// (List) A list of region IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string Name;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of regions. Each element contains the following attributes:
+        /// A list of regions.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetRegionsRegionResult> Regions;
 

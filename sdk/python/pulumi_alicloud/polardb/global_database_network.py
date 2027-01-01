@@ -20,16 +20,24 @@ __all__ = ['GlobalDatabaseNetworkArgs', 'GlobalDatabaseNetwork']
 class GlobalDatabaseNetworkArgs:
     def __init__(__self__, *,
                  db_cluster_id: pulumi.Input[_builtins.str],
-                 description: pulumi.Input[Optional[_builtins.str]] = None):
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 enable_global_domain_name: pulumi.Input[Optional[_builtins.bool]] = None,
+                 gdn_version: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a GlobalDatabaseNetwork resource.
 
         :param pulumi.Input[_builtins.str] db_cluster_id: The ID of the primary cluster.
         :param pulumi.Input[_builtins.str] description: The description of the Global Database Network.
+        :param pulumi.Input[_builtins.bool] enable_global_domain_name: Specifies whether to create a global domain name. The effective setting is read from the presence of `GlobalDomainName`, so import and refresh recover the current setting. When omitted, the current setting is preserved.
+        :param pulumi.Input[_builtins.str] gdn_version: The version of the Global Database Network. The value must not be empty. When omitted, the service uses `1.0`. Changing this value replaces the resource. If an imported resource's response omits `Labels.GDNVersion`, leave this argument unset until the version can be read; Terraform rejects setting an explicit version while the current version is unknown instead of replacing the resource.
         """
         pulumi.set(__self__, "db_cluster_id", db_cluster_id)
         if description is not None:
             pulumi.set(__self__, "description", description)
+        if enable_global_domain_name is not None:
+            pulumi.set(__self__, "enable_global_domain_name", enable_global_domain_name)
+        if gdn_version is not None:
+            pulumi.set(__self__, "gdn_version", gdn_version)
 
     @_builtins.property
     @pulumi.getter(name="dbClusterId")
@@ -55,24 +63,56 @@ class GlobalDatabaseNetworkArgs:
     def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
 
+    @_builtins.property
+    @pulumi.getter(name="enableGlobalDomainName")
+    def enable_global_domain_name(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Specifies whether to create a global domain name. The effective setting is read from the presence of `GlobalDomainName`, so import and refresh recover the current setting. When omitted, the current setting is preserved.
+        """
+        return pulumi.get(self, "enable_global_domain_name")
+
+    @enable_global_domain_name.setter
+    def enable_global_domain_name(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enable_global_domain_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="gdnVersion")
+    def gdn_version(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The version of the Global Database Network. The value must not be empty. When omitted, the service uses `1.0`. Changing this value replaces the resource. If an imported resource's response omits `Labels.GDNVersion`, leave this argument unset until the version can be read; Terraform rejects setting an explicit version while the current version is unknown instead of replacing the resource.
+        """
+        return pulumi.get(self, "gdn_version")
+
+    @gdn_version.setter
+    def gdn_version(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "gdn_version", value)
+
 
 @pulumi.input_type
 class _GlobalDatabaseNetworkState:
     def __init__(__self__, *,
                  db_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
+                 enable_global_domain_name: pulumi.Input[Optional[_builtins.bool]] = None,
+                 gdn_version: pulumi.Input[Optional[_builtins.str]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering GlobalDatabaseNetwork resources.
 
         :param pulumi.Input[_builtins.str] db_cluster_id: The ID of the primary cluster.
         :param pulumi.Input[_builtins.str] description: The description of the Global Database Network.
-        :param pulumi.Input[_builtins.str] status: The status of the Global Database Network.
+        :param pulumi.Input[_builtins.bool] enable_global_domain_name: Specifies whether to create a global domain name. The effective setting is read from the presence of `GlobalDomainName`, so import and refresh recover the current setting. When omitted, the current setting is preserved.
+        :param pulumi.Input[_builtins.str] gdn_version: The version of the Global Database Network. The value must not be empty. When omitted, the service uses `1.0`. Changing this value replaces the resource. If an imported resource's response omits `Labels.GDNVersion`, leave this argument unset until the version can be read; Terraform rejects setting an explicit version while the current version is unknown instead of replacing the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Global Database Network.
         """
         if db_cluster_id is not None:
             pulumi.set(__self__, "db_cluster_id", db_cluster_id)
         if description is not None:
             pulumi.set(__self__, "description", description)
+        if enable_global_domain_name is not None:
+            pulumi.set(__self__, "enable_global_domain_name", enable_global_domain_name)
+        if gdn_version is not None:
+            pulumi.set(__self__, "gdn_version", gdn_version)
         if status is not None:
             pulumi.set(__self__, "status", status)
 
@@ -101,10 +141,34 @@ class _GlobalDatabaseNetworkState:
         pulumi.set(self, "description", value)
 
     @_builtins.property
+    @pulumi.getter(name="enableGlobalDomainName")
+    def enable_global_domain_name(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Specifies whether to create a global domain name. The effective setting is read from the presence of `GlobalDomainName`, so import and refresh recover the current setting. When omitted, the current setting is preserved.
+        """
+        return pulumi.get(self, "enable_global_domain_name")
+
+    @enable_global_domain_name.setter
+    def enable_global_domain_name(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enable_global_domain_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="gdnVersion")
+    def gdn_version(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The version of the Global Database Network. The value must not be empty. When omitted, the service uses `1.0`. Changing this value replaces the resource. If an imported resource's response omits `Labels.GDNVersion`, leave this argument unset until the version can be read; Terraform rejects setting an explicit version while the current version is unknown instead of replacing the resource.
+        """
+        return pulumi.get(self, "gdn_version")
+
+    @gdn_version.setter
+    def gdn_version(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "gdn_version", value)
+
+    @_builtins.property
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the Global Database Network.
+        (String) The status of the Global Database Network.
         """
         return pulumi.get(self, "status")
 
@@ -121,6 +185,8 @@ class GlobalDatabaseNetwork(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  db_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
+                 enable_global_domain_name: pulumi.Input[Optional[_builtins.bool]] = None,
+                 gdn_version: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         Provides a PolarDB Global Database Network resource.
@@ -136,29 +202,35 @@ class GlobalDatabaseNetwork(pulumi.CustomResource):
         ```python
         import pulumi
         import pulumi_alicloud as alicloud
+        import pulumi_std as std
 
         default = alicloud.polardb.get_node_classes(db_type="MySQL",
             db_version="8.0",
             category="Normal",
             pay_type="PostPaid")
+        gdn_node_class = "polar.mysql.x4.medium"
+        gdn_node_class_zones = [class_.zone_id for class in default.classes if std.contains(input=std.flatten(input=[[node.db_node_class for node in engine.available_resources] for engine in class_.supported_engines]).result,
+            element=gdn_node_class).result]
         default_network = alicloud.vpc.Network("default",
             vpc_name="terraform-example",
             cidr_block="172.16.0.0/16")
         default_switch = alicloud.vpc.Switch("default",
             vpc_id=default_network.id,
             cidr_block="172.16.0.0/24",
-            zone_id=default.classes[0].zone_id,
+            zone_id=gdn_node_class_zones[0],
             vswitch_name="terraform-example")
         default_cluster = alicloud.polardb.Cluster("default",
             db_type="MySQL",
             db_version="8.0",
-            db_node_class=default.classes[0].supported_engines[0].available_resources[0].db_node_class,
+            db_node_class=gdn_node_class,
             pay_type="PostPaid",
             vswitch_id=default_switch.id,
             description="terraform-example")
         default_global_database_network = alicloud.polardb.GlobalDatabaseNetwork("default",
             db_cluster_id=default_cluster.id,
-            description="terraform-example")
+            description="terraform-example",
+            gdn_version="1.0",
+            enable_global_domain_name=True)
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -176,6 +248,8 @@ class GlobalDatabaseNetwork(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] db_cluster_id: The ID of the primary cluster.
         :param pulumi.Input[_builtins.str] description: The description of the Global Database Network.
+        :param pulumi.Input[_builtins.bool] enable_global_domain_name: Specifies whether to create a global domain name. The effective setting is read from the presence of `GlobalDomainName`, so import and refresh recover the current setting. When omitted, the current setting is preserved.
+        :param pulumi.Input[_builtins.str] gdn_version: The version of the Global Database Network. The value must not be empty. When omitted, the service uses `1.0`. Changing this value replaces the resource. If an imported resource's response omits `Labels.GDNVersion`, leave this argument unset until the version can be read; Terraform rejects setting an explicit version while the current version is unknown instead of replacing the resource.
         """
         ...
     @overload
@@ -197,29 +271,35 @@ class GlobalDatabaseNetwork(pulumi.CustomResource):
         ```python
         import pulumi
         import pulumi_alicloud as alicloud
+        import pulumi_std as std
 
         default = alicloud.polardb.get_node_classes(db_type="MySQL",
             db_version="8.0",
             category="Normal",
             pay_type="PostPaid")
+        gdn_node_class = "polar.mysql.x4.medium"
+        gdn_node_class_zones = [class_.zone_id for class in default.classes if std.contains(input=std.flatten(input=[[node.db_node_class for node in engine.available_resources] for engine in class_.supported_engines]).result,
+            element=gdn_node_class).result]
         default_network = alicloud.vpc.Network("default",
             vpc_name="terraform-example",
             cidr_block="172.16.0.0/16")
         default_switch = alicloud.vpc.Switch("default",
             vpc_id=default_network.id,
             cidr_block="172.16.0.0/24",
-            zone_id=default.classes[0].zone_id,
+            zone_id=gdn_node_class_zones[0],
             vswitch_name="terraform-example")
         default_cluster = alicloud.polardb.Cluster("default",
             db_type="MySQL",
             db_version="8.0",
-            db_node_class=default.classes[0].supported_engines[0].available_resources[0].db_node_class,
+            db_node_class=gdn_node_class,
             pay_type="PostPaid",
             vswitch_id=default_switch.id,
             description="terraform-example")
         default_global_database_network = alicloud.polardb.GlobalDatabaseNetwork("default",
             db_cluster_id=default_cluster.id,
-            description="terraform-example")
+            description="terraform-example",
+            gdn_version="1.0",
+            enable_global_domain_name=True)
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -250,6 +330,8 @@ class GlobalDatabaseNetwork(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  db_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
+                 enable_global_domain_name: pulumi.Input[Optional[_builtins.bool]] = None,
+                 gdn_version: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -263,6 +345,8 @@ class GlobalDatabaseNetwork(pulumi.CustomResource):
                 raise TypeError("Missing required property 'db_cluster_id'")
             __props__.__dict__["db_cluster_id"] = db_cluster_id
             __props__.__dict__["description"] = description
+            __props__.__dict__["enable_global_domain_name"] = enable_global_domain_name
+            __props__.__dict__["gdn_version"] = gdn_version
             __props__.__dict__["status"] = None
         super(GlobalDatabaseNetwork, __self__).__init__(
             'alicloud:polardb/globalDatabaseNetwork:GlobalDatabaseNetwork',
@@ -276,6 +360,8 @@ class GlobalDatabaseNetwork(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             db_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
+            enable_global_domain_name: pulumi.Input[Optional[_builtins.bool]] = None,
+            gdn_version: pulumi.Input[Optional[_builtins.str]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None) -> 'GlobalDatabaseNetwork':
         """
         Get an existing GlobalDatabaseNetwork resource's state with the given name, id, and optional extra
@@ -286,7 +372,9 @@ class GlobalDatabaseNetwork(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] db_cluster_id: The ID of the primary cluster.
         :param pulumi.Input[_builtins.str] description: The description of the Global Database Network.
-        :param pulumi.Input[_builtins.str] status: The status of the Global Database Network.
+        :param pulumi.Input[_builtins.bool] enable_global_domain_name: Specifies whether to create a global domain name. The effective setting is read from the presence of `GlobalDomainName`, so import and refresh recover the current setting. When omitted, the current setting is preserved.
+        :param pulumi.Input[_builtins.str] gdn_version: The version of the Global Database Network. The value must not be empty. When omitted, the service uses `1.0`. Changing this value replaces the resource. If an imported resource's response omits `Labels.GDNVersion`, leave this argument unset until the version can be read; Terraform rejects setting an explicit version while the current version is unknown instead of replacing the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Global Database Network.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -294,6 +382,8 @@ class GlobalDatabaseNetwork(pulumi.CustomResource):
 
         __props__.__dict__["db_cluster_id"] = db_cluster_id
         __props__.__dict__["description"] = description
+        __props__.__dict__["enable_global_domain_name"] = enable_global_domain_name
+        __props__.__dict__["gdn_version"] = gdn_version
         __props__.__dict__["status"] = status
         return GlobalDatabaseNetwork(resource_name, opts=opts, __props__=__props__)
 
@@ -302,10 +392,14 @@ class GlobalDatabaseNetwork(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             db_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
+            enable_global_domain_name: pulumi.Input[Optional[_builtins.bool]] = None,
+            gdn_version: pulumi.Input[Optional[_builtins.str]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["dbClusterId"] = db_cluster_id
         __props__["description"] = description
+        __props__["enableGlobalDomainName"] = enable_global_domain_name
+        __props__["gdnVersion"] = gdn_version
         __props__["status"] = status
         return pulumi.runtime.exists_resource(None, 'alicloud:polardb/globalDatabaseNetwork:GlobalDatabaseNetwork', id, __props__, opts or pulumi.ResourceOptions())
 
@@ -326,10 +420,26 @@ class GlobalDatabaseNetwork(pulumi.CustomResource):
         return pulumi.get(self, "description")
 
     @_builtins.property
+    @pulumi.getter(name="enableGlobalDomainName")
+    def enable_global_domain_name(self) -> pulumi.Output[_builtins.bool]:
+        """
+        Specifies whether to create a global domain name. The effective setting is read from the presence of `GlobalDomainName`, so import and refresh recover the current setting. When omitted, the current setting is preserved.
+        """
+        return pulumi.get(self, "enable_global_domain_name")
+
+    @_builtins.property
+    @pulumi.getter(name="gdnVersion")
+    def gdn_version(self) -> pulumi.Output[_builtins.str]:
+        """
+        The version of the Global Database Network. The value must not be empty. When omitted, the service uses `1.0`. Changing this value replaces the resource. If an imported resource's response omits `Labels.GDNVersion`, leave this argument unset until the version can be read; Terraform rejects setting an explicit version while the current version is unknown instead of replacing the resource.
+        """
+        return pulumi.get(self, "gdn_version")
+
+    @_builtins.property
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the Global Database Network.
+        (String) The status of the Global Database Network.
         """
         return pulumi.get(self, "status")
 

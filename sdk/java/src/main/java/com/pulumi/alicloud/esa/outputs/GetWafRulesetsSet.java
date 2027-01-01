@@ -12,17 +12,17 @@ import java.util.Objects;
 @CustomType
 public final class GetWafRulesetsSet {
     /**
-     * @return The list of match objects.
+     * @return (List) The list of match objects.
      * 
      */
     private List<String> fields;
     /**
-     * @return The ID of the WAF Rule Set.
+     * @return (String) The ID of the WAF Rule Set.
      * 
      */
     private String id;
     /**
-     * @return The name of the rule set.
+     * @return (String) The name of the rule set.
      * 
      */
     private String name;
@@ -32,7 +32,7 @@ public final class GetWafRulesetsSet {
      */
     private String phase;
     /**
-     * @return The ID of the WAF rule set.
+     * @return (String) The ID of the WAF rule set.
      * 
      */
     private String rulesetId;
@@ -42,38 +42,38 @@ public final class GetWafRulesetsSet {
      */
     private String status;
     /**
-     * @return Protection target type in http_bot.
+     * @return (String) Protection target type in `httpBot`.
      * 
      */
     private String target;
     /**
-     * @return The list of rule types.
+     * @return (List) The list of rule types.
      * 
      */
     private List<String> types;
     /**
-     * @return The last modification time of the rule set.
+     * @return (String) The last modification time of the rule set.
      * 
      */
     private String updateTime;
 
     private GetWafRulesetsSet() {}
     /**
-     * @return The list of match objects.
+     * @return (List) The list of match objects.
      * 
      */
     public List<String> fields() {
         return this.fields;
     }
     /**
-     * @return The ID of the WAF Rule Set.
+     * @return (String) The ID of the WAF Rule Set.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The name of the rule set.
+     * @return (String) The name of the rule set.
      * 
      */
     public String name() {
@@ -87,7 +87,7 @@ public final class GetWafRulesetsSet {
         return this.phase;
     }
     /**
-     * @return The ID of the WAF rule set.
+     * @return (String) The ID of the WAF rule set.
      * 
      */
     public String rulesetId() {
@@ -101,21 +101,21 @@ public final class GetWafRulesetsSet {
         return this.status;
     }
     /**
-     * @return Protection target type in http_bot.
+     * @return (String) Protection target type in `httpBot`.
      * 
      */
     public String target() {
         return this.target;
     }
     /**
-     * @return The list of rule types.
+     * @return (List) The list of rule types.
      * 
      */
     public List<String> types() {
         return this.types;
     }
     /**
-     * @return The last modification time of the rule set.
+     * @return (String) The last modification time of the rule set.
      * 
      */
     public String updateTime() {

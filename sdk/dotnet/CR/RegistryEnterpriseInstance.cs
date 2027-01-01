@@ -73,13 +73,13 @@ namespace Pulumi.AliCloud.CR
     public partial class RegistryEnterpriseInstance : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
 
         /// <summary>
-        /// . Field 'created_time' has been deprecated from provider version 1.235.0. New field 'create_time' instead.
+        /// . Field `CreatedTime` has been deprecated from provider version 1.235.0. New field `CreateTime` instead.
         /// </summary>
         [Output("createdTime")]
         [Obsolete(@"Field 'created_time' has been deprecated since provider version 1.235.0. New field 'create_time' instead.")]
@@ -100,7 +100,7 @@ namespace Pulumi.AliCloud.CR
         public Output<string?> DefaultOssBucket { get; private set; } = null!;
 
         /// <summary>
-        /// Expiration Time
+        /// (String) Expiration Time
         /// </summary>
         [Output("endTime")]
         public Output<string> EndTime { get; private set; } = null!;
@@ -168,7 +168,8 @@ namespace Pulumi.AliCloud.CR
 
         /// <summary>
         /// Payment type, value:
-        /// - Subscription: Prepaid.
+        /// - `Subscription`: Prepaid.
+        /// - `PayAsYouGo`
         /// </summary>
         [Output("paymentType")]
         public Output<string> PaymentType { get; private set; } = null!;
@@ -184,23 +185,25 @@ namespace Pulumi.AliCloud.CR
         public Output<int?> Period { get; private set; } = null!;
 
         /// <summary>
-        /// RegionId
+        /// (String) RegionId
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
 
         /// <summary>
-        /// Automatic renewal cycle, in months.
+        /// Automatic renewal cycle, in months. Updating it in place calls SetRenewal when `RenewalStatus` is `AutoRenewal`; it is ignored for `ManualRenewal`.
         /// 
         /// &gt; **NOTE:**  When `RenewalStatus` is set to `AutoRenewal`, it must be set.
+        /// 
+        /// &gt; **NOTE:**  The value is also Computed: when omitted from the configuration, the observed renewal cycle is kept as-is (no renewal change is planned), instead of being treated as zero.
         /// </summary>
         [Output("renewPeriod")]
-        public Output<int?> RenewPeriod { get; private set; } = null!;
+        public Output<int> RenewPeriod { get; private set; } = null!;
 
         /// <summary>
-        /// Automatic renewal status, value:
-        /// - AutoRenewal: automatic renewal.
-        /// - ManualRenewal: manual renewal.
+        /// Automatic renewal status, updated in place via SetRenewal. Valid values:
+        /// - `AutoRenewal`: automatic renewal.
+        /// - `ManualRenewal`: manual renewal.
         /// 
         /// Default ManualRenewal.
         /// </summary>
@@ -222,7 +225,7 @@ namespace Pulumi.AliCloud.CR
         public Output<string> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// Instance Status
+        /// (String, Available since v2.3.0) The status of the endpoint, e.g. `RUNNING`. It may be empty for newly created instances.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -380,7 +383,8 @@ namespace Pulumi.AliCloud.CR
 
         /// <summary>
         /// Payment type, value:
-        /// - Subscription: Prepaid.
+        /// - `Subscription`: Prepaid.
+        /// - `PayAsYouGo`
         /// </summary>
         [Input("paymentType", required: true)]
         public Input<string> PaymentType { get; set; } = null!;
@@ -396,17 +400,19 @@ namespace Pulumi.AliCloud.CR
         public Input<int>? Period { get; set; }
 
         /// <summary>
-        /// Automatic renewal cycle, in months.
+        /// Automatic renewal cycle, in months. Updating it in place calls SetRenewal when `RenewalStatus` is `AutoRenewal`; it is ignored for `ManualRenewal`.
         /// 
         /// &gt; **NOTE:**  When `RenewalStatus` is set to `AutoRenewal`, it must be set.
+        /// 
+        /// &gt; **NOTE:**  The value is also Computed: when omitted from the configuration, the observed renewal cycle is kept as-is (no renewal change is planned), instead of being treated as zero.
         /// </summary>
         [Input("renewPeriod")]
         public Input<int>? RenewPeriod { get; set; }
 
         /// <summary>
-        /// Automatic renewal status, value:
-        /// - AutoRenewal: automatic renewal.
-        /// - ManualRenewal: manual renewal.
+        /// Automatic renewal status, updated in place via SetRenewal. Valid values:
+        /// - `AutoRenewal`: automatic renewal.
+        /// - `ManualRenewal`: manual renewal.
         /// 
         /// Default ManualRenewal.
         /// </summary>
@@ -458,13 +464,13 @@ namespace Pulumi.AliCloud.CR
     public sealed class RegistryEnterpriseInstanceState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
 
         /// <summary>
-        /// . Field 'created_time' has been deprecated from provider version 1.235.0. New field 'create_time' instead.
+        /// . Field `CreatedTime` has been deprecated from provider version 1.235.0. New field `CreateTime` instead.
         /// </summary>
         [Input("createdTime")]
         [Obsolete(@"Field 'created_time' has been deprecated since provider version 1.235.0. New field 'create_time' instead.")]
@@ -485,7 +491,7 @@ namespace Pulumi.AliCloud.CR
         public Input<string>? DefaultOssBucket { get; set; }
 
         /// <summary>
-        /// Expiration Time
+        /// (String) Expiration Time
         /// </summary>
         [Input("endTime")]
         public Input<string>? EndTime { get; set; }
@@ -575,7 +581,8 @@ namespace Pulumi.AliCloud.CR
 
         /// <summary>
         /// Payment type, value:
-        /// - Subscription: Prepaid.
+        /// - `Subscription`: Prepaid.
+        /// - `PayAsYouGo`
         /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
@@ -591,23 +598,25 @@ namespace Pulumi.AliCloud.CR
         public Input<int>? Period { get; set; }
 
         /// <summary>
-        /// RegionId
+        /// (String) RegionId
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
 
         /// <summary>
-        /// Automatic renewal cycle, in months.
+        /// Automatic renewal cycle, in months. Updating it in place calls SetRenewal when `RenewalStatus` is `AutoRenewal`; it is ignored for `ManualRenewal`.
         /// 
         /// &gt; **NOTE:**  When `RenewalStatus` is set to `AutoRenewal`, it must be set.
+        /// 
+        /// &gt; **NOTE:**  The value is also Computed: when omitted from the configuration, the observed renewal cycle is kept as-is (no renewal change is planned), instead of being treated as zero.
         /// </summary>
         [Input("renewPeriod")]
         public Input<int>? RenewPeriod { get; set; }
 
         /// <summary>
-        /// Automatic renewal status, value:
-        /// - AutoRenewal: automatic renewal.
-        /// - ManualRenewal: manual renewal.
+        /// Automatic renewal status, updated in place via SetRenewal. Valid values:
+        /// - `AutoRenewal`: automatic renewal.
+        /// - `ManualRenewal`: manual renewal.
         /// 
         /// Default ManualRenewal.
         /// </summary>
@@ -629,7 +638,7 @@ namespace Pulumi.AliCloud.CR
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// Instance Status
+        /// (String, Available since v2.3.0) The status of the endpoint, e.g. `RUNNING`. It may be empty for newly created instances.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

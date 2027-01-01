@@ -13,32 +13,32 @@ import java.util.Objects;
 @CustomType
 public final class GetGatewaysGateway {
     /**
-     * @return Whether to automatically propagate BGP routes to the VPC. Valid values: `true`, `false`.
+     * @return (String) Whether to automatically propagate BGP routes to the VPC. Valid values: `true`, `false`.
      * 
      */
     private String autoPropagate;
     /**
-     * @return Limit search to specific business status - valid value is &#34;Normal&#34;, &#34;FinancialLocked&#34;.
+     * @return Limit search to specific business status - valid value is &#34;Normal&#34;, &#34;FinancialLocked&#34;. Valid values: `Normal`, `FinancialLocked`.
      * 
      */
     private String businessStatus;
     /**
-     * @return The creation time of the VPN gateway.
+     * @return (String) The creation time of the VPN gateway.
      * 
      */
     private String createTime;
     /**
-     * @return The description of the VPN
+     * @return (String) The description of the VPN
      * 
      */
     private String description;
     /**
-     * @return The backup public IP address of the VPN gateway. The second IP address assigned by the system to create an IPsec-VPN connection. This parameter is returned only when the VPN gateway supports the dual-tunnel mode.
+     * @return (String) The backup public IP address of the VPN gateway. The second IP address assigned by the system to create an IPsec-VPN connection. This parameter is returned only when the VPN gateway supports the dual-tunnel mode.
      * 
      */
     private String disasterRecoveryInternetIp;
     /**
-     * @return - The ID of the backup vSwitch to which the VPN gateway is attached.
+     * @return (String) - The ID of the backup vSwitch to which the VPN gateway is attached.
      * 
      */
     private String disasterRecoveryVswitchId;
@@ -48,72 +48,72 @@ public final class GetGatewaysGateway {
      */
     private String enableIpsec;
     /**
-     * @return Whether the ssl function is enabled. It has been deprecated from provider version 1.243.0, and using `sslVpn` instead.
+     * @return (String) Whether the ssl function is enabled. It has been deprecated from provider version 1.243.0, and using `sslVpn` instead.
      * 
      */
     private String enableSsl;
     /**
-     * @return The expiration time of the VPN gateway.
+     * @return (String) The expiration time of the VPN gateway.
      * 
      */
     private String endTime;
     /**
-     * @return ID of the VPN.
+     * @return (String) ID of the VPN.
      * 
      */
     private String id;
     /**
-     * @return The charge type of the VPN gateway.
+     * @return (String) The charge type of the VPN gateway.
      * 
      */
     private String instanceChargeType;
     /**
-     * @return The internet ip of the VPN.
+     * @return (String) The internet ip of the VPN.
      * 
      */
     private String internetIp;
     /**
-     * @return The name of the VPN.
+     * @return (String) The name of the VPN.
      * 
      */
     private String name;
     /**
-     * @return The network type of the VPN gateway.
+     * @return (String) The network type of the VPN gateway.
      * 
      */
     private String networkType;
     /**
-     * @return The ID of the resource group.
+     * @return (String) The ID of the resource group.
      * 
      */
     private String resourceGroupId;
     /**
-     * @return The Specification of the VPN
+     * @return (String) The Specification of the VPN
      * 
      */
     private String specification;
     /**
-     * @return Total count of ssl vpn connections.
+     * @return (Int) Total count of ssl vpn connections.
      * 
      */
     private Integer sslConnections;
     /**
-     * @return Indicates whether the SSL-VPN feature is enabled. Valid value is `enable`, `disable`.
+     * @return Indicates whether the SSL-VPN feature is enabled. Valid value is `enable`, `disable`. Valid values: `enable`, `disable`.
      * 
      */
     private String sslVpn;
     /**
-     * @return The IP address of the SSL-VPN connection. This parameter is returned only when the VPN gateway is a public VPN gateway and supports only the single-tunnel mode. In addition, the VPN gateway must have the SSL-VPN feature enabled.
+     * @return (String) The IP address of the SSL-VPN connection. This parameter is returned only when the VPN gateway is a public VPN gateway and supports only the single-tunnel mode. In addition, the VPN gateway must have the SSL-VPN feature enabled.
      * 
      */
     private String sslVpnInternetIp;
     /**
-     * @return Limit search to specific status - valid value is &#34;Init&#34;, &#34;Provisioning&#34;, &#34;Active&#34;, &#34;Updating&#34;, &#34;Deleting&#34;.
+     * @return Limit search to specific status - valid value is &#34;Init&#34;, &#34;Provisioning&#34;, &#34;Active&#34;, &#34;Updating&#34;, &#34;Deleting&#34;. Valid values: `Init`, `Provisioning`, `Active`, `Updating`, `Deleting`.
      * 
      */
     private String status;
     /**
-     * @return The Tag of.
+     * @return (Map) The Tag of.
      * 
      */
     private Map<String,String> tags;
@@ -123,54 +123,54 @@ public final class GetGatewaysGateway {
      */
     private String vpcId;
     /**
-     * @return - The VPN gateway type. Value:  Normal (default): Normal type. NationalStandard: National Secret type.
+     * @return (String) - The VPN gateway type. Value:  Normal (default): Normal type. NationalStandard: National Secret type.
      * 
      */
     private String vpnType;
     /**
-     * @return - The ID of the vSwitch to which the VPN gateway is attached.
+     * @return (String) - The ID of the vSwitch to which the VPN gateway is attached.
      * 
      */
     private String vswitchId;
 
     private GetGatewaysGateway() {}
     /**
-     * @return Whether to automatically propagate BGP routes to the VPC. Valid values: `true`, `false`.
+     * @return (String) Whether to automatically propagate BGP routes to the VPC. Valid values: `true`, `false`.
      * 
      */
     public String autoPropagate() {
         return this.autoPropagate;
     }
     /**
-     * @return Limit search to specific business status - valid value is &#34;Normal&#34;, &#34;FinancialLocked&#34;.
+     * @return Limit search to specific business status - valid value is &#34;Normal&#34;, &#34;FinancialLocked&#34;. Valid values: `Normal`, `FinancialLocked`.
      * 
      */
     public String businessStatus() {
         return this.businessStatus;
     }
     /**
-     * @return The creation time of the VPN gateway.
+     * @return (String) The creation time of the VPN gateway.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The description of the VPN
+     * @return (String) The description of the VPN
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The backup public IP address of the VPN gateway. The second IP address assigned by the system to create an IPsec-VPN connection. This parameter is returned only when the VPN gateway supports the dual-tunnel mode.
+     * @return (String) The backup public IP address of the VPN gateway. The second IP address assigned by the system to create an IPsec-VPN connection. This parameter is returned only when the VPN gateway supports the dual-tunnel mode.
      * 
      */
     public String disasterRecoveryInternetIp() {
         return this.disasterRecoveryInternetIp;
     }
     /**
-     * @return - The ID of the backup vSwitch to which the VPN gateway is attached.
+     * @return (String) - The ID of the backup vSwitch to which the VPN gateway is attached.
      * 
      */
     public String disasterRecoveryVswitchId() {
@@ -184,98 +184,98 @@ public final class GetGatewaysGateway {
         return this.enableIpsec;
     }
     /**
-     * @return Whether the ssl function is enabled. It has been deprecated from provider version 1.243.0, and using `sslVpn` instead.
+     * @return (String) Whether the ssl function is enabled. It has been deprecated from provider version 1.243.0, and using `sslVpn` instead.
      * 
      */
     public String enableSsl() {
         return this.enableSsl;
     }
     /**
-     * @return The expiration time of the VPN gateway.
+     * @return (String) The expiration time of the VPN gateway.
      * 
      */
     public String endTime() {
         return this.endTime;
     }
     /**
-     * @return ID of the VPN.
+     * @return (String) ID of the VPN.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The charge type of the VPN gateway.
+     * @return (String) The charge type of the VPN gateway.
      * 
      */
     public String instanceChargeType() {
         return this.instanceChargeType;
     }
     /**
-     * @return The internet ip of the VPN.
+     * @return (String) The internet ip of the VPN.
      * 
      */
     public String internetIp() {
         return this.internetIp;
     }
     /**
-     * @return The name of the VPN.
+     * @return (String) The name of the VPN.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return The network type of the VPN gateway.
+     * @return (String) The network type of the VPN gateway.
      * 
      */
     public String networkType() {
         return this.networkType;
     }
     /**
-     * @return The ID of the resource group.
+     * @return (String) The ID of the resource group.
      * 
      */
     public String resourceGroupId() {
         return this.resourceGroupId;
     }
     /**
-     * @return The Specification of the VPN
+     * @return (String) The Specification of the VPN
      * 
      */
     public String specification() {
         return this.specification;
     }
     /**
-     * @return Total count of ssl vpn connections.
+     * @return (Int) Total count of ssl vpn connections.
      * 
      */
     public Integer sslConnections() {
         return this.sslConnections;
     }
     /**
-     * @return Indicates whether the SSL-VPN feature is enabled. Valid value is `enable`, `disable`.
+     * @return Indicates whether the SSL-VPN feature is enabled. Valid value is `enable`, `disable`. Valid values: `enable`, `disable`.
      * 
      */
     public String sslVpn() {
         return this.sslVpn;
     }
     /**
-     * @return The IP address of the SSL-VPN connection. This parameter is returned only when the VPN gateway is a public VPN gateway and supports only the single-tunnel mode. In addition, the VPN gateway must have the SSL-VPN feature enabled.
+     * @return (String) The IP address of the SSL-VPN connection. This parameter is returned only when the VPN gateway is a public VPN gateway and supports only the single-tunnel mode. In addition, the VPN gateway must have the SSL-VPN feature enabled.
      * 
      */
     public String sslVpnInternetIp() {
         return this.sslVpnInternetIp;
     }
     /**
-     * @return Limit search to specific status - valid value is &#34;Init&#34;, &#34;Provisioning&#34;, &#34;Active&#34;, &#34;Updating&#34;, &#34;Deleting&#34;.
+     * @return Limit search to specific status - valid value is &#34;Init&#34;, &#34;Provisioning&#34;, &#34;Active&#34;, &#34;Updating&#34;, &#34;Deleting&#34;. Valid values: `Init`, `Provisioning`, `Active`, `Updating`, `Deleting`.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The Tag of.
+     * @return (Map) The Tag of.
      * 
      */
     public Map<String,String> tags() {
@@ -289,14 +289,14 @@ public final class GetGatewaysGateway {
         return this.vpcId;
     }
     /**
-     * @return - The VPN gateway type. Value:  Normal (default): Normal type. NationalStandard: National Secret type.
+     * @return (String) - The VPN gateway type. Value:  Normal (default): Normal type. NationalStandard: National Secret type.
      * 
      */
     public String vpnType() {
         return this.vpnType;
     }
     /**
-     * @return - The ID of the vSwitch to which the VPN gateway is attached.
+     * @return (String) - The ID of the vSwitch to which the VPN gateway is attached.
      * 
      */
     public String vswitchId() {

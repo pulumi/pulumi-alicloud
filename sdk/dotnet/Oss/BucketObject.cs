@@ -98,7 +98,7 @@ namespace Pulumi.AliCloud.Oss
     public partial class BucketObject : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The [canned ACL](https://www.alibabacloud.com/help/doc-detail/52284.htm) to apply. Defaults to `Private`.
+        /// The [canned ACL](https://www.alibabacloud.com/help/doc-detail/52284.htm) to apply. Defaults to `Private`. Valid values: `Private`, `public-read`, `public-read-write`.
         /// </summary>
         [Output("acl")]
         public Output<string?> Acl { get; private set; } = null!;
@@ -116,7 +116,7 @@ namespace Pulumi.AliCloud.Oss
         public Output<string?> CacheControl { get; private set; } = null!;
 
         /// <summary>
-        /// The literal content being uploaded to the bucket.
+        /// The literal content being uploaded to the bucket. It conflicts with `Source`.
         /// </summary>
         [Output("content")]
         public Output<string?> Content { get; private set; } = null!;
@@ -134,7 +134,7 @@ namespace Pulumi.AliCloud.Oss
         public Output<string?> ContentEncoding { get; private set; } = null!;
 
         /// <summary>
-        /// the content length of request.
+        /// (String) the content length of request.
         /// </summary>
         [Output("contentLength")]
         public Output<string> ContentLength { get; private set; } = null!;
@@ -152,7 +152,7 @@ namespace Pulumi.AliCloud.Oss
         public Output<string> ContentType { get; private set; } = null!;
 
         /// <summary>
-        /// the ETag generated for the object (an MD5 sum of the object content).
+        /// (String) the ETag generated for the object (an MD5 sum of the object content).
         /// </summary>
         [Output("etag")]
         public Output<string> Etag { get; private set; } = null!;
@@ -176,15 +176,13 @@ namespace Pulumi.AliCloud.Oss
         public Output<string?> KmsKeyId { get; private set; } = null!;
 
         /// <summary>
-        /// The retention mode of the object worm policy. Valid value: `COMPLIANCE`. Must be set together with `ObjectWormRetainUntilDate`. The bucket must have object worm enabled. **Note: The parameter is immutable after resource creation.** Updating `ObjectWormRetainUntilDate` calls `PutObjectRetention` and does not re-upload the object.
+        /// The retention mode of the object worm policy. Valid value: `COMPLIANCE`. Must be set together with `ObjectWormRetainUntilDate`. The bucket must have object worm enabled. **Note: The parameter is immutable after resource creation.** Updating `ObjectWormRetainUntilDate` calls `PutObjectRetention` and does not re-upload the object. Valid values: `COMPLIANCE`. This parameter must be specified together with `ObjectWormRetainUntilDate`.
         /// </summary>
         [Output("objectWormMode")]
         public Output<string> ObjectWormMode { get; private set; } = null!;
 
         /// <summary>
-        /// The UTC time at which the object retention expires, in ISO8601 format with millisecond precision (for example `2026-09-30T00:00:00.000Z`). Must be set together with `ObjectWormMode`.
-        /// 
-        /// &gt; **Note:** Either `Source` or `Content` must be provided to specify the bucket content. These two arguments are mutually-exclusive.
+        /// The UTC time at which the object retention expires, in ISO8601 format with millisecond precision (for example `2026-09-30T00:00:00.000Z`). Must be set together with `ObjectWormMode`. This parameter must be specified together with `ObjectWormMode`.
         /// </summary>
         [Output("objectWormRetainUntilDate")]
         public Output<string> ObjectWormRetainUntilDate { get; private set; } = null!;
@@ -196,13 +194,13 @@ namespace Pulumi.AliCloud.Oss
         public Output<string?> ServerSideEncryption { get; private set; } = null!;
 
         /// <summary>
-        /// The path to the source file being uploaded to the bucket.
+        /// The path to the source file being uploaded to the bucket. It conflicts with `Content`.
         /// </summary>
         [Output("source")]
         public Output<string?> Source { get; private set; } = null!;
 
         /// <summary>
-        /// A unique version ID value for the object, if bucket versioning is enabled.
+        /// (String) A unique version ID value for the object, if bucket versioning is enabled.
         /// </summary>
         [Output("versionId")]
         public Output<string> VersionId { get; private set; } = null!;
@@ -254,7 +252,7 @@ namespace Pulumi.AliCloud.Oss
     public sealed class BucketObjectArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The [canned ACL](https://www.alibabacloud.com/help/doc-detail/52284.htm) to apply. Defaults to `Private`.
+        /// The [canned ACL](https://www.alibabacloud.com/help/doc-detail/52284.htm) to apply. Defaults to `Private`. Valid values: `Private`, `public-read`, `public-read-write`.
         /// </summary>
         [Input("acl")]
         public Input<string>? Acl { get; set; }
@@ -272,7 +270,7 @@ namespace Pulumi.AliCloud.Oss
         public Input<string>? CacheControl { get; set; }
 
         /// <summary>
-        /// The literal content being uploaded to the bucket.
+        /// The literal content being uploaded to the bucket. It conflicts with `Source`.
         /// </summary>
         [Input("content")]
         public Input<string>? Content { get; set; }
@@ -320,15 +318,13 @@ namespace Pulumi.AliCloud.Oss
         public Input<string>? KmsKeyId { get; set; }
 
         /// <summary>
-        /// The retention mode of the object worm policy. Valid value: `COMPLIANCE`. Must be set together with `ObjectWormRetainUntilDate`. The bucket must have object worm enabled. **Note: The parameter is immutable after resource creation.** Updating `ObjectWormRetainUntilDate` calls `PutObjectRetention` and does not re-upload the object.
+        /// The retention mode of the object worm policy. Valid value: `COMPLIANCE`. Must be set together with `ObjectWormRetainUntilDate`. The bucket must have object worm enabled. **Note: The parameter is immutable after resource creation.** Updating `ObjectWormRetainUntilDate` calls `PutObjectRetention` and does not re-upload the object. Valid values: `COMPLIANCE`. This parameter must be specified together with `ObjectWormRetainUntilDate`.
         /// </summary>
         [Input("objectWormMode")]
         public Input<string>? ObjectWormMode { get; set; }
 
         /// <summary>
-        /// The UTC time at which the object retention expires, in ISO8601 format with millisecond precision (for example `2026-09-30T00:00:00.000Z`). Must be set together with `ObjectWormMode`.
-        /// 
-        /// &gt; **Note:** Either `Source` or `Content` must be provided to specify the bucket content. These two arguments are mutually-exclusive.
+        /// The UTC time at which the object retention expires, in ISO8601 format with millisecond precision (for example `2026-09-30T00:00:00.000Z`). Must be set together with `ObjectWormMode`. This parameter must be specified together with `ObjectWormMode`.
         /// </summary>
         [Input("objectWormRetainUntilDate")]
         public Input<string>? ObjectWormRetainUntilDate { get; set; }
@@ -340,7 +336,7 @@ namespace Pulumi.AliCloud.Oss
         public Input<string>? ServerSideEncryption { get; set; }
 
         /// <summary>
-        /// The path to the source file being uploaded to the bucket.
+        /// The path to the source file being uploaded to the bucket. It conflicts with `Content`.
         /// </summary>
         [Input("source")]
         public Input<string>? Source { get; set; }
@@ -354,7 +350,7 @@ namespace Pulumi.AliCloud.Oss
     public sealed class BucketObjectState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The [canned ACL](https://www.alibabacloud.com/help/doc-detail/52284.htm) to apply. Defaults to `Private`.
+        /// The [canned ACL](https://www.alibabacloud.com/help/doc-detail/52284.htm) to apply. Defaults to `Private`. Valid values: `Private`, `public-read`, `public-read-write`.
         /// </summary>
         [Input("acl")]
         public Input<string>? Acl { get; set; }
@@ -372,7 +368,7 @@ namespace Pulumi.AliCloud.Oss
         public Input<string>? CacheControl { get; set; }
 
         /// <summary>
-        /// The literal content being uploaded to the bucket.
+        /// The literal content being uploaded to the bucket. It conflicts with `Source`.
         /// </summary>
         [Input("content")]
         public Input<string>? Content { get; set; }
@@ -390,7 +386,7 @@ namespace Pulumi.AliCloud.Oss
         public Input<string>? ContentEncoding { get; set; }
 
         /// <summary>
-        /// the content length of request.
+        /// (String) the content length of request.
         /// </summary>
         [Input("contentLength")]
         public Input<string>? ContentLength { get; set; }
@@ -408,7 +404,7 @@ namespace Pulumi.AliCloud.Oss
         public Input<string>? ContentType { get; set; }
 
         /// <summary>
-        /// the ETag generated for the object (an MD5 sum of the object content).
+        /// (String) the ETag generated for the object (an MD5 sum of the object content).
         /// </summary>
         [Input("etag")]
         public Input<string>? Etag { get; set; }
@@ -432,15 +428,13 @@ namespace Pulumi.AliCloud.Oss
         public Input<string>? KmsKeyId { get; set; }
 
         /// <summary>
-        /// The retention mode of the object worm policy. Valid value: `COMPLIANCE`. Must be set together with `ObjectWormRetainUntilDate`. The bucket must have object worm enabled. **Note: The parameter is immutable after resource creation.** Updating `ObjectWormRetainUntilDate` calls `PutObjectRetention` and does not re-upload the object.
+        /// The retention mode of the object worm policy. Valid value: `COMPLIANCE`. Must be set together with `ObjectWormRetainUntilDate`. The bucket must have object worm enabled. **Note: The parameter is immutable after resource creation.** Updating `ObjectWormRetainUntilDate` calls `PutObjectRetention` and does not re-upload the object. Valid values: `COMPLIANCE`. This parameter must be specified together with `ObjectWormRetainUntilDate`.
         /// </summary>
         [Input("objectWormMode")]
         public Input<string>? ObjectWormMode { get; set; }
 
         /// <summary>
-        /// The UTC time at which the object retention expires, in ISO8601 format with millisecond precision (for example `2026-09-30T00:00:00.000Z`). Must be set together with `ObjectWormMode`.
-        /// 
-        /// &gt; **Note:** Either `Source` or `Content` must be provided to specify the bucket content. These two arguments are mutually-exclusive.
+        /// The UTC time at which the object retention expires, in ISO8601 format with millisecond precision (for example `2026-09-30T00:00:00.000Z`). Must be set together with `ObjectWormMode`. This parameter must be specified together with `ObjectWormMode`.
         /// </summary>
         [Input("objectWormRetainUntilDate")]
         public Input<string>? ObjectWormRetainUntilDate { get; set; }
@@ -452,13 +446,13 @@ namespace Pulumi.AliCloud.Oss
         public Input<string>? ServerSideEncryption { get; set; }
 
         /// <summary>
-        /// The path to the source file being uploaded to the bucket.
+        /// The path to the source file being uploaded to the bucket. It conflicts with `Content`.
         /// </summary>
         [Input("source")]
         public Input<string>? Source { get; set; }
 
         /// <summary>
-        /// A unique version ID value for the object, if bucket versioning is enabled.
+        /// (String) A unique version ID value for the object, if bucket versioning is enabled.
         /// </summary>
         [Input("versionId")]
         public Input<string>? VersionId { get; set; }

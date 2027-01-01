@@ -16,6 +16,8 @@ namespace Pulumi.AliCloud.CloudStorageGateway
     /// 
     /// &gt; **NOTE:** Available since v1.132.0.
     /// 
+    /// &gt; **NOTE:** Destroying a `Subscription` instance fails with an error since v2.1.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
+    /// 
     /// ## Example Usage
     /// 
     /// Basic Usage
@@ -94,7 +96,9 @@ namespace Pulumi.AliCloud.CloudStorageGateway
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// The specification of the gateway. Valid values: `Basic`, `Standard`, `Enhanced`, `Advanced`. **NOTE:** If `Location` is set to `Cloud`, `GatewayClass` is required. Otherwise, `GatewayClass` will be ignored. If `PaymentType` is set to `Subscription`, `GatewayClass` cannot be modified.
+        /// The specification of the gateway. Valid values: `Basic`, `Standard`, `Enhanced`, `Advanced`.
+        /// 
+        /// &gt; **NOTE:** If `Location` is set to `Cloud`, `GatewayClass` is required. Otherwise, `GatewayClass` will be ignored. If `PaymentType` is set to `Subscription`, `GatewayClass` cannot be modified.
         /// </summary>
         [Output("gatewayClass")]
         public Output<string?> GatewayClass { get; private set; } = null!;
@@ -112,13 +116,17 @@ namespace Pulumi.AliCloud.CloudStorageGateway
         public Output<string> Location { get; private set; } = null!;
 
         /// <summary>
-        /// The Payment type of gateway. Valid values: `PayAsYouGo`, `Subscription`. **NOTE:** Since version 1.233.0, `PaymentType` can be set to `Subscription`, but even after the gateway is created by Terraform, you still need to make purchases on the console.
+        /// The Payment type of gateway. Valid values: `PayAsYouGo`, `Subscription`. Default Value: `PayAsYouGo`.
+        /// 
+        /// &gt; **NOTE:** Since version 1.233.0, `PaymentType` can be set to `Subscription`, but even after the gateway is created by Terraform, you still need to make purchases on the console.
         /// </summary>
         [Output("paymentType")]
         public Output<string?> PaymentType { get; private set; } = null!;
 
         /// <summary>
-        /// The public bandwidth of the gateway. Default value: `5`. Valid values: `5` to `200`. **NOTE:** `PublicNetworkBandwidth` is only valid when `Location` is `Cloud`. If `PaymentType` is set to `Subscription`, `PublicNetworkBandwidth` cannot be modified.
+        /// The public bandwidth of the gateway. Default value: `5`. Valid values: `5` to `200`.
+        /// 
+        /// &gt; **NOTE:** `PublicNetworkBandwidth` is only valid when `Location` is `Cloud`. If `PaymentType` is set to `Subscription`, `PublicNetworkBandwidth` cannot be modified.
         /// </summary>
         [Output("publicNetworkBandwidth")]
         public Output<int> PublicNetworkBandwidth { get; private set; } = null!;
@@ -142,7 +150,7 @@ namespace Pulumi.AliCloud.CloudStorageGateway
         public Output<bool?> ReleaseAfterExpiration { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the Gateway.
+        /// (String) The status of the Gateway.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -160,7 +168,9 @@ namespace Pulumi.AliCloud.CloudStorageGateway
         public Output<string> Type { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the VSwitch. **NOTE:** If `Location` is set to `Cloud`, `VswitchId` is required. Otherwise, `VswitchId` will be ignored.
+        /// The ID of the VSwitch.
+        /// 
+        /// &gt; **NOTE:** If `Location` is set to `Cloud`, `VswitchId` is required. Otherwise, `VswitchId` will be ignored.
         /// </summary>
         [Output("vswitchId")]
         public Output<string?> VswitchId { get; private set; } = null!;
@@ -218,7 +228,9 @@ namespace Pulumi.AliCloud.CloudStorageGateway
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The specification of the gateway. Valid values: `Basic`, `Standard`, `Enhanced`, `Advanced`. **NOTE:** If `Location` is set to `Cloud`, `GatewayClass` is required. Otherwise, `GatewayClass` will be ignored. If `PaymentType` is set to `Subscription`, `GatewayClass` cannot be modified.
+        /// The specification of the gateway. Valid values: `Basic`, `Standard`, `Enhanced`, `Advanced`.
+        /// 
+        /// &gt; **NOTE:** If `Location` is set to `Cloud`, `GatewayClass` is required. Otherwise, `GatewayClass` will be ignored. If `PaymentType` is set to `Subscription`, `GatewayClass` cannot be modified.
         /// </summary>
         [Input("gatewayClass")]
         public Input<string>? GatewayClass { get; set; }
@@ -236,13 +248,17 @@ namespace Pulumi.AliCloud.CloudStorageGateway
         public Input<string> Location { get; set; } = null!;
 
         /// <summary>
-        /// The Payment type of gateway. Valid values: `PayAsYouGo`, `Subscription`. **NOTE:** Since version 1.233.0, `PaymentType` can be set to `Subscription`, but even after the gateway is created by Terraform, you still need to make purchases on the console.
+        /// The Payment type of gateway. Valid values: `PayAsYouGo`, `Subscription`. Default Value: `PayAsYouGo`.
+        /// 
+        /// &gt; **NOTE:** Since version 1.233.0, `PaymentType` can be set to `Subscription`, but even after the gateway is created by Terraform, you still need to make purchases on the console.
         /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
 
         /// <summary>
-        /// The public bandwidth of the gateway. Default value: `5`. Valid values: `5` to `200`. **NOTE:** `PublicNetworkBandwidth` is only valid when `Location` is `Cloud`. If `PaymentType` is set to `Subscription`, `PublicNetworkBandwidth` cannot be modified.
+        /// The public bandwidth of the gateway. Default value: `5`. Valid values: `5` to `200`.
+        /// 
+        /// &gt; **NOTE:** `PublicNetworkBandwidth` is only valid when `Location` is `Cloud`. If `PaymentType` is set to `Subscription`, `PublicNetworkBandwidth` cannot be modified.
         /// </summary>
         [Input("publicNetworkBandwidth")]
         public Input<int>? PublicNetworkBandwidth { get; set; }
@@ -278,7 +294,9 @@ namespace Pulumi.AliCloud.CloudStorageGateway
         public Input<string> Type { get; set; } = null!;
 
         /// <summary>
-        /// The ID of the VSwitch. **NOTE:** If `Location` is set to `Cloud`, `VswitchId` is required. Otherwise, `VswitchId` will be ignored.
+        /// The ID of the VSwitch.
+        /// 
+        /// &gt; **NOTE:** If `Location` is set to `Cloud`, `VswitchId` is required. Otherwise, `VswitchId` will be ignored.
         /// </summary>
         [Input("vswitchId")]
         public Input<string>? VswitchId { get; set; }
@@ -298,7 +316,9 @@ namespace Pulumi.AliCloud.CloudStorageGateway
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The specification of the gateway. Valid values: `Basic`, `Standard`, `Enhanced`, `Advanced`. **NOTE:** If `Location` is set to `Cloud`, `GatewayClass` is required. Otherwise, `GatewayClass` will be ignored. If `PaymentType` is set to `Subscription`, `GatewayClass` cannot be modified.
+        /// The specification of the gateway. Valid values: `Basic`, `Standard`, `Enhanced`, `Advanced`.
+        /// 
+        /// &gt; **NOTE:** If `Location` is set to `Cloud`, `GatewayClass` is required. Otherwise, `GatewayClass` will be ignored. If `PaymentType` is set to `Subscription`, `GatewayClass` cannot be modified.
         /// </summary>
         [Input("gatewayClass")]
         public Input<string>? GatewayClass { get; set; }
@@ -316,13 +336,17 @@ namespace Pulumi.AliCloud.CloudStorageGateway
         public Input<string>? Location { get; set; }
 
         /// <summary>
-        /// The Payment type of gateway. Valid values: `PayAsYouGo`, `Subscription`. **NOTE:** Since version 1.233.0, `PaymentType` can be set to `Subscription`, but even after the gateway is created by Terraform, you still need to make purchases on the console.
+        /// The Payment type of gateway. Valid values: `PayAsYouGo`, `Subscription`. Default Value: `PayAsYouGo`.
+        /// 
+        /// &gt; **NOTE:** Since version 1.233.0, `PaymentType` can be set to `Subscription`, but even after the gateway is created by Terraform, you still need to make purchases on the console.
         /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
 
         /// <summary>
-        /// The public bandwidth of the gateway. Default value: `5`. Valid values: `5` to `200`. **NOTE:** `PublicNetworkBandwidth` is only valid when `Location` is `Cloud`. If `PaymentType` is set to `Subscription`, `PublicNetworkBandwidth` cannot be modified.
+        /// The public bandwidth of the gateway. Default value: `5`. Valid values: `5` to `200`.
+        /// 
+        /// &gt; **NOTE:** `PublicNetworkBandwidth` is only valid when `Location` is `Cloud`. If `PaymentType` is set to `Subscription`, `PublicNetworkBandwidth` cannot be modified.
         /// </summary>
         [Input("publicNetworkBandwidth")]
         public Input<int>? PublicNetworkBandwidth { get; set; }
@@ -346,7 +370,7 @@ namespace Pulumi.AliCloud.CloudStorageGateway
         public Input<bool>? ReleaseAfterExpiration { get; set; }
 
         /// <summary>
-        /// The status of the Gateway.
+        /// (String) The status of the Gateway.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -364,7 +388,9 @@ namespace Pulumi.AliCloud.CloudStorageGateway
         public Input<string>? Type { get; set; }
 
         /// <summary>
-        /// The ID of the VSwitch. **NOTE:** If `Location` is set to `Cloud`, `VswitchId` is required. Otherwise, `VswitchId` will be ignored.
+        /// The ID of the VSwitch.
+        /// 
+        /// &gt; **NOTE:** If `Location` is set to `Cloud`, `VswitchId` is required. Otherwise, `VswitchId` will be ignored.
         /// </summary>
         [Input("vswitchId")]
         public Input<string>? VswitchId { get; set; }

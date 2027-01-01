@@ -65,16 +65,16 @@ type GetBucketLifecyclesArgs struct {
 
 // A collection of values returned by getBucketLifecycles.
 type GetBucketLifecyclesResult struct {
-	// The name of the ENS bucket.
+	// (String) The name of the ENS bucket.
 	BucketName string `pulumi:"bucketName"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Bucket Lifecycle IDs, formatted as `<bucket_name>:<rule_id>`.
+	// (List) A list of Bucket Lifecycle IDs, formatted as `<bucket_name>:<rule_id>`.
 	Ids        []string `pulumi:"ids"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The unique ID of the rule.
+	// (String) The unique ID of the rule.
 	RuleId *string `pulumi:"ruleId"`
-	// A list of ENS Bucket Lifecycle rules. Each element contains the following attributes:
+	// A list of ENS Bucket Lifecycle rules.
 	Rules []GetBucketLifecyclesRule `pulumi:"rules"`
 }
 
@@ -112,7 +112,7 @@ func (o GetBucketLifecyclesResultOutput) ToGetBucketLifecyclesResultOutputWithCo
 	return o
 }
 
-// The name of the ENS bucket.
+// (String) The name of the ENS bucket.
 func (o GetBucketLifecyclesResultOutput) BucketName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBucketLifecyclesResult) string { return v.BucketName }).(pulumi.StringOutput)
 }
@@ -122,7 +122,7 @@ func (o GetBucketLifecyclesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBucketLifecyclesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Bucket Lifecycle IDs, formatted as `<bucket_name>:<rule_id>`.
+// (List) A list of Bucket Lifecycle IDs, formatted as `<bucket_name>:<rule_id>`.
 func (o GetBucketLifecyclesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetBucketLifecyclesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -131,12 +131,12 @@ func (o GetBucketLifecyclesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetBucketLifecyclesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The unique ID of the rule.
+// (String) The unique ID of the rule.
 func (o GetBucketLifecyclesResultOutput) RuleId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetBucketLifecyclesResult) *string { return v.RuleId }).(pulumi.StringPtrOutput)
 }
 
-// A list of ENS Bucket Lifecycle rules. Each element contains the following attributes:
+// A list of ENS Bucket Lifecycle rules.
 func (o GetBucketLifecyclesResultOutput) Rules() GetBucketLifecyclesRuleArrayOutput {
 	return o.ApplyT(func(v GetBucketLifecyclesResult) []GetBucketLifecyclesRule { return v.Rules }).(GetBucketLifecyclesRuleArrayOutput)
 }

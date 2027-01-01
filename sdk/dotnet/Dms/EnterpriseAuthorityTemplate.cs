@@ -59,7 +59,7 @@ namespace Pulumi.AliCloud.Dms
     public partial class EnterpriseAuthorityTemplate : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Permission template ID.
+        /// (Int) Permission template ID.
         /// </summary>
         [Output("authorityTemplateId")]
         public Output<int> AuthorityTemplateId { get; private set; } = null!;
@@ -71,7 +71,7 @@ namespace Pulumi.AliCloud.Dms
         public Output<string> AuthorityTemplateName { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -161,7 +161,7 @@ namespace Pulumi.AliCloud.Dms
     public sealed class EnterpriseAuthorityTemplateState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Permission template ID.
+        /// (Int) Permission template ID.
         /// </summary>
         [Input("authorityTemplateId")]
         public Input<int>? AuthorityTemplateId { get; set; }
@@ -173,7 +173,7 @@ namespace Pulumi.AliCloud.Dms
         public Input<string>? AuthorityTemplateName { get; set; }
 
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }

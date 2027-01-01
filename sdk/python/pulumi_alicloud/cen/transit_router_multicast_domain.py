@@ -120,8 +120,8 @@ class _TransitRouterMulticastDomainState:
         Input properties used for looking up and filtering TransitRouterMulticastDomain resources.
 
         :param pulumi.Input['TransitRouterMulticastDomainOptionsArgs'] options: The function options of the multicast domain. See `options` below.
-        :param pulumi.Input[_builtins.str] region_id: (Available since v1.242.0) The region ID of the transit router.
-        :param pulumi.Input[_builtins.str] status: The status of the Transit Router Multicast Domain.
+        :param pulumi.Input[_builtins.str] region_id: (String, Available since v1.242.0) The region ID of the transit router.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Transit Router Multicast Domain.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.str] transit_router_id: The ID of the forwarding router instance.
         :param pulumi.Input[_builtins.str] transit_router_multicast_domain_description: The description of the multicast domain.
@@ -158,7 +158,7 @@ class _TransitRouterMulticastDomainState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.242.0) The region ID of the transit router.
+        (String, Available since v1.242.0) The region ID of the transit router.
         """
         return pulumi.get(self, "region_id")
 
@@ -170,7 +170,7 @@ class _TransitRouterMulticastDomainState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the Transit Router Multicast Domain.
+        (String) The status of the Transit Router Multicast Domain.
         """
         return pulumi.get(self, "status")
 
@@ -404,8 +404,8 @@ class TransitRouterMulticastDomain(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union['TransitRouterMulticastDomainOptionsArgs', 'TransitRouterMulticastDomainOptionsArgsDict', 'outputs.TransitRouterMulticastDomainOptions']] options: The function options of the multicast domain. See `options` below.
-        :param pulumi.Input[_builtins.str] region_id: (Available since v1.242.0) The region ID of the transit router.
-        :param pulumi.Input[_builtins.str] status: The status of the Transit Router Multicast Domain.
+        :param pulumi.Input[_builtins.str] region_id: (String, Available since v1.242.0) The region ID of the transit router.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Transit Router Multicast Domain.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.str] transit_router_id: The ID of the forwarding router instance.
         :param pulumi.Input[_builtins.str] transit_router_multicast_domain_description: The description of the multicast domain.
@@ -456,7 +456,7 @@ class TransitRouterMulticastDomain(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.242.0) The region ID of the transit router.
+        (String, Available since v1.242.0) The region ID of the transit router.
         """
         return pulumi.get(self, "region_id")
 
@@ -464,7 +464,7 @@ class TransitRouterMulticastDomain(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the Transit Router Multicast Domain.
+        (String) The status of the Transit Router Multicast Domain.
         """
         return pulumi.get(self, "status")
 

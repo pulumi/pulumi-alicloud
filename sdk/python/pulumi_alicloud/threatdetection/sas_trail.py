@@ -35,8 +35,10 @@ class _SasTrailState:
         """
         Input properties used for looking up and filtering SasTrail resources.
 
-        :param pulumi.Input[_builtins.int] create_time: The service trace creation timestamp, in milliseconds.
+        :param pulumi.Input[_builtins.int] create_time: (Int) The service trace creation timestamp, in milliseconds.
         :param pulumi.Input['SasTrailServiceTrailArgs'] service_trail: Service trace configuration information.
+               - **on:** Open
+               - **off:** off.
         """
         if create_time is not None:
             pulumi.set(__self__, "create_time", create_time)
@@ -47,7 +49,7 @@ class _SasTrailState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The service trace creation timestamp, in milliseconds.
+        (Int) The service trace creation timestamp, in milliseconds.
         """
         return pulumi.get(self, "create_time")
 
@@ -60,6 +62,8 @@ class _SasTrailState:
     def service_trail(self) -> pulumi.Input[Optional['SasTrailServiceTrailArgs']]:
         """
         Service trace configuration information.
+        - **on:** Open
+        - **off:** off.
         """
         return pulumi.get(self, "service_trail")
 
@@ -104,7 +108,7 @@ class SasTrail(pulumi.CustomResource):
         Threat Detection Sas Trail can be imported using the id, e.g.
 
         ```sh
-        $ terraform import alicloud_threat_detection_sas_trail.example 
+        $ terraform import alicloud_threat_detection_sas_trail.example
         ```
 
 
@@ -146,7 +150,7 @@ class SasTrail(pulumi.CustomResource):
         Threat Detection Sas Trail can be imported using the id, e.g.
 
         ```sh
-        $ terraform import alicloud_threat_detection_sas_trail.example 
+        $ terraform import alicloud_threat_detection_sas_trail.example
         ```
 
 
@@ -195,8 +199,10 @@ class SasTrail(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.int] create_time: The service trace creation timestamp, in milliseconds.
+        :param pulumi.Input[_builtins.int] create_time: (Int) The service trace creation timestamp, in milliseconds.
         :param pulumi.Input[Union['SasTrailServiceTrailArgs', 'SasTrailServiceTrailArgsDict', 'outputs.SasTrailServiceTrail']] service_trail: Service trace configuration information.
+               - **on:** Open
+               - **off:** off.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -220,7 +226,7 @@ class SasTrail(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.int]:
         """
-        The service trace creation timestamp, in milliseconds.
+        (Int) The service trace creation timestamp, in milliseconds.
         """
         return pulumi.get(self, "create_time")
 
@@ -229,6 +235,8 @@ class SasTrail(pulumi.CustomResource):
     def service_trail(self) -> pulumi.Output['outputs.SasTrailServiceTrail']:
         """
         Service trace configuration information.
+        - **on:** Open
+        - **off:** off.
         """
         return pulumi.get(self, "service_trail")
 

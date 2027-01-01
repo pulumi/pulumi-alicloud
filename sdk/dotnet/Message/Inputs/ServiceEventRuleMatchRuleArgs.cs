@@ -12,24 +12,15 @@ namespace Pulumi.AliCloud.Message.Inputs
 
     public sealed class ServiceEventRuleMatchRuleArgs : global::Pulumi.ResourceArgs
     {
-        /// <summary>
-        /// Match state. valid values: `True`, `False`.
-        /// </summary>
         [Input("matchState")]
         public Input<string>? MatchState { get; set; }
 
         [Input("name")]
         public Input<string>? Name { get; set; }
 
-        /// <summary>
-        /// Prefix matching rule.
-        /// </summary>
         [Input("prefix")]
         public Input<string>? Prefix { get; set; }
 
-        /// <summary>
-        /// Suffix matching rule.
-        /// </summary>
         [Input("suffix")]
         public Input<string>? Suffix { get; set; }
 

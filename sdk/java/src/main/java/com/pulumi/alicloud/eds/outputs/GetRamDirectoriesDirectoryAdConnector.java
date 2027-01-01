@@ -11,50 +11,50 @@ import java.util.Objects;
 @CustomType
 public final class GetRamDirectoriesDirectoryAdConnector {
     /**
-     * @return The address of AD connector.
+     * @return (String) The address of AD connector.
      * 
      */
     private String adConnectorAddress;
     /**
-     * @return The status of connector.
+     * @return (String) The status of connector.
      * 
      */
     private String connectorStatus;
     /**
-     * @return The ID of the network interface.
+     * @return (String) The ID of the network interface.
      * 
      */
     private String networkInterfaceId;
     /**
-     * @return The ID of vSwitch.
+     * @return (String) The ID of vSwitch.
      * 
      */
     private String vswitchId;
 
     private GetRamDirectoriesDirectoryAdConnector() {}
     /**
-     * @return The address of AD connector.
+     * @return (String) The address of AD connector.
      * 
      */
     public String adConnectorAddress() {
         return this.adConnectorAddress;
     }
     /**
-     * @return The status of connector.
+     * @return (String) The status of connector.
      * 
      */
     public String connectorStatus() {
         return this.connectorStatus;
     }
     /**
-     * @return The ID of the network interface.
+     * @return (String) The ID of the network interface.
      * 
      */
     public String networkInterfaceId() {
         return this.networkInterfaceId;
     }
     /**
-     * @return The ID of vSwitch.
+     * @return (String) The ID of vSwitch.
      * 
      */
     public String vswitchId() {

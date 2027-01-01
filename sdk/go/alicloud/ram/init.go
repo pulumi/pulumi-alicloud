@@ -25,6 +25,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &AccessKey{}
 	case "alicloud:ram/accessKeyPolicy:AccessKeyPolicy":
 		r = &AccessKeyPolicy{}
+	case "alicloud:ram/accountAccessKeyPolicy:AccountAccessKeyPolicy":
+		r = &AccountAccessKeyPolicy{}
 	case "alicloud:ram/accountAlias:AccountAlias":
 		r = &AccountAlias{}
 	case "alicloud:ram/accountPasswordPolicy:AccountPasswordPolicy":
@@ -39,6 +41,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &GroupPolicyAttachment{}
 	case "alicloud:ram/loginProfile:LoginProfile":
 		r = &LoginProfile{}
+	case "alicloud:ram/mfaDevice:MfaDevice":
+		r = &MfaDevice{}
 	case "alicloud:ram/passwordPolicy:PasswordPolicy":
 		r = &PasswordPolicy{}
 	case "alicloud:ram/policy:Policy":
@@ -84,6 +88,11 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"alicloud",
+		"ram/accountAccessKeyPolicy",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
 		"ram/accountAlias",
 		&module{version},
 	)
@@ -115,6 +124,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"alicloud",
 		"ram/loginProfile",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"ram/mfaDevice",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

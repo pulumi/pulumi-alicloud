@@ -23,6 +23,7 @@ import (
 // import (
 //
 //	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/cms"
+//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/log"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config"
 //
@@ -31,9 +32,22 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			cfg := config.New(ctx, "")
-//			name := "terraform-example"
+//			name := "tf-cms-alert-v2-d"
 //			if param := cfg.Get("name"); param != "" {
 //				name = param
+//			}
+//			defaultProject, err := log.NewProject(ctx, "default", &log.ProjectArgs{
+//				ProjectName: pulumi.Sprintf("%v-sls", name),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			defaultWorkspace, err := cms.NewWorkspace(ctx, "default", &cms.WorkspaceArgs{
+//				WorkspaceName: pulumi.String(name),
+//				SlsProject:    defaultProject.ProjectName,
+//			})
+//			if err != nil {
+//				return err
 //			}
 //			defaultAlertRuleV2, err := cms.NewAlertRuleV2(ctx, "default", &cms.AlertRuleV2Args{
 //				ContentTemplate: pulumi.String("umodel test alert on ${metric}"),
@@ -51,10 +65,12 @@ import (
 //					Enabled: pulumi.Bool(false),
 //				},
 //				QueryConfig: &cms.AlertRuleV2QueryConfigArgs{
-//					EntityType:   pulumi.String("instance"),
+//					EntityType:   pulumi.String("apm.service"),
 //					Type:         pulumi.String("UMODEL_METRICSET_QUERY"),
-//					EntityDomain: pulumi.String("ecs"),
-//					Metric:       pulumi.String("CPUUtilization"),
+//					EntityDomain: pulumi.String("apm"),
+//					Metric:       pulumi.String("request_count"),
+//					WindowSecs:   pulumi.Int(60),
+//					Aggregate:    pulumi.String("AVG"),
 //					LabelFilters: cms.AlertRuleV2QueryConfigLabelFilterArray{
 //						&cms.AlertRuleV2QueryConfigLabelFilterArgs{
 //							Operator: pulumi.String("="),
@@ -67,27 +83,25 @@ import (
 //							Name:     pulumi.String("env"),
 //						},
 //					},
-//					MetricSet: pulumi.String("acs_ecs_dashboard"),
+//					MetricSet: pulumi.String("apm.metric.apm.service"),
 //				},
-//				DisplayName: pulumi.String("regression-umodel-10"),
+//				DisplayName: pulumi.String(name),
 //				Enabled:     pulumi.Bool(true),
-//				NotifyConfig: &cms.AlertRuleV2NotifyConfigArgs{
-//					Type: pulumi.String("DIRECT_NOTIFY"),
-//					Channels: cms.AlertRuleV2NotifyConfigChannelArray{
-//						&cms.AlertRuleV2NotifyConfigChannelArgs{
-//							Type: pulumi.String("GROUP"),
-//							Identifiers: pulumi.StringArray{
-//								pulumi.String("regression-test"),
-//							},
-//						},
-//					},
-//				},
+//				Workspace:   defaultWorkspace.ID(),
 //				ConditionConfig: &cms.AlertRuleV2ConditionConfigArgs{
 //					Operator:     pulumi.String("GT"),
 //					Type:         pulumi.String("UMODEL_METRICSET_CONDITION"),
 //					Severity:     pulumi.String("CRITICAL"),
 //					DurationSecs: pulumi.Int(60),
 //					Threshold:    pulumi.Float64(90),
+//				},
+//				ObserveResourceConfig: &cms.AlertRuleV2ObserveResourceConfigArgs{
+//					RelationType: pulumi.String("ALL"),
+//					Resources:    pulumi.StringArray{},
+//				},
+//				RcaConfig: &cms.AlertRuleV2RcaConfigArgs{
+//					EnableRca:           pulumi.Bool(false),
+//					DigitalEmployeeName: pulumi.String("employee-a"),
 //				},
 //			})
 //			if err != nil {
@@ -158,7 +172,7 @@ type GetAlertRulesV2Args struct {
 	Ids []string `pulumi:"ids"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
-	// Workspace.
+	// Workspace. The example creates a rule in the referenced CloudMonitor workspace and queries it by ID.
 	Workspace *string `pulumi:"workspace"`
 }
 
@@ -184,12 +198,12 @@ type GetAlertRulesV2Result struct {
 	FilterUuidIn                       *string `pulumi:"filterUuidIn"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Alert Rule V2 IDs.
+	// (List) A list of Alert Rule V2 IDs.
 	Ids        []string `pulumi:"ids"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of Alert Rule V2 Entries. Each element contains the following attributes:
+	// A list of Alert Rule V2 Entries.
 	Rules []GetAlertRulesV2Rule `pulumi:"rules"`
-	// Workspace.
+	// (String) Workspace.
 	Workspace *string `pulumi:"workspace"`
 }
 
@@ -240,7 +254,7 @@ type GetAlertRulesV2OutputArgs struct {
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
-	// Workspace.
+	// Workspace. The example creates a rule in the referenced CloudMonitor workspace and queries it by ID.
 	Workspace pulumi.StringPtrInput `pulumi:"workspace"`
 }
 
@@ -340,7 +354,7 @@ func (o GetAlertRulesV2ResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertRulesV2Result) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Alert Rule V2 IDs.
+// (List) A list of Alert Rule V2 IDs.
 func (o GetAlertRulesV2ResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAlertRulesV2Result) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -349,12 +363,12 @@ func (o GetAlertRulesV2ResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAlertRulesV2Result) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of Alert Rule V2 Entries. Each element contains the following attributes:
+// A list of Alert Rule V2 Entries.
 func (o GetAlertRulesV2ResultOutput) Rules() GetAlertRulesV2RuleArrayOutput {
 	return o.ApplyT(func(v GetAlertRulesV2Result) []GetAlertRulesV2Rule { return v.Rules }).(GetAlertRulesV2RuleArrayOutput)
 }
 
-// Workspace.
+// (String) Workspace.
 func (o GetAlertRulesV2ResultOutput) Workspace() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAlertRulesV2Result) *string { return v.Workspace }).(pulumi.StringPtrOutput)
 }

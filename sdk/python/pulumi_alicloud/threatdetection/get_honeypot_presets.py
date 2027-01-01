@@ -82,7 +82,7 @@ class GetHoneypotPresetsResult:
     @pulumi.getter(name="honeypotImageName")
     def honeypot_image_name(self) -> Optional[_builtins.str]:
         """
-        Honeypot mirror name.
+        (String) Honeypot mirror name.
         """
         return pulumi.get(self, "honeypot_image_name")
 
@@ -98,7 +98,7 @@ class GetHoneypotPresetsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Honeypot Preset IDs.
+        (List) A list of Honeypot Preset IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -111,7 +111,7 @@ class GetHoneypotPresetsResult:
     @pulumi.getter(name="nodeId")
     def node_id(self) -> Optional[_builtins.str]:
         """
-        Unique id of management node.
+        (String) Unique id of management node.
         """
         return pulumi.get(self, "node_id")
 
@@ -139,7 +139,7 @@ class GetHoneypotPresetsResult:
     @pulumi.getter(name="presetName")
     def preset_name(self) -> Optional[_builtins.str]:
         """
-        Honeypot template custom name.
+        (String) Honeypot template custom name.
         """
         return pulumi.get(self, "preset_name")
 
@@ -147,7 +147,7 @@ class GetHoneypotPresetsResult:
     @pulumi.getter
     def presets(self) -> Sequence['outputs.GetHoneypotPresetsPresetResult']:
         """
-        A list of Honeypot Preset Entries. Each element contains the following attributes:
+        A list of Honeypot Preset Entries.
         """
         return pulumi.get(self, "presets")
 
@@ -188,7 +188,7 @@ def get_honeypot_presets(current_page: Optional[_builtins.int] = None,
     """
     This data source provides Threat Detection Honeypot Preset available to the user.
 
-    > **NOTE:** Available in 1.195.0+
+    > **NOTE:** Available since v1.195.0.
 
     ## Example Usage
 
@@ -199,15 +199,18 @@ def get_honeypot_presets(current_page: Optional[_builtins.int] = None,
     default = alicloud.threatdetection.get_honeypot_presets(ids=[default_alicloud_threat_detection_honeypot_preset["id"]],
         honeypot_image_name="shiro",
         node_id="example_value",
-        preset_name="apiapec_test")
+        preset_name="apiapec_example")
     pulumi.export("alicloudThreatDetectionHoneypotPresetExampleId", default.presets[0].id)
     ```
 
 
+    :param _builtins.int current_page: The current page number.
     :param _builtins.bool enable_details: Default to `false`. Set it to `true` can output more details about resource attributes.
     :param _builtins.str honeypot_image_name: Honeypot mirror name
     :param Sequence[_builtins.str] ids: A list of Honeypot Preset IDs.
+    :param _builtins.str lang: The language.
     :param _builtins.str node_id: Unique id of management node
+    :param _builtins.str node_name: The name of the management node.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str preset_name: Honeypot template custom name
     """
@@ -255,7 +258,7 @@ def get_honeypot_presets_output(current_page: pulumi.Input[Optional[_builtins.in
     """
     This data source provides Threat Detection Honeypot Preset available to the user.
 
-    > **NOTE:** Available in 1.195.0+
+    > **NOTE:** Available since v1.195.0.
 
     ## Example Usage
 
@@ -266,15 +269,18 @@ def get_honeypot_presets_output(current_page: pulumi.Input[Optional[_builtins.in
     default = alicloud.threatdetection.get_honeypot_presets(ids=[default_alicloud_threat_detection_honeypot_preset["id"]],
         honeypot_image_name="shiro",
         node_id="example_value",
-        preset_name="apiapec_test")
+        preset_name="apiapec_example")
     pulumi.export("alicloudThreatDetectionHoneypotPresetExampleId", default.presets[0].id)
     ```
 
 
+    :param _builtins.int current_page: The current page number.
     :param _builtins.bool enable_details: Default to `false`. Set it to `true` can output more details about resource attributes.
     :param _builtins.str honeypot_image_name: Honeypot mirror name
     :param Sequence[_builtins.str] ids: A list of Honeypot Preset IDs.
+    :param _builtins.str lang: The language.
     :param _builtins.str node_id: Unique id of management node
+    :param _builtins.str node_name: The name of the management node.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str preset_name: Honeypot template custom name
     """

@@ -65,7 +65,7 @@ namespace Pulumi.AliCloud.Arms
         /// <summary>
         /// Value Description:
         /// GrafanaWorkspaceEdition is standard, this parameter is invalid.
-        /// GrafanaWorkspaceEdition is personal_edition. This parameter is invalid. Default value: 1.
+        /// GrafanaWorkspaceEdition is personal_edition. This parameter is invalid. Default value: `1`.
         /// The value of GrafanaWorkspaceEdition is experts_edition. The values are respectively 10, 30, and 50. The default value is 10.
         /// The value of GrafanaWorkspaceEdition is advanced_edition. This parameter is invalid. The default value is 100.
         /// </summary>
@@ -82,14 +82,14 @@ namespace Pulumi.AliCloud.Arms
 
         /// <summary>
         /// Whether to automatically renew. Value range:
-        /// - true: Automatic renewal. Default value: true.
+        /// - true: Automatic renewal. Default value: `True`.
         /// - false: Do not renew automatically.
         /// </summary>
         [Output("autoRenew")]
         public Output<bool?> AutoRenew { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -113,7 +113,7 @@ namespace Pulumi.AliCloud.Arms
         /// <summary>
         /// The time of the instance package. Valid values:
         /// - PricingCycle is Month, indicating monthly payment. The value range is 1 to 9.
-        /// - PricingCycle is set to Year, indicating annual payment. The value range is 1 to 3. Default value: 1.
+        /// - PricingCycle is set to Year, indicating annual payment. The value range is 1 to 3. Default value: `1`.
         /// </summary>
         [Output("duration")]
         public Output<string?> Duration { get; private set; } = null!;
@@ -125,8 +125,8 @@ namespace Pulumi.AliCloud.Arms
         public Output<string?> GrafanaVersion { get; private set; } = null!;
 
         /// <summary>
-        /// The edition. **Valid values:**
-        /// - standard: ` Beta Edition(For internal testing only)  `
+        /// The edition. Valid values:
+        /// - standard: `Beta Edition(For internal testing only)`
         /// - personal_edition: Developer Edition
         /// - experts_edition: Pro Edition
         /// - advanced_edition: Advanced Edition
@@ -141,7 +141,7 @@ namespace Pulumi.AliCloud.Arms
         public Output<string> GrafanaWorkspaceName { get; private set; } = null!;
 
         /// <summary>
-        /// The password of the instance. It is 8 to 30 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be:()'~! @#$%^&amp; *-_+ =
+        /// The password of the instance. It is 8 to 30 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be: `( ) ' ~ ! @ # $ % ^ &amp; * - _ + =`.
         /// </summary>
         [Output("password")]
         public Output<string?> Password { get; private set; } = null!;
@@ -153,7 +153,7 @@ namespace Pulumi.AliCloud.Arms
         public Output<string?> PricingCycle { get; private set; } = null!;
 
         /// <summary>
-        /// The region ID of the resource
+        /// (String) The region ID of the resource
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
@@ -165,7 +165,7 @@ namespace Pulumi.AliCloud.Arms
         public Output<string> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -225,7 +225,7 @@ namespace Pulumi.AliCloud.Arms
         /// <summary>
         /// Value Description:
         /// GrafanaWorkspaceEdition is standard, this parameter is invalid.
-        /// GrafanaWorkspaceEdition is personal_edition. This parameter is invalid. Default value: 1.
+        /// GrafanaWorkspaceEdition is personal_edition. This parameter is invalid. Default value: `1`.
         /// The value of GrafanaWorkspaceEdition is experts_edition. The values are respectively 10, 30, and 50. The default value is 10.
         /// The value of GrafanaWorkspaceEdition is advanced_edition. This parameter is invalid. The default value is 100.
         /// </summary>
@@ -242,7 +242,7 @@ namespace Pulumi.AliCloud.Arms
 
         /// <summary>
         /// Whether to automatically renew. Value range:
-        /// - true: Automatic renewal. Default value: true.
+        /// - true: Automatic renewal. Default value: `True`.
         /// - false: Do not renew automatically.
         /// </summary>
         [Input("autoRenew")]
@@ -267,7 +267,7 @@ namespace Pulumi.AliCloud.Arms
         /// <summary>
         /// The time of the instance package. Valid values:
         /// - PricingCycle is Month, indicating monthly payment. The value range is 1 to 9.
-        /// - PricingCycle is set to Year, indicating annual payment. The value range is 1 to 3. Default value: 1.
+        /// - PricingCycle is set to Year, indicating annual payment. The value range is 1 to 3. Default value: `1`.
         /// </summary>
         [Input("duration")]
         public Input<string>? Duration { get; set; }
@@ -279,8 +279,8 @@ namespace Pulumi.AliCloud.Arms
         public Input<string>? GrafanaVersion { get; set; }
 
         /// <summary>
-        /// The edition. **Valid values:**
-        /// - standard: ` Beta Edition(For internal testing only)  `
+        /// The edition. Valid values:
+        /// - standard: `Beta Edition(For internal testing only)`
         /// - personal_edition: Developer Edition
         /// - experts_edition: Pro Edition
         /// - advanced_edition: Advanced Edition
@@ -295,7 +295,7 @@ namespace Pulumi.AliCloud.Arms
         public Input<string> GrafanaWorkspaceName { get; set; } = null!;
 
         /// <summary>
-        /// The password of the instance. It is 8 to 30 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be:()'~! @#$%^&amp; *-_+ =
+        /// The password of the instance. It is 8 to 30 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be: `( ) ' ~ ! @ # $ % ^ &amp; * - _ + =`.
         /// </summary>
         [Input("password")]
         public Input<string>? Password { get; set; }
@@ -335,7 +335,7 @@ namespace Pulumi.AliCloud.Arms
         /// <summary>
         /// Value Description:
         /// GrafanaWorkspaceEdition is standard, this parameter is invalid.
-        /// GrafanaWorkspaceEdition is personal_edition. This parameter is invalid. Default value: 1.
+        /// GrafanaWorkspaceEdition is personal_edition. This parameter is invalid. Default value: `1`.
         /// The value of GrafanaWorkspaceEdition is experts_edition. The values are respectively 10, 30, and 50. The default value is 10.
         /// The value of GrafanaWorkspaceEdition is advanced_edition. This parameter is invalid. The default value is 100.
         /// </summary>
@@ -352,14 +352,14 @@ namespace Pulumi.AliCloud.Arms
 
         /// <summary>
         /// Whether to automatically renew. Value range:
-        /// - true: Automatic renewal. Default value: true.
+        /// - true: Automatic renewal. Default value: `True`.
         /// - false: Do not renew automatically.
         /// </summary>
         [Input("autoRenew")]
         public Input<bool>? AutoRenew { get; set; }
 
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -383,7 +383,7 @@ namespace Pulumi.AliCloud.Arms
         /// <summary>
         /// The time of the instance package. Valid values:
         /// - PricingCycle is Month, indicating monthly payment. The value range is 1 to 9.
-        /// - PricingCycle is set to Year, indicating annual payment. The value range is 1 to 3. Default value: 1.
+        /// - PricingCycle is set to Year, indicating annual payment. The value range is 1 to 3. Default value: `1`.
         /// </summary>
         [Input("duration")]
         public Input<string>? Duration { get; set; }
@@ -395,8 +395,8 @@ namespace Pulumi.AliCloud.Arms
         public Input<string>? GrafanaVersion { get; set; }
 
         /// <summary>
-        /// The edition. **Valid values:**
-        /// - standard: ` Beta Edition(For internal testing only)  `
+        /// The edition. Valid values:
+        /// - standard: `Beta Edition(For internal testing only)`
         /// - personal_edition: Developer Edition
         /// - experts_edition: Pro Edition
         /// - advanced_edition: Advanced Edition
@@ -411,7 +411,7 @@ namespace Pulumi.AliCloud.Arms
         public Input<string>? GrafanaWorkspaceName { get; set; }
 
         /// <summary>
-        /// The password of the instance. It is 8 to 30 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be:()'~! @#$%^&amp; *-_+ =
+        /// The password of the instance. It is 8 to 30 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be: `( ) ' ~ ! @ # $ % ^ &amp; * - _ + =`.
         /// </summary>
         [Input("password")]
         public Input<string>? Password { get; set; }
@@ -423,7 +423,7 @@ namespace Pulumi.AliCloud.Arms
         public Input<string>? PricingCycle { get; set; }
 
         /// <summary>
-        /// The region ID of the resource
+        /// (String) The region ID of the resource
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
@@ -435,7 +435,7 @@ namespace Pulumi.AliCloud.Arms
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

@@ -91,19 +91,37 @@ import (
 type Service struct {
 	pulumi.CustomResourceState
 
-	// Creation time of the service
+	// (String) Creation time of the service
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
-	// Whether to enter the development mode.
+	// Specifies whether to enter development mode. Valid values: `true`, `false`.
 	Develop pulumi.StringPtrOutput `pulumi:"develop"`
-	// The region ID of the resource
+	// (String) The region ID of the resource
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
-	// Service configuration information. Please refer to https://www.alibabacloud.com/help/en/pai/user-guide/parameters-of-model-services
+	// Service configuration information, as a JSON string. Please refer to [Parameters of Model Services](https://www.alibabacloud.com/help/en/pai/user-guide/parameters-of-model-services). Key fields include:
 	ServiceConfig pulumi.StringOutput `pulumi:"serviceConfig"`
-	// Service Current Status.
+	// (String, Available since v2.1.0) Unique Service ID
+	ServiceUid pulumi.StringOutput `pulumi:"serviceUid"`
+	// The service status. Supported values:
+	// - `Creating`: Creating.
+	// - `Deploying`: Waiting for deployment to complete.
+	// - `Stopped`: Stopped.
+	// - `Failed`: Deployment failed.
+	// - `Stopping`: Stopping.
+	// - `Updating`: Updating; the instance is updated.
+	// - `HotUpdate`: Hot updating; the instance is not updated.
+	// - `Waiting`: Waiting for the instance to start.
+	// - `DeleteFailed`: Deletion failed.
+	// - `Starting`: Starting.
+	// - `Running`: Running.
+	// - `Scaling`: Scaling.
+	// - `Deleting`: Deleting.
+	// - `Pending`: Waiting for processing.
+	//
+	// > **NOTE:** When `status` is updated, `Running` starts the service and `Stopped` stops the service.
 	Status pulumi.StringOutput `pulumi:"status"`
-	// The tag of the resource.
+	// The custom label.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
-	// Workspace id
+	// The workspace ID.
 	WorkspaceId pulumi.StringPtrOutput `pulumi:"workspaceId"`
 }
 
@@ -140,36 +158,72 @@ func GetService(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Service resources.
 type serviceState struct {
-	// Creation time of the service
+	// (String) Creation time of the service
 	CreateTime *string `pulumi:"createTime"`
-	// Whether to enter the development mode.
+	// Specifies whether to enter development mode. Valid values: `true`, `false`.
 	Develop *string `pulumi:"develop"`
-	// The region ID of the resource
+	// (String) The region ID of the resource
 	RegionId *string `pulumi:"regionId"`
-	// Service configuration information. Please refer to https://www.alibabacloud.com/help/en/pai/user-guide/parameters-of-model-services
+	// Service configuration information, as a JSON string. Please refer to [Parameters of Model Services](https://www.alibabacloud.com/help/en/pai/user-guide/parameters-of-model-services). Key fields include:
 	ServiceConfig *string `pulumi:"serviceConfig"`
-	// Service Current Status.
+	// (String, Available since v2.1.0) Unique Service ID
+	ServiceUid *string `pulumi:"serviceUid"`
+	// The service status. Supported values:
+	// - `Creating`: Creating.
+	// - `Deploying`: Waiting for deployment to complete.
+	// - `Stopped`: Stopped.
+	// - `Failed`: Deployment failed.
+	// - `Stopping`: Stopping.
+	// - `Updating`: Updating; the instance is updated.
+	// - `HotUpdate`: Hot updating; the instance is not updated.
+	// - `Waiting`: Waiting for the instance to start.
+	// - `DeleteFailed`: Deletion failed.
+	// - `Starting`: Starting.
+	// - `Running`: Running.
+	// - `Scaling`: Scaling.
+	// - `Deleting`: Deleting.
+	// - `Pending`: Waiting for processing.
+	//
+	// > **NOTE:** When `status` is updated, `Running` starts the service and `Stopped` stops the service.
 	Status *string `pulumi:"status"`
-	// The tag of the resource.
+	// The custom label.
 	Tags map[string]string `pulumi:"tags"`
-	// Workspace id
+	// The workspace ID.
 	WorkspaceId *string `pulumi:"workspaceId"`
 }
 
 type ServiceState struct {
-	// Creation time of the service
+	// (String) Creation time of the service
 	CreateTime pulumi.StringPtrInput
-	// Whether to enter the development mode.
+	// Specifies whether to enter development mode. Valid values: `true`, `false`.
 	Develop pulumi.StringPtrInput
-	// The region ID of the resource
+	// (String) The region ID of the resource
 	RegionId pulumi.StringPtrInput
-	// Service configuration information. Please refer to https://www.alibabacloud.com/help/en/pai/user-guide/parameters-of-model-services
+	// Service configuration information, as a JSON string. Please refer to [Parameters of Model Services](https://www.alibabacloud.com/help/en/pai/user-guide/parameters-of-model-services). Key fields include:
 	ServiceConfig pulumi.StringPtrInput
-	// Service Current Status.
+	// (String, Available since v2.1.0) Unique Service ID
+	ServiceUid pulumi.StringPtrInput
+	// The service status. Supported values:
+	// - `Creating`: Creating.
+	// - `Deploying`: Waiting for deployment to complete.
+	// - `Stopped`: Stopped.
+	// - `Failed`: Deployment failed.
+	// - `Stopping`: Stopping.
+	// - `Updating`: Updating; the instance is updated.
+	// - `HotUpdate`: Hot updating; the instance is not updated.
+	// - `Waiting`: Waiting for the instance to start.
+	// - `DeleteFailed`: Deletion failed.
+	// - `Starting`: Starting.
+	// - `Running`: Running.
+	// - `Scaling`: Scaling.
+	// - `Deleting`: Deleting.
+	// - `Pending`: Waiting for processing.
+	//
+	// > **NOTE:** When `status` is updated, `Running` starts the service and `Stopped` stops the service.
 	Status pulumi.StringPtrInput
-	// The tag of the resource.
+	// The custom label.
 	Tags pulumi.StringMapInput
-	// Workspace id
+	// The workspace ID.
 	WorkspaceId pulumi.StringPtrInput
 }
 
@@ -184,29 +238,61 @@ func ServiceExists(ctx *pulumi.Context,
 }
 
 type serviceArgs struct {
-	// Whether to enter the development mode.
+	// Specifies whether to enter development mode. Valid values: `true`, `false`.
 	Develop *string `pulumi:"develop"`
-	// Service configuration information. Please refer to https://www.alibabacloud.com/help/en/pai/user-guide/parameters-of-model-services
+	// Service configuration information, as a JSON string. Please refer to [Parameters of Model Services](https://www.alibabacloud.com/help/en/pai/user-guide/parameters-of-model-services). Key fields include:
 	ServiceConfig string `pulumi:"serviceConfig"`
-	// Service Current Status.
+	// The service status. Supported values:
+	// - `Creating`: Creating.
+	// - `Deploying`: Waiting for deployment to complete.
+	// - `Stopped`: Stopped.
+	// - `Failed`: Deployment failed.
+	// - `Stopping`: Stopping.
+	// - `Updating`: Updating; the instance is updated.
+	// - `HotUpdate`: Hot updating; the instance is not updated.
+	// - `Waiting`: Waiting for the instance to start.
+	// - `DeleteFailed`: Deletion failed.
+	// - `Starting`: Starting.
+	// - `Running`: Running.
+	// - `Scaling`: Scaling.
+	// - `Deleting`: Deleting.
+	// - `Pending`: Waiting for processing.
+	//
+	// > **NOTE:** When `status` is updated, `Running` starts the service and `Stopped` stops the service.
 	Status *string `pulumi:"status"`
-	// The tag of the resource.
+	// The custom label.
 	Tags map[string]string `pulumi:"tags"`
-	// Workspace id
+	// The workspace ID.
 	WorkspaceId *string `pulumi:"workspaceId"`
 }
 
 // The set of arguments for constructing a Service resource.
 type ServiceArgs struct {
-	// Whether to enter the development mode.
+	// Specifies whether to enter development mode. Valid values: `true`, `false`.
 	Develop pulumi.StringPtrInput
-	// Service configuration information. Please refer to https://www.alibabacloud.com/help/en/pai/user-guide/parameters-of-model-services
+	// Service configuration information, as a JSON string. Please refer to [Parameters of Model Services](https://www.alibabacloud.com/help/en/pai/user-guide/parameters-of-model-services). Key fields include:
 	ServiceConfig pulumi.StringInput
-	// Service Current Status.
+	// The service status. Supported values:
+	// - `Creating`: Creating.
+	// - `Deploying`: Waiting for deployment to complete.
+	// - `Stopped`: Stopped.
+	// - `Failed`: Deployment failed.
+	// - `Stopping`: Stopping.
+	// - `Updating`: Updating; the instance is updated.
+	// - `HotUpdate`: Hot updating; the instance is not updated.
+	// - `Waiting`: Waiting for the instance to start.
+	// - `DeleteFailed`: Deletion failed.
+	// - `Starting`: Starting.
+	// - `Running`: Running.
+	// - `Scaling`: Scaling.
+	// - `Deleting`: Deleting.
+	// - `Pending`: Waiting for processing.
+	//
+	// > **NOTE:** When `status` is updated, `Running` starts the service and `Stopped` stops the service.
 	Status pulumi.StringPtrInput
-	// The tag of the resource.
+	// The custom label.
 	Tags pulumi.StringMapInput
-	// Workspace id
+	// The workspace ID.
 	WorkspaceId pulumi.StringPtrInput
 }
 
@@ -297,37 +383,58 @@ func (o ServiceOutput) ToServiceOutputWithContext(ctx context.Context) ServiceOu
 	return o
 }
 
-// Creation time of the service
+// (String) Creation time of the service
 func (o ServiceOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Service) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// Whether to enter the development mode.
+// Specifies whether to enter development mode. Valid values: `true`, `false`.
 func (o ServiceOutput) Develop() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Service) pulumi.StringPtrOutput { return v.Develop }).(pulumi.StringPtrOutput)
 }
 
-// The region ID of the resource
+// (String) The region ID of the resource
 func (o ServiceOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Service) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }
 
-// Service configuration information. Please refer to https://www.alibabacloud.com/help/en/pai/user-guide/parameters-of-model-services
+// Service configuration information, as a JSON string. Please refer to [Parameters of Model Services](https://www.alibabacloud.com/help/en/pai/user-guide/parameters-of-model-services). Key fields include:
 func (o ServiceOutput) ServiceConfig() pulumi.StringOutput {
 	return o.ApplyT(func(v *Service) pulumi.StringOutput { return v.ServiceConfig }).(pulumi.StringOutput)
 }
 
-// Service Current Status.
+// (String, Available since v2.1.0) Unique Service ID
+func (o ServiceOutput) ServiceUid() pulumi.StringOutput {
+	return o.ApplyT(func(v *Service) pulumi.StringOutput { return v.ServiceUid }).(pulumi.StringOutput)
+}
+
+// The service status. Supported values:
+// - `Creating`: Creating.
+// - `Deploying`: Waiting for deployment to complete.
+// - `Stopped`: Stopped.
+// - `Failed`: Deployment failed.
+// - `Stopping`: Stopping.
+// - `Updating`: Updating; the instance is updated.
+// - `HotUpdate`: Hot updating; the instance is not updated.
+// - `Waiting`: Waiting for the instance to start.
+// - `DeleteFailed`: Deletion failed.
+// - `Starting`: Starting.
+// - `Running`: Running.
+// - `Scaling`: Scaling.
+// - `Deleting`: Deleting.
+// - `Pending`: Waiting for processing.
+//
+// > **NOTE:** When `status` is updated, `Running` starts the service and `Stopped` stops the service.
 func (o ServiceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Service) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
 
-// The tag of the resource.
+// The custom label.
 func (o ServiceOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *Service) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// Workspace id
+// The workspace ID.
 func (o ServiceOutput) WorkspaceId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Service) pulumi.StringPtrOutput { return v.WorkspaceId }).(pulumi.StringPtrOutput)
 }

@@ -90,7 +90,7 @@ namespace Pulumi.AliCloud.Ga
         public Output<string> IspType { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the Basic Ip Set instance.
+        /// (String) The status of the Basic Ip Set instance.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -198,7 +198,7 @@ namespace Pulumi.AliCloud.Ga
         public Input<string>? IspType { get; set; }
 
         /// <summary>
-        /// The status of the Basic Ip Set instance.
+        /// (String) The status of the Basic Ip Set instance.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

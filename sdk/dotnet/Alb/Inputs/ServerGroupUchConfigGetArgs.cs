@@ -13,7 +13,7 @@ namespace Pulumi.AliCloud.Alb.Inputs
     public sealed class ServerGroupUchConfigGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The parameter type. Only QueryString can be filled.
+        /// The parameter type. Only QueryString can be filled. Valid values: `QueryString`.
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }

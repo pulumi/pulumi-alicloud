@@ -50,7 +50,7 @@ export function getParameterGroups(args?: GetParameterGroupsArgs, opts?: pulumi.
  */
 export interface GetParameterGroupsArgs {
     /**
-     * The type of the database engine. Only `MySQL` is supported.
+     * The type of the database engine. Only `MySQL` is supported. Valid values: `MySQL`.
      */
     dbType?: string;
     /**
@@ -76,15 +76,15 @@ export interface GetParameterGroupsArgs {
  */
 export interface GetParameterGroupsResult {
     /**
-     * The type of the database engine.
+     * (String) The type of the database engine.
      */
     readonly dbType?: string;
     /**
-     * The version number of the database engine.
+     * (String) The version number of the database engine.
      */
     readonly dbVersion?: string;
     /**
-     * A list of PolarDB Parameter Groups. Each element contains the following attributes:
+     * A list of PolarDB Parameter Groups.
      */
     readonly groups: outputs.polardb.GetParameterGroupsGroup[];
     /**
@@ -94,7 +94,7 @@ export interface GetParameterGroupsResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of Parameter Group names.
+     * (List) A list of Parameter Group names.
      */
     readonly names: string[];
     readonly outputFile?: string;
@@ -143,7 +143,7 @@ export function getParameterGroupsOutput(args?: GetParameterGroupsOutputArgs, op
  */
 export interface GetParameterGroupsOutputArgs {
     /**
-     * The type of the database engine. Only `MySQL` is supported.
+     * The type of the database engine. Only `MySQL` is supported. Valid values: `MySQL`.
      */
     dbType?: pulumi.Input<string | undefined>;
     /**

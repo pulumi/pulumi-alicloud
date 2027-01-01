@@ -291,15 +291,15 @@ class _AutoSnapshotPolicyState:
         :param pulumi.Input[_builtins.int] copied_snapshots_retention_days: The retention period of the snapshot copy in the destination region. Unit: days. Valid values:
                - `-1`: The snapshot copy is retained until it is deleted.
         :param pulumi.Input['AutoSnapshotPolicyCopyEncryptionConfigurationArgs'] copy_encryption_configuration: The encryption parameters for cross-region snapshot replication. See `copy_encryption_configuration` below.
-        :param pulumi.Input[_builtins.str] create_time: (Available since v1.236.0) The time when the automatic snapshot policy was created. The time follows the ISO 8601 standard in the yyyy-MM-ddThh:mm:ssZ format. The time is displayed in UTC.
+        :param pulumi.Input[_builtins.str] create_time: (String, Available since v1.236.0) The time when the automatic snapshot policy was created. The time follows the ISO 8601 standard in the yyyy-MM-ddThh:mm:ssZ format. The time is displayed in UTC.
         :param pulumi.Input[_builtins.bool] enable_cross_region_copy: Specifies whether to enable cross-region replication for snapshots. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.str] name: . Field `name` has been deprecated from provider version 1.236.0. New field `auto_snapshot_policy_name` instead.
-        :param pulumi.Input[_builtins.str] region_id: (Available since v1.236.0) The region ID of the automatic snapshot policy.
+        :param pulumi.Input[_builtins.str] region_id: (String, Available since v1.236.0) The region ID of the automatic snapshot policy.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] repeat_weekdays: The days of the week on which to create automatic snapshots. Valid values: `1` to `7`, which correspond to the days of the week. For example, `1` indicates Monday. One or more days can be specified.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group. If this parameter is specified to query resources, up to 1,000 resources that belong to the specified resource group can be displayed in the response.
         :param pulumi.Input[_builtins.int] retention_days: The retention period of the automatic snapshots. Unit: days. Valid values:
                - `-1`: Automatic snapshots are retained until they are deleted.
-        :param pulumi.Input[_builtins.str] status: The status of the automatic snapshot policy.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the automatic snapshot policy.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] target_copy_regions: The destination region to which to copy the snapshot. You can specify only a single destination region.
         :param pulumi.Input[Sequence[pulumi.Input['AutoSnapshotPolicyTargetTagArgs']]] target_tags: The tags used to associate the automatic snapshot policy with ECS instances. This parameter takes effect only when `association_type` is set to `AssociatedWithInstanceTag`. See `target_tags` below.
@@ -404,7 +404,7 @@ class _AutoSnapshotPolicyState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.236.0) The time when the automatic snapshot policy was created. The time follows the ISO 8601 standard in the yyyy-MM-ddThh:mm:ssZ format. The time is displayed in UTC.
+        (String, Available since v1.236.0) The time when the automatic snapshot policy was created. The time follows the ISO 8601 standard in the yyyy-MM-ddThh:mm:ssZ format. The time is displayed in UTC.
         """
         return pulumi.get(self, "create_time")
 
@@ -441,7 +441,7 @@ class _AutoSnapshotPolicyState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.236.0) The region ID of the automatic snapshot policy.
+        (String, Available since v1.236.0) The region ID of the automatic snapshot policy.
         """
         return pulumi.get(self, "region_id")
 
@@ -490,7 +490,7 @@ class _AutoSnapshotPolicyState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the automatic snapshot policy.
+        (String) The status of the automatic snapshot policy.
         """
         return pulumi.get(self, "status")
 
@@ -790,15 +790,15 @@ class AutoSnapshotPolicy(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] copied_snapshots_retention_days: The retention period of the snapshot copy in the destination region. Unit: days. Valid values:
                - `-1`: The snapshot copy is retained until it is deleted.
         :param pulumi.Input[Union['AutoSnapshotPolicyCopyEncryptionConfigurationArgs', 'AutoSnapshotPolicyCopyEncryptionConfigurationArgsDict', 'outputs.AutoSnapshotPolicyCopyEncryptionConfiguration']] copy_encryption_configuration: The encryption parameters for cross-region snapshot replication. See `copy_encryption_configuration` below.
-        :param pulumi.Input[_builtins.str] create_time: (Available since v1.236.0) The time when the automatic snapshot policy was created. The time follows the ISO 8601 standard in the yyyy-MM-ddThh:mm:ssZ format. The time is displayed in UTC.
+        :param pulumi.Input[_builtins.str] create_time: (String, Available since v1.236.0) The time when the automatic snapshot policy was created. The time follows the ISO 8601 standard in the yyyy-MM-ddThh:mm:ssZ format. The time is displayed in UTC.
         :param pulumi.Input[_builtins.bool] enable_cross_region_copy: Specifies whether to enable cross-region replication for snapshots. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.str] name: . Field `name` has been deprecated from provider version 1.236.0. New field `auto_snapshot_policy_name` instead.
-        :param pulumi.Input[_builtins.str] region_id: (Available since v1.236.0) The region ID of the automatic snapshot policy.
+        :param pulumi.Input[_builtins.str] region_id: (String, Available since v1.236.0) The region ID of the automatic snapshot policy.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] repeat_weekdays: The days of the week on which to create automatic snapshots. Valid values: `1` to `7`, which correspond to the days of the week. For example, `1` indicates Monday. One or more days can be specified.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group. If this parameter is specified to query resources, up to 1,000 resources that belong to the specified resource group can be displayed in the response.
         :param pulumi.Input[_builtins.int] retention_days: The retention period of the automatic snapshots. Unit: days. Valid values:
                - `-1`: Automatic snapshots are retained until they are deleted.
-        :param pulumi.Input[_builtins.str] status: The status of the automatic snapshot policy.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the automatic snapshot policy.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] target_copy_regions: The destination region to which to copy the snapshot. You can specify only a single destination region.
         :param pulumi.Input[Sequence[pulumi.Input[Union['AutoSnapshotPolicyTargetTagArgs', 'AutoSnapshotPolicyTargetTagArgsDict', 'outputs.AutoSnapshotPolicyTargetTag']]]] target_tags: The tags used to associate the automatic snapshot policy with ECS instances. This parameter takes effect only when `association_type` is set to `AssociatedWithInstanceTag`. See `target_tags` below.
@@ -911,7 +911,7 @@ class AutoSnapshotPolicy(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.236.0) The time when the automatic snapshot policy was created. The time follows the ISO 8601 standard in the yyyy-MM-ddThh:mm:ssZ format. The time is displayed in UTC.
+        (String, Available since v1.236.0) The time when the automatic snapshot policy was created. The time follows the ISO 8601 standard in the yyyy-MM-ddThh:mm:ssZ format. The time is displayed in UTC.
         """
         return pulumi.get(self, "create_time")
 
@@ -936,7 +936,7 @@ class AutoSnapshotPolicy(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.236.0) The region ID of the automatic snapshot policy.
+        (String, Available since v1.236.0) The region ID of the automatic snapshot policy.
         """
         return pulumi.get(self, "region_id")
 
@@ -969,7 +969,7 @@ class AutoSnapshotPolicy(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the automatic snapshot policy.
+        (String) The status of the automatic snapshot policy.
         """
         return pulumi.get(self, "status")
 

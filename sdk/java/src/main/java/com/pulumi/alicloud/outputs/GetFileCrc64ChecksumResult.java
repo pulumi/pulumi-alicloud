@@ -13,7 +13,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetFileCrc64ChecksumResult {
     /**
-     * @return the file checksum of crc64.
+     * @return (String) the file checksum of crc64.
      * 
      */
     private String checksum;
@@ -27,7 +27,7 @@ public final class GetFileCrc64ChecksumResult {
 
     private GetFileCrc64ChecksumResult() {}
     /**
-     * @return the file checksum of crc64.
+     * @return (String) the file checksum of crc64.
      * 
      */
     public String checksum() {

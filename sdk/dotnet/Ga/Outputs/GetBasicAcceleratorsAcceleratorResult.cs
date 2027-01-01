@@ -21,11 +21,11 @@ namespace Pulumi.AliCloud.Ga.Outputs
         /// </summary>
         public readonly string BandwidthBillingType;
         /// <summary>
-        /// The id of the Global Accelerator Basic Accelerator instance.
+        /// (String) The id of the Global Accelerator Basic Accelerator instance.
         /// </summary>
         public readonly string BasicAcceleratorId;
         /// <summary>
-        /// The name of the Global Accelerator Basic Accelerator instance.
+        /// (String) The name of the Global Accelerator Basic Accelerator instance.
         /// </summary>
         public readonly string BasicAcceleratorName;
         /// <summary>
@@ -33,43 +33,43 @@ namespace Pulumi.AliCloud.Ga.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetBasicAcceleratorsAcceleratorBasicBandwidthPackageResult> BasicBandwidthPackages;
         /// <summary>
-        /// The ID of the endpoint group that is associated with the Global Accelerator Basic Accelerator instance.
+        /// (String) The ID of the endpoint group that is associated with the Global Accelerator Basic Accelerator instance.
         /// </summary>
         public readonly string BasicEndpointGroupId;
         /// <summary>
-        /// The ID of the acceleration region.
+        /// (String) The ID of the acceleration region.
         /// </summary>
         public readonly string BasicIpSetId;
         /// <summary>
-        /// The timestamp that indicates when the Global Accelerator Basic Accelerator instance was created.
+        /// (Int) The timestamp that indicates when the Global Accelerator Basic Accelerator instance was created.
         /// </summary>
         public readonly int CreateTime;
         /// <summary>
-        /// The details about the cross-region acceleration bandwidth plan that is associated with the Global Accelerator Basic Accelerator instance. **NOTE:** This array is returned only for Global Accelerator Basic Accelerator instances that are created on the International site.
+        /// The details about the cross-region acceleration bandwidth plan that is associated with the Global Accelerator Basic Accelerator instance.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetBasicAcceleratorsAcceleratorCrossDomainBandwidthPackageResult> CrossDomainBandwidthPackages;
         /// <summary>
-        /// The description of the Global Accelerator Basic Accelerator instance.
+        /// (String) The description of the Global Accelerator Basic Accelerator instance.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The timestamp that indicates when the Global Accelerator Basic Accelerator instance was expired.
+        /// (Int) The timestamp that indicates when the Global Accelerator Basic Accelerator instance was expired.
         /// </summary>
         public readonly int ExpiredTime;
         /// <summary>
-        /// The id of the Global Accelerator Basic Accelerator.
+        /// (String) The id of the Global Accelerator Basic Accelerator.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The billing method of the Global Accelerator Basic Accelerator instance.
+        /// (String) The billing method of the Global Accelerator Basic Accelerator instance.
         /// </summary>
         public readonly string InstanceChargeType;
         /// <summary>
-        /// The ID of the region where the Global Accelerator Basic Accelerator instance is deployed.
+        /// (String) The ID of the region where the Global Accelerator Basic Accelerator instance is deployed.
         /// </summary>
         public readonly string RegionId;
         /// <summary>
-        /// The status of the Global Accelerator Basic Accelerator instance. Valid Value: `Init`, `Active`, `Configuring`, `Binding`, `Unbinding`, `Deleting`, `finacialLocked`.
+        /// The status of the Global Accelerator Basic Accelerator instance. Valid Value: `Init`, `Active`, `Configuring`, `Binding`, `Unbinding`, `Deleting`, `finacialLocked`. Valid values: `Init`, `Active`, `Configuring`, `Binding`, `Unbinding`, `Deleting`, `finacialLocked`.
         /// </summary>
         public readonly string Status;
 

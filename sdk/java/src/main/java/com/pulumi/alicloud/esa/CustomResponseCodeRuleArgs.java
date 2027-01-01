@@ -69,20 +69,14 @@ public final class CustomResponseCodeRuleArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * Specifies whether to enable the rule. Valid values: You do not need to set this parameter when you add global configurations. Valid values:
-     * 
-     * - on
-     * - off
+     * Specifies whether to enable the rule. You do not need to set this parameter when you add global configurations. Valid values:
      * 
      */
     @Import(name="ruleEnable")
     private @Nullable Output<String> ruleEnable;
 
     /**
-     * @return Specifies whether to enable the rule. Valid values: You do not need to set this parameter when you add global configurations. Valid values:
-     * 
-     * - on
-     * - off
+     * @return Specifies whether to enable the rule. You do not need to set this parameter when you add global configurations. Valid values:
      * 
      */
     public Optional<Output<String>> ruleEnable() {
@@ -250,10 +244,7 @@ public final class CustomResponseCodeRuleArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param ruleEnable Specifies whether to enable the rule. Valid values: You do not need to set this parameter when you add global configurations. Valid values:
-         * 
-         * - on
-         * - off
+         * @param ruleEnable Specifies whether to enable the rule. You do not need to set this parameter when you add global configurations. Valid values:
          * 
          * @return builder
          * 
@@ -264,10 +255,7 @@ public final class CustomResponseCodeRuleArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param ruleEnable Specifies whether to enable the rule. Valid values: You do not need to set this parameter when you add global configurations. Valid values:
-         * 
-         * - on
-         * - off
+         * @param ruleEnable Specifies whether to enable the rule. You do not need to set this parameter when you add global configurations. Valid values:
          * 
          * @return builder
          * 

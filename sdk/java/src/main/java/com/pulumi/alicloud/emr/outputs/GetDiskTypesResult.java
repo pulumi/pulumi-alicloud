@@ -22,7 +22,7 @@ public final class GetDiskTypesResult {
      */
     private String id;
     /**
-     * @return A list of data disk and system disk type IDs.
+     * @return (List) A list of data disk and system disk type IDs.
      * 
      */
     private List<String> ids;
@@ -30,7 +30,7 @@ public final class GetDiskTypesResult {
     private String instanceType;
     private @Nullable String outputFile;
     /**
-     * @return A list of emr instance types. Each element contains the following attributes:
+     * @return A list of emr instance types.
      * 
      */
     private List<GetDiskTypesType> types;
@@ -51,7 +51,7 @@ public final class GetDiskTypesResult {
         return this.id;
     }
     /**
-     * @return A list of data disk and system disk type IDs.
+     * @return (List) A list of data disk and system disk type IDs.
      * 
      */
     public List<String> ids() {
@@ -67,7 +67,7 @@ public final class GetDiskTypesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of emr instance types. Each element contains the following attributes:
+     * @return A list of emr instance types.
      * 
      */
     public List<GetDiskTypesType> types() {

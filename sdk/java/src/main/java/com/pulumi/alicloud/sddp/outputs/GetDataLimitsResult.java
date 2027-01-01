@@ -21,18 +21,18 @@ public final class GetDataLimitsResult {
     private String id;
     private List<String> ids;
     /**
-     * @return A list of Sddp Data Limits. Each element contains the following attributes:
+     * @return A list of Sddp Data Limits.
      * 
      */
     private List<GetDataLimitsLimit> limits;
     private @Nullable String outputFile;
     /**
-     * @return The ID of the data asset.
+     * @return (String) The ID of the data asset.
      * 
      */
     private @Nullable String parentId;
     /**
-     * @return The type of the service to which the data asset belongs.
+     * @return (String) The type of the service to which the data asset belongs.
      * 
      */
     private @Nullable String resourceType;
@@ -49,7 +49,7 @@ public final class GetDataLimitsResult {
         return this.ids;
     }
     /**
-     * @return A list of Sddp Data Limits. Each element contains the following attributes:
+     * @return A list of Sddp Data Limits.
      * 
      */
     public List<GetDataLimitsLimit> limits() {
@@ -59,14 +59,14 @@ public final class GetDataLimitsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The ID of the data asset.
+     * @return (String) The ID of the data asset.
      * 
      */
     public Optional<String> parentId() {
         return Optional.ofNullable(this.parentId);
     }
     /**
-     * @return The type of the service to which the data asset belongs.
+     * @return (String) The type of the service to which the data asset belongs.
      * 
      */
     public Optional<String> resourceType() {

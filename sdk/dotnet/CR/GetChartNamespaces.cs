@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.CR
         /// <summary>
         /// This data source provides the Cr Chart Namespaces of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.149.0+.
+        /// &gt; **NOTE:** Available since v1.149.0+.
         /// </summary>
         public static Task<GetChartNamespacesResult> InvokeAsync(GetChartNamespacesArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetChartNamespacesResult>("alicloud:cr/getChartNamespaces:getChartNamespaces", args ?? new GetChartNamespacesArgs(), options.WithDefaults());
@@ -22,7 +22,7 @@ namespace Pulumi.AliCloud.CR
         /// <summary>
         /// This data source provides the Cr Chart Namespaces of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.149.0+.
+        /// &gt; **NOTE:** Available since v1.149.0+.
         /// </summary>
         public static Output<GetChartNamespacesResult> Invoke(GetChartNamespacesInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetChartNamespacesResult>("alicloud:cr/getChartNamespaces:getChartNamespaces", args ?? new GetChartNamespacesInvokeArgs(), options.WithDefaults());
@@ -30,7 +30,7 @@ namespace Pulumi.AliCloud.CR
         /// <summary>
         /// This data source provides the Cr Chart Namespaces of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.149.0+.
+        /// &gt; **NOTE:** Available since v1.149.0+.
         /// </summary>
         public static Output<GetChartNamespacesResult> Invoke(GetChartNamespacesInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetChartNamespacesResult>("alicloud:cr/getChartNamespaces:getChartNamespaces", args ?? new GetChartNamespacesInvokeArgs(), options.WithDefaults());
@@ -43,7 +43,7 @@ namespace Pulumi.AliCloud.CR
         private List<string>? _ids;
 
         /// <summary>
-        /// A list of matched Container Registry Enterprise Edition namespaces.
+        /// A list of Chart Namespace IDs.
         /// </summary>
         public List<string> Ids
         {
@@ -81,7 +81,7 @@ namespace Pulumi.AliCloud.CR
         private InputList<string>? _ids;
 
         /// <summary>
-        /// A list of matched Container Registry Enterprise Edition namespaces.
+        /// A list of Chart Namespace IDs.
         /// </summary>
         public InputList<string> Ids
         {
@@ -121,10 +121,22 @@ namespace Pulumi.AliCloud.CR
         /// The provider-assigned unique ID for this managed resource.
         /// </summary>
         public readonly string Id;
+        /// <summary>
+        /// (List) A list of matched Container Registry Enterprise Edition namespaces.
+        /// </summary>
         public readonly ImmutableArray<string> Ids;
+        /// <summary>
+        /// (String) The ID of the namespace.
+        /// </summary>
         public readonly string InstanceId;
         public readonly string? NameRegex;
+        /// <summary>
+        /// (List) A list of namespace names.
+        /// </summary>
         public readonly ImmutableArray<string> Names;
+        /// <summary>
+        /// A list of Cr Chart Namespaces.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetChartNamespacesNamespaceResult> Namespaces;
         public readonly string? OutputFile;
 

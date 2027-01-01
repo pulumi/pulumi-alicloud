@@ -37,14 +37,14 @@ public final class RouteTableState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The creation time of the routing table
+     * (String) The creation time of the routing table
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the routing table
+     * @return (String) The creation time of the routing table
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -67,7 +67,7 @@ public final class RouteTableState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * . Field &#39;name&#39; has been deprecated from provider version 1.119.1. New field &#39;route_table_name&#39; instead.
+     * . Field `name` has been deprecated from provider version 1.119.1. New field `routeTableName` instead.
      * 
      * @deprecated Field &#39;name&#39; has been deprecated since provider version 1.119.1. New field &#39;route_table_name&#39; instead.
      * 
@@ -77,7 +77,7 @@ public final class RouteTableState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> name;
 
     /**
-     * @return . Field &#39;name&#39; has been deprecated from provider version 1.119.1. New field &#39;route_table_name&#39; instead.
+     * @return . Field `name` has been deprecated from provider version 1.119.1. New field `routeTableName` instead.
      * 
      * @deprecated Field &#39;name&#39; has been deprecated since provider version 1.119.1. New field &#39;route_table_name&#39; instead.
      * 
@@ -88,14 +88,14 @@ public final class RouteTableState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Resource group ID.
+     * (String) Resource group ID.
      * 
      */
     @Import(name="resourceGroupId")
     private @Nullable Output<String> resourceGroupId;
 
     /**
-     * @return Resource group ID.
+     * @return (String) Resource group ID.
      * 
      */
     public Optional<Output<String>> resourceGroupId() {
@@ -133,14 +133,14 @@ public final class RouteTableState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Routing table state
+     * (String) Routing table state
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Routing table state
+     * @return (String) Routing table state
      * 
      */
     public Optional<Output<String>> status() {
@@ -240,7 +240,7 @@ public final class RouteTableState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the routing table
+         * @param createTime (String) The creation time of the routing table
          * 
          * @return builder
          * 
@@ -251,7 +251,7 @@ public final class RouteTableState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the routing table
+         * @param createTime (String) The creation time of the routing table
          * 
          * @return builder
          * 
@@ -282,7 +282,7 @@ public final class RouteTableState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name . Field &#39;name&#39; has been deprecated from provider version 1.119.1. New field &#39;route_table_name&#39; instead.
+         * @param name . Field `name` has been deprecated from provider version 1.119.1. New field `routeTableName` instead.
          * 
          * @return builder
          * 
@@ -296,7 +296,7 @@ public final class RouteTableState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name . Field &#39;name&#39; has been deprecated from provider version 1.119.1. New field &#39;route_table_name&#39; instead.
+         * @param name . Field `name` has been deprecated from provider version 1.119.1. New field `routeTableName` instead.
          * 
          * @return builder
          * 
@@ -309,7 +309,7 @@ public final class RouteTableState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resourceGroupId Resource group ID.
+         * @param resourceGroupId (String) Resource group ID.
          * 
          * @return builder
          * 
@@ -320,7 +320,7 @@ public final class RouteTableState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resourceGroupId Resource group ID.
+         * @param resourceGroupId (String) Resource group ID.
          * 
          * @return builder
          * 
@@ -372,7 +372,7 @@ public final class RouteTableState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Routing table state
+         * @param status (String) Routing table state
          * 
          * @return builder
          * 
@@ -383,7 +383,7 @@ public final class RouteTableState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Routing table state
+         * @param status (String) Routing table state
          * 
          * @return builder
          * 

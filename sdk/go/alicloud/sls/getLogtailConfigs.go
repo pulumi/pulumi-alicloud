@@ -162,17 +162,17 @@ type GetLogtailConfigsArgs struct {
 
 // A collection of values returned by getLogtailConfigs.
 type GetLogtailConfigsResult struct {
-	// A list of Logtail Config Entries. Each element contains the following attributes:
+	// A list of Logtail Config Entries.
 	Configs []GetLogtailConfigsConfig `pulumi:"configs"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Logtail Config IDs.
+	// (List) A list of Logtail Config IDs.
 	Ids          []string `pulumi:"ids"`
 	LogstoreName string   `pulumi:"logstoreName"`
-	// The name of the resource
+	// (String) The name of the resource
 	LogtailConfigName *string `pulumi:"logtailConfigName"`
 	NameRegex         *string `pulumi:"nameRegex"`
-	// A list of name of Logtail Configs.
+	// (List) A list of name of Logtail Configs.
 	Names       []string `pulumi:"names"`
 	Offset      int      `pulumi:"offset"`
 	OutputFile  *string  `pulumi:"outputFile"`
@@ -224,7 +224,7 @@ func (o GetLogtailConfigsResultOutput) ToGetLogtailConfigsResultOutputWithContex
 	return o
 }
 
-// A list of Logtail Config Entries. Each element contains the following attributes:
+// A list of Logtail Config Entries.
 func (o GetLogtailConfigsResultOutput) Configs() GetLogtailConfigsConfigArrayOutput {
 	return o.ApplyT(func(v GetLogtailConfigsResult) []GetLogtailConfigsConfig { return v.Configs }).(GetLogtailConfigsConfigArrayOutput)
 }
@@ -234,7 +234,7 @@ func (o GetLogtailConfigsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLogtailConfigsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Logtail Config IDs.
+// (List) A list of Logtail Config IDs.
 func (o GetLogtailConfigsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetLogtailConfigsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -243,7 +243,7 @@ func (o GetLogtailConfigsResultOutput) LogstoreName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLogtailConfigsResult) string { return v.LogstoreName }).(pulumi.StringOutput)
 }
 
-// The name of the resource
+// (String) The name of the resource
 func (o GetLogtailConfigsResultOutput) LogtailConfigName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetLogtailConfigsResult) *string { return v.LogtailConfigName }).(pulumi.StringPtrOutput)
 }
@@ -252,7 +252,7 @@ func (o GetLogtailConfigsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetLogtailConfigsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of name of Logtail Configs.
+// (List) A list of name of Logtail Configs.
 func (o GetLogtailConfigsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetLogtailConfigsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }

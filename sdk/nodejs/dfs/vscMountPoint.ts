@@ -110,7 +110,7 @@ export class VscMountPoint extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly instances: pulumi.Output<outputs.dfs.VscMountPointInstance[]>;
     /**
-     * VSC mount point ID, which is the unique identifier of the vsc mount point and is used to access the associated HDFS file system.
+     * (String) VSC mount point ID, which is the unique identifier of the vsc mount point and is used to access the associated HDFS file system.
      */
     declare public /*out*/ readonly mountPointId: pulumi.Output<string>;
 
@@ -169,7 +169,7 @@ export interface VscMountPointState {
      */
     instances?: pulumi.Input<pulumi.Input<inputs.dfs.VscMountPointInstance>[] | undefined>;
     /**
-     * VSC mount point ID, which is the unique identifier of the vsc mount point and is used to access the associated HDFS file system.
+     * (String) VSC mount point ID, which is the unique identifier of the vsc mount point and is used to access the associated HDFS file system.
      */
     mountPointId?: pulumi.Input<string | undefined>;
 }

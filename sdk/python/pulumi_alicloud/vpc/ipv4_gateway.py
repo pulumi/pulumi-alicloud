@@ -31,7 +31,7 @@ class Ipv4GatewayArgs:
         The set of arguments for constructing a Ipv4Gateway resource.
 
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the virtual private cloud (VPC) where you want to create the IPv4 gateway. You can create only one IPv4 gateway in a VPC.
-        :param pulumi.Input[_builtins.bool] dry_run: Whether to PreCheck only this request. Value:-**true**: The check request is sent without creating an IPv4 Gateway. Check items include whether required parameters, request format, and business restrictions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.-**false** (default): Sends a normal request, returns an HTTP 2xx status code and directly creates an IPv4 Gateway.
+        :param pulumi.Input[_builtins.bool] dry_run: Whether to PreCheck only this request. Value:-**true**: The check request is sent without creating an IPv4 Gateway. Check items include whether required parameters, request format, and business restrictions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.-**false** (default): Sends a normal request, returns an HTTP 2xx status code and directly creates an IPv4 Gateway.
         :param pulumi.Input[_builtins.bool] enabled: Whether the IPv4 gateway is active or not. Valid values are `true` and `false`.
         :param pulumi.Input[_builtins.str] internet_mode: The public network traffic mode of the VPC after the IPv4 Gateway is deleted:
         :param pulumi.Input[_builtins.str] ipv4_gateway_description: The description of the IPv4 gateway. The description must be 2 to 256 characters in length. It must start with a letter but cannot start with http:// or https://.
@@ -71,7 +71,7 @@ class Ipv4GatewayArgs:
     @pulumi.getter(name="dryRun")
     def dry_run(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to PreCheck only this request. Value:-**true**: The check request is sent without creating an IPv4 Gateway. Check items include whether required parameters, request format, and business restrictions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.-**false** (default): Sends a normal request, returns an HTTP 2xx status code and directly creates an IPv4 Gateway.
+        Whether to PreCheck only this request. Value:-**true**: The check request is sent without creating an IPv4 Gateway. Check items include whether required parameters, request format, and business restrictions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.-**false** (default): Sends a normal request, returns an HTTP 2xx status code and directly creates an IPv4 Gateway.
         """
         return pulumi.get(self, "dry_run")
 
@@ -170,16 +170,16 @@ class _Ipv4GatewayState:
         """
         Input properties used for looking up and filtering Ipv4Gateway resources.
 
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
-        :param pulumi.Input[_builtins.bool] dry_run: Whether to PreCheck only this request. Value:-**true**: The check request is sent without creating an IPv4 Gateway. Check items include whether required parameters, request format, and business restrictions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.-**false** (default): Sends a normal request, returns an HTTP 2xx status code and directly creates an IPv4 Gateway.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
+        :param pulumi.Input[_builtins.bool] dry_run: Whether to PreCheck only this request. Value:-**true**: The check request is sent without creating an IPv4 Gateway. Check items include whether required parameters, request format, and business restrictions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.-**false** (default): Sends a normal request, returns an HTTP 2xx status code and directly creates an IPv4 Gateway.
         :param pulumi.Input[_builtins.bool] enabled: Whether the IPv4 gateway is active or not. Valid values are `true` and `false`.
         :param pulumi.Input[_builtins.str] internet_mode: The public network traffic mode of the VPC after the IPv4 Gateway is deleted:
         :param pulumi.Input[_builtins.str] ipv4_gateway_description: The description of the IPv4 gateway. The description must be 2 to 256 characters in length. It must start with a letter but cannot start with http:// or https://.
-        :param pulumi.Input[_builtins.str] ipv4_gateway_id: Resource primary key field.
+        :param pulumi.Input[_builtins.str] ipv4_gateway_id: (String) Resource primary key field.
         :param pulumi.Input[_builtins.str] ipv4_gateway_name: The name of the IPv4 gateway. The name must be 2 to 128 characters in length, and can contain letters, digits, periods (.), underscores (_), and hyphens (-). It must start with a letter.
-        :param pulumi.Input[_builtins.str] ipv4_gateway_route_table_id: ID of the route table associated with IPv4 Gateway
+        :param pulumi.Input[_builtins.str] ipv4_gateway_route_table_id: (String) ID of the route table associated with IPv4 Gateway
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the instance belongs.
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags of the current resource.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the virtual private cloud (VPC) where you want to create the IPv4 gateway. You can create only one IPv4 gateway in a VPC.
         """
@@ -212,7 +212,7 @@ class _Ipv4GatewayState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -224,7 +224,7 @@ class _Ipv4GatewayState:
     @pulumi.getter(name="dryRun")
     def dry_run(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to PreCheck only this request. Value:-**true**: The check request is sent without creating an IPv4 Gateway. Check items include whether required parameters, request format, and business restrictions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.-**false** (default): Sends a normal request, returns an HTTP 2xx status code and directly creates an IPv4 Gateway.
+        Whether to PreCheck only this request. Value:-**true**: The check request is sent without creating an IPv4 Gateway. Check items include whether required parameters, request format, and business restrictions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.-**false** (default): Sends a normal request, returns an HTTP 2xx status code and directly creates an IPv4 Gateway.
         """
         return pulumi.get(self, "dry_run")
 
@@ -272,7 +272,7 @@ class _Ipv4GatewayState:
     @pulumi.getter(name="ipv4GatewayId")
     def ipv4_gateway_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Resource primary key field.
+        (String) Resource primary key field.
         """
         return pulumi.get(self, "ipv4_gateway_id")
 
@@ -296,7 +296,7 @@ class _Ipv4GatewayState:
     @pulumi.getter(name="ipv4GatewayRouteTableId")
     def ipv4_gateway_route_table_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        ID of the route table associated with IPv4 Gateway
+        (String) ID of the route table associated with IPv4 Gateway
         """
         return pulumi.get(self, "ipv4_gateway_route_table_id")
 
@@ -320,7 +320,7 @@ class _Ipv4GatewayState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 
@@ -413,7 +413,7 @@ class Ipv4Gateway(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.bool] dry_run: Whether to PreCheck only this request. Value:-**true**: The check request is sent without creating an IPv4 Gateway. Check items include whether required parameters, request format, and business restrictions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.-**false** (default): Sends a normal request, returns an HTTP 2xx status code and directly creates an IPv4 Gateway.
+        :param pulumi.Input[_builtins.bool] dry_run: Whether to PreCheck only this request. Value:-**true**: The check request is sent without creating an IPv4 Gateway. Check items include whether required parameters, request format, and business restrictions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.-**false** (default): Sends a normal request, returns an HTTP 2xx status code and directly creates an IPv4 Gateway.
         :param pulumi.Input[_builtins.bool] enabled: Whether the IPv4 gateway is active or not. Valid values are `true` and `false`.
         :param pulumi.Input[_builtins.str] internet_mode: The public network traffic mode of the VPC after the IPv4 Gateway is deleted:
         :param pulumi.Input[_builtins.str] ipv4_gateway_description: The description of the IPv4 gateway. The description must be 2 to 256 characters in length. It must start with a letter but cannot start with http:// or https://.
@@ -546,16 +546,16 @@ class Ipv4Gateway(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
-        :param pulumi.Input[_builtins.bool] dry_run: Whether to PreCheck only this request. Value:-**true**: The check request is sent without creating an IPv4 Gateway. Check items include whether required parameters, request format, and business restrictions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.-**false** (default): Sends a normal request, returns an HTTP 2xx status code and directly creates an IPv4 Gateway.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
+        :param pulumi.Input[_builtins.bool] dry_run: Whether to PreCheck only this request. Value:-**true**: The check request is sent without creating an IPv4 Gateway. Check items include whether required parameters, request format, and business restrictions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.-**false** (default): Sends a normal request, returns an HTTP 2xx status code and directly creates an IPv4 Gateway.
         :param pulumi.Input[_builtins.bool] enabled: Whether the IPv4 gateway is active or not. Valid values are `true` and `false`.
         :param pulumi.Input[_builtins.str] internet_mode: The public network traffic mode of the VPC after the IPv4 Gateway is deleted:
         :param pulumi.Input[_builtins.str] ipv4_gateway_description: The description of the IPv4 gateway. The description must be 2 to 256 characters in length. It must start with a letter but cannot start with http:// or https://.
-        :param pulumi.Input[_builtins.str] ipv4_gateway_id: Resource primary key field.
+        :param pulumi.Input[_builtins.str] ipv4_gateway_id: (String) Resource primary key field.
         :param pulumi.Input[_builtins.str] ipv4_gateway_name: The name of the IPv4 gateway. The name must be 2 to 128 characters in length, and can contain letters, digits, periods (.), underscores (_), and hyphens (-). It must start with a letter.
-        :param pulumi.Input[_builtins.str] ipv4_gateway_route_table_id: ID of the route table associated with IPv4 Gateway
+        :param pulumi.Input[_builtins.str] ipv4_gateway_route_table_id: (String) ID of the route table associated with IPv4 Gateway
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the instance belongs.
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags of the current resource.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the virtual private cloud (VPC) where you want to create the IPv4 gateway. You can create only one IPv4 gateway in a VPC.
         """
@@ -611,7 +611,7 @@ class Ipv4Gateway(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -619,7 +619,7 @@ class Ipv4Gateway(pulumi.CustomResource):
     @pulumi.getter(name="dryRun")
     def dry_run(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Whether to PreCheck only this request. Value:-**true**: The check request is sent without creating an IPv4 Gateway. Check items include whether required parameters, request format, and business restrictions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.-**false** (default): Sends a normal request, returns an HTTP 2xx status code and directly creates an IPv4 Gateway.
+        Whether to PreCheck only this request. Value:-**true**: The check request is sent without creating an IPv4 Gateway. Check items include whether required parameters, request format, and business restrictions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.-**false** (default): Sends a normal request, returns an HTTP 2xx status code and directly creates an IPv4 Gateway.
         """
         return pulumi.get(self, "dry_run")
 
@@ -651,7 +651,7 @@ class Ipv4Gateway(pulumi.CustomResource):
     @pulumi.getter(name="ipv4GatewayId")
     def ipv4_gateway_id(self) -> pulumi.Output[_builtins.str]:
         """
-        Resource primary key field.
+        (String) Resource primary key field.
         """
         return pulumi.get(self, "ipv4_gateway_id")
 
@@ -667,7 +667,7 @@ class Ipv4Gateway(pulumi.CustomResource):
     @pulumi.getter(name="ipv4GatewayRouteTableId")
     def ipv4_gateway_route_table_id(self) -> pulumi.Output[_builtins.str]:
         """
-        ID of the route table associated with IPv4 Gateway
+        (String) ID of the route table associated with IPv4 Gateway
         """
         return pulumi.get(self, "ipv4_gateway_route_table_id")
 
@@ -683,7 +683,7 @@ class Ipv4Gateway(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 

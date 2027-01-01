@@ -22,6 +22,8 @@ import javax.annotation.Nullable;
  * 
  * &gt; **NOTE:** Available since v1.187.0.
  * 
+ * &gt; **NOTE:** If you call an API through the public second-level domain name of API Gateway, the `cors` plugin is supported only in the online environment. If the API is published to the test environment, bind a test domain name to support cross-origin requests.
+ * 
  * ## Example Usage
  * 
  * Basic Usage
@@ -97,7 +99,67 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
+ * ### CORS Plugin
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.alicloud.apigateway.Plugin;
+ * import com.pulumi.alicloud.apigateway.PluginArgs;
+ * import static com.pulumi.codegen.internal.Serialization.*;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         var cors = new Plugin("cors", PluginArgs.builder()
+ *             .description("tf_example_cors")
+ *             .pluginName("tf_example_cors")
+ *             .pluginType("cors")
+ *             .pluginData(serializeJson(
+ *                 jsonObject(
+ *                     jsonProperty("allowOrigins", "api.foo.com,api2.foo.com"),
+ *                     jsonProperty("allowMethods", "GET,POST,OPTIONS"),
+ *                     jsonProperty("allowHeaders", "X-Ca-RequestId"),
+ *                     jsonProperty("exposeHeaders", "X-RC1,X-RC2"),
+ *                     jsonProperty("allowCredentials", true),
+ *                     jsonProperty("maxAge", 172800)
+ *                 )))
+ *             .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
  * 📚 Need more examples? VIEW MORE EXAMPLES
+ * 
+ * ## CORS Plugin Configuration
+ * 
+ * When `pluginType` is `cors`, `pluginData` is a JSON or YAML object with the following fields. The configuration is passed as a string, so use `jsonencode` in HCL to encode strings, booleans, and numbers with the correct JSON types.
+ * 
+ * | Field | Type | Description |
+ * | --- | --- | --- |
+ * | `allowOrigins` | String | The allowed origins, separated by commas (`,`). Defaults to `*`. Example: `api.foo.com,api2.foo.com,*.foo.com`. |
+ * | `allowMethods` | String | The allowed HTTP methods, separated by commas (`,`). Example: `GET,POST,PUT`. |
+ * | `allowHeaders` | String | The allowed request headers, separated by commas (`,`). Example: `X-Ca-RequestId`. |
+ * | `exposeHeaders` | String | The response headers exposed to the `XMLHttpRequest` object, separated by commas (`,`). Example: `X-RC1,X-RC2`. |
+ * | `allowCredentials` | Boolean | Controls whether cookies are allowed. Example: `true`. |
+ * | `maxAge` | Number | The cache duration of the preflight response in seconds, corresponding to `Access-Control-Max-Age`. Example: `172800`. |
+ * 
+ * The `allowOrigins`, `allowMethods`, `allowHeaders`, and `exposeHeaders` fields must be comma-separated strings, not JSON arrays. For a minimal cross-origin whitelist configuration, see the CORS plugin example in Example Usage.
  * 
  * ## Import
  * 
@@ -111,14 +173,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:apigateway/plugin:Plugin")
 public class Plugin extends com.pulumi.resources.CustomResource {
     /**
-     * Create time.
+     * (String) Create time.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return Create time.
+     * @return (String) Create time.
      * 
      */
     public Output<String> createTime() {
@@ -139,14 +201,14 @@ public class Plugin extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.description);
     }
     /**
-     * The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported.
+     * The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported. For the `cors` plugin type, see CORS Plugin Configuration.
      * 
      */
     @Export(name="pluginData", refs={String.class}, tree="[0]")
     private Output<String> pluginData;
 
     /**
-     * @return The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported.
+     * @return The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported. For the `cors` plugin type, see CORS Plugin Configuration.
      * 
      */
     public Output<String> pluginData() {

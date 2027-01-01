@@ -11,255 +11,286 @@ import java.lang.String;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-import javax.annotation.Nullable;
 
 @CustomType
 public final class GetProvisionedProductsProduct {
     /**
-     * @return The creation time of the product instance
+     * @return (String) The creation time of the product instance
      * 
      */
     private String createTime;
+    /**
+     * @return (String) The ID of the provisioned product.
+     * 
+     */
     private String id;
     /**
-     * @return The ID of the last instance operation task
+     * @return (String) The ID of the last instance operation task
      * 
      */
     private String lastProvisioningTaskId;
     /**
-     * @return The ID of the last successful instance operation task
+     * @return (String) The ID of the last successful instance operation task
      * 
      */
     private String lastSuccessfulProvisioningTaskId;
     /**
-     * @return The ID of the last task
+     * @return (String) The ID of the last task
      * 
      */
     private String lastTaskId;
+    /**
+     * @return The output value of the template.
+     * 
+     */
     private List<GetProvisionedProductsProductOutput> outputs;
     /**
-     * @return The RAM entity ID of the owner
+     * @return (String) The RAM entity ID of the owner
      * 
      */
     private String ownerPrincipalId;
     /**
-     * @return The RAM entity type of the owner
+     * @return (String) The RAM entity type of the owner
      * 
      */
     private String ownerPrincipalType;
+    /**
+     * @return The template parameters entered by the user.
+     * 
+     */
     private List<GetProvisionedProductsProductParameter> parameters;
     /**
-     * @return Product mix ID.&gt; When there is a default Startup option, there is no need to fill in the portfolio. When there is no default Startup option, you must fill in the portfolio.
+     * @return (String) Product mix ID.
      * 
      */
     private String portfolioId;
     /**
-     * @return Product ID.
+     * @return (String) Product ID.
      * 
      */
     private String productId;
     /**
-     * @return The name of the product
+     * @return (String) The name of the product
      * 
      */
     private String productName;
     /**
-     * @return Product version ID.
+     * @return (String) Product version ID.
      * 
      */
     private String productVersionId;
     /**
-     * @return The name of the product version
+     * @return (String) The name of the product version
      * 
      */
     private String productVersionName;
     /**
-     * @return The ARN of the product instance
+     * @return (String) The ARN of the product instance
      * 
      */
     private String provisionedProductArn;
     /**
-     * @return The ID of the instance.
+     * @return (String) The ID of the instance.
      * 
      */
     private String provisionedProductId;
     /**
-     * @return The name of the instance.The length is 1~128 characters.
+     * @return (String) The name of the instance.
      * 
      */
     private String provisionedProductName;
     /**
-     * @return Instance type.The value is RosStack, which indicates the stack of Alibaba Cloud resource orchestration service (ROS).
+     * @return (String) Instance type.
      * 
      */
     private String provisionedProductType;
     /**
-     * @return The ID of the ROS stack
+     * @return (String) The ID of the ROS stack
      * 
      */
     private String stackId;
     /**
-     * @return The ID of the region to which the resource stack of the Alibaba Cloud resource orchestration service (ROS) belongs.
+     * @return (String) The ID of the region to which the resource stack belongs.
      * 
      */
     private String stackRegionId;
     /**
-     * @return Instance status
+     * @return (String) Instance status
      * 
      */
     private String status;
     /**
-     * @return The status message of the product instance
+     * @return (String) The status message of the product instance
      * 
      */
     private String statusMessage;
-    private @Nullable Map<String,String> tags;
+    /**
+     * @return (Map) A mapping of tags of the provisioned product.
+     * 
+     */
+    private Map<String,String> tags;
 
     private GetProvisionedProductsProduct() {}
     /**
-     * @return The creation time of the product instance
+     * @return (String) The creation time of the product instance
      * 
      */
     public String createTime() {
         return this.createTime;
     }
+    /**
+     * @return (String) The ID of the provisioned product.
+     * 
+     */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ID of the last instance operation task
+     * @return (String) The ID of the last instance operation task
      * 
      */
     public String lastProvisioningTaskId() {
         return this.lastProvisioningTaskId;
     }
     /**
-     * @return The ID of the last successful instance operation task
+     * @return (String) The ID of the last successful instance operation task
      * 
      */
     public String lastSuccessfulProvisioningTaskId() {
         return this.lastSuccessfulProvisioningTaskId;
     }
     /**
-     * @return The ID of the last task
+     * @return (String) The ID of the last task
      * 
      */
     public String lastTaskId() {
         return this.lastTaskId;
     }
+    /**
+     * @return The output value of the template.
+     * 
+     */
     public List<GetProvisionedProductsProductOutput> outputs() {
         return this.outputs;
     }
     /**
-     * @return The RAM entity ID of the owner
+     * @return (String) The RAM entity ID of the owner
      * 
      */
     public String ownerPrincipalId() {
         return this.ownerPrincipalId;
     }
     /**
-     * @return The RAM entity type of the owner
+     * @return (String) The RAM entity type of the owner
      * 
      */
     public String ownerPrincipalType() {
         return this.ownerPrincipalType;
     }
+    /**
+     * @return The template parameters entered by the user.
+     * 
+     */
     public List<GetProvisionedProductsProductParameter> parameters() {
         return this.parameters;
     }
     /**
-     * @return Product mix ID.&gt; When there is a default Startup option, there is no need to fill in the portfolio. When there is no default Startup option, you must fill in the portfolio.
+     * @return (String) Product mix ID.
      * 
      */
     public String portfolioId() {
         return this.portfolioId;
     }
     /**
-     * @return Product ID.
+     * @return (String) Product ID.
      * 
      */
     public String productId() {
         return this.productId;
     }
     /**
-     * @return The name of the product
+     * @return (String) The name of the product
      * 
      */
     public String productName() {
         return this.productName;
     }
     /**
-     * @return Product version ID.
+     * @return (String) Product version ID.
      * 
      */
     public String productVersionId() {
         return this.productVersionId;
     }
     /**
-     * @return The name of the product version
+     * @return (String) The name of the product version
      * 
      */
     public String productVersionName() {
         return this.productVersionName;
     }
     /**
-     * @return The ARN of the product instance
+     * @return (String) The ARN of the product instance
      * 
      */
     public String provisionedProductArn() {
         return this.provisionedProductArn;
     }
     /**
-     * @return The ID of the instance.
+     * @return (String) The ID of the instance.
      * 
      */
     public String provisionedProductId() {
         return this.provisionedProductId;
     }
     /**
-     * @return The name of the instance.The length is 1~128 characters.
+     * @return (String) The name of the instance.
      * 
      */
     public String provisionedProductName() {
         return this.provisionedProductName;
     }
     /**
-     * @return Instance type.The value is RosStack, which indicates the stack of Alibaba Cloud resource orchestration service (ROS).
+     * @return (String) Instance type.
      * 
      */
     public String provisionedProductType() {
         return this.provisionedProductType;
     }
     /**
-     * @return The ID of the ROS stack
+     * @return (String) The ID of the ROS stack
      * 
      */
     public String stackId() {
         return this.stackId;
     }
     /**
-     * @return The ID of the region to which the resource stack of the Alibaba Cloud resource orchestration service (ROS) belongs.
+     * @return (String) The ID of the region to which the resource stack belongs.
      * 
      */
     public String stackRegionId() {
         return this.stackRegionId;
     }
     /**
-     * @return Instance status
+     * @return (String) Instance status
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The status message of the product instance
+     * @return (String) The status message of the product instance
      * 
      */
     public String statusMessage() {
         return this.statusMessage;
     }
+    /**
+     * @return (Map) A mapping of tags of the provisioned product.
+     * 
+     */
     public Map<String,String> tags() {
-        return this.tags == null ? Map.of() : this.tags;
+        return this.tags;
     }
 
     public static Builder builder() {
@@ -293,7 +324,7 @@ public final class GetProvisionedProductsProduct {
         private String stackRegionId;
         private String status;
         private String statusMessage;
-        private @Nullable Map<String,String> tags;
+        private Map<String,String> tags;
         public Builder() {}
         public Builder(GetProvisionedProductsProduct defaults) {
     	      Objects.requireNonNull(defaults);
@@ -505,8 +536,10 @@ public final class GetProvisionedProductsProduct {
             return this;
         }
         @CustomType.Setter
-        public Builder tags(@Nullable Map<String,String> tags) {
-
+        public Builder tags(Map<String,String> tags) {
+            if (tags == null) {
+              throw new MissingRequiredPropertyException("GetProvisionedProductsProduct", "tags");
+            }
             this.tags = tags;
             return this;
         }

@@ -301,7 +301,7 @@ namespace Pulumi.AliCloud.Governance
     public sealed class GetBaselinesResult
     {
         /// <summary>
-        /// A list of Baseline Entries. Each element contains the following attributes:
+        /// A list of Baseline Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetBaselinesBaselineResult> Baselines;
         /// <summary>
@@ -309,12 +309,12 @@ namespace Pulumi.AliCloud.Governance
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Baseline IDs.
+        /// (List) A list of Baseline IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of name of Baselines.
+        /// (List) A list of name of Baselines.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;

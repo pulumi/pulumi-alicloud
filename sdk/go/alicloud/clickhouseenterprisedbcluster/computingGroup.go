@@ -131,15 +131,15 @@ type ComputingGroup struct {
 
 	// Computing group name
 	ComputingGroupDescription pulumi.StringPtrOutput `pulumi:"computingGroupDescription"`
-	// A list of computing group endpoint names.
+	// (List) A list of computing group endpoint names.
 	ComputingGroupEndpointNames pulumi.StringArrayOutput `pulumi:"computingGroupEndpointNames"`
-	// List of computing group endpoints.
+	// (List) List of computing group endpoints.
 	ComputingGroupEndpoints pulumi.StringArrayOutput `pulumi:"computingGroupEndpoints"`
-	// A resource property field representing the primary resource ID.
+	// (String) A resource property field representing the primary resource ID.
 	ComputingGroupId pulumi.StringOutput `pulumi:"computingGroupId"`
-	// List of public endpoints for the computing group.
+	// (List) List of public endpoints for the computing group.
 	ComputingGroupPublicEndpoints pulumi.StringArrayOutput `pulumi:"computingGroupPublicEndpoints"`
-	// Computing group status.
+	// (String) Computing group status.
 	ComputingGroupStatus pulumi.StringOutput `pulumi:"computingGroupStatus"`
 	// ClickHouse Enterprise Edition instance ID
 	DbInstanceId pulumi.StringOutput `pulumi:"dbInstanceId"`
@@ -200,15 +200,15 @@ func GetComputingGroup(ctx *pulumi.Context,
 type computingGroupState struct {
 	// Computing group name
 	ComputingGroupDescription *string `pulumi:"computingGroupDescription"`
-	// A list of computing group endpoint names.
+	// (List) A list of computing group endpoint names.
 	ComputingGroupEndpointNames []string `pulumi:"computingGroupEndpointNames"`
-	// List of computing group endpoints.
+	// (List) List of computing group endpoints.
 	ComputingGroupEndpoints []string `pulumi:"computingGroupEndpoints"`
-	// A resource property field representing the primary resource ID.
+	// (String) A resource property field representing the primary resource ID.
 	ComputingGroupId *string `pulumi:"computingGroupId"`
-	// List of public endpoints for the computing group.
+	// (List) List of public endpoints for the computing group.
 	ComputingGroupPublicEndpoints []string `pulumi:"computingGroupPublicEndpoints"`
-	// Computing group status.
+	// (String) Computing group status.
 	ComputingGroupStatus *string `pulumi:"computingGroupStatus"`
 	// ClickHouse Enterprise Edition instance ID
 	DbInstanceId *string `pulumi:"dbInstanceId"`
@@ -225,15 +225,15 @@ type computingGroupState struct {
 type ComputingGroupState struct {
 	// Computing group name
 	ComputingGroupDescription pulumi.StringPtrInput
-	// A list of computing group endpoint names.
+	// (List) A list of computing group endpoint names.
 	ComputingGroupEndpointNames pulumi.StringArrayInput
-	// List of computing group endpoints.
+	// (List) List of computing group endpoints.
 	ComputingGroupEndpoints pulumi.StringArrayInput
-	// A resource property field representing the primary resource ID.
+	// (String) A resource property field representing the primary resource ID.
 	ComputingGroupId pulumi.StringPtrInput
-	// List of public endpoints for the computing group.
+	// (List) List of public endpoints for the computing group.
 	ComputingGroupPublicEndpoints pulumi.StringArrayInput
-	// Computing group status.
+	// (String) Computing group status.
 	ComputingGroupStatus pulumi.StringPtrInput
 	// ClickHouse Enterprise Edition instance ID
 	DbInstanceId pulumi.StringPtrInput
@@ -380,27 +380,27 @@ func (o ComputingGroupOutput) ComputingGroupDescription() pulumi.StringPtrOutput
 	return o.ApplyT(func(v *ComputingGroup) pulumi.StringPtrOutput { return v.ComputingGroupDescription }).(pulumi.StringPtrOutput)
 }
 
-// A list of computing group endpoint names.
+// (List) A list of computing group endpoint names.
 func (o ComputingGroupOutput) ComputingGroupEndpointNames() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *ComputingGroup) pulumi.StringArrayOutput { return v.ComputingGroupEndpointNames }).(pulumi.StringArrayOutput)
 }
 
-// List of computing group endpoints.
+// (List) List of computing group endpoints.
 func (o ComputingGroupOutput) ComputingGroupEndpoints() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *ComputingGroup) pulumi.StringArrayOutput { return v.ComputingGroupEndpoints }).(pulumi.StringArrayOutput)
 }
 
-// A resource property field representing the primary resource ID.
+// (String) A resource property field representing the primary resource ID.
 func (o ComputingGroupOutput) ComputingGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ComputingGroup) pulumi.StringOutput { return v.ComputingGroupId }).(pulumi.StringOutput)
 }
 
-// List of public endpoints for the computing group.
+// (List) List of public endpoints for the computing group.
 func (o ComputingGroupOutput) ComputingGroupPublicEndpoints() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *ComputingGroup) pulumi.StringArrayOutput { return v.ComputingGroupPublicEndpoints }).(pulumi.StringArrayOutput)
 }
 
-// Computing group status.
+// (String) Computing group status.
 func (o ComputingGroupOutput) ComputingGroupStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v *ComputingGroup) pulumi.StringOutput { return v.ComputingGroupStatus }).(pulumi.StringOutput)
 }

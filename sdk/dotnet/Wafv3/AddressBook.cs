@@ -65,7 +65,7 @@ namespace Pulumi.AliCloud.Wafv3
     public partial class AddressBook : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The ID of the Address Book.
+        /// (String) The ID of the Address Book.
         /// </summary>
         [Output("addressBookId")]
         public Output<string> AddressBookId { get; private set; } = null!;
@@ -195,7 +195,7 @@ namespace Pulumi.AliCloud.Wafv3
     public sealed class AddressBookState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ID of the Address Book.
+        /// (String) The ID of the Address Book.
         /// </summary>
         [Input("addressBookId")]
         public Input<string>? AddressBookId { get; set; }

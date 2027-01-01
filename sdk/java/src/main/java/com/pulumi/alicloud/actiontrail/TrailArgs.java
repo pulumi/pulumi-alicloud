@@ -17,14 +17,14 @@ public final class TrailArgs extends com.pulumi.resources.ResourceArgs {
     public static final TrailArgs Empty = new TrailArgs();
 
     /**
-     * The regions where the trail tracks data events. The value is a comma-separated list of region IDs.
+     * The regions where the trail tracks data events, as a comma-separated string of region IDs. Required when configuring `eventSelectors`. Configure both arguments together.
      * 
      */
     @Import(name="dataEventTrailRegion")
     private @Nullable Output<String> dataEventTrailRegion;
 
     /**
-     * @return The regions where the trail tracks data events. The value is a comma-separated list of region IDs.
+     * @return The regions where the trail tracks data events, as a comma-separated string of region IDs. Required when configuring `eventSelectors`. Configure both arguments together.
      * 
      */
     public Optional<Output<String>> dataEventTrailRegion() {
@@ -47,14 +47,14 @@ public final class TrailArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The configuration of the data event selector. This parameter is a JSON array that can contain a maximum of 20 elements.
+     * The data event selectors as a JSON string encoding an array of up to 20 objects. Use `jsonencode` and configure `dataEventTrailRegion` with it. Each object identifies a supported service with `ServiceName`. `ReadWriteType` selects the data event type. Valid values: `Read`, `Write`, `All`. The `EventName` and `ResourceArn` filters use `Equals` and `NotEquals` arrays, with at most 10 values in total per filter. See [PutDataEventSelector](https://www.alibabacloud.com/help/en/actiontrail/developer-reference/api-actiontrail-2020-07-06-putdataeventselector) for supported selector structure.
      * 
      */
     @Import(name="eventSelectors")
     private @Nullable Output<String> eventSelectors;
 
     /**
-     * @return The configuration of the data event selector. This parameter is a JSON array that can contain a maximum of 20 elements.
+     * @return The data event selectors as a JSON string encoding an array of up to 20 objects. Use `jsonencode` and configure `dataEventTrailRegion` with it. Each object identifies a supported service with `ServiceName`. `ReadWriteType` selects the data event type. Valid values: `Read`, `Write`, `All`. The `EventName` and `ResourceArn` filters use `Equals` and `NotEquals` arrays, with at most 10 values in total per filter. See [PutDataEventSelector](https://www.alibabacloud.com/help/en/actiontrail/developer-reference/api-actiontrail-2020-07-06-putdataeventselector) for supported selector structure.
      * 
      */
     public Optional<Output<String>> eventSelectors() {
@@ -260,14 +260,14 @@ public final class TrailArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name of the trail to be created.
+     * The trail name, unique within the account. It must be 6 to 36 characters long, start with a lowercase letter, and contain only lowercase letters, digits, hyphens (-), and underscores (_). Specify exactly one of `trailName` and the deprecated `name` argument. Changing the name replaces the trail.
      * 
      */
     @Import(name="trailName")
     private @Nullable Output<String> trailName;
 
     /**
-     * @return The name of the trail to be created.
+     * @return The trail name, unique within the account. It must be 6 to 36 characters long, start with a lowercase letter, and contain only lowercase letters, digits, hyphens (-), and underscores (_). Specify exactly one of `trailName` and the deprecated `name` argument. Changing the name replaces the trail.
      * 
      */
     public Optional<Output<String>> trailName() {
@@ -330,7 +330,7 @@ public final class TrailArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dataEventTrailRegion The regions where the trail tracks data events. The value is a comma-separated list of region IDs.
+         * @param dataEventTrailRegion The regions where the trail tracks data events, as a comma-separated string of region IDs. Required when configuring `eventSelectors`. Configure both arguments together.
          * 
          * @return builder
          * 
@@ -341,7 +341,7 @@ public final class TrailArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dataEventTrailRegion The regions where the trail tracks data events. The value is a comma-separated list of region IDs.
+         * @param dataEventTrailRegion The regions where the trail tracks data events, as a comma-separated string of region IDs. Required when configuring `eventSelectors`. Configure both arguments together.
          * 
          * @return builder
          * 
@@ -372,7 +372,7 @@ public final class TrailArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param eventSelectors The configuration of the data event selector. This parameter is a JSON array that can contain a maximum of 20 elements.
+         * @param eventSelectors The data event selectors as a JSON string encoding an array of up to 20 objects. Use `jsonencode` and configure `dataEventTrailRegion` with it. Each object identifies a supported service with `ServiceName`. `ReadWriteType` selects the data event type. Valid values: `Read`, `Write`, `All`. The `EventName` and `ResourceArn` filters use `Equals` and `NotEquals` arrays, with at most 10 values in total per filter. See [PutDataEventSelector](https://www.alibabacloud.com/help/en/actiontrail/developer-reference/api-actiontrail-2020-07-06-putdataeventselector) for supported selector structure.
          * 
          * @return builder
          * 
@@ -383,7 +383,7 @@ public final class TrailArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param eventSelectors The configuration of the data event selector. This parameter is a JSON array that can contain a maximum of 20 elements.
+         * @param eventSelectors The data event selectors as a JSON string encoding an array of up to 20 objects. Use `jsonencode` and configure `dataEventTrailRegion` with it. Each object identifies a supported service with `ServiceName`. `ReadWriteType` selects the data event type. Valid values: `Read`, `Write`, `All`. The `EventName` and `ResourceArn` filters use `Equals` and `NotEquals` arrays, with at most 10 values in total per filter. See [PutDataEventSelector](https://www.alibabacloud.com/help/en/actiontrail/developer-reference/api-actiontrail-2020-07-06-putdataeventselector) for supported selector structure.
          * 
          * @return builder
          * 
@@ -663,7 +663,7 @@ public final class TrailArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param trailName The name of the trail to be created.
+         * @param trailName The trail name, unique within the account. It must be 6 to 36 characters long, start with a lowercase letter, and contain only lowercase letters, digits, hyphens (-), and underscores (_). Specify exactly one of `trailName` and the deprecated `name` argument. Changing the name replaces the trail.
          * 
          * @return builder
          * 
@@ -674,7 +674,7 @@ public final class TrailArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param trailName The name of the trail to be created.
+         * @param trailName The trail name, unique within the account. It must be 6 to 36 characters long, start with a lowercase letter, and contain only lowercase letters, digits, hyphens (-), and underscores (_). Specify exactly one of `trailName` and the deprecated `name` argument. Changing the name replaces the trail.
          * 
          * @return builder
          * 

@@ -45,7 +45,7 @@ class DedicatedHostArgs:
         The set of arguments for constructing a DedicatedHost resource.
 
         :param pulumi.Input[_builtins.str] dedicated_host_type: The type of the dedicated host. You can call the [DescribeDedicatedHostTypes](https://www.alibabacloud.com/help/doc-detail/134240.htm) operation to obtain the most recent list of dedicated host types.
-        :param pulumi.Input[_builtins.str] action_on_maintenance: The policy used to migrate the instances from the dedicated host when the dedicated host fails or needs to be repaired online. Valid values: `Migrate`, `Stop`.
+        :param pulumi.Input[_builtins.str] action_on_maintenance: The policy used to migrate the instances from the dedicated host when the dedicated host fails or needs to be repaired online. Valid values: `Migrate`, `Stop`. Default Value: `Stop`.
         :param pulumi.Input[_builtins.str] auto_placement: Specifies whether to add the dedicated host to the resource pool for automatic deployment. If you do not specify the DedicatedHostId parameter when you create an instance on a dedicated host, Alibaba Cloud automatically selects a dedicated host from the resource pool to host the instance. Valid values: `on`, `off`. Default: `on`.
         :param pulumi.Input[_builtins.str] auto_release_time: The automatic release time of the dedicated host. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC+0.
         :param pulumi.Input[_builtins.bool] auto_renew: Specifies whether to automatically renew the subscription dedicated host.
@@ -58,7 +58,7 @@ class DedicatedHostArgs:
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to only validate the request. Default: `false`.
         :param pulumi.Input[_builtins.str] expired_time: The subscription period of the dedicated host. The Period parameter takes effect and is required only when the ChargeType parameter is set to PrePaid.
         :param pulumi.Input[_builtins.int] min_quantity: Specify the minimum purchase quantity of a dedicated host.
-        :param pulumi.Input[Sequence[pulumi.Input['DedicatedHostNetworkAttributeArgs']]] network_attributes: dedicated host network parameters. contains the following attributes:
+        :param pulumi.Input[Sequence[pulumi.Input['DedicatedHostNetworkAttributeArgs']]] network_attributes: Dedicated host network parameters. See `network_attributes` below.
         :param pulumi.Input[_builtins.str] payment_type: The billing method of the dedicated host. Valid values: `PrePaid`, `PostPaid`. Default: `PostPaid`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the dedicated host belongs.
         :param pulumi.Input[_builtins.str] sale_cycle: The unit of the subscription period of the dedicated host.
@@ -121,7 +121,7 @@ class DedicatedHostArgs:
     @pulumi.getter(name="actionOnMaintenance")
     def action_on_maintenance(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The policy used to migrate the instances from the dedicated host when the dedicated host fails or needs to be repaired online. Valid values: `Migrate`, `Stop`.
+        The policy used to migrate the instances from the dedicated host when the dedicated host fails or needs to be repaired online. Valid values: `Migrate`, `Stop`. Default Value: `Stop`.
         """
         return pulumi.get(self, "action_on_maintenance")
 
@@ -277,7 +277,7 @@ class DedicatedHostArgs:
     @pulumi.getter(name="networkAttributes")
     def network_attributes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['DedicatedHostNetworkAttributeArgs']]]]:
         """
-        dedicated host network parameters. contains the following attributes:
+        Dedicated host network parameters. See `network_attributes` below.
         """
         return pulumi.get(self, "network_attributes")
 
@@ -373,7 +373,7 @@ class _DedicatedHostState:
         """
         Input properties used for looking up and filtering DedicatedHost resources.
 
-        :param pulumi.Input[_builtins.str] action_on_maintenance: The policy used to migrate the instances from the dedicated host when the dedicated host fails or needs to be repaired online. Valid values: `Migrate`, `Stop`.
+        :param pulumi.Input[_builtins.str] action_on_maintenance: The policy used to migrate the instances from the dedicated host when the dedicated host fails or needs to be repaired online. Valid values: `Migrate`, `Stop`. Default Value: `Stop`.
         :param pulumi.Input[_builtins.str] auto_placement: Specifies whether to add the dedicated host to the resource pool for automatic deployment. If you do not specify the DedicatedHostId parameter when you create an instance on a dedicated host, Alibaba Cloud automatically selects a dedicated host from the resource pool to host the instance. Valid values: `on`, `off`. Default: `on`.
         :param pulumi.Input[_builtins.str] auto_release_time: The automatic release time of the dedicated host. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC+0.
         :param pulumi.Input[_builtins.bool] auto_renew: Specifies whether to automatically renew the subscription dedicated host.
@@ -387,11 +387,11 @@ class _DedicatedHostState:
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to only validate the request. Default: `false`.
         :param pulumi.Input[_builtins.str] expired_time: The subscription period of the dedicated host. The Period parameter takes effect and is required only when the ChargeType parameter is set to PrePaid.
         :param pulumi.Input[_builtins.int] min_quantity: Specify the minimum purchase quantity of a dedicated host.
-        :param pulumi.Input[Sequence[pulumi.Input['DedicatedHostNetworkAttributeArgs']]] network_attributes: dedicated host network parameters. contains the following attributes:
+        :param pulumi.Input[Sequence[pulumi.Input['DedicatedHostNetworkAttributeArgs']]] network_attributes: Dedicated host network parameters. See `network_attributes` below.
         :param pulumi.Input[_builtins.str] payment_type: The billing method of the dedicated host. Valid values: `PrePaid`, `PostPaid`. Default: `PostPaid`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the dedicated host belongs.
         :param pulumi.Input[_builtins.str] sale_cycle: The unit of the subscription period of the dedicated host.
-        :param pulumi.Input[_builtins.str] status: The status of the dedicated host.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the dedicated host.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.str] zone_id: The zone ID of the dedicated host. This parameter is empty by default. If you do not specify this parameter, the system automatically selects a zone.
         """
@@ -442,7 +442,7 @@ class _DedicatedHostState:
     @pulumi.getter(name="actionOnMaintenance")
     def action_on_maintenance(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The policy used to migrate the instances from the dedicated host when the dedicated host fails or needs to be repaired online. Valid values: `Migrate`, `Stop`.
+        The policy used to migrate the instances from the dedicated host when the dedicated host fails or needs to be repaired online. Valid values: `Migrate`, `Stop`. Default Value: `Stop`.
         """
         return pulumi.get(self, "action_on_maintenance")
 
@@ -610,7 +610,7 @@ class _DedicatedHostState:
     @pulumi.getter(name="networkAttributes")
     def network_attributes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['DedicatedHostNetworkAttributeArgs']]]]:
         """
-        dedicated host network parameters. contains the following attributes:
+        Dedicated host network parameters. See `network_attributes` below.
         """
         return pulumi.get(self, "network_attributes")
 
@@ -658,7 +658,7 @@ class _DedicatedHostState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the dedicated host.
+        (String) The status of the dedicated host.
         """
         return pulumi.get(self, "status")
 
@@ -723,6 +723,8 @@ class DedicatedHost(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.91.0.
 
+        > **NOTE:** Destroying a `PrePaid` instance fails with an error since v2.1.0. To destroy it, convert the instance to `PostPaid` by setting `payment_type = "PostPaid"` and re-applying, or unsubscribe it in the Alibaba Cloud console. To remove the instance from the state only, run `terraform state rm`.
+
         ## Example Usage
 
         Basic Usage
@@ -759,6 +761,7 @@ class DedicatedHost(pulumi.CustomResource):
             expired_time="1",
             sale_cycle="Month")
         ```
+
         ### Deleting ecs.DedicatedHost or removing it from your configuration
 
         The ecs.DedicatedHost resource allows you to manage payment_type = "PrePaid" dedicated host, but Terraform cannot destroy it.
@@ -779,7 +782,7 @@ class DedicatedHost(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] action_on_maintenance: The policy used to migrate the instances from the dedicated host when the dedicated host fails or needs to be repaired online. Valid values: `Migrate`, `Stop`.
+        :param pulumi.Input[_builtins.str] action_on_maintenance: The policy used to migrate the instances from the dedicated host when the dedicated host fails or needs to be repaired online. Valid values: `Migrate`, `Stop`. Default Value: `Stop`.
         :param pulumi.Input[_builtins.str] auto_placement: Specifies whether to add the dedicated host to the resource pool for automatic deployment. If you do not specify the DedicatedHostId parameter when you create an instance on a dedicated host, Alibaba Cloud automatically selects a dedicated host from the resource pool to host the instance. Valid values: `on`, `off`. Default: `on`.
         :param pulumi.Input[_builtins.str] auto_release_time: The automatic release time of the dedicated host. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC+0.
         :param pulumi.Input[_builtins.bool] auto_renew: Specifies whether to automatically renew the subscription dedicated host.
@@ -793,7 +796,7 @@ class DedicatedHost(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to only validate the request. Default: `false`.
         :param pulumi.Input[_builtins.str] expired_time: The subscription period of the dedicated host. The Period parameter takes effect and is required only when the ChargeType parameter is set to PrePaid.
         :param pulumi.Input[_builtins.int] min_quantity: Specify the minimum purchase quantity of a dedicated host.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['DedicatedHostNetworkAttributeArgs', 'DedicatedHostNetworkAttributeArgsDict', 'outputs.DedicatedHostNetworkAttribute']]]] network_attributes: dedicated host network parameters. contains the following attributes:
+        :param pulumi.Input[Sequence[pulumi.Input[Union['DedicatedHostNetworkAttributeArgs', 'DedicatedHostNetworkAttributeArgsDict', 'outputs.DedicatedHostNetworkAttribute']]]] network_attributes: Dedicated host network parameters. See `network_attributes` below.
         :param pulumi.Input[_builtins.str] payment_type: The billing method of the dedicated host. Valid values: `PrePaid`, `PostPaid`. Default: `PostPaid`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the dedicated host belongs.
         :param pulumi.Input[_builtins.str] sale_cycle: The unit of the subscription period of the dedicated host.
@@ -810,6 +813,8 @@ class DedicatedHost(pulumi.CustomResource):
         This resouce used to create a dedicated host and store its initial version. For information about Aliecs Dedicated Host and how to use it, see [What is Resource Aliecs Dedicated Host](https://www.alibabacloud.com/help/doc-detail/134238.htm).
 
         > **NOTE:** Available since v1.91.0.
+
+        > **NOTE:** Destroying a `PrePaid` instance fails with an error since v2.1.0. To destroy it, convert the instance to `PostPaid` by setting `payment_type = "PostPaid"` and re-applying, or unsubscribe it in the Alibaba Cloud console. To remove the instance from the state only, run `terraform state rm`.
 
         ## Example Usage
 
@@ -847,6 +852,7 @@ class DedicatedHost(pulumi.CustomResource):
             expired_time="1",
             sale_cycle="Month")
         ```
+
         ### Deleting ecs.DedicatedHost or removing it from your configuration
 
         The ecs.DedicatedHost resource allows you to manage payment_type = "PrePaid" dedicated host, but Terraform cannot destroy it.
@@ -970,7 +976,7 @@ class DedicatedHost(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] action_on_maintenance: The policy used to migrate the instances from the dedicated host when the dedicated host fails or needs to be repaired online. Valid values: `Migrate`, `Stop`.
+        :param pulumi.Input[_builtins.str] action_on_maintenance: The policy used to migrate the instances from the dedicated host when the dedicated host fails or needs to be repaired online. Valid values: `Migrate`, `Stop`. Default Value: `Stop`.
         :param pulumi.Input[_builtins.str] auto_placement: Specifies whether to add the dedicated host to the resource pool for automatic deployment. If you do not specify the DedicatedHostId parameter when you create an instance on a dedicated host, Alibaba Cloud automatically selects a dedicated host from the resource pool to host the instance. Valid values: `on`, `off`. Default: `on`.
         :param pulumi.Input[_builtins.str] auto_release_time: The automatic release time of the dedicated host. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC+0.
         :param pulumi.Input[_builtins.bool] auto_renew: Specifies whether to automatically renew the subscription dedicated host.
@@ -984,11 +990,11 @@ class DedicatedHost(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to only validate the request. Default: `false`.
         :param pulumi.Input[_builtins.str] expired_time: The subscription period of the dedicated host. The Period parameter takes effect and is required only when the ChargeType parameter is set to PrePaid.
         :param pulumi.Input[_builtins.int] min_quantity: Specify the minimum purchase quantity of a dedicated host.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['DedicatedHostNetworkAttributeArgs', 'DedicatedHostNetworkAttributeArgsDict', 'outputs.DedicatedHostNetworkAttribute']]]] network_attributes: dedicated host network parameters. contains the following attributes:
+        :param pulumi.Input[Sequence[pulumi.Input[Union['DedicatedHostNetworkAttributeArgs', 'DedicatedHostNetworkAttributeArgsDict', 'outputs.DedicatedHostNetworkAttribute']]]] network_attributes: Dedicated host network parameters. See `network_attributes` below.
         :param pulumi.Input[_builtins.str] payment_type: The billing method of the dedicated host. Valid values: `PrePaid`, `PostPaid`. Default: `PostPaid`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the dedicated host belongs.
         :param pulumi.Input[_builtins.str] sale_cycle: The unit of the subscription period of the dedicated host.
-        :param pulumi.Input[_builtins.str] status: The status of the dedicated host.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the dedicated host.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.str] zone_id: The zone ID of the dedicated host. This parameter is empty by default. If you do not specify this parameter, the system automatically selects a zone.
         """
@@ -1071,7 +1077,7 @@ class DedicatedHost(pulumi.CustomResource):
     @pulumi.getter(name="actionOnMaintenance")
     def action_on_maintenance(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The policy used to migrate the instances from the dedicated host when the dedicated host fails or needs to be repaired online. Valid values: `Migrate`, `Stop`.
+        The policy used to migrate the instances from the dedicated host when the dedicated host fails or needs to be repaired online. Valid values: `Migrate`, `Stop`. Default Value: `Stop`.
         """
         return pulumi.get(self, "action_on_maintenance")
 
@@ -1183,7 +1189,7 @@ class DedicatedHost(pulumi.CustomResource):
     @pulumi.getter(name="networkAttributes")
     def network_attributes(self) -> pulumi.Output[Optional[Sequence['outputs.DedicatedHostNetworkAttribute']]]:
         """
-        dedicated host network parameters. contains the following attributes:
+        Dedicated host network parameters. See `network_attributes` below.
         """
         return pulumi.get(self, "network_attributes")
 
@@ -1215,7 +1221,7 @@ class DedicatedHost(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the dedicated host.
+        (String) The status of the dedicated host.
         """
         return pulumi.get(self, "status")
 

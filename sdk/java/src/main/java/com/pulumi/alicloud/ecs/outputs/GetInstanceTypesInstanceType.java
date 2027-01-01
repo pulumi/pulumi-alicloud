@@ -17,7 +17,7 @@ import java.util.Objects;
 @CustomType
 public final class GetInstanceTypesInstanceType {
     /**
-     * @return List of availability zones that support the instance type.
+     * @return (List) List of availability zones that support the instance type.
      * 
      */
     private List<String> availabilityZones;
@@ -37,32 +37,32 @@ public final class GetInstanceTypesInstanceType {
      */
     private Integer eniAmount;
     /**
-     * @return (Available since v1.239.0) The maximum number of IPv6 addresses per ENI.
+     * @return (Int, Available since v1.239.0) The maximum number of IPv6 addresses per ENI.
      * 
      */
     private Integer eniIpv6AddressQuantity;
     /**
-     * @return (Available since v1.239.0) The maximum number of IPv4 addresses per ENI.
+     * @return (Int, Available since v1.239.0) The maximum number of IPv4 addresses per ENI.
      * 
      */
     private Integer eniPrivateIpAddressQuantity;
     /**
-     * @return (Available since v1.239.0) The maximum number of ENIs per instance.
+     * @return (Int, Available since v1.239.0) The maximum number of ENIs per instance.
      * 
      */
     private Integer eniQuantity;
     /**
-     * @return The instance type family.
+     * @return (String) The instance type family.
      * 
      */
     private String family;
     /**
-     * @return A list of GPU attributes of an instance type:
+     * @return A list of GPU attributes of an instance type.
      * 
      */
     private List<GetInstanceTypesInstanceTypeGpus> gpus;
     /**
-     * @return ID of the instance type.
+     * @return (String) ID of the instance type.
      * 
      */
     private String id;
@@ -72,7 +72,7 @@ public final class GetInstanceTypesInstanceType {
      */
     private List<GetInstanceTypesInstanceTypeLocalStorage> localStorages;
     /**
-     * @return (Available since v1.239.0) The maximum number of queues per ENI, including primary and secondary ENIs.
+     * @return (Int, Available since v1.239.0) The maximum number of queues per ENI, including primary and secondary ENIs.
      * 
      */
     private Integer maximumQueueNumberPerEni;
@@ -82,34 +82,34 @@ public final class GetInstanceTypesInstanceType {
      */
     private Double memorySize;
     /**
-     * @return Indicates whether the cloud disk can be attached by using the nonvolatile memory express (NVMe) protocol.
+     * @return (String) Indicates whether the cloud disk can be attached by using the nonvolatile memory express (NVMe) protocol.
      * 
      */
     private String nvmeSupport;
     /**
-     * @return The price of instance type. **Note:** `price` takes effect only if `sortedBy` is set to `Price`.
+     * @return (String) The price of instance type.
      * 
      */
     private String price;
     /**
-     * @return (Available since v1.239.0) The default number of queues per primary ENI.
+     * @return (Int, Available since v1.239.0) The default number of queues per primary ENI.
      * 
      */
     private Integer primaryEniQueueNumber;
     /**
-     * @return (Available since v1.239.0) The default number of queues per secondary ENI.
+     * @return (Int, Available since v1.239.0) The default number of queues per secondary ENI.
      * 
      */
     private Integer secondaryEniQueueNumber;
     /**
-     * @return (Available since v1.239.0) The maximum number of queues on ENIs that the instance type supports.
+     * @return (Int, Available since v1.239.0) The maximum number of queues on ENIs that the instance type supports.
      * 
      */
     private Integer totalEniQueueQuantity;
 
     private GetInstanceTypesInstanceType() {}
     /**
-     * @return List of availability zones that support the instance type.
+     * @return (List) List of availability zones that support the instance type.
      * 
      */
     public List<String> availabilityZones() {
@@ -137,42 +137,42 @@ public final class GetInstanceTypesInstanceType {
         return this.eniAmount;
     }
     /**
-     * @return (Available since v1.239.0) The maximum number of IPv6 addresses per ENI.
+     * @return (Int, Available since v1.239.0) The maximum number of IPv6 addresses per ENI.
      * 
      */
     public Integer eniIpv6AddressQuantity() {
         return this.eniIpv6AddressQuantity;
     }
     /**
-     * @return (Available since v1.239.0) The maximum number of IPv4 addresses per ENI.
+     * @return (Int, Available since v1.239.0) The maximum number of IPv4 addresses per ENI.
      * 
      */
     public Integer eniPrivateIpAddressQuantity() {
         return this.eniPrivateIpAddressQuantity;
     }
     /**
-     * @return (Available since v1.239.0) The maximum number of ENIs per instance.
+     * @return (Int, Available since v1.239.0) The maximum number of ENIs per instance.
      * 
      */
     public Integer eniQuantity() {
         return this.eniQuantity;
     }
     /**
-     * @return The instance type family.
+     * @return (String) The instance type family.
      * 
      */
     public String family() {
         return this.family;
     }
     /**
-     * @return A list of GPU attributes of an instance type:
+     * @return A list of GPU attributes of an instance type.
      * 
      */
     public List<GetInstanceTypesInstanceTypeGpus> gpus() {
         return this.gpus;
     }
     /**
-     * @return ID of the instance type.
+     * @return (String) ID of the instance type.
      * 
      */
     public String id() {
@@ -186,7 +186,7 @@ public final class GetInstanceTypesInstanceType {
         return this.localStorages;
     }
     /**
-     * @return (Available since v1.239.0) The maximum number of queues per ENI, including primary and secondary ENIs.
+     * @return (Int, Available since v1.239.0) The maximum number of queues per ENI, including primary and secondary ENIs.
      * 
      */
     public Integer maximumQueueNumberPerEni() {
@@ -200,35 +200,35 @@ public final class GetInstanceTypesInstanceType {
         return this.memorySize;
     }
     /**
-     * @return Indicates whether the cloud disk can be attached by using the nonvolatile memory express (NVMe) protocol.
+     * @return (String) Indicates whether the cloud disk can be attached by using the nonvolatile memory express (NVMe) protocol.
      * 
      */
     public String nvmeSupport() {
         return this.nvmeSupport;
     }
     /**
-     * @return The price of instance type. **Note:** `price` takes effect only if `sortedBy` is set to `Price`.
+     * @return (String) The price of instance type.
      * 
      */
     public String price() {
         return this.price;
     }
     /**
-     * @return (Available since v1.239.0) The default number of queues per primary ENI.
+     * @return (Int, Available since v1.239.0) The default number of queues per primary ENI.
      * 
      */
     public Integer primaryEniQueueNumber() {
         return this.primaryEniQueueNumber;
     }
     /**
-     * @return (Available since v1.239.0) The default number of queues per secondary ENI.
+     * @return (Int, Available since v1.239.0) The default number of queues per secondary ENI.
      * 
      */
     public Integer secondaryEniQueueNumber() {
         return this.secondaryEniQueueNumber;
     }
     /**
-     * @return (Available since v1.239.0) The maximum number of queues on ENIs that the instance type supports.
+     * @return (Int, Available since v1.239.0) The maximum number of queues on ENIs that the instance type supports.
      * 
      */
     public Integer totalEniQueueQuantity() {

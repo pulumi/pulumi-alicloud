@@ -31,13 +31,13 @@ class GetQueuesQueueResult(dict):
                  polling_wait_seconds: _builtins.int,
                  visibility_timeouts: _builtins.int):
         """
-        :param _builtins.int delay_seconds: This attribute defines the length of time, in seconds, after which every message sent to the queue is dequeued.
-        :param _builtins.str id: The id of the queue, The value is set to `name`.
-        :param _builtins.int maximum_message_size: This indicates the maximum length, in bytes, of any message body sent to the queue.
-        :param _builtins.int message_retention_period: Messages are deleted from the queue after a specified length of time, whether they have been activated or not. This attribute defines the viability period, in seconds, for every message in the queue.
-        :param _builtins.str name: The name of the queue
-        :param _builtins.int polling_wait_seconds: Long polling is measured in seconds. When this attribute is set to 0, long polling is disabled. When it is not set to 0, long polling is enabled and message dequeue requests will be processed only when valid messages are received or when long polling times out.
-        :param _builtins.int visibility_timeouts: Dequeued messages change from active (visible) status to inactive (invisible) status. This attribute defines the length of time, in seconds, that messages remain invisible. Messages return to active status after the set period.
+        :param _builtins.int delay_seconds: (Int) This attribute defines the length of time, in seconds, after which every message sent to the queue is dequeued.
+        :param _builtins.str id: (String) The id of the queue, The value is set to `name`.
+        :param _builtins.int maximum_message_size: (Int) This indicates the maximum length, in bytes, of any message body sent to the queue.
+        :param _builtins.int message_retention_period: (Int) Messages are deleted from the queue after a specified length of time, whether they have been activated or not. This attribute defines the viability period, in seconds, for every message in the queue.
+        :param _builtins.str name: (String) The name of the queue
+        :param _builtins.int polling_wait_seconds: (Int) Long polling is measured in seconds. When this attribute is set to 0, long polling is disabled. When it is not set to 0, long polling is enabled and message dequeue requests will be processed only when valid messages are received or when long polling times out.
+        :param _builtins.int visibility_timeouts: (Int) Dequeued messages change from active (visible) status to inactive (invisible) status. This attribute defines the length of time, in seconds, that messages remain invisible. Messages return to active status after the set period.
         """
         pulumi.set(__self__, "delay_seconds", delay_seconds)
         pulumi.set(__self__, "id", id)
@@ -51,7 +51,7 @@ class GetQueuesQueueResult(dict):
     @pulumi.getter(name="delaySeconds")
     def delay_seconds(self) -> _builtins.int:
         """
-        This attribute defines the length of time, in seconds, after which every message sent to the queue is dequeued.
+        (Int) This attribute defines the length of time, in seconds, after which every message sent to the queue is dequeued.
         """
         return pulumi.get(self, "delay_seconds")
 
@@ -59,7 +59,7 @@ class GetQueuesQueueResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The id of the queue, The value is set to `name`.
+        (String) The id of the queue, The value is set to `name`.
         """
         return pulumi.get(self, "id")
 
@@ -67,7 +67,7 @@ class GetQueuesQueueResult(dict):
     @pulumi.getter(name="maximumMessageSize")
     def maximum_message_size(self) -> _builtins.int:
         """
-        This indicates the maximum length, in bytes, of any message body sent to the queue.
+        (Int) This indicates the maximum length, in bytes, of any message body sent to the queue.
         """
         return pulumi.get(self, "maximum_message_size")
 
@@ -75,7 +75,7 @@ class GetQueuesQueueResult(dict):
     @pulumi.getter(name="messageRetentionPeriod")
     def message_retention_period(self) -> _builtins.int:
         """
-        Messages are deleted from the queue after a specified length of time, whether they have been activated or not. This attribute defines the viability period, in seconds, for every message in the queue.
+        (Int) Messages are deleted from the queue after a specified length of time, whether they have been activated or not. This attribute defines the viability period, in seconds, for every message in the queue.
         """
         return pulumi.get(self, "message_retention_period")
 
@@ -83,7 +83,7 @@ class GetQueuesQueueResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The name of the queue
+        (String) The name of the queue
         """
         return pulumi.get(self, "name")
 
@@ -91,7 +91,7 @@ class GetQueuesQueueResult(dict):
     @pulumi.getter(name="pollingWaitSeconds")
     def polling_wait_seconds(self) -> _builtins.int:
         """
-        Long polling is measured in seconds. When this attribute is set to 0, long polling is disabled. When it is not set to 0, long polling is enabled and message dequeue requests will be processed only when valid messages are received or when long polling times out.
+        (Int) Long polling is measured in seconds. When this attribute is set to 0, long polling is disabled. When it is not set to 0, long polling is enabled and message dequeue requests will be processed only when valid messages are received or when long polling times out.
         """
         return pulumi.get(self, "polling_wait_seconds")
 
@@ -99,7 +99,7 @@ class GetQueuesQueueResult(dict):
     @pulumi.getter(name="visibilityTimeouts")
     def visibility_timeouts(self) -> _builtins.int:
         """
-        Dequeued messages change from active (visible) status to inactive (invisible) status. This attribute defines the length of time, in seconds, that messages remain invisible. Messages return to active status after the set period.
+        (Int) Dequeued messages change from active (visible) status to inactive (invisible) status. This attribute defines the length of time, in seconds, that messages remain invisible. Messages return to active status after the set period.
         """
         return pulumi.get(self, "visibility_timeouts")
 
@@ -115,12 +115,12 @@ class GetTopicSubscriptionsSubscriptionResult(dict):
                  notify_strategy: _builtins.str,
                  topic_name: _builtins.str):
         """
-        :param _builtins.str endpoint: Describe the terminal address of the message received in this subscription.
-        :param _builtins.str filter_tag: A string to filter resulting messages of the topic by their message tag.
-        :param _builtins.str id: The ID of the topic subscription. The value is set to `name`.
-        :param _builtins.str name: The name of the subscription.
-        :param _builtins.str notify_content_format: The NotifyContentFormat attribute of Subscription. This attribute specifies the content format of the messages pushed to users.
-        :param _builtins.str notify_strategy: The NotifyStrategy attribute of Subscription. This attribute specifies the retry strategy when message sending fails.
+        :param _builtins.str endpoint: (String) Describe the terminal address of the message received in this subscription.
+        :param _builtins.str filter_tag: (String) A string to filter resulting messages of the topic by their message tag.
+        :param _builtins.str id: (String) The ID of the topic subscription. The value is set to `name`.
+        :param _builtins.str name: (String) The name of the subscription.
+        :param _builtins.str notify_content_format: (String) The NotifyContentFormat attribute of Subscription. This attribute specifies the content format of the messages pushed to users.
+        :param _builtins.str notify_strategy: (String) The NotifyStrategy attribute of Subscription. This attribute specifies the retry strategy when message sending fails.
         :param _builtins.str topic_name: Two topics on a single account in the same region cannot have the same name. A topic name must start with an English letter or a digit, and can contain English letters, digits, and hyphens, with the length not exceeding 256 characters.
         """
         pulumi.set(__self__, "endpoint", endpoint)
@@ -135,7 +135,7 @@ class GetTopicSubscriptionsSubscriptionResult(dict):
     @pulumi.getter
     def endpoint(self) -> _builtins.str:
         """
-        Describe the terminal address of the message received in this subscription.
+        (String) Describe the terminal address of the message received in this subscription.
         """
         return pulumi.get(self, "endpoint")
 
@@ -143,7 +143,7 @@ class GetTopicSubscriptionsSubscriptionResult(dict):
     @pulumi.getter(name="filterTag")
     def filter_tag(self) -> _builtins.str:
         """
-        A string to filter resulting messages of the topic by their message tag.
+        (String) A string to filter resulting messages of the topic by their message tag.
         """
         return pulumi.get(self, "filter_tag")
 
@@ -151,7 +151,7 @@ class GetTopicSubscriptionsSubscriptionResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the topic subscription. The value is set to `name`.
+        (String) The ID of the topic subscription. The value is set to `name`.
         """
         return pulumi.get(self, "id")
 
@@ -159,7 +159,7 @@ class GetTopicSubscriptionsSubscriptionResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The name of the subscription.
+        (String) The name of the subscription.
         """
         return pulumi.get(self, "name")
 
@@ -167,7 +167,7 @@ class GetTopicSubscriptionsSubscriptionResult(dict):
     @pulumi.getter(name="notifyContentFormat")
     def notify_content_format(self) -> _builtins.str:
         """
-        The NotifyContentFormat attribute of Subscription. This attribute specifies the content format of the messages pushed to users.
+        (String) The NotifyContentFormat attribute of Subscription. This attribute specifies the content format of the messages pushed to users.
         """
         return pulumi.get(self, "notify_content_format")
 
@@ -175,7 +175,7 @@ class GetTopicSubscriptionsSubscriptionResult(dict):
     @pulumi.getter(name="notifyStrategy")
     def notify_strategy(self) -> _builtins.str:
         """
-        The NotifyStrategy attribute of Subscription. This attribute specifies the retry strategy when message sending fails.
+        (String) The NotifyStrategy attribute of Subscription. This attribute specifies the retry strategy when message sending fails.
         """
         return pulumi.get(self, "notify_strategy")
 
@@ -196,10 +196,10 @@ class GetTopicsTopicResult(dict):
                  maximum_message_size: _builtins.int,
                  name: _builtins.str):
         """
-        :param _builtins.str id: The id of the topic. The value is set to `name`.
-        :param _builtins.bool logging_enabled: Whether to enable logging.
-        :param _builtins.int maximum_message_size: This indicates the maximum length, in bytes, of any message body sent to the topic.
-        :param _builtins.str name: The name of the topic.
+        :param _builtins.str id: (String) The id of the topic. The value is set to `name`.
+        :param _builtins.bool logging_enabled: (Bool) Whether to enable logging.
+        :param _builtins.int maximum_message_size: (Int) This indicates the maximum length, in bytes, of any message body sent to the topic.
+        :param _builtins.str name: (String) The name of the topic.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "logging_enabled", logging_enabled)
@@ -210,7 +210,7 @@ class GetTopicsTopicResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The id of the topic. The value is set to `name`.
+        (String) The id of the topic. The value is set to `name`.
         """
         return pulumi.get(self, "id")
 
@@ -218,7 +218,7 @@ class GetTopicsTopicResult(dict):
     @pulumi.getter(name="loggingEnabled")
     def logging_enabled(self) -> _builtins.bool:
         """
-        Whether to enable logging.
+        (Bool) Whether to enable logging.
         """
         return pulumi.get(self, "logging_enabled")
 
@@ -226,7 +226,7 @@ class GetTopicsTopicResult(dict):
     @pulumi.getter(name="maximumMessageSize")
     def maximum_message_size(self) -> _builtins.int:
         """
-        This indicates the maximum length, in bytes, of any message body sent to the topic.
+        (Int) This indicates the maximum length, in bytes, of any message body sent to the topic.
         """
         return pulumi.get(self, "maximum_message_size")
 
@@ -234,7 +234,7 @@ class GetTopicsTopicResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The name of the topic.
+        (String) The name of the topic.
         """
         return pulumi.get(self, "name")
 

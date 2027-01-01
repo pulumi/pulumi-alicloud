@@ -5,6 +5,7 @@ package com.pulumi.alicloud.esa.inputs;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import java.lang.Boolean;
 import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
@@ -46,14 +47,14 @@ public final class RoutineState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The time when the routine was created.
+     * (String) The time when the routine was created.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The time when the routine was created.
+     * @return (String) The time when the routine was created.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -91,14 +92,29 @@ public final class RoutineState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The most recent committed code version of the routine.
+     * Specifies whether the routine contains Assets files. If not set, the value returned by the service is used. Changing this property forces a new resource to be created.
+     * 
+     */
+    @Import(name="hasAssets")
+    private @Nullable Output<Boolean> hasAssets;
+
+    /**
+     * @return Specifies whether the routine contains Assets files. If not set, the value returned by the service is used. Changing this property forces a new resource to be created.
+     * 
+     */
+    public Optional<Output<Boolean>> hasAssets() {
+        return Optional.ofNullable(this.hasAssets);
+    }
+
+    /**
+     * (String) The most recent committed code version of the routine.
      * 
      */
     @Import(name="latestCodeVersion")
     private @Nullable Output<String> latestCodeVersion;
 
     /**
-     * @return The most recent committed code version of the routine.
+     * @return (String) The most recent committed code version of the routine.
      * 
      */
     public Optional<Output<String>> latestCodeVersion() {
@@ -128,6 +144,7 @@ public final class RoutineState extends com.pulumi.resources.ResourceArgs {
         this.createTime = $.createTime;
         this.deployEnv = $.deployEnv;
         this.description = $.description;
+        this.hasAssets = $.hasAssets;
         this.latestCodeVersion = $.latestCodeVersion;
         this.name = $.name;
     }
@@ -193,7 +210,7 @@ public final class RoutineState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The time when the routine was created.
+         * @param createTime (String) The time when the routine was created.
          * 
          * @return builder
          * 
@@ -204,7 +221,7 @@ public final class RoutineState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The time when the routine was created.
+         * @param createTime (String) The time when the routine was created.
          * 
          * @return builder
          * 
@@ -256,7 +273,28 @@ public final class RoutineState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param latestCodeVersion The most recent committed code version of the routine.
+         * @param hasAssets Specifies whether the routine contains Assets files. If not set, the value returned by the service is used. Changing this property forces a new resource to be created.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder hasAssets(@Nullable Output<Boolean> hasAssets) {
+            $.hasAssets = hasAssets;
+            return this;
+        }
+
+        /**
+         * @param hasAssets Specifies whether the routine contains Assets files. If not set, the value returned by the service is used. Changing this property forces a new resource to be created.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder hasAssets(Boolean hasAssets) {
+            return hasAssets(Output.of(hasAssets));
+        }
+
+        /**
+         * @param latestCodeVersion (String) The most recent committed code version of the routine.
          * 
          * @return builder
          * 
@@ -267,7 +305,7 @@ public final class RoutineState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param latestCodeVersion The most recent committed code version of the routine.
+         * @param latestCodeVersion (String) The most recent committed code version of the routine.
          * 
          * @return builder
          * 

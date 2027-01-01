@@ -93,7 +93,7 @@ class GetDBClusterLakeVersionsResult:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the resource group.
+        (String) The ID of the resource group.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -101,7 +101,7 @@ class GetDBClusterLakeVersionsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -109,7 +109,7 @@ class GetDBClusterLakeVersionsResult:
     @pulumi.getter
     def versions(self) -> Sequence['outputs.GetDBClusterLakeVersionsVersionResult']:
         """
-        A list of Adb Db Clusters. Each element contains the following attributes:
+        A list of Adb Db Clusters.
         """
         return pulumi.get(self, "versions")
 

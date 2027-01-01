@@ -471,15 +471,15 @@ namespace Pulumi.AliCloud.CS
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Nodepool IDs.
+        /// (List) A list of Nodepool IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// The name of node pool.
+        /// (String) The name of node pool.
         /// </summary>
         public readonly string? NodePoolName;
         /// <summary>
-        /// A list of Nodepool Entries. Each element contains the following attributes:
+        /// A list of Nodepool Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetKubernetesNodePoolsNodepoolResult> Nodepools;
         public readonly string? OutputFile;

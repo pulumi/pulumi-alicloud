@@ -13,7 +13,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class DirectorySamlServiceProvider {
     /**
-     * @return ACS URL of SP.
+     * @return (String) ACS URL of SP.
      * 
      */
     private @Nullable String acsUrl;
@@ -28,12 +28,12 @@ public final class DirectorySamlServiceProvider {
      */
     private @Nullable String certificateType;
     /**
-     * @return SP metadata document (Base64 encoding).
+     * @return (String) SP metadata document (Base64 encoding).
      * 
      */
     private @Nullable String encodedMetadataDocument;
     /**
-     * @return SP identity.
+     * @return (String) SP identity.
      * 
      */
     private @Nullable String entityId;
@@ -45,7 +45,7 @@ public final class DirectorySamlServiceProvider {
 
     private DirectorySamlServiceProvider() {}
     /**
-     * @return ACS URL of SP.
+     * @return (String) ACS URL of SP.
      * 
      */
     public Optional<String> acsUrl() {
@@ -66,14 +66,14 @@ public final class DirectorySamlServiceProvider {
         return Optional.ofNullable(this.certificateType);
     }
     /**
-     * @return SP metadata document (Base64 encoding).
+     * @return (String) SP metadata document (Base64 encoding).
      * 
      */
     public Optional<String> encodedMetadataDocument() {
         return Optional.ofNullable(this.encodedMetadataDocument);
     }
     /**
-     * @return SP identity.
+     * @return (String) SP identity.
      * 
      */
     public Optional<String> entityId() {

@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetDatabasesResult {
     /**
-     * @return A list of PolarDB cluster databases. Each element contains the following attributes:
+     * @return A list of PolarDB cluster databases.
      * 
      */
     private List<GetDatabasesDatabase> databases;
@@ -27,14 +27,14 @@ public final class GetDatabasesResult {
     private String id;
     private @Nullable String nameRegex;
     /**
-     * @return database name of the cluster.
+     * @return (List) database name of the cluster.
      * 
      */
     private List<String> names;
 
     private GetDatabasesResult() {}
     /**
-     * @return A list of PolarDB cluster databases. Each element contains the following attributes:
+     * @return A list of PolarDB cluster databases.
      * 
      */
     public List<GetDatabasesDatabase> databases() {
@@ -54,7 +54,7 @@ public final class GetDatabasesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return database name of the cluster.
+     * @return (List) database name of the cluster.
      * 
      */
     public List<String> names() {

@@ -77,11 +77,11 @@ export interface GetUserProvisioningEventsArgs {
  */
 export interface GetUserProvisioningEventsResult {
     /**
-     * Directory ID
+     * (String) Directory ID
      */
     readonly directoryId: string;
     /**
-     * A list of User Provisioning Event Entries. Each element contains the following attributes:
+     * A list of User Provisioning Event Entries.
      */
     readonly events: outputs.cloudsso.GetUserProvisioningEventsEvent[];
     /**
@@ -89,12 +89,12 @@ export interface GetUserProvisioningEventsResult {
      */
     readonly id: string;
     /**
-     * A list of User Provisioning Event IDs.
+     * (List) A list of User Provisioning Event IDs.
      */
     readonly ids: string[];
     readonly outputFile?: string;
     /**
-     * The ID of the User Provisioning.
+     * (String) The ID of the User Provisioning.
      */
     readonly userProvisioningId?: string;
 }

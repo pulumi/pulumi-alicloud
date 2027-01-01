@@ -157,28 +157,28 @@ public class OssScanConfig extends com.pulumi.resources.CustomResource {
         return this.bucketNameLists;
     }
     /**
-     * The maximum number of objects that can be extracted during decompression. Valid values: 1 to 1000. If the maximum number of objects that can be extracted is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
+     * The maximum number of objects that can be extracted during decompression. Valid values: `1` to `1000`. If the maximum number of objects that can be extracted is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
      * 
      */
     @Export(name="decompressMaxFileCount", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> decompressMaxFileCount;
 
     /**
-     * @return The maximum number of objects that can be extracted during decompression. Valid values: 1 to 1000. If the maximum number of objects that can be extracted is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
+     * @return The maximum number of objects that can be extracted during decompression. Valid values: `1` to `1000`. If the maximum number of objects that can be extracted is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
      * 
      */
     public Output<Optional<Integer>> decompressMaxFileCount() {
         return Codegen.optional(this.decompressMaxFileCount);
     }
     /**
-     * The maximum number of decompression levels when multi-level packages are decompressed. Valid values: 1 to 5. If the maximum number of decompression levels is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
+     * The maximum number of decompression levels when multi-level packages are decompressed. Valid values: `1` to `5`. If the maximum number of decompression levels is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
      * 
      */
     @Export(name="decompressMaxLayer", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> decompressMaxLayer;
 
     /**
-     * @return The maximum number of decompression levels when multi-level packages are decompressed. Valid values: 1 to 5. If the maximum number of decompression levels is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
+     * @return The maximum number of decompression levels when multi-level packages are decompressed. Valid values: `1` to `5`. If the maximum number of decompression levels is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
      * 
      */
     public Output<Optional<Integer>> decompressMaxLayer() {

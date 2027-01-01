@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Dns
         /// <summary>
         /// This data source provides a list of Alidns Domain Groups in an Alibaba Cloud account according to the specified filters.
         /// 
-        /// &gt; **NOTE:**  Available in 1.85.0+.
+        /// &gt; **NOTE:** Available since v1.85.0.
         /// 
         /// ## Example Usage
         /// 
@@ -47,7 +47,7 @@ namespace Pulumi.AliCloud.Dns
         /// <summary>
         /// This data source provides a list of Alidns Domain Groups in an Alibaba Cloud account according to the specified filters.
         /// 
-        /// &gt; **NOTE:**  Available in 1.85.0+.
+        /// &gt; **NOTE:** Available since v1.85.0.
         /// 
         /// ## Example Usage
         /// 
@@ -80,7 +80,7 @@ namespace Pulumi.AliCloud.Dns
         /// <summary>
         /// This data source provides a list of Alidns Domain Groups in an Alibaba Cloud account according to the specified filters.
         /// 
-        /// &gt; **NOTE:**  Available in 1.85.0+.
+        /// &gt; **NOTE:** Available since v1.85.0.
         /// 
         /// ## Example Usage
         /// 
@@ -181,7 +181,7 @@ namespace Pulumi.AliCloud.Dns
     public sealed class GetAlidnsDomainGroupsResult
     {
         /// <summary>
-        /// A list of instances. Each element contains the following attributes:
+        /// A list of instances.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAlidnsDomainGroupsGroupResult> Groups;
         /// <summary>
@@ -189,12 +189,12 @@ namespace Pulumi.AliCloud.Dns
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of instance IDs.
+        /// (List) A list of instance IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of domain group names.
+        /// (List) A list of domain group names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;

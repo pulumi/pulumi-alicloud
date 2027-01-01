@@ -75,7 +75,7 @@ class GetVpcCenTrFirewallsResult:
     @pulumi.getter(name="cenId")
     def cen_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the CEN instance.
+        (String) The ID of the CEN instance.
         """
         return pulumi.get(self, "cen_id")
 
@@ -88,7 +88,7 @@ class GetVpcCenTrFirewallsResult:
     @pulumi.getter(name="firewallId")
     def firewall_id(self) -> Optional[_builtins.str]:
         """
-        Firewall ID
+        (String) Firewall ID
         """
         return pulumi.get(self, "firewall_id")
 
@@ -96,7 +96,7 @@ class GetVpcCenTrFirewallsResult:
     @pulumi.getter(name="firewallName")
     def firewall_name(self) -> Optional[_builtins.str]:
         """
-        The name of Cloud Firewall.
+        (String) The name of Cloud Firewall.
         """
         return pulumi.get(self, "firewall_name")
 
@@ -104,7 +104,7 @@ class GetVpcCenTrFirewallsResult:
     @pulumi.getter(name="firewallSwitchStatus")
     def firewall_switch_status(self) -> Optional[_builtins.str]:
         """
-        The status of the VPC boundary firewall. Value:-**opened**: opened-**closed**: closed-**notconfigured**: indicates that the VPC boundary firewall has not been configured yet.-**configured**: indicates that the VPC boundary firewall has been configured.-**creating**: indicates that a VPC boundary firewall is being created.-**opening**: indicates that the VPC border firewall is being enabled.-**deleting**: indicates that the VPC boundary firewall is being deleted.> If this parameter is not set, the VPC boundary firewall in all states is queried.
+        (String) The status of the VPC boundary firewall. Value:-**opened**: opened-**closed**: closed-**notconfigured**: indicates that the VPC boundary firewall has not been configured yet.-**configured**: indicates that the VPC boundary firewall has been configured.-**creating**: indicates that a VPC boundary firewall is being created.-**opening**: indicates that the VPC border firewall is being enabled.-**deleting**: indicates that the VPC boundary firewall is being deleted.> If this parameter is not set, the VPC boundary firewall in all states is queried.
         """
         return pulumi.get(self, "firewall_switch_status")
 
@@ -112,7 +112,7 @@ class GetVpcCenTrFirewallsResult:
     @pulumi.getter
     def firewalls(self) -> Sequence['outputs.GetVpcCenTrFirewallsFirewallResult']:
         """
-        A list of Vpc Cen Tr Firewall Entries. Each element contains the following attributes:
+        A list of Vpc Cen Tr Firewall Entries.
         """
         return pulumi.get(self, "firewalls")
 
@@ -128,7 +128,7 @@ class GetVpcCenTrFirewallsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Vpc Cen Tr Firewall IDs.
+        (List) A list of Vpc Cen Tr Firewall IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -151,7 +151,7 @@ class GetVpcCenTrFirewallsResult:
     @pulumi.getter(name="regionNo")
     def region_no(self) -> Optional[_builtins.str]:
         """
-        The region ID of the transit router instance.
+        (String) The region ID of the transit router instance.
         """
         return pulumi.get(self, "region_no")
 
@@ -159,7 +159,7 @@ class GetVpcCenTrFirewallsResult:
     @pulumi.getter(name="routeMode")
     def route_mode(self) -> Optional[_builtins.str]:
         """
-        The routing pattern. Value: managed: indicates automatic mode
+        (String) The routing pattern. Value: managed: indicates automatic mode
         """
         return pulumi.get(self, "route_mode")
 
@@ -167,7 +167,7 @@ class GetVpcCenTrFirewallsResult:
     @pulumi.getter(name="transitRouterId")
     def transit_router_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the transit router instance.
+        (String) The ID of the transit router instance.
         """
         return pulumi.get(self, "transit_router_id")
 
@@ -347,7 +347,7 @@ def get_vpc_cen_tr_firewalls(cen_id: Optional[_builtins.str] = None,
     :param _builtins.int page_number: Current page number.
     :param _builtins.int page_size: The maximum number of pieces of data per page that are displayed during a paged query. The default value is 10.
     :param _builtins.str region_no: The region ID of the transit router instance.
-    :param _builtins.str route_mode: The routing pattern. Value: managed: indicates automatic mode
+    :param _builtins.str route_mode: The routing mode. Supported values:
     :param _builtins.str transit_router_id: The ID of the transit router instance.
     """
     __args__ = dict()
@@ -534,7 +534,7 @@ def get_vpc_cen_tr_firewalls_output(cen_id: pulumi.Input[Optional[_builtins.str]
     :param _builtins.int page_number: Current page number.
     :param _builtins.int page_size: The maximum number of pieces of data per page that are displayed during a paged query. The default value is 10.
     :param _builtins.str region_no: The region ID of the transit router instance.
-    :param _builtins.str route_mode: The routing pattern. Value: managed: indicates automatic mode
+    :param _builtins.str route_mode: The routing mode. Supported values:
     :param _builtins.str transit_router_id: The ID of the transit router instance.
     """
     __args__ = dict()

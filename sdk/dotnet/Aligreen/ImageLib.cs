@@ -72,13 +72,13 @@ namespace Pulumi.AliCloud.Aligreen
         public Output<ImmutableArray<string>> BizTypes { get; private set; } = null!;
 
         /// <summary>
-        /// The category of the image library. Valid values: BLACK: a blacklist, WHITE: a whitelist, REVIEW: a review list
+        /// The category of the image library. Valid values: `BLACK`: a blacklist, WHITE: a whitelist, REVIEW: a review list
         /// </summary>
         [Output("category")]
         public Output<string> Category { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies whether to enable the image library. Valid values: true: Enable the image library. This is the default value. false: Disable the image library.
+        /// Specifies whether to enable the image library. Valid values: `True`: Enable the image library. This is the default value. false: Disable the image library.
         /// </summary>
         [Output("enable")]
         public Output<bool> Enable { get; private set; } = null!;
@@ -90,7 +90,7 @@ namespace Pulumi.AliCloud.Aligreen
         public Output<string> ImageLibName { get; private set; } = null!;
 
         /// <summary>
-        /// The moderation scenario to which the custom image library applies. Valid values: PORN: pornography detection, AD: ad detection, ILLEGAL: terrorist content detection
+        /// The moderation scenario to which the custom image library applies. Valid values: `PORN`: pornography detection, AD: ad detection, ILLEGAL: terrorist content detection
         /// </summary>
         [Output("scene")]
         public Output<string> Scene { get; private set; } = null!;
@@ -154,13 +154,13 @@ namespace Pulumi.AliCloud.Aligreen
         }
 
         /// <summary>
-        /// The category of the image library. Valid values: BLACK: a blacklist, WHITE: a whitelist, REVIEW: a review list
+        /// The category of the image library. Valid values: `BLACK`: a blacklist, WHITE: a whitelist, REVIEW: a review list
         /// </summary>
         [Input("category", required: true)]
         public Input<string> Category { get; set; } = null!;
 
         /// <summary>
-        /// Specifies whether to enable the image library. Valid values: true: Enable the image library. This is the default value. false: Disable the image library.
+        /// Specifies whether to enable the image library. Valid values: `True`: Enable the image library. This is the default value. false: Disable the image library.
         /// </summary>
         [Input("enable")]
         public Input<bool>? Enable { get; set; }
@@ -172,7 +172,7 @@ namespace Pulumi.AliCloud.Aligreen
         public Input<string> ImageLibName { get; set; } = null!;
 
         /// <summary>
-        /// The moderation scenario to which the custom image library applies. Valid values: PORN: pornography detection, AD: ad detection, ILLEGAL: terrorist content detection
+        /// The moderation scenario to which the custom image library applies. Valid values: `PORN`: pornography detection, AD: ad detection, ILLEGAL: terrorist content detection
         /// </summary>
         [Input("scene", required: true)]
         public Input<string> Scene { get; set; } = null!;
@@ -198,13 +198,13 @@ namespace Pulumi.AliCloud.Aligreen
         }
 
         /// <summary>
-        /// The category of the image library. Valid values: BLACK: a blacklist, WHITE: a whitelist, REVIEW: a review list
+        /// The category of the image library. Valid values: `BLACK`: a blacklist, WHITE: a whitelist, REVIEW: a review list
         /// </summary>
         [Input("category")]
         public Input<string>? Category { get; set; }
 
         /// <summary>
-        /// Specifies whether to enable the image library. Valid values: true: Enable the image library. This is the default value. false: Disable the image library.
+        /// Specifies whether to enable the image library. Valid values: `True`: Enable the image library. This is the default value. false: Disable the image library.
         /// </summary>
         [Input("enable")]
         public Input<bool>? Enable { get; set; }
@@ -216,7 +216,7 @@ namespace Pulumi.AliCloud.Aligreen
         public Input<string>? ImageLibName { get; set; }
 
         /// <summary>
-        /// The moderation scenario to which the custom image library applies. Valid values: PORN: pornography detection, AD: ad detection, ILLEGAL: terrorist content detection
+        /// The moderation scenario to which the custom image library applies. Valid values: `PORN`: pornography detection, AD: ad detection, ILLEGAL: terrorist content detection
         /// </summary>
         [Input("scene")]
         public Input<string>? Scene { get; set; }

@@ -32,14 +32,14 @@ public final class GetEnterpriseUsersPlainArgs extends com.pulumi.resources.Invo
     }
 
     /**
-     * A regex string to filter the results by the DMS Enterprise User nick_name.
+     * A regex string to filter the results by the DMS Enterprise User `nickName`.
      * 
      */
     @Import(name="nameRegex")
     private @Nullable String nameRegex;
 
     /**
-     * @return A regex string to filter the results by the DMS Enterprise User nick_name.
+     * @return A regex string to filter the results by the DMS Enterprise User `nickName`.
      * 
      */
     public Optional<String> nameRegex() {
@@ -92,14 +92,14 @@ public final class GetEnterpriseUsersPlainArgs extends com.pulumi.resources.Invo
     }
 
     /**
-     * The status of the user.
+     * The status of the user. Valid values: `DELETE`, `DISABLE`, `NORMAL`.
      * 
      */
     @Import(name="status")
     private @Nullable String status;
 
     /**
-     * @return The status of the user.
+     * @return The status of the user. Valid values: `DELETE`, `DISABLE`, `NORMAL`.
      * 
      */
     public Optional<String> status() {
@@ -173,7 +173,7 @@ public final class GetEnterpriseUsersPlainArgs extends com.pulumi.resources.Invo
         }
 
         /**
-         * @param nameRegex A regex string to filter the results by the DMS Enterprise User nick_name.
+         * @param nameRegex A regex string to filter the results by the DMS Enterprise User `nickName`.
          * 
          * @return builder
          * 
@@ -217,7 +217,7 @@ public final class GetEnterpriseUsersPlainArgs extends com.pulumi.resources.Invo
         }
 
         /**
-         * @param status The status of the user.
+         * @param status The status of the user. Valid values: `DELETE`, `DISABLE`, `NORMAL`.
          * 
          * @return builder
          * 

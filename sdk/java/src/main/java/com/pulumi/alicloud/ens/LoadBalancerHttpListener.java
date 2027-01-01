@@ -360,14 +360,14 @@ public class LoadBalancerHttpListener extends com.pulumi.resources.CustomResourc
         return Codegen.optional(this.scheduler);
     }
     /**
-     * The status of the listener. Set it to `running` to start the listener or `stopped` to stop it. If not specified, the listener is created in the `stopped` state.
+     * The status of the listener. Set it to `running` to start the listener or `stopped` to stop it. If not specified, the listener is created in the `stopped` state. Valid values: `running`, `stopped`.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the listener. Set it to `running` to start the listener or `stopped` to stop it. If not specified, the listener is created in the `stopped` state.
+     * @return The status of the listener. Set it to `running` to start the listener or `stopped` to stop it. If not specified, the listener is created in the `stopped` state. Valid values: `running`, `stopped`.
      * 
      */
     public Output<String> status() {

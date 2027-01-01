@@ -91,21 +91,21 @@ namespace Pulumi.AliCloud.Vpc
         public Output<int?> CidrMask { get; private set; } = null!;
 
         /// <summary>
-        /// Instance creation time.
+        /// (String) Instance creation time.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
 
         /// <summary>
         /// The description of the ipam pool alloctaion.
-        /// It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+        /// It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with `http://` or `Https`. If it is not filled in, it is empty. The default value is empty.
         /// </summary>
         [Output("ipamPoolAllocationDescription")]
         public Output<string?> IpamPoolAllocationDescription { get; private set; } = null!;
 
         /// <summary>
         /// The name of the ipam pool allocation.
-        /// It must be 1 to 128 characters in length and cannot start with 'http:// 'or 'https.
+        /// It must be 1 to 128 characters in length and cannot start with `http://` or `Https`.
         /// </summary>
         [Output("ipamPoolAllocationName")]
         public Output<string?> IpamPoolAllocationName { get; private set; } = null!;
@@ -117,14 +117,14 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> IpamPoolId { get; private set; } = null!;
 
         /// <summary>
-        /// When the IPAM Pool to which CIDR is allocated has the region attribute, this attribute is the IPAM Pool region.
+        /// (String) When the IPAM Pool to which CIDR is allocated has the region attribute, this attribute is the IPAM Pool region.
         /// When the IPAM Pool to which CIDR is allocated does not have the region attribute, this attribute is the IPAM region.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the instance. Value:
+        /// (String) The status of the instance. Value:
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -191,14 +191,14 @@ namespace Pulumi.AliCloud.Vpc
 
         /// <summary>
         /// The description of the ipam pool alloctaion.
-        /// It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+        /// It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with `http://` or `Https`. If it is not filled in, it is empty. The default value is empty.
         /// </summary>
         [Input("ipamPoolAllocationDescription")]
         public Input<string>? IpamPoolAllocationDescription { get; set; }
 
         /// <summary>
         /// The name of the ipam pool allocation.
-        /// It must be 1 to 128 characters in length and cannot start with 'http:// 'or 'https.
+        /// It must be 1 to 128 characters in length and cannot start with `http://` or `Https`.
         /// </summary>
         [Input("ipamPoolAllocationName")]
         public Input<string>? IpamPoolAllocationName { get; set; }
@@ -232,21 +232,21 @@ namespace Pulumi.AliCloud.Vpc
         public Input<int>? CidrMask { get; set; }
 
         /// <summary>
-        /// Instance creation time.
+        /// (String) Instance creation time.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
 
         /// <summary>
         /// The description of the ipam pool alloctaion.
-        /// It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+        /// It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with `http://` or `Https`. If it is not filled in, it is empty. The default value is empty.
         /// </summary>
         [Input("ipamPoolAllocationDescription")]
         public Input<string>? IpamPoolAllocationDescription { get; set; }
 
         /// <summary>
         /// The name of the ipam pool allocation.
-        /// It must be 1 to 128 characters in length and cannot start with 'http:// 'or 'https.
+        /// It must be 1 to 128 characters in length and cannot start with `http://` or `Https`.
         /// </summary>
         [Input("ipamPoolAllocationName")]
         public Input<string>? IpamPoolAllocationName { get; set; }
@@ -258,14 +258,14 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? IpamPoolId { get; set; }
 
         /// <summary>
-        /// When the IPAM Pool to which CIDR is allocated has the region attribute, this attribute is the IPAM Pool region.
+        /// (String) When the IPAM Pool to which CIDR is allocated has the region attribute, this attribute is the IPAM Pool region.
         /// When the IPAM Pool to which CIDR is allocated does not have the region attribute, this attribute is the IPAM region.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
 
         /// <summary>
-        /// The status of the instance. Value:
+        /// (String) The status of the instance. Value:
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

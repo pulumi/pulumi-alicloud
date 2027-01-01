@@ -33,14 +33,14 @@ public final class BackupPolicyArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Backup time, in the format of HH:mmZ- HH:mm Z.
+     * Backup time, in the format of HH:mmZ- HH:mm Z. Default Value: `02:00Z-03:00Z`.
      * 
      */
     @Import(name="backupTime")
     private @Nullable Output<String> backupTime;
 
     /**
-     * @return Backup time, in the format of HH:mmZ- HH:mm Z.
+     * @return Backup time, in the format of HH:mmZ- HH:mm Z. Default Value: `02:00Z-03:00Z`.
      * 
      */
     public Optional<Output<String>> backupTime() {
@@ -120,7 +120,7 @@ public final class BackupPolicyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param backupTime Backup time, in the format of HH:mmZ- HH:mm Z.
+         * @param backupTime Backup time, in the format of HH:mmZ- HH:mm Z. Default Value: `02:00Z-03:00Z`.
          * 
          * @return builder
          * 
@@ -131,7 +131,7 @@ public final class BackupPolicyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param backupTime Backup time, in the format of HH:mmZ- HH:mm Z.
+         * @param backupTime Backup time, in the format of HH:mmZ- HH:mm Z. Default Value: `02:00Z-03:00Z`.
          * 
          * @return builder
          * 

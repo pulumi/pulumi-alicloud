@@ -18,6 +18,8 @@ import (
 //
 // > **NOTE:** Available since v1.134.0.
 //
+// > **NOTE:** The `passwordWo` and `passwordWoVersion` arguments require Terraform v1.11.0 or later.
+//
 // ## Example Usage
 //
 // # Basic Usage
@@ -74,7 +76,7 @@ import (
 //
 // ```
 //
-// > **Note:**
+// > **NOTE:**
 // A maximum of 10 mailing addresses can be added.
 // Individual users: Up to 10 mailing addresses can be deleted within a month.
 // Enterprise users: Up to 10 mailing addresses can be deleted within a month.
@@ -93,13 +95,20 @@ type MailAddress struct {
 
 	// The sender address. The email address must be filled in the format of account@domain, and only lowercase letters or numbers can be used.
 	AccountName pulumi.StringOutput `pulumi:"accountName"`
-	// Account password. The password must be length 10-20 string, contains numbers, uppercase letters, lowercase letters at the same time.
+	// The ID of the associated configuration set.
+	ConfigSetId pulumi.StringPtrOutput `pulumi:"configSetId"`
+	// Account password. The password must be length 10-20 string, contains numbers, uppercase letters, lowercase letters at the same time. It conflicts with `passwordWo`.
 	Password pulumi.StringPtrOutput `pulumi:"password"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The write-only password. It is only sent to the server when the resource is created or the `passwordWoVersion` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `passwordWoVersion`. It conflicts with `password`.
+	PasswordWo pulumi.StringPtrOutput `pulumi:"passwordWo"`
+	// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `passwordWo` changes. This parameter must be specified together with `passwordWo`.
+	PasswordWoVersion pulumi.IntPtrOutput `pulumi:"passwordWoVersion"`
 	// Return address.
 	ReplyAddress pulumi.StringPtrOutput `pulumi:"replyAddress"`
 	// Account type. Valid values: `batch`, `trigger`.
 	Sendtype pulumi.StringOutput `pulumi:"sendtype"`
-	// Account Status freeze: 1, normal: 0.
+	// (String) Account Status freeze: 1, normal: 0.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -119,8 +128,12 @@ func NewMailAddress(ctx *pulumi.Context,
 	if args.Password != nil {
 		args.Password = pulumi.ToSecret(args.Password).(pulumi.StringPtrInput)
 	}
+	if args.PasswordWo != nil {
+		args.PasswordWo = pulumi.ToSecret(args.PasswordWo).(pulumi.StringPtrInput)
+	}
 	secrets := pulumi.AdditionalSecretOutputs([]string{
 		"password",
+		"passwordWo",
 	})
 	opts = append(opts, secrets)
 	opts = internal.PkgResourceDefaultOpts(opts)
@@ -148,26 +161,40 @@ func GetMailAddress(ctx *pulumi.Context,
 type mailAddressState struct {
 	// The sender address. The email address must be filled in the format of account@domain, and only lowercase letters or numbers can be used.
 	AccountName *string `pulumi:"accountName"`
-	// Account password. The password must be length 10-20 string, contains numbers, uppercase letters, lowercase letters at the same time.
+	// The ID of the associated configuration set.
+	ConfigSetId *string `pulumi:"configSetId"`
+	// Account password. The password must be length 10-20 string, contains numbers, uppercase letters, lowercase letters at the same time. It conflicts with `passwordWo`.
 	Password *string `pulumi:"password"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The write-only password. It is only sent to the server when the resource is created or the `passwordWoVersion` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `passwordWoVersion`. It conflicts with `password`.
+	PasswordWo *string `pulumi:"passwordWo"`
+	// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `passwordWo` changes. This parameter must be specified together with `passwordWo`.
+	PasswordWoVersion *int `pulumi:"passwordWoVersion"`
 	// Return address.
 	ReplyAddress *string `pulumi:"replyAddress"`
 	// Account type. Valid values: `batch`, `trigger`.
 	Sendtype *string `pulumi:"sendtype"`
-	// Account Status freeze: 1, normal: 0.
+	// (String) Account Status freeze: 1, normal: 0.
 	Status *string `pulumi:"status"`
 }
 
 type MailAddressState struct {
 	// The sender address. The email address must be filled in the format of account@domain, and only lowercase letters or numbers can be used.
 	AccountName pulumi.StringPtrInput
-	// Account password. The password must be length 10-20 string, contains numbers, uppercase letters, lowercase letters at the same time.
+	// The ID of the associated configuration set.
+	ConfigSetId pulumi.StringPtrInput
+	// Account password. The password must be length 10-20 string, contains numbers, uppercase letters, lowercase letters at the same time. It conflicts with `passwordWo`.
 	Password pulumi.StringPtrInput
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The write-only password. It is only sent to the server when the resource is created or the `passwordWoVersion` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `passwordWoVersion`. It conflicts with `password`.
+	PasswordWo pulumi.StringPtrInput
+	// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `passwordWo` changes. This parameter must be specified together with `passwordWo`.
+	PasswordWoVersion pulumi.IntPtrInput
 	// Return address.
 	ReplyAddress pulumi.StringPtrInput
 	// Account type. Valid values: `batch`, `trigger`.
 	Sendtype pulumi.StringPtrInput
-	// Account Status freeze: 1, normal: 0.
+	// (String) Account Status freeze: 1, normal: 0.
 	Status pulumi.StringPtrInput
 }
 
@@ -184,8 +211,15 @@ func MailAddressExists(ctx *pulumi.Context,
 type mailAddressArgs struct {
 	// The sender address. The email address must be filled in the format of account@domain, and only lowercase letters or numbers can be used.
 	AccountName string `pulumi:"accountName"`
-	// Account password. The password must be length 10-20 string, contains numbers, uppercase letters, lowercase letters at the same time.
+	// The ID of the associated configuration set.
+	ConfigSetId *string `pulumi:"configSetId"`
+	// Account password. The password must be length 10-20 string, contains numbers, uppercase letters, lowercase letters at the same time. It conflicts with `passwordWo`.
 	Password *string `pulumi:"password"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The write-only password. It is only sent to the server when the resource is created or the `passwordWoVersion` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `passwordWoVersion`. It conflicts with `password`.
+	PasswordWo *string `pulumi:"passwordWo"`
+	// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `passwordWo` changes. This parameter must be specified together with `passwordWo`.
+	PasswordWoVersion *int `pulumi:"passwordWoVersion"`
 	// Return address.
 	ReplyAddress *string `pulumi:"replyAddress"`
 	// Account type. Valid values: `batch`, `trigger`.
@@ -196,8 +230,15 @@ type mailAddressArgs struct {
 type MailAddressArgs struct {
 	// The sender address. The email address must be filled in the format of account@domain, and only lowercase letters or numbers can be used.
 	AccountName pulumi.StringInput
-	// Account password. The password must be length 10-20 string, contains numbers, uppercase letters, lowercase letters at the same time.
+	// The ID of the associated configuration set.
+	ConfigSetId pulumi.StringPtrInput
+	// Account password. The password must be length 10-20 string, contains numbers, uppercase letters, lowercase letters at the same time. It conflicts with `passwordWo`.
 	Password pulumi.StringPtrInput
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The write-only password. It is only sent to the server when the resource is created or the `passwordWoVersion` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `passwordWoVersion`. It conflicts with `password`.
+	PasswordWo pulumi.StringPtrInput
+	// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `passwordWo` changes. This parameter must be specified together with `passwordWo`.
+	PasswordWoVersion pulumi.IntPtrInput
 	// Return address.
 	ReplyAddress pulumi.StringPtrInput
 	// Account type. Valid values: `batch`, `trigger`.
@@ -296,9 +337,25 @@ func (o MailAddressOutput) AccountName() pulumi.StringOutput {
 	return o.ApplyT(func(v *MailAddress) pulumi.StringOutput { return v.AccountName }).(pulumi.StringOutput)
 }
 
-// Account password. The password must be length 10-20 string, contains numbers, uppercase letters, lowercase letters at the same time.
+// The ID of the associated configuration set.
+func (o MailAddressOutput) ConfigSetId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *MailAddress) pulumi.StringPtrOutput { return v.ConfigSetId }).(pulumi.StringPtrOutput)
+}
+
+// Account password. The password must be length 10-20 string, contains numbers, uppercase letters, lowercase letters at the same time. It conflicts with `passwordWo`.
 func (o MailAddressOutput) Password() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *MailAddress) pulumi.StringPtrOutput { return v.Password }).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// The write-only password. It is only sent to the server when the resource is created or the `passwordWoVersion` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `passwordWoVersion`. It conflicts with `password`.
+func (o MailAddressOutput) PasswordWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *MailAddress) pulumi.StringPtrOutput { return v.PasswordWo }).(pulumi.StringPtrOutput)
+}
+
+// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `passwordWo` changes. This parameter must be specified together with `passwordWo`.
+func (o MailAddressOutput) PasswordWoVersion() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *MailAddress) pulumi.IntPtrOutput { return v.PasswordWoVersion }).(pulumi.IntPtrOutput)
 }
 
 // Return address.
@@ -311,7 +368,7 @@ func (o MailAddressOutput) Sendtype() pulumi.StringOutput {
 	return o.ApplyT(func(v *MailAddress) pulumi.StringOutput { return v.Sendtype }).(pulumi.StringOutput)
 }
 
-// Account Status freeze: 1, normal: 0.
+// (String) Account Status freeze: 1, normal: 0.
 func (o MailAddressOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *MailAddress) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

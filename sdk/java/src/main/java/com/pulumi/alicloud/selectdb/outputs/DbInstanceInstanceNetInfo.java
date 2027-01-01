@@ -14,17 +14,17 @@ import javax.annotation.Nullable;
 @CustomType
 public final class DbInstanceInstanceNetInfo {
     /**
-     * @return The connection string of the instance.
+     * @return (String) The connection string of the instance.
      * 
      */
     private @Nullable String connectionString;
     /**
-     * @return The IP address of the instance.
+     * @return (String) The IP address of the instance.
      * 
      */
     private @Nullable String dbIp;
     /**
-     * @return The network type of the instance.
+     * @return (String) The network type of the instance.
      * 
      */
     private @Nullable String netType;
@@ -34,7 +34,7 @@ public final class DbInstanceInstanceNetInfo {
      */
     private @Nullable List<DbInstanceInstanceNetInfoPortList> portLists;
     /**
-     * @return The VPC ID.
+     * @return (String) The VPC ID.
      * 
      */
     private @Nullable String vpcInstanceId;
@@ -46,21 +46,21 @@ public final class DbInstanceInstanceNetInfo {
 
     private DbInstanceInstanceNetInfo() {}
     /**
-     * @return The connection string of the instance.
+     * @return (String) The connection string of the instance.
      * 
      */
     public Optional<String> connectionString() {
         return Optional.ofNullable(this.connectionString);
     }
     /**
-     * @return The IP address of the instance.
+     * @return (String) The IP address of the instance.
      * 
      */
     public Optional<String> dbIp() {
         return Optional.ofNullable(this.dbIp);
     }
     /**
-     * @return The network type of the instance.
+     * @return (String) The network type of the instance.
      * 
      */
     public Optional<String> netType() {
@@ -74,7 +74,7 @@ public final class DbInstanceInstanceNetInfo {
         return this.portLists == null ? List.of() : this.portLists;
     }
     /**
-     * @return The VPC ID.
+     * @return (String) The VPC ID.
      * 
      */
     public Optional<String> vpcInstanceId() {

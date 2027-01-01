@@ -107,7 +107,7 @@ export class TransitRouterVbrAttachment extends pulumi.CustomResource {
      */
     declare public readonly cenId: pulumi.Output<string>;
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -122,7 +122,7 @@ export class TransitRouterVbrAttachment extends pulumi.CustomResource {
      */
     declare public readonly orderType: pulumi.Output<string>;
     /**
-     * RegionId.
+     * (String) RegionId.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
@@ -130,19 +130,23 @@ export class TransitRouterVbrAttachment extends pulumi.CustomResource {
      */
     declare public readonly resourceType: pulumi.Output<string | undefined>;
     /**
-     * Whether to enabled route table association. **NOTE:** "Field `routeTableAssociationEnabled` has been deprecated from provider version 1.233.1. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association."
+     * Whether to enabled route table association.
+     *
+     * > **NOTE:** "Field `routeTableAssociationEnabled` has been deprecated from provider version 1.233.1. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association."
      *
      * @deprecated Field `routeTableAssociationEnabled` has been deprecated from provider version 1.233.1. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead.
      */
     declare public readonly routeTableAssociationEnabled: pulumi.Output<boolean | undefined>;
     /**
-     * Whether to enabled route table propagation. **NOTE:** "Field `routeTablePropagationEnabled` has been deprecated from provider version 1.233.1. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation."
+     * Whether to enabled route table propagation.
+     *
+     * > **NOTE:** "Field `routeTablePropagationEnabled` has been deprecated from provider version 1.233.1. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation."
      *
      * @deprecated Field `routeTablePropagationEnabled` has been deprecated from provider version 1.233.1. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead.
      */
     declare public readonly routeTablePropagationEnabled: pulumi.Output<boolean | undefined>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -154,7 +158,7 @@ export class TransitRouterVbrAttachment extends pulumi.CustomResource {
      */
     declare public readonly transitRouterAttachmentDescription: pulumi.Output<string | undefined>;
     /**
-     * The first ID of the resource.
+     * (String) The first ID of the resource.
      */
     declare public /*out*/ readonly transitRouterAttachmentId: pulumi.Output<string>;
     /**
@@ -245,7 +249,7 @@ export interface TransitRouterVbrAttachmentState {
      */
     cenId?: pulumi.Input<string | undefined>;
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -260,7 +264,7 @@ export interface TransitRouterVbrAttachmentState {
      */
     orderType?: pulumi.Input<string | undefined>;
     /**
-     * RegionId.
+     * (String) RegionId.
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
@@ -268,19 +272,23 @@ export interface TransitRouterVbrAttachmentState {
      */
     resourceType?: pulumi.Input<string | undefined>;
     /**
-     * Whether to enabled route table association. **NOTE:** "Field `routeTableAssociationEnabled` has been deprecated from provider version 1.233.1. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association."
+     * Whether to enabled route table association.
+     *
+     * > **NOTE:** "Field `routeTableAssociationEnabled` has been deprecated from provider version 1.233.1. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association."
      *
      * @deprecated Field `routeTableAssociationEnabled` has been deprecated from provider version 1.233.1. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead.
      */
     routeTableAssociationEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * Whether to enabled route table propagation. **NOTE:** "Field `routeTablePropagationEnabled` has been deprecated from provider version 1.233.1. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation."
+     * Whether to enabled route table propagation.
+     *
+     * > **NOTE:** "Field `routeTablePropagationEnabled` has been deprecated from provider version 1.233.1. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation."
      *
      * @deprecated Field `routeTablePropagationEnabled` has been deprecated from provider version 1.233.1. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead.
      */
     routeTablePropagationEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -292,7 +300,7 @@ export interface TransitRouterVbrAttachmentState {
      */
     transitRouterAttachmentDescription?: pulumi.Input<string | undefined>;
     /**
-     * The first ID of the resource.
+     * (String) The first ID of the resource.
      */
     transitRouterAttachmentId?: pulumi.Input<string | undefined>;
     /**
@@ -341,13 +349,17 @@ export interface TransitRouterVbrAttachmentArgs {
      */
     resourceType?: pulumi.Input<string | undefined>;
     /**
-     * Whether to enabled route table association. **NOTE:** "Field `routeTableAssociationEnabled` has been deprecated from provider version 1.233.1. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association."
+     * Whether to enabled route table association.
+     *
+     * > **NOTE:** "Field `routeTableAssociationEnabled` has been deprecated from provider version 1.233.1. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association."
      *
      * @deprecated Field `routeTableAssociationEnabled` has been deprecated from provider version 1.233.1. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead.
      */
     routeTableAssociationEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * Whether to enabled route table propagation. **NOTE:** "Field `routeTablePropagationEnabled` has been deprecated from provider version 1.233.1. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation."
+     * Whether to enabled route table propagation.
+     *
+     * > **NOTE:** "Field `routeTablePropagationEnabled` has been deprecated from provider version 1.233.1. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation."
      *
      * @deprecated Field `routeTablePropagationEnabled` has been deprecated from provider version 1.233.1. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead.
      */

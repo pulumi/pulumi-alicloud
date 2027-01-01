@@ -48,16 +48,12 @@ public final class PrivateZoneState extends com.pulumi.resources.ResourceArgs {
     /**
      * The ID of the region where PrivateZone is deployed.
      * 
-     * -&gt;**NOTE:** The resource `alicloud.cen.PrivateZone` depends on the resource `alicloud.cen.InstanceAttachment`.
-     * 
      */
     @Import(name="hostRegionId")
     private @Nullable Output<String> hostRegionId;
 
     /**
      * @return The ID of the region where PrivateZone is deployed.
-     * 
-     * -&gt;**NOTE:** The resource `alicloud.cen.PrivateZone` depends on the resource `alicloud.cen.InstanceAttachment`.
      * 
      */
     public Optional<Output<String>> hostRegionId() {
@@ -80,14 +76,14 @@ public final class PrivateZoneState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the Private Zone.
+     * (String) The status of the Private Zone.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the Private Zone.
+     * @return (String) The status of the Private Zone.
      * 
      */
     public Optional<Output<String>> status() {
@@ -167,8 +163,6 @@ public final class PrivateZoneState extends com.pulumi.resources.ResourceArgs {
         /**
          * @param hostRegionId The ID of the region where PrivateZone is deployed.
          * 
-         * -&gt;**NOTE:** The resource `alicloud.cen.PrivateZone` depends on the resource `alicloud.cen.InstanceAttachment`.
-         * 
          * @return builder
          * 
          */
@@ -179,8 +173,6 @@ public final class PrivateZoneState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param hostRegionId The ID of the region where PrivateZone is deployed.
-         * 
-         * -&gt;**NOTE:** The resource `alicloud.cen.PrivateZone` depends on the resource `alicloud.cen.InstanceAttachment`.
          * 
          * @return builder
          * 
@@ -211,7 +203,7 @@ public final class PrivateZoneState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the Private Zone.
+         * @param status (String) The status of the Private Zone.
          * 
          * @return builder
          * 
@@ -222,7 +214,7 @@ public final class PrivateZoneState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the Private Zone.
+         * @param status (String) The status of the Private Zone.
          * 
          * @return builder
          * 

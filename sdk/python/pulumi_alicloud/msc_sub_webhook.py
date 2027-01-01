@@ -25,7 +25,9 @@ class MscSubWebhookArgs:
         The set of arguments for constructing a MscSubWebhook resource.
 
         :param pulumi.Input[_builtins.str] server_url: The serverUrl of the Webhook. This url must start with `https://oapi.dingtalk.com/robot/send?access_token=`.
-        :param pulumi.Input[_builtins.str] webhook_name: The name of the Webhook. **Note:** The name must be `2` to `12` characters in length, and can contain uppercase and lowercase letters.
+        :param pulumi.Input[_builtins.str] webhook_name: The name of the Webhook.
+               
+               > **NOTE:** The name must be `2` to `12` characters in length, and can contain uppercase and lowercase letters.
         """
         pulumi.set(__self__, "server_url", server_url)
         pulumi.set(__self__, "webhook_name", webhook_name)
@@ -46,7 +48,9 @@ class MscSubWebhookArgs:
     @pulumi.getter(name="webhookName")
     def webhook_name(self) -> pulumi.Input[_builtins.str]:
         """
-        The name of the Webhook. **Note:** The name must be `2` to `12` characters in length, and can contain uppercase and lowercase letters.
+        The name of the Webhook.
+
+        > **NOTE:** The name must be `2` to `12` characters in length, and can contain uppercase and lowercase letters.
         """
         return pulumi.get(self, "webhook_name")
 
@@ -64,7 +68,9 @@ class _MscSubWebhookState:
         Input properties used for looking up and filtering MscSubWebhook resources.
 
         :param pulumi.Input[_builtins.str] server_url: The serverUrl of the Webhook. This url must start with `https://oapi.dingtalk.com/robot/send?access_token=`.
-        :param pulumi.Input[_builtins.str] webhook_name: The name of the Webhook. **Note:** The name must be `2` to `12` characters in length, and can contain uppercase and lowercase letters.
+        :param pulumi.Input[_builtins.str] webhook_name: The name of the Webhook.
+               
+               > **NOTE:** The name must be `2` to `12` characters in length, and can contain uppercase and lowercase letters.
         """
         if server_url is not None:
             pulumi.set(__self__, "server_url", server_url)
@@ -87,7 +93,9 @@ class _MscSubWebhookState:
     @pulumi.getter(name="webhookName")
     def webhook_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the Webhook. **Note:** The name must be `2` to `12` characters in length, and can contain uppercase and lowercase letters.
+        The name of the Webhook.
+
+        > **NOTE:** The name must be `2` to `12` characters in length, and can contain uppercase and lowercase letters.
         """
         return pulumi.get(self, "webhook_name")
 
@@ -146,7 +154,9 @@ class MscSubWebhook(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] server_url: The serverUrl of the Webhook. This url must start with `https://oapi.dingtalk.com/robot/send?access_token=`.
-        :param pulumi.Input[_builtins.str] webhook_name: The name of the Webhook. **Note:** The name must be `2` to `12` characters in length, and can contain uppercase and lowercase letters.
+        :param pulumi.Input[_builtins.str] webhook_name: The name of the Webhook.
+               
+               > **NOTE:** The name must be `2` to `12` characters in length, and can contain uppercase and lowercase letters.
         """
         ...
     @overload
@@ -244,7 +254,9 @@ class MscSubWebhook(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] server_url: The serverUrl of the Webhook. This url must start with `https://oapi.dingtalk.com/robot/send?access_token=`.
-        :param pulumi.Input[_builtins.str] webhook_name: The name of the Webhook. **Note:** The name must be `2` to `12` characters in length, and can contain uppercase and lowercase letters.
+        :param pulumi.Input[_builtins.str] webhook_name: The name of the Webhook.
+               
+               > **NOTE:** The name must be `2` to `12` characters in length, and can contain uppercase and lowercase letters.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -276,7 +288,9 @@ class MscSubWebhook(pulumi.CustomResource):
     @pulumi.getter(name="webhookName")
     def webhook_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the Webhook. **Note:** The name must be `2` to `12` characters in length, and can contain uppercase and lowercase letters.
+        The name of the Webhook.
+
+        > **NOTE:** The name must be `2` to `12` characters in length, and can contain uppercase and lowercase letters.
         """
         return pulumi.get(self, "webhook_name")
 

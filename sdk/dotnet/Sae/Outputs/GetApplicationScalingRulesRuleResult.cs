@@ -18,15 +18,15 @@ namespace Pulumi.AliCloud.Sae.Outputs
         /// </summary>
         public readonly string AppId;
         /// <summary>
-        /// The CreateTime of the Application Scaling Rule.
+        /// (String) The CreateTime of the Application Scaling Rule.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The ID of the Application Scaling Rule.
+        /// (String) The ID of the Application Scaling Rule.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Whether to enable the auto scaling policy.
+        /// (Bool) Whether to enable the auto scaling policy.
         /// </summary>
         public readonly bool ScalingRuleEnable;
         /// <summary>
@@ -34,7 +34,7 @@ namespace Pulumi.AliCloud.Sae.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetApplicationScalingRulesRuleScalingRuleMetricResult> ScalingRuleMetrics;
         /// <summary>
-        /// The name of the scaling rule.
+        /// (String) The name of the scaling rule.
         /// </summary>
         public readonly string ScalingRuleName;
         /// <summary>
@@ -42,7 +42,7 @@ namespace Pulumi.AliCloud.Sae.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetApplicationScalingRulesRuleScalingRuleTimerResult> ScalingRuleTimers;
         /// <summary>
-        /// Flexible strategy type.
+        /// (String) Flexible strategy type.
         /// </summary>
         public readonly string ScalingRuleType;
 

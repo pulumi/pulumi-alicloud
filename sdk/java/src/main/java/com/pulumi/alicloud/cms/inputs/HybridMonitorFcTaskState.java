@@ -16,14 +16,14 @@ public final class HybridMonitorFcTaskState extends com.pulumi.resources.Resourc
     public static final HybridMonitorFcTaskState Empty = new HybridMonitorFcTaskState();
 
     /**
-     * The ID of the monitoring task.
+     * (String) The ID of the monitoring task.
      * 
      */
     @Import(name="hybridMonitorFcTaskId")
     private @Nullable Output<String> hybridMonitorFcTaskId;
 
     /**
-     * @return The ID of the monitoring task.
+     * @return (String) The ID of the monitoring task.
      * 
      */
     public Optional<Output<String>> hybridMonitorFcTaskId() {
@@ -103,7 +103,7 @@ public final class HybridMonitorFcTaskState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param hybridMonitorFcTaskId The ID of the monitoring task.
+         * @param hybridMonitorFcTaskId (String) The ID of the monitoring task.
          * 
          * @return builder
          * 
@@ -114,7 +114,7 @@ public final class HybridMonitorFcTaskState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param hybridMonitorFcTaskId The ID of the monitoring task.
+         * @param hybridMonitorFcTaskId (String) The ID of the monitoring task.
          * 
          * @return builder
          * 

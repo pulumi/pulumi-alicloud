@@ -37,14 +37,14 @@ namespace Pulumi.AliCloud.Log
     /// 
     ///     var example = new AliCloud.Log.Project("example", new()
     ///     {
-    ///         Name = $"terraform-example-{@default.Result}",
+    ///         ProjectName = $"terraform-example-{@default.Result}",
     ///         Description = "terraform-example",
     ///     });
     /// 
     ///     var exampleStore = new AliCloud.Log.Store("example", new()
     ///     {
-    ///         Project = example.Name,
-    ///         Name = "example-store",
+    ///         ProjectName = example.ProjectName,
+    ///         LogstoreName = "example-store",
     ///         ShardCount = 3,
     ///         AutoSplit = true,
     ///         MaxSplitShardCount = 60,
@@ -163,7 +163,7 @@ namespace Pulumi.AliCloud.Log
     public partial class Store : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Determines whether to append log meta automatically. The meta includes log receive time and client IP address. Default to `True`.
+        /// Whether to append the log receive time and client IP address to logs. Defaults to `True`.
         /// </summary>
         [Output("appendMeta")]
         public Output<bool?> AppendMeta { get; private set; } = null!;
@@ -175,7 +175,7 @@ namespace Pulumi.AliCloud.Log
         public Output<bool?> AutoSplit { get; private set; } = null!;
 
         /// <summary>
-        /// Log library creation time. Unix timestamp format that represents the number of seconds from 1970-1-1 00:00:00 UTC calculation.
+        /// (Int) Log library creation time. Unix timestamp format that represents the number of seconds from 1970-1-1 00:00:00 UTC calculation.
         /// </summary>
         [Output("createTime")]
         public Output<int> CreateTime { get; private set; } = null!;
@@ -187,13 +187,13 @@ namespace Pulumi.AliCloud.Log
         public Output<bool?> EnableWebTracking { get; private set; } = null!;
 
         /// <summary>
-        /// Encrypted storage of data, providing data static protection capability, EncryptConf can be updated since 1.188.0 (only enable change is supported when updating logstore). See `EncryptConf` below.
+        /// Encrypted storage of data, providing data static protection capability, `EncryptConf` can be updated since 1.188.0 (only enable change is supported when updating logstore). See `EncryptConf` below.
         /// </summary>
         [Output("encryptConf")]
         public Output<Outputs.StoreEncryptConf> EncryptConf { get; private set; } = null!;
 
         /// <summary>
-        /// The ttl of hot storage. Default to 30, at least 30, hot storage ttl must be less than ttl.
+        /// The ttl of hot storage. Default to `30`, at least 30, hot storage ttl must be less than ttl.
         /// </summary>
         [Output("hotTtl")]
         public Output<int?> HotTtl { get; private set; } = null!;
@@ -229,14 +229,14 @@ namespace Pulumi.AliCloud.Log
         public Output<string> Mode { get; private set; } = null!;
 
         /// <summary>
-        /// . Field 'name' has been deprecated from provider version 1.215.0. New field 'logstore_name' instead.
+        /// . Field `Name` has been deprecated from provider version 1.215.0. New field `LogstoreName` instead.
         /// </summary>
         [Output("name")]
         [Obsolete(@"Field 'name' has been deprecated since provider version 1.215.0. New field 'logstore_name' instead.")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// . Field 'project' has been deprecated from provider version 1.215.0. New field 'project_name' instead.
+        /// . Field `Project` has been deprecated from provider version 1.215.0. New field `ProjectName` instead.
         /// </summary>
         [Output("project")]
         [Obsolete(@"Field 'project' has been deprecated since provider version 1.215.0. New field 'project_name' instead.")]
@@ -249,13 +249,13 @@ namespace Pulumi.AliCloud.Log
         public Output<string> ProjectName { get; private set; } = null!;
 
         /// <summary>
-        /// The data retention time (in days). Valid values: [1-3650]. Default to 30. Log store data will be stored permanently when the value is 3650.
+        /// The data retention period in days. Valid values: `1` to `3650`. Defaults to `30`. A value of `3650` retains data permanently.
         /// </summary>
         [Output("retentionPeriod")]
         public Output<int?> RetentionPeriod { get; private set; } = null!;
 
         /// <summary>
-        /// The number of shards in this log store. Default to 2. You can modify it by "Split" or "Merge" operations. [Refer to details](https://www.alibabacloud.com/help/zh/sls/product-overview/shard).
+        /// The initial number of shards. Defaults to `2`. Use the [shard split or merge operations](https://www.alibabacloud.com/help/zh/sls/product-overview/shard) to change the shard count.
         /// </summary>
         [Output("shardCount")]
         public Output<int?> ShardCount { get; private set; } = null!;
@@ -321,7 +321,7 @@ namespace Pulumi.AliCloud.Log
     public sealed class StoreArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Determines whether to append log meta automatically. The meta includes log receive time and client IP address. Default to `True`.
+        /// Whether to append the log receive time and client IP address to logs. Defaults to `True`.
         /// </summary>
         [Input("appendMeta")]
         public Input<bool>? AppendMeta { get; set; }
@@ -339,13 +339,13 @@ namespace Pulumi.AliCloud.Log
         public Input<bool>? EnableWebTracking { get; set; }
 
         /// <summary>
-        /// Encrypted storage of data, providing data static protection capability, EncryptConf can be updated since 1.188.0 (only enable change is supported when updating logstore). See `EncryptConf` below.
+        /// Encrypted storage of data, providing data static protection capability, `EncryptConf` can be updated since 1.188.0 (only enable change is supported when updating logstore). See `EncryptConf` below.
         /// </summary>
         [Input("encryptConf")]
         public Input<Inputs.StoreEncryptConfArgs>? EncryptConf { get; set; }
 
         /// <summary>
-        /// The ttl of hot storage. Default to 30, at least 30, hot storage ttl must be less than ttl.
+        /// The ttl of hot storage. Default to `30`, at least 30, hot storage ttl must be less than ttl.
         /// </summary>
         [Input("hotTtl")]
         public Input<int>? HotTtl { get; set; }
@@ -381,14 +381,14 @@ namespace Pulumi.AliCloud.Log
         public Input<string>? Mode { get; set; }
 
         /// <summary>
-        /// . Field 'name' has been deprecated from provider version 1.215.0. New field 'logstore_name' instead.
+        /// . Field `Name` has been deprecated from provider version 1.215.0. New field `LogstoreName` instead.
         /// </summary>
         [Input("name")]
         [Obsolete(@"Field 'name' has been deprecated since provider version 1.215.0. New field 'logstore_name' instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// . Field 'project' has been deprecated from provider version 1.215.0. New field 'project_name' instead.
+        /// . Field `Project` has been deprecated from provider version 1.215.0. New field `ProjectName` instead.
         /// </summary>
         [Input("project")]
         [Obsolete(@"Field 'project' has been deprecated since provider version 1.215.0. New field 'project_name' instead.")]
@@ -401,13 +401,13 @@ namespace Pulumi.AliCloud.Log
         public Input<string>? ProjectName { get; set; }
 
         /// <summary>
-        /// The data retention time (in days). Valid values: [1-3650]. Default to 30. Log store data will be stored permanently when the value is 3650.
+        /// The data retention period in days. Valid values: `1` to `3650`. Defaults to `30`. A value of `3650` retains data permanently.
         /// </summary>
         [Input("retentionPeriod")]
         public Input<int>? RetentionPeriod { get; set; }
 
         /// <summary>
-        /// The number of shards in this log store. Default to 2. You can modify it by "Split" or "Merge" operations. [Refer to details](https://www.alibabacloud.com/help/zh/sls/product-overview/shard).
+        /// The initial number of shards. Defaults to `2`. Use the [shard split or merge operations](https://www.alibabacloud.com/help/zh/sls/product-overview/shard) to change the shard count.
         /// </summary>
         [Input("shardCount")]
         public Input<int>? ShardCount { get; set; }
@@ -429,7 +429,7 @@ namespace Pulumi.AliCloud.Log
     public sealed class StoreState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Determines whether to append log meta automatically. The meta includes log receive time and client IP address. Default to `True`.
+        /// Whether to append the log receive time and client IP address to logs. Defaults to `True`.
         /// </summary>
         [Input("appendMeta")]
         public Input<bool>? AppendMeta { get; set; }
@@ -441,7 +441,7 @@ namespace Pulumi.AliCloud.Log
         public Input<bool>? AutoSplit { get; set; }
 
         /// <summary>
-        /// Log library creation time. Unix timestamp format that represents the number of seconds from 1970-1-1 00:00:00 UTC calculation.
+        /// (Int) Log library creation time. Unix timestamp format that represents the number of seconds from 1970-1-1 00:00:00 UTC calculation.
         /// </summary>
         [Input("createTime")]
         public Input<int>? CreateTime { get; set; }
@@ -453,13 +453,13 @@ namespace Pulumi.AliCloud.Log
         public Input<bool>? EnableWebTracking { get; set; }
 
         /// <summary>
-        /// Encrypted storage of data, providing data static protection capability, EncryptConf can be updated since 1.188.0 (only enable change is supported when updating logstore). See `EncryptConf` below.
+        /// Encrypted storage of data, providing data static protection capability, `EncryptConf` can be updated since 1.188.0 (only enable change is supported when updating logstore). See `EncryptConf` below.
         /// </summary>
         [Input("encryptConf")]
         public Input<Inputs.StoreEncryptConfGetArgs>? EncryptConf { get; set; }
 
         /// <summary>
-        /// The ttl of hot storage. Default to 30, at least 30, hot storage ttl must be less than ttl.
+        /// The ttl of hot storage. Default to `30`, at least 30, hot storage ttl must be less than ttl.
         /// </summary>
         [Input("hotTtl")]
         public Input<int>? HotTtl { get; set; }
@@ -495,14 +495,14 @@ namespace Pulumi.AliCloud.Log
         public Input<string>? Mode { get; set; }
 
         /// <summary>
-        /// . Field 'name' has been deprecated from provider version 1.215.0. New field 'logstore_name' instead.
+        /// . Field `Name` has been deprecated from provider version 1.215.0. New field `LogstoreName` instead.
         /// </summary>
         [Input("name")]
         [Obsolete(@"Field 'name' has been deprecated since provider version 1.215.0. New field 'logstore_name' instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// . Field 'project' has been deprecated from provider version 1.215.0. New field 'project_name' instead.
+        /// . Field `Project` has been deprecated from provider version 1.215.0. New field `ProjectName` instead.
         /// </summary>
         [Input("project")]
         [Obsolete(@"Field 'project' has been deprecated since provider version 1.215.0. New field 'project_name' instead.")]
@@ -515,13 +515,13 @@ namespace Pulumi.AliCloud.Log
         public Input<string>? ProjectName { get; set; }
 
         /// <summary>
-        /// The data retention time (in days). Valid values: [1-3650]. Default to 30. Log store data will be stored permanently when the value is 3650.
+        /// The data retention period in days. Valid values: `1` to `3650`. Defaults to `30`. A value of `3650` retains data permanently.
         /// </summary>
         [Input("retentionPeriod")]
         public Input<int>? RetentionPeriod { get; set; }
 
         /// <summary>
-        /// The number of shards in this log store. Default to 2. You can modify it by "Split" or "Merge" operations. [Refer to details](https://www.alibabacloud.com/help/zh/sls/product-overview/shard).
+        /// The initial number of shards. Defaults to `2`. Use the [shard split or merge operations](https://www.alibabacloud.com/help/zh/sls/product-overview/shard) to change the shard count.
         /// </summary>
         [Input("shardCount")]
         public Input<int>? ShardCount { get; set; }

@@ -105,14 +105,14 @@ public class HoneypotNode extends com.pulumi.resources.CustomResource {
         return this.availableProbeNum;
     }
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Output<String> createTime() {
@@ -147,14 +147,14 @@ public class HoneypotNode extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.securityGroupProbeIpLists);
     }
     /**
-     * The status of the resource
+     * (Int) The status of the resource
      * 
      */
     @Export(name="status", refs={Integer.class}, tree="[0]")
     private Output<Integer> status;
 
     /**
-     * @return The status of the resource
+     * @return (Int) The status of the resource
      * 
      */
     public Output<Integer> status() {

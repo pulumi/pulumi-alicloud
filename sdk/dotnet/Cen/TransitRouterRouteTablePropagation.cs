@@ -108,10 +108,10 @@ namespace Pulumi.AliCloud.Cen
     /// 
     /// ## Import
     /// 
-    /// CEN transit router route table propagation can be imported using the id, e.g.
+    /// CEN transit router route table propagation can be imported using the id, which consists of TransitRouterAttachmentId and transit_router_route_table_id, e.g.
     /// 
     /// ```sh
-    /// $ pulumi import alicloud:cen/transitRouterRouteTablePropagation:TransitRouterRouteTablePropagation default tr-********:tr-attach-********
+    /// $ pulumi import alicloud:cen/transitRouterRouteTablePropagation:TransitRouterRouteTablePropagation default &lt;transit_router_attachment_id&gt;:&lt;transit_router_route_table_id&gt;
     /// ```
     /// </summary>
     [AliCloudResourceType("alicloud:cen/transitRouterRouteTablePropagation:TransitRouterRouteTablePropagation")]
@@ -126,7 +126,7 @@ namespace Pulumi.AliCloud.Cen
         public Output<bool?> DryRun { get; private set; } = null!;
 
         /// <summary>
-        /// The associating status of the network.
+        /// (String) The associating status of the network.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -226,7 +226,7 @@ namespace Pulumi.AliCloud.Cen
         public Input<bool>? DryRun { get; set; }
 
         /// <summary>
-        /// The associating status of the network.
+        /// (String) The associating status of the network.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

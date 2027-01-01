@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Cen.Outputs
     public sealed class GetTransitRouteTableAggregationsTransitRouteTableAggregationResult
     {
         /// <summary>
-        /// The ID of the Transit Route Table Aggregation. It formats as `&lt;transit_route_table_id&gt;:&lt;transit_route_table_aggregation_cidr&gt;`.
+        /// (String) The ID of the Transit Route Table Aggregation. It formats as `&lt;transit_route_table_id&gt;:&lt;transit_route_table_aggregation_cidr&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The route type of the aggregate route.
+        /// (String) The route type of the aggregate route.
         /// </summary>
         public readonly string RouteType;
         /// <summary>
@@ -30,15 +30,15 @@ namespace Pulumi.AliCloud.Cen.Outputs
         /// </summary>
         public readonly string TransitRouteTableAggregationCidr;
         /// <summary>
-        /// The description of the aggregate route.
+        /// (String) The description of the aggregate route.
         /// </summary>
         public readonly string TransitRouteTableAggregationDescription;
         /// <summary>
-        /// The name of the aggregate route.
+        /// (String) The name of the aggregate route.
         /// </summary>
         public readonly string TransitRouteTableAggregationName;
         /// <summary>
-        /// The scope of networks that you want to advertise the aggregate route.
+        /// (String) The scope of networks that you want to advertise the aggregate route.
         /// </summary>
         public readonly string TransitRouteTableAggregationScope;
         /// <summary>

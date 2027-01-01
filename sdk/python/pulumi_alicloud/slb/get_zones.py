@@ -84,7 +84,7 @@ class GetZonesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of primary zone IDs.
+        (List) A list of primary zone IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -92,7 +92,7 @@ class GetZonesResult:
     @pulumi.getter(name="masterZoneId")
     def master_zone_id(self) -> Optional[_builtins.str]:
         """
-        (Available in 1.157.0+) The primary zone.
+        (String, Available in 1.157.0+) The primary zone.
         """
         return pulumi.get(self, "master_zone_id")
 
@@ -105,7 +105,7 @@ class GetZonesResult:
     @pulumi.getter(name="slaveZoneId")
     def slave_zone_id(self) -> Optional[_builtins.str]:
         """
-        (Available in 1.157.0+) The secondary zone.
+        (String, Available in 1.157.0+) The secondary zone.
         """
         return pulumi.get(self, "slave_zone_id")
 
@@ -113,7 +113,7 @@ class GetZonesResult:
     @pulumi.getter
     def zones(self) -> Sequence['outputs.GetZonesZoneResult']:
         """
-        A list of availability zones. Each element contains the following attributes:
+        A list of availability zones.
         """
         return pulumi.get(self, "zones")
 
@@ -145,7 +145,7 @@ def get_zones(available_slb_address_ip_version: Optional[_builtins.str] = None,
     """
     This data source provides availability zones for SLB that can be accessed by an Alibaba Cloud account within the region configured in the provider.
 
-    > **NOTE:** Available in v1.73.0+.
+    > **NOTE:** Available since v1.73.0+.
 
     ## Example Usage
 
@@ -158,12 +158,9 @@ def get_zones(available_slb_address_ip_version: Optional[_builtins.str] = None,
     ```
 
 
-    :param _builtins.str available_slb_address_ip_version: Filter the results by a slb instance address version. Can be either `ipv4`, or `ipv6`.
-    :param _builtins.str available_slb_address_type: Filter the results by a slb instance network type. Valid values:
-           * vpc: an internal SLB instance that is deployed in a virtual private cloud (VPC).
-           * classic_internet: a public-facing SLB instance.
-           * classic_intranet: an internal SLB instance that is deployed in a classic network.
-    :param _builtins.bool enable_details: Default to false and only output `id` in the `zones` block. Set it to true can output more details.
+    :param _builtins.str available_slb_address_ip_version: Filter the results by a slb instance address version. Can be either `ipv4`, or `ipv6`. Valid values: `ipv4`, `ipv6`.
+    :param _builtins.str available_slb_address_type: Filter the results by a slb instance network type. Supported values:
+    :param _builtins.bool enable_details: Default to `false` and only output `id` in the `zones` block. Set it to true can output more details.
     :param _builtins.str master_zone_id: The primary zone.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str slave_zone_id: The secondary zone.
@@ -198,7 +195,7 @@ def get_zones_output(available_slb_address_ip_version: pulumi.Input[Optional[_bu
     """
     This data source provides availability zones for SLB that can be accessed by an Alibaba Cloud account within the region configured in the provider.
 
-    > **NOTE:** Available in v1.73.0+.
+    > **NOTE:** Available since v1.73.0+.
 
     ## Example Usage
 
@@ -211,12 +208,9 @@ def get_zones_output(available_slb_address_ip_version: pulumi.Input[Optional[_bu
     ```
 
 
-    :param _builtins.str available_slb_address_ip_version: Filter the results by a slb instance address version. Can be either `ipv4`, or `ipv6`.
-    :param _builtins.str available_slb_address_type: Filter the results by a slb instance network type. Valid values:
-           * vpc: an internal SLB instance that is deployed in a virtual private cloud (VPC).
-           * classic_internet: a public-facing SLB instance.
-           * classic_intranet: an internal SLB instance that is deployed in a classic network.
-    :param _builtins.bool enable_details: Default to false and only output `id` in the `zones` block. Set it to true can output more details.
+    :param _builtins.str available_slb_address_ip_version: Filter the results by a slb instance address version. Can be either `ipv4`, or `ipv6`. Valid values: `ipv4`, `ipv6`.
+    :param _builtins.str available_slb_address_type: Filter the results by a slb instance network type. Supported values:
+    :param _builtins.bool enable_details: Default to `false` and only output `id` in the `zones` block. Set it to true can output more details.
     :param _builtins.str master_zone_id: The primary zone.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str slave_zone_id: The secondary zone.

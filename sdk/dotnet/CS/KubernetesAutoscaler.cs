@@ -148,9 +148,13 @@ namespace Pulumi.AliCloud.CS
     /// 
     /// 📚 Need more examples? VIEW MORE EXAMPLES
     /// 
-    /// ## Ignoring Changes to tags and UserData
+    /// ## Import
     /// 
-    /// &gt; **NOTE:** You can utilize the generic Terraform resource lifecycle configuration block with `IgnoreChanges` to create a  a autoscaler group, then ignore any changes to that tags and UserData caused externally (e.g. Application Autoscaling).
+    /// Cs Kubernetes Autoscaler can be imported using the id, e.g.
+    /// 
+    /// ```sh
+    /// $ pulumi import alicloud:cs/kubernetesAutoscaler:KubernetesAutoscaler example &lt;id&gt;
+    /// ```
     /// </summary>
     [AliCloudResourceType("alicloud:cs/kubernetesAutoscaler:KubernetesAutoscaler")]
     public partial class KubernetesAutoscaler : global::Pulumi.CustomResource
@@ -162,13 +166,13 @@ namespace Pulumi.AliCloud.CS
         public Output<string> ClusterId { get; private set; } = null!;
 
         /// <summary>
-        /// The CoolDownDuration option of cluster-autoscaler.
+        /// The `CoolDownDuration` option of cluster-autoscaler.
         /// </summary>
         [Output("coolDownDuration")]
         public Output<string> CoolDownDuration { get; private set; } = null!;
 
         /// <summary>
-        /// The DeferScaleInDuration option of cluster-autoscaler.
+        /// The `DeferScaleInDuration` option of cluster-autoscaler.
         /// </summary>
         [Output("deferScaleInDuration")]
         public Output<string> DeferScaleInDuration { get; private set; } = null!;
@@ -180,7 +184,7 @@ namespace Pulumi.AliCloud.CS
         public Output<ImmutableArray<Outputs.KubernetesAutoscalerNodepool>> Nodepools { get; private set; } = null!;
 
         /// <summary>
-        /// Enable autoscaler access to alibabacloud service by ecs ramrole token. default: false
+        /// Enable autoscaler access to alibabacloud service by ecs ramrole token. default: `False`
         /// </summary>
         [Output("useEcsRamRoleToken")]
         public Output<bool?> UseEcsRamRoleToken { get; private set; } = null!;
@@ -244,13 +248,13 @@ namespace Pulumi.AliCloud.CS
         public Input<string> ClusterId { get; set; } = null!;
 
         /// <summary>
-        /// The CoolDownDuration option of cluster-autoscaler.
+        /// The `CoolDownDuration` option of cluster-autoscaler.
         /// </summary>
         [Input("coolDownDuration", required: true)]
         public Input<string> CoolDownDuration { get; set; } = null!;
 
         /// <summary>
-        /// The DeferScaleInDuration option of cluster-autoscaler.
+        /// The `DeferScaleInDuration` option of cluster-autoscaler.
         /// </summary>
         [Input("deferScaleInDuration", required: true)]
         public Input<string> DeferScaleInDuration { get; set; } = null!;
@@ -268,7 +272,7 @@ namespace Pulumi.AliCloud.CS
         }
 
         /// <summary>
-        /// Enable autoscaler access to alibabacloud service by ecs ramrole token. default: false
+        /// Enable autoscaler access to alibabacloud service by ecs ramrole token. default: `False`
         /// </summary>
         [Input("useEcsRamRoleToken")]
         public Input<bool>? UseEcsRamRoleToken { get; set; }
@@ -294,13 +298,13 @@ namespace Pulumi.AliCloud.CS
         public Input<string>? ClusterId { get; set; }
 
         /// <summary>
-        /// The CoolDownDuration option of cluster-autoscaler.
+        /// The `CoolDownDuration` option of cluster-autoscaler.
         /// </summary>
         [Input("coolDownDuration")]
         public Input<string>? CoolDownDuration { get; set; }
 
         /// <summary>
-        /// The DeferScaleInDuration option of cluster-autoscaler.
+        /// The `DeferScaleInDuration` option of cluster-autoscaler.
         /// </summary>
         [Input("deferScaleInDuration")]
         public Input<string>? DeferScaleInDuration { get; set; }
@@ -318,7 +322,7 @@ namespace Pulumi.AliCloud.CS
         }
 
         /// <summary>
-        /// Enable autoscaler access to alibabacloud service by ecs ramrole token. default: false
+        /// Enable autoscaler access to alibabacloud service by ecs ramrole token. default: `False`
         /// </summary>
         [Input("useEcsRamRoleToken")]
         public Input<bool>? UseEcsRamRoleToken { get; set; }

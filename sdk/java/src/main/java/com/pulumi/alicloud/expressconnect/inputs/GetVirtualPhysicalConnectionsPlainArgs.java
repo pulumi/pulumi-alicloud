@@ -19,9 +19,9 @@ public final class GetVirtualPhysicalConnectionsPlainArgs extends com.pulumi.res
 
     /**
      * The commercial status of the physical line. Value:
-     * - **Normal**: activated.
-     * - **Financialized**: Arrears locked.
-     * - **SecurityLocked**: locked for security reasons.
+     * - `Normal`: activated.
+     * - `FinancialLocked`: Arrears locked.
+     * - `SecurityLocked`: locked for security reasons.
      * 
      */
     @Import(name="businessStatus")
@@ -29,9 +29,9 @@ public final class GetVirtualPhysicalConnectionsPlainArgs extends com.pulumi.res
 
     /**
      * @return The commercial status of the physical line. Value:
-     * - **Normal**: activated.
-     * - **Financialized**: Arrears locked.
-     * - **SecurityLocked**: locked for security reasons.
+     * - `Normal`: activated.
+     * - `FinancialLocked`: Arrears locked.
+     * - `SecurityLocked`: locked for security reasons.
      * 
      */
     public Optional<String> businessStatus() {
@@ -53,9 +53,17 @@ public final class GetVirtualPhysicalConnectionsPlainArgs extends com.pulumi.res
         return Optional.ofNullable(this.ids);
     }
 
+    /**
+     * Whether the virtual physical connection is confirmed.
+     * 
+     */
     @Import(name="isConfirmed")
     private @Nullable Boolean isConfirmed;
 
+    /**
+     * @return Whether the virtual physical connection is confirmed.
+     * 
+     */
     public Optional<Boolean> isConfirmed() {
         return Optional.ofNullable(this.isConfirmed);
     }
@@ -122,9 +130,9 @@ public final class GetVirtualPhysicalConnectionsPlainArgs extends com.pulumi.res
 
     /**
      * The business status of the shared line. Value:
-     * - **Confirmed**: The shared line has been Confirmed to receive.
-     * - **UnConfirmed**: The shared line has not been confirmed to be received.
-     * - **Deleted**: The shared line has been Deleted.
+     * - `Confirmed`: The shared line has been Confirmed to receive.
+     * - `UnConfirmed`: The shared line has not been confirmed to be received.
+     * - `Deleted`: The shared line has been Deleted.
      * 
      */
     @Import(name="virtualPhysicalConnectionStatus")
@@ -132,9 +140,9 @@ public final class GetVirtualPhysicalConnectionsPlainArgs extends com.pulumi.res
 
     /**
      * @return The business status of the shared line. Value:
-     * - **Confirmed**: The shared line has been Confirmed to receive.
-     * - **UnConfirmed**: The shared line has not been confirmed to be received.
-     * - **Deleted**: The shared line has been Deleted.
+     * - `Confirmed`: The shared line has been Confirmed to receive.
+     * - `UnConfirmed`: The shared line has not been confirmed to be received.
+     * - `Deleted`: The shared line has been Deleted.
      * 
      */
     public Optional<String> virtualPhysicalConnectionStatus() {
@@ -206,9 +214,9 @@ public final class GetVirtualPhysicalConnectionsPlainArgs extends com.pulumi.res
 
         /**
          * @param businessStatus The commercial status of the physical line. Value:
-         * - **Normal**: activated.
-         * - **Financialized**: Arrears locked.
-         * - **SecurityLocked**: locked for security reasons.
+         * - `Normal`: activated.
+         * - `FinancialLocked`: Arrears locked.
+         * - `SecurityLocked`: locked for security reasons.
          * 
          * @return builder
          * 
@@ -239,6 +247,12 @@ public final class GetVirtualPhysicalConnectionsPlainArgs extends com.pulumi.res
             return ids(List.of(ids));
         }
 
+        /**
+         * @param isConfirmed Whether the virtual physical connection is confirmed.
+         * 
+         * @return builder
+         * 
+         */
         public Builder isConfirmed(@Nullable Boolean isConfirmed) {
             $.isConfirmed = isConfirmed;
             return this;
@@ -300,9 +314,9 @@ public final class GetVirtualPhysicalConnectionsPlainArgs extends com.pulumi.res
 
         /**
          * @param virtualPhysicalConnectionStatus The business status of the shared line. Value:
-         * - **Confirmed**: The shared line has been Confirmed to receive.
-         * - **UnConfirmed**: The shared line has not been confirmed to be received.
-         * - **Deleted**: The shared line has been Deleted.
+         * - `Confirmed`: The shared line has been Confirmed to receive.
+         * - `UnConfirmed`: The shared line has not been confirmed to be received.
+         * - `Deleted`: The shared line has been Deleted.
          * 
          * @return builder
          * 

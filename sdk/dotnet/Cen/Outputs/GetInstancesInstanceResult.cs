@@ -14,39 +14,39 @@ namespace Pulumi.AliCloud.Cen.Outputs
     public sealed class GetInstancesInstanceResult
     {
         /// <summary>
-        /// List of CEN Bandwidth Package IDs in the specified CEN instance.
+        /// (List) List of CEN Bandwidth Package IDs in the specified CEN instance.
         /// </summary>
         public readonly ImmutableArray<string> CenBandwidthPackageIds;
         /// <summary>
-        /// ID of the CEN instance.
+        /// (String) ID of the CEN instance.
         /// </summary>
         public readonly string CenId;
         /// <summary>
-        /// Name of the CEN instance.
+        /// (String) Name of the CEN instance.
         /// </summary>
         public readonly string CenInstanceName;
         /// <summary>
-        /// The creation time of the CEN Instance.
+        /// (String) The creation time of the CEN Instance.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// Description of the CEN instance.
+        /// (String) Description of the CEN instance.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// ID of the CEN instance.
+        /// (String) ID of the CEN instance.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Name of the CEN instance.
+        /// (String) Name of the CEN instance.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// Indicates the allowed level of CIDR block overlapping.
+        /// (String) Indicates the allowed level of CIDR block overlapping.
         /// </summary>
         public readonly string ProtectionLevel;
         /// <summary>
-        /// The status of CEN instance. Valid value: `Active`, `Creating` and `Deleting`.
+        /// The status of CEN instance. Valid value: `Active`, `Creating` and `Deleting`. Valid values: `Active`, `Creating`, `Deleting`.
         /// </summary>
         public readonly string Status;
         /// <summary>

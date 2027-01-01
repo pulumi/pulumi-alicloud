@@ -229,14 +229,14 @@ public class EnterpriseInstance extends com.pulumi.resources.CustomResource {
         return this.dbaId;
     }
     /**
-     * The instance dba nickname.
+     * (String) The instance dba nickname.
      * 
      */
     @Export(name="dbaNickName", refs={String.class}, tree="[0]")
     private Output<String> dbaNickName;
 
     /**
-     * @return The instance dba nickname.
+     * @return (String) The instance dba nickname.
      * 
      */
     public Output<String> dbaNickName() {
@@ -486,7 +486,7 @@ public class EnterpriseInstance extends com.pulumi.resources.CustomResource {
     /**
      * Whether to enable the security hosting feature for the database instance. Possible values: `true`, `false`.
      * 
-     * ~&gt;**NOTE:** The `databaseUser` will be encrypted if `sellTrust` set to `false`.
+     * &gt; **NOTE:** The `databaseUser` will be encrypted if `sellTrust` set to `false`.
      * 
      */
     @Export(name="sellTrust", refs={Boolean.class}, tree="[0]")
@@ -495,7 +495,7 @@ public class EnterpriseInstance extends com.pulumi.resources.CustomResource {
     /**
      * @return Whether to enable the security hosting feature for the database instance. Possible values: `true`, `false`.
      * 
-     * ~&gt;**NOTE:** The `databaseUser` will be encrypted if `sellTrust` set to `false`.
+     * &gt; **NOTE:** The `databaseUser` will be encrypted if `sellTrust` set to `false`.
      * 
      */
     public Output<Boolean> sellTrust() {
@@ -530,7 +530,7 @@ public class EnterpriseInstance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.skipTest);
     }
     /**
-     * It has been deprecated from provider version 1.100.0 and &#39;status&#39; instead.
+     * It has been deprecated from provider version 1.100.0 and `status` instead.
      * 
      * @deprecated Field &#39;state&#39; has been deprecated from version 1.100.0. Use &#39;status&#39; instead.
      * 
@@ -540,21 +540,21 @@ public class EnterpriseInstance extends com.pulumi.resources.CustomResource {
     private Output<String> state;
 
     /**
-     * @return It has been deprecated from provider version 1.100.0 and &#39;status&#39; instead.
+     * @return It has been deprecated from provider version 1.100.0 and `status` instead.
      * 
      */
     public Output<String> state() {
         return this.state;
     }
     /**
-     * The instance status.
+     * (String) The instance status.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The instance status.
+     * @return (String) The instance status.
      * 
      */
     public Output<String> status() {

@@ -99,7 +99,7 @@ type CycleTask struct {
 	Enable pulumi.IntOutput `pulumi:"enable"`
 	// First execution time.
 	FirstDateStr pulumi.IntOutput `pulumi:"firstDateStr"`
-	// Interval period.
+	// The interval between consecutive scan cycles. The unit is determined by `periodUnit` (`day` or `hour`).
 	IntervalPeriod pulumi.IntOutput `pulumi:"intervalPeriod"`
 	// Extended information field.
 	Param pulumi.StringPtrOutput `pulumi:"param"`
@@ -112,14 +112,11 @@ type CycleTask struct {
 	// Task start time (hours).
 	TargetStartTime pulumi.IntOutput `pulumi:"targetStartTime"`
 	// The task name.
-	// - **VIRUS_VUL_SCHEDULE_SCAN**: scans for viruses.
-	// - **IMAGE_SCAN**: Image scan.
-	// - **EMG_VUL_SCHEDULE_SCAN**: Emergency vulnerability scanning.
 	TaskName pulumi.StringOutput `pulumi:"taskName"`
-	// The task type.
-	// - **VIRUS_VUL_SCHEDULE_SCAN**: scans for viruses.
-	// - **IMAGE_SCAN**: Image scan.
-	// - **EMG_VUL_SCHEDULE_SCAN**: Emergency vulnerability scanning.
+	// The task type. Supported values:
+	// - `VIRUS_VUL_SCHEDULE_SCAN`: Scans for viruses.
+	// - `IMAGE_SCAN`: Image scan.
+	// - `EMG_VUL_SCHEDULE_SCAN`: Emergency vulnerability scanning.
 	TaskType pulumi.StringOutput `pulumi:"taskType"`
 }
 
@@ -181,7 +178,7 @@ type cycleTaskState struct {
 	Enable *int `pulumi:"enable"`
 	// First execution time.
 	FirstDateStr *int `pulumi:"firstDateStr"`
-	// Interval period.
+	// The interval between consecutive scan cycles. The unit is determined by `periodUnit` (`day` or `hour`).
 	IntervalPeriod *int `pulumi:"intervalPeriod"`
 	// Extended information field.
 	Param *string `pulumi:"param"`
@@ -194,14 +191,11 @@ type cycleTaskState struct {
 	// Task start time (hours).
 	TargetStartTime *int `pulumi:"targetStartTime"`
 	// The task name.
-	// - **VIRUS_VUL_SCHEDULE_SCAN**: scans for viruses.
-	// - **IMAGE_SCAN**: Image scan.
-	// - **EMG_VUL_SCHEDULE_SCAN**: Emergency vulnerability scanning.
 	TaskName *string `pulumi:"taskName"`
-	// The task type.
-	// - **VIRUS_VUL_SCHEDULE_SCAN**: scans for viruses.
-	// - **IMAGE_SCAN**: Image scan.
-	// - **EMG_VUL_SCHEDULE_SCAN**: Emergency vulnerability scanning.
+	// The task type. Supported values:
+	// - `VIRUS_VUL_SCHEDULE_SCAN`: Scans for viruses.
+	// - `IMAGE_SCAN`: Image scan.
+	// - `EMG_VUL_SCHEDULE_SCAN`: Emergency vulnerability scanning.
 	TaskType *string `pulumi:"taskType"`
 }
 
@@ -210,7 +204,7 @@ type CycleTaskState struct {
 	Enable pulumi.IntPtrInput
 	// First execution time.
 	FirstDateStr pulumi.IntPtrInput
-	// Interval period.
+	// The interval between consecutive scan cycles. The unit is determined by `periodUnit` (`day` or `hour`).
 	IntervalPeriod pulumi.IntPtrInput
 	// Extended information field.
 	Param pulumi.StringPtrInput
@@ -223,14 +217,11 @@ type CycleTaskState struct {
 	// Task start time (hours).
 	TargetStartTime pulumi.IntPtrInput
 	// The task name.
-	// - **VIRUS_VUL_SCHEDULE_SCAN**: scans for viruses.
-	// - **IMAGE_SCAN**: Image scan.
-	// - **EMG_VUL_SCHEDULE_SCAN**: Emergency vulnerability scanning.
 	TaskName pulumi.StringPtrInput
-	// The task type.
-	// - **VIRUS_VUL_SCHEDULE_SCAN**: scans for viruses.
-	// - **IMAGE_SCAN**: Image scan.
-	// - **EMG_VUL_SCHEDULE_SCAN**: Emergency vulnerability scanning.
+	// The task type. Supported values:
+	// - `VIRUS_VUL_SCHEDULE_SCAN`: Scans for viruses.
+	// - `IMAGE_SCAN`: Image scan.
+	// - `EMG_VUL_SCHEDULE_SCAN`: Emergency vulnerability scanning.
 	TaskType pulumi.StringPtrInput
 }
 
@@ -249,7 +240,7 @@ type cycleTaskArgs struct {
 	Enable int `pulumi:"enable"`
 	// First execution time.
 	FirstDateStr int `pulumi:"firstDateStr"`
-	// Interval period.
+	// The interval between consecutive scan cycles. The unit is determined by `periodUnit` (`day` or `hour`).
 	IntervalPeriod int `pulumi:"intervalPeriod"`
 	// Extended information field.
 	Param *string `pulumi:"param"`
@@ -262,14 +253,11 @@ type cycleTaskArgs struct {
 	// Task start time (hours).
 	TargetStartTime int `pulumi:"targetStartTime"`
 	// The task name.
-	// - **VIRUS_VUL_SCHEDULE_SCAN**: scans for viruses.
-	// - **IMAGE_SCAN**: Image scan.
-	// - **EMG_VUL_SCHEDULE_SCAN**: Emergency vulnerability scanning.
 	TaskName string `pulumi:"taskName"`
-	// The task type.
-	// - **VIRUS_VUL_SCHEDULE_SCAN**: scans for viruses.
-	// - **IMAGE_SCAN**: Image scan.
-	// - **EMG_VUL_SCHEDULE_SCAN**: Emergency vulnerability scanning.
+	// The task type. Supported values:
+	// - `VIRUS_VUL_SCHEDULE_SCAN`: Scans for viruses.
+	// - `IMAGE_SCAN`: Image scan.
+	// - `EMG_VUL_SCHEDULE_SCAN`: Emergency vulnerability scanning.
 	TaskType string `pulumi:"taskType"`
 }
 
@@ -279,7 +267,7 @@ type CycleTaskArgs struct {
 	Enable pulumi.IntInput
 	// First execution time.
 	FirstDateStr pulumi.IntInput
-	// Interval period.
+	// The interval between consecutive scan cycles. The unit is determined by `periodUnit` (`day` or `hour`).
 	IntervalPeriod pulumi.IntInput
 	// Extended information field.
 	Param pulumi.StringPtrInput
@@ -292,14 +280,11 @@ type CycleTaskArgs struct {
 	// Task start time (hours).
 	TargetStartTime pulumi.IntInput
 	// The task name.
-	// - **VIRUS_VUL_SCHEDULE_SCAN**: scans for viruses.
-	// - **IMAGE_SCAN**: Image scan.
-	// - **EMG_VUL_SCHEDULE_SCAN**: Emergency vulnerability scanning.
 	TaskName pulumi.StringInput
-	// The task type.
-	// - **VIRUS_VUL_SCHEDULE_SCAN**: scans for viruses.
-	// - **IMAGE_SCAN**: Image scan.
-	// - **EMG_VUL_SCHEDULE_SCAN**: Emergency vulnerability scanning.
+	// The task type. Supported values:
+	// - `VIRUS_VUL_SCHEDULE_SCAN`: Scans for viruses.
+	// - `IMAGE_SCAN`: Image scan.
+	// - `EMG_VUL_SCHEDULE_SCAN`: Emergency vulnerability scanning.
 	TaskType pulumi.StringInput
 }
 
@@ -400,7 +385,7 @@ func (o CycleTaskOutput) FirstDateStr() pulumi.IntOutput {
 	return o.ApplyT(func(v *CycleTask) pulumi.IntOutput { return v.FirstDateStr }).(pulumi.IntOutput)
 }
 
-// Interval period.
+// The interval between consecutive scan cycles. The unit is determined by `periodUnit` (`day` or `hour`).
 func (o CycleTaskOutput) IntervalPeriod() pulumi.IntOutput {
 	return o.ApplyT(func(v *CycleTask) pulumi.IntOutput { return v.IntervalPeriod }).(pulumi.IntOutput)
 }
@@ -431,17 +416,14 @@ func (o CycleTaskOutput) TargetStartTime() pulumi.IntOutput {
 }
 
 // The task name.
-// - **VIRUS_VUL_SCHEDULE_SCAN**: scans for viruses.
-// - **IMAGE_SCAN**: Image scan.
-// - **EMG_VUL_SCHEDULE_SCAN**: Emergency vulnerability scanning.
 func (o CycleTaskOutput) TaskName() pulumi.StringOutput {
 	return o.ApplyT(func(v *CycleTask) pulumi.StringOutput { return v.TaskName }).(pulumi.StringOutput)
 }
 
-// The task type.
-// - **VIRUS_VUL_SCHEDULE_SCAN**: scans for viruses.
-// - **IMAGE_SCAN**: Image scan.
-// - **EMG_VUL_SCHEDULE_SCAN**: Emergency vulnerability scanning.
+// The task type. Supported values:
+// - `VIRUS_VUL_SCHEDULE_SCAN`: Scans for viruses.
+// - `IMAGE_SCAN`: Image scan.
+// - `EMG_VUL_SCHEDULE_SCAN`: Emergency vulnerability scanning.
 func (o CycleTaskOutput) TaskType() pulumi.StringOutput {
 	return o.ApplyT(func(v *CycleTask) pulumi.StringOutput { return v.TaskType }).(pulumi.StringOutput)
 }

@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Rds.Outputs
     public sealed class GetInstanceClassesInstanceClassResult
     {
         /// <summary>
-        /// DB Instance available class.
+        /// (String) DB Instance available class.
         /// </summary>
         public readonly string InstanceClass;
         /// <summary>
-        /// Unit price of instance specifications.
+        /// (String) Unit price of instance specifications.
         /// </summary>
         public readonly string Price;
         /// <summary>

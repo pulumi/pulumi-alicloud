@@ -21,26 +21,70 @@ class UserArgs:
     def __init__(__self__, *,
                  email: pulumi.Input[_builtins.str],
                  end_user_id: pulumi.Input[_builtins.str],
+                 auto_lock_time: pulumi.Input[Optional[_builtins.str]] = None,
+                 business_channel: pulumi.Input[Optional[_builtins.str]] = None,
+                 group_id_lists: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 is_local_admin: pulumi.Input[Optional[_builtins.bool]] = None,
+                 logout_session: pulumi.Input[Optional[_builtins.bool]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 owner_type: pulumi.Input[Optional[_builtins.str]] = None,
                  password: pulumi.Input[Optional[_builtins.str]] = None,
+                 password_expire_days: pulumi.Input[Optional[_builtins.int]] = None,
                  phone: pulumi.Input[Optional[_builtins.str]] = None,
-                 status: pulumi.Input[Optional[_builtins.str]] = None):
+                 real_nick_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 remark: pulumi.Input[Optional[_builtins.str]] = None,
+                 status: pulumi.Input[Optional[_builtins.str]] = None,
+                 user_password: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a User resource.
 
         :param pulumi.Input[_builtins.str] email: The email of the user email.
         :param pulumi.Input[_builtins.str] end_user_id: The Username. The custom setting is composed of lowercase letters, numbers and underscores, and the length is 3~24 characters.
+        :param pulumi.Input[_builtins.str] auto_lock_time: The time when the account is automatically locked. When creating the account, use the `yyyy-MM-dd HH:mm:ss` format. The unlock operation only accepts a date, so a configured date-time value is normalized to its date part (`yyyy-MM-dd`) when the account is unlocked. Because the API only accepts this value through the unlock operation, changing this argument when the remote account is `Locked` requires an explicit `status = "Unlocked"` configuration; otherwise the update is rejected before any remote write. An explicitly configured `status = "Locked"` is enforced after the unlock operation. Removing this argument from the configuration is not supported.
+        :param pulumi.Input[_builtins.str] business_channel: The business channel sent with `CreateUsers`, `DescribeUsers`, `LockUsers`, `UnlockUsers`, `RemoveUsers` and group membership operations. When omitted, the provider omits `BusinessChannel` and the API default `ENTERPRISE` applies. The API does not return this value. Changing or removing this argument issues the operation matching the current remote status; removal restores the server-side default for subsequent operations.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] group_id_lists: The IDs of the user groups to which the account belongs. At most `100` IDs can be configured. When configured, `group_id_list` is the authoritative set of memberships: the provider adds missing groups and removes any group that is not listed, including groups added outside Terraform or present on an imported user. Setting `group_id_list = []` removes the account from all groups. Removing the argument from the configuration leaves the current membership unchanged.
+        :param pulumi.Input[_builtins.bool] is_local_admin: Whether the account is a local administrator. Changing this argument recreates the user.
+        :param pulumi.Input[_builtins.bool] logout_session: Whether to log out the current session when locking the account. If this argument is omitted, the provider omits `LogoutSession` from `LockUsers` and preserves the server-side default. An explicitly configured `false` or `true` value is sent with an accepted lock request. Configuring or changing this argument requires an explicit `status = "Locked"` configuration in the same apply; otherwise the operation is rejected before any remote write.
+        :param pulumi.Input[_builtins.str] org_id: The ID of the organization to which the account belongs. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+        :param pulumi.Input[_builtins.str] owner_type: The activation type of the account. Valid values: `CreateFromManager`, `Normal`. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
         :param pulumi.Input[_builtins.str] password: The password of the user password.
+        :param pulumi.Input[_builtins.int] password_expire_days: The password expiration period in days. Valid values: `30` to `365`. This feature is in invitational preview. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
         :param pulumi.Input[_builtins.str] phone: The phone of the mobile phone number.
+        :param pulumi.Input[_builtins.str] real_nick_name: The display name of the user. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+        :param pulumi.Input[_builtins.str] remark: The remark of the account. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
         :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `Unlocked`, `Locked`.
+        :param pulumi.Input[_builtins.str] user_password: The password set for the user in the `Users` list when creating the account. It is different from `password`. The password must contain at least 10 characters and at least three of the following four character classes: uppercase letters, lowercase letters, digits, and non-space special characters. Changing this argument recreates the user.
         """
         pulumi.set(__self__, "email", email)
         pulumi.set(__self__, "end_user_id", end_user_id)
+        if auto_lock_time is not None:
+            pulumi.set(__self__, "auto_lock_time", auto_lock_time)
+        if business_channel is not None:
+            pulumi.set(__self__, "business_channel", business_channel)
+        if group_id_lists is not None:
+            pulumi.set(__self__, "group_id_lists", group_id_lists)
+        if is_local_admin is not None:
+            pulumi.set(__self__, "is_local_admin", is_local_admin)
+        if logout_session is not None:
+            pulumi.set(__self__, "logout_session", logout_session)
+        if org_id is not None:
+            pulumi.set(__self__, "org_id", org_id)
+        if owner_type is not None:
+            pulumi.set(__self__, "owner_type", owner_type)
         if password is not None:
             pulumi.set(__self__, "password", password)
+        if password_expire_days is not None:
+            pulumi.set(__self__, "password_expire_days", password_expire_days)
         if phone is not None:
             pulumi.set(__self__, "phone", phone)
+        if real_nick_name is not None:
+            pulumi.set(__self__, "real_nick_name", real_nick_name)
+        if remark is not None:
+            pulumi.set(__self__, "remark", remark)
         if status is not None:
             pulumi.set(__self__, "status", status)
+        if user_password is not None:
+            pulumi.set(__self__, "user_password", user_password)
 
     @_builtins.property
     @pulumi.getter
@@ -67,6 +111,90 @@ class UserArgs:
         pulumi.set(self, "end_user_id", value)
 
     @_builtins.property
+    @pulumi.getter(name="autoLockTime")
+    def auto_lock_time(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The time when the account is automatically locked. When creating the account, use the `yyyy-MM-dd HH:mm:ss` format. The unlock operation only accepts a date, so a configured date-time value is normalized to its date part (`yyyy-MM-dd`) when the account is unlocked. Because the API only accepts this value through the unlock operation, changing this argument when the remote account is `Locked` requires an explicit `status = "Unlocked"` configuration; otherwise the update is rejected before any remote write. An explicitly configured `status = "Locked"` is enforced after the unlock operation. Removing this argument from the configuration is not supported.
+        """
+        return pulumi.get(self, "auto_lock_time")
+
+    @auto_lock_time.setter
+    def auto_lock_time(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "auto_lock_time", value)
+
+    @_builtins.property
+    @pulumi.getter(name="businessChannel")
+    def business_channel(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The business channel sent with `CreateUsers`, `DescribeUsers`, `LockUsers`, `UnlockUsers`, `RemoveUsers` and group membership operations. When omitted, the provider omits `BusinessChannel` and the API default `ENTERPRISE` applies. The API does not return this value. Changing or removing this argument issues the operation matching the current remote status; removal restores the server-side default for subsequent operations.
+        """
+        return pulumi.get(self, "business_channel")
+
+    @business_channel.setter
+    def business_channel(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "business_channel", value)
+
+    @_builtins.property
+    @pulumi.getter(name="groupIdLists")
+    def group_id_lists(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        The IDs of the user groups to which the account belongs. At most `100` IDs can be configured. When configured, `group_id_list` is the authoritative set of memberships: the provider adds missing groups and removes any group that is not listed, including groups added outside Terraform or present on an imported user. Setting `group_id_list = []` removes the account from all groups. Removing the argument from the configuration leaves the current membership unchanged.
+        """
+        return pulumi.get(self, "group_id_lists")
+
+    @group_id_lists.setter
+    def group_id_lists(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "group_id_lists", value)
+
+    @_builtins.property
+    @pulumi.getter(name="isLocalAdmin")
+    def is_local_admin(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether the account is a local administrator. Changing this argument recreates the user.
+        """
+        return pulumi.get(self, "is_local_admin")
+
+    @is_local_admin.setter
+    def is_local_admin(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "is_local_admin", value)
+
+    @_builtins.property
+    @pulumi.getter(name="logoutSession")
+    def logout_session(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to log out the current session when locking the account. If this argument is omitted, the provider omits `LogoutSession` from `LockUsers` and preserves the server-side default. An explicitly configured `false` or `true` value is sent with an accepted lock request. Configuring or changing this argument requires an explicit `status = "Locked"` configuration in the same apply; otherwise the operation is rejected before any remote write.
+        """
+        return pulumi.get(self, "logout_session")
+
+    @logout_session.setter
+    def logout_session(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "logout_session", value)
+
+    @_builtins.property
+    @pulumi.getter(name="orgId")
+    def org_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the organization to which the account belongs. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+        """
+        return pulumi.get(self, "org_id")
+
+    @org_id.setter
+    def org_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "org_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="ownerType")
+    def owner_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The activation type of the account. Valid values: `CreateFromManager`, `Normal`. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+        """
+        return pulumi.get(self, "owner_type")
+
+    @owner_type.setter
+    def owner_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "owner_type", value)
+
+    @_builtins.property
     @pulumi.getter
     def password(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -77,6 +205,18 @@ class UserArgs:
     @password.setter
     def password(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "password", value)
+
+    @_builtins.property
+    @pulumi.getter(name="passwordExpireDays")
+    def password_expire_days(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The password expiration period in days. Valid values: `30` to `365`. This feature is in invitational preview. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+        """
+        return pulumi.get(self, "password_expire_days")
+
+    @password_expire_days.setter
+    def password_expire_days(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "password_expire_days", value)
 
     @_builtins.property
     @pulumi.getter
@@ -91,6 +231,30 @@ class UserArgs:
         pulumi.set(self, "phone", value)
 
     @_builtins.property
+    @pulumi.getter(name="realNickName")
+    def real_nick_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The display name of the user. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+        """
+        return pulumi.get(self, "real_nick_name")
+
+    @real_nick_name.setter
+    def real_nick_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "real_nick_name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def remark(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The remark of the account. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+        """
+        return pulumi.get(self, "remark")
+
+    @remark.setter
+    def remark(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "remark", value)
+
+    @_builtins.property
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -102,34 +266,114 @@ class UserArgs:
     def status(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "status", value)
 
+    @_builtins.property
+    @pulumi.getter(name="userPassword")
+    def user_password(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The password set for the user in the `Users` list when creating the account. It is different from `password`. The password must contain at least 10 characters and at least three of the following four character classes: uppercase letters, lowercase letters, digits, and non-space special characters. Changing this argument recreates the user.
+        """
+        return pulumi.get(self, "user_password")
+
+    @user_password.setter
+    def user_password(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "user_password", value)
+
 
 @pulumi.input_type
 class _UserState:
     def __init__(__self__, *,
+                 auto_lock_time: pulumi.Input[Optional[_builtins.str]] = None,
+                 business_channel: pulumi.Input[Optional[_builtins.str]] = None,
                  email: pulumi.Input[Optional[_builtins.str]] = None,
                  end_user_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 group_id_lists: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 is_local_admin: pulumi.Input[Optional[_builtins.bool]] = None,
+                 logout_session: pulumi.Input[Optional[_builtins.bool]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 owner_type: pulumi.Input[Optional[_builtins.str]] = None,
                  password: pulumi.Input[Optional[_builtins.str]] = None,
+                 password_expire_days: pulumi.Input[Optional[_builtins.int]] = None,
                  phone: pulumi.Input[Optional[_builtins.str]] = None,
-                 status: pulumi.Input[Optional[_builtins.str]] = None):
+                 real_nick_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 remark: pulumi.Input[Optional[_builtins.str]] = None,
+                 status: pulumi.Input[Optional[_builtins.str]] = None,
+                 user_password: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering User resources.
 
+        :param pulumi.Input[_builtins.str] auto_lock_time: The time when the account is automatically locked. When creating the account, use the `yyyy-MM-dd HH:mm:ss` format. The unlock operation only accepts a date, so a configured date-time value is normalized to its date part (`yyyy-MM-dd`) when the account is unlocked. Because the API only accepts this value through the unlock operation, changing this argument when the remote account is `Locked` requires an explicit `status = "Unlocked"` configuration; otherwise the update is rejected before any remote write. An explicitly configured `status = "Locked"` is enforced after the unlock operation. Removing this argument from the configuration is not supported.
+        :param pulumi.Input[_builtins.str] business_channel: The business channel sent with `CreateUsers`, `DescribeUsers`, `LockUsers`, `UnlockUsers`, `RemoveUsers` and group membership operations. When omitted, the provider omits `BusinessChannel` and the API default `ENTERPRISE` applies. The API does not return this value. Changing or removing this argument issues the operation matching the current remote status; removal restores the server-side default for subsequent operations.
         :param pulumi.Input[_builtins.str] email: The email of the user email.
         :param pulumi.Input[_builtins.str] end_user_id: The Username. The custom setting is composed of lowercase letters, numbers and underscores, and the length is 3~24 characters.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] group_id_lists: The IDs of the user groups to which the account belongs. At most `100` IDs can be configured. When configured, `group_id_list` is the authoritative set of memberships: the provider adds missing groups and removes any group that is not listed, including groups added outside Terraform or present on an imported user. Setting `group_id_list = []` removes the account from all groups. Removing the argument from the configuration leaves the current membership unchanged.
+        :param pulumi.Input[_builtins.bool] is_local_admin: Whether the account is a local administrator. Changing this argument recreates the user.
+        :param pulumi.Input[_builtins.bool] logout_session: Whether to log out the current session when locking the account. If this argument is omitted, the provider omits `LogoutSession` from `LockUsers` and preserves the server-side default. An explicitly configured `false` or `true` value is sent with an accepted lock request. Configuring or changing this argument requires an explicit `status = "Locked"` configuration in the same apply; otherwise the operation is rejected before any remote write.
+        :param pulumi.Input[_builtins.str] org_id: The ID of the organization to which the account belongs. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+        :param pulumi.Input[_builtins.str] owner_type: The activation type of the account. Valid values: `CreateFromManager`, `Normal`. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
         :param pulumi.Input[_builtins.str] password: The password of the user password.
+        :param pulumi.Input[_builtins.int] password_expire_days: The password expiration period in days. Valid values: `30` to `365`. This feature is in invitational preview. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
         :param pulumi.Input[_builtins.str] phone: The phone of the mobile phone number.
+        :param pulumi.Input[_builtins.str] real_nick_name: The display name of the user. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+        :param pulumi.Input[_builtins.str] remark: The remark of the account. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
         :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `Unlocked`, `Locked`.
+        :param pulumi.Input[_builtins.str] user_password: The password set for the user in the `Users` list when creating the account. It is different from `password`. The password must contain at least 10 characters and at least three of the following four character classes: uppercase letters, lowercase letters, digits, and non-space special characters. Changing this argument recreates the user.
         """
+        if auto_lock_time is not None:
+            pulumi.set(__self__, "auto_lock_time", auto_lock_time)
+        if business_channel is not None:
+            pulumi.set(__self__, "business_channel", business_channel)
         if email is not None:
             pulumi.set(__self__, "email", email)
         if end_user_id is not None:
             pulumi.set(__self__, "end_user_id", end_user_id)
+        if group_id_lists is not None:
+            pulumi.set(__self__, "group_id_lists", group_id_lists)
+        if is_local_admin is not None:
+            pulumi.set(__self__, "is_local_admin", is_local_admin)
+        if logout_session is not None:
+            pulumi.set(__self__, "logout_session", logout_session)
+        if org_id is not None:
+            pulumi.set(__self__, "org_id", org_id)
+        if owner_type is not None:
+            pulumi.set(__self__, "owner_type", owner_type)
         if password is not None:
             pulumi.set(__self__, "password", password)
+        if password_expire_days is not None:
+            pulumi.set(__self__, "password_expire_days", password_expire_days)
         if phone is not None:
             pulumi.set(__self__, "phone", phone)
+        if real_nick_name is not None:
+            pulumi.set(__self__, "real_nick_name", real_nick_name)
+        if remark is not None:
+            pulumi.set(__self__, "remark", remark)
         if status is not None:
             pulumi.set(__self__, "status", status)
+        if user_password is not None:
+            pulumi.set(__self__, "user_password", user_password)
+
+    @_builtins.property
+    @pulumi.getter(name="autoLockTime")
+    def auto_lock_time(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The time when the account is automatically locked. When creating the account, use the `yyyy-MM-dd HH:mm:ss` format. The unlock operation only accepts a date, so a configured date-time value is normalized to its date part (`yyyy-MM-dd`) when the account is unlocked. Because the API only accepts this value through the unlock operation, changing this argument when the remote account is `Locked` requires an explicit `status = "Unlocked"` configuration; otherwise the update is rejected before any remote write. An explicitly configured `status = "Locked"` is enforced after the unlock operation. Removing this argument from the configuration is not supported.
+        """
+        return pulumi.get(self, "auto_lock_time")
+
+    @auto_lock_time.setter
+    def auto_lock_time(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "auto_lock_time", value)
+
+    @_builtins.property
+    @pulumi.getter(name="businessChannel")
+    def business_channel(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The business channel sent with `CreateUsers`, `DescribeUsers`, `LockUsers`, `UnlockUsers`, `RemoveUsers` and group membership operations. When omitted, the provider omits `BusinessChannel` and the API default `ENTERPRISE` applies. The API does not return this value. Changing or removing this argument issues the operation matching the current remote status; removal restores the server-side default for subsequent operations.
+        """
+        return pulumi.get(self, "business_channel")
+
+    @business_channel.setter
+    def business_channel(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "business_channel", value)
 
     @_builtins.property
     @pulumi.getter
@@ -156,6 +400,66 @@ class _UserState:
         pulumi.set(self, "end_user_id", value)
 
     @_builtins.property
+    @pulumi.getter(name="groupIdLists")
+    def group_id_lists(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        The IDs of the user groups to which the account belongs. At most `100` IDs can be configured. When configured, `group_id_list` is the authoritative set of memberships: the provider adds missing groups and removes any group that is not listed, including groups added outside Terraform or present on an imported user. Setting `group_id_list = []` removes the account from all groups. Removing the argument from the configuration leaves the current membership unchanged.
+        """
+        return pulumi.get(self, "group_id_lists")
+
+    @group_id_lists.setter
+    def group_id_lists(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "group_id_lists", value)
+
+    @_builtins.property
+    @pulumi.getter(name="isLocalAdmin")
+    def is_local_admin(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether the account is a local administrator. Changing this argument recreates the user.
+        """
+        return pulumi.get(self, "is_local_admin")
+
+    @is_local_admin.setter
+    def is_local_admin(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "is_local_admin", value)
+
+    @_builtins.property
+    @pulumi.getter(name="logoutSession")
+    def logout_session(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to log out the current session when locking the account. If this argument is omitted, the provider omits `LogoutSession` from `LockUsers` and preserves the server-side default. An explicitly configured `false` or `true` value is sent with an accepted lock request. Configuring or changing this argument requires an explicit `status = "Locked"` configuration in the same apply; otherwise the operation is rejected before any remote write.
+        """
+        return pulumi.get(self, "logout_session")
+
+    @logout_session.setter
+    def logout_session(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "logout_session", value)
+
+    @_builtins.property
+    @pulumi.getter(name="orgId")
+    def org_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the organization to which the account belongs. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+        """
+        return pulumi.get(self, "org_id")
+
+    @org_id.setter
+    def org_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "org_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="ownerType")
+    def owner_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The activation type of the account. Valid values: `CreateFromManager`, `Normal`. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+        """
+        return pulumi.get(self, "owner_type")
+
+    @owner_type.setter
+    def owner_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "owner_type", value)
+
+    @_builtins.property
     @pulumi.getter
     def password(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -166,6 +470,18 @@ class _UserState:
     @password.setter
     def password(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "password", value)
+
+    @_builtins.property
+    @pulumi.getter(name="passwordExpireDays")
+    def password_expire_days(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The password expiration period in days. Valid values: `30` to `365`. This feature is in invitational preview. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+        """
+        return pulumi.get(self, "password_expire_days")
+
+    @password_expire_days.setter
+    def password_expire_days(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "password_expire_days", value)
 
     @_builtins.property
     @pulumi.getter
@@ -180,6 +496,30 @@ class _UserState:
         pulumi.set(self, "phone", value)
 
     @_builtins.property
+    @pulumi.getter(name="realNickName")
+    def real_nick_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The display name of the user. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+        """
+        return pulumi.get(self, "real_nick_name")
+
+    @real_nick_name.setter
+    def real_nick_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "real_nick_name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def remark(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The remark of the account. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+        """
+        return pulumi.get(self, "remark")
+
+    @remark.setter
+    def remark(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "remark", value)
+
+    @_builtins.property
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -191,6 +531,18 @@ class _UserState:
     def status(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "status", value)
 
+    @_builtins.property
+    @pulumi.getter(name="userPassword")
+    def user_password(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The password set for the user in the `Users` list when creating the account. It is different from `password`. The password must contain at least 10 characters and at least three of the following four character classes: uppercase letters, lowercase letters, digits, and non-space special characters. Changing this argument recreates the user.
+        """
+        return pulumi.get(self, "user_password")
+
+    @user_password.setter
+    def user_password(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "user_password", value)
+
 
 @pulumi.type_token("alicloud:eds/user:User")
 class User(pulumi.CustomResource):
@@ -198,11 +550,22 @@ class User(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 auto_lock_time: pulumi.Input[Optional[_builtins.str]] = None,
+                 business_channel: pulumi.Input[Optional[_builtins.str]] = None,
                  email: pulumi.Input[Optional[_builtins.str]] = None,
                  end_user_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 group_id_lists: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 is_local_admin: pulumi.Input[Optional[_builtins.bool]] = None,
+                 logout_session: pulumi.Input[Optional[_builtins.bool]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 owner_type: pulumi.Input[Optional[_builtins.str]] = None,
                  password: pulumi.Input[Optional[_builtins.str]] = None,
+                 password_expire_days: pulumi.Input[Optional[_builtins.int]] = None,
                  phone: pulumi.Input[Optional[_builtins.str]] = None,
+                 real_nick_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 remark: pulumi.Input[Optional[_builtins.str]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None,
+                 user_password: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         Provides a Elastic Desktop Service (ECD) User resource.
@@ -210,6 +573,8 @@ class User(pulumi.CustomResource):
         For information about Elastic Desktop Service (ECD) User and how to use it, see [What is User](https://www.alibabacloud.com/help/en/wuying-workspace/developer-reference/api-eds-user-2021-03-08-createusers-desktop).
 
         > **NOTE:** Available since v1.142.0.
+
+        > **NOTE:** The arguments `password`, `auto_lock_time`, `business_channel`, `is_local_admin`, `logout_session` and `user_password` are write-only: the API never returns them, so the provider cannot detect changes made outside Terraform even when they are configured. In addition, `password`, `user_password` and `is_local_admin` are ForceNew: configuring them for an imported existing user plans a destroy and recreate of that user.
 
         ## Example Usage
 
@@ -222,8 +587,7 @@ class User(pulumi.CustomResource):
         default = alicloud.eds.User("default",
             end_user_id="terraform_example123",
             email="tf.example@abc.com",
-            phone="18888888888",
-            password="Example_123")
+            phone="18888888888")
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -239,11 +603,22 @@ class User(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[_builtins.str] auto_lock_time: The time when the account is automatically locked. When creating the account, use the `yyyy-MM-dd HH:mm:ss` format. The unlock operation only accepts a date, so a configured date-time value is normalized to its date part (`yyyy-MM-dd`) when the account is unlocked. Because the API only accepts this value through the unlock operation, changing this argument when the remote account is `Locked` requires an explicit `status = "Unlocked"` configuration; otherwise the update is rejected before any remote write. An explicitly configured `status = "Locked"` is enforced after the unlock operation. Removing this argument from the configuration is not supported.
+        :param pulumi.Input[_builtins.str] business_channel: The business channel sent with `CreateUsers`, `DescribeUsers`, `LockUsers`, `UnlockUsers`, `RemoveUsers` and group membership operations. When omitted, the provider omits `BusinessChannel` and the API default `ENTERPRISE` applies. The API does not return this value. Changing or removing this argument issues the operation matching the current remote status; removal restores the server-side default for subsequent operations.
         :param pulumi.Input[_builtins.str] email: The email of the user email.
         :param pulumi.Input[_builtins.str] end_user_id: The Username. The custom setting is composed of lowercase letters, numbers and underscores, and the length is 3~24 characters.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] group_id_lists: The IDs of the user groups to which the account belongs. At most `100` IDs can be configured. When configured, `group_id_list` is the authoritative set of memberships: the provider adds missing groups and removes any group that is not listed, including groups added outside Terraform or present on an imported user. Setting `group_id_list = []` removes the account from all groups. Removing the argument from the configuration leaves the current membership unchanged.
+        :param pulumi.Input[_builtins.bool] is_local_admin: Whether the account is a local administrator. Changing this argument recreates the user.
+        :param pulumi.Input[_builtins.bool] logout_session: Whether to log out the current session when locking the account. If this argument is omitted, the provider omits `LogoutSession` from `LockUsers` and preserves the server-side default. An explicitly configured `false` or `true` value is sent with an accepted lock request. Configuring or changing this argument requires an explicit `status = "Locked"` configuration in the same apply; otherwise the operation is rejected before any remote write.
+        :param pulumi.Input[_builtins.str] org_id: The ID of the organization to which the account belongs. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+        :param pulumi.Input[_builtins.str] owner_type: The activation type of the account. Valid values: `CreateFromManager`, `Normal`. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
         :param pulumi.Input[_builtins.str] password: The password of the user password.
+        :param pulumi.Input[_builtins.int] password_expire_days: The password expiration period in days. Valid values: `30` to `365`. This feature is in invitational preview. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
         :param pulumi.Input[_builtins.str] phone: The phone of the mobile phone number.
+        :param pulumi.Input[_builtins.str] real_nick_name: The display name of the user. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+        :param pulumi.Input[_builtins.str] remark: The remark of the account. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
         :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `Unlocked`, `Locked`.
+        :param pulumi.Input[_builtins.str] user_password: The password set for the user in the `Users` list when creating the account. It is different from `password`. The password must contain at least 10 characters and at least three of the following four character classes: uppercase letters, lowercase letters, digits, and non-space special characters. Changing this argument recreates the user.
         """
         ...
     @overload
@@ -258,6 +633,8 @@ class User(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.142.0.
 
+        > **NOTE:** The arguments `password`, `auto_lock_time`, `business_channel`, `is_local_admin`, `logout_session` and `user_password` are write-only: the API never returns them, so the provider cannot detect changes made outside Terraform even when they are configured. In addition, `password`, `user_password` and `is_local_admin` are ForceNew: configuring them for an imported existing user plans a destroy and recreate of that user.
+
         ## Example Usage
 
         Basic Usage
@@ -269,8 +646,7 @@ class User(pulumi.CustomResource):
         default = alicloud.eds.User("default",
             end_user_id="terraform_example123",
             email="tf.example@abc.com",
-            phone="18888888888",
-            password="Example_123")
+            phone="18888888888")
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -299,11 +675,22 @@ class User(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 auto_lock_time: pulumi.Input[Optional[_builtins.str]] = None,
+                 business_channel: pulumi.Input[Optional[_builtins.str]] = None,
                  email: pulumi.Input[Optional[_builtins.str]] = None,
                  end_user_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 group_id_lists: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 is_local_admin: pulumi.Input[Optional[_builtins.bool]] = None,
+                 logout_session: pulumi.Input[Optional[_builtins.bool]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 owner_type: pulumi.Input[Optional[_builtins.str]] = None,
                  password: pulumi.Input[Optional[_builtins.str]] = None,
+                 password_expire_days: pulumi.Input[Optional[_builtins.int]] = None,
                  phone: pulumi.Input[Optional[_builtins.str]] = None,
+                 real_nick_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 remark: pulumi.Input[Optional[_builtins.str]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None,
+                 user_password: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -313,16 +700,27 @@ class User(pulumi.CustomResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = UserArgs.__new__(UserArgs)
 
+            __props__.__dict__["auto_lock_time"] = auto_lock_time
+            __props__.__dict__["business_channel"] = business_channel
             if email is None and not opts.urn:
                 raise TypeError("Missing required property 'email'")
             __props__.__dict__["email"] = email
             if end_user_id is None and not opts.urn:
                 raise TypeError("Missing required property 'end_user_id'")
             __props__.__dict__["end_user_id"] = end_user_id
+            __props__.__dict__["group_id_lists"] = group_id_lists
+            __props__.__dict__["is_local_admin"] = is_local_admin
+            __props__.__dict__["logout_session"] = logout_session
+            __props__.__dict__["org_id"] = org_id
+            __props__.__dict__["owner_type"] = owner_type
             __props__.__dict__["password"] = None if password is None else pulumi.Output.secret(password)
+            __props__.__dict__["password_expire_days"] = password_expire_days
             __props__.__dict__["phone"] = phone
+            __props__.__dict__["real_nick_name"] = real_nick_name
+            __props__.__dict__["remark"] = remark
             __props__.__dict__["status"] = status
-        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["password"])
+            __props__.__dict__["user_password"] = None if user_password is None else pulumi.Output.secret(user_password)
+        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["password", "userPassword"])
         opts = pulumi.ResourceOptions.merge(opts, secret_opts)
         super(User, __self__).__init__(
             'alicloud:eds/user:User',
@@ -334,11 +732,22 @@ class User(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            auto_lock_time: pulumi.Input[Optional[_builtins.str]] = None,
+            business_channel: pulumi.Input[Optional[_builtins.str]] = None,
             email: pulumi.Input[Optional[_builtins.str]] = None,
             end_user_id: pulumi.Input[Optional[_builtins.str]] = None,
+            group_id_lists: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            is_local_admin: pulumi.Input[Optional[_builtins.bool]] = None,
+            logout_session: pulumi.Input[Optional[_builtins.bool]] = None,
+            org_id: pulumi.Input[Optional[_builtins.str]] = None,
+            owner_type: pulumi.Input[Optional[_builtins.str]] = None,
             password: pulumi.Input[Optional[_builtins.str]] = None,
+            password_expire_days: pulumi.Input[Optional[_builtins.int]] = None,
             phone: pulumi.Input[Optional[_builtins.str]] = None,
-            status: pulumi.Input[Optional[_builtins.str]] = None) -> 'User':
+            real_nick_name: pulumi.Input[Optional[_builtins.str]] = None,
+            remark: pulumi.Input[Optional[_builtins.str]] = None,
+            status: pulumi.Input[Optional[_builtins.str]] = None,
+            user_password: pulumi.Input[Optional[_builtins.str]] = None) -> 'User':
         """
         Get an existing User resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -346,38 +755,98 @@ class User(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[_builtins.str] auto_lock_time: The time when the account is automatically locked. When creating the account, use the `yyyy-MM-dd HH:mm:ss` format. The unlock operation only accepts a date, so a configured date-time value is normalized to its date part (`yyyy-MM-dd`) when the account is unlocked. Because the API only accepts this value through the unlock operation, changing this argument when the remote account is `Locked` requires an explicit `status = "Unlocked"` configuration; otherwise the update is rejected before any remote write. An explicitly configured `status = "Locked"` is enforced after the unlock operation. Removing this argument from the configuration is not supported.
+        :param pulumi.Input[_builtins.str] business_channel: The business channel sent with `CreateUsers`, `DescribeUsers`, `LockUsers`, `UnlockUsers`, `RemoveUsers` and group membership operations. When omitted, the provider omits `BusinessChannel` and the API default `ENTERPRISE` applies. The API does not return this value. Changing or removing this argument issues the operation matching the current remote status; removal restores the server-side default for subsequent operations.
         :param pulumi.Input[_builtins.str] email: The email of the user email.
         :param pulumi.Input[_builtins.str] end_user_id: The Username. The custom setting is composed of lowercase letters, numbers and underscores, and the length is 3~24 characters.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] group_id_lists: The IDs of the user groups to which the account belongs. At most `100` IDs can be configured. When configured, `group_id_list` is the authoritative set of memberships: the provider adds missing groups and removes any group that is not listed, including groups added outside Terraform or present on an imported user. Setting `group_id_list = []` removes the account from all groups. Removing the argument from the configuration leaves the current membership unchanged.
+        :param pulumi.Input[_builtins.bool] is_local_admin: Whether the account is a local administrator. Changing this argument recreates the user.
+        :param pulumi.Input[_builtins.bool] logout_session: Whether to log out the current session when locking the account. If this argument is omitted, the provider omits `LogoutSession` from `LockUsers` and preserves the server-side default. An explicitly configured `false` or `true` value is sent with an accepted lock request. Configuring or changing this argument requires an explicit `status = "Locked"` configuration in the same apply; otherwise the operation is rejected before any remote write.
+        :param pulumi.Input[_builtins.str] org_id: The ID of the organization to which the account belongs. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+        :param pulumi.Input[_builtins.str] owner_type: The activation type of the account. Valid values: `CreateFromManager`, `Normal`. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
         :param pulumi.Input[_builtins.str] password: The password of the user password.
+        :param pulumi.Input[_builtins.int] password_expire_days: The password expiration period in days. Valid values: `30` to `365`. This feature is in invitational preview. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
         :param pulumi.Input[_builtins.str] phone: The phone of the mobile phone number.
+        :param pulumi.Input[_builtins.str] real_nick_name: The display name of the user. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+        :param pulumi.Input[_builtins.str] remark: The remark of the account. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
         :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `Unlocked`, `Locked`.
+        :param pulumi.Input[_builtins.str] user_password: The password set for the user in the `Users` list when creating the account. It is different from `password`. The password must contain at least 10 characters and at least three of the following four character classes: uppercase letters, lowercase letters, digits, and non-space special characters. Changing this argument recreates the user.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
         __props__ = _UserState.__new__(_UserState)
 
+        __props__.__dict__["auto_lock_time"] = auto_lock_time
+        __props__.__dict__["business_channel"] = business_channel
         __props__.__dict__["email"] = email
         __props__.__dict__["end_user_id"] = end_user_id
+        __props__.__dict__["group_id_lists"] = group_id_lists
+        __props__.__dict__["is_local_admin"] = is_local_admin
+        __props__.__dict__["logout_session"] = logout_session
+        __props__.__dict__["org_id"] = org_id
+        __props__.__dict__["owner_type"] = owner_type
         __props__.__dict__["password"] = password
+        __props__.__dict__["password_expire_days"] = password_expire_days
         __props__.__dict__["phone"] = phone
+        __props__.__dict__["real_nick_name"] = real_nick_name
+        __props__.__dict__["remark"] = remark
         __props__.__dict__["status"] = status
+        __props__.__dict__["user_password"] = user_password
         return User(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            auto_lock_time: pulumi.Input[Optional[_builtins.str]] = None,
+            business_channel: pulumi.Input[Optional[_builtins.str]] = None,
             email: pulumi.Input[Optional[_builtins.str]] = None,
             end_user_id: pulumi.Input[Optional[_builtins.str]] = None,
+            group_id_lists: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            is_local_admin: pulumi.Input[Optional[_builtins.bool]] = None,
+            logout_session: pulumi.Input[Optional[_builtins.bool]] = None,
+            org_id: pulumi.Input[Optional[_builtins.str]] = None,
+            owner_type: pulumi.Input[Optional[_builtins.str]] = None,
             password: pulumi.Input[Optional[_builtins.str]] = None,
+            password_expire_days: pulumi.Input[Optional[_builtins.int]] = None,
             phone: pulumi.Input[Optional[_builtins.str]] = None,
-            status: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+            real_nick_name: pulumi.Input[Optional[_builtins.str]] = None,
+            remark: pulumi.Input[Optional[_builtins.str]] = None,
+            status: pulumi.Input[Optional[_builtins.str]] = None,
+            user_password: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
+        __props__["autoLockTime"] = auto_lock_time
+        __props__["businessChannel"] = business_channel
         __props__["email"] = email
         __props__["endUserId"] = end_user_id
+        __props__["groupIdLists"] = group_id_lists
+        __props__["isLocalAdmin"] = is_local_admin
+        __props__["logoutSession"] = logout_session
+        __props__["orgId"] = org_id
+        __props__["ownerType"] = owner_type
         __props__["password"] = password
+        __props__["passwordExpireDays"] = password_expire_days
         __props__["phone"] = phone
+        __props__["realNickName"] = real_nick_name
+        __props__["remark"] = remark
         __props__["status"] = status
+        __props__["userPassword"] = user_password
         return pulumi.runtime.exists_resource(None, 'alicloud:eds/user:User', id, __props__, opts or pulumi.ResourceOptions())
+
+    @_builtins.property
+    @pulumi.getter(name="autoLockTime")
+    def auto_lock_time(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        The time when the account is automatically locked. When creating the account, use the `yyyy-MM-dd HH:mm:ss` format. The unlock operation only accepts a date, so a configured date-time value is normalized to its date part (`yyyy-MM-dd`) when the account is unlocked. Because the API only accepts this value through the unlock operation, changing this argument when the remote account is `Locked` requires an explicit `status = "Unlocked"` configuration; otherwise the update is rejected before any remote write. An explicitly configured `status = "Locked"` is enforced after the unlock operation. Removing this argument from the configuration is not supported.
+        """
+        return pulumi.get(self, "auto_lock_time")
+
+    @_builtins.property
+    @pulumi.getter(name="businessChannel")
+    def business_channel(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        The business channel sent with `CreateUsers`, `DescribeUsers`, `LockUsers`, `UnlockUsers`, `RemoveUsers` and group membership operations. When omitted, the provider omits `BusinessChannel` and the API default `ENTERPRISE` applies. The API does not return this value. Changing or removing this argument issues the operation matching the current remote status; removal restores the server-side default for subsequent operations.
+        """
+        return pulumi.get(self, "business_channel")
 
     @_builtins.property
     @pulumi.getter
@@ -396,12 +865,60 @@ class User(pulumi.CustomResource):
         return pulumi.get(self, "end_user_id")
 
     @_builtins.property
+    @pulumi.getter(name="groupIdLists")
+    def group_id_lists(self) -> pulumi.Output[Sequence[_builtins.str]]:
+        """
+        The IDs of the user groups to which the account belongs. At most `100` IDs can be configured. When configured, `group_id_list` is the authoritative set of memberships: the provider adds missing groups and removes any group that is not listed, including groups added outside Terraform or present on an imported user. Setting `group_id_list = []` removes the account from all groups. Removing the argument from the configuration leaves the current membership unchanged.
+        """
+        return pulumi.get(self, "group_id_lists")
+
+    @_builtins.property
+    @pulumi.getter(name="isLocalAdmin")
+    def is_local_admin(self) -> pulumi.Output[Optional[_builtins.bool]]:
+        """
+        Whether the account is a local administrator. Changing this argument recreates the user.
+        """
+        return pulumi.get(self, "is_local_admin")
+
+    @_builtins.property
+    @pulumi.getter(name="logoutSession")
+    def logout_session(self) -> pulumi.Output[Optional[_builtins.bool]]:
+        """
+        Whether to log out the current session when locking the account. If this argument is omitted, the provider omits `LogoutSession` from `LockUsers` and preserves the server-side default. An explicitly configured `false` or `true` value is sent with an accepted lock request. Configuring or changing this argument requires an explicit `status = "Locked"` configuration in the same apply; otherwise the operation is rejected before any remote write.
+        """
+        return pulumi.get(self, "logout_session")
+
+    @_builtins.property
+    @pulumi.getter(name="orgId")
+    def org_id(self) -> pulumi.Output[_builtins.str]:
+        """
+        The ID of the organization to which the account belongs. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+        """
+        return pulumi.get(self, "org_id")
+
+    @_builtins.property
+    @pulumi.getter(name="ownerType")
+    def owner_type(self) -> pulumi.Output[_builtins.str]:
+        """
+        The activation type of the account. Valid values: `CreateFromManager`, `Normal`. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+        """
+        return pulumi.get(self, "owner_type")
+
+    @_builtins.property
     @pulumi.getter
     def password(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         The password of the user password.
         """
         return pulumi.get(self, "password")
+
+    @_builtins.property
+    @pulumi.getter(name="passwordExpireDays")
+    def password_expire_days(self) -> pulumi.Output[_builtins.int]:
+        """
+        The password expiration period in days. Valid values: `30` to `365`. This feature is in invitational preview. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+        """
+        return pulumi.get(self, "password_expire_days")
 
     @_builtins.property
     @pulumi.getter
@@ -412,10 +929,34 @@ class User(pulumi.CustomResource):
         return pulumi.get(self, "phone")
 
     @_builtins.property
+    @pulumi.getter(name="realNickName")
+    def real_nick_name(self) -> pulumi.Output[_builtins.str]:
+        """
+        The display name of the user. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+        """
+        return pulumi.get(self, "real_nick_name")
+
+    @_builtins.property
+    @pulumi.getter
+    def remark(self) -> pulumi.Output[_builtins.str]:
+        """
+        The remark of the account. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+        """
+        return pulumi.get(self, "remark")
+
+    @_builtins.property
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
         The status of the resource. Valid values: `Unlocked`, `Locked`.
         """
         return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter(name="userPassword")
+    def user_password(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        The password set for the user in the `Users` list when creating the account. It is different from `password`. The password must contain at least 10 characters and at least three of the following four character classes: uppercase letters, lowercase letters, digits, and non-space special characters. Changing this argument recreates the user.
+        """
+        return pulumi.get(self, "user_password")
 

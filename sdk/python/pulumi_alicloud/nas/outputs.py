@@ -18,6 +18,7 @@ from . import outputs
 __all__ = [
     'AccessPointPosixUser',
     'AccessPointRootPathPermission',
+    'FileSystemAutoUpgradeConfig',
     'FileSystemNfsAcl',
     'FileSystemOptions',
     'FileSystemRecycleBin',
@@ -27,6 +28,7 @@ __all__ = [
     'GetAutoSnapshotPoliciesPolicyResult',
     'GetDataFlowsFlowResult',
     'GetFileSystemsSystemResult',
+    'GetFileSystemsSystemAutoUpgradeConfigResult',
     'GetFilesetsFilesetResult',
     'GetLifecyclePoliciesPolicyResult',
     'GetLogAnalysesAnalysisResult',
@@ -65,7 +67,7 @@ class AccessPointPosixUser(dict):
                  posix_user_id: Optional[_builtins.int] = None):
         """
         :param _builtins.int posix_group_id: The ID of the Posix user group.
-        :param Sequence[_builtins.int] posix_secondary_group_ids: The ID of the second user group.
+        :param Sequence[_builtins.int] posix_secondary_group_ids: (List) The ID of the second user group.
         :param _builtins.int posix_user_id: The Posix user ID.
         """
         if posix_group_id is not None:
@@ -87,7 +89,7 @@ class AccessPointPosixUser(dict):
     @pulumi.getter(name="posixSecondaryGroupIds")
     def posix_secondary_group_ids(self) -> Optional[Sequence[_builtins.int]]:
         """
-        The ID of the second user group.
+        (List) The ID of the second user group.
         """
         return pulumi.get(self, "posix_secondary_group_ids")
 
@@ -160,6 +162,86 @@ class AccessPointRootPathPermission(dict):
         The Portable Operating System Interface for UNIX (POSIX) permission.
         """
         return pulumi.get(self, "permission")
+
+
+@pulumi.output_type
+class FileSystemAutoUpgradeConfig(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "capacityUsedRatio":
+            suggest = "capacity_used_ratio"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in FileSystemAutoUpgradeConfig. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        FileSystemAutoUpgradeConfig.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        FileSystemAutoUpgradeConfig.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 capacity_used_ratio: Optional[_builtins.int] = None,
+                 enabled: Optional[_builtins.bool] = None,
+                 step: Optional[_builtins.int] = None,
+                 time: Optional[_builtins.int] = None):
+        """
+        :param _builtins.int capacity_used_ratio: The capacity usage threshold. Valid values: `1` to `99`. Unit: percent.
+        :param _builtins.bool enabled: Whether to enable automatic capacity expansion.
+        :param _builtins.int step: The capacity expansion step. Unit: GiB.
+        :param _builtins.int time: The duration threshold. Unit: minutes.
+               
+               > **NOTE:** Automatic capacity expansion is a modify-time feature: it is applied through the NAS ModifyFileSystem API after the file system has been created.
+               
+               > **NOTE:** This block is Optional and Computed. Removing the entire block from the configuration does **not** disable automatic capacity expansion or send a disable request to the server; the previous server value is retained as a computed value and the plan stays stable. To disable automatic capacity expansion, set `enabled = false` explicitly. When only `enabled` is configured, the other attributes (`capacity_used_ratio`, `step`, `time`) become computed and are read back from the server.
+        """
+        if capacity_used_ratio is not None:
+            pulumi.set(__self__, "capacity_used_ratio", capacity_used_ratio)
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+        if step is not None:
+            pulumi.set(__self__, "step", step)
+        if time is not None:
+            pulumi.set(__self__, "time", time)
+
+    @_builtins.property
+    @pulumi.getter(name="capacityUsedRatio")
+    def capacity_used_ratio(self) -> Optional[_builtins.int]:
+        """
+        The capacity usage threshold. Valid values: `1` to `99`. Unit: percent.
+        """
+        return pulumi.get(self, "capacity_used_ratio")
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> Optional[_builtins.bool]:
+        """
+        Whether to enable automatic capacity expansion.
+        """
+        return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def step(self) -> Optional[_builtins.int]:
+        """
+        The capacity expansion step. Unit: GiB.
+        """
+        return pulumi.get(self, "step")
+
+    @_builtins.property
+    @pulumi.getter
+    def time(self) -> Optional[_builtins.int]:
+        """
+        The duration threshold. Unit: minutes.
+
+        > **NOTE:** Automatic capacity expansion is a modify-time feature: it is applied through the NAS ModifyFileSystem API after the file system has been created.
+
+        > **NOTE:** This block is Optional and Computed. Removing the entire block from the configuration does **not** disable automatic capacity expansion or send a disable request to the server; the previous server value is retained as a computed value and the plan stays stable. To disable automatic capacity expansion, set `enabled = false` explicitly. When only `enabled` is configured, the other attributes (`capacity_used_ratio`, `step`, `time`) become computed and are read back from the server.
+        """
+        return pulumi.get(self, "time")
 
 
 @pulumi.output_type
@@ -255,10 +337,10 @@ class FileSystemRecycleBin(dict):
                  size: Optional[_builtins.int] = None,
                  status: Optional[_builtins.str] = None):
         """
-        :param _builtins.str enable_time: Recycle Bin open time
+        :param _builtins.str enable_time: (String) Recycle Bin open time
         :param _builtins.int reserved_days: Retention time of files in the Recycle Bin. Unit: days.
-        :param _builtins.int secondary_size: Amount of low-frequency data stored in the recycle bin. Unit: Byte.
-        :param _builtins.int size: The amount of files stored in the Recycle Bin. Unit: Byte.
+        :param _builtins.int secondary_size: (Int) Amount of low-frequency data stored in the recycle bin. Unit: Byte.
+        :param _builtins.int size: (Int) The amount of files stored in the Recycle Bin. Unit: Byte.
         :param _builtins.str status: Recycle Bin Status
         """
         if enable_time is not None:
@@ -276,7 +358,7 @@ class FileSystemRecycleBin(dict):
     @pulumi.getter(name="enableTime")
     def enable_time(self) -> Optional[_builtins.str]:
         """
-        Recycle Bin open time
+        (String) Recycle Bin open time
         """
         return pulumi.get(self, "enable_time")
 
@@ -292,7 +374,7 @@ class FileSystemRecycleBin(dict):
     @pulumi.getter(name="secondarySize")
     def secondary_size(self) -> Optional[_builtins.int]:
         """
-        Amount of low-frequency data stored in the recycle bin. Unit: Byte.
+        (Int) Amount of low-frequency data stored in the recycle bin. Unit: Byte.
         """
         return pulumi.get(self, "secondary_size")
 
@@ -300,7 +382,7 @@ class FileSystemRecycleBin(dict):
     @pulumi.getter
     def size(self) -> Optional[_builtins.int]:
         """
-        The amount of files stored in the Recycle Bin. Unit: Byte.
+        (Int) The amount of files stored in the Recycle Bin. Unit: Byte.
         """
         return pulumi.get(self, "size")
 
@@ -467,9 +549,9 @@ class GetAccessGroupsGroupResult(dict):
         :param _builtins.str access_group_name: The name of access group.
         :param _builtins.str access_group_type: Filter results by a specific AccessGroupType.
         :param _builtins.str description: Filter results by a specific Description.
-        :param _builtins.str id: This ID of this AccessGroup. It is formatted to ``<access_group_id>:<file_system_type>``. Before version 1.95.0, the value is `access_group_name`.
-        :param _builtins.int mount_target_count: MountTargetCount block of the AccessGroup
-        :param _builtins.int rule_count: RuleCount of the AccessGroup.
+        :param _builtins.str id: (String) This ID of this AccessGroup. It is formatted as `<access_group_id>:<file_system_type>`. Before version 1.95.0, the value is `access_group_name`.
+        :param _builtins.int mount_target_count: (Int) MountTargetCount block of the AccessGroup
+        :param _builtins.int rule_count: (Int) RuleCount of the AccessGroup.
         :param _builtins.str type: Field `type` has been deprecated from version 1.95.0. Use `access_group_type` instead.
         """
         pulumi.set(__self__, "access_group_name", access_group_name)
@@ -508,7 +590,7 @@ class GetAccessGroupsGroupResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        This ID of this AccessGroup. It is formatted to ``<access_group_id>:<file_system_type>``. Before version 1.95.0, the value is `access_group_name`.
+        (String) This ID of this AccessGroup. It is formatted as `<access_group_id>:<file_system_type>`. Before version 1.95.0, the value is `access_group_name`.
         """
         return pulumi.get(self, "id")
 
@@ -516,7 +598,7 @@ class GetAccessGroupsGroupResult(dict):
     @pulumi.getter(name="mountTargetCount")
     def mount_target_count(self) -> _builtins.int:
         """
-        MountTargetCount block of the AccessGroup
+        (Int) MountTargetCount block of the AccessGroup
         """
         return pulumi.get(self, "mount_target_count")
 
@@ -524,7 +606,7 @@ class GetAccessGroupsGroupResult(dict):
     @pulumi.getter(name="ruleCount")
     def rule_count(self) -> _builtins.int:
         """
-        RuleCount of the AccessGroup.
+        (Int) RuleCount of the AccessGroup.
         """
         return pulumi.get(self, "rule_count")
 
@@ -546,8 +628,8 @@ class GetAccessRulesRuleResult(dict):
                  source_cidr_ip: _builtins.str,
                  user_access: _builtins.str):
         """
-        :param _builtins.str access_rule_id: AccessRuleId of the AccessRule.
-        :param _builtins.int priority: Priority of the AccessRule.
+        :param _builtins.str access_rule_id: (String) AccessRuleId of the AccessRule.
+        :param _builtins.int priority: (Int) Priority of the AccessRule.
         :param _builtins.str rw_access: Filter results by a specific RWAccess.
         :param _builtins.str source_cidr_ip: Filter results by a specific SourceCidrIp.
         :param _builtins.str user_access: Filter results by a specific UserAccess.
@@ -562,7 +644,7 @@ class GetAccessRulesRuleResult(dict):
     @pulumi.getter(name="accessRuleId")
     def access_rule_id(self) -> _builtins.str:
         """
-        AccessRuleId of the AccessRule.
+        (String) AccessRuleId of the AccessRule.
         """
         return pulumi.get(self, "access_rule_id")
 
@@ -570,7 +652,7 @@ class GetAccessRulesRuleResult(dict):
     @pulumi.getter
     def priority(self) -> _builtins.int:
         """
-        Priority of the AccessRule.
+        (Int) Priority of the AccessRule.
         """
         return pulumi.get(self, "priority")
 
@@ -612,15 +694,15 @@ class GetAutoSnapshotPoliciesPolicyResult(dict):
                  status: _builtins.str,
                  time_points: Sequence[_builtins.str]):
         """
-        :param _builtins.str auto_snapshot_policy_id: The ID of the automatic snapshot policy.
-        :param _builtins.str auto_snapshot_policy_name: The name of the automatic snapshot policy.
-        :param _builtins.str create_time: The time when the automatic snapshot policy was created.
-        :param _builtins.int file_system_nums: The number of file systems to which the automatic snapshot policy applies.
-        :param _builtins.str id: ID of the Auto Snapshot Policy.
-        :param Sequence[_builtins.str] repeat_weekdays: The day on which an auto snapshot was created.
-        :param _builtins.int retention_days: The number of days for which you want to retain auto snapshots.
+        :param _builtins.str auto_snapshot_policy_id: (String) The ID of the automatic snapshot policy.
+        :param _builtins.str auto_snapshot_policy_name: (String) The name of the automatic snapshot policy.
+        :param _builtins.str create_time: (String) The time when the automatic snapshot policy was created.
+        :param _builtins.int file_system_nums: (Int) The number of file systems to which the automatic snapshot policy applies.
+        :param _builtins.str id: (String) ID of the Auto Snapshot Policy.
+        :param Sequence[_builtins.str] repeat_weekdays: (List) The day on which an auto snapshot was created.
+        :param _builtins.int retention_days: (Int) The number of days for which you want to retain auto snapshots.
         :param _builtins.str status: The status of the automatic snapshot policy. Valid values: `Creating`, `Available`.
-        :param Sequence[_builtins.str] time_points: The point in time at which an auto snapshot was created. Unit: hours.
+        :param Sequence[_builtins.str] time_points: (List) The point in time at which an auto snapshot was created. Unit: hours.
         """
         pulumi.set(__self__, "auto_snapshot_policy_id", auto_snapshot_policy_id)
         pulumi.set(__self__, "auto_snapshot_policy_name", auto_snapshot_policy_name)
@@ -636,7 +718,7 @@ class GetAutoSnapshotPoliciesPolicyResult(dict):
     @pulumi.getter(name="autoSnapshotPolicyId")
     def auto_snapshot_policy_id(self) -> _builtins.str:
         """
-        The ID of the automatic snapshot policy.
+        (String) The ID of the automatic snapshot policy.
         """
         return pulumi.get(self, "auto_snapshot_policy_id")
 
@@ -644,7 +726,7 @@ class GetAutoSnapshotPoliciesPolicyResult(dict):
     @pulumi.getter(name="autoSnapshotPolicyName")
     def auto_snapshot_policy_name(self) -> _builtins.str:
         """
-        The name of the automatic snapshot policy.
+        (String) The name of the automatic snapshot policy.
         """
         return pulumi.get(self, "auto_snapshot_policy_name")
 
@@ -652,7 +734,7 @@ class GetAutoSnapshotPoliciesPolicyResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The time when the automatic snapshot policy was created.
+        (String) The time when the automatic snapshot policy was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -660,7 +742,7 @@ class GetAutoSnapshotPoliciesPolicyResult(dict):
     @pulumi.getter(name="fileSystemNums")
     def file_system_nums(self) -> _builtins.int:
         """
-        The number of file systems to which the automatic snapshot policy applies.
+        (Int) The number of file systems to which the automatic snapshot policy applies.
         """
         return pulumi.get(self, "file_system_nums")
 
@@ -668,7 +750,7 @@ class GetAutoSnapshotPoliciesPolicyResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the Auto Snapshot Policy.
+        (String) ID of the Auto Snapshot Policy.
         """
         return pulumi.get(self, "id")
 
@@ -676,7 +758,7 @@ class GetAutoSnapshotPoliciesPolicyResult(dict):
     @pulumi.getter(name="repeatWeekdays")
     def repeat_weekdays(self) -> Sequence[_builtins.str]:
         """
-        The day on which an auto snapshot was created.
+        (List) The day on which an auto snapshot was created.
         """
         return pulumi.get(self, "repeat_weekdays")
 
@@ -684,7 +766,7 @@ class GetAutoSnapshotPoliciesPolicyResult(dict):
     @pulumi.getter(name="retentionDays")
     def retention_days(self) -> _builtins.int:
         """
-        The number of days for which you want to retain auto snapshots.
+        (Int) The number of days for which you want to retain auto snapshots.
         """
         return pulumi.get(self, "retention_days")
 
@@ -700,7 +782,7 @@ class GetAutoSnapshotPoliciesPolicyResult(dict):
     @pulumi.getter(name="timePoints")
     def time_points(self) -> Sequence[_builtins.str]:
         """
-        The point in time at which an auto snapshot was created. Unit: hours.
+        (List) The point in time at which an auto snapshot was created. Unit: hours.
         """
         return pulumi.get(self, "time_points")
 
@@ -722,19 +804,19 @@ class GetDataFlowsFlowResult(dict):
                  status: _builtins.str,
                  throughput: _builtins.int):
         """
-        :param _builtins.str create_time: The time when Fileset was created. Executing the ISO8601 standard means that the return format is: 'yyyy-MM-ddTHH:mm:ssZ'.
-        :param _builtins.str data_flow_id: The ID of the Data Flow.
-        :param _builtins.str description: The Description of data flow.
-        :param _builtins.str error_message: Error message.
+        :param _builtins.str create_time: (String) The time when Fileset was created. Executing the ISO8601 standard means that the return format is: 'yyyy-MM-ddTHH:mm:ssZ'.
+        :param _builtins.str data_flow_id: (String) The ID of the Data Flow.
+        :param _builtins.str description: (String) The Description of data flow.
+        :param _builtins.str error_message: (String) Error message.
         :param _builtins.str file_system_id: The ID of the file system.
-        :param _builtins.str file_system_path: The path of Fileset in the CPFS file system.
-        :param _builtins.str fset_description: Description of automatic update.
-        :param _builtins.str fset_id: The ID of the Fileset.
-        :param _builtins.str id: The resource ID of the data flow. The value formats as `<file_system_id>:<data_flow_id>`.
-        :param _builtins.str source_security_type: The security protection type of the source storage.
-        :param _builtins.str source_storage: The access path of the source store. Format: `<storage type>://<path>`.
-        :param _builtins.str status: The status of the Data flow.
-        :param _builtins.int throughput: The maximum transmission bandwidth of data flow, unit: `MB/s`.
+        :param _builtins.str file_system_path: (String) The path of Fileset in the CPFS file system.
+        :param _builtins.str fset_description: (String) Description of automatic update.
+        :param _builtins.str fset_id: (String) The ID of the Fileset.
+        :param _builtins.str id: (String) The resource ID of the data flow. The value formats as `<file_system_id>:<data_flow_id>`.
+        :param _builtins.str source_security_type: (String) The security protection type of the source storage.
+        :param _builtins.str source_storage: (String) The access path of the source store. Format: `<storage type>://<path>`.
+        :param _builtins.str status: The status of the Data flow. Including: `Starting`, `Running`, `Updating`, `Deleting`, `Stopping`, `Stopped`, `Misconfigured`. Valid values: `Starting`, `Running`, `Stopped`, `Updating`, `Deleting`, `Stopping`, `Misconfigured`.
+        :param _builtins.int throughput: (Int) The maximum transmission bandwidth of data flow, unit: `MB/s`.
         """
         pulumi.set(__self__, "create_time", create_time)
         pulumi.set(__self__, "data_flow_id", data_flow_id)
@@ -754,7 +836,7 @@ class GetDataFlowsFlowResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The time when Fileset was created. Executing the ISO8601 standard means that the return format is: 'yyyy-MM-ddTHH:mm:ssZ'.
+        (String) The time when Fileset was created. Executing the ISO8601 standard means that the return format is: 'yyyy-MM-ddTHH:mm:ssZ'.
         """
         return pulumi.get(self, "create_time")
 
@@ -762,7 +844,7 @@ class GetDataFlowsFlowResult(dict):
     @pulumi.getter(name="dataFlowId")
     def data_flow_id(self) -> _builtins.str:
         """
-        The ID of the Data Flow.
+        (String) The ID of the Data Flow.
         """
         return pulumi.get(self, "data_flow_id")
 
@@ -770,7 +852,7 @@ class GetDataFlowsFlowResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The Description of data flow.
+        (String) The Description of data flow.
         """
         return pulumi.get(self, "description")
 
@@ -778,7 +860,7 @@ class GetDataFlowsFlowResult(dict):
     @pulumi.getter(name="errorMessage")
     def error_message(self) -> _builtins.str:
         """
-        Error message.
+        (String) Error message.
         """
         return pulumi.get(self, "error_message")
 
@@ -794,7 +876,7 @@ class GetDataFlowsFlowResult(dict):
     @pulumi.getter(name="fileSystemPath")
     def file_system_path(self) -> _builtins.str:
         """
-        The path of Fileset in the CPFS file system.
+        (String) The path of Fileset in the CPFS file system.
         """
         return pulumi.get(self, "file_system_path")
 
@@ -802,7 +884,7 @@ class GetDataFlowsFlowResult(dict):
     @pulumi.getter(name="fsetDescription")
     def fset_description(self) -> _builtins.str:
         """
-        Description of automatic update.
+        (String) Description of automatic update.
         """
         return pulumi.get(self, "fset_description")
 
@@ -810,7 +892,7 @@ class GetDataFlowsFlowResult(dict):
     @pulumi.getter(name="fsetId")
     def fset_id(self) -> _builtins.str:
         """
-        The ID of the Fileset.
+        (String) The ID of the Fileset.
         """
         return pulumi.get(self, "fset_id")
 
@@ -818,7 +900,7 @@ class GetDataFlowsFlowResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The resource ID of the data flow. The value formats as `<file_system_id>:<data_flow_id>`.
+        (String) The resource ID of the data flow. The value formats as `<file_system_id>:<data_flow_id>`.
         """
         return pulumi.get(self, "id")
 
@@ -826,7 +908,7 @@ class GetDataFlowsFlowResult(dict):
     @pulumi.getter(name="sourceSecurityType")
     def source_security_type(self) -> _builtins.str:
         """
-        The security protection type of the source storage.
+        (String) The security protection type of the source storage.
         """
         return pulumi.get(self, "source_security_type")
 
@@ -834,7 +916,7 @@ class GetDataFlowsFlowResult(dict):
     @pulumi.getter(name="sourceStorage")
     def source_storage(self) -> _builtins.str:
         """
-        The access path of the source store. Format: `<storage type>://<path>`.
+        (String) The access path of the source store. Format: `<storage type>://<path>`.
         """
         return pulumi.get(self, "source_storage")
 
@@ -842,7 +924,7 @@ class GetDataFlowsFlowResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the Data flow.
+        The status of the Data flow. Including: `Starting`, `Running`, `Updating`, `Deleting`, `Stopping`, `Stopped`, `Misconfigured`. Valid values: `Starting`, `Running`, `Stopped`, `Updating`, `Deleting`, `Stopping`, `Misconfigured`.
         """
         return pulumi.get(self, "status")
 
@@ -850,7 +932,7 @@ class GetDataFlowsFlowResult(dict):
     @pulumi.getter
     def throughput(self) -> _builtins.int:
         """
-        The maximum transmission bandwidth of data flow, unit: `MB/s`.
+        (Int) The maximum transmission bandwidth of data flow, unit: `MB/s`.
         """
         return pulumi.get(self, "throughput")
 
@@ -858,69 +940,126 @@ class GetDataFlowsFlowResult(dict):
 @pulumi.output_type
 class GetFileSystemsSystemResult(dict):
     def __init__(__self__, *,
+                 auto_upgrade_configs: Sequence['outputs.GetFileSystemsSystemAutoUpgradeConfigResult'],
+                 bandwidth: _builtins.int,
                  capacity: _builtins.int,
+                 charge_type: _builtins.str,
                  create_time: _builtins.str,
                  description: _builtins.str,
                  encrypt_type: _builtins.int,
+                 expired_time: _builtins.str,
                  file_system_type: _builtins.str,
                  id: _builtins.str,
                  kms_key_id: _builtins.str,
                  metered_size: _builtins.int,
                  protocol_type: _builtins.str,
+                 quorum_vsw_id: _builtins.str,
+                 redundancy_type: _builtins.str,
                  region_id: _builtins.str,
+                 resource_group_id: _builtins.str,
+                 status: _builtins.str,
                  storage_type: _builtins.str,
+                 tags: Mapping[str, _builtins.str],
+                 version: _builtins.str,
+                 vpc_id: _builtins.str,
                  zone_id: _builtins.str):
         """
-        :param _builtins.int capacity: (Optional, Available in v1.140.0+) The capacity of the file system.
-        :param _builtins.str create_time: Time of creation.
-        :param _builtins.str description: Description of the FileSystem.
-        :param _builtins.int encrypt_type: (Optional, Available in v1.121.2+) Whether the file system is encrypted. Valid values: `0` (The file system is not encrypted), `1` (The file system is encrypted with a managed secret key), `2` (User management key).
+        :param Sequence['GetFileSystemsSystemAutoUpgradeConfigArgs'] auto_upgrade_configs: (List, Available since v2.1.0) The automatic capacity expansion configuration.
+        :param _builtins.int bandwidth: (Computed, Int, Available since v2.7.0) The maximum throughput of the file system. Unit: MB/s. This parameter is returned only when the `file_system_type` is `cpfs`.
+        :param _builtins.int capacity: (Computed, Int, Available in v1.140.0+) The capacity of the file system.
+        :param _builtins.str charge_type: (Computed, String, Available since v2.7.0) The billing method of the file system. Valid values: `PayAsYouGo`, `Subscription`.
+        :param _builtins.str create_time: (String) Time of creation.
+        :param _builtins.str description: (String) Description of the FileSystem.
+        :param _builtins.int encrypt_type: (Computed, Int, Available in v1.121.2+) Whether the file system is encrypted. Valid values: `0` (The file system is not encrypted), `1` (The file system is encrypted with a managed secret key), `2` (User management key).
+        :param _builtins.str expired_time: (Computed, String, Available since v2.7.0) The expiration time of the file system. This parameter is empty for pay-as-you-go file systems.
         :param _builtins.str file_system_type: The type of the file system. Filter file systems by the specified type. If not specified, all file system types are returned.
                Valid values:
                `standard`,
                `extreme`,
                `cpfs`,
                `cpfsse`.
-        :param _builtins.str id: ID of the FileSystem.
-        :param _builtins.str kms_key_id: (Optional, Available in v1.140.0+) The id of the KMS key.
-        :param _builtins.int metered_size: MeteredSize of the FileSystem.
+        :param _builtins.str id: (String) ID of the FileSystem.
+        :param _builtins.str kms_key_id: (Computed, String, Available in v1.140.0+) The id of the KMS key.
+        :param _builtins.int metered_size: (Int) MeteredSize of the FileSystem.
         :param _builtins.str protocol_type: The protocol type of the file system.
                Valid values:
                `NFS`,
                `SMB` (Available when the `file_system_type` is `standard`).
-        :param _builtins.str region_id: ID of the region where the FileSystem is located.
+        :param _builtins.str quorum_vsw_id: (Computed, String, Available since v2.7.0) The vswitch ID of the quorum node. This parameter is returned only when the `file_system_type` is `cpfs`.
+        :param _builtins.str redundancy_type: (Computed, String, Available since v2.7.0) The redundancy type of the file system. Valid values: `LRS`, `ZRS`.
+        :param _builtins.str region_id: (String) ID of the region where the FileSystem is located.
+        :param _builtins.str resource_group_id: (Computed, String, Available since v2.7.0) The ID of the resource group.
+        :param _builtins.str status: (Computed, String, Available since v2.7.0) The status of the file system.
         :param _builtins.str storage_type: The storage type of the file system.
                * Valid values:
                * `Performance` (Available when the `file_system_type` is `standard`)
                * `Capacity` (Available when the `file_system_type` is `standard`)
-        :param _builtins.str zone_id: (Optional, Available in v1.140.0+) The id of the zone. Each region consists of multiple isolated locations known as zones. Each zone has an independent power supply and network.
+        :param Mapping[str, _builtins.str] tags: (Computed, Map, Available since v2.7.0) The tags of the file system. Only the tags carried by the `DescribeFileSystems` response are returned; tags with the `aliyun`, `acs:`, `http://`, `https://` or `sae.do.not.delete` system prefixes are filtered out.
+        :param _builtins.str version: (Computed, String, Available since v2.7.0) The version of the file system. This parameter is returned only when the `file_system_type` is `cpfs`.
+        :param _builtins.str vpc_id: (Computed, String, Available since v2.7.0) The ID of the VPC. This parameter is returned only when a mount target is created for the file system.
+        :param _builtins.str zone_id: (Computed, String, Available in v1.140.0+) The id of the zone. Each region consists of multiple isolated locations known as zones. Each zone has an independent power supply and network.
         """
+        pulumi.set(__self__, "auto_upgrade_configs", auto_upgrade_configs)
+        pulumi.set(__self__, "bandwidth", bandwidth)
         pulumi.set(__self__, "capacity", capacity)
+        pulumi.set(__self__, "charge_type", charge_type)
         pulumi.set(__self__, "create_time", create_time)
         pulumi.set(__self__, "description", description)
         pulumi.set(__self__, "encrypt_type", encrypt_type)
+        pulumi.set(__self__, "expired_time", expired_time)
         pulumi.set(__self__, "file_system_type", file_system_type)
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "kms_key_id", kms_key_id)
         pulumi.set(__self__, "metered_size", metered_size)
         pulumi.set(__self__, "protocol_type", protocol_type)
+        pulumi.set(__self__, "quorum_vsw_id", quorum_vsw_id)
+        pulumi.set(__self__, "redundancy_type", redundancy_type)
         pulumi.set(__self__, "region_id", region_id)
+        pulumi.set(__self__, "resource_group_id", resource_group_id)
+        pulumi.set(__self__, "status", status)
         pulumi.set(__self__, "storage_type", storage_type)
+        pulumi.set(__self__, "tags", tags)
+        pulumi.set(__self__, "version", version)
+        pulumi.set(__self__, "vpc_id", vpc_id)
         pulumi.set(__self__, "zone_id", zone_id)
+
+    @_builtins.property
+    @pulumi.getter(name="autoUpgradeConfigs")
+    def auto_upgrade_configs(self) -> Sequence['outputs.GetFileSystemsSystemAutoUpgradeConfigResult']:
+        """
+        (List, Available since v2.1.0) The automatic capacity expansion configuration.
+        """
+        return pulumi.get(self, "auto_upgrade_configs")
+
+    @_builtins.property
+    @pulumi.getter
+    def bandwidth(self) -> _builtins.int:
+        """
+        (Computed, Int, Available since v2.7.0) The maximum throughput of the file system. Unit: MB/s. This parameter is returned only when the `file_system_type` is `cpfs`.
+        """
+        return pulumi.get(self, "bandwidth")
 
     @_builtins.property
     @pulumi.getter
     def capacity(self) -> _builtins.int:
         """
-        (Optional, Available in v1.140.0+) The capacity of the file system.
+        (Computed, Int, Available in v1.140.0+) The capacity of the file system.
         """
         return pulumi.get(self, "capacity")
+
+    @_builtins.property
+    @pulumi.getter(name="chargeType")
+    def charge_type(self) -> _builtins.str:
+        """
+        (Computed, String, Available since v2.7.0) The billing method of the file system. Valid values: `PayAsYouGo`, `Subscription`.
+        """
+        return pulumi.get(self, "charge_type")
 
     @_builtins.property
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        Time of creation.
+        (String) Time of creation.
         """
         return pulumi.get(self, "create_time")
 
@@ -928,7 +1067,7 @@ class GetFileSystemsSystemResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        Description of the FileSystem.
+        (String) Description of the FileSystem.
         """
         return pulumi.get(self, "description")
 
@@ -936,9 +1075,17 @@ class GetFileSystemsSystemResult(dict):
     @pulumi.getter(name="encryptType")
     def encrypt_type(self) -> _builtins.int:
         """
-        (Optional, Available in v1.121.2+) Whether the file system is encrypted. Valid values: `0` (The file system is not encrypted), `1` (The file system is encrypted with a managed secret key), `2` (User management key).
+        (Computed, Int, Available in v1.121.2+) Whether the file system is encrypted. Valid values: `0` (The file system is not encrypted), `1` (The file system is encrypted with a managed secret key), `2` (User management key).
         """
         return pulumi.get(self, "encrypt_type")
+
+    @_builtins.property
+    @pulumi.getter(name="expiredTime")
+    def expired_time(self) -> _builtins.str:
+        """
+        (Computed, String, Available since v2.7.0) The expiration time of the file system. This parameter is empty for pay-as-you-go file systems.
+        """
+        return pulumi.get(self, "expired_time")
 
     @_builtins.property
     @pulumi.getter(name="fileSystemType")
@@ -957,7 +1104,7 @@ class GetFileSystemsSystemResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the FileSystem.
+        (String) ID of the FileSystem.
         """
         return pulumi.get(self, "id")
 
@@ -965,7 +1112,7 @@ class GetFileSystemsSystemResult(dict):
     @pulumi.getter(name="kmsKeyId")
     def kms_key_id(self) -> _builtins.str:
         """
-        (Optional, Available in v1.140.0+) The id of the KMS key.
+        (Computed, String, Available in v1.140.0+) The id of the KMS key.
         """
         return pulumi.get(self, "kms_key_id")
 
@@ -973,7 +1120,7 @@ class GetFileSystemsSystemResult(dict):
     @pulumi.getter(name="meteredSize")
     def metered_size(self) -> _builtins.int:
         """
-        MeteredSize of the FileSystem.
+        (Int) MeteredSize of the FileSystem.
         """
         return pulumi.get(self, "metered_size")
 
@@ -989,12 +1136,44 @@ class GetFileSystemsSystemResult(dict):
         return pulumi.get(self, "protocol_type")
 
     @_builtins.property
+    @pulumi.getter(name="quorumVswId")
+    def quorum_vsw_id(self) -> _builtins.str:
+        """
+        (Computed, String, Available since v2.7.0) The vswitch ID of the quorum node. This parameter is returned only when the `file_system_type` is `cpfs`.
+        """
+        return pulumi.get(self, "quorum_vsw_id")
+
+    @_builtins.property
+    @pulumi.getter(name="redundancyType")
+    def redundancy_type(self) -> _builtins.str:
+        """
+        (Computed, String, Available since v2.7.0) The redundancy type of the file system. Valid values: `LRS`, `ZRS`.
+        """
+        return pulumi.get(self, "redundancy_type")
+
+    @_builtins.property
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
         """
-        ID of the region where the FileSystem is located.
+        (String) ID of the region where the FileSystem is located.
         """
         return pulumi.get(self, "region_id")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceGroupId")
+    def resource_group_id(self) -> _builtins.str:
+        """
+        (Computed, String, Available since v2.7.0) The ID of the resource group.
+        """
+        return pulumi.get(self, "resource_group_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> _builtins.str:
+        """
+        (Computed, String, Available since v2.7.0) The status of the file system.
+        """
+        return pulumi.get(self, "status")
 
     @_builtins.property
     @pulumi.getter(name="storageType")
@@ -1008,12 +1187,87 @@ class GetFileSystemsSystemResult(dict):
         return pulumi.get(self, "storage_type")
 
     @_builtins.property
+    @pulumi.getter
+    def tags(self) -> Mapping[str, _builtins.str]:
+        """
+        (Computed, Map, Available since v2.7.0) The tags of the file system. Only the tags carried by the `DescribeFileSystems` response are returned; tags with the `aliyun`, `acs:`, `http://`, `https://` or `sae.do.not.delete` system prefixes are filtered out.
+        """
+        return pulumi.get(self, "tags")
+
+    @_builtins.property
+    @pulumi.getter
+    def version(self) -> _builtins.str:
+        """
+        (Computed, String, Available since v2.7.0) The version of the file system. This parameter is returned only when the `file_system_type` is `cpfs`.
+        """
+        return pulumi.get(self, "version")
+
+    @_builtins.property
+    @pulumi.getter(name="vpcId")
+    def vpc_id(self) -> _builtins.str:
+        """
+        (Computed, String, Available since v2.7.0) The ID of the VPC. This parameter is returned only when a mount target is created for the file system.
+        """
+        return pulumi.get(self, "vpc_id")
+
+    @_builtins.property
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> _builtins.str:
         """
-        (Optional, Available in v1.140.0+) The id of the zone. Each region consists of multiple isolated locations known as zones. Each zone has an independent power supply and network.
+        (Computed, String, Available in v1.140.0+) The id of the zone. Each region consists of multiple isolated locations known as zones. Each zone has an independent power supply and network.
         """
         return pulumi.get(self, "zone_id")
+
+
+@pulumi.output_type
+class GetFileSystemsSystemAutoUpgradeConfigResult(dict):
+    def __init__(__self__, *,
+                 capacity_used_ratio: _builtins.int,
+                 enabled: _builtins.bool,
+                 step: _builtins.int,
+                 time: _builtins.int):
+        """
+        :param _builtins.int capacity_used_ratio: (Int, Available since v2.1.0) The capacity usage threshold. Unit: percent.
+        :param _builtins.bool enabled: (Bool, Available since v2.1.0) Whether automatic capacity expansion is enabled.
+        :param _builtins.int step: (Int, Available since v2.1.0) The capacity expansion step. Unit: GiB.
+        :param _builtins.int time: (Int, Available since v2.1.0) The duration threshold. Unit: minutes.
+        """
+        pulumi.set(__self__, "capacity_used_ratio", capacity_used_ratio)
+        pulumi.set(__self__, "enabled", enabled)
+        pulumi.set(__self__, "step", step)
+        pulumi.set(__self__, "time", time)
+
+    @_builtins.property
+    @pulumi.getter(name="capacityUsedRatio")
+    def capacity_used_ratio(self) -> _builtins.int:
+        """
+        (Int, Available since v2.1.0) The capacity usage threshold. Unit: percent.
+        """
+        return pulumi.get(self, "capacity_used_ratio")
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> _builtins.bool:
+        """
+        (Bool, Available since v2.1.0) Whether automatic capacity expansion is enabled.
+        """
+        return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def step(self) -> _builtins.int:
+        """
+        (Int, Available since v2.1.0) The capacity expansion step. Unit: GiB.
+        """
+        return pulumi.get(self, "step")
+
+    @_builtins.property
+    @pulumi.getter
+    def time(self) -> _builtins.int:
+        """
+        (Int, Available since v2.1.0) The duration threshold. Unit: minutes.
+        """
+        return pulumi.get(self, "time")
 
 
 @pulumi.output_type
@@ -1028,14 +1282,14 @@ class GetFilesetsFilesetResult(dict):
                  status: _builtins.str,
                  update_time: _builtins.str):
         """
-        :param _builtins.str create_time: The time when Fileset was created.
-        :param _builtins.str description: Description of Fileset.
+        :param _builtins.str create_time: (String) The time when Fileset was created.
+        :param _builtins.str description: (String) Description of Fileset.
         :param _builtins.str file_system_id: The ID of the file system.
-        :param _builtins.str file_system_path: The path of Fileset.
-        :param _builtins.str fileset_id: The first ID of the resource.
-        :param _builtins.str id: The ID of the Fileset.
-        :param _builtins.str status: The status of the fileset.
-        :param _builtins.str update_time: The latest update time of Fileset.
+        :param _builtins.str file_system_path: (String) The path of Fileset.
+        :param _builtins.str fileset_id: (String) The first ID of the resource.
+        :param _builtins.str id: (String) The ID of the Fileset.
+        :param _builtins.str status: The status of the fileset. Valid values: `CREATED`, `CREATING`, `RELEASED`, `RELEASING`.
+        :param _builtins.str update_time: (String) The latest update time of Fileset.
         """
         pulumi.set(__self__, "create_time", create_time)
         pulumi.set(__self__, "description", description)
@@ -1050,7 +1304,7 @@ class GetFilesetsFilesetResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The time when Fileset was created.
+        (String) The time when Fileset was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -1058,7 +1312,7 @@ class GetFilesetsFilesetResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        Description of Fileset.
+        (String) Description of Fileset.
         """
         return pulumi.get(self, "description")
 
@@ -1074,7 +1328,7 @@ class GetFilesetsFilesetResult(dict):
     @pulumi.getter(name="fileSystemPath")
     def file_system_path(self) -> _builtins.str:
         """
-        The path of Fileset.
+        (String) The path of Fileset.
         """
         return pulumi.get(self, "file_system_path")
 
@@ -1082,7 +1336,7 @@ class GetFilesetsFilesetResult(dict):
     @pulumi.getter(name="filesetId")
     def fileset_id(self) -> _builtins.str:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "fileset_id")
 
@@ -1090,7 +1344,7 @@ class GetFilesetsFilesetResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Fileset.
+        (String) The ID of the Fileset.
         """
         return pulumi.get(self, "id")
 
@@ -1098,7 +1352,7 @@ class GetFilesetsFilesetResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the fileset.
+        The status of the fileset. Valid values: `CREATED`, `CREATING`, `RELEASED`, `RELEASING`.
         """
         return pulumi.get(self, "status")
 
@@ -1106,7 +1360,7 @@ class GetFilesetsFilesetResult(dict):
     @pulumi.getter(name="updateTime")
     def update_time(self) -> _builtins.str:
         """
-        The latest update time of Fileset.
+        (String) The latest update time of Fileset.
         """
         return pulumi.get(self, "update_time")
 
@@ -1122,13 +1376,13 @@ class GetLifecyclePoliciesPolicyResult(dict):
                  paths: Sequence[_builtins.str],
                  storage_type: _builtins.str):
         """
-        :param _builtins.str create_time: The time when the lifecycle management policy was created.
+        :param _builtins.str create_time: (String) The time when the lifecycle management policy was created.
         :param _builtins.str file_system_id: The ID of the file system.
-        :param _builtins.str id: The ID of the Lifecycle Policy. Its value is same as Queue Name.
-        :param _builtins.str lifecycle_policy_name: The name of the lifecycle management policy.
-        :param _builtins.str lifecycle_rule_name: The rules in the lifecycle management policy.
-        :param Sequence[_builtins.str] paths: The list of absolute paths for multiple directories. In this case, you can associate a lifecycle management policy with each directory.
-        :param _builtins.str storage_type: The storage type of the data that is dumped to the IA storage medium.
+        :param _builtins.str id: (String) The ID of the Lifecycle Policy. Its value is same as Queue Name.
+        :param _builtins.str lifecycle_policy_name: (String) The name of the lifecycle management policy.
+        :param _builtins.str lifecycle_rule_name: (String) The rules in the lifecycle management policy.
+        :param Sequence[_builtins.str] paths: (List) The list of absolute paths for multiple directories. In this case, you can associate a lifecycle management policy with each directory.
+        :param _builtins.str storage_type: (String) The storage type of the data that is dumped to the IA storage medium.
         """
         pulumi.set(__self__, "create_time", create_time)
         pulumi.set(__self__, "file_system_id", file_system_id)
@@ -1142,7 +1396,7 @@ class GetLifecyclePoliciesPolicyResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The time when the lifecycle management policy was created.
+        (String) The time when the lifecycle management policy was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -1158,7 +1412,7 @@ class GetLifecyclePoliciesPolicyResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Lifecycle Policy. Its value is same as Queue Name.
+        (String) The ID of the Lifecycle Policy. Its value is same as Queue Name.
         """
         return pulumi.get(self, "id")
 
@@ -1166,7 +1420,7 @@ class GetLifecyclePoliciesPolicyResult(dict):
     @pulumi.getter(name="lifecyclePolicyName")
     def lifecycle_policy_name(self) -> _builtins.str:
         """
-        The name of the lifecycle management policy.
+        (String) The name of the lifecycle management policy.
         """
         return pulumi.get(self, "lifecycle_policy_name")
 
@@ -1174,7 +1428,7 @@ class GetLifecyclePoliciesPolicyResult(dict):
     @pulumi.getter(name="lifecycleRuleName")
     def lifecycle_rule_name(self) -> _builtins.str:
         """
-        The rules in the lifecycle management policy.
+        (String) The rules in the lifecycle management policy.
         """
         return pulumi.get(self, "lifecycle_rule_name")
 
@@ -1182,7 +1436,7 @@ class GetLifecyclePoliciesPolicyResult(dict):
     @pulumi.getter
     def paths(self) -> Sequence[_builtins.str]:
         """
-        The list of absolute paths for multiple directories. In this case, you can associate a lifecycle management policy with each directory.
+        (List) The list of absolute paths for multiple directories. In this case, you can associate a lifecycle management policy with each directory.
         """
         return pulumi.get(self, "paths")
 
@@ -1190,7 +1444,7 @@ class GetLifecyclePoliciesPolicyResult(dict):
     @pulumi.getter(name="storageType")
     def storage_type(self) -> _builtins.str:
         """
-        The storage type of the data that is dumped to the IA storage medium.
+        (String) The storage type of the data that is dumped to the IA storage medium.
         """
         return pulumi.get(self, "storage_type")
 
@@ -1205,12 +1459,12 @@ class GetLogAnalysesAnalysisResult(dict):
                  region: _builtins.str,
                  role_arn: _builtins.str):
         """
-        :param _builtins.str file_system_id: The ID of the file system for which log delivery is enabled.
-        :param _builtins.str id: The ID of the Log Analysis. It is the same as the file system ID.
-        :param _builtins.str logstore: The name of the Logstore that receives NAS logs.
-        :param _builtins.str project: The name of the project that receives NAS logs.
-        :param _builtins.str region: The Simple Log Service region of the log project.
-        :param _builtins.str role_arn: The ARN of the service role used by NAS to deliver logs to Simple Log Service.
+        :param _builtins.str file_system_id: (String) The ID of the file system for which log delivery is enabled.
+        :param _builtins.str id: (String) The ID of the Log Analysis. It is the same as the file system ID.
+        :param _builtins.str logstore: (String) The name of the Logstore that receives NAS logs.
+        :param _builtins.str project: (String) The name of the project that receives NAS logs.
+        :param _builtins.str region: (String) The Simple Log Service region of the log project.
+        :param _builtins.str role_arn: (String) The ARN of the service role used by NAS to deliver logs to Simple Log Service.
         """
         pulumi.set(__self__, "file_system_id", file_system_id)
         pulumi.set(__self__, "id", id)
@@ -1223,7 +1477,7 @@ class GetLogAnalysesAnalysisResult(dict):
     @pulumi.getter(name="fileSystemId")
     def file_system_id(self) -> _builtins.str:
         """
-        The ID of the file system for which log delivery is enabled.
+        (String) The ID of the file system for which log delivery is enabled.
         """
         return pulumi.get(self, "file_system_id")
 
@@ -1231,7 +1485,7 @@ class GetLogAnalysesAnalysisResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Log Analysis. It is the same as the file system ID.
+        (String) The ID of the Log Analysis. It is the same as the file system ID.
         """
         return pulumi.get(self, "id")
 
@@ -1239,7 +1493,7 @@ class GetLogAnalysesAnalysisResult(dict):
     @pulumi.getter
     def logstore(self) -> _builtins.str:
         """
-        The name of the Logstore that receives NAS logs.
+        (String) The name of the Logstore that receives NAS logs.
         """
         return pulumi.get(self, "logstore")
 
@@ -1247,7 +1501,7 @@ class GetLogAnalysesAnalysisResult(dict):
     @pulumi.getter
     def project(self) -> _builtins.str:
         """
-        The name of the project that receives NAS logs.
+        (String) The name of the project that receives NAS logs.
         """
         return pulumi.get(self, "project")
 
@@ -1255,7 +1509,7 @@ class GetLogAnalysesAnalysisResult(dict):
     @pulumi.getter
     def region(self) -> _builtins.str:
         """
-        The Simple Log Service region of the log project.
+        (String) The Simple Log Service region of the log project.
         """
         return pulumi.get(self, "region")
 
@@ -1263,7 +1517,7 @@ class GetLogAnalysesAnalysisResult(dict):
     @pulumi.getter(name="roleArn")
     def role_arn(self) -> _builtins.str:
         """
-        The ARN of the service role used by NAS to deliver logs to Simple Log Service.
+        (String) The ARN of the service role used by NAS to deliver logs to Simple Log Service.
         """
         return pulumi.get(self, "role_arn")
 
@@ -1272,7 +1526,9 @@ class GetLogAnalysesAnalysisResult(dict):
 class GetMountTargetsTargetResult(dict):
     def __init__(__self__, *,
                  access_group_name: _builtins.str,
+                 dual_stack_mount_target_domain: _builtins.str,
                  id: _builtins.str,
+                 ip_version: _builtins.str,
                  mount_target_domain: _builtins.str,
                  network_type: _builtins.str,
                  status: _builtins.str,
@@ -1281,16 +1537,21 @@ class GetMountTargetsTargetResult(dict):
                  vswitch_id: _builtins.str):
         """
         :param _builtins.str access_group_name: Filter results by a specific AccessGroupName.
-        :param _builtins.str id: ID of the MountTargetDomain.
+        :param _builtins.str dual_stack_mount_target_domain: (String) DualStackMountTargetDomain of The MountTarget, which is only available when the `ip_version` is `DualStack`.
+        :param _builtins.str id: (String) ID of the MountTargetDomain.
+        :param _builtins.str ip_version: (String) IPVersion of The MountTarget. Valid values: `IPv4` and `DualStack`.
         :param _builtins.str mount_target_domain: Field `mount_target_domain` has been deprecated from provider version 1.53.0. New field `ids` replaces it.
-        :param _builtins.str network_type: Filter results by a specific NetworkType.
+        :param _builtins.str network_type: Filter results by a specific network type. Supported values:
+               - `Vpc`: Virtual Private Cloud.
         :param _builtins.str status: Filter results by the status of mount target. Valid values: `Active`, `Inactive` and `Pending`.
         :param _builtins.str type: Field `type` has been deprecated from provider version 1.95.0. New field `network_type` replaces it.
         :param _builtins.str vpc_id: Filter results by a specific VpcId.
         :param _builtins.str vswitch_id: Filter results by a specific VSwitchId.
         """
         pulumi.set(__self__, "access_group_name", access_group_name)
+        pulumi.set(__self__, "dual_stack_mount_target_domain", dual_stack_mount_target_domain)
         pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "ip_version", ip_version)
         pulumi.set(__self__, "mount_target_domain", mount_target_domain)
         pulumi.set(__self__, "network_type", network_type)
         pulumi.set(__self__, "status", status)
@@ -1307,12 +1568,28 @@ class GetMountTargetsTargetResult(dict):
         return pulumi.get(self, "access_group_name")
 
     @_builtins.property
+    @pulumi.getter(name="dualStackMountTargetDomain")
+    def dual_stack_mount_target_domain(self) -> _builtins.str:
+        """
+        (String) DualStackMountTargetDomain of The MountTarget, which is only available when the `ip_version` is `DualStack`.
+        """
+        return pulumi.get(self, "dual_stack_mount_target_domain")
+
+    @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the MountTargetDomain.
+        (String) ID of the MountTargetDomain.
         """
         return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="ipVersion")
+    def ip_version(self) -> _builtins.str:
+        """
+        (String) IPVersion of The MountTarget. Valid values: `IPv4` and `DualStack`.
+        """
+        return pulumi.get(self, "ip_version")
 
     @_builtins.property
     @pulumi.getter(name="mountTargetDomain")
@@ -1326,7 +1603,8 @@ class GetMountTargetsTargetResult(dict):
     @pulumi.getter(name="networkType")
     def network_type(self) -> _builtins.str:
         """
-        Filter results by a specific NetworkType.
+        Filter results by a specific network type. Supported values:
+        - `Vpc`: Virtual Private Cloud.
         """
         return pulumi.get(self, "network_type")
 
@@ -1380,19 +1658,19 @@ class GetSnapshotsSnapshotResult(dict):
                  source_file_system_version: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str create_time: The creation time of the resource.
-        :param _builtins.str description: The description of the snapshot.
-        :param _builtins.int encrypt_type: The type of the encryption.
-        :param _builtins.str id: The ID of the Snapshot.
-        :param _builtins.str progress: The progress of the snapshot creation. The value of this parameter is expressed as a percentage.
-        :param _builtins.int remain_time: The remaining time that is required to create the snapshot. Unit: seconds.
-        :param _builtins.int retention_days: The retention period of the automatic snapshot. Unit: days.
-        :param _builtins.str snapshot_id: The ID of the resource.
+        :param _builtins.str create_time: (String) The creation time of the resource.
+        :param _builtins.str description: (String) The description of the snapshot.
+        :param _builtins.int encrypt_type: (Int) The type of the encryption.
+        :param _builtins.str id: (String) The ID of the Snapshot.
+        :param _builtins.str progress: (String) The progress of the snapshot creation. The value of this parameter is expressed as a percentage.
+        :param _builtins.int remain_time: (Int) The remaining time that is required to create the snapshot. Unit: seconds.
+        :param _builtins.int retention_days: (Int) The retention period of the automatic snapshot. Unit: days.
+        :param _builtins.str snapshot_id: (String) The ID of the resource.
         :param _builtins.str snapshot_name: The name of the snapshot.
-        :param _builtins.str source_file_system_id: The ID of the source file system.
-        :param _builtins.str source_file_system_size: The capacity of the source file system. Unit: GiB.
-        :param _builtins.str source_file_system_version: The version of the source file system.
-        :param _builtins.str status: The status of the snapshot.
+        :param _builtins.str source_file_system_id: (String) The ID of the source file system.
+        :param _builtins.str source_file_system_size: (String) The capacity of the source file system. Unit: GiB.
+        :param _builtins.str source_file_system_version: (String) The version of the source file system.
+        :param _builtins.str status: Status. Valid values: `accomplished`, `failed`, `progressing`.
         """
         pulumi.set(__self__, "create_time", create_time)
         pulumi.set(__self__, "description", description)
@@ -1412,7 +1690,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -1420,7 +1698,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the snapshot.
+        (String) The description of the snapshot.
         """
         return pulumi.get(self, "description")
 
@@ -1428,7 +1706,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="encryptType")
     def encrypt_type(self) -> _builtins.int:
         """
-        The type of the encryption.
+        (Int) The type of the encryption.
         """
         return pulumi.get(self, "encrypt_type")
 
@@ -1436,7 +1714,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Snapshot.
+        (String) The ID of the Snapshot.
         """
         return pulumi.get(self, "id")
 
@@ -1444,7 +1722,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter
     def progress(self) -> _builtins.str:
         """
-        The progress of the snapshot creation. The value of this parameter is expressed as a percentage.
+        (String) The progress of the snapshot creation. The value of this parameter is expressed as a percentage.
         """
         return pulumi.get(self, "progress")
 
@@ -1452,7 +1730,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="remainTime")
     def remain_time(self) -> _builtins.int:
         """
-        The remaining time that is required to create the snapshot. Unit: seconds.
+        (Int) The remaining time that is required to create the snapshot. Unit: seconds.
         """
         return pulumi.get(self, "remain_time")
 
@@ -1460,7 +1738,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="retentionDays")
     def retention_days(self) -> _builtins.int:
         """
-        The retention period of the automatic snapshot. Unit: days.
+        (Int) The retention period of the automatic snapshot. Unit: days.
         """
         return pulumi.get(self, "retention_days")
 
@@ -1468,7 +1746,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="snapshotId")
     def snapshot_id(self) -> _builtins.str:
         """
-        The ID of the resource.
+        (String) The ID of the resource.
         """
         return pulumi.get(self, "snapshot_id")
 
@@ -1484,7 +1762,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="sourceFileSystemId")
     def source_file_system_id(self) -> _builtins.str:
         """
-        The ID of the source file system.
+        (String) The ID of the source file system.
         """
         return pulumi.get(self, "source_file_system_id")
 
@@ -1492,7 +1770,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="sourceFileSystemSize")
     def source_file_system_size(self) -> _builtins.str:
         """
-        The capacity of the source file system. Unit: GiB.
+        (String) The capacity of the source file system. Unit: GiB.
         """
         return pulumi.get(self, "source_file_system_size")
 
@@ -1500,7 +1778,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="sourceFileSystemVersion")
     def source_file_system_version(self) -> _builtins.str:
         """
-        The version of the source file system.
+        (String) The version of the source file system.
         """
         return pulumi.get(self, "source_file_system_version")
 
@@ -1508,7 +1786,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the snapshot.
+        Status. Valid values: `accomplished`, `failed`, `progressing`.
         """
         return pulumi.get(self, "status")
 
@@ -1520,7 +1798,7 @@ class GetZonesZoneResult(dict):
                  zone_id: _builtins.str):
         """
         :param Sequence['GetZonesZoneInstanceTypeArgs'] instance_types: A list of instance type information collection
-        :param _builtins.str zone_id: String to filter results by zone id.
+        :param _builtins.str zone_id: (String) String to filter results by zone id.
         """
         pulumi.set(__self__, "instance_types", instance_types)
         pulumi.set(__self__, "zone_id", zone_id)
@@ -1537,7 +1815,7 @@ class GetZonesZoneResult(dict):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> _builtins.str:
         """
-        String to filter results by zone id.
+        (String) String to filter results by zone id.
         """
         return pulumi.get(self, "zone_id")
 
@@ -1548,8 +1826,8 @@ class GetZonesZoneInstanceTypeResult(dict):
                  protocol_type: _builtins.str,
                  storage_type: _builtins.str):
         """
-        :param _builtins.str protocol_type: File transfer protocol type. Valid values:
-        :param _builtins.str storage_type: The storage type of the nas zones. Valid values:
+        :param _builtins.str protocol_type: (String) File transfer protocol type. Valid values: `NFS`, `SMB` and `cpfs`.
+        :param _builtins.str storage_type: (String) The storage type of the nas zones. Valid values: `Performance`, `Capacity`, `Standard`, `Advance`, `advance_100` and `advance_200`.
         """
         pulumi.set(__self__, "protocol_type", protocol_type)
         pulumi.set(__self__, "storage_type", storage_type)
@@ -1558,7 +1836,7 @@ class GetZonesZoneInstanceTypeResult(dict):
     @pulumi.getter(name="protocolType")
     def protocol_type(self) -> _builtins.str:
         """
-        File transfer protocol type. Valid values:
+        (String) File transfer protocol type. Valid values: `NFS`, `SMB` and `cpfs`.
         """
         return pulumi.get(self, "protocol_type")
 
@@ -1566,7 +1844,7 @@ class GetZonesZoneInstanceTypeResult(dict):
     @pulumi.getter(name="storageType")
     def storage_type(self) -> _builtins.str:
         """
-        The storage type of the nas zones. Valid values:
+        (String) The storage type of the nas zones. Valid values: `Performance`, `Capacity`, `Standard`, `Advance`, `advance_100` and `advance_200`.
         """
         return pulumi.get(self, "storage_type")
 

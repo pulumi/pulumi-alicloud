@@ -17,7 +17,7 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
- * &gt; **DEPRECATION NOTICE:** This resource is deprecated and will be removed in a future release.
+ * &gt; **DEPRECATED:** This resource has been deprecated since v1.276.0 and will be removed in a future release.
  * 
  * This resource will help you to manager Container Registry repositories, see [What is Repository](https://www.alibabacloud.com/help/en/acr/developer-reference/api-cr-2018-12-01-createrepository).
  * 
@@ -102,14 +102,14 @@ public class Repo extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.detail);
     }
     /**
-     * (Optional) A list of repository domain.
+     * (Computed) A list of repository domain.
      * 
      */
     @Export(name="domainLists", refs={List.class,RepoDomainList.class}, tree="[0,1]")
     private Output<List<RepoDomainList>> domainLists;
 
     /**
-     * @return (Optional) A list of repository domain.
+     * @return (Computed) A list of repository domain.
      * 
      */
     public Output<List<RepoDomainList>> domainLists() {
@@ -144,14 +144,18 @@ public class Repo extends com.pulumi.resources.CustomResource {
         return this.namespace;
     }
     /**
-     * `PUBLIC` or `PRIVATE`, repo&#39;s visibility.
+     * The visibility of the repository. Supported values:
+     * - `PUBLIC`: Public repository.
+     * - `PRIVATE`: Private repository.
      * 
      */
     @Export(name="repoType", refs={String.class}, tree="[0]")
     private Output<String> repoType;
 
     /**
-     * @return `PUBLIC` or `PRIVATE`, repo&#39;s visibility.
+     * @return The visibility of the repository. Supported values:
+     * - `PUBLIC`: Public repository.
+     * - `PRIVATE`: Private repository.
      * 
      */
     public Output<String> repoType() {

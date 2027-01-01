@@ -64,7 +64,7 @@ class GetLoadBalancerUdpListenersResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Load Balancer Udp Listener IDs.
+        (List) A list of Load Balancer Udp Listener IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -72,7 +72,7 @@ class GetLoadBalancerUdpListenersResult:
     @pulumi.getter
     def listeners(self) -> Sequence['outputs.GetLoadBalancerUdpListenersListenerResult']:
         """
-        A list of Load Balancer Udp Listener Entries. Each element contains the following attributes:
+        A list of Load Balancer Udp Listener Entries.
         """
         return pulumi.get(self, "listeners")
 
@@ -80,7 +80,7 @@ class GetLoadBalancerUdpListenersResult:
     @pulumi.getter(name="loadBalancerId")
     def load_balancer_id(self) -> _builtins.str:
         """
-        The ID of the load balancer instance.
+        (String) The ID of the load balancer instance.
         """
         return pulumi.get(self, "load_balancer_id")
 

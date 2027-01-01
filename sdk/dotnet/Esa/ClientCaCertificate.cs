@@ -20,10 +20,6 @@ namespace Pulumi.AliCloud.Esa
     /// 
     /// Basic Usage
     /// 
-    /// ### Additional Examples
-    /// 
-    /// Basic Usage
-    /// 
     /// ```csharp
     /// using System.Collections.Generic;
     /// using System.Linq;
@@ -69,7 +65,7 @@ namespace Pulumi.AliCloud.Esa
         public Output<string> Certificate { get; private set; } = null!;
 
         /// <summary>
-        /// ClientCaCertificate Id.
+        /// (String) ClientCaCertificate Id.
         /// </summary>
         [Output("clientCaCertId")]
         public Output<string> ClientCaCertId { get; private set; } = null!;
@@ -87,10 +83,22 @@ namespace Pulumi.AliCloud.Esa
         public Output<ImmutableArray<string>> ClientCaCertificateHostnames { get; private set; } = null!;
 
         /// <summary>
-        /// Creation time.
+        /// (String) Creation time.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
+
+        /// <summary>
+        /// (String, Available since v2.8.0) The SHA256 fingerprint of the client CA certificate.
+        /// </summary>
+        [Output("fingerprintSha256")]
+        public Output<string> FingerprintSha256 { get; private set; } = null!;
+
+        /// <summary>
+        /// (String, Available since v2.8.0) The serial number of the client CA certificate.
+        /// </summary>
+        [Output("serialNumber")]
+        public Output<string> SerialNumber { get; private set; } = null!;
 
         /// <summary>
         /// Site Id
@@ -99,7 +107,7 @@ namespace Pulumi.AliCloud.Esa
         public Output<string> SiteId { get; private set; } = null!;
 
         /// <summary>
-        /// Certificate status.
+        /// (String) Certificate status.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -195,7 +203,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? Certificate { get; set; }
 
         /// <summary>
-        /// ClientCaCertificate Id.
+        /// (String) ClientCaCertificate Id.
         /// </summary>
         [Input("clientCaCertId")]
         public Input<string>? ClientCaCertId { get; set; }
@@ -219,10 +227,22 @@ namespace Pulumi.AliCloud.Esa
         }
 
         /// <summary>
-        /// Creation time.
+        /// (String) Creation time.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
+
+        /// <summary>
+        /// (String, Available since v2.8.0) The SHA256 fingerprint of the client CA certificate.
+        /// </summary>
+        [Input("fingerprintSha256")]
+        public Input<string>? FingerprintSha256 { get; set; }
+
+        /// <summary>
+        /// (String, Available since v2.8.0) The serial number of the client CA certificate.
+        /// </summary>
+        [Input("serialNumber")]
+        public Input<string>? SerialNumber { get; set; }
 
         /// <summary>
         /// Site Id
@@ -231,7 +251,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? SiteId { get; set; }
 
         /// <summary>
-        /// Certificate status.
+        /// (String) Certificate status.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

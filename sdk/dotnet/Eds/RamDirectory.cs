@@ -100,7 +100,7 @@ namespace Pulumi.AliCloud.Eds
         public Output<string> RamDirectoryName { get; private set; } = null!;
 
         /// <summary>
-        /// The status of directory.
+        /// (String) The status of directory.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -226,7 +226,7 @@ namespace Pulumi.AliCloud.Eds
         public Input<string>? RamDirectoryName { get; set; }
 
         /// <summary>
-        /// The status of directory.
+        /// (String) The status of directory.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

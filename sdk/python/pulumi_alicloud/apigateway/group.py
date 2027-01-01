@@ -31,10 +31,10 @@ class GroupArgs:
         The set of arguments for constructing a Group resource.
 
         :param pulumi.Input[_builtins.str] base_path: The base path of the api gateway group. Defaults to `/`.
-        :param pulumi.Input[_builtins.str] description: The description of the api gateway group. Defaults to null.
+        :param pulumi.Input[_builtins.str] description: The description of the api gateway group. Defaults to `null`.
         :param pulumi.Input[_builtins.str] instance_id: The id of the api gateway.
-        :param pulumi.Input[_builtins.str] name: The name of the api gateway group. Defaults to null.
-        :param pulumi.Input['GroupUserLogConfigArgs'] user_log_config: user_log_config defines the config of user log of the group. See `user_log_config` below.
+        :param pulumi.Input[_builtins.str] name: The name of the api gateway group. Defaults to `null`.
+        :param pulumi.Input['GroupUserLogConfigArgs'] user_log_config: `user_log_config` defines the config of user log of the group. See `user_log_config` below.
         :param pulumi.Input[_builtins.bool] vpc_intranet_enable: Whether to enable `vpc_domain`. Defaults to `false`.
         """
         if base_path is not None:
@@ -66,7 +66,7 @@ class GroupArgs:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The description of the api gateway group. Defaults to null.
+        The description of the api gateway group. Defaults to `null`.
         """
         return pulumi.get(self, "description")
 
@@ -90,7 +90,7 @@ class GroupArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the api gateway group. Defaults to null.
+        The name of the api gateway group. Defaults to `null`.
         """
         return pulumi.get(self, "name")
 
@@ -102,7 +102,7 @@ class GroupArgs:
     @pulumi.getter(name="userLogConfig")
     def user_log_config(self) -> pulumi.Input[Optional['GroupUserLogConfigArgs']]:
         """
-        user_log_config defines the config of user log of the group. See `user_log_config` below.
+        `user_log_config` defines the config of user log of the group. See `user_log_config` below.
         """
         return pulumi.get(self, "user_log_config")
 
@@ -138,12 +138,12 @@ class _GroupState:
         Input properties used for looking up and filtering Group resources.
 
         :param pulumi.Input[_builtins.str] base_path: The base path of the api gateway group. Defaults to `/`.
-        :param pulumi.Input[_builtins.str] description: The description of the api gateway group. Defaults to null.
+        :param pulumi.Input[_builtins.str] description: The description of the api gateway group. Defaults to `null`.
         :param pulumi.Input[_builtins.str] instance_id: The id of the api gateway.
-        :param pulumi.Input[_builtins.str] name: The name of the api gateway group. Defaults to null.
-        :param pulumi.Input[_builtins.str] sub_domain: (Available in 1.69.0+)	Second-level domain name automatically assigned to the API group.
-        :param pulumi.Input['GroupUserLogConfigArgs'] user_log_config: user_log_config defines the config of user log of the group. See `user_log_config` below.
-        :param pulumi.Input[_builtins.str] vpc_domain: (Available in 1.69.0+)	Second-level VPC domain name automatically assigned to the API group.
+        :param pulumi.Input[_builtins.str] name: The name of the api gateway group. Defaults to `null`.
+        :param pulumi.Input[_builtins.str] sub_domain: (String, Available in 1.69.0+) Second-level domain name automatically assigned to the API group.
+        :param pulumi.Input['GroupUserLogConfigArgs'] user_log_config: `user_log_config` defines the config of user log of the group. See `user_log_config` below.
+        :param pulumi.Input[_builtins.str] vpc_domain: (String, Available in 1.69.0+) Second-level VPC domain name automatically assigned to the API group.
         :param pulumi.Input[_builtins.bool] vpc_intranet_enable: Whether to enable `vpc_domain`. Defaults to `false`.
         """
         if base_path is not None:
@@ -179,7 +179,7 @@ class _GroupState:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The description of the api gateway group. Defaults to null.
+        The description of the api gateway group. Defaults to `null`.
         """
         return pulumi.get(self, "description")
 
@@ -203,7 +203,7 @@ class _GroupState:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the api gateway group. Defaults to null.
+        The name of the api gateway group. Defaults to `null`.
         """
         return pulumi.get(self, "name")
 
@@ -215,7 +215,7 @@ class _GroupState:
     @pulumi.getter(name="subDomain")
     def sub_domain(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available in 1.69.0+)	Second-level domain name automatically assigned to the API group.
+        (String, Available in 1.69.0+) Second-level domain name automatically assigned to the API group.
         """
         return pulumi.get(self, "sub_domain")
 
@@ -227,7 +227,7 @@ class _GroupState:
     @pulumi.getter(name="userLogConfig")
     def user_log_config(self) -> pulumi.Input[Optional['GroupUserLogConfigArgs']]:
         """
-        user_log_config defines the config of user log of the group. See `user_log_config` below.
+        `user_log_config` defines the config of user log of the group. See `user_log_config` below.
         """
         return pulumi.get(self, "user_log_config")
 
@@ -239,7 +239,7 @@ class _GroupState:
     @pulumi.getter(name="vpcDomain")
     def vpc_domain(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available in 1.69.0+)	Second-level VPC domain name automatically assigned to the API group.
+        (String, Available in 1.69.0+) Second-level VPC domain name automatically assigned to the API group.
         """
         return pulumi.get(self, "vpc_domain")
 
@@ -318,10 +318,10 @@ class Group(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] base_path: The base path of the api gateway group. Defaults to `/`.
-        :param pulumi.Input[_builtins.str] description: The description of the api gateway group. Defaults to null.
+        :param pulumi.Input[_builtins.str] description: The description of the api gateway group. Defaults to `null`.
         :param pulumi.Input[_builtins.str] instance_id: The id of the api gateway.
-        :param pulumi.Input[_builtins.str] name: The name of the api gateway group. Defaults to null.
-        :param pulumi.Input[Union['GroupUserLogConfigArgs', 'GroupUserLogConfigArgsDict', 'outputs.GroupUserLogConfig']] user_log_config: user_log_config defines the config of user log of the group. See `user_log_config` below.
+        :param pulumi.Input[_builtins.str] name: The name of the api gateway group. Defaults to `null`.
+        :param pulumi.Input[Union['GroupUserLogConfigArgs', 'GroupUserLogConfigArgsDict', 'outputs.GroupUserLogConfig']] user_log_config: `user_log_config` defines the config of user log of the group. See `user_log_config` below.
         :param pulumi.Input[_builtins.bool] vpc_intranet_enable: Whether to enable `vpc_domain`. Defaults to `false`.
         """
         ...
@@ -436,12 +436,12 @@ class Group(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] base_path: The base path of the api gateway group. Defaults to `/`.
-        :param pulumi.Input[_builtins.str] description: The description of the api gateway group. Defaults to null.
+        :param pulumi.Input[_builtins.str] description: The description of the api gateway group. Defaults to `null`.
         :param pulumi.Input[_builtins.str] instance_id: The id of the api gateway.
-        :param pulumi.Input[_builtins.str] name: The name of the api gateway group. Defaults to null.
-        :param pulumi.Input[_builtins.str] sub_domain: (Available in 1.69.0+)	Second-level domain name automatically assigned to the API group.
-        :param pulumi.Input[Union['GroupUserLogConfigArgs', 'GroupUserLogConfigArgsDict', 'outputs.GroupUserLogConfig']] user_log_config: user_log_config defines the config of user log of the group. See `user_log_config` below.
-        :param pulumi.Input[_builtins.str] vpc_domain: (Available in 1.69.0+)	Second-level VPC domain name automatically assigned to the API group.
+        :param pulumi.Input[_builtins.str] name: The name of the api gateway group. Defaults to `null`.
+        :param pulumi.Input[_builtins.str] sub_domain: (String, Available in 1.69.0+) Second-level domain name automatically assigned to the API group.
+        :param pulumi.Input[Union['GroupUserLogConfigArgs', 'GroupUserLogConfigArgsDict', 'outputs.GroupUserLogConfig']] user_log_config: `user_log_config` defines the config of user log of the group. See `user_log_config` below.
+        :param pulumi.Input[_builtins.str] vpc_domain: (String, Available in 1.69.0+) Second-level VPC domain name automatically assigned to the API group.
         :param pulumi.Input[_builtins.bool] vpc_intranet_enable: Whether to enable `vpc_domain`. Defaults to `false`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -492,7 +492,7 @@ class Group(pulumi.CustomResource):
     @pulumi.getter
     def description(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The description of the api gateway group. Defaults to null.
+        The description of the api gateway group. Defaults to `null`.
         """
         return pulumi.get(self, "description")
 
@@ -508,7 +508,7 @@ class Group(pulumi.CustomResource):
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the api gateway group. Defaults to null.
+        The name of the api gateway group. Defaults to `null`.
         """
         return pulumi.get(self, "name")
 
@@ -516,7 +516,7 @@ class Group(pulumi.CustomResource):
     @pulumi.getter(name="subDomain")
     def sub_domain(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available in 1.69.0+)	Second-level domain name automatically assigned to the API group.
+        (String, Available in 1.69.0+) Second-level domain name automatically assigned to the API group.
         """
         return pulumi.get(self, "sub_domain")
 
@@ -524,7 +524,7 @@ class Group(pulumi.CustomResource):
     @pulumi.getter(name="userLogConfig")
     def user_log_config(self) -> pulumi.Output[Optional['outputs.GroupUserLogConfig']]:
         """
-        user_log_config defines the config of user log of the group. See `user_log_config` below.
+        `user_log_config` defines the config of user log of the group. See `user_log_config` below.
         """
         return pulumi.get(self, "user_log_config")
 
@@ -532,7 +532,7 @@ class Group(pulumi.CustomResource):
     @pulumi.getter(name="vpcDomain")
     def vpc_domain(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available in 1.69.0+)	Second-level VPC domain name automatically assigned to the API group.
+        (String, Available in 1.69.0+) Second-level VPC domain name automatically assigned to the API group.
         """
         return pulumi.get(self, "vpc_domain")
 

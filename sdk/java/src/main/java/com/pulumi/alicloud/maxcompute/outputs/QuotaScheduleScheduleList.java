@@ -24,7 +24,7 @@ public final class QuotaScheduleScheduleList {
      */
     private String plan;
     /**
-     * @return The type of the quota plan. Valid values: daily
+     * @return The type of the quota plan. Valid values: `daily`
      * 
      * &gt; **NOTE:** Currently, only daily is supported.
      * 
@@ -47,7 +47,7 @@ public final class QuotaScheduleScheduleList {
         return this.plan;
     }
     /**
-     * @return The type of the quota plan. Valid values: daily
+     * @return The type of the quota plan. Valid values: `daily`
      * 
      * &gt; **NOTE:** Currently, only daily is supported.
      * 

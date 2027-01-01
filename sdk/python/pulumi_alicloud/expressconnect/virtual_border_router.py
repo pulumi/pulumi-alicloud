@@ -58,7 +58,7 @@ class VirtualBorderRouterArgs:
         :param pulumi.Input[_builtins.str] description: The description information of the VBR.
         :param pulumi.Input[_builtins.int] detect_multiplier: Multiple of detection time.
                That is, the maximum number of connection packet losses allowed by the receiver to send messages, which is used to detect whether the link is normal.
-               Valid values: **3 to 10 * *.
+               Valid values: `3` to `10`.
         :param pulumi.Input[_builtins.bool] enable_ipv6: Whether IPv6 is enabled.
         :param pulumi.Input[_builtins.str] local_ipv6_gateway_ip: The IPv6 address on the Alibaba Cloud side of the VBR instance.
         :param pulumi.Input[_builtins.int] min_rx_interval: Configure the receiving interval of BFD packets. Values: **200 to 1000**, in ms.
@@ -68,7 +68,7 @@ class VirtualBorderRouterArgs:
         :param pulumi.Input[_builtins.str] peering_ipv6_subnet_mask: The subnet masks of the Alibaba Cloud-side IPv6 and the customer-side IPv6 of The VBR instance.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group
         :param pulumi.Input[_builtins.bool] sitelink_enable: Whether to allow inter-IDC communication
-        :param pulumi.Input[_builtins.str] status: Status of the VBR
+        :param pulumi.Input[_builtins.str] status: The status of the VBR. Supported values:
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
         :param pulumi.Input[_builtins.str] vbr_owner_id: The account ID of the VBR instance owner.
                The default value is the logon Alibaba Cloud account ID.
@@ -238,7 +238,7 @@ class VirtualBorderRouterArgs:
         """
         Multiple of detection time.
         That is, the maximum number of connection packet losses allowed by the receiver to send messages, which is used to detect whether the link is normal.
-        Valid values: **3 to 10 * *.
+        Valid values: `3` to `10`.
         """
         return pulumi.get(self, "detect_multiplier")
 
@@ -358,7 +358,7 @@ class VirtualBorderRouterArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Status of the VBR
+        The status of the VBR. Supported values:
         """
         return pulumi.get(self, "status")
 
@@ -442,11 +442,11 @@ class _VirtualBorderRouterState:
                - When creating a VBR instance for an exclusive leased line, the values are `50`, `100`, `200`, `300`, `400`, `500`, `1000`, `2048`, `5120`, `8192`, `10240`, `20480`, `40960`, `50120`, `61440`, and `102400`.
                - When creating a VBR instance for a shared line, you do not need to configure it. The bandwidth of the VBR is the bandwidth set when creating a shared physical line.
         :param pulumi.Input[_builtins.str] circuit_code: The circuit code provided by the operator for the physical connection.
-        :param pulumi.Input[_builtins.str] create_time: (Available since v1.263.0) The creation time of the VBR.
+        :param pulumi.Input[_builtins.str] create_time: (String, Available since v1.263.0) The creation time of the VBR.
         :param pulumi.Input[_builtins.str] description: The description information of the VBR.
         :param pulumi.Input[_builtins.int] detect_multiplier: Multiple of detection time.
                That is, the maximum number of connection packet losses allowed by the receiver to send messages, which is used to detect whether the link is normal.
-               Valid values: **3 to 10 * *.
+               Valid values: `3` to `10`.
         :param pulumi.Input[_builtins.bool] enable_ipv6: Whether IPv6 is enabled.
         :param pulumi.Input[_builtins.str] local_gateway_ip: The IPv4 address on the Alibaba Cloud side of the VBR instance.
         :param pulumi.Input[_builtins.str] local_ipv6_gateway_ip: The IPv6 address on the Alibaba Cloud side of the VBR instance.
@@ -459,9 +459,9 @@ class _VirtualBorderRouterState:
         :param pulumi.Input[_builtins.str] peering_subnet_mask: The subnet masks of the Alibaba Cloud-side IPv4 and the customer-side IPv4 of The VBR instance.
         :param pulumi.Input[_builtins.str] physical_connection_id: The ID of the physical connection to which the VBR belongs.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group
-        :param pulumi.Input[_builtins.str] route_table_id: (Available since v1.263.0) The ID of the route table of the VBR.
+        :param pulumi.Input[_builtins.str] route_table_id: (String, Available since v1.263.0) The ID of the route table of the VBR.
         :param pulumi.Input[_builtins.bool] sitelink_enable: Whether to allow inter-IDC communication
-        :param pulumi.Input[_builtins.str] status: Status of the VBR
+        :param pulumi.Input[_builtins.str] status: The status of the VBR. Supported values:
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
         :param pulumi.Input[_builtins.str] vbr_owner_id: The account ID of the VBR instance owner.
                The default value is the logon Alibaba Cloud account ID.
@@ -567,7 +567,7 @@ class _VirtualBorderRouterState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.263.0) The creation time of the VBR.
+        (String, Available since v1.263.0) The creation time of the VBR.
         """
         return pulumi.get(self, "create_time")
 
@@ -593,7 +593,7 @@ class _VirtualBorderRouterState:
         """
         Multiple of detection time.
         That is, the maximum number of connection packet losses allowed by the receiver to send messages, which is used to detect whether the link is normal.
-        Valid values: **3 to 10 * *.
+        Valid values: `3` to `10`.
         """
         return pulumi.get(self, "detect_multiplier")
 
@@ -749,7 +749,7 @@ class _VirtualBorderRouterState:
     @pulumi.getter(name="routeTableId")
     def route_table_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.263.0) The ID of the route table of the VBR.
+        (String, Available since v1.263.0) The ID of the route table of the VBR.
         """
         return pulumi.get(self, "route_table_id")
 
@@ -773,7 +773,7 @@ class _VirtualBorderRouterState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Status of the VBR
+        The status of the VBR. Supported values:
         """
         return pulumi.get(self, "status")
 
@@ -922,7 +922,7 @@ class VirtualBorderRouter(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] description: The description information of the VBR.
         :param pulumi.Input[_builtins.int] detect_multiplier: Multiple of detection time.
                That is, the maximum number of connection packet losses allowed by the receiver to send messages, which is used to detect whether the link is normal.
-               Valid values: **3 to 10 * *.
+               Valid values: `3` to `10`.
         :param pulumi.Input[_builtins.bool] enable_ipv6: Whether IPv6 is enabled.
         :param pulumi.Input[_builtins.str] local_gateway_ip: The IPv4 address on the Alibaba Cloud side of the VBR instance.
         :param pulumi.Input[_builtins.str] local_ipv6_gateway_ip: The IPv6 address on the Alibaba Cloud side of the VBR instance.
@@ -936,7 +936,7 @@ class VirtualBorderRouter(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] physical_connection_id: The ID of the physical connection to which the VBR belongs.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group
         :param pulumi.Input[_builtins.bool] sitelink_enable: Whether to allow inter-IDC communication
-        :param pulumi.Input[_builtins.str] status: Status of the VBR
+        :param pulumi.Input[_builtins.str] status: The status of the VBR. Supported values:
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
         :param pulumi.Input[_builtins.str] vbr_owner_id: The account ID of the VBR instance owner.
                The default value is the logon Alibaba Cloud account ID.
@@ -1129,11 +1129,11 @@ class VirtualBorderRouter(pulumi.CustomResource):
                - When creating a VBR instance for an exclusive leased line, the values are `50`, `100`, `200`, `300`, `400`, `500`, `1000`, `2048`, `5120`, `8192`, `10240`, `20480`, `40960`, `50120`, `61440`, and `102400`.
                - When creating a VBR instance for a shared line, you do not need to configure it. The bandwidth of the VBR is the bandwidth set when creating a shared physical line.
         :param pulumi.Input[_builtins.str] circuit_code: The circuit code provided by the operator for the physical connection.
-        :param pulumi.Input[_builtins.str] create_time: (Available since v1.263.0) The creation time of the VBR.
+        :param pulumi.Input[_builtins.str] create_time: (String, Available since v1.263.0) The creation time of the VBR.
         :param pulumi.Input[_builtins.str] description: The description information of the VBR.
         :param pulumi.Input[_builtins.int] detect_multiplier: Multiple of detection time.
                That is, the maximum number of connection packet losses allowed by the receiver to send messages, which is used to detect whether the link is normal.
-               Valid values: **3 to 10 * *.
+               Valid values: `3` to `10`.
         :param pulumi.Input[_builtins.bool] enable_ipv6: Whether IPv6 is enabled.
         :param pulumi.Input[_builtins.str] local_gateway_ip: The IPv4 address on the Alibaba Cloud side of the VBR instance.
         :param pulumi.Input[_builtins.str] local_ipv6_gateway_ip: The IPv6 address on the Alibaba Cloud side of the VBR instance.
@@ -1146,9 +1146,9 @@ class VirtualBorderRouter(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] peering_subnet_mask: The subnet masks of the Alibaba Cloud-side IPv4 and the customer-side IPv4 of The VBR instance.
         :param pulumi.Input[_builtins.str] physical_connection_id: The ID of the physical connection to which the VBR belongs.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group
-        :param pulumi.Input[_builtins.str] route_table_id: (Available since v1.263.0) The ID of the route table of the VBR.
+        :param pulumi.Input[_builtins.str] route_table_id: (String, Available since v1.263.0) The ID of the route table of the VBR.
         :param pulumi.Input[_builtins.bool] sitelink_enable: Whether to allow inter-IDC communication
-        :param pulumi.Input[_builtins.str] status: Status of the VBR
+        :param pulumi.Input[_builtins.str] status: The status of the VBR. Supported values:
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
         :param pulumi.Input[_builtins.str] vbr_owner_id: The account ID of the VBR instance owner.
                The default value is the logon Alibaba Cloud account ID.
@@ -1275,7 +1275,7 @@ class VirtualBorderRouter(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.263.0) The creation time of the VBR.
+        (String, Available since v1.263.0) The creation time of the VBR.
         """
         return pulumi.get(self, "create_time")
 
@@ -1293,7 +1293,7 @@ class VirtualBorderRouter(pulumi.CustomResource):
         """
         Multiple of detection time.
         That is, the maximum number of connection packet losses allowed by the receiver to send messages, which is used to detect whether the link is normal.
-        Valid values: **3 to 10 * *.
+        Valid values: `3` to `10`.
         """
         return pulumi.get(self, "detect_multiplier")
 
@@ -1397,7 +1397,7 @@ class VirtualBorderRouter(pulumi.CustomResource):
     @pulumi.getter(name="routeTableId")
     def route_table_id(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.263.0) The ID of the route table of the VBR.
+        (String, Available since v1.263.0) The ID of the route table of the VBR.
         """
         return pulumi.get(self, "route_table_id")
 
@@ -1413,7 +1413,7 @@ class VirtualBorderRouter(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Status of the VBR
+        The status of the VBR. Supported values:
         """
         return pulumi.get(self, "status")
 

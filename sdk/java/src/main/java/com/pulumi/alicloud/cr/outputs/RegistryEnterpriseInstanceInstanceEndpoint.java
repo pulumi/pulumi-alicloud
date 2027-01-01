@@ -3,7 +3,9 @@
 
 package com.pulumi.alicloud.cr.outputs;
 
+import com.pulumi.alicloud.cr.outputs.RegistryEnterpriseInstanceInstanceEndpointAclEntry;
 import com.pulumi.alicloud.cr.outputs.RegistryEnterpriseInstanceInstanceEndpointDomain;
+import com.pulumi.alicloud.cr.outputs.RegistryEnterpriseInstanceInstanceEndpointLinkedVpc;
 import com.pulumi.core.annotations.CustomType;
 import java.lang.Boolean;
 import java.lang.String;
@@ -15,22 +17,56 @@ import javax.annotation.Nullable;
 @CustomType
 public final class RegistryEnterpriseInstanceInstanceEndpoint {
     /**
+     * @return (Bool, Available since v2.3.0) Whether ACL is enabled for the endpoint. It is only returned for the `internet` endpoint type.
+     * 
+     */
+    private @Nullable Boolean aclEnable;
+    /**
+     * @return (List, Available since v2.3.0) The ACL entries of the endpoint. It is only returned after the ACL is configured.
+     * 
+     */
+    private @Nullable List<RegistryEnterpriseInstanceInstanceEndpointAclEntry> aclEntries;
+    /**
      * @return Domain List
      * 
      */
     private @Nullable List<RegistryEnterpriseInstanceInstanceEndpointDomain> domains;
     /**
-     * @return enable
+     * @return (Bool) enable
      * 
      */
     private @Nullable Boolean enable;
     /**
-     * @return Network Access Endpoint Type
+     * @return (String) Network Access Endpoint Type
      * 
      */
     private @Nullable String endpointType;
+    /**
+     * @return (List, Available since v2.3.0) The VPCs linked to the endpoint.
+     * 
+     */
+    private @Nullable List<RegistryEnterpriseInstanceInstanceEndpointLinkedVpc> linkedVpcs;
+    /**
+     * @return (String, Available since v2.3.0) The status of the endpoint, e.g. `RUNNING`. It may be empty for newly created instances.
+     * 
+     */
+    private @Nullable String status;
 
     private RegistryEnterpriseInstanceInstanceEndpoint() {}
+    /**
+     * @return (Bool, Available since v2.3.0) Whether ACL is enabled for the endpoint. It is only returned for the `internet` endpoint type.
+     * 
+     */
+    public Optional<Boolean> aclEnable() {
+        return Optional.ofNullable(this.aclEnable);
+    }
+    /**
+     * @return (List, Available since v2.3.0) The ACL entries of the endpoint. It is only returned after the ACL is configured.
+     * 
+     */
+    public List<RegistryEnterpriseInstanceInstanceEndpointAclEntry> aclEntries() {
+        return this.aclEntries == null ? List.of() : this.aclEntries;
+    }
     /**
      * @return Domain List
      * 
@@ -39,18 +75,32 @@ public final class RegistryEnterpriseInstanceInstanceEndpoint {
         return this.domains == null ? List.of() : this.domains;
     }
     /**
-     * @return enable
+     * @return (Bool) enable
      * 
      */
     public Optional<Boolean> enable() {
         return Optional.ofNullable(this.enable);
     }
     /**
-     * @return Network Access Endpoint Type
+     * @return (String) Network Access Endpoint Type
      * 
      */
     public Optional<String> endpointType() {
         return Optional.ofNullable(this.endpointType);
+    }
+    /**
+     * @return (List, Available since v2.3.0) The VPCs linked to the endpoint.
+     * 
+     */
+    public List<RegistryEnterpriseInstanceInstanceEndpointLinkedVpc> linkedVpcs() {
+        return this.linkedVpcs == null ? List.of() : this.linkedVpcs;
+    }
+    /**
+     * @return (String, Available since v2.3.0) The status of the endpoint, e.g. `RUNNING`. It may be empty for newly created instances.
+     * 
+     */
+    public Optional<String> status() {
+        return Optional.ofNullable(this.status);
     }
 
     public static Builder builder() {
@@ -62,17 +112,40 @@ public final class RegistryEnterpriseInstanceInstanceEndpoint {
     }
     @CustomType.Builder
     public static final class Builder {
+        private @Nullable Boolean aclEnable;
+        private @Nullable List<RegistryEnterpriseInstanceInstanceEndpointAclEntry> aclEntries;
         private @Nullable List<RegistryEnterpriseInstanceInstanceEndpointDomain> domains;
         private @Nullable Boolean enable;
         private @Nullable String endpointType;
+        private @Nullable List<RegistryEnterpriseInstanceInstanceEndpointLinkedVpc> linkedVpcs;
+        private @Nullable String status;
         public Builder() {}
         public Builder(RegistryEnterpriseInstanceInstanceEndpoint defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.aclEnable = defaults.aclEnable;
+    	      this.aclEntries = defaults.aclEntries;
     	      this.domains = defaults.domains;
     	      this.enable = defaults.enable;
     	      this.endpointType = defaults.endpointType;
+    	      this.linkedVpcs = defaults.linkedVpcs;
+    	      this.status = defaults.status;
         }
 
+        @CustomType.Setter
+        public Builder aclEnable(@Nullable Boolean aclEnable) {
+
+            this.aclEnable = aclEnable;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder aclEntries(@Nullable List<RegistryEnterpriseInstanceInstanceEndpointAclEntry> aclEntries) {
+
+            this.aclEntries = aclEntries;
+            return this;
+        }
+        public Builder aclEntries(RegistryEnterpriseInstanceInstanceEndpointAclEntry... aclEntries) {
+            return aclEntries(List.of(aclEntries));
+        }
         @CustomType.Setter
         public Builder domains(@Nullable List<RegistryEnterpriseInstanceInstanceEndpointDomain> domains) {
 
@@ -94,11 +167,30 @@ public final class RegistryEnterpriseInstanceInstanceEndpoint {
             this.endpointType = endpointType;
             return this;
         }
+        @CustomType.Setter
+        public Builder linkedVpcs(@Nullable List<RegistryEnterpriseInstanceInstanceEndpointLinkedVpc> linkedVpcs) {
+
+            this.linkedVpcs = linkedVpcs;
+            return this;
+        }
+        public Builder linkedVpcs(RegistryEnterpriseInstanceInstanceEndpointLinkedVpc... linkedVpcs) {
+            return linkedVpcs(List.of(linkedVpcs));
+        }
+        @CustomType.Setter
+        public Builder status(@Nullable String status) {
+
+            this.status = status;
+            return this;
+        }
         public RegistryEnterpriseInstanceInstanceEndpoint build() {
             final var _resultValue = new RegistryEnterpriseInstanceInstanceEndpoint();
+            _resultValue.aclEnable = aclEnable;
+            _resultValue.aclEntries = aclEntries;
             _resultValue.domains = domains;
             _resultValue.enable = enable;
             _resultValue.endpointType = endpointType;
+            _resultValue.linkedVpcs = linkedVpcs;
+            _resultValue.status = status;
             return _resultValue;
         }
     }

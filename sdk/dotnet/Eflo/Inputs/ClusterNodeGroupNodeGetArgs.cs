@@ -18,11 +18,21 @@ namespace Pulumi.AliCloud.Eflo.Inputs
         [Input("hostname")]
         public Input<string>? Hostname { get; set; }
 
+        [Input("loginPassword")]
+        private Input<string>? _loginPassword;
+
         /// <summary>
         /// Login Password
         /// </summary>
-        [Input("loginPassword")]
-        public Input<string>? LoginPassword { get; set; }
+        public Input<string>? LoginPassword
+        {
+            get => _loginPassword;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _loginPassword = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
 
         [Input("nodeId")]
         public Input<string>? NodeId { get; set; }

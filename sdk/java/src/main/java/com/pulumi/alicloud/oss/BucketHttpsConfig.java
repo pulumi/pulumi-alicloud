@@ -125,14 +125,14 @@ public class BucketHttpsConfig extends com.pulumi.resources.CustomResource {
         return this.cipherSuit;
     }
     /**
-     * Specifies whether to enable TLS version management for the bucket. Valid values: true, false.
+     * Specifies whether to enable TLS version management for the bucket. Valid values: `true`, `false`.
      * 
      */
     @Export(name="enable", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> enable;
 
     /**
-     * @return Specifies whether to enable TLS version management for the bucket. Valid values: true, false.
+     * @return Specifies whether to enable TLS version management for the bucket. Valid values: `true`, `false`.
      * 
      */
     public Output<Boolean> enable() {

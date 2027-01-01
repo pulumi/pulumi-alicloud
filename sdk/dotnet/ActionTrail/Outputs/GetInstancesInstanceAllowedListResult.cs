@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.ActionTrail.Outputs
     public sealed class GetInstancesInstanceAllowedListResult
     {
         /// <summary>
-        /// The deployed type of the instance.
+        /// (String) The deployed type of the instance.
         /// </summary>
         public readonly string DeployType;
         /// <summary>

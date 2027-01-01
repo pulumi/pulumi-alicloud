@@ -82,17 +82,17 @@ import (
 type Version struct {
 	pulumi.CustomResourceState
 
-	// The creation time. The date format follows ISO8601 notation and uses UTC time. The format is yyyy-MM-ddTHH:mm:ssZ.
+	// (String) The creation time. The date format follows ISO8601 notation and uses UTC time. The format is yyyy-MM-ddTHH:mm:ssZ.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The Site version's description.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
 	OriginVersion pulumi.IntOutput `pulumi:"originVersion"`
 	// The site ID, which can be obtained by calling the ListSites API.
 	SiteId pulumi.StringOutput `pulumi:"siteId"`
-	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+	// (Int) The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
 	SiteVersion pulumi.IntOutput `pulumi:"siteVersion"`
-	// Site version status:：`online`.：`configuring`._faild`：`configureFaild`.
+	// (String) Site version status: `online`, `configuring`, `faild`, `configureFaild`.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -132,32 +132,32 @@ func GetVersion(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Version resources.
 type versionState struct {
-	// The creation time. The date format follows ISO8601 notation and uses UTC time. The format is yyyy-MM-ddTHH:mm:ssZ.
+	// (String) The creation time. The date format follows ISO8601 notation and uses UTC time. The format is yyyy-MM-ddTHH:mm:ssZ.
 	CreateTime *string `pulumi:"createTime"`
 	// The Site version's description.
 	Description *string `pulumi:"description"`
-	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
 	OriginVersion *int `pulumi:"originVersion"`
 	// The site ID, which can be obtained by calling the ListSites API.
 	SiteId *string `pulumi:"siteId"`
-	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+	// (Int) The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
 	SiteVersion *int `pulumi:"siteVersion"`
-	// Site version status:：`online`.：`configuring`._faild`：`configureFaild`.
+	// (String) Site version status: `online`, `configuring`, `faild`, `configureFaild`.
 	Status *string `pulumi:"status"`
 }
 
 type VersionState struct {
-	// The creation time. The date format follows ISO8601 notation and uses UTC time. The format is yyyy-MM-ddTHH:mm:ssZ.
+	// (String) The creation time. The date format follows ISO8601 notation and uses UTC time. The format is yyyy-MM-ddTHH:mm:ssZ.
 	CreateTime pulumi.StringPtrInput
 	// The Site version's description.
 	Description pulumi.StringPtrInput
-	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
 	OriginVersion pulumi.IntPtrInput
 	// The site ID, which can be obtained by calling the ListSites API.
 	SiteId pulumi.StringPtrInput
-	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+	// (Int) The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
 	SiteVersion pulumi.IntPtrInput
-	// Site version status:：`online`.：`configuring`._faild`：`configureFaild`.
+	// (String) Site version status: `online`, `configuring`, `faild`, `configureFaild`.
 	Status pulumi.StringPtrInput
 }
 
@@ -174,7 +174,7 @@ func VersionExists(ctx *pulumi.Context,
 type versionArgs struct {
 	// The Site version's description.
 	Description *string `pulumi:"description"`
-	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
 	OriginVersion int `pulumi:"originVersion"`
 	// The site ID, which can be obtained by calling the ListSites API.
 	SiteId string `pulumi:"siteId"`
@@ -184,7 +184,7 @@ type versionArgs struct {
 type VersionArgs struct {
 	// The Site version's description.
 	Description pulumi.StringPtrInput
-	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
 	OriginVersion pulumi.IntInput
 	// The site ID, which can be obtained by calling the ListSites API.
 	SiteId pulumi.StringInput
@@ -277,7 +277,7 @@ func (o VersionOutput) ToVersionOutputWithContext(ctx context.Context) VersionOu
 	return o
 }
 
-// The creation time. The date format follows ISO8601 notation and uses UTC time. The format is yyyy-MM-ddTHH:mm:ssZ.
+// (String) The creation time. The date format follows ISO8601 notation and uses UTC time. The format is yyyy-MM-ddTHH:mm:ssZ.
 func (o VersionOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Version) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -287,7 +287,7 @@ func (o VersionOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Version) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
 func (o VersionOutput) OriginVersion() pulumi.IntOutput {
 	return o.ApplyT(func(v *Version) pulumi.IntOutput { return v.OriginVersion }).(pulumi.IntOutput)
 }
@@ -297,12 +297,12 @@ func (o VersionOutput) SiteId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Version) pulumi.StringOutput { return v.SiteId }).(pulumi.StringOutput)
 }
 
-// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+// (Int) The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
 func (o VersionOutput) SiteVersion() pulumi.IntOutput {
 	return o.ApplyT(func(v *Version) pulumi.IntOutput { return v.SiteVersion }).(pulumi.IntOutput)
 }
 
-// Site version status:：`online`.：`configuring`._faild`：`configureFaild`.
+// (String) Site version status: `online`, `configuring`, `faild`, `configureFaild`.
 func (o VersionOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Version) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

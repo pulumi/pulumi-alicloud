@@ -13,32 +13,32 @@ import java.util.Objects;
 @CustomType
 public final class GetDomainsDomain {
     /**
-     * @return Indicates the name of the certificate.
+     * @return (String) Indicates the name of the certificate.
      * 
      */
     private String certName;
     /**
-     * @return The canonical name (CNAME) of the accelerated domain.
+     * @return (String) The canonical name (CNAME) of the accelerated domain.
      * 
      */
     private String cname;
     /**
-     * @return The reason that causes the review failure.
+     * @return (String) The reason that causes the review failure.
      * 
      */
     private String description;
     /**
-     * @return The name of the DCDN Domain.
+     * @return (String) The name of the DCDN Domain.
      * 
      */
     private String domainName;
     /**
-     * @return The time when the accelerated domain was last modified.
+     * @return (String) The time when the accelerated domain was last modified.
      * 
      */
     private String gmtModified;
     /**
-     * @return The ID of the DCDN Domain.
+     * @return (String) The ID of the DCDN Domain.
      * 
      */
     private String id;
@@ -48,7 +48,7 @@ public final class GetDomainsDomain {
      */
     private String resourceGroupId;
     /**
-     * @return The acceleration region.
+     * @return (String) The acceleration region.
      * 
      */
     private String scope;
@@ -58,59 +58,59 @@ public final class GetDomainsDomain {
      */
     private List<GetDomainsDomainSource> sources;
     /**
-     * @return Indicates whether the SSL certificate is enabled.
+     * @return (String) Indicates whether the SSL certificate is enabled.
      * 
      */
     private String sslProtocol;
     /**
-     * @return Indicates the public key of the certificate.
+     * @return (String) Indicates the public key of the certificate.
      * 
      */
     private String sslPub;
     /**
-     * @return The status of DCDN Domain.
+     * @return The status of DCDN Domain. Valid values: `checkFailed`, `checking`, `configureFailed`, `configuring`, `offline`, `online`.
      * 
      */
     private String status;
 
     private GetDomainsDomain() {}
     /**
-     * @return Indicates the name of the certificate.
+     * @return (String) Indicates the name of the certificate.
      * 
      */
     public String certName() {
         return this.certName;
     }
     /**
-     * @return The canonical name (CNAME) of the accelerated domain.
+     * @return (String) The canonical name (CNAME) of the accelerated domain.
      * 
      */
     public String cname() {
         return this.cname;
     }
     /**
-     * @return The reason that causes the review failure.
+     * @return (String) The reason that causes the review failure.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The name of the DCDN Domain.
+     * @return (String) The name of the DCDN Domain.
      * 
      */
     public String domainName() {
         return this.domainName;
     }
     /**
-     * @return The time when the accelerated domain was last modified.
+     * @return (String) The time when the accelerated domain was last modified.
      * 
      */
     public String gmtModified() {
         return this.gmtModified;
     }
     /**
-     * @return The ID of the DCDN Domain.
+     * @return (String) The ID of the DCDN Domain.
      * 
      */
     public String id() {
@@ -124,7 +124,7 @@ public final class GetDomainsDomain {
         return this.resourceGroupId;
     }
     /**
-     * @return The acceleration region.
+     * @return (String) The acceleration region.
      * 
      */
     public String scope() {
@@ -138,21 +138,21 @@ public final class GetDomainsDomain {
         return this.sources;
     }
     /**
-     * @return Indicates whether the SSL certificate is enabled.
+     * @return (String) Indicates whether the SSL certificate is enabled.
      * 
      */
     public String sslProtocol() {
         return this.sslProtocol;
     }
     /**
-     * @return Indicates the public key of the certificate.
+     * @return (String) Indicates the public key of the certificate.
      * 
      */
     public String sslPub() {
         return this.sslPub;
     }
     /**
-     * @return The status of DCDN Domain.
+     * @return The status of DCDN Domain. Valid values: `checkFailed`, `checking`, `configureFailed`, `configuring`, `offline`, `online`.
      * 
      */
     public String status() {

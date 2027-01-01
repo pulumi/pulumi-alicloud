@@ -101,7 +101,7 @@ export class BucketServerSideEncryption extends pulumi.CustomResource {
      */
     declare public readonly bucket: pulumi.Output<string>;
     /**
-     * The algorithm used to encrypt objects. If this element is not specified, objects are encrypted by using AES256. This element is valid only when the value of SSEAlgorithm is set to KMS.
+     * The algorithm used to encrypt objects. If this element is not specified, objects are encrypted by using AES256. This element is valid only when the value of SSEAlgorithm is set to KMS. Valid values: `SM4`.
      */
     declare public readonly kmsDataEncryption: pulumi.Output<string | undefined>;
     /**
@@ -109,7 +109,7 @@ export class BucketServerSideEncryption extends pulumi.CustomResource {
      */
     declare public readonly kmsMasterKeyId: pulumi.Output<string | undefined>;
     /**
-     * The server-side encryption method. Valid Values: KMS, AES256.
+     * The server-side encryption method. Valid Values: `AES256`, `KMS`, `SM4`.
      */
     declare public readonly sseAlgorithm: pulumi.Output<string>;
 
@@ -157,7 +157,7 @@ export interface BucketServerSideEncryptionState {
      */
     bucket?: pulumi.Input<string | undefined>;
     /**
-     * The algorithm used to encrypt objects. If this element is not specified, objects are encrypted by using AES256. This element is valid only when the value of SSEAlgorithm is set to KMS.
+     * The algorithm used to encrypt objects. If this element is not specified, objects are encrypted by using AES256. This element is valid only when the value of SSEAlgorithm is set to KMS. Valid values: `SM4`.
      */
     kmsDataEncryption?: pulumi.Input<string | undefined>;
     /**
@@ -165,7 +165,7 @@ export interface BucketServerSideEncryptionState {
      */
     kmsMasterKeyId?: pulumi.Input<string | undefined>;
     /**
-     * The server-side encryption method. Valid Values: KMS, AES256.
+     * The server-side encryption method. Valid Values: `AES256`, `KMS`, `SM4`.
      */
     sseAlgorithm?: pulumi.Input<string | undefined>;
 }
@@ -179,7 +179,7 @@ export interface BucketServerSideEncryptionArgs {
      */
     bucket: pulumi.Input<string>;
     /**
-     * The algorithm used to encrypt objects. If this element is not specified, objects are encrypted by using AES256. This element is valid only when the value of SSEAlgorithm is set to KMS.
+     * The algorithm used to encrypt objects. If this element is not specified, objects are encrypted by using AES256. This element is valid only when the value of SSEAlgorithm is set to KMS. Valid values: `SM4`.
      */
     kmsDataEncryption?: pulumi.Input<string | undefined>;
     /**
@@ -187,7 +187,7 @@ export interface BucketServerSideEncryptionArgs {
      */
     kmsMasterKeyId?: pulumi.Input<string | undefined>;
     /**
-     * The server-side encryption method. Valid Values: KMS, AES256.
+     * The server-side encryption method. Valid Values: `AES256`, `KMS`, `SM4`.
      */
     sseAlgorithm: pulumi.Input<string>;
 }

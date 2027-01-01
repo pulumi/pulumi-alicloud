@@ -25,7 +25,7 @@ class CustomDiskAttachmentArgs:
         """
         The set of arguments for constructing a CustomDiskAttachment resource.
 
-        :param pulumi.Input[_builtins.str] disk_id: The ID of the cloud disk to be mounted. The cloud disk ('DiskId') and the instance ('InstanceId') must be in the same zone.
+        :param pulumi.Input[_builtins.str] disk_id: The ID of the cloud disk to be mounted. The cloud disk (`DiskId`) and the instance (`InstanceId`) must be in the same zone.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the target RDS Custom instance.
         :param pulumi.Input[_builtins.bool] delete_with_instance: Whether the disk is released together with the instance when the instance is released. Value range:
                true: Release.
@@ -44,7 +44,7 @@ class CustomDiskAttachmentArgs:
     @pulumi.getter(name="diskId")
     def disk_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The ID of the cloud disk to be mounted. The cloud disk ('DiskId') and the instance ('InstanceId') must be in the same zone.
+        The ID of the cloud disk to be mounted. The cloud disk (`DiskId`) and the instance (`InstanceId`) must be in the same zone.
         """
         return pulumi.get(self, "disk_id")
 
@@ -90,7 +90,8 @@ class _CustomDiskAttachmentState:
                  disk_id: pulumi.Input[Optional[_builtins.str]] = None,
                  instance_id: pulumi.Input[Optional[_builtins.str]] = None,
                  region_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 status: pulumi.Input[Optional[_builtins.str]] = None):
+                 status: pulumi.Input[Optional[_builtins.str]] = None,
+                 zone_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering CustomDiskAttachment resources.
 
@@ -101,10 +102,11 @@ class _CustomDiskAttachmentState:
                After the DeleteWithInstance is set to false, once the instance is under security control, the value "LockReason" : "security" is marked in OperationLocks. When the instance is released, the disk will be ignored and released at the same time.
                If the target disk to be attached is an elastic temporary disk, you must set the DeleteWithInstance parameter to true.
                This parameter is not supported for cloud disks with the multi-Mount feature enabled.
-        :param pulumi.Input[_builtins.str] disk_id: The ID of the cloud disk to be mounted. The cloud disk ('DiskId') and the instance ('InstanceId') must be in the same zone.
+        :param pulumi.Input[_builtins.str] disk_id: The ID of the cloud disk to be mounted. The cloud disk (`DiskId`) and the instance (`InstanceId`) must be in the same zone.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the target RDS Custom instance.
-        :param pulumi.Input[_builtins.str] region_id: The region ID of the resource.
-        :param pulumi.Input[_builtins.str] status: The status of the disk.
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the disk.
+        :param pulumi.Input[_builtins.str] zone_id: (String, Available since v2.8.0) The zone ID of the disk.
         """
         if delete_with_instance is not None:
             pulumi.set(__self__, "delete_with_instance", delete_with_instance)
@@ -116,6 +118,8 @@ class _CustomDiskAttachmentState:
             pulumi.set(__self__, "region_id", region_id)
         if status is not None:
             pulumi.set(__self__, "status", status)
+        if zone_id is not None:
+            pulumi.set(__self__, "zone_id", zone_id)
 
     @_builtins.property
     @pulumi.getter(name="deleteWithInstance")
@@ -139,7 +143,7 @@ class _CustomDiskAttachmentState:
     @pulumi.getter(name="diskId")
     def disk_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the cloud disk to be mounted. The cloud disk ('DiskId') and the instance ('InstanceId') must be in the same zone.
+        The ID of the cloud disk to be mounted. The cloud disk (`DiskId`) and the instance (`InstanceId`) must be in the same zone.
         """
         return pulumi.get(self, "disk_id")
 
@@ -163,7 +167,7 @@ class _CustomDiskAttachmentState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The region ID of the resource.
+        (String) The region ID of the resource.
         """
         return pulumi.get(self, "region_id")
 
@@ -175,13 +179,25 @@ class _CustomDiskAttachmentState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the disk.
+        (String) The status of the disk.
         """
         return pulumi.get(self, "status")
 
     @status.setter
     def status(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "status", value)
+
+    @_builtins.property
+    @pulumi.getter(name="zoneId")
+    def zone_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (String, Available since v2.8.0) The zone ID of the disk.
+        """
+        return pulumi.get(self, "zone_id")
+
+    @zone_id.setter
+    def zone_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "zone_id", value)
 
 
 @pulumi.type_token("alicloud:rds/customDiskAttachment:CustomDiskAttachment")
@@ -217,25 +233,27 @@ class CustomDiskAttachment(pulumi.CustomResource):
             name = "terraform-example"
         default = alicloud.vpc.get_networks(name_regex="^default-NODELETING$")
         default_get_switches = alicloud.vpc.get_switches(vpc_id=default.ids[0],
-            zone_id="cn-hangzhou-i")
-        default_get_security_groups = alicloud.ecs.get_security_groups(vpc_id=default.ids[0],
-            name_regex="default-NODELETING")
+            zone_id="cn-hangzhou-j")
+        default_security_group = alicloud.ecs.SecurityGroup("default",
+            security_group_name=name,
+            vpc_id=default.ids[0])
         default_custom = alicloud.rds.Custom("default",
-            zone_id=default_get_switches.zone_id,
+            zone_id=default_get_switches.vswitches[0].zone_id,
             instance_charge_type="PostPaid",
             vswitch_id=default_get_switches.ids[0],
             amount=1,
-            security_group_ids=[default_get_security_groups.ids[0]],
+            security_group_ids=[default_security_group.id],
             system_disk={
+                "category": "cloud_essd",
                 "size": "40",
             },
             force=True,
             instance_type="mysql.x4.xlarge.6cm",
             spot_strategy="NoSpot")
         default_custom_disk = alicloud.rds.CustomDisk("default",
-            zone_id=default_get_switches.zone_id,
+            zone_id=default_get_switches.vswitches[0].zone_id,
             size=40,
-            disk_category="cloud_ssd",
+            disk_category="cloud_essd",
             auto_pay=True,
             disk_name="ran_disk_attach")
         default_custom_disk_attachment = alicloud.rds.CustomDiskAttachment("default",
@@ -263,7 +281,7 @@ class CustomDiskAttachment(pulumi.CustomResource):
                After the DeleteWithInstance is set to false, once the instance is under security control, the value "LockReason" : "security" is marked in OperationLocks. When the instance is released, the disk will be ignored and released at the same time.
                If the target disk to be attached is an elastic temporary disk, you must set the DeleteWithInstance parameter to true.
                This parameter is not supported for cloud disks with the multi-Mount feature enabled.
-        :param pulumi.Input[_builtins.str] disk_id: The ID of the cloud disk to be mounted. The cloud disk ('DiskId') and the instance ('InstanceId') must be in the same zone.
+        :param pulumi.Input[_builtins.str] disk_id: The ID of the cloud disk to be mounted. The cloud disk (`DiskId`) and the instance (`InstanceId`) must be in the same zone.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the target RDS Custom instance.
         """
         ...
@@ -295,25 +313,27 @@ class CustomDiskAttachment(pulumi.CustomResource):
             name = "terraform-example"
         default = alicloud.vpc.get_networks(name_regex="^default-NODELETING$")
         default_get_switches = alicloud.vpc.get_switches(vpc_id=default.ids[0],
-            zone_id="cn-hangzhou-i")
-        default_get_security_groups = alicloud.ecs.get_security_groups(vpc_id=default.ids[0],
-            name_regex="default-NODELETING")
+            zone_id="cn-hangzhou-j")
+        default_security_group = alicloud.ecs.SecurityGroup("default",
+            security_group_name=name,
+            vpc_id=default.ids[0])
         default_custom = alicloud.rds.Custom("default",
-            zone_id=default_get_switches.zone_id,
+            zone_id=default_get_switches.vswitches[0].zone_id,
             instance_charge_type="PostPaid",
             vswitch_id=default_get_switches.ids[0],
             amount=1,
-            security_group_ids=[default_get_security_groups.ids[0]],
+            security_group_ids=[default_security_group.id],
             system_disk={
+                "category": "cloud_essd",
                 "size": "40",
             },
             force=True,
             instance_type="mysql.x4.xlarge.6cm",
             spot_strategy="NoSpot")
         default_custom_disk = alicloud.rds.CustomDisk("default",
-            zone_id=default_get_switches.zone_id,
+            zone_id=default_get_switches.vswitches[0].zone_id,
             size=40,
-            disk_category="cloud_ssd",
+            disk_category="cloud_essd",
             auto_pay=True,
             disk_name="ran_disk_attach")
         default_custom_disk_attachment = alicloud.rds.CustomDiskAttachment("default",
@@ -368,6 +388,7 @@ class CustomDiskAttachment(pulumi.CustomResource):
             __props__.__dict__["instance_id"] = instance_id
             __props__.__dict__["region_id"] = None
             __props__.__dict__["status"] = None
+            __props__.__dict__["zone_id"] = None
         super(CustomDiskAttachment, __self__).__init__(
             'alicloud:rds/customDiskAttachment:CustomDiskAttachment',
             resource_name,
@@ -382,7 +403,8 @@ class CustomDiskAttachment(pulumi.CustomResource):
             disk_id: pulumi.Input[Optional[_builtins.str]] = None,
             instance_id: pulumi.Input[Optional[_builtins.str]] = None,
             region_id: pulumi.Input[Optional[_builtins.str]] = None,
-            status: pulumi.Input[Optional[_builtins.str]] = None) -> 'CustomDiskAttachment':
+            status: pulumi.Input[Optional[_builtins.str]] = None,
+            zone_id: pulumi.Input[Optional[_builtins.str]] = None) -> 'CustomDiskAttachment':
         """
         Get an existing CustomDiskAttachment resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -397,10 +419,11 @@ class CustomDiskAttachment(pulumi.CustomResource):
                After the DeleteWithInstance is set to false, once the instance is under security control, the value "LockReason" : "security" is marked in OperationLocks. When the instance is released, the disk will be ignored and released at the same time.
                If the target disk to be attached is an elastic temporary disk, you must set the DeleteWithInstance parameter to true.
                This parameter is not supported for cloud disks with the multi-Mount feature enabled.
-        :param pulumi.Input[_builtins.str] disk_id: The ID of the cloud disk to be mounted. The cloud disk ('DiskId') and the instance ('InstanceId') must be in the same zone.
+        :param pulumi.Input[_builtins.str] disk_id: The ID of the cloud disk to be mounted. The cloud disk (`DiskId`) and the instance (`InstanceId`) must be in the same zone.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the target RDS Custom instance.
-        :param pulumi.Input[_builtins.str] region_id: The region ID of the resource.
-        :param pulumi.Input[_builtins.str] status: The status of the disk.
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the disk.
+        :param pulumi.Input[_builtins.str] zone_id: (String, Available since v2.8.0) The zone ID of the disk.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -411,6 +434,7 @@ class CustomDiskAttachment(pulumi.CustomResource):
         __props__.__dict__["instance_id"] = instance_id
         __props__.__dict__["region_id"] = region_id
         __props__.__dict__["status"] = status
+        __props__.__dict__["zone_id"] = zone_id
         return CustomDiskAttachment(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
@@ -420,13 +444,15 @@ class CustomDiskAttachment(pulumi.CustomResource):
             disk_id: pulumi.Input[Optional[_builtins.str]] = None,
             instance_id: pulumi.Input[Optional[_builtins.str]] = None,
             region_id: pulumi.Input[Optional[_builtins.str]] = None,
-            status: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+            status: pulumi.Input[Optional[_builtins.str]] = None,
+            zone_id: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["deleteWithInstance"] = delete_with_instance
         __props__["diskId"] = disk_id
         __props__["instanceId"] = instance_id
         __props__["regionId"] = region_id
         __props__["status"] = status
+        __props__["zoneId"] = zone_id
         return pulumi.runtime.exists_resource(None, 'alicloud:rds/customDiskAttachment:CustomDiskAttachment', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
@@ -447,7 +473,7 @@ class CustomDiskAttachment(pulumi.CustomResource):
     @pulumi.getter(name="diskId")
     def disk_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the cloud disk to be mounted. The cloud disk ('DiskId') and the instance ('InstanceId') must be in the same zone.
+        The ID of the cloud disk to be mounted. The cloud disk (`DiskId`) and the instance (`InstanceId`) must be in the same zone.
         """
         return pulumi.get(self, "disk_id")
 
@@ -463,7 +489,7 @@ class CustomDiskAttachment(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The region ID of the resource.
+        (String) The region ID of the resource.
         """
         return pulumi.get(self, "region_id")
 
@@ -471,7 +497,15 @@ class CustomDiskAttachment(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the disk.
+        (String) The status of the disk.
         """
         return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter(name="zoneId")
+    def zone_id(self) -> pulumi.Output[_builtins.str]:
+        """
+        (String, Available since v2.8.0) The zone ID of the disk.
+        """
+        return pulumi.get(self, "zone_id")
 

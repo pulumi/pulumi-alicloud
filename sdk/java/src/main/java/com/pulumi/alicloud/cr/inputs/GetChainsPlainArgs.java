@@ -17,22 +17,30 @@ public final class GetChainsPlainArgs extends com.pulumi.resources.InvokeArgs {
 
     public static final GetChainsPlainArgs Empty = new GetChainsPlainArgs();
 
+    /**
+     * Default to `false`. Set it to `true` can output more details about resource attributes.
+     * 
+     */
     @Import(name="enableDetails")
     private @Nullable Boolean enableDetails;
 
+    /**
+     * @return Default to `false`. Set it to `true` can output more details about resource attributes.
+     * 
+     */
     public Optional<Boolean> enableDetails() {
         return Optional.ofNullable(this.enableDetails);
     }
 
     /**
-     * A list of Chain IDs.
+     * (Optional, List) A list of Chain IDs.
      * 
      */
     @Import(name="ids")
     private @Nullable List<String> ids;
 
     /**
-     * @return A list of Chain IDs.
+     * @return (Optional, List) A list of Chain IDs.
      * 
      */
     public Optional<List<String>> ids() {
@@ -144,13 +152,19 @@ public final class GetChainsPlainArgs extends com.pulumi.resources.InvokeArgs {
             $ = new GetChainsPlainArgs(Objects.requireNonNull(defaults));
         }
 
+        /**
+         * @param enableDetails Default to `false`. Set it to `true` can output more details about resource attributes.
+         * 
+         * @return builder
+         * 
+         */
         public Builder enableDetails(@Nullable Boolean enableDetails) {
             $.enableDetails = enableDetails;
             return this;
         }
 
         /**
-         * @param ids A list of Chain IDs.
+         * @param ids (Optional, List) A list of Chain IDs.
          * 
          * @return builder
          * 
@@ -161,7 +175,7 @@ public final class GetChainsPlainArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param ids A list of Chain IDs.
+         * @param ids (Optional, List) A list of Chain IDs.
          * 
          * @return builder
          * 

@@ -35,14 +35,28 @@ public final class DbClusterArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The DBCluster class. dbClusterClass has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
+     * The DBCluster class. Supported values:
+     * - `selectdb.xlarge`: 4 vCPU and 32 GB.
+     * - `selectdb.2xlarge`: 8 vCPU and 64 GB.
+     * - `selectdb.4xlarge`: 16 vCPU and 128 GB.
+     * - `selectdb.8xlarge`: 32 vCPU and 256 GB.
+     * - `selectdb.16xlarge`: 64 vCPU and 512 GB.
+     * - `selectdb.24xlarge`: 96 vCPU and 768 GB.
+     * - `selectdb.32xlarge`: 128 vCPU and 1024 GB.
      * 
      */
     @Import(name="dbClusterClass", required=true)
     private Output<String> dbClusterClass;
 
     /**
-     * @return The DBCluster class. dbClusterClass has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
+     * @return The DBCluster class. Supported values:
+     * - `selectdb.xlarge`: 4 vCPU and 32 GB.
+     * - `selectdb.2xlarge`: 8 vCPU and 64 GB.
+     * - `selectdb.4xlarge`: 16 vCPU and 128 GB.
+     * - `selectdb.8xlarge`: 32 vCPU and 256 GB.
+     * - `selectdb.16xlarge`: 64 vCPU and 512 GB.
+     * - `selectdb.24xlarge`: 96 vCPU and 768 GB.
+     * - `selectdb.32xlarge`: 128 vCPU and 1024 GB.
      * 
      */
     public Output<String> dbClusterClass() {
@@ -95,14 +109,14 @@ public final class DbClusterArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The desired status for the resource. Valid values: `ACTIVATION`,`STOPPED`,`STARTING`,`RESTART`.
+     * The desired status for the resource. Valid values: `STOPPING`, `STARTING`, `RESTART`.
      * 
      */
     @Import(name="desiredStatus")
     private @Nullable Output<String> desiredStatus;
 
     /**
-     * @return The desired status for the resource. Valid values: `ACTIVATION`,`STOPPED`,`STARTING`,`RESTART`.
+     * @return The desired status for the resource. Valid values: `STOPPING`, `STARTING`, `RESTART`.
      * 
      */
     public Optional<Output<String>> desiredStatus() {
@@ -176,7 +190,14 @@ public final class DbClusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dbClusterClass The DBCluster class. dbClusterClass has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
+         * @param dbClusterClass The DBCluster class. Supported values:
+         * - `selectdb.xlarge`: 4 vCPU and 32 GB.
+         * - `selectdb.2xlarge`: 8 vCPU and 64 GB.
+         * - `selectdb.4xlarge`: 16 vCPU and 128 GB.
+         * - `selectdb.8xlarge`: 32 vCPU and 256 GB.
+         * - `selectdb.16xlarge`: 64 vCPU and 512 GB.
+         * - `selectdb.24xlarge`: 96 vCPU and 768 GB.
+         * - `selectdb.32xlarge`: 128 vCPU and 1024 GB.
          * 
          * @return builder
          * 
@@ -187,7 +208,14 @@ public final class DbClusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dbClusterClass The DBCluster class. dbClusterClass has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
+         * @param dbClusterClass The DBCluster class. Supported values:
+         * - `selectdb.xlarge`: 4 vCPU and 32 GB.
+         * - `selectdb.2xlarge`: 8 vCPU and 64 GB.
+         * - `selectdb.4xlarge`: 16 vCPU and 128 GB.
+         * - `selectdb.8xlarge`: 32 vCPU and 256 GB.
+         * - `selectdb.16xlarge`: 64 vCPU and 512 GB.
+         * - `selectdb.24xlarge`: 96 vCPU and 768 GB.
+         * - `selectdb.32xlarge`: 128 vCPU and 1024 GB.
          * 
          * @return builder
          * 
@@ -270,7 +298,7 @@ public final class DbClusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param desiredStatus The desired status for the resource. Valid values: `ACTIVATION`,`STOPPED`,`STARTING`,`RESTART`.
+         * @param desiredStatus The desired status for the resource. Valid values: `STOPPING`, `STARTING`, `RESTART`.
          * 
          * @return builder
          * 
@@ -281,7 +309,7 @@ public final class DbClusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param desiredStatus The desired status for the resource. Valid values: `ACTIVATION`,`STOPPED`,`STARTING`,`RESTART`.
+         * @param desiredStatus The desired status for the resource. Valid values: `STOPPING`, `STARTING`, `RESTART`.
          * 
          * @return builder
          * 

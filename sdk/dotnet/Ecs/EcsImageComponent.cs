@@ -64,13 +64,13 @@ namespace Pulumi.AliCloud.Ecs
     public partial class EcsImageComponent : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The component type. Supports mirrored build components and test components.
+        /// The component type. Supports mirrored build components and test components. Valid values: `Build`, `Test`.
         /// 
         /// Value range:
         /// - Build
         /// - Test
         /// 
-        /// Default value: Build.
+        /// Default value: `Build`.
         /// 
         /// &gt; **NOTE:**  Build components can only be used in build templates and test components can only be used in test templates.
         /// </summary>
@@ -80,7 +80,7 @@ namespace Pulumi.AliCloud.Ecs
         /// <summary>
         /// The component version number, which is used in conjunction with the component name, is in the format of major.minor.patch and is a non-negative integer.
         /// 
-        /// Default value:(x +1).0.0, where x is the maximum major version of the current component.
+        /// The default value is `(x+1).0.0`, where x is the maximum major version of the current component.
         /// </summary>
         [Output("componentVersion")]
         public Output<string> ComponentVersion { get; private set; } = null!;
@@ -92,7 +92,7 @@ namespace Pulumi.AliCloud.Ecs
         public Output<string> Content { get; private set; } = null!;
 
         /// <summary>
-        /// Component creation time.
+        /// (String) Component creation time.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -106,7 +106,7 @@ namespace Pulumi.AliCloud.Ecs
         /// <summary>
         /// The component name. It must be 2 to 128 characters in length and start with an uppercase letter or a Chinese character. It cannot start with http:// or https. Can contain Chinese, English, numbers, half-length colons (:), underscores (_), half-length periods (.), or dashes (-).
         /// 
-        /// &gt; **NOTE:**  When 'Name' is not set, the 'ImageComponentId' return value is used by default.
+        /// &gt; **NOTE:**  When `Name` is not set, the `ImageComponentId` return value is used by default.
         /// </summary>
         [Output("imageComponentName")]
         public Output<string> ImageComponentName { get; private set; } = null!;
@@ -118,13 +118,13 @@ namespace Pulumi.AliCloud.Ecs
         public Output<string> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The operating system supported by the component.
+        /// The operating system supported by the component. Valid values: `Linux`, `Windows`.
         /// 
         /// Value range:
         /// - Linux
         /// - Windows
         /// 
-        /// Default value: Linux.
+        /// Default value: `Linux`.
         /// </summary>
         [Output("systemType")]
         public Output<string> SystemType { get; private set; } = null!;
@@ -182,13 +182,13 @@ namespace Pulumi.AliCloud.Ecs
     public sealed class EcsImageComponentArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The component type. Supports mirrored build components and test components.
+        /// The component type. Supports mirrored build components and test components. Valid values: `Build`, `Test`.
         /// 
         /// Value range:
         /// - Build
         /// - Test
         /// 
-        /// Default value: Build.
+        /// Default value: `Build`.
         /// 
         /// &gt; **NOTE:**  Build components can only be used in build templates and test components can only be used in test templates.
         /// </summary>
@@ -198,7 +198,7 @@ namespace Pulumi.AliCloud.Ecs
         /// <summary>
         /// The component version number, which is used in conjunction with the component name, is in the format of major.minor.patch and is a non-negative integer.
         /// 
-        /// Default value:(x +1).0.0, where x is the maximum major version of the current component.
+        /// The default value is `(x+1).0.0`, where x is the maximum major version of the current component.
         /// </summary>
         [Input("componentVersion")]
         public Input<string>? ComponentVersion { get; set; }
@@ -218,7 +218,7 @@ namespace Pulumi.AliCloud.Ecs
         /// <summary>
         /// The component name. It must be 2 to 128 characters in length and start with an uppercase letter or a Chinese character. It cannot start with http:// or https. Can contain Chinese, English, numbers, half-length colons (:), underscores (_), half-length periods (.), or dashes (-).
         /// 
-        /// &gt; **NOTE:**  When 'Name' is not set, the 'ImageComponentId' return value is used by default.
+        /// &gt; **NOTE:**  When `Name` is not set, the `ImageComponentId` return value is used by default.
         /// </summary>
         [Input("imageComponentName")]
         public Input<string>? ImageComponentName { get; set; }
@@ -230,13 +230,13 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The operating system supported by the component.
+        /// The operating system supported by the component. Valid values: `Linux`, `Windows`.
         /// 
         /// Value range:
         /// - Linux
         /// - Windows
         /// 
-        /// Default value: Linux.
+        /// Default value: `Linux`.
         /// </summary>
         [Input("systemType")]
         public Input<string>? SystemType { get; set; }
@@ -262,13 +262,13 @@ namespace Pulumi.AliCloud.Ecs
     public sealed class EcsImageComponentState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The component type. Supports mirrored build components and test components.
+        /// The component type. Supports mirrored build components and test components. Valid values: `Build`, `Test`.
         /// 
         /// Value range:
         /// - Build
         /// - Test
         /// 
-        /// Default value: Build.
+        /// Default value: `Build`.
         /// 
         /// &gt; **NOTE:**  Build components can only be used in build templates and test components can only be used in test templates.
         /// </summary>
@@ -278,7 +278,7 @@ namespace Pulumi.AliCloud.Ecs
         /// <summary>
         /// The component version number, which is used in conjunction with the component name, is in the format of major.minor.patch and is a non-negative integer.
         /// 
-        /// Default value:(x +1).0.0, where x is the maximum major version of the current component.
+        /// The default value is `(x+1).0.0`, where x is the maximum major version of the current component.
         /// </summary>
         [Input("componentVersion")]
         public Input<string>? ComponentVersion { get; set; }
@@ -290,7 +290,7 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? Content { get; set; }
 
         /// <summary>
-        /// Component creation time.
+        /// (String) Component creation time.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -304,7 +304,7 @@ namespace Pulumi.AliCloud.Ecs
         /// <summary>
         /// The component name. It must be 2 to 128 characters in length and start with an uppercase letter or a Chinese character. It cannot start with http:// or https. Can contain Chinese, English, numbers, half-length colons (:), underscores (_), half-length periods (.), or dashes (-).
         /// 
-        /// &gt; **NOTE:**  When 'Name' is not set, the 'ImageComponentId' return value is used by default.
+        /// &gt; **NOTE:**  When `Name` is not set, the `ImageComponentId` return value is used by default.
         /// </summary>
         [Input("imageComponentName")]
         public Input<string>? ImageComponentName { get; set; }
@@ -316,13 +316,13 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The operating system supported by the component.
+        /// The operating system supported by the component. Valid values: `Linux`, `Windows`.
         /// 
         /// Value range:
         /// - Linux
         /// - Windows
         /// 
-        /// Default value: Linux.
+        /// Default value: `Linux`.
         /// </summary>
         [Input("systemType")]
         public Input<string>? SystemType { get; set; }

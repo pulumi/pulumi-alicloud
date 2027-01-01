@@ -14,7 +14,7 @@ import java.util.Objects;
 @CustomType
 public final class GetChainsChainChainConfigNode {
     /**
-     * @return Whether to enable the delivery chain node. Valid values: `true`, `false`.
+     * @return (Bool) Whether to enable the delivery chain node. Valid values: `true`, `false`.
      * 
      */
     private Boolean enable;
@@ -24,14 +24,14 @@ public final class GetChainsChainChainConfigNode {
      */
     private List<GetChainsChainChainConfigNodeNodeConfig> nodeConfigs;
     /**
-     * @return The name of delivery chain node.
+     * @return (String) The name of delivery chain node.
      * 
      */
     private String nodeName;
 
     private GetChainsChainChainConfigNode() {}
     /**
-     * @return Whether to enable the delivery chain node. Valid values: `true`, `false`.
+     * @return (Bool) Whether to enable the delivery chain node. Valid values: `true`, `false`.
      * 
      */
     public Boolean enable() {
@@ -45,7 +45,7 @@ public final class GetChainsChainChainConfigNode {
         return this.nodeConfigs;
     }
     /**
-     * @return The name of delivery chain node.
+     * @return (String) The name of delivery chain node.
      * 
      */
     public String nodeName() {

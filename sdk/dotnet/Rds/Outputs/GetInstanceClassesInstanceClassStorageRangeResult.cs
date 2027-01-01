@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Rds.Outputs
     public sealed class GetInstanceClassesInstanceClassStorageRangeResult
     {
         /// <summary>
-        /// DB Instance available storage max value.
+        /// (String) DB Instance available storage max value.
         /// </summary>
         public readonly string Max;
         /// <summary>
-        /// DB Instance available storage min value.
+        /// (String) DB Instance available storage min value.
         /// </summary>
         public readonly string Min;
         /// <summary>
-        /// DB Instance available storage increase step.
+        /// (String) DB Instance available storage increase step.
         /// </summary>
         public readonly string Step;
 

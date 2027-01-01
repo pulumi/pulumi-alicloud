@@ -81,11 +81,11 @@ type BucketDataRedundancyTransition struct {
 
 	// Storage space name.
 	Bucket pulumi.StringOutput `pulumi:"bucket"`
-	// Stores the creation time of the redundant transformation task.
+	// (String) Stores the creation time of the redundant transformation task.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
-	// Stores the state of the redundant translation task. The values are as follows:  Queueing: in the queue.  Processing: In progress.  Finished: Finished.
+	// (String) Stores the state of the redundant translation task. The values are as follows:  Queueing: in the queue.  Processing: In progress.  Finished: Finished.
 	Status pulumi.StringOutput `pulumi:"status"`
-	// Unique identification of the storage redundancy conversion task.
+	// (String) Unique identification of the storage redundancy conversion task.
 	TaskId pulumi.StringOutput `pulumi:"taskId"`
 }
 
@@ -124,22 +124,22 @@ func GetBucketDataRedundancyTransition(ctx *pulumi.Context,
 type bucketDataRedundancyTransitionState struct {
 	// Storage space name.
 	Bucket *string `pulumi:"bucket"`
-	// Stores the creation time of the redundant transformation task.
+	// (String) Stores the creation time of the redundant transformation task.
 	CreateTime *string `pulumi:"createTime"`
-	// Stores the state of the redundant translation task. The values are as follows:  Queueing: in the queue.  Processing: In progress.  Finished: Finished.
+	// (String) Stores the state of the redundant translation task. The values are as follows:  Queueing: in the queue.  Processing: In progress.  Finished: Finished.
 	Status *string `pulumi:"status"`
-	// Unique identification of the storage redundancy conversion task.
+	// (String) Unique identification of the storage redundancy conversion task.
 	TaskId *string `pulumi:"taskId"`
 }
 
 type BucketDataRedundancyTransitionState struct {
 	// Storage space name.
 	Bucket pulumi.StringPtrInput
-	// Stores the creation time of the redundant transformation task.
+	// (String) Stores the creation time of the redundant transformation task.
 	CreateTime pulumi.StringPtrInput
-	// Stores the state of the redundant translation task. The values are as follows:  Queueing: in the queue.  Processing: In progress.  Finished: Finished.
+	// (String) Stores the state of the redundant translation task. The values are as follows:  Queueing: in the queue.  Processing: In progress.  Finished: Finished.
 	Status pulumi.StringPtrInput
-	// Unique identification of the storage redundancy conversion task.
+	// (String) Unique identification of the storage redundancy conversion task.
 	TaskId pulumi.StringPtrInput
 }
 
@@ -256,17 +256,17 @@ func (o BucketDataRedundancyTransitionOutput) Bucket() pulumi.StringOutput {
 	return o.ApplyT(func(v *BucketDataRedundancyTransition) pulumi.StringOutput { return v.Bucket }).(pulumi.StringOutput)
 }
 
-// Stores the creation time of the redundant transformation task.
+// (String) Stores the creation time of the redundant transformation task.
 func (o BucketDataRedundancyTransitionOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *BucketDataRedundancyTransition) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// Stores the state of the redundant translation task. The values are as follows:  Queueing: in the queue.  Processing: In progress.  Finished: Finished.
+// (String) Stores the state of the redundant translation task. The values are as follows:  Queueing: in the queue.  Processing: In progress.  Finished: Finished.
 func (o BucketDataRedundancyTransitionOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *BucketDataRedundancyTransition) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
 
-// Unique identification of the storage redundancy conversion task.
+// (String) Unique identification of the storage redundancy conversion task.
 func (o BucketDataRedundancyTransitionOutput) TaskId() pulumi.StringOutput {
 	return o.ApplyT(func(v *BucketDataRedundancyTransition) pulumi.StringOutput { return v.TaskId }).(pulumi.StringOutput)
 }

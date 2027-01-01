@@ -57,7 +57,7 @@ class GetCacheReserveInstancesResult:
     @pulumi.getter(name="cacheReserveInstanceId")
     def cache_reserve_instance_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the Cache Reserve Instance.
+        (String) The ID of the Cache Reserve Instance.
         """
         return pulumi.get(self, "cache_reserve_instance_id")
 
@@ -78,7 +78,7 @@ class GetCacheReserveInstancesResult:
     @pulumi.getter
     def instances(self) -> Sequence['outputs.GetCacheReserveInstancesInstanceResult']:
         """
-        A list of Cache Reserve Instances. Each element contains the following attributes:
+        A list of Cache Reserve Instances.
         """
         return pulumi.get(self, "instances")
 
@@ -101,7 +101,7 @@ class GetCacheReserveInstancesResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the instance.
+        (String) The status of the instance.
         """
         return pulumi.get(self, "status")
 

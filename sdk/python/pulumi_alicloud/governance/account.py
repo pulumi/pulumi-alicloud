@@ -213,7 +213,7 @@ class _AccountState:
                
                If the registration application is applied to an existing account, this parameter does not need to be filled in.
         :param pulumi.Input[_builtins.int] payer_account_id: The ID of the billing account. If you leave this parameter empty, the current account is used as the billing account.
-        :param pulumi.Input[_builtins.str] status: Account registration status. Value:
+        :param pulumi.Input[_builtins.str] status: (String) Account registration status. Value:
         """
         if account_id is not None:
             pulumi.set(__self__, "account_id", account_id)
@@ -346,7 +346,7 @@ class _AccountState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Account registration status. Value:
+        (String) Account registration status. Value:
         """
         return pulumi.get(self, "status")
 
@@ -590,7 +590,7 @@ class Account(pulumi.CustomResource):
                
                If the registration application is applied to an existing account, this parameter does not need to be filled in.
         :param pulumi.Input[_builtins.int] payer_account_id: The ID of the billing account. If you leave this parameter empty, the current account is used as the billing account.
-        :param pulumi.Input[_builtins.str] status: Account registration status. Value:
+        :param pulumi.Input[_builtins.str] status: (String) Account registration status. Value:
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -711,7 +711,7 @@ class Account(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Account registration status. Value:
+        (String) Account registration status. Value:
         """
         return pulumi.get(self, "status")
 

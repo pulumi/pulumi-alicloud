@@ -16,6 +16,8 @@ from .. import _utilities
 from . import outputs
 
 __all__ = [
+    'RouterExpressConnectRouterDisabledRouteEntry',
+    'RouterExpressConnectRouterGrantedInstance',
     'RouterExpressConnectRouterRegion',
     'GetAccessPointsPointResult',
     'GetAccessPointsPointAccessPointFeatureModelResult',
@@ -25,6 +27,7 @@ __all__ = [
     'GetRouterGrantAssociationsAssociationResult',
     'GetRouterInterfacesFilterResult',
     'GetRouterInterfacesInterfaceResult',
+    'GetRouterRouteMapAssociationsAssociationResult',
     'GetRouterTrAssociationsAssociationResult',
     'GetRouterVbrChildInstancesInstanceResult',
     'GetRouterVpcAssociationsAssociationResult',
@@ -33,6 +36,134 @@ __all__ = [
     'GetVirtualBorderRoutersRouterResult',
     'GetVirtualPhysicalConnectionsConnectionResult',
 ]
+
+@pulumi.output_type
+class RouterExpressConnectRouterDisabledRouteEntry(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "destinationCidrBlock":
+            suggest = "destination_cidr_block"
+        elif key == "nexthopInstanceId":
+            suggest = "nexthop_instance_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in RouterExpressConnectRouterDisabledRouteEntry. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        RouterExpressConnectRouterDisabledRouteEntry.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        RouterExpressConnectRouterDisabledRouteEntry.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 destination_cidr_block: Optional[_builtins.str] = None,
+                 nexthop_instance_id: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str destination_cidr_block: (Computed, String, Available since v2.3.0) The destination CIDR block of the disabled route entry.
+        :param _builtins.str nexthop_instance_id: (Computed, String, Available since v2.3.0) The ID of the next hop instance of the disabled route entry.
+        """
+        if destination_cidr_block is not None:
+            pulumi.set(__self__, "destination_cidr_block", destination_cidr_block)
+        if nexthop_instance_id is not None:
+            pulumi.set(__self__, "nexthop_instance_id", nexthop_instance_id)
+
+    @_builtins.property
+    @pulumi.getter(name="destinationCidrBlock")
+    def destination_cidr_block(self) -> Optional[_builtins.str]:
+        """
+        (Computed, String, Available since v2.3.0) The destination CIDR block of the disabled route entry.
+        """
+        return pulumi.get(self, "destination_cidr_block")
+
+    @_builtins.property
+    @pulumi.getter(name="nexthopInstanceId")
+    def nexthop_instance_id(self) -> Optional[_builtins.str]:
+        """
+        (Computed, String, Available since v2.3.0) The ID of the next hop instance of the disabled route entry.
+        """
+        return pulumi.get(self, "nexthop_instance_id")
+
+
+@pulumi.output_type
+class RouterExpressConnectRouterGrantedInstance(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "nodeId":
+            suggest = "node_id"
+        elif key == "nodeOwnerUid":
+            suggest = "node_owner_uid"
+        elif key == "nodeRegionId":
+            suggest = "node_region_id"
+        elif key == "nodeType":
+            suggest = "node_type"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in RouterExpressConnectRouterGrantedInstance. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        RouterExpressConnectRouterGrantedInstance.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        RouterExpressConnectRouterGrantedInstance.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 node_id: Optional[_builtins.str] = None,
+                 node_owner_uid: Optional[_builtins.str] = None,
+                 node_region_id: Optional[_builtins.str] = None,
+                 node_type: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str node_id: (Computed, String, Available since v2.3.0) The ID of the granted network instance, for example `vpc-xxx` or `vbr-xxx`.
+        :param _builtins.str node_owner_uid: (Computed, String, Available since v2.3.0) The ID of the Alibaba Cloud account that owns the granted network instance.
+        :param _builtins.str node_region_id: (Computed, String, Available since v2.3.0) The region ID of the granted network instance.
+        :param _builtins.str node_type: (Computed, String, Available since v2.3.0) The type of the granted network instance. Valid values: `VPC`, `VBR`.
+        """
+        if node_id is not None:
+            pulumi.set(__self__, "node_id", node_id)
+        if node_owner_uid is not None:
+            pulumi.set(__self__, "node_owner_uid", node_owner_uid)
+        if node_region_id is not None:
+            pulumi.set(__self__, "node_region_id", node_region_id)
+        if node_type is not None:
+            pulumi.set(__self__, "node_type", node_type)
+
+    @_builtins.property
+    @pulumi.getter(name="nodeId")
+    def node_id(self) -> Optional[_builtins.str]:
+        """
+        (Computed, String, Available since v2.3.0) The ID of the granted network instance, for example `vpc-xxx` or `vbr-xxx`.
+        """
+        return pulumi.get(self, "node_id")
+
+    @_builtins.property
+    @pulumi.getter(name="nodeOwnerUid")
+    def node_owner_uid(self) -> Optional[_builtins.str]:
+        """
+        (Computed, String, Available since v2.3.0) The ID of the Alibaba Cloud account that owns the granted network instance.
+        """
+        return pulumi.get(self, "node_owner_uid")
+
+    @_builtins.property
+    @pulumi.getter(name="nodeRegionId")
+    def node_region_id(self) -> Optional[_builtins.str]:
+        """
+        (Computed, String, Available since v2.3.0) The region ID of the granted network instance.
+        """
+        return pulumi.get(self, "node_region_id")
+
+    @_builtins.property
+    @pulumi.getter(name="nodeType")
+    def node_type(self) -> Optional[_builtins.str]:
+        """
+        (Computed, String, Available since v2.3.0) The type of the granted network instance. Valid values: `VPC`, `VBR`.
+        """
+        return pulumi.get(self, "node_type")
+
 
 @pulumi.output_type
 class RouterExpressConnectRouterRegion(dict):
@@ -60,7 +191,7 @@ class RouterExpressConnectRouterRegion(dict):
                  transit_mode: Optional[_builtins.str] = None):
         """
         :param _builtins.str region_id: Representative region ID.
-        :param _builtins.str transit_mode: Represents the forwarding mode of the current region.
+        :param _builtins.str transit_mode: Represents the forwarding mode of the current region. Valid values: `NearBy`, `ECMP`.
         """
         if region_id is not None:
             pulumi.set(__self__, "region_id", region_id)
@@ -79,7 +210,7 @@ class RouterExpressConnectRouterRegion(dict):
     @pulumi.getter(name="transitMode")
     def transit_mode(self) -> Optional[_builtins.str]:
         """
-        Represents the forwarding mode of the current region.
+        Represents the forwarding mode of the current region. Valid values: `NearBy`, `ECMP`.
         """
         return pulumi.get(self, "transit_mode")
 
@@ -99,15 +230,15 @@ class GetAccessPointsPointResult(dict):
                  type: _builtins.str):
         """
         :param Sequence['GetAccessPointsPointAccessPointFeatureModelArgs'] access_point_feature_models: Query to the Access Point Feature Model.
-        :param _builtins.str access_point_id: The Access Point ID.
-        :param _builtins.str access_point_name: Access Point Name.
-        :param _builtins.str attached_region_no: The Access Point Is Located an ID.
-        :param _builtins.str description: The Access Point Description.
-        :param _builtins.str host_operator: The Access Point Belongs to the Operator.
-        :param _builtins.str id: The ID of the Access Point.
-        :param _builtins.str location: The Location of the Access Point.
-        :param _builtins.str status: The Physical Connection to Which the Access Point State.
-        :param _builtins.str type: The Physical Connection to Which the Network Type.
+        :param _builtins.str access_point_id: (String) The Access Point ID.
+        :param _builtins.str access_point_name: (String) Access Point Name.
+        :param _builtins.str attached_region_no: (String) The Access Point Is Located an ID.
+        :param _builtins.str description: (String) The Access Point Description.
+        :param _builtins.str host_operator: (String) The Access Point Belongs to the Operator.
+        :param _builtins.str id: (String) The ID of the Access Point.
+        :param _builtins.str location: (String) The Location of the Access Point.
+        :param _builtins.str status: The Physical Connection to Which the Access Point State. Valid values: `disabled`, `full`, `hot`, `recommended`.
+        :param _builtins.str type: (String) The Physical Connection to Which the Network Type.
         """
         pulumi.set(__self__, "access_point_feature_models", access_point_feature_models)
         pulumi.set(__self__, "access_point_id", access_point_id)
@@ -132,7 +263,7 @@ class GetAccessPointsPointResult(dict):
     @pulumi.getter(name="accessPointId")
     def access_point_id(self) -> _builtins.str:
         """
-        The Access Point ID.
+        (String) The Access Point ID.
         """
         return pulumi.get(self, "access_point_id")
 
@@ -140,7 +271,7 @@ class GetAccessPointsPointResult(dict):
     @pulumi.getter(name="accessPointName")
     def access_point_name(self) -> _builtins.str:
         """
-        Access Point Name.
+        (String) Access Point Name.
         """
         return pulumi.get(self, "access_point_name")
 
@@ -148,7 +279,7 @@ class GetAccessPointsPointResult(dict):
     @pulumi.getter(name="attachedRegionNo")
     def attached_region_no(self) -> _builtins.str:
         """
-        The Access Point Is Located an ID.
+        (String) The Access Point Is Located an ID.
         """
         return pulumi.get(self, "attached_region_no")
 
@@ -156,7 +287,7 @@ class GetAccessPointsPointResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The Access Point Description.
+        (String) The Access Point Description.
         """
         return pulumi.get(self, "description")
 
@@ -164,7 +295,7 @@ class GetAccessPointsPointResult(dict):
     @pulumi.getter(name="hostOperator")
     def host_operator(self) -> _builtins.str:
         """
-        The Access Point Belongs to the Operator.
+        (String) The Access Point Belongs to the Operator.
         """
         return pulumi.get(self, "host_operator")
 
@@ -172,7 +303,7 @@ class GetAccessPointsPointResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Access Point.
+        (String) The ID of the Access Point.
         """
         return pulumi.get(self, "id")
 
@@ -180,7 +311,7 @@ class GetAccessPointsPointResult(dict):
     @pulumi.getter
     def location(self) -> _builtins.str:
         """
-        The Location of the Access Point.
+        (String) The Location of the Access Point.
         """
         return pulumi.get(self, "location")
 
@@ -188,7 +319,7 @@ class GetAccessPointsPointResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The Physical Connection to Which the Access Point State.
+        The Physical Connection to Which the Access Point State. Valid values: `disabled`, `full`, `hot`, `recommended`.
         """
         return pulumi.get(self, "status")
 
@@ -196,7 +327,7 @@ class GetAccessPointsPointResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The Physical Connection to Which the Network Type.
+        (String) The Physical Connection to Which the Network Type.
         """
         return pulumi.get(self, "type")
 
@@ -207,8 +338,8 @@ class GetAccessPointsPointAccessPointFeatureModelResult(dict):
                  feature_key: _builtins.str,
                  feature_value: _builtins.str):
         """
-        :param _builtins.str feature_key: The Access Point Properties.
-        :param _builtins.str feature_value: The Access Point Characteristic Value.
+        :param _builtins.str feature_key: (String) The Access Point Properties.
+        :param _builtins.str feature_value: (String) The Access Point Characteristic Value.
         """
         pulumi.set(__self__, "feature_key", feature_key)
         pulumi.set(__self__, "feature_value", feature_value)
@@ -217,7 +348,7 @@ class GetAccessPointsPointAccessPointFeatureModelResult(dict):
     @pulumi.getter(name="featureKey")
     def feature_key(self) -> _builtins.str:
         """
-        The Access Point Properties.
+        (String) The Access Point Properties.
         """
         return pulumi.get(self, "feature_key")
 
@@ -225,7 +356,7 @@ class GetAccessPointsPointAccessPointFeatureModelResult(dict):
     @pulumi.getter(name="featureValue")
     def feature_value(self) -> _builtins.str:
         """
-        The Access Point Characteristic Value.
+        (String) The Access Point Characteristic Value.
         """
         return pulumi.get(self, "feature_value")
 
@@ -238,10 +369,10 @@ class GetGrantRuleToCensCenResult(dict):
                  create_time: _builtins.str,
                  id: _builtins.str):
         """
-        :param _builtins.str cen_id: The ID of the authorized CEN instance.
-        :param _builtins.int cen_owner_id: The user ID (UID) of the Alibaba Cloud account to which the CEN instance belongs.
-        :param _builtins.str create_time: The time when the instance was created.
-        :param _builtins.str id: The ID of the Grant Rule To Cen. It formats as `<cen_id>:<cen_owner_id>:<instance_id>`.
+        :param _builtins.str cen_id: (String) The ID of the authorized CEN instance.
+        :param _builtins.int cen_owner_id: (Int) The user ID (UID) of the Alibaba Cloud account to which the CEN instance belongs.
+        :param _builtins.str create_time: (String) The time when the instance was created.
+        :param _builtins.str id: (String) The ID of the Grant Rule To Cen. It formats as `<cen_id>:<cen_owner_id>:<instance_id>`.
         """
         pulumi.set(__self__, "cen_id", cen_id)
         pulumi.set(__self__, "cen_owner_id", cen_owner_id)
@@ -252,7 +383,7 @@ class GetGrantRuleToCensCenResult(dict):
     @pulumi.getter(name="cenId")
     def cen_id(self) -> _builtins.str:
         """
-        The ID of the authorized CEN instance.
+        (String) The ID of the authorized CEN instance.
         """
         return pulumi.get(self, "cen_id")
 
@@ -260,7 +391,7 @@ class GetGrantRuleToCensCenResult(dict):
     @pulumi.getter(name="cenOwnerId")
     def cen_owner_id(self) -> _builtins.int:
         """
-        The user ID (UID) of the Alibaba Cloud account to which the CEN instance belongs.
+        (Int) The user ID (UID) of the Alibaba Cloud account to which the CEN instance belongs.
         """
         return pulumi.get(self, "cen_owner_id")
 
@@ -268,7 +399,7 @@ class GetGrantRuleToCensCenResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The time when the instance was created.
+        (String) The time when the instance was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -276,7 +407,7 @@ class GetGrantRuleToCensCenResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Grant Rule To Cen. It formats as `<cen_id>:<cen_owner_id>:<instance_id>`.
+        (String) The ID of the Grant Rule To Cen. It formats as `<cen_id>:<cen_owner_id>:<instance_id>`.
         """
         return pulumi.get(self, "id")
 
@@ -311,32 +442,32 @@ class GetPhysicalConnectionsConnectionResult(dict):
                  status: _builtins.str,
                  type: _builtins.str):
         """
-        :param _builtins.str access_point_id: The Physical Leased Line Access Point ID.
-        :param _builtins.str ad_location: To Connect a Device Physical Location.
-        :param _builtins.str bandwidth: On the Bandwidth of the ECC Service and Physical Connection.
-        :param _builtins.str business_status: The Physical Connection to Which the Payment Status: Normal, financiallocked, securitylocked.
-        :param _builtins.str circuit_code: Operators for Physical Connection Circuit Provided Coding.
-        :param _builtins.str create_time: The Representative of the Creation Time Resources Attribute Field.
-        :param _builtins.str description: The Physical Connection to Which the Description.
-        :param _builtins.str enabled_time: The Physical Connection to Which the Activation Time.
-        :param _builtins.str end_time: The Expiration Time.
-        :param _builtins.str has_reservation_data: HasReservationData.
-        :param _builtins.str id: The ID of the Physical Connection.
-        :param _builtins.str line_operator: Provides Access to the Physical Line Operator Value CT: China Telecom, CU: China Unicom, CM: china Mobile, CO: Other Chinese, Equinix:Equinix, Other: Other Overseas.
-        :param _builtins.str loa_status: Loa State.
-        :param _builtins.str payment_type: on Behalf of the Pay-as-You-Type of Resource Attribute Field.
-        :param _builtins.str peer_location: and an on-Premises Data Center Location.
-        :param _builtins.str physical_connection_id: on Behalf of the Resource Level Id of the Resources Property Fields.
-        :param _builtins.str physical_connection_name: on Behalf of the Resource Name of the Resources-Attribute Field.
-        :param _builtins.str port_number: To Connect a Device Port: The Port Number of.
-        :param _builtins.str port_type: The Physical Leased Line Access Port Type Value 100Base-T: Fast Electrical Ports, 1000Base-T (the Default): gigabit Electrical Ports, 1000Base-LX: Gigabit Singlemode Optical Ports (10Km), 10GBase-T: Gigabit Electrical Port, 10GBase-LR: Gigabit Singlemode Optical Ports (10Km).
-        :param _builtins.str redundant_physical_connection_id: Redundant Physical Connection to Which the ID.
-        :param _builtins.str reservation_active_time: The Renewal of the Entry into Force of the Time.
-        :param _builtins.str reservation_internet_charge_type: Renewal Type.
-        :param _builtins.str reservation_order_type: Renewal Order Type.
-        :param _builtins.str spec: The Physical Connection to Which the Specifications.
-        :param _builtins.str status: Resources on Behalf of a State of the Resource Attribute Field.
-        :param _builtins.str type: Physical Private Line of Type. Default Value: VPC.
+        :param _builtins.str access_point_id: (String) The Physical Leased Line Access Point ID.
+        :param _builtins.str ad_location: (String) To Connect a Device Physical Location.
+        :param _builtins.str bandwidth: (String) On the Bandwidth of the ECC Service and Physical Connection.
+        :param _builtins.str business_status: (String) The Physical Connection to Which the Payment Status: Normal, financiallocked, securitylocked.
+        :param _builtins.str circuit_code: (String) Operators for Physical Connection Circuit Provided Coding.
+        :param _builtins.str create_time: (String) The Representative of the Creation Time Resources Attribute Field.
+        :param _builtins.str description: (String) The Physical Connection to Which the Description.
+        :param _builtins.str enabled_time: (String) The Physical Connection to Which the Activation Time.
+        :param _builtins.str end_time: (String) The Expiration Time.
+        :param _builtins.str has_reservation_data: (String) HasReservationData.
+        :param _builtins.str id: (String) The ID of the Physical Connection.
+        :param _builtins.str line_operator: (String) Provides Access to the Physical Line Operator Value CT: China Telecom, CU: China Unicom, CM: china Mobile, CO: Other Chinese, Equinix:Equinix, Other: Other Overseas.
+        :param _builtins.str loa_status: (String) Loa State.
+        :param _builtins.str payment_type: (String) on Behalf of the Pay-as-You-Type of Resource Attribute Field.
+        :param _builtins.str peer_location: (String) and an on-Premises Data Center Location.
+        :param _builtins.str physical_connection_id: (String) on Behalf of the Resource Level Id of the Resources Property Fields.
+        :param _builtins.str physical_connection_name: (String) on Behalf of the Resource Name of the Resources-Attribute Field.
+        :param _builtins.str port_number: (String) To Connect a Device Port: The Port Number of.
+        :param _builtins.str port_type: (String) The Physical Leased Line Access Port Type Value 100Base-T: Fast Electrical Ports, 1000Base-T (the Default): gigabit Electrical Ports, 1000Base-LX: Gigabit Singlemode Optical Ports (10Km), 10GBase-T: Gigabit Electrical Port, 10GBase-LR: Gigabit Singlemode Optical Ports (10Km).
+        :param _builtins.str redundant_physical_connection_id: (String) Redundant Physical Connection to Which the ID.
+        :param _builtins.str reservation_active_time: (String) The Renewal of the Entry into Force of the Time.
+        :param _builtins.str reservation_internet_charge_type: (String) Renewal Type.
+        :param _builtins.str reservation_order_type: (String) Renewal Order Type.
+        :param _builtins.str spec: (String) The Physical Connection to Which the Specifications.
+        :param _builtins.str status: Resources on Behalf of a State of the Resource Attribute Field. Valid values: `Allocated`, `Allocating`, `Allocation Failed`, `Approved`, `Canceled`, `Confirmed`, `Enabled`, `Initial`, `Rejected`, `Terminated`.
+        :param _builtins.str type: (String) Physical Private Line of Type. Default Value: `VPC`.
         """
         pulumi.set(__self__, "access_point_id", access_point_id)
         pulumi.set(__self__, "ad_location", ad_location)
@@ -369,7 +500,7 @@ class GetPhysicalConnectionsConnectionResult(dict):
     @pulumi.getter(name="accessPointId")
     def access_point_id(self) -> _builtins.str:
         """
-        The Physical Leased Line Access Point ID.
+        (String) The Physical Leased Line Access Point ID.
         """
         return pulumi.get(self, "access_point_id")
 
@@ -377,7 +508,7 @@ class GetPhysicalConnectionsConnectionResult(dict):
     @pulumi.getter(name="adLocation")
     def ad_location(self) -> _builtins.str:
         """
-        To Connect a Device Physical Location.
+        (String) To Connect a Device Physical Location.
         """
         return pulumi.get(self, "ad_location")
 
@@ -385,7 +516,7 @@ class GetPhysicalConnectionsConnectionResult(dict):
     @pulumi.getter
     def bandwidth(self) -> _builtins.str:
         """
-        On the Bandwidth of the ECC Service and Physical Connection.
+        (String) On the Bandwidth of the ECC Service and Physical Connection.
         """
         return pulumi.get(self, "bandwidth")
 
@@ -393,7 +524,7 @@ class GetPhysicalConnectionsConnectionResult(dict):
     @pulumi.getter(name="businessStatus")
     def business_status(self) -> _builtins.str:
         """
-        The Physical Connection to Which the Payment Status: Normal, financiallocked, securitylocked.
+        (String) The Physical Connection to Which the Payment Status: Normal, financiallocked, securitylocked.
         """
         return pulumi.get(self, "business_status")
 
@@ -401,7 +532,7 @@ class GetPhysicalConnectionsConnectionResult(dict):
     @pulumi.getter(name="circuitCode")
     def circuit_code(self) -> _builtins.str:
         """
-        Operators for Physical Connection Circuit Provided Coding.
+        (String) Operators for Physical Connection Circuit Provided Coding.
         """
         return pulumi.get(self, "circuit_code")
 
@@ -409,7 +540,7 @@ class GetPhysicalConnectionsConnectionResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The Representative of the Creation Time Resources Attribute Field.
+        (String) The Representative of the Creation Time Resources Attribute Field.
         """
         return pulumi.get(self, "create_time")
 
@@ -417,7 +548,7 @@ class GetPhysicalConnectionsConnectionResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The Physical Connection to Which the Description.
+        (String) The Physical Connection to Which the Description.
         """
         return pulumi.get(self, "description")
 
@@ -425,7 +556,7 @@ class GetPhysicalConnectionsConnectionResult(dict):
     @pulumi.getter(name="enabledTime")
     def enabled_time(self) -> _builtins.str:
         """
-        The Physical Connection to Which the Activation Time.
+        (String) The Physical Connection to Which the Activation Time.
         """
         return pulumi.get(self, "enabled_time")
 
@@ -433,7 +564,7 @@ class GetPhysicalConnectionsConnectionResult(dict):
     @pulumi.getter(name="endTime")
     def end_time(self) -> _builtins.str:
         """
-        The Expiration Time.
+        (String) The Expiration Time.
         """
         return pulumi.get(self, "end_time")
 
@@ -441,7 +572,7 @@ class GetPhysicalConnectionsConnectionResult(dict):
     @pulumi.getter(name="hasReservationData")
     def has_reservation_data(self) -> _builtins.str:
         """
-        HasReservationData.
+        (String) HasReservationData.
         """
         return pulumi.get(self, "has_reservation_data")
 
@@ -449,7 +580,7 @@ class GetPhysicalConnectionsConnectionResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Physical Connection.
+        (String) The ID of the Physical Connection.
         """
         return pulumi.get(self, "id")
 
@@ -457,7 +588,7 @@ class GetPhysicalConnectionsConnectionResult(dict):
     @pulumi.getter(name="lineOperator")
     def line_operator(self) -> _builtins.str:
         """
-        Provides Access to the Physical Line Operator Value CT: China Telecom, CU: China Unicom, CM: china Mobile, CO: Other Chinese, Equinix:Equinix, Other: Other Overseas.
+        (String) Provides Access to the Physical Line Operator Value CT: China Telecom, CU: China Unicom, CM: china Mobile, CO: Other Chinese, Equinix:Equinix, Other: Other Overseas.
         """
         return pulumi.get(self, "line_operator")
 
@@ -465,7 +596,7 @@ class GetPhysicalConnectionsConnectionResult(dict):
     @pulumi.getter(name="loaStatus")
     def loa_status(self) -> _builtins.str:
         """
-        Loa State.
+        (String) Loa State.
         """
         return pulumi.get(self, "loa_status")
 
@@ -473,7 +604,7 @@ class GetPhysicalConnectionsConnectionResult(dict):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> _builtins.str:
         """
-        on Behalf of the Pay-as-You-Type of Resource Attribute Field.
+        (String) on Behalf of the Pay-as-You-Type of Resource Attribute Field.
         """
         return pulumi.get(self, "payment_type")
 
@@ -481,7 +612,7 @@ class GetPhysicalConnectionsConnectionResult(dict):
     @pulumi.getter(name="peerLocation")
     def peer_location(self) -> _builtins.str:
         """
-        and an on-Premises Data Center Location.
+        (String) and an on-Premises Data Center Location.
         """
         return pulumi.get(self, "peer_location")
 
@@ -489,7 +620,7 @@ class GetPhysicalConnectionsConnectionResult(dict):
     @pulumi.getter(name="physicalConnectionId")
     def physical_connection_id(self) -> _builtins.str:
         """
-        on Behalf of the Resource Level Id of the Resources Property Fields.
+        (String) on Behalf of the Resource Level Id of the Resources Property Fields.
         """
         return pulumi.get(self, "physical_connection_id")
 
@@ -497,7 +628,7 @@ class GetPhysicalConnectionsConnectionResult(dict):
     @pulumi.getter(name="physicalConnectionName")
     def physical_connection_name(self) -> _builtins.str:
         """
-        on Behalf of the Resource Name of the Resources-Attribute Field.
+        (String) on Behalf of the Resource Name of the Resources-Attribute Field.
         """
         return pulumi.get(self, "physical_connection_name")
 
@@ -505,7 +636,7 @@ class GetPhysicalConnectionsConnectionResult(dict):
     @pulumi.getter(name="portNumber")
     def port_number(self) -> _builtins.str:
         """
-        To Connect a Device Port: The Port Number of.
+        (String) To Connect a Device Port: The Port Number of.
         """
         return pulumi.get(self, "port_number")
 
@@ -513,7 +644,7 @@ class GetPhysicalConnectionsConnectionResult(dict):
     @pulumi.getter(name="portType")
     def port_type(self) -> _builtins.str:
         """
-        The Physical Leased Line Access Port Type Value 100Base-T: Fast Electrical Ports, 1000Base-T (the Default): gigabit Electrical Ports, 1000Base-LX: Gigabit Singlemode Optical Ports (10Km), 10GBase-T: Gigabit Electrical Port, 10GBase-LR: Gigabit Singlemode Optical Ports (10Km).
+        (String) The Physical Leased Line Access Port Type Value 100Base-T: Fast Electrical Ports, 1000Base-T (the Default): gigabit Electrical Ports, 1000Base-LX: Gigabit Singlemode Optical Ports (10Km), 10GBase-T: Gigabit Electrical Port, 10GBase-LR: Gigabit Singlemode Optical Ports (10Km).
         """
         return pulumi.get(self, "port_type")
 
@@ -521,7 +652,7 @@ class GetPhysicalConnectionsConnectionResult(dict):
     @pulumi.getter(name="redundantPhysicalConnectionId")
     def redundant_physical_connection_id(self) -> _builtins.str:
         """
-        Redundant Physical Connection to Which the ID.
+        (String) Redundant Physical Connection to Which the ID.
         """
         return pulumi.get(self, "redundant_physical_connection_id")
 
@@ -529,7 +660,7 @@ class GetPhysicalConnectionsConnectionResult(dict):
     @pulumi.getter(name="reservationActiveTime")
     def reservation_active_time(self) -> _builtins.str:
         """
-        The Renewal of the Entry into Force of the Time.
+        (String) The Renewal of the Entry into Force of the Time.
         """
         return pulumi.get(self, "reservation_active_time")
 
@@ -537,7 +668,7 @@ class GetPhysicalConnectionsConnectionResult(dict):
     @pulumi.getter(name="reservationInternetChargeType")
     def reservation_internet_charge_type(self) -> _builtins.str:
         """
-        Renewal Type.
+        (String) Renewal Type.
         """
         return pulumi.get(self, "reservation_internet_charge_type")
 
@@ -545,7 +676,7 @@ class GetPhysicalConnectionsConnectionResult(dict):
     @pulumi.getter(name="reservationOrderType")
     def reservation_order_type(self) -> _builtins.str:
         """
-        Renewal Order Type.
+        (String) Renewal Order Type.
         """
         return pulumi.get(self, "reservation_order_type")
 
@@ -553,7 +684,7 @@ class GetPhysicalConnectionsConnectionResult(dict):
     @pulumi.getter
     def spec(self) -> _builtins.str:
         """
-        The Physical Connection to Which the Specifications.
+        (String) The Physical Connection to Which the Specifications.
         """
         return pulumi.get(self, "spec")
 
@@ -561,7 +692,7 @@ class GetPhysicalConnectionsConnectionResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        Resources on Behalf of a State of the Resource Attribute Field.
+        Resources on Behalf of a State of the Resource Attribute Field. Valid values: `Allocated`, `Allocating`, `Allocation Failed`, `Approved`, `Canceled`, `Confirmed`, `Enabled`, `Initial`, `Rejected`, `Terminated`.
         """
         return pulumi.get(self, "status")
 
@@ -569,7 +700,7 @@ class GetPhysicalConnectionsConnectionResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        Physical Private Line of Type. Default Value: VPC.
+        (String) Physical Private Line of Type. Default Value: `VPC`.
         """
         return pulumi.get(self, "type")
 
@@ -590,15 +721,15 @@ class GetRouterExpressConnectRoutersRouterResult(dict):
                  status: _builtins.str,
                  tags: Mapping[str, _builtins.str]):
         """
-        :param _builtins.str alibaba_side_asn: The ASN of the ECR instance.
-        :param _builtins.str biz_status: The business status of the service instance.
-        :param _builtins.str create_time: The time when the ECR was created.
-        :param _builtins.str description: The description of the ECR instance.
+        :param _builtins.str alibaba_side_asn: (String) The ASN of the ECR instance.
+        :param _builtins.str biz_status: (String) The business status of the service instance.
+        :param _builtins.str create_time: (String) The time when the ECR was created.
+        :param _builtins.str description: (String) The description of the ECR instance.
         :param _builtins.str ecr_id: The ID of ECR.
         :param _builtins.str ecr_name: The name of ECR.
-        :param _builtins.str id: The ID of the Express Connect Router.
-        :param _builtins.str modify_time: The time when the ECR was modified.
-        :param _builtins.str owner_id: The ID of the Alibaba Cloud account to which the ECR belongs.
+        :param _builtins.str id: (String) The ID of the Express Connect Router.
+        :param _builtins.str modify_time: (String) The time when the ECR was modified.
+        :param _builtins.str owner_id: (String) The ID of the Alibaba Cloud account to which the ECR belongs.
         :param _builtins.str resource_group_id: The ID of the resource group to which the ECR belongs.
         :param _builtins.str status: The deployment status of the service instance. Valid values: `ACTIVE`, `UPDATING`, `ASSOCIATING`, `DISSOCIATING`, `LOCKED_ATTACHING`, `LOCKED_DETACHING`, `RECLAIMING`, `DELETING`.
         :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
@@ -620,7 +751,7 @@ class GetRouterExpressConnectRoutersRouterResult(dict):
     @pulumi.getter(name="alibabaSideAsn")
     def alibaba_side_asn(self) -> _builtins.str:
         """
-        The ASN of the ECR instance.
+        (String) The ASN of the ECR instance.
         """
         return pulumi.get(self, "alibaba_side_asn")
 
@@ -628,7 +759,7 @@ class GetRouterExpressConnectRoutersRouterResult(dict):
     @pulumi.getter(name="bizStatus")
     def biz_status(self) -> _builtins.str:
         """
-        The business status of the service instance.
+        (String) The business status of the service instance.
         """
         return pulumi.get(self, "biz_status")
 
@@ -636,7 +767,7 @@ class GetRouterExpressConnectRoutersRouterResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The time when the ECR was created.
+        (String) The time when the ECR was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -644,7 +775,7 @@ class GetRouterExpressConnectRoutersRouterResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the ECR instance.
+        (String) The description of the ECR instance.
         """
         return pulumi.get(self, "description")
 
@@ -668,7 +799,7 @@ class GetRouterExpressConnectRoutersRouterResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Express Connect Router.
+        (String) The ID of the Express Connect Router.
         """
         return pulumi.get(self, "id")
 
@@ -676,7 +807,7 @@ class GetRouterExpressConnectRoutersRouterResult(dict):
     @pulumi.getter(name="modifyTime")
     def modify_time(self) -> _builtins.str:
         """
-        The time when the ECR was modified.
+        (String) The time when the ECR was modified.
         """
         return pulumi.get(self, "modify_time")
 
@@ -684,7 +815,7 @@ class GetRouterExpressConnectRoutersRouterResult(dict):
     @pulumi.getter(name="ownerId")
     def owner_id(self) -> _builtins.str:
         """
-        The ID of the Alibaba Cloud account to which the ECR belongs.
+        (String) The ID of the Alibaba Cloud account to which the ECR belongs.
         """
         return pulumi.get(self, "owner_id")
 
@@ -729,20 +860,20 @@ class GetRouterGrantAssociationsAssociationResult(dict):
                  owner_id: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str create_time: The time when the instance was created.
+        :param _builtins.str create_time: (String) The time when the instance was created.
         :param _builtins.str ecr_id: The ID of the Express Connect Router instance.
-        :param _builtins.str grant_id: The authorization ID.
-        :param _builtins.str id: The ID of the Grant Association.
+        :param _builtins.str grant_id: (String) The authorization ID.
+        :param _builtins.str id: (String) The ID of the Grant Association.
         :param _builtins.str instance_id: The ID of the authorized instance.
-        :param _builtins.str instance_owner_bid: The ID of the enterprise account to which the instance belongs.
-        :param _builtins.str instance_owner_id: The ID of the Alibaba Cloud account to which the instance belongs.
+        :param _builtins.str instance_owner_bid: (String) The ID of the enterprise account to which the instance belongs.
+        :param _builtins.str instance_owner_id: (String) The ID of the Alibaba Cloud account to which the instance belongs.
         :param _builtins.str instance_region_id: The region where the authorized network instance is located.
         :param _builtins.str instance_type: The type of the network instance. Valid values:
                - `VBR`: virtual border router (VBR).
                - `VPC`: virtual private cloud (VPC).
-        :param _builtins.str modify_time: The time when the instance was modified.
-        :param _builtins.str owner_id: The ID of the Alibaba Cloud account that owns the Express Connect Router instance.
-        :param _builtins.str status: The status of the authorized network instance.
+        :param _builtins.str modify_time: (String) The time when the instance was modified.
+        :param _builtins.str owner_id: (String) The ID of the Alibaba Cloud account that owns the Express Connect Router instance.
+        :param _builtins.str status: (String) The status of the authorized network instance.
         """
         pulumi.set(__self__, "create_time", create_time)
         pulumi.set(__self__, "ecr_id", ecr_id)
@@ -761,7 +892,7 @@ class GetRouterGrantAssociationsAssociationResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The time when the instance was created.
+        (String) The time when the instance was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -777,7 +908,7 @@ class GetRouterGrantAssociationsAssociationResult(dict):
     @pulumi.getter(name="grantId")
     def grant_id(self) -> _builtins.str:
         """
-        The authorization ID.
+        (String) The authorization ID.
         """
         return pulumi.get(self, "grant_id")
 
@@ -785,7 +916,7 @@ class GetRouterGrantAssociationsAssociationResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Grant Association.
+        (String) The ID of the Grant Association.
         """
         return pulumi.get(self, "id")
 
@@ -801,7 +932,7 @@ class GetRouterGrantAssociationsAssociationResult(dict):
     @pulumi.getter(name="instanceOwnerBid")
     def instance_owner_bid(self) -> _builtins.str:
         """
-        The ID of the enterprise account to which the instance belongs.
+        (String) The ID of the enterprise account to which the instance belongs.
         """
         return pulumi.get(self, "instance_owner_bid")
 
@@ -809,7 +940,7 @@ class GetRouterGrantAssociationsAssociationResult(dict):
     @pulumi.getter(name="instanceOwnerId")
     def instance_owner_id(self) -> _builtins.str:
         """
-        The ID of the Alibaba Cloud account to which the instance belongs.
+        (String) The ID of the Alibaba Cloud account to which the instance belongs.
         """
         return pulumi.get(self, "instance_owner_id")
 
@@ -835,7 +966,7 @@ class GetRouterGrantAssociationsAssociationResult(dict):
     @pulumi.getter(name="modifyTime")
     def modify_time(self) -> _builtins.str:
         """
-        The time when the instance was modified.
+        (String) The time when the instance was modified.
         """
         return pulumi.get(self, "modify_time")
 
@@ -843,7 +974,7 @@ class GetRouterGrantAssociationsAssociationResult(dict):
     @pulumi.getter(name="ownerId")
     def owner_id(self) -> _builtins.str:
         """
-        The ID of the Alibaba Cloud account that owns the Express Connect Router instance.
+        (String) The ID of the Alibaba Cloud account that owns the Express Connect Router instance.
         """
         return pulumi.get(self, "owner_id")
 
@@ -851,7 +982,7 @@ class GetRouterGrantAssociationsAssociationResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the authorized network instance.
+        (String) The status of the authorized network instance.
         """
         return pulumi.get(self, "status")
 
@@ -861,6 +992,10 @@ class GetRouterInterfacesFilterResult(dict):
     def __init__(__self__, *,
                  key: Optional[_builtins.str] = None,
                  values: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param _builtins.str key: The key of the field to filter by.
+        :param Sequence[_builtins.str] values: Set of values that are accepted for the given field.
+        """
         if key is not None:
             pulumi.set(__self__, "key", key)
         if values is not None:
@@ -869,11 +1004,17 @@ class GetRouterInterfacesFilterResult(dict):
     @_builtins.property
     @pulumi.getter
     def key(self) -> Optional[_builtins.str]:
+        """
+        The key of the field to filter by.
+        """
         return pulumi.get(self, "key")
 
     @_builtins.property
     @pulumi.getter
     def values(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Set of values that are accepted for the given field.
+        """
         return pulumi.get(self, "values")
 
 
@@ -919,43 +1060,44 @@ class GetRouterInterfacesInterfaceResult(dict):
                  status: _builtins.str,
                  vpc_instance_id: _builtins.str):
         """
-        :param _builtins.str access_point_id: The access point ID to which the VBR belongs.
-        :param _builtins.int bandwidth: The bandwidth of the resource.
-        :param _builtins.str business_status: The businessStatus of the resource. Valid Values: `Normal`, `FinancialLocked`, `SecurityLocked`.
-        :param _builtins.str connected_time: The connected time of the resource.
-        :param _builtins.str create_time: The creation time of the resource
-        :param _builtins.bool cross_border: The cross border of the resource.
-        :param _builtins.str description: The description of the router interface.
-        :param _builtins.str end_time: The end time of the resource.
-        :param _builtins.str has_reservation_data: The has reservation data of the resource.
-        :param _builtins.int hc_rate: The hc rate of the resource.
-        :param _builtins.str hc_threshold: The hc threshold of the resource.
-        :param _builtins.str health_check_source_ip: The health check source IP address, must be an unused IP within the local VPC.
-        :param _builtins.str health_check_target_ip: The IP address for health screening purposes.
-        :param _builtins.str opposite_access_point_id: The Access point ID to which the other end belongs.
-        :param _builtins.int opposite_bandwidth: The opposite bandwidth of the router on the other side.
-        :param _builtins.str opposite_interface_business_status: The opposite interface business status of the router on the other side. Valid Values: `Normal`, `FinancialLocked`, `SecurityLocked`.
-        :param _builtins.str opposite_interface_id: The Interface ID of the router at the other end.
-        :param _builtins.str opposite_interface_owner_id: The AliCloud account ID of the owner of the router interface on the other end.
-        :param _builtins.str opposite_interface_spec: The opposite interface spec of the router on the other side. Valid Values: `Mini.2`, `Mini.5`, `Mini.5`, `Small.2`, `Small.5`, `Middle.1`, `Middle.2`, `Middle.5`, `Large.1`, `Large.2`, `Large.5`, `XLarge.1`, `Negative`.
-        :param _builtins.str opposite_interface_status: The opposite interface status of the router on the other side. Valid Values: `Idle`, `AcceptingConnecting`, `Connecting`, `Activating`, `Active`, `Modifying`, `Deactivating`, `Inactive`, `Deleting`.
-        :param _builtins.str opposite_region_id: The geographical ID of the location of the receiving end of the connection.
-        :param _builtins.str opposite_router_id: The id of the router at the other end.
-        :param _builtins.str opposite_router_type: The opposite router type of the router on the other side. Valid Values: `VRouter`, `VBR`.
-        :param _builtins.str opposite_vpc_instance_id: The opposite vpc instance id of the router on the other side.
-        :param _builtins.str payment_type: The payment methods for router interfaces. Valid Values: `PrePaid`, `PostPaid`.
-        :param _builtins.str reservation_active_time: The reservation active time of the resource.
-        :param _builtins.str reservation_bandwidth: The reservation bandwidth of the resource.
-        :param _builtins.str reservation_internet_charge_type: The reservation internet charge type of the resource.
-        :param _builtins.str reservation_order_type: The reservation order type of the resource.
-        :param _builtins.str role: The role of the router interface. Valid Values: `InitiatingSide`, `AcceptingSide`.
-        :param _builtins.str router_id: The router id associated with the router interface.
-        :param _builtins.str router_interface_id: The first ID of the resource.
-        :param _builtins.str router_interface_name: The name of the resource.
-        :param _builtins.str router_type: The type of router associated with the router interface. Valid Values: `VRouter`, `VBR`.
-        :param _builtins.str spec: The specification of the router interface. Valid Values: `Mini.2`, `Mini.5`, `Mini.5`, `Small.2`, `Small.5`, `Middle.1`, `Middle.2`, `Middle.5`, `Large.1`, `Large.2`, `Large.5`, `XLarge.1`, `Negative`.
-        :param _builtins.str status: The status of the resource. Valid Values: `Idle`, `AcceptingConnecting`, `Connecting`, `Activating`, `Active`, `Modifying`, `Deactivating`, `Inactive`, `Deleting`.
-        :param _builtins.str vpc_instance_id: The vpc instance id of the resource.
+        :param _builtins.str access_point_id: (String) The access point ID to which the VBR belongs.
+        :param _builtins.int bandwidth: (Int) The bandwidth of the resource.
+        :param _builtins.str business_status: (String) The businessStatus of the resource. Valid Values: `Normal`, `FinancialLocked`, `SecurityLocked`.
+        :param _builtins.str connected_time: (String) The connected time of the resource.
+        :param _builtins.str create_time: (String) The creation time of the resource
+        :param _builtins.bool cross_border: (Bool) The cross border of the resource.
+        :param _builtins.str description: (String) The description of the router interface.
+        :param _builtins.str end_time: (String) The end time of the resource.
+        :param _builtins.str has_reservation_data: (String) The has reservation data of the resource.
+        :param _builtins.int hc_rate: (Int) The hc rate of the resource.
+        :param _builtins.str hc_threshold: (String) The hc threshold of the resource.
+        :param _builtins.str health_check_source_ip: (String) The health check source IP address, must be an unused IP within the local VPC.
+        :param _builtins.str health_check_target_ip: (String) The IP address for health screening purposes.
+        :param _builtins.str id: (String) The ID of the router interface.
+        :param _builtins.str opposite_access_point_id: (String) The Access point ID to which the other end belongs.
+        :param _builtins.int opposite_bandwidth: (Int) The opposite bandwidth of the router on the other side.
+        :param _builtins.str opposite_interface_business_status: (String) The opposite interface business status of the router on the other side. Valid Values: `Normal`, `FinancialLocked`, `SecurityLocked`.
+        :param _builtins.str opposite_interface_id: (String) The Interface ID of the router at the other end.
+        :param _builtins.str opposite_interface_owner_id: (String) The AliCloud account ID of the owner of the router interface on the other end.
+        :param _builtins.str opposite_interface_spec: (String) The opposite interface spec of the router on the other side. Valid Values: `Mini.2`, `Mini.5`, `Mini.5`, `Small.2`, `Small.5`, `Middle.1`, `Middle.2`, `Middle.5`, `Large.1`, `Large.2`, `Large.5`, `XLarge.1`, `Negative`.
+        :param _builtins.str opposite_interface_status: (String) The opposite interface status of the router on the other side. Valid Values: `Idle`, `AcceptingConnecting`, `Connecting`, `Activating`, `Active`, `Modifying`, `Deactivating`, `Inactive`, `Deleting`.
+        :param _builtins.str opposite_region_id: (String) The geographical ID of the location of the receiving end of the connection.
+        :param _builtins.str opposite_router_id: (String) The id of the router at the other end.
+        :param _builtins.str opposite_router_type: (String) The opposite router type of the router on the other side. Valid Values: `VRouter`, `VBR`.
+        :param _builtins.str opposite_vpc_instance_id: (String) The opposite vpc instance id of the router on the other side.
+        :param _builtins.str payment_type: (String) The payment methods for router interfaces. Valid Values: `PrePaid`, `PostPaid`.
+        :param _builtins.str reservation_active_time: (String) The reservation active time of the resource.
+        :param _builtins.str reservation_bandwidth: (String) The reservation bandwidth of the resource.
+        :param _builtins.str reservation_internet_charge_type: (String) The reservation internet charge type of the resource.
+        :param _builtins.str reservation_order_type: (String) The reservation order type of the resource.
+        :param _builtins.str role: (String) The role of the router interface. Valid Values: `InitiatingSide`, `AcceptingSide`.
+        :param _builtins.str router_id: (String) The router id associated with the router interface.
+        :param _builtins.str router_interface_id: (String) The first ID of the resource.
+        :param _builtins.str router_interface_name: (String) The name of the resource.
+        :param _builtins.str router_type: (String) The type of router associated with the router interface. Valid Values: `VRouter`, `VBR`.
+        :param _builtins.str spec: (String) The specification of the router interface. Valid Values: `Mini.2`, `Mini.5`, `Mini.5`, `Small.2`, `Small.5`, `Middle.1`, `Middle.2`, `Middle.5`, `Large.1`, `Large.2`, `Large.5`, `XLarge.1`, `Negative`.
+        :param _builtins.str status: (String) The status of the resource. Valid Values: `Idle`, `AcceptingConnecting`, `Connecting`, `Activating`, `Active`, `Modifying`, `Deactivating`, `Inactive`, `Deleting`.
+        :param _builtins.str vpc_instance_id: (String) The vpc instance id of the resource.
         """
         pulumi.set(__self__, "access_point_id", access_point_id)
         pulumi.set(__self__, "bandwidth", bandwidth)
@@ -1000,7 +1142,7 @@ class GetRouterInterfacesInterfaceResult(dict):
     @pulumi.getter(name="accessPointId")
     def access_point_id(self) -> _builtins.str:
         """
-        The access point ID to which the VBR belongs.
+        (String) The access point ID to which the VBR belongs.
         """
         return pulumi.get(self, "access_point_id")
 
@@ -1008,7 +1150,7 @@ class GetRouterInterfacesInterfaceResult(dict):
     @pulumi.getter
     def bandwidth(self) -> _builtins.int:
         """
-        The bandwidth of the resource.
+        (Int) The bandwidth of the resource.
         """
         return pulumi.get(self, "bandwidth")
 
@@ -1016,7 +1158,7 @@ class GetRouterInterfacesInterfaceResult(dict):
     @pulumi.getter(name="businessStatus")
     def business_status(self) -> _builtins.str:
         """
-        The businessStatus of the resource. Valid Values: `Normal`, `FinancialLocked`, `SecurityLocked`.
+        (String) The businessStatus of the resource. Valid Values: `Normal`, `FinancialLocked`, `SecurityLocked`.
         """
         return pulumi.get(self, "business_status")
 
@@ -1024,7 +1166,7 @@ class GetRouterInterfacesInterfaceResult(dict):
     @pulumi.getter(name="connectedTime")
     def connected_time(self) -> _builtins.str:
         """
-        The connected time of the resource.
+        (String) The connected time of the resource.
         """
         return pulumi.get(self, "connected_time")
 
@@ -1032,7 +1174,7 @@ class GetRouterInterfacesInterfaceResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -1040,7 +1182,7 @@ class GetRouterInterfacesInterfaceResult(dict):
     @pulumi.getter(name="crossBorder")
     def cross_border(self) -> _builtins.bool:
         """
-        The cross border of the resource.
+        (Bool) The cross border of the resource.
         """
         return pulumi.get(self, "cross_border")
 
@@ -1048,7 +1190,7 @@ class GetRouterInterfacesInterfaceResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the router interface.
+        (String) The description of the router interface.
         """
         return pulumi.get(self, "description")
 
@@ -1056,7 +1198,7 @@ class GetRouterInterfacesInterfaceResult(dict):
     @pulumi.getter(name="endTime")
     def end_time(self) -> _builtins.str:
         """
-        The end time of the resource.
+        (String) The end time of the resource.
         """
         return pulumi.get(self, "end_time")
 
@@ -1064,7 +1206,7 @@ class GetRouterInterfacesInterfaceResult(dict):
     @pulumi.getter(name="hasReservationData")
     def has_reservation_data(self) -> _builtins.str:
         """
-        The has reservation data of the resource.
+        (String) The has reservation data of the resource.
         """
         return pulumi.get(self, "has_reservation_data")
 
@@ -1072,7 +1214,7 @@ class GetRouterInterfacesInterfaceResult(dict):
     @pulumi.getter(name="hcRate")
     def hc_rate(self) -> _builtins.int:
         """
-        The hc rate of the resource.
+        (Int) The hc rate of the resource.
         """
         return pulumi.get(self, "hc_rate")
 
@@ -1080,7 +1222,7 @@ class GetRouterInterfacesInterfaceResult(dict):
     @pulumi.getter(name="hcThreshold")
     def hc_threshold(self) -> _builtins.str:
         """
-        The hc threshold of the resource.
+        (String) The hc threshold of the resource.
         """
         return pulumi.get(self, "hc_threshold")
 
@@ -1088,7 +1230,7 @@ class GetRouterInterfacesInterfaceResult(dict):
     @pulumi.getter(name="healthCheckSourceIp")
     def health_check_source_ip(self) -> _builtins.str:
         """
-        The health check source IP address, must be an unused IP within the local VPC.
+        (String) The health check source IP address, must be an unused IP within the local VPC.
         """
         return pulumi.get(self, "health_check_source_ip")
 
@@ -1096,20 +1238,23 @@ class GetRouterInterfacesInterfaceResult(dict):
     @pulumi.getter(name="healthCheckTargetIp")
     def health_check_target_ip(self) -> _builtins.str:
         """
-        The IP address for health screening purposes.
+        (String) The IP address for health screening purposes.
         """
         return pulumi.get(self, "health_check_target_ip")
 
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
+        """
+        (String) The ID of the router interface.
+        """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter(name="oppositeAccessPointId")
     def opposite_access_point_id(self) -> _builtins.str:
         """
-        The Access point ID to which the other end belongs.
+        (String) The Access point ID to which the other end belongs.
         """
         return pulumi.get(self, "opposite_access_point_id")
 
@@ -1117,7 +1262,7 @@ class GetRouterInterfacesInterfaceResult(dict):
     @pulumi.getter(name="oppositeBandwidth")
     def opposite_bandwidth(self) -> _builtins.int:
         """
-        The opposite bandwidth of the router on the other side.
+        (Int) The opposite bandwidth of the router on the other side.
         """
         return pulumi.get(self, "opposite_bandwidth")
 
@@ -1125,7 +1270,7 @@ class GetRouterInterfacesInterfaceResult(dict):
     @pulumi.getter(name="oppositeInterfaceBusinessStatus")
     def opposite_interface_business_status(self) -> _builtins.str:
         """
-        The opposite interface business status of the router on the other side. Valid Values: `Normal`, `FinancialLocked`, `SecurityLocked`.
+        (String) The opposite interface business status of the router on the other side. Valid Values: `Normal`, `FinancialLocked`, `SecurityLocked`.
         """
         return pulumi.get(self, "opposite_interface_business_status")
 
@@ -1133,7 +1278,7 @@ class GetRouterInterfacesInterfaceResult(dict):
     @pulumi.getter(name="oppositeInterfaceId")
     def opposite_interface_id(self) -> _builtins.str:
         """
-        The Interface ID of the router at the other end.
+        (String) The Interface ID of the router at the other end.
         """
         return pulumi.get(self, "opposite_interface_id")
 
@@ -1141,7 +1286,7 @@ class GetRouterInterfacesInterfaceResult(dict):
     @pulumi.getter(name="oppositeInterfaceOwnerId")
     def opposite_interface_owner_id(self) -> _builtins.str:
         """
-        The AliCloud account ID of the owner of the router interface on the other end.
+        (String) The AliCloud account ID of the owner of the router interface on the other end.
         """
         return pulumi.get(self, "opposite_interface_owner_id")
 
@@ -1149,7 +1294,7 @@ class GetRouterInterfacesInterfaceResult(dict):
     @pulumi.getter(name="oppositeInterfaceSpec")
     def opposite_interface_spec(self) -> _builtins.str:
         """
-        The opposite interface spec of the router on the other side. Valid Values: `Mini.2`, `Mini.5`, `Mini.5`, `Small.2`, `Small.5`, `Middle.1`, `Middle.2`, `Middle.5`, `Large.1`, `Large.2`, `Large.5`, `XLarge.1`, `Negative`.
+        (String) The opposite interface spec of the router on the other side. Valid Values: `Mini.2`, `Mini.5`, `Mini.5`, `Small.2`, `Small.5`, `Middle.1`, `Middle.2`, `Middle.5`, `Large.1`, `Large.2`, `Large.5`, `XLarge.1`, `Negative`.
         """
         return pulumi.get(self, "opposite_interface_spec")
 
@@ -1157,7 +1302,7 @@ class GetRouterInterfacesInterfaceResult(dict):
     @pulumi.getter(name="oppositeInterfaceStatus")
     def opposite_interface_status(self) -> _builtins.str:
         """
-        The opposite interface status of the router on the other side. Valid Values: `Idle`, `AcceptingConnecting`, `Connecting`, `Activating`, `Active`, `Modifying`, `Deactivating`, `Inactive`, `Deleting`.
+        (String) The opposite interface status of the router on the other side. Valid Values: `Idle`, `AcceptingConnecting`, `Connecting`, `Activating`, `Active`, `Modifying`, `Deactivating`, `Inactive`, `Deleting`.
         """
         return pulumi.get(self, "opposite_interface_status")
 
@@ -1165,7 +1310,7 @@ class GetRouterInterfacesInterfaceResult(dict):
     @pulumi.getter(name="oppositeRegionId")
     def opposite_region_id(self) -> _builtins.str:
         """
-        The geographical ID of the location of the receiving end of the connection.
+        (String) The geographical ID of the location of the receiving end of the connection.
         """
         return pulumi.get(self, "opposite_region_id")
 
@@ -1173,7 +1318,7 @@ class GetRouterInterfacesInterfaceResult(dict):
     @pulumi.getter(name="oppositeRouterId")
     def opposite_router_id(self) -> _builtins.str:
         """
-        The id of the router at the other end.
+        (String) The id of the router at the other end.
         """
         return pulumi.get(self, "opposite_router_id")
 
@@ -1181,7 +1326,7 @@ class GetRouterInterfacesInterfaceResult(dict):
     @pulumi.getter(name="oppositeRouterType")
     def opposite_router_type(self) -> _builtins.str:
         """
-        The opposite router type of the router on the other side. Valid Values: `VRouter`, `VBR`.
+        (String) The opposite router type of the router on the other side. Valid Values: `VRouter`, `VBR`.
         """
         return pulumi.get(self, "opposite_router_type")
 
@@ -1189,7 +1334,7 @@ class GetRouterInterfacesInterfaceResult(dict):
     @pulumi.getter(name="oppositeVpcInstanceId")
     def opposite_vpc_instance_id(self) -> _builtins.str:
         """
-        The opposite vpc instance id of the router on the other side.
+        (String) The opposite vpc instance id of the router on the other side.
         """
         return pulumi.get(self, "opposite_vpc_instance_id")
 
@@ -1197,7 +1342,7 @@ class GetRouterInterfacesInterfaceResult(dict):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> _builtins.str:
         """
-        The payment methods for router interfaces. Valid Values: `PrePaid`, `PostPaid`.
+        (String) The payment methods for router interfaces. Valid Values: `PrePaid`, `PostPaid`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -1205,7 +1350,7 @@ class GetRouterInterfacesInterfaceResult(dict):
     @pulumi.getter(name="reservationActiveTime")
     def reservation_active_time(self) -> _builtins.str:
         """
-        The reservation active time of the resource.
+        (String) The reservation active time of the resource.
         """
         return pulumi.get(self, "reservation_active_time")
 
@@ -1213,7 +1358,7 @@ class GetRouterInterfacesInterfaceResult(dict):
     @pulumi.getter(name="reservationBandwidth")
     def reservation_bandwidth(self) -> _builtins.str:
         """
-        The reservation bandwidth of the resource.
+        (String) The reservation bandwidth of the resource.
         """
         return pulumi.get(self, "reservation_bandwidth")
 
@@ -1221,7 +1366,7 @@ class GetRouterInterfacesInterfaceResult(dict):
     @pulumi.getter(name="reservationInternetChargeType")
     def reservation_internet_charge_type(self) -> _builtins.str:
         """
-        The reservation internet charge type of the resource.
+        (String) The reservation internet charge type of the resource.
         """
         return pulumi.get(self, "reservation_internet_charge_type")
 
@@ -1229,7 +1374,7 @@ class GetRouterInterfacesInterfaceResult(dict):
     @pulumi.getter(name="reservationOrderType")
     def reservation_order_type(self) -> _builtins.str:
         """
-        The reservation order type of the resource.
+        (String) The reservation order type of the resource.
         """
         return pulumi.get(self, "reservation_order_type")
 
@@ -1237,7 +1382,7 @@ class GetRouterInterfacesInterfaceResult(dict):
     @pulumi.getter
     def role(self) -> _builtins.str:
         """
-        The role of the router interface. Valid Values: `InitiatingSide`, `AcceptingSide`.
+        (String) The role of the router interface. Valid Values: `InitiatingSide`, `AcceptingSide`.
         """
         return pulumi.get(self, "role")
 
@@ -1245,7 +1390,7 @@ class GetRouterInterfacesInterfaceResult(dict):
     @pulumi.getter(name="routerId")
     def router_id(self) -> _builtins.str:
         """
-        The router id associated with the router interface.
+        (String) The router id associated with the router interface.
         """
         return pulumi.get(self, "router_id")
 
@@ -1253,7 +1398,7 @@ class GetRouterInterfacesInterfaceResult(dict):
     @pulumi.getter(name="routerInterfaceId")
     def router_interface_id(self) -> _builtins.str:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "router_interface_id")
 
@@ -1261,7 +1406,7 @@ class GetRouterInterfacesInterfaceResult(dict):
     @pulumi.getter(name="routerInterfaceName")
     def router_interface_name(self) -> _builtins.str:
         """
-        The name of the resource.
+        (String) The name of the resource.
         """
         return pulumi.get(self, "router_interface_name")
 
@@ -1269,7 +1414,7 @@ class GetRouterInterfacesInterfaceResult(dict):
     @pulumi.getter(name="routerType")
     def router_type(self) -> _builtins.str:
         """
-        The type of router associated with the router interface. Valid Values: `VRouter`, `VBR`.
+        (String) The type of router associated with the router interface. Valid Values: `VRouter`, `VBR`.
         """
         return pulumi.get(self, "router_type")
 
@@ -1277,7 +1422,7 @@ class GetRouterInterfacesInterfaceResult(dict):
     @pulumi.getter
     def spec(self) -> _builtins.str:
         """
-        The specification of the router interface. Valid Values: `Mini.2`, `Mini.5`, `Mini.5`, `Small.2`, `Small.5`, `Middle.1`, `Middle.2`, `Middle.5`, `Large.1`, `Large.2`, `Large.5`, `XLarge.1`, `Negative`.
+        (String) The specification of the router interface. Valid Values: `Mini.2`, `Mini.5`, `Mini.5`, `Small.2`, `Small.5`, `Middle.1`, `Middle.2`, `Middle.5`, `Large.1`, `Large.2`, `Large.5`, `XLarge.1`, `Negative`.
         """
         return pulumi.get(self, "spec")
 
@@ -1285,7 +1430,7 @@ class GetRouterInterfacesInterfaceResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the resource. Valid Values: `Idle`, `AcceptingConnecting`, `Connecting`, `Activating`, `Active`, `Modifying`, `Deactivating`, `Inactive`, `Deleting`.
+        (String) The status of the resource. Valid Values: `Idle`, `AcceptingConnecting`, `Connecting`, `Activating`, `Active`, `Modifying`, `Deactivating`, `Inactive`, `Deleting`.
         """
         return pulumi.get(self, "status")
 
@@ -1293,9 +1438,82 @@ class GetRouterInterfacesInterfaceResult(dict):
     @pulumi.getter(name="vpcInstanceId")
     def vpc_instance_id(self) -> _builtins.str:
         """
-        The vpc instance id of the resource.
+        (String) The vpc instance id of the resource.
         """
         return pulumi.get(self, "vpc_instance_id")
+
+
+@pulumi.output_type
+class GetRouterRouteMapAssociationsAssociationResult(dict):
+    def __init__(__self__, *,
+                 association_id: _builtins.str,
+                 ecr_id: _builtins.str,
+                 id: _builtins.str,
+                 region_id_lists: Sequence[_builtins.str],
+                 route_map_id: _builtins.str,
+                 status: _builtins.str):
+        """
+        :param _builtins.str association_id: The ID of the route map association. The value is sent to the server as the `AssociationId` filter.
+        :param _builtins.str ecr_id: The ID of the Express Connect Router. The value is sent to the server as the `EcrId` filter, which the list API requires.
+        :param _builtins.str id: (String) The ID of the route map association. It is formatted as `<ecr_id>:<association_id>`.
+        :param Sequence[_builtins.str] region_id_lists: (Set of String) The list of region IDs in which the route map takes effect.
+        :param _builtins.str route_map_id: The ID of the route map. The value is sent to the server as the `RouteMapId` filter.
+        :param _builtins.str status: The status of the route map association to filter. The API-defined lifecycle values are `ACTIVE`, `CREATING`, `UPDATING`, `DELETING` and `DELETED`. After all pages are read, the provider applies an exact, case-sensitive match against the raw status string returned by the API.
+        """
+        pulumi.set(__self__, "association_id", association_id)
+        pulumi.set(__self__, "ecr_id", ecr_id)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "region_id_lists", region_id_lists)
+        pulumi.set(__self__, "route_map_id", route_map_id)
+        pulumi.set(__self__, "status", status)
+
+    @_builtins.property
+    @pulumi.getter(name="associationId")
+    def association_id(self) -> _builtins.str:
+        """
+        The ID of the route map association. The value is sent to the server as the `AssociationId` filter.
+        """
+        return pulumi.get(self, "association_id")
+
+    @_builtins.property
+    @pulumi.getter(name="ecrId")
+    def ecr_id(self) -> _builtins.str:
+        """
+        The ID of the Express Connect Router. The value is sent to the server as the `EcrId` filter, which the list API requires.
+        """
+        return pulumi.get(self, "ecr_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        (String) The ID of the route map association. It is formatted as `<ecr_id>:<association_id>`.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="regionIdLists")
+    def region_id_lists(self) -> Sequence[_builtins.str]:
+        """
+        (Set of String) The list of region IDs in which the route map takes effect.
+        """
+        return pulumi.get(self, "region_id_lists")
+
+    @_builtins.property
+    @pulumi.getter(name="routeMapId")
+    def route_map_id(self) -> _builtins.str:
+        """
+        The ID of the route map. The value is sent to the server as the `RouteMapId` filter.
+        """
+        return pulumi.get(self, "route_map_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> _builtins.str:
+        """
+        The status of the route map association to filter. The API-defined lifecycle values are `ACTIVE`, `CREATING`, `UPDATING`, `DELETING` and `DELETED`. After all pages are read, the provider applies an exact, case-sensitive match against the raw status string returned by the API.
+        """
+        return pulumi.get(self, "status")
 
 
 @pulumi.output_type
@@ -1307,6 +1525,7 @@ class GetRouterTrAssociationsAssociationResult(dict):
                  association_node_type: _builtins.str,
                  cen_id: _builtins.str,
                  create_time: _builtins.str,
+                 description: _builtins.str,
                  ecr_id: _builtins.str,
                  id: _builtins.str,
                  modify_time: _builtins.str,
@@ -1314,18 +1533,19 @@ class GetRouterTrAssociationsAssociationResult(dict):
                  transit_router_id: _builtins.str,
                  transit_router_owner_id: _builtins.str):
         """
-        :param Sequence[_builtins.str] allowed_prefixes: The prefix-based routing mode.
-        :param _builtins.str allowed_prefixes_mode: The prefix-based routing mode.
+        :param Sequence[_builtins.str] allowed_prefixes: (List) The prefix-based routing mode.
+        :param _builtins.str allowed_prefixes_mode: (String) The prefix-based routing mode.
         :param _builtins.str association_id: The ID of the association between the Express Connect Router and the TR.
-        :param _builtins.str association_node_type: The type of the associated resource.
+        :param _builtins.str association_node_type: (String) The type of the associated resource.
         :param _builtins.str cen_id: The ID of the Cloud Enterprise Network instance.
-        :param _builtins.str create_time: The time when the association was created.
+        :param _builtins.str create_time: (String) The time when the association was created.
+        :param _builtins.str description: (String, Available since v2.4.0) The description of the association resource.
         :param _builtins.str ecr_id: The ID of the Express Connect Router instance.
-        :param _builtins.str id: The ID of the Tr Association.
-        :param _builtins.str modify_time: The time when the association was modified.
+        :param _builtins.str id: (String) The ID of the Tr Association.
+        :param _builtins.str modify_time: (String) The time when the association was modified.
         :param _builtins.str status: The status of the association. Valid values: `CREATING`, `ACTIVE`, `INACTIVE`, `ASSOCIATING`, `DISSOCIATING`, `UPDATING`, `DELETING`.
         :param _builtins.str transit_router_id: The ID of the transit router instance.
-        :param _builtins.str transit_router_owner_id: The ID of the Alibaba Cloud account that owns the TR.
+        :param _builtins.str transit_router_owner_id: (String) The ID of the Alibaba Cloud account that owns the TR.
         """
         pulumi.set(__self__, "allowed_prefixes", allowed_prefixes)
         pulumi.set(__self__, "allowed_prefixes_mode", allowed_prefixes_mode)
@@ -1333,6 +1553,7 @@ class GetRouterTrAssociationsAssociationResult(dict):
         pulumi.set(__self__, "association_node_type", association_node_type)
         pulumi.set(__self__, "cen_id", cen_id)
         pulumi.set(__self__, "create_time", create_time)
+        pulumi.set(__self__, "description", description)
         pulumi.set(__self__, "ecr_id", ecr_id)
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "modify_time", modify_time)
@@ -1344,7 +1565,7 @@ class GetRouterTrAssociationsAssociationResult(dict):
     @pulumi.getter(name="allowedPrefixes")
     def allowed_prefixes(self) -> Sequence[_builtins.str]:
         """
-        The prefix-based routing mode.
+        (List) The prefix-based routing mode.
         """
         return pulumi.get(self, "allowed_prefixes")
 
@@ -1352,7 +1573,7 @@ class GetRouterTrAssociationsAssociationResult(dict):
     @pulumi.getter(name="allowedPrefixesMode")
     def allowed_prefixes_mode(self) -> _builtins.str:
         """
-        The prefix-based routing mode.
+        (String) The prefix-based routing mode.
         """
         return pulumi.get(self, "allowed_prefixes_mode")
 
@@ -1368,7 +1589,7 @@ class GetRouterTrAssociationsAssociationResult(dict):
     @pulumi.getter(name="associationNodeType")
     def association_node_type(self) -> _builtins.str:
         """
-        The type of the associated resource.
+        (String) The type of the associated resource.
         """
         return pulumi.get(self, "association_node_type")
 
@@ -1384,9 +1605,17 @@ class GetRouterTrAssociationsAssociationResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The time when the association was created.
+        (String) The time when the association was created.
         """
         return pulumi.get(self, "create_time")
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> _builtins.str:
+        """
+        (String, Available since v2.4.0) The description of the association resource.
+        """
+        return pulumi.get(self, "description")
 
     @_builtins.property
     @pulumi.getter(name="ecrId")
@@ -1400,7 +1629,7 @@ class GetRouterTrAssociationsAssociationResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Tr Association.
+        (String) The ID of the Tr Association.
         """
         return pulumi.get(self, "id")
 
@@ -1408,7 +1637,7 @@ class GetRouterTrAssociationsAssociationResult(dict):
     @pulumi.getter(name="modifyTime")
     def modify_time(self) -> _builtins.str:
         """
-        The time when the association was modified.
+        (String) The time when the association was modified.
         """
         return pulumi.get(self, "modify_time")
 
@@ -1432,7 +1661,7 @@ class GetRouterTrAssociationsAssociationResult(dict):
     @pulumi.getter(name="transitRouterOwnerId")
     def transit_router_owner_id(self) -> _builtins.str:
         """
-        The ID of the Alibaba Cloud account that owns the TR.
+        (String) The ID of the Alibaba Cloud account that owns the TR.
         """
         return pulumi.get(self, "transit_router_owner_id")
 
@@ -1452,14 +1681,14 @@ class GetRouterVbrChildInstancesInstanceResult(dict):
                  status: _builtins.str):
         """
         :param _builtins.str child_instance_id: The ID of the network instance to detach.
-        :param _builtins.str child_instance_owner_id: The Alibaba Cloud account ID of the child instance owner.
+        :param _builtins.str child_instance_owner_id: (String) The Alibaba Cloud account ID of the child instance owner.
         :param _builtins.str child_instance_region_id: The region where the network instance is deployed.
         :param _builtins.str child_instance_type: The type of the network instance. Valid values: `VBR`.
-        :param _builtins.str create_time: The time when the association was created.
-        :param _builtins.str description: The description of the child instance.
+        :param _builtins.str create_time: (String) The time when the association was created.
+        :param _builtins.str description: (String) The description of the child instance.
         :param _builtins.str ecr_id: The ID of the Express Connect Router instance.
-        :param _builtins.str id: The ID of the Vbr Child Instance.
-        :param _builtins.str modify_time: The time when the association was modified.
+        :param _builtins.str id: (String) The ID of the Vbr Child Instance.
+        :param _builtins.str modify_time: (String) The time when the association was modified.
         :param _builtins.str status: The deployment status of the associated instance. Valid values: `CREATING`, `ACTIVE`, `ASSOCIATING`, `DISSOCIATING`, `UPDATING`, `DELETING`.
         """
         pulumi.set(__self__, "child_instance_id", child_instance_id)
@@ -1485,7 +1714,7 @@ class GetRouterVbrChildInstancesInstanceResult(dict):
     @pulumi.getter(name="childInstanceOwnerId")
     def child_instance_owner_id(self) -> _builtins.str:
         """
-        The Alibaba Cloud account ID of the child instance owner.
+        (String) The Alibaba Cloud account ID of the child instance owner.
         """
         return pulumi.get(self, "child_instance_owner_id")
 
@@ -1509,7 +1738,7 @@ class GetRouterVbrChildInstancesInstanceResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The time when the association was created.
+        (String) The time when the association was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -1517,7 +1746,7 @@ class GetRouterVbrChildInstancesInstanceResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the child instance.
+        (String) The description of the child instance.
         """
         return pulumi.get(self, "description")
 
@@ -1533,7 +1762,7 @@ class GetRouterVbrChildInstancesInstanceResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Vbr Child Instance.
+        (String) The ID of the Vbr Child Instance.
         """
         return pulumi.get(self, "id")
 
@@ -1541,7 +1770,7 @@ class GetRouterVbrChildInstancesInstanceResult(dict):
     @pulumi.getter(name="modifyTime")
     def modify_time(self) -> _builtins.str:
         """
-        The time when the association was modified.
+        (String) The time when the association was modified.
         """
         return pulumi.get(self, "modify_time")
 
@@ -1562,6 +1791,7 @@ class GetRouterVpcAssociationsAssociationResult(dict):
                  association_id: _builtins.str,
                  association_node_type: _builtins.str,
                  create_time: _builtins.str,
+                 description: _builtins.str,
                  ecr_id: _builtins.str,
                  id: _builtins.str,
                  modify_time: _builtins.str,
@@ -1569,23 +1799,25 @@ class GetRouterVpcAssociationsAssociationResult(dict):
                  vpc_id: _builtins.str,
                  vpc_owner_id: _builtins.str):
         """
-        :param Sequence[_builtins.str] allowed_prefixes: The prefix-based routing mode.
-        :param _builtins.str allowed_prefixes_mode: The prefix-based routing mode.
+        :param Sequence[_builtins.str] allowed_prefixes: (List) The prefix-based routing mode.
+        :param _builtins.str allowed_prefixes_mode: (String) The prefix-based routing mode.
         :param _builtins.str association_id: The ID of the association between the Express Connect Router and the VPC.
-        :param _builtins.str association_node_type: The type of the associated resource.
-        :param _builtins.str create_time: The time when the association was created.
+        :param _builtins.str association_node_type: (String) The type of the associated resource.
+        :param _builtins.str create_time: (String) The time when the association was created.
+        :param _builtins.str description: (String) The description of the association. Available since v2.3.0.
         :param _builtins.str ecr_id: The ID of the Express Connect Router instance.
-        :param _builtins.str id: The ID of the Vpc Association.
-        :param _builtins.str modify_time: The time when the association was modified.
+        :param _builtins.str id: (String) The ID of the Vpc Association.
+        :param _builtins.str modify_time: (String) The time when the association was modified.
         :param _builtins.str status: The status of the association. Valid values: `CREATING`, `ACTIVE`, `INACTIVE`, `ASSOCIATING`, `DISSOCIATING`, `UPDATING`, `DELETING`.
         :param _builtins.str vpc_id: The ID of the VPC instance.
-        :param _builtins.str vpc_owner_id: The ID of the Alibaba Cloud account that owns the VPC.
+        :param _builtins.str vpc_owner_id: (String) The ID of the Alibaba Cloud account that owns the VPC.
         """
         pulumi.set(__self__, "allowed_prefixes", allowed_prefixes)
         pulumi.set(__self__, "allowed_prefixes_mode", allowed_prefixes_mode)
         pulumi.set(__self__, "association_id", association_id)
         pulumi.set(__self__, "association_node_type", association_node_type)
         pulumi.set(__self__, "create_time", create_time)
+        pulumi.set(__self__, "description", description)
         pulumi.set(__self__, "ecr_id", ecr_id)
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "modify_time", modify_time)
@@ -1597,7 +1829,7 @@ class GetRouterVpcAssociationsAssociationResult(dict):
     @pulumi.getter(name="allowedPrefixes")
     def allowed_prefixes(self) -> Sequence[_builtins.str]:
         """
-        The prefix-based routing mode.
+        (List) The prefix-based routing mode.
         """
         return pulumi.get(self, "allowed_prefixes")
 
@@ -1605,7 +1837,7 @@ class GetRouterVpcAssociationsAssociationResult(dict):
     @pulumi.getter(name="allowedPrefixesMode")
     def allowed_prefixes_mode(self) -> _builtins.str:
         """
-        The prefix-based routing mode.
+        (String) The prefix-based routing mode.
         """
         return pulumi.get(self, "allowed_prefixes_mode")
 
@@ -1621,7 +1853,7 @@ class GetRouterVpcAssociationsAssociationResult(dict):
     @pulumi.getter(name="associationNodeType")
     def association_node_type(self) -> _builtins.str:
         """
-        The type of the associated resource.
+        (String) The type of the associated resource.
         """
         return pulumi.get(self, "association_node_type")
 
@@ -1629,9 +1861,17 @@ class GetRouterVpcAssociationsAssociationResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The time when the association was created.
+        (String) The time when the association was created.
         """
         return pulumi.get(self, "create_time")
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> _builtins.str:
+        """
+        (String) The description of the association. Available since v2.3.0.
+        """
+        return pulumi.get(self, "description")
 
     @_builtins.property
     @pulumi.getter(name="ecrId")
@@ -1645,7 +1885,7 @@ class GetRouterVpcAssociationsAssociationResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Vpc Association.
+        (String) The ID of the Vpc Association.
         """
         return pulumi.get(self, "id")
 
@@ -1653,7 +1893,7 @@ class GetRouterVpcAssociationsAssociationResult(dict):
     @pulumi.getter(name="modifyTime")
     def modify_time(self) -> _builtins.str:
         """
-        The time when the association was modified.
+        (String) The time when the association was modified.
         """
         return pulumi.get(self, "modify_time")
 
@@ -1677,7 +1917,7 @@ class GetRouterVpcAssociationsAssociationResult(dict):
     @pulumi.getter(name="vpcOwnerId")
     def vpc_owner_id(self) -> _builtins.str:
         """
-        The ID of the Alibaba Cloud account that owns the VPC.
+        (String) The ID of the Alibaba Cloud account that owns the VPC.
         """
         return pulumi.get(self, "vpc_owner_id")
 
@@ -1699,19 +1939,19 @@ class GetVbrPconnAssociationsAssociationResult(dict):
                  vbr_id: _builtins.str,
                  vlan_id: _builtins.int):
         """
-        :param _builtins.str circuit_code: The circuit code provided by the operator for the physical connection.
-        :param _builtins.bool enable_ipv6: Whether IPv6 is enabled.
-        :param _builtins.str id: The ID of the Vbr Pconn Association.
-        :param _builtins.str local_gateway_ip: The Alibaba cloud IP address of the VBR instance.
-        :param _builtins.str local_ipv6_gateway_ip: The IPv6 address on the Alibaba Cloud side of the VBR instance.
-        :param _builtins.str peer_gateway_ip: The client IP address of the VBR instance.
-        :param _builtins.str peer_ipv6_gateway_ip: The IPv6 address of the client side of the VBR instance.
-        :param _builtins.str peering_ipv6_subnet_mask: The subnet mask of the Alibaba Cloud side and the client side of the VBR instance.Two IPv6 addresses must be in the same subnet.
-        :param _builtins.str peering_subnet_mask: The subnet mask of the Alibaba Cloud side and the client side of the VBR instance.The two IP addresses must be in the same subnet.
-        :param _builtins.str physical_connection_id: The ID of the leased line instance.
-        :param _builtins.str status: The status of the resource
+        :param _builtins.str circuit_code: (String) The circuit code provided by the operator for the physical connection.
+        :param _builtins.bool enable_ipv6: (Bool) Whether IPv6 is enabled.
+        :param _builtins.str id: (String) The ID of the Vbr Pconn Association.
+        :param _builtins.str local_gateway_ip: (String) The Alibaba cloud IP address of the VBR instance.
+        :param _builtins.str local_ipv6_gateway_ip: (String) The IPv6 address on the Alibaba Cloud side of the VBR instance.
+        :param _builtins.str peer_gateway_ip: (String) The client IP address of the VBR instance.
+        :param _builtins.str peer_ipv6_gateway_ip: (String) The IPv6 address of the client side of the VBR instance.
+        :param _builtins.str peering_ipv6_subnet_mask: (String) The subnet mask of the Alibaba Cloud side and the client side of the VBR instance.Two IPv6 addresses must be in the same subnet.
+        :param _builtins.str peering_subnet_mask: (String) The subnet mask of the Alibaba Cloud side and the client side of the VBR instance.The two IP addresses must be in the same subnet.
+        :param _builtins.str physical_connection_id: (String) The ID of the leased line instance.
+        :param _builtins.str status: (String) The status of the resource
         :param _builtins.str vbr_id: The ID of the VBR instance.
-        :param _builtins.int vlan_id: VLAN ID of the VBR.
+        :param _builtins.int vlan_id: (Int) VLAN ID of the VBR.
         """
         pulumi.set(__self__, "circuit_code", circuit_code)
         pulumi.set(__self__, "enable_ipv6", enable_ipv6)
@@ -1731,7 +1971,7 @@ class GetVbrPconnAssociationsAssociationResult(dict):
     @pulumi.getter(name="circuitCode")
     def circuit_code(self) -> _builtins.str:
         """
-        The circuit code provided by the operator for the physical connection.
+        (String) The circuit code provided by the operator for the physical connection.
         """
         return pulumi.get(self, "circuit_code")
 
@@ -1739,7 +1979,7 @@ class GetVbrPconnAssociationsAssociationResult(dict):
     @pulumi.getter(name="enableIpv6")
     def enable_ipv6(self) -> _builtins.bool:
         """
-        Whether IPv6 is enabled.
+        (Bool) Whether IPv6 is enabled.
         """
         return pulumi.get(self, "enable_ipv6")
 
@@ -1747,7 +1987,7 @@ class GetVbrPconnAssociationsAssociationResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Vbr Pconn Association.
+        (String) The ID of the Vbr Pconn Association.
         """
         return pulumi.get(self, "id")
 
@@ -1755,7 +1995,7 @@ class GetVbrPconnAssociationsAssociationResult(dict):
     @pulumi.getter(name="localGatewayIp")
     def local_gateway_ip(self) -> _builtins.str:
         """
-        The Alibaba cloud IP address of the VBR instance.
+        (String) The Alibaba cloud IP address of the VBR instance.
         """
         return pulumi.get(self, "local_gateway_ip")
 
@@ -1763,7 +2003,7 @@ class GetVbrPconnAssociationsAssociationResult(dict):
     @pulumi.getter(name="localIpv6GatewayIp")
     def local_ipv6_gateway_ip(self) -> _builtins.str:
         """
-        The IPv6 address on the Alibaba Cloud side of the VBR instance.
+        (String) The IPv6 address on the Alibaba Cloud side of the VBR instance.
         """
         return pulumi.get(self, "local_ipv6_gateway_ip")
 
@@ -1771,7 +2011,7 @@ class GetVbrPconnAssociationsAssociationResult(dict):
     @pulumi.getter(name="peerGatewayIp")
     def peer_gateway_ip(self) -> _builtins.str:
         """
-        The client IP address of the VBR instance.
+        (String) The client IP address of the VBR instance.
         """
         return pulumi.get(self, "peer_gateway_ip")
 
@@ -1779,7 +2019,7 @@ class GetVbrPconnAssociationsAssociationResult(dict):
     @pulumi.getter(name="peerIpv6GatewayIp")
     def peer_ipv6_gateway_ip(self) -> _builtins.str:
         """
-        The IPv6 address of the client side of the VBR instance.
+        (String) The IPv6 address of the client side of the VBR instance.
         """
         return pulumi.get(self, "peer_ipv6_gateway_ip")
 
@@ -1787,7 +2027,7 @@ class GetVbrPconnAssociationsAssociationResult(dict):
     @pulumi.getter(name="peeringIpv6SubnetMask")
     def peering_ipv6_subnet_mask(self) -> _builtins.str:
         """
-        The subnet mask of the Alibaba Cloud side and the client side of the VBR instance.Two IPv6 addresses must be in the same subnet.
+        (String) The subnet mask of the Alibaba Cloud side and the client side of the VBR instance.Two IPv6 addresses must be in the same subnet.
         """
         return pulumi.get(self, "peering_ipv6_subnet_mask")
 
@@ -1795,7 +2035,7 @@ class GetVbrPconnAssociationsAssociationResult(dict):
     @pulumi.getter(name="peeringSubnetMask")
     def peering_subnet_mask(self) -> _builtins.str:
         """
-        The subnet mask of the Alibaba Cloud side and the client side of the VBR instance.The two IP addresses must be in the same subnet.
+        (String) The subnet mask of the Alibaba Cloud side and the client side of the VBR instance.The two IP addresses must be in the same subnet.
         """
         return pulumi.get(self, "peering_subnet_mask")
 
@@ -1803,7 +2043,7 @@ class GetVbrPconnAssociationsAssociationResult(dict):
     @pulumi.getter(name="physicalConnectionId")
     def physical_connection_id(self) -> _builtins.str:
         """
-        The ID of the leased line instance.
+        (String) The ID of the leased line instance.
         """
         return pulumi.get(self, "physical_connection_id")
 
@@ -1811,7 +2051,7 @@ class GetVbrPconnAssociationsAssociationResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 
@@ -1827,7 +2067,7 @@ class GetVbrPconnAssociationsAssociationResult(dict):
     @pulumi.getter(name="vlanId")
     def vlan_id(self) -> _builtins.int:
         """
-        VLAN ID of the VBR.
+        (Int) VLAN ID of the VBR.
         """
         return pulumi.get(self, "vlan_id")
 
@@ -1902,39 +2142,39 @@ class GetVirtualBorderRoutersRouterResult(dict):
                  vlan_id: _builtins.int,
                  vlan_interface_id: _builtins.str):
         """
-        :param _builtins.str access_point_id: The physical leased line access point ID.
-        :param _builtins.str activation_time: The first activation time of VBR.
-        :param _builtins.str circuit_code: Operators for physical connection circuit provided coding.
-        :param _builtins.str cloud_box_instance_id: Box Instance Id.
-        :param _builtins.str create_time: The representative of the creation time resources attribute field.
-        :param _builtins.str description: The description of VBR. Length is from 2 to 256 characters, must start with a letter or the Chinese at the beginning, but not at the http:// Or https:// at the beginning.
-        :param _builtins.int detect_multiplier: Detection time multiplier that recipient allows the sender to send a message of the maximum allowable connections for the number of packets, used to detect whether the link normal. Value: 3~10.
-        :param _builtins.str ecc_id: High Speed Migration Service Instance Id.
-        :param _builtins.bool enable_ipv6: Whether to Enable IPv6.
-        :param _builtins.str id: The ID of the Virtual Border Router.
-        :param _builtins.str local_gateway_ip: Alibaba Cloud-Connected IPv4 address.
-        :param _builtins.str local_ipv6_gateway_ip: Alibaba Cloud-Connected IPv6 Address.
-        :param _builtins.int min_rx_interval: Configure BFD packet reception interval of values include: 200~1000, unit: ms.
-        :param _builtins.int min_tx_interval: Configure BFD packet transmission interval maximum value: 200~1000, unit: ms.
-        :param _builtins.str payment_vbr_expire_time: The Billing of the Extended Time.
-        :param _builtins.str peer_gateway_ip: The Client-Side Interconnection IPv4 Address.
-        :param _builtins.str peer_ipv6_gateway_ip: The Client-Side Interconnection IPv6 Address.
-        :param _builtins.str peering_ipv6_subnet_mask: Alibaba Cloud-Connected IPv6 with Client-Side Interconnection IPv6 of Subnet Mask.
-        :param _builtins.str peering_subnet_mask: Alibaba Cloud-Connected IPv4 and Client-Side Interconnection IPv4 of Subnet Mask.
-        :param _builtins.str physical_connection_business_status: Physical Private Line Service Status Value Normal: Normal, financiallocked: If You Lock.
-        :param _builtins.str physical_connection_id: The ID of the Physical Connection to Which the ID.
-        :param _builtins.str physical_connection_owner_uid: Physical Private Line Where the Account ID.
-        :param _builtins.str physical_connection_status: Physical Private Line State.
-        :param _builtins.str recovery_time: The Last from a Terminated State to the Active State of the Time.
-        :param _builtins.str route_table_id: Route Table ID.
+        :param _builtins.str access_point_id: (String) The physical leased line access point ID.
+        :param _builtins.str activation_time: (String) The first activation time of VBR.
+        :param _builtins.str circuit_code: (String) Operators for physical connection circuit provided coding.
+        :param _builtins.str cloud_box_instance_id: (String) Box Instance Id.
+        :param _builtins.str create_time: (String) The representative of the creation time resources attribute field.
+        :param _builtins.str description: (String) The description of VBR. Length is from 2 to 256 characters, must start with a letter or the Chinese at the beginning, but not at the http:// Or https:// at the beginning.
+        :param _builtins.int detect_multiplier: (Int) Detection time multiplier that recipient allows the sender to send a message of the maximum allowable connections for the number of packets, used to detect whether the link normal. Value: 3~10.
+        :param _builtins.str ecc_id: (String) High Speed Migration Service Instance Id.
+        :param _builtins.bool enable_ipv6: (Bool) Whether to Enable IPv6.
+        :param _builtins.str id: (String) The ID of the Virtual Border Router.
+        :param _builtins.str local_gateway_ip: (String) Alibaba Cloud-Connected IPv4 address.
+        :param _builtins.str local_ipv6_gateway_ip: (String) Alibaba Cloud-Connected IPv6 Address.
+        :param _builtins.int min_rx_interval: (Int) Configure BFD packet reception interval of values include: 200~1000, unit: ms.
+        :param _builtins.int min_tx_interval: (Int) Configure BFD packet transmission interval maximum value: 200~1000, unit: ms.
+        :param _builtins.str payment_vbr_expire_time: (String) The Billing of the Extended Time.
+        :param _builtins.str peer_gateway_ip: (String) The Client-Side Interconnection IPv4 Address.
+        :param _builtins.str peer_ipv6_gateway_ip: (String) The Client-Side Interconnection IPv6 Address.
+        :param _builtins.str peering_ipv6_subnet_mask: (String) Alibaba Cloud-Connected IPv6 with Client-Side Interconnection IPv6 of Subnet Mask.
+        :param _builtins.str peering_subnet_mask: (String) Alibaba Cloud-Connected IPv4 and Client-Side Interconnection IPv4 of Subnet Mask.
+        :param _builtins.str physical_connection_business_status: (String) Physical Private Line Service Status Value Normal: Normal, financiallocked: If You Lock.
+        :param _builtins.str physical_connection_id: (String) The ID of the Physical Connection to Which the ID.
+        :param _builtins.str physical_connection_owner_uid: (String) Physical Private Line Where the Account ID.
+        :param _builtins.str physical_connection_status: (String) Physical Private Line State.
+        :param _builtins.str recovery_time: (String) The Last from a Terminated State to the Active State of the Time.
+        :param _builtins.str route_table_id: (String) Route Table ID.
         :param _builtins.str status: The instance state with. Valid values: `active`, `deleting`, `recovering`, `terminated`, `terminating`, `unconfirmed`.
         :param Mapping[str, _builtins.str] tags: A map of tags to filter Virtual Border Routers that match the given tags.
-        :param _builtins.str termination_time: The Most Recent Was Aborted by the Time.
-        :param _builtins.str type: VBR Type.
-        :param _builtins.str virtual_border_router_id: The VBR ID.
-        :param _builtins.str virtual_border_router_name: The name of VBR. Length is from 2 to 128 characters, must start with a letter or the Chinese at the beginning can contain numbers, the underscore character (_) and dash (-). But do not start with http:// or https:// at the beginning.
-        :param _builtins.int vlan_id: The VLAN ID of the VBR. Value range: 0~2999.
-        :param _builtins.str vlan_interface_id: The ID of the Router Interface.
+        :param _builtins.str termination_time: (String) The Most Recent Was Aborted by the Time.
+        :param _builtins.str type: (String) VBR Type.
+        :param _builtins.str virtual_border_router_id: (String) The VBR ID.
+        :param _builtins.str virtual_border_router_name: (String) The name of VBR. Length is from 2 to 128 characters, must start with a letter or the Chinese at the beginning can contain numbers, the underscore character (_) and dash (-). But do not start with http:// or https:// at the beginning.
+        :param _builtins.int vlan_id: (Int) The VLAN ID of the VBR. Value range: 0~2999.
+        :param _builtins.str vlan_interface_id: (String) The ID of the Router Interface.
         """
         pulumi.set(__self__, "access_point_id", access_point_id)
         pulumi.set(__self__, "activation_time", activation_time)
@@ -1974,7 +2214,7 @@ class GetVirtualBorderRoutersRouterResult(dict):
     @pulumi.getter(name="accessPointId")
     def access_point_id(self) -> _builtins.str:
         """
-        The physical leased line access point ID.
+        (String) The physical leased line access point ID.
         """
         return pulumi.get(self, "access_point_id")
 
@@ -1982,7 +2222,7 @@ class GetVirtualBorderRoutersRouterResult(dict):
     @pulumi.getter(name="activationTime")
     def activation_time(self) -> _builtins.str:
         """
-        The first activation time of VBR.
+        (String) The first activation time of VBR.
         """
         return pulumi.get(self, "activation_time")
 
@@ -1990,7 +2230,7 @@ class GetVirtualBorderRoutersRouterResult(dict):
     @pulumi.getter(name="circuitCode")
     def circuit_code(self) -> _builtins.str:
         """
-        Operators for physical connection circuit provided coding.
+        (String) Operators for physical connection circuit provided coding.
         """
         return pulumi.get(self, "circuit_code")
 
@@ -1998,7 +2238,7 @@ class GetVirtualBorderRoutersRouterResult(dict):
     @pulumi.getter(name="cloudBoxInstanceId")
     def cloud_box_instance_id(self) -> _builtins.str:
         """
-        Box Instance Id.
+        (String) Box Instance Id.
         """
         return pulumi.get(self, "cloud_box_instance_id")
 
@@ -2006,7 +2246,7 @@ class GetVirtualBorderRoutersRouterResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The representative of the creation time resources attribute field.
+        (String) The representative of the creation time resources attribute field.
         """
         return pulumi.get(self, "create_time")
 
@@ -2014,7 +2254,7 @@ class GetVirtualBorderRoutersRouterResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of VBR. Length is from 2 to 256 characters, must start with a letter or the Chinese at the beginning, but not at the http:// Or https:// at the beginning.
+        (String) The description of VBR. Length is from 2 to 256 characters, must start with a letter or the Chinese at the beginning, but not at the http:// Or https:// at the beginning.
         """
         return pulumi.get(self, "description")
 
@@ -2022,7 +2262,7 @@ class GetVirtualBorderRoutersRouterResult(dict):
     @pulumi.getter(name="detectMultiplier")
     def detect_multiplier(self) -> _builtins.int:
         """
-        Detection time multiplier that recipient allows the sender to send a message of the maximum allowable connections for the number of packets, used to detect whether the link normal. Value: 3~10.
+        (Int) Detection time multiplier that recipient allows the sender to send a message of the maximum allowable connections for the number of packets, used to detect whether the link normal. Value: 3~10.
         """
         return pulumi.get(self, "detect_multiplier")
 
@@ -2030,7 +2270,7 @@ class GetVirtualBorderRoutersRouterResult(dict):
     @pulumi.getter(name="eccId")
     def ecc_id(self) -> _builtins.str:
         """
-        High Speed Migration Service Instance Id.
+        (String) High Speed Migration Service Instance Id.
         """
         return pulumi.get(self, "ecc_id")
 
@@ -2038,7 +2278,7 @@ class GetVirtualBorderRoutersRouterResult(dict):
     @pulumi.getter(name="enableIpv6")
     def enable_ipv6(self) -> _builtins.bool:
         """
-        Whether to Enable IPv6.
+        (Bool) Whether to Enable IPv6.
         """
         return pulumi.get(self, "enable_ipv6")
 
@@ -2046,7 +2286,7 @@ class GetVirtualBorderRoutersRouterResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Virtual Border Router.
+        (String) The ID of the Virtual Border Router.
         """
         return pulumi.get(self, "id")
 
@@ -2054,7 +2294,7 @@ class GetVirtualBorderRoutersRouterResult(dict):
     @pulumi.getter(name="localGatewayIp")
     def local_gateway_ip(self) -> _builtins.str:
         """
-        Alibaba Cloud-Connected IPv4 address.
+        (String) Alibaba Cloud-Connected IPv4 address.
         """
         return pulumi.get(self, "local_gateway_ip")
 
@@ -2062,7 +2302,7 @@ class GetVirtualBorderRoutersRouterResult(dict):
     @pulumi.getter(name="localIpv6GatewayIp")
     def local_ipv6_gateway_ip(self) -> _builtins.str:
         """
-        Alibaba Cloud-Connected IPv6 Address.
+        (String) Alibaba Cloud-Connected IPv6 Address.
         """
         return pulumi.get(self, "local_ipv6_gateway_ip")
 
@@ -2070,7 +2310,7 @@ class GetVirtualBorderRoutersRouterResult(dict):
     @pulumi.getter(name="minRxInterval")
     def min_rx_interval(self) -> _builtins.int:
         """
-        Configure BFD packet reception interval of values include: 200~1000, unit: ms.
+        (Int) Configure BFD packet reception interval of values include: 200~1000, unit: ms.
         """
         return pulumi.get(self, "min_rx_interval")
 
@@ -2078,7 +2318,7 @@ class GetVirtualBorderRoutersRouterResult(dict):
     @pulumi.getter(name="minTxInterval")
     def min_tx_interval(self) -> _builtins.int:
         """
-        Configure BFD packet transmission interval maximum value: 200~1000, unit: ms.
+        (Int) Configure BFD packet transmission interval maximum value: 200~1000, unit: ms.
         """
         return pulumi.get(self, "min_tx_interval")
 
@@ -2086,7 +2326,7 @@ class GetVirtualBorderRoutersRouterResult(dict):
     @pulumi.getter(name="paymentVbrExpireTime")
     def payment_vbr_expire_time(self) -> _builtins.str:
         """
-        The Billing of the Extended Time.
+        (String) The Billing of the Extended Time.
         """
         return pulumi.get(self, "payment_vbr_expire_time")
 
@@ -2094,7 +2334,7 @@ class GetVirtualBorderRoutersRouterResult(dict):
     @pulumi.getter(name="peerGatewayIp")
     def peer_gateway_ip(self) -> _builtins.str:
         """
-        The Client-Side Interconnection IPv4 Address.
+        (String) The Client-Side Interconnection IPv4 Address.
         """
         return pulumi.get(self, "peer_gateway_ip")
 
@@ -2102,7 +2342,7 @@ class GetVirtualBorderRoutersRouterResult(dict):
     @pulumi.getter(name="peerIpv6GatewayIp")
     def peer_ipv6_gateway_ip(self) -> _builtins.str:
         """
-        The Client-Side Interconnection IPv6 Address.
+        (String) The Client-Side Interconnection IPv6 Address.
         """
         return pulumi.get(self, "peer_ipv6_gateway_ip")
 
@@ -2110,7 +2350,7 @@ class GetVirtualBorderRoutersRouterResult(dict):
     @pulumi.getter(name="peeringIpv6SubnetMask")
     def peering_ipv6_subnet_mask(self) -> _builtins.str:
         """
-        Alibaba Cloud-Connected IPv6 with Client-Side Interconnection IPv6 of Subnet Mask.
+        (String) Alibaba Cloud-Connected IPv6 with Client-Side Interconnection IPv6 of Subnet Mask.
         """
         return pulumi.get(self, "peering_ipv6_subnet_mask")
 
@@ -2118,7 +2358,7 @@ class GetVirtualBorderRoutersRouterResult(dict):
     @pulumi.getter(name="peeringSubnetMask")
     def peering_subnet_mask(self) -> _builtins.str:
         """
-        Alibaba Cloud-Connected IPv4 and Client-Side Interconnection IPv4 of Subnet Mask.
+        (String) Alibaba Cloud-Connected IPv4 and Client-Side Interconnection IPv4 of Subnet Mask.
         """
         return pulumi.get(self, "peering_subnet_mask")
 
@@ -2126,7 +2366,7 @@ class GetVirtualBorderRoutersRouterResult(dict):
     @pulumi.getter(name="physicalConnectionBusinessStatus")
     def physical_connection_business_status(self) -> _builtins.str:
         """
-        Physical Private Line Service Status Value Normal: Normal, financiallocked: If You Lock.
+        (String) Physical Private Line Service Status Value Normal: Normal, financiallocked: If You Lock.
         """
         return pulumi.get(self, "physical_connection_business_status")
 
@@ -2134,7 +2374,7 @@ class GetVirtualBorderRoutersRouterResult(dict):
     @pulumi.getter(name="physicalConnectionId")
     def physical_connection_id(self) -> _builtins.str:
         """
-        The ID of the Physical Connection to Which the ID.
+        (String) The ID of the Physical Connection to Which the ID.
         """
         return pulumi.get(self, "physical_connection_id")
 
@@ -2142,7 +2382,7 @@ class GetVirtualBorderRoutersRouterResult(dict):
     @pulumi.getter(name="physicalConnectionOwnerUid")
     def physical_connection_owner_uid(self) -> _builtins.str:
         """
-        Physical Private Line Where the Account ID.
+        (String) Physical Private Line Where the Account ID.
         """
         return pulumi.get(self, "physical_connection_owner_uid")
 
@@ -2150,7 +2390,7 @@ class GetVirtualBorderRoutersRouterResult(dict):
     @pulumi.getter(name="physicalConnectionStatus")
     def physical_connection_status(self) -> _builtins.str:
         """
-        Physical Private Line State.
+        (String) Physical Private Line State.
         """
         return pulumi.get(self, "physical_connection_status")
 
@@ -2158,7 +2398,7 @@ class GetVirtualBorderRoutersRouterResult(dict):
     @pulumi.getter(name="recoveryTime")
     def recovery_time(self) -> _builtins.str:
         """
-        The Last from a Terminated State to the Active State of the Time.
+        (String) The Last from a Terminated State to the Active State of the Time.
         """
         return pulumi.get(self, "recovery_time")
 
@@ -2166,7 +2406,7 @@ class GetVirtualBorderRoutersRouterResult(dict):
     @pulumi.getter(name="routeTableId")
     def route_table_id(self) -> _builtins.str:
         """
-        Route Table ID.
+        (String) Route Table ID.
         """
         return pulumi.get(self, "route_table_id")
 
@@ -2190,7 +2430,7 @@ class GetVirtualBorderRoutersRouterResult(dict):
     @pulumi.getter(name="terminationTime")
     def termination_time(self) -> _builtins.str:
         """
-        The Most Recent Was Aborted by the Time.
+        (String) The Most Recent Was Aborted by the Time.
         """
         return pulumi.get(self, "termination_time")
 
@@ -2198,7 +2438,7 @@ class GetVirtualBorderRoutersRouterResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        VBR Type.
+        (String) VBR Type.
         """
         return pulumi.get(self, "type")
 
@@ -2206,7 +2446,7 @@ class GetVirtualBorderRoutersRouterResult(dict):
     @pulumi.getter(name="virtualBorderRouterId")
     def virtual_border_router_id(self) -> _builtins.str:
         """
-        The VBR ID.
+        (String) The VBR ID.
         """
         return pulumi.get(self, "virtual_border_router_id")
 
@@ -2214,7 +2454,7 @@ class GetVirtualBorderRoutersRouterResult(dict):
     @pulumi.getter(name="virtualBorderRouterName")
     def virtual_border_router_name(self) -> _builtins.str:
         """
-        The name of VBR. Length is from 2 to 128 characters, must start with a letter or the Chinese at the beginning can contain numbers, the underscore character (_) and dash (-). But do not start with http:// or https:// at the beginning.
+        (String) The name of VBR. Length is from 2 to 128 characters, must start with a letter or the Chinese at the beginning can contain numbers, the underscore character (_) and dash (-). But do not start with http:// or https:// at the beginning.
         """
         return pulumi.get(self, "virtual_border_router_name")
 
@@ -2222,7 +2462,7 @@ class GetVirtualBorderRoutersRouterResult(dict):
     @pulumi.getter(name="vlanId")
     def vlan_id(self) -> _builtins.int:
         """
-        The VLAN ID of the VBR. Value range: 0~2999.
+        (Int) The VLAN ID of the VBR. Value range: 0~2999.
         """
         return pulumi.get(self, "vlan_id")
 
@@ -2230,7 +2470,7 @@ class GetVirtualBorderRoutersRouterResult(dict):
     @pulumi.getter(name="vlanInterfaceId")
     def vlan_interface_id(self) -> _builtins.str:
         """
-        The ID of the Router Interface.
+        (String) The ID of the Router Interface.
         """
         return pulumi.get(self, "vlan_interface_id")
 
@@ -2267,39 +2507,39 @@ class GetVirtualPhysicalConnectionsConnectionResult(dict):
                  vlan_id: _builtins.int,
                  vpconn_ali_uid: _builtins.str):
         """
-        :param _builtins.str access_point_id: The ID of the access point of the physical connection.
-        :param _builtins.str ad_location: The physical location where the physical connection access device is located.
-        :param _builtins.str bandwidth: The bandwidth of the physical connection. Unit: Mbps.
+        :param _builtins.str access_point_id: (String) The ID of the access point of the physical connection.
+        :param _builtins.str ad_location: (String) The physical location where the physical connection access device is located.
+        :param _builtins.str bandwidth: (String) The bandwidth of the physical connection. Unit: Mbps.
         :param _builtins.str business_status: The commercial status of the physical line. Value:
-               - **Normal**: activated.
-               - **Financialized**: Arrears locked.
-               - **SecurityLocked**: locked for security reasons.
-        :param _builtins.str circuit_code: The circuit code provided by the operator for the physical connection.
-        :param _builtins.str create_time: The creation time of the resource
-        :param _builtins.str description: The description of the physical connection.
-        :param _builtins.str enabled_time: The opening time of the physical connection.
-        :param _builtins.str end_time: The expiration time of the shared line.Time is expressed according to ISO8601 standard and UTC time is used. The format is: YYYY-MM-DDThh:mm:ssZ.
-        :param _builtins.str expect_spec: The estimated bandwidth value of the shared line. The expected bandwidth value will not take effect until the payment is completed.Unit: **M** indicates Mbps,**G** indicates Gbps.
-        :param _builtins.str id: The ID of the Virtual Physical Connection.
-        :param _builtins.str line_operator: Operators that provide access to physical lines. Value:-**CT**: China Telecom.-**CU**: China Unicom.-**CM**: China Mobile.-**CO**: China Other.-**Equinix**:Equinix.-**Other**: Other abroad.
-        :param _builtins.str loa_status: The state of LOA. Value:-**Applying**:LOA application.-**Accept**:LOA application passed.-**Available**:LOA is Available.-**Rejected**:LOA application Rejected.-**Completing**: The dedicated line is under construction.-**Complete**: The construction of the dedicated line is completed.-**Deleted**:LOA has been Deleted.
-        :param _builtins.str order_mode: The payment method of shared dedicated line. Value:-**PayByPhysicalConnectionOwner**: indicates that the owner of the physical line associated with the shared line pays.-**PayByVirtualPhysicalConnectionOwner**: indicates that the owner of the shared line pays.
-        :param _builtins.str parent_physical_connection_ali_uid: The ID of the Alibaba Cloud account (primary account) to which the physical connection belongs.
+               - `Normal`: activated.
+               - `FinancialLocked`: Arrears locked.
+               - `SecurityLocked`: locked for security reasons.
+        :param _builtins.str circuit_code: (String) The circuit code provided by the operator for the physical connection.
+        :param _builtins.str create_time: (String) The creation time of the resource
+        :param _builtins.str description: (String) The description of the physical connection.
+        :param _builtins.str enabled_time: (String) The opening time of the physical connection.
+        :param _builtins.str end_time: (String) The expiration time of the shared line.Time is expressed according to ISO8601 standard and UTC time is used. The format is: YYYY-MM-DDThh:mm:ssZ.
+        :param _builtins.str expect_spec: (String) The estimated bandwidth value of the shared line. The expected bandwidth value will not take effect until the payment is completed.Unit: **M** indicates Mbps,**G** indicates Gbps.
+        :param _builtins.str id: (String) The ID of the Virtual Physical Connection.
+        :param _builtins.str line_operator: (String) Operators that provide access to physical lines. Value:-**CT**: China Telecom.-**CU**: China Unicom.-**CM**: China Mobile.-**CO**: China Other.-**Equinix**:Equinix.-**Other**: Other abroad.
+        :param _builtins.str loa_status: (String) The state of LOA. Value:-**Applying**:LOA application.-**Accept**:LOA application passed.-**Available**:LOA is Available.-**Rejected**:LOA application Rejected.-**Completing**: The dedicated line is under construction.-**Complete**: The construction of the dedicated line is completed.-**Deleted**:LOA has been Deleted.
+        :param _builtins.str order_mode: (String) The payment method of shared dedicated line. Value:-**PayByPhysicalConnectionOwner**: indicates that the owner of the physical line associated with the shared line pays.-**PayByVirtualPhysicalConnectionOwner**: indicates that the owner of the shared line pays.
+        :param _builtins.str parent_physical_connection_ali_uid: (String) The ID of the Alibaba Cloud account (primary account) to which the physical connection belongs.
         :param _builtins.str parent_physical_connection_id: The ID of the instance of the physical connection.
-        :param _builtins.str peer_location: The geographic location of the local data center.
-        :param _builtins.str port_number: The port number of the physical connection device.
-        :param _builtins.str port_type: Physical connection port type. Value:-**100Base-T**: 100 megabytes port.-**1000Base-T**: Gigabit port.-**1000Base-LX**: Gigabit single mode optical port (10km).-**10GBase-T**: 10 Gigabit port.-**10GBase-LR**: 10 Gigabit single mode optical port (10km).-**40GBase-LR**: 40 megabytes single-mode optical port.-**100GBase-LR**: 100,000 megabytes single-mode optical port.
-        :param _builtins.str redundant_physical_connection_id: The ID of the redundant physical connection.
-        :param _builtins.str resource_group_id: The resource group id
-        :param _builtins.str spec: The bandwidth value of the shared line.Unit: **M** indicates Mbps,**G** indicates Gbps.
-        :param _builtins.str status: The status of the resource
-        :param _builtins.str virtual_physical_connection_id: The ID of the hosted connection
-        :param _builtins.str virtual_physical_connection_name: The name of the physical connection.
+        :param _builtins.str peer_location: (String) The geographic location of the local data center.
+        :param _builtins.str port_number: (String) The port number of the physical connection device.
+        :param _builtins.str port_type: (String) Physical connection port type. Value:-**100Base-T**: 100 megabytes port.-**1000Base-T**: Gigabit port.-**1000Base-LX**: Gigabit single mode optical port (10km).-**10GBase-T**: 10 Gigabit port.-**10GBase-LR**: 10 Gigabit single mode optical port (10km).-**40GBase-LR**: 40 megabytes single-mode optical port.-**100GBase-LR**: 100,000 megabytes single-mode optical port.
+        :param _builtins.str redundant_physical_connection_id: (String) The ID of the redundant physical connection.
+        :param _builtins.str resource_group_id: (String) The resource group id
+        :param _builtins.str spec: (String) The bandwidth value of the shared line.Unit: **M** indicates Mbps,**G** indicates Gbps.
+        :param _builtins.str status: (String) The status of the resource
+        :param _builtins.str virtual_physical_connection_id: (String) The ID of the hosted connection
+        :param _builtins.str virtual_physical_connection_name: (String) The name of the physical connection.
         :param _builtins.str virtual_physical_connection_status: The business status of the shared line. Value:
-               - **Confirmed**: The shared line has been Confirmed to receive.
-               - **UnConfirmed**: The shared line has not been confirmed to be received.
-               - **Deleted**: The shared line has been Deleted.
-        :param _builtins.int vlan_id: The VLAN ID of the shared leased line.
+               - `Confirmed`: The shared line has been Confirmed to receive.
+               - `UnConfirmed`: The shared line has not been confirmed to be received.
+               - `Deleted`: The shared line has been Deleted.
+        :param _builtins.int vlan_id: (Int) The VLAN ID of the shared leased line.
         :param _builtins.str vpconn_ali_uid: The ID of the Alibaba Cloud account (primary account) of the owner of the shared line.
         """
         pulumi.set(__self__, "access_point_id", access_point_id)
@@ -2335,7 +2575,7 @@ class GetVirtualPhysicalConnectionsConnectionResult(dict):
     @pulumi.getter(name="accessPointId")
     def access_point_id(self) -> _builtins.str:
         """
-        The ID of the access point of the physical connection.
+        (String) The ID of the access point of the physical connection.
         """
         return pulumi.get(self, "access_point_id")
 
@@ -2343,7 +2583,7 @@ class GetVirtualPhysicalConnectionsConnectionResult(dict):
     @pulumi.getter(name="adLocation")
     def ad_location(self) -> _builtins.str:
         """
-        The physical location where the physical connection access device is located.
+        (String) The physical location where the physical connection access device is located.
         """
         return pulumi.get(self, "ad_location")
 
@@ -2351,7 +2591,7 @@ class GetVirtualPhysicalConnectionsConnectionResult(dict):
     @pulumi.getter
     def bandwidth(self) -> _builtins.str:
         """
-        The bandwidth of the physical connection. Unit: Mbps.
+        (String) The bandwidth of the physical connection. Unit: Mbps.
         """
         return pulumi.get(self, "bandwidth")
 
@@ -2360,9 +2600,9 @@ class GetVirtualPhysicalConnectionsConnectionResult(dict):
     def business_status(self) -> _builtins.str:
         """
         The commercial status of the physical line. Value:
-        - **Normal**: activated.
-        - **Financialized**: Arrears locked.
-        - **SecurityLocked**: locked for security reasons.
+        - `Normal`: activated.
+        - `FinancialLocked`: Arrears locked.
+        - `SecurityLocked`: locked for security reasons.
         """
         return pulumi.get(self, "business_status")
 
@@ -2370,7 +2610,7 @@ class GetVirtualPhysicalConnectionsConnectionResult(dict):
     @pulumi.getter(name="circuitCode")
     def circuit_code(self) -> _builtins.str:
         """
-        The circuit code provided by the operator for the physical connection.
+        (String) The circuit code provided by the operator for the physical connection.
         """
         return pulumi.get(self, "circuit_code")
 
@@ -2378,7 +2618,7 @@ class GetVirtualPhysicalConnectionsConnectionResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -2386,7 +2626,7 @@ class GetVirtualPhysicalConnectionsConnectionResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the physical connection.
+        (String) The description of the physical connection.
         """
         return pulumi.get(self, "description")
 
@@ -2394,7 +2634,7 @@ class GetVirtualPhysicalConnectionsConnectionResult(dict):
     @pulumi.getter(name="enabledTime")
     def enabled_time(self) -> _builtins.str:
         """
-        The opening time of the physical connection.
+        (String) The opening time of the physical connection.
         """
         return pulumi.get(self, "enabled_time")
 
@@ -2402,7 +2642,7 @@ class GetVirtualPhysicalConnectionsConnectionResult(dict):
     @pulumi.getter(name="endTime")
     def end_time(self) -> _builtins.str:
         """
-        The expiration time of the shared line.Time is expressed according to ISO8601 standard and UTC time is used. The format is: YYYY-MM-DDThh:mm:ssZ.
+        (String) The expiration time of the shared line.Time is expressed according to ISO8601 standard and UTC time is used. The format is: YYYY-MM-DDThh:mm:ssZ.
         """
         return pulumi.get(self, "end_time")
 
@@ -2410,7 +2650,7 @@ class GetVirtualPhysicalConnectionsConnectionResult(dict):
     @pulumi.getter(name="expectSpec")
     def expect_spec(self) -> _builtins.str:
         """
-        The estimated bandwidth value of the shared line. The expected bandwidth value will not take effect until the payment is completed.Unit: **M** indicates Mbps,**G** indicates Gbps.
+        (String) The estimated bandwidth value of the shared line. The expected bandwidth value will not take effect until the payment is completed.Unit: **M** indicates Mbps,**G** indicates Gbps.
         """
         return pulumi.get(self, "expect_spec")
 
@@ -2418,7 +2658,7 @@ class GetVirtualPhysicalConnectionsConnectionResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Virtual Physical Connection.
+        (String) The ID of the Virtual Physical Connection.
         """
         return pulumi.get(self, "id")
 
@@ -2426,7 +2666,7 @@ class GetVirtualPhysicalConnectionsConnectionResult(dict):
     @pulumi.getter(name="lineOperator")
     def line_operator(self) -> _builtins.str:
         """
-        Operators that provide access to physical lines. Value:-**CT**: China Telecom.-**CU**: China Unicom.-**CM**: China Mobile.-**CO**: China Other.-**Equinix**:Equinix.-**Other**: Other abroad.
+        (String) Operators that provide access to physical lines. Value:-**CT**: China Telecom.-**CU**: China Unicom.-**CM**: China Mobile.-**CO**: China Other.-**Equinix**:Equinix.-**Other**: Other abroad.
         """
         return pulumi.get(self, "line_operator")
 
@@ -2434,7 +2674,7 @@ class GetVirtualPhysicalConnectionsConnectionResult(dict):
     @pulumi.getter(name="loaStatus")
     def loa_status(self) -> _builtins.str:
         """
-        The state of LOA. Value:-**Applying**:LOA application.-**Accept**:LOA application passed.-**Available**:LOA is Available.-**Rejected**:LOA application Rejected.-**Completing**: The dedicated line is under construction.-**Complete**: The construction of the dedicated line is completed.-**Deleted**:LOA has been Deleted.
+        (String) The state of LOA. Value:-**Applying**:LOA application.-**Accept**:LOA application passed.-**Available**:LOA is Available.-**Rejected**:LOA application Rejected.-**Completing**: The dedicated line is under construction.-**Complete**: The construction of the dedicated line is completed.-**Deleted**:LOA has been Deleted.
         """
         return pulumi.get(self, "loa_status")
 
@@ -2442,7 +2682,7 @@ class GetVirtualPhysicalConnectionsConnectionResult(dict):
     @pulumi.getter(name="orderMode")
     def order_mode(self) -> _builtins.str:
         """
-        The payment method of shared dedicated line. Value:-**PayByPhysicalConnectionOwner**: indicates that the owner of the physical line associated with the shared line pays.-**PayByVirtualPhysicalConnectionOwner**: indicates that the owner of the shared line pays.
+        (String) The payment method of shared dedicated line. Value:-**PayByPhysicalConnectionOwner**: indicates that the owner of the physical line associated with the shared line pays.-**PayByVirtualPhysicalConnectionOwner**: indicates that the owner of the shared line pays.
         """
         return pulumi.get(self, "order_mode")
 
@@ -2450,7 +2690,7 @@ class GetVirtualPhysicalConnectionsConnectionResult(dict):
     @pulumi.getter(name="parentPhysicalConnectionAliUid")
     def parent_physical_connection_ali_uid(self) -> _builtins.str:
         """
-        The ID of the Alibaba Cloud account (primary account) to which the physical connection belongs.
+        (String) The ID of the Alibaba Cloud account (primary account) to which the physical connection belongs.
         """
         return pulumi.get(self, "parent_physical_connection_ali_uid")
 
@@ -2466,7 +2706,7 @@ class GetVirtualPhysicalConnectionsConnectionResult(dict):
     @pulumi.getter(name="peerLocation")
     def peer_location(self) -> _builtins.str:
         """
-        The geographic location of the local data center.
+        (String) The geographic location of the local data center.
         """
         return pulumi.get(self, "peer_location")
 
@@ -2474,7 +2714,7 @@ class GetVirtualPhysicalConnectionsConnectionResult(dict):
     @pulumi.getter(name="portNumber")
     def port_number(self) -> _builtins.str:
         """
-        The port number of the physical connection device.
+        (String) The port number of the physical connection device.
         """
         return pulumi.get(self, "port_number")
 
@@ -2482,7 +2722,7 @@ class GetVirtualPhysicalConnectionsConnectionResult(dict):
     @pulumi.getter(name="portType")
     def port_type(self) -> _builtins.str:
         """
-        Physical connection port type. Value:-**100Base-T**: 100 megabytes port.-**1000Base-T**: Gigabit port.-**1000Base-LX**: Gigabit single mode optical port (10km).-**10GBase-T**: 10 Gigabit port.-**10GBase-LR**: 10 Gigabit single mode optical port (10km).-**40GBase-LR**: 40 megabytes single-mode optical port.-**100GBase-LR**: 100,000 megabytes single-mode optical port.
+        (String) Physical connection port type. Value:-**100Base-T**: 100 megabytes port.-**1000Base-T**: Gigabit port.-**1000Base-LX**: Gigabit single mode optical port (10km).-**10GBase-T**: 10 Gigabit port.-**10GBase-LR**: 10 Gigabit single mode optical port (10km).-**40GBase-LR**: 40 megabytes single-mode optical port.-**100GBase-LR**: 100,000 megabytes single-mode optical port.
         """
         return pulumi.get(self, "port_type")
 
@@ -2490,7 +2730,7 @@ class GetVirtualPhysicalConnectionsConnectionResult(dict):
     @pulumi.getter(name="redundantPhysicalConnectionId")
     def redundant_physical_connection_id(self) -> _builtins.str:
         """
-        The ID of the redundant physical connection.
+        (String) The ID of the redundant physical connection.
         """
         return pulumi.get(self, "redundant_physical_connection_id")
 
@@ -2498,7 +2738,7 @@ class GetVirtualPhysicalConnectionsConnectionResult(dict):
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> _builtins.str:
         """
-        The resource group id
+        (String) The resource group id
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -2506,7 +2746,7 @@ class GetVirtualPhysicalConnectionsConnectionResult(dict):
     @pulumi.getter
     def spec(self) -> _builtins.str:
         """
-        The bandwidth value of the shared line.Unit: **M** indicates Mbps,**G** indicates Gbps.
+        (String) The bandwidth value of the shared line.Unit: **M** indicates Mbps,**G** indicates Gbps.
         """
         return pulumi.get(self, "spec")
 
@@ -2514,7 +2754,7 @@ class GetVirtualPhysicalConnectionsConnectionResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 
@@ -2522,7 +2762,7 @@ class GetVirtualPhysicalConnectionsConnectionResult(dict):
     @pulumi.getter(name="virtualPhysicalConnectionId")
     def virtual_physical_connection_id(self) -> _builtins.str:
         """
-        The ID of the hosted connection
+        (String) The ID of the hosted connection
         """
         return pulumi.get(self, "virtual_physical_connection_id")
 
@@ -2530,7 +2770,7 @@ class GetVirtualPhysicalConnectionsConnectionResult(dict):
     @pulumi.getter(name="virtualPhysicalConnectionName")
     def virtual_physical_connection_name(self) -> _builtins.str:
         """
-        The name of the physical connection.
+        (String) The name of the physical connection.
         """
         return pulumi.get(self, "virtual_physical_connection_name")
 
@@ -2539,9 +2779,9 @@ class GetVirtualPhysicalConnectionsConnectionResult(dict):
     def virtual_physical_connection_status(self) -> _builtins.str:
         """
         The business status of the shared line. Value:
-        - **Confirmed**: The shared line has been Confirmed to receive.
-        - **UnConfirmed**: The shared line has not been confirmed to be received.
-        - **Deleted**: The shared line has been Deleted.
+        - `Confirmed`: The shared line has been Confirmed to receive.
+        - `UnConfirmed`: The shared line has not been confirmed to be received.
+        - `Deleted`: The shared line has been Deleted.
         """
         return pulumi.get(self, "virtual_physical_connection_status")
 
@@ -2549,7 +2789,7 @@ class GetVirtualPhysicalConnectionsConnectionResult(dict):
     @pulumi.getter(name="vlanId")
     def vlan_id(self) -> _builtins.int:
         """
-        The VLAN ID of the shared leased line.
+        (Int) The VLAN ID of the shared leased line.
         """
         return pulumi.get(self, "vlan_id")
 

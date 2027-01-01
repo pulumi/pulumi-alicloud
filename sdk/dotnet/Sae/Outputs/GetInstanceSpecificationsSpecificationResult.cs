@@ -14,31 +14,31 @@ namespace Pulumi.AliCloud.Sae.Outputs
     public sealed class GetInstanceSpecificationsSpecificationResult
     {
         /// <summary>
-        /// CPU Size, Specifications for Micronucleus.
+        /// (Int) CPU Size, Specifications for Micronucleus.
         /// </summary>
         public readonly int Cpu;
         /// <summary>
-        /// Whether the instance is available. The value description is as follows:
+        /// (Bool) Whether the instance is available. `True` indicates that it is available, and `False` means unavailable.
         /// </summary>
         public readonly bool Enable;
         /// <summary>
-        /// The ID of the Instance Specification.
+        /// (String) The ID of the Instance Specification.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         public readonly string InstanceSpecificationId;
         /// <summary>
-        /// The Memory specifications for the MB.
+        /// (Int) The Memory specifications for the MB.
         /// </summary>
         public readonly int Memory;
         /// <summary>
-        /// The specification configuration name.
+        /// (String) The specification configuration name.
         /// </summary>
         public readonly string SpecInfo;
         /// <summary>
-        /// The specification configuration version.
+        /// (Int) The specification configuration version.
         /// </summary>
         public readonly int Version;
 

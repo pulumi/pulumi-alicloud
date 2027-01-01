@@ -14,29 +14,33 @@ namespace Pulumi.AliCloud.Vpn.Outputs
     public sealed class GetCustomerGatewaysGatewayResult
     {
         /// <summary>
-        /// The autonomous system number of the local data center gateway device of the VPN customer gateway.
+        /// (Int) The autonomous system number of the local data center gateway device of the VPN customer gateway.
         /// </summary>
         public readonly int Asn;
         /// <summary>
-        /// The creation time of the VPN customer gateway.
+        /// (String) The creation time of the VPN customer gateway.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The description of the VPN customer gateway.
+        /// (String) The description of the VPN customer gateway.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// ID of the VPN customer gateway .
+        /// (String) ID of the VPN customer gateway .
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ip address of the VPN customer gateway.
+        /// (String) The ip address of the VPN customer gateway.
         /// </summary>
         public readonly string IpAddress;
         /// <summary>
-        /// The name of the VPN customer gateway.
+        /// (String) The name of the VPN customer gateway.
         /// </summary>
         public readonly string Name;
+        /// <summary>
+        /// (Computed, String, Available since v2.5.0) The ID of the resource group to which the VPN customer gateway belongs.
+        /// </summary>
+        public readonly string ResourceGroupId;
 
         [OutputConstructor]
         private GetCustomerGatewaysGatewayResult(
@@ -50,7 +54,9 @@ namespace Pulumi.AliCloud.Vpn.Outputs
 
             string ipAddress,
 
-            string name)
+            string name,
+
+            string resourceGroupId)
         {
             Asn = asn;
             CreateTime = createTime;
@@ -58,6 +64,7 @@ namespace Pulumi.AliCloud.Vpn.Outputs
             Id = id;
             IpAddress = ipAddress;
             Name = name;
+            ResourceGroupId = resourceGroupId;
         }
     }
 }

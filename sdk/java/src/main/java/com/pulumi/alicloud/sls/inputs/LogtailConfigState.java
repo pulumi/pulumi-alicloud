@@ -48,14 +48,14 @@ public final class LogtailConfigState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Method of log entry
+     * Method of log entry. Valid values: `plugin`, `file`.
      * 
      */
     @Import(name="inputType")
     private @Nullable Output<String> inputType;
 
     /**
-     * @return Method of log entry
+     * @return Method of log entry. Valid values: `plugin`, `file`.
      * 
      */
     public Optional<Output<String>> inputType() {
@@ -227,7 +227,7 @@ public final class LogtailConfigState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param inputType Method of log entry
+         * @param inputType Method of log entry. Valid values: `plugin`, `file`.
          * 
          * @return builder
          * 
@@ -238,7 +238,7 @@ public final class LogtailConfigState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param inputType Method of log entry
+         * @param inputType Method of log entry. Valid values: `plugin`, `file`.
          * 
          * @return builder
          * 

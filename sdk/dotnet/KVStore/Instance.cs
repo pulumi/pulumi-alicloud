@@ -16,6 +16,8 @@ namespace Pulumi.AliCloud.KVStore
     /// 
     /// &gt; **NOTE:** Destroying a `PrePaid` instance fails with an error since v1.294.0. To destroy it, convert the instance to `PostPaid` by setting `PaymentType = "PostPaid"` and re-applying, or unsubscribe it in the Alibaba Cloud console. To remove the instance from the state only, run `terraform state rm`.
     /// 
+    /// &gt; **NOTE:** Refreshing a `Redis` type instance calls the `DescribeRoleZoneInfo` operation to read the additional bandwidth purchased for its data shards, so the RAM policy used by Terraform must allow `kvstore:DescribeRoleZoneInfo` in addition to the instance query permissions.
+    /// 
     /// ## Example Usage
     /// 
     /// Basic Usage
@@ -101,30 +103,33 @@ namespace Pulumi.AliCloud.KVStore
     ///         InstanceChargeType = "PrePaid",
     ///     });
     /// 
-    ///     // PrePaid instance can not deleted and there suggests using an existing vpc and vswitch, like default vpc.
-    ///     var defaultGetNetworks = AliCloud.Vpc.GetNetworks.Invoke(new()
+    ///     // Pulumi cannot destroy a PrePaid instance (see the NOTE at the top of this page), so payment_type and
+    ///     // period are commented out below to keep this example runnable. The example creates its own VPC and
+    ///     // vswitch instead of looking up a default one, so it works in accounts and regions without a default VPC.
+    ///     var defaultNetwork = new AliCloud.Vpc.Network("default", new()
     ///     {
-    ///         IsDefault = true,
+    ///         VpcName = name,
+    ///         CidrBlock = "192.168.0.0/16",
     ///     });
     /// 
-    ///     var defaultGetSwitches = AliCloud.Vpc.GetSwitches.Invoke(new()
+    ///     var defaultSwitch = new AliCloud.Vpc.Switch("default", new()
     ///     {
+    ///         VswitchName = name,
+    ///         CidrBlock = "192.168.0.0/24",
     ///         ZoneId = defaultGetZones.Apply(getZonesResult =&gt; getZonesResult.Zones[0]?.Id),
-    ///         VpcId = defaultGetNetworks.Apply(getNetworksResult =&gt; getNetworksResult.Ids[0]),
+    ///         VpcId = defaultNetwork.Id,
     ///     });
     /// 
     ///     var defaultInstance = new AliCloud.KVStore.Instance("default", new()
     ///     {
     ///         DbInstanceName = name,
-    ///         VswitchId = defaultGetSwitches.Apply(getSwitchesResult =&gt; getSwitchesResult.Ids[0]),
+    ///         VswitchId = defaultSwitch.Id,
     ///         ResourceGroupId = @default.Apply(@default =&gt; @default.Apply(getResourceGroupsResult =&gt; getResourceGroupsResult.Ids[0])),
     ///         ZoneId = defaultGetZones.Apply(getZonesResult =&gt; getZonesResult.Zones[0]?.Id),
     ///         SecondaryZoneId = defaultGetZones.Apply(getZonesResult =&gt; getZonesResult.Zones[1]?.Id),
     ///         InstanceClass = "redis.master.large.default",
     ///         InstanceType = "Redis",
     ///         EngineVersion = "5.0",
-    ///         PaymentType = "PrePaid",
-    ///         Period = "12",
     ///         SecurityIps = new[]
     ///         {
     ///             "10.23.12.24",
@@ -133,7 +138,7 @@ namespace Pulumi.AliCloud.KVStore
     ///         {
     ///             { "appendonly", "no" },
     ///             { "lazyfree-lazy-eviction", "no" },
-    ///             { "EvictionPolicy", "volatile-lru" },
+    ///             { "maxmemory-policy", "volatile-lru" },
     ///         },
     ///         Tags = 
     ///         {
@@ -208,7 +213,7 @@ namespace Pulumi.AliCloud.KVStore
     ///         {
     ///             { "appendonly", "yes" },
     ///             { "lazyfree-lazy-eviction", "yes" },
-    ///             { "EvictionPolicy", "volatile-lru" },
+    ///             { "maxmemory-policy", "volatile-lru" },
     ///         },
     ///         Tags = 
     ///         {
@@ -234,13 +239,21 @@ namespace Pulumi.AliCloud.KVStore
     public partial class Instance : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Whether to renewal a KVStore DBInstance automatically or not. It is valid when PaymentType is `PrePaid`. Default value: `False`.
+        /// The additional bandwidth to add to each data shard of the instance. Unit: MB/s. Setting this block adjusts the shard bandwidth to the specification default plus the configured value, which also changes the total `Bandwidth` of the instance. See `AdditionalBandwidth` below.
+        /// 
+        /// &gt; **NOTE:** The purchased bandwidth is read back from the `DescribeRoleZoneInfo` API as each data node's `CurrentBandWidth` minus its `DefaultBandWidth` (the specification default) for the shards managed by this resource, so bandwidth changed outside Terraform is detected on refresh. Removing a block does not release the purchased bandwidth of that shard; set its `Bandwidth` to `0` explicitly to release it. **NOTE:** The additional bandwidth is purchased for a limited order duration (the API default is 1 day) and must be renewed with the `RenewAdditionalBandwidth` operation before it expires; this resource does not manage the renewal or the order duration. The additional bandwidth is charged on a pay-as-you-go basis.
+        /// </summary>
+        [Output("additionalBandwidths")]
+        public Output<ImmutableArray<Outputs.InstanceAdditionalBandwidth>> AdditionalBandwidths { get; private set; } = null!;
+
+        /// <summary>
+        /// Whether to renewal a KVStore DBInstance automatically or not. It is valid when `PaymentType` is `PrePaid`. Default value: `False`.
         /// </summary>
         [Output("autoRenew")]
         public Output<bool?> AutoRenew { get; private set; } = null!;
 
         /// <summary>
-        /// Auto-renewal period of an KVStore DBInstance, in the unit of the month. It is valid when PaymentType is `PrePaid`. Valid values: [1~12]. Default value: `1`.
+        /// Auto-renewal period of an KVStore DBInstance, in the unit of the month. It is valid when `PaymentType` is `PrePaid`. Valid values: `1~12`. Default value: `1`.
         /// </summary>
         [Output("autoRenewPeriod")]
         public Output<int?> AutoRenewPeriod { get; private set; } = null!;
@@ -252,7 +265,7 @@ namespace Pulumi.AliCloud.KVStore
         public Output<bool?> AutoUseCoupon { get; private set; } = null!;
 
         /// <summary>
-        /// It has been deprecated from provider version 1.101.0 and `ZoneId` instead.
+        /// It has been deprecated from provider version 1.101.0 and `ZoneId` instead. This parameter conflicts with `ZoneId`.
         /// </summary>
         [Output("availabilityZone")]
         [Obsolete(@"Field 'availability_zone' has been deprecated from version 1.101.0. Use 'zone_id' instead.")]
@@ -277,10 +290,20 @@ namespace Pulumi.AliCloud.KVStore
         public Output<string> BackupTime { get; private set; } = null!;
 
         /// <summary>
-        /// The total bandwidth of the instance. **NOTE:** From version 1.232.0, `Bandwidth` can be set. If the instance is a cluster instance, `Bandwidth` must be divisible by the number of `ShardCount` in the instance, and if the instance is a read/write splitting instance, `Bandwidth` cannot be set.
+        /// The total bandwidth of the instance.
+        /// 
+        /// &gt; **NOTE:** From version 1.232.0, `Bandwidth` can be set. If the instance is a cluster instance, `Bandwidth` must be divisible by the number of `ShardCount` in the instance, and if the instance is a read/write splitting instance, `Bandwidth` cannot be set.
         /// </summary>
         [Output("bandwidth")]
         public Output<int> Bandwidth { get; private set; } = null!;
+
+        /// <summary>
+        /// Specifies whether to enable Elastic Burst for the instance. After it is enabled, the instance can temporarily burst beyond the default bandwidth limit during bandwidth auto scaling.
+        /// 
+        /// &gt; **NOTE:** This attribute is only submitted through the `EnableAdditionalBandwidth` API and cannot be read back by instance query APIs; Terraform keeps the configured value in the state. The additional bandwidth is charged on a pay-as-you-go basis.
+        /// </summary>
+        [Output("bandwidthBurst")]
+        public Output<bool?> BandwidthBurst { get; private set; } = null!;
 
         /// <summary>
         /// The ID of the event or the business information.
@@ -289,33 +312,37 @@ namespace Pulumi.AliCloud.KVStore
         public Output<string?> BusinessInfo { get; private set; } = null!;
 
         /// <summary>
+        /// (String) The common name of the CA certificate.
+        /// </summary>
+        [Output("caCertCommonName")]
+        public Output<string> CaCertCommonName { get; private set; } = null!;
+
+        /// <summary>
+        /// (String) The download URL of the CA certificate. This attribute is populated when `SslEnable` is set to `Enable`.
+        /// </summary>
+        [Output("caCertDownloadUrl")]
+        public Output<string> CaCertDownloadUrl { get; private set; } = null!;
+
+        /// <summary>
         /// The storage capacity of the KVStore DBInstance. Unit: MB.
         /// </summary>
         [Output("capacity")]
         public Output<int> Capacity { get; private set; } = null!;
 
         /// <summary>
-        /// The configuration of the KVStore DBInstance. Available parameters can refer to the latest docs [Instance configurations table](https://www.alibabacloud.com/help/en/redis/user-guide/supported-parameters).
+        /// The configuration of the KVStore DBInstance. Available parameters can refer to the latest docs [Instance configurations table](https://www.alibabacloud.com/help/en/redis/user-guide/supported-parameters). This parameter conflicts with `Parameters`.
         /// </summary>
         [Output("config")]
         public Output<ImmutableDictionary<string, string>> Config { get; private set; } = null!;
 
         /// <summary>
-        /// Intranet connection address of the KVStore instance.
+        /// (String) Intranet connection address of the KVStore instance.
         /// </summary>
         [Output("connectionDomain")]
         public Output<string> ConnectionDomain { get; private set; } = null!;
 
         /// <summary>
         /// Indicates whether the address is a private endpoint.
-        /// 
-        /// &gt; **NOTE:** The start time to the end time must be 1 hour. For example, the MaintainStartTime is 01:00Z, then the MaintainEndTime must be 02:00Z.
-        /// 
-        /// &gt; **NOTE:** You must specify at least one of the `Capacity` and `InstanceClass` parameters when you call create instance operation.
-        /// 
-        /// &gt; **NOTE:** The `PrivateIp` must be in the Classless Inter-Domain Routing (CIDR) block of the VSwitch to which the instance belongs.
-        /// 
-        /// &gt; **NOTE:** If you specify the `SrcdbInstanceId` parameter, you must specify the `BackupId` or `RestoreTime` parameter.
         /// </summary>
         [Output("connectionString")]
         [Obsolete(@"Field 'connection_string' has been deprecated from version 1.101.0. Please use resource 'alicloud_kvstore_connection' instead.")]
@@ -329,7 +356,9 @@ namespace Pulumi.AliCloud.KVStore
         public Output<string?> ConnectionStringPrefix { get; private set; } = null!;
 
         /// <summary>
-        /// The coupon code. **NOTE:** The default value `YouhuiquanPromotionOptionIdForBlank` removed since v1.216.0, this can cause your status file to change even if it has not been modified, so please review your change plan before apply change plan.
+        /// The coupon code.
+        /// 
+        /// &gt; **NOTE:** The default value `YouhuiquanPromotionOptionIdForBlank` removed since v1.216.0, this can cause your status file to change even if it has not been modified, so please review your change plan before apply change plan.
         /// </summary>
         [Output("couponNo")]
         public Output<string?> CouponNo { get; private set; } = null!;
@@ -361,10 +390,11 @@ namespace Pulumi.AliCloud.KVStore
         public Output<string?> EffectiveTime { get; private set; } = null!;
 
         /// <summary>
-        /// Turn on or off incremental backup. Valid values: `1`, `0`. Default value: `0`
+        /// Set to `1` to enable data flashback (incremental log backups) or `0` to disable it. If omitted, the provider keeps the server-side setting. To enable data flashback, use a supported Tair Enterprise Edition DRAM-based or persistent memory-optimized instance and set `appendonly = "yes"` in `Config`. See [ModifyBackupPolicy](https://www.alibabacloud.com/help/en/redis/developer-reference/api-r-kvstore-2015-01-01-modifybackuppolicy-redis).
+        /// - Redis Community Edition classes matching `redis.*.ce`, such as `redis.shard.large.ce`, do not support data flashback. For compatibility, the provider ignores this argument on these classes and warns when you set it to `1`. **A successful apply does not enable data flashback on these instances.** Terraform records the actual server-side value and does not repeatedly plan to enable it. Remove the argument to clear the warning. You can still configure `BackupPeriod` and `BackupTime`.
         /// </summary>
         [Output("enableBackupLog")]
-        public Output<int?> EnableBackupLog { get; private set; } = null!;
+        public Output<int> EnableBackupLog { get; private set; } = null!;
 
         /// <summary>
         /// It has been deprecated from provider version 1.101.0 and resource `alicloud.kvstore.Connection` instead.
@@ -386,14 +416,15 @@ namespace Pulumi.AliCloud.KVStore
         public Output<string> EncryptionName { get; private set; } = null!;
 
         /// <summary>
-        /// The expiration time of the prepaid instance.
+        /// (String) The expiration time of the prepaid instance.
         /// </summary>
         [Output("endTime")]
         public Output<string> EndTime { get; private set; } = null!;
 
         /// <summary>
-        /// The engine version of the KVStore DBInstance. Valid values: ["2.8", "4.0", "5.0", "6.0", "7.0"]. Default value: `5.0`.
-        /// **NOTE:** When `InstanceType = Memcache`, the `EngineVersion` only supports "4.0".
+        /// The engine version of the KVStore DBInstance. Valid values: `2.8`, `4.0`, `5.0`, `6.0`, `7.0`. Default value: `5.0`.
+        /// 
+        /// &gt; **NOTE:** When `InstanceType = Memcache`, the `EngineVersion` only supports "4.0".
         /// </summary>
         [Output("engineVersion")]
         public Output<string> EngineVersion { get; private set; } = null!;
@@ -417,14 +448,28 @@ namespace Pulumi.AliCloud.KVStore
         public Output<string?> GlobalInstanceId { get; private set; } = null!;
 
         /// <summary>
-        /// It has been deprecated from provider version 1.101.0 and `PaymentType` instead.
+        /// The list of Global Security Group Ids.
+        /// 
+        /// &gt; **NOTE:** The start time to the end time must be 1 hour. For example, the MaintainStartTime is 01:00Z, then the MaintainEndTime must be 02:00Z.
+        /// 
+        /// &gt; **NOTE:** You must specify at least one of the `Capacity` and `InstanceClass` parameters when you call create instance operation.
+        /// 
+        /// &gt; **NOTE:** The `PrivateIp` must be in the Classless Inter-Domain Routing (CIDR) block of the VSwitch to which the instance belongs.
+        /// 
+        /// &gt; **NOTE:** If you specify the `SrcdbInstanceId` parameter, you must specify the `BackupId` or `RestoreTime` parameter.
+        /// </summary>
+        [Output("globalSecurityGroupLists")]
+        public Output<ImmutableArray<string>> GlobalSecurityGroupLists { get; private set; } = null!;
+
+        /// <summary>
+        /// It has been deprecated from provider version 1.101.0 and `PaymentType` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `PaymentType`.
         /// </summary>
         [Output("instanceChargeType")]
         [Obsolete(@"Field 'instance_charge_type' has been deprecated from version 1.101.0. Use 'payment_type' instead.")]
         public Output<string> InstanceChargeType { get; private set; } = null!;
 
         /// <summary>
-        /// Type of the applied Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance. It can be retrieved by data source alicloud.kvstore.getInstanceClasses
+        /// Type of the applied Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance. It can be retrieved by data source `alicloud.kvstore.getInstanceClasses`
         /// or referring to help-docs [Instance type table](https://www.alibabacloud.com/help/doc-detail/26350.htm).
         /// </summary>
         [Output("instanceClass")]
@@ -494,7 +539,7 @@ namespace Pulumi.AliCloud.KVStore
         public Output<string?> OrderType { get; private set; } = null!;
 
         /// <summary>
-        /// It has been deprecated from provider version 1.101.0 and `Config` instead. See `Parameters` below.
+        /// It has been deprecated from provider version 1.101.0 and `Config` instead. See `Parameters` below. This parameter conflicts with `Config`.
         /// </summary>
         [Output("parameters")]
         [Obsolete(@"Field 'parameters' has been deprecated from version 1.101.0. Use 'config' instead.")]
@@ -507,13 +552,26 @@ namespace Pulumi.AliCloud.KVStore
         public Output<string?> Password { get; private set; } = null!;
 
         /// <summary>
-        /// The billing method of the KVStore DBInstance. Valid values: `PrePaid`, `PostPaid`. Default value: `PostPaid`.
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// The write-only password of the account. It is only sent to the server when the resource is created or the `PasswordWoVersion` changes and is never stored in the state or plan. It conflicts with `Password` and `KmsEncryptedPassword`.
+        /// </summary>
+        [Output("passwordWo")]
+        public Output<string?> PasswordWo { get; private set; } = null!;
+
+        /// <summary>
+        /// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `PasswordWo` changes. This parameter must be specified together with `PasswordWo`.
+        /// </summary>
+        [Output("passwordWoVersion")]
+        public Output<int?> PasswordWoVersion { get; private set; } = null!;
+
+        /// <summary>
+        /// The billing method of the KVStore DBInstance. Valid values: `PrePaid`, `PostPaid`. Default value: `PostPaid`. This parameter conflicts with `InstanceChargeType`.
         /// </summary>
         [Output("paymentType")]
         public Output<string> PaymentType { get; private set; } = null!;
 
         /// <summary>
-        /// The duration that you will buy KVStore DBInstance (in month). It is valid when PaymentType is `PrePaid`. Valid values: `[1~9]`, `12`, `24`, `36`.
+        /// The duration that you will buy KVStore DBInstance (in month). It is valid when `PaymentType` is `PrePaid`. Valid values: `1`, `12`, `2`, `24`, `3`, `36`, `4`, `5`, `6`, `7`, `8`, `9`.
         /// </summary>
         [Output("period")]
         public Output<string?> Period { get; private set; } = null!;
@@ -531,10 +589,10 @@ namespace Pulumi.AliCloud.KVStore
         public Output<string> PrivateConnectionPort { get; private set; } = null!;
 
         /// <summary>
-        /// Private network connection prefix, used to modify the private network connection address. Only supports updating private network connections for existing instance.
+        /// Private network connection prefix, used to modify the private network connection address. Only supports updating private network connections for existing instance. The value is refreshed from the instance's current private endpoint, so a prefix that drifted from the configuration shows up in the next plan. Removing this attribute from the configuration does not reset the private connection prefix on the instance; to change it, specify a new prefix.
         /// </summary>
         [Output("privateConnectionPrefix")]
-        public Output<string?> PrivateConnectionPrefix { get; private set; } = null!;
+        public Output<string> PrivateConnectionPrefix { get; private set; } = null!;
 
         /// <summary>
         /// The internal IP address of the instance.
@@ -543,7 +601,7 @@ namespace Pulumi.AliCloud.KVStore
         public Output<string> PrivateIp { get; private set; } = null!;
 
         /// <summary>
-        /// Theoretical maximum QPS value.
+        /// (Int) Theoretical maximum QPS value.
         /// </summary>
         [Output("qps")]
         public Output<int> Qps { get; private set; } = null!;
@@ -580,6 +638,7 @@ namespace Pulumi.AliCloud.KVStore
 
         /// <summary>
         /// The ID of the secondary zone to which you want to migrate the Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance.
+        /// 
         /// &gt; **NOTE:** If you specify this parameter, the master node and replica node of the instance can be deployed in different zones and disaster recovery is implemented across zones. The instance can withstand failures in data centers.
         /// </summary>
         [Output("secondaryZoneId")]
@@ -610,20 +669,26 @@ namespace Pulumi.AliCloud.KVStore
         public Output<ImmutableArray<string>> SecurityIps { get; private set; } = null!;
 
         /// <summary>
-        /// The number of data shards. This parameter is available only if you create a cluster instance that uses cloud disks. You can use this parameter to specify a custom number of data shards. **NOTE:** From version 1.216.0, `ShardCount` can be modified.
+        /// The number of data shards. This parameter is available only if you create a cluster instance that uses cloud disks. You can use this parameter to specify a custom number of data shards.
+        /// 
+        /// &gt; **NOTE:** From version 1.216.0, `ShardCount` can be modified.
         /// </summary>
         [Output("shardCount")]
         public Output<int> ShardCount { get; private set; } = null!;
 
         /// <summary>
-        /// The number of read replicas in the secondary zone. **NOTE:**: When you create a multi-zone read/write splitting instance, you must specify both `SecondaryZoneId` and `SlaveReadOnlyCount`.
+        /// The number of read replicas in the secondary zone.
+        /// 
         /// &gt; **NOTE:** The sum of `ReadOnlyCount` and `SlaveReadOnlyCount` cannot be greater than `9`.
+        /// 
+        /// &gt; **NOTE:** : When you create a multi-zone read/write splitting instance, you must specify both `SecondaryZoneId` and `SlaveReadOnlyCount`.
         /// </summary>
         [Output("slaveReadOnlyCount")]
         public Output<int?> SlaveReadOnlyCount { get; private set; } = null!;
 
         /// <summary>
         /// The number of replica nodes in the secondary zone. If not specified, the value is assigned by the system based on the instance architecture.
+        /// 
         /// &gt; **NOTE:** `ReplicaCount`/`SlaveReplicaCount` (replica nodes) and `ReadOnlyCount`/`SlaveReadOnlyCount` (read-only nodes) are mutually exclusive. An instance cannot have both replicas and read-only nodes at the same time.
         /// </summary>
         [Output("slaveReplicaCount")]
@@ -637,13 +702,20 @@ namespace Pulumi.AliCloud.KVStore
 
         /// <summary>
         /// Modifies the SSL status. Valid values: `Disable`, `Enable` and `Update`.
-        /// **NOTE:** This functionality is supported by Cluster mode (Redis 2.8, 4.0, 5.0) and Standard mode( Redis 2.8 only).
+        /// 
+        /// &gt; **NOTE:** This functionality is supported by Cluster mode (Redis 2.8, 4.0, 5.0) and Standard mode( Redis 2.8 only).
         /// </summary>
         [Output("sslEnable")]
         public Output<string> SslEnable { get; private set; } = null!;
 
         /// <summary>
-        /// The status of KVStore DBInstance.
+        /// (String) The expiration time of the SSL certificate.
+        /// </summary>
+        [Output("sslExpiredTime")]
+        public Output<string> SslExpiredTime { get; private set; } = null!;
+
+        /// <summary>
+        /// (String) The status of KVStore DBInstance.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -656,14 +728,15 @@ namespace Pulumi.AliCloud.KVStore
 
         /// <summary>
         /// Specifies whether to enable TDE. Valid values: `Enabled`.
-        /// **NOTE:**: TDE cannot be disabled after it is enabled. Before you enable it, evaluate whether this feature affects.
+        /// 
+        /// &gt; **NOTE:** TDE cannot be disabled after it is enabled. Before you enable it, evaluate whether this feature affects.
         /// your business. For more information, see [Enable TDE](https://www.alibabacloud.com/help/en/redis/user-guide/enable-tde).
         /// </summary>
         [Output("tdeStatus")]
         public Output<string> TdeStatus { get; private set; } = null!;
 
         /// <summary>
-        /// Only meaningful if InstanceType is `Redis` and network type is VPC. Valid values: `Close`, `Open`. Default value: `Open`. `Close` means the redis instance can be accessed without authentication. `Open` means authentication is required.
+        /// Only meaningful if `InstanceType` is `Redis` and network type is VPC. Valid values: `Close`, `Open`. Default value: `Open`. `Close` means the redis instance can be accessed without authentication. `Open` means authentication is required.
         /// </summary>
         [Output("vpcAuthMode")]
         public Output<string?> VpcAuthMode { get; private set; } = null!;
@@ -706,6 +779,7 @@ namespace Pulumi.AliCloud.KVStore
                 AdditionalSecretOutputs =
                 {
                     "password",
+                    "passwordWo",
                 },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
@@ -730,14 +804,28 @@ namespace Pulumi.AliCloud.KVStore
 
     public sealed class InstanceArgs : global::Pulumi.ResourceArgs
     {
+        [Input("additionalBandwidths")]
+        private InputList<Inputs.InstanceAdditionalBandwidthArgs>? _additionalBandwidths;
+
         /// <summary>
-        /// Whether to renewal a KVStore DBInstance automatically or not. It is valid when PaymentType is `PrePaid`. Default value: `False`.
+        /// The additional bandwidth to add to each data shard of the instance. Unit: MB/s. Setting this block adjusts the shard bandwidth to the specification default plus the configured value, which also changes the total `Bandwidth` of the instance. See `AdditionalBandwidth` below.
+        /// 
+        /// &gt; **NOTE:** The purchased bandwidth is read back from the `DescribeRoleZoneInfo` API as each data node's `CurrentBandWidth` minus its `DefaultBandWidth` (the specification default) for the shards managed by this resource, so bandwidth changed outside Terraform is detected on refresh. Removing a block does not release the purchased bandwidth of that shard; set its `Bandwidth` to `0` explicitly to release it. **NOTE:** The additional bandwidth is purchased for a limited order duration (the API default is 1 day) and must be renewed with the `RenewAdditionalBandwidth` operation before it expires; this resource does not manage the renewal or the order duration. The additional bandwidth is charged on a pay-as-you-go basis.
+        /// </summary>
+        public InputList<Inputs.InstanceAdditionalBandwidthArgs> AdditionalBandwidths
+        {
+            get => _additionalBandwidths ?? (_additionalBandwidths = new InputList<Inputs.InstanceAdditionalBandwidthArgs>());
+            set => _additionalBandwidths = value;
+        }
+
+        /// <summary>
+        /// Whether to renewal a KVStore DBInstance automatically or not. It is valid when `PaymentType` is `PrePaid`. Default value: `False`.
         /// </summary>
         [Input("autoRenew")]
         public Input<bool>? AutoRenew { get; set; }
 
         /// <summary>
-        /// Auto-renewal period of an KVStore DBInstance, in the unit of the month. It is valid when PaymentType is `PrePaid`. Valid values: [1~12]. Default value: `1`.
+        /// Auto-renewal period of an KVStore DBInstance, in the unit of the month. It is valid when `PaymentType` is `PrePaid`. Valid values: `1~12`. Default value: `1`.
         /// </summary>
         [Input("autoRenewPeriod")]
         public Input<int>? AutoRenewPeriod { get; set; }
@@ -749,7 +837,7 @@ namespace Pulumi.AliCloud.KVStore
         public Input<bool>? AutoUseCoupon { get; set; }
 
         /// <summary>
-        /// It has been deprecated from provider version 1.101.0 and `ZoneId` instead.
+        /// It has been deprecated from provider version 1.101.0 and `ZoneId` instead. This parameter conflicts with `ZoneId`.
         /// </summary>
         [Input("availabilityZone")]
         [Obsolete(@"Field 'availability_zone' has been deprecated from version 1.101.0. Use 'zone_id' instead.")]
@@ -780,10 +868,20 @@ namespace Pulumi.AliCloud.KVStore
         public Input<string>? BackupTime { get; set; }
 
         /// <summary>
-        /// The total bandwidth of the instance. **NOTE:** From version 1.232.0, `Bandwidth` can be set. If the instance is a cluster instance, `Bandwidth` must be divisible by the number of `ShardCount` in the instance, and if the instance is a read/write splitting instance, `Bandwidth` cannot be set.
+        /// The total bandwidth of the instance.
+        /// 
+        /// &gt; **NOTE:** From version 1.232.0, `Bandwidth` can be set. If the instance is a cluster instance, `Bandwidth` must be divisible by the number of `ShardCount` in the instance, and if the instance is a read/write splitting instance, `Bandwidth` cannot be set.
         /// </summary>
         [Input("bandwidth")]
         public Input<int>? Bandwidth { get; set; }
+
+        /// <summary>
+        /// Specifies whether to enable Elastic Burst for the instance. After it is enabled, the instance can temporarily burst beyond the default bandwidth limit during bandwidth auto scaling.
+        /// 
+        /// &gt; **NOTE:** This attribute is only submitted through the `EnableAdditionalBandwidth` API and cannot be read back by instance query APIs; Terraform keeps the configured value in the state. The additional bandwidth is charged on a pay-as-you-go basis.
+        /// </summary>
+        [Input("bandwidthBurst")]
+        public Input<bool>? BandwidthBurst { get; set; }
 
         /// <summary>
         /// The ID of the event or the business information.
@@ -801,7 +899,7 @@ namespace Pulumi.AliCloud.KVStore
         private InputMap<string>? _config;
 
         /// <summary>
-        /// The configuration of the KVStore DBInstance. Available parameters can refer to the latest docs [Instance configurations table](https://www.alibabacloud.com/help/en/redis/user-guide/supported-parameters).
+        /// The configuration of the KVStore DBInstance. Available parameters can refer to the latest docs [Instance configurations table](https://www.alibabacloud.com/help/en/redis/user-guide/supported-parameters). This parameter conflicts with `Parameters`.
         /// </summary>
         public InputMap<string> Config
         {
@@ -817,7 +915,9 @@ namespace Pulumi.AliCloud.KVStore
         public Input<string>? ConnectionStringPrefix { get; set; }
 
         /// <summary>
-        /// The coupon code. **NOTE:** The default value `YouhuiquanPromotionOptionIdForBlank` removed since v1.216.0, this can cause your status file to change even if it has not been modified, so please review your change plan before apply change plan.
+        /// The coupon code.
+        /// 
+        /// &gt; **NOTE:** The default value `YouhuiquanPromotionOptionIdForBlank` removed since v1.216.0, this can cause your status file to change even if it has not been modified, so please review your change plan before apply change plan.
         /// </summary>
         [Input("couponNo")]
         public Input<string>? CouponNo { get; set; }
@@ -849,7 +949,8 @@ namespace Pulumi.AliCloud.KVStore
         public Input<string>? EffectiveTime { get; set; }
 
         /// <summary>
-        /// Turn on or off incremental backup. Valid values: `1`, `0`. Default value: `0`
+        /// Set to `1` to enable data flashback (incremental log backups) or `0` to disable it. If omitted, the provider keeps the server-side setting. To enable data flashback, use a supported Tair Enterprise Edition DRAM-based or persistent memory-optimized instance and set `appendonly = "yes"` in `Config`. See [ModifyBackupPolicy](https://www.alibabacloud.com/help/en/redis/developer-reference/api-r-kvstore-2015-01-01-modifybackuppolicy-redis).
+        /// - Redis Community Edition classes matching `redis.*.ce`, such as `redis.shard.large.ce`, do not support data flashback. For compatibility, the provider ignores this argument on these classes and warns when you set it to `1`. **A successful apply does not enable data flashback on these instances.** Terraform records the actual server-side value and does not repeatedly plan to enable it. Remove the argument to clear the warning. You can still configure `BackupPeriod` and `BackupTime`.
         /// </summary>
         [Input("enableBackupLog")]
         public Input<int>? EnableBackupLog { get; set; }
@@ -874,8 +975,9 @@ namespace Pulumi.AliCloud.KVStore
         public Input<string>? EncryptionName { get; set; }
 
         /// <summary>
-        /// The engine version of the KVStore DBInstance. Valid values: ["2.8", "4.0", "5.0", "6.0", "7.0"]. Default value: `5.0`.
-        /// **NOTE:** When `InstanceType = Memcache`, the `EngineVersion` only supports "4.0".
+        /// The engine version of the KVStore DBInstance. Valid values: `2.8`, `4.0`, `5.0`, `6.0`, `7.0`. Default value: `5.0`.
+        /// 
+        /// &gt; **NOTE:** When `InstanceType = Memcache`, the `EngineVersion` only supports "4.0".
         /// </summary>
         [Input("engineVersion")]
         public Input<string>? EngineVersion { get; set; }
@@ -898,15 +1000,35 @@ namespace Pulumi.AliCloud.KVStore
         [Input("globalInstanceId")]
         public Input<string>? GlobalInstanceId { get; set; }
 
+        [Input("globalSecurityGroupLists")]
+        private InputList<string>? _globalSecurityGroupLists;
+
         /// <summary>
-        /// It has been deprecated from provider version 1.101.0 and `PaymentType` instead.
+        /// The list of Global Security Group Ids.
+        /// 
+        /// &gt; **NOTE:** The start time to the end time must be 1 hour. For example, the MaintainStartTime is 01:00Z, then the MaintainEndTime must be 02:00Z.
+        /// 
+        /// &gt; **NOTE:** You must specify at least one of the `Capacity` and `InstanceClass` parameters when you call create instance operation.
+        /// 
+        /// &gt; **NOTE:** The `PrivateIp` must be in the Classless Inter-Domain Routing (CIDR) block of the VSwitch to which the instance belongs.
+        /// 
+        /// &gt; **NOTE:** If you specify the `SrcdbInstanceId` parameter, you must specify the `BackupId` or `RestoreTime` parameter.
+        /// </summary>
+        public InputList<string> GlobalSecurityGroupLists
+        {
+            get => _globalSecurityGroupLists ?? (_globalSecurityGroupLists = new InputList<string>());
+            set => _globalSecurityGroupLists = value;
+        }
+
+        /// <summary>
+        /// It has been deprecated from provider version 1.101.0 and `PaymentType` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `PaymentType`.
         /// </summary>
         [Input("instanceChargeType")]
         [Obsolete(@"Field 'instance_charge_type' has been deprecated from version 1.101.0. Use 'payment_type' instead.")]
         public Input<string>? InstanceChargeType { get; set; }
 
         /// <summary>
-        /// Type of the applied Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance. It can be retrieved by data source alicloud.kvstore.getInstanceClasses
+        /// Type of the applied Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance. It can be retrieved by data source `alicloud.kvstore.getInstanceClasses`
         /// or referring to help-docs [Instance type table](https://www.alibabacloud.com/help/doc-detail/26350.htm).
         /// </summary>
         [Input("instanceClass")]
@@ -985,7 +1107,7 @@ namespace Pulumi.AliCloud.KVStore
         private InputList<Inputs.InstanceParameterArgs>? _parameters;
 
         /// <summary>
-        /// It has been deprecated from provider version 1.101.0 and `Config` instead. See `Parameters` below.
+        /// It has been deprecated from provider version 1.101.0 and `Config` instead. See `Parameters` below. This parameter conflicts with `Config`.
         /// </summary>
         [Obsolete(@"Field 'parameters' has been deprecated from version 1.101.0. Use 'config' instead.")]
         public InputList<Inputs.InstanceParameterArgs> Parameters
@@ -1010,14 +1132,37 @@ namespace Pulumi.AliCloud.KVStore
             }
         }
 
+        [Input("passwordWo")]
+        private Input<string>? _passwordWo;
+
         /// <summary>
-        /// The billing method of the KVStore DBInstance. Valid values: `PrePaid`, `PostPaid`. Default value: `PostPaid`.
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// The write-only password of the account. It is only sent to the server when the resource is created or the `PasswordWoVersion` changes and is never stored in the state or plan. It conflicts with `Password` and `KmsEncryptedPassword`.
+        /// </summary>
+        public Input<string>? PasswordWo
+        {
+            get => _passwordWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _passwordWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `PasswordWo` changes. This parameter must be specified together with `PasswordWo`.
+        /// </summary>
+        [Input("passwordWoVersion")]
+        public Input<int>? PasswordWoVersion { get; set; }
+
+        /// <summary>
+        /// The billing method of the KVStore DBInstance. Valid values: `PrePaid`, `PostPaid`. Default value: `PostPaid`. This parameter conflicts with `InstanceChargeType`.
         /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
 
         /// <summary>
-        /// The duration that you will buy KVStore DBInstance (in month). It is valid when PaymentType is `PrePaid`. Valid values: `[1~9]`, `12`, `24`, `36`.
+        /// The duration that you will buy KVStore DBInstance (in month). It is valid when `PaymentType` is `PrePaid`. Valid values: `1`, `12`, `2`, `24`, `3`, `36`, `4`, `5`, `6`, `7`, `8`, `9`.
         /// </summary>
         [Input("period")]
         public Input<string>? Period { get; set; }
@@ -1035,7 +1180,7 @@ namespace Pulumi.AliCloud.KVStore
         public Input<string>? PrivateConnectionPort { get; set; }
 
         /// <summary>
-        /// Private network connection prefix, used to modify the private network connection address. Only supports updating private network connections for existing instance.
+        /// Private network connection prefix, used to modify the private network connection address. Only supports updating private network connections for existing instance. The value is refreshed from the instance's current private endpoint, so a prefix that drifted from the configuration shows up in the next plan. Removing this attribute from the configuration does not reset the private connection prefix on the instance; to change it, specify a new prefix.
         /// </summary>
         [Input("privateConnectionPrefix")]
         public Input<string>? PrivateConnectionPrefix { get; set; }
@@ -1078,6 +1223,7 @@ namespace Pulumi.AliCloud.KVStore
 
         /// <summary>
         /// The ID of the secondary zone to which you want to migrate the Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance.
+        /// 
         /// &gt; **NOTE:** If you specify this parameter, the master node and replica node of the instance can be deployed in different zones and disaster recovery is implemented across zones. The instance can withstand failures in data centers.
         /// </summary>
         [Input("secondaryZoneId")]
@@ -1114,20 +1260,26 @@ namespace Pulumi.AliCloud.KVStore
         }
 
         /// <summary>
-        /// The number of data shards. This parameter is available only if you create a cluster instance that uses cloud disks. You can use this parameter to specify a custom number of data shards. **NOTE:** From version 1.216.0, `ShardCount` can be modified.
+        /// The number of data shards. This parameter is available only if you create a cluster instance that uses cloud disks. You can use this parameter to specify a custom number of data shards.
+        /// 
+        /// &gt; **NOTE:** From version 1.216.0, `ShardCount` can be modified.
         /// </summary>
         [Input("shardCount")]
         public Input<int>? ShardCount { get; set; }
 
         /// <summary>
-        /// The number of read replicas in the secondary zone. **NOTE:**: When you create a multi-zone read/write splitting instance, you must specify both `SecondaryZoneId` and `SlaveReadOnlyCount`.
+        /// The number of read replicas in the secondary zone.
+        /// 
         /// &gt; **NOTE:** The sum of `ReadOnlyCount` and `SlaveReadOnlyCount` cannot be greater than `9`.
+        /// 
+        /// &gt; **NOTE:** : When you create a multi-zone read/write splitting instance, you must specify both `SecondaryZoneId` and `SlaveReadOnlyCount`.
         /// </summary>
         [Input("slaveReadOnlyCount")]
         public Input<int>? SlaveReadOnlyCount { get; set; }
 
         /// <summary>
         /// The number of replica nodes in the secondary zone. If not specified, the value is assigned by the system based on the instance architecture.
+        /// 
         /// &gt; **NOTE:** `ReplicaCount`/`SlaveReplicaCount` (replica nodes) and `ReadOnlyCount`/`SlaveReadOnlyCount` (read-only nodes) are mutually exclusive. An instance cannot have both replicas and read-only nodes at the same time.
         /// </summary>
         [Input("slaveReplicaCount")]
@@ -1141,7 +1293,8 @@ namespace Pulumi.AliCloud.KVStore
 
         /// <summary>
         /// Modifies the SSL status. Valid values: `Disable`, `Enable` and `Update`.
-        /// **NOTE:** This functionality is supported by Cluster mode (Redis 2.8, 4.0, 5.0) and Standard mode( Redis 2.8 only).
+        /// 
+        /// &gt; **NOTE:** This functionality is supported by Cluster mode (Redis 2.8, 4.0, 5.0) and Standard mode( Redis 2.8 only).
         /// </summary>
         [Input("sslEnable")]
         public Input<string>? SslEnable { get; set; }
@@ -1160,14 +1313,15 @@ namespace Pulumi.AliCloud.KVStore
 
         /// <summary>
         /// Specifies whether to enable TDE. Valid values: `Enabled`.
-        /// **NOTE:**: TDE cannot be disabled after it is enabled. Before you enable it, evaluate whether this feature affects.
+        /// 
+        /// &gt; **NOTE:** TDE cannot be disabled after it is enabled. Before you enable it, evaluate whether this feature affects.
         /// your business. For more information, see [Enable TDE](https://www.alibabacloud.com/help/en/redis/user-guide/enable-tde).
         /// </summary>
         [Input("tdeStatus")]
         public Input<string>? TdeStatus { get; set; }
 
         /// <summary>
-        /// Only meaningful if InstanceType is `Redis` and network type is VPC. Valid values: `Close`, `Open`. Default value: `Open`. `Close` means the redis instance can be accessed without authentication. `Open` means authentication is required.
+        /// Only meaningful if `InstanceType` is `Redis` and network type is VPC. Valid values: `Close`, `Open`. Default value: `Open`. `Close` means the redis instance can be accessed without authentication. `Open` means authentication is required.
         /// </summary>
         [Input("vpcAuthMode")]
         public Input<string>? VpcAuthMode { get; set; }
@@ -1192,14 +1346,28 @@ namespace Pulumi.AliCloud.KVStore
 
     public sealed class InstanceState : global::Pulumi.ResourceArgs
     {
+        [Input("additionalBandwidths")]
+        private InputList<Inputs.InstanceAdditionalBandwidthGetArgs>? _additionalBandwidths;
+
         /// <summary>
-        /// Whether to renewal a KVStore DBInstance automatically or not. It is valid when PaymentType is `PrePaid`. Default value: `False`.
+        /// The additional bandwidth to add to each data shard of the instance. Unit: MB/s. Setting this block adjusts the shard bandwidth to the specification default plus the configured value, which also changes the total `Bandwidth` of the instance. See `AdditionalBandwidth` below.
+        /// 
+        /// &gt; **NOTE:** The purchased bandwidth is read back from the `DescribeRoleZoneInfo` API as each data node's `CurrentBandWidth` minus its `DefaultBandWidth` (the specification default) for the shards managed by this resource, so bandwidth changed outside Terraform is detected on refresh. Removing a block does not release the purchased bandwidth of that shard; set its `Bandwidth` to `0` explicitly to release it. **NOTE:** The additional bandwidth is purchased for a limited order duration (the API default is 1 day) and must be renewed with the `RenewAdditionalBandwidth` operation before it expires; this resource does not manage the renewal or the order duration. The additional bandwidth is charged on a pay-as-you-go basis.
+        /// </summary>
+        public InputList<Inputs.InstanceAdditionalBandwidthGetArgs> AdditionalBandwidths
+        {
+            get => _additionalBandwidths ?? (_additionalBandwidths = new InputList<Inputs.InstanceAdditionalBandwidthGetArgs>());
+            set => _additionalBandwidths = value;
+        }
+
+        /// <summary>
+        /// Whether to renewal a KVStore DBInstance automatically or not. It is valid when `PaymentType` is `PrePaid`. Default value: `False`.
         /// </summary>
         [Input("autoRenew")]
         public Input<bool>? AutoRenew { get; set; }
 
         /// <summary>
-        /// Auto-renewal period of an KVStore DBInstance, in the unit of the month. It is valid when PaymentType is `PrePaid`. Valid values: [1~12]. Default value: `1`.
+        /// Auto-renewal period of an KVStore DBInstance, in the unit of the month. It is valid when `PaymentType` is `PrePaid`. Valid values: `1~12`. Default value: `1`.
         /// </summary>
         [Input("autoRenewPeriod")]
         public Input<int>? AutoRenewPeriod { get; set; }
@@ -1211,7 +1379,7 @@ namespace Pulumi.AliCloud.KVStore
         public Input<bool>? AutoUseCoupon { get; set; }
 
         /// <summary>
-        /// It has been deprecated from provider version 1.101.0 and `ZoneId` instead.
+        /// It has been deprecated from provider version 1.101.0 and `ZoneId` instead. This parameter conflicts with `ZoneId`.
         /// </summary>
         [Input("availabilityZone")]
         [Obsolete(@"Field 'availability_zone' has been deprecated from version 1.101.0. Use 'zone_id' instead.")]
@@ -1242,16 +1410,38 @@ namespace Pulumi.AliCloud.KVStore
         public Input<string>? BackupTime { get; set; }
 
         /// <summary>
-        /// The total bandwidth of the instance. **NOTE:** From version 1.232.0, `Bandwidth` can be set. If the instance is a cluster instance, `Bandwidth` must be divisible by the number of `ShardCount` in the instance, and if the instance is a read/write splitting instance, `Bandwidth` cannot be set.
+        /// The total bandwidth of the instance.
+        /// 
+        /// &gt; **NOTE:** From version 1.232.0, `Bandwidth` can be set. If the instance is a cluster instance, `Bandwidth` must be divisible by the number of `ShardCount` in the instance, and if the instance is a read/write splitting instance, `Bandwidth` cannot be set.
         /// </summary>
         [Input("bandwidth")]
         public Input<int>? Bandwidth { get; set; }
+
+        /// <summary>
+        /// Specifies whether to enable Elastic Burst for the instance. After it is enabled, the instance can temporarily burst beyond the default bandwidth limit during bandwidth auto scaling.
+        /// 
+        /// &gt; **NOTE:** This attribute is only submitted through the `EnableAdditionalBandwidth` API and cannot be read back by instance query APIs; Terraform keeps the configured value in the state. The additional bandwidth is charged on a pay-as-you-go basis.
+        /// </summary>
+        [Input("bandwidthBurst")]
+        public Input<bool>? BandwidthBurst { get; set; }
 
         /// <summary>
         /// The ID of the event or the business information.
         /// </summary>
         [Input("businessInfo")]
         public Input<string>? BusinessInfo { get; set; }
+
+        /// <summary>
+        /// (String) The common name of the CA certificate.
+        /// </summary>
+        [Input("caCertCommonName")]
+        public Input<string>? CaCertCommonName { get; set; }
+
+        /// <summary>
+        /// (String) The download URL of the CA certificate. This attribute is populated when `SslEnable` is set to `Enable`.
+        /// </summary>
+        [Input("caCertDownloadUrl")]
+        public Input<string>? CaCertDownloadUrl { get; set; }
 
         /// <summary>
         /// The storage capacity of the KVStore DBInstance. Unit: MB.
@@ -1263,7 +1453,7 @@ namespace Pulumi.AliCloud.KVStore
         private InputMap<string>? _config;
 
         /// <summary>
-        /// The configuration of the KVStore DBInstance. Available parameters can refer to the latest docs [Instance configurations table](https://www.alibabacloud.com/help/en/redis/user-guide/supported-parameters).
+        /// The configuration of the KVStore DBInstance. Available parameters can refer to the latest docs [Instance configurations table](https://www.alibabacloud.com/help/en/redis/user-guide/supported-parameters). This parameter conflicts with `Parameters`.
         /// </summary>
         public InputMap<string> Config
         {
@@ -1272,21 +1462,13 @@ namespace Pulumi.AliCloud.KVStore
         }
 
         /// <summary>
-        /// Intranet connection address of the KVStore instance.
+        /// (String) Intranet connection address of the KVStore instance.
         /// </summary>
         [Input("connectionDomain")]
         public Input<string>? ConnectionDomain { get; set; }
 
         /// <summary>
         /// Indicates whether the address is a private endpoint.
-        /// 
-        /// &gt; **NOTE:** The start time to the end time must be 1 hour. For example, the MaintainStartTime is 01:00Z, then the MaintainEndTime must be 02:00Z.
-        /// 
-        /// &gt; **NOTE:** You must specify at least one of the `Capacity` and `InstanceClass` parameters when you call create instance operation.
-        /// 
-        /// &gt; **NOTE:** The `PrivateIp` must be in the Classless Inter-Domain Routing (CIDR) block of the VSwitch to which the instance belongs.
-        /// 
-        /// &gt; **NOTE:** If you specify the `SrcdbInstanceId` parameter, you must specify the `BackupId` or `RestoreTime` parameter.
         /// </summary>
         [Input("connectionString")]
         [Obsolete(@"Field 'connection_string' has been deprecated from version 1.101.0. Please use resource 'alicloud_kvstore_connection' instead.")]
@@ -1300,7 +1482,9 @@ namespace Pulumi.AliCloud.KVStore
         public Input<string>? ConnectionStringPrefix { get; set; }
 
         /// <summary>
-        /// The coupon code. **NOTE:** The default value `YouhuiquanPromotionOptionIdForBlank` removed since v1.216.0, this can cause your status file to change even if it has not been modified, so please review your change plan before apply change plan.
+        /// The coupon code.
+        /// 
+        /// &gt; **NOTE:** The default value `YouhuiquanPromotionOptionIdForBlank` removed since v1.216.0, this can cause your status file to change even if it has not been modified, so please review your change plan before apply change plan.
         /// </summary>
         [Input("couponNo")]
         public Input<string>? CouponNo { get; set; }
@@ -1332,7 +1516,8 @@ namespace Pulumi.AliCloud.KVStore
         public Input<string>? EffectiveTime { get; set; }
 
         /// <summary>
-        /// Turn on or off incremental backup. Valid values: `1`, `0`. Default value: `0`
+        /// Set to `1` to enable data flashback (incremental log backups) or `0` to disable it. If omitted, the provider keeps the server-side setting. To enable data flashback, use a supported Tair Enterprise Edition DRAM-based or persistent memory-optimized instance and set `appendonly = "yes"` in `Config`. See [ModifyBackupPolicy](https://www.alibabacloud.com/help/en/redis/developer-reference/api-r-kvstore-2015-01-01-modifybackuppolicy-redis).
+        /// - Redis Community Edition classes matching `redis.*.ce`, such as `redis.shard.large.ce`, do not support data flashback. For compatibility, the provider ignores this argument on these classes and warns when you set it to `1`. **A successful apply does not enable data flashback on these instances.** Terraform records the actual server-side value and does not repeatedly plan to enable it. Remove the argument to clear the warning. You can still configure `BackupPeriod` and `BackupTime`.
         /// </summary>
         [Input("enableBackupLog")]
         public Input<int>? EnableBackupLog { get; set; }
@@ -1357,14 +1542,15 @@ namespace Pulumi.AliCloud.KVStore
         public Input<string>? EncryptionName { get; set; }
 
         /// <summary>
-        /// The expiration time of the prepaid instance.
+        /// (String) The expiration time of the prepaid instance.
         /// </summary>
         [Input("endTime")]
         public Input<string>? EndTime { get; set; }
 
         /// <summary>
-        /// The engine version of the KVStore DBInstance. Valid values: ["2.8", "4.0", "5.0", "6.0", "7.0"]. Default value: `5.0`.
-        /// **NOTE:** When `InstanceType = Memcache`, the `EngineVersion` only supports "4.0".
+        /// The engine version of the KVStore DBInstance. Valid values: `2.8`, `4.0`, `5.0`, `6.0`, `7.0`. Default value: `5.0`.
+        /// 
+        /// &gt; **NOTE:** When `InstanceType = Memcache`, the `EngineVersion` only supports "4.0".
         /// </summary>
         [Input("engineVersion")]
         public Input<string>? EngineVersion { get; set; }
@@ -1387,15 +1573,35 @@ namespace Pulumi.AliCloud.KVStore
         [Input("globalInstanceId")]
         public Input<string>? GlobalInstanceId { get; set; }
 
+        [Input("globalSecurityGroupLists")]
+        private InputList<string>? _globalSecurityGroupLists;
+
         /// <summary>
-        /// It has been deprecated from provider version 1.101.0 and `PaymentType` instead.
+        /// The list of Global Security Group Ids.
+        /// 
+        /// &gt; **NOTE:** The start time to the end time must be 1 hour. For example, the MaintainStartTime is 01:00Z, then the MaintainEndTime must be 02:00Z.
+        /// 
+        /// &gt; **NOTE:** You must specify at least one of the `Capacity` and `InstanceClass` parameters when you call create instance operation.
+        /// 
+        /// &gt; **NOTE:** The `PrivateIp` must be in the Classless Inter-Domain Routing (CIDR) block of the VSwitch to which the instance belongs.
+        /// 
+        /// &gt; **NOTE:** If you specify the `SrcdbInstanceId` parameter, you must specify the `BackupId` or `RestoreTime` parameter.
+        /// </summary>
+        public InputList<string> GlobalSecurityGroupLists
+        {
+            get => _globalSecurityGroupLists ?? (_globalSecurityGroupLists = new InputList<string>());
+            set => _globalSecurityGroupLists = value;
+        }
+
+        /// <summary>
+        /// It has been deprecated from provider version 1.101.0 and `PaymentType` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `PaymentType`.
         /// </summary>
         [Input("instanceChargeType")]
         [Obsolete(@"Field 'instance_charge_type' has been deprecated from version 1.101.0. Use 'payment_type' instead.")]
         public Input<string>? InstanceChargeType { get; set; }
 
         /// <summary>
-        /// Type of the applied Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance. It can be retrieved by data source alicloud.kvstore.getInstanceClasses
+        /// Type of the applied Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance. It can be retrieved by data source `alicloud.kvstore.getInstanceClasses`
         /// or referring to help-docs [Instance type table](https://www.alibabacloud.com/help/doc-detail/26350.htm).
         /// </summary>
         [Input("instanceClass")]
@@ -1474,7 +1680,7 @@ namespace Pulumi.AliCloud.KVStore
         private InputList<Inputs.InstanceParameterGetArgs>? _parameters;
 
         /// <summary>
-        /// It has been deprecated from provider version 1.101.0 and `Config` instead. See `Parameters` below.
+        /// It has been deprecated from provider version 1.101.0 and `Config` instead. See `Parameters` below. This parameter conflicts with `Config`.
         /// </summary>
         [Obsolete(@"Field 'parameters' has been deprecated from version 1.101.0. Use 'config' instead.")]
         public InputList<Inputs.InstanceParameterGetArgs> Parameters
@@ -1499,14 +1705,37 @@ namespace Pulumi.AliCloud.KVStore
             }
         }
 
+        [Input("passwordWo")]
+        private Input<string>? _passwordWo;
+
         /// <summary>
-        /// The billing method of the KVStore DBInstance. Valid values: `PrePaid`, `PostPaid`. Default value: `PostPaid`.
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// The write-only password of the account. It is only sent to the server when the resource is created or the `PasswordWoVersion` changes and is never stored in the state or plan. It conflicts with `Password` and `KmsEncryptedPassword`.
+        /// </summary>
+        public Input<string>? PasswordWo
+        {
+            get => _passwordWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _passwordWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `PasswordWo` changes. This parameter must be specified together with `PasswordWo`.
+        /// </summary>
+        [Input("passwordWoVersion")]
+        public Input<int>? PasswordWoVersion { get; set; }
+
+        /// <summary>
+        /// The billing method of the KVStore DBInstance. Valid values: `PrePaid`, `PostPaid`. Default value: `PostPaid`. This parameter conflicts with `InstanceChargeType`.
         /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
 
         /// <summary>
-        /// The duration that you will buy KVStore DBInstance (in month). It is valid when PaymentType is `PrePaid`. Valid values: `[1~9]`, `12`, `24`, `36`.
+        /// The duration that you will buy KVStore DBInstance (in month). It is valid when `PaymentType` is `PrePaid`. Valid values: `1`, `12`, `2`, `24`, `3`, `36`, `4`, `5`, `6`, `7`, `8`, `9`.
         /// </summary>
         [Input("period")]
         public Input<string>? Period { get; set; }
@@ -1524,7 +1753,7 @@ namespace Pulumi.AliCloud.KVStore
         public Input<string>? PrivateConnectionPort { get; set; }
 
         /// <summary>
-        /// Private network connection prefix, used to modify the private network connection address. Only supports updating private network connections for existing instance.
+        /// Private network connection prefix, used to modify the private network connection address. Only supports updating private network connections for existing instance. The value is refreshed from the instance's current private endpoint, so a prefix that drifted from the configuration shows up in the next plan. Removing this attribute from the configuration does not reset the private connection prefix on the instance; to change it, specify a new prefix.
         /// </summary>
         [Input("privateConnectionPrefix")]
         public Input<string>? PrivateConnectionPrefix { get; set; }
@@ -1536,7 +1765,7 @@ namespace Pulumi.AliCloud.KVStore
         public Input<string>? PrivateIp { get; set; }
 
         /// <summary>
-        /// Theoretical maximum QPS value.
+        /// (Int) Theoretical maximum QPS value.
         /// </summary>
         [Input("qps")]
         public Input<int>? Qps { get; set; }
@@ -1573,6 +1802,7 @@ namespace Pulumi.AliCloud.KVStore
 
         /// <summary>
         /// The ID of the secondary zone to which you want to migrate the Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance.
+        /// 
         /// &gt; **NOTE:** If you specify this parameter, the master node and replica node of the instance can be deployed in different zones and disaster recovery is implemented across zones. The instance can withstand failures in data centers.
         /// </summary>
         [Input("secondaryZoneId")]
@@ -1609,20 +1839,26 @@ namespace Pulumi.AliCloud.KVStore
         }
 
         /// <summary>
-        /// The number of data shards. This parameter is available only if you create a cluster instance that uses cloud disks. You can use this parameter to specify a custom number of data shards. **NOTE:** From version 1.216.0, `ShardCount` can be modified.
+        /// The number of data shards. This parameter is available only if you create a cluster instance that uses cloud disks. You can use this parameter to specify a custom number of data shards.
+        /// 
+        /// &gt; **NOTE:** From version 1.216.0, `ShardCount` can be modified.
         /// </summary>
         [Input("shardCount")]
         public Input<int>? ShardCount { get; set; }
 
         /// <summary>
-        /// The number of read replicas in the secondary zone. **NOTE:**: When you create a multi-zone read/write splitting instance, you must specify both `SecondaryZoneId` and `SlaveReadOnlyCount`.
+        /// The number of read replicas in the secondary zone.
+        /// 
         /// &gt; **NOTE:** The sum of `ReadOnlyCount` and `SlaveReadOnlyCount` cannot be greater than `9`.
+        /// 
+        /// &gt; **NOTE:** : When you create a multi-zone read/write splitting instance, you must specify both `SecondaryZoneId` and `SlaveReadOnlyCount`.
         /// </summary>
         [Input("slaveReadOnlyCount")]
         public Input<int>? SlaveReadOnlyCount { get; set; }
 
         /// <summary>
         /// The number of replica nodes in the secondary zone. If not specified, the value is assigned by the system based on the instance architecture.
+        /// 
         /// &gt; **NOTE:** `ReplicaCount`/`SlaveReplicaCount` (replica nodes) and `ReadOnlyCount`/`SlaveReadOnlyCount` (read-only nodes) are mutually exclusive. An instance cannot have both replicas and read-only nodes at the same time.
         /// </summary>
         [Input("slaveReplicaCount")]
@@ -1636,13 +1872,20 @@ namespace Pulumi.AliCloud.KVStore
 
         /// <summary>
         /// Modifies the SSL status. Valid values: `Disable`, `Enable` and `Update`.
-        /// **NOTE:** This functionality is supported by Cluster mode (Redis 2.8, 4.0, 5.0) and Standard mode( Redis 2.8 only).
+        /// 
+        /// &gt; **NOTE:** This functionality is supported by Cluster mode (Redis 2.8, 4.0, 5.0) and Standard mode( Redis 2.8 only).
         /// </summary>
         [Input("sslEnable")]
         public Input<string>? SslEnable { get; set; }
 
         /// <summary>
-        /// The status of KVStore DBInstance.
+        /// (String) The expiration time of the SSL certificate.
+        /// </summary>
+        [Input("sslExpiredTime")]
+        public Input<string>? SslExpiredTime { get; set; }
+
+        /// <summary>
+        /// (String) The status of KVStore DBInstance.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -1661,14 +1904,15 @@ namespace Pulumi.AliCloud.KVStore
 
         /// <summary>
         /// Specifies whether to enable TDE. Valid values: `Enabled`.
-        /// **NOTE:**: TDE cannot be disabled after it is enabled. Before you enable it, evaluate whether this feature affects.
+        /// 
+        /// &gt; **NOTE:** TDE cannot be disabled after it is enabled. Before you enable it, evaluate whether this feature affects.
         /// your business. For more information, see [Enable TDE](https://www.alibabacloud.com/help/en/redis/user-guide/enable-tde).
         /// </summary>
         [Input("tdeStatus")]
         public Input<string>? TdeStatus { get; set; }
 
         /// <summary>
-        /// Only meaningful if InstanceType is `Redis` and network type is VPC. Valid values: `Close`, `Open`. Default value: `Open`. `Close` means the redis instance can be accessed without authentication. `Open` means authentication is required.
+        /// Only meaningful if `InstanceType` is `Redis` and network type is VPC. Valid values: `Close`, `Open`. Default value: `Open`. `Close` means the redis instance can be accessed without authentication. `Open` means authentication is required.
         /// </summary>
         [Input("vpcAuthMode")]
         public Input<string>? VpcAuthMode { get; set; }

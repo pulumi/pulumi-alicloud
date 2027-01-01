@@ -74,7 +74,7 @@ namespace Pulumi.AliCloud.Ebs
     public partial class EnterpriseSnapshotPolicy : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -122,7 +122,9 @@ namespace Pulumi.AliCloud.Ebs
         public Output<Outputs.EnterpriseSnapshotPolicySpecialRetainRules> SpecialRetainRules { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource.
+        /// The status of the resource. Supported values:
+        /// - `DISABLED`: The policy is disabled.
+        /// - `ENABLED`: The policy is enabled.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -140,7 +142,8 @@ namespace Pulumi.AliCloud.Ebs
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// Represents the target type of resource binding.
+        /// The target type of resource binding. Supported values:
+        /// - `DISK`: Disk.
         /// </summary>
         [Output("targetType")]
         public Output<string> TargetType { get; private set; } = null!;
@@ -234,7 +237,9 @@ namespace Pulumi.AliCloud.Ebs
         public Input<Inputs.EnterpriseSnapshotPolicySpecialRetainRulesArgs>? SpecialRetainRules { get; set; }
 
         /// <summary>
-        /// The status of the resource.
+        /// The status of the resource. Supported values:
+        /// - `DISABLED`: The policy is disabled.
+        /// - `ENABLED`: The policy is enabled.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -258,7 +263,8 @@ namespace Pulumi.AliCloud.Ebs
         }
 
         /// <summary>
-        /// Represents the target type of resource binding.
+        /// The target type of resource binding. Supported values:
+        /// - `DISK`: Disk.
         /// </summary>
         [Input("targetType", required: true)]
         public Input<string> TargetType { get; set; } = null!;
@@ -272,7 +278,7 @@ namespace Pulumi.AliCloud.Ebs
     public sealed class EnterpriseSnapshotPolicyState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -320,7 +326,9 @@ namespace Pulumi.AliCloud.Ebs
         public Input<Inputs.EnterpriseSnapshotPolicySpecialRetainRulesGetArgs>? SpecialRetainRules { get; set; }
 
         /// <summary>
-        /// The status of the resource.
+        /// The status of the resource. Supported values:
+        /// - `DISABLED`: The policy is disabled.
+        /// - `ENABLED`: The policy is enabled.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -344,7 +352,8 @@ namespace Pulumi.AliCloud.Ebs
         }
 
         /// <summary>
-        /// Represents the target type of resource binding.
+        /// The target type of resource binding. Supported values:
+        /// - `DISK`: Disk.
         /// </summary>
         [Input("targetType")]
         public Input<string>? TargetType { get; set; }

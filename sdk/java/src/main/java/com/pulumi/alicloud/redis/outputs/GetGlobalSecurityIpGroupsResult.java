@@ -16,12 +16,12 @@ import javax.annotation.Nullable;
 public final class GetGlobalSecurityIpGroupsResult {
     private @Nullable String engine;
     /**
-     * @return The ID of the IP whitelist template.
+     * @return (String) The ID of the IP whitelist template.
      * 
      */
     private @Nullable String globalSecurityGroupId;
     /**
-     * @return A list of Global Security Ip Group Entries. Each element contains the following attributes:
+     * @return A list of Global Security Ip Group Entries.
      * 
      */
     private List<GetGlobalSecurityIpGroupsGroup> groups;
@@ -31,7 +31,7 @@ public final class GetGlobalSecurityIpGroupsResult {
      */
     private String id;
     /**
-     * @return A list of Global Security Ip Group IDs.
+     * @return (List) A list of Global Security Ip Group IDs.
      * 
      */
     private List<String> ids;
@@ -42,14 +42,14 @@ public final class GetGlobalSecurityIpGroupsResult {
         return Optional.ofNullable(this.engine);
     }
     /**
-     * @return The ID of the IP whitelist template.
+     * @return (String) The ID of the IP whitelist template.
      * 
      */
     public Optional<String> globalSecurityGroupId() {
         return Optional.ofNullable(this.globalSecurityGroupId);
     }
     /**
-     * @return A list of Global Security Ip Group Entries. Each element contains the following attributes:
+     * @return A list of Global Security Ip Group Entries.
      * 
      */
     public List<GetGlobalSecurityIpGroupsGroup> groups() {
@@ -63,7 +63,7 @@ public final class GetGlobalSecurityIpGroupsResult {
         return this.id;
     }
     /**
-     * @return A list of Global Security Ip Group IDs.
+     * @return (List) A list of Global Security Ip Group IDs.
      * 
      */
     public List<String> ids() {

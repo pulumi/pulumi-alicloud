@@ -173,11 +173,11 @@ public class AccountPrivilege extends com.pulumi.resources.CustomResource {
     /**
      * The privilege of one account access database. Valid values:
      * - ReadOnly: This value is only for MySQL, MariaDB and SQL Server
-     * - ReadWrite: This value is only for MySQL, MariaDB and SQL Server
-     * - DDLOnly: (Available in 1.64.0+) This value is only for MySQL and MariaDB
-     * - DMLOnly: (Available in 1.64.0+) This value is only for MySQL and MariaDB
-     * - DBOwner: (Available in 1.64.0+) This value is only for SQL Server and PostgreSQL.
-     *   Default to &#34;ReadOnly&#34;.
+     * - `ReadWrite`: This value is only for MySQL, MariaDB and SQL Server
+     * - `DDLOnly`: (Available in 1.64.0+) This value is only for MySQL and MariaDB
+     * - `DMLOnly`: (Available in 1.64.0+) This value is only for MySQL and MariaDB
+     * - `DBOwner`: (Available in 1.64.0+) This value is only for SQL Server and PostgreSQL.
+     *   Default to `ReadOnly`.
      * 
      */
     @Export(name="privilege", refs={String.class}, tree="[0]")
@@ -186,11 +186,11 @@ public class AccountPrivilege extends com.pulumi.resources.CustomResource {
     /**
      * @return The privilege of one account access database. Valid values:
      * - ReadOnly: This value is only for MySQL, MariaDB and SQL Server
-     * - ReadWrite: This value is only for MySQL, MariaDB and SQL Server
-     * - DDLOnly: (Available in 1.64.0+) This value is only for MySQL and MariaDB
-     * - DMLOnly: (Available in 1.64.0+) This value is only for MySQL and MariaDB
-     * - DBOwner: (Available in 1.64.0+) This value is only for SQL Server and PostgreSQL.
-     *   Default to &#34;ReadOnly&#34;.
+     * - `ReadWrite`: This value is only for MySQL, MariaDB and SQL Server
+     * - `DDLOnly`: (Available in 1.64.0+) This value is only for MySQL and MariaDB
+     * - `DMLOnly`: (Available in 1.64.0+) This value is only for MySQL and MariaDB
+     * - `DBOwner`: (Available in 1.64.0+) This value is only for SQL Server and PostgreSQL.
+     *   Default to `ReadOnly`.
      * 
      */
     public Output<Optional<String>> privilege() {

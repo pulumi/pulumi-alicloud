@@ -27,10 +27,14 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &Service{}
 	case "alicloud:pai/workspaceCodeSource:WorkspaceCodeSource":
 		r = &WorkspaceCodeSource{}
+	case "alicloud:pai/workspaceConfig:WorkspaceConfig":
+		r = &WorkspaceConfig{}
 	case "alicloud:pai/workspaceDataset:WorkspaceDataset":
 		r = &WorkspaceDataset{}
 	case "alicloud:pai/workspaceDatasetversion:WorkspaceDatasetversion":
 		r = &WorkspaceDatasetversion{}
+	case "alicloud:pai/workspaceDefaultWorkspace:WorkspaceDefaultWorkspace":
+		r = &WorkspaceDefaultWorkspace{}
 	case "alicloud:pai/workspaceExperiment:WorkspaceExperiment":
 		r = &WorkspaceExperiment{}
 	case "alicloud:pai/workspaceMember:WorkspaceMember":
@@ -39,6 +43,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &WorkspaceModel{}
 	case "alicloud:pai/workspaceModelVersion:WorkspaceModelVersion":
 		r = &WorkspaceModelVersion{}
+	case "alicloud:pai/workspaceProduct:WorkspaceProduct":
+		r = &WorkspaceProduct{}
 	case "alicloud:pai/workspaceRun:WorkspaceRun":
 		r = &WorkspaceRun{}
 	case "alicloud:pai/workspaceUserConfig:WorkspaceUserConfig":
@@ -75,12 +81,22 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"alicloud",
+		"pai/workspaceConfig",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
 		"pai/workspaceDataset",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
 		"alicloud",
 		"pai/workspaceDatasetversion",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"pai/workspaceDefaultWorkspace",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
@@ -101,6 +117,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"alicloud",
 		"pai/workspaceModelVersion",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"pai/workspaceProduct",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

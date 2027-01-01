@@ -148,7 +148,7 @@ export class DbProxyPublic extends pulumi.CustomResource {
      */
     declare public readonly dbInstanceId: pulumi.Output<string>;
     /**
-     * The network type of the new database proxy connection address,This resource defaults to Public.
+     * The network type of the new database proxy connection address,This resource defaults to `Public`. Valid values: `Public`.
      */
     declare public readonly dbProxyConnectionStringNetType: pulumi.Output<string>;
     /**
@@ -216,7 +216,7 @@ export interface DbProxyPublicState {
      */
     dbInstanceId?: pulumi.Input<string | undefined>;
     /**
-     * The network type of the new database proxy connection address,This resource defaults to Public.
+     * The network type of the new database proxy connection address,This resource defaults to `Public`. Valid values: `Public`.
      */
     dbProxyConnectionStringNetType?: pulumi.Input<string | undefined>;
     /**
@@ -242,7 +242,7 @@ export interface DbProxyPublicArgs {
      */
     dbInstanceId: pulumi.Input<string>;
     /**
-     * The network type of the new database proxy connection address,This resource defaults to Public.
+     * The network type of the new database proxy connection address,This resource defaults to `Public`. Valid values: `Public`.
      */
     dbProxyConnectionStringNetType: pulumi.Input<string>;
     /**

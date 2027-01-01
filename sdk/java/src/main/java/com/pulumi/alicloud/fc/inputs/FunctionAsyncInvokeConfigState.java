@@ -19,14 +19,14 @@ public final class FunctionAsyncInvokeConfigState extends com.pulumi.resources.R
     public static final FunctionAsyncInvokeConfigState Empty = new FunctionAsyncInvokeConfigState();
 
     /**
-     * The date this resource was created.
+     * (String) The date this resource was created.
      * 
      */
     @Import(name="createdTime")
     private @Nullable Output<String> createdTime;
 
     /**
-     * @return The date this resource was created.
+     * @return (String) The date this resource was created.
      * 
      */
     public Optional<Output<String>> createdTime() {
@@ -64,14 +64,14 @@ public final class FunctionAsyncInvokeConfigState extends com.pulumi.resources.R
     }
 
     /**
-     * The date this resource was last modified.
+     * (String) The date this resource was last modified.
      * 
      */
     @Import(name="lastModifiedTime")
     private @Nullable Output<String> lastModifiedTime;
 
     /**
-     * @return The date this resource was last modified.
+     * @return (String) The date this resource was last modified.
      * 
      */
     public Optional<Output<String>> lastModifiedTime() {
@@ -94,14 +94,14 @@ public final class FunctionAsyncInvokeConfigState extends com.pulumi.resources.R
     }
 
     /**
-     * Maximum number of times to retry when the function returns an error. Valid values between 0 and 8 (between 0 and 2 before v1.167.0). Defaults to 2.
+     * Maximum number of times to retry when the function returns an error. Valid values between 0 and 8 (between 0 and 2 before v1.167.0). Defaults to `2`.
      * 
      */
     @Import(name="maximumRetryAttempts")
     private @Nullable Output<Integer> maximumRetryAttempts;
 
     /**
-     * @return Maximum number of times to retry when the function returns an error. Valid values between 0 and 8 (between 0 and 2 before v1.167.0). Defaults to 2.
+     * @return Maximum number of times to retry when the function returns an error. Valid values between 0 and 8 (between 0 and 2 before v1.167.0). Defaults to `2`.
      * 
      */
     public Optional<Output<Integer>> maximumRetryAttempts() {
@@ -186,7 +186,7 @@ public final class FunctionAsyncInvokeConfigState extends com.pulumi.resources.R
         }
 
         /**
-         * @param createdTime The date this resource was created.
+         * @param createdTime (String) The date this resource was created.
          * 
          * @return builder
          * 
@@ -197,7 +197,7 @@ public final class FunctionAsyncInvokeConfigState extends com.pulumi.resources.R
         }
 
         /**
-         * @param createdTime The date this resource was created.
+         * @param createdTime (String) The date this resource was created.
          * 
          * @return builder
          * 
@@ -249,7 +249,7 @@ public final class FunctionAsyncInvokeConfigState extends com.pulumi.resources.R
         }
 
         /**
-         * @param lastModifiedTime The date this resource was last modified.
+         * @param lastModifiedTime (String) The date this resource was last modified.
          * 
          * @return builder
          * 
@@ -260,7 +260,7 @@ public final class FunctionAsyncInvokeConfigState extends com.pulumi.resources.R
         }
 
         /**
-         * @param lastModifiedTime The date this resource was last modified.
+         * @param lastModifiedTime (String) The date this resource was last modified.
          * 
          * @return builder
          * 
@@ -291,7 +291,7 @@ public final class FunctionAsyncInvokeConfigState extends com.pulumi.resources.R
         }
 
         /**
-         * @param maximumRetryAttempts Maximum number of times to retry when the function returns an error. Valid values between 0 and 8 (between 0 and 2 before v1.167.0). Defaults to 2.
+         * @param maximumRetryAttempts Maximum number of times to retry when the function returns an error. Valid values between 0 and 8 (between 0 and 2 before v1.167.0). Defaults to `2`.
          * 
          * @return builder
          * 
@@ -302,7 +302,7 @@ public final class FunctionAsyncInvokeConfigState extends com.pulumi.resources.R
         }
 
         /**
-         * @param maximumRetryAttempts Maximum number of times to retry when the function returns an error. Valid values between 0 and 8 (between 0 and 2 before v1.167.0). Defaults to 2.
+         * @param maximumRetryAttempts Maximum number of times to retry when the function returns an error. Valid values between 0 and 8 (between 0 and 2 before v1.167.0). Defaults to `2`.
          * 
          * @return builder
          * 

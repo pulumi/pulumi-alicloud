@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.ApiGateway.Outputs
     public sealed class GetLogConfigsConfigResult
     {
         /// <summary>
-        /// The ID of the Log Config.
+        /// (String) The ID of the Log Config.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The type the of log.
+        /// The type the of log. Valid values: `PROVIDER`.
         /// </summary>
         public readonly string LogType;
         /// <summary>
-        /// The region ID of the Log Config.
+        /// (String) The region ID of the Log Config.
         /// </summary>
         public readonly string RegionId;
         /// <summary>
-        /// The name of the Log Store.
+        /// (String) The name of the Log Store.
         /// </summary>
         public readonly string SlsLogStore;
         /// <summary>
-        /// The name of the Project.
+        /// (String) The name of the Project.
         /// </summary>
         public readonly string SlsProject;
 

@@ -215,8 +215,6 @@ public final class WaitingRoomArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * Waiting room enabled status. Value:
-     * - &#39;on&#39;: Enable waiting room
-     * - &#39;off&#39;: Disabled waiting room
      * 
      */
     @Import(name="status", required=true)
@@ -224,8 +222,6 @@ public final class WaitingRoomArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return Waiting room enabled status. Value:
-     * - &#39;on&#39;: Enable waiting room
-     * - &#39;off&#39;: Disabled waiting room
      * 
      */
     public Output<String> status() {
@@ -602,8 +598,6 @@ public final class WaitingRoomArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param status Waiting room enabled status. Value:
-         * - &#39;on&#39;: Enable waiting room
-         * - &#39;off&#39;: Disabled waiting room
          * 
          * @return builder
          * 
@@ -615,8 +609,6 @@ public final class WaitingRoomArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param status Waiting room enabled status. Value:
-         * - &#39;on&#39;: Enable waiting room
-         * - &#39;off&#39;: Disabled waiting room
          * 
          * @return builder
          * 

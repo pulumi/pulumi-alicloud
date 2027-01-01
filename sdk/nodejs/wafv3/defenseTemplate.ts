@@ -88,7 +88,7 @@ export class DefenseTemplate extends pulumi.CustomResource {
      */
     declare public readonly defenseScene: pulumi.Output<string>;
     /**
-     * Template ID
+     * (Int) Template ID
      */
     declare public /*out*/ readonly defenseTemplateId: pulumi.Output<number>;
     /**
@@ -127,8 +127,6 @@ export class DefenseTemplate extends pulumi.CustomResource {
     declare public readonly templateOrigin: pulumi.Output<string>;
     /**
      * The type of the protection rule template. Valid values:
-     * - **user_default:** default template.
-     * - **user_custom:** custom template.
      */
     declare public readonly templateType: pulumi.Output<string>;
 
@@ -202,7 +200,7 @@ export interface DefenseTemplateState {
      */
     defenseScene?: pulumi.Input<string | undefined>;
     /**
-     * Template ID
+     * (Int) Template ID
      */
     defenseTemplateId?: pulumi.Input<number | undefined>;
     /**
@@ -241,8 +239,6 @@ export interface DefenseTemplateState {
     templateOrigin?: pulumi.Input<string | undefined>;
     /**
      * The type of the protection rule template. Valid values:
-     * - **user_default:** default template.
-     * - **user_custom:** custom template.
      */
     templateType?: pulumi.Input<string | undefined>;
 }
@@ -291,8 +287,6 @@ export interface DefenseTemplateArgs {
     templateOrigin: pulumi.Input<string>;
     /**
      * The type of the protection rule template. Valid values:
-     * - **user_default:** default template.
-     * - **user_custom:** custom template.
      */
     templateType: pulumi.Input<string>;
 }

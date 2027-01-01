@@ -103,7 +103,7 @@ namespace Pulumi.AliCloud.Ecs
     public partial class ImagePipelineExecution : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The time when the image build task was created.
+        /// (String) The time when the image build task was created.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -189,7 +189,7 @@ namespace Pulumi.AliCloud.Ecs
     public sealed class ImagePipelineExecutionState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The time when the image build task was created.
+        /// (String) The time when the image build task was created.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }

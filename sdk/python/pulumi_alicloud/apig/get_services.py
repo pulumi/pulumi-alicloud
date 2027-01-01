@@ -60,7 +60,7 @@ class GetServicesResult:
     @pulumi.getter(name="gatewayId")
     def gateway_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the Cloud Native API Gateway.
+        (String) The ID of the Cloud Native API Gateway.
         """
         return pulumi.get(self, "gateway_id")
 
@@ -76,7 +76,7 @@ class GetServicesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Service IDs.
+        (List) A list of Service IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -89,7 +89,7 @@ class GetServicesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of name of Services.
+        (List) A list of name of Services.
         """
         return pulumi.get(self, "names")
 
@@ -102,7 +102,7 @@ class GetServicesResult:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the resource group.
+        (String) The ID of the resource group.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -110,7 +110,7 @@ class GetServicesResult:
     @pulumi.getter
     def services(self) -> Sequence['outputs.GetServicesServiceResult']:
         """
-        A list of Service Entries. Each element contains the following attributes:
+        A list of Service Entries.
         """
         return pulumi.get(self, "services")
 
@@ -118,7 +118,7 @@ class GetServicesResult:
     @pulumi.getter(name="sourceType")
     def source_type(self) -> Optional[_builtins.str]:
         """
-        service source type, optional value is K8S/MSE_NACOS/FC3/SAE_K8S_SERVICE/VIP/DNS/AI.
+        (String) service source type, optional value is K8S/MSE_NACOS/FC3/SAE_K8S_SERVICE/VIP/DNS/AI.
         """
         return pulumi.get(self, "source_type")
 
@@ -185,7 +185,6 @@ def get_services(gateway_id: Optional[_builtins.str] = None,
         },
         vswitch={
             "vswitch_id": defaultvswitch.id,
-            "name": defaultvswitch.vswitch_name,
         },
         zone_config={
             "select_option": "Auto",
@@ -287,7 +286,6 @@ def get_services_output(gateway_id: pulumi.Input[Optional[_builtins.str]] = None
         },
         vswitch={
             "vswitch_id": defaultvswitch.id,
-            "name": defaultvswitch.vswitch_name,
         },
         zone_config={
             "select_option": "Auto",

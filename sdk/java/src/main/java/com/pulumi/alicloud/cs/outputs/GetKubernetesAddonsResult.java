@@ -20,7 +20,7 @@ public final class GetKubernetesAddonsResult {
      */
     private List<GetKubernetesAddonsAddon> addons;
     /**
-     * @return The id of kubernetes cluster.
+     * @return (String) The id of kubernetes cluster.
      * 
      */
     private String clusterId;
@@ -32,7 +32,7 @@ public final class GetKubernetesAddonsResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of addon names.
+     * @return (List) A list of addon names.
      * 
      */
     private List<String> names;
@@ -46,7 +46,7 @@ public final class GetKubernetesAddonsResult {
         return this.addons;
     }
     /**
-     * @return The id of kubernetes cluster.
+     * @return (String) The id of kubernetes cluster.
      * 
      */
     public String clusterId() {
@@ -66,7 +66,7 @@ public final class GetKubernetesAddonsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of addon names.
+     * @return (List) A list of addon names.
      * 
      */
     public List<String> names() {

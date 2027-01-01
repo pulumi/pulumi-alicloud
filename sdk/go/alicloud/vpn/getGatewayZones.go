@@ -72,11 +72,11 @@ type GetGatewayZonesArgs struct {
 type GetGatewayZonesResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Zone IDs.
+	// (List) A list of Zone IDs.
 	Ids        []string `pulumi:"ids"`
 	OutputFile *string  `pulumi:"outputFile"`
 	Spec       string   `pulumi:"spec"`
-	// A list of Zone Entries. Each element contains the following attributes:
+	// A list of Zone Entries.
 	Zones []GetGatewayZonesZone `pulumi:"zones"`
 }
 
@@ -127,7 +127,7 @@ func (o GetGatewayZonesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayZonesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Zone IDs.
+// (List) A list of Zone IDs.
 func (o GetGatewayZonesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetGatewayZonesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -140,7 +140,7 @@ func (o GetGatewayZonesResultOutput) Spec() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayZonesResult) string { return v.Spec }).(pulumi.StringOutput)
 }
 
-// A list of Zone Entries. Each element contains the following attributes:
+// A list of Zone Entries.
 func (o GetGatewayZonesResultOutput) Zones() GetGatewayZonesZoneArrayOutput {
 	return o.ApplyT(func(v GetGatewayZonesResult) []GetGatewayZonesZone { return v.Zones }).(GetGatewayZonesZoneArrayOutput)
 }

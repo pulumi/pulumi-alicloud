@@ -22,7 +22,10 @@ class RouterTrAssociationArgs:
                  association_region_id: pulumi.Input[_builtins.str],
                  ecr_id: pulumi.Input[_builtins.str],
                  allowed_prefixes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 allowed_prefixes_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  cen_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 create_attachment: pulumi.Input[Optional[_builtins.bool]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
                  transit_router_id: pulumi.Input[Optional[_builtins.str]] = None,
                  transit_router_owner_id: pulumi.Input[Optional[_builtins.int]] = None):
         """
@@ -31,7 +34,10 @@ class RouterTrAssociationArgs:
         :param pulumi.Input[_builtins.str] association_region_id: The region to which the VPC or TR belongs.
         :param pulumi.Input[_builtins.str] ecr_id: The ID of the leased line gateway instance.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_prefixes: List of allowed route prefixes.
+        :param pulumi.Input[_builtins.str] allowed_prefixes_mode: The prefix routing mode. Valid values: `MatchMode` and `IncrementalMode`. Configuring this argument requires a non-empty `allowed_prefixes` list; otherwise Terraform rejects the configuration during plan. To clear a non-empty prefix list, remove `allowed_prefixes_mode` together with setting `allowed_prefixes = []` or removing both arguments. `MatchMode` advertises only the configured `allowed_prefixes` to the data center and withdraws the detailed routes that were advertised before; `IncrementalMode` advertises the configured `allowed_prefixes` and withdraws only the detailed routes inside them, while detailed routes outside the configured prefixes stay advertised. When omitted, the value returned by the API is kept in state.
         :param pulumi.Input[_builtins.str] cen_id: The ID of the CEN instance.
+        :param pulumi.Input[_builtins.bool] create_attachment: Whether the ECR side initiates the association when the ECR binds the TR. `true` means the association does not need to be initiated on the transit router side; `false` means it must be initiated from the transit router side. Changing this argument replaces the association. The value is only sent when the association is created and is not returned by the API, so it is not restored after import.
+        :param pulumi.Input[_builtins.str] description: The description of the association resource. The length is 0-128 characters. Removing the argument clears the description.
         :param pulumi.Input[_builtins.str] transit_router_id: The ID of the forwarding router instance.
         :param pulumi.Input[_builtins.int] transit_router_owner_id: The ID of the Alibaba Cloud account to which the forwarding router belongs.
         """
@@ -39,8 +45,14 @@ class RouterTrAssociationArgs:
         pulumi.set(__self__, "ecr_id", ecr_id)
         if allowed_prefixes is not None:
             pulumi.set(__self__, "allowed_prefixes", allowed_prefixes)
+        if allowed_prefixes_mode is not None:
+            pulumi.set(__self__, "allowed_prefixes_mode", allowed_prefixes_mode)
         if cen_id is not None:
             pulumi.set(__self__, "cen_id", cen_id)
+        if create_attachment is not None:
+            pulumi.set(__self__, "create_attachment", create_attachment)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
         if transit_router_id is not None:
             pulumi.set(__self__, "transit_router_id", transit_router_id)
         if transit_router_owner_id is not None:
@@ -83,6 +95,18 @@ class RouterTrAssociationArgs:
         pulumi.set(self, "allowed_prefixes", value)
 
     @_builtins.property
+    @pulumi.getter(name="allowedPrefixesMode")
+    def allowed_prefixes_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The prefix routing mode. Valid values: `MatchMode` and `IncrementalMode`. Configuring this argument requires a non-empty `allowed_prefixes` list; otherwise Terraform rejects the configuration during plan. To clear a non-empty prefix list, remove `allowed_prefixes_mode` together with setting `allowed_prefixes = []` or removing both arguments. `MatchMode` advertises only the configured `allowed_prefixes` to the data center and withdraws the detailed routes that were advertised before; `IncrementalMode` advertises the configured `allowed_prefixes` and withdraws only the detailed routes inside them, while detailed routes outside the configured prefixes stay advertised. When omitted, the value returned by the API is kept in state.
+        """
+        return pulumi.get(self, "allowed_prefixes_mode")
+
+    @allowed_prefixes_mode.setter
+    def allowed_prefixes_mode(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "allowed_prefixes_mode", value)
+
+    @_builtins.property
     @pulumi.getter(name="cenId")
     def cen_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -93,6 +117,30 @@ class RouterTrAssociationArgs:
     @cen_id.setter
     def cen_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "cen_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="createAttachment")
+    def create_attachment(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether the ECR side initiates the association when the ECR binds the TR. `true` means the association does not need to be initiated on the transit router side; `false` means it must be initiated from the transit router side. Changing this argument replaces the association. The value is only sent when the association is created and is not returned by the API, so it is not restored after import.
+        """
+        return pulumi.get(self, "create_attachment")
+
+    @create_attachment.setter
+    def create_attachment(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "create_attachment", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The description of the association resource. The length is 0-128 characters. Removing the argument clears the description.
+        """
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter(name="transitRouterId")
@@ -123,10 +171,13 @@ class RouterTrAssociationArgs:
 class _RouterTrAssociationState:
     def __init__(__self__, *,
                  allowed_prefixes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 allowed_prefixes_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  association_id: pulumi.Input[Optional[_builtins.str]] = None,
                  association_region_id: pulumi.Input[Optional[_builtins.str]] = None,
                  cen_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 create_attachment: pulumi.Input[Optional[_builtins.bool]] = None,
                  create_time: pulumi.Input[Optional[_builtins.str]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
                  ecr_id: pulumi.Input[Optional[_builtins.str]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None,
                  transit_router_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -135,25 +186,34 @@ class _RouterTrAssociationState:
         Input properties used for looking up and filtering RouterTrAssociation resources.
 
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_prefixes: List of allowed route prefixes.
-        :param pulumi.Input[_builtins.str] association_id: The first ID of the resource.
+        :param pulumi.Input[_builtins.str] allowed_prefixes_mode: The prefix routing mode. Valid values: `MatchMode` and `IncrementalMode`. Configuring this argument requires a non-empty `allowed_prefixes` list; otherwise Terraform rejects the configuration during plan. To clear a non-empty prefix list, remove `allowed_prefixes_mode` together with setting `allowed_prefixes = []` or removing both arguments. `MatchMode` advertises only the configured `allowed_prefixes` to the data center and withdraws the detailed routes that were advertised before; `IncrementalMode` advertises the configured `allowed_prefixes` and withdraws only the detailed routes inside them, while detailed routes outside the configured prefixes stay advertised. When omitted, the value returned by the API is kept in state.
+        :param pulumi.Input[_builtins.str] association_id: (String) The first ID of the resource.
         :param pulumi.Input[_builtins.str] association_region_id: The region to which the VPC or TR belongs.
         :param pulumi.Input[_builtins.str] cen_id: The ID of the CEN instance.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource.
+        :param pulumi.Input[_builtins.bool] create_attachment: Whether the ECR side initiates the association when the ECR binds the TR. `true` means the association does not need to be initiated on the transit router side; `false` means it must be initiated from the transit router side. Changing this argument replaces the association. The value is only sent when the association is created and is not returned by the API, so it is not restored after import.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource.
+        :param pulumi.Input[_builtins.str] description: The description of the association resource. The length is 0-128 characters. Removing the argument clears the description.
         :param pulumi.Input[_builtins.str] ecr_id: The ID of the leased line gateway instance.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         :param pulumi.Input[_builtins.str] transit_router_id: The ID of the forwarding router instance.
         :param pulumi.Input[_builtins.int] transit_router_owner_id: The ID of the Alibaba Cloud account to which the forwarding router belongs.
         """
         if allowed_prefixes is not None:
             pulumi.set(__self__, "allowed_prefixes", allowed_prefixes)
+        if allowed_prefixes_mode is not None:
+            pulumi.set(__self__, "allowed_prefixes_mode", allowed_prefixes_mode)
         if association_id is not None:
             pulumi.set(__self__, "association_id", association_id)
         if association_region_id is not None:
             pulumi.set(__self__, "association_region_id", association_region_id)
         if cen_id is not None:
             pulumi.set(__self__, "cen_id", cen_id)
+        if create_attachment is not None:
+            pulumi.set(__self__, "create_attachment", create_attachment)
         if create_time is not None:
             pulumi.set(__self__, "create_time", create_time)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
         if ecr_id is not None:
             pulumi.set(__self__, "ecr_id", ecr_id)
         if status is not None:
@@ -176,10 +236,22 @@ class _RouterTrAssociationState:
         pulumi.set(self, "allowed_prefixes", value)
 
     @_builtins.property
+    @pulumi.getter(name="allowedPrefixesMode")
+    def allowed_prefixes_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The prefix routing mode. Valid values: `MatchMode` and `IncrementalMode`. Configuring this argument requires a non-empty `allowed_prefixes` list; otherwise Terraform rejects the configuration during plan. To clear a non-empty prefix list, remove `allowed_prefixes_mode` together with setting `allowed_prefixes = []` or removing both arguments. `MatchMode` advertises only the configured `allowed_prefixes` to the data center and withdraws the detailed routes that were advertised before; `IncrementalMode` advertises the configured `allowed_prefixes` and withdraws only the detailed routes inside them, while detailed routes outside the configured prefixes stay advertised. When omitted, the value returned by the API is kept in state.
+        """
+        return pulumi.get(self, "allowed_prefixes_mode")
+
+    @allowed_prefixes_mode.setter
+    def allowed_prefixes_mode(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "allowed_prefixes_mode", value)
+
+    @_builtins.property
     @pulumi.getter(name="associationId")
     def association_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "association_id")
 
@@ -212,16 +284,40 @@ class _RouterTrAssociationState:
         pulumi.set(self, "cen_id", value)
 
     @_builtins.property
+    @pulumi.getter(name="createAttachment")
+    def create_attachment(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether the ECR side initiates the association when the ECR binds the TR. `true` means the association does not need to be initiated on the transit router side; `false` means it must be initiated from the transit router side. Changing this argument replaces the association. The value is only sent when the association is created and is not returned by the API, so it is not restored after import.
+        """
+        return pulumi.get(self, "create_attachment")
+
+    @create_attachment.setter
+    def create_attachment(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "create_attachment", value)
+
+    @_builtins.property
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
     @create_time.setter
     def create_time(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "create_time", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The description of the association resource. The length is 0-128 characters. Removing the argument clears the description.
+        """
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter(name="ecrId")
@@ -239,7 +335,7 @@ class _RouterTrAssociationState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -279,8 +375,11 @@ class RouterTrAssociation(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  allowed_prefixes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 allowed_prefixes_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  association_region_id: pulumi.Input[Optional[_builtins.str]] = None,
                  cen_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 create_attachment: pulumi.Input[Optional[_builtins.bool]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
                  ecr_id: pulumi.Input[Optional[_builtins.str]] = None,
                  transit_router_id: pulumi.Input[Optional[_builtins.str]] = None,
                  transit_router_owner_id: pulumi.Input[Optional[_builtins.int]] = None,
@@ -291,6 +390,10 @@ class RouterTrAssociation(pulumi.CustomResource):
         For information about Express Connect Router Express Connect Router Tr Association and how to use it, see [What is Express Connect Router Tr Association](https://next.api.alibabacloud.com/api/ExpressConnectRouter/2023-09-01/CreateExpressConnectRouterAssociation).
 
         > **NOTE:** Available since v1.224.0.
+
+        > **NOTE:** When an association is created with `create_attachment = true`, destroying it also deletes the TR-side attachment created by that request. When `create_attachment` is `false` or unavailable after import, the provider does not send `DeleteAttachment` and does not inspect or delete independently managed attachments. If deletion returns `OperationDenied.EcrAttachmentExisted`, the attachment manager must delete the TR-side attachment before the association destroy is retried; the provider does not retry that error with `DeleteAttachment = true`. No pre-delete `cen:ListTransitRouterEcrAttachments` permission is required.
+
+        > **NOTE:** The TR-side ECR attachment can also be managed by `cen.TransitRouterEcrAttachment`. `CreateTransitRouterEcrAttachment` requires the association to exist first. When the two resources are used together, preserve the association-to-attachment reference shown in the CEN attachment example so Terraform creates the association first and destroys the independently managed attachment before the association. The association resource does not automatically delete an independently managed or unknown-ownership attachment.
 
         ## Example Usage
 
@@ -333,7 +436,10 @@ class RouterTrAssociation(pulumi.CustomResource):
                 allowprefix2,
             ],
             transit_router_id=default_r_ycjsc.transit_router_id,
-            association_region_id="cn-hangzhou")
+            association_region_id="cn-hangzhou",
+            create_attachment=True,
+            allowed_prefixes_mode="MatchMode",
+            description="tf-testacc-description")
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -346,12 +452,17 @@ class RouterTrAssociation(pulumi.CustomResource):
         $ pulumi import alicloud:expressconnect/routerTrAssociation:RouterTrAssociation example <ecr_id>:<association_id>:<transit_router_id>
         ```
 
+        `create_attachment` is create-only and is not returned by the API, so it is not restored on import. An imported association has unknown attachment ownership: the provider omits `DeleteAttachment`, does not inspect the TR side, and does not escalate `OperationDenied.EcrAttachmentExisted` into a cascading delete. The attachment manager must remove an independently managed or unknown-ownership attachment before the association can be destroyed. Only an association configured with `create_attachment = true` may use `DeleteAttachment = true`. Other transient errors (`IncorrectStatus.EcrAssociation`, `Conflict.Lock`, `IncorrectStatus.Ecr`, `OperationDenied.ForceDeleting`) are retried without changing the delete scope.
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_prefixes: List of allowed route prefixes.
+        :param pulumi.Input[_builtins.str] allowed_prefixes_mode: The prefix routing mode. Valid values: `MatchMode` and `IncrementalMode`. Configuring this argument requires a non-empty `allowed_prefixes` list; otherwise Terraform rejects the configuration during plan. To clear a non-empty prefix list, remove `allowed_prefixes_mode` together with setting `allowed_prefixes = []` or removing both arguments. `MatchMode` advertises only the configured `allowed_prefixes` to the data center and withdraws the detailed routes that were advertised before; `IncrementalMode` advertises the configured `allowed_prefixes` and withdraws only the detailed routes inside them, while detailed routes outside the configured prefixes stay advertised. When omitted, the value returned by the API is kept in state.
         :param pulumi.Input[_builtins.str] association_region_id: The region to which the VPC or TR belongs.
         :param pulumi.Input[_builtins.str] cen_id: The ID of the CEN instance.
+        :param pulumi.Input[_builtins.bool] create_attachment: Whether the ECR side initiates the association when the ECR binds the TR. `true` means the association does not need to be initiated on the transit router side; `false` means it must be initiated from the transit router side. Changing this argument replaces the association. The value is only sent when the association is created and is not returned by the API, so it is not restored after import.
+        :param pulumi.Input[_builtins.str] description: The description of the association resource. The length is 0-128 characters. Removing the argument clears the description.
         :param pulumi.Input[_builtins.str] ecr_id: The ID of the leased line gateway instance.
         :param pulumi.Input[_builtins.str] transit_router_id: The ID of the forwarding router instance.
         :param pulumi.Input[_builtins.int] transit_router_owner_id: The ID of the Alibaba Cloud account to which the forwarding router belongs.
@@ -369,6 +480,10 @@ class RouterTrAssociation(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.224.0.
 
+        > **NOTE:** When an association is created with `create_attachment = true`, destroying it also deletes the TR-side attachment created by that request. When `create_attachment` is `false` or unavailable after import, the provider does not send `DeleteAttachment` and does not inspect or delete independently managed attachments. If deletion returns `OperationDenied.EcrAttachmentExisted`, the attachment manager must delete the TR-side attachment before the association destroy is retried; the provider does not retry that error with `DeleteAttachment = true`. No pre-delete `cen:ListTransitRouterEcrAttachments` permission is required.
+
+        > **NOTE:** The TR-side ECR attachment can also be managed by `cen.TransitRouterEcrAttachment`. `CreateTransitRouterEcrAttachment` requires the association to exist first. When the two resources are used together, preserve the association-to-attachment reference shown in the CEN attachment example so Terraform creates the association first and destroys the independently managed attachment before the association. The association resource does not automatically delete an independently managed or unknown-ownership attachment.
+
         ## Example Usage
 
         Basic Usage
@@ -410,7 +525,10 @@ class RouterTrAssociation(pulumi.CustomResource):
                 allowprefix2,
             ],
             transit_router_id=default_r_ycjsc.transit_router_id,
-            association_region_id="cn-hangzhou")
+            association_region_id="cn-hangzhou",
+            create_attachment=True,
+            allowed_prefixes_mode="MatchMode",
+            description="tf-testacc-description")
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -422,6 +540,8 @@ class RouterTrAssociation(pulumi.CustomResource):
         ```sh
         $ pulumi import alicloud:expressconnect/routerTrAssociation:RouterTrAssociation example <ecr_id>:<association_id>:<transit_router_id>
         ```
+
+        `create_attachment` is create-only and is not returned by the API, so it is not restored on import. An imported association has unknown attachment ownership: the provider omits `DeleteAttachment`, does not inspect the TR side, and does not escalate `OperationDenied.EcrAttachmentExisted` into a cascading delete. The attachment manager must remove an independently managed or unknown-ownership attachment before the association can be destroyed. Only an association configured with `create_attachment = true` may use `DeleteAttachment = true`. Other transient errors (`IncorrectStatus.EcrAssociation`, `Conflict.Lock`, `IncorrectStatus.Ecr`, `OperationDenied.ForceDeleting`) are retried without changing the delete scope.
 
 
         :param str resource_name: The name of the resource.
@@ -440,8 +560,11 @@ class RouterTrAssociation(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  allowed_prefixes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 allowed_prefixes_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  association_region_id: pulumi.Input[Optional[_builtins.str]] = None,
                  cen_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 create_attachment: pulumi.Input[Optional[_builtins.bool]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
                  ecr_id: pulumi.Input[Optional[_builtins.str]] = None,
                  transit_router_id: pulumi.Input[Optional[_builtins.str]] = None,
                  transit_router_owner_id: pulumi.Input[Optional[_builtins.int]] = None,
@@ -455,10 +578,13 @@ class RouterTrAssociation(pulumi.CustomResource):
             __props__ = RouterTrAssociationArgs.__new__(RouterTrAssociationArgs)
 
             __props__.__dict__["allowed_prefixes"] = allowed_prefixes
+            __props__.__dict__["allowed_prefixes_mode"] = allowed_prefixes_mode
             if association_region_id is None and not opts.urn:
                 raise TypeError("Missing required property 'association_region_id'")
             __props__.__dict__["association_region_id"] = association_region_id
             __props__.__dict__["cen_id"] = cen_id
+            __props__.__dict__["create_attachment"] = create_attachment
+            __props__.__dict__["description"] = description
             if ecr_id is None and not opts.urn:
                 raise TypeError("Missing required property 'ecr_id'")
             __props__.__dict__["ecr_id"] = ecr_id
@@ -478,10 +604,13 @@ class RouterTrAssociation(pulumi.CustomResource):
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             allowed_prefixes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            allowed_prefixes_mode: pulumi.Input[Optional[_builtins.str]] = None,
             association_id: pulumi.Input[Optional[_builtins.str]] = None,
             association_region_id: pulumi.Input[Optional[_builtins.str]] = None,
             cen_id: pulumi.Input[Optional[_builtins.str]] = None,
+            create_attachment: pulumi.Input[Optional[_builtins.bool]] = None,
             create_time: pulumi.Input[Optional[_builtins.str]] = None,
+            description: pulumi.Input[Optional[_builtins.str]] = None,
             ecr_id: pulumi.Input[Optional[_builtins.str]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
             transit_router_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -494,12 +623,15 @@ class RouterTrAssociation(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_prefixes: List of allowed route prefixes.
-        :param pulumi.Input[_builtins.str] association_id: The first ID of the resource.
+        :param pulumi.Input[_builtins.str] allowed_prefixes_mode: The prefix routing mode. Valid values: `MatchMode` and `IncrementalMode`. Configuring this argument requires a non-empty `allowed_prefixes` list; otherwise Terraform rejects the configuration during plan. To clear a non-empty prefix list, remove `allowed_prefixes_mode` together with setting `allowed_prefixes = []` or removing both arguments. `MatchMode` advertises only the configured `allowed_prefixes` to the data center and withdraws the detailed routes that were advertised before; `IncrementalMode` advertises the configured `allowed_prefixes` and withdraws only the detailed routes inside them, while detailed routes outside the configured prefixes stay advertised. When omitted, the value returned by the API is kept in state.
+        :param pulumi.Input[_builtins.str] association_id: (String) The first ID of the resource.
         :param pulumi.Input[_builtins.str] association_region_id: The region to which the VPC or TR belongs.
         :param pulumi.Input[_builtins.str] cen_id: The ID of the CEN instance.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource.
+        :param pulumi.Input[_builtins.bool] create_attachment: Whether the ECR side initiates the association when the ECR binds the TR. `true` means the association does not need to be initiated on the transit router side; `false` means it must be initiated from the transit router side. Changing this argument replaces the association. The value is only sent when the association is created and is not returned by the API, so it is not restored after import.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource.
+        :param pulumi.Input[_builtins.str] description: The description of the association resource. The length is 0-128 characters. Removing the argument clears the description.
         :param pulumi.Input[_builtins.str] ecr_id: The ID of the leased line gateway instance.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         :param pulumi.Input[_builtins.str] transit_router_id: The ID of the forwarding router instance.
         :param pulumi.Input[_builtins.int] transit_router_owner_id: The ID of the Alibaba Cloud account to which the forwarding router belongs.
         """
@@ -508,10 +640,13 @@ class RouterTrAssociation(pulumi.CustomResource):
         __props__ = _RouterTrAssociationState.__new__(_RouterTrAssociationState)
 
         __props__.__dict__["allowed_prefixes"] = allowed_prefixes
+        __props__.__dict__["allowed_prefixes_mode"] = allowed_prefixes_mode
         __props__.__dict__["association_id"] = association_id
         __props__.__dict__["association_region_id"] = association_region_id
         __props__.__dict__["cen_id"] = cen_id
+        __props__.__dict__["create_attachment"] = create_attachment
         __props__.__dict__["create_time"] = create_time
+        __props__.__dict__["description"] = description
         __props__.__dict__["ecr_id"] = ecr_id
         __props__.__dict__["status"] = status
         __props__.__dict__["transit_router_id"] = transit_router_id
@@ -522,20 +657,26 @@ class RouterTrAssociation(pulumi.CustomResource):
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             allowed_prefixes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            allowed_prefixes_mode: pulumi.Input[Optional[_builtins.str]] = None,
             association_id: pulumi.Input[Optional[_builtins.str]] = None,
             association_region_id: pulumi.Input[Optional[_builtins.str]] = None,
             cen_id: pulumi.Input[Optional[_builtins.str]] = None,
+            create_attachment: pulumi.Input[Optional[_builtins.bool]] = None,
             create_time: pulumi.Input[Optional[_builtins.str]] = None,
+            description: pulumi.Input[Optional[_builtins.str]] = None,
             ecr_id: pulumi.Input[Optional[_builtins.str]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
             transit_router_id: pulumi.Input[Optional[_builtins.str]] = None,
             transit_router_owner_id: pulumi.Input[Optional[_builtins.int]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["allowedPrefixes"] = allowed_prefixes
+        __props__["allowedPrefixesMode"] = allowed_prefixes_mode
         __props__["associationId"] = association_id
         __props__["associationRegionId"] = association_region_id
         __props__["cenId"] = cen_id
+        __props__["createAttachment"] = create_attachment
         __props__["createTime"] = create_time
+        __props__["description"] = description
         __props__["ecrId"] = ecr_id
         __props__["status"] = status
         __props__["transitRouterId"] = transit_router_id
@@ -551,10 +692,18 @@ class RouterTrAssociation(pulumi.CustomResource):
         return pulumi.get(self, "allowed_prefixes")
 
     @_builtins.property
+    @pulumi.getter(name="allowedPrefixesMode")
+    def allowed_prefixes_mode(self) -> pulumi.Output[_builtins.str]:
+        """
+        The prefix routing mode. Valid values: `MatchMode` and `IncrementalMode`. Configuring this argument requires a non-empty `allowed_prefixes` list; otherwise Terraform rejects the configuration during plan. To clear a non-empty prefix list, remove `allowed_prefixes_mode` together with setting `allowed_prefixes = []` or removing both arguments. `MatchMode` advertises only the configured `allowed_prefixes` to the data center and withdraws the detailed routes that were advertised before; `IncrementalMode` advertises the configured `allowed_prefixes` and withdraws only the detailed routes inside them, while detailed routes outside the configured prefixes stay advertised. When omitted, the value returned by the API is kept in state.
+        """
+        return pulumi.get(self, "allowed_prefixes_mode")
+
+    @_builtins.property
     @pulumi.getter(name="associationId")
     def association_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "association_id")
 
@@ -575,12 +724,28 @@ class RouterTrAssociation(pulumi.CustomResource):
         return pulumi.get(self, "cen_id")
 
     @_builtins.property
+    @pulumi.getter(name="createAttachment")
+    def create_attachment(self) -> pulumi.Output[_builtins.bool]:
+        """
+        Whether the ECR side initiates the association when the ECR binds the TR. `true` means the association does not need to be initiated on the transit router side; `false` means it must be initiated from the transit router side. Changing this argument replaces the association. The value is only sent when the association is created and is not returned by the API, so it is not restored after import.
+        """
+        return pulumi.get(self, "create_attachment")
+
+    @_builtins.property
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        The description of the association resource. The length is 0-128 characters. Removing the argument clears the description.
+        """
+        return pulumi.get(self, "description")
 
     @_builtins.property
     @pulumi.getter(name="ecrId")
@@ -594,7 +759,7 @@ class RouterTrAssociation(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 

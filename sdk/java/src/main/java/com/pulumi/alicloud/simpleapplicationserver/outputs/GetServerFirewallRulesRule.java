@@ -11,12 +11,12 @@ import java.util.Objects;
 @CustomType
 public final class GetServerFirewallRulesRule {
     /**
-     * @return The ID of the firewall rule.
+     * @return (String) The ID of the firewall rule.
      * 
      */
     private String firewallRuleId;
     /**
-     * @return The ID of the Firewall Rule. The value formats as `&lt;instance_id&gt;:&lt;firewall_rule_id&gt;`.
+     * @return (String) The ID of the Firewall Rule. The value formats as `&lt;instance_id&gt;:&lt;firewall_rule_id&gt;`.
      * 
      */
     private String id;
@@ -26,31 +26,31 @@ public final class GetServerFirewallRulesRule {
      */
     private String instanceId;
     /**
-     * @return The port range of the firewall rule.
+     * @return (String) The port range of the firewall rule.
      * 
      */
     private String port;
     /**
-     * @return The remarks of the firewall rule.
+     * @return (String) The remarks of the firewall rule.
      * 
      */
     private String remark;
     /**
-     * @return The transport layer protocol. Valid values: `Tcp`, `Udp`, `TcpAndUdp`.
+     * @return (String) The transport layer protocol. Valid values: `Tcp`, `Udp`, `TcpAndUdp`.
      * 
      */
     private String ruleProtocol;
 
     private GetServerFirewallRulesRule() {}
     /**
-     * @return The ID of the firewall rule.
+     * @return (String) The ID of the firewall rule.
      * 
      */
     public String firewallRuleId() {
         return this.firewallRuleId;
     }
     /**
-     * @return The ID of the Firewall Rule. The value formats as `&lt;instance_id&gt;:&lt;firewall_rule_id&gt;`.
+     * @return (String) The ID of the Firewall Rule. The value formats as `&lt;instance_id&gt;:&lt;firewall_rule_id&gt;`.
      * 
      */
     public String id() {
@@ -64,21 +64,21 @@ public final class GetServerFirewallRulesRule {
         return this.instanceId;
     }
     /**
-     * @return The port range of the firewall rule.
+     * @return (String) The port range of the firewall rule.
      * 
      */
     public String port() {
         return this.port;
     }
     /**
-     * @return The remarks of the firewall rule.
+     * @return (String) The remarks of the firewall rule.
      * 
      */
     public String remark() {
         return this.remark;
     }
     /**
-     * @return The transport layer protocol. Valid values: `Tcp`, `Udp`, `TcpAndUdp`.
+     * @return (String) The transport layer protocol. Valid values: `Tcp`, `Udp`, `TcpAndUdp`.
      * 
      */
     public String ruleProtocol() {

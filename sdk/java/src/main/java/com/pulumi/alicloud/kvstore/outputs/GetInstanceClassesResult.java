@@ -17,7 +17,7 @@ import javax.annotation.Nullable;
 public final class GetInstanceClassesResult {
     private @Nullable String architecture;
     /**
-     * @return A list of KVStore available instance classes when the `sortedBy` is &#34;Price&#34;. include:
+     * @return A list of KVStore available instance classes when the `sortedBy` is &#34;Price&#34;.
      * 
      */
     private List<GetInstanceClassesClass> classes;
@@ -31,7 +31,7 @@ public final class GetInstanceClassesResult {
     private String id;
     private @Nullable String instanceChargeType;
     /**
-     * @return A list of KVStore available instance classes.
+     * @return (List) A list of KVStore available instance classes.
      * 
      */
     private List<String> instanceClasses;
@@ -66,7 +66,7 @@ public final class GetInstanceClassesResult {
         return Optional.ofNullable(this.architecture);
     }
     /**
-     * @return A list of KVStore available instance classes when the `sortedBy` is &#34;Price&#34;. include:
+     * @return A list of KVStore available instance classes when the `sortedBy` is &#34;Price&#34;.
      * 
      */
     public List<GetInstanceClassesClass> classes() {
@@ -92,7 +92,7 @@ public final class GetInstanceClassesResult {
         return Optional.ofNullable(this.instanceChargeType);
     }
     /**
-     * @return A list of KVStore available instance classes.
+     * @return (List) A list of KVStore available instance classes.
      * 
      */
     public List<String> instanceClasses() {

@@ -29,7 +29,7 @@ class AccountPrivilegeArgs:
         :param pulumi.Input[_builtins.str] account_name: A specified account name.
         :param pulumi.Input[_builtins.str] db_cluster_id: The Id of cluster in which account belongs.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] db_names: List of specified database name.
-        :param pulumi.Input[_builtins.str] account_privilege: The privilege of one account access database. Valid values: ["ReadOnly", "ReadWrite"], ["DMLOnly", "DDLOnly"] added since version v1.101.0. Default to "ReadOnly".
+        :param pulumi.Input[_builtins.str] account_privilege: The privilege of one account access database. Valid values: `DDLOnly`, `DMLOnly`, `ReadOnly`, `ReadWrite`. Default to `ReadOnly`.
         """
         pulumi.set(__self__, "account_name", account_name)
         pulumi.set(__self__, "db_cluster_id", db_cluster_id)
@@ -77,7 +77,7 @@ class AccountPrivilegeArgs:
     @pulumi.getter(name="accountPrivilege")
     def account_privilege(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The privilege of one account access database. Valid values: ["ReadOnly", "ReadWrite"], ["DMLOnly", "DDLOnly"] added since version v1.101.0. Default to "ReadOnly".
+        The privilege of one account access database. Valid values: `DDLOnly`, `DMLOnly`, `ReadOnly`, `ReadWrite`. Default to `ReadOnly`.
         """
         return pulumi.get(self, "account_privilege")
 
@@ -97,7 +97,7 @@ class _AccountPrivilegeState:
         Input properties used for looking up and filtering AccountPrivilege resources.
 
         :param pulumi.Input[_builtins.str] account_name: A specified account name.
-        :param pulumi.Input[_builtins.str] account_privilege: The privilege of one account access database. Valid values: ["ReadOnly", "ReadWrite"], ["DMLOnly", "DDLOnly"] added since version v1.101.0. Default to "ReadOnly".
+        :param pulumi.Input[_builtins.str] account_privilege: The privilege of one account access database. Valid values: `DDLOnly`, `DMLOnly`, `ReadOnly`, `ReadWrite`. Default to `ReadOnly`.
         :param pulumi.Input[_builtins.str] db_cluster_id: The Id of cluster in which account belongs.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] db_names: List of specified database name.
         """
@@ -126,7 +126,7 @@ class _AccountPrivilegeState:
     @pulumi.getter(name="accountPrivilege")
     def account_privilege(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The privilege of one account access database. Valid values: ["ReadOnly", "ReadWrite"], ["DMLOnly", "DDLOnly"] added since version v1.101.0. Default to "ReadOnly".
+        The privilege of one account access database. Valid values: `DDLOnly`, `DMLOnly`, `ReadOnly`, `ReadWrite`. Default to `ReadOnly`.
         """
         return pulumi.get(self, "account_privilege")
 
@@ -173,7 +173,7 @@ class AccountPrivilege(pulumi.CustomResource):
         """
         Provides a PolarDB account privilege resource and used to grant several database some access privilege. A database can be granted by multiple account.
 
-        > **NOTE:** Available in v1.67.0+.
+        > **NOTE:** Available since v1.67.0+.
 
         ## Example Usage
 
@@ -229,7 +229,7 @@ class AccountPrivilege(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] account_name: A specified account name.
-        :param pulumi.Input[_builtins.str] account_privilege: The privilege of one account access database. Valid values: ["ReadOnly", "ReadWrite"], ["DMLOnly", "DDLOnly"] added since version v1.101.0. Default to "ReadOnly".
+        :param pulumi.Input[_builtins.str] account_privilege: The privilege of one account access database. Valid values: `DDLOnly`, `DMLOnly`, `ReadOnly`, `ReadWrite`. Default to `ReadOnly`.
         :param pulumi.Input[_builtins.str] db_cluster_id: The Id of cluster in which account belongs.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] db_names: List of specified database name.
         """
@@ -242,7 +242,7 @@ class AccountPrivilege(pulumi.CustomResource):
         """
         Provides a PolarDB account privilege resource and used to grant several database some access privilege. A database can be granted by multiple account.
 
-        > **NOTE:** Available in v1.67.0+.
+        > **NOTE:** Available since v1.67.0+.
 
         ## Example Usage
 
@@ -355,7 +355,7 @@ class AccountPrivilege(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] account_name: A specified account name.
-        :param pulumi.Input[_builtins.str] account_privilege: The privilege of one account access database. Valid values: ["ReadOnly", "ReadWrite"], ["DMLOnly", "DDLOnly"] added since version v1.101.0. Default to "ReadOnly".
+        :param pulumi.Input[_builtins.str] account_privilege: The privilege of one account access database. Valid values: `DDLOnly`, `DMLOnly`, `ReadOnly`, `ReadWrite`. Default to `ReadOnly`.
         :param pulumi.Input[_builtins.str] db_cluster_id: The Id of cluster in which account belongs.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] db_names: List of specified database name.
         """
@@ -395,7 +395,7 @@ class AccountPrivilege(pulumi.CustomResource):
     @pulumi.getter(name="accountPrivilege")
     def account_privilege(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The privilege of one account access database. Valid values: ["ReadOnly", "ReadWrite"], ["DMLOnly", "DDLOnly"] added since version v1.101.0. Default to "ReadOnly".
+        The privilege of one account access database. Valid values: `DDLOnly`, `DMLOnly`, `ReadOnly`, `ReadWrite`. Default to `ReadOnly`.
         """
         return pulumi.get(self, "account_privilege")
 

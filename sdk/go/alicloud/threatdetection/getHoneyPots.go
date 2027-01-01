@@ -77,20 +77,20 @@ type GetHoneyPotsArgs struct {
 
 // A collection of values returned by getHoneyPots.
 type GetHoneyPotsResult struct {
-	// Honeypot ID.
+	// (String) Honeypot ID.
 	HoneypotId *string `pulumi:"honeypotId"`
-	// Honeypot custom name.
+	// (String) Honeypot custom name.
 	HoneypotName *string `pulumi:"honeypotName"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Honey Pot IDs.
+	// (List) A list of Honey Pot IDs.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// The ID of the honeypot management node.
+	// (String) The ID of the honeypot management node.
 	NodeId     *string `pulumi:"nodeId"`
 	NodeName   *string `pulumi:"nodeName"`
 	OutputFile *string `pulumi:"outputFile"`
-	// A list of Honey Pot Entries. Each element contains the following attributes:
+	// A list of Honey Pot Entries.
 	Pots []GetHoneyPotsPot `pulumi:"pots"`
 }
 
@@ -136,12 +136,12 @@ func (o GetHoneyPotsResultOutput) ToGetHoneyPotsResultOutputWithContext(ctx cont
 	return o
 }
 
-// Honeypot ID.
+// (String) Honeypot ID.
 func (o GetHoneyPotsResultOutput) HoneypotId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetHoneyPotsResult) *string { return v.HoneypotId }).(pulumi.StringPtrOutput)
 }
 
-// Honeypot custom name.
+// (String) Honeypot custom name.
 func (o GetHoneyPotsResultOutput) HoneypotName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetHoneyPotsResult) *string { return v.HoneypotName }).(pulumi.StringPtrOutput)
 }
@@ -151,7 +151,7 @@ func (o GetHoneyPotsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHoneyPotsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Honey Pot IDs.
+// (List) A list of Honey Pot IDs.
 func (o GetHoneyPotsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetHoneyPotsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -160,7 +160,7 @@ func (o GetHoneyPotsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetHoneyPotsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the honeypot management node.
+// (String) The ID of the honeypot management node.
 func (o GetHoneyPotsResultOutput) NodeId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetHoneyPotsResult) *string { return v.NodeId }).(pulumi.StringPtrOutput)
 }
@@ -173,7 +173,7 @@ func (o GetHoneyPotsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetHoneyPotsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of Honey Pot Entries. Each element contains the following attributes:
+// A list of Honey Pot Entries.
 func (o GetHoneyPotsResultOutput) Pots() GetHoneyPotsPotArrayOutput {
 	return o.ApplyT(func(v GetHoneyPotsResult) []GetHoneyPotsPot { return v.Pots }).(GetHoneyPotsPotArrayOutput)
 }

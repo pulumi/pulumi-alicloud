@@ -134,7 +134,7 @@ class _ControlPolicyState:
 
         :param pulumi.Input[_builtins.str] control_policy_name: The new name of the access control policy.
                The name must be 1 to 128 characters in length. The name can contain letters, digits, and hyphens (-) and must start with a letter.
-        :param pulumi.Input[_builtins.str] create_time: The time when the access control policy was created.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the access control policy was created.
         :param pulumi.Input[_builtins.str] description: The new description of the access control policy.
                The description must be 1 to 1,024 characters in length. The description can contain letters, digits, underscores (\\_), and hyphens (-) and must start with a letter.
         :param pulumi.Input[_builtins.str] effect_scope: The effective scope of the access control policy. Valid values:
@@ -178,7 +178,7 @@ class _ControlPolicyState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the access control policy was created.
+        (String) The time when the access control policy was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -448,7 +448,7 @@ class ControlPolicy(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] control_policy_name: The new name of the access control policy.
                The name must be 1 to 128 characters in length. The name can contain letters, digits, and hyphens (-) and must start with a letter.
-        :param pulumi.Input[_builtins.str] create_time: The time when the access control policy was created.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the access control policy was created.
         :param pulumi.Input[_builtins.str] description: The new description of the access control policy.
                The description must be 1 to 1,024 characters in length. The description can contain letters, digits, underscores (\\_), and hyphens (-) and must start with a letter.
         :param pulumi.Input[_builtins.str] effect_scope: The effective scope of the access control policy. Valid values:
@@ -505,7 +505,7 @@ class ControlPolicy(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when the access control policy was created.
+        (String) The time when the access control policy was created.
         """
         return pulumi.get(self, "create_time")
 

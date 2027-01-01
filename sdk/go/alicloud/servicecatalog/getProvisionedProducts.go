@@ -82,19 +82,19 @@ type GetProvisionedProductsResult struct {
 	EnableDetails     *bool   `pulumi:"enableDetails"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Provisioned Product IDs.
+	// (List) A list of Provisioned Product IDs.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of name of Provisioned Products.
+	// (List) A list of name of Provisioned Products.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
 	PageNumber *int     `pulumi:"pageNumber"`
 	PageSize   *int     `pulumi:"pageSize"`
-	// (Deprecated since v1.197.0) A list of Provisioned Product Entries. Each element contains the following attributes:
+	// (Deprecated since v1.197.0) A list of Provisioned Product Entries.
 	//
 	// Deprecated: Field 'products' has been deprecated from provider version 1.197.0.
 	Products []GetProvisionedProductsProduct `pulumi:"products"`
-	// (Available since v1.197.0) A list of Provisioned Product Entries. Each element contains the following attributes:
+	// (Available since v1.197.0) A list of Provisioned Product Entries.
 	ProvisionedProducts []GetProvisionedProductsProvisionedProduct `pulumi:"provisionedProducts"`
 	SortBy              *string                                    `pulumi:"sortBy"`
 	SortOrder           *string                                    `pulumi:"sortOrder"`
@@ -157,7 +157,7 @@ func (o GetProvisionedProductsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProvisionedProductsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Provisioned Product IDs.
+// (List) A list of Provisioned Product IDs.
 func (o GetProvisionedProductsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetProvisionedProductsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -166,7 +166,7 @@ func (o GetProvisionedProductsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetProvisionedProductsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of name of Provisioned Products.
+// (List) A list of name of Provisioned Products.
 func (o GetProvisionedProductsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetProvisionedProductsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -183,14 +183,14 @@ func (o GetProvisionedProductsResultOutput) PageSize() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetProvisionedProductsResult) *int { return v.PageSize }).(pulumi.IntPtrOutput)
 }
 
-// (Deprecated since v1.197.0) A list of Provisioned Product Entries. Each element contains the following attributes:
+// (Deprecated since v1.197.0) A list of Provisioned Product Entries.
 //
 // Deprecated: Field 'products' has been deprecated from provider version 1.197.0.
 func (o GetProvisionedProductsResultOutput) Products() GetProvisionedProductsProductArrayOutput {
 	return o.ApplyT(func(v GetProvisionedProductsResult) []GetProvisionedProductsProduct { return v.Products }).(GetProvisionedProductsProductArrayOutput)
 }
 
-// (Available since v1.197.0) A list of Provisioned Product Entries. Each element contains the following attributes:
+// (Available since v1.197.0) A list of Provisioned Product Entries.
 func (o GetProvisionedProductsResultOutput) ProvisionedProducts() GetProvisionedProductsProvisionedProductArrayOutput {
 	return o.ApplyT(func(v GetProvisionedProductsResult) []GetProvisionedProductsProvisionedProduct {
 		return v.ProvisionedProducts

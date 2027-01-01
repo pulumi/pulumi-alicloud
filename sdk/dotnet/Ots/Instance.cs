@@ -68,7 +68,7 @@ namespace Pulumi.AliCloud.Ots
         /// * `Vpc` - Only can the attached VPC allow to access the instance.
         /// * `ConsoleOrVpc` - Allow web console or the attached VPC to access the instance.
         /// 
-        /// Default to "Any".
+        /// Default to `Any`.
         /// </summary>
         [Output("accessedBy")]
         public Output<string> AccessedBy { get; private set; } = null!;
@@ -80,7 +80,7 @@ namespace Pulumi.AliCloud.Ots
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// The type of instance. Valid values are "Capacity" and "HighPerformance". Default to "HighPerformance".
+        /// The type of instance. Valid values are "Capacity" and "HighPerformance". Default to `HighPerformance`.
         /// </summary>
         [Output("instanceType")]
         public Output<string?> InstanceType { get; private set; } = null!;
@@ -95,7 +95,7 @@ namespace Pulumi.AliCloud.Ots
         /// The set of request sources that are allowed access. Valid optional values:
         /// * `TRUST_PROXY` - Trusted proxy, usually the Alibaba Cloud console.
         /// 
-        /// Default to ["TRUST_PROXY"].
+        /// Default to `TRUST_PROXY`.
         /// </summary>
         [Output("networkSourceAcls")]
         public Output<ImmutableArray<string>> NetworkSourceAcls { get; private set; } = null!;
@@ -106,14 +106,14 @@ namespace Pulumi.AliCloud.Ots
         /// * `VPC` - VPC network.
         /// * `INTERNET` - Public internet.
         /// 
-        /// Default to ["VPC", "CLASSIC", "INTERNET"].
+        /// Default to `VPC`, `CLASSIC`, `INTERNET`.
         /// </summary>
         [Output("networkTypeAcls")]
         public Output<ImmutableArray<string>> NetworkTypeAcls { get; private set; } = null!;
 
         /// <summary>
         /// The resource group the instance belongs to.
-        /// Default to Alibaba Cloud default resource group.
+        /// If not set, the Alibaba Cloud default resource group is used.
         /// </summary>
         [Output("resourceGroupId")]
         public Output<string> ResourceGroupId { get; private set; } = null!;
@@ -176,7 +176,7 @@ namespace Pulumi.AliCloud.Ots
         /// * `Vpc` - Only can the attached VPC allow to access the instance.
         /// * `ConsoleOrVpc` - Allow web console or the attached VPC to access the instance.
         /// 
-        /// Default to "Any".
+        /// Default to `Any`.
         /// </summary>
         [Input("accessedBy")]
         public Input<string>? AccessedBy { get; set; }
@@ -188,7 +188,7 @@ namespace Pulumi.AliCloud.Ots
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The type of instance. Valid values are "Capacity" and "HighPerformance". Default to "HighPerformance".
+        /// The type of instance. Valid values are "Capacity" and "HighPerformance". Default to `HighPerformance`.
         /// </summary>
         [Input("instanceType")]
         public Input<string>? InstanceType { get; set; }
@@ -206,7 +206,7 @@ namespace Pulumi.AliCloud.Ots
         /// The set of request sources that are allowed access. Valid optional values:
         /// * `TRUST_PROXY` - Trusted proxy, usually the Alibaba Cloud console.
         /// 
-        /// Default to ["TRUST_PROXY"].
+        /// Default to `TRUST_PROXY`.
         /// </summary>
         public InputList<string> NetworkSourceAcls
         {
@@ -223,7 +223,7 @@ namespace Pulumi.AliCloud.Ots
         /// * `VPC` - VPC network.
         /// * `INTERNET` - Public internet.
         /// 
-        /// Default to ["VPC", "CLASSIC", "INTERNET"].
+        /// Default to `VPC`, `CLASSIC`, `INTERNET`.
         /// </summary>
         public InputList<string> NetworkTypeAcls
         {
@@ -233,7 +233,7 @@ namespace Pulumi.AliCloud.Ots
 
         /// <summary>
         /// The resource group the instance belongs to.
-        /// Default to Alibaba Cloud default resource group.
+        /// If not set, the Alibaba Cloud default resource group is used.
         /// </summary>
         [Input("resourceGroupId")]
         public Input<string>? ResourceGroupId { get; set; }
@@ -264,7 +264,7 @@ namespace Pulumi.AliCloud.Ots
         /// * `Vpc` - Only can the attached VPC allow to access the instance.
         /// * `ConsoleOrVpc` - Allow web console or the attached VPC to access the instance.
         /// 
-        /// Default to "Any".
+        /// Default to `Any`.
         /// </summary>
         [Input("accessedBy")]
         public Input<string>? AccessedBy { get; set; }
@@ -276,7 +276,7 @@ namespace Pulumi.AliCloud.Ots
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The type of instance. Valid values are "Capacity" and "HighPerformance". Default to "HighPerformance".
+        /// The type of instance. Valid values are "Capacity" and "HighPerformance". Default to `HighPerformance`.
         /// </summary>
         [Input("instanceType")]
         public Input<string>? InstanceType { get; set; }
@@ -294,7 +294,7 @@ namespace Pulumi.AliCloud.Ots
         /// The set of request sources that are allowed access. Valid optional values:
         /// * `TRUST_PROXY` - Trusted proxy, usually the Alibaba Cloud console.
         /// 
-        /// Default to ["TRUST_PROXY"].
+        /// Default to `TRUST_PROXY`.
         /// </summary>
         public InputList<string> NetworkSourceAcls
         {
@@ -311,7 +311,7 @@ namespace Pulumi.AliCloud.Ots
         /// * `VPC` - VPC network.
         /// * `INTERNET` - Public internet.
         /// 
-        /// Default to ["VPC", "CLASSIC", "INTERNET"].
+        /// Default to `VPC`, `CLASSIC`, `INTERNET`.
         /// </summary>
         public InputList<string> NetworkTypeAcls
         {
@@ -321,7 +321,7 @@ namespace Pulumi.AliCloud.Ots
 
         /// <summary>
         /// The resource group the instance belongs to.
-        /// Default to Alibaba Cloud default resource group.
+        /// If not set, the Alibaba Cloud default resource group is used.
         /// </summary>
         [Input("resourceGroupId")]
         public Input<string>? ResourceGroupId { get; set; }

@@ -31,14 +31,14 @@ public final class SiteOriginClientCertificateState extends com.pulumi.resources
     }
 
     /**
-     * The time when the certificate was created.
+     * (String) The time when the certificate was created.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The time when the certificate was created.
+     * @return (String) The time when the certificate was created.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -76,14 +76,14 @@ public final class SiteOriginClientCertificateState extends com.pulumi.resources
     }
 
     /**
-     * The certificate ID on ESA.
+     * (String) The certificate ID on ESA.
      * 
      */
     @Import(name="siteOriginClientCertificateId")
     private @Nullable Output<String> siteOriginClientCertificateId;
 
     /**
-     * @return The certificate ID on ESA.
+     * @return (String) The certificate ID on ESA.
      * 
      */
     public Optional<Output<String>> siteOriginClientCertificateId() {
@@ -106,14 +106,14 @@ public final class SiteOriginClientCertificateState extends com.pulumi.resources
     }
 
     /**
-     * The status of the certificate.
+     * (String) The status of the certificate.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the certificate.
+     * @return (String) The status of the certificate.
      * 
      */
     public Optional<Output<String>> status() {
@@ -172,7 +172,7 @@ public final class SiteOriginClientCertificateState extends com.pulumi.resources
         }
 
         /**
-         * @param createTime The time when the certificate was created.
+         * @param createTime (String) The time when the certificate was created.
          * 
          * @return builder
          * 
@@ -183,7 +183,7 @@ public final class SiteOriginClientCertificateState extends com.pulumi.resources
         }
 
         /**
-         * @param createTime The time when the certificate was created.
+         * @param createTime (String) The time when the certificate was created.
          * 
          * @return builder
          * 
@@ -235,7 +235,7 @@ public final class SiteOriginClientCertificateState extends com.pulumi.resources
         }
 
         /**
-         * @param siteOriginClientCertificateId The certificate ID on ESA.
+         * @param siteOriginClientCertificateId (String) The certificate ID on ESA.
          * 
          * @return builder
          * 
@@ -246,7 +246,7 @@ public final class SiteOriginClientCertificateState extends com.pulumi.resources
         }
 
         /**
-         * @param siteOriginClientCertificateId The certificate ID on ESA.
+         * @param siteOriginClientCertificateId (String) The certificate ID on ESA.
          * 
          * @return builder
          * 
@@ -277,7 +277,7 @@ public final class SiteOriginClientCertificateState extends com.pulumi.resources
         }
 
         /**
-         * @param status The status of the certificate.
+         * @param status (String) The status of the certificate.
          * 
          * @return builder
          * 
@@ -288,7 +288,7 @@ public final class SiteOriginClientCertificateState extends com.pulumi.resources
         }
 
         /**
-         * @param status The status of the certificate.
+         * @param status (String) The status of the certificate.
          * 
          * @return builder
          * 

@@ -84,7 +84,7 @@ class _LoadBalancerIntranetState:
         Input properties used for looking up and filtering LoadBalancerIntranet resources.
 
         :param pulumi.Input[_builtins.str] app_id: The target application ID that needs to be bound to the SLB.
-        :param pulumi.Input[_builtins.str] intranet_ip: Use designated private network SLBs that have been purchased to support non-shared instances.
+        :param pulumi.Input[_builtins.str] intranet_ip: (String) Use designated private network SLBs that have been purchased to support non-shared instances.
         :param pulumi.Input[_builtins.str] intranet_slb_id: The intranet SLB ID.
         :param pulumi.Input[Sequence[pulumi.Input['LoadBalancerIntranetIntranetArgs']]] intranets: The bound private network SLB. See `intranet` below.
         """
@@ -113,7 +113,7 @@ class _LoadBalancerIntranetState:
     @pulumi.getter(name="intranetIp")
     def intranet_ip(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Use designated private network SLBs that have been purchased to support non-shared instances.
+        (String) Use designated private network SLBs that have been purchased to support non-shared instances.
         """
         return pulumi.get(self, "intranet_ip")
 
@@ -385,7 +385,7 @@ class LoadBalancerIntranet(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] app_id: The target application ID that needs to be bound to the SLB.
-        :param pulumi.Input[_builtins.str] intranet_ip: Use designated private network SLBs that have been purchased to support non-shared instances.
+        :param pulumi.Input[_builtins.str] intranet_ip: (String) Use designated private network SLBs that have been purchased to support non-shared instances.
         :param pulumi.Input[_builtins.str] intranet_slb_id: The intranet SLB ID.
         :param pulumi.Input[Sequence[pulumi.Input[Union['LoadBalancerIntranetIntranetArgs', 'LoadBalancerIntranetIntranetArgsDict', 'outputs.LoadBalancerIntranetIntranet']]]] intranets: The bound private network SLB. See `intranet` below.
         """
@@ -425,7 +425,7 @@ class LoadBalancerIntranet(pulumi.CustomResource):
     @pulumi.getter(name="intranetIp")
     def intranet_ip(self) -> pulumi.Output[_builtins.str]:
         """
-        Use designated private network SLBs that have been purchased to support non-shared instances.
+        (String) Use designated private network SLBs that have been purchased to support non-shared instances.
         """
         return pulumi.get(self, "intranet_ip")
 

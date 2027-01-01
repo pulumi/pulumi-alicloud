@@ -101,7 +101,7 @@ namespace Pulumi.AliCloud.Ram
         public Output<string> PolicyName { get; private set; } = null!;
 
         /// <summary>
-        /// Policy type.
+        /// Policy type. Valid values: `System`, `Custom`.
         /// - Custom: Custom policy.
         /// - System: System policy.
         /// </summary>
@@ -167,7 +167,7 @@ namespace Pulumi.AliCloud.Ram
         public Input<string> PolicyName { get; set; } = null!;
 
         /// <summary>
-        /// Policy type.
+        /// Policy type. Valid values: `System`, `Custom`.
         /// - Custom: Custom policy.
         /// - System: System policy.
         /// </summary>
@@ -195,7 +195,7 @@ namespace Pulumi.AliCloud.Ram
         public Input<string>? PolicyName { get; set; }
 
         /// <summary>
-        /// Policy type.
+        /// Policy type. Valid values: `System`, `Custom`.
         /// - Custom: Custom policy.
         /// - System: System policy.
         /// </summary>

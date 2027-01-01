@@ -44,7 +44,7 @@ namespace Pulumi.AliCloud.Ess.Inputs
         public Input<string>? MetricName { get; set; }
 
         /// <summary>
-        /// The statistical method of the metric value. Valid values: Average, Minimum, Maximum.
+        /// The statistical method of the metric value. Valid values: `Average`, `Minimum`, `Maximum`.
         /// </summary>
         [Input("statistic")]
         public Input<string>? Statistic { get; set; }

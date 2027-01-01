@@ -67,11 +67,11 @@ export interface GetAdditionalCertificatesArgs {
  */
 export interface GetAdditionalCertificatesResult {
     /**
-     * The ID of the GA instance.
+     * (String) The ID of the GA instance.
      */
     readonly acceleratorId: string;
     /**
-     * A list of Ga Additional Certificates. Each element contains the following attributes:
+     * A list of Ga Additional Certificates.
      */
     readonly certificates: outputs.ga.GetAdditionalCertificatesCertificate[];
     /**
@@ -80,7 +80,7 @@ export interface GetAdditionalCertificatesResult {
     readonly id: string;
     readonly ids: string[];
     /**
-     * The ID of the listener. Only HTTPS listeners support this parameter.
+     * (String) The ID of the listener. Only HTTPS listeners support this parameter.
      */
     readonly listenerId: string;
     readonly outputFile?: string;

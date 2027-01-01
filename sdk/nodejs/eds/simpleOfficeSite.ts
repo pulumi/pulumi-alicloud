@@ -82,7 +82,7 @@ export class SimpleOfficeSite extends pulumi.CustomResource {
     }
 
     /**
-     * The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new resource alicloud_ecd_network_package.
+     * The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new resource `alicloud.eds.NetworkPackage`.
      *
      * @deprecated Field 'bandwidth' has been deprecated from provider version 1.142.0.
      */
@@ -130,7 +130,7 @@ export class SimpleOfficeSite extends pulumi.CustomResource {
      */
     declare public readonly ssoEnabled: pulumi.Output<boolean>;
     /**
-     * Workspace State. Valid Values: `REGISTERED`,`REGISTERING`.
+     * (String) Workspace State. Valid Values: `REGISTERED`,`REGISTERING`.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -187,7 +187,7 @@ export class SimpleOfficeSite extends pulumi.CustomResource {
  */
 export interface SimpleOfficeSiteState {
     /**
-     * The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new resource alicloud_ecd_network_package.
+     * The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new resource `alicloud.eds.NetworkPackage`.
      *
      * @deprecated Field 'bandwidth' has been deprecated from provider version 1.142.0.
      */
@@ -235,7 +235,7 @@ export interface SimpleOfficeSiteState {
      */
     ssoEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * Workspace State. Valid Values: `REGISTERED`,`REGISTERING`.
+     * (String) Workspace State. Valid Values: `REGISTERED`,`REGISTERING`.
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -245,7 +245,7 @@ export interface SimpleOfficeSiteState {
  */
 export interface SimpleOfficeSiteArgs {
     /**
-     * The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new resource alicloud_ecd_network_package.
+     * The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new resource `alicloud.eds.NetworkPackage`.
      *
      * @deprecated Field 'bandwidth' has been deprecated from provider version 1.142.0.
      */

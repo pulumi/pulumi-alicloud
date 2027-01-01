@@ -57,7 +57,7 @@ class GetVpcEndpointConnectionsResult:
     @pulumi.getter
     def connections(self) -> Sequence['outputs.GetVpcEndpointConnectionsConnectionResult']:
         """
-        A list of Privatelink Vpc Endpoint Connections. Each element contains the following attributes:
+        A list of Privatelink Vpc Endpoint Connections.
         """
         return pulumi.get(self, "connections")
 
@@ -65,13 +65,16 @@ class GetVpcEndpointConnectionsResult:
     @pulumi.getter(name="endpointId")
     def endpoint_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the Vpc Endpoint.
+        (String) The ID of the Vpc Endpoint.
         """
         return pulumi.get(self, "endpoint_id")
 
     @_builtins.property
     @pulumi.getter(name="endpointOwnerId")
     def endpoint_owner_id(self) -> Optional[_builtins.int]:
+        """
+        (Int) The owner ID of the endpoint.
+        """
         return pulumi.get(self, "endpoint_owner_id")
 
     @_builtins.property
@@ -86,7 +89,7 @@ class GetVpcEndpointConnectionsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Vpc Endpoint Connection IDs.
+        (List) A list of Vpc Endpoint Connection IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -104,7 +107,7 @@ class GetVpcEndpointConnectionsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of Vpc Endpoint Connection.
+        (String) The status of Vpc Endpoint Connection.
         """
         return pulumi.get(self, "status")
 

@@ -127,7 +127,7 @@ type Account struct {
 	CharacterType pulumi.StringOutput `pulumi:"characterType"`
 	// Instance Id
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
-	// Account Status
+	// (String) Account Status
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -190,7 +190,7 @@ type accountState struct {
 	CharacterType *string `pulumi:"characterType"`
 	// Instance Id
 	InstanceId *string `pulumi:"instanceId"`
-	// Account Status
+	// (String) Account Status
 	Status *string `pulumi:"status"`
 }
 
@@ -208,7 +208,7 @@ type AccountState struct {
 	CharacterType pulumi.StringPtrInput
 	// Instance Id
 	InstanceId pulumi.StringPtrInput
-	// Account Status
+	// (String) Account Status
 	Status pulumi.StringPtrInput
 }
 
@@ -370,7 +370,7 @@ func (o AccountOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Account) pulumi.StringOutput { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// Account Status
+// (String) Account Status
 func (o AccountOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Account) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

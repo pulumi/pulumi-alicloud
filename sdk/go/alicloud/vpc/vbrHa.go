@@ -147,10 +147,10 @@ import (
 type VbrHa struct {
 	pulumi.CustomResourceState
 
-	// The creation time of the VBR.
+	// (String) The creation time of the VBR.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The description of the VBR switching group.
-	// It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with 'http:// 'or 'https.
+	// It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with `http://` or `https`.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
 	// Whether to PreCheck only this request. Value range:
 	// - *true**: The check request is sent and the instance is not started. Check whether the required parameters, request format, and instance status are filled in. If the check does not pass, the corresponding error is returned. If the check passes, DRYRUN.SUCCESS is returned.
@@ -158,9 +158,9 @@ type VbrHa struct {
 	DryRun pulumi.BoolPtrOutput `pulumi:"dryRun"`
 	// The instance ID of another VBR in The VBR switching group.
 	PeerVbrId pulumi.StringOutput `pulumi:"peerVbrId"`
-	// The ID of the region to which the VBR belongs.
+	// (String) The ID of the region to which the VBR belongs.
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
-	// Status of VBR switching Group
+	// (String) Status of VBR switching Group
 	Status pulumi.StringOutput `pulumi:"status"`
 	// VBR switch group name.
 	VbrHaName pulumi.StringPtrOutput `pulumi:"vbrHaName"`
@@ -204,10 +204,10 @@ func GetVbrHa(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering VbrHa resources.
 type vbrHaState struct {
-	// The creation time of the VBR.
+	// (String) The creation time of the VBR.
 	CreateTime *string `pulumi:"createTime"`
 	// The description of the VBR switching group.
-	// It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with 'http:// 'or 'https.
+	// It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with `http://` or `https`.
 	Description *string `pulumi:"description"`
 	// Whether to PreCheck only this request. Value range:
 	// - *true**: The check request is sent and the instance is not started. Check whether the required parameters, request format, and instance status are filled in. If the check does not pass, the corresponding error is returned. If the check passes, DRYRUN.SUCCESS is returned.
@@ -215,9 +215,9 @@ type vbrHaState struct {
 	DryRun *bool `pulumi:"dryRun"`
 	// The instance ID of another VBR in The VBR switching group.
 	PeerVbrId *string `pulumi:"peerVbrId"`
-	// The ID of the region to which the VBR belongs.
+	// (String) The ID of the region to which the VBR belongs.
 	RegionId *string `pulumi:"regionId"`
-	// Status of VBR switching Group
+	// (String) Status of VBR switching Group
 	Status *string `pulumi:"status"`
 	// VBR switch group name.
 	VbrHaName *string `pulumi:"vbrHaName"`
@@ -226,10 +226,10 @@ type vbrHaState struct {
 }
 
 type VbrHaState struct {
-	// The creation time of the VBR.
+	// (String) The creation time of the VBR.
 	CreateTime pulumi.StringPtrInput
 	// The description of the VBR switching group.
-	// It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with 'http:// 'or 'https.
+	// It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with `http://` or `https`.
 	Description pulumi.StringPtrInput
 	// Whether to PreCheck only this request. Value range:
 	// - *true**: The check request is sent and the instance is not started. Check whether the required parameters, request format, and instance status are filled in. If the check does not pass, the corresponding error is returned. If the check passes, DRYRUN.SUCCESS is returned.
@@ -237,9 +237,9 @@ type VbrHaState struct {
 	DryRun pulumi.BoolPtrInput
 	// The instance ID of another VBR in The VBR switching group.
 	PeerVbrId pulumi.StringPtrInput
-	// The ID of the region to which the VBR belongs.
+	// (String) The ID of the region to which the VBR belongs.
 	RegionId pulumi.StringPtrInput
-	// Status of VBR switching Group
+	// (String) Status of VBR switching Group
 	Status pulumi.StringPtrInput
 	// VBR switch group name.
 	VbrHaName pulumi.StringPtrInput
@@ -259,7 +259,7 @@ func VbrHaExists(ctx *pulumi.Context,
 
 type vbrHaArgs struct {
 	// The description of the VBR switching group.
-	// It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with 'http:// 'or 'https.
+	// It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with `http://` or `https`.
 	Description *string `pulumi:"description"`
 	// Whether to PreCheck only this request. Value range:
 	// - *true**: The check request is sent and the instance is not started. Check whether the required parameters, request format, and instance status are filled in. If the check does not pass, the corresponding error is returned. If the check passes, DRYRUN.SUCCESS is returned.
@@ -276,7 +276,7 @@ type vbrHaArgs struct {
 // The set of arguments for constructing a VbrHa resource.
 type VbrHaArgs struct {
 	// The description of the VBR switching group.
-	// It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with 'http:// 'or 'https.
+	// It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with `http://` or `https`.
 	Description pulumi.StringPtrInput
 	// Whether to PreCheck only this request. Value range:
 	// - *true**: The check request is sent and the instance is not started. Check whether the required parameters, request format, and instance status are filled in. If the check does not pass, the corresponding error is returned. If the check passes, DRYRUN.SUCCESS is returned.
@@ -377,13 +377,13 @@ func (o VbrHaOutput) ToVbrHaOutputWithContext(ctx context.Context) VbrHaOutput {
 	return o
 }
 
-// The creation time of the VBR.
+// (String) The creation time of the VBR.
 func (o VbrHaOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *VbrHa) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
 
 // The description of the VBR switching group.
-// It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with 'http:// 'or 'https.
+// It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with `http://` or `https`.
 func (o VbrHaOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *VbrHa) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
@@ -400,12 +400,12 @@ func (o VbrHaOutput) PeerVbrId() pulumi.StringOutput {
 	return o.ApplyT(func(v *VbrHa) pulumi.StringOutput { return v.PeerVbrId }).(pulumi.StringOutput)
 }
 
-// The ID of the region to which the VBR belongs.
+// (String) The ID of the region to which the VBR belongs.
 func (o VbrHaOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *VbrHa) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }
 
-// Status of VBR switching Group
+// (String) Status of VBR switching Group
 func (o VbrHaOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *VbrHa) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

@@ -121,7 +121,7 @@ export class DefenseRule extends pulumi.CustomResource {
      */
     declare public readonly defenseOrigin: pulumi.Output<string | undefined>;
     /**
-     * The WAF protection scenario to be created.
+     * The WAF protection scenario to be created. Valid values: `ipBlacklist`, `customAcl`, `whitelist`, `regionBlock`, `cc`, `tamperproof`, `dlp`, `spikeThrottle`, `accountIdentifier`, `wafBase`, `wafCodec`.
      *
      * When the protection rule type `DefenseType` is set to `template`, the value is as follows:
      */
@@ -131,7 +131,7 @@ export class DefenseRule extends pulumi.CustomResource {
      */
     declare public readonly defenseType: pulumi.Output<string>;
     /**
-     * The modification time of the protection rule.
+     * (String) The modification time of the protection rule.
      */
     declare public /*out*/ readonly gmtModified: pulumi.Output<string>;
     /**
@@ -145,7 +145,7 @@ export class DefenseRule extends pulumi.CustomResource {
      */
     declare public readonly resource: pulumi.Output<string>;
     /**
-     * The protection rule ID.
+     * (Int) The protection rule ID.
      */
     declare public /*out*/ readonly ruleId: pulumi.Output<number>;
     /**
@@ -232,7 +232,7 @@ export interface DefenseRuleState {
      */
     defenseOrigin?: pulumi.Input<string | undefined>;
     /**
-     * The WAF protection scenario to be created.
+     * The WAF protection scenario to be created. Valid values: `ipBlacklist`, `customAcl`, `whitelist`, `regionBlock`, `cc`, `tamperproof`, `dlp`, `spikeThrottle`, `accountIdentifier`, `wafBase`, `wafCodec`.
      *
      * When the protection rule type `DefenseType` is set to `template`, the value is as follows:
      */
@@ -242,7 +242,7 @@ export interface DefenseRuleState {
      */
     defenseType?: pulumi.Input<string | undefined>;
     /**
-     * The modification time of the protection rule.
+     * (String) The modification time of the protection rule.
      */
     gmtModified?: pulumi.Input<string | undefined>;
     /**
@@ -256,7 +256,7 @@ export interface DefenseRuleState {
      */
     resource?: pulumi.Input<string | undefined>;
     /**
-     * The protection rule ID.
+     * (Int) The protection rule ID.
      */
     ruleId?: pulumi.Input<number | undefined>;
     /**
@@ -289,7 +289,7 @@ export interface DefenseRuleArgs {
      */
     defenseOrigin?: pulumi.Input<string | undefined>;
     /**
-     * The WAF protection scenario to be created.
+     * The WAF protection scenario to be created. Valid values: `ipBlacklist`, `customAcl`, `whitelist`, `regionBlock`, `cc`, `tamperproof`, `dlp`, `spikeThrottle`, `accountIdentifier`, `wafBase`, `wafCodec`.
      *
      * When the protection rule type `DefenseType` is set to `template`, the value is as follows:
      */

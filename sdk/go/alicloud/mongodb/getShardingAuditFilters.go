@@ -121,9 +121,9 @@ type GetShardingAuditFiltersArgs struct {
 
 // A collection of values returned by getShardingAuditFilters.
 type GetShardingAuditFiltersResult struct {
-	// The ID of the sharding cluster instance.
+	// (String) The ID of the sharding cluster instance.
 	DbInstanceId string `pulumi:"dbInstanceId"`
-	// A list of Sharding Audit Filter. Each element contains the following attributes:
+	// A list of Sharding Audit Filter.
 	Filters []GetShardingAuditFiltersFilter `pulumi:"filters"`
 	// The provider-assigned unique ID for this managed resource.
 	Id         string  `pulumi:"id"`
@@ -162,12 +162,12 @@ func (o GetShardingAuditFiltersResultOutput) ToGetShardingAuditFiltersResultOutp
 	return o
 }
 
-// The ID of the sharding cluster instance.
+// (String) The ID of the sharding cluster instance.
 func (o GetShardingAuditFiltersResultOutput) DbInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetShardingAuditFiltersResult) string { return v.DbInstanceId }).(pulumi.StringOutput)
 }
 
-// A list of Sharding Audit Filter. Each element contains the following attributes:
+// A list of Sharding Audit Filter.
 func (o GetShardingAuditFiltersResultOutput) Filters() GetShardingAuditFiltersFilterArrayOutput {
 	return o.ApplyT(func(v GetShardingAuditFiltersResult) []GetShardingAuditFiltersFilter { return v.Filters }).(GetShardingAuditFiltersFilterArrayOutput)
 }

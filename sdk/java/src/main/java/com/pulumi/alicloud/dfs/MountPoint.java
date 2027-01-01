@@ -142,14 +142,14 @@ public class MountPoint extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.aliasPrefix);
     }
     /**
-     * The creation time of the Mount point resource.
+     * (String) The creation time of the Mount point resource.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the Mount point resource.
+     * @return (String) The creation time of the Mount point resource.
      * 
      */
     public Output<String> createTime() {
@@ -184,14 +184,14 @@ public class MountPoint extends com.pulumi.resources.CustomResource {
         return this.fileSystemId;
     }
     /**
-     * The unique identifier of the Mount point, which is used to retrieve the specified mount point resources.
+     * (String) The unique identifier of the Mount point, which is used to retrieve the specified mount point resources.
      * 
      */
     @Export(name="mountPointId", refs={String.class}, tree="[0]")
     private Output<String> mountPointId;
 
     /**
-     * @return The unique identifier of the Mount point, which is used to retrieve the specified mount point resources.
+     * @return (String) The unique identifier of the Mount point, which is used to retrieve the specified mount point resources.
      * 
      */
     public Output<String> mountPointId() {
@@ -212,14 +212,14 @@ public class MountPoint extends com.pulumi.resources.CustomResource {
         return this.networkType;
     }
     /**
-     * (Available since v1.242.0) The region ID of the Mount Point.
+     * (String, Available since v1.242.0) The region ID of the Mount Point.
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return (Available since v1.242.0) The region ID of the Mount Point.
+     * @return (String, Available since v1.242.0) The region ID of the Mount Point.
      * 
      */
     public Output<String> regionId() {

@@ -53,12 +53,16 @@ class InstanceArgs:
         """
         The set of arguments for constructing a Instance resource.
 
-        :param pulumi.Input[_builtins.int] deploy_type: The deployment type of the instance. **NOTE:** From version 1.161.0, this attribute supports to be updated. Valid values:
+        :param pulumi.Input[_builtins.int] deploy_type: The deployment type of the instance.
+               
+               > **NOTE:** From version 1.161.0, this attribute supports to be updated. Valid values:
         :param pulumi.Input[_builtins.str] config: The initial configurations of the ApsaraMQ for Kafka instance. The values must be valid JSON strings.
         :param pulumi.Input['InstanceConfluentConfigArgs'] confluent_config: The configurations of Confluent. See `confluent_config` below.
+               
                > **NOTE:** If `instance_type` is set to `alikafka_confluent`, `confluent_config` is required.
         :param pulumi.Input[_builtins.int] default_topic_partition_num: The number of partitions in a topic that is automatically created.
         :param pulumi.Input[_builtins.int] disk_size: The disk size of the instance. When modify this value, it only supports adjust to a greater value.
+               
                > **NOTE:** If `instance_type` is set to `alikafka`, `disk_size` is required.
         :param pulumi.Input[_builtins.int] disk_type: The disk type of the instance. Valid values:
         :param pulumi.Input[_builtins.int] eip_max: The max bandwidth of the instance. It will be ignored when `deploy_type = 5`. When modify this value, it only supports adjust to a greater value.
@@ -71,13 +75,22 @@ class InstanceArgs:
                - For more information about the valid values, see [Billing](https://www.alibabacloud.com/help/en/message-queue-for-apache-kafka/latest/billing-overview).
         :param pulumi.Input[_builtins.str] kms_key_id: The ID of the key that is used to encrypt data on standard SSDs in the region of the instance. For more information, see [How to use it](https://www.alibabacloud.com/help/en/apsaramq-for-kafka/cloud-message-queue-for-kafka/developer-reference/api-alikafka-2019-09-16-updateinstanceconfig).
         :param pulumi.Input[_builtins.str] name: Name of your Kafka instance. The length should between 3 and 64 characters. If not set, will use instance id as instance name.
+               
+               > **NOTE:** If `instance_type` is set to `alikafka_serverless`, this parameter is not supported. The name of a serverless instance cannot be specified and is managed by the system.
         :param pulumi.Input[_builtins.str] paid_type: The billing method of the instance. Default value: `PostPaid`. Valid values: `PostPaid`, `PrePaid`. When modify this value, it only support adjust from `PostPaid` to `PrePaid`.
+               
+               > **NOTE:** When you create an instance, the provider maps `paid_type` and `instance_type` to the `PaidType` parameter of the corresponding order API. `PostPaid` instances are created by calling the `CreatePostPayOrder` API, with `PaidType` set to `1` when `instance_type` is `alikafka` or `alikafka_confluent` and `3` when `instance_type` is `alikafka_serverless`. `PrePaid` instances are created by calling the `CreatePrePayOrder` API, with `PaidType` set to `0` when `instance_type` is `alikafka` or `alikafka_serverless` and `4` when `instance_type` is `alikafka_confluent`. After creation, adjusting the billing method from `PostPaid` to `PrePaid` is performed by calling the `ConvertPostPayOrder` API.
         :param pulumi.Input[_builtins.int] partition_num: The number of partitions.
-        :param pulumi.Input[_builtins.str] password: The instance password. **NOTE:** If `instance_type` is set to `alikafka_confluent`, `password` is required.
-        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+        :param pulumi.Input[_builtins.str] password: The instance password.
+               
+               > **NOTE:** If `instance_type` is set to `alikafka_confluent`, `password` is required.
+        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
+               
+               > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
         :param pulumi.Input[_builtins.str] security_group: The ID of security group for this instance. If the security group is empty, system will create a default one.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] selected_zones: The zones among which you want to deploy the instance. For more information, see [How to use it](https://www.alibabacloud.com/help/en/apsaramq-for-kafka/cloud-message-queue-for-kafka/developer-reference/api-alikafka-2019-09-16-startinstance).
         :param pulumi.Input['InstanceServerlessConfigArgs'] serverless_config: The parameters configured for the serverless ApsaraMQ for Kafka instance. See `serverless_config` below.
+               
                > **NOTE:** If `instance_type` is set to `alikafka_serverless`, `serverless_config` is required.
         :param pulumi.Input[_builtins.str] service_version: The version of the Instance. Valid values:
                - If `instance_type` is set to `alikafka`. Default value: `2.2.0`. Valid values: `2.2.0`, `2.6.2`.
@@ -85,8 +98,12 @@ class InstanceArgs:
                - If `instance_type` is set to `alikafka_confluent`. Default value: `7.4.0`. Valid values: `7.4.0`.
         :param pulumi.Input[_builtins.str] spec_type: The instance edition. Default value: `normal`. Valid values:
                - If `instance_type` is set to `alikafka`. Valid values: `normal`, `professional`, `professionalForHighRead`.
-               - If `instance_type` is set to `alikafka_serverless`. Valid values: `basic`, `normal`, `professional`. **NOTE:** `basic` is not supported when `paid_type` is set to `PrePaid`.
+               - If `instance_type` is set to `alikafka_serverless`. Valid values: `basic`, `normal`, `professional`.
                - If `instance_type` is set to `alikafka_confluent`. Valid values: `professional`, `enterprise`.
+               
+               > **NOTE:** `basic` is not supported when `paid_type` is set to `PrePaid`.
+               
+               > **NOTE:** If `spec_type` is `basic`, `serverless_config` must use the larger minimum capacities of the `basic` edition. See `serverless_config` below.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.int] topic_quota: The max num of topic can be creation of the instance.
                It has been deprecated since version 1.194.0 and using `partition_num` instead.
@@ -95,8 +112,11 @@ class InstanceArgs:
         :param pulumi.Input[_builtins.str] vpc_id: The VPC ID of the instance.
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of attaching vswitch to instance.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vswitch_ids: The IDs of the vSwitches with which the instance is associated.
+               
                > **NOTE:** If `instance_type` is set to `alikafka` or `alikafka_serverless`, `vswitch_ids` is required. When `instance_type` is set to `alikafka_confluent`, you must specify at least one of the `vswitch_id` and `vswitch_ids`, and if you specify both `vswitch_id` and `vswitch_ids`, only the `vswitch_ids` takes effect.
-        :param pulumi.Input[_builtins.str] zone_id: The zone ID of the instance. The value can be in zone x or region id-x format. **NOTE**: When the available zone is insufficient, another availability zone may be deployed.
+        :param pulumi.Input[_builtins.str] zone_id: The zone ID of the instance. The value can be in zone x or region id-x format.
+               
+               > **NOTE:** : When the available zone is insufficient, another availability zone may be deployed.
         """
         pulumi.set(__self__, "deploy_type", deploy_type)
         if config is not None:
@@ -163,7 +183,9 @@ class InstanceArgs:
     @pulumi.getter(name="deployType")
     def deploy_type(self) -> pulumi.Input[_builtins.int]:
         """
-        The deployment type of the instance. **NOTE:** From version 1.161.0, this attribute supports to be updated. Valid values:
+        The deployment type of the instance.
+
+        > **NOTE:** From version 1.161.0, this attribute supports to be updated. Valid values:
         """
         return pulumi.get(self, "deploy_type")
 
@@ -188,6 +210,7 @@ class InstanceArgs:
     def confluent_config(self) -> pulumi.Input[Optional['InstanceConfluentConfigArgs']]:
         """
         The configurations of Confluent. See `confluent_config` below.
+
         > **NOTE:** If `instance_type` is set to `alikafka_confluent`, `confluent_config` is required.
         """
         return pulumi.get(self, "confluent_config")
@@ -213,6 +236,7 @@ class InstanceArgs:
     def disk_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The disk size of the instance. When modify this value, it only supports adjust to a greater value.
+
         > **NOTE:** If `instance_type` is set to `alikafka`, `disk_size` is required.
         """
         return pulumi.get(self, "disk_size")
@@ -324,6 +348,8 @@ class InstanceArgs:
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name of your Kafka instance. The length should between 3 and 64 characters. If not set, will use instance id as instance name.
+
+        > **NOTE:** If `instance_type` is set to `alikafka_serverless`, this parameter is not supported. The name of a serverless instance cannot be specified and is managed by the system.
         """
         return pulumi.get(self, "name")
 
@@ -336,6 +362,8 @@ class InstanceArgs:
     def paid_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The billing method of the instance. Default value: `PostPaid`. Valid values: `PostPaid`, `PrePaid`. When modify this value, it only support adjust from `PostPaid` to `PrePaid`.
+
+        > **NOTE:** When you create an instance, the provider maps `paid_type` and `instance_type` to the `PaidType` parameter of the corresponding order API. `PostPaid` instances are created by calling the `CreatePostPayOrder` API, with `PaidType` set to `1` when `instance_type` is `alikafka` or `alikafka_confluent` and `3` when `instance_type` is `alikafka_serverless`. `PrePaid` instances are created by calling the `CreatePrePayOrder` API, with `PaidType` set to `0` when `instance_type` is `alikafka` or `alikafka_serverless` and `4` when `instance_type` is `alikafka_confluent`. After creation, adjusting the billing method from `PostPaid` to `PrePaid` is performed by calling the `ConvertPostPayOrder` API.
         """
         return pulumi.get(self, "paid_type")
 
@@ -359,7 +387,9 @@ class InstanceArgs:
     @pulumi.getter
     def password(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The instance password. **NOTE:** If `instance_type` is set to `alikafka_confluent`, `password` is required.
+        The instance password.
+
+        > **NOTE:** If `instance_type` is set to `alikafka_confluent`, `password` is required.
         """
         return pulumi.get(self, "password")
 
@@ -371,7 +401,9 @@ class InstanceArgs:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+        The ID of the resource group.
+
+        > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -408,6 +440,7 @@ class InstanceArgs:
     def serverless_config(self) -> pulumi.Input[Optional['InstanceServerlessConfigArgs']]:
         """
         The parameters configured for the serverless ApsaraMQ for Kafka instance. See `serverless_config` below.
+
         > **NOTE:** If `instance_type` is set to `alikafka_serverless`, `serverless_config` is required.
         """
         return pulumi.get(self, "serverless_config")
@@ -437,8 +470,12 @@ class InstanceArgs:
         """
         The instance edition. Default value: `normal`. Valid values:
         - If `instance_type` is set to `alikafka`. Valid values: `normal`, `professional`, `professionalForHighRead`.
-        - If `instance_type` is set to `alikafka_serverless`. Valid values: `basic`, `normal`, `professional`. **NOTE:** `basic` is not supported when `paid_type` is set to `PrePaid`.
+        - If `instance_type` is set to `alikafka_serverless`. Valid values: `basic`, `normal`, `professional`.
         - If `instance_type` is set to `alikafka_confluent`. Valid values: `professional`, `enterprise`.
+
+        > **NOTE:** `basic` is not supported when `paid_type` is set to `PrePaid`.
+
+        > **NOTE:** If `spec_type` is `basic`, `serverless_config` must use the larger minimum capacities of the `basic` edition. See `serverless_config` below.
         """
         return pulumi.get(self, "spec_type")
 
@@ -503,6 +540,7 @@ class InstanceArgs:
     def vswitch_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         The IDs of the vSwitches with which the instance is associated.
+
         > **NOTE:** If `instance_type` is set to `alikafka` or `alikafka_serverless`, `vswitch_ids` is required. When `instance_type` is set to `alikafka_confluent`, you must specify at least one of the `vswitch_id` and `vswitch_ids`, and if you specify both `vswitch_id` and `vswitch_ids`, only the `vswitch_ids` takes effect.
         """
         return pulumi.get(self, "vswitch_ids")
@@ -515,7 +553,9 @@ class InstanceArgs:
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The zone ID of the instance. The value can be in zone x or region id-x format. **NOTE**: When the available zone is insufficient, another availability zone may be deployed.
+        The zone ID of the instance. The value can be in zone x or region id-x format.
+
+        > **NOTE:** : When the available zone is insufficient, another availability zone may be deployed.
         """
         return pulumi.get(self, "zone_id")
 
@@ -576,37 +616,50 @@ class _InstanceState:
 
         :param pulumi.Input[_builtins.str] config: The initial configurations of the ApsaraMQ for Kafka instance. The values must be valid JSON strings.
         :param pulumi.Input['InstanceConfluentConfigArgs'] confluent_config: The configurations of Confluent. See `confluent_config` below.
+               
                > **NOTE:** If `instance_type` is set to `alikafka_confluent`, `confluent_config` is required.
         :param pulumi.Input[_builtins.int] default_topic_partition_num: The number of partitions in a topic that is automatically created.
-        :param pulumi.Input[_builtins.int] deploy_type: The deployment type of the instance. **NOTE:** From version 1.161.0, this attribute supports to be updated. Valid values:
+        :param pulumi.Input[_builtins.int] deploy_type: The deployment type of the instance.
+               
+               > **NOTE:** From version 1.161.0, this attribute supports to be updated. Valid values:
         :param pulumi.Input[_builtins.int] disk_size: The disk size of the instance. When modify this value, it only supports adjust to a greater value.
+               
                > **NOTE:** If `instance_type` is set to `alikafka`, `disk_size` is required.
         :param pulumi.Input[_builtins.int] disk_type: The disk type of the instance. Valid values:
-        :param pulumi.Input[_builtins.str] domain_endpoint: (Available since v1.234.0) The default endpoint of the instance in domain name mode.
+        :param pulumi.Input[_builtins.str] domain_endpoint: (String, Available since v1.234.0) The default endpoint of the instance in domain name mode.
         :param pulumi.Input[_builtins.int] eip_max: The max bandwidth of the instance. It will be ignored when `deploy_type = 5`. When modify this value, it only supports adjust to a greater value.
         :param pulumi.Input[_builtins.bool] enable_auto_group: Specify whether to enable the flexible group creation feature. Default value: `false`. Valid values:
         :param pulumi.Input[_builtins.str] enable_auto_topic: Specify whether to enable the automatic topic creation feature. Default value: `disable`. Valid values:
-        :param pulumi.Input[_builtins.str] end_point: The EndPoint to access the kafka instance.
-        :param pulumi.Input[_builtins.int] group_left: (Available since v1.214.1) The number of available groups.
-        :param pulumi.Input[_builtins.int] group_used: (Available since v1.214.1) The number of used groups.
+        :param pulumi.Input[_builtins.str] end_point: (String) The EndPoint to access the kafka instance.
+        :param pulumi.Input[_builtins.int] group_left: (Int, Available since v1.214.1) The number of available groups.
+        :param pulumi.Input[_builtins.int] group_used: (Int, Available since v1.214.1) The number of used groups.
         :param pulumi.Input[_builtins.str] instance_type: The type of the Instance. Default value: `alikafka`. Valid values:
         :param pulumi.Input[_builtins.int] io_max: The max value of io of the instance. When modify this value, it only support adjust to a greater value.
         :param pulumi.Input[_builtins.str] io_max_spec: The traffic specification of the instance. We recommend that you configure this parameter.
                - You should specify one of the `io_max` and `io_max_spec` parameters, and `io_max_spec` is recommended.
                - For more information about the valid values, see [Billing](https://www.alibabacloud.com/help/en/message-queue-for-apache-kafka/latest/billing-overview).
-        :param pulumi.Input[_builtins.int] is_partition_buy: (Available since v1.214.1) The method that you use to purchase partitions.
+        :param pulumi.Input[_builtins.int] is_partition_buy: (Int, Available since v1.214.1) The method that you use to purchase partitions.
         :param pulumi.Input[_builtins.str] kms_key_id: The ID of the key that is used to encrypt data on standard SSDs in the region of the instance. For more information, see [How to use it](https://www.alibabacloud.com/help/en/apsaramq-for-kafka/cloud-message-queue-for-kafka/developer-reference/api-alikafka-2019-09-16-updateinstanceconfig).
         :param pulumi.Input[_builtins.str] name: Name of your Kafka instance. The length should between 3 and 64 characters. If not set, will use instance id as instance name.
+               
+               > **NOTE:** If `instance_type` is set to `alikafka_serverless`, this parameter is not supported. The name of a serverless instance cannot be specified and is managed by the system.
         :param pulumi.Input[_builtins.str] paid_type: The billing method of the instance. Default value: `PostPaid`. Valid values: `PostPaid`, `PrePaid`. When modify this value, it only support adjust from `PostPaid` to `PrePaid`.
-        :param pulumi.Input[_builtins.int] partition_left: (Available since v1.214.1) The number of available partitions.
+               
+               > **NOTE:** When you create an instance, the provider maps `paid_type` and `instance_type` to the `PaidType` parameter of the corresponding order API. `PostPaid` instances are created by calling the `CreatePostPayOrder` API, with `PaidType` set to `1` when `instance_type` is `alikafka` or `alikafka_confluent` and `3` when `instance_type` is `alikafka_serverless`. `PrePaid` instances are created by calling the `CreatePrePayOrder` API, with `PaidType` set to `0` when `instance_type` is `alikafka` or `alikafka_serverless` and `4` when `instance_type` is `alikafka_confluent`. After creation, adjusting the billing method from `PostPaid` to `PrePaid` is performed by calling the `ConvertPostPayOrder` API.
+        :param pulumi.Input[_builtins.int] partition_left: (Int, Available since v1.214.1) The number of available partitions.
         :param pulumi.Input[_builtins.int] partition_num: The number of partitions.
-        :param pulumi.Input[_builtins.int] partition_used: (Available since v1.214.1) The number of used partitions.
-        :param pulumi.Input[_builtins.str] password: The instance password. **NOTE:** If `instance_type` is set to `alikafka_confluent`, `password` is required.
-        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
-        :param pulumi.Input[_builtins.str] sasl_domain_endpoint: (Available since v1.234.0) The Simple Authentication and Security Layer (SASL) endpoint of the instance in domain name mode.
+        :param pulumi.Input[_builtins.int] partition_used: (Int, Available since v1.214.1) The number of used partitions.
+        :param pulumi.Input[_builtins.str] password: The instance password.
+               
+               > **NOTE:** If `instance_type` is set to `alikafka_confluent`, `password` is required.
+        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
+               
+               > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
+        :param pulumi.Input[_builtins.str] sasl_domain_endpoint: (String, Available since v1.234.0) The Simple Authentication and Security Layer (SASL) endpoint of the instance in domain name mode.
         :param pulumi.Input[_builtins.str] security_group: The ID of security group for this instance. If the security group is empty, system will create a default one.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] selected_zones: The zones among which you want to deploy the instance. For more information, see [How to use it](https://www.alibabacloud.com/help/en/apsaramq-for-kafka/cloud-message-queue-for-kafka/developer-reference/api-alikafka-2019-09-16-startinstance).
         :param pulumi.Input['InstanceServerlessConfigArgs'] serverless_config: The parameters configured for the serverless ApsaraMQ for Kafka instance. See `serverless_config` below.
+               
                > **NOTE:** If `instance_type` is set to `alikafka_serverless`, `serverless_config` is required.
         :param pulumi.Input[_builtins.str] service_version: The version of the Instance. Valid values:
                - If `instance_type` is set to `alikafka`. Default value: `2.2.0`. Valid values: `2.2.0`, `2.6.2`.
@@ -614,25 +667,32 @@ class _InstanceState:
                - If `instance_type` is set to `alikafka_confluent`. Default value: `7.4.0`. Valid values: `7.4.0`.
         :param pulumi.Input[_builtins.str] spec_type: The instance edition. Default value: `normal`. Valid values:
                - If `instance_type` is set to `alikafka`. Valid values: `normal`, `professional`, `professionalForHighRead`.
-               - If `instance_type` is set to `alikafka_serverless`. Valid values: `basic`, `normal`, `professional`. **NOTE:** `basic` is not supported when `paid_type` is set to `PrePaid`.
+               - If `instance_type` is set to `alikafka_serverless`. Valid values: `basic`, `normal`, `professional`.
                - If `instance_type` is set to `alikafka_confluent`. Valid values: `professional`, `enterprise`.
-        :param pulumi.Input[_builtins.str] ssl_domain_endpoint: (Available since v1.234.0) The SSL endpoint of the instance in domain name mode.
-        :param pulumi.Input[_builtins.str] ssl_endpoint: (Available since v1.234.0) The Secure Sockets Layer (SSL) endpoint of the instance in IP address mode.
-        :param pulumi.Input[_builtins.int] status: The status of the instance.
+               
+               > **NOTE:** `basic` is not supported when `paid_type` is set to `PrePaid`.
+               
+               > **NOTE:** If `spec_type` is `basic`, `serverless_config` must use the larger minimum capacities of the `basic` edition. See `serverless_config` below.
+        :param pulumi.Input[_builtins.str] ssl_domain_endpoint: (String, Available since v1.234.0) The SSL endpoint of the instance in domain name mode.
+        :param pulumi.Input[_builtins.str] ssl_endpoint: (String, Available since v1.234.0) The Secure Sockets Layer (SSL) endpoint of the instance in IP address mode.
+        :param pulumi.Input[_builtins.int] status: (Int) The status of the instance.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
-        :param pulumi.Input[_builtins.int] topic_left: (Available since v1.214.1) The number of available topics.
-        :param pulumi.Input[_builtins.int] topic_num_of_buy: (Available since v1.214.1) The number of purchased topics.
+        :param pulumi.Input[_builtins.int] topic_left: (Int, Available since v1.214.1) The number of available topics.
+        :param pulumi.Input[_builtins.int] topic_num_of_buy: (Int, Available since v1.214.1) The number of purchased topics.
         :param pulumi.Input[_builtins.int] topic_quota: The max num of topic can be creation of the instance.
                It has been deprecated since version 1.194.0 and using `partition_num` instead.
                Currently, its value only can be set to 50 when creating it, and finally depends on `partition_num` value: <`topic_quota`> = 1000 + <`partition_num`>.
                Therefore, you can update it by updating the `partition_num`, and it is the only updating path.
-        :param pulumi.Input[_builtins.int] topic_used: (Available since v1.214.1) The number of used topics.
+        :param pulumi.Input[_builtins.int] topic_used: (Int, Available since v1.214.1) The number of used topics.
         :param pulumi.Input[_builtins.str] vpc_id: The VPC ID of the instance.
-        :param pulumi.Input[_builtins.str] vpc_sasl_domain_endpoint: (Available since v1.283.0) The IP-based endpoint for SASL access over a VPC.
+        :param pulumi.Input[_builtins.str] vpc_sasl_domain_endpoint: (String, Available since v1.283.0) The IP-based endpoint for SASL access over a VPC.
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of attaching vswitch to instance.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vswitch_ids: The IDs of the vSwitches with which the instance is associated.
+               
                > **NOTE:** If `instance_type` is set to `alikafka` or `alikafka_serverless`, `vswitch_ids` is required. When `instance_type` is set to `alikafka_confluent`, you must specify at least one of the `vswitch_id` and `vswitch_ids`, and if you specify both `vswitch_id` and `vswitch_ids`, only the `vswitch_ids` takes effect.
-        :param pulumi.Input[_builtins.str] zone_id: The zone ID of the instance. The value can be in zone x or region id-x format. **NOTE**: When the available zone is insufficient, another availability zone may be deployed.
+        :param pulumi.Input[_builtins.str] zone_id: The zone ID of the instance. The value can be in zone x or region id-x format.
+               
+               > **NOTE:** : When the available zone is insufficient, another availability zone may be deployed.
         """
         if config is not None:
             pulumi.set(__self__, "config", config)
@@ -743,6 +803,7 @@ class _InstanceState:
     def confluent_config(self) -> pulumi.Input[Optional['InstanceConfluentConfigArgs']]:
         """
         The configurations of Confluent. See `confluent_config` below.
+
         > **NOTE:** If `instance_type` is set to `alikafka_confluent`, `confluent_config` is required.
         """
         return pulumi.get(self, "confluent_config")
@@ -767,7 +828,9 @@ class _InstanceState:
     @pulumi.getter(name="deployType")
     def deploy_type(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The deployment type of the instance. **NOTE:** From version 1.161.0, this attribute supports to be updated. Valid values:
+        The deployment type of the instance.
+
+        > **NOTE:** From version 1.161.0, this attribute supports to be updated. Valid values:
         """
         return pulumi.get(self, "deploy_type")
 
@@ -780,6 +843,7 @@ class _InstanceState:
     def disk_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The disk size of the instance. When modify this value, it only supports adjust to a greater value.
+
         > **NOTE:** If `instance_type` is set to `alikafka`, `disk_size` is required.
         """
         return pulumi.get(self, "disk_size")
@@ -804,7 +868,7 @@ class _InstanceState:
     @pulumi.getter(name="domainEndpoint")
     def domain_endpoint(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.234.0) The default endpoint of the instance in domain name mode.
+        (String, Available since v1.234.0) The default endpoint of the instance in domain name mode.
         """
         return pulumi.get(self, "domain_endpoint")
 
@@ -852,7 +916,7 @@ class _InstanceState:
     @pulumi.getter(name="endPoint")
     def end_point(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The EndPoint to access the kafka instance.
+        (String) The EndPoint to access the kafka instance.
         """
         return pulumi.get(self, "end_point")
 
@@ -864,7 +928,7 @@ class _InstanceState:
     @pulumi.getter(name="groupLeft")
     def group_left(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        (Available since v1.214.1) The number of available groups.
+        (Int, Available since v1.214.1) The number of available groups.
         """
         return pulumi.get(self, "group_left")
 
@@ -876,7 +940,7 @@ class _InstanceState:
     @pulumi.getter(name="groupUsed")
     def group_used(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        (Available since v1.214.1) The number of used groups.
+        (Int, Available since v1.214.1) The number of used groups.
         """
         return pulumi.get(self, "group_used")
 
@@ -926,7 +990,7 @@ class _InstanceState:
     @pulumi.getter(name="isPartitionBuy")
     def is_partition_buy(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        (Available since v1.214.1) The method that you use to purchase partitions.
+        (Int, Available since v1.214.1) The method that you use to purchase partitions.
         """
         return pulumi.get(self, "is_partition_buy")
 
@@ -951,6 +1015,8 @@ class _InstanceState:
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name of your Kafka instance. The length should between 3 and 64 characters. If not set, will use instance id as instance name.
+
+        > **NOTE:** If `instance_type` is set to `alikafka_serverless`, this parameter is not supported. The name of a serverless instance cannot be specified and is managed by the system.
         """
         return pulumi.get(self, "name")
 
@@ -963,6 +1029,8 @@ class _InstanceState:
     def paid_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The billing method of the instance. Default value: `PostPaid`. Valid values: `PostPaid`, `PrePaid`. When modify this value, it only support adjust from `PostPaid` to `PrePaid`.
+
+        > **NOTE:** When you create an instance, the provider maps `paid_type` and `instance_type` to the `PaidType` parameter of the corresponding order API. `PostPaid` instances are created by calling the `CreatePostPayOrder` API, with `PaidType` set to `1` when `instance_type` is `alikafka` or `alikafka_confluent` and `3` when `instance_type` is `alikafka_serverless`. `PrePaid` instances are created by calling the `CreatePrePayOrder` API, with `PaidType` set to `0` when `instance_type` is `alikafka` or `alikafka_serverless` and `4` when `instance_type` is `alikafka_confluent`. After creation, adjusting the billing method from `PostPaid` to `PrePaid` is performed by calling the `ConvertPostPayOrder` API.
         """
         return pulumi.get(self, "paid_type")
 
@@ -974,7 +1042,7 @@ class _InstanceState:
     @pulumi.getter(name="partitionLeft")
     def partition_left(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        (Available since v1.214.1) The number of available partitions.
+        (Int, Available since v1.214.1) The number of available partitions.
         """
         return pulumi.get(self, "partition_left")
 
@@ -998,7 +1066,7 @@ class _InstanceState:
     @pulumi.getter(name="partitionUsed")
     def partition_used(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        (Available since v1.214.1) The number of used partitions.
+        (Int, Available since v1.214.1) The number of used partitions.
         """
         return pulumi.get(self, "partition_used")
 
@@ -1010,7 +1078,9 @@ class _InstanceState:
     @pulumi.getter
     def password(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The instance password. **NOTE:** If `instance_type` is set to `alikafka_confluent`, `password` is required.
+        The instance password.
+
+        > **NOTE:** If `instance_type` is set to `alikafka_confluent`, `password` is required.
         """
         return pulumi.get(self, "password")
 
@@ -1022,7 +1092,9 @@ class _InstanceState:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+        The ID of the resource group.
+
+        > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -1034,7 +1106,7 @@ class _InstanceState:
     @pulumi.getter(name="saslDomainEndpoint")
     def sasl_domain_endpoint(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.234.0) The Simple Authentication and Security Layer (SASL) endpoint of the instance in domain name mode.
+        (String, Available since v1.234.0) The Simple Authentication and Security Layer (SASL) endpoint of the instance in domain name mode.
         """
         return pulumi.get(self, "sasl_domain_endpoint")
 
@@ -1071,6 +1143,7 @@ class _InstanceState:
     def serverless_config(self) -> pulumi.Input[Optional['InstanceServerlessConfigArgs']]:
         """
         The parameters configured for the serverless ApsaraMQ for Kafka instance. See `serverless_config` below.
+
         > **NOTE:** If `instance_type` is set to `alikafka_serverless`, `serverless_config` is required.
         """
         return pulumi.get(self, "serverless_config")
@@ -1100,8 +1173,12 @@ class _InstanceState:
         """
         The instance edition. Default value: `normal`. Valid values:
         - If `instance_type` is set to `alikafka`. Valid values: `normal`, `professional`, `professionalForHighRead`.
-        - If `instance_type` is set to `alikafka_serverless`. Valid values: `basic`, `normal`, `professional`. **NOTE:** `basic` is not supported when `paid_type` is set to `PrePaid`.
+        - If `instance_type` is set to `alikafka_serverless`. Valid values: `basic`, `normal`, `professional`.
         - If `instance_type` is set to `alikafka_confluent`. Valid values: `professional`, `enterprise`.
+
+        > **NOTE:** `basic` is not supported when `paid_type` is set to `PrePaid`.
+
+        > **NOTE:** If `spec_type` is `basic`, `serverless_config` must use the larger minimum capacities of the `basic` edition. See `serverless_config` below.
         """
         return pulumi.get(self, "spec_type")
 
@@ -1113,7 +1190,7 @@ class _InstanceState:
     @pulumi.getter(name="sslDomainEndpoint")
     def ssl_domain_endpoint(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.234.0) The SSL endpoint of the instance in domain name mode.
+        (String, Available since v1.234.0) The SSL endpoint of the instance in domain name mode.
         """
         return pulumi.get(self, "ssl_domain_endpoint")
 
@@ -1125,7 +1202,7 @@ class _InstanceState:
     @pulumi.getter(name="sslEndpoint")
     def ssl_endpoint(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.234.0) The Secure Sockets Layer (SSL) endpoint of the instance in IP address mode.
+        (String, Available since v1.234.0) The Secure Sockets Layer (SSL) endpoint of the instance in IP address mode.
         """
         return pulumi.get(self, "ssl_endpoint")
 
@@ -1137,7 +1214,7 @@ class _InstanceState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The status of the instance.
+        (Int) The status of the instance.
         """
         return pulumi.get(self, "status")
 
@@ -1161,7 +1238,7 @@ class _InstanceState:
     @pulumi.getter(name="topicLeft")
     def topic_left(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        (Available since v1.214.1) The number of available topics.
+        (Int, Available since v1.214.1) The number of available topics.
         """
         return pulumi.get(self, "topic_left")
 
@@ -1173,7 +1250,7 @@ class _InstanceState:
     @pulumi.getter(name="topicNumOfBuy")
     def topic_num_of_buy(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        (Available since v1.214.1) The number of purchased topics.
+        (Int, Available since v1.214.1) The number of purchased topics.
         """
         return pulumi.get(self, "topic_num_of_buy")
 
@@ -1201,7 +1278,7 @@ class _InstanceState:
     @pulumi.getter(name="topicUsed")
     def topic_used(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        (Available since v1.214.1) The number of used topics.
+        (Int, Available since v1.214.1) The number of used topics.
         """
         return pulumi.get(self, "topic_used")
 
@@ -1225,7 +1302,7 @@ class _InstanceState:
     @pulumi.getter(name="vpcSaslDomainEndpoint")
     def vpc_sasl_domain_endpoint(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.283.0) The IP-based endpoint for SASL access over a VPC.
+        (String, Available since v1.283.0) The IP-based endpoint for SASL access over a VPC.
         """
         return pulumi.get(self, "vpc_sasl_domain_endpoint")
 
@@ -1250,6 +1327,7 @@ class _InstanceState:
     def vswitch_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         The IDs of the vSwitches with which the instance is associated.
+
         > **NOTE:** If `instance_type` is set to `alikafka` or `alikafka_serverless`, `vswitch_ids` is required. When `instance_type` is set to `alikafka_confluent`, you must specify at least one of the `vswitch_id` and `vswitch_ids`, and if you specify both `vswitch_id` and `vswitch_ids`, only the `vswitch_ids` takes effect.
         """
         return pulumi.get(self, "vswitch_ids")
@@ -1262,7 +1340,9 @@ class _InstanceState:
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The zone ID of the instance. The value can be in zone x or region id-x format. **NOTE**: When the available zone is insufficient, another availability zone may be deployed.
+        The zone ID of the instance. The value can be in zone x or region id-x format.
+
+        > **NOTE:** : When the available zone is insufficient, another availability zone may be deployed.
         """
         return pulumi.get(self, "zone_id")
 
@@ -1310,7 +1390,7 @@ class Instance(pulumi.CustomResource):
         """
         Provides an AliKafka instance resource.
 
-        For information about Kafka instance and how to use it, see [What is alikafka instance](https://www.alibabacloud.com/help/en/message-queue-for-apache-kafka/latest/api-alikafka-2019-09-16-startinstance).
+        For information about Kafka instance and how to use it, see [CreatePostPayOrder](https://www.alibabacloud.com/help/en/apsaramq-for-kafka/cloud-message-queue-for-kafka/developer-reference/api-alikafka-2019-09-16-createpostpayorder).
 
         > **NOTE:** Available since v1.59.0.
 
@@ -1383,10 +1463,14 @@ class Instance(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] config: The initial configurations of the ApsaraMQ for Kafka instance. The values must be valid JSON strings.
         :param pulumi.Input[Union['InstanceConfluentConfigArgs', 'InstanceConfluentConfigArgsDict', 'outputs.InstanceConfluentConfig']] confluent_config: The configurations of Confluent. See `confluent_config` below.
+               
                > **NOTE:** If `instance_type` is set to `alikafka_confluent`, `confluent_config` is required.
         :param pulumi.Input[_builtins.int] default_topic_partition_num: The number of partitions in a topic that is automatically created.
-        :param pulumi.Input[_builtins.int] deploy_type: The deployment type of the instance. **NOTE:** From version 1.161.0, this attribute supports to be updated. Valid values:
+        :param pulumi.Input[_builtins.int] deploy_type: The deployment type of the instance.
+               
+               > **NOTE:** From version 1.161.0, this attribute supports to be updated. Valid values:
         :param pulumi.Input[_builtins.int] disk_size: The disk size of the instance. When modify this value, it only supports adjust to a greater value.
+               
                > **NOTE:** If `instance_type` is set to `alikafka`, `disk_size` is required.
         :param pulumi.Input[_builtins.int] disk_type: The disk type of the instance. Valid values:
         :param pulumi.Input[_builtins.int] eip_max: The max bandwidth of the instance. It will be ignored when `deploy_type = 5`. When modify this value, it only supports adjust to a greater value.
@@ -1399,13 +1483,22 @@ class Instance(pulumi.CustomResource):
                - For more information about the valid values, see [Billing](https://www.alibabacloud.com/help/en/message-queue-for-apache-kafka/latest/billing-overview).
         :param pulumi.Input[_builtins.str] kms_key_id: The ID of the key that is used to encrypt data on standard SSDs in the region of the instance. For more information, see [How to use it](https://www.alibabacloud.com/help/en/apsaramq-for-kafka/cloud-message-queue-for-kafka/developer-reference/api-alikafka-2019-09-16-updateinstanceconfig).
         :param pulumi.Input[_builtins.str] name: Name of your Kafka instance. The length should between 3 and 64 characters. If not set, will use instance id as instance name.
+               
+               > **NOTE:** If `instance_type` is set to `alikafka_serverless`, this parameter is not supported. The name of a serverless instance cannot be specified and is managed by the system.
         :param pulumi.Input[_builtins.str] paid_type: The billing method of the instance. Default value: `PostPaid`. Valid values: `PostPaid`, `PrePaid`. When modify this value, it only support adjust from `PostPaid` to `PrePaid`.
+               
+               > **NOTE:** When you create an instance, the provider maps `paid_type` and `instance_type` to the `PaidType` parameter of the corresponding order API. `PostPaid` instances are created by calling the `CreatePostPayOrder` API, with `PaidType` set to `1` when `instance_type` is `alikafka` or `alikafka_confluent` and `3` when `instance_type` is `alikafka_serverless`. `PrePaid` instances are created by calling the `CreatePrePayOrder` API, with `PaidType` set to `0` when `instance_type` is `alikafka` or `alikafka_serverless` and `4` when `instance_type` is `alikafka_confluent`. After creation, adjusting the billing method from `PostPaid` to `PrePaid` is performed by calling the `ConvertPostPayOrder` API.
         :param pulumi.Input[_builtins.int] partition_num: The number of partitions.
-        :param pulumi.Input[_builtins.str] password: The instance password. **NOTE:** If `instance_type` is set to `alikafka_confluent`, `password` is required.
-        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+        :param pulumi.Input[_builtins.str] password: The instance password.
+               
+               > **NOTE:** If `instance_type` is set to `alikafka_confluent`, `password` is required.
+        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
+               
+               > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
         :param pulumi.Input[_builtins.str] security_group: The ID of security group for this instance. If the security group is empty, system will create a default one.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] selected_zones: The zones among which you want to deploy the instance. For more information, see [How to use it](https://www.alibabacloud.com/help/en/apsaramq-for-kafka/cloud-message-queue-for-kafka/developer-reference/api-alikafka-2019-09-16-startinstance).
         :param pulumi.Input[Union['InstanceServerlessConfigArgs', 'InstanceServerlessConfigArgsDict', 'outputs.InstanceServerlessConfig']] serverless_config: The parameters configured for the serverless ApsaraMQ for Kafka instance. See `serverless_config` below.
+               
                > **NOTE:** If `instance_type` is set to `alikafka_serverless`, `serverless_config` is required.
         :param pulumi.Input[_builtins.str] service_version: The version of the Instance. Valid values:
                - If `instance_type` is set to `alikafka`. Default value: `2.2.0`. Valid values: `2.2.0`, `2.6.2`.
@@ -1413,8 +1506,12 @@ class Instance(pulumi.CustomResource):
                - If `instance_type` is set to `alikafka_confluent`. Default value: `7.4.0`. Valid values: `7.4.0`.
         :param pulumi.Input[_builtins.str] spec_type: The instance edition. Default value: `normal`. Valid values:
                - If `instance_type` is set to `alikafka`. Valid values: `normal`, `professional`, `professionalForHighRead`.
-               - If `instance_type` is set to `alikafka_serverless`. Valid values: `basic`, `normal`, `professional`. **NOTE:** `basic` is not supported when `paid_type` is set to `PrePaid`.
+               - If `instance_type` is set to `alikafka_serverless`. Valid values: `basic`, `normal`, `professional`.
                - If `instance_type` is set to `alikafka_confluent`. Valid values: `professional`, `enterprise`.
+               
+               > **NOTE:** `basic` is not supported when `paid_type` is set to `PrePaid`.
+               
+               > **NOTE:** If `spec_type` is `basic`, `serverless_config` must use the larger minimum capacities of the `basic` edition. See `serverless_config` below.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.int] topic_quota: The max num of topic can be creation of the instance.
                It has been deprecated since version 1.194.0 and using `partition_num` instead.
@@ -1423,8 +1520,11 @@ class Instance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] vpc_id: The VPC ID of the instance.
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of attaching vswitch to instance.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vswitch_ids: The IDs of the vSwitches with which the instance is associated.
+               
                > **NOTE:** If `instance_type` is set to `alikafka` or `alikafka_serverless`, `vswitch_ids` is required. When `instance_type` is set to `alikafka_confluent`, you must specify at least one of the `vswitch_id` and `vswitch_ids`, and if you specify both `vswitch_id` and `vswitch_ids`, only the `vswitch_ids` takes effect.
-        :param pulumi.Input[_builtins.str] zone_id: The zone ID of the instance. The value can be in zone x or region id-x format. **NOTE**: When the available zone is insufficient, another availability zone may be deployed.
+        :param pulumi.Input[_builtins.str] zone_id: The zone ID of the instance. The value can be in zone x or region id-x format.
+               
+               > **NOTE:** : When the available zone is insufficient, another availability zone may be deployed.
         """
         ...
     @overload
@@ -1435,7 +1535,7 @@ class Instance(pulumi.CustomResource):
         """
         Provides an AliKafka instance resource.
 
-        For information about Kafka instance and how to use it, see [What is alikafka instance](https://www.alibabacloud.com/help/en/message-queue-for-apache-kafka/latest/api-alikafka-2019-09-16-startinstance).
+        For information about Kafka instance and how to use it, see [CreatePostPayOrder](https://www.alibabacloud.com/help/en/apsaramq-for-kafka/cloud-message-queue-for-kafka/developer-reference/api-alikafka-2019-09-16-createpostpayorder).
 
         > **NOTE:** Available since v1.59.0.
 
@@ -1666,37 +1766,50 @@ class Instance(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] config: The initial configurations of the ApsaraMQ for Kafka instance. The values must be valid JSON strings.
         :param pulumi.Input[Union['InstanceConfluentConfigArgs', 'InstanceConfluentConfigArgsDict', 'outputs.InstanceConfluentConfig']] confluent_config: The configurations of Confluent. See `confluent_config` below.
+               
                > **NOTE:** If `instance_type` is set to `alikafka_confluent`, `confluent_config` is required.
         :param pulumi.Input[_builtins.int] default_topic_partition_num: The number of partitions in a topic that is automatically created.
-        :param pulumi.Input[_builtins.int] deploy_type: The deployment type of the instance. **NOTE:** From version 1.161.0, this attribute supports to be updated. Valid values:
+        :param pulumi.Input[_builtins.int] deploy_type: The deployment type of the instance.
+               
+               > **NOTE:** From version 1.161.0, this attribute supports to be updated. Valid values:
         :param pulumi.Input[_builtins.int] disk_size: The disk size of the instance. When modify this value, it only supports adjust to a greater value.
+               
                > **NOTE:** If `instance_type` is set to `alikafka`, `disk_size` is required.
         :param pulumi.Input[_builtins.int] disk_type: The disk type of the instance. Valid values:
-        :param pulumi.Input[_builtins.str] domain_endpoint: (Available since v1.234.0) The default endpoint of the instance in domain name mode.
+        :param pulumi.Input[_builtins.str] domain_endpoint: (String, Available since v1.234.0) The default endpoint of the instance in domain name mode.
         :param pulumi.Input[_builtins.int] eip_max: The max bandwidth of the instance. It will be ignored when `deploy_type = 5`. When modify this value, it only supports adjust to a greater value.
         :param pulumi.Input[_builtins.bool] enable_auto_group: Specify whether to enable the flexible group creation feature. Default value: `false`. Valid values:
         :param pulumi.Input[_builtins.str] enable_auto_topic: Specify whether to enable the automatic topic creation feature. Default value: `disable`. Valid values:
-        :param pulumi.Input[_builtins.str] end_point: The EndPoint to access the kafka instance.
-        :param pulumi.Input[_builtins.int] group_left: (Available since v1.214.1) The number of available groups.
-        :param pulumi.Input[_builtins.int] group_used: (Available since v1.214.1) The number of used groups.
+        :param pulumi.Input[_builtins.str] end_point: (String) The EndPoint to access the kafka instance.
+        :param pulumi.Input[_builtins.int] group_left: (Int, Available since v1.214.1) The number of available groups.
+        :param pulumi.Input[_builtins.int] group_used: (Int, Available since v1.214.1) The number of used groups.
         :param pulumi.Input[_builtins.str] instance_type: The type of the Instance. Default value: `alikafka`. Valid values:
         :param pulumi.Input[_builtins.int] io_max: The max value of io of the instance. When modify this value, it only support adjust to a greater value.
         :param pulumi.Input[_builtins.str] io_max_spec: The traffic specification of the instance. We recommend that you configure this parameter.
                - You should specify one of the `io_max` and `io_max_spec` parameters, and `io_max_spec` is recommended.
                - For more information about the valid values, see [Billing](https://www.alibabacloud.com/help/en/message-queue-for-apache-kafka/latest/billing-overview).
-        :param pulumi.Input[_builtins.int] is_partition_buy: (Available since v1.214.1) The method that you use to purchase partitions.
+        :param pulumi.Input[_builtins.int] is_partition_buy: (Int, Available since v1.214.1) The method that you use to purchase partitions.
         :param pulumi.Input[_builtins.str] kms_key_id: The ID of the key that is used to encrypt data on standard SSDs in the region of the instance. For more information, see [How to use it](https://www.alibabacloud.com/help/en/apsaramq-for-kafka/cloud-message-queue-for-kafka/developer-reference/api-alikafka-2019-09-16-updateinstanceconfig).
         :param pulumi.Input[_builtins.str] name: Name of your Kafka instance. The length should between 3 and 64 characters. If not set, will use instance id as instance name.
+               
+               > **NOTE:** If `instance_type` is set to `alikafka_serverless`, this parameter is not supported. The name of a serverless instance cannot be specified and is managed by the system.
         :param pulumi.Input[_builtins.str] paid_type: The billing method of the instance. Default value: `PostPaid`. Valid values: `PostPaid`, `PrePaid`. When modify this value, it only support adjust from `PostPaid` to `PrePaid`.
-        :param pulumi.Input[_builtins.int] partition_left: (Available since v1.214.1) The number of available partitions.
+               
+               > **NOTE:** When you create an instance, the provider maps `paid_type` and `instance_type` to the `PaidType` parameter of the corresponding order API. `PostPaid` instances are created by calling the `CreatePostPayOrder` API, with `PaidType` set to `1` when `instance_type` is `alikafka` or `alikafka_confluent` and `3` when `instance_type` is `alikafka_serverless`. `PrePaid` instances are created by calling the `CreatePrePayOrder` API, with `PaidType` set to `0` when `instance_type` is `alikafka` or `alikafka_serverless` and `4` when `instance_type` is `alikafka_confluent`. After creation, adjusting the billing method from `PostPaid` to `PrePaid` is performed by calling the `ConvertPostPayOrder` API.
+        :param pulumi.Input[_builtins.int] partition_left: (Int, Available since v1.214.1) The number of available partitions.
         :param pulumi.Input[_builtins.int] partition_num: The number of partitions.
-        :param pulumi.Input[_builtins.int] partition_used: (Available since v1.214.1) The number of used partitions.
-        :param pulumi.Input[_builtins.str] password: The instance password. **NOTE:** If `instance_type` is set to `alikafka_confluent`, `password` is required.
-        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
-        :param pulumi.Input[_builtins.str] sasl_domain_endpoint: (Available since v1.234.0) The Simple Authentication and Security Layer (SASL) endpoint of the instance in domain name mode.
+        :param pulumi.Input[_builtins.int] partition_used: (Int, Available since v1.214.1) The number of used partitions.
+        :param pulumi.Input[_builtins.str] password: The instance password.
+               
+               > **NOTE:** If `instance_type` is set to `alikafka_confluent`, `password` is required.
+        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
+               
+               > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
+        :param pulumi.Input[_builtins.str] sasl_domain_endpoint: (String, Available since v1.234.0) The Simple Authentication and Security Layer (SASL) endpoint of the instance in domain name mode.
         :param pulumi.Input[_builtins.str] security_group: The ID of security group for this instance. If the security group is empty, system will create a default one.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] selected_zones: The zones among which you want to deploy the instance. For more information, see [How to use it](https://www.alibabacloud.com/help/en/apsaramq-for-kafka/cloud-message-queue-for-kafka/developer-reference/api-alikafka-2019-09-16-startinstance).
         :param pulumi.Input[Union['InstanceServerlessConfigArgs', 'InstanceServerlessConfigArgsDict', 'outputs.InstanceServerlessConfig']] serverless_config: The parameters configured for the serverless ApsaraMQ for Kafka instance. See `serverless_config` below.
+               
                > **NOTE:** If `instance_type` is set to `alikafka_serverless`, `serverless_config` is required.
         :param pulumi.Input[_builtins.str] service_version: The version of the Instance. Valid values:
                - If `instance_type` is set to `alikafka`. Default value: `2.2.0`. Valid values: `2.2.0`, `2.6.2`.
@@ -1704,25 +1817,32 @@ class Instance(pulumi.CustomResource):
                - If `instance_type` is set to `alikafka_confluent`. Default value: `7.4.0`. Valid values: `7.4.0`.
         :param pulumi.Input[_builtins.str] spec_type: The instance edition. Default value: `normal`. Valid values:
                - If `instance_type` is set to `alikafka`. Valid values: `normal`, `professional`, `professionalForHighRead`.
-               - If `instance_type` is set to `alikafka_serverless`. Valid values: `basic`, `normal`, `professional`. **NOTE:** `basic` is not supported when `paid_type` is set to `PrePaid`.
+               - If `instance_type` is set to `alikafka_serverless`. Valid values: `basic`, `normal`, `professional`.
                - If `instance_type` is set to `alikafka_confluent`. Valid values: `professional`, `enterprise`.
-        :param pulumi.Input[_builtins.str] ssl_domain_endpoint: (Available since v1.234.0) The SSL endpoint of the instance in domain name mode.
-        :param pulumi.Input[_builtins.str] ssl_endpoint: (Available since v1.234.0) The Secure Sockets Layer (SSL) endpoint of the instance in IP address mode.
-        :param pulumi.Input[_builtins.int] status: The status of the instance.
+               
+               > **NOTE:** `basic` is not supported when `paid_type` is set to `PrePaid`.
+               
+               > **NOTE:** If `spec_type` is `basic`, `serverless_config` must use the larger minimum capacities of the `basic` edition. See `serverless_config` below.
+        :param pulumi.Input[_builtins.str] ssl_domain_endpoint: (String, Available since v1.234.0) The SSL endpoint of the instance in domain name mode.
+        :param pulumi.Input[_builtins.str] ssl_endpoint: (String, Available since v1.234.0) The Secure Sockets Layer (SSL) endpoint of the instance in IP address mode.
+        :param pulumi.Input[_builtins.int] status: (Int) The status of the instance.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
-        :param pulumi.Input[_builtins.int] topic_left: (Available since v1.214.1) The number of available topics.
-        :param pulumi.Input[_builtins.int] topic_num_of_buy: (Available since v1.214.1) The number of purchased topics.
+        :param pulumi.Input[_builtins.int] topic_left: (Int, Available since v1.214.1) The number of available topics.
+        :param pulumi.Input[_builtins.int] topic_num_of_buy: (Int, Available since v1.214.1) The number of purchased topics.
         :param pulumi.Input[_builtins.int] topic_quota: The max num of topic can be creation of the instance.
                It has been deprecated since version 1.194.0 and using `partition_num` instead.
                Currently, its value only can be set to 50 when creating it, and finally depends on `partition_num` value: <`topic_quota`> = 1000 + <`partition_num`>.
                Therefore, you can update it by updating the `partition_num`, and it is the only updating path.
-        :param pulumi.Input[_builtins.int] topic_used: (Available since v1.214.1) The number of used topics.
+        :param pulumi.Input[_builtins.int] topic_used: (Int, Available since v1.214.1) The number of used topics.
         :param pulumi.Input[_builtins.str] vpc_id: The VPC ID of the instance.
-        :param pulumi.Input[_builtins.str] vpc_sasl_domain_endpoint: (Available since v1.283.0) The IP-based endpoint for SASL access over a VPC.
+        :param pulumi.Input[_builtins.str] vpc_sasl_domain_endpoint: (String, Available since v1.283.0) The IP-based endpoint for SASL access over a VPC.
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of attaching vswitch to instance.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vswitch_ids: The IDs of the vSwitches with which the instance is associated.
+               
                > **NOTE:** If `instance_type` is set to `alikafka` or `alikafka_serverless`, `vswitch_ids` is required. When `instance_type` is set to `alikafka_confluent`, you must specify at least one of the `vswitch_id` and `vswitch_ids`, and if you specify both `vswitch_id` and `vswitch_ids`, only the `vswitch_ids` takes effect.
-        :param pulumi.Input[_builtins.str] zone_id: The zone ID of the instance. The value can be in zone x or region id-x format. **NOTE**: When the available zone is insufficient, another availability zone may be deployed.
+        :param pulumi.Input[_builtins.str] zone_id: The zone ID of the instance. The value can be in zone x or region id-x format.
+               
+               > **NOTE:** : When the available zone is insufficient, another availability zone may be deployed.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -1881,6 +2001,7 @@ class Instance(pulumi.CustomResource):
     def confluent_config(self) -> pulumi.Output['outputs.InstanceConfluentConfig']:
         """
         The configurations of Confluent. See `confluent_config` below.
+
         > **NOTE:** If `instance_type` is set to `alikafka_confluent`, `confluent_config` is required.
         """
         return pulumi.get(self, "confluent_config")
@@ -1897,7 +2018,9 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="deployType")
     def deploy_type(self) -> pulumi.Output[_builtins.int]:
         """
-        The deployment type of the instance. **NOTE:** From version 1.161.0, this attribute supports to be updated. Valid values:
+        The deployment type of the instance.
+
+        > **NOTE:** From version 1.161.0, this attribute supports to be updated. Valid values:
         """
         return pulumi.get(self, "deploy_type")
 
@@ -1906,6 +2029,7 @@ class Instance(pulumi.CustomResource):
     def disk_size(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
         The disk size of the instance. When modify this value, it only supports adjust to a greater value.
+
         > **NOTE:** If `instance_type` is set to `alikafka`, `disk_size` is required.
         """
         return pulumi.get(self, "disk_size")
@@ -1922,7 +2046,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="domainEndpoint")
     def domain_endpoint(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.234.0) The default endpoint of the instance in domain name mode.
+        (String, Available since v1.234.0) The default endpoint of the instance in domain name mode.
         """
         return pulumi.get(self, "domain_endpoint")
 
@@ -1954,7 +2078,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="endPoint")
     def end_point(self) -> pulumi.Output[_builtins.str]:
         """
-        The EndPoint to access the kafka instance.
+        (String) The EndPoint to access the kafka instance.
         """
         return pulumi.get(self, "end_point")
 
@@ -1962,7 +2086,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="groupLeft")
     def group_left(self) -> pulumi.Output[_builtins.int]:
         """
-        (Available since v1.214.1) The number of available groups.
+        (Int, Available since v1.214.1) The number of available groups.
         """
         return pulumi.get(self, "group_left")
 
@@ -1970,7 +2094,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="groupUsed")
     def group_used(self) -> pulumi.Output[_builtins.int]:
         """
-        (Available since v1.214.1) The number of used groups.
+        (Int, Available since v1.214.1) The number of used groups.
         """
         return pulumi.get(self, "group_used")
 
@@ -2004,7 +2128,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="isPartitionBuy")
     def is_partition_buy(self) -> pulumi.Output[_builtins.int]:
         """
-        (Available since v1.214.1) The method that you use to purchase partitions.
+        (Int, Available since v1.214.1) The method that you use to purchase partitions.
         """
         return pulumi.get(self, "is_partition_buy")
 
@@ -2021,6 +2145,8 @@ class Instance(pulumi.CustomResource):
     def name(self) -> pulumi.Output[_builtins.str]:
         """
         Name of your Kafka instance. The length should between 3 and 64 characters. If not set, will use instance id as instance name.
+
+        > **NOTE:** If `instance_type` is set to `alikafka_serverless`, this parameter is not supported. The name of a serverless instance cannot be specified and is managed by the system.
         """
         return pulumi.get(self, "name")
 
@@ -2029,6 +2155,8 @@ class Instance(pulumi.CustomResource):
     def paid_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         The billing method of the instance. Default value: `PostPaid`. Valid values: `PostPaid`, `PrePaid`. When modify this value, it only support adjust from `PostPaid` to `PrePaid`.
+
+        > **NOTE:** When you create an instance, the provider maps `paid_type` and `instance_type` to the `PaidType` parameter of the corresponding order API. `PostPaid` instances are created by calling the `CreatePostPayOrder` API, with `PaidType` set to `1` when `instance_type` is `alikafka` or `alikafka_confluent` and `3` when `instance_type` is `alikafka_serverless`. `PrePaid` instances are created by calling the `CreatePrePayOrder` API, with `PaidType` set to `0` when `instance_type` is `alikafka` or `alikafka_serverless` and `4` when `instance_type` is `alikafka_confluent`. After creation, adjusting the billing method from `PostPaid` to `PrePaid` is performed by calling the `ConvertPostPayOrder` API.
         """
         return pulumi.get(self, "paid_type")
 
@@ -2036,7 +2164,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="partitionLeft")
     def partition_left(self) -> pulumi.Output[_builtins.int]:
         """
-        (Available since v1.214.1) The number of available partitions.
+        (Int, Available since v1.214.1) The number of available partitions.
         """
         return pulumi.get(self, "partition_left")
 
@@ -2052,7 +2180,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="partitionUsed")
     def partition_used(self) -> pulumi.Output[_builtins.int]:
         """
-        (Available since v1.214.1) The number of used partitions.
+        (Int, Available since v1.214.1) The number of used partitions.
         """
         return pulumi.get(self, "partition_used")
 
@@ -2060,7 +2188,9 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter
     def password(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The instance password. **NOTE:** If `instance_type` is set to `alikafka_confluent`, `password` is required.
+        The instance password.
+
+        > **NOTE:** If `instance_type` is set to `alikafka_confluent`, `password` is required.
         """
         return pulumi.get(self, "password")
 
@@ -2068,7 +2198,9 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+        The ID of the resource group.
+
+        > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -2076,7 +2208,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="saslDomainEndpoint")
     def sasl_domain_endpoint(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.234.0) The Simple Authentication and Security Layer (SASL) endpoint of the instance in domain name mode.
+        (String, Available since v1.234.0) The Simple Authentication and Security Layer (SASL) endpoint of the instance in domain name mode.
         """
         return pulumi.get(self, "sasl_domain_endpoint")
 
@@ -2101,6 +2233,7 @@ class Instance(pulumi.CustomResource):
     def serverless_config(self) -> pulumi.Output['outputs.InstanceServerlessConfig']:
         """
         The parameters configured for the serverless ApsaraMQ for Kafka instance. See `serverless_config` below.
+
         > **NOTE:** If `instance_type` is set to `alikafka_serverless`, `serverless_config` is required.
         """
         return pulumi.get(self, "serverless_config")
@@ -2122,8 +2255,12 @@ class Instance(pulumi.CustomResource):
         """
         The instance edition. Default value: `normal`. Valid values:
         - If `instance_type` is set to `alikafka`. Valid values: `normal`, `professional`, `professionalForHighRead`.
-        - If `instance_type` is set to `alikafka_serverless`. Valid values: `basic`, `normal`, `professional`. **NOTE:** `basic` is not supported when `paid_type` is set to `PrePaid`.
+        - If `instance_type` is set to `alikafka_serverless`. Valid values: `basic`, `normal`, `professional`.
         - If `instance_type` is set to `alikafka_confluent`. Valid values: `professional`, `enterprise`.
+
+        > **NOTE:** `basic` is not supported when `paid_type` is set to `PrePaid`.
+
+        > **NOTE:** If `spec_type` is `basic`, `serverless_config` must use the larger minimum capacities of the `basic` edition. See `serverless_config` below.
         """
         return pulumi.get(self, "spec_type")
 
@@ -2131,7 +2268,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="sslDomainEndpoint")
     def ssl_domain_endpoint(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.234.0) The SSL endpoint of the instance in domain name mode.
+        (String, Available since v1.234.0) The SSL endpoint of the instance in domain name mode.
         """
         return pulumi.get(self, "ssl_domain_endpoint")
 
@@ -2139,7 +2276,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="sslEndpoint")
     def ssl_endpoint(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.234.0) The Secure Sockets Layer (SSL) endpoint of the instance in IP address mode.
+        (String, Available since v1.234.0) The Secure Sockets Layer (SSL) endpoint of the instance in IP address mode.
         """
         return pulumi.get(self, "ssl_endpoint")
 
@@ -2147,7 +2284,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.int]:
         """
-        The status of the instance.
+        (Int) The status of the instance.
         """
         return pulumi.get(self, "status")
 
@@ -2163,7 +2300,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="topicLeft")
     def topic_left(self) -> pulumi.Output[_builtins.int]:
         """
-        (Available since v1.214.1) The number of available topics.
+        (Int, Available since v1.214.1) The number of available topics.
         """
         return pulumi.get(self, "topic_left")
 
@@ -2171,7 +2308,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="topicNumOfBuy")
     def topic_num_of_buy(self) -> pulumi.Output[_builtins.int]:
         """
-        (Available since v1.214.1) The number of purchased topics.
+        (Int, Available since v1.214.1) The number of purchased topics.
         """
         return pulumi.get(self, "topic_num_of_buy")
 
@@ -2191,7 +2328,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="topicUsed")
     def topic_used(self) -> pulumi.Output[_builtins.int]:
         """
-        (Available since v1.214.1) The number of used topics.
+        (Int, Available since v1.214.1) The number of used topics.
         """
         return pulumi.get(self, "topic_used")
 
@@ -2207,7 +2344,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="vpcSaslDomainEndpoint")
     def vpc_sasl_domain_endpoint(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.283.0) The IP-based endpoint for SASL access over a VPC.
+        (String, Available since v1.283.0) The IP-based endpoint for SASL access over a VPC.
         """
         return pulumi.get(self, "vpc_sasl_domain_endpoint")
 
@@ -2224,6 +2361,7 @@ class Instance(pulumi.CustomResource):
     def vswitch_ids(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
         The IDs of the vSwitches with which the instance is associated.
+
         > **NOTE:** If `instance_type` is set to `alikafka` or `alikafka_serverless`, `vswitch_ids` is required. When `instance_type` is set to `alikafka_confluent`, you must specify at least one of the `vswitch_id` and `vswitch_ids`, and if you specify both `vswitch_id` and `vswitch_ids`, only the `vswitch_ids` takes effect.
         """
         return pulumi.get(self, "vswitch_ids")
@@ -2232,7 +2370,9 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The zone ID of the instance. The value can be in zone x or region id-x format. **NOTE**: When the available zone is insufficient, another availability zone may be deployed.
+        The zone ID of the instance. The value can be in zone x or region id-x format.
+
+        > **NOTE:** : When the available zone is insufficient, another availability zone may be deployed.
         """
         return pulumi.get(self, "zone_id")
 

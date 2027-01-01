@@ -13,7 +13,7 @@ import java.util.Objects;
 @CustomType
 public final class GetCommandsCommand {
     /**
-     * @return The Contents of the Script to Base64 Encoded Transmission.
+     * @return (String) The Contents of the Script to Base64 Encoded Transmission.
      * 
      */
     private String commandContent;
@@ -23,12 +23,12 @@ public final class GetCommandsCommand {
      */
     private String commandType;
     /**
-     * @return The Task of Creation Time.
+     * @return (String) The Task of Creation Time.
      * 
      */
     private String createTime;
     /**
-     * @return The ID of the Command.
+     * @return (String) The ID of the Command.
      * 
      */
     private String id;
@@ -38,7 +38,7 @@ public final class GetCommandsCommand {
      */
     private List<GetCommandsCommandInvokeDesktop> invokeDesktops;
     /**
-     * @return The invoke id of the Command.
+     * @return (String) The invoke id of the Command.
      * 
      */
     private String invokeId;
@@ -50,7 +50,7 @@ public final class GetCommandsCommand {
 
     private GetCommandsCommand() {}
     /**
-     * @return The Contents of the Script to Base64 Encoded Transmission.
+     * @return (String) The Contents of the Script to Base64 Encoded Transmission.
      * 
      */
     public String commandContent() {
@@ -64,14 +64,14 @@ public final class GetCommandsCommand {
         return this.commandType;
     }
     /**
-     * @return The Task of Creation Time.
+     * @return (String) The Task of Creation Time.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The ID of the Command.
+     * @return (String) The ID of the Command.
      * 
      */
     public String id() {
@@ -85,7 +85,7 @@ public final class GetCommandsCommand {
         return this.invokeDesktops;
     }
     /**
-     * @return The invoke id of the Command.
+     * @return (String) The invoke id of the Command.
      * 
      */
     public String invokeId() {

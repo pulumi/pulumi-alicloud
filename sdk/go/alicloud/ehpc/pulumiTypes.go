@@ -30,7 +30,7 @@ type ClusterAdditionalVolume struct {
 	VolumeMountOption *string `pulumi:"volumeMountOption"`
 	// The mount target of the additional file system.
 	VolumeMountpoint *string `pulumi:"volumeMountpoint"`
-	// The type of the protocol that is used by the additional file system. Valid values: `NFS`, `SMB`. Default value: `NFS`
+	// The type of the protocol that is used by the additional file system. Valid values: `nfs`, `smb`.
 	VolumeProtocol *string `pulumi:"volumeProtocol"`
 	// The type of the additional shared storage. Only NAS file systems are supported.
 	VolumeType *string `pulumi:"volumeType"`
@@ -64,7 +64,7 @@ type ClusterAdditionalVolumeArgs struct {
 	VolumeMountOption pulumi.StringPtrInput `pulumi:"volumeMountOption"`
 	// The mount target of the additional file system.
 	VolumeMountpoint pulumi.StringPtrInput `pulumi:"volumeMountpoint"`
-	// The type of the protocol that is used by the additional file system. Valid values: `NFS`, `SMB`. Default value: `NFS`
+	// The type of the protocol that is used by the additional file system. Valid values: `nfs`, `smb`.
 	VolumeProtocol pulumi.StringPtrInput `pulumi:"volumeProtocol"`
 	// The type of the additional shared storage. Only NAS file systems are supported.
 	VolumeType pulumi.StringPtrInput `pulumi:"volumeType"`
@@ -161,7 +161,7 @@ func (o ClusterAdditionalVolumeOutput) VolumeMountpoint() pulumi.StringPtrOutput
 	return o.ApplyT(func(v ClusterAdditionalVolume) *string { return v.VolumeMountpoint }).(pulumi.StringPtrOutput)
 }
 
-// The type of the protocol that is used by the additional file system. Valid values: `NFS`, `SMB`. Default value: `NFS`
+// The type of the protocol that is used by the additional file system. Valid values: `nfs`, `smb`.
 func (o ClusterAdditionalVolumeOutput) VolumeProtocol() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ClusterAdditionalVolume) *string { return v.VolumeProtocol }).(pulumi.StringPtrOutput)
 }
@@ -724,7 +724,7 @@ func (o ClusterV2AddonArrayOutput) Index(i pulumi.IntInput) ClusterV2AddonOutput
 type ClusterV2ClusterCredentials struct {
 	// The SSH key of root of the cluster node.
 	KeyPairName *string `pulumi:"keyPairName"`
-	// The root password of the cluster node. It is 8 to 20 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be: () ~! @ # $ % ^ & * - = + { } [ ] : ; ',. ? /
+	// The root password of the cluster node. It is 8 to 20 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be: `( ) ~ ! @ # $ % ^ & * - = + { } [ ] : ; ' , . ? /`.
 	Password *string `pulumi:"password"`
 }
 
@@ -742,7 +742,7 @@ type ClusterV2ClusterCredentialsInput interface {
 type ClusterV2ClusterCredentialsArgs struct {
 	// The SSH key of root of the cluster node.
 	KeyPairName pulumi.StringPtrInput `pulumi:"keyPairName"`
-	// The root password of the cluster node. It is 8 to 20 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be: () ~! @ # $ % ^ & * - = + { } [ ] : ; ',. ? /
+	// The root password of the cluster node. It is 8 to 20 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be: `( ) ~ ! @ # $ % ^ & * - = + { } [ ] : ; ' , . ? /`.
 	Password pulumi.StringPtrInput `pulumi:"password"`
 }
 
@@ -828,7 +828,7 @@ func (o ClusterV2ClusterCredentialsOutput) KeyPairName() pulumi.StringPtrOutput 
 	return o.ApplyT(func(v ClusterV2ClusterCredentials) *string { return v.KeyPairName }).(pulumi.StringPtrOutput)
 }
 
-// The root password of the cluster node. It is 8 to 20 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be: () ~! @ # $ % ^ & * - = + { } [ ] : ; ',. ? /
+// The root password of the cluster node. It is 8 to 20 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be: `( ) ~ ! @ # $ % ^ & * - = + { } [ ] : ; ' , . ? /`.
 func (o ClusterV2ClusterCredentialsOutput) Password() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ClusterV2ClusterCredentials) *string { return v.Password }).(pulumi.StringPtrOutput)
 }
@@ -867,7 +867,7 @@ func (o ClusterV2ClusterCredentialsPtrOutput) KeyPairName() pulumi.StringPtrOutp
 	}).(pulumi.StringPtrOutput)
 }
 
-// The root password of the cluster node. It is 8 to 20 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be: () ~! @ # $ % ^ & * - = + { } [ ] : ; ',. ? /
+// The root password of the cluster node. It is 8 to 20 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be: `( ) ~ ! @ # $ % ^ & * - = + { } [ ] : ; ' , . ? /`.
 func (o ClusterV2ClusterCredentialsPtrOutput) Password() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ClusterV2ClusterCredentials) *string {
 		if v == nil {
@@ -1584,11 +1584,11 @@ type ClusterV2ManagerManagerNode struct {
 	AutoRenewPeriod *int  `pulumi:"autoRenewPeriod"`
 	Duration        *int  `pulumi:"duration"`
 	EnableHt        *bool `pulumi:"enableHt"`
-	// The expiration time of the management node.
+	// (String) The expiration time of the management node.
 	ExpiredTime        *string `pulumi:"expiredTime"`
 	ImageId            *string `pulumi:"imageId"`
 	InstanceChargeType *string `pulumi:"instanceChargeType"`
-	// The instance ID of the management node.
+	// (String) The instance ID of the management node.
 	InstanceId     *string                                `pulumi:"instanceId"`
 	InstanceType   *string                                `pulumi:"instanceType"`
 	Period         *int                                   `pulumi:"period"`
@@ -1614,11 +1614,11 @@ type ClusterV2ManagerManagerNodeArgs struct {
 	AutoRenewPeriod pulumi.IntPtrInput  `pulumi:"autoRenewPeriod"`
 	Duration        pulumi.IntPtrInput  `pulumi:"duration"`
 	EnableHt        pulumi.BoolPtrInput `pulumi:"enableHt"`
-	// The expiration time of the management node.
+	// (String) The expiration time of the management node.
 	ExpiredTime        pulumi.StringPtrInput `pulumi:"expiredTime"`
 	ImageId            pulumi.StringPtrInput `pulumi:"imageId"`
 	InstanceChargeType pulumi.StringPtrInput `pulumi:"instanceChargeType"`
-	// The instance ID of the management node.
+	// (String) The instance ID of the management node.
 	InstanceId     pulumi.StringPtrInput                         `pulumi:"instanceId"`
 	InstanceType   pulumi.StringPtrInput                         `pulumi:"instanceType"`
 	Period         pulumi.IntPtrInput                            `pulumi:"period"`
@@ -1721,7 +1721,7 @@ func (o ClusterV2ManagerManagerNodeOutput) EnableHt() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ClusterV2ManagerManagerNode) *bool { return v.EnableHt }).(pulumi.BoolPtrOutput)
 }
 
-// The expiration time of the management node.
+// (String) The expiration time of the management node.
 func (o ClusterV2ManagerManagerNodeOutput) ExpiredTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ClusterV2ManagerManagerNode) *string { return v.ExpiredTime }).(pulumi.StringPtrOutput)
 }
@@ -1734,7 +1734,7 @@ func (o ClusterV2ManagerManagerNodeOutput) InstanceChargeType() pulumi.StringPtr
 	return o.ApplyT(func(v ClusterV2ManagerManagerNode) *string { return v.InstanceChargeType }).(pulumi.StringPtrOutput)
 }
 
-// The instance ID of the management node.
+// (String) The instance ID of the management node.
 func (o ClusterV2ManagerManagerNodeOutput) InstanceId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ClusterV2ManagerManagerNode) *string { return v.InstanceId }).(pulumi.StringPtrOutput)
 }
@@ -1823,7 +1823,7 @@ func (o ClusterV2ManagerManagerNodePtrOutput) EnableHt() pulumi.BoolPtrOutput {
 	}).(pulumi.BoolPtrOutput)
 }
 
-// The expiration time of the management node.
+// (String) The expiration time of the management node.
 func (o ClusterV2ManagerManagerNodePtrOutput) ExpiredTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ClusterV2ManagerManagerNode) *string {
 		if v == nil {
@@ -1851,7 +1851,7 @@ func (o ClusterV2ManagerManagerNodePtrOutput) InstanceChargeType() pulumi.String
 	}).(pulumi.StringPtrOutput)
 }
 
-// The instance ID of the management node.
+// (String) The instance ID of the management node.
 func (o ClusterV2ManagerManagerNodePtrOutput) InstanceId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ClusterV2ManagerManagerNode) *string {
 		if v == nil {
@@ -3654,74 +3654,74 @@ func (o QueueComputeNodeSystemDiskPtrOutput) Size() pulumi.IntPtrOutput {
 }
 
 type GetClustersCluster struct {
-	// The server type of the account.
+	// (String) The server type of the account.
 	AccountType string `pulumi:"accountType"`
 	// A list of clustered applications.
 	Applications []GetClustersClusterApplication `pulumi:"applications"`
-	// The version number of the client used by the cluster.
+	// (String) The version number of the client used by the cluster.
 	ClientVersion string `pulumi:"clientVersion"`
-	// The id of E-HPC Cluster.
+	// (String) The id of E-HPC Cluster.
 	ClusterId string `pulumi:"clusterId"`
-	// The name of E-HPC cluster.
+	// (String) The name of E-HPC cluster.
 	ClusterName string `pulumi:"clusterName"`
-	// The number of compute nodes in the cluster.
+	// (Int) The number of compute nodes in the cluster.
 	ComputeCount int `pulumi:"computeCount"`
-	// Cluster compute node specifications.
+	// (String) Cluster compute node specifications.
 	ComputeInstanceType string `pulumi:"computeInstanceType"`
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime string `pulumi:"createTime"`
-	// Cluster deployment mode. Possible values:
+	// (String) Cluster deployment mode. Possible values:
 	// - Standard: separate deployment of account nodes, scheduling nodes, login nodes, and compute nodes.
 	// - Advanced:HA mode deployment.
 	// - Simple: the account node and the scheduling node are deployed on one node, and the login node and the compute node are deployed separately.
 	// - Tiny: account nodes, scheduling nodes, and login nodes are deployed on one node, and compute nodes are deployed separately.
 	// - OneBox: account node, scheduling node, login node and compute node are deployed on one node.
 	DeployMode string `pulumi:"deployMode"`
-	// The description of E-HPC cluster.
+	// (String) The description of E-HPC cluster.
 	Description string `pulumi:"description"`
-	// Whether to turn on high availability. > If high availability is enabled, each control role in the cluster will use two primary and secondary instances.
+	// (Bool) Whether to turn on high availability. > If high availability is enabled, each control role in the cluster will use two primary and secondary instances.
 	HaEnable bool `pulumi:"haEnable"`
-	// The ID of the Cluster.
+	// (String) The ID of the Cluster.
 	Id string `pulumi:"id"`
-	// The ID of the Image.
+	// (String) The ID of the Image.
 	ImageId string `pulumi:"imageId"`
-	// The type of the image.
+	// (String) The type of the image.
 	ImageOwnerAlias string `pulumi:"imageOwnerAlias"`
-	// The number of cluster login nodes. Only configuration 1 is supported.
+	// (Int) The number of cluster login nodes. Only configuration 1 is supported.
 	LoginCount int `pulumi:"loginCount"`
-	// Cluster login node specifications.
+	// (String) Cluster login node specifications.
 	LoginInstanceType string `pulumi:"loginInstanceType"`
-	// The number of control nodes.
+	// (Int) The number of control nodes.
 	ManagerCount int `pulumi:"managerCount"`
-	// The instance type of manager nodes.
+	// (String) The instance type of manager nodes.
 	ManagerInstanceType string `pulumi:"managerInstanceType"`
-	// The image tag of the operating system.
+	// (String) The image tag of the operating system.
 	OsTag string `pulumi:"osTag"`
 	// List of post-installation scripts.
 	PostInstallScripts []GetClustersClusterPostInstallScript `pulumi:"postInstallScripts"`
-	// Mount the remote directory of the shared storage.
+	// (String) Mount the remote directory of the shared storage.
 	RemoteDirectory string `pulumi:"remoteDirectory"`
-	// The SccCluster ID used by the cluster. If the cluster is not an SCC model, it is empty.
+	// (String) The SccCluster ID used by the cluster. If the cluster is not an SCC model, it is empty.
 	SccClusterId string `pulumi:"sccClusterId"`
-	// Dispatch server type.
+	// (String) Dispatch server type.
 	SchedulerType string `pulumi:"schedulerType"`
-	// The ID of the security group.
+	// (String) The ID of the security group.
 	SecurityGroupId string `pulumi:"securityGroupId"`
-	// The status of the resource. Valid values:
+	// The status of the resource. Valid values: `creating`, `exception`, `initing`, `releasing`, `running`, `stopped`, `uninit`.
 	Status string `pulumi:"status"`
-	// The ID of the NAS instance. Currently, you cannot automatically create an Alibaba Cloud NAS instance.
+	// (String) The ID of the NAS instance. Currently, you cannot automatically create an Alibaba Cloud NAS instance.
 	VolumeId string `pulumi:"volumeId"`
-	// The mount target of the file system. Mount targets cannot be automatically created for NAS file systems.
+	// (String) The mount target of the file system. Mount targets cannot be automatically created for NAS file systems.
 	VolumeMountpoint string `pulumi:"volumeMountpoint"`
-	// The type of the protocol that is used by the file system.
+	// (String) The type of the protocol that is used by the file system.
 	VolumeProtocol string `pulumi:"volumeProtocol"`
-	// The type of the network shared storage. Valid value: NAS.
+	// (String) The type of the network shared storage. Valid value: `NAS`.
 	VolumeType string `pulumi:"volumeType"`
-	// The ID of the VPC network.
+	// (String) The ID of the VPC network.
 	VpcId string `pulumi:"vpcId"`
-	// The vswitch id.
+	// (String) The vswitch id.
 	VswitchId string `pulumi:"vswitchId"`
-	// The available zone ID.
+	// (String) The available zone ID.
 	ZoneId string `pulumi:"zoneId"`
 }
 
@@ -3737,74 +3737,74 @@ type GetClustersClusterInput interface {
 }
 
 type GetClustersClusterArgs struct {
-	// The server type of the account.
+	// (String) The server type of the account.
 	AccountType pulumi.StringInput `pulumi:"accountType"`
 	// A list of clustered applications.
 	Applications GetClustersClusterApplicationArrayInput `pulumi:"applications"`
-	// The version number of the client used by the cluster.
+	// (String) The version number of the client used by the cluster.
 	ClientVersion pulumi.StringInput `pulumi:"clientVersion"`
-	// The id of E-HPC Cluster.
+	// (String) The id of E-HPC Cluster.
 	ClusterId pulumi.StringInput `pulumi:"clusterId"`
-	// The name of E-HPC cluster.
+	// (String) The name of E-HPC cluster.
 	ClusterName pulumi.StringInput `pulumi:"clusterName"`
-	// The number of compute nodes in the cluster.
+	// (Int) The number of compute nodes in the cluster.
 	ComputeCount pulumi.IntInput `pulumi:"computeCount"`
-	// Cluster compute node specifications.
+	// (String) Cluster compute node specifications.
 	ComputeInstanceType pulumi.StringInput `pulumi:"computeInstanceType"`
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// Cluster deployment mode. Possible values:
+	// (String) Cluster deployment mode. Possible values:
 	// - Standard: separate deployment of account nodes, scheduling nodes, login nodes, and compute nodes.
 	// - Advanced:HA mode deployment.
 	// - Simple: the account node and the scheduling node are deployed on one node, and the login node and the compute node are deployed separately.
 	// - Tiny: account nodes, scheduling nodes, and login nodes are deployed on one node, and compute nodes are deployed separately.
 	// - OneBox: account node, scheduling node, login node and compute node are deployed on one node.
 	DeployMode pulumi.StringInput `pulumi:"deployMode"`
-	// The description of E-HPC cluster.
+	// (String) The description of E-HPC cluster.
 	Description pulumi.StringInput `pulumi:"description"`
-	// Whether to turn on high availability. > If high availability is enabled, each control role in the cluster will use two primary and secondary instances.
+	// (Bool) Whether to turn on high availability. > If high availability is enabled, each control role in the cluster will use two primary and secondary instances.
 	HaEnable pulumi.BoolInput `pulumi:"haEnable"`
-	// The ID of the Cluster.
+	// (String) The ID of the Cluster.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of the Image.
+	// (String) The ID of the Image.
 	ImageId pulumi.StringInput `pulumi:"imageId"`
-	// The type of the image.
+	// (String) The type of the image.
 	ImageOwnerAlias pulumi.StringInput `pulumi:"imageOwnerAlias"`
-	// The number of cluster login nodes. Only configuration 1 is supported.
+	// (Int) The number of cluster login nodes. Only configuration 1 is supported.
 	LoginCount pulumi.IntInput `pulumi:"loginCount"`
-	// Cluster login node specifications.
+	// (String) Cluster login node specifications.
 	LoginInstanceType pulumi.StringInput `pulumi:"loginInstanceType"`
-	// The number of control nodes.
+	// (Int) The number of control nodes.
 	ManagerCount pulumi.IntInput `pulumi:"managerCount"`
-	// The instance type of manager nodes.
+	// (String) The instance type of manager nodes.
 	ManagerInstanceType pulumi.StringInput `pulumi:"managerInstanceType"`
-	// The image tag of the operating system.
+	// (String) The image tag of the operating system.
 	OsTag pulumi.StringInput `pulumi:"osTag"`
 	// List of post-installation scripts.
 	PostInstallScripts GetClustersClusterPostInstallScriptArrayInput `pulumi:"postInstallScripts"`
-	// Mount the remote directory of the shared storage.
+	// (String) Mount the remote directory of the shared storage.
 	RemoteDirectory pulumi.StringInput `pulumi:"remoteDirectory"`
-	// The SccCluster ID used by the cluster. If the cluster is not an SCC model, it is empty.
+	// (String) The SccCluster ID used by the cluster. If the cluster is not an SCC model, it is empty.
 	SccClusterId pulumi.StringInput `pulumi:"sccClusterId"`
-	// Dispatch server type.
+	// (String) Dispatch server type.
 	SchedulerType pulumi.StringInput `pulumi:"schedulerType"`
-	// The ID of the security group.
+	// (String) The ID of the security group.
 	SecurityGroupId pulumi.StringInput `pulumi:"securityGroupId"`
-	// The status of the resource. Valid values:
+	// The status of the resource. Valid values: `creating`, `exception`, `initing`, `releasing`, `running`, `stopped`, `uninit`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The ID of the NAS instance. Currently, you cannot automatically create an Alibaba Cloud NAS instance.
+	// (String) The ID of the NAS instance. Currently, you cannot automatically create an Alibaba Cloud NAS instance.
 	VolumeId pulumi.StringInput `pulumi:"volumeId"`
-	// The mount target of the file system. Mount targets cannot be automatically created for NAS file systems.
+	// (String) The mount target of the file system. Mount targets cannot be automatically created for NAS file systems.
 	VolumeMountpoint pulumi.StringInput `pulumi:"volumeMountpoint"`
-	// The type of the protocol that is used by the file system.
+	// (String) The type of the protocol that is used by the file system.
 	VolumeProtocol pulumi.StringInput `pulumi:"volumeProtocol"`
-	// The type of the network shared storage. Valid value: NAS.
+	// (String) The type of the network shared storage. Valid value: `NAS`.
 	VolumeType pulumi.StringInput `pulumi:"volumeType"`
-	// The ID of the VPC network.
+	// (String) The ID of the VPC network.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
-	// The vswitch id.
+	// (String) The vswitch id.
 	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
-	// The available zone ID.
+	// (String) The available zone ID.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
 }
 
@@ -3859,7 +3859,7 @@ func (o GetClustersClusterOutput) ToGetClustersClusterOutputWithContext(ctx cont
 	return o
 }
 
-// The server type of the account.
+// (String) The server type of the account.
 func (o GetClustersClusterOutput) AccountType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.AccountType }).(pulumi.StringOutput)
 }
@@ -3869,37 +3869,37 @@ func (o GetClustersClusterOutput) Applications() GetClustersClusterApplicationAr
 	return o.ApplyT(func(v GetClustersCluster) []GetClustersClusterApplication { return v.Applications }).(GetClustersClusterApplicationArrayOutput)
 }
 
-// The version number of the client used by the cluster.
+// (String) The version number of the client used by the cluster.
 func (o GetClustersClusterOutput) ClientVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.ClientVersion }).(pulumi.StringOutput)
 }
 
-// The id of E-HPC Cluster.
+// (String) The id of E-HPC Cluster.
 func (o GetClustersClusterOutput) ClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.ClusterId }).(pulumi.StringOutput)
 }
 
-// The name of E-HPC cluster.
+// (String) The name of E-HPC cluster.
 func (o GetClustersClusterOutput) ClusterName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.ClusterName }).(pulumi.StringOutput)
 }
 
-// The number of compute nodes in the cluster.
+// (Int) The number of compute nodes in the cluster.
 func (o GetClustersClusterOutput) ComputeCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetClustersCluster) int { return v.ComputeCount }).(pulumi.IntOutput)
 }
 
-// Cluster compute node specifications.
+// (String) Cluster compute node specifications.
 func (o GetClustersClusterOutput) ComputeInstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.ComputeInstanceType }).(pulumi.StringOutput)
 }
 
-// The creation time of the resource.
+// (String) The creation time of the resource.
 func (o GetClustersClusterOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// Cluster deployment mode. Possible values:
+// (String) Cluster deployment mode. Possible values:
 // - Standard: separate deployment of account nodes, scheduling nodes, login nodes, and compute nodes.
 // - Advanced:HA mode deployment.
 // - Simple: the account node and the scheduling node are deployed on one node, and the login node and the compute node are deployed separately.
@@ -3909,52 +3909,52 @@ func (o GetClustersClusterOutput) DeployMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.DeployMode }).(pulumi.StringOutput)
 }
 
-// The description of E-HPC cluster.
+// (String) The description of E-HPC cluster.
 func (o GetClustersClusterOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// Whether to turn on high availability. > If high availability is enabled, each control role in the cluster will use two primary and secondary instances.
+// (Bool) Whether to turn on high availability. > If high availability is enabled, each control role in the cluster will use two primary and secondary instances.
 func (o GetClustersClusterOutput) HaEnable() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetClustersCluster) bool { return v.HaEnable }).(pulumi.BoolOutput)
 }
 
-// The ID of the Cluster.
+// (String) The ID of the Cluster.
 func (o GetClustersClusterOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the Image.
+// (String) The ID of the Image.
 func (o GetClustersClusterOutput) ImageId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.ImageId }).(pulumi.StringOutput)
 }
 
-// The type of the image.
+// (String) The type of the image.
 func (o GetClustersClusterOutput) ImageOwnerAlias() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.ImageOwnerAlias }).(pulumi.StringOutput)
 }
 
-// The number of cluster login nodes. Only configuration 1 is supported.
+// (Int) The number of cluster login nodes. Only configuration 1 is supported.
 func (o GetClustersClusterOutput) LoginCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetClustersCluster) int { return v.LoginCount }).(pulumi.IntOutput)
 }
 
-// Cluster login node specifications.
+// (String) Cluster login node specifications.
 func (o GetClustersClusterOutput) LoginInstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.LoginInstanceType }).(pulumi.StringOutput)
 }
 
-// The number of control nodes.
+// (Int) The number of control nodes.
 func (o GetClustersClusterOutput) ManagerCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetClustersCluster) int { return v.ManagerCount }).(pulumi.IntOutput)
 }
 
-// The instance type of manager nodes.
+// (String) The instance type of manager nodes.
 func (o GetClustersClusterOutput) ManagerInstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.ManagerInstanceType }).(pulumi.StringOutput)
 }
 
-// The image tag of the operating system.
+// (String) The image tag of the operating system.
 func (o GetClustersClusterOutput) OsTag() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.OsTag }).(pulumi.StringOutput)
 }
@@ -3964,62 +3964,62 @@ func (o GetClustersClusterOutput) PostInstallScripts() GetClustersClusterPostIns
 	return o.ApplyT(func(v GetClustersCluster) []GetClustersClusterPostInstallScript { return v.PostInstallScripts }).(GetClustersClusterPostInstallScriptArrayOutput)
 }
 
-// Mount the remote directory of the shared storage.
+// (String) Mount the remote directory of the shared storage.
 func (o GetClustersClusterOutput) RemoteDirectory() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.RemoteDirectory }).(pulumi.StringOutput)
 }
 
-// The SccCluster ID used by the cluster. If the cluster is not an SCC model, it is empty.
+// (String) The SccCluster ID used by the cluster. If the cluster is not an SCC model, it is empty.
 func (o GetClustersClusterOutput) SccClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.SccClusterId }).(pulumi.StringOutput)
 }
 
-// Dispatch server type.
+// (String) Dispatch server type.
 func (o GetClustersClusterOutput) SchedulerType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.SchedulerType }).(pulumi.StringOutput)
 }
 
-// The ID of the security group.
+// (String) The ID of the security group.
 func (o GetClustersClusterOutput) SecurityGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.SecurityGroupId }).(pulumi.StringOutput)
 }
 
-// The status of the resource. Valid values:
+// The status of the resource. Valid values: `creating`, `exception`, `initing`, `releasing`, `running`, `stopped`, `uninit`.
 func (o GetClustersClusterOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The ID of the NAS instance. Currently, you cannot automatically create an Alibaba Cloud NAS instance.
+// (String) The ID of the NAS instance. Currently, you cannot automatically create an Alibaba Cloud NAS instance.
 func (o GetClustersClusterOutput) VolumeId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.VolumeId }).(pulumi.StringOutput)
 }
 
-// The mount target of the file system. Mount targets cannot be automatically created for NAS file systems.
+// (String) The mount target of the file system. Mount targets cannot be automatically created for NAS file systems.
 func (o GetClustersClusterOutput) VolumeMountpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.VolumeMountpoint }).(pulumi.StringOutput)
 }
 
-// The type of the protocol that is used by the file system.
+// (String) The type of the protocol that is used by the file system.
 func (o GetClustersClusterOutput) VolumeProtocol() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.VolumeProtocol }).(pulumi.StringOutput)
 }
 
-// The type of the network shared storage. Valid value: NAS.
+// (String) The type of the network shared storage. Valid value: `NAS`.
 func (o GetClustersClusterOutput) VolumeType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.VolumeType }).(pulumi.StringOutput)
 }
 
-// The ID of the VPC network.
+// (String) The ID of the VPC network.
 func (o GetClustersClusterOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.VpcId }).(pulumi.StringOutput)
 }
 
-// The vswitch id.
+// (String) The vswitch id.
 func (o GetClustersClusterOutput) VswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.VswitchId }).(pulumi.StringOutput)
 }
 
-// The available zone ID.
+// (String) The available zone ID.
 func (o GetClustersClusterOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.ZoneId }).(pulumi.StringOutput)
 }
@@ -4045,7 +4045,7 @@ func (o GetClustersClusterArrayOutput) Index(i pulumi.IntInput) GetClustersClust
 }
 
 type GetClustersClusterApplication struct {
-	// Application Tags.
+	// (String) Application Tags.
 	Tag string `pulumi:"tag"`
 }
 
@@ -4061,7 +4061,7 @@ type GetClustersClusterApplicationInput interface {
 }
 
 type GetClustersClusterApplicationArgs struct {
-	// Application Tags.
+	// (String) Application Tags.
 	Tag pulumi.StringInput `pulumi:"tag"`
 }
 
@@ -4116,7 +4116,7 @@ func (o GetClustersClusterApplicationOutput) ToGetClustersClusterApplicationOutp
 	return o
 }
 
-// Application Tags.
+// (String) Application Tags.
 func (o GetClustersClusterApplicationOutput) Tag() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersClusterApplication) string { return v.Tag }).(pulumi.StringOutput)
 }
@@ -4142,9 +4142,9 @@ func (o GetClustersClusterApplicationArrayOutput) Index(i pulumi.IntInput) GetCl
 }
 
 type GetClustersClusterPostInstallScript struct {
-	// The parameters of the script.
+	// (String) The parameters of the script.
 	Args string `pulumi:"args"`
-	// The download path of the script.
+	// (String) The download path of the script.
 	Url string `pulumi:"url"`
 }
 
@@ -4160,9 +4160,9 @@ type GetClustersClusterPostInstallScriptInput interface {
 }
 
 type GetClustersClusterPostInstallScriptArgs struct {
-	// The parameters of the script.
+	// (String) The parameters of the script.
 	Args pulumi.StringInput `pulumi:"args"`
-	// The download path of the script.
+	// (String) The download path of the script.
 	Url pulumi.StringInput `pulumi:"url"`
 }
 
@@ -4217,12 +4217,12 @@ func (o GetClustersClusterPostInstallScriptOutput) ToGetClustersClusterPostInsta
 	return o
 }
 
-// The parameters of the script.
+// (String) The parameters of the script.
 func (o GetClustersClusterPostInstallScriptOutput) Args() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersClusterPostInstallScript) string { return v.Args }).(pulumi.StringOutput)
 }
 
-// The download path of the script.
+// (String) The download path of the script.
 func (o GetClustersClusterPostInstallScriptOutput) Url() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersClusterPostInstallScript) string { return v.Url }).(pulumi.StringOutput)
 }
@@ -4248,43 +4248,43 @@ func (o GetClustersClusterPostInstallScriptArrayOutput) Index(i pulumi.IntInput)
 }
 
 type GetJobTemplatesTemplate struct {
-	// Queue Jobs, Is of the Form: 1-10:2.
+	// (String) Queue Jobs, Is of the Form: 1-10:2.
 	ArrayRequest string `pulumi:"arrayRequest"`
-	// Job Maximum Run Time.
+	// (String) Job Maximum Run Time.
 	ClockTime string `pulumi:"clockTime"`
-	// Job Commands.
+	// (String) Job Commands.
 	CommandLine string `pulumi:"commandLine"`
-	// A Single Compute Node Using the GPU Number.Possible Values: 1~20000.
+	// (Int) A Single Compute Node Using the GPU Number.Possible Values: 1~20000.
 	Gpu int `pulumi:"gpu"`
-	// The ID of the Job Template.
+	// (String) The ID of the Job Template.
 	Id string `pulumi:"id"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	JobTemplateId string `pulumi:"jobTemplateId"`
-	// A Job Template Name.
+	// (String) A Job Template Name.
 	JobTemplateName string `pulumi:"jobTemplateName"`
-	// A Single Compute Node Maximum Memory.
+	// (String) A Single Compute Node Maximum Memory.
 	Mem string `pulumi:"mem"`
-	// Submit a Task Is Required for Computing the Number of Data Nodes to Be. Possible Values: 1~5000 .
+	// (Int) Submit a Task Is Required for Computing the Number of Data Nodes to Be. Possible Values: 1~5000 .
 	Node int `pulumi:"node"`
-	// Job Commands the Directory.
+	// (String) Job Commands the Directory.
 	PackagePath string `pulumi:"packagePath"`
-	// The Job Priority.Possible Values: 0~9.
+	// (Int) The Job Priority.Possible Values: 0~9.
 	Priority int `pulumi:"priority"`
-	// The Job Queue.
+	// (String) The Job Queue.
 	Queue string `pulumi:"queue"`
-	// If the Job Is Support for the Re-Run.
+	// (Bool) If the Job Is Support for the Re-Run.
 	ReRunable bool `pulumi:"reRunable"`
-	// The name of the user who performed the job.
+	// (String) The name of the user who performed the job.
 	RunasUser string `pulumi:"runasUser"`
-	// Error Output Path.
+	// (String) Error Output Path.
 	StderrRedirectPath string `pulumi:"stderrRedirectPath"`
-	// Standard Output Path and.
+	// (String) Standard Output Path and.
 	StdoutRedirectPath string `pulumi:"stdoutRedirectPath"`
-	// A Single Compute Node Required Number of Tasks. Possible Values: 1~20000 .
+	// (Int) A Single Compute Node Required Number of Tasks. Possible Values: 1~20000 .
 	Task int `pulumi:"task"`
-	// A Single Task and the Number of Required Threads.Possible Values: 1~20000.
+	// (Int) A Single Task and the Number of Required Threads.Possible Values: 1~20000.
 	Thread int `pulumi:"thread"`
-	// The Job of the Environment Variable.
+	// (String) The Job of the Environment Variable.
 	Variables string `pulumi:"variables"`
 }
 
@@ -4300,43 +4300,43 @@ type GetJobTemplatesTemplateInput interface {
 }
 
 type GetJobTemplatesTemplateArgs struct {
-	// Queue Jobs, Is of the Form: 1-10:2.
+	// (String) Queue Jobs, Is of the Form: 1-10:2.
 	ArrayRequest pulumi.StringInput `pulumi:"arrayRequest"`
-	// Job Maximum Run Time.
+	// (String) Job Maximum Run Time.
 	ClockTime pulumi.StringInput `pulumi:"clockTime"`
-	// Job Commands.
+	// (String) Job Commands.
 	CommandLine pulumi.StringInput `pulumi:"commandLine"`
-	// A Single Compute Node Using the GPU Number.Possible Values: 1~20000.
+	// (Int) A Single Compute Node Using the GPU Number.Possible Values: 1~20000.
 	Gpu pulumi.IntInput `pulumi:"gpu"`
-	// The ID of the Job Template.
+	// (String) The ID of the Job Template.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	JobTemplateId pulumi.StringInput `pulumi:"jobTemplateId"`
-	// A Job Template Name.
+	// (String) A Job Template Name.
 	JobTemplateName pulumi.StringInput `pulumi:"jobTemplateName"`
-	// A Single Compute Node Maximum Memory.
+	// (String) A Single Compute Node Maximum Memory.
 	Mem pulumi.StringInput `pulumi:"mem"`
-	// Submit a Task Is Required for Computing the Number of Data Nodes to Be. Possible Values: 1~5000 .
+	// (Int) Submit a Task Is Required for Computing the Number of Data Nodes to Be. Possible Values: 1~5000 .
 	Node pulumi.IntInput `pulumi:"node"`
-	// Job Commands the Directory.
+	// (String) Job Commands the Directory.
 	PackagePath pulumi.StringInput `pulumi:"packagePath"`
-	// The Job Priority.Possible Values: 0~9.
+	// (Int) The Job Priority.Possible Values: 0~9.
 	Priority pulumi.IntInput `pulumi:"priority"`
-	// The Job Queue.
+	// (String) The Job Queue.
 	Queue pulumi.StringInput `pulumi:"queue"`
-	// If the Job Is Support for the Re-Run.
+	// (Bool) If the Job Is Support for the Re-Run.
 	ReRunable pulumi.BoolInput `pulumi:"reRunable"`
-	// The name of the user who performed the job.
+	// (String) The name of the user who performed the job.
 	RunasUser pulumi.StringInput `pulumi:"runasUser"`
-	// Error Output Path.
+	// (String) Error Output Path.
 	StderrRedirectPath pulumi.StringInput `pulumi:"stderrRedirectPath"`
-	// Standard Output Path and.
+	// (String) Standard Output Path and.
 	StdoutRedirectPath pulumi.StringInput `pulumi:"stdoutRedirectPath"`
-	// A Single Compute Node Required Number of Tasks. Possible Values: 1~20000 .
+	// (Int) A Single Compute Node Required Number of Tasks. Possible Values: 1~20000 .
 	Task pulumi.IntInput `pulumi:"task"`
-	// A Single Task and the Number of Required Threads.Possible Values: 1~20000.
+	// (Int) A Single Task and the Number of Required Threads.Possible Values: 1~20000.
 	Thread pulumi.IntInput `pulumi:"thread"`
-	// The Job of the Environment Variable.
+	// (String) The Job of the Environment Variable.
 	Variables pulumi.StringInput `pulumi:"variables"`
 }
 
@@ -4391,97 +4391,97 @@ func (o GetJobTemplatesTemplateOutput) ToGetJobTemplatesTemplateOutputWithContex
 	return o
 }
 
-// Queue Jobs, Is of the Form: 1-10:2.
+// (String) Queue Jobs, Is of the Form: 1-10:2.
 func (o GetJobTemplatesTemplateOutput) ArrayRequest() pulumi.StringOutput {
 	return o.ApplyT(func(v GetJobTemplatesTemplate) string { return v.ArrayRequest }).(pulumi.StringOutput)
 }
 
-// Job Maximum Run Time.
+// (String) Job Maximum Run Time.
 func (o GetJobTemplatesTemplateOutput) ClockTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetJobTemplatesTemplate) string { return v.ClockTime }).(pulumi.StringOutput)
 }
 
-// Job Commands.
+// (String) Job Commands.
 func (o GetJobTemplatesTemplateOutput) CommandLine() pulumi.StringOutput {
 	return o.ApplyT(func(v GetJobTemplatesTemplate) string { return v.CommandLine }).(pulumi.StringOutput)
 }
 
-// A Single Compute Node Using the GPU Number.Possible Values: 1~20000.
+// (Int) A Single Compute Node Using the GPU Number.Possible Values: 1~20000.
 func (o GetJobTemplatesTemplateOutput) Gpu() pulumi.IntOutput {
 	return o.ApplyT(func(v GetJobTemplatesTemplate) int { return v.Gpu }).(pulumi.IntOutput)
 }
 
-// The ID of the Job Template.
+// (String) The ID of the Job Template.
 func (o GetJobTemplatesTemplateOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetJobTemplatesTemplate) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The first ID of the resource.
+// (String) The first ID of the resource.
 func (o GetJobTemplatesTemplateOutput) JobTemplateId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetJobTemplatesTemplate) string { return v.JobTemplateId }).(pulumi.StringOutput)
 }
 
-// A Job Template Name.
+// (String) A Job Template Name.
 func (o GetJobTemplatesTemplateOutput) JobTemplateName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetJobTemplatesTemplate) string { return v.JobTemplateName }).(pulumi.StringOutput)
 }
 
-// A Single Compute Node Maximum Memory.
+// (String) A Single Compute Node Maximum Memory.
 func (o GetJobTemplatesTemplateOutput) Mem() pulumi.StringOutput {
 	return o.ApplyT(func(v GetJobTemplatesTemplate) string { return v.Mem }).(pulumi.StringOutput)
 }
 
-// Submit a Task Is Required for Computing the Number of Data Nodes to Be. Possible Values: 1~5000 .
+// (Int) Submit a Task Is Required for Computing the Number of Data Nodes to Be. Possible Values: 1~5000 .
 func (o GetJobTemplatesTemplateOutput) Node() pulumi.IntOutput {
 	return o.ApplyT(func(v GetJobTemplatesTemplate) int { return v.Node }).(pulumi.IntOutput)
 }
 
-// Job Commands the Directory.
+// (String) Job Commands the Directory.
 func (o GetJobTemplatesTemplateOutput) PackagePath() pulumi.StringOutput {
 	return o.ApplyT(func(v GetJobTemplatesTemplate) string { return v.PackagePath }).(pulumi.StringOutput)
 }
 
-// The Job Priority.Possible Values: 0~9.
+// (Int) The Job Priority.Possible Values: 0~9.
 func (o GetJobTemplatesTemplateOutput) Priority() pulumi.IntOutput {
 	return o.ApplyT(func(v GetJobTemplatesTemplate) int { return v.Priority }).(pulumi.IntOutput)
 }
 
-// The Job Queue.
+// (String) The Job Queue.
 func (o GetJobTemplatesTemplateOutput) Queue() pulumi.StringOutput {
 	return o.ApplyT(func(v GetJobTemplatesTemplate) string { return v.Queue }).(pulumi.StringOutput)
 }
 
-// If the Job Is Support for the Re-Run.
+// (Bool) If the Job Is Support for the Re-Run.
 func (o GetJobTemplatesTemplateOutput) ReRunable() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetJobTemplatesTemplate) bool { return v.ReRunable }).(pulumi.BoolOutput)
 }
 
-// The name of the user who performed the job.
+// (String) The name of the user who performed the job.
 func (o GetJobTemplatesTemplateOutput) RunasUser() pulumi.StringOutput {
 	return o.ApplyT(func(v GetJobTemplatesTemplate) string { return v.RunasUser }).(pulumi.StringOutput)
 }
 
-// Error Output Path.
+// (String) Error Output Path.
 func (o GetJobTemplatesTemplateOutput) StderrRedirectPath() pulumi.StringOutput {
 	return o.ApplyT(func(v GetJobTemplatesTemplate) string { return v.StderrRedirectPath }).(pulumi.StringOutput)
 }
 
-// Standard Output Path and.
+// (String) Standard Output Path and.
 func (o GetJobTemplatesTemplateOutput) StdoutRedirectPath() pulumi.StringOutput {
 	return o.ApplyT(func(v GetJobTemplatesTemplate) string { return v.StdoutRedirectPath }).(pulumi.StringOutput)
 }
 
-// A Single Compute Node Required Number of Tasks. Possible Values: 1~20000 .
+// (Int) A Single Compute Node Required Number of Tasks. Possible Values: 1~20000 .
 func (o GetJobTemplatesTemplateOutput) Task() pulumi.IntOutput {
 	return o.ApplyT(func(v GetJobTemplatesTemplate) int { return v.Task }).(pulumi.IntOutput)
 }
 
-// A Single Task and the Number of Required Threads.Possible Values: 1~20000.
+// (Int) A Single Task and the Number of Required Threads.Possible Values: 1~20000.
 func (o GetJobTemplatesTemplateOutput) Thread() pulumi.IntOutput {
 	return o.ApplyT(func(v GetJobTemplatesTemplate) int { return v.Thread }).(pulumi.IntOutput)
 }
 
-// The Job of the Environment Variable.
+// (String) The Job of the Environment Variable.
 func (o GetJobTemplatesTemplateOutput) Variables() pulumi.StringOutput {
 	return o.ApplyT(func(v GetJobTemplatesTemplate) string { return v.Variables }).(pulumi.StringOutput)
 }
@@ -4509,15 +4509,15 @@ func (o GetJobTemplatesTemplateArrayOutput) Index(i pulumi.IntInput) GetJobTempl
 type GetUsersUser struct {
 	// The cluster ID.
 	ClusterId string `pulumi:"clusterId"`
-	// The name of the permission group.
+	// (String) The name of the permission group.
 	Group string `pulumi:"group"`
-	// The permission group ID.
+	// (String) The permission group ID.
 	GroupId string `pulumi:"groupId"`
-	// The ID of the User.
+	// (String) The ID of the User.
 	Id string `pulumi:"id"`
-	// The user ID.
+	// (String) The user ID.
 	UserId string `pulumi:"userId"`
-	// The username.
+	// (String) The username.
 	UserName string `pulumi:"userName"`
 }
 
@@ -4535,15 +4535,15 @@ type GetUsersUserInput interface {
 type GetUsersUserArgs struct {
 	// The cluster ID.
 	ClusterId pulumi.StringInput `pulumi:"clusterId"`
-	// The name of the permission group.
+	// (String) The name of the permission group.
 	Group pulumi.StringInput `pulumi:"group"`
-	// The permission group ID.
+	// (String) The permission group ID.
 	GroupId pulumi.StringInput `pulumi:"groupId"`
-	// The ID of the User.
+	// (String) The ID of the User.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The user ID.
+	// (String) The user ID.
 	UserId pulumi.StringInput `pulumi:"userId"`
-	// The username.
+	// (String) The username.
 	UserName pulumi.StringInput `pulumi:"userName"`
 }
 
@@ -4603,27 +4603,27 @@ func (o GetUsersUserOutput) ClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUsersUser) string { return v.ClusterId }).(pulumi.StringOutput)
 }
 
-// The name of the permission group.
+// (String) The name of the permission group.
 func (o GetUsersUserOutput) Group() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUsersUser) string { return v.Group }).(pulumi.StringOutput)
 }
 
-// The permission group ID.
+// (String) The permission group ID.
 func (o GetUsersUserOutput) GroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUsersUser) string { return v.GroupId }).(pulumi.StringOutput)
 }
 
-// The ID of the User.
+// (String) The ID of the User.
 func (o GetUsersUserOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUsersUser) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The user ID.
+// (String) The user ID.
 func (o GetUsersUserOutput) UserId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUsersUser) string { return v.UserId }).(pulumi.StringOutput)
 }
 
-// The username.
+// (String) The username.
 func (o GetUsersUserOutput) UserName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUsersUser) string { return v.UserName }).(pulumi.StringOutput)
 }

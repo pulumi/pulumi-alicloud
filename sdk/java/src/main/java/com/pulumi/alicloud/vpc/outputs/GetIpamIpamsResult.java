@@ -21,39 +21,39 @@ public final class GetIpamIpamsResult {
      */
     private String id;
     /**
-     * @return A list of Ipam IDs.
+     * @return (List) A list of Ipam IDs.
      * 
      */
     private List<String> ids;
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     private @Nullable String ipamId;
     /**
-     * @return The name of the resource.
+     * @return (String) The name of the resource.
      * 
      */
     private @Nullable String ipamName;
     /**
-     * @return A list of Ipam Entries. Each element contains the following attributes:
+     * @return A list of Ipam Entries.
      * 
      */
     private List<GetIpamIpamsIpam> ipams;
     private @Nullable String nameRegex;
     /**
-     * @return A list of name of Ipams.
+     * @return (List) A list of name of Ipams.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The ID of the resource group.
+     * @return (String) The ID of the resource group.
      * 
      */
     private @Nullable String resourceGroupId;
     /**
-     * @return The tag of the resource.
+     * @return (Map) The tag of the resource.
      * 
      */
     private @Nullable Map<String,String> tags;
@@ -67,28 +67,28 @@ public final class GetIpamIpamsResult {
         return this.id;
     }
     /**
-     * @return A list of Ipam IDs.
+     * @return (List) A list of Ipam IDs.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public Optional<String> ipamId() {
         return Optional.ofNullable(this.ipamId);
     }
     /**
-     * @return The name of the resource.
+     * @return (String) The name of the resource.
      * 
      */
     public Optional<String> ipamName() {
         return Optional.ofNullable(this.ipamName);
     }
     /**
-     * @return A list of Ipam Entries. Each element contains the following attributes:
+     * @return A list of Ipam Entries.
      * 
      */
     public List<GetIpamIpamsIpam> ipams() {
@@ -98,7 +98,7 @@ public final class GetIpamIpamsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of name of Ipams.
+     * @return (List) A list of name of Ipams.
      * 
      */
     public List<String> names() {
@@ -108,14 +108,14 @@ public final class GetIpamIpamsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The ID of the resource group.
+     * @return (String) The ID of the resource group.
      * 
      */
     public Optional<String> resourceGroupId() {
         return Optional.ofNullable(this.resourceGroupId);
     }
     /**
-     * @return The tag of the resource.
+     * @return (Map) The tag of the resource.
      * 
      */
     public Map<String,String> tags() {

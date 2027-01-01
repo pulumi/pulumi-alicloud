@@ -18,11 +18,11 @@ namespace Pulumi.AliCloud.CloudFirewall.Outputs
         /// </summary>
         public readonly string CenId;
         /// <summary>
-        /// Intercommunication type, value: `Expressconnect`: Express Channel `Cen`: Cloud Enterprise Network
+        /// (String) Intercommunication type, value: `Expressconnect`: Express Channel `Cen`: Cloud Enterprise Network
         /// </summary>
         public readonly string ConnectType;
         /// <summary>
-        /// The ID of the CEN instance.
+        /// (String) The ID of the CEN instance.
         /// </summary>
         public readonly string Id;
         /// <summary>

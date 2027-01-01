@@ -13,158 +13,166 @@ import java.util.Objects;
 @CustomType
 public final class GetHanaInstancesInstance {
     /**
-     * @return The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault.
+     * @return (String) The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault.
      * 
      */
     private String alertSetting;
     /**
-     * @return The ID of the SAP HANA instance.
+     * @return (String) The ID of the SAP HANA instance.
      * 
      */
     private String hanaInstanceId;
     /**
-     * @return The name of the SAP HANA instance.
+     * @return (String) The name of the SAP HANA instance.
      * 
      */
     private String hanaName;
     /**
-     * @return The private or internal IP address of the host where the primary node of the SAP HANA instance resides.
+     * @return (String) The private or internal IP address of the host where the primary node of the SAP HANA instance resides.
      * 
      */
     private String host;
     /**
-     * @return The ID of the Hana Instance. The value formats as `&lt;vault_id&gt;:&lt;hana_instance_id&gt;`.
+     * @return (String) The ID of the Hana Instance. The value formats as `&lt;vault_id&gt;:&lt;hana_instance_id&gt;`.
      * 
      */
     private String id;
     /**
-     * @return The instance number of the SAP HANA system.
+     * @return (Int) The instance number of the SAP HANA system.
      * 
      */
     private Integer instanceNumber;
     /**
-     * @return The ID of the resource group.
+     * @return (String) The ID of the resource group.
      * 
      */
     private String resourceGroupId;
     /**
-     * @return The status of the SAP HANA instance.
+     * @return The status of the SAP HANA instance. Valid values:
+     * - `INITIALIZING`: The instance is being initialized.
+     * - `INITIALIZED`: The instance is registered.
+     * - `INVALID_HANA_NODE`: The instance is invalid.
+     * - `INITIALIZE_FAILED`: The client fails to be installed on the instance.
      * 
      */
     private String status;
     /**
-     * @return The status information.
+     * @return (String) The status information.
      * 
      */
     private String statusMessage;
     /**
-     * @return Indicates whether the SAP HANA instance is connected over Secure Sockets Layer (SSL).
+     * @return (Bool) Indicates whether the SAP HANA instance is connected over Secure Sockets Layer (SSL).
      * 
      */
     private Boolean useSsl;
     /**
-     * @return The username of the SYSTEMDB database.
+     * @return (String) The username of the SYSTEMDB database.
      * 
      */
     private String userName;
     /**
-     * @return Indicates whether the SSL certificate of the SAP HANA instance is verified.
+     * @return (Bool) Indicates whether the SSL certificate of the SAP HANA instance is verified.
      * 
      */
     private Boolean validateCertificate;
     /**
-     * @return The ID of the backup vault.
+     * @return The id of the vault.
      * 
      */
     private String vaultId;
 
     private GetHanaInstancesInstance() {}
     /**
-     * @return The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault.
+     * @return (String) The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault.
      * 
      */
     public String alertSetting() {
         return this.alertSetting;
     }
     /**
-     * @return The ID of the SAP HANA instance.
+     * @return (String) The ID of the SAP HANA instance.
      * 
      */
     public String hanaInstanceId() {
         return this.hanaInstanceId;
     }
     /**
-     * @return The name of the SAP HANA instance.
+     * @return (String) The name of the SAP HANA instance.
      * 
      */
     public String hanaName() {
         return this.hanaName;
     }
     /**
-     * @return The private or internal IP address of the host where the primary node of the SAP HANA instance resides.
+     * @return (String) The private or internal IP address of the host where the primary node of the SAP HANA instance resides.
      * 
      */
     public String host() {
         return this.host;
     }
     /**
-     * @return The ID of the Hana Instance. The value formats as `&lt;vault_id&gt;:&lt;hana_instance_id&gt;`.
+     * @return (String) The ID of the Hana Instance. The value formats as `&lt;vault_id&gt;:&lt;hana_instance_id&gt;`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The instance number of the SAP HANA system.
+     * @return (Int) The instance number of the SAP HANA system.
      * 
      */
     public Integer instanceNumber() {
         return this.instanceNumber;
     }
     /**
-     * @return The ID of the resource group.
+     * @return (String) The ID of the resource group.
      * 
      */
     public String resourceGroupId() {
         return this.resourceGroupId;
     }
     /**
-     * @return The status of the SAP HANA instance.
+     * @return The status of the SAP HANA instance. Valid values:
+     * - `INITIALIZING`: The instance is being initialized.
+     * - `INITIALIZED`: The instance is registered.
+     * - `INVALID_HANA_NODE`: The instance is invalid.
+     * - `INITIALIZE_FAILED`: The client fails to be installed on the instance.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The status information.
+     * @return (String) The status information.
      * 
      */
     public String statusMessage() {
         return this.statusMessage;
     }
     /**
-     * @return Indicates whether the SAP HANA instance is connected over Secure Sockets Layer (SSL).
+     * @return (Bool) Indicates whether the SAP HANA instance is connected over Secure Sockets Layer (SSL).
      * 
      */
     public Boolean useSsl() {
         return this.useSsl;
     }
     /**
-     * @return The username of the SYSTEMDB database.
+     * @return (String) The username of the SYSTEMDB database.
      * 
      */
     public String userName() {
         return this.userName;
     }
     /**
-     * @return Indicates whether the SSL certificate of the SAP HANA instance is verified.
+     * @return (Bool) Indicates whether the SSL certificate of the SAP HANA instance is verified.
      * 
      */
     public Boolean validateCertificate() {
         return this.validateCertificate;
     }
     /**
-     * @return The ID of the backup vault.
+     * @return The id of the vault.
      * 
      */
     public String vaultId() {

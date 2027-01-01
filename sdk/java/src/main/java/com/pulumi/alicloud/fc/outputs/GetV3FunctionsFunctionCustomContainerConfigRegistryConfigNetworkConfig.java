@@ -11,38 +11,38 @@ import java.util.Objects;
 @CustomType
 public final class GetV3FunctionsFunctionCustomContainerConfigRegistryConfigNetworkConfig {
     /**
-     * @return Security group ID.
+     * @return (String) Security group ID.
      * 
      */
     private String securityGroupId;
     /**
-     * @return VPC network ID.
+     * @return (String) VPC network ID.
      * 
      */
     private String vpcId;
     /**
-     * @return The ID of the vSwitch that can connect to the image registry.
+     * @return (String) The ID of the vSwitch that can connect to the image registry.
      * 
      */
     private String vswitchId;
 
     private GetV3FunctionsFunctionCustomContainerConfigRegistryConfigNetworkConfig() {}
     /**
-     * @return Security group ID.
+     * @return (String) Security group ID.
      * 
      */
     public String securityGroupId() {
         return this.securityGroupId;
     }
     /**
-     * @return VPC network ID.
+     * @return (String) VPC network ID.
      * 
      */
     public String vpcId() {
         return this.vpcId;
     }
     /**
-     * @return The ID of the vSwitch that can connect to the image registry.
+     * @return (String) The ID of the vSwitch that can connect to the image registry.
      * 
      */
     public String vswitchId() {

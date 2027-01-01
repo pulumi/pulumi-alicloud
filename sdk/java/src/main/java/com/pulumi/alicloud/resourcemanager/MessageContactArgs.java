@@ -19,7 +19,7 @@ public final class MessageContactArgs extends com.pulumi.resources.ResourceArgs 
 
     /**
      * The email address of the contact.
-     * After you specify an email address, you need to call SendEmailVerificationForMessageContact to send verification information to the email address. After the verification is passed, the email address takes effect.
+     * After you specify an email address, you need to call [SendEmailVerificationForMessageContact](https://www.alibabacloud.com/help/en/resource-management/resource-directory/developer-reference/api-resourcedirectorymaster-2022-04-19-sendemailverificationformessagecontact) to send verification information to the email address. After the verification is passed, the email address takes effect.
      * 
      */
     @Import(name="emailAddress", required=true)
@@ -27,7 +27,7 @@ public final class MessageContactArgs extends com.pulumi.resources.ResourceArgs 
 
     /**
      * @return The email address of the contact.
-     * After you specify an email address, you need to call SendEmailVerificationForMessageContact to send verification information to the email address. After the verification is passed, the email address takes effect.
+     * After you specify an email address, you need to call [SendEmailVerificationForMessageContact](https://www.alibabacloud.com/help/en/resource-management/resource-directory/developer-reference/api-resourcedirectorymaster-2022-04-19-sendemailverificationformessagecontact) to send verification information to the email address. After the verification is passed, the email address takes effect.
      * 
      */
     public Output<String> emailAddress() {
@@ -75,7 +75,7 @@ public final class MessageContactArgs extends com.pulumi.resources.ResourceArgs 
      * 
      * &gt; **NOTE:**  Only mobile phone numbers in the `86-` format in the Chinese mainland are supported.
      * 
-     * After you specify a mobile phone number, you need to call SendPhoneVerificationForMessageContact to send verification information to the mobile phone number. After the verification is passed, the mobile phone number takes effect.
+     * After you specify a mobile phone number, you need to call [SendPhoneVerificationForMessageContact](https://www.alibabacloud.com/help/en/resource-management/resource-directory/developer-reference/api-resourcedirectorymaster-2022-04-19-sendphoneverificationformessagecontact) to send verification information to the mobile phone number. After the verification is passed, the mobile phone number takes effect.
      * 
      */
     @Import(name="phoneNumber")
@@ -88,7 +88,7 @@ public final class MessageContactArgs extends com.pulumi.resources.ResourceArgs 
      * 
      * &gt; **NOTE:**  Only mobile phone numbers in the `86-` format in the Chinese mainland are supported.
      * 
-     * After you specify a mobile phone number, you need to call SendPhoneVerificationForMessageContact to send verification information to the mobile phone number. After the verification is passed, the mobile phone number takes effect.
+     * After you specify a mobile phone number, you need to call [SendPhoneVerificationForMessageContact](https://www.alibabacloud.com/help/en/resource-management/resource-directory/developer-reference/api-resourcedirectorymaster-2022-04-19-sendphoneverificationformessagecontact) to send verification information to the mobile phone number. After the verification is passed, the mobile phone number takes effect.
      * 
      */
     public Optional<Output<String>> phoneNumber() {
@@ -97,12 +97,11 @@ public final class MessageContactArgs extends com.pulumi.resources.ResourceArgs 
 
     /**
      * The job title of the contact.Valid values:
-     * - FinanceDirector
-     * - TechnicalDirector
-     * - MaintenanceDirector
-     * - CEO
-     * - ProjectDirector
-     * - Other
+     * - `TechnicalDirector`
+     * - `MaintenanceDirector`
+     * - `CEO`
+     * - `ProjectDirector`
+     * - `Other`
      * 
      */
     @Import(name="title", required=true)
@@ -110,12 +109,11 @@ public final class MessageContactArgs extends com.pulumi.resources.ResourceArgs 
 
     /**
      * @return The job title of the contact.Valid values:
-     * - FinanceDirector
-     * - TechnicalDirector
-     * - MaintenanceDirector
-     * - CEO
-     * - ProjectDirector
-     * - Other
+     * - `TechnicalDirector`
+     * - `MaintenanceDirector`
+     * - `CEO`
+     * - `ProjectDirector`
+     * - `Other`
      * 
      */
     public Output<String> title() {
@@ -152,7 +150,7 @@ public final class MessageContactArgs extends com.pulumi.resources.ResourceArgs 
 
         /**
          * @param emailAddress The email address of the contact.
-         * After you specify an email address, you need to call SendEmailVerificationForMessageContact to send verification information to the email address. After the verification is passed, the email address takes effect.
+         * After you specify an email address, you need to call [SendEmailVerificationForMessageContact](https://www.alibabacloud.com/help/en/resource-management/resource-directory/developer-reference/api-resourcedirectorymaster-2022-04-19-sendemailverificationformessagecontact) to send verification information to the email address. After the verification is passed, the email address takes effect.
          * 
          * @return builder
          * 
@@ -164,7 +162,7 @@ public final class MessageContactArgs extends com.pulumi.resources.ResourceArgs 
 
         /**
          * @param emailAddress The email address of the contact.
-         * After you specify an email address, you need to call SendEmailVerificationForMessageContact to send verification information to the email address. After the verification is passed, the email address takes effect.
+         * After you specify an email address, you need to call [SendEmailVerificationForMessageContact](https://www.alibabacloud.com/help/en/resource-management/resource-directory/developer-reference/api-resourcedirectorymaster-2022-04-19-sendemailverificationformessagecontact) to send verification information to the email address. After the verification is passed, the email address takes effect.
          * 
          * @return builder
          * 
@@ -236,7 +234,7 @@ public final class MessageContactArgs extends com.pulumi.resources.ResourceArgs 
          * 
          * &gt; **NOTE:**  Only mobile phone numbers in the `86-` format in the Chinese mainland are supported.
          * 
-         * After you specify a mobile phone number, you need to call SendPhoneVerificationForMessageContact to send verification information to the mobile phone number. After the verification is passed, the mobile phone number takes effect.
+         * After you specify a mobile phone number, you need to call [SendPhoneVerificationForMessageContact](https://www.alibabacloud.com/help/en/resource-management/resource-directory/developer-reference/api-resourcedirectorymaster-2022-04-19-sendphoneverificationformessagecontact) to send verification information to the mobile phone number. After the verification is passed, the mobile phone number takes effect.
          * 
          * @return builder
          * 
@@ -253,7 +251,7 @@ public final class MessageContactArgs extends com.pulumi.resources.ResourceArgs 
          * 
          * &gt; **NOTE:**  Only mobile phone numbers in the `86-` format in the Chinese mainland are supported.
          * 
-         * After you specify a mobile phone number, you need to call SendPhoneVerificationForMessageContact to send verification information to the mobile phone number. After the verification is passed, the mobile phone number takes effect.
+         * After you specify a mobile phone number, you need to call [SendPhoneVerificationForMessageContact](https://www.alibabacloud.com/help/en/resource-management/resource-directory/developer-reference/api-resourcedirectorymaster-2022-04-19-sendphoneverificationformessagecontact) to send verification information to the mobile phone number. After the verification is passed, the mobile phone number takes effect.
          * 
          * @return builder
          * 
@@ -264,12 +262,11 @@ public final class MessageContactArgs extends com.pulumi.resources.ResourceArgs 
 
         /**
          * @param title The job title of the contact.Valid values:
-         * - FinanceDirector
-         * - TechnicalDirector
-         * - MaintenanceDirector
-         * - CEO
-         * - ProjectDirector
-         * - Other
+         * - `TechnicalDirector`
+         * - `MaintenanceDirector`
+         * - `CEO`
+         * - `ProjectDirector`
+         * - `Other`
          * 
          * @return builder
          * 
@@ -281,12 +278,11 @@ public final class MessageContactArgs extends com.pulumi.resources.ResourceArgs 
 
         /**
          * @param title The job title of the contact.Valid values:
-         * - FinanceDirector
-         * - TechnicalDirector
-         * - MaintenanceDirector
-         * - CEO
-         * - ProjectDirector
-         * - Other
+         * - `TechnicalDirector`
+         * - `MaintenanceDirector`
+         * - `CEO`
+         * - `ProjectDirector`
+         * - `Other`
          * 
          * @return builder
          * 

@@ -15,8 +15,64 @@ else:
 from .. import _utilities
 
 __all__ = [
+    'ExternalApplicationTimeouts',
     'GetOidcProvidersProviderResult',
 ]
+
+@pulumi.output_type
+class ExternalApplicationTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 delete: Optional[_builtins.str] = None,
+                 read: Optional[_builtins.str] = None,
+                 update: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param _builtins.str delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+        :param _builtins.str update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if read is not None:
+            pulumi.set(__self__, "read", read)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def read(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+        """
+        return pulumi.get(self, "read")
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
+
 
 @pulumi.output_type
 class GetOidcProvidersProviderResult(dict):
@@ -32,16 +88,16 @@ class GetOidcProvidersProviderResult(dict):
                  oidc_provider_name: _builtins.str,
                  update_time: _builtins.str):
         """
-        :param _builtins.str arn: ARN of OIDC identity provider.
-        :param Sequence[_builtins.str] client_ids: Client ID.
-        :param _builtins.str create_time: Creation Time (UTC time).
-        :param _builtins.str description: Description of OIDC identity provider.
-        :param Sequence[_builtins.str] fingerprints: The authentication fingerprint of the HTTPS CA certificate.
-        :param _builtins.str id: The ID of the resource supplied above.
-        :param _builtins.int issuance_limit_time: The earliest time when an external IdP is allowed to issue an ID Token. If the iat field in the ID Token is greater than the current time, the request is rejected.Unit: hours. Value range: 1~168.
-        :param _builtins.str issuer_url: The issuer URL of the OIDC identity provider.
-        :param _builtins.str oidc_provider_name: The name of the OIDC identity provider.
-        :param _builtins.str update_time: Modification Time (UTC time).
+        :param _builtins.str arn: (String) ARN of OIDC identity provider.
+        :param Sequence[_builtins.str] client_ids: (Set) Client ID.
+        :param _builtins.str create_time: (String) Creation Time (UTC time).
+        :param _builtins.str description: (String) Description of OIDC identity provider.
+        :param Sequence[_builtins.str] fingerprints: (Set) The authentication fingerprint of the HTTPS CA certificate.
+        :param _builtins.str id: (String) The ID of the resource supplied above.
+        :param _builtins.int issuance_limit_time: (Int) The earliest time when an external IdP is allowed to issue an ID Token. If the iat field in the ID Token is greater than the current time, the request is rejected.Unit: hours. Value range: 1~168.
+        :param _builtins.str issuer_url: (String) The issuer URL of the OIDC identity provider.
+        :param _builtins.str oidc_provider_name: (String) The name of the OIDC identity provider.
+        :param _builtins.str update_time: (String) Modification Time (UTC time).
         """
         pulumi.set(__self__, "arn", arn)
         pulumi.set(__self__, "client_ids", client_ids)
@@ -58,7 +114,7 @@ class GetOidcProvidersProviderResult(dict):
     @pulumi.getter
     def arn(self) -> _builtins.str:
         """
-        ARN of OIDC identity provider.
+        (String) ARN of OIDC identity provider.
         """
         return pulumi.get(self, "arn")
 
@@ -66,7 +122,7 @@ class GetOidcProvidersProviderResult(dict):
     @pulumi.getter(name="clientIds")
     def client_ids(self) -> Sequence[_builtins.str]:
         """
-        Client ID.
+        (Set) Client ID.
         """
         return pulumi.get(self, "client_ids")
 
@@ -74,7 +130,7 @@ class GetOidcProvidersProviderResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        Creation Time (UTC time).
+        (String) Creation Time (UTC time).
         """
         return pulumi.get(self, "create_time")
 
@@ -82,7 +138,7 @@ class GetOidcProvidersProviderResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        Description of OIDC identity provider.
+        (String) Description of OIDC identity provider.
         """
         return pulumi.get(self, "description")
 
@@ -90,7 +146,7 @@ class GetOidcProvidersProviderResult(dict):
     @pulumi.getter
     def fingerprints(self) -> Sequence[_builtins.str]:
         """
-        The authentication fingerprint of the HTTPS CA certificate.
+        (Set) The authentication fingerprint of the HTTPS CA certificate.
         """
         return pulumi.get(self, "fingerprints")
 
@@ -98,7 +154,7 @@ class GetOidcProvidersProviderResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the resource supplied above.
+        (String) The ID of the resource supplied above.
         """
         return pulumi.get(self, "id")
 
@@ -106,7 +162,7 @@ class GetOidcProvidersProviderResult(dict):
     @pulumi.getter(name="issuanceLimitTime")
     def issuance_limit_time(self) -> _builtins.int:
         """
-        The earliest time when an external IdP is allowed to issue an ID Token. If the iat field in the ID Token is greater than the current time, the request is rejected.Unit: hours. Value range: 1~168.
+        (Int) The earliest time when an external IdP is allowed to issue an ID Token. If the iat field in the ID Token is greater than the current time, the request is rejected.Unit: hours. Value range: 1~168.
         """
         return pulumi.get(self, "issuance_limit_time")
 
@@ -114,7 +170,7 @@ class GetOidcProvidersProviderResult(dict):
     @pulumi.getter(name="issuerUrl")
     def issuer_url(self) -> _builtins.str:
         """
-        The issuer URL of the OIDC identity provider.
+        (String) The issuer URL of the OIDC identity provider.
         """
         return pulumi.get(self, "issuer_url")
 
@@ -122,7 +178,7 @@ class GetOidcProvidersProviderResult(dict):
     @pulumi.getter(name="oidcProviderName")
     def oidc_provider_name(self) -> _builtins.str:
         """
-        The name of the OIDC identity provider.
+        (String) The name of the OIDC identity provider.
         """
         return pulumi.get(self, "oidc_provider_name")
 
@@ -130,7 +186,7 @@ class GetOidcProvidersProviderResult(dict):
     @pulumi.getter(name="updateTime")
     def update_time(self) -> _builtins.str:
         """
-        Modification Time (UTC time).
+        (String) Modification Time (UTC time).
         """
         return pulumi.get(self, "update_time")
 

@@ -86,7 +86,7 @@ type Callback struct {
 	CallbackTypes pulumi.StringArrayOutput `pulumi:"callbackTypes"`
 	// The detection result will be called back to the url.
 	CallbackUrl pulumi.StringOutput `pulumi:"callbackUrl"`
-	// The creation time of the Callback.
+	// (String) The creation time of the Callback.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The encryption algorithm is used to verify that the callback request is sent by the Aliyun Green Service to your business service. Value: 0:SHA256,1: SM3.
 	CryptType pulumi.IntPtrOutput `pulumi:"cryptType"`
@@ -142,7 +142,7 @@ type callbackState struct {
 	CallbackTypes []string `pulumi:"callbackTypes"`
 	// The detection result will be called back to the url.
 	CallbackUrl *string `pulumi:"callbackUrl"`
-	// The creation time of the Callback.
+	// (String) The creation time of the Callback.
 	CreateTime *string `pulumi:"createTime"`
 	// The encryption algorithm is used to verify that the callback request is sent by the Aliyun Green Service to your business service. Value: 0:SHA256,1: SM3.
 	CryptType *int `pulumi:"cryptType"`
@@ -157,7 +157,7 @@ type CallbackState struct {
 	CallbackTypes pulumi.StringArrayInput
 	// The detection result will be called back to the url.
 	CallbackUrl pulumi.StringPtrInput
-	// The creation time of the Callback.
+	// (String) The creation time of the Callback.
 	CreateTime pulumi.StringPtrInput
 	// The encryption algorithm is used to verify that the callback request is sent by the Aliyun Green Service to your business service. Value: 0:SHA256,1: SM3.
 	CryptType pulumi.IntPtrInput
@@ -307,7 +307,7 @@ func (o CallbackOutput) CallbackUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v *Callback) pulumi.StringOutput { return v.CallbackUrl }).(pulumi.StringOutput)
 }
 
-// The creation time of the Callback.
+// (String) The creation time of the Callback.
 func (o CallbackOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Callback) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }

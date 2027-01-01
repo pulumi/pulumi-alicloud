@@ -11,50 +11,50 @@ import java.util.Objects;
 @CustomType
 public final class GetNestServiceInstancesServiceInstanceServiceServiceInfo {
     /**
-     * @return The image of the service.
+     * @return (String) The image of the service.
      * 
      */
     private String image;
     /**
-     * @return The locale of the service.
+     * @return (String) The locale of the service.
      * 
      */
     private String locale;
     /**
-     * @return The name of the service.
+     * @return (String) The name of the service.
      * 
      */
     private String name;
     /**
-     * @return The short description of the service.
+     * @return (String) The short description of the service.
      * 
      */
     private String shortDescription;
 
     private GetNestServiceInstancesServiceInstanceServiceServiceInfo() {}
     /**
-     * @return The image of the service.
+     * @return (String) The image of the service.
      * 
      */
     public String image() {
         return this.image;
     }
     /**
-     * @return The locale of the service.
+     * @return (String) The locale of the service.
      * 
      */
     public String locale() {
         return this.locale;
     }
     /**
-     * @return The name of the service.
+     * @return (String) The name of the service.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return The short description of the service.
+     * @return (String) The short description of the service.
      * 
      */
     public String shortDescription() {

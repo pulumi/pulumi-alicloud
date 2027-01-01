@@ -13,7 +13,7 @@ namespace Pulumi.AliCloud.FC.Inputs
     public sealed class V3FunctionCustomContainerConfigAccelerationInfoArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Image Acceleration Status (Deprecated)
+        /// (Deprecated, String) Image Acceleration Status (Deprecated)
         /// </summary>
         [Input("status")]
         [Obsolete(@"Field 'status' has been deprecated from provider version 1.228.0. Image Acceleration Status (Deprecated)")]

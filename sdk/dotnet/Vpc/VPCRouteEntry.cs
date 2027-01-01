@@ -94,7 +94,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> NexthopId { get; private set; } = null!;
 
         /// <summary>
-        /// The type of the next hop of the custom route entry. Valid values:
+        /// The type of the next hop of the custom route entry. Valid values: `HaVip`, `RouterInterface`, `NetworkInterface`, `VpnGateway`, `IPv6Gateway`, `NatGateway`, `Attachment`, `VpcPeer`, `Ipv4Gateway`, `GatewayEndpoint`, `Ecr`, `GatewayLoadBalancerEndpoint`, `Instance`.
         /// - `Instance` (default): The ECS Instance.
         /// - `HaVip`: a highly available virtual IP address.
         /// - `RouterInterface`: indicates the router interface.
@@ -131,7 +131,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> RouteTableId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the route entry.
+        /// (String) The status of the route entry.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -213,7 +213,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? NexthopId { get; set; }
 
         /// <summary>
-        /// The type of the next hop of the custom route entry. Valid values:
+        /// The type of the next hop of the custom route entry. Valid values: `HaVip`, `RouterInterface`, `NetworkInterface`, `VpnGateway`, `IPv6Gateway`, `NatGateway`, `Attachment`, `VpcPeer`, `Ipv4Gateway`, `GatewayEndpoint`, `Ecr`, `GatewayLoadBalancerEndpoint`, `Instance`.
         /// - `Instance` (default): The ECS Instance.
         /// - `HaVip`: a highly available virtual IP address.
         /// - `RouterInterface`: indicates the router interface.
@@ -294,7 +294,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? NexthopId { get; set; }
 
         /// <summary>
-        /// The type of the next hop of the custom route entry. Valid values:
+        /// The type of the next hop of the custom route entry. Valid values: `HaVip`, `RouterInterface`, `NetworkInterface`, `VpnGateway`, `IPv6Gateway`, `NatGateway`, `Attachment`, `VpcPeer`, `Ipv4Gateway`, `GatewayEndpoint`, `Ecr`, `GatewayLoadBalancerEndpoint`, `Instance`.
         /// - `Instance` (default): The ECS Instance.
         /// - `HaVip`: a highly available virtual IP address.
         /// - `RouterInterface`: indicates the router interface.
@@ -337,7 +337,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? RouteTableId { get; set; }
 
         /// <summary>
-        /// The status of the route entry.
+        /// (String) The status of the route entry.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

@@ -33,8 +33,8 @@ class SubnetArgs:
         :param pulumi.Input[_builtins.str] zone_id: The zone ID  of the resource.
         :param pulumi.Input[_builtins.str] type: Eflo subnet usage type. optional value:
                - General type is not filled in
-               - OOB:OOB type
-               - LB: LB type
+               - `OOB`:OOB type
+               - `LB`: LB type
         """
         pulumi.set(__self__, "cidr", cidr)
         pulumi.set(__self__, "subnet_name", subnet_name)
@@ -97,8 +97,8 @@ class SubnetArgs:
         """
         Eflo subnet usage type. optional value:
         - General type is not filled in
-        - OOB:OOB type
-        - LB: LB type
+        - `OOB`:OOB type
+        - `LB`: LB type
         """
         return pulumi.get(self, "type")
 
@@ -125,17 +125,17 @@ class _SubnetState:
         Input properties used for looking up and filtering Subnet resources.
 
         :param pulumi.Input[_builtins.str] cidr: CIDR network segment.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource.
-        :param pulumi.Input[_builtins.str] gmt_modified: Modification time.
-        :param pulumi.Input[_builtins.str] message: Error message.
-        :param pulumi.Input[_builtins.str] resource_group_id: Resource Group ID.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
-        :param pulumi.Input[_builtins.str] subnet_id: The id of the subnet.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource.
+        :param pulumi.Input[_builtins.str] gmt_modified: (String) Modification time.
+        :param pulumi.Input[_builtins.str] message: (String) Error message.
+        :param pulumi.Input[_builtins.str] resource_group_id: (String) Resource Group ID.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
+        :param pulumi.Input[_builtins.str] subnet_id: (String) The id of the subnet.
         :param pulumi.Input[_builtins.str] subnet_name: The Subnet name.
         :param pulumi.Input[_builtins.str] type: Eflo subnet usage type. optional value:
                - General type is not filled in
-               - OOB:OOB type
-               - LB: LB type
+               - `OOB`:OOB type
+               - `LB`: LB type
         :param pulumi.Input[_builtins.str] vpd_id: The Eflo VPD ID.
         :param pulumi.Input[_builtins.str] zone_id: The zone ID  of the resource.
         """
@@ -178,7 +178,7 @@ class _SubnetState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -190,7 +190,7 @@ class _SubnetState:
     @pulumi.getter(name="gmtModified")
     def gmt_modified(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Modification time.
+        (String) Modification time.
         """
         return pulumi.get(self, "gmt_modified")
 
@@ -202,7 +202,7 @@ class _SubnetState:
     @pulumi.getter
     def message(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Error message.
+        (String) Error message.
         """
         return pulumi.get(self, "message")
 
@@ -214,7 +214,7 @@ class _SubnetState:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Resource Group ID.
+        (String) Resource Group ID.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -226,7 +226,7 @@ class _SubnetState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -238,7 +238,7 @@ class _SubnetState:
     @pulumi.getter(name="subnetId")
     def subnet_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The id of the subnet.
+        (String) The id of the subnet.
         """
         return pulumi.get(self, "subnet_id")
 
@@ -264,8 +264,8 @@ class _SubnetState:
         """
         Eflo subnet usage type. optional value:
         - General type is not filled in
-        - OOB:OOB type
-        - LB: LB type
+        - `OOB`:OOB type
+        - `LB`: LB type
         """
         return pulumi.get(self, "type")
 
@@ -359,8 +359,8 @@ class Subnet(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] subnet_name: The Subnet name.
         :param pulumi.Input[_builtins.str] type: Eflo subnet usage type. optional value:
                - General type is not filled in
-               - OOB:OOB type
-               - LB: LB type
+               - `OOB`:OOB type
+               - `LB`: LB type
         :param pulumi.Input[_builtins.str] vpd_id: The Eflo VPD ID.
         :param pulumi.Input[_builtins.str] zone_id: The zone ID  of the resource.
         """
@@ -490,17 +490,17 @@ class Subnet(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] cidr: CIDR network segment.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource.
-        :param pulumi.Input[_builtins.str] gmt_modified: Modification time.
-        :param pulumi.Input[_builtins.str] message: Error message.
-        :param pulumi.Input[_builtins.str] resource_group_id: Resource Group ID.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
-        :param pulumi.Input[_builtins.str] subnet_id: The id of the subnet.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource.
+        :param pulumi.Input[_builtins.str] gmt_modified: (String) Modification time.
+        :param pulumi.Input[_builtins.str] message: (String) Error message.
+        :param pulumi.Input[_builtins.str] resource_group_id: (String) Resource Group ID.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
+        :param pulumi.Input[_builtins.str] subnet_id: (String) The id of the subnet.
         :param pulumi.Input[_builtins.str] subnet_name: The Subnet name.
         :param pulumi.Input[_builtins.str] type: Eflo subnet usage type. optional value:
                - General type is not filled in
-               - OOB:OOB type
-               - LB: LB type
+               - `OOB`:OOB type
+               - `LB`: LB type
         :param pulumi.Input[_builtins.str] vpd_id: The Eflo VPD ID.
         :param pulumi.Input[_builtins.str] zone_id: The zone ID  of the resource.
         """
@@ -561,7 +561,7 @@ class Subnet(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -569,7 +569,7 @@ class Subnet(pulumi.CustomResource):
     @pulumi.getter(name="gmtModified")
     def gmt_modified(self) -> pulumi.Output[_builtins.str]:
         """
-        Modification time.
+        (String) Modification time.
         """
         return pulumi.get(self, "gmt_modified")
 
@@ -577,7 +577,7 @@ class Subnet(pulumi.CustomResource):
     @pulumi.getter
     def message(self) -> pulumi.Output[_builtins.str]:
         """
-        Error message.
+        (String) Error message.
         """
         return pulumi.get(self, "message")
 
@@ -585,7 +585,7 @@ class Subnet(pulumi.CustomResource):
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> pulumi.Output[_builtins.str]:
         """
-        Resource Group ID.
+        (String) Resource Group ID.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -593,7 +593,7 @@ class Subnet(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -601,7 +601,7 @@ class Subnet(pulumi.CustomResource):
     @pulumi.getter(name="subnetId")
     def subnet_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The id of the subnet.
+        (String) The id of the subnet.
         """
         return pulumi.get(self, "subnet_id")
 
@@ -619,8 +619,8 @@ class Subnet(pulumi.CustomResource):
         """
         Eflo subnet usage type. optional value:
         - General type is not filled in
-        - OOB:OOB type
-        - LB: LB type
+        - `OOB`:OOB type
+        - `LB`: LB type
         """
         return pulumi.get(self, "type")
 

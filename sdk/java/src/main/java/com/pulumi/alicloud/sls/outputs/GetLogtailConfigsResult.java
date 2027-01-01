@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetLogtailConfigsResult {
     /**
-     * @return A list of Logtail Config Entries. Each element contains the following attributes:
+     * @return A list of Logtail Config Entries.
      * 
      */
     private List<GetLogtailConfigsConfig> configs;
@@ -26,19 +26,19 @@ public final class GetLogtailConfigsResult {
      */
     private String id;
     /**
-     * @return A list of Logtail Config IDs.
+     * @return (List) A list of Logtail Config IDs.
      * 
      */
     private List<String> ids;
     private String logstoreName;
     /**
-     * @return The name of the resource
+     * @return (String) The name of the resource
      * 
      */
     private @Nullable String logtailConfigName;
     private @Nullable String nameRegex;
     /**
-     * @return A list of name of Logtail Configs.
+     * @return (List) A list of name of Logtail Configs.
      * 
      */
     private List<String> names;
@@ -49,7 +49,7 @@ public final class GetLogtailConfigsResult {
 
     private GetLogtailConfigsResult() {}
     /**
-     * @return A list of Logtail Config Entries. Each element contains the following attributes:
+     * @return A list of Logtail Config Entries.
      * 
      */
     public List<GetLogtailConfigsConfig> configs() {
@@ -63,7 +63,7 @@ public final class GetLogtailConfigsResult {
         return this.id;
     }
     /**
-     * @return A list of Logtail Config IDs.
+     * @return (List) A list of Logtail Config IDs.
      * 
      */
     public List<String> ids() {
@@ -73,7 +73,7 @@ public final class GetLogtailConfigsResult {
         return this.logstoreName;
     }
     /**
-     * @return The name of the resource
+     * @return (String) The name of the resource
      * 
      */
     public Optional<String> logtailConfigName() {
@@ -83,7 +83,7 @@ public final class GetLogtailConfigsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of name of Logtail Configs.
+     * @return (List) A list of name of Logtail Configs.
      * 
      */
     public List<String> names() {

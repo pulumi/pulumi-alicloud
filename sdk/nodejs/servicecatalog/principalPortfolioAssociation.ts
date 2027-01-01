@@ -114,7 +114,9 @@ export class PrincipalPortfolioAssociation extends pulumi.CustomResource {
      */
     declare public readonly principalId: pulumi.Output<string>;
     /**
-     * RAM entity type
+     * The RAM entity type. Supported values:
+     * - `RamUser`: RAM user.
+     * - `RamRole`: RAM role.
      */
     declare public readonly principalType: pulumi.Output<string>;
 
@@ -167,7 +169,9 @@ export interface PrincipalPortfolioAssociationState {
      */
     principalId?: pulumi.Input<string | undefined>;
     /**
-     * RAM entity type
+     * The RAM entity type. Supported values:
+     * - `RamUser`: RAM user.
+     * - `RamRole`: RAM role.
      */
     principalType?: pulumi.Input<string | undefined>;
 }
@@ -185,7 +189,9 @@ export interface PrincipalPortfolioAssociationArgs {
      */
     principalId: pulumi.Input<string>;
     /**
-     * RAM entity type
+     * The RAM entity type. Supported values:
+     * - `RamUser`: RAM user.
+     * - `RamRole`: RAM role.
      */
     principalType: pulumi.Input<string>;
 }

@@ -13,38 +13,38 @@ import javax.annotation.Nullable;
 @CustomType
 public final class RocketMQInstanceNetworkInfoEndpoint {
     /**
-     * @return Access point type.
+     * @return (String) Access point type.
      * 
      */
     private @Nullable String endpointType;
     /**
-     * @return Access point address.
+     * @return (String) Access point address.
      * 
      */
     private @Nullable String endpointUrl;
     /**
-     * @return White list of access addresses.
+     * @return (List) White list of access addresses.
      * 
      */
     private @Nullable List<String> ipWhiteLists;
 
     private RocketMQInstanceNetworkInfoEndpoint() {}
     /**
-     * @return Access point type.
+     * @return (String) Access point type.
      * 
      */
     public Optional<String> endpointType() {
         return Optional.ofNullable(this.endpointType);
     }
     /**
-     * @return Access point address.
+     * @return (String) Access point address.
      * 
      */
     public Optional<String> endpointUrl() {
         return Optional.ofNullable(this.endpointUrl);
     }
     /**
-     * @return White list of access addresses.
+     * @return (List) White list of access addresses.
      * 
      */
     public List<String> ipWhiteLists() {

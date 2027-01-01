@@ -14,55 +14,56 @@ namespace Pulumi.AliCloud.Oss.Outputs
     public sealed class GetInstancesInstanceResult
     {
         /// <summary>
-        /// The cluster type of the instance. Possible values: `SSD`, `HYBRID`.
+        /// (String) The cluster type of the instance. Possible values: `SSD`, `HYBRID`.
         /// </summary>
         public readonly string ClusterType;
         /// <summary>
-        /// The create time of the instance.
+        /// (String) The create time of the instance.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The description of the instance.
+        /// (String) The description of the instance.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// ID of the instance.
+        /// (String) ID of the instance.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Instance name.
+        /// (String) Instance name.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// (Available since v1.221.0) The set of request sources that are allowed access. Possible values: `TRUST_PROXY`.
+        /// (Set, Available since v1.221.0) The set of request sources that are allowed access. Possible values: `TRUST_PROXY`.
         /// </summary>
         public readonly ImmutableArray<string> NetworkSourceAcls;
         /// <summary>
-        /// (Available since v1.221.0) The set of network types that are allowed access. Possible values: `CLASSIC`, `VPC`, `INTERNET`.
+        /// (Set, Available since v1.221.0) The set of network types that are allowed access. Possible values: `CLASSIC`, `VPC`, `INTERNET`.
         /// </summary>
         public readonly ImmutableArray<string> NetworkTypeAcls;
         /// <summary>
-        /// (Available since v1.221.0) instance policy, json string.
+        /// (String, Available since v1.221.0) instance policy, json string.
         /// </summary>
         public readonly string Policy;
         /// <summary>
-        /// (Available since v1.221.0) instance policy version.
+        /// (Int, Available since v1.221.0) instance policy version.
         /// </summary>
         public readonly int PolicyVersion;
         /// <summary>
-        /// (Available since v1.221.0) The resource group the instance belongs to.
+        /// (String, Available since v1.221.0) The resource group the instance belongs to.
         /// </summary>
         public readonly string ResourceGroupId;
         /// <summary>
-        /// Instance status. Possible values: `Running`, `Disabled`, `Deleting`.
+        /// (String) Instance status. Possible values: `Running`, `Disabled`, `Deleting`.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// (Available since v1.221.0) The instance quota which indicating the maximum number of tables.
+        /// (Int, Available since v1.221.0) The instance quota which indicating the maximum number of tables.
         /// </summary>
         public readonly int TableQuota;
         /// <summary>
         /// A map of tags assigned to the instance. It must be in the format:
+        /// 
         /// ```csharp
         /// using System.Collections.Generic;
         /// using System.Linq;
@@ -85,7 +86,7 @@ namespace Pulumi.AliCloud.Oss.Outputs
         /// </summary>
         public readonly ImmutableDictionary<string, string> Tags;
         /// <summary>
-        /// The user id of the instance.
+        /// (String) The user id of the instance.
         /// </summary>
         public readonly string UserId;
 

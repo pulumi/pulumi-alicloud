@@ -28,7 +28,7 @@ public final class ServiceMeshMeshConfigKialiServerConfig {
      */
     private @Nullable String webRoot;
     /**
-     * @return The protocol used when accessing the mesh topology in a custom way. Can only be http or https
+     * @return The protocol used when accessing the mesh topology in a custom way. Can only be http or https. Valid values: `http`, `https`.
      * 
      */
     private @Nullable String webSchema;
@@ -56,7 +56,7 @@ public final class ServiceMeshMeshConfigKialiServerConfig {
         return Optional.ofNullable(this.webRoot);
     }
     /**
-     * @return The protocol used when accessing the mesh topology in a custom way. Can only be http or https
+     * @return The protocol used when accessing the mesh topology in a custom way. Can only be http or https. Valid values: `http`, `https`.
      * 
      */
     public Optional<String> webSchema() {

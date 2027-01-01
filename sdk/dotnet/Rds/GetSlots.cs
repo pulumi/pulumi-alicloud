@@ -173,7 +173,7 @@ namespace Pulumi.AliCloud.Rds
         public readonly string? OutputFile;
         public readonly string? ResourceGroupId;
         /// <summary>
-        /// A list of Rds Replication Slots. Each element contains the following attributes:
+        /// A list of Rds Replication Slots.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetSlotsSlotResult> Slots;
 

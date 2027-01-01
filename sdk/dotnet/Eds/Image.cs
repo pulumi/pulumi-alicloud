@@ -130,7 +130,7 @@ namespace Pulumi.AliCloud.Eds
         public Output<string?> ImageName { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the image. Valid values: `Creating`, `Available`, `CreateFailed`.
+        /// (String) The status of the image. Valid values: `Creating`, `Available`, `CreateFailed`.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -226,7 +226,7 @@ namespace Pulumi.AliCloud.Eds
         public Input<string>? ImageName { get; set; }
 
         /// <summary>
-        /// The status of the image. Valid values: `Creating`, `Available`, `CreateFailed`.
+        /// (String) The status of the image. Valid values: `Creating`, `Available`, `CreateFailed`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

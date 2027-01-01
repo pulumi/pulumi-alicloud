@@ -18,6 +18,8 @@ namespace Pulumi.AliCloud.Vpc
     /// 
     /// &gt; **NOTE:** Available since v1.136.0.
     /// 
+    /// &gt; **NOTE:** `Ipv4Prefix` and `Ipv4PrefixCount` require a reserved CIDR block on the vSwitch, which can be created with `alicloud.vpc.VswitchCidrReservation`. Destroying a resource created with a prefix releases the whole `/28` prefix block (16 NAT IP addresses).
+    /// 
     /// ## Example Usage
     /// 
     /// Basic Usage
@@ -100,6 +102,18 @@ namespace Pulumi.AliCloud.Vpc
         public Output<bool?> DryRun { get; private set; } = null!;
 
         /// <summary>
+        /// The IP prefix CIDR block to be created. The CIDR block must be located in the reserved CIDR block of the vSwitch to which the NAT gateway belongs, and the reserved CIDR block cannot be occupied. The CIDR block must also be contained in `NatIpCidr`. The prefix mask must be `/28`. When `Ipv4PrefixCount` is specified, the prefix is automatically allocated and returned by the API. This parameter is used during resource creation and, when present, is also sent during deletion as the prefix release selector. It cannot be modified.
+        /// </summary>
+        [Output("ipv4Prefix")]
+        public Output<string> Ipv4Prefix { get; private set; } = null!;
+
+        /// <summary>
+        /// The number of IP prefixes to be automatically allocated. The IP prefixes are randomly allocated from the unallocated reserved CIDR blocks of the vSwitch to which the NAT gateway belongs. Valid values: `1`. Although the API accepts `1` to `10`, each `alicloud.vpc.NatIp` resource owns one prefix and one NAT IP identity; values greater than `1` would leave additional NAT IP addresses unmanaged, so they are rejected during plan. Use one `alicloud.vpc.NatIp` per prefix when more than one prefix is required. This parameter is only used during resource creation and is not returned by the API.
+        /// </summary>
+        [Output("ipv4PrefixCount")]
+        public Output<int?> Ipv4PrefixCount { get; private set; } = null!;
+
+        /// <summary>
         /// The ID of the Virtual Private Cloud (VPC) NAT gateway for which you want to create the NAT IP address.
         /// </summary>
         [Output("natGatewayId")]
@@ -124,7 +138,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string?> NatIpDescription { get; private set; } = null!;
 
         /// <summary>
-        /// Ihe ID of the Nat Ip.
+        /// (String) Ihe ID of the Nat Ip.
         /// </summary>
         [Output("natIpId")]
         public Output<string> NatIpId { get; private set; } = null!;
@@ -136,7 +150,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string?> NatIpName { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the NAT IP address.
+        /// (String) The status of the NAT IP address.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -194,6 +208,18 @@ namespace Pulumi.AliCloud.Vpc
         public Input<bool>? DryRun { get; set; }
 
         /// <summary>
+        /// The IP prefix CIDR block to be created. The CIDR block must be located in the reserved CIDR block of the vSwitch to which the NAT gateway belongs, and the reserved CIDR block cannot be occupied. The CIDR block must also be contained in `NatIpCidr`. The prefix mask must be `/28`. When `Ipv4PrefixCount` is specified, the prefix is automatically allocated and returned by the API. This parameter is used during resource creation and, when present, is also sent during deletion as the prefix release selector. It cannot be modified.
+        /// </summary>
+        [Input("ipv4Prefix")]
+        public Input<string>? Ipv4Prefix { get; set; }
+
+        /// <summary>
+        /// The number of IP prefixes to be automatically allocated. The IP prefixes are randomly allocated from the unallocated reserved CIDR blocks of the vSwitch to which the NAT gateway belongs. Valid values: `1`. Although the API accepts `1` to `10`, each `alicloud.vpc.NatIp` resource owns one prefix and one NAT IP identity; values greater than `1` would leave additional NAT IP addresses unmanaged, so they are rejected during plan. Use one `alicloud.vpc.NatIp` per prefix when more than one prefix is required. This parameter is only used during resource creation and is not returned by the API.
+        /// </summary>
+        [Input("ipv4PrefixCount")]
+        public Input<int>? Ipv4PrefixCount { get; set; }
+
+        /// <summary>
         /// The ID of the Virtual Private Cloud (VPC) NAT gateway for which you want to create the NAT IP address.
         /// </summary>
         [Input("natGatewayId", required: true)]
@@ -238,6 +264,18 @@ namespace Pulumi.AliCloud.Vpc
         public Input<bool>? DryRun { get; set; }
 
         /// <summary>
+        /// The IP prefix CIDR block to be created. The CIDR block must be located in the reserved CIDR block of the vSwitch to which the NAT gateway belongs, and the reserved CIDR block cannot be occupied. The CIDR block must also be contained in `NatIpCidr`. The prefix mask must be `/28`. When `Ipv4PrefixCount` is specified, the prefix is automatically allocated and returned by the API. This parameter is used during resource creation and, when present, is also sent during deletion as the prefix release selector. It cannot be modified.
+        /// </summary>
+        [Input("ipv4Prefix")]
+        public Input<string>? Ipv4Prefix { get; set; }
+
+        /// <summary>
+        /// The number of IP prefixes to be automatically allocated. The IP prefixes are randomly allocated from the unallocated reserved CIDR blocks of the vSwitch to which the NAT gateway belongs. Valid values: `1`. Although the API accepts `1` to `10`, each `alicloud.vpc.NatIp` resource owns one prefix and one NAT IP identity; values greater than `1` would leave additional NAT IP addresses unmanaged, so they are rejected during plan. Use one `alicloud.vpc.NatIp` per prefix when more than one prefix is required. This parameter is only used during resource creation and is not returned by the API.
+        /// </summary>
+        [Input("ipv4PrefixCount")]
+        public Input<int>? Ipv4PrefixCount { get; set; }
+
+        /// <summary>
         /// The ID of the Virtual Private Cloud (VPC) NAT gateway for which you want to create the NAT IP address.
         /// </summary>
         [Input("natGatewayId")]
@@ -262,7 +300,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? NatIpDescription { get; set; }
 
         /// <summary>
-        /// Ihe ID of the Nat Ip.
+        /// (String) Ihe ID of the Nat Ip.
         /// </summary>
         [Input("natIpId")]
         public Input<string>? NatIpId { get; set; }
@@ -274,7 +312,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? NatIpName { get; set; }
 
         /// <summary>
-        /// The status of the NAT IP address.
+        /// (String) The status of the NAT IP address.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

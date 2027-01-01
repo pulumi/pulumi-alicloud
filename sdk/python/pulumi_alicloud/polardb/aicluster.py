@@ -40,7 +40,7 @@ class AiclusterArgs:
         """
         The set of arguments for constructing a Aicluster resource.
 
-        :param pulumi.Input[_builtins.str] db_node_class: The DB node class of the AI cluster.
+        :param pulumi.Input[_builtins.str] db_node_class: The DB node class of the AI cluster. The specification must be available in the target region and compatible with `model_name` and the GPU card type; otherwise, the request fails with `P_ILLEGAL_CUSTOM_SPEC`. For custom models, refer to `DescribeAvailableModels` and its `Items[].DBInstanceClass` field for the deployment specifications registered for the model.
         :param pulumi.Input[_builtins.str] pay_type: The billing method. Valid values: `Postpaid`, `Prepaid`.
         :param pulumi.Input[_builtins.str] region_id: The region ID of the AI cluster.
         :param pulumi.Input[_builtins.str] vpc_id: The VPC ID.
@@ -53,10 +53,12 @@ class AiclusterArgs:
         :param pulumi.Input[_builtins.str] inference_engine: The inference engine. Valid values: `sglang`, `vllm`.
         :param pulumi.Input[_builtins.str] kube_type: The type of the Kubernetes cluster. Valid values: `ainode`.
         :param pulumi.Input[_builtins.str] model_name: The model name. Example: `Qwen3.5-9B`.
-        :param pulumi.Input[_builtins.str] period: The subscription period.
+        :param pulumi.Input[_builtins.str] period: The subscription period type. It is required when `pay_type` is `Prepaid`. Supported values:
+               - `Year`: Yearly subscription; `used_time` is the number of years.
+               - `Month`: Monthly subscription; `used_time` is the number of months.
         :param pulumi.Input[_builtins.str] promotion_code: The promotion code.
         :param pulumi.Input[_builtins.str] security_group_id: The security group ID.
-        :param pulumi.Input[_builtins.str] used_time: The subscription duration.
+        :param pulumi.Input[_builtins.str] used_time: The subscription duration, in units of `period`. It is required when `pay_type` is `Prepaid`. The value must be an integer from `1` to `9` when `period` is `Month`, or from `1` to `3` when `period` is `Year`.
         :param pulumi.Input[_builtins.str] zone_id: The zone ID of the AI cluster.
         """
         pulumi.set(__self__, "db_node_class", db_node_class)
@@ -95,7 +97,7 @@ class AiclusterArgs:
     @pulumi.getter(name="dbNodeClass")
     def db_node_class(self) -> pulumi.Input[_builtins.str]:
         """
-        The DB node class of the AI cluster.
+        The DB node class of the AI cluster. The specification must be available in the target region and compatible with `model_name` and the GPU card type; otherwise, the request fails with `P_ILLEGAL_CUSTOM_SPEC`. For custom models, refer to `DescribeAvailableModels` and its `Items[].DBInstanceClass` field for the deployment specifications registered for the model.
         """
         return pulumi.get(self, "db_node_class")
 
@@ -251,7 +253,9 @@ class AiclusterArgs:
     @pulumi.getter
     def period(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The subscription period.
+        The subscription period type. It is required when `pay_type` is `Prepaid`. Supported values:
+        - `Year`: Yearly subscription; `used_time` is the number of years.
+        - `Month`: Monthly subscription; `used_time` is the number of months.
         """
         return pulumi.get(self, "period")
 
@@ -287,7 +291,7 @@ class AiclusterArgs:
     @pulumi.getter(name="usedTime")
     def used_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The subscription duration.
+        The subscription duration, in units of `period`. It is required when `pay_type` is `Prepaid`. The value must be an integer from `1` to `9` when `period` is `Month`, or from `1` to `3` when `period` is `Year`.
         """
         return pulumi.get(self, "used_time")
 
@@ -336,25 +340,27 @@ class _AiclusterState:
         """
         Input properties used for looking up and filtering Aicluster resources.
 
-        :param pulumi.Input[_builtins.str] api_key: (Sensitive, Available since 1.284.0) The API key for accessing the AI cluster. This field is marked as sensitive and will be hidden in pulumi preview/apply output. To retrieve its value, use `terraform output` with `-json` flag or read from state file directly.
+        :param pulumi.Input[_builtins.str] api_key: (Sensitive, String, Available since 1.284.0) The API key for accessing the AI cluster. This field is marked as sensitive and will be hidden in pulumi preview/apply output. To retrieve its value, use `terraform output` with `-json` flag or read from state file directly.
         :param pulumi.Input[_builtins.str] auto_renew: Whether to enable auto-renewal.
         :param pulumi.Input[_builtins.bool] auto_use_coupon: Whether to use coupons automatically. Default value: `true`.
-        :param pulumi.Input[_builtins.str] connection_string: (Available since 1.284.0) The connection string of the AI cluster endpoint.
+        :param pulumi.Input[_builtins.str] connection_string: (String, Available since 1.284.0) The connection string of the AI cluster endpoint.
         :param pulumi.Input[_builtins.str] db_cluster_description: The description of the AI DB cluster.
         :param pulumi.Input[_builtins.str] db_cluster_id: The ID of the associated DB cluster.
-        :param pulumi.Input[_builtins.str] db_node_class: The DB node class of the AI cluster.
+        :param pulumi.Input[_builtins.str] db_node_class: The DB node class of the AI cluster. The specification must be available in the target region and compatible with `model_name` and the GPU card type; otherwise, the request fails with `P_ILLEGAL_CUSTOM_SPEC`. For custom models, refer to `DescribeAvailableModels` and its `Items[].DBInstanceClass` field for the deployment specifications registered for the model.
         :param pulumi.Input[_builtins.str] extension: The extension type. Valid values: `maas`, `custom`.
         :param pulumi.Input[_builtins.str] inference_engine: The inference engine. Valid values: `sglang`, `vllm`.
         :param pulumi.Input[_builtins.str] kube_type: The type of the Kubernetes cluster. Valid values: `ainode`.
         :param pulumi.Input[_builtins.str] model_name: The model name. Example: `Qwen3.5-9B`.
-        :param pulumi.Input[_builtins.str] model_type: The model type. Example: `public`.
+        :param pulumi.Input[_builtins.str] model_type: (String) The model type. Example: `public`.
         :param pulumi.Input[_builtins.str] pay_type: The billing method. Valid values: `Postpaid`, `Prepaid`.
-        :param pulumi.Input[_builtins.str] period: The subscription period.
+        :param pulumi.Input[_builtins.str] period: The subscription period type. It is required when `pay_type` is `Prepaid`. Supported values:
+               - `Year`: Yearly subscription; `used_time` is the number of years.
+               - `Month`: Monthly subscription; `used_time` is the number of months.
         :param pulumi.Input[_builtins.str] promotion_code: The promotion code.
         :param pulumi.Input[_builtins.str] region_id: The region ID of the AI cluster.
         :param pulumi.Input[_builtins.str] security_group_id: The security group ID.
-        :param pulumi.Input[_builtins.str] status: The status of the AI cluster.
-        :param pulumi.Input[_builtins.str] used_time: The subscription duration.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the AI cluster.
+        :param pulumi.Input[_builtins.str] used_time: The subscription duration, in units of `period`. It is required when `pay_type` is `Prepaid`. The value must be an integer from `1` to `9` when `period` is `Month`, or from `1` to `3` when `period` is `Year`.
         :param pulumi.Input[_builtins.str] vpc_id: The VPC ID.
         :param pulumi.Input[_builtins.str] vswitch_id: The vSwitch ID.
         :param pulumi.Input[_builtins.str] zone_id: The zone ID of the AI cluster.
@@ -408,7 +414,7 @@ class _AiclusterState:
     @pulumi.getter(name="apiKey")
     def api_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Sensitive, Available since 1.284.0) The API key for accessing the AI cluster. This field is marked as sensitive and will be hidden in pulumi preview/apply output. To retrieve its value, use `terraform output` with `-json` flag or read from state file directly.
+        (Sensitive, String, Available since 1.284.0) The API key for accessing the AI cluster. This field is marked as sensitive and will be hidden in pulumi preview/apply output. To retrieve its value, use `terraform output` with `-json` flag or read from state file directly.
         """
         return pulumi.get(self, "api_key")
 
@@ -444,7 +450,7 @@ class _AiclusterState:
     @pulumi.getter(name="connectionString")
     def connection_string(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since 1.284.0) The connection string of the AI cluster endpoint.
+        (String, Available since 1.284.0) The connection string of the AI cluster endpoint.
         """
         return pulumi.get(self, "connection_string")
 
@@ -480,7 +486,7 @@ class _AiclusterState:
     @pulumi.getter(name="dbNodeClass")
     def db_node_class(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The DB node class of the AI cluster.
+        The DB node class of the AI cluster. The specification must be available in the target region and compatible with `model_name` and the GPU card type; otherwise, the request fails with `P_ILLEGAL_CUSTOM_SPEC`. For custom models, refer to `DescribeAvailableModels` and its `Items[].DBInstanceClass` field for the deployment specifications registered for the model.
         """
         return pulumi.get(self, "db_node_class")
 
@@ -540,7 +546,7 @@ class _AiclusterState:
     @pulumi.getter(name="modelType")
     def model_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The model type. Example: `public`.
+        (String) The model type. Example: `public`.
         """
         return pulumi.get(self, "model_type")
 
@@ -564,7 +570,9 @@ class _AiclusterState:
     @pulumi.getter
     def period(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The subscription period.
+        The subscription period type. It is required when `pay_type` is `Prepaid`. Supported values:
+        - `Year`: Yearly subscription; `used_time` is the number of years.
+        - `Month`: Monthly subscription; `used_time` is the number of months.
         """
         return pulumi.get(self, "period")
 
@@ -612,7 +620,7 @@ class _AiclusterState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the AI cluster.
+        (String) The status of the AI cluster.
         """
         return pulumi.get(self, "status")
 
@@ -624,7 +632,7 @@ class _AiclusterState:
     @pulumi.getter(name="usedTime")
     def used_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The subscription duration.
+        The subscription duration, in units of `period`. It is required when `pay_type` is `Prepaid`. The value must be an integer from `1` to `9` when `period` is `Month`, or from `1` to `3` when `period` is `Year`.
         """
         return pulumi.get(self, "used_time")
 
@@ -740,17 +748,19 @@ class Aicluster(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] auto_use_coupon: Whether to use coupons automatically. Default value: `true`.
         :param pulumi.Input[_builtins.str] db_cluster_description: The description of the AI DB cluster.
         :param pulumi.Input[_builtins.str] db_cluster_id: The ID of the associated DB cluster.
-        :param pulumi.Input[_builtins.str] db_node_class: The DB node class of the AI cluster.
+        :param pulumi.Input[_builtins.str] db_node_class: The DB node class of the AI cluster. The specification must be available in the target region and compatible with `model_name` and the GPU card type; otherwise, the request fails with `P_ILLEGAL_CUSTOM_SPEC`. For custom models, refer to `DescribeAvailableModels` and its `Items[].DBInstanceClass` field for the deployment specifications registered for the model.
         :param pulumi.Input[_builtins.str] extension: The extension type. Valid values: `maas`, `custom`.
         :param pulumi.Input[_builtins.str] inference_engine: The inference engine. Valid values: `sglang`, `vllm`.
         :param pulumi.Input[_builtins.str] kube_type: The type of the Kubernetes cluster. Valid values: `ainode`.
         :param pulumi.Input[_builtins.str] model_name: The model name. Example: `Qwen3.5-9B`.
         :param pulumi.Input[_builtins.str] pay_type: The billing method. Valid values: `Postpaid`, `Prepaid`.
-        :param pulumi.Input[_builtins.str] period: The subscription period.
+        :param pulumi.Input[_builtins.str] period: The subscription period type. It is required when `pay_type` is `Prepaid`. Supported values:
+               - `Year`: Yearly subscription; `used_time` is the number of years.
+               - `Month`: Monthly subscription; `used_time` is the number of months.
         :param pulumi.Input[_builtins.str] promotion_code: The promotion code.
         :param pulumi.Input[_builtins.str] region_id: The region ID of the AI cluster.
         :param pulumi.Input[_builtins.str] security_group_id: The security group ID.
-        :param pulumi.Input[_builtins.str] used_time: The subscription duration.
+        :param pulumi.Input[_builtins.str] used_time: The subscription duration, in units of `period`. It is required when `pay_type` is `Prepaid`. The value must be an integer from `1` to `9` when `period` is `Month`, or from `1` to `3` when `period` is `Year`.
         :param pulumi.Input[_builtins.str] vpc_id: The VPC ID.
         :param pulumi.Input[_builtins.str] vswitch_id: The vSwitch ID.
         :param pulumi.Input[_builtins.str] zone_id: The zone ID of the AI cluster.
@@ -916,25 +926,27 @@ class Aicluster(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] api_key: (Sensitive, Available since 1.284.0) The API key for accessing the AI cluster. This field is marked as sensitive and will be hidden in pulumi preview/apply output. To retrieve its value, use `terraform output` with `-json` flag or read from state file directly.
+        :param pulumi.Input[_builtins.str] api_key: (Sensitive, String, Available since 1.284.0) The API key for accessing the AI cluster. This field is marked as sensitive and will be hidden in pulumi preview/apply output. To retrieve its value, use `terraform output` with `-json` flag or read from state file directly.
         :param pulumi.Input[_builtins.str] auto_renew: Whether to enable auto-renewal.
         :param pulumi.Input[_builtins.bool] auto_use_coupon: Whether to use coupons automatically. Default value: `true`.
-        :param pulumi.Input[_builtins.str] connection_string: (Available since 1.284.0) The connection string of the AI cluster endpoint.
+        :param pulumi.Input[_builtins.str] connection_string: (String, Available since 1.284.0) The connection string of the AI cluster endpoint.
         :param pulumi.Input[_builtins.str] db_cluster_description: The description of the AI DB cluster.
         :param pulumi.Input[_builtins.str] db_cluster_id: The ID of the associated DB cluster.
-        :param pulumi.Input[_builtins.str] db_node_class: The DB node class of the AI cluster.
+        :param pulumi.Input[_builtins.str] db_node_class: The DB node class of the AI cluster. The specification must be available in the target region and compatible with `model_name` and the GPU card type; otherwise, the request fails with `P_ILLEGAL_CUSTOM_SPEC`. For custom models, refer to `DescribeAvailableModels` and its `Items[].DBInstanceClass` field for the deployment specifications registered for the model.
         :param pulumi.Input[_builtins.str] extension: The extension type. Valid values: `maas`, `custom`.
         :param pulumi.Input[_builtins.str] inference_engine: The inference engine. Valid values: `sglang`, `vllm`.
         :param pulumi.Input[_builtins.str] kube_type: The type of the Kubernetes cluster. Valid values: `ainode`.
         :param pulumi.Input[_builtins.str] model_name: The model name. Example: `Qwen3.5-9B`.
-        :param pulumi.Input[_builtins.str] model_type: The model type. Example: `public`.
+        :param pulumi.Input[_builtins.str] model_type: (String) The model type. Example: `public`.
         :param pulumi.Input[_builtins.str] pay_type: The billing method. Valid values: `Postpaid`, `Prepaid`.
-        :param pulumi.Input[_builtins.str] period: The subscription period.
+        :param pulumi.Input[_builtins.str] period: The subscription period type. It is required when `pay_type` is `Prepaid`. Supported values:
+               - `Year`: Yearly subscription; `used_time` is the number of years.
+               - `Month`: Monthly subscription; `used_time` is the number of months.
         :param pulumi.Input[_builtins.str] promotion_code: The promotion code.
         :param pulumi.Input[_builtins.str] region_id: The region ID of the AI cluster.
         :param pulumi.Input[_builtins.str] security_group_id: The security group ID.
-        :param pulumi.Input[_builtins.str] status: The status of the AI cluster.
-        :param pulumi.Input[_builtins.str] used_time: The subscription duration.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the AI cluster.
+        :param pulumi.Input[_builtins.str] used_time: The subscription duration, in units of `period`. It is required when `pay_type` is `Prepaid`. The value must be an integer from `1` to `9` when `period` is `Month`, or from `1` to `3` when `period` is `Year`.
         :param pulumi.Input[_builtins.str] vpc_id: The VPC ID.
         :param pulumi.Input[_builtins.str] vswitch_id: The vSwitch ID.
         :param pulumi.Input[_builtins.str] zone_id: The zone ID of the AI cluster.
@@ -1021,7 +1033,7 @@ class Aicluster(pulumi.CustomResource):
     @pulumi.getter(name="apiKey")
     def api_key(self) -> pulumi.Output[_builtins.str]:
         """
-        (Sensitive, Available since 1.284.0) The API key for accessing the AI cluster. This field is marked as sensitive and will be hidden in pulumi preview/apply output. To retrieve its value, use `terraform output` with `-json` flag or read from state file directly.
+        (Sensitive, String, Available since 1.284.0) The API key for accessing the AI cluster. This field is marked as sensitive and will be hidden in pulumi preview/apply output. To retrieve its value, use `terraform output` with `-json` flag or read from state file directly.
         """
         return pulumi.get(self, "api_key")
 
@@ -1045,7 +1057,7 @@ class Aicluster(pulumi.CustomResource):
     @pulumi.getter(name="connectionString")
     def connection_string(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since 1.284.0) The connection string of the AI cluster endpoint.
+        (String, Available since 1.284.0) The connection string of the AI cluster endpoint.
         """
         return pulumi.get(self, "connection_string")
 
@@ -1069,7 +1081,7 @@ class Aicluster(pulumi.CustomResource):
     @pulumi.getter(name="dbNodeClass")
     def db_node_class(self) -> pulumi.Output[_builtins.str]:
         """
-        The DB node class of the AI cluster.
+        The DB node class of the AI cluster. The specification must be available in the target region and compatible with `model_name` and the GPU card type; otherwise, the request fails with `P_ILLEGAL_CUSTOM_SPEC`. For custom models, refer to `DescribeAvailableModels` and its `Items[].DBInstanceClass` field for the deployment specifications registered for the model.
         """
         return pulumi.get(self, "db_node_class")
 
@@ -1109,7 +1121,7 @@ class Aicluster(pulumi.CustomResource):
     @pulumi.getter(name="modelType")
     def model_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The model type. Example: `public`.
+        (String) The model type. Example: `public`.
         """
         return pulumi.get(self, "model_type")
 
@@ -1125,7 +1137,9 @@ class Aicluster(pulumi.CustomResource):
     @pulumi.getter
     def period(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The subscription period.
+        The subscription period type. It is required when `pay_type` is `Prepaid`. Supported values:
+        - `Year`: Yearly subscription; `used_time` is the number of years.
+        - `Month`: Monthly subscription; `used_time` is the number of months.
         """
         return pulumi.get(self, "period")
 
@@ -1157,7 +1171,7 @@ class Aicluster(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the AI cluster.
+        (String) The status of the AI cluster.
         """
         return pulumi.get(self, "status")
 
@@ -1165,7 +1179,7 @@ class Aicluster(pulumi.CustomResource):
     @pulumi.getter(name="usedTime")
     def used_time(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The subscription duration.
+        The subscription duration, in units of `period`. It is required when `pay_type` is `Prepaid`. The value must be an integer from `1` to `9` when `period` is `Month`, or from `1` to `3` when `period` is `Year`.
         """
         return pulumi.get(self, "used_time")
 

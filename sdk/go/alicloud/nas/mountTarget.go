@@ -113,16 +113,18 @@ type MountTarget struct {
 	// Whether to create an IPv6 mount point.
 	//
 	// Value:
-	// - true: create
-	// - false (default): not created
+	//
+	// * true: create
+	// * false (default): not created
 	//
 	// > **NOTE:**  currently, only extreme NAS supports IPv6 function in various regions in mainland China, and IPv6 function needs to be turned on for this file system.
 	DualStack pulumi.BoolPtrOutput `pulumi:"dualStack"`
 	// The ID of the file system.
 	FileSystemId pulumi.StringOutput `pulumi:"fileSystemId"`
-	// The domain name of the Mount point.
+	// (String) The domain name of the Mount point.
 	MountTargetDomain pulumi.StringOutput `pulumi:"mountTargetDomain"`
-	// Network type.
+	// Network type. Supported values:
+	// - `Vpc`: Virtual Private Cloud.
 	NetworkType pulumi.StringOutput `pulumi:"networkType"`
 	// The ID of the security group.
 	SecurityGroupId pulumi.StringPtrOutput `pulumi:"securityGroupId"`
@@ -172,16 +174,18 @@ type mountTargetState struct {
 	// Whether to create an IPv6 mount point.
 	//
 	// Value:
-	// - true: create
-	// - false (default): not created
+	//
+	// * true: create
+	// * false (default): not created
 	//
 	// > **NOTE:**  currently, only extreme NAS supports IPv6 function in various regions in mainland China, and IPv6 function needs to be turned on for this file system.
 	DualStack *bool `pulumi:"dualStack"`
 	// The ID of the file system.
 	FileSystemId *string `pulumi:"fileSystemId"`
-	// The domain name of the Mount point.
+	// (String) The domain name of the Mount point.
 	MountTargetDomain *string `pulumi:"mountTargetDomain"`
-	// Network type.
+	// Network type. Supported values:
+	// - `Vpc`: Virtual Private Cloud.
 	NetworkType *string `pulumi:"networkType"`
 	// The ID of the security group.
 	SecurityGroupId *string `pulumi:"securityGroupId"`
@@ -199,16 +203,18 @@ type MountTargetState struct {
 	// Whether to create an IPv6 mount point.
 	//
 	// Value:
-	// - true: create
-	// - false (default): not created
+	//
+	// * true: create
+	// * false (default): not created
 	//
 	// > **NOTE:**  currently, only extreme NAS supports IPv6 function in various regions in mainland China, and IPv6 function needs to be turned on for this file system.
 	DualStack pulumi.BoolPtrInput
 	// The ID of the file system.
 	FileSystemId pulumi.StringPtrInput
-	// The domain name of the Mount point.
+	// (String) The domain name of the Mount point.
 	MountTargetDomain pulumi.StringPtrInput
-	// Network type.
+	// Network type. Supported values:
+	// - `Vpc`: Virtual Private Cloud.
 	NetworkType pulumi.StringPtrInput
 	// The ID of the security group.
 	SecurityGroupId pulumi.StringPtrInput
@@ -236,14 +242,16 @@ type mountTargetArgs struct {
 	// Whether to create an IPv6 mount point.
 	//
 	// Value:
-	// - true: create
-	// - false (default): not created
+	//
+	// * true: create
+	// * false (default): not created
 	//
 	// > **NOTE:**  currently, only extreme NAS supports IPv6 function in various regions in mainland China, and IPv6 function needs to be turned on for this file system.
 	DualStack *bool `pulumi:"dualStack"`
 	// The ID of the file system.
 	FileSystemId string `pulumi:"fileSystemId"`
-	// Network type.
+	// Network type. Supported values:
+	// - `Vpc`: Virtual Private Cloud.
 	NetworkType *string `pulumi:"networkType"`
 	// The ID of the security group.
 	SecurityGroupId *string `pulumi:"securityGroupId"`
@@ -262,14 +270,16 @@ type MountTargetArgs struct {
 	// Whether to create an IPv6 mount point.
 	//
 	// Value:
-	// - true: create
-	// - false (default): not created
+	//
+	// * true: create
+	// * false (default): not created
 	//
 	// > **NOTE:**  currently, only extreme NAS supports IPv6 function in various regions in mainland China, and IPv6 function needs to be turned on for this file system.
 	DualStack pulumi.BoolPtrInput
 	// The ID of the file system.
 	FileSystemId pulumi.StringInput
-	// Network type.
+	// Network type. Supported values:
+	// - `Vpc`: Virtual Private Cloud.
 	NetworkType pulumi.StringPtrInput
 	// The ID of the security group.
 	SecurityGroupId pulumi.StringPtrInput
@@ -376,8 +386,9 @@ func (o MountTargetOutput) AccessGroupName() pulumi.StringPtrOutput {
 // Whether to create an IPv6 mount point.
 //
 // Value:
-// - true: create
-// - false (default): not created
+//
+// * true: create
+// * false (default): not created
 //
 // > **NOTE:**  currently, only extreme NAS supports IPv6 function in various regions in mainland China, and IPv6 function needs to be turned on for this file system.
 func (o MountTargetOutput) DualStack() pulumi.BoolPtrOutput {
@@ -389,12 +400,13 @@ func (o MountTargetOutput) FileSystemId() pulumi.StringOutput {
 	return o.ApplyT(func(v *MountTarget) pulumi.StringOutput { return v.FileSystemId }).(pulumi.StringOutput)
 }
 
-// The domain name of the Mount point.
+// (String) The domain name of the Mount point.
 func (o MountTargetOutput) MountTargetDomain() pulumi.StringOutput {
 	return o.ApplyT(func(v *MountTarget) pulumi.StringOutput { return v.MountTargetDomain }).(pulumi.StringOutput)
 }
 
-// Network type.
+// Network type. Supported values:
+// - `Vpc`: Virtual Private Cloud.
 func (o MountTargetOutput) NetworkType() pulumi.StringOutput {
 	return o.ApplyT(func(v *MountTarget) pulumi.StringOutput { return v.NetworkType }).(pulumi.StringOutput)
 }

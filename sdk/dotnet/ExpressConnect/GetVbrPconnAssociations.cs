@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         /// <summary>
         /// This data source provides Express Connect Vbr Pconn Association available to the user.
         /// 
-        /// &gt; **NOTE:** Available in 1.196.0+
+        /// &gt; **NOTE:** Available since v1.196.0.
         /// 
         /// ## Example Usage
         /// 
@@ -48,7 +48,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         /// <summary>
         /// This data source provides Express Connect Vbr Pconn Association available to the user.
         /// 
-        /// &gt; **NOTE:** Available in 1.196.0+
+        /// &gt; **NOTE:** Available since v1.196.0.
         /// 
         /// ## Example Usage
         /// 
@@ -82,7 +82,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         /// <summary>
         /// This data source provides Express Connect Vbr Pconn Association available to the user.
         /// 
-        /// &gt; **NOTE:** Available in 1.196.0+
+        /// &gt; **NOTE:** Available since v1.196.0.
         /// 
         /// ## Example Usage
         /// 
@@ -196,7 +196,7 @@ namespace Pulumi.AliCloud.ExpressConnect
     public sealed class GetVbrPconnAssociationsResult
     {
         /// <summary>
-        /// A list of Vbr Pconn Association Entries. Each element contains the following attributes:
+        /// A list of Vbr Pconn Association Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetVbrPconnAssociationsAssociationResult> Associations;
         /// <summary>
@@ -208,7 +208,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         public readonly int? PageNumber;
         public readonly int? PageSize;
         /// <summary>
-        /// The ID of the VBR instance.
+        /// (String) The ID of the VBR instance.
         /// </summary>
         public readonly string? VbrId;
 

@@ -33,8 +33,10 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.alicloud.esa.EsaFunctions;
- * import com.pulumi.alicloud.esa.inputs.GetSitesArgs;
+ * import com.pulumi.alicloud.esa.RatePlanInstance;
+ * import com.pulumi.alicloud.esa.RatePlanInstanceArgs;
+ * import com.pulumi.random.Integer;
+ * import com.pulumi.random.IntegerArgs;
  * import com.pulumi.alicloud.esa.Site;
  * import com.pulumi.alicloud.esa.SiteArgs;
  * import com.pulumi.alicloud.esa.CompressionRule;
@@ -52,15 +54,27 @@ import javax.annotation.Nullable;
  *     }}{@code
  * 
  *     public static void stack(Context ctx) }{{@code
- *         final var default = EsaFunctions.getSites(GetSitesArgs.builder()
- *             .planSubscribeType("enterpriseplan")
+ *         var example = new RatePlanInstance("example", RatePlanInstanceArgs.builder()
+ *             .type("NS")
+ *             .autoRenew(false)
+ *             .period(1)
+ *             .paymentType("Subscription")
+ *             .coverage("overseas")
+ *             .autoPay(true)
+ *             .planName("high")
  *             .build());
  * 
- *         var example = new Site("example", SiteArgs.builder()
- *             .siteName("compression.example.com")
- *             .instanceId(default_.sites()[0].instanceId())
- *             .coverage("domestic")
+ *         var default_ = new Integer("default", IntegerArgs.builder()
+ *             .min(10000)
+ *             .max(99999)
+ *             .build());
+ * 
+ *         var exampleSite = new Site("exampleSite", SiteArgs.builder()
+ *             .siteName(String.format("compression-%s.com", default_.get("result")))
+ *             .instanceId(example.id())
+ *             .coverage("overseas")
  *             .accessType("NS")
+ *             .flattenMode("flatten_at_root")
  *             .build());
  * 
  *         var defaultCompressionRule = new CompressionRule("defaultCompressionRule", CompressionRuleArgs.builder()
@@ -69,7 +83,7 @@ import javax.annotation.Nullable;
  *             .rule("http.host eq }&#92;{@code "video.example.com}&#92;{@code "")
  *             .siteVersion(0)
  *             .ruleName("rule_example")
- *             .siteId(example.id())
+ *             .siteId(exampleSite.id())
  *             .zstd("off")
  *             .ruleEnable("off")
  *             .build());
@@ -107,14 +121,14 @@ public class CompressionRule extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.brotli);
     }
     /**
-     * Config Id
+     * (Int) Config Id
      * 
      */
     @Export(name="configId", refs={Integer.class}, tree="[0]")
     private Output<Integer> configId;
 
     /**
-     * @return Config Id
+     * @return (Int) Config Id
      * 
      */
     public Output<Integer> configId() {
@@ -153,18 +167,18 @@ public class CompressionRule extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.rule);
     }
     /**
-     * Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
+     * Rule switch. When adding global configuration, this parameter does not need to be set. When the configuration leaves it out, the current server value is kept instead of sending an empty value, so an update never overwrites it with an invalid empty rule switch. Value range:
      * 
      */
     @Export(name="ruleEnable", refs={String.class}, tree="[0]")
-    private Output</* @Nullable */ String> ruleEnable;
+    private Output<String> ruleEnable;
 
     /**
-     * @return Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
+     * @return Rule switch. When adding global configuration, this parameter does not need to be set. When the configuration leaves it out, the current server value is kept instead of sending an empty value, so an update never overwrites it with an invalid empty rule switch. Value range:
      * 
      */
-    public Output<Optional<String>> ruleEnable() {
-        return Codegen.optional(this.ruleEnable);
+    public Output<String> ruleEnable() {
+        return this.ruleEnable;
     }
     /**
      * Rule name. When adding global configuration, this parameter does not need to be set.
@@ -209,14 +223,14 @@ public class CompressionRule extends com.pulumi.resources.CustomResource {
         return this.siteId;
     }
     /**
-     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
      * 
      */
     @Export(name="siteVersion", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> siteVersion;
 
     /**
-     * @return The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+     * @return The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
      * 
      */
     public Output<Optional<Integer>> siteVersion() {

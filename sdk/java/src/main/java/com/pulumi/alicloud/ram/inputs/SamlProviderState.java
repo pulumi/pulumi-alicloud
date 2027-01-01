@@ -16,18 +16,33 @@ public final class SamlProviderState extends com.pulumi.resources.ResourceArgs {
     public static final SamlProviderState Empty = new SamlProviderState();
 
     /**
-     * The identity provider&#39;s ARN.
+     * (String) The identity provider&#39;s ARN.
      * 
      */
     @Import(name="arn")
     private @Nullable Output<String> arn;
 
     /**
-     * @return The identity provider&#39;s ARN.
+     * @return (String) The identity provider&#39;s ARN.
      * 
      */
     public Optional<Output<String>> arn() {
         return Optional.ofNullable(this.arn);
+    }
+
+    /**
+     * The signature algorithm used by the Alibaba Cloud SP. Valid values: `rsa-sha256`, `rsa-sha1`. Defaults to `rsa-sha1`.
+     * 
+     */
+    @Import(name="authnSignAlgo")
+    private @Nullable Output<String> authnSignAlgo;
+
+    /**
+     * @return The signature algorithm used by the Alibaba Cloud SP. Valid values: `rsa-sha256`, `rsa-sha1`. Defaults to `rsa-sha1`.
+     * 
+     */
+    public Optional<Output<String>> authnSignAlgo() {
+        return Optional.ofNullable(this.authnSignAlgo);
     }
 
     /**
@@ -78,14 +93,14 @@ public final class SamlProviderState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Update time.
+     * (String) Update time.
      * 
      */
     @Import(name="updateDate")
     private @Nullable Output<String> updateDate;
 
     /**
-     * @return Update time.
+     * @return (String) Update time.
      * 
      */
     public Optional<Output<String>> updateDate() {
@@ -96,6 +111,7 @@ public final class SamlProviderState extends com.pulumi.resources.ResourceArgs {
 
     private SamlProviderState(SamlProviderState $) {
         this.arn = $.arn;
+        this.authnSignAlgo = $.authnSignAlgo;
         this.description = $.description;
         this.encodedsamlMetadataDocument = $.encodedsamlMetadataDocument;
         this.samlProviderName = $.samlProviderName;
@@ -121,7 +137,7 @@ public final class SamlProviderState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param arn The identity provider&#39;s ARN.
+         * @param arn (String) The identity provider&#39;s ARN.
          * 
          * @return builder
          * 
@@ -132,13 +148,34 @@ public final class SamlProviderState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param arn The identity provider&#39;s ARN.
+         * @param arn (String) The identity provider&#39;s ARN.
          * 
          * @return builder
          * 
          */
         public Builder arn(String arn) {
             return arn(Output.of(arn));
+        }
+
+        /**
+         * @param authnSignAlgo The signature algorithm used by the Alibaba Cloud SP. Valid values: `rsa-sha256`, `rsa-sha1`. Defaults to `rsa-sha1`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder authnSignAlgo(@Nullable Output<String> authnSignAlgo) {
+            $.authnSignAlgo = authnSignAlgo;
+            return this;
+        }
+
+        /**
+         * @param authnSignAlgo The signature algorithm used by the Alibaba Cloud SP. Valid values: `rsa-sha256`, `rsa-sha1`. Defaults to `rsa-sha1`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder authnSignAlgo(String authnSignAlgo) {
+            return authnSignAlgo(Output.of(authnSignAlgo));
         }
 
         /**
@@ -207,7 +244,7 @@ public final class SamlProviderState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param updateDate Update time.
+         * @param updateDate (String) Update time.
          * 
          * @return builder
          * 
@@ -218,7 +255,7 @@ public final class SamlProviderState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param updateDate Update time.
+         * @param updateDate (String) Update time.
          * 
          * @return builder
          * 

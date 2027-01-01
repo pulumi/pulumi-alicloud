@@ -33,7 +33,7 @@ class SearchIndexArgs:
         :param pulumi.Input[_builtins.str] instance_name: The name of the OTS instance in which table will located.
         :param pulumi.Input[Sequence[pulumi.Input['SearchIndexSchemaArgs']]] schemas: The schema of the search index. If changed, a new index would be created. See `schema` below.
         :param pulumi.Input[_builtins.str] table_name: The name of the OTS table. If changed, a new table would be created.
-        :param pulumi.Input[_builtins.int] time_to_live: The index type of the OTS Table. Specifies the retention period of data in the search index. Unit: seconds. Default value: -1.
+        :param pulumi.Input[_builtins.int] time_to_live: The index type of the OTS Table. Specifies the retention period of data in the search index. Unit: seconds. Default value: `-1`.
                If the retention period exceeds the TTL value, OTS automatically deletes expired data.
         """
         pulumi.set(__self__, "index_name", index_name)
@@ -95,7 +95,7 @@ class SearchIndexArgs:
     @pulumi.getter(name="timeToLive")
     def time_to_live(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The index type of the OTS Table. Specifies the retention period of data in the search index. Unit: seconds. Default value: -1.
+        The index type of the OTS Table. Specifies the retention period of data in the search index. Unit: seconds. Default value: `-1`.
         If the retention period exceeds the TTL value, OTS automatically deletes expired data.
         """
         return pulumi.get(self, "time_to_live")
@@ -120,15 +120,15 @@ class _SearchIndexState:
         """
         Input properties used for looking up and filtering SearchIndex resources.
 
-        :param pulumi.Input[_builtins.int] create_time: The search index create time.
-        :param pulumi.Input[_builtins.int] current_sync_timestamp: The timestamp for sync phase.
-        :param pulumi.Input[_builtins.str] index_id: The index id of the search index which could not be changed.
+        :param pulumi.Input[_builtins.int] create_time: (Int) The search index create time.
+        :param pulumi.Input[_builtins.int] current_sync_timestamp: (Int) The timestamp for sync phase.
+        :param pulumi.Input[_builtins.str] index_id: (String) The index id of the search index which could not be changed.
         :param pulumi.Input[_builtins.str] index_name: The index name of the OTS Table. If changed, a new index would be created.
         :param pulumi.Input[_builtins.str] instance_name: The name of the OTS instance in which table will located.
         :param pulumi.Input[Sequence[pulumi.Input['SearchIndexSchemaArgs']]] schemas: The schema of the search index. If changed, a new index would be created. See `schema` below.
-        :param pulumi.Input[_builtins.str] sync_phase: The search index sync phase. possible values: `Full`, `Incr`.
+        :param pulumi.Input[_builtins.str] sync_phase: (String) The search index sync phase. possible values: `Full`, `Incr`.
         :param pulumi.Input[_builtins.str] table_name: The name of the OTS table. If changed, a new table would be created.
-        :param pulumi.Input[_builtins.int] time_to_live: The index type of the OTS Table. Specifies the retention period of data in the search index. Unit: seconds. Default value: -1.
+        :param pulumi.Input[_builtins.int] time_to_live: The index type of the OTS Table. Specifies the retention period of data in the search index. Unit: seconds. Default value: `-1`.
                If the retention period exceeds the TTL value, OTS automatically deletes expired data.
         """
         if create_time is not None:
@@ -154,7 +154,7 @@ class _SearchIndexState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The search index create time.
+        (Int) The search index create time.
         """
         return pulumi.get(self, "create_time")
 
@@ -166,7 +166,7 @@ class _SearchIndexState:
     @pulumi.getter(name="currentSyncTimestamp")
     def current_sync_timestamp(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The timestamp for sync phase.
+        (Int) The timestamp for sync phase.
         """
         return pulumi.get(self, "current_sync_timestamp")
 
@@ -178,7 +178,7 @@ class _SearchIndexState:
     @pulumi.getter(name="indexId")
     def index_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The index id of the search index which could not be changed.
+        (String) The index id of the search index which could not be changed.
         """
         return pulumi.get(self, "index_id")
 
@@ -226,7 +226,7 @@ class _SearchIndexState:
     @pulumi.getter(name="syncPhase")
     def sync_phase(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The search index sync phase. possible values: `Full`, `Incr`.
+        (String) The search index sync phase. possible values: `Full`, `Incr`.
         """
         return pulumi.get(self, "sync_phase")
 
@@ -250,7 +250,7 @@ class _SearchIndexState:
     @pulumi.getter(name="timeToLive")
     def time_to_live(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The index type of the OTS Table. Specifies the retention period of data in the search index. Unit: seconds. Default value: -1.
+        The index type of the OTS Table. Specifies the retention period of data in the search index. Unit: seconds. Default value: `-1`.
         If the retention period exceeds the TTL value, OTS automatically deletes expired data.
         """
         return pulumi.get(self, "time_to_live")
@@ -279,22 +279,24 @@ class SearchIndex(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.187.0.
 
+        > **NOTE:** The examples use short fixed OTS instance names (`tf-example-ots2`, `tf-example-ots3`) to fit the 16-byte instance name limit. Destroy the instance before running an example again with the same account, or change the name.
+
+        > **NOTE:** The search index API does not return every configured value, so the imported `schema` is a best-effort reconstruction. `store` is returned only when the service keeps it, the default `PrimaryKeySort` sorter is added when the index has no custom sort, and the `mode` of a `FieldSort` sorter cannot be read back. Review the plan after importing and align the configuration with the imported state; the importer only fills `schema` when the state does not have one, and normal refreshes never rewrite the configured schema.
+
+        > **NOTE:** `schema.field_schema` remains a list in configuration, but the Provider ignores only the top-level field order when comparing the enclosing `schema` block. Changing only the field order does not change the index or propose replacement; changing field membership or values still forces replacement. Order normalization changes the hash used to represent the existing `schema` state, so review the first plan after upgrading the Provider before applying it.
+
         ## Example Usage
 
         ```python
         import pulumi
         import pulumi_alicloud as alicloud
-        import pulumi_random as random
 
         config = pulumi.Config()
         name = config.get("name")
         if name is None:
             name = "tf-example"
-        default = random.Integer("default",
-            min=10000,
-            max=99999)
-        default_instance = alicloud.ots.Instance("default",
-            name=f"{name}-{default['result']}",
+        default = alicloud.ots.Instance("default",
+            name="tf-example-ots3",
             description=name,
             accessed_by="Any",
             tags={
@@ -302,7 +304,7 @@ class SearchIndex(pulumi.CustomResource):
                 "For": "example",
             })
         default_table = alicloud.ots.Table("default",
-            instance_name=default_instance.name,
+            instance_name=default.name,
             table_name="tf_example",
             time_to_live=-1,
             max_version=1,
@@ -323,7 +325,7 @@ class SearchIndex(pulumi.CustomResource):
                 },
             ])
         default_search_index = alicloud.ots.SearchIndex("default",
-            instance_name=default_instance.name,
+            instance_name=default.name,
             table_name=default_table.table_name,
             index_name="example_index",
             time_to_live=-1,
@@ -376,6 +378,114 @@ class SearchIndex(pulumi.CustomResource):
 
         📚 Need more examples? VIEW MORE EXAMPLES
 
+        ### Search Index with Nested, Vector, Date and Virtual Fields
+
+        ```python
+        import pulumi
+        import pulumi_alicloud as alicloud
+
+        default = alicloud.ots.Instance("default",
+            name="tf-example-ots2",
+            description="tf-example-ots2",
+            accessed_by="Any")
+        default_table = alicloud.ots.Table("default",
+            instance_name=default.name,
+            table_name="terraform_example_nested",
+            primary_keys=[
+                {
+                    "name": "pk1",
+                    "type": "Integer",
+                },
+                {
+                    "name": "pk2",
+                    "type": "String",
+                },
+            ],
+            defined_columns=[
+                {
+                    "name": "vector_col",
+                    "type": "String",
+                },
+                {
+                    "name": "fuzzy_col",
+                    "type": "String",
+                },
+                {
+                    "name": "nested_col",
+                    "type": "String",
+                },
+                {
+                    "name": "date_col",
+                    "type": "String",
+                },
+            ],
+            time_to_live=-1,
+            max_version=1)
+        default_search_index = alicloud.ots.SearchIndex("default",
+            instance_name=default.name,
+            table_name=default_table.table_name,
+            index_name="terraform_example_nested_index",
+            time_to_live=-1,
+            schemas=[{
+                "field_schemas": [
+                    {
+                        "field_name": "vector_col",
+                        "field_type": "Vector",
+                        "vector_options": {
+                            "data_type": "float32",
+                            "dimension": 4,
+                            "metric_type": "cosine",
+                        },
+                    },
+                    {
+                        "field_name": "fuzzy_col",
+                        "field_type": "FuzzyKeyword",
+                    },
+                    {
+                        "field_name": "nested_col",
+                        "field_type": "Nested",
+                        "sub_field_schemas": [
+                            {
+                                "field_name": "nested_long",
+                                "field_type": "Long",
+                                "enable_sort_and_agg": True,
+                            },
+                            {
+                                "field_name": "nested_text",
+                                "field_type": "Text",
+                                "analyzer": "SingleWord",
+                                "store": True,
+                            },
+                            {
+                                "field_name": "nested_virtual",
+                                "field_type": "Keyword",
+                                "is_virtual_field": True,
+                                "source_field_name": "pk2",
+                            },
+                        ],
+                    },
+                    {
+                        "field_name": "date_col",
+                        "field_type": "Date",
+                        "date_format_lists": [
+                            "yyyy-MM-dd HH:mm:ss",
+                            "yyyy-MM-dd",
+                        ],
+                    },
+                    {
+                        "field_name": "virtual_keyword",
+                        "field_type": "Keyword",
+                        "is_virtual_field": True,
+                        "source_field_name": "pk2",
+                    },
+                    {
+                        "field_name": "pk2",
+                        "field_type": "Text",
+                    },
+                ],
+            }])
+        ```
+
         ## Import
 
         OTS search index can be imported using id, e.g.
@@ -384,6 +494,8 @@ class SearchIndex(pulumi.CustomResource):
         $ pulumi import alicloud:ots/searchIndex:SearchIndex index1 <instance_name>:<table_name>:<index_name>:<index_type>
         ```
 
+        The importer reads `schema`, `instance_name`, `table_name`, `index_name` and `time_to_live` from the existing search index.
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -391,7 +503,7 @@ class SearchIndex(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] instance_name: The name of the OTS instance in which table will located.
         :param pulumi.Input[Sequence[pulumi.Input[Union['SearchIndexSchemaArgs', 'SearchIndexSchemaArgsDict', 'outputs.SearchIndexSchema']]]] schemas: The schema of the search index. If changed, a new index would be created. See `schema` below.
         :param pulumi.Input[_builtins.str] table_name: The name of the OTS table. If changed, a new table would be created.
-        :param pulumi.Input[_builtins.int] time_to_live: The index type of the OTS Table. Specifies the retention period of data in the search index. Unit: seconds. Default value: -1.
+        :param pulumi.Input[_builtins.int] time_to_live: The index type of the OTS Table. Specifies the retention period of data in the search index. Unit: seconds. Default value: `-1`.
                If the retention period exceeds the TTL value, OTS automatically deletes expired data.
         """
         ...
@@ -407,22 +519,24 @@ class SearchIndex(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.187.0.
 
+        > **NOTE:** The examples use short fixed OTS instance names (`tf-example-ots2`, `tf-example-ots3`) to fit the 16-byte instance name limit. Destroy the instance before running an example again with the same account, or change the name.
+
+        > **NOTE:** The search index API does not return every configured value, so the imported `schema` is a best-effort reconstruction. `store` is returned only when the service keeps it, the default `PrimaryKeySort` sorter is added when the index has no custom sort, and the `mode` of a `FieldSort` sorter cannot be read back. Review the plan after importing and align the configuration with the imported state; the importer only fills `schema` when the state does not have one, and normal refreshes never rewrite the configured schema.
+
+        > **NOTE:** `schema.field_schema` remains a list in configuration, but the Provider ignores only the top-level field order when comparing the enclosing `schema` block. Changing only the field order does not change the index or propose replacement; changing field membership or values still forces replacement. Order normalization changes the hash used to represent the existing `schema` state, so review the first plan after upgrading the Provider before applying it.
+
         ## Example Usage
 
         ```python
         import pulumi
         import pulumi_alicloud as alicloud
-        import pulumi_random as random
 
         config = pulumi.Config()
         name = config.get("name")
         if name is None:
             name = "tf-example"
-        default = random.Integer("default",
-            min=10000,
-            max=99999)
-        default_instance = alicloud.ots.Instance("default",
-            name=f"{name}-{default['result']}",
+        default = alicloud.ots.Instance("default",
+            name="tf-example-ots3",
             description=name,
             accessed_by="Any",
             tags={
@@ -430,7 +544,7 @@ class SearchIndex(pulumi.CustomResource):
                 "For": "example",
             })
         default_table = alicloud.ots.Table("default",
-            instance_name=default_instance.name,
+            instance_name=default.name,
             table_name="tf_example",
             time_to_live=-1,
             max_version=1,
@@ -451,7 +565,7 @@ class SearchIndex(pulumi.CustomResource):
                 },
             ])
         default_search_index = alicloud.ots.SearchIndex("default",
-            instance_name=default_instance.name,
+            instance_name=default.name,
             table_name=default_table.table_name,
             index_name="example_index",
             time_to_live=-1,
@@ -504,6 +618,114 @@ class SearchIndex(pulumi.CustomResource):
 
         📚 Need more examples? VIEW MORE EXAMPLES
 
+        ### Search Index with Nested, Vector, Date and Virtual Fields
+
+        ```python
+        import pulumi
+        import pulumi_alicloud as alicloud
+
+        default = alicloud.ots.Instance("default",
+            name="tf-example-ots2",
+            description="tf-example-ots2",
+            accessed_by="Any")
+        default_table = alicloud.ots.Table("default",
+            instance_name=default.name,
+            table_name="terraform_example_nested",
+            primary_keys=[
+                {
+                    "name": "pk1",
+                    "type": "Integer",
+                },
+                {
+                    "name": "pk2",
+                    "type": "String",
+                },
+            ],
+            defined_columns=[
+                {
+                    "name": "vector_col",
+                    "type": "String",
+                },
+                {
+                    "name": "fuzzy_col",
+                    "type": "String",
+                },
+                {
+                    "name": "nested_col",
+                    "type": "String",
+                },
+                {
+                    "name": "date_col",
+                    "type": "String",
+                },
+            ],
+            time_to_live=-1,
+            max_version=1)
+        default_search_index = alicloud.ots.SearchIndex("default",
+            instance_name=default.name,
+            table_name=default_table.table_name,
+            index_name="terraform_example_nested_index",
+            time_to_live=-1,
+            schemas=[{
+                "field_schemas": [
+                    {
+                        "field_name": "vector_col",
+                        "field_type": "Vector",
+                        "vector_options": {
+                            "data_type": "float32",
+                            "dimension": 4,
+                            "metric_type": "cosine",
+                        },
+                    },
+                    {
+                        "field_name": "fuzzy_col",
+                        "field_type": "FuzzyKeyword",
+                    },
+                    {
+                        "field_name": "nested_col",
+                        "field_type": "Nested",
+                        "sub_field_schemas": [
+                            {
+                                "field_name": "nested_long",
+                                "field_type": "Long",
+                                "enable_sort_and_agg": True,
+                            },
+                            {
+                                "field_name": "nested_text",
+                                "field_type": "Text",
+                                "analyzer": "SingleWord",
+                                "store": True,
+                            },
+                            {
+                                "field_name": "nested_virtual",
+                                "field_type": "Keyword",
+                                "is_virtual_field": True,
+                                "source_field_name": "pk2",
+                            },
+                        ],
+                    },
+                    {
+                        "field_name": "date_col",
+                        "field_type": "Date",
+                        "date_format_lists": [
+                            "yyyy-MM-dd HH:mm:ss",
+                            "yyyy-MM-dd",
+                        ],
+                    },
+                    {
+                        "field_name": "virtual_keyword",
+                        "field_type": "Keyword",
+                        "is_virtual_field": True,
+                        "source_field_name": "pk2",
+                    },
+                    {
+                        "field_name": "pk2",
+                        "field_type": "Text",
+                    },
+                ],
+            }])
+        ```
+
         ## Import
 
         OTS search index can be imported using id, e.g.
@@ -511,6 +733,8 @@ class SearchIndex(pulumi.CustomResource):
         ```sh
         $ pulumi import alicloud:ots/searchIndex:SearchIndex index1 <instance_name>:<table_name>:<index_name>:<index_type>
         ```
+
+        The importer reads `schema`, `instance_name`, `table_name`, `index_name` and `time_to_live` from the existing search index.
 
 
         :param str resource_name: The name of the resource.
@@ -585,15 +809,15 @@ class SearchIndex(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.int] create_time: The search index create time.
-        :param pulumi.Input[_builtins.int] current_sync_timestamp: The timestamp for sync phase.
-        :param pulumi.Input[_builtins.str] index_id: The index id of the search index which could not be changed.
+        :param pulumi.Input[_builtins.int] create_time: (Int) The search index create time.
+        :param pulumi.Input[_builtins.int] current_sync_timestamp: (Int) The timestamp for sync phase.
+        :param pulumi.Input[_builtins.str] index_id: (String) The index id of the search index which could not be changed.
         :param pulumi.Input[_builtins.str] index_name: The index name of the OTS Table. If changed, a new index would be created.
         :param pulumi.Input[_builtins.str] instance_name: The name of the OTS instance in which table will located.
         :param pulumi.Input[Sequence[pulumi.Input[Union['SearchIndexSchemaArgs', 'SearchIndexSchemaArgsDict', 'outputs.SearchIndexSchema']]]] schemas: The schema of the search index. If changed, a new index would be created. See `schema` below.
-        :param pulumi.Input[_builtins.str] sync_phase: The search index sync phase. possible values: `Full`, `Incr`.
+        :param pulumi.Input[_builtins.str] sync_phase: (String) The search index sync phase. possible values: `Full`, `Incr`.
         :param pulumi.Input[_builtins.str] table_name: The name of the OTS table. If changed, a new table would be created.
-        :param pulumi.Input[_builtins.int] time_to_live: The index type of the OTS Table. Specifies the retention period of data in the search index. Unit: seconds. Default value: -1.
+        :param pulumi.Input[_builtins.int] time_to_live: The index type of the OTS Table. Specifies the retention period of data in the search index. Unit: seconds. Default value: `-1`.
                If the retention period exceeds the TTL value, OTS automatically deletes expired data.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -639,7 +863,7 @@ class SearchIndex(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.int]:
         """
-        The search index create time.
+        (Int) The search index create time.
         """
         return pulumi.get(self, "create_time")
 
@@ -647,7 +871,7 @@ class SearchIndex(pulumi.CustomResource):
     @pulumi.getter(name="currentSyncTimestamp")
     def current_sync_timestamp(self) -> pulumi.Output[_builtins.int]:
         """
-        The timestamp for sync phase.
+        (Int) The timestamp for sync phase.
         """
         return pulumi.get(self, "current_sync_timestamp")
 
@@ -655,7 +879,7 @@ class SearchIndex(pulumi.CustomResource):
     @pulumi.getter(name="indexId")
     def index_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The index id of the search index which could not be changed.
+        (String) The index id of the search index which could not be changed.
         """
         return pulumi.get(self, "index_id")
 
@@ -687,7 +911,7 @@ class SearchIndex(pulumi.CustomResource):
     @pulumi.getter(name="syncPhase")
     def sync_phase(self) -> pulumi.Output[_builtins.str]:
         """
-        The search index sync phase. possible values: `Full`, `Incr`.
+        (String) The search index sync phase. possible values: `Full`, `Incr`.
         """
         return pulumi.get(self, "sync_phase")
 
@@ -703,7 +927,7 @@ class SearchIndex(pulumi.CustomResource):
     @pulumi.getter(name="timeToLive")
     def time_to_live(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The index type of the OTS Table. Specifies the retention period of data in the search index. Unit: seconds. Default value: -1.
+        The index type of the OTS Table. Specifies the retention period of data in the search index. Unit: seconds. Default value: `-1`.
         If the retention period exceeds the TTL value, OTS automatically deletes expired data.
         """
         return pulumi.get(self, "time_to_live")

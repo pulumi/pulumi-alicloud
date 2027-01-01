@@ -128,14 +128,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:vpc/networkAcl:NetworkAcl")
 public class NetworkAcl extends com.pulumi.resources.CustomResource {
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public Output<String> createTime() {
@@ -184,7 +184,7 @@ public class NetworkAcl extends com.pulumi.resources.CustomResource {
         return this.ingressAclEntries;
     }
     /**
-     * . Field &#39;name&#39; has been deprecated from provider version 1.122.0. New field &#39;network_acl_name&#39; instead.
+     * . Field `name` has been deprecated from provider version 1.122.0. New field `networkAclName` instead.
      * 
      * @deprecated Field &#39;name&#39; has been deprecated since provider version 1.122.0. New field &#39;network_acl_name&#39; instead.
      * 
@@ -194,7 +194,7 @@ public class NetworkAcl extends com.pulumi.resources.CustomResource {
     private Output<String> name;
 
     /**
-     * @return . Field &#39;name&#39; has been deprecated from provider version 1.122.0. New field &#39;network_acl_name&#39; instead.
+     * @return . Field `name` has been deprecated from provider version 1.122.0. New field `networkAclName` instead.
      * 
      */
     public Output<String> name() {
@@ -245,14 +245,14 @@ public class NetworkAcl extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.sourceNetworkAclId);
     }
     /**
-     * The state of the network ACL.
+     * (String) The state of the associated resource
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The state of the network ACL.
+     * @return (String) The state of the associated resource
      * 
      */
     public Output<String> status() {

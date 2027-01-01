@@ -69,9 +69,9 @@ type Domain struct {
 
 	// The ID of the global acceleration instance.
 	AcceleratorId pulumi.StringOutput `pulumi:"acceleratorId"`
-	// The accelerated domain name to be added. only top-level domain names are supported, such as 'example.com'.
+	// The accelerated domain name to be added. only top-level domain names are supported, such as `example.com`.
 	Domain pulumi.StringOutput `pulumi:"domain"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -113,18 +113,18 @@ func GetDomain(ctx *pulumi.Context,
 type domainState struct {
 	// The ID of the global acceleration instance.
 	AcceleratorId *string `pulumi:"acceleratorId"`
-	// The accelerated domain name to be added. only top-level domain names are supported, such as 'example.com'.
+	// The accelerated domain name to be added. only top-level domain names are supported, such as `example.com`.
 	Domain *string `pulumi:"domain"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status *string `pulumi:"status"`
 }
 
 type DomainState struct {
 	// The ID of the global acceleration instance.
 	AcceleratorId pulumi.StringPtrInput
-	// The accelerated domain name to be added. only top-level domain names are supported, such as 'example.com'.
+	// The accelerated domain name to be added. only top-level domain names are supported, such as `example.com`.
 	Domain pulumi.StringPtrInput
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringPtrInput
 }
 
@@ -141,7 +141,7 @@ func DomainExists(ctx *pulumi.Context,
 type domainArgs struct {
 	// The ID of the global acceleration instance.
 	AcceleratorId string `pulumi:"acceleratorId"`
-	// The accelerated domain name to be added. only top-level domain names are supported, such as 'example.com'.
+	// The accelerated domain name to be added. only top-level domain names are supported, such as `example.com`.
 	Domain string `pulumi:"domain"`
 }
 
@@ -149,7 +149,7 @@ type domainArgs struct {
 type DomainArgs struct {
 	// The ID of the global acceleration instance.
 	AcceleratorId pulumi.StringInput
-	// The accelerated domain name to be added. only top-level domain names are supported, such as 'example.com'.
+	// The accelerated domain name to be added. only top-level domain names are supported, such as `example.com`.
 	Domain pulumi.StringInput
 }
 
@@ -245,12 +245,12 @@ func (o DomainOutput) AcceleratorId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Domain) pulumi.StringOutput { return v.AcceleratorId }).(pulumi.StringOutput)
 }
 
-// The accelerated domain name to be added. only top-level domain names are supported, such as 'example.com'.
+// The accelerated domain name to be added. only top-level domain names are supported, such as `example.com`.
 func (o DomainOutput) Domain() pulumi.StringOutput {
 	return o.ApplyT(func(v *Domain) pulumi.StringOutput { return v.Domain }).(pulumi.StringOutput)
 }
 
-// The status of the resource
+// (String) The status of the resource
 func (o DomainOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Domain) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

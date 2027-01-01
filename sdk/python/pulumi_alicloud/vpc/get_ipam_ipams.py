@@ -71,7 +71,7 @@ class GetIpamIpamsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Ipam IDs.
+        (List) A list of Ipam IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -79,7 +79,7 @@ class GetIpamIpamsResult:
     @pulumi.getter(name="ipamId")
     def ipam_id(self) -> Optional[_builtins.str]:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "ipam_id")
 
@@ -87,7 +87,7 @@ class GetIpamIpamsResult:
     @pulumi.getter(name="ipamName")
     def ipam_name(self) -> Optional[_builtins.str]:
         """
-        The name of the resource.
+        (String) The name of the resource.
         """
         return pulumi.get(self, "ipam_name")
 
@@ -95,7 +95,7 @@ class GetIpamIpamsResult:
     @pulumi.getter
     def ipams(self) -> Sequence['outputs.GetIpamIpamsIpamResult']:
         """
-        A list of Ipam Entries. Each element contains the following attributes:
+        A list of Ipam Entries.
         """
         return pulumi.get(self, "ipams")
 
@@ -108,7 +108,7 @@ class GetIpamIpamsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of name of Ipams.
+        (List) A list of name of Ipams.
         """
         return pulumi.get(self, "names")
 
@@ -121,7 +121,7 @@ class GetIpamIpamsResult:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the resource group.
+        (String) The ID of the resource group.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -129,7 +129,7 @@ class GetIpamIpamsResult:
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        The tag of the resource.
+        (Map) The tag of the resource.
         """
         return pulumi.get(self, "tags")
 

@@ -54,6 +54,12 @@ namespace Pulumi.AliCloud.Ecs
     public partial class EcsDeploymentSet : global::Pulumi.CustomResource
     {
         /// <summary>
+        /// The affinity level of the deployment set. Instances in the deployment set are distributed according to this affinity. Valid values: `1` to `10`. Defaults to `1` when omitted during creation. Removing this argument after creation retains the current remote value instead of resetting it to `1`. **NOTE:** This parameter can be set only when `Strategy` is `Availability`.
+        /// </summary>
+        [Output("affinity")]
+        public Output<int> Affinity { get; private set; } = null!;
+
+        /// <summary>
         /// The name of the deployment set. The name must be `2` to `128` characters in length and can contain letters, digits, colons (:), underscores (_), and hyphens (-). It must start with a letter and cannot start with `http://` or `https://`.
         /// </summary>
         [Output("deploymentSetName")]
@@ -66,18 +72,24 @@ namespace Pulumi.AliCloud.Ecs
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// Field `Domain` has been deprecated from provider version 1.243.0.
+        /// Field `Domain` has been deprecated from provider version 1.243.0. Valid values: `Default`.
         /// </summary>
         [Output("domain")]
         [Obsolete(@"Field `Domain` has been deprecated from provider version 1.243.0.")]
         public Output<string> Domain { get; private set; } = null!;
 
         /// <summary>
-        /// Field `Granularity` has been deprecated from provider version 1.243.0.
+        /// Field `Granularity` has been deprecated from provider version 1.243.0. Valid values: `Host`, `Sw`, `Rack`. Values read from the API are normalized to this legacy capitalization.
         /// </summary>
         [Output("granularity")]
         [Obsolete(@"Field `Granularity` has been deprecated from provider version 1.243.0.")]
         public Output<string> Granularity { get; private set; } = null!;
+
+        /// <summary>
+        /// The number of groups for the deployment set group high availability policy. Valid values: `1` to `7`. Defaults to `3`. **NOTE:** This parameter takes effect only when `Strategy` is set to `AvailabilityGroup`.
+        /// </summary>
+        [Output("groupCount")]
+        public Output<int> GroupCount { get; private set; } = null!;
 
         /// <summary>
         /// The emergency solution to use in the situation where instances in the deployment set cannot be evenly distributed to different zones due to resource insufficiency after the instances failover. Valid values:
@@ -92,6 +104,12 @@ namespace Pulumi.AliCloud.Ecs
         /// </summary>
         [Output("strategy")]
         public Output<string> Strategy { get; private set; } = null!;
+
+        /// <summary>
+        /// The deployment type. Defaults to `Host`. Valid values: `Host` (physical machine), `Sw` (switch), and `Rack` (rack). **NOTE:** This parameter can be set only when `Strategy` is `Availability`.
+        /// </summary>
+        [Output("type")]
+        public Output<string> Type { get; private set; } = null!;
 
 
         /// <summary>
@@ -140,6 +158,12 @@ namespace Pulumi.AliCloud.Ecs
     public sealed class EcsDeploymentSetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
+        /// The affinity level of the deployment set. Instances in the deployment set are distributed according to this affinity. Valid values: `1` to `10`. Defaults to `1` when omitted during creation. Removing this argument after creation retains the current remote value instead of resetting it to `1`. **NOTE:** This parameter can be set only when `Strategy` is `Availability`.
+        /// </summary>
+        [Input("affinity")]
+        public Input<int>? Affinity { get; set; }
+
+        /// <summary>
         /// The name of the deployment set. The name must be `2` to `128` characters in length and can contain letters, digits, colons (:), underscores (_), and hyphens (-). It must start with a letter and cannot start with `http://` or `https://`.
         /// </summary>
         [Input("deploymentSetName")]
@@ -152,18 +176,24 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// Field `Domain` has been deprecated from provider version 1.243.0.
+        /// Field `Domain` has been deprecated from provider version 1.243.0. Valid values: `Default`.
         /// </summary>
         [Input("domain")]
         [Obsolete(@"Field `Domain` has been deprecated from provider version 1.243.0.")]
         public Input<string>? Domain { get; set; }
 
         /// <summary>
-        /// Field `Granularity` has been deprecated from provider version 1.243.0.
+        /// Field `Granularity` has been deprecated from provider version 1.243.0. Valid values: `Host`, `Sw`, `Rack`. Values read from the API are normalized to this legacy capitalization.
         /// </summary>
         [Input("granularity")]
         [Obsolete(@"Field `Granularity` has been deprecated from provider version 1.243.0.")]
         public Input<string>? Granularity { get; set; }
+
+        /// <summary>
+        /// The number of groups for the deployment set group high availability policy. Valid values: `1` to `7`. Defaults to `3`. **NOTE:** This parameter takes effect only when `Strategy` is set to `AvailabilityGroup`.
+        /// </summary>
+        [Input("groupCount")]
+        public Input<int>? GroupCount { get; set; }
 
         /// <summary>
         /// The emergency solution to use in the situation where instances in the deployment set cannot be evenly distributed to different zones due to resource insufficiency after the instances failover. Valid values:
@@ -178,6 +208,12 @@ namespace Pulumi.AliCloud.Ecs
         /// </summary>
         [Input("strategy")]
         public Input<string>? Strategy { get; set; }
+
+        /// <summary>
+        /// The deployment type. Defaults to `Host`. Valid values: `Host` (physical machine), `Sw` (switch), and `Rack` (rack). **NOTE:** This parameter can be set only when `Strategy` is `Availability`.
+        /// </summary>
+        [Input("type")]
+        public Input<string>? Type { get; set; }
 
         public EcsDeploymentSetArgs()
         {
@@ -188,6 +224,12 @@ namespace Pulumi.AliCloud.Ecs
     public sealed class EcsDeploymentSetState : global::Pulumi.ResourceArgs
     {
         /// <summary>
+        /// The affinity level of the deployment set. Instances in the deployment set are distributed according to this affinity. Valid values: `1` to `10`. Defaults to `1` when omitted during creation. Removing this argument after creation retains the current remote value instead of resetting it to `1`. **NOTE:** This parameter can be set only when `Strategy` is `Availability`.
+        /// </summary>
+        [Input("affinity")]
+        public Input<int>? Affinity { get; set; }
+
+        /// <summary>
         /// The name of the deployment set. The name must be `2` to `128` characters in length and can contain letters, digits, colons (:), underscores (_), and hyphens (-). It must start with a letter and cannot start with `http://` or `https://`.
         /// </summary>
         [Input("deploymentSetName")]
@@ -200,18 +242,24 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// Field `Domain` has been deprecated from provider version 1.243.0.
+        /// Field `Domain` has been deprecated from provider version 1.243.0. Valid values: `Default`.
         /// </summary>
         [Input("domain")]
         [Obsolete(@"Field `Domain` has been deprecated from provider version 1.243.0.")]
         public Input<string>? Domain { get; set; }
 
         /// <summary>
-        /// Field `Granularity` has been deprecated from provider version 1.243.0.
+        /// Field `Granularity` has been deprecated from provider version 1.243.0. Valid values: `Host`, `Sw`, `Rack`. Values read from the API are normalized to this legacy capitalization.
         /// </summary>
         [Input("granularity")]
         [Obsolete(@"Field `Granularity` has been deprecated from provider version 1.243.0.")]
         public Input<string>? Granularity { get; set; }
+
+        /// <summary>
+        /// The number of groups for the deployment set group high availability policy. Valid values: `1` to `7`. Defaults to `3`. **NOTE:** This parameter takes effect only when `Strategy` is set to `AvailabilityGroup`.
+        /// </summary>
+        [Input("groupCount")]
+        public Input<int>? GroupCount { get; set; }
 
         /// <summary>
         /// The emergency solution to use in the situation where instances in the deployment set cannot be evenly distributed to different zones due to resource insufficiency after the instances failover. Valid values:
@@ -226,6 +274,12 @@ namespace Pulumi.AliCloud.Ecs
         /// </summary>
         [Input("strategy")]
         public Input<string>? Strategy { get; set; }
+
+        /// <summary>
+        /// The deployment type. Defaults to `Host`. Valid values: `Host` (physical machine), `Sw` (switch), and `Rack` (rack). **NOTE:** This parameter can be set only when `Strategy` is `Availability`.
+        /// </summary>
+        [Input("type")]
+        public Input<string>? Type { get; set; }
 
         public EcsDeploymentSetState()
         {

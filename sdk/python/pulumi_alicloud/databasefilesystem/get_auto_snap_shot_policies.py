@@ -57,7 +57,7 @@ class GetAutoSnapShotPoliciesResult:
     @pulumi.getter(name="autoSnapShotPolicies")
     def auto_snap_shot_policies(self) -> Sequence['outputs.GetAutoSnapShotPoliciesAutoSnapShotPolicyResult']:
         """
-        A list of Auto Snap Shot Policy Entries. Each element contains the following attributes:
+        A list of Auto Snap Shot Policy Entries.
         """
         return pulumi.get(self, "auto_snap_shot_policies")
 
@@ -73,7 +73,7 @@ class GetAutoSnapShotPoliciesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Auto Snap Shot Policy IDs.
+        (List) A list of Auto Snap Shot Policy IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -86,7 +86,7 @@ class GetAutoSnapShotPoliciesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Auto Snap Shot Policy names.
+        (List) A list of Auto Snap Shot Policy names.
         """
         return pulumi.get(self, "names")
 
@@ -129,11 +129,11 @@ def get_auto_snap_shot_policies(ids: Optional[Sequence[_builtins.str]] = None,
                                 page_size: Optional[_builtins.int] = None,
                                 opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetAutoSnapShotPoliciesResult:
     """
-    > **NOTE:** This data source has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS](https://help.aliyun.com/en/dbfs/).
+    > **DEPRECATED:** This data source has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS](https://www.alibabacloud.com/help/en/dbfs/).
 
-    This data source provides Dbfs Auto Snap Shot Policy available to the user.[What is Auto Snap Shot Policy](https://help.aliyun.com/document_detail/469597.html)
+    This data source provides Dbfs Auto Snap Shot Policy available to the user.[What is Auto Snap Shot Policy](https://next.api.alibabacloud.com/document/DBFS/2020-04-18/CreateAutoSnapshotPolicy)
 
-    > **NOTE:** Available in 1.202.0+
+    > **NOTE:** Available since v1.202.0.
 
     ## Example Usage
 
@@ -175,11 +175,11 @@ def get_auto_snap_shot_policies_output(ids: pulumi.Input[Optional[Sequence[pulum
                                        page_size: pulumi.Input[Optional[_builtins.int]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAutoSnapShotPoliciesResult]:
     """
-    > **NOTE:** This data source has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS](https://help.aliyun.com/en/dbfs/).
+    > **DEPRECATED:** This data source has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS](https://www.alibabacloud.com/help/en/dbfs/).
 
-    This data source provides Dbfs Auto Snap Shot Policy available to the user.[What is Auto Snap Shot Policy](https://help.aliyun.com/document_detail/469597.html)
+    This data source provides Dbfs Auto Snap Shot Policy available to the user.[What is Auto Snap Shot Policy](https://next.api.alibabacloud.com/document/DBFS/2020-04-18/CreateAutoSnapshotPolicy)
 
-    > **NOTE:** Available in 1.202.0+
+    > **NOTE:** Available since v1.202.0.
 
     ## Example Usage
 

@@ -13,13 +13,13 @@ namespace Pulumi.AliCloud.Ecs.Inputs
     public sealed class DedicatedHostNetworkAttributeGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The timeout period for a UDP session between Server Load Balancer (SLB) and the dedicated host. Unit: seconds. Valid values: 15 to 310.
+        /// The timeout period for a UDP session between Server Load Balancer (SLB) and the dedicated host. Unit: seconds. Valid values: `15` to `310`.
         /// </summary>
         [Input("slbUdpTimeout")]
         public Input<int>? SlbUdpTimeout { get; set; }
 
         /// <summary>
-        /// The timeout period for a UDP session between a user and an Alibaba Cloud service on the dedicated host. Unit: seconds. Valid values: 15 to 310.
+        /// The timeout period for a UDP session between a user and an Alibaba Cloud service on the dedicated host. Unit: seconds. Valid values: `15` to `310`.
         /// </summary>
         [Input("udpTimeout")]
         public Input<int>? UdpTimeout { get; set; }

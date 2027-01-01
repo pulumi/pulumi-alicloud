@@ -12,26 +12,26 @@ import java.util.Objects;
 @CustomType
 public final class GetRulesRuleRuleActionForwardGroupConfigServerGroupTuple {
     /**
-     * @return The ID of the destination server group to which requests are forwarded.
+     * @return (String) The ID of the destination server group to which requests are forwarded.
      * 
      */
     private String serverGroupId;
     /**
-     * @return The Weight of server group.
+     * @return (Int) The Weight of server group.
      * 
      */
     private Integer weight;
 
     private GetRulesRuleRuleActionForwardGroupConfigServerGroupTuple() {}
     /**
-     * @return The ID of the destination server group to which requests are forwarded.
+     * @return (String) The ID of the destination server group to which requests are forwarded.
      * 
      */
     public String serverGroupId() {
         return this.serverGroupId;
     }
     /**
-     * @return The Weight of server group.
+     * @return (Int) The Weight of server group.
      * 
      */
     public Integer weight() {

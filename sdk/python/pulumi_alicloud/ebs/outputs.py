@@ -16,6 +16,7 @@ from .. import _utilities
 from . import outputs
 
 __all__ = [
+    'DiskPoolTimeouts',
     'EnterpriseSnapshotPolicyCrossRegionCopyInfo',
     'EnterpriseSnapshotPolicyCrossRegionCopyInfoRegion',
     'EnterpriseSnapshotPolicyRetainRule',
@@ -25,11 +26,55 @@ __all__ = [
     'EnterpriseSnapshotPolicyStorageRule',
     'SolutionInstanceParameter',
     'GetDedicatedBlockStorageClustersClusterResult',
+    'GetDiskPoolsPoolResult',
     'GetDiskReplicaGroupsGroupResult',
     'GetDiskReplicaPairsPairResult',
     'GetRegionsRegionResult',
     'GetRegionsRegionZoneResult',
 ]
+
+@pulumi.output_type
+class DiskPoolTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 delete: Optional[_builtins.str] = None,
+                 update: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param _builtins.str delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param _builtins.str update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
+
 
 @pulumi.output_type
 class EnterpriseSnapshotPolicyCrossRegionCopyInfo(dict):
@@ -411,22 +456,23 @@ class GetDedicatedBlockStorageClustersClusterResult(dict):
                  used_capacity: _builtins.str,
                  zone_id: _builtins.str):
         """
-        :param _builtins.str available_capacity: The available capacity of the dedicated block storage cluster. Unit: GiB.
-        :param _builtins.str category: The type of cloud disk that can be created by a dedicated block storage cluster.
-        :param _builtins.str create_time: The creation time of the resource
-        :param _builtins.str dedicated_block_storage_cluster_id: The first ID of the resource
-        :param _builtins.str dedicated_block_storage_cluster_name: The name of the resource
-        :param _builtins.str delivery_capacity: Capacity to be delivered in GB.
-        :param _builtins.str description: The description of the dedicated block storage cluster.
-        :param _builtins.str expired_time: The expiration time of the dedicated block storage cluster, in the Unix timestamp format, in seconds.
-        :param _builtins.str performance_level: Cloud disk performance level, possible values:-PL0.-PL1.-PL2.-PL3.> Only valid in SupportedCategory = cloud_essd.
-        :param _builtins.str resource_group_id: The ID of the resource group
-        :param _builtins.str status: The status of the resource
-        :param _builtins.str supported_category: This parameter is not supported.
-        :param _builtins.str total_capacity: The total capacity of the dedicated block storage cluster. Unit: GiB.
-        :param _builtins.str type: The dedicated block storage cluster performance type. Possible values:-Standard: Basic type. This type of dedicated block storage cluster can create an ESSD PL0 cloud disk.-Premium: performance type. This type of dedicated block storage cluster can create an ESSD PL1 cloud disk.
-        :param _builtins.str used_capacity: The used (created disk) capacity of the current cluster, in GB
-        :param _builtins.str zone_id: The zone ID  of the resource
+        :param _builtins.str available_capacity: (String) The available capacity of the dedicated block storage cluster. Unit: GiB.
+        :param _builtins.str category: (String) The type of cloud disk that can be created by a dedicated block storage cluster.
+        :param _builtins.str create_time: (String) The creation time of the resource
+        :param _builtins.str dedicated_block_storage_cluster_id: (String) The first ID of the resource
+        :param _builtins.str dedicated_block_storage_cluster_name: (String) The name of the resource
+        :param _builtins.str delivery_capacity: (String) Capacity to be delivered in GB.
+        :param _builtins.str description: (String) The description of the dedicated block storage cluster.
+        :param _builtins.str expired_time: (String) The expiration time of the dedicated block storage cluster, in the Unix timestamp format, in seconds.
+        :param _builtins.str id: (String) The first ID of the Dedicated Block Storage Cluster.
+        :param _builtins.str performance_level: (String) Cloud disk performance level, possible values: `PL0`, `PL1`, `PL2` and `PL3`. Only valid in SupportedCategory = `cloud_essd`.
+        :param _builtins.str resource_group_id: (String) The ID of the resource group
+        :param _builtins.str status: (String) The status of the resource
+        :param _builtins.str supported_category: (String) This parameter is not supported.
+        :param _builtins.str total_capacity: (String) The total capacity of the dedicated block storage cluster. Unit: GiB.
+        :param _builtins.str type: (String) The dedicated block storage cluster performance type. Possible values:-Standard: Basic type. This type of dedicated block storage cluster can create an ESSD PL0 cloud disk.-Premium: performance type. This type of dedicated block storage cluster can create an ESSD PL1 cloud disk.
+        :param _builtins.str used_capacity: (String) The used (created disk) capacity of the current cluster, in GB
+        :param _builtins.str zone_id: (String) The zone ID  of the resource
         """
         pulumi.set(__self__, "available_capacity", available_capacity)
         pulumi.set(__self__, "category", category)
@@ -450,7 +496,7 @@ class GetDedicatedBlockStorageClustersClusterResult(dict):
     @pulumi.getter(name="availableCapacity")
     def available_capacity(self) -> _builtins.str:
         """
-        The available capacity of the dedicated block storage cluster. Unit: GiB.
+        (String) The available capacity of the dedicated block storage cluster. Unit: GiB.
         """
         return pulumi.get(self, "available_capacity")
 
@@ -458,7 +504,7 @@ class GetDedicatedBlockStorageClustersClusterResult(dict):
     @pulumi.getter
     def category(self) -> _builtins.str:
         """
-        The type of cloud disk that can be created by a dedicated block storage cluster.
+        (String) The type of cloud disk that can be created by a dedicated block storage cluster.
         """
         return pulumi.get(self, "category")
 
@@ -466,7 +512,7 @@ class GetDedicatedBlockStorageClustersClusterResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -474,7 +520,7 @@ class GetDedicatedBlockStorageClustersClusterResult(dict):
     @pulumi.getter(name="dedicatedBlockStorageClusterId")
     def dedicated_block_storage_cluster_id(self) -> _builtins.str:
         """
-        The first ID of the resource
+        (String) The first ID of the resource
         """
         return pulumi.get(self, "dedicated_block_storage_cluster_id")
 
@@ -482,7 +528,7 @@ class GetDedicatedBlockStorageClustersClusterResult(dict):
     @pulumi.getter(name="dedicatedBlockStorageClusterName")
     def dedicated_block_storage_cluster_name(self) -> _builtins.str:
         """
-        The name of the resource
+        (String) The name of the resource
         """
         return pulumi.get(self, "dedicated_block_storage_cluster_name")
 
@@ -490,7 +536,7 @@ class GetDedicatedBlockStorageClustersClusterResult(dict):
     @pulumi.getter(name="deliveryCapacity")
     def delivery_capacity(self) -> _builtins.str:
         """
-        Capacity to be delivered in GB.
+        (String) Capacity to be delivered in GB.
         """
         return pulumi.get(self, "delivery_capacity")
 
@@ -498,7 +544,7 @@ class GetDedicatedBlockStorageClustersClusterResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the dedicated block storage cluster.
+        (String) The description of the dedicated block storage cluster.
         """
         return pulumi.get(self, "description")
 
@@ -506,20 +552,23 @@ class GetDedicatedBlockStorageClustersClusterResult(dict):
     @pulumi.getter(name="expiredTime")
     def expired_time(self) -> _builtins.str:
         """
-        The expiration time of the dedicated block storage cluster, in the Unix timestamp format, in seconds.
+        (String) The expiration time of the dedicated block storage cluster, in the Unix timestamp format, in seconds.
         """
         return pulumi.get(self, "expired_time")
 
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
+        """
+        (String) The first ID of the Dedicated Block Storage Cluster.
+        """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter(name="performanceLevel")
     def performance_level(self) -> _builtins.str:
         """
-        Cloud disk performance level, possible values:-PL0.-PL1.-PL2.-PL3.> Only valid in SupportedCategory = cloud_essd.
+        (String) Cloud disk performance level, possible values: `PL0`, `PL1`, `PL2` and `PL3`. Only valid in SupportedCategory = `cloud_essd`.
         """
         return pulumi.get(self, "performance_level")
 
@@ -527,7 +576,7 @@ class GetDedicatedBlockStorageClustersClusterResult(dict):
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> _builtins.str:
         """
-        The ID of the resource group
+        (String) The ID of the resource group
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -535,7 +584,7 @@ class GetDedicatedBlockStorageClustersClusterResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 
@@ -543,7 +592,7 @@ class GetDedicatedBlockStorageClustersClusterResult(dict):
     @pulumi.getter(name="supportedCategory")
     def supported_category(self) -> _builtins.str:
         """
-        This parameter is not supported.
+        (String) This parameter is not supported.
         """
         return pulumi.get(self, "supported_category")
 
@@ -551,7 +600,7 @@ class GetDedicatedBlockStorageClustersClusterResult(dict):
     @pulumi.getter(name="totalCapacity")
     def total_capacity(self) -> _builtins.str:
         """
-        The total capacity of the dedicated block storage cluster. Unit: GiB.
+        (String) The total capacity of the dedicated block storage cluster. Unit: GiB.
         """
         return pulumi.get(self, "total_capacity")
 
@@ -559,7 +608,7 @@ class GetDedicatedBlockStorageClustersClusterResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The dedicated block storage cluster performance type. Possible values:-Standard: Basic type. This type of dedicated block storage cluster can create an ESSD PL0 cloud disk.-Premium: performance type. This type of dedicated block storage cluster can create an ESSD PL1 cloud disk.
+        (String) The dedicated block storage cluster performance type. Possible values:-Standard: Basic type. This type of dedicated block storage cluster can create an ESSD PL0 cloud disk.-Premium: performance type. This type of dedicated block storage cluster can create an ESSD PL1 cloud disk.
         """
         return pulumi.get(self, "type")
 
@@ -567,7 +616,7 @@ class GetDedicatedBlockStorageClustersClusterResult(dict):
     @pulumi.getter(name="usedCapacity")
     def used_capacity(self) -> _builtins.str:
         """
-        The used (created disk) capacity of the current cluster, in GB
+        (String) The used (created disk) capacity of the current cluster, in GB
         """
         return pulumi.get(self, "used_capacity")
 
@@ -575,7 +624,135 @@ class GetDedicatedBlockStorageClustersClusterResult(dict):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> _builtins.str:
         """
-        The zone ID  of the resource
+        (String) The zone ID  of the resource
+        """
+        return pulumi.get(self, "zone_id")
+
+
+@pulumi.output_type
+class GetDiskPoolsPoolResult(dict):
+    def __init__(__self__, *,
+                 capacity_gb: _builtins.int,
+                 disk_pool_id: _builtins.str,
+                 disk_pool_name: _builtins.str,
+                 enable_auto_expand: _builtins.bool,
+                 expand_target_threshold: _builtins.float,
+                 expand_trigger_free_threshold: _builtins.float,
+                 id: _builtins.str,
+                 region_id: _builtins.str,
+                 status: _builtins.str,
+                 type: _builtins.str,
+                 zone_id: _builtins.str):
+        """
+        :param _builtins.int capacity_gb: The capacity of the DiskPool in GB.
+        :param _builtins.str disk_pool_id: The ID of the DiskPool.
+        :param _builtins.str disk_pool_name: The DiskPool name used to filter results.
+        :param _builtins.bool enable_auto_expand: Whether automatic capacity expansion is enabled.
+        :param _builtins.float expand_target_threshold: The target usage threshold used by automatic capacity expansion, read back from the `AutoResizePolicy` of the DiskPool.
+        :param _builtins.float expand_trigger_free_threshold: The free-space threshold that triggers automatic capacity expansion, read back from the `AutoResizePolicy` of the DiskPool.
+        :param _builtins.str id: The ID of the DiskPool.
+        :param _builtins.str region_id: The region ID of the DiskPools. It must match the region configured on the provider; a mismatch is rejected because the requests are signed and routed for the provider region. If not set, the region configured on the provider is used.
+        :param _builtins.str status: The DiskPool status used to filter results. Valid values: `Creating`, `Running` and `Deleting`.
+        :param _builtins.str type: The type of the DiskPool.
+        :param _builtins.str zone_id: The zone ID used to filter DiskPools.
+        """
+        pulumi.set(__self__, "capacity_gb", capacity_gb)
+        pulumi.set(__self__, "disk_pool_id", disk_pool_id)
+        pulumi.set(__self__, "disk_pool_name", disk_pool_name)
+        pulumi.set(__self__, "enable_auto_expand", enable_auto_expand)
+        pulumi.set(__self__, "expand_target_threshold", expand_target_threshold)
+        pulumi.set(__self__, "expand_trigger_free_threshold", expand_trigger_free_threshold)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "region_id", region_id)
+        pulumi.set(__self__, "status", status)
+        pulumi.set(__self__, "type", type)
+        pulumi.set(__self__, "zone_id", zone_id)
+
+    @_builtins.property
+    @pulumi.getter(name="capacityGb")
+    def capacity_gb(self) -> _builtins.int:
+        """
+        The capacity of the DiskPool in GB.
+        """
+        return pulumi.get(self, "capacity_gb")
+
+    @_builtins.property
+    @pulumi.getter(name="diskPoolId")
+    def disk_pool_id(self) -> _builtins.str:
+        """
+        The ID of the DiskPool.
+        """
+        return pulumi.get(self, "disk_pool_id")
+
+    @_builtins.property
+    @pulumi.getter(name="diskPoolName")
+    def disk_pool_name(self) -> _builtins.str:
+        """
+        The DiskPool name used to filter results.
+        """
+        return pulumi.get(self, "disk_pool_name")
+
+    @_builtins.property
+    @pulumi.getter(name="enableAutoExpand")
+    def enable_auto_expand(self) -> _builtins.bool:
+        """
+        Whether automatic capacity expansion is enabled.
+        """
+        return pulumi.get(self, "enable_auto_expand")
+
+    @_builtins.property
+    @pulumi.getter(name="expandTargetThreshold")
+    def expand_target_threshold(self) -> _builtins.float:
+        """
+        The target usage threshold used by automatic capacity expansion, read back from the `AutoResizePolicy` of the DiskPool.
+        """
+        return pulumi.get(self, "expand_target_threshold")
+
+    @_builtins.property
+    @pulumi.getter(name="expandTriggerFreeThreshold")
+    def expand_trigger_free_threshold(self) -> _builtins.float:
+        """
+        The free-space threshold that triggers automatic capacity expansion, read back from the `AutoResizePolicy` of the DiskPool.
+        """
+        return pulumi.get(self, "expand_trigger_free_threshold")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        The ID of the DiskPool.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="regionId")
+    def region_id(self) -> _builtins.str:
+        """
+        The region ID of the DiskPools. It must match the region configured on the provider; a mismatch is rejected because the requests are signed and routed for the provider region. If not set, the region configured on the provider is used.
+        """
+        return pulumi.get(self, "region_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> _builtins.str:
+        """
+        The DiskPool status used to filter results. Valid values: `Creating`, `Running` and `Deleting`.
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        The type of the DiskPool.
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter(name="zoneId")
+    def zone_id(self) -> _builtins.str:
+        """
+        The zone ID used to filter DiskPools.
         """
         return pulumi.get(self, "zone_id")
 
@@ -601,23 +778,23 @@ class GetDiskReplicaGroupsGroupResult(dict):
                  standby_zone: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str description: The description of the consistent replication group.
-        :param _builtins.str destination_region_id: The ID of the region to which the disaster recovery site belongs.
-        :param _builtins.str destination_zone_id: The ID of the zone to which the disaster recovery site belongs.
-        :param _builtins.bool enable_rtc: Whether to enable replication time control.
-        :param _builtins.str group_name: Consistent replication group name.
-        :param _builtins.str id: The ID of the Disk Replica Group.
-        :param _builtins.str last_recover_point: The most recent recovery point time of the replication pair-consistent group.
-        :param _builtins.str primary_region: The initial source region of the replication group.
-        :param _builtins.str primary_zone: The initial source available area of the replication group.
-        :param _builtins.str replica_group_id: The ID of the consistent replication group.
-        :param _builtins.int rpo: The recovery point objective (RPO) of the replication pair-consistent group.
-        :param _builtins.str site: Site information sources for replication pairs and consistent replication groups.
-        :param _builtins.str source_region_id: The ID of the region to which the production site belongs.
-        :param _builtins.str source_zone_id: The ID of the zone to which the production site belongs.
-        :param _builtins.str standby_region: The initial destination region of the replication group.
-        :param _builtins.str standby_zone: The initial destination zone of the replication group.
-        :param _builtins.str status: The status of the consistent replication group. Possible values:
+        :param _builtins.str description: (String) The description of the consistent replication group.
+        :param _builtins.str destination_region_id: (String) The ID of the region to which the disaster recovery site belongs.
+        :param _builtins.str destination_zone_id: (String) The ID of the zone to which the disaster recovery site belongs.
+        :param _builtins.bool enable_rtc: (Bool) Whether to enable replication time control.
+        :param _builtins.str group_name: (String) Consistent replication group name.
+        :param _builtins.str id: (String) The ID of the Disk Replica Group.
+        :param _builtins.str last_recover_point: (String) The most recent recovery point time of the replication pair-consistent group.
+        :param _builtins.str primary_region: (String) The initial source region of the replication group.
+        :param _builtins.str primary_zone: (String) The initial source available area of the replication group.
+        :param _builtins.str replica_group_id: (String) The ID of the consistent replication group.
+        :param _builtins.int rpo: (Int) The recovery point objective (RPO) of the replication pair-consistent group.
+        :param _builtins.str site: (String) Site information sources for replication pairs and consistent replication groups.
+        :param _builtins.str source_region_id: (String) The ID of the region to which the production site belongs.
+        :param _builtins.str source_zone_id: (String) The ID of the zone to which the production site belongs.
+        :param _builtins.str standby_region: (String) The initial destination region of the replication group.
+        :param _builtins.str standby_zone: (String) The initial destination zone of the replication group.
+        :param _builtins.str status: (String) The status of the consistent replication group. Possible values:
         """
         pulumi.set(__self__, "description", description)
         pulumi.set(__self__, "destination_region_id", destination_region_id)
@@ -641,7 +818,7 @@ class GetDiskReplicaGroupsGroupResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the consistent replication group.
+        (String) The description of the consistent replication group.
         """
         return pulumi.get(self, "description")
 
@@ -649,7 +826,7 @@ class GetDiskReplicaGroupsGroupResult(dict):
     @pulumi.getter(name="destinationRegionId")
     def destination_region_id(self) -> _builtins.str:
         """
-        The ID of the region to which the disaster recovery site belongs.
+        (String) The ID of the region to which the disaster recovery site belongs.
         """
         return pulumi.get(self, "destination_region_id")
 
@@ -657,7 +834,7 @@ class GetDiskReplicaGroupsGroupResult(dict):
     @pulumi.getter(name="destinationZoneId")
     def destination_zone_id(self) -> _builtins.str:
         """
-        The ID of the zone to which the disaster recovery site belongs.
+        (String) The ID of the zone to which the disaster recovery site belongs.
         """
         return pulumi.get(self, "destination_zone_id")
 
@@ -665,7 +842,7 @@ class GetDiskReplicaGroupsGroupResult(dict):
     @pulumi.getter(name="enableRtc")
     def enable_rtc(self) -> _builtins.bool:
         """
-        Whether to enable replication time control.
+        (Bool) Whether to enable replication time control.
         """
         return pulumi.get(self, "enable_rtc")
 
@@ -673,7 +850,7 @@ class GetDiskReplicaGroupsGroupResult(dict):
     @pulumi.getter(name="groupName")
     def group_name(self) -> _builtins.str:
         """
-        Consistent replication group name.
+        (String) Consistent replication group name.
         """
         return pulumi.get(self, "group_name")
 
@@ -681,7 +858,7 @@ class GetDiskReplicaGroupsGroupResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Disk Replica Group.
+        (String) The ID of the Disk Replica Group.
         """
         return pulumi.get(self, "id")
 
@@ -689,7 +866,7 @@ class GetDiskReplicaGroupsGroupResult(dict):
     @pulumi.getter(name="lastRecoverPoint")
     def last_recover_point(self) -> _builtins.str:
         """
-        The most recent recovery point time of the replication pair-consistent group.
+        (String) The most recent recovery point time of the replication pair-consistent group.
         """
         return pulumi.get(self, "last_recover_point")
 
@@ -697,7 +874,7 @@ class GetDiskReplicaGroupsGroupResult(dict):
     @pulumi.getter(name="primaryRegion")
     def primary_region(self) -> _builtins.str:
         """
-        The initial source region of the replication group.
+        (String) The initial source region of the replication group.
         """
         return pulumi.get(self, "primary_region")
 
@@ -705,7 +882,7 @@ class GetDiskReplicaGroupsGroupResult(dict):
     @pulumi.getter(name="primaryZone")
     def primary_zone(self) -> _builtins.str:
         """
-        The initial source available area of the replication group.
+        (String) The initial source available area of the replication group.
         """
         return pulumi.get(self, "primary_zone")
 
@@ -713,7 +890,7 @@ class GetDiskReplicaGroupsGroupResult(dict):
     @pulumi.getter(name="replicaGroupId")
     def replica_group_id(self) -> _builtins.str:
         """
-        The ID of the consistent replication group.
+        (String) The ID of the consistent replication group.
         """
         return pulumi.get(self, "replica_group_id")
 
@@ -721,7 +898,7 @@ class GetDiskReplicaGroupsGroupResult(dict):
     @pulumi.getter
     def rpo(self) -> _builtins.int:
         """
-        The recovery point objective (RPO) of the replication pair-consistent group.
+        (Int) The recovery point objective (RPO) of the replication pair-consistent group.
         """
         return pulumi.get(self, "rpo")
 
@@ -729,7 +906,7 @@ class GetDiskReplicaGroupsGroupResult(dict):
     @pulumi.getter
     def site(self) -> _builtins.str:
         """
-        Site information sources for replication pairs and consistent replication groups.
+        (String) Site information sources for replication pairs and consistent replication groups.
         """
         return pulumi.get(self, "site")
 
@@ -737,7 +914,7 @@ class GetDiskReplicaGroupsGroupResult(dict):
     @pulumi.getter(name="sourceRegionId")
     def source_region_id(self) -> _builtins.str:
         """
-        The ID of the region to which the production site belongs.
+        (String) The ID of the region to which the production site belongs.
         """
         return pulumi.get(self, "source_region_id")
 
@@ -745,7 +922,7 @@ class GetDiskReplicaGroupsGroupResult(dict):
     @pulumi.getter(name="sourceZoneId")
     def source_zone_id(self) -> _builtins.str:
         """
-        The ID of the zone to which the production site belongs.
+        (String) The ID of the zone to which the production site belongs.
         """
         return pulumi.get(self, "source_zone_id")
 
@@ -753,7 +930,7 @@ class GetDiskReplicaGroupsGroupResult(dict):
     @pulumi.getter(name="standbyRegion")
     def standby_region(self) -> _builtins.str:
         """
-        The initial destination region of the replication group.
+        (String) The initial destination region of the replication group.
         """
         return pulumi.get(self, "standby_region")
 
@@ -761,7 +938,7 @@ class GetDiskReplicaGroupsGroupResult(dict):
     @pulumi.getter(name="standbyZone")
     def standby_zone(self) -> _builtins.str:
         """
-        The initial destination zone of the replication group.
+        (String) The initial destination zone of the replication group.
         """
         return pulumi.get(self, "standby_zone")
 
@@ -769,7 +946,7 @@ class GetDiskReplicaGroupsGroupResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the consistent replication group. Possible values:
+        (String) The status of the consistent replication group. Possible values:
         """
         return pulumi.get(self, "status")
 
@@ -792,19 +969,20 @@ class GetDiskReplicaPairsPairResult(dict):
                  source_zone_id: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str bandwidth: The bandwidth for asynchronous data replication between cloud disks. The unit is Kbps. Value range:-10240 Kbps: equal to 10 Mbps.-20480 Kbps: equal to 20 Mbps.-51200 Kbps: equal to 50 Mbps.-102400 Kbps: equal to 100 Mbps.Default value: 10240.This parameter cannot be specified when the ChargeType value is POSTPAY. The system value is 0, which indicates that the disk is dynamically allocated according to data write changes during asynchronous replication.
-        :param _builtins.str description: The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with' http:// 'or' https.
-        :param _builtins.str destination_disk_id: The ID of the standby disk.
-        :param _builtins.str destination_region_id: The ID of the region to which the disaster recovery site belongs.
-        :param _builtins.str destination_zone_id: The ID of the zone to which the disaster recovery site belongs.
-        :param _builtins.str disk_id: The ID of the primary disk.
-        :param _builtins.str pair_name: The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with http:// or https. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
-        :param _builtins.str payment_type: The payment type of the resource.
-        :param _builtins.str replica_pair_id: The first ID of the resource
-        :param _builtins.str resource_group_id: The ID of the resource group
-        :param _builtins.str rpo: The RPO value set by the consistency group in seconds. Currently only 900 seconds are supported.
-        :param _builtins.str source_zone_id: The ID of the zone to which the production site belongs.
-        :param _builtins.str status: The status of the resource.
+        :param _builtins.str bandwidth: (String) The bandwidth for asynchronous data replication between cloud disks. The unit is Kbps. Value range:-10240 Kbps: equal to 10 Mbps.-20480 Kbps: equal to 20 Mbps.-51200 Kbps: equal to 50 Mbps.-102400 Kbps: equal to 100 Mbps.Default value: `10240`. This parameter cannot be specified when the ChargeType value is POSTPAY. The system value is 0, which indicates that the disk is dynamically allocated according to data write changes during asynchronous replication.
+        :param _builtins.str description: (String) The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with `http://` or `https`.
+        :param _builtins.str destination_disk_id: (String) The ID of the standby disk.
+        :param _builtins.str destination_region_id: (String) The ID of the region to which the disaster recovery site belongs.
+        :param _builtins.str destination_zone_id: (String) The ID of the zone to which the disaster recovery site belongs.
+        :param _builtins.str disk_id: (String) The ID of the primary disk.
+        :param _builtins.str id: (String) The first ID of the Disk Replica Pair.
+        :param _builtins.str pair_name: (String) The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with `http://` or `https`. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
+        :param _builtins.str payment_type: (String) The payment type of the resource.
+        :param _builtins.str replica_pair_id: (String) The first ID of the resource
+        :param _builtins.str resource_group_id: (String) The ID of the resource group
+        :param _builtins.str rpo: (String) The RPO value set by the consistency group in seconds. Currently only 900 seconds are supported.
+        :param _builtins.str source_zone_id: (String) The ID of the zone to which the production site belongs.
+        :param _builtins.str status: (String) The status of the resource.
         """
         pulumi.set(__self__, "bandwidth", bandwidth)
         pulumi.set(__self__, "description", description)
@@ -825,7 +1003,7 @@ class GetDiskReplicaPairsPairResult(dict):
     @pulumi.getter
     def bandwidth(self) -> _builtins.str:
         """
-        The bandwidth for asynchronous data replication between cloud disks. The unit is Kbps. Value range:-10240 Kbps: equal to 10 Mbps.-20480 Kbps: equal to 20 Mbps.-51200 Kbps: equal to 50 Mbps.-102400 Kbps: equal to 100 Mbps.Default value: 10240.This parameter cannot be specified when the ChargeType value is POSTPAY. The system value is 0, which indicates that the disk is dynamically allocated according to data write changes during asynchronous replication.
+        (String) The bandwidth for asynchronous data replication between cloud disks. The unit is Kbps. Value range:-10240 Kbps: equal to 10 Mbps.-20480 Kbps: equal to 20 Mbps.-51200 Kbps: equal to 50 Mbps.-102400 Kbps: equal to 100 Mbps.Default value: `10240`. This parameter cannot be specified when the ChargeType value is POSTPAY. The system value is 0, which indicates that the disk is dynamically allocated according to data write changes during asynchronous replication.
         """
         return pulumi.get(self, "bandwidth")
 
@@ -833,7 +1011,7 @@ class GetDiskReplicaPairsPairResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with' http:// 'or' https.
+        (String) The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with `http://` or `https`.
         """
         return pulumi.get(self, "description")
 
@@ -841,7 +1019,7 @@ class GetDiskReplicaPairsPairResult(dict):
     @pulumi.getter(name="destinationDiskId")
     def destination_disk_id(self) -> _builtins.str:
         """
-        The ID of the standby disk.
+        (String) The ID of the standby disk.
         """
         return pulumi.get(self, "destination_disk_id")
 
@@ -849,7 +1027,7 @@ class GetDiskReplicaPairsPairResult(dict):
     @pulumi.getter(name="destinationRegionId")
     def destination_region_id(self) -> _builtins.str:
         """
-        The ID of the region to which the disaster recovery site belongs.
+        (String) The ID of the region to which the disaster recovery site belongs.
         """
         return pulumi.get(self, "destination_region_id")
 
@@ -857,7 +1035,7 @@ class GetDiskReplicaPairsPairResult(dict):
     @pulumi.getter(name="destinationZoneId")
     def destination_zone_id(self) -> _builtins.str:
         """
-        The ID of the zone to which the disaster recovery site belongs.
+        (String) The ID of the zone to which the disaster recovery site belongs.
         """
         return pulumi.get(self, "destination_zone_id")
 
@@ -865,20 +1043,23 @@ class GetDiskReplicaPairsPairResult(dict):
     @pulumi.getter(name="diskId")
     def disk_id(self) -> _builtins.str:
         """
-        The ID of the primary disk.
+        (String) The ID of the primary disk.
         """
         return pulumi.get(self, "disk_id")
 
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
+        """
+        (String) The first ID of the Disk Replica Pair.
+        """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter(name="pairName")
     def pair_name(self) -> _builtins.str:
         """
-        The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with http:// or https. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
+        (String) The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with `http://` or `https`. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
         """
         return pulumi.get(self, "pair_name")
 
@@ -886,7 +1067,7 @@ class GetDiskReplicaPairsPairResult(dict):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> _builtins.str:
         """
-        The payment type of the resource.
+        (String) The payment type of the resource.
         """
         return pulumi.get(self, "payment_type")
 
@@ -894,7 +1075,7 @@ class GetDiskReplicaPairsPairResult(dict):
     @pulumi.getter(name="replicaPairId")
     def replica_pair_id(self) -> _builtins.str:
         """
-        The first ID of the resource
+        (String) The first ID of the resource
         """
         return pulumi.get(self, "replica_pair_id")
 
@@ -902,7 +1083,7 @@ class GetDiskReplicaPairsPairResult(dict):
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> _builtins.str:
         """
-        The ID of the resource group
+        (String) The ID of the resource group
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -910,7 +1091,7 @@ class GetDiskReplicaPairsPairResult(dict):
     @pulumi.getter
     def rpo(self) -> _builtins.str:
         """
-        The RPO value set by the consistency group in seconds. Currently only 900 seconds are supported.
+        (String) The RPO value set by the consistency group in seconds. Currently only 900 seconds are supported.
         """
         return pulumi.get(self, "rpo")
 
@@ -918,7 +1099,7 @@ class GetDiskReplicaPairsPairResult(dict):
     @pulumi.getter(name="sourceZoneId")
     def source_zone_id(self) -> _builtins.str:
         """
-        The ID of the zone to which the production site belongs.
+        (String) The ID of the zone to which the production site belongs.
         """
         return pulumi.get(self, "source_zone_id")
 
@@ -926,7 +1107,7 @@ class GetDiskReplicaPairsPairResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -937,7 +1118,7 @@ class GetRegionsRegionResult(dict):
                  region_id: _builtins.str,
                  zones: Sequence['outputs.GetRegionsRegionZoneResult']):
         """
-        :param _builtins.str region_id: The ID of the region.
+        :param _builtins.str region_id: A list of Disk Replica Group IDs.
         :param Sequence['GetRegionsRegionZoneArgs'] zones: A list of Ebs Zones.
         """
         pulumi.set(__self__, "region_id", region_id)
@@ -947,7 +1128,7 @@ class GetRegionsRegionResult(dict):
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
         """
-        The ID of the region.
+        A list of Disk Replica Group IDs.
         """
         return pulumi.get(self, "region_id")
 
@@ -965,7 +1146,7 @@ class GetRegionsRegionZoneResult(dict):
     def __init__(__self__, *,
                  zone_id: _builtins.str):
         """
-        :param _builtins.str zone_id: The ID of the zone.
+        :param _builtins.str zone_id: (String) The ID of the zone.
         """
         pulumi.set(__self__, "zone_id", zone_id)
 
@@ -973,7 +1154,7 @@ class GetRegionsRegionZoneResult(dict):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> _builtins.str:
         """
-        The ID of the zone.
+        (String) The ID of the zone.
         """
         return pulumi.get(self, "zone_id")
 

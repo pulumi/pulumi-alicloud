@@ -217,11 +217,11 @@ namespace Pulumi.AliCloud.Cfg
     public sealed class GetAggregateDeliveriesResult
     {
         /// <summary>
-        /// The ID of the Aggregator.
+        /// (String) The ID of the Aggregator.
         /// </summary>
         public readonly string AggregatorId;
         /// <summary>
-        /// A list of Config Aggregate Deliveries. Each element contains the following attributes:
+        /// A list of Config Aggregate Deliveries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAggregateDeliveriesDeliveryResult> Deliveries;
         /// <summary>
@@ -231,12 +231,12 @@ namespace Pulumi.AliCloud.Cfg
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Aggregate Delivery names.
+        /// (List) A list of Aggregate Delivery names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The status of the delivery method. Valid values: `0`: The delivery method is disabled. `1`: The delivery destination is enabled.
+        /// (Int) The status of the delivery method. Valid values: `0`: The delivery method is disabled. `1`: The delivery destination is enabled.
         /// </summary>
         public readonly int? Status;
 

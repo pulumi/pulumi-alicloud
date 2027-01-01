@@ -30,6 +30,16 @@ export const getMainVersions: typeof import("./getMainVersions").getMainVersions
 export const getMainVersionsOutput: typeof import("./getMainVersions").getMainVersionsOutput = null as any;
 utilities.lazyLoad(exports, ["getMainVersions","getMainVersionsOutput"], () => require("./getMainVersions"));
 
+export { GetServerlessSparkWorkspacesArgs, GetServerlessSparkWorkspacesResult, GetServerlessSparkWorkspacesOutputArgs } from "./getServerlessSparkWorkspaces";
+export const getServerlessSparkWorkspaces: typeof import("./getServerlessSparkWorkspaces").getServerlessSparkWorkspaces = null as any;
+export const getServerlessSparkWorkspacesOutput: typeof import("./getServerlessSparkWorkspaces").getServerlessSparkWorkspacesOutput = null as any;
+utilities.lazyLoad(exports, ["getServerlessSparkWorkspaces","getServerlessSparkWorkspacesOutput"], () => require("./getServerlessSparkWorkspaces"));
+
+export { ServerlessSparkWorkspaceArgs, ServerlessSparkWorkspaceState } from "./serverlessSparkWorkspace";
+export type ServerlessSparkWorkspace = import("./serverlessSparkWorkspace").ServerlessSparkWorkspace;
+export const ServerlessSparkWorkspace: typeof import("./serverlessSparkWorkspace").ServerlessSparkWorkspace = null as any;
+utilities.lazyLoad(exports, ["ServerlessSparkWorkspace"], () => require("./serverlessSparkWorkspace"));
+
 
 const _module = {
     version: utilities.getVersion(),
@@ -37,9 +47,12 @@ const _module = {
         switch (type) {
             case "alicloud:emr/cluster:Cluster":
                 return new Cluster(name, <any>undefined, { urn })
+            case "alicloud:emr/serverlessSparkWorkspace:ServerlessSparkWorkspace":
+                return new ServerlessSparkWorkspace(name, <any>undefined, { urn })
             default:
                 throw new Error(`unknown resource type ${type}`);
         }
     },
 };
 pulumi.runtime.registerResourceModule("alicloud", "emr/cluster", _module)
+pulumi.runtime.registerResourceModule("alicloud", "emr/serverlessSparkWorkspace", _module)

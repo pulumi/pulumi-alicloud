@@ -16,14 +16,14 @@ public final class WebLockConfigState extends com.pulumi.resources.ResourceArgs 
     public static final WebLockConfigState Empty = new WebLockConfigState();
 
     /**
-     * Protection mode. Value:-**block**: Intercept-**audit**: Alarm
+     * Protection mode. Value:-**block**: Intercept-**audit**: Alarm. Valid values: `block`, `audit`.
      * 
      */
     @Import(name="defenceMode")
     private @Nullable Output<String> defenceMode;
 
     /**
-     * @return Protection mode. Value:-**block**: Intercept-**audit**: Alarm
+     * @return Protection mode. Value:-**block**: Intercept-**audit**: Alarm. Valid values: `block`, `audit`.
      * 
      */
     public Optional<Output<String>> defenceMode() {
@@ -121,14 +121,14 @@ public final class WebLockConfigState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Specify the protected directory mode. Value:-**whitelist**: whitelist mode, which protects the added protected directories and file types.-**blacklist**: blacklist mode, which protects all unexcluded subdirectories, file types, and specified files under the added protection directory.
+     * Specify the protected directory mode. Value:-**whitelist**: whitelist mode, which protects the added protected directories and file types.-**blacklist**: blacklist mode, which protects all unexcluded subdirectories, file types, and specified files under the added protection directory. Valid values: `whitelist`, `blacklist`.
      * 
      */
     @Import(name="mode")
     private @Nullable Output<String> mode;
 
     /**
-     * @return Specify the protected directory mode. Value:-**whitelist**: whitelist mode, which protects the added protected directories and file types.-**blacklist**: blacklist mode, which protects all unexcluded subdirectories, file types, and specified files under the added protection directory.
+     * @return Specify the protected directory mode. Value:-**whitelist**: whitelist mode, which protects the added protected directories and file types.-**blacklist**: blacklist mode, which protects all unexcluded subdirectories, file types, and specified files under the added protection directory. Valid values: `whitelist`, `blacklist`.
      * 
      */
     public Optional<Output<String>> mode() {
@@ -183,7 +183,7 @@ public final class WebLockConfigState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param defenceMode Protection mode. Value:-**block**: Intercept-**audit**: Alarm
+         * @param defenceMode Protection mode. Value:-**block**: Intercept-**audit**: Alarm. Valid values: `block`, `audit`.
          * 
          * @return builder
          * 
@@ -194,7 +194,7 @@ public final class WebLockConfigState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param defenceMode Protection mode. Value:-**block**: Intercept-**audit**: Alarm
+         * @param defenceMode Protection mode. Value:-**block**: Intercept-**audit**: Alarm. Valid values: `block`, `audit`.
          * 
          * @return builder
          * 
@@ -330,7 +330,7 @@ public final class WebLockConfigState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param mode Specify the protected directory mode. Value:-**whitelist**: whitelist mode, which protects the added protected directories and file types.-**blacklist**: blacklist mode, which protects all unexcluded subdirectories, file types, and specified files under the added protection directory.
+         * @param mode Specify the protected directory mode. Value:-**whitelist**: whitelist mode, which protects the added protected directories and file types.-**blacklist**: blacklist mode, which protects all unexcluded subdirectories, file types, and specified files under the added protection directory. Valid values: `whitelist`, `blacklist`.
          * 
          * @return builder
          * 
@@ -341,7 +341,7 @@ public final class WebLockConfigState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param mode Specify the protected directory mode. Value:-**whitelist**: whitelist mode, which protects the added protected directories and file types.-**blacklist**: blacklist mode, which protects all unexcluded subdirectories, file types, and specified files under the added protection directory.
+         * @param mode Specify the protected directory mode. Value:-**whitelist**: whitelist mode, which protects the added protected directories and file types.-**blacklist**: blacklist mode, which protects all unexcluded subdirectories, file types, and specified files under the added protection directory. Valid values: `whitelist`, `blacklist`.
          * 
          * @return builder
          * 

@@ -13,7 +13,7 @@ import (
 
 // This data source provides the Resource Manager Policy Versions of the current Alibaba Cloud user.
 //
-// > **NOTE:**  Available in 1.85.0+.
+// > **NOTE:** Available since v1.85.0.
 //
 // ## Example Usage
 //
@@ -30,7 +30,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_default, err := resourcemanager.GetPolicyVersions(ctx, &resourcemanager.GetPolicyVersionsArgs{
-//				PolicyName: "tftest",
+//				PolicyName: "tf-example",
 //				PolicyType: "Custom",
 //			}, nil)
 //			if err != nil {
@@ -71,12 +71,12 @@ type GetPolicyVersionsResult struct {
 	EnableDetails *bool `pulumi:"enableDetails"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of policy version IDs.
+	// (List) A list of policy version IDs.
 	Ids        []string `pulumi:"ids"`
 	OutputFile *string  `pulumi:"outputFile"`
 	PolicyName string   `pulumi:"policyName"`
 	PolicyType string   `pulumi:"policyType"`
-	// A list of policy versions. Each element contains the following attributes:
+	// A list of policy versions.
 	Versions []GetPolicyVersionsVersion `pulumi:"versions"`
 }
 
@@ -127,7 +127,7 @@ func (o GetPolicyVersionsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolicyVersionsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of policy version IDs.
+// (List) A list of policy version IDs.
 func (o GetPolicyVersionsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetPolicyVersionsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -144,7 +144,7 @@ func (o GetPolicyVersionsResultOutput) PolicyType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolicyVersionsResult) string { return v.PolicyType }).(pulumi.StringOutput)
 }
 
-// A list of policy versions. Each element contains the following attributes:
+// A list of policy versions.
 func (o GetPolicyVersionsResultOutput) Versions() GetPolicyVersionsVersionArrayOutput {
 	return o.ApplyT(func(v GetPolicyVersionsResult) []GetPolicyVersionsVersion { return v.Versions }).(GetPolicyVersionsVersionArrayOutput)
 }

@@ -90,7 +90,7 @@ import (
 type AccessConfiguration struct {
 	pulumi.CustomResourceState
 
-	// The ID of the Access Configuration.
+	// (String) The ID of the Access Configuration.
 	AccessConfigurationId pulumi.StringOutput `pulumi:"accessConfigurationId"`
 	// The name of the access configuration. The name can be up to `32` characters long and can contain letters, digits, and hyphens (-).
 	AccessConfigurationName pulumi.StringOutput `pulumi:"accessConfigurationName"`
@@ -100,7 +100,7 @@ type AccessConfiguration struct {
 	DirectoryId pulumi.StringOutput `pulumi:"directoryId"`
 	// This parameter is used to force deletion `permissionPolicies`. Valid Value: `true`, `false`.
 	//
-	// * **NOTE:** The `permissionPolicies` will be removed automatically when the resource is deleted, please operate with caution. If there are left more permission policies in the access configuration, please remove them before deleting the access configuration.
+	// > **NOTE:** The `permissionPolicies` will be removed automatically when the resource is deleted, please operate with caution. If there are left more permission policies in the access configuration, please remove them before deleting the access configuration.
 	ForceRemovePermissionPolicies pulumi.BoolPtrOutput `pulumi:"forceRemovePermissionPolicies"`
 	// The Policy List. See `permissionPolicies` below.
 	PermissionPolicies AccessConfigurationPermissionPolicyArrayOutput `pulumi:"permissionPolicies"`
@@ -146,7 +146,7 @@ func GetAccessConfiguration(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering AccessConfiguration resources.
 type accessConfigurationState struct {
-	// The ID of the Access Configuration.
+	// (String) The ID of the Access Configuration.
 	AccessConfigurationId *string `pulumi:"accessConfigurationId"`
 	// The name of the access configuration. The name can be up to `32` characters long and can contain letters, digits, and hyphens (-).
 	AccessConfigurationName *string `pulumi:"accessConfigurationName"`
@@ -156,7 +156,7 @@ type accessConfigurationState struct {
 	DirectoryId *string `pulumi:"directoryId"`
 	// This parameter is used to force deletion `permissionPolicies`. Valid Value: `true`, `false`.
 	//
-	// * **NOTE:** The `permissionPolicies` will be removed automatically when the resource is deleted, please operate with caution. If there are left more permission policies in the access configuration, please remove them before deleting the access configuration.
+	// > **NOTE:** The `permissionPolicies` will be removed automatically when the resource is deleted, please operate with caution. If there are left more permission policies in the access configuration, please remove them before deleting the access configuration.
 	ForceRemovePermissionPolicies *bool `pulumi:"forceRemovePermissionPolicies"`
 	// The Policy List. See `permissionPolicies` below.
 	PermissionPolicies []AccessConfigurationPermissionPolicy `pulumi:"permissionPolicies"`
@@ -167,7 +167,7 @@ type accessConfigurationState struct {
 }
 
 type AccessConfigurationState struct {
-	// The ID of the Access Configuration.
+	// (String) The ID of the Access Configuration.
 	AccessConfigurationId pulumi.StringPtrInput
 	// The name of the access configuration. The name can be up to `32` characters long and can contain letters, digits, and hyphens (-).
 	AccessConfigurationName pulumi.StringPtrInput
@@ -177,7 +177,7 @@ type AccessConfigurationState struct {
 	DirectoryId pulumi.StringPtrInput
 	// This parameter is used to force deletion `permissionPolicies`. Valid Value: `true`, `false`.
 	//
-	// * **NOTE:** The `permissionPolicies` will be removed automatically when the resource is deleted, please operate with caution. If there are left more permission policies in the access configuration, please remove them before deleting the access configuration.
+	// > **NOTE:** The `permissionPolicies` will be removed automatically when the resource is deleted, please operate with caution. If there are left more permission policies in the access configuration, please remove them before deleting the access configuration.
 	ForceRemovePermissionPolicies pulumi.BoolPtrInput
 	// The Policy List. See `permissionPolicies` below.
 	PermissionPolicies AccessConfigurationPermissionPolicyArrayInput
@@ -206,7 +206,7 @@ type accessConfigurationArgs struct {
 	DirectoryId string `pulumi:"directoryId"`
 	// This parameter is used to force deletion `permissionPolicies`. Valid Value: `true`, `false`.
 	//
-	// * **NOTE:** The `permissionPolicies` will be removed automatically when the resource is deleted, please operate with caution. If there are left more permission policies in the access configuration, please remove them before deleting the access configuration.
+	// > **NOTE:** The `permissionPolicies` will be removed automatically when the resource is deleted, please operate with caution. If there are left more permission policies in the access configuration, please remove them before deleting the access configuration.
 	ForceRemovePermissionPolicies *bool `pulumi:"forceRemovePermissionPolicies"`
 	// The Policy List. See `permissionPolicies` below.
 	PermissionPolicies []AccessConfigurationPermissionPolicy `pulumi:"permissionPolicies"`
@@ -226,7 +226,7 @@ type AccessConfigurationArgs struct {
 	DirectoryId pulumi.StringInput
 	// This parameter is used to force deletion `permissionPolicies`. Valid Value: `true`, `false`.
 	//
-	// * **NOTE:** The `permissionPolicies` will be removed automatically when the resource is deleted, please operate with caution. If there are left more permission policies in the access configuration, please remove them before deleting the access configuration.
+	// > **NOTE:** The `permissionPolicies` will be removed automatically when the resource is deleted, please operate with caution. If there are left more permission policies in the access configuration, please remove them before deleting the access configuration.
 	ForceRemovePermissionPolicies pulumi.BoolPtrInput
 	// The Policy List. See `permissionPolicies` below.
 	PermissionPolicies AccessConfigurationPermissionPolicyArrayInput
@@ -323,7 +323,7 @@ func (o AccessConfigurationOutput) ToAccessConfigurationOutputWithContext(ctx co
 	return o
 }
 
-// The ID of the Access Configuration.
+// (String) The ID of the Access Configuration.
 func (o AccessConfigurationOutput) AccessConfigurationId() pulumi.StringOutput {
 	return o.ApplyT(func(v *AccessConfiguration) pulumi.StringOutput { return v.AccessConfigurationId }).(pulumi.StringOutput)
 }
@@ -345,7 +345,7 @@ func (o AccessConfigurationOutput) DirectoryId() pulumi.StringOutput {
 
 // This parameter is used to force deletion `permissionPolicies`. Valid Value: `true`, `false`.
 //
-// * **NOTE:** The `permissionPolicies` will be removed automatically when the resource is deleted, please operate with caution. If there are left more permission policies in the access configuration, please remove them before deleting the access configuration.
+// > **NOTE:** The `permissionPolicies` will be removed automatically when the resource is deleted, please operate with caution. If there are left more permission policies in the access configuration, please remove them before deleting the access configuration.
 func (o AccessConfigurationOutput) ForceRemovePermissionPolicies() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *AccessConfiguration) pulumi.BoolPtrOutput { return v.ForceRemovePermissionPolicies }).(pulumi.BoolPtrOutput)
 }

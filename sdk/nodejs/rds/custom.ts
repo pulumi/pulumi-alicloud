@@ -226,7 +226,7 @@ export class Custom extends pulumi.CustomResource {
     declare public readonly internetChargeType: pulumi.Output<string | undefined>;
     /**
      * The maximum outbound public bandwidth for Custom for SQL Server, measured in Mbit/s.
-     * Valid values: 0 to 1024. Default value: 0.
+     * Valid values: `0` to `1024`. Default value: `0`.
      *
      * > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
      */
@@ -268,7 +268,7 @@ export class Custom extends pulumi.CustomResource {
      */
     declare public readonly privateIpAddress: pulumi.Output<string>;
     /**
-     * The region ID.
+     * (String) The region ID.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
@@ -317,7 +317,7 @@ export class Custom extends pulumi.CustomResource {
      */
     declare public readonly systemDisk: pulumi.Output<outputs.rds.CustomSystemDisk | undefined>;
     /**
-     * The ID of the system disk attached to the Custom instance.
+     * (String) The ID of the system disk attached to the Custom instance.
      */
     declare public /*out*/ readonly systemDiskId: pulumi.Output<string>;
     /**
@@ -535,7 +535,7 @@ export interface CustomState {
     internetChargeType?: pulumi.Input<string | undefined>;
     /**
      * The maximum outbound public bandwidth for Custom for SQL Server, measured in Mbit/s.
-     * Valid values: 0 to 1024. Default value: 0.
+     * Valid values: `0` to `1024`. Default value: `0`.
      *
      * > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
      */
@@ -577,7 +577,7 @@ export interface CustomState {
      */
     privateIpAddress?: pulumi.Input<string | undefined>;
     /**
-     * The region ID.
+     * (String) The region ID.
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
@@ -626,7 +626,7 @@ export interface CustomState {
      */
     systemDisk?: pulumi.Input<inputs.rds.CustomSystemDisk | undefined>;
     /**
-     * The ID of the system disk attached to the Custom instance.
+     * (String) The ID of the system disk attached to the Custom instance.
      */
     systemDiskId?: pulumi.Input<string | undefined>;
     /**
@@ -744,7 +744,7 @@ export interface CustomArgs {
     internetChargeType?: pulumi.Input<string | undefined>;
     /**
      * The maximum outbound public bandwidth for Custom for SQL Server, measured in Mbit/s.
-     * Valid values: 0 to 1024. Default value: 0.
+     * Valid values: `0` to `1024`. Default value: `0`.
      *
      * > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
      */

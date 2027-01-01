@@ -36,7 +36,9 @@ class LakeAccountArgs:
         :param pulumi.Input[_builtins.str] db_cluster_id: The DBCluster ID.
         :param pulumi.Input[_builtins.str] account_description: The description of the account.
         :param pulumi.Input[Sequence[pulumi.Input['LakeAccountAccountPrivilegeArgs']]] account_privileges: List of permissions granted. See `account_privileges` below.
-        :param pulumi.Input[_builtins.str] account_type: The type of the account.
+        :param pulumi.Input[_builtins.str] account_type: The type of the account. Supported values:
+               - `Normal`: Normal account.
+               - `Super`: Super account.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ram_user_lists: List of Alibaba Cloud RAM user IDs to bind.
         """
         pulumi.set(__self__, "account_name", account_name)
@@ -115,7 +117,9 @@ class LakeAccountArgs:
     @pulumi.getter(name="accountType")
     def account_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the account.
+        The type of the account. Supported values:
+        - `Normal`: Normal account.
+        - `Super`: Super account.
         """
         return pulumi.get(self, "account_type")
 
@@ -154,10 +158,12 @@ class _LakeAccountState:
         :param pulumi.Input[_builtins.str] account_name: The name of the account.
         :param pulumi.Input[_builtins.str] account_password: AccountPassword.
         :param pulumi.Input[Sequence[pulumi.Input['LakeAccountAccountPrivilegeArgs']]] account_privileges: List of permissions granted. See `account_privileges` below.
-        :param pulumi.Input[_builtins.str] account_type: The type of the account.
+        :param pulumi.Input[_builtins.str] account_type: The type of the account. Supported values:
+               - `Normal`: Normal account.
+               - `Super`: Super account.
         :param pulumi.Input[_builtins.str] db_cluster_id: The DBCluster ID.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ram_user_lists: List of Alibaba Cloud RAM user IDs to bind.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         """
         if account_description is not None:
             pulumi.set(__self__, "account_description", account_description)
@@ -228,7 +234,9 @@ class _LakeAccountState:
     @pulumi.getter(name="accountType")
     def account_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the account.
+        The type of the account. Supported values:
+        - `Normal`: Normal account.
+        - `Super`: Super account.
         """
         return pulumi.get(self, "account_type")
 
@@ -264,7 +272,7 @@ class _LakeAccountState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -381,7 +389,9 @@ class LakeAccount(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] account_name: The name of the account.
         :param pulumi.Input[_builtins.str] account_password: AccountPassword.
         :param pulumi.Input[Sequence[pulumi.Input[Union['LakeAccountAccountPrivilegeArgs', 'LakeAccountAccountPrivilegeArgsDict', 'outputs.LakeAccountAccountPrivilege']]]] account_privileges: List of permissions granted. See `account_privileges` below.
-        :param pulumi.Input[_builtins.str] account_type: The type of the account.
+        :param pulumi.Input[_builtins.str] account_type: The type of the account. Supported values:
+               - `Normal`: Normal account.
+               - `Super`: Super account.
         :param pulumi.Input[_builtins.str] db_cluster_id: The DBCluster ID.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ram_user_lists: List of Alibaba Cloud RAM user IDs to bind.
         """
@@ -555,10 +565,12 @@ class LakeAccount(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] account_name: The name of the account.
         :param pulumi.Input[_builtins.str] account_password: AccountPassword.
         :param pulumi.Input[Sequence[pulumi.Input[Union['LakeAccountAccountPrivilegeArgs', 'LakeAccountAccountPrivilegeArgsDict', 'outputs.LakeAccountAccountPrivilege']]]] account_privileges: List of permissions granted. See `account_privileges` below.
-        :param pulumi.Input[_builtins.str] account_type: The type of the account.
+        :param pulumi.Input[_builtins.str] account_type: The type of the account. Supported values:
+               - `Normal`: Normal account.
+               - `Super`: Super account.
         :param pulumi.Input[_builtins.str] db_cluster_id: The DBCluster ID.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ram_user_lists: List of Alibaba Cloud RAM user IDs to bind.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -632,7 +644,9 @@ class LakeAccount(pulumi.CustomResource):
     @pulumi.getter(name="accountType")
     def account_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The type of the account.
+        The type of the account. Supported values:
+        - `Normal`: Normal account.
+        - `Super`: Super account.
         """
         return pulumi.get(self, "account_type")
 
@@ -656,7 +670,7 @@ class LakeAccount(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 

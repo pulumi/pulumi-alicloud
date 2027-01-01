@@ -137,14 +137,14 @@ public class EditingProject extends com.pulumi.resources.CustomResource {
         return this.editingProjectName;
     }
     /**
-     * The Status of the resource.
+     * (String) The Status of the resource.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The Status of the resource.
+     * @return (String) The Status of the resource.
      * 
      */
     public Output<String> status() {

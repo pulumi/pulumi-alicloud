@@ -27,7 +27,7 @@ class EnvPodMonitorArgs:
 
         :param pulumi.Input[_builtins.str] config_yaml: Yaml configuration string.
         :param pulumi.Input[_builtins.str] environment_id: Environment id.
-        :param pulumi.Input[_builtins.str] aliyun_lang: Language environment, default is Chinese zh | en.
+        :param pulumi.Input[_builtins.str] aliyun_lang: Language environment, default is Chinese zh | en. Valid values: `zh`, `en`.
         """
         pulumi.set(__self__, "config_yaml", config_yaml)
         pulumi.set(__self__, "environment_id", environment_id)
@@ -62,7 +62,7 @@ class EnvPodMonitorArgs:
     @pulumi.getter(name="aliyunLang")
     def aliyun_lang(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Language environment, default is Chinese zh | en.
+        Language environment, default is Chinese zh | en. Valid values: `zh`, `en`.
         """
         return pulumi.get(self, "aliyun_lang")
 
@@ -83,12 +83,12 @@ class _EnvPodMonitorState:
         """
         Input properties used for looking up and filtering EnvPodMonitor resources.
 
-        :param pulumi.Input[_builtins.str] aliyun_lang: Language environment, default is Chinese zh | en.
+        :param pulumi.Input[_builtins.str] aliyun_lang: Language environment, default is Chinese zh | en. Valid values: `zh`, `en`.
         :param pulumi.Input[_builtins.str] config_yaml: Yaml configuration string.
-        :param pulumi.Input[_builtins.str] env_pod_monitor_name: The name of the resource.
+        :param pulumi.Input[_builtins.str] env_pod_monitor_name: (String) The name of the resource.
         :param pulumi.Input[_builtins.str] environment_id: Environment id.
-        :param pulumi.Input[_builtins.str] namespace: Resource namespace.
-        :param pulumi.Input[_builtins.str] status: PodMonitor status.
+        :param pulumi.Input[_builtins.str] namespace: (String) Resource namespace.
+        :param pulumi.Input[_builtins.str] status: (String) PodMonitor status.
         """
         if aliyun_lang is not None:
             pulumi.set(__self__, "aliyun_lang", aliyun_lang)
@@ -107,7 +107,7 @@ class _EnvPodMonitorState:
     @pulumi.getter(name="aliyunLang")
     def aliyun_lang(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Language environment, default is Chinese zh | en.
+        Language environment, default is Chinese zh | en. Valid values: `zh`, `en`.
         """
         return pulumi.get(self, "aliyun_lang")
 
@@ -131,7 +131,7 @@ class _EnvPodMonitorState:
     @pulumi.getter(name="envPodMonitorName")
     def env_pod_monitor_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the resource.
+        (String) The name of the resource.
         """
         return pulumi.get(self, "env_pod_monitor_name")
 
@@ -155,7 +155,7 @@ class _EnvPodMonitorState:
     @pulumi.getter
     def namespace(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Resource namespace.
+        (String) Resource namespace.
         """
         return pulumi.get(self, "namespace")
 
@@ -167,7 +167,7 @@ class _EnvPodMonitorState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        PodMonitor status.
+        (String) PodMonitor status.
         """
         return pulumi.get(self, "status")
 
@@ -285,7 +285,7 @@ class EnvPodMonitor(pulumi.CustomResource):
               app: arms-prometheus-ack-arms-prometheus
               release: arms-prometheus
           namespaceSelector:
-            any: true    
+            any: true
           podMetricsEndpoints:
           - interval: 30s
             targetPort: 9335
@@ -309,7 +309,7 @@ class EnvPodMonitor(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] aliyun_lang: Language environment, default is Chinese zh | en.
+        :param pulumi.Input[_builtins.str] aliyun_lang: Language environment, default is Chinese zh | en. Valid values: `zh`, `en`.
         :param pulumi.Input[_builtins.str] config_yaml: Yaml configuration string.
         :param pulumi.Input[_builtins.str] environment_id: Environment id.
         """
@@ -418,7 +418,7 @@ class EnvPodMonitor(pulumi.CustomResource):
               app: arms-prometheus-ack-arms-prometheus
               release: arms-prometheus
           namespaceSelector:
-            any: true    
+            any: true
           podMetricsEndpoints:
           - interval: 30s
             targetPort: 9335
@@ -500,12 +500,12 @@ class EnvPodMonitor(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] aliyun_lang: Language environment, default is Chinese zh | en.
+        :param pulumi.Input[_builtins.str] aliyun_lang: Language environment, default is Chinese zh | en. Valid values: `zh`, `en`.
         :param pulumi.Input[_builtins.str] config_yaml: Yaml configuration string.
-        :param pulumi.Input[_builtins.str] env_pod_monitor_name: The name of the resource.
+        :param pulumi.Input[_builtins.str] env_pod_monitor_name: (String) The name of the resource.
         :param pulumi.Input[_builtins.str] environment_id: Environment id.
-        :param pulumi.Input[_builtins.str] namespace: Resource namespace.
-        :param pulumi.Input[_builtins.str] status: PodMonitor status.
+        :param pulumi.Input[_builtins.str] namespace: (String) Resource namespace.
+        :param pulumi.Input[_builtins.str] status: (String) PodMonitor status.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -541,7 +541,7 @@ class EnvPodMonitor(pulumi.CustomResource):
     @pulumi.getter(name="aliyunLang")
     def aliyun_lang(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Language environment, default is Chinese zh | en.
+        Language environment, default is Chinese zh | en. Valid values: `zh`, `en`.
         """
         return pulumi.get(self, "aliyun_lang")
 
@@ -557,7 +557,7 @@ class EnvPodMonitor(pulumi.CustomResource):
     @pulumi.getter(name="envPodMonitorName")
     def env_pod_monitor_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the resource.
+        (String) The name of the resource.
         """
         return pulumi.get(self, "env_pod_monitor_name")
 
@@ -573,7 +573,7 @@ class EnvPodMonitor(pulumi.CustomResource):
     @pulumi.getter
     def namespace(self) -> pulumi.Output[_builtins.str]:
         """
-        Resource namespace.
+        (String) Resource namespace.
         """
         return pulumi.get(self, "namespace")
 
@@ -581,7 +581,7 @@ class EnvPodMonitor(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        PodMonitor status.
+        (String) PodMonitor status.
         """
         return pulumi.get(self, "status")
 

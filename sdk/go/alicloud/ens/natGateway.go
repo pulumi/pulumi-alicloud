@@ -92,13 +92,20 @@ import (
 type NatGateway struct {
 	pulumi.CustomResourceState
 
-	// Creation time. UTC time, in the format of YYYY-MM-DDThh:mm:ssZ.
+	// (String) Creation time. UTC time, in the format of YYYY-MM-DDThh:mm:ssZ.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The ID of the ENS node.
 	EnsRegionId pulumi.StringOutput `pulumi:"ensRegionId"`
-	// NAT specifications. Value: `enat.default`.
+	// NAT specifications. Supported values:
+	// - `enat.default`: Default NAT specification.
+	// - `enat.s1.small`: NAT s1.small specification.
+	// - `enat.s1.medium`: NAT s1.medium specification.
+	// - `enat.s2.small`: NAT s2.small specification.
+	// - `enat.s2.medium`: NAT s2.medium specification.
+	//
+	// Default value: `enat.default`.
 	InstanceType pulumi.StringOutput `pulumi:"instanceType"`
-	// The name of the NAT gateway. The length is 1 to 128 characters, but it cannot start with 'http:// 'or 'https.
+	// The name of the NAT gateway. The length is 1 to 128 characters, but it cannot start with `http://` or `https`.
 	NatName pulumi.StringPtrOutput `pulumi:"natName"`
 	// The network ID.
 	NetworkId pulumi.StringOutput `pulumi:"networkId"`
@@ -145,13 +152,20 @@ func GetNatGateway(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering NatGateway resources.
 type natGatewayState struct {
-	// Creation time. UTC time, in the format of YYYY-MM-DDThh:mm:ssZ.
+	// (String) Creation time. UTC time, in the format of YYYY-MM-DDThh:mm:ssZ.
 	CreateTime *string `pulumi:"createTime"`
 	// The ID of the ENS node.
 	EnsRegionId *string `pulumi:"ensRegionId"`
-	// NAT specifications. Value: `enat.default`.
+	// NAT specifications. Supported values:
+	// - `enat.default`: Default NAT specification.
+	// - `enat.s1.small`: NAT s1.small specification.
+	// - `enat.s1.medium`: NAT s1.medium specification.
+	// - `enat.s2.small`: NAT s2.small specification.
+	// - `enat.s2.medium`: NAT s2.medium specification.
+	//
+	// Default value: `enat.default`.
 	InstanceType *string `pulumi:"instanceType"`
-	// The name of the NAT gateway. The length is 1 to 128 characters, but it cannot start with 'http:// 'or 'https.
+	// The name of the NAT gateway. The length is 1 to 128 characters, but it cannot start with `http://` or `https`.
 	NatName *string `pulumi:"natName"`
 	// The network ID.
 	NetworkId *string `pulumi:"networkId"`
@@ -160,13 +174,20 @@ type natGatewayState struct {
 }
 
 type NatGatewayState struct {
-	// Creation time. UTC time, in the format of YYYY-MM-DDThh:mm:ssZ.
+	// (String) Creation time. UTC time, in the format of YYYY-MM-DDThh:mm:ssZ.
 	CreateTime pulumi.StringPtrInput
 	// The ID of the ENS node.
 	EnsRegionId pulumi.StringPtrInput
-	// NAT specifications. Value: `enat.default`.
+	// NAT specifications. Supported values:
+	// - `enat.default`: Default NAT specification.
+	// - `enat.s1.small`: NAT s1.small specification.
+	// - `enat.s1.medium`: NAT s1.medium specification.
+	// - `enat.s2.small`: NAT s2.small specification.
+	// - `enat.s2.medium`: NAT s2.medium specification.
+	//
+	// Default value: `enat.default`.
 	InstanceType pulumi.StringPtrInput
-	// The name of the NAT gateway. The length is 1 to 128 characters, but it cannot start with 'http:// 'or 'https.
+	// The name of the NAT gateway. The length is 1 to 128 characters, but it cannot start with `http://` or `https`.
 	NatName pulumi.StringPtrInput
 	// The network ID.
 	NetworkId pulumi.StringPtrInput
@@ -187,9 +208,16 @@ func NatGatewayExists(ctx *pulumi.Context,
 type natGatewayArgs struct {
 	// The ID of the ENS node.
 	EnsRegionId string `pulumi:"ensRegionId"`
-	// NAT specifications. Value: `enat.default`.
+	// NAT specifications. Supported values:
+	// - `enat.default`: Default NAT specification.
+	// - `enat.s1.small`: NAT s1.small specification.
+	// - `enat.s1.medium`: NAT s1.medium specification.
+	// - `enat.s2.small`: NAT s2.small specification.
+	// - `enat.s2.medium`: NAT s2.medium specification.
+	//
+	// Default value: `enat.default`.
 	InstanceType *string `pulumi:"instanceType"`
-	// The name of the NAT gateway. The length is 1 to 128 characters, but it cannot start with 'http:// 'or 'https.
+	// The name of the NAT gateway. The length is 1 to 128 characters, but it cannot start with `http://` or `https`.
 	NatName *string `pulumi:"natName"`
 	// The network ID.
 	NetworkId string `pulumi:"networkId"`
@@ -201,9 +229,16 @@ type natGatewayArgs struct {
 type NatGatewayArgs struct {
 	// The ID of the ENS node.
 	EnsRegionId pulumi.StringInput
-	// NAT specifications. Value: `enat.default`.
+	// NAT specifications. Supported values:
+	// - `enat.default`: Default NAT specification.
+	// - `enat.s1.small`: NAT s1.small specification.
+	// - `enat.s1.medium`: NAT s1.medium specification.
+	// - `enat.s2.small`: NAT s2.small specification.
+	// - `enat.s2.medium`: NAT s2.medium specification.
+	//
+	// Default value: `enat.default`.
 	InstanceType pulumi.StringPtrInput
-	// The name of the NAT gateway. The length is 1 to 128 characters, but it cannot start with 'http:// 'or 'https.
+	// The name of the NAT gateway. The length is 1 to 128 characters, but it cannot start with `http://` or `https`.
 	NatName pulumi.StringPtrInput
 	// The network ID.
 	NetworkId pulumi.StringInput
@@ -298,7 +333,7 @@ func (o NatGatewayOutput) ToNatGatewayOutputWithContext(ctx context.Context) Nat
 	return o
 }
 
-// Creation time. UTC time, in the format of YYYY-MM-DDThh:mm:ssZ.
+// (String) Creation time. UTC time, in the format of YYYY-MM-DDThh:mm:ssZ.
 func (o NatGatewayOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *NatGateway) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -308,12 +343,19 @@ func (o NatGatewayOutput) EnsRegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *NatGateway) pulumi.StringOutput { return v.EnsRegionId }).(pulumi.StringOutput)
 }
 
-// NAT specifications. Value: `enat.default`.
+// NAT specifications. Supported values:
+// - `enat.default`: Default NAT specification.
+// - `enat.s1.small`: NAT s1.small specification.
+// - `enat.s1.medium`: NAT s1.medium specification.
+// - `enat.s2.small`: NAT s2.small specification.
+// - `enat.s2.medium`: NAT s2.medium specification.
+//
+// Default value: `enat.default`.
 func (o NatGatewayOutput) InstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v *NatGateway) pulumi.StringOutput { return v.InstanceType }).(pulumi.StringOutput)
 }
 
-// The name of the NAT gateway. The length is 1 to 128 characters, but it cannot start with 'http:// 'or 'https.
+// The name of the NAT gateway. The length is 1 to 128 characters, but it cannot start with `http://` or `https`.
 func (o NatGatewayOutput) NatName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *NatGateway) pulumi.StringPtrOutput { return v.NatName }).(pulumi.StringPtrOutput)
 }

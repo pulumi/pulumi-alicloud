@@ -14,51 +14,51 @@ namespace Pulumi.AliCloud.Alb.Outputs
     public sealed class GetServerGroupsGroupHealthCheckConfigResult
     {
         /// <summary>
-        /// The status code for a successful health check. Multiple status codes can be specified as a list.
+        /// (List) The status code for a successful health check. Multiple status codes can be specified as a list.
         /// </summary>
         public readonly ImmutableArray<string> HealthCheckCodes;
         /// <summary>
-        /// The port of the backend server that is used for health checks.
+        /// (Int) The port of the backend server that is used for health checks.
         /// </summary>
         public readonly int HealthCheckConnectPort;
         /// <summary>
-        /// Indicates whether health checks are enabled.
+        /// (Bool) Indicates whether health checks are enabled.
         /// </summary>
         public readonly bool HealthCheckEnabled;
         /// <summary>
-        /// The domain name that is used for health checks.
+        /// (String) The domain name that is used for health checks.
         /// </summary>
         public readonly string HealthCheckHost;
         /// <summary>
-        /// HTTP protocol version.
+        /// (String) HTTP protocol version.
         /// </summary>
         public readonly string HealthCheckHttpVersion;
         /// <summary>
-        /// The time interval between two consecutive health checks.
+        /// (Int) The time interval between two consecutive health checks.
         /// </summary>
         public readonly int HealthCheckInterval;
         /// <summary>
-        /// Health check method.
+        /// (String) Health check method.
         /// </summary>
         public readonly string HealthCheckMethod;
         /// <summary>
-        /// The forwarding rule path of health checks.
+        /// (String) The forwarding rule path of health checks.
         /// </summary>
         public readonly string HealthCheckPath;
         /// <summary>
-        /// Health check protocol.
+        /// (String) Health check protocol.
         /// </summary>
         public readonly string HealthCheckProtocol;
         /// <summary>
-        /// The timeout period of a health check response. If a backend Elastic Compute Service (ECS) instance does not send an expected response within the specified period of time, the ECS instance is considered unhealthy.
+        /// (Int) The timeout period of a health check response. If a backend Elastic Compute Service (ECS) instance does not send an expected response within the specified period of time, the ECS instance is considered unhealthy.
         /// </summary>
         public readonly int HealthCheckTimeout;
         /// <summary>
-        /// The number of health checks that an unhealthy backend server must pass consecutively before it is declared healthy. In this case, the health check state is changed from fail to success.
+        /// (Int) The number of health checks that an unhealthy backend server must pass consecutively before it is declared healthy. In this case, the health check state is changed from fail to success.
         /// </summary>
         public readonly int HealthyThreshold;
         /// <summary>
-        /// The number of consecutive health checks that a healthy backend server must consecutively fail before it is declared unhealthy. In this case, the health check state is changed from success to fail.
+        /// (Int) The number of consecutive health checks that a healthy backend server must consecutively fail before it is declared unhealthy. In this case, the health check state is changed from success to fail.
         /// </summary>
         public readonly int UnhealthyThreshold;
 

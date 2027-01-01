@@ -65,6 +65,9 @@ class GetNetworkAclsResult:
     @_builtins.property
     @pulumi.getter
     def acls(self) -> Sequence['outputs.GetNetworkAclsAclResult']:
+        """
+        A list of Network Acls.
+        """
         return pulumi.get(self, "acls")
 
     @_builtins.property
@@ -88,11 +91,17 @@ class GetNetworkAclsResult:
     @_builtins.property
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
+        """
+        (List) A list of Network Acl names.
+        """
         return pulumi.get(self, "names")
 
     @_builtins.property
     @pulumi.getter(name="networkAclName")
     def network_acl_name(self) -> Optional[_builtins.str]:
+        """
+        (String) The name of the network ACL.
+        """
         return pulumi.get(self, "network_acl_name")
 
     @_builtins.property
@@ -103,21 +112,33 @@ class GetNetworkAclsResult:
     @_builtins.property
     @pulumi.getter(name="resourceId")
     def resource_id(self) -> Optional[_builtins.str]:
+        """
+        (String) The ID of the associated resource.
+        """
         return pulumi.get(self, "resource_id")
 
     @_builtins.property
     @pulumi.getter(name="resourceType")
     def resource_type(self) -> Optional[_builtins.str]:
+        """
+        (String) The type of the associated resource.
+        """
         return pulumi.get(self, "resource_type")
 
     @_builtins.property
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
+        """
+        (String) The state of the associated resource.
+        """
         return pulumi.get(self, "status")
 
     @_builtins.property
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> Optional[_builtins.str]:
+        """
+        (String) The ID of the associated VPC.
+        """
         return pulumi.get(self, "vpc_id")
 
 
@@ -152,7 +173,7 @@ def get_network_acls(ids: Optional[Sequence[_builtins.str]] = None,
     """
     This data source provides the Network Acls of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.122.0+.
+    > **NOTE:** Available since v1.122.0+.
 
     ## Example Usage
 
@@ -213,7 +234,7 @@ def get_network_acls_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_bu
     """
     This data source provides the Network Acls of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.122.0+.
+    > **NOTE:** Available since v1.122.0+.
 
     ## Example Usage
 

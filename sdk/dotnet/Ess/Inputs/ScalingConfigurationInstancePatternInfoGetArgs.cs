@@ -16,7 +16,7 @@ namespace Pulumi.AliCloud.Ess.Inputs
         private InputList<string>? _architectures;
 
         /// <summary>
-        /// Architecture N of instance type N. Valid values: X86, Heterogeneous, BareMetal, Arm, SuperComputeCluster.
+        /// Architecture N of instance type N. Valid values: `X86`, `Heterogeneous`, `BareMetal`, `Arm`, `SuperComputeCluster`.
         /// </summary>
         public InputList<string> Architectures
         {
@@ -25,7 +25,7 @@ namespace Pulumi.AliCloud.Ess.Inputs
         }
 
         /// <summary>
-        /// Specifies whether to include burstable instance types.  Valid values: Exclude, Include, Required.
+        /// Specifies whether to include burstable instance types.  Valid values: `Exclude`, `Include`, `Required`.
         /// </summary>
         [Input("burstablePerformance")]
         public Input<string>? BurstablePerformance { get; set; }
@@ -40,7 +40,7 @@ namespace Pulumi.AliCloud.Ess.Inputs
         private InputList<string>? _cpuArchitectures;
 
         /// <summary>
-        /// CPU architecture N of the instance types. Valid values: x86,Arm.
+        /// CPU architecture N of the instance types. Valid values: `X86`,`Arm`.
         /// </summary>
         public InputList<string> CpuArchitectures
         {
@@ -76,7 +76,7 @@ namespace Pulumi.AliCloud.Ess.Inputs
         private InputList<string>? _instanceCategories;
 
         /// <summary>
-        /// Category N of the instances type. Valid values: General-purpose, Compute-optimized, Memory-optimized, Big data, Local SSDs, Enhanced, Shared, Compute-optimized with GPU, Visual Compute-optimized, Heterogeneous Service, Compute-optimized with FPGA, Compute-optimized with NPU, ECS Bare Metal, High Performance Compute.
+        /// Category N of the instances type. Valid values: `General-purpose`, `Compute-optimized`, `Memory-optimized`, Big data, Local SSDs, Enhanced, Shared, Compute-optimized with GPU, Visual Compute-optimized, Heterogeneous Service, Compute-optimized with FPGA, Compute-optimized with NPU, ECS Bare Metal, High Performance Compute.
         /// </summary>
         public InputList<string> InstanceCategories
         {
@@ -85,7 +85,7 @@ namespace Pulumi.AliCloud.Ess.Inputs
         }
 
         /// <summary>
-        /// The instance family level in instancePatternInfo.
+        /// The instance family level in instancePatternInfo. Valid values: `EntryLevel`, `EnterpriseLevel`, `CreditEntryLevel`.
         /// </summary>
         [Input("instanceFamilyLevel")]
         public Input<string>? InstanceFamilyLevel { get; set; }

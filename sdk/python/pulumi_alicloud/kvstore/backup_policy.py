@@ -27,7 +27,7 @@ class BackupPolicyArgs:
 
         :param pulumi.Input[_builtins.str] instance_id: The id of Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] backup_periods: Backup Cycle. Allowed values: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.
-        :param pulumi.Input[_builtins.str] backup_time: Backup time, in the format of HH:mmZ- HH:mm Z.
+        :param pulumi.Input[_builtins.str] backup_time: Backup time, in the format of HH:mmZ- HH:mm Z. Default Value: `02:00Z-03:00Z`.
         """
         pulumi.set(__self__, "instance_id", instance_id)
         if backup_periods is not None:
@@ -63,7 +63,7 @@ class BackupPolicyArgs:
     @pulumi.getter(name="backupTime")
     def backup_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Backup time, in the format of HH:mmZ- HH:mm Z.
+        Backup time, in the format of HH:mmZ- HH:mm Z. Default Value: `02:00Z-03:00Z`.
         """
         return pulumi.get(self, "backup_time")
 
@@ -82,7 +82,7 @@ class _BackupPolicyState:
         Input properties used for looking up and filtering BackupPolicy resources.
 
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] backup_periods: Backup Cycle. Allowed values: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.
-        :param pulumi.Input[_builtins.str] backup_time: Backup time, in the format of HH:mmZ- HH:mm Z.
+        :param pulumi.Input[_builtins.str] backup_time: Backup time, in the format of HH:mmZ- HH:mm Z. Default Value: `02:00Z-03:00Z`.
         :param pulumi.Input[_builtins.str] instance_id: The id of Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance.
         """
         if backup_periods is not None:
@@ -108,7 +108,7 @@ class _BackupPolicyState:
     @pulumi.getter(name="backupTime")
     def backup_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Backup time, in the format of HH:mmZ- HH:mm Z.
+        Backup time, in the format of HH:mmZ- HH:mm Z. Default Value: `02:00Z-03:00Z`.
         """
         return pulumi.get(self, "backup_time")
 
@@ -208,7 +208,7 @@ class BackupPolicy(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] backup_periods: Backup Cycle. Allowed values: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.
-        :param pulumi.Input[_builtins.str] backup_time: Backup time, in the format of HH:mmZ- HH:mm Z.
+        :param pulumi.Input[_builtins.str] backup_time: Backup time, in the format of HH:mmZ- HH:mm Z. Default Value: `02:00Z-03:00Z`.
         :param pulumi.Input[_builtins.str] instance_id: The id of Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance.
         """
         ...
@@ -336,7 +336,7 @@ class BackupPolicy(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] backup_periods: Backup Cycle. Allowed values: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.
-        :param pulumi.Input[_builtins.str] backup_time: Backup time, in the format of HH:mmZ- HH:mm Z.
+        :param pulumi.Input[_builtins.str] backup_time: Backup time, in the format of HH:mmZ- HH:mm Z. Default Value: `02:00Z-03:00Z`.
         :param pulumi.Input[_builtins.str] instance_id: The id of Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -372,7 +372,7 @@ class BackupPolicy(pulumi.CustomResource):
     @pulumi.getter(name="backupTime")
     def backup_time(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Backup time, in the format of HH:mmZ- HH:mm Z.
+        Backup time, in the format of HH:mmZ- HH:mm Z. Default Value: `02:00Z-03:00Z`.
         """
         return pulumi.get(self, "backup_time")
 

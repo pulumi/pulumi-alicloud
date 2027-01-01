@@ -212,14 +212,14 @@ public class ForwardingRule extends com.pulumi.resources.CustomResource {
         return this.acceleratorId;
     }
     /**
-     * The ID of the Forwarding Rule.
+     * (String) The ID of the Forwarding Rule.
      * 
      */
     @Export(name="forwardingRuleId", refs={String.class}, tree="[0]")
     private Output<String> forwardingRuleId;
 
     /**
-     * @return The ID of the Forwarding Rule.
+     * @return (String) The ID of the Forwarding Rule.
      * 
      */
     public Output<String> forwardingRuleId() {
@@ -240,14 +240,14 @@ public class ForwardingRule extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.forwardingRuleName);
     }
     /**
-     * The status of the Forwarding Rule.
+     * (String) The status of the Forwarding Rule.
      * 
      */
     @Export(name="forwardingRuleStatus", refs={String.class}, tree="[0]")
     private Output<String> forwardingRuleStatus;
 
     /**
-     * @return The status of the Forwarding Rule.
+     * @return (String) The status of the Forwarding Rule.
      * 
      */
     public Output<String> forwardingRuleStatus() {
@@ -268,14 +268,14 @@ public class ForwardingRule extends com.pulumi.resources.CustomResource {
         return this.listenerId;
     }
     /**
-     * Forwarding policy priority.
+     * Forwarding policy priority. Valid values: `1` to `10000`. A smaller value indicates a higher priority.
      * 
      */
     @Export(name="priority", refs={Integer.class}, tree="[0]")
     private Output<Integer> priority;
 
     /**
-     * @return Forwarding policy priority.
+     * @return Forwarding policy priority. Valid values: `1` to `10000`. A smaller value indicates a higher priority.
      * 
      */
     public Output<Integer> priority() {

@@ -12,7 +12,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class RouteMatchPath {
     /**
-     * @return The matching rule for the query parameter. Valid values: Exact (exact match), Prefix (prefix match), and Regex (regular expression match).
+     * @return The matching rule for the query parameter. Valid values: `Exact` (exact match), Prefix (prefix match), and Regex (regular expression match).
      * 
      */
     private @Nullable String type;
@@ -24,7 +24,7 @@ public final class RouteMatchPath {
 
     private RouteMatchPath() {}
     /**
-     * @return The matching rule for the query parameter. Valid values: Exact (exact match), Prefix (prefix match), and Regex (regular expression match).
+     * @return The matching rule for the query parameter. Valid values: `Exact` (exact match), Prefix (prefix match), and Regex (regular expression match).
      * 
      */
     public Optional<String> type() {

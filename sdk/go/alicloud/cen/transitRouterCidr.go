@@ -85,7 +85,7 @@ type TransitRouterCidr struct {
 	Description pulumi.StringPtrOutput `pulumi:"description"`
 	// Specifies whether to allow the system to automatically add a route that points to the CIDR block to the route table of the transit router.
 	PublishCidrRoute pulumi.BoolOutput `pulumi:"publishCidrRoute"`
-	// The ID of the CIDR block.
+	// (String) The ID of the CIDR block.
 	TransitRouterCidrId pulumi.StringOutput `pulumi:"transitRouterCidrId"`
 	// The new name of the transit router CIDR block.
 	// The name must be 1 to 128 characters in length, and cannot start with http:// or https://. You can also leave this parameter empty.
@@ -137,7 +137,7 @@ type transitRouterCidrState struct {
 	Description *string `pulumi:"description"`
 	// Specifies whether to allow the system to automatically add a route that points to the CIDR block to the route table of the transit router.
 	PublishCidrRoute *bool `pulumi:"publishCidrRoute"`
-	// The ID of the CIDR block.
+	// (String) The ID of the CIDR block.
 	TransitRouterCidrId *string `pulumi:"transitRouterCidrId"`
 	// The new name of the transit router CIDR block.
 	// The name must be 1 to 128 characters in length, and cannot start with http:// or https://. You can also leave this parameter empty.
@@ -154,7 +154,7 @@ type TransitRouterCidrState struct {
 	Description pulumi.StringPtrInput
 	// Specifies whether to allow the system to automatically add a route that points to the CIDR block to the route table of the transit router.
 	PublishCidrRoute pulumi.BoolPtrInput
-	// The ID of the CIDR block.
+	// (String) The ID of the CIDR block.
 	TransitRouterCidrId pulumi.StringPtrInput
 	// The new name of the transit router CIDR block.
 	// The name must be 1 to 128 characters in length, and cannot start with http:// or https://. You can also leave this parameter empty.
@@ -307,7 +307,7 @@ func (o TransitRouterCidrOutput) PublishCidrRoute() pulumi.BoolOutput {
 	return o.ApplyT(func(v *TransitRouterCidr) pulumi.BoolOutput { return v.PublishCidrRoute }).(pulumi.BoolOutput)
 }
 
-// The ID of the CIDR block.
+// (String) The ID of the CIDR block.
 func (o TransitRouterCidrOutput) TransitRouterCidrId() pulumi.StringOutput {
 	return o.ApplyT(func(v *TransitRouterCidr) pulumi.StringOutput { return v.TransitRouterCidrId }).(pulumi.StringOutput)
 }

@@ -31,38 +31,7 @@ import javax.annotation.Nullable;
  * 
  * Basic Usage
  * 
- * <pre>
- * {@code
- * package generated_program;
- * 
- * import com.pulumi.Context;
- * import com.pulumi.Pulumi;
- * import com.pulumi.core.Output;
- * import com.pulumi.alicloud.ecs.SecurityGroup;
- * import com.pulumi.alicloud.ecs.SecurityGroupArgs;
- * import java.util.ArrayList;
- * import java.util.Arrays;
- * import java.util.Map;
- * import java.io.File;
- * import java.nio.file.Files;
- * import java.nio.file.Paths;
- * 
- * public class App {
- *     public static void main(String[] args) {
- *         Pulumi.run(App::stack);
- *     }
- * 
- *     public static void stack(Context ctx) {
- *         var default_ = new SecurityGroup("default", SecurityGroupArgs.builder()
- *             .securityGroupName("terraform-example")
- *             .build());
- * 
- *     }
- * }
- * }
- * </pre>
- * 
- * Basic Usage for VPC
+ * Create a basic security group in its own VPC. The group uses the default internal connectivity policy.
  * 
  * <pre>
  * {@code
@@ -103,6 +72,48 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
+ * Isolate instances within a basic security group
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.alicloud.vpc.Network;
+ * import com.pulumi.alicloud.vpc.NetworkArgs;
+ * import com.pulumi.alicloud.ecs.SecurityGroup;
+ * import com.pulumi.alicloud.ecs.SecurityGroupArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         var default_ = new Network("default", NetworkArgs.builder()
+ *             .vpcName("terraform-example")
+ *             .cidrBlock("172.16.0.0/16")
+ *             .build());
+ * 
+ *         var defaultSecurityGroup = new SecurityGroup("defaultSecurityGroup", SecurityGroupArgs.builder()
+ *             .securityGroupName("terraform-example")
+ *             .vpcId(default_.id())
+ *             .innerAccessPolicy("Drop")
+ *             .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
  * 📚 Need more examples? VIEW MORE EXAMPLES
  * 
  * ## Module Support
@@ -122,14 +133,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:ecs/securityGroup:SecurityGroup")
 public class SecurityGroup extends com.pulumi.resources.CustomResource {
     /**
-     * (Available since v1.239.0) The time when the security group was created.
+     * (String, Available since v1.239.0) The time when the security group was created.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return (Available since v1.239.0) The time when the security group was created.
+     * @return (String, Available since v1.239.0) The time when the security group was created.
      * 
      */
     public Output<String> createTime() {
@@ -167,18 +178,22 @@ public class SecurityGroup extends com.pulumi.resources.CustomResource {
         return this.innerAccess;
     }
     /**
-     * The internal access control policy of the security group. Valid values:
+     * The connectivity policy between instances in the security group. It conflicts with the deprecated `innerAccess` argument. When creating a basic (`normal`) security group with neither argument set, the service uses `Accept`. If omitted for an existing group, the current value is read from the service. Valid values:
      * - `Accept`: The internal interconnectivity policy.
      * - `Drop`: The internal isolation policy.
+     * 
+     * &gt; **NOTE:** This setting can be changed only for a basic (`normal`) security group. Advanced (`enterprise`) security groups use internal isolation and do not allow this policy to be changed.
      * 
      */
     @Export(name="innerAccessPolicy", refs={String.class}, tree="[0]")
     private Output<String> innerAccessPolicy;
 
     /**
-     * @return The internal access control policy of the security group. Valid values:
+     * @return The connectivity policy between instances in the security group. It conflicts with the deprecated `innerAccess` argument. When creating a basic (`normal`) security group with neither argument set, the service uses `Accept`. If omitted for an existing group, the current value is read from the service. Valid values:
      * - `Accept`: The internal interconnectivity policy.
      * - `Drop`: The internal isolation policy.
+     * 
+     * &gt; **NOTE:** This setting can be changed only for a basic (`normal`) security group. Advanced (`enterprise`) security groups use internal isolation and do not allow this policy to be changed.
      * 
      */
     public Output<String> innerAccessPolicy() {
@@ -202,14 +217,18 @@ public class SecurityGroup extends com.pulumi.resources.CustomResource {
         return this.name;
     }
     /**
-     * The ID of the resource group to which the security group belongs. **NOTE:** From version 1.115.0, `resourceGroupId` can be modified.
+     * The ID of the resource group to which the security group belongs.
+     * 
+     * &gt; **NOTE:** From version 1.115.0, `resourceGroupId` can be modified.
      * 
      */
     @Export(name="resourceGroupId", refs={String.class}, tree="[0]")
     private Output<String> resourceGroupId;
 
     /**
-     * @return The ID of the resource group to which the security group belongs. **NOTE:** From version 1.115.0, `resourceGroupId` can be modified.
+     * @return The ID of the resource group to which the security group belongs.
+     * 
+     * &gt; **NOTE:** From version 1.115.0, `resourceGroupId` can be modified.
      * 
      */
     public Output<String> resourceGroupId() {
@@ -242,6 +261,20 @@ public class SecurityGroup extends com.pulumi.resources.CustomResource {
      */
     public Output<String> securityGroupType() {
         return this.securityGroupType;
+    }
+    /**
+     * (Bool, Available since 待发布) Indicates whether the security group is a system-managed security group. A value of `true` means the security group is used by a cloud product or a virtual carrier.
+     * 
+     */
+    @Export(name="serviceManaged", refs={Boolean.class}, tree="[0]")
+    private Output<Boolean> serviceManaged;
+
+    /**
+     * @return (Bool, Available since 待发布) Indicates whether the security group is a system-managed security group. A value of `true` means the security group is used by a cloud product or a virtual carrier.
+     * 
+     */
+    public Output<Boolean> serviceManaged() {
+        return this.serviceManaged;
     }
     /**
      * A mapping of tags to assign to the resource.

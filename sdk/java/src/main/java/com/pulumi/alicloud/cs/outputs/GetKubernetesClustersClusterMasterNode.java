@@ -11,38 +11,38 @@ import java.util.Objects;
 @CustomType
 public final class GetKubernetesClustersClusterMasterNode {
     /**
-     * @return ID of the node.
+     * @return (String) ID of the node.
      * 
      */
     private String id;
     /**
-     * @return Node name.
+     * @return (String) Node name.
      * 
      */
     private String name;
     /**
-     * @return The private IP address of node.
+     * @return (String) The private IP address of node.
      * 
      */
     private String privateIp;
 
     private GetKubernetesClustersClusterMasterNode() {}
     /**
-     * @return ID of the node.
+     * @return (String) ID of the node.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Node name.
+     * @return (String) Node name.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return The private IP address of node.
+     * @return (String) The private IP address of node.
      * 
      */
     public String privateIp() {

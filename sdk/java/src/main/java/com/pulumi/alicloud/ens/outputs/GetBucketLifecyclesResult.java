@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetBucketLifecyclesResult {
     /**
-     * @return The name of the ENS bucket.
+     * @return (String) The name of the ENS bucket.
      * 
      */
     private String bucketName;
@@ -25,25 +25,25 @@ public final class GetBucketLifecyclesResult {
      */
     private String id;
     /**
-     * @return A list of Bucket Lifecycle IDs, formatted as `&lt;bucket_name&gt;:&lt;rule_id&gt;`.
+     * @return (List) A list of Bucket Lifecycle IDs, formatted as `&lt;bucket_name&gt;:&lt;rule_id&gt;`.
      * 
      */
     private List<String> ids;
     private @Nullable String outputFile;
     /**
-     * @return The unique ID of the rule.
+     * @return (String) The unique ID of the rule.
      * 
      */
     private @Nullable String ruleId;
     /**
-     * @return A list of ENS Bucket Lifecycle rules. Each element contains the following attributes:
+     * @return A list of ENS Bucket Lifecycle rules.
      * 
      */
     private List<GetBucketLifecyclesRule> rules;
 
     private GetBucketLifecyclesResult() {}
     /**
-     * @return The name of the ENS bucket.
+     * @return (String) The name of the ENS bucket.
      * 
      */
     public String bucketName() {
@@ -57,7 +57,7 @@ public final class GetBucketLifecyclesResult {
         return this.id;
     }
     /**
-     * @return A list of Bucket Lifecycle IDs, formatted as `&lt;bucket_name&gt;:&lt;rule_id&gt;`.
+     * @return (List) A list of Bucket Lifecycle IDs, formatted as `&lt;bucket_name&gt;:&lt;rule_id&gt;`.
      * 
      */
     public List<String> ids() {
@@ -67,14 +67,14 @@ public final class GetBucketLifecyclesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The unique ID of the rule.
+     * @return (String) The unique ID of the rule.
      * 
      */
     public Optional<String> ruleId() {
         return Optional.ofNullable(this.ruleId);
     }
     /**
-     * @return A list of ENS Bucket Lifecycle rules. Each element contains the following attributes:
+     * @return A list of ENS Bucket Lifecycle rules.
      * 
      */
     public List<GetBucketLifecyclesRule> rules() {

@@ -17,14 +17,14 @@ public final class HostArgs extends com.pulumi.resources.ResourceArgs {
     public static final HostArgs Empty = new HostArgs();
 
     /**
-     * Specify the new create a host of address types. Valid values: `Public`: the IP address of a Public network. `Private`: Private network address.
+     * Specify the new create a host of address types. Valid values: `Private`, `Public`. `Private`: Private network address.
      * 
      */
     @Import(name="activeAddressType", required=true)
     private Output<String> activeAddressType;
 
     /**
-     * @return Specify the new create a host of address types. Valid values: `Public`: the IP address of a Public network. `Private`: Private network address.
+     * @return Specify the new create a host of address types. Valid values: `Private`, `Public`. `Private`: Private network address.
      * 
      */
     public Output<String> activeAddressType() {
@@ -62,14 +62,18 @@ public final class HostArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Specify the new create a host of the private network address, it is possible to use the domain name or IP ADDRESS. **NOTE:**  This parameter is required if the `activeAddressType` parameter is set to `Private`.
+     * Specify the new create a host of the private network address, it is possible to use the domain name or IP ADDRESS.
+     * 
+     * &gt; **NOTE:** This parameter is required if the `activeAddressType` parameter is set to `Private`.
      * 
      */
     @Import(name="hostPrivateAddress")
     private @Nullable Output<String> hostPrivateAddress;
 
     /**
-     * @return Specify the new create a host of the private network address, it is possible to use the domain name or IP ADDRESS. **NOTE:**  This parameter is required if the `activeAddressType` parameter is set to `Private`.
+     * @return Specify the new create a host of the private network address, it is possible to use the domain name or IP ADDRESS.
+     * 
+     * &gt; **NOTE:** This parameter is required if the `activeAddressType` parameter is set to `Private`.
      * 
      */
     public Optional<Output<String>> hostPrivateAddress() {
@@ -158,14 +162,18 @@ public final class HostArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Specify the newly created ECS instance ID or dedicated cluster host ID. **NOTE:** This parameter is required if the `source` parameter is set to `Ecs` or `Rds`.
+     * Specify the newly created ECS instance ID or dedicated cluster host ID.
+     * 
+     * &gt; **NOTE:** This parameter is required if the `source` parameter is set to `Ecs` or `Rds`.
      * 
      */
     @Import(name="sourceInstanceId")
     private @Nullable Output<String> sourceInstanceId;
 
     /**
-     * @return Specify the newly created ECS instance ID or dedicated cluster host ID. **NOTE:** This parameter is required if the `source` parameter is set to `Ecs` or `Rds`.
+     * @return Specify the newly created ECS instance ID or dedicated cluster host ID.
+     * 
+     * &gt; **NOTE:** This parameter is required if the `source` parameter is set to `Ecs` or `Rds`.
      * 
      */
     public Optional<Output<String>> sourceInstanceId() {
@@ -206,7 +214,7 @@ public final class HostArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param activeAddressType Specify the new create a host of address types. Valid values: `Public`: the IP address of a Public network. `Private`: Private network address.
+         * @param activeAddressType Specify the new create a host of address types. Valid values: `Private`, `Public`. `Private`: Private network address.
          * 
          * @return builder
          * 
@@ -217,7 +225,7 @@ public final class HostArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param activeAddressType Specify the new create a host of address types. Valid values: `Public`: the IP address of a Public network. `Private`: Private network address.
+         * @param activeAddressType Specify the new create a host of address types. Valid values: `Private`, `Public`. `Private`: Private network address.
          * 
          * @return builder
          * 
@@ -269,7 +277,9 @@ public final class HostArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param hostPrivateAddress Specify the new create a host of the private network address, it is possible to use the domain name or IP ADDRESS. **NOTE:**  This parameter is required if the `activeAddressType` parameter is set to `Private`.
+         * @param hostPrivateAddress Specify the new create a host of the private network address, it is possible to use the domain name or IP ADDRESS.
+         * 
+         * &gt; **NOTE:** This parameter is required if the `activeAddressType` parameter is set to `Private`.
          * 
          * @return builder
          * 
@@ -280,7 +290,9 @@ public final class HostArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param hostPrivateAddress Specify the new create a host of the private network address, it is possible to use the domain name or IP ADDRESS. **NOTE:**  This parameter is required if the `activeAddressType` parameter is set to `Private`.
+         * @param hostPrivateAddress Specify the new create a host of the private network address, it is possible to use the domain name or IP ADDRESS.
+         * 
+         * &gt; **NOTE:** This parameter is required if the `activeAddressType` parameter is set to `Private`.
          * 
          * @return builder
          * 
@@ -401,7 +413,9 @@ public final class HostArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sourceInstanceId Specify the newly created ECS instance ID or dedicated cluster host ID. **NOTE:** This parameter is required if the `source` parameter is set to `Ecs` or `Rds`.
+         * @param sourceInstanceId Specify the newly created ECS instance ID or dedicated cluster host ID.
+         * 
+         * &gt; **NOTE:** This parameter is required if the `source` parameter is set to `Ecs` or `Rds`.
          * 
          * @return builder
          * 
@@ -412,7 +426,9 @@ public final class HostArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sourceInstanceId Specify the newly created ECS instance ID or dedicated cluster host ID. **NOTE:** This parameter is required if the `source` parameter is set to `Ecs` or `Rds`.
+         * @param sourceInstanceId Specify the newly created ECS instance ID or dedicated cluster host ID.
+         * 
+         * &gt; **NOTE:** This parameter is required if the `source` parameter is set to `Ecs` or `Rds`.
          * 
          * @return builder
          * 

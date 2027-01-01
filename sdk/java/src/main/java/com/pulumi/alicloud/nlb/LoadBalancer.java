@@ -136,7 +136,6 @@ import javax.annotation.Nullable;
  * import com.pulumi.alicloud.nlb.LoadBalancerArgs;
  * import com.pulumi.alicloud.nlb.inputs.LoadBalancerZoneMappingArgs;
  * import com.pulumi.codegen.internal.KeyedValue;
- * import com.pulumi.resources.CustomResourceOptions;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -200,9 +199,7 @@ import javax.annotation.Nullable;
  *                     .vswitchId(vsw.get(1).id())
  *                     .zoneId(zone[1])
  *                     .build())
- *             .build(), CustomResourceOptions.builder()
- *                 .dependsOn(default_)
- *                 .build());
+ *             .build());
  * 
  *     }
  * }
@@ -223,20 +220,24 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:nlb/loadBalancer:LoadBalancer")
 public class LoadBalancer extends com.pulumi.resources.CustomResource {
     /**
-     * The protocol version. Valid values:
+     * The protocol version. Default value: `Ipv4`. Valid values:
      * 
-     * - **ipv4:** IPv4. This is the default value.
-     * - **DualStack:** dual stack.
+     * - `Ipv4`: IPv4.
+     * - `DualStack`: dual stack.
+     * 
+     * &gt; **NOTE:** The value is case-insensitive, and lowercase `ipv4` is normalized to `Ipv4`.
      * 
      */
     @Export(name="addressIpVersion", refs={String.class}, tree="[0]")
     private Output<String> addressIpVersion;
 
     /**
-     * @return The protocol version. Valid values:
+     * @return The protocol version. Default value: `Ipv4`. Valid values:
      * 
-     * - **ipv4:** IPv4. This is the default value.
-     * - **DualStack:** dual stack.
+     * - `Ipv4`: IPv4.
+     * - `DualStack`: dual stack.
+     * 
+     * &gt; **NOTE:** The value is case-insensitive, and lowercase `ipv4` is normalized to `Ipv4`.
      * 
      */
     public Output<String> addressIpVersion() {
@@ -297,14 +298,14 @@ public class LoadBalancer extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.cps);
     }
     /**
-     * Resource creation time, using Greenwich Mean Time, formating&#39; yyyy-MM-ddTHH:mm:ssZ &#39;.
+     * (String) Resource creation time, using Greenwich Mean Time, formatted as `yyyy-MM-ddTHH:mm:ssZ`.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return Resource creation time, using Greenwich Mean Time, formating&#39; yyyy-MM-ddTHH:mm:ssZ &#39;.
+     * @return (String) Resource creation time, using Greenwich Mean Time, formatted as `yyyy-MM-ddTHH:mm:ssZ`.
      * 
      */
     public Output<String> createTime() {
@@ -367,14 +368,14 @@ public class LoadBalancer extends com.pulumi.resources.CustomResource {
         return this.deletionProtectionReason;
     }
     /**
-     * The domain name of the NLB instance.
+     * (String) The domain name of the NLB instance.
      * 
      */
     @Export(name="dnsName", refs={String.class}, tree="[0]")
     private Output<String> dnsName;
 
     /**
-     * @return The domain name of the NLB instance.
+     * @return (String) The domain name of the NLB instance.
      * 
      */
     public Output<String> dnsName() {
@@ -399,14 +400,14 @@ public class LoadBalancer extends com.pulumi.resources.CustomResource {
         return this.ipv6AddressType;
     }
     /**
-     * The business status of the NLB instance.
+     * (String) The business status of the NLB instance.
      * 
      */
     @Export(name="loadBalancerBusinessStatus", refs={String.class}, tree="[0]")
     private Output<String> loadBalancerBusinessStatus;
 
     /**
-     * @return The business status of the NLB instance.
+     * @return (String) The business status of the NLB instance.
      * 
      */
     public Output<String> loadBalancerBusinessStatus() {
@@ -429,14 +430,14 @@ public class LoadBalancer extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.loadBalancerName);
     }
     /**
-     * The type of the Server Load Balancer (SLB) instance. Set the value to `network`, which specifies NLB.
+     * The type of the Server Load Balancer (SLB) instance. Valid values: `Network`, `Gateway`, `Inner`.
      * 
      */
     @Export(name="loadBalancerType", refs={String.class}, tree="[0]")
     private Output<String> loadBalancerType;
 
     /**
-     * @return The type of the Server Load Balancer (SLB) instance. Set the value to `network`, which specifies NLB.
+     * @return The type of the Server Load Balancer (SLB) instance. Valid values: `Network`, `Gateway`, `Inner`.
      * 
      */
     public Output<String> loadBalancerType() {
@@ -489,28 +490,28 @@ public class LoadBalancer extends com.pulumi.resources.CustomResource {
         return this.modificationProtectionStatus;
     }
     /**
-     * The payment type of the resource
+     * The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
      * 
      */
     @Export(name="paymentType", refs={String.class}, tree="[0]")
     private Output<String> paymentType;
 
     /**
-     * @return The payment type of the resource
+     * @return The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
      * 
      */
     public Output<String> paymentType() {
         return this.paymentType;
     }
     /**
-     * The ID of the region where the NLB instance is deployed.
+     * (String) The ID of the region where the NLB instance is deployed.
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return The ID of the region where the NLB instance is deployed.
+     * @return (String) The ID of the region where the NLB instance is deployed.
      * 
      */
     public Output<String> regionId() {
@@ -547,14 +548,14 @@ public class LoadBalancer extends com.pulumi.resources.CustomResource {
         return this.securityGroupIds;
     }
     /**
-     * Zone Status
+     * (String) Zone Status
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Zone Status
+     * @return (String) Zone Status
      * 
      */
     public Output<String> status() {

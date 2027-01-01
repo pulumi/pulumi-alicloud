@@ -16,14 +16,14 @@ public final class FlowPipelineState extends com.pulumi.resources.ResourceArgs {
     public static final FlowPipelineState Empty = new FlowPipelineState();
 
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -31,14 +31,14 @@ public final class FlowPipelineState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The pipeline definition. For more information, see the sample pipeline definition).
+     * The pipeline definition. For more information, see the [sample pipeline definition](https://www.alibabacloud.com/help/en/pai/developer-reference/api-paiflow-2021-02-02-createpipeline).
      * 
      */
     @Import(name="manifest")
     private @Nullable Output<String> manifest;
 
     /**
-     * @return The pipeline definition. For more information, see the sample pipeline definition).
+     * @return The pipeline definition. For more information, see the [sample pipeline definition](https://www.alibabacloud.com/help/en/pai/developer-reference/api-paiflow-2021-02-02-createpipeline).
      * 
      */
     public Optional<Output<String>> manifest() {
@@ -87,7 +87,7 @@ public final class FlowPipelineState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the resource.
+         * @param createTime (String) The creation time of the resource.
          * 
          * @return builder
          * 
@@ -98,7 +98,7 @@ public final class FlowPipelineState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the resource.
+         * @param createTime (String) The creation time of the resource.
          * 
          * @return builder
          * 
@@ -108,7 +108,7 @@ public final class FlowPipelineState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param manifest The pipeline definition. For more information, see the sample pipeline definition).
+         * @param manifest The pipeline definition. For more information, see the [sample pipeline definition](https://www.alibabacloud.com/help/en/pai/developer-reference/api-paiflow-2021-02-02-createpipeline).
          * 
          * @return builder
          * 
@@ -119,7 +119,7 @@ public final class FlowPipelineState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param manifest The pipeline definition. For more information, see the sample pipeline definition).
+         * @param manifest The pipeline definition. For more information, see the [sample pipeline definition](https://www.alibabacloud.com/help/en/pai/developer-reference/api-paiflow-2021-02-02-createpipeline).
          * 
          * @return builder
          * 

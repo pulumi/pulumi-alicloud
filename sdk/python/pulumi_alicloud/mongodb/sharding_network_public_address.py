@@ -67,7 +67,7 @@ class _ShardingNetworkPublicAddressState:
         Input properties used for looking up and filtering ShardingNetworkPublicAddress resources.
 
         :param pulumi.Input[_builtins.str] db_instance_id: The ID of the instance.
-        :param pulumi.Input[Sequence[pulumi.Input['ShardingNetworkPublicAddressNetworkAddressArgs']]] network_addresses: The endpoint of the instance.
+        :param pulumi.Input[Sequence[pulumi.Input['ShardingNetworkPublicAddressNetworkAddressArgs']]] network_addresses: (String) The endpoint of the instance.
         :param pulumi.Input[_builtins.str] node_id: The ID of the `mongos`, `shard`, or `Configserver` node in the sharded cluster instance.
         """
         if db_instance_id is not None:
@@ -93,7 +93,7 @@ class _ShardingNetworkPublicAddressState:
     @pulumi.getter(name="networkAddresses")
     def network_addresses(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ShardingNetworkPublicAddressNetworkAddressArgs']]]]:
         """
-        The endpoint of the instance.
+        (String) The endpoint of the instance.
         """
         return pulumi.get(self, "network_addresses")
 
@@ -332,7 +332,7 @@ class ShardingNetworkPublicAddress(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] db_instance_id: The ID of the instance.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ShardingNetworkPublicAddressNetworkAddressArgs', 'ShardingNetworkPublicAddressNetworkAddressArgsDict', 'outputs.ShardingNetworkPublicAddressNetworkAddress']]]] network_addresses: The endpoint of the instance.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ShardingNetworkPublicAddressNetworkAddressArgs', 'ShardingNetworkPublicAddressNetworkAddressArgsDict', 'outputs.ShardingNetworkPublicAddressNetworkAddress']]]] network_addresses: (String) The endpoint of the instance.
         :param pulumi.Input[_builtins.str] node_id: The ID of the `mongos`, `shard`, or `Configserver` node in the sharded cluster instance.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -368,7 +368,7 @@ class ShardingNetworkPublicAddress(pulumi.CustomResource):
     @pulumi.getter(name="networkAddresses")
     def network_addresses(self) -> pulumi.Output[Sequence['outputs.ShardingNetworkPublicAddressNetworkAddress']]:
         """
-        The endpoint of the instance.
+        (String) The endpoint of the instance.
         """
         return pulumi.get(self, "network_addresses")
 

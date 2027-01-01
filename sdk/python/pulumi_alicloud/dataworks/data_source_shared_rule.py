@@ -98,9 +98,9 @@ class _DataSourceSharedRuleState:
         """
         Input properties used for looking up and filtering DataSourceSharedRule resources.
 
-        :param pulumi.Input[_builtins.int] create_time: The creation time of the data source sharing rule.
+        :param pulumi.Input[_builtins.int] create_time: (Int) The creation time of the data source sharing rule.
         :param pulumi.Input[_builtins.int] data_source_id: The ID of the data source, that is, the unique identifier of the data source.
-        :param pulumi.Input[_builtins.str] data_source_shared_rule_id: The data source sharing rule ID, that is, the unique identifier of the data source sharing rule.
+        :param pulumi.Input[_builtins.str] data_source_shared_rule_id: (String) The data source sharing rule ID, that is, the unique identifier of the data source sharing rule.
         :param pulumi.Input[_builtins.str] env_type: The environment type of the data source shared to the target project, such as Dev (Development Environment) and Prod (production environment).
         :param pulumi.Input[_builtins.str] shared_user: The target user of the data source permission policy, which is null to share to the project.
         :param pulumi.Input[_builtins.int] target_project_id: The ID of the project to which the data source is shared.
@@ -122,7 +122,7 @@ class _DataSourceSharedRuleState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The creation time of the data source sharing rule.
+        (Int) The creation time of the data source sharing rule.
         """
         return pulumi.get(self, "create_time")
 
@@ -146,7 +146,7 @@ class _DataSourceSharedRuleState:
     @pulumi.getter(name="dataSourceSharedRuleId")
     def data_source_shared_rule_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The data source sharing rule ID, that is, the unique identifier of the data source sharing rule.
+        (String) The data source sharing rule ID, that is, the unique identifier of the data source sharing rule.
         """
         return pulumi.get(self, "data_source_shared_rule_id")
 
@@ -434,9 +434,9 @@ class DataSourceSharedRule(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.int] create_time: The creation time of the data source sharing rule.
+        :param pulumi.Input[_builtins.int] create_time: (Int) The creation time of the data source sharing rule.
         :param pulumi.Input[_builtins.int] data_source_id: The ID of the data source, that is, the unique identifier of the data source.
-        :param pulumi.Input[_builtins.str] data_source_shared_rule_id: The data source sharing rule ID, that is, the unique identifier of the data source sharing rule.
+        :param pulumi.Input[_builtins.str] data_source_shared_rule_id: (String) The data source sharing rule ID, that is, the unique identifier of the data source sharing rule.
         :param pulumi.Input[_builtins.str] env_type: The environment type of the data source shared to the target project, such as Dev (Development Environment) and Prod (production environment).
         :param pulumi.Input[_builtins.str] shared_user: The target user of the data source permission policy, which is null to share to the project.
         :param pulumi.Input[_builtins.int] target_project_id: The ID of the project to which the data source is shared.
@@ -475,7 +475,7 @@ class DataSourceSharedRule(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.int]:
         """
-        The creation time of the data source sharing rule.
+        (Int) The creation time of the data source sharing rule.
         """
         return pulumi.get(self, "create_time")
 
@@ -491,7 +491,7 @@ class DataSourceSharedRule(pulumi.CustomResource):
     @pulumi.getter(name="dataSourceSharedRuleId")
     def data_source_shared_rule_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The data source sharing rule ID, that is, the unique identifier of the data source sharing rule.
+        (String) The data source sharing rule ID, that is, the unique identifier of the data source sharing rule.
         """
         return pulumi.get(self, "data_source_shared_rule_id")
 

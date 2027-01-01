@@ -6,6 +6,8 @@ package com.pulumi.alicloud.ecs;
 import com.pulumi.alicloud.Utilities;
 import com.pulumi.alicloud.ecs.inputs.GetActivationsArgs;
 import com.pulumi.alicloud.ecs.inputs.GetActivationsPlainArgs;
+import com.pulumi.alicloud.ecs.inputs.GetAutoProvisioningGroupsArgs;
+import com.pulumi.alicloud.ecs.inputs.GetAutoProvisioningGroupsPlainArgs;
 import com.pulumi.alicloud.ecs.inputs.GetAutoSnapshotPoliciesArgs;
 import com.pulumi.alicloud.ecs.inputs.GetAutoSnapshotPoliciesPlainArgs;
 import com.pulumi.alicloud.ecs.inputs.GetCapacityReservationsArgs;
@@ -52,6 +54,8 @@ import com.pulumi.alicloud.ecs.inputs.GetElasticityAssurancesArgs;
 import com.pulumi.alicloud.ecs.inputs.GetElasticityAssurancesPlainArgs;
 import com.pulumi.alicloud.ecs.inputs.GetHpcClustersArgs;
 import com.pulumi.alicloud.ecs.inputs.GetHpcClustersPlainArgs;
+import com.pulumi.alicloud.ecs.inputs.GetImagePipelineExecutionsArgs;
+import com.pulumi.alicloud.ecs.inputs.GetImagePipelineExecutionsPlainArgs;
 import com.pulumi.alicloud.ecs.inputs.GetImagesArgs;
 import com.pulumi.alicloud.ecs.inputs.GetImagesPlainArgs;
 import com.pulumi.alicloud.ecs.inputs.GetInstanceKeywordsArgs;
@@ -66,6 +70,8 @@ import com.pulumi.alicloud.ecs.inputs.GetKeyPairsArgs;
 import com.pulumi.alicloud.ecs.inputs.GetKeyPairsPlainArgs;
 import com.pulumi.alicloud.ecs.inputs.GetNetworkInterfacesArgs;
 import com.pulumi.alicloud.ecs.inputs.GetNetworkInterfacesPlainArgs;
+import com.pulumi.alicloud.ecs.inputs.GetPlanMaintenanceWindowsArgs;
+import com.pulumi.alicloud.ecs.inputs.GetPlanMaintenanceWindowsPlainArgs;
 import com.pulumi.alicloud.ecs.inputs.GetSecurityGroupRulesArgs;
 import com.pulumi.alicloud.ecs.inputs.GetSecurityGroupRulesPlainArgs;
 import com.pulumi.alicloud.ecs.inputs.GetSecurityGroupsArgs;
@@ -73,6 +79,7 @@ import com.pulumi.alicloud.ecs.inputs.GetSecurityGroupsPlainArgs;
 import com.pulumi.alicloud.ecs.inputs.GetSnapshotsArgs;
 import com.pulumi.alicloud.ecs.inputs.GetSnapshotsPlainArgs;
 import com.pulumi.alicloud.ecs.outputs.GetActivationsResult;
+import com.pulumi.alicloud.ecs.outputs.GetAutoProvisioningGroupsResult;
 import com.pulumi.alicloud.ecs.outputs.GetAutoSnapshotPoliciesResult;
 import com.pulumi.alicloud.ecs.outputs.GetCapacityReservationsResult;
 import com.pulumi.alicloud.ecs.outputs.GetCommandsResult;
@@ -96,6 +103,7 @@ import com.pulumi.alicloud.ecs.outputs.GetEipAddressesResult;
 import com.pulumi.alicloud.ecs.outputs.GetEipsResult;
 import com.pulumi.alicloud.ecs.outputs.GetElasticityAssurancesResult;
 import com.pulumi.alicloud.ecs.outputs.GetHpcClustersResult;
+import com.pulumi.alicloud.ecs.outputs.GetImagePipelineExecutionsResult;
 import com.pulumi.alicloud.ecs.outputs.GetImagesResult;
 import com.pulumi.alicloud.ecs.outputs.GetInstanceKeywordsResult;
 import com.pulumi.alicloud.ecs.outputs.GetInstanceTypeFamiliesResult;
@@ -103,6 +111,7 @@ import com.pulumi.alicloud.ecs.outputs.GetInstanceTypesResult;
 import com.pulumi.alicloud.ecs.outputs.GetInstancesResult;
 import com.pulumi.alicloud.ecs.outputs.GetKeyPairsResult;
 import com.pulumi.alicloud.ecs.outputs.GetNetworkInterfacesResult;
+import com.pulumi.alicloud.ecs.outputs.GetPlanMaintenanceWindowsResult;
 import com.pulumi.alicloud.ecs.outputs.GetSecurityGroupRulesResult;
 import com.pulumi.alicloud.ecs.outputs.GetSecurityGroupsResult;
 import com.pulumi.alicloud.ecs.outputs.GetSnapshotsResult;
@@ -117,7 +126,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Activations of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.177.0+.
+     * &gt; **NOTE:** Available since v1.177.0.
      * 
      * ## Example Usage
      * 
@@ -161,7 +170,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Activations of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.177.0+.
+     * &gt; **NOTE:** Available since v1.177.0.
      * 
      * ## Example Usage
      * 
@@ -205,7 +214,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Activations of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.177.0+.
+     * &gt; **NOTE:** Available since v1.177.0.
      * 
      * ## Example Usage
      * 
@@ -249,7 +258,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Activations of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.177.0+.
+     * &gt; **NOTE:** Available since v1.177.0.
      * 
      * ## Example Usage
      * 
@@ -293,7 +302,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Activations of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.177.0+.
+     * &gt; **NOTE:** Available since v1.177.0.
      * 
      * ## Example Usage
      * 
@@ -337,7 +346,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Activations of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.177.0+.
+     * &gt; **NOTE:** Available since v1.177.0.
      * 
      * ## Example Usage
      * 
@@ -381,7 +390,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Activations of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.177.0+.
+     * &gt; **NOTE:** Available since v1.177.0.
      * 
      * ## Example Usage
      * 
@@ -421,6 +430,349 @@ public final class EcsFunctions {
      */
     public static CompletableFuture<GetActivationsResult> getActivationsPlain(GetActivationsPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("alicloud:ecs/getActivations:getActivations", TypeShape.of(GetActivationsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * The `alicloud.ecs.getAutoProvisioningGroups` data source provides a collection of ECS auto provisioning groups in the current region. You can filter the results by ID, name, resource group, type and tags.
+     * 
+     * For information about the API and its fields, see [DescribeAutoProvisioningGroups](https://www.alibabacloud.com/help/en/ecs/developer-reference/api-ecs-2014-05-26-describeautoprovisioninggroups).
+     * 
+     * &gt; **NOTE:** Available since v2.4.0.
+     * 
+     * &gt; **NOTE:** This release does not expose a status filter. You can filter by ID, name, resource group, type or tags, and each group&#39;s status is still returned in `groups.*.status`.
+     * 
+     * &gt; **NOTE:** The data source reads every page returned by `DescribeAutoProvisioningGroups`, so the result is complete regardless of the number of groups. It starts at `pageNumber` and stops when the rows read reach the rows that are readable from that page or when the read has run for 30 minutes. The read fails instead of writing an incomplete result to state when a page ends early while rows that are readable from `pageNumber` are still missing, when a group ID repeats across pages, when the reported total changes between pages or disagrees with the rows read, when the API keeps returning full pages for 1,000 requests, or when the time budget is exhausted.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ecs.EcsFunctions;
+     * import com.pulumi.alicloud.ecs.inputs.GetAutoProvisioningGroupsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = EcsFunctions.getAutoProvisioningGroups(GetAutoProvisioningGroupsArgs.builder()
+     *             .types("maintain")
+     *             .build());
+     * 
+     *         ctx.export("autoProvisioningGroupIds", default_.ids());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAutoProvisioningGroupsResult> getAutoProvisioningGroups() {
+        return getAutoProvisioningGroups(GetAutoProvisioningGroupsArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * The `alicloud.ecs.getAutoProvisioningGroups` data source provides a collection of ECS auto provisioning groups in the current region. You can filter the results by ID, name, resource group, type and tags.
+     * 
+     * For information about the API and its fields, see [DescribeAutoProvisioningGroups](https://www.alibabacloud.com/help/en/ecs/developer-reference/api-ecs-2014-05-26-describeautoprovisioninggroups).
+     * 
+     * &gt; **NOTE:** Available since v2.4.0.
+     * 
+     * &gt; **NOTE:** This release does not expose a status filter. You can filter by ID, name, resource group, type or tags, and each group&#39;s status is still returned in `groups.*.status`.
+     * 
+     * &gt; **NOTE:** The data source reads every page returned by `DescribeAutoProvisioningGroups`, so the result is complete regardless of the number of groups. It starts at `pageNumber` and stops when the rows read reach the rows that are readable from that page or when the read has run for 30 minutes. The read fails instead of writing an incomplete result to state when a page ends early while rows that are readable from `pageNumber` are still missing, when a group ID repeats across pages, when the reported total changes between pages or disagrees with the rows read, when the API keeps returning full pages for 1,000 requests, or when the time budget is exhausted.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ecs.EcsFunctions;
+     * import com.pulumi.alicloud.ecs.inputs.GetAutoProvisioningGroupsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = EcsFunctions.getAutoProvisioningGroups(GetAutoProvisioningGroupsArgs.builder()
+     *             .types("maintain")
+     *             .build());
+     * 
+     *         ctx.export("autoProvisioningGroupIds", default_.ids());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetAutoProvisioningGroupsResult> getAutoProvisioningGroupsPlain() {
+        return getAutoProvisioningGroupsPlain(GetAutoProvisioningGroupsPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * The `alicloud.ecs.getAutoProvisioningGroups` data source provides a collection of ECS auto provisioning groups in the current region. You can filter the results by ID, name, resource group, type and tags.
+     * 
+     * For information about the API and its fields, see [DescribeAutoProvisioningGroups](https://www.alibabacloud.com/help/en/ecs/developer-reference/api-ecs-2014-05-26-describeautoprovisioninggroups).
+     * 
+     * &gt; **NOTE:** Available since v2.4.0.
+     * 
+     * &gt; **NOTE:** This release does not expose a status filter. You can filter by ID, name, resource group, type or tags, and each group&#39;s status is still returned in `groups.*.status`.
+     * 
+     * &gt; **NOTE:** The data source reads every page returned by `DescribeAutoProvisioningGroups`, so the result is complete regardless of the number of groups. It starts at `pageNumber` and stops when the rows read reach the rows that are readable from that page or when the read has run for 30 minutes. The read fails instead of writing an incomplete result to state when a page ends early while rows that are readable from `pageNumber` are still missing, when a group ID repeats across pages, when the reported total changes between pages or disagrees with the rows read, when the API keeps returning full pages for 1,000 requests, or when the time budget is exhausted.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ecs.EcsFunctions;
+     * import com.pulumi.alicloud.ecs.inputs.GetAutoProvisioningGroupsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = EcsFunctions.getAutoProvisioningGroups(GetAutoProvisioningGroupsArgs.builder()
+     *             .types("maintain")
+     *             .build());
+     * 
+     *         ctx.export("autoProvisioningGroupIds", default_.ids());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAutoProvisioningGroupsResult> getAutoProvisioningGroups(GetAutoProvisioningGroupsArgs args) {
+        return getAutoProvisioningGroups(args, InvokeOptions.Empty);
+    }
+    /**
+     * The `alicloud.ecs.getAutoProvisioningGroups` data source provides a collection of ECS auto provisioning groups in the current region. You can filter the results by ID, name, resource group, type and tags.
+     * 
+     * For information about the API and its fields, see [DescribeAutoProvisioningGroups](https://www.alibabacloud.com/help/en/ecs/developer-reference/api-ecs-2014-05-26-describeautoprovisioninggroups).
+     * 
+     * &gt; **NOTE:** Available since v2.4.0.
+     * 
+     * &gt; **NOTE:** This release does not expose a status filter. You can filter by ID, name, resource group, type or tags, and each group&#39;s status is still returned in `groups.*.status`.
+     * 
+     * &gt; **NOTE:** The data source reads every page returned by `DescribeAutoProvisioningGroups`, so the result is complete regardless of the number of groups. It starts at `pageNumber` and stops when the rows read reach the rows that are readable from that page or when the read has run for 30 minutes. The read fails instead of writing an incomplete result to state when a page ends early while rows that are readable from `pageNumber` are still missing, when a group ID repeats across pages, when the reported total changes between pages or disagrees with the rows read, when the API keeps returning full pages for 1,000 requests, or when the time budget is exhausted.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ecs.EcsFunctions;
+     * import com.pulumi.alicloud.ecs.inputs.GetAutoProvisioningGroupsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = EcsFunctions.getAutoProvisioningGroups(GetAutoProvisioningGroupsArgs.builder()
+     *             .types("maintain")
+     *             .build());
+     * 
+     *         ctx.export("autoProvisioningGroupIds", default_.ids());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetAutoProvisioningGroupsResult> getAutoProvisioningGroupsPlain(GetAutoProvisioningGroupsPlainArgs args) {
+        return getAutoProvisioningGroupsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * The `alicloud.ecs.getAutoProvisioningGroups` data source provides a collection of ECS auto provisioning groups in the current region. You can filter the results by ID, name, resource group, type and tags.
+     * 
+     * For information about the API and its fields, see [DescribeAutoProvisioningGroups](https://www.alibabacloud.com/help/en/ecs/developer-reference/api-ecs-2014-05-26-describeautoprovisioninggroups).
+     * 
+     * &gt; **NOTE:** Available since v2.4.0.
+     * 
+     * &gt; **NOTE:** This release does not expose a status filter. You can filter by ID, name, resource group, type or tags, and each group&#39;s status is still returned in `groups.*.status`.
+     * 
+     * &gt; **NOTE:** The data source reads every page returned by `DescribeAutoProvisioningGroups`, so the result is complete regardless of the number of groups. It starts at `pageNumber` and stops when the rows read reach the rows that are readable from that page or when the read has run for 30 minutes. The read fails instead of writing an incomplete result to state when a page ends early while rows that are readable from `pageNumber` are still missing, when a group ID repeats across pages, when the reported total changes between pages or disagrees with the rows read, when the API keeps returning full pages for 1,000 requests, or when the time budget is exhausted.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ecs.EcsFunctions;
+     * import com.pulumi.alicloud.ecs.inputs.GetAutoProvisioningGroupsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = EcsFunctions.getAutoProvisioningGroups(GetAutoProvisioningGroupsArgs.builder()
+     *             .types("maintain")
+     *             .build());
+     * 
+     *         ctx.export("autoProvisioningGroupIds", default_.ids());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAutoProvisioningGroupsResult> getAutoProvisioningGroups(GetAutoProvisioningGroupsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:ecs/getAutoProvisioningGroups:getAutoProvisioningGroups", TypeShape.of(GetAutoProvisioningGroupsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * The `alicloud.ecs.getAutoProvisioningGroups` data source provides a collection of ECS auto provisioning groups in the current region. You can filter the results by ID, name, resource group, type and tags.
+     * 
+     * For information about the API and its fields, see [DescribeAutoProvisioningGroups](https://www.alibabacloud.com/help/en/ecs/developer-reference/api-ecs-2014-05-26-describeautoprovisioninggroups).
+     * 
+     * &gt; **NOTE:** Available since v2.4.0.
+     * 
+     * &gt; **NOTE:** This release does not expose a status filter. You can filter by ID, name, resource group, type or tags, and each group&#39;s status is still returned in `groups.*.status`.
+     * 
+     * &gt; **NOTE:** The data source reads every page returned by `DescribeAutoProvisioningGroups`, so the result is complete regardless of the number of groups. It starts at `pageNumber` and stops when the rows read reach the rows that are readable from that page or when the read has run for 30 minutes. The read fails instead of writing an incomplete result to state when a page ends early while rows that are readable from `pageNumber` are still missing, when a group ID repeats across pages, when the reported total changes between pages or disagrees with the rows read, when the API keeps returning full pages for 1,000 requests, or when the time budget is exhausted.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ecs.EcsFunctions;
+     * import com.pulumi.alicloud.ecs.inputs.GetAutoProvisioningGroupsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = EcsFunctions.getAutoProvisioningGroups(GetAutoProvisioningGroupsArgs.builder()
+     *             .types("maintain")
+     *             .build());
+     * 
+     *         ctx.export("autoProvisioningGroupIds", default_.ids());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAutoProvisioningGroupsResult> getAutoProvisioningGroups(GetAutoProvisioningGroupsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:ecs/getAutoProvisioningGroups:getAutoProvisioningGroups", TypeShape.of(GetAutoProvisioningGroupsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * The `alicloud.ecs.getAutoProvisioningGroups` data source provides a collection of ECS auto provisioning groups in the current region. You can filter the results by ID, name, resource group, type and tags.
+     * 
+     * For information about the API and its fields, see [DescribeAutoProvisioningGroups](https://www.alibabacloud.com/help/en/ecs/developer-reference/api-ecs-2014-05-26-describeautoprovisioninggroups).
+     * 
+     * &gt; **NOTE:** Available since v2.4.0.
+     * 
+     * &gt; **NOTE:** This release does not expose a status filter. You can filter by ID, name, resource group, type or tags, and each group&#39;s status is still returned in `groups.*.status`.
+     * 
+     * &gt; **NOTE:** The data source reads every page returned by `DescribeAutoProvisioningGroups`, so the result is complete regardless of the number of groups. It starts at `pageNumber` and stops when the rows read reach the rows that are readable from that page or when the read has run for 30 minutes. The read fails instead of writing an incomplete result to state when a page ends early while rows that are readable from `pageNumber` are still missing, when a group ID repeats across pages, when the reported total changes between pages or disagrees with the rows read, when the API keeps returning full pages for 1,000 requests, or when the time budget is exhausted.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ecs.EcsFunctions;
+     * import com.pulumi.alicloud.ecs.inputs.GetAutoProvisioningGroupsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = EcsFunctions.getAutoProvisioningGroups(GetAutoProvisioningGroupsArgs.builder()
+     *             .types("maintain")
+     *             .build());
+     * 
+     *         ctx.export("autoProvisioningGroupIds", default_.ids());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetAutoProvisioningGroupsResult> getAutoProvisioningGroupsPlain(GetAutoProvisioningGroupsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:ecs/getAutoProvisioningGroups:getAutoProvisioningGroups", TypeShape.of(GetAutoProvisioningGroupsResult.class), args, Utilities.withVersion(options));
     }
     /**
      * This data source provides the Ecs Auto Snapshot Policies of the current Alibaba Cloud user.
@@ -747,7 +1099,7 @@ public final class EcsFunctions {
     /**
      * This data source provides Ecs Capacity Reservation available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.195.0+
+     * &gt; **NOTE:** Available since v1.195.0
      * 
      * ## Example Usage
      * 
@@ -793,7 +1145,7 @@ public final class EcsFunctions {
     /**
      * This data source provides Ecs Capacity Reservation available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.195.0+
+     * &gt; **NOTE:** Available since v1.195.0
      * 
      * ## Example Usage
      * 
@@ -839,7 +1191,7 @@ public final class EcsFunctions {
     /**
      * This data source provides Ecs Capacity Reservation available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.195.0+
+     * &gt; **NOTE:** Available since v1.195.0
      * 
      * ## Example Usage
      * 
@@ -885,7 +1237,7 @@ public final class EcsFunctions {
     /**
      * This data source provides Ecs Capacity Reservation available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.195.0+
+     * &gt; **NOTE:** Available since v1.195.0
      * 
      * ## Example Usage
      * 
@@ -931,7 +1283,7 @@ public final class EcsFunctions {
     /**
      * This data source provides Ecs Capacity Reservation available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.195.0+
+     * &gt; **NOTE:** Available since v1.195.0
      * 
      * ## Example Usage
      * 
@@ -977,7 +1329,7 @@ public final class EcsFunctions {
     /**
      * This data source provides Ecs Capacity Reservation available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.195.0+
+     * &gt; **NOTE:** Available since v1.195.0
      * 
      * ## Example Usage
      * 
@@ -1023,7 +1375,7 @@ public final class EcsFunctions {
     /**
      * This data source provides Ecs Capacity Reservation available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.195.0+
+     * &gt; **NOTE:** Available since v1.195.0
      * 
      * ## Example Usage
      * 
@@ -1069,7 +1421,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Commands of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.116.0+.
+     * &gt; **NOTE:** Available since v1.116.0.
      * 
      * ## Example Usage
      * 
@@ -1115,7 +1467,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Commands of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.116.0+.
+     * &gt; **NOTE:** Available since v1.116.0.
      * 
      * ## Example Usage
      * 
@@ -1161,7 +1513,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Commands of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.116.0+.
+     * &gt; **NOTE:** Available since v1.116.0.
      * 
      * ## Example Usage
      * 
@@ -1207,7 +1559,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Commands of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.116.0+.
+     * &gt; **NOTE:** Available since v1.116.0.
      * 
      * ## Example Usage
      * 
@@ -1253,7 +1605,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Commands of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.116.0+.
+     * &gt; **NOTE:** Available since v1.116.0.
      * 
      * ## Example Usage
      * 
@@ -1299,7 +1651,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Commands of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.116.0+.
+     * &gt; **NOTE:** Available since v1.116.0.
      * 
      * ## Example Usage
      * 
@@ -1345,7 +1697,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Commands of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.116.0+.
+     * &gt; **NOTE:** Available since v1.116.0.
      * 
      * ## Example Usage
      * 
@@ -2112,7 +2464,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Dedicated Host Clusters of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.146.0+.
+     * &gt; **NOTE:** Available since v1.146.0.
      * 
      * ## Example Usage
      * 
@@ -2177,7 +2529,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Dedicated Host Clusters of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.146.0+.
+     * &gt; **NOTE:** Available since v1.146.0.
      * 
      * ## Example Usage
      * 
@@ -2242,7 +2594,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Dedicated Host Clusters of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.146.0+.
+     * &gt; **NOTE:** Available since v1.146.0.
      * 
      * ## Example Usage
      * 
@@ -2307,7 +2659,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Dedicated Host Clusters of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.146.0+.
+     * &gt; **NOTE:** Available since v1.146.0.
      * 
      * ## Example Usage
      * 
@@ -2372,7 +2724,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Dedicated Host Clusters of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.146.0+.
+     * &gt; **NOTE:** Available since v1.146.0.
      * 
      * ## Example Usage
      * 
@@ -2437,7 +2789,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Dedicated Host Clusters of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.146.0+.
+     * &gt; **NOTE:** Available since v1.146.0.
      * 
      * ## Example Usage
      * 
@@ -2502,7 +2854,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Dedicated Host Clusters of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.146.0+.
+     * &gt; **NOTE:** Available since v1.146.0.
      * 
      * ## Example Usage
      * 
@@ -2567,7 +2919,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Deployment Sets of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.140.0+.
+     * &gt; **NOTE:** Available since v1.140.0.
      * 
      * ## Example Usage
      * 
@@ -2617,7 +2969,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Deployment Sets of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.140.0+.
+     * &gt; **NOTE:** Available since v1.140.0.
      * 
      * ## Example Usage
      * 
@@ -2667,7 +3019,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Deployment Sets of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.140.0+.
+     * &gt; **NOTE:** Available since v1.140.0.
      * 
      * ## Example Usage
      * 
@@ -2717,7 +3069,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Deployment Sets of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.140.0+.
+     * &gt; **NOTE:** Available since v1.140.0.
      * 
      * ## Example Usage
      * 
@@ -2767,7 +3119,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Deployment Sets of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.140.0+.
+     * &gt; **NOTE:** Available since v1.140.0.
      * 
      * ## Example Usage
      * 
@@ -2817,7 +3169,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Deployment Sets of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.140.0+.
+     * &gt; **NOTE:** Available since v1.140.0.
      * 
      * ## Example Usage
      * 
@@ -2867,7 +3219,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Deployment Sets of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.140.0+.
+     * &gt; **NOTE:** Available since v1.140.0.
      * 
      * ## Example Usage
      * 
@@ -3351,7 +3703,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Image Components of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.159.0+.
+     * &gt; **NOTE:** Available since v1.159.0.
      * 
      * ## Example Usage
      * 
@@ -3401,7 +3753,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Image Components of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.159.0+.
+     * &gt; **NOTE:** Available since v1.159.0.
      * 
      * ## Example Usage
      * 
@@ -3451,7 +3803,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Image Components of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.159.0+.
+     * &gt; **NOTE:** Available since v1.159.0.
      * 
      * ## Example Usage
      * 
@@ -3501,7 +3853,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Image Components of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.159.0+.
+     * &gt; **NOTE:** Available since v1.159.0.
      * 
      * ## Example Usage
      * 
@@ -3551,7 +3903,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Image Components of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.159.0+.
+     * &gt; **NOTE:** Available since v1.159.0.
      * 
      * ## Example Usage
      * 
@@ -3601,7 +3953,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Image Components of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.159.0+.
+     * &gt; **NOTE:** Available since v1.159.0.
      * 
      * ## Example Usage
      * 
@@ -3651,7 +4003,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Image Components of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.159.0+.
+     * &gt; **NOTE:** Available since v1.159.0.
      * 
      * ## Example Usage
      * 
@@ -3701,7 +4053,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Image Pipelines of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.163.0+.
+     * &gt; **NOTE:** Available since v1.163.0.
      * 
      * ## Example Usage
      * 
@@ -3751,7 +4103,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Image Pipelines of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.163.0+.
+     * &gt; **NOTE:** Available since v1.163.0.
      * 
      * ## Example Usage
      * 
@@ -3801,7 +4153,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Image Pipelines of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.163.0+.
+     * &gt; **NOTE:** Available since v1.163.0.
      * 
      * ## Example Usage
      * 
@@ -3851,7 +4203,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Image Pipelines of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.163.0+.
+     * &gt; **NOTE:** Available since v1.163.0.
      * 
      * ## Example Usage
      * 
@@ -3901,7 +4253,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Image Pipelines of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.163.0+.
+     * &gt; **NOTE:** Available since v1.163.0.
      * 
      * ## Example Usage
      * 
@@ -3951,7 +4303,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Image Pipelines of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.163.0+.
+     * &gt; **NOTE:** Available since v1.163.0.
      * 
      * ## Example Usage
      * 
@@ -4001,7 +4353,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Image Pipelines of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.163.0+.
+     * &gt; **NOTE:** Available since v1.163.0.
      * 
      * ## Example Usage
      * 
@@ -4051,43 +4403,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Invocations of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.168.0+.
-     * 
-     * ## Example Usage
-     * 
-     * Basic Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.ecs.EcsFunctions;
-     * import com.pulumi.alicloud.ecs.inputs.GetEcsInvocationsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var ids = EcsFunctions.getEcsInvocations(GetEcsInvocationsArgs.builder()
-     *             .ids("example-id")
-     *             .build());
-     * 
-     *         ctx.export("ecsInvocationId1", ids.invocations()[0].id());
-     *     }
-     * }
-     * }
-     * </pre>
+     * &gt; **NOTE:** Available since v1.168.0.
      * 
      */
     public static Output<GetEcsInvocationsResult> getEcsInvocations() {
@@ -4096,43 +4412,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Invocations of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.168.0+.
-     * 
-     * ## Example Usage
-     * 
-     * Basic Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.ecs.EcsFunctions;
-     * import com.pulumi.alicloud.ecs.inputs.GetEcsInvocationsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var ids = EcsFunctions.getEcsInvocations(GetEcsInvocationsArgs.builder()
-     *             .ids("example-id")
-     *             .build());
-     * 
-     *         ctx.export("ecsInvocationId1", ids.invocations()[0].id());
-     *     }
-     * }
-     * }
-     * </pre>
+     * &gt; **NOTE:** Available since v1.168.0.
      * 
      */
     public static CompletableFuture<GetEcsInvocationsResult> getEcsInvocationsPlain() {
@@ -4141,43 +4421,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Invocations of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.168.0+.
-     * 
-     * ## Example Usage
-     * 
-     * Basic Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.ecs.EcsFunctions;
-     * import com.pulumi.alicloud.ecs.inputs.GetEcsInvocationsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var ids = EcsFunctions.getEcsInvocations(GetEcsInvocationsArgs.builder()
-     *             .ids("example-id")
-     *             .build());
-     * 
-     *         ctx.export("ecsInvocationId1", ids.invocations()[0].id());
-     *     }
-     * }
-     * }
-     * </pre>
+     * &gt; **NOTE:** Available since v1.168.0.
      * 
      */
     public static Output<GetEcsInvocationsResult> getEcsInvocations(GetEcsInvocationsArgs args) {
@@ -4186,43 +4430,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Invocations of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.168.0+.
-     * 
-     * ## Example Usage
-     * 
-     * Basic Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.ecs.EcsFunctions;
-     * import com.pulumi.alicloud.ecs.inputs.GetEcsInvocationsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var ids = EcsFunctions.getEcsInvocations(GetEcsInvocationsArgs.builder()
-     *             .ids("example-id")
-     *             .build());
-     * 
-     *         ctx.export("ecsInvocationId1", ids.invocations()[0].id());
-     *     }
-     * }
-     * }
-     * </pre>
+     * &gt; **NOTE:** Available since v1.168.0.
      * 
      */
     public static CompletableFuture<GetEcsInvocationsResult> getEcsInvocationsPlain(GetEcsInvocationsPlainArgs args) {
@@ -4231,43 +4439,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Invocations of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.168.0+.
-     * 
-     * ## Example Usage
-     * 
-     * Basic Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.ecs.EcsFunctions;
-     * import com.pulumi.alicloud.ecs.inputs.GetEcsInvocationsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var ids = EcsFunctions.getEcsInvocations(GetEcsInvocationsArgs.builder()
-     *             .ids("example-id")
-     *             .build());
-     * 
-     *         ctx.export("ecsInvocationId1", ids.invocations()[0].id());
-     *     }
-     * }
-     * }
-     * </pre>
+     * &gt; **NOTE:** Available since v1.168.0.
      * 
      */
     public static Output<GetEcsInvocationsResult> getEcsInvocations(GetEcsInvocationsArgs args, InvokeOptions options) {
@@ -4276,43 +4448,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Invocations of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.168.0+.
-     * 
-     * ## Example Usage
-     * 
-     * Basic Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.ecs.EcsFunctions;
-     * import com.pulumi.alicloud.ecs.inputs.GetEcsInvocationsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var ids = EcsFunctions.getEcsInvocations(GetEcsInvocationsArgs.builder()
-     *             .ids("example-id")
-     *             .build());
-     * 
-     *         ctx.export("ecsInvocationId1", ids.invocations()[0].id());
-     *     }
-     * }
-     * }
-     * </pre>
+     * &gt; **NOTE:** Available since v1.168.0.
      * 
      */
     public static Output<GetEcsInvocationsResult> getEcsInvocations(GetEcsInvocationsArgs args, InvokeOutputOptions options) {
@@ -4321,43 +4457,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Invocations of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.168.0+.
-     * 
-     * ## Example Usage
-     * 
-     * Basic Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.ecs.EcsFunctions;
-     * import com.pulumi.alicloud.ecs.inputs.GetEcsInvocationsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var ids = EcsFunctions.getEcsInvocations(GetEcsInvocationsArgs.builder()
-     *             .ids("example-id")
-     *             .build());
-     * 
-     *         ctx.export("ecsInvocationId1", ids.invocations()[0].id());
-     *     }
-     * }
-     * }
-     * </pre>
+     * &gt; **NOTE:** Available since v1.168.0.
      * 
      */
     public static CompletableFuture<GetEcsInvocationsResult> getEcsInvocationsPlain(GetEcsInvocationsPlainArgs args, InvokeOptions options) {
@@ -5885,7 +5985,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Network Interface Permissions of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.166.0+.
+     * &gt; **NOTE:** Available since v1.166.0.
      * 
      * ## Example Usage
      * 
@@ -5931,7 +6031,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Network Interface Permissions of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.166.0+.
+     * &gt; **NOTE:** Available since v1.166.0.
      * 
      * ## Example Usage
      * 
@@ -5977,7 +6077,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Network Interface Permissions of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.166.0+.
+     * &gt; **NOTE:** Available since v1.166.0.
      * 
      * ## Example Usage
      * 
@@ -6023,7 +6123,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Network Interface Permissions of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.166.0+.
+     * &gt; **NOTE:** Available since v1.166.0.
      * 
      * ## Example Usage
      * 
@@ -6069,7 +6169,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Network Interface Permissions of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.166.0+.
+     * &gt; **NOTE:** Available since v1.166.0.
      * 
      * ## Example Usage
      * 
@@ -6430,7 +6530,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Prefix Lists of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.152.0+.
+     * &gt; **NOTE:** Available since v1.152.0.
      * 
      * ## Example Usage
      * 
@@ -6476,7 +6576,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Prefix Lists of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.152.0+.
+     * &gt; **NOTE:** Available since v1.152.0.
      * 
      * ## Example Usage
      * 
@@ -6522,7 +6622,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Prefix Lists of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.152.0+.
+     * &gt; **NOTE:** Available since v1.152.0.
      * 
      * ## Example Usage
      * 
@@ -6568,7 +6668,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Prefix Lists of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.152.0+.
+     * &gt; **NOTE:** Available since v1.152.0.
      * 
      * ## Example Usage
      * 
@@ -6614,7 +6714,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Prefix Lists of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.152.0+.
+     * &gt; **NOTE:** Available since v1.152.0.
      * 
      * ## Example Usage
      * 
@@ -6660,7 +6760,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Prefix Lists of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.152.0+.
+     * &gt; **NOTE:** Available since v1.152.0.
      * 
      * ## Example Usage
      * 
@@ -6706,7 +6806,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Prefix Lists of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.152.0+.
+     * &gt; **NOTE:** Available since v1.152.0.
      * 
      * ## Example Usage
      * 
@@ -6752,7 +6852,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Snapshot Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.160.0+.
+     * &gt; **NOTE:** Available since v1.160.0.
      * 
      * ## Example Usage
      * 
@@ -6812,7 +6912,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Snapshot Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.160.0+.
+     * &gt; **NOTE:** Available since v1.160.0.
      * 
      * ## Example Usage
      * 
@@ -6872,7 +6972,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Snapshot Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.160.0+.
+     * &gt; **NOTE:** Available since v1.160.0.
      * 
      * ## Example Usage
      * 
@@ -6932,7 +7032,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Snapshot Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.160.0+.
+     * &gt; **NOTE:** Available since v1.160.0.
      * 
      * ## Example Usage
      * 
@@ -6992,7 +7092,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Snapshot Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.160.0+.
+     * &gt; **NOTE:** Available since v1.160.0.
      * 
      * ## Example Usage
      * 
@@ -7052,7 +7152,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Snapshot Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.160.0+.
+     * &gt; **NOTE:** Available since v1.160.0.
      * 
      * ## Example Usage
      * 
@@ -7112,7 +7212,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Snapshot Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.160.0+.
+     * &gt; **NOTE:** Available since v1.160.0.
      * 
      * ## Example Usage
      * 
@@ -8194,7 +8294,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Storage Capacity Units of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.155.0+.
+     * &gt; **NOTE:** Available since v1.155.0.
      * 
      * ## Example Usage
      * 
@@ -8243,7 +8343,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Storage Capacity Units of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.155.0+.
+     * &gt; **NOTE:** Available since v1.155.0.
      * 
      * ## Example Usage
      * 
@@ -8292,7 +8392,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Storage Capacity Units of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.155.0+.
+     * &gt; **NOTE:** Available since v1.155.0.
      * 
      * ## Example Usage
      * 
@@ -8341,7 +8441,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Storage Capacity Units of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.155.0+.
+     * &gt; **NOTE:** Available since v1.155.0.
      * 
      * ## Example Usage
      * 
@@ -8390,7 +8490,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Storage Capacity Units of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.155.0+.
+     * &gt; **NOTE:** Available since v1.155.0.
      * 
      * ## Example Usage
      * 
@@ -8439,7 +8539,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Storage Capacity Units of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.155.0+.
+     * &gt; **NOTE:** Available since v1.155.0.
      * 
      * ## Example Usage
      * 
@@ -8488,7 +8588,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Storage Capacity Units of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.155.0+.
+     * &gt; **NOTE:** Available since v1.155.0.
      * 
      * ## Example Usage
      * 
@@ -8537,7 +8637,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Eip Addresses of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.126.0+.
+     * &gt; **NOTE:** Available since v1.126.0.
      * 
      * ## Example Usage
      * 
@@ -8583,7 +8683,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Eip Addresses of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.126.0+.
+     * &gt; **NOTE:** Available since v1.126.0.
      * 
      * ## Example Usage
      * 
@@ -8629,7 +8729,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Eip Addresses of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.126.0+.
+     * &gt; **NOTE:** Available since v1.126.0.
      * 
      * ## Example Usage
      * 
@@ -8675,7 +8775,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Eip Addresses of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.126.0+.
+     * &gt; **NOTE:** Available since v1.126.0.
      * 
      * ## Example Usage
      * 
@@ -8721,7 +8821,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Eip Addresses of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.126.0+.
+     * &gt; **NOTE:** Available since v1.126.0.
      * 
      * ## Example Usage
      * 
@@ -8767,7 +8867,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Eip Addresses of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.126.0+.
+     * &gt; **NOTE:** Available since v1.126.0.
      * 
      * ## Example Usage
      * 
@@ -8813,7 +8913,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Eip Addresses of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.126.0+.
+     * &gt; **NOTE:** Available since v1.126.0.
      * 
      * ## Example Usage
      * 
@@ -8888,7 +8988,7 @@ public final class EcsFunctions {
      *         final var eipsDs = EcsFunctions.getEips(GetEipsArgs.builder()
      *             .build());
      * 
-     *         ctx.export("firstEipId", eipsDs.eips()[0].id());
+     *         ctx.export("firstEipId", eipsDs.addresses()[0].id());
      *     }
      * }
      * }
@@ -8933,7 +9033,7 @@ public final class EcsFunctions {
      *         final var eipsDs = EcsFunctions.getEips(GetEipsArgs.builder()
      *             .build());
      * 
-     *         ctx.export("firstEipId", eipsDs.eips()[0].id());
+     *         ctx.export("firstEipId", eipsDs.addresses()[0].id());
      *     }
      * }
      * }
@@ -8978,7 +9078,7 @@ public final class EcsFunctions {
      *         final var eipsDs = EcsFunctions.getEips(GetEipsArgs.builder()
      *             .build());
      * 
-     *         ctx.export("firstEipId", eipsDs.eips()[0].id());
+     *         ctx.export("firstEipId", eipsDs.addresses()[0].id());
      *     }
      * }
      * }
@@ -9023,7 +9123,7 @@ public final class EcsFunctions {
      *         final var eipsDs = EcsFunctions.getEips(GetEipsArgs.builder()
      *             .build());
      * 
-     *         ctx.export("firstEipId", eipsDs.eips()[0].id());
+     *         ctx.export("firstEipId", eipsDs.addresses()[0].id());
      *     }
      * }
      * }
@@ -9068,7 +9168,7 @@ public final class EcsFunctions {
      *         final var eipsDs = EcsFunctions.getEips(GetEipsArgs.builder()
      *             .build());
      * 
-     *         ctx.export("firstEipId", eipsDs.eips()[0].id());
+     *         ctx.export("firstEipId", eipsDs.addresses()[0].id());
      *     }
      * }
      * }
@@ -9113,7 +9213,7 @@ public final class EcsFunctions {
      *         final var eipsDs = EcsFunctions.getEips(GetEipsArgs.builder()
      *             .build());
      * 
-     *         ctx.export("firstEipId", eipsDs.eips()[0].id());
+     *         ctx.export("firstEipId", eipsDs.addresses()[0].id());
      *     }
      * }
      * }
@@ -9158,7 +9258,7 @@ public final class EcsFunctions {
      *         final var eipsDs = EcsFunctions.getEips(GetEipsArgs.builder()
      *             .build());
      * 
-     *         ctx.export("firstEipId", eipsDs.eips()[0].id());
+     *         ctx.export("firstEipId", eipsDs.addresses()[0].id());
      *     }
      * }
      * }
@@ -9174,7 +9274,7 @@ public final class EcsFunctions {
     /**
      * This data source provides Ecs Elasticity Assurance available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.196.0+
+     * &gt; **NOTE:** Available since v1.196.0
      * 
      * ## Example Usage
      * 
@@ -9217,7 +9317,7 @@ public final class EcsFunctions {
     /**
      * This data source provides Ecs Elasticity Assurance available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.196.0+
+     * &gt; **NOTE:** Available since v1.196.0
      * 
      * ## Example Usage
      * 
@@ -9260,7 +9360,7 @@ public final class EcsFunctions {
     /**
      * This data source provides Ecs Elasticity Assurance available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.196.0+
+     * &gt; **NOTE:** Available since v1.196.0
      * 
      * ## Example Usage
      * 
@@ -9303,7 +9403,7 @@ public final class EcsFunctions {
     /**
      * This data source provides Ecs Elasticity Assurance available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.196.0+
+     * &gt; **NOTE:** Available since v1.196.0
      * 
      * ## Example Usage
      * 
@@ -9346,7 +9446,7 @@ public final class EcsFunctions {
     /**
      * This data source provides Ecs Elasticity Assurance available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.196.0+
+     * &gt; **NOTE:** Available since v1.196.0
      * 
      * ## Example Usage
      * 
@@ -9389,7 +9489,7 @@ public final class EcsFunctions {
     /**
      * This data source provides Ecs Elasticity Assurance available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.196.0+
+     * &gt; **NOTE:** Available since v1.196.0
      * 
      * ## Example Usage
      * 
@@ -9432,7 +9532,7 @@ public final class EcsFunctions {
     /**
      * This data source provides Ecs Elasticity Assurance available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.196.0+
+     * &gt; **NOTE:** Available since v1.196.0
      * 
      * ## Example Usage
      * 
@@ -9475,7 +9575,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Hpc Clusters of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.116.0+.
+     * &gt; **NOTE:** Available since v1.116.0.
      * 
      * ## Example Usage
      * 
@@ -9521,7 +9621,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Hpc Clusters of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.116.0+.
+     * &gt; **NOTE:** Available since v1.116.0.
      * 
      * ## Example Usage
      * 
@@ -9567,7 +9667,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Hpc Clusters of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.116.0+.
+     * &gt; **NOTE:** Available since v1.116.0.
      * 
      * ## Example Usage
      * 
@@ -9613,7 +9713,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Hpc Clusters of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.116.0+.
+     * &gt; **NOTE:** Available since v1.116.0.
      * 
      * ## Example Usage
      * 
@@ -9659,7 +9759,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Hpc Clusters of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.116.0+.
+     * &gt; **NOTE:** Available since v1.116.0.
      * 
      * ## Example Usage
      * 
@@ -9705,7 +9805,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Hpc Clusters of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.116.0+.
+     * &gt; **NOTE:** Available since v1.116.0.
      * 
      * ## Example Usage
      * 
@@ -9751,7 +9851,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the Ecs Hpc Clusters of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.116.0+.
+     * &gt; **NOTE:** Available since v1.116.0.
      * 
      * ## Example Usage
      * 
@@ -9795,8 +9895,619 @@ public final class EcsFunctions {
         return Deployment.getInstance().invokeAsync("alicloud:ecs/getHpcClusters:getHpcClusters", TypeShape.of(GetHpcClustersResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * The `alicloud.ecs.getImagePipelineExecutions` data source provides a collection of executions of ECS image pipelines in the current region. You can query the executions of one image pipeline or a single execution, and filter the results by status, tags and execution IDs.
+     * 
+     * For information about the API and its fields, see [DescribeImagePipelineExecutions](https://www.alibabacloud.com/help/en/ecs/developer-reference/api-ecs-2014-05-26-describeimagepipelineexecutions).
+     * 
+     * &gt; **NOTE:** Available since v2.4.0.
+     * 
+     * &gt; **NOTE:** At least one of `imagePipelineId` and `executionId` must be set. The data source reads every page returned by `DescribeImagePipelineExecutions` before applying `ids`, so the result is complete regardless of the number of executions. A non-empty configured `nextToken` is sent in the first request and starts the read at that position; an omitted or empty token is left out of the first request and starts the read at the beginning. Each following request sends the token of the previous response, and the read stops when the server returns none. The read fails instead of writing a partial result when a token repeats, when a non-empty response token consists only of whitespace, when 1,000 consecutive requests each still return a token, or when the read has run for 30 minutes.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.AlicloudFunctions;
+     * import com.pulumi.alicloud.inputs.GetZonesArgs;
+     * import com.pulumi.alicloud.ecs.EcsFunctions;
+     * import com.pulumi.alicloud.ecs.inputs.GetImagesArgs;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
+     * import com.pulumi.alicloud.ecs.EcsImagePipeline;
+     * import com.pulumi.alicloud.ecs.EcsImagePipelineArgs;
+     * import com.pulumi.alicloud.ecs.inputs.GetImagePipelineExecutionsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = AlicloudFunctions.getZones(GetZonesArgs.builder()
+     *             .availableResourceCreation("VSwitch")
+     *             .build());
+     * 
+     *         final var defaultGetImages = EcsFunctions.getImages(GetImagesArgs.builder()
+     *             .nameRegex("^ubuntu")
+     *             .mostRecent(true)
+     *             .owners("system")
+     *             .build());
+     * 
+     *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
+     *             .vpcName("terraform-example")
+     *             .cidrBlock("172.16.0.0/16")
+     *             .build());
+     * 
+     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
+     *             .vpcId(defaultNetwork.id())
+     *             .cidrBlock("172.16.0.0/24")
+     *             .zoneId(default_.zones()[0].id())
+     *             .vswitchName("terraform-example")
+     *             .build());
+     * 
+     *         var defaultEcsImagePipeline = new EcsImagePipeline("defaultEcsImagePipeline", EcsImagePipelineArgs.builder()
+     *             .baseImage(defaultGetImages.images()[0].id())
+     *             .baseImageType("IMAGE")
+     *             .vswitchId(defaultSwitch.id())
+     *             .buildContent("RUN echo terraform-example")
+     *             .name("terraform-example")
+     *             .tags(Map.of("terraform-example", "true"))
+     *             .build());
+     * 
+     *         final var defaultGetImagePipelineExecutions = EcsFunctions.getImagePipelineExecutions(GetImagePipelineExecutionsArgs.builder()
+     *             .imagePipelineId(defaultEcsImagePipeline.id())
+     *             .build());
+     * 
+     *         ctx.export("executionIds", defaultGetImagePipelineExecutions.applyValue(_defaultGetImagePipelineExecutions -> _defaultGetImagePipelineExecutions.ids()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetImagePipelineExecutionsResult> getImagePipelineExecutions() {
+        return getImagePipelineExecutions(GetImagePipelineExecutionsArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * The `alicloud.ecs.getImagePipelineExecutions` data source provides a collection of executions of ECS image pipelines in the current region. You can query the executions of one image pipeline or a single execution, and filter the results by status, tags and execution IDs.
+     * 
+     * For information about the API and its fields, see [DescribeImagePipelineExecutions](https://www.alibabacloud.com/help/en/ecs/developer-reference/api-ecs-2014-05-26-describeimagepipelineexecutions).
+     * 
+     * &gt; **NOTE:** Available since v2.4.0.
+     * 
+     * &gt; **NOTE:** At least one of `imagePipelineId` and `executionId` must be set. The data source reads every page returned by `DescribeImagePipelineExecutions` before applying `ids`, so the result is complete regardless of the number of executions. A non-empty configured `nextToken` is sent in the first request and starts the read at that position; an omitted or empty token is left out of the first request and starts the read at the beginning. Each following request sends the token of the previous response, and the read stops when the server returns none. The read fails instead of writing a partial result when a token repeats, when a non-empty response token consists only of whitespace, when 1,000 consecutive requests each still return a token, or when the read has run for 30 minutes.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.AlicloudFunctions;
+     * import com.pulumi.alicloud.inputs.GetZonesArgs;
+     * import com.pulumi.alicloud.ecs.EcsFunctions;
+     * import com.pulumi.alicloud.ecs.inputs.GetImagesArgs;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
+     * import com.pulumi.alicloud.ecs.EcsImagePipeline;
+     * import com.pulumi.alicloud.ecs.EcsImagePipelineArgs;
+     * import com.pulumi.alicloud.ecs.inputs.GetImagePipelineExecutionsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = AlicloudFunctions.getZones(GetZonesArgs.builder()
+     *             .availableResourceCreation("VSwitch")
+     *             .build());
+     * 
+     *         final var defaultGetImages = EcsFunctions.getImages(GetImagesArgs.builder()
+     *             .nameRegex("^ubuntu")
+     *             .mostRecent(true)
+     *             .owners("system")
+     *             .build());
+     * 
+     *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
+     *             .vpcName("terraform-example")
+     *             .cidrBlock("172.16.0.0/16")
+     *             .build());
+     * 
+     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
+     *             .vpcId(defaultNetwork.id())
+     *             .cidrBlock("172.16.0.0/24")
+     *             .zoneId(default_.zones()[0].id())
+     *             .vswitchName("terraform-example")
+     *             .build());
+     * 
+     *         var defaultEcsImagePipeline = new EcsImagePipeline("defaultEcsImagePipeline", EcsImagePipelineArgs.builder()
+     *             .baseImage(defaultGetImages.images()[0].id())
+     *             .baseImageType("IMAGE")
+     *             .vswitchId(defaultSwitch.id())
+     *             .buildContent("RUN echo terraform-example")
+     *             .name("terraform-example")
+     *             .tags(Map.of("terraform-example", "true"))
+     *             .build());
+     * 
+     *         final var defaultGetImagePipelineExecutions = EcsFunctions.getImagePipelineExecutions(GetImagePipelineExecutionsArgs.builder()
+     *             .imagePipelineId(defaultEcsImagePipeline.id())
+     *             .build());
+     * 
+     *         ctx.export("executionIds", defaultGetImagePipelineExecutions.applyValue(_defaultGetImagePipelineExecutions -> _defaultGetImagePipelineExecutions.ids()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetImagePipelineExecutionsResult> getImagePipelineExecutionsPlain() {
+        return getImagePipelineExecutionsPlain(GetImagePipelineExecutionsPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * The `alicloud.ecs.getImagePipelineExecutions` data source provides a collection of executions of ECS image pipelines in the current region. You can query the executions of one image pipeline or a single execution, and filter the results by status, tags and execution IDs.
+     * 
+     * For information about the API and its fields, see [DescribeImagePipelineExecutions](https://www.alibabacloud.com/help/en/ecs/developer-reference/api-ecs-2014-05-26-describeimagepipelineexecutions).
+     * 
+     * &gt; **NOTE:** Available since v2.4.0.
+     * 
+     * &gt; **NOTE:** At least one of `imagePipelineId` and `executionId` must be set. The data source reads every page returned by `DescribeImagePipelineExecutions` before applying `ids`, so the result is complete regardless of the number of executions. A non-empty configured `nextToken` is sent in the first request and starts the read at that position; an omitted or empty token is left out of the first request and starts the read at the beginning. Each following request sends the token of the previous response, and the read stops when the server returns none. The read fails instead of writing a partial result when a token repeats, when a non-empty response token consists only of whitespace, when 1,000 consecutive requests each still return a token, or when the read has run for 30 minutes.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.AlicloudFunctions;
+     * import com.pulumi.alicloud.inputs.GetZonesArgs;
+     * import com.pulumi.alicloud.ecs.EcsFunctions;
+     * import com.pulumi.alicloud.ecs.inputs.GetImagesArgs;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
+     * import com.pulumi.alicloud.ecs.EcsImagePipeline;
+     * import com.pulumi.alicloud.ecs.EcsImagePipelineArgs;
+     * import com.pulumi.alicloud.ecs.inputs.GetImagePipelineExecutionsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = AlicloudFunctions.getZones(GetZonesArgs.builder()
+     *             .availableResourceCreation("VSwitch")
+     *             .build());
+     * 
+     *         final var defaultGetImages = EcsFunctions.getImages(GetImagesArgs.builder()
+     *             .nameRegex("^ubuntu")
+     *             .mostRecent(true)
+     *             .owners("system")
+     *             .build());
+     * 
+     *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
+     *             .vpcName("terraform-example")
+     *             .cidrBlock("172.16.0.0/16")
+     *             .build());
+     * 
+     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
+     *             .vpcId(defaultNetwork.id())
+     *             .cidrBlock("172.16.0.0/24")
+     *             .zoneId(default_.zones()[0].id())
+     *             .vswitchName("terraform-example")
+     *             .build());
+     * 
+     *         var defaultEcsImagePipeline = new EcsImagePipeline("defaultEcsImagePipeline", EcsImagePipelineArgs.builder()
+     *             .baseImage(defaultGetImages.images()[0].id())
+     *             .baseImageType("IMAGE")
+     *             .vswitchId(defaultSwitch.id())
+     *             .buildContent("RUN echo terraform-example")
+     *             .name("terraform-example")
+     *             .tags(Map.of("terraform-example", "true"))
+     *             .build());
+     * 
+     *         final var defaultGetImagePipelineExecutions = EcsFunctions.getImagePipelineExecutions(GetImagePipelineExecutionsArgs.builder()
+     *             .imagePipelineId(defaultEcsImagePipeline.id())
+     *             .build());
+     * 
+     *         ctx.export("executionIds", defaultGetImagePipelineExecutions.applyValue(_defaultGetImagePipelineExecutions -> _defaultGetImagePipelineExecutions.ids()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetImagePipelineExecutionsResult> getImagePipelineExecutions(GetImagePipelineExecutionsArgs args) {
+        return getImagePipelineExecutions(args, InvokeOptions.Empty);
+    }
+    /**
+     * The `alicloud.ecs.getImagePipelineExecutions` data source provides a collection of executions of ECS image pipelines in the current region. You can query the executions of one image pipeline or a single execution, and filter the results by status, tags and execution IDs.
+     * 
+     * For information about the API and its fields, see [DescribeImagePipelineExecutions](https://www.alibabacloud.com/help/en/ecs/developer-reference/api-ecs-2014-05-26-describeimagepipelineexecutions).
+     * 
+     * &gt; **NOTE:** Available since v2.4.0.
+     * 
+     * &gt; **NOTE:** At least one of `imagePipelineId` and `executionId` must be set. The data source reads every page returned by `DescribeImagePipelineExecutions` before applying `ids`, so the result is complete regardless of the number of executions. A non-empty configured `nextToken` is sent in the first request and starts the read at that position; an omitted or empty token is left out of the first request and starts the read at the beginning. Each following request sends the token of the previous response, and the read stops when the server returns none. The read fails instead of writing a partial result when a token repeats, when a non-empty response token consists only of whitespace, when 1,000 consecutive requests each still return a token, or when the read has run for 30 minutes.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.AlicloudFunctions;
+     * import com.pulumi.alicloud.inputs.GetZonesArgs;
+     * import com.pulumi.alicloud.ecs.EcsFunctions;
+     * import com.pulumi.alicloud.ecs.inputs.GetImagesArgs;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
+     * import com.pulumi.alicloud.ecs.EcsImagePipeline;
+     * import com.pulumi.alicloud.ecs.EcsImagePipelineArgs;
+     * import com.pulumi.alicloud.ecs.inputs.GetImagePipelineExecutionsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = AlicloudFunctions.getZones(GetZonesArgs.builder()
+     *             .availableResourceCreation("VSwitch")
+     *             .build());
+     * 
+     *         final var defaultGetImages = EcsFunctions.getImages(GetImagesArgs.builder()
+     *             .nameRegex("^ubuntu")
+     *             .mostRecent(true)
+     *             .owners("system")
+     *             .build());
+     * 
+     *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
+     *             .vpcName("terraform-example")
+     *             .cidrBlock("172.16.0.0/16")
+     *             .build());
+     * 
+     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
+     *             .vpcId(defaultNetwork.id())
+     *             .cidrBlock("172.16.0.0/24")
+     *             .zoneId(default_.zones()[0].id())
+     *             .vswitchName("terraform-example")
+     *             .build());
+     * 
+     *         var defaultEcsImagePipeline = new EcsImagePipeline("defaultEcsImagePipeline", EcsImagePipelineArgs.builder()
+     *             .baseImage(defaultGetImages.images()[0].id())
+     *             .baseImageType("IMAGE")
+     *             .vswitchId(defaultSwitch.id())
+     *             .buildContent("RUN echo terraform-example")
+     *             .name("terraform-example")
+     *             .tags(Map.of("terraform-example", "true"))
+     *             .build());
+     * 
+     *         final var defaultGetImagePipelineExecutions = EcsFunctions.getImagePipelineExecutions(GetImagePipelineExecutionsArgs.builder()
+     *             .imagePipelineId(defaultEcsImagePipeline.id())
+     *             .build());
+     * 
+     *         ctx.export("executionIds", defaultGetImagePipelineExecutions.applyValue(_defaultGetImagePipelineExecutions -> _defaultGetImagePipelineExecutions.ids()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetImagePipelineExecutionsResult> getImagePipelineExecutionsPlain(GetImagePipelineExecutionsPlainArgs args) {
+        return getImagePipelineExecutionsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * The `alicloud.ecs.getImagePipelineExecutions` data source provides a collection of executions of ECS image pipelines in the current region. You can query the executions of one image pipeline or a single execution, and filter the results by status, tags and execution IDs.
+     * 
+     * For information about the API and its fields, see [DescribeImagePipelineExecutions](https://www.alibabacloud.com/help/en/ecs/developer-reference/api-ecs-2014-05-26-describeimagepipelineexecutions).
+     * 
+     * &gt; **NOTE:** Available since v2.4.0.
+     * 
+     * &gt; **NOTE:** At least one of `imagePipelineId` and `executionId` must be set. The data source reads every page returned by `DescribeImagePipelineExecutions` before applying `ids`, so the result is complete regardless of the number of executions. A non-empty configured `nextToken` is sent in the first request and starts the read at that position; an omitted or empty token is left out of the first request and starts the read at the beginning. Each following request sends the token of the previous response, and the read stops when the server returns none. The read fails instead of writing a partial result when a token repeats, when a non-empty response token consists only of whitespace, when 1,000 consecutive requests each still return a token, or when the read has run for 30 minutes.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.AlicloudFunctions;
+     * import com.pulumi.alicloud.inputs.GetZonesArgs;
+     * import com.pulumi.alicloud.ecs.EcsFunctions;
+     * import com.pulumi.alicloud.ecs.inputs.GetImagesArgs;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
+     * import com.pulumi.alicloud.ecs.EcsImagePipeline;
+     * import com.pulumi.alicloud.ecs.EcsImagePipelineArgs;
+     * import com.pulumi.alicloud.ecs.inputs.GetImagePipelineExecutionsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = AlicloudFunctions.getZones(GetZonesArgs.builder()
+     *             .availableResourceCreation("VSwitch")
+     *             .build());
+     * 
+     *         final var defaultGetImages = EcsFunctions.getImages(GetImagesArgs.builder()
+     *             .nameRegex("^ubuntu")
+     *             .mostRecent(true)
+     *             .owners("system")
+     *             .build());
+     * 
+     *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
+     *             .vpcName("terraform-example")
+     *             .cidrBlock("172.16.0.0/16")
+     *             .build());
+     * 
+     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
+     *             .vpcId(defaultNetwork.id())
+     *             .cidrBlock("172.16.0.0/24")
+     *             .zoneId(default_.zones()[0].id())
+     *             .vswitchName("terraform-example")
+     *             .build());
+     * 
+     *         var defaultEcsImagePipeline = new EcsImagePipeline("defaultEcsImagePipeline", EcsImagePipelineArgs.builder()
+     *             .baseImage(defaultGetImages.images()[0].id())
+     *             .baseImageType("IMAGE")
+     *             .vswitchId(defaultSwitch.id())
+     *             .buildContent("RUN echo terraform-example")
+     *             .name("terraform-example")
+     *             .tags(Map.of("terraform-example", "true"))
+     *             .build());
+     * 
+     *         final var defaultGetImagePipelineExecutions = EcsFunctions.getImagePipelineExecutions(GetImagePipelineExecutionsArgs.builder()
+     *             .imagePipelineId(defaultEcsImagePipeline.id())
+     *             .build());
+     * 
+     *         ctx.export("executionIds", defaultGetImagePipelineExecutions.applyValue(_defaultGetImagePipelineExecutions -> _defaultGetImagePipelineExecutions.ids()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetImagePipelineExecutionsResult> getImagePipelineExecutions(GetImagePipelineExecutionsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:ecs/getImagePipelineExecutions:getImagePipelineExecutions", TypeShape.of(GetImagePipelineExecutionsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * The `alicloud.ecs.getImagePipelineExecutions` data source provides a collection of executions of ECS image pipelines in the current region. You can query the executions of one image pipeline or a single execution, and filter the results by status, tags and execution IDs.
+     * 
+     * For information about the API and its fields, see [DescribeImagePipelineExecutions](https://www.alibabacloud.com/help/en/ecs/developer-reference/api-ecs-2014-05-26-describeimagepipelineexecutions).
+     * 
+     * &gt; **NOTE:** Available since v2.4.0.
+     * 
+     * &gt; **NOTE:** At least one of `imagePipelineId` and `executionId` must be set. The data source reads every page returned by `DescribeImagePipelineExecutions` before applying `ids`, so the result is complete regardless of the number of executions. A non-empty configured `nextToken` is sent in the first request and starts the read at that position; an omitted or empty token is left out of the first request and starts the read at the beginning. Each following request sends the token of the previous response, and the read stops when the server returns none. The read fails instead of writing a partial result when a token repeats, when a non-empty response token consists only of whitespace, when 1,000 consecutive requests each still return a token, or when the read has run for 30 minutes.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.AlicloudFunctions;
+     * import com.pulumi.alicloud.inputs.GetZonesArgs;
+     * import com.pulumi.alicloud.ecs.EcsFunctions;
+     * import com.pulumi.alicloud.ecs.inputs.GetImagesArgs;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
+     * import com.pulumi.alicloud.ecs.EcsImagePipeline;
+     * import com.pulumi.alicloud.ecs.EcsImagePipelineArgs;
+     * import com.pulumi.alicloud.ecs.inputs.GetImagePipelineExecutionsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = AlicloudFunctions.getZones(GetZonesArgs.builder()
+     *             .availableResourceCreation("VSwitch")
+     *             .build());
+     * 
+     *         final var defaultGetImages = EcsFunctions.getImages(GetImagesArgs.builder()
+     *             .nameRegex("^ubuntu")
+     *             .mostRecent(true)
+     *             .owners("system")
+     *             .build());
+     * 
+     *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
+     *             .vpcName("terraform-example")
+     *             .cidrBlock("172.16.0.0/16")
+     *             .build());
+     * 
+     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
+     *             .vpcId(defaultNetwork.id())
+     *             .cidrBlock("172.16.0.0/24")
+     *             .zoneId(default_.zones()[0].id())
+     *             .vswitchName("terraform-example")
+     *             .build());
+     * 
+     *         var defaultEcsImagePipeline = new EcsImagePipeline("defaultEcsImagePipeline", EcsImagePipelineArgs.builder()
+     *             .baseImage(defaultGetImages.images()[0].id())
+     *             .baseImageType("IMAGE")
+     *             .vswitchId(defaultSwitch.id())
+     *             .buildContent("RUN echo terraform-example")
+     *             .name("terraform-example")
+     *             .tags(Map.of("terraform-example", "true"))
+     *             .build());
+     * 
+     *         final var defaultGetImagePipelineExecutions = EcsFunctions.getImagePipelineExecutions(GetImagePipelineExecutionsArgs.builder()
+     *             .imagePipelineId(defaultEcsImagePipeline.id())
+     *             .build());
+     * 
+     *         ctx.export("executionIds", defaultGetImagePipelineExecutions.applyValue(_defaultGetImagePipelineExecutions -> _defaultGetImagePipelineExecutions.ids()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetImagePipelineExecutionsResult> getImagePipelineExecutions(GetImagePipelineExecutionsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:ecs/getImagePipelineExecutions:getImagePipelineExecutions", TypeShape.of(GetImagePipelineExecutionsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * The `alicloud.ecs.getImagePipelineExecutions` data source provides a collection of executions of ECS image pipelines in the current region. You can query the executions of one image pipeline or a single execution, and filter the results by status, tags and execution IDs.
+     * 
+     * For information about the API and its fields, see [DescribeImagePipelineExecutions](https://www.alibabacloud.com/help/en/ecs/developer-reference/api-ecs-2014-05-26-describeimagepipelineexecutions).
+     * 
+     * &gt; **NOTE:** Available since v2.4.0.
+     * 
+     * &gt; **NOTE:** At least one of `imagePipelineId` and `executionId` must be set. The data source reads every page returned by `DescribeImagePipelineExecutions` before applying `ids`, so the result is complete regardless of the number of executions. A non-empty configured `nextToken` is sent in the first request and starts the read at that position; an omitted or empty token is left out of the first request and starts the read at the beginning. Each following request sends the token of the previous response, and the read stops when the server returns none. The read fails instead of writing a partial result when a token repeats, when a non-empty response token consists only of whitespace, when 1,000 consecutive requests each still return a token, or when the read has run for 30 minutes.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.AlicloudFunctions;
+     * import com.pulumi.alicloud.inputs.GetZonesArgs;
+     * import com.pulumi.alicloud.ecs.EcsFunctions;
+     * import com.pulumi.alicloud.ecs.inputs.GetImagesArgs;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
+     * import com.pulumi.alicloud.ecs.EcsImagePipeline;
+     * import com.pulumi.alicloud.ecs.EcsImagePipelineArgs;
+     * import com.pulumi.alicloud.ecs.inputs.GetImagePipelineExecutionsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = AlicloudFunctions.getZones(GetZonesArgs.builder()
+     *             .availableResourceCreation("VSwitch")
+     *             .build());
+     * 
+     *         final var defaultGetImages = EcsFunctions.getImages(GetImagesArgs.builder()
+     *             .nameRegex("^ubuntu")
+     *             .mostRecent(true)
+     *             .owners("system")
+     *             .build());
+     * 
+     *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
+     *             .vpcName("terraform-example")
+     *             .cidrBlock("172.16.0.0/16")
+     *             .build());
+     * 
+     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
+     *             .vpcId(defaultNetwork.id())
+     *             .cidrBlock("172.16.0.0/24")
+     *             .zoneId(default_.zones()[0].id())
+     *             .vswitchName("terraform-example")
+     *             .build());
+     * 
+     *         var defaultEcsImagePipeline = new EcsImagePipeline("defaultEcsImagePipeline", EcsImagePipelineArgs.builder()
+     *             .baseImage(defaultGetImages.images()[0].id())
+     *             .baseImageType("IMAGE")
+     *             .vswitchId(defaultSwitch.id())
+     *             .buildContent("RUN echo terraform-example")
+     *             .name("terraform-example")
+     *             .tags(Map.of("terraform-example", "true"))
+     *             .build());
+     * 
+     *         final var defaultGetImagePipelineExecutions = EcsFunctions.getImagePipelineExecutions(GetImagePipelineExecutionsArgs.builder()
+     *             .imagePipelineId(defaultEcsImagePipeline.id())
+     *             .build());
+     * 
+     *         ctx.export("executionIds", defaultGetImagePipelineExecutions.applyValue(_defaultGetImagePipelineExecutions -> _defaultGetImagePipelineExecutions.ids()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetImagePipelineExecutionsResult> getImagePipelineExecutionsPlain(GetImagePipelineExecutionsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:ecs/getImagePipelineExecutions:getImagePipelineExecutions", TypeShape.of(GetImagePipelineExecutionsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
      * This data source provides available image resources. It contains user&#39;s private images, system images provided by Alibaba Cloud,
      * other public images and the ones available on the image market.
+     * 
+     * &gt; **NOTE:** Available since v0.1.0
      * 
      * ## Example Usage
      * 
@@ -9841,6 +10552,8 @@ public final class EcsFunctions {
      * This data source provides available image resources. It contains user&#39;s private images, system images provided by Alibaba Cloud,
      * other public images and the ones available on the image market.
      * 
+     * &gt; **NOTE:** Available since v0.1.0
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -9883,6 +10596,8 @@ public final class EcsFunctions {
     /**
      * This data source provides available image resources. It contains user&#39;s private images, system images provided by Alibaba Cloud,
      * other public images and the ones available on the image market.
+     * 
+     * &gt; **NOTE:** Available since v0.1.0
      * 
      * ## Example Usage
      * 
@@ -9927,6 +10642,8 @@ public final class EcsFunctions {
      * This data source provides available image resources. It contains user&#39;s private images, system images provided by Alibaba Cloud,
      * other public images and the ones available on the image market.
      * 
+     * &gt; **NOTE:** Available since v0.1.0
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -9969,6 +10686,8 @@ public final class EcsFunctions {
     /**
      * This data source provides available image resources. It contains user&#39;s private images, system images provided by Alibaba Cloud,
      * other public images and the ones available on the image market.
+     * 
+     * &gt; **NOTE:** Available since v0.1.0
      * 
      * ## Example Usage
      * 
@@ -10013,6 +10732,8 @@ public final class EcsFunctions {
      * This data source provides available image resources. It contains user&#39;s private images, system images provided by Alibaba Cloud,
      * other public images and the ones available on the image market.
      * 
+     * &gt; **NOTE:** Available since v0.1.0
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -10056,6 +10777,8 @@ public final class EcsFunctions {
      * This data source provides available image resources. It contains user&#39;s private images, system images provided by Alibaba Cloud,
      * other public images and the ones available on the image market.
      * 
+     * &gt; **NOTE:** Available since v0.1.0
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -10098,7 +10821,7 @@ public final class EcsFunctions {
     /**
      * Operation to query the reserved keywords of an ApsaraDB RDS instance. The reserved keywords cannot be used for the usernames of accounts or the names of databases.
      * 
-     * &gt; **NOTE:** Available in v1.196.0+
+     * &gt; **NOTE:** Available since v1.196.0+
      * 
      * ## Example Usage
      * 
@@ -10142,7 +10865,7 @@ public final class EcsFunctions {
     /**
      * Operation to query the reserved keywords of an ApsaraDB RDS instance. The reserved keywords cannot be used for the usernames of accounts or the names of databases.
      * 
-     * &gt; **NOTE:** Available in v1.196.0+
+     * &gt; **NOTE:** Available since v1.196.0+
      * 
      * ## Example Usage
      * 
@@ -10186,7 +10909,7 @@ public final class EcsFunctions {
     /**
      * Operation to query the reserved keywords of an ApsaraDB RDS instance. The reserved keywords cannot be used for the usernames of accounts or the names of databases.
      * 
-     * &gt; **NOTE:** Available in v1.196.0+
+     * &gt; **NOTE:** Available since v1.196.0+
      * 
      * ## Example Usage
      * 
@@ -10230,7 +10953,7 @@ public final class EcsFunctions {
     /**
      * Operation to query the reserved keywords of an ApsaraDB RDS instance. The reserved keywords cannot be used for the usernames of accounts or the names of databases.
      * 
-     * &gt; **NOTE:** Available in v1.196.0+
+     * &gt; **NOTE:** Available since v1.196.0+
      * 
      * ## Example Usage
      * 
@@ -10274,7 +10997,7 @@ public final class EcsFunctions {
     /**
      * Operation to query the reserved keywords of an ApsaraDB RDS instance. The reserved keywords cannot be used for the usernames of accounts or the names of databases.
      * 
-     * &gt; **NOTE:** Available in v1.196.0+
+     * &gt; **NOTE:** Available since v1.196.0+
      * 
      * ## Example Usage
      * 
@@ -10318,7 +11041,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the ECS instance type families of Alibaba Cloud.
      * 
-     * &gt; **NOTE:** Available in 1.54.0+
+     * &gt; **NOTE:** Available since v1.54.0
      * 
      * ## Example Usage
      * 
@@ -10362,7 +11085,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the ECS instance type families of Alibaba Cloud.
      * 
-     * &gt; **NOTE:** Available in 1.54.0+
+     * &gt; **NOTE:** Available since v1.54.0
      * 
      * ## Example Usage
      * 
@@ -10406,7 +11129,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the ECS instance type families of Alibaba Cloud.
      * 
-     * &gt; **NOTE:** Available in 1.54.0+
+     * &gt; **NOTE:** Available since v1.54.0
      * 
      * ## Example Usage
      * 
@@ -10450,7 +11173,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the ECS instance type families of Alibaba Cloud.
      * 
-     * &gt; **NOTE:** Available in 1.54.0+
+     * &gt; **NOTE:** Available since v1.54.0
      * 
      * ## Example Usage
      * 
@@ -10494,7 +11217,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the ECS instance type families of Alibaba Cloud.
      * 
-     * &gt; **NOTE:** Available in 1.54.0+
+     * &gt; **NOTE:** Available since v1.54.0
      * 
      * ## Example Usage
      * 
@@ -10538,7 +11261,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the ECS instance type families of Alibaba Cloud.
      * 
-     * &gt; **NOTE:** Available in 1.54.0+
+     * &gt; **NOTE:** Available since v1.54.0
      * 
      * ## Example Usage
      * 
@@ -10582,7 +11305,7 @@ public final class EcsFunctions {
     /**
      * This data source provides the ECS instance type families of Alibaba Cloud.
      * 
-     * &gt; **NOTE:** Available in 1.54.0+
+     * &gt; **NOTE:** Available since v1.54.0
      * 
      * ## Example Usage
      * 
@@ -12183,23 +12906,6 @@ public final class EcsFunctions {
      * }
      * </pre>
      * 
-     * ## Argument Reference
-     * 
-     * The following arguments are supported:
-     * 
-     * * `ids` - (Optional)  A list of ENI IDs.
-     * * `nameRegex` - (Optional) A regex string to filter results by ENI name.
-     * * `vpcId` - (Optional) The VPC ID linked to ENIs.
-     * * `vswitchId` - (Optional) The vSwitch ID linked to ENIs.
-     * * `privateIp` - (Optional) The primary private IP address of the ENI.
-     * * `securityGroupId` - (Optional) The security group ID linked to ENIs.
-     * * `name` - (Optional) The name of the ENIs.
-     * * `type` - (Optional) The type of ENIs, Only support for &#34;Primary&#34; or &#34;Secondary&#34;.
-     * * `instanceId` - (Optional) The ECS instance ID that the ENI is attached to.
-     * * `tags` - (Optional) A map of tags assigned to ENIs.
-     * * `outputFile` - (Optional) The name of output file that saves the filter results.
-     * * `resourceGroupId` - (Optional, ForceNew, Available in 1.57.0+) The Id of resource group which the network interface belongs.
-     * 
      */
     public static Output<GetNetworkInterfacesResult> getNetworkInterfaces() {
         return getNetworkInterfaces(GetNetworkInterfacesArgs.Empty, InvokeOptions.Empty);
@@ -12314,23 +13020,6 @@ public final class EcsFunctions {
      * }
      * }
      * </pre>
-     * 
-     * ## Argument Reference
-     * 
-     * The following arguments are supported:
-     * 
-     * * `ids` - (Optional)  A list of ENI IDs.
-     * * `nameRegex` - (Optional) A regex string to filter results by ENI name.
-     * * `vpcId` - (Optional) The VPC ID linked to ENIs.
-     * * `vswitchId` - (Optional) The vSwitch ID linked to ENIs.
-     * * `privateIp` - (Optional) The primary private IP address of the ENI.
-     * * `securityGroupId` - (Optional) The security group ID linked to ENIs.
-     * * `name` - (Optional) The name of the ENIs.
-     * * `type` - (Optional) The type of ENIs, Only support for &#34;Primary&#34; or &#34;Secondary&#34;.
-     * * `instanceId` - (Optional) The ECS instance ID that the ENI is attached to.
-     * * `tags` - (Optional) A map of tags assigned to ENIs.
-     * * `outputFile` - (Optional) The name of output file that saves the filter results.
-     * * `resourceGroupId` - (Optional, ForceNew, Available in 1.57.0+) The Id of resource group which the network interface belongs.
      * 
      */
     public static CompletableFuture<GetNetworkInterfacesResult> getNetworkInterfacesPlain() {
@@ -12447,23 +13136,6 @@ public final class EcsFunctions {
      * }
      * </pre>
      * 
-     * ## Argument Reference
-     * 
-     * The following arguments are supported:
-     * 
-     * * `ids` - (Optional)  A list of ENI IDs.
-     * * `nameRegex` - (Optional) A regex string to filter results by ENI name.
-     * * `vpcId` - (Optional) The VPC ID linked to ENIs.
-     * * `vswitchId` - (Optional) The vSwitch ID linked to ENIs.
-     * * `privateIp` - (Optional) The primary private IP address of the ENI.
-     * * `securityGroupId` - (Optional) The security group ID linked to ENIs.
-     * * `name` - (Optional) The name of the ENIs.
-     * * `type` - (Optional) The type of ENIs, Only support for &#34;Primary&#34; or &#34;Secondary&#34;.
-     * * `instanceId` - (Optional) The ECS instance ID that the ENI is attached to.
-     * * `tags` - (Optional) A map of tags assigned to ENIs.
-     * * `outputFile` - (Optional) The name of output file that saves the filter results.
-     * * `resourceGroupId` - (Optional, ForceNew, Available in 1.57.0+) The Id of resource group which the network interface belongs.
-     * 
      */
     public static Output<GetNetworkInterfacesResult> getNetworkInterfaces(GetNetworkInterfacesArgs args) {
         return getNetworkInterfaces(args, InvokeOptions.Empty);
@@ -12578,23 +13250,6 @@ public final class EcsFunctions {
      * }
      * }
      * </pre>
-     * 
-     * ## Argument Reference
-     * 
-     * The following arguments are supported:
-     * 
-     * * `ids` - (Optional)  A list of ENI IDs.
-     * * `nameRegex` - (Optional) A regex string to filter results by ENI name.
-     * * `vpcId` - (Optional) The VPC ID linked to ENIs.
-     * * `vswitchId` - (Optional) The vSwitch ID linked to ENIs.
-     * * `privateIp` - (Optional) The primary private IP address of the ENI.
-     * * `securityGroupId` - (Optional) The security group ID linked to ENIs.
-     * * `name` - (Optional) The name of the ENIs.
-     * * `type` - (Optional) The type of ENIs, Only support for &#34;Primary&#34; or &#34;Secondary&#34;.
-     * * `instanceId` - (Optional) The ECS instance ID that the ENI is attached to.
-     * * `tags` - (Optional) A map of tags assigned to ENIs.
-     * * `outputFile` - (Optional) The name of output file that saves the filter results.
-     * * `resourceGroupId` - (Optional, ForceNew, Available in 1.57.0+) The Id of resource group which the network interface belongs.
      * 
      */
     public static CompletableFuture<GetNetworkInterfacesResult> getNetworkInterfacesPlain(GetNetworkInterfacesPlainArgs args) {
@@ -12711,23 +13366,6 @@ public final class EcsFunctions {
      * }
      * </pre>
      * 
-     * ## Argument Reference
-     * 
-     * The following arguments are supported:
-     * 
-     * * `ids` - (Optional)  A list of ENI IDs.
-     * * `nameRegex` - (Optional) A regex string to filter results by ENI name.
-     * * `vpcId` - (Optional) The VPC ID linked to ENIs.
-     * * `vswitchId` - (Optional) The vSwitch ID linked to ENIs.
-     * * `privateIp` - (Optional) The primary private IP address of the ENI.
-     * * `securityGroupId` - (Optional) The security group ID linked to ENIs.
-     * * `name` - (Optional) The name of the ENIs.
-     * * `type` - (Optional) The type of ENIs, Only support for &#34;Primary&#34; or &#34;Secondary&#34;.
-     * * `instanceId` - (Optional) The ECS instance ID that the ENI is attached to.
-     * * `tags` - (Optional) A map of tags assigned to ENIs.
-     * * `outputFile` - (Optional) The name of output file that saves the filter results.
-     * * `resourceGroupId` - (Optional, ForceNew, Available in 1.57.0+) The Id of resource group which the network interface belongs.
-     * 
      */
     public static Output<GetNetworkInterfacesResult> getNetworkInterfaces(GetNetworkInterfacesArgs args, InvokeOptions options) {
         return Deployment.getInstance().invoke("alicloud:ecs/getNetworkInterfaces:getNetworkInterfaces", TypeShape.of(GetNetworkInterfacesResult.class), args, Utilities.withVersion(options));
@@ -12842,23 +13480,6 @@ public final class EcsFunctions {
      * }
      * }
      * </pre>
-     * 
-     * ## Argument Reference
-     * 
-     * The following arguments are supported:
-     * 
-     * * `ids` - (Optional)  A list of ENI IDs.
-     * * `nameRegex` - (Optional) A regex string to filter results by ENI name.
-     * * `vpcId` - (Optional) The VPC ID linked to ENIs.
-     * * `vswitchId` - (Optional) The vSwitch ID linked to ENIs.
-     * * `privateIp` - (Optional) The primary private IP address of the ENI.
-     * * `securityGroupId` - (Optional) The security group ID linked to ENIs.
-     * * `name` - (Optional) The name of the ENIs.
-     * * `type` - (Optional) The type of ENIs, Only support for &#34;Primary&#34; or &#34;Secondary&#34;.
-     * * `instanceId` - (Optional) The ECS instance ID that the ENI is attached to.
-     * * `tags` - (Optional) A map of tags assigned to ENIs.
-     * * `outputFile` - (Optional) The name of output file that saves the filter results.
-     * * `resourceGroupId` - (Optional, ForceNew, Available in 1.57.0+) The Id of resource group which the network interface belongs.
      * 
      */
     public static Output<GetNetworkInterfacesResult> getNetworkInterfaces(GetNetworkInterfacesArgs args, InvokeOutputOptions options) {
@@ -12975,31 +13596,730 @@ public final class EcsFunctions {
      * }
      * </pre>
      * 
-     * ## Argument Reference
-     * 
-     * The following arguments are supported:
-     * 
-     * * `ids` - (Optional)  A list of ENI IDs.
-     * * `nameRegex` - (Optional) A regex string to filter results by ENI name.
-     * * `vpcId` - (Optional) The VPC ID linked to ENIs.
-     * * `vswitchId` - (Optional) The vSwitch ID linked to ENIs.
-     * * `privateIp` - (Optional) The primary private IP address of the ENI.
-     * * `securityGroupId` - (Optional) The security group ID linked to ENIs.
-     * * `name` - (Optional) The name of the ENIs.
-     * * `type` - (Optional) The type of ENIs, Only support for &#34;Primary&#34; or &#34;Secondary&#34;.
-     * * `instanceId` - (Optional) The ECS instance ID that the ENI is attached to.
-     * * `tags` - (Optional) A map of tags assigned to ENIs.
-     * * `outputFile` - (Optional) The name of output file that saves the filter results.
-     * * `resourceGroupId` - (Optional, ForceNew, Available in 1.57.0+) The Id of resource group which the network interface belongs.
-     * 
      */
     public static CompletableFuture<GetNetworkInterfacesResult> getNetworkInterfacesPlain(GetNetworkInterfacesPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("alicloud:ecs/getNetworkInterfaces:getNetworkInterfaces", TypeShape.of(GetNetworkInterfacesResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * The `alicloud.ecs.getPlanMaintenanceWindows` data source provides the account&#39;s plan maintenance windows that match the filters. The list is account-wide: `DescribePlanMaintenanceWindows` treats `RegionId` only as an SDK routing parameter and returns matching windows across all regions, so the results are not limited to the provider region. You can filter the results by enablement on the server side, and by a regular expression on the provider side.
+     * 
+     * For information on the API and its fields, see [DescribePlanMaintenanceWindows](https://next.api.alibabacloud.com/document/Ecs/2014-05-26/DescribePlanMaintenanceWindows).
+     * 
+     * &gt; **NOTE:** Available since v2.6.0.
+     * 
+     * &gt; **NOTE:** The data source follows the whole `NextToken` pagination of `DescribePlanMaintenanceWindows` before applying `nameRegex`, so the result is complete regardless of the number of matching windows.
+     * 
+     * &gt; **NOTE:** The default budget for the complete read operation, including all pages, is `1m`. See Timeouts for configuration.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ecs.PlanMaintenanceWindow;
+     * import com.pulumi.alicloud.ecs.PlanMaintenanceWindowArgs;
+     * import com.pulumi.alicloud.ecs.inputs.PlanMaintenanceWindowTimePeriodArgs;
+     * import com.pulumi.alicloud.ecs.EcsFunctions;
+     * import com.pulumi.alicloud.ecs.inputs.GetPlanMaintenanceWindowsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         var defaultPlanMaintenanceWindow = new PlanMaintenanceWindow("defaultPlanMaintenanceWindow", PlanMaintenanceWindowArgs.builder()
+     *             .planWindowName(name)
+     *             .enable(true)
+     *             .supportMaintenanceAction("Redeploy")
+     *             .timePeriods(PlanMaintenanceWindowTimePeriodArgs.builder()
+     *                 .periodUnit("Daily")
+     *                 .rangeList(Arrays.asList(Map.ofEntries(
+     *                     Map.entry("startTime", "01:00"),
+     *                     Map.entry("endTime", "03:00")
+     *                 )))
+     *                 .build())
+     *             .scope("All")
+     *             .build());
+     * 
+     *         final var default = EcsFunctions.getPlanMaintenanceWindows(GetPlanMaintenanceWindowsArgs.builder()
+     *             .nameRegex(defaultPlanMaintenanceWindow.planWindowName().applyValue(_planWindowName -> String.format("^%s$", _planWindowName)))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Filter the enabled windows only:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ecs.EcsFunctions;
+     * import com.pulumi.alicloud.ecs.inputs.GetPlanMaintenanceWindowsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var enabled = EcsFunctions.getPlanMaintenanceWindows(GetPlanMaintenanceWindowsArgs.builder()
+     *             .enable(true)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetPlanMaintenanceWindowsResult> getPlanMaintenanceWindows() {
+        return getPlanMaintenanceWindows(GetPlanMaintenanceWindowsArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * The `alicloud.ecs.getPlanMaintenanceWindows` data source provides the account&#39;s plan maintenance windows that match the filters. The list is account-wide: `DescribePlanMaintenanceWindows` treats `RegionId` only as an SDK routing parameter and returns matching windows across all regions, so the results are not limited to the provider region. You can filter the results by enablement on the server side, and by a regular expression on the provider side.
+     * 
+     * For information on the API and its fields, see [DescribePlanMaintenanceWindows](https://next.api.alibabacloud.com/document/Ecs/2014-05-26/DescribePlanMaintenanceWindows).
+     * 
+     * &gt; **NOTE:** Available since v2.6.0.
+     * 
+     * &gt; **NOTE:** The data source follows the whole `NextToken` pagination of `DescribePlanMaintenanceWindows` before applying `nameRegex`, so the result is complete regardless of the number of matching windows.
+     * 
+     * &gt; **NOTE:** The default budget for the complete read operation, including all pages, is `1m`. See Timeouts for configuration.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ecs.PlanMaintenanceWindow;
+     * import com.pulumi.alicloud.ecs.PlanMaintenanceWindowArgs;
+     * import com.pulumi.alicloud.ecs.inputs.PlanMaintenanceWindowTimePeriodArgs;
+     * import com.pulumi.alicloud.ecs.EcsFunctions;
+     * import com.pulumi.alicloud.ecs.inputs.GetPlanMaintenanceWindowsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         var defaultPlanMaintenanceWindow = new PlanMaintenanceWindow("defaultPlanMaintenanceWindow", PlanMaintenanceWindowArgs.builder()
+     *             .planWindowName(name)
+     *             .enable(true)
+     *             .supportMaintenanceAction("Redeploy")
+     *             .timePeriods(PlanMaintenanceWindowTimePeriodArgs.builder()
+     *                 .periodUnit("Daily")
+     *                 .rangeList(Arrays.asList(Map.ofEntries(
+     *                     Map.entry("startTime", "01:00"),
+     *                     Map.entry("endTime", "03:00")
+     *                 )))
+     *                 .build())
+     *             .scope("All")
+     *             .build());
+     * 
+     *         final var default = EcsFunctions.getPlanMaintenanceWindows(GetPlanMaintenanceWindowsArgs.builder()
+     *             .nameRegex(defaultPlanMaintenanceWindow.planWindowName().applyValue(_planWindowName -> String.format("^%s$", _planWindowName)))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Filter the enabled windows only:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ecs.EcsFunctions;
+     * import com.pulumi.alicloud.ecs.inputs.GetPlanMaintenanceWindowsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var enabled = EcsFunctions.getPlanMaintenanceWindows(GetPlanMaintenanceWindowsArgs.builder()
+     *             .enable(true)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetPlanMaintenanceWindowsResult> getPlanMaintenanceWindowsPlain() {
+        return getPlanMaintenanceWindowsPlain(GetPlanMaintenanceWindowsPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * The `alicloud.ecs.getPlanMaintenanceWindows` data source provides the account&#39;s plan maintenance windows that match the filters. The list is account-wide: `DescribePlanMaintenanceWindows` treats `RegionId` only as an SDK routing parameter and returns matching windows across all regions, so the results are not limited to the provider region. You can filter the results by enablement on the server side, and by a regular expression on the provider side.
+     * 
+     * For information on the API and its fields, see [DescribePlanMaintenanceWindows](https://next.api.alibabacloud.com/document/Ecs/2014-05-26/DescribePlanMaintenanceWindows).
+     * 
+     * &gt; **NOTE:** Available since v2.6.0.
+     * 
+     * &gt; **NOTE:** The data source follows the whole `NextToken` pagination of `DescribePlanMaintenanceWindows` before applying `nameRegex`, so the result is complete regardless of the number of matching windows.
+     * 
+     * &gt; **NOTE:** The default budget for the complete read operation, including all pages, is `1m`. See Timeouts for configuration.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ecs.PlanMaintenanceWindow;
+     * import com.pulumi.alicloud.ecs.PlanMaintenanceWindowArgs;
+     * import com.pulumi.alicloud.ecs.inputs.PlanMaintenanceWindowTimePeriodArgs;
+     * import com.pulumi.alicloud.ecs.EcsFunctions;
+     * import com.pulumi.alicloud.ecs.inputs.GetPlanMaintenanceWindowsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         var defaultPlanMaintenanceWindow = new PlanMaintenanceWindow("defaultPlanMaintenanceWindow", PlanMaintenanceWindowArgs.builder()
+     *             .planWindowName(name)
+     *             .enable(true)
+     *             .supportMaintenanceAction("Redeploy")
+     *             .timePeriods(PlanMaintenanceWindowTimePeriodArgs.builder()
+     *                 .periodUnit("Daily")
+     *                 .rangeList(Arrays.asList(Map.ofEntries(
+     *                     Map.entry("startTime", "01:00"),
+     *                     Map.entry("endTime", "03:00")
+     *                 )))
+     *                 .build())
+     *             .scope("All")
+     *             .build());
+     * 
+     *         final var default = EcsFunctions.getPlanMaintenanceWindows(GetPlanMaintenanceWindowsArgs.builder()
+     *             .nameRegex(defaultPlanMaintenanceWindow.planWindowName().applyValue(_planWindowName -> String.format("^%s$", _planWindowName)))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Filter the enabled windows only:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ecs.EcsFunctions;
+     * import com.pulumi.alicloud.ecs.inputs.GetPlanMaintenanceWindowsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var enabled = EcsFunctions.getPlanMaintenanceWindows(GetPlanMaintenanceWindowsArgs.builder()
+     *             .enable(true)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetPlanMaintenanceWindowsResult> getPlanMaintenanceWindows(GetPlanMaintenanceWindowsArgs args) {
+        return getPlanMaintenanceWindows(args, InvokeOptions.Empty);
+    }
+    /**
+     * The `alicloud.ecs.getPlanMaintenanceWindows` data source provides the account&#39;s plan maintenance windows that match the filters. The list is account-wide: `DescribePlanMaintenanceWindows` treats `RegionId` only as an SDK routing parameter and returns matching windows across all regions, so the results are not limited to the provider region. You can filter the results by enablement on the server side, and by a regular expression on the provider side.
+     * 
+     * For information on the API and its fields, see [DescribePlanMaintenanceWindows](https://next.api.alibabacloud.com/document/Ecs/2014-05-26/DescribePlanMaintenanceWindows).
+     * 
+     * &gt; **NOTE:** Available since v2.6.0.
+     * 
+     * &gt; **NOTE:** The data source follows the whole `NextToken` pagination of `DescribePlanMaintenanceWindows` before applying `nameRegex`, so the result is complete regardless of the number of matching windows.
+     * 
+     * &gt; **NOTE:** The default budget for the complete read operation, including all pages, is `1m`. See Timeouts for configuration.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ecs.PlanMaintenanceWindow;
+     * import com.pulumi.alicloud.ecs.PlanMaintenanceWindowArgs;
+     * import com.pulumi.alicloud.ecs.inputs.PlanMaintenanceWindowTimePeriodArgs;
+     * import com.pulumi.alicloud.ecs.EcsFunctions;
+     * import com.pulumi.alicloud.ecs.inputs.GetPlanMaintenanceWindowsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         var defaultPlanMaintenanceWindow = new PlanMaintenanceWindow("defaultPlanMaintenanceWindow", PlanMaintenanceWindowArgs.builder()
+     *             .planWindowName(name)
+     *             .enable(true)
+     *             .supportMaintenanceAction("Redeploy")
+     *             .timePeriods(PlanMaintenanceWindowTimePeriodArgs.builder()
+     *                 .periodUnit("Daily")
+     *                 .rangeList(Arrays.asList(Map.ofEntries(
+     *                     Map.entry("startTime", "01:00"),
+     *                     Map.entry("endTime", "03:00")
+     *                 )))
+     *                 .build())
+     *             .scope("All")
+     *             .build());
+     * 
+     *         final var default = EcsFunctions.getPlanMaintenanceWindows(GetPlanMaintenanceWindowsArgs.builder()
+     *             .nameRegex(defaultPlanMaintenanceWindow.planWindowName().applyValue(_planWindowName -> String.format("^%s$", _planWindowName)))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Filter the enabled windows only:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ecs.EcsFunctions;
+     * import com.pulumi.alicloud.ecs.inputs.GetPlanMaintenanceWindowsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var enabled = EcsFunctions.getPlanMaintenanceWindows(GetPlanMaintenanceWindowsArgs.builder()
+     *             .enable(true)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetPlanMaintenanceWindowsResult> getPlanMaintenanceWindowsPlain(GetPlanMaintenanceWindowsPlainArgs args) {
+        return getPlanMaintenanceWindowsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * The `alicloud.ecs.getPlanMaintenanceWindows` data source provides the account&#39;s plan maintenance windows that match the filters. The list is account-wide: `DescribePlanMaintenanceWindows` treats `RegionId` only as an SDK routing parameter and returns matching windows across all regions, so the results are not limited to the provider region. You can filter the results by enablement on the server side, and by a regular expression on the provider side.
+     * 
+     * For information on the API and its fields, see [DescribePlanMaintenanceWindows](https://next.api.alibabacloud.com/document/Ecs/2014-05-26/DescribePlanMaintenanceWindows).
+     * 
+     * &gt; **NOTE:** Available since v2.6.0.
+     * 
+     * &gt; **NOTE:** The data source follows the whole `NextToken` pagination of `DescribePlanMaintenanceWindows` before applying `nameRegex`, so the result is complete regardless of the number of matching windows.
+     * 
+     * &gt; **NOTE:** The default budget for the complete read operation, including all pages, is `1m`. See Timeouts for configuration.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ecs.PlanMaintenanceWindow;
+     * import com.pulumi.alicloud.ecs.PlanMaintenanceWindowArgs;
+     * import com.pulumi.alicloud.ecs.inputs.PlanMaintenanceWindowTimePeriodArgs;
+     * import com.pulumi.alicloud.ecs.EcsFunctions;
+     * import com.pulumi.alicloud.ecs.inputs.GetPlanMaintenanceWindowsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         var defaultPlanMaintenanceWindow = new PlanMaintenanceWindow("defaultPlanMaintenanceWindow", PlanMaintenanceWindowArgs.builder()
+     *             .planWindowName(name)
+     *             .enable(true)
+     *             .supportMaintenanceAction("Redeploy")
+     *             .timePeriods(PlanMaintenanceWindowTimePeriodArgs.builder()
+     *                 .periodUnit("Daily")
+     *                 .rangeList(Arrays.asList(Map.ofEntries(
+     *                     Map.entry("startTime", "01:00"),
+     *                     Map.entry("endTime", "03:00")
+     *                 )))
+     *                 .build())
+     *             .scope("All")
+     *             .build());
+     * 
+     *         final var default = EcsFunctions.getPlanMaintenanceWindows(GetPlanMaintenanceWindowsArgs.builder()
+     *             .nameRegex(defaultPlanMaintenanceWindow.planWindowName().applyValue(_planWindowName -> String.format("^%s$", _planWindowName)))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Filter the enabled windows only:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ecs.EcsFunctions;
+     * import com.pulumi.alicloud.ecs.inputs.GetPlanMaintenanceWindowsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var enabled = EcsFunctions.getPlanMaintenanceWindows(GetPlanMaintenanceWindowsArgs.builder()
+     *             .enable(true)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetPlanMaintenanceWindowsResult> getPlanMaintenanceWindows(GetPlanMaintenanceWindowsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:ecs/getPlanMaintenanceWindows:getPlanMaintenanceWindows", TypeShape.of(GetPlanMaintenanceWindowsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * The `alicloud.ecs.getPlanMaintenanceWindows` data source provides the account&#39;s plan maintenance windows that match the filters. The list is account-wide: `DescribePlanMaintenanceWindows` treats `RegionId` only as an SDK routing parameter and returns matching windows across all regions, so the results are not limited to the provider region. You can filter the results by enablement on the server side, and by a regular expression on the provider side.
+     * 
+     * For information on the API and its fields, see [DescribePlanMaintenanceWindows](https://next.api.alibabacloud.com/document/Ecs/2014-05-26/DescribePlanMaintenanceWindows).
+     * 
+     * &gt; **NOTE:** Available since v2.6.0.
+     * 
+     * &gt; **NOTE:** The data source follows the whole `NextToken` pagination of `DescribePlanMaintenanceWindows` before applying `nameRegex`, so the result is complete regardless of the number of matching windows.
+     * 
+     * &gt; **NOTE:** The default budget for the complete read operation, including all pages, is `1m`. See Timeouts for configuration.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ecs.PlanMaintenanceWindow;
+     * import com.pulumi.alicloud.ecs.PlanMaintenanceWindowArgs;
+     * import com.pulumi.alicloud.ecs.inputs.PlanMaintenanceWindowTimePeriodArgs;
+     * import com.pulumi.alicloud.ecs.EcsFunctions;
+     * import com.pulumi.alicloud.ecs.inputs.GetPlanMaintenanceWindowsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         var defaultPlanMaintenanceWindow = new PlanMaintenanceWindow("defaultPlanMaintenanceWindow", PlanMaintenanceWindowArgs.builder()
+     *             .planWindowName(name)
+     *             .enable(true)
+     *             .supportMaintenanceAction("Redeploy")
+     *             .timePeriods(PlanMaintenanceWindowTimePeriodArgs.builder()
+     *                 .periodUnit("Daily")
+     *                 .rangeList(Arrays.asList(Map.ofEntries(
+     *                     Map.entry("startTime", "01:00"),
+     *                     Map.entry("endTime", "03:00")
+     *                 )))
+     *                 .build())
+     *             .scope("All")
+     *             .build());
+     * 
+     *         final var default = EcsFunctions.getPlanMaintenanceWindows(GetPlanMaintenanceWindowsArgs.builder()
+     *             .nameRegex(defaultPlanMaintenanceWindow.planWindowName().applyValue(_planWindowName -> String.format("^%s$", _planWindowName)))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Filter the enabled windows only:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ecs.EcsFunctions;
+     * import com.pulumi.alicloud.ecs.inputs.GetPlanMaintenanceWindowsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var enabled = EcsFunctions.getPlanMaintenanceWindows(GetPlanMaintenanceWindowsArgs.builder()
+     *             .enable(true)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetPlanMaintenanceWindowsResult> getPlanMaintenanceWindows(GetPlanMaintenanceWindowsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:ecs/getPlanMaintenanceWindows:getPlanMaintenanceWindows", TypeShape.of(GetPlanMaintenanceWindowsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * The `alicloud.ecs.getPlanMaintenanceWindows` data source provides the account&#39;s plan maintenance windows that match the filters. The list is account-wide: `DescribePlanMaintenanceWindows` treats `RegionId` only as an SDK routing parameter and returns matching windows across all regions, so the results are not limited to the provider region. You can filter the results by enablement on the server side, and by a regular expression on the provider side.
+     * 
+     * For information on the API and its fields, see [DescribePlanMaintenanceWindows](https://next.api.alibabacloud.com/document/Ecs/2014-05-26/DescribePlanMaintenanceWindows).
+     * 
+     * &gt; **NOTE:** Available since v2.6.0.
+     * 
+     * &gt; **NOTE:** The data source follows the whole `NextToken` pagination of `DescribePlanMaintenanceWindows` before applying `nameRegex`, so the result is complete regardless of the number of matching windows.
+     * 
+     * &gt; **NOTE:** The default budget for the complete read operation, including all pages, is `1m`. See Timeouts for configuration.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ecs.PlanMaintenanceWindow;
+     * import com.pulumi.alicloud.ecs.PlanMaintenanceWindowArgs;
+     * import com.pulumi.alicloud.ecs.inputs.PlanMaintenanceWindowTimePeriodArgs;
+     * import com.pulumi.alicloud.ecs.EcsFunctions;
+     * import com.pulumi.alicloud.ecs.inputs.GetPlanMaintenanceWindowsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         var defaultPlanMaintenanceWindow = new PlanMaintenanceWindow("defaultPlanMaintenanceWindow", PlanMaintenanceWindowArgs.builder()
+     *             .planWindowName(name)
+     *             .enable(true)
+     *             .supportMaintenanceAction("Redeploy")
+     *             .timePeriods(PlanMaintenanceWindowTimePeriodArgs.builder()
+     *                 .periodUnit("Daily")
+     *                 .rangeList(Arrays.asList(Map.ofEntries(
+     *                     Map.entry("startTime", "01:00"),
+     *                     Map.entry("endTime", "03:00")
+     *                 )))
+     *                 .build())
+     *             .scope("All")
+     *             .build());
+     * 
+     *         final var default = EcsFunctions.getPlanMaintenanceWindows(GetPlanMaintenanceWindowsArgs.builder()
+     *             .nameRegex(defaultPlanMaintenanceWindow.planWindowName().applyValue(_planWindowName -> String.format("^%s$", _planWindowName)))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Filter the enabled windows only:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ecs.EcsFunctions;
+     * import com.pulumi.alicloud.ecs.inputs.GetPlanMaintenanceWindowsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var enabled = EcsFunctions.getPlanMaintenanceWindows(GetPlanMaintenanceWindowsArgs.builder()
+     *             .enable(true)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetPlanMaintenanceWindowsResult> getPlanMaintenanceWindowsPlain(GetPlanMaintenanceWindowsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:ecs/getPlanMaintenanceWindows:getPlanMaintenanceWindows", TypeShape.of(GetPlanMaintenanceWindowsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
      * The `alicloud.ecs.getSecurityGroupRules` data source provides a collection of security permissions of a specific security group.
      * Each collection item represents a single `ingress` or `egress` permission rule.
      * The ID of the security group can be provided via a variable or the result from the other data source `alicloud.ecs.getSecurityGroups`.
+     * 
+     * &gt; **NOTE:** Available since v1.9.1+.
      * 
      * ## Example Usage
      * 
@@ -13065,6 +14385,8 @@ public final class EcsFunctions {
      * Each collection item represents a single `ingress` or `egress` permission rule.
      * The ID of the security group can be provided via a variable or the result from the other data source `alicloud.ecs.getSecurityGroups`.
      * 
+     * &gt; **NOTE:** Available since v1.9.1+.
+     * 
      * ## Example Usage
      * 
      * The following example shows how to obtain details about a security group rule and how to pass its data to an instance at launch time.
@@ -13128,6 +14450,8 @@ public final class EcsFunctions {
      * The `alicloud.ecs.getSecurityGroupRules` data source provides a collection of security permissions of a specific security group.
      * Each collection item represents a single `ingress` or `egress` permission rule.
      * The ID of the security group can be provided via a variable or the result from the other data source `alicloud.ecs.getSecurityGroups`.
+     * 
+     * &gt; **NOTE:** Available since v1.9.1+.
      * 
      * ## Example Usage
      * 
@@ -13193,6 +14517,8 @@ public final class EcsFunctions {
      * Each collection item represents a single `ingress` or `egress` permission rule.
      * The ID of the security group can be provided via a variable or the result from the other data source `alicloud.ecs.getSecurityGroups`.
      * 
+     * &gt; **NOTE:** Available since v1.9.1+.
+     * 
      * ## Example Usage
      * 
      * The following example shows how to obtain details about a security group rule and how to pass its data to an instance at launch time.
@@ -13257,6 +14583,8 @@ public final class EcsFunctions {
      * Each collection item represents a single `ingress` or `egress` permission rule.
      * The ID of the security group can be provided via a variable or the result from the other data source `alicloud.ecs.getSecurityGroups`.
      * 
+     * &gt; **NOTE:** Available since v1.9.1+.
+     * 
      * ## Example Usage
      * 
      * The following example shows how to obtain details about a security group rule and how to pass its data to an instance at launch time.
@@ -13319,6 +14647,8 @@ public final class EcsFunctions {
     /**
      * This data source provides a list of Security Groups in an Alibaba Cloud account according to the specified filters.
      * 
+     * &gt; **NOTE:** Available since v1.9.0
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -13369,6 +14699,8 @@ public final class EcsFunctions {
     }
     /**
      * This data source provides a list of Security Groups in an Alibaba Cloud account according to the specified filters.
+     * 
+     * &gt; **NOTE:** Available since v1.9.0
      * 
      * ## Example Usage
      * 
@@ -13421,6 +14753,8 @@ public final class EcsFunctions {
     /**
      * This data source provides a list of Security Groups in an Alibaba Cloud account according to the specified filters.
      * 
+     * &gt; **NOTE:** Available since v1.9.0
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -13471,6 +14805,8 @@ public final class EcsFunctions {
     }
     /**
      * This data source provides a list of Security Groups in an Alibaba Cloud account according to the specified filters.
+     * 
+     * &gt; **NOTE:** Available since v1.9.0
      * 
      * ## Example Usage
      * 
@@ -13523,6 +14859,8 @@ public final class EcsFunctions {
     /**
      * This data source provides a list of Security Groups in an Alibaba Cloud account according to the specified filters.
      * 
+     * &gt; **NOTE:** Available since v1.9.0
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -13574,6 +14912,8 @@ public final class EcsFunctions {
     /**
      * This data source provides a list of Security Groups in an Alibaba Cloud account according to the specified filters.
      * 
+     * &gt; **NOTE:** Available since v1.9.0
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -13624,6 +14964,8 @@ public final class EcsFunctions {
     }
     /**
      * This data source provides a list of Security Groups in an Alibaba Cloud account according to the specified filters.
+     * 
+     * &gt; **NOTE:** Available since v1.9.0
      * 
      * ## Example Usage
      * 
@@ -13680,7 +15022,7 @@ public final class EcsFunctions {
      * 
      * For information about snapshot and how to use it, see [Snapshot](https://www.alibabacloud.com/help/doc-detail/25460.html).
      * 
-     * &gt; **NOTE:**  Available in 1.40.0+.
+     * &gt; **NOTE:** Available since v1.40.0.
      * 
      * ## Example Usage
      * 
@@ -13715,35 +15057,6 @@ public final class EcsFunctions {
      * }
      * }
      * </pre>
-     * 
-     * ## Argument Reference
-     * 
-     * The following arguments are supported:
-     * 
-     * * `instanceId` - (Optional) The specified instance ID.
-     * * `diskId` - (Optional) The specified disk ID.
-     * * `encrypted` - (Optional) Queries the encrypted snapshots. Optional values: `true`: Encrypted snapshots. `false`: No encryption attribute limit. Default value: `false`.
-     * * `ids` - (Optional)  A list of snapshot IDs.
-     * * `nameRegex` - (Optional) A regex string to filter results by snapshot name.
-     * * `status` - (Optional) The specified snapshot status. Default value: `all`. Optional values:
-     *   * progressing: The snapshots are being created.
-     *   * accomplished: The snapshots are ready to use.
-     *   * failed: The snapshot creation failed.
-     *   * all: All status.
-     * * `type` - (Optional) The snapshot category. Default value: `all`. Optional values:
-     *   * auto: Auto snapshots.
-     *   * user: Manual snapshots.
-     *   * all: Auto and manual snapshots.
-     * * `sourceDiskType` - (Optional) The type of source disk:
-     *   * System: The snapshots are created for system disks.
-     *   * Data: The snapshots are created for data disks.
-     * * `usage` - (Optional) The usage of the snapshot:
-     *   * image: The snapshots are used to create custom images.
-     *   * disk: The snapshots are used to CreateDisk.
-     *   * mage_disk: The snapshots are used to create custom images and data disks.
-     *   * none: The snapshots are not used yet.
-     * * `tags` - (Optional) A map of tags assigned to snapshots.
-     * * `outputFile` - (Optional) The name of output file that saves the filter results.
      * 
      */
     public static Output<GetSnapshotsResult> getSnapshots() {
@@ -13756,7 +15069,7 @@ public final class EcsFunctions {
      * 
      * For information about snapshot and how to use it, see [Snapshot](https://www.alibabacloud.com/help/doc-detail/25460.html).
      * 
-     * &gt; **NOTE:**  Available in 1.40.0+.
+     * &gt; **NOTE:** Available since v1.40.0.
      * 
      * ## Example Usage
      * 
@@ -13791,35 +15104,6 @@ public final class EcsFunctions {
      * }
      * }
      * </pre>
-     * 
-     * ## Argument Reference
-     * 
-     * The following arguments are supported:
-     * 
-     * * `instanceId` - (Optional) The specified instance ID.
-     * * `diskId` - (Optional) The specified disk ID.
-     * * `encrypted` - (Optional) Queries the encrypted snapshots. Optional values: `true`: Encrypted snapshots. `false`: No encryption attribute limit. Default value: `false`.
-     * * `ids` - (Optional)  A list of snapshot IDs.
-     * * `nameRegex` - (Optional) A regex string to filter results by snapshot name.
-     * * `status` - (Optional) The specified snapshot status. Default value: `all`. Optional values:
-     *   * progressing: The snapshots are being created.
-     *   * accomplished: The snapshots are ready to use.
-     *   * failed: The snapshot creation failed.
-     *   * all: All status.
-     * * `type` - (Optional) The snapshot category. Default value: `all`. Optional values:
-     *   * auto: Auto snapshots.
-     *   * user: Manual snapshots.
-     *   * all: Auto and manual snapshots.
-     * * `sourceDiskType` - (Optional) The type of source disk:
-     *   * System: The snapshots are created for system disks.
-     *   * Data: The snapshots are created for data disks.
-     * * `usage` - (Optional) The usage of the snapshot:
-     *   * image: The snapshots are used to create custom images.
-     *   * disk: The snapshots are used to CreateDisk.
-     *   * mage_disk: The snapshots are used to create custom images and data disks.
-     *   * none: The snapshots are not used yet.
-     * * `tags` - (Optional) A map of tags assigned to snapshots.
-     * * `outputFile` - (Optional) The name of output file that saves the filter results.
      * 
      */
     public static CompletableFuture<GetSnapshotsResult> getSnapshotsPlain() {
@@ -13832,7 +15116,7 @@ public final class EcsFunctions {
      * 
      * For information about snapshot and how to use it, see [Snapshot](https://www.alibabacloud.com/help/doc-detail/25460.html).
      * 
-     * &gt; **NOTE:**  Available in 1.40.0+.
+     * &gt; **NOTE:** Available since v1.40.0.
      * 
      * ## Example Usage
      * 
@@ -13867,35 +15151,6 @@ public final class EcsFunctions {
      * }
      * }
      * </pre>
-     * 
-     * ## Argument Reference
-     * 
-     * The following arguments are supported:
-     * 
-     * * `instanceId` - (Optional) The specified instance ID.
-     * * `diskId` - (Optional) The specified disk ID.
-     * * `encrypted` - (Optional) Queries the encrypted snapshots. Optional values: `true`: Encrypted snapshots. `false`: No encryption attribute limit. Default value: `false`.
-     * * `ids` - (Optional)  A list of snapshot IDs.
-     * * `nameRegex` - (Optional) A regex string to filter results by snapshot name.
-     * * `status` - (Optional) The specified snapshot status. Default value: `all`. Optional values:
-     *   * progressing: The snapshots are being created.
-     *   * accomplished: The snapshots are ready to use.
-     *   * failed: The snapshot creation failed.
-     *   * all: All status.
-     * * `type` - (Optional) The snapshot category. Default value: `all`. Optional values:
-     *   * auto: Auto snapshots.
-     *   * user: Manual snapshots.
-     *   * all: Auto and manual snapshots.
-     * * `sourceDiskType` - (Optional) The type of source disk:
-     *   * System: The snapshots are created for system disks.
-     *   * Data: The snapshots are created for data disks.
-     * * `usage` - (Optional) The usage of the snapshot:
-     *   * image: The snapshots are used to create custom images.
-     *   * disk: The snapshots are used to CreateDisk.
-     *   * mage_disk: The snapshots are used to create custom images and data disks.
-     *   * none: The snapshots are not used yet.
-     * * `tags` - (Optional) A map of tags assigned to snapshots.
-     * * `outputFile` - (Optional) The name of output file that saves the filter results.
      * 
      */
     public static Output<GetSnapshotsResult> getSnapshots(GetSnapshotsArgs args) {
@@ -13908,7 +15163,7 @@ public final class EcsFunctions {
      * 
      * For information about snapshot and how to use it, see [Snapshot](https://www.alibabacloud.com/help/doc-detail/25460.html).
      * 
-     * &gt; **NOTE:**  Available in 1.40.0+.
+     * &gt; **NOTE:** Available since v1.40.0.
      * 
      * ## Example Usage
      * 
@@ -13943,35 +15198,6 @@ public final class EcsFunctions {
      * }
      * }
      * </pre>
-     * 
-     * ## Argument Reference
-     * 
-     * The following arguments are supported:
-     * 
-     * * `instanceId` - (Optional) The specified instance ID.
-     * * `diskId` - (Optional) The specified disk ID.
-     * * `encrypted` - (Optional) Queries the encrypted snapshots. Optional values: `true`: Encrypted snapshots. `false`: No encryption attribute limit. Default value: `false`.
-     * * `ids` - (Optional)  A list of snapshot IDs.
-     * * `nameRegex` - (Optional) A regex string to filter results by snapshot name.
-     * * `status` - (Optional) The specified snapshot status. Default value: `all`. Optional values:
-     *   * progressing: The snapshots are being created.
-     *   * accomplished: The snapshots are ready to use.
-     *   * failed: The snapshot creation failed.
-     *   * all: All status.
-     * * `type` - (Optional) The snapshot category. Default value: `all`. Optional values:
-     *   * auto: Auto snapshots.
-     *   * user: Manual snapshots.
-     *   * all: Auto and manual snapshots.
-     * * `sourceDiskType` - (Optional) The type of source disk:
-     *   * System: The snapshots are created for system disks.
-     *   * Data: The snapshots are created for data disks.
-     * * `usage` - (Optional) The usage of the snapshot:
-     *   * image: The snapshots are used to create custom images.
-     *   * disk: The snapshots are used to CreateDisk.
-     *   * mage_disk: The snapshots are used to create custom images and data disks.
-     *   * none: The snapshots are not used yet.
-     * * `tags` - (Optional) A map of tags assigned to snapshots.
-     * * `outputFile` - (Optional) The name of output file that saves the filter results.
      * 
      */
     public static CompletableFuture<GetSnapshotsResult> getSnapshotsPlain(GetSnapshotsPlainArgs args) {
@@ -13984,7 +15210,7 @@ public final class EcsFunctions {
      * 
      * For information about snapshot and how to use it, see [Snapshot](https://www.alibabacloud.com/help/doc-detail/25460.html).
      * 
-     * &gt; **NOTE:**  Available in 1.40.0+.
+     * &gt; **NOTE:** Available since v1.40.0.
      * 
      * ## Example Usage
      * 
@@ -14019,35 +15245,6 @@ public final class EcsFunctions {
      * }
      * }
      * </pre>
-     * 
-     * ## Argument Reference
-     * 
-     * The following arguments are supported:
-     * 
-     * * `instanceId` - (Optional) The specified instance ID.
-     * * `diskId` - (Optional) The specified disk ID.
-     * * `encrypted` - (Optional) Queries the encrypted snapshots. Optional values: `true`: Encrypted snapshots. `false`: No encryption attribute limit. Default value: `false`.
-     * * `ids` - (Optional)  A list of snapshot IDs.
-     * * `nameRegex` - (Optional) A regex string to filter results by snapshot name.
-     * * `status` - (Optional) The specified snapshot status. Default value: `all`. Optional values:
-     *   * progressing: The snapshots are being created.
-     *   * accomplished: The snapshots are ready to use.
-     *   * failed: The snapshot creation failed.
-     *   * all: All status.
-     * * `type` - (Optional) The snapshot category. Default value: `all`. Optional values:
-     *   * auto: Auto snapshots.
-     *   * user: Manual snapshots.
-     *   * all: Auto and manual snapshots.
-     * * `sourceDiskType` - (Optional) The type of source disk:
-     *   * System: The snapshots are created for system disks.
-     *   * Data: The snapshots are created for data disks.
-     * * `usage` - (Optional) The usage of the snapshot:
-     *   * image: The snapshots are used to create custom images.
-     *   * disk: The snapshots are used to CreateDisk.
-     *   * mage_disk: The snapshots are used to create custom images and data disks.
-     *   * none: The snapshots are not used yet.
-     * * `tags` - (Optional) A map of tags assigned to snapshots.
-     * * `outputFile` - (Optional) The name of output file that saves the filter results.
      * 
      */
     public static Output<GetSnapshotsResult> getSnapshots(GetSnapshotsArgs args, InvokeOptions options) {
@@ -14060,7 +15257,7 @@ public final class EcsFunctions {
      * 
      * For information about snapshot and how to use it, see [Snapshot](https://www.alibabacloud.com/help/doc-detail/25460.html).
      * 
-     * &gt; **NOTE:**  Available in 1.40.0+.
+     * &gt; **NOTE:** Available since v1.40.0.
      * 
      * ## Example Usage
      * 
@@ -14095,35 +15292,6 @@ public final class EcsFunctions {
      * }
      * }
      * </pre>
-     * 
-     * ## Argument Reference
-     * 
-     * The following arguments are supported:
-     * 
-     * * `instanceId` - (Optional) The specified instance ID.
-     * * `diskId` - (Optional) The specified disk ID.
-     * * `encrypted` - (Optional) Queries the encrypted snapshots. Optional values: `true`: Encrypted snapshots. `false`: No encryption attribute limit. Default value: `false`.
-     * * `ids` - (Optional)  A list of snapshot IDs.
-     * * `nameRegex` - (Optional) A regex string to filter results by snapshot name.
-     * * `status` - (Optional) The specified snapshot status. Default value: `all`. Optional values:
-     *   * progressing: The snapshots are being created.
-     *   * accomplished: The snapshots are ready to use.
-     *   * failed: The snapshot creation failed.
-     *   * all: All status.
-     * * `type` - (Optional) The snapshot category. Default value: `all`. Optional values:
-     *   * auto: Auto snapshots.
-     *   * user: Manual snapshots.
-     *   * all: Auto and manual snapshots.
-     * * `sourceDiskType` - (Optional) The type of source disk:
-     *   * System: The snapshots are created for system disks.
-     *   * Data: The snapshots are created for data disks.
-     * * `usage` - (Optional) The usage of the snapshot:
-     *   * image: The snapshots are used to create custom images.
-     *   * disk: The snapshots are used to CreateDisk.
-     *   * mage_disk: The snapshots are used to create custom images and data disks.
-     *   * none: The snapshots are not used yet.
-     * * `tags` - (Optional) A map of tags assigned to snapshots.
-     * * `outputFile` - (Optional) The name of output file that saves the filter results.
      * 
      */
     public static Output<GetSnapshotsResult> getSnapshots(GetSnapshotsArgs args, InvokeOutputOptions options) {
@@ -14136,7 +15304,7 @@ public final class EcsFunctions {
      * 
      * For information about snapshot and how to use it, see [Snapshot](https://www.alibabacloud.com/help/doc-detail/25460.html).
      * 
-     * &gt; **NOTE:**  Available in 1.40.0+.
+     * &gt; **NOTE:** Available since v1.40.0.
      * 
      * ## Example Usage
      * 
@@ -14171,35 +15339,6 @@ public final class EcsFunctions {
      * }
      * }
      * </pre>
-     * 
-     * ## Argument Reference
-     * 
-     * The following arguments are supported:
-     * 
-     * * `instanceId` - (Optional) The specified instance ID.
-     * * `diskId` - (Optional) The specified disk ID.
-     * * `encrypted` - (Optional) Queries the encrypted snapshots. Optional values: `true`: Encrypted snapshots. `false`: No encryption attribute limit. Default value: `false`.
-     * * `ids` - (Optional)  A list of snapshot IDs.
-     * * `nameRegex` - (Optional) A regex string to filter results by snapshot name.
-     * * `status` - (Optional) The specified snapshot status. Default value: `all`. Optional values:
-     *   * progressing: The snapshots are being created.
-     *   * accomplished: The snapshots are ready to use.
-     *   * failed: The snapshot creation failed.
-     *   * all: All status.
-     * * `type` - (Optional) The snapshot category. Default value: `all`. Optional values:
-     *   * auto: Auto snapshots.
-     *   * user: Manual snapshots.
-     *   * all: Auto and manual snapshots.
-     * * `sourceDiskType` - (Optional) The type of source disk:
-     *   * System: The snapshots are created for system disks.
-     *   * Data: The snapshots are created for data disks.
-     * * `usage` - (Optional) The usage of the snapshot:
-     *   * image: The snapshots are used to create custom images.
-     *   * disk: The snapshots are used to CreateDisk.
-     *   * mage_disk: The snapshots are used to create custom images and data disks.
-     *   * none: The snapshots are not used yet.
-     * * `tags` - (Optional) A map of tags assigned to snapshots.
-     * * `outputFile` - (Optional) The name of output file that saves the filter results.
      * 
      */
     public static CompletableFuture<GetSnapshotsResult> getSnapshotsPlain(GetSnapshotsPlainArgs args, InvokeOptions options) {

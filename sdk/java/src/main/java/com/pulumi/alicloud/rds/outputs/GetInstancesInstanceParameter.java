@@ -11,74 +11,74 @@ import java.util.Objects;
 @CustomType
 public final class GetInstancesInstanceParameter {
     /**
-     * @return The value range of the parameter.
+     * @return (String) The value range of the parameter.
      * 
      */
     private String checkingCode;
     /**
-     * @return Indicates whether the parameter can be modified. Valid values: true | false
+     * @return (String) Indicates whether the parameter can be modified. Valid values: `true` | false
      * 
      */
     private String forceModify;
     /**
-     * @return Indicates whether the modified parameter takes effect only after a database restart. Valid values: true | false
+     * @return (String) Indicates whether the modified parameter takes effect only after a database restart. Valid values: `true` | false
      * 
      */
     private String forceRestart;
     /**
-     * @return The description of the parameter.
+     * @return (String) The description of the parameter.
      * 
      */
     private String parameterDescription;
     /**
-     * @return The name of the parameter.
+     * @return (String) The name of the parameter.
      * 
      */
     private String parameterName;
     /**
-     * @return The default value of the parameter.
+     * @return (String) The default value of the parameter.
      * 
      */
     private String parameterValue;
 
     private GetInstancesInstanceParameter() {}
     /**
-     * @return The value range of the parameter.
+     * @return (String) The value range of the parameter.
      * 
      */
     public String checkingCode() {
         return this.checkingCode;
     }
     /**
-     * @return Indicates whether the parameter can be modified. Valid values: true | false
+     * @return (String) Indicates whether the parameter can be modified. Valid values: `true` | false
      * 
      */
     public String forceModify() {
         return this.forceModify;
     }
     /**
-     * @return Indicates whether the modified parameter takes effect only after a database restart. Valid values: true | false
+     * @return (String) Indicates whether the modified parameter takes effect only after a database restart. Valid values: `true` | false
      * 
      */
     public String forceRestart() {
         return this.forceRestart;
     }
     /**
-     * @return The description of the parameter.
+     * @return (String) The description of the parameter.
      * 
      */
     public String parameterDescription() {
         return this.parameterDescription;
     }
     /**
-     * @return The name of the parameter.
+     * @return (String) The name of the parameter.
      * 
      */
     public String parameterName() {
         return this.parameterName;
     }
     /**
-     * @return The default value of the parameter.
+     * @return (String) The default value of the parameter.
      * 
      */
     public String parameterValue() {

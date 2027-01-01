@@ -184,7 +184,7 @@ export class Cluster extends pulumi.CustomResource {
      */
     declare public readonly computeSpotStrategy: pulumi.Output<string | undefined>;
     /**
-     * The mode in which the cluster is deployed. Valid values: `Standard`, `Simple`, `Tiny`. Default value: Standard.
+     * The mode in which the cluster is deployed. Valid values: `Standard`, `Simple`, `Tiny`. Default value: `Standard`.
      * - `Standard`: An account node, a scheduling node, a logon node, and multiple compute nodes are separately deployed.
      * - `Simple`: A management node, a logon node, and multiple compute nodes are deployed. The management node consists of an account node and a scheduling node. The logon node and compute nodes are separately deployed.
      * - `Tiny`: A management node and multiple compute nodes are deployed. The management node consists of an account node, a scheduling node, and a logon node. The compute nodes are separately deployed.
@@ -199,7 +199,7 @@ export class Cluster extends pulumi.CustomResource {
      */
     declare public readonly domain: pulumi.Output<string | undefined>;
     /**
-     * The billing method of the nodes.
+     * The billing method of the nodes. Valid values: `PostPaid`, `PrePaid`.
      */
     declare public readonly ecsChargeType: pulumi.Output<string>;
     /**
@@ -207,7 +207,9 @@ export class Cluster extends pulumi.CustomResource {
      */
     declare public readonly ehpcVersion: pulumi.Output<string>;
     /**
-     * Specifies whether to enable the high availability feature. Default value: `false`.  **Note:** If high availability is enabled, a primary management node and a secondary management node are used.
+     * Specifies whether to enable the high availability feature. Default value: `false`.
+     *
+     * > **NOTE:** If high availability is enabled, a primary management node and a secondary management node are used.
      */
     declare public readonly haEnable: pulumi.Output<boolean>;
     /**
@@ -231,7 +233,7 @@ export class Cluster extends pulumi.CustomResource {
      */
     declare public readonly jobQueue: pulumi.Output<string | undefined>;
     /**
-     * The name of the AccessKey pair.
+     * The name of the AccessKey pair. At least one of `keyPairName` and `password` must be specified.
      */
     declare public readonly keyPairName: pulumi.Output<string | undefined>;
     /**
@@ -243,7 +245,7 @@ export class Cluster extends pulumi.CustomResource {
      */
     declare public readonly loginInstanceType: pulumi.Output<string>;
     /**
-     * The number of the management nodes. Valid values: 1 and 2.
+     * The number of the management nodes. Valid values: `1` and `2`.
      */
     declare public readonly managerCount: pulumi.Output<number>;
     /**
@@ -266,7 +268,7 @@ export class Cluster extends pulumi.CustomResource {
      */
     declare public readonly period: pulumi.Output<number | undefined>;
     /**
-     * The unit of the subscription duration. Valid values: `Year`, `Month`, `Hour`. Default value: `Month`.
+     * The unit of the subscription duration. Valid values: `Hour`, `Month`, `Week`, `Year`. Default value: `Month`.
      */
     declare public readonly periodUnit: pulumi.Output<string | undefined>;
     /**
@@ -323,7 +325,7 @@ export class Cluster extends pulumi.CustomResource {
      */
     declare public readonly securityGroupName: pulumi.Output<string | undefined>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -357,7 +359,7 @@ export class Cluster extends pulumi.CustomResource {
      */
     declare public readonly volumeMountpoint: pulumi.Output<string>;
     /**
-     * The type of the protocol that is used by the file system. Valid values: `NFS`, `SMB`. Default value: `NFS`.
+     * The type of the protocol that is used by the file system. Valid values: `nfs`, `smb`.
      */
     declare public readonly volumeProtocol: pulumi.Output<string>;
     /**
@@ -607,7 +609,7 @@ export interface ClusterState {
      */
     computeSpotStrategy?: pulumi.Input<string | undefined>;
     /**
-     * The mode in which the cluster is deployed. Valid values: `Standard`, `Simple`, `Tiny`. Default value: Standard.
+     * The mode in which the cluster is deployed. Valid values: `Standard`, `Simple`, `Tiny`. Default value: `Standard`.
      * - `Standard`: An account node, a scheduling node, a logon node, and multiple compute nodes are separately deployed.
      * - `Simple`: A management node, a logon node, and multiple compute nodes are deployed. The management node consists of an account node and a scheduling node. The logon node and compute nodes are separately deployed.
      * - `Tiny`: A management node and multiple compute nodes are deployed. The management node consists of an account node, a scheduling node, and a logon node. The compute nodes are separately deployed.
@@ -622,7 +624,7 @@ export interface ClusterState {
      */
     domain?: pulumi.Input<string | undefined>;
     /**
-     * The billing method of the nodes.
+     * The billing method of the nodes. Valid values: `PostPaid`, `PrePaid`.
      */
     ecsChargeType?: pulumi.Input<string | undefined>;
     /**
@@ -630,7 +632,9 @@ export interface ClusterState {
      */
     ehpcVersion?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to enable the high availability feature. Default value: `false`.  **Note:** If high availability is enabled, a primary management node and a secondary management node are used.
+     * Specifies whether to enable the high availability feature. Default value: `false`.
+     *
+     * > **NOTE:** If high availability is enabled, a primary management node and a secondary management node are used.
      */
     haEnable?: pulumi.Input<boolean | undefined>;
     /**
@@ -654,7 +658,7 @@ export interface ClusterState {
      */
     jobQueue?: pulumi.Input<string | undefined>;
     /**
-     * The name of the AccessKey pair.
+     * The name of the AccessKey pair. At least one of `keyPairName` and `password` must be specified.
      */
     keyPairName?: pulumi.Input<string | undefined>;
     /**
@@ -666,7 +670,7 @@ export interface ClusterState {
      */
     loginInstanceType?: pulumi.Input<string | undefined>;
     /**
-     * The number of the management nodes. Valid values: 1 and 2.
+     * The number of the management nodes. Valid values: `1` and `2`.
      */
     managerCount?: pulumi.Input<number | undefined>;
     /**
@@ -689,7 +693,7 @@ export interface ClusterState {
      */
     period?: pulumi.Input<number | undefined>;
     /**
-     * The unit of the subscription duration. Valid values: `Year`, `Month`, `Hour`. Default value: `Month`.
+     * The unit of the subscription duration. Valid values: `Hour`, `Month`, `Week`, `Year`. Default value: `Month`.
      */
     periodUnit?: pulumi.Input<string | undefined>;
     /**
@@ -746,7 +750,7 @@ export interface ClusterState {
      */
     securityGroupName?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -780,7 +784,7 @@ export interface ClusterState {
      */
     volumeMountpoint?: pulumi.Input<string | undefined>;
     /**
-     * The type of the protocol that is used by the file system. Valid values: `NFS`, `SMB`. Default value: `NFS`.
+     * The type of the protocol that is used by the file system. Valid values: `nfs`, `smb`.
      */
     volumeProtocol?: pulumi.Input<string | undefined>;
     /**
@@ -869,7 +873,7 @@ export interface ClusterArgs {
      */
     computeSpotStrategy?: pulumi.Input<string | undefined>;
     /**
-     * The mode in which the cluster is deployed. Valid values: `Standard`, `Simple`, `Tiny`. Default value: Standard.
+     * The mode in which the cluster is deployed. Valid values: `Standard`, `Simple`, `Tiny`. Default value: `Standard`.
      * - `Standard`: An account node, a scheduling node, a logon node, and multiple compute nodes are separately deployed.
      * - `Simple`: A management node, a logon node, and multiple compute nodes are deployed. The management node consists of an account node and a scheduling node. The logon node and compute nodes are separately deployed.
      * - `Tiny`: A management node and multiple compute nodes are deployed. The management node consists of an account node, a scheduling node, and a logon node. The compute nodes are separately deployed.
@@ -884,7 +888,7 @@ export interface ClusterArgs {
      */
     domain?: pulumi.Input<string | undefined>;
     /**
-     * The billing method of the nodes.
+     * The billing method of the nodes. Valid values: `PostPaid`, `PrePaid`.
      */
     ecsChargeType?: pulumi.Input<string | undefined>;
     /**
@@ -892,7 +896,9 @@ export interface ClusterArgs {
      */
     ehpcVersion?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to enable the high availability feature. Default value: `false`.  **Note:** If high availability is enabled, a primary management node and a secondary management node are used.
+     * Specifies whether to enable the high availability feature. Default value: `false`.
+     *
+     * > **NOTE:** If high availability is enabled, a primary management node and a secondary management node are used.
      */
     haEnable?: pulumi.Input<boolean | undefined>;
     /**
@@ -916,7 +922,7 @@ export interface ClusterArgs {
      */
     jobQueue?: pulumi.Input<string | undefined>;
     /**
-     * The name of the AccessKey pair.
+     * The name of the AccessKey pair. At least one of `keyPairName` and `password` must be specified.
      */
     keyPairName?: pulumi.Input<string | undefined>;
     /**
@@ -928,7 +934,7 @@ export interface ClusterArgs {
      */
     loginInstanceType: pulumi.Input<string>;
     /**
-     * The number of the management nodes. Valid values: 1 and 2.
+     * The number of the management nodes. Valid values: `1` and `2`.
      */
     managerCount?: pulumi.Input<number | undefined>;
     /**
@@ -951,7 +957,7 @@ export interface ClusterArgs {
      */
     period?: pulumi.Input<number | undefined>;
     /**
-     * The unit of the subscription duration. Valid values: `Year`, `Month`, `Hour`. Default value: `Month`.
+     * The unit of the subscription duration. Valid values: `Hour`, `Month`, `Week`, `Year`. Default value: `Month`.
      */
     periodUnit?: pulumi.Input<string | undefined>;
     /**
@@ -1038,7 +1044,7 @@ export interface ClusterArgs {
      */
     volumeMountpoint?: pulumi.Input<string | undefined>;
     /**
-     * The type of the protocol that is used by the file system. Valid values: `NFS`, `SMB`. Default value: `NFS`.
+     * The type of the protocol that is used by the file system. Valid values: `nfs`, `smb`.
      */
     volumeProtocol?: pulumi.Input<string | undefined>;
     /**

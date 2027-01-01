@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Eci
         /// <summary>
         /// This data source provides the Eci Container Groups of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.111.0+.
+        /// &gt; **NOTE:** Available since v1.111.0.
         /// 
         /// ## Example Usage
         /// 
@@ -49,7 +49,7 @@ namespace Pulumi.AliCloud.Eci
         /// <summary>
         /// This data source provides the Eci Container Groups of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.111.0+.
+        /// &gt; **NOTE:** Available since v1.111.0.
         /// 
         /// ## Example Usage
         /// 
@@ -84,7 +84,7 @@ namespace Pulumi.AliCloud.Eci
         /// <summary>
         /// This data source provides the Eci Container Groups of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.111.0+.
+        /// &gt; **NOTE:** Available since v1.111.0.
         /// 
         /// ## Example Usage
         /// 
@@ -145,7 +145,7 @@ namespace Pulumi.AliCloud.Eci
         }
 
         /// <summary>
-        /// The maximum number of resources returned in the response. Default value is `20`. Maximum value: `20`. The number of returned results is no greater than the specified number.
+        /// The maximum number of resources returned in the response. Default value: `20`. Maximum value: `20`. The number of returned results is no greater than the specified number.
         /// </summary>
         [Input("limit")]
         public int? Limit { get; set; }
@@ -169,13 +169,17 @@ namespace Pulumi.AliCloud.Eci
         public string? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The status list. For more information, see the description of ContainerGroup arrays.
+        /// The status list. For more information, see the description of ContainerGroup arrays. Valid values: `Pending`, `Running`, `ScheduleFailed`, `Scheduling`, `Succeeded`.
         /// </summary>
         [Input("status")]
         public string? Status { get; set; }
 
         [Input("tags")]
         private Dictionary<string, string>? _tags;
+
+        /// <summary>
+        /// A mapping of tags to assign to the resource.
+        /// </summary>
         public Dictionary<string, string> Tags
         {
             get => _tags ?? (_tags = new Dictionary<string, string>());
@@ -188,6 +192,9 @@ namespace Pulumi.AliCloud.Eci
         [Input("vswitchId")]
         public string? VswitchId { get; set; }
 
+        /// <summary>
+        /// Whether to return container group events.
+        /// </summary>
         [Input("withEvent")]
         public bool? WithEvent { get; set; }
 
@@ -230,7 +237,7 @@ namespace Pulumi.AliCloud.Eci
         }
 
         /// <summary>
-        /// The maximum number of resources returned in the response. Default value is `20`. Maximum value: `20`. The number of returned results is no greater than the specified number.
+        /// The maximum number of resources returned in the response. Default value: `20`. Maximum value: `20`. The number of returned results is no greater than the specified number.
         /// </summary>
         [Input("limit")]
         public Input<int>? Limit { get; set; }
@@ -254,13 +261,17 @@ namespace Pulumi.AliCloud.Eci
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The status list. For more information, see the description of ContainerGroup arrays.
+        /// The status list. For more information, see the description of ContainerGroup arrays. Valid values: `Pending`, `Running`, `ScheduleFailed`, `Scheduling`, `Succeeded`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
 
         [Input("tags")]
         private InputMap<string>? _tags;
+
+        /// <summary>
+        /// A mapping of tags to assign to the resource.
+        /// </summary>
         public InputMap<string> Tags
         {
             get => _tags ?? (_tags = new InputMap<string>());
@@ -273,6 +284,9 @@ namespace Pulumi.AliCloud.Eci
         [Input("vswitchId")]
         public Input<string>? VswitchId { get; set; }
 
+        /// <summary>
+        /// Whether to return container group events.
+        /// </summary>
         [Input("withEvent")]
         public Input<bool>? WithEvent { get; set; }
 
@@ -292,8 +306,14 @@ namespace Pulumi.AliCloud.Eci
     [OutputType]
     public sealed class GetContainerGroupsResult
     {
+        /// <summary>
+        /// (String) The name of ContainerGroup.
+        /// </summary>
         public readonly string? ContainerGroupName;
         public readonly bool? EnableDetails;
+        /// <summary>
+        /// A list of Eci Container Groups.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetContainerGroupsGroupResult> Groups;
         /// <summary>
         /// The provider-assigned unique ID for this managed resource.
@@ -302,13 +322,31 @@ namespace Pulumi.AliCloud.Eci
         public readonly ImmutableArray<string> Ids;
         public readonly int? Limit;
         public readonly string? NameRegex;
+        /// <summary>
+        /// (List) A list of Container Group names.
+        /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
+        /// <summary>
+        /// (String) The ID of the resource group to which the container group belongs. If you have not specified a resource group for the container group, it is added to the default resource group.
+        /// </summary>
         public readonly string? ResourceGroupId;
+        /// <summary>
+        /// (String) The status of container.
+        /// </summary>
         public readonly string? Status;
+        /// <summary>
+        /// (Map) The tags attached to the container group. Each tag is a key-value pair. You can attach up to 20 tags to a container group.
+        /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
+        /// <summary>
+        /// (String) The vswitch id.
+        /// </summary>
         public readonly string? VswitchId;
         public readonly bool? WithEvent;
+        /// <summary>
+        /// (String) The IDs of the zones where the container groups are deployed. If this parameter is not set, the system automatically selects the zones. By default, no value is specified.
+        /// </summary>
         public readonly string? ZoneId;
 
         [OutputConstructor]

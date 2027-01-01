@@ -142,7 +142,7 @@ type LogtailConfig struct {
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The detailed configuration entered by logtail.
 	InputDetail pulumi.StringPtrOutput `pulumi:"inputDetail"`
-	// Method of log entry
+	// Method of log entry. Valid values: `plugin`, `file`.
 	InputType pulumi.StringPtrOutput `pulumi:"inputType"`
 	// Last modification time, unix timestamp
 	LastModifyTime pulumi.IntOutput `pulumi:"lastModifyTime"`
@@ -195,7 +195,7 @@ type logtailConfigState struct {
 	CreateTime *string `pulumi:"createTime"`
 	// The detailed configuration entered by logtail.
 	InputDetail *string `pulumi:"inputDetail"`
-	// Method of log entry
+	// Method of log entry. Valid values: `plugin`, `file`.
 	InputType *string `pulumi:"inputType"`
 	// Last modification time, unix timestamp
 	LastModifyTime *int `pulumi:"lastModifyTime"`
@@ -216,7 +216,7 @@ type LogtailConfigState struct {
 	CreateTime pulumi.StringPtrInput
 	// The detailed configuration entered by logtail.
 	InputDetail pulumi.StringPtrInput
-	// Method of log entry
+	// Method of log entry. Valid values: `plugin`, `file`.
 	InputType pulumi.StringPtrInput
 	// Last modification time, unix timestamp
 	LastModifyTime pulumi.IntPtrInput
@@ -247,7 +247,7 @@ type logtailConfigArgs struct {
 	CreateTime *string `pulumi:"createTime"`
 	// The detailed configuration entered by logtail.
 	InputDetail *string `pulumi:"inputDetail"`
-	// Method of log entry
+	// Method of log entry. Valid values: `plugin`, `file`.
 	InputType *string `pulumi:"inputType"`
 	// Last modification time, unix timestamp
 	LastModifyTime *int `pulumi:"lastModifyTime"`
@@ -269,7 +269,7 @@ type LogtailConfigArgs struct {
 	CreateTime pulumi.StringPtrInput
 	// The detailed configuration entered by logtail.
 	InputDetail pulumi.StringPtrInput
-	// Method of log entry
+	// Method of log entry. Valid values: `plugin`, `file`.
 	InputType pulumi.StringPtrInput
 	// Last modification time, unix timestamp
 	LastModifyTime pulumi.IntPtrInput
@@ -382,7 +382,7 @@ func (o LogtailConfigOutput) InputDetail() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *LogtailConfig) pulumi.StringPtrOutput { return v.InputDetail }).(pulumi.StringPtrOutput)
 }
 
-// Method of log entry
+// Method of log entry. Valid values: `plugin`, `file`.
 func (o LogtailConfigOutput) InputType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *LogtailConfig) pulumi.StringPtrOutput { return v.InputType }).(pulumi.StringPtrOutput)
 }

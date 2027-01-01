@@ -18,7 +18,7 @@ public final class AccessPointPosixUser {
      */
     private @Nullable Integer posixGroupId;
     /**
-     * @return The ID of the second user group.
+     * @return (List) The ID of the second user group.
      * 
      */
     private @Nullable List<Integer> posixSecondaryGroupIds;
@@ -37,7 +37,7 @@ public final class AccessPointPosixUser {
         return Optional.ofNullable(this.posixGroupId);
     }
     /**
-     * @return The ID of the second user group.
+     * @return (List) The ID of the second user group.
      * 
      */
     public List<Integer> posixSecondaryGroupIds() {

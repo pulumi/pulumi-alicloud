@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Dcdn.Outputs
     public sealed class GetIpaDomainsDomainResult
     {
         /// <summary>
-        /// CertName.
+        /// (String) CertName.
         /// </summary>
         public readonly string CertName;
         /// <summary>
-        /// The CNAME assigned to the domain name.
+        /// (String) The CNAME assigned to the domain name.
         /// </summary>
         public readonly string Cname;
         /// <summary>
-        /// The time when the accelerated domain name was created.
+        /// (String) The time when the accelerated domain name was created.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The description.
+        /// (String) The description.
         /// </summary>
         public readonly string Description;
         /// <summary>
@@ -34,15 +34,15 @@ namespace Pulumi.AliCloud.Dcdn.Outputs
         /// </summary>
         public readonly string DomainName;
         /// <summary>
-        /// The ID of the Ipa Domain.
+        /// (String) The ID of the Ipa Domain.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ID of the resource group.
+        /// (String) The ID of the resource group.
         /// </summary>
         public readonly string ResourceGroupId;
         /// <summary>
-        /// The accelerated region.
+        /// (String) The accelerated region.
         /// </summary>
         public readonly string Scope;
         /// <summary>
@@ -50,11 +50,11 @@ namespace Pulumi.AliCloud.Dcdn.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetIpaDomainsDomainSourceResult> Sources;
         /// <summary>
-        /// Indicates whether the Security Socket Layer (SSL) certificate is enabled.
+        /// (String) Indicates whether the Security Socket Layer (SSL) certificate is enabled.
         /// </summary>
         public readonly string SslProtocol;
         /// <summary>
-        /// Indicates the public key of the certificate if the HTTPS protocol is enabled.
+        /// (String) Indicates the public key of the certificate if the HTTPS protocol is enabled.
         /// </summary>
         public readonly string SslPub;
         /// <summary>

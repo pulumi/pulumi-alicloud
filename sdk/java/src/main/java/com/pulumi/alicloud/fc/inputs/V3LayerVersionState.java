@@ -18,14 +18,14 @@ public final class V3LayerVersionState extends com.pulumi.resources.ResourceArgs
     public static final V3LayerVersionState Empty = new V3LayerVersionState();
 
     /**
-     * The access permission of the layer, 1: public, 0: private, default is private
+     * The access permission of the layer, 1: public, 0: private, default is private. Valid values: `1`, `0`.
      * 
      */
     @Import(name="acl")
     private @Nullable Output<String> acl;
 
     /**
-     * @return The access permission of the layer, 1: public, 0: private, default is private
+     * @return The access permission of the layer, 1: public, 0: private, default is private. Valid values: `1`, `0`.
      * 
      */
     public Optional<Output<String>> acl() {
@@ -48,14 +48,14 @@ public final class V3LayerVersionState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * (Available since v1.234.0) The code package size of the layer, in bytes.
+     * (String, Available since v1.234.0) The code package size of the layer, in bytes.
      * 
      */
     @Import(name="codeSize")
     private @Nullable Output<String> codeSize;
 
     /**
-     * @return (Available since v1.234.0) The code package size of the layer, in bytes.
+     * @return (String, Available since v1.234.0) The code package size of the layer, in bytes.
      * 
      */
     public Optional<Output<String>> codeSize() {
@@ -78,14 +78,14 @@ public final class V3LayerVersionState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -123,14 +123,14 @@ public final class V3LayerVersionState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * (Available since v1.234.0) Layer version ARN. The format is acs:fc:{region }:{ accountID}:layers/{layerName}/versions/{layerVersion}.
+     * (String, Available since v1.234.0) Layer version ARN. The format is acs:fc:{region }:{ accountID}:layers/{layerName}/versions/{layerVersion}.
      * 
      */
     @Import(name="layerVersionArn")
     private @Nullable Output<String> layerVersionArn;
 
     /**
-     * @return (Available since v1.234.0) Layer version ARN. The format is acs:fc:{region }:{ accountID}:layers/{layerName}/versions/{layerVersion}.
+     * @return (String, Available since v1.234.0) Layer version ARN. The format is acs:fc:{region }:{ accountID}:layers/{layerName}/versions/{layerVersion}.
      * 
      */
     public Optional<Output<String>> layerVersionArn() {
@@ -153,14 +153,14 @@ public final class V3LayerVersionState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * Whether to expose the layer. Enumeration values: true, false. (Deprecated, please use acl instead)
+     * Whether to expose the layer. Enumeration values: true, false.
      * 
      */
     @Import(name="public")
     private @Nullable Output<String> public_;
 
     /**
-     * @return Whether to expose the layer. Enumeration values: true, false. (Deprecated, please use acl instead)
+     * @return Whether to expose the layer. Enumeration values: true, false.
      * 
      */
     public Optional<Output<String>> public_() {
@@ -168,14 +168,14 @@ public final class V3LayerVersionState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The version of the layer
+     * (String) The version of the layer
      * 
      */
     @Import(name="version")
     private @Nullable Output<String> version;
 
     /**
-     * @return The version of the layer
+     * @return (String) The version of the layer
      * 
      */
     public Optional<Output<String>> version() {
@@ -217,7 +217,7 @@ public final class V3LayerVersionState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param acl The access permission of the layer, 1: public, 0: private, default is private
+         * @param acl The access permission of the layer, 1: public, 0: private, default is private. Valid values: `1`, `0`.
          * 
          * @return builder
          * 
@@ -228,7 +228,7 @@ public final class V3LayerVersionState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param acl The access permission of the layer, 1: public, 0: private, default is private
+         * @param acl The access permission of the layer, 1: public, 0: private, default is private. Valid values: `1`, `0`.
          * 
          * @return builder
          * 
@@ -259,7 +259,7 @@ public final class V3LayerVersionState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param codeSize (Available since v1.234.0) The code package size of the layer, in bytes.
+         * @param codeSize (String, Available since v1.234.0) The code package size of the layer, in bytes.
          * 
          * @return builder
          * 
@@ -270,7 +270,7 @@ public final class V3LayerVersionState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param codeSize (Available since v1.234.0) The code package size of the layer, in bytes.
+         * @param codeSize (String, Available since v1.234.0) The code package size of the layer, in bytes.
          * 
          * @return builder
          * 
@@ -311,7 +311,7 @@ public final class V3LayerVersionState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 
@@ -322,7 +322,7 @@ public final class V3LayerVersionState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 
@@ -374,7 +374,7 @@ public final class V3LayerVersionState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param layerVersionArn (Available since v1.234.0) Layer version ARN. The format is acs:fc:{region }:{ accountID}:layers/{layerName}/versions/{layerVersion}.
+         * @param layerVersionArn (String, Available since v1.234.0) Layer version ARN. The format is acs:fc:{region }:{ accountID}:layers/{layerName}/versions/{layerVersion}.
          * 
          * @return builder
          * 
@@ -385,7 +385,7 @@ public final class V3LayerVersionState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param layerVersionArn (Available since v1.234.0) Layer version ARN. The format is acs:fc:{region }:{ accountID}:layers/{layerName}/versions/{layerVersion}.
+         * @param layerVersionArn (String, Available since v1.234.0) Layer version ARN. The format is acs:fc:{region }:{ accountID}:layers/{layerName}/versions/{layerVersion}.
          * 
          * @return builder
          * 
@@ -416,7 +416,7 @@ public final class V3LayerVersionState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param public_ Whether to expose the layer. Enumeration values: true, false. (Deprecated, please use acl instead)
+         * @param public_ Whether to expose the layer. Enumeration values: true, false.
          * 
          * @return builder
          * 
@@ -427,7 +427,7 @@ public final class V3LayerVersionState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param public_ Whether to expose the layer. Enumeration values: true, false. (Deprecated, please use acl instead)
+         * @param public_ Whether to expose the layer. Enumeration values: true, false.
          * 
          * @return builder
          * 
@@ -437,7 +437,7 @@ public final class V3LayerVersionState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param version The version of the layer
+         * @param version (String) The version of the layer
          * 
          * @return builder
          * 
@@ -448,7 +448,7 @@ public final class V3LayerVersionState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param version The version of the layer
+         * @param version (String) The version of the layer
          * 
          * @return builder
          * 

@@ -18,12 +18,12 @@ public final class GetV3FunctionsFunctionCustomDns {
      */
     private List<GetV3FunctionsFunctionCustomDnsDnsOption> dnsOptions;
     /**
-     * @return IP Address List of DNS servers.
+     * @return (List) IP Address List of DNS servers.
      * 
      */
     private List<String> nameServers;
     /**
-     * @return DNS search domain list.
+     * @return (List) DNS search domain list.
      * 
      */
     private List<String> searches;
@@ -37,14 +37,14 @@ public final class GetV3FunctionsFunctionCustomDns {
         return this.dnsOptions;
     }
     /**
-     * @return IP Address List of DNS servers.
+     * @return (List) IP Address List of DNS servers.
      * 
      */
     public List<String> nameServers() {
         return this.nameServers;
     }
     /**
-     * @return DNS search domain list.
+     * @return (List) DNS search domain list.
      * 
      */
     public List<String> searches() {

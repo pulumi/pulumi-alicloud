@@ -70,7 +70,7 @@ export interface GetBasicAcceleratorsArgs {
     pageNumber?: number;
     pageSize?: number;
     /**
-     * The status of the Global Accelerator Basic Accelerator instance. Valid Value: `init`, `active`, `configuring`, `binding`, `unbinding`, `deleting`, `finacialLocked`.
+     * The status of the Global Accelerator Basic Accelerator instance. Valid Value: `init`, `active`, `configuring`, `binding`, `unbinding`, `deleting`, `finacialLocked`. Valid values: `init`, `active`, `configuring`, `binding`, `unbinding`, `deleting`, `finacialLocked`.
      */
     status?: string;
 }
@@ -81,11 +81,11 @@ export interface GetBasicAcceleratorsArgs {
 export interface GetBasicAcceleratorsResult {
     readonly acceleratorId?: string;
     /**
-     * A list of Global Accelerator Basic Accelerators. Each element contains the following attributes:
+     * A list of Global Accelerator Basic Accelerators.
      */
     readonly accelerators: outputs.ga.GetBasicAcceleratorsAccelerator[];
     /**
-     * The bandwidth billing method.
+     * (String) The bandwidth billing method.
      */
     readonly bandwidthBillingType?: string;
     /**
@@ -95,14 +95,14 @@ export interface GetBasicAcceleratorsResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of Global Accelerator Basic Accelerator names.
+     * (List) A list of Global Accelerator Basic Accelerator names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     readonly pageNumber?: number;
     readonly pageSize?: number;
     /**
-     * The status of the Global Accelerator Basic Accelerator instance.
+     * (String) The status of the Global Accelerator Basic Accelerator instance.
      */
     readonly status?: string;
 }
@@ -170,7 +170,7 @@ export interface GetBasicAcceleratorsOutputArgs {
     pageNumber?: pulumi.Input<number | undefined>;
     pageSize?: pulumi.Input<number | undefined>;
     /**
-     * The status of the Global Accelerator Basic Accelerator instance. Valid Value: `init`, `active`, `configuring`, `binding`, `unbinding`, `deleting`, `finacialLocked`.
+     * The status of the Global Accelerator Basic Accelerator instance. Valid Value: `init`, `active`, `configuring`, `binding`, `unbinding`, `deleting`, `finacialLocked`. Valid values: `init`, `active`, `configuring`, `binding`, `unbinding`, `deleting`, `finacialLocked`.
      */
     status?: pulumi.Input<string | undefined>;
 }

@@ -14,7 +14,19 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class GetDhcpOptionsSetsResult {
+    /**
+     * @return (String) The root domain, for example, example.com. After a DHCP options set is associated with a
+     * Virtual Private Cloud (VPC) network, the root domain in the DHCP options set is automatically synchronized to the
+     * ECS instances in the VPC network.
+     * 
+     */
     private @Nullable String dhcpOptionsSetName;
+    /**
+     * @return (String) The root domain, for example, example.com. After a DHCP options set is associated with a Virtual
+     * Private Cloud (VPC) network, the root domain in the DHCP options set is automatically synchronized to the ECS
+     * instances in the VPC network.
+     * 
+     */
     private @Nullable String domainName;
     /**
      * @return The provider-assigned unique ID for this managed resource.
@@ -23,15 +35,39 @@ public final class GetDhcpOptionsSetsResult {
     private String id;
     private List<String> ids;
     private @Nullable String nameRegex;
+    /**
+     * @return (List) A list of Dhcp Options Set names.
+     * 
+     */
     private List<String> names;
     private @Nullable String outputFile;
+    /**
+     * @return A list of Vpc Dhcp Options Sets.
+     * 
+     */
     private List<GetDhcpOptionsSetsSet> sets;
+    /**
+     * @return (String) The status of the DHCP options set. Valid values: `Available`, `InUse` or `Pending`. `Available`: The DHCP options set is available for use. `InUse`: The DHCP options set is in use. `Pending`: The DHCP options set is being configured.
+     * 
+     */
     private @Nullable String status;
 
     private GetDhcpOptionsSetsResult() {}
+    /**
+     * @return (String) The root domain, for example, example.com. After a DHCP options set is associated with a
+     * Virtual Private Cloud (VPC) network, the root domain in the DHCP options set is automatically synchronized to the
+     * ECS instances in the VPC network.
+     * 
+     */
     public Optional<String> dhcpOptionsSetName() {
         return Optional.ofNullable(this.dhcpOptionsSetName);
     }
+    /**
+     * @return (String) The root domain, for example, example.com. After a DHCP options set is associated with a Virtual
+     * Private Cloud (VPC) network, the root domain in the DHCP options set is automatically synchronized to the ECS
+     * instances in the VPC network.
+     * 
+     */
     public Optional<String> domainName() {
         return Optional.ofNullable(this.domainName);
     }
@@ -48,15 +84,27 @@ public final class GetDhcpOptionsSetsResult {
     public Optional<String> nameRegex() {
         return Optional.ofNullable(this.nameRegex);
     }
+    /**
+     * @return (List) A list of Dhcp Options Set names.
+     * 
+     */
     public List<String> names() {
         return this.names;
     }
     public Optional<String> outputFile() {
         return Optional.ofNullable(this.outputFile);
     }
+    /**
+     * @return A list of Vpc Dhcp Options Sets.
+     * 
+     */
     public List<GetDhcpOptionsSetsSet> sets() {
         return this.sets;
     }
+    /**
+     * @return (String) The status of the DHCP options set. Valid values: `Available`, `InUse` or `Pending`. `Available`: The DHCP options set is available for use. `InUse`: The DHCP options set is in use. `Pending`: The DHCP options set is being configured.
+     * 
+     */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }

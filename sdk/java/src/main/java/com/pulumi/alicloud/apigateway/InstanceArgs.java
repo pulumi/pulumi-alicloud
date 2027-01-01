@@ -214,14 +214,14 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The payment type of the resource.
+     * The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
      * 
      */
     @Import(name="paymentType", required=true)
     private Output<String> paymentType;
 
     /**
-     * @return The payment type of the resource.
+     * @return The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
      * 
      */
     public Output<String> paymentType() {
@@ -641,7 +641,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param paymentType The payment type of the resource.
+         * @param paymentType The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
          * 
          * @return builder
          * 
@@ -652,7 +652,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param paymentType The payment type of the resource.
+         * @param paymentType The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
          * 
          * @return builder
          * 

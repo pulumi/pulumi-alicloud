@@ -13,6 +13,7 @@ from .dashboard import *
 from .etl import *
 from .get_alert_resource import *
 from .get_projects import *
+from .get_saved_searches import *
 from .get_service import *
 from .get_stores import *
 from .ingestion import *
@@ -24,6 +25,7 @@ from .oss_shipper import *
 from .project import *
 from .resource import *
 from .resource_record import *
+from .saved_search import *
 from .store import *
 from .store_index import *
 from ._inputs import *

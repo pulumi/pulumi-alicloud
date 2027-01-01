@@ -17,14 +17,14 @@ public final class GetMetricRuleBlackListsPlainArgs extends com.pulumi.resources
     public static final GetMetricRuleBlackListsPlainArgs Empty = new GetMetricRuleBlackListsPlainArgs();
 
     /**
-     * Cloud service classification. For example, Redis includes kvstore_standard, kvstore_sharding, and kvstore_splitrw.
+     * Cloud service classification. For example, Redis includes `kvstoreStandard`, `kvstoreSharding`, and `kvstoreSplitrw`.
      * 
      */
     @Import(name="category")
     private @Nullable String category;
 
     /**
-     * @return Cloud service classification. For example, Redis includes kvstore_standard, kvstore_sharding, and kvstore_splitrw.
+     * @return Cloud service classification. For example, Redis includes `kvstoreStandard`, `kvstoreSharding`, and `kvstoreSplitrw`.
      * 
      */
     public Optional<String> category() {
@@ -91,9 +91,17 @@ public final class GetMetricRuleBlackListsPlainArgs extends com.pulumi.resources
         return Optional.ofNullable(this.namespace);
     }
 
+    /**
+     * The order of the Metric Rule Black List.
+     * 
+     */
     @Import(name="order")
     private @Nullable Integer order;
 
+    /**
+     * @return The order of the Metric Rule Black List.
+     * 
+     */
     public Optional<Integer> order() {
         return Optional.ofNullable(this.order);
     }
@@ -160,7 +168,7 @@ public final class GetMetricRuleBlackListsPlainArgs extends com.pulumi.resources
         }
 
         /**
-         * @param category Cloud service classification. For example, Redis includes kvstore_standard, kvstore_sharding, and kvstore_splitrw.
+         * @param category Cloud service classification. For example, Redis includes `kvstoreStandard`, `kvstoreSharding`, and `kvstoreSplitrw`.
          * 
          * @return builder
          * 
@@ -224,6 +232,12 @@ public final class GetMetricRuleBlackListsPlainArgs extends com.pulumi.resources
             return this;
         }
 
+        /**
+         * @param order The order of the Metric Rule Black List.
+         * 
+         * @return builder
+         * 
+         */
         public Builder order(@Nullable Integer order) {
             $.order = order;
             return this;

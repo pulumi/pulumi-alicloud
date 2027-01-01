@@ -46,9 +46,9 @@ class TemplateQuotaArgs:
                - 0: No.
                - 3: Yes.
         :param pulumi.Input[_builtins.str] quota_category: Type of quota. Value:
-               - CommonQuota : Generic quota.
-               - WhiteListLabel: Equity quota.
-               - FlowControl:API rate quota.
+               - `CommonQuota` : Generic quota.
+               - `WhiteListLabel`: Equity quota.
+               - `FlowControl`:API rate quota.
         """
         pulumi.set(__self__, "desire_value", desire_value)
         pulumi.set(__self__, "product_code", product_code)
@@ -171,9 +171,9 @@ class TemplateQuotaArgs:
     def quota_category(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Type of quota. Value:
-        - CommonQuota : Generic quota.
-        - WhiteListLabel: Equity quota.
-        - FlowControl:API rate quota.
+        - `CommonQuota` : Generic quota.
+        - `WhiteListLabel`: Equity quota.
+        - `FlowControl`:API rate quota.
         """
         return pulumi.get(self, "quota_category")
 
@@ -210,9 +210,9 @@ class _TemplateQuotaState:
         :param pulumi.Input[_builtins.str] product_code: The abbreviation of the cloud service name.
         :param pulumi.Input[_builtins.str] quota_action_code: The quota ID.
         :param pulumi.Input[_builtins.str] quota_category: Type of quota. Value:
-               - CommonQuota : Generic quota.
-               - WhiteListLabel: Equity quota.
-               - FlowControl:API rate quota.
+               - `CommonQuota` : Generic quota.
+               - `WhiteListLabel`: Equity quota.
+               - `FlowControl`:API rate quota.
         """
         if desire_value is not None:
             pulumi.set(__self__, "desire_value", desire_value)
@@ -338,9 +338,9 @@ class _TemplateQuotaState:
     def quota_category(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Type of quota. Value:
-        - CommonQuota : Generic quota.
-        - WhiteListLabel: Equity quota.
-        - FlowControl:API rate quota.
+        - `CommonQuota` : Generic quota.
+        - `WhiteListLabel`: Equity quota.
+        - `FlowControl`:API rate quota.
         """
         return pulumi.get(self, "quota_category")
 
@@ -423,9 +423,9 @@ class TemplateQuota(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] product_code: The abbreviation of the cloud service name.
         :param pulumi.Input[_builtins.str] quota_action_code: The quota ID.
         :param pulumi.Input[_builtins.str] quota_category: Type of quota. Value:
-               - CommonQuota : Generic quota.
-               - WhiteListLabel: Equity quota.
-               - FlowControl:API rate quota.
+               - `CommonQuota` : Generic quota.
+               - `WhiteListLabel`: Equity quota.
+               - `FlowControl`:API rate quota.
         """
         ...
     @overload
@@ -563,9 +563,9 @@ class TemplateQuota(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] product_code: The abbreviation of the cloud service name.
         :param pulumi.Input[_builtins.str] quota_action_code: The quota ID.
         :param pulumi.Input[_builtins.str] quota_category: Type of quota. Value:
-               - CommonQuota : Generic quota.
-               - WhiteListLabel: Equity quota.
-               - FlowControl:API rate quota.
+               - `CommonQuota` : Generic quota.
+               - `WhiteListLabel`: Equity quota.
+               - `FlowControl`:API rate quota.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -679,9 +679,9 @@ class TemplateQuota(pulumi.CustomResource):
     def quota_category(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         Type of quota. Value:
-        - CommonQuota : Generic quota.
-        - WhiteListLabel: Equity quota.
-        - FlowControl:API rate quota.
+        - `CommonQuota` : Generic quota.
+        - `WhiteListLabel`: Equity quota.
+        - `FlowControl`:API rate quota.
         """
         return pulumi.get(self, "quota_category")
 

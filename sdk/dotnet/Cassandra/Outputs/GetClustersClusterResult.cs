@@ -14,44 +14,47 @@ namespace Pulumi.AliCloud.Cassandra.Outputs
     public sealed class GetClustersClusterResult
     {
         /// <summary>
-        /// The ID of the Cassandra cluster.
+        /// (String) The ID of the Cassandra cluster.
         /// </summary>
         public readonly string ClusterId;
         /// <summary>
-        /// The name of the Cassandra cluster.
+        /// (String) The name of the Cassandra cluster.
         /// </summary>
         public readonly string ClusterName;
+        /// <summary>
+        /// (String) The created time of the cluster.
+        /// </summary>
         public readonly string CreatedTime;
         /// <summary>
-        /// The count of data centers
+        /// (Int) The count of data centers
         /// </summary>
         public readonly int DataCenterCount;
         /// <summary>
-        /// The expire time of the cluster.
+        /// (String) The expire time of the cluster.
         /// </summary>
         public readonly string ExpireTime;
         /// <summary>
-        /// The ID of the Cassandra cluster.
+        /// (String) The ID of the Cassandra cluster.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The lock mode of the cluster.
+        /// (String) The lock mode of the cluster.
         /// </summary>
         public readonly string LockMode;
         /// <summary>
-        /// The major version of the cluster.
+        /// (String) The major version of the cluster.
         /// </summary>
         public readonly string MajorVersion;
         /// <summary>
-        /// The minor version of the cluster.
+        /// (String) The minor version of the cluster.
         /// </summary>
         public readonly string MinorVersion;
         /// <summary>
-        /// Billing method. Value options are `Subscription` for Pay-As-You-Go and `PayAsYouGo` for yearly or monthly subscription.
+        /// (String) Billing method. Value options are `Subscription` for Pay-As-You-Go and `PayAsYouGo` for yearly or monthly subscription.
         /// </summary>
         public readonly string PayType;
         /// <summary>
-        /// Status of the cluster.
+        /// (String) Status of the cluster.
         /// </summary>
         public readonly string Status;
         /// <summary>

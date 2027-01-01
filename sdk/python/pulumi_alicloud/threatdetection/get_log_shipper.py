@@ -56,7 +56,7 @@ class GetLogShipperResult:
     @pulumi.getter(name="authStatus")
     def auth_status(self) -> _builtins.str:
         """
-        Log Analysis Service authorization status.
+        (String) Log Analysis Service authorization status.
         """
         return pulumi.get(self, "auth_status")
 
@@ -64,7 +64,7 @@ class GetLogShipperResult:
     @pulumi.getter(name="buyStatus")
     def buy_status(self) -> _builtins.str:
         """
-        Cloud Security Center purchase status.
+        (String) Cloud Security Center purchase status.
         """
         return pulumi.get(self, "buy_status")
 
@@ -85,7 +85,7 @@ class GetLogShipperResult:
     @pulumi.getter(name="openStatus")
     def open_status(self) -> _builtins.str:
         """
-        Log analysis shipping activation status.
+        (String) Log analysis shipping activation status.
         """
         return pulumi.get(self, "open_status")
 
@@ -93,7 +93,7 @@ class GetLogShipperResult:
     @pulumi.getter(name="slsProjectStatus")
     def sls_project_status(self) -> _builtins.str:
         """
-        Log analysis project status.
+        (String) Log analysis project status.
         """
         return pulumi.get(self, "sls_project_status")
 
@@ -101,7 +101,7 @@ class GetLogShipperResult:
     @pulumi.getter(name="slsServiceStatus")
     def sls_service_status(self) -> _builtins.str:
         """
-        Log Analysis Service is activated.
+        (String) Log Analysis Service is activated.
         """
         return pulumi.get(self, "sls_service_status")
 
@@ -109,7 +109,7 @@ class GetLogShipperResult:
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The current service enable status.
+        (String) The current service enable status.
         """
         return pulumi.get(self, "status")
 
@@ -137,7 +137,7 @@ def get_log_shipper(enable: Optional[_builtins.str] = None,
 
     For information about Threat Detection Log Shipper and how to use it, see [What is Log Shipper](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-modifyopenlogshipper).
 
-    > **NOTE:** Available in v1.195.0+.
+    > **NOTE:** Available since v1.195.0+.
 
     ## Example Usage
 
@@ -176,7 +176,7 @@ def get_log_shipper_output(enable: pulumi.Input[Optional[_builtins.str]] = None,
 
     For information about Threat Detection Log Shipper and how to use it, see [What is Log Shipper](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-modifyopenlogshipper).
 
-    > **NOTE:** Available in v1.195.0+.
+    > **NOTE:** Available since v1.195.0+.
 
     ## Example Usage
 

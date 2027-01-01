@@ -37,10 +37,8 @@ class QuotaAlarmArgs:
         :param pulumi.Input[_builtins.str] quota_alarm_name: The name of Quota Alarm.
         :param pulumi.Input[Sequence[pulumi.Input['QuotaAlarmQuotaDimensionArgs']]] quota_dimensions: The Quota Dimensions. See `quota_dimensions` below.
         :param pulumi.Input[_builtins.float] threshold: The threshold of Quota Alarm.
-        :param pulumi.Input[_builtins.float] threshold_percent: The threshold percent of Quota Alarm.
-        :param pulumi.Input[_builtins.str] threshold_type: Quota alarm type. Value:
-               - used: Quota used alarm.
-               - usable: alarm for the remaining available quota.
+        :param pulumi.Input[_builtins.float] threshold_percent: The threshold percent of Quota Alarm. Exactly one of `threshold_percent` and `threshold` must be specified.
+        :param pulumi.Input[_builtins.str] threshold_type: Quota alarm type. Supported values:
         :param pulumi.Input[_builtins.str] web_hook: The WebHook of Quota Alarm.
         """
         pulumi.set(__self__, "product_code", product_code)
@@ -121,7 +119,7 @@ class QuotaAlarmArgs:
     @pulumi.getter(name="thresholdPercent")
     def threshold_percent(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
-        The threshold percent of Quota Alarm.
+        The threshold percent of Quota Alarm. Exactly one of `threshold_percent` and `threshold` must be specified.
         """
         return pulumi.get(self, "threshold_percent")
 
@@ -133,9 +131,7 @@ class QuotaAlarmArgs:
     @pulumi.getter(name="thresholdType")
     def threshold_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Quota alarm type. Value:
-        - used: Quota used alarm.
-        - usable: alarm for the remaining available quota.
+        Quota alarm type. Supported values:
         """
         return pulumi.get(self, "threshold_type")
 
@@ -171,16 +167,14 @@ class _QuotaAlarmState:
         """
         Input properties used for looking up and filtering QuotaAlarm resources.
 
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource.
         :param pulumi.Input[_builtins.str] product_code: The Product Code.
         :param pulumi.Input[_builtins.str] quota_action_code: The Quota Action Code.
         :param pulumi.Input[_builtins.str] quota_alarm_name: The name of Quota Alarm.
         :param pulumi.Input[Sequence[pulumi.Input['QuotaAlarmQuotaDimensionArgs']]] quota_dimensions: The Quota Dimensions. See `quota_dimensions` below.
         :param pulumi.Input[_builtins.float] threshold: The threshold of Quota Alarm.
-        :param pulumi.Input[_builtins.float] threshold_percent: The threshold percent of Quota Alarm.
-        :param pulumi.Input[_builtins.str] threshold_type: Quota alarm type. Value:
-               - used: Quota used alarm.
-               - usable: alarm for the remaining available quota.
+        :param pulumi.Input[_builtins.float] threshold_percent: The threshold percent of Quota Alarm. Exactly one of `threshold_percent` and `threshold` must be specified.
+        :param pulumi.Input[_builtins.str] threshold_type: Quota alarm type. Supported values:
         :param pulumi.Input[_builtins.str] web_hook: The WebHook of Quota Alarm.
         """
         if create_time is not None:
@@ -206,7 +200,7 @@ class _QuotaAlarmState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -278,7 +272,7 @@ class _QuotaAlarmState:
     @pulumi.getter(name="thresholdPercent")
     def threshold_percent(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
-        The threshold percent of Quota Alarm.
+        The threshold percent of Quota Alarm. Exactly one of `threshold_percent` and `threshold` must be specified.
         """
         return pulumi.get(self, "threshold_percent")
 
@@ -290,9 +284,7 @@ class _QuotaAlarmState:
     @pulumi.getter(name="thresholdType")
     def threshold_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Quota alarm type. Value:
-        - used: Quota used alarm.
-        - usable: alarm for the remaining available quota.
+        Quota alarm type. Supported values:
         """
         return pulumi.get(self, "threshold_type")
 
@@ -381,10 +373,8 @@ class QuotaAlarm(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] quota_alarm_name: The name of Quota Alarm.
         :param pulumi.Input[Sequence[pulumi.Input[Union['QuotaAlarmQuotaDimensionArgs', 'QuotaAlarmQuotaDimensionArgsDict', 'outputs.QuotaAlarmQuotaDimension']]]] quota_dimensions: The Quota Dimensions. See `quota_dimensions` below.
         :param pulumi.Input[_builtins.float] threshold: The threshold of Quota Alarm.
-        :param pulumi.Input[_builtins.float] threshold_percent: The threshold percent of Quota Alarm.
-        :param pulumi.Input[_builtins.str] threshold_type: Quota alarm type. Value:
-               - used: Quota used alarm.
-               - usable: alarm for the remaining available quota.
+        :param pulumi.Input[_builtins.float] threshold_percent: The threshold percent of Quota Alarm. Exactly one of `threshold_percent` and `threshold` must be specified.
+        :param pulumi.Input[_builtins.str] threshold_type: Quota alarm type. Supported values:
         :param pulumi.Input[_builtins.str] web_hook: The WebHook of Quota Alarm.
         """
         ...
@@ -512,16 +502,14 @@ class QuotaAlarm(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource.
         :param pulumi.Input[_builtins.str] product_code: The Product Code.
         :param pulumi.Input[_builtins.str] quota_action_code: The Quota Action Code.
         :param pulumi.Input[_builtins.str] quota_alarm_name: The name of Quota Alarm.
         :param pulumi.Input[Sequence[pulumi.Input[Union['QuotaAlarmQuotaDimensionArgs', 'QuotaAlarmQuotaDimensionArgsDict', 'outputs.QuotaAlarmQuotaDimension']]]] quota_dimensions: The Quota Dimensions. See `quota_dimensions` below.
         :param pulumi.Input[_builtins.float] threshold: The threshold of Quota Alarm.
-        :param pulumi.Input[_builtins.float] threshold_percent: The threshold percent of Quota Alarm.
-        :param pulumi.Input[_builtins.str] threshold_type: Quota alarm type. Value:
-               - used: Quota used alarm.
-               - usable: alarm for the remaining available quota.
+        :param pulumi.Input[_builtins.float] threshold_percent: The threshold percent of Quota Alarm. Exactly one of `threshold_percent` and `threshold` must be specified.
+        :param pulumi.Input[_builtins.str] threshold_type: Quota alarm type. Supported values:
         :param pulumi.Input[_builtins.str] web_hook: The WebHook of Quota Alarm.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -567,7 +555,7 @@ class QuotaAlarm(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -615,7 +603,7 @@ class QuotaAlarm(pulumi.CustomResource):
     @pulumi.getter(name="thresholdPercent")
     def threshold_percent(self) -> pulumi.Output[Optional[_builtins.float]]:
         """
-        The threshold percent of Quota Alarm.
+        The threshold percent of Quota Alarm. Exactly one of `threshold_percent` and `threshold` must be specified.
         """
         return pulumi.get(self, "threshold_percent")
 
@@ -623,9 +611,7 @@ class QuotaAlarm(pulumi.CustomResource):
     @pulumi.getter(name="thresholdType")
     def threshold_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Quota alarm type. Value:
-        - used: Quota used alarm.
-        - usable: alarm for the remaining available quota.
+        Quota alarm type. Supported values:
         """
         return pulumi.get(self, "threshold_type")
 

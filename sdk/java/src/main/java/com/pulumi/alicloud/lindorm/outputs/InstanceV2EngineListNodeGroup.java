@@ -15,22 +15,22 @@ import javax.annotation.Nullable;
 @CustomType
 public final class InstanceV2EngineListNodeGroup {
     /**
-     * @return Node Type
+     * @return (String) Node Type
      * 
      */
     private @Nullable String category;
     /**
-     * @return Number of CPU cores
+     * @return (Int) Number of CPU cores
      * 
      */
     private @Nullable Integer cpuCoreCount;
     /**
-     * @return Whether to mount  local cloud disks
+     * @return (Bool) Whether to mount  local cloud disks
      * 
      */
     private @Nullable Boolean enableAttachLocalDisk;
     /**
-     * @return Node memory size
+     * @return (Int) Node memory size
      * 
      */
     private @Nullable Integer memorySizeGiB;
@@ -95,40 +95,40 @@ public final class InstanceV2EngineListNodeGroup {
      */
     private String resourceGroupName;
     /**
-     * @return Spec Id
+     * @return (String) Spec Id
      * 
      */
     private @Nullable String specId;
     /**
-     * @return Node Status
+     * @return (String) Node Status
      * 
      */
     private @Nullable String status;
 
     private InstanceV2EngineListNodeGroup() {}
     /**
-     * @return Node Type
+     * @return (String) Node Type
      * 
      */
     public Optional<String> category() {
         return Optional.ofNullable(this.category);
     }
     /**
-     * @return Number of CPU cores
+     * @return (Int) Number of CPU cores
      * 
      */
     public Optional<Integer> cpuCoreCount() {
         return Optional.ofNullable(this.cpuCoreCount);
     }
     /**
-     * @return Whether to mount  local cloud disks
+     * @return (Bool) Whether to mount  local cloud disks
      * 
      */
     public Optional<Boolean> enableAttachLocalDisk() {
         return Optional.ofNullable(this.enableAttachLocalDisk);
     }
     /**
-     * @return Node memory size
+     * @return (Int) Node memory size
      * 
      */
     public Optional<Integer> memorySizeGiB() {
@@ -205,14 +205,14 @@ public final class InstanceV2EngineListNodeGroup {
         return this.resourceGroupName;
     }
     /**
-     * @return Spec Id
+     * @return (String) Spec Id
      * 
      */
     public Optional<String> specId() {
         return Optional.ofNullable(this.specId);
     }
     /**
-     * @return Node Status
+     * @return (String) Node Status
      * 
      */
     public Optional<String> status() {

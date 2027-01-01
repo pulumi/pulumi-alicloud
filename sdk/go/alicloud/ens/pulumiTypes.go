@@ -20,7 +20,7 @@ type InstanceDataDisk struct {
 	// - local_hdd: local hdd disk
 	// - local_ssd: local disk ssd.
 	Category *string `pulumi:"category"`
-	// Cloud Disk ID.
+	// (String) Cloud Disk ID.
 	DiskId *string `pulumi:"diskId"`
 	// The ID of the KMS key used by the cloud disk.
 	EncryptKeyId *string `pulumi:"encryptKeyId"`
@@ -48,7 +48,7 @@ type InstanceDataDiskArgs struct {
 	// - local_hdd: local hdd disk
 	// - local_ssd: local disk ssd.
 	Category pulumi.StringPtrInput `pulumi:"category"`
-	// Cloud Disk ID.
+	// (String) Cloud Disk ID.
 	DiskId pulumi.StringPtrInput `pulumi:"diskId"`
 	// The ID of the KMS key used by the cloud disk.
 	EncryptKeyId pulumi.StringPtrInput `pulumi:"encryptKeyId"`
@@ -118,7 +118,7 @@ func (o InstanceDataDiskOutput) Category() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InstanceDataDisk) *string { return v.Category }).(pulumi.StringPtrOutput)
 }
 
-// Cloud Disk ID.
+// (String) Cloud Disk ID.
 func (o InstanceDataDiskOutput) DiskId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InstanceDataDisk) *string { return v.DiskId }).(pulumi.StringPtrOutput)
 }
@@ -335,9 +335,9 @@ type LoadBalancerBackendServer struct {
 	Ip *string `pulumi:"ip"`
 	// Port used by the backend server.
 	Port *int `pulumi:"port"`
-	// Backend server instance ID  Example value: i-5vb5h5njxiuhn48a * * * *.
+	// Backend server instance ID  Example value: i-5vb5h5njxiuhn48a.
 	ServerId string `pulumi:"serverId"`
-	// Backend server type  Example value: ens.
+	// Backend server type  Example value: ens. Valid values: `ens`.
 	Type *string `pulumi:"type"`
 	// Weight of the backend server  Example value: 100.
 	Weight *int `pulumi:"weight"`
@@ -359,9 +359,9 @@ type LoadBalancerBackendServerArgs struct {
 	Ip pulumi.StringPtrInput `pulumi:"ip"`
 	// Port used by the backend server.
 	Port pulumi.IntPtrInput `pulumi:"port"`
-	// Backend server instance ID  Example value: i-5vb5h5njxiuhn48a * * * *.
+	// Backend server instance ID  Example value: i-5vb5h5njxiuhn48a.
 	ServerId pulumi.StringInput `pulumi:"serverId"`
-	// Backend server type  Example value: ens.
+	// Backend server type  Example value: ens. Valid values: `ens`.
 	Type pulumi.StringPtrInput `pulumi:"type"`
 	// Weight of the backend server  Example value: 100.
 	Weight pulumi.IntPtrInput `pulumi:"weight"`
@@ -428,12 +428,12 @@ func (o LoadBalancerBackendServerOutput) Port() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v LoadBalancerBackendServer) *int { return v.Port }).(pulumi.IntPtrOutput)
 }
 
-// Backend server instance ID  Example value: i-5vb5h5njxiuhn48a * * * *.
+// Backend server instance ID  Example value: i-5vb5h5njxiuhn48a.
 func (o LoadBalancerBackendServerOutput) ServerId() pulumi.StringOutput {
 	return o.ApplyT(func(v LoadBalancerBackendServer) string { return v.ServerId }).(pulumi.StringOutput)
 }
 
-// Backend server type  Example value: ens.
+// Backend server type  Example value: ens. Valid values: `ens`.
 func (o LoadBalancerBackendServerOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LoadBalancerBackendServer) *string { return v.Type }).(pulumi.StringPtrOutput)
 }
@@ -471,17 +471,17 @@ type SecurityGroupPermission struct {
 	// Destination IP address segment for outbound authorization
 	// Example value: 0.0.0.0/0
 	DestCidrIp *string `pulumi:"destCidrIp"`
-	// Authorized direction
+	// Authorized direction. Valid values: `ingress`, `egress`.
 	// Example value: ingress
 	Direction *string `pulumi:"direction"`
-	// IP protocol
+	// IP protocol. Valid values: `TCP`, `UDP`, `ICMP`, `ALL`.
 	// Example value: TCP
 	IpProtocol *string `pulumi:"ipProtocol"`
 	// The target IPv6 address segment.
 	Ipv6DestCidrIp *string `pulumi:"ipv6DestCidrIp"`
 	// The source IPv6 address segment.
 	Ipv6SourceCidrIp *string `pulumi:"ipv6SourceCidrIp"`
-	// Authorization Policy
+	// Authorization Policy. Valid values: `Accept`, `Drop`.
 	// Example value: Accept
 	Policy *string `pulumi:"policy"`
 	// Source end port range.
@@ -515,17 +515,17 @@ type SecurityGroupPermissionArgs struct {
 	// Destination IP address segment for outbound authorization
 	// Example value: 0.0.0.0/0
 	DestCidrIp pulumi.StringPtrInput `pulumi:"destCidrIp"`
-	// Authorized direction
+	// Authorized direction. Valid values: `ingress`, `egress`.
 	// Example value: ingress
 	Direction pulumi.StringPtrInput `pulumi:"direction"`
-	// IP protocol
+	// IP protocol. Valid values: `TCP`, `UDP`, `ICMP`, `ALL`.
 	// Example value: TCP
 	IpProtocol pulumi.StringPtrInput `pulumi:"ipProtocol"`
 	// The target IPv6 address segment.
 	Ipv6DestCidrIp pulumi.StringPtrInput `pulumi:"ipv6DestCidrIp"`
 	// The source IPv6 address segment.
 	Ipv6SourceCidrIp pulumi.StringPtrInput `pulumi:"ipv6SourceCidrIp"`
-	// Authorization Policy
+	// Authorization Policy. Valid values: `Accept`, `Drop`.
 	// Example value: Accept
 	Policy pulumi.StringPtrInput `pulumi:"policy"`
 	// Source end port range.
@@ -607,13 +607,13 @@ func (o SecurityGroupPermissionOutput) DestCidrIp() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SecurityGroupPermission) *string { return v.DestCidrIp }).(pulumi.StringPtrOutput)
 }
 
-// Authorized direction
+// Authorized direction. Valid values: `ingress`, `egress`.
 // Example value: ingress
 func (o SecurityGroupPermissionOutput) Direction() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SecurityGroupPermission) *string { return v.Direction }).(pulumi.StringPtrOutput)
 }
 
-// IP protocol
+// IP protocol. Valid values: `TCP`, `UDP`, `ICMP`, `ALL`.
 // Example value: TCP
 func (o SecurityGroupPermissionOutput) IpProtocol() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SecurityGroupPermission) *string { return v.IpProtocol }).(pulumi.StringPtrOutput)
@@ -629,7 +629,7 @@ func (o SecurityGroupPermissionOutput) Ipv6SourceCidrIp() pulumi.StringPtrOutput
 	return o.ApplyT(func(v SecurityGroupPermission) *string { return v.Ipv6SourceCidrIp }).(pulumi.StringPtrOutput)
 }
 
-// Authorization Policy
+// Authorization Policy. Valid values: `Accept`, `Drop`.
 // Example value: Accept
 func (o SecurityGroupPermissionOutput) Policy() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SecurityGroupPermission) *string { return v.Policy }).(pulumi.StringPtrOutput)
@@ -680,15 +680,15 @@ func (o SecurityGroupPermissionArrayOutput) Index(i pulumi.IntInput) SecurityGro
 type GetBucketLifecyclesRule struct {
 	// The name of the ENS bucket whose lifecycle rules are to be listed.
 	BucketName string `pulumi:"bucketName"`
-	// The number of days after the last update of the object before the lifecycle rule takes effect.
+	// (Int) The number of days after the last update of the object before the lifecycle rule takes effect.
 	ExpirationDays int `pulumi:"expirationDays"`
-	// The ID of the lifecycle rule, formatted as `<bucket_name>:<rule_id>`.
+	// (String) The ID of the lifecycle rule, formatted as `<bucket_name>:<rule_id>`.
 	Id string `pulumi:"id"`
-	// The prefix that the rule applies to.
+	// (String) The prefix that the rule applies to.
 	Prefix string `pulumi:"prefix"`
 	// A specific rule ID used to filter results to a single rule.
 	RuleId string `pulumi:"ruleId"`
-	// The rule status. Valid values: `Enabled`, `Disabled`.
+	// (String) The rule status. Valid values: `Enabled`, `Disabled`.
 	Status string `pulumi:"status"`
 }
 
@@ -706,15 +706,15 @@ type GetBucketLifecyclesRuleInput interface {
 type GetBucketLifecyclesRuleArgs struct {
 	// The name of the ENS bucket whose lifecycle rules are to be listed.
 	BucketName pulumi.StringInput `pulumi:"bucketName"`
-	// The number of days after the last update of the object before the lifecycle rule takes effect.
+	// (Int) The number of days after the last update of the object before the lifecycle rule takes effect.
 	ExpirationDays pulumi.IntInput `pulumi:"expirationDays"`
-	// The ID of the lifecycle rule, formatted as `<bucket_name>:<rule_id>`.
+	// (String) The ID of the lifecycle rule, formatted as `<bucket_name>:<rule_id>`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The prefix that the rule applies to.
+	// (String) The prefix that the rule applies to.
 	Prefix pulumi.StringInput `pulumi:"prefix"`
 	// A specific rule ID used to filter results to a single rule.
 	RuleId pulumi.StringInput `pulumi:"ruleId"`
-	// The rule status. Valid values: `Enabled`, `Disabled`.
+	// (String) The rule status. Valid values: `Enabled`, `Disabled`.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -774,17 +774,17 @@ func (o GetBucketLifecyclesRuleOutput) BucketName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBucketLifecyclesRule) string { return v.BucketName }).(pulumi.StringOutput)
 }
 
-// The number of days after the last update of the object before the lifecycle rule takes effect.
+// (Int) The number of days after the last update of the object before the lifecycle rule takes effect.
 func (o GetBucketLifecyclesRuleOutput) ExpirationDays() pulumi.IntOutput {
 	return o.ApplyT(func(v GetBucketLifecyclesRule) int { return v.ExpirationDays }).(pulumi.IntOutput)
 }
 
-// The ID of the lifecycle rule, formatted as `<bucket_name>:<rule_id>`.
+// (String) The ID of the lifecycle rule, formatted as `<bucket_name>:<rule_id>`.
 func (o GetBucketLifecyclesRuleOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBucketLifecyclesRule) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The prefix that the rule applies to.
+// (String) The prefix that the rule applies to.
 func (o GetBucketLifecyclesRuleOutput) Prefix() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBucketLifecyclesRule) string { return v.Prefix }).(pulumi.StringOutput)
 }
@@ -794,7 +794,7 @@ func (o GetBucketLifecyclesRuleOutput) RuleId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBucketLifecyclesRule) string { return v.RuleId }).(pulumi.StringOutput)
 }
 
-// The rule status. Valid values: `Enabled`, `Disabled`.
+// (String) The rule status. Valid values: `Enabled`, `Disabled`.
 func (o GetBucketLifecyclesRuleOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBucketLifecyclesRule) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -820,11 +820,11 @@ func (o GetBucketLifecyclesRuleArrayOutput) Index(i pulumi.IntInput) GetBucketLi
 }
 
 type GetKeyPairsPair struct {
-	// The creation time of the key pair. The date format is in accordance with ISO8601 notation and uses UTC time. The format is yyyy-MM-ddTHH:mm:ssZ.
+	// (String) The creation time of the key pair. The date format is in accordance with ISO8601 notation and uses UTC time. The format is yyyy-MM-ddTHH:mm:ssZ.
 	CreateTime string `pulumi:"createTime"`
-	// The ID of the Key Pair.
+	// (String) The ID of the Key Pair.
 	Id string `pulumi:"id"`
-	// Fingerprint of the key pair.
+	// (String) Fingerprint of the key pair.
 	KeyPairFingerPrint string `pulumi:"keyPairFingerPrint"`
 	// The name of the key pair.
 	KeyPairName string `pulumi:"keyPairName"`
@@ -844,11 +844,11 @@ type GetKeyPairsPairInput interface {
 }
 
 type GetKeyPairsPairArgs struct {
-	// The creation time of the key pair. The date format is in accordance with ISO8601 notation and uses UTC time. The format is yyyy-MM-ddTHH:mm:ssZ.
+	// (String) The creation time of the key pair. The date format is in accordance with ISO8601 notation and uses UTC time. The format is yyyy-MM-ddTHH:mm:ssZ.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The ID of the Key Pair.
+	// (String) The ID of the Key Pair.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Fingerprint of the key pair.
+	// (String) Fingerprint of the key pair.
 	KeyPairFingerPrint pulumi.StringInput `pulumi:"keyPairFingerPrint"`
 	// The name of the key pair.
 	KeyPairName pulumi.StringInput `pulumi:"keyPairName"`
@@ -907,17 +907,17 @@ func (o GetKeyPairsPairOutput) ToGetKeyPairsPairOutputWithContext(ctx context.Co
 	return o
 }
 
-// The creation time of the key pair. The date format is in accordance with ISO8601 notation and uses UTC time. The format is yyyy-MM-ddTHH:mm:ssZ.
+// (String) The creation time of the key pair. The date format is in accordance with ISO8601 notation and uses UTC time. The format is yyyy-MM-ddTHH:mm:ssZ.
 func (o GetKeyPairsPairOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeyPairsPair) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The ID of the Key Pair.
+// (String) The ID of the Key Pair.
 func (o GetKeyPairsPairOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeyPairsPair) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Fingerprint of the key pair.
+// (String) Fingerprint of the key pair.
 func (o GetKeyPairsPairOutput) KeyPairFingerPrint() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeyPairsPair) string { return v.KeyPairFingerPrint }).(pulumi.StringOutput)
 }
@@ -953,39 +953,39 @@ func (o GetKeyPairsPairArrayOutput) Index(i pulumi.IntInput) GetKeyPairsPairOutp
 }
 
 type GetLoadBalancerUdpListenersListener struct {
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The port used by the backend server of the load balancer instance.
+	// (Int) The port used by the backend server of the load balancer instance.
 	BackendServerPort int `pulumi:"backendServerPort"`
-	// The description of the listener.
+	// (String) The description of the listener.
 	Description string `pulumi:"description"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. Whether EIP transparent transmission is enabled.
+	// (String) Whether EIP transparent transmission is enabled.
 	EipTransmit string `pulumi:"eipTransmit"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The timeout period of the connection. Unit: seconds.
+	// (Int) The timeout period of the connection. Unit: seconds.
 	EstablishedTimeout int `pulumi:"establishedTimeout"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The port used for health checks.
+	// (Int) The port used for health checks.
 	HealthCheckConnectPort int `pulumi:"healthCheckConnectPort"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The amount of time to wait for a response from the health check. Unit: seconds.
+	// (Int) The amount of time to wait for a response from the health check. Unit: seconds.
 	HealthCheckConnectTimeout int `pulumi:"healthCheckConnectTimeout"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The expected response string for the UDP listener health check.
+	// (String) The expected response string for the UDP listener health check.
 	HealthCheckExp string `pulumi:"healthCheckExp"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The interval between two consecutive health checks. Unit: seconds.
+	// (Int) The interval between two consecutive health checks. Unit: seconds.
 	HealthCheckInterval int `pulumi:"healthCheckInterval"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The request string for the UDP listener health check.
+	// (String) The request string for the UDP listener health check.
 	HealthCheckReq string `pulumi:"healthCheckReq"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The number of consecutive successful health checks that must occur before a backend server is declared healthy.
+	// (Int) The number of consecutive successful health checks that must occur before a backend server is declared healthy.
 	HealthyThreshold int `pulumi:"healthyThreshold"`
-	// The ID of the listener. The value is formulated as `<load_balancer_id>:<listener_port>`.
+	// (String) The ID of the listener. The value is formulated as `<load_balancer_id>:<listener_port>`.
 	Id string `pulumi:"id"`
-	// The frontend port used by the load balancer instance.
+	// (Int) The frontend port used by the load balancer instance.
 	ListenerPort int `pulumi:"listenerPort"`
 	// The ID of the load balancer instance.
 	LoadBalancerId string `pulumi:"loadBalancerId"`
-	// The protocol of the listener. The value is `udp`.
+	// (String) The protocol of the listener. The value is `udp`.
 	Protocol string `pulumi:"protocol"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The scheduling algorithm.
+	// (String) The scheduling algorithm.
 	Scheduler string `pulumi:"scheduler"`
-	// The status of the listener.
+	// (String) The status of the listener.
 	Status string `pulumi:"status"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The number of consecutive failed health checks that must occur before a backend server is declared unhealthy.
+	// (Int) The number of consecutive failed health checks that must occur before a backend server is declared unhealthy.
 	UnhealthyThreshold int `pulumi:"unhealthyThreshold"`
 }
 
@@ -1001,39 +1001,39 @@ type GetLoadBalancerUdpListenersListenerInput interface {
 }
 
 type GetLoadBalancerUdpListenersListenerArgs struct {
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The port used by the backend server of the load balancer instance.
+	// (Int) The port used by the backend server of the load balancer instance.
 	BackendServerPort pulumi.IntInput `pulumi:"backendServerPort"`
-	// The description of the listener.
+	// (String) The description of the listener.
 	Description pulumi.StringInput `pulumi:"description"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. Whether EIP transparent transmission is enabled.
+	// (String) Whether EIP transparent transmission is enabled.
 	EipTransmit pulumi.StringInput `pulumi:"eipTransmit"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The timeout period of the connection. Unit: seconds.
+	// (Int) The timeout period of the connection. Unit: seconds.
 	EstablishedTimeout pulumi.IntInput `pulumi:"establishedTimeout"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The port used for health checks.
+	// (Int) The port used for health checks.
 	HealthCheckConnectPort pulumi.IntInput `pulumi:"healthCheckConnectPort"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The amount of time to wait for a response from the health check. Unit: seconds.
+	// (Int) The amount of time to wait for a response from the health check. Unit: seconds.
 	HealthCheckConnectTimeout pulumi.IntInput `pulumi:"healthCheckConnectTimeout"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The expected response string for the UDP listener health check.
+	// (String) The expected response string for the UDP listener health check.
 	HealthCheckExp pulumi.StringInput `pulumi:"healthCheckExp"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The interval between two consecutive health checks. Unit: seconds.
+	// (Int) The interval between two consecutive health checks. Unit: seconds.
 	HealthCheckInterval pulumi.IntInput `pulumi:"healthCheckInterval"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The request string for the UDP listener health check.
+	// (String) The request string for the UDP listener health check.
 	HealthCheckReq pulumi.StringInput `pulumi:"healthCheckReq"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The number of consecutive successful health checks that must occur before a backend server is declared healthy.
+	// (Int) The number of consecutive successful health checks that must occur before a backend server is declared healthy.
 	HealthyThreshold pulumi.IntInput `pulumi:"healthyThreshold"`
-	// The ID of the listener. The value is formulated as `<load_balancer_id>:<listener_port>`.
+	// (String) The ID of the listener. The value is formulated as `<load_balancer_id>:<listener_port>`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The frontend port used by the load balancer instance.
+	// (Int) The frontend port used by the load balancer instance.
 	ListenerPort pulumi.IntInput `pulumi:"listenerPort"`
 	// The ID of the load balancer instance.
 	LoadBalancerId pulumi.StringInput `pulumi:"loadBalancerId"`
-	// The protocol of the listener. The value is `udp`.
+	// (String) The protocol of the listener. The value is `udp`.
 	Protocol pulumi.StringInput `pulumi:"protocol"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The scheduling algorithm.
+	// (String) The scheduling algorithm.
 	Scheduler pulumi.StringInput `pulumi:"scheduler"`
-	// The status of the listener.
+	// (String) The status of the listener.
 	Status pulumi.StringInput `pulumi:"status"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The number of consecutive failed health checks that must occur before a backend server is declared unhealthy.
+	// (Int) The number of consecutive failed health checks that must occur before a backend server is declared unhealthy.
 	UnhealthyThreshold pulumi.IntInput `pulumi:"unhealthyThreshold"`
 }
 
@@ -1088,62 +1088,62 @@ func (o GetLoadBalancerUdpListenersListenerOutput) ToGetLoadBalancerUdpListeners
 	return o
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The port used by the backend server of the load balancer instance.
+// (Int) The port used by the backend server of the load balancer instance.
 func (o GetLoadBalancerUdpListenersListenerOutput) BackendServerPort() pulumi.IntOutput {
 	return o.ApplyT(func(v GetLoadBalancerUdpListenersListener) int { return v.BackendServerPort }).(pulumi.IntOutput)
 }
 
-// The description of the listener.
+// (String) The description of the listener.
 func (o GetLoadBalancerUdpListenersListenerOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancerUdpListenersListener) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. Whether EIP transparent transmission is enabled.
+// (String) Whether EIP transparent transmission is enabled.
 func (o GetLoadBalancerUdpListenersListenerOutput) EipTransmit() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancerUdpListenersListener) string { return v.EipTransmit }).(pulumi.StringOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The timeout period of the connection. Unit: seconds.
+// (Int) The timeout period of the connection. Unit: seconds.
 func (o GetLoadBalancerUdpListenersListenerOutput) EstablishedTimeout() pulumi.IntOutput {
 	return o.ApplyT(func(v GetLoadBalancerUdpListenersListener) int { return v.EstablishedTimeout }).(pulumi.IntOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The port used for health checks.
+// (Int) The port used for health checks.
 func (o GetLoadBalancerUdpListenersListenerOutput) HealthCheckConnectPort() pulumi.IntOutput {
 	return o.ApplyT(func(v GetLoadBalancerUdpListenersListener) int { return v.HealthCheckConnectPort }).(pulumi.IntOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The amount of time to wait for a response from the health check. Unit: seconds.
+// (Int) The amount of time to wait for a response from the health check. Unit: seconds.
 func (o GetLoadBalancerUdpListenersListenerOutput) HealthCheckConnectTimeout() pulumi.IntOutput {
 	return o.ApplyT(func(v GetLoadBalancerUdpListenersListener) int { return v.HealthCheckConnectTimeout }).(pulumi.IntOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The expected response string for the UDP listener health check.
+// (String) The expected response string for the UDP listener health check.
 func (o GetLoadBalancerUdpListenersListenerOutput) HealthCheckExp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancerUdpListenersListener) string { return v.HealthCheckExp }).(pulumi.StringOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The interval between two consecutive health checks. Unit: seconds.
+// (Int) The interval between two consecutive health checks. Unit: seconds.
 func (o GetLoadBalancerUdpListenersListenerOutput) HealthCheckInterval() pulumi.IntOutput {
 	return o.ApplyT(func(v GetLoadBalancerUdpListenersListener) int { return v.HealthCheckInterval }).(pulumi.IntOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The request string for the UDP listener health check.
+// (String) The request string for the UDP listener health check.
 func (o GetLoadBalancerUdpListenersListenerOutput) HealthCheckReq() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancerUdpListenersListener) string { return v.HealthCheckReq }).(pulumi.StringOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The number of consecutive successful health checks that must occur before a backend server is declared healthy.
+// (Int) The number of consecutive successful health checks that must occur before a backend server is declared healthy.
 func (o GetLoadBalancerUdpListenersListenerOutput) HealthyThreshold() pulumi.IntOutput {
 	return o.ApplyT(func(v GetLoadBalancerUdpListenersListener) int { return v.HealthyThreshold }).(pulumi.IntOutput)
 }
 
-// The ID of the listener. The value is formulated as `<load_balancer_id>:<listener_port>`.
+// (String) The ID of the listener. The value is formulated as `<load_balancer_id>:<listener_port>`.
 func (o GetLoadBalancerUdpListenersListenerOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancerUdpListenersListener) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The frontend port used by the load balancer instance.
+// (Int) The frontend port used by the load balancer instance.
 func (o GetLoadBalancerUdpListenersListenerOutput) ListenerPort() pulumi.IntOutput {
 	return o.ApplyT(func(v GetLoadBalancerUdpListenersListener) int { return v.ListenerPort }).(pulumi.IntOutput)
 }
@@ -1153,22 +1153,22 @@ func (o GetLoadBalancerUdpListenersListenerOutput) LoadBalancerId() pulumi.Strin
 	return o.ApplyT(func(v GetLoadBalancerUdpListenersListener) string { return v.LoadBalancerId }).(pulumi.StringOutput)
 }
 
-// The protocol of the listener. The value is `udp`.
+// (String) The protocol of the listener. The value is `udp`.
 func (o GetLoadBalancerUdpListenersListenerOutput) Protocol() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancerUdpListenersListener) string { return v.Protocol }).(pulumi.StringOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The scheduling algorithm.
+// (String) The scheduling algorithm.
 func (o GetLoadBalancerUdpListenersListenerOutput) Scheduler() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancerUdpListenersListener) string { return v.Scheduler }).(pulumi.StringOutput)
 }
 
-// The status of the listener.
+// (String) The status of the listener.
 func (o GetLoadBalancerUdpListenersListenerOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancerUdpListenersListener) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The number of consecutive failed health checks that must occur before a backend server is declared unhealthy.
+// (Int) The number of consecutive failed health checks that must occur before a backend server is declared unhealthy.
 func (o GetLoadBalancerUdpListenersListenerOutput) UnhealthyThreshold() pulumi.IntOutput {
 	return o.ApplyT(func(v GetLoadBalancerUdpListenersListener) int { return v.UnhealthyThreshold }).(pulumi.IntOutput)
 }
@@ -1194,15 +1194,17 @@ func (o GetLoadBalancerUdpListenersListenerArrayOutput) Index(i pulumi.IntInput)
 }
 
 type GetNetworkRouteTablesTable struct {
-	// The binding type of the routing table. Value: `VSwitch`, `Gateway`.
+	// The binding type of the routing table. Supported values:
+	// - `VSwitch`: VSwitch.
+	// - `Gateway`: Gateway.
 	AssociateType string `pulumi:"associateType"`
-	// The creation time of the routing table.
+	// (String) The creation time of the routing table.
 	CreateTime string `pulumi:"createTime"`
-	// The description of the routing table.
+	// (String) The description of the routing table.
 	Description string `pulumi:"description"`
-	// The ID of the routing table. Same as `routeTableId`.
+	// (String) The ID of the routing table. Same as `routeTableId`.
 	Id string `pulumi:"id"`
-	// Whether it is the default gateway route table.
+	// (Bool) Whether it is the default gateway route table.
 	IsDefaultGatewayRouteTable bool `pulumi:"isDefaultGatewayRouteTable"`
 	// The network ID.
 	NetworkId string `pulumi:"networkId"`
@@ -1210,9 +1212,11 @@ type GetNetworkRouteTablesTable struct {
 	RouteTableId string `pulumi:"routeTableId"`
 	// The name of the routing table.
 	RouteTableName string `pulumi:"routeTableName"`
-	// The type of the routing table. Value: `Custom`, `System`.
+	// The type of the routing table. Supported values:
+	// - `Custom`: Custom.
+	// - `System`: System.
 	RouteTableType string `pulumi:"routeTableType"`
-	// The status of the routing table.
+	// (String) The status of the routing table.
 	Status string `pulumi:"status"`
 }
 
@@ -1228,15 +1232,17 @@ type GetNetworkRouteTablesTableInput interface {
 }
 
 type GetNetworkRouteTablesTableArgs struct {
-	// The binding type of the routing table. Value: `VSwitch`, `Gateway`.
+	// The binding type of the routing table. Supported values:
+	// - `VSwitch`: VSwitch.
+	// - `Gateway`: Gateway.
 	AssociateType pulumi.StringInput `pulumi:"associateType"`
-	// The creation time of the routing table.
+	// (String) The creation time of the routing table.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The description of the routing table.
+	// (String) The description of the routing table.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the routing table. Same as `routeTableId`.
+	// (String) The ID of the routing table. Same as `routeTableId`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Whether it is the default gateway route table.
+	// (Bool) Whether it is the default gateway route table.
 	IsDefaultGatewayRouteTable pulumi.BoolInput `pulumi:"isDefaultGatewayRouteTable"`
 	// The network ID.
 	NetworkId pulumi.StringInput `pulumi:"networkId"`
@@ -1244,9 +1250,11 @@ type GetNetworkRouteTablesTableArgs struct {
 	RouteTableId pulumi.StringInput `pulumi:"routeTableId"`
 	// The name of the routing table.
 	RouteTableName pulumi.StringInput `pulumi:"routeTableName"`
-	// The type of the routing table. Value: `Custom`, `System`.
+	// The type of the routing table. Supported values:
+	// - `Custom`: Custom.
+	// - `System`: System.
 	RouteTableType pulumi.StringInput `pulumi:"routeTableType"`
-	// The status of the routing table.
+	// (String) The status of the routing table.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -1301,27 +1309,29 @@ func (o GetNetworkRouteTablesTableOutput) ToGetNetworkRouteTablesTableOutputWith
 	return o
 }
 
-// The binding type of the routing table. Value: `VSwitch`, `Gateway`.
+// The binding type of the routing table. Supported values:
+// - `VSwitch`: VSwitch.
+// - `Gateway`: Gateway.
 func (o GetNetworkRouteTablesTableOutput) AssociateType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkRouteTablesTable) string { return v.AssociateType }).(pulumi.StringOutput)
 }
 
-// The creation time of the routing table.
+// (String) The creation time of the routing table.
 func (o GetNetworkRouteTablesTableOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkRouteTablesTable) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The description of the routing table.
+// (String) The description of the routing table.
 func (o GetNetworkRouteTablesTableOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkRouteTablesTable) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the routing table. Same as `routeTableId`.
+// (String) The ID of the routing table. Same as `routeTableId`.
 func (o GetNetworkRouteTablesTableOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkRouteTablesTable) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Whether it is the default gateway route table.
+// (Bool) Whether it is the default gateway route table.
 func (o GetNetworkRouteTablesTableOutput) IsDefaultGatewayRouteTable() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetNetworkRouteTablesTable) bool { return v.IsDefaultGatewayRouteTable }).(pulumi.BoolOutput)
 }
@@ -1341,12 +1351,14 @@ func (o GetNetworkRouteTablesTableOutput) RouteTableName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkRouteTablesTable) string { return v.RouteTableName }).(pulumi.StringOutput)
 }
 
-// The type of the routing table. Value: `Custom`, `System`.
+// The type of the routing table. Supported values:
+// - `Custom`: Custom.
+// - `System`: System.
 func (o GetNetworkRouteTablesTableOutput) RouteTableType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkRouteTablesTable) string { return v.RouteTableType }).(pulumi.StringOutput)
 }
 
-// The status of the routing table.
+// (String) The status of the routing table.
 func (o GetNetworkRouteTablesTableOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkRouteTablesTable) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -1372,13 +1384,13 @@ func (o GetNetworkRouteTablesTableArrayOutput) Index(i pulumi.IntInput) GetNetwo
 }
 
 type GetSecurityGroupsGroup struct {
-	// Creation time of the security group, UTC time.
+	// (String) Creation time of the security group, UTC time.
 	CreateTime string `pulumi:"createTime"`
-	// Rule description information.
+	// (String) Rule description information.
 	Description string `pulumi:"description"`
-	// The ID of the Security Group.
+	// (String) The ID of the Security Group.
 	Id string `pulumi:"id"`
-	// Number of instances associated with a security group.
+	// (Int) Number of instances associated with a security group.
 	InstanceCount int `pulumi:"instanceCount"`
 	// A collection of rules for a security group instance.
 	Permissions []GetSecurityGroupsGroupPermission `pulumi:"permissions"`
@@ -1400,13 +1412,13 @@ type GetSecurityGroupsGroupInput interface {
 }
 
 type GetSecurityGroupsGroupArgs struct {
-	// Creation time of the security group, UTC time.
+	// (String) Creation time of the security group, UTC time.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// Rule description information.
+	// (String) Rule description information.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the Security Group.
+	// (String) The ID of the Security Group.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Number of instances associated with a security group.
+	// (Int) Number of instances associated with a security group.
 	InstanceCount pulumi.IntInput `pulumi:"instanceCount"`
 	// A collection of rules for a security group instance.
 	Permissions GetSecurityGroupsGroupPermissionArrayInput `pulumi:"permissions"`
@@ -1467,22 +1479,22 @@ func (o GetSecurityGroupsGroupOutput) ToGetSecurityGroupsGroupOutputWithContext(
 	return o
 }
 
-// Creation time of the security group, UTC time.
+// (String) Creation time of the security group, UTC time.
 func (o GetSecurityGroupsGroupOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecurityGroupsGroup) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// Rule description information.
+// (String) Rule description information.
 func (o GetSecurityGroupsGroupOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecurityGroupsGroup) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the Security Group.
+// (String) The ID of the Security Group.
 func (o GetSecurityGroupsGroupOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecurityGroupsGroup) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Number of instances associated with a security group.
+// (Int) Number of instances associated with a security group.
 func (o GetSecurityGroupsGroupOutput) InstanceCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetSecurityGroupsGroup) int { return v.InstanceCount }).(pulumi.IntOutput)
 }
@@ -1523,29 +1535,29 @@ func (o GetSecurityGroupsGroupArrayOutput) Index(i pulumi.IntInput) GetSecurityG
 }
 
 type GetSecurityGroupsGroupPermission struct {
-	// Creation time, UTC time.
+	// (String) Creation time, UTC time.
 	CreationTime string `pulumi:"creationTime"`
-	// Rule description information.
+	// (String) Rule description information.
 	Description string `pulumi:"description"`
-	// Destination IP address segment for outbound authorization.
+	// (String) Destination IP address segment for outbound authorization.
 	DestCidrIp string `pulumi:"destCidrIp"`
-	// Authorized direction.
+	// (String) Authorized direction.
 	Direction string `pulumi:"direction"`
-	// IP protocol.
+	// (String) IP protocol.
 	IpProtocol string `pulumi:"ipProtocol"`
-	// The target IPv6 address segment.
+	// (String) The target IPv6 address segment.
 	Ipv6DestCidrIp string `pulumi:"ipv6DestCidrIp"`
-	// The source IPv6 address segment.
+	// (String) The source IPv6 address segment.
 	Ipv6SourceCidrIp string `pulumi:"ipv6SourceCidrIp"`
-	// Authorization Policy.
+	// (String) Authorization Policy.
 	Policy string `pulumi:"policy"`
-	// Source end port range.
+	// (String) Source end port range.
 	PortRange string `pulumi:"portRange"`
-	// Rule Priority.
+	// (Int) Rule Priority.
 	Priority int `pulumi:"priority"`
-	// Source IP address segment, used for inbound authorization.
+	// (String) Source IP address segment, used for inbound authorization.
 	SourceCidrIp string `pulumi:"sourceCidrIp"`
-	// The port range of the source security group.
+	// (String) The port range of the source security group.
 	SourcePortRange string `pulumi:"sourcePortRange"`
 }
 
@@ -1561,29 +1573,29 @@ type GetSecurityGroupsGroupPermissionInput interface {
 }
 
 type GetSecurityGroupsGroupPermissionArgs struct {
-	// Creation time, UTC time.
+	// (String) Creation time, UTC time.
 	CreationTime pulumi.StringInput `pulumi:"creationTime"`
-	// Rule description information.
+	// (String) Rule description information.
 	Description pulumi.StringInput `pulumi:"description"`
-	// Destination IP address segment for outbound authorization.
+	// (String) Destination IP address segment for outbound authorization.
 	DestCidrIp pulumi.StringInput `pulumi:"destCidrIp"`
-	// Authorized direction.
+	// (String) Authorized direction.
 	Direction pulumi.StringInput `pulumi:"direction"`
-	// IP protocol.
+	// (String) IP protocol.
 	IpProtocol pulumi.StringInput `pulumi:"ipProtocol"`
-	// The target IPv6 address segment.
+	// (String) The target IPv6 address segment.
 	Ipv6DestCidrIp pulumi.StringInput `pulumi:"ipv6DestCidrIp"`
-	// The source IPv6 address segment.
+	// (String) The source IPv6 address segment.
 	Ipv6SourceCidrIp pulumi.StringInput `pulumi:"ipv6SourceCidrIp"`
-	// Authorization Policy.
+	// (String) Authorization Policy.
 	Policy pulumi.StringInput `pulumi:"policy"`
-	// Source end port range.
+	// (String) Source end port range.
 	PortRange pulumi.StringInput `pulumi:"portRange"`
-	// Rule Priority.
+	// (Int) Rule Priority.
 	Priority pulumi.IntInput `pulumi:"priority"`
-	// Source IP address segment, used for inbound authorization.
+	// (String) Source IP address segment, used for inbound authorization.
 	SourceCidrIp pulumi.StringInput `pulumi:"sourceCidrIp"`
-	// The port range of the source security group.
+	// (String) The port range of the source security group.
 	SourcePortRange pulumi.StringInput `pulumi:"sourcePortRange"`
 }
 
@@ -1638,62 +1650,62 @@ func (o GetSecurityGroupsGroupPermissionOutput) ToGetSecurityGroupsGroupPermissi
 	return o
 }
 
-// Creation time, UTC time.
+// (String) Creation time, UTC time.
 func (o GetSecurityGroupsGroupPermissionOutput) CreationTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecurityGroupsGroupPermission) string { return v.CreationTime }).(pulumi.StringOutput)
 }
 
-// Rule description information.
+// (String) Rule description information.
 func (o GetSecurityGroupsGroupPermissionOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecurityGroupsGroupPermission) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// Destination IP address segment for outbound authorization.
+// (String) Destination IP address segment for outbound authorization.
 func (o GetSecurityGroupsGroupPermissionOutput) DestCidrIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecurityGroupsGroupPermission) string { return v.DestCidrIp }).(pulumi.StringOutput)
 }
 
-// Authorized direction.
+// (String) Authorized direction.
 func (o GetSecurityGroupsGroupPermissionOutput) Direction() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecurityGroupsGroupPermission) string { return v.Direction }).(pulumi.StringOutput)
 }
 
-// IP protocol.
+// (String) IP protocol.
 func (o GetSecurityGroupsGroupPermissionOutput) IpProtocol() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecurityGroupsGroupPermission) string { return v.IpProtocol }).(pulumi.StringOutput)
 }
 
-// The target IPv6 address segment.
+// (String) The target IPv6 address segment.
 func (o GetSecurityGroupsGroupPermissionOutput) Ipv6DestCidrIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecurityGroupsGroupPermission) string { return v.Ipv6DestCidrIp }).(pulumi.StringOutput)
 }
 
-// The source IPv6 address segment.
+// (String) The source IPv6 address segment.
 func (o GetSecurityGroupsGroupPermissionOutput) Ipv6SourceCidrIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecurityGroupsGroupPermission) string { return v.Ipv6SourceCidrIp }).(pulumi.StringOutput)
 }
 
-// Authorization Policy.
+// (String) Authorization Policy.
 func (o GetSecurityGroupsGroupPermissionOutput) Policy() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecurityGroupsGroupPermission) string { return v.Policy }).(pulumi.StringOutput)
 }
 
-// Source end port range.
+// (String) Source end port range.
 func (o GetSecurityGroupsGroupPermissionOutput) PortRange() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecurityGroupsGroupPermission) string { return v.PortRange }).(pulumi.StringOutput)
 }
 
-// Rule Priority.
+// (Int) Rule Priority.
 func (o GetSecurityGroupsGroupPermissionOutput) Priority() pulumi.IntOutput {
 	return o.ApplyT(func(v GetSecurityGroupsGroupPermission) int { return v.Priority }).(pulumi.IntOutput)
 }
 
-// Source IP address segment, used for inbound authorization.
+// (String) Source IP address segment, used for inbound authorization.
 func (o GetSecurityGroupsGroupPermissionOutput) SourceCidrIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecurityGroupsGroupPermission) string { return v.SourceCidrIp }).(pulumi.StringOutput)
 }
 
-// The port range of the source security group.
+// (String) The port range of the source security group.
 func (o GetSecurityGroupsGroupPermissionOutput) SourcePortRange() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecurityGroupsGroupPermission) string { return v.SourcePortRange }).(pulumi.StringOutput)
 }

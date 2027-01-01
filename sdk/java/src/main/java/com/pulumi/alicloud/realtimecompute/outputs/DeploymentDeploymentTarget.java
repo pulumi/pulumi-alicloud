@@ -11,7 +11,7 @@ import java.util.Objects;
 @CustomType
 public final class DeploymentDeploymentTarget {
     /**
-     * @return Deployment mode, valid values: PER_JOB or SESSION
+     * @return Deployment mode, valid values: `PER_JOB` or `SESSION`
      * 
      */
     private String mode;
@@ -23,7 +23,7 @@ public final class DeploymentDeploymentTarget {
 
     private DeploymentDeploymentTarget() {}
     /**
-     * @return Deployment mode, valid values: PER_JOB or SESSION
+     * @return Deployment mode, valid values: `PER_JOB` or `SESSION`
      * 
      */
     public String mode() {

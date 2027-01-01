@@ -14,9 +14,9 @@ import (
 // Provides a Alicloud Function Compute Service resource. The resource is the base of launching Function and Trigger configuration.
 // For information about Service and how to use it, see [What is Function Compute](https://www.alibabacloud.com/help/en/fc/developer-reference/api-fc-open-2021-04-06-createservice).
 //
-// > **NOTE:** The resource requires a provider field 'account_id'. See account_id.
+// > **NOTE:** The resource requires a provider field `accountId`. See the provider configuration.
 //
-// > **NOTE:** If you happen the error "Argument 'internetAccess' is not supported", you need to log on web console and click button "Apply VPC Function"
+// > **NOTE:** If you happen the error "Argument `internetAccess` is not supported", you need to log on web console and click button "Apply VPC Function"
 // which is in the upper of [Function Service Web Console](https://fc.console.aliyun.com/) page.
 //
 // > **NOTE:** Currently not all regions support Function Compute Service.
@@ -43,11 +43,13 @@ type Service struct {
 
 	// The Function Compute Service description.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// Whether to allow the Service to access Internet. Default to "true".
+	// Whether to allow the Service to access Internet. Default to `true`.
 	InternetAccess pulumi.BoolPtrOutput `pulumi:"internetAccess"`
-	// The date this resource was last modified.
+	// (String) The date this resource was last modified.
 	LastModified pulumi.StringOutput `pulumi:"lastModified"`
-	// Provide this to store your Function Compute Service logs. Fields documented below. See [Create a Service](https://www.alibabacloud.com/help/doc-detail/51924.htm). `logConfig` requires the following: (**NOTE:** If both `project` and `logstore` are empty, logConfig is considered to be empty or unset.). See `logConfig` below.
+	// Provide this to store your Function Compute Service logs. Fields documented below. See [Create a Service](https://www.alibabacloud.com/help/doc-detail/51924.htm). `logConfig` requires the following: (
+	//
+	// > **NOTE:** If both `project` and `logstore` are empty, logConfig is considered to be empty or unset.). See `logConfig` below.
 	LogConfig ServiceLogConfigPtrOutput `pulumi:"logConfig"`
 	// The Function Compute Service name. It is the only in one Alicloud account and is conflict with `namePrefix`.
 	Name pulumi.StringOutput `pulumi:"name"`
@@ -59,15 +61,19 @@ type Service struct {
 	Publish pulumi.BoolPtrOutput `pulumi:"publish"`
 	// RAM role arn attached to the Function Compute Service. This governs both who / what can invoke your Function, as well as what resources our Function has access to. See [User Permissions](https://www.alibabacloud.com/help/doc-detail/52885.htm) for more details.
 	Role pulumi.StringPtrOutput `pulumi:"role"`
-	// The Function Compute Service ID.
+	// (String) The Function Compute Service ID.
 	ServiceId pulumi.StringOutput `pulumi:"serviceId"`
 	// Map for tagging resources.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
-	// Provide this to allow your Function Compute to report tracing information. Fields documented below. See [Function Compute Tracing Config](https://help.aliyun.com/document_detail/189805.html). `tracingConfig` requires the following: (**NOTE:** If both `type` and `params` are empty, tracingConfig is considered to be empty or unset.). See `tracingConfig` below.
+	// Provide this to allow your Function Compute to report tracing information. Fields documented below. See [Function Compute Tracing Config](https://help.aliyun.com/document_detail/189805.html). `tracingConfig` requires the following: (
+	//
+	// > **NOTE:** If both `type` and `params` are empty, tracingConfig is considered to be empty or unset.). See `tracingConfig` below.
 	TracingConfig ServiceTracingConfigPtrOutput `pulumi:"tracingConfig"`
-	// The latest published version of your Function Compute Service.
+	// (String) The latest published version of your Function Compute Service.
 	Version pulumi.StringOutput `pulumi:"version"`
-	// Provide this to allow your Function Compute Service to access your VPC. Fields documented below. See [Function Compute Service in VPC](https://www.alibabacloud.com/help/faq-detail/72959.htm). `vpcConfig` requires the following: (**NOTE:** If both `vswitchIds` and `securityGroupId` are empty, vpcConfig is considered to be empty or unset.). See `vpcConfig` below.
+	// Provide this to allow your Function Compute Service to access your VPC. Fields documented below. See [Function Compute Service in VPC](https://www.alibabacloud.com/help/faq-detail/72959.htm). `vpcConfig` requires the following: (
+	//
+	// > **NOTE:** If both `vswitchIds` and `securityGroupId` are empty, vpcConfig is considered to be empty or unset.). See `vpcConfig` below.
 	VpcConfig ServiceVpcConfigPtrOutput `pulumi:"vpcConfig"`
 }
 
@@ -103,11 +109,13 @@ func GetService(ctx *pulumi.Context,
 type serviceState struct {
 	// The Function Compute Service description.
 	Description *string `pulumi:"description"`
-	// Whether to allow the Service to access Internet. Default to "true".
+	// Whether to allow the Service to access Internet. Default to `true`.
 	InternetAccess *bool `pulumi:"internetAccess"`
-	// The date this resource was last modified.
+	// (String) The date this resource was last modified.
 	LastModified *string `pulumi:"lastModified"`
-	// Provide this to store your Function Compute Service logs. Fields documented below. See [Create a Service](https://www.alibabacloud.com/help/doc-detail/51924.htm). `logConfig` requires the following: (**NOTE:** If both `project` and `logstore` are empty, logConfig is considered to be empty or unset.). See `logConfig` below.
+	// Provide this to store your Function Compute Service logs. Fields documented below. See [Create a Service](https://www.alibabacloud.com/help/doc-detail/51924.htm). `logConfig` requires the following: (
+	//
+	// > **NOTE:** If both `project` and `logstore` are empty, logConfig is considered to be empty or unset.). See `logConfig` below.
 	LogConfig *ServiceLogConfig `pulumi:"logConfig"`
 	// The Function Compute Service name. It is the only in one Alicloud account and is conflict with `namePrefix`.
 	Name *string `pulumi:"name"`
@@ -119,26 +127,32 @@ type serviceState struct {
 	Publish *bool `pulumi:"publish"`
 	// RAM role arn attached to the Function Compute Service. This governs both who / what can invoke your Function, as well as what resources our Function has access to. See [User Permissions](https://www.alibabacloud.com/help/doc-detail/52885.htm) for more details.
 	Role *string `pulumi:"role"`
-	// The Function Compute Service ID.
+	// (String) The Function Compute Service ID.
 	ServiceId *string `pulumi:"serviceId"`
 	// Map for tagging resources.
 	Tags map[string]string `pulumi:"tags"`
-	// Provide this to allow your Function Compute to report tracing information. Fields documented below. See [Function Compute Tracing Config](https://help.aliyun.com/document_detail/189805.html). `tracingConfig` requires the following: (**NOTE:** If both `type` and `params` are empty, tracingConfig is considered to be empty or unset.). See `tracingConfig` below.
+	// Provide this to allow your Function Compute to report tracing information. Fields documented below. See [Function Compute Tracing Config](https://help.aliyun.com/document_detail/189805.html). `tracingConfig` requires the following: (
+	//
+	// > **NOTE:** If both `type` and `params` are empty, tracingConfig is considered to be empty or unset.). See `tracingConfig` below.
 	TracingConfig *ServiceTracingConfig `pulumi:"tracingConfig"`
-	// The latest published version of your Function Compute Service.
+	// (String) The latest published version of your Function Compute Service.
 	Version *string `pulumi:"version"`
-	// Provide this to allow your Function Compute Service to access your VPC. Fields documented below. See [Function Compute Service in VPC](https://www.alibabacloud.com/help/faq-detail/72959.htm). `vpcConfig` requires the following: (**NOTE:** If both `vswitchIds` and `securityGroupId` are empty, vpcConfig is considered to be empty or unset.). See `vpcConfig` below.
+	// Provide this to allow your Function Compute Service to access your VPC. Fields documented below. See [Function Compute Service in VPC](https://www.alibabacloud.com/help/faq-detail/72959.htm). `vpcConfig` requires the following: (
+	//
+	// > **NOTE:** If both `vswitchIds` and `securityGroupId` are empty, vpcConfig is considered to be empty or unset.). See `vpcConfig` below.
 	VpcConfig *ServiceVpcConfig `pulumi:"vpcConfig"`
 }
 
 type ServiceState struct {
 	// The Function Compute Service description.
 	Description pulumi.StringPtrInput
-	// Whether to allow the Service to access Internet. Default to "true".
+	// Whether to allow the Service to access Internet. Default to `true`.
 	InternetAccess pulumi.BoolPtrInput
-	// The date this resource was last modified.
+	// (String) The date this resource was last modified.
 	LastModified pulumi.StringPtrInput
-	// Provide this to store your Function Compute Service logs. Fields documented below. See [Create a Service](https://www.alibabacloud.com/help/doc-detail/51924.htm). `logConfig` requires the following: (**NOTE:** If both `project` and `logstore` are empty, logConfig is considered to be empty or unset.). See `logConfig` below.
+	// Provide this to store your Function Compute Service logs. Fields documented below. See [Create a Service](https://www.alibabacloud.com/help/doc-detail/51924.htm). `logConfig` requires the following: (
+	//
+	// > **NOTE:** If both `project` and `logstore` are empty, logConfig is considered to be empty or unset.). See `logConfig` below.
 	LogConfig ServiceLogConfigPtrInput
 	// The Function Compute Service name. It is the only in one Alicloud account and is conflict with `namePrefix`.
 	Name pulumi.StringPtrInput
@@ -150,15 +164,19 @@ type ServiceState struct {
 	Publish pulumi.BoolPtrInput
 	// RAM role arn attached to the Function Compute Service. This governs both who / what can invoke your Function, as well as what resources our Function has access to. See [User Permissions](https://www.alibabacloud.com/help/doc-detail/52885.htm) for more details.
 	Role pulumi.StringPtrInput
-	// The Function Compute Service ID.
+	// (String) The Function Compute Service ID.
 	ServiceId pulumi.StringPtrInput
 	// Map for tagging resources.
 	Tags pulumi.StringMapInput
-	// Provide this to allow your Function Compute to report tracing information. Fields documented below. See [Function Compute Tracing Config](https://help.aliyun.com/document_detail/189805.html). `tracingConfig` requires the following: (**NOTE:** If both `type` and `params` are empty, tracingConfig is considered to be empty or unset.). See `tracingConfig` below.
+	// Provide this to allow your Function Compute to report tracing information. Fields documented below. See [Function Compute Tracing Config](https://help.aliyun.com/document_detail/189805.html). `tracingConfig` requires the following: (
+	//
+	// > **NOTE:** If both `type` and `params` are empty, tracingConfig is considered to be empty or unset.). See `tracingConfig` below.
 	TracingConfig ServiceTracingConfigPtrInput
-	// The latest published version of your Function Compute Service.
+	// (String) The latest published version of your Function Compute Service.
 	Version pulumi.StringPtrInput
-	// Provide this to allow your Function Compute Service to access your VPC. Fields documented below. See [Function Compute Service in VPC](https://www.alibabacloud.com/help/faq-detail/72959.htm). `vpcConfig` requires the following: (**NOTE:** If both `vswitchIds` and `securityGroupId` are empty, vpcConfig is considered to be empty or unset.). See `vpcConfig` below.
+	// Provide this to allow your Function Compute Service to access your VPC. Fields documented below. See [Function Compute Service in VPC](https://www.alibabacloud.com/help/faq-detail/72959.htm). `vpcConfig` requires the following: (
+	//
+	// > **NOTE:** If both `vswitchIds` and `securityGroupId` are empty, vpcConfig is considered to be empty or unset.). See `vpcConfig` below.
 	VpcConfig ServiceVpcConfigPtrInput
 }
 
@@ -175,9 +193,11 @@ func ServiceExists(ctx *pulumi.Context,
 type serviceArgs struct {
 	// The Function Compute Service description.
 	Description *string `pulumi:"description"`
-	// Whether to allow the Service to access Internet. Default to "true".
+	// Whether to allow the Service to access Internet. Default to `true`.
 	InternetAccess *bool `pulumi:"internetAccess"`
-	// Provide this to store your Function Compute Service logs. Fields documented below. See [Create a Service](https://www.alibabacloud.com/help/doc-detail/51924.htm). `logConfig` requires the following: (**NOTE:** If both `project` and `logstore` are empty, logConfig is considered to be empty or unset.). See `logConfig` below.
+	// Provide this to store your Function Compute Service logs. Fields documented below. See [Create a Service](https://www.alibabacloud.com/help/doc-detail/51924.htm). `logConfig` requires the following: (
+	//
+	// > **NOTE:** If both `project` and `logstore` are empty, logConfig is considered to be empty or unset.). See `logConfig` below.
 	LogConfig *ServiceLogConfig `pulumi:"logConfig"`
 	// The Function Compute Service name. It is the only in one Alicloud account and is conflict with `namePrefix`.
 	Name *string `pulumi:"name"`
@@ -191,9 +211,13 @@ type serviceArgs struct {
 	Role *string `pulumi:"role"`
 	// Map for tagging resources.
 	Tags map[string]string `pulumi:"tags"`
-	// Provide this to allow your Function Compute to report tracing information. Fields documented below. See [Function Compute Tracing Config](https://help.aliyun.com/document_detail/189805.html). `tracingConfig` requires the following: (**NOTE:** If both `type` and `params` are empty, tracingConfig is considered to be empty or unset.). See `tracingConfig` below.
+	// Provide this to allow your Function Compute to report tracing information. Fields documented below. See [Function Compute Tracing Config](https://help.aliyun.com/document_detail/189805.html). `tracingConfig` requires the following: (
+	//
+	// > **NOTE:** If both `type` and `params` are empty, tracingConfig is considered to be empty or unset.). See `tracingConfig` below.
 	TracingConfig *ServiceTracingConfig `pulumi:"tracingConfig"`
-	// Provide this to allow your Function Compute Service to access your VPC. Fields documented below. See [Function Compute Service in VPC](https://www.alibabacloud.com/help/faq-detail/72959.htm). `vpcConfig` requires the following: (**NOTE:** If both `vswitchIds` and `securityGroupId` are empty, vpcConfig is considered to be empty or unset.). See `vpcConfig` below.
+	// Provide this to allow your Function Compute Service to access your VPC. Fields documented below. See [Function Compute Service in VPC](https://www.alibabacloud.com/help/faq-detail/72959.htm). `vpcConfig` requires the following: (
+	//
+	// > **NOTE:** If both `vswitchIds` and `securityGroupId` are empty, vpcConfig is considered to be empty or unset.). See `vpcConfig` below.
 	VpcConfig *ServiceVpcConfig `pulumi:"vpcConfig"`
 }
 
@@ -201,9 +225,11 @@ type serviceArgs struct {
 type ServiceArgs struct {
 	// The Function Compute Service description.
 	Description pulumi.StringPtrInput
-	// Whether to allow the Service to access Internet. Default to "true".
+	// Whether to allow the Service to access Internet. Default to `true`.
 	InternetAccess pulumi.BoolPtrInput
-	// Provide this to store your Function Compute Service logs. Fields documented below. See [Create a Service](https://www.alibabacloud.com/help/doc-detail/51924.htm). `logConfig` requires the following: (**NOTE:** If both `project` and `logstore` are empty, logConfig is considered to be empty or unset.). See `logConfig` below.
+	// Provide this to store your Function Compute Service logs. Fields documented below. See [Create a Service](https://www.alibabacloud.com/help/doc-detail/51924.htm). `logConfig` requires the following: (
+	//
+	// > **NOTE:** If both `project` and `logstore` are empty, logConfig is considered to be empty or unset.). See `logConfig` below.
 	LogConfig ServiceLogConfigPtrInput
 	// The Function Compute Service name. It is the only in one Alicloud account and is conflict with `namePrefix`.
 	Name pulumi.StringPtrInput
@@ -217,9 +243,13 @@ type ServiceArgs struct {
 	Role pulumi.StringPtrInput
 	// Map for tagging resources.
 	Tags pulumi.StringMapInput
-	// Provide this to allow your Function Compute to report tracing information. Fields documented below. See [Function Compute Tracing Config](https://help.aliyun.com/document_detail/189805.html). `tracingConfig` requires the following: (**NOTE:** If both `type` and `params` are empty, tracingConfig is considered to be empty or unset.). See `tracingConfig` below.
+	// Provide this to allow your Function Compute to report tracing information. Fields documented below. See [Function Compute Tracing Config](https://help.aliyun.com/document_detail/189805.html). `tracingConfig` requires the following: (
+	//
+	// > **NOTE:** If both `type` and `params` are empty, tracingConfig is considered to be empty or unset.). See `tracingConfig` below.
 	TracingConfig ServiceTracingConfigPtrInput
-	// Provide this to allow your Function Compute Service to access your VPC. Fields documented below. See [Function Compute Service in VPC](https://www.alibabacloud.com/help/faq-detail/72959.htm). `vpcConfig` requires the following: (**NOTE:** If both `vswitchIds` and `securityGroupId` are empty, vpcConfig is considered to be empty or unset.). See `vpcConfig` below.
+	// Provide this to allow your Function Compute Service to access your VPC. Fields documented below. See [Function Compute Service in VPC](https://www.alibabacloud.com/help/faq-detail/72959.htm). `vpcConfig` requires the following: (
+	//
+	// > **NOTE:** If both `vswitchIds` and `securityGroupId` are empty, vpcConfig is considered to be empty or unset.). See `vpcConfig` below.
 	VpcConfig ServiceVpcConfigPtrInput
 }
 
@@ -315,17 +345,19 @@ func (o ServiceOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Service) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// Whether to allow the Service to access Internet. Default to "true".
+// Whether to allow the Service to access Internet. Default to `true`.
 func (o ServiceOutput) InternetAccess() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Service) pulumi.BoolPtrOutput { return v.InternetAccess }).(pulumi.BoolPtrOutput)
 }
 
-// The date this resource was last modified.
+// (String) The date this resource was last modified.
 func (o ServiceOutput) LastModified() pulumi.StringOutput {
 	return o.ApplyT(func(v *Service) pulumi.StringOutput { return v.LastModified }).(pulumi.StringOutput)
 }
 
-// Provide this to store your Function Compute Service logs. Fields documented below. See [Create a Service](https://www.alibabacloud.com/help/doc-detail/51924.htm). `logConfig` requires the following: (**NOTE:** If both `project` and `logstore` are empty, logConfig is considered to be empty or unset.). See `logConfig` below.
+// Provide this to store your Function Compute Service logs. Fields documented below. See [Create a Service](https://www.alibabacloud.com/help/doc-detail/51924.htm). `logConfig` requires the following: (
+//
+// > **NOTE:** If both `project` and `logstore` are empty, logConfig is considered to be empty or unset.). See `logConfig` below.
 func (o ServiceOutput) LogConfig() ServiceLogConfigPtrOutput {
 	return o.ApplyT(func(v *Service) ServiceLogConfigPtrOutput { return v.LogConfig }).(ServiceLogConfigPtrOutput)
 }
@@ -355,7 +387,7 @@ func (o ServiceOutput) Role() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Service) pulumi.StringPtrOutput { return v.Role }).(pulumi.StringPtrOutput)
 }
 
-// The Function Compute Service ID.
+// (String) The Function Compute Service ID.
 func (o ServiceOutput) ServiceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Service) pulumi.StringOutput { return v.ServiceId }).(pulumi.StringOutput)
 }
@@ -365,17 +397,21 @@ func (o ServiceOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *Service) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// Provide this to allow your Function Compute to report tracing information. Fields documented below. See [Function Compute Tracing Config](https://help.aliyun.com/document_detail/189805.html). `tracingConfig` requires the following: (**NOTE:** If both `type` and `params` are empty, tracingConfig is considered to be empty or unset.). See `tracingConfig` below.
+// Provide this to allow your Function Compute to report tracing information. Fields documented below. See [Function Compute Tracing Config](https://help.aliyun.com/document_detail/189805.html). `tracingConfig` requires the following: (
+//
+// > **NOTE:** If both `type` and `params` are empty, tracingConfig is considered to be empty or unset.). See `tracingConfig` below.
 func (o ServiceOutput) TracingConfig() ServiceTracingConfigPtrOutput {
 	return o.ApplyT(func(v *Service) ServiceTracingConfigPtrOutput { return v.TracingConfig }).(ServiceTracingConfigPtrOutput)
 }
 
-// The latest published version of your Function Compute Service.
+// (String) The latest published version of your Function Compute Service.
 func (o ServiceOutput) Version() pulumi.StringOutput {
 	return o.ApplyT(func(v *Service) pulumi.StringOutput { return v.Version }).(pulumi.StringOutput)
 }
 
-// Provide this to allow your Function Compute Service to access your VPC. Fields documented below. See [Function Compute Service in VPC](https://www.alibabacloud.com/help/faq-detail/72959.htm). `vpcConfig` requires the following: (**NOTE:** If both `vswitchIds` and `securityGroupId` are empty, vpcConfig is considered to be empty or unset.). See `vpcConfig` below.
+// Provide this to allow your Function Compute Service to access your VPC. Fields documented below. See [Function Compute Service in VPC](https://www.alibabacloud.com/help/faq-detail/72959.htm). `vpcConfig` requires the following: (
+//
+// > **NOTE:** If both `vswitchIds` and `securityGroupId` are empty, vpcConfig is considered to be empty or unset.). See `vpcConfig` below.
 func (o ServiceOutput) VpcConfig() ServiceVpcConfigPtrOutput {
 	return o.ApplyT(func(v *Service) ServiceVpcConfigPtrOutput { return v.VpcConfig }).(ServiceVpcConfigPtrOutput)
 }

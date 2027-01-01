@@ -114,14 +114,14 @@ public class BucketObjectWormConfiguration extends com.pulumi.resources.CustomRe
         return this.bucketName;
     }
     /**
-     * Specifies whether to enable the object-level compliance retention policy configuration.
+     * Specifies whether to enable the object-level compliance retention policy configuration. Valid values: `Enabled`.
      * 
      */
     @Export(name="objectWormEnabled", refs={String.class}, tree="[0]")
     private Output<String> objectWormEnabled;
 
     /**
-     * @return Specifies whether to enable the object-level compliance retention policy configuration.
+     * @return Specifies whether to enable the object-level compliance retention policy configuration. Valid values: `Enabled`.
      * 
      */
     public Output<String> objectWormEnabled() {

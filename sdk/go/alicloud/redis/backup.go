@@ -145,7 +145,7 @@ import (
 type Backup struct {
 	pulumi.CustomResourceState
 
-	// Backup ID.
+	// (Int) Backup ID.
 	BackupId pulumi.IntOutput `pulumi:"backupId"`
 	// The expiration period for this manual backup ranges from 7 to 730 days. When you pass in -1, it indicates that this manual backup will not expire (during the instance's lifecycle). If you do not pass any value (default case), it means the expiration policy will be consistent with the current automatic backup strategy.
 	//
@@ -153,7 +153,7 @@ type Backup struct {
 	BackupRetentionPeriod pulumi.IntPtrOutput `pulumi:"backupRetentionPeriod"`
 	// InstanceId
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
-	// Backup status.
+	// (String) Backup status.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -190,7 +190,7 @@ func GetBackup(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Backup resources.
 type backupState struct {
-	// Backup ID.
+	// (Int) Backup ID.
 	BackupId *int `pulumi:"backupId"`
 	// The expiration period for this manual backup ranges from 7 to 730 days. When you pass in -1, it indicates that this manual backup will not expire (during the instance's lifecycle). If you do not pass any value (default case), it means the expiration policy will be consistent with the current automatic backup strategy.
 	//
@@ -198,12 +198,12 @@ type backupState struct {
 	BackupRetentionPeriod *int `pulumi:"backupRetentionPeriod"`
 	// InstanceId
 	InstanceId *string `pulumi:"instanceId"`
-	// Backup status.
+	// (String) Backup status.
 	Status *string `pulumi:"status"`
 }
 
 type BackupState struct {
-	// Backup ID.
+	// (Int) Backup ID.
 	BackupId pulumi.IntPtrInput
 	// The expiration period for this manual backup ranges from 7 to 730 days. When you pass in -1, it indicates that this manual backup will not expire (during the instance's lifecycle). If you do not pass any value (default case), it means the expiration policy will be consistent with the current automatic backup strategy.
 	//
@@ -211,7 +211,7 @@ type BackupState struct {
 	BackupRetentionPeriod pulumi.IntPtrInput
 	// InstanceId
 	InstanceId pulumi.StringPtrInput
-	// Backup status.
+	// (String) Backup status.
 	Status pulumi.StringPtrInput
 }
 
@@ -331,7 +331,7 @@ func (o BackupOutput) ToBackupOutputWithContext(ctx context.Context) BackupOutpu
 	return o
 }
 
-// Backup ID.
+// (Int) Backup ID.
 func (o BackupOutput) BackupId() pulumi.IntOutput {
 	return o.ApplyT(func(v *Backup) pulumi.IntOutput { return v.BackupId }).(pulumi.IntOutput)
 }
@@ -348,7 +348,7 @@ func (o BackupOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Backup) pulumi.StringOutput { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// Backup status.
+// (String) Backup status.
 func (o BackupOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Backup) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

@@ -21,7 +21,7 @@ public final class QueueArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * The cluster ID.
-     * You can call the ListClusters operation to query the cluster ID.
+     * You can call the [ListClusters](https://help.aliyun.com/document_detail/87116.html) operation to query the cluster ID.
      * 
      */
     @Import(name="clusterId")
@@ -29,7 +29,7 @@ public final class QueueArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return The cluster ID.
-     * You can call the ListClusters operation to query the cluster ID.
+     * You can call the [ListClusters](https://help.aliyun.com/document_detail/87116.html) operation to query the cluster ID.
      * 
      */
     public Optional<Output<String>> clusterId() {
@@ -250,7 +250,7 @@ public final class QueueArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param clusterId The cluster ID.
-         * You can call the ListClusters operation to query the cluster ID.
+         * You can call the [ListClusters](https://help.aliyun.com/document_detail/87116.html) operation to query the cluster ID.
          * 
          * @return builder
          * 
@@ -262,7 +262,7 @@ public final class QueueArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param clusterId The cluster ID.
-         * You can call the ListClusters operation to query the cluster ID.
+         * You can call the [ListClusters](https://help.aliyun.com/document_detail/87116.html) operation to query the cluster ID.
          * 
          * @return builder
          * 

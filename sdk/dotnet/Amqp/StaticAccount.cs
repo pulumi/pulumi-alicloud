@@ -16,6 +16,10 @@ namespace Pulumi.AliCloud.Amqp
     /// 
     /// &gt; **NOTE:** Available since v1.195.0.
     /// 
+    /// &gt; **NOTE:** By default the `Password` attribute (returned by the API) and the configured `SecretKey` are persisted to state (masked as sensitive; the state file itself stores the raw values). Set `RemoveSensitiveFromState = true` to remove both secrets from state on every read: the `Password` state slot is emptied and the `SecretKey` slot is replaced with a non-reversible `tf-removed:` marker holding only the SHA-256 digest of the key, so neither secret can be recovered from the state file. For a resource **created by Terraform** that already exists in state — including one whose values were written by an older provider version before the argument was introduced — adding `RemoveSensitiveFromState = true` to the configuration and applying removes those values from state in place: the resource has no server-side update, nothing is recreated. For a resource brought into state with **`pulumi import`**, the first apply that sets `RemoveSensitiveFromState = true` instead triggers one replacement (DeleteAccount followed by CreateOrGetAccount, so the `Password` is regenerated and the previously imported password no longer works): the imported state holds no `SecretKey` (the API never returns it), so the configured Required/ForceNew `SecretKey` differs from the empty imported state slot — any first apply of the imported resource's configuration therefore plans that replacement, whether or not the switch is set in it. After the one replacement the account is managed in place like a created one, and the guarantees in this note and in the note below apply to it from then on. A bare `terraform refresh` only keeps the values absent after the argument value is already in state. Retrieve the password from the [console](https://www.alibabacloud.com/help/en/message-queue-for-rabbitmq/latest/create-a-pair-of-static-username-and-password) or the ListAccounts API if needed.
+    /// 
+    /// &gt; **NOTE:** Toggling `RemoveSensitiveFromState` back to `False` does NOT recreate anything: the same apply re-persists the configured `SecretKey` (and the API `Password`) to state in place, so the old password keeps working. Rotating the credentials — configuring a different RAM key pair, `AccessKey` and `SecretKey` together — recreates the account exactly once, whether from the steady `False` state or while the switch is on (a different key produces a different digest, so the change is never mistaken for the state removal). The server validates `AccessKey` and `SecretKey` as one credential pair — a `SecretKey` that does not belong to the configured `AccessKey` is rejected by the CreateOrGetAccount signature validation — and the resource ID is `&lt;instance_id&gt;:&lt;access_key&gt;`, so a rotated pair is necessarily a new account. A replacement triggered while the switch is on by another ForceNew attribute (`InstanceId`) or by a `terraform taint`/replacement also completes normally: the create call recovers the configured `SecretKey` from the configuration (never from state, which holds only the digest marker while the switch is on — or an empty slot for a freshly imported resource), so the new account is signed correctly even though the old one was just deleted in the same apply. The one-time replacement an imported resource performs on its first switch-on apply (see the note above) completes the same way, and the in-place guarantees in this note apply to the account from then on.
+    /// 
     /// ## Example Usage
     /// 
     /// Basic Usage
@@ -29,23 +33,52 @@ namespace Pulumi.AliCloud.Amqp
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
     ///     var config = new Config();
+    ///     var name = config.Get("name") ?? "terraform-example";
     ///     var accessKey = config.Get("accessKey") ?? "access_key";
     ///     var secretKey = config.Get("secretKey") ?? "secret_key";
-    ///     var @default = new AliCloud.Amqp.Instance("default", new()
+    ///     var @default = new AliCloud.Vpc.Network("default", new()
     ///     {
-    ///         InstanceType = "enterprise",
-    ///         MaxTps = "3000",
-    ///         QueueCapacity = "200",
-    ///         StorageSize = "700",
-    ///         SupportEip = false,
-    ///         MaxEipTps = "128",
-    ///         PaymentType = "Subscription",
-    ///         Period = 1,
+    ///         VpcName = name,
+    ///         CidrBlock = "192.168.0.0/16",
+    ///     });
+    /// 
+    ///     var defaultE = new AliCloud.Vpc.Switch("default_e", new()
+    ///     {
+    ///         VpcId = @default.Id,
+    ///         ZoneId = "cn-shanghai-e",
+    ///         CidrBlock = "192.168.0.0/24",
+    ///     });
+    /// 
+    ///     var defaultF = new AliCloud.Vpc.Switch("default_f", new()
+    ///     {
+    ///         VpcId = @default.Id,
+    ///         ZoneId = "cn-shanghai-f",
+    ///         CidrBlock = "192.168.1.0/24",
+    ///     });
+    /// 
+    ///     var defaultSecurityGroup = new AliCloud.Ecs.SecurityGroup("default", new()
+    ///     {
+    ///         VpcId = @default.Id,
+    ///         SecurityGroupName = name,
+    ///     });
+    /// 
+    ///     var defaultInstance = new AliCloud.Amqp.Instance("default", new()
+    ///     {
+    ///         InstanceName = name,
+    ///         PaymentType = "PayAsYouGo",
+    ///         VpcId = @default.Id,
+    ///         VswitchIds = new[]
+    ///         {
+    ///             defaultE.Id,
+    ///             defaultF.Id,
+    ///         },
+    ///         SecurityGroupId = defaultSecurityGroup.Id,
+    ///         ServerlessChargeType = "onDemand",
     ///     });
     /// 
     ///     var defaultStaticAccount = new AliCloud.Amqp.StaticAccount("default", new()
     ///     {
-    ///         InstanceId = @default.Id,
+    ///         InstanceId = defaultInstance.Id,
     ///         AccessKey = accessKey,
     ///         SecretKey = secretKey,
     ///     });
@@ -62,6 +95,8 @@ namespace Pulumi.AliCloud.Amqp
     /// ```sh
     /// $terraform import alicloud_amqp_static_account.example &lt;instance_id&gt;:&lt;access_key&gt;
     /// ```
+    /// 
+    /// &gt; **NOTE:** The imported state carries no `SecretKey` (the API never returns it), so the first apply of the resource's configuration — including the first apply that sets `RemoveSensitiveFromState = true` — replaces the account once (DeleteAccount + CreateOrGetAccount, `Password` regenerated) before the account is managed in place; see the notes above.
     /// </summary>
     [AliCloudResourceType("alicloud:amqp/staticAccount:StaticAccount")]
     public partial class StaticAccount : global::Pulumi.CustomResource
@@ -73,7 +108,7 @@ namespace Pulumi.AliCloud.Amqp
         public Output<string> AccessKey { get; private set; } = null!;
 
         /// <summary>
-        /// The time when the pair of static username and password was created. Unix timestamp, to millisecond level.
+        /// (String) The time when the pair of static username and password was created. Unix timestamp, to millisecond level.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -85,25 +120,31 @@ namespace Pulumi.AliCloud.Amqp
         public Output<string> InstanceId { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the user's primary account.
+        /// (String) The ID of the user's primary account.
         /// </summary>
         [Output("masterUid")]
         public Output<string> MasterUid { get; private set; } = null!;
 
         /// <summary>
-        /// The static password.
+        /// (Sensitive, String) The static password. It is marked as sensitive. By default it is persisted to state from the API; set `RemoveSensitiveFromState = true` to empty it (together with the `SecretKey`, which is replaced by a digest marker) on every read so it is absent from state, including any `Password` value an older provider version left in state — apply the argument once in place on a resource created by Terraform to remove it (an imported resource's first switch-on apply instead performs the one-time replacement described above, after which the in-place behavior applies). Setting the argument back to `False` re-persists it in place without recreating the account.
         /// </summary>
         [Output("password")]
         public Output<string> Password { get; private set; } = null!;
 
         /// <summary>
-        /// Secret key.
+        /// Whether to remove the sensitive values from the Terraform state. Defaults to `False` (the `Password` returned by the API and the configured `SecretKey` are persisted to state, masked as sensitive, backward compatible). When set to `True`, the provider empties the `Password` and replaces the `SecretKey` with the `tf-removed:` digest marker on every read, so neither secret is present in state after creation. For a resource that already exists in state and was **created by Terraform** (the argument unset or `False`), setting it to `True` and applying changes it in place — the resource has no server-side update and nothing is recreated — and removes any existing values, including ones written by an older provider version before upgrade; a bare `terraform refresh` takes effect only after the argument value is already in state. For a resource brought into state with `pulumi import` (the argument unset), the first apply that sets it to `True` instead triggers one replacement (DeleteAccount + CreateOrGetAccount, so the `Password` is regenerated): the imported state holds no `SecretKey` (the API never returns it), so the configured Required/ForceNew `SecretKey` differs from the empty slot and the first apply of the configuration plans a replacement, with or without the switch; after that one replacement the account is managed in place like a created one. Setting the argument back to `False` and applying is also an in-place change: the `Password` is re-persisted from the API and the `SecretKey` from the configuration within the same apply, so the account is not recreated and the old password keeps working. While `True`, changing the configured credentials (`AccessKey` and `SecretKey` as one pair) still recreates the account exactly once, and so does any other ForceNew change (`InstanceId`) or a tainted replacement — the create always signs with the `SecretKey` from the configuration, never the state digest marker. This mirrors the parameter-controlled state behavior of `alicloud_rds_backup.remove_from_state`.
+        /// </summary>
+        [Output("removeSensitiveFromState")]
+        public Output<bool?> RemoveSensitiveFromState { get; private set; } = null!;
+
+        /// <summary>
+        /// Secret key. While `RemoveSensitiveFromState = true` the state copy is replaced with the non-reversible `tf-removed:` digest marker on every read and the resulting plan difference is suppressed, so re-applying the same configuration produces no changes and no recreate; a genuinely changed credential pair still recreates the account exactly once (see the notes above: the server validates `AccessKey` and `SecretKey` as one RAM credential pair). This parameter is not returned by the API and must be manually configured after import.
         /// </summary>
         [Output("secretKey")]
         public Output<string> SecretKey { get; private set; } = null!;
 
         /// <summary>
-        /// The static username.
+        /// (String) The static username.
         /// </summary>
         [Output("userName")]
         public Output<string> UserName { get; private set; } = null!;
@@ -133,6 +174,7 @@ namespace Pulumi.AliCloud.Amqp
                 Version = Utilities.Version,
                 AdditionalSecretOutputs =
                 {
+                    "password",
                     "secretKey",
                 },
             };
@@ -170,11 +212,17 @@ namespace Pulumi.AliCloud.Amqp
         [Input("instanceId", required: true)]
         public Input<string> InstanceId { get; set; } = null!;
 
+        /// <summary>
+        /// Whether to remove the sensitive values from the Terraform state. Defaults to `False` (the `Password` returned by the API and the configured `SecretKey` are persisted to state, masked as sensitive, backward compatible). When set to `True`, the provider empties the `Password` and replaces the `SecretKey` with the `tf-removed:` digest marker on every read, so neither secret is present in state after creation. For a resource that already exists in state and was **created by Terraform** (the argument unset or `False`), setting it to `True` and applying changes it in place — the resource has no server-side update and nothing is recreated — and removes any existing values, including ones written by an older provider version before upgrade; a bare `terraform refresh` takes effect only after the argument value is already in state. For a resource brought into state with `pulumi import` (the argument unset), the first apply that sets it to `True` instead triggers one replacement (DeleteAccount + CreateOrGetAccount, so the `Password` is regenerated): the imported state holds no `SecretKey` (the API never returns it), so the configured Required/ForceNew `SecretKey` differs from the empty slot and the first apply of the configuration plans a replacement, with or without the switch; after that one replacement the account is managed in place like a created one. Setting the argument back to `False` and applying is also an in-place change: the `Password` is re-persisted from the API and the `SecretKey` from the configuration within the same apply, so the account is not recreated and the old password keeps working. While `True`, changing the configured credentials (`AccessKey` and `SecretKey` as one pair) still recreates the account exactly once, and so does any other ForceNew change (`InstanceId`) or a tainted replacement — the create always signs with the `SecretKey` from the configuration, never the state digest marker. This mirrors the parameter-controlled state behavior of `alicloud_rds_backup.remove_from_state`.
+        /// </summary>
+        [Input("removeSensitiveFromState")]
+        public Input<bool>? RemoveSensitiveFromState { get; set; }
+
         [Input("secretKey", required: true)]
         private Input<string>? _secretKey;
 
         /// <summary>
-        /// Secret key.
+        /// Secret key. While `RemoveSensitiveFromState = true` the state copy is replaced with the non-reversible `tf-removed:` digest marker on every read and the resulting plan difference is suppressed, so re-applying the same configuration produces no changes and no recreate; a genuinely changed credential pair still recreates the account exactly once (see the notes above: the server validates `AccessKey` and `SecretKey` as one RAM credential pair). This parameter is not returned by the API and must be manually configured after import.
         /// </summary>
         public Input<string>? SecretKey
         {
@@ -201,7 +249,7 @@ namespace Pulumi.AliCloud.Amqp
         public Input<string>? AccessKey { get; set; }
 
         /// <summary>
-        /// The time when the pair of static username and password was created. Unix timestamp, to millisecond level.
+        /// (String) The time when the pair of static username and password was created. Unix timestamp, to millisecond level.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -213,22 +261,38 @@ namespace Pulumi.AliCloud.Amqp
         public Input<string>? InstanceId { get; set; }
 
         /// <summary>
-        /// The ID of the user's primary account.
+        /// (String) The ID of the user's primary account.
         /// </summary>
         [Input("masterUid")]
         public Input<string>? MasterUid { get; set; }
 
-        /// <summary>
-        /// The static password.
-        /// </summary>
         [Input("password")]
-        public Input<string>? Password { get; set; }
+        private Input<string>? _password;
+
+        /// <summary>
+        /// (Sensitive, String) The static password. It is marked as sensitive. By default it is persisted to state from the API; set `RemoveSensitiveFromState = true` to empty it (together with the `SecretKey`, which is replaced by a digest marker) on every read so it is absent from state, including any `Password` value an older provider version left in state — apply the argument once in place on a resource created by Terraform to remove it (an imported resource's first switch-on apply instead performs the one-time replacement described above, after which the in-place behavior applies). Setting the argument back to `False` re-persists it in place without recreating the account.
+        /// </summary>
+        public Input<string>? Password
+        {
+            get => _password;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _password = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// Whether to remove the sensitive values from the Terraform state. Defaults to `False` (the `Password` returned by the API and the configured `SecretKey` are persisted to state, masked as sensitive, backward compatible). When set to `True`, the provider empties the `Password` and replaces the `SecretKey` with the `tf-removed:` digest marker on every read, so neither secret is present in state after creation. For a resource that already exists in state and was **created by Terraform** (the argument unset or `False`), setting it to `True` and applying changes it in place — the resource has no server-side update and nothing is recreated — and removes any existing values, including ones written by an older provider version before upgrade; a bare `terraform refresh` takes effect only after the argument value is already in state. For a resource brought into state with `pulumi import` (the argument unset), the first apply that sets it to `True` instead triggers one replacement (DeleteAccount + CreateOrGetAccount, so the `Password` is regenerated): the imported state holds no `SecretKey` (the API never returns it), so the configured Required/ForceNew `SecretKey` differs from the empty slot and the first apply of the configuration plans a replacement, with or without the switch; after that one replacement the account is managed in place like a created one. Setting the argument back to `False` and applying is also an in-place change: the `Password` is re-persisted from the API and the `SecretKey` from the configuration within the same apply, so the account is not recreated and the old password keeps working. While `True`, changing the configured credentials (`AccessKey` and `SecretKey` as one pair) still recreates the account exactly once, and so does any other ForceNew change (`InstanceId`) or a tainted replacement — the create always signs with the `SecretKey` from the configuration, never the state digest marker. This mirrors the parameter-controlled state behavior of `alicloud_rds_backup.remove_from_state`.
+        /// </summary>
+        [Input("removeSensitiveFromState")]
+        public Input<bool>? RemoveSensitiveFromState { get; set; }
 
         [Input("secretKey")]
         private Input<string>? _secretKey;
 
         /// <summary>
-        /// Secret key.
+        /// Secret key. While `RemoveSensitiveFromState = true` the state copy is replaced with the non-reversible `tf-removed:` digest marker on every read and the resulting plan difference is suppressed, so re-applying the same configuration produces no changes and no recreate; a genuinely changed credential pair still recreates the account exactly once (see the notes above: the server validates `AccessKey` and `SecretKey` as one RAM credential pair). This parameter is not returned by the API and must be manually configured after import.
         /// </summary>
         public Input<string>? SecretKey
         {
@@ -241,7 +305,7 @@ namespace Pulumi.AliCloud.Amqp
         }
 
         /// <summary>
-        /// The static username.
+        /// (String) The static username.
         /// </summary>
         [Input("userName")]
         public Input<string>? UserName { get; set; }

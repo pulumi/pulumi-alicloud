@@ -108,7 +108,7 @@ export class VpcFirewallIpsConfig extends pulumi.CustomResource {
      */
     declare public readonly memberUid: pulumi.Output<string | undefined>;
     /**
-     * IPS rule Group
+     * The IPS rule group. Supported values:
      */
     declare public readonly ruleClass: pulumi.Output<string | undefined>;
     /**
@@ -194,7 +194,7 @@ export interface VpcFirewallIpsConfigState {
      */
     memberUid?: pulumi.Input<string | undefined>;
     /**
-     * IPS rule Group
+     * The IPS rule group. Supported values:
      */
     ruleClass?: pulumi.Input<string | undefined>;
     /**
@@ -234,7 +234,7 @@ export interface VpcFirewallIpsConfigArgs {
      */
     memberUid?: pulumi.Input<string | undefined>;
     /**
-     * IPS rule Group
+     * The IPS rule group. Supported values:
      */
     ruleClass?: pulumi.Input<string | undefined>;
     /**

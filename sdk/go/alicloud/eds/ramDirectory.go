@@ -100,7 +100,7 @@ type RamDirectory struct {
 	EnableInternetAccess pulumi.BoolOutput `pulumi:"enableInternetAccess"`
 	// The name of the directory. The name must be 2 to 255 characters in length. It must start with a letter but cannot start with `http://` or `https://`. It can contain letters, digits, colons (:), underscores (_), and hyphens (-).
 	RamDirectoryName pulumi.StringOutput `pulumi:"ramDirectoryName"`
-	// The status of directory.
+	// (String) The status of directory.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// List of VSwitch IDs in the directory.
 	VswitchIds pulumi.StringArrayOutput `pulumi:"vswitchIds"`
@@ -150,7 +150,7 @@ type ramDirectoryState struct {
 	EnableInternetAccess *bool `pulumi:"enableInternetAccess"`
 	// The name of the directory. The name must be 2 to 255 characters in length. It must start with a letter but cannot start with `http://` or `https://`. It can contain letters, digits, colons (:), underscores (_), and hyphens (-).
 	RamDirectoryName *string `pulumi:"ramDirectoryName"`
-	// The status of directory.
+	// (String) The status of directory.
 	Status *string `pulumi:"status"`
 	// List of VSwitch IDs in the directory.
 	VswitchIds []string `pulumi:"vswitchIds"`
@@ -165,7 +165,7 @@ type RamDirectoryState struct {
 	EnableInternetAccess pulumi.BoolPtrInput
 	// The name of the directory. The name must be 2 to 255 characters in length. It must start with a letter but cannot start with `http://` or `https://`. It can contain letters, digits, colons (:), underscores (_), and hyphens (-).
 	RamDirectoryName pulumi.StringPtrInput
-	// The status of directory.
+	// (String) The status of directory.
 	Status pulumi.StringPtrInput
 	// List of VSwitch IDs in the directory.
 	VswitchIds pulumi.StringArrayInput
@@ -315,7 +315,7 @@ func (o RamDirectoryOutput) RamDirectoryName() pulumi.StringOutput {
 	return o.ApplyT(func(v *RamDirectory) pulumi.StringOutput { return v.RamDirectoryName }).(pulumi.StringOutput)
 }
 
-// The status of directory.
+// (String) The status of directory.
 func (o RamDirectoryOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *RamDirectory) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

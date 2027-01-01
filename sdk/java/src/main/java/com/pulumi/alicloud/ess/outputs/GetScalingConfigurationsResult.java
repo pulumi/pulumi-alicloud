@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetScalingConfigurationsResult {
     /**
-     * @return A list of scaling rules. Each element contains the following attributes:
+     * @return A list of scaling rules.
      * 
      */
     private List<GetScalingConfigurationsConfiguration> configurations;
@@ -25,26 +25,26 @@ public final class GetScalingConfigurationsResult {
      */
     private String id;
     /**
-     * @return A list of scaling configuration ids.
+     * @return (List) A list of scaling configuration ids.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of scaling configuration names.
+     * @return (List) A list of scaling configuration names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return ID of the scaling group.
+     * @return (String) ID of the scaling group.
      * 
      */
     private @Nullable String scalingGroupId;
 
     private GetScalingConfigurationsResult() {}
     /**
-     * @return A list of scaling rules. Each element contains the following attributes:
+     * @return A list of scaling rules.
      * 
      */
     public List<GetScalingConfigurationsConfiguration> configurations() {
@@ -58,7 +58,7 @@ public final class GetScalingConfigurationsResult {
         return this.id;
     }
     /**
-     * @return A list of scaling configuration ids.
+     * @return (List) A list of scaling configuration ids.
      * 
      */
     public List<String> ids() {
@@ -68,7 +68,7 @@ public final class GetScalingConfigurationsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of scaling configuration names.
+     * @return (List) A list of scaling configuration names.
      * 
      */
     public List<String> names() {
@@ -78,7 +78,7 @@ public final class GetScalingConfigurationsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return ID of the scaling group.
+     * @return (String) ID of the scaling group.
      * 
      */
     public Optional<String> scalingGroupId() {

@@ -31,6 +31,7 @@ class WorkspaceModelArgs:
                  model_type: pulumi.Input[Optional[_builtins.str]] = None,
                  order_number: pulumi.Input[Optional[_builtins.int]] = None,
                  origin: pulumi.Input[Optional[_builtins.str]] = None,
+                 parameter_size: pulumi.Input[Optional[_builtins.int]] = None,
                  task: pulumi.Input[Optional[_builtins.str]] = None,
                  workspace_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
@@ -48,6 +49,7 @@ class WorkspaceModelArgs:
         :param pulumi.Input[_builtins.str] model_type: The model type. Example: Checkpoint or LoRA.
         :param pulumi.Input[_builtins.int] order_number: The sequence number of the model. Can be used for custom sorting.
         :param pulumi.Input[_builtins.str] origin: The source of the model. The community or organization to which the source model belongs, such as ModelScope or HuggingFace.
+        :param pulumi.Input[_builtins.int] parameter_size: The parameter size. Unit: M (million parameters). A value of `0` is treated as unset. Removing this argument keeps the current value.
         :param pulumi.Input[_builtins.str] task: The task of the model. Describes the specific problem that the model solves. Example: text-classification.
         :param pulumi.Input[_builtins.str] workspace_id: The ID of the workspace.
         """
@@ -70,6 +72,8 @@ class WorkspaceModelArgs:
             pulumi.set(__self__, "order_number", order_number)
         if origin is not None:
             pulumi.set(__self__, "origin", origin)
+        if parameter_size is not None:
+            pulumi.set(__self__, "parameter_size", parameter_size)
         if task is not None:
             pulumi.set(__self__, "task", task)
         if workspace_id is not None:
@@ -198,6 +202,18 @@ class WorkspaceModelArgs:
         pulumi.set(self, "origin", value)
 
     @_builtins.property
+    @pulumi.getter(name="parameterSize")
+    def parameter_size(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The parameter size. Unit: M (million parameters). A value of `0` is treated as unset. Removing this argument keeps the current value.
+        """
+        return pulumi.get(self, "parameter_size")
+
+    @parameter_size.setter
+    def parameter_size(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "parameter_size", value)
+
+    @_builtins.property
     @pulumi.getter
     def task(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -235,6 +251,7 @@ class _WorkspaceModelState:
                  model_type: pulumi.Input[Optional[_builtins.str]] = None,
                  order_number: pulumi.Input[Optional[_builtins.int]] = None,
                  origin: pulumi.Input[Optional[_builtins.str]] = None,
+                 parameter_size: pulumi.Input[Optional[_builtins.int]] = None,
                  task: pulumi.Input[Optional[_builtins.str]] = None,
                  workspace_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
@@ -252,6 +269,7 @@ class _WorkspaceModelState:
         :param pulumi.Input[_builtins.str] model_type: The model type. Example: Checkpoint or LoRA.
         :param pulumi.Input[_builtins.int] order_number: The sequence number of the model. Can be used for custom sorting.
         :param pulumi.Input[_builtins.str] origin: The source of the model. The community or organization to which the source model belongs, such as ModelScope or HuggingFace.
+        :param pulumi.Input[_builtins.int] parameter_size: The parameter size. Unit: M (million parameters). A value of `0` is treated as unset. Removing this argument keeps the current value.
         :param pulumi.Input[_builtins.str] task: The task of the model. Describes the specific problem that the model solves. Example: text-classification.
         :param pulumi.Input[_builtins.str] workspace_id: The ID of the workspace.
         """
@@ -275,6 +293,8 @@ class _WorkspaceModelState:
             pulumi.set(__self__, "order_number", order_number)
         if origin is not None:
             pulumi.set(__self__, "origin", origin)
+        if parameter_size is not None:
+            pulumi.set(__self__, "parameter_size", parameter_size)
         if task is not None:
             pulumi.set(__self__, "task", task)
         if workspace_id is not None:
@@ -403,6 +423,18 @@ class _WorkspaceModelState:
         pulumi.set(self, "origin", value)
 
     @_builtins.property
+    @pulumi.getter(name="parameterSize")
+    def parameter_size(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The parameter size. Unit: M (million parameters). A value of `0` is treated as unset. Removing this argument keeps the current value.
+        """
+        return pulumi.get(self, "parameter_size")
+
+    @parameter_size.setter
+    def parameter_size(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "parameter_size", value)
+
+    @_builtins.property
     @pulumi.getter
     def task(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -443,6 +475,7 @@ class WorkspaceModel(pulumi.CustomResource):
                  model_type: pulumi.Input[Optional[_builtins.str]] = None,
                  order_number: pulumi.Input[Optional[_builtins.int]] = None,
                  origin: pulumi.Input[Optional[_builtins.str]] = None,
+                 parameter_size: pulumi.Input[Optional[_builtins.int]] = None,
                  task: pulumi.Input[Optional[_builtins.str]] = None,
                  workspace_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
@@ -519,6 +552,7 @@ class WorkspaceModel(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] model_type: The model type. Example: Checkpoint or LoRA.
         :param pulumi.Input[_builtins.int] order_number: The sequence number of the model. Can be used for custom sorting.
         :param pulumi.Input[_builtins.str] origin: The source of the model. The community or organization to which the source model belongs, such as ModelScope or HuggingFace.
+        :param pulumi.Input[_builtins.int] parameter_size: The parameter size. Unit: M (million parameters). A value of `0` is treated as unset. Removing this argument keeps the current value.
         :param pulumi.Input[_builtins.str] task: The task of the model. Describes the specific problem that the model solves. Example: text-classification.
         :param pulumi.Input[_builtins.str] workspace_id: The ID of the workspace.
         """
@@ -612,6 +646,7 @@ class WorkspaceModel(pulumi.CustomResource):
                  model_type: pulumi.Input[Optional[_builtins.str]] = None,
                  order_number: pulumi.Input[Optional[_builtins.int]] = None,
                  origin: pulumi.Input[Optional[_builtins.str]] = None,
+                 parameter_size: pulumi.Input[Optional[_builtins.int]] = None,
                  task: pulumi.Input[Optional[_builtins.str]] = None,
                  workspace_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
@@ -635,6 +670,7 @@ class WorkspaceModel(pulumi.CustomResource):
             __props__.__dict__["model_type"] = model_type
             __props__.__dict__["order_number"] = order_number
             __props__.__dict__["origin"] = origin
+            __props__.__dict__["parameter_size"] = parameter_size
             __props__.__dict__["task"] = task
             __props__.__dict__["workspace_id"] = workspace_id
         super(WorkspaceModel, __self__).__init__(
@@ -657,6 +693,7 @@ class WorkspaceModel(pulumi.CustomResource):
             model_type: pulumi.Input[Optional[_builtins.str]] = None,
             order_number: pulumi.Input[Optional[_builtins.int]] = None,
             origin: pulumi.Input[Optional[_builtins.str]] = None,
+            parameter_size: pulumi.Input[Optional[_builtins.int]] = None,
             task: pulumi.Input[Optional[_builtins.str]] = None,
             workspace_id: pulumi.Input[Optional[_builtins.str]] = None) -> 'WorkspaceModel':
         """
@@ -678,6 +715,7 @@ class WorkspaceModel(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] model_type: The model type. Example: Checkpoint or LoRA.
         :param pulumi.Input[_builtins.int] order_number: The sequence number of the model. Can be used for custom sorting.
         :param pulumi.Input[_builtins.str] origin: The source of the model. The community or organization to which the source model belongs, such as ModelScope or HuggingFace.
+        :param pulumi.Input[_builtins.int] parameter_size: The parameter size. Unit: M (million parameters). A value of `0` is treated as unset. Removing this argument keeps the current value.
         :param pulumi.Input[_builtins.str] task: The task of the model. Describes the specific problem that the model solves. Example: text-classification.
         :param pulumi.Input[_builtins.str] workspace_id: The ID of the workspace.
         """
@@ -695,6 +733,7 @@ class WorkspaceModel(pulumi.CustomResource):
         __props__.__dict__["model_type"] = model_type
         __props__.__dict__["order_number"] = order_number
         __props__.__dict__["origin"] = origin
+        __props__.__dict__["parameter_size"] = parameter_size
         __props__.__dict__["task"] = task
         __props__.__dict__["workspace_id"] = workspace_id
         return WorkspaceModel(resource_name, opts=opts, __props__=__props__)
@@ -712,6 +751,7 @@ class WorkspaceModel(pulumi.CustomResource):
             model_type: pulumi.Input[Optional[_builtins.str]] = None,
             order_number: pulumi.Input[Optional[_builtins.int]] = None,
             origin: pulumi.Input[Optional[_builtins.str]] = None,
+            parameter_size: pulumi.Input[Optional[_builtins.int]] = None,
             task: pulumi.Input[Optional[_builtins.str]] = None,
             workspace_id: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
@@ -725,6 +765,7 @@ class WorkspaceModel(pulumi.CustomResource):
         __props__["modelType"] = model_type
         __props__["orderNumber"] = order_number
         __props__["origin"] = origin
+        __props__["parameterSize"] = parameter_size
         __props__["task"] = task
         __props__["workspaceId"] = workspace_id
         return pulumi.runtime.exists_resource(None, 'alicloud:pai/workspaceModel:WorkspaceModel', id, __props__, opts or pulumi.ResourceOptions())
@@ -810,6 +851,14 @@ class WorkspaceModel(pulumi.CustomResource):
         The source of the model. The community or organization to which the source model belongs, such as ModelScope or HuggingFace.
         """
         return pulumi.get(self, "origin")
+
+    @_builtins.property
+    @pulumi.getter(name="parameterSize")
+    def parameter_size(self) -> pulumi.Output[_builtins.int]:
+        """
+        The parameter size. Unit: M (million parameters). A value of `0` is treated as unset. Removing this argument keeps the current value.
+        """
+        return pulumi.get(self, "parameter_size")
 
     @_builtins.property
     @pulumi.getter

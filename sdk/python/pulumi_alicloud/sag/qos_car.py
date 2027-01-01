@@ -33,7 +33,7 @@ class QosCarArgs:
         The set of arguments for constructing a QosCar resource.
 
         :param pulumi.Input[_builtins.str] limit_type: The speed limiting method. Valid values: `Absolute`, `Percent`.
-        :param pulumi.Input[_builtins.int] priority: The priority of the specified stream.
+        :param pulumi.Input[_builtins.int] priority: The priority of the specified stream. Valid values: `1` to `3`. A smaller value indicates a higher priority; when priorities are equal, the rule delivered earlier takes precedence.
         :param pulumi.Input[_builtins.str] qos_id: The instance ID of the QoS.
         :param pulumi.Input[_builtins.str] description: The description of the QoS speed limiting rule.
         :param pulumi.Input[_builtins.int] max_bandwidth_abs: The maximum bandwidth allowed for the stream specified in the quintuple rule. This parameter is required when the value of the LimitType is Absolute.
@@ -41,7 +41,7 @@ class QosCarArgs:
         :param pulumi.Input[_builtins.int] min_bandwidth_abs: The minimum bandwidth allowed for the stream specified in the quintuple rule. This parameter is required when the value of the LimitType parameter is Absolute.
         :param pulumi.Input[_builtins.int] min_bandwidth_percent: The minimum bandwidth percentage allowed for the stream specified in the quintuple rule. It is based on the maximum upstream bandwidth you set for the associated SAG instance.This parameter is required when the value of the LimitType parameter is Percent.
         :param pulumi.Input[_builtins.str] name: The name of the QoS speed limiting rule..
-        :param pulumi.Input[_builtins.str] percent_source_type: The bandwidth type when the speed is limited based on percentage. Valid values: CcnBandwidth, InternetUpBandwidth.The default value is InternetUpBandwidth.
+        :param pulumi.Input[_builtins.str] percent_source_type: The bandwidth type when the speed is limited based on percentage. Valid values: `CcnBandwidth`, `InternetUpBandwidth`.The default value is InternetUpBandwidth.
         """
         pulumi.set(__self__, "limit_type", limit_type)
         pulumi.set(__self__, "priority", priority)
@@ -77,7 +77,7 @@ class QosCarArgs:
     @pulumi.getter
     def priority(self) -> pulumi.Input[_builtins.int]:
         """
-        The priority of the specified stream.
+        The priority of the specified stream. Valid values: `1` to `3`. A smaller value indicates a higher priority; when priorities are equal, the rule delivered earlier takes precedence.
         """
         return pulumi.get(self, "priority")
 
@@ -173,7 +173,7 @@ class QosCarArgs:
     @pulumi.getter(name="percentSourceType")
     def percent_source_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The bandwidth type when the speed is limited based on percentage. Valid values: CcnBandwidth, InternetUpBandwidth.The default value is InternetUpBandwidth.
+        The bandwidth type when the speed is limited based on percentage. Valid values: `CcnBandwidth`, `InternetUpBandwidth`.The default value is InternetUpBandwidth.
         """
         return pulumi.get(self, "percent_source_type")
 
@@ -205,8 +205,8 @@ class _QosCarState:
         :param pulumi.Input[_builtins.int] min_bandwidth_abs: The minimum bandwidth allowed for the stream specified in the quintuple rule. This parameter is required when the value of the LimitType parameter is Absolute.
         :param pulumi.Input[_builtins.int] min_bandwidth_percent: The minimum bandwidth percentage allowed for the stream specified in the quintuple rule. It is based on the maximum upstream bandwidth you set for the associated SAG instance.This parameter is required when the value of the LimitType parameter is Percent.
         :param pulumi.Input[_builtins.str] name: The name of the QoS speed limiting rule..
-        :param pulumi.Input[_builtins.str] percent_source_type: The bandwidth type when the speed is limited based on percentage. Valid values: CcnBandwidth, InternetUpBandwidth.The default value is InternetUpBandwidth.
-        :param pulumi.Input[_builtins.int] priority: The priority of the specified stream.
+        :param pulumi.Input[_builtins.str] percent_source_type: The bandwidth type when the speed is limited based on percentage. Valid values: `CcnBandwidth`, `InternetUpBandwidth`.The default value is InternetUpBandwidth.
+        :param pulumi.Input[_builtins.int] priority: The priority of the specified stream. Valid values: `1` to `3`. A smaller value indicates a higher priority; when priorities are equal, the rule delivered earlier takes precedence.
         :param pulumi.Input[_builtins.str] qos_id: The instance ID of the QoS.
         """
         if description is not None:
@@ -318,7 +318,7 @@ class _QosCarState:
     @pulumi.getter(name="percentSourceType")
     def percent_source_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The bandwidth type when the speed is limited based on percentage. Valid values: CcnBandwidth, InternetUpBandwidth.The default value is InternetUpBandwidth.
+        The bandwidth type when the speed is limited based on percentage. Valid values: `CcnBandwidth`, `InternetUpBandwidth`.The default value is InternetUpBandwidth.
         """
         return pulumi.get(self, "percent_source_type")
 
@@ -330,7 +330,7 @@ class _QosCarState:
     @pulumi.getter
     def priority(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The priority of the specified stream.
+        The priority of the specified stream. Valid values: `1` to `3`. A smaller value indicates a higher priority; when priorities are equal, the rule delivered earlier takes precedence.
         """
         return pulumi.get(self, "priority")
 
@@ -421,8 +421,8 @@ class QosCar(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] min_bandwidth_abs: The minimum bandwidth allowed for the stream specified in the quintuple rule. This parameter is required when the value of the LimitType parameter is Absolute.
         :param pulumi.Input[_builtins.int] min_bandwidth_percent: The minimum bandwidth percentage allowed for the stream specified in the quintuple rule. It is based on the maximum upstream bandwidth you set for the associated SAG instance.This parameter is required when the value of the LimitType parameter is Percent.
         :param pulumi.Input[_builtins.str] name: The name of the QoS speed limiting rule..
-        :param pulumi.Input[_builtins.str] percent_source_type: The bandwidth type when the speed is limited based on percentage. Valid values: CcnBandwidth, InternetUpBandwidth.The default value is InternetUpBandwidth.
-        :param pulumi.Input[_builtins.int] priority: The priority of the specified stream.
+        :param pulumi.Input[_builtins.str] percent_source_type: The bandwidth type when the speed is limited based on percentage. Valid values: `CcnBandwidth`, `InternetUpBandwidth`.The default value is InternetUpBandwidth.
+        :param pulumi.Input[_builtins.int] priority: The priority of the specified stream. Valid values: `1` to `3`. A smaller value indicates a higher priority; when priorities are equal, the rule delivered earlier takes precedence.
         :param pulumi.Input[_builtins.str] qos_id: The instance ID of the QoS.
         """
         ...
@@ -561,8 +561,8 @@ class QosCar(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] min_bandwidth_abs: The minimum bandwidth allowed for the stream specified in the quintuple rule. This parameter is required when the value of the LimitType parameter is Absolute.
         :param pulumi.Input[_builtins.int] min_bandwidth_percent: The minimum bandwidth percentage allowed for the stream specified in the quintuple rule. It is based on the maximum upstream bandwidth you set for the associated SAG instance.This parameter is required when the value of the LimitType parameter is Percent.
         :param pulumi.Input[_builtins.str] name: The name of the QoS speed limiting rule..
-        :param pulumi.Input[_builtins.str] percent_source_type: The bandwidth type when the speed is limited based on percentage. Valid values: CcnBandwidth, InternetUpBandwidth.The default value is InternetUpBandwidth.
-        :param pulumi.Input[_builtins.int] priority: The priority of the specified stream.
+        :param pulumi.Input[_builtins.str] percent_source_type: The bandwidth type when the speed is limited based on percentage. Valid values: `CcnBandwidth`, `InternetUpBandwidth`.The default value is InternetUpBandwidth.
+        :param pulumi.Input[_builtins.int] priority: The priority of the specified stream. Valid values: `1` to `3`. A smaller value indicates a higher priority; when priorities are equal, the rule delivered earlier takes precedence.
         :param pulumi.Input[_builtins.str] qos_id: The instance ID of the QoS.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -667,7 +667,7 @@ class QosCar(pulumi.CustomResource):
     @pulumi.getter(name="percentSourceType")
     def percent_source_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The bandwidth type when the speed is limited based on percentage. Valid values: CcnBandwidth, InternetUpBandwidth.The default value is InternetUpBandwidth.
+        The bandwidth type when the speed is limited based on percentage. Valid values: `CcnBandwidth`, `InternetUpBandwidth`.The default value is InternetUpBandwidth.
         """
         return pulumi.get(self, "percent_source_type")
 
@@ -675,7 +675,7 @@ class QosCar(pulumi.CustomResource):
     @pulumi.getter
     def priority(self) -> pulumi.Output[_builtins.int]:
         """
-        The priority of the specified stream.
+        The priority of the specified stream. Valid values: `1` to `3`. A smaller value indicates a higher priority; when priorities are equal, the rule delivered earlier takes precedence.
         """
         return pulumi.get(self, "priority")
 

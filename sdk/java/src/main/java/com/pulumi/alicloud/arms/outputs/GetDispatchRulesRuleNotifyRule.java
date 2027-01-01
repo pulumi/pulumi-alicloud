@@ -13,12 +13,12 @@ import java.util.Objects;
 @CustomType
 public final class GetDispatchRulesRuleNotifyRule {
     /**
-     * @return A list of notification methods.
+     * @return (List) A list of notification methods.
      * 
      */
     private List<String> notifyChannels;
     /**
-     * @return (Available since v1.237.0) End time of notification.
+     * @return (String, Available since v1.237.0) End time of notification.
      * 
      */
     private String notifyEndTime;
@@ -28,21 +28,21 @@ public final class GetDispatchRulesRuleNotifyRule {
      */
     private List<GetDispatchRulesRuleNotifyRuleNotifyObject> notifyObjects;
     /**
-     * @return (Available since v1.237.0) Start time of notification.
+     * @return (String, Available since v1.237.0) Start time of notification.
      * 
      */
     private String notifyStartTime;
 
     private GetDispatchRulesRuleNotifyRule() {}
     /**
-     * @return A list of notification methods.
+     * @return (List) A list of notification methods.
      * 
      */
     public List<String> notifyChannels() {
         return this.notifyChannels;
     }
     /**
-     * @return (Available since v1.237.0) End time of notification.
+     * @return (String, Available since v1.237.0) End time of notification.
      * 
      */
     public String notifyEndTime() {
@@ -56,7 +56,7 @@ public final class GetDispatchRulesRuleNotifyRule {
         return this.notifyObjects;
     }
     /**
-     * @return (Available since v1.237.0) Start time of notification.
+     * @return (String, Available since v1.237.0) Start time of notification.
      * 
      */
     public String notifyStartTime() {

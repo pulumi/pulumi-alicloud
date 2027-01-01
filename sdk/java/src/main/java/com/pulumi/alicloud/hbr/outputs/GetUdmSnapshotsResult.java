@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetUdmSnapshotsResult {
     /**
-     * @return Cloud disk ID. This field is valid only when SourceType = UDM_ECS_DISK.
+     * @return (String) Cloud disk ID. This field is valid only when SourceType = UDM_ECS_DISK.
      * 
      */
     private @Nullable String diskId;
@@ -27,40 +27,40 @@ public final class GetUdmSnapshotsResult {
      */
     private String id;
     /**
-     * @return A list of Udm Snapshot IDs.
+     * @return (List) A list of Udm Snapshot IDs.
      * 
      */
     private List<String> ids;
     /**
-     * @return ECS instance ID
+     * @return (String) ECS instance ID
      * 
      */
     private String instanceId;
     /**
-     * @return The ID of the backup job that creates the snapshot.
+     * @return (String) The ID of the backup job that creates the snapshot.
      * 
      */
     private @Nullable String jobId;
     private @Nullable String outputFile;
     /**
-     * @return A list of Udm Snapshot Entries. Each element contains the following attributes:
+     * @return A list of Udm Snapshot Entries.
      * 
      */
     private List<GetUdmSnapshotsSnapshot> snapshots;
     /**
-     * @return Data source type. Only UDM_ECS and UDM_ECS_DISK are supported.
+     * @return (String) Data source type. Only UDM_ECS and UDM_ECS_DISK are supported.
      * 
      */
     private String sourceType;
     /**
-     * @return Start Time
+     * @return (Int) Start Time
      * 
      */
     private Integer startTime;
 
     private GetUdmSnapshotsResult() {}
     /**
-     * @return Cloud disk ID. This field is valid only when SourceType = UDM_ECS_DISK.
+     * @return (String) Cloud disk ID. This field is valid only when SourceType = UDM_ECS_DISK.
      * 
      */
     public Optional<String> diskId() {
@@ -77,21 +77,21 @@ public final class GetUdmSnapshotsResult {
         return this.id;
     }
     /**
-     * @return A list of Udm Snapshot IDs.
+     * @return (List) A list of Udm Snapshot IDs.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return ECS instance ID
+     * @return (String) ECS instance ID
      * 
      */
     public String instanceId() {
         return this.instanceId;
     }
     /**
-     * @return The ID of the backup job that creates the snapshot.
+     * @return (String) The ID of the backup job that creates the snapshot.
      * 
      */
     public Optional<String> jobId() {
@@ -101,21 +101,21 @@ public final class GetUdmSnapshotsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of Udm Snapshot Entries. Each element contains the following attributes:
+     * @return A list of Udm Snapshot Entries.
      * 
      */
     public List<GetUdmSnapshotsSnapshot> snapshots() {
         return this.snapshots;
     }
     /**
-     * @return Data source type. Only UDM_ECS and UDM_ECS_DISK are supported.
+     * @return (String) Data source type. Only UDM_ECS and UDM_ECS_DISK are supported.
      * 
      */
     public String sourceType() {
         return this.sourceType;
     }
     /**
-     * @return Start Time
+     * @return (Int) Start Time
      * 
      */
     public Integer startTime() {

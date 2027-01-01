@@ -157,7 +157,7 @@ export class Environment extends pulumi.CustomResource {
      */
     declare public readonly dropMetrics: pulumi.Output<string | undefined>;
     /**
-     * The first ID of the resource.
+     * (String) The first ID of the resource.
      */
     declare public /*out*/ readonly environmentId: pulumi.Output<string>;
     /**
@@ -169,17 +169,21 @@ export class Environment extends pulumi.CustomResource {
      * - Type of CS: ACK is currently supported. ManagedKubernetes, Kubernetes, ExternalKubernetes, and One are also supported.
      * - Type of ECS: currently supports ECS.
      * - Type of Cloud: currently supports Cloud.
+     * - `ECS`
+     * - `ACK`
+     * - `Cloud`
+     * - `ManagedKubernetes`
+     * - `Kubernetes`
+     * - `ExternalKubernetes`
+     * - `One`
      */
     declare public readonly environmentSubType: pulumi.Output<string>;
     /**
-     * Type of environment.
+     * Type of environment. Valid values: `ECS`, `CS`, `Cloud`.
      */
     declare public readonly environmentType: pulumi.Output<string>;
     /**
      * Hosting type:
-     * - none: unmanaged. The default value of the ACK cluster.
-     * - agent: Managed agent (including ksm). Default values of ASK, ACS, and Acone clusters.
-     * - agent-exproter: Managed agent and exporter. The default value of the cloud service type.
      */
     declare public readonly managedType: pulumi.Output<string>;
     /**
@@ -255,7 +259,7 @@ export interface EnvironmentState {
      */
     dropMetrics?: pulumi.Input<string | undefined>;
     /**
-     * The first ID of the resource.
+     * (String) The first ID of the resource.
      */
     environmentId?: pulumi.Input<string | undefined>;
     /**
@@ -267,17 +271,21 @@ export interface EnvironmentState {
      * - Type of CS: ACK is currently supported. ManagedKubernetes, Kubernetes, ExternalKubernetes, and One are also supported.
      * - Type of ECS: currently supports ECS.
      * - Type of Cloud: currently supports Cloud.
+     * - `ECS`
+     * - `ACK`
+     * - `Cloud`
+     * - `ManagedKubernetes`
+     * - `Kubernetes`
+     * - `ExternalKubernetes`
+     * - `One`
      */
     environmentSubType?: pulumi.Input<string | undefined>;
     /**
-     * Type of environment.
+     * Type of environment. Valid values: `ECS`, `CS`, `Cloud`.
      */
     environmentType?: pulumi.Input<string | undefined>;
     /**
      * Hosting type:
-     * - none: unmanaged. The default value of the ACK cluster.
-     * - agent: Managed agent (including ksm). Default values of ASK, ACS, and Acone clusters.
-     * - agent-exproter: Managed agent and exporter. The default value of the cloud service type.
      */
     managedType?: pulumi.Input<string | undefined>;
     /**
@@ -315,17 +323,21 @@ export interface EnvironmentArgs {
      * - Type of CS: ACK is currently supported. ManagedKubernetes, Kubernetes, ExternalKubernetes, and One are also supported.
      * - Type of ECS: currently supports ECS.
      * - Type of Cloud: currently supports Cloud.
+     * - `ECS`
+     * - `ACK`
+     * - `Cloud`
+     * - `ManagedKubernetes`
+     * - `Kubernetes`
+     * - `ExternalKubernetes`
+     * - `One`
      */
     environmentSubType: pulumi.Input<string>;
     /**
-     * Type of environment.
+     * Type of environment. Valid values: `ECS`, `CS`, `Cloud`.
      */
     environmentType: pulumi.Input<string>;
     /**
      * Hosting type:
-     * - none: unmanaged. The default value of the ACK cluster.
-     * - agent: Managed agent (including ksm). Default values of ASK, ACS, and Acone clusters.
-     * - agent-exproter: Managed agent and exporter. The default value of the cloud service type.
      */
     managedType?: pulumi.Input<string | undefined>;
     /**

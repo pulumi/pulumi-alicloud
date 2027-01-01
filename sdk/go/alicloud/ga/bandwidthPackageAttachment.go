@@ -80,11 +80,13 @@ type BandwidthPackageAttachment struct {
 
 	// The ID of the Global Accelerator instance.
 	AcceleratorId pulumi.StringOutput `pulumi:"acceleratorId"`
-	// Accelerators bound with current Bandwidth Package.
+	// (List) Accelerators bound with current Bandwidth Package.
 	Accelerators pulumi.StringArrayOutput `pulumi:"accelerators"`
-	// The ID of the Bandwidth Package. **NOTE:** From version 1.192.0, `bandwidthPackageId` can be modified.
+	// The ID of the Bandwidth Package.
+	//
+	// > **NOTE:** From version 1.192.0, `bandwidthPackageId` can be modified.
 	BandwidthPackageId pulumi.StringOutput `pulumi:"bandwidthPackageId"`
-	// State of Bandwidth Package.
+	// (String) State of Bandwidth Package.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -126,22 +128,26 @@ func GetBandwidthPackageAttachment(ctx *pulumi.Context,
 type bandwidthPackageAttachmentState struct {
 	// The ID of the Global Accelerator instance.
 	AcceleratorId *string `pulumi:"acceleratorId"`
-	// Accelerators bound with current Bandwidth Package.
+	// (List) Accelerators bound with current Bandwidth Package.
 	Accelerators []string `pulumi:"accelerators"`
-	// The ID of the Bandwidth Package. **NOTE:** From version 1.192.0, `bandwidthPackageId` can be modified.
+	// The ID of the Bandwidth Package.
+	//
+	// > **NOTE:** From version 1.192.0, `bandwidthPackageId` can be modified.
 	BandwidthPackageId *string `pulumi:"bandwidthPackageId"`
-	// State of Bandwidth Package.
+	// (String) State of Bandwidth Package.
 	Status *string `pulumi:"status"`
 }
 
 type BandwidthPackageAttachmentState struct {
 	// The ID of the Global Accelerator instance.
 	AcceleratorId pulumi.StringPtrInput
-	// Accelerators bound with current Bandwidth Package.
+	// (List) Accelerators bound with current Bandwidth Package.
 	Accelerators pulumi.StringArrayInput
-	// The ID of the Bandwidth Package. **NOTE:** From version 1.192.0, `bandwidthPackageId` can be modified.
+	// The ID of the Bandwidth Package.
+	//
+	// > **NOTE:** From version 1.192.0, `bandwidthPackageId` can be modified.
 	BandwidthPackageId pulumi.StringPtrInput
-	// State of Bandwidth Package.
+	// (String) State of Bandwidth Package.
 	Status pulumi.StringPtrInput
 }
 
@@ -158,7 +164,9 @@ func BandwidthPackageAttachmentExists(ctx *pulumi.Context,
 type bandwidthPackageAttachmentArgs struct {
 	// The ID of the Global Accelerator instance.
 	AcceleratorId string `pulumi:"acceleratorId"`
-	// The ID of the Bandwidth Package. **NOTE:** From version 1.192.0, `bandwidthPackageId` can be modified.
+	// The ID of the Bandwidth Package.
+	//
+	// > **NOTE:** From version 1.192.0, `bandwidthPackageId` can be modified.
 	BandwidthPackageId string `pulumi:"bandwidthPackageId"`
 }
 
@@ -166,7 +174,9 @@ type bandwidthPackageAttachmentArgs struct {
 type BandwidthPackageAttachmentArgs struct {
 	// The ID of the Global Accelerator instance.
 	AcceleratorId pulumi.StringInput
-	// The ID of the Bandwidth Package. **NOTE:** From version 1.192.0, `bandwidthPackageId` can be modified.
+	// The ID of the Bandwidth Package.
+	//
+	// > **NOTE:** From version 1.192.0, `bandwidthPackageId` can be modified.
 	BandwidthPackageId pulumi.StringInput
 }
 
@@ -262,17 +272,19 @@ func (o BandwidthPackageAttachmentOutput) AcceleratorId() pulumi.StringOutput {
 	return o.ApplyT(func(v *BandwidthPackageAttachment) pulumi.StringOutput { return v.AcceleratorId }).(pulumi.StringOutput)
 }
 
-// Accelerators bound with current Bandwidth Package.
+// (List) Accelerators bound with current Bandwidth Package.
 func (o BandwidthPackageAttachmentOutput) Accelerators() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *BandwidthPackageAttachment) pulumi.StringArrayOutput { return v.Accelerators }).(pulumi.StringArrayOutput)
 }
 
-// The ID of the Bandwidth Package. **NOTE:** From version 1.192.0, `bandwidthPackageId` can be modified.
+// The ID of the Bandwidth Package.
+//
+// > **NOTE:** From version 1.192.0, `bandwidthPackageId` can be modified.
 func (o BandwidthPackageAttachmentOutput) BandwidthPackageId() pulumi.StringOutput {
 	return o.ApplyT(func(v *BandwidthPackageAttachment) pulumi.StringOutput { return v.BandwidthPackageId }).(pulumi.StringOutput)
 }
 
-// State of Bandwidth Package.
+// (String) State of Bandwidth Package.
 func (o BandwidthPackageAttachmentOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *BandwidthPackageAttachment) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

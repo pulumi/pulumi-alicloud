@@ -18,7 +18,7 @@ namespace Pulumi.AliCloud.CloudFirewall.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetVpcFirewallsFirewallLocalVpcLocalVpcCidrTableListLocalRouteEntryListResult> LocalRouteEntryLists;
         /// <summary>
-        /// The ID of the route table of the local VPC.
+        /// (String) The ID of the route table of the local VPC.
         /// </summary>
         public readonly string LocalRouteTableId;
 

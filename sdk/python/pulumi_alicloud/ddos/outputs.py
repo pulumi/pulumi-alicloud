@@ -106,7 +106,7 @@ class BgpPolicyContent(dict):
         :param _builtins.bool enable_drop_icmp: Switch to discard ICMP.
         :param _builtins.bool enable_intelligence: Whether the intelligent switch is on.
         :param Sequence['BgpPolicyContentFingerPrintRuleListArgs'] finger_print_rule_lists: Fingerprint Rules. See `finger_print_rule_list` below.
-        :param _builtins.str intelligence_level: Smart mode. Valid values: weak, hard, and default.
+        :param _builtins.str intelligence_level: Smart mode. Valid values: `weak`, `hard`, and `default`.
         :param Sequence['BgpPolicyContentLayer4RuleListArgs'] layer4_rule_lists: L4 protection rules. See `layer4_rule_list` below.
         :param Sequence['BgpPolicyContentPortRuleListArgs'] port_rule_lists: Port Rule List. See `port_rule_list` below.
         :param Sequence[_builtins.int] reflect_block_udp_port_lists: Reflective port filtering.
@@ -189,7 +189,7 @@ class BgpPolicyContent(dict):
     @pulumi.getter(name="intelligenceLevel")
     def intelligence_level(self) -> Optional[_builtins.str]:
         """
-        Smart mode. Valid values: weak, hard, and default.
+        Smart mode. Valid values: `weak`, `hard`, and `default`.
         """
         return pulumi.get(self, "intelligence_level")
 
@@ -323,7 +323,7 @@ class BgpPolicyContentFingerPrintRuleList(dict):
         :param _builtins.int src_port_start: Source port start 0-65535.
         :param _builtins.str finger_print_rule_id: The UUID of the rule is required to be deleted and modified, and it is not required to be created.
         :param _builtins.int offset: Offset.
-        :param _builtins.str payload_bytes: Load match, hexadecimal string; Similar to 'abcd'.
+        :param _builtins.str payload_bytes: Load match, hexadecimal string; Similar to `abcd`.
         :param _builtins.int rate_value: Speed limit value 1-100000.
         """
         pulumi.set(__self__, "dst_port_end", dst_port_end)
@@ -436,7 +436,7 @@ class BgpPolicyContentFingerPrintRuleList(dict):
     @pulumi.getter(name="payloadBytes")
     def payload_bytes(self) -> Optional[_builtins.str]:
         """
-        Load match, hexadecimal string; Similar to 'abcd'.
+        Load match, hexadecimal string; Similar to `abcd`.
         """
         return pulumi.get(self, "payload_bytes")
 
@@ -477,7 +477,7 @@ class BgpPolicyContentLayer4RuleList(dict):
                  name: _builtins.str,
                  priority: _builtins.int):
         """
-        :param _builtins.str action: 1 for observation 2 for blocking.
+        :param _builtins.str action: The action of the layer 4 rule. Valid values: `observe` and `block`.
         :param Sequence['BgpPolicyContentLayer4RuleListConditionListArgs'] condition_lists: Matching Condition. See `condition_list` below.
         :param _builtins.int limited: .
         :param _builtins.str match: 0 indicates that the condition is not met 1 indicates that the condition is met.
@@ -497,7 +497,7 @@ class BgpPolicyContentLayer4RuleList(dict):
     @pulumi.getter
     def action(self) -> _builtins.str:
         """
-        1 for observation 2 for blocking.
+        The action of the layer 4 rule. Valid values: `observe` and `block`.
         """
         return pulumi.get(self, "action")
 
@@ -747,7 +747,7 @@ class BgpPolicyContentSourceBlockList(dict):
         :param _builtins.int block_expire_seconds: Statistical cycle range 60-1200.
         :param _builtins.int every_seconds: The time (unit second) for automatically releasing the black after triggering the speed limit is 60~2592000.
         :param _builtins.int exceed_limit_times: The number of times the speed limit is exceeded in a statistical period ranges from 1 to 1200.
-        :param _builtins.int type: Type
+        :param _builtins.int type: The type of the policy, for example `l4`.
         """
         pulumi.set(__self__, "block_expire_seconds", block_expire_seconds)
         pulumi.set(__self__, "every_seconds", every_seconds)
@@ -782,7 +782,7 @@ class BgpPolicyContentSourceBlockList(dict):
     @pulumi.getter
     def type(self) -> _builtins.int:
         """
-        Type
+        The type of the policy, for example `l4`.
         """
         return pulumi.get(self, "type")
 
@@ -1428,7 +1428,9 @@ class SchedulerRuleRule(dict):
                  value_type: Optional[_builtins.int] = None):
         """
         :param _builtins.int priority: The priority of the rule.
-        :param _builtins.str region_id: The region where the interaction resource that is used in the scheduling rule is deployed. **NOTE:** This parameter is returned only if the RuleType parameter is set to 2.
+        :param _builtins.str region_id: The region where the interaction resource that is used in the scheduling rule is deployed.
+               
+               > **NOTE:** This parameter is returned only if the RuleType parameter is set to 2.
         :param _builtins.int status: The status of the scheduling rule.
         :param _builtins.str type: The address type of the interaction resource. Valid values:
                `A`: IPv4 address.
@@ -1465,7 +1467,9 @@ class SchedulerRuleRule(dict):
     @pulumi.getter(name="regionId")
     def region_id(self) -> Optional[_builtins.str]:
         """
-        The region where the interaction resource that is used in the scheduling rule is deployed. **NOTE:** This parameter is returned only if the RuleType parameter is set to 2.
+        The region where the interaction resource that is used in the scheduling rule is deployed.
+
+        > **NOTE:** This parameter is returned only if the RuleType parameter is set to 2.
         """
         return pulumi.get(self, "region_id")
 
@@ -1521,15 +1525,15 @@ class GetDdosBgpInstancesInstanceResult(dict):
                  region: _builtins.str,
                  type: _builtins.str):
         """
-        :param _builtins.int bandwidth: The instance's elastic defend bandwidth.
-        :param _builtins.int base_bandwidth: The instance's base defend bandwidth.
-        :param _builtins.str id: The instance's id.
-        :param _builtins.int ip_count: The instance's count of ip config.
-        :param _builtins.str ip_type: The instance's IP version.
-        :param _builtins.str name: The instance's remark.
-        :param _builtins.int normal_bandwidth: Normal defend bandwidth of the instance. The unit is Gbps.
-        :param _builtins.str region: The instance's region.
-        :param _builtins.str type: The instance's type.
+        :param _builtins.int bandwidth: (Int) The instance's elastic defend bandwidth.
+        :param _builtins.int base_bandwidth: (Int) The instance's base defend bandwidth.
+        :param _builtins.str id: (String) The instance's id.
+        :param _builtins.int ip_count: (Int) The instance's count of ip config.
+        :param _builtins.str ip_type: (String) The instance's IP version.
+        :param _builtins.str name: (String) The instance's remark.
+        :param _builtins.int normal_bandwidth: (Int) Normal defend bandwidth of the instance. The unit is Gbps.
+        :param _builtins.str region: (String) The instance's region.
+        :param _builtins.str type: (String) The instance's type.
         """
         pulumi.set(__self__, "bandwidth", bandwidth)
         pulumi.set(__self__, "base_bandwidth", base_bandwidth)
@@ -1545,7 +1549,7 @@ class GetDdosBgpInstancesInstanceResult(dict):
     @pulumi.getter
     def bandwidth(self) -> _builtins.int:
         """
-        The instance's elastic defend bandwidth.
+        (Int) The instance's elastic defend bandwidth.
         """
         return pulumi.get(self, "bandwidth")
 
@@ -1553,7 +1557,7 @@ class GetDdosBgpInstancesInstanceResult(dict):
     @pulumi.getter(name="baseBandwidth")
     def base_bandwidth(self) -> _builtins.int:
         """
-        The instance's base defend bandwidth.
+        (Int) The instance's base defend bandwidth.
         """
         return pulumi.get(self, "base_bandwidth")
 
@@ -1561,7 +1565,7 @@ class GetDdosBgpInstancesInstanceResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The instance's id.
+        (String) The instance's id.
         """
         return pulumi.get(self, "id")
 
@@ -1569,7 +1573,7 @@ class GetDdosBgpInstancesInstanceResult(dict):
     @pulumi.getter(name="ipCount")
     def ip_count(self) -> _builtins.int:
         """
-        The instance's count of ip config.
+        (Int) The instance's count of ip config.
         """
         return pulumi.get(self, "ip_count")
 
@@ -1577,7 +1581,7 @@ class GetDdosBgpInstancesInstanceResult(dict):
     @pulumi.getter(name="ipType")
     def ip_type(self) -> _builtins.str:
         """
-        The instance's IP version.
+        (String) The instance's IP version.
         """
         return pulumi.get(self, "ip_type")
 
@@ -1585,7 +1589,7 @@ class GetDdosBgpInstancesInstanceResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The instance's remark.
+        (String) The instance's remark.
         """
         return pulumi.get(self, "name")
 
@@ -1593,7 +1597,7 @@ class GetDdosBgpInstancesInstanceResult(dict):
     @pulumi.getter(name="normalBandwidth")
     def normal_bandwidth(self) -> _builtins.int:
         """
-        Normal defend bandwidth of the instance. The unit is Gbps.
+        (Int) Normal defend bandwidth of the instance. The unit is Gbps.
         """
         return pulumi.get(self, "normal_bandwidth")
 
@@ -1601,7 +1605,7 @@ class GetDdosBgpInstancesInstanceResult(dict):
     @pulumi.getter
     def region(self) -> _builtins.str:
         """
-        The instance's region.
+        (String) The instance's region.
         """
         return pulumi.get(self, "region")
 
@@ -1609,7 +1613,7 @@ class GetDdosBgpInstancesInstanceResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The instance's type.
+        (String) The instance's type.
         """
         return pulumi.get(self, "type")
 
@@ -1623,11 +1627,11 @@ class GetDdosBgpIpsIpResult(dict):
                  product: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str id: The ID of the Ip. The value formats as `<instance_id>:<ip>`.
+        :param _builtins.str id: (String) The ID of the Ip. The value formats as `<instance_id>:<ip>`.
         :param _builtins.str instance_id: The ID of the native protection enterprise instance to be operated.
-        :param _builtins.str ip: The IP address.
-        :param _builtins.str product: The type of cloud asset to which the IP address belongs.
-        :param _builtins.str status: The current state of the IP address.
+        :param _builtins.str ip: (String) The IP address.
+        :param _builtins.str product: (String) The type of cloud asset to which the IP address belongs.
+        :param _builtins.str status: The current state of the IP address. Valid Value:
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "instance_id", instance_id)
@@ -1639,7 +1643,7 @@ class GetDdosBgpIpsIpResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Ip. The value formats as `<instance_id>:<ip>`.
+        (String) The ID of the Ip. The value formats as `<instance_id>:<ip>`.
         """
         return pulumi.get(self, "id")
 
@@ -1655,7 +1659,7 @@ class GetDdosBgpIpsIpResult(dict):
     @pulumi.getter
     def ip(self) -> _builtins.str:
         """
-        The IP address.
+        (String) The IP address.
         """
         return pulumi.get(self, "ip")
 
@@ -1663,7 +1667,7 @@ class GetDdosBgpIpsIpResult(dict):
     @pulumi.getter
     def product(self) -> _builtins.str:
         """
-        The type of cloud asset to which the IP address belongs.
+        (String) The type of cloud asset to which the IP address belongs.
         """
         return pulumi.get(self, "product")
 
@@ -1671,7 +1675,7 @@ class GetDdosBgpIpsIpResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The current state of the IP address.
+        The current state of the IP address. Valid Value:
         """
         return pulumi.get(self, "status")
 
@@ -1698,24 +1702,24 @@ class GetDdosCooDomainResourcesResourceResult(dict):
                  ssl_protocols: _builtins.str,
                  white_lists: Sequence[_builtins.str]):
         """
-        :param Sequence[_builtins.str] black_lists: The IP addresses in the blacklist for the domain name.
-        :param _builtins.bool cc_enabled: Whether frequency control guard (CC guard) is enabled. Values: `True`: Opened, `False`: Not enabled.
-        :param _builtins.bool cc_rule_enabled: Whether custom frequency control guard (CC guard) is enabled. Values: `True`: Opened, `False`: Not enabled.
-        :param _builtins.str cc_template: The mode of the Frequency Control policy.
-        :param _builtins.str cert_name: The name of the certificate.
-        :param _builtins.str domain: The domain name of the website that you want to add to the instance.
-        :param _builtins.bool http2_enable: Whether Http2.0 is enabled.
-        :param _builtins.str https_ext: The advanced HTTPS settings.
-        :param _builtins.str id: The ID of the Domain Resource.
+        :param Sequence[_builtins.str] black_lists: (List) The IP addresses in the blacklist for the domain name.
+        :param _builtins.bool cc_enabled: (Bool) Whether frequency control guard (CC guard) is enabled. Values: `True`: Opened, `False`: Not enabled.
+        :param _builtins.bool cc_rule_enabled: (Bool) Whether custom frequency control guard (CC guard) is enabled. Values: `True`: Opened, `False`: Not enabled.
+        :param _builtins.str cc_template: (String) The mode of the Frequency Control policy.
+        :param _builtins.str cert_name: (String) The name of the certificate.
+        :param _builtins.str domain: (String) The domain name of the website that you want to add to the instance.
+        :param _builtins.bool http2_enable: (Bool) Whether Http2.0 is enabled.
+        :param _builtins.str https_ext: (String) The advanced HTTPS settings.
+        :param _builtins.str id: (String) The ID of the Domain Resource.
         :param Sequence[_builtins.str] instance_ids: A ID list of Ddoscoo instance.
-        :param _builtins.str policy_mode: The type of backload algorithm.
-        :param _builtins.bool proxy_enabled: Whether the website service forwarding rules have been turned on.
+        :param _builtins.str policy_mode: (String) The type of backload algorithm.
+        :param _builtins.bool proxy_enabled: (Bool) Whether the website service forwarding rules have been turned on.
         :param Sequence['GetDdosCooDomainResourcesResourceProxyTypeArgs'] proxy_types: Protocol type and port number information.
-        :param Sequence[_builtins.str] real_servers: Server address information of the source station.
-        :param _builtins.int rs_type: Server address type.
-        :param _builtins.str ssl_ciphers: The type of the cipher suite.
-        :param _builtins.str ssl_protocols: The version of the TLS protocol.
-        :param Sequence[_builtins.str] white_lists: The IP addresses in the whitelist for the domain name.
+        :param Sequence[_builtins.str] real_servers: (List) Server address information of the source station.
+        :param _builtins.int rs_type: (Int) Server address type.
+        :param _builtins.str ssl_ciphers: (String) The type of the cipher suite.
+        :param _builtins.str ssl_protocols: (String) The version of the TLS protocol.
+        :param Sequence[_builtins.str] white_lists: (List) The IP addresses in the whitelist for the domain name.
         """
         pulumi.set(__self__, "black_lists", black_lists)
         pulumi.set(__self__, "cc_enabled", cc_enabled)
@@ -1740,7 +1744,7 @@ class GetDdosCooDomainResourcesResourceResult(dict):
     @pulumi.getter(name="blackLists")
     def black_lists(self) -> Sequence[_builtins.str]:
         """
-        The IP addresses in the blacklist for the domain name.
+        (List) The IP addresses in the blacklist for the domain name.
         """
         return pulumi.get(self, "black_lists")
 
@@ -1748,7 +1752,7 @@ class GetDdosCooDomainResourcesResourceResult(dict):
     @pulumi.getter(name="ccEnabled")
     def cc_enabled(self) -> _builtins.bool:
         """
-        Whether frequency control guard (CC guard) is enabled. Values: `True`: Opened, `False`: Not enabled.
+        (Bool) Whether frequency control guard (CC guard) is enabled. Values: `True`: Opened, `False`: Not enabled.
         """
         return pulumi.get(self, "cc_enabled")
 
@@ -1756,7 +1760,7 @@ class GetDdosCooDomainResourcesResourceResult(dict):
     @pulumi.getter(name="ccRuleEnabled")
     def cc_rule_enabled(self) -> _builtins.bool:
         """
-        Whether custom frequency control guard (CC guard) is enabled. Values: `True`: Opened, `False`: Not enabled.
+        (Bool) Whether custom frequency control guard (CC guard) is enabled. Values: `True`: Opened, `False`: Not enabled.
         """
         return pulumi.get(self, "cc_rule_enabled")
 
@@ -1764,7 +1768,7 @@ class GetDdosCooDomainResourcesResourceResult(dict):
     @pulumi.getter(name="ccTemplate")
     def cc_template(self) -> _builtins.str:
         """
-        The mode of the Frequency Control policy.
+        (String) The mode of the Frequency Control policy.
         """
         return pulumi.get(self, "cc_template")
 
@@ -1772,7 +1776,7 @@ class GetDdosCooDomainResourcesResourceResult(dict):
     @pulumi.getter(name="certName")
     def cert_name(self) -> _builtins.str:
         """
-        The name of the certificate.
+        (String) The name of the certificate.
         """
         return pulumi.get(self, "cert_name")
 
@@ -1780,7 +1784,7 @@ class GetDdosCooDomainResourcesResourceResult(dict):
     @pulumi.getter
     def domain(self) -> _builtins.str:
         """
-        The domain name of the website that you want to add to the instance.
+        (String) The domain name of the website that you want to add to the instance.
         """
         return pulumi.get(self, "domain")
 
@@ -1788,7 +1792,7 @@ class GetDdosCooDomainResourcesResourceResult(dict):
     @pulumi.getter(name="http2Enable")
     def http2_enable(self) -> _builtins.bool:
         """
-        Whether Http2.0 is enabled.
+        (Bool) Whether Http2.0 is enabled.
         """
         return pulumi.get(self, "http2_enable")
 
@@ -1796,7 +1800,7 @@ class GetDdosCooDomainResourcesResourceResult(dict):
     @pulumi.getter(name="httpsExt")
     def https_ext(self) -> _builtins.str:
         """
-        The advanced HTTPS settings.
+        (String) The advanced HTTPS settings.
         """
         return pulumi.get(self, "https_ext")
 
@@ -1804,7 +1808,7 @@ class GetDdosCooDomainResourcesResourceResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Domain Resource.
+        (String) The ID of the Domain Resource.
         """
         return pulumi.get(self, "id")
 
@@ -1820,7 +1824,7 @@ class GetDdosCooDomainResourcesResourceResult(dict):
     @pulumi.getter(name="policyMode")
     def policy_mode(self) -> _builtins.str:
         """
-        The type of backload algorithm.
+        (String) The type of backload algorithm.
         """
         return pulumi.get(self, "policy_mode")
 
@@ -1828,7 +1832,7 @@ class GetDdosCooDomainResourcesResourceResult(dict):
     @pulumi.getter(name="proxyEnabled")
     def proxy_enabled(self) -> _builtins.bool:
         """
-        Whether the website service forwarding rules have been turned on.
+        (Bool) Whether the website service forwarding rules have been turned on.
         """
         return pulumi.get(self, "proxy_enabled")
 
@@ -1844,7 +1848,7 @@ class GetDdosCooDomainResourcesResourceResult(dict):
     @pulumi.getter(name="realServers")
     def real_servers(self) -> Sequence[_builtins.str]:
         """
-        Server address information of the source station.
+        (List) Server address information of the source station.
         """
         return pulumi.get(self, "real_servers")
 
@@ -1852,7 +1856,7 @@ class GetDdosCooDomainResourcesResourceResult(dict):
     @pulumi.getter(name="rsType")
     def rs_type(self) -> _builtins.int:
         """
-        Server address type.
+        (Int) Server address type.
         """
         return pulumi.get(self, "rs_type")
 
@@ -1860,7 +1864,7 @@ class GetDdosCooDomainResourcesResourceResult(dict):
     @pulumi.getter(name="sslCiphers")
     def ssl_ciphers(self) -> _builtins.str:
         """
-        The type of the cipher suite.
+        (String) The type of the cipher suite.
         """
         return pulumi.get(self, "ssl_ciphers")
 
@@ -1868,7 +1872,7 @@ class GetDdosCooDomainResourcesResourceResult(dict):
     @pulumi.getter(name="sslProtocols")
     def ssl_protocols(self) -> _builtins.str:
         """
-        The version of the TLS protocol.
+        (String) The version of the TLS protocol.
         """
         return pulumi.get(self, "ssl_protocols")
 
@@ -1876,7 +1880,7 @@ class GetDdosCooDomainResourcesResourceResult(dict):
     @pulumi.getter(name="whiteLists")
     def white_lists(self) -> Sequence[_builtins.str]:
         """
-        The IP addresses in the whitelist for the domain name.
+        (List) The IP addresses in the whitelist for the domain name.
         """
         return pulumi.get(self, "white_lists")
 
@@ -1887,8 +1891,8 @@ class GetDdosCooDomainResourcesResourceProxyTypeResult(dict):
                  proxy_ports: Sequence[_builtins.int],
                  proxy_type: _builtins.str):
         """
-        :param Sequence[_builtins.int] proxy_ports: The forwarding port.
-        :param _builtins.str proxy_type: Protocol type.
+        :param Sequence[_builtins.int] proxy_ports: (List) The forwarding port.
+        :param _builtins.str proxy_type: (String) Protocol type.
         """
         pulumi.set(__self__, "proxy_ports", proxy_ports)
         pulumi.set(__self__, "proxy_type", proxy_type)
@@ -1897,7 +1901,7 @@ class GetDdosCooDomainResourcesResourceProxyTypeResult(dict):
     @pulumi.getter(name="proxyPorts")
     def proxy_ports(self) -> Sequence[_builtins.int]:
         """
-        The forwarding port.
+        (List) The forwarding port.
         """
         return pulumi.get(self, "proxy_ports")
 
@@ -1905,7 +1909,7 @@ class GetDdosCooDomainResourcesResourceProxyTypeResult(dict):
     @pulumi.getter(name="proxyType")
     def proxy_type(self) -> _builtins.str:
         """
-        Protocol type.
+        (String) Protocol type.
         """
         return pulumi.get(self, "proxy_type")
 
@@ -1930,22 +1934,22 @@ class GetDdosCooInstancesInstanceResult(dict):
                  service_bandwidth: _builtins.int,
                  status: _builtins.int):
         """
-        :param _builtins.int bandwidth: The instance's elastic defend bandwidth.
-        :param _builtins.int base_bandwidth: The instance's base defend bandwidth.
-        :param _builtins.int create_time: The creation time of the instance.
-        :param _builtins.int debt_status: The debt status of the instance.
-        :param _builtins.int domain_count: The instance's count of domain retransmission config.
-        :param _builtins.int edition: The edition of the instance.
-        :param _builtins.int enabled: The enabled of the instance.
-        :param _builtins.int expire_time: The expiry time of the instance.
-        :param _builtins.str id: The instance's id.
-        :param _builtins.str ip_mode: The ip mode of the instance.
-        :param _builtins.str ip_version: The ip version of the instance.
-        :param _builtins.str name: The instance's remark.
-        :param _builtins.int port_count: The instance's count of port retransmission config.
-        :param _builtins.str remark: The remark of the instance.
-        :param _builtins.int service_bandwidth: The instance's business bandwidth.
-        :param _builtins.int status: The status of the instance.
+        :param _builtins.int bandwidth: (Int) The instance's elastic defend bandwidth.
+        :param _builtins.int base_bandwidth: (Int) The instance's base defend bandwidth.
+        :param _builtins.int create_time: (Int) The creation time of the instance.
+        :param _builtins.int debt_status: (Int) The debt status of the instance.
+        :param _builtins.int domain_count: (Int) The instance's count of domain retransmission config.
+        :param _builtins.int edition: (Int) The edition of the instance.
+        :param _builtins.int enabled: (Int) The enabled of the instance.
+        :param _builtins.int expire_time: (Int) The expiry time of the instance.
+        :param _builtins.str id: (String) The instance's id.
+        :param _builtins.str ip_mode: (String) The ip mode of the instance.
+        :param _builtins.str ip_version: (String) The ip version of the instance.
+        :param _builtins.str name: (String) The instance's remark.
+        :param _builtins.int port_count: (Int) The instance's count of port retransmission config.
+        :param _builtins.str remark: (String) The remark of the instance.
+        :param _builtins.int service_bandwidth: (Int) The instance's business bandwidth.
+        :param _builtins.int status: (Int) The status of the instance.
         """
         pulumi.set(__self__, "bandwidth", bandwidth)
         pulumi.set(__self__, "base_bandwidth", base_bandwidth)
@@ -1968,7 +1972,7 @@ class GetDdosCooInstancesInstanceResult(dict):
     @pulumi.getter
     def bandwidth(self) -> _builtins.int:
         """
-        The instance's elastic defend bandwidth.
+        (Int) The instance's elastic defend bandwidth.
         """
         return pulumi.get(self, "bandwidth")
 
@@ -1976,7 +1980,7 @@ class GetDdosCooInstancesInstanceResult(dict):
     @pulumi.getter(name="baseBandwidth")
     def base_bandwidth(self) -> _builtins.int:
         """
-        The instance's base defend bandwidth.
+        (Int) The instance's base defend bandwidth.
         """
         return pulumi.get(self, "base_bandwidth")
 
@@ -1984,7 +1988,7 @@ class GetDdosCooInstancesInstanceResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.int:
         """
-        The creation time of the instance.
+        (Int) The creation time of the instance.
         """
         return pulumi.get(self, "create_time")
 
@@ -1992,7 +1996,7 @@ class GetDdosCooInstancesInstanceResult(dict):
     @pulumi.getter(name="debtStatus")
     def debt_status(self) -> _builtins.int:
         """
-        The debt status of the instance.
+        (Int) The debt status of the instance.
         """
         return pulumi.get(self, "debt_status")
 
@@ -2000,7 +2004,7 @@ class GetDdosCooInstancesInstanceResult(dict):
     @pulumi.getter(name="domainCount")
     def domain_count(self) -> _builtins.int:
         """
-        The instance's count of domain retransmission config.
+        (Int) The instance's count of domain retransmission config.
         """
         return pulumi.get(self, "domain_count")
 
@@ -2008,7 +2012,7 @@ class GetDdosCooInstancesInstanceResult(dict):
     @pulumi.getter
     def edition(self) -> _builtins.int:
         """
-        The edition of the instance.
+        (Int) The edition of the instance.
         """
         return pulumi.get(self, "edition")
 
@@ -2016,7 +2020,7 @@ class GetDdosCooInstancesInstanceResult(dict):
     @pulumi.getter
     def enabled(self) -> _builtins.int:
         """
-        The enabled of the instance.
+        (Int) The enabled of the instance.
         """
         return pulumi.get(self, "enabled")
 
@@ -2024,7 +2028,7 @@ class GetDdosCooInstancesInstanceResult(dict):
     @pulumi.getter(name="expireTime")
     def expire_time(self) -> _builtins.int:
         """
-        The expiry time of the instance.
+        (Int) The expiry time of the instance.
         """
         return pulumi.get(self, "expire_time")
 
@@ -2032,7 +2036,7 @@ class GetDdosCooInstancesInstanceResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The instance's id.
+        (String) The instance's id.
         """
         return pulumi.get(self, "id")
 
@@ -2040,7 +2044,7 @@ class GetDdosCooInstancesInstanceResult(dict):
     @pulumi.getter(name="ipMode")
     def ip_mode(self) -> _builtins.str:
         """
-        The ip mode of the instance.
+        (String) The ip mode of the instance.
         """
         return pulumi.get(self, "ip_mode")
 
@@ -2048,7 +2052,7 @@ class GetDdosCooInstancesInstanceResult(dict):
     @pulumi.getter(name="ipVersion")
     def ip_version(self) -> _builtins.str:
         """
-        The ip version of the instance.
+        (String) The ip version of the instance.
         """
         return pulumi.get(self, "ip_version")
 
@@ -2056,7 +2060,7 @@ class GetDdosCooInstancesInstanceResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The instance's remark.
+        (String) The instance's remark.
         """
         return pulumi.get(self, "name")
 
@@ -2064,7 +2068,7 @@ class GetDdosCooInstancesInstanceResult(dict):
     @pulumi.getter(name="portCount")
     def port_count(self) -> _builtins.int:
         """
-        The instance's count of port retransmission config.
+        (Int) The instance's count of port retransmission config.
         """
         return pulumi.get(self, "port_count")
 
@@ -2072,7 +2076,7 @@ class GetDdosCooInstancesInstanceResult(dict):
     @pulumi.getter
     def remark(self) -> _builtins.str:
         """
-        The remark of the instance.
+        (String) The remark of the instance.
         """
         return pulumi.get(self, "remark")
 
@@ -2080,7 +2084,7 @@ class GetDdosCooInstancesInstanceResult(dict):
     @pulumi.getter(name="serviceBandwidth")
     def service_bandwidth(self) -> _builtins.int:
         """
-        The instance's business bandwidth.
+        (Int) The instance's business bandwidth.
         """
         return pulumi.get(self, "service_bandwidth")
 
@@ -2088,7 +2092,7 @@ class GetDdosCooInstancesInstanceResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.int:
         """
-        The status of the instance.
+        (Int) The status of the instance.
         """
         return pulumi.get(self, "status")
 
@@ -2103,12 +2107,12 @@ class GetDdosCooPortsPortResult(dict):
                  instance_id: _builtins.str,
                  real_servers: Sequence[_builtins.str]):
         """
-        :param _builtins.str backend_port: The source station port.
+        :param _builtins.str backend_port: (String) The source station port.
         :param _builtins.str frontend_port: The forwarding port.
         :param _builtins.str frontend_protocol: The forwarding protocol. Valid values `tcp` and `udp`.
-        :param _builtins.str id: The ID of the Port.
+        :param _builtins.str id: (String) The ID of the Port.
         :param _builtins.str instance_id: The DdosCoo instance ID.
-        :param Sequence[_builtins.str] real_servers: List of source IP addresses.
+        :param Sequence[_builtins.str] real_servers: (List) List of source IP addresses.
         """
         pulumi.set(__self__, "backend_port", backend_port)
         pulumi.set(__self__, "frontend_port", frontend_port)
@@ -2121,7 +2125,7 @@ class GetDdosCooPortsPortResult(dict):
     @pulumi.getter(name="backendPort")
     def backend_port(self) -> _builtins.str:
         """
-        The source station port.
+        (String) The source station port.
         """
         return pulumi.get(self, "backend_port")
 
@@ -2145,7 +2149,7 @@ class GetDdosCooPortsPortResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Port.
+        (String) The ID of the Port.
         """
         return pulumi.get(self, "id")
 
@@ -2161,7 +2165,7 @@ class GetDdosCooPortsPortResult(dict):
     @pulumi.getter(name="realServers")
     def real_servers(self) -> Sequence[_builtins.str]:
         """
-        List of source IP addresses.
+        (List) List of source IP addresses.
         """
         return pulumi.get(self, "real_servers")
 

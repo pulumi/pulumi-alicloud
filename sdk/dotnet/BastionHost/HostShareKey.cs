@@ -111,7 +111,7 @@ namespace Pulumi.AliCloud.BastionHost
     public partial class HostShareKey : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         [Output("hostShareKeyId")]
         public Output<string> HostShareKeyId { get; private set; } = null!;
@@ -141,7 +141,7 @@ namespace Pulumi.AliCloud.BastionHost
         public Output<string> PrivateKey { get; private set; } = null!;
 
         /// <summary>
-        /// The fingerprint of the private key.
+        /// (String) The fingerprint of the private key.
         /// </summary>
         [Output("privateKeyFingerPrint")]
         public Output<string> PrivateKeyFingerPrint { get; private set; } = null!;
@@ -250,7 +250,7 @@ namespace Pulumi.AliCloud.BastionHost
     public sealed class HostShareKeyState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         [Input("hostShareKeyId")]
         public Input<string>? HostShareKeyId { get; set; }
@@ -300,7 +300,7 @@ namespace Pulumi.AliCloud.BastionHost
         }
 
         /// <summary>
-        /// The fingerprint of the private key.
+        /// (String) The fingerprint of the private key.
         /// </summary>
         [Input("privateKeyFingerPrint")]
         public Input<string>? PrivateKeyFingerPrint { get; set; }

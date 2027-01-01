@@ -14,47 +14,47 @@ namespace Pulumi.AliCloud.Ros.Outputs
     public sealed class GetTemplatesTemplateResult
     {
         /// <summary>
-        /// The ID of the change set.
+        /// (String) The ID of the change set.
         /// </summary>
         public readonly string ChangeSetId;
         /// <summary>
-        /// The description of the template. The description can be up to 256 characters in length.
+        /// (String) The description of the template. The description can be up to 256 characters in length.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of the Template.
+        /// (String) The ID of the Template.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Share Type.
+        /// Share Type. Valid Values: `Private`, `Shared`
         /// </summary>
         public readonly string ShareType;
         /// <summary>
-        /// The name of the stack group. The name must be unique in a region.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+        /// (String) The name of the stack group. The name must be unique in a region.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
         /// </summary>
         public readonly string StackGroupName;
         /// <summary>
-        /// The ID of the stack.
+        /// (String) The ID of the stack.
         /// </summary>
         public readonly string StackId;
         /// <summary>
-        /// Tags.
+        /// Query the resource bound to the tag. The format of the incoming value is `Json` string, including `TagKey` and `TagValue`. `TagKey` cannot be null, and `TagValue` can be empty. Format example `{"key1":"value1"}`.
         /// </summary>
         public readonly ImmutableDictionary<string, string> Tags;
         /// <summary>
-        /// The structure that contains the template body. The template body must be 1 to 524,288 bytes in length.  If the length of the template body is longer than required, we recommend that you add parameters to the HTTP POST request body to avoid request failures due to excessive length of URLs.  You must specify one of the TemplateBody and TemplateURL parameters, but you cannot specify both of them.
+        /// (String) The structure that contains the template body. The template body must be 1 to 524,288 bytes in length.  If the length of the template body is longer than required, we recommend that you add parameters to the HTTP POST request body to avoid request failures due to excessive length of URLs.  You must specify one of the TemplateBody and TemplateURL parameters, but you cannot specify both of them.
         /// </summary>
         public readonly string TemplateBody;
         /// <summary>
-        /// The ID of the template.
+        /// (String) The ID of the template.
         /// </summary>
         public readonly string TemplateId;
         /// <summary>
-        /// The name of the template.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+        /// The name of the template.  The name can be up to 255 characters in length and can contain digits, letters, Chinese characters, hyphens (-), and underscores (_). It must start with a letter or Chinese character.
         /// </summary>
         public readonly string TemplateName;
         /// <summary>
-        /// Template Version.
+        /// (String) Template Version.
         /// </summary>
         public readonly string TemplateVersion;
 

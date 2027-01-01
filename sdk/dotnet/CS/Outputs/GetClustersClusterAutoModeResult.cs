@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.CS.Outputs
     public sealed class GetClustersClusterAutoModeResult
     {
         /// <summary>
-        /// Whether to enable cluster automatic upgrade.
+        /// (Bool) Whether to enable cluster automatic upgrade.
         /// </summary>
         public readonly bool Enabled;
 

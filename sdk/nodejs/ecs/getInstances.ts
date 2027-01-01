@@ -90,11 +90,12 @@ export interface GetInstancesArgs {
      */
     resourceGroupId?: string;
     /**
-     * Instance status. Valid values: "Creating", "Starting", "Running", "Stopping" and "Stopped". If undefined, all statuses are considered.
+     * Instance status. Valid values: `Disabled`, `Pending`, `Resetting`, `Running`, `Starting`, `Stopped`, `Stopping`, `Upgrading`. If undefined, all statuses are considered.
      */
     status?: string;
     /**
      * A map of tags assigned to the ECS instances. It must be in the format:
+     *
      * ```typescript
      * import * as pulumi from "@pulumi/pulumi";
      * import * as alicloud from "@pulumi/alicloud";
@@ -123,7 +124,7 @@ export interface GetInstancesArgs {
  */
 export interface GetInstancesResult {
     /**
-     * Availability zone the instance belongs to.
+     * (String) Availability zone the instance belongs to.
      */
     readonly availabilityZone?: string;
     readonly enableDetails?: boolean;
@@ -133,45 +134,45 @@ export interface GetInstancesResult {
     readonly id: string;
     readonly ids: string[];
     /**
-     * Image ID the instance is using.
+     * (String) Image ID the instance is using.
      */
     readonly imageId?: string;
     readonly instanceName?: string;
     /**
-     * A list of instances. Each element contains the following attributes:
+     * A list of instances.
      */
     readonly instances: outputs.ecs.GetInstancesInstance[];
     readonly nameRegex?: string;
     /**
-     * A list of instances names.
+     * (List) A list of instances names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     readonly pageNumber?: number;
     readonly pageSize?: number;
     /**
-     * The Ram role name.
+     * (String) The Ram role name.
      */
     readonly ramRoleName?: string;
     /**
-     * The Id of resource group.
+     * (String) The Id of resource group.
      */
     readonly resourceGroupId?: string;
     /**
-     * Instance current status.
+     * (String) Instance current status.
      */
     readonly status?: string;
     /**
-     * A map of tags assigned to the ECS instance.
+     * (Map) A map of tags assigned to the ECS instance.
      */
     readonly tags?: {[key: string]: string};
     readonly totalCount: number;
     /**
-     * ID of the VPC the instance belongs to.
+     * (String) ID of the VPC the instance belongs to.
      */
     readonly vpcId?: string;
     /**
-     * ID of the vSwitch the instance belongs to.
+     * (String) ID of the vSwitch the instance belongs to.
      */
     readonly vswitchId?: string;
 }
@@ -259,11 +260,12 @@ export interface GetInstancesOutputArgs {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * Instance status. Valid values: "Creating", "Starting", "Running", "Stopping" and "Stopped". If undefined, all statuses are considered.
+     * Instance status. Valid values: `Disabled`, `Pending`, `Resetting`, `Running`, `Starting`, `Stopped`, `Stopping`, `Upgrading`. If undefined, all statuses are considered.
      */
     status?: pulumi.Input<string | undefined>;
     /**
      * A map of tags assigned to the ECS instances. It must be in the format:
+     *
      * ```typescript
      * import * as pulumi from "@pulumi/pulumi";
      * import * as alicloud from "@pulumi/alicloud";

@@ -60,7 +60,7 @@ class GetLogBackupsResult:
     @pulumi.getter(name="dbInstanceId")
     def db_instance_id(self) -> _builtins.str:
         """
-        The ID of the Master node of the instance.
+        (String) The ID of the Master node of the instance.
         """
         return pulumi.get(self, "db_instance_id")
 
@@ -81,7 +81,7 @@ class GetLogBackupsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Logbackup IDs.
+        (List) A list of Logbackup IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -89,7 +89,7 @@ class GetLogBackupsResult:
     @pulumi.getter
     def logbackups(self) -> Sequence['outputs.GetLogBackupsLogbackupResult']:
         """
-        A list of Logbackup Entries. Each element contains the following attributes:
+        A list of Logbackup Entries.
         """
         return pulumi.get(self, "logbackups")
 

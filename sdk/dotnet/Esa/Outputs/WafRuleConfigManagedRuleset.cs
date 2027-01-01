@@ -23,11 +23,11 @@ namespace Pulumi.AliCloud.Esa.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.WafRuleConfigManagedRulesetManagedRule> ManagedRules;
         /// <summary>
-        /// Number of rules currently enabled.
+        /// (Int) Number of rules currently enabled.
         /// </summary>
         public readonly int? NumberEnabled;
         /// <summary>
-        /// Total number of rules in this ruleset.
+        /// (Int) Total number of rules in this ruleset.
         /// </summary>
         public readonly int? NumberTotal;
         /// <summary>

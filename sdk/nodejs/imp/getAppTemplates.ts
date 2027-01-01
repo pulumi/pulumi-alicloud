@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Imp App Templates of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.137.0+.
+ * > **NOTE:** Available since v1.137.0.
  *
  * ## Example Usage
  *
@@ -55,7 +55,7 @@ export interface GetAppTemplatesArgs {
      */
     outputFile?: string;
     /**
-     * Application template usage status. Valid values: ["attached", "unattached"].
+     * Application template usage status. Valid values: `attached`, `unattached`.
      */
     status?: string;
 }
@@ -70,15 +70,24 @@ export interface GetAppTemplatesResult {
     readonly id: string;
     readonly ids: string[];
     readonly nameRegex?: string;
+    /**
+     * (List) A list of App Template names.
+     */
     readonly names: string[];
     readonly outputFile?: string;
+    /**
+     * (String) Application template usage status.
+     */
     readonly status?: string;
+    /**
+     * A list of Imp App Templates.
+     */
     readonly templates: outputs.imp.GetAppTemplatesTemplate[];
 }
 /**
  * This data source provides the Imp App Templates of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.137.0+.
+ * > **NOTE:** Available since v1.137.0.
  *
  * ## Example Usage
  *
@@ -124,7 +133,7 @@ export interface GetAppTemplatesOutputArgs {
      */
     outputFile?: pulumi.Input<string | undefined>;
     /**
-     * Application template usage status. Valid values: ["attached", "unattached"].
+     * Application template usage status. Valid values: `attached`, `unattached`.
      */
     status?: pulumi.Input<string | undefined>;
 }

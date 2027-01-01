@@ -16,14 +16,14 @@ public final class ResourceDirectoryState extends com.pulumi.resources.ResourceA
     public static final ResourceDirectoryState Empty = new ResourceDirectoryState();
 
     /**
-     * The time when the resource directory was created
+     * (String) The time when the resource directory was created
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The time when the resource directory was created
+     * @return (String) The time when the resource directory was created
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -31,14 +31,14 @@ public final class ResourceDirectoryState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The ID of the master account
+     * (String) The ID of the master account
      * 
      */
     @Import(name="masterAccountId")
     private @Nullable Output<String> masterAccountId;
 
     /**
-     * @return The ID of the master account
+     * @return (String) The ID of the master account
      * 
      */
     public Optional<Output<String>> masterAccountId() {
@@ -46,14 +46,14 @@ public final class ResourceDirectoryState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The name of the master account
+     * (String) The name of the master account
      * 
      */
     @Import(name="masterAccountName")
     private @Nullable Output<String> masterAccountName;
 
     /**
-     * @return The name of the master account
+     * @return (String) The name of the master account
      * 
      */
     public Optional<Output<String>> masterAccountName() {
@@ -62,8 +62,8 @@ public final class ResourceDirectoryState extends com.pulumi.resources.ResourceA
 
     /**
      * The status of the Member Display Name Synchronization feature. Valid values:
-     * - Enabled
-     * - Disabled
+     * - `Enabled`
+     * - `Disabled`
      * 
      */
     @Import(name="memberAccountDisplayNameSyncStatus")
@@ -71,8 +71,8 @@ public final class ResourceDirectoryState extends com.pulumi.resources.ResourceA
 
     /**
      * @return The status of the Member Display Name Synchronization feature. Valid values:
-     * - Enabled
-     * - Disabled
+     * - `Enabled`
+     * - `Disabled`
      * 
      */
     public Optional<Output<String>> memberAccountDisplayNameSyncStatus() {
@@ -81,8 +81,8 @@ public final class ResourceDirectoryState extends com.pulumi.resources.ResourceA
 
     /**
      * The status of the member deletion feature. Valid values:
-     * - Enabled: The feature is enabled. You can call the DeleteAccount operation to delete members of the resource account type.
-     * - Disabled: The feature is disabled. You cannot delete members of the resource account type.
+     * - `Enabled`: The feature is enabled. You can call the DeleteAccount operation to delete members of the resource account type.
+     * - `Disabled`: The feature is disabled. You cannot delete members of the resource account type.
      * 
      */
     @Import(name="memberDeletionStatus")
@@ -90,8 +90,8 @@ public final class ResourceDirectoryState extends com.pulumi.resources.ResourceA
 
     /**
      * @return The status of the member deletion feature. Valid values:
-     * - Enabled: The feature is enabled. You can call the DeleteAccount operation to delete members of the resource account type.
-     * - Disabled: The feature is disabled. You cannot delete members of the resource account type.
+     * - `Enabled`: The feature is enabled. You can call the DeleteAccount operation to delete members of the resource account type.
+     * - `Disabled`: The feature is disabled. You cannot delete members of the resource account type.
      * 
      */
     public Optional<Output<String>> memberDeletionStatus() {
@@ -99,14 +99,14 @@ public final class ResourceDirectoryState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The ID of the root folder
+     * (String) The ID of the root folder
      * 
      */
     @Import(name="rootFolderId")
     private @Nullable Output<String> rootFolderId;
 
     /**
-     * @return The ID of the root folder
+     * @return (String) The ID of the root folder
      * 
      */
     public Optional<Output<String>> rootFolderId() {
@@ -114,14 +114,22 @@ public final class ResourceDirectoryState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * ScpStatus
+     * The control policy status. Supported values:
+     * - `Enabled`: Enabled.
+     * - `PendingEnable`: Enabling.
+     * - `Disabled`: Disabled.
+     * - `PendingDisable`: Disabling.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return ScpStatus
+     * @return The control policy status. Supported values:
+     * - `Enabled`: Enabled.
+     * - `PendingEnable`: Enabling.
+     * - `Disabled`: Disabled.
+     * - `PendingDisable`: Disabling.
      * 
      */
     public Optional<Output<String>> status() {
@@ -159,7 +167,7 @@ public final class ResourceDirectoryState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param createTime The time when the resource directory was created
+         * @param createTime (String) The time when the resource directory was created
          * 
          * @return builder
          * 
@@ -170,7 +178,7 @@ public final class ResourceDirectoryState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param createTime The time when the resource directory was created
+         * @param createTime (String) The time when the resource directory was created
          * 
          * @return builder
          * 
@@ -180,7 +188,7 @@ public final class ResourceDirectoryState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param masterAccountId The ID of the master account
+         * @param masterAccountId (String) The ID of the master account
          * 
          * @return builder
          * 
@@ -191,7 +199,7 @@ public final class ResourceDirectoryState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param masterAccountId The ID of the master account
+         * @param masterAccountId (String) The ID of the master account
          * 
          * @return builder
          * 
@@ -201,7 +209,7 @@ public final class ResourceDirectoryState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param masterAccountName The name of the master account
+         * @param masterAccountName (String) The name of the master account
          * 
          * @return builder
          * 
@@ -212,7 +220,7 @@ public final class ResourceDirectoryState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param masterAccountName The name of the master account
+         * @param masterAccountName (String) The name of the master account
          * 
          * @return builder
          * 
@@ -223,8 +231,8 @@ public final class ResourceDirectoryState extends com.pulumi.resources.ResourceA
 
         /**
          * @param memberAccountDisplayNameSyncStatus The status of the Member Display Name Synchronization feature. Valid values:
-         * - Enabled
-         * - Disabled
+         * - `Enabled`
+         * - `Disabled`
          * 
          * @return builder
          * 
@@ -236,8 +244,8 @@ public final class ResourceDirectoryState extends com.pulumi.resources.ResourceA
 
         /**
          * @param memberAccountDisplayNameSyncStatus The status of the Member Display Name Synchronization feature. Valid values:
-         * - Enabled
-         * - Disabled
+         * - `Enabled`
+         * - `Disabled`
          * 
          * @return builder
          * 
@@ -248,8 +256,8 @@ public final class ResourceDirectoryState extends com.pulumi.resources.ResourceA
 
         /**
          * @param memberDeletionStatus The status of the member deletion feature. Valid values:
-         * - Enabled: The feature is enabled. You can call the DeleteAccount operation to delete members of the resource account type.
-         * - Disabled: The feature is disabled. You cannot delete members of the resource account type.
+         * - `Enabled`: The feature is enabled. You can call the DeleteAccount operation to delete members of the resource account type.
+         * - `Disabled`: The feature is disabled. You cannot delete members of the resource account type.
          * 
          * @return builder
          * 
@@ -261,8 +269,8 @@ public final class ResourceDirectoryState extends com.pulumi.resources.ResourceA
 
         /**
          * @param memberDeletionStatus The status of the member deletion feature. Valid values:
-         * - Enabled: The feature is enabled. You can call the DeleteAccount operation to delete members of the resource account type.
-         * - Disabled: The feature is disabled. You cannot delete members of the resource account type.
+         * - `Enabled`: The feature is enabled. You can call the DeleteAccount operation to delete members of the resource account type.
+         * - `Disabled`: The feature is disabled. You cannot delete members of the resource account type.
          * 
          * @return builder
          * 
@@ -272,7 +280,7 @@ public final class ResourceDirectoryState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param rootFolderId The ID of the root folder
+         * @param rootFolderId (String) The ID of the root folder
          * 
          * @return builder
          * 
@@ -283,7 +291,7 @@ public final class ResourceDirectoryState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param rootFolderId The ID of the root folder
+         * @param rootFolderId (String) The ID of the root folder
          * 
          * @return builder
          * 
@@ -293,7 +301,11 @@ public final class ResourceDirectoryState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param status ScpStatus
+         * @param status The control policy status. Supported values:
+         * - `Enabled`: Enabled.
+         * - `PendingEnable`: Enabling.
+         * - `Disabled`: Disabled.
+         * - `PendingDisable`: Disabling.
          * 
          * @return builder
          * 
@@ -304,7 +316,11 @@ public final class ResourceDirectoryState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param status ScpStatus
+         * @param status The control policy status. Supported values:
+         * - `Enabled`: Enabled.
+         * - `PendingEnable`: Enabling.
+         * - `Disabled`: Disabled.
+         * - `PendingDisable`: Disabling.
          * 
          * @return builder
          * 

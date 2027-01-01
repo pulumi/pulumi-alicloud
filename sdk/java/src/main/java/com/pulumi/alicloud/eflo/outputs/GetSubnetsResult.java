@@ -20,10 +20,14 @@ public final class GetSubnetsResult {
      * 
      */
     private String id;
+    /**
+     * @return (List) A list of Subnet IDs.
+     * 
+     */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of name of Subnets.
+     * @return (List) A list of name of Subnets.
      * 
      */
     private List<String> names;
@@ -31,42 +35,42 @@ public final class GetSubnetsResult {
     private @Nullable Integer pageNumber;
     private @Nullable Integer pageSize;
     /**
-     * @return Resource Group ID.
+     * @return (String) Resource Group ID.
      * 
      */
     private @Nullable String resourceGroupId;
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     private @Nullable String status;
     /**
-     * @return The Eflo subnet ID.
+     * @return (String) The Eflo subnet ID.
      * 
      */
     private @Nullable String subnetId;
     /**
-     * @return The Subnet name.
+     * @return (String) The Subnet name.
      * 
      */
     private @Nullable String subnetName;
     /**
-     * @return A list of Subnet Entries. Each element contains the following attributes:
+     * @return A list of Subnet Entries.
      * 
      */
     private List<GetSubnetsSubnet> subnets;
     /**
-     * @return Eflo subnet usage type.
+     * @return (String) Eflo subnet usage type.
      * 
      */
     private @Nullable String type;
     /**
-     * @return Eflo VPD ID.
+     * @return (String) Eflo VPD ID.
      * 
      */
     private @Nullable String vpdId;
     /**
-     * @return The zone ID of the resource.
+     * @return (String) The zone ID of the resource.
      * 
      */
     private @Nullable String zoneId;
@@ -79,6 +83,10 @@ public final class GetSubnetsResult {
     public String id() {
         return this.id;
     }
+    /**
+     * @return (List) A list of Subnet IDs.
+     * 
+     */
     public List<String> ids() {
         return this.ids;
     }
@@ -86,7 +94,7 @@ public final class GetSubnetsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of name of Subnets.
+     * @return (List) A list of name of Subnets.
      * 
      */
     public List<String> names() {
@@ -102,56 +110,56 @@ public final class GetSubnetsResult {
         return Optional.ofNullable(this.pageSize);
     }
     /**
-     * @return Resource Group ID.
+     * @return (String) Resource Group ID.
      * 
      */
     public Optional<String> resourceGroupId() {
         return Optional.ofNullable(this.resourceGroupId);
     }
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return The Eflo subnet ID.
+     * @return (String) The Eflo subnet ID.
      * 
      */
     public Optional<String> subnetId() {
         return Optional.ofNullable(this.subnetId);
     }
     /**
-     * @return The Subnet name.
+     * @return (String) The Subnet name.
      * 
      */
     public Optional<String> subnetName() {
         return Optional.ofNullable(this.subnetName);
     }
     /**
-     * @return A list of Subnet Entries. Each element contains the following attributes:
+     * @return A list of Subnet Entries.
      * 
      */
     public List<GetSubnetsSubnet> subnets() {
         return this.subnets;
     }
     /**
-     * @return Eflo subnet usage type.
+     * @return (String) Eflo subnet usage type.
      * 
      */
     public Optional<String> type() {
         return Optional.ofNullable(this.type);
     }
     /**
-     * @return Eflo VPD ID.
+     * @return (String) Eflo VPD ID.
      * 
      */
     public Optional<String> vpdId() {
         return Optional.ofNullable(this.vpdId);
     }
     /**
-     * @return The zone ID of the resource.
+     * @return (String) The zone ID of the resource.
      * 
      */
     public Optional<String> zoneId() {

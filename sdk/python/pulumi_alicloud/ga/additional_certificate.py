@@ -27,9 +27,15 @@ class AdditionalCertificateArgs:
         The set of arguments for constructing a AdditionalCertificate resource.
 
         :param pulumi.Input[_builtins.str] accelerator_id: The ID of the GA instance.
-        :param pulumi.Input[_builtins.str] certificate_id: The Certificate ID. **NOTE:** From version 1.209.1, `certificate_id` can be modified.
-        :param pulumi.Input[_builtins.str] domain: The domain name specified by the certificate. **NOTE:** You can associate each domain name with only one additional certificate.
-        :param pulumi.Input[_builtins.str] listener_id: The ID of the listener. **NOTE:** Only HTTPS listeners support this parameter.
+        :param pulumi.Input[_builtins.str] certificate_id: The Certificate ID.
+               
+               > **NOTE:** From version 1.209.1, `certificate_id` can be modified.
+        :param pulumi.Input[_builtins.str] domain: The domain name specified by the certificate.
+               
+               > **NOTE:** You can associate each domain name with only one additional certificate.
+        :param pulumi.Input[_builtins.str] listener_id: The ID of the listener.
+               
+               > **NOTE:** Only HTTPS listeners support this parameter.
         """
         pulumi.set(__self__, "accelerator_id", accelerator_id)
         pulumi.set(__self__, "certificate_id", certificate_id)
@@ -52,7 +58,9 @@ class AdditionalCertificateArgs:
     @pulumi.getter(name="certificateId")
     def certificate_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The Certificate ID. **NOTE:** From version 1.209.1, `certificate_id` can be modified.
+        The Certificate ID.
+
+        > **NOTE:** From version 1.209.1, `certificate_id` can be modified.
         """
         return pulumi.get(self, "certificate_id")
 
@@ -64,7 +72,9 @@ class AdditionalCertificateArgs:
     @pulumi.getter
     def domain(self) -> pulumi.Input[_builtins.str]:
         """
-        The domain name specified by the certificate. **NOTE:** You can associate each domain name with only one additional certificate.
+        The domain name specified by the certificate.
+
+        > **NOTE:** You can associate each domain name with only one additional certificate.
         """
         return pulumi.get(self, "domain")
 
@@ -76,7 +86,9 @@ class AdditionalCertificateArgs:
     @pulumi.getter(name="listenerId")
     def listener_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The ID of the listener. **NOTE:** Only HTTPS listeners support this parameter.
+        The ID of the listener.
+
+        > **NOTE:** Only HTTPS listeners support this parameter.
         """
         return pulumi.get(self, "listener_id")
 
@@ -96,9 +108,15 @@ class _AdditionalCertificateState:
         Input properties used for looking up and filtering AdditionalCertificate resources.
 
         :param pulumi.Input[_builtins.str] accelerator_id: The ID of the GA instance.
-        :param pulumi.Input[_builtins.str] certificate_id: The Certificate ID. **NOTE:** From version 1.209.1, `certificate_id` can be modified.
-        :param pulumi.Input[_builtins.str] domain: The domain name specified by the certificate. **NOTE:** You can associate each domain name with only one additional certificate.
-        :param pulumi.Input[_builtins.str] listener_id: The ID of the listener. **NOTE:** Only HTTPS listeners support this parameter.
+        :param pulumi.Input[_builtins.str] certificate_id: The Certificate ID.
+               
+               > **NOTE:** From version 1.209.1, `certificate_id` can be modified.
+        :param pulumi.Input[_builtins.str] domain: The domain name specified by the certificate.
+               
+               > **NOTE:** You can associate each domain name with only one additional certificate.
+        :param pulumi.Input[_builtins.str] listener_id: The ID of the listener.
+               
+               > **NOTE:** Only HTTPS listeners support this parameter.
         """
         if accelerator_id is not None:
             pulumi.set(__self__, "accelerator_id", accelerator_id)
@@ -125,7 +143,9 @@ class _AdditionalCertificateState:
     @pulumi.getter(name="certificateId")
     def certificate_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Certificate ID. **NOTE:** From version 1.209.1, `certificate_id` can be modified.
+        The Certificate ID.
+
+        > **NOTE:** From version 1.209.1, `certificate_id` can be modified.
         """
         return pulumi.get(self, "certificate_id")
 
@@ -137,7 +157,9 @@ class _AdditionalCertificateState:
     @pulumi.getter
     def domain(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The domain name specified by the certificate. **NOTE:** You can associate each domain name with only one additional certificate.
+        The domain name specified by the certificate.
+
+        > **NOTE:** You can associate each domain name with only one additional certificate.
         """
         return pulumi.get(self, "domain")
 
@@ -149,7 +171,9 @@ class _AdditionalCertificateState:
     @pulumi.getter(name="listenerId")
     def listener_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the listener. **NOTE:** Only HTTPS listeners support this parameter.
+        The ID of the listener.
+
+        > **NOTE:** Only HTTPS listeners support this parameter.
         """
         return pulumi.get(self, "listener_id")
 
@@ -309,9 +333,15 @@ class AdditionalCertificate(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] accelerator_id: The ID of the GA instance.
-        :param pulumi.Input[_builtins.str] certificate_id: The Certificate ID. **NOTE:** From version 1.209.1, `certificate_id` can be modified.
-        :param pulumi.Input[_builtins.str] domain: The domain name specified by the certificate. **NOTE:** You can associate each domain name with only one additional certificate.
-        :param pulumi.Input[_builtins.str] listener_id: The ID of the listener. **NOTE:** Only HTTPS listeners support this parameter.
+        :param pulumi.Input[_builtins.str] certificate_id: The Certificate ID.
+               
+               > **NOTE:** From version 1.209.1, `certificate_id` can be modified.
+        :param pulumi.Input[_builtins.str] domain: The domain name specified by the certificate.
+               
+               > **NOTE:** You can associate each domain name with only one additional certificate.
+        :param pulumi.Input[_builtins.str] listener_id: The ID of the listener.
+               
+               > **NOTE:** Only HTTPS listeners support this parameter.
         """
         ...
     @overload
@@ -518,9 +548,15 @@ class AdditionalCertificate(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] accelerator_id: The ID of the GA instance.
-        :param pulumi.Input[_builtins.str] certificate_id: The Certificate ID. **NOTE:** From version 1.209.1, `certificate_id` can be modified.
-        :param pulumi.Input[_builtins.str] domain: The domain name specified by the certificate. **NOTE:** You can associate each domain name with only one additional certificate.
-        :param pulumi.Input[_builtins.str] listener_id: The ID of the listener. **NOTE:** Only HTTPS listeners support this parameter.
+        :param pulumi.Input[_builtins.str] certificate_id: The Certificate ID.
+               
+               > **NOTE:** From version 1.209.1, `certificate_id` can be modified.
+        :param pulumi.Input[_builtins.str] domain: The domain name specified by the certificate.
+               
+               > **NOTE:** You can associate each domain name with only one additional certificate.
+        :param pulumi.Input[_builtins.str] listener_id: The ID of the listener.
+               
+               > **NOTE:** Only HTTPS listeners support this parameter.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -558,7 +594,9 @@ class AdditionalCertificate(pulumi.CustomResource):
     @pulumi.getter(name="certificateId")
     def certificate_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The Certificate ID. **NOTE:** From version 1.209.1, `certificate_id` can be modified.
+        The Certificate ID.
+
+        > **NOTE:** From version 1.209.1, `certificate_id` can be modified.
         """
         return pulumi.get(self, "certificate_id")
 
@@ -566,7 +604,9 @@ class AdditionalCertificate(pulumi.CustomResource):
     @pulumi.getter
     def domain(self) -> pulumi.Output[_builtins.str]:
         """
-        The domain name specified by the certificate. **NOTE:** You can associate each domain name with only one additional certificate.
+        The domain name specified by the certificate.
+
+        > **NOTE:** You can associate each domain name with only one additional certificate.
         """
         return pulumi.get(self, "domain")
 
@@ -574,7 +614,9 @@ class AdditionalCertificate(pulumi.CustomResource):
     @pulumi.getter(name="listenerId")
     def listener_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the listener. **NOTE:** Only HTTPS listeners support this parameter.
+        The ID of the listener.
+
+        > **NOTE:** Only HTTPS listeners support this parameter.
         """
         return pulumi.get(self, "listener_id")
 

@@ -41,19 +41,19 @@ class HealthCheckTemplateArgs:
         :param pulumi.Input[_builtins.bool] dry_run: Whether to PreCheck only this request, value:
                true: sends a check request and does not create a resource. Check items include whether required parameters, request format, and business restrictions have been filled in. If the check fails, the corresponding error is returned. If the check passes, the error code DryRunOperation is returned.
                false (default): Sends a normal request, returns the http_2xx status code after the check, and directly performs the operation.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] health_check_codes: The HTTP code of the health check. The default value is http_2xx. The normal HTTP code for health check. Separate multiple codes with commas (,). Valid values: http_2xx, http_3xx, http_4xx, or http_5xx.
-        :param pulumi.Input[_builtins.int] health_check_connect_port: The number of the port that is used for health checks.  Valid values: 0 to 65535.  Default value: 0. This value indicates that the backend server is used for health checks.
-        :param pulumi.Input[_builtins.str] health_check_host: The domain name that is used for health checks. Valid values:  $SERVER_IP (default value): The private IP addresses of backend servers. If the $_ip parameter is set or the HealthCheckHost parameter is not set, SLB uses the private IP addresses of backend servers as the domain names for health checks.  domain: The domain name must be 1 to 80 characters in length, and can contain only letters, digits, periods (.),and hyphens (-).
-        :param pulumi.Input[_builtins.str] health_check_http_version: The version of the HTTP protocol.  Valid values: HTTP 1.0 and HTTP 1.1.  Default value: HTTP 1.1.
-        :param pulumi.Input[_builtins.int] health_check_interval: The time interval between two consecutive health checks.  Valid values: 1 to 50. Unit: seconds.  Default value: 2.
-        :param pulumi.Input[_builtins.str] health_check_method: The health check method.  Valid values: GET and HEAD.  Default value: HEAD.
-        :param pulumi.Input[_builtins.str] health_check_path: The URL that is used for health checks.  The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&). The URL can also contain the following extended characters: _ ; ~ ! ( )* [ ] @ $ ^ : ' , +. The URL must start with a forward slash (/).
-        :param pulumi.Input[_builtins.str] health_check_protocol: The protocol used for the health check. Value:
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] health_check_codes: The HTTP code of the health check. The default value is `http_2xx`. The normal HTTP code for health check. Separate multiple codes with commas (,). Valid values: `http_2xx`, `http_3xx`, `http_4xx`, or `http_5xx`.
+        :param pulumi.Input[_builtins.int] health_check_connect_port: The number of the port that is used for health checks.  Valid values: `0` to `65535`.  Default value: `0`. This value indicates that the backend server is used for health checks.
+        :param pulumi.Input[_builtins.str] health_check_host: The domain name that is used for health checks. Valid values: `$SERVER_IP` (the default): The private IP addresses of backend servers. If the `$_ip` parameter is set or the `HealthCheckHost` parameter is not set, SLB uses the private IP addresses of backend servers as the domain names for health checks. `domain`: The domain name must be 1 to 80 characters in length, and can contain only letters, digits, periods (.) and hyphens (-).
+        :param pulumi.Input[_builtins.str] health_check_http_version: The version of the HTTP protocol.  Valid values: `HTTP1.0`, `HTTP1.1`.  Default value: `HTTP` 1.1.
+        :param pulumi.Input[_builtins.int] health_check_interval: The time interval between two consecutive health checks.  Valid values: `1` to `50`. Unit: seconds.  Default value: `2`.
+        :param pulumi.Input[_builtins.str] health_check_method: The health check method.  Valid values: `GET` and `HEAD`.  Default value: `HEAD`.
+        :param pulumi.Input[_builtins.str] health_check_path: The URL that is used for health checks.  The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&). The URL can also contain the following extended characters: `_ ; ~ ! ( ) * [ ] @ $ ^ : ' , +`. The URL must start with a forward slash (/).
+        :param pulumi.Input[_builtins.str] health_check_protocol: The protocol used for the health check. Value: Valid values: `HTTP`, `TCP`, `gRPC`, `HTTPS`.
                HTTP (default): Sends a HEAD or GET request to simulate the browser's access behavior to check whether the server application is healthy.
                HTTPS: Sends a HEAD or GET request to simulate the browser's access behavior to check whether the server application is healthy. (Data encryption is more secure than HTTP.)
                TCP: Sends a SYN handshake packet to check whether the server port is alive.
                gRPC: Check whether the server application is healthy by sending a POST or GET request.
-        :param pulumi.Input[_builtins.int] health_check_timeout: The timeout period of a health check response. If the backend Elastic Compute Service (ECS) instance does not send an expected response within the specified period of time, the health check fails.  Valid values: 1 to 300. Unit: seconds.  Default value: 5.
+        :param pulumi.Input[_builtins.int] health_check_timeout: The timeout period of a health check response. If the backend Elastic Compute Service (ECS) instance does not send an expected response within the specified period of time, the health check fails.  Valid values: `1` to `300`. Unit: seconds.  Default value: `5`.
         :param pulumi.Input[_builtins.int] healthy_threshold: The number of times that an unhealthy backend server must consecutively pass health checks before it is declared healthy (from fail to success).
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
@@ -119,7 +119,7 @@ class HealthCheckTemplateArgs:
     @pulumi.getter(name="healthCheckCodes")
     def health_check_codes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The HTTP code of the health check. The default value is http_2xx. The normal HTTP code for health check. Separate multiple codes with commas (,). Valid values: http_2xx, http_3xx, http_4xx, or http_5xx.
+        The HTTP code of the health check. The default value is `http_2xx`. The normal HTTP code for health check. Separate multiple codes with commas (,). Valid values: `http_2xx`, `http_3xx`, `http_4xx`, or `http_5xx`.
         """
         return pulumi.get(self, "health_check_codes")
 
@@ -131,7 +131,7 @@ class HealthCheckTemplateArgs:
     @pulumi.getter(name="healthCheckConnectPort")
     def health_check_connect_port(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of the port that is used for health checks.  Valid values: 0 to 65535.  Default value: 0. This value indicates that the backend server is used for health checks.
+        The number of the port that is used for health checks.  Valid values: `0` to `65535`.  Default value: `0`. This value indicates that the backend server is used for health checks.
         """
         return pulumi.get(self, "health_check_connect_port")
 
@@ -143,7 +143,7 @@ class HealthCheckTemplateArgs:
     @pulumi.getter(name="healthCheckHost")
     def health_check_host(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The domain name that is used for health checks. Valid values:  $SERVER_IP (default value): The private IP addresses of backend servers. If the $_ip parameter is set or the HealthCheckHost parameter is not set, SLB uses the private IP addresses of backend servers as the domain names for health checks.  domain: The domain name must be 1 to 80 characters in length, and can contain only letters, digits, periods (.),and hyphens (-).
+        The domain name that is used for health checks. Valid values: `$SERVER_IP` (the default): The private IP addresses of backend servers. If the `$_ip` parameter is set or the `HealthCheckHost` parameter is not set, SLB uses the private IP addresses of backend servers as the domain names for health checks. `domain`: The domain name must be 1 to 80 characters in length, and can contain only letters, digits, periods (.) and hyphens (-).
         """
         return pulumi.get(self, "health_check_host")
 
@@ -155,7 +155,7 @@ class HealthCheckTemplateArgs:
     @pulumi.getter(name="healthCheckHttpVersion")
     def health_check_http_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The version of the HTTP protocol.  Valid values: HTTP 1.0 and HTTP 1.1.  Default value: HTTP 1.1.
+        The version of the HTTP protocol.  Valid values: `HTTP1.0`, `HTTP1.1`.  Default value: `HTTP` 1.1.
         """
         return pulumi.get(self, "health_check_http_version")
 
@@ -167,7 +167,7 @@ class HealthCheckTemplateArgs:
     @pulumi.getter(name="healthCheckInterval")
     def health_check_interval(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The time interval between two consecutive health checks.  Valid values: 1 to 50. Unit: seconds.  Default value: 2.
+        The time interval between two consecutive health checks.  Valid values: `1` to `50`. Unit: seconds.  Default value: `2`.
         """
         return pulumi.get(self, "health_check_interval")
 
@@ -179,7 +179,7 @@ class HealthCheckTemplateArgs:
     @pulumi.getter(name="healthCheckMethod")
     def health_check_method(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The health check method.  Valid values: GET and HEAD.  Default value: HEAD.
+        The health check method.  Valid values: `GET` and `HEAD`.  Default value: `HEAD`.
         """
         return pulumi.get(self, "health_check_method")
 
@@ -191,7 +191,7 @@ class HealthCheckTemplateArgs:
     @pulumi.getter(name="healthCheckPath")
     def health_check_path(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The URL that is used for health checks.  The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&). The URL can also contain the following extended characters: _ ; ~ ! ( )* [ ] @ $ ^ : ' , +. The URL must start with a forward slash (/).
+        The URL that is used for health checks.  The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&). The URL can also contain the following extended characters: `_ ; ~ ! ( ) * [ ] @ $ ^ : ' , +`. The URL must start with a forward slash (/).
         """
         return pulumi.get(self, "health_check_path")
 
@@ -203,7 +203,7 @@ class HealthCheckTemplateArgs:
     @pulumi.getter(name="healthCheckProtocol")
     def health_check_protocol(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The protocol used for the health check. Value:
+        The protocol used for the health check. Value: Valid values: `HTTP`, `TCP`, `gRPC`, `HTTPS`.
         HTTP (default): Sends a HEAD or GET request to simulate the browser's access behavior to check whether the server application is healthy.
         HTTPS: Sends a HEAD or GET request to simulate the browser's access behavior to check whether the server application is healthy. (Data encryption is more secure than HTTP.)
         TCP: Sends a SYN handshake packet to check whether the server port is alive.
@@ -219,7 +219,7 @@ class HealthCheckTemplateArgs:
     @pulumi.getter(name="healthCheckTimeout")
     def health_check_timeout(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The timeout period of a health check response. If the backend Elastic Compute Service (ECS) instance does not send an expected response within the specified period of time, the health check fails.  Valid values: 1 to 300. Unit: seconds.  Default value: 5.
+        The timeout period of a health check response. If the backend Elastic Compute Service (ECS) instance does not send an expected response within the specified period of time, the health check fails.  Valid values: `1` to `300`. Unit: seconds.  Default value: `5`.
         """
         return pulumi.get(self, "health_check_timeout")
 
@@ -300,20 +300,20 @@ class _HealthCheckTemplateState:
         :param pulumi.Input[_builtins.bool] dry_run: Whether to PreCheck only this request, value:
                true: sends a check request and does not create a resource. Check items include whether required parameters, request format, and business restrictions have been filled in. If the check fails, the corresponding error is returned. If the check passes, the error code DryRunOperation is returned.
                false (default): Sends a normal request, returns the http_2xx status code after the check, and directly performs the operation.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] health_check_codes: The HTTP code of the health check. The default value is http_2xx. The normal HTTP code for health check. Separate multiple codes with commas (,). Valid values: http_2xx, http_3xx, http_4xx, or http_5xx.
-        :param pulumi.Input[_builtins.int] health_check_connect_port: The number of the port that is used for health checks.  Valid values: 0 to 65535.  Default value: 0. This value indicates that the backend server is used for health checks.
-        :param pulumi.Input[_builtins.str] health_check_host: The domain name that is used for health checks. Valid values:  $SERVER_IP (default value): The private IP addresses of backend servers. If the $_ip parameter is set or the HealthCheckHost parameter is not set, SLB uses the private IP addresses of backend servers as the domain names for health checks.  domain: The domain name must be 1 to 80 characters in length, and can contain only letters, digits, periods (.),and hyphens (-).
-        :param pulumi.Input[_builtins.str] health_check_http_version: The version of the HTTP protocol.  Valid values: HTTP 1.0 and HTTP 1.1.  Default value: HTTP 1.1.
-        :param pulumi.Input[_builtins.int] health_check_interval: The time interval between two consecutive health checks.  Valid values: 1 to 50. Unit: seconds.  Default value: 2.
-        :param pulumi.Input[_builtins.str] health_check_method: The health check method.  Valid values: GET and HEAD.  Default value: HEAD.
-        :param pulumi.Input[_builtins.str] health_check_path: The URL that is used for health checks.  The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&). The URL can also contain the following extended characters: _ ; ~ ! ( )* [ ] @ $ ^ : ' , +. The URL must start with a forward slash (/).
-        :param pulumi.Input[_builtins.str] health_check_protocol: The protocol used for the health check. Value:
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] health_check_codes: The HTTP code of the health check. The default value is `http_2xx`. The normal HTTP code for health check. Separate multiple codes with commas (,). Valid values: `http_2xx`, `http_3xx`, `http_4xx`, or `http_5xx`.
+        :param pulumi.Input[_builtins.int] health_check_connect_port: The number of the port that is used for health checks.  Valid values: `0` to `65535`.  Default value: `0`. This value indicates that the backend server is used for health checks.
+        :param pulumi.Input[_builtins.str] health_check_host: The domain name that is used for health checks. Valid values: `$SERVER_IP` (the default): The private IP addresses of backend servers. If the `$_ip` parameter is set or the `HealthCheckHost` parameter is not set, SLB uses the private IP addresses of backend servers as the domain names for health checks. `domain`: The domain name must be 1 to 80 characters in length, and can contain only letters, digits, periods (.) and hyphens (-).
+        :param pulumi.Input[_builtins.str] health_check_http_version: The version of the HTTP protocol.  Valid values: `HTTP1.0`, `HTTP1.1`.  Default value: `HTTP` 1.1.
+        :param pulumi.Input[_builtins.int] health_check_interval: The time interval between two consecutive health checks.  Valid values: `1` to `50`. Unit: seconds.  Default value: `2`.
+        :param pulumi.Input[_builtins.str] health_check_method: The health check method.  Valid values: `GET` and `HEAD`.  Default value: `HEAD`.
+        :param pulumi.Input[_builtins.str] health_check_path: The URL that is used for health checks.  The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&). The URL can also contain the following extended characters: `_ ; ~ ! ( ) * [ ] @ $ ^ : ' , +`. The URL must start with a forward slash (/).
+        :param pulumi.Input[_builtins.str] health_check_protocol: The protocol used for the health check. Value: Valid values: `HTTP`, `TCP`, `gRPC`, `HTTPS`.
                HTTP (default): Sends a HEAD or GET request to simulate the browser's access behavior to check whether the server application is healthy.
                HTTPS: Sends a HEAD or GET request to simulate the browser's access behavior to check whether the server application is healthy. (Data encryption is more secure than HTTP.)
                TCP: Sends a SYN handshake packet to check whether the server port is alive.
                gRPC: Check whether the server application is healthy by sending a POST or GET request.
         :param pulumi.Input[_builtins.str] health_check_template_name: The name of the health check template.  The name must be 2 to 128 characters in length, and can contain letters, digits, periods (.), underscores (_), and hyphens (-). The name must start with a letter.
-        :param pulumi.Input[_builtins.int] health_check_timeout: The timeout period of a health check response. If the backend Elastic Compute Service (ECS) instance does not send an expected response within the specified period of time, the health check fails.  Valid values: 1 to 300. Unit: seconds.  Default value: 5.
+        :param pulumi.Input[_builtins.int] health_check_timeout: The timeout period of a health check response. If the backend Elastic Compute Service (ECS) instance does not send an expected response within the specified period of time, the health check fails.  Valid values: `1` to `300`. Unit: seconds.  Default value: `5`.
         :param pulumi.Input[_builtins.int] healthy_threshold: The number of times that an unhealthy backend server must consecutively pass health checks before it is declared healthy (from fail to success).
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
@@ -368,7 +368,7 @@ class _HealthCheckTemplateState:
     @pulumi.getter(name="healthCheckCodes")
     def health_check_codes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The HTTP code of the health check. The default value is http_2xx. The normal HTTP code for health check. Separate multiple codes with commas (,). Valid values: http_2xx, http_3xx, http_4xx, or http_5xx.
+        The HTTP code of the health check. The default value is `http_2xx`. The normal HTTP code for health check. Separate multiple codes with commas (,). Valid values: `http_2xx`, `http_3xx`, `http_4xx`, or `http_5xx`.
         """
         return pulumi.get(self, "health_check_codes")
 
@@ -380,7 +380,7 @@ class _HealthCheckTemplateState:
     @pulumi.getter(name="healthCheckConnectPort")
     def health_check_connect_port(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of the port that is used for health checks.  Valid values: 0 to 65535.  Default value: 0. This value indicates that the backend server is used for health checks.
+        The number of the port that is used for health checks.  Valid values: `0` to `65535`.  Default value: `0`. This value indicates that the backend server is used for health checks.
         """
         return pulumi.get(self, "health_check_connect_port")
 
@@ -392,7 +392,7 @@ class _HealthCheckTemplateState:
     @pulumi.getter(name="healthCheckHost")
     def health_check_host(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The domain name that is used for health checks. Valid values:  $SERVER_IP (default value): The private IP addresses of backend servers. If the $_ip parameter is set or the HealthCheckHost parameter is not set, SLB uses the private IP addresses of backend servers as the domain names for health checks.  domain: The domain name must be 1 to 80 characters in length, and can contain only letters, digits, periods (.),and hyphens (-).
+        The domain name that is used for health checks. Valid values: `$SERVER_IP` (the default): The private IP addresses of backend servers. If the `$_ip` parameter is set or the `HealthCheckHost` parameter is not set, SLB uses the private IP addresses of backend servers as the domain names for health checks. `domain`: The domain name must be 1 to 80 characters in length, and can contain only letters, digits, periods (.) and hyphens (-).
         """
         return pulumi.get(self, "health_check_host")
 
@@ -404,7 +404,7 @@ class _HealthCheckTemplateState:
     @pulumi.getter(name="healthCheckHttpVersion")
     def health_check_http_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The version of the HTTP protocol.  Valid values: HTTP 1.0 and HTTP 1.1.  Default value: HTTP 1.1.
+        The version of the HTTP protocol.  Valid values: `HTTP1.0`, `HTTP1.1`.  Default value: `HTTP` 1.1.
         """
         return pulumi.get(self, "health_check_http_version")
 
@@ -416,7 +416,7 @@ class _HealthCheckTemplateState:
     @pulumi.getter(name="healthCheckInterval")
     def health_check_interval(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The time interval between two consecutive health checks.  Valid values: 1 to 50. Unit: seconds.  Default value: 2.
+        The time interval between two consecutive health checks.  Valid values: `1` to `50`. Unit: seconds.  Default value: `2`.
         """
         return pulumi.get(self, "health_check_interval")
 
@@ -428,7 +428,7 @@ class _HealthCheckTemplateState:
     @pulumi.getter(name="healthCheckMethod")
     def health_check_method(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The health check method.  Valid values: GET and HEAD.  Default value: HEAD.
+        The health check method.  Valid values: `GET` and `HEAD`.  Default value: `HEAD`.
         """
         return pulumi.get(self, "health_check_method")
 
@@ -440,7 +440,7 @@ class _HealthCheckTemplateState:
     @pulumi.getter(name="healthCheckPath")
     def health_check_path(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The URL that is used for health checks.  The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&). The URL can also contain the following extended characters: _ ; ~ ! ( )* [ ] @ $ ^ : ' , +. The URL must start with a forward slash (/).
+        The URL that is used for health checks.  The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&). The URL can also contain the following extended characters: `_ ; ~ ! ( ) * [ ] @ $ ^ : ' , +`. The URL must start with a forward slash (/).
         """
         return pulumi.get(self, "health_check_path")
 
@@ -452,7 +452,7 @@ class _HealthCheckTemplateState:
     @pulumi.getter(name="healthCheckProtocol")
     def health_check_protocol(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The protocol used for the health check. Value:
+        The protocol used for the health check. Value: Valid values: `HTTP`, `TCP`, `gRPC`, `HTTPS`.
         HTTP (default): Sends a HEAD or GET request to simulate the browser's access behavior to check whether the server application is healthy.
         HTTPS: Sends a HEAD or GET request to simulate the browser's access behavior to check whether the server application is healthy. (Data encryption is more secure than HTTP.)
         TCP: Sends a SYN handshake packet to check whether the server port is alive.
@@ -480,7 +480,7 @@ class _HealthCheckTemplateState:
     @pulumi.getter(name="healthCheckTimeout")
     def health_check_timeout(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The timeout period of a health check response. If the backend Elastic Compute Service (ECS) instance does not send an expected response within the specified period of time, the health check fails.  Valid values: 1 to 300. Unit: seconds.  Default value: 5.
+        The timeout period of a health check response. If the backend Elastic Compute Service (ECS) instance does not send an expected response within the specified period of time, the health check fails.  Valid values: `1` to `300`. Unit: seconds.  Default value: `5`.
         """
         return pulumi.get(self, "health_check_timeout")
 
@@ -599,20 +599,20 @@ class HealthCheckTemplate(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] dry_run: Whether to PreCheck only this request, value:
                true: sends a check request and does not create a resource. Check items include whether required parameters, request format, and business restrictions have been filled in. If the check fails, the corresponding error is returned. If the check passes, the error code DryRunOperation is returned.
                false (default): Sends a normal request, returns the http_2xx status code after the check, and directly performs the operation.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] health_check_codes: The HTTP code of the health check. The default value is http_2xx. The normal HTTP code for health check. Separate multiple codes with commas (,). Valid values: http_2xx, http_3xx, http_4xx, or http_5xx.
-        :param pulumi.Input[_builtins.int] health_check_connect_port: The number of the port that is used for health checks.  Valid values: 0 to 65535.  Default value: 0. This value indicates that the backend server is used for health checks.
-        :param pulumi.Input[_builtins.str] health_check_host: The domain name that is used for health checks. Valid values:  $SERVER_IP (default value): The private IP addresses of backend servers. If the $_ip parameter is set or the HealthCheckHost parameter is not set, SLB uses the private IP addresses of backend servers as the domain names for health checks.  domain: The domain name must be 1 to 80 characters in length, and can contain only letters, digits, periods (.),and hyphens (-).
-        :param pulumi.Input[_builtins.str] health_check_http_version: The version of the HTTP protocol.  Valid values: HTTP 1.0 and HTTP 1.1.  Default value: HTTP 1.1.
-        :param pulumi.Input[_builtins.int] health_check_interval: The time interval between two consecutive health checks.  Valid values: 1 to 50. Unit: seconds.  Default value: 2.
-        :param pulumi.Input[_builtins.str] health_check_method: The health check method.  Valid values: GET and HEAD.  Default value: HEAD.
-        :param pulumi.Input[_builtins.str] health_check_path: The URL that is used for health checks.  The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&). The URL can also contain the following extended characters: _ ; ~ ! ( )* [ ] @ $ ^ : ' , +. The URL must start with a forward slash (/).
-        :param pulumi.Input[_builtins.str] health_check_protocol: The protocol used for the health check. Value:
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] health_check_codes: The HTTP code of the health check. The default value is `http_2xx`. The normal HTTP code for health check. Separate multiple codes with commas (,). Valid values: `http_2xx`, `http_3xx`, `http_4xx`, or `http_5xx`.
+        :param pulumi.Input[_builtins.int] health_check_connect_port: The number of the port that is used for health checks.  Valid values: `0` to `65535`.  Default value: `0`. This value indicates that the backend server is used for health checks.
+        :param pulumi.Input[_builtins.str] health_check_host: The domain name that is used for health checks. Valid values: `$SERVER_IP` (the default): The private IP addresses of backend servers. If the `$_ip` parameter is set or the `HealthCheckHost` parameter is not set, SLB uses the private IP addresses of backend servers as the domain names for health checks. `domain`: The domain name must be 1 to 80 characters in length, and can contain only letters, digits, periods (.) and hyphens (-).
+        :param pulumi.Input[_builtins.str] health_check_http_version: The version of the HTTP protocol.  Valid values: `HTTP1.0`, `HTTP1.1`.  Default value: `HTTP` 1.1.
+        :param pulumi.Input[_builtins.int] health_check_interval: The time interval between two consecutive health checks.  Valid values: `1` to `50`. Unit: seconds.  Default value: `2`.
+        :param pulumi.Input[_builtins.str] health_check_method: The health check method.  Valid values: `GET` and `HEAD`.  Default value: `HEAD`.
+        :param pulumi.Input[_builtins.str] health_check_path: The URL that is used for health checks.  The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&). The URL can also contain the following extended characters: `_ ; ~ ! ( ) * [ ] @ $ ^ : ' , +`. The URL must start with a forward slash (/).
+        :param pulumi.Input[_builtins.str] health_check_protocol: The protocol used for the health check. Value: Valid values: `HTTP`, `TCP`, `gRPC`, `HTTPS`.
                HTTP (default): Sends a HEAD or GET request to simulate the browser's access behavior to check whether the server application is healthy.
                HTTPS: Sends a HEAD or GET request to simulate the browser's access behavior to check whether the server application is healthy. (Data encryption is more secure than HTTP.)
                TCP: Sends a SYN handshake packet to check whether the server port is alive.
                gRPC: Check whether the server application is healthy by sending a POST or GET request.
         :param pulumi.Input[_builtins.str] health_check_template_name: The name of the health check template.  The name must be 2 to 128 characters in length, and can contain letters, digits, periods (.), underscores (_), and hyphens (-). The name must start with a letter.
-        :param pulumi.Input[_builtins.int] health_check_timeout: The timeout period of a health check response. If the backend Elastic Compute Service (ECS) instance does not send an expected response within the specified period of time, the health check fails.  Valid values: 1 to 300. Unit: seconds.  Default value: 5.
+        :param pulumi.Input[_builtins.int] health_check_timeout: The timeout period of a health check response. If the backend Elastic Compute Service (ECS) instance does not send an expected response within the specified period of time, the health check fails.  Valid values: `1` to `300`. Unit: seconds.  Default value: `5`.
         :param pulumi.Input[_builtins.int] healthy_threshold: The number of times that an unhealthy backend server must consecutively pass health checks before it is declared healthy (from fail to success).
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
@@ -750,20 +750,20 @@ class HealthCheckTemplate(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] dry_run: Whether to PreCheck only this request, value:
                true: sends a check request and does not create a resource. Check items include whether required parameters, request format, and business restrictions have been filled in. If the check fails, the corresponding error is returned. If the check passes, the error code DryRunOperation is returned.
                false (default): Sends a normal request, returns the http_2xx status code after the check, and directly performs the operation.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] health_check_codes: The HTTP code of the health check. The default value is http_2xx. The normal HTTP code for health check. Separate multiple codes with commas (,). Valid values: http_2xx, http_3xx, http_4xx, or http_5xx.
-        :param pulumi.Input[_builtins.int] health_check_connect_port: The number of the port that is used for health checks.  Valid values: 0 to 65535.  Default value: 0. This value indicates that the backend server is used for health checks.
-        :param pulumi.Input[_builtins.str] health_check_host: The domain name that is used for health checks. Valid values:  $SERVER_IP (default value): The private IP addresses of backend servers. If the $_ip parameter is set or the HealthCheckHost parameter is not set, SLB uses the private IP addresses of backend servers as the domain names for health checks.  domain: The domain name must be 1 to 80 characters in length, and can contain only letters, digits, periods (.),and hyphens (-).
-        :param pulumi.Input[_builtins.str] health_check_http_version: The version of the HTTP protocol.  Valid values: HTTP 1.0 and HTTP 1.1.  Default value: HTTP 1.1.
-        :param pulumi.Input[_builtins.int] health_check_interval: The time interval between two consecutive health checks.  Valid values: 1 to 50. Unit: seconds.  Default value: 2.
-        :param pulumi.Input[_builtins.str] health_check_method: The health check method.  Valid values: GET and HEAD.  Default value: HEAD.
-        :param pulumi.Input[_builtins.str] health_check_path: The URL that is used for health checks.  The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&). The URL can also contain the following extended characters: _ ; ~ ! ( )* [ ] @ $ ^ : ' , +. The URL must start with a forward slash (/).
-        :param pulumi.Input[_builtins.str] health_check_protocol: The protocol used for the health check. Value:
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] health_check_codes: The HTTP code of the health check. The default value is `http_2xx`. The normal HTTP code for health check. Separate multiple codes with commas (,). Valid values: `http_2xx`, `http_3xx`, `http_4xx`, or `http_5xx`.
+        :param pulumi.Input[_builtins.int] health_check_connect_port: The number of the port that is used for health checks.  Valid values: `0` to `65535`.  Default value: `0`. This value indicates that the backend server is used for health checks.
+        :param pulumi.Input[_builtins.str] health_check_host: The domain name that is used for health checks. Valid values: `$SERVER_IP` (the default): The private IP addresses of backend servers. If the `$_ip` parameter is set or the `HealthCheckHost` parameter is not set, SLB uses the private IP addresses of backend servers as the domain names for health checks. `domain`: The domain name must be 1 to 80 characters in length, and can contain only letters, digits, periods (.) and hyphens (-).
+        :param pulumi.Input[_builtins.str] health_check_http_version: The version of the HTTP protocol.  Valid values: `HTTP1.0`, `HTTP1.1`.  Default value: `HTTP` 1.1.
+        :param pulumi.Input[_builtins.int] health_check_interval: The time interval between two consecutive health checks.  Valid values: `1` to `50`. Unit: seconds.  Default value: `2`.
+        :param pulumi.Input[_builtins.str] health_check_method: The health check method.  Valid values: `GET` and `HEAD`.  Default value: `HEAD`.
+        :param pulumi.Input[_builtins.str] health_check_path: The URL that is used for health checks.  The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&). The URL can also contain the following extended characters: `_ ; ~ ! ( ) * [ ] @ $ ^ : ' , +`. The URL must start with a forward slash (/).
+        :param pulumi.Input[_builtins.str] health_check_protocol: The protocol used for the health check. Value: Valid values: `HTTP`, `TCP`, `gRPC`, `HTTPS`.
                HTTP (default): Sends a HEAD or GET request to simulate the browser's access behavior to check whether the server application is healthy.
                HTTPS: Sends a HEAD or GET request to simulate the browser's access behavior to check whether the server application is healthy. (Data encryption is more secure than HTTP.)
                TCP: Sends a SYN handshake packet to check whether the server port is alive.
                gRPC: Check whether the server application is healthy by sending a POST or GET request.
         :param pulumi.Input[_builtins.str] health_check_template_name: The name of the health check template.  The name must be 2 to 128 characters in length, and can contain letters, digits, periods (.), underscores (_), and hyphens (-). The name must start with a letter.
-        :param pulumi.Input[_builtins.int] health_check_timeout: The timeout period of a health check response. If the backend Elastic Compute Service (ECS) instance does not send an expected response within the specified period of time, the health check fails.  Valid values: 1 to 300. Unit: seconds.  Default value: 5.
+        :param pulumi.Input[_builtins.int] health_check_timeout: The timeout period of a health check response. If the backend Elastic Compute Service (ECS) instance does not send an expected response within the specified period of time, the health check fails.  Valid values: `1` to `300`. Unit: seconds.  Default value: `5`.
         :param pulumi.Input[_builtins.int] healthy_threshold: The number of times that an unhealthy backend server must consecutively pass health checks before it is declared healthy (from fail to success).
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
@@ -840,7 +840,7 @@ class HealthCheckTemplate(pulumi.CustomResource):
     @pulumi.getter(name="healthCheckCodes")
     def health_check_codes(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        The HTTP code of the health check. The default value is http_2xx. The normal HTTP code for health check. Separate multiple codes with commas (,). Valid values: http_2xx, http_3xx, http_4xx, or http_5xx.
+        The HTTP code of the health check. The default value is `http_2xx`. The normal HTTP code for health check. Separate multiple codes with commas (,). Valid values: `http_2xx`, `http_3xx`, `http_4xx`, or `http_5xx`.
         """
         return pulumi.get(self, "health_check_codes")
 
@@ -848,7 +848,7 @@ class HealthCheckTemplate(pulumi.CustomResource):
     @pulumi.getter(name="healthCheckConnectPort")
     def health_check_connect_port(self) -> pulumi.Output[_builtins.int]:
         """
-        The number of the port that is used for health checks.  Valid values: 0 to 65535.  Default value: 0. This value indicates that the backend server is used for health checks.
+        The number of the port that is used for health checks.  Valid values: `0` to `65535`.  Default value: `0`. This value indicates that the backend server is used for health checks.
         """
         return pulumi.get(self, "health_check_connect_port")
 
@@ -856,7 +856,7 @@ class HealthCheckTemplate(pulumi.CustomResource):
     @pulumi.getter(name="healthCheckHost")
     def health_check_host(self) -> pulumi.Output[_builtins.str]:
         """
-        The domain name that is used for health checks. Valid values:  $SERVER_IP (default value): The private IP addresses of backend servers. If the $_ip parameter is set or the HealthCheckHost parameter is not set, SLB uses the private IP addresses of backend servers as the domain names for health checks.  domain: The domain name must be 1 to 80 characters in length, and can contain only letters, digits, periods (.),and hyphens (-).
+        The domain name that is used for health checks. Valid values: `$SERVER_IP` (the default): The private IP addresses of backend servers. If the `$_ip` parameter is set or the `HealthCheckHost` parameter is not set, SLB uses the private IP addresses of backend servers as the domain names for health checks. `domain`: The domain name must be 1 to 80 characters in length, and can contain only letters, digits, periods (.) and hyphens (-).
         """
         return pulumi.get(self, "health_check_host")
 
@@ -864,7 +864,7 @@ class HealthCheckTemplate(pulumi.CustomResource):
     @pulumi.getter(name="healthCheckHttpVersion")
     def health_check_http_version(self) -> pulumi.Output[_builtins.str]:
         """
-        The version of the HTTP protocol.  Valid values: HTTP 1.0 and HTTP 1.1.  Default value: HTTP 1.1.
+        The version of the HTTP protocol.  Valid values: `HTTP1.0`, `HTTP1.1`.  Default value: `HTTP` 1.1.
         """
         return pulumi.get(self, "health_check_http_version")
 
@@ -872,7 +872,7 @@ class HealthCheckTemplate(pulumi.CustomResource):
     @pulumi.getter(name="healthCheckInterval")
     def health_check_interval(self) -> pulumi.Output[_builtins.int]:
         """
-        The time interval between two consecutive health checks.  Valid values: 1 to 50. Unit: seconds.  Default value: 2.
+        The time interval between two consecutive health checks.  Valid values: `1` to `50`. Unit: seconds.  Default value: `2`.
         """
         return pulumi.get(self, "health_check_interval")
 
@@ -880,7 +880,7 @@ class HealthCheckTemplate(pulumi.CustomResource):
     @pulumi.getter(name="healthCheckMethod")
     def health_check_method(self) -> pulumi.Output[_builtins.str]:
         """
-        The health check method.  Valid values: GET and HEAD.  Default value: HEAD.
+        The health check method.  Valid values: `GET` and `HEAD`.  Default value: `HEAD`.
         """
         return pulumi.get(self, "health_check_method")
 
@@ -888,7 +888,7 @@ class HealthCheckTemplate(pulumi.CustomResource):
     @pulumi.getter(name="healthCheckPath")
     def health_check_path(self) -> pulumi.Output[_builtins.str]:
         """
-        The URL that is used for health checks.  The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&). The URL can also contain the following extended characters: _ ; ~ ! ( )* [ ] @ $ ^ : ' , +. The URL must start with a forward slash (/).
+        The URL that is used for health checks.  The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&). The URL can also contain the following extended characters: `_ ; ~ ! ( ) * [ ] @ $ ^ : ' , +`. The URL must start with a forward slash (/).
         """
         return pulumi.get(self, "health_check_path")
 
@@ -896,7 +896,7 @@ class HealthCheckTemplate(pulumi.CustomResource):
     @pulumi.getter(name="healthCheckProtocol")
     def health_check_protocol(self) -> pulumi.Output[_builtins.str]:
         """
-        The protocol used for the health check. Value:
+        The protocol used for the health check. Value: Valid values: `HTTP`, `TCP`, `gRPC`, `HTTPS`.
         HTTP (default): Sends a HEAD or GET request to simulate the browser's access behavior to check whether the server application is healthy.
         HTTPS: Sends a HEAD or GET request to simulate the browser's access behavior to check whether the server application is healthy. (Data encryption is more secure than HTTP.)
         TCP: Sends a SYN handshake packet to check whether the server port is alive.
@@ -916,7 +916,7 @@ class HealthCheckTemplate(pulumi.CustomResource):
     @pulumi.getter(name="healthCheckTimeout")
     def health_check_timeout(self) -> pulumi.Output[_builtins.int]:
         """
-        The timeout period of a health check response. If the backend Elastic Compute Service (ECS) instance does not send an expected response within the specified period of time, the health check fails.  Valid values: 1 to 300. Unit: seconds.  Default value: 5.
+        The timeout period of a health check response. If the backend Elastic Compute Service (ECS) instance does not send an expected response within the specified period of time, the health check fails.  Valid values: `1` to `300`. Unit: seconds.  Default value: `5`.
         """
         return pulumi.get(self, "health_check_timeout")
 

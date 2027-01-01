@@ -13,7 +13,7 @@ namespace Pulumi.AliCloud.CS.Inputs
     public sealed class NodePoolManagementArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Whether to enable automatic repair. Valid values: `True`: Automatic repair. `False`: not automatically repaired. When `AutoRepair` is `True`, this feature requires the `node-lifecycle-controller` and `ack-node-problem-detector` addons to be installed; see CsKubernetesAddon for installation.
+        /// Whether to enable automatic repair. Valid values: `True`: Automatic repair. `False`: not automatically repaired. Setting it to `False` suspends automatic repair without clearing the bound policy: `auto_repair_policy.auto_repair_policy_id` is retained, the policy just stops taking effect, and the policy no longer reports this node pool in `ResourceIds` when it is queried. Turning `AutoRepair` back on makes the retained policy take effect again. When `AutoRepair` is `True`, this feature requires the `node-lifecycle-controller` add-on at version `v2.3.13-b581b592` or later and the `ack-node-problem-detector` add-on at version `1.2.41` or later; the service validates the installed versions and the error message contains the required minimum when an add-on is missing or too old. See `CsKubernetesAddon` for installation.
         /// </summary>
         [Input("autoRepair")]
         public Input<bool>? AutoRepair { get; set; }
@@ -49,26 +49,26 @@ namespace Pulumi.AliCloud.CS.Inputs
         public Input<Inputs.NodePoolManagementAutoVulFixPolicyArgs>? AutoVulFixPolicy { get; set; }
 
         /// <summary>
-        /// Specifies whether to enable the managed node pool feature. Valid values: `True`: enables the managed node pool feature. `False`: disables the managed node pool feature. Other parameters in this section take effect only when you specify enable=true.
+        /// Specifies whether to enable the managed node pool feature. Valid values: `True`: enables the managed node pool feature. `False`: disables the managed node pool feature. Other parameters in this section take effect only when you specify enable=true. Default Value: `True`.
         /// </summary>
         [Input("enable")]
         public Input<bool>? Enable { get; set; }
 
         /// <summary>
-        /// Maximum number of unavailable nodes. Default value: 1. Value range:\[1,1000\].
+        /// Maximum number of unavailable nodes. Default value: `1`. Value range:\[1,1000\].
         /// </summary>
         [Input("maxUnavailable")]
         public Input<int>? MaxUnavailable { get; set; }
 
         /// <summary>
-        /// Number of additional nodes. You have to specify one of surge, surge_percentage.
+        /// Number of additional nodes. You have to specify one of surge, `SurgePercentage`.
         /// </summary>
         [Input("surge")]
         [Obsolete(@"Field 'surge' has been deprecated from provider version 1.219.0. Number of additional nodes. You have to specify one of surge, surge_percentage.")]
         public Input<int>? Surge { get; set; }
 
         /// <summary>
-        /// Proportion of additional nodes. You have to specify one of surge, surge_percentage.
+        /// Proportion of additional nodes. You have to specify one of surge, `SurgePercentage`.
         /// </summary>
         [Input("surgePercentage")]
         [Obsolete(@"Field 'surge_percentage' has been deprecated from provider version 1.219.0. Proportion of additional nodes. You have to specify one of surge, surge_percentage.")]

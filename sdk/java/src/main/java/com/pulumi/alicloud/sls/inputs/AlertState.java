@@ -49,14 +49,14 @@ public final class AlertState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Alarm rule creation time.
+     * (Int) Alarm rule creation time.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<Integer> createTime;
 
     /**
-     * @return Alarm rule creation time.
+     * @return (Int) Alarm rule creation time.
      * 
      */
     public Optional<Output<Integer>> createTime() {
@@ -124,14 +124,14 @@ public final class AlertState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Resource attribute field representing alarm status.
+     * Resource attribute field representing alarm status. Valid values: `ENABLED`, `DISABLED`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Resource attribute field representing alarm status.
+     * @return Resource attribute field representing alarm status. Valid values: `ENABLED`, `DISABLED`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -212,7 +212,7 @@ public final class AlertState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime Alarm rule creation time.
+         * @param createTime (Int) Alarm rule creation time.
          * 
          * @return builder
          * 
@@ -223,7 +223,7 @@ public final class AlertState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime Alarm rule creation time.
+         * @param createTime (Int) Alarm rule creation time.
          * 
          * @return builder
          * 
@@ -317,7 +317,7 @@ public final class AlertState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Resource attribute field representing alarm status.
+         * @param status Resource attribute field representing alarm status. Valid values: `ENABLED`, `DISABLED`.
          * 
          * @return builder
          * 
@@ -328,7 +328,7 @@ public final class AlertState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Resource attribute field representing alarm status.
+         * @param status Resource attribute field representing alarm status. Valid values: `ENABLED`, `DISABLED`.
          * 
          * @return builder
          * 

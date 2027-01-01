@@ -47,10 +47,13 @@ class ServerGroupArgs:
                
                The following arguments will be discarded. Please use new fields as soon as possible:
         :param pulumi.Input[_builtins.str] address_ip_version: The protocol version. Valid values:
+               
+               - `Ipv4` (default): IPv4
+               - `DualStack`: dual stack
         :param pulumi.Input[_builtins.bool] any_port_enabled: Specifies whether to enable all-port forwarding. Valid values:
-        :param pulumi.Input[_builtins.bool] connection_drain: . Field 'connection_drain' has been deprecated from provider version 1.231.0. New field 'connection_drain_enabled' instead.
-        :param pulumi.Input[_builtins.bool] connection_drain_enabled: Specifies whether to enable connection draining. Valid values:
-        :param pulumi.Input[_builtins.int] connection_drain_timeout: The timeout period of connection draining. Unit: seconds. Valid values: `10` to `900`.
+        :param pulumi.Input[_builtins.bool] connection_drain: . Field `connection_drain` has been deprecated from provider version 1.231.0. New field `connection_drain_enabled` instead.
+        :param pulumi.Input[_builtins.bool] connection_drain_enabled: Specifies whether to enable connection draining. This parameter conflicts with `connection_drain`. Valid values:
+        :param pulumi.Input[_builtins.int] connection_drain_timeout: The timeout period of connection draining. Unit: seconds. Valid values: `10` to `3600`. For accounts not in the UID whitelist, the service accepts only the default range `0` to `900` seconds, so a value greater than `900` passes Provider validation but is rejected by the service at apply time; for accounts in the UID whitelist, the upper limit can be extended to `3600` seconds.
         :param pulumi.Input['ServerGroupHealthCheckArgs'] health_check: Health check configuration information. See `health_check` below.
         :param pulumi.Input[_builtins.str] ip_version_affinity_mode: The traffic scheduling policy for dual-stack server groups. Valid values:
                
@@ -59,19 +62,19 @@ class ServerGroupArgs:
                
                > **NOTE:** This parameter takes effect only when `address_ip_version` is set to `DualStack`.
         :param pulumi.Input[_builtins.bool] preserve_client_ip_enabled: Specifies whether to enable client IP preservation. Valid values:
-        :param pulumi.Input[_builtins.str] protocol: The protocol used to forward requests to the backend servers. Valid values:
+        :param pulumi.Input[_builtins.str] protocol: The protocol used to forward requests to the backend servers. Valid values: `TCP`, `UDP`, `TCP_UDP`, `TCPSSL`.
                
                - `TCP` (default)
                - `UDP`
-               - `TCPSSL`
+               - `TCP_UDP`
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the new resource group.
                You can log on to the [Resource Management console](https://resourcemanager.console.aliyun.com/resource-groups) to view resource group IDs.
-        :param pulumi.Input[_builtins.str] scheduler: The scheduling algorithm. Valid values:
+        :param pulumi.Input[_builtins.str] scheduler: The scheduling algorithm. Valid values: `Wrr`, `Rr`, `Qch`, `Tch`, `Sch`, `Wlc`.
                
-               - **Wrr:** The weighted round-robin algorithm is used. Backend servers with higher weights receive more requests than backend servers with lower weights. This is the default value.
-               - **Rr:** The round-robin algorithm is used. Requests are forwarded to backend servers in sequence.
-               - **Sch:** Source IP hashing is used. Requests from the same source IP address are forwarded to the same backend server.
-               - **Tch:** Four-element hashing is used. It specifies consistent hashing that is based on four factors: source IP address, destination IP address, source port, and destination port. Requests that contain the same information based on the four factors are forwarded to the same backend server.
+               - `Wrr`: The weighted round-robin algorithm is used. Backend servers with higher weights receive more requests than backend servers with lower weights. This is the default value.
+               - `Rr`: The round-robin algorithm is used. Requests are forwarded to backend servers in sequence.
+               - `Sch`: Source IP hashing is used. Requests from the same source IP address are forwarded to the same backend server.
+               - `Tch`: Four-element hashing is used. It specifies consistent hashing that is based on four factors: source IP address, destination IP address, source port, and destination port. Requests that contain the same information based on the four factors are forwarded to the same backend server.
                - `Qch`: QUIC ID hashing. Requests that contain the same QUIC ID are forwarded to the same backend server.
         :param pulumi.Input[_builtins.str] server_group_type: The type of server group. Valid values:
                
@@ -145,6 +148,9 @@ class ServerGroupArgs:
     def address_ip_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The protocol version. Valid values:
+
+        - `Ipv4` (default): IPv4
+        - `DualStack`: dual stack
         """
         return pulumi.get(self, "address_ip_version")
 
@@ -169,7 +175,7 @@ class ServerGroupArgs:
     @_utilities.deprecated("""Field 'connection_drain' has been deprecated since provider version 1.214.0. New field 'connection_drain_enabled' instead.""")
     def connection_drain(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        . Field 'connection_drain' has been deprecated from provider version 1.231.0. New field 'connection_drain_enabled' instead.
+        . Field `connection_drain` has been deprecated from provider version 1.231.0. New field `connection_drain_enabled` instead.
         """
         return pulumi.get(self, "connection_drain")
 
@@ -181,7 +187,7 @@ class ServerGroupArgs:
     @pulumi.getter(name="connectionDrainEnabled")
     def connection_drain_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether to enable connection draining. Valid values:
+        Specifies whether to enable connection draining. This parameter conflicts with `connection_drain`. Valid values:
         """
         return pulumi.get(self, "connection_drain_enabled")
 
@@ -193,7 +199,7 @@ class ServerGroupArgs:
     @pulumi.getter(name="connectionDrainTimeout")
     def connection_drain_timeout(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The timeout period of connection draining. Unit: seconds. Valid values: `10` to `900`.
+        The timeout period of connection draining. Unit: seconds. Valid values: `10` to `3600`. For accounts not in the UID whitelist, the service accepts only the default range `0` to `900` seconds, so a value greater than `900` passes Provider validation but is rejected by the service at apply time; for accounts in the UID whitelist, the upper limit can be extended to `3600` seconds.
         """
         return pulumi.get(self, "connection_drain_timeout")
 
@@ -246,11 +252,11 @@ class ServerGroupArgs:
     @pulumi.getter
     def protocol(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The protocol used to forward requests to the backend servers. Valid values:
+        The protocol used to forward requests to the backend servers. Valid values: `TCP`, `UDP`, `TCP_UDP`, `TCPSSL`.
 
         - `TCP` (default)
         - `UDP`
-        - `TCPSSL`
+        - `TCP_UDP`
         """
         return pulumi.get(self, "protocol")
 
@@ -275,12 +281,12 @@ class ServerGroupArgs:
     @pulumi.getter
     def scheduler(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The scheduling algorithm. Valid values:
+        The scheduling algorithm. Valid values: `Wrr`, `Rr`, `Qch`, `Tch`, `Sch`, `Wlc`.
 
-        - **Wrr:** The weighted round-robin algorithm is used. Backend servers with higher weights receive more requests than backend servers with lower weights. This is the default value.
-        - **Rr:** The round-robin algorithm is used. Requests are forwarded to backend servers in sequence.
-        - **Sch:** Source IP hashing is used. Requests from the same source IP address are forwarded to the same backend server.
-        - **Tch:** Four-element hashing is used. It specifies consistent hashing that is based on four factors: source IP address, destination IP address, source port, and destination port. Requests that contain the same information based on the four factors are forwarded to the same backend server.
+        - `Wrr`: The weighted round-robin algorithm is used. Backend servers with higher weights receive more requests than backend servers with lower weights. This is the default value.
+        - `Rr`: The round-robin algorithm is used. Requests are forwarded to backend servers in sequence.
+        - `Sch`: Source IP hashing is used. Requests from the same source IP address are forwarded to the same backend server.
+        - `Tch`: Four-element hashing is used. It specifies consistent hashing that is based on four factors: source IP address, destination IP address, source port, and destination port. Requests that contain the same information based on the four factors are forwarded to the same backend server.
         - `Qch`: QUIC ID hashing. Requests that contain the same QUIC ID are forwarded to the same backend server.
         """
         return pulumi.get(self, "scheduler")
@@ -341,10 +347,13 @@ class _ServerGroupState:
         Input properties used for looking up and filtering ServerGroup resources.
 
         :param pulumi.Input[_builtins.str] address_ip_version: The protocol version. Valid values:
+               
+               - `Ipv4` (default): IPv4
+               - `DualStack`: dual stack
         :param pulumi.Input[_builtins.bool] any_port_enabled: Specifies whether to enable all-port forwarding. Valid values:
-        :param pulumi.Input[_builtins.bool] connection_drain: . Field 'connection_drain' has been deprecated from provider version 1.231.0. New field 'connection_drain_enabled' instead.
-        :param pulumi.Input[_builtins.bool] connection_drain_enabled: Specifies whether to enable connection draining. Valid values:
-        :param pulumi.Input[_builtins.int] connection_drain_timeout: The timeout period of connection draining. Unit: seconds. Valid values: `10` to `900`.
+        :param pulumi.Input[_builtins.bool] connection_drain: . Field `connection_drain` has been deprecated from provider version 1.231.0. New field `connection_drain_enabled` instead.
+        :param pulumi.Input[_builtins.bool] connection_drain_enabled: Specifies whether to enable connection draining. This parameter conflicts with `connection_drain`. Valid values:
+        :param pulumi.Input[_builtins.int] connection_drain_timeout: The timeout period of connection draining. Unit: seconds. Valid values: `10` to `3600`. For accounts not in the UID whitelist, the service accepts only the default range `0` to `900` seconds, so a value greater than `900` passes Provider validation but is rejected by the service at apply time; for accounts in the UID whitelist, the upper limit can be extended to `3600` seconds.
         :param pulumi.Input['ServerGroupHealthCheckArgs'] health_check: Health check configuration information. See `health_check` below.
         :param pulumi.Input[_builtins.str] ip_version_affinity_mode: The traffic scheduling policy for dual-stack server groups. Valid values:
                
@@ -353,20 +362,20 @@ class _ServerGroupState:
                
                > **NOTE:** This parameter takes effect only when `address_ip_version` is set to `DualStack`.
         :param pulumi.Input[_builtins.bool] preserve_client_ip_enabled: Specifies whether to enable client IP preservation. Valid values:
-        :param pulumi.Input[_builtins.str] protocol: The protocol used to forward requests to the backend servers. Valid values:
+        :param pulumi.Input[_builtins.str] protocol: The protocol used to forward requests to the backend servers. Valid values: `TCP`, `UDP`, `TCP_UDP`, `TCPSSL`.
                
                - `TCP` (default)
                - `UDP`
-               - `TCPSSL`
-        :param pulumi.Input[_builtins.str] region_id: The ID of the region where the NLB instance is deployed.
+               - `TCP_UDP`
+        :param pulumi.Input[_builtins.str] region_id: (String) The ID of the region where the NLB instance is deployed.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the new resource group.
                You can log on to the [Resource Management console](https://resourcemanager.console.aliyun.com/resource-groups) to view resource group IDs.
-        :param pulumi.Input[_builtins.str] scheduler: The scheduling algorithm. Valid values:
+        :param pulumi.Input[_builtins.str] scheduler: The scheduling algorithm. Valid values: `Wrr`, `Rr`, `Qch`, `Tch`, `Sch`, `Wlc`.
                
-               - **Wrr:** The weighted round-robin algorithm is used. Backend servers with higher weights receive more requests than backend servers with lower weights. This is the default value.
-               - **Rr:** The round-robin algorithm is used. Requests are forwarded to backend servers in sequence.
-               - **Sch:** Source IP hashing is used. Requests from the same source IP address are forwarded to the same backend server.
-               - **Tch:** Four-element hashing is used. It specifies consistent hashing that is based on four factors: source IP address, destination IP address, source port, and destination port. Requests that contain the same information based on the four factors are forwarded to the same backend server.
+               - `Wrr`: The weighted round-robin algorithm is used. Backend servers with higher weights receive more requests than backend servers with lower weights. This is the default value.
+               - `Rr`: The round-robin algorithm is used. Requests are forwarded to backend servers in sequence.
+               - `Sch`: Source IP hashing is used. Requests from the same source IP address are forwarded to the same backend server.
+               - `Tch`: Four-element hashing is used. It specifies consistent hashing that is based on four factors: source IP address, destination IP address, source port, and destination port. Requests that contain the same information based on the four factors are forwarded to the same backend server.
                - `Qch`: QUIC ID hashing. Requests that contain the same QUIC ID are forwarded to the same backend server.
         :param pulumi.Input[_builtins.str] server_group_name: The new name of the server group.
                The name must be 2 to 128 characters in length, and can contain letters, digits, periods (.), underscores (\\_), and hyphens (-). The name must start with a letter.
@@ -374,7 +383,7 @@ class _ServerGroupState:
                
                - `Instance`: allows you to add servers of the `Ecs`, `Eni`, or `Eci` type. This is the default value.
                - `Ip`: allows you to add servers by specifying IP addresses.
-        :param pulumi.Input[_builtins.str] status: Server group status. Value:
+        :param pulumi.Input[_builtins.str] status: (String) Server group status. Value:
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Label.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the virtual private cloud (VPC) to which the server group belongs.
                
@@ -425,6 +434,9 @@ class _ServerGroupState:
     def address_ip_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The protocol version. Valid values:
+
+        - `Ipv4` (default): IPv4
+        - `DualStack`: dual stack
         """
         return pulumi.get(self, "address_ip_version")
 
@@ -449,7 +461,7 @@ class _ServerGroupState:
     @_utilities.deprecated("""Field 'connection_drain' has been deprecated since provider version 1.214.0. New field 'connection_drain_enabled' instead.""")
     def connection_drain(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        . Field 'connection_drain' has been deprecated from provider version 1.231.0. New field 'connection_drain_enabled' instead.
+        . Field `connection_drain` has been deprecated from provider version 1.231.0. New field `connection_drain_enabled` instead.
         """
         return pulumi.get(self, "connection_drain")
 
@@ -461,7 +473,7 @@ class _ServerGroupState:
     @pulumi.getter(name="connectionDrainEnabled")
     def connection_drain_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether to enable connection draining. Valid values:
+        Specifies whether to enable connection draining. This parameter conflicts with `connection_drain`. Valid values:
         """
         return pulumi.get(self, "connection_drain_enabled")
 
@@ -473,7 +485,7 @@ class _ServerGroupState:
     @pulumi.getter(name="connectionDrainTimeout")
     def connection_drain_timeout(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The timeout period of connection draining. Unit: seconds. Valid values: `10` to `900`.
+        The timeout period of connection draining. Unit: seconds. Valid values: `10` to `3600`. For accounts not in the UID whitelist, the service accepts only the default range `0` to `900` seconds, so a value greater than `900` passes Provider validation but is rejected by the service at apply time; for accounts in the UID whitelist, the upper limit can be extended to `3600` seconds.
         """
         return pulumi.get(self, "connection_drain_timeout")
 
@@ -526,11 +538,11 @@ class _ServerGroupState:
     @pulumi.getter
     def protocol(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The protocol used to forward requests to the backend servers. Valid values:
+        The protocol used to forward requests to the backend servers. Valid values: `TCP`, `UDP`, `TCP_UDP`, `TCPSSL`.
 
         - `TCP` (default)
         - `UDP`
-        - `TCPSSL`
+        - `TCP_UDP`
         """
         return pulumi.get(self, "protocol")
 
@@ -542,7 +554,7 @@ class _ServerGroupState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the region where the NLB instance is deployed.
+        (String) The ID of the region where the NLB instance is deployed.
         """
         return pulumi.get(self, "region_id")
 
@@ -567,12 +579,12 @@ class _ServerGroupState:
     @pulumi.getter
     def scheduler(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The scheduling algorithm. Valid values:
+        The scheduling algorithm. Valid values: `Wrr`, `Rr`, `Qch`, `Tch`, `Sch`, `Wlc`.
 
-        - **Wrr:** The weighted round-robin algorithm is used. Backend servers with higher weights receive more requests than backend servers with lower weights. This is the default value.
-        - **Rr:** The round-robin algorithm is used. Requests are forwarded to backend servers in sequence.
-        - **Sch:** Source IP hashing is used. Requests from the same source IP address are forwarded to the same backend server.
-        - **Tch:** Four-element hashing is used. It specifies consistent hashing that is based on four factors: source IP address, destination IP address, source port, and destination port. Requests that contain the same information based on the four factors are forwarded to the same backend server.
+        - `Wrr`: The weighted round-robin algorithm is used. Backend servers with higher weights receive more requests than backend servers with lower weights. This is the default value.
+        - `Rr`: The round-robin algorithm is used. Requests are forwarded to backend servers in sequence.
+        - `Sch`: Source IP hashing is used. Requests from the same source IP address are forwarded to the same backend server.
+        - `Tch`: Four-element hashing is used. It specifies consistent hashing that is based on four factors: source IP address, destination IP address, source port, and destination port. Requests that contain the same information based on the four factors are forwarded to the same backend server.
         - `Qch`: QUIC ID hashing. Requests that contain the same QUIC ID are forwarded to the same backend server.
         """
         return pulumi.get(self, "scheduler")
@@ -613,7 +625,7 @@ class _ServerGroupState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Server group status. Value:
+        (String) Server group status. Value:
         """
         return pulumi.get(self, "status")
 
@@ -740,10 +752,13 @@ class ServerGroup(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] address_ip_version: The protocol version. Valid values:
+               
+               - `Ipv4` (default): IPv4
+               - `DualStack`: dual stack
         :param pulumi.Input[_builtins.bool] any_port_enabled: Specifies whether to enable all-port forwarding. Valid values:
-        :param pulumi.Input[_builtins.bool] connection_drain: . Field 'connection_drain' has been deprecated from provider version 1.231.0. New field 'connection_drain_enabled' instead.
-        :param pulumi.Input[_builtins.bool] connection_drain_enabled: Specifies whether to enable connection draining. Valid values:
-        :param pulumi.Input[_builtins.int] connection_drain_timeout: The timeout period of connection draining. Unit: seconds. Valid values: `10` to `900`.
+        :param pulumi.Input[_builtins.bool] connection_drain: . Field `connection_drain` has been deprecated from provider version 1.231.0. New field `connection_drain_enabled` instead.
+        :param pulumi.Input[_builtins.bool] connection_drain_enabled: Specifies whether to enable connection draining. This parameter conflicts with `connection_drain`. Valid values:
+        :param pulumi.Input[_builtins.int] connection_drain_timeout: The timeout period of connection draining. Unit: seconds. Valid values: `10` to `3600`. For accounts not in the UID whitelist, the service accepts only the default range `0` to `900` seconds, so a value greater than `900` passes Provider validation but is rejected by the service at apply time; for accounts in the UID whitelist, the upper limit can be extended to `3600` seconds.
         :param pulumi.Input[Union['ServerGroupHealthCheckArgs', 'ServerGroupHealthCheckArgsDict', 'outputs.ServerGroupHealthCheck']] health_check: Health check configuration information. See `health_check` below.
         :param pulumi.Input[_builtins.str] ip_version_affinity_mode: The traffic scheduling policy for dual-stack server groups. Valid values:
                
@@ -752,19 +767,19 @@ class ServerGroup(pulumi.CustomResource):
                
                > **NOTE:** This parameter takes effect only when `address_ip_version` is set to `DualStack`.
         :param pulumi.Input[_builtins.bool] preserve_client_ip_enabled: Specifies whether to enable client IP preservation. Valid values:
-        :param pulumi.Input[_builtins.str] protocol: The protocol used to forward requests to the backend servers. Valid values:
+        :param pulumi.Input[_builtins.str] protocol: The protocol used to forward requests to the backend servers. Valid values: `TCP`, `UDP`, `TCP_UDP`, `TCPSSL`.
                
                - `TCP` (default)
                - `UDP`
-               - `TCPSSL`
+               - `TCP_UDP`
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the new resource group.
                You can log on to the [Resource Management console](https://resourcemanager.console.aliyun.com/resource-groups) to view resource group IDs.
-        :param pulumi.Input[_builtins.str] scheduler: The scheduling algorithm. Valid values:
+        :param pulumi.Input[_builtins.str] scheduler: The scheduling algorithm. Valid values: `Wrr`, `Rr`, `Qch`, `Tch`, `Sch`, `Wlc`.
                
-               - **Wrr:** The weighted round-robin algorithm is used. Backend servers with higher weights receive more requests than backend servers with lower weights. This is the default value.
-               - **Rr:** The round-robin algorithm is used. Requests are forwarded to backend servers in sequence.
-               - **Sch:** Source IP hashing is used. Requests from the same source IP address are forwarded to the same backend server.
-               - **Tch:** Four-element hashing is used. It specifies consistent hashing that is based on four factors: source IP address, destination IP address, source port, and destination port. Requests that contain the same information based on the four factors are forwarded to the same backend server.
+               - `Wrr`: The weighted round-robin algorithm is used. Backend servers with higher weights receive more requests than backend servers with lower weights. This is the default value.
+               - `Rr`: The round-robin algorithm is used. Requests are forwarded to backend servers in sequence.
+               - `Sch`: Source IP hashing is used. Requests from the same source IP address are forwarded to the same backend server.
+               - `Tch`: Four-element hashing is used. It specifies consistent hashing that is based on four factors: source IP address, destination IP address, source port, and destination port. Requests that contain the same information based on the four factors are forwarded to the same backend server.
                - `Qch`: QUIC ID hashing. Requests that contain the same QUIC ID are forwarded to the same backend server.
         :param pulumi.Input[_builtins.str] server_group_name: The new name of the server group.
                The name must be 2 to 128 characters in length, and can contain letters, digits, periods (.), underscores (\\_), and hyphens (-). The name must start with a letter.
@@ -945,10 +960,13 @@ class ServerGroup(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] address_ip_version: The protocol version. Valid values:
+               
+               - `Ipv4` (default): IPv4
+               - `DualStack`: dual stack
         :param pulumi.Input[_builtins.bool] any_port_enabled: Specifies whether to enable all-port forwarding. Valid values:
-        :param pulumi.Input[_builtins.bool] connection_drain: . Field 'connection_drain' has been deprecated from provider version 1.231.0. New field 'connection_drain_enabled' instead.
-        :param pulumi.Input[_builtins.bool] connection_drain_enabled: Specifies whether to enable connection draining. Valid values:
-        :param pulumi.Input[_builtins.int] connection_drain_timeout: The timeout period of connection draining. Unit: seconds. Valid values: `10` to `900`.
+        :param pulumi.Input[_builtins.bool] connection_drain: . Field `connection_drain` has been deprecated from provider version 1.231.0. New field `connection_drain_enabled` instead.
+        :param pulumi.Input[_builtins.bool] connection_drain_enabled: Specifies whether to enable connection draining. This parameter conflicts with `connection_drain`. Valid values:
+        :param pulumi.Input[_builtins.int] connection_drain_timeout: The timeout period of connection draining. Unit: seconds. Valid values: `10` to `3600`. For accounts not in the UID whitelist, the service accepts only the default range `0` to `900` seconds, so a value greater than `900` passes Provider validation but is rejected by the service at apply time; for accounts in the UID whitelist, the upper limit can be extended to `3600` seconds.
         :param pulumi.Input[Union['ServerGroupHealthCheckArgs', 'ServerGroupHealthCheckArgsDict', 'outputs.ServerGroupHealthCheck']] health_check: Health check configuration information. See `health_check` below.
         :param pulumi.Input[_builtins.str] ip_version_affinity_mode: The traffic scheduling policy for dual-stack server groups. Valid values:
                
@@ -957,20 +975,20 @@ class ServerGroup(pulumi.CustomResource):
                
                > **NOTE:** This parameter takes effect only when `address_ip_version` is set to `DualStack`.
         :param pulumi.Input[_builtins.bool] preserve_client_ip_enabled: Specifies whether to enable client IP preservation. Valid values:
-        :param pulumi.Input[_builtins.str] protocol: The protocol used to forward requests to the backend servers. Valid values:
+        :param pulumi.Input[_builtins.str] protocol: The protocol used to forward requests to the backend servers. Valid values: `TCP`, `UDP`, `TCP_UDP`, `TCPSSL`.
                
                - `TCP` (default)
                - `UDP`
-               - `TCPSSL`
-        :param pulumi.Input[_builtins.str] region_id: The ID of the region where the NLB instance is deployed.
+               - `TCP_UDP`
+        :param pulumi.Input[_builtins.str] region_id: (String) The ID of the region where the NLB instance is deployed.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the new resource group.
                You can log on to the [Resource Management console](https://resourcemanager.console.aliyun.com/resource-groups) to view resource group IDs.
-        :param pulumi.Input[_builtins.str] scheduler: The scheduling algorithm. Valid values:
+        :param pulumi.Input[_builtins.str] scheduler: The scheduling algorithm. Valid values: `Wrr`, `Rr`, `Qch`, `Tch`, `Sch`, `Wlc`.
                
-               - **Wrr:** The weighted round-robin algorithm is used. Backend servers with higher weights receive more requests than backend servers with lower weights. This is the default value.
-               - **Rr:** The round-robin algorithm is used. Requests are forwarded to backend servers in sequence.
-               - **Sch:** Source IP hashing is used. Requests from the same source IP address are forwarded to the same backend server.
-               - **Tch:** Four-element hashing is used. It specifies consistent hashing that is based on four factors: source IP address, destination IP address, source port, and destination port. Requests that contain the same information based on the four factors are forwarded to the same backend server.
+               - `Wrr`: The weighted round-robin algorithm is used. Backend servers with higher weights receive more requests than backend servers with lower weights. This is the default value.
+               - `Rr`: The round-robin algorithm is used. Requests are forwarded to backend servers in sequence.
+               - `Sch`: Source IP hashing is used. Requests from the same source IP address are forwarded to the same backend server.
+               - `Tch`: Four-element hashing is used. It specifies consistent hashing that is based on four factors: source IP address, destination IP address, source port, and destination port. Requests that contain the same information based on the four factors are forwarded to the same backend server.
                - `Qch`: QUIC ID hashing. Requests that contain the same QUIC ID are forwarded to the same backend server.
         :param pulumi.Input[_builtins.str] server_group_name: The new name of the server group.
                The name must be 2 to 128 characters in length, and can contain letters, digits, periods (.), underscores (\\_), and hyphens (-). The name must start with a letter.
@@ -978,7 +996,7 @@ class ServerGroup(pulumi.CustomResource):
                
                - `Instance`: allows you to add servers of the `Ecs`, `Eni`, or `Eci` type. This is the default value.
                - `Ip`: allows you to add servers by specifying IP addresses.
-        :param pulumi.Input[_builtins.str] status: Server group status. Value:
+        :param pulumi.Input[_builtins.str] status: (String) Server group status. Value:
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Label.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the virtual private cloud (VPC) to which the server group belongs.
                
@@ -1054,6 +1072,9 @@ class ServerGroup(pulumi.CustomResource):
     def address_ip_version(self) -> pulumi.Output[_builtins.str]:
         """
         The protocol version. Valid values:
+
+        - `Ipv4` (default): IPv4
+        - `DualStack`: dual stack
         """
         return pulumi.get(self, "address_ip_version")
 
@@ -1070,7 +1091,7 @@ class ServerGroup(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'connection_drain' has been deprecated since provider version 1.214.0. New field 'connection_drain_enabled' instead.""")
     def connection_drain(self) -> pulumi.Output[_builtins.bool]:
         """
-        . Field 'connection_drain' has been deprecated from provider version 1.231.0. New field 'connection_drain_enabled' instead.
+        . Field `connection_drain` has been deprecated from provider version 1.231.0. New field `connection_drain_enabled` instead.
         """
         return pulumi.get(self, "connection_drain")
 
@@ -1078,7 +1099,7 @@ class ServerGroup(pulumi.CustomResource):
     @pulumi.getter(name="connectionDrainEnabled")
     def connection_drain_enabled(self) -> pulumi.Output[_builtins.bool]:
         """
-        Specifies whether to enable connection draining. Valid values:
+        Specifies whether to enable connection draining. This parameter conflicts with `connection_drain`. Valid values:
         """
         return pulumi.get(self, "connection_drain_enabled")
 
@@ -1086,7 +1107,7 @@ class ServerGroup(pulumi.CustomResource):
     @pulumi.getter(name="connectionDrainTimeout")
     def connection_drain_timeout(self) -> pulumi.Output[_builtins.int]:
         """
-        The timeout period of connection draining. Unit: seconds. Valid values: `10` to `900`.
+        The timeout period of connection draining. Unit: seconds. Valid values: `10` to `3600`. For accounts not in the UID whitelist, the service accepts only the default range `0` to `900` seconds, so a value greater than `900` passes Provider validation but is rejected by the service at apply time; for accounts in the UID whitelist, the upper limit can be extended to `3600` seconds.
         """
         return pulumi.get(self, "connection_drain_timeout")
 
@@ -1123,11 +1144,11 @@ class ServerGroup(pulumi.CustomResource):
     @pulumi.getter
     def protocol(self) -> pulumi.Output[_builtins.str]:
         """
-        The protocol used to forward requests to the backend servers. Valid values:
+        The protocol used to forward requests to the backend servers. Valid values: `TCP`, `UDP`, `TCP_UDP`, `TCPSSL`.
 
         - `TCP` (default)
         - `UDP`
-        - `TCPSSL`
+        - `TCP_UDP`
         """
         return pulumi.get(self, "protocol")
 
@@ -1135,7 +1156,7 @@ class ServerGroup(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the region where the NLB instance is deployed.
+        (String) The ID of the region where the NLB instance is deployed.
         """
         return pulumi.get(self, "region_id")
 
@@ -1152,12 +1173,12 @@ class ServerGroup(pulumi.CustomResource):
     @pulumi.getter
     def scheduler(self) -> pulumi.Output[_builtins.str]:
         """
-        The scheduling algorithm. Valid values:
+        The scheduling algorithm. Valid values: `Wrr`, `Rr`, `Qch`, `Tch`, `Sch`, `Wlc`.
 
-        - **Wrr:** The weighted round-robin algorithm is used. Backend servers with higher weights receive more requests than backend servers with lower weights. This is the default value.
-        - **Rr:** The round-robin algorithm is used. Requests are forwarded to backend servers in sequence.
-        - **Sch:** Source IP hashing is used. Requests from the same source IP address are forwarded to the same backend server.
-        - **Tch:** Four-element hashing is used. It specifies consistent hashing that is based on four factors: source IP address, destination IP address, source port, and destination port. Requests that contain the same information based on the four factors are forwarded to the same backend server.
+        - `Wrr`: The weighted round-robin algorithm is used. Backend servers with higher weights receive more requests than backend servers with lower weights. This is the default value.
+        - `Rr`: The round-robin algorithm is used. Requests are forwarded to backend servers in sequence.
+        - `Sch`: Source IP hashing is used. Requests from the same source IP address are forwarded to the same backend server.
+        - `Tch`: Four-element hashing is used. It specifies consistent hashing that is based on four factors: source IP address, destination IP address, source port, and destination port. Requests that contain the same information based on the four factors are forwarded to the same backend server.
         - `Qch`: QUIC ID hashing. Requests that contain the same QUIC ID are forwarded to the same backend server.
         """
         return pulumi.get(self, "scheduler")
@@ -1186,7 +1207,7 @@ class ServerGroup(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Server group status. Value:
+        (String) Server group status. Value:
         """
         return pulumi.get(self, "status")
 

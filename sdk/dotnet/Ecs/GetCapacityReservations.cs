@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Ecs
         /// <summary>
         /// This data source provides Ecs Capacity Reservation available to the user.
         /// 
-        /// &gt; **NOTE:** Available in 1.195.0+
+        /// &gt; **NOTE:** Available since v1.195.0
         /// 
         /// ## Example Usage
         /// 
@@ -50,7 +50,7 @@ namespace Pulumi.AliCloud.Ecs
         /// <summary>
         /// This data source provides Ecs Capacity Reservation available to the user.
         /// 
-        /// &gt; **NOTE:** Available in 1.195.0+
+        /// &gt; **NOTE:** Available since v1.195.0
         /// 
         /// ## Example Usage
         /// 
@@ -86,7 +86,7 @@ namespace Pulumi.AliCloud.Ecs
         /// <summary>
         /// This data source provides Ecs Capacity Reservation available to the user.
         /// 
-        /// &gt; **NOTE:** Available in 1.195.0+
+        /// &gt; **NOTE:** Available since v1.195.0
         /// 
         /// ## Example Usage
         /// 
@@ -125,6 +125,10 @@ namespace Pulumi.AliCloud.Ecs
     {
         [Input("capacityReservationIds")]
         private List<string>? _capacityReservationIds;
+
+        /// <summary>
+        /// A list of Capacity Reservation IDs.
+        /// </summary>
         public List<string> CapacityReservationIds
         {
             get => _capacityReservationIds ?? (_capacityReservationIds = new List<string>());
@@ -162,13 +166,13 @@ namespace Pulumi.AliCloud.Ecs
         public string? OutputFile { get; set; }
 
         /// <summary>
-        /// The payment type of the resource. value range `PostPaid`, `PrePaid`.
+        /// The payment type of the resource. value range `PostPaid`, `PrePaid`. Valid values: `PostPaid`, `PrePaid`.
         /// </summary>
         [Input("paymentType")]
         public string? PaymentType { get; set; }
 
         /// <summary>
-        /// platform of the capacity reservation , value range `Windows`, `Linux`, `All`.
+        /// platform of the capacity reservation , value range `Windows`, `Linux`, `All`. Valid values: `Windows`, `Linux`, `All`.
         /// </summary>
         [Input("platform")]
         public string? Platform { get; set; }
@@ -180,7 +184,7 @@ namespace Pulumi.AliCloud.Ecs
         public string? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The status of the capacity reservation. value range `All`, `Pending`, `Preparing`, `Prepared`, `Active`, `Released`.
+        /// The status of the capacity reservation. value range `All`, `Pending`, `Preparing`, `Prepared`, `Active`, `Released`. Valid values: `All`, `Pending`, `Preparing`, `Prepared`, `Active`, `Released`.
         /// </summary>
         [Input("status")]
         public string? Status { get; set; }
@@ -207,6 +211,10 @@ namespace Pulumi.AliCloud.Ecs
     {
         [Input("capacityReservationIds")]
         private InputList<string>? _capacityReservationIds;
+
+        /// <summary>
+        /// A list of Capacity Reservation IDs.
+        /// </summary>
         public InputList<string> CapacityReservationIds
         {
             get => _capacityReservationIds ?? (_capacityReservationIds = new InputList<string>());
@@ -244,13 +252,13 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? OutputFile { get; set; }
 
         /// <summary>
-        /// The payment type of the resource. value range `PostPaid`, `PrePaid`.
+        /// The payment type of the resource. value range `PostPaid`, `PrePaid`. Valid values: `PostPaid`, `PrePaid`.
         /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
 
         /// <summary>
-        /// platform of the capacity reservation , value range `Windows`, `Linux`, `All`.
+        /// platform of the capacity reservation , value range `Windows`, `Linux`, `All`. Valid values: `Windows`, `Linux`, `All`.
         /// </summary>
         [Input("platform")]
         public Input<string>? Platform { get; set; }
@@ -262,7 +270,7 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The status of the capacity reservation. value range `All`, `Pending`, `Preparing`, `Prepared`, `Active`, `Released`.
+        /// The status of the capacity reservation. value range `All`, `Pending`, `Preparing`, `Prepared`, `Active`, `Released`. Valid values: `All`, `Pending`, `Preparing`, `Prepared`, `Active`, `Released`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -295,41 +303,41 @@ namespace Pulumi.AliCloud.Ecs
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Capacity Reservation IDs.
+        /// (List) A list of Capacity Reservation IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// Instance type. Currently, you can only set the capacity reservation service for one instance type.
+        /// (String) Instance type. Currently, you can only set the capacity reservation service for one instance type.
         /// </summary>
         public readonly string? InstanceType;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of name of Capacity Reservations.
+        /// (List) A list of name of Capacity Reservations.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The payment type of the resource
+        /// (String) The payment type of the resource
         /// </summary>
         public readonly string? PaymentType;
         /// <summary>
-        /// platform of the capacity reservation.
+        /// (String) platform of the capacity reservation.
         /// </summary>
         public readonly string? Platform;
         /// <summary>
-        /// A list of Capacity Reservation Entries. Each element contains the following attributes:
+        /// A list of Capacity Reservation Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetCapacityReservationsReservationResult> Reservations;
         /// <summary>
-        /// The resource group id
+        /// (String) The resource group id
         /// </summary>
         public readonly string? ResourceGroupId;
         /// <summary>
-        /// The status of the capacity reservation.
+        /// (String) The status of the capacity reservation.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// A mapping of tags to assign to the Capacity Reservation.
+        /// (Optional, Map) A mapping of tags to assign to the Capacity Reservation.
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
 

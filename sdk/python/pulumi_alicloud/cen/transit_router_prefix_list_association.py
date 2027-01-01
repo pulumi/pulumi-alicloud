@@ -28,7 +28,9 @@ class TransitRouterPrefixListAssociationArgs:
         """
         The set of arguments for constructing a TransitRouterPrefixListAssociation resource.
 
-        :param pulumi.Input[_builtins.str] next_hop: The ID of the next hop. **NOTE:** If `next_hop` is set to `BlackHole`, you must set this parameter to `BlackHole`.
+        :param pulumi.Input[_builtins.str] next_hop: The ID of the next hop.
+               
+               > **NOTE:** If `next_hop` is set to `BlackHole`, you must set this parameter to `BlackHole`.
         :param pulumi.Input[_builtins.str] prefix_list_id: The ID of the prefix list.
         :param pulumi.Input[_builtins.str] transit_router_id: The ID of the transit router.
         :param pulumi.Input[_builtins.str] transit_router_table_id: The ID of the route table of the transit router.
@@ -52,7 +54,9 @@ class TransitRouterPrefixListAssociationArgs:
     @pulumi.getter(name="nextHop")
     def next_hop(self) -> pulumi.Input[_builtins.str]:
         """
-        The ID of the next hop. **NOTE:** If `next_hop` is set to `BlackHole`, you must set this parameter to `BlackHole`.
+        The ID of the next hop.
+
+        > **NOTE:** If `next_hop` is set to `BlackHole`, you must set this parameter to `BlackHole`.
         """
         return pulumi.get(self, "next_hop")
 
@@ -138,7 +142,9 @@ class _TransitRouterPrefixListAssociationState:
         """
         Input properties used for looking up and filtering TransitRouterPrefixListAssociation resources.
 
-        :param pulumi.Input[_builtins.str] next_hop: The ID of the next hop. **NOTE:** If `next_hop` is set to `BlackHole`, you must set this parameter to `BlackHole`.
+        :param pulumi.Input[_builtins.str] next_hop: The ID of the next hop.
+               
+               > **NOTE:** If `next_hop` is set to `BlackHole`, you must set this parameter to `BlackHole`.
         :param pulumi.Input[_builtins.str] next_hop_type: The type of the next hop. Valid values:
                - `BlackHole`: Specifies that all the CIDR blocks in the prefix list are blackhole routes. Packets destined for the CIDR blocks are dropped.
                - `VPC`: Specifies that the next hop of the CIDR blocks in the prefix list is a virtual private cloud (VPC) connection.
@@ -146,7 +152,7 @@ class _TransitRouterPrefixListAssociationState:
                - `TR`: Specifies that the next hop of the CIDR blocks in the prefix list is an inter-region connection.
         :param pulumi.Input[_builtins.int] owner_uid: The ID of the Alibaba Cloud account to which the prefix list belongs.
         :param pulumi.Input[_builtins.str] prefix_list_id: The ID of the prefix list.
-        :param pulumi.Input[_builtins.str] status: The status of the prefix list.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the prefix list.
         :param pulumi.Input[_builtins.str] transit_router_id: The ID of the transit router.
         :param pulumi.Input[_builtins.str] transit_router_table_id: The ID of the route table of the transit router.
         """
@@ -169,7 +175,9 @@ class _TransitRouterPrefixListAssociationState:
     @pulumi.getter(name="nextHop")
     def next_hop(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the next hop. **NOTE:** If `next_hop` is set to `BlackHole`, you must set this parameter to `BlackHole`.
+        The ID of the next hop.
+
+        > **NOTE:** If `next_hop` is set to `BlackHole`, you must set this parameter to `BlackHole`.
         """
         return pulumi.get(self, "next_hop")
 
@@ -221,7 +229,7 @@ class _TransitRouterPrefixListAssociationState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the prefix list.
+        (String) The status of the prefix list.
         """
         return pulumi.get(self, "status")
 
@@ -315,7 +323,9 @@ class TransitRouterPrefixListAssociation(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] next_hop: The ID of the next hop. **NOTE:** If `next_hop` is set to `BlackHole`, you must set this parameter to `BlackHole`.
+        :param pulumi.Input[_builtins.str] next_hop: The ID of the next hop.
+               
+               > **NOTE:** If `next_hop` is set to `BlackHole`, you must set this parameter to `BlackHole`.
         :param pulumi.Input[_builtins.str] next_hop_type: The type of the next hop. Valid values:
                - `BlackHole`: Specifies that all the CIDR blocks in the prefix list are blackhole routes. Packets destined for the CIDR blocks are dropped.
                - `VPC`: Specifies that the next hop of the CIDR blocks in the prefix list is a virtual private cloud (VPC) connection.
@@ -447,7 +457,9 @@ class TransitRouterPrefixListAssociation(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] next_hop: The ID of the next hop. **NOTE:** If `next_hop` is set to `BlackHole`, you must set this parameter to `BlackHole`.
+        :param pulumi.Input[_builtins.str] next_hop: The ID of the next hop.
+               
+               > **NOTE:** If `next_hop` is set to `BlackHole`, you must set this parameter to `BlackHole`.
         :param pulumi.Input[_builtins.str] next_hop_type: The type of the next hop. Valid values:
                - `BlackHole`: Specifies that all the CIDR blocks in the prefix list are blackhole routes. Packets destined for the CIDR blocks are dropped.
                - `VPC`: Specifies that the next hop of the CIDR blocks in the prefix list is a virtual private cloud (VPC) connection.
@@ -455,7 +467,7 @@ class TransitRouterPrefixListAssociation(pulumi.CustomResource):
                - `TR`: Specifies that the next hop of the CIDR blocks in the prefix list is an inter-region connection.
         :param pulumi.Input[_builtins.int] owner_uid: The ID of the Alibaba Cloud account to which the prefix list belongs.
         :param pulumi.Input[_builtins.str] prefix_list_id: The ID of the prefix list.
-        :param pulumi.Input[_builtins.str] status: The status of the prefix list.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the prefix list.
         :param pulumi.Input[_builtins.str] transit_router_id: The ID of the transit router.
         :param pulumi.Input[_builtins.str] transit_router_table_id: The ID of the route table of the transit router.
         """
@@ -496,7 +508,9 @@ class TransitRouterPrefixListAssociation(pulumi.CustomResource):
     @pulumi.getter(name="nextHop")
     def next_hop(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the next hop. **NOTE:** If `next_hop` is set to `BlackHole`, you must set this parameter to `BlackHole`.
+        The ID of the next hop.
+
+        > **NOTE:** If `next_hop` is set to `BlackHole`, you must set this parameter to `BlackHole`.
         """
         return pulumi.get(self, "next_hop")
 
@@ -532,7 +546,7 @@ class TransitRouterPrefixListAssociation(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the prefix list.
+        (String) The status of the prefix list.
         """
         return pulumi.get(self, "status")
 

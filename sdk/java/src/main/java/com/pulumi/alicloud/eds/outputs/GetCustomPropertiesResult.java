@@ -21,6 +21,10 @@ public final class GetCustomPropertiesResult {
     private String id;
     private List<String> ids;
     private @Nullable String outputFile;
+    /**
+     * @return A list of Ecd Custom Properties.
+     * 
+     */
     private List<GetCustomPropertiesProperty> properties;
 
     private GetCustomPropertiesResult() {}
@@ -37,6 +41,10 @@ public final class GetCustomPropertiesResult {
     public Optional<String> outputFile() {
         return Optional.ofNullable(this.outputFile);
     }
+    /**
+     * @return A list of Ecd Custom Properties.
+     * 
+     */
     public List<GetCustomPropertiesProperty> properties() {
         return this.properties;
     }

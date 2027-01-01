@@ -27,24 +27,45 @@ import (
 // import (
 //
 //	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/cms"
+//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/resourcemanager"
+//	"github.com/pulumi/pulumi-random/sdk/v4/go/random"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := cms.NewMonitorGroup(ctx, "example", &cms.MonitorGroupArgs{
-//				MonitorGroupName: pulumi.String("tf-example-accmonitorgroup"),
+//			example, err := random.NewId(ctx, "example", &random.IdArgs{
+//				ByteLength: 4,
 //			})
 //			if err != nil {
 //				return err
 //			}
-//			_, err = cms.NewMonitorGroup(ctx, "default2", &cms.MonitorGroupArgs{
+//			_, err = cms.NewMonitorGroup(ctx, "example", &cms.MonitorGroupArgs{
+//				MonitorGroupName: pulumi.Sprintf("tf-example-monitor-%v", example.Hex),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			exampleResourceGroup, err := resourcemanager.NewResourceGroup(ctx, "example", &resourcemanager.ResourceGroupArgs{
+//				ResourceGroupName: pulumi.Sprintf("tf-example-cms-%v", example.Hex),
+//				DisplayName:       pulumi.Sprintf("CMS example %v", example.Hex),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			exampleAlarmContactGroup, err := cms.NewAlarmContactGroup(ctx, "example", &cms.AlarmContactGroupArgs{
+//				AlarmContactGroupName: pulumi.Sprintf("tf-example-cms-%v", example.Hex),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = cms.NewMonitorGroup(ctx, "resource_group", &cms.MonitorGroupArgs{
 //				ContactGroups: pulumi.StringArray{
-//					pulumi.String("your_contact_groups"),
+//					exampleAlarmContactGroup.ID(),
 //				},
-//				ResourceGroupId:   pulumi.String("your_resource_group_id"),
-//				ResourceGroupName: pulumi.String("resource_group_name"),
+//				ResourceGroupId:   exampleResourceGroup.ID(),
+//				ResourceGroupName: exampleResourceGroup.ResourceGroupName,
 //				Tags: pulumi.StringMap{
 //					"Created": pulumi.String("TF"),
 //					"For":     pulumi.String("Acceptance-example"),
@@ -71,7 +92,7 @@ import (
 type MonitorGroup struct {
 	pulumi.CustomResourceState
 
-	// The alert group to which alert notifications will be sent.
+	// A list of alarm contact group names. Required when `resourceGroupId` is set. Use a list even for one group, for example `contactGroups = [alicloud_cms_alarm_contact_group.default.id]`. On `cms.GroupMetricRule`, the argument with the same name takes a string.
 	ContactGroups pulumi.StringArrayOutput `pulumi:"contactGroups"`
 	// The name of the application group.
 	MonitorGroupName pulumi.StringOutput `pulumi:"monitorGroupName"`
@@ -113,7 +134,7 @@ func GetMonitorGroup(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering MonitorGroup resources.
 type monitorGroupState struct {
-	// The alert group to which alert notifications will be sent.
+	// A list of alarm contact group names. Required when `resourceGroupId` is set. Use a list even for one group, for example `contactGroups = [alicloud_cms_alarm_contact_group.default.id]`. On `cms.GroupMetricRule`, the argument with the same name takes a string.
 	ContactGroups []string `pulumi:"contactGroups"`
 	// The name of the application group.
 	MonitorGroupName *string `pulumi:"monitorGroupName"`
@@ -126,7 +147,7 @@ type monitorGroupState struct {
 }
 
 type MonitorGroupState struct {
-	// The alert group to which alert notifications will be sent.
+	// A list of alarm contact group names. Required when `resourceGroupId` is set. Use a list even for one group, for example `contactGroups = [alicloud_cms_alarm_contact_group.default.id]`. On `cms.GroupMetricRule`, the argument with the same name takes a string.
 	ContactGroups pulumi.StringArrayInput
 	// The name of the application group.
 	MonitorGroupName pulumi.StringPtrInput
@@ -149,7 +170,7 @@ func MonitorGroupExists(ctx *pulumi.Context,
 }
 
 type monitorGroupArgs struct {
-	// The alert group to which alert notifications will be sent.
+	// A list of alarm contact group names. Required when `resourceGroupId` is set. Use a list even for one group, for example `contactGroups = [alicloud_cms_alarm_contact_group.default.id]`. On `cms.GroupMetricRule`, the argument with the same name takes a string.
 	ContactGroups []string `pulumi:"contactGroups"`
 	// The name of the application group.
 	MonitorGroupName *string `pulumi:"monitorGroupName"`
@@ -163,7 +184,7 @@ type monitorGroupArgs struct {
 
 // The set of arguments for constructing a MonitorGroup resource.
 type MonitorGroupArgs struct {
-	// The alert group to which alert notifications will be sent.
+	// A list of alarm contact group names. Required when `resourceGroupId` is set. Use a list even for one group, for example `contactGroups = [alicloud_cms_alarm_contact_group.default.id]`. On `cms.GroupMetricRule`, the argument with the same name takes a string.
 	ContactGroups pulumi.StringArrayInput
 	// The name of the application group.
 	MonitorGroupName pulumi.StringPtrInput
@@ -262,7 +283,7 @@ func (o MonitorGroupOutput) ToMonitorGroupOutputWithContext(ctx context.Context)
 	return o
 }
 
-// The alert group to which alert notifications will be sent.
+// A list of alarm contact group names. Required when `resourceGroupId` is set. Use a list even for one group, for example `contactGroups = [alicloud_cms_alarm_contact_group.default.id]`. On `cms.GroupMetricRule`, the argument with the same name takes a string.
 func (o MonitorGroupOutput) ContactGroups() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *MonitorGroup) pulumi.StringArrayOutput { return v.ContactGroups }).(pulumi.StringArrayOutput)
 }

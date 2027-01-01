@@ -47,14 +47,14 @@ public final class InstanceMasterConfigurationArgs extends com.pulumi.resources.
     }
 
     /**
-     * Node storage type. Only cloudSsd (SSD cloud disk) is supported.
+     * Node storage type. Only `cloudSsd` (SSD cloud disk) is supported.
      * 
      */
     @Import(name="diskType")
     private @Nullable Output<String> diskType;
 
     /**
-     * @return Node storage type. Only cloudSsd (SSD cloud disk) is supported.
+     * @return Node storage type. Only `cloudSsd` (SSD cloud disk) is supported.
      * 
      */
     public Optional<Output<String>> diskType() {
@@ -146,7 +146,7 @@ public final class InstanceMasterConfigurationArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param diskType Node storage type. Only cloudSsd (SSD cloud disk) is supported.
+         * @param diskType Node storage type. Only `cloudSsd` (SSD cloud disk) is supported.
          * 
          * @return builder
          * 
@@ -157,7 +157,7 @@ public final class InstanceMasterConfigurationArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param diskType Node storage type. Only cloudSsd (SSD cloud disk) is supported.
+         * @param diskType Node storage type. Only `cloudSsd` (SSD cloud disk) is supported.
          * 
          * @return builder
          * 

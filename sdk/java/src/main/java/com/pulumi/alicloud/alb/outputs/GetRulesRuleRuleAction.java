@@ -3,10 +3,12 @@
 
 package com.pulumi.alicloud.alb.outputs;
 
+import com.pulumi.alicloud.alb.outputs.GetRulesRuleRuleActionCorsConfig;
 import com.pulumi.alicloud.alb.outputs.GetRulesRuleRuleActionFixedResponseConfig;
 import com.pulumi.alicloud.alb.outputs.GetRulesRuleRuleActionForwardGroupConfig;
 import com.pulumi.alicloud.alb.outputs.GetRulesRuleRuleActionInsertHeaderConfig;
 import com.pulumi.alicloud.alb.outputs.GetRulesRuleRuleActionRedirectConfig;
+import com.pulumi.alicloud.alb.outputs.GetRulesRuleRuleActionRemoveHeaderConfig;
 import com.pulumi.alicloud.alb.outputs.GetRulesRuleRuleActionRewriteConfig;
 import com.pulumi.alicloud.alb.outputs.GetRulesRuleRuleActionTrafficLimitConfig;
 import com.pulumi.alicloud.alb.outputs.GetRulesRuleRuleActionTrafficMirrorConfig;
@@ -19,6 +21,11 @@ import java.util.Objects;
 
 @CustomType
 public final class GetRulesRuleRuleAction {
+    /**
+     * @return (List, Available since v2.7.0) The configuration of the CORS policy. See `corsConfig` below.
+     * 
+     */
+    private List<GetRulesRuleRuleActionCorsConfig> corsConfigs;
     /**
      * @return The configuration of the fixed response.
      * 
@@ -35,7 +42,7 @@ public final class GetRulesRuleRuleAction {
      */
     private List<GetRulesRuleRuleActionInsertHeaderConfig> insertHeaderConfigs;
     /**
-     * @return The order of the forwarding rule actions.
+     * @return (Int) The order of the forwarding rule actions.
      * 
      */
     private Integer order;
@@ -44,6 +51,11 @@ public final class GetRulesRuleRuleAction {
      * 
      */
     private List<GetRulesRuleRuleActionRedirectConfig> redirectConfigs;
+    /**
+     * @return (List, Available since v2.7.0) The configuration of the removed header field. See `removeHeaderConfig` below.
+     * 
+     */
+    private List<GetRulesRuleRuleActionRemoveHeaderConfig> removeHeaderConfigs;
     /**
      * @return The redirect action within ALB.
      * 
@@ -60,12 +72,19 @@ public final class GetRulesRuleRuleAction {
      */
     private List<GetRulesRuleRuleActionTrafficMirrorConfig> trafficMirrorConfigs;
     /**
-     * @return The type of the forwarding rule.
+     * @return (String) The type of the forwarding rule.
      * 
      */
     private String type;
 
     private GetRulesRuleRuleAction() {}
+    /**
+     * @return (List, Available since v2.7.0) The configuration of the CORS policy. See `corsConfig` below.
+     * 
+     */
+    public List<GetRulesRuleRuleActionCorsConfig> corsConfigs() {
+        return this.corsConfigs;
+    }
     /**
      * @return The configuration of the fixed response.
      * 
@@ -88,7 +107,7 @@ public final class GetRulesRuleRuleAction {
         return this.insertHeaderConfigs;
     }
     /**
-     * @return The order of the forwarding rule actions.
+     * @return (Int) The order of the forwarding rule actions.
      * 
      */
     public Integer order() {
@@ -100,6 +119,13 @@ public final class GetRulesRuleRuleAction {
      */
     public List<GetRulesRuleRuleActionRedirectConfig> redirectConfigs() {
         return this.redirectConfigs;
+    }
+    /**
+     * @return (List, Available since v2.7.0) The configuration of the removed header field. See `removeHeaderConfig` below.
+     * 
+     */
+    public List<GetRulesRuleRuleActionRemoveHeaderConfig> removeHeaderConfigs() {
+        return this.removeHeaderConfigs;
     }
     /**
      * @return The redirect action within ALB.
@@ -123,7 +149,7 @@ public final class GetRulesRuleRuleAction {
         return this.trafficMirrorConfigs;
     }
     /**
-     * @return The type of the forwarding rule.
+     * @return (String) The type of the forwarding rule.
      * 
      */
     public String type() {
@@ -139,11 +165,13 @@ public final class GetRulesRuleRuleAction {
     }
     @CustomType.Builder
     public static final class Builder {
+        private List<GetRulesRuleRuleActionCorsConfig> corsConfigs;
         private List<GetRulesRuleRuleActionFixedResponseConfig> fixedResponseConfigs;
         private List<GetRulesRuleRuleActionForwardGroupConfig> forwardGroupConfigs;
         private List<GetRulesRuleRuleActionInsertHeaderConfig> insertHeaderConfigs;
         private Integer order;
         private List<GetRulesRuleRuleActionRedirectConfig> redirectConfigs;
+        private List<GetRulesRuleRuleActionRemoveHeaderConfig> removeHeaderConfigs;
         private List<GetRulesRuleRuleActionRewriteConfig> rewriteConfigs;
         private List<GetRulesRuleRuleActionTrafficLimitConfig> trafficLimitConfigs;
         private List<GetRulesRuleRuleActionTrafficMirrorConfig> trafficMirrorConfigs;
@@ -151,17 +179,30 @@ public final class GetRulesRuleRuleAction {
         public Builder() {}
         public Builder(GetRulesRuleRuleAction defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.corsConfigs = defaults.corsConfigs;
     	      this.fixedResponseConfigs = defaults.fixedResponseConfigs;
     	      this.forwardGroupConfigs = defaults.forwardGroupConfigs;
     	      this.insertHeaderConfigs = defaults.insertHeaderConfigs;
     	      this.order = defaults.order;
     	      this.redirectConfigs = defaults.redirectConfigs;
+    	      this.removeHeaderConfigs = defaults.removeHeaderConfigs;
     	      this.rewriteConfigs = defaults.rewriteConfigs;
     	      this.trafficLimitConfigs = defaults.trafficLimitConfigs;
     	      this.trafficMirrorConfigs = defaults.trafficMirrorConfigs;
     	      this.type = defaults.type;
         }
 
+        @CustomType.Setter
+        public Builder corsConfigs(List<GetRulesRuleRuleActionCorsConfig> corsConfigs) {
+            if (corsConfigs == null) {
+              throw new MissingRequiredPropertyException("GetRulesRuleRuleAction", "corsConfigs");
+            }
+            this.corsConfigs = corsConfigs;
+            return this;
+        }
+        public Builder corsConfigs(GetRulesRuleRuleActionCorsConfig... corsConfigs) {
+            return corsConfigs(List.of(corsConfigs));
+        }
         @CustomType.Setter
         public Builder fixedResponseConfigs(List<GetRulesRuleRuleActionFixedResponseConfig> fixedResponseConfigs) {
             if (fixedResponseConfigs == null) {
@@ -215,6 +256,17 @@ public final class GetRulesRuleRuleAction {
             return redirectConfigs(List.of(redirectConfigs));
         }
         @CustomType.Setter
+        public Builder removeHeaderConfigs(List<GetRulesRuleRuleActionRemoveHeaderConfig> removeHeaderConfigs) {
+            if (removeHeaderConfigs == null) {
+              throw new MissingRequiredPropertyException("GetRulesRuleRuleAction", "removeHeaderConfigs");
+            }
+            this.removeHeaderConfigs = removeHeaderConfigs;
+            return this;
+        }
+        public Builder removeHeaderConfigs(GetRulesRuleRuleActionRemoveHeaderConfig... removeHeaderConfigs) {
+            return removeHeaderConfigs(List.of(removeHeaderConfigs));
+        }
+        @CustomType.Setter
         public Builder rewriteConfigs(List<GetRulesRuleRuleActionRewriteConfig> rewriteConfigs) {
             if (rewriteConfigs == null) {
               throw new MissingRequiredPropertyException("GetRulesRuleRuleAction", "rewriteConfigs");
@@ -257,11 +309,13 @@ public final class GetRulesRuleRuleAction {
         }
         public GetRulesRuleRuleAction build() {
             final var _resultValue = new GetRulesRuleRuleAction();
+            _resultValue.corsConfigs = corsConfigs;
             _resultValue.fixedResponseConfigs = fixedResponseConfigs;
             _resultValue.forwardGroupConfigs = forwardGroupConfigs;
             _resultValue.insertHeaderConfigs = insertHeaderConfigs;
             _resultValue.order = order;
             _resultValue.redirectConfigs = redirectConfigs;
+            _resultValue.removeHeaderConfigs = removeHeaderConfigs;
             _resultValue.rewriteConfigs = rewriteConfigs;
             _resultValue.trafficLimitConfigs = trafficLimitConfigs;
             _resultValue.trafficMirrorConfigs = trafficMirrorConfigs;

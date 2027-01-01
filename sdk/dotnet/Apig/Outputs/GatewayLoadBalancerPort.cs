@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Apig.Outputs
     public sealed class GatewayLoadBalancerPort
     {
         /// <summary>
-        /// The port number of the load balancer listener.
+        /// (Int) The port number of the load balancer listener.
         /// </summary>
         public readonly int? Port;
         /// <summary>
-        /// The protocol of the load balancer listener.
+        /// (String) The protocol of the load balancer listener.
         /// </summary>
         public readonly string? Protocol;
 

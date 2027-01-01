@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.CS.Outputs
     public sealed class GetClustersClusterOperationPolicyClusterAutoUpgradeResult
     {
         /// <summary>
-        /// Cluster automatic upgrade frequency.
+        /// (String) Cluster automatic upgrade frequency.
         /// </summary>
         public readonly string Channel;
         /// <summary>
-        /// Whether to enable cluster automatic upgrade.
+        /// (Bool) Whether to enable cluster automatic upgrade.
         /// </summary>
         public readonly bool Enabled;
 

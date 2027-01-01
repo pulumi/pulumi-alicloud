@@ -11,146 +11,146 @@ import java.util.Objects;
 @CustomType
 public final class GetEcsKeyPairsPairInstance {
     /**
-     * @return The zone ID of the instance.
+     * @return (String) The zone ID of the instance.
      * 
      */
     private String availabilityZone;
     /**
-     * @return The description of the ECS instance.
+     * @return (String) The description of the ECS instance.
      * 
      */
     private String description;
     /**
-     * @return The image ID of the instance.
+     * @return (String) The image ID of the instance.
      * 
      */
     private String imageId;
     /**
-     * @return The ID of the ECS instance.
+     * @return (String) The ID of the ECS instance.
      * 
      */
     private String instanceId;
     /**
-     * @return The name of the ECS instance.
+     * @return (String) The name of the ECS instance.
      * 
      */
     private String instanceName;
     /**
-     * @return The instance type of the instance.
+     * @return (String) The instance type of the instance.
      * 
      */
     private String instanceType;
     /**
-     * @return The name of the key pair.
+     * @return (String) The name of the key pair.
      * 
      */
     private String keyName;
     /**
-     * @return The private IP address of the ECS instance.
+     * @return (String) The private IP address of the ECS instance.
      * 
      */
     private String privateIp;
     /**
-     * @return The public IP address or EIP of the ECS instance.
+     * @return (String) The public IP address or EIP of the ECS instance.
      * 
      */
     private String publicIp;
     /**
-     * @return The region ID of the instance.
+     * @return (String) The region ID of the instance.
      * 
      */
     private String regionId;
     /**
-     * @return The status of the instance.
+     * @return (String) The status of the instance.
      * 
      */
     private String status;
     /**
-     * @return The ID of the vSwitch.
+     * @return (String) The ID of the vSwitch.
      * 
      */
     private String vswitchId;
 
     private GetEcsKeyPairsPairInstance() {}
     /**
-     * @return The zone ID of the instance.
+     * @return (String) The zone ID of the instance.
      * 
      */
     public String availabilityZone() {
         return this.availabilityZone;
     }
     /**
-     * @return The description of the ECS instance.
+     * @return (String) The description of the ECS instance.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The image ID of the instance.
+     * @return (String) The image ID of the instance.
      * 
      */
     public String imageId() {
         return this.imageId;
     }
     /**
-     * @return The ID of the ECS instance.
+     * @return (String) The ID of the ECS instance.
      * 
      */
     public String instanceId() {
         return this.instanceId;
     }
     /**
-     * @return The name of the ECS instance.
+     * @return (String) The name of the ECS instance.
      * 
      */
     public String instanceName() {
         return this.instanceName;
     }
     /**
-     * @return The instance type of the instance.
+     * @return (String) The instance type of the instance.
      * 
      */
     public String instanceType() {
         return this.instanceType;
     }
     /**
-     * @return The name of the key pair.
+     * @return (String) The name of the key pair.
      * 
      */
     public String keyName() {
         return this.keyName;
     }
     /**
-     * @return The private IP address of the ECS instance.
+     * @return (String) The private IP address of the ECS instance.
      * 
      */
     public String privateIp() {
         return this.privateIp;
     }
     /**
-     * @return The public IP address or EIP of the ECS instance.
+     * @return (String) The public IP address or EIP of the ECS instance.
      * 
      */
     public String publicIp() {
         return this.publicIp;
     }
     /**
-     * @return The region ID of the instance.
+     * @return (String) The region ID of the instance.
      * 
      */
     public String regionId() {
         return this.regionId;
     }
     /**
-     * @return The status of the instance.
+     * @return (String) The status of the instance.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The ID of the vSwitch.
+     * @return (String) The ID of the vSwitch.
      * 
      */
     public String vswitchId() {

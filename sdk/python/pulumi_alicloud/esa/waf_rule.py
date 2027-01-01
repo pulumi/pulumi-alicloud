@@ -152,7 +152,7 @@ class _WafRuleState:
         :param pulumi.Input[_builtins.int] site_version: The website ID, which can be obtained by calling the [ListSites](https://www.alibabacloud.com/help/en/doc-detail/2850189.html) operation.
                
                > **NOTE:** This parameter only applies during resource creation, update or deletion. If modified in isolation without other property changes, Terraform will not trigger any action.
-        :param pulumi.Input[_builtins.int] waf_rule_id: The unique identifier of the WAF rule.
+        :param pulumi.Input[_builtins.int] waf_rule_id: (Int) The unique identifier of the WAF rule.
         """
         if config is not None:
             pulumi.set(__self__, "config", config)
@@ -249,7 +249,7 @@ class _WafRuleState:
     @pulumi.getter(name="wafRuleId")
     def waf_rule_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The unique identifier of the WAF rule.
+        (Int) The unique identifier of the WAF rule.
         """
         return pulumi.get(self, "waf_rule_id")
 
@@ -469,7 +469,7 @@ class WafRule(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] site_version: The website ID, which can be obtained by calling the [ListSites](https://www.alibabacloud.com/help/en/doc-detail/2850189.html) operation.
                
                > **NOTE:** This parameter only applies during resource creation, update or deletion. If modified in isolation without other property changes, Terraform will not trigger any action.
-        :param pulumi.Input[_builtins.int] waf_rule_id: The unique identifier of the WAF rule.
+        :param pulumi.Input[_builtins.int] waf_rule_id: (Int) The unique identifier of the WAF rule.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -560,7 +560,7 @@ class WafRule(pulumi.CustomResource):
     @pulumi.getter(name="wafRuleId")
     def waf_rule_id(self) -> pulumi.Output[_builtins.int]:
         """
-        The unique identifier of the WAF rule.
+        (Int) The unique identifier of the WAF rule.
         """
         return pulumi.get(self, "waf_rule_id")
 

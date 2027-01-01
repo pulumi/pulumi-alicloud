@@ -70,7 +70,7 @@ class GetAlertRobotsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Alert Robot IDs.
+        (List) A list of Alert Robot IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -83,7 +83,7 @@ class GetAlertRobotsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Alert Robot names.
+        (List) A list of Alert Robot names.
         """
         return pulumi.get(self, "names")
 
@@ -96,7 +96,7 @@ class GetAlertRobotsResult:
     @pulumi.getter(name="robotType")
     def robot_type(self) -> Optional[_builtins.str]:
         """
-        The type of the robot.
+        (String) The type of the robot.
         """
         return pulumi.get(self, "robot_type")
 
@@ -104,7 +104,7 @@ class GetAlertRobotsResult:
     @pulumi.getter
     def robots(self) -> Sequence['outputs.GetAlertRobotsRobotResult']:
         """
-        A list of Arms Alert Robots. Each element contains the following attributes:
+        A list of Arms Alert Robots.
         """
         return pulumi.get(self, "robots")
 
@@ -157,7 +157,7 @@ def get_alert_robots(alert_robot_name: Optional[_builtins.str] = None,
     :param Sequence[_builtins.str] ids: A list of Alert Robot IDs.
     :param _builtins.str name_regex: A regex string to filter results by Alert Robot name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str robot_type: The robot type.
+    :param _builtins.str robot_type: The robot type. Supported values:
     """
     __args__ = dict()
     __args__['alertRobotName'] = alert_robot_name
@@ -209,7 +209,7 @@ def get_alert_robots_output(alert_robot_name: pulumi.Input[Optional[_builtins.st
     :param Sequence[_builtins.str] ids: A list of Alert Robot IDs.
     :param _builtins.str name_regex: A regex string to filter results by Alert Robot name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str robot_type: The robot type.
+    :param _builtins.str robot_type: The robot type. Supported values:
     """
     __args__ = dict()
     __args__['alertRobotName'] = alert_robot_name

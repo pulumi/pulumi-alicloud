@@ -17,8 +17,10 @@ from .. import _utilities
 __all__ = [
     'InstanceClientNodeConfiguration',
     'InstanceDataNodeConfiguration',
+    'InstanceIndexNodeConfiguration',
     'InstanceKibanaConfiguration',
     'InstanceMasterConfiguration',
+    'InstanceSearchNodeConfiguration',
     'InstanceWarmNodeConfiguration',
     'GetInstancesInstanceResult',
     'GetZonesZoneResult',
@@ -51,7 +53,7 @@ class InstanceClientNodeConfiguration(dict):
         """
         :param _builtins.int amount: Number of nodes.
         :param _builtins.int disk: Node storage capacity, in GB.
-        :param _builtins.str disk_type: Storage type of the node. Only ultra disk (cloud_efficiency) is supported.
+        :param _builtins.str disk_type: Storage type of the node. Only ultra disk (`cloud_efficiency`) is supported. Valid values: `cloud_efficiency`.
         :param _builtins.str spec: Node specification. You can view specification details in [Product Specifications](https://help.aliyun.com/document_detail/271718.html).
         """
         if amount is not None:
@@ -83,7 +85,7 @@ class InstanceClientNodeConfiguration(dict):
     @pulumi.getter(name="diskType")
     def disk_type(self) -> Optional[_builtins.str]:
         """
-        Storage type of the node. Only ultra disk (cloud_efficiency) is supported.
+        Storage type of the node. Only ultra disk (`cloud_efficiency`) is supported. Valid values: `cloud_efficiency`.
         """
         return pulumi.get(self, "disk_type")
 
@@ -127,8 +129,8 @@ class InstanceDataNodeConfiguration(dict):
                  disk_type: Optional[_builtins.str] = None,
                  performance_level: Optional[_builtins.str] = None):
         """
-        :param _builtins.str spec: Node specification. For more information about specifications, see [Product Specifications](https://help.aliyun.com/document_detail/271718.html).
-        :param _builtins.int amount: Number of data nodes. Valid values: 2 to 50.
+        :param _builtins.str spec: Node specification. The specifications supported vary by region. In the China (Beijing), China (Shanghai), China (Hangzhou), and China (Shenzhen) regions, data nodes that use the new-generation cloud disk type require a specification family with the `.new` suffix, such as `elasticsearch.sn1ne.large.new`. The `.new` suffix marks the new-generation cloud disk specification families. For more information, see [Elasticsearch node specifications](https://help.aliyun.com/zh/es/product-overview/node-specifications).
+        :param _builtins.int amount: Number of data nodes. Valid values: `2` to `50`.
         :param _builtins.int disk: Storage capacity per node, in GB.
         :param _builtins.bool disk_encryption: Whether to enable cloud disk encryption:
                - true: Enabled
@@ -136,7 +138,7 @@ class InstanceDataNodeConfiguration(dict):
         :param _builtins.str disk_type: Node disk type. Supported types:
                - cloud_ssd: SSD cloud disk
                - cloud_efficiency: Ultra cloud disk.
-        :param _builtins.str performance_level: Performance level of ESSD cloud disks. This parameter is required when diskType is set to cloud_essd. Supported values: PL1, PL2, PL3.
+        :param _builtins.str performance_level: Performance level of ESSD cloud disks. This parameter is required when diskType is set to `cloud_essd`. Supported values: PL1, PL2, PL3.
         """
         pulumi.set(__self__, "spec", spec)
         if amount is not None:
@@ -154,7 +156,7 @@ class InstanceDataNodeConfiguration(dict):
     @pulumi.getter
     def spec(self) -> _builtins.str:
         """
-        Node specification. For more information about specifications, see [Product Specifications](https://help.aliyun.com/document_detail/271718.html).
+        Node specification. The specifications supported vary by region. In the China (Beijing), China (Shanghai), China (Hangzhou), and China (Shenzhen) regions, data nodes that use the new-generation cloud disk type require a specification family with the `.new` suffix, such as `elasticsearch.sn1ne.large.new`. The `.new` suffix marks the new-generation cloud disk specification families. For more information, see [Elasticsearch node specifications](https://help.aliyun.com/zh/es/product-overview/node-specifications).
         """
         return pulumi.get(self, "spec")
 
@@ -162,7 +164,7 @@ class InstanceDataNodeConfiguration(dict):
     @pulumi.getter
     def amount(self) -> Optional[_builtins.int]:
         """
-        Number of data nodes. Valid values: 2 to 50.
+        Number of data nodes. Valid values: `2` to `50`.
         """
         return pulumi.get(self, "amount")
 
@@ -198,7 +200,92 @@ class InstanceDataNodeConfiguration(dict):
     @pulumi.getter(name="performanceLevel")
     def performance_level(self) -> Optional[_builtins.str]:
         """
-        Performance level of ESSD cloud disks. This parameter is required when diskType is set to cloud_essd. Supported values: PL1, PL2, PL3.
+        Performance level of ESSD cloud disks. This parameter is required when diskType is set to `cloud_essd`. Supported values: PL1, PL2, PL3.
+        """
+        return pulumi.get(self, "performance_level")
+
+
+@pulumi.output_type
+class InstanceIndexNodeConfiguration(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "diskType":
+            suggest = "disk_type"
+        elif key == "performanceLevel":
+            suggest = "performance_level"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in InstanceIndexNodeConfiguration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        InstanceIndexNodeConfiguration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        InstanceIndexNodeConfiguration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 spec: _builtins.str,
+                 amount: Optional[_builtins.int] = None,
+                 disk: Optional[_builtins.int] = None,
+                 disk_type: Optional[_builtins.str] = None,
+                 performance_level: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str spec: Node specification. **Note: The parameter is immutable after resource creation.** For more information about specifications, see [Product Specifications](https://help.aliyun.com/document_detail/271718.html).
+        :param _builtins.int amount: Number of index nodes.
+        :param _builtins.int disk: Storage capacity per node, in GB.
+        :param _builtins.str disk_type: Storage type of the node. ESSD (`cloud_essd`) is supported. Changing this forces recreation.
+        :param _builtins.str performance_level: Performance level of ESSD cloud disks. This parameter is required when diskType is set to `cloud_essd`. Supported values: PL1, PL2, PL3.
+        """
+        pulumi.set(__self__, "spec", spec)
+        if amount is not None:
+            pulumi.set(__self__, "amount", amount)
+        if disk is not None:
+            pulumi.set(__self__, "disk", disk)
+        if disk_type is not None:
+            pulumi.set(__self__, "disk_type", disk_type)
+        if performance_level is not None:
+            pulumi.set(__self__, "performance_level", performance_level)
+
+    @_builtins.property
+    @pulumi.getter
+    def spec(self) -> _builtins.str:
+        """
+        Node specification. **Note: The parameter is immutable after resource creation.** For more information about specifications, see [Product Specifications](https://help.aliyun.com/document_detail/271718.html).
+        """
+        return pulumi.get(self, "spec")
+
+    @_builtins.property
+    @pulumi.getter
+    def amount(self) -> Optional[_builtins.int]:
+        """
+        Number of index nodes.
+        """
+        return pulumi.get(self, "amount")
+
+    @_builtins.property
+    @pulumi.getter
+    def disk(self) -> Optional[_builtins.int]:
+        """
+        Storage capacity per node, in GB.
+        """
+        return pulumi.get(self, "disk")
+
+    @_builtins.property
+    @pulumi.getter(name="diskType")
+    def disk_type(self) -> Optional[_builtins.str]:
+        """
+        Storage type of the node. ESSD (`cloud_essd`) is supported. Changing this forces recreation.
+        """
+        return pulumi.get(self, "disk_type")
+
+    @_builtins.property
+    @pulumi.getter(name="performanceLevel")
+    def performance_level(self) -> Optional[_builtins.str]:
+        """
+        Performance level of ESSD cloud disks. This parameter is required when diskType is set to `cloud_essd`. Supported values: PL1, PL2, PL3.
         """
         return pulumi.get(self, "performance_level")
 
@@ -272,7 +359,7 @@ class InstanceMasterConfiguration(dict):
         """
         :param _builtins.int amount: Number of nodes.
         :param _builtins.int disk: Node storage capacity, in GB.
-        :param _builtins.str disk_type: Node storage type. Only cloud_ssd (SSD cloud disk) is supported.
+        :param _builtins.str disk_type: Node storage type. Only `cloud_ssd` (SSD cloud disk) is supported.
         :param _builtins.str spec: Node specification. For specifications, see [Product Specifications](https://help.aliyun.com/document_detail/271718.html).
         """
         if amount is not None:
@@ -304,7 +391,7 @@ class InstanceMasterConfiguration(dict):
     @pulumi.getter(name="diskType")
     def disk_type(self) -> Optional[_builtins.str]:
         """
-        Node storage type. Only cloud_ssd (SSD cloud disk) is supported.
+        Node storage type. Only `cloud_ssd` (SSD cloud disk) is supported.
         """
         return pulumi.get(self, "disk_type")
 
@@ -315,6 +402,91 @@ class InstanceMasterConfiguration(dict):
         Node specification. For specifications, see [Product Specifications](https://help.aliyun.com/document_detail/271718.html).
         """
         return pulumi.get(self, "spec")
+
+
+@pulumi.output_type
+class InstanceSearchNodeConfiguration(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "diskType":
+            suggest = "disk_type"
+        elif key == "performanceLevel":
+            suggest = "performance_level"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in InstanceSearchNodeConfiguration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        InstanceSearchNodeConfiguration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        InstanceSearchNodeConfiguration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 spec: _builtins.str,
+                 amount: Optional[_builtins.int] = None,
+                 disk: Optional[_builtins.int] = None,
+                 disk_type: Optional[_builtins.str] = None,
+                 performance_level: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str spec: Node specification. **Note: The parameter is immutable after resource creation.** For more information about specifications, see [Product Specifications](https://help.aliyun.com/document_detail/271718.html).
+        :param _builtins.int amount: Number of search (query) nodes.
+        :param _builtins.int disk: Storage capacity per node, in GB.
+        :param _builtins.str disk_type: Storage type of the node. ESSD (`cloud_essd`) is supported. Changing this forces recreation.
+        :param _builtins.str performance_level: Performance level of ESSD cloud disks. This parameter is required when diskType is set to `cloud_essd`. Supported values: PL1, PL2, PL3.
+        """
+        pulumi.set(__self__, "spec", spec)
+        if amount is not None:
+            pulumi.set(__self__, "amount", amount)
+        if disk is not None:
+            pulumi.set(__self__, "disk", disk)
+        if disk_type is not None:
+            pulumi.set(__self__, "disk_type", disk_type)
+        if performance_level is not None:
+            pulumi.set(__self__, "performance_level", performance_level)
+
+    @_builtins.property
+    @pulumi.getter
+    def spec(self) -> _builtins.str:
+        """
+        Node specification. **Note: The parameter is immutable after resource creation.** For more information about specifications, see [Product Specifications](https://help.aliyun.com/document_detail/271718.html).
+        """
+        return pulumi.get(self, "spec")
+
+    @_builtins.property
+    @pulumi.getter
+    def amount(self) -> Optional[_builtins.int]:
+        """
+        Number of search (query) nodes.
+        """
+        return pulumi.get(self, "amount")
+
+    @_builtins.property
+    @pulumi.getter
+    def disk(self) -> Optional[_builtins.int]:
+        """
+        Storage capacity per node, in GB.
+        """
+        return pulumi.get(self, "disk")
+
+    @_builtins.property
+    @pulumi.getter(name="diskType")
+    def disk_type(self) -> Optional[_builtins.str]:
+        """
+        Storage type of the node. ESSD (`cloud_essd`) is supported. Changing this forces recreation.
+        """
+        return pulumi.get(self, "disk_type")
+
+    @_builtins.property
+    @pulumi.getter(name="performanceLevel")
+    def performance_level(self) -> Optional[_builtins.str]:
+        """
+        Performance level of ESSD cloud disks. This parameter is required when diskType is set to `cloud_essd`. Supported values: PL1, PL2, PL3.
+        """
+        return pulumi.get(self, "performance_level")
 
 
 @pulumi.output_type
@@ -423,6 +595,21 @@ class GetInstancesInstanceResult(dict):
                  updated_at: _builtins.str,
                  version: _builtins.str,
                  vswitch_id: _builtins.str):
+        """
+        :param _builtins.str created_at: (String) The creation time of the instance. It's a GTM format, such as: "2019-01-08T15:50:50.623Z".
+        :param _builtins.int data_node_amount: (Int) The Elasticsearch cluster's data node quantity, between 2 and 50.
+        :param _builtins.int data_node_disk_size: (Int) The single data node storage space. Unit: GB.
+        :param _builtins.str data_node_disk_type: (String) The data node disk type. Included values: `cloud_ssd` and `cloud_efficiency`.
+        :param _builtins.str data_node_spec: (String) The data node specifications of the elasticsearch instance.
+        :param _builtins.str description: (String) The description of the Elasticsearch instance.
+        :param _builtins.str id: (String) The ID of the Elasticsearch instance.
+        :param _builtins.str instance_charge_type: (String) Billing method. Value options: `PostPaid` for  Pay-As-You-Go and `PrePaid` for subscription.
+        :param _builtins.str status: (String) Status of the instance. It includes `active`, `activating`, `inactive`
+        :param Mapping[str, _builtins.str] tags: A map of tags assigned to instances.
+        :param _builtins.str updated_at: (String) The last modified time of the instance. It's a GMT format, such as: "2019-01-08T15:50:50.623Z".
+        :param _builtins.str version: Elasticsearch version. Options are `5.5.3_with_X-Pack`, `6.3.2_with_X-Pack` and `6.7.0_with_X-Pack`. If no value is specified, all versions are returned.
+        :param _builtins.str vswitch_id: (String) VSwitch ID the instance belongs to.
+        """
         pulumi.set(__self__, "created_at", created_at)
         pulumi.set(__self__, "data_node_amount", data_node_amount)
         pulumi.set(__self__, "data_node_disk_size", data_node_disk_size)
@@ -440,66 +627,105 @@ class GetInstancesInstanceResult(dict):
     @_builtins.property
     @pulumi.getter(name="createdAt")
     def created_at(self) -> _builtins.str:
+        """
+        (String) The creation time of the instance. It's a GTM format, such as: "2019-01-08T15:50:50.623Z".
+        """
         return pulumi.get(self, "created_at")
 
     @_builtins.property
     @pulumi.getter(name="dataNodeAmount")
     def data_node_amount(self) -> _builtins.int:
+        """
+        (Int) The Elasticsearch cluster's data node quantity, between 2 and 50.
+        """
         return pulumi.get(self, "data_node_amount")
 
     @_builtins.property
     @pulumi.getter(name="dataNodeDiskSize")
     def data_node_disk_size(self) -> _builtins.int:
+        """
+        (Int) The single data node storage space. Unit: GB.
+        """
         return pulumi.get(self, "data_node_disk_size")
 
     @_builtins.property
     @pulumi.getter(name="dataNodeDiskType")
     def data_node_disk_type(self) -> _builtins.str:
+        """
+        (String) The data node disk type. Included values: `cloud_ssd` and `cloud_efficiency`.
+        """
         return pulumi.get(self, "data_node_disk_type")
 
     @_builtins.property
     @pulumi.getter(name="dataNodeSpec")
     def data_node_spec(self) -> _builtins.str:
+        """
+        (String) The data node specifications of the elasticsearch instance.
+        """
         return pulumi.get(self, "data_node_spec")
 
     @_builtins.property
     @pulumi.getter
     def description(self) -> _builtins.str:
+        """
+        (String) The description of the Elasticsearch instance.
+        """
         return pulumi.get(self, "description")
 
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
+        """
+        (String) The ID of the Elasticsearch instance.
+        """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter(name="instanceChargeType")
     def instance_charge_type(self) -> _builtins.str:
+        """
+        (String) Billing method. Value options: `PostPaid` for  Pay-As-You-Go and `PrePaid` for subscription.
+        """
         return pulumi.get(self, "instance_charge_type")
 
     @_builtins.property
     @pulumi.getter
     def status(self) -> _builtins.str:
+        """
+        (String) Status of the instance. It includes `active`, `activating`, `inactive`
+        """
         return pulumi.get(self, "status")
 
     @_builtins.property
     @pulumi.getter
     def tags(self) -> Mapping[str, _builtins.str]:
+        """
+        A map of tags assigned to instances.
+        """
         return pulumi.get(self, "tags")
 
     @_builtins.property
     @pulumi.getter(name="updatedAt")
     def updated_at(self) -> _builtins.str:
+        """
+        (String) The last modified time of the instance. It's a GMT format, such as: "2019-01-08T15:50:50.623Z".
+        """
         return pulumi.get(self, "updated_at")
 
     @_builtins.property
     @pulumi.getter
     def version(self) -> _builtins.str:
+        """
+        Elasticsearch version. Options are `5.5.3_with_X-Pack`, `6.3.2_with_X-Pack` and `6.7.0_with_X-Pack`. If no value is specified, all versions are returned.
+        """
         return pulumi.get(self, "version")
 
     @_builtins.property
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> _builtins.str:
+        """
+        (String) VSwitch ID the instance belongs to.
+        """
         return pulumi.get(self, "vswitch_id")
 
 
@@ -509,8 +735,8 @@ class GetZonesZoneResult(dict):
                  id: _builtins.str,
                  multi_zone_ids: Sequence[_builtins.str]):
         """
-        :param _builtins.str id: ID of the zone.
-        :param Sequence[_builtins.str] multi_zone_ids: A list of zone ids in which the multi zone.
+        :param _builtins.str id: (String) ID of the zone.
+        :param Sequence[_builtins.str] multi_zone_ids: (List) A list of zone ids in which the multi zone.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "multi_zone_ids", multi_zone_ids)
@@ -519,7 +745,7 @@ class GetZonesZoneResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the zone.
+        (String) ID of the zone.
         """
         return pulumi.get(self, "id")
 
@@ -527,7 +753,7 @@ class GetZonesZoneResult(dict):
     @pulumi.getter(name="multiZoneIds")
     def multi_zone_ids(self) -> Sequence[_builtins.str]:
         """
-        A list of zone ids in which the multi zone.
+        (List) A list of zone ids in which the multi zone.
         """
         return pulumi.get(self, "multi_zone_ids")
 

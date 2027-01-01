@@ -115,7 +115,7 @@ export class IpamIpamPool extends pulumi.CustomResource {
      */
     declare public readonly clearAllocationDefaultCidrMask: pulumi.Output<boolean | undefined>;
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -124,7 +124,7 @@ export class IpamIpamPool extends pulumi.CustomResource {
     declare public readonly ipVersion: pulumi.Output<string>;
     /**
      * The description of the IPAM address pool.
-     * It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+     * It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
      */
     declare public readonly ipamPoolDescription: pulumi.Output<string | undefined>;
     /**
@@ -144,7 +144,7 @@ export class IpamIpamPool extends pulumi.CustomResource {
      */
     declare public readonly poolRegionId: pulumi.Output<string | undefined>;
     /**
-     * The ID of the IPAM hosting region.
+     * (String) The ID of the IPAM hosting region.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
@@ -158,7 +158,7 @@ export class IpamIpamPool extends pulumi.CustomResource {
      */
     declare public readonly sourceIpamPoolId: pulumi.Output<string>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -252,7 +252,7 @@ export interface IpamIpamPoolState {
      */
     clearAllocationDefaultCidrMask?: pulumi.Input<boolean | undefined>;
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -261,7 +261,7 @@ export interface IpamIpamPoolState {
     ipVersion?: pulumi.Input<string | undefined>;
     /**
      * The description of the IPAM address pool.
-     * It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+     * It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
      */
     ipamPoolDescription?: pulumi.Input<string | undefined>;
     /**
@@ -281,7 +281,7 @@ export interface IpamIpamPoolState {
      */
     poolRegionId?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the IPAM hosting region.
+     * (String) The ID of the IPAM hosting region.
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
@@ -295,7 +295,7 @@ export interface IpamIpamPoolState {
      */
     sourceIpamPoolId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -337,7 +337,7 @@ export interface IpamIpamPoolArgs {
     ipVersion?: pulumi.Input<string | undefined>;
     /**
      * The description of the IPAM address pool.
-     * It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+     * It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
      */
     ipamPoolDescription?: pulumi.Input<string | undefined>;
     /**

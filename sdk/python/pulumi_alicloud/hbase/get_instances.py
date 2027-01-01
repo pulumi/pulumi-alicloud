@@ -70,7 +70,7 @@ class GetInstancesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        The ids list of HBase instances
+        (List) The ids list of HBase instances
         """
         return pulumi.get(self, "ids")
 
@@ -78,7 +78,7 @@ class GetInstancesResult:
     @pulumi.getter
     def instances(self) -> Sequence['outputs.GetInstancesInstanceResult']:
         """
-        A list of HBase instances. Its every element contains the following attributes:
+        A list of HBase instances.
         """
         return pulumi.get(self, "instances")
 
@@ -91,7 +91,7 @@ class GetInstancesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        The names list of HBase instances
+        (List) The names list of HBase instances
         """
         return pulumi.get(self, "names")
 
@@ -104,7 +104,7 @@ class GetInstancesResult:
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        A mapping of tags to assign to the resource.
+        (Optional, Map) A mapping of tags to assign to the resource.
         """
         return pulumi.get(self, "tags")
 
@@ -135,7 +135,7 @@ def get_instances(availability_zone: Optional[_builtins.str] = None,
     The `hbase_get_instances` data source provides a collection of HBase instances available in Alicloud account.
     Filters support regular expression for the instance name, ids or availability_zone.
 
-    > **NOTE:**  Available in 1.67.0+
+    > **NOTE:** Available since v1.67.0.
 
     ## Example Usage
 
@@ -182,7 +182,7 @@ def get_instances_output(availability_zone: pulumi.Input[Optional[_builtins.str]
     The `hbase_get_instances` data source provides a collection of HBase instances available in Alicloud account.
     Filters support regular expression for the instance name, ids or availability_zone.
 
-    > **NOTE:**  Available in 1.67.0+
+    > **NOTE:** Available since v1.67.0.
 
     ## Example Usage
 

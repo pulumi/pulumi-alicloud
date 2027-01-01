@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetBucketsResult {
     /**
-     * @return A list of buckets. Each element contains the following attributes:
+     * @return A list of buckets.
      * 
      */
     private List<GetBucketsBucket> buckets;
@@ -26,7 +26,7 @@ public final class GetBucketsResult {
     private String id;
     private @Nullable String nameRegex;
     /**
-     * @return A list of bucket names.
+     * @return (List) A list of bucket names.
      * 
      */
     private List<String> names;
@@ -34,7 +34,7 @@ public final class GetBucketsResult {
 
     private GetBucketsResult() {}
     /**
-     * @return A list of buckets. Each element contains the following attributes:
+     * @return A list of buckets.
      * 
      */
     public List<GetBucketsBucket> buckets() {
@@ -51,7 +51,7 @@ public final class GetBucketsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of bucket names.
+     * @return (List) A list of bucket names.
      * 
      */
     public List<String> names() {

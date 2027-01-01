@@ -7,9 +7,9 @@ import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
 /**
- * This data source provides Amqp Static Account available to the user.[What is Static Account](https://help.aliyun.com/document_detail/184399.html)
+ * This data source provides Amqp Static Account available to the user.[What is Static Account](https://www.alibabacloud.com/help/doc-detail/184399.htm)
  *
- * > **NOTE:** Available in 1.195.0+
+ * > **NOTE:** Available since v1.195.0+.
  *
  * ## Example Usage
  *
@@ -56,7 +56,7 @@ export interface GetStaticAccountsArgs {
  */
 export interface GetStaticAccountsResult {
     /**
-     * A list of Static Account Entries. Each element contains the following attributes:
+     * A list of Static Account Entries.
      */
     readonly accounts: outputs.amqp.GetStaticAccountsAccount[];
     /**
@@ -65,15 +65,15 @@ export interface GetStaticAccountsResult {
     readonly id: string;
     readonly ids: string[];
     /**
-     * Amqp instance ID.
+     * (String) Amqp instance ID.
      */
     readonly instanceId?: string;
     readonly outputFile?: string;
 }
 /**
- * This data source provides Amqp Static Account available to the user.[What is Static Account](https://help.aliyun.com/document_detail/184399.html)
+ * This data source provides Amqp Static Account available to the user.[What is Static Account](https://www.alibabacloud.com/help/doc-detail/184399.htm)
  *
- * > **NOTE:** Available in 1.195.0+
+ * > **NOTE:** Available since v1.195.0+.
  *
  * ## Example Usage
  *

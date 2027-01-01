@@ -12,26 +12,26 @@ import java.util.Objects;
 @CustomType
 public final class GetAlertRulesV2RuleConditionConfigThresholdList {
     /**
-     * @return Severity Level.
+     * @return (String, Available since 待发布) Trigger severity level.
      * 
      */
     private String severity;
     /**
-     * @return Threshold.
+     * @return (Float, Available since 待发布) Child numeric threshold.
      * 
      */
     private Double threshold;
 
     private GetAlertRulesV2RuleConditionConfigThresholdList() {}
     /**
-     * @return Severity Level.
+     * @return (String, Available since 待发布) Trigger severity level.
      * 
      */
     public String severity() {
         return this.severity;
     }
     /**
-     * @return Threshold.
+     * @return (Float, Available since 待发布) Child numeric threshold.
      * 
      */
     public Double threshold() {

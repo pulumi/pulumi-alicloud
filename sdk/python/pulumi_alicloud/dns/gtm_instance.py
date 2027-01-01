@@ -26,7 +26,6 @@ class GtmInstanceArgs:
                  package_edition: pulumi.Input[_builtins.str],
                  payment_type: pulumi.Input[_builtins.str],
                  period: pulumi.Input[_builtins.int],
-                 sms_notification_count: pulumi.Input[_builtins.int],
                  alert_configs: pulumi.Input[Optional[Sequence[pulumi.Input['GtmInstanceAlertConfigArgs']]]] = None,
                  alert_groups: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  cname_type: pulumi.Input[Optional[_builtins.str]] = None,
@@ -39,20 +38,20 @@ class GtmInstanceArgs:
                  renew_period: pulumi.Input[Optional[_builtins.int]] = None,
                  renewal_status: pulumi.Input[Optional[_builtins.str]] = None,
                  resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 sms_notification_count: pulumi.Input[Optional[_builtins.int]] = None,
                  strategy_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  ttl: pulumi.Input[Optional[_builtins.int]] = None):
         """
         The set of arguments for constructing a GtmInstance resource.
 
-        :param pulumi.Input[_builtins.int] health_check_task_count: The quota of detection tasks.
+        :param pulumi.Input[_builtins.int] health_check_task_count: The quota of detection tasks. This parameter is not returned by the API and must be manually configured after import.
         :param pulumi.Input[_builtins.str] instance_name: The name of the instance.
         :param pulumi.Input[_builtins.str] package_edition: Paid package version. Valid values: `ultimate`, `standard`.
-        :param pulumi.Input[_builtins.str] payment_type: The Payment Type of the resource. Valid value: `Subscription`.
-        :param pulumi.Input[_builtins.int] period: Creating a pre-paid instance, it must be set, the unit is month, please enter an integer multiple of 12 for annually paid products.
-        :param pulumi.Input[_builtins.int] sms_notification_count: The quota of SMS notifications.
+        :param pulumi.Input[_builtins.str] payment_type: The Payment Type of the resource. Valid value: `Subscription`. Valid values: `Subscription`.
+        :param pulumi.Input[_builtins.int] period: Creating a pre-paid instance, it must be set, the unit is month, please enter an integer multiple of 12 for annually paid products. This parameter is not returned by the API and must be manually configured after import.
         :param pulumi.Input[Sequence[pulumi.Input['GtmInstanceAlertConfigArgs']]] alert_configs: The alert notification methods. See `alert_config` below for details.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] alert_groups: The alert group.
-        :param pulumi.Input[_builtins.str] cname_type: The access type of the CNAME domain name. Valid value: `PUBLIC`.
+        :param pulumi.Input[_builtins.str] cname_type: The access type of the CNAME domain name. Valid value: `PUBLIC`. Valid values: `PUBLIC`.
         :param pulumi.Input[_builtins.bool] force_update: The force update.
         :param pulumi.Input[_builtins.str] lang: The lang.
         :param pulumi.Input[_builtins.str] public_cname_mode: The Public Network domain name access method. Valid values: `CUSTOM`, `SYSTEM_ASSIGN`.
@@ -62,6 +61,7 @@ class GtmInstanceArgs:
         :param pulumi.Input[_builtins.int] renew_period: Automatic renewal period, the unit is month. When setting `renewal_status` to AutoRenewal, it must be set.
         :param pulumi.Input[_builtins.str] renewal_status: Automatic renewal status. Valid values: `AutoRenewal`, `ManualRenewal`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
+        :param pulumi.Input[_builtins.int] sms_notification_count: The quota of SMS notifications. Valid values: `0` to `100000`; an explicit `0` is a legal quota and is sent as configured. Removing it from the configuration of an existing instance forces replacement. This parameter is not returned by the API and must be manually configured after import. International-site orders do not support this parameter: do not set it when creating an instance with an international account, otherwise the order is rejected with `InvalidParameter: SmsNotificationCount`. Domestic-site orders require the SMS notification module: a domestic order that omits this parameter is rejected with `COMMODITY.INVALID_COMPONENT`.
         :param pulumi.Input[_builtins.str] strategy_mode: The type of the access policy. Valid values: `GEO`, `LATENCY`.
         :param pulumi.Input[_builtins.int] ttl: The global time to live. Valid values: `60`, `120`, `300`, `600`. Unit: second.
         """
@@ -70,7 +70,6 @@ class GtmInstanceArgs:
         pulumi.set(__self__, "package_edition", package_edition)
         pulumi.set(__self__, "payment_type", payment_type)
         pulumi.set(__self__, "period", period)
-        pulumi.set(__self__, "sms_notification_count", sms_notification_count)
         if alert_configs is not None:
             pulumi.set(__self__, "alert_configs", alert_configs)
         if alert_groups is not None:
@@ -95,6 +94,8 @@ class GtmInstanceArgs:
             pulumi.set(__self__, "renewal_status", renewal_status)
         if resource_group_id is not None:
             pulumi.set(__self__, "resource_group_id", resource_group_id)
+        if sms_notification_count is not None:
+            pulumi.set(__self__, "sms_notification_count", sms_notification_count)
         if strategy_mode is not None:
             pulumi.set(__self__, "strategy_mode", strategy_mode)
         if ttl is not None:
@@ -104,7 +105,7 @@ class GtmInstanceArgs:
     @pulumi.getter(name="healthCheckTaskCount")
     def health_check_task_count(self) -> pulumi.Input[_builtins.int]:
         """
-        The quota of detection tasks.
+        The quota of detection tasks. This parameter is not returned by the API and must be manually configured after import.
         """
         return pulumi.get(self, "health_check_task_count")
 
@@ -140,7 +141,7 @@ class GtmInstanceArgs:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The Payment Type of the resource. Valid value: `Subscription`.
+        The Payment Type of the resource. Valid value: `Subscription`. Valid values: `Subscription`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -152,25 +153,13 @@ class GtmInstanceArgs:
     @pulumi.getter
     def period(self) -> pulumi.Input[_builtins.int]:
         """
-        Creating a pre-paid instance, it must be set, the unit is month, please enter an integer multiple of 12 for annually paid products.
+        Creating a pre-paid instance, it must be set, the unit is month, please enter an integer multiple of 12 for annually paid products. This parameter is not returned by the API and must be manually configured after import.
         """
         return pulumi.get(self, "period")
 
     @period.setter
     def period(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "period", value)
-
-    @_builtins.property
-    @pulumi.getter(name="smsNotificationCount")
-    def sms_notification_count(self) -> pulumi.Input[_builtins.int]:
-        """
-        The quota of SMS notifications.
-        """
-        return pulumi.get(self, "sms_notification_count")
-
-    @sms_notification_count.setter
-    def sms_notification_count(self, value: pulumi.Input[_builtins.int]):
-        pulumi.set(self, "sms_notification_count", value)
 
     @_builtins.property
     @pulumi.getter(name="alertConfigs")
@@ -200,7 +189,7 @@ class GtmInstanceArgs:
     @pulumi.getter(name="cnameType")
     def cname_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The access type of the CNAME domain name. Valid value: `PUBLIC`.
+        The access type of the CNAME domain name. Valid value: `PUBLIC`. Valid values: `PUBLIC`.
         """
         return pulumi.get(self, "cname_type")
 
@@ -317,6 +306,18 @@ class GtmInstanceArgs:
         pulumi.set(self, "resource_group_id", value)
 
     @_builtins.property
+    @pulumi.getter(name="smsNotificationCount")
+    def sms_notification_count(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The quota of SMS notifications. Valid values: `0` to `100000`; an explicit `0` is a legal quota and is sent as configured. Removing it from the configuration of an existing instance forces replacement. This parameter is not returned by the API and must be manually configured after import. International-site orders do not support this parameter: do not set it when creating an instance with an international account, otherwise the order is rejected with `InvalidParameter: SmsNotificationCount`. Domestic-site orders require the SMS notification module: a domestic order that omits this parameter is rejected with `COMMODITY.INVALID_COMPONENT`.
+        """
+        return pulumi.get(self, "sms_notification_count")
+
+    @sms_notification_count.setter
+    def sms_notification_count(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "sms_notification_count", value)
+
+    @_builtins.property
     @pulumi.getter(name="strategyMode")
     def strategy_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -369,14 +370,14 @@ class _GtmInstanceState:
 
         :param pulumi.Input[Sequence[pulumi.Input['GtmInstanceAlertConfigArgs']]] alert_configs: The alert notification methods. See `alert_config` below for details.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] alert_groups: The alert group.
-        :param pulumi.Input[_builtins.str] cname_type: The access type of the CNAME domain name. Valid value: `PUBLIC`.
+        :param pulumi.Input[_builtins.str] cname_type: The access type of the CNAME domain name. Valid value: `PUBLIC`. Valid values: `PUBLIC`.
         :param pulumi.Input[_builtins.bool] force_update: The force update.
-        :param pulumi.Input[_builtins.int] health_check_task_count: The quota of detection tasks.
+        :param pulumi.Input[_builtins.int] health_check_task_count: The quota of detection tasks. This parameter is not returned by the API and must be manually configured after import.
         :param pulumi.Input[_builtins.str] instance_name: The name of the instance.
         :param pulumi.Input[_builtins.str] lang: The lang.
         :param pulumi.Input[_builtins.str] package_edition: Paid package version. Valid values: `ultimate`, `standard`.
-        :param pulumi.Input[_builtins.str] payment_type: The Payment Type of the resource. Valid value: `Subscription`.
-        :param pulumi.Input[_builtins.int] period: Creating a pre-paid instance, it must be set, the unit is month, please enter an integer multiple of 12 for annually paid products.
+        :param pulumi.Input[_builtins.str] payment_type: The Payment Type of the resource. Valid value: `Subscription`. Valid values: `Subscription`.
+        :param pulumi.Input[_builtins.int] period: Creating a pre-paid instance, it must be set, the unit is month, please enter an integer multiple of 12 for annually paid products. This parameter is not returned by the API and must be manually configured after import.
         :param pulumi.Input[_builtins.str] public_cname_mode: The Public Network domain name access method. Valid values: `CUSTOM`, `SYSTEM_ASSIGN`.
         :param pulumi.Input[_builtins.str] public_rr: The CNAME access domain name.
         :param pulumi.Input[_builtins.str] public_user_domain_name: The website domain name that the user uses on the Internet.
@@ -384,7 +385,7 @@ class _GtmInstanceState:
         :param pulumi.Input[_builtins.int] renew_period: Automatic renewal period, the unit is month. When setting `renewal_status` to AutoRenewal, it must be set.
         :param pulumi.Input[_builtins.str] renewal_status: Automatic renewal status. Valid values: `AutoRenewal`, `ManualRenewal`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
-        :param pulumi.Input[_builtins.int] sms_notification_count: The quota of SMS notifications.
+        :param pulumi.Input[_builtins.int] sms_notification_count: The quota of SMS notifications. Valid values: `0` to `100000`; an explicit `0` is a legal quota and is sent as configured. Removing it from the configuration of an existing instance forces replacement. This parameter is not returned by the API and must be manually configured after import. International-site orders do not support this parameter: do not set it when creating an instance with an international account, otherwise the order is rejected with `InvalidParameter: SmsNotificationCount`. Domestic-site orders require the SMS notification module: a domestic order that omits this parameter is rejected with `COMMODITY.INVALID_COMPONENT`.
         :param pulumi.Input[_builtins.str] strategy_mode: The type of the access policy. Valid values: `GEO`, `LATENCY`.
         :param pulumi.Input[_builtins.int] ttl: The global time to live. Valid values: `60`, `120`, `300`, `600`. Unit: second.
         """
@@ -457,7 +458,7 @@ class _GtmInstanceState:
     @pulumi.getter(name="cnameType")
     def cname_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The access type of the CNAME domain name. Valid value: `PUBLIC`.
+        The access type of the CNAME domain name. Valid value: `PUBLIC`. Valid values: `PUBLIC`.
         """
         return pulumi.get(self, "cname_type")
 
@@ -481,7 +482,7 @@ class _GtmInstanceState:
     @pulumi.getter(name="healthCheckTaskCount")
     def health_check_task_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The quota of detection tasks.
+        The quota of detection tasks. This parameter is not returned by the API and must be manually configured after import.
         """
         return pulumi.get(self, "health_check_task_count")
 
@@ -529,7 +530,7 @@ class _GtmInstanceState:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Payment Type of the resource. Valid value: `Subscription`.
+        The Payment Type of the resource. Valid value: `Subscription`. Valid values: `Subscription`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -541,7 +542,7 @@ class _GtmInstanceState:
     @pulumi.getter
     def period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Creating a pre-paid instance, it must be set, the unit is month, please enter an integer multiple of 12 for annually paid products.
+        Creating a pre-paid instance, it must be set, the unit is month, please enter an integer multiple of 12 for annually paid products. This parameter is not returned by the API and must be manually configured after import.
         """
         return pulumi.get(self, "period")
 
@@ -637,7 +638,7 @@ class _GtmInstanceState:
     @pulumi.getter(name="smsNotificationCount")
     def sms_notification_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The quota of SMS notifications.
+        The quota of SMS notifications. Valid values: `0` to `100000`; an explicit `0` is a legal quota and is sent as configured. Removing it from the configuration of an existing instance forces replacement. This parameter is not returned by the API and must be manually configured after import. International-site orders do not support this parameter: do not set it when creating an instance with an international account, otherwise the order is rejected with `InvalidParameter: SmsNotificationCount`. Domestic-site orders require the SMS notification module: a domestic order that omits this parameter is rejected with `COMMODITY.INVALID_COMPONENT`.
         """
         return pulumi.get(self, "sms_notification_count")
 
@@ -755,14 +756,14 @@ class GtmInstance(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[Union['GtmInstanceAlertConfigArgs', 'GtmInstanceAlertConfigArgsDict', 'outputs.GtmInstanceAlertConfig']]]] alert_configs: The alert notification methods. See `alert_config` below for details.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] alert_groups: The alert group.
-        :param pulumi.Input[_builtins.str] cname_type: The access type of the CNAME domain name. Valid value: `PUBLIC`.
+        :param pulumi.Input[_builtins.str] cname_type: The access type of the CNAME domain name. Valid value: `PUBLIC`. Valid values: `PUBLIC`.
         :param pulumi.Input[_builtins.bool] force_update: The force update.
-        :param pulumi.Input[_builtins.int] health_check_task_count: The quota of detection tasks.
+        :param pulumi.Input[_builtins.int] health_check_task_count: The quota of detection tasks. This parameter is not returned by the API and must be manually configured after import.
         :param pulumi.Input[_builtins.str] instance_name: The name of the instance.
         :param pulumi.Input[_builtins.str] lang: The lang.
         :param pulumi.Input[_builtins.str] package_edition: Paid package version. Valid values: `ultimate`, `standard`.
-        :param pulumi.Input[_builtins.str] payment_type: The Payment Type of the resource. Valid value: `Subscription`.
-        :param pulumi.Input[_builtins.int] period: Creating a pre-paid instance, it must be set, the unit is month, please enter an integer multiple of 12 for annually paid products.
+        :param pulumi.Input[_builtins.str] payment_type: The Payment Type of the resource. Valid value: `Subscription`. Valid values: `Subscription`.
+        :param pulumi.Input[_builtins.int] period: Creating a pre-paid instance, it must be set, the unit is month, please enter an integer multiple of 12 for annually paid products. This parameter is not returned by the API and must be manually configured after import.
         :param pulumi.Input[_builtins.str] public_cname_mode: The Public Network domain name access method. Valid values: `CUSTOM`, `SYSTEM_ASSIGN`.
         :param pulumi.Input[_builtins.str] public_rr: The CNAME access domain name.
         :param pulumi.Input[_builtins.str] public_user_domain_name: The website domain name that the user uses on the Internet.
@@ -770,7 +771,7 @@ class GtmInstance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] renew_period: Automatic renewal period, the unit is month. When setting `renewal_status` to AutoRenewal, it must be set.
         :param pulumi.Input[_builtins.str] renewal_status: Automatic renewal status. Valid values: `AutoRenewal`, `ManualRenewal`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
-        :param pulumi.Input[_builtins.int] sms_notification_count: The quota of SMS notifications.
+        :param pulumi.Input[_builtins.int] sms_notification_count: The quota of SMS notifications. Valid values: `0` to `100000`; an explicit `0` is a legal quota and is sent as configured. Removing it from the configuration of an existing instance forces replacement. This parameter is not returned by the API and must be manually configured after import. International-site orders do not support this parameter: do not set it when creating an instance with an international account, otherwise the order is rejected with `InvalidParameter: SmsNotificationCount`. Domestic-site orders require the SMS notification module: a domestic order that omits this parameter is rejected with `COMMODITY.INVALID_COMPONENT`.
         :param pulumi.Input[_builtins.str] strategy_mode: The type of the access policy. Valid values: `GEO`, `LATENCY`.
         :param pulumi.Input[_builtins.int] ttl: The global time to live. Valid values: `60`, `120`, `300`, `600`. Unit: second.
         """
@@ -905,8 +906,6 @@ class GtmInstance(pulumi.CustomResource):
             __props__.__dict__["renew_period"] = renew_period
             __props__.__dict__["renewal_status"] = renewal_status
             __props__.__dict__["resource_group_id"] = resource_group_id
-            if sms_notification_count is None and not opts.urn:
-                raise TypeError("Missing required property 'sms_notification_count'")
             __props__.__dict__["sms_notification_count"] = sms_notification_count
             __props__.__dict__["strategy_mode"] = strategy_mode
             __props__.__dict__["ttl"] = ttl
@@ -949,14 +948,14 @@ class GtmInstance(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[Union['GtmInstanceAlertConfigArgs', 'GtmInstanceAlertConfigArgsDict', 'outputs.GtmInstanceAlertConfig']]]] alert_configs: The alert notification methods. See `alert_config` below for details.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] alert_groups: The alert group.
-        :param pulumi.Input[_builtins.str] cname_type: The access type of the CNAME domain name. Valid value: `PUBLIC`.
+        :param pulumi.Input[_builtins.str] cname_type: The access type of the CNAME domain name. Valid value: `PUBLIC`. Valid values: `PUBLIC`.
         :param pulumi.Input[_builtins.bool] force_update: The force update.
-        :param pulumi.Input[_builtins.int] health_check_task_count: The quota of detection tasks.
+        :param pulumi.Input[_builtins.int] health_check_task_count: The quota of detection tasks. This parameter is not returned by the API and must be manually configured after import.
         :param pulumi.Input[_builtins.str] instance_name: The name of the instance.
         :param pulumi.Input[_builtins.str] lang: The lang.
         :param pulumi.Input[_builtins.str] package_edition: Paid package version. Valid values: `ultimate`, `standard`.
-        :param pulumi.Input[_builtins.str] payment_type: The Payment Type of the resource. Valid value: `Subscription`.
-        :param pulumi.Input[_builtins.int] period: Creating a pre-paid instance, it must be set, the unit is month, please enter an integer multiple of 12 for annually paid products.
+        :param pulumi.Input[_builtins.str] payment_type: The Payment Type of the resource. Valid value: `Subscription`. Valid values: `Subscription`.
+        :param pulumi.Input[_builtins.int] period: Creating a pre-paid instance, it must be set, the unit is month, please enter an integer multiple of 12 for annually paid products. This parameter is not returned by the API and must be manually configured after import.
         :param pulumi.Input[_builtins.str] public_cname_mode: The Public Network domain name access method. Valid values: `CUSTOM`, `SYSTEM_ASSIGN`.
         :param pulumi.Input[_builtins.str] public_rr: The CNAME access domain name.
         :param pulumi.Input[_builtins.str] public_user_domain_name: The website domain name that the user uses on the Internet.
@@ -964,7 +963,7 @@ class GtmInstance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] renew_period: Automatic renewal period, the unit is month. When setting `renewal_status` to AutoRenewal, it must be set.
         :param pulumi.Input[_builtins.str] renewal_status: Automatic renewal status. Valid values: `AutoRenewal`, `ManualRenewal`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
-        :param pulumi.Input[_builtins.int] sms_notification_count: The quota of SMS notifications.
+        :param pulumi.Input[_builtins.int] sms_notification_count: The quota of SMS notifications. Valid values: `0` to `100000`; an explicit `0` is a legal quota and is sent as configured. Removing it from the configuration of an existing instance forces replacement. This parameter is not returned by the API and must be manually configured after import. International-site orders do not support this parameter: do not set it when creating an instance with an international account, otherwise the order is rejected with `InvalidParameter: SmsNotificationCount`. Domestic-site orders require the SMS notification module: a domestic order that omits this parameter is rejected with `COMMODITY.INVALID_COMPONENT`.
         :param pulumi.Input[_builtins.str] strategy_mode: The type of the access policy. Valid values: `GEO`, `LATENCY`.
         :param pulumi.Input[_builtins.int] ttl: The global time to live. Valid values: `60`, `120`, `300`, `600`. Unit: second.
         """
@@ -1060,7 +1059,7 @@ class GtmInstance(pulumi.CustomResource):
     @pulumi.getter(name="cnameType")
     def cname_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The access type of the CNAME domain name. Valid value: `PUBLIC`.
+        The access type of the CNAME domain name. Valid value: `PUBLIC`. Valid values: `PUBLIC`.
         """
         return pulumi.get(self, "cname_type")
 
@@ -1076,7 +1075,7 @@ class GtmInstance(pulumi.CustomResource):
     @pulumi.getter(name="healthCheckTaskCount")
     def health_check_task_count(self) -> pulumi.Output[_builtins.int]:
         """
-        The quota of detection tasks.
+        The quota of detection tasks. This parameter is not returned by the API and must be manually configured after import.
         """
         return pulumi.get(self, "health_check_task_count")
 
@@ -1108,7 +1107,7 @@ class GtmInstance(pulumi.CustomResource):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The Payment Type of the resource. Valid value: `Subscription`.
+        The Payment Type of the resource. Valid value: `Subscription`. Valid values: `Subscription`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -1116,7 +1115,7 @@ class GtmInstance(pulumi.CustomResource):
     @pulumi.getter
     def period(self) -> pulumi.Output[_builtins.int]:
         """
-        Creating a pre-paid instance, it must be set, the unit is month, please enter an integer multiple of 12 for annually paid products.
+        Creating a pre-paid instance, it must be set, the unit is month, please enter an integer multiple of 12 for annually paid products. This parameter is not returned by the API and must be manually configured after import.
         """
         return pulumi.get(self, "period")
 
@@ -1178,9 +1177,9 @@ class GtmInstance(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="smsNotificationCount")
-    def sms_notification_count(self) -> pulumi.Output[_builtins.int]:
+    def sms_notification_count(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The quota of SMS notifications.
+        The quota of SMS notifications. Valid values: `0` to `100000`; an explicit `0` is a legal quota and is sent as configured. Removing it from the configuration of an existing instance forces replacement. This parameter is not returned by the API and must be manually configured after import. International-site orders do not support this parameter: do not set it when creating an instance with an international account, otherwise the order is rejected with `InvalidParameter: SmsNotificationCount`. Domestic-site orders require the SMS notification module: a domestic order that omits this parameter is rejected with `COMMODITY.INVALID_COMPONENT`.
         """
         return pulumi.get(self, "sms_notification_count")
 

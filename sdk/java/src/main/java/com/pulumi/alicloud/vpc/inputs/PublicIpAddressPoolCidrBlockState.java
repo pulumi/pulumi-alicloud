@@ -33,6 +33,7 @@ public final class PublicIpAddressPoolCidrBlockState extends com.pulumi.resource
 
     /**
      * IP address and network segment mask. After you enter the mask, the system automatically allocates the IP address network segment. Value range: **24** to **28**.
+     * 
      * &gt; **NOTE:**  **CidrBlock** and **CidrMask** cannot be configured at the same time. Select one of them to configure.
      * 
      */
@@ -41,6 +42,7 @@ public final class PublicIpAddressPoolCidrBlockState extends com.pulumi.resource
 
     /**
      * @return IP address and network segment mask. After you enter the mask, the system automatically allocates the IP address network segment. Value range: **24** to **28**.
+     * 
      * &gt; **NOTE:**  **CidrBlock** and **CidrMask** cannot be configured at the same time. Select one of them to configure.
      * 
      */
@@ -49,14 +51,14 @@ public final class PublicIpAddressPoolCidrBlockState extends com.pulumi.resource
     }
 
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -79,14 +81,14 @@ public final class PublicIpAddressPoolCidrBlockState extends com.pulumi.resource
     }
 
     /**
-     * The status of the VPC Public Ip Address Pool Cidr Block.
+     * (String) The status of the VPC Public Ip Address Pool Cidr Block.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the VPC Public Ip Address Pool Cidr Block.
+     * @return (String) The status of the VPC Public Ip Address Pool Cidr Block.
      * 
      */
     public Optional<Output<String>> status() {
@@ -144,6 +146,7 @@ public final class PublicIpAddressPoolCidrBlockState extends com.pulumi.resource
 
         /**
          * @param cidrMask IP address and network segment mask. After you enter the mask, the system automatically allocates the IP address network segment. Value range: **24** to **28**.
+         * 
          * &gt; **NOTE:**  **CidrBlock** and **CidrMask** cannot be configured at the same time. Select one of them to configure.
          * 
          * @return builder
@@ -156,6 +159,7 @@ public final class PublicIpAddressPoolCidrBlockState extends com.pulumi.resource
 
         /**
          * @param cidrMask IP address and network segment mask. After you enter the mask, the system automatically allocates the IP address network segment. Value range: **24** to **28**.
+         * 
          * &gt; **NOTE:**  **CidrBlock** and **CidrMask** cannot be configured at the same time. Select one of them to configure.
          * 
          * @return builder
@@ -166,7 +170,7 @@ public final class PublicIpAddressPoolCidrBlockState extends com.pulumi.resource
         }
 
         /**
-         * @param createTime The creation time of the resource.
+         * @param createTime (String) The creation time of the resource.
          * 
          * @return builder
          * 
@@ -177,7 +181,7 @@ public final class PublicIpAddressPoolCidrBlockState extends com.pulumi.resource
         }
 
         /**
-         * @param createTime The creation time of the resource.
+         * @param createTime (String) The creation time of the resource.
          * 
          * @return builder
          * 
@@ -208,7 +212,7 @@ public final class PublicIpAddressPoolCidrBlockState extends com.pulumi.resource
         }
 
         /**
-         * @param status The status of the VPC Public Ip Address Pool Cidr Block.
+         * @param status (String) The status of the VPC Public Ip Address Pool Cidr Block.
          * 
          * @return builder
          * 
@@ -219,7 +223,7 @@ public final class PublicIpAddressPoolCidrBlockState extends com.pulumi.resource
         }
 
         /**
-         * @param status The status of the VPC Public Ip Address Pool Cidr Block.
+         * @param status (String) The status of the VPC Public Ip Address Pool Cidr Block.
          * 
          * @return builder
          * 

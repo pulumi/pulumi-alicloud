@@ -358,7 +358,7 @@ namespace Pulumi.AliCloud.Vpc
     public sealed class GetSwitchesResult
     {
         /// <summary>
-        /// CIDR block of the vSwitch.
+        /// (String) CIDR block of the vSwitch.
         /// </summary>
         public readonly string? CidrBlock;
         public readonly bool? DryRun;
@@ -367,50 +367,50 @@ namespace Pulumi.AliCloud.Vpc
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of vSwitch IDs.
+        /// (List) A list of vSwitch IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// Whether the vSwitch is the default one in the region.
+        /// (Bool) Whether the vSwitch is the default one in the region.
         /// </summary>
         public readonly bool? IsDefault;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of vSwitch names.
+        /// (List) A list of vSwitch names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The resource group ID of the vSwitch.
+        /// (String) The resource group ID of the vSwitch.
         /// </summary>
         public readonly string? ResourceGroupId;
         /// <summary>
-        /// The route table ID of the vSwitch.
+        /// (String) The route table ID of the vSwitch.
         /// </summary>
         public readonly string? RouteTableId;
         /// <summary>
-        /// The status of the vSwitch.
+        /// (String) The status of the vSwitch.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// The Tags of the vSwitch.
+        /// (Map) The Tags of the vSwitch.
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
         /// <summary>
-        /// ID of the VPC that owns the vSwitch.
+        /// (String) ID of the VPC that owns the vSwitch.
         /// </summary>
         public readonly string? VpcId;
         /// <summary>
-        /// Name of the vSwitch.
+        /// (String) Name of the vSwitch.
         /// </summary>
         public readonly string? VswitchName;
         public readonly int? VswitchOwnerId;
         /// <summary>
-        /// A list of VSwitches. Each element contains the following attributes:
+        /// A list of VSwitches.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetSwitchesVswitchResult> Vswitches;
         /// <summary>
-        /// ID of the availability zone where the vSwitch is located.
+        /// (String) ID of the availability zone where the vSwitch is located.
         /// </summary>
         public readonly string? ZoneId;
 

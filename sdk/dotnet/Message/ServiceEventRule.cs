@@ -114,8 +114,9 @@ namespace Pulumi.AliCloud.Message
     public partial class ServiceEventRule : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// DIRECT: directly delivers to a single queue (1:1) without creating a Topic;
-        /// - BROADCAST: BROADCAST to all subscription queues (1:N). You need to create a Topic;
+        /// The delivery mode of the event notification rule. Supported values:
+        /// - `DIRECT`: directly delivers to a single queue (1:1) without creating a Topic.
+        /// - `BROADCAST`: BROADCAST to all subscription queues (1:N). You need to create a Topic.
         /// </summary>
         [Output("deliveryMode")]
         public Output<string> DeliveryMode { get; private set; } = null!;
@@ -191,8 +192,9 @@ namespace Pulumi.AliCloud.Message
     public sealed class ServiceEventRuleArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// DIRECT: directly delivers to a single queue (1:1) without creating a Topic;
-        /// - BROADCAST: BROADCAST to all subscription queues (1:N). You need to create a Topic;
+        /// The delivery mode of the event notification rule. Supported values:
+        /// - `DIRECT`: directly delivers to a single queue (1:1) without creating a Topic.
+        /// - `BROADCAST`: BROADCAST to all subscription queues (1:N). You need to create a Topic.
         /// </summary>
         [Input("deliveryMode")]
         public Input<string>? DeliveryMode { get; set; }
@@ -242,8 +244,9 @@ namespace Pulumi.AliCloud.Message
     public sealed class ServiceEventRuleState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// DIRECT: directly delivers to a single queue (1:1) without creating a Topic;
-        /// - BROADCAST: BROADCAST to all subscription queues (1:N). You need to create a Topic;
+        /// The delivery mode of the event notification rule. Supported values:
+        /// - `DIRECT`: directly delivers to a single queue (1:1) without creating a Topic.
+        /// - `BROADCAST`: BROADCAST to all subscription queues (1:N). You need to create a Topic.
         /// </summary>
         [Input("deliveryMode")]
         public Input<string>? DeliveryMode { get; set; }

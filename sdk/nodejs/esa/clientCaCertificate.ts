@@ -15,10 +15,6 @@ import * as utilities from "../utilities";
  *
  * Basic Usage
  *
- * ### Additional Examples
- *
- * Basic Usage
- *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
  * import * as alicloud from "@pulumi/alicloud";
@@ -89,7 +85,7 @@ export class ClientCaCertificate extends pulumi.CustomResource {
      */
     declare public readonly certificate: pulumi.Output<string>;
     /**
-     * ClientCaCertificate Id.
+     * (String) ClientCaCertificate Id.
      */
     declare public /*out*/ readonly clientCaCertId: pulumi.Output<string>;
     /**
@@ -101,15 +97,23 @@ export class ClientCaCertificate extends pulumi.CustomResource {
      */
     declare public readonly clientCaCertificateHostnames: pulumi.Output<string[] | undefined>;
     /**
-     * Creation time.
+     * (String) Creation time.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
+    /**
+     * (String, Available since v2.8.0) The SHA256 fingerprint of the client CA certificate.
+     */
+    declare public /*out*/ readonly fingerprintSha256: pulumi.Output<string>;
+    /**
+     * (String, Available since v2.8.0) The serial number of the client CA certificate.
+     */
+    declare public /*out*/ readonly serialNumber: pulumi.Output<string>;
     /**
      * Site Id
      */
     declare public readonly siteId: pulumi.Output<string>;
     /**
-     * Certificate status.
+     * (String) Certificate status.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -131,6 +135,8 @@ export class ClientCaCertificate extends pulumi.CustomResource {
             resourceInputs["clientCaCertName"] = state?.clientCaCertName;
             resourceInputs["clientCaCertificateHostnames"] = state?.clientCaCertificateHostnames;
             resourceInputs["createTime"] = state?.createTime;
+            resourceInputs["fingerprintSha256"] = state?.fingerprintSha256;
+            resourceInputs["serialNumber"] = state?.serialNumber;
             resourceInputs["siteId"] = state?.siteId;
             resourceInputs["status"] = state?.status;
         } else {
@@ -147,6 +153,8 @@ export class ClientCaCertificate extends pulumi.CustomResource {
             resourceInputs["siteId"] = args?.siteId;
             resourceInputs["clientCaCertId"] = undefined /*out*/;
             resourceInputs["createTime"] = undefined /*out*/;
+            resourceInputs["fingerprintSha256"] = undefined /*out*/;
+            resourceInputs["serialNumber"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
@@ -163,7 +171,7 @@ export interface ClientCaCertificateState {
      */
     certificate?: pulumi.Input<string | undefined>;
     /**
-     * ClientCaCertificate Id.
+     * (String) ClientCaCertificate Id.
      */
     clientCaCertId?: pulumi.Input<string | undefined>;
     /**
@@ -175,15 +183,23 @@ export interface ClientCaCertificateState {
      */
     clientCaCertificateHostnames?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Creation time.
+     * (String) Creation time.
      */
     createTime?: pulumi.Input<string | undefined>;
+    /**
+     * (String, Available since v2.8.0) The SHA256 fingerprint of the client CA certificate.
+     */
+    fingerprintSha256?: pulumi.Input<string | undefined>;
+    /**
+     * (String, Available since v2.8.0) The serial number of the client CA certificate.
+     */
+    serialNumber?: pulumi.Input<string | undefined>;
     /**
      * Site Id
      */
     siteId?: pulumi.Input<string | undefined>;
     /**
-     * Certificate status.
+     * (String) Certificate status.
      */
     status?: pulumi.Input<string | undefined>;
 }

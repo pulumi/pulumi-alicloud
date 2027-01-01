@@ -123,6 +123,17 @@ import javax.annotation.Nullable;
  * import com.pulumi.alicloud.hbr.Policy;
  * import com.pulumi.alicloud.hbr.PolicyArgs;
  * import com.pulumi.alicloud.hbr.inputs.PolicyRuleArgs;
+ * import com.pulumi.alicloud.AlicloudFunctions;
+ * import com.pulumi.alicloud.inputs.GetZonesArgs;
+ * import com.pulumi.alicloud.ecs.EcsFunctions;
+ * import com.pulumi.alicloud.ecs.inputs.GetImagesArgs;
+ * import com.pulumi.alicloud.ecs.inputs.GetInstanceTypesArgs;
+ * import com.pulumi.alicloud.vpc.Network;
+ * import com.pulumi.alicloud.vpc.NetworkArgs;
+ * import com.pulumi.alicloud.vpc.Switch;
+ * import com.pulumi.alicloud.vpc.SwitchArgs;
+ * import com.pulumi.alicloud.ecs.SecurityGroup;
+ * import com.pulumi.alicloud.ecs.SecurityGroupArgs;
  * import com.pulumi.alicloud.ecs.Instance;
  * import com.pulumi.alicloud.ecs.InstanceArgs;
  * import com.pulumi.alicloud.hbr.PolicyBinding;
@@ -144,37 +155,70 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         final var config = ctx.config();
  *         final var name = config.get("name").orElse("terraform-example");
- *         var default_ = new Integer("default", IntegerArgs.builder()
+ *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
  *             .max(99999)
  *             .min(10000)
  *             .build());
  * 
  *         var defaultVault = new Vault("defaultVault", VaultArgs.builder()
  *             .vaultType("STANDARD")
- *             .vaultName(String.format("example-value-%s", default_.get("result")))
+ *             .vaultName(String.format("example-value-%s", defaultInteger.get("result")))
  *             .build());
  * 
  *         var defaultPolicy = new Policy("defaultPolicy", PolicyArgs.builder()
- *             .policyName(String.format("example-value-%s", default_.get("result")))
+ *             .policyName(String.format("example-value-%s", defaultInteger.get("result")))
  *             .rules(PolicyRuleArgs.builder()
  *                 .ruleType("BACKUP")
  *                 .backupType("COMPLETE")
  *                 .schedule("I|1631685600|P1D")
  *                 .retention(7)
  *                 .archiveDays(0)
- *                 .vaultId(defaultVault.id())
  *                 .build())
  *             .policyDescription("policy example")
  *             .build());
  * 
+ *         final var default = AlicloudFunctions.getZones(GetZonesArgs.builder()
+ *             .availableResourceCreation("Instance")
+ *             .build());
+ * 
+ *         final var defaultGetImages = EcsFunctions.getImages(GetImagesArgs.builder()
+ *             .nameRegex("^aliyun_2_1903_x64_20G_alibase")
+ *             .mostRecent(true)
+ *             .owners("system")
+ *             .build());
+ * 
+ *         final var defaultGetInstanceTypes = EcsFunctions.getInstanceTypes(GetInstanceTypesArgs.builder()
+ *             .availabilityZone(default_.zones()[0].id())
+ *             .instanceTypeFamily("ecs.g7")
+ *             .systemDiskCategory("cloud_essd")
+ *             .imageId(defaultGetImages.images()[0].id())
+ *             .build());
+ * 
+ *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
+ *             .vpcName(String.format("example-value-%s", defaultInteger.get("result")))
+ *             .cidrBlock("172.16.0.0/12")
+ *             .build());
+ * 
+ *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
+ *             .vswitchName(String.format("example-value-%s", defaultInteger.get("result")))
+ *             .cidrBlock("172.16.0.0/24")
+ *             .zoneId(default_.zones()[0].id())
+ *             .vpcId(defaultNetwork.id())
+ *             .build());
+ * 
+ *         var defaultSecurityGroup = new SecurityGroup("defaultSecurityGroup", SecurityGroupArgs.builder()
+ *             .securityGroupName(String.format("example-value-%s", defaultInteger.get("result")))
+ *             .vpcId(defaultNetwork.id())
+ *             .build());
+ * 
  *         var defaultInstance = new Instance("defaultInstance", InstanceArgs.builder()
- *             .instanceName(String.format("example-value-%s", default_.get("result")))
- *             .instanceType("ecs.g7.large")
- *             .imageId("aliyun_2_1903_x64_7h_cor_4.0.40_alibase")
- *             .systemDisk(Arrays.asList(Map.ofEntries(
- *                 Map.entry("category", "cloud_essd"),
- *                 Map.entry("size", "40")
- *             )))
+ *             .instanceName(String.format("example-value-%s", defaultInteger.get("result")))
+ *             .instanceType(defaultGetInstanceTypes.instanceTypes()[0].id())
+ *             .imageId(defaultGetImages.images()[0].id())
+ *             .vswitchId(defaultSwitch.id())
+ *             .securityGroups(defaultSecurityGroup.id())
+ *             .systemDiskCategory("cloud_essd")
+ *             .systemDiskSize(40)
  *             .build());
  * 
  *         var defaultPolicyBinding = new PolicyBinding("defaultPolicyBinding", PolicyBindingArgs.builder()
@@ -198,6 +242,76 @@ import javax.annotation.Nullable;
  * 
  *     }
  * }
+ * }
+ * </pre>
+ * 
+ * CPFS Agentless Backup
+ * 
+ * This example binds an existing CPFS for Lingjun file system to an HBR policy. Set `cpfsFileSystemId` to the `bmcpfs-*` file system ID.
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.random.Integer;
+ * import com.pulumi.random.IntegerArgs;
+ * import com.pulumi.alicloud.hbr.Vault;
+ * import com.pulumi.alicloud.hbr.VaultArgs;
+ * import com.pulumi.alicloud.hbr.Policy;
+ * import com.pulumi.alicloud.hbr.PolicyArgs;
+ * import com.pulumi.alicloud.hbr.inputs.PolicyRuleArgs;
+ * import com.pulumi.alicloud.hbr.PolicyBinding;
+ * import com.pulumi.alicloud.hbr.PolicyBindingArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App }{{@code
+ *     public static void main(String[] args) }{{@code
+ *         Pulumi.run(App::stack);
+ *     }}{@code
+ * 
+ *     public static void stack(Context ctx) }{{@code
+ *         final var config = ctx.config();
+ *         final var cpfsFileSystemId = config.require("cpfsFileSystemId");
+ *         final var name = config.get("name").orElse("terraform-example-cpfs");
+ *         var default_ = new Integer("default", IntegerArgs.builder()
+ *             .max(99999)
+ *             .min(10000)
+ *             .build());
+ * 
+ *         var defaultVault = new Vault("defaultVault", VaultArgs.builder()
+ *             .vaultType("STANDARD")
+ *             .vaultName(String.format("%s-%s", name,default_.get("result")))
+ *             .build());
+ * 
+ *         var defaultPolicy = new Policy("defaultPolicy", PolicyArgs.builder()
+ *             .policyName(String.format("%s-%s", name,default_.get("result")))
+ *             .rules(PolicyRuleArgs.builder()
+ *                 .ruleType("BACKUP")
+ *                 .backupType("COMPLETE")
+ *                 .schedule("I|1631685600|P1D")
+ *                 .retention(7)
+ *                 .archiveDays(0)
+ *                 .vaultId(defaultVault.id())
+ *                 .build())
+ *             .build());
+ * 
+ *         var defaultPolicyBinding = new PolicyBinding("defaultPolicyBinding", PolicyBindingArgs.builder()
+ *             .sourceType("CPFS")
+ *             .policyId(defaultPolicy.id())
+ *             .dataSourceId(cpfsFileSystemId)
+ *             .source("[}&#92;{@code "/}&#92;{@code "]")
+ *             .build());
+ * 
+ *     }}{@code
+ * }}{@code
  * }
  * </pre>
  * 
@@ -229,14 +343,14 @@ public class PolicyBinding extends com.pulumi.resources.CustomResource {
         return this.advancedOptions;
     }
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public Output<String> createTime() {
@@ -257,14 +371,14 @@ public class PolicyBinding extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.crossAccountRoleName);
     }
     /**
-     * Cross-account type, supported
+     * Cross-account type, supported. Valid values: `SELF_ACCOUNT`, `CROSS_ACCOUNT`.
      * 
      */
     @Export(name="crossAccountType", refs={String.class}, tree="[0]")
     private Output<String> crossAccountType;
 
     /**
-     * @return Cross-account type, supported
+     * @return Cross-account type, supported. Valid values: `SELF_ACCOUNT`, `CROSS_ACCOUNT`.
      * 
      */
     public Output<String> crossAccountType() {
@@ -285,14 +399,14 @@ public class PolicyBinding extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.crossAccountUserId);
     }
     /**
-     * The data source ID.
+     * The data source ID. When `sourceType` is `CPFS`, the value is a CPFS for Lingjun file system ID, for example a `bmcpfs-*` ID.
      * 
      */
     @Export(name="dataSourceId", refs={String.class}, tree="[0]")
     private Output<String> dataSourceId;
 
     /**
-     * @return The data source ID.
+     * @return The data source ID. When `sourceType` is `CPFS`, the value is a CPFS for Lingjun file system ID, for example a `bmcpfs-*` ID.
      * 
      */
     public Output<String> dataSourceId() {
@@ -317,28 +431,28 @@ public class PolicyBinding extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.disabled);
     }
     /**
-     * This parameter is required only when the value of SourceType is ECS_FILE or File. Indicates a file type that does not need to be backed up. All files of this type are not backed up. A maximum of 255 characters is supported.
+     * This parameter is supported when `sourceType` is `ECS_FILE`, `File`, `NAS` or `CPFS`. Indicates a file type that does not need to be backed up. All files of this type are not backed up. A maximum of 255 characters is supported. For `CPFS`, use a JSON array string such as `[&#34;*.log&#34;]`.
      * 
      */
     @Export(name="exclude", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> exclude;
 
     /**
-     * @return This parameter is required only when the value of SourceType is ECS_FILE or File. Indicates a file type that does not need to be backed up. All files of this type are not backed up. A maximum of 255 characters is supported.
+     * @return This parameter is supported when `sourceType` is `ECS_FILE`, `File`, `NAS` or `CPFS`. Indicates a file type that does not need to be backed up. All files of this type are not backed up. A maximum of 255 characters is supported. For `CPFS`, use a JSON array string such as `[&#34;*.log&#34;]`.
      * 
      */
     public Output<Optional<String>> exclude() {
         return Codegen.optional(this.exclude);
     }
     /**
-     * This parameter is required only when the value of SourceType is ECS_FILE or File. Indicates the file types to be backed up, and all files of these types are backed up. A maximum of 255 characters is supported.
+     * This parameter is supported when `sourceType` is `ECS_FILE`, `File`, `NAS` or `CPFS`. Indicates the file types to be backed up, and all files of these types are backed up. A maximum of 255 characters is supported. For `CPFS`, use a JSON array string such as `[&#34;*.txt&#34;]`.
      * 
      */
     @Export(name="include", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> include;
 
     /**
-     * @return This parameter is required only when the value of SourceType is ECS_FILE or File. Indicates the file types to be backed up, and all files of these types are backed up. A maximum of 255 characters is supported.
+     * @return This parameter is supported when `sourceType` is `ECS_FILE`, `File`, `NAS` or `CPFS`. Indicates the file types to be backed up, and all files of these types are backed up. A maximum of 255 characters is supported. For `CPFS`, use a JSON array string such as `[&#34;*.txt&#34;]`.
      * 
      */
     public Output<Optional<String>> include() {
@@ -373,14 +487,14 @@ public class PolicyBinding extends com.pulumi.resources.CustomResource {
         return this.policyId;
     }
     /**
-     * When SourceType is OSS, a prefix is specified to be backed up. If it is not specified, the entire root directory of the Bucket is backed up.
+     * The backup source. When `sourceType` is `OSS`, a prefix is specified to be backed up. If it is not specified, the entire root directory of the Bucket is backed up. When `sourceType` is `CPFS`, the value is required and is a JSON array string of backup paths that supports multiple paths; the root path is `[&#34;/&#34;]`.
      * 
      */
     @Export(name="source", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> source;
 
     /**
-     * @return When SourceType is OSS, a prefix is specified to be backed up. If it is not specified, the entire root directory of the Bucket is backed up.
+     * @return The backup source. When `sourceType` is `OSS`, a prefix is specified to be backed up. If it is not specified, the entire root directory of the Bucket is backed up. When `sourceType` is `CPFS`, the value is required and is a JSON array string of backup paths that supports multiple paths; the root path is `[&#34;/&#34;]`.
      * 
      */
     public Output<Optional<String>> source() {
@@ -394,6 +508,7 @@ public class PolicyBinding extends com.pulumi.resources.CustomResource {
      * - `ECS_FILE`: indicates that the ECS file is backed up.
      * - `File`: indicates a local File backup.
      * - `OTS`: indicates the Tablestore backup.
+     * - `CPFS`: indicates CPFS for Lingjun agentless backup. The file system ID uses the `bmcpfs-*` format.
      * 
      */
     @Export(name="sourceType", refs={String.class}, tree="[0]")
@@ -407,6 +522,7 @@ public class PolicyBinding extends com.pulumi.resources.CustomResource {
      * - `ECS_FILE`: indicates that the ECS file is backed up.
      * - `File`: indicates a local File backup.
      * - `OTS`: indicates the Tablestore backup.
+     * - `CPFS`: indicates CPFS for Lingjun agentless backup. The file system ID uses the `bmcpfs-*` format.
      * 
      */
     public Output<String> sourceType() {

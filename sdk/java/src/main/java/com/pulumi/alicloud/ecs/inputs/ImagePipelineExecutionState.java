@@ -16,14 +16,14 @@ public final class ImagePipelineExecutionState extends com.pulumi.resources.Reso
     public static final ImagePipelineExecutionState Empty = new ImagePipelineExecutionState();
 
     /**
-     * The time when the image build task was created.
+     * (String) The time when the image build task was created.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The time when the image build task was created.
+     * @return (String) The time when the image build task was created.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -89,7 +89,7 @@ public final class ImagePipelineExecutionState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param createTime The time when the image build task was created.
+         * @param createTime (String) The time when the image build task was created.
          * 
          * @return builder
          * 
@@ -100,7 +100,7 @@ public final class ImagePipelineExecutionState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param createTime The time when the image build task was created.
+         * @param createTime (String) The time when the image build task was created.
          * 
          * @return builder
          * 

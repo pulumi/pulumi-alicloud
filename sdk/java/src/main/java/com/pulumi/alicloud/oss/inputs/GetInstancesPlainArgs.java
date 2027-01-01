@@ -63,6 +63,7 @@ public final class GetInstancesPlainArgs extends com.pulumi.resources.InvokeArgs
 
     /**
      * A map of tags assigned to the instance. It must be in the format:
+     * 
      * <pre>
      * {@code
      * package generated_program;
@@ -103,6 +104,7 @@ public final class GetInstancesPlainArgs extends com.pulumi.resources.InvokeArgs
 
     /**
      * @return A map of tags assigned to the instance. It must be in the format:
+     * 
      * <pre>
      * {@code
      * package generated_program;
@@ -214,6 +216,7 @@ public final class GetInstancesPlainArgs extends com.pulumi.resources.InvokeArgs
 
         /**
          * @param tags A map of tags assigned to the instance. It must be in the format:
+         * 
          * <pre>
          * {@code
          * package generated_program;

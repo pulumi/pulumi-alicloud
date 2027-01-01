@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetNetworkRouteTablesResult {
     /**
-     * @return The binding type of the routing table.
+     * @return (String) The binding type of the routing table.
      * 
      */
     private @Nullable String associateType;
@@ -25,45 +25,45 @@ public final class GetNetworkRouteTablesResult {
      */
     private String id;
     /**
-     * @return A list of routing table IDs.
+     * @return (List) A list of routing table IDs.
      * 
      */
     private List<String> ids;
     /**
-     * @return A list of routing table names.
+     * @return (List) A list of routing table names.
      * 
      */
     private List<String> names;
     /**
-     * @return The network ID.
+     * @return (String) The network ID.
      * 
      */
     private @Nullable String networkId;
     private @Nullable String outputFile;
     /**
-     * @return The ID of the routing table.
+     * @return (String) The ID of the routing table.
      * 
      */
     private @Nullable String routeTableId;
     /**
-     * @return The name of the routing table.
+     * @return (String) The name of the routing table.
      * 
      */
     private @Nullable String routeTableName;
     /**
-     * @return The type of the routing table.
+     * @return (String) The type of the routing table.
      * 
      */
     private @Nullable String routeTableType;
     /**
-     * @return A list of routing tables. Each element contains the following attributes:
+     * @return A list of routing tables.
      * 
      */
     private List<GetNetworkRouteTablesTable> tables;
 
     private GetNetworkRouteTablesResult() {}
     /**
-     * @return The binding type of the routing table.
+     * @return (String) The binding type of the routing table.
      * 
      */
     public Optional<String> associateType() {
@@ -77,21 +77,21 @@ public final class GetNetworkRouteTablesResult {
         return this.id;
     }
     /**
-     * @return A list of routing table IDs.
+     * @return (List) A list of routing table IDs.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return A list of routing table names.
+     * @return (List) A list of routing table names.
      * 
      */
     public List<String> names() {
         return this.names;
     }
     /**
-     * @return The network ID.
+     * @return (String) The network ID.
      * 
      */
     public Optional<String> networkId() {
@@ -101,28 +101,28 @@ public final class GetNetworkRouteTablesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The ID of the routing table.
+     * @return (String) The ID of the routing table.
      * 
      */
     public Optional<String> routeTableId() {
         return Optional.ofNullable(this.routeTableId);
     }
     /**
-     * @return The name of the routing table.
+     * @return (String) The name of the routing table.
      * 
      */
     public Optional<String> routeTableName() {
         return Optional.ofNullable(this.routeTableName);
     }
     /**
-     * @return The type of the routing table.
+     * @return (String) The type of the routing table.
      * 
      */
     public Optional<String> routeTableType() {
         return Optional.ofNullable(this.routeTableType);
     }
     /**
-     * @return A list of routing tables. Each element contains the following attributes:
+     * @return A list of routing tables.
      * 
      */
     public List<GetNetworkRouteTablesTable> tables() {

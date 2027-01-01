@@ -18,14 +18,14 @@ public final class ValueAddedServiceArgs extends com.pulumi.resources.ResourceAr
     public static final ValueAddedServiceArgs Empty = new ValueAddedServiceArgs();
 
     /**
-     * The payment type of the resource
+     * The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
      * 
      */
     @Import(name="paymentType", required=true)
     private Output<String> paymentType;
 
     /**
-     * @return The payment type of the resource
+     * @return The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
      * 
      */
     public Output<String> paymentType() {
@@ -33,7 +33,7 @@ public final class ValueAddedServiceArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * Prepaid cycle. Unit for year
+     * Prepaid cycle. Unit for year. Valid values: `0` to `3`.
      * 
      * &gt; **NOTE:** This parameter only applies during resource creation, update. If modified in isolation without other property changes, Terraform will not trigger any action.
      * 
@@ -42,7 +42,7 @@ public final class ValueAddedServiceArgs extends com.pulumi.resources.ResourceAr
     private @Nullable Output<Integer> period;
 
     /**
-     * @return Prepaid cycle. Unit for year
+     * @return Prepaid cycle. Unit for year. Valid values: `0` to `3`.
      * 
      * &gt; **NOTE:** This parameter only applies during resource creation, update. If modified in isolation without other property changes, Terraform will not trigger any action.
      * 
@@ -52,7 +52,7 @@ public final class ValueAddedServiceArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * Automatic renewal period, in years.
+     * Automatic renewal period, in years. Valid values: `0` to `3`.
      * 
      * &gt; **NOTE:**  When setting `RenewalStatus` to `AutoRenewal`, it must be set.
      * 
@@ -61,7 +61,7 @@ public final class ValueAddedServiceArgs extends com.pulumi.resources.ResourceAr
     private @Nullable Output<Integer> renewPeriod;
 
     /**
-     * @return Automatic renewal period, in years.
+     * @return Automatic renewal period, in years. Valid values: `0` to `3`.
      * 
      * &gt; **NOTE:**  When setting `RenewalStatus` to `AutoRenewal`, it must be set.
      * 
@@ -137,7 +137,7 @@ public final class ValueAddedServiceArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param paymentType The payment type of the resource
+         * @param paymentType The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
          * 
          * @return builder
          * 
@@ -148,7 +148,7 @@ public final class ValueAddedServiceArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param paymentType The payment type of the resource
+         * @param paymentType The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
          * 
          * @return builder
          * 
@@ -158,7 +158,7 @@ public final class ValueAddedServiceArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param period Prepaid cycle. Unit for year
+         * @param period Prepaid cycle. Unit for year. Valid values: `0` to `3`.
          * 
          * &gt; **NOTE:** This parameter only applies during resource creation, update. If modified in isolation without other property changes, Terraform will not trigger any action.
          * 
@@ -171,7 +171,7 @@ public final class ValueAddedServiceArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param period Prepaid cycle. Unit for year
+         * @param period Prepaid cycle. Unit for year. Valid values: `0` to `3`.
          * 
          * &gt; **NOTE:** This parameter only applies during resource creation, update. If modified in isolation without other property changes, Terraform will not trigger any action.
          * 
@@ -183,7 +183,7 @@ public final class ValueAddedServiceArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param renewPeriod Automatic renewal period, in years.
+         * @param renewPeriod Automatic renewal period, in years. Valid values: `0` to `3`.
          * 
          * &gt; **NOTE:**  When setting `RenewalStatus` to `AutoRenewal`, it must be set.
          * 
@@ -196,7 +196,7 @@ public final class ValueAddedServiceArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param renewPeriod Automatic renewal period, in years.
+         * @param renewPeriod Automatic renewal period, in years. Valid values: `0` to `3`.
          * 
          * &gt; **NOTE:**  When setting `RenewalStatus` to `AutoRenewal`, it must be set.
          * 

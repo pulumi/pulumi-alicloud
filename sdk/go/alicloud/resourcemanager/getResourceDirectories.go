@@ -13,7 +13,7 @@ import (
 
 // This data source provides the Resource Manager Resource Directories of the current Alibaba Cloud user.
 //
-// > **NOTE:**  Available in 1.86.0+.
+// > **NOTE:** Available since v1.86.0+.
 //
 // ## Example Usage
 //
@@ -57,7 +57,7 @@ type GetResourceDirectoriesArgs struct {
 
 // A collection of values returned by getResourceDirectories.
 type GetResourceDirectoriesResult struct {
-	// A list of resource directories. Each element contains the following attributes:
+	// A list of resource directories.
 	Directories []GetResourceDirectoriesDirectory `pulumi:"directories"`
 	// The provider-assigned unique ID for this managed resource.
 	Id         string  `pulumi:"id"`
@@ -94,7 +94,7 @@ func (o GetResourceDirectoriesResultOutput) ToGetResourceDirectoriesResultOutput
 	return o
 }
 
-// A list of resource directories. Each element contains the following attributes:
+// A list of resource directories.
 func (o GetResourceDirectoriesResultOutput) Directories() GetResourceDirectoriesDirectoryArrayOutput {
 	return o.ApplyT(func(v GetResourceDirectoriesResult) []GetResourceDirectoriesDirectory { return v.Directories }).(GetResourceDirectoriesDirectoryArrayOutput)
 }

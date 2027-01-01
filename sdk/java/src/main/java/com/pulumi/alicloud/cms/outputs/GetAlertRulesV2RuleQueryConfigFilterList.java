@@ -11,38 +11,38 @@ import java.util.Objects;
 @CustomType
 public final class GetAlertRulesV2RuleQueryConfigFilterList {
     /**
-     * @return APM filter dimension key.
+     * @return (String) APM filter dimension key.
      * 
      */
     private String key;
     /**
-     * @return The scheduling type.
+     * @return (String) The scheduling type.
      * 
      */
     private String type;
     /**
-     * @return Label value.
+     * @return (String, Available since 待发布) Label value.
      * 
      */
     private String value;
 
     private GetAlertRulesV2RuleQueryConfigFilterList() {}
     /**
-     * @return APM filter dimension key.
+     * @return (String) APM filter dimension key.
      * 
      */
     public String key() {
         return this.key;
     }
     /**
-     * @return The scheduling type.
+     * @return (String) The scheduling type.
      * 
      */
     public String type() {
         return this.type;
     }
     /**
-     * @return Label value.
+     * @return (String, Available since 待发布) Label value.
      * 
      */
     public String value() {

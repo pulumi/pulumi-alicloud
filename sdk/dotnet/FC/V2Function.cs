@@ -54,7 +54,7 @@ namespace Pulumi.AliCloud.FC
         public Output<double?> Cpu { get; private set; } = null!;
 
         /// <summary>
-        /// create time of function.
+        /// (String) create time of function.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -102,7 +102,7 @@ namespace Pulumi.AliCloud.FC
         public Output<ImmutableDictionary<string, string>?> EnvironmentVariables { get; private set; } = null!;
 
         /// <summary>
-        /// The Function Compute service function arn. It formats as `acs:fc:&lt;region&gt;:&lt;uid&gt;:services/&lt;serviceName&gt;.LATEST/functions/&lt;functionName&gt;`.
+        /// (String) The Function Compute service function arn. It formats as `acs:fc:&lt;region&gt;:&lt;uid&gt;:services/&lt;serviceName&gt;.LATEST/functions/&lt;functionName&gt;`.
         /// </summary>
         [Output("functionArn")]
         public Output<string> FunctionArn { get; private set; } = null!;
@@ -162,6 +162,7 @@ namespace Pulumi.AliCloud.FC
 
         /// <summary>
         /// List of layers.
+        /// 
         /// &gt; **NOTE:**  Multiple layers will be merged in the order of array subscripts from large to small, and the contents of layers with small subscripts will overwrite the files with the same name of layers with large subscripts.
         /// </summary>
         [Output("layers")]
@@ -367,6 +368,7 @@ namespace Pulumi.AliCloud.FC
 
         /// <summary>
         /// List of layers.
+        /// 
         /// &gt; **NOTE:**  Multiple layers will be merged in the order of array subscripts from large to small, and the contents of layers with small subscripts will overwrite the files with the same name of layers with large subscripts.
         /// </summary>
         public InputList<string> Layers
@@ -432,7 +434,7 @@ namespace Pulumi.AliCloud.FC
         public Input<double>? Cpu { get; set; }
 
         /// <summary>
-        /// create time of function.
+        /// (String) create time of function.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -486,7 +488,7 @@ namespace Pulumi.AliCloud.FC
         }
 
         /// <summary>
-        /// The Function Compute service function arn. It formats as `acs:fc:&lt;region&gt;:&lt;uid&gt;:services/&lt;serviceName&gt;.LATEST/functions/&lt;functionName&gt;`.
+        /// (String) The Function Compute service function arn. It formats as `acs:fc:&lt;region&gt;:&lt;uid&gt;:services/&lt;serviceName&gt;.LATEST/functions/&lt;functionName&gt;`.
         /// </summary>
         [Input("functionArn")]
         public Input<string>? FunctionArn { get; set; }
@@ -549,6 +551,7 @@ namespace Pulumi.AliCloud.FC
 
         /// <summary>
         /// List of layers.
+        /// 
         /// &gt; **NOTE:**  Multiple layers will be merged in the order of array subscripts from large to small, and the contents of layers with small subscripts will overwrite the files with the same name of layers with large subscripts.
         /// </summary>
         public InputList<string> Layers

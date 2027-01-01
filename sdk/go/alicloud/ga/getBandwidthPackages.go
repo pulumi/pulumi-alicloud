@@ -79,14 +79,14 @@ type GetBandwidthPackagesResult struct {
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Bandwidth Package names.
+	// (List) A list of Bandwidth Package names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of Ga Bandwidth Packages. Each element contains the following attributes:
+	// A list of Ga Bandwidth Packages.
 	Packages []GetBandwidthPackagesPackage `pulumi:"packages"`
-	// The status of the bandwidth plan.
+	// (String) The status of the bandwidth plan.
 	Status *string `pulumi:"status"`
-	// The type of the bandwidth packet. China station only supports return to basic.
+	// (String) The type of the bandwidth packet. China station only supports return to basic.
 	Type *string `pulumi:"type"`
 }
 
@@ -147,7 +147,7 @@ func (o GetBandwidthPackagesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetBandwidthPackagesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Bandwidth Package names.
+// (List) A list of Bandwidth Package names.
 func (o GetBandwidthPackagesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetBandwidthPackagesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -156,17 +156,17 @@ func (o GetBandwidthPackagesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetBandwidthPackagesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of Ga Bandwidth Packages. Each element contains the following attributes:
+// A list of Ga Bandwidth Packages.
 func (o GetBandwidthPackagesResultOutput) Packages() GetBandwidthPackagesPackageArrayOutput {
 	return o.ApplyT(func(v GetBandwidthPackagesResult) []GetBandwidthPackagesPackage { return v.Packages }).(GetBandwidthPackagesPackageArrayOutput)
 }
 
-// The status of the bandwidth plan.
+// (String) The status of the bandwidth plan.
 func (o GetBandwidthPackagesResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetBandwidthPackagesResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// The type of the bandwidth packet. China station only supports return to basic.
+// (String) The type of the bandwidth packet. China station only supports return to basic.
 func (o GetBandwidthPackagesResultOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetBandwidthPackagesResult) *string { return v.Type }).(pulumi.StringPtrOutput)
 }

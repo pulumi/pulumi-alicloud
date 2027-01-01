@@ -47,14 +47,14 @@ public final class DbProxyPublicArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The network type of the new database proxy connection address,This resource defaults to Public.
+     * The network type of the new database proxy connection address,This resource defaults to `Public`. Valid values: `Public`.
      * 
      */
     @Import(name="dbProxyConnectionStringNetType", required=true)
     private Output<String> dbProxyConnectionStringNetType;
 
     /**
-     * @return The network type of the new database proxy connection address,This resource defaults to Public.
+     * @return The network type of the new database proxy connection address,This resource defaults to `Public`. Valid values: `Public`.
      * 
      */
     public Output<String> dbProxyConnectionStringNetType() {
@@ -162,7 +162,7 @@ public final class DbProxyPublicArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dbProxyConnectionStringNetType The network type of the new database proxy connection address,This resource defaults to Public.
+         * @param dbProxyConnectionStringNetType The network type of the new database proxy connection address,This resource defaults to `Public`. Valid values: `Public`.
          * 
          * @return builder
          * 
@@ -173,7 +173,7 @@ public final class DbProxyPublicArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dbProxyConnectionStringNetType The network type of the new database proxy connection address,This resource defaults to Public.
+         * @param dbProxyConnectionStringNetType The network type of the new database proxy connection address,This resource defaults to `Public`. Valid values: `Public`.
          * 
          * @return builder
          * 

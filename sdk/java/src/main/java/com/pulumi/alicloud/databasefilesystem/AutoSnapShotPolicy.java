@@ -16,7 +16,7 @@ import java.util.List;
 import javax.annotation.Nullable;
 
 /**
- * &gt; **NOTE:** This resource has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS](https://help.aliyun.com/en/dbfs/).
+ * &gt; **DEPRECATED:** This resource has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS API documentation](https://next.api.alibabacloud.com/product/DBFS).
  * 
  * Provides a Dbfs Auto Snap Shot Policy resource.
  * 
@@ -76,56 +76,56 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:databasefilesystem/autoSnapShotPolicy:AutoSnapShotPolicy")
 public class AutoSnapShotPolicy extends com.pulumi.resources.CustomResource {
     /**
-     * The number of database file systems set by the automatic snapshot policy.
+     * (Int) The number of database file systems set by the automatic snapshot policy.
      * 
      */
     @Export(name="appliedDbfsNumber", refs={Integer.class}, tree="[0]")
     private Output<Integer> appliedDbfsNumber;
 
     /**
-     * @return The number of database file systems set by the automatic snapshot policy.
+     * @return (Int) The number of database file systems set by the automatic snapshot policy.
      * 
      */
     public Output<Integer> appliedDbfsNumber() {
         return this.appliedDbfsNumber;
     }
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Output<String> createTime() {
         return this.createTime;
     }
     /**
-     * Last modification time of automatic snapshot policy
+     * (String) Last modification time of automatic snapshot policy
      * 
      */
     @Export(name="lastModified", refs={String.class}, tree="[0]")
     private Output<String> lastModified;
 
     /**
-     * @return Last modification time of automatic snapshot policy
+     * @return (String) Last modification time of automatic snapshot policy
      * 
      */
     public Output<String> lastModified() {
         return this.lastModified;
     }
     /**
-     * Automatic snapshot policy ID
+     * (String) Automatic snapshot policy ID
      * 
      */
     @Export(name="policyId", refs={String.class}, tree="[0]")
     private Output<String> policyId;
 
     /**
-     * @return Automatic snapshot policy ID
+     * @return (String) Automatic snapshot policy ID
      * 
      */
     public Output<String> policyId() {
@@ -174,28 +174,28 @@ public class AutoSnapShotPolicy extends com.pulumi.resources.CustomResource {
         return this.retentionDays;
     }
     /**
-     * Automatic snapshot policy status
+     * (String) Automatic snapshot policy status
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Automatic snapshot policy status
+     * @return (String) Automatic snapshot policy status
      * 
      */
     public Output<String> status() {
         return this.status;
     }
     /**
-     * Automatic snapshot policy status details
+     * (String) Automatic snapshot policy status details
      * 
      */
     @Export(name="statusDetail", refs={String.class}, tree="[0]")
     private Output<String> statusDetail;
 
     /**
-     * @return Automatic snapshot policy status details
+     * @return (String) Automatic snapshot policy status details
      * 
      */
     public Output<String> statusDetail() {

@@ -86,11 +86,11 @@ export class Project extends pulumi.CustomResource {
      */
     declare public readonly comment: pulumi.Output<string | undefined>;
     /**
-     * Represents the creation time of the project
+     * (String) Represents the creation time of the project
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
-     * Used to implement computing resource allocation. Valid values: subQuota Nickname
+     * Used to implement computing resource allocation. Valid values: `subQuota` Nickname
      * If the calculation Quota is not specified, the default Quota resource will be consumed by jobs initiated by the project. For more information about computing resource usage, see [Computing Resource Usage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources).
      */
     declare public readonly defaultQuota: pulumi.Output<string | undefined>;
@@ -99,15 +99,18 @@ export class Project extends pulumi.CustomResource {
      */
     declare public readonly ipWhiteList: pulumi.Output<outputs.maxcompute.ProjectIpWhiteList | undefined>;
     /**
-     * Whether to logically delete. Default value: true. Value: (ture/false),
+     * Whether to logically delete. Default value: `true`. Value: (ture/false),
      *
      * > **NOTE:** -- ture: In this case, the project status will be changed to' deleting' and completely deleted after 14 days. -- false: delete immediately, that is, completely deleted and permanently irrecoverable.
      */
     declare public readonly isLogical: pulumi.Output<string | undefined>;
     /**
-     * Project owner
+     * (String) Project owner
      */
     declare public /*out*/ readonly owner: pulumi.Output<string>;
+    /**
+     * The product type of the MaxCompute project.
+     */
     declare public readonly productType: pulumi.Output<string | undefined>;
     /**
      * The name begins with a letter, containing letters, digits, and underscores (_). It can be 3 to 28 characters in length and is globally unique.
@@ -118,7 +121,7 @@ export class Project extends pulumi.CustomResource {
      */
     declare public readonly properties: pulumi.Output<outputs.maxcompute.ProjectProperties>;
     /**
-     * The region ID of the resource
+     * (String) The region ID of the resource
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
@@ -126,7 +129,7 @@ export class Project extends pulumi.CustomResource {
      */
     declare public readonly securityProperties: pulumi.Output<outputs.maxcompute.ProjectSecurityProperties>;
     /**
-     * The project status. Default value: AVAILABLE. Value: (AVAILABLE/READONLY/FROZEN/DELETING)
+     * The project status. Default value: `AVAILABLE`. Value: (AVAILABLE/READONLY/FROZEN/DELETING) Valid values: `AVAILABLE`, `READONLY`, `DELETING`, `FROZEN`.
      */
     declare public readonly status: pulumi.Output<string>;
     /**
@@ -138,7 +141,7 @@ export class Project extends pulumi.CustomResource {
      */
     declare public readonly threeTierModel: pulumi.Output<boolean>;
     /**
-     * Project type
+     * (String) Project type
      */
     declare public /*out*/ readonly type: pulumi.Output<string>;
 
@@ -202,11 +205,11 @@ export interface ProjectState {
      */
     comment?: pulumi.Input<string | undefined>;
     /**
-     * Represents the creation time of the project
+     * (String) Represents the creation time of the project
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
-     * Used to implement computing resource allocation. Valid values: subQuota Nickname
+     * Used to implement computing resource allocation. Valid values: `subQuota` Nickname
      * If the calculation Quota is not specified, the default Quota resource will be consumed by jobs initiated by the project. For more information about computing resource usage, see [Computing Resource Usage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources).
      */
     defaultQuota?: pulumi.Input<string | undefined>;
@@ -215,15 +218,18 @@ export interface ProjectState {
      */
     ipWhiteList?: pulumi.Input<inputs.maxcompute.ProjectIpWhiteList | undefined>;
     /**
-     * Whether to logically delete. Default value: true. Value: (ture/false),
+     * Whether to logically delete. Default value: `true`. Value: (ture/false),
      *
      * > **NOTE:** -- ture: In this case, the project status will be changed to' deleting' and completely deleted after 14 days. -- false: delete immediately, that is, completely deleted and permanently irrecoverable.
      */
     isLogical?: pulumi.Input<string | undefined>;
     /**
-     * Project owner
+     * (String) Project owner
      */
     owner?: pulumi.Input<string | undefined>;
+    /**
+     * The product type of the MaxCompute project.
+     */
     productType?: pulumi.Input<string | undefined>;
     /**
      * The name begins with a letter, containing letters, digits, and underscores (_). It can be 3 to 28 characters in length and is globally unique.
@@ -234,7 +240,7 @@ export interface ProjectState {
      */
     properties?: pulumi.Input<inputs.maxcompute.ProjectProperties | undefined>;
     /**
-     * The region ID of the resource
+     * (String) The region ID of the resource
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
@@ -242,7 +248,7 @@ export interface ProjectState {
      */
     securityProperties?: pulumi.Input<inputs.maxcompute.ProjectSecurityProperties | undefined>;
     /**
-     * The project status. Default value: AVAILABLE. Value: (AVAILABLE/READONLY/FROZEN/DELETING)
+     * The project status. Default value: `AVAILABLE`. Value: (AVAILABLE/READONLY/FROZEN/DELETING) Valid values: `AVAILABLE`, `READONLY`, `DELETING`, `FROZEN`.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -254,7 +260,7 @@ export interface ProjectState {
      */
     threeTierModel?: pulumi.Input<boolean | undefined>;
     /**
-     * Project type
+     * (String) Project type
      */
     type?: pulumi.Input<string | undefined>;
 }
@@ -268,7 +274,7 @@ export interface ProjectArgs {
      */
     comment?: pulumi.Input<string | undefined>;
     /**
-     * Used to implement computing resource allocation. Valid values: subQuota Nickname
+     * Used to implement computing resource allocation. Valid values: `subQuota` Nickname
      * If the calculation Quota is not specified, the default Quota resource will be consumed by jobs initiated by the project. For more information about computing resource usage, see [Computing Resource Usage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources).
      */
     defaultQuota?: pulumi.Input<string | undefined>;
@@ -277,11 +283,14 @@ export interface ProjectArgs {
      */
     ipWhiteList?: pulumi.Input<inputs.maxcompute.ProjectIpWhiteList | undefined>;
     /**
-     * Whether to logically delete. Default value: true. Value: (ture/false),
+     * Whether to logically delete. Default value: `true`. Value: (ture/false),
      *
      * > **NOTE:** -- ture: In this case, the project status will be changed to' deleting' and completely deleted after 14 days. -- false: delete immediately, that is, completely deleted and permanently irrecoverable.
      */
     isLogical?: pulumi.Input<string | undefined>;
+    /**
+     * The product type of the MaxCompute project.
+     */
     productType?: pulumi.Input<string | undefined>;
     /**
      * The name begins with a letter, containing letters, digits, and underscores (_). It can be 3 to 28 characters in length and is globally unique.
@@ -296,7 +305,7 @@ export interface ProjectArgs {
      */
     securityProperties?: pulumi.Input<inputs.maxcompute.ProjectSecurityProperties | undefined>;
     /**
-     * The project status. Default value: AVAILABLE. Value: (AVAILABLE/READONLY/FROZEN/DELETING)
+     * The project status. Default value: `AVAILABLE`. Value: (AVAILABLE/READONLY/FROZEN/DELETING) Valid values: `AVAILABLE`, `READONLY`, `DELETING`, `FROZEN`.
      */
     status?: pulumi.Input<string | undefined>;
     /**

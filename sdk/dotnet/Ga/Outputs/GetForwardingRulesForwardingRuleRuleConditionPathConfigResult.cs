@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Ga.Outputs
     public sealed class GetForwardingRulesForwardingRuleRuleConditionPathConfigResult
     {
         /// <summary>
-        /// The domain name is 3-128 characters long.
+        /// (List) The domain name is 3-128 characters long.
         /// </summary>
         public readonly ImmutableArray<string> Values;
 

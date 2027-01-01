@@ -42,6 +42,7 @@ import javax.annotation.Nullable;
  * import com.pulumi.random.IntegerArgs;
  * import com.pulumi.alicloud.oss.Bucket;
  * import com.pulumi.alicloud.oss.BucketArgs;
+ * import com.pulumi.alicloud.oss.inputs.BucketVersioningArgs;
  * import com.pulumi.alicloud.ram.Role;
  * import com.pulumi.alicloud.ram.RoleArgs;
  * import com.pulumi.alicloud.ram.Policy;
@@ -57,6 +58,7 @@ import javax.annotation.Nullable;
  * import com.pulumi.alicloud.oss.inputs.BucketReplicationEncryptionConfigurationArgs;
  * import com.pulumi.alicloud.oss.inputs.BucketReplicationSourceSelectionCriteriaArgs;
  * import com.pulumi.alicloud.oss.inputs.BucketReplicationSourceSelectionCriteriaSseKmsEncryptedObjectsArgs;
+ * import com.pulumi.alicloud.oss.inputs.BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerArgs;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -77,29 +79,35 @@ import javax.annotation.Nullable;
  * 
  *         var bucketSrc = new Bucket("bucketSrc", BucketArgs.builder()
  *             .bucket(String.format("example-src-%s", default_.get("result")))
+ *             .versioning(BucketVersioningArgs.builder()
+ *                 .status("Enabled")
+ *                 .build())
  *             .build());
  * 
  *         var bucketDest = new Bucket("bucketDest", BucketArgs.builder()
  *             .bucket(String.format("example-dest-%s", default_.get("result")))
+ *             .versioning(BucketVersioningArgs.builder()
+ *                 .status("Enabled")
+ *                 .build())
  *             .build());
  * 
  *         var role = new Role("role", RoleArgs.builder()
  *             .roleName(String.format("example-role-%s", default_.get("result")))
  *             .assumeRolePolicyDocument("""
- * }&#92;{@code t}&#92;{@code t}{{@code
- * }&#92;{@code t}&#92;{@code t  }&#92;{@code "Statement}&#92;{@code ": [
- * }&#92;{@code t}&#92;{@code t}&#92;{@code t}{{@code
- * }&#92;{@code t}&#92;{@code t}&#92;{@code t  }&#92;{@code "Action}&#92;{@code ": }&#92;{@code "sts:AssumeRole}&#92;{@code ",
- * }&#92;{@code t}&#92;{@code t}&#92;{@code t  }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code ",
- * }&#92;{@code t}&#92;{@code t}&#92;{@code t  }&#92;{@code "Principal}&#92;{@code ": }{{@code
- * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "Service}&#92;{@code ": [
- * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t  }&#92;{@code "oss.aliyuncs.com}&#92;{@code "
- * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t]
- * }&#92;{@code t}&#92;{@code t}&#92;{@code t  }}{@code
- * }&#92;{@code t}&#92;{@code t}&#92;{@code t}}{@code
- * }&#92;{@code t}&#92;{@code t  ],
- * }&#92;{@code t}&#92;{@code t  }&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
- * }&#92;{@code t}&#92;{@code t}}{@code
+ * }{{@code
+ *   }&#92;{@code "Statement}&#92;{@code ": [
+ *  }{{@code
+ *    }&#92;{@code "Action}&#92;{@code ": }&#92;{@code "sts:AssumeRole}&#92;{@code ",
+ *    }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code ",
+ *    }&#92;{@code "Principal}&#92;{@code ": }{{@code
+ *   }&#92;{@code "Service}&#92;{@code ": [
+ *     }&#92;{@code "oss.aliyuncs.com}&#92;{@code "
+ *   ]
+ *    }}{@code
+ *  }}{@code
+ *   ],
+ *   }&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
+ * }}{@code
  *             """)
  *             .description("this is a test")
  *             .force(true)
@@ -108,20 +116,20 @@ import javax.annotation.Nullable;
  *         var policy = new Policy("policy", PolicyArgs.builder()
  *             .policyName(String.format("example-policy-%s", default_.get("result")))
  *             .policyDocument("""
- * }&#92;{@code t}&#92;{@code t}{{@code
- * }&#92;{@code t}&#92;{@code t  }&#92;{@code "Statement}&#92;{@code ": [
- * }&#92;{@code t}&#92;{@code t}&#92;{@code t}{{@code
- * }&#92;{@code t}&#92;{@code t}&#92;{@code t  }&#92;{@code "Action}&#92;{@code ": [
- * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "*}&#92;{@code "
- * }&#92;{@code t}&#92;{@code t}&#92;{@code t  ],
- * }&#92;{@code t}&#92;{@code t}&#92;{@code t  }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code ",
- * }&#92;{@code t}&#92;{@code t}&#92;{@code t  }&#92;{@code "Resource}&#92;{@code ": [
- * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "*}&#92;{@code "
- * }&#92;{@code t}&#92;{@code t}&#92;{@code t  ]
- * }&#92;{@code t}&#92;{@code t}&#92;{@code t}}{@code
- * }&#92;{@code t}&#92;{@code t  ],
- * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
- * }&#92;{@code t}&#92;{@code t}}{@code
+ * }{{@code
+ *   }&#92;{@code "Statement}&#92;{@code ": [
+ *  }{{@code
+ *    }&#92;{@code "Action}&#92;{@code ": [
+ *   }&#92;{@code "*}&#92;{@code "
+ *    ],
+ *    }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code ",
+ *    }&#92;{@code "Resource}&#92;{@code ": [
+ *   }&#92;{@code "*}&#92;{@code "
+ *    ]
+ *  }}{@code
+ *   ],
+ *  }&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
+ * }}{@code
  *             """)
  *             .description("this is a policy test")
  *             .force(true)
@@ -158,6 +166,9 @@ import javax.annotation.Nullable;
  *                 .build())
  *             .sourceSelectionCriteria(BucketReplicationSourceSelectionCriteriaArgs.builder()
  *                 .sseKmsEncryptedObjects(BucketReplicationSourceSelectionCriteriaSseKmsEncryptedObjectsArgs.builder()
+ *                     .status("Enabled")
+ *                     .build())
+ *                 .incrementalDeleteMarker(BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerArgs.builder()
  *                     .status("Enabled")
  *                     .build())
  *                 .build())
@@ -238,14 +249,14 @@ public class BucketReplication extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.encryptionConfiguration);
     }
     /**
-     * Specifies whether to replicate historical data from the source bucket to the destination bucket before data replication is enabled. Can be `enabled` or `disabled`. Defaults to `enabled`.
+     * Specifies whether to replicate historical data from the source bucket to the destination bucket before data replication is enabled. Can be `enabled` or `disabled`. Defaults to `enabled`. Valid values: `enabled`, `disabled`.
      * 
      */
     @Export(name="historicalObjectReplication", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> historicalObjectReplication;
 
     /**
-     * @return Specifies whether to replicate historical data from the source bucket to the destination bucket before data replication is enabled. Can be `enabled` or `disabled`. Defaults to `enabled`.
+     * @return Specifies whether to replicate historical data from the source bucket to the destination bucket before data replication is enabled. Can be `enabled` or `disabled`. Defaults to `enabled`. Valid values: `enabled`, `disabled`.
      * 
      */
     public Output<Optional<String>> historicalObjectReplication() {
@@ -294,14 +305,14 @@ public class BucketReplication extends com.pulumi.resources.CustomResource {
         return this.rtc;
     }
     /**
-     * The ID of the data replication rule.
+     * (String) The ID of the data replication rule.
      * 
      */
     @Export(name="ruleId", refs={String.class}, tree="[0]")
     private Output<String> ruleId;
 
     /**
-     * @return The ID of the data replication rule.
+     * @return (String) The ID of the data replication rule.
      * 
      */
     public Output<String> ruleId() {
@@ -322,14 +333,14 @@ public class BucketReplication extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.sourceSelectionCriteria);
     }
     /**
-     * The status of the data replication task. Can be starting, doing and closing.
+     * (String) The status of the data replication task. Can be starting, doing and closing.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the data replication task. Can be starting, doing and closing.
+     * @return (String) The status of the data replication task. Can be starting, doing and closing.
      * 
      */
     public Output<String> status() {

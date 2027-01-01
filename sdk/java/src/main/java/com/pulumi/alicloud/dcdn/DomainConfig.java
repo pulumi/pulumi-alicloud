@@ -122,14 +122,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:dcdn/domainConfig:DomainConfig")
 public class DomainConfig extends com.pulumi.resources.CustomResource {
     /**
-     * The ID of the configuration.
+     * (String) The ID of the configuration.
      * 
      */
     @Export(name="configId", refs={String.class}, tree="[0]")
     private Output<String> configId;
 
     /**
-     * @return The ID of the configuration.
+     * @return (String) The ID of the configuration.
      * 
      */
     public Output<String> configId() {
@@ -192,14 +192,14 @@ public class DomainConfig extends com.pulumi.resources.CustomResource {
         return this.parentId;
     }
     /**
-     * The status of the Config.
+     * (String) The status of the Config.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the Config.
+     * @return (String) The status of the Config.
      * 
      */
     public Output<String> status() {

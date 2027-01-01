@@ -21,8 +21,20 @@ public final class GetTrafficMirrorFilterEgressRulesResult {
     private String id;
     private List<String> ids;
     private @Nullable String outputFile;
+    /**
+     * @return A list of Vpc Traffic Mirror Filter Egress Rules.
+     * 
+     */
     private List<GetTrafficMirrorFilterEgressRulesRule> rules;
+    /**
+     * @return (String) The status of the resource. Valid values:`Creating`, `Created`, `Modifying` and `Deleting`.
+     * 
+     */
     private @Nullable String status;
+    /**
+     * @return (String) The ID of the filter associated with the outbound rule.
+     * 
+     */
     private String trafficMirrorFilterId;
 
     private GetTrafficMirrorFilterEgressRulesResult() {}
@@ -39,12 +51,24 @@ public final class GetTrafficMirrorFilterEgressRulesResult {
     public Optional<String> outputFile() {
         return Optional.ofNullable(this.outputFile);
     }
+    /**
+     * @return A list of Vpc Traffic Mirror Filter Egress Rules.
+     * 
+     */
     public List<GetTrafficMirrorFilterEgressRulesRule> rules() {
         return this.rules;
     }
+    /**
+     * @return (String) The status of the resource. Valid values:`Creating`, `Created`, `Modifying` and `Deleting`.
+     * 
+     */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
+    /**
+     * @return (String) The ID of the filter associated with the outbound rule.
+     * 
+     */
     public String trafficMirrorFilterId() {
         return this.trafficMirrorFilterId;
     }

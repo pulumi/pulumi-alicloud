@@ -63,24 +63,14 @@ public final class ProtectionModuleArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The protection mode of the specified protection module. **NOTE:** The value of the Mode parameter varies based on the value of the `defenseType` parameter.
-     * * The `defenseType` is `waf`. `0`: block mode. `1`: warn mode.
-     * * The `defenseType` is `dld`. `0`: warn mode. `1`: block mode.
-     * * The `defenseType` is `acCc`. `0`: prevention mode. `1`: protection-emergency mode.
-     * * The `defenseType` is `antifraud`. `0`: warn mode. `1`: block mode. `2`: strict interception mode.
-     * * The `defenseType` is `normalized`. `0`: warn mode. `1`: block mode.
+     * The protection mode of the specified protection module. Supported values:
      * 
      */
     @Import(name="mode", required=true)
     private Output<Integer> mode;
 
     /**
-     * @return The protection mode of the specified protection module. **NOTE:** The value of the Mode parameter varies based on the value of the `defenseType` parameter.
-     * * The `defenseType` is `waf`. `0`: block mode. `1`: warn mode.
-     * * The `defenseType` is `dld`. `0`: warn mode. `1`: block mode.
-     * * The `defenseType` is `acCc`. `0`: prevention mode. `1`: protection-emergency mode.
-     * * The `defenseType` is `antifraud`. `0`: warn mode. `1`: block mode. `2`: strict interception mode.
-     * * The `defenseType` is `normalized`. `0`: warn mode. `1`: block mode.
+     * @return The protection mode of the specified protection module. Supported values:
      * 
      */
     public Output<Integer> mode() {
@@ -194,12 +184,7 @@ public final class ProtectionModuleArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param mode The protection mode of the specified protection module. **NOTE:** The value of the Mode parameter varies based on the value of the `defenseType` parameter.
-         * * The `defenseType` is `waf`. `0`: block mode. `1`: warn mode.
-         * * The `defenseType` is `dld`. `0`: warn mode. `1`: block mode.
-         * * The `defenseType` is `acCc`. `0`: prevention mode. `1`: protection-emergency mode.
-         * * The `defenseType` is `antifraud`. `0`: warn mode. `1`: block mode. `2`: strict interception mode.
-         * * The `defenseType` is `normalized`. `0`: warn mode. `1`: block mode.
+         * @param mode The protection mode of the specified protection module. Supported values:
          * 
          * @return builder
          * 
@@ -210,12 +195,7 @@ public final class ProtectionModuleArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param mode The protection mode of the specified protection module. **NOTE:** The value of the Mode parameter varies based on the value of the `defenseType` parameter.
-         * * The `defenseType` is `waf`. `0`: block mode. `1`: warn mode.
-         * * The `defenseType` is `dld`. `0`: warn mode. `1`: block mode.
-         * * The `defenseType` is `acCc`. `0`: prevention mode. `1`: protection-emergency mode.
-         * * The `defenseType` is `antifraud`. `0`: warn mode. `1`: block mode. `2`: strict interception mode.
-         * * The `defenseType` is `normalized`. `0`: warn mode. `1`: block mode.
+         * @param mode The protection mode of the specified protection module. Supported values:
          * 
          * @return builder
          * 

@@ -83,14 +83,14 @@ public final class BucketReplicationArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * Specifies whether to replicate historical data from the source bucket to the destination bucket before data replication is enabled. Can be `enabled` or `disabled`. Defaults to `enabled`.
+     * Specifies whether to replicate historical data from the source bucket to the destination bucket before data replication is enabled. Can be `enabled` or `disabled`. Defaults to `enabled`. Valid values: `enabled`, `disabled`.
      * 
      */
     @Import(name="historicalObjectReplication")
     private @Nullable Output<String> historicalObjectReplication;
 
     /**
-     * @return Specifies whether to replicate historical data from the source bucket to the destination bucket before data replication is enabled. Can be `enabled` or `disabled`. Defaults to `enabled`.
+     * @return Specifies whether to replicate historical data from the source bucket to the destination bucket before data replication is enabled. Can be `enabled` or `disabled`. Defaults to `enabled`. Valid values: `enabled`, `disabled`.
      * 
      */
     public Optional<Output<String>> historicalObjectReplication() {
@@ -290,7 +290,7 @@ public final class BucketReplicationArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param historicalObjectReplication Specifies whether to replicate historical data from the source bucket to the destination bucket before data replication is enabled. Can be `enabled` or `disabled`. Defaults to `enabled`.
+         * @param historicalObjectReplication Specifies whether to replicate historical data from the source bucket to the destination bucket before data replication is enabled. Can be `enabled` or `disabled`. Defaults to `enabled`. Valid values: `enabled`, `disabled`.
          * 
          * @return builder
          * 
@@ -301,7 +301,7 @@ public final class BucketReplicationArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param historicalObjectReplication Specifies whether to replicate historical data from the source bucket to the destination bucket before data replication is enabled. Can be `enabled` or `disabled`. Defaults to `enabled`.
+         * @param historicalObjectReplication Specifies whether to replicate historical data from the source bucket to the destination bucket before data replication is enabled. Can be `enabled` or `disabled`. Defaults to `enabled`. Valid values: `enabled`, `disabled`.
          * 
          * @return builder
          * 

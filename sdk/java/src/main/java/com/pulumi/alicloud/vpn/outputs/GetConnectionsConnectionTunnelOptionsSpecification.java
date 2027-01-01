@@ -20,24 +20,32 @@ public final class GetConnectionsConnectionTunnelOptionsSpecification {
      */
     private String customerGatewayId;
     /**
-     * @return Wether enable Dpd detection.
+     * @return (Bool) Wether enable Dpd detection.
      * 
      */
     private Boolean enableDpd;
     /**
-     * @return enable nat traversal.
+     * @return (Bool) enable nat traversal.
      * 
      */
     private Boolean enableNatTraversal;
+    /**
+     * @return (String) The internet IP of the tunnel.
+     * 
+     */
     private String internetIp;
     /**
-     * @return The role of Tunnel.
+     * @return (String) The role of Tunnel.
      * 
      */
     private String role;
+    /**
+     * @return (String) The state of the tunnel.
+     * 
+     */
     private String state;
     /**
-     * @return The negotiation status of the BGP routing protocol. Valid values: `success`, `false`.
+     * @return (String) The status of the tunnel.
      * 
      */
     private String status;
@@ -46,6 +54,10 @@ public final class GetConnectionsConnectionTunnelOptionsSpecification {
      * 
      */
     private GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfig tunnelBgpConfig;
+    /**
+     * @return (String) The ID of the tunnel.
+     * 
+     */
     private String tunnelId;
     /**
      * @return The configuration of Phase 1 negotiations in Tunnel.
@@ -57,6 +69,10 @@ public final class GetConnectionsConnectionTunnelOptionsSpecification {
      * 
      */
     private GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfig tunnelIpsecConfig;
+    /**
+     * @return (String) The zone of the tunnel.
+     * 
+     */
     private String zoneNo;
 
     private GetConnectionsConnectionTunnelOptionsSpecification() {}
@@ -68,34 +84,42 @@ public final class GetConnectionsConnectionTunnelOptionsSpecification {
         return this.customerGatewayId;
     }
     /**
-     * @return Wether enable Dpd detection.
+     * @return (Bool) Wether enable Dpd detection.
      * 
      */
     public Boolean enableDpd() {
         return this.enableDpd;
     }
     /**
-     * @return enable nat traversal.
+     * @return (Bool) enable nat traversal.
      * 
      */
     public Boolean enableNatTraversal() {
         return this.enableNatTraversal;
     }
+    /**
+     * @return (String) The internet IP of the tunnel.
+     * 
+     */
     public String internetIp() {
         return this.internetIp;
     }
     /**
-     * @return The role of Tunnel.
+     * @return (String) The role of Tunnel.
      * 
      */
     public String role() {
         return this.role;
     }
+    /**
+     * @return (String) The state of the tunnel.
+     * 
+     */
     public String state() {
         return this.state;
     }
     /**
-     * @return The negotiation status of the BGP routing protocol. Valid values: `success`, `false`.
+     * @return (String) The status of the tunnel.
      * 
      */
     public String status() {
@@ -108,6 +132,10 @@ public final class GetConnectionsConnectionTunnelOptionsSpecification {
     public GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfig tunnelBgpConfig() {
         return this.tunnelBgpConfig;
     }
+    /**
+     * @return (String) The ID of the tunnel.
+     * 
+     */
     public String tunnelId() {
         return this.tunnelId;
     }
@@ -125,6 +153,10 @@ public final class GetConnectionsConnectionTunnelOptionsSpecification {
     public GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfig tunnelIpsecConfig() {
         return this.tunnelIpsecConfig;
     }
+    /**
+     * @return (String) The zone of the tunnel.
+     * 
+     */
     public String zoneNo() {
         return this.zoneNo;
     }

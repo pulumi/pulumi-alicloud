@@ -62,16 +62,16 @@ export interface GetVpcEndpointZonesResult {
      */
     readonly id: string;
     /**
-     * A list of Vpc Endpoint Zone IDs.
+     * (List) A list of Vpc Endpoint Zone IDs.
      */
     readonly ids: string[];
     readonly outputFile?: string;
     /**
-     * The Status of Vpc Endpoint Zone..
+     * (String) The Status of Vpc Endpoint Zone..
      */
     readonly status?: string;
     /**
-     * A list of Privatelink Vpc Endpoint Zones. Each element contains the following attributes:
+     * A list of Privatelink Vpc Endpoint Zones.
      */
     readonly zones: outputs.privatelink.GetVpcEndpointZonesZone[];
 }

@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Eci.Outputs
     public sealed class GetVirtualNodesNodeResult
     {
         /// <summary>
-        /// The Number of CPU.
+        /// (Int) The Number of CPU.
         /// </summary>
         public readonly int Cpu;
         /// <summary>
-        /// The creation time of the virtual node.
+        /// (String) The creation time of the virtual node.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The ENI instance ID.
+        /// (String) The ENI instance ID.
         /// </summary>
         public readonly string EniInstanceId;
         /// <summary>
@@ -30,35 +30,35 @@ namespace Pulumi.AliCloud.Eci.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetVirtualNodesNodeEventResult> Events;
         /// <summary>
-        /// The ID of the Virtual Node.
+        /// (String) The ID of the Virtual Node.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The IP address of a public network.
+        /// (String) The IP address of a public network.
         /// </summary>
         public readonly string InternetIp;
         /// <summary>
-        /// The private IP address of the RDS instance.
+        /// (String) The private IP address of the RDS instance.
         /// </summary>
         public readonly string IntranetIp;
         /// <summary>
-        /// The memory size.
+        /// (Int) The memory size.
         /// </summary>
         public readonly int Memory;
         /// <summary>
-        /// The ram role.
+        /// (String) The ram role.
         /// </summary>
         public readonly string RamRoleName;
         /// <summary>
-        /// The resource group ID.
+        /// The resource group ID. If when you create a GPU does not specify a resource group instance will automatically add the account's default resource group.
         /// </summary>
         public readonly string ResourceGroupId;
         /// <summary>
-        /// The security group ID.
+        /// VNode itself and by VNode created (ECI) the security group used by.
         /// </summary>
         public readonly string SecurityGroupId;
         /// <summary>
-        /// The Status of the virtual node.
+        /// The Status of the virtual node. Valid values: `Cleaned`, `Failed`, `Pending`, `Ready`.
         /// </summary>
         public readonly string Status;
         /// <summary>
@@ -66,20 +66,23 @@ namespace Pulumi.AliCloud.Eci.Outputs
         /// </summary>
         public readonly ImmutableDictionary<string, string> Tags;
         /// <summary>
-        /// Of the virtual node number.
+        /// (String) Of the virtual node number.
         /// </summary>
         public readonly string VirtualNodeId;
         /// <summary>
         /// The name of the virtual node.
         /// </summary>
         public readonly string VirtualNodeName;
+        /// <summary>
+        /// (String) The ID of the VPC.
+        /// </summary>
         public readonly string VpcId;
         /// <summary>
-        /// The vswitch id.
+        /// The ID of the vSwitch.
         /// </summary>
         public readonly string VswitchId;
         /// <summary>
-        /// The Zone.
+        /// (String) The Zone.
         /// </summary>
         public readonly string ZoneId;
 

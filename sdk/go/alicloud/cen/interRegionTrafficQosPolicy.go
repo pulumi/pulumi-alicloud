@@ -102,7 +102,7 @@ type InterRegionTrafficQosPolicy struct {
 	InterRegionTrafficQosPolicyDescription pulumi.StringPtrOutput `pulumi:"interRegionTrafficQosPolicyDescription"`
 	// The name of the traffic scheduling policy.
 	InterRegionTrafficQosPolicyName pulumi.StringPtrOutput `pulumi:"interRegionTrafficQosPolicyName"`
-	// The status of the traffic scheduling policy.
+	// (String) The status of the traffic scheduling policy.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// Peer Attachment ID.
 	TransitRouterAttachmentId pulumi.StringOutput `pulumi:"transitRouterAttachmentId"`
@@ -152,7 +152,7 @@ type interRegionTrafficQosPolicyState struct {
 	InterRegionTrafficQosPolicyDescription *string `pulumi:"interRegionTrafficQosPolicyDescription"`
 	// The name of the traffic scheduling policy.
 	InterRegionTrafficQosPolicyName *string `pulumi:"interRegionTrafficQosPolicyName"`
-	// The status of the traffic scheduling policy.
+	// (String) The status of the traffic scheduling policy.
 	Status *string `pulumi:"status"`
 	// Peer Attachment ID.
 	TransitRouterAttachmentId *string `pulumi:"transitRouterAttachmentId"`
@@ -167,7 +167,7 @@ type InterRegionTrafficQosPolicyState struct {
 	InterRegionTrafficQosPolicyDescription pulumi.StringPtrInput
 	// The name of the traffic scheduling policy.
 	InterRegionTrafficQosPolicyName pulumi.StringPtrInput
-	// The status of the traffic scheduling policy.
+	// (String) The status of the traffic scheduling policy.
 	Status pulumi.StringPtrInput
 	// Peer Attachment ID.
 	TransitRouterAttachmentId pulumi.StringPtrInput
@@ -316,7 +316,7 @@ func (o InterRegionTrafficQosPolicyOutput) InterRegionTrafficQosPolicyName() pul
 	return o.ApplyT(func(v *InterRegionTrafficQosPolicy) pulumi.StringPtrOutput { return v.InterRegionTrafficQosPolicyName }).(pulumi.StringPtrOutput)
 }
 
-// The status of the traffic scheduling policy.
+// (String) The status of the traffic scheduling policy.
 func (o InterRegionTrafficQosPolicyOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *InterRegionTrafficQosPolicy) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

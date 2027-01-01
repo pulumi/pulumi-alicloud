@@ -13,13 +13,13 @@ namespace Pulumi.AliCloud.Apig.Inputs
     public sealed class ServicePortGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Port name.
+        /// (String) Port name.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// Port number.
+        /// (Int) Port number.
         /// </summary>
         [Input("port")]
         public Input<int>? Port { get; set; }

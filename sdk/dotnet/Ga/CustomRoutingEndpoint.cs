@@ -120,13 +120,13 @@ namespace Pulumi.AliCloud.Ga
     public partial class CustomRoutingEndpoint : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The ID of the GA instance with which the endpoint is associated.
+        /// (String) The ID of the GA instance with which the endpoint is associated.
         /// </summary>
         [Output("acceleratorId")]
         public Output<string> AcceleratorId { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the Custom Routing Endpoint.
+        /// (String) The ID of the Custom Routing Endpoint.
         /// </summary>
         [Output("customRoutingEndpointId")]
         public Output<string> CustomRoutingEndpointId { get; private set; } = null!;
@@ -144,13 +144,13 @@ namespace Pulumi.AliCloud.Ga
         public Output<string> EndpointGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the listener with which the endpoint is associated.
+        /// (String) The ID of the listener with which the endpoint is associated.
         /// </summary>
         [Output("listenerId")]
         public Output<string> ListenerId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the Custom Routing Endpoint.
+        /// (String) The status of the Custom Routing Endpoint.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -252,13 +252,13 @@ namespace Pulumi.AliCloud.Ga
     public sealed class CustomRoutingEndpointState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ID of the GA instance with which the endpoint is associated.
+        /// (String) The ID of the GA instance with which the endpoint is associated.
         /// </summary>
         [Input("acceleratorId")]
         public Input<string>? AcceleratorId { get; set; }
 
         /// <summary>
-        /// The ID of the Custom Routing Endpoint.
+        /// (String) The ID of the Custom Routing Endpoint.
         /// </summary>
         [Input("customRoutingEndpointId")]
         public Input<string>? CustomRoutingEndpointId { get; set; }
@@ -276,13 +276,13 @@ namespace Pulumi.AliCloud.Ga
         public Input<string>? EndpointGroupId { get; set; }
 
         /// <summary>
-        /// The ID of the listener with which the endpoint is associated.
+        /// (String) The ID of the listener with which the endpoint is associated.
         /// </summary>
         [Input("listenerId")]
         public Input<string>? ListenerId { get; set; }
 
         /// <summary>
-        /// The status of the Custom Routing Endpoint.
+        /// (String) The status of the Custom Routing Endpoint.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

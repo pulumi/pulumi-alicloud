@@ -77,13 +77,13 @@ type GetListenersResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id  string   `pulumi:"id"`
 	Ids []string `pulumi:"ids"`
-	// A list of Ga Listeners. Each element contains the following attributes:
+	// A list of Ga Listeners.
 	Listeners []GetListenersListener `pulumi:"listeners"`
 	NameRegex *string                `pulumi:"nameRegex"`
-	// A list of Listener names.
+	// (List) A list of Listener names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The status of the listener.
+	// (String) The status of the listener.
 	Status *string `pulumi:"status"`
 }
 
@@ -138,7 +138,7 @@ func (o GetListenersResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetListenersResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// A list of Ga Listeners. Each element contains the following attributes:
+// A list of Ga Listeners.
 func (o GetListenersResultOutput) Listeners() GetListenersListenerArrayOutput {
 	return o.ApplyT(func(v GetListenersResult) []GetListenersListener { return v.Listeners }).(GetListenersListenerArrayOutput)
 }
@@ -147,7 +147,7 @@ func (o GetListenersResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetListenersResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Listener names.
+// (List) A list of Listener names.
 func (o GetListenersResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetListenersResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -156,7 +156,7 @@ func (o GetListenersResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetListenersResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The status of the listener.
+// (String) The status of the listener.
 func (o GetListenersResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetListenersResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

@@ -13,7 +13,7 @@ import (
 
 // This data source provides the Alidns Gtm Instances of the current Alibaba Cloud user.
 //
-// > **NOTE:** Available in v1.151.0+.
+// > **NOTE:** Available since v1.151.0+.
 //
 // ## Example Usage
 //
@@ -64,12 +64,15 @@ type GetGtmInstancesArgs struct {
 // A collection of values returned by getGtmInstances.
 type GetGtmInstancesResult struct {
 	// The provider-assigned unique ID for this managed resource.
-	Id              string                    `pulumi:"id"`
-	Ids             []string                  `pulumi:"ids"`
-	Instances       []GetGtmInstancesInstance `pulumi:"instances"`
-	Lang            *string                   `pulumi:"lang"`
-	OutputFile      string                    `pulumi:"outputFile"`
-	ResourceGroupId *string                   `pulumi:"resourceGroupId"`
+	Id  string   `pulumi:"id"`
+	Ids []string `pulumi:"ids"`
+	// A list of Alidns Gtm Instances.
+	Instances []GetGtmInstancesInstance `pulumi:"instances"`
+	Lang      *string                   `pulumi:"lang"`
+	// (String) File name where to save data source results (after running `pulumi preview`).
+	OutputFile string `pulumi:"outputFile"`
+	// (String) The ID of the resource group.
+	ResourceGroupId *string `pulumi:"resourceGroupId"`
 }
 
 func GetGtmInstancesOutput(ctx *pulumi.Context, args GetGtmInstancesOutputArgs, opts ...pulumi.InvokeOption) GetGtmInstancesResultOutput {
@@ -115,6 +118,7 @@ func (o GetGtmInstancesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetGtmInstancesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
+// A list of Alidns Gtm Instances.
 func (o GetGtmInstancesResultOutput) Instances() GetGtmInstancesInstanceArrayOutput {
 	return o.ApplyT(func(v GetGtmInstancesResult) []GetGtmInstancesInstance { return v.Instances }).(GetGtmInstancesInstanceArrayOutput)
 }
@@ -123,10 +127,12 @@ func (o GetGtmInstancesResultOutput) Lang() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetGtmInstancesResult) *string { return v.Lang }).(pulumi.StringPtrOutput)
 }
 
+// (String) File name where to save data source results (after running `pulumi preview`).
 func (o GetGtmInstancesResultOutput) OutputFile() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGtmInstancesResult) string { return v.OutputFile }).(pulumi.StringOutput)
 }
 
+// (String) The ID of the resource group.
 func (o GetGtmInstancesResultOutput) ResourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetGtmInstancesResult) *string { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }

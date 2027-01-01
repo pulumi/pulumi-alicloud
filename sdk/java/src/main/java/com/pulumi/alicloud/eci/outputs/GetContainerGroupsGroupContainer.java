@@ -18,17 +18,17 @@ import java.util.Objects;
 @CustomType
 public final class GetContainerGroupsGroupContainer {
     /**
-     * @return The arguments passed to the commands. Maximum: `10`.
+     * @return (List) The arguments passed to the commands.
      * 
      */
     private List<String> args;
     /**
-     * @return The commands run by the container. You can define a maximum of 20 commands. Minimum length per string: 256 characters.
+     * @return (List) The commands run by the container.
      * 
      */
     private List<String> commands;
     /**
-     * @return The amount of CPU resources allocated to the container.
+     * @return (Float) The amount of CPU resources allocated to the container.
      * 
      */
     private Double cpu;
@@ -38,42 +38,42 @@ public final class GetContainerGroupsGroupContainer {
      */
     private List<GetContainerGroupsGroupContainerEnvironmentVar> environmentVars;
     /**
-     * @return The amount of GPU resources allocated to the container.
+     * @return (Int) The amount of GPU resources allocated to the container.
      * 
      */
     private Integer gpu;
     /**
-     * @return The image of the container.
+     * @return (String) The image of the container.
      * 
      */
     private String image;
     /**
-     * @return The policy for pulling an image.
+     * @return (String) The policy for pulling an image.
      * 
      */
     private String imagePullPolicy;
     /**
-     * @return The amount of memory resources allocated to the container.
+     * @return (Float) The amount of memory resources allocated to the container.
      * 
      */
     private Double memory;
     /**
-     * @return The name of the container.
+     * @return (String) The name of the volume.
      * 
      */
     private String name;
     /**
-     * @return The list of exposed ports and protocols. Maximum: 100.
+     * @return The exposed ports and protocols. Maximum: `100`.
      * 
      */
     private List<GetContainerGroupsGroupContainerPort> ports;
     /**
-     * @return Indicates whether the container is ready.
+     * @return (Bool) Indicates whether the container is ready.
      * 
      */
     private Boolean ready;
     /**
-     * @return The number of times that the container has restarted.
+     * @return (Int) The number of times that the container has restarted.
      * 
      */
     private Integer restartCount;
@@ -83,28 +83,28 @@ public final class GetContainerGroupsGroupContainer {
      */
     private List<GetContainerGroupsGroupContainerVolumeMount> volumeMounts;
     /**
-     * @return The working directory of the container.
+     * @return (String) The working directory of the container.
      * 
      */
     private String workingDir;
 
     private GetContainerGroupsGroupContainer() {}
     /**
-     * @return The arguments passed to the commands. Maximum: `10`.
+     * @return (List) The arguments passed to the commands.
      * 
      */
     public List<String> args() {
         return this.args;
     }
     /**
-     * @return The commands run by the container. You can define a maximum of 20 commands. Minimum length per string: 256 characters.
+     * @return (List) The commands run by the container.
      * 
      */
     public List<String> commands() {
         return this.commands;
     }
     /**
-     * @return The amount of CPU resources allocated to the container.
+     * @return (Float) The amount of CPU resources allocated to the container.
      * 
      */
     public Double cpu() {
@@ -118,56 +118,56 @@ public final class GetContainerGroupsGroupContainer {
         return this.environmentVars;
     }
     /**
-     * @return The amount of GPU resources allocated to the container.
+     * @return (Int) The amount of GPU resources allocated to the container.
      * 
      */
     public Integer gpu() {
         return this.gpu;
     }
     /**
-     * @return The image of the container.
+     * @return (String) The image of the container.
      * 
      */
     public String image() {
         return this.image;
     }
     /**
-     * @return The policy for pulling an image.
+     * @return (String) The policy for pulling an image.
      * 
      */
     public String imagePullPolicy() {
         return this.imagePullPolicy;
     }
     /**
-     * @return The amount of memory resources allocated to the container.
+     * @return (Float) The amount of memory resources allocated to the container.
      * 
      */
     public Double memory() {
         return this.memory;
     }
     /**
-     * @return The name of the container.
+     * @return (String) The name of the volume.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return The list of exposed ports and protocols. Maximum: 100.
+     * @return The exposed ports and protocols. Maximum: `100`.
      * 
      */
     public List<GetContainerGroupsGroupContainerPort> ports() {
         return this.ports;
     }
     /**
-     * @return Indicates whether the container is ready.
+     * @return (Bool) Indicates whether the container is ready.
      * 
      */
     public Boolean ready() {
         return this.ready;
     }
     /**
-     * @return The number of times that the container has restarted.
+     * @return (Int) The number of times that the container has restarted.
      * 
      */
     public Integer restartCount() {
@@ -181,7 +181,7 @@ public final class GetContainerGroupsGroupContainer {
         return this.volumeMounts;
     }
     /**
-     * @return The working directory of the container.
+     * @return (String) The working directory of the container.
      * 
      */
     public String workingDir() {

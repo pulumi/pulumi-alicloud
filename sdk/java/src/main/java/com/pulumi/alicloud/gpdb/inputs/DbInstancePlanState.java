@@ -93,14 +93,14 @@ public final class DbInstancePlanState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The ID of the plan.
+     * (String) The ID of the plan.
      * 
      */
     @Import(name="planId")
     private @Nullable Output<String> planId;
 
     /**
-     * @return The ID of the plan.
+     * @return (String) The ID of the plan.
      * 
      */
     public Optional<Output<String>> planId() {
@@ -138,14 +138,14 @@ public final class DbInstancePlanState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The type of the Plan. Valid values: `PauseResume`, `Resize`.
+     * The type of the Plan. Valid values: `ModifySpec`, `PauseResume`, `Resize`.
      * 
      */
     @Import(name="planType")
     private @Nullable Output<String> planType;
 
     /**
-     * @return The type of the Plan. Valid values: `PauseResume`, `Resize`.
+     * @return The type of the Plan. Valid values: `ModifySpec`, `PauseResume`, `Resize`.
      * 
      */
     public Optional<Output<String>> planType() {
@@ -316,7 +316,7 @@ public final class DbInstancePlanState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param planId The ID of the plan.
+         * @param planId (String) The ID of the plan.
          * 
          * @return builder
          * 
@@ -327,7 +327,7 @@ public final class DbInstancePlanState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param planId The ID of the plan.
+         * @param planId (String) The ID of the plan.
          * 
          * @return builder
          * 
@@ -379,7 +379,7 @@ public final class DbInstancePlanState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param planType The type of the Plan. Valid values: `PauseResume`, `Resize`.
+         * @param planType The type of the Plan. Valid values: `ModifySpec`, `PauseResume`, `Resize`.
          * 
          * @return builder
          * 
@@ -390,7 +390,7 @@ public final class DbInstancePlanState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param planType The type of the Plan. Valid values: `PauseResume`, `Resize`.
+         * @param planType The type of the Plan. Valid values: `ModifySpec`, `PauseResume`, `Resize`.
          * 
          * @return builder
          * 

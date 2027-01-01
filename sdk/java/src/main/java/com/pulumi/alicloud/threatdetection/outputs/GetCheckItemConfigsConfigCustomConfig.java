@@ -11,62 +11,62 @@ import java.util.Objects;
 @CustomType
 public final class GetCheckItemConfigsConfigCustomConfig {
     /**
-     * @return The default value of the custom configuration item. The value is a string.
+     * @return (String) The default value of the custom configuration item. The value is a string.
      * 
      */
     private String defaultValue;
     /**
-     * @return The name of the custom configuration item, which is unique in a check item.
+     * @return (String) The name of the custom configuration item, which is unique in a check item.
      * 
      */
     private String name;
     /**
-     * @return The display name of the custom configuration item for internationalization.
+     * @return (String) The display name of the custom configuration item for internationalization.
      * 
      */
     private String showName;
     /**
-     * @return The type of the custom configuration item. The value is a JSON string.
+     * @return (String) The type of the custom configuration item. The value is a JSON string.
      * 
      */
     private String typeDefine;
     /**
-     * @return The content of the description for the check item when the Type parameter is text.
+     * @return (String) The content of the description for the check item when the Type parameter is text.
      * 
      */
     private String value;
 
     private GetCheckItemConfigsConfigCustomConfig() {}
     /**
-     * @return The default value of the custom configuration item. The value is a string.
+     * @return (String) The default value of the custom configuration item. The value is a string.
      * 
      */
     public String defaultValue() {
         return this.defaultValue;
     }
     /**
-     * @return The name of the custom configuration item, which is unique in a check item.
+     * @return (String) The name of the custom configuration item, which is unique in a check item.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return The display name of the custom configuration item for internationalization.
+     * @return (String) The display name of the custom configuration item for internationalization.
      * 
      */
     public String showName() {
         return this.showName;
     }
     /**
-     * @return The type of the custom configuration item. The value is a JSON string.
+     * @return (String) The type of the custom configuration item. The value is a JSON string.
      * 
      */
     public String typeDefine() {
         return this.typeDefine;
     }
     /**
-     * @return The content of the description for the check item when the Type parameter is text.
+     * @return (String) The content of the description for the check item when the Type parameter is text.
      * 
      */
     public String value() {

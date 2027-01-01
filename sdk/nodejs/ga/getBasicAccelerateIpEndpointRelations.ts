@@ -63,7 +63,7 @@ export interface GetBasicAccelerateIpEndpointRelationsArgs {
      */
     outputFile?: string;
     /**
-     * The status of the Global Accelerator Basic Accelerate Ip Endpoint Relation. Valid Value: `active`.
+     * The status of the Global Accelerator Basic Accelerate Ip Endpoint Relation. Valid Value: `active`. Valid values: `active`.
      */
     status?: string;
 }
@@ -73,15 +73,15 @@ export interface GetBasicAccelerateIpEndpointRelationsArgs {
  */
 export interface GetBasicAccelerateIpEndpointRelationsResult {
     /**
-     * The ID of the Basic Accelerate IP.
+     * (String) The ID of the Basic Accelerate IP.
      */
     readonly accelerateIpId?: string;
     /**
-     * The ID of the Global Accelerator Basic Accelerator instance.
+     * (String) The ID of the Global Accelerator Basic Accelerator instance.
      */
     readonly acceleratorId: string;
     /**
-     * The ID of the Basic Endpoint.
+     * (String) The ID of the Basic Endpoint.
      */
     readonly endpointId?: string;
     /**
@@ -91,11 +91,11 @@ export interface GetBasicAccelerateIpEndpointRelationsResult {
     readonly ids: string[];
     readonly outputFile?: string;
     /**
-     * A list of Global Accelerator Basic Accelerate Ip Endpoint Relations. Each element contains the following attributes:
+     * A list of Global Accelerator Basic Accelerate Ip Endpoint Relations.
      */
     readonly relations: outputs.ga.GetBasicAccelerateIpEndpointRelationsRelation[];
     /**
-     * The status of the Basic Accelerate Ip Endpoint Relation.
+     * (String) The status of the Basic Accelerate Ip Endpoint Relation.
      */
     readonly status?: string;
 }
@@ -156,7 +156,7 @@ export interface GetBasicAccelerateIpEndpointRelationsOutputArgs {
      */
     outputFile?: pulumi.Input<string | undefined>;
     /**
-     * The status of the Global Accelerator Basic Accelerate Ip Endpoint Relation. Valid Value: `active`.
+     * The status of the Global Accelerator Basic Accelerate Ip Endpoint Relation. Valid Value: `active`. Valid values: `active`.
      */
     status?: pulumi.Input<string | undefined>;
 }

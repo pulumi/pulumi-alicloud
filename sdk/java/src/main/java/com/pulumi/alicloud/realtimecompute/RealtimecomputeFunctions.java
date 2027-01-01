@@ -4,15 +4,24 @@
 package com.pulumi.alicloud.realtimecompute;
 
 import com.pulumi.alicloud.Utilities;
+import com.pulumi.alicloud.realtimecompute.inputs.GetCustomRolesArgs;
+import com.pulumi.alicloud.realtimecompute.inputs.GetCustomRolesPlainArgs;
 import com.pulumi.alicloud.realtimecompute.inputs.GetMembersArgs;
 import com.pulumi.alicloud.realtimecompute.inputs.GetMembersPlainArgs;
+import com.pulumi.alicloud.realtimecompute.inputs.GetPoliciesArgs;
+import com.pulumi.alicloud.realtimecompute.inputs.GetPoliciesPlainArgs;
 import com.pulumi.alicloud.realtimecompute.inputs.GetSqlFilesArgs;
 import com.pulumi.alicloud.realtimecompute.inputs.GetSqlFilesPlainArgs;
 import com.pulumi.alicloud.realtimecompute.inputs.GetVariablesArgs;
 import com.pulumi.alicloud.realtimecompute.inputs.GetVariablesPlainArgs;
+import com.pulumi.alicloud.realtimecompute.inputs.GetVvpNamespacesArgs;
+import com.pulumi.alicloud.realtimecompute.inputs.GetVvpNamespacesPlainArgs;
+import com.pulumi.alicloud.realtimecompute.outputs.GetCustomRolesResult;
 import com.pulumi.alicloud.realtimecompute.outputs.GetMembersResult;
+import com.pulumi.alicloud.realtimecompute.outputs.GetPoliciesResult;
 import com.pulumi.alicloud.realtimecompute.outputs.GetSqlFilesResult;
 import com.pulumi.alicloud.realtimecompute.outputs.GetVariablesResult;
+import com.pulumi.alicloud.realtimecompute.outputs.GetVvpNamespacesResult;
 import com.pulumi.core.Output;
 import com.pulumi.core.TypeShape;
 import com.pulumi.deployment.Deployment;
@@ -21,6 +30,446 @@ import com.pulumi.deployment.InvokeOutputOptions;
 import java.util.concurrent.CompletableFuture;
 
 public final class RealtimecomputeFunctions {
+    /**
+     * The `alicloud.realtimecompute.getCustomRoles` data source provides a collection of custom roles of one Realtime Compute namespace. You can narrow the result by a regular expression on the provider side.
+     * 
+     * For information about the API and its fields, see [ListCustomRoles](https://next.api.alibabacloud.com/document/ververica/2022-07-18/ListCustomRoles).
+     * 
+     * &gt; **NOTE:** Available since v2.7.0.
+     * 
+     * &gt; **NOTE:** `ListCustomRoles` returns the roles of one namespace without policy details and without pagination. Use `alicloud.realtimecompute.CustomRole` when the effective policies of a role are needed.
+     * 
+     * &gt; **NOTE:** The collection may also contain roles predefined by Realtime Compute. Check `preDefined` in the result to tell them apart from your custom roles.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.realtimecompute.RealtimecomputeFunctions;
+     * import com.pulumi.alicloud.realtimecompute.inputs.GetCustomRolesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var vvpWorkspaceId = config.requireObject("vvpWorkspaceId", com.pulumi.core.TypeShape.map(String.class, Object.class));
+     *         final var vvpNamespace = config.requireObject("vvpNamespace", com.pulumi.core.TypeShape.map(String.class, Object.class));
+     *         final var default = RealtimecomputeFunctions.getCustomRoles(GetCustomRolesArgs.builder()
+     *             .workspace(vvpWorkspaceId)
+     *             .namespace(vvpNamespace)
+     *             .build());
+     * 
+     *         ctx.export("customRoleNames", default_.names());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Filter the collection by a role-name prefix, for example `^terraform-`. The filter is applied on the provider side and is a naming convention, not a query for Terraform management ownership:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.realtimecompute.RealtimecomputeFunctions;
+     * import com.pulumi.alicloud.realtimecompute.inputs.GetCustomRolesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var managed = RealtimecomputeFunctions.getCustomRoles(GetCustomRolesArgs.builder()
+     *             .workspace(vvpWorkspaceId)
+     *             .namespace(vvpNamespace)
+     *             .nameRegex("^terraform-")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetCustomRolesResult> getCustomRoles(GetCustomRolesArgs args) {
+        return getCustomRoles(args, InvokeOptions.Empty);
+    }
+    /**
+     * The `alicloud.realtimecompute.getCustomRoles` data source provides a collection of custom roles of one Realtime Compute namespace. You can narrow the result by a regular expression on the provider side.
+     * 
+     * For information about the API and its fields, see [ListCustomRoles](https://next.api.alibabacloud.com/document/ververica/2022-07-18/ListCustomRoles).
+     * 
+     * &gt; **NOTE:** Available since v2.7.0.
+     * 
+     * &gt; **NOTE:** `ListCustomRoles` returns the roles of one namespace without policy details and without pagination. Use `alicloud.realtimecompute.CustomRole` when the effective policies of a role are needed.
+     * 
+     * &gt; **NOTE:** The collection may also contain roles predefined by Realtime Compute. Check `preDefined` in the result to tell them apart from your custom roles.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.realtimecompute.RealtimecomputeFunctions;
+     * import com.pulumi.alicloud.realtimecompute.inputs.GetCustomRolesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var vvpWorkspaceId = config.requireObject("vvpWorkspaceId", com.pulumi.core.TypeShape.map(String.class, Object.class));
+     *         final var vvpNamespace = config.requireObject("vvpNamespace", com.pulumi.core.TypeShape.map(String.class, Object.class));
+     *         final var default = RealtimecomputeFunctions.getCustomRoles(GetCustomRolesArgs.builder()
+     *             .workspace(vvpWorkspaceId)
+     *             .namespace(vvpNamespace)
+     *             .build());
+     * 
+     *         ctx.export("customRoleNames", default_.names());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Filter the collection by a role-name prefix, for example `^terraform-`. The filter is applied on the provider side and is a naming convention, not a query for Terraform management ownership:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.realtimecompute.RealtimecomputeFunctions;
+     * import com.pulumi.alicloud.realtimecompute.inputs.GetCustomRolesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var managed = RealtimecomputeFunctions.getCustomRoles(GetCustomRolesArgs.builder()
+     *             .workspace(vvpWorkspaceId)
+     *             .namespace(vvpNamespace)
+     *             .nameRegex("^terraform-")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetCustomRolesResult> getCustomRolesPlain(GetCustomRolesPlainArgs args) {
+        return getCustomRolesPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * The `alicloud.realtimecompute.getCustomRoles` data source provides a collection of custom roles of one Realtime Compute namespace. You can narrow the result by a regular expression on the provider side.
+     * 
+     * For information about the API and its fields, see [ListCustomRoles](https://next.api.alibabacloud.com/document/ververica/2022-07-18/ListCustomRoles).
+     * 
+     * &gt; **NOTE:** Available since v2.7.0.
+     * 
+     * &gt; **NOTE:** `ListCustomRoles` returns the roles of one namespace without policy details and without pagination. Use `alicloud.realtimecompute.CustomRole` when the effective policies of a role are needed.
+     * 
+     * &gt; **NOTE:** The collection may also contain roles predefined by Realtime Compute. Check `preDefined` in the result to tell them apart from your custom roles.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.realtimecompute.RealtimecomputeFunctions;
+     * import com.pulumi.alicloud.realtimecompute.inputs.GetCustomRolesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var vvpWorkspaceId = config.requireObject("vvpWorkspaceId", com.pulumi.core.TypeShape.map(String.class, Object.class));
+     *         final var vvpNamespace = config.requireObject("vvpNamespace", com.pulumi.core.TypeShape.map(String.class, Object.class));
+     *         final var default = RealtimecomputeFunctions.getCustomRoles(GetCustomRolesArgs.builder()
+     *             .workspace(vvpWorkspaceId)
+     *             .namespace(vvpNamespace)
+     *             .build());
+     * 
+     *         ctx.export("customRoleNames", default_.names());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Filter the collection by a role-name prefix, for example `^terraform-`. The filter is applied on the provider side and is a naming convention, not a query for Terraform management ownership:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.realtimecompute.RealtimecomputeFunctions;
+     * import com.pulumi.alicloud.realtimecompute.inputs.GetCustomRolesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var managed = RealtimecomputeFunctions.getCustomRoles(GetCustomRolesArgs.builder()
+     *             .workspace(vvpWorkspaceId)
+     *             .namespace(vvpNamespace)
+     *             .nameRegex("^terraform-")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetCustomRolesResult> getCustomRoles(GetCustomRolesArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:realtimecompute/getCustomRoles:getCustomRoles", TypeShape.of(GetCustomRolesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * The `alicloud.realtimecompute.getCustomRoles` data source provides a collection of custom roles of one Realtime Compute namespace. You can narrow the result by a regular expression on the provider side.
+     * 
+     * For information about the API and its fields, see [ListCustomRoles](https://next.api.alibabacloud.com/document/ververica/2022-07-18/ListCustomRoles).
+     * 
+     * &gt; **NOTE:** Available since v2.7.0.
+     * 
+     * &gt; **NOTE:** `ListCustomRoles` returns the roles of one namespace without policy details and without pagination. Use `alicloud.realtimecompute.CustomRole` when the effective policies of a role are needed.
+     * 
+     * &gt; **NOTE:** The collection may also contain roles predefined by Realtime Compute. Check `preDefined` in the result to tell them apart from your custom roles.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.realtimecompute.RealtimecomputeFunctions;
+     * import com.pulumi.alicloud.realtimecompute.inputs.GetCustomRolesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var vvpWorkspaceId = config.requireObject("vvpWorkspaceId", com.pulumi.core.TypeShape.map(String.class, Object.class));
+     *         final var vvpNamespace = config.requireObject("vvpNamespace", com.pulumi.core.TypeShape.map(String.class, Object.class));
+     *         final var default = RealtimecomputeFunctions.getCustomRoles(GetCustomRolesArgs.builder()
+     *             .workspace(vvpWorkspaceId)
+     *             .namespace(vvpNamespace)
+     *             .build());
+     * 
+     *         ctx.export("customRoleNames", default_.names());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Filter the collection by a role-name prefix, for example `^terraform-`. The filter is applied on the provider side and is a naming convention, not a query for Terraform management ownership:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.realtimecompute.RealtimecomputeFunctions;
+     * import com.pulumi.alicloud.realtimecompute.inputs.GetCustomRolesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var managed = RealtimecomputeFunctions.getCustomRoles(GetCustomRolesArgs.builder()
+     *             .workspace(vvpWorkspaceId)
+     *             .namespace(vvpNamespace)
+     *             .nameRegex("^terraform-")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetCustomRolesResult> getCustomRoles(GetCustomRolesArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:realtimecompute/getCustomRoles:getCustomRoles", TypeShape.of(GetCustomRolesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * The `alicloud.realtimecompute.getCustomRoles` data source provides a collection of custom roles of one Realtime Compute namespace. You can narrow the result by a regular expression on the provider side.
+     * 
+     * For information about the API and its fields, see [ListCustomRoles](https://next.api.alibabacloud.com/document/ververica/2022-07-18/ListCustomRoles).
+     * 
+     * &gt; **NOTE:** Available since v2.7.0.
+     * 
+     * &gt; **NOTE:** `ListCustomRoles` returns the roles of one namespace without policy details and without pagination. Use `alicloud.realtimecompute.CustomRole` when the effective policies of a role are needed.
+     * 
+     * &gt; **NOTE:** The collection may also contain roles predefined by Realtime Compute. Check `preDefined` in the result to tell them apart from your custom roles.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.realtimecompute.RealtimecomputeFunctions;
+     * import com.pulumi.alicloud.realtimecompute.inputs.GetCustomRolesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var vvpWorkspaceId = config.requireObject("vvpWorkspaceId", com.pulumi.core.TypeShape.map(String.class, Object.class));
+     *         final var vvpNamespace = config.requireObject("vvpNamespace", com.pulumi.core.TypeShape.map(String.class, Object.class));
+     *         final var default = RealtimecomputeFunctions.getCustomRoles(GetCustomRolesArgs.builder()
+     *             .workspace(vvpWorkspaceId)
+     *             .namespace(vvpNamespace)
+     *             .build());
+     * 
+     *         ctx.export("customRoleNames", default_.names());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Filter the collection by a role-name prefix, for example `^terraform-`. The filter is applied on the provider side and is a naming convention, not a query for Terraform management ownership:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.realtimecompute.RealtimecomputeFunctions;
+     * import com.pulumi.alicloud.realtimecompute.inputs.GetCustomRolesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var managed = RealtimecomputeFunctions.getCustomRoles(GetCustomRolesArgs.builder()
+     *             .workspace(vvpWorkspaceId)
+     *             .namespace(vvpNamespace)
+     *             .nameRegex("^terraform-")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetCustomRolesResult> getCustomRolesPlain(GetCustomRolesPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:realtimecompute/getCustomRoles:getCustomRoles", TypeShape.of(GetCustomRolesResult.class), args, Utilities.withVersion(options));
+    }
     /**
      * This data source provides the Realtime Compute Member of the current Alibaba Cloud user.
      * 
@@ -585,6 +1034,466 @@ public final class RealtimecomputeFunctions {
      */
     public static CompletableFuture<GetMembersResult> getMembersPlain(GetMembersPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("alicloud:realtimecompute/getMembers:getMembers", TypeShape.of(GetMembersResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the Realtime Compute Policies of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.6.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.oss.OssFunctions;
+     * import com.pulumi.alicloud.oss.inputs.GetBucketsArgs;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
+     * import com.pulumi.alicloud.realtimecompute.VvpInstance;
+     * import com.pulumi.alicloud.realtimecompute.VvpInstanceArgs;
+     * import com.pulumi.alicloud.realtimecompute.inputs.VvpInstanceStorageArgs;
+     * import com.pulumi.alicloud.realtimecompute.inputs.VvpInstanceStorageOssArgs;
+     * import com.pulumi.alicloud.realtimecompute.inputs.VvpInstanceResourceSpecArgs;
+     * import com.pulumi.alicloud.realtimecompute.RealtimecomputeFunctions;
+     * import com.pulumi.alicloud.realtimecompute.inputs.GetPoliciesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         final var default = OssFunctions.getBuckets(GetBucketsArgs.builder()
+     *             .build());
+     * 
+     *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
+     *             .isDefault(false)
+     *             .cidrBlock("172.16.0.0/16")
+     *             .vpcName(name)
+     *             .build());
+     * 
+     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
+     *             .isDefault(false)
+     *             .vpcId(defaultNetwork.id())
+     *             .zoneId("cn-hangzhou-i")
+     *             .cidrBlock("172.16.0.0/24")
+     *             .vswitchName(name)
+     *             .build());
+     * 
+     *         var defaultVvpInstance = new VvpInstance("defaultVvpInstance", VvpInstanceArgs.builder()
+     *             .vvpInstanceName(name)
+     *             .storage(VvpInstanceStorageArgs.builder()
+     *                 .oss(VvpInstanceStorageOssArgs.builder()
+     *                     .bucket(default_.buckets()[0].name())
+     *                     .build())
+     *                 .build())
+     *             .vpcId(defaultNetwork.id())
+     *             .vswitchIds(defaultSwitch.id())
+     *             .resourceSpec(VvpInstanceResourceSpecArgs.builder()
+     *                 .cpu(8)
+     *                 .memoryGb(32)
+     *                 .build())
+     *             .paymentType("PayAsYouGo")
+     *             .zoneId(defaultSwitch.zoneId())
+     *             .build());
+     * 
+     *         final var ids = RealtimecomputeFunctions.getPolicies(GetPoliciesArgs.builder()
+     *             .workspace(defaultVvpInstance.resourceId())
+     *             .build());
+     * 
+     *         ctx.export("realtimeComputePoliciesId0", ids.applyValue(_ids -> _ids.policies().get(0).id()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetPoliciesResult> getPolicies(GetPoliciesArgs args) {
+        return getPolicies(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the Realtime Compute Policies of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.6.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.oss.OssFunctions;
+     * import com.pulumi.alicloud.oss.inputs.GetBucketsArgs;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
+     * import com.pulumi.alicloud.realtimecompute.VvpInstance;
+     * import com.pulumi.alicloud.realtimecompute.VvpInstanceArgs;
+     * import com.pulumi.alicloud.realtimecompute.inputs.VvpInstanceStorageArgs;
+     * import com.pulumi.alicloud.realtimecompute.inputs.VvpInstanceStorageOssArgs;
+     * import com.pulumi.alicloud.realtimecompute.inputs.VvpInstanceResourceSpecArgs;
+     * import com.pulumi.alicloud.realtimecompute.RealtimecomputeFunctions;
+     * import com.pulumi.alicloud.realtimecompute.inputs.GetPoliciesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         final var default = OssFunctions.getBuckets(GetBucketsArgs.builder()
+     *             .build());
+     * 
+     *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
+     *             .isDefault(false)
+     *             .cidrBlock("172.16.0.0/16")
+     *             .vpcName(name)
+     *             .build());
+     * 
+     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
+     *             .isDefault(false)
+     *             .vpcId(defaultNetwork.id())
+     *             .zoneId("cn-hangzhou-i")
+     *             .cidrBlock("172.16.0.0/24")
+     *             .vswitchName(name)
+     *             .build());
+     * 
+     *         var defaultVvpInstance = new VvpInstance("defaultVvpInstance", VvpInstanceArgs.builder()
+     *             .vvpInstanceName(name)
+     *             .storage(VvpInstanceStorageArgs.builder()
+     *                 .oss(VvpInstanceStorageOssArgs.builder()
+     *                     .bucket(default_.buckets()[0].name())
+     *                     .build())
+     *                 .build())
+     *             .vpcId(defaultNetwork.id())
+     *             .vswitchIds(defaultSwitch.id())
+     *             .resourceSpec(VvpInstanceResourceSpecArgs.builder()
+     *                 .cpu(8)
+     *                 .memoryGb(32)
+     *                 .build())
+     *             .paymentType("PayAsYouGo")
+     *             .zoneId(defaultSwitch.zoneId())
+     *             .build());
+     * 
+     *         final var ids = RealtimecomputeFunctions.getPolicies(GetPoliciesArgs.builder()
+     *             .workspace(defaultVvpInstance.resourceId())
+     *             .build());
+     * 
+     *         ctx.export("realtimeComputePoliciesId0", ids.applyValue(_ids -> _ids.policies().get(0).id()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetPoliciesResult> getPoliciesPlain(GetPoliciesPlainArgs args) {
+        return getPoliciesPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the Realtime Compute Policies of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.6.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.oss.OssFunctions;
+     * import com.pulumi.alicloud.oss.inputs.GetBucketsArgs;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
+     * import com.pulumi.alicloud.realtimecompute.VvpInstance;
+     * import com.pulumi.alicloud.realtimecompute.VvpInstanceArgs;
+     * import com.pulumi.alicloud.realtimecompute.inputs.VvpInstanceStorageArgs;
+     * import com.pulumi.alicloud.realtimecompute.inputs.VvpInstanceStorageOssArgs;
+     * import com.pulumi.alicloud.realtimecompute.inputs.VvpInstanceResourceSpecArgs;
+     * import com.pulumi.alicloud.realtimecompute.RealtimecomputeFunctions;
+     * import com.pulumi.alicloud.realtimecompute.inputs.GetPoliciesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         final var default = OssFunctions.getBuckets(GetBucketsArgs.builder()
+     *             .build());
+     * 
+     *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
+     *             .isDefault(false)
+     *             .cidrBlock("172.16.0.0/16")
+     *             .vpcName(name)
+     *             .build());
+     * 
+     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
+     *             .isDefault(false)
+     *             .vpcId(defaultNetwork.id())
+     *             .zoneId("cn-hangzhou-i")
+     *             .cidrBlock("172.16.0.0/24")
+     *             .vswitchName(name)
+     *             .build());
+     * 
+     *         var defaultVvpInstance = new VvpInstance("defaultVvpInstance", VvpInstanceArgs.builder()
+     *             .vvpInstanceName(name)
+     *             .storage(VvpInstanceStorageArgs.builder()
+     *                 .oss(VvpInstanceStorageOssArgs.builder()
+     *                     .bucket(default_.buckets()[0].name())
+     *                     .build())
+     *                 .build())
+     *             .vpcId(defaultNetwork.id())
+     *             .vswitchIds(defaultSwitch.id())
+     *             .resourceSpec(VvpInstanceResourceSpecArgs.builder()
+     *                 .cpu(8)
+     *                 .memoryGb(32)
+     *                 .build())
+     *             .paymentType("PayAsYouGo")
+     *             .zoneId(defaultSwitch.zoneId())
+     *             .build());
+     * 
+     *         final var ids = RealtimecomputeFunctions.getPolicies(GetPoliciesArgs.builder()
+     *             .workspace(defaultVvpInstance.resourceId())
+     *             .build());
+     * 
+     *         ctx.export("realtimeComputePoliciesId0", ids.applyValue(_ids -> _ids.policies().get(0).id()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetPoliciesResult> getPolicies(GetPoliciesArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:realtimecompute/getPolicies:getPolicies", TypeShape.of(GetPoliciesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the Realtime Compute Policies of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.6.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.oss.OssFunctions;
+     * import com.pulumi.alicloud.oss.inputs.GetBucketsArgs;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
+     * import com.pulumi.alicloud.realtimecompute.VvpInstance;
+     * import com.pulumi.alicloud.realtimecompute.VvpInstanceArgs;
+     * import com.pulumi.alicloud.realtimecompute.inputs.VvpInstanceStorageArgs;
+     * import com.pulumi.alicloud.realtimecompute.inputs.VvpInstanceStorageOssArgs;
+     * import com.pulumi.alicloud.realtimecompute.inputs.VvpInstanceResourceSpecArgs;
+     * import com.pulumi.alicloud.realtimecompute.RealtimecomputeFunctions;
+     * import com.pulumi.alicloud.realtimecompute.inputs.GetPoliciesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         final var default = OssFunctions.getBuckets(GetBucketsArgs.builder()
+     *             .build());
+     * 
+     *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
+     *             .isDefault(false)
+     *             .cidrBlock("172.16.0.0/16")
+     *             .vpcName(name)
+     *             .build());
+     * 
+     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
+     *             .isDefault(false)
+     *             .vpcId(defaultNetwork.id())
+     *             .zoneId("cn-hangzhou-i")
+     *             .cidrBlock("172.16.0.0/24")
+     *             .vswitchName(name)
+     *             .build());
+     * 
+     *         var defaultVvpInstance = new VvpInstance("defaultVvpInstance", VvpInstanceArgs.builder()
+     *             .vvpInstanceName(name)
+     *             .storage(VvpInstanceStorageArgs.builder()
+     *                 .oss(VvpInstanceStorageOssArgs.builder()
+     *                     .bucket(default_.buckets()[0].name())
+     *                     .build())
+     *                 .build())
+     *             .vpcId(defaultNetwork.id())
+     *             .vswitchIds(defaultSwitch.id())
+     *             .resourceSpec(VvpInstanceResourceSpecArgs.builder()
+     *                 .cpu(8)
+     *                 .memoryGb(32)
+     *                 .build())
+     *             .paymentType("PayAsYouGo")
+     *             .zoneId(defaultSwitch.zoneId())
+     *             .build());
+     * 
+     *         final var ids = RealtimecomputeFunctions.getPolicies(GetPoliciesArgs.builder()
+     *             .workspace(defaultVvpInstance.resourceId())
+     *             .build());
+     * 
+     *         ctx.export("realtimeComputePoliciesId0", ids.applyValue(_ids -> _ids.policies().get(0).id()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetPoliciesResult> getPolicies(GetPoliciesArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:realtimecompute/getPolicies:getPolicies", TypeShape.of(GetPoliciesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the Realtime Compute Policies of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.6.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.oss.OssFunctions;
+     * import com.pulumi.alicloud.oss.inputs.GetBucketsArgs;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
+     * import com.pulumi.alicloud.realtimecompute.VvpInstance;
+     * import com.pulumi.alicloud.realtimecompute.VvpInstanceArgs;
+     * import com.pulumi.alicloud.realtimecompute.inputs.VvpInstanceStorageArgs;
+     * import com.pulumi.alicloud.realtimecompute.inputs.VvpInstanceStorageOssArgs;
+     * import com.pulumi.alicloud.realtimecompute.inputs.VvpInstanceResourceSpecArgs;
+     * import com.pulumi.alicloud.realtimecompute.RealtimecomputeFunctions;
+     * import com.pulumi.alicloud.realtimecompute.inputs.GetPoliciesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         final var default = OssFunctions.getBuckets(GetBucketsArgs.builder()
+     *             .build());
+     * 
+     *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
+     *             .isDefault(false)
+     *             .cidrBlock("172.16.0.0/16")
+     *             .vpcName(name)
+     *             .build());
+     * 
+     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
+     *             .isDefault(false)
+     *             .vpcId(defaultNetwork.id())
+     *             .zoneId("cn-hangzhou-i")
+     *             .cidrBlock("172.16.0.0/24")
+     *             .vswitchName(name)
+     *             .build());
+     * 
+     *         var defaultVvpInstance = new VvpInstance("defaultVvpInstance", VvpInstanceArgs.builder()
+     *             .vvpInstanceName(name)
+     *             .storage(VvpInstanceStorageArgs.builder()
+     *                 .oss(VvpInstanceStorageOssArgs.builder()
+     *                     .bucket(default_.buckets()[0].name())
+     *                     .build())
+     *                 .build())
+     *             .vpcId(defaultNetwork.id())
+     *             .vswitchIds(defaultSwitch.id())
+     *             .resourceSpec(VvpInstanceResourceSpecArgs.builder()
+     *                 .cpu(8)
+     *                 .memoryGb(32)
+     *                 .build())
+     *             .paymentType("PayAsYouGo")
+     *             .zoneId(defaultSwitch.zoneId())
+     *             .build());
+     * 
+     *         final var ids = RealtimecomputeFunctions.getPolicies(GetPoliciesArgs.builder()
+     *             .workspace(defaultVvpInstance.resourceId())
+     *             .build());
+     * 
+     *         ctx.export("realtimeComputePoliciesId0", ids.applyValue(_ids -> _ids.policies().get(0).id()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetPoliciesResult> getPoliciesPlain(GetPoliciesPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:realtimecompute/getPolicies:getPolicies", TypeShape.of(GetPoliciesResult.class), args, Utilities.withVersion(options));
     }
     /**
      * This data source provides Realtime Compute Sql File available to the user.[What is Sql File](https://next.api.alibabacloud.com/document/ververica/2022-07-18/CreateSqlFile)
@@ -1395,5 +2304,450 @@ public final class RealtimecomputeFunctions {
      */
     public static CompletableFuture<GetVariablesResult> getVariablesPlain(GetVariablesPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("alicloud:realtimecompute/getVariables:getVariables", TypeShape.of(GetVariablesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * The `alicloud.realtimecompute.getVvpNamespaces` data source provides a collection of namespaces of one Realtime Compute (VVP) workspace. You can narrow the result by a regular expression on the provider side.
+     * 
+     * For information about the API and its fields, see [DescribeNamespaces](https://next.api.alibabacloud.com/document/foasconsole/2021-10-28/DescribeNamespaces).
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * &gt; **NOTE:** The data source reads every page returned by `DescribeNamespaces` before applying `nameRegex`, so the result is complete regardless of how many namespaces the workspace holds.
+     * 
+     * &gt; **NOTE:** A workspace created with a `resourceSpec` also gets a default namespace, named `&lt;workspace_name&gt;-default` for a single-availability-zone workspace and `&lt;workspace_name&gt;-default-ha` for a multi-availability-zone one. Unless the workspace explicitly sets `defaultNamespaceResourceSpec`, that namespace takes the whole spec; with an explicit `defaultNamespaceResourceSpec`, it takes that configured allocation and the remaining workspace capacity can be used by other namespaces. The default namespace therefore appears in the result together with the namespaces you manage.
+     * 
+     * &gt; **NOTE:** A namespace on a pay-as-you-go workspace reports its allocation as `elasticResourceSpec`, and one on a subscription workspace reports it as `guaranteedResourceSpec`; the other side is empty. `resourceSpec` reports the side the namespace currently uses. The fields and their meanings are the same as the computed attributes of `alicloud.realtimecompute.VvpNamespace`.
+     * 
+     * &gt; **NOTE:** `tags` is exported from the API; it cannot be managed through the corresponding resource, because `CreateNamespace` does not accept tags.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.realtimecompute.RealtimecomputeFunctions;
+     * import com.pulumi.alicloud.realtimecompute.inputs.GetVvpNamespacesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var vvpInstanceId = config.requireObject("vvpInstanceId", com.pulumi.core.TypeShape.map(String.class, Object.class));
+     *         final var default = RealtimecomputeFunctions.getVvpNamespaces(GetVvpNamespacesArgs.builder()
+     *             .instanceId(vvpInstanceId)
+     *             .build());
+     * 
+     *         ctx.export("namespaceNames", default_.names());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Filter the collection by a namespace-name prefix, for example `^terraform-`; this is a naming convention, not a query for Terraform management ownership:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.realtimecompute.RealtimecomputeFunctions;
+     * import com.pulumi.alicloud.realtimecompute.inputs.GetVvpNamespacesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var managed = RealtimecomputeFunctions.getVvpNamespaces(GetVvpNamespacesArgs.builder()
+     *             .instanceId(vvpInstanceId)
+     *             .nameRegex("^terraform-")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetVvpNamespacesResult> getVvpNamespaces(GetVvpNamespacesArgs args) {
+        return getVvpNamespaces(args, InvokeOptions.Empty);
+    }
+    /**
+     * The `alicloud.realtimecompute.getVvpNamespaces` data source provides a collection of namespaces of one Realtime Compute (VVP) workspace. You can narrow the result by a regular expression on the provider side.
+     * 
+     * For information about the API and its fields, see [DescribeNamespaces](https://next.api.alibabacloud.com/document/foasconsole/2021-10-28/DescribeNamespaces).
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * &gt; **NOTE:** The data source reads every page returned by `DescribeNamespaces` before applying `nameRegex`, so the result is complete regardless of how many namespaces the workspace holds.
+     * 
+     * &gt; **NOTE:** A workspace created with a `resourceSpec` also gets a default namespace, named `&lt;workspace_name&gt;-default` for a single-availability-zone workspace and `&lt;workspace_name&gt;-default-ha` for a multi-availability-zone one. Unless the workspace explicitly sets `defaultNamespaceResourceSpec`, that namespace takes the whole spec; with an explicit `defaultNamespaceResourceSpec`, it takes that configured allocation and the remaining workspace capacity can be used by other namespaces. The default namespace therefore appears in the result together with the namespaces you manage.
+     * 
+     * &gt; **NOTE:** A namespace on a pay-as-you-go workspace reports its allocation as `elasticResourceSpec`, and one on a subscription workspace reports it as `guaranteedResourceSpec`; the other side is empty. `resourceSpec` reports the side the namespace currently uses. The fields and their meanings are the same as the computed attributes of `alicloud.realtimecompute.VvpNamespace`.
+     * 
+     * &gt; **NOTE:** `tags` is exported from the API; it cannot be managed through the corresponding resource, because `CreateNamespace` does not accept tags.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.realtimecompute.RealtimecomputeFunctions;
+     * import com.pulumi.alicloud.realtimecompute.inputs.GetVvpNamespacesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var vvpInstanceId = config.requireObject("vvpInstanceId", com.pulumi.core.TypeShape.map(String.class, Object.class));
+     *         final var default = RealtimecomputeFunctions.getVvpNamespaces(GetVvpNamespacesArgs.builder()
+     *             .instanceId(vvpInstanceId)
+     *             .build());
+     * 
+     *         ctx.export("namespaceNames", default_.names());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Filter the collection by a namespace-name prefix, for example `^terraform-`; this is a naming convention, not a query for Terraform management ownership:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.realtimecompute.RealtimecomputeFunctions;
+     * import com.pulumi.alicloud.realtimecompute.inputs.GetVvpNamespacesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var managed = RealtimecomputeFunctions.getVvpNamespaces(GetVvpNamespacesArgs.builder()
+     *             .instanceId(vvpInstanceId)
+     *             .nameRegex("^terraform-")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetVvpNamespacesResult> getVvpNamespacesPlain(GetVvpNamespacesPlainArgs args) {
+        return getVvpNamespacesPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * The `alicloud.realtimecompute.getVvpNamespaces` data source provides a collection of namespaces of one Realtime Compute (VVP) workspace. You can narrow the result by a regular expression on the provider side.
+     * 
+     * For information about the API and its fields, see [DescribeNamespaces](https://next.api.alibabacloud.com/document/foasconsole/2021-10-28/DescribeNamespaces).
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * &gt; **NOTE:** The data source reads every page returned by `DescribeNamespaces` before applying `nameRegex`, so the result is complete regardless of how many namespaces the workspace holds.
+     * 
+     * &gt; **NOTE:** A workspace created with a `resourceSpec` also gets a default namespace, named `&lt;workspace_name&gt;-default` for a single-availability-zone workspace and `&lt;workspace_name&gt;-default-ha` for a multi-availability-zone one. Unless the workspace explicitly sets `defaultNamespaceResourceSpec`, that namespace takes the whole spec; with an explicit `defaultNamespaceResourceSpec`, it takes that configured allocation and the remaining workspace capacity can be used by other namespaces. The default namespace therefore appears in the result together with the namespaces you manage.
+     * 
+     * &gt; **NOTE:** A namespace on a pay-as-you-go workspace reports its allocation as `elasticResourceSpec`, and one on a subscription workspace reports it as `guaranteedResourceSpec`; the other side is empty. `resourceSpec` reports the side the namespace currently uses. The fields and their meanings are the same as the computed attributes of `alicloud.realtimecompute.VvpNamespace`.
+     * 
+     * &gt; **NOTE:** `tags` is exported from the API; it cannot be managed through the corresponding resource, because `CreateNamespace` does not accept tags.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.realtimecompute.RealtimecomputeFunctions;
+     * import com.pulumi.alicloud.realtimecompute.inputs.GetVvpNamespacesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var vvpInstanceId = config.requireObject("vvpInstanceId", com.pulumi.core.TypeShape.map(String.class, Object.class));
+     *         final var default = RealtimecomputeFunctions.getVvpNamespaces(GetVvpNamespacesArgs.builder()
+     *             .instanceId(vvpInstanceId)
+     *             .build());
+     * 
+     *         ctx.export("namespaceNames", default_.names());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Filter the collection by a namespace-name prefix, for example `^terraform-`; this is a naming convention, not a query for Terraform management ownership:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.realtimecompute.RealtimecomputeFunctions;
+     * import com.pulumi.alicloud.realtimecompute.inputs.GetVvpNamespacesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var managed = RealtimecomputeFunctions.getVvpNamespaces(GetVvpNamespacesArgs.builder()
+     *             .instanceId(vvpInstanceId)
+     *             .nameRegex("^terraform-")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetVvpNamespacesResult> getVvpNamespaces(GetVvpNamespacesArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:realtimecompute/getVvpNamespaces:getVvpNamespaces", TypeShape.of(GetVvpNamespacesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * The `alicloud.realtimecompute.getVvpNamespaces` data source provides a collection of namespaces of one Realtime Compute (VVP) workspace. You can narrow the result by a regular expression on the provider side.
+     * 
+     * For information about the API and its fields, see [DescribeNamespaces](https://next.api.alibabacloud.com/document/foasconsole/2021-10-28/DescribeNamespaces).
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * &gt; **NOTE:** The data source reads every page returned by `DescribeNamespaces` before applying `nameRegex`, so the result is complete regardless of how many namespaces the workspace holds.
+     * 
+     * &gt; **NOTE:** A workspace created with a `resourceSpec` also gets a default namespace, named `&lt;workspace_name&gt;-default` for a single-availability-zone workspace and `&lt;workspace_name&gt;-default-ha` for a multi-availability-zone one. Unless the workspace explicitly sets `defaultNamespaceResourceSpec`, that namespace takes the whole spec; with an explicit `defaultNamespaceResourceSpec`, it takes that configured allocation and the remaining workspace capacity can be used by other namespaces. The default namespace therefore appears in the result together with the namespaces you manage.
+     * 
+     * &gt; **NOTE:** A namespace on a pay-as-you-go workspace reports its allocation as `elasticResourceSpec`, and one on a subscription workspace reports it as `guaranteedResourceSpec`; the other side is empty. `resourceSpec` reports the side the namespace currently uses. The fields and their meanings are the same as the computed attributes of `alicloud.realtimecompute.VvpNamespace`.
+     * 
+     * &gt; **NOTE:** `tags` is exported from the API; it cannot be managed through the corresponding resource, because `CreateNamespace` does not accept tags.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.realtimecompute.RealtimecomputeFunctions;
+     * import com.pulumi.alicloud.realtimecompute.inputs.GetVvpNamespacesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var vvpInstanceId = config.requireObject("vvpInstanceId", com.pulumi.core.TypeShape.map(String.class, Object.class));
+     *         final var default = RealtimecomputeFunctions.getVvpNamespaces(GetVvpNamespacesArgs.builder()
+     *             .instanceId(vvpInstanceId)
+     *             .build());
+     * 
+     *         ctx.export("namespaceNames", default_.names());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Filter the collection by a namespace-name prefix, for example `^terraform-`; this is a naming convention, not a query for Terraform management ownership:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.realtimecompute.RealtimecomputeFunctions;
+     * import com.pulumi.alicloud.realtimecompute.inputs.GetVvpNamespacesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var managed = RealtimecomputeFunctions.getVvpNamespaces(GetVvpNamespacesArgs.builder()
+     *             .instanceId(vvpInstanceId)
+     *             .nameRegex("^terraform-")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetVvpNamespacesResult> getVvpNamespaces(GetVvpNamespacesArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:realtimecompute/getVvpNamespaces:getVvpNamespaces", TypeShape.of(GetVvpNamespacesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * The `alicloud.realtimecompute.getVvpNamespaces` data source provides a collection of namespaces of one Realtime Compute (VVP) workspace. You can narrow the result by a regular expression on the provider side.
+     * 
+     * For information about the API and its fields, see [DescribeNamespaces](https://next.api.alibabacloud.com/document/foasconsole/2021-10-28/DescribeNamespaces).
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * &gt; **NOTE:** The data source reads every page returned by `DescribeNamespaces` before applying `nameRegex`, so the result is complete regardless of how many namespaces the workspace holds.
+     * 
+     * &gt; **NOTE:** A workspace created with a `resourceSpec` also gets a default namespace, named `&lt;workspace_name&gt;-default` for a single-availability-zone workspace and `&lt;workspace_name&gt;-default-ha` for a multi-availability-zone one. Unless the workspace explicitly sets `defaultNamespaceResourceSpec`, that namespace takes the whole spec; with an explicit `defaultNamespaceResourceSpec`, it takes that configured allocation and the remaining workspace capacity can be used by other namespaces. The default namespace therefore appears in the result together with the namespaces you manage.
+     * 
+     * &gt; **NOTE:** A namespace on a pay-as-you-go workspace reports its allocation as `elasticResourceSpec`, and one on a subscription workspace reports it as `guaranteedResourceSpec`; the other side is empty. `resourceSpec` reports the side the namespace currently uses. The fields and their meanings are the same as the computed attributes of `alicloud.realtimecompute.VvpNamespace`.
+     * 
+     * &gt; **NOTE:** `tags` is exported from the API; it cannot be managed through the corresponding resource, because `CreateNamespace` does not accept tags.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.realtimecompute.RealtimecomputeFunctions;
+     * import com.pulumi.alicloud.realtimecompute.inputs.GetVvpNamespacesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var vvpInstanceId = config.requireObject("vvpInstanceId", com.pulumi.core.TypeShape.map(String.class, Object.class));
+     *         final var default = RealtimecomputeFunctions.getVvpNamespaces(GetVvpNamespacesArgs.builder()
+     *             .instanceId(vvpInstanceId)
+     *             .build());
+     * 
+     *         ctx.export("namespaceNames", default_.names());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Filter the collection by a namespace-name prefix, for example `^terraform-`; this is a naming convention, not a query for Terraform management ownership:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.realtimecompute.RealtimecomputeFunctions;
+     * import com.pulumi.alicloud.realtimecompute.inputs.GetVvpNamespacesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var managed = RealtimecomputeFunctions.getVvpNamespaces(GetVvpNamespacesArgs.builder()
+     *             .instanceId(vvpInstanceId)
+     *             .nameRegex("^terraform-")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetVvpNamespacesResult> getVvpNamespacesPlain(GetVvpNamespacesPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:realtimecompute/getVvpNamespaces:getVvpNamespaces", TypeShape.of(GetVvpNamespacesResult.class), args, Utilities.withVersion(options));
     }
 }

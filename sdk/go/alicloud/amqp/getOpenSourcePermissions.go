@@ -162,14 +162,14 @@ type GetOpenSourcePermissionsResult struct {
 	EnableDetails *bool `pulumi:"enableDetails"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Open Source Permission IDs.
+	// (List) A list of Open Source Permission IDs.
 	Ids []string `pulumi:"ids"`
-	// Instance ID.
+	// (String) Instance ID.
 	InstanceId string  `pulumi:"instanceId"`
 	OutputFile *string `pulumi:"outputFile"`
-	// A list of Open Source Permission Entries. Each element contains the following attributes:
+	// A list of Open Source Permission Entries.
 	Permissions []GetOpenSourcePermissionsPermission `pulumi:"permissions"`
-	// Username.
+	// (String) Username.
 	UserName string `pulumi:"userName"`
 }
 
@@ -220,12 +220,12 @@ func (o GetOpenSourcePermissionsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOpenSourcePermissionsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Open Source Permission IDs.
+// (List) A list of Open Source Permission IDs.
 func (o GetOpenSourcePermissionsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetOpenSourcePermissionsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// Instance ID.
+// (String) Instance ID.
 func (o GetOpenSourcePermissionsResultOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOpenSourcePermissionsResult) string { return v.InstanceId }).(pulumi.StringOutput)
 }
@@ -234,12 +234,12 @@ func (o GetOpenSourcePermissionsResultOutput) OutputFile() pulumi.StringPtrOutpu
 	return o.ApplyT(func(v GetOpenSourcePermissionsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of Open Source Permission Entries. Each element contains the following attributes:
+// A list of Open Source Permission Entries.
 func (o GetOpenSourcePermissionsResultOutput) Permissions() GetOpenSourcePermissionsPermissionArrayOutput {
 	return o.ApplyT(func(v GetOpenSourcePermissionsResult) []GetOpenSourcePermissionsPermission { return v.Permissions }).(GetOpenSourcePermissionsPermissionArrayOutput)
 }
 
-// Username.
+// (String) Username.
 func (o GetOpenSourcePermissionsResultOutput) UserName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOpenSourcePermissionsResult) string { return v.UserName }).(pulumi.StringOutput)
 }

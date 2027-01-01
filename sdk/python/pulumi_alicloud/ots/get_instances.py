@@ -62,7 +62,7 @@ class GetInstancesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of instance IDs.
+        (List) A list of instance IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -70,7 +70,7 @@ class GetInstancesResult:
     @pulumi.getter
     def instances(self) -> Sequence['outputs.GetInstancesInstanceResult']:
         """
-        A list of instances. Each element contains the following attributes:
+        A list of instances.
         """
         return pulumi.get(self, "instances")
 
@@ -83,7 +83,7 @@ class GetInstancesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of instance names.
+        (List) A list of instance names.
         """
         return pulumi.get(self, "names")
 
@@ -96,7 +96,7 @@ class GetInstancesResult:
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        The tags of the instance.
+        (Map) The tags of the instance.
         """
         return pulumi.get(self, "tags")
 
@@ -141,6 +141,7 @@ def get_instances(ids: Optional[Sequence[_builtins.str]] = None,
     :param _builtins.str name_regex: A regex string to filter results by instance name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param Mapping[str, _builtins.str] tags: A map of tags assigned to the instance. It must be in the format:
+           
            ```python
            import pulumi
            import pulumi_alicloud as alicloud
@@ -192,6 +193,7 @@ def get_instances_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_built
     :param _builtins.str name_regex: A regex string to filter results by instance name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param Mapping[str, _builtins.str] tags: A map of tags assigned to the instance. It must be in the format:
+           
            ```python
            import pulumi
            import pulumi_alicloud as alicloud

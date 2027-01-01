@@ -110,7 +110,7 @@ type GrantRuleToCen struct {
 	CenId pulumi.StringOutput `pulumi:"cenId"`
 	// The user ID (UID) of the Alibaba Cloud account to which the CEN instance belongs.
 	CenOwnerId pulumi.StringOutput `pulumi:"cenOwnerId"`
-	// (Available since v1.263.0) The time when the instance was created.
+	// (String, Available since v1.263.0) The time when the instance was created.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The ID of the VBR.
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
@@ -159,7 +159,7 @@ type grantRuleToCenState struct {
 	CenId *string `pulumi:"cenId"`
 	// The user ID (UID) of the Alibaba Cloud account to which the CEN instance belongs.
 	CenOwnerId *string `pulumi:"cenOwnerId"`
-	// (Available since v1.263.0) The time when the instance was created.
+	// (String, Available since v1.263.0) The time when the instance was created.
 	CreateTime *string `pulumi:"createTime"`
 	// The ID of the VBR.
 	InstanceId *string `pulumi:"instanceId"`
@@ -170,7 +170,7 @@ type GrantRuleToCenState struct {
 	CenId pulumi.StringPtrInput
 	// The user ID (UID) of the Alibaba Cloud account to which the CEN instance belongs.
 	CenOwnerId pulumi.StringPtrInput
-	// (Available since v1.263.0) The time when the instance was created.
+	// (String, Available since v1.263.0) The time when the instance was created.
 	CreateTime pulumi.StringPtrInput
 	// The ID of the VBR.
 	InstanceId pulumi.StringPtrInput
@@ -302,7 +302,7 @@ func (o GrantRuleToCenOutput) CenOwnerId() pulumi.StringOutput {
 	return o.ApplyT(func(v *GrantRuleToCen) pulumi.StringOutput { return v.CenOwnerId }).(pulumi.StringOutput)
 }
 
-// (Available since v1.263.0) The time when the instance was created.
+// (String, Available since v1.263.0) The time when the instance was created.
 func (o GrantRuleToCenOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *GrantRuleToCen) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }

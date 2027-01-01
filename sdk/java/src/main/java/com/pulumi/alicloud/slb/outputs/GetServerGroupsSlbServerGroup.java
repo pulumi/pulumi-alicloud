@@ -13,38 +13,38 @@ import java.util.Objects;
 @CustomType
 public final class GetServerGroupsSlbServerGroup {
     /**
-     * @return VServer group ID.
+     * @return (String) VServer group ID.
      * 
      */
     private String id;
     /**
-     * @return VServer group name.
+     * @return (String) VServer group name.
      * 
      */
     private String name;
     /**
-     * @return ECS instances associated to the group. Each element contains the following attributes:
+     * @return ECS instances associated to the group.
      * 
      */
     private List<GetServerGroupsSlbServerGroupServer> servers;
 
     private GetServerGroupsSlbServerGroup() {}
     /**
-     * @return VServer group ID.
+     * @return (String) VServer group ID.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return VServer group name.
+     * @return (String) VServer group name.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return ECS instances associated to the group. Each element contains the following attributes:
+     * @return ECS instances associated to the group.
      * 
      */
     public List<GetServerGroupsSlbServerGroupServer> servers() {

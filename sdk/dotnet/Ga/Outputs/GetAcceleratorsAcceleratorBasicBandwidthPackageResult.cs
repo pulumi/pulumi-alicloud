@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Ga.Outputs
     public sealed class GetAcceleratorsAcceleratorBasicBandwidthPackageResult
     {
         /// <summary>
-        /// Bandwidth value of cross-domain acceleration package.
+        /// (Int) Bandwidth value of cross-domain acceleration package.
         /// </summary>
         public readonly int Bandwidth;
         /// <summary>
-        /// The bandwidth type of the basic bandwidth package.
+        /// (String) The bandwidth type of the basic bandwidth package.
         /// </summary>
         public readonly string BandwidthType;
         /// <summary>
-        /// Instance ID of the cross-domain acceleration package.
+        /// (String) Instance ID of the cross-domain acceleration package.
         /// </summary>
         public readonly string InstanceId;
 

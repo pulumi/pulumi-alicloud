@@ -12,50 +12,50 @@ import java.util.Objects;
 @CustomType
 public final class GetGroupsGroup {
     /**
-     * @return GroupFlag, &#39;0&#39; mean default group(created by system), &#39;1&#39; means customer defined group.
+     * @return (Int) GroupFlag, &#39;0&#39; mean default group(created by system), &#39;1&#39; means customer defined group.
      * 
      */
     private Integer groupFlag;
     /**
-     * @return The ID of Group.
+     * @return (String) The ID of Group.
      * 
      */
     private String groupId;
     /**
-     * @return The name of Group.
+     * @return (String) The name of Group.
      * 
      */
     private String groupName;
     /**
-     * @return The ID of the Group(same as the group_id).
+     * @return (String) The ID of the Group(same as the `groupId`).
      * 
      */
     private String id;
 
     private GetGroupsGroup() {}
     /**
-     * @return GroupFlag, &#39;0&#39; mean default group(created by system), &#39;1&#39; means customer defined group.
+     * @return (Int) GroupFlag, &#39;0&#39; mean default group(created by system), &#39;1&#39; means customer defined group.
      * 
      */
     public Integer groupFlag() {
         return this.groupFlag;
     }
     /**
-     * @return The ID of Group.
+     * @return (String) The ID of Group.
      * 
      */
     public String groupId() {
         return this.groupId;
     }
     /**
-     * @return The name of Group.
+     * @return (String) The name of Group.
      * 
      */
     public String groupName() {
         return this.groupName;
     }
     /**
-     * @return The ID of the Group(same as the group_id).
+     * @return (String) The ID of the Group(same as the `groupId`).
      * 
      */
     public String id() {

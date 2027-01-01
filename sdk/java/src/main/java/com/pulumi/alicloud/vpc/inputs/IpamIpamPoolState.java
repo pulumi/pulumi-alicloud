@@ -100,14 +100,14 @@ public final class IpamIpamPoolState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -131,7 +131,7 @@ public final class IpamIpamPoolState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * The description of the IPAM address pool.
-     * It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with &#39;http:// &#39;or &#39;https. If it is not filled in, it is empty. The default value is empty.
+     * It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
      * 
      */
     @Import(name="ipamPoolDescription")
@@ -139,7 +139,7 @@ public final class IpamIpamPoolState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return The description of the IPAM address pool.
-     * It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with &#39;http:// &#39;or &#39;https. If it is not filled in, it is empty. The default value is empty.
+     * It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
      * 
      */
     public Optional<Output<String>> ipamPoolDescription() {
@@ -207,14 +207,14 @@ public final class IpamIpamPoolState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the IPAM hosting region.
+     * (String) The ID of the IPAM hosting region.
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return The ID of the IPAM hosting region.
+     * @return (String) The ID of the IPAM hosting region.
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -256,14 +256,14 @@ public final class IpamIpamPoolState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Optional<Output<String>> status() {
@@ -437,7 +437,7 @@ public final class IpamIpamPoolState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the resource.
+         * @param createTime (String) The creation time of the resource.
          * 
          * @return builder
          * 
@@ -448,7 +448,7 @@ public final class IpamIpamPoolState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the resource.
+         * @param createTime (String) The creation time of the resource.
          * 
          * @return builder
          * 
@@ -480,7 +480,7 @@ public final class IpamIpamPoolState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param ipamPoolDescription The description of the IPAM address pool.
-         * It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with &#39;http:// &#39;or &#39;https. If it is not filled in, it is empty. The default value is empty.
+         * It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
          * 
          * @return builder
          * 
@@ -492,7 +492,7 @@ public final class IpamIpamPoolState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param ipamPoolDescription The description of the IPAM address pool.
-         * It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with &#39;http:// &#39;or &#39;https. If it is not filled in, it is empty. The default value is empty.
+         * It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
          * 
          * @return builder
          * 
@@ -586,7 +586,7 @@ public final class IpamIpamPoolState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId The ID of the IPAM hosting region.
+         * @param regionId (String) The ID of the IPAM hosting region.
          * 
          * @return builder
          * 
@@ -597,7 +597,7 @@ public final class IpamIpamPoolState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId The ID of the IPAM hosting region.
+         * @param regionId (String) The ID of the IPAM hosting region.
          * 
          * @return builder
          * 
@@ -653,7 +653,7 @@ public final class IpamIpamPoolState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status (String) The status of the resource.
          * 
          * @return builder
          * 
@@ -664,7 +664,7 @@ public final class IpamIpamPoolState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status (String) The status of the resource.
          * 
          * @return builder
          * 

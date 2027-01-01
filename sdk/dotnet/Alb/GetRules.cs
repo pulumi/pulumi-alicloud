@@ -594,6 +594,12 @@ namespace Pulumi.AliCloud.Alb
 
     public sealed class GetRulesArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// The direction of the forwarding rule. Valid values: `Request`, `Response`.
+        /// </summary>
+        [Input("direction")]
+        public string? Direction { get; set; }
+
         [Input("ids")]
         private List<string>? _ids;
 
@@ -668,6 +674,12 @@ namespace Pulumi.AliCloud.Alb
 
     public sealed class GetRulesInvokeArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// The direction of the forwarding rule. Valid values: `Request`, `Response`.
+        /// </summary>
+        [Input("direction")]
+        public Input<string>? Direction { get; set; }
+
         [Input("ids")]
         private InputList<string>? _ids;
 
@@ -745,6 +757,10 @@ namespace Pulumi.AliCloud.Alb
     public sealed class GetRulesResult
     {
         /// <summary>
+        /// (String, Available since v2.7.0) The direction of the forwarding rule.
+        /// </summary>
+        public readonly string? Direction;
+        /// <summary>
         /// The provider-assigned unique ID for this managed resource.
         /// </summary>
         public readonly string Id;
@@ -753,22 +769,24 @@ namespace Pulumi.AliCloud.Alb
         public readonly ImmutableArray<string> LoadBalancerIds;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Rule names.
+        /// (List) A list of Rule names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         public readonly ImmutableArray<string> RuleIds;
         /// <summary>
-        /// A list of Alb Rules. Each element contains the following attributes:
+        /// A list of Alb Rules.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetRulesRuleResult> Rules;
         /// <summary>
-        /// The status of the forwarding rule.
+        /// (String) The status of the forwarding rule.
         /// </summary>
         public readonly string? Status;
 
         [OutputConstructor]
         private GetRulesResult(
+            string? direction,
+
             string id,
 
             ImmutableArray<string> ids,
@@ -789,6 +807,7 @@ namespace Pulumi.AliCloud.Alb
 
             string? status)
         {
+            Direction = direction;
             Id = id;
             Ids = ids;
             ListenerIds = listenerIds;

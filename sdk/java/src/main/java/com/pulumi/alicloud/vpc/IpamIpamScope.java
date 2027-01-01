@@ -85,14 +85,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:vpc/ipamIpamScope:IpamIpamScope")
 public class IpamIpamScope extends com.pulumi.resources.CustomResource {
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public Output<String> createTime() {
@@ -114,7 +114,7 @@ public class IpamIpamScope extends com.pulumi.resources.CustomResource {
     }
     /**
      * The description of the IPAM&#39;s scope of action.
-     * It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with &#39;http:// &#39;or &#39;https. If it is not filled in, it is empty. The default value is empty.
+     * It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
      * 
      */
     @Export(name="ipamScopeDescription", refs={String.class}, tree="[0]")
@@ -122,7 +122,7 @@ public class IpamIpamScope extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The description of the IPAM&#39;s scope of action.
-     * It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with &#39;http:// &#39;or &#39;https. If it is not filled in, it is empty. The default value is empty.
+     * It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
      * 
      */
     public Output<Optional<String>> ipamScopeDescription() {
@@ -143,34 +143,28 @@ public class IpamIpamScope extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.ipamScopeName);
     }
     /**
-     * IPAM scope of action type:
-     * `private`.
-     * 
-     * &gt; **NOTE:**  Currently, only the role scope of the private network is supported.
+     * The IPAM scope type. Supported values:
      * 
      */
     @Export(name="ipamScopeType", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> ipamScopeType;
 
     /**
-     * @return IPAM scope of action type:
-     * `private`.
-     * 
-     * &gt; **NOTE:**  Currently, only the role scope of the private network is supported.
+     * @return The IPAM scope type. Supported values:
      * 
      */
     public Output<Optional<String>> ipamScopeType() {
         return Codegen.optional(this.ipamScopeType);
     }
     /**
-     * The region ID of the resource.
+     * (String) The region ID of the resource.
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return The region ID of the resource.
+     * @return (String) The region ID of the resource.
      * 
      */
     public Output<String> regionId() {
@@ -191,14 +185,14 @@ public class IpamIpamScope extends com.pulumi.resources.CustomResource {
         return this.resourceGroupId;
     }
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Output<String> status() {

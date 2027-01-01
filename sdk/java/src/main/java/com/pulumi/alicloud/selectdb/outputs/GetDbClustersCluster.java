@@ -15,57 +15,57 @@ import java.util.Objects;
 @CustomType
 public final class GetDbClustersCluster {
     /**
-     * @return The cache size for DBCluster.
+     * @return (Int) The cache size for DBCluster.
      * 
      */
     private Integer cacheSize;
     /**
-     * @return The cpu resource amount of DBCluster. Depends on `dbClusterClass`.
+     * @return (Int) The cpu resource amount of DBCluster. Depends on `dbClusterClass`.
      * 
      */
     private Integer cpu;
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     private String createTime;
     /**
-     * @return The DBCluster class. dbClusterClass has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
+     * @return (String) The DBCluster class. `dbClusterClass` has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
      * 
      */
     private String dbClusterClass;
     /**
-     * @return The DBCluster description.
+     * @return (String) The DBCluster description.
      * 
      */
     private String dbClusterDescription;
     /**
-     * @return The cluster ID.
+     * @return (String) The cluster ID.
      * 
      */
     private String dbClusterId;
     /**
-     * @return The instance ID.
+     * @return (String) The instance ID.
      * 
      */
     private String dbInstanceId;
     /**
-     * @return The Engine of the DBCluster.
+     * @return (String) The Engine of the DBCluster.
      * 
      */
     private String engine;
     /**
-     * @return The engine version of the DBCluster.
+     * @return (String) The engine version of the DBCluster.
      * 
      */
     private String engineVersion;
     /**
-     * @return The resource ID in terraform of DBCluster. It formats as &lt;db_instance_id&gt;:&lt;db_cluster_id&gt;.
+     * @return (String) The resource ID in terraform of DBCluster. It formats as `&lt;db_instance_id&gt;:&lt;db_cluster_id&gt;`.
      * 
      */
     private String id;
     /**
-     * @return The memory resource amount of DBCluster. Depends on `dbClusterClass`.
+     * @return (Int) The memory resource amount of DBCluster. Depends on `dbClusterClass`.
      * 
      */
     private Integer memory;
@@ -80,104 +80,104 @@ public final class GetDbClustersCluster {
      */
     private List<GetDbClustersClusterParam> params;
     /**
-     * @return The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
+     * @return (String) The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
      * 
      */
     private String paymentType;
     /**
-     * @return The ID of region for the cluster.
+     * @return (String) The ID of region for the cluster.
      * 
      */
     private String regionId;
     /**
-     * @return The status of the DBCluster. Valid values: `ACTIVATION`,`CREATING`,`DELETING`,`RESTARTING`,`ORDER_PREPARING`.
+     * @return (String) The status of the DBCluster. Valid values: `ACTIVATION`,`CREATING`,`DELETING`,`RESTARTING`,`ORDER_PREPARING`.
      * 
      */
     private String status;
     /**
-     * @return The ID of the VPC for the cluster.
+     * @return (String) The ID of the VPC for the cluster.
      * 
      */
     private String vpcId;
     /**
-     * @return The ID of zone for the cluster.
+     * @return (String) The ID of zone for the cluster.
      * 
      */
     private String zoneId;
 
     private GetDbClustersCluster() {}
     /**
-     * @return The cache size for DBCluster.
+     * @return (Int) The cache size for DBCluster.
      * 
      */
     public Integer cacheSize() {
         return this.cacheSize;
     }
     /**
-     * @return The cpu resource amount of DBCluster. Depends on `dbClusterClass`.
+     * @return (Int) The cpu resource amount of DBCluster. Depends on `dbClusterClass`.
      * 
      */
     public Integer cpu() {
         return this.cpu;
     }
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The DBCluster class. dbClusterClass has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
+     * @return (String) The DBCluster class. `dbClusterClass` has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
      * 
      */
     public String dbClusterClass() {
         return this.dbClusterClass;
     }
     /**
-     * @return The DBCluster description.
+     * @return (String) The DBCluster description.
      * 
      */
     public String dbClusterDescription() {
         return this.dbClusterDescription;
     }
     /**
-     * @return The cluster ID.
+     * @return (String) The cluster ID.
      * 
      */
     public String dbClusterId() {
         return this.dbClusterId;
     }
     /**
-     * @return The instance ID.
+     * @return (String) The instance ID.
      * 
      */
     public String dbInstanceId() {
         return this.dbInstanceId;
     }
     /**
-     * @return The Engine of the DBCluster.
+     * @return (String) The Engine of the DBCluster.
      * 
      */
     public String engine() {
         return this.engine;
     }
     /**
-     * @return The engine version of the DBCluster.
+     * @return (String) The engine version of the DBCluster.
      * 
      */
     public String engineVersion() {
         return this.engineVersion;
     }
     /**
-     * @return The resource ID in terraform of DBCluster. It formats as &lt;db_instance_id&gt;:&lt;db_cluster_id&gt;.
+     * @return (String) The resource ID in terraform of DBCluster. It formats as `&lt;db_instance_id&gt;:&lt;db_cluster_id&gt;`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The memory resource amount of DBCluster. Depends on `dbClusterClass`.
+     * @return (Int) The memory resource amount of DBCluster. Depends on `dbClusterClass`.
      * 
      */
     public Integer memory() {
@@ -198,35 +198,35 @@ public final class GetDbClustersCluster {
         return this.params;
     }
     /**
-     * @return The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
+     * @return (String) The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
      * 
      */
     public String paymentType() {
         return this.paymentType;
     }
     /**
-     * @return The ID of region for the cluster.
+     * @return (String) The ID of region for the cluster.
      * 
      */
     public String regionId() {
         return this.regionId;
     }
     /**
-     * @return The status of the DBCluster. Valid values: `ACTIVATION`,`CREATING`,`DELETING`,`RESTARTING`,`ORDER_PREPARING`.
+     * @return (String) The status of the DBCluster. Valid values: `ACTIVATION`,`CREATING`,`DELETING`,`RESTARTING`,`ORDER_PREPARING`.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The ID of the VPC for the cluster.
+     * @return (String) The ID of the VPC for the cluster.
      * 
      */
     public String vpcId() {
         return this.vpcId;
     }
     /**
-     * @return The ID of zone for the cluster.
+     * @return (String) The ID of zone for the cluster.
      * 
      */
     public String zoneId() {

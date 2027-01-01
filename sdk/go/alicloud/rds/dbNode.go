@@ -131,11 +131,11 @@ type DbNode struct {
 	ClassCode pulumi.StringOutput `pulumi:"classCode"`
 	// The Id of instance that can run database.
 	DbInstanceId pulumi.StringOutput `pulumi:"dbInstanceId"`
-	// The ID of the node.
+	// (String) The ID of the node.
 	NodeId pulumi.StringOutput `pulumi:"nodeId"`
-	// The region ID of the node.
+	// (String) The region ID of the node.
 	NodeRegionId pulumi.StringOutput `pulumi:"nodeRegionId"`
-	// The role of node.
+	// (String) The role of node.
 	NodeRole pulumi.StringOutput `pulumi:"nodeRole"`
 	// The zone ID of the node.
 	ZoneId pulumi.StringOutput `pulumi:"zoneId"`
@@ -184,11 +184,11 @@ type dbNodeState struct {
 	ClassCode *string `pulumi:"classCode"`
 	// The Id of instance that can run database.
 	DbInstanceId *string `pulumi:"dbInstanceId"`
-	// The ID of the node.
+	// (String) The ID of the node.
 	NodeId *string `pulumi:"nodeId"`
-	// The region ID of the node.
+	// (String) The region ID of the node.
 	NodeRegionId *string `pulumi:"nodeRegionId"`
-	// The role of node.
+	// (String) The role of node.
 	NodeRole *string `pulumi:"nodeRole"`
 	// The zone ID of the node.
 	ZoneId *string `pulumi:"zoneId"`
@@ -199,11 +199,11 @@ type DbNodeState struct {
 	ClassCode pulumi.StringPtrInput
 	// The Id of instance that can run database.
 	DbInstanceId pulumi.StringPtrInput
-	// The ID of the node.
+	// (String) The ID of the node.
 	NodeId pulumi.StringPtrInput
-	// The region ID of the node.
+	// (String) The region ID of the node.
 	NodeRegionId pulumi.StringPtrInput
-	// The role of node.
+	// (String) The role of node.
 	NodeRole pulumi.StringPtrInput
 	// The zone ID of the node.
 	ZoneId pulumi.StringPtrInput
@@ -335,17 +335,17 @@ func (o DbNodeOutput) DbInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *DbNode) pulumi.StringOutput { return v.DbInstanceId }).(pulumi.StringOutput)
 }
 
-// The ID of the node.
+// (String) The ID of the node.
 func (o DbNodeOutput) NodeId() pulumi.StringOutput {
 	return o.ApplyT(func(v *DbNode) pulumi.StringOutput { return v.NodeId }).(pulumi.StringOutput)
 }
 
-// The region ID of the node.
+// (String) The region ID of the node.
 func (o DbNodeOutput) NodeRegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *DbNode) pulumi.StringOutput { return v.NodeRegionId }).(pulumi.StringOutput)
 }
 
-// The role of node.
+// (String) The role of node.
 func (o DbNodeOutput) NodeRole() pulumi.StringOutput {
 	return o.ApplyT(func(v *DbNode) pulumi.StringOutput { return v.NodeRole }).(pulumi.StringOutput)
 }

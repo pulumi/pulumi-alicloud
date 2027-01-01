@@ -14,17 +14,17 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ScalingConfigurationNetworkInterface {
     /**
-     * @return The ENI type. If you specify NetworkInterfaces.N, specify at least one primary ENI. You cannot specify SecurityGroupId or SecurityGroupIds.N. Valid values: Primary, Secondary.
+     * @return The ENI type. If you specify NetworkInterfaces.N, specify at least one primary ENI. You cannot specify SecurityGroupId or SecurityGroupIds.N. Valid values: `Primary`, `Secondary`.
      * 
      */
     private @Nullable String instanceType;
     /**
-     * @return The number of randomly generated IPv6 addresses that you want to assign to primary ENI N.
+     * @return The number of randomly generated IPv6 addresses that you want to assign to primary ENI N. Setting it to `0` or removing it from the configuration stops requesting IPv6 addresses: the parameter is left out of the request and the Auto Scaling service drops the previously requested count.
      * 
      */
     private @Nullable Integer ipv6AddressCount;
     /**
-     * @return The communication mode of the ENI. Valid values: Standard, HighPerformance.
+     * @return The communication mode of the ENI. Valid values: `Standard`, `HighPerformance`.
      * 
      */
     private @Nullable String networkInterfaceTrafficMode;
@@ -36,21 +36,21 @@ public final class ScalingConfigurationNetworkInterface {
 
     private ScalingConfigurationNetworkInterface() {}
     /**
-     * @return The ENI type. If you specify NetworkInterfaces.N, specify at least one primary ENI. You cannot specify SecurityGroupId or SecurityGroupIds.N. Valid values: Primary, Secondary.
+     * @return The ENI type. If you specify NetworkInterfaces.N, specify at least one primary ENI. You cannot specify SecurityGroupId or SecurityGroupIds.N. Valid values: `Primary`, `Secondary`.
      * 
      */
     public Optional<String> instanceType() {
         return Optional.ofNullable(this.instanceType);
     }
     /**
-     * @return The number of randomly generated IPv6 addresses that you want to assign to primary ENI N.
+     * @return The number of randomly generated IPv6 addresses that you want to assign to primary ENI N. Setting it to `0` or removing it from the configuration stops requesting IPv6 addresses: the parameter is left out of the request and the Auto Scaling service drops the previously requested count.
      * 
      */
     public Optional<Integer> ipv6AddressCount() {
         return Optional.ofNullable(this.ipv6AddressCount);
     }
     /**
-     * @return The communication mode of the ENI. Valid values: Standard, HighPerformance.
+     * @return The communication mode of the ENI. Valid values: `Standard`, `HighPerformance`.
      * 
      */
     public Optional<String> networkInterfaceTrafficMode() {

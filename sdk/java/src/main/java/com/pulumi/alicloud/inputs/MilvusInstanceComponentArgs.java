@@ -69,14 +69,14 @@ public final class MilvusInstanceComponentArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * Default Normal. The Query Node is configured with the capacity type, performance type, and capacity type Large, and the rest are configured with Normal.
+     * Default Normal. The Query Node is configured with the capacity type, performance type, and capacity type Large, and the rest are configured with Normal. Valid values: `Normal`, `Large`.
      * 
      */
     @Import(name="diskSizeType")
     private @Nullable Output<String> diskSizeType;
 
     /**
-     * @return Default Normal. The Query Node is configured with the capacity type, performance type, and capacity type Large, and the rest are configured with Normal.
+     * @return Default Normal. The Query Node is configured with the capacity type, performance type, and capacity type Large, and the rest are configured with Normal. Valid values: `Normal`, `Large`.
      * 
      */
     public Optional<Output<String>> diskSizeType() {
@@ -244,7 +244,7 @@ public final class MilvusInstanceComponentArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param diskSizeType Default Normal. The Query Node is configured with the capacity type, performance type, and capacity type Large, and the rest are configured with Normal.
+         * @param diskSizeType Default Normal. The Query Node is configured with the capacity type, performance type, and capacity type Large, and the rest are configured with Normal. Valid values: `Normal`, `Large`.
          * 
          * @return builder
          * 
@@ -255,7 +255,7 @@ public final class MilvusInstanceComponentArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param diskSizeType Default Normal. The Query Node is configured with the capacity type, performance type, and capacity type Large, and the rest are configured with Normal.
+         * @param diskSizeType Default Normal. The Query Node is configured with the capacity type, performance type, and capacity type Large, and the rest are configured with Normal. Valid values: `Normal`, `Large`.
          * 
          * @return builder
          * 

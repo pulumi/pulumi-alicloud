@@ -221,7 +221,7 @@ namespace Pulumi.AliCloud.Apig
     {
         public readonly bool? EnableDetails;
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. The ID of the gateway instance.
+        /// (String) The ID of the gateway instance.
         /// </summary>
         public readonly string? GatewayId;
         /// <summary>
@@ -229,25 +229,25 @@ namespace Pulumi.AliCloud.Apig
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Source IDs.
+        /// (List) A list of Source IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of name of Sources.
+        /// (List) A list of name of Sources.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The ID of the resource group.
+        /// (String) The ID of the resource group.
         /// </summary>
         public readonly string? ResourceGroupId;
         /// <summary>
-        /// A list of Source Entries. Each element contains the following attributes:
+        /// A list of Source Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetSourcesSourceResult> Sources;
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. The type of the source.
+        /// (String) The type of the source.
         /// </summary>
         public readonly string? Type;
 

@@ -15,6 +15,10 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class GetCustomLinesResult {
+    /**
+     * @return (String) The Domain name.
+     * 
+     */
     private String domainName;
     private @Nullable Boolean enableDetails;
     /**
@@ -24,12 +28,24 @@ public final class GetCustomLinesResult {
     private String id;
     private List<String> ids;
     private @Nullable String lang;
+    /**
+     * @return A list of Alidns Custom Lines.
+     * 
+     */
     private List<GetCustomLinesLine> lines;
     private @Nullable String nameRegex;
+    /**
+     * @return (List) A list of Custom Line names.
+     * 
+     */
     private List<String> names;
     private @Nullable String outputFile;
 
     private GetCustomLinesResult() {}
+    /**
+     * @return (String) The Domain name.
+     * 
+     */
     public String domainName() {
         return this.domainName;
     }
@@ -49,12 +65,20 @@ public final class GetCustomLinesResult {
     public Optional<String> lang() {
         return Optional.ofNullable(this.lang);
     }
+    /**
+     * @return A list of Alidns Custom Lines.
+     * 
+     */
     public List<GetCustomLinesLine> lines() {
         return this.lines;
     }
     public Optional<String> nameRegex() {
         return Optional.ofNullable(this.nameRegex);
     }
+    /**
+     * @return (List) A list of Custom Line names.
+     * 
+     */
     public List<String> names() {
         return this.names;
     }

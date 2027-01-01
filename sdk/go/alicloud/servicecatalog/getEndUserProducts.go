@@ -69,11 +69,11 @@ type GetEndUserProductsArgs struct {
 
 // A collection of values returned by getEndUserProducts.
 type GetEndUserProductsResult struct {
-	// A list of End User Product Entries. Each element contains the following attributes:
+	// A list of End User Product Entries.
 	EndUserProducts []GetEndUserProductsEndUserProduct `pulumi:"endUserProducts"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of End User Product IDs.
+	// (List) A list of End User Product IDs.
 	Ids        []string `pulumi:"ids"`
 	NameRegex  *string  `pulumi:"nameRegex"`
 	OutputFile *string  `pulumi:"outputFile"`
@@ -123,7 +123,7 @@ func (o GetEndUserProductsResultOutput) ToGetEndUserProductsResultOutputWithCont
 	return o
 }
 
-// A list of End User Product Entries. Each element contains the following attributes:
+// A list of End User Product Entries.
 func (o GetEndUserProductsResultOutput) EndUserProducts() GetEndUserProductsEndUserProductArrayOutput {
 	return o.ApplyT(func(v GetEndUserProductsResult) []GetEndUserProductsEndUserProduct { return v.EndUserProducts }).(GetEndUserProductsEndUserProductArrayOutput)
 }
@@ -133,7 +133,7 @@ func (o GetEndUserProductsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEndUserProductsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of End User Product IDs.
+// (List) A list of End User Product IDs.
 func (o GetEndUserProductsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEndUserProductsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }

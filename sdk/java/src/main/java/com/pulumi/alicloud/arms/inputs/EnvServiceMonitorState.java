@@ -46,14 +46,14 @@ public final class EnvServiceMonitorState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The name of the resource.
+     * (String) The name of the resource.
      * 
      */
     @Import(name="envServiceMonitorName")
     private @Nullable Output<String> envServiceMonitorName;
 
     /**
-     * @return The name of the resource.
+     * @return (String) The name of the resource.
      * 
      */
     public Optional<Output<String>> envServiceMonitorName() {
@@ -76,14 +76,14 @@ public final class EnvServiceMonitorState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The namespace where the resource is located.
+     * (String) The namespace where the resource is located.
      * 
      */
     @Import(name="namespace")
     private @Nullable Output<String> namespace;
 
     /**
-     * @return The namespace where the resource is located.
+     * @return (String) The namespace where the resource is located.
      * 
      */
     public Optional<Output<String>> namespace() {
@@ -91,14 +91,14 @@ public final class EnvServiceMonitorState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * Status: run, stop.
+     * (String) Status: run, stop.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Status: run, stop.
+     * @return (String) Status: run, stop.
      * 
      */
     public Optional<Output<String>> status() {
@@ -177,7 +177,7 @@ public final class EnvServiceMonitorState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param envServiceMonitorName The name of the resource.
+         * @param envServiceMonitorName (String) The name of the resource.
          * 
          * @return builder
          * 
@@ -188,7 +188,7 @@ public final class EnvServiceMonitorState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param envServiceMonitorName The name of the resource.
+         * @param envServiceMonitorName (String) The name of the resource.
          * 
          * @return builder
          * 
@@ -219,7 +219,7 @@ public final class EnvServiceMonitorState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param namespace The namespace where the resource is located.
+         * @param namespace (String) The namespace where the resource is located.
          * 
          * @return builder
          * 
@@ -230,7 +230,7 @@ public final class EnvServiceMonitorState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param namespace The namespace where the resource is located.
+         * @param namespace (String) The namespace where the resource is located.
          * 
          * @return builder
          * 
@@ -240,7 +240,7 @@ public final class EnvServiceMonitorState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param status Status: run, stop.
+         * @param status (String) Status: run, stop.
          * 
          * @return builder
          * 
@@ -251,7 +251,7 @@ public final class EnvServiceMonitorState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param status Status: run, stop.
+         * @param status (String) Status: run, stop.
          * 
          * @return builder
          * 

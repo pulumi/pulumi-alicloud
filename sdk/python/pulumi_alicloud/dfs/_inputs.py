@@ -24,11 +24,11 @@ __all__ = [
 class VscMountPointInstanceArgsDict(TypedDict):
     instance_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The ID of the ECS instance to which the HDFS file system is mounted.
+    (String) The ID of the ECS instance to which the HDFS file system is mounted.
     """
     status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The status of the ECS instance on which the HDFS file system is mounted.
+    (String) The status of the ECS instance on which the HDFS file system is mounted.
     """
     vscs: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['VscMountPointInstanceVscArgsDict']]]]]
     """
@@ -42,8 +42,8 @@ class VscMountPointInstanceArgs:
                  status: pulumi.Input[Optional[_builtins.str]] = None,
                  vscs: pulumi.Input[Optional[Sequence[pulumi.Input['VscMountPointInstanceVscArgs']]]] = None):
         """
-        :param pulumi.Input[_builtins.str] instance_id: The ID of the ECS instance to which the HDFS file system is mounted.
-        :param pulumi.Input[_builtins.str] status: The status of the ECS instance on which the HDFS file system is mounted.
+        :param pulumi.Input[_builtins.str] instance_id: (String) The ID of the ECS instance to which the HDFS file system is mounted.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the ECS instance on which the HDFS file system is mounted.
         :param pulumi.Input[Sequence[pulumi.Input['VscMountPointInstanceVscArgs']]] vscs: The VSC list of mounted HDFS file systems.
         """
         if instance_id is not None:
@@ -57,7 +57,7 @@ class VscMountPointInstanceArgs:
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the ECS instance to which the HDFS file system is mounted.
+        (String) The ID of the ECS instance to which the HDFS file system is mounted.
         """
         return pulumi.get(self, "instance_id")
 
@@ -69,7 +69,7 @@ class VscMountPointInstanceArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the ECS instance on which the HDFS file system is mounted.
+        (String) The status of the ECS instance on which the HDFS file system is mounted.
         """
         return pulumi.get(self, "status")
 
@@ -93,15 +93,15 @@ class VscMountPointInstanceArgs:
 class VscMountPointInstanceVscArgsDict(TypedDict):
     vsc_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    VSC Channel primary key representation, used to retrieve the specified VSC Channel.
+    (String) VSC Channel primary key representation, used to retrieve the specified VSC Channel.
     """
     vsc_status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    VSC Mount status.
+    (String) VSC Mount status.
     """
     vsc_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The VSC type.
+    (String) The VSC type.
     """
 
 @pulumi.input_type
@@ -111,9 +111,9 @@ class VscMountPointInstanceVscArgs:
                  vsc_status: pulumi.Input[Optional[_builtins.str]] = None,
                  vsc_type: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] vsc_id: VSC Channel primary key representation, used to retrieve the specified VSC Channel.
-        :param pulumi.Input[_builtins.str] vsc_status: VSC Mount status.
-        :param pulumi.Input[_builtins.str] vsc_type: The VSC type.
+        :param pulumi.Input[_builtins.str] vsc_id: (String) VSC Channel primary key representation, used to retrieve the specified VSC Channel.
+        :param pulumi.Input[_builtins.str] vsc_status: (String) VSC Mount status.
+        :param pulumi.Input[_builtins.str] vsc_type: (String) The VSC type.
         """
         if vsc_id is not None:
             pulumi.set(__self__, "vsc_id", vsc_id)
@@ -126,7 +126,7 @@ class VscMountPointInstanceVscArgs:
     @pulumi.getter(name="vscId")
     def vsc_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        VSC Channel primary key representation, used to retrieve the specified VSC Channel.
+        (String) VSC Channel primary key representation, used to retrieve the specified VSC Channel.
         """
         return pulumi.get(self, "vsc_id")
 
@@ -138,7 +138,7 @@ class VscMountPointInstanceVscArgs:
     @pulumi.getter(name="vscStatus")
     def vsc_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        VSC Mount status.
+        (String) VSC Mount status.
         """
         return pulumi.get(self, "vsc_status")
 
@@ -150,7 +150,7 @@ class VscMountPointInstanceVscArgs:
     @pulumi.getter(name="vscType")
     def vsc_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The VSC type.
+        (String) The VSC type.
         """
         return pulumi.get(self, "vsc_type")
 

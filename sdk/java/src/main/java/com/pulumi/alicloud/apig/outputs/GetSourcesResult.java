@@ -17,7 +17,7 @@ import javax.annotation.Nullable;
 public final class GetSourcesResult {
     private @Nullable Boolean enableDetails;
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The ID of the gateway instance.
+     * @return (String) The ID of the gateway instance.
      * 
      */
     private @Nullable String gatewayId;
@@ -27,29 +27,29 @@ public final class GetSourcesResult {
      */
     private String id;
     /**
-     * @return A list of Source IDs.
+     * @return (List) A list of Source IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of name of Sources.
+     * @return (List) A list of name of Sources.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The ID of the resource group.
+     * @return (String) The ID of the resource group.
      * 
      */
     private @Nullable String resourceGroupId;
     /**
-     * @return A list of Source Entries. Each element contains the following attributes:
+     * @return A list of Source Entries.
      * 
      */
     private List<GetSourcesSource> sources;
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The type of the source.
+     * @return (String) The type of the source.
      * 
      */
     private @Nullable String type;
@@ -59,7 +59,7 @@ public final class GetSourcesResult {
         return Optional.ofNullable(this.enableDetails);
     }
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The ID of the gateway instance.
+     * @return (String) The ID of the gateway instance.
      * 
      */
     public Optional<String> gatewayId() {
@@ -73,7 +73,7 @@ public final class GetSourcesResult {
         return this.id;
     }
     /**
-     * @return A list of Source IDs.
+     * @return (List) A list of Source IDs.
      * 
      */
     public List<String> ids() {
@@ -83,7 +83,7 @@ public final class GetSourcesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of name of Sources.
+     * @return (List) A list of name of Sources.
      * 
      */
     public List<String> names() {
@@ -93,21 +93,21 @@ public final class GetSourcesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The ID of the resource group.
+     * @return (String) The ID of the resource group.
      * 
      */
     public Optional<String> resourceGroupId() {
         return Optional.ofNullable(this.resourceGroupId);
     }
     /**
-     * @return A list of Source Entries. Each element contains the following attributes:
+     * @return A list of Source Entries.
      * 
      */
     public List<GetSourcesSource> sources() {
         return this.sources;
     }
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The type of the source.
+     * @return (String) The type of the source.
      * 
      */
     public Optional<String> type() {

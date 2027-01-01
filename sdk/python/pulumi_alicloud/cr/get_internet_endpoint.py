@@ -45,7 +45,7 @@ class GetInternetEndpointResult:
     @pulumi.getter
     def entries(self) -> Sequence['outputs.GetInternetEndpointEntryResult']:
         """
-        The ACL entries of the Internet endpoint. Each element contains:
+        The ACL entries of the Internet endpoint.
         """
         return pulumi.get(self, "entries")
 
@@ -66,7 +66,7 @@ class GetInternetEndpointResult:
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the Internet endpoint.
+        (String) The status of the Internet endpoint.
         """
         return pulumi.get(self, "status")
 

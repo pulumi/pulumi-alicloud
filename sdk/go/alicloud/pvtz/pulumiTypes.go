@@ -137,10 +137,311 @@ func (o EndpointIpConfigArrayOutput) Index(i pulumi.IntInput) EndpointIpConfigOu
 	}).(EndpointIpConfigOutput)
 }
 
+type InboundEndpointIpConfig struct {
+	// The availability zone ID of the VSwitch.
+	AzId string `pulumi:"azId"`
+	// The subnet mask, in the CIDR format of the VSwitch.
+	CidrBlock string `pulumi:"cidrBlock"`
+	// The IP address within the subnet mask range. It must not be an empty string. If you omit it when the endpoint is created, the system assigns an IP address from the VSwitch. If you set it, the value is kept in the configuration and sent on update instead of being replaced by an automatically assigned address. If you only remove an explicitly configured `ip` from the configuration, the address that is currently in use is kept and no IP change is sent for that entry. If `ipConfigs` changes while an entry has no explicit `ip`, that entry is sent without an address and the system assigns one.
+	Ip *string `pulumi:"ip"`
+	// The VSwitch ID.
+	VswitchId string `pulumi:"vswitchId"`
+}
+
+// InboundEndpointIpConfigInput is an input type that accepts InboundEndpointIpConfigArgs and InboundEndpointIpConfigOutput values.
+// You can construct a concrete instance of `InboundEndpointIpConfigInput` via:
+//
+//	InboundEndpointIpConfigArgs{...}
+type InboundEndpointIpConfigInput interface {
+	pulumi.Input
+
+	ToInboundEndpointIpConfigOutput() InboundEndpointIpConfigOutput
+	ToInboundEndpointIpConfigOutputWithContext(context.Context) InboundEndpointIpConfigOutput
+}
+
+type InboundEndpointIpConfigArgs struct {
+	// The availability zone ID of the VSwitch.
+	AzId pulumi.StringInput `pulumi:"azId"`
+	// The subnet mask, in the CIDR format of the VSwitch.
+	CidrBlock pulumi.StringInput `pulumi:"cidrBlock"`
+	// The IP address within the subnet mask range. It must not be an empty string. If you omit it when the endpoint is created, the system assigns an IP address from the VSwitch. If you set it, the value is kept in the configuration and sent on update instead of being replaced by an automatically assigned address. If you only remove an explicitly configured `ip` from the configuration, the address that is currently in use is kept and no IP change is sent for that entry. If `ipConfigs` changes while an entry has no explicit `ip`, that entry is sent without an address and the system assigns one.
+	Ip pulumi.StringPtrInput `pulumi:"ip"`
+	// The VSwitch ID.
+	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
+}
+
+func (InboundEndpointIpConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*InboundEndpointIpConfig)(nil)).Elem()
+}
+
+func (i InboundEndpointIpConfigArgs) ToInboundEndpointIpConfigOutput() InboundEndpointIpConfigOutput {
+	return i.ToInboundEndpointIpConfigOutputWithContext(context.Background())
+}
+
+func (i InboundEndpointIpConfigArgs) ToInboundEndpointIpConfigOutputWithContext(ctx context.Context) InboundEndpointIpConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InboundEndpointIpConfigOutput)
+}
+
+// InboundEndpointIpConfigArrayInput is an input type that accepts InboundEndpointIpConfigArray and InboundEndpointIpConfigArrayOutput values.
+// You can construct a concrete instance of `InboundEndpointIpConfigArrayInput` via:
+//
+//	InboundEndpointIpConfigArray{ InboundEndpointIpConfigArgs{...} }
+type InboundEndpointIpConfigArrayInput interface {
+	pulumi.Input
+
+	ToInboundEndpointIpConfigArrayOutput() InboundEndpointIpConfigArrayOutput
+	ToInboundEndpointIpConfigArrayOutputWithContext(context.Context) InboundEndpointIpConfigArrayOutput
+}
+
+type InboundEndpointIpConfigArray []InboundEndpointIpConfigInput
+
+func (InboundEndpointIpConfigArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]InboundEndpointIpConfig)(nil)).Elem()
+}
+
+func (i InboundEndpointIpConfigArray) ToInboundEndpointIpConfigArrayOutput() InboundEndpointIpConfigArrayOutput {
+	return i.ToInboundEndpointIpConfigArrayOutputWithContext(context.Background())
+}
+
+func (i InboundEndpointIpConfigArray) ToInboundEndpointIpConfigArrayOutputWithContext(ctx context.Context) InboundEndpointIpConfigArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InboundEndpointIpConfigArrayOutput)
+}
+
+type InboundEndpointIpConfigOutput struct{ *pulumi.OutputState }
+
+func (InboundEndpointIpConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*InboundEndpointIpConfig)(nil)).Elem()
+}
+
+func (o InboundEndpointIpConfigOutput) ToInboundEndpointIpConfigOutput() InboundEndpointIpConfigOutput {
+	return o
+}
+
+func (o InboundEndpointIpConfigOutput) ToInboundEndpointIpConfigOutputWithContext(ctx context.Context) InboundEndpointIpConfigOutput {
+	return o
+}
+
+// The availability zone ID of the VSwitch.
+func (o InboundEndpointIpConfigOutput) AzId() pulumi.StringOutput {
+	return o.ApplyT(func(v InboundEndpointIpConfig) string { return v.AzId }).(pulumi.StringOutput)
+}
+
+// The subnet mask, in the CIDR format of the VSwitch.
+func (o InboundEndpointIpConfigOutput) CidrBlock() pulumi.StringOutput {
+	return o.ApplyT(func(v InboundEndpointIpConfig) string { return v.CidrBlock }).(pulumi.StringOutput)
+}
+
+// The IP address within the subnet mask range. It must not be an empty string. If you omit it when the endpoint is created, the system assigns an IP address from the VSwitch. If you set it, the value is kept in the configuration and sent on update instead of being replaced by an automatically assigned address. If you only remove an explicitly configured `ip` from the configuration, the address that is currently in use is kept and no IP change is sent for that entry. If `ipConfigs` changes while an entry has no explicit `ip`, that entry is sent without an address and the system assigns one.
+func (o InboundEndpointIpConfigOutput) Ip() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v InboundEndpointIpConfig) *string { return v.Ip }).(pulumi.StringPtrOutput)
+}
+
+// The VSwitch ID.
+func (o InboundEndpointIpConfigOutput) VswitchId() pulumi.StringOutput {
+	return o.ApplyT(func(v InboundEndpointIpConfig) string { return v.VswitchId }).(pulumi.StringOutput)
+}
+
+type InboundEndpointIpConfigArrayOutput struct{ *pulumi.OutputState }
+
+func (InboundEndpointIpConfigArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]InboundEndpointIpConfig)(nil)).Elem()
+}
+
+func (o InboundEndpointIpConfigArrayOutput) ToInboundEndpointIpConfigArrayOutput() InboundEndpointIpConfigArrayOutput {
+	return o
+}
+
+func (o InboundEndpointIpConfigArrayOutput) ToInboundEndpointIpConfigArrayOutputWithContext(ctx context.Context) InboundEndpointIpConfigArrayOutput {
+	return o
+}
+
+func (o InboundEndpointIpConfigArrayOutput) Index(i pulumi.IntInput) InboundEndpointIpConfigOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) InboundEndpointIpConfig {
+		return vs[0].([]InboundEndpointIpConfig)[vs[1].(int)]
+	}).(InboundEndpointIpConfigOutput)
+}
+
+type InboundEndpointTimeouts struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create *string `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete *string `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update *string `pulumi:"update"`
+}
+
+// InboundEndpointTimeoutsInput is an input type that accepts InboundEndpointTimeoutsArgs and InboundEndpointTimeoutsOutput values.
+// You can construct a concrete instance of `InboundEndpointTimeoutsInput` via:
+//
+//	InboundEndpointTimeoutsArgs{...}
+type InboundEndpointTimeoutsInput interface {
+	pulumi.Input
+
+	ToInboundEndpointTimeoutsOutput() InboundEndpointTimeoutsOutput
+	ToInboundEndpointTimeoutsOutputWithContext(context.Context) InboundEndpointTimeoutsOutput
+}
+
+type InboundEndpointTimeoutsArgs struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete pulumi.StringPtrInput `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update pulumi.StringPtrInput `pulumi:"update"`
+}
+
+func (InboundEndpointTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*InboundEndpointTimeouts)(nil)).Elem()
+}
+
+func (i InboundEndpointTimeoutsArgs) ToInboundEndpointTimeoutsOutput() InboundEndpointTimeoutsOutput {
+	return i.ToInboundEndpointTimeoutsOutputWithContext(context.Background())
+}
+
+func (i InboundEndpointTimeoutsArgs) ToInboundEndpointTimeoutsOutputWithContext(ctx context.Context) InboundEndpointTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InboundEndpointTimeoutsOutput)
+}
+
+func (i InboundEndpointTimeoutsArgs) ToInboundEndpointTimeoutsPtrOutput() InboundEndpointTimeoutsPtrOutput {
+	return i.ToInboundEndpointTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i InboundEndpointTimeoutsArgs) ToInboundEndpointTimeoutsPtrOutputWithContext(ctx context.Context) InboundEndpointTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InboundEndpointTimeoutsOutput).ToInboundEndpointTimeoutsPtrOutputWithContext(ctx)
+}
+
+// InboundEndpointTimeoutsPtrInput is an input type that accepts InboundEndpointTimeoutsArgs, InboundEndpointTimeoutsPtr and InboundEndpointTimeoutsPtrOutput values.
+// You can construct a concrete instance of `InboundEndpointTimeoutsPtrInput` via:
+//
+//	        InboundEndpointTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type InboundEndpointTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToInboundEndpointTimeoutsPtrOutput() InboundEndpointTimeoutsPtrOutput
+	ToInboundEndpointTimeoutsPtrOutputWithContext(context.Context) InboundEndpointTimeoutsPtrOutput
+}
+
+type inboundEndpointTimeoutsPtrType InboundEndpointTimeoutsArgs
+
+func InboundEndpointTimeoutsPtr(v *InboundEndpointTimeoutsArgs) InboundEndpointTimeoutsPtrInput {
+	return (*inboundEndpointTimeoutsPtrType)(v)
+}
+
+func (*inboundEndpointTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**InboundEndpointTimeouts)(nil)).Elem()
+}
+
+func (i *inboundEndpointTimeoutsPtrType) ToInboundEndpointTimeoutsPtrOutput() InboundEndpointTimeoutsPtrOutput {
+	return i.ToInboundEndpointTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *inboundEndpointTimeoutsPtrType) ToInboundEndpointTimeoutsPtrOutputWithContext(ctx context.Context) InboundEndpointTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InboundEndpointTimeoutsPtrOutput)
+}
+
+type InboundEndpointTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (InboundEndpointTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*InboundEndpointTimeouts)(nil)).Elem()
+}
+
+func (o InboundEndpointTimeoutsOutput) ToInboundEndpointTimeoutsOutput() InboundEndpointTimeoutsOutput {
+	return o
+}
+
+func (o InboundEndpointTimeoutsOutput) ToInboundEndpointTimeoutsOutputWithContext(ctx context.Context) InboundEndpointTimeoutsOutput {
+	return o
+}
+
+func (o InboundEndpointTimeoutsOutput) ToInboundEndpointTimeoutsPtrOutput() InboundEndpointTimeoutsPtrOutput {
+	return o.ToInboundEndpointTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o InboundEndpointTimeoutsOutput) ToInboundEndpointTimeoutsPtrOutputWithContext(ctx context.Context) InboundEndpointTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v InboundEndpointTimeouts) *InboundEndpointTimeouts {
+		return &v
+	}).(InboundEndpointTimeoutsPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o InboundEndpointTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v InboundEndpointTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o InboundEndpointTimeoutsOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v InboundEndpointTimeouts) *string { return v.Delete }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o InboundEndpointTimeoutsOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v InboundEndpointTimeouts) *string { return v.Update }).(pulumi.StringPtrOutput)
+}
+
+type InboundEndpointTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (InboundEndpointTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**InboundEndpointTimeouts)(nil)).Elem()
+}
+
+func (o InboundEndpointTimeoutsPtrOutput) ToInboundEndpointTimeoutsPtrOutput() InboundEndpointTimeoutsPtrOutput {
+	return o
+}
+
+func (o InboundEndpointTimeoutsPtrOutput) ToInboundEndpointTimeoutsPtrOutputWithContext(ctx context.Context) InboundEndpointTimeoutsPtrOutput {
+	return o
+}
+
+func (o InboundEndpointTimeoutsPtrOutput) Elem() InboundEndpointTimeoutsOutput {
+	return o.ApplyT(func(v *InboundEndpointTimeouts) InboundEndpointTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret InboundEndpointTimeouts
+		return ret
+	}).(InboundEndpointTimeoutsOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o InboundEndpointTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *InboundEndpointTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o InboundEndpointTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *InboundEndpointTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o InboundEndpointTimeoutsPtrOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *InboundEndpointTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Update
+	}).(pulumi.StringPtrOutput)
+}
+
 type RuleAttachmentVpc struct {
 	// The region of the vpc. If not set, the current region will instead of.
 	RegionId string `pulumi:"regionId"`
-	// The ID of the VPC.  **NOTE:** The VPC that can be associated with the forwarding rule must belong to the same region as the Endpoint.
+	// The ID of the VPC.
+	//
+	// > **NOTE:** The VPC that can be associated with the forwarding rule must belong to the same region as the Endpoint.
 	VpcId string `pulumi:"vpcId"`
 }
 
@@ -158,7 +459,9 @@ type RuleAttachmentVpcInput interface {
 type RuleAttachmentVpcArgs struct {
 	// The region of the vpc. If not set, the current region will instead of.
 	RegionId pulumi.StringInput `pulumi:"regionId"`
-	// The ID of the VPC.  **NOTE:** The VPC that can be associated with the forwarding rule must belong to the same region as the Endpoint.
+	// The ID of the VPC.
+	//
+	// > **NOTE:** The VPC that can be associated with the forwarding rule must belong to the same region as the Endpoint.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
 }
 
@@ -218,7 +521,9 @@ func (o RuleAttachmentVpcOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v RuleAttachmentVpc) string { return v.RegionId }).(pulumi.StringOutput)
 }
 
-// The ID of the VPC.  **NOTE:** The VPC that can be associated with the forwarding rule must belong to the same region as the Endpoint.
+// The ID of the VPC.
+//
+// > **NOTE:** The VPC that can be associated with the forwarding rule must belong to the same region as the Endpoint.
 func (o RuleAttachmentVpcOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v RuleAttachmentVpc) string { return v.VpcId }).(pulumi.StringOutput)
 }
@@ -562,22 +867,23 @@ func (o ZoneUserInfoArrayOutput) Index(i pulumi.IntInput) ZoneUserInfoOutput {
 }
 
 type GetEndpointsEndpoint struct {
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime string `pulumi:"createTime"`
-	// The name of the resource.
+	// (String) The name of the resource.
 	EndpointName string `pulumi:"endpointName"`
-	Id           string `pulumi:"id"`
+	// (String) The ID of the Endpoint.
+	Id string `pulumi:"id"`
 	// The Ip Configs.
 	IpConfigs []GetEndpointsEndpointIpConfig `pulumi:"ipConfigs"`
-	// The ID of the Security Group.
+	// (String) The ID of the Security Group.
 	SecurityGroupId string `pulumi:"securityGroupId"`
-	// The status of the resource. Valid values: `CHANGE_FAILED`, `CHANGE_INIT`, `EXCEPTION`, `FAILED`, `INIT`, `SUCCESS`.
+	// The status of the resource. Valid values: `CHANGE_FAILED`, `EXCEPTION`, `FAILED`, `INIT`, `SUCCESS`.
 	Status string `pulumi:"status"`
-	// The VPC ID.
+	// (String) The VPC ID.
 	VpcId string `pulumi:"vpcId"`
-	// The name of the VPC.
+	// (String) The name of the VPC.
 	VpcName string `pulumi:"vpcName"`
-	// The Region of the VPC.
+	// (String) The Region of the VPC.
 	VpcRegionId string `pulumi:"vpcRegionId"`
 }
 
@@ -593,22 +899,23 @@ type GetEndpointsEndpointInput interface {
 }
 
 type GetEndpointsEndpointArgs struct {
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The name of the resource.
+	// (String) The name of the resource.
 	EndpointName pulumi.StringInput `pulumi:"endpointName"`
-	Id           pulumi.StringInput `pulumi:"id"`
+	// (String) The ID of the Endpoint.
+	Id pulumi.StringInput `pulumi:"id"`
 	// The Ip Configs.
 	IpConfigs GetEndpointsEndpointIpConfigArrayInput `pulumi:"ipConfigs"`
-	// The ID of the Security Group.
+	// (String) The ID of the Security Group.
 	SecurityGroupId pulumi.StringInput `pulumi:"securityGroupId"`
-	// The status of the resource. Valid values: `CHANGE_FAILED`, `CHANGE_INIT`, `EXCEPTION`, `FAILED`, `INIT`, `SUCCESS`.
+	// The status of the resource. Valid values: `CHANGE_FAILED`, `EXCEPTION`, `FAILED`, `INIT`, `SUCCESS`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The VPC ID.
+	// (String) The VPC ID.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
-	// The name of the VPC.
+	// (String) The name of the VPC.
 	VpcName pulumi.StringInput `pulumi:"vpcName"`
-	// The Region of the VPC.
+	// (String) The Region of the VPC.
 	VpcRegionId pulumi.StringInput `pulumi:"vpcRegionId"`
 }
 
@@ -663,16 +970,17 @@ func (o GetEndpointsEndpointOutput) ToGetEndpointsEndpointOutputWithContext(ctx 
 	return o
 }
 
-// The creation time of the resource.
+// (String) The creation time of the resource.
 func (o GetEndpointsEndpointOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEndpointsEndpoint) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The name of the resource.
+// (String) The name of the resource.
 func (o GetEndpointsEndpointOutput) EndpointName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEndpointsEndpoint) string { return v.EndpointName }).(pulumi.StringOutput)
 }
 
+// (String) The ID of the Endpoint.
 func (o GetEndpointsEndpointOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEndpointsEndpoint) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -682,27 +990,27 @@ func (o GetEndpointsEndpointOutput) IpConfigs() GetEndpointsEndpointIpConfigArra
 	return o.ApplyT(func(v GetEndpointsEndpoint) []GetEndpointsEndpointIpConfig { return v.IpConfigs }).(GetEndpointsEndpointIpConfigArrayOutput)
 }
 
-// The ID of the Security Group.
+// (String) The ID of the Security Group.
 func (o GetEndpointsEndpointOutput) SecurityGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEndpointsEndpoint) string { return v.SecurityGroupId }).(pulumi.StringOutput)
 }
 
-// The status of the resource. Valid values: `CHANGE_FAILED`, `CHANGE_INIT`, `EXCEPTION`, `FAILED`, `INIT`, `SUCCESS`.
+// The status of the resource. Valid values: `CHANGE_FAILED`, `EXCEPTION`, `FAILED`, `INIT`, `SUCCESS`.
 func (o GetEndpointsEndpointOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEndpointsEndpoint) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The VPC ID.
+// (String) The VPC ID.
 func (o GetEndpointsEndpointOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEndpointsEndpoint) string { return v.VpcId }).(pulumi.StringOutput)
 }
 
-// The name of the VPC.
+// (String) The name of the VPC.
 func (o GetEndpointsEndpointOutput) VpcName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEndpointsEndpoint) string { return v.VpcName }).(pulumi.StringOutput)
 }
 
-// The Region of the VPC.
+// (String) The Region of the VPC.
 func (o GetEndpointsEndpointOutput) VpcRegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEndpointsEndpoint) string { return v.VpcRegionId }).(pulumi.StringOutput)
 }
@@ -728,13 +1036,13 @@ func (o GetEndpointsEndpointArrayOutput) Index(i pulumi.IntInput) GetEndpointsEn
 }
 
 type GetEndpointsEndpointIpConfig struct {
-	// The Subnet mask.
+	// (String) The Subnet mask.
 	CidrBlock string `pulumi:"cidrBlock"`
-	// The IP address within the parameter range of the subnet mask. **NOTE:** It is recommended to use the IP address assigned by the system.
+	// (String) The IP address within the parameter range of the subnet mask.
 	Ip string `pulumi:"ip"`
-	// The Vswitch id.
+	// (String) The Vswitch id.
 	VswitchId string `pulumi:"vswitchId"`
-	// The Zone ID.
+	// (String) The Zone ID.
 	ZoneId string `pulumi:"zoneId"`
 }
 
@@ -750,13 +1058,13 @@ type GetEndpointsEndpointIpConfigInput interface {
 }
 
 type GetEndpointsEndpointIpConfigArgs struct {
-	// The Subnet mask.
+	// (String) The Subnet mask.
 	CidrBlock pulumi.StringInput `pulumi:"cidrBlock"`
-	// The IP address within the parameter range of the subnet mask. **NOTE:** It is recommended to use the IP address assigned by the system.
+	// (String) The IP address within the parameter range of the subnet mask.
 	Ip pulumi.StringInput `pulumi:"ip"`
-	// The Vswitch id.
+	// (String) The Vswitch id.
 	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
-	// The Zone ID.
+	// (String) The Zone ID.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
 }
 
@@ -811,22 +1119,22 @@ func (o GetEndpointsEndpointIpConfigOutput) ToGetEndpointsEndpointIpConfigOutput
 	return o
 }
 
-// The Subnet mask.
+// (String) The Subnet mask.
 func (o GetEndpointsEndpointIpConfigOutput) CidrBlock() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEndpointsEndpointIpConfig) string { return v.CidrBlock }).(pulumi.StringOutput)
 }
 
-// The IP address within the parameter range of the subnet mask. **NOTE:** It is recommended to use the IP address assigned by the system.
+// (String) The IP address within the parameter range of the subnet mask.
 func (o GetEndpointsEndpointIpConfigOutput) Ip() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEndpointsEndpointIpConfig) string { return v.Ip }).(pulumi.StringOutput)
 }
 
-// The Vswitch id.
+// (String) The Vswitch id.
 func (o GetEndpointsEndpointIpConfigOutput) VswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEndpointsEndpointIpConfig) string { return v.VswitchId }).(pulumi.StringOutput)
 }
 
-// The Zone ID.
+// (String) The Zone ID.
 func (o GetEndpointsEndpointIpConfigOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEndpointsEndpointIpConfig) string { return v.ZoneId }).(pulumi.StringOutput)
 }
@@ -852,9 +1160,9 @@ func (o GetEndpointsEndpointIpConfigArrayOutput) Index(i pulumi.IntInput) GetEnd
 }
 
 type GetResolverZonesZone struct {
-	// The status of the Zone.
+	// The status of the Zone. Valid values: `NORMAL`, `SOLD_OUT`.
 	Status string `pulumi:"status"`
-	// The zone ID.
+	// (String) The zone ID.
 	ZoneId string `pulumi:"zoneId"`
 }
 
@@ -870,9 +1178,9 @@ type GetResolverZonesZoneInput interface {
 }
 
 type GetResolverZonesZoneArgs struct {
-	// The status of the Zone.
+	// The status of the Zone. Valid values: `NORMAL`, `SOLD_OUT`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The zone ID.
+	// (String) The zone ID.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
 }
 
@@ -927,12 +1235,12 @@ func (o GetResolverZonesZoneOutput) ToGetResolverZonesZoneOutputWithContext(ctx 
 	return o
 }
 
-// The status of the Zone.
+// The status of the Zone. Valid values: `NORMAL`, `SOLD_OUT`.
 func (o GetResolverZonesZoneOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetResolverZonesZone) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The zone ID.
+// (String) The zone ID.
 func (o GetResolverZonesZoneOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetResolverZonesZone) string { return v.ZoneId }).(pulumi.StringOutput)
 }
@@ -958,24 +1266,25 @@ func (o GetResolverZonesZoneArrayOutput) Index(i pulumi.IntInput) GetResolverZon
 }
 
 type GetRulesRule struct {
-	// The List of the VPC. See the following `Block bindVpcs`. **NOTE:** Available in v1.158.0+.
+	// The List of the VPC.
 	BindVpcs []GetRulesRuleBindVpc `pulumi:"bindVpcs"`
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime string `pulumi:"createTime"`
 	// The ID of the Endpoint.
 	EndpointId string `pulumi:"endpointId"`
-	// The Name of the Endpoint.
-	EndpointName string                  `pulumi:"endpointName"`
-	ForwardIps   []GetRulesRuleForwardIp `pulumi:"forwardIps"`
-	// The ID of the Rule.
+	// (String) The Name of the Endpoint.
+	EndpointName string `pulumi:"endpointName"`
+	// Forwarding targets.
+	ForwardIps []GetRulesRuleForwardIp `pulumi:"forwardIps"`
+	// (String) The ID of the Rule.
 	Id string `pulumi:"id"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	RuleId string `pulumi:"ruleId"`
-	// The name of the resource.
+	// (String) The name of the resource.
 	RuleName string `pulumi:"ruleName"`
-	// The type of the rule.
+	// (String) The type of the rule.
 	Type string `pulumi:"type"`
-	// The name of the forwarding zone.
+	// (String) The name of the forwarding zone.
 	ZoneName string `pulumi:"zoneName"`
 }
 
@@ -991,24 +1300,25 @@ type GetRulesRuleInput interface {
 }
 
 type GetRulesRuleArgs struct {
-	// The List of the VPC. See the following `Block bindVpcs`. **NOTE:** Available in v1.158.0+.
+	// The List of the VPC.
 	BindVpcs GetRulesRuleBindVpcArrayInput `pulumi:"bindVpcs"`
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
 	// The ID of the Endpoint.
 	EndpointId pulumi.StringInput `pulumi:"endpointId"`
-	// The Name of the Endpoint.
-	EndpointName pulumi.StringInput              `pulumi:"endpointName"`
-	ForwardIps   GetRulesRuleForwardIpArrayInput `pulumi:"forwardIps"`
-	// The ID of the Rule.
+	// (String) The Name of the Endpoint.
+	EndpointName pulumi.StringInput `pulumi:"endpointName"`
+	// Forwarding targets.
+	ForwardIps GetRulesRuleForwardIpArrayInput `pulumi:"forwardIps"`
+	// (String) The ID of the Rule.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	RuleId pulumi.StringInput `pulumi:"ruleId"`
-	// The name of the resource.
+	// (String) The name of the resource.
 	RuleName pulumi.StringInput `pulumi:"ruleName"`
-	// The type of the rule.
+	// (String) The type of the rule.
 	Type pulumi.StringInput `pulumi:"type"`
-	// The name of the forwarding zone.
+	// (String) The name of the forwarding zone.
 	ZoneName pulumi.StringInput `pulumi:"zoneName"`
 }
 
@@ -1063,12 +1373,12 @@ func (o GetRulesRuleOutput) ToGetRulesRuleOutputWithContext(ctx context.Context)
 	return o
 }
 
-// The List of the VPC. See the following `Block bindVpcs`. **NOTE:** Available in v1.158.0+.
+// The List of the VPC.
 func (o GetRulesRuleOutput) BindVpcs() GetRulesRuleBindVpcArrayOutput {
 	return o.ApplyT(func(v GetRulesRule) []GetRulesRuleBindVpc { return v.BindVpcs }).(GetRulesRuleBindVpcArrayOutput)
 }
 
-// The creation time of the resource.
+// (String) The creation time of the resource.
 func (o GetRulesRuleOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRule) string { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -1078,36 +1388,37 @@ func (o GetRulesRuleOutput) EndpointId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRule) string { return v.EndpointId }).(pulumi.StringOutput)
 }
 
-// The Name of the Endpoint.
+// (String) The Name of the Endpoint.
 func (o GetRulesRuleOutput) EndpointName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRule) string { return v.EndpointName }).(pulumi.StringOutput)
 }
 
+// Forwarding targets.
 func (o GetRulesRuleOutput) ForwardIps() GetRulesRuleForwardIpArrayOutput {
 	return o.ApplyT(func(v GetRulesRule) []GetRulesRuleForwardIp { return v.ForwardIps }).(GetRulesRuleForwardIpArrayOutput)
 }
 
-// The ID of the Rule.
+// (String) The ID of the Rule.
 func (o GetRulesRuleOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRule) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The first ID of the resource.
+// (String) The first ID of the resource.
 func (o GetRulesRuleOutput) RuleId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRule) string { return v.RuleId }).(pulumi.StringOutput)
 }
 
-// The name of the resource.
+// (String) The name of the resource.
 func (o GetRulesRuleOutput) RuleName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRule) string { return v.RuleName }).(pulumi.StringOutput)
 }
 
-// The type of the rule.
+// (String) The type of the rule.
 func (o GetRulesRuleOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRule) string { return v.Type }).(pulumi.StringOutput)
 }
 
-// The name of the forwarding zone.
+// (String) The name of the forwarding zone.
 func (o GetRulesRuleOutput) ZoneName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRule) string { return v.ZoneName }).(pulumi.StringOutput)
 }
@@ -1133,13 +1444,13 @@ func (o GetRulesRuleArrayOutput) Index(i pulumi.IntInput) GetRulesRuleOutput {
 }
 
 type GetRulesRuleBindVpc struct {
-	// The region ID of the vpc.
+	// (String) The region ID of the vpc.
 	RegionId string `pulumi:"regionId"`
-	// The Region Name of the vpc.
+	// (String) The Region Name of the vpc.
 	RegionName string `pulumi:"regionName"`
-	// The ID of the VPC.
+	// (String) The ID of the VPC.
 	VpcId string `pulumi:"vpcId"`
-	// The Name of the VPC.
+	// (String) The Name of the VPC.
 	VpcName string `pulumi:"vpcName"`
 }
 
@@ -1155,13 +1466,13 @@ type GetRulesRuleBindVpcInput interface {
 }
 
 type GetRulesRuleBindVpcArgs struct {
-	// The region ID of the vpc.
+	// (String) The region ID of the vpc.
 	RegionId pulumi.StringInput `pulumi:"regionId"`
-	// The Region Name of the vpc.
+	// (String) The Region Name of the vpc.
 	RegionName pulumi.StringInput `pulumi:"regionName"`
-	// The ID of the VPC.
+	// (String) The ID of the VPC.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
-	// The Name of the VPC.
+	// (String) The Name of the VPC.
 	VpcName pulumi.StringInput `pulumi:"vpcName"`
 }
 
@@ -1216,22 +1527,22 @@ func (o GetRulesRuleBindVpcOutput) ToGetRulesRuleBindVpcOutputWithContext(ctx co
 	return o
 }
 
-// The region ID of the vpc.
+// (String) The region ID of the vpc.
 func (o GetRulesRuleBindVpcOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRuleBindVpc) string { return v.RegionId }).(pulumi.StringOutput)
 }
 
-// The Region Name of the vpc.
+// (String) The Region Name of the vpc.
 func (o GetRulesRuleBindVpcOutput) RegionName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRuleBindVpc) string { return v.RegionName }).(pulumi.StringOutput)
 }
 
-// The ID of the VPC.
+// (String) The ID of the VPC.
 func (o GetRulesRuleBindVpcOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRuleBindVpc) string { return v.VpcId }).(pulumi.StringOutput)
 }
 
-// The Name of the VPC.
+// (String) The Name of the VPC.
 func (o GetRulesRuleBindVpcOutput) VpcName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRuleBindVpc) string { return v.VpcName }).(pulumi.StringOutput)
 }
@@ -1257,8 +1568,10 @@ func (o GetRulesRuleBindVpcArrayOutput) Index(i pulumi.IntInput) GetRulesRuleBin
 }
 
 type GetRulesRuleForwardIp struct {
-	Ip   string `pulumi:"ip"`
-	Port int    `pulumi:"port"`
+	// (String) The ip of the forwarding destination.
+	Ip string `pulumi:"ip"`
+	// (Int) The port of the forwarding destination.
+	Port int `pulumi:"port"`
 }
 
 // GetRulesRuleForwardIpInput is an input type that accepts GetRulesRuleForwardIpArgs and GetRulesRuleForwardIpOutput values.
@@ -1273,8 +1586,10 @@ type GetRulesRuleForwardIpInput interface {
 }
 
 type GetRulesRuleForwardIpArgs struct {
-	Ip   pulumi.StringInput `pulumi:"ip"`
-	Port pulumi.IntInput    `pulumi:"port"`
+	// (String) The ip of the forwarding destination.
+	Ip pulumi.StringInput `pulumi:"ip"`
+	// (Int) The port of the forwarding destination.
+	Port pulumi.IntInput `pulumi:"port"`
 }
 
 func (GetRulesRuleForwardIpArgs) ElementType() reflect.Type {
@@ -1328,10 +1643,12 @@ func (o GetRulesRuleForwardIpOutput) ToGetRulesRuleForwardIpOutputWithContext(ct
 	return o
 }
 
+// (String) The ip of the forwarding destination.
 func (o GetRulesRuleForwardIpOutput) Ip() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRuleForwardIp) string { return v.Ip }).(pulumi.StringOutput)
 }
 
+// (Int) The port of the forwarding destination.
 func (o GetRulesRuleForwardIpOutput) Port() pulumi.IntOutput {
 	return o.ApplyT(func(v GetRulesRuleForwardIp) int { return v.Port }).(pulumi.IntOutput)
 }
@@ -1357,27 +1674,27 @@ func (o GetRulesRuleForwardIpArrayOutput) Index(i pulumi.IntInput) GetRulesRuleF
 }
 
 type GetZoneRecordsRecord struct {
-	// The ID of the Private Zone Record.
+	// (String) The ID of the Private Zone Record.
 	Id string `pulumi:"id"`
-	// The priority of the MX record.
+	// (Int) The priority of the MX record.
 	Priority int `pulumi:"priority"`
-	// The ID of the Record.
+	// (String) The ID of the Record.
 	RecordId string `pulumi:"recordId"`
-	// The description of the Private Zone Record.
+	// (String) The description of the Private Zone Record.
 	Remark string `pulumi:"remark"`
-	// The hostname of the Private Zone Record.
+	// (String) The hostname of the Private Zone Record.
 	ResourceRecord string `pulumi:"resourceRecord"`
-	// The hostname of the Private Zone Record.
+	// (String) The hostname of the Private Zone Record.
 	Rr string `pulumi:"rr"`
 	// The status of the Resolve record. Valid values:
 	// - `ENABLE`: Enable resolution.
 	// - `DISABLE`: Pause parsing.
 	Status string `pulumi:"status"`
-	// The time to live (TTL) of the Private Zone Record.
+	// (Int) The time to live (TTL) of the Private Zone Record.
 	Ttl int `pulumi:"ttl"`
-	// The type of the Private Zone Record.
+	// (String) The type of the Private Zone Record.
 	Type string `pulumi:"type"`
-	// The value of the Private Zone Record.
+	// (String) The value of the Private Zone Record.
 	Value string `pulumi:"value"`
 }
 
@@ -1393,27 +1710,27 @@ type GetZoneRecordsRecordInput interface {
 }
 
 type GetZoneRecordsRecordArgs struct {
-	// The ID of the Private Zone Record.
+	// (String) The ID of the Private Zone Record.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The priority of the MX record.
+	// (Int) The priority of the MX record.
 	Priority pulumi.IntInput `pulumi:"priority"`
-	// The ID of the Record.
+	// (String) The ID of the Record.
 	RecordId pulumi.StringInput `pulumi:"recordId"`
-	// The description of the Private Zone Record.
+	// (String) The description of the Private Zone Record.
 	Remark pulumi.StringInput `pulumi:"remark"`
-	// The hostname of the Private Zone Record.
+	// (String) The hostname of the Private Zone Record.
 	ResourceRecord pulumi.StringInput `pulumi:"resourceRecord"`
-	// The hostname of the Private Zone Record.
+	// (String) The hostname of the Private Zone Record.
 	Rr pulumi.StringInput `pulumi:"rr"`
 	// The status of the Resolve record. Valid values:
 	// - `ENABLE`: Enable resolution.
 	// - `DISABLE`: Pause parsing.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The time to live (TTL) of the Private Zone Record.
+	// (Int) The time to live (TTL) of the Private Zone Record.
 	Ttl pulumi.IntInput `pulumi:"ttl"`
-	// The type of the Private Zone Record.
+	// (String) The type of the Private Zone Record.
 	Type pulumi.StringInput `pulumi:"type"`
-	// The value of the Private Zone Record.
+	// (String) The value of the Private Zone Record.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -1468,32 +1785,32 @@ func (o GetZoneRecordsRecordOutput) ToGetZoneRecordsRecordOutputWithContext(ctx 
 	return o
 }
 
-// The ID of the Private Zone Record.
+// (String) The ID of the Private Zone Record.
 func (o GetZoneRecordsRecordOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZoneRecordsRecord) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The priority of the MX record.
+// (Int) The priority of the MX record.
 func (o GetZoneRecordsRecordOutput) Priority() pulumi.IntOutput {
 	return o.ApplyT(func(v GetZoneRecordsRecord) int { return v.Priority }).(pulumi.IntOutput)
 }
 
-// The ID of the Record.
+// (String) The ID of the Record.
 func (o GetZoneRecordsRecordOutput) RecordId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZoneRecordsRecord) string { return v.RecordId }).(pulumi.StringOutput)
 }
 
-// The description of the Private Zone Record.
+// (String) The description of the Private Zone Record.
 func (o GetZoneRecordsRecordOutput) Remark() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZoneRecordsRecord) string { return v.Remark }).(pulumi.StringOutput)
 }
 
-// The hostname of the Private Zone Record.
+// (String) The hostname of the Private Zone Record.
 func (o GetZoneRecordsRecordOutput) ResourceRecord() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZoneRecordsRecord) string { return v.ResourceRecord }).(pulumi.StringOutput)
 }
 
-// The hostname of the Private Zone Record.
+// (String) The hostname of the Private Zone Record.
 func (o GetZoneRecordsRecordOutput) Rr() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZoneRecordsRecord) string { return v.Rr }).(pulumi.StringOutput)
 }
@@ -1505,17 +1822,17 @@ func (o GetZoneRecordsRecordOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZoneRecordsRecord) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The time to live (TTL) of the Private Zone Record.
+// (Int) The time to live (TTL) of the Private Zone Record.
 func (o GetZoneRecordsRecordOutput) Ttl() pulumi.IntOutput {
 	return o.ApplyT(func(v GetZoneRecordsRecord) int { return v.Ttl }).(pulumi.IntOutput)
 }
 
-// The type of the Private Zone Record.
+// (String) The type of the Private Zone Record.
 func (o GetZoneRecordsRecordOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZoneRecordsRecord) string { return v.Type }).(pulumi.StringOutput)
 }
 
-// The value of the Private Zone Record.
+// (String) The value of the Private Zone Record.
 func (o GetZoneRecordsRecordOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZoneRecordsRecord) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -1541,31 +1858,31 @@ func (o GetZoneRecordsRecordArrayOutput) Index(i pulumi.IntInput) GetZoneRecords
 }
 
 type GetZonesZone struct {
-	// The VPCs associated with the zone. **Note:** `bindVpcs` takes effect only if `enableDetails` is set to `true`.
+	// The VPCs associated with the zone.
 	BindVpcs []GetZonesZoneBindVpc `pulumi:"bindVpcs"`
-	// The time when the zone was created.
+	// (Int) The time when the zone was created.
 	CreateTimestamp int `pulumi:"createTimestamp"`
-	// The ID of the Private Zone.
+	// (String) The ID of the Private Zone.
 	Id string `pulumi:"id"`
-	// Indicates whether the zone is a reverse lookup zone.
+	// (Bool) Indicates whether the zone is a reverse lookup zone.
 	IsPtr bool `pulumi:"isPtr"`
-	// The Name of the Zone.
+	// (String) The Name of the Zone.
 	Name string `pulumi:"name"`
-	// Indicates whether the recursive resolution proxy for subdomain names is enabled.
+	// (String) Indicates whether the recursive resolution proxy for subdomain names is enabled.
 	ProxyPattern string `pulumi:"proxyPattern"`
-	// The number of Domain Name System (DNS) records added in the zone.
+	// (Int) The number of Domain Name System (DNS) records added in the zone.
 	RecordCount int `pulumi:"recordCount"`
-	// The description of the zone.
+	// (String) The description of the zone.
 	Remark string `pulumi:"remark"`
 	// The ID of the resource group to which the zone belongs.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// Indicates whether the secondary Domain Name System (DNS) feature is enabled for the zone. **Note:** `slaveDns` takes effect only if `enableDetails` is set to `true`.
+	// (Bool) Indicates whether the secondary Domain Name System (DNS) feature is enabled for the zone.
 	SlaveDns bool `pulumi:"slaveDns"`
-	// The time when the DNS record was updated.
+	// (Int) The time when the DNS record was updated.
 	UpdateTimestamp int `pulumi:"updateTimestamp"`
-	// The ID of the Zone.
+	// (String) The ID of the Zone.
 	ZoneId string `pulumi:"zoneId"`
-	// The Name of the Private Zone.
+	// (String) The Name of the Private Zone.
 	ZoneName string `pulumi:"zoneName"`
 }
 
@@ -1581,31 +1898,31 @@ type GetZonesZoneInput interface {
 }
 
 type GetZonesZoneArgs struct {
-	// The VPCs associated with the zone. **Note:** `bindVpcs` takes effect only if `enableDetails` is set to `true`.
+	// The VPCs associated with the zone.
 	BindVpcs GetZonesZoneBindVpcArrayInput `pulumi:"bindVpcs"`
-	// The time when the zone was created.
+	// (Int) The time when the zone was created.
 	CreateTimestamp pulumi.IntInput `pulumi:"createTimestamp"`
-	// The ID of the Private Zone.
+	// (String) The ID of the Private Zone.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Indicates whether the zone is a reverse lookup zone.
+	// (Bool) Indicates whether the zone is a reverse lookup zone.
 	IsPtr pulumi.BoolInput `pulumi:"isPtr"`
-	// The Name of the Zone.
+	// (String) The Name of the Zone.
 	Name pulumi.StringInput `pulumi:"name"`
-	// Indicates whether the recursive resolution proxy for subdomain names is enabled.
+	// (String) Indicates whether the recursive resolution proxy for subdomain names is enabled.
 	ProxyPattern pulumi.StringInput `pulumi:"proxyPattern"`
-	// The number of Domain Name System (DNS) records added in the zone.
+	// (Int) The number of Domain Name System (DNS) records added in the zone.
 	RecordCount pulumi.IntInput `pulumi:"recordCount"`
-	// The description of the zone.
+	// (String) The description of the zone.
 	Remark pulumi.StringInput `pulumi:"remark"`
 	// The ID of the resource group to which the zone belongs.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// Indicates whether the secondary Domain Name System (DNS) feature is enabled for the zone. **Note:** `slaveDns` takes effect only if `enableDetails` is set to `true`.
+	// (Bool) Indicates whether the secondary Domain Name System (DNS) feature is enabled for the zone.
 	SlaveDns pulumi.BoolInput `pulumi:"slaveDns"`
-	// The time when the DNS record was updated.
+	// (Int) The time when the DNS record was updated.
 	UpdateTimestamp pulumi.IntInput `pulumi:"updateTimestamp"`
-	// The ID of the Zone.
+	// (String) The ID of the Zone.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
-	// The Name of the Private Zone.
+	// (String) The Name of the Private Zone.
 	ZoneName pulumi.StringInput `pulumi:"zoneName"`
 }
 
@@ -1660,42 +1977,42 @@ func (o GetZonesZoneOutput) ToGetZonesZoneOutputWithContext(ctx context.Context)
 	return o
 }
 
-// The VPCs associated with the zone. **Note:** `bindVpcs` takes effect only if `enableDetails` is set to `true`.
+// The VPCs associated with the zone.
 func (o GetZonesZoneOutput) BindVpcs() GetZonesZoneBindVpcArrayOutput {
 	return o.ApplyT(func(v GetZonesZone) []GetZonesZoneBindVpc { return v.BindVpcs }).(GetZonesZoneBindVpcArrayOutput)
 }
 
-// The time when the zone was created.
+// (Int) The time when the zone was created.
 func (o GetZonesZoneOutput) CreateTimestamp() pulumi.IntOutput {
 	return o.ApplyT(func(v GetZonesZone) int { return v.CreateTimestamp }).(pulumi.IntOutput)
 }
 
-// The ID of the Private Zone.
+// (String) The ID of the Private Zone.
 func (o GetZonesZoneOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZonesZone) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Indicates whether the zone is a reverse lookup zone.
+// (Bool) Indicates whether the zone is a reverse lookup zone.
 func (o GetZonesZoneOutput) IsPtr() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetZonesZone) bool { return v.IsPtr }).(pulumi.BoolOutput)
 }
 
-// The Name of the Zone.
+// (String) The Name of the Zone.
 func (o GetZonesZoneOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZonesZone) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// Indicates whether the recursive resolution proxy for subdomain names is enabled.
+// (String) Indicates whether the recursive resolution proxy for subdomain names is enabled.
 func (o GetZonesZoneOutput) ProxyPattern() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZonesZone) string { return v.ProxyPattern }).(pulumi.StringOutput)
 }
 
-// The number of Domain Name System (DNS) records added in the zone.
+// (Int) The number of Domain Name System (DNS) records added in the zone.
 func (o GetZonesZoneOutput) RecordCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetZonesZone) int { return v.RecordCount }).(pulumi.IntOutput)
 }
 
-// The description of the zone.
+// (String) The description of the zone.
 func (o GetZonesZoneOutput) Remark() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZonesZone) string { return v.Remark }).(pulumi.StringOutput)
 }
@@ -1705,22 +2022,22 @@ func (o GetZonesZoneOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZonesZone) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// Indicates whether the secondary Domain Name System (DNS) feature is enabled for the zone. **Note:** `slaveDns` takes effect only if `enableDetails` is set to `true`.
+// (Bool) Indicates whether the secondary Domain Name System (DNS) feature is enabled for the zone.
 func (o GetZonesZoneOutput) SlaveDns() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetZonesZone) bool { return v.SlaveDns }).(pulumi.BoolOutput)
 }
 
-// The time when the DNS record was updated.
+// (Int) The time when the DNS record was updated.
 func (o GetZonesZoneOutput) UpdateTimestamp() pulumi.IntOutput {
 	return o.ApplyT(func(v GetZonesZone) int { return v.UpdateTimestamp }).(pulumi.IntOutput)
 }
 
-// The ID of the Zone.
+// (String) The ID of the Zone.
 func (o GetZonesZoneOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZonesZone) string { return v.ZoneId }).(pulumi.StringOutput)
 }
 
-// The Name of the Private Zone.
+// (String) The Name of the Private Zone.
 func (o GetZonesZoneOutput) ZoneName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZonesZone) string { return v.ZoneName }).(pulumi.StringOutput)
 }
@@ -1746,13 +2063,13 @@ func (o GetZonesZoneArrayOutput) Index(i pulumi.IntInput) GetZonesZoneOutput {
 }
 
 type GetZonesZoneBindVpc struct {
-	// The region ID of the VPC.
+	// (String) The region ID of the VPC.
 	RegionId string `pulumi:"regionId"`
-	// The name of the region where the VPC resides.
+	// (String) The name of the region where the VPC resides.
 	RegionName string `pulumi:"regionName"`
-	// The ID of the VPC.
+	// (String) The ID of the VPC.
 	VpcId string `pulumi:"vpcId"`
-	// The Name of the VPC.
+	// (String) The Name of the VPC.
 	VpcName string `pulumi:"vpcName"`
 }
 
@@ -1768,13 +2085,13 @@ type GetZonesZoneBindVpcInput interface {
 }
 
 type GetZonesZoneBindVpcArgs struct {
-	// The region ID of the VPC.
+	// (String) The region ID of the VPC.
 	RegionId pulumi.StringInput `pulumi:"regionId"`
-	// The name of the region where the VPC resides.
+	// (String) The name of the region where the VPC resides.
 	RegionName pulumi.StringInput `pulumi:"regionName"`
-	// The ID of the VPC.
+	// (String) The ID of the VPC.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
-	// The Name of the VPC.
+	// (String) The Name of the VPC.
 	VpcName pulumi.StringInput `pulumi:"vpcName"`
 }
 
@@ -1829,22 +2146,22 @@ func (o GetZonesZoneBindVpcOutput) ToGetZonesZoneBindVpcOutputWithContext(ctx co
 	return o
 }
 
-// The region ID of the VPC.
+// (String) The region ID of the VPC.
 func (o GetZonesZoneBindVpcOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZonesZoneBindVpc) string { return v.RegionId }).(pulumi.StringOutput)
 }
 
-// The name of the region where the VPC resides.
+// (String) The name of the region where the VPC resides.
 func (o GetZonesZoneBindVpcOutput) RegionName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZonesZoneBindVpc) string { return v.RegionName }).(pulumi.StringOutput)
 }
 
-// The ID of the VPC.
+// (String) The ID of the VPC.
 func (o GetZonesZoneBindVpcOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZonesZoneBindVpc) string { return v.VpcId }).(pulumi.StringOutput)
 }
 
-// The Name of the VPC.
+// (String) The Name of the VPC.
 func (o GetZonesZoneBindVpcOutput) VpcName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZonesZoneBindVpc) string { return v.VpcName }).(pulumi.StringOutput)
 }
@@ -1872,6 +2189,10 @@ func (o GetZonesZoneBindVpcArrayOutput) Index(i pulumi.IntInput) GetZonesZoneBin
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*EndpointIpConfigInput)(nil)).Elem(), EndpointIpConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*EndpointIpConfigArrayInput)(nil)).Elem(), EndpointIpConfigArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*InboundEndpointIpConfigInput)(nil)).Elem(), InboundEndpointIpConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*InboundEndpointIpConfigArrayInput)(nil)).Elem(), InboundEndpointIpConfigArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*InboundEndpointTimeoutsInput)(nil)).Elem(), InboundEndpointTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*InboundEndpointTimeoutsPtrInput)(nil)).Elem(), InboundEndpointTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuleAttachmentVpcInput)(nil)).Elem(), RuleAttachmentVpcArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuleAttachmentVpcArrayInput)(nil)).Elem(), RuleAttachmentVpcArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuleForwardIpInput)(nil)).Elem(), RuleForwardIpArgs{})
@@ -1900,6 +2221,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetZonesZoneBindVpcArrayInput)(nil)).Elem(), GetZonesZoneBindVpcArray{})
 	pulumi.RegisterOutputType(EndpointIpConfigOutput{})
 	pulumi.RegisterOutputType(EndpointIpConfigArrayOutput{})
+	pulumi.RegisterOutputType(InboundEndpointIpConfigOutput{})
+	pulumi.RegisterOutputType(InboundEndpointIpConfigArrayOutput{})
+	pulumi.RegisterOutputType(InboundEndpointTimeoutsOutput{})
+	pulumi.RegisterOutputType(InboundEndpointTimeoutsPtrOutput{})
 	pulumi.RegisterOutputType(RuleAttachmentVpcOutput{})
 	pulumi.RegisterOutputType(RuleAttachmentVpcArrayOutput{})
 	pulumi.RegisterOutputType(RuleForwardIpOutput{})

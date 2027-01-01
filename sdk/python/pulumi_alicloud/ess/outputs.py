@@ -111,10 +111,10 @@ class AlarmExpression(dict):
                  statistics: Optional[_builtins.str] = None,
                  threshold: Optional[_builtins.float] = None):
         """
-        :param _builtins.str comparison_operator: The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported value: >=, <=, >, <. Defaults to >=.
+        :param _builtins.str comparison_operator: The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported values: `>=`, `<=`, `>`, `<`. Defaults to `>=`.
         :param _builtins.str metric_name: The name for the alarm's associated metric. See `dimensions` below for details.
-        :param _builtins.int period: The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to 300.
-        :param _builtins.str statistics: The statistic to apply to the alarm's associated metric. Supported value: Average, Minimum, Maximum. Defaults to Average.
+        :param _builtins.int period: The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to `300`.
+        :param _builtins.str statistics: The statistic to apply to the alarm's associated metric. Supported value: Average, Minimum, Maximum. Defaults to `Average`.
         :param _builtins.float threshold: The value against which the specified statistics is compared.
         """
         if comparison_operator is not None:
@@ -132,7 +132,7 @@ class AlarmExpression(dict):
     @pulumi.getter(name="comparisonOperator")
     def comparison_operator(self) -> Optional[_builtins.str]:
         """
-        The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported value: >=, <=, >, <. Defaults to >=.
+        The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported values: `>=`, `<=`, `>`, `<`. Defaults to `>=`.
         """
         return pulumi.get(self, "comparison_operator")
 
@@ -148,7 +148,7 @@ class AlarmExpression(dict):
     @pulumi.getter
     def period(self) -> Optional[_builtins.int]:
         """
-        The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to 300.
+        The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to `300`.
         """
         return pulumi.get(self, "period")
 
@@ -156,7 +156,7 @@ class AlarmExpression(dict):
     @pulumi.getter
     def statistics(self) -> Optional[_builtins.str]:
         """
-        The statistic to apply to the alarm's associated metric. Supported value: Average, Minimum, Maximum. Defaults to Average.
+        The statistic to apply to the alarm's associated metric. Supported value: Average, Minimum, Maximum. Defaults to `Average`.
         """
         return pulumi.get(self, "statistics")
 
@@ -376,35 +376,35 @@ class EciScalingConfigurationContainer(dict):
         :param _builtins.str image_pull_policy: The restart policy of the image.
         :param Sequence[_builtins.str] lifecycle_pre_stop_handler_execs: The commands to be executed in containers when you use the CLI to specify the preStop callback function.
         :param Sequence[_builtins.str] liveness_probe_exec_commands: Commands that you want to run in containers when you use the CLI to perform liveness probes.
-        :param _builtins.int liveness_probe_failure_threshold: The minimum number of consecutive failures for the liveness probe to be considered failed after having been successful. Default value: 3.
+        :param _builtins.int liveness_probe_failure_threshold: The minimum number of consecutive failures for the liveness probe to be considered failed after having been successful. Default value: `3`.
         :param _builtins.str liveness_probe_http_get_path: The path to which HTTP GET requests are sent when you use HTTP requests to perform liveness probes.
         :param _builtins.int liveness_probe_http_get_port: The port to which HTTP GET requests are sent when you use HTTP requests to perform liveness probes.
-        :param _builtins.str liveness_probe_http_get_scheme: The protocol type of HTTP GET requests when you use HTTP requests for liveness probes.Valid values:HTTP and HTTPS.
+        :param _builtins.str liveness_probe_http_get_scheme: The protocol type of HTTP GET requests when you use HTTP requests for liveness probes. Valid values: `HTTP` and `HTTPS`.
         :param _builtins.int liveness_probe_initial_delay_seconds: The number of seconds after container has started before liveness probes are initiated.
-        :param _builtins.int liveness_probe_period_seconds: The interval at which the liveness probe is performed. Unit: seconds. Default value: 10. Minimum value: 1.
-        :param _builtins.int liveness_probe_success_threshold: The minimum number of consecutive successes for the liveness probe to be considered successful after having failed. Default value: 1. Set the value to 1.
+        :param _builtins.int liveness_probe_period_seconds: The interval at which the liveness probe is performed. Unit: seconds. Default value: `10`. Minimum value: 1.
+        :param _builtins.int liveness_probe_success_threshold: The minimum number of consecutive successes for the liveness probe to be considered successful after having failed. Default value: `1`. Set the value to 1.
         :param _builtins.int liveness_probe_tcp_socket_port: The port detected by TCP sockets when you use TCP sockets to perform liveness probes.
-        :param _builtins.int liveness_probe_timeout_seconds: The timeout period for the liveness probe. Unit: seconds. Default value: 1. Minimum value: 1.
+        :param _builtins.int liveness_probe_timeout_seconds: The timeout period for the liveness probe. Unit: seconds. Default value: `1`. Minimum value: 1.
         :param _builtins.float memory: The amount of memory resources allocated to the container.
         :param _builtins.str name: The name of the mounted volume.
         :param Sequence['EciScalingConfigurationContainerPortArgs'] ports: The structure of port. See `ports` below for details.
         :param Sequence[_builtins.str] readiness_probe_exec_commands: Commands that you want to run in containers when you use the CLI to perform readiness probes.
-        :param _builtins.int readiness_probe_failure_threshold: The minimum number of consecutive failures for the readiness probe to be considered failed after having been successful. Default value: 3.
+        :param _builtins.int readiness_probe_failure_threshold: The minimum number of consecutive failures for the readiness probe to be considered failed after having been successful. Default value: `3`.
         :param _builtins.str readiness_probe_http_get_path: The path to which HTTP GET requests are sent when you use HTTP requests to perform readiness probes.
         :param _builtins.int readiness_probe_http_get_port: The port to which HTTP GET requests are sent when you use HTTP requests to perform readiness probes.
-        :param _builtins.str readiness_probe_http_get_scheme: The protocol type of HTTP GET requests when you use HTTP requests for readiness probes. Valid values: HTTP and HTTPS.
+        :param _builtins.str readiness_probe_http_get_scheme: The protocol type of HTTP GET requests when you use HTTP requests for readiness probes. Valid values: `HTTP` and `HTTPS`.
         :param _builtins.int readiness_probe_initial_delay_seconds: The number of seconds after container N has started before readiness probes are initiated.
-        :param _builtins.int readiness_probe_period_seconds: The interval at which the readiness probe is performed. Unit: seconds. Default value: 10. Minimum value: 1.
-        :param _builtins.int readiness_probe_success_threshold: The minimum number of consecutive successes for the readiness probe to be considered successful after having failed. Default value: 1. Set the value to 1.
+        :param _builtins.int readiness_probe_period_seconds: The interval at which the readiness probe is performed. Unit: seconds. Default value: `10`. Minimum value: 1.
+        :param _builtins.int readiness_probe_success_threshold: The minimum number of consecutive successes for the readiness probe to be considered successful after having failed. Default value: `1`. Set the value to 1.
         :param _builtins.int readiness_probe_tcp_socket_port: The port detected by Transmission Control Protocol (TCP) sockets when you use TCP sockets to perform readiness probes.
-        :param _builtins.int readiness_probe_timeout_seconds: The timeout period for the readiness probe. Unit: seconds. Default value: 1. Minimum value: 1.
+        :param _builtins.int readiness_probe_timeout_seconds: The timeout period for the readiness probe. Unit: seconds. Default value: `1`. Minimum value: 1.
         :param Sequence[_builtins.str] security_context_capability_adds: Grant certain permissions to processes within container. Optional values:
                - NET_ADMIN: Allow network management tasks to be performed.
                - NET_RAW: Allow raw sockets.
         :param _builtins.bool security_context_read_only_root_file_system: Mounts the container's root filesystem as read-only.
         :param _builtins.int security_context_run_as_user: Specifies user ID  under which all processes run.
         :param _builtins.bool stdin: Specifies whether container N allocates buffer resources to standard input streams during its active runtime. If you do not specify this parameter, an end-of-file (EOF) error occurs.
-        :param _builtins.bool tty: Specifies whether to enable the Interaction feature. Valid values: true, false.
+        :param _builtins.bool tty: Specifies whether to enable the Interaction feature. Valid values: `true`, `false`.
         :param Sequence['EciScalingConfigurationContainerVolumeMountArgs'] volume_mounts: The structure of volumeMounts.
                See `volume_mounts` below for details.
         :param _builtins.str working_dir: The working directory of the container.
@@ -563,7 +563,7 @@ class EciScalingConfigurationContainer(dict):
     @pulumi.getter(name="livenessProbeFailureThreshold")
     def liveness_probe_failure_threshold(self) -> Optional[_builtins.int]:
         """
-        The minimum number of consecutive failures for the liveness probe to be considered failed after having been successful. Default value: 3.
+        The minimum number of consecutive failures for the liveness probe to be considered failed after having been successful. Default value: `3`.
         """
         return pulumi.get(self, "liveness_probe_failure_threshold")
 
@@ -587,7 +587,7 @@ class EciScalingConfigurationContainer(dict):
     @pulumi.getter(name="livenessProbeHttpGetScheme")
     def liveness_probe_http_get_scheme(self) -> Optional[_builtins.str]:
         """
-        The protocol type of HTTP GET requests when you use HTTP requests for liveness probes.Valid values:HTTP and HTTPS.
+        The protocol type of HTTP GET requests when you use HTTP requests for liveness probes. Valid values: `HTTP` and `HTTPS`.
         """
         return pulumi.get(self, "liveness_probe_http_get_scheme")
 
@@ -603,7 +603,7 @@ class EciScalingConfigurationContainer(dict):
     @pulumi.getter(name="livenessProbePeriodSeconds")
     def liveness_probe_period_seconds(self) -> Optional[_builtins.int]:
         """
-        The interval at which the liveness probe is performed. Unit: seconds. Default value: 10. Minimum value: 1.
+        The interval at which the liveness probe is performed. Unit: seconds. Default value: `10`. Minimum value: 1.
         """
         return pulumi.get(self, "liveness_probe_period_seconds")
 
@@ -611,7 +611,7 @@ class EciScalingConfigurationContainer(dict):
     @pulumi.getter(name="livenessProbeSuccessThreshold")
     def liveness_probe_success_threshold(self) -> Optional[_builtins.int]:
         """
-        The minimum number of consecutive successes for the liveness probe to be considered successful after having failed. Default value: 1. Set the value to 1.
+        The minimum number of consecutive successes for the liveness probe to be considered successful after having failed. Default value: `1`. Set the value to 1.
         """
         return pulumi.get(self, "liveness_probe_success_threshold")
 
@@ -627,7 +627,7 @@ class EciScalingConfigurationContainer(dict):
     @pulumi.getter(name="livenessProbeTimeoutSeconds")
     def liveness_probe_timeout_seconds(self) -> Optional[_builtins.int]:
         """
-        The timeout period for the liveness probe. Unit: seconds. Default value: 1. Minimum value: 1.
+        The timeout period for the liveness probe. Unit: seconds. Default value: `1`. Minimum value: 1.
         """
         return pulumi.get(self, "liveness_probe_timeout_seconds")
 
@@ -667,7 +667,7 @@ class EciScalingConfigurationContainer(dict):
     @pulumi.getter(name="readinessProbeFailureThreshold")
     def readiness_probe_failure_threshold(self) -> Optional[_builtins.int]:
         """
-        The minimum number of consecutive failures for the readiness probe to be considered failed after having been successful. Default value: 3.
+        The minimum number of consecutive failures for the readiness probe to be considered failed after having been successful. Default value: `3`.
         """
         return pulumi.get(self, "readiness_probe_failure_threshold")
 
@@ -691,7 +691,7 @@ class EciScalingConfigurationContainer(dict):
     @pulumi.getter(name="readinessProbeHttpGetScheme")
     def readiness_probe_http_get_scheme(self) -> Optional[_builtins.str]:
         """
-        The protocol type of HTTP GET requests when you use HTTP requests for readiness probes. Valid values: HTTP and HTTPS.
+        The protocol type of HTTP GET requests when you use HTTP requests for readiness probes. Valid values: `HTTP` and `HTTPS`.
         """
         return pulumi.get(self, "readiness_probe_http_get_scheme")
 
@@ -707,7 +707,7 @@ class EciScalingConfigurationContainer(dict):
     @pulumi.getter(name="readinessProbePeriodSeconds")
     def readiness_probe_period_seconds(self) -> Optional[_builtins.int]:
         """
-        The interval at which the readiness probe is performed. Unit: seconds. Default value: 10. Minimum value: 1.
+        The interval at which the readiness probe is performed. Unit: seconds. Default value: `10`. Minimum value: 1.
         """
         return pulumi.get(self, "readiness_probe_period_seconds")
 
@@ -715,7 +715,7 @@ class EciScalingConfigurationContainer(dict):
     @pulumi.getter(name="readinessProbeSuccessThreshold")
     def readiness_probe_success_threshold(self) -> Optional[_builtins.int]:
         """
-        The minimum number of consecutive successes for the readiness probe to be considered successful after having failed. Default value: 1. Set the value to 1.
+        The minimum number of consecutive successes for the readiness probe to be considered successful after having failed. Default value: `1`. Set the value to 1.
         """
         return pulumi.get(self, "readiness_probe_success_threshold")
 
@@ -731,7 +731,7 @@ class EciScalingConfigurationContainer(dict):
     @pulumi.getter(name="readinessProbeTimeoutSeconds")
     def readiness_probe_timeout_seconds(self) -> Optional[_builtins.int]:
         """
-        The timeout period for the readiness probe. Unit: seconds. Default value: 1. Minimum value: 1.
+        The timeout period for the readiness probe. Unit: seconds. Default value: `1`. Minimum value: 1.
         """
         return pulumi.get(self, "readiness_probe_timeout_seconds")
 
@@ -773,7 +773,7 @@ class EciScalingConfigurationContainer(dict):
     @pulumi.getter
     def tty(self) -> Optional[_builtins.bool]:
         """
-        Specifies whether to enable the Interaction feature. Valid values: true, false.
+        Specifies whether to enable the Interaction feature. Valid values: `true`, `false`.
         """
         return pulumi.get(self, "tty")
 
@@ -2037,10 +2037,10 @@ class ScalingConfigurationDataDisk(dict):
         :param _builtins.str device: The mount point of data disk N. Valid values of N: 1 to 16. If this parameter is not specified, the system automatically allocates a mount point to created ECS instances. The name of the mount point ranges from /dev/xvdb to /dev/xvdz in alphabetical order.
         :param _builtins.bool encrypted: Specifies whether data disk N is to be encrypted. Valid values of N: 1 to 16. Valid values: `true`: encrypted, `false`: not encrypted. Default value: `false`.
         :param _builtins.str kms_key_id: The CMK ID for data disk N. Valid values of N: 1 to 16.
-        :param _builtins.str name: The name of data disk N. Valid values of N: 1 to 16. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: null.
+        :param _builtins.str name: The name of data disk N. Valid values of N: 1 to 16. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: `null`.
         :param _builtins.str performance_level: The performance level of the ESSD used as data disk.
         :param _builtins.int provisioned_iops: IOPS measures the number of read and write operations that an Elastic Block Storage (EBS) device can process per second.
-        :param _builtins.int size: Size of data disk, in GB. The value ranges [5,2000] for a cloud disk, [5,1024] for an ephemeral disk, [5,800] for an ephemeral_ssd disk, [20,32768] for cloud_efficiency, cloud_ssd, cloud_essd disk.
+        :param _builtins.int size: Size of data disk, in GB. The value ranges [5,2000] for a cloud disk, [5,1024] for an ephemeral disk, [5,800] for an `ephemeral_ssd` disk, [20,32768] for `cloud_efficiency`, `cloud_ssd`, `cloud_essd` disk.
         :param _builtins.str snapshot_id: Snapshot used for creating the data disk. If this parameter is specified, the size parameter is neglected, and the size of the created disk is the size of the snapshot.
         """
         if auto_snapshot_policy_id is not None:
@@ -2129,7 +2129,7 @@ class ScalingConfigurationDataDisk(dict):
     @pulumi.getter
     def name(self) -> Optional[_builtins.str]:
         """
-        The name of data disk N. Valid values of N: 1 to 16. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: null.
+        The name of data disk N. Valid values of N: 1 to 16. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: `null`.
         """
         return pulumi.get(self, "name")
 
@@ -2153,7 +2153,7 @@ class ScalingConfigurationDataDisk(dict):
     @pulumi.getter
     def size(self) -> Optional[_builtins.int]:
         """
-        Size of data disk, in GB. The value ranges [5,2000] for a cloud disk, [5,1024] for an ephemeral disk, [5,800] for an ephemeral_ssd disk, [20,32768] for cloud_efficiency, cloud_ssd, cloud_essd disk.
+        Size of data disk, in GB. The value ranges [5,2000] for a cloud disk, [5,1024] for an ephemeral disk, [5,800] for an `ephemeral_ssd` disk, [20,32768] for `cloud_efficiency`, `cloud_ssd`, `cloud_essd` disk.
         """
         return pulumi.get(self, "size")
 
@@ -2248,14 +2248,14 @@ class ScalingConfigurationInstancePatternInfo(dict):
                  minimum_memory_size: Optional[_builtins.float] = None,
                  physical_processor_models: Optional[Sequence[_builtins.str]] = None):
         """
-        :param Sequence[_builtins.str] architectures: Architecture N of instance type N. Valid values: X86, Heterogeneous, BareMetal, Arm, SuperComputeCluster.
-        :param _builtins.str burstable_performance: Specifies whether to include burstable instance types.  Valid values: Exclude, Include, Required.
+        :param Sequence[_builtins.str] architectures: Architecture N of instance type N. Valid values: `X86`, `Heterogeneous`, `BareMetal`, `Arm`, `SuperComputeCluster`.
+        :param _builtins.str burstable_performance: Specifies whether to include burstable instance types.  Valid values: `Exclude`, `Include`, `Required`.
         :param _builtins.int cores: The number of vCPUs that are specified for an instance type in instancePatternInfo.
-        :param Sequence[_builtins.str] cpu_architectures: CPU architecture N of the instance types. Valid values: x86,Arm.
+        :param Sequence[_builtins.str] cpu_architectures: CPU architecture N of the instance types. Valid values: `x86`,`Arm`.
         :param Sequence[_builtins.str] excluded_instance_types: Instance type N that you want to exclude. You can use wildcard characters, such as an asterisk (*), to exclude an instance type or an instance family.
         :param Sequence[_builtins.str] gpu_specs: The GPU model.
-        :param Sequence[_builtins.str] instance_categories: Category N of the instances type. Valid values: General-purpose, Compute-optimized, Memory-optimized, Big data, Local SSDs, Enhanced, Shared, Compute-optimized with GPU, Visual Compute-optimized, Heterogeneous Service, Compute-optimized with FPGA, Compute-optimized with NPU, ECS Bare Metal, High Performance Compute.
-        :param _builtins.str instance_family_level: The instance family level in instancePatternInfo.
+        :param Sequence[_builtins.str] instance_categories: Category N of the instances type. Valid values: `General-purpose`, `Compute-optimized`, `Memory-optimized`, Big data, Local SSDs, Enhanced, Shared, Compute-optimized with GPU, Visual Compute-optimized, Heterogeneous Service, Compute-optimized with FPGA, Compute-optimized with NPU, ECS Bare Metal, High Performance Compute.
+        :param _builtins.str instance_family_level: The instance family level in instancePatternInfo. Valid values: `EntryLevel`, `EnterpriseLevel`, `CreditEntryLevel`.
         :param Sequence[_builtins.str] instance_type_families: Instance family N that is queried. Valid values of N: 1 to 10.
         :param _builtins.float max_price: The maximum hourly price for a pay-as-you-go instance or a preemptible instance in instancePatternInfo.
         :param _builtins.int maximum_cpu_core_count: The maximum number of vCPUs per instance type.
@@ -2323,7 +2323,7 @@ class ScalingConfigurationInstancePatternInfo(dict):
     @pulumi.getter
     def architectures(self) -> Optional[Sequence[_builtins.str]]:
         """
-        Architecture N of instance type N. Valid values: X86, Heterogeneous, BareMetal, Arm, SuperComputeCluster.
+        Architecture N of instance type N. Valid values: `X86`, `Heterogeneous`, `BareMetal`, `Arm`, `SuperComputeCluster`.
         """
         return pulumi.get(self, "architectures")
 
@@ -2331,7 +2331,7 @@ class ScalingConfigurationInstancePatternInfo(dict):
     @pulumi.getter(name="burstablePerformance")
     def burstable_performance(self) -> Optional[_builtins.str]:
         """
-        Specifies whether to include burstable instance types.  Valid values: Exclude, Include, Required.
+        Specifies whether to include burstable instance types.  Valid values: `Exclude`, `Include`, `Required`.
         """
         return pulumi.get(self, "burstable_performance")
 
@@ -2347,7 +2347,7 @@ class ScalingConfigurationInstancePatternInfo(dict):
     @pulumi.getter(name="cpuArchitectures")
     def cpu_architectures(self) -> Optional[Sequence[_builtins.str]]:
         """
-        CPU architecture N of the instance types. Valid values: x86,Arm.
+        CPU architecture N of the instance types. Valid values: `x86`,`Arm`.
         """
         return pulumi.get(self, "cpu_architectures")
 
@@ -2371,7 +2371,7 @@ class ScalingConfigurationInstancePatternInfo(dict):
     @pulumi.getter(name="instanceCategories")
     def instance_categories(self) -> Optional[Sequence[_builtins.str]]:
         """
-        Category N of the instances type. Valid values: General-purpose, Compute-optimized, Memory-optimized, Big data, Local SSDs, Enhanced, Shared, Compute-optimized with GPU, Visual Compute-optimized, Heterogeneous Service, Compute-optimized with FPGA, Compute-optimized with NPU, ECS Bare Metal, High Performance Compute.
+        Category N of the instances type. Valid values: `General-purpose`, `Compute-optimized`, `Memory-optimized`, Big data, Local SSDs, Enhanced, Shared, Compute-optimized with GPU, Visual Compute-optimized, Heterogeneous Service, Compute-optimized with FPGA, Compute-optimized with NPU, ECS Bare Metal, High Performance Compute.
         """
         return pulumi.get(self, "instance_categories")
 
@@ -2379,7 +2379,7 @@ class ScalingConfigurationInstancePatternInfo(dict):
     @pulumi.getter(name="instanceFamilyLevel")
     def instance_family_level(self) -> Optional[_builtins.str]:
         """
-        The instance family level in instancePatternInfo.
+        The instance family level in instancePatternInfo. Valid values: `EntryLevel`, `EnterpriseLevel`, `CreditEntryLevel`.
         """
         return pulumi.get(self, "instance_family_level")
 
@@ -2585,9 +2585,9 @@ class ScalingConfigurationNetworkInterface(dict):
                  network_interface_traffic_mode: Optional[_builtins.str] = None,
                  security_group_ids: Optional[Sequence[_builtins.str]] = None):
         """
-        :param _builtins.str instance_type: The ENI type. If you specify NetworkInterfaces.N, specify at least one primary ENI. You cannot specify SecurityGroupId or SecurityGroupIds.N. Valid values: Primary, Secondary.
-        :param _builtins.int ipv6_address_count: The number of randomly generated IPv6 addresses that you want to assign to primary ENI N.
-        :param _builtins.str network_interface_traffic_mode: The communication mode of the ENI. Valid values: Standard, HighPerformance.
+        :param _builtins.str instance_type: The ENI type. If you specify NetworkInterfaces.N, specify at least one primary ENI. You cannot specify SecurityGroupId or SecurityGroupIds.N. Valid values: `Primary`, `Secondary`.
+        :param _builtins.int ipv6_address_count: The number of randomly generated IPv6 addresses that you want to assign to primary ENI N. Setting it to `0` or removing it from the configuration stops requesting IPv6 addresses: the parameter is left out of the request and the Auto Scaling service drops the previously requested count.
+        :param _builtins.str network_interface_traffic_mode: The communication mode of the ENI. Valid values: `Standard`, `HighPerformance`.
         :param Sequence[_builtins.str] security_group_ids: The ID of security group N to which ENI N belongs.
         """
         if instance_type is not None:
@@ -2603,7 +2603,7 @@ class ScalingConfigurationNetworkInterface(dict):
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> Optional[_builtins.str]:
         """
-        The ENI type. If you specify NetworkInterfaces.N, specify at least one primary ENI. You cannot specify SecurityGroupId or SecurityGroupIds.N. Valid values: Primary, Secondary.
+        The ENI type. If you specify NetworkInterfaces.N, specify at least one primary ENI. You cannot specify SecurityGroupId or SecurityGroupIds.N. Valid values: `Primary`, `Secondary`.
         """
         return pulumi.get(self, "instance_type")
 
@@ -2611,7 +2611,7 @@ class ScalingConfigurationNetworkInterface(dict):
     @pulumi.getter(name="ipv6AddressCount")
     def ipv6_address_count(self) -> Optional[_builtins.int]:
         """
-        The number of randomly generated IPv6 addresses that you want to assign to primary ENI N.
+        The number of randomly generated IPv6 addresses that you want to assign to primary ENI N. Setting it to `0` or removing it from the configuration stops requesting IPv6 addresses: the parameter is left out of the request and the Auto Scaling service drops the previously requested count.
         """
         return pulumi.get(self, "ipv6_address_count")
 
@@ -2619,7 +2619,7 @@ class ScalingConfigurationNetworkInterface(dict):
     @pulumi.getter(name="networkInterfaceTrafficMode")
     def network_interface_traffic_mode(self) -> Optional[_builtins.str]:
         """
-        The communication mode of the ENI. Valid values: Standard, HighPerformance.
+        The communication mode of the ENI. Valid values: `Standard`, `HighPerformance`.
         """
         return pulumi.get(self, "network_interface_traffic_mode")
 
@@ -2808,7 +2808,7 @@ class ScalingGroupLaunchTemplateOverride(dict):
                
                > **NOTE:** When detach dbInstances, private ip of instances in group will be remove from dbInstance's `WhiteList`; On the contrary, When attach dbInstances, private ip of instances in group will be added to dbInstance's `WhiteList`.
                
-               > **NOTE:** `on_demand_base_capacity`,`on_demand_percentage_above_base_capacity`,`spot_instance_pools`,`spot_instance_remedy` are valid only if `multi_az_policy` is 'COST_OPTIMIZED'.
+               > **NOTE:** `on_demand_base_capacity`,`on_demand_percentage_above_base_capacity`,`spot_instance_pools`,`spot_instance_remedy` are valid only if `multi_az_policy` is `COST_OPTIMIZED`.
         :param _builtins.int weighted_capacity: The weight of the instance type in launchTemplateOverride.
         """
         if instance_type is not None:
@@ -2836,7 +2836,7 @@ class ScalingGroupLaunchTemplateOverride(dict):
 
         > **NOTE:** When detach dbInstances, private ip of instances in group will be remove from dbInstance's `WhiteList`; On the contrary, When attach dbInstances, private ip of instances in group will be added to dbInstance's `WhiteList`.
 
-        > **NOTE:** `on_demand_base_capacity`,`on_demand_percentage_above_base_capacity`,`spot_instance_pools`,`spot_instance_remedy` are valid only if `multi_az_policy` is 'COST_OPTIMIZED'.
+        > **NOTE:** `on_demand_base_capacity`,`on_demand_percentage_above_base_capacity`,`spot_instance_pools`,`spot_instance_remedy` are valid only if `multi_az_policy` is `COST_OPTIMIZED`.
         """
         return pulumi.get(self, "spot_price_limit")
 
@@ -3035,7 +3035,7 @@ class ScalingRuleHybridMetric(dict):
         :param _builtins.str expression: The metric expression that consists of multiple Hybrid Cloud Monitoring metrics. It calculates a result used to trigger scaling events. The expression must comply with the Reverse Polish Notation (RPN) specification, and the operators can only be + - × /.
         :param _builtins.str id: The reference ID of the metric in the metric expression.
         :param _builtins.str metric_name: The name of the Hybrid Cloud Monitoring metric.
-        :param _builtins.str statistic: The statistical method of the metric value. Valid values: Average, Minimum, Maximum.
+        :param _builtins.str statistic: The statistical method of the metric value. Valid values: `Average`, `Minimum`, `Maximum`.
         """
         if dimensions is not None:
             pulumi.set(__self__, "dimensions", dimensions)
@@ -3085,7 +3085,7 @@ class ScalingRuleHybridMetric(dict):
     @pulumi.getter
     def statistic(self) -> Optional[_builtins.str]:
         """
-        The statistical method of the metric value. Valid values: Average, Minimum, Maximum.
+        The statistical method of the metric value. Valid values: `Average`, `Minimum`, `Maximum`.
         """
         return pulumi.get(self, "statistic")
 
@@ -3214,22 +3214,22 @@ class GetAlarmsAlarmResult(dict):
                  statistics: _builtins.str,
                  threshold: _builtins.str):
         """
-        :param Sequence[_builtins.str] alarm_actions: The list of actions to execute when this alarm transition into an ALARM state. Each action is specified as ess scaling rule ari.
-        :param _builtins.int cloud_monitor_group_id: Defines the application group id defined by CMS which is assigned when you upload custom metric to CMS, only available for custom metirc.
-        :param _builtins.str comparison_operator: The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand.
-        :param _builtins.str description: The description for the alarm.
-        :param Mapping[str, _builtins.str] dimensions: The dimension map for the alarm's associated metric.
-        :param _builtins.bool enable: Whether to enable specific ess alarm.
-        :param _builtins.int evaluation_count: The number of times that needs to satisfies comparison condition before transition into ALARM state.
-        :param _builtins.str id: The id of alarm.
-        :param _builtins.str metric_name: The name for the alarm's associated metric.
-        :param _builtins.str metric_type: The type for the alarm's associated metric. Supported value: system, custom. "system" means the metric data is collected by Aliyun Cloud Monitor Service(CMS), "custom" means the metric data is upload to CMS by users. Defaults to system.
-        :param _builtins.str name: The name for ess alarm.
-        :param _builtins.int period: The period in seconds over which the specified statistic is applied.
+        :param Sequence[_builtins.str] alarm_actions: (Set) The list of actions to execute when this alarm transition into an ALARM state. Each action is specified as ess scaling rule ari.
+        :param _builtins.int cloud_monitor_group_id: (Int) Defines the application group id defined by CMS which is assigned when you upload custom metric to CMS, only available for custom metirc.
+        :param _builtins.str comparison_operator: (String) The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand.
+        :param _builtins.str description: (String) The description for the alarm.
+        :param Mapping[str, _builtins.str] dimensions: (Map) The dimension map for the alarm's associated metric.
+        :param _builtins.bool enable: (Bool) Whether to enable specific ess alarm.
+        :param _builtins.int evaluation_count: (Int) The number of times that needs to satisfies comparison condition before transition into ALARM state.
+        :param _builtins.str id: (String) The id of alarm.
+        :param _builtins.str metric_name: (String) The name for the alarm's associated metric.
+        :param _builtins.str metric_type: The type for the alarm's associated metric. Supported value: system, custom. "system" means the metric data is collected by Aliyun Cloud Monitor Service(CMS), "custom" means the metric data is upload to CMS by users. Defaults to `system`. Valid values: `system`, `custom`.
+        :param _builtins.str name: (String) The name for ess alarm.
+        :param _builtins.int period: (Int) The period in seconds over which the specified statistic is applied.
         :param _builtins.str scaling_group_id: Scaling group id the alarms belong to.
-        :param _builtins.str state: The state of alarm task.
-        :param _builtins.str statistics: The statistic to apply to the alarm's associated metric.
-        :param _builtins.str threshold: The value against which the specified statistics is compared.
+        :param _builtins.str state: (String) The state of alarm task.
+        :param _builtins.str statistics: (String) The statistic to apply to the alarm's associated metric.
+        :param _builtins.str threshold: (String) The value against which the specified statistics is compared.
         """
         pulumi.set(__self__, "alarm_actions", alarm_actions)
         pulumi.set(__self__, "cloud_monitor_group_id", cloud_monitor_group_id)
@@ -3252,7 +3252,7 @@ class GetAlarmsAlarmResult(dict):
     @pulumi.getter(name="alarmActions")
     def alarm_actions(self) -> Sequence[_builtins.str]:
         """
-        The list of actions to execute when this alarm transition into an ALARM state. Each action is specified as ess scaling rule ari.
+        (Set) The list of actions to execute when this alarm transition into an ALARM state. Each action is specified as ess scaling rule ari.
         """
         return pulumi.get(self, "alarm_actions")
 
@@ -3260,7 +3260,7 @@ class GetAlarmsAlarmResult(dict):
     @pulumi.getter(name="cloudMonitorGroupId")
     def cloud_monitor_group_id(self) -> _builtins.int:
         """
-        Defines the application group id defined by CMS which is assigned when you upload custom metric to CMS, only available for custom metirc.
+        (Int) Defines the application group id defined by CMS which is assigned when you upload custom metric to CMS, only available for custom metirc.
         """
         return pulumi.get(self, "cloud_monitor_group_id")
 
@@ -3268,7 +3268,7 @@ class GetAlarmsAlarmResult(dict):
     @pulumi.getter(name="comparisonOperator")
     def comparison_operator(self) -> _builtins.str:
         """
-        The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand.
+        (String) The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand.
         """
         return pulumi.get(self, "comparison_operator")
 
@@ -3276,7 +3276,7 @@ class GetAlarmsAlarmResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description for the alarm.
+        (String) The description for the alarm.
         """
         return pulumi.get(self, "description")
 
@@ -3284,7 +3284,7 @@ class GetAlarmsAlarmResult(dict):
     @pulumi.getter
     def dimensions(self) -> Mapping[str, _builtins.str]:
         """
-        The dimension map for the alarm's associated metric.
+        (Map) The dimension map for the alarm's associated metric.
         """
         return pulumi.get(self, "dimensions")
 
@@ -3292,7 +3292,7 @@ class GetAlarmsAlarmResult(dict):
     @pulumi.getter
     def enable(self) -> _builtins.bool:
         """
-        Whether to enable specific ess alarm.
+        (Bool) Whether to enable specific ess alarm.
         """
         return pulumi.get(self, "enable")
 
@@ -3300,7 +3300,7 @@ class GetAlarmsAlarmResult(dict):
     @pulumi.getter(name="evaluationCount")
     def evaluation_count(self) -> _builtins.int:
         """
-        The number of times that needs to satisfies comparison condition before transition into ALARM state.
+        (Int) The number of times that needs to satisfies comparison condition before transition into ALARM state.
         """
         return pulumi.get(self, "evaluation_count")
 
@@ -3308,7 +3308,7 @@ class GetAlarmsAlarmResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The id of alarm.
+        (String) The id of alarm.
         """
         return pulumi.get(self, "id")
 
@@ -3316,7 +3316,7 @@ class GetAlarmsAlarmResult(dict):
     @pulumi.getter(name="metricName")
     def metric_name(self) -> _builtins.str:
         """
-        The name for the alarm's associated metric.
+        (String) The name for the alarm's associated metric.
         """
         return pulumi.get(self, "metric_name")
 
@@ -3324,7 +3324,7 @@ class GetAlarmsAlarmResult(dict):
     @pulumi.getter(name="metricType")
     def metric_type(self) -> _builtins.str:
         """
-        The type for the alarm's associated metric. Supported value: system, custom. "system" means the metric data is collected by Aliyun Cloud Monitor Service(CMS), "custom" means the metric data is upload to CMS by users. Defaults to system.
+        The type for the alarm's associated metric. Supported value: system, custom. "system" means the metric data is collected by Aliyun Cloud Monitor Service(CMS), "custom" means the metric data is upload to CMS by users. Defaults to `system`. Valid values: `system`, `custom`.
         """
         return pulumi.get(self, "metric_type")
 
@@ -3332,7 +3332,7 @@ class GetAlarmsAlarmResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The name for ess alarm.
+        (String) The name for ess alarm.
         """
         return pulumi.get(self, "name")
 
@@ -3340,7 +3340,7 @@ class GetAlarmsAlarmResult(dict):
     @pulumi.getter
     def period(self) -> _builtins.int:
         """
-        The period in seconds over which the specified statistic is applied.
+        (Int) The period in seconds over which the specified statistic is applied.
         """
         return pulumi.get(self, "period")
 
@@ -3356,7 +3356,7 @@ class GetAlarmsAlarmResult(dict):
     @pulumi.getter
     def state(self) -> _builtins.str:
         """
-        The state of alarm task.
+        (String) The state of alarm task.
         """
         return pulumi.get(self, "state")
 
@@ -3364,7 +3364,7 @@ class GetAlarmsAlarmResult(dict):
     @pulumi.getter
     def statistics(self) -> _builtins.str:
         """
-        The statistic to apply to the alarm's associated metric.
+        (String) The statistic to apply to the alarm's associated metric.
         """
         return pulumi.get(self, "statistics")
 
@@ -3372,7 +3372,7 @@ class GetAlarmsAlarmResult(dict):
     @pulumi.getter
     def threshold(self) -> _builtins.str:
         """
-        The value against which the specified statistics is compared.
+        (String) The value against which the specified statistics is compared.
         """
         return pulumi.get(self, "threshold")
 
@@ -3425,47 +3425,47 @@ class GetEciScalingConfigurationsConfigurationResult(dict):
                  volumes: Sequence['outputs.GetEciScalingConfigurationsConfigurationVolumeResult']):
         """
         :param Sequence['GetEciScalingConfigurationsConfigurationAcrRegistryInfoArgs'] acr_registry_infos: ACR registry information.
-        :param _builtins.int active_deadline_seconds: Maximum running time of the container group.
-        :param _builtins.bool auto_create_eip: Whether to automatically create an EIP.
-        :param _builtins.bool auto_match_image_cache: Whether to automatically match image caches.
-        :param _builtins.str container_group_name: Name of the container group.
+        :param _builtins.int active_deadline_seconds: (Int) Maximum running time of the container group.
+        :param _builtins.bool auto_create_eip: (Bool) Whether to automatically create an EIP.
+        :param _builtins.bool auto_match_image_cache: (Bool) Whether to automatically match image caches.
+        :param _builtins.str container_group_name: (String) Name of the container group.
         :param Sequence['GetEciScalingConfigurationsConfigurationContainerArgs'] containers: Containers in the container group.
-        :param _builtins.bool cost_optimization: Whether cost optimization is enabled.
-        :param _builtins.float cpu: CPU size.
-        :param _builtins.int cpu_options_core: Number of CPU cores.
-        :param _builtins.int cpu_options_threads_per_core: Number of threads per CPU core.
-        :param _builtins.str creation_time: Creation time of the scaling configuration.
-        :param _builtins.str description: Description of the scaling configuration.
+        :param _builtins.bool cost_optimization: (Bool) Whether cost optimization is enabled.
+        :param _builtins.float cpu: (Float) CPU size.
+        :param _builtins.int cpu_options_core: (Int) Number of CPU cores.
+        :param _builtins.int cpu_options_threads_per_core: (Int) Number of threads per CPU core.
+        :param _builtins.str creation_time: (String) Creation time of the scaling configuration.
+        :param _builtins.str description: (String) Description of the scaling configuration.
         :param Sequence['GetEciScalingConfigurationsConfigurationDnsConfigOptionArgs'] dns_config_options: DNS configuration options.
-        :param _builtins.str dns_policy: DNS policy of the container group.
-        :param _builtins.int egress_bandwidth: Egress bandwidth.
-        :param _builtins.int eip_bandwidth: EIP bandwidth.
-        :param _builtins.bool enable_sls: Whether Simple Log Service is enabled.
-        :param _builtins.int ephemeral_storage: Ephemeral storage size.
+        :param _builtins.str dns_policy: (String) DNS policy of the container group.
+        :param _builtins.int egress_bandwidth: (Int) Egress bandwidth.
+        :param _builtins.int eip_bandwidth: (Int) EIP bandwidth.
+        :param _builtins.bool enable_sls: (Bool) Whether Simple Log Service is enabled.
+        :param _builtins.int ephemeral_storage: (Int) Ephemeral storage size.
         :param Sequence['GetEciScalingConfigurationsConfigurationHostAliasArgs'] host_aliases: Host aliases.
-        :param _builtins.str host_name: Hostname of the container group.
-        :param _builtins.str id: ID of the scaling configuration.
+        :param _builtins.str host_name: (String) Hostname of the container group.
+        :param _builtins.str id: (String) ID of the scaling configuration.
         :param Sequence['GetEciScalingConfigurationsConfigurationImageRegistryCredentialArgs'] image_registry_credentials: Image registry credentials.
-        :param _builtins.str image_snapshot_id: ID of the image cache.
-        :param _builtins.int ingress_bandwidth: Ingress bandwidth.
+        :param _builtins.str image_snapshot_id: (String) ID of the image cache.
+        :param _builtins.int ingress_bandwidth: (Int) Ingress bandwidth.
         :param Sequence['GetEciScalingConfigurationsConfigurationInitContainerArgs'] init_containers: Init containers in the container group.
-        :param _builtins.str instance_family_level: Instance family level.
-        :param Sequence[_builtins.str] instance_types: Instance types.
-        :param _builtins.int ipv6_address_count: Number of IPv6 addresses.
-        :param _builtins.str lifecycle_state: Lifecycle state of the scaling configuration.
-        :param _builtins.int load_balancer_weight: Weight of the container group in a load balancer.
-        :param _builtins.float memory: Memory size.
-        :param _builtins.str ram_role_name: Name of the RAM role.
-        :param _builtins.str resource_group_id: ID of the resource group.
-        :param _builtins.str restart_policy: Restart policy for containers.
-        :param _builtins.str scaling_configuration_name: Name of the scaling configuration.
+        :param _builtins.str instance_family_level: (String) Instance family level.
+        :param Sequence[_builtins.str] instance_types: (List) Instance types.
+        :param _builtins.int ipv6_address_count: (Int) Number of IPv6 addresses.
+        :param _builtins.str lifecycle_state: (String) Lifecycle state of the scaling configuration.
+        :param _builtins.int load_balancer_weight: (Int) Weight of the container group in a load balancer.
+        :param _builtins.float memory: (Float) Memory size.
+        :param _builtins.str ram_role_name: (String) Name of the RAM role.
+        :param _builtins.str resource_group_id: (String) ID of the resource group.
+        :param _builtins.str restart_policy: (String) Restart policy for containers.
+        :param _builtins.str scaling_configuration_name: (String) Name of the scaling configuration.
         :param _builtins.str scaling_group_id: ID of the scaling group to which the scaling configurations belong.
         :param Sequence['GetEciScalingConfigurationsConfigurationSecurityContextSysctlArgs'] security_context_sysctls: Security context sysctls.
-        :param _builtins.str security_group_id: ID of the security group.
-        :param _builtins.float spot_price_limit: Maximum hourly spot price.
-        :param _builtins.str spot_strategy: Spot strategy.
-        :param Mapping[str, _builtins.str] tags: Tags of the scaling configuration.
-        :param _builtins.int termination_grace_period_seconds: Grace period before container termination.
+        :param _builtins.str security_group_id: (String) ID of the security group.
+        :param _builtins.float spot_price_limit: (Float) Maximum hourly spot price.
+        :param _builtins.str spot_strategy: (String) Spot strategy.
+        :param Mapping[str, _builtins.str] tags: (Optional, Map) Tags of the scaling configuration.
+        :param _builtins.int termination_grace_period_seconds: (Int) Grace period before container termination.
         :param Sequence['GetEciScalingConfigurationsConfigurationVolumeArgs'] volumes: Volumes in the container group.
         """
         pulumi.set(__self__, "acr_registry_infos", acr_registry_infos)
@@ -3524,7 +3524,7 @@ class GetEciScalingConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="activeDeadlineSeconds")
     def active_deadline_seconds(self) -> _builtins.int:
         """
-        Maximum running time of the container group.
+        (Int) Maximum running time of the container group.
         """
         return pulumi.get(self, "active_deadline_seconds")
 
@@ -3532,7 +3532,7 @@ class GetEciScalingConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="autoCreateEip")
     def auto_create_eip(self) -> _builtins.bool:
         """
-        Whether to automatically create an EIP.
+        (Bool) Whether to automatically create an EIP.
         """
         return pulumi.get(self, "auto_create_eip")
 
@@ -3540,7 +3540,7 @@ class GetEciScalingConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="autoMatchImageCache")
     def auto_match_image_cache(self) -> _builtins.bool:
         """
-        Whether to automatically match image caches.
+        (Bool) Whether to automatically match image caches.
         """
         return pulumi.get(self, "auto_match_image_cache")
 
@@ -3548,7 +3548,7 @@ class GetEciScalingConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="containerGroupName")
     def container_group_name(self) -> _builtins.str:
         """
-        Name of the container group.
+        (String) Name of the container group.
         """
         return pulumi.get(self, "container_group_name")
 
@@ -3564,7 +3564,7 @@ class GetEciScalingConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="costOptimization")
     def cost_optimization(self) -> _builtins.bool:
         """
-        Whether cost optimization is enabled.
+        (Bool) Whether cost optimization is enabled.
         """
         return pulumi.get(self, "cost_optimization")
 
@@ -3572,7 +3572,7 @@ class GetEciScalingConfigurationsConfigurationResult(dict):
     @pulumi.getter
     def cpu(self) -> _builtins.float:
         """
-        CPU size.
+        (Float) CPU size.
         """
         return pulumi.get(self, "cpu")
 
@@ -3580,7 +3580,7 @@ class GetEciScalingConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="cpuOptionsCore")
     def cpu_options_core(self) -> _builtins.int:
         """
-        Number of CPU cores.
+        (Int) Number of CPU cores.
         """
         return pulumi.get(self, "cpu_options_core")
 
@@ -3588,7 +3588,7 @@ class GetEciScalingConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="cpuOptionsThreadsPerCore")
     def cpu_options_threads_per_core(self) -> _builtins.int:
         """
-        Number of threads per CPU core.
+        (Int) Number of threads per CPU core.
         """
         return pulumi.get(self, "cpu_options_threads_per_core")
 
@@ -3596,7 +3596,7 @@ class GetEciScalingConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="creationTime")
     def creation_time(self) -> _builtins.str:
         """
-        Creation time of the scaling configuration.
+        (String) Creation time of the scaling configuration.
         """
         return pulumi.get(self, "creation_time")
 
@@ -3604,7 +3604,7 @@ class GetEciScalingConfigurationsConfigurationResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        Description of the scaling configuration.
+        (String) Description of the scaling configuration.
         """
         return pulumi.get(self, "description")
 
@@ -3620,7 +3620,7 @@ class GetEciScalingConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="dnsPolicy")
     def dns_policy(self) -> _builtins.str:
         """
-        DNS policy of the container group.
+        (String) DNS policy of the container group.
         """
         return pulumi.get(self, "dns_policy")
 
@@ -3628,7 +3628,7 @@ class GetEciScalingConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="egressBandwidth")
     def egress_bandwidth(self) -> _builtins.int:
         """
-        Egress bandwidth.
+        (Int) Egress bandwidth.
         """
         return pulumi.get(self, "egress_bandwidth")
 
@@ -3636,7 +3636,7 @@ class GetEciScalingConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="eipBandwidth")
     def eip_bandwidth(self) -> _builtins.int:
         """
-        EIP bandwidth.
+        (Int) EIP bandwidth.
         """
         return pulumi.get(self, "eip_bandwidth")
 
@@ -3644,7 +3644,7 @@ class GetEciScalingConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="enableSls")
     def enable_sls(self) -> _builtins.bool:
         """
-        Whether Simple Log Service is enabled.
+        (Bool) Whether Simple Log Service is enabled.
         """
         return pulumi.get(self, "enable_sls")
 
@@ -3652,7 +3652,7 @@ class GetEciScalingConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="ephemeralStorage")
     def ephemeral_storage(self) -> _builtins.int:
         """
-        Ephemeral storage size.
+        (Int) Ephemeral storage size.
         """
         return pulumi.get(self, "ephemeral_storage")
 
@@ -3668,7 +3668,7 @@ class GetEciScalingConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="hostName")
     def host_name(self) -> _builtins.str:
         """
-        Hostname of the container group.
+        (String) Hostname of the container group.
         """
         return pulumi.get(self, "host_name")
 
@@ -3676,7 +3676,7 @@ class GetEciScalingConfigurationsConfigurationResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the scaling configuration.
+        (String) ID of the scaling configuration.
         """
         return pulumi.get(self, "id")
 
@@ -3692,7 +3692,7 @@ class GetEciScalingConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="imageSnapshotId")
     def image_snapshot_id(self) -> _builtins.str:
         """
-        ID of the image cache.
+        (String) ID of the image cache.
         """
         return pulumi.get(self, "image_snapshot_id")
 
@@ -3700,7 +3700,7 @@ class GetEciScalingConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="ingressBandwidth")
     def ingress_bandwidth(self) -> _builtins.int:
         """
-        Ingress bandwidth.
+        (Int) Ingress bandwidth.
         """
         return pulumi.get(self, "ingress_bandwidth")
 
@@ -3716,7 +3716,7 @@ class GetEciScalingConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="instanceFamilyLevel")
     def instance_family_level(self) -> _builtins.str:
         """
-        Instance family level.
+        (String) Instance family level.
         """
         return pulumi.get(self, "instance_family_level")
 
@@ -3724,7 +3724,7 @@ class GetEciScalingConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="instanceTypes")
     def instance_types(self) -> Sequence[_builtins.str]:
         """
-        Instance types.
+        (List) Instance types.
         """
         return pulumi.get(self, "instance_types")
 
@@ -3732,7 +3732,7 @@ class GetEciScalingConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="ipv6AddressCount")
     def ipv6_address_count(self) -> _builtins.int:
         """
-        Number of IPv6 addresses.
+        (Int) Number of IPv6 addresses.
         """
         return pulumi.get(self, "ipv6_address_count")
 
@@ -3740,7 +3740,7 @@ class GetEciScalingConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="lifecycleState")
     def lifecycle_state(self) -> _builtins.str:
         """
-        Lifecycle state of the scaling configuration.
+        (String) Lifecycle state of the scaling configuration.
         """
         return pulumi.get(self, "lifecycle_state")
 
@@ -3748,7 +3748,7 @@ class GetEciScalingConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="loadBalancerWeight")
     def load_balancer_weight(self) -> _builtins.int:
         """
-        Weight of the container group in a load balancer.
+        (Int) Weight of the container group in a load balancer.
         """
         return pulumi.get(self, "load_balancer_weight")
 
@@ -3756,7 +3756,7 @@ class GetEciScalingConfigurationsConfigurationResult(dict):
     @pulumi.getter
     def memory(self) -> _builtins.float:
         """
-        Memory size.
+        (Float) Memory size.
         """
         return pulumi.get(self, "memory")
 
@@ -3764,7 +3764,7 @@ class GetEciScalingConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="ramRoleName")
     def ram_role_name(self) -> _builtins.str:
         """
-        Name of the RAM role.
+        (String) Name of the RAM role.
         """
         return pulumi.get(self, "ram_role_name")
 
@@ -3772,7 +3772,7 @@ class GetEciScalingConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> _builtins.str:
         """
-        ID of the resource group.
+        (String) ID of the resource group.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -3780,7 +3780,7 @@ class GetEciScalingConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="restartPolicy")
     def restart_policy(self) -> _builtins.str:
         """
-        Restart policy for containers.
+        (String) Restart policy for containers.
         """
         return pulumi.get(self, "restart_policy")
 
@@ -3788,7 +3788,7 @@ class GetEciScalingConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="scalingConfigurationName")
     def scaling_configuration_name(self) -> _builtins.str:
         """
-        Name of the scaling configuration.
+        (String) Name of the scaling configuration.
         """
         return pulumi.get(self, "scaling_configuration_name")
 
@@ -3812,7 +3812,7 @@ class GetEciScalingConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="securityGroupId")
     def security_group_id(self) -> _builtins.str:
         """
-        ID of the security group.
+        (String) ID of the security group.
         """
         return pulumi.get(self, "security_group_id")
 
@@ -3820,7 +3820,7 @@ class GetEciScalingConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="spotPriceLimit")
     def spot_price_limit(self) -> _builtins.float:
         """
-        Maximum hourly spot price.
+        (Float) Maximum hourly spot price.
         """
         return pulumi.get(self, "spot_price_limit")
 
@@ -3828,7 +3828,7 @@ class GetEciScalingConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="spotStrategy")
     def spot_strategy(self) -> _builtins.str:
         """
-        Spot strategy.
+        (String) Spot strategy.
         """
         return pulumi.get(self, "spot_strategy")
 
@@ -3836,7 +3836,7 @@ class GetEciScalingConfigurationsConfigurationResult(dict):
     @pulumi.getter
     def tags(self) -> Mapping[str, _builtins.str]:
         """
-        Tags of the scaling configuration.
+        (Optional, Map) Tags of the scaling configuration.
         """
         return pulumi.get(self, "tags")
 
@@ -3844,7 +3844,7 @@ class GetEciScalingConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="terminationGracePeriodSeconds")
     def termination_grace_period_seconds(self) -> _builtins.int:
         """
-        Grace period before container termination.
+        (Int) Grace period before container termination.
         """
         return pulumi.get(self, "termination_grace_period_seconds")
 
@@ -3865,10 +3865,10 @@ class GetEciScalingConfigurationsConfigurationAcrRegistryInfoResult(dict):
                  instance_name: _builtins.str,
                  region_id: _builtins.str):
         """
-        :param Sequence[_builtins.str] domains: Domains of the ACR registry.
-        :param _builtins.str instance_id: ID of the ACR instance.
-        :param _builtins.str instance_name: Name of the ACR instance.
-        :param _builtins.str region_id: Region ID of the ACR instance.
+        :param Sequence[_builtins.str] domains: (List) Domains of the ACR registry.
+        :param _builtins.str instance_id: (String) ID of the ACR instance.
+        :param _builtins.str instance_name: (String) Name of the ACR instance.
+        :param _builtins.str region_id: (String) Region ID of the ACR instance.
         """
         pulumi.set(__self__, "domains", domains)
         pulumi.set(__self__, "instance_id", instance_id)
@@ -3879,7 +3879,7 @@ class GetEciScalingConfigurationsConfigurationAcrRegistryInfoResult(dict):
     @pulumi.getter
     def domains(self) -> Sequence[_builtins.str]:
         """
-        Domains of the ACR registry.
+        (List) Domains of the ACR registry.
         """
         return pulumi.get(self, "domains")
 
@@ -3887,7 +3887,7 @@ class GetEciScalingConfigurationsConfigurationAcrRegistryInfoResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        ID of the ACR instance.
+        (String) ID of the ACR instance.
         """
         return pulumi.get(self, "instance_id")
 
@@ -3895,7 +3895,7 @@ class GetEciScalingConfigurationsConfigurationAcrRegistryInfoResult(dict):
     @pulumi.getter(name="instanceName")
     def instance_name(self) -> _builtins.str:
         """
-        Name of the ACR instance.
+        (String) Name of the ACR instance.
         """
         return pulumi.get(self, "instance_name")
 
@@ -3903,7 +3903,7 @@ class GetEciScalingConfigurationsConfigurationAcrRegistryInfoResult(dict):
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
         """
-        Region ID of the ACR instance.
+        (String) Region ID of the ACR instance.
         """
         return pulumi.get(self, "region_id")
 
@@ -3950,44 +3950,44 @@ class GetEciScalingConfigurationsConfigurationContainerResult(dict):
                  volume_mounts: Sequence['outputs.GetEciScalingConfigurationsConfigurationContainerVolumeMountResult'],
                  working_dir: _builtins.str):
         """
-        :param Sequence[_builtins.str] args: Arguments passed to the init container.
-        :param Sequence[_builtins.str] commands: Commands run by the init container.
-        :param _builtins.float cpu: CPU size.
+        :param Sequence[_builtins.str] args: (List) Arguments passed to the init container.
+        :param Sequence[_builtins.str] commands: (List) Commands run by the init container.
+        :param _builtins.float cpu: (Float) CPU size.
         :param Sequence['GetEciScalingConfigurationsConfigurationContainerEnvironmentVarArgs'] environment_vars: Environment variables.
-        :param _builtins.int gpu: Number of GPUs.
-        :param _builtins.str image: Init container image.
-        :param _builtins.str image_pull_policy: Image pull policy.
-        :param Sequence[_builtins.str] lifecycle_pre_stop_handler_execs: Commands run before the container stops.
-        :param Sequence[_builtins.str] liveness_probe_exec_commands: Commands in the liveness probe.
-        :param _builtins.int liveness_probe_failure_threshold: Liveness probe failure threshold.
-        :param _builtins.str liveness_probe_http_get_path: HTTP path in the liveness probe.
-        :param _builtins.int liveness_probe_http_get_port: HTTP port in the liveness probe.
-        :param _builtins.str liveness_probe_http_get_scheme: HTTP scheme in the liveness probe.
-        :param _builtins.int liveness_probe_initial_delay_seconds: Liveness probe initial delay.
-        :param _builtins.int liveness_probe_period_seconds: Liveness probe period.
-        :param _builtins.int liveness_probe_success_threshold: Liveness probe success threshold.
-        :param _builtins.int liveness_probe_tcp_socket_port: TCP socket port in the liveness probe.
-        :param _builtins.int liveness_probe_timeout_seconds: Liveness probe timeout.
-        :param _builtins.float memory: Memory size.
-        :param _builtins.str name: Name of the volume.
+        :param _builtins.int gpu: (Int) Number of GPUs.
+        :param _builtins.str image: (String) Init container image.
+        :param _builtins.str image_pull_policy: (String) Image pull policy.
+        :param Sequence[_builtins.str] lifecycle_pre_stop_handler_execs: (List) Commands run before the container stops.
+        :param Sequence[_builtins.str] liveness_probe_exec_commands: (List) Commands in the liveness probe.
+        :param _builtins.int liveness_probe_failure_threshold: (Int) Liveness probe failure threshold.
+        :param _builtins.str liveness_probe_http_get_path: (String) HTTP path in the liveness probe.
+        :param _builtins.int liveness_probe_http_get_port: (Int) HTTP port in the liveness probe.
+        :param _builtins.str liveness_probe_http_get_scheme: (String) HTTP scheme in the liveness probe.
+        :param _builtins.int liveness_probe_initial_delay_seconds: (Int) Liveness probe initial delay.
+        :param _builtins.int liveness_probe_period_seconds: (Int) Liveness probe period.
+        :param _builtins.int liveness_probe_success_threshold: (Int) Liveness probe success threshold.
+        :param _builtins.int liveness_probe_tcp_socket_port: (Int) TCP socket port in the liveness probe.
+        :param _builtins.int liveness_probe_timeout_seconds: (Int) Liveness probe timeout.
+        :param _builtins.float memory: (Float) Memory size.
+        :param _builtins.str name: (String) Name of the volume.
         :param Sequence['GetEciScalingConfigurationsConfigurationContainerPortArgs'] ports: Ports exposed by the init container.
-        :param Sequence[_builtins.str] readiness_probe_exec_commands: Commands in the readiness probe.
-        :param _builtins.int readiness_probe_failure_threshold: Readiness probe failure threshold.
-        :param _builtins.str readiness_probe_http_get_path: HTTP path in the readiness probe.
-        :param _builtins.int readiness_probe_http_get_port: HTTP port in the readiness probe.
-        :param _builtins.str readiness_probe_http_get_scheme: HTTP scheme in the readiness probe.
-        :param _builtins.int readiness_probe_initial_delay_seconds: Readiness probe initial delay.
-        :param _builtins.int readiness_probe_period_seconds: Readiness probe period.
-        :param _builtins.int readiness_probe_success_threshold: Readiness probe success threshold.
-        :param _builtins.int readiness_probe_tcp_socket_port: TCP socket port in the readiness probe.
-        :param _builtins.int readiness_probe_timeout_seconds: Readiness probe timeout.
-        :param Sequence[_builtins.str] security_context_capability_adds: Linux capabilities to add.
-        :param _builtins.bool security_context_read_only_root_file_system: Whether the root file system is read-only.
-        :param _builtins.int security_context_run_as_user: UID to run the container as.
-        :param _builtins.bool stdin: Whether to allocate stdin.
-        :param _builtins.bool tty: Whether to allocate a TTY.
+        :param Sequence[_builtins.str] readiness_probe_exec_commands: (List) Commands in the readiness probe.
+        :param _builtins.int readiness_probe_failure_threshold: (Int) Readiness probe failure threshold.
+        :param _builtins.str readiness_probe_http_get_path: (String) HTTP path in the readiness probe.
+        :param _builtins.int readiness_probe_http_get_port: (Int) HTTP port in the readiness probe.
+        :param _builtins.str readiness_probe_http_get_scheme: (String) HTTP scheme in the readiness probe.
+        :param _builtins.int readiness_probe_initial_delay_seconds: (Int) Readiness probe initial delay.
+        :param _builtins.int readiness_probe_period_seconds: (Int) Readiness probe period.
+        :param _builtins.int readiness_probe_success_threshold: (Int) Readiness probe success threshold.
+        :param _builtins.int readiness_probe_tcp_socket_port: (Int) TCP socket port in the readiness probe.
+        :param _builtins.int readiness_probe_timeout_seconds: (Int) Readiness probe timeout.
+        :param Sequence[_builtins.str] security_context_capability_adds: (List) Linux capabilities to add.
+        :param _builtins.bool security_context_read_only_root_file_system: (Bool) Whether the root file system is read-only.
+        :param _builtins.int security_context_run_as_user: (Int) UID to run the container as.
+        :param _builtins.bool stdin: (Bool) Whether to allocate stdin.
+        :param _builtins.bool tty: (Bool) Whether to allocate a TTY.
         :param Sequence['GetEciScalingConfigurationsConfigurationContainerVolumeMountArgs'] volume_mounts: Volume mounts.
-        :param _builtins.str working_dir: Working directory.
+        :param _builtins.str working_dir: (String) Working directory.
         """
         pulumi.set(__self__, "args", args)
         pulumi.set(__self__, "commands", commands)
@@ -4032,7 +4032,7 @@ class GetEciScalingConfigurationsConfigurationContainerResult(dict):
     @pulumi.getter
     def args(self) -> Sequence[_builtins.str]:
         """
-        Arguments passed to the init container.
+        (List) Arguments passed to the init container.
         """
         return pulumi.get(self, "args")
 
@@ -4040,7 +4040,7 @@ class GetEciScalingConfigurationsConfigurationContainerResult(dict):
     @pulumi.getter
     def commands(self) -> Sequence[_builtins.str]:
         """
-        Commands run by the init container.
+        (List) Commands run by the init container.
         """
         return pulumi.get(self, "commands")
 
@@ -4048,7 +4048,7 @@ class GetEciScalingConfigurationsConfigurationContainerResult(dict):
     @pulumi.getter
     def cpu(self) -> _builtins.float:
         """
-        CPU size.
+        (Float) CPU size.
         """
         return pulumi.get(self, "cpu")
 
@@ -4064,7 +4064,7 @@ class GetEciScalingConfigurationsConfigurationContainerResult(dict):
     @pulumi.getter
     def gpu(self) -> _builtins.int:
         """
-        Number of GPUs.
+        (Int) Number of GPUs.
         """
         return pulumi.get(self, "gpu")
 
@@ -4072,7 +4072,7 @@ class GetEciScalingConfigurationsConfigurationContainerResult(dict):
     @pulumi.getter
     def image(self) -> _builtins.str:
         """
-        Init container image.
+        (String) Init container image.
         """
         return pulumi.get(self, "image")
 
@@ -4080,7 +4080,7 @@ class GetEciScalingConfigurationsConfigurationContainerResult(dict):
     @pulumi.getter(name="imagePullPolicy")
     def image_pull_policy(self) -> _builtins.str:
         """
-        Image pull policy.
+        (String) Image pull policy.
         """
         return pulumi.get(self, "image_pull_policy")
 
@@ -4088,7 +4088,7 @@ class GetEciScalingConfigurationsConfigurationContainerResult(dict):
     @pulumi.getter(name="lifecyclePreStopHandlerExecs")
     def lifecycle_pre_stop_handler_execs(self) -> Sequence[_builtins.str]:
         """
-        Commands run before the container stops.
+        (List) Commands run before the container stops.
         """
         return pulumi.get(self, "lifecycle_pre_stop_handler_execs")
 
@@ -4096,7 +4096,7 @@ class GetEciScalingConfigurationsConfigurationContainerResult(dict):
     @pulumi.getter(name="livenessProbeExecCommands")
     def liveness_probe_exec_commands(self) -> Sequence[_builtins.str]:
         """
-        Commands in the liveness probe.
+        (List) Commands in the liveness probe.
         """
         return pulumi.get(self, "liveness_probe_exec_commands")
 
@@ -4104,7 +4104,7 @@ class GetEciScalingConfigurationsConfigurationContainerResult(dict):
     @pulumi.getter(name="livenessProbeFailureThreshold")
     def liveness_probe_failure_threshold(self) -> _builtins.int:
         """
-        Liveness probe failure threshold.
+        (Int) Liveness probe failure threshold.
         """
         return pulumi.get(self, "liveness_probe_failure_threshold")
 
@@ -4112,7 +4112,7 @@ class GetEciScalingConfigurationsConfigurationContainerResult(dict):
     @pulumi.getter(name="livenessProbeHttpGetPath")
     def liveness_probe_http_get_path(self) -> _builtins.str:
         """
-        HTTP path in the liveness probe.
+        (String) HTTP path in the liveness probe.
         """
         return pulumi.get(self, "liveness_probe_http_get_path")
 
@@ -4120,7 +4120,7 @@ class GetEciScalingConfigurationsConfigurationContainerResult(dict):
     @pulumi.getter(name="livenessProbeHttpGetPort")
     def liveness_probe_http_get_port(self) -> _builtins.int:
         """
-        HTTP port in the liveness probe.
+        (Int) HTTP port in the liveness probe.
         """
         return pulumi.get(self, "liveness_probe_http_get_port")
 
@@ -4128,7 +4128,7 @@ class GetEciScalingConfigurationsConfigurationContainerResult(dict):
     @pulumi.getter(name="livenessProbeHttpGetScheme")
     def liveness_probe_http_get_scheme(self) -> _builtins.str:
         """
-        HTTP scheme in the liveness probe.
+        (String) HTTP scheme in the liveness probe.
         """
         return pulumi.get(self, "liveness_probe_http_get_scheme")
 
@@ -4136,7 +4136,7 @@ class GetEciScalingConfigurationsConfigurationContainerResult(dict):
     @pulumi.getter(name="livenessProbeInitialDelaySeconds")
     def liveness_probe_initial_delay_seconds(self) -> _builtins.int:
         """
-        Liveness probe initial delay.
+        (Int) Liveness probe initial delay.
         """
         return pulumi.get(self, "liveness_probe_initial_delay_seconds")
 
@@ -4144,7 +4144,7 @@ class GetEciScalingConfigurationsConfigurationContainerResult(dict):
     @pulumi.getter(name="livenessProbePeriodSeconds")
     def liveness_probe_period_seconds(self) -> _builtins.int:
         """
-        Liveness probe period.
+        (Int) Liveness probe period.
         """
         return pulumi.get(self, "liveness_probe_period_seconds")
 
@@ -4152,7 +4152,7 @@ class GetEciScalingConfigurationsConfigurationContainerResult(dict):
     @pulumi.getter(name="livenessProbeSuccessThreshold")
     def liveness_probe_success_threshold(self) -> _builtins.int:
         """
-        Liveness probe success threshold.
+        (Int) Liveness probe success threshold.
         """
         return pulumi.get(self, "liveness_probe_success_threshold")
 
@@ -4160,7 +4160,7 @@ class GetEciScalingConfigurationsConfigurationContainerResult(dict):
     @pulumi.getter(name="livenessProbeTcpSocketPort")
     def liveness_probe_tcp_socket_port(self) -> _builtins.int:
         """
-        TCP socket port in the liveness probe.
+        (Int) TCP socket port in the liveness probe.
         """
         return pulumi.get(self, "liveness_probe_tcp_socket_port")
 
@@ -4168,7 +4168,7 @@ class GetEciScalingConfigurationsConfigurationContainerResult(dict):
     @pulumi.getter(name="livenessProbeTimeoutSeconds")
     def liveness_probe_timeout_seconds(self) -> _builtins.int:
         """
-        Liveness probe timeout.
+        (Int) Liveness probe timeout.
         """
         return pulumi.get(self, "liveness_probe_timeout_seconds")
 
@@ -4176,7 +4176,7 @@ class GetEciScalingConfigurationsConfigurationContainerResult(dict):
     @pulumi.getter
     def memory(self) -> _builtins.float:
         """
-        Memory size.
+        (Float) Memory size.
         """
         return pulumi.get(self, "memory")
 
@@ -4184,7 +4184,7 @@ class GetEciScalingConfigurationsConfigurationContainerResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Name of the volume.
+        (String) Name of the volume.
         """
         return pulumi.get(self, "name")
 
@@ -4200,7 +4200,7 @@ class GetEciScalingConfigurationsConfigurationContainerResult(dict):
     @pulumi.getter(name="readinessProbeExecCommands")
     def readiness_probe_exec_commands(self) -> Sequence[_builtins.str]:
         """
-        Commands in the readiness probe.
+        (List) Commands in the readiness probe.
         """
         return pulumi.get(self, "readiness_probe_exec_commands")
 
@@ -4208,7 +4208,7 @@ class GetEciScalingConfigurationsConfigurationContainerResult(dict):
     @pulumi.getter(name="readinessProbeFailureThreshold")
     def readiness_probe_failure_threshold(self) -> _builtins.int:
         """
-        Readiness probe failure threshold.
+        (Int) Readiness probe failure threshold.
         """
         return pulumi.get(self, "readiness_probe_failure_threshold")
 
@@ -4216,7 +4216,7 @@ class GetEciScalingConfigurationsConfigurationContainerResult(dict):
     @pulumi.getter(name="readinessProbeHttpGetPath")
     def readiness_probe_http_get_path(self) -> _builtins.str:
         """
-        HTTP path in the readiness probe.
+        (String) HTTP path in the readiness probe.
         """
         return pulumi.get(self, "readiness_probe_http_get_path")
 
@@ -4224,7 +4224,7 @@ class GetEciScalingConfigurationsConfigurationContainerResult(dict):
     @pulumi.getter(name="readinessProbeHttpGetPort")
     def readiness_probe_http_get_port(self) -> _builtins.int:
         """
-        HTTP port in the readiness probe.
+        (Int) HTTP port in the readiness probe.
         """
         return pulumi.get(self, "readiness_probe_http_get_port")
 
@@ -4232,7 +4232,7 @@ class GetEciScalingConfigurationsConfigurationContainerResult(dict):
     @pulumi.getter(name="readinessProbeHttpGetScheme")
     def readiness_probe_http_get_scheme(self) -> _builtins.str:
         """
-        HTTP scheme in the readiness probe.
+        (String) HTTP scheme in the readiness probe.
         """
         return pulumi.get(self, "readiness_probe_http_get_scheme")
 
@@ -4240,7 +4240,7 @@ class GetEciScalingConfigurationsConfigurationContainerResult(dict):
     @pulumi.getter(name="readinessProbeInitialDelaySeconds")
     def readiness_probe_initial_delay_seconds(self) -> _builtins.int:
         """
-        Readiness probe initial delay.
+        (Int) Readiness probe initial delay.
         """
         return pulumi.get(self, "readiness_probe_initial_delay_seconds")
 
@@ -4248,7 +4248,7 @@ class GetEciScalingConfigurationsConfigurationContainerResult(dict):
     @pulumi.getter(name="readinessProbePeriodSeconds")
     def readiness_probe_period_seconds(self) -> _builtins.int:
         """
-        Readiness probe period.
+        (Int) Readiness probe period.
         """
         return pulumi.get(self, "readiness_probe_period_seconds")
 
@@ -4256,7 +4256,7 @@ class GetEciScalingConfigurationsConfigurationContainerResult(dict):
     @pulumi.getter(name="readinessProbeSuccessThreshold")
     def readiness_probe_success_threshold(self) -> _builtins.int:
         """
-        Readiness probe success threshold.
+        (Int) Readiness probe success threshold.
         """
         return pulumi.get(self, "readiness_probe_success_threshold")
 
@@ -4264,7 +4264,7 @@ class GetEciScalingConfigurationsConfigurationContainerResult(dict):
     @pulumi.getter(name="readinessProbeTcpSocketPort")
     def readiness_probe_tcp_socket_port(self) -> _builtins.int:
         """
-        TCP socket port in the readiness probe.
+        (Int) TCP socket port in the readiness probe.
         """
         return pulumi.get(self, "readiness_probe_tcp_socket_port")
 
@@ -4272,7 +4272,7 @@ class GetEciScalingConfigurationsConfigurationContainerResult(dict):
     @pulumi.getter(name="readinessProbeTimeoutSeconds")
     def readiness_probe_timeout_seconds(self) -> _builtins.int:
         """
-        Readiness probe timeout.
+        (Int) Readiness probe timeout.
         """
         return pulumi.get(self, "readiness_probe_timeout_seconds")
 
@@ -4280,7 +4280,7 @@ class GetEciScalingConfigurationsConfigurationContainerResult(dict):
     @pulumi.getter(name="securityContextCapabilityAdds")
     def security_context_capability_adds(self) -> Sequence[_builtins.str]:
         """
-        Linux capabilities to add.
+        (List) Linux capabilities to add.
         """
         return pulumi.get(self, "security_context_capability_adds")
 
@@ -4288,7 +4288,7 @@ class GetEciScalingConfigurationsConfigurationContainerResult(dict):
     @pulumi.getter(name="securityContextReadOnlyRootFileSystem")
     def security_context_read_only_root_file_system(self) -> _builtins.bool:
         """
-        Whether the root file system is read-only.
+        (Bool) Whether the root file system is read-only.
         """
         return pulumi.get(self, "security_context_read_only_root_file_system")
 
@@ -4296,7 +4296,7 @@ class GetEciScalingConfigurationsConfigurationContainerResult(dict):
     @pulumi.getter(name="securityContextRunAsUser")
     def security_context_run_as_user(self) -> _builtins.int:
         """
-        UID to run the container as.
+        (Int) UID to run the container as.
         """
         return pulumi.get(self, "security_context_run_as_user")
 
@@ -4304,7 +4304,7 @@ class GetEciScalingConfigurationsConfigurationContainerResult(dict):
     @pulumi.getter
     def stdin(self) -> _builtins.bool:
         """
-        Whether to allocate stdin.
+        (Bool) Whether to allocate stdin.
         """
         return pulumi.get(self, "stdin")
 
@@ -4312,7 +4312,7 @@ class GetEciScalingConfigurationsConfigurationContainerResult(dict):
     @pulumi.getter
     def tty(self) -> _builtins.bool:
         """
-        Whether to allocate a TTY.
+        (Bool) Whether to allocate a TTY.
         """
         return pulumi.get(self, "tty")
 
@@ -4328,7 +4328,7 @@ class GetEciScalingConfigurationsConfigurationContainerResult(dict):
     @pulumi.getter(name="workingDir")
     def working_dir(self) -> _builtins.str:
         """
-        Working directory.
+        (String) Working directory.
         """
         return pulumi.get(self, "working_dir")
 
@@ -4340,9 +4340,9 @@ class GetEciScalingConfigurationsConfigurationContainerEnvironmentVarResult(dict
                  key: _builtins.str,
                  value: _builtins.str):
         """
-        :param _builtins.str field_ref_field_path: Field reference path.
-        :param _builtins.str key: Name of the environment variable.
-        :param _builtins.str value: Value of the environment variable.
+        :param _builtins.str field_ref_field_path: (String) Field reference path.
+        :param _builtins.str key: (String) Name of the environment variable.
+        :param _builtins.str value: (String) Value of the environment variable.
         """
         pulumi.set(__self__, "field_ref_field_path", field_ref_field_path)
         pulumi.set(__self__, "key", key)
@@ -4352,7 +4352,7 @@ class GetEciScalingConfigurationsConfigurationContainerEnvironmentVarResult(dict
     @pulumi.getter(name="fieldRefFieldPath")
     def field_ref_field_path(self) -> _builtins.str:
         """
-        Field reference path.
+        (String) Field reference path.
         """
         return pulumi.get(self, "field_ref_field_path")
 
@@ -4360,7 +4360,7 @@ class GetEciScalingConfigurationsConfigurationContainerEnvironmentVarResult(dict
     @pulumi.getter
     def key(self) -> _builtins.str:
         """
-        Name of the environment variable.
+        (String) Name of the environment variable.
         """
         return pulumi.get(self, "key")
 
@@ -4368,7 +4368,7 @@ class GetEciScalingConfigurationsConfigurationContainerEnvironmentVarResult(dict
     @pulumi.getter
     def value(self) -> _builtins.str:
         """
-        Value of the environment variable.
+        (String) Value of the environment variable.
         """
         return pulumi.get(self, "value")
 
@@ -4379,8 +4379,8 @@ class GetEciScalingConfigurationsConfigurationContainerPortResult(dict):
                  port: _builtins.int,
                  protocol: _builtins.str):
         """
-        :param _builtins.int port: Port number.
-        :param _builtins.str protocol: Protocol of the port.
+        :param _builtins.int port: (Int) Port number.
+        :param _builtins.str protocol: (String) Protocol of the port.
         """
         pulumi.set(__self__, "port", port)
         pulumi.set(__self__, "protocol", protocol)
@@ -4389,7 +4389,7 @@ class GetEciScalingConfigurationsConfigurationContainerPortResult(dict):
     @pulumi.getter
     def port(self) -> _builtins.int:
         """
-        Port number.
+        (Int) Port number.
         """
         return pulumi.get(self, "port")
 
@@ -4397,7 +4397,7 @@ class GetEciScalingConfigurationsConfigurationContainerPortResult(dict):
     @pulumi.getter
     def protocol(self) -> _builtins.str:
         """
-        Protocol of the port.
+        (String) Protocol of the port.
         """
         return pulumi.get(self, "protocol")
 
@@ -4411,11 +4411,11 @@ class GetEciScalingConfigurationsConfigurationContainerVolumeMountResult(dict):
                  read_only: _builtins.bool,
                  sub_path: _builtins.str):
         """
-        :param _builtins.str mount_path: Path where the volume is mounted.
-        :param _builtins.str mount_propagation: Mount propagation mode.
-        :param _builtins.str name: Name of the volume.
-        :param _builtins.bool read_only: Whether the mount is read-only.
-        :param _builtins.str sub_path: Subpath within the volume.
+        :param _builtins.str mount_path: (String) Path where the volume is mounted.
+        :param _builtins.str mount_propagation: (String) Mount propagation mode.
+        :param _builtins.str name: (String) Name of the volume.
+        :param _builtins.bool read_only: (Bool) Whether the mount is read-only.
+        :param _builtins.str sub_path: (String) Subpath within the volume.
         """
         pulumi.set(__self__, "mount_path", mount_path)
         pulumi.set(__self__, "mount_propagation", mount_propagation)
@@ -4427,7 +4427,7 @@ class GetEciScalingConfigurationsConfigurationContainerVolumeMountResult(dict):
     @pulumi.getter(name="mountPath")
     def mount_path(self) -> _builtins.str:
         """
-        Path where the volume is mounted.
+        (String) Path where the volume is mounted.
         """
         return pulumi.get(self, "mount_path")
 
@@ -4435,7 +4435,7 @@ class GetEciScalingConfigurationsConfigurationContainerVolumeMountResult(dict):
     @pulumi.getter(name="mountPropagation")
     def mount_propagation(self) -> _builtins.str:
         """
-        Mount propagation mode.
+        (String) Mount propagation mode.
         """
         return pulumi.get(self, "mount_propagation")
 
@@ -4443,7 +4443,7 @@ class GetEciScalingConfigurationsConfigurationContainerVolumeMountResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Name of the volume.
+        (String) Name of the volume.
         """
         return pulumi.get(self, "name")
 
@@ -4451,7 +4451,7 @@ class GetEciScalingConfigurationsConfigurationContainerVolumeMountResult(dict):
     @pulumi.getter(name="readOnly")
     def read_only(self) -> _builtins.bool:
         """
-        Whether the mount is read-only.
+        (Bool) Whether the mount is read-only.
         """
         return pulumi.get(self, "read_only")
 
@@ -4459,7 +4459,7 @@ class GetEciScalingConfigurationsConfigurationContainerVolumeMountResult(dict):
     @pulumi.getter(name="subPath")
     def sub_path(self) -> _builtins.str:
         """
-        Subpath within the volume.
+        (String) Subpath within the volume.
         """
         return pulumi.get(self, "sub_path")
 
@@ -4470,8 +4470,8 @@ class GetEciScalingConfigurationsConfigurationDnsConfigOptionResult(dict):
                  name: _builtins.str,
                  value: _builtins.str):
         """
-        :param _builtins.str name: Name of the volume.
-        :param _builtins.str value: Value of the environment variable.
+        :param _builtins.str name: (String) Name of the volume.
+        :param _builtins.str value: (String) Value of the environment variable.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "value", value)
@@ -4480,7 +4480,7 @@ class GetEciScalingConfigurationsConfigurationDnsConfigOptionResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Name of the volume.
+        (String) Name of the volume.
         """
         return pulumi.get(self, "name")
 
@@ -4488,7 +4488,7 @@ class GetEciScalingConfigurationsConfigurationDnsConfigOptionResult(dict):
     @pulumi.getter
     def value(self) -> _builtins.str:
         """
-        Value of the environment variable.
+        (String) Value of the environment variable.
         """
         return pulumi.get(self, "value")
 
@@ -4499,8 +4499,8 @@ class GetEciScalingConfigurationsConfigurationHostAliasResult(dict):
                  hostnames: Sequence[_builtins.str],
                  ip: _builtins.str):
         """
-        :param Sequence[_builtins.str] hostnames: Hostnames for the alias.
-        :param _builtins.str ip: IP address for the alias.
+        :param Sequence[_builtins.str] hostnames: (List) Hostnames for the alias.
+        :param _builtins.str ip: (String) IP address for the alias.
         """
         pulumi.set(__self__, "hostnames", hostnames)
         pulumi.set(__self__, "ip", ip)
@@ -4509,7 +4509,7 @@ class GetEciScalingConfigurationsConfigurationHostAliasResult(dict):
     @pulumi.getter
     def hostnames(self) -> Sequence[_builtins.str]:
         """
-        Hostnames for the alias.
+        (List) Hostnames for the alias.
         """
         return pulumi.get(self, "hostnames")
 
@@ -4517,7 +4517,7 @@ class GetEciScalingConfigurationsConfigurationHostAliasResult(dict):
     @pulumi.getter
     def ip(self) -> _builtins.str:
         """
-        IP address for the alias.
+        (String) IP address for the alias.
         """
         return pulumi.get(self, "ip")
 
@@ -4529,9 +4529,9 @@ class GetEciScalingConfigurationsConfigurationImageRegistryCredentialResult(dict
                  server: _builtins.str,
                  username: _builtins.str):
         """
-        :param _builtins.str password: Password of the image registry.
-        :param _builtins.str server: Server address of the image registry.
-        :param _builtins.str username: Username of the image registry.
+        :param _builtins.str password: (Sensitive, String) Password of the image registry.
+        :param _builtins.str server: (String) Server address of the image registry.
+        :param _builtins.str username: (String) Username of the image registry.
         """
         pulumi.set(__self__, "password", password)
         pulumi.set(__self__, "server", server)
@@ -4541,7 +4541,7 @@ class GetEciScalingConfigurationsConfigurationImageRegistryCredentialResult(dict
     @pulumi.getter
     def password(self) -> _builtins.str:
         """
-        Password of the image registry.
+        (Sensitive, String) Password of the image registry.
         """
         return pulumi.get(self, "password")
 
@@ -4549,7 +4549,7 @@ class GetEciScalingConfigurationsConfigurationImageRegistryCredentialResult(dict
     @pulumi.getter
     def server(self) -> _builtins.str:
         """
-        Server address of the image registry.
+        (String) Server address of the image registry.
         """
         return pulumi.get(self, "server")
 
@@ -4557,7 +4557,7 @@ class GetEciScalingConfigurationsConfigurationImageRegistryCredentialResult(dict
     @pulumi.getter
     def username(self) -> _builtins.str:
         """
-        Username of the image registry.
+        (String) Username of the image registry.
         """
         return pulumi.get(self, "username")
 
@@ -4581,21 +4581,21 @@ class GetEciScalingConfigurationsConfigurationInitContainerResult(dict):
                  volume_mounts: Sequence['outputs.GetEciScalingConfigurationsConfigurationInitContainerVolumeMountResult'],
                  working_dir: _builtins.str):
         """
-        :param Sequence[_builtins.str] args: Arguments passed to the init container.
-        :param Sequence[_builtins.str] commands: Commands run by the init container.
-        :param _builtins.float cpu: CPU size.
+        :param Sequence[_builtins.str] args: (List) Arguments passed to the init container.
+        :param Sequence[_builtins.str] commands: (List) Commands run by the init container.
+        :param _builtins.float cpu: (Float) CPU size.
         :param Sequence['GetEciScalingConfigurationsConfigurationInitContainerEnvironmentVarArgs'] environment_vars: Environment variables.
-        :param _builtins.int gpu: Number of GPUs.
-        :param _builtins.str image: Init container image.
-        :param _builtins.str image_pull_policy: Image pull policy.
-        :param _builtins.float memory: Memory size.
-        :param _builtins.str name: Name of the volume.
+        :param _builtins.int gpu: (Int) Number of GPUs.
+        :param _builtins.str image: (String) Init container image.
+        :param _builtins.str image_pull_policy: (String) Image pull policy.
+        :param _builtins.float memory: (Float) Memory size.
+        :param _builtins.str name: (String) Name of the volume.
         :param Sequence['GetEciScalingConfigurationsConfigurationInitContainerPortArgs'] ports: Ports exposed by the init container.
-        :param Sequence[_builtins.str] security_context_capability_adds: Linux capabilities to add.
-        :param _builtins.bool security_context_read_only_root_file_system: Whether the root file system is read-only.
-        :param _builtins.int security_context_run_as_user: UID to run the container as.
+        :param Sequence[_builtins.str] security_context_capability_adds: (List) Linux capabilities to add.
+        :param _builtins.bool security_context_read_only_root_file_system: (Bool) Whether the root file system is read-only.
+        :param _builtins.int security_context_run_as_user: (Int) UID to run the container as.
         :param Sequence['GetEciScalingConfigurationsConfigurationInitContainerVolumeMountArgs'] volume_mounts: Volume mounts.
-        :param _builtins.str working_dir: Working directory.
+        :param _builtins.str working_dir: (String) Working directory.
         """
         pulumi.set(__self__, "args", args)
         pulumi.set(__self__, "commands", commands)
@@ -4617,7 +4617,7 @@ class GetEciScalingConfigurationsConfigurationInitContainerResult(dict):
     @pulumi.getter
     def args(self) -> Sequence[_builtins.str]:
         """
-        Arguments passed to the init container.
+        (List) Arguments passed to the init container.
         """
         return pulumi.get(self, "args")
 
@@ -4625,7 +4625,7 @@ class GetEciScalingConfigurationsConfigurationInitContainerResult(dict):
     @pulumi.getter
     def commands(self) -> Sequence[_builtins.str]:
         """
-        Commands run by the init container.
+        (List) Commands run by the init container.
         """
         return pulumi.get(self, "commands")
 
@@ -4633,7 +4633,7 @@ class GetEciScalingConfigurationsConfigurationInitContainerResult(dict):
     @pulumi.getter
     def cpu(self) -> _builtins.float:
         """
-        CPU size.
+        (Float) CPU size.
         """
         return pulumi.get(self, "cpu")
 
@@ -4649,7 +4649,7 @@ class GetEciScalingConfigurationsConfigurationInitContainerResult(dict):
     @pulumi.getter
     def gpu(self) -> _builtins.int:
         """
-        Number of GPUs.
+        (Int) Number of GPUs.
         """
         return pulumi.get(self, "gpu")
 
@@ -4657,7 +4657,7 @@ class GetEciScalingConfigurationsConfigurationInitContainerResult(dict):
     @pulumi.getter
     def image(self) -> _builtins.str:
         """
-        Init container image.
+        (String) Init container image.
         """
         return pulumi.get(self, "image")
 
@@ -4665,7 +4665,7 @@ class GetEciScalingConfigurationsConfigurationInitContainerResult(dict):
     @pulumi.getter(name="imagePullPolicy")
     def image_pull_policy(self) -> _builtins.str:
         """
-        Image pull policy.
+        (String) Image pull policy.
         """
         return pulumi.get(self, "image_pull_policy")
 
@@ -4673,7 +4673,7 @@ class GetEciScalingConfigurationsConfigurationInitContainerResult(dict):
     @pulumi.getter
     def memory(self) -> _builtins.float:
         """
-        Memory size.
+        (Float) Memory size.
         """
         return pulumi.get(self, "memory")
 
@@ -4681,7 +4681,7 @@ class GetEciScalingConfigurationsConfigurationInitContainerResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Name of the volume.
+        (String) Name of the volume.
         """
         return pulumi.get(self, "name")
 
@@ -4697,7 +4697,7 @@ class GetEciScalingConfigurationsConfigurationInitContainerResult(dict):
     @pulumi.getter(name="securityContextCapabilityAdds")
     def security_context_capability_adds(self) -> Sequence[_builtins.str]:
         """
-        Linux capabilities to add.
+        (List) Linux capabilities to add.
         """
         return pulumi.get(self, "security_context_capability_adds")
 
@@ -4705,7 +4705,7 @@ class GetEciScalingConfigurationsConfigurationInitContainerResult(dict):
     @pulumi.getter(name="securityContextReadOnlyRootFileSystem")
     def security_context_read_only_root_file_system(self) -> _builtins.bool:
         """
-        Whether the root file system is read-only.
+        (Bool) Whether the root file system is read-only.
         """
         return pulumi.get(self, "security_context_read_only_root_file_system")
 
@@ -4713,7 +4713,7 @@ class GetEciScalingConfigurationsConfigurationInitContainerResult(dict):
     @pulumi.getter(name="securityContextRunAsUser")
     def security_context_run_as_user(self) -> _builtins.int:
         """
-        UID to run the container as.
+        (Int) UID to run the container as.
         """
         return pulumi.get(self, "security_context_run_as_user")
 
@@ -4729,7 +4729,7 @@ class GetEciScalingConfigurationsConfigurationInitContainerResult(dict):
     @pulumi.getter(name="workingDir")
     def working_dir(self) -> _builtins.str:
         """
-        Working directory.
+        (String) Working directory.
         """
         return pulumi.get(self, "working_dir")
 
@@ -4741,9 +4741,9 @@ class GetEciScalingConfigurationsConfigurationInitContainerEnvironmentVarResult(
                  key: _builtins.str,
                  value: _builtins.str):
         """
-        :param _builtins.str field_ref_field_path: Field reference path.
-        :param _builtins.str key: Name of the environment variable.
-        :param _builtins.str value: Value of the environment variable.
+        :param _builtins.str field_ref_field_path: (String) Field reference path.
+        :param _builtins.str key: (String) Name of the environment variable.
+        :param _builtins.str value: (String) Value of the environment variable.
         """
         pulumi.set(__self__, "field_ref_field_path", field_ref_field_path)
         pulumi.set(__self__, "key", key)
@@ -4753,7 +4753,7 @@ class GetEciScalingConfigurationsConfigurationInitContainerEnvironmentVarResult(
     @pulumi.getter(name="fieldRefFieldPath")
     def field_ref_field_path(self) -> _builtins.str:
         """
-        Field reference path.
+        (String) Field reference path.
         """
         return pulumi.get(self, "field_ref_field_path")
 
@@ -4761,7 +4761,7 @@ class GetEciScalingConfigurationsConfigurationInitContainerEnvironmentVarResult(
     @pulumi.getter
     def key(self) -> _builtins.str:
         """
-        Name of the environment variable.
+        (String) Name of the environment variable.
         """
         return pulumi.get(self, "key")
 
@@ -4769,7 +4769,7 @@ class GetEciScalingConfigurationsConfigurationInitContainerEnvironmentVarResult(
     @pulumi.getter
     def value(self) -> _builtins.str:
         """
-        Value of the environment variable.
+        (String) Value of the environment variable.
         """
         return pulumi.get(self, "value")
 
@@ -4780,8 +4780,8 @@ class GetEciScalingConfigurationsConfigurationInitContainerPortResult(dict):
                  port: _builtins.int,
                  protocol: _builtins.str):
         """
-        :param _builtins.int port: Port number.
-        :param _builtins.str protocol: Protocol of the port.
+        :param _builtins.int port: (Int) Port number.
+        :param _builtins.str protocol: (String) Protocol of the port.
         """
         pulumi.set(__self__, "port", port)
         pulumi.set(__self__, "protocol", protocol)
@@ -4790,7 +4790,7 @@ class GetEciScalingConfigurationsConfigurationInitContainerPortResult(dict):
     @pulumi.getter
     def port(self) -> _builtins.int:
         """
-        Port number.
+        (Int) Port number.
         """
         return pulumi.get(self, "port")
 
@@ -4798,7 +4798,7 @@ class GetEciScalingConfigurationsConfigurationInitContainerPortResult(dict):
     @pulumi.getter
     def protocol(self) -> _builtins.str:
         """
-        Protocol of the port.
+        (String) Protocol of the port.
         """
         return pulumi.get(self, "protocol")
 
@@ -4812,11 +4812,11 @@ class GetEciScalingConfigurationsConfigurationInitContainerVolumeMountResult(dic
                  read_only: _builtins.bool,
                  sub_path: _builtins.str):
         """
-        :param _builtins.str mount_path: Path where the volume is mounted.
-        :param _builtins.str mount_propagation: Mount propagation mode.
-        :param _builtins.str name: Name of the volume.
-        :param _builtins.bool read_only: Whether the mount is read-only.
-        :param _builtins.str sub_path: Subpath within the volume.
+        :param _builtins.str mount_path: (String) Path where the volume is mounted.
+        :param _builtins.str mount_propagation: (String) Mount propagation mode.
+        :param _builtins.str name: (String) Name of the volume.
+        :param _builtins.bool read_only: (Bool) Whether the mount is read-only.
+        :param _builtins.str sub_path: (String) Subpath within the volume.
         """
         pulumi.set(__self__, "mount_path", mount_path)
         pulumi.set(__self__, "mount_propagation", mount_propagation)
@@ -4828,7 +4828,7 @@ class GetEciScalingConfigurationsConfigurationInitContainerVolumeMountResult(dic
     @pulumi.getter(name="mountPath")
     def mount_path(self) -> _builtins.str:
         """
-        Path where the volume is mounted.
+        (String) Path where the volume is mounted.
         """
         return pulumi.get(self, "mount_path")
 
@@ -4836,7 +4836,7 @@ class GetEciScalingConfigurationsConfigurationInitContainerVolumeMountResult(dic
     @pulumi.getter(name="mountPropagation")
     def mount_propagation(self) -> _builtins.str:
         """
-        Mount propagation mode.
+        (String) Mount propagation mode.
         """
         return pulumi.get(self, "mount_propagation")
 
@@ -4844,7 +4844,7 @@ class GetEciScalingConfigurationsConfigurationInitContainerVolumeMountResult(dic
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Name of the volume.
+        (String) Name of the volume.
         """
         return pulumi.get(self, "name")
 
@@ -4852,7 +4852,7 @@ class GetEciScalingConfigurationsConfigurationInitContainerVolumeMountResult(dic
     @pulumi.getter(name="readOnly")
     def read_only(self) -> _builtins.bool:
         """
-        Whether the mount is read-only.
+        (Bool) Whether the mount is read-only.
         """
         return pulumi.get(self, "read_only")
 
@@ -4860,7 +4860,7 @@ class GetEciScalingConfigurationsConfigurationInitContainerVolumeMountResult(dic
     @pulumi.getter(name="subPath")
     def sub_path(self) -> _builtins.str:
         """
-        Subpath within the volume.
+        (String) Subpath within the volume.
         """
         return pulumi.get(self, "sub_path")
 
@@ -4871,8 +4871,8 @@ class GetEciScalingConfigurationsConfigurationSecurityContextSysctlResult(dict):
                  name: _builtins.str,
                  value: _builtins.str):
         """
-        :param _builtins.str name: Name of the volume.
-        :param _builtins.str value: Value of the environment variable.
+        :param _builtins.str name: (String) Name of the volume.
+        :param _builtins.str value: (String) Value of the environment variable.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "value", value)
@@ -4881,7 +4881,7 @@ class GetEciScalingConfigurationsConfigurationSecurityContextSysctlResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Name of the volume.
+        (String) Name of the volume.
         """
         return pulumi.get(self, "name")
 
@@ -4889,7 +4889,7 @@ class GetEciScalingConfigurationsConfigurationSecurityContextSysctlResult(dict):
     @pulumi.getter
     def value(self) -> _builtins.str:
         """
-        Value of the environment variable.
+        (String) Value of the environment variable.
         """
         return pulumi.get(self, "value")
 
@@ -4916,22 +4916,22 @@ class GetEciScalingConfigurationsConfigurationVolumeResult(dict):
                  type: _builtins.str):
         """
         :param Sequence['GetEciScalingConfigurationsConfigurationVolumeConfigFileVolumeConfigFileToPathArgs'] config_file_volume_config_file_to_paths: Files mounted from a config file volume.
-        :param _builtins.int config_file_volume_default_mode: Default mode of config file volume files.
-        :param _builtins.str disk_volume_disk_id: ID of the disk volume.
-        :param _builtins.int disk_volume_disk_size: Size of the disk volume.
-        :param _builtins.str disk_volume_fs_type: File system type of the disk volume.
-        :param _builtins.str empty_dir_volume_medium: Storage medium for the empty directory volume.
-        :param _builtins.str empty_dir_volume_size_limit: Size limit of the empty directory volume.
-        :param _builtins.str flex_volume_driver: Driver of the FlexVolume.
-        :param _builtins.str flex_volume_fs_type: File system type of the FlexVolume.
-        :param _builtins.str flex_volume_options: Options of the FlexVolume.
-        :param _builtins.str host_path_volume_path: Path of the host path volume.
-        :param _builtins.str host_path_volume_type: Type of the host path volume.
-        :param _builtins.str name: Name of the volume.
-        :param _builtins.str nfs_volume_path: Path of the NFS volume.
-        :param _builtins.bool nfs_volume_read_only: Whether the NFS volume is read-only.
-        :param _builtins.str nfs_volume_server: Server of the NFS volume.
-        :param _builtins.str type: Type of the volume.
+        :param _builtins.int config_file_volume_default_mode: (Int) Default mode of config file volume files.
+        :param _builtins.str disk_volume_disk_id: (String) ID of the disk volume.
+        :param _builtins.int disk_volume_disk_size: (Int) Size of the disk volume.
+        :param _builtins.str disk_volume_fs_type: (String) File system type of the disk volume.
+        :param _builtins.str empty_dir_volume_medium: (String) Storage medium for the empty directory volume.
+        :param _builtins.str empty_dir_volume_size_limit: (String) Size limit of the empty directory volume.
+        :param _builtins.str flex_volume_driver: (String) Driver of the FlexVolume.
+        :param _builtins.str flex_volume_fs_type: (String) File system type of the FlexVolume.
+        :param _builtins.str flex_volume_options: (String) Options of the FlexVolume.
+        :param _builtins.str host_path_volume_path: (String) Path of the host path volume.
+        :param _builtins.str host_path_volume_type: (String) Type of the host path volume.
+        :param _builtins.str name: (String) Name of the volume.
+        :param _builtins.str nfs_volume_path: (String) Path of the NFS volume.
+        :param _builtins.bool nfs_volume_read_only: (Bool) Whether the NFS volume is read-only.
+        :param _builtins.str nfs_volume_server: (String) Server of the NFS volume.
+        :param _builtins.str type: (String) Type of the volume.
         """
         pulumi.set(__self__, "config_file_volume_config_file_to_paths", config_file_volume_config_file_to_paths)
         pulumi.set(__self__, "config_file_volume_default_mode", config_file_volume_default_mode)
@@ -4963,7 +4963,7 @@ class GetEciScalingConfigurationsConfigurationVolumeResult(dict):
     @pulumi.getter(name="configFileVolumeDefaultMode")
     def config_file_volume_default_mode(self) -> _builtins.int:
         """
-        Default mode of config file volume files.
+        (Int) Default mode of config file volume files.
         """
         return pulumi.get(self, "config_file_volume_default_mode")
 
@@ -4971,7 +4971,7 @@ class GetEciScalingConfigurationsConfigurationVolumeResult(dict):
     @pulumi.getter(name="diskVolumeDiskId")
     def disk_volume_disk_id(self) -> _builtins.str:
         """
-        ID of the disk volume.
+        (String) ID of the disk volume.
         """
         return pulumi.get(self, "disk_volume_disk_id")
 
@@ -4979,7 +4979,7 @@ class GetEciScalingConfigurationsConfigurationVolumeResult(dict):
     @pulumi.getter(name="diskVolumeDiskSize")
     def disk_volume_disk_size(self) -> _builtins.int:
         """
-        Size of the disk volume.
+        (Int) Size of the disk volume.
         """
         return pulumi.get(self, "disk_volume_disk_size")
 
@@ -4987,7 +4987,7 @@ class GetEciScalingConfigurationsConfigurationVolumeResult(dict):
     @pulumi.getter(name="diskVolumeFsType")
     def disk_volume_fs_type(self) -> _builtins.str:
         """
-        File system type of the disk volume.
+        (String) File system type of the disk volume.
         """
         return pulumi.get(self, "disk_volume_fs_type")
 
@@ -4995,7 +4995,7 @@ class GetEciScalingConfigurationsConfigurationVolumeResult(dict):
     @pulumi.getter(name="emptyDirVolumeMedium")
     def empty_dir_volume_medium(self) -> _builtins.str:
         """
-        Storage medium for the empty directory volume.
+        (String) Storage medium for the empty directory volume.
         """
         return pulumi.get(self, "empty_dir_volume_medium")
 
@@ -5003,7 +5003,7 @@ class GetEciScalingConfigurationsConfigurationVolumeResult(dict):
     @pulumi.getter(name="emptyDirVolumeSizeLimit")
     def empty_dir_volume_size_limit(self) -> _builtins.str:
         """
-        Size limit of the empty directory volume.
+        (String) Size limit of the empty directory volume.
         """
         return pulumi.get(self, "empty_dir_volume_size_limit")
 
@@ -5011,7 +5011,7 @@ class GetEciScalingConfigurationsConfigurationVolumeResult(dict):
     @pulumi.getter(name="flexVolumeDriver")
     def flex_volume_driver(self) -> _builtins.str:
         """
-        Driver of the FlexVolume.
+        (String) Driver of the FlexVolume.
         """
         return pulumi.get(self, "flex_volume_driver")
 
@@ -5019,7 +5019,7 @@ class GetEciScalingConfigurationsConfigurationVolumeResult(dict):
     @pulumi.getter(name="flexVolumeFsType")
     def flex_volume_fs_type(self) -> _builtins.str:
         """
-        File system type of the FlexVolume.
+        (String) File system type of the FlexVolume.
         """
         return pulumi.get(self, "flex_volume_fs_type")
 
@@ -5027,7 +5027,7 @@ class GetEciScalingConfigurationsConfigurationVolumeResult(dict):
     @pulumi.getter(name="flexVolumeOptions")
     def flex_volume_options(self) -> _builtins.str:
         """
-        Options of the FlexVolume.
+        (String) Options of the FlexVolume.
         """
         return pulumi.get(self, "flex_volume_options")
 
@@ -5035,7 +5035,7 @@ class GetEciScalingConfigurationsConfigurationVolumeResult(dict):
     @pulumi.getter(name="hostPathVolumePath")
     def host_path_volume_path(self) -> _builtins.str:
         """
-        Path of the host path volume.
+        (String) Path of the host path volume.
         """
         return pulumi.get(self, "host_path_volume_path")
 
@@ -5043,7 +5043,7 @@ class GetEciScalingConfigurationsConfigurationVolumeResult(dict):
     @pulumi.getter(name="hostPathVolumeType")
     def host_path_volume_type(self) -> _builtins.str:
         """
-        Type of the host path volume.
+        (String) Type of the host path volume.
         """
         return pulumi.get(self, "host_path_volume_type")
 
@@ -5051,7 +5051,7 @@ class GetEciScalingConfigurationsConfigurationVolumeResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Name of the volume.
+        (String) Name of the volume.
         """
         return pulumi.get(self, "name")
 
@@ -5059,7 +5059,7 @@ class GetEciScalingConfigurationsConfigurationVolumeResult(dict):
     @pulumi.getter(name="nfsVolumePath")
     def nfs_volume_path(self) -> _builtins.str:
         """
-        Path of the NFS volume.
+        (String) Path of the NFS volume.
         """
         return pulumi.get(self, "nfs_volume_path")
 
@@ -5067,7 +5067,7 @@ class GetEciScalingConfigurationsConfigurationVolumeResult(dict):
     @pulumi.getter(name="nfsVolumeReadOnly")
     def nfs_volume_read_only(self) -> _builtins.bool:
         """
-        Whether the NFS volume is read-only.
+        (Bool) Whether the NFS volume is read-only.
         """
         return pulumi.get(self, "nfs_volume_read_only")
 
@@ -5075,7 +5075,7 @@ class GetEciScalingConfigurationsConfigurationVolumeResult(dict):
     @pulumi.getter(name="nfsVolumeServer")
     def nfs_volume_server(self) -> _builtins.str:
         """
-        Server of the NFS volume.
+        (String) Server of the NFS volume.
         """
         return pulumi.get(self, "nfs_volume_server")
 
@@ -5083,7 +5083,7 @@ class GetEciScalingConfigurationsConfigurationVolumeResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        Type of the volume.
+        (String) Type of the volume.
         """
         return pulumi.get(self, "type")
 
@@ -5095,9 +5095,9 @@ class GetEciScalingConfigurationsConfigurationVolumeConfigFileVolumeConfigFileTo
                  mode: _builtins.int,
                  path: _builtins.str):
         """
-        :param _builtins.str content: File content.
-        :param _builtins.int mode: File mode.
-        :param _builtins.str path: Destination path.
+        :param _builtins.str content: (String) File content.
+        :param _builtins.int mode: (Int) File mode.
+        :param _builtins.str path: (String) Destination path.
         """
         pulumi.set(__self__, "content", content)
         pulumi.set(__self__, "mode", mode)
@@ -5107,7 +5107,7 @@ class GetEciScalingConfigurationsConfigurationVolumeConfigFileVolumeConfigFileTo
     @pulumi.getter
     def content(self) -> _builtins.str:
         """
-        File content.
+        (String) File content.
         """
         return pulumi.get(self, "content")
 
@@ -5115,7 +5115,7 @@ class GetEciScalingConfigurationsConfigurationVolumeConfigFileVolumeConfigFileTo
     @pulumi.getter
     def mode(self) -> _builtins.int:
         """
-        File mode.
+        (Int) File mode.
         """
         return pulumi.get(self, "mode")
 
@@ -5123,7 +5123,7 @@ class GetEciScalingConfigurationsConfigurationVolumeConfigFileVolumeConfigFileTo
     @pulumi.getter
     def path(self) -> _builtins.str:
         """
-        Destination path.
+        (String) Destination path.
         """
         return pulumi.get(self, "path")
 
@@ -5140,13 +5140,13 @@ class GetLifecycleHooksHookResult(dict):
                  notification_metadata: _builtins.str,
                  scaling_group_id: _builtins.str):
         """
-        :param _builtins.str default_result: Defines the action the Auto Scaling group should take when the lifecycle hook timeout elapses.
-        :param _builtins.int heartbeat_timeout: Defines the amount of time, in seconds, that can elapse before the lifecycle hook times out. When the lifecycle hook times out, Auto Scaling performs the action defined in the default_result parameter.
-        :param _builtins.str id: ID of the lifecycle hook.
-        :param _builtins.str lifecycle_transition: Type of Scaling activity attached to lifecycle hook.
-        :param _builtins.str name: Name of the lifecycle hook.
-        :param _builtins.str notification_arn: The Arn of notification target.
-        :param _builtins.str notification_metadata: Additional information that you want to include when Auto Scaling sends a message to the notification target.
+        :param _builtins.str default_result: (String) Defines the action the Auto Scaling group should take when the lifecycle hook timeout elapses.
+        :param _builtins.int heartbeat_timeout: (Int) Defines the amount of time, in seconds, that can elapse before the lifecycle hook times out. When the lifecycle hook times out, Auto Scaling performs the action defined in the `default_result` parameter.
+        :param _builtins.str id: (String) ID of the lifecycle hook.
+        :param _builtins.str lifecycle_transition: (String) Type of Scaling activity attached to lifecycle hook.
+        :param _builtins.str name: (String) Name of the lifecycle hook.
+        :param _builtins.str notification_arn: (String) The Arn of notification target.
+        :param _builtins.str notification_metadata: (String) Additional information that you want to include when Auto Scaling sends a message to the notification target.
         :param _builtins.str scaling_group_id: Scaling group id the lifecycle hooks belong to.
         """
         pulumi.set(__self__, "default_result", default_result)
@@ -5162,7 +5162,7 @@ class GetLifecycleHooksHookResult(dict):
     @pulumi.getter(name="defaultResult")
     def default_result(self) -> _builtins.str:
         """
-        Defines the action the Auto Scaling group should take when the lifecycle hook timeout elapses.
+        (String) Defines the action the Auto Scaling group should take when the lifecycle hook timeout elapses.
         """
         return pulumi.get(self, "default_result")
 
@@ -5170,7 +5170,7 @@ class GetLifecycleHooksHookResult(dict):
     @pulumi.getter(name="heartbeatTimeout")
     def heartbeat_timeout(self) -> _builtins.int:
         """
-        Defines the amount of time, in seconds, that can elapse before the lifecycle hook times out. When the lifecycle hook times out, Auto Scaling performs the action defined in the default_result parameter.
+        (Int) Defines the amount of time, in seconds, that can elapse before the lifecycle hook times out. When the lifecycle hook times out, Auto Scaling performs the action defined in the `default_result` parameter.
         """
         return pulumi.get(self, "heartbeat_timeout")
 
@@ -5178,7 +5178,7 @@ class GetLifecycleHooksHookResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the lifecycle hook.
+        (String) ID of the lifecycle hook.
         """
         return pulumi.get(self, "id")
 
@@ -5186,7 +5186,7 @@ class GetLifecycleHooksHookResult(dict):
     @pulumi.getter(name="lifecycleTransition")
     def lifecycle_transition(self) -> _builtins.str:
         """
-        Type of Scaling activity attached to lifecycle hook.
+        (String) Type of Scaling activity attached to lifecycle hook.
         """
         return pulumi.get(self, "lifecycle_transition")
 
@@ -5194,7 +5194,7 @@ class GetLifecycleHooksHookResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Name of the lifecycle hook.
+        (String) Name of the lifecycle hook.
         """
         return pulumi.get(self, "name")
 
@@ -5202,7 +5202,7 @@ class GetLifecycleHooksHookResult(dict):
     @pulumi.getter(name="notificationArn")
     def notification_arn(self) -> _builtins.str:
         """
-        The Arn of notification target.
+        (String) The Arn of notification target.
         """
         return pulumi.get(self, "notification_arn")
 
@@ -5210,7 +5210,7 @@ class GetLifecycleHooksHookResult(dict):
     @pulumi.getter(name="notificationMetadata")
     def notification_metadata(self) -> _builtins.str:
         """
-        Additional information that you want to include when Auto Scaling sends a message to the notification target.
+        (String) Additional information that you want to include when Auto Scaling sends a message to the notification target.
         """
         return pulumi.get(self, "notification_metadata")
 
@@ -5233,14 +5233,14 @@ class GetNotificationsNotificationResult(dict):
                  scaling_group_id: _builtins.str,
                  time_zone: _builtins.str):
         """
-        :param _builtins.str id: ID of the notification.
-        :param _builtins.str message_encoding: (Optional,Available since v1.283.0) The encoding format for the message content. Valid values:
+        :param _builtins.str id: (String) ID of the notification.
+        :param _builtins.str message_encoding: (Computed, String, Available since v1.283.0) The encoding format for the message content. Valid values:
                - `PlainText`: PlainText: The content is in plaintext. No need to be encoded.
                - `Base64`: The content is Base64-encoded.
-        :param _builtins.str notification_arn: The Alibaba Cloud Resource Name (ARN) for the notification object.
-        :param Sequence[_builtins.str] notification_types: The notification types of Auto Scaling events and resource changes.
+        :param _builtins.str notification_arn: (String) The Alibaba Cloud Resource Name (ARN) for the notification object.
+        :param Sequence[_builtins.str] notification_types: (Set) The notification types of Auto Scaling events and resource changes.
         :param _builtins.str scaling_group_id: Scaling group id the notifications belong to.
-        :param _builtins.str time_zone: (Optional,Available since v1.283.0) The time zone of notifications. The value is displayed in UTC. For example, a value of UTC+8 indicates that the time is 8 hours ahead of Coordinated Universal Time, and a value of UTC-7 indicates that the time is 7 hours behind Coordinated Universal Time.
+        :param _builtins.str time_zone: (Computed, String, Available since v1.283.0) The time zone of notifications. The value is displayed in UTC. For example, a value of UTC+8 indicates that the time is 8 hours ahead of Coordinated Universal Time, and a value of UTC-7 indicates that the time is 7 hours behind Coordinated Universal Time.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "message_encoding", message_encoding)
@@ -5253,7 +5253,7 @@ class GetNotificationsNotificationResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the notification.
+        (String) ID of the notification.
         """
         return pulumi.get(self, "id")
 
@@ -5261,7 +5261,7 @@ class GetNotificationsNotificationResult(dict):
     @pulumi.getter(name="messageEncoding")
     def message_encoding(self) -> _builtins.str:
         """
-        (Optional,Available since v1.283.0) The encoding format for the message content. Valid values:
+        (Computed, String, Available since v1.283.0) The encoding format for the message content. Valid values:
         - `PlainText`: PlainText: The content is in plaintext. No need to be encoded.
         - `Base64`: The content is Base64-encoded.
         """
@@ -5271,7 +5271,7 @@ class GetNotificationsNotificationResult(dict):
     @pulumi.getter(name="notificationArn")
     def notification_arn(self) -> _builtins.str:
         """
-        The Alibaba Cloud Resource Name (ARN) for the notification object.
+        (String) The Alibaba Cloud Resource Name (ARN) for the notification object.
         """
         return pulumi.get(self, "notification_arn")
 
@@ -5279,7 +5279,7 @@ class GetNotificationsNotificationResult(dict):
     @pulumi.getter(name="notificationTypes")
     def notification_types(self) -> Sequence[_builtins.str]:
         """
-        The notification types of Auto Scaling events and resource changes.
+        (Set) The notification types of Auto Scaling events and resource changes.
         """
         return pulumi.get(self, "notification_types")
 
@@ -5295,7 +5295,7 @@ class GetNotificationsNotificationResult(dict):
     @pulumi.getter(name="timeZone")
     def time_zone(self) -> _builtins.str:
         """
-        (Optional,Available since v1.283.0) The time zone of notifications. The value is displayed in UTC. For example, a value of UTC+8 indicates that the time is 8 hours ahead of Coordinated Universal Time, and a value of UTC-7 indicates that the time is 7 hours behind Coordinated Universal Time.
+        (Computed, String, Available since v1.283.0) The time zone of notifications. The value is displayed in UTC. For example, a value of UTC+8 indicates that the time is 8 hours ahead of Coordinated Universal Time, and a value of UTC-7 indicates that the time is 7 hours behind Coordinated Universal Time.
         """
         return pulumi.get(self, "time_zone")
 
@@ -5325,27 +5325,27 @@ class GetScalingConfigurationsConfigurationResult(dict):
                  system_disk_performance_level: _builtins.str,
                  system_disk_size: _builtins.int):
         """
-        :param _builtins.str creation_time: Creation time of the scaling configuration.
-        :param _builtins.str credit_specification: Performance mode of the t5 burstable instance.
+        :param _builtins.str creation_time: (String) Creation time of the scaling configuration.
+        :param _builtins.str credit_specification: (String) Performance mode of the t5 burstable instance.
         :param Sequence['GetScalingConfigurationsConfigurationDataDiskArgs'] data_disks: Data disks of the scaling configuration.
-        :param _builtins.str host_name: (Optional,Available since v1.143.0) Hostname of an ECS instance.
-        :param _builtins.str id: ID of the scaling rule.
-        :param _builtins.str image_id: Image ID of the scaling configuration.
-        :param _builtins.str instance_name: (Optional,Available since v1.143.0) InstanceName of an ECS instance.
-        :param Sequence['GetScalingConfigurationsConfigurationInstancePatternInfoArgs'] instance_pattern_infos: (Optional, Available since v1.240.0) intelligent configuration mode. In this mode, you only need to specify the number of vCPUs, memory size, instance family, and maximum price. The system selects an instance type that is provided at the lowest price based on your configurations to create ECS instances. This mode is available only for scaling groups that reside in virtual private clouds (VPCs). This mode helps reduce the failures of scale-out activities caused by insufficient inventory of instance types.
-        :param _builtins.str instance_type: Resource type of an ECS instance.
-        :param _builtins.str internet_charge_type: Internet charge type of the scaling configuration.
-        :param _builtins.int internet_max_bandwidth_in: Internet max bandwidth in of the scaling configuration.
-        :param _builtins.int internet_max_bandwidth_out: Internet max bandwidth of the scaling configuration.
-        :param _builtins.str lifecycle_state: Lifecycle state of the scaling configuration.
-        :param _builtins.str name: Name of the scaling configuration.
+        :param _builtins.str host_name: (Computed, String, Available since v1.143.0) Hostname of an ECS instance.
+        :param _builtins.str id: (String) ID of the scaling rule.
+        :param _builtins.str image_id: (String) Image ID of the scaling configuration.
+        :param _builtins.str instance_name: (Computed, String, Available since v1.143.0) InstanceName of an ECS instance.
+        :param Sequence['GetScalingConfigurationsConfigurationInstancePatternInfoArgs'] instance_pattern_infos: (Computed, Available since v1.240.0) intelligent configuration mode. In this mode, you only need to specify the number of vCPUs, memory size, instance family, and maximum price. The system selects an instance type that is provided at the lowest price based on your configurations to create ECS instances. This mode is available only for scaling groups that reside in virtual private clouds (VPCs). This mode helps reduce the failures of scale-out activities caused by insufficient inventory of instance types.
+        :param _builtins.str instance_type: (String) Resource type of an ECS instance.
+        :param _builtins.str internet_charge_type: (String) Internet charge type of the scaling configuration.
+        :param _builtins.int internet_max_bandwidth_in: (Int) Internet max bandwidth in of the scaling configuration.
+        :param _builtins.int internet_max_bandwidth_out: (Int) Internet max bandwidth of the scaling configuration.
+        :param _builtins.str lifecycle_state: (String) Lifecycle state of the scaling configuration.
+        :param _builtins.str name: (String) Name of the scaling configuration.
         :param _builtins.str scaling_group_id: Scaling group id the scaling configurations belong to.
-        :param _builtins.str security_group_id: Security group ID of the scaling configuration.
-        :param Sequence['GetScalingConfigurationsConfigurationSpotPriceLimitArgs'] spot_price_limits: (Optional, Available since v1.151.0) The maximum price hourly for instance types.
-        :param _builtins.str spot_strategy: (Optional, Available since v1.151.0) The spot strategy for a Pay-As-You-Go instance.
-        :param _builtins.str system_disk_category: System disk category of the scaling configuration.
-        :param _builtins.str system_disk_performance_level: The performance level of the ESSD used as the system disk.
-        :param _builtins.int system_disk_size: System disk size of the scaling configuration.
+        :param _builtins.str security_group_id: (String) Security group ID of the scaling configuration.
+        :param Sequence['GetScalingConfigurationsConfigurationSpotPriceLimitArgs'] spot_price_limits: (Computed, Available since v1.151.0) The maximum price hourly for instance types.
+        :param _builtins.str spot_strategy: (Computed, String, Available since v1.151.0) The spot strategy for a Pay-As-You-Go instance.
+        :param _builtins.str system_disk_category: (String) System disk category of the scaling configuration.
+        :param _builtins.str system_disk_performance_level: (String) The performance level of the ESSD used as the system disk.
+        :param _builtins.int system_disk_size: (Int) System disk size of the scaling configuration.
         """
         pulumi.set(__self__, "creation_time", creation_time)
         pulumi.set(__self__, "credit_specification", credit_specification)
@@ -5373,7 +5373,7 @@ class GetScalingConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="creationTime")
     def creation_time(self) -> _builtins.str:
         """
-        Creation time of the scaling configuration.
+        (String) Creation time of the scaling configuration.
         """
         return pulumi.get(self, "creation_time")
 
@@ -5381,7 +5381,7 @@ class GetScalingConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="creditSpecification")
     def credit_specification(self) -> _builtins.str:
         """
-        Performance mode of the t5 burstable instance.
+        (String) Performance mode of the t5 burstable instance.
         """
         return pulumi.get(self, "credit_specification")
 
@@ -5397,7 +5397,7 @@ class GetScalingConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="hostName")
     def host_name(self) -> _builtins.str:
         """
-        (Optional,Available since v1.143.0) Hostname of an ECS instance.
+        (Computed, String, Available since v1.143.0) Hostname of an ECS instance.
         """
         return pulumi.get(self, "host_name")
 
@@ -5405,7 +5405,7 @@ class GetScalingConfigurationsConfigurationResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the scaling rule.
+        (String) ID of the scaling rule.
         """
         return pulumi.get(self, "id")
 
@@ -5413,7 +5413,7 @@ class GetScalingConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="imageId")
     def image_id(self) -> _builtins.str:
         """
-        Image ID of the scaling configuration.
+        (String) Image ID of the scaling configuration.
         """
         return pulumi.get(self, "image_id")
 
@@ -5421,7 +5421,7 @@ class GetScalingConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="instanceName")
     def instance_name(self) -> _builtins.str:
         """
-        (Optional,Available since v1.143.0) InstanceName of an ECS instance.
+        (Computed, String, Available since v1.143.0) InstanceName of an ECS instance.
         """
         return pulumi.get(self, "instance_name")
 
@@ -5429,7 +5429,7 @@ class GetScalingConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="instancePatternInfos")
     def instance_pattern_infos(self) -> Sequence['outputs.GetScalingConfigurationsConfigurationInstancePatternInfoResult']:
         """
-        (Optional, Available since v1.240.0) intelligent configuration mode. In this mode, you only need to specify the number of vCPUs, memory size, instance family, and maximum price. The system selects an instance type that is provided at the lowest price based on your configurations to create ECS instances. This mode is available only for scaling groups that reside in virtual private clouds (VPCs). This mode helps reduce the failures of scale-out activities caused by insufficient inventory of instance types.
+        (Computed, Available since v1.240.0) intelligent configuration mode. In this mode, you only need to specify the number of vCPUs, memory size, instance family, and maximum price. The system selects an instance type that is provided at the lowest price based on your configurations to create ECS instances. This mode is available only for scaling groups that reside in virtual private clouds (VPCs). This mode helps reduce the failures of scale-out activities caused by insufficient inventory of instance types.
         """
         return pulumi.get(self, "instance_pattern_infos")
 
@@ -5437,7 +5437,7 @@ class GetScalingConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> _builtins.str:
         """
-        Resource type of an ECS instance.
+        (String) Resource type of an ECS instance.
         """
         return pulumi.get(self, "instance_type")
 
@@ -5445,7 +5445,7 @@ class GetScalingConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="internetChargeType")
     def internet_charge_type(self) -> _builtins.str:
         """
-        Internet charge type of the scaling configuration.
+        (String) Internet charge type of the scaling configuration.
         """
         return pulumi.get(self, "internet_charge_type")
 
@@ -5453,7 +5453,7 @@ class GetScalingConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="internetMaxBandwidthIn")
     def internet_max_bandwidth_in(self) -> _builtins.int:
         """
-        Internet max bandwidth in of the scaling configuration.
+        (Int) Internet max bandwidth in of the scaling configuration.
         """
         return pulumi.get(self, "internet_max_bandwidth_in")
 
@@ -5461,7 +5461,7 @@ class GetScalingConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="internetMaxBandwidthOut")
     def internet_max_bandwidth_out(self) -> _builtins.int:
         """
-        Internet max bandwidth of the scaling configuration.
+        (Int) Internet max bandwidth of the scaling configuration.
         """
         return pulumi.get(self, "internet_max_bandwidth_out")
 
@@ -5469,7 +5469,7 @@ class GetScalingConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="lifecycleState")
     def lifecycle_state(self) -> _builtins.str:
         """
-        Lifecycle state of the scaling configuration.
+        (String) Lifecycle state of the scaling configuration.
         """
         return pulumi.get(self, "lifecycle_state")
 
@@ -5477,7 +5477,7 @@ class GetScalingConfigurationsConfigurationResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Name of the scaling configuration.
+        (String) Name of the scaling configuration.
         """
         return pulumi.get(self, "name")
 
@@ -5493,7 +5493,7 @@ class GetScalingConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="securityGroupId")
     def security_group_id(self) -> _builtins.str:
         """
-        Security group ID of the scaling configuration.
+        (String) Security group ID of the scaling configuration.
         """
         return pulumi.get(self, "security_group_id")
 
@@ -5501,7 +5501,7 @@ class GetScalingConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="spotPriceLimits")
     def spot_price_limits(self) -> Sequence['outputs.GetScalingConfigurationsConfigurationSpotPriceLimitResult']:
         """
-        (Optional, Available since v1.151.0) The maximum price hourly for instance types.
+        (Computed, Available since v1.151.0) The maximum price hourly for instance types.
         """
         return pulumi.get(self, "spot_price_limits")
 
@@ -5509,7 +5509,7 @@ class GetScalingConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="spotStrategy")
     def spot_strategy(self) -> _builtins.str:
         """
-        (Optional, Available since v1.151.0) The spot strategy for a Pay-As-You-Go instance.
+        (Computed, String, Available since v1.151.0) The spot strategy for a Pay-As-You-Go instance.
         """
         return pulumi.get(self, "spot_strategy")
 
@@ -5517,7 +5517,7 @@ class GetScalingConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="systemDiskCategory")
     def system_disk_category(self) -> _builtins.str:
         """
-        System disk category of the scaling configuration.
+        (String) System disk category of the scaling configuration.
         """
         return pulumi.get(self, "system_disk_category")
 
@@ -5525,7 +5525,7 @@ class GetScalingConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="systemDiskPerformanceLevel")
     def system_disk_performance_level(self) -> _builtins.str:
         """
-        The performance level of the ESSD used as the system disk.
+        (String) The performance level of the ESSD used as the system disk.
         """
         return pulumi.get(self, "system_disk_performance_level")
 
@@ -5533,7 +5533,7 @@ class GetScalingConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="systemDiskSize")
     def system_disk_size(self) -> _builtins.int:
         """
-        System disk size of the scaling configuration.
+        (Int) System disk size of the scaling configuration.
         """
         return pulumi.get(self, "system_disk_size")
 
@@ -5548,12 +5548,12 @@ class GetScalingConfigurationsConfigurationDataDiskResult(dict):
                  size: _builtins.int,
                  snapshot_id: _builtins.str):
         """
-        :param _builtins.str category: Category of data disk.
-        :param _builtins.bool delete_with_instance: Delete_with_instance attribute of data disk.
-        :param _builtins.str device: Device attribute of data disk.
-        :param _builtins.str performance_level: The performance level of the ESSD used as data disk.
-        :param _builtins.int size: Size of data disk.
-        :param _builtins.str snapshot_id: Size of data disk.
+        :param _builtins.str category: (String) Category of data disk.
+        :param _builtins.bool delete_with_instance: (Bool) `delete_with_instance` attribute of data disk.
+        :param _builtins.str device: (String) Device attribute of data disk.
+        :param _builtins.str performance_level: (String) The performance level of the ESSD used as data disk.
+        :param _builtins.int size: (Int) Size of data disk.
+        :param _builtins.str snapshot_id: (String) Size of data disk.
         """
         pulumi.set(__self__, "category", category)
         pulumi.set(__self__, "delete_with_instance", delete_with_instance)
@@ -5566,7 +5566,7 @@ class GetScalingConfigurationsConfigurationDataDiskResult(dict):
     @pulumi.getter
     def category(self) -> _builtins.str:
         """
-        Category of data disk.
+        (String) Category of data disk.
         """
         return pulumi.get(self, "category")
 
@@ -5574,7 +5574,7 @@ class GetScalingConfigurationsConfigurationDataDiskResult(dict):
     @pulumi.getter(name="deleteWithInstance")
     def delete_with_instance(self) -> _builtins.bool:
         """
-        Delete_with_instance attribute of data disk.
+        (Bool) `delete_with_instance` attribute of data disk.
         """
         return pulumi.get(self, "delete_with_instance")
 
@@ -5582,7 +5582,7 @@ class GetScalingConfigurationsConfigurationDataDiskResult(dict):
     @pulumi.getter
     def device(self) -> _builtins.str:
         """
-        Device attribute of data disk.
+        (String) Device attribute of data disk.
         """
         return pulumi.get(self, "device")
 
@@ -5590,7 +5590,7 @@ class GetScalingConfigurationsConfigurationDataDiskResult(dict):
     @pulumi.getter(name="performanceLevel")
     def performance_level(self) -> _builtins.str:
         """
-        The performance level of the ESSD used as data disk.
+        (String) The performance level of the ESSD used as data disk.
         """
         return pulumi.get(self, "performance_level")
 
@@ -5598,7 +5598,7 @@ class GetScalingConfigurationsConfigurationDataDiskResult(dict):
     @pulumi.getter
     def size(self) -> _builtins.int:
         """
-        Size of data disk.
+        (Int) Size of data disk.
         """
         return pulumi.get(self, "size")
 
@@ -5606,7 +5606,7 @@ class GetScalingConfigurationsConfigurationDataDiskResult(dict):
     @pulumi.getter(name="snapshotId")
     def snapshot_id(self) -> _builtins.str:
         """
-        Size of data disk.
+        (String) Size of data disk.
         """
         return pulumi.get(self, "snapshot_id")
 
@@ -5622,13 +5622,13 @@ class GetScalingConfigurationsConfigurationInstancePatternInfoResult(dict):
                  max_price: _builtins.float,
                  memory: _builtins.float):
         """
-        :param Sequence[_builtins.str] architectures: Architecture N of instance type N. Valid values: X86, Heterogeneous, BareMetal, Arm, SuperComputeCluster.
-        :param _builtins.str burstable_performance: Specifies whether to include burstable instance types.  Valid values: Exclude, Include, Required.
-        :param _builtins.int cores: The number of vCPUs that are specified for an instance type in instancePatternInfo.
-        :param Sequence[_builtins.str] excluded_instance_types: Instance type N that you want to exclude. You can use wildcard characters, such as an asterisk (*), to exclude an instance type or an instance family.
-        :param _builtins.str instance_family_level: The instance family level in instancePatternInfo.
-        :param _builtins.float max_price: The maximum hourly price for a pay-as-you-go instance or a preemptible instance in instancePatternInfo.
-        :param _builtins.float memory: The memory size that is specified for an instance type in instancePatternInfo.
+        :param Sequence[_builtins.str] architectures: (List) Architecture N of instance type N. Valid values: `X86`, `Heterogeneous`, `BareMetal`, `Arm`, `SuperComputeCluster`.
+        :param _builtins.str burstable_performance: (String) Specifies whether to include burstable instance types.  Valid values: `Exclude`, `Include`, `Required`.
+        :param _builtins.int cores: (Int) The number of vCPUs that are specified for an instance type in instancePatternInfo.
+        :param Sequence[_builtins.str] excluded_instance_types: (List) Instance type N that you want to exclude. You can use wildcard characters, such as an asterisk (*), to exclude an instance type or an instance family.
+        :param _builtins.str instance_family_level: (String) The instance family level in instancePatternInfo.
+        :param _builtins.float max_price: (Float) The maximum hourly price for a pay-as-you-go instance or a preemptible instance in instancePatternInfo.
+        :param _builtins.float memory: (Float) The memory size that is specified for an instance type in instancePatternInfo.
         """
         pulumi.set(__self__, "architectures", architectures)
         pulumi.set(__self__, "burstable_performance", burstable_performance)
@@ -5642,7 +5642,7 @@ class GetScalingConfigurationsConfigurationInstancePatternInfoResult(dict):
     @pulumi.getter
     def architectures(self) -> Sequence[_builtins.str]:
         """
-        Architecture N of instance type N. Valid values: X86, Heterogeneous, BareMetal, Arm, SuperComputeCluster.
+        (List) Architecture N of instance type N. Valid values: `X86`, `Heterogeneous`, `BareMetal`, `Arm`, `SuperComputeCluster`.
         """
         return pulumi.get(self, "architectures")
 
@@ -5650,7 +5650,7 @@ class GetScalingConfigurationsConfigurationInstancePatternInfoResult(dict):
     @pulumi.getter(name="burstablePerformance")
     def burstable_performance(self) -> _builtins.str:
         """
-        Specifies whether to include burstable instance types.  Valid values: Exclude, Include, Required.
+        (String) Specifies whether to include burstable instance types.  Valid values: `Exclude`, `Include`, `Required`.
         """
         return pulumi.get(self, "burstable_performance")
 
@@ -5658,7 +5658,7 @@ class GetScalingConfigurationsConfigurationInstancePatternInfoResult(dict):
     @pulumi.getter
     def cores(self) -> _builtins.int:
         """
-        The number of vCPUs that are specified for an instance type in instancePatternInfo.
+        (Int) The number of vCPUs that are specified for an instance type in instancePatternInfo.
         """
         return pulumi.get(self, "cores")
 
@@ -5666,7 +5666,7 @@ class GetScalingConfigurationsConfigurationInstancePatternInfoResult(dict):
     @pulumi.getter(name="excludedInstanceTypes")
     def excluded_instance_types(self) -> Sequence[_builtins.str]:
         """
-        Instance type N that you want to exclude. You can use wildcard characters, such as an asterisk (*), to exclude an instance type or an instance family.
+        (List) Instance type N that you want to exclude. You can use wildcard characters, such as an asterisk (*), to exclude an instance type or an instance family.
         """
         return pulumi.get(self, "excluded_instance_types")
 
@@ -5674,7 +5674,7 @@ class GetScalingConfigurationsConfigurationInstancePatternInfoResult(dict):
     @pulumi.getter(name="instanceFamilyLevel")
     def instance_family_level(self) -> _builtins.str:
         """
-        The instance family level in instancePatternInfo.
+        (String) The instance family level in instancePatternInfo.
         """
         return pulumi.get(self, "instance_family_level")
 
@@ -5682,7 +5682,7 @@ class GetScalingConfigurationsConfigurationInstancePatternInfoResult(dict):
     @pulumi.getter(name="maxPrice")
     def max_price(self) -> _builtins.float:
         """
-        The maximum hourly price for a pay-as-you-go instance or a preemptible instance in instancePatternInfo.
+        (Float) The maximum hourly price for a pay-as-you-go instance or a preemptible instance in instancePatternInfo.
         """
         return pulumi.get(self, "max_price")
 
@@ -5690,7 +5690,7 @@ class GetScalingConfigurationsConfigurationInstancePatternInfoResult(dict):
     @pulumi.getter
     def memory(self) -> _builtins.float:
         """
-        The memory size that is specified for an instance type in instancePatternInfo.
+        (Float) The memory size that is specified for an instance type in instancePatternInfo.
         """
         return pulumi.get(self, "memory")
 
@@ -5701,8 +5701,8 @@ class GetScalingConfigurationsConfigurationSpotPriceLimitResult(dict):
                  instance_type: _builtins.str,
                  price_limit: _builtins.float):
         """
-        :param _builtins.str instance_type: Resource type of an ECS instance.
-        :param _builtins.float price_limit: Price limit hourly of instance type.
+        :param _builtins.str instance_type: (String) Resource type of an ECS instance.
+        :param _builtins.float price_limit: (Float) Price limit hourly of instance type.
         """
         pulumi.set(__self__, "instance_type", instance_type)
         pulumi.set(__self__, "price_limit", price_limit)
@@ -5711,7 +5711,7 @@ class GetScalingConfigurationsConfigurationSpotPriceLimitResult(dict):
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> _builtins.str:
         """
-        Resource type of an ECS instance.
+        (String) Resource type of an ECS instance.
         """
         return pulumi.get(self, "instance_type")
 
@@ -5719,7 +5719,7 @@ class GetScalingConfigurationsConfigurationSpotPriceLimitResult(dict):
     @pulumi.getter(name="priceLimit")
     def price_limit(self) -> _builtins.float:
         """
-        Price limit hourly of instance type.
+        (Float) Price limit hourly of instance type.
         """
         return pulumi.get(self, "price_limit")
 
@@ -5785,63 +5785,63 @@ class GetScalingGroupsGroupResult(dict):
                  vswitch_id: _builtins.str,
                  vswitch_ids: Sequence[_builtins.str]):
         """
-        :param _builtins.int active_capacity: Number of active instances in scaling group.
-        :param _builtins.str active_scaling_configuration: Active scaling configuration for scaling group.
-        :param _builtins.str allocation_strategy: (Available since v1.242.0) The allocation policy of instances. Auto Scaling selects instance types based on the allocation policy to create instances. The allocation policy applies to pay-as-you-go and preemptible instances.
-        :param _builtins.bool az_balance: (Available since v1.242.0) Indicates whether instances in the scaling group are evenly distributed across multiple zones.
-        :param _builtins.bool capacity_options_compensate_with_on_demand: (Available since v1.249.0) Indicates whether pay-as-you-go instances can be automatically created to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is available only if you set MultiAZPolicy to COST_OPTIMIZED. Valid values: true, false.
-        :param _builtins.int capacity_options_on_demand_base_capacity: (Available since v1.249.0) The minimum number of pay-as-you-go instances required in the scaling group. When the actual number of pay-as-you-go instances drops below the minimum threshold, Auto Scaling preferentially creates pay-as-you-go instances. Valid values: 0 to 1000.
-        :param _builtins.int capacity_options_on_demand_percentage_above_base_capacity: (Available since v1.249.0) The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. OnDemandBaseCapacity specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group. Valid values: 0 to 100.
-        :param _builtins.bool capacity_options_spot_auto_replace_on_demand: (Available since v1.249.0) Indicates whether pay-as-you-go instances can be replaced with preemptible instances. If you specify CompensateWithOnDemand, it may result in a higher percentage of pay-as-you-go instances compared to the value of OnDemandPercentageAboveBaseCapacity. If you specify this parameter, Auto Scaling preferentially deploys preemptible instances to replace the surplus pay-as-you-go instances when preemptible instance types are available. If you specify CompensateWithOnDemand, Auto Scaling creates pay-as-you-go instances when preemptible instance types are insufficient. To avoid retaining these pay-as-you-go instances for extended periods, Auto Scaling attempts to replace them with preemptible instances when sufficient preemptible instance types become available. Valid values: true, false.
-        :param _builtins.bool compensate_with_on_demand: (Available since v1.249.0) Indicates whether pay-as-you-go instances can be automatically created to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is available only if you set MultiAZPolicy to COST_OPTIMIZED. Valid values: true, false.
-        :param _builtins.int cooldown_time: Default cooldown time of scaling group.
-        :param _builtins.str creation_time: Creation time of scaling group.
-        :param Sequence[_builtins.str] db_instance_ids: Db instances id which the ECS instance attached to.
-        :param _builtins.int desired_capacity: (Available since v1.242.0) The expected number of ECS instances in the scaling group. Auto Scaling automatically maintains the expected number of ECS instances that you specified.
-        :param _builtins.bool enable_desired_capacity: (Available since v1.242.0) Indicates whether the Expected Number of Instances feature is enabled.
-        :param _builtins.bool group_deletion_protection: Whether the scaling group deletion protection is enabled.
-        :param _builtins.str group_type: (Available since v1.242.0) The type of the instances in the scaling group.
-        :param _builtins.str health_check_type: The health check method of the scaling group.
-        :param _builtins.str id: ID of the scaling group.
-        :param _builtins.int init_capacity: (Available since v1.242.0) The number of instances that are in the Initialized state and ready to be scaled out in the scaling group.
-        :param _builtins.str launch_template_id: Active launch template ID for scaling group.
+        :param _builtins.int active_capacity: (Int) Number of active instances in scaling group.
+        :param _builtins.str active_scaling_configuration: (String) Active scaling configuration for scaling group.
+        :param _builtins.str allocation_strategy: (String, Available since v1.242.0) The allocation policy of instances. Auto Scaling selects instance types based on the allocation policy to create instances. The allocation policy applies to pay-as-you-go and preemptible instances.
+        :param _builtins.bool az_balance: (Bool, Available since v1.242.0) Indicates whether instances in the scaling group are evenly distributed across multiple zones.
+        :param _builtins.bool capacity_options_compensate_with_on_demand: (Bool, Available since v1.249.0) Indicates whether pay-as-you-go instances can be automatically created to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is available only if you set MultiAZPolicy to COST_OPTIMIZED. Valid values: `true`, `false`.
+        :param _builtins.int capacity_options_on_demand_base_capacity: (Int, Available since v1.249.0) The minimum number of pay-as-you-go instances required in the scaling group. When the actual number of pay-as-you-go instances drops below the minimum threshold, Auto Scaling preferentially creates pay-as-you-go instances. Valid values: `0` to `1000`.
+        :param _builtins.int capacity_options_on_demand_percentage_above_base_capacity: (Int, Available since v1.249.0) The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. OnDemandBaseCapacity specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group. Valid values: `0` to `100`.
+        :param _builtins.bool capacity_options_spot_auto_replace_on_demand: (Bool, Available since v1.249.0) Indicates whether pay-as-you-go instances can be replaced with preemptible instances. If you specify CompensateWithOnDemand, it may result in a higher percentage of pay-as-you-go instances compared to the value of OnDemandPercentageAboveBaseCapacity. If you specify this parameter, Auto Scaling preferentially deploys preemptible instances to replace the surplus pay-as-you-go instances when preemptible instance types are available. If you specify CompensateWithOnDemand, Auto Scaling creates pay-as-you-go instances when preemptible instance types are insufficient. To avoid retaining these pay-as-you-go instances for extended periods, Auto Scaling attempts to replace them with preemptible instances when sufficient preemptible instance types become available. Valid values: `true`, `false`.
+        :param _builtins.bool compensate_with_on_demand: (Bool, Available since v1.249.0) Indicates whether pay-as-you-go instances can be automatically created to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is available only if you set MultiAZPolicy to COST_OPTIMIZED. Valid values: `true`, `false`.
+        :param _builtins.int cooldown_time: (Int) Default cooldown time of scaling group.
+        :param _builtins.str creation_time: (String) Creation time of scaling group.
+        :param Sequence[_builtins.str] db_instance_ids: (List) Db instances id which the ECS instance attached to.
+        :param _builtins.int desired_capacity: (Int, Available since v1.242.0) The expected number of ECS instances in the scaling group. Auto Scaling automatically maintains the expected number of ECS instances that you specified.
+        :param _builtins.bool enable_desired_capacity: (Bool, Available since v1.242.0) Indicates whether the Expected Number of Instances feature is enabled.
+        :param _builtins.bool group_deletion_protection: (Bool) Whether the scaling group deletion protection is enabled.
+        :param _builtins.str group_type: (String, Available since v1.242.0) The type of the instances in the scaling group.
+        :param _builtins.str health_check_type: (String) The health check method of the scaling group.
+        :param _builtins.str id: (String) ID of the scaling group.
+        :param _builtins.int init_capacity: (Int, Available since v1.242.0) The number of instances that are in the Initialized state and ready to be scaled out in the scaling group.
+        :param _builtins.str launch_template_id: (String) Active launch template ID for scaling group.
         :param Sequence['GetScalingGroupsGroupLaunchTemplateOverrideArgs'] launch_template_overrides: (Available since v1.249.0) The instance types that are specified by using the Extend Launch Template feature.
-        :param _builtins.str launch_template_version: Version of active launch template.
-        :param _builtins.str lifecycle_state: Lifecycle state of scaling group.
-        :param Sequence[_builtins.str] load_balancer_ids: Slb instances id which the ECS instance attached to.
-        :param _builtins.int max_instance_lifetime: (Available since v1.242.0) The maximum life span of each instance in the scaling group. Unit: seconds.
-        :param _builtins.int max_size: The maximum number of ECS instances.
-        :param _builtins.int min_size: The minimum number of ECS instances.
-        :param _builtins.str modification_time: The modification time.
-        :param _builtins.str monitor_group_id: (Available since v1.242.0) The ID of the CloudMonitor application group that is associated with the scaling group.
-        :param _builtins.str multi_az_policy: (Available since v1.242.0) The scaling policy of the multi-zone scaling group of the ECS type.
-        :param _builtins.str name: Name of the scaling group.
-        :param _builtins.int on_demand_base_capacity: (Available since v1.242.0) The lower limit of the number of pay-as-you-go instances in the scaling group.
-        :param _builtins.int on_demand_percentage_above_base_capacity: (Available since v1.242.0) The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. OnDemandBaseCapacity specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group.
-        :param _builtins.int pending_capacity: (Available since v1.242.0) The number of ECS instances that are being added to the scaling group and still being configured.
-        :param _builtins.int pending_wait_capacity: (Available since v1.242.0) The number of ECS instances that are in the Pending Add state in the scaling group.
-        :param _builtins.int protected_capacity: (Available since v1.242.0) The number of ECS instances that are in the Protected state in the scaling group.
-        :param _builtins.str region_id: Region ID the scaling group belongs to.
-        :param Sequence[_builtins.str] removal_policies: Removal policy used to select the ECS instance to remove from the scaling group.
-        :param _builtins.int removing_capacity: (Available since v1.242.0) The number of ECS instances that are being removed from the scaling group.
-        :param _builtins.int removing_wait_capacity: (Available since v1.242.0) The number of ECS instances that are in the Pending Remove state in the scaling group.
-        :param _builtins.str resource_group_id: (Available since v1.242.0) The ID of the resource group to which the scaling group that you want to query belongs.
-        :param _builtins.str scaling_policy: (Available since v1.242.0) The reclaim mode of the scaling group.
-        :param _builtins.str spot_allocation_strategy: (Available since v1.242.0) The allocation policy of preemptible instances. This parameter indicates the method used by Auto Scaling to select instance types to create the required number of preemptible instances. This parameter takes effect only if you set multi_az_policy to COMPOSABLE.
-        :param _builtins.int spot_capacity: (Available since v1.242.0) The number of preemptible instances in the scaling group.
-        :param _builtins.int spot_instance_pools: (Available since v1.242.0) The number of instance types. Auto Scaling creates preemptible instances of multiple instance types that are provided at the lowest price.
-        :param _builtins.bool spot_instance_remedy: (Available since v1.242.0) Indicates whether supplementation of preemptible instances is enabled. If this parameter is set to true, Auto Scaling creates an instance to replace a preemptible instance when Auto Scaling receives a system message indicating that the preemptible instance is to be reclaimed.
-        :param _builtins.int standby_capacity: (Available since v1.242.0) The number of instances that are in the Standby state in the scaling group.
-        :param _builtins.int stop_instance_timeout: (Available since v1.242.0) The period of time that is required by an ECS instance to enter the Stopped state during the scale-in process. Unit: seconds.
-        :param _builtins.int stopped_capacity: (Available since v1.242.0) The number of instances that are in Economical Mode in the scaling group.
-        :param Sequence[_builtins.str] suspended_processes: The Process in suspension.
-        :param _builtins.bool system_suspended: (Available since v1.242.0) Indicates whether Auto Scaling stops executing the scaling operation in the scaling group.
-        :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
-        :param _builtins.int total_capacity: Number of instances in scaling group.
-        :param _builtins.int total_instance_count: The number of all ECS instances in the scaling group.
-        :param _builtins.str vpc_id: The ID of the VPC to which the scaling group belongs.
-        :param _builtins.str vswitch_id: The ID of the vSwitch to which the scaling group belongs.
-        :param Sequence[_builtins.str] vswitch_ids: Vswitches id in which the ECS instance launched.
+        :param _builtins.str launch_template_version: (String) Version of active launch template.
+        :param _builtins.str lifecycle_state: (String) Lifecycle state of scaling group.
+        :param Sequence[_builtins.str] load_balancer_ids: (List) Slb instances id which the ECS instance attached to.
+        :param _builtins.int max_instance_lifetime: (Int, Available since v1.242.0) The maximum life span of each instance in the scaling group. Unit: seconds.
+        :param _builtins.int max_size: (Int) The maximum number of ECS instances.
+        :param _builtins.int min_size: (Int) The minimum number of ECS instances.
+        :param _builtins.str modification_time: (String) The modification time.
+        :param _builtins.str monitor_group_id: (String, Available since v1.242.0) The ID of the CloudMonitor application group that is associated with the scaling group.
+        :param _builtins.str multi_az_policy: (String, Available since v1.242.0) The scaling policy of the multi-zone scaling group of the ECS type.
+        :param _builtins.str name: (String) Name of the scaling group.
+        :param _builtins.int on_demand_base_capacity: (Int, Available since v1.242.0) The lower limit of the number of pay-as-you-go instances in the scaling group.
+        :param _builtins.int on_demand_percentage_above_base_capacity: (Int, Available since v1.242.0) The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. OnDemandBaseCapacity specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group.
+        :param _builtins.int pending_capacity: (Int, Available since v1.242.0) The number of ECS instances that are being added to the scaling group and still being configured.
+        :param _builtins.int pending_wait_capacity: (Int, Available since v1.242.0) The number of ECS instances that are in the Pending Add state in the scaling group.
+        :param _builtins.int protected_capacity: (Int, Available since v1.242.0) The number of ECS instances that are in the Protected state in the scaling group.
+        :param _builtins.str region_id: (String) Region ID the scaling group belongs to.
+        :param Sequence[_builtins.str] removal_policies: (List) Removal policy used to select the ECS instance to remove from the scaling group.
+        :param _builtins.int removing_capacity: (Int, Available since v1.242.0) The number of ECS instances that are being removed from the scaling group.
+        :param _builtins.int removing_wait_capacity: (Int, Available since v1.242.0) The number of ECS instances that are in the Pending Remove state in the scaling group.
+        :param _builtins.str resource_group_id: (String, Available since v1.242.0) The ID of the resource group to which the scaling group that you want to query belongs.
+        :param _builtins.str scaling_policy: (String, Available since v1.242.0) The reclaim mode of the scaling group.
+        :param _builtins.str spot_allocation_strategy: (String, Available since v1.242.0) The allocation policy of preemptible instances. This parameter indicates the method used by Auto Scaling to select instance types to create the required number of preemptible instances. This parameter takes effect only if you set `multi_az_policy` to COMPOSABLE.
+        :param _builtins.int spot_capacity: (Int, Available since v1.242.0) The number of preemptible instances in the scaling group.
+        :param _builtins.int spot_instance_pools: (Int, Available since v1.242.0) The number of instance types. Auto Scaling creates preemptible instances of multiple instance types that are provided at the lowest price.
+        :param _builtins.bool spot_instance_remedy: (Bool, Available since v1.242.0) Indicates whether supplementation of preemptible instances is enabled. If this parameter is set to true, Auto Scaling creates an instance to replace a preemptible instance when Auto Scaling receives a system message indicating that the preemptible instance is to be reclaimed.
+        :param _builtins.int standby_capacity: (Int, Available since v1.242.0) The number of instances that are in the Standby state in the scaling group.
+        :param _builtins.int stop_instance_timeout: (Int, Available since v1.242.0) The period of time that is required by an ECS instance to enter the Stopped state during the scale-in process. Unit: seconds.
+        :param _builtins.int stopped_capacity: (Int, Available since v1.242.0) The number of instances that are in Economical Mode in the scaling group.
+        :param Sequence[_builtins.str] suspended_processes: (List) The Process in suspension.
+        :param _builtins.bool system_suspended: (Bool, Available since v1.242.0) Indicates whether Auto Scaling stops executing the scaling operation in the scaling group.
+        :param Mapping[str, _builtins.str] tags: (Map) A mapping of tags to assign to the resource.
+        :param _builtins.int total_capacity: (Int) Number of instances in scaling group.
+        :param _builtins.int total_instance_count: (Int) The number of all ECS instances in the scaling group.
+        :param _builtins.str vpc_id: (String) The ID of the VPC to which the scaling group belongs.
+        :param _builtins.str vswitch_id: (String) The ID of the vSwitch to which the scaling group belongs.
+        :param Sequence[_builtins.str] vswitch_ids: (List) Vswitches id in which the ECS instance launched.
         """
         pulumi.set(__self__, "active_capacity", active_capacity)
         pulumi.set(__self__, "active_scaling_configuration", active_scaling_configuration)
@@ -5905,7 +5905,7 @@ class GetScalingGroupsGroupResult(dict):
     @pulumi.getter(name="activeCapacity")
     def active_capacity(self) -> _builtins.int:
         """
-        Number of active instances in scaling group.
+        (Int) Number of active instances in scaling group.
         """
         return pulumi.get(self, "active_capacity")
 
@@ -5913,7 +5913,7 @@ class GetScalingGroupsGroupResult(dict):
     @pulumi.getter(name="activeScalingConfiguration")
     def active_scaling_configuration(self) -> _builtins.str:
         """
-        Active scaling configuration for scaling group.
+        (String) Active scaling configuration for scaling group.
         """
         return pulumi.get(self, "active_scaling_configuration")
 
@@ -5921,7 +5921,7 @@ class GetScalingGroupsGroupResult(dict):
     @pulumi.getter(name="allocationStrategy")
     def allocation_strategy(self) -> _builtins.str:
         """
-        (Available since v1.242.0) The allocation policy of instances. Auto Scaling selects instance types based on the allocation policy to create instances. The allocation policy applies to pay-as-you-go and preemptible instances.
+        (String, Available since v1.242.0) The allocation policy of instances. Auto Scaling selects instance types based on the allocation policy to create instances. The allocation policy applies to pay-as-you-go and preemptible instances.
         """
         return pulumi.get(self, "allocation_strategy")
 
@@ -5929,7 +5929,7 @@ class GetScalingGroupsGroupResult(dict):
     @pulumi.getter(name="azBalance")
     def az_balance(self) -> _builtins.bool:
         """
-        (Available since v1.242.0) Indicates whether instances in the scaling group are evenly distributed across multiple zones.
+        (Bool, Available since v1.242.0) Indicates whether instances in the scaling group are evenly distributed across multiple zones.
         """
         return pulumi.get(self, "az_balance")
 
@@ -5937,7 +5937,7 @@ class GetScalingGroupsGroupResult(dict):
     @pulumi.getter(name="capacityOptionsCompensateWithOnDemand")
     def capacity_options_compensate_with_on_demand(self) -> _builtins.bool:
         """
-        (Available since v1.249.0) Indicates whether pay-as-you-go instances can be automatically created to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is available only if you set MultiAZPolicy to COST_OPTIMIZED. Valid values: true, false.
+        (Bool, Available since v1.249.0) Indicates whether pay-as-you-go instances can be automatically created to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is available only if you set MultiAZPolicy to COST_OPTIMIZED. Valid values: `true`, `false`.
         """
         return pulumi.get(self, "capacity_options_compensate_with_on_demand")
 
@@ -5945,7 +5945,7 @@ class GetScalingGroupsGroupResult(dict):
     @pulumi.getter(name="capacityOptionsOnDemandBaseCapacity")
     def capacity_options_on_demand_base_capacity(self) -> _builtins.int:
         """
-        (Available since v1.249.0) The minimum number of pay-as-you-go instances required in the scaling group. When the actual number of pay-as-you-go instances drops below the minimum threshold, Auto Scaling preferentially creates pay-as-you-go instances. Valid values: 0 to 1000.
+        (Int, Available since v1.249.0) The minimum number of pay-as-you-go instances required in the scaling group. When the actual number of pay-as-you-go instances drops below the minimum threshold, Auto Scaling preferentially creates pay-as-you-go instances. Valid values: `0` to `1000`.
         """
         return pulumi.get(self, "capacity_options_on_demand_base_capacity")
 
@@ -5953,7 +5953,7 @@ class GetScalingGroupsGroupResult(dict):
     @pulumi.getter(name="capacityOptionsOnDemandPercentageAboveBaseCapacity")
     def capacity_options_on_demand_percentage_above_base_capacity(self) -> _builtins.int:
         """
-        (Available since v1.249.0) The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. OnDemandBaseCapacity specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group. Valid values: 0 to 100.
+        (Int, Available since v1.249.0) The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. OnDemandBaseCapacity specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group. Valid values: `0` to `100`.
         """
         return pulumi.get(self, "capacity_options_on_demand_percentage_above_base_capacity")
 
@@ -5961,7 +5961,7 @@ class GetScalingGroupsGroupResult(dict):
     @pulumi.getter(name="capacityOptionsSpotAutoReplaceOnDemand")
     def capacity_options_spot_auto_replace_on_demand(self) -> _builtins.bool:
         """
-        (Available since v1.249.0) Indicates whether pay-as-you-go instances can be replaced with preemptible instances. If you specify CompensateWithOnDemand, it may result in a higher percentage of pay-as-you-go instances compared to the value of OnDemandPercentageAboveBaseCapacity. If you specify this parameter, Auto Scaling preferentially deploys preemptible instances to replace the surplus pay-as-you-go instances when preemptible instance types are available. If you specify CompensateWithOnDemand, Auto Scaling creates pay-as-you-go instances when preemptible instance types are insufficient. To avoid retaining these pay-as-you-go instances for extended periods, Auto Scaling attempts to replace them with preemptible instances when sufficient preemptible instance types become available. Valid values: true, false.
+        (Bool, Available since v1.249.0) Indicates whether pay-as-you-go instances can be replaced with preemptible instances. If you specify CompensateWithOnDemand, it may result in a higher percentage of pay-as-you-go instances compared to the value of OnDemandPercentageAboveBaseCapacity. If you specify this parameter, Auto Scaling preferentially deploys preemptible instances to replace the surplus pay-as-you-go instances when preemptible instance types are available. If you specify CompensateWithOnDemand, Auto Scaling creates pay-as-you-go instances when preemptible instance types are insufficient. To avoid retaining these pay-as-you-go instances for extended periods, Auto Scaling attempts to replace them with preemptible instances when sufficient preemptible instance types become available. Valid values: `true`, `false`.
         """
         return pulumi.get(self, "capacity_options_spot_auto_replace_on_demand")
 
@@ -5969,7 +5969,7 @@ class GetScalingGroupsGroupResult(dict):
     @pulumi.getter(name="compensateWithOnDemand")
     def compensate_with_on_demand(self) -> _builtins.bool:
         """
-        (Available since v1.249.0) Indicates whether pay-as-you-go instances can be automatically created to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is available only if you set MultiAZPolicy to COST_OPTIMIZED. Valid values: true, false.
+        (Bool, Available since v1.249.0) Indicates whether pay-as-you-go instances can be automatically created to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is available only if you set MultiAZPolicy to COST_OPTIMIZED. Valid values: `true`, `false`.
         """
         return pulumi.get(self, "compensate_with_on_demand")
 
@@ -5977,7 +5977,7 @@ class GetScalingGroupsGroupResult(dict):
     @pulumi.getter(name="cooldownTime")
     def cooldown_time(self) -> _builtins.int:
         """
-        Default cooldown time of scaling group.
+        (Int) Default cooldown time of scaling group.
         """
         return pulumi.get(self, "cooldown_time")
 
@@ -5985,7 +5985,7 @@ class GetScalingGroupsGroupResult(dict):
     @pulumi.getter(name="creationTime")
     def creation_time(self) -> _builtins.str:
         """
-        Creation time of scaling group.
+        (String) Creation time of scaling group.
         """
         return pulumi.get(self, "creation_time")
 
@@ -5993,7 +5993,7 @@ class GetScalingGroupsGroupResult(dict):
     @pulumi.getter(name="dbInstanceIds")
     def db_instance_ids(self) -> Sequence[_builtins.str]:
         """
-        Db instances id which the ECS instance attached to.
+        (List) Db instances id which the ECS instance attached to.
         """
         return pulumi.get(self, "db_instance_ids")
 
@@ -6001,7 +6001,7 @@ class GetScalingGroupsGroupResult(dict):
     @pulumi.getter(name="desiredCapacity")
     def desired_capacity(self) -> _builtins.int:
         """
-        (Available since v1.242.0) The expected number of ECS instances in the scaling group. Auto Scaling automatically maintains the expected number of ECS instances that you specified.
+        (Int, Available since v1.242.0) The expected number of ECS instances in the scaling group. Auto Scaling automatically maintains the expected number of ECS instances that you specified.
         """
         return pulumi.get(self, "desired_capacity")
 
@@ -6009,7 +6009,7 @@ class GetScalingGroupsGroupResult(dict):
     @pulumi.getter(name="enableDesiredCapacity")
     def enable_desired_capacity(self) -> _builtins.bool:
         """
-        (Available since v1.242.0) Indicates whether the Expected Number of Instances feature is enabled.
+        (Bool, Available since v1.242.0) Indicates whether the Expected Number of Instances feature is enabled.
         """
         return pulumi.get(self, "enable_desired_capacity")
 
@@ -6017,7 +6017,7 @@ class GetScalingGroupsGroupResult(dict):
     @pulumi.getter(name="groupDeletionProtection")
     def group_deletion_protection(self) -> _builtins.bool:
         """
-        Whether the scaling group deletion protection is enabled.
+        (Bool) Whether the scaling group deletion protection is enabled.
         """
         return pulumi.get(self, "group_deletion_protection")
 
@@ -6025,7 +6025,7 @@ class GetScalingGroupsGroupResult(dict):
     @pulumi.getter(name="groupType")
     def group_type(self) -> _builtins.str:
         """
-        (Available since v1.242.0) The type of the instances in the scaling group.
+        (String, Available since v1.242.0) The type of the instances in the scaling group.
         """
         return pulumi.get(self, "group_type")
 
@@ -6033,7 +6033,7 @@ class GetScalingGroupsGroupResult(dict):
     @pulumi.getter(name="healthCheckType")
     def health_check_type(self) -> _builtins.str:
         """
-        The health check method of the scaling group.
+        (String) The health check method of the scaling group.
         """
         return pulumi.get(self, "health_check_type")
 
@@ -6041,7 +6041,7 @@ class GetScalingGroupsGroupResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the scaling group.
+        (String) ID of the scaling group.
         """
         return pulumi.get(self, "id")
 
@@ -6049,7 +6049,7 @@ class GetScalingGroupsGroupResult(dict):
     @pulumi.getter(name="initCapacity")
     def init_capacity(self) -> _builtins.int:
         """
-        (Available since v1.242.0) The number of instances that are in the Initialized state and ready to be scaled out in the scaling group.
+        (Int, Available since v1.242.0) The number of instances that are in the Initialized state and ready to be scaled out in the scaling group.
         """
         return pulumi.get(self, "init_capacity")
 
@@ -6057,7 +6057,7 @@ class GetScalingGroupsGroupResult(dict):
     @pulumi.getter(name="launchTemplateId")
     def launch_template_id(self) -> _builtins.str:
         """
-        Active launch template ID for scaling group.
+        (String) Active launch template ID for scaling group.
         """
         return pulumi.get(self, "launch_template_id")
 
@@ -6073,7 +6073,7 @@ class GetScalingGroupsGroupResult(dict):
     @pulumi.getter(name="launchTemplateVersion")
     def launch_template_version(self) -> _builtins.str:
         """
-        Version of active launch template.
+        (String) Version of active launch template.
         """
         return pulumi.get(self, "launch_template_version")
 
@@ -6081,7 +6081,7 @@ class GetScalingGroupsGroupResult(dict):
     @pulumi.getter(name="lifecycleState")
     def lifecycle_state(self) -> _builtins.str:
         """
-        Lifecycle state of scaling group.
+        (String) Lifecycle state of scaling group.
         """
         return pulumi.get(self, "lifecycle_state")
 
@@ -6089,7 +6089,7 @@ class GetScalingGroupsGroupResult(dict):
     @pulumi.getter(name="loadBalancerIds")
     def load_balancer_ids(self) -> Sequence[_builtins.str]:
         """
-        Slb instances id which the ECS instance attached to.
+        (List) Slb instances id which the ECS instance attached to.
         """
         return pulumi.get(self, "load_balancer_ids")
 
@@ -6097,7 +6097,7 @@ class GetScalingGroupsGroupResult(dict):
     @pulumi.getter(name="maxInstanceLifetime")
     def max_instance_lifetime(self) -> _builtins.int:
         """
-        (Available since v1.242.0) The maximum life span of each instance in the scaling group. Unit: seconds.
+        (Int, Available since v1.242.0) The maximum life span of each instance in the scaling group. Unit: seconds.
         """
         return pulumi.get(self, "max_instance_lifetime")
 
@@ -6105,7 +6105,7 @@ class GetScalingGroupsGroupResult(dict):
     @pulumi.getter(name="maxSize")
     def max_size(self) -> _builtins.int:
         """
-        The maximum number of ECS instances.
+        (Int) The maximum number of ECS instances.
         """
         return pulumi.get(self, "max_size")
 
@@ -6113,7 +6113,7 @@ class GetScalingGroupsGroupResult(dict):
     @pulumi.getter(name="minSize")
     def min_size(self) -> _builtins.int:
         """
-        The minimum number of ECS instances.
+        (Int) The minimum number of ECS instances.
         """
         return pulumi.get(self, "min_size")
 
@@ -6121,7 +6121,7 @@ class GetScalingGroupsGroupResult(dict):
     @pulumi.getter(name="modificationTime")
     def modification_time(self) -> _builtins.str:
         """
-        The modification time.
+        (String) The modification time.
         """
         return pulumi.get(self, "modification_time")
 
@@ -6129,7 +6129,7 @@ class GetScalingGroupsGroupResult(dict):
     @pulumi.getter(name="monitorGroupId")
     def monitor_group_id(self) -> _builtins.str:
         """
-        (Available since v1.242.0) The ID of the CloudMonitor application group that is associated with the scaling group.
+        (String, Available since v1.242.0) The ID of the CloudMonitor application group that is associated with the scaling group.
         """
         return pulumi.get(self, "monitor_group_id")
 
@@ -6137,7 +6137,7 @@ class GetScalingGroupsGroupResult(dict):
     @pulumi.getter(name="multiAzPolicy")
     def multi_az_policy(self) -> _builtins.str:
         """
-        (Available since v1.242.0) The scaling policy of the multi-zone scaling group of the ECS type.
+        (String, Available since v1.242.0) The scaling policy of the multi-zone scaling group of the ECS type.
         """
         return pulumi.get(self, "multi_az_policy")
 
@@ -6145,7 +6145,7 @@ class GetScalingGroupsGroupResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Name of the scaling group.
+        (String) Name of the scaling group.
         """
         return pulumi.get(self, "name")
 
@@ -6153,7 +6153,7 @@ class GetScalingGroupsGroupResult(dict):
     @pulumi.getter(name="onDemandBaseCapacity")
     def on_demand_base_capacity(self) -> _builtins.int:
         """
-        (Available since v1.242.0) The lower limit of the number of pay-as-you-go instances in the scaling group.
+        (Int, Available since v1.242.0) The lower limit of the number of pay-as-you-go instances in the scaling group.
         """
         return pulumi.get(self, "on_demand_base_capacity")
 
@@ -6161,7 +6161,7 @@ class GetScalingGroupsGroupResult(dict):
     @pulumi.getter(name="onDemandPercentageAboveBaseCapacity")
     def on_demand_percentage_above_base_capacity(self) -> _builtins.int:
         """
-        (Available since v1.242.0) The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. OnDemandBaseCapacity specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group.
+        (Int, Available since v1.242.0) The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. OnDemandBaseCapacity specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group.
         """
         return pulumi.get(self, "on_demand_percentage_above_base_capacity")
 
@@ -6169,7 +6169,7 @@ class GetScalingGroupsGroupResult(dict):
     @pulumi.getter(name="pendingCapacity")
     def pending_capacity(self) -> _builtins.int:
         """
-        (Available since v1.242.0) The number of ECS instances that are being added to the scaling group and still being configured.
+        (Int, Available since v1.242.0) The number of ECS instances that are being added to the scaling group and still being configured.
         """
         return pulumi.get(self, "pending_capacity")
 
@@ -6177,7 +6177,7 @@ class GetScalingGroupsGroupResult(dict):
     @pulumi.getter(name="pendingWaitCapacity")
     def pending_wait_capacity(self) -> _builtins.int:
         """
-        (Available since v1.242.0) The number of ECS instances that are in the Pending Add state in the scaling group.
+        (Int, Available since v1.242.0) The number of ECS instances that are in the Pending Add state in the scaling group.
         """
         return pulumi.get(self, "pending_wait_capacity")
 
@@ -6185,7 +6185,7 @@ class GetScalingGroupsGroupResult(dict):
     @pulumi.getter(name="protectedCapacity")
     def protected_capacity(self) -> _builtins.int:
         """
-        (Available since v1.242.0) The number of ECS instances that are in the Protected state in the scaling group.
+        (Int, Available since v1.242.0) The number of ECS instances that are in the Protected state in the scaling group.
         """
         return pulumi.get(self, "protected_capacity")
 
@@ -6193,7 +6193,7 @@ class GetScalingGroupsGroupResult(dict):
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
         """
-        Region ID the scaling group belongs to.
+        (String) Region ID the scaling group belongs to.
         """
         return pulumi.get(self, "region_id")
 
@@ -6201,7 +6201,7 @@ class GetScalingGroupsGroupResult(dict):
     @pulumi.getter(name="removalPolicies")
     def removal_policies(self) -> Sequence[_builtins.str]:
         """
-        Removal policy used to select the ECS instance to remove from the scaling group.
+        (List) Removal policy used to select the ECS instance to remove from the scaling group.
         """
         return pulumi.get(self, "removal_policies")
 
@@ -6209,7 +6209,7 @@ class GetScalingGroupsGroupResult(dict):
     @pulumi.getter(name="removingCapacity")
     def removing_capacity(self) -> _builtins.int:
         """
-        (Available since v1.242.0) The number of ECS instances that are being removed from the scaling group.
+        (Int, Available since v1.242.0) The number of ECS instances that are being removed from the scaling group.
         """
         return pulumi.get(self, "removing_capacity")
 
@@ -6217,7 +6217,7 @@ class GetScalingGroupsGroupResult(dict):
     @pulumi.getter(name="removingWaitCapacity")
     def removing_wait_capacity(self) -> _builtins.int:
         """
-        (Available since v1.242.0) The number of ECS instances that are in the Pending Remove state in the scaling group.
+        (Int, Available since v1.242.0) The number of ECS instances that are in the Pending Remove state in the scaling group.
         """
         return pulumi.get(self, "removing_wait_capacity")
 
@@ -6225,7 +6225,7 @@ class GetScalingGroupsGroupResult(dict):
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> _builtins.str:
         """
-        (Available since v1.242.0) The ID of the resource group to which the scaling group that you want to query belongs.
+        (String, Available since v1.242.0) The ID of the resource group to which the scaling group that you want to query belongs.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -6233,7 +6233,7 @@ class GetScalingGroupsGroupResult(dict):
     @pulumi.getter(name="scalingPolicy")
     def scaling_policy(self) -> _builtins.str:
         """
-        (Available since v1.242.0) The reclaim mode of the scaling group.
+        (String, Available since v1.242.0) The reclaim mode of the scaling group.
         """
         return pulumi.get(self, "scaling_policy")
 
@@ -6241,7 +6241,7 @@ class GetScalingGroupsGroupResult(dict):
     @pulumi.getter(name="spotAllocationStrategy")
     def spot_allocation_strategy(self) -> _builtins.str:
         """
-        (Available since v1.242.0) The allocation policy of preemptible instances. This parameter indicates the method used by Auto Scaling to select instance types to create the required number of preemptible instances. This parameter takes effect only if you set multi_az_policy to COMPOSABLE.
+        (String, Available since v1.242.0) The allocation policy of preemptible instances. This parameter indicates the method used by Auto Scaling to select instance types to create the required number of preemptible instances. This parameter takes effect only if you set `multi_az_policy` to COMPOSABLE.
         """
         return pulumi.get(self, "spot_allocation_strategy")
 
@@ -6249,7 +6249,7 @@ class GetScalingGroupsGroupResult(dict):
     @pulumi.getter(name="spotCapacity")
     def spot_capacity(self) -> _builtins.int:
         """
-        (Available since v1.242.0) The number of preemptible instances in the scaling group.
+        (Int, Available since v1.242.0) The number of preemptible instances in the scaling group.
         """
         return pulumi.get(self, "spot_capacity")
 
@@ -6257,7 +6257,7 @@ class GetScalingGroupsGroupResult(dict):
     @pulumi.getter(name="spotInstancePools")
     def spot_instance_pools(self) -> _builtins.int:
         """
-        (Available since v1.242.0) The number of instance types. Auto Scaling creates preemptible instances of multiple instance types that are provided at the lowest price.
+        (Int, Available since v1.242.0) The number of instance types. Auto Scaling creates preemptible instances of multiple instance types that are provided at the lowest price.
         """
         return pulumi.get(self, "spot_instance_pools")
 
@@ -6265,7 +6265,7 @@ class GetScalingGroupsGroupResult(dict):
     @pulumi.getter(name="spotInstanceRemedy")
     def spot_instance_remedy(self) -> _builtins.bool:
         """
-        (Available since v1.242.0) Indicates whether supplementation of preemptible instances is enabled. If this parameter is set to true, Auto Scaling creates an instance to replace a preemptible instance when Auto Scaling receives a system message indicating that the preemptible instance is to be reclaimed.
+        (Bool, Available since v1.242.0) Indicates whether supplementation of preemptible instances is enabled. If this parameter is set to true, Auto Scaling creates an instance to replace a preemptible instance when Auto Scaling receives a system message indicating that the preemptible instance is to be reclaimed.
         """
         return pulumi.get(self, "spot_instance_remedy")
 
@@ -6273,7 +6273,7 @@ class GetScalingGroupsGroupResult(dict):
     @pulumi.getter(name="standbyCapacity")
     def standby_capacity(self) -> _builtins.int:
         """
-        (Available since v1.242.0) The number of instances that are in the Standby state in the scaling group.
+        (Int, Available since v1.242.0) The number of instances that are in the Standby state in the scaling group.
         """
         return pulumi.get(self, "standby_capacity")
 
@@ -6281,7 +6281,7 @@ class GetScalingGroupsGroupResult(dict):
     @pulumi.getter(name="stopInstanceTimeout")
     def stop_instance_timeout(self) -> _builtins.int:
         """
-        (Available since v1.242.0) The period of time that is required by an ECS instance to enter the Stopped state during the scale-in process. Unit: seconds.
+        (Int, Available since v1.242.0) The period of time that is required by an ECS instance to enter the Stopped state during the scale-in process. Unit: seconds.
         """
         return pulumi.get(self, "stop_instance_timeout")
 
@@ -6289,7 +6289,7 @@ class GetScalingGroupsGroupResult(dict):
     @pulumi.getter(name="stoppedCapacity")
     def stopped_capacity(self) -> _builtins.int:
         """
-        (Available since v1.242.0) The number of instances that are in Economical Mode in the scaling group.
+        (Int, Available since v1.242.0) The number of instances that are in Economical Mode in the scaling group.
         """
         return pulumi.get(self, "stopped_capacity")
 
@@ -6297,7 +6297,7 @@ class GetScalingGroupsGroupResult(dict):
     @pulumi.getter(name="suspendedProcesses")
     def suspended_processes(self) -> Sequence[_builtins.str]:
         """
-        The Process in suspension.
+        (List) The Process in suspension.
         """
         return pulumi.get(self, "suspended_processes")
 
@@ -6305,7 +6305,7 @@ class GetScalingGroupsGroupResult(dict):
     @pulumi.getter(name="systemSuspended")
     def system_suspended(self) -> _builtins.bool:
         """
-        (Available since v1.242.0) Indicates whether Auto Scaling stops executing the scaling operation in the scaling group.
+        (Bool, Available since v1.242.0) Indicates whether Auto Scaling stops executing the scaling operation in the scaling group.
         """
         return pulumi.get(self, "system_suspended")
 
@@ -6313,7 +6313,7 @@ class GetScalingGroupsGroupResult(dict):
     @pulumi.getter
     def tags(self) -> Mapping[str, _builtins.str]:
         """
-        A mapping of tags to assign to the resource.
+        (Map) A mapping of tags to assign to the resource.
         """
         return pulumi.get(self, "tags")
 
@@ -6321,7 +6321,7 @@ class GetScalingGroupsGroupResult(dict):
     @pulumi.getter(name="totalCapacity")
     def total_capacity(self) -> _builtins.int:
         """
-        Number of instances in scaling group.
+        (Int) Number of instances in scaling group.
         """
         return pulumi.get(self, "total_capacity")
 
@@ -6329,7 +6329,7 @@ class GetScalingGroupsGroupResult(dict):
     @pulumi.getter(name="totalInstanceCount")
     def total_instance_count(self) -> _builtins.int:
         """
-        The number of all ECS instances in the scaling group.
+        (Int) The number of all ECS instances in the scaling group.
         """
         return pulumi.get(self, "total_instance_count")
 
@@ -6337,7 +6337,7 @@ class GetScalingGroupsGroupResult(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        The ID of the VPC to which the scaling group belongs.
+        (String) The ID of the VPC to which the scaling group belongs.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -6345,7 +6345,7 @@ class GetScalingGroupsGroupResult(dict):
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> _builtins.str:
         """
-        The ID of the vSwitch to which the scaling group belongs.
+        (String) The ID of the vSwitch to which the scaling group belongs.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -6353,7 +6353,7 @@ class GetScalingGroupsGroupResult(dict):
     @pulumi.getter(name="vswitchIds")
     def vswitch_ids(self) -> Sequence[_builtins.str]:
         """
-        Vswitches id in which the ECS instance launched.
+        (List) Vswitches id in which the ECS instance launched.
         """
         return pulumi.get(self, "vswitch_ids")
 
@@ -6365,9 +6365,9 @@ class GetScalingGroupsGroupLaunchTemplateOverrideResult(dict):
                  spot_price_limit: _builtins.float,
                  weighted_capacity: _builtins.int):
         """
-        :param _builtins.str instance_type: (Available since v1.249.0) The instance type. The instance type that is specified by this parameter overwrites the instance type that is specified in the launch template.
-        :param _builtins.float spot_price_limit: (Available since v1.249.0) The maximum bid price of instance type N that is specified by LaunchTemplateOverride.N.InstanceType. You can specify N instance types by using the Extend Launch Template feature. Valid values of N: 1 to 10.
-        :param _builtins.int weighted_capacity: (Available since v1.249.0) The weight of the instance type. The value of this parameter indicates the capacity of a single instance of the specified instance type in the scaling group. A greater weight indicates that a smaller number of instances of the specified instance type are required to reach the expected capacity.
+        :param _builtins.str instance_type: (String, Available since v1.249.0) The instance type. The instance type that is specified by this parameter overwrites the instance type that is specified in the launch template.
+        :param _builtins.float spot_price_limit: (Float, Available since v1.249.0) The maximum bid price of instance type N that is specified by LaunchTemplateOverride.N.InstanceType. You can specify N instance types by using the Extend Launch Template feature. Valid values of N: 1 to 10.
+        :param _builtins.int weighted_capacity: (Int, Available since v1.249.0) The weight of the instance type. The value of this parameter indicates the capacity of a single instance of the specified instance type in the scaling group. A greater weight indicates that a smaller number of instances of the specified instance type are required to reach the expected capacity.
         """
         pulumi.set(__self__, "instance_type", instance_type)
         pulumi.set(__self__, "spot_price_limit", spot_price_limit)
@@ -6377,7 +6377,7 @@ class GetScalingGroupsGroupLaunchTemplateOverrideResult(dict):
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> _builtins.str:
         """
-        (Available since v1.249.0) The instance type. The instance type that is specified by this parameter overwrites the instance type that is specified in the launch template.
+        (String, Available since v1.249.0) The instance type. The instance type that is specified by this parameter overwrites the instance type that is specified in the launch template.
         """
         return pulumi.get(self, "instance_type")
 
@@ -6385,7 +6385,7 @@ class GetScalingGroupsGroupLaunchTemplateOverrideResult(dict):
     @pulumi.getter(name="spotPriceLimit")
     def spot_price_limit(self) -> _builtins.float:
         """
-        (Available since v1.249.0) The maximum bid price of instance type N that is specified by LaunchTemplateOverride.N.InstanceType. You can specify N instance types by using the Extend Launch Template feature. Valid values of N: 1 to 10.
+        (Float, Available since v1.249.0) The maximum bid price of instance type N that is specified by LaunchTemplateOverride.N.InstanceType. You can specify N instance types by using the Extend Launch Template feature. Valid values of N: 1 to 10.
         """
         return pulumi.get(self, "spot_price_limit")
 
@@ -6393,7 +6393,7 @@ class GetScalingGroupsGroupLaunchTemplateOverrideResult(dict):
     @pulumi.getter(name="weightedCapacity")
     def weighted_capacity(self) -> _builtins.int:
         """
-        (Available since v1.249.0) The weight of the instance type. The value of this parameter indicates the capacity of a single instance of the specified instance type in the scaling group. A greater weight indicates that a smaller number of instances of the specified instance type are required to reach the expected capacity.
+        (Int, Available since v1.249.0) The weight of the instance type. The value of this parameter indicates the capacity of a single instance of the specified instance type in the scaling group. A greater weight indicates that a smaller number of instances of the specified instance type are required to reach the expected capacity.
         """
         return pulumi.get(self, "weighted_capacity")
 
@@ -6426,30 +6426,34 @@ class GetScalingRulesRuleResult(dict):
                  target_value: _builtins.float,
                  type: _builtins.str):
         """
-        :param _builtins.str adjustment_type: Adjustment type of the scaling rule.
-        :param _builtins.int adjustment_value: Adjustment value of the scaling rule.
-        :param _builtins.int cooldown: Cooldown time of the scaling rule.
-        :param _builtins.bool disable_scale_in: (Available since v1.250.0) Indicates whether scale-in is disabled. This parameter is available only if you set ScalingRuleType to TargetTrackingScalingRule. Valid values: true, false.
-        :param _builtins.int estimated_instance_warmup: (Available since v1.250.0) The warm-up period during which a series of preparation measures are taken on new instances. Auto Scaling does not monitor the metric data of instances that are being warmed up.
+        :param _builtins.str adjustment_type: (String) Adjustment type of the scaling rule.
+        :param _builtins.int adjustment_value: (Int) Adjustment value of the scaling rule.
+        :param _builtins.int cooldown: (Int) Cooldown time of the scaling rule.
+        :param _builtins.bool disable_scale_in: (Bool, Available since v1.250.0) Indicates whether scale-in is disabled. This parameter is available only if you set ScalingRuleType to TargetTrackingScalingRule. Valid values: `true`, `false`.
+        :param _builtins.int estimated_instance_warmup: (Int, Available since v1.250.0) The warm-up period during which a series of preparation measures are taken on new instances. Auto Scaling does not monitor the metric data of instances that are being warmed up.
         :param Sequence['GetScalingRulesRuleHybridMetricArgs'] hybrid_metrics: (Available since v1.250.0) The Hybrid Cloud Monitoring metrics.
-        :param _builtins.str hybrid_monitor_namespace: (Available since v1.250.0) The ID of the Hybrid Cloud Monitoring namespace.
-        :param _builtins.str id: (Available since v1.250.0) The reference ID of the metric in the metric expression.
-        :param _builtins.int initial_max_size: (Available since v1.242.0) The maximum number of ECS instances that can be added to the scaling group.
-        :param _builtins.str metric_name: (Available since v1.250.0) The name of the Hybrid Cloud Monitoring metric.
-        :param _builtins.str metric_type: (Available since v1.250.0) The type of the event-triggered task that is associated with the scaling rule.
-        :param _builtins.int min_adjustment_magnitude: Min adjustment magnitude of scaling rule.
-        :param _builtins.str name: Name of the scaling rule.
-        :param _builtins.str predictive_scaling_mode: (Available since v1.242.0) The mode of the predictive scaling rule.
-        :param _builtins.int predictive_task_buffer_time: (Available since v1.242.0) The amount of buffer time before the prediction task is executed. By default, all prediction tasks that are automatically created by a predictive scaling rule are executed on the hour. You can set a buffer time to execute prediction tasks and prepare resources in advance.
-        :param _builtins.str predictive_value_behavior: (Available since v1.242.0) The action on the predicted maximum value.
-        :param _builtins.int predictive_value_buffer: (Available since v1.242.0) The ratio based on which the predicted value is increased if you set predictive_value_behavior to PredictiveValueOverrideMaxWithBuffer. If the predicted value that is increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks.
-        :param _builtins.int scale_in_evaluation_count: (Available since v1.250.0) After you create a target tracking scaling rule, an event-triggered task is automatically created and associated with the scaling rule. This parameter defines the number of consecutive times the alert condition must be satisfied before the event-triggered task initiates a scale-in operation.
-        :param _builtins.int scale_out_evaluation_count: (Available since v1.250.0) After you create a target tracking scaling rule, an event-triggered task is automatically created and associated with the scaling rule. This parameter defines the number of consecutive times the alert condition must be satisfied before the event-triggered task initiates a scale-out operation.
+        :param _builtins.str hybrid_monitor_namespace: (String, Available since v1.250.0) The ID of the Hybrid Cloud Monitoring namespace.
+        :param _builtins.str id: (String, Available since v1.250.0) The reference ID of the metric in the metric expression.
+        :param _builtins.int initial_max_size: (Int, Available since v1.242.0) The maximum number of ECS instances that can be added to the scaling group.
+        :param _builtins.str metric_name: (String, Available since v1.250.0) The name of the Hybrid Cloud Monitoring metric.
+        :param _builtins.str metric_type: (String, Available since v1.250.0) The type of the event-triggered task that is associated with the scaling rule.
+        :param _builtins.int min_adjustment_magnitude: (Int) Min adjustment magnitude of scaling rule.
+        :param _builtins.str name: (String) Name of the scaling rule.
+        :param _builtins.str predictive_scaling_mode: (String, Available since v1.242.0) The mode of the predictive scaling rule.
+        :param _builtins.int predictive_task_buffer_time: (Int, Available since v1.242.0) The amount of buffer time before the prediction task is executed. By default, all prediction tasks that are automatically created by a predictive scaling rule are executed on the hour. You can set a buffer time to execute prediction tasks and prepare resources in advance.
+        :param _builtins.str predictive_value_behavior: (String, Available since v1.242.0) The action on the predicted maximum value.
+        :param _builtins.int predictive_value_buffer: (Int, Available since v1.242.0) The ratio based on which the predicted value is increased if you set `predictive_value_behavior` to PredictiveValueOverrideMaxWithBuffer. If the predicted value that is increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks.
+        :param _builtins.int scale_in_evaluation_count: (Int, Available since v1.250.0) After you create a target tracking scaling rule, an event-triggered task is automatically created and associated with the scaling rule. This parameter defines the number of consecutive times the alert condition must be satisfied before the event-triggered task initiates a scale-in operation.
+        :param _builtins.int scale_out_evaluation_count: (Int, Available since v1.250.0) After you create a target tracking scaling rule, an event-triggered task is automatically created and associated with the scaling rule. This parameter defines the number of consecutive times the alert condition must be satisfied before the event-triggered task initiates a scale-out operation.
         :param _builtins.str scaling_group_id: Scaling group id the scaling rules belong to.
-        :param _builtins.str scaling_rule_ari: Ari of scaling rule.
+        :param _builtins.str scaling_rule_ari: (String) Ari of scaling rule.
         :param Sequence['GetScalingRulesRuleStepAdjustmentArgs'] step_adjustments: (Available since v1.250.0) The step adjustments of the step scaling rule.
-        :param _builtins.float target_value: (Available since v1.242.0) The target value of the metric.
-        :param _builtins.str type: Type of scaling rule.
+        :param _builtins.float target_value: (Float, Available since v1.242.0) The target value of the metric.
+        :param _builtins.str type: The type of the scaling rule. Supported values:
+               - `SimpleScalingRule`: Simple scaling rule.
+               - `TargetTrackingScalingRule`: Target tracking scaling rule.
+               - `StepScalingRule`: Step scaling rule.
+               - `PredictiveScalingRule`: Predictive scaling rule.
         """
         pulumi.set(__self__, "adjustment_type", adjustment_type)
         pulumi.set(__self__, "adjustment_value", adjustment_value)
@@ -6480,7 +6484,7 @@ class GetScalingRulesRuleResult(dict):
     @pulumi.getter(name="adjustmentType")
     def adjustment_type(self) -> _builtins.str:
         """
-        Adjustment type of the scaling rule.
+        (String) Adjustment type of the scaling rule.
         """
         return pulumi.get(self, "adjustment_type")
 
@@ -6488,7 +6492,7 @@ class GetScalingRulesRuleResult(dict):
     @pulumi.getter(name="adjustmentValue")
     def adjustment_value(self) -> _builtins.int:
         """
-        Adjustment value of the scaling rule.
+        (Int) Adjustment value of the scaling rule.
         """
         return pulumi.get(self, "adjustment_value")
 
@@ -6496,7 +6500,7 @@ class GetScalingRulesRuleResult(dict):
     @pulumi.getter
     def cooldown(self) -> _builtins.int:
         """
-        Cooldown time of the scaling rule.
+        (Int) Cooldown time of the scaling rule.
         """
         return pulumi.get(self, "cooldown")
 
@@ -6504,7 +6508,7 @@ class GetScalingRulesRuleResult(dict):
     @pulumi.getter(name="disableScaleIn")
     def disable_scale_in(self) -> _builtins.bool:
         """
-        (Available since v1.250.0) Indicates whether scale-in is disabled. This parameter is available only if you set ScalingRuleType to TargetTrackingScalingRule. Valid values: true, false.
+        (Bool, Available since v1.250.0) Indicates whether scale-in is disabled. This parameter is available only if you set ScalingRuleType to TargetTrackingScalingRule. Valid values: `true`, `false`.
         """
         return pulumi.get(self, "disable_scale_in")
 
@@ -6512,7 +6516,7 @@ class GetScalingRulesRuleResult(dict):
     @pulumi.getter(name="estimatedInstanceWarmup")
     def estimated_instance_warmup(self) -> _builtins.int:
         """
-        (Available since v1.250.0) The warm-up period during which a series of preparation measures are taken on new instances. Auto Scaling does not monitor the metric data of instances that are being warmed up.
+        (Int, Available since v1.250.0) The warm-up period during which a series of preparation measures are taken on new instances. Auto Scaling does not monitor the metric data of instances that are being warmed up.
         """
         return pulumi.get(self, "estimated_instance_warmup")
 
@@ -6528,7 +6532,7 @@ class GetScalingRulesRuleResult(dict):
     @pulumi.getter(name="hybridMonitorNamespace")
     def hybrid_monitor_namespace(self) -> _builtins.str:
         """
-        (Available since v1.250.0) The ID of the Hybrid Cloud Monitoring namespace.
+        (String, Available since v1.250.0) The ID of the Hybrid Cloud Monitoring namespace.
         """
         return pulumi.get(self, "hybrid_monitor_namespace")
 
@@ -6536,7 +6540,7 @@ class GetScalingRulesRuleResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        (Available since v1.250.0) The reference ID of the metric in the metric expression.
+        (String, Available since v1.250.0) The reference ID of the metric in the metric expression.
         """
         return pulumi.get(self, "id")
 
@@ -6544,7 +6548,7 @@ class GetScalingRulesRuleResult(dict):
     @pulumi.getter(name="initialMaxSize")
     def initial_max_size(self) -> _builtins.int:
         """
-        (Available since v1.242.0) The maximum number of ECS instances that can be added to the scaling group.
+        (Int, Available since v1.242.0) The maximum number of ECS instances that can be added to the scaling group.
         """
         return pulumi.get(self, "initial_max_size")
 
@@ -6552,7 +6556,7 @@ class GetScalingRulesRuleResult(dict):
     @pulumi.getter(name="metricName")
     def metric_name(self) -> _builtins.str:
         """
-        (Available since v1.250.0) The name of the Hybrid Cloud Monitoring metric.
+        (String, Available since v1.250.0) The name of the Hybrid Cloud Monitoring metric.
         """
         return pulumi.get(self, "metric_name")
 
@@ -6560,7 +6564,7 @@ class GetScalingRulesRuleResult(dict):
     @pulumi.getter(name="metricType")
     def metric_type(self) -> _builtins.str:
         """
-        (Available since v1.250.0) The type of the event-triggered task that is associated with the scaling rule.
+        (String, Available since v1.250.0) The type of the event-triggered task that is associated with the scaling rule.
         """
         return pulumi.get(self, "metric_type")
 
@@ -6568,7 +6572,7 @@ class GetScalingRulesRuleResult(dict):
     @pulumi.getter(name="minAdjustmentMagnitude")
     def min_adjustment_magnitude(self) -> _builtins.int:
         """
-        Min adjustment magnitude of scaling rule.
+        (Int) Min adjustment magnitude of scaling rule.
         """
         return pulumi.get(self, "min_adjustment_magnitude")
 
@@ -6576,7 +6580,7 @@ class GetScalingRulesRuleResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Name of the scaling rule.
+        (String) Name of the scaling rule.
         """
         return pulumi.get(self, "name")
 
@@ -6584,7 +6588,7 @@ class GetScalingRulesRuleResult(dict):
     @pulumi.getter(name="predictiveScalingMode")
     def predictive_scaling_mode(self) -> _builtins.str:
         """
-        (Available since v1.242.0) The mode of the predictive scaling rule.
+        (String, Available since v1.242.0) The mode of the predictive scaling rule.
         """
         return pulumi.get(self, "predictive_scaling_mode")
 
@@ -6592,7 +6596,7 @@ class GetScalingRulesRuleResult(dict):
     @pulumi.getter(name="predictiveTaskBufferTime")
     def predictive_task_buffer_time(self) -> _builtins.int:
         """
-        (Available since v1.242.0) The amount of buffer time before the prediction task is executed. By default, all prediction tasks that are automatically created by a predictive scaling rule are executed on the hour. You can set a buffer time to execute prediction tasks and prepare resources in advance.
+        (Int, Available since v1.242.0) The amount of buffer time before the prediction task is executed. By default, all prediction tasks that are automatically created by a predictive scaling rule are executed on the hour. You can set a buffer time to execute prediction tasks and prepare resources in advance.
         """
         return pulumi.get(self, "predictive_task_buffer_time")
 
@@ -6600,7 +6604,7 @@ class GetScalingRulesRuleResult(dict):
     @pulumi.getter(name="predictiveValueBehavior")
     def predictive_value_behavior(self) -> _builtins.str:
         """
-        (Available since v1.242.0) The action on the predicted maximum value.
+        (String, Available since v1.242.0) The action on the predicted maximum value.
         """
         return pulumi.get(self, "predictive_value_behavior")
 
@@ -6608,7 +6612,7 @@ class GetScalingRulesRuleResult(dict):
     @pulumi.getter(name="predictiveValueBuffer")
     def predictive_value_buffer(self) -> _builtins.int:
         """
-        (Available since v1.242.0) The ratio based on which the predicted value is increased if you set predictive_value_behavior to PredictiveValueOverrideMaxWithBuffer. If the predicted value that is increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks.
+        (Int, Available since v1.242.0) The ratio based on which the predicted value is increased if you set `predictive_value_behavior` to PredictiveValueOverrideMaxWithBuffer. If the predicted value that is increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks.
         """
         return pulumi.get(self, "predictive_value_buffer")
 
@@ -6616,7 +6620,7 @@ class GetScalingRulesRuleResult(dict):
     @pulumi.getter(name="scaleInEvaluationCount")
     def scale_in_evaluation_count(self) -> _builtins.int:
         """
-        (Available since v1.250.0) After you create a target tracking scaling rule, an event-triggered task is automatically created and associated with the scaling rule. This parameter defines the number of consecutive times the alert condition must be satisfied before the event-triggered task initiates a scale-in operation.
+        (Int, Available since v1.250.0) After you create a target tracking scaling rule, an event-triggered task is automatically created and associated with the scaling rule. This parameter defines the number of consecutive times the alert condition must be satisfied before the event-triggered task initiates a scale-in operation.
         """
         return pulumi.get(self, "scale_in_evaluation_count")
 
@@ -6624,7 +6628,7 @@ class GetScalingRulesRuleResult(dict):
     @pulumi.getter(name="scaleOutEvaluationCount")
     def scale_out_evaluation_count(self) -> _builtins.int:
         """
-        (Available since v1.250.0) After you create a target tracking scaling rule, an event-triggered task is automatically created and associated with the scaling rule. This parameter defines the number of consecutive times the alert condition must be satisfied before the event-triggered task initiates a scale-out operation.
+        (Int, Available since v1.250.0) After you create a target tracking scaling rule, an event-triggered task is automatically created and associated with the scaling rule. This parameter defines the number of consecutive times the alert condition must be satisfied before the event-triggered task initiates a scale-out operation.
         """
         return pulumi.get(self, "scale_out_evaluation_count")
 
@@ -6640,7 +6644,7 @@ class GetScalingRulesRuleResult(dict):
     @pulumi.getter(name="scalingRuleAri")
     def scaling_rule_ari(self) -> _builtins.str:
         """
-        Ari of scaling rule.
+        (String) Ari of scaling rule.
         """
         return pulumi.get(self, "scaling_rule_ari")
 
@@ -6656,7 +6660,7 @@ class GetScalingRulesRuleResult(dict):
     @pulumi.getter(name="targetValue")
     def target_value(self) -> _builtins.float:
         """
-        (Available since v1.242.0) The target value of the metric.
+        (Float, Available since v1.242.0) The target value of the metric.
         """
         return pulumi.get(self, "target_value")
 
@@ -6664,7 +6668,11 @@ class GetScalingRulesRuleResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        Type of scaling rule.
+        The type of the scaling rule. Supported values:
+        - `SimpleScalingRule`: Simple scaling rule.
+        - `TargetTrackingScalingRule`: Target tracking scaling rule.
+        - `StepScalingRule`: Step scaling rule.
+        - `PredictiveScalingRule`: Predictive scaling rule.
         """
         return pulumi.get(self, "type")
 
@@ -6679,10 +6687,10 @@ class GetScalingRulesRuleHybridMetricResult(dict):
                  statistic: _builtins.str):
         """
         :param Sequence['GetScalingRulesRuleHybridMetricDimensionArgs'] dimensions: (Available since v1.250.0) The metric dimensions. You can use this parameter to specify the monitored resources.
-        :param _builtins.str expression: (Available since v1.250.0) The metric expression that consists of multiple Hybrid Cloud Monitoring metrics. It calculates a result used to trigger scaling events. The expression is written in Reverse Polish Notation (RPN) format and includes only the following operators: +, -, *, /.
-        :param _builtins.str id: (Available since v1.250.0) The reference ID of the metric in the metric expression.
-        :param _builtins.str metric_name: (Available since v1.250.0) The name of the Hybrid Cloud Monitoring metric.
-        :param _builtins.str statistic: (Available since v1.250.0) The statistical method of the metric data.
+        :param _builtins.str expression: (String, Available since v1.250.0) The metric expression that consists of multiple Hybrid Cloud Monitoring metrics. It calculates a result used to trigger scaling events. The expression is written in Reverse Polish Notation (RPN) format and includes only the following operators: +, -, *, /.
+        :param _builtins.str id: (String, Available since v1.250.0) The reference ID of the metric in the metric expression.
+        :param _builtins.str metric_name: (String, Available since v1.250.0) The name of the Hybrid Cloud Monitoring metric.
+        :param _builtins.str statistic: (String, Available since v1.250.0) The statistical method of the metric data.
         """
         pulumi.set(__self__, "dimensions", dimensions)
         pulumi.set(__self__, "expression", expression)
@@ -6702,7 +6710,7 @@ class GetScalingRulesRuleHybridMetricResult(dict):
     @pulumi.getter
     def expression(self) -> _builtins.str:
         """
-        (Available since v1.250.0) The metric expression that consists of multiple Hybrid Cloud Monitoring metrics. It calculates a result used to trigger scaling events. The expression is written in Reverse Polish Notation (RPN) format and includes only the following operators: +, -, *, /.
+        (String, Available since v1.250.0) The metric expression that consists of multiple Hybrid Cloud Monitoring metrics. It calculates a result used to trigger scaling events. The expression is written in Reverse Polish Notation (RPN) format and includes only the following operators: +, -, *, /.
         """
         return pulumi.get(self, "expression")
 
@@ -6710,7 +6718,7 @@ class GetScalingRulesRuleHybridMetricResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        (Available since v1.250.0) The reference ID of the metric in the metric expression.
+        (String, Available since v1.250.0) The reference ID of the metric in the metric expression.
         """
         return pulumi.get(self, "id")
 
@@ -6718,7 +6726,7 @@ class GetScalingRulesRuleHybridMetricResult(dict):
     @pulumi.getter(name="metricName")
     def metric_name(self) -> _builtins.str:
         """
-        (Available since v1.250.0) The name of the Hybrid Cloud Monitoring metric.
+        (String, Available since v1.250.0) The name of the Hybrid Cloud Monitoring metric.
         """
         return pulumi.get(self, "metric_name")
 
@@ -6726,7 +6734,7 @@ class GetScalingRulesRuleHybridMetricResult(dict):
     @pulumi.getter
     def statistic(self) -> _builtins.str:
         """
-        (Available since v1.250.0) The statistical method of the metric data.
+        (String, Available since v1.250.0) The statistical method of the metric data.
         """
         return pulumi.get(self, "statistic")
 
@@ -6737,8 +6745,8 @@ class GetScalingRulesRuleHybridMetricDimensionResult(dict):
                  dimension_key: _builtins.str,
                  dimension_value: _builtins.str):
         """
-        :param _builtins.str dimension_key: (Available since v1.250.0) The dimension key of the metric.
-        :param _builtins.str dimension_value: (Available since v1.250.0) The dimension value of the metric.
+        :param _builtins.str dimension_key: (String, Available since v1.250.0) The dimension key of the metric.
+        :param _builtins.str dimension_value: (String, Available since v1.250.0) The dimension value of the metric.
         """
         pulumi.set(__self__, "dimension_key", dimension_key)
         pulumi.set(__self__, "dimension_value", dimension_value)
@@ -6747,7 +6755,7 @@ class GetScalingRulesRuleHybridMetricDimensionResult(dict):
     @pulumi.getter(name="dimensionKey")
     def dimension_key(self) -> _builtins.str:
         """
-        (Available since v1.250.0) The dimension key of the metric.
+        (String, Available since v1.250.0) The dimension key of the metric.
         """
         return pulumi.get(self, "dimension_key")
 
@@ -6755,7 +6763,7 @@ class GetScalingRulesRuleHybridMetricDimensionResult(dict):
     @pulumi.getter(name="dimensionValue")
     def dimension_value(self) -> _builtins.str:
         """
-        (Available since v1.250.0) The dimension value of the metric.
+        (String, Available since v1.250.0) The dimension value of the metric.
         """
         return pulumi.get(self, "dimension_value")
 
@@ -6767,9 +6775,9 @@ class GetScalingRulesRuleStepAdjustmentResult(dict):
                  metric_interval_upper_bound: _builtins.str,
                  scaling_adjustment: _builtins.int):
         """
-        :param _builtins.str metric_interval_lower_bound: (Available since v1.250.0) The lower limit of each step adjustment. Valid values: -9.999999E18 to 9.999999E18.
-        :param _builtins.str metric_interval_upper_bound: (Available since v1.250.0) The upper limit of each step adjustment. Valid values: -9.999999E18 to 9.999999E18.
-        :param _builtins.int scaling_adjustment: (Available since v1.250.0) The number of instances that are scaled in each step adjustment.
+        :param _builtins.str metric_interval_lower_bound: (String, Available since v1.250.0) The lower limit of each step adjustment. Valid values: `-9.999999E18` to `9.999999E18`.
+        :param _builtins.str metric_interval_upper_bound: (String, Available since v1.250.0) The upper limit of each step adjustment. Valid values: `-9.999999E18` to `9.999999E18`.
+        :param _builtins.int scaling_adjustment: (Int, Available since v1.250.0) The number of instances that are scaled in each step adjustment.
         """
         pulumi.set(__self__, "metric_interval_lower_bound", metric_interval_lower_bound)
         pulumi.set(__self__, "metric_interval_upper_bound", metric_interval_upper_bound)
@@ -6779,7 +6787,7 @@ class GetScalingRulesRuleStepAdjustmentResult(dict):
     @pulumi.getter(name="metricIntervalLowerBound")
     def metric_interval_lower_bound(self) -> _builtins.str:
         """
-        (Available since v1.250.0) The lower limit of each step adjustment. Valid values: -9.999999E18 to 9.999999E18.
+        (String, Available since v1.250.0) The lower limit of each step adjustment. Valid values: `-9.999999E18` to `9.999999E18`.
         """
         return pulumi.get(self, "metric_interval_lower_bound")
 
@@ -6787,7 +6795,7 @@ class GetScalingRulesRuleStepAdjustmentResult(dict):
     @pulumi.getter(name="metricIntervalUpperBound")
     def metric_interval_upper_bound(self) -> _builtins.str:
         """
-        (Available since v1.250.0) The upper limit of each step adjustment. Valid values: -9.999999E18 to 9.999999E18.
+        (String, Available since v1.250.0) The upper limit of each step adjustment. Valid values: `-9.999999E18` to `9.999999E18`.
         """
         return pulumi.get(self, "metric_interval_upper_bound")
 
@@ -6795,7 +6803,7 @@ class GetScalingRulesRuleStepAdjustmentResult(dict):
     @pulumi.getter(name="scalingAdjustment")
     def scaling_adjustment(self) -> _builtins.int:
         """
-        (Available since v1.250.0) The number of instances that are scaled in each step adjustment.
+        (Int, Available since v1.250.0) The number of instances that are scaled in each step adjustment.
         """
         return pulumi.get(self, "scaling_adjustment")
 
@@ -6817,19 +6825,19 @@ class GetScheduledTasksTaskResult(dict):
                  scheduled_action: _builtins.str,
                  task_enabled: _builtins.bool):
         """
-        :param _builtins.str description: Description of the scheduled task.
-        :param _builtins.str id: ID of the scheduled task id.
-        :param _builtins.int launch_expiration_time: The time period during which a failed scheduled task is retried.
-        :param _builtins.str launch_time: The time at which the scheduled task is triggered.
-        :param _builtins.int max_value: The maximum number of instances in a scaling group when the scaling method of the scheduled task is to specify the number of instances in a scaling group.
-        :param _builtins.int min_value: The minimum number of instances in a scaling group when the scaling method of the scheduled task is to specify the number of instances in a scaling group.
-        :param _builtins.str name: Name of the scheduled task name.
-        :param _builtins.str recurrence_end_time: Specifies the end time after which the scheduled task is no longer repeated.
-        :param _builtins.str recurrence_type: Specifies the recurrence type of the scheduled task.
-        :param _builtins.str recurrence_value: Specifies how often a scheduled task recurs.
+        :param _builtins.str description: (String) Description of the scheduled task.
+        :param _builtins.str id: (String) ID of the scheduled task id.
+        :param _builtins.int launch_expiration_time: (Int) The time period during which a failed scheduled task is retried.
+        :param _builtins.str launch_time: (String) The time at which the scheduled task is triggered.
+        :param _builtins.int max_value: (Int) The maximum number of instances in a scaling group when the scaling method of the scheduled task is to specify the number of instances in a scaling group.
+        :param _builtins.int min_value: (Int) The minimum number of instances in a scaling group when the scaling method of the scheduled task is to specify the number of instances in a scaling group.
+        :param _builtins.str name: (String) Name of the scheduled task name.
+        :param _builtins.str recurrence_end_time: (String) Specifies the end time after which the scheduled task is no longer repeated.
+        :param _builtins.str recurrence_type: (String) Specifies the recurrence type of the scheduled task.
+        :param _builtins.str recurrence_value: (String) Specifies how often a scheduled task recurs.
         :param _builtins.str scaling_group_id: The id of the scaling group to which the scheduled task belongs.
         :param _builtins.str scheduled_action: The operation to be performed when a scheduled task is triggered.
-        :param _builtins.bool task_enabled: Whether to start the scheduled task.
+        :param _builtins.bool task_enabled: (Bool) Whether to start the scheduled task.
         """
         pulumi.set(__self__, "description", description)
         pulumi.set(__self__, "id", id)
@@ -6849,7 +6857,7 @@ class GetScheduledTasksTaskResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        Description of the scheduled task.
+        (String) Description of the scheduled task.
         """
         return pulumi.get(self, "description")
 
@@ -6857,7 +6865,7 @@ class GetScheduledTasksTaskResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the scheduled task id.
+        (String) ID of the scheduled task id.
         """
         return pulumi.get(self, "id")
 
@@ -6865,7 +6873,7 @@ class GetScheduledTasksTaskResult(dict):
     @pulumi.getter(name="launchExpirationTime")
     def launch_expiration_time(self) -> _builtins.int:
         """
-        The time period during which a failed scheduled task is retried.
+        (Int) The time period during which a failed scheduled task is retried.
         """
         return pulumi.get(self, "launch_expiration_time")
 
@@ -6873,7 +6881,7 @@ class GetScheduledTasksTaskResult(dict):
     @pulumi.getter(name="launchTime")
     def launch_time(self) -> _builtins.str:
         """
-        The time at which the scheduled task is triggered.
+        (String) The time at which the scheduled task is triggered.
         """
         return pulumi.get(self, "launch_time")
 
@@ -6881,7 +6889,7 @@ class GetScheduledTasksTaskResult(dict):
     @pulumi.getter(name="maxValue")
     def max_value(self) -> _builtins.int:
         """
-        The maximum number of instances in a scaling group when the scaling method of the scheduled task is to specify the number of instances in a scaling group.
+        (Int) The maximum number of instances in a scaling group when the scaling method of the scheduled task is to specify the number of instances in a scaling group.
         """
         return pulumi.get(self, "max_value")
 
@@ -6889,7 +6897,7 @@ class GetScheduledTasksTaskResult(dict):
     @pulumi.getter(name="minValue")
     def min_value(self) -> _builtins.int:
         """
-        The minimum number of instances in a scaling group when the scaling method of the scheduled task is to specify the number of instances in a scaling group.
+        (Int) The minimum number of instances in a scaling group when the scaling method of the scheduled task is to specify the number of instances in a scaling group.
         """
         return pulumi.get(self, "min_value")
 
@@ -6897,7 +6905,7 @@ class GetScheduledTasksTaskResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Name of the scheduled task name.
+        (String) Name of the scheduled task name.
         """
         return pulumi.get(self, "name")
 
@@ -6905,7 +6913,7 @@ class GetScheduledTasksTaskResult(dict):
     @pulumi.getter(name="recurrenceEndTime")
     def recurrence_end_time(self) -> _builtins.str:
         """
-        Specifies the end time after which the scheduled task is no longer repeated.
+        (String) Specifies the end time after which the scheduled task is no longer repeated.
         """
         return pulumi.get(self, "recurrence_end_time")
 
@@ -6913,7 +6921,7 @@ class GetScheduledTasksTaskResult(dict):
     @pulumi.getter(name="recurrenceType")
     def recurrence_type(self) -> _builtins.str:
         """
-        Specifies the recurrence type of the scheduled task.
+        (String) Specifies the recurrence type of the scheduled task.
         """
         return pulumi.get(self, "recurrence_type")
 
@@ -6921,7 +6929,7 @@ class GetScheduledTasksTaskResult(dict):
     @pulumi.getter(name="recurrenceValue")
     def recurrence_value(self) -> _builtins.str:
         """
-        Specifies how often a scheduled task recurs.
+        (String) Specifies how often a scheduled task recurs.
         """
         return pulumi.get(self, "recurrence_value")
 
@@ -6945,7 +6953,7 @@ class GetScheduledTasksTaskResult(dict):
     @pulumi.getter(name="taskEnabled")
     def task_enabled(self) -> _builtins.bool:
         """
-        Whether to start the scheduled task.
+        (Bool) Whether to start the scheduled task.
         """
         return pulumi.get(self, "task_enabled")
 

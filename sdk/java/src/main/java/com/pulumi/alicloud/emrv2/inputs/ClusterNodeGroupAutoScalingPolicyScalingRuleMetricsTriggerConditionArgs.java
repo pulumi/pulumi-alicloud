@@ -50,14 +50,14 @@ public final class ClusterNodeGroupAutoScalingPolicyScalingRuleMetricsTriggerCon
     }
 
     /**
-     * The statistics for this scaling rule specific metrics trigger.
+     * The statistics for this scaling rule specific metrics trigger. Valid values: `MAX`, `MIN`, `AVG`.
      * 
      */
     @Import(name="statistics", required=true)
     private Output<String> statistics;
 
     /**
-     * @return The statistics for this scaling rule specific metrics trigger.
+     * @return The statistics for this scaling rule specific metrics trigger. Valid values: `MAX`, `MIN`, `AVG`.
      * 
      */
     public Output<String> statistics() {
@@ -165,7 +165,7 @@ public final class ClusterNodeGroupAutoScalingPolicyScalingRuleMetricsTriggerCon
         }
 
         /**
-         * @param statistics The statistics for this scaling rule specific metrics trigger.
+         * @param statistics The statistics for this scaling rule specific metrics trigger. Valid values: `MAX`, `MIN`, `AVG`.
          * 
          * @return builder
          * 
@@ -176,7 +176,7 @@ public final class ClusterNodeGroupAutoScalingPolicyScalingRuleMetricsTriggerCon
         }
 
         /**
-         * @param statistics The statistics for this scaling rule specific metrics trigger.
+         * @param statistics The statistics for this scaling rule specific metrics trigger. Valid values: `MAX`, `MIN`, `AVG`.
          * 
          * @return builder
          * 

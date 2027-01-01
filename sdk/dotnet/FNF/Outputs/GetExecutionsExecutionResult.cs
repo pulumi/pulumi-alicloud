@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.FNF.Outputs
     public sealed class GetExecutionsExecutionResult
     {
         /// <summary>
-        /// The name of the execution.
+        /// (String) The name of the execution.
         /// </summary>
         public readonly string ExecutionName;
         /// <summary>
@@ -22,27 +22,27 @@ namespace Pulumi.AliCloud.FNF.Outputs
         /// </summary>
         public readonly string FlowName;
         /// <summary>
-        /// The ID of the Execution. The value formats as `&lt;flow_name&gt;:&lt;execution_name&gt;`.
+        /// (String) The ID of the Execution. The value formats as `&lt;flow_name&gt;:&lt;execution_name&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The Input information for this execution.
+        /// (String) The Input information for this execution.
         /// </summary>
         public readonly string Input;
         /// <summary>
-        /// The output of the execution.
+        /// (String) The output of the execution.
         /// </summary>
         public readonly string Output;
         /// <summary>
-        /// The started time of the execution.
+        /// (String) The started time of the execution.
         /// </summary>
         public readonly string StartedTime;
         /// <summary>
-        /// The status of the resource.
+        /// The status of the resource. Valid values: `Running`, `Stopped`, `Succeeded`, `Failed`, `TimedOut`.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The stopped time of the execution.
+        /// (String) The stopped time of the execution.
         /// </summary>
         public readonly string StoppedTime;
 

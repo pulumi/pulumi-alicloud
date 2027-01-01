@@ -88,6 +88,14 @@ import * as utilities from "../utilities";
  * ```
  *
  * 📚 Need more examples? VIEW MORE EXAMPLES
+ *
+ * ## Import
+ *
+ * Edas Application Scale can be imported using the id, e.g.
+ *
+ * ```sh
+ * $ pulumi import alicloud:edas/applicationScale:ApplicationScale example <id>
+ * ```
  */
 export class ApplicationScale extends pulumi.CustomResource {
     /**
@@ -137,7 +145,7 @@ export class ApplicationScale extends pulumi.CustomResource {
      */
     declare public readonly deployGroup: pulumi.Output<string>;
     /**
-     * The ecc information of the resource supplied above. The value is formulated as `<ecc1,ecc2>`.
+     * (String) The ecc information of the resource supplied above. The value is formulated as `<ecc1,ecc2>`.
      */
     declare public /*out*/ readonly eccInfo: pulumi.Output<string>;
     /**
@@ -202,7 +210,7 @@ export interface ApplicationScaleState {
      */
     deployGroup?: pulumi.Input<string | undefined>;
     /**
-     * The ecc information of the resource supplied above. The value is formulated as `<ecc1,ecc2>`.
+     * (String) The ecc information of the resource supplied above. The value is formulated as `<ecc1,ecc2>`.
      */
     eccInfo?: pulumi.Input<string | undefined>;
     /**

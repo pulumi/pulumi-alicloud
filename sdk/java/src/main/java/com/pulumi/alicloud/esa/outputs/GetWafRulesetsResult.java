@@ -24,26 +24,26 @@ public final class GetWafRulesetsResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Waf Ruleset names.
+     * @return (List) A list of Waf Ruleset names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The WAF operation phase.
+     * @return (String) The WAF operation phase.
      * 
      */
     private String phase;
     private @Nullable GetWafRulesetsQueryArgs queryArgs;
     /**
-     * @return A list of Waf Rulesets. Each element contains the following attributes:
+     * @return A list of Waf Rulesets.
      * 
      */
     private List<GetWafRulesetsSet> sets;
     private String siteId;
     private Integer siteVersion;
     /**
-     * @return The status of the rule set.
+     * @return (String) The status of the rule set.
      * 
      */
     private @Nullable String status;
@@ -63,7 +63,7 @@ public final class GetWafRulesetsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Waf Ruleset names.
+     * @return (List) A list of Waf Ruleset names.
      * 
      */
     public List<String> names() {
@@ -73,7 +73,7 @@ public final class GetWafRulesetsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The WAF operation phase.
+     * @return (String) The WAF operation phase.
      * 
      */
     public String phase() {
@@ -83,7 +83,7 @@ public final class GetWafRulesetsResult {
         return Optional.ofNullable(this.queryArgs);
     }
     /**
-     * @return A list of Waf Rulesets. Each element contains the following attributes:
+     * @return A list of Waf Rulesets.
      * 
      */
     public List<GetWafRulesetsSet> sets() {
@@ -96,7 +96,7 @@ public final class GetWafRulesetsResult {
         return this.siteVersion;
     }
     /**
-     * @return The status of the rule set.
+     * @return (String) The status of the rule set.
      * 
      */
     public Optional<String> status() {

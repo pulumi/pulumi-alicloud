@@ -130,7 +130,7 @@ type EcsNetworkInterfacePermission struct {
 	NetworkInterfaceId pulumi.StringOutput `pulumi:"networkInterfaceId"`
 	// The permissions of the Network Interface. Valid values: `InstanceAttach`. `InstanceAttach`: Allows authorized users to mount your ENI to the other ECS instance. The ECS instance must be in the same zone as the ENI.
 	Permission pulumi.StringOutput `pulumi:"permission"`
-	// The Status of the Network Interface Permissions. Valid values: `Pending`, `Granted`, `Revoking`, `Revoked`.
+	// (String) The Status of the Network Interface Permissions. Valid values: `Pending`, `Granted`, `Revoking`, `Revoked`.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -181,7 +181,7 @@ type ecsNetworkInterfacePermissionState struct {
 	NetworkInterfaceId *string `pulumi:"networkInterfaceId"`
 	// The permissions of the Network Interface. Valid values: `InstanceAttach`. `InstanceAttach`: Allows authorized users to mount your ENI to the other ECS instance. The ECS instance must be in the same zone as the ENI.
 	Permission *string `pulumi:"permission"`
-	// The Status of the Network Interface Permissions. Valid values: `Pending`, `Granted`, `Revoking`, `Revoked`.
+	// (String) The Status of the Network Interface Permissions. Valid values: `Pending`, `Granted`, `Revoking`, `Revoked`.
 	Status *string `pulumi:"status"`
 }
 
@@ -194,7 +194,7 @@ type EcsNetworkInterfacePermissionState struct {
 	NetworkInterfaceId pulumi.StringPtrInput
 	// The permissions of the Network Interface. Valid values: `InstanceAttach`. `InstanceAttach`: Allows authorized users to mount your ENI to the other ECS instance. The ECS instance must be in the same zone as the ENI.
 	Permission pulumi.StringPtrInput
-	// The Status of the Network Interface Permissions. Valid values: `Pending`, `Granted`, `Revoking`, `Revoked`.
+	// (String) The Status of the Network Interface Permissions. Valid values: `Pending`, `Granted`, `Revoking`, `Revoked`.
 	Status pulumi.StringPtrInput
 }
 
@@ -338,7 +338,7 @@ func (o EcsNetworkInterfacePermissionOutput) Permission() pulumi.StringOutput {
 	return o.ApplyT(func(v *EcsNetworkInterfacePermission) pulumi.StringOutput { return v.Permission }).(pulumi.StringOutput)
 }
 
-// The Status of the Network Interface Permissions. Valid values: `Pending`, `Granted`, `Revoking`, `Revoked`.
+// (String) The Status of the Network Interface Permissions. Valid values: `Pending`, `Granted`, `Revoking`, `Revoked`.
 func (o EcsNetworkInterfacePermissionOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *EcsNetworkInterfacePermission) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

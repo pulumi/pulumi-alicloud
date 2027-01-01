@@ -107,25 +107,25 @@ namespace Pulumi.AliCloud.Vpn
     public partial class SslVpnClientCert : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The client ca cert.
+        /// (Computed, Sensitive, String) The client ca cert.
         /// </summary>
         [Output("caCert")]
         public Output<string> CaCert { get; private set; } = null!;
 
         /// <summary>
-        /// The client cert.
+        /// (Computed, Sensitive, String) The client cert.
         /// </summary>
         [Output("clientCert")]
         public Output<string> ClientCert { get; private set; } = null!;
 
         /// <summary>
-        /// The vpn client config.
+        /// (Computed, Sensitive, String) The vpn client config.
         /// </summary>
         [Output("clientConfig")]
         public Output<string> ClientConfig { get; private set; } = null!;
 
         /// <summary>
-        /// The client key.
+        /// (Computed, Sensitive, String) The client key.
         /// </summary>
         [Output("clientKey")]
         public Output<string> ClientKey { get; private set; } = null!;
@@ -143,7 +143,7 @@ namespace Pulumi.AliCloud.Vpn
         public Output<string> SslVpnServerId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the client certificate.
+        /// (Computed, String) The status of the client certificate.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -225,7 +225,7 @@ namespace Pulumi.AliCloud.Vpn
         private Input<string>? _caCert;
 
         /// <summary>
-        /// The client ca cert.
+        /// (Computed, Sensitive, String) The client ca cert.
         /// </summary>
         public Input<string>? CaCert
         {
@@ -241,7 +241,7 @@ namespace Pulumi.AliCloud.Vpn
         private Input<string>? _clientCert;
 
         /// <summary>
-        /// The client cert.
+        /// (Computed, Sensitive, String) The client cert.
         /// </summary>
         public Input<string>? ClientCert
         {
@@ -257,7 +257,7 @@ namespace Pulumi.AliCloud.Vpn
         private Input<string>? _clientConfig;
 
         /// <summary>
-        /// The vpn client config.
+        /// (Computed, Sensitive, String) The vpn client config.
         /// </summary>
         public Input<string>? ClientConfig
         {
@@ -273,7 +273,7 @@ namespace Pulumi.AliCloud.Vpn
         private Input<string>? _clientKey;
 
         /// <summary>
-        /// The client key.
+        /// (Computed, Sensitive, String) The client key.
         /// </summary>
         public Input<string>? ClientKey
         {
@@ -298,7 +298,7 @@ namespace Pulumi.AliCloud.Vpn
         public Input<string>? SslVpnServerId { get; set; }
 
         /// <summary>
-        /// The status of the client certificate.
+        /// (Computed, String) The status of the client certificate.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

@@ -59,7 +59,7 @@ export interface GetAggregatorsArgs {
      */
     outputFile?: string;
     /**
-     * The status of the resource. Valid Values:  `0`: creating `1`: normal `2`: deleting.
+     * The status of the resource. Valid values: `Creating`, `Deleting`, `Normal`.
      */
     status?: string;
 }
@@ -69,7 +69,7 @@ export interface GetAggregatorsArgs {
  */
 export interface GetAggregatorsResult {
     /**
-     * A list of config aggregators. Each element contains the following attributes:
+     * A list of config aggregators.
      */
     readonly aggregators: outputs.cfg.GetAggregatorsAggregator[];
     readonly enableDetails?: boolean;
@@ -80,12 +80,12 @@ export interface GetAggregatorsResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of Aggregator names.
+     * (List) A list of Aggregator names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     readonly status?: string;
 }
@@ -142,7 +142,7 @@ export interface GetAggregatorsOutputArgs {
      */
     outputFile?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource. Valid Values:  `0`: creating `1`: normal `2`: deleting.
+     * The status of the resource. Valid values: `Creating`, `Deleting`, `Normal`.
      */
     status?: pulumi.Input<string | undefined>;
 }

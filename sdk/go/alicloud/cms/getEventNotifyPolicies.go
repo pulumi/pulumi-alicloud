@@ -148,16 +148,16 @@ type GetEventNotifyPoliciesResult struct {
 	EnableDetails *bool `pulumi:"enableDetails"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Event Notify Policy IDs.
+	// (List) A list of Event Notify Policy IDs.
 	Ids []string `pulumi:"ids"`
-	// The name of the notification policy.
+	// (String) The name of the notification policy.
 	Name       *string `pulumi:"name"`
 	OrderBy    *string `pulumi:"orderBy"`
 	OrderDesc  *string `pulumi:"orderDesc"`
 	OutputFile *string `pulumi:"outputFile"`
-	// A list of Event Notify Policy Entries. Each element contains the following attributes:
+	// A list of Event Notify Policy Entries.
 	Policies []GetEventNotifyPoliciesPolicy `pulumi:"policies"`
-	// The workspace ID, which is used to isolate notification policy resources for different business workspaces.
+	// (String) The workspace ID, which is used to isolate notification policy resources for different business workspaces.
 	Workspace string `pulumi:"workspace"`
 }
 
@@ -212,12 +212,12 @@ func (o GetEventNotifyPoliciesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEventNotifyPoliciesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Event Notify Policy IDs.
+// (List) A list of Event Notify Policy IDs.
 func (o GetEventNotifyPoliciesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEventNotifyPoliciesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// The name of the notification policy.
+// (String) The name of the notification policy.
 func (o GetEventNotifyPoliciesResultOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEventNotifyPoliciesResult) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
@@ -234,12 +234,12 @@ func (o GetEventNotifyPoliciesResultOutput) OutputFile() pulumi.StringPtrOutput 
 	return o.ApplyT(func(v GetEventNotifyPoliciesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of Event Notify Policy Entries. Each element contains the following attributes:
+// A list of Event Notify Policy Entries.
 func (o GetEventNotifyPoliciesResultOutput) Policies() GetEventNotifyPoliciesPolicyArrayOutput {
 	return o.ApplyT(func(v GetEventNotifyPoliciesResult) []GetEventNotifyPoliciesPolicy { return v.Policies }).(GetEventNotifyPoliciesPolicyArrayOutput)
 }
 
-// The workspace ID, which is used to isolate notification policy resources for different business workspaces.
+// (String) The workspace ID, which is used to isolate notification policy resources for different business workspaces.
 func (o GetEventNotifyPoliciesResultOutput) Workspace() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEventNotifyPoliciesResult) string { return v.Workspace }).(pulumi.StringOutput)
 }

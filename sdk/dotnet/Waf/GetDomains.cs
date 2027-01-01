@@ -106,7 +106,7 @@ namespace Pulumi.AliCloud.Waf
     public sealed class GetDomainsArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Default to false and only output `Id`, `DomainName`. Set it to true can output more details.
+        /// Default to `False` and only output `Id`, `DomainName`. Set it to true can output more details.
         /// </summary>
         [Input("enableDetails")]
         public bool? EnableDetails { get; set; }
@@ -156,7 +156,7 @@ namespace Pulumi.AliCloud.Waf
     public sealed class GetDomainsInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Default to false and only output `Id`, `DomainName`. Set it to true can output more details.
+        /// Default to `False` and only output `Id`, `DomainName`. Set it to true can output more details.
         /// </summary>
         [Input("enableDetails")]
         public Input<bool>? EnableDetails { get; set; }
@@ -208,7 +208,7 @@ namespace Pulumi.AliCloud.Waf
     public sealed class GetDomainsResult
     {
         /// <summary>
-        /// A list of Domains. Each element contains the following attributes:
+        /// A list of Domains.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDomainsDomainResult> Domains;
         public readonly bool? EnableDetails;
@@ -217,18 +217,18 @@ namespace Pulumi.AliCloud.Waf
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of WAF domain self ID, value as `DomainName`.
+        /// (List) A list of WAF domain self ID, value as `DomainName`.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string InstanceId;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of WAF domain names.
+        /// (List) A list of WAF domain names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The ID of the resource group to which the queried domain belongs in Resource Management.
+        /// (String) The ID of the resource group to which the queried domain belongs in Resource Management.
         /// </summary>
         public readonly string? ResourceGroupId;
 

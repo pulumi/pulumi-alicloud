@@ -92,7 +92,7 @@ export interface GetDedicatedHostsArgs {
      */
     resourceGroupId?: string;
     /**
-     * The status of the ECS Dedicated Host. Valid Value: `Available`, `Creating`, `PermanentFailure`, `Released`, `UnderAssessment`.
+     * The status of the ECS Dedicated Host. Valid Value: `Available`, `Creating`, `PermanentFailure`, `Released`, `UnderAssessment`. Valid values: `Available`, `Creating`, `PermanentFailure`, `Released`, `UnderAssessment`.
      */
     status?: string;
     /**
@@ -110,19 +110,19 @@ export interface GetDedicatedHostsArgs {
  */
 export interface GetDedicatedHostsResult {
     /**
-     * ID of the ECS Dedicated Host.
+     * (String) ID of the ECS Dedicated Host.
      */
     readonly dedicatedHostId?: string;
     /**
-     * The name of the dedicated host.
+     * (String) The name of the dedicated host.
      */
     readonly dedicatedHostName?: string;
     /**
-     * The type of the dedicated host.
+     * (String) The type of the dedicated host.
      */
     readonly dedicatedHostType?: string;
     /**
-     * A list of ECS Dedicated Hosts. Each element contains the following attributes:
+     * A list of ECS Dedicated Hosts.
      */
     readonly hosts: outputs.ecs.GetDedicatedHostsHost[];
     /**
@@ -132,28 +132,28 @@ export interface GetDedicatedHostsResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of ECS Dedicated Host names.
+     * (List) A list of ECS Dedicated Host names.
      */
     readonly names: string[];
     /**
-     * (Available since v1.123.1) The operation_locks. contains the following attribute:
+     * (Available since v1.123.1) The `operationLocks`.
      */
     readonly operationLocks?: outputs.ecs.GetDedicatedHostsOperationLock[];
     readonly outputFile?: string;
     /**
-     * The ID of the resource group to which the dedicated host belongs.
+     * (String) The ID of the resource group to which the dedicated host belongs.
      */
     readonly resourceGroupId?: string;
     /**
-     * The service status of the dedicated host.
+     * (String) The service status of the dedicated host.
      */
     readonly status?: string;
     /**
-     * The tags of the dedicated host.
+     * (Map) The tags of the dedicated host.
      */
     readonly tags?: {[key: string]: string};
     /**
-     * The zone id of the dedicated host.
+     * (String) The zone id of the dedicated host.
      */
     readonly zoneId?: string;
 }
@@ -243,7 +243,7 @@ export interface GetDedicatedHostsOutputArgs {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the ECS Dedicated Host. Valid Value: `Available`, `Creating`, `PermanentFailure`, `Released`, `UnderAssessment`.
+     * The status of the ECS Dedicated Host. Valid Value: `Available`, `Creating`, `PermanentFailure`, `Released`, `UnderAssessment`. Valid values: `Available`, `Creating`, `PermanentFailure`, `Released`, `UnderAssessment`.
      */
     status?: pulumi.Input<string | undefined>;
     /**

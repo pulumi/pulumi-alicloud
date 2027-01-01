@@ -29,7 +29,9 @@ public final class ClusterNodeGroup {
      */
     private @Nullable ClusterNodeGroupAckConfig ackConfig;
     /**
-     * @return Additional security Group IDS for Cluster, you can also specify this key for each node group. **NOTE:** From version 1.236.0, `additionalSecurityGroupIds` can be modified.
+     * @return Additional security Group IDS for Cluster, you can also specify this key for each node group.
+     * 
+     * &gt; **NOTE:** From version 1.236.0, `additionalSecurityGroupIds` can be modified.
      * 
      */
     private @Nullable List<String> additionalSecurityGroupIds;
@@ -39,7 +41,9 @@ public final class ClusterNodeGroup {
      */
     private @Nullable ClusterNodeGroupAutoScalingPolicy autoScalingPolicy;
     /**
-     * @return The detail cost optimized configuration of emr cluster. See `costOptimizedConfig` below. **NOTE:** From version 1.236.0, `costOptimizedConfig` can be modified.
+     * @return The detail cost optimized configuration of emr cluster. See `costOptimizedConfig` below.
+     * 
+     * &gt; **NOTE:** From version 1.236.0, `costOptimizedConfig` can be modified.
      * 
      */
     private @Nullable ClusterNodeGroupCostOptimizedConfig costOptimizedConfig;
@@ -49,7 +53,9 @@ public final class ClusterNodeGroup {
      */
     private List<ClusterNodeGroupDataDisk> dataDisks;
     /**
-     * @return Deployment set strategy for this cluster node group. Supported value: NONE, CLUSTER or NODE_GROUP. **NOTE:** From version 1.236.0, `deploymentSetStrategy` can be modified.
+     * @return Deployment set strategy for this cluster node group. Supported value: NONE, CLUSTER or NODE_GROUP. Valid values: `NONE`, `CLUSTER`, `NODE_GROUP`.
+     * 
+     * &gt; **NOTE:** From version 1.236.0, `deploymentSetStrategy` can be modified.
      * 
      */
     private @Nullable String deploymentSetStrategy;
@@ -59,7 +65,9 @@ public final class ClusterNodeGroup {
      */
     private @Nullable Boolean gracefulShutdown;
     /**
-     * @return Host Ecs instance types. **NOTE:** From version 1.236.0, `instanceTypes` can be modified.
+     * @return Host Ecs instance types.
+     * 
+     * &gt; **NOTE:** From version 1.236.0, `instanceTypes` can be modified.
      * 
      */
     private List<String> instanceTypes;
@@ -74,12 +82,12 @@ public final class ClusterNodeGroup {
      */
     private String nodeGroupName;
     /**
-     * @return The node group type of emr cluster, supported value: MASTER, CORE or TASK. Node group type of GATEWAY is available since v1.219.0. Node group type of MASTER-EXTEND is available since v1.243.0.
+     * @return The node group type of emr cluster, supported value: MASTER, CORE or TASK. Node group type of GATEWAY is available since v1.219.0. Node group type of MASTER-EXTEND is available since v1.243.0. Valid values: `MASTER`, `CORE`, `TASK`, `GATEWAY`, `MASTER-EXTEND`.
      * 
      */
     private String nodeGroupType;
     /**
-     * @return Node resize strategy for this cluster node group. Supported value: PRIORITY, COST_OPTIMIZED.
+     * @return Node resize strategy for this cluster node group. Supported value: PRIORITY, COST_OPTIMIZED. Valid values: `PRIORITY`, `COST_OPTIMIZED`.
      * 
      */
     private @Nullable String nodeResizeStrategy;
@@ -119,12 +127,16 @@ public final class ClusterNodeGroup {
      */
     private ClusterNodeGroupSystemDisk systemDisk;
     /**
-     * @return Global vSwitch ids, you can also specify it in node group. **NOTE:** From version 1.236.0, `vswitchIds` can be modified.
+     * @return Global vSwitch ids, you can also specify it in node group.
+     * 
+     * &gt; **NOTE:** From version 1.236.0, `vswitchIds` can be modified.
      * 
      */
     private @Nullable List<String> vswitchIds;
     /**
-     * @return Whether the node has a public IP address enabled. **NOTE:** From version 1.236.0, `withPublicIp` can be modified.
+     * @return Whether the node has a public IP address enabled.
+     * 
+     * &gt; **NOTE:** From version 1.236.0, `withPublicIp` can be modified.
      * 
      */
     private @Nullable Boolean withPublicIp;
@@ -138,7 +150,9 @@ public final class ClusterNodeGroup {
         return Optional.ofNullable(this.ackConfig);
     }
     /**
-     * @return Additional security Group IDS for Cluster, you can also specify this key for each node group. **NOTE:** From version 1.236.0, `additionalSecurityGroupIds` can be modified.
+     * @return Additional security Group IDS for Cluster, you can also specify this key for each node group.
+     * 
+     * &gt; **NOTE:** From version 1.236.0, `additionalSecurityGroupIds` can be modified.
      * 
      */
     public List<String> additionalSecurityGroupIds() {
@@ -152,7 +166,9 @@ public final class ClusterNodeGroup {
         return Optional.ofNullable(this.autoScalingPolicy);
     }
     /**
-     * @return The detail cost optimized configuration of emr cluster. See `costOptimizedConfig` below. **NOTE:** From version 1.236.0, `costOptimizedConfig` can be modified.
+     * @return The detail cost optimized configuration of emr cluster. See `costOptimizedConfig` below.
+     * 
+     * &gt; **NOTE:** From version 1.236.0, `costOptimizedConfig` can be modified.
      * 
      */
     public Optional<ClusterNodeGroupCostOptimizedConfig> costOptimizedConfig() {
@@ -166,7 +182,9 @@ public final class ClusterNodeGroup {
         return this.dataDisks;
     }
     /**
-     * @return Deployment set strategy for this cluster node group. Supported value: NONE, CLUSTER or NODE_GROUP. **NOTE:** From version 1.236.0, `deploymentSetStrategy` can be modified.
+     * @return Deployment set strategy for this cluster node group. Supported value: NONE, CLUSTER or NODE_GROUP. Valid values: `NONE`, `CLUSTER`, `NODE_GROUP`.
+     * 
+     * &gt; **NOTE:** From version 1.236.0, `deploymentSetStrategy` can be modified.
      * 
      */
     public Optional<String> deploymentSetStrategy() {
@@ -180,7 +198,9 @@ public final class ClusterNodeGroup {
         return Optional.ofNullable(this.gracefulShutdown);
     }
     /**
-     * @return Host Ecs instance types. **NOTE:** From version 1.236.0, `instanceTypes` can be modified.
+     * @return Host Ecs instance types.
+     * 
+     * &gt; **NOTE:** From version 1.236.0, `instanceTypes` can be modified.
      * 
      */
     public List<String> instanceTypes() {
@@ -201,14 +221,14 @@ public final class ClusterNodeGroup {
         return this.nodeGroupName;
     }
     /**
-     * @return The node group type of emr cluster, supported value: MASTER, CORE or TASK. Node group type of GATEWAY is available since v1.219.0. Node group type of MASTER-EXTEND is available since v1.243.0.
+     * @return The node group type of emr cluster, supported value: MASTER, CORE or TASK. Node group type of GATEWAY is available since v1.219.0. Node group type of MASTER-EXTEND is available since v1.243.0. Valid values: `MASTER`, `CORE`, `TASK`, `GATEWAY`, `MASTER-EXTEND`.
      * 
      */
     public String nodeGroupType() {
         return this.nodeGroupType;
     }
     /**
-     * @return Node resize strategy for this cluster node group. Supported value: PRIORITY, COST_OPTIMIZED.
+     * @return Node resize strategy for this cluster node group. Supported value: PRIORITY, COST_OPTIMIZED. Valid values: `PRIORITY`, `COST_OPTIMIZED`.
      * 
      */
     public Optional<String> nodeResizeStrategy() {
@@ -264,14 +284,18 @@ public final class ClusterNodeGroup {
         return this.systemDisk;
     }
     /**
-     * @return Global vSwitch ids, you can also specify it in node group. **NOTE:** From version 1.236.0, `vswitchIds` can be modified.
+     * @return Global vSwitch ids, you can also specify it in node group.
+     * 
+     * &gt; **NOTE:** From version 1.236.0, `vswitchIds` can be modified.
      * 
      */
     public List<String> vswitchIds() {
         return this.vswitchIds == null ? List.of() : this.vswitchIds;
     }
     /**
-     * @return Whether the node has a public IP address enabled. **NOTE:** From version 1.236.0, `withPublicIp` can be modified.
+     * @return Whether the node has a public IP address enabled.
+     * 
+     * &gt; **NOTE:** From version 1.236.0, `withPublicIp` can be modified.
      * 
      */
     public Optional<Boolean> withPublicIp() {

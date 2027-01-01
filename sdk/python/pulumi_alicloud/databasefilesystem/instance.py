@@ -41,35 +41,38 @@ class InstanceArgs:
         """
         The set of arguments for constructing a Instance resource.
 
-        :param pulumi.Input[_builtins.str] category: Category of database file system.
+        :param pulumi.Input[_builtins.str] category: Category of database file system. Valid values: `standard`, `enterprise`.
         :param pulumi.Input[_builtins.int] size: Size of database file system, unit GiB.
         :param pulumi.Input[_builtins.str] zone_id: The ID of the zone to which the database file system belongs.
         :param pulumi.Input[_builtins.str] advanced_features: The number of CPU cores and the upper limit of memory used by the database file storage instance.
         :param pulumi.Input[_builtins.bool] delete_snapshot: Whether to delete the original snapshot after creating DBFS using the snapshot.
-        :param pulumi.Input[Sequence[pulumi.Input['InstanceEcsListArgs']]] ecs_lists: The collection of ECS instances mounted to the Database file system. See `ecs_list` below.  **NOTE:** Field 'ecs_list' has been deprecated from provider version 1.156.0 and it will be removed in the future version. Please use the new resource 'alicloud_dbfs_instance_attachment' to attach ECS and DBFS. See `ecs_list` below.
-        :param pulumi.Input[_builtins.bool] enable_raid: Whether to create DBFS in RAID mode. If created in RAID mode, the capacity is at least 66GB.Valid values: true or false. Default value: false.
-        :param pulumi.Input[_builtins.bool] encryption: Whether to encrypt DBFS.Valid values: true or false. Default value: false.
+        :param pulumi.Input[Sequence[pulumi.Input['InstanceEcsListArgs']]] ecs_lists: The collection of ECS instances mounted to the Database file system. See `ecs_list` below.
+               
+               > **NOTE:** Field `ecs_list` has been deprecated from provider version 1.156.0 and it will be removed in the future version. Please use the new resource `databasefilesystem.InstanceAttachment` to attach ECS and DBFS. See `ecs_list` below.
+        :param pulumi.Input[_builtins.bool] enable_raid: Whether to create DBFS in RAID mode. If created in RAID mode, the capacity is at least 66GB.Valid values: `true` or `false`. Default value: `false`.
+        :param pulumi.Input[_builtins.bool] encryption: Whether to encrypt DBFS.Valid values: `true` or `false`. Default value: `false`.
         :param pulumi.Input[_builtins.str] fs_name: Database file system name.
-        :param pulumi.Input[_builtins.str] instance_name: . Field 'instance_name' has been deprecated from provider version 1.212.0. New field 'fs_name' instead.
+        :param pulumi.Input[_builtins.str] instance_name: . Field `instance_name` has been deprecated from provider version 1.212.0. New field `fs_name` instead.
         :param pulumi.Input[_builtins.str] instance_type: Instance type. Value range:
-               - dbfs.small
-               - dbfs.medium
-               - dbfs.large (default)
+               - `dbfs.small`
+               - `dbfs.medium`
+               - `dbfs.large` (default)
         :param pulumi.Input[_builtins.str] kms_key_id: The ID of the KMS key used by DBFS.
         :param pulumi.Input[_builtins.str] performance_level: When you create a DBFS instance, set the performance level of the DBFS instance. Value range:
-               - PL0: single disk maximum random read-write IOPS 10000
-               - PL1: highest random read-write IOPS 50000 per disk (default)
-               - PL2: single disk maximum random read-write IOPS 100000
-               - PL3: single disk maximum random read-write IOPS 1 million.
+               - `PL0`: single disk maximum random read-write IOPS 10000
+               - `PL1`: highest random read-write IOPS 50000 per disk (default)
+               - `PL2`: single disk maximum random read-write IOPS 100000
+               - `PL3`: single disk maximum random read-write IOPS 1 million.
         :param pulumi.Input[_builtins.int] raid_stripe_unit_number: Number of strips. Required when the EnableRaid parameter is true.Value range: Currently, only 8 stripes are supported.
         :param pulumi.Input[_builtins.str] snapshot_id: The ID of the snapshot used to create the DBFS instance.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
                
                The following arguments will be discarded. Please use new fields as soon as possible:
         :param pulumi.Input[_builtins.str] used_scene: The usage scenario of DBFS. Value range:
-               - MySQL 5.7
-               - PostgreSQL
-               - MongoDB.
+               - `MySQL 5.7`
+               - `PostgreSQL`
+               - `MongoDB`.
+               - `DataCube`
         """
         pulumi.set(__self__, "category", category)
         pulumi.set(__self__, "size", size)
@@ -113,7 +116,7 @@ class InstanceArgs:
     @pulumi.getter
     def category(self) -> pulumi.Input[_builtins.str]:
         """
-        Category of database file system.
+        Category of database file system. Valid values: `standard`, `enterprise`.
         """
         return pulumi.get(self, "category")
 
@@ -174,7 +177,9 @@ class InstanceArgs:
     @_utilities.deprecated("""Field 'ecs_list' has been deprecated from provider version 1.156.0 and it will be removed in the future version. Please use the new resource 'alicloud_dbfs_instance_attachment' to attach ECS and DBFS.""")
     def ecs_lists(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['InstanceEcsListArgs']]]]:
         """
-        The collection of ECS instances mounted to the Database file system. See `ecs_list` below.  **NOTE:** Field 'ecs_list' has been deprecated from provider version 1.156.0 and it will be removed in the future version. Please use the new resource 'alicloud_dbfs_instance_attachment' to attach ECS and DBFS. See `ecs_list` below.
+        The collection of ECS instances mounted to the Database file system. See `ecs_list` below.
+
+        > **NOTE:** Field `ecs_list` has been deprecated from provider version 1.156.0 and it will be removed in the future version. Please use the new resource `databasefilesystem.InstanceAttachment` to attach ECS and DBFS. See `ecs_list` below.
         """
         return pulumi.get(self, "ecs_lists")
 
@@ -186,7 +191,7 @@ class InstanceArgs:
     @pulumi.getter(name="enableRaid")
     def enable_raid(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to create DBFS in RAID mode. If created in RAID mode, the capacity is at least 66GB.Valid values: true or false. Default value: false.
+        Whether to create DBFS in RAID mode. If created in RAID mode, the capacity is at least 66GB.Valid values: `true` or `false`. Default value: `false`.
         """
         return pulumi.get(self, "enable_raid")
 
@@ -198,7 +203,7 @@ class InstanceArgs:
     @pulumi.getter
     def encryption(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to encrypt DBFS.Valid values: true or false. Default value: false.
+        Whether to encrypt DBFS.Valid values: `true` or `false`. Default value: `false`.
         """
         return pulumi.get(self, "encryption")
 
@@ -223,7 +228,7 @@ class InstanceArgs:
     @_utilities.deprecated("""Field 'instance_name' has been deprecated since provider version 1.212.0. New field 'fs_name' instead.""")
     def instance_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        . Field 'instance_name' has been deprecated from provider version 1.212.0. New field 'fs_name' instead.
+        . Field `instance_name` has been deprecated from provider version 1.212.0. New field `fs_name` instead.
         """
         return pulumi.get(self, "instance_name")
 
@@ -236,9 +241,9 @@ class InstanceArgs:
     def instance_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Instance type. Value range:
-        - dbfs.small
-        - dbfs.medium
-        - dbfs.large (default)
+        - `dbfs.small`
+        - `dbfs.medium`
+        - `dbfs.large` (default)
         """
         return pulumi.get(self, "instance_type")
 
@@ -263,10 +268,10 @@ class InstanceArgs:
     def performance_level(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         When you create a DBFS instance, set the performance level of the DBFS instance. Value range:
-        - PL0: single disk maximum random read-write IOPS 10000
-        - PL1: highest random read-write IOPS 50000 per disk (default)
-        - PL2: single disk maximum random read-write IOPS 100000
-        - PL3: single disk maximum random read-write IOPS 1 million.
+        - `PL0`: single disk maximum random read-write IOPS 10000
+        - `PL1`: highest random read-write IOPS 50000 per disk (default)
+        - `PL2`: single disk maximum random read-write IOPS 100000
+        - `PL3`: single disk maximum random read-write IOPS 1 million.
         """
         return pulumi.get(self, "performance_level")
 
@@ -317,9 +322,10 @@ class InstanceArgs:
     def used_scene(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The usage scenario of DBFS. Value range:
-        - MySQL 5.7
-        - PostgreSQL
-        - MongoDB.
+        - `MySQL 5.7`
+        - `PostgreSQL`
+        - `MongoDB`.
+        - `DataCube`
         """
         return pulumi.get(self, "used_scene")
 
@@ -354,35 +360,38 @@ class _InstanceState:
         Input properties used for looking up and filtering Instance resources.
 
         :param pulumi.Input[_builtins.str] advanced_features: The number of CPU cores and the upper limit of memory used by the database file storage instance.
-        :param pulumi.Input[_builtins.str] category: Category of database file system.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource.
+        :param pulumi.Input[_builtins.str] category: Category of database file system. Valid values: `standard`, `enterprise`.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource.
         :param pulumi.Input[_builtins.bool] delete_snapshot: Whether to delete the original snapshot after creating DBFS using the snapshot.
-        :param pulumi.Input[Sequence[pulumi.Input['InstanceEcsListArgs']]] ecs_lists: The collection of ECS instances mounted to the Database file system. See `ecs_list` below.  **NOTE:** Field 'ecs_list' has been deprecated from provider version 1.156.0 and it will be removed in the future version. Please use the new resource 'alicloud_dbfs_instance_attachment' to attach ECS and DBFS. See `ecs_list` below.
-        :param pulumi.Input[_builtins.bool] enable_raid: Whether to create DBFS in RAID mode. If created in RAID mode, the capacity is at least 66GB.Valid values: true or false. Default value: false.
-        :param pulumi.Input[_builtins.bool] encryption: Whether to encrypt DBFS.Valid values: true or false. Default value: false.
+        :param pulumi.Input[Sequence[pulumi.Input['InstanceEcsListArgs']]] ecs_lists: The collection of ECS instances mounted to the Database file system. See `ecs_list` below.
+               
+               > **NOTE:** Field `ecs_list` has been deprecated from provider version 1.156.0 and it will be removed in the future version. Please use the new resource `databasefilesystem.InstanceAttachment` to attach ECS and DBFS. See `ecs_list` below.
+        :param pulumi.Input[_builtins.bool] enable_raid: Whether to create DBFS in RAID mode. If created in RAID mode, the capacity is at least 66GB.Valid values: `true` or `false`. Default value: `false`.
+        :param pulumi.Input[_builtins.bool] encryption: Whether to encrypt DBFS.Valid values: `true` or `false`. Default value: `false`.
         :param pulumi.Input[_builtins.str] fs_name: Database file system name.
-        :param pulumi.Input[_builtins.str] instance_name: . Field 'instance_name' has been deprecated from provider version 1.212.0. New field 'fs_name' instead.
+        :param pulumi.Input[_builtins.str] instance_name: . Field `instance_name` has been deprecated from provider version 1.212.0. New field `fs_name` instead.
         :param pulumi.Input[_builtins.str] instance_type: Instance type. Value range:
-               - dbfs.small
-               - dbfs.medium
-               - dbfs.large (default)
+               - `dbfs.small`
+               - `dbfs.medium`
+               - `dbfs.large` (default)
         :param pulumi.Input[_builtins.str] kms_key_id: The ID of the KMS key used by DBFS.
         :param pulumi.Input[_builtins.str] performance_level: When you create a DBFS instance, set the performance level of the DBFS instance. Value range:
-               - PL0: single disk maximum random read-write IOPS 10000
-               - PL1: highest random read-write IOPS 50000 per disk (default)
-               - PL2: single disk maximum random read-write IOPS 100000
-               - PL3: single disk maximum random read-write IOPS 1 million.
+               - `PL0`: single disk maximum random read-write IOPS 10000
+               - `PL1`: highest random read-write IOPS 50000 per disk (default)
+               - `PL2`: single disk maximum random read-write IOPS 100000
+               - `PL3`: single disk maximum random read-write IOPS 1 million.
         :param pulumi.Input[_builtins.int] raid_stripe_unit_number: Number of strips. Required when the EnableRaid parameter is true.Value range: Currently, only 8 stripes are supported.
         :param pulumi.Input[_builtins.int] size: Size of database file system, unit GiB.
         :param pulumi.Input[_builtins.str] snapshot_id: The ID of the snapshot used to create the DBFS instance.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
                
                The following arguments will be discarded. Please use new fields as soon as possible:
         :param pulumi.Input[_builtins.str] used_scene: The usage scenario of DBFS. Value range:
-               - MySQL 5.7
-               - PostgreSQL
-               - MongoDB.
+               - `MySQL 5.7`
+               - `PostgreSQL`
+               - `MongoDB`.
+               - `DataCube`
         :param pulumi.Input[_builtins.str] zone_id: The ID of the zone to which the database file system belongs.
         """
         if advanced_features is not None:
@@ -446,7 +455,7 @@ class _InstanceState:
     @pulumi.getter
     def category(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Category of database file system.
+        Category of database file system. Valid values: `standard`, `enterprise`.
         """
         return pulumi.get(self, "category")
 
@@ -458,7 +467,7 @@ class _InstanceState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -483,7 +492,9 @@ class _InstanceState:
     @_utilities.deprecated("""Field 'ecs_list' has been deprecated from provider version 1.156.0 and it will be removed in the future version. Please use the new resource 'alicloud_dbfs_instance_attachment' to attach ECS and DBFS.""")
     def ecs_lists(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['InstanceEcsListArgs']]]]:
         """
-        The collection of ECS instances mounted to the Database file system. See `ecs_list` below.  **NOTE:** Field 'ecs_list' has been deprecated from provider version 1.156.0 and it will be removed in the future version. Please use the new resource 'alicloud_dbfs_instance_attachment' to attach ECS and DBFS. See `ecs_list` below.
+        The collection of ECS instances mounted to the Database file system. See `ecs_list` below.
+
+        > **NOTE:** Field `ecs_list` has been deprecated from provider version 1.156.0 and it will be removed in the future version. Please use the new resource `databasefilesystem.InstanceAttachment` to attach ECS and DBFS. See `ecs_list` below.
         """
         return pulumi.get(self, "ecs_lists")
 
@@ -495,7 +506,7 @@ class _InstanceState:
     @pulumi.getter(name="enableRaid")
     def enable_raid(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to create DBFS in RAID mode. If created in RAID mode, the capacity is at least 66GB.Valid values: true or false. Default value: false.
+        Whether to create DBFS in RAID mode. If created in RAID mode, the capacity is at least 66GB.Valid values: `true` or `false`. Default value: `false`.
         """
         return pulumi.get(self, "enable_raid")
 
@@ -507,7 +518,7 @@ class _InstanceState:
     @pulumi.getter
     def encryption(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to encrypt DBFS.Valid values: true or false. Default value: false.
+        Whether to encrypt DBFS.Valid values: `true` or `false`. Default value: `false`.
         """
         return pulumi.get(self, "encryption")
 
@@ -532,7 +543,7 @@ class _InstanceState:
     @_utilities.deprecated("""Field 'instance_name' has been deprecated since provider version 1.212.0. New field 'fs_name' instead.""")
     def instance_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        . Field 'instance_name' has been deprecated from provider version 1.212.0. New field 'fs_name' instead.
+        . Field `instance_name` has been deprecated from provider version 1.212.0. New field `fs_name` instead.
         """
         return pulumi.get(self, "instance_name")
 
@@ -545,9 +556,9 @@ class _InstanceState:
     def instance_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Instance type. Value range:
-        - dbfs.small
-        - dbfs.medium
-        - dbfs.large (default)
+        - `dbfs.small`
+        - `dbfs.medium`
+        - `dbfs.large` (default)
         """
         return pulumi.get(self, "instance_type")
 
@@ -572,10 +583,10 @@ class _InstanceState:
     def performance_level(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         When you create a DBFS instance, set the performance level of the DBFS instance. Value range:
-        - PL0: single disk maximum random read-write IOPS 10000
-        - PL1: highest random read-write IOPS 50000 per disk (default)
-        - PL2: single disk maximum random read-write IOPS 100000
-        - PL3: single disk maximum random read-write IOPS 1 million.
+        - `PL0`: single disk maximum random read-write IOPS 10000
+        - `PL1`: highest random read-write IOPS 50000 per disk (default)
+        - `PL2`: single disk maximum random read-write IOPS 100000
+        - `PL3`: single disk maximum random read-write IOPS 1 million.
         """
         return pulumi.get(self, "performance_level")
 
@@ -623,7 +634,7 @@ class _InstanceState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -650,9 +661,10 @@ class _InstanceState:
     def used_scene(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The usage scenario of DBFS. Value range:
-        - MySQL 5.7
-        - PostgreSQL
-        - MongoDB.
+        - `MySQL 5.7`
+        - `PostgreSQL`
+        - `MongoDB`.
+        - `DataCube`
         """
         return pulumi.get(self, "used_scene")
 
@@ -698,7 +710,7 @@ class Instance(pulumi.CustomResource):
                  zone_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        > **NOTE:** This resource has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS](https://help.aliyun.com/en/dbfs/).
+        > **DEPRECATED:** This resource has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS](https://www.alibabacloud.com/help/en/dbfs/).
 
         Provides a DBFS Dbfs Instance resource. An instance of a database file system is equivalent to a file system and can store data of file types.
 
@@ -742,23 +754,25 @@ class Instance(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] advanced_features: The number of CPU cores and the upper limit of memory used by the database file storage instance.
-        :param pulumi.Input[_builtins.str] category: Category of database file system.
+        :param pulumi.Input[_builtins.str] category: Category of database file system. Valid values: `standard`, `enterprise`.
         :param pulumi.Input[_builtins.bool] delete_snapshot: Whether to delete the original snapshot after creating DBFS using the snapshot.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['InstanceEcsListArgs', 'InstanceEcsListArgsDict', 'outputs.InstanceEcsList']]]] ecs_lists: The collection of ECS instances mounted to the Database file system. See `ecs_list` below.  **NOTE:** Field 'ecs_list' has been deprecated from provider version 1.156.0 and it will be removed in the future version. Please use the new resource 'alicloud_dbfs_instance_attachment' to attach ECS and DBFS. See `ecs_list` below.
-        :param pulumi.Input[_builtins.bool] enable_raid: Whether to create DBFS in RAID mode. If created in RAID mode, the capacity is at least 66GB.Valid values: true or false. Default value: false.
-        :param pulumi.Input[_builtins.bool] encryption: Whether to encrypt DBFS.Valid values: true or false. Default value: false.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['InstanceEcsListArgs', 'InstanceEcsListArgsDict', 'outputs.InstanceEcsList']]]] ecs_lists: The collection of ECS instances mounted to the Database file system. See `ecs_list` below.
+               
+               > **NOTE:** Field `ecs_list` has been deprecated from provider version 1.156.0 and it will be removed in the future version. Please use the new resource `databasefilesystem.InstanceAttachment` to attach ECS and DBFS. See `ecs_list` below.
+        :param pulumi.Input[_builtins.bool] enable_raid: Whether to create DBFS in RAID mode. If created in RAID mode, the capacity is at least 66GB.Valid values: `true` or `false`. Default value: `false`.
+        :param pulumi.Input[_builtins.bool] encryption: Whether to encrypt DBFS.Valid values: `true` or `false`. Default value: `false`.
         :param pulumi.Input[_builtins.str] fs_name: Database file system name.
-        :param pulumi.Input[_builtins.str] instance_name: . Field 'instance_name' has been deprecated from provider version 1.212.0. New field 'fs_name' instead.
+        :param pulumi.Input[_builtins.str] instance_name: . Field `instance_name` has been deprecated from provider version 1.212.0. New field `fs_name` instead.
         :param pulumi.Input[_builtins.str] instance_type: Instance type. Value range:
-               - dbfs.small
-               - dbfs.medium
-               - dbfs.large (default)
+               - `dbfs.small`
+               - `dbfs.medium`
+               - `dbfs.large` (default)
         :param pulumi.Input[_builtins.str] kms_key_id: The ID of the KMS key used by DBFS.
         :param pulumi.Input[_builtins.str] performance_level: When you create a DBFS instance, set the performance level of the DBFS instance. Value range:
-               - PL0: single disk maximum random read-write IOPS 10000
-               - PL1: highest random read-write IOPS 50000 per disk (default)
-               - PL2: single disk maximum random read-write IOPS 100000
-               - PL3: single disk maximum random read-write IOPS 1 million.
+               - `PL0`: single disk maximum random read-write IOPS 10000
+               - `PL1`: highest random read-write IOPS 50000 per disk (default)
+               - `PL2`: single disk maximum random read-write IOPS 100000
+               - `PL3`: single disk maximum random read-write IOPS 1 million.
         :param pulumi.Input[_builtins.int] raid_stripe_unit_number: Number of strips. Required when the EnableRaid parameter is true.Value range: Currently, only 8 stripes are supported.
         :param pulumi.Input[_builtins.int] size: Size of database file system, unit GiB.
         :param pulumi.Input[_builtins.str] snapshot_id: The ID of the snapshot used to create the DBFS instance.
@@ -766,9 +780,10 @@ class Instance(pulumi.CustomResource):
                
                The following arguments will be discarded. Please use new fields as soon as possible:
         :param pulumi.Input[_builtins.str] used_scene: The usage scenario of DBFS. Value range:
-               - MySQL 5.7
-               - PostgreSQL
-               - MongoDB.
+               - `MySQL 5.7`
+               - `PostgreSQL`
+               - `MongoDB`.
+               - `DataCube`
         :param pulumi.Input[_builtins.str] zone_id: The ID of the zone to which the database file system belongs.
         """
         ...
@@ -778,7 +793,7 @@ class Instance(pulumi.CustomResource):
                  args: InstanceArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        > **NOTE:** This resource has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS](https://help.aliyun.com/en/dbfs/).
+        > **DEPRECATED:** This resource has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS](https://www.alibabacloud.com/help/en/dbfs/).
 
         Provides a DBFS Dbfs Instance resource. An instance of a database file system is equivalent to a file system and can store data of file types.
 
@@ -922,35 +937,38 @@ class Instance(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] advanced_features: The number of CPU cores and the upper limit of memory used by the database file storage instance.
-        :param pulumi.Input[_builtins.str] category: Category of database file system.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource.
+        :param pulumi.Input[_builtins.str] category: Category of database file system. Valid values: `standard`, `enterprise`.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource.
         :param pulumi.Input[_builtins.bool] delete_snapshot: Whether to delete the original snapshot after creating DBFS using the snapshot.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['InstanceEcsListArgs', 'InstanceEcsListArgsDict', 'outputs.InstanceEcsList']]]] ecs_lists: The collection of ECS instances mounted to the Database file system. See `ecs_list` below.  **NOTE:** Field 'ecs_list' has been deprecated from provider version 1.156.0 and it will be removed in the future version. Please use the new resource 'alicloud_dbfs_instance_attachment' to attach ECS and DBFS. See `ecs_list` below.
-        :param pulumi.Input[_builtins.bool] enable_raid: Whether to create DBFS in RAID mode. If created in RAID mode, the capacity is at least 66GB.Valid values: true or false. Default value: false.
-        :param pulumi.Input[_builtins.bool] encryption: Whether to encrypt DBFS.Valid values: true or false. Default value: false.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['InstanceEcsListArgs', 'InstanceEcsListArgsDict', 'outputs.InstanceEcsList']]]] ecs_lists: The collection of ECS instances mounted to the Database file system. See `ecs_list` below.
+               
+               > **NOTE:** Field `ecs_list` has been deprecated from provider version 1.156.0 and it will be removed in the future version. Please use the new resource `databasefilesystem.InstanceAttachment` to attach ECS and DBFS. See `ecs_list` below.
+        :param pulumi.Input[_builtins.bool] enable_raid: Whether to create DBFS in RAID mode. If created in RAID mode, the capacity is at least 66GB.Valid values: `true` or `false`. Default value: `false`.
+        :param pulumi.Input[_builtins.bool] encryption: Whether to encrypt DBFS.Valid values: `true` or `false`. Default value: `false`.
         :param pulumi.Input[_builtins.str] fs_name: Database file system name.
-        :param pulumi.Input[_builtins.str] instance_name: . Field 'instance_name' has been deprecated from provider version 1.212.0. New field 'fs_name' instead.
+        :param pulumi.Input[_builtins.str] instance_name: . Field `instance_name` has been deprecated from provider version 1.212.0. New field `fs_name` instead.
         :param pulumi.Input[_builtins.str] instance_type: Instance type. Value range:
-               - dbfs.small
-               - dbfs.medium
-               - dbfs.large (default)
+               - `dbfs.small`
+               - `dbfs.medium`
+               - `dbfs.large` (default)
         :param pulumi.Input[_builtins.str] kms_key_id: The ID of the KMS key used by DBFS.
         :param pulumi.Input[_builtins.str] performance_level: When you create a DBFS instance, set the performance level of the DBFS instance. Value range:
-               - PL0: single disk maximum random read-write IOPS 10000
-               - PL1: highest random read-write IOPS 50000 per disk (default)
-               - PL2: single disk maximum random read-write IOPS 100000
-               - PL3: single disk maximum random read-write IOPS 1 million.
+               - `PL0`: single disk maximum random read-write IOPS 10000
+               - `PL1`: highest random read-write IOPS 50000 per disk (default)
+               - `PL2`: single disk maximum random read-write IOPS 100000
+               - `PL3`: single disk maximum random read-write IOPS 1 million.
         :param pulumi.Input[_builtins.int] raid_stripe_unit_number: Number of strips. Required when the EnableRaid parameter is true.Value range: Currently, only 8 stripes are supported.
         :param pulumi.Input[_builtins.int] size: Size of database file system, unit GiB.
         :param pulumi.Input[_builtins.str] snapshot_id: The ID of the snapshot used to create the DBFS instance.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
                
                The following arguments will be discarded. Please use new fields as soon as possible:
         :param pulumi.Input[_builtins.str] used_scene: The usage scenario of DBFS. Value range:
-               - MySQL 5.7
-               - PostgreSQL
-               - MongoDB.
+               - `MySQL 5.7`
+               - `PostgreSQL`
+               - `MongoDB`.
+               - `DataCube`
         :param pulumi.Input[_builtins.str] zone_id: The ID of the zone to which the database file system belongs.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -1034,7 +1052,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter
     def category(self) -> pulumi.Output[_builtins.str]:
         """
-        Category of database file system.
+        Category of database file system. Valid values: `standard`, `enterprise`.
         """
         return pulumi.get(self, "category")
 
@@ -1042,7 +1060,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -1059,7 +1077,9 @@ class Instance(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'ecs_list' has been deprecated from provider version 1.156.0 and it will be removed in the future version. Please use the new resource 'alicloud_dbfs_instance_attachment' to attach ECS and DBFS.""")
     def ecs_lists(self) -> pulumi.Output[Optional[Sequence['outputs.InstanceEcsList']]]:
         """
-        The collection of ECS instances mounted to the Database file system. See `ecs_list` below.  **NOTE:** Field 'ecs_list' has been deprecated from provider version 1.156.0 and it will be removed in the future version. Please use the new resource 'alicloud_dbfs_instance_attachment' to attach ECS and DBFS. See `ecs_list` below.
+        The collection of ECS instances mounted to the Database file system. See `ecs_list` below.
+
+        > **NOTE:** Field `ecs_list` has been deprecated from provider version 1.156.0 and it will be removed in the future version. Please use the new resource `databasefilesystem.InstanceAttachment` to attach ECS and DBFS. See `ecs_list` below.
         """
         return pulumi.get(self, "ecs_lists")
 
@@ -1067,7 +1087,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="enableRaid")
     def enable_raid(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Whether to create DBFS in RAID mode. If created in RAID mode, the capacity is at least 66GB.Valid values: true or false. Default value: false.
+        Whether to create DBFS in RAID mode. If created in RAID mode, the capacity is at least 66GB.Valid values: `true` or `false`. Default value: `false`.
         """
         return pulumi.get(self, "enable_raid")
 
@@ -1075,7 +1095,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter
     def encryption(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Whether to encrypt DBFS.Valid values: true or false. Default value: false.
+        Whether to encrypt DBFS.Valid values: `true` or `false`. Default value: `false`.
         """
         return pulumi.get(self, "encryption")
 
@@ -1092,7 +1112,7 @@ class Instance(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'instance_name' has been deprecated since provider version 1.212.0. New field 'fs_name' instead.""")
     def instance_name(self) -> pulumi.Output[_builtins.str]:
         """
-        . Field 'instance_name' has been deprecated from provider version 1.212.0. New field 'fs_name' instead.
+        . Field `instance_name` has been deprecated from provider version 1.212.0. New field `fs_name` instead.
         """
         return pulumi.get(self, "instance_name")
 
@@ -1101,9 +1121,9 @@ class Instance(pulumi.CustomResource):
     def instance_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         Instance type. Value range:
-        - dbfs.small
-        - dbfs.medium
-        - dbfs.large (default)
+        - `dbfs.small`
+        - `dbfs.medium`
+        - `dbfs.large` (default)
         """
         return pulumi.get(self, "instance_type")
 
@@ -1120,10 +1140,10 @@ class Instance(pulumi.CustomResource):
     def performance_level(self) -> pulumi.Output[_builtins.str]:
         """
         When you create a DBFS instance, set the performance level of the DBFS instance. Value range:
-        - PL0: single disk maximum random read-write IOPS 10000
-        - PL1: highest random read-write IOPS 50000 per disk (default)
-        - PL2: single disk maximum random read-write IOPS 100000
-        - PL3: single disk maximum random read-write IOPS 1 million.
+        - `PL0`: single disk maximum random read-write IOPS 10000
+        - `PL1`: highest random read-write IOPS 50000 per disk (default)
+        - `PL2`: single disk maximum random read-write IOPS 100000
+        - `PL3`: single disk maximum random read-write IOPS 1 million.
         """
         return pulumi.get(self, "performance_level")
 
@@ -1155,7 +1175,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -1174,9 +1194,10 @@ class Instance(pulumi.CustomResource):
     def used_scene(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         The usage scenario of DBFS. Value range:
-        - MySQL 5.7
-        - PostgreSQL
-        - MongoDB.
+        - `MySQL 5.7`
+        - `PostgreSQL`
+        - `MongoDB`.
+        - `DataCube`
         """
         return pulumi.get(self, "used_scene")
 

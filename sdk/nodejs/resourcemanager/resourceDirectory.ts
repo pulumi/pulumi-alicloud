@@ -78,35 +78,39 @@ export class ResourceDirectory extends pulumi.CustomResource {
     }
 
     /**
-     * The time when the resource directory was created
+     * (String) The time when the resource directory was created
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
-     * The ID of the master account
+     * (String) The ID of the master account
      */
     declare public /*out*/ readonly masterAccountId: pulumi.Output<string>;
     /**
-     * The name of the master account
+     * (String) The name of the master account
      */
     declare public /*out*/ readonly masterAccountName: pulumi.Output<string>;
     /**
      * The status of the Member Display Name Synchronization feature. Valid values:
-     * - Enabled
-     * - Disabled
+     * - `Enabled`
+     * - `Disabled`
      */
     declare public readonly memberAccountDisplayNameSyncStatus: pulumi.Output<string>;
     /**
      * The status of the member deletion feature. Valid values:
-     * - Enabled: The feature is enabled. You can call the DeleteAccount operation to delete members of the resource account type.
-     * - Disabled: The feature is disabled. You cannot delete members of the resource account type.
+     * - `Enabled`: The feature is enabled. You can call the DeleteAccount operation to delete members of the resource account type.
+     * - `Disabled`: The feature is disabled. You cannot delete members of the resource account type.
      */
     declare public readonly memberDeletionStatus: pulumi.Output<string>;
     /**
-     * The ID of the root folder
+     * (String) The ID of the root folder
      */
     declare public /*out*/ readonly rootFolderId: pulumi.Output<string>;
     /**
-     * ScpStatus
+     * The control policy status. Supported values:
+     * - `Enabled`: Enabled.
+     * - `PendingEnable`: Enabling.
+     * - `Disabled`: Disabled.
+     * - `PendingDisable`: Disabling.
      */
     declare public readonly status: pulumi.Output<string>;
 
@@ -150,35 +154,39 @@ export class ResourceDirectory extends pulumi.CustomResource {
  */
 export interface ResourceDirectoryState {
     /**
-     * The time when the resource directory was created
+     * (String) The time when the resource directory was created
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the master account
+     * (String) The ID of the master account
      */
     masterAccountId?: pulumi.Input<string | undefined>;
     /**
-     * The name of the master account
+     * (String) The name of the master account
      */
     masterAccountName?: pulumi.Input<string | undefined>;
     /**
      * The status of the Member Display Name Synchronization feature. Valid values:
-     * - Enabled
-     * - Disabled
+     * - `Enabled`
+     * - `Disabled`
      */
     memberAccountDisplayNameSyncStatus?: pulumi.Input<string | undefined>;
     /**
      * The status of the member deletion feature. Valid values:
-     * - Enabled: The feature is enabled. You can call the DeleteAccount operation to delete members of the resource account type.
-     * - Disabled: The feature is disabled. You cannot delete members of the resource account type.
+     * - `Enabled`: The feature is enabled. You can call the DeleteAccount operation to delete members of the resource account type.
+     * - `Disabled`: The feature is disabled. You cannot delete members of the resource account type.
      */
     memberDeletionStatus?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the root folder
+     * (String) The ID of the root folder
      */
     rootFolderId?: pulumi.Input<string | undefined>;
     /**
-     * ScpStatus
+     * The control policy status. Supported values:
+     * - `Enabled`: Enabled.
+     * - `PendingEnable`: Enabling.
+     * - `Disabled`: Disabled.
+     * - `PendingDisable`: Disabling.
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -189,18 +197,22 @@ export interface ResourceDirectoryState {
 export interface ResourceDirectoryArgs {
     /**
      * The status of the Member Display Name Synchronization feature. Valid values:
-     * - Enabled
-     * - Disabled
+     * - `Enabled`
+     * - `Disabled`
      */
     memberAccountDisplayNameSyncStatus?: pulumi.Input<string | undefined>;
     /**
      * The status of the member deletion feature. Valid values:
-     * - Enabled: The feature is enabled. You can call the DeleteAccount operation to delete members of the resource account type.
-     * - Disabled: The feature is disabled. You cannot delete members of the resource account type.
+     * - `Enabled`: The feature is enabled. You can call the DeleteAccount operation to delete members of the resource account type.
+     * - `Disabled`: The feature is disabled. You cannot delete members of the resource account type.
      */
     memberDeletionStatus?: pulumi.Input<string | undefined>;
     /**
-     * ScpStatus
+     * The control policy status. Supported values:
+     * - `Enabled`: Enabled.
+     * - `PendingEnable`: Enabling.
+     * - `Disabled`: Disabled.
+     * - `PendingDisable`: Disabling.
      */
     status?: pulumi.Input<string | undefined>;
 }

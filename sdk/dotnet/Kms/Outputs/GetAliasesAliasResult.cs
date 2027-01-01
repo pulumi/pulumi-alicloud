@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Kms.Outputs
     public sealed class GetAliasesAliasResult
     {
         /// <summary>
-        /// The unique identifier of the alias.
+        /// (String) The unique identifier of the alias.
         /// </summary>
         public readonly string AliasName;
         /// <summary>
-        /// ID of the alias. The value is same as KMS alias_name.
+        /// (String) ID of the alias. The value is same as KMS `AliasName`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// ID of the key.
+        /// (String) ID of the key.
         /// </summary>
         public readonly string KeyId;
 

@@ -47,7 +47,7 @@ class GetCiphertextResult:
     @pulumi.getter(name="ciphertextBlob")
     def ciphertext_blob(self) -> _builtins.str:
         """
-        The ciphertext of the data key encrypted with the primary CMK version.
+        (String) The ciphertext of the data key encrypted with the primary CMK version.
         """
         return pulumi.get(self, "ciphertext_blob")
 
@@ -97,7 +97,7 @@ def get_ciphertext(encryption_context: Optional[Mapping[str, _builtins.str]] = N
 
     > **NOTE:** Available since v1.63.0.
 
-    > **NOTE**: Using this data provider will allow you to conceal secret data within your resource definitions but does not take care of protecting that data in all Terraform logging and state output. Please take care to secure your secret data beyond just the Terraform configuration.
+    > **NOTE:** Using this data provider will allow you to conceal secret data within your resource definitions but does not take care of protecting that data in all Terraform logging and state output. Please take care to secure your secret data beyond just the Terraform configuration.
 
     ## Example Usage
 
@@ -141,7 +141,7 @@ def get_ciphertext_output(encryption_context: pulumi.Input[Optional[Mapping[str,
 
     > **NOTE:** Available since v1.63.0.
 
-    > **NOTE**: Using this data provider will allow you to conceal secret data within your resource definitions but does not take care of protecting that data in all Terraform logging and state output. Please take care to secure your secret data beyond just the Terraform configuration.
+    > **NOTE:** Using this data provider will allow you to conceal secret data within your resource definitions but does not take care of protecting that data in all Terraform logging and state output. Please take care to secure your secret data beyond just the Terraform configuration.
 
     ## Example Usage
 

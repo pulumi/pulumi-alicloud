@@ -18,12 +18,12 @@ import javax.annotation.Nullable;
 public final class GetDomainsResult {
     private @Nullable String backend;
     /**
-     * @return The name of the domain.
+     * @return (String) The name of the domain.
      * 
      */
     private @Nullable String domain;
     /**
-     * @return A list of Domain Entries. Each element contains the following attributes:
+     * @return A list of Domain Entries.
      * 
      */
     private List<GetDomainsDomain> domains;
@@ -44,14 +44,14 @@ public final class GetDomainsResult {
         return Optional.ofNullable(this.backend);
     }
     /**
-     * @return The name of the domain.
+     * @return (String) The name of the domain.
      * 
      */
     public Optional<String> domain() {
         return Optional.ofNullable(this.domain);
     }
     /**
-     * @return A list of Domain Entries. Each element contains the following attributes:
+     * @return A list of Domain Entries.
      * 
      */
     public List<GetDomainsDomain> domains() {

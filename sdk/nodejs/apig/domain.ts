@@ -124,7 +124,7 @@ export class Domain extends pulumi.CustomResource {
      */
     declare public readonly protocol: pulumi.Output<string>;
     /**
-     * Resource group ID (https://help.aliyun.com/document_detail/151181.html).
+     * Resource group ID. See [the resource group documentation](https://help.aliyun.com/document_detail/151181.html).
      */
     declare public readonly resourceGroupId: pulumi.Output<string>;
     /**
@@ -241,7 +241,7 @@ export interface DomainState {
      */
     protocol?: pulumi.Input<string | undefined>;
     /**
-     * Resource group ID (https://help.aliyun.com/document_detail/151181.html).
+     * Resource group ID. See [the resource group documentation](https://help.aliyun.com/document_detail/151181.html).
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
@@ -307,7 +307,7 @@ export interface DomainArgs {
      */
     protocol?: pulumi.Input<string | undefined>;
     /**
-     * Resource group ID (https://help.aliyun.com/document_detail/151181.html).
+     * Resource group ID. See [the resource group documentation](https://help.aliyun.com/document_detail/151181.html).
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**

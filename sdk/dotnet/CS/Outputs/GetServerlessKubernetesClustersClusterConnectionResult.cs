@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.CS.Outputs
     public sealed class GetServerlessKubernetesClustersClusterConnectionResult
     {
         /// <summary>
-        /// API Server Internet endpoint.
+        /// (String) API Server Internet endpoint.
         /// </summary>
         public readonly string ApiServerInternet;
         /// <summary>
-        /// API Server Intranet endpoint.
+        /// (String) API Server Intranet endpoint.
         /// </summary>
         public readonly string ApiServerIntranet;
         /// <summary>
-        /// Master node SSH IP address.
+        /// (String) Master node SSH IP address.
         /// </summary>
         public readonly string MasterPublicIp;
 

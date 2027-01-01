@@ -17,14 +17,14 @@ public final class ConnectionBgpConfigArgs extends com.pulumi.resources.Resource
     public static final ConnectionBgpConfigArgs Empty = new ConnectionBgpConfigArgs();
 
     /**
-     * specifies whether to enable BGP. Valid values: true and false (default).
+     * specifies whether to enable BGP. Valid values: `true` and `false` (default).
      * 
      */
     @Import(name="enable")
     private @Nullable Output<Boolean> enable;
 
     /**
-     * @return specifies whether to enable BGP. Valid values: true and false (default).
+     * @return specifies whether to enable BGP. Valid values: `true` and `false` (default).
      * 
      */
     public Optional<Output<Boolean>> enable() {
@@ -33,7 +33,7 @@ public final class ConnectionBgpConfigArgs extends com.pulumi.resources.Resource
 
     /**
      * the autonomous system number (ASN) on the Alibaba Cloud side.
-     * Valid values: 1 to 4294967295. Default value: 45104. You can enter a value in two segments separated by a period (.).
+     * Valid values: `1` to `4294967295`. Default value: `45104`. You can enter a value in two segments separated by a period (.).
      * Each segment is 16 bits in length. Enter the number in each segment in decimal format.
      * For example, if you enter 123.456, the ASN is 8061384. The ASN is calculated by using the following formula: 123 × 65536 + 456 = 8061384.
      * 
@@ -43,7 +43,7 @@ public final class ConnectionBgpConfigArgs extends com.pulumi.resources.Resource
 
     /**
      * @return the autonomous system number (ASN) on the Alibaba Cloud side.
-     * Valid values: 1 to 4294967295. Default value: 45104. You can enter a value in two segments separated by a period (.).
+     * Valid values: `1` to `4294967295`. Default value: `45104`. You can enter a value in two segments separated by a period (.).
      * Each segment is 16 bits in length. Enter the number in each segment in decimal format.
      * For example, if you enter 123.456, the ASN is 8061384. The ASN is calculated by using the following formula: 123 × 65536 + 456 = 8061384.
      * 
@@ -68,14 +68,14 @@ public final class ConnectionBgpConfigArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * The negotiation status of Tunnel.
+     * (String) The negotiation status of Tunnel.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The negotiation status of Tunnel.
+     * @return (String) The negotiation status of Tunnel.
      * 
      */
     public Optional<Output<String>> status() {
@@ -126,7 +126,7 @@ public final class ConnectionBgpConfigArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param enable specifies whether to enable BGP. Valid values: true and false (default).
+         * @param enable specifies whether to enable BGP. Valid values: `true` and `false` (default).
          * 
          * @return builder
          * 
@@ -137,7 +137,7 @@ public final class ConnectionBgpConfigArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param enable specifies whether to enable BGP. Valid values: true and false (default).
+         * @param enable specifies whether to enable BGP. Valid values: `true` and `false` (default).
          * 
          * @return builder
          * 
@@ -148,7 +148,7 @@ public final class ConnectionBgpConfigArgs extends com.pulumi.resources.Resource
 
         /**
          * @param localAsn the autonomous system number (ASN) on the Alibaba Cloud side.
-         * Valid values: 1 to 4294967295. Default value: 45104. You can enter a value in two segments separated by a period (.).
+         * Valid values: `1` to `4294967295`. Default value: `45104`. You can enter a value in two segments separated by a period (.).
          * Each segment is 16 bits in length. Enter the number in each segment in decimal format.
          * For example, if you enter 123.456, the ASN is 8061384. The ASN is calculated by using the following formula: 123 × 65536 + 456 = 8061384.
          * 
@@ -162,7 +162,7 @@ public final class ConnectionBgpConfigArgs extends com.pulumi.resources.Resource
 
         /**
          * @param localAsn the autonomous system number (ASN) on the Alibaba Cloud side.
-         * Valid values: 1 to 4294967295. Default value: 45104. You can enter a value in two segments separated by a period (.).
+         * Valid values: `1` to `4294967295`. Default value: `45104`. You can enter a value in two segments separated by a period (.).
          * Each segment is 16 bits in length. Enter the number in each segment in decimal format.
          * For example, if you enter 123.456, the ASN is 8061384. The ASN is calculated by using the following formula: 123 × 65536 + 456 = 8061384.
          * 
@@ -195,7 +195,7 @@ public final class ConnectionBgpConfigArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param status The negotiation status of Tunnel.
+         * @param status (String) The negotiation status of Tunnel.
          * 
          * @return builder
          * 
@@ -206,7 +206,7 @@ public final class ConnectionBgpConfigArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param status The negotiation status of Tunnel.
+         * @param status (String) The negotiation status of Tunnel.
          * 
          * @return builder
          * 

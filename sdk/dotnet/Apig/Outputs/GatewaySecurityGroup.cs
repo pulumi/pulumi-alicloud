@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Apig.Outputs
     public sealed class GatewaySecurityGroup
     {
         /// <summary>
-        /// The name of the availability zone for the gateway.
+        /// (String) The name of the availability zone for the gateway.
         /// </summary>
         public readonly string? Name;
         /// <summary>
-        /// The ID of the security group.
+        /// (String) The ID of the security group.
         /// </summary>
         public readonly string? SecurityGroupId;
 

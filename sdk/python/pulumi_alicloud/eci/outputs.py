@@ -79,7 +79,11 @@ class ContainerGroupAcrRegistryInfo(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "instanceId":
+        if key == "arnService":
+            suggest = "arn_service"
+        elif key == "arnUser":
+            suggest = "arn_user"
+        elif key == "instanceId":
             suggest = "instance_id"
         elif key == "instanceName":
             suggest = "instance_name"
@@ -98,16 +102,26 @@ class ContainerGroupAcrRegistryInfo(dict):
         return super().get(key, default)
 
     def __init__(__self__, *,
+                 arn_service: Optional[_builtins.str] = None,
+                 arn_user: Optional[_builtins.str] = None,
                  domains: Optional[Sequence[_builtins.str]] = None,
                  instance_id: Optional[_builtins.str] = None,
                  instance_name: Optional[_builtins.str] = None,
                  region_id: Optional[_builtins.str] = None):
         """
-        :param Sequence[_builtins.str] domains: The domain name of the ACR Enterprise Edition instance. Defaults to all domain names of the corresponding instance. Support specifying individual domain names, multiple separated by half comma.
+        :param _builtins.str arn_service: The ARN of a RAM role in the account that owns the container group. ECI assumes this role to obtain the image pull credential. On its own, it restricts which role ECI uses to pull images from an ACR Personal Edition instance, or from an ACR Enterprise Edition instance through its default domain, in the same account. To pull from an ACR Enterprise Edition instance in another account, set it together with `arn_user`. The role must trust `eci.aliyuncs.com` and be granted `AliyunSTSAssumeRoleAccess`. The value can be built with the provider-defined function `arn_build`, for example `provider::alicloud::arn_build("ram", "", "<account-id>", "role/<role-name>")`.
+        :param _builtins.str arn_user: The ARN of a RAM role in the account that owns the ACR Enterprise Edition instance, used for cross-account image pulling. It must be set together with `arn_service`. The role must trust the role specified by `arn_service` and be granted image pull permissions on the instance, for example `cr:GetAuthorizationToken` and `cr:PullRepository` (the official example grants `AliyunContainerRegistryFullAccess`). When the instance is accessed through a custom domain, `instance_id` is required.
+               
+               > **NOTE:** `arn_service` and `arn_user` are create-time inputs. They are retained in Terraform state after creation, but cannot be retrieved from an existing container group during import. Configuring them after import requires replacement of the container group. Review the plan before applying configuration to an imported group.
+        :param Sequence[_builtins.str] domains: The domain name of the ACR Enterprise Edition instance. Defaults to `all` domain names of the corresponding instance. Support specifying individual domain names, multiple separated by half comma.
         :param _builtins.str instance_id: The ACR enterprise edition example ID.
         :param _builtins.str instance_name: The name of the ACR enterprise edition instance.
         :param _builtins.str region_id: The ACR enterprise edition instance belongs to the region.
         """
+        if arn_service is not None:
+            pulumi.set(__self__, "arn_service", arn_service)
+        if arn_user is not None:
+            pulumi.set(__self__, "arn_user", arn_user)
         if domains is not None:
             pulumi.set(__self__, "domains", domains)
         if instance_id is not None:
@@ -118,10 +132,28 @@ class ContainerGroupAcrRegistryInfo(dict):
             pulumi.set(__self__, "region_id", region_id)
 
     @_builtins.property
+    @pulumi.getter(name="arnService")
+    def arn_service(self) -> Optional[_builtins.str]:
+        """
+        The ARN of a RAM role in the account that owns the container group. ECI assumes this role to obtain the image pull credential. On its own, it restricts which role ECI uses to pull images from an ACR Personal Edition instance, or from an ACR Enterprise Edition instance through its default domain, in the same account. To pull from an ACR Enterprise Edition instance in another account, set it together with `arn_user`. The role must trust `eci.aliyuncs.com` and be granted `AliyunSTSAssumeRoleAccess`. The value can be built with the provider-defined function `arn_build`, for example `provider::alicloud::arn_build("ram", "", "<account-id>", "role/<role-name>")`.
+        """
+        return pulumi.get(self, "arn_service")
+
+    @_builtins.property
+    @pulumi.getter(name="arnUser")
+    def arn_user(self) -> Optional[_builtins.str]:
+        """
+        The ARN of a RAM role in the account that owns the ACR Enterprise Edition instance, used for cross-account image pulling. It must be set together with `arn_service`. The role must trust the role specified by `arn_service` and be granted image pull permissions on the instance, for example `cr:GetAuthorizationToken` and `cr:PullRepository` (the official example grants `AliyunContainerRegistryFullAccess`). When the instance is accessed through a custom domain, `instance_id` is required.
+
+        > **NOTE:** `arn_service` and `arn_user` are create-time inputs. They are retained in Terraform state after creation, but cannot be retrieved from an existing container group during import. Configuring them after import requires replacement of the container group. Review the plan before applying configuration to an imported group.
+        """
+        return pulumi.get(self, "arn_user")
+
+    @_builtins.property
     @pulumi.getter
     def domains(self) -> Optional[Sequence[_builtins.str]]:
         """
-        The domain name of the ACR Enterprise Edition instance. Defaults to all domain names of the corresponding instance. Support specifying individual domain names, multiple separated by half comma.
+        The domain name of the ACR Enterprise Edition instance. Defaults to `all` domain names of the corresponding instance. Support specifying individual domain names, multiple separated by half comma.
         """
         return pulumi.get(self, "domains")
 
@@ -1676,6 +1708,7 @@ class ContainerGroupVolume(dict):
                  type: Optional[_builtins.str] = None):
         """
         :param Sequence['ContainerGroupVolumeConfigFileVolumeConfigFileToPathArgs'] config_file_volume_config_file_to_paths: The paths of the ConfigFile volume. See `config_file_volume_config_file_to_paths` below.
+               
                > **NOTE:** Every volumes mounted must have `name` and `type` attributes.
         :param _builtins.str disk_volume_disk_id: The ID of DiskVolume.
         :param _builtins.str disk_volume_fs_type: The system type of DiskVolume.
@@ -1716,6 +1749,7 @@ class ContainerGroupVolume(dict):
     def config_file_volume_config_file_to_paths(self) -> Optional[Sequence['outputs.ContainerGroupVolumeConfigFileVolumeConfigFileToPath']]:
         """
         The paths of the ConfigFile volume. See `config_file_volume_config_file_to_paths` below.
+
         > **NOTE:** Every volumes mounted must have `name` and `type` attributes.
         """
         return pulumi.get(self, "config_file_volume_config_file_to_paths")
@@ -1911,6 +1945,11 @@ class OpenApiImageCacheImageRegistryCredential(dict):
                  password: Optional[_builtins.str] = None,
                  server: Optional[_builtins.str] = None,
                  user_name: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str password: The password of the Image Registry.
+        :param _builtins.str server: The address of Image Registry without `http://` or `https://`.
+        :param _builtins.str user_name: The user name of Image Registry.
+        """
         if password is not None:
             pulumi.set(__self__, "password", password)
         if server is not None:
@@ -1921,16 +1960,25 @@ class OpenApiImageCacheImageRegistryCredential(dict):
     @_builtins.property
     @pulumi.getter
     def password(self) -> Optional[_builtins.str]:
+        """
+        The password of the Image Registry.
+        """
         return pulumi.get(self, "password")
 
     @_builtins.property
     @pulumi.getter
     def server(self) -> Optional[_builtins.str]:
+        """
+        The address of Image Registry without `http://` or `https://`.
+        """
         return pulumi.get(self, "server")
 
     @_builtins.property
     @pulumi.getter(name="userName")
     def user_name(self) -> Optional[_builtins.str]:
+        """
+        The user name of Image Registry.
+        """
         return pulumi.get(self, "user_name")
 
 
@@ -2011,35 +2059,36 @@ class GetContainerGroupsGroupResult(dict):
                  vswitch_id: _builtins.str,
                  zone_id: _builtins.str):
         """
-        :param _builtins.str container_group_id: The id if ContainerGroup.
+        :param _builtins.str container_group_id: (String) The id if ContainerGroup.
         :param _builtins.str container_group_name: The name of ContainerGroup.
-        :param Sequence['GetContainerGroupsGroupContainerArgs'] containers: A list of containers. Each element contains the following attributes:
-        :param _builtins.float cpu: The amount of CPU resources allocated to the container group.
+        :param Sequence['GetContainerGroupsGroupContainerArgs'] containers: A list of containers.
+        :param _builtins.float cpu: (Float) The amount of CPU resources allocated to the container.
+        :param _builtins.int discount: (Int) The discount of the container group.
         :param Sequence['GetContainerGroupsGroupDnsConfigArgs'] dns_configs: The DNS settings.
         :param Sequence['GetContainerGroupsGroupEciSecurityContextArgs'] eci_security_contexts: The security context of the container group.
-        :param _builtins.str eni_instance_id: The ID of the ENI instance.
+        :param _builtins.str eni_instance_id: (String) The ID of the ENI instance.
         :param Sequence['GetContainerGroupsGroupEventArgs'] events: The events of the container group. Maximum: `50`.
-        :param _builtins.str expired_time: The time when the container group failed to run due to overdue payments. The timestamp follows the UTC and RFC3339 formats.
-        :param _builtins.str failed_time: The time when the container failed to run tasks. The timestamp follows the UTC and RFC3339 formats.
+        :param _builtins.str expired_time: (String) The time when the container group failed to run due to overdue payments. The timestamp follows the UTC and RFC3339 formats.
+        :param _builtins.str failed_time: (String) The time when the container failed to run tasks. The timestamp follows the UTC and RFC3339 formats.
         :param Sequence['GetContainerGroupsGroupHostAliasArgs'] host_aliases: The mapping between host names and IP addresses for a container in the container group.
-        :param _builtins.str id: The ID of the Container Group.
-        :param Sequence['GetContainerGroupsGroupInitContainerArgs'] init_containers: A list of init containers. Each element contains the following attributes:
-        :param _builtins.str instance_type: The type of the ECS instance.
-        :param _builtins.str internet_ip: The public IP address of the container group.
-        :param _builtins.str intranet_ip: The internal IP address of the container group.
-        :param _builtins.str ipv6_address: The IPv6 address.
-        :param _builtins.float memory: The amount of memory resources allocated to the container group.
-        :param _builtins.str ram_role_name: The RAM role that the container group assumes. ECI and ECS share the same RAM role.
+        :param _builtins.str id: (String) The ID of the Container Group.
+        :param Sequence['GetContainerGroupsGroupInitContainerArgs'] init_containers: A list of init containers.
+        :param _builtins.str instance_type: (String) The type of the ECS instance.
+        :param _builtins.str internet_ip: (String) The public IP address of the container group.
+        :param _builtins.str intranet_ip: (String) The internal IP address of the container group.
+        :param _builtins.str ipv6_address: (String) The IPv6 address.
+        :param _builtins.float memory: (Float) The amount of memory resources allocated to the container.
+        :param _builtins.str ram_role_name: (String) The RAM role that the container group assumes. ECI and ECS share the same RAM role.
         :param _builtins.str resource_group_id: The ID of the resource group to which the container group belongs. If you have not specified a resource group for the container group, it is added to the default resource group.
-        :param _builtins.str restart_policy: The restart policy of the container group.
-        :param _builtins.str security_group_id: The ID of the security group.
-        :param _builtins.str status: The status of container.
-        :param _builtins.str succeeded_time: The time when all containers in the container group completed running the specified tasks. The timestamp follows the UTC and RFC 3339 formats. For example, 2018-08-02T15:00:00Z.
-        :param Mapping[str, _builtins.str] tags: The tags attached to the container group. Each tag is a key-value pair. You can attach up to 20 tags to a container group.
+        :param _builtins.str restart_policy: (String) The restart policy of the container group.
+        :param _builtins.str security_group_id: (String) The ID of the security group.
+        :param _builtins.str status: The status list. For more information, see the description of ContainerGroup arrays. Valid values: `Pending`, `Running`, `ScheduleFailed`, `Scheduling`, `Succeeded`.
+        :param _builtins.str succeeded_time: (String) The time when all containers in the container group completed running the specified tasks. The timestamp follows the UTC and RFC 3339 formats. For example, 2018-08-02T15:00:00Z.
+        :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
         :param Sequence['GetContainerGroupsGroupVolumeArgs'] volumes: The information about the mounted volume. You can mount up to 20 volumes.
-        :param _builtins.str vpc_id: The if of vpc.
-        :param _builtins.str vswitch_id: The vswitch id.
-        :param _builtins.str zone_id: The IDs of the zones where the container groups are deployed. If this parameter is not set, the system automatically selects the zones. By default, no value is specified.
+        :param _builtins.str vpc_id: (String) The if of vpc.
+        :param _builtins.str vswitch_id: The ID of the vSwitch. Currently, container groups can only be deployed in VPC networks.
+        :param _builtins.str zone_id: The ID of the zone where you want to deploy the container group. If no value is specified, the system assigns a zone to the container group. By default, no value is specified.
         """
         pulumi.set(__self__, "container_group_id", container_group_id)
         pulumi.set(__self__, "container_group_name", container_group_name)
@@ -2076,7 +2125,7 @@ class GetContainerGroupsGroupResult(dict):
     @pulumi.getter(name="containerGroupId")
     def container_group_id(self) -> _builtins.str:
         """
-        The id if ContainerGroup.
+        (String) The id if ContainerGroup.
         """
         return pulumi.get(self, "container_group_id")
 
@@ -2092,7 +2141,7 @@ class GetContainerGroupsGroupResult(dict):
     @pulumi.getter
     def containers(self) -> Sequence['outputs.GetContainerGroupsGroupContainerResult']:
         """
-        A list of containers. Each element contains the following attributes:
+        A list of containers.
         """
         return pulumi.get(self, "containers")
 
@@ -2100,13 +2149,16 @@ class GetContainerGroupsGroupResult(dict):
     @pulumi.getter
     def cpu(self) -> _builtins.float:
         """
-        The amount of CPU resources allocated to the container group.
+        (Float) The amount of CPU resources allocated to the container.
         """
         return pulumi.get(self, "cpu")
 
     @_builtins.property
     @pulumi.getter
     def discount(self) -> _builtins.int:
+        """
+        (Int) The discount of the container group.
+        """
         return pulumi.get(self, "discount")
 
     @_builtins.property
@@ -2129,7 +2181,7 @@ class GetContainerGroupsGroupResult(dict):
     @pulumi.getter(name="eniInstanceId")
     def eni_instance_id(self) -> _builtins.str:
         """
-        The ID of the ENI instance.
+        (String) The ID of the ENI instance.
         """
         return pulumi.get(self, "eni_instance_id")
 
@@ -2145,7 +2197,7 @@ class GetContainerGroupsGroupResult(dict):
     @pulumi.getter(name="expiredTime")
     def expired_time(self) -> _builtins.str:
         """
-        The time when the container group failed to run due to overdue payments. The timestamp follows the UTC and RFC3339 formats.
+        (String) The time when the container group failed to run due to overdue payments. The timestamp follows the UTC and RFC3339 formats.
         """
         return pulumi.get(self, "expired_time")
 
@@ -2153,7 +2205,7 @@ class GetContainerGroupsGroupResult(dict):
     @pulumi.getter(name="failedTime")
     def failed_time(self) -> _builtins.str:
         """
-        The time when the container failed to run tasks. The timestamp follows the UTC and RFC3339 formats.
+        (String) The time when the container failed to run tasks. The timestamp follows the UTC and RFC3339 formats.
         """
         return pulumi.get(self, "failed_time")
 
@@ -2169,7 +2221,7 @@ class GetContainerGroupsGroupResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Container Group.
+        (String) The ID of the Container Group.
         """
         return pulumi.get(self, "id")
 
@@ -2177,7 +2229,7 @@ class GetContainerGroupsGroupResult(dict):
     @pulumi.getter(name="initContainers")
     def init_containers(self) -> Sequence['outputs.GetContainerGroupsGroupInitContainerResult']:
         """
-        A list of init containers. Each element contains the following attributes:
+        A list of init containers.
         """
         return pulumi.get(self, "init_containers")
 
@@ -2185,7 +2237,7 @@ class GetContainerGroupsGroupResult(dict):
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> _builtins.str:
         """
-        The type of the ECS instance.
+        (String) The type of the ECS instance.
         """
         return pulumi.get(self, "instance_type")
 
@@ -2193,7 +2245,7 @@ class GetContainerGroupsGroupResult(dict):
     @pulumi.getter(name="internetIp")
     def internet_ip(self) -> _builtins.str:
         """
-        The public IP address of the container group.
+        (String) The public IP address of the container group.
         """
         return pulumi.get(self, "internet_ip")
 
@@ -2201,7 +2253,7 @@ class GetContainerGroupsGroupResult(dict):
     @pulumi.getter(name="intranetIp")
     def intranet_ip(self) -> _builtins.str:
         """
-        The internal IP address of the container group.
+        (String) The internal IP address of the container group.
         """
         return pulumi.get(self, "intranet_ip")
 
@@ -2209,7 +2261,7 @@ class GetContainerGroupsGroupResult(dict):
     @pulumi.getter(name="ipv6Address")
     def ipv6_address(self) -> _builtins.str:
         """
-        The IPv6 address.
+        (String) The IPv6 address.
         """
         return pulumi.get(self, "ipv6_address")
 
@@ -2217,7 +2269,7 @@ class GetContainerGroupsGroupResult(dict):
     @pulumi.getter
     def memory(self) -> _builtins.float:
         """
-        The amount of memory resources allocated to the container group.
+        (Float) The amount of memory resources allocated to the container.
         """
         return pulumi.get(self, "memory")
 
@@ -2225,7 +2277,7 @@ class GetContainerGroupsGroupResult(dict):
     @pulumi.getter(name="ramRoleName")
     def ram_role_name(self) -> _builtins.str:
         """
-        The RAM role that the container group assumes. ECI and ECS share the same RAM role.
+        (String) The RAM role that the container group assumes. ECI and ECS share the same RAM role.
         """
         return pulumi.get(self, "ram_role_name")
 
@@ -2241,7 +2293,7 @@ class GetContainerGroupsGroupResult(dict):
     @pulumi.getter(name="restartPolicy")
     def restart_policy(self) -> _builtins.str:
         """
-        The restart policy of the container group.
+        (String) The restart policy of the container group.
         """
         return pulumi.get(self, "restart_policy")
 
@@ -2249,7 +2301,7 @@ class GetContainerGroupsGroupResult(dict):
     @pulumi.getter(name="securityGroupId")
     def security_group_id(self) -> _builtins.str:
         """
-        The ID of the security group.
+        (String) The ID of the security group.
         """
         return pulumi.get(self, "security_group_id")
 
@@ -2257,7 +2309,7 @@ class GetContainerGroupsGroupResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of container.
+        The status list. For more information, see the description of ContainerGroup arrays. Valid values: `Pending`, `Running`, `ScheduleFailed`, `Scheduling`, `Succeeded`.
         """
         return pulumi.get(self, "status")
 
@@ -2265,7 +2317,7 @@ class GetContainerGroupsGroupResult(dict):
     @pulumi.getter(name="succeededTime")
     def succeeded_time(self) -> _builtins.str:
         """
-        The time when all containers in the container group completed running the specified tasks. The timestamp follows the UTC and RFC 3339 formats. For example, 2018-08-02T15:00:00Z.
+        (String) The time when all containers in the container group completed running the specified tasks. The timestamp follows the UTC and RFC 3339 formats. For example, 2018-08-02T15:00:00Z.
         """
         return pulumi.get(self, "succeeded_time")
 
@@ -2273,7 +2325,7 @@ class GetContainerGroupsGroupResult(dict):
     @pulumi.getter
     def tags(self) -> Mapping[str, _builtins.str]:
         """
-        The tags attached to the container group. Each tag is a key-value pair. You can attach up to 20 tags to a container group.
+        A mapping of tags to assign to the resource.
         """
         return pulumi.get(self, "tags")
 
@@ -2289,7 +2341,7 @@ class GetContainerGroupsGroupResult(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        The if of vpc.
+        (String) The if of vpc.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -2297,7 +2349,7 @@ class GetContainerGroupsGroupResult(dict):
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> _builtins.str:
         """
-        The vswitch id.
+        The ID of the vSwitch. Currently, container groups can only be deployed in VPC networks.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -2305,7 +2357,7 @@ class GetContainerGroupsGroupResult(dict):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> _builtins.str:
         """
-        The IDs of the zones where the container groups are deployed. If this parameter is not set, the system automatically selects the zones. By default, no value is specified.
+        The ID of the zone where you want to deploy the container group. If no value is specified, the system assigns a zone to the container group. By default, no value is specified.
         """
         return pulumi.get(self, "zone_id")
 
@@ -2328,20 +2380,20 @@ class GetContainerGroupsGroupContainerResult(dict):
                  volume_mounts: Sequence['outputs.GetContainerGroupsGroupContainerVolumeMountResult'],
                  working_dir: _builtins.str):
         """
-        :param Sequence[_builtins.str] args: The arguments passed to the commands. Maximum: `10`.
-        :param Sequence[_builtins.str] commands: The commands run by the container. You can define a maximum of 20 commands. Minimum length per string: 256 characters.
-        :param _builtins.float cpu: The amount of CPU resources allocated to the container.
+        :param Sequence[_builtins.str] args: (List) The arguments passed to the commands.
+        :param Sequence[_builtins.str] commands: (List) The commands run by the container.
+        :param _builtins.float cpu: (Float) The amount of CPU resources allocated to the container.
         :param Sequence['GetContainerGroupsGroupContainerEnvironmentVarArgs'] environment_vars: The environment variables.
-        :param _builtins.int gpu: The amount of GPU resources allocated to the container.
-        :param _builtins.str image: The image of the container.
-        :param _builtins.str image_pull_policy: The policy for pulling an image.
-        :param _builtins.float memory: The amount of memory resources allocated to the container.
-        :param _builtins.str name: The name of the container.
-        :param Sequence['GetContainerGroupsGroupContainerPortArgs'] ports: The list of exposed ports and protocols. Maximum: 100.
-        :param _builtins.bool ready: Indicates whether the container is ready.
-        :param _builtins.int restart_count: The number of times that the container has restarted.
+        :param _builtins.int gpu: (Int) The amount of GPU resources allocated to the container.
+        :param _builtins.str image: (String) The image of the container.
+        :param _builtins.str image_pull_policy: (String) The policy for pulling an image.
+        :param _builtins.float memory: (Float) The amount of memory resources allocated to the container.
+        :param _builtins.str name: (String) The name of the volume.
+        :param Sequence['GetContainerGroupsGroupContainerPortArgs'] ports: The exposed ports and protocols. Maximum: `100`.
+        :param _builtins.bool ready: (Bool) Indicates whether the container is ready.
+        :param _builtins.int restart_count: (Int) The number of times that the container has restarted.
         :param Sequence['GetContainerGroupsGroupContainerVolumeMountArgs'] volume_mounts: The list of volumes mounted to the container.
-        :param _builtins.str working_dir: The working directory of the container.
+        :param _builtins.str working_dir: (String) The working directory of the container.
         """
         pulumi.set(__self__, "args", args)
         pulumi.set(__self__, "commands", commands)
@@ -2362,7 +2414,7 @@ class GetContainerGroupsGroupContainerResult(dict):
     @pulumi.getter
     def args(self) -> Sequence[_builtins.str]:
         """
-        The arguments passed to the commands. Maximum: `10`.
+        (List) The arguments passed to the commands.
         """
         return pulumi.get(self, "args")
 
@@ -2370,7 +2422,7 @@ class GetContainerGroupsGroupContainerResult(dict):
     @pulumi.getter
     def commands(self) -> Sequence[_builtins.str]:
         """
-        The commands run by the container. You can define a maximum of 20 commands. Minimum length per string: 256 characters.
+        (List) The commands run by the container.
         """
         return pulumi.get(self, "commands")
 
@@ -2378,7 +2430,7 @@ class GetContainerGroupsGroupContainerResult(dict):
     @pulumi.getter
     def cpu(self) -> _builtins.float:
         """
-        The amount of CPU resources allocated to the container.
+        (Float) The amount of CPU resources allocated to the container.
         """
         return pulumi.get(self, "cpu")
 
@@ -2394,7 +2446,7 @@ class GetContainerGroupsGroupContainerResult(dict):
     @pulumi.getter
     def gpu(self) -> _builtins.int:
         """
-        The amount of GPU resources allocated to the container.
+        (Int) The amount of GPU resources allocated to the container.
         """
         return pulumi.get(self, "gpu")
 
@@ -2402,7 +2454,7 @@ class GetContainerGroupsGroupContainerResult(dict):
     @pulumi.getter
     def image(self) -> _builtins.str:
         """
-        The image of the container.
+        (String) The image of the container.
         """
         return pulumi.get(self, "image")
 
@@ -2410,7 +2462,7 @@ class GetContainerGroupsGroupContainerResult(dict):
     @pulumi.getter(name="imagePullPolicy")
     def image_pull_policy(self) -> _builtins.str:
         """
-        The policy for pulling an image.
+        (String) The policy for pulling an image.
         """
         return pulumi.get(self, "image_pull_policy")
 
@@ -2418,7 +2470,7 @@ class GetContainerGroupsGroupContainerResult(dict):
     @pulumi.getter
     def memory(self) -> _builtins.float:
         """
-        The amount of memory resources allocated to the container.
+        (Float) The amount of memory resources allocated to the container.
         """
         return pulumi.get(self, "memory")
 
@@ -2426,7 +2478,7 @@ class GetContainerGroupsGroupContainerResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The name of the container.
+        (String) The name of the volume.
         """
         return pulumi.get(self, "name")
 
@@ -2434,7 +2486,7 @@ class GetContainerGroupsGroupContainerResult(dict):
     @pulumi.getter
     def ports(self) -> Sequence['outputs.GetContainerGroupsGroupContainerPortResult']:
         """
-        The list of exposed ports and protocols. Maximum: 100.
+        The exposed ports and protocols. Maximum: `100`.
         """
         return pulumi.get(self, "ports")
 
@@ -2442,7 +2494,7 @@ class GetContainerGroupsGroupContainerResult(dict):
     @pulumi.getter
     def ready(self) -> _builtins.bool:
         """
-        Indicates whether the container is ready.
+        (Bool) Indicates whether the container is ready.
         """
         return pulumi.get(self, "ready")
 
@@ -2450,7 +2502,7 @@ class GetContainerGroupsGroupContainerResult(dict):
     @pulumi.getter(name="restartCount")
     def restart_count(self) -> _builtins.int:
         """
-        The number of times that the container has restarted.
+        (Int) The number of times that the container has restarted.
         """
         return pulumi.get(self, "restart_count")
 
@@ -2466,7 +2518,7 @@ class GetContainerGroupsGroupContainerResult(dict):
     @pulumi.getter(name="workingDir")
     def working_dir(self) -> _builtins.str:
         """
-        The working directory of the container.
+        (String) The working directory of the container.
         """
         return pulumi.get(self, "working_dir")
 
@@ -2477,8 +2529,8 @@ class GetContainerGroupsGroupContainerEnvironmentVarResult(dict):
                  key: _builtins.str,
                  value: _builtins.str):
         """
-        :param _builtins.str key: The name of the variable.
-        :param _builtins.str value: The value of the variable.
+        :param _builtins.str key: (String) The name of the variable.
+        :param _builtins.str value: (String) The value of the variable.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "value", value)
@@ -2487,7 +2539,7 @@ class GetContainerGroupsGroupContainerEnvironmentVarResult(dict):
     @pulumi.getter
     def key(self) -> _builtins.str:
         """
-        The name of the variable.
+        (String) The name of the variable.
         """
         return pulumi.get(self, "key")
 
@@ -2495,7 +2547,7 @@ class GetContainerGroupsGroupContainerEnvironmentVarResult(dict):
     @pulumi.getter
     def value(self) -> _builtins.str:
         """
-        The value of the variable.
+        (String) The value of the variable.
         """
         return pulumi.get(self, "value")
 
@@ -2506,8 +2558,8 @@ class GetContainerGroupsGroupContainerPortResult(dict):
                  port: _builtins.int,
                  protocol: _builtins.str):
         """
-        :param _builtins.int port: The port number. Valid values: 1 to 65535.
-        :param _builtins.str protocol: Valid values: `TCP` and `UDP`.
+        :param _builtins.int port: (Int) The port number. Valid values: `1` to `65535`.
+        :param _builtins.str protocol: (String) Valid values: `TCP` and `UDP`.
         """
         pulumi.set(__self__, "port", port)
         pulumi.set(__self__, "protocol", protocol)
@@ -2516,7 +2568,7 @@ class GetContainerGroupsGroupContainerPortResult(dict):
     @pulumi.getter
     def port(self) -> _builtins.int:
         """
-        The port number. Valid values: 1 to 65535.
+        (Int) The port number. Valid values: `1` to `65535`.
         """
         return pulumi.get(self, "port")
 
@@ -2524,7 +2576,7 @@ class GetContainerGroupsGroupContainerPortResult(dict):
     @pulumi.getter
     def protocol(self) -> _builtins.str:
         """
-        Valid values: `TCP` and `UDP`.
+        (String) Valid values: `TCP` and `UDP`.
         """
         return pulumi.get(self, "protocol")
 
@@ -2536,9 +2588,9 @@ class GetContainerGroupsGroupContainerVolumeMountResult(dict):
                  name: _builtins.str,
                  read_only: _builtins.bool):
         """
-        :param _builtins.str mount_path: The directory of the mounted volume. Data under this directory will be overwritten by the data in the volume.
-        :param _builtins.str name: The name of the volume. The name is the same as the volume you selected when you purchased the container.
-        :param _builtins.bool read_only: Default value: `false`.
+        :param _builtins.str mount_path: (String) The directory of the mounted volume. Data under this directory will be overwritten by the data in the volume.
+        :param _builtins.str name: (String) The name of the volume.
+        :param _builtins.bool read_only: (Bool) Default value: `false`.
         """
         pulumi.set(__self__, "mount_path", mount_path)
         pulumi.set(__self__, "name", name)
@@ -2548,7 +2600,7 @@ class GetContainerGroupsGroupContainerVolumeMountResult(dict):
     @pulumi.getter(name="mountPath")
     def mount_path(self) -> _builtins.str:
         """
-        The directory of the mounted volume. Data under this directory will be overwritten by the data in the volume.
+        (String) The directory of the mounted volume. Data under this directory will be overwritten by the data in the volume.
         """
         return pulumi.get(self, "mount_path")
 
@@ -2556,7 +2608,7 @@ class GetContainerGroupsGroupContainerVolumeMountResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The name of the volume. The name is the same as the volume you selected when you purchased the container.
+        (String) The name of the volume.
         """
         return pulumi.get(self, "name")
 
@@ -2564,7 +2616,7 @@ class GetContainerGroupsGroupContainerVolumeMountResult(dict):
     @pulumi.getter(name="readOnly")
     def read_only(self) -> _builtins.bool:
         """
-        Default value: `false`.
+        (Bool) Default value: `false`.
         """
         return pulumi.get(self, "read_only")
 
@@ -2576,9 +2628,9 @@ class GetContainerGroupsGroupDnsConfigResult(dict):
                  options: Sequence['outputs.GetContainerGroupsGroupDnsConfigOptionResult'],
                  searches: Sequence[_builtins.str]):
         """
-        :param Sequence[_builtins.str] name_servers: The list of DNS server IP addresses.
+        :param Sequence[_builtins.str] name_servers: (List) The list of DNS server IP addresses.
         :param Sequence['GetContainerGroupsGroupDnsConfigOptionArgs'] options: The list of objects. Each object is a name-value pair. The value is optional.
-        :param Sequence[_builtins.str] searches: The list of DNS lookup domains.
+        :param Sequence[_builtins.str] searches: (List) The list of DNS lookup domains.
         """
         pulumi.set(__self__, "name_servers", name_servers)
         pulumi.set(__self__, "options", options)
@@ -2588,7 +2640,7 @@ class GetContainerGroupsGroupDnsConfigResult(dict):
     @pulumi.getter(name="nameServers")
     def name_servers(self) -> Sequence[_builtins.str]:
         """
-        The list of DNS server IP addresses.
+        (List) The list of DNS server IP addresses.
         """
         return pulumi.get(self, "name_servers")
 
@@ -2604,7 +2656,7 @@ class GetContainerGroupsGroupDnsConfigResult(dict):
     @pulumi.getter
     def searches(self) -> Sequence[_builtins.str]:
         """
-        The list of DNS lookup domains.
+        (List) The list of DNS lookup domains.
         """
         return pulumi.get(self, "searches")
 
@@ -2615,8 +2667,8 @@ class GetContainerGroupsGroupDnsConfigOptionResult(dict):
                  name: _builtins.str,
                  value: _builtins.str):
         """
-        :param _builtins.str name: The name of the object variable.
-        :param _builtins.str value: The value of the object variable.
+        :param _builtins.str name: (String) The name of the volume.
+        :param _builtins.str value: (String) The value of the variable.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "value", value)
@@ -2625,7 +2677,7 @@ class GetContainerGroupsGroupDnsConfigOptionResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The name of the object variable.
+        (String) The name of the volume.
         """
         return pulumi.get(self, "name")
 
@@ -2633,7 +2685,7 @@ class GetContainerGroupsGroupDnsConfigOptionResult(dict):
     @pulumi.getter
     def value(self) -> _builtins.str:
         """
-        The value of the object variable.
+        (String) The value of the variable.
         """
         return pulumi.get(self, "value")
 
@@ -2662,8 +2714,8 @@ class GetContainerGroupsGroupEciSecurityContextSysctlResult(dict):
                  name: _builtins.str,
                  value: _builtins.str):
         """
-        :param _builtins.str name: The name of the variable.
-        :param _builtins.str value: The value of the variable.
+        :param _builtins.str name: (String) The name of the volume.
+        :param _builtins.str value: (String) The value of the variable.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "value", value)
@@ -2672,7 +2724,7 @@ class GetContainerGroupsGroupEciSecurityContextSysctlResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The name of the variable.
+        (String) The name of the volume.
         """
         return pulumi.get(self, "name")
 
@@ -2680,7 +2732,7 @@ class GetContainerGroupsGroupEciSecurityContextSysctlResult(dict):
     @pulumi.getter
     def value(self) -> _builtins.str:
         """
-        The value of the variable.
+        (String) The value of the variable.
         """
         return pulumi.get(self, "value")
 
@@ -2696,13 +2748,13 @@ class GetContainerGroupsGroupEventResult(dict):
                  reason: _builtins.str,
                  type: _builtins.str):
         """
-        :param _builtins.int count: The number of events.
-        :param _builtins.str first_timestamp: The time when the event started.
-        :param _builtins.str last_timestamp: The time when the event ended.
-        :param _builtins.str message: The content of the event.
-        :param _builtins.str name: The name of the object to which the event belongs.
-        :param _builtins.str reason: The name of the event.
-        :param _builtins.str type: The type of the event. Valid values: Normal and Warning.
+        :param _builtins.int count: (Int) The number of events.
+        :param _builtins.str first_timestamp: (String) The time when the event started.
+        :param _builtins.str last_timestamp: (String) The time when the event ended.
+        :param _builtins.str message: (String) The content of the event.
+        :param _builtins.str name: (String) The name of the volume.
+        :param _builtins.str reason: (String) The name of the event.
+        :param _builtins.str type: (String) The type of the volume. Currently, the following types of volumes are supported: EmptyDirVolume, NFSVolume, ConfigFileVolume, and FlexVolume.
         """
         pulumi.set(__self__, "count", count)
         pulumi.set(__self__, "first_timestamp", first_timestamp)
@@ -2716,7 +2768,7 @@ class GetContainerGroupsGroupEventResult(dict):
     @pulumi.getter
     def count(self) -> _builtins.int:
         """
-        The number of events.
+        (Int) The number of events.
         """
         return pulumi.get(self, "count")
 
@@ -2724,7 +2776,7 @@ class GetContainerGroupsGroupEventResult(dict):
     @pulumi.getter(name="firstTimestamp")
     def first_timestamp(self) -> _builtins.str:
         """
-        The time when the event started.
+        (String) The time when the event started.
         """
         return pulumi.get(self, "first_timestamp")
 
@@ -2732,7 +2784,7 @@ class GetContainerGroupsGroupEventResult(dict):
     @pulumi.getter(name="lastTimestamp")
     def last_timestamp(self) -> _builtins.str:
         """
-        The time when the event ended.
+        (String) The time when the event ended.
         """
         return pulumi.get(self, "last_timestamp")
 
@@ -2740,7 +2792,7 @@ class GetContainerGroupsGroupEventResult(dict):
     @pulumi.getter
     def message(self) -> _builtins.str:
         """
-        The content of the event.
+        (String) The content of the event.
         """
         return pulumi.get(self, "message")
 
@@ -2748,7 +2800,7 @@ class GetContainerGroupsGroupEventResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The name of the object to which the event belongs.
+        (String) The name of the volume.
         """
         return pulumi.get(self, "name")
 
@@ -2756,7 +2808,7 @@ class GetContainerGroupsGroupEventResult(dict):
     @pulumi.getter
     def reason(self) -> _builtins.str:
         """
-        The name of the event.
+        (String) The name of the event.
         """
         return pulumi.get(self, "reason")
 
@@ -2764,7 +2816,7 @@ class GetContainerGroupsGroupEventResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The type of the event. Valid values: Normal and Warning.
+        (String) The type of the volume. Currently, the following types of volumes are supported: EmptyDirVolume, NFSVolume, ConfigFileVolume, and FlexVolume.
         """
         return pulumi.get(self, "type")
 
@@ -2775,8 +2827,8 @@ class GetContainerGroupsGroupHostAliasResult(dict):
                  hostnames: Sequence[_builtins.str],
                  ip: _builtins.str):
         """
-        :param Sequence[_builtins.str] hostnames: The name of the host.
-        :param _builtins.str ip: The IP address of the container.
+        :param Sequence[_builtins.str] hostnames: (List) The name of the host.
+        :param _builtins.str ip: (String) The IP address of the container.
         """
         pulumi.set(__self__, "hostnames", hostnames)
         pulumi.set(__self__, "ip", ip)
@@ -2785,7 +2837,7 @@ class GetContainerGroupsGroupHostAliasResult(dict):
     @pulumi.getter
     def hostnames(self) -> Sequence[_builtins.str]:
         """
-        The name of the host.
+        (List) The name of the host.
         """
         return pulumi.get(self, "hostnames")
 
@@ -2793,7 +2845,7 @@ class GetContainerGroupsGroupHostAliasResult(dict):
     @pulumi.getter
     def ip(self) -> _builtins.str:
         """
-        The IP address of the container.
+        (String) The IP address of the container.
         """
         return pulumi.get(self, "ip")
 
@@ -2816,20 +2868,20 @@ class GetContainerGroupsGroupInitContainerResult(dict):
                  volume_mounts: Sequence['outputs.GetContainerGroupsGroupInitContainerVolumeMountResult'],
                  working_dir: _builtins.str):
         """
-        :param Sequence[_builtins.str] args: The arguments passed to the commands.
-        :param Sequence[_builtins.str] commands: The commands run by the container.
-        :param _builtins.float cpu: The amount of CPU resources allocated to the container.
+        :param Sequence[_builtins.str] args: (List) The arguments passed to the commands.
+        :param Sequence[_builtins.str] commands: (List) The commands run by the container.
+        :param _builtins.float cpu: (Float) The amount of CPU resources allocated to the container.
         :param Sequence['GetContainerGroupsGroupInitContainerEnvironmentVarArgs'] environment_vars: The environment variables.
-        :param _builtins.int gpu: The amount of GPU resources allocated to the container.
-        :param _builtins.str image: The image of the container.
-        :param _builtins.str image_pull_policy: The policy for pulling an image.
-        :param _builtins.float memory: The amount of memory resources allocated to the container.
-        :param _builtins.str name: The name of the init container.
+        :param _builtins.int gpu: (Int) The amount of GPU resources allocated to the container.
+        :param _builtins.str image: (String) The image of the container.
+        :param _builtins.str image_pull_policy: (String) The policy for pulling an image.
+        :param _builtins.float memory: (Float) The amount of memory resources allocated to the container.
+        :param _builtins.str name: (String) The name of the volume.
         :param Sequence['GetContainerGroupsGroupInitContainerPortArgs'] ports: The exposed ports and protocols. Maximum: `100`.
-        :param _builtins.bool ready: Indicates whether the container is ready.
-        :param _builtins.int restart_count: The number of times that the container has restarted.
+        :param _builtins.bool ready: (Bool) Indicates whether the container is ready.
+        :param _builtins.int restart_count: (Int) The number of times that the container has restarted.
         :param Sequence['GetContainerGroupsGroupInitContainerVolumeMountArgs'] volume_mounts: The list of volumes mounted to the container.
-        :param _builtins.str working_dir: The working directory of the container.
+        :param _builtins.str working_dir: (String) The working directory of the container.
         """
         pulumi.set(__self__, "args", args)
         pulumi.set(__self__, "commands", commands)
@@ -2850,7 +2902,7 @@ class GetContainerGroupsGroupInitContainerResult(dict):
     @pulumi.getter
     def args(self) -> Sequence[_builtins.str]:
         """
-        The arguments passed to the commands.
+        (List) The arguments passed to the commands.
         """
         return pulumi.get(self, "args")
 
@@ -2858,7 +2910,7 @@ class GetContainerGroupsGroupInitContainerResult(dict):
     @pulumi.getter
     def commands(self) -> Sequence[_builtins.str]:
         """
-        The commands run by the container.
+        (List) The commands run by the container.
         """
         return pulumi.get(self, "commands")
 
@@ -2866,7 +2918,7 @@ class GetContainerGroupsGroupInitContainerResult(dict):
     @pulumi.getter
     def cpu(self) -> _builtins.float:
         """
-        The amount of CPU resources allocated to the container.
+        (Float) The amount of CPU resources allocated to the container.
         """
         return pulumi.get(self, "cpu")
 
@@ -2882,7 +2934,7 @@ class GetContainerGroupsGroupInitContainerResult(dict):
     @pulumi.getter
     def gpu(self) -> _builtins.int:
         """
-        The amount of GPU resources allocated to the container.
+        (Int) The amount of GPU resources allocated to the container.
         """
         return pulumi.get(self, "gpu")
 
@@ -2890,7 +2942,7 @@ class GetContainerGroupsGroupInitContainerResult(dict):
     @pulumi.getter
     def image(self) -> _builtins.str:
         """
-        The image of the container.
+        (String) The image of the container.
         """
         return pulumi.get(self, "image")
 
@@ -2898,7 +2950,7 @@ class GetContainerGroupsGroupInitContainerResult(dict):
     @pulumi.getter(name="imagePullPolicy")
     def image_pull_policy(self) -> _builtins.str:
         """
-        The policy for pulling an image.
+        (String) The policy for pulling an image.
         """
         return pulumi.get(self, "image_pull_policy")
 
@@ -2906,7 +2958,7 @@ class GetContainerGroupsGroupInitContainerResult(dict):
     @pulumi.getter
     def memory(self) -> _builtins.float:
         """
-        The amount of memory resources allocated to the container.
+        (Float) The amount of memory resources allocated to the container.
         """
         return pulumi.get(self, "memory")
 
@@ -2914,7 +2966,7 @@ class GetContainerGroupsGroupInitContainerResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The name of the init container.
+        (String) The name of the volume.
         """
         return pulumi.get(self, "name")
 
@@ -2930,7 +2982,7 @@ class GetContainerGroupsGroupInitContainerResult(dict):
     @pulumi.getter
     def ready(self) -> _builtins.bool:
         """
-        Indicates whether the container is ready.
+        (Bool) Indicates whether the container is ready.
         """
         return pulumi.get(self, "ready")
 
@@ -2938,7 +2990,7 @@ class GetContainerGroupsGroupInitContainerResult(dict):
     @pulumi.getter(name="restartCount")
     def restart_count(self) -> _builtins.int:
         """
-        The number of times that the container has restarted.
+        (Int) The number of times that the container has restarted.
         """
         return pulumi.get(self, "restart_count")
 
@@ -2954,7 +3006,7 @@ class GetContainerGroupsGroupInitContainerResult(dict):
     @pulumi.getter(name="workingDir")
     def working_dir(self) -> _builtins.str:
         """
-        The working directory of the container.
+        (String) The working directory of the container.
         """
         return pulumi.get(self, "working_dir")
 
@@ -2965,8 +3017,8 @@ class GetContainerGroupsGroupInitContainerEnvironmentVarResult(dict):
                  key: _builtins.str,
                  value: _builtins.str):
         """
-        :param _builtins.str key: The name of the variable.
-        :param _builtins.str value: The value of the variable.
+        :param _builtins.str key: (String) The name of the variable.
+        :param _builtins.str value: (String) The value of the variable.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "value", value)
@@ -2975,7 +3027,7 @@ class GetContainerGroupsGroupInitContainerEnvironmentVarResult(dict):
     @pulumi.getter
     def key(self) -> _builtins.str:
         """
-        The name of the variable.
+        (String) The name of the variable.
         """
         return pulumi.get(self, "key")
 
@@ -2983,7 +3035,7 @@ class GetContainerGroupsGroupInitContainerEnvironmentVarResult(dict):
     @pulumi.getter
     def value(self) -> _builtins.str:
         """
-        The value of the variable.
+        (String) The value of the variable.
         """
         return pulumi.get(self, "value")
 
@@ -2994,8 +3046,8 @@ class GetContainerGroupsGroupInitContainerPortResult(dict):
                  port: _builtins.int,
                  protocol: _builtins.str):
         """
-        :param _builtins.int port: The port number. Valid values: 1 to 65535.
-        :param _builtins.str protocol: Valid values: `TCP` and `UDP`.
+        :param _builtins.int port: (Int) The port number. Valid values: `1` to `65535`.
+        :param _builtins.str protocol: (String) Valid values: `TCP` and `UDP`.
         """
         pulumi.set(__self__, "port", port)
         pulumi.set(__self__, "protocol", protocol)
@@ -3004,7 +3056,7 @@ class GetContainerGroupsGroupInitContainerPortResult(dict):
     @pulumi.getter
     def port(self) -> _builtins.int:
         """
-        The port number. Valid values: 1 to 65535.
+        (Int) The port number. Valid values: `1` to `65535`.
         """
         return pulumi.get(self, "port")
 
@@ -3012,7 +3064,7 @@ class GetContainerGroupsGroupInitContainerPortResult(dict):
     @pulumi.getter
     def protocol(self) -> _builtins.str:
         """
-        Valid values: `TCP` and `UDP`.
+        (String) Valid values: `TCP` and `UDP`.
         """
         return pulumi.get(self, "protocol")
 
@@ -3024,9 +3076,9 @@ class GetContainerGroupsGroupInitContainerVolumeMountResult(dict):
                  name: _builtins.str,
                  read_only: _builtins.bool):
         """
-        :param _builtins.str mount_path: The directory of the mounted volume. Data under this directory will be overwritten by the data in the volume.
-        :param _builtins.str name: The name of the volume. The name is the same as the volume you selected when you purchased the container.
-        :param _builtins.bool read_only: Default value: `false`.
+        :param _builtins.str mount_path: (String) The directory of the mounted volume. Data under this directory will be overwritten by the data in the volume.
+        :param _builtins.str name: (String) The name of the volume.
+        :param _builtins.bool read_only: (Bool) Default value: `false`.
         """
         pulumi.set(__self__, "mount_path", mount_path)
         pulumi.set(__self__, "name", name)
@@ -3036,7 +3088,7 @@ class GetContainerGroupsGroupInitContainerVolumeMountResult(dict):
     @pulumi.getter(name="mountPath")
     def mount_path(self) -> _builtins.str:
         """
-        The directory of the mounted volume. Data under this directory will be overwritten by the data in the volume.
+        (String) The directory of the mounted volume. Data under this directory will be overwritten by the data in the volume.
         """
         return pulumi.get(self, "mount_path")
 
@@ -3044,7 +3096,7 @@ class GetContainerGroupsGroupInitContainerVolumeMountResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The name of the volume. The name is the same as the volume you selected when you purchased the container.
+        (String) The name of the volume.
         """
         return pulumi.get(self, "name")
 
@@ -3052,7 +3104,7 @@ class GetContainerGroupsGroupInitContainerVolumeMountResult(dict):
     @pulumi.getter(name="readOnly")
     def read_only(self) -> _builtins.bool:
         """
-        Default value: `false`.
+        (Bool) Default value: `false`.
         """
         return pulumi.get(self, "read_only")
 
@@ -3073,16 +3125,16 @@ class GetContainerGroupsGroupVolumeResult(dict):
                  type: _builtins.str):
         """
         :param Sequence['GetContainerGroupsGroupVolumeConfigFileVolumeConfigFileToPathArgs'] config_file_volume_config_file_to_paths: The list of configuration file paths.
-        :param _builtins.str disk_volume_disk_id: The ID of DiskVolume.
-        :param _builtins.str disk_volume_fs_type: The type of DiskVolume.
-        :param _builtins.str flex_volume_driver: The name of the FlexVolume driver.
-        :param _builtins.str flex_volume_fs_type: The type of the mounted file system. The default value is determined by the script of FlexVolume.
-        :param _builtins.str flex_volume_options: The list of FlexVolume objects.
-        :param _builtins.str name: The name of the volume.
-        :param _builtins.str nfs_volume_path: The path to the NFS volume.
-        :param _builtins.bool nfs_volume_read_only: Default value: `false`.
-        :param _builtins.str nfs_volume_server: The address of the NFS server.
-        :param _builtins.str type: The type of the volume. Currently, the following types of volumes are supported: EmptyDirVolume, NFSVolume, ConfigFileVolume, and FlexVolume.
+        :param _builtins.str disk_volume_disk_id: (String) The ID of DiskVolume.
+        :param _builtins.str disk_volume_fs_type: (String) The type of DiskVolume.
+        :param _builtins.str flex_volume_driver: (String) The name of the FlexVolume driver.
+        :param _builtins.str flex_volume_fs_type: (String) The type of the mounted file system. The default value is determined by the script of FlexVolume.
+        :param _builtins.str flex_volume_options: (String) The list of FlexVolume objects.
+        :param _builtins.str name: (String) The name of the volume.
+        :param _builtins.str nfs_volume_path: (String) The path to the NFS volume.
+        :param _builtins.bool nfs_volume_read_only: (Bool) Default value: `false`.
+        :param _builtins.str nfs_volume_server: (String) The address of the NFS server.
+        :param _builtins.str type: (String) The type of the volume. Currently, the following types of volumes are supported: EmptyDirVolume, NFSVolume, ConfigFileVolume, and FlexVolume.
         """
         pulumi.set(__self__, "config_file_volume_config_file_to_paths", config_file_volume_config_file_to_paths)
         pulumi.set(__self__, "disk_volume_disk_id", disk_volume_disk_id)
@@ -3108,7 +3160,7 @@ class GetContainerGroupsGroupVolumeResult(dict):
     @pulumi.getter(name="diskVolumeDiskId")
     def disk_volume_disk_id(self) -> _builtins.str:
         """
-        The ID of DiskVolume.
+        (String) The ID of DiskVolume.
         """
         return pulumi.get(self, "disk_volume_disk_id")
 
@@ -3116,7 +3168,7 @@ class GetContainerGroupsGroupVolumeResult(dict):
     @pulumi.getter(name="diskVolumeFsType")
     def disk_volume_fs_type(self) -> _builtins.str:
         """
-        The type of DiskVolume.
+        (String) The type of DiskVolume.
         """
         return pulumi.get(self, "disk_volume_fs_type")
 
@@ -3124,7 +3176,7 @@ class GetContainerGroupsGroupVolumeResult(dict):
     @pulumi.getter(name="flexVolumeDriver")
     def flex_volume_driver(self) -> _builtins.str:
         """
-        The name of the FlexVolume driver.
+        (String) The name of the FlexVolume driver.
         """
         return pulumi.get(self, "flex_volume_driver")
 
@@ -3132,7 +3184,7 @@ class GetContainerGroupsGroupVolumeResult(dict):
     @pulumi.getter(name="flexVolumeFsType")
     def flex_volume_fs_type(self) -> _builtins.str:
         """
-        The type of the mounted file system. The default value is determined by the script of FlexVolume.
+        (String) The type of the mounted file system. The default value is determined by the script of FlexVolume.
         """
         return pulumi.get(self, "flex_volume_fs_type")
 
@@ -3140,7 +3192,7 @@ class GetContainerGroupsGroupVolumeResult(dict):
     @pulumi.getter(name="flexVolumeOptions")
     def flex_volume_options(self) -> _builtins.str:
         """
-        The list of FlexVolume objects.
+        (String) The list of FlexVolume objects.
         """
         return pulumi.get(self, "flex_volume_options")
 
@@ -3148,7 +3200,7 @@ class GetContainerGroupsGroupVolumeResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The name of the volume.
+        (String) The name of the volume.
         """
         return pulumi.get(self, "name")
 
@@ -3156,7 +3208,7 @@ class GetContainerGroupsGroupVolumeResult(dict):
     @pulumi.getter(name="nfsVolumePath")
     def nfs_volume_path(self) -> _builtins.str:
         """
-        The path to the NFS volume.
+        (String) The path to the NFS volume.
         """
         return pulumi.get(self, "nfs_volume_path")
 
@@ -3164,7 +3216,7 @@ class GetContainerGroupsGroupVolumeResult(dict):
     @pulumi.getter(name="nfsVolumeReadOnly")
     def nfs_volume_read_only(self) -> _builtins.bool:
         """
-        Default value: `false`.
+        (Bool) Default value: `false`.
         """
         return pulumi.get(self, "nfs_volume_read_only")
 
@@ -3172,7 +3224,7 @@ class GetContainerGroupsGroupVolumeResult(dict):
     @pulumi.getter(name="nfsVolumeServer")
     def nfs_volume_server(self) -> _builtins.str:
         """
-        The address of the NFS server.
+        (String) The address of the NFS server.
         """
         return pulumi.get(self, "nfs_volume_server")
 
@@ -3180,7 +3232,7 @@ class GetContainerGroupsGroupVolumeResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The type of the volume. Currently, the following types of volumes are supported: EmptyDirVolume, NFSVolume, ConfigFileVolume, and FlexVolume.
+        (String) The type of the volume. Currently, the following types of volumes are supported: EmptyDirVolume, NFSVolume, ConfigFileVolume, and FlexVolume.
         """
         return pulumi.get(self, "type")
 
@@ -3191,8 +3243,8 @@ class GetContainerGroupsGroupVolumeConfigFileVolumeConfigFileToPathResult(dict):
                  content: _builtins.str,
                  path: _builtins.str):
         """
-        :param _builtins.str content: The content of the configuration file. Maximum size: 32 KB.
-        :param _builtins.str path: The relative file path.
+        :param _builtins.str content: (String) The content of the configuration file. Maximum size: 32 KB.
+        :param _builtins.str path: (String) The relative file path.
         """
         pulumi.set(__self__, "content", content)
         pulumi.set(__self__, "path", path)
@@ -3201,7 +3253,7 @@ class GetContainerGroupsGroupVolumeConfigFileVolumeConfigFileToPathResult(dict):
     @pulumi.getter
     def content(self) -> _builtins.str:
         """
-        The content of the configuration file. Maximum size: 32 KB.
+        (String) The content of the configuration file. Maximum size: 32 KB.
         """
         return pulumi.get(self, "content")
 
@@ -3209,7 +3261,7 @@ class GetContainerGroupsGroupVolumeConfigFileVolumeConfigFileToPathResult(dict):
     @pulumi.getter
     def path(self) -> _builtins.str:
         """
-        The relative file path.
+        (String) The relative file path.
         """
         return pulumi.get(self, "path")
 
@@ -3228,16 +3280,16 @@ class GetImageCachesCacheResult(dict):
                  snapshot_id: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str container_group_id: The id of container group.
+        :param _builtins.str container_group_id: (String) The id of container group.
         :param Sequence['GetImageCachesCacheEventArgs'] events: Image cache pulls image event information.
-        :param _builtins.str expire_date_time: The time of expired.
-        :param _builtins.str id: The ID of the ECI Image Cache.
-        :param _builtins.str image_cache_id: The id of the ECI Image Cache.
+        :param _builtins.str expire_date_time: (String) The time of expired.
+        :param _builtins.str id: (String) The ID of the ECI Image Cache.
+        :param _builtins.str image_cache_id: (String) The id of the ECI Image Cache.
         :param _builtins.str image_cache_name: The name of ECI Image Cache.
-        :param Sequence[_builtins.str] images: The list of cached images.
-        :param _builtins.str progress: The progress of ECI Image Cache.
+        :param Sequence[_builtins.str] images: (List) The list of cached images.
+        :param _builtins.str progress: (String) The progress of ECI Image Cache.
         :param _builtins.str snapshot_id: The id of snapshot.
-        :param _builtins.str status: The status of ECI Image Cache.
+        :param _builtins.str status: The status of ECI Image Cache. Valid values: `Creating`, `Failed`, `Preparing`, `Ready`.
         """
         pulumi.set(__self__, "container_group_id", container_group_id)
         pulumi.set(__self__, "events", events)
@@ -3254,7 +3306,7 @@ class GetImageCachesCacheResult(dict):
     @pulumi.getter(name="containerGroupId")
     def container_group_id(self) -> _builtins.str:
         """
-        The id of container group.
+        (String) The id of container group.
         """
         return pulumi.get(self, "container_group_id")
 
@@ -3270,7 +3322,7 @@ class GetImageCachesCacheResult(dict):
     @pulumi.getter(name="expireDateTime")
     def expire_date_time(self) -> _builtins.str:
         """
-        The time of expired.
+        (String) The time of expired.
         """
         return pulumi.get(self, "expire_date_time")
 
@@ -3278,7 +3330,7 @@ class GetImageCachesCacheResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the ECI Image Cache.
+        (String) The ID of the ECI Image Cache.
         """
         return pulumi.get(self, "id")
 
@@ -3286,7 +3338,7 @@ class GetImageCachesCacheResult(dict):
     @pulumi.getter(name="imageCacheId")
     def image_cache_id(self) -> _builtins.str:
         """
-        The id of the ECI Image Cache.
+        (String) The id of the ECI Image Cache.
         """
         return pulumi.get(self, "image_cache_id")
 
@@ -3302,7 +3354,7 @@ class GetImageCachesCacheResult(dict):
     @pulumi.getter
     def images(self) -> Sequence[_builtins.str]:
         """
-        The list of cached images.
+        (List) The list of cached images.
         """
         return pulumi.get(self, "images")
 
@@ -3310,7 +3362,7 @@ class GetImageCachesCacheResult(dict):
     @pulumi.getter
     def progress(self) -> _builtins.str:
         """
-        The progress of ECI Image Cache.
+        (String) The progress of ECI Image Cache.
         """
         return pulumi.get(self, "progress")
 
@@ -3326,7 +3378,7 @@ class GetImageCachesCacheResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of ECI Image Cache.
+        The status of ECI Image Cache. Valid values: `Creating`, `Failed`, `Preparing`, `Ready`.
         """
         return pulumi.get(self, "status")
 
@@ -3341,11 +3393,12 @@ class GetImageCachesCacheEventResult(dict):
                  name: _builtins.str,
                  type: _builtins.str):
         """
-        :param _builtins.int count: Number of events.
-        :param _builtins.str first_timestamp: Start time.
-        :param _builtins.str last_timestamp: End time.
-        :param _builtins.str name: The name of event.
-        :param _builtins.str type: The type of event.
+        :param _builtins.int count: (Int) Number of events.
+        :param _builtins.str first_timestamp: (String) Start time.
+        :param _builtins.str last_timestamp: (String) End time.
+        :param _builtins.str message: (String) The content of the event.
+        :param _builtins.str name: (String) The name of event.
+        :param _builtins.str type: (String) The type of event.
         """
         pulumi.set(__self__, "count", count)
         pulumi.set(__self__, "first_timestamp", first_timestamp)
@@ -3358,7 +3411,7 @@ class GetImageCachesCacheEventResult(dict):
     @pulumi.getter
     def count(self) -> _builtins.int:
         """
-        Number of events.
+        (Int) Number of events.
         """
         return pulumi.get(self, "count")
 
@@ -3366,7 +3419,7 @@ class GetImageCachesCacheEventResult(dict):
     @pulumi.getter(name="firstTimestamp")
     def first_timestamp(self) -> _builtins.str:
         """
-        Start time.
+        (String) Start time.
         """
         return pulumi.get(self, "first_timestamp")
 
@@ -3374,20 +3427,23 @@ class GetImageCachesCacheEventResult(dict):
     @pulumi.getter(name="lastTimestamp")
     def last_timestamp(self) -> _builtins.str:
         """
-        End time.
+        (String) End time.
         """
         return pulumi.get(self, "last_timestamp")
 
     @_builtins.property
     @pulumi.getter
     def message(self) -> _builtins.str:
+        """
+        (String) The content of the event.
+        """
         return pulumi.get(self, "message")
 
     @_builtins.property
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The name of event.
+        (String) The name of event.
         """
         return pulumi.get(self, "name")
 
@@ -3395,7 +3451,7 @@ class GetImageCachesCacheEventResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The type of event.
+        (String) The type of event.
         """
         return pulumi.get(self, "type")
 
@@ -3422,23 +3478,24 @@ class GetVirtualNodesNodeResult(dict):
                  vswitch_id: _builtins.str,
                  zone_id: _builtins.str):
         """
-        :param _builtins.int cpu: The Number of CPU.
-        :param _builtins.str create_time: The creation time of the virtual node.
-        :param _builtins.str eni_instance_id: The ENI instance ID.
+        :param _builtins.int cpu: (Int) The Number of CPU.
+        :param _builtins.str create_time: (String) The creation time of the virtual node.
+        :param _builtins.str eni_instance_id: (String) The ENI instance ID.
         :param Sequence['GetVirtualNodesNodeEventArgs'] events: The event list.
-        :param _builtins.str id: The ID of the Virtual Node.
-        :param _builtins.str internet_ip: The IP address of a public network.
-        :param _builtins.str intranet_ip: The private IP address of the RDS instance.
-        :param _builtins.int memory: The memory size.
-        :param _builtins.str ram_role_name: The ram role.
-        :param _builtins.str resource_group_id: The resource group ID.
-        :param _builtins.str security_group_id: The security group ID.
-        :param _builtins.str status: The Status of the virtual node.
+        :param _builtins.str id: (String) The ID of the Virtual Node.
+        :param _builtins.str internet_ip: (String) The IP address of a public network.
+        :param _builtins.str intranet_ip: (String) The private IP address of the RDS instance.
+        :param _builtins.int memory: (Int) The memory size.
+        :param _builtins.str ram_role_name: (String) The ram role.
+        :param _builtins.str resource_group_id: The resource group ID. If when you create a GPU does not specify a resource group instance will automatically add the account's default resource group.
+        :param _builtins.str security_group_id: VNode itself and by VNode created (ECI) the security group used by.
+        :param _builtins.str status: The Status of the virtual node. Valid values: `Cleaned`, `Failed`, `Pending`, `Ready`.
         :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
-        :param _builtins.str virtual_node_id: Of the virtual node number.
+        :param _builtins.str virtual_node_id: (String) Of the virtual node number.
         :param _builtins.str virtual_node_name: The name of the virtual node.
-        :param _builtins.str vswitch_id: The vswitch id.
-        :param _builtins.str zone_id: The Zone.
+        :param _builtins.str vpc_id: (String) The ID of the VPC.
+        :param _builtins.str vswitch_id: The ID of the vSwitch.
+        :param _builtins.str zone_id: (String) The Zone.
         """
         pulumi.set(__self__, "cpu", cpu)
         pulumi.set(__self__, "create_time", create_time)
@@ -3463,7 +3520,7 @@ class GetVirtualNodesNodeResult(dict):
     @pulumi.getter
     def cpu(self) -> _builtins.int:
         """
-        The Number of CPU.
+        (Int) The Number of CPU.
         """
         return pulumi.get(self, "cpu")
 
@@ -3471,7 +3528,7 @@ class GetVirtualNodesNodeResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of the virtual node.
+        (String) The creation time of the virtual node.
         """
         return pulumi.get(self, "create_time")
 
@@ -3479,7 +3536,7 @@ class GetVirtualNodesNodeResult(dict):
     @pulumi.getter(name="eniInstanceId")
     def eni_instance_id(self) -> _builtins.str:
         """
-        The ENI instance ID.
+        (String) The ENI instance ID.
         """
         return pulumi.get(self, "eni_instance_id")
 
@@ -3495,7 +3552,7 @@ class GetVirtualNodesNodeResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Virtual Node.
+        (String) The ID of the Virtual Node.
         """
         return pulumi.get(self, "id")
 
@@ -3503,7 +3560,7 @@ class GetVirtualNodesNodeResult(dict):
     @pulumi.getter(name="internetIp")
     def internet_ip(self) -> _builtins.str:
         """
-        The IP address of a public network.
+        (String) The IP address of a public network.
         """
         return pulumi.get(self, "internet_ip")
 
@@ -3511,7 +3568,7 @@ class GetVirtualNodesNodeResult(dict):
     @pulumi.getter(name="intranetIp")
     def intranet_ip(self) -> _builtins.str:
         """
-        The private IP address of the RDS instance.
+        (String) The private IP address of the RDS instance.
         """
         return pulumi.get(self, "intranet_ip")
 
@@ -3519,7 +3576,7 @@ class GetVirtualNodesNodeResult(dict):
     @pulumi.getter
     def memory(self) -> _builtins.int:
         """
-        The memory size.
+        (Int) The memory size.
         """
         return pulumi.get(self, "memory")
 
@@ -3527,7 +3584,7 @@ class GetVirtualNodesNodeResult(dict):
     @pulumi.getter(name="ramRoleName")
     def ram_role_name(self) -> _builtins.str:
         """
-        The ram role.
+        (String) The ram role.
         """
         return pulumi.get(self, "ram_role_name")
 
@@ -3535,7 +3592,7 @@ class GetVirtualNodesNodeResult(dict):
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> _builtins.str:
         """
-        The resource group ID.
+        The resource group ID. If when you create a GPU does not specify a resource group instance will automatically add the account's default resource group.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -3543,7 +3600,7 @@ class GetVirtualNodesNodeResult(dict):
     @pulumi.getter(name="securityGroupId")
     def security_group_id(self) -> _builtins.str:
         """
-        The security group ID.
+        VNode itself and by VNode created (ECI) the security group used by.
         """
         return pulumi.get(self, "security_group_id")
 
@@ -3551,7 +3608,7 @@ class GetVirtualNodesNodeResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The Status of the virtual node.
+        The Status of the virtual node. Valid values: `Cleaned`, `Failed`, `Pending`, `Ready`.
         """
         return pulumi.get(self, "status")
 
@@ -3567,7 +3624,7 @@ class GetVirtualNodesNodeResult(dict):
     @pulumi.getter(name="virtualNodeId")
     def virtual_node_id(self) -> _builtins.str:
         """
-        Of the virtual node number.
+        (String) Of the virtual node number.
         """
         return pulumi.get(self, "virtual_node_id")
 
@@ -3582,13 +3639,16 @@ class GetVirtualNodesNodeResult(dict):
     @_builtins.property
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
+        """
+        (String) The ID of the VPC.
+        """
         return pulumi.get(self, "vpc_id")
 
     @_builtins.property
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> _builtins.str:
         """
-        The vswitch id.
+        The ID of the vSwitch.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -3596,7 +3656,7 @@ class GetVirtualNodesNodeResult(dict):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> _builtins.str:
         """
-        The Zone.
+        (String) The Zone.
         """
         return pulumi.get(self, "zone_id")
 
@@ -3612,13 +3672,13 @@ class GetVirtualNodesNodeEventResult(dict):
                  reason: _builtins.str,
                  type: _builtins.str):
         """
-        :param _builtins.int count: The number of occurrences.
-        :param _builtins.str first_timestamp: The first presentation time stamp.
-        :param _builtins.str last_timestamp: The most recent time stamp.
-        :param _builtins.str message: The event of the message body.
-        :param _builtins.str name: The name of the event.
-        :param _builtins.str reason: The causes of the incident.
-        :param _builtins.str type: The Event type.
+        :param _builtins.int count: (Int) The number of occurrences.
+        :param _builtins.str first_timestamp: (String) The first presentation time stamp.
+        :param _builtins.str last_timestamp: (String) The most recent time stamp.
+        :param _builtins.str message: (String) The event of the message body.
+        :param _builtins.str name: (String) The name of the event.
+        :param _builtins.str reason: (String) The causes of the incident.
+        :param _builtins.str type: (String) The Event type.
         """
         pulumi.set(__self__, "count", count)
         pulumi.set(__self__, "first_timestamp", first_timestamp)
@@ -3632,7 +3692,7 @@ class GetVirtualNodesNodeEventResult(dict):
     @pulumi.getter
     def count(self) -> _builtins.int:
         """
-        The number of occurrences.
+        (Int) The number of occurrences.
         """
         return pulumi.get(self, "count")
 
@@ -3640,7 +3700,7 @@ class GetVirtualNodesNodeEventResult(dict):
     @pulumi.getter(name="firstTimestamp")
     def first_timestamp(self) -> _builtins.str:
         """
-        The first presentation time stamp.
+        (String) The first presentation time stamp.
         """
         return pulumi.get(self, "first_timestamp")
 
@@ -3648,7 +3708,7 @@ class GetVirtualNodesNodeEventResult(dict):
     @pulumi.getter(name="lastTimestamp")
     def last_timestamp(self) -> _builtins.str:
         """
-        The most recent time stamp.
+        (String) The most recent time stamp.
         """
         return pulumi.get(self, "last_timestamp")
 
@@ -3656,7 +3716,7 @@ class GetVirtualNodesNodeEventResult(dict):
     @pulumi.getter
     def message(self) -> _builtins.str:
         """
-        The event of the message body.
+        (String) The event of the message body.
         """
         return pulumi.get(self, "message")
 
@@ -3664,7 +3724,7 @@ class GetVirtualNodesNodeEventResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The name of the event.
+        (String) The name of the event.
         """
         return pulumi.get(self, "name")
 
@@ -3672,7 +3732,7 @@ class GetVirtualNodesNodeEventResult(dict):
     @pulumi.getter
     def reason(self) -> _builtins.str:
         """
-        The causes of the incident.
+        (String) The causes of the incident.
         """
         return pulumi.get(self, "reason")
 
@@ -3680,7 +3740,7 @@ class GetVirtualNodesNodeEventResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The Event type.
+        (String) The Event type.
         """
         return pulumi.get(self, "type")
 
@@ -3691,8 +3751,8 @@ class GetZonesZoneResult(dict):
                  region_endpoint: _builtins.str,
                  zone_ids: Sequence[_builtins.str]):
         """
-        :param _builtins.str region_endpoint: The endpoint of the region.
-        :param Sequence[_builtins.str] zone_ids: The list of available zone ids.
+        :param _builtins.str region_endpoint: (String) The endpoint of the region.
+        :param Sequence[_builtins.str] zone_ids: (List) The list of available zone ids.
         """
         pulumi.set(__self__, "region_endpoint", region_endpoint)
         pulumi.set(__self__, "zone_ids", zone_ids)
@@ -3701,7 +3761,7 @@ class GetZonesZoneResult(dict):
     @pulumi.getter(name="regionEndpoint")
     def region_endpoint(self) -> _builtins.str:
         """
-        The endpoint of the region.
+        (String) The endpoint of the region.
         """
         return pulumi.get(self, "region_endpoint")
 
@@ -3709,7 +3769,7 @@ class GetZonesZoneResult(dict):
     @pulumi.getter(name="zoneIds")
     def zone_ids(self) -> Sequence[_builtins.str]:
         """
-        The list of available zone ids.
+        (List) The list of available zone ids.
         """
         return pulumi.get(self, "zone_ids")
 

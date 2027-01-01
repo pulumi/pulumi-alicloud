@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetKubernetesClustersClusterLogConfig {
     /**
-     * @return Log Service project name.
+     * @return (String) Log Service project name.
      * 
      */
     private String project;
     /**
-     * @return Type of collecting logs.
+     * @return (String) Type of collecting logs.
      * 
      */
     private String type;
 
     private GetKubernetesClustersClusterLogConfig() {}
     /**
-     * @return Log Service project name.
+     * @return (String) Log Service project name.
      * 
      */
     public String project() {
         return this.project;
     }
     /**
-     * @return Type of collecting logs.
+     * @return (String) Type of collecting logs.
      * 
      */
     public String type() {

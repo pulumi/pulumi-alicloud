@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.CS
         /// <summary>
         /// This data source provides a list Container Registry Enterprise Edition namespaces on Alibaba Cloud.
         /// 
-        /// &gt; **NOTE:** Available in v1.86.0+
+        /// &gt; **NOTE:** Available since v1.86.0+
         /// 
         /// ## Example Usage
         /// 
@@ -47,7 +47,7 @@ namespace Pulumi.AliCloud.CS
         /// <summary>
         /// This data source provides a list Container Registry Enterprise Edition namespaces on Alibaba Cloud.
         /// 
-        /// &gt; **NOTE:** Available in v1.86.0+
+        /// &gt; **NOTE:** Available since v1.86.0+
         /// 
         /// ## Example Usage
         /// 
@@ -80,7 +80,7 @@ namespace Pulumi.AliCloud.CS
         /// <summary>
         /// This data source provides a list Container Registry Enterprise Edition namespaces on Alibaba Cloud.
         /// 
-        /// &gt; **NOTE:** Available in v1.86.0+
+        /// &gt; **NOTE:** Available since v1.86.0+
         /// 
         /// ## Example Usage
         /// 
@@ -197,20 +197,20 @@ namespace Pulumi.AliCloud.CS
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of matched Container Registry Enterprise Edition namespaces. Each item formats as `&lt;instance_id&gt;:&lt;namespace_name&gt;`. Before 1.161.0, its element is a namespace uuid.
+        /// (List) A list of matched Container Registry Enterprise Edition namespaces. Each item formats as `&lt;instance_id&gt;:&lt;namespace_name&gt;`. Before 1.161.0, its element is a namespace uuid.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// ID of Container Registry Enterprise Edition instance.
+        /// (String) ID of Container Registry Enterprise Edition instance.
         /// </summary>
         public readonly string InstanceId;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of namespace names.
+        /// (List) A list of namespace names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         /// <summary>
-        /// A list of matched Container Registry Enterprise Edition namespaces. Each element contains the following attributes:
+        /// A list of matched Container Registry Enterprise Edition namespaces.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetRegistryEnterpriseNamespacesNamespaceResult> Namespaces;
         public readonly string? OutputFile;

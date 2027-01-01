@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetV3FunctionsFunctionCustomDnsDnsOption {
     /**
-     * @return Configuration Item Name.
+     * @return (String) Configuration Item Name.
      * 
      */
     private String name;
     /**
-     * @return Configuration Item Value.
+     * @return (String) Configuration Item Value.
      * 
      */
     private String value;
 
     private GetV3FunctionsFunctionCustomDnsDnsOption() {}
     /**
-     * @return Configuration Item Name.
+     * @return (String) Configuration Item Name.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return Configuration Item Value.
+     * @return (String) Configuration Item Value.
      * 
      */
     public String value() {

@@ -77,11 +77,17 @@ class GetSnapshotsResult:
     @_builtins.property
     @pulumi.getter
     def bucket(self) -> Optional[_builtins.str]:
+        """
+        (String) (OSS) The name of OSS bucket.
+        """
         return pulumi.get(self, "bucket")
 
     @_builtins.property
     @pulumi.getter(name="completeTime")
     def complete_time(self) -> Optional[_builtins.str]:
+        """
+        (String) The time when the snapshot completed. UNIX time in seconds.
+        """
         return pulumi.get(self, "complete_time")
 
     @_builtins.property
@@ -92,11 +98,17 @@ class GetSnapshotsResult:
     @_builtins.property
     @pulumi.getter(name="createTime")
     def create_time(self) -> Optional[_builtins.str]:
+        """
+        (String) (NAS) File System Creation Time of Nas. Unix Time Seconds.
+        """
         return pulumi.get(self, "create_time")
 
     @_builtins.property
     @pulumi.getter(name="fileSystemId")
     def file_system_id(self) -> Optional[_builtins.str]:
+        """
+        (String) (NAS) The ID of NAS File system.
+        """
         return pulumi.get(self, "file_system_id")
 
     @_builtins.property
@@ -115,6 +127,9 @@ class GetSnapshotsResult:
     @_builtins.property
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> Optional[_builtins.str]:
+        """
+        (String) (ECS_FILE) The ID of ECS instance.
+        """
         return pulumi.get(self, "instance_id")
 
     @_builtins.property
@@ -135,16 +150,25 @@ class GetSnapshotsResult:
     @_builtins.property
     @pulumi.getter
     def snapshots(self) -> Sequence['outputs.GetSnapshotsSnapshotResult']:
+        """
+        A list of Hbr Snapshots.
+        """
         return pulumi.get(self, "snapshots")
 
     @_builtins.property
     @pulumi.getter(name="sourceType")
     def source_type(self) -> _builtins.str:
+        """
+        (String) Data source type, optional values: `ECS_FILE`, `OSS`, `NAS`.
+        """
         return pulumi.get(self, "source_type")
 
     @_builtins.property
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
+        """
+        (String) The status of snapshot execution. Possible values: `COMPLETE`, `PARTIAL_COMPLETE`, `FAILED`.
+        """
         return pulumi.get(self, "status")
 
     @_builtins.property
@@ -193,7 +217,7 @@ def get_snapshots(bucket: Optional[_builtins.str] = None,
     """
     This data source provides the Hbr Snapshots of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.133.0+.
+    > **NOTE:** Available since v1.133.0.
 
     ## Example Usage
 
@@ -224,14 +248,20 @@ def get_snapshots(bucket: Optional[_builtins.str] = None,
     ```
 
 
-    :param _builtins.str bucket: The bucket name of OSS. While source_type equals `OSS`, this parameter must be set.
-    :param _builtins.str complete_time: Timestamp of Snapshot completion. Note The time format of the API adopts the ISO 8601 format, such as 2021-07-09T15:45:30CST or 2021-07-09T07:45:30Z. **Note**: While `complete_time_checker` equals `BETWEEN`, this field should be formatted such as `"2021-08-20T14:17:15CST,2021-08-26T14:17:15CST"`, The first part of this string is the start time, the second part is the end time, and the two parts should be separated by commas.
-    :param _builtins.str complete_time_checker: Complete time filter operator. Optional values: `MATCH_TERM`, `GREATER_THAN`, `GREATER_THAN_OR_EQUAL`, `LESS_THAN`, `LESS_THAN_OR_EQUAL`, `BETWEEN`.
-    :param _builtins.str create_time: File system creation timestamp of Nas. While source_type equals `NAS`, this parameter must be set. **Note** The time format of the API adopts the ISO 8601 format, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
-    :param _builtins.str file_system_id: The File System ID of Nas. While source_type equals `NAS`, this parameter must be set.
+    :param _builtins.str bucket: The bucket name of OSS. While `source_type` equals `OSS`, this parameter must be set.
+    :param _builtins.str complete_time: Timestamp of Snapshot completion. Note The time format of the API adopts the ISO 8601 format, such as 2021-07-09T15:45:30CST or 2021-07-09T07:45:30Z.
+           
+           > **NOTE:** : While `complete_time_checker` equals `BETWEEN`, this field should be formatted such as `"2021-08-20T14:17:15CST,2021-08-26T14:17:15CST"`, The first part of this string is the start time, the second part is the end time, and the two parts should be separated by commas.
+    :param _builtins.str complete_time_checker: Complete time filter operator. Optional values: `MATCH_TERM`, `GREATER_THAN`, `GREATER_THAN_OR_EQUAL`, `LESS_THAN`, `LESS_THAN_OR_EQUAL`, `BETWEEN`. Valid values: `MATCH_TERM`, `GREATER_THAN`, `GREATER_THAN_OR_EQUAL`, `LESS_THAN`, `LESS_THAN_OR_EQUAL`, `BETWEEN`, `IN`, `NOT_IN`.
+    :param _builtins.str create_time: File system creation timestamp of Nas. While `source_type` equals `NAS`, this parameter must be set.
+           
+           > **NOTE:** The time format of the API adopts the ISO 8601 format, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
+    :param _builtins.str file_system_id: The File System ID of Nas. While `source_type` equals `NAS`, this parameter must be set.
     :param Sequence[_builtins.str] ids: A list of Snapshot IDs.
-    :param _builtins.str instance_id: The ID of ECS instance. The ecs backup client must have been installed on the host. While source_type equals `ECS_FILE`, this parameter must be set.
+    :param _builtins.str instance_id: The ID of ECS instance. The ecs backup client must have been installed on the host. While `source_type` equals `ECS_FILE`, this parameter must be set.
+    :param _builtins.int limit: The limit of snapshots to query.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
+    :param _builtins.str query: The query string used to filter snapshots.
     :param _builtins.str source_type: Data source type, valid values: `ECS_FILE`, `OSS`, `NAS`.
     :param _builtins.str status: The status of snapshot, valid values: `COMPLETE`, `PARTIAL_COMPLETE`.
     :param _builtins.str vault_id: The ID of Vault.
@@ -286,7 +316,7 @@ def get_snapshots_output(bucket: pulumi.Input[Optional[_builtins.str]] = None,
     """
     This data source provides the Hbr Snapshots of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.133.0+.
+    > **NOTE:** Available since v1.133.0.
 
     ## Example Usage
 
@@ -317,14 +347,20 @@ def get_snapshots_output(bucket: pulumi.Input[Optional[_builtins.str]] = None,
     ```
 
 
-    :param _builtins.str bucket: The bucket name of OSS. While source_type equals `OSS`, this parameter must be set.
-    :param _builtins.str complete_time: Timestamp of Snapshot completion. Note The time format of the API adopts the ISO 8601 format, such as 2021-07-09T15:45:30CST or 2021-07-09T07:45:30Z. **Note**: While `complete_time_checker` equals `BETWEEN`, this field should be formatted such as `"2021-08-20T14:17:15CST,2021-08-26T14:17:15CST"`, The first part of this string is the start time, the second part is the end time, and the two parts should be separated by commas.
-    :param _builtins.str complete_time_checker: Complete time filter operator. Optional values: `MATCH_TERM`, `GREATER_THAN`, `GREATER_THAN_OR_EQUAL`, `LESS_THAN`, `LESS_THAN_OR_EQUAL`, `BETWEEN`.
-    :param _builtins.str create_time: File system creation timestamp of Nas. While source_type equals `NAS`, this parameter must be set. **Note** The time format of the API adopts the ISO 8601 format, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
-    :param _builtins.str file_system_id: The File System ID of Nas. While source_type equals `NAS`, this parameter must be set.
+    :param _builtins.str bucket: The bucket name of OSS. While `source_type` equals `OSS`, this parameter must be set.
+    :param _builtins.str complete_time: Timestamp of Snapshot completion. Note The time format of the API adopts the ISO 8601 format, such as 2021-07-09T15:45:30CST or 2021-07-09T07:45:30Z.
+           
+           > **NOTE:** : While `complete_time_checker` equals `BETWEEN`, this field should be formatted such as `"2021-08-20T14:17:15CST,2021-08-26T14:17:15CST"`, The first part of this string is the start time, the second part is the end time, and the two parts should be separated by commas.
+    :param _builtins.str complete_time_checker: Complete time filter operator. Optional values: `MATCH_TERM`, `GREATER_THAN`, `GREATER_THAN_OR_EQUAL`, `LESS_THAN`, `LESS_THAN_OR_EQUAL`, `BETWEEN`. Valid values: `MATCH_TERM`, `GREATER_THAN`, `GREATER_THAN_OR_EQUAL`, `LESS_THAN`, `LESS_THAN_OR_EQUAL`, `BETWEEN`, `IN`, `NOT_IN`.
+    :param _builtins.str create_time: File system creation timestamp of Nas. While `source_type` equals `NAS`, this parameter must be set.
+           
+           > **NOTE:** The time format of the API adopts the ISO 8601 format, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
+    :param _builtins.str file_system_id: The File System ID of Nas. While `source_type` equals `NAS`, this parameter must be set.
     :param Sequence[_builtins.str] ids: A list of Snapshot IDs.
-    :param _builtins.str instance_id: The ID of ECS instance. The ecs backup client must have been installed on the host. While source_type equals `ECS_FILE`, this parameter must be set.
+    :param _builtins.str instance_id: The ID of ECS instance. The ecs backup client must have been installed on the host. While `source_type` equals `ECS_FILE`, this parameter must be set.
+    :param _builtins.int limit: The limit of snapshots to query.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
+    :param _builtins.str query: The query string used to filter snapshots.
     :param _builtins.str source_type: Data source type, valid values: `ECS_FILE`, `OSS`, `NAS`.
     :param _builtins.str status: The status of snapshot, valid values: `COMPLETE`, `PARTIAL_COMPLETE`.
     :param _builtins.str vault_id: The ID of Vault.

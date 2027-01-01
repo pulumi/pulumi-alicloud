@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Das
     /// 
     /// For information about DAS Switch Das Pro and how to use it, see [What is Switch Das Pro](https://www.alibabacloud.com/help/en/database-autonomy-service/latest/enabledaspro).
     /// 
-    /// &gt; **NOTE:** Deprecated since v1.249.0.
+    /// &gt; **DEPRECATED:** Deprecated since v1.249.0.
     /// 
     /// &gt; **DEPRECATED:**  This resource has been deprecated from version `1.249.0`.
     /// 
@@ -113,7 +113,7 @@ namespace Pulumi.AliCloud.Das
         public Output<int> SqlRetention { get; private set; } = null!;
 
         /// <summary>
-        /// Whether the database instance has DAS professional.
+        /// (Bool) Whether the database instance has DAS professional.
         /// </summary>
         [Output("status")]
         public Output<bool> Status { get; private set; } = null!;
@@ -209,7 +209,7 @@ namespace Pulumi.AliCloud.Das
         public Input<int>? SqlRetention { get; set; }
 
         /// <summary>
-        /// Whether the database instance has DAS professional.
+        /// (Bool) Whether the database instance has DAS professional.
         /// </summary>
         [Input("status")]
         public Input<bool>? Status { get; set; }

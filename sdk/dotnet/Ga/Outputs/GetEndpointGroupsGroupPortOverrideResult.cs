@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Ga.Outputs
     public sealed class GetEndpointGroupsGroupPortOverrideResult
     {
         /// <summary>
-        /// Forwarding port.
+        /// (Int) Forwarding port.
         /// </summary>
         public readonly int EndpointPort;
         /// <summary>
-        /// Listener port.
+        /// (Int) Listener port.
         /// </summary>
         public readonly int ListenerPort;
 

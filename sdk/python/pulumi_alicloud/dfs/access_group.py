@@ -26,7 +26,7 @@ class AccessGroupArgs:
         The set of arguments for constructing a AccessGroup resource.
 
         :param pulumi.Input[_builtins.str] access_group_name: The permission group name. The naming rules are as follows: The length is 6~64 characters. Globally unique and cannot be an empty string. English letters are supported and can contain numbers, underscores (_), and dashes (-).
-        :param pulumi.Input[_builtins.str] network_type: The permission group type. Only VPC (VPC) is supported.
+        :param pulumi.Input[_builtins.str] network_type: The permission group type. Only VPC (VPC) is supported. Valid values: `VPC`.
         :param pulumi.Input[_builtins.str] description: The permission group description.  No more than 32 characters in length.
         """
         pulumi.set(__self__, "access_group_name", access_group_name)
@@ -50,7 +50,7 @@ class AccessGroupArgs:
     @pulumi.getter(name="networkType")
     def network_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The permission group type. Only VPC (VPC) is supported.
+        The permission group type. Only VPC (VPC) is supported. Valid values: `VPC`.
         """
         return pulumi.get(self, "network_type")
 
@@ -82,9 +82,9 @@ class _AccessGroupState:
         Input properties used for looking up and filtering AccessGroup resources.
 
         :param pulumi.Input[_builtins.str] access_group_name: The permission group name. The naming rules are as follows: The length is 6~64 characters. Globally unique and cannot be an empty string. English letters are supported and can contain numbers, underscores (_), and dashes (-).
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the permission group resource.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the permission group resource.
         :param pulumi.Input[_builtins.str] description: The permission group description.  No more than 32 characters in length.
-        :param pulumi.Input[_builtins.str] network_type: The permission group type. Only VPC (VPC) is supported.
+        :param pulumi.Input[_builtins.str] network_type: The permission group type. Only VPC (VPC) is supported. Valid values: `VPC`.
         """
         if access_group_name is not None:
             pulumi.set(__self__, "access_group_name", access_group_name)
@@ -111,7 +111,7 @@ class _AccessGroupState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the permission group resource.
+        (String) The creation time of the permission group resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -135,7 +135,7 @@ class _AccessGroupState:
     @pulumi.getter(name="networkType")
     def network_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The permission group type. Only VPC (VPC) is supported.
+        The permission group type. Only VPC (VPC) is supported. Valid values: `VPC`.
         """
         return pulumi.get(self, "network_type")
 
@@ -193,7 +193,7 @@ class AccessGroup(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] access_group_name: The permission group name. The naming rules are as follows: The length is 6~64 characters. Globally unique and cannot be an empty string. English letters are supported and can contain numbers, underscores (_), and dashes (-).
         :param pulumi.Input[_builtins.str] description: The permission group description.  No more than 32 characters in length.
-        :param pulumi.Input[_builtins.str] network_type: The permission group type. Only VPC (VPC) is supported.
+        :param pulumi.Input[_builtins.str] network_type: The permission group type. Only VPC (VPC) is supported. Valid values: `VPC`.
         """
         ...
     @overload
@@ -293,9 +293,9 @@ class AccessGroup(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] access_group_name: The permission group name. The naming rules are as follows: The length is 6~64 characters. Globally unique and cannot be an empty string. English letters are supported and can contain numbers, underscores (_), and dashes (-).
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the permission group resource.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the permission group resource.
         :param pulumi.Input[_builtins.str] description: The permission group description.  No more than 32 characters in length.
-        :param pulumi.Input[_builtins.str] network_type: The permission group type. Only VPC (VPC) is supported.
+        :param pulumi.Input[_builtins.str] network_type: The permission group type. Only VPC (VPC) is supported. Valid values: `VPC`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -333,7 +333,7 @@ class AccessGroup(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the permission group resource.
+        (String) The creation time of the permission group resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -349,7 +349,7 @@ class AccessGroup(pulumi.CustomResource):
     @pulumi.getter(name="networkType")
     def network_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The permission group type. Only VPC (VPC) is supported.
+        The permission group type. Only VPC (VPC) is supported. Valid values: `VPC`.
         """
         return pulumi.get(self, "network_type")
 

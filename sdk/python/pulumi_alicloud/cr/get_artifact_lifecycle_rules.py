@@ -56,7 +56,7 @@ class GetArtifactLifecycleRulesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Artifact Lifecycle Rule IDs.
+        (List) A list of Artifact Lifecycle Rule IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -64,7 +64,7 @@ class GetArtifactLifecycleRulesResult:
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        Instance ID.
+        (String) Instance ID.
         """
         return pulumi.get(self, "instance_id")
 
@@ -77,7 +77,7 @@ class GetArtifactLifecycleRulesResult:
     @pulumi.getter
     def rules(self) -> Sequence['outputs.GetArtifactLifecycleRulesRuleResult']:
         """
-        A list of Artifact Lifecycle Rule Entries. Each element contains the following attributes:
+        A list of Artifact Lifecycle Rule Entries.
         """
         return pulumi.get(self, "rules")
 

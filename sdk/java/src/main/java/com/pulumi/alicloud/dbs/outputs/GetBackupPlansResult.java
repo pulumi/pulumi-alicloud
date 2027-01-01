@@ -16,6 +16,10 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class GetBackupPlansResult {
+    /**
+     * @return (String) The name of the resource.
+     * 
+     */
     private @Nullable String backupPlanName;
     private @Nullable Boolean enableDetails;
     /**
@@ -25,14 +29,30 @@ public final class GetBackupPlansResult {
     private String id;
     private List<String> ids;
     private @Nullable String nameRegex;
+    /**
+     * @return (List) A list of Backup Plan names.
+     * 
+     */
     private List<String> names;
     private @Nullable String outputFile;
     private @Nullable Integer pageNumber;
     private @Nullable Integer pageSize;
+    /**
+     * @return A list of Dbs Backup Plans.
+     * 
+     */
     private List<GetBackupPlansPlan> plans;
+    /**
+     * @return (String) The status of the resource.
+     * 
+     */
     private @Nullable String status;
 
     private GetBackupPlansResult() {}
+    /**
+     * @return (String) The name of the resource.
+     * 
+     */
     public Optional<String> backupPlanName() {
         return Optional.ofNullable(this.backupPlanName);
     }
@@ -52,6 +72,10 @@ public final class GetBackupPlansResult {
     public Optional<String> nameRegex() {
         return Optional.ofNullable(this.nameRegex);
     }
+    /**
+     * @return (List) A list of Backup Plan names.
+     * 
+     */
     public List<String> names() {
         return this.names;
     }
@@ -64,9 +88,17 @@ public final class GetBackupPlansResult {
     public Optional<Integer> pageSize() {
         return Optional.ofNullable(this.pageSize);
     }
+    /**
+     * @return A list of Dbs Backup Plans.
+     * 
+     */
     public List<GetBackupPlansPlan> plans() {
         return this.plans;
     }
+    /**
+     * @return (String) The status of the resource.
+     * 
+     */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }

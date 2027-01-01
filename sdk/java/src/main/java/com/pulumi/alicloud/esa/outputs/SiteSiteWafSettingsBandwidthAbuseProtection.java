@@ -18,12 +18,12 @@ public final class SiteSiteWafSettingsBandwidthAbuseProtection {
      */
     private @Nullable String action;
     /**
-     * @return Rule ID.
+     * @return (Int) Rule ID.
      * 
      */
     private @Nullable Integer id;
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     private @Nullable String status;
@@ -37,14 +37,14 @@ public final class SiteSiteWafSettingsBandwidthAbuseProtection {
         return Optional.ofNullable(this.action);
     }
     /**
-     * @return Rule ID.
+     * @return (Int) Rule ID.
      * 
      */
     public Optional<Integer> id() {
         return Optional.ofNullable(this.id);
     }
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public Optional<String> status() {

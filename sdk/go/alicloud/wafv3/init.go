@@ -25,6 +25,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &AddressBook{}
 	case "alicloud:wafv3/defenseResourceGroup:DefenseResourceGroup":
 		r = &DefenseResourceGroup{}
+	case "alicloud:wafv3/defenseResourceLogStatus:DefenseResourceLogStatus":
+		r = &DefenseResourceLogStatus{}
 	case "alicloud:wafv3/defenseRule:DefenseRule":
 		r = &DefenseRule{}
 	case "alicloud:wafv3/defenseTemplate:DefenseTemplate":
@@ -54,6 +56,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"alicloud",
 		"wafv3/defenseResourceGroup",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"wafv3/defenseResourceLogStatus",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

@@ -12,50 +12,50 @@ import java.util.Objects;
 @CustomType
 public final class GetElasticityAssurancesAssuranceAllocatedResource {
     /**
-     * @return Instance type.
+     * @return (String) Instance type.
      * 
      */
     private String instanceType;
     /**
-     * @return The total number of instances that need to be reserved within an instance type.
+     * @return (Int) The total number of instances that need to be reserved within an instance type.
      * 
      */
     private Integer totalAmount;
     /**
-     * @return The number of instances that have been used.
+     * @return (Int) The number of instances that have been used.
      * 
      */
     private Integer usedAmount;
     /**
-     * @return The zone ID.
+     * @return (String) The zone ID.
      * 
      */
     private String zoneId;
 
     private GetElasticityAssurancesAssuranceAllocatedResource() {}
     /**
-     * @return Instance type.
+     * @return (String) Instance type.
      * 
      */
     public String instanceType() {
         return this.instanceType;
     }
     /**
-     * @return The total number of instances that need to be reserved within an instance type.
+     * @return (Int) The total number of instances that need to be reserved within an instance type.
      * 
      */
     public Integer totalAmount() {
         return this.totalAmount;
     }
     /**
-     * @return The number of instances that have been used.
+     * @return (Int) The number of instances that have been used.
      * 
      */
     public Integer usedAmount() {
         return this.usedAmount;
     }
     /**
-     * @return The zone ID.
+     * @return (String) The zone ID.
      * 
      */
     public String zoneId() {

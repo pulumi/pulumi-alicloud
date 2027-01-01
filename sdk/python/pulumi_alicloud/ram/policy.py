@@ -35,17 +35,17 @@ class PolicyArgs:
         The set of arguments for constructing a Policy resource.
 
         :param pulumi.Input[_builtins.str] description: The description of the policy. It can be 1 to 1024 characters in length.
-        :param pulumi.Input[_builtins.str] document: Field `document` has been deprecated from provider version 1.114.0. New field `policy_document` instead.
-        :param pulumi.Input[_builtins.bool] force: Specifies whether to force delete the Policy. Default value: `false`. Valid values:
+        :param pulumi.Input[_builtins.str] document: Field `document` has been deprecated from provider version 1.114.0. New field `policy_document` instead. This parameter conflicts with `policy_document`, `version`, `statement`.
+        :param pulumi.Input[_builtins.bool] force: Set to `true` to detach the policy from users, groups, and roles and delete its non-default versions before deletion. Defaults to `false`.
         :param pulumi.Input[_builtins.str] name: Field `name` has been deprecated from provider version 1.114.0. New field `policy_name` instead.
-        :param pulumi.Input[_builtins.str] policy_document: The content of the policy. The maximum length is 6144 bytes.
+        :param pulumi.Input[_builtins.str] policy_document: The policy as a JSON string, up to 6144 bytes. Use `jsonencode` or a JSON heredoc. Supply this argument unless using the deprecated `document` or `statement` form; it conflicts with `document`, `version`, and `statement`.
         :param pulumi.Input[_builtins.str] policy_name: The policy name. It can be 1 to 128 characters in length and can contain English letters, digits, and dashes (-).
         :param pulumi.Input[_builtins.str] rotate_strategy: The automatic rotation mechanism of policy versions can delete historical policy versions. The default value is None. Valid values:
                - `None`: Turn off the rotation mechanism.
                - `DeleteOldestNonDefaultVersionWhenLimitExceeded`: When the number of permission policy versions exceeds the limit, the oldest and inactive version is deleted.
-        :param pulumi.Input[Sequence[pulumi.Input['PolicyStatementArgs']]] statements: Field `statement` has been deprecated from provider version 1.49.0. New field `document` instead. See `statement` below.
+        :param pulumi.Input[Sequence[pulumi.Input['PolicyStatementArgs']]] statements: Field `statement` has been deprecated from provider version 1.49.0. New field `document` instead. See `statement` below. This parameter conflicts with `document`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The list of tags on the policy.
-        :param pulumi.Input[_builtins.str] version: Field `version` has been deprecated from provider version 1.49.0. New field `document` instead.
+        :param pulumi.Input[_builtins.str] version: Field `version` has been deprecated from provider version 1.49.0. New field `document` instead. Default Value: `1`. Valid values: `1`. This parameter conflicts with `document`.
         """
         if description is not None:
             pulumi.set(__self__, "description", description)
@@ -97,7 +97,7 @@ class PolicyArgs:
     @_utilities.deprecated("""Field 'document' has been deprecated from provider version 1.114.0. New field 'policy_document' instead.""")
     def document(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Field `document` has been deprecated from provider version 1.114.0. New field `policy_document` instead.
+        Field `document` has been deprecated from provider version 1.114.0. New field `policy_document` instead. This parameter conflicts with `policy_document`, `version`, `statement`.
         """
         return pulumi.get(self, "document")
 
@@ -109,7 +109,7 @@ class PolicyArgs:
     @pulumi.getter
     def force(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether to force delete the Policy. Default value: `false`. Valid values:
+        Set to `true` to detach the policy from users, groups, and roles and delete its non-default versions before deletion. Defaults to `false`.
         """
         return pulumi.get(self, "force")
 
@@ -134,7 +134,7 @@ class PolicyArgs:
     @pulumi.getter(name="policyDocument")
     def policy_document(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The content of the policy. The maximum length is 6144 bytes.
+        The policy as a JSON string, up to 6144 bytes. Use `jsonencode` or a JSON heredoc. Supply this argument unless using the deprecated `document` or `statement` form; it conflicts with `document`, `version`, and `statement`.
         """
         return pulumi.get(self, "policy_document")
 
@@ -173,7 +173,7 @@ class PolicyArgs:
     @_utilities.deprecated("""Field 'statement' has been deprecated from version 1.49.0, and use field 'document' to replace. """)
     def statements(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['PolicyStatementArgs']]]]:
         """
-        Field `statement` has been deprecated from provider version 1.49.0. New field `document` instead. See `statement` below.
+        Field `statement` has been deprecated from provider version 1.49.0. New field `document` instead. See `statement` below. This parameter conflicts with `document`.
         """
         return pulumi.get(self, "statements")
 
@@ -198,7 +198,7 @@ class PolicyArgs:
     @_utilities.deprecated("""Field 'version' has been deprecated from version 1.49.0, and use field 'document' to replace. """)
     def version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Field `version` has been deprecated from provider version 1.49.0. New field `document` instead.
+        Field `version` has been deprecated from provider version 1.49.0. New field `document` instead. Default Value: `1`. Valid values: `1`. This parameter conflicts with `document`.
         """
         return pulumi.get(self, "version")
 
@@ -228,23 +228,23 @@ class _PolicyState:
         """
         Input properties used for looking up and filtering Policy resources.
 
-        :param pulumi.Input[_builtins.int] attachment_count: Number of attachments of the policy.
-        :param pulumi.Input[_builtins.str] create_time: (Available since v1.246.0) The create time of the policy.
-        :param pulumi.Input[_builtins.str] default_version: The default version ID of the policy.
+        :param pulumi.Input[_builtins.int] attachment_count: (Int) Number of attachments of the policy.
+        :param pulumi.Input[_builtins.str] create_time: (String, Available since v1.246.0) The create time of the policy.
+        :param pulumi.Input[_builtins.str] default_version: (String) The default version ID of the policy.
         :param pulumi.Input[_builtins.str] description: The description of the policy. It can be 1 to 1024 characters in length.
-        :param pulumi.Input[_builtins.str] document: Field `document` has been deprecated from provider version 1.114.0. New field `policy_document` instead.
-        :param pulumi.Input[_builtins.bool] force: Specifies whether to force delete the Policy. Default value: `false`. Valid values:
+        :param pulumi.Input[_builtins.str] document: Field `document` has been deprecated from provider version 1.114.0. New field `policy_document` instead. This parameter conflicts with `policy_document`, `version`, `statement`.
+        :param pulumi.Input[_builtins.bool] force: Set to `true` to detach the policy from users, groups, and roles and delete its non-default versions before deletion. Defaults to `false`.
         :param pulumi.Input[_builtins.str] name: Field `name` has been deprecated from provider version 1.114.0. New field `policy_name` instead.
-        :param pulumi.Input[_builtins.str] policy_document: The content of the policy. The maximum length is 6144 bytes.
+        :param pulumi.Input[_builtins.str] policy_document: The policy as a JSON string, up to 6144 bytes. Use `jsonencode` or a JSON heredoc. Supply this argument unless using the deprecated `document` or `statement` form; it conflicts with `document`, `version`, and `statement`.
         :param pulumi.Input[_builtins.str] policy_name: The policy name. It can be 1 to 128 characters in length and can contain English letters, digits, and dashes (-).
         :param pulumi.Input[_builtins.str] rotate_strategy: The automatic rotation mechanism of policy versions can delete historical policy versions. The default value is None. Valid values:
                - `None`: Turn off the rotation mechanism.
                - `DeleteOldestNonDefaultVersionWhenLimitExceeded`: When the number of permission policy versions exceeds the limit, the oldest and inactive version is deleted.
-        :param pulumi.Input[Sequence[pulumi.Input['PolicyStatementArgs']]] statements: Field `statement` has been deprecated from provider version 1.49.0. New field `document` instead. See `statement` below.
+        :param pulumi.Input[Sequence[pulumi.Input['PolicyStatementArgs']]] statements: Field `statement` has been deprecated from provider version 1.49.0. New field `document` instead. See `statement` below. This parameter conflicts with `document`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The list of tags on the policy.
-        :param pulumi.Input[_builtins.str] type: The type of the policy.
-        :param pulumi.Input[_builtins.str] version: Field `version` has been deprecated from provider version 1.49.0. New field `document` instead.
-        :param pulumi.Input[_builtins.str] version_id: The ID of the default policy version.
+        :param pulumi.Input[_builtins.str] type: (String) The type of the policy.
+        :param pulumi.Input[_builtins.str] version: Field `version` has been deprecated from provider version 1.49.0. New field `document` instead. Default Value: `1`. Valid values: `1`. This parameter conflicts with `document`.
+        :param pulumi.Input[_builtins.str] version_id: (String) The ID of the default policy version.
         """
         if attachment_count is not None:
             pulumi.set(__self__, "attachment_count", attachment_count)
@@ -293,7 +293,7 @@ class _PolicyState:
     @pulumi.getter(name="attachmentCount")
     def attachment_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Number of attachments of the policy.
+        (Int) Number of attachments of the policy.
         """
         return pulumi.get(self, "attachment_count")
 
@@ -305,7 +305,7 @@ class _PolicyState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.246.0) The create time of the policy.
+        (String, Available since v1.246.0) The create time of the policy.
         """
         return pulumi.get(self, "create_time")
 
@@ -317,7 +317,7 @@ class _PolicyState:
     @pulumi.getter(name="defaultVersion")
     def default_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The default version ID of the policy.
+        (String) The default version ID of the policy.
         """
         return pulumi.get(self, "default_version")
 
@@ -342,7 +342,7 @@ class _PolicyState:
     @_utilities.deprecated("""Field 'document' has been deprecated from provider version 1.114.0. New field 'policy_document' instead.""")
     def document(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Field `document` has been deprecated from provider version 1.114.0. New field `policy_document` instead.
+        Field `document` has been deprecated from provider version 1.114.0. New field `policy_document` instead. This parameter conflicts with `policy_document`, `version`, `statement`.
         """
         return pulumi.get(self, "document")
 
@@ -354,7 +354,7 @@ class _PolicyState:
     @pulumi.getter
     def force(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether to force delete the Policy. Default value: `false`. Valid values:
+        Set to `true` to detach the policy from users, groups, and roles and delete its non-default versions before deletion. Defaults to `false`.
         """
         return pulumi.get(self, "force")
 
@@ -379,7 +379,7 @@ class _PolicyState:
     @pulumi.getter(name="policyDocument")
     def policy_document(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The content of the policy. The maximum length is 6144 bytes.
+        The policy as a JSON string, up to 6144 bytes. Use `jsonencode` or a JSON heredoc. Supply this argument unless using the deprecated `document` or `statement` form; it conflicts with `document`, `version`, and `statement`.
         """
         return pulumi.get(self, "policy_document")
 
@@ -418,7 +418,7 @@ class _PolicyState:
     @_utilities.deprecated("""Field 'statement' has been deprecated from version 1.49.0, and use field 'document' to replace. """)
     def statements(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['PolicyStatementArgs']]]]:
         """
-        Field `statement` has been deprecated from provider version 1.49.0. New field `document` instead. See `statement` below.
+        Field `statement` has been deprecated from provider version 1.49.0. New field `document` instead. See `statement` below. This parameter conflicts with `document`.
         """
         return pulumi.get(self, "statements")
 
@@ -442,7 +442,7 @@ class _PolicyState:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the policy.
+        (String) The type of the policy.
         """
         return pulumi.get(self, "type")
 
@@ -455,7 +455,7 @@ class _PolicyState:
     @_utilities.deprecated("""Field 'version' has been deprecated from version 1.49.0, and use field 'document' to replace. """)
     def version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Field `version` has been deprecated from provider version 1.49.0. New field `document` instead.
+        Field `version` has been deprecated from provider version 1.49.0. New field `document` instead. Default Value: `1`. Valid values: `1`. This parameter conflicts with `document`.
         """
         return pulumi.get(self, "version")
 
@@ -467,7 +467,7 @@ class _PolicyState:
     @pulumi.getter(name="versionId")
     def version_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the default policy version.
+        (String) The ID of the default policy version.
         """
         return pulumi.get(self, "version_id")
 
@@ -500,7 +500,7 @@ class Policy(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.0.0.
 
-        > **NOTE:** When you want to destroy this resource forcefully(means remove all the relationships associated with it automatically and then destroy it) without set `force`  with `true` at beginning, you need add `force = true` to configuration file and run `pulumi preview`, then you can delete resource forcefully.
+        > **NOTE:** To have Terraform detach this policy from RAM users, groups, and roles and delete its non-default versions before deletion, set `force = true` and run `pulumi up` while the policy is still in the configuration. The delete operation uses the value saved in state.
 
         > **NOTE:** Each strategy can have a maximum of five versions. When the number of versions reaches five, the oldest version is not automatically deleted by default. You need to explicitly set `rotate_strategy = DeleteOldestNonDefaultVersionWhenLimitExceeded` to automatically delete the oldest version.
 
@@ -521,22 +521,22 @@ class Policy(pulumi.CustomResource):
             max=99999)
         policy = alicloud.ram.Policy("policy",
             policy_name=f"tf-example-{default['result']}",
-            policy_document=\"\"\"  {
-            \\"Statement\\": [
-              {
-                \\"Action\\": [
-                  \\"oss:ListObjects\\",
-                  \\"oss:GetObject\\"
-                ],
-                \\"Effect\\": \\"Allow\\",
-                \\"Resource\\": [
-                  \\"acs:oss:*:*:mybucket\\",
-                  \\"acs:oss:*:*:mybucket/*\\"
-                ]
-              }
-            ],
-              \\"Version\\": \\"1\\"
-          }
+            policy_document=\"\"\"{
+          \\"Statement\\": [
+            {
+              \\"Action\\": [
+                \\"oss:ListObjects\\",
+                \\"oss:GetObject\\"
+              ],
+              \\"Effect\\": \\"Allow\\",
+              \\"Resource\\": [
+                \\"acs:oss:*:*:mybucket\\",
+                \\"acs:oss:*:*:mybucket/*\\"
+              ]
+            }
+          ],
+            \\"Version\\": \\"1\\"
+        }
         \"\"\",
             description="this is a policy test")
         ```
@@ -555,17 +555,17 @@ class Policy(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] description: The description of the policy. It can be 1 to 1024 characters in length.
-        :param pulumi.Input[_builtins.str] document: Field `document` has been deprecated from provider version 1.114.0. New field `policy_document` instead.
-        :param pulumi.Input[_builtins.bool] force: Specifies whether to force delete the Policy. Default value: `false`. Valid values:
+        :param pulumi.Input[_builtins.str] document: Field `document` has been deprecated from provider version 1.114.0. New field `policy_document` instead. This parameter conflicts with `policy_document`, `version`, `statement`.
+        :param pulumi.Input[_builtins.bool] force: Set to `true` to detach the policy from users, groups, and roles and delete its non-default versions before deletion. Defaults to `false`.
         :param pulumi.Input[_builtins.str] name: Field `name` has been deprecated from provider version 1.114.0. New field `policy_name` instead.
-        :param pulumi.Input[_builtins.str] policy_document: The content of the policy. The maximum length is 6144 bytes.
+        :param pulumi.Input[_builtins.str] policy_document: The policy as a JSON string, up to 6144 bytes. Use `jsonencode` or a JSON heredoc. Supply this argument unless using the deprecated `document` or `statement` form; it conflicts with `document`, `version`, and `statement`.
         :param pulumi.Input[_builtins.str] policy_name: The policy name. It can be 1 to 128 characters in length and can contain English letters, digits, and dashes (-).
         :param pulumi.Input[_builtins.str] rotate_strategy: The automatic rotation mechanism of policy versions can delete historical policy versions. The default value is None. Valid values:
                - `None`: Turn off the rotation mechanism.
                - `DeleteOldestNonDefaultVersionWhenLimitExceeded`: When the number of permission policy versions exceeds the limit, the oldest and inactive version is deleted.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['PolicyStatementArgs', 'PolicyStatementArgsDict', 'outputs.PolicyStatement']]]] statements: Field `statement` has been deprecated from provider version 1.49.0. New field `document` instead. See `statement` below.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['PolicyStatementArgs', 'PolicyStatementArgsDict', 'outputs.PolicyStatement']]]] statements: Field `statement` has been deprecated from provider version 1.49.0. New field `document` instead. See `statement` below. This parameter conflicts with `document`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The list of tags on the policy.
-        :param pulumi.Input[_builtins.str] version: Field `version` has been deprecated from provider version 1.49.0. New field `document` instead.
+        :param pulumi.Input[_builtins.str] version: Field `version` has been deprecated from provider version 1.49.0. New field `document` instead. Default Value: `1`. Valid values: `1`. This parameter conflicts with `document`.
         """
         ...
     @overload
@@ -580,7 +580,7 @@ class Policy(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.0.0.
 
-        > **NOTE:** When you want to destroy this resource forcefully(means remove all the relationships associated with it automatically and then destroy it) without set `force`  with `true` at beginning, you need add `force = true` to configuration file and run `pulumi preview`, then you can delete resource forcefully.
+        > **NOTE:** To have Terraform detach this policy from RAM users, groups, and roles and delete its non-default versions before deletion, set `force = true` and run `pulumi up` while the policy is still in the configuration. The delete operation uses the value saved in state.
 
         > **NOTE:** Each strategy can have a maximum of five versions. When the number of versions reaches five, the oldest version is not automatically deleted by default. You need to explicitly set `rotate_strategy = DeleteOldestNonDefaultVersionWhenLimitExceeded` to automatically delete the oldest version.
 
@@ -601,22 +601,22 @@ class Policy(pulumi.CustomResource):
             max=99999)
         policy = alicloud.ram.Policy("policy",
             policy_name=f"tf-example-{default['result']}",
-            policy_document=\"\"\"  {
-            \\"Statement\\": [
-              {
-                \\"Action\\": [
-                  \\"oss:ListObjects\\",
-                  \\"oss:GetObject\\"
-                ],
-                \\"Effect\\": \\"Allow\\",
-                \\"Resource\\": [
-                  \\"acs:oss:*:*:mybucket\\",
-                  \\"acs:oss:*:*:mybucket/*\\"
-                ]
-              }
-            ],
-              \\"Version\\": \\"1\\"
-          }
+            policy_document=\"\"\"{
+          \\"Statement\\": [
+            {
+              \\"Action\\": [
+                \\"oss:ListObjects\\",
+                \\"oss:GetObject\\"
+              ],
+              \\"Effect\\": \\"Allow\\",
+              \\"Resource\\": [
+                \\"acs:oss:*:*:mybucket\\",
+                \\"acs:oss:*:*:mybucket/*\\"
+              ]
+            }
+          ],
+            \\"Version\\": \\"1\\"
+        }
         \"\"\",
             description="this is a policy test")
         ```
@@ -713,23 +713,23 @@ class Policy(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.int] attachment_count: Number of attachments of the policy.
-        :param pulumi.Input[_builtins.str] create_time: (Available since v1.246.0) The create time of the policy.
-        :param pulumi.Input[_builtins.str] default_version: The default version ID of the policy.
+        :param pulumi.Input[_builtins.int] attachment_count: (Int) Number of attachments of the policy.
+        :param pulumi.Input[_builtins.str] create_time: (String, Available since v1.246.0) The create time of the policy.
+        :param pulumi.Input[_builtins.str] default_version: (String) The default version ID of the policy.
         :param pulumi.Input[_builtins.str] description: The description of the policy. It can be 1 to 1024 characters in length.
-        :param pulumi.Input[_builtins.str] document: Field `document` has been deprecated from provider version 1.114.0. New field `policy_document` instead.
-        :param pulumi.Input[_builtins.bool] force: Specifies whether to force delete the Policy. Default value: `false`. Valid values:
+        :param pulumi.Input[_builtins.str] document: Field `document` has been deprecated from provider version 1.114.0. New field `policy_document` instead. This parameter conflicts with `policy_document`, `version`, `statement`.
+        :param pulumi.Input[_builtins.bool] force: Set to `true` to detach the policy from users, groups, and roles and delete its non-default versions before deletion. Defaults to `false`.
         :param pulumi.Input[_builtins.str] name: Field `name` has been deprecated from provider version 1.114.0. New field `policy_name` instead.
-        :param pulumi.Input[_builtins.str] policy_document: The content of the policy. The maximum length is 6144 bytes.
+        :param pulumi.Input[_builtins.str] policy_document: The policy as a JSON string, up to 6144 bytes. Use `jsonencode` or a JSON heredoc. Supply this argument unless using the deprecated `document` or `statement` form; it conflicts with `document`, `version`, and `statement`.
         :param pulumi.Input[_builtins.str] policy_name: The policy name. It can be 1 to 128 characters in length and can contain English letters, digits, and dashes (-).
         :param pulumi.Input[_builtins.str] rotate_strategy: The automatic rotation mechanism of policy versions can delete historical policy versions. The default value is None. Valid values:
                - `None`: Turn off the rotation mechanism.
                - `DeleteOldestNonDefaultVersionWhenLimitExceeded`: When the number of permission policy versions exceeds the limit, the oldest and inactive version is deleted.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['PolicyStatementArgs', 'PolicyStatementArgsDict', 'outputs.PolicyStatement']]]] statements: Field `statement` has been deprecated from provider version 1.49.0. New field `document` instead. See `statement` below.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['PolicyStatementArgs', 'PolicyStatementArgsDict', 'outputs.PolicyStatement']]]] statements: Field `statement` has been deprecated from provider version 1.49.0. New field `document` instead. See `statement` below. This parameter conflicts with `document`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The list of tags on the policy.
-        :param pulumi.Input[_builtins.str] type: The type of the policy.
-        :param pulumi.Input[_builtins.str] version: Field `version` has been deprecated from provider version 1.49.0. New field `document` instead.
-        :param pulumi.Input[_builtins.str] version_id: The ID of the default policy version.
+        :param pulumi.Input[_builtins.str] type: (String) The type of the policy.
+        :param pulumi.Input[_builtins.str] version: Field `version` has been deprecated from provider version 1.49.0. New field `document` instead. Default Value: `1`. Valid values: `1`. This parameter conflicts with `document`.
+        :param pulumi.Input[_builtins.str] version_id: (String) The ID of the default policy version.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -792,7 +792,7 @@ class Policy(pulumi.CustomResource):
     @pulumi.getter(name="attachmentCount")
     def attachment_count(self) -> pulumi.Output[_builtins.int]:
         """
-        Number of attachments of the policy.
+        (Int) Number of attachments of the policy.
         """
         return pulumi.get(self, "attachment_count")
 
@@ -800,7 +800,7 @@ class Policy(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.246.0) The create time of the policy.
+        (String, Available since v1.246.0) The create time of the policy.
         """
         return pulumi.get(self, "create_time")
 
@@ -808,7 +808,7 @@ class Policy(pulumi.CustomResource):
     @pulumi.getter(name="defaultVersion")
     def default_version(self) -> pulumi.Output[_builtins.str]:
         """
-        The default version ID of the policy.
+        (String) The default version ID of the policy.
         """
         return pulumi.get(self, "default_version")
 
@@ -825,7 +825,7 @@ class Policy(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'document' has been deprecated from provider version 1.114.0. New field 'policy_document' instead.""")
     def document(self) -> pulumi.Output[_builtins.str]:
         """
-        Field `document` has been deprecated from provider version 1.114.0. New field `policy_document` instead.
+        Field `document` has been deprecated from provider version 1.114.0. New field `policy_document` instead. This parameter conflicts with `policy_document`, `version`, `statement`.
         """
         return pulumi.get(self, "document")
 
@@ -833,7 +833,7 @@ class Policy(pulumi.CustomResource):
     @pulumi.getter
     def force(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Specifies whether to force delete the Policy. Default value: `false`. Valid values:
+        Set to `true` to detach the policy from users, groups, and roles and delete its non-default versions before deletion. Defaults to `false`.
         """
         return pulumi.get(self, "force")
 
@@ -850,7 +850,7 @@ class Policy(pulumi.CustomResource):
     @pulumi.getter(name="policyDocument")
     def policy_document(self) -> pulumi.Output[_builtins.str]:
         """
-        The content of the policy. The maximum length is 6144 bytes.
+        The policy as a JSON string, up to 6144 bytes. Use `jsonencode` or a JSON heredoc. Supply this argument unless using the deprecated `document` or `statement` form; it conflicts with `document`, `version`, and `statement`.
         """
         return pulumi.get(self, "policy_document")
 
@@ -877,7 +877,7 @@ class Policy(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'statement' has been deprecated from version 1.49.0, and use field 'document' to replace. """)
     def statements(self) -> pulumi.Output[Sequence['outputs.PolicyStatement']]:
         """
-        Field `statement` has been deprecated from provider version 1.49.0. New field `document` instead. See `statement` below.
+        Field `statement` has been deprecated from provider version 1.49.0. New field `document` instead. See `statement` below. This parameter conflicts with `document`.
         """
         return pulumi.get(self, "statements")
 
@@ -893,7 +893,7 @@ class Policy(pulumi.CustomResource):
     @pulumi.getter
     def type(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of the policy.
+        (String) The type of the policy.
         """
         return pulumi.get(self, "type")
 
@@ -902,7 +902,7 @@ class Policy(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'version' has been deprecated from version 1.49.0, and use field 'document' to replace. """)
     def version(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Field `version` has been deprecated from provider version 1.49.0. New field `document` instead.
+        Field `version` has been deprecated from provider version 1.49.0. New field `document` instead. Default Value: `1`. Valid values: `1`. This parameter conflicts with `document`.
         """
         return pulumi.get(self, "version")
 
@@ -910,7 +910,7 @@ class Policy(pulumi.CustomResource):
     @pulumi.getter(name="versionId")
     def version_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the default policy version.
+        (String) The ID of the default policy version.
         """
         return pulumi.get(self, "version_id")
 

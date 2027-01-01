@@ -98,31 +98,31 @@ type CapacityReservation struct {
 	Description pulumi.StringPtrOutput `pulumi:"description"`
 	// Specifies whether to pre-check the API request. Valid values: `true` and `false`.
 	DryRun pulumi.BoolPtrOutput `pulumi:"dryRun"`
-	// end time of the capacity reservation. the capacity reservation will be  released at the end time automatically if set. otherwise it will last until manually released
+	// The expiration time of the capacity reservation service. The time format follows the ISO 8601 standard and must use UTC +0 time, in the format `yyyy-MM-ddTHH:mm:ssZ`. This parameter takes effect only when `endTimeType` is set to `Limited`. Example: `2021-10-30T06:32:00Z`.
 	EndTime pulumi.StringOutput `pulumi:"endTime"`
-	// Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit.
+	// Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit. Valid values: `Limited`, `Unlimited`.
 	EndTimeType pulumi.StringOutput `pulumi:"endTimeType"`
 	// The total number of instances that need to be reserved within the capacity reservation.
 	InstanceAmount pulumi.IntOutput `pulumi:"instanceAmount"`
 	// Instance type. Currently, you can only set the capacity reservation service for one instance type.
 	InstanceType pulumi.StringOutput `pulumi:"instanceType"`
-	// The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: Open
+	// The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: `Open` Valid values: `Open`, `Target`.
 	MatchCriteria pulumi.StringOutput `pulumi:"matchCriteria"`
-	// The payment type of the resource
+	// (String) The payment type of the resource
 	PaymentType pulumi.StringOutput `pulumi:"paymentType"`
-	// platform of the capacity reservation, value range `windows`, `linux`.
+	// platform of the capacity reservation, value range `windows`, `linux`. Valid values: `linux`, `windows`.
 	Platform pulumi.StringOutput `pulumi:"platform"`
 	// The resource group id.
 	ResourceGroupId pulumi.StringPtrOutput `pulumi:"resourceGroupId"`
-	// time of the capacity reservation which become active.
+	// (String) time of the capacity reservation which become active.
 	StartTime pulumi.StringOutput `pulumi:"startTime"`
-	// The capacity is scheduled to take effect. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
+	// (String) The capacity is scheduled to take effect. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
 	StartTimeType pulumi.StringOutput `pulumi:"startTimeType"`
-	// The status of the capacity reservation.
+	// (String) The status of the capacity reservation.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The tag of the resource.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
-	// This parameter is under test and is not yet open for use.
+	// (String) This parameter is under test and is not yet open for use.
 	TimeSlot pulumi.StringOutput `pulumi:"timeSlot"`
 	// The ID of the zone in the region to which the capacity reservation service belongs. Currently, it is only supported to create a capacity reservation service in one zone.
 	ZoneIds pulumi.StringArrayOutput `pulumi:"zoneIds"`
@@ -173,31 +173,31 @@ type capacityReservationState struct {
 	Description *string `pulumi:"description"`
 	// Specifies whether to pre-check the API request. Valid values: `true` and `false`.
 	DryRun *bool `pulumi:"dryRun"`
-	// end time of the capacity reservation. the capacity reservation will be  released at the end time automatically if set. otherwise it will last until manually released
+	// The expiration time of the capacity reservation service. The time format follows the ISO 8601 standard and must use UTC +0 time, in the format `yyyy-MM-ddTHH:mm:ssZ`. This parameter takes effect only when `endTimeType` is set to `Limited`. Example: `2021-10-30T06:32:00Z`.
 	EndTime *string `pulumi:"endTime"`
-	// Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit.
+	// Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit. Valid values: `Limited`, `Unlimited`.
 	EndTimeType *string `pulumi:"endTimeType"`
 	// The total number of instances that need to be reserved within the capacity reservation.
 	InstanceAmount *int `pulumi:"instanceAmount"`
 	// Instance type. Currently, you can only set the capacity reservation service for one instance type.
 	InstanceType *string `pulumi:"instanceType"`
-	// The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: Open
+	// The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: `Open` Valid values: `Open`, `Target`.
 	MatchCriteria *string `pulumi:"matchCriteria"`
-	// The payment type of the resource
+	// (String) The payment type of the resource
 	PaymentType *string `pulumi:"paymentType"`
-	// platform of the capacity reservation, value range `windows`, `linux`.
+	// platform of the capacity reservation, value range `windows`, `linux`. Valid values: `linux`, `windows`.
 	Platform *string `pulumi:"platform"`
 	// The resource group id.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// time of the capacity reservation which become active.
+	// (String) time of the capacity reservation which become active.
 	StartTime *string `pulumi:"startTime"`
-	// The capacity is scheduled to take effect. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
+	// (String) The capacity is scheduled to take effect. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
 	StartTimeType *string `pulumi:"startTimeType"`
-	// The status of the capacity reservation.
+	// (String) The status of the capacity reservation.
 	Status *string `pulumi:"status"`
 	// The tag of the resource.
 	Tags map[string]string `pulumi:"tags"`
-	// This parameter is under test and is not yet open for use.
+	// (String) This parameter is under test and is not yet open for use.
 	TimeSlot *string `pulumi:"timeSlot"`
 	// The ID of the zone in the region to which the capacity reservation service belongs. Currently, it is only supported to create a capacity reservation service in one zone.
 	ZoneIds []string `pulumi:"zoneIds"`
@@ -210,31 +210,31 @@ type CapacityReservationState struct {
 	Description pulumi.StringPtrInput
 	// Specifies whether to pre-check the API request. Valid values: `true` and `false`.
 	DryRun pulumi.BoolPtrInput
-	// end time of the capacity reservation. the capacity reservation will be  released at the end time automatically if set. otherwise it will last until manually released
+	// The expiration time of the capacity reservation service. The time format follows the ISO 8601 standard and must use UTC +0 time, in the format `yyyy-MM-ddTHH:mm:ssZ`. This parameter takes effect only when `endTimeType` is set to `Limited`. Example: `2021-10-30T06:32:00Z`.
 	EndTime pulumi.StringPtrInput
-	// Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit.
+	// Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit. Valid values: `Limited`, `Unlimited`.
 	EndTimeType pulumi.StringPtrInput
 	// The total number of instances that need to be reserved within the capacity reservation.
 	InstanceAmount pulumi.IntPtrInput
 	// Instance type. Currently, you can only set the capacity reservation service for one instance type.
 	InstanceType pulumi.StringPtrInput
-	// The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: Open
+	// The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: `Open` Valid values: `Open`, `Target`.
 	MatchCriteria pulumi.StringPtrInput
-	// The payment type of the resource
+	// (String) The payment type of the resource
 	PaymentType pulumi.StringPtrInput
-	// platform of the capacity reservation, value range `windows`, `linux`.
+	// platform of the capacity reservation, value range `windows`, `linux`. Valid values: `linux`, `windows`.
 	Platform pulumi.StringPtrInput
 	// The resource group id.
 	ResourceGroupId pulumi.StringPtrInput
-	// time of the capacity reservation which become active.
+	// (String) time of the capacity reservation which become active.
 	StartTime pulumi.StringPtrInput
-	// The capacity is scheduled to take effect. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
+	// (String) The capacity is scheduled to take effect. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
 	StartTimeType pulumi.StringPtrInput
-	// The status of the capacity reservation.
+	// (String) The status of the capacity reservation.
 	Status pulumi.StringPtrInput
 	// The tag of the resource.
 	Tags pulumi.StringMapInput
-	// This parameter is under test and is not yet open for use.
+	// (String) This parameter is under test and is not yet open for use.
 	TimeSlot pulumi.StringPtrInput
 	// The ID of the zone in the region to which the capacity reservation service belongs. Currently, it is only supported to create a capacity reservation service in one zone.
 	ZoneIds pulumi.StringArrayInput
@@ -257,17 +257,17 @@ type capacityReservationArgs struct {
 	Description *string `pulumi:"description"`
 	// Specifies whether to pre-check the API request. Valid values: `true` and `false`.
 	DryRun *bool `pulumi:"dryRun"`
-	// end time of the capacity reservation. the capacity reservation will be  released at the end time automatically if set. otherwise it will last until manually released
+	// The expiration time of the capacity reservation service. The time format follows the ISO 8601 standard and must use UTC +0 time, in the format `yyyy-MM-ddTHH:mm:ssZ`. This parameter takes effect only when `endTimeType` is set to `Limited`. Example: `2021-10-30T06:32:00Z`.
 	EndTime *string `pulumi:"endTime"`
-	// Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit.
+	// Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit. Valid values: `Limited`, `Unlimited`.
 	EndTimeType *string `pulumi:"endTimeType"`
 	// The total number of instances that need to be reserved within the capacity reservation.
 	InstanceAmount int `pulumi:"instanceAmount"`
 	// Instance type. Currently, you can only set the capacity reservation service for one instance type.
 	InstanceType string `pulumi:"instanceType"`
-	// The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: Open
+	// The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: `Open` Valid values: `Open`, `Target`.
 	MatchCriteria *string `pulumi:"matchCriteria"`
-	// platform of the capacity reservation, value range `windows`, `linux`.
+	// platform of the capacity reservation, value range `windows`, `linux`. Valid values: `linux`, `windows`.
 	Platform *string `pulumi:"platform"`
 	// The resource group id.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
@@ -285,17 +285,17 @@ type CapacityReservationArgs struct {
 	Description pulumi.StringPtrInput
 	// Specifies whether to pre-check the API request. Valid values: `true` and `false`.
 	DryRun pulumi.BoolPtrInput
-	// end time of the capacity reservation. the capacity reservation will be  released at the end time automatically if set. otherwise it will last until manually released
+	// The expiration time of the capacity reservation service. The time format follows the ISO 8601 standard and must use UTC +0 time, in the format `yyyy-MM-ddTHH:mm:ssZ`. This parameter takes effect only when `endTimeType` is set to `Limited`. Example: `2021-10-30T06:32:00Z`.
 	EndTime pulumi.StringPtrInput
-	// Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit.
+	// Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit. Valid values: `Limited`, `Unlimited`.
 	EndTimeType pulumi.StringPtrInput
 	// The total number of instances that need to be reserved within the capacity reservation.
 	InstanceAmount pulumi.IntInput
 	// Instance type. Currently, you can only set the capacity reservation service for one instance type.
 	InstanceType pulumi.StringInput
-	// The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: Open
+	// The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: `Open` Valid values: `Open`, `Target`.
 	MatchCriteria pulumi.StringPtrInput
-	// platform of the capacity reservation, value range `windows`, `linux`.
+	// platform of the capacity reservation, value range `windows`, `linux`. Valid values: `linux`, `windows`.
 	Platform pulumi.StringPtrInput
 	// The resource group id.
 	ResourceGroupId pulumi.StringPtrInput
@@ -407,12 +407,12 @@ func (o CapacityReservationOutput) DryRun() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *CapacityReservation) pulumi.BoolPtrOutput { return v.DryRun }).(pulumi.BoolPtrOutput)
 }
 
-// end time of the capacity reservation. the capacity reservation will be  released at the end time automatically if set. otherwise it will last until manually released
+// The expiration time of the capacity reservation service. The time format follows the ISO 8601 standard and must use UTC +0 time, in the format `yyyy-MM-ddTHH:mm:ssZ`. This parameter takes effect only when `endTimeType` is set to `Limited`. Example: `2021-10-30T06:32:00Z`.
 func (o CapacityReservationOutput) EndTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *CapacityReservation) pulumi.StringOutput { return v.EndTime }).(pulumi.StringOutput)
 }
 
-// Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit.
+// Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit. Valid values: `Limited`, `Unlimited`.
 func (o CapacityReservationOutput) EndTimeType() pulumi.StringOutput {
 	return o.ApplyT(func(v *CapacityReservation) pulumi.StringOutput { return v.EndTimeType }).(pulumi.StringOutput)
 }
@@ -427,17 +427,17 @@ func (o CapacityReservationOutput) InstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v *CapacityReservation) pulumi.StringOutput { return v.InstanceType }).(pulumi.StringOutput)
 }
 
-// The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: Open
+// The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: `Open` Valid values: `Open`, `Target`.
 func (o CapacityReservationOutput) MatchCriteria() pulumi.StringOutput {
 	return o.ApplyT(func(v *CapacityReservation) pulumi.StringOutput { return v.MatchCriteria }).(pulumi.StringOutput)
 }
 
-// The payment type of the resource
+// (String) The payment type of the resource
 func (o CapacityReservationOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v *CapacityReservation) pulumi.StringOutput { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// platform of the capacity reservation, value range `windows`, `linux`.
+// platform of the capacity reservation, value range `windows`, `linux`. Valid values: `linux`, `windows`.
 func (o CapacityReservationOutput) Platform() pulumi.StringOutput {
 	return o.ApplyT(func(v *CapacityReservation) pulumi.StringOutput { return v.Platform }).(pulumi.StringOutput)
 }
@@ -447,17 +447,17 @@ func (o CapacityReservationOutput) ResourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *CapacityReservation) pulumi.StringPtrOutput { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }
 
-// time of the capacity reservation which become active.
+// (String) time of the capacity reservation which become active.
 func (o CapacityReservationOutput) StartTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *CapacityReservation) pulumi.StringOutput { return v.StartTime }).(pulumi.StringOutput)
 }
 
-// The capacity is scheduled to take effect. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
+// (String) The capacity is scheduled to take effect. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
 func (o CapacityReservationOutput) StartTimeType() pulumi.StringOutput {
 	return o.ApplyT(func(v *CapacityReservation) pulumi.StringOutput { return v.StartTimeType }).(pulumi.StringOutput)
 }
 
-// The status of the capacity reservation.
+// (String) The status of the capacity reservation.
 func (o CapacityReservationOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *CapacityReservation) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
@@ -467,7 +467,7 @@ func (o CapacityReservationOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *CapacityReservation) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// This parameter is under test and is not yet open for use.
+// (String) This parameter is under test and is not yet open for use.
 func (o CapacityReservationOutput) TimeSlot() pulumi.StringOutput {
 	return o.ApplyT(func(v *CapacityReservation) pulumi.StringOutput { return v.TimeSlot }).(pulumi.StringOutput)
 }

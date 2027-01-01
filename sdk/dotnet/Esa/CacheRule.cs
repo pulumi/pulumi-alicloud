@@ -115,7 +115,7 @@ namespace Pulumi.AliCloud.Esa
         public Output<string?> CacheReserveEligibility { get; private set; } = null!;
 
         /// <summary>
-        /// Cache Rule Id.
+        /// (Int) Cache Rule Id.
         /// </summary>
         [Output("cacheRuleId")]
         public Output<int> CacheRuleId { get; private set; } = null!;
@@ -172,7 +172,7 @@ namespace Pulumi.AliCloud.Esa
         public Output<string?> PostBodyCacheKey { get; private set; } = null!;
 
         /// <summary>
-        /// Body size limit. The value is a numeric value in KB. Body sizes from 1 KB to 8 KB are supported. If the value is empty, it defaults to 8 KB.
+        /// Body size limit. The value is a numeric value in KB. Body sizes from 1 KB to 8 KB are supported. If the value is empty, it defaults to `8` KB.
         /// </summary>
         [Output("postBodySizeLimit")]
         public Output<string?> PostBodySizeLimit { get; private set; } = null!;
@@ -234,7 +234,7 @@ namespace Pulumi.AliCloud.Esa
         public Output<string> SiteId { get; private set; } = null!;
 
         /// <summary>
-        /// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+        /// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `Version` 0.
         /// </summary>
         [Output("siteVersion")]
         public Output<int?> SiteVersion { get; private set; } = null!;
@@ -397,7 +397,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? PostBodyCacheKey { get; set; }
 
         /// <summary>
-        /// Body size limit. The value is a numeric value in KB. Body sizes from 1 KB to 8 KB are supported. If the value is empty, it defaults to 8 KB.
+        /// Body size limit. The value is a numeric value in KB. Body sizes from 1 KB to 8 KB are supported. If the value is empty, it defaults to `8` KB.
         /// </summary>
         [Input("postBodySizeLimit")]
         public Input<string>? PostBodySizeLimit { get; set; }
@@ -459,7 +459,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<string> SiteId { get; set; } = null!;
 
         /// <summary>
-        /// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+        /// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `Version` 0.
         /// </summary>
         [Input("siteVersion")]
         public Input<int>? SiteVersion { get; set; }
@@ -533,7 +533,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? CacheReserveEligibility { get; set; }
 
         /// <summary>
-        /// Cache Rule Id.
+        /// (Int) Cache Rule Id.
         /// </summary>
         [Input("cacheRuleId")]
         public Input<int>? CacheRuleId { get; set; }
@@ -590,7 +590,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? PostBodyCacheKey { get; set; }
 
         /// <summary>
-        /// Body size limit. The value is a numeric value in KB. Body sizes from 1 KB to 8 KB are supported. If the value is empty, it defaults to 8 KB.
+        /// Body size limit. The value is a numeric value in KB. Body sizes from 1 KB to 8 KB are supported. If the value is empty, it defaults to `8` KB.
         /// </summary>
         [Input("postBodySizeLimit")]
         public Input<string>? PostBodySizeLimit { get; set; }
@@ -652,7 +652,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? SiteId { get; set; }
 
         /// <summary>
-        /// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+        /// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `Version` 0.
         /// </summary>
         [Input("siteVersion")]
         public Input<int>? SiteVersion { get; set; }

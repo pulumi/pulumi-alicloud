@@ -54,7 +54,7 @@ class GetCertificatesResult:
     @pulumi.getter(name="certificateSource")
     def certificate_source(self) -> Optional[_builtins.str]:
         """
-        The source of the certificate.
+        (String) The source of the certificate.
         """
         return pulumi.get(self, "certificate_source")
 
@@ -62,7 +62,7 @@ class GetCertificatesResult:
     @pulumi.getter(name="certificateStatus")
     def certificate_status(self) -> Optional[_builtins.str]:
         """
-        The status of the certificate.
+        (String) The status of the certificate.
         """
         return pulumi.get(self, "certificate_status")
 
@@ -70,7 +70,7 @@ class GetCertificatesResult:
     @pulumi.getter
     def certificates(self) -> Sequence['outputs.GetCertificatesCertificateResult']:
         """
-        A list of Instance Certificate Entries. Each element contains the following attributes:
+        A list of Instance Certificate Entries.
         """
         return pulumi.get(self, "certificates")
 
@@ -86,7 +86,7 @@ class GetCertificatesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Instance Certificate IDs.
+        (List) A list of Instance Certificate IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -94,7 +94,7 @@ class GetCertificatesResult:
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the certificate instance that issued this certificate.
+        (String) The ID of the certificate instance that issued this certificate.
         """
         return pulumi.get(self, "instance_id")
 

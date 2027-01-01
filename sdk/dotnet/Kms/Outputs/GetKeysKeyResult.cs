@@ -14,71 +14,71 @@ namespace Pulumi.AliCloud.Kms.Outputs
     public sealed class GetKeysKeyResult
     {
         /// <summary>
-        /// The Alibaba Cloud Resource Name (ARN) of the key.
+        /// (String) The Alibaba Cloud Resource Name (ARN) of the key.
         /// </summary>
         public readonly string Arn;
         /// <summary>
-        /// (Available in 1.123.1+) Specifies whether to enable automatic key rotation.
+        /// (String, Available in 1.123.1+) Specifies whether to enable automatic key rotation.
         /// </summary>
         public readonly string AutomaticRotation;
         /// <summary>
-        /// Creation date of key.
+        /// (String) Creation date of key.
         /// </summary>
         public readonly string CreationDate;
         /// <summary>
-        /// The owner of the key.
+        /// (String) The owner of the key.
         /// </summary>
         public readonly string Creator;
         /// <summary>
-        /// Deletion date of key.
+        /// (String) Deletion date of key.
         /// </summary>
         public readonly string DeleteDate;
         /// <summary>
-        /// Description of the key.
+        /// (String) Description of the key.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// ID of the key.
+        /// (String) ID of the key.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// (Available in 1.123.1+)  ID of the key.
+        /// (String, Available in 1.123.1+)  ID of the key.
         /// </summary>
         public readonly string KeyId;
         /// <summary>
-        /// (Available in 1.123.1+)  The type of the CMK.
+        /// (String, Available in 1.123.1+)  The type of the CMK.
         /// </summary>
         public readonly string KeySpec;
         /// <summary>
-        /// (Available in 1.123.1+)  The usage of CMK.
+        /// (String, Available in 1.123.1+)  The usage of CMK.
         /// </summary>
         public readonly string KeyUsage;
         /// <summary>
-        /// (Available in 1.123.1+)  The date and time the last rotation was performed.
+        /// (String, Available in 1.123.1+)  The date and time the last rotation was performed.
         /// </summary>
         public readonly string LastRotationDate;
         /// <summary>
-        /// (Available in 1.123.1+)  The time and date the key material for the CMK expires.
+        /// (String, Available in 1.123.1+)  The time and date the key material for the CMK expires.
         /// </summary>
         public readonly string MaterialExpireTime;
         /// <summary>
-        /// (Available in 1.123.1+)  The time the next rotation is scheduled for execution.
+        /// (String, Available in 1.123.1+)  The time the next rotation is scheduled for execution.
         /// </summary>
         public readonly string NextRotationDate;
         /// <summary>
-        /// (Available in 1.123.1+)  The source of the key material for the CMK.
+        /// (String, Available in 1.123.1+)  The source of the key material for the CMK.
         /// </summary>
         public readonly string Origin;
         /// <summary>
-        /// (Available in 1.123.1+)  The ID of the current primary key version of the symmetric CMK.
+        /// (String, Available in 1.123.1+)  The ID of the current primary key version of the symmetric CMK.
         /// </summary>
         public readonly string PrimaryKeyVersion;
         /// <summary>
-        /// (Available in 1.123.1+)  The protection level of the CMK.
+        /// (String, Available in 1.123.1+)  The protection level of the CMK.
         /// </summary>
         public readonly string ProtectionLevel;
         /// <summary>
-        /// (Available in 1.123.1+)  The period of automatic key rotation.
+        /// (String, Available in 1.123.1+)  The period of automatic key rotation.
         /// </summary>
         public readonly string RotationInterval;
         /// <summary>

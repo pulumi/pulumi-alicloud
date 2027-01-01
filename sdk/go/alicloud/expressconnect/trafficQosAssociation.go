@@ -81,11 +81,11 @@ type TrafficQosAssociation struct {
 
 	// The ID of the associated instance.
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
-	// The type of the associated instance. Value: **physical connection** physical connection.
+	// The type of the associated instance. Value: **physical connection** physical connection. Valid values: `PHYSICALCONNECTION`.
 	InstanceType pulumi.StringOutput `pulumi:"instanceType"`
 	// The QoS policy ID.
 	QosId pulumi.StringOutput `pulumi:"qosId"`
-	// The status of the associated instance. Value:
+	// (String) The status of the associated instance. Value:
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -124,22 +124,22 @@ func GetTrafficQosAssociation(ctx *pulumi.Context,
 type trafficQosAssociationState struct {
 	// The ID of the associated instance.
 	InstanceId *string `pulumi:"instanceId"`
-	// The type of the associated instance. Value: **physical connection** physical connection.
+	// The type of the associated instance. Value: **physical connection** physical connection. Valid values: `PHYSICALCONNECTION`.
 	InstanceType *string `pulumi:"instanceType"`
 	// The QoS policy ID.
 	QosId *string `pulumi:"qosId"`
-	// The status of the associated instance. Value:
+	// (String) The status of the associated instance. Value:
 	Status *string `pulumi:"status"`
 }
 
 type TrafficQosAssociationState struct {
 	// The ID of the associated instance.
 	InstanceId pulumi.StringPtrInput
-	// The type of the associated instance. Value: **physical connection** physical connection.
+	// The type of the associated instance. Value: **physical connection** physical connection. Valid values: `PHYSICALCONNECTION`.
 	InstanceType pulumi.StringPtrInput
 	// The QoS policy ID.
 	QosId pulumi.StringPtrInput
-	// The status of the associated instance. Value:
+	// (String) The status of the associated instance. Value:
 	Status pulumi.StringPtrInput
 }
 
@@ -156,7 +156,7 @@ func TrafficQosAssociationExists(ctx *pulumi.Context,
 type trafficQosAssociationArgs struct {
 	// The ID of the associated instance.
 	InstanceId *string `pulumi:"instanceId"`
-	// The type of the associated instance. Value: **physical connection** physical connection.
+	// The type of the associated instance. Value: **physical connection** physical connection. Valid values: `PHYSICALCONNECTION`.
 	InstanceType *string `pulumi:"instanceType"`
 	// The QoS policy ID.
 	QosId string `pulumi:"qosId"`
@@ -166,7 +166,7 @@ type trafficQosAssociationArgs struct {
 type TrafficQosAssociationArgs struct {
 	// The ID of the associated instance.
 	InstanceId pulumi.StringPtrInput
-	// The type of the associated instance. Value: **physical connection** physical connection.
+	// The type of the associated instance. Value: **physical connection** physical connection. Valid values: `PHYSICALCONNECTION`.
 	InstanceType pulumi.StringPtrInput
 	// The QoS policy ID.
 	QosId pulumi.StringInput
@@ -264,7 +264,7 @@ func (o TrafficQosAssociationOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *TrafficQosAssociation) pulumi.StringOutput { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The type of the associated instance. Value: **physical connection** physical connection.
+// The type of the associated instance. Value: **physical connection** physical connection. Valid values: `PHYSICALCONNECTION`.
 func (o TrafficQosAssociationOutput) InstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v *TrafficQosAssociation) pulumi.StringOutput { return v.InstanceType }).(pulumi.StringOutput)
 }
@@ -274,7 +274,7 @@ func (o TrafficQosAssociationOutput) QosId() pulumi.StringOutput {
 	return o.ApplyT(func(v *TrafficQosAssociation) pulumi.StringOutput { return v.QosId }).(pulumi.StringOutput)
 }
 
-// The status of the associated instance. Value:
+// (String) The status of the associated instance. Value:
 func (o TrafficQosAssociationOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *TrafficQosAssociation) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

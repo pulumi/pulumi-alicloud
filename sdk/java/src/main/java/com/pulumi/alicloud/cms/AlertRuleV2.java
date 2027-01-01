@@ -11,7 +11,9 @@ import com.pulumi.alicloud.cms.outputs.AlertRuleV2ArmsIntegrationConfig;
 import com.pulumi.alicloud.cms.outputs.AlertRuleV2ConditionConfig;
 import com.pulumi.alicloud.cms.outputs.AlertRuleV2DatasourceConfig;
 import com.pulumi.alicloud.cms.outputs.AlertRuleV2NotifyConfig;
+import com.pulumi.alicloud.cms.outputs.AlertRuleV2ObserveResourceConfig;
 import com.pulumi.alicloud.cms.outputs.AlertRuleV2QueryConfig;
+import com.pulumi.alicloud.cms.outputs.AlertRuleV2RcaConfig;
 import com.pulumi.alicloud.cms.outputs.AlertRuleV2ScheduleConfig;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Export;
@@ -31,6 +33,8 @@ import javax.annotation.Nullable;
  * 
  * &gt; **NOTE:** Available since v1.285.0.
  * 
+ * &gt; **NOTE:** The newly added fields under `conditionConfig`, `datasourceConfig`, `observeResourceConfig`, `queryConfig`, and `rca_config.enable_rca` are replacement fields. Adding or changing them after upgrading the provider plans a destroy and recreate of the alert rule. An unchanged existing configuration does not require a state migration. Review the plan and allow replacement before applying; see Upgrade compatibility.
+ * 
  * ## Example Usage
  * 
  * Basic Usage
@@ -42,6 +46,10 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
+ * import com.pulumi.alicloud.log.Project;
+ * import com.pulumi.alicloud.log.ProjectArgs;
+ * import com.pulumi.alicloud.cms.Workspace;
+ * import com.pulumi.alicloud.cms.WorkspaceArgs;
  * import com.pulumi.alicloud.cms.AlertRuleV2;
  * import com.pulumi.alicloud.cms.AlertRuleV2Args;
  * import com.pulumi.alicloud.cms.inputs.AlertRuleV2ScheduleConfigArgs;
@@ -50,9 +58,9 @@ import javax.annotation.Nullable;
  * import com.pulumi.alicloud.cms.inputs.AlertRuleV2ArmsIntegrationConfigArgs;
  * import com.pulumi.alicloud.cms.inputs.AlertRuleV2QueryConfigArgs;
  * import com.pulumi.alicloud.cms.inputs.AlertRuleV2QueryConfigLabelFilterArgs;
- * import com.pulumi.alicloud.cms.inputs.AlertRuleV2NotifyConfigArgs;
- * import com.pulumi.alicloud.cms.inputs.AlertRuleV2NotifyConfigChannelArgs;
  * import com.pulumi.alicloud.cms.inputs.AlertRuleV2ConditionConfigArgs;
+ * import com.pulumi.alicloud.cms.inputs.AlertRuleV2ObserveResourceConfigArgs;
+ * import com.pulumi.alicloud.cms.inputs.AlertRuleV2RcaConfigArgs;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -67,8 +75,17 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         final var config = ctx.config();
- *         final var name = config.get("name").orElse("terraform-example");
- *         var default_ = new AlertRuleV2("default", AlertRuleV2Args.builder()
+ *         final var name = config.get("name").orElse("tf-cms-alert-v2-r");
+ *         var default_ = new Project("default", ProjectArgs.builder()
+ *             .projectName(String.format("%s-sls", name))
+ *             .build());
+ * 
+ *         var defaultWorkspace = new Workspace("defaultWorkspace", WorkspaceArgs.builder()
+ *             .workspaceName(name)
+ *             .slsProject(default_.projectName())
+ *             .build());
+ * 
+ *         var defaultAlertRuleV2 = new AlertRuleV2("defaultAlertRuleV2", AlertRuleV2Args.builder()
  *             .contentTemplate("umodel example alert on ${metric}")
  *             .scheduleConfig(AlertRuleV2ScheduleConfigArgs.builder()
  *                 .type("FIXED")
@@ -84,10 +101,12 @@ import javax.annotation.Nullable;
  *                 .enabled(false)
  *                 .build())
  *             .queryConfig(AlertRuleV2QueryConfigArgs.builder()
- *                 .entityType("instance")
+ *                 .entityType("apm.service")
  *                 .type("UMODEL_METRICSET_QUERY")
- *                 .entityDomain("ecs")
- *                 .metric("CPUUtilization")
+ *                 .entityDomain("apm")
+ *                 .metric("request_count")
+ *                 .windowSecs(60)
+ *                 .aggregate("AVG")
  *                 .labelFilters(                
  *                     AlertRuleV2QueryConfigLabelFilterArgs.builder()
  *                         .operator("=")
@@ -99,23 +118,25 @@ import javax.annotation.Nullable;
  *                         .value("production")
  *                         .name("env")
  *                         .build())
- *                 .metricSet("acs_ecs_dashboard")
+ *                 .metricSet("apm.metric.apm.service")
  *                 .build())
- *             .displayName("regression-umodel-10")
+ *             .displayName(name)
  *             .enabled(true)
- *             .notifyConfig(AlertRuleV2NotifyConfigArgs.builder()
- *                 .type("DIRECT_NOTIFY")
- *                 .channels(AlertRuleV2NotifyConfigChannelArgs.builder()
- *                     .type("GROUP")
- *                     .identifiers("regression-example")
- *                     .build())
- *                 .build())
+ *             .workspace(defaultWorkspace.id())
  *             .conditionConfig(AlertRuleV2ConditionConfigArgs.builder()
  *                 .operator("GT")
  *                 .type("UMODEL_METRICSET_CONDITION")
  *                 .severity("CRITICAL")
  *                 .durationSecs(60)
  *                 .threshold(90.0)
+ *                 .build())
+ *             .observeResourceConfig(AlertRuleV2ObserveResourceConfigArgs.builder()
+ *                 .relationType("ALL")
+ *                 .resources()
+ *                 .build())
+ *             .rcaConfig(AlertRuleV2RcaConfigArgs.builder()
+ *                 .enableRca(false)
+ *                 .digitalEmployeeName("employee-a")
  *                 .build())
  *             .build());
  * 
@@ -125,6 +146,24 @@ import javax.annotation.Nullable;
  * </pre>
  * 
  * 📚 Need more examples? VIEW MORE EXAMPLES
+ * 
+ * ## Upgrade compatibility
+ * 
+ * The following newly added field groups use `ForceNew`. Changing an existing rule by adding or modifying any of these fields replaces that rule. Leaving a valid previous configuration unchanged produces no replacement solely because the provider was upgraded. Older configurations must first satisfy the documented conditional requirements, including `query_config.window_secs` and `aggregate` for UModel metric-set queries, `windowSecs`, `logSet`, and `expr` for UModel log-set queries, and the fields required by the selected condition type.
+ * 
+ * | Configuration group | Replacement fields |
+ * | --- | --- |
+ * | `conditionConfig` | `noDataAlertSeverity`, `noDataAlertLevel`, `noDataDurationSecs`, `noDataAppendValue`, `matchOperator`, `matchField`, `matchValue`, `countOperator`, `countThreshold`, `alertCount`, `min`, `max`, `sensitivity`, `absDeviation`, `baselinePeriod`, `enableSeveritySuppression` |
+ * | `condition_config.triggers` | `triggers`, `expressionType`, `queryName`, `operator`, `threshold`, `min`, `max`, `logicOperator`, `conditions`, `condition`, `countCondition`, `matchField`, `matchOperator`, `matchValue`, `countOperator`, `countThreshold`, `durationSecs`, `severity` |
+ * | `condition_config.triggers.conditions` | `expressionType`, `queryName`, `operator`, `threshold`, `min`, `max`, `sensitivity`, `absDeviation`, `baselinePeriod` |
+ * | `datasourceConfig` | `project`, `stores`, `stores.store`, `stores.store_type` |
+ * | `observeResourceConfig` | the block itself, `entityDomain`, `entityType`, `resources`, `relationType`, `namespace`, `productCategory` |
+ * | `queryConfig` | `logSet`, `windowSecs`, `offsetSecs`, `aggregate`, `groupType`, `groupFieldList` |
+ * | `query_config.queries` | `queries`, `name`, `expr`, `metricSet`, `metric`, `labelFilters`, `label_filters.name`, `label_filters.operator`, `label_filters.value`, `timeUnit`, `start`, `end`, `window` |
+ * | `query_config.joinings` | `joinings`, `type`, `conditions`, `conditions.lhs_field`, `conditions.rhs_field`, `conditions.operator` |
+ * | `rcaConfig` | `enableRca` |
+ * 
+ * Before applying an upgrade or configuration change, run `pulumi preview` and confirm that the rule&#39;s destroy/recreate action is acceptable. Apply the plan only when replacement is intended. Existing state remains in the current schema; no manual state edit is required.
  * 
  * ## Import
  * 
@@ -152,14 +191,14 @@ public class AlertRuleV2 extends com.pulumi.resources.CustomResource {
         return this.actionIntegrationConfig;
     }
     /**
-     * The unique identifier of the alert rule, mapped to a UUID (system-generated).
+     * (Computed, String) The unique identifier of the alert rule, mapped to a UUID (system-generated).
      * 
      */
     @Export(name="alertRuleV2Id", refs={String.class}, tree="[0]")
     private Output<String> alertRuleV2Id;
 
     /**
-     * @return The unique identifier of the alert rule, mapped to a UUID (system-generated).
+     * @return (Computed, String) The unique identifier of the alert rule, mapped to a UUID (system-generated).
      * 
      */
     public Output<String> alertRuleV2Id() {
@@ -208,28 +247,28 @@ public class AlertRuleV2 extends com.pulumi.resources.CustomResource {
         return this.conditionConfig;
     }
     /**
-     * The alert content template.
+     * The alert content template. The template is plain text that may reference alert fields through `${...}` placeholders resolved when the alert fires, for example `umodel test alert on ${metric}`.
      * 
      */
     @Export(name="contentTemplate", refs={String.class}, tree="[0]")
     private Output<String> contentTemplate;
 
     /**
-     * @return The alert content template.
+     * @return The alert content template. The template is plain text that may reference alert fields through `${...}` placeholders resolved when the alert fires, for example `umodel test alert on ${metric}`.
      * 
      */
     public Output<String> contentTemplate() {
         return this.contentTemplate;
     }
     /**
-     * Creation time (read-only), in ISO 8601 format.
+     * (String) Creation time (read-only), in ISO 8601 format.
      * 
      */
     @Export(name="createdAt", refs={String.class}, tree="[0]")
     private Output<String> createdAt;
 
     /**
-     * @return Creation time (read-only), in ISO 8601 format.
+     * @return (String) Creation time (read-only), in ISO 8601 format.
      * 
      */
     public Output<String> createdAt() {
@@ -250,14 +289,14 @@ public class AlertRuleV2 extends com.pulumi.resources.CustomResource {
         return this.datasourceConfig;
     }
     /**
-     * Data source type (read-only, derived).
+     * (String) Data source type (read-only, derived).
      * 
      */
     @Export(name="datasourceType", refs={String.class}, tree="[0]")
     private Output<String> datasourceType;
 
     /**
-     * @return Data source type (read-only, derived).
+     * @return (String) Data source type (read-only, derived).
      * 
      */
     public Output<String> datasourceType() {
@@ -320,56 +359,70 @@ public class AlertRuleV2 extends com.pulumi.resources.CustomResource {
         return this.notifyConfig;
     }
     /**
-     * Notification policy ID (read-only, derived).
+     * (String) Notification policy ID (read-only, derived).
      * 
      */
     @Export(name="notifyStrategyId", refs={String.class}, tree="[0]")
     private Output<String> notifyStrategyId;
 
     /**
-     * @return Notification policy ID (read-only, derived).
+     * @return (String) Notification policy ID (read-only, derived).
      * 
      */
     public Output<String> notifyStrategyId() {
         return this.notifyStrategyId;
     }
     /**
-     * Indicates whether the rule applies to all resources of this resource type (read-only, derived).
+     * Observable resource configuration. See `observeResourceConfig` below.
+     * 
+     */
+    @Export(name="observeResourceConfig", refs={AlertRuleV2ObserveResourceConfig.class}, tree="[0]")
+    private Output<AlertRuleV2ObserveResourceConfig> observeResourceConfig;
+
+    /**
+     * @return Observable resource configuration. See `observeResourceConfig` below.
+     * 
+     */
+    public Output<AlertRuleV2ObserveResourceConfig> observeResourceConfig() {
+        return this.observeResourceConfig;
+    }
+    /**
+     * (Bool) Indicates whether the rule applies to all resources of this resource type (read-only, derived).
      * 
      */
     @Export(name="observeResourceGlobalScope", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> observeResourceGlobalScope;
 
     /**
-     * @return Indicates whether the rule applies to all resources of this resource type (read-only, derived).
+     * @return (Bool) Indicates whether the rule applies to all resources of this resource type (read-only, derived).
      * 
      */
     public Output<Boolean> observeResourceGlobalScope() {
         return this.observeResourceGlobalScope;
     }
     /**
-     * Observable resource type (read-only, derived).
+     * (String) Observable resource type (read-only, derived).
      * 
      */
     @Export(name="observeResourceType", refs={String.class}, tree="[0]")
     private Output<String> observeResourceType;
 
     /**
-     * @return Observable resource type (read-only, derived).
+     * @return (String) Observable resource type (read-only, derived).
      * 
      */
     public Output<String> observeResourceType() {
         return this.observeResourceType;
     }
     /**
-     * The partition key.
+     * (String) The partition key.
      * 
      */
     @Export(name="partitionKey", refs={String.class}, tree="[0]")
     private Output<String> partitionKey;
 
     /**
-     * @return The partition key.
+     * @return (String) The partition key.
      * 
      */
     public Output<String> partitionKey() {
@@ -390,6 +443,20 @@ public class AlertRuleV2 extends com.pulumi.resources.CustomResource {
         return this.queryConfig;
     }
     /**
+     * RCA configuration. See `rcaConfig` below.
+     * 
+     */
+    @Export(name="rcaConfig", refs={AlertRuleV2RcaConfig.class}, tree="[0]")
+    private Output<AlertRuleV2RcaConfig> rcaConfig;
+
+    /**
+     * @return RCA configuration. See `rcaConfig` below.
+     * 
+     */
+    public Output<AlertRuleV2RcaConfig> rcaConfig() {
+        return this.rcaConfig;
+    }
+    /**
      * Unified scheduling configuration. See `scheduleConfig` below.
      * 
      */
@@ -404,56 +471,56 @@ public class AlertRuleV2 extends com.pulumi.resources.CustomResource {
         return this.scheduleConfig;
     }
     /**
-     * The severity levels covered by this rule, separated by commas (read-only derived).
+     * (String) The severity levels covered by this rule, separated by commas (read-only derived).
      * 
      */
     @Export(name="severityLevels", refs={String.class}, tree="[0]")
     private Output<String> severityLevels;
 
     /**
-     * @return The severity levels covered by this rule, separated by commas (read-only derived).
+     * @return (String) The severity levels covered by this rule, separated by commas (read-only derived).
      * 
      */
     public Output<String> severityLevels() {
         return this.severityLevels;
     }
     /**
-     * Alert status (read-only).
+     * (String) Alert status (read-only).
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Alert status (read-only).
+     * @return (String) Alert status (read-only).
      * 
      */
     public Output<String> status() {
         return this.status;
     }
     /**
-     * The update time (read-only), in ISO 8601 format.
+     * (String) The update time (read-only), in ISO 8601 format.
      * 
      */
     @Export(name="updatedAt", refs={String.class}, tree="[0]")
     private Output<String> updatedAt;
 
     /**
-     * @return The update time (read-only), in ISO 8601 format.
+     * @return (String) The update time (read-only), in ISO 8601 format.
      * 
      */
     public Output<String> updatedAt() {
         return this.updatedAt;
     }
     /**
-     * Workspace.
+     * Workspace. The example creates and references a CloudMonitor workspace.
      * 
      */
     @Export(name="workspace", refs={String.class}, tree="[0]")
     private Output<String> workspace;
 
     /**
-     * @return Workspace.
+     * @return Workspace. The example creates and references a CloudMonitor workspace.
      * 
      */
     public Output<String> workspace() {

@@ -316,7 +316,11 @@ namespace Pulumi.AliCloud.Ess
         public string? ScalingGroupId { get; set; }
 
         /// <summary>
-        /// Type of scaling rule.
+        /// The type of the scaling rule. Supported values:
+        /// - `SimpleScalingRule`: Simple scaling rule.
+        /// - `TargetTrackingScalingRule`: Target tracking scaling rule.
+        /// - `StepScalingRule`: Step scaling rule.
+        /// - `PredictiveScalingRule`: Predictive scaling rule.
         /// </summary>
         [Input("type")]
         public string? Type { get; set; }
@@ -360,7 +364,11 @@ namespace Pulumi.AliCloud.Ess
         public Input<string>? ScalingGroupId { get; set; }
 
         /// <summary>
-        /// Type of scaling rule.
+        /// The type of the scaling rule. Supported values:
+        /// - `SimpleScalingRule`: Simple scaling rule.
+        /// - `TargetTrackingScalingRule`: Target tracking scaling rule.
+        /// - `StepScalingRule`: Step scaling rule.
+        /// - `PredictiveScalingRule`: Predictive scaling rule.
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }
@@ -380,25 +388,25 @@ namespace Pulumi.AliCloud.Ess
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of scaling rule ids.
+        /// (List) A list of scaling rule ids.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of scaling rule names.
+        /// (List) A list of scaling rule names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of scaling rules. Each element contains the following attributes:
+        /// A list of scaling rules.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetScalingRulesRuleResult> Rules;
         /// <summary>
-        /// ID of the scaling group.
+        /// (String) ID of the scaling group.
         /// </summary>
         public readonly string? ScalingGroupId;
         /// <summary>
-        /// Type of the scaling rule.
+        /// (String) Type of the scaling rule.
         /// </summary>
         public readonly string? Type;
 

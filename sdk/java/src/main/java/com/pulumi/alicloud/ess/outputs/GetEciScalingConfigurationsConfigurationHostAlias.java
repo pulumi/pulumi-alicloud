@@ -12,26 +12,26 @@ import java.util.Objects;
 @CustomType
 public final class GetEciScalingConfigurationsConfigurationHostAlias {
     /**
-     * @return Hostnames for the alias.
+     * @return (List) Hostnames for the alias.
      * 
      */
     private List<String> hostnames;
     /**
-     * @return IP address for the alias.
+     * @return (String) IP address for the alias.
      * 
      */
     private String ip;
 
     private GetEciScalingConfigurationsConfigurationHostAlias() {}
     /**
-     * @return Hostnames for the alias.
+     * @return (List) Hostnames for the alias.
      * 
      */
     public List<String> hostnames() {
         return this.hostnames;
     }
     /**
-     * @return IP address for the alias.
+     * @return (String) IP address for the alias.
      * 
      */
     public String ip() {

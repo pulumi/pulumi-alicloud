@@ -14,6 +14,10 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class GetDomainGroupsResult {
+    /**
+     * @return A list of groups.
+     * 
+     */
     private List<GetDomainGroupsGroup> groups;
     /**
      * @return The provider-assigned unique ID for this managed resource.
@@ -22,10 +26,18 @@ public final class GetDomainGroupsResult {
     private String id;
     private List<String> ids;
     private @Nullable String nameRegex;
+    /**
+     * @return (List) A list of group names.
+     * 
+     */
     private List<String> names;
     private @Nullable String outputFile;
 
     private GetDomainGroupsResult() {}
+    /**
+     * @return A list of groups.
+     * 
+     */
     public List<GetDomainGroupsGroup> groups() {
         return this.groups;
     }
@@ -42,6 +54,10 @@ public final class GetDomainGroupsResult {
     public Optional<String> nameRegex() {
         return Optional.ofNullable(this.nameRegex);
     }
+    /**
+     * @return (List) A list of group names.
+     * 
+     */
     public List<String> names() {
         return this.names;
     }

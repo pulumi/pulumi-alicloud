@@ -18,63 +18,63 @@ namespace Pulumi.AliCloud.KVStore.Outputs
         /// </summary>
         public readonly string ArchitectureType;
         /// <summary>
-        /// Indicates whether auto-renewal is enabled for the instance.
+        /// (Bool) Indicates whether auto-renewal is enabled for the instance.
         /// </summary>
         public readonly bool AutoRenew;
         /// <summary>
-        /// The duration for which the instance is automatically renewed. Unit: months.
+        /// (Int) The duration for which the instance is automatically renewed. Unit: months.
         /// </summary>
         public readonly int AutoRenewPeriod;
         /// <summary>
-        /// It has been deprecated from provider version 1.101.0 and `ZoneId` instead.
+        /// (String) It has been deprecated from provider version 1.101.0 and `ZoneId` instead.
         /// </summary>
         public readonly string AvailabilityZone;
         /// <summary>
-        /// Instance bandwidth limit. Unit: Mbit/s.
+        /// (Int) Instance bandwidth limit. Unit: Mbit/s.
         /// </summary>
         public readonly int Bandwidth;
         /// <summary>
-        /// Capacity of the applied Tair (Redis OSS-Compatible) And Memcached (KVStore) Classic Instance. Unit: MB.
+        /// (Int) Capacity of the applied Tair (Redis OSS-Compatible) And Memcached (KVStore) Classic Instance. Unit: MB.
         /// </summary>
         public readonly int Capacity;
         /// <summary>
-        /// It has been deprecated from provider version 1.101.0 and `PaymentType` instead.
+        /// (String) It has been deprecated from provider version 1.101.0 and `PaymentType` instead.
         /// </summary>
         public readonly string ChargeType;
         /// <summary>
-        /// The parameter configuration of the instance.
+        /// (Map) The parameter configuration of the instance.
         /// </summary>
         public readonly ImmutableDictionary<string, string> Config;
         /// <summary>
-        /// Instance connection domain (only Intranet access supported).
+        /// (String) Instance connection domain (only Intranet access supported).
         /// </summary>
         public readonly string ConnectionDomain;
         /// <summary>
-        /// The connection mode of the instance.
+        /// (String) The connection mode of the instance.
         /// </summary>
         public readonly string ConnectionMode;
         /// <summary>
-        /// IIt has been deprecated from provider version 1.101.0 and `MaxConnections` instead.
+        /// (Int) IIt has been deprecated from provider version 1.101.0 and `MaxConnections` instead.
         /// </summary>
         public readonly int Connections;
         /// <summary>
-        /// Creation time of the instance.
+        /// (String) Creation time of the instance.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The ID of the instance.
+        /// (String) The ID of the instance.
         /// </summary>
         public readonly string DbInstanceId;
         /// <summary>
-        /// The name of the instance.
+        /// (String) The name of the instance.
         /// </summary>
         public readonly string DbInstanceName;
         /// <summary>
-        /// The time when the instance was destroyed.
+        /// (String) The time when the instance was destroyed.
         /// </summary>
         public readonly string DestroyTime;
         /// <summary>
-        /// Expiration time. Pay-As-You-Go instances are never expire.
+        /// (String) Expiration time. Pay-As-You-Go instances are never expire.
         /// </summary>
         public readonly string EndTime;
         /// <summary>
@@ -82,15 +82,15 @@ namespace Pulumi.AliCloud.KVStore.Outputs
         /// </summary>
         public readonly string EngineVersion;
         /// <summary>
-        /// It has been deprecated from provider version 1.101.0 and `EndTime` instead.
+        /// (String) It has been deprecated from provider version 1.101.0 and `EndTime` instead.
         /// </summary>
         public readonly string ExpireTime;
         /// <summary>
-        /// Indicates whether there was an order of renewal with configuration change that had not taken effect.
+        /// (Bool) Indicates whether there was an order of renewal with configuration change that had not taken effect.
         /// </summary>
         public readonly bool HasRenewChangeOrder;
         /// <summary>
-        /// The ID of the instance.
+        /// (String) The ID of the instance.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -98,7 +98,7 @@ namespace Pulumi.AliCloud.KVStore.Outputs
         /// </summary>
         public readonly string InstanceClass;
         /// <summary>
-        /// Indicates whether the release protection feature is enabled for the instance.
+        /// (Bool) Indicates whether the release protection feature is enabled for the instance.
         /// </summary>
         public readonly bool InstanceReleaseProtection;
         /// <summary>
@@ -106,23 +106,23 @@ namespace Pulumi.AliCloud.KVStore.Outputs
         /// </summary>
         public readonly string InstanceType;
         /// <summary>
-        /// Indicates whether the instance is managed by Relational Database Service (RDS).
+        /// (Bool) Indicates whether the instance is managed by Relational Database Service (RDS).
         /// </summary>
         public readonly bool IsRds;
         /// <summary>
-        /// The end time of the maintenance window. The time is in the HH:mmZ format. The time is displayed in UTC.
+        /// (String) The end time of the maintenance window. The time is in the HH:mmZ format. The time is displayed in UTC.
         /// </summary>
         public readonly string MaintainEndTime;
         /// <summary>
-        /// The start time of the maintenance window. The time is in the HH:mmZ format. The time is displayed in UTC.
+        /// (String) The start time of the maintenance window. The time is in the HH:mmZ format. The time is displayed in UTC.
         /// </summary>
         public readonly string MaintainStartTime;
         /// <summary>
-        /// Instance connection quantity limit. Unit: count.
+        /// (Int) Instance connection quantity limit. Unit: count.
         /// </summary>
         public readonly int MaxConnections;
         /// <summary>
-        /// It has been deprecated from provider version 1.101.0 and `DbInstanceName` instead.
+        /// (String) It has been deprecated from provider version 1.101.0 and `DbInstanceName` instead.
         /// </summary>
         public readonly string Name;
         /// <summary>
@@ -130,11 +130,11 @@ namespace Pulumi.AliCloud.KVStore.Outputs
         /// </summary>
         public readonly string NetworkType;
         /// <summary>
-        /// The node type of the instance.
+        /// (String) The node type of the instance.
         /// </summary>
         public readonly string NodeType;
         /// <summary>
-        /// The type of the package.
+        /// (String) The type of the package.
         /// </summary>
         public readonly string PackageType;
         /// <summary>
@@ -142,23 +142,23 @@ namespace Pulumi.AliCloud.KVStore.Outputs
         /// </summary>
         public readonly string PaymentType;
         /// <summary>
-        /// The service port of the instance.
+        /// (Int) The service port of the instance.
         /// </summary>
         public readonly int Port;
         /// <summary>
-        /// Private IP address of the instance.
+        /// (String) Private IP address of the instance.
         /// </summary>
         public readonly string PrivateIp;
         /// <summary>
-        /// The queries per second (QPS) supported by the instance.
+        /// (Int) The queries per second (QPS) supported by the instance.
         /// </summary>
         public readonly int Qps;
         /// <summary>
-        /// Region ID the instance belongs to.
+        /// (String) Region ID the instance belongs to.
         /// </summary>
         public readonly string RegionId;
         /// <summary>
-        /// The logical ID of the replica instance.
+        /// (String) The logical ID of the replica instance.
         /// </summary>
         public readonly string ReplacateId;
         /// <summary>
@@ -170,27 +170,27 @@ namespace Pulumi.AliCloud.KVStore.Outputs
         /// </summary>
         public readonly string SearchKey;
         /// <summary>
-        /// The ID of the secondary zone to which you want to migrate the Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance.
+        /// (String) The ID of the secondary zone to which you want to migrate the Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance.
         /// </summary>
         public readonly string SecondaryZoneId;
         /// <summary>
-        /// The ID of the security group associated with the instance.
+        /// (String) The ID of the security group associated with the instance.
         /// </summary>
         public readonly string SecurityGroupId;
         /// <summary>
-        /// By default, this parameter is left empty. The attribute of the whitelist. The console does not display the whitelist whose value of this parameter is hidden
+        /// (String) By default, this parameter is left empty. The attribute of the whitelist. The console does not display the whitelist whose value of this parameter is hidden
         /// </summary>
         public readonly string SecurityIpGroupAttribute;
         /// <summary>
-        /// The name of the IP address whitelist.
+        /// (String) The name of the IP address whitelist.
         /// </summary>
         public readonly string SecurityIpGroupName;
         /// <summary>
-        /// The IP addresses in the whitelist.
+        /// (List) The IP addresses in the whitelist.
         /// </summary>
         public readonly ImmutableArray<string> SecurityIps;
         /// <summary>
-        /// Indicates whether SSL encryption is enabled.
+        /// (String) Indicates whether SSL encryption is enabled.
         /// </summary>
         public readonly string SslEnable;
         /// <summary>
@@ -202,15 +202,15 @@ namespace Pulumi.AliCloud.KVStore.Outputs
         /// </summary>
         public readonly ImmutableDictionary<string, string> Tags;
         /// <summary>
-        /// The username of the instance.
+        /// (String) The username of the instance.
         /// </summary>
         public readonly string UserName;
         /// <summary>
-        /// Indicates whether password authentication is enabled. Valid values: Open, Close.
+        /// (String) Indicates whether password authentication is enabled. Valid values: `Open`, `Close`.
         /// </summary>
         public readonly string VpcAuthMode;
         /// <summary>
-        /// Connection port of the instance.
+        /// (String) Connection port of the instance.
         /// </summary>
         public readonly string VpcCloudInstanceId;
         /// <summary>

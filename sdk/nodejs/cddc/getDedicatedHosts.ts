@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Cddc Dedicated Hosts of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.147.0+.
+ * > **NOTE:** Available since v1.147.0.
  *
  * ## Example Usage
  *
@@ -114,8 +114,7 @@ export interface GetDedicatedHostsArgs {
      */
     outputFile?: string;
     /**
-     * The state of the host. Valid values:
-     * * `0:` The host is being created.
+     * The state of the host. Supported values:
      */
     status?: string;
     /**
@@ -132,10 +131,22 @@ export interface GetDedicatedHostsArgs {
  * A collection of values returned by getDedicatedHosts.
  */
 export interface GetDedicatedHostsResult {
+    /**
+     * (String) Specifies whether instances can be created on the host. Valid values: `1` or `0`. `1`: Instances can be created on the host. `0`: Instances cannot be created on the host.
+     */
     readonly allocationStatus?: string;
+    /**
+     * (String) The ID of the dedicated cluster in which the host is created.
+     */
     readonly dedicatedHostGroupId: string;
     readonly enableDetails?: boolean;
+    /**
+     * (String) The storage type of the host.
+     */
     readonly hostType?: string;
+    /**
+     * A list of Cddc Dedicated Hosts.
+     */
     readonly hosts: outputs.cddc.GetDedicatedHostsHost[];
     /**
      * The provider-assigned unique ID for this managed resource.
@@ -144,14 +155,23 @@ export interface GetDedicatedHostsResult {
     readonly ids: string[];
     readonly orderId?: string;
     readonly outputFile?: string;
+    /**
+     * (String) The state of the host.
+     */
     readonly status?: string;
+    /**
+     * (Map) The tag of the resource.
+     */
     readonly tags?: {[key: string]: string};
+    /**
+     * (String) The zone ID of the host.
+     */
     readonly zoneId?: string;
 }
 /**
  * This data source provides the Cddc Dedicated Hosts of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.147.0+.
+ * > **NOTE:** Available since v1.147.0.
  *
  * ## Example Usage
  *
@@ -256,8 +276,7 @@ export interface GetDedicatedHostsOutputArgs {
      */
     outputFile?: pulumi.Input<string | undefined>;
     /**
-     * The state of the host. Valid values:
-     * * `0:` The host is being created.
+     * The state of the host. Supported values:
      */
     status?: pulumi.Input<string | undefined>;
     /**

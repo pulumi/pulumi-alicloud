@@ -207,16 +207,16 @@ type GetAddonReleasesArgs struct {
 
 // A collection of values returned by getAddonReleases.
 type GetAddonReleasesResult struct {
-	// The environment ID.
+	// (String) The environment ID.
 	EnvironmentId string `pulumi:"environmentId"`
 	// The provider-assigned unique ID for this managed resource.
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of ARMS Addon Release names.
+	// (List) A list of ARMS Addon Release names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of ARMS Addon Releases. Each element contains the following attributes:
+	// A list of ARMS Addon Releases.
 	Releases []GetAddonReleasesRelease `pulumi:"releases"`
 }
 
@@ -256,7 +256,7 @@ func (o GetAddonReleasesResultOutput) ToGetAddonReleasesResultOutputWithContext(
 	return o
 }
 
-// The environment ID.
+// (String) The environment ID.
 func (o GetAddonReleasesResultOutput) EnvironmentId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAddonReleasesResult) string { return v.EnvironmentId }).(pulumi.StringOutput)
 }
@@ -274,7 +274,7 @@ func (o GetAddonReleasesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAddonReleasesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of ARMS Addon Release names.
+// (List) A list of ARMS Addon Release names.
 func (o GetAddonReleasesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAddonReleasesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -283,7 +283,7 @@ func (o GetAddonReleasesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAddonReleasesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of ARMS Addon Releases. Each element contains the following attributes:
+// A list of ARMS Addon Releases.
 func (o GetAddonReleasesResultOutput) Releases() GetAddonReleasesReleaseArrayOutput {
 	return o.ApplyT(func(v GetAddonReleasesResult) []GetAddonReleasesRelease { return v.Releases }).(GetAddonReleasesReleaseArrayOutput)
 }

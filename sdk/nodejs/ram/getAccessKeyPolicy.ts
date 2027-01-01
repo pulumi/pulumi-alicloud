@@ -70,7 +70,7 @@ export interface GetAccessKeyPolicyArgs {
  */
 export interface GetAccessKeyPolicyResult {
     /**
-     * The network access restriction policy in JSON format.
+     * (String) The network access restriction policy in JSON format.
      */
     readonly accessKeyPolicy: string;
     /**

@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Ens.Outputs
     public sealed class GetKeyPairsPairResult
     {
         /// <summary>
-        /// The creation time of the key pair. The date format is in accordance with ISO8601 notation and uses UTC time. The format is yyyy-MM-ddTHH:mm:ssZ.
+        /// (String) The creation time of the key pair. The date format is in accordance with ISO8601 notation and uses UTC time. The format is yyyy-MM-ddTHH:mm:ssZ.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The ID of the Key Pair.
+        /// (String) The ID of the Key Pair.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Fingerprint of the key pair.
+        /// (String) Fingerprint of the key pair.
         /// </summary>
         public readonly string KeyPairFingerPrint;
         /// <summary>

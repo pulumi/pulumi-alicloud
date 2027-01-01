@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides a list of DMS User Tenants in an Alibaba Cloud account according to the specified filters.
  *
- * > **NOTE:** Available in 1.161.0+
+ * > **NOTE:** Available since v1.161.0.
  *
  * ## Example Usage
  *
@@ -47,7 +47,7 @@ export interface GetUserTenantsArgs {
      */
     outputFile?: string;
     /**
-     * The status of the user tenant.
+     * The status of the user tenant. Valid values: `ACTIVE`, `IN_ACTIVE`.
      */
     status?: string;
 }
@@ -61,27 +61,27 @@ export interface GetUserTenantsResult {
      */
     readonly id: string;
     /**
-     * A list of DMS User Tenant IDs (UID).
+     * (List) A list of DMS User Tenant IDs (UID).
      */
     readonly ids: string[];
     /**
-     * A list of DMS User Tenant names.
+     * (List) A list of DMS User Tenant names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The status of the user tenant.
+     * (String) The status of the user tenant.
      */
     readonly status?: string;
     /**
-     * A list of DMS User Tenants. Each element contains the following attributes:
+     * A list of DMS User Tenants.
      */
     readonly tenants: outputs.dms.GetUserTenantsTenant[];
 }
 /**
  * This data source provides a list of DMS User Tenants in an Alibaba Cloud account according to the specified filters.
  *
- * > **NOTE:** Available in 1.161.0+
+ * > **NOTE:** Available since v1.161.0.
  *
  * ## Example Usage
  *
@@ -119,7 +119,7 @@ export interface GetUserTenantsOutputArgs {
      */
     outputFile?: pulumi.Input<string | undefined>;
     /**
-     * The status of the user tenant.
+     * The status of the user tenant. Valid values: `ACTIVE`, `IN_ACTIVE`.
      */
     status?: pulumi.Input<string | undefined>;
 }

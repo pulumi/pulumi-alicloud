@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetTrafficMirrorFiltersResult {
     /**
-     * @return A list of Vpc Traffic Mirror Filters. Each element contains the following attributes:
+     * @return A list of Vpc Traffic Mirror Filters.
      * 
      */
     private List<GetTrafficMirrorFiltersFilter> filters;
@@ -27,25 +27,25 @@ public final class GetTrafficMirrorFiltersResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Traffic Mirror Filter names.
+     * @return (List) A list of Traffic Mirror Filter names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The state of the filter. Valid values:`Creating`, `Created`, `Modifying` and `Deleting`. `Creating`: The filter is being created. `Created`: The filter is created. `Modifying`: The filter is being modified. `Deleting`: The filter is being deleted.
+     * @return (String) The state of the filter. Valid values:`Creating`, `Created`, `Modifying` and `Deleting`. `Creating`: The filter is being created. `Created`: The filter is created. `Modifying`: The filter is being modified. `Deleting`: The filter is being deleted.
      * 
      */
     private @Nullable String status;
     /**
-     * @return The name of the filter.
+     * @return (String) The name of the filter.
      * 
      */
     private @Nullable String trafficMirrorFilterName;
 
     private GetTrafficMirrorFiltersResult() {}
     /**
-     * @return A list of Vpc Traffic Mirror Filters. Each element contains the following attributes:
+     * @return A list of Vpc Traffic Mirror Filters.
      * 
      */
     public List<GetTrafficMirrorFiltersFilter> filters() {
@@ -65,7 +65,7 @@ public final class GetTrafficMirrorFiltersResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Traffic Mirror Filter names.
+     * @return (List) A list of Traffic Mirror Filter names.
      * 
      */
     public List<String> names() {
@@ -75,14 +75,14 @@ public final class GetTrafficMirrorFiltersResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The state of the filter. Valid values:`Creating`, `Created`, `Modifying` and `Deleting`. `Creating`: The filter is being created. `Created`: The filter is created. `Modifying`: The filter is being modified. `Deleting`: The filter is being deleted.
+     * @return (String) The state of the filter. Valid values:`Creating`, `Created`, `Modifying` and `Deleting`. `Creating`: The filter is being created. `Created`: The filter is created. `Modifying`: The filter is being modified. `Deleting`: The filter is being deleted.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return The name of the filter.
+     * @return (String) The name of the filter.
      * 
      */
     public Optional<String> trafficMirrorFilterName() {

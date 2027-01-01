@@ -283,7 +283,7 @@ import * as utilities from "../utilities";
  * });
  * ```
  *
- * Set bucket policy
+ * Set a bucket policy that grants the current Alibaba Cloud account read access to objects under `reports/`.
  *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
@@ -294,16 +294,19 @@ import * as utilities from "../utilities";
  *     max: 99999,
  *     min: 10000,
  * });
+ * const current = alicloud.getAccount({});
+ * const bucketName = `example-policy-${_default.result}`;
  * const bucket_policy = new alicloud.oss.Bucket("bucket-policy", {
- *     bucket: `example-policy-${_default.result}`,
- *     policy: `  {\\"Statement\\":
- *       [{\\"Action\\":
- *           [\\"oss:PutObject\\", \\"oss:GetObject\\", \\"oss:DeleteBucket\\"],
- *         \\"Effect\\":\\"Allow\\",
- *         \\"Resource\\":
- *             [\\"acs:oss:*:*:*\\"]}],
- *    \\"Version\\":\\"1\\"}
- * `,
+ *     bucket: bucketName,
+ *     policy: JSON.stringify({
+ *         Version: "1",
+ *         Statement: [{
+ *             Effect: "Allow",
+ *             Principal: [current.then(current => current.id)],
+ *             Action: ["oss:GetObject"],
+ *             Resource: [current.then(current => `acs:oss:*:${current.id}:${bucketName}/reports/*`)],
+ *         }],
+ *     }),
  * });
  * const defaultBucketAcl = new alicloud.oss.BucketAcl("default", {
  *     bucket: bucket_policy.bucket,
@@ -566,7 +569,7 @@ export class Bucket extends pulumi.CustomResource {
      */
     declare public readonly accessMonitor: pulumi.Output<outputs.oss.BucketAccessMonitor>;
     /**
-     * The [canned ACL](https://www.alibabacloud.com/help/doc-detail/31898.htm) to apply. Can be "private", "public-read" and "public-read-write". This property has been deprecated since 1.220.0, please use the resource `alicloud.oss.BucketAcl` instead.
+     * The [canned ACL](https://www.alibabacloud.com/help/doc-detail/31898.htm) to apply. Can be "private", "public-read" and "public-read-write". This property has been deprecated since 1.220.0, please use the resource `alicloud.oss.BucketAcl` instead. Valid values: `private`, `public-read`, `public-read-write`.
      *
      * @deprecated Field 'acl' has been deprecated since provider version 1.220.0. New resource 'alicloud_oss_bucket_acl' instead.
      */
@@ -580,23 +583,23 @@ export class Bucket extends pulumi.CustomResource {
      */
     declare public readonly corsRules: pulumi.Output<outputs.oss.BucketCorsRule[] | undefined>;
     /**
-     * The creation date of the bucket.
+     * (String) The creation date of the bucket.
      */
     declare public /*out*/ readonly creationDate: pulumi.Output<string>;
     /**
-     * The extranet access endpoint of the bucket.
+     * (String) The extranet access endpoint of the bucket.
      */
     declare public /*out*/ readonly extranetEndpoint: pulumi.Output<string>;
     /**
-     * A boolean that indicates all objects should be deleted from the bucket so that the bucket can be destroyed without error. These objects are not recoverable. Defaults to "false".
+     * A boolean that indicates all objects should be deleted from the bucket so that the bucket can be destroyed without error. These objects are not recoverable. Defaults to `false`.
      */
     declare public readonly forceDestroy: pulumi.Output<boolean | undefined>;
     /**
-     * The intranet access endpoint of the bucket.
+     * (String) The intranet access endpoint of the bucket.
      */
     declare public /*out*/ readonly intranetEndpoint: pulumi.Output<string>;
     /**
-     * A boolean that indicates lifecycle rules allow prefix overlap.
+     * A boolean that indicates lifecycle rules allow prefix overlap. Default Value: `false`.
      */
     declare public readonly lifecycleRuleAllowSameActionOverlap: pulumi.Output<boolean | undefined>;
     /**
@@ -604,7 +607,7 @@ export class Bucket extends pulumi.CustomResource {
      */
     declare public readonly lifecycleRules: pulumi.Output<outputs.oss.BucketLifecycleRule[] | undefined>;
     /**
-     * The location of the bucket.
+     * (String) The location of the bucket.
      */
     declare public /*out*/ readonly location: pulumi.Output<string>;
     /**
@@ -618,19 +621,19 @@ export class Bucket extends pulumi.CustomResource {
      */
     declare public readonly loggingIsenable: pulumi.Output<boolean | undefined>;
     /**
-     * The bucket owner.
+     * (String) The bucket owner.
      */
     declare public /*out*/ readonly owner: pulumi.Output<string>;
     /**
-     * Json format text of bucket policy [bucket policy management](https://www.alibabacloud.com/help/doc-detail/100680.htm). This property has been deprecated since 1.220.0, please use the resource `alicloud.oss.BucketPolicy` instead.
+     * Json format text of bucket policy [bucket policy management](https://www.alibabacloud.com/help/doc-detail/100680.htm).
      */
     declare public readonly policy: pulumi.Output<string | undefined>;
     /**
-     * The [redundancy type](https://www.alibabacloud.com/help/doc-detail/90589.htm) to enable. Can be "LRS", and "ZRS". Defaults to "LRS".
+     * The [redundancy type](https://www.alibabacloud.com/help/doc-detail/90589.htm) to enable. Can be "LRS", and "ZRS". Defaults to `LRS`.
      */
     declare public readonly redundancyType: pulumi.Output<string | undefined>;
     /**
-     * The configuration of [referer](https://www.alibabacloud.com/help/doc-detail/31901.htm). This property has been deprecated since 1.220.0, please use the resource `alicloud.oss.BucketReferer` instead. See `refererConfig` below.
+     * The configuration of [referer](https://www.alibabacloud.com/help/doc-detail/31901.htm). See `refererConfig` below.
      */
     declare public readonly refererConfig: pulumi.Output<outputs.oss.BucketRefererConfig | undefined>;
     /**
@@ -642,7 +645,7 @@ export class Bucket extends pulumi.CustomResource {
      */
     declare public readonly serverSideEncryptionRule: pulumi.Output<outputs.oss.BucketServerSideEncryptionRule | undefined>;
     /**
-     * The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to "Standard". "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
+     * The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to `Standard`. "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
      */
     declare public readonly storageClass: pulumi.Output<string | undefined>;
     /**
@@ -740,7 +743,7 @@ export interface BucketState {
      */
     accessMonitor?: pulumi.Input<inputs.oss.BucketAccessMonitor | undefined>;
     /**
-     * The [canned ACL](https://www.alibabacloud.com/help/doc-detail/31898.htm) to apply. Can be "private", "public-read" and "public-read-write". This property has been deprecated since 1.220.0, please use the resource `alicloud.oss.BucketAcl` instead.
+     * The [canned ACL](https://www.alibabacloud.com/help/doc-detail/31898.htm) to apply. Can be "private", "public-read" and "public-read-write". This property has been deprecated since 1.220.0, please use the resource `alicloud.oss.BucketAcl` instead. Valid values: `private`, `public-read`, `public-read-write`.
      *
      * @deprecated Field 'acl' has been deprecated since provider version 1.220.0. New resource 'alicloud_oss_bucket_acl' instead.
      */
@@ -754,23 +757,23 @@ export interface BucketState {
      */
     corsRules?: pulumi.Input<pulumi.Input<inputs.oss.BucketCorsRule>[] | undefined>;
     /**
-     * The creation date of the bucket.
+     * (String) The creation date of the bucket.
      */
     creationDate?: pulumi.Input<string | undefined>;
     /**
-     * The extranet access endpoint of the bucket.
+     * (String) The extranet access endpoint of the bucket.
      */
     extranetEndpoint?: pulumi.Input<string | undefined>;
     /**
-     * A boolean that indicates all objects should be deleted from the bucket so that the bucket can be destroyed without error. These objects are not recoverable. Defaults to "false".
+     * A boolean that indicates all objects should be deleted from the bucket so that the bucket can be destroyed without error. These objects are not recoverable. Defaults to `false`.
      */
     forceDestroy?: pulumi.Input<boolean | undefined>;
     /**
-     * The intranet access endpoint of the bucket.
+     * (String) The intranet access endpoint of the bucket.
      */
     intranetEndpoint?: pulumi.Input<string | undefined>;
     /**
-     * A boolean that indicates lifecycle rules allow prefix overlap.
+     * A boolean that indicates lifecycle rules allow prefix overlap. Default Value: `false`.
      */
     lifecycleRuleAllowSameActionOverlap?: pulumi.Input<boolean | undefined>;
     /**
@@ -778,7 +781,7 @@ export interface BucketState {
      */
     lifecycleRules?: pulumi.Input<pulumi.Input<inputs.oss.BucketLifecycleRule>[] | undefined>;
     /**
-     * The location of the bucket.
+     * (String) The location of the bucket.
      */
     location?: pulumi.Input<string | undefined>;
     /**
@@ -792,19 +795,19 @@ export interface BucketState {
      */
     loggingIsenable?: pulumi.Input<boolean | undefined>;
     /**
-     * The bucket owner.
+     * (String) The bucket owner.
      */
     owner?: pulumi.Input<string | undefined>;
     /**
-     * Json format text of bucket policy [bucket policy management](https://www.alibabacloud.com/help/doc-detail/100680.htm). This property has been deprecated since 1.220.0, please use the resource `alicloud.oss.BucketPolicy` instead.
+     * Json format text of bucket policy [bucket policy management](https://www.alibabacloud.com/help/doc-detail/100680.htm).
      */
     policy?: pulumi.Input<string | undefined>;
     /**
-     * The [redundancy type](https://www.alibabacloud.com/help/doc-detail/90589.htm) to enable. Can be "LRS", and "ZRS". Defaults to "LRS".
+     * The [redundancy type](https://www.alibabacloud.com/help/doc-detail/90589.htm) to enable. Can be "LRS", and "ZRS". Defaults to `LRS`.
      */
     redundancyType?: pulumi.Input<string | undefined>;
     /**
-     * The configuration of [referer](https://www.alibabacloud.com/help/doc-detail/31901.htm). This property has been deprecated since 1.220.0, please use the resource `alicloud.oss.BucketReferer` instead. See `refererConfig` below.
+     * The configuration of [referer](https://www.alibabacloud.com/help/doc-detail/31901.htm). See `refererConfig` below.
      */
     refererConfig?: pulumi.Input<inputs.oss.BucketRefererConfig | undefined>;
     /**
@@ -816,7 +819,7 @@ export interface BucketState {
      */
     serverSideEncryptionRule?: pulumi.Input<inputs.oss.BucketServerSideEncryptionRule | undefined>;
     /**
-     * The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to "Standard". "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
+     * The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to `Standard`. "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
      */
     storageClass?: pulumi.Input<string | undefined>;
     /**
@@ -846,7 +849,7 @@ export interface BucketArgs {
      */
     accessMonitor?: pulumi.Input<inputs.oss.BucketAccessMonitor | undefined>;
     /**
-     * The [canned ACL](https://www.alibabacloud.com/help/doc-detail/31898.htm) to apply. Can be "private", "public-read" and "public-read-write". This property has been deprecated since 1.220.0, please use the resource `alicloud.oss.BucketAcl` instead.
+     * The [canned ACL](https://www.alibabacloud.com/help/doc-detail/31898.htm) to apply. Can be "private", "public-read" and "public-read-write". This property has been deprecated since 1.220.0, please use the resource `alicloud.oss.BucketAcl` instead. Valid values: `private`, `public-read`, `public-read-write`.
      *
      * @deprecated Field 'acl' has been deprecated since provider version 1.220.0. New resource 'alicloud_oss_bucket_acl' instead.
      */
@@ -860,11 +863,11 @@ export interface BucketArgs {
      */
     corsRules?: pulumi.Input<pulumi.Input<inputs.oss.BucketCorsRule>[] | undefined>;
     /**
-     * A boolean that indicates all objects should be deleted from the bucket so that the bucket can be destroyed without error. These objects are not recoverable. Defaults to "false".
+     * A boolean that indicates all objects should be deleted from the bucket so that the bucket can be destroyed without error. These objects are not recoverable. Defaults to `false`.
      */
     forceDestroy?: pulumi.Input<boolean | undefined>;
     /**
-     * A boolean that indicates lifecycle rules allow prefix overlap.
+     * A boolean that indicates lifecycle rules allow prefix overlap. Default Value: `false`.
      */
     lifecycleRuleAllowSameActionOverlap?: pulumi.Input<boolean | undefined>;
     /**
@@ -882,15 +885,15 @@ export interface BucketArgs {
      */
     loggingIsenable?: pulumi.Input<boolean | undefined>;
     /**
-     * Json format text of bucket policy [bucket policy management](https://www.alibabacloud.com/help/doc-detail/100680.htm). This property has been deprecated since 1.220.0, please use the resource `alicloud.oss.BucketPolicy` instead.
+     * Json format text of bucket policy [bucket policy management](https://www.alibabacloud.com/help/doc-detail/100680.htm).
      */
     policy?: pulumi.Input<string | undefined>;
     /**
-     * The [redundancy type](https://www.alibabacloud.com/help/doc-detail/90589.htm) to enable. Can be "LRS", and "ZRS". Defaults to "LRS".
+     * The [redundancy type](https://www.alibabacloud.com/help/doc-detail/90589.htm) to enable. Can be "LRS", and "ZRS". Defaults to `LRS`.
      */
     redundancyType?: pulumi.Input<string | undefined>;
     /**
-     * The configuration of [referer](https://www.alibabacloud.com/help/doc-detail/31901.htm). This property has been deprecated since 1.220.0, please use the resource `alicloud.oss.BucketReferer` instead. See `refererConfig` below.
+     * The configuration of [referer](https://www.alibabacloud.com/help/doc-detail/31901.htm). See `refererConfig` below.
      */
     refererConfig?: pulumi.Input<inputs.oss.BucketRefererConfig | undefined>;
     /**
@@ -902,7 +905,7 @@ export interface BucketArgs {
      */
     serverSideEncryptionRule?: pulumi.Input<inputs.oss.BucketServerSideEncryptionRule | undefined>;
     /**
-     * The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to "Standard". "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
+     * The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to `Standard`. "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
      */
     storageClass?: pulumi.Input<string | undefined>;
     /**

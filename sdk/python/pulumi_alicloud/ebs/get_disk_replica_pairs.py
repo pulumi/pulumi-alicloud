@@ -59,7 +59,7 @@ class GetDiskReplicaPairsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Disk Replica Pair IDs.
+        (List) A list of Disk Replica Pair IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -72,7 +72,7 @@ class GetDiskReplicaPairsResult:
     @pulumi.getter
     def pairs(self) -> Sequence['outputs.GetDiskReplicaPairsPairResult']:
         """
-        A list of Disk Replica Pair Entries. Each element contains the following attributes:
+        A list of Disk Replica Pair Entries.
         """
         return pulumi.get(self, "pairs")
 
@@ -109,7 +109,7 @@ def get_disk_replica_pairs(ids: Optional[Sequence[_builtins.str]] = None,
     """
     This data source provides Ebs Disk Replica Pair available to the user.
 
-    > **NOTE:** Available in 1.196.0+
+    > **NOTE:** Available since v1.196.0.
 
     ## Example Usage
 
@@ -150,7 +150,7 @@ def get_disk_replica_pairs_output(ids: pulumi.Input[Optional[Sequence[pulumi.Inp
     """
     This data source provides Ebs Disk Replica Pair available to the user.
 
-    > **NOTE:** Available in 1.196.0+
+    > **NOTE:** Available since v1.196.0.
 
     ## Example Usage
 

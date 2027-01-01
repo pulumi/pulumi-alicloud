@@ -26,28 +26,52 @@ class FirewallVpcFirewallCenArgs:
                  status: pulumi.Input[_builtins.str],
                  vpc_firewall_name: pulumi.Input[_builtins.str],
                  vpc_region: pulumi.Input[_builtins.str],
+                 firewall_vpc_cidr_block: pulumi.Input[Optional[_builtins.str]] = None,
+                 firewall_vpc_standby_zone_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 firewall_vpc_zone_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 firewall_vswitch_cidr_block: pulumi.Input[Optional[_builtins.str]] = None,
+                 firewall_vswitch_zone_id: pulumi.Input[Optional[_builtins.str]] = None,
                  lang: pulumi.Input[Optional[_builtins.str]] = None,
-                 member_uid: pulumi.Input[Optional[_builtins.str]] = None):
+                 member_uid: pulumi.Input[Optional[_builtins.str]] = None,
+                 vswitch_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a FirewallVpcFirewallCen resource.
 
         :param pulumi.Input[_builtins.str] cen_id: The ID of the CEN instance.
         :param pulumi.Input['FirewallVpcFirewallCenLocalVpcArgs'] local_vpc: The details of the VPC. See `local_vpc` below.
-        :param pulumi.Input[_builtins.str] status: Firewall switch status.
+        :param pulumi.Input[_builtins.str] status: The switch status of the VPC firewall. Supported values:
         :param pulumi.Input[_builtins.str] vpc_firewall_name: The name of the VPC firewall instance.
         :param pulumi.Input[_builtins.str] vpc_region: The ID of the region to which the VPC is created.
+        :param pulumi.Input[_builtins.str] firewall_vpc_cidr_block: The CIDR block of the VPC used by the firewall. The subnet mask must not be greater than 28 bits. Defaults to `10.0.0.0/8`. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+        :param pulumi.Input[_builtins.str] firewall_vpc_standby_zone_id: The standby zone ID of the firewall. The firewall switches to the standby zone only when the primary zone is unavailable. If you do not set it, the service allocates a standby zone automatically. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+        :param pulumi.Input[_builtins.str] firewall_vpc_zone_id: The primary zone ID of the firewall. If you are sensitive to business latency, you can specify the same zone as the vSwitch of the business VPC. If you do not set it, the service allocates a zone automatically. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+        :param pulumi.Input[_builtins.str] firewall_vswitch_cidr_block: The CIDR block of the vSwitch used by the firewall. The subnet mask must not be greater than 29 bits and the CIDR block must be a subnet of `firewall_vpc_cidr_block`. Defaults to `10.219.219.216/29`. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+        :param pulumi.Input[_builtins.str] firewall_vswitch_zone_id: The zone ID of the vSwitch used by the firewall.
         :param pulumi.Input[_builtins.str] lang: The language type of the requested and received messages. Valid values:
         :param pulumi.Input[_builtins.str] member_uid: The UID of the member account (other Alibaba Cloud account) of the current Alibaba cloud account.
+        :param pulumi.Input[_builtins.str] vswitch_id: The ID of the vSwitch to which the Cloud Firewall interface belongs. The firewall places its interface on this vSwitch. Read refreshes the argument from the interface vSwitch reported by the service, so remote changes are detected and import compares the authoritative per-firewall value.
         """
         pulumi.set(__self__, "cen_id", cen_id)
         pulumi.set(__self__, "local_vpc", local_vpc)
         pulumi.set(__self__, "status", status)
         pulumi.set(__self__, "vpc_firewall_name", vpc_firewall_name)
         pulumi.set(__self__, "vpc_region", vpc_region)
+        if firewall_vpc_cidr_block is not None:
+            pulumi.set(__self__, "firewall_vpc_cidr_block", firewall_vpc_cidr_block)
+        if firewall_vpc_standby_zone_id is not None:
+            pulumi.set(__self__, "firewall_vpc_standby_zone_id", firewall_vpc_standby_zone_id)
+        if firewall_vpc_zone_id is not None:
+            pulumi.set(__self__, "firewall_vpc_zone_id", firewall_vpc_zone_id)
+        if firewall_vswitch_cidr_block is not None:
+            pulumi.set(__self__, "firewall_vswitch_cidr_block", firewall_vswitch_cidr_block)
+        if firewall_vswitch_zone_id is not None:
+            pulumi.set(__self__, "firewall_vswitch_zone_id", firewall_vswitch_zone_id)
         if lang is not None:
             pulumi.set(__self__, "lang", lang)
         if member_uid is not None:
             pulumi.set(__self__, "member_uid", member_uid)
+        if vswitch_id is not None:
+            pulumi.set(__self__, "vswitch_id", vswitch_id)
 
     @_builtins.property
     @pulumi.getter(name="cenId")
@@ -77,7 +101,7 @@ class FirewallVpcFirewallCenArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[_builtins.str]:
         """
-        Firewall switch status.
+        The switch status of the VPC firewall. Supported values:
         """
         return pulumi.get(self, "status")
 
@@ -110,6 +134,66 @@ class FirewallVpcFirewallCenArgs:
         pulumi.set(self, "vpc_region", value)
 
     @_builtins.property
+    @pulumi.getter(name="firewallVpcCidrBlock")
+    def firewall_vpc_cidr_block(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The CIDR block of the VPC used by the firewall. The subnet mask must not be greater than 28 bits. Defaults to `10.0.0.0/8`. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+        """
+        return pulumi.get(self, "firewall_vpc_cidr_block")
+
+    @firewall_vpc_cidr_block.setter
+    def firewall_vpc_cidr_block(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "firewall_vpc_cidr_block", value)
+
+    @_builtins.property
+    @pulumi.getter(name="firewallVpcStandbyZoneId")
+    def firewall_vpc_standby_zone_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The standby zone ID of the firewall. The firewall switches to the standby zone only when the primary zone is unavailable. If you do not set it, the service allocates a standby zone automatically. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+        """
+        return pulumi.get(self, "firewall_vpc_standby_zone_id")
+
+    @firewall_vpc_standby_zone_id.setter
+    def firewall_vpc_standby_zone_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "firewall_vpc_standby_zone_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="firewallVpcZoneId")
+    def firewall_vpc_zone_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The primary zone ID of the firewall. If you are sensitive to business latency, you can specify the same zone as the vSwitch of the business VPC. If you do not set it, the service allocates a zone automatically. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+        """
+        return pulumi.get(self, "firewall_vpc_zone_id")
+
+    @firewall_vpc_zone_id.setter
+    def firewall_vpc_zone_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "firewall_vpc_zone_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="firewallVswitchCidrBlock")
+    def firewall_vswitch_cidr_block(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The CIDR block of the vSwitch used by the firewall. The subnet mask must not be greater than 29 bits and the CIDR block must be a subnet of `firewall_vpc_cidr_block`. Defaults to `10.219.219.216/29`. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+        """
+        return pulumi.get(self, "firewall_vswitch_cidr_block")
+
+    @firewall_vswitch_cidr_block.setter
+    def firewall_vswitch_cidr_block(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "firewall_vswitch_cidr_block", value)
+
+    @_builtins.property
+    @pulumi.getter(name="firewallVswitchZoneId")
+    def firewall_vswitch_zone_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The zone ID of the vSwitch used by the firewall.
+        """
+        return pulumi.get(self, "firewall_vswitch_zone_id")
+
+    @firewall_vswitch_zone_id.setter
+    def firewall_vswitch_zone_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "firewall_vswitch_zone_id", value)
+
+    @_builtins.property
     @pulumi.getter
     def lang(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -133,36 +217,70 @@ class FirewallVpcFirewallCenArgs:
     def member_uid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "member_uid", value)
 
+    @_builtins.property
+    @pulumi.getter(name="vswitchId")
+    def vswitch_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the vSwitch to which the Cloud Firewall interface belongs. The firewall places its interface on this vSwitch. Read refreshes the argument from the interface vSwitch reported by the service, so remote changes are detected and import compares the authoritative per-firewall value.
+        """
+        return pulumi.get(self, "vswitch_id")
+
+    @vswitch_id.setter
+    def vswitch_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "vswitch_id", value)
+
 
 @pulumi.input_type
 class _FirewallVpcFirewallCenState:
     def __init__(__self__, *,
                  cen_id: pulumi.Input[Optional[_builtins.str]] = None,
                  connect_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 firewall_vpc_cidr_block: pulumi.Input[Optional[_builtins.str]] = None,
+                 firewall_vpc_standby_zone_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 firewall_vpc_zone_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 firewall_vswitch_cidr_block: pulumi.Input[Optional[_builtins.str]] = None,
+                 firewall_vswitch_zone_id: pulumi.Input[Optional[_builtins.str]] = None,
                  lang: pulumi.Input[Optional[_builtins.str]] = None,
                  local_vpc: pulumi.Input[Optional['FirewallVpcFirewallCenLocalVpcArgs']] = None,
                  member_uid: pulumi.Input[Optional[_builtins.str]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None,
                  vpc_firewall_id: pulumi.Input[Optional[_builtins.str]] = None,
                  vpc_firewall_name: pulumi.Input[Optional[_builtins.str]] = None,
-                 vpc_region: pulumi.Input[Optional[_builtins.str]] = None):
+                 vpc_region: pulumi.Input[Optional[_builtins.str]] = None,
+                 vswitch_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering FirewallVpcFirewallCen resources.
 
         :param pulumi.Input[_builtins.str] cen_id: The ID of the CEN instance.
-        :param pulumi.Input[_builtins.str] connect_type: Intercommunication type, value: expressconnect: Express Channel cen: Cloud Enterprise Network
+        :param pulumi.Input[_builtins.str] connect_type: (String) Intercommunication type, value: expressconnect: Express Channel cen: Cloud Enterprise Network
+        :param pulumi.Input[_builtins.str] firewall_vpc_cidr_block: The CIDR block of the VPC used by the firewall. The subnet mask must not be greater than 28 bits. Defaults to `10.0.0.0/8`. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+        :param pulumi.Input[_builtins.str] firewall_vpc_standby_zone_id: The standby zone ID of the firewall. The firewall switches to the standby zone only when the primary zone is unavailable. If you do not set it, the service allocates a standby zone automatically. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+        :param pulumi.Input[_builtins.str] firewall_vpc_zone_id: The primary zone ID of the firewall. If you are sensitive to business latency, you can specify the same zone as the vSwitch of the business VPC. If you do not set it, the service allocates a zone automatically. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+        :param pulumi.Input[_builtins.str] firewall_vswitch_cidr_block: The CIDR block of the vSwitch used by the firewall. The subnet mask must not be greater than 29 bits and the CIDR block must be a subnet of `firewall_vpc_cidr_block`. Defaults to `10.219.219.216/29`. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+        :param pulumi.Input[_builtins.str] firewall_vswitch_zone_id: The zone ID of the vSwitch used by the firewall.
         :param pulumi.Input[_builtins.str] lang: The language type of the requested and received messages. Valid values:
         :param pulumi.Input['FirewallVpcFirewallCenLocalVpcArgs'] local_vpc: The details of the VPC. See `local_vpc` below.
         :param pulumi.Input[_builtins.str] member_uid: The UID of the member account (other Alibaba Cloud account) of the current Alibaba cloud account.
-        :param pulumi.Input[_builtins.str] status: Firewall switch status.
-        :param pulumi.Input[_builtins.str] vpc_firewall_id: VPC firewall ID
+        :param pulumi.Input[_builtins.str] status: The switch status of the VPC firewall. Supported values:
+        :param pulumi.Input[_builtins.str] vpc_firewall_id: (String) VPC firewall ID
         :param pulumi.Input[_builtins.str] vpc_firewall_name: The name of the VPC firewall instance.
         :param pulumi.Input[_builtins.str] vpc_region: The ID of the region to which the VPC is created.
+        :param pulumi.Input[_builtins.str] vswitch_id: The ID of the vSwitch to which the Cloud Firewall interface belongs. The firewall places its interface on this vSwitch. Read refreshes the argument from the interface vSwitch reported by the service, so remote changes are detected and import compares the authoritative per-firewall value.
         """
         if cen_id is not None:
             pulumi.set(__self__, "cen_id", cen_id)
         if connect_type is not None:
             pulumi.set(__self__, "connect_type", connect_type)
+        if firewall_vpc_cidr_block is not None:
+            pulumi.set(__self__, "firewall_vpc_cidr_block", firewall_vpc_cidr_block)
+        if firewall_vpc_standby_zone_id is not None:
+            pulumi.set(__self__, "firewall_vpc_standby_zone_id", firewall_vpc_standby_zone_id)
+        if firewall_vpc_zone_id is not None:
+            pulumi.set(__self__, "firewall_vpc_zone_id", firewall_vpc_zone_id)
+        if firewall_vswitch_cidr_block is not None:
+            pulumi.set(__self__, "firewall_vswitch_cidr_block", firewall_vswitch_cidr_block)
+        if firewall_vswitch_zone_id is not None:
+            pulumi.set(__self__, "firewall_vswitch_zone_id", firewall_vswitch_zone_id)
         if lang is not None:
             pulumi.set(__self__, "lang", lang)
         if local_vpc is not None:
@@ -177,6 +295,8 @@ class _FirewallVpcFirewallCenState:
             pulumi.set(__self__, "vpc_firewall_name", vpc_firewall_name)
         if vpc_region is not None:
             pulumi.set(__self__, "vpc_region", vpc_region)
+        if vswitch_id is not None:
+            pulumi.set(__self__, "vswitch_id", vswitch_id)
 
     @_builtins.property
     @pulumi.getter(name="cenId")
@@ -194,13 +314,73 @@ class _FirewallVpcFirewallCenState:
     @pulumi.getter(name="connectType")
     def connect_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Intercommunication type, value: expressconnect: Express Channel cen: Cloud Enterprise Network
+        (String) Intercommunication type, value: expressconnect: Express Channel cen: Cloud Enterprise Network
         """
         return pulumi.get(self, "connect_type")
 
     @connect_type.setter
     def connect_type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "connect_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="firewallVpcCidrBlock")
+    def firewall_vpc_cidr_block(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The CIDR block of the VPC used by the firewall. The subnet mask must not be greater than 28 bits. Defaults to `10.0.0.0/8`. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+        """
+        return pulumi.get(self, "firewall_vpc_cidr_block")
+
+    @firewall_vpc_cidr_block.setter
+    def firewall_vpc_cidr_block(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "firewall_vpc_cidr_block", value)
+
+    @_builtins.property
+    @pulumi.getter(name="firewallVpcStandbyZoneId")
+    def firewall_vpc_standby_zone_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The standby zone ID of the firewall. The firewall switches to the standby zone only when the primary zone is unavailable. If you do not set it, the service allocates a standby zone automatically. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+        """
+        return pulumi.get(self, "firewall_vpc_standby_zone_id")
+
+    @firewall_vpc_standby_zone_id.setter
+    def firewall_vpc_standby_zone_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "firewall_vpc_standby_zone_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="firewallVpcZoneId")
+    def firewall_vpc_zone_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The primary zone ID of the firewall. If you are sensitive to business latency, you can specify the same zone as the vSwitch of the business VPC. If you do not set it, the service allocates a zone automatically. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+        """
+        return pulumi.get(self, "firewall_vpc_zone_id")
+
+    @firewall_vpc_zone_id.setter
+    def firewall_vpc_zone_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "firewall_vpc_zone_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="firewallVswitchCidrBlock")
+    def firewall_vswitch_cidr_block(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The CIDR block of the vSwitch used by the firewall. The subnet mask must not be greater than 29 bits and the CIDR block must be a subnet of `firewall_vpc_cidr_block`. Defaults to `10.219.219.216/29`. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+        """
+        return pulumi.get(self, "firewall_vswitch_cidr_block")
+
+    @firewall_vswitch_cidr_block.setter
+    def firewall_vswitch_cidr_block(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "firewall_vswitch_cidr_block", value)
+
+    @_builtins.property
+    @pulumi.getter(name="firewallVswitchZoneId")
+    def firewall_vswitch_zone_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The zone ID of the vSwitch used by the firewall.
+        """
+        return pulumi.get(self, "firewall_vswitch_zone_id")
+
+    @firewall_vswitch_zone_id.setter
+    def firewall_vswitch_zone_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "firewall_vswitch_zone_id", value)
 
     @_builtins.property
     @pulumi.getter
@@ -242,7 +422,7 @@ class _FirewallVpcFirewallCenState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Firewall switch status.
+        The switch status of the VPC firewall. Supported values:
         """
         return pulumi.get(self, "status")
 
@@ -254,7 +434,7 @@ class _FirewallVpcFirewallCenState:
     @pulumi.getter(name="vpcFirewallId")
     def vpc_firewall_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        VPC firewall ID
+        (String) VPC firewall ID
         """
         return pulumi.get(self, "vpc_firewall_id")
 
@@ -286,6 +466,18 @@ class _FirewallVpcFirewallCenState:
     def vpc_region(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "vpc_region", value)
 
+    @_builtins.property
+    @pulumi.getter(name="vswitchId")
+    def vswitch_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the vSwitch to which the Cloud Firewall interface belongs. The firewall places its interface on this vSwitch. Read refreshes the argument from the interface vSwitch reported by the service, so remote changes are detected and import compares the authoritative per-firewall value.
+        """
+        return pulumi.get(self, "vswitch_id")
+
+    @vswitch_id.setter
+    def vswitch_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "vswitch_id", value)
+
 
 @pulumi.type_token("alicloud:cloudfirewall/firewallVpcFirewallCen:FirewallVpcFirewallCen")
 class FirewallVpcFirewallCen(pulumi.CustomResource):
@@ -294,12 +486,18 @@ class FirewallVpcFirewallCen(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  cen_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 firewall_vpc_cidr_block: pulumi.Input[Optional[_builtins.str]] = None,
+                 firewall_vpc_standby_zone_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 firewall_vpc_zone_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 firewall_vswitch_cidr_block: pulumi.Input[Optional[_builtins.str]] = None,
+                 firewall_vswitch_zone_id: pulumi.Input[Optional[_builtins.str]] = None,
                  lang: pulumi.Input[Optional[_builtins.str]] = None,
                  local_vpc: pulumi.Input[Optional[Union['FirewallVpcFirewallCenLocalVpcArgs', 'FirewallVpcFirewallCenLocalVpcArgsDict', 'outputs.FirewallVpcFirewallCenLocalVpc']]] = None,
                  member_uid: pulumi.Input[Optional[_builtins.str]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None,
                  vpc_firewall_name: pulumi.Input[Optional[_builtins.str]] = None,
                  vpc_region: pulumi.Input[Optional[_builtins.str]] = None,
+                 vswitch_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         Provides a Cloud Firewall Vpc Firewall Cen resource.
@@ -307,6 +505,8 @@ class FirewallVpcFirewallCen(pulumi.CustomResource):
         For information about Cloud Firewall Vpc Firewall Cen and how to use it, see [What is Vpc Firewall Cen](https://www.alibabacloud.com/help/en/cloud-firewall/latest/createvpcfirewallcenconfigure).
 
         > **NOTE:** Available since v1.194.0.
+
+        > **NOTE:** The service documents `firewall_vpc_zone_id`, `firewall_vpc_standby_zone_id`, `firewall_vpc_cidr_block` and `firewall_vswitch_cidr_block` as taking effect only when the first VPC firewall is created in the local region of the CEN. `vswitch_id` instead identifies the interface vSwitch in each protected VPC and is read from that firewall's own ENI; it is not the shared firewall VPC's vSwitch. For later firewalls, the service may return the existing shared values for the four documented arguments and `firewall_vswitch_zone_id`, so Read preserves the configured values of those five arguments during normal refresh. All six arguments are `ForceNew`: changing any of them destroys the firewall and creates a new one, which interrupts the protected traffic during the rebuild. Importing a later firewall can therefore plan a replacement when the five firewall VPC arguments are configured, while `vswitch_id` is compared with the vSwitch reported for that firewall's own ENI. The provider does not infer primary or standby zones from `FirewallServiceZones`, whose list order has no published contract. The manually selected acceptance scenarios use same-region CEN attachments; cross-region behavior is outside the required acceptance scope.
 
         ## Example Usage
 
@@ -316,16 +516,45 @@ class FirewallVpcFirewallCen(pulumi.CustomResource):
         import pulumi
         import pulumi_alicloud as alicloud
 
-        # These resource primary keys should be replaced with your actual values.
-        default = alicloud.cloudfirewall.FirewallVpcFirewallCen("default",
-            cen_id="cen-xxx",
+        current = alicloud.get_account()
+        current_get_regions = alicloud.get_regions(current=True)
+        default = alicloud.get_zones(available_resource_creation="VSwitch")
+        default_network = alicloud.vpc.Network("default",
+            vpc_name="tf-example-vpc-firewall-cen",
+            cidr_block="192.168.0.0/16")
+        default_switch = alicloud.vpc.Switch("default",
+            vpc_id=default_network.id,
+            cidr_block="192.168.10.0/24",
+            zone_id=default.zones[0].id,
+            vswitch_name="tf-example-vpc-firewall-cen")
+        second = alicloud.vpc.Network("second",
+            vpc_name="tf-example-vpc-firewall-cen-second",
+            cidr_block="172.16.0.0/12")
+        default_instance = alicloud.cen.Instance("default",
+            cen_instance_name="tf-example-vpc-firewall-cen",
+            description="tf-example-vpc-firewall-cen")
+        default_instance_attachment = alicloud.cen.InstanceAttachment("default",
+            instance_id=default_instance.id,
+            child_instance_id=default_network.id,
+            child_instance_type="VPC",
+            child_instance_region_id=current_get_regions.ids[0],
+            child_instance_owner_id=output(current.id).apply(lambda x: int(x)))
+        second_instance_attachment = alicloud.cen.InstanceAttachment("second",
+            instance_id=default_instance.id,
+            child_instance_id=second.id,
+            child_instance_type="VPC",
+            child_instance_region_id=current_get_regions.ids[0],
+            child_instance_owner_id=output(current.id).apply(lambda x: int(x)))
+        default_firewall_vpc_firewall_cen = alicloud.cloudfirewall.FirewallVpcFirewallCen("default",
+            cen_id=second_instance_attachment.instance_id,
             local_vpc={
-                "network_instance_id": "vpc-xxx",
+                "network_instance_id": default_instance_attachment.child_instance_id,
             },
             status="open",
-            member_uid="14151*****827022",
-            vpc_region="cn-hangzhou",
-            vpc_firewall_name="tf-vpc-firewall-name")
+            member_uid=current.id,
+            vpc_region=current_get_regions.ids[0],
+            vpc_firewall_name="tf-example-vpc-firewall-cen",
+            vswitch_id=default_switch.id)
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -342,12 +571,18 @@ class FirewallVpcFirewallCen(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] cen_id: The ID of the CEN instance.
+        :param pulumi.Input[_builtins.str] firewall_vpc_cidr_block: The CIDR block of the VPC used by the firewall. The subnet mask must not be greater than 28 bits. Defaults to `10.0.0.0/8`. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+        :param pulumi.Input[_builtins.str] firewall_vpc_standby_zone_id: The standby zone ID of the firewall. The firewall switches to the standby zone only when the primary zone is unavailable. If you do not set it, the service allocates a standby zone automatically. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+        :param pulumi.Input[_builtins.str] firewall_vpc_zone_id: The primary zone ID of the firewall. If you are sensitive to business latency, you can specify the same zone as the vSwitch of the business VPC. If you do not set it, the service allocates a zone automatically. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+        :param pulumi.Input[_builtins.str] firewall_vswitch_cidr_block: The CIDR block of the vSwitch used by the firewall. The subnet mask must not be greater than 29 bits and the CIDR block must be a subnet of `firewall_vpc_cidr_block`. Defaults to `10.219.219.216/29`. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+        :param pulumi.Input[_builtins.str] firewall_vswitch_zone_id: The zone ID of the vSwitch used by the firewall.
         :param pulumi.Input[_builtins.str] lang: The language type of the requested and received messages. Valid values:
         :param pulumi.Input[Union['FirewallVpcFirewallCenLocalVpcArgs', 'FirewallVpcFirewallCenLocalVpcArgsDict', 'outputs.FirewallVpcFirewallCenLocalVpc']] local_vpc: The details of the VPC. See `local_vpc` below.
         :param pulumi.Input[_builtins.str] member_uid: The UID of the member account (other Alibaba Cloud account) of the current Alibaba cloud account.
-        :param pulumi.Input[_builtins.str] status: Firewall switch status.
+        :param pulumi.Input[_builtins.str] status: The switch status of the VPC firewall. Supported values:
         :param pulumi.Input[_builtins.str] vpc_firewall_name: The name of the VPC firewall instance.
         :param pulumi.Input[_builtins.str] vpc_region: The ID of the region to which the VPC is created.
+        :param pulumi.Input[_builtins.str] vswitch_id: The ID of the vSwitch to which the Cloud Firewall interface belongs. The firewall places its interface on this vSwitch. Read refreshes the argument from the interface vSwitch reported by the service, so remote changes are detected and import compares the authoritative per-firewall value.
         """
         ...
     @overload
@@ -362,6 +597,8 @@ class FirewallVpcFirewallCen(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.194.0.
 
+        > **NOTE:** The service documents `firewall_vpc_zone_id`, `firewall_vpc_standby_zone_id`, `firewall_vpc_cidr_block` and `firewall_vswitch_cidr_block` as taking effect only when the first VPC firewall is created in the local region of the CEN. `vswitch_id` instead identifies the interface vSwitch in each protected VPC and is read from that firewall's own ENI; it is not the shared firewall VPC's vSwitch. For later firewalls, the service may return the existing shared values for the four documented arguments and `firewall_vswitch_zone_id`, so Read preserves the configured values of those five arguments during normal refresh. All six arguments are `ForceNew`: changing any of them destroys the firewall and creates a new one, which interrupts the protected traffic during the rebuild. Importing a later firewall can therefore plan a replacement when the five firewall VPC arguments are configured, while `vswitch_id` is compared with the vSwitch reported for that firewall's own ENI. The provider does not infer primary or standby zones from `FirewallServiceZones`, whose list order has no published contract. The manually selected acceptance scenarios use same-region CEN attachments; cross-region behavior is outside the required acceptance scope.
+
         ## Example Usage
 
         Basic Usage
@@ -370,16 +607,45 @@ class FirewallVpcFirewallCen(pulumi.CustomResource):
         import pulumi
         import pulumi_alicloud as alicloud
 
-        # These resource primary keys should be replaced with your actual values.
-        default = alicloud.cloudfirewall.FirewallVpcFirewallCen("default",
-            cen_id="cen-xxx",
+        current = alicloud.get_account()
+        current_get_regions = alicloud.get_regions(current=True)
+        default = alicloud.get_zones(available_resource_creation="VSwitch")
+        default_network = alicloud.vpc.Network("default",
+            vpc_name="tf-example-vpc-firewall-cen",
+            cidr_block="192.168.0.0/16")
+        default_switch = alicloud.vpc.Switch("default",
+            vpc_id=default_network.id,
+            cidr_block="192.168.10.0/24",
+            zone_id=default.zones[0].id,
+            vswitch_name="tf-example-vpc-firewall-cen")
+        second = alicloud.vpc.Network("second",
+            vpc_name="tf-example-vpc-firewall-cen-second",
+            cidr_block="172.16.0.0/12")
+        default_instance = alicloud.cen.Instance("default",
+            cen_instance_name="tf-example-vpc-firewall-cen",
+            description="tf-example-vpc-firewall-cen")
+        default_instance_attachment = alicloud.cen.InstanceAttachment("default",
+            instance_id=default_instance.id,
+            child_instance_id=default_network.id,
+            child_instance_type="VPC",
+            child_instance_region_id=current_get_regions.ids[0],
+            child_instance_owner_id=output(current.id).apply(lambda x: int(x)))
+        second_instance_attachment = alicloud.cen.InstanceAttachment("second",
+            instance_id=default_instance.id,
+            child_instance_id=second.id,
+            child_instance_type="VPC",
+            child_instance_region_id=current_get_regions.ids[0],
+            child_instance_owner_id=output(current.id).apply(lambda x: int(x)))
+        default_firewall_vpc_firewall_cen = alicloud.cloudfirewall.FirewallVpcFirewallCen("default",
+            cen_id=second_instance_attachment.instance_id,
             local_vpc={
-                "network_instance_id": "vpc-xxx",
+                "network_instance_id": default_instance_attachment.child_instance_id,
             },
             status="open",
-            member_uid="14151*****827022",
-            vpc_region="cn-hangzhou",
-            vpc_firewall_name="tf-vpc-firewall-name")
+            member_uid=current.id,
+            vpc_region=current_get_regions.ids[0],
+            vpc_firewall_name="tf-example-vpc-firewall-cen",
+            vswitch_id=default_switch.id)
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -409,12 +675,18 @@ class FirewallVpcFirewallCen(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  cen_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 firewall_vpc_cidr_block: pulumi.Input[Optional[_builtins.str]] = None,
+                 firewall_vpc_standby_zone_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 firewall_vpc_zone_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 firewall_vswitch_cidr_block: pulumi.Input[Optional[_builtins.str]] = None,
+                 firewall_vswitch_zone_id: pulumi.Input[Optional[_builtins.str]] = None,
                  lang: pulumi.Input[Optional[_builtins.str]] = None,
                  local_vpc: pulumi.Input[Optional[Union['FirewallVpcFirewallCenLocalVpcArgs', 'FirewallVpcFirewallCenLocalVpcArgsDict', 'outputs.FirewallVpcFirewallCenLocalVpc']]] = None,
                  member_uid: pulumi.Input[Optional[_builtins.str]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None,
                  vpc_firewall_name: pulumi.Input[Optional[_builtins.str]] = None,
                  vpc_region: pulumi.Input[Optional[_builtins.str]] = None,
+                 vswitch_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -427,6 +699,11 @@ class FirewallVpcFirewallCen(pulumi.CustomResource):
             if cen_id is None and not opts.urn:
                 raise TypeError("Missing required property 'cen_id'")
             __props__.__dict__["cen_id"] = cen_id
+            __props__.__dict__["firewall_vpc_cidr_block"] = firewall_vpc_cidr_block
+            __props__.__dict__["firewall_vpc_standby_zone_id"] = firewall_vpc_standby_zone_id
+            __props__.__dict__["firewall_vpc_zone_id"] = firewall_vpc_zone_id
+            __props__.__dict__["firewall_vswitch_cidr_block"] = firewall_vswitch_cidr_block
+            __props__.__dict__["firewall_vswitch_zone_id"] = firewall_vswitch_zone_id
             __props__.__dict__["lang"] = lang
             if local_vpc is None and not opts.urn:
                 raise TypeError("Missing required property 'local_vpc'")
@@ -441,6 +718,7 @@ class FirewallVpcFirewallCen(pulumi.CustomResource):
             if vpc_region is None and not opts.urn:
                 raise TypeError("Missing required property 'vpc_region'")
             __props__.__dict__["vpc_region"] = vpc_region
+            __props__.__dict__["vswitch_id"] = vswitch_id
             __props__.__dict__["connect_type"] = None
             __props__.__dict__["vpc_firewall_id"] = None
         super(FirewallVpcFirewallCen, __self__).__init__(
@@ -455,13 +733,19 @@ class FirewallVpcFirewallCen(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             cen_id: pulumi.Input[Optional[_builtins.str]] = None,
             connect_type: pulumi.Input[Optional[_builtins.str]] = None,
+            firewall_vpc_cidr_block: pulumi.Input[Optional[_builtins.str]] = None,
+            firewall_vpc_standby_zone_id: pulumi.Input[Optional[_builtins.str]] = None,
+            firewall_vpc_zone_id: pulumi.Input[Optional[_builtins.str]] = None,
+            firewall_vswitch_cidr_block: pulumi.Input[Optional[_builtins.str]] = None,
+            firewall_vswitch_zone_id: pulumi.Input[Optional[_builtins.str]] = None,
             lang: pulumi.Input[Optional[_builtins.str]] = None,
             local_vpc: pulumi.Input[Optional[Union['FirewallVpcFirewallCenLocalVpcArgs', 'FirewallVpcFirewallCenLocalVpcArgsDict', 'outputs.FirewallVpcFirewallCenLocalVpc']]] = None,
             member_uid: pulumi.Input[Optional[_builtins.str]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
             vpc_firewall_id: pulumi.Input[Optional[_builtins.str]] = None,
             vpc_firewall_name: pulumi.Input[Optional[_builtins.str]] = None,
-            vpc_region: pulumi.Input[Optional[_builtins.str]] = None) -> 'FirewallVpcFirewallCen':
+            vpc_region: pulumi.Input[Optional[_builtins.str]] = None,
+            vswitch_id: pulumi.Input[Optional[_builtins.str]] = None) -> 'FirewallVpcFirewallCen':
         """
         Get an existing FirewallVpcFirewallCen resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -470,14 +754,20 @@ class FirewallVpcFirewallCen(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] cen_id: The ID of the CEN instance.
-        :param pulumi.Input[_builtins.str] connect_type: Intercommunication type, value: expressconnect: Express Channel cen: Cloud Enterprise Network
+        :param pulumi.Input[_builtins.str] connect_type: (String) Intercommunication type, value: expressconnect: Express Channel cen: Cloud Enterprise Network
+        :param pulumi.Input[_builtins.str] firewall_vpc_cidr_block: The CIDR block of the VPC used by the firewall. The subnet mask must not be greater than 28 bits. Defaults to `10.0.0.0/8`. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+        :param pulumi.Input[_builtins.str] firewall_vpc_standby_zone_id: The standby zone ID of the firewall. The firewall switches to the standby zone only when the primary zone is unavailable. If you do not set it, the service allocates a standby zone automatically. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+        :param pulumi.Input[_builtins.str] firewall_vpc_zone_id: The primary zone ID of the firewall. If you are sensitive to business latency, you can specify the same zone as the vSwitch of the business VPC. If you do not set it, the service allocates a zone automatically. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+        :param pulumi.Input[_builtins.str] firewall_vswitch_cidr_block: The CIDR block of the vSwitch used by the firewall. The subnet mask must not be greater than 29 bits and the CIDR block must be a subnet of `firewall_vpc_cidr_block`. Defaults to `10.219.219.216/29`. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+        :param pulumi.Input[_builtins.str] firewall_vswitch_zone_id: The zone ID of the vSwitch used by the firewall.
         :param pulumi.Input[_builtins.str] lang: The language type of the requested and received messages. Valid values:
         :param pulumi.Input[Union['FirewallVpcFirewallCenLocalVpcArgs', 'FirewallVpcFirewallCenLocalVpcArgsDict', 'outputs.FirewallVpcFirewallCenLocalVpc']] local_vpc: The details of the VPC. See `local_vpc` below.
         :param pulumi.Input[_builtins.str] member_uid: The UID of the member account (other Alibaba Cloud account) of the current Alibaba cloud account.
-        :param pulumi.Input[_builtins.str] status: Firewall switch status.
-        :param pulumi.Input[_builtins.str] vpc_firewall_id: VPC firewall ID
+        :param pulumi.Input[_builtins.str] status: The switch status of the VPC firewall. Supported values:
+        :param pulumi.Input[_builtins.str] vpc_firewall_id: (String) VPC firewall ID
         :param pulumi.Input[_builtins.str] vpc_firewall_name: The name of the VPC firewall instance.
         :param pulumi.Input[_builtins.str] vpc_region: The ID of the region to which the VPC is created.
+        :param pulumi.Input[_builtins.str] vswitch_id: The ID of the vSwitch to which the Cloud Firewall interface belongs. The firewall places its interface on this vSwitch. Read refreshes the argument from the interface vSwitch reported by the service, so remote changes are detected and import compares the authoritative per-firewall value.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -485,6 +775,11 @@ class FirewallVpcFirewallCen(pulumi.CustomResource):
 
         __props__.__dict__["cen_id"] = cen_id
         __props__.__dict__["connect_type"] = connect_type
+        __props__.__dict__["firewall_vpc_cidr_block"] = firewall_vpc_cidr_block
+        __props__.__dict__["firewall_vpc_standby_zone_id"] = firewall_vpc_standby_zone_id
+        __props__.__dict__["firewall_vpc_zone_id"] = firewall_vpc_zone_id
+        __props__.__dict__["firewall_vswitch_cidr_block"] = firewall_vswitch_cidr_block
+        __props__.__dict__["firewall_vswitch_zone_id"] = firewall_vswitch_zone_id
         __props__.__dict__["lang"] = lang
         __props__.__dict__["local_vpc"] = local_vpc
         __props__.__dict__["member_uid"] = member_uid
@@ -492,6 +787,7 @@ class FirewallVpcFirewallCen(pulumi.CustomResource):
         __props__.__dict__["vpc_firewall_id"] = vpc_firewall_id
         __props__.__dict__["vpc_firewall_name"] = vpc_firewall_name
         __props__.__dict__["vpc_region"] = vpc_region
+        __props__.__dict__["vswitch_id"] = vswitch_id
         return FirewallVpcFirewallCen(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
@@ -499,16 +795,27 @@ class FirewallVpcFirewallCen(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             cen_id: pulumi.Input[Optional[_builtins.str]] = None,
             connect_type: pulumi.Input[Optional[_builtins.str]] = None,
+            firewall_vpc_cidr_block: pulumi.Input[Optional[_builtins.str]] = None,
+            firewall_vpc_standby_zone_id: pulumi.Input[Optional[_builtins.str]] = None,
+            firewall_vpc_zone_id: pulumi.Input[Optional[_builtins.str]] = None,
+            firewall_vswitch_cidr_block: pulumi.Input[Optional[_builtins.str]] = None,
+            firewall_vswitch_zone_id: pulumi.Input[Optional[_builtins.str]] = None,
             lang: pulumi.Input[Optional[_builtins.str]] = None,
             local_vpc: pulumi.Input[Optional[Union['FirewallVpcFirewallCenLocalVpcArgs', 'FirewallVpcFirewallCenLocalVpcArgsDict', 'outputs.FirewallVpcFirewallCenLocalVpc']]] = None,
             member_uid: pulumi.Input[Optional[_builtins.str]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
             vpc_firewall_id: pulumi.Input[Optional[_builtins.str]] = None,
             vpc_firewall_name: pulumi.Input[Optional[_builtins.str]] = None,
-            vpc_region: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+            vpc_region: pulumi.Input[Optional[_builtins.str]] = None,
+            vswitch_id: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["cenId"] = cen_id
         __props__["connectType"] = connect_type
+        __props__["firewallVpcCidrBlock"] = firewall_vpc_cidr_block
+        __props__["firewallVpcStandbyZoneId"] = firewall_vpc_standby_zone_id
+        __props__["firewallVpcZoneId"] = firewall_vpc_zone_id
+        __props__["firewallVswitchCidrBlock"] = firewall_vswitch_cidr_block
+        __props__["firewallVswitchZoneId"] = firewall_vswitch_zone_id
         __props__["lang"] = lang
         __props__["localVpc"] = local_vpc
         __props__["memberUid"] = member_uid
@@ -516,6 +823,7 @@ class FirewallVpcFirewallCen(pulumi.CustomResource):
         __props__["vpcFirewallId"] = vpc_firewall_id
         __props__["vpcFirewallName"] = vpc_firewall_name
         __props__["vpcRegion"] = vpc_region
+        __props__["vswitchId"] = vswitch_id
         return pulumi.runtime.exists_resource(None, 'alicloud:cloudfirewall/firewallVpcFirewallCen:FirewallVpcFirewallCen', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
@@ -530,9 +838,49 @@ class FirewallVpcFirewallCen(pulumi.CustomResource):
     @pulumi.getter(name="connectType")
     def connect_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Intercommunication type, value: expressconnect: Express Channel cen: Cloud Enterprise Network
+        (String) Intercommunication type, value: expressconnect: Express Channel cen: Cloud Enterprise Network
         """
         return pulumi.get(self, "connect_type")
+
+    @_builtins.property
+    @pulumi.getter(name="firewallVpcCidrBlock")
+    def firewall_vpc_cidr_block(self) -> pulumi.Output[_builtins.str]:
+        """
+        The CIDR block of the VPC used by the firewall. The subnet mask must not be greater than 28 bits. Defaults to `10.0.0.0/8`. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+        """
+        return pulumi.get(self, "firewall_vpc_cidr_block")
+
+    @_builtins.property
+    @pulumi.getter(name="firewallVpcStandbyZoneId")
+    def firewall_vpc_standby_zone_id(self) -> pulumi.Output[_builtins.str]:
+        """
+        The standby zone ID of the firewall. The firewall switches to the standby zone only when the primary zone is unavailable. If you do not set it, the service allocates a standby zone automatically. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+        """
+        return pulumi.get(self, "firewall_vpc_standby_zone_id")
+
+    @_builtins.property
+    @pulumi.getter(name="firewallVpcZoneId")
+    def firewall_vpc_zone_id(self) -> pulumi.Output[_builtins.str]:
+        """
+        The primary zone ID of the firewall. If you are sensitive to business latency, you can specify the same zone as the vSwitch of the business VPC. If you do not set it, the service allocates a zone automatically. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+        """
+        return pulumi.get(self, "firewall_vpc_zone_id")
+
+    @_builtins.property
+    @pulumi.getter(name="firewallVswitchCidrBlock")
+    def firewall_vswitch_cidr_block(self) -> pulumi.Output[_builtins.str]:
+        """
+        The CIDR block of the vSwitch used by the firewall. The subnet mask must not be greater than 29 bits and the CIDR block must be a subnet of `firewall_vpc_cidr_block`. Defaults to `10.219.219.216/29`. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+        """
+        return pulumi.get(self, "firewall_vswitch_cidr_block")
+
+    @_builtins.property
+    @pulumi.getter(name="firewallVswitchZoneId")
+    def firewall_vswitch_zone_id(self) -> pulumi.Output[_builtins.str]:
+        """
+        The zone ID of the vSwitch used by the firewall.
+        """
+        return pulumi.get(self, "firewall_vswitch_zone_id")
 
     @_builtins.property
     @pulumi.getter
@@ -562,7 +910,7 @@ class FirewallVpcFirewallCen(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Firewall switch status.
+        The switch status of the VPC firewall. Supported values:
         """
         return pulumi.get(self, "status")
 
@@ -570,7 +918,7 @@ class FirewallVpcFirewallCen(pulumi.CustomResource):
     @pulumi.getter(name="vpcFirewallId")
     def vpc_firewall_id(self) -> pulumi.Output[_builtins.str]:
         """
-        VPC firewall ID
+        (String) VPC firewall ID
         """
         return pulumi.get(self, "vpc_firewall_id")
 
@@ -589,4 +937,12 @@ class FirewallVpcFirewallCen(pulumi.CustomResource):
         The ID of the region to which the VPC is created.
         """
         return pulumi.get(self, "vpc_region")
+
+    @_builtins.property
+    @pulumi.getter(name="vswitchId")
+    def vswitch_id(self) -> pulumi.Output[_builtins.str]:
+        """
+        The ID of the vSwitch to which the Cloud Firewall interface belongs. The firewall places its interface on this vSwitch. Read refreshes the argument from the interface vSwitch reported by the service, so remote changes are detected and import compares the authoritative per-firewall value.
+        """
+        return pulumi.get(self, "vswitch_id")
 

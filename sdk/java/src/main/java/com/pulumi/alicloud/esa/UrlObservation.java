@@ -91,14 +91,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:esa/urlObservation:UrlObservation")
 public class UrlObservation extends com.pulumi.resources.CustomResource {
     /**
-     * Config Id
+     * (Int) Config Id
      * 
      */
     @Export(name="configId", refs={Integer.class}, tree="[0]")
     private Output<Integer> configId;
 
     /**
-     * @return Config Id
+     * @return (Int) Config Id
      * 
      */
     public Output<Integer> configId() {

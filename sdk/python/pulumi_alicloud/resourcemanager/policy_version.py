@@ -176,25 +176,25 @@ class PolicyVersion(pulumi.CustomResource):
             name = "tfexample"
         example = alicloud.resourcemanager.Policy("example",
             policy_name=name,
-            policy_document=\"\"\"\\t\\t{
-        \\t\\t\\t\\"Statement\\": [{
-        \\t\\t\\t\\t\\"Action\\": [\\"oss:*\\"],
-        \\t\\t\\t\\t\\"Effect\\": \\"Allow\\",
-        \\t\\t\\t\\t\\"Resource\\": [\\"acs:oss:*:*:*\\"]
-        \\t\\t\\t}],
-        \\t\\t\\t\\"Version\\": \\"1\\"
-        \\t\\t}
+            policy_document=\"\"\"  {
+           \\"Statement\\": [{
+            \\"Action\\": [\\"oss:*\\"],
+            \\"Effect\\": \\"Allow\\",
+            \\"Resource\\": [\\"acs:oss:*:*:*\\"]
+           }],
+           \\"Version\\": \\"1\\"
+          }
         \"\"\")
         example_policy_version = alicloud.resourcemanager.PolicyVersion("example",
             policy_name=example.policy_name,
-            policy_document=\"\"\"\\t\\t{
-        \\t\\t\\t\\"Statement\\": [{
-        \\t\\t\\t\\t\\"Action\\": [\\"oss:*\\"],
-        \\t\\t\\t\\t\\"Effect\\": \\"Allow\\",
-        \\t\\t\\t\\t\\"Resource\\": [\\"acs:oss:*:*:myphotos\\"]
-        \\t\\t\\t}],
-        \\t\\t\\t\\"Version\\": \\"1\\"
-        \\t\\t}
+            policy_document=\"\"\"  {
+           \\"Statement\\": [{
+            \\"Action\\": [\\"oss:*\\"],
+            \\"Effect\\": \\"Allow\\",
+            \\"Resource\\": [\\"acs:oss:*:*:myphotos\\"]
+           }],
+           \\"Version\\": \\"1\\"
+          }
         \"\"\")
         ```
 
@@ -245,25 +245,25 @@ class PolicyVersion(pulumi.CustomResource):
             name = "tfexample"
         example = alicloud.resourcemanager.Policy("example",
             policy_name=name,
-            policy_document=\"\"\"\\t\\t{
-        \\t\\t\\t\\"Statement\\": [{
-        \\t\\t\\t\\t\\"Action\\": [\\"oss:*\\"],
-        \\t\\t\\t\\t\\"Effect\\": \\"Allow\\",
-        \\t\\t\\t\\t\\"Resource\\": [\\"acs:oss:*:*:*\\"]
-        \\t\\t\\t}],
-        \\t\\t\\t\\"Version\\": \\"1\\"
-        \\t\\t}
+            policy_document=\"\"\"  {
+           \\"Statement\\": [{
+            \\"Action\\": [\\"oss:*\\"],
+            \\"Effect\\": \\"Allow\\",
+            \\"Resource\\": [\\"acs:oss:*:*:*\\"]
+           }],
+           \\"Version\\": \\"1\\"
+          }
         \"\"\")
         example_policy_version = alicloud.resourcemanager.PolicyVersion("example",
             policy_name=example.policy_name,
-            policy_document=\"\"\"\\t\\t{
-        \\t\\t\\t\\"Statement\\": [{
-        \\t\\t\\t\\t\\"Action\\": [\\"oss:*\\"],
-        \\t\\t\\t\\t\\"Effect\\": \\"Allow\\",
-        \\t\\t\\t\\t\\"Resource\\": [\\"acs:oss:*:*:myphotos\\"]
-        \\t\\t\\t}],
-        \\t\\t\\t\\"Version\\": \\"1\\"
-        \\t\\t}
+            policy_document=\"\"\"  {
+           \\"Statement\\": [{
+            \\"Action\\": [\\"oss:*\\"],
+            \\"Effect\\": \\"Allow\\",
+            \\"Resource\\": [\\"acs:oss:*:*:myphotos\\"]
+           }],
+           \\"Version\\": \\"1\\"
+          }
         \"\"\")
         ```
 

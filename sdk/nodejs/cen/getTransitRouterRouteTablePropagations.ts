@@ -18,51 +18,62 @@ import * as utilities from "../utilities";
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
  * import * as alicloud from "@pulumi/alicloud";
- * import * as random from "@pulumi/random";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform-example";
- * const _default = alicloud.expressconnect.getPhysicalConnections({
- *     nameRegex: "^preserved-NODELETING",
+ * const _default = alicloud.cen.getTransitRouterAvailableResources({});
+ * const masterZone = _default.then(_default => _default.resources?.[0]?.masterZones?.[0]);
+ * const slaveZone = _default.then(_default => _default.resources?.[0]?.slaveZones?.[1]);
+ * const defaultNetwork = new alicloud.vpc.Network("default", {
+ *     vpcName: name,
+ *     cidrBlock: "192.168.0.0/16",
  * });
- * const defaultInteger = new random.index.Integer("default", {
- *     min: 1,
- *     max: 2999,
+ * const defaultMaster = new alicloud.vpc.Switch("default_master", {
+ *     vswitchName: name,
+ *     cidrBlock: "192.168.1.0/24",
+ *     vpcId: defaultNetwork.id,
+ *     zoneId: masterZone,
+ * });
+ * const defaultSwitch = new alicloud.vpc.Switch("default", {
+ *     vswitchName: name,
+ *     cidrBlock: "192.168.2.0/24",
+ *     vpcId: defaultNetwork.id,
+ *     zoneId: slaveZone,
  * });
  * const defaultInstance = new alicloud.cen.Instance("default", {
  *     cenInstanceName: name,
  *     protectionLevel: "REDUCED",
  * });
  * const defaultTransitRouter = new alicloud.cen.TransitRouter("default", {cenId: defaultInstance.id});
- * const defaultVirtualBorderRouter = new alicloud.expressconnect.VirtualBorderRouter("default", {
- *     localGatewayIp: "10.0.0.1",
- *     peerGatewayIp: "10.0.0.2",
- *     peeringSubnetMask: "255.255.255.252",
- *     physicalConnectionId: _default.then(_default => _default.connections?.[0]?.id),
- *     virtualBorderRouterName: name,
- *     vlanId: defaultInteger.id,
- *     minRxInterval: 1000,
- *     minTxInterval: 1000,
- *     detectMultiplier: 10,
- * });
- * const defaultTransitRouterVbrAttachment = new alicloud.cen.TransitRouterVbrAttachment("default", {
+ * const defaultTransitRouterVpcAttachment = new alicloud.cen.TransitRouterVpcAttachment("default", {
  *     cenId: defaultInstance.id,
+ *     vpcId: defaultNetwork.id,
  *     transitRouterId: defaultTransitRouter.transitRouterId,
- *     vbrId: defaultVirtualBorderRouter.id,
- *     autoPublishRouteEnabled: true,
  *     transitRouterAttachmentName: name,
  *     transitRouterAttachmentDescription: name,
+ *     zoneMappings: [
+ *         {
+ *             vswitchId: defaultMaster.id,
+ *             zoneId: masterZone,
+ *         },
+ *         {
+ *             vswitchId: defaultSwitch.id,
+ *             zoneId: slaveZone,
+ *         },
+ *     ],
  * });
  * const defaultTransitRouterRouteTable = new alicloud.cen.TransitRouterRouteTable("default", {
  *     transitRouterId: defaultTransitRouter.transitRouterId,
  *     transitRouterRouteTableName: name,
  * });
  * const defaultTransitRouterRouteTablePropagation = new alicloud.cen.TransitRouterRouteTablePropagation("default", {
- *     transitRouterAttachmentId: defaultTransitRouterVbrAttachment.transitRouterAttachmentId,
+ *     transitRouterAttachmentId: defaultTransitRouterVpcAttachment.transitRouterAttachmentId,
  *     transitRouterRouteTableId: defaultTransitRouterRouteTable.transitRouterRouteTableId,
  * });
  * const ids = alicloud.cen.getTransitRouterRouteTablePropagationsOutput({
  *     transitRouterRouteTableId: defaultTransitRouterRouteTablePropagation.transitRouterRouteTableId,
+ *     transitRouterAttachmentResourceId: defaultNetwork.id,
+ *     transitRouterAttachmentResourceType: "VPC",
  *     ids: [defaultTransitRouterRouteTablePropagation.transitRouterAttachmentId],
  * });
  * export const cenTransitRouterRouteTablePropagationId0 = ids.apply(ids => ids.propagations?.[0]?.id);
@@ -75,6 +86,8 @@ export function getTransitRouterRouteTablePropagations(args: GetTransitRouterRou
         "outputFile": args.outputFile,
         "status": args.status,
         "transitRouterAttachmentId": args.transitRouterAttachmentId,
+        "transitRouterAttachmentResourceId": args.transitRouterAttachmentResourceId,
+        "transitRouterAttachmentResourceType": args.transitRouterAttachmentResourceType,
         "transitRouterRouteTableId": args.transitRouterRouteTableId,
     }, opts);
 }
@@ -100,6 +113,14 @@ export interface GetTransitRouterRouteTablePropagationsArgs {
      */
     transitRouterAttachmentId?: string;
     /**
+     * The ID of the network instance.
+     */
+    transitRouterAttachmentResourceId?: string;
+    /**
+     * The type of the network instance. Valid values: `VPC`, `VBR`, `TR`, `VPN`.
+     */
+    transitRouterAttachmentResourceType?: string;
+    /**
      * The ID of the route table of the Enterprise Edition transit router.
      */
     transitRouterRouteTableId: string;
@@ -116,19 +137,21 @@ export interface GetTransitRouterRouteTablePropagationsResult {
     readonly ids: string[];
     readonly outputFile?: string;
     /**
-     * A list of Transit Router Route Table Propagations. Each element contains the following attributes:
+     * A list of Transit Router Route Table Propagations.
      */
     readonly propagations: outputs.cen.GetTransitRouterRouteTablePropagationsPropagation[];
     /**
-     * The status of the route learning correlation.
+     * (String) The status of the route learning correlation.
      */
     readonly status?: string;
     /**
-     * The ID of the network instance connection.
+     * (String) The ID of the network instance connection.
      */
     readonly transitRouterAttachmentId?: string;
+    readonly transitRouterAttachmentResourceId?: string;
+    readonly transitRouterAttachmentResourceType?: string;
     /**
-     * The ID of the route table of the Enterprise Edition transit router.
+     * (String) The ID of the route table of the Enterprise Edition transit router.
      */
     readonly transitRouterRouteTableId: string;
 }
@@ -144,51 +167,62 @@ export interface GetTransitRouterRouteTablePropagationsResult {
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
  * import * as alicloud from "@pulumi/alicloud";
- * import * as random from "@pulumi/random";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform-example";
- * const _default = alicloud.expressconnect.getPhysicalConnections({
- *     nameRegex: "^preserved-NODELETING",
+ * const _default = alicloud.cen.getTransitRouterAvailableResources({});
+ * const masterZone = _default.then(_default => _default.resources?.[0]?.masterZones?.[0]);
+ * const slaveZone = _default.then(_default => _default.resources?.[0]?.slaveZones?.[1]);
+ * const defaultNetwork = new alicloud.vpc.Network("default", {
+ *     vpcName: name,
+ *     cidrBlock: "192.168.0.0/16",
  * });
- * const defaultInteger = new random.index.Integer("default", {
- *     min: 1,
- *     max: 2999,
+ * const defaultMaster = new alicloud.vpc.Switch("default_master", {
+ *     vswitchName: name,
+ *     cidrBlock: "192.168.1.0/24",
+ *     vpcId: defaultNetwork.id,
+ *     zoneId: masterZone,
+ * });
+ * const defaultSwitch = new alicloud.vpc.Switch("default", {
+ *     vswitchName: name,
+ *     cidrBlock: "192.168.2.0/24",
+ *     vpcId: defaultNetwork.id,
+ *     zoneId: slaveZone,
  * });
  * const defaultInstance = new alicloud.cen.Instance("default", {
  *     cenInstanceName: name,
  *     protectionLevel: "REDUCED",
  * });
  * const defaultTransitRouter = new alicloud.cen.TransitRouter("default", {cenId: defaultInstance.id});
- * const defaultVirtualBorderRouter = new alicloud.expressconnect.VirtualBorderRouter("default", {
- *     localGatewayIp: "10.0.0.1",
- *     peerGatewayIp: "10.0.0.2",
- *     peeringSubnetMask: "255.255.255.252",
- *     physicalConnectionId: _default.then(_default => _default.connections?.[0]?.id),
- *     virtualBorderRouterName: name,
- *     vlanId: defaultInteger.id,
- *     minRxInterval: 1000,
- *     minTxInterval: 1000,
- *     detectMultiplier: 10,
- * });
- * const defaultTransitRouterVbrAttachment = new alicloud.cen.TransitRouterVbrAttachment("default", {
+ * const defaultTransitRouterVpcAttachment = new alicloud.cen.TransitRouterVpcAttachment("default", {
  *     cenId: defaultInstance.id,
+ *     vpcId: defaultNetwork.id,
  *     transitRouterId: defaultTransitRouter.transitRouterId,
- *     vbrId: defaultVirtualBorderRouter.id,
- *     autoPublishRouteEnabled: true,
  *     transitRouterAttachmentName: name,
  *     transitRouterAttachmentDescription: name,
+ *     zoneMappings: [
+ *         {
+ *             vswitchId: defaultMaster.id,
+ *             zoneId: masterZone,
+ *         },
+ *         {
+ *             vswitchId: defaultSwitch.id,
+ *             zoneId: slaveZone,
+ *         },
+ *     ],
  * });
  * const defaultTransitRouterRouteTable = new alicloud.cen.TransitRouterRouteTable("default", {
  *     transitRouterId: defaultTransitRouter.transitRouterId,
  *     transitRouterRouteTableName: name,
  * });
  * const defaultTransitRouterRouteTablePropagation = new alicloud.cen.TransitRouterRouteTablePropagation("default", {
- *     transitRouterAttachmentId: defaultTransitRouterVbrAttachment.transitRouterAttachmentId,
+ *     transitRouterAttachmentId: defaultTransitRouterVpcAttachment.transitRouterAttachmentId,
  *     transitRouterRouteTableId: defaultTransitRouterRouteTable.transitRouterRouteTableId,
  * });
  * const ids = alicloud.cen.getTransitRouterRouteTablePropagationsOutput({
  *     transitRouterRouteTableId: defaultTransitRouterRouteTablePropagation.transitRouterRouteTableId,
+ *     transitRouterAttachmentResourceId: defaultNetwork.id,
+ *     transitRouterAttachmentResourceType: "VPC",
  *     ids: [defaultTransitRouterRouteTablePropagation.transitRouterAttachmentId],
  * });
  * export const cenTransitRouterRouteTablePropagationId0 = ids.apply(ids => ids.propagations?.[0]?.id);
@@ -201,6 +235,8 @@ export function getTransitRouterRouteTablePropagationsOutput(args: GetTransitRou
         "outputFile": args.outputFile,
         "status": args.status,
         "transitRouterAttachmentId": args.transitRouterAttachmentId,
+        "transitRouterAttachmentResourceId": args.transitRouterAttachmentResourceId,
+        "transitRouterAttachmentResourceType": args.transitRouterAttachmentResourceType,
         "transitRouterRouteTableId": args.transitRouterRouteTableId,
     }, opts);
 }
@@ -225,6 +261,14 @@ export interface GetTransitRouterRouteTablePropagationsOutputArgs {
      * The ID of the network instance connection.
      */
     transitRouterAttachmentId?: pulumi.Input<string | undefined>;
+    /**
+     * The ID of the network instance.
+     */
+    transitRouterAttachmentResourceId?: pulumi.Input<string | undefined>;
+    /**
+     * The type of the network instance. Valid values: `VPC`, `VBR`, `TR`, `VPN`.
+     */
+    transitRouterAttachmentResourceType?: pulumi.Input<string | undefined>;
     /**
      * The ID of the route table of the Enterprise Edition transit router.
      */

@@ -63,15 +63,16 @@ func GetConfigs(ctx *pulumi.Context, args *GetConfigsArgs, opts ...pulumi.Invoke
 // A collection of arguments for invoking getConfigs.
 type GetConfigsArgs struct {
 	// A list of Config IDs.
-	Ids  []string `pulumi:"ids"`
-	Lang *string  `pulumi:"lang"`
+	Ids []string `pulumi:"ids"`
+	// The Request and Receive the Language of the Message Type. Valid values: `zh`, `en`. Default Value: `zh`.
+	Lang *string `pulumi:"lang"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
 }
 
 // A collection of values returned by getConfigs.
 type GetConfigsResult struct {
-	// A list of Sddp Configs. Each element contains the following attributes:
+	// A list of Sddp Configs.
 	Configs []GetConfigsConfig `pulumi:"configs"`
 	// The provider-assigned unique ID for this managed resource.
 	Id         string   `pulumi:"id"`
@@ -88,8 +89,9 @@ func GetConfigsOutput(ctx *pulumi.Context, args GetConfigsOutputArgs, opts ...pu
 // A collection of arguments for invoking getConfigs.
 type GetConfigsOutputArgs struct {
 	// A list of Config IDs.
-	Ids  pulumi.StringArrayInput `pulumi:"ids"`
-	Lang pulumi.StringPtrInput   `pulumi:"lang"`
+	Ids pulumi.StringArrayInput `pulumi:"ids"`
+	// The Request and Receive the Language of the Message Type. Valid values: `zh`, `en`. Default Value: `zh`.
+	Lang pulumi.StringPtrInput `pulumi:"lang"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
 }
@@ -113,7 +115,7 @@ func (o GetConfigsResultOutput) ToGetConfigsResultOutputWithContext(ctx context.
 	return o
 }
 
-// A list of Sddp Configs. Each element contains the following attributes:
+// A list of Sddp Configs.
 func (o GetConfigsResultOutput) Configs() GetConfigsConfigArrayOutput {
 	return o.ApplyT(func(v GetConfigsResult) []GetConfigsConfig { return v.Configs }).(GetConfigsConfigArrayOutput)
 }

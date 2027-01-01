@@ -41,11 +41,10 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			exampleKey, err := kms.NewKey(ctx, "example", &kms.KeyArgs{
-//				Description:         pulumi.String("terraform-example"),
-//				PendingWindowInDays: pulumi.Int(7),
-//				Status:              pulumi.String("Enabled"),
-//			})
+//			exampleGetKeys, err := kms.GetKeys(ctx, &kms.GetKeysArgs{
+//				Filters:       pulumi.StringRef("[{\"Key\":\"KeyState\",\"Values\":[\"Enabled\"]},{\"Key\":\"KeySpec\",\"Values\":[\"Aliyun_AES_256\"]},{\"Key\":\"KeyUsage\",\"Values\":[\"ENCRYPT/DECRYPT\"]},{\"Key\":\"CreatorType\",\"Values\":[\"User\"]}]"),
+//				EnableDetails: pulumi.BoolRef(false),
+//			}, nil)
 //			if err != nil {
 //				return err
 //			}
@@ -56,7 +55,7 @@ import (
 //				Category:    pulumi.String("cloud_efficiency"),
 //				Size:        pulumi.Int(30),
 //				Encrypted:   pulumi.Bool(true),
-//				KmsKeyId:    exampleKey.ID(),
+//				KmsKeyId:    pulumi.String(exampleGetKeys.Ids[0]),
 //				Tags: pulumi.StringMap{
 //					"Name": pulumi.String("terraform-example"),
 //				},
@@ -70,12 +69,85 @@ import (
 //
 // ```
 //
+// ### Regional ESSD data disk
+//
+// Regional ESSD (`cloudRegionalDiskAuto`) is region-scoped. Omit `zoneId` and `performanceLevel` when creating it:
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/ecs"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := ecs.NewEcsDisk(ctx, "regional", &ecs.EcsDiskArgs{
+//				Category: pulumi.String("cloud_regional_disk_auto"),
+//				Size:     pulumi.Int(20),
+//				DiskName: pulumi.String("regional-essd-example"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ### Destroying a disk with `forceDelete`
+//
+// The following example creates a pay-as-you-go disk with `forceDelete = true`; destroying the resource releases the disk:
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud"
+//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/ecs"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			forceDelete, err := alicloud.GetZones(ctx, &alicloud.GetZonesArgs{
+//				AvailableResourceCreation: pulumi.StringRef("VSwitch"),
+//				AvailableDiskCategory:     pulumi.StringRef("cloud_essd"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			_, err = ecs.NewEcsDisk(ctx, "force_delete", &ecs.EcsDiskArgs{
+//				ZoneId:      pulumi.String(forceDelete.Zones[0].Id),
+//				DiskName:    pulumi.String("terraform-example"),
+//				Category:    pulumi.String("cloud_essd"),
+//				Size:        pulumi.Int(40),
+//				ForceDelete: pulumi.Bool(true),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
 // ### Deleting `ecs.EcsDisk` or removing it from your configuration
 //
-// The `ecs.EcsDisk` resource allows you to manage `paymentType = "Subscription"` and `deleteWithInstance = true` disk,
-// but Terraform cannot destroy it. Deleting the subscription resource or removing it from your configuration will
-// remove it from your state file and management, but will not destroy it.
-// If you want to delete it, you can change it to `PayAsYouGo` and setting `deleteWithInstance = true` and detach it from instance.
+// By default, destroying an `ecs.EcsDisk` resource or removing it from your configuration only removes the disk from your state file and management, without releasing it, when the disk is PrePaid (`paymentType = "Subscription"`) **and** ECS reports `DeleteWithInstance = true` for it, which is the case for a disk released together with its Subscription instance. This is the only state-only path. Every other case, including a PrePaid disk whose `deleteWithInstance` is `false`, calls `DeleteDisk` during destroy; if ECS rejects the release, the destroy fails with the returned error and the disk is kept, rather than being silently removed from the state.
+//
+// Set `forceDelete = true` to release such a disk: during destroy, the provider converts the disk to pay-as-you-go, detaches it with `DeleteWithInstance=false` and releases it once it is available. **`forceDelete` deletes the disk and all data on it, and the release cannot be undone.** `forceDelete` takes priority over the legacy state-only behavior; when it is `false` or not set, the behavior above is unchanged.
+//
+// Multi-attach disks (`multiAttach = "Enabled"`) are not supported by `forceDelete`: the destroy fails with an actionable error and the disk is kept. The PrePaid to pay-as-you-go conversion requires the disk to be attached to a Subscription instance and is limited to one successful call per disk every five minutes; the refund of the remaining subscription fee is handled by ECS according to your account settings.
+//
+// If you want to delete a disk without `forceDelete`, convert it to `PayAsYouGo` and detach it from its instance before deleting it.
 //
 // 📚 Need more examples? VIEW MORE EXAMPLES
 //
@@ -91,15 +163,23 @@ type EcsDisk struct {
 
 	// The advanced features configured for the disk.
 	AdvancedFeatures pulumi.StringPtrOutput `pulumi:"advancedFeatures"`
-	// Field `availabilityZone` has been deprecated from provider version 1.122.0. New field `zoneId` instead.
+	// Field `availabilityZone` has been deprecated from provider version 1.122.0. New field `zoneId` instead. This parameter conflicts with `zoneId`.
 	//
 	// Deprecated: Field `availabilityZone` has been deprecated from provider version 1.122.0. New field `zoneId` instead
 	AvailabilityZone pulumi.StringOutput `pulumi:"availabilityZone"`
-	// Specifies whether to enable the performance burst feature. Valid values: `true`, `false`. **NOTE:** `burstingEnabled` is only valid when `category` is `cloudAuto`; specifying it for other categories is rejected by the API. When `category` is changed to `cloudAuto` in the same apply (for example from `cloudEssd`), the provider defers the `BurstingEnabled` update until the disk category has been confirmed as `cloudAuto` by `ModifyDiskSpec` and `WaitForState`, because the API rejects `BurstingEnabled` on a non-`cloudAuto` disk.
+	// Specifies whether to enable the performance burst feature. Valid values: `true`, `false`.
+	//
+	// > **NOTE:** `burstingEnabled` is only valid when `category` is `cloudAuto`; specifying it for other categories is rejected by the API. When `category` is changed to `cloudAuto` in the same apply (for example from `cloudEssd`), the provider defers the `BurstingEnabled` update until the disk category has been confirmed as `cloudAuto` by `ModifyDiskSpec` and `WaitForState`, because the API rejects `BurstingEnabled` on a non-`cloudAuto` disk.
 	BurstingEnabled pulumi.BoolPtrOutput `pulumi:"burstingEnabled"`
-	// The category of the data disk. Default value: `cloudEfficiency`. Valid Values: `cloud`, `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloudAuto`, `cloudEssdEntry`, `elasticEphemeralDiskStandard`, `elasticEphemeralDiskPremium`. **NOTE:** When `category` is `cloudAuto`, the `burstingEnabled` and `provisionedIops` parameters become applicable; they are rejected by the API for other categories.
+	// The category of the data disk. Default value: `cloudEfficiency`. Valid Values: `cloud`, `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloudAuto`, `cloudEssdEntry`, `cloudRegionalDiskAuto`, `elasticEphemeralDiskStandard`, `elasticEphemeralDiskPremium`, `cloudAgenticDisk`.
+	//
+	// > **NOTE:** When `category` is `cloudAuto`, the `burstingEnabled` and `provisionedIops` parameters become applicable; they are rejected by the API for other categories. **NOTE:** Category conversion (for example from `cloudEssd` to `cloudAuto`) is applied asynchronously by the API: the disk may report the transitional status `Modifying` while the conversion runs, and even after the status returns to `Available` the category may still report the previous value for some time. The provider therefore waits within a single `DescribeDisks` response until the status is `Available`/`In_use` and the category already equals the requested value before completing the update, and this wait is bounded by the `update` timeout (default 30 mins). Conversion duration depends on the disk (throughput, capacity and the previous category) and has no completion guarantee; set `timeouts.update` explicitly for large disks whose conversion may take longer.
+	//
+	// > **NOTE:** `cloudAgenticDisk` creates an Agentic Disk that must be in an Agentic DiskPool: set `storageClusterId` to the DiskPool ID and use the same zone as the DiskPool in `zoneId`. Agentic Disks support pay-as-you-go billing only (`paymentType = "PayAsYouGo"`), cannot be created with `instanceId`, and the disk capacity must not exceed the remaining capacity of the DiskPool. Agentic Disks do not support disk specification changes, converting the billing method to subscription, cloning or asynchronous replication. Changing `category` to or from `cloudAgenticDisk` forces a new disk to be created.
+	//
+	// > **NOTE:** When changing `category` on an existing `cloudAgenticDisk` disk, the new value must be known at plan time. If it is unknown, the provider rejects the plan without replacing the disk or calling the API. Apply the resource that produces the value first, then run plan again. For a non-Agentic disk with an unknown target category the plan is allowed; the resolved Agentic constraints are validated at apply time before the first API call, and in a replacement the old disk is destroyed before that validation runs. During disk creation, an unknown `category` is allowed and its Agentic constraints are validated after the value resolves and before any API call.
 	Category pulumi.StringPtrOutput `pulumi:"category"`
-	// (Available since v1.237.0) The time when the disk was created.
+	// (String, Available since v1.237.0) The time when the disk was created.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Specifies whether to delete the automatic snapshots of the disk when the disk is released. Default value: `false`.
 	DeleteAutoSnapshot pulumi.BoolPtrOutput `pulumi:"deleteAutoSnapshot"`
@@ -111,21 +191,33 @@ type EcsDisk struct {
 	DiskName pulumi.StringOutput `pulumi:"diskName"`
 	// Specifies whether to check the validity of the request without actually making the request.request Default value: `false`. Valid values:
 	DryRun pulumi.BoolPtrOutput `pulumi:"dryRun"`
-	// Specifies whether the automatic snapshot policy feature is enabled for the cloud disk. Valid values: `true` and `false`. The default value is empty, which indicates that the current value is not changed. **NOTE:** This parameter is deprecated. The automatic snapshot policy feature is enabled by default for a cloud disk after it is created. To use the automatic snapshot policy, apply one to the cloud disk.
+	// Specifies whether the automatic snapshot policy feature is enabled for the cloud disk. Valid values: `true` and `false`. The default value is empty, which indicates that the current value is not changed.
+	//
+	// > **NOTE:** This parameter is deprecated. The automatic snapshot policy feature is enabled by default for a cloud disk after it is created. To use the automatic snapshot policy, apply one to the cloud disk.
 	//
 	// Deprecated: This field is deprecated. The automatic snapshot policy feature is enabled by default for a cloud disk after it is created. To use the automatic snapshot policy, apply one to the cloud disk.
 	EnableAutoSnapshot pulumi.BoolOutput `pulumi:"enableAutoSnapshot"`
-	// The encryption algorithm used to encrypt the disk. **NOTE:** `encryptAlgorithm` is only valid when `encrypted` is `true`.
+	// The encryption algorithm used to encrypt the disk.
+	//
+	// > **NOTE:** `encryptAlgorithm` is only valid when `encrypted` is `true`.
 	EncryptAlgorithm pulumi.StringPtrOutput `pulumi:"encryptAlgorithm"`
 	// Specifies whether to encrypt the disk. Default value: `false`. Valid values:
 	Encrypted pulumi.BoolOutput `pulumi:"encrypted"`
+	// Specifies whether to release the disk during destroy even when the default behavior cannot release it, for example a `paymentType = "Subscription"` disk. Defaults to `false`. When set to `true`, the provider converts the disk to `PayAsYouGo` (`ModifyDiskChargeType`), detaches it with `DeleteWithInstance=false`, waits until the disk is `Available` and then releases it (`DeleteDisk`).
+	//
+	// > **NOTE:** `forceDelete` deletes the disk and all data on it, and the release cannot be undone. It takes priority over the legacy behavior that only removes a PrePaid disk with `deleteWithInstance = true` from the state. `forceDelete` does not support multi-attach disks (`multiAttach = "Enabled"`); the destroy fails with an actionable error and the disk is kept. The billing method conversion requires the disk to be attached to a Subscription instance and is limited to one successful call per disk every five minutes.
+	ForceDelete pulumi.BoolPtrOutput `pulumi:"forceDelete"`
 	// The ID of the instance to which the created subscription disk is automatically attached.
 	// * After you specify the instance ID, the specified `resourceGroupId`, `tags`, and `kmsKeyId` parameters are ignored.
-	// * One of the `zoneId` and `instanceId` must be set but can not be set at the same time.
+	// * For `cloudRegionalDiskAuto`, `zoneId` is not required. For other disk categories, specify exactly one of `zoneId` or `instanceId`.
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
-	// The ID of the Key Management Service (KMS) key that is used for the disk. **NOTE:** `kmsKeyId` is only valid when `encrypted` is `true`.
+	// The ID of the Key Management Service (KMS) key that is used for the disk.
+	//
+	// > **NOTE:** `kmsKeyId` is only valid when `encrypted` is `true`.
 	KmsKeyId pulumi.StringOutput `pulumi:"kmsKeyId"`
-	// Specifies whether to enable the multi-attach feature for the disk. Default value: `Disabled`. Valid values: `Enabled`, `Disabled`. **NOTE:** Currently, `multiAttach` can only be set to `Enabled` when `category` is set to `cloudEssd`.
+	// Specifies whether to enable the multi-attach feature for the disk. Default value: `Disabled`. Valid values: `Enabled`, `Disabled`.
+	//
+	// > **NOTE:** Currently, `multiAttach` can only be set to `Enabled` when `category` is `cloudEssd` or `cloudAgenticDisk`.
 	MultiAttach pulumi.StringOutput `pulumi:"multiAttach"`
 	// Field `name` has been deprecated from provider version 1.122.0. New field `diskName` instead.
 	//
@@ -140,10 +232,14 @@ type EcsDisk struct {
 	// - `PL1`: A single ESSD delivers up to 50,000 random read/write IOPS.
 	// - `PL2`: A single ESSD delivers up to 100,000 random read/write IOPS.
 	// - `PL3`: A single ESSD delivers up to 1,000,000 random read/write IOPS.
+	//
+	// > **NOTE:** `performanceLevel` can be explicitly configured only when `category` is `cloudEssd`. Agentic Disk creation and replacement reject `performanceLevel`.
 	PerformanceLevel pulumi.StringOutput `pulumi:"performanceLevel"`
-	// The provisioned read/write IOPS of the ESSD AutoPL disk. Valid values: 0 to min{50,000, 1,000 × Capacity - Baseline IOPS}. **NOTE:** `provisionedIops` is only valid when `category` is `cloudAuto`.
+	// The provisioned read/write IOPS of the ESSD AutoPL disk. Valid values: `0` to min{50,000, 1,000 × Capacity - Baseline IOPS}.
+	//
+	// > **NOTE:** `provisionedIops` is only valid when `category` is `cloudAuto`.
 	ProvisionedIops pulumi.IntPtrOutput `pulumi:"provisionedIops"`
-	// (Available since v1.237.0) The ID of the region to which the disk belongs.
+	// (String, Available since v1.237.0) The ID of the region to which the disk belongs.
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
 	// The ID of the resource group to which to add the disk.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
@@ -153,6 +249,7 @@ type EcsDisk struct {
 	// - If `category` is set to `cloudSsd`. Valid values: `20` to `32768`.
 	// - If `category` is set to `cloudAuto`. Valid values: `1` to `65536`.
 	// - If `category` is set to `cloudEssdEntry`. Valid values: `10` to `32768`.
+	// - If `category` is set to `cloudRegionalDiskAuto`. Valid values: `10` to `65536`.
 	// - If `category` is set to `elasticEphemeralDiskStandard`. Valid values: `64` to `8192`.
 	// - If `category` is set to `elasticEphemeralDiskPremium`. Valid values: `64` to `8192`.
 	// - If `category` is set to `cloudEssd`, the valid values are related to `performanceLevel`. Valid values:
@@ -160,11 +257,18 @@ type EcsDisk struct {
 	// - If `performanceLevel` is set to `PL1`. Valid values: `20` to `65536`.
 	// - If `performanceLevel` is set to `PL2`. Valid values: `461` to `65536`.
 	// - If `performanceLevel` is set to `PL3`. Valid values: `1261` to `65536`.
+	// - If `category` is set to `cloudAgenticDisk`, the capacity must not exceed the remaining capacity of the DiskPool.
 	Size pulumi.IntOutput `pulumi:"size"`
-	// The ID of the snapshot to use to create the disk. **NOTE:** If the size of the snapshot specified by `snapshotId` is larger than the value of `size`, the size of the created disk is equal to the specified snapshot size. If the size of the snapshot specified by `snapshotId` is smaller than the value of `size`, the size of the created disk is equal to the value of `size`.
+	// The ID of the snapshot to use to create the disk.
+	//
+	// > **NOTE:** If the size of the snapshot specified by `snapshotId` is larger than the value of `size`, the size of the created disk is equal to the specified snapshot size. If the size of the snapshot specified by `snapshotId` is smaller than the value of `size`, the size of the created disk is equal to the value of `size`.
 	SnapshotId pulumi.StringOutput `pulumi:"snapshotId"`
-	// The status of the disk.
+	// (String) The status of the disk.
 	Status pulumi.StringOutput `pulumi:"status"`
+	// The ID of the block storage cluster or Agentic DiskPool in which the disk is created. For `category = "cloudAgenticDisk"`, set it to the ID of an existing Agentic DiskPool in the same zone; Agentic DiskPools are created in the EBS console or EBS API and the feature is currently invitation-only. Changing this value forces a new disk to be created.
+	//
+	// > **NOTE:** `storageClusterId` conflicts with `storageSetId` and `storageSetPartitionNumber`. An Agentic Disk (`category = "cloudAgenticDisk"`) requires `storageClusterId` and must be in the same zone as its DiskPool; it only supports pay-as-you-go billing and attaches to an ECS instance with `ecs.EcsDiskAttachment` rather than `instanceId`. `storageClusterId` is set on refresh and import only when the DescribeDisks response contains it. Removing the argument forces a new disk, and for an Agentic Disk the plan is rejected with `storageClusterId is required` instead; create a storage-set disk as a separate resource instead of combining it with a disk pool.
+	StorageClusterId pulumi.StringPtrOutput `pulumi:"storageClusterId"`
 	// The ID of the storage set.
 	StorageSetId pulumi.StringPtrOutput `pulumi:"storageSetId"`
 	// The number of partitions in the storage set.
@@ -173,7 +277,7 @@ type EcsDisk struct {
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
 	// The type to expand cloud disks. Valid Values: `online`, `offline`. Default to `offline`.
 	Type pulumi.StringPtrOutput `pulumi:"type"`
-	// ID of the free zone to which the disk belongs. One of the `zoneId` and `instanceId` must be set but can not be set at the same time.
+	// ID of the free zone to which the disk belongs. For `cloudRegionalDiskAuto`, `zoneId` is not required. For other disk categories, specify exactly one of `zoneId` or `instanceId`.
 	ZoneId pulumi.StringOutput `pulumi:"zoneId"`
 }
 
@@ -209,15 +313,23 @@ func GetEcsDisk(ctx *pulumi.Context,
 type ecsDiskState struct {
 	// The advanced features configured for the disk.
 	AdvancedFeatures *string `pulumi:"advancedFeatures"`
-	// Field `availabilityZone` has been deprecated from provider version 1.122.0. New field `zoneId` instead.
+	// Field `availabilityZone` has been deprecated from provider version 1.122.0. New field `zoneId` instead. This parameter conflicts with `zoneId`.
 	//
 	// Deprecated: Field `availabilityZone` has been deprecated from provider version 1.122.0. New field `zoneId` instead
 	AvailabilityZone *string `pulumi:"availabilityZone"`
-	// Specifies whether to enable the performance burst feature. Valid values: `true`, `false`. **NOTE:** `burstingEnabled` is only valid when `category` is `cloudAuto`; specifying it for other categories is rejected by the API. When `category` is changed to `cloudAuto` in the same apply (for example from `cloudEssd`), the provider defers the `BurstingEnabled` update until the disk category has been confirmed as `cloudAuto` by `ModifyDiskSpec` and `WaitForState`, because the API rejects `BurstingEnabled` on a non-`cloudAuto` disk.
+	// Specifies whether to enable the performance burst feature. Valid values: `true`, `false`.
+	//
+	// > **NOTE:** `burstingEnabled` is only valid when `category` is `cloudAuto`; specifying it for other categories is rejected by the API. When `category` is changed to `cloudAuto` in the same apply (for example from `cloudEssd`), the provider defers the `BurstingEnabled` update until the disk category has been confirmed as `cloudAuto` by `ModifyDiskSpec` and `WaitForState`, because the API rejects `BurstingEnabled` on a non-`cloudAuto` disk.
 	BurstingEnabled *bool `pulumi:"burstingEnabled"`
-	// The category of the data disk. Default value: `cloudEfficiency`. Valid Values: `cloud`, `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloudAuto`, `cloudEssdEntry`, `elasticEphemeralDiskStandard`, `elasticEphemeralDiskPremium`. **NOTE:** When `category` is `cloudAuto`, the `burstingEnabled` and `provisionedIops` parameters become applicable; they are rejected by the API for other categories.
+	// The category of the data disk. Default value: `cloudEfficiency`. Valid Values: `cloud`, `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloudAuto`, `cloudEssdEntry`, `cloudRegionalDiskAuto`, `elasticEphemeralDiskStandard`, `elasticEphemeralDiskPremium`, `cloudAgenticDisk`.
+	//
+	// > **NOTE:** When `category` is `cloudAuto`, the `burstingEnabled` and `provisionedIops` parameters become applicable; they are rejected by the API for other categories. **NOTE:** Category conversion (for example from `cloudEssd` to `cloudAuto`) is applied asynchronously by the API: the disk may report the transitional status `Modifying` while the conversion runs, and even after the status returns to `Available` the category may still report the previous value for some time. The provider therefore waits within a single `DescribeDisks` response until the status is `Available`/`In_use` and the category already equals the requested value before completing the update, and this wait is bounded by the `update` timeout (default 30 mins). Conversion duration depends on the disk (throughput, capacity and the previous category) and has no completion guarantee; set `timeouts.update` explicitly for large disks whose conversion may take longer.
+	//
+	// > **NOTE:** `cloudAgenticDisk` creates an Agentic Disk that must be in an Agentic DiskPool: set `storageClusterId` to the DiskPool ID and use the same zone as the DiskPool in `zoneId`. Agentic Disks support pay-as-you-go billing only (`paymentType = "PayAsYouGo"`), cannot be created with `instanceId`, and the disk capacity must not exceed the remaining capacity of the DiskPool. Agentic Disks do not support disk specification changes, converting the billing method to subscription, cloning or asynchronous replication. Changing `category` to or from `cloudAgenticDisk` forces a new disk to be created.
+	//
+	// > **NOTE:** When changing `category` on an existing `cloudAgenticDisk` disk, the new value must be known at plan time. If it is unknown, the provider rejects the plan without replacing the disk or calling the API. Apply the resource that produces the value first, then run plan again. For a non-Agentic disk with an unknown target category the plan is allowed; the resolved Agentic constraints are validated at apply time before the first API call, and in a replacement the old disk is destroyed before that validation runs. During disk creation, an unknown `category` is allowed and its Agentic constraints are validated after the value resolves and before any API call.
 	Category *string `pulumi:"category"`
-	// (Available since v1.237.0) The time when the disk was created.
+	// (String, Available since v1.237.0) The time when the disk was created.
 	CreateTime *string `pulumi:"createTime"`
 	// Specifies whether to delete the automatic snapshots of the disk when the disk is released. Default value: `false`.
 	DeleteAutoSnapshot *bool `pulumi:"deleteAutoSnapshot"`
@@ -229,21 +341,33 @@ type ecsDiskState struct {
 	DiskName *string `pulumi:"diskName"`
 	// Specifies whether to check the validity of the request without actually making the request.request Default value: `false`. Valid values:
 	DryRun *bool `pulumi:"dryRun"`
-	// Specifies whether the automatic snapshot policy feature is enabled for the cloud disk. Valid values: `true` and `false`. The default value is empty, which indicates that the current value is not changed. **NOTE:** This parameter is deprecated. The automatic snapshot policy feature is enabled by default for a cloud disk after it is created. To use the automatic snapshot policy, apply one to the cloud disk.
+	// Specifies whether the automatic snapshot policy feature is enabled for the cloud disk. Valid values: `true` and `false`. The default value is empty, which indicates that the current value is not changed.
+	//
+	// > **NOTE:** This parameter is deprecated. The automatic snapshot policy feature is enabled by default for a cloud disk after it is created. To use the automatic snapshot policy, apply one to the cloud disk.
 	//
 	// Deprecated: This field is deprecated. The automatic snapshot policy feature is enabled by default for a cloud disk after it is created. To use the automatic snapshot policy, apply one to the cloud disk.
 	EnableAutoSnapshot *bool `pulumi:"enableAutoSnapshot"`
-	// The encryption algorithm used to encrypt the disk. **NOTE:** `encryptAlgorithm` is only valid when `encrypted` is `true`.
+	// The encryption algorithm used to encrypt the disk.
+	//
+	// > **NOTE:** `encryptAlgorithm` is only valid when `encrypted` is `true`.
 	EncryptAlgorithm *string `pulumi:"encryptAlgorithm"`
 	// Specifies whether to encrypt the disk. Default value: `false`. Valid values:
 	Encrypted *bool `pulumi:"encrypted"`
+	// Specifies whether to release the disk during destroy even when the default behavior cannot release it, for example a `paymentType = "Subscription"` disk. Defaults to `false`. When set to `true`, the provider converts the disk to `PayAsYouGo` (`ModifyDiskChargeType`), detaches it with `DeleteWithInstance=false`, waits until the disk is `Available` and then releases it (`DeleteDisk`).
+	//
+	// > **NOTE:** `forceDelete` deletes the disk and all data on it, and the release cannot be undone. It takes priority over the legacy behavior that only removes a PrePaid disk with `deleteWithInstance = true` from the state. `forceDelete` does not support multi-attach disks (`multiAttach = "Enabled"`); the destroy fails with an actionable error and the disk is kept. The billing method conversion requires the disk to be attached to a Subscription instance and is limited to one successful call per disk every five minutes.
+	ForceDelete *bool `pulumi:"forceDelete"`
 	// The ID of the instance to which the created subscription disk is automatically attached.
 	// * After you specify the instance ID, the specified `resourceGroupId`, `tags`, and `kmsKeyId` parameters are ignored.
-	// * One of the `zoneId` and `instanceId` must be set but can not be set at the same time.
+	// * For `cloudRegionalDiskAuto`, `zoneId` is not required. For other disk categories, specify exactly one of `zoneId` or `instanceId`.
 	InstanceId *string `pulumi:"instanceId"`
-	// The ID of the Key Management Service (KMS) key that is used for the disk. **NOTE:** `kmsKeyId` is only valid when `encrypted` is `true`.
+	// The ID of the Key Management Service (KMS) key that is used for the disk.
+	//
+	// > **NOTE:** `kmsKeyId` is only valid when `encrypted` is `true`.
 	KmsKeyId *string `pulumi:"kmsKeyId"`
-	// Specifies whether to enable the multi-attach feature for the disk. Default value: `Disabled`. Valid values: `Enabled`, `Disabled`. **NOTE:** Currently, `multiAttach` can only be set to `Enabled` when `category` is set to `cloudEssd`.
+	// Specifies whether to enable the multi-attach feature for the disk. Default value: `Disabled`. Valid values: `Enabled`, `Disabled`.
+	//
+	// > **NOTE:** Currently, `multiAttach` can only be set to `Enabled` when `category` is `cloudEssd` or `cloudAgenticDisk`.
 	MultiAttach *string `pulumi:"multiAttach"`
 	// Field `name` has been deprecated from provider version 1.122.0. New field `diskName` instead.
 	//
@@ -258,10 +382,14 @@ type ecsDiskState struct {
 	// - `PL1`: A single ESSD delivers up to 50,000 random read/write IOPS.
 	// - `PL2`: A single ESSD delivers up to 100,000 random read/write IOPS.
 	// - `PL3`: A single ESSD delivers up to 1,000,000 random read/write IOPS.
+	//
+	// > **NOTE:** `performanceLevel` can be explicitly configured only when `category` is `cloudEssd`. Agentic Disk creation and replacement reject `performanceLevel`.
 	PerformanceLevel *string `pulumi:"performanceLevel"`
-	// The provisioned read/write IOPS of the ESSD AutoPL disk. Valid values: 0 to min{50,000, 1,000 × Capacity - Baseline IOPS}. **NOTE:** `provisionedIops` is only valid when `category` is `cloudAuto`.
+	// The provisioned read/write IOPS of the ESSD AutoPL disk. Valid values: `0` to min{50,000, 1,000 × Capacity - Baseline IOPS}.
+	//
+	// > **NOTE:** `provisionedIops` is only valid when `category` is `cloudAuto`.
 	ProvisionedIops *int `pulumi:"provisionedIops"`
-	// (Available since v1.237.0) The ID of the region to which the disk belongs.
+	// (String, Available since v1.237.0) The ID of the region to which the disk belongs.
 	RegionId *string `pulumi:"regionId"`
 	// The ID of the resource group to which to add the disk.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
@@ -271,6 +399,7 @@ type ecsDiskState struct {
 	// - If `category` is set to `cloudSsd`. Valid values: `20` to `32768`.
 	// - If `category` is set to `cloudAuto`. Valid values: `1` to `65536`.
 	// - If `category` is set to `cloudEssdEntry`. Valid values: `10` to `32768`.
+	// - If `category` is set to `cloudRegionalDiskAuto`. Valid values: `10` to `65536`.
 	// - If `category` is set to `elasticEphemeralDiskStandard`. Valid values: `64` to `8192`.
 	// - If `category` is set to `elasticEphemeralDiskPremium`. Valid values: `64` to `8192`.
 	// - If `category` is set to `cloudEssd`, the valid values are related to `performanceLevel`. Valid values:
@@ -278,11 +407,18 @@ type ecsDiskState struct {
 	// - If `performanceLevel` is set to `PL1`. Valid values: `20` to `65536`.
 	// - If `performanceLevel` is set to `PL2`. Valid values: `461` to `65536`.
 	// - If `performanceLevel` is set to `PL3`. Valid values: `1261` to `65536`.
+	// - If `category` is set to `cloudAgenticDisk`, the capacity must not exceed the remaining capacity of the DiskPool.
 	Size *int `pulumi:"size"`
-	// The ID of the snapshot to use to create the disk. **NOTE:** If the size of the snapshot specified by `snapshotId` is larger than the value of `size`, the size of the created disk is equal to the specified snapshot size. If the size of the snapshot specified by `snapshotId` is smaller than the value of `size`, the size of the created disk is equal to the value of `size`.
+	// The ID of the snapshot to use to create the disk.
+	//
+	// > **NOTE:** If the size of the snapshot specified by `snapshotId` is larger than the value of `size`, the size of the created disk is equal to the specified snapshot size. If the size of the snapshot specified by `snapshotId` is smaller than the value of `size`, the size of the created disk is equal to the value of `size`.
 	SnapshotId *string `pulumi:"snapshotId"`
-	// The status of the disk.
+	// (String) The status of the disk.
 	Status *string `pulumi:"status"`
+	// The ID of the block storage cluster or Agentic DiskPool in which the disk is created. For `category = "cloudAgenticDisk"`, set it to the ID of an existing Agentic DiskPool in the same zone; Agentic DiskPools are created in the EBS console or EBS API and the feature is currently invitation-only. Changing this value forces a new disk to be created.
+	//
+	// > **NOTE:** `storageClusterId` conflicts with `storageSetId` and `storageSetPartitionNumber`. An Agentic Disk (`category = "cloudAgenticDisk"`) requires `storageClusterId` and must be in the same zone as its DiskPool; it only supports pay-as-you-go billing and attaches to an ECS instance with `ecs.EcsDiskAttachment` rather than `instanceId`. `storageClusterId` is set on refresh and import only when the DescribeDisks response contains it. Removing the argument forces a new disk, and for an Agentic Disk the plan is rejected with `storageClusterId is required` instead; create a storage-set disk as a separate resource instead of combining it with a disk pool.
+	StorageClusterId *string `pulumi:"storageClusterId"`
 	// The ID of the storage set.
 	StorageSetId *string `pulumi:"storageSetId"`
 	// The number of partitions in the storage set.
@@ -291,22 +427,30 @@ type ecsDiskState struct {
 	Tags map[string]string `pulumi:"tags"`
 	// The type to expand cloud disks. Valid Values: `online`, `offline`. Default to `offline`.
 	Type *string `pulumi:"type"`
-	// ID of the free zone to which the disk belongs. One of the `zoneId` and `instanceId` must be set but can not be set at the same time.
+	// ID of the free zone to which the disk belongs. For `cloudRegionalDiskAuto`, `zoneId` is not required. For other disk categories, specify exactly one of `zoneId` or `instanceId`.
 	ZoneId *string `pulumi:"zoneId"`
 }
 
 type EcsDiskState struct {
 	// The advanced features configured for the disk.
 	AdvancedFeatures pulumi.StringPtrInput
-	// Field `availabilityZone` has been deprecated from provider version 1.122.0. New field `zoneId` instead.
+	// Field `availabilityZone` has been deprecated from provider version 1.122.0. New field `zoneId` instead. This parameter conflicts with `zoneId`.
 	//
 	// Deprecated: Field `availabilityZone` has been deprecated from provider version 1.122.0. New field `zoneId` instead
 	AvailabilityZone pulumi.StringPtrInput
-	// Specifies whether to enable the performance burst feature. Valid values: `true`, `false`. **NOTE:** `burstingEnabled` is only valid when `category` is `cloudAuto`; specifying it for other categories is rejected by the API. When `category` is changed to `cloudAuto` in the same apply (for example from `cloudEssd`), the provider defers the `BurstingEnabled` update until the disk category has been confirmed as `cloudAuto` by `ModifyDiskSpec` and `WaitForState`, because the API rejects `BurstingEnabled` on a non-`cloudAuto` disk.
+	// Specifies whether to enable the performance burst feature. Valid values: `true`, `false`.
+	//
+	// > **NOTE:** `burstingEnabled` is only valid when `category` is `cloudAuto`; specifying it for other categories is rejected by the API. When `category` is changed to `cloudAuto` in the same apply (for example from `cloudEssd`), the provider defers the `BurstingEnabled` update until the disk category has been confirmed as `cloudAuto` by `ModifyDiskSpec` and `WaitForState`, because the API rejects `BurstingEnabled` on a non-`cloudAuto` disk.
 	BurstingEnabled pulumi.BoolPtrInput
-	// The category of the data disk. Default value: `cloudEfficiency`. Valid Values: `cloud`, `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloudAuto`, `cloudEssdEntry`, `elasticEphemeralDiskStandard`, `elasticEphemeralDiskPremium`. **NOTE:** When `category` is `cloudAuto`, the `burstingEnabled` and `provisionedIops` parameters become applicable; they are rejected by the API for other categories.
+	// The category of the data disk. Default value: `cloudEfficiency`. Valid Values: `cloud`, `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloudAuto`, `cloudEssdEntry`, `cloudRegionalDiskAuto`, `elasticEphemeralDiskStandard`, `elasticEphemeralDiskPremium`, `cloudAgenticDisk`.
+	//
+	// > **NOTE:** When `category` is `cloudAuto`, the `burstingEnabled` and `provisionedIops` parameters become applicable; they are rejected by the API for other categories. **NOTE:** Category conversion (for example from `cloudEssd` to `cloudAuto`) is applied asynchronously by the API: the disk may report the transitional status `Modifying` while the conversion runs, and even after the status returns to `Available` the category may still report the previous value for some time. The provider therefore waits within a single `DescribeDisks` response until the status is `Available`/`In_use` and the category already equals the requested value before completing the update, and this wait is bounded by the `update` timeout (default 30 mins). Conversion duration depends on the disk (throughput, capacity and the previous category) and has no completion guarantee; set `timeouts.update` explicitly for large disks whose conversion may take longer.
+	//
+	// > **NOTE:** `cloudAgenticDisk` creates an Agentic Disk that must be in an Agentic DiskPool: set `storageClusterId` to the DiskPool ID and use the same zone as the DiskPool in `zoneId`. Agentic Disks support pay-as-you-go billing only (`paymentType = "PayAsYouGo"`), cannot be created with `instanceId`, and the disk capacity must not exceed the remaining capacity of the DiskPool. Agentic Disks do not support disk specification changes, converting the billing method to subscription, cloning or asynchronous replication. Changing `category` to or from `cloudAgenticDisk` forces a new disk to be created.
+	//
+	// > **NOTE:** When changing `category` on an existing `cloudAgenticDisk` disk, the new value must be known at plan time. If it is unknown, the provider rejects the plan without replacing the disk or calling the API. Apply the resource that produces the value first, then run plan again. For a non-Agentic disk with an unknown target category the plan is allowed; the resolved Agentic constraints are validated at apply time before the first API call, and in a replacement the old disk is destroyed before that validation runs. During disk creation, an unknown `category` is allowed and its Agentic constraints are validated after the value resolves and before any API call.
 	Category pulumi.StringPtrInput
-	// (Available since v1.237.0) The time when the disk was created.
+	// (String, Available since v1.237.0) The time when the disk was created.
 	CreateTime pulumi.StringPtrInput
 	// Specifies whether to delete the automatic snapshots of the disk when the disk is released. Default value: `false`.
 	DeleteAutoSnapshot pulumi.BoolPtrInput
@@ -318,21 +462,33 @@ type EcsDiskState struct {
 	DiskName pulumi.StringPtrInput
 	// Specifies whether to check the validity of the request without actually making the request.request Default value: `false`. Valid values:
 	DryRun pulumi.BoolPtrInput
-	// Specifies whether the automatic snapshot policy feature is enabled for the cloud disk. Valid values: `true` and `false`. The default value is empty, which indicates that the current value is not changed. **NOTE:** This parameter is deprecated. The automatic snapshot policy feature is enabled by default for a cloud disk after it is created. To use the automatic snapshot policy, apply one to the cloud disk.
+	// Specifies whether the automatic snapshot policy feature is enabled for the cloud disk. Valid values: `true` and `false`. The default value is empty, which indicates that the current value is not changed.
+	//
+	// > **NOTE:** This parameter is deprecated. The automatic snapshot policy feature is enabled by default for a cloud disk after it is created. To use the automatic snapshot policy, apply one to the cloud disk.
 	//
 	// Deprecated: This field is deprecated. The automatic snapshot policy feature is enabled by default for a cloud disk after it is created. To use the automatic snapshot policy, apply one to the cloud disk.
 	EnableAutoSnapshot pulumi.BoolPtrInput
-	// The encryption algorithm used to encrypt the disk. **NOTE:** `encryptAlgorithm` is only valid when `encrypted` is `true`.
+	// The encryption algorithm used to encrypt the disk.
+	//
+	// > **NOTE:** `encryptAlgorithm` is only valid when `encrypted` is `true`.
 	EncryptAlgorithm pulumi.StringPtrInput
 	// Specifies whether to encrypt the disk. Default value: `false`. Valid values:
 	Encrypted pulumi.BoolPtrInput
+	// Specifies whether to release the disk during destroy even when the default behavior cannot release it, for example a `paymentType = "Subscription"` disk. Defaults to `false`. When set to `true`, the provider converts the disk to `PayAsYouGo` (`ModifyDiskChargeType`), detaches it with `DeleteWithInstance=false`, waits until the disk is `Available` and then releases it (`DeleteDisk`).
+	//
+	// > **NOTE:** `forceDelete` deletes the disk and all data on it, and the release cannot be undone. It takes priority over the legacy behavior that only removes a PrePaid disk with `deleteWithInstance = true` from the state. `forceDelete` does not support multi-attach disks (`multiAttach = "Enabled"`); the destroy fails with an actionable error and the disk is kept. The billing method conversion requires the disk to be attached to a Subscription instance and is limited to one successful call per disk every five minutes.
+	ForceDelete pulumi.BoolPtrInput
 	// The ID of the instance to which the created subscription disk is automatically attached.
 	// * After you specify the instance ID, the specified `resourceGroupId`, `tags`, and `kmsKeyId` parameters are ignored.
-	// * One of the `zoneId` and `instanceId` must be set but can not be set at the same time.
+	// * For `cloudRegionalDiskAuto`, `zoneId` is not required. For other disk categories, specify exactly one of `zoneId` or `instanceId`.
 	InstanceId pulumi.StringPtrInput
-	// The ID of the Key Management Service (KMS) key that is used for the disk. **NOTE:** `kmsKeyId` is only valid when `encrypted` is `true`.
+	// The ID of the Key Management Service (KMS) key that is used for the disk.
+	//
+	// > **NOTE:** `kmsKeyId` is only valid when `encrypted` is `true`.
 	KmsKeyId pulumi.StringPtrInput
-	// Specifies whether to enable the multi-attach feature for the disk. Default value: `Disabled`. Valid values: `Enabled`, `Disabled`. **NOTE:** Currently, `multiAttach` can only be set to `Enabled` when `category` is set to `cloudEssd`.
+	// Specifies whether to enable the multi-attach feature for the disk. Default value: `Disabled`. Valid values: `Enabled`, `Disabled`.
+	//
+	// > **NOTE:** Currently, `multiAttach` can only be set to `Enabled` when `category` is `cloudEssd` or `cloudAgenticDisk`.
 	MultiAttach pulumi.StringPtrInput
 	// Field `name` has been deprecated from provider version 1.122.0. New field `diskName` instead.
 	//
@@ -347,10 +503,14 @@ type EcsDiskState struct {
 	// - `PL1`: A single ESSD delivers up to 50,000 random read/write IOPS.
 	// - `PL2`: A single ESSD delivers up to 100,000 random read/write IOPS.
 	// - `PL3`: A single ESSD delivers up to 1,000,000 random read/write IOPS.
+	//
+	// > **NOTE:** `performanceLevel` can be explicitly configured only when `category` is `cloudEssd`. Agentic Disk creation and replacement reject `performanceLevel`.
 	PerformanceLevel pulumi.StringPtrInput
-	// The provisioned read/write IOPS of the ESSD AutoPL disk. Valid values: 0 to min{50,000, 1,000 × Capacity - Baseline IOPS}. **NOTE:** `provisionedIops` is only valid when `category` is `cloudAuto`.
+	// The provisioned read/write IOPS of the ESSD AutoPL disk. Valid values: `0` to min{50,000, 1,000 × Capacity - Baseline IOPS}.
+	//
+	// > **NOTE:** `provisionedIops` is only valid when `category` is `cloudAuto`.
 	ProvisionedIops pulumi.IntPtrInput
-	// (Available since v1.237.0) The ID of the region to which the disk belongs.
+	// (String, Available since v1.237.0) The ID of the region to which the disk belongs.
 	RegionId pulumi.StringPtrInput
 	// The ID of the resource group to which to add the disk.
 	ResourceGroupId pulumi.StringPtrInput
@@ -360,6 +520,7 @@ type EcsDiskState struct {
 	// - If `category` is set to `cloudSsd`. Valid values: `20` to `32768`.
 	// - If `category` is set to `cloudAuto`. Valid values: `1` to `65536`.
 	// - If `category` is set to `cloudEssdEntry`. Valid values: `10` to `32768`.
+	// - If `category` is set to `cloudRegionalDiskAuto`. Valid values: `10` to `65536`.
 	// - If `category` is set to `elasticEphemeralDiskStandard`. Valid values: `64` to `8192`.
 	// - If `category` is set to `elasticEphemeralDiskPremium`. Valid values: `64` to `8192`.
 	// - If `category` is set to `cloudEssd`, the valid values are related to `performanceLevel`. Valid values:
@@ -367,11 +528,18 @@ type EcsDiskState struct {
 	// - If `performanceLevel` is set to `PL1`. Valid values: `20` to `65536`.
 	// - If `performanceLevel` is set to `PL2`. Valid values: `461` to `65536`.
 	// - If `performanceLevel` is set to `PL3`. Valid values: `1261` to `65536`.
+	// - If `category` is set to `cloudAgenticDisk`, the capacity must not exceed the remaining capacity of the DiskPool.
 	Size pulumi.IntPtrInput
-	// The ID of the snapshot to use to create the disk. **NOTE:** If the size of the snapshot specified by `snapshotId` is larger than the value of `size`, the size of the created disk is equal to the specified snapshot size. If the size of the snapshot specified by `snapshotId` is smaller than the value of `size`, the size of the created disk is equal to the value of `size`.
+	// The ID of the snapshot to use to create the disk.
+	//
+	// > **NOTE:** If the size of the snapshot specified by `snapshotId` is larger than the value of `size`, the size of the created disk is equal to the specified snapshot size. If the size of the snapshot specified by `snapshotId` is smaller than the value of `size`, the size of the created disk is equal to the value of `size`.
 	SnapshotId pulumi.StringPtrInput
-	// The status of the disk.
+	// (String) The status of the disk.
 	Status pulumi.StringPtrInput
+	// The ID of the block storage cluster or Agentic DiskPool in which the disk is created. For `category = "cloudAgenticDisk"`, set it to the ID of an existing Agentic DiskPool in the same zone; Agentic DiskPools are created in the EBS console or EBS API and the feature is currently invitation-only. Changing this value forces a new disk to be created.
+	//
+	// > **NOTE:** `storageClusterId` conflicts with `storageSetId` and `storageSetPartitionNumber`. An Agentic Disk (`category = "cloudAgenticDisk"`) requires `storageClusterId` and must be in the same zone as its DiskPool; it only supports pay-as-you-go billing and attaches to an ECS instance with `ecs.EcsDiskAttachment` rather than `instanceId`. `storageClusterId` is set on refresh and import only when the DescribeDisks response contains it. Removing the argument forces a new disk, and for an Agentic Disk the plan is rejected with `storageClusterId is required` instead; create a storage-set disk as a separate resource instead of combining it with a disk pool.
+	StorageClusterId pulumi.StringPtrInput
 	// The ID of the storage set.
 	StorageSetId pulumi.StringPtrInput
 	// The number of partitions in the storage set.
@@ -380,7 +548,7 @@ type EcsDiskState struct {
 	Tags pulumi.StringMapInput
 	// The type to expand cloud disks. Valid Values: `online`, `offline`. Default to `offline`.
 	Type pulumi.StringPtrInput
-	// ID of the free zone to which the disk belongs. One of the `zoneId` and `instanceId` must be set but can not be set at the same time.
+	// ID of the free zone to which the disk belongs. For `cloudRegionalDiskAuto`, `zoneId` is not required. For other disk categories, specify exactly one of `zoneId` or `instanceId`.
 	ZoneId pulumi.StringPtrInput
 }
 
@@ -397,13 +565,21 @@ func EcsDiskExists(ctx *pulumi.Context,
 type ecsDiskArgs struct {
 	// The advanced features configured for the disk.
 	AdvancedFeatures *string `pulumi:"advancedFeatures"`
-	// Field `availabilityZone` has been deprecated from provider version 1.122.0. New field `zoneId` instead.
+	// Field `availabilityZone` has been deprecated from provider version 1.122.0. New field `zoneId` instead. This parameter conflicts with `zoneId`.
 	//
 	// Deprecated: Field `availabilityZone` has been deprecated from provider version 1.122.0. New field `zoneId` instead
 	AvailabilityZone *string `pulumi:"availabilityZone"`
-	// Specifies whether to enable the performance burst feature. Valid values: `true`, `false`. **NOTE:** `burstingEnabled` is only valid when `category` is `cloudAuto`; specifying it for other categories is rejected by the API. When `category` is changed to `cloudAuto` in the same apply (for example from `cloudEssd`), the provider defers the `BurstingEnabled` update until the disk category has been confirmed as `cloudAuto` by `ModifyDiskSpec` and `WaitForState`, because the API rejects `BurstingEnabled` on a non-`cloudAuto` disk.
+	// Specifies whether to enable the performance burst feature. Valid values: `true`, `false`.
+	//
+	// > **NOTE:** `burstingEnabled` is only valid when `category` is `cloudAuto`; specifying it for other categories is rejected by the API. When `category` is changed to `cloudAuto` in the same apply (for example from `cloudEssd`), the provider defers the `BurstingEnabled` update until the disk category has been confirmed as `cloudAuto` by `ModifyDiskSpec` and `WaitForState`, because the API rejects `BurstingEnabled` on a non-`cloudAuto` disk.
 	BurstingEnabled *bool `pulumi:"burstingEnabled"`
-	// The category of the data disk. Default value: `cloudEfficiency`. Valid Values: `cloud`, `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloudAuto`, `cloudEssdEntry`, `elasticEphemeralDiskStandard`, `elasticEphemeralDiskPremium`. **NOTE:** When `category` is `cloudAuto`, the `burstingEnabled` and `provisionedIops` parameters become applicable; they are rejected by the API for other categories.
+	// The category of the data disk. Default value: `cloudEfficiency`. Valid Values: `cloud`, `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloudAuto`, `cloudEssdEntry`, `cloudRegionalDiskAuto`, `elasticEphemeralDiskStandard`, `elasticEphemeralDiskPremium`, `cloudAgenticDisk`.
+	//
+	// > **NOTE:** When `category` is `cloudAuto`, the `burstingEnabled` and `provisionedIops` parameters become applicable; they are rejected by the API for other categories. **NOTE:** Category conversion (for example from `cloudEssd` to `cloudAuto`) is applied asynchronously by the API: the disk may report the transitional status `Modifying` while the conversion runs, and even after the status returns to `Available` the category may still report the previous value for some time. The provider therefore waits within a single `DescribeDisks` response until the status is `Available`/`In_use` and the category already equals the requested value before completing the update, and this wait is bounded by the `update` timeout (default 30 mins). Conversion duration depends on the disk (throughput, capacity and the previous category) and has no completion guarantee; set `timeouts.update` explicitly for large disks whose conversion may take longer.
+	//
+	// > **NOTE:** `cloudAgenticDisk` creates an Agentic Disk that must be in an Agentic DiskPool: set `storageClusterId` to the DiskPool ID and use the same zone as the DiskPool in `zoneId`. Agentic Disks support pay-as-you-go billing only (`paymentType = "PayAsYouGo"`), cannot be created with `instanceId`, and the disk capacity must not exceed the remaining capacity of the DiskPool. Agentic Disks do not support disk specification changes, converting the billing method to subscription, cloning or asynchronous replication. Changing `category` to or from `cloudAgenticDisk` forces a new disk to be created.
+	//
+	// > **NOTE:** When changing `category` on an existing `cloudAgenticDisk` disk, the new value must be known at plan time. If it is unknown, the provider rejects the plan without replacing the disk or calling the API. Apply the resource that produces the value first, then run plan again. For a non-Agentic disk with an unknown target category the plan is allowed; the resolved Agentic constraints are validated at apply time before the first API call, and in a replacement the old disk is destroyed before that validation runs. During disk creation, an unknown `category` is allowed and its Agentic constraints are validated after the value resolves and before any API call.
 	Category *string `pulumi:"category"`
 	// Specifies whether to delete the automatic snapshots of the disk when the disk is released. Default value: `false`.
 	DeleteAutoSnapshot *bool `pulumi:"deleteAutoSnapshot"`
@@ -415,21 +591,33 @@ type ecsDiskArgs struct {
 	DiskName *string `pulumi:"diskName"`
 	// Specifies whether to check the validity of the request without actually making the request.request Default value: `false`. Valid values:
 	DryRun *bool `pulumi:"dryRun"`
-	// Specifies whether the automatic snapshot policy feature is enabled for the cloud disk. Valid values: `true` and `false`. The default value is empty, which indicates that the current value is not changed. **NOTE:** This parameter is deprecated. The automatic snapshot policy feature is enabled by default for a cloud disk after it is created. To use the automatic snapshot policy, apply one to the cloud disk.
+	// Specifies whether the automatic snapshot policy feature is enabled for the cloud disk. Valid values: `true` and `false`. The default value is empty, which indicates that the current value is not changed.
+	//
+	// > **NOTE:** This parameter is deprecated. The automatic snapshot policy feature is enabled by default for a cloud disk after it is created. To use the automatic snapshot policy, apply one to the cloud disk.
 	//
 	// Deprecated: This field is deprecated. The automatic snapshot policy feature is enabled by default for a cloud disk after it is created. To use the automatic snapshot policy, apply one to the cloud disk.
 	EnableAutoSnapshot *bool `pulumi:"enableAutoSnapshot"`
-	// The encryption algorithm used to encrypt the disk. **NOTE:** `encryptAlgorithm` is only valid when `encrypted` is `true`.
+	// The encryption algorithm used to encrypt the disk.
+	//
+	// > **NOTE:** `encryptAlgorithm` is only valid when `encrypted` is `true`.
 	EncryptAlgorithm *string `pulumi:"encryptAlgorithm"`
 	// Specifies whether to encrypt the disk. Default value: `false`. Valid values:
 	Encrypted *bool `pulumi:"encrypted"`
+	// Specifies whether to release the disk during destroy even when the default behavior cannot release it, for example a `paymentType = "Subscription"` disk. Defaults to `false`. When set to `true`, the provider converts the disk to `PayAsYouGo` (`ModifyDiskChargeType`), detaches it with `DeleteWithInstance=false`, waits until the disk is `Available` and then releases it (`DeleteDisk`).
+	//
+	// > **NOTE:** `forceDelete` deletes the disk and all data on it, and the release cannot be undone. It takes priority over the legacy behavior that only removes a PrePaid disk with `deleteWithInstance = true` from the state. `forceDelete` does not support multi-attach disks (`multiAttach = "Enabled"`); the destroy fails with an actionable error and the disk is kept. The billing method conversion requires the disk to be attached to a Subscription instance and is limited to one successful call per disk every five minutes.
+	ForceDelete *bool `pulumi:"forceDelete"`
 	// The ID of the instance to which the created subscription disk is automatically attached.
 	// * After you specify the instance ID, the specified `resourceGroupId`, `tags`, and `kmsKeyId` parameters are ignored.
-	// * One of the `zoneId` and `instanceId` must be set but can not be set at the same time.
+	// * For `cloudRegionalDiskAuto`, `zoneId` is not required. For other disk categories, specify exactly one of `zoneId` or `instanceId`.
 	InstanceId *string `pulumi:"instanceId"`
-	// The ID of the Key Management Service (KMS) key that is used for the disk. **NOTE:** `kmsKeyId` is only valid when `encrypted` is `true`.
+	// The ID of the Key Management Service (KMS) key that is used for the disk.
+	//
+	// > **NOTE:** `kmsKeyId` is only valid when `encrypted` is `true`.
 	KmsKeyId *string `pulumi:"kmsKeyId"`
-	// Specifies whether to enable the multi-attach feature for the disk. Default value: `Disabled`. Valid values: `Enabled`, `Disabled`. **NOTE:** Currently, `multiAttach` can only be set to `Enabled` when `category` is set to `cloudEssd`.
+	// Specifies whether to enable the multi-attach feature for the disk. Default value: `Disabled`. Valid values: `Enabled`, `Disabled`.
+	//
+	// > **NOTE:** Currently, `multiAttach` can only be set to `Enabled` when `category` is `cloudEssd` or `cloudAgenticDisk`.
 	MultiAttach *string `pulumi:"multiAttach"`
 	// Field `name` has been deprecated from provider version 1.122.0. New field `diskName` instead.
 	//
@@ -444,8 +632,12 @@ type ecsDiskArgs struct {
 	// - `PL1`: A single ESSD delivers up to 50,000 random read/write IOPS.
 	// - `PL2`: A single ESSD delivers up to 100,000 random read/write IOPS.
 	// - `PL3`: A single ESSD delivers up to 1,000,000 random read/write IOPS.
+	//
+	// > **NOTE:** `performanceLevel` can be explicitly configured only when `category` is `cloudEssd`. Agentic Disk creation and replacement reject `performanceLevel`.
 	PerformanceLevel *string `pulumi:"performanceLevel"`
-	// The provisioned read/write IOPS of the ESSD AutoPL disk. Valid values: 0 to min{50,000, 1,000 × Capacity - Baseline IOPS}. **NOTE:** `provisionedIops` is only valid when `category` is `cloudAuto`.
+	// The provisioned read/write IOPS of the ESSD AutoPL disk. Valid values: `0` to min{50,000, 1,000 × Capacity - Baseline IOPS}.
+	//
+	// > **NOTE:** `provisionedIops` is only valid when `category` is `cloudAuto`.
 	ProvisionedIops *int `pulumi:"provisionedIops"`
 	// The ID of the resource group to which to add the disk.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
@@ -455,6 +647,7 @@ type ecsDiskArgs struct {
 	// - If `category` is set to `cloudSsd`. Valid values: `20` to `32768`.
 	// - If `category` is set to `cloudAuto`. Valid values: `1` to `65536`.
 	// - If `category` is set to `cloudEssdEntry`. Valid values: `10` to `32768`.
+	// - If `category` is set to `cloudRegionalDiskAuto`. Valid values: `10` to `65536`.
 	// - If `category` is set to `elasticEphemeralDiskStandard`. Valid values: `64` to `8192`.
 	// - If `category` is set to `elasticEphemeralDiskPremium`. Valid values: `64` to `8192`.
 	// - If `category` is set to `cloudEssd`, the valid values are related to `performanceLevel`. Valid values:
@@ -462,9 +655,16 @@ type ecsDiskArgs struct {
 	// - If `performanceLevel` is set to `PL1`. Valid values: `20` to `65536`.
 	// - If `performanceLevel` is set to `PL2`. Valid values: `461` to `65536`.
 	// - If `performanceLevel` is set to `PL3`. Valid values: `1261` to `65536`.
+	// - If `category` is set to `cloudAgenticDisk`, the capacity must not exceed the remaining capacity of the DiskPool.
 	Size *int `pulumi:"size"`
-	// The ID of the snapshot to use to create the disk. **NOTE:** If the size of the snapshot specified by `snapshotId` is larger than the value of `size`, the size of the created disk is equal to the specified snapshot size. If the size of the snapshot specified by `snapshotId` is smaller than the value of `size`, the size of the created disk is equal to the value of `size`.
+	// The ID of the snapshot to use to create the disk.
+	//
+	// > **NOTE:** If the size of the snapshot specified by `snapshotId` is larger than the value of `size`, the size of the created disk is equal to the specified snapshot size. If the size of the snapshot specified by `snapshotId` is smaller than the value of `size`, the size of the created disk is equal to the value of `size`.
 	SnapshotId *string `pulumi:"snapshotId"`
+	// The ID of the block storage cluster or Agentic DiskPool in which the disk is created. For `category = "cloudAgenticDisk"`, set it to the ID of an existing Agentic DiskPool in the same zone; Agentic DiskPools are created in the EBS console or EBS API and the feature is currently invitation-only. Changing this value forces a new disk to be created.
+	//
+	// > **NOTE:** `storageClusterId` conflicts with `storageSetId` and `storageSetPartitionNumber`. An Agentic Disk (`category = "cloudAgenticDisk"`) requires `storageClusterId` and must be in the same zone as its DiskPool; it only supports pay-as-you-go billing and attaches to an ECS instance with `ecs.EcsDiskAttachment` rather than `instanceId`. `storageClusterId` is set on refresh and import only when the DescribeDisks response contains it. Removing the argument forces a new disk, and for an Agentic Disk the plan is rejected with `storageClusterId is required` instead; create a storage-set disk as a separate resource instead of combining it with a disk pool.
+	StorageClusterId *string `pulumi:"storageClusterId"`
 	// The ID of the storage set.
 	StorageSetId *string `pulumi:"storageSetId"`
 	// The number of partitions in the storage set.
@@ -473,7 +673,7 @@ type ecsDiskArgs struct {
 	Tags map[string]string `pulumi:"tags"`
 	// The type to expand cloud disks. Valid Values: `online`, `offline`. Default to `offline`.
 	Type *string `pulumi:"type"`
-	// ID of the free zone to which the disk belongs. One of the `zoneId` and `instanceId` must be set but can not be set at the same time.
+	// ID of the free zone to which the disk belongs. For `cloudRegionalDiskAuto`, `zoneId` is not required. For other disk categories, specify exactly one of `zoneId` or `instanceId`.
 	ZoneId *string `pulumi:"zoneId"`
 }
 
@@ -481,13 +681,21 @@ type ecsDiskArgs struct {
 type EcsDiskArgs struct {
 	// The advanced features configured for the disk.
 	AdvancedFeatures pulumi.StringPtrInput
-	// Field `availabilityZone` has been deprecated from provider version 1.122.0. New field `zoneId` instead.
+	// Field `availabilityZone` has been deprecated from provider version 1.122.0. New field `zoneId` instead. This parameter conflicts with `zoneId`.
 	//
 	// Deprecated: Field `availabilityZone` has been deprecated from provider version 1.122.0. New field `zoneId` instead
 	AvailabilityZone pulumi.StringPtrInput
-	// Specifies whether to enable the performance burst feature. Valid values: `true`, `false`. **NOTE:** `burstingEnabled` is only valid when `category` is `cloudAuto`; specifying it for other categories is rejected by the API. When `category` is changed to `cloudAuto` in the same apply (for example from `cloudEssd`), the provider defers the `BurstingEnabled` update until the disk category has been confirmed as `cloudAuto` by `ModifyDiskSpec` and `WaitForState`, because the API rejects `BurstingEnabled` on a non-`cloudAuto` disk.
+	// Specifies whether to enable the performance burst feature. Valid values: `true`, `false`.
+	//
+	// > **NOTE:** `burstingEnabled` is only valid when `category` is `cloudAuto`; specifying it for other categories is rejected by the API. When `category` is changed to `cloudAuto` in the same apply (for example from `cloudEssd`), the provider defers the `BurstingEnabled` update until the disk category has been confirmed as `cloudAuto` by `ModifyDiskSpec` and `WaitForState`, because the API rejects `BurstingEnabled` on a non-`cloudAuto` disk.
 	BurstingEnabled pulumi.BoolPtrInput
-	// The category of the data disk. Default value: `cloudEfficiency`. Valid Values: `cloud`, `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloudAuto`, `cloudEssdEntry`, `elasticEphemeralDiskStandard`, `elasticEphemeralDiskPremium`. **NOTE:** When `category` is `cloudAuto`, the `burstingEnabled` and `provisionedIops` parameters become applicable; they are rejected by the API for other categories.
+	// The category of the data disk. Default value: `cloudEfficiency`. Valid Values: `cloud`, `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloudAuto`, `cloudEssdEntry`, `cloudRegionalDiskAuto`, `elasticEphemeralDiskStandard`, `elasticEphemeralDiskPremium`, `cloudAgenticDisk`.
+	//
+	// > **NOTE:** When `category` is `cloudAuto`, the `burstingEnabled` and `provisionedIops` parameters become applicable; they are rejected by the API for other categories. **NOTE:** Category conversion (for example from `cloudEssd` to `cloudAuto`) is applied asynchronously by the API: the disk may report the transitional status `Modifying` while the conversion runs, and even after the status returns to `Available` the category may still report the previous value for some time. The provider therefore waits within a single `DescribeDisks` response until the status is `Available`/`In_use` and the category already equals the requested value before completing the update, and this wait is bounded by the `update` timeout (default 30 mins). Conversion duration depends on the disk (throughput, capacity and the previous category) and has no completion guarantee; set `timeouts.update` explicitly for large disks whose conversion may take longer.
+	//
+	// > **NOTE:** `cloudAgenticDisk` creates an Agentic Disk that must be in an Agentic DiskPool: set `storageClusterId` to the DiskPool ID and use the same zone as the DiskPool in `zoneId`. Agentic Disks support pay-as-you-go billing only (`paymentType = "PayAsYouGo"`), cannot be created with `instanceId`, and the disk capacity must not exceed the remaining capacity of the DiskPool. Agentic Disks do not support disk specification changes, converting the billing method to subscription, cloning or asynchronous replication. Changing `category` to or from `cloudAgenticDisk` forces a new disk to be created.
+	//
+	// > **NOTE:** When changing `category` on an existing `cloudAgenticDisk` disk, the new value must be known at plan time. If it is unknown, the provider rejects the plan without replacing the disk or calling the API. Apply the resource that produces the value first, then run plan again. For a non-Agentic disk with an unknown target category the plan is allowed; the resolved Agentic constraints are validated at apply time before the first API call, and in a replacement the old disk is destroyed before that validation runs. During disk creation, an unknown `category` is allowed and its Agentic constraints are validated after the value resolves and before any API call.
 	Category pulumi.StringPtrInput
 	// Specifies whether to delete the automatic snapshots of the disk when the disk is released. Default value: `false`.
 	DeleteAutoSnapshot pulumi.BoolPtrInput
@@ -499,21 +707,33 @@ type EcsDiskArgs struct {
 	DiskName pulumi.StringPtrInput
 	// Specifies whether to check the validity of the request without actually making the request.request Default value: `false`. Valid values:
 	DryRun pulumi.BoolPtrInput
-	// Specifies whether the automatic snapshot policy feature is enabled for the cloud disk. Valid values: `true` and `false`. The default value is empty, which indicates that the current value is not changed. **NOTE:** This parameter is deprecated. The automatic snapshot policy feature is enabled by default for a cloud disk after it is created. To use the automatic snapshot policy, apply one to the cloud disk.
+	// Specifies whether the automatic snapshot policy feature is enabled for the cloud disk. Valid values: `true` and `false`. The default value is empty, which indicates that the current value is not changed.
+	//
+	// > **NOTE:** This parameter is deprecated. The automatic snapshot policy feature is enabled by default for a cloud disk after it is created. To use the automatic snapshot policy, apply one to the cloud disk.
 	//
 	// Deprecated: This field is deprecated. The automatic snapshot policy feature is enabled by default for a cloud disk after it is created. To use the automatic snapshot policy, apply one to the cloud disk.
 	EnableAutoSnapshot pulumi.BoolPtrInput
-	// The encryption algorithm used to encrypt the disk. **NOTE:** `encryptAlgorithm` is only valid when `encrypted` is `true`.
+	// The encryption algorithm used to encrypt the disk.
+	//
+	// > **NOTE:** `encryptAlgorithm` is only valid when `encrypted` is `true`.
 	EncryptAlgorithm pulumi.StringPtrInput
 	// Specifies whether to encrypt the disk. Default value: `false`. Valid values:
 	Encrypted pulumi.BoolPtrInput
+	// Specifies whether to release the disk during destroy even when the default behavior cannot release it, for example a `paymentType = "Subscription"` disk. Defaults to `false`. When set to `true`, the provider converts the disk to `PayAsYouGo` (`ModifyDiskChargeType`), detaches it with `DeleteWithInstance=false`, waits until the disk is `Available` and then releases it (`DeleteDisk`).
+	//
+	// > **NOTE:** `forceDelete` deletes the disk and all data on it, and the release cannot be undone. It takes priority over the legacy behavior that only removes a PrePaid disk with `deleteWithInstance = true` from the state. `forceDelete` does not support multi-attach disks (`multiAttach = "Enabled"`); the destroy fails with an actionable error and the disk is kept. The billing method conversion requires the disk to be attached to a Subscription instance and is limited to one successful call per disk every five minutes.
+	ForceDelete pulumi.BoolPtrInput
 	// The ID of the instance to which the created subscription disk is automatically attached.
 	// * After you specify the instance ID, the specified `resourceGroupId`, `tags`, and `kmsKeyId` parameters are ignored.
-	// * One of the `zoneId` and `instanceId` must be set but can not be set at the same time.
+	// * For `cloudRegionalDiskAuto`, `zoneId` is not required. For other disk categories, specify exactly one of `zoneId` or `instanceId`.
 	InstanceId pulumi.StringPtrInput
-	// The ID of the Key Management Service (KMS) key that is used for the disk. **NOTE:** `kmsKeyId` is only valid when `encrypted` is `true`.
+	// The ID of the Key Management Service (KMS) key that is used for the disk.
+	//
+	// > **NOTE:** `kmsKeyId` is only valid when `encrypted` is `true`.
 	KmsKeyId pulumi.StringPtrInput
-	// Specifies whether to enable the multi-attach feature for the disk. Default value: `Disabled`. Valid values: `Enabled`, `Disabled`. **NOTE:** Currently, `multiAttach` can only be set to `Enabled` when `category` is set to `cloudEssd`.
+	// Specifies whether to enable the multi-attach feature for the disk. Default value: `Disabled`. Valid values: `Enabled`, `Disabled`.
+	//
+	// > **NOTE:** Currently, `multiAttach` can only be set to `Enabled` when `category` is `cloudEssd` or `cloudAgenticDisk`.
 	MultiAttach pulumi.StringPtrInput
 	// Field `name` has been deprecated from provider version 1.122.0. New field `diskName` instead.
 	//
@@ -528,8 +748,12 @@ type EcsDiskArgs struct {
 	// - `PL1`: A single ESSD delivers up to 50,000 random read/write IOPS.
 	// - `PL2`: A single ESSD delivers up to 100,000 random read/write IOPS.
 	// - `PL3`: A single ESSD delivers up to 1,000,000 random read/write IOPS.
+	//
+	// > **NOTE:** `performanceLevel` can be explicitly configured only when `category` is `cloudEssd`. Agentic Disk creation and replacement reject `performanceLevel`.
 	PerformanceLevel pulumi.StringPtrInput
-	// The provisioned read/write IOPS of the ESSD AutoPL disk. Valid values: 0 to min{50,000, 1,000 × Capacity - Baseline IOPS}. **NOTE:** `provisionedIops` is only valid when `category` is `cloudAuto`.
+	// The provisioned read/write IOPS of the ESSD AutoPL disk. Valid values: `0` to min{50,000, 1,000 × Capacity - Baseline IOPS}.
+	//
+	// > **NOTE:** `provisionedIops` is only valid when `category` is `cloudAuto`.
 	ProvisionedIops pulumi.IntPtrInput
 	// The ID of the resource group to which to add the disk.
 	ResourceGroupId pulumi.StringPtrInput
@@ -539,6 +763,7 @@ type EcsDiskArgs struct {
 	// - If `category` is set to `cloudSsd`. Valid values: `20` to `32768`.
 	// - If `category` is set to `cloudAuto`. Valid values: `1` to `65536`.
 	// - If `category` is set to `cloudEssdEntry`. Valid values: `10` to `32768`.
+	// - If `category` is set to `cloudRegionalDiskAuto`. Valid values: `10` to `65536`.
 	// - If `category` is set to `elasticEphemeralDiskStandard`. Valid values: `64` to `8192`.
 	// - If `category` is set to `elasticEphemeralDiskPremium`. Valid values: `64` to `8192`.
 	// - If `category` is set to `cloudEssd`, the valid values are related to `performanceLevel`. Valid values:
@@ -546,9 +771,16 @@ type EcsDiskArgs struct {
 	// - If `performanceLevel` is set to `PL1`. Valid values: `20` to `65536`.
 	// - If `performanceLevel` is set to `PL2`. Valid values: `461` to `65536`.
 	// - If `performanceLevel` is set to `PL3`. Valid values: `1261` to `65536`.
+	// - If `category` is set to `cloudAgenticDisk`, the capacity must not exceed the remaining capacity of the DiskPool.
 	Size pulumi.IntPtrInput
-	// The ID of the snapshot to use to create the disk. **NOTE:** If the size of the snapshot specified by `snapshotId` is larger than the value of `size`, the size of the created disk is equal to the specified snapshot size. If the size of the snapshot specified by `snapshotId` is smaller than the value of `size`, the size of the created disk is equal to the value of `size`.
+	// The ID of the snapshot to use to create the disk.
+	//
+	// > **NOTE:** If the size of the snapshot specified by `snapshotId` is larger than the value of `size`, the size of the created disk is equal to the specified snapshot size. If the size of the snapshot specified by `snapshotId` is smaller than the value of `size`, the size of the created disk is equal to the value of `size`.
 	SnapshotId pulumi.StringPtrInput
+	// The ID of the block storage cluster or Agentic DiskPool in which the disk is created. For `category = "cloudAgenticDisk"`, set it to the ID of an existing Agentic DiskPool in the same zone; Agentic DiskPools are created in the EBS console or EBS API and the feature is currently invitation-only. Changing this value forces a new disk to be created.
+	//
+	// > **NOTE:** `storageClusterId` conflicts with `storageSetId` and `storageSetPartitionNumber`. An Agentic Disk (`category = "cloudAgenticDisk"`) requires `storageClusterId` and must be in the same zone as its DiskPool; it only supports pay-as-you-go billing and attaches to an ECS instance with `ecs.EcsDiskAttachment` rather than `instanceId`. `storageClusterId` is set on refresh and import only when the DescribeDisks response contains it. Removing the argument forces a new disk, and for an Agentic Disk the plan is rejected with `storageClusterId is required` instead; create a storage-set disk as a separate resource instead of combining it with a disk pool.
+	StorageClusterId pulumi.StringPtrInput
 	// The ID of the storage set.
 	StorageSetId pulumi.StringPtrInput
 	// The number of partitions in the storage set.
@@ -557,7 +789,7 @@ type EcsDiskArgs struct {
 	Tags pulumi.StringMapInput
 	// The type to expand cloud disks. Valid Values: `online`, `offline`. Default to `offline`.
 	Type pulumi.StringPtrInput
-	// ID of the free zone to which the disk belongs. One of the `zoneId` and `instanceId` must be set but can not be set at the same time.
+	// ID of the free zone to which the disk belongs. For `cloudRegionalDiskAuto`, `zoneId` is not required. For other disk categories, specify exactly one of `zoneId` or `instanceId`.
 	ZoneId pulumi.StringPtrInput
 }
 
@@ -653,24 +885,32 @@ func (o EcsDiskOutput) AdvancedFeatures() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *EcsDisk) pulumi.StringPtrOutput { return v.AdvancedFeatures }).(pulumi.StringPtrOutput)
 }
 
-// Field `availabilityZone` has been deprecated from provider version 1.122.0. New field `zoneId` instead.
+// Field `availabilityZone` has been deprecated from provider version 1.122.0. New field `zoneId` instead. This parameter conflicts with `zoneId`.
 //
 // Deprecated: Field `availabilityZone` has been deprecated from provider version 1.122.0. New field `zoneId` instead
 func (o EcsDiskOutput) AvailabilityZone() pulumi.StringOutput {
 	return o.ApplyT(func(v *EcsDisk) pulumi.StringOutput { return v.AvailabilityZone }).(pulumi.StringOutput)
 }
 
-// Specifies whether to enable the performance burst feature. Valid values: `true`, `false`. **NOTE:** `burstingEnabled` is only valid when `category` is `cloudAuto`; specifying it for other categories is rejected by the API. When `category` is changed to `cloudAuto` in the same apply (for example from `cloudEssd`), the provider defers the `BurstingEnabled` update until the disk category has been confirmed as `cloudAuto` by `ModifyDiskSpec` and `WaitForState`, because the API rejects `BurstingEnabled` on a non-`cloudAuto` disk.
+// Specifies whether to enable the performance burst feature. Valid values: `true`, `false`.
+//
+// > **NOTE:** `burstingEnabled` is only valid when `category` is `cloudAuto`; specifying it for other categories is rejected by the API. When `category` is changed to `cloudAuto` in the same apply (for example from `cloudEssd`), the provider defers the `BurstingEnabled` update until the disk category has been confirmed as `cloudAuto` by `ModifyDiskSpec` and `WaitForState`, because the API rejects `BurstingEnabled` on a non-`cloudAuto` disk.
 func (o EcsDiskOutput) BurstingEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *EcsDisk) pulumi.BoolPtrOutput { return v.BurstingEnabled }).(pulumi.BoolPtrOutput)
 }
 
-// The category of the data disk. Default value: `cloudEfficiency`. Valid Values: `cloud`, `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloudAuto`, `cloudEssdEntry`, `elasticEphemeralDiskStandard`, `elasticEphemeralDiskPremium`. **NOTE:** When `category` is `cloudAuto`, the `burstingEnabled` and `provisionedIops` parameters become applicable; they are rejected by the API for other categories.
+// The category of the data disk. Default value: `cloudEfficiency`. Valid Values: `cloud`, `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloudAuto`, `cloudEssdEntry`, `cloudRegionalDiskAuto`, `elasticEphemeralDiskStandard`, `elasticEphemeralDiskPremium`, `cloudAgenticDisk`.
+//
+// > **NOTE:** When `category` is `cloudAuto`, the `burstingEnabled` and `provisionedIops` parameters become applicable; they are rejected by the API for other categories. **NOTE:** Category conversion (for example from `cloudEssd` to `cloudAuto`) is applied asynchronously by the API: the disk may report the transitional status `Modifying` while the conversion runs, and even after the status returns to `Available` the category may still report the previous value for some time. The provider therefore waits within a single `DescribeDisks` response until the status is `Available`/`In_use` and the category already equals the requested value before completing the update, and this wait is bounded by the `update` timeout (default 30 mins). Conversion duration depends on the disk (throughput, capacity and the previous category) and has no completion guarantee; set `timeouts.update` explicitly for large disks whose conversion may take longer.
+//
+// > **NOTE:** `cloudAgenticDisk` creates an Agentic Disk that must be in an Agentic DiskPool: set `storageClusterId` to the DiskPool ID and use the same zone as the DiskPool in `zoneId`. Agentic Disks support pay-as-you-go billing only (`paymentType = "PayAsYouGo"`), cannot be created with `instanceId`, and the disk capacity must not exceed the remaining capacity of the DiskPool. Agentic Disks do not support disk specification changes, converting the billing method to subscription, cloning or asynchronous replication. Changing `category` to or from `cloudAgenticDisk` forces a new disk to be created.
+//
+// > **NOTE:** When changing `category` on an existing `cloudAgenticDisk` disk, the new value must be known at plan time. If it is unknown, the provider rejects the plan without replacing the disk or calling the API. Apply the resource that produces the value first, then run plan again. For a non-Agentic disk with an unknown target category the plan is allowed; the resolved Agentic constraints are validated at apply time before the first API call, and in a replacement the old disk is destroyed before that validation runs. During disk creation, an unknown `category` is allowed and its Agentic constraints are validated after the value resolves and before any API call.
 func (o EcsDiskOutput) Category() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *EcsDisk) pulumi.StringPtrOutput { return v.Category }).(pulumi.StringPtrOutput)
 }
 
-// (Available since v1.237.0) The time when the disk was created.
+// (String, Available since v1.237.0) The time when the disk was created.
 func (o EcsDiskOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *EcsDisk) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -700,14 +940,18 @@ func (o EcsDiskOutput) DryRun() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *EcsDisk) pulumi.BoolPtrOutput { return v.DryRun }).(pulumi.BoolPtrOutput)
 }
 
-// Specifies whether the automatic snapshot policy feature is enabled for the cloud disk. Valid values: `true` and `false`. The default value is empty, which indicates that the current value is not changed. **NOTE:** This parameter is deprecated. The automatic snapshot policy feature is enabled by default for a cloud disk after it is created. To use the automatic snapshot policy, apply one to the cloud disk.
+// Specifies whether the automatic snapshot policy feature is enabled for the cloud disk. Valid values: `true` and `false`. The default value is empty, which indicates that the current value is not changed.
+//
+// > **NOTE:** This parameter is deprecated. The automatic snapshot policy feature is enabled by default for a cloud disk after it is created. To use the automatic snapshot policy, apply one to the cloud disk.
 //
 // Deprecated: This field is deprecated. The automatic snapshot policy feature is enabled by default for a cloud disk after it is created. To use the automatic snapshot policy, apply one to the cloud disk.
 func (o EcsDiskOutput) EnableAutoSnapshot() pulumi.BoolOutput {
 	return o.ApplyT(func(v *EcsDisk) pulumi.BoolOutput { return v.EnableAutoSnapshot }).(pulumi.BoolOutput)
 }
 
-// The encryption algorithm used to encrypt the disk. **NOTE:** `encryptAlgorithm` is only valid when `encrypted` is `true`.
+// The encryption algorithm used to encrypt the disk.
+//
+// > **NOTE:** `encryptAlgorithm` is only valid when `encrypted` is `true`.
 func (o EcsDiskOutput) EncryptAlgorithm() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *EcsDisk) pulumi.StringPtrOutput { return v.EncryptAlgorithm }).(pulumi.StringPtrOutput)
 }
@@ -717,19 +961,30 @@ func (o EcsDiskOutput) Encrypted() pulumi.BoolOutput {
 	return o.ApplyT(func(v *EcsDisk) pulumi.BoolOutput { return v.Encrypted }).(pulumi.BoolOutput)
 }
 
+// Specifies whether to release the disk during destroy even when the default behavior cannot release it, for example a `paymentType = "Subscription"` disk. Defaults to `false`. When set to `true`, the provider converts the disk to `PayAsYouGo` (`ModifyDiskChargeType`), detaches it with `DeleteWithInstance=false`, waits until the disk is `Available` and then releases it (`DeleteDisk`).
+//
+// > **NOTE:** `forceDelete` deletes the disk and all data on it, and the release cannot be undone. It takes priority over the legacy behavior that only removes a PrePaid disk with `deleteWithInstance = true` from the state. `forceDelete` does not support multi-attach disks (`multiAttach = "Enabled"`); the destroy fails with an actionable error and the disk is kept. The billing method conversion requires the disk to be attached to a Subscription instance and is limited to one successful call per disk every five minutes.
+func (o EcsDiskOutput) ForceDelete() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *EcsDisk) pulumi.BoolPtrOutput { return v.ForceDelete }).(pulumi.BoolPtrOutput)
+}
+
 // The ID of the instance to which the created subscription disk is automatically attached.
 // * After you specify the instance ID, the specified `resourceGroupId`, `tags`, and `kmsKeyId` parameters are ignored.
-// * One of the `zoneId` and `instanceId` must be set but can not be set at the same time.
+// * For `cloudRegionalDiskAuto`, `zoneId` is not required. For other disk categories, specify exactly one of `zoneId` or `instanceId`.
 func (o EcsDiskOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *EcsDisk) pulumi.StringOutput { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The ID of the Key Management Service (KMS) key that is used for the disk. **NOTE:** `kmsKeyId` is only valid when `encrypted` is `true`.
+// The ID of the Key Management Service (KMS) key that is used for the disk.
+//
+// > **NOTE:** `kmsKeyId` is only valid when `encrypted` is `true`.
 func (o EcsDiskOutput) KmsKeyId() pulumi.StringOutput {
 	return o.ApplyT(func(v *EcsDisk) pulumi.StringOutput { return v.KmsKeyId }).(pulumi.StringOutput)
 }
 
-// Specifies whether to enable the multi-attach feature for the disk. Default value: `Disabled`. Valid values: `Enabled`, `Disabled`. **NOTE:** Currently, `multiAttach` can only be set to `Enabled` when `category` is set to `cloudEssd`.
+// Specifies whether to enable the multi-attach feature for the disk. Default value: `Disabled`. Valid values: `Enabled`, `Disabled`.
+//
+// > **NOTE:** Currently, `multiAttach` can only be set to `Enabled` when `category` is `cloudEssd` or `cloudAgenticDisk`.
 func (o EcsDiskOutput) MultiAttach() pulumi.StringOutput {
 	return o.ApplyT(func(v *EcsDisk) pulumi.StringOutput { return v.MultiAttach }).(pulumi.StringOutput)
 }
@@ -753,16 +1008,20 @@ func (o EcsDiskOutput) PaymentType() pulumi.StringOutput {
 // - `PL1`: A single ESSD delivers up to 50,000 random read/write IOPS.
 // - `PL2`: A single ESSD delivers up to 100,000 random read/write IOPS.
 // - `PL3`: A single ESSD delivers up to 1,000,000 random read/write IOPS.
+//
+// > **NOTE:** `performanceLevel` can be explicitly configured only when `category` is `cloudEssd`. Agentic Disk creation and replacement reject `performanceLevel`.
 func (o EcsDiskOutput) PerformanceLevel() pulumi.StringOutput {
 	return o.ApplyT(func(v *EcsDisk) pulumi.StringOutput { return v.PerformanceLevel }).(pulumi.StringOutput)
 }
 
-// The provisioned read/write IOPS of the ESSD AutoPL disk. Valid values: 0 to min{50,000, 1,000 × Capacity - Baseline IOPS}. **NOTE:** `provisionedIops` is only valid when `category` is `cloudAuto`.
+// The provisioned read/write IOPS of the ESSD AutoPL disk. Valid values: `0` to min{50,000, 1,000 × Capacity - Baseline IOPS}.
+//
+// > **NOTE:** `provisionedIops` is only valid when `category` is `cloudAuto`.
 func (o EcsDiskOutput) ProvisionedIops() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *EcsDisk) pulumi.IntPtrOutput { return v.ProvisionedIops }).(pulumi.IntPtrOutput)
 }
 
-// (Available since v1.237.0) The ID of the region to which the disk belongs.
+// (String, Available since v1.237.0) The ID of the region to which the disk belongs.
 func (o EcsDiskOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *EcsDisk) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }
@@ -778,6 +1037,7 @@ func (o EcsDiskOutput) ResourceGroupId() pulumi.StringOutput {
 // - If `category` is set to `cloudSsd`. Valid values: `20` to `32768`.
 // - If `category` is set to `cloudAuto`. Valid values: `1` to `65536`.
 // - If `category` is set to `cloudEssdEntry`. Valid values: `10` to `32768`.
+// - If `category` is set to `cloudRegionalDiskAuto`. Valid values: `10` to `65536`.
 // - If `category` is set to `elasticEphemeralDiskStandard`. Valid values: `64` to `8192`.
 // - If `category` is set to `elasticEphemeralDiskPremium`. Valid values: `64` to `8192`.
 // - If `category` is set to `cloudEssd`, the valid values are related to `performanceLevel`. Valid values:
@@ -785,18 +1045,28 @@ func (o EcsDiskOutput) ResourceGroupId() pulumi.StringOutput {
 // - If `performanceLevel` is set to `PL1`. Valid values: `20` to `65536`.
 // - If `performanceLevel` is set to `PL2`. Valid values: `461` to `65536`.
 // - If `performanceLevel` is set to `PL3`. Valid values: `1261` to `65536`.
+// - If `category` is set to `cloudAgenticDisk`, the capacity must not exceed the remaining capacity of the DiskPool.
 func (o EcsDiskOutput) Size() pulumi.IntOutput {
 	return o.ApplyT(func(v *EcsDisk) pulumi.IntOutput { return v.Size }).(pulumi.IntOutput)
 }
 
-// The ID of the snapshot to use to create the disk. **NOTE:** If the size of the snapshot specified by `snapshotId` is larger than the value of `size`, the size of the created disk is equal to the specified snapshot size. If the size of the snapshot specified by `snapshotId` is smaller than the value of `size`, the size of the created disk is equal to the value of `size`.
+// The ID of the snapshot to use to create the disk.
+//
+// > **NOTE:** If the size of the snapshot specified by `snapshotId` is larger than the value of `size`, the size of the created disk is equal to the specified snapshot size. If the size of the snapshot specified by `snapshotId` is smaller than the value of `size`, the size of the created disk is equal to the value of `size`.
 func (o EcsDiskOutput) SnapshotId() pulumi.StringOutput {
 	return o.ApplyT(func(v *EcsDisk) pulumi.StringOutput { return v.SnapshotId }).(pulumi.StringOutput)
 }
 
-// The status of the disk.
+// (String) The status of the disk.
 func (o EcsDiskOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *EcsDisk) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
+}
+
+// The ID of the block storage cluster or Agentic DiskPool in which the disk is created. For `category = "cloudAgenticDisk"`, set it to the ID of an existing Agentic DiskPool in the same zone; Agentic DiskPools are created in the EBS console or EBS API and the feature is currently invitation-only. Changing this value forces a new disk to be created.
+//
+// > **NOTE:** `storageClusterId` conflicts with `storageSetId` and `storageSetPartitionNumber`. An Agentic Disk (`category = "cloudAgenticDisk"`) requires `storageClusterId` and must be in the same zone as its DiskPool; it only supports pay-as-you-go billing and attaches to an ECS instance with `ecs.EcsDiskAttachment` rather than `instanceId`. `storageClusterId` is set on refresh and import only when the DescribeDisks response contains it. Removing the argument forces a new disk, and for an Agentic Disk the plan is rejected with `storageClusterId is required` instead; create a storage-set disk as a separate resource instead of combining it with a disk pool.
+func (o EcsDiskOutput) StorageClusterId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EcsDisk) pulumi.StringPtrOutput { return v.StorageClusterId }).(pulumi.StringPtrOutput)
 }
 
 // The ID of the storage set.
@@ -819,7 +1089,7 @@ func (o EcsDiskOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *EcsDisk) pulumi.StringPtrOutput { return v.Type }).(pulumi.StringPtrOutput)
 }
 
-// ID of the free zone to which the disk belongs. One of the `zoneId` and `instanceId` must be set but can not be set at the same time.
+// ID of the free zone to which the disk belongs. For `cloudRegionalDiskAuto`, `zoneId` is not required. For other disk categories, specify exactly one of `zoneId` or `instanceId`.
 func (o EcsDiskOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v *EcsDisk) pulumi.StringOutput { return v.ZoneId }).(pulumi.StringOutput)
 }

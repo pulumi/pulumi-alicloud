@@ -49,23 +49,31 @@ class EcsNetworkInterfaceArgs:
         :param pulumi.Input[_builtins.bool] delete_on_release: Specifies whether to release the ENI when the associated instance is released. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.str] description: The description of the ENI. The description must be 2 to 256 characters in length and cannot start with http:// or https://.
         :param pulumi.Input[_builtins.str] instance_type: The type of the ENI. Default value: `Secondary`. Valid values: `Secondary`, `Trunk`.
-        :param pulumi.Input[_builtins.int] ipv4_prefix_count: The number of IPv4 prefixes that can be automatically created by ECS. Valid values: 1 to 10. **NOTE:** You cannot specify both the `ipv4_prefixes` and `ipv4_prefix_count` parameters.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ipv4_prefixes: A list of IPv4 prefixes to be assigned to the ENI. Support up to 10.
-        :param pulumi.Input[_builtins.int] ipv6_address_count: The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: 1 to 10. **NOTE:** You cannot specify both the `ipv6_addresses` and `ipv6_address_count` parameters.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ipv6_addresses: A list of IPv6 address to be assigned to the primary ENI. Support up to 10.
+        :param pulumi.Input[_builtins.int] ipv4_prefix_count: The number of IPv4 prefixes that can be automatically created by ECS. Valid values: `1` to `10`. This parameter conflicts with `ipv4_prefixes`, `private_ip_addresses`, `secondary_private_ip_address_count`, `private_ip_addresses`, `private_ips_count`.
+               
+               > **NOTE:** You cannot specify both the `ipv4_prefixes` and `ipv4_prefix_count` parameters.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ipv4_prefixes: A list of IPv4 prefixes to be assigned to the ENI. Support up to 10. This parameter conflicts with `ipv4_prefix_count`, `private_ip_addresses`, `secondary_private_ip_address_count`, `private_ip_addresses`, `private_ips_count`.
+        :param pulumi.Input[_builtins.int] ipv6_address_count: The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: `1` to `10`. It conflicts with `ipv6_addresses`.
+               
+               > **NOTE:** You cannot specify both the `ipv6_addresses` and `ipv6_address_count` parameters.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ipv6_addresses: A list of IPv6 address to be assigned to the primary ENI. Support up to 10. It conflicts with `ipv6_address_count`.
         :param pulumi.Input[_builtins.str] name: Field `name` has been deprecated from provider version 1.123.1. New field `network_interface_name` instead
         :param pulumi.Input[_builtins.str] network_interface_name: The name of the ENI. The name must be 2 to 128 characters in length, and can contain letters, digits, colons (:), underscores (_), and hyphens (-). It must start with a letter and cannot start with http:// or https://.
         :param pulumi.Input[_builtins.str] network_interface_traffic_mode: The communication mode of the ENI. Default value: `Standard`. Valid values: `Standard`, `HighPerformance`.
-        :param pulumi.Input[_builtins.str] primary_ip_address: The primary private IP address of the ENI. The specified IP address must be available within the CIDR block of the VSwitch. If this parameter is not specified, an available IP address is assigned from the VSwitch CIDR block at random.
-        :param pulumi.Input[_builtins.str] private_ip: Field `private_ip` has been deprecated from provider version 1.123.1. New field `primary_ip_address` instead
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] private_ip_addresses: Specifies secondary private IP address N of the ENI. This IP address must be an available IP address within the CIDR block of the VSwitch to which the ENI belongs.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] private_ips: Field `private_ips` has been deprecated from provider version 1.123.1. New field `private_ip_addresses` instead
-        :param pulumi.Input[_builtins.int] private_ips_count: Field `private_ips_count` has been deprecated from provider version 1.123.1. New field `secondary_private_ip_address_count` instead
+        :param pulumi.Input[_builtins.str] primary_ip_address: The primary private IP address of the ENI. The specified IP address must be available within the CIDR block of the VSwitch. If this parameter is not specified, an available IP address is assigned from the VSwitch CIDR block at random. This parameter conflicts with `private_ip`.
+        :param pulumi.Input[_builtins.str] private_ip: Field `private_ip` has been deprecated from provider version 1.123.1. New field `primary_ip_address` instead. This parameter conflicts with `primary_ip_address`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] private_ip_addresses: Specifies secondary private IP address N of the ENI. This IP address must be an available IP address within the CIDR block of the VSwitch to which the ENI belongs. This parameter conflicts with `private_ips`, `secondary_private_ip_address_count`, `private_ips_count`, `ipv4_prefixes`, `ipv4_prefix_count`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] private_ips: Field `private_ips` has been deprecated from provider version 1.123.1. New field `private_ip_addresses` instead. This parameter conflicts with `private_ip_addresses`, `secondary_private_ip_address_count`, `private_ips_count`, `ipv4_prefixes`, `ipv4_prefix_count`.
+        :param pulumi.Input[_builtins.int] private_ips_count: Field `private_ips_count` has been deprecated from provider version 1.123.1. New field `secondary_private_ip_address_count` instead. This parameter conflicts with `secondary_private_ip_address_count`, `private_ip_addresses`, `private_ips`, `ipv4_prefixes`, `ipv4_prefix_count`.
         :param pulumi.Input[_builtins.int] queue_number: The queue number of the ENI.
         :param pulumi.Input[_builtins.str] resource_group_id: The resource group id.
-        :param pulumi.Input[_builtins.int] secondary_private_ip_address_count: The number of private IP addresses that can be automatically created by ECS.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_group_ids: The ID of security group N. The security groups and the ENI must belong to the same VPC. The valid values of N are based on the maximum number of security groups to which an ENI can be added. **NOTE:** Either `security_group_ids` or `security_groups` must be set with valid security group IDs.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_groups: Field `security_groups` has been deprecated from provider version 1.123.1. New field `security_group_ids` instead. **NOTE:** Either `security_group_ids` or `security_groups` must be set with valid security group IDs.
+        :param pulumi.Input[_builtins.int] secondary_private_ip_address_count: The number of private IP addresses that can be automatically created by ECS. This parameter conflicts with `private_ips_count`, `private_ip_addresses`, `private_ips`, `ipv4_prefixes`, `ipv4_prefix_count`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_group_ids: The ID of security group N. The security groups and the ENI must belong to the same VPC. The valid values of N are based on the maximum number of security groups to which an ENI can be added. This parameter conflicts with `security_groups`.
+               
+               > **NOTE:** Either `security_group_ids` or `security_groups` must be set with valid security group IDs.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_groups: Field `security_groups` has been deprecated from provider version 1.123.1. New field `security_group_ids` instead. This parameter conflicts with `security_group_ids`.
+               
+               > **NOTE:** Either `security_group_ids` or `security_groups` must be set with valid security group IDs.
         :param pulumi.Input[_builtins.bool] source_dest_check: Indicates whether the source and destination IP address check feature is enabled. To improve network security, enable this feature. Default value: `false`. Valid values: `true`, `false`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         """
@@ -182,7 +190,9 @@ class EcsNetworkInterfaceArgs:
     @pulumi.getter(name="ipv4PrefixCount")
     def ipv4_prefix_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of IPv4 prefixes that can be automatically created by ECS. Valid values: 1 to 10. **NOTE:** You cannot specify both the `ipv4_prefixes` and `ipv4_prefix_count` parameters.
+        The number of IPv4 prefixes that can be automatically created by ECS. Valid values: `1` to `10`. This parameter conflicts with `ipv4_prefixes`, `private_ip_addresses`, `secondary_private_ip_address_count`, `private_ip_addresses`, `private_ips_count`.
+
+        > **NOTE:** You cannot specify both the `ipv4_prefixes` and `ipv4_prefix_count` parameters.
         """
         return pulumi.get(self, "ipv4_prefix_count")
 
@@ -194,7 +204,7 @@ class EcsNetworkInterfaceArgs:
     @pulumi.getter(name="ipv4Prefixes")
     def ipv4_prefixes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        A list of IPv4 prefixes to be assigned to the ENI. Support up to 10.
+        A list of IPv4 prefixes to be assigned to the ENI. Support up to 10. This parameter conflicts with `ipv4_prefix_count`, `private_ip_addresses`, `secondary_private_ip_address_count`, `private_ip_addresses`, `private_ips_count`.
         """
         return pulumi.get(self, "ipv4_prefixes")
 
@@ -206,7 +216,9 @@ class EcsNetworkInterfaceArgs:
     @pulumi.getter(name="ipv6AddressCount")
     def ipv6_address_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: 1 to 10. **NOTE:** You cannot specify both the `ipv6_addresses` and `ipv6_address_count` parameters.
+        The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: `1` to `10`. It conflicts with `ipv6_addresses`.
+
+        > **NOTE:** You cannot specify both the `ipv6_addresses` and `ipv6_address_count` parameters.
         """
         return pulumi.get(self, "ipv6_address_count")
 
@@ -218,7 +230,7 @@ class EcsNetworkInterfaceArgs:
     @pulumi.getter(name="ipv6Addresses")
     def ipv6_addresses(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        A list of IPv6 address to be assigned to the primary ENI. Support up to 10.
+        A list of IPv6 address to be assigned to the primary ENI. Support up to 10. It conflicts with `ipv6_address_count`.
         """
         return pulumi.get(self, "ipv6_addresses")
 
@@ -267,7 +279,7 @@ class EcsNetworkInterfaceArgs:
     @pulumi.getter(name="primaryIpAddress")
     def primary_ip_address(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The primary private IP address of the ENI. The specified IP address must be available within the CIDR block of the VSwitch. If this parameter is not specified, an available IP address is assigned from the VSwitch CIDR block at random.
+        The primary private IP address of the ENI. The specified IP address must be available within the CIDR block of the VSwitch. If this parameter is not specified, an available IP address is assigned from the VSwitch CIDR block at random. This parameter conflicts with `private_ip`.
         """
         return pulumi.get(self, "primary_ip_address")
 
@@ -280,7 +292,7 @@ class EcsNetworkInterfaceArgs:
     @_utilities.deprecated("""Field 'private_ip' has been deprecated from provider version 1.123.1. New field 'primary_ip_address' instead""")
     def private_ip(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Field `private_ip` has been deprecated from provider version 1.123.1. New field `primary_ip_address` instead
+        Field `private_ip` has been deprecated from provider version 1.123.1. New field `primary_ip_address` instead. This parameter conflicts with `primary_ip_address`.
         """
         return pulumi.get(self, "private_ip")
 
@@ -292,7 +304,7 @@ class EcsNetworkInterfaceArgs:
     @pulumi.getter(name="privateIpAddresses")
     def private_ip_addresses(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Specifies secondary private IP address N of the ENI. This IP address must be an available IP address within the CIDR block of the VSwitch to which the ENI belongs.
+        Specifies secondary private IP address N of the ENI. This IP address must be an available IP address within the CIDR block of the VSwitch to which the ENI belongs. This parameter conflicts with `private_ips`, `secondary_private_ip_address_count`, `private_ips_count`, `ipv4_prefixes`, `ipv4_prefix_count`.
         """
         return pulumi.get(self, "private_ip_addresses")
 
@@ -305,7 +317,7 @@ class EcsNetworkInterfaceArgs:
     @_utilities.deprecated("""Field 'private_ips' has been deprecated from provider version 1.123.1. New field 'private_ip_addresses' instead""")
     def private_ips(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Field `private_ips` has been deprecated from provider version 1.123.1. New field `private_ip_addresses` instead
+        Field `private_ips` has been deprecated from provider version 1.123.1. New field `private_ip_addresses` instead. This parameter conflicts with `private_ip_addresses`, `secondary_private_ip_address_count`, `private_ips_count`, `ipv4_prefixes`, `ipv4_prefix_count`.
         """
         return pulumi.get(self, "private_ips")
 
@@ -318,7 +330,7 @@ class EcsNetworkInterfaceArgs:
     @_utilities.deprecated("""Field 'private_ips_count' has been deprecated from provider version 1.123.1. New field 'secondary_private_ip_address_count' instead""")
     def private_ips_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Field `private_ips_count` has been deprecated from provider version 1.123.1. New field `secondary_private_ip_address_count` instead
+        Field `private_ips_count` has been deprecated from provider version 1.123.1. New field `secondary_private_ip_address_count` instead. This parameter conflicts with `secondary_private_ip_address_count`, `private_ip_addresses`, `private_ips`, `ipv4_prefixes`, `ipv4_prefix_count`.
         """
         return pulumi.get(self, "private_ips_count")
 
@@ -354,7 +366,7 @@ class EcsNetworkInterfaceArgs:
     @pulumi.getter(name="secondaryPrivateIpAddressCount")
     def secondary_private_ip_address_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of private IP addresses that can be automatically created by ECS.
+        The number of private IP addresses that can be automatically created by ECS. This parameter conflicts with `private_ips_count`, `private_ip_addresses`, `private_ips`, `ipv4_prefixes`, `ipv4_prefix_count`.
         """
         return pulumi.get(self, "secondary_private_ip_address_count")
 
@@ -366,7 +378,9 @@ class EcsNetworkInterfaceArgs:
     @pulumi.getter(name="securityGroupIds")
     def security_group_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The ID of security group N. The security groups and the ENI must belong to the same VPC. The valid values of N are based on the maximum number of security groups to which an ENI can be added. **NOTE:** Either `security_group_ids` or `security_groups` must be set with valid security group IDs.
+        The ID of security group N. The security groups and the ENI must belong to the same VPC. The valid values of N are based on the maximum number of security groups to which an ENI can be added. This parameter conflicts with `security_groups`.
+
+        > **NOTE:** Either `security_group_ids` or `security_groups` must be set with valid security group IDs.
         """
         return pulumi.get(self, "security_group_ids")
 
@@ -379,7 +393,9 @@ class EcsNetworkInterfaceArgs:
     @_utilities.deprecated("""Field 'security_groups' has been deprecated from provider version 1.123.1. New field 'security_group_ids' instead""")
     def security_groups(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Field `security_groups` has been deprecated from provider version 1.123.1. New field `security_group_ids` instead. **NOTE:** Either `security_group_ids` or `security_groups` must be set with valid security group IDs.
+        Field `security_groups` has been deprecated from provider version 1.123.1. New field `security_group_ids` instead. This parameter conflicts with `security_group_ids`.
+
+        > **NOTE:** Either `security_group_ids` or `security_groups` must be set with valid security group IDs.
         """
         return pulumi.get(self, "security_groups")
 
@@ -446,26 +462,34 @@ class _EcsNetworkInterfaceState:
         :param pulumi.Input[_builtins.bool] delete_on_release: Specifies whether to release the ENI when the associated instance is released. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.str] description: The description of the ENI. The description must be 2 to 256 characters in length and cannot start with http:// or https://.
         :param pulumi.Input[_builtins.str] instance_type: The type of the ENI. Default value: `Secondary`. Valid values: `Secondary`, `Trunk`.
-        :param pulumi.Input[_builtins.int] ipv4_prefix_count: The number of IPv4 prefixes that can be automatically created by ECS. Valid values: 1 to 10. **NOTE:** You cannot specify both the `ipv4_prefixes` and `ipv4_prefix_count` parameters.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ipv4_prefixes: A list of IPv4 prefixes to be assigned to the ENI. Support up to 10.
-        :param pulumi.Input[_builtins.int] ipv6_address_count: The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: 1 to 10. **NOTE:** You cannot specify both the `ipv6_addresses` and `ipv6_address_count` parameters.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ipv6_addresses: A list of IPv6 address to be assigned to the primary ENI. Support up to 10.
-        :param pulumi.Input[_builtins.str] mac: The MAC address of the ENI.
+        :param pulumi.Input[_builtins.int] ipv4_prefix_count: The number of IPv4 prefixes that can be automatically created by ECS. Valid values: `1` to `10`. This parameter conflicts with `ipv4_prefixes`, `private_ip_addresses`, `secondary_private_ip_address_count`, `private_ip_addresses`, `private_ips_count`.
+               
+               > **NOTE:** You cannot specify both the `ipv4_prefixes` and `ipv4_prefix_count` parameters.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ipv4_prefixes: A list of IPv4 prefixes to be assigned to the ENI. Support up to 10. This parameter conflicts with `ipv4_prefix_count`, `private_ip_addresses`, `secondary_private_ip_address_count`, `private_ip_addresses`, `private_ips_count`.
+        :param pulumi.Input[_builtins.int] ipv6_address_count: The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: `1` to `10`. It conflicts with `ipv6_addresses`.
+               
+               > **NOTE:** You cannot specify both the `ipv6_addresses` and `ipv6_address_count` parameters.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ipv6_addresses: A list of IPv6 address to be assigned to the primary ENI. Support up to 10. It conflicts with `ipv6_address_count`.
+        :param pulumi.Input[_builtins.str] mac: (String) The MAC address of the ENI.
         :param pulumi.Input[_builtins.str] name: Field `name` has been deprecated from provider version 1.123.1. New field `network_interface_name` instead
         :param pulumi.Input[_builtins.str] network_interface_name: The name of the ENI. The name must be 2 to 128 characters in length, and can contain letters, digits, colons (:), underscores (_), and hyphens (-). It must start with a letter and cannot start with http:// or https://.
         :param pulumi.Input[_builtins.str] network_interface_traffic_mode: The communication mode of the ENI. Default value: `Standard`. Valid values: `Standard`, `HighPerformance`.
-        :param pulumi.Input[_builtins.str] primary_ip_address: The primary private IP address of the ENI. The specified IP address must be available within the CIDR block of the VSwitch. If this parameter is not specified, an available IP address is assigned from the VSwitch CIDR block at random.
-        :param pulumi.Input[_builtins.str] private_ip: Field `private_ip` has been deprecated from provider version 1.123.1. New field `primary_ip_address` instead
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] private_ip_addresses: Specifies secondary private IP address N of the ENI. This IP address must be an available IP address within the CIDR block of the VSwitch to which the ENI belongs.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] private_ips: Field `private_ips` has been deprecated from provider version 1.123.1. New field `private_ip_addresses` instead
-        :param pulumi.Input[_builtins.int] private_ips_count: Field `private_ips_count` has been deprecated from provider version 1.123.1. New field `secondary_private_ip_address_count` instead
+        :param pulumi.Input[_builtins.str] primary_ip_address: The primary private IP address of the ENI. The specified IP address must be available within the CIDR block of the VSwitch. If this parameter is not specified, an available IP address is assigned from the VSwitch CIDR block at random. This parameter conflicts with `private_ip`.
+        :param pulumi.Input[_builtins.str] private_ip: Field `private_ip` has been deprecated from provider version 1.123.1. New field `primary_ip_address` instead. This parameter conflicts with `primary_ip_address`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] private_ip_addresses: Specifies secondary private IP address N of the ENI. This IP address must be an available IP address within the CIDR block of the VSwitch to which the ENI belongs. This parameter conflicts with `private_ips`, `secondary_private_ip_address_count`, `private_ips_count`, `ipv4_prefixes`, `ipv4_prefix_count`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] private_ips: Field `private_ips` has been deprecated from provider version 1.123.1. New field `private_ip_addresses` instead. This parameter conflicts with `private_ip_addresses`, `secondary_private_ip_address_count`, `private_ips_count`, `ipv4_prefixes`, `ipv4_prefix_count`.
+        :param pulumi.Input[_builtins.int] private_ips_count: Field `private_ips_count` has been deprecated from provider version 1.123.1. New field `secondary_private_ip_address_count` instead. This parameter conflicts with `secondary_private_ip_address_count`, `private_ip_addresses`, `private_ips`, `ipv4_prefixes`, `ipv4_prefix_count`.
         :param pulumi.Input[_builtins.int] queue_number: The queue number of the ENI.
         :param pulumi.Input[_builtins.str] resource_group_id: The resource group id.
-        :param pulumi.Input[_builtins.int] secondary_private_ip_address_count: The number of private IP addresses that can be automatically created by ECS.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_group_ids: The ID of security group N. The security groups and the ENI must belong to the same VPC. The valid values of N are based on the maximum number of security groups to which an ENI can be added. **NOTE:** Either `security_group_ids` or `security_groups` must be set with valid security group IDs.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_groups: Field `security_groups` has been deprecated from provider version 1.123.1. New field `security_group_ids` instead. **NOTE:** Either `security_group_ids` or `security_groups` must be set with valid security group IDs.
+        :param pulumi.Input[_builtins.int] secondary_private_ip_address_count: The number of private IP addresses that can be automatically created by ECS. This parameter conflicts with `private_ips_count`, `private_ip_addresses`, `private_ips`, `ipv4_prefixes`, `ipv4_prefix_count`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_group_ids: The ID of security group N. The security groups and the ENI must belong to the same VPC. The valid values of N are based on the maximum number of security groups to which an ENI can be added. This parameter conflicts with `security_groups`.
+               
+               > **NOTE:** Either `security_group_ids` or `security_groups` must be set with valid security group IDs.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_groups: Field `security_groups` has been deprecated from provider version 1.123.1. New field `security_group_ids` instead. This parameter conflicts with `security_group_ids`.
+               
+               > **NOTE:** Either `security_group_ids` or `security_groups` must be set with valid security group IDs.
         :param pulumi.Input[_builtins.bool] source_dest_check: Indicates whether the source and destination IP address check feature is enabled. To improve network security, enable this feature. Default value: `false`. Valid values: `true`, `false`.
-        :param pulumi.Input[_builtins.str] status: The status of the ENI.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the ENI.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of the VSwitch in the specified VPC. The private IP addresses assigned to the ENI must be available IP addresses within the CIDR block of the VSwitch.
         """
@@ -575,7 +599,9 @@ class _EcsNetworkInterfaceState:
     @pulumi.getter(name="ipv4PrefixCount")
     def ipv4_prefix_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of IPv4 prefixes that can be automatically created by ECS. Valid values: 1 to 10. **NOTE:** You cannot specify both the `ipv4_prefixes` and `ipv4_prefix_count` parameters.
+        The number of IPv4 prefixes that can be automatically created by ECS. Valid values: `1` to `10`. This parameter conflicts with `ipv4_prefixes`, `private_ip_addresses`, `secondary_private_ip_address_count`, `private_ip_addresses`, `private_ips_count`.
+
+        > **NOTE:** You cannot specify both the `ipv4_prefixes` and `ipv4_prefix_count` parameters.
         """
         return pulumi.get(self, "ipv4_prefix_count")
 
@@ -587,7 +613,7 @@ class _EcsNetworkInterfaceState:
     @pulumi.getter(name="ipv4Prefixes")
     def ipv4_prefixes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        A list of IPv4 prefixes to be assigned to the ENI. Support up to 10.
+        A list of IPv4 prefixes to be assigned to the ENI. Support up to 10. This parameter conflicts with `ipv4_prefix_count`, `private_ip_addresses`, `secondary_private_ip_address_count`, `private_ip_addresses`, `private_ips_count`.
         """
         return pulumi.get(self, "ipv4_prefixes")
 
@@ -599,7 +625,9 @@ class _EcsNetworkInterfaceState:
     @pulumi.getter(name="ipv6AddressCount")
     def ipv6_address_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: 1 to 10. **NOTE:** You cannot specify both the `ipv6_addresses` and `ipv6_address_count` parameters.
+        The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: `1` to `10`. It conflicts with `ipv6_addresses`.
+
+        > **NOTE:** You cannot specify both the `ipv6_addresses` and `ipv6_address_count` parameters.
         """
         return pulumi.get(self, "ipv6_address_count")
 
@@ -611,7 +639,7 @@ class _EcsNetworkInterfaceState:
     @pulumi.getter(name="ipv6Addresses")
     def ipv6_addresses(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        A list of IPv6 address to be assigned to the primary ENI. Support up to 10.
+        A list of IPv6 address to be assigned to the primary ENI. Support up to 10. It conflicts with `ipv6_address_count`.
         """
         return pulumi.get(self, "ipv6_addresses")
 
@@ -623,7 +651,7 @@ class _EcsNetworkInterfaceState:
     @pulumi.getter
     def mac(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The MAC address of the ENI.
+        (String) The MAC address of the ENI.
         """
         return pulumi.get(self, "mac")
 
@@ -672,7 +700,7 @@ class _EcsNetworkInterfaceState:
     @pulumi.getter(name="primaryIpAddress")
     def primary_ip_address(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The primary private IP address of the ENI. The specified IP address must be available within the CIDR block of the VSwitch. If this parameter is not specified, an available IP address is assigned from the VSwitch CIDR block at random.
+        The primary private IP address of the ENI. The specified IP address must be available within the CIDR block of the VSwitch. If this parameter is not specified, an available IP address is assigned from the VSwitch CIDR block at random. This parameter conflicts with `private_ip`.
         """
         return pulumi.get(self, "primary_ip_address")
 
@@ -685,7 +713,7 @@ class _EcsNetworkInterfaceState:
     @_utilities.deprecated("""Field 'private_ip' has been deprecated from provider version 1.123.1. New field 'primary_ip_address' instead""")
     def private_ip(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Field `private_ip` has been deprecated from provider version 1.123.1. New field `primary_ip_address` instead
+        Field `private_ip` has been deprecated from provider version 1.123.1. New field `primary_ip_address` instead. This parameter conflicts with `primary_ip_address`.
         """
         return pulumi.get(self, "private_ip")
 
@@ -697,7 +725,7 @@ class _EcsNetworkInterfaceState:
     @pulumi.getter(name="privateIpAddresses")
     def private_ip_addresses(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Specifies secondary private IP address N of the ENI. This IP address must be an available IP address within the CIDR block of the VSwitch to which the ENI belongs.
+        Specifies secondary private IP address N of the ENI. This IP address must be an available IP address within the CIDR block of the VSwitch to which the ENI belongs. This parameter conflicts with `private_ips`, `secondary_private_ip_address_count`, `private_ips_count`, `ipv4_prefixes`, `ipv4_prefix_count`.
         """
         return pulumi.get(self, "private_ip_addresses")
 
@@ -710,7 +738,7 @@ class _EcsNetworkInterfaceState:
     @_utilities.deprecated("""Field 'private_ips' has been deprecated from provider version 1.123.1. New field 'private_ip_addresses' instead""")
     def private_ips(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Field `private_ips` has been deprecated from provider version 1.123.1. New field `private_ip_addresses` instead
+        Field `private_ips` has been deprecated from provider version 1.123.1. New field `private_ip_addresses` instead. This parameter conflicts with `private_ip_addresses`, `secondary_private_ip_address_count`, `private_ips_count`, `ipv4_prefixes`, `ipv4_prefix_count`.
         """
         return pulumi.get(self, "private_ips")
 
@@ -723,7 +751,7 @@ class _EcsNetworkInterfaceState:
     @_utilities.deprecated("""Field 'private_ips_count' has been deprecated from provider version 1.123.1. New field 'secondary_private_ip_address_count' instead""")
     def private_ips_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Field `private_ips_count` has been deprecated from provider version 1.123.1. New field `secondary_private_ip_address_count` instead
+        Field `private_ips_count` has been deprecated from provider version 1.123.1. New field `secondary_private_ip_address_count` instead. This parameter conflicts with `secondary_private_ip_address_count`, `private_ip_addresses`, `private_ips`, `ipv4_prefixes`, `ipv4_prefix_count`.
         """
         return pulumi.get(self, "private_ips_count")
 
@@ -759,7 +787,7 @@ class _EcsNetworkInterfaceState:
     @pulumi.getter(name="secondaryPrivateIpAddressCount")
     def secondary_private_ip_address_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of private IP addresses that can be automatically created by ECS.
+        The number of private IP addresses that can be automatically created by ECS. This parameter conflicts with `private_ips_count`, `private_ip_addresses`, `private_ips`, `ipv4_prefixes`, `ipv4_prefix_count`.
         """
         return pulumi.get(self, "secondary_private_ip_address_count")
 
@@ -771,7 +799,9 @@ class _EcsNetworkInterfaceState:
     @pulumi.getter(name="securityGroupIds")
     def security_group_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The ID of security group N. The security groups and the ENI must belong to the same VPC. The valid values of N are based on the maximum number of security groups to which an ENI can be added. **NOTE:** Either `security_group_ids` or `security_groups` must be set with valid security group IDs.
+        The ID of security group N. The security groups and the ENI must belong to the same VPC. The valid values of N are based on the maximum number of security groups to which an ENI can be added. This parameter conflicts with `security_groups`.
+
+        > **NOTE:** Either `security_group_ids` or `security_groups` must be set with valid security group IDs.
         """
         return pulumi.get(self, "security_group_ids")
 
@@ -784,7 +814,9 @@ class _EcsNetworkInterfaceState:
     @_utilities.deprecated("""Field 'security_groups' has been deprecated from provider version 1.123.1. New field 'security_group_ids' instead""")
     def security_groups(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Field `security_groups` has been deprecated from provider version 1.123.1. New field `security_group_ids` instead. **NOTE:** Either `security_group_ids` or `security_groups` must be set with valid security group IDs.
+        Field `security_groups` has been deprecated from provider version 1.123.1. New field `security_group_ids` instead. This parameter conflicts with `security_group_ids`.
+
+        > **NOTE:** Either `security_group_ids` or `security_groups` must be set with valid security group IDs.
         """
         return pulumi.get(self, "security_groups")
 
@@ -808,7 +840,7 @@ class _EcsNetworkInterfaceState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the ENI.
+        (String) The status of the ENI.
         """
         return pulumi.get(self, "status")
 
@@ -878,7 +910,7 @@ class EcsNetworkInterface(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.123.1.
 
-        > **NOTE** Only one of `private_ip_addresses` or `secondary_private_ip_address_count` can be specified when assign private IPs.
+        > **NOTE:** Only one of `private_ip_addresses` or `secondary_private_ip_address_count` can be specified when assign private IPs.
 
         ## Example Usage
 
@@ -934,23 +966,31 @@ class EcsNetworkInterface(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] delete_on_release: Specifies whether to release the ENI when the associated instance is released. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.str] description: The description of the ENI. The description must be 2 to 256 characters in length and cannot start with http:// or https://.
         :param pulumi.Input[_builtins.str] instance_type: The type of the ENI. Default value: `Secondary`. Valid values: `Secondary`, `Trunk`.
-        :param pulumi.Input[_builtins.int] ipv4_prefix_count: The number of IPv4 prefixes that can be automatically created by ECS. Valid values: 1 to 10. **NOTE:** You cannot specify both the `ipv4_prefixes` and `ipv4_prefix_count` parameters.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ipv4_prefixes: A list of IPv4 prefixes to be assigned to the ENI. Support up to 10.
-        :param pulumi.Input[_builtins.int] ipv6_address_count: The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: 1 to 10. **NOTE:** You cannot specify both the `ipv6_addresses` and `ipv6_address_count` parameters.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ipv6_addresses: A list of IPv6 address to be assigned to the primary ENI. Support up to 10.
+        :param pulumi.Input[_builtins.int] ipv4_prefix_count: The number of IPv4 prefixes that can be automatically created by ECS. Valid values: `1` to `10`. This parameter conflicts with `ipv4_prefixes`, `private_ip_addresses`, `secondary_private_ip_address_count`, `private_ip_addresses`, `private_ips_count`.
+               
+               > **NOTE:** You cannot specify both the `ipv4_prefixes` and `ipv4_prefix_count` parameters.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ipv4_prefixes: A list of IPv4 prefixes to be assigned to the ENI. Support up to 10. This parameter conflicts with `ipv4_prefix_count`, `private_ip_addresses`, `secondary_private_ip_address_count`, `private_ip_addresses`, `private_ips_count`.
+        :param pulumi.Input[_builtins.int] ipv6_address_count: The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: `1` to `10`. It conflicts with `ipv6_addresses`.
+               
+               > **NOTE:** You cannot specify both the `ipv6_addresses` and `ipv6_address_count` parameters.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ipv6_addresses: A list of IPv6 address to be assigned to the primary ENI. Support up to 10. It conflicts with `ipv6_address_count`.
         :param pulumi.Input[_builtins.str] name: Field `name` has been deprecated from provider version 1.123.1. New field `network_interface_name` instead
         :param pulumi.Input[_builtins.str] network_interface_name: The name of the ENI. The name must be 2 to 128 characters in length, and can contain letters, digits, colons (:), underscores (_), and hyphens (-). It must start with a letter and cannot start with http:// or https://.
         :param pulumi.Input[_builtins.str] network_interface_traffic_mode: The communication mode of the ENI. Default value: `Standard`. Valid values: `Standard`, `HighPerformance`.
-        :param pulumi.Input[_builtins.str] primary_ip_address: The primary private IP address of the ENI. The specified IP address must be available within the CIDR block of the VSwitch. If this parameter is not specified, an available IP address is assigned from the VSwitch CIDR block at random.
-        :param pulumi.Input[_builtins.str] private_ip: Field `private_ip` has been deprecated from provider version 1.123.1. New field `primary_ip_address` instead
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] private_ip_addresses: Specifies secondary private IP address N of the ENI. This IP address must be an available IP address within the CIDR block of the VSwitch to which the ENI belongs.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] private_ips: Field `private_ips` has been deprecated from provider version 1.123.1. New field `private_ip_addresses` instead
-        :param pulumi.Input[_builtins.int] private_ips_count: Field `private_ips_count` has been deprecated from provider version 1.123.1. New field `secondary_private_ip_address_count` instead
+        :param pulumi.Input[_builtins.str] primary_ip_address: The primary private IP address of the ENI. The specified IP address must be available within the CIDR block of the VSwitch. If this parameter is not specified, an available IP address is assigned from the VSwitch CIDR block at random. This parameter conflicts with `private_ip`.
+        :param pulumi.Input[_builtins.str] private_ip: Field `private_ip` has been deprecated from provider version 1.123.1. New field `primary_ip_address` instead. This parameter conflicts with `primary_ip_address`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] private_ip_addresses: Specifies secondary private IP address N of the ENI. This IP address must be an available IP address within the CIDR block of the VSwitch to which the ENI belongs. This parameter conflicts with `private_ips`, `secondary_private_ip_address_count`, `private_ips_count`, `ipv4_prefixes`, `ipv4_prefix_count`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] private_ips: Field `private_ips` has been deprecated from provider version 1.123.1. New field `private_ip_addresses` instead. This parameter conflicts with `private_ip_addresses`, `secondary_private_ip_address_count`, `private_ips_count`, `ipv4_prefixes`, `ipv4_prefix_count`.
+        :param pulumi.Input[_builtins.int] private_ips_count: Field `private_ips_count` has been deprecated from provider version 1.123.1. New field `secondary_private_ip_address_count` instead. This parameter conflicts with `secondary_private_ip_address_count`, `private_ip_addresses`, `private_ips`, `ipv4_prefixes`, `ipv4_prefix_count`.
         :param pulumi.Input[_builtins.int] queue_number: The queue number of the ENI.
         :param pulumi.Input[_builtins.str] resource_group_id: The resource group id.
-        :param pulumi.Input[_builtins.int] secondary_private_ip_address_count: The number of private IP addresses that can be automatically created by ECS.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_group_ids: The ID of security group N. The security groups and the ENI must belong to the same VPC. The valid values of N are based on the maximum number of security groups to which an ENI can be added. **NOTE:** Either `security_group_ids` or `security_groups` must be set with valid security group IDs.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_groups: Field `security_groups` has been deprecated from provider version 1.123.1. New field `security_group_ids` instead. **NOTE:** Either `security_group_ids` or `security_groups` must be set with valid security group IDs.
+        :param pulumi.Input[_builtins.int] secondary_private_ip_address_count: The number of private IP addresses that can be automatically created by ECS. This parameter conflicts with `private_ips_count`, `private_ip_addresses`, `private_ips`, `ipv4_prefixes`, `ipv4_prefix_count`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_group_ids: The ID of security group N. The security groups and the ENI must belong to the same VPC. The valid values of N are based on the maximum number of security groups to which an ENI can be added. This parameter conflicts with `security_groups`.
+               
+               > **NOTE:** Either `security_group_ids` or `security_groups` must be set with valid security group IDs.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_groups: Field `security_groups` has been deprecated from provider version 1.123.1. New field `security_group_ids` instead. This parameter conflicts with `security_group_ids`.
+               
+               > **NOTE:** Either `security_group_ids` or `security_groups` must be set with valid security group IDs.
         :param pulumi.Input[_builtins.bool] source_dest_check: Indicates whether the source and destination IP address check feature is enabled. To improve network security, enable this feature. Default value: `false`. Valid values: `true`, `false`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of the VSwitch in the specified VPC. The private IP addresses assigned to the ENI must be available IP addresses within the CIDR block of the VSwitch.
@@ -968,7 +1008,7 @@ class EcsNetworkInterface(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.123.1.
 
-        > **NOTE** Only one of `private_ip_addresses` or `secondary_private_ip_address_count` can be specified when assign private IPs.
+        > **NOTE:** Only one of `private_ip_addresses` or `secondary_private_ip_address_count` can be specified when assign private IPs.
 
         ## Example Usage
 
@@ -1138,26 +1178,34 @@ class EcsNetworkInterface(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] delete_on_release: Specifies whether to release the ENI when the associated instance is released. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.str] description: The description of the ENI. The description must be 2 to 256 characters in length and cannot start with http:// or https://.
         :param pulumi.Input[_builtins.str] instance_type: The type of the ENI. Default value: `Secondary`. Valid values: `Secondary`, `Trunk`.
-        :param pulumi.Input[_builtins.int] ipv4_prefix_count: The number of IPv4 prefixes that can be automatically created by ECS. Valid values: 1 to 10. **NOTE:** You cannot specify both the `ipv4_prefixes` and `ipv4_prefix_count` parameters.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ipv4_prefixes: A list of IPv4 prefixes to be assigned to the ENI. Support up to 10.
-        :param pulumi.Input[_builtins.int] ipv6_address_count: The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: 1 to 10. **NOTE:** You cannot specify both the `ipv6_addresses` and `ipv6_address_count` parameters.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ipv6_addresses: A list of IPv6 address to be assigned to the primary ENI. Support up to 10.
-        :param pulumi.Input[_builtins.str] mac: The MAC address of the ENI.
+        :param pulumi.Input[_builtins.int] ipv4_prefix_count: The number of IPv4 prefixes that can be automatically created by ECS. Valid values: `1` to `10`. This parameter conflicts with `ipv4_prefixes`, `private_ip_addresses`, `secondary_private_ip_address_count`, `private_ip_addresses`, `private_ips_count`.
+               
+               > **NOTE:** You cannot specify both the `ipv4_prefixes` and `ipv4_prefix_count` parameters.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ipv4_prefixes: A list of IPv4 prefixes to be assigned to the ENI. Support up to 10. This parameter conflicts with `ipv4_prefix_count`, `private_ip_addresses`, `secondary_private_ip_address_count`, `private_ip_addresses`, `private_ips_count`.
+        :param pulumi.Input[_builtins.int] ipv6_address_count: The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: `1` to `10`. It conflicts with `ipv6_addresses`.
+               
+               > **NOTE:** You cannot specify both the `ipv6_addresses` and `ipv6_address_count` parameters.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ipv6_addresses: A list of IPv6 address to be assigned to the primary ENI. Support up to 10. It conflicts with `ipv6_address_count`.
+        :param pulumi.Input[_builtins.str] mac: (String) The MAC address of the ENI.
         :param pulumi.Input[_builtins.str] name: Field `name` has been deprecated from provider version 1.123.1. New field `network_interface_name` instead
         :param pulumi.Input[_builtins.str] network_interface_name: The name of the ENI. The name must be 2 to 128 characters in length, and can contain letters, digits, colons (:), underscores (_), and hyphens (-). It must start with a letter and cannot start with http:// or https://.
         :param pulumi.Input[_builtins.str] network_interface_traffic_mode: The communication mode of the ENI. Default value: `Standard`. Valid values: `Standard`, `HighPerformance`.
-        :param pulumi.Input[_builtins.str] primary_ip_address: The primary private IP address of the ENI. The specified IP address must be available within the CIDR block of the VSwitch. If this parameter is not specified, an available IP address is assigned from the VSwitch CIDR block at random.
-        :param pulumi.Input[_builtins.str] private_ip: Field `private_ip` has been deprecated from provider version 1.123.1. New field `primary_ip_address` instead
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] private_ip_addresses: Specifies secondary private IP address N of the ENI. This IP address must be an available IP address within the CIDR block of the VSwitch to which the ENI belongs.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] private_ips: Field `private_ips` has been deprecated from provider version 1.123.1. New field `private_ip_addresses` instead
-        :param pulumi.Input[_builtins.int] private_ips_count: Field `private_ips_count` has been deprecated from provider version 1.123.1. New field `secondary_private_ip_address_count` instead
+        :param pulumi.Input[_builtins.str] primary_ip_address: The primary private IP address of the ENI. The specified IP address must be available within the CIDR block of the VSwitch. If this parameter is not specified, an available IP address is assigned from the VSwitch CIDR block at random. This parameter conflicts with `private_ip`.
+        :param pulumi.Input[_builtins.str] private_ip: Field `private_ip` has been deprecated from provider version 1.123.1. New field `primary_ip_address` instead. This parameter conflicts with `primary_ip_address`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] private_ip_addresses: Specifies secondary private IP address N of the ENI. This IP address must be an available IP address within the CIDR block of the VSwitch to which the ENI belongs. This parameter conflicts with `private_ips`, `secondary_private_ip_address_count`, `private_ips_count`, `ipv4_prefixes`, `ipv4_prefix_count`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] private_ips: Field `private_ips` has been deprecated from provider version 1.123.1. New field `private_ip_addresses` instead. This parameter conflicts with `private_ip_addresses`, `secondary_private_ip_address_count`, `private_ips_count`, `ipv4_prefixes`, `ipv4_prefix_count`.
+        :param pulumi.Input[_builtins.int] private_ips_count: Field `private_ips_count` has been deprecated from provider version 1.123.1. New field `secondary_private_ip_address_count` instead. This parameter conflicts with `secondary_private_ip_address_count`, `private_ip_addresses`, `private_ips`, `ipv4_prefixes`, `ipv4_prefix_count`.
         :param pulumi.Input[_builtins.int] queue_number: The queue number of the ENI.
         :param pulumi.Input[_builtins.str] resource_group_id: The resource group id.
-        :param pulumi.Input[_builtins.int] secondary_private_ip_address_count: The number of private IP addresses that can be automatically created by ECS.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_group_ids: The ID of security group N. The security groups and the ENI must belong to the same VPC. The valid values of N are based on the maximum number of security groups to which an ENI can be added. **NOTE:** Either `security_group_ids` or `security_groups` must be set with valid security group IDs.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_groups: Field `security_groups` has been deprecated from provider version 1.123.1. New field `security_group_ids` instead. **NOTE:** Either `security_group_ids` or `security_groups` must be set with valid security group IDs.
+        :param pulumi.Input[_builtins.int] secondary_private_ip_address_count: The number of private IP addresses that can be automatically created by ECS. This parameter conflicts with `private_ips_count`, `private_ip_addresses`, `private_ips`, `ipv4_prefixes`, `ipv4_prefix_count`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_group_ids: The ID of security group N. The security groups and the ENI must belong to the same VPC. The valid values of N are based on the maximum number of security groups to which an ENI can be added. This parameter conflicts with `security_groups`.
+               
+               > **NOTE:** Either `security_group_ids` or `security_groups` must be set with valid security group IDs.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_groups: Field `security_groups` has been deprecated from provider version 1.123.1. New field `security_group_ids` instead. This parameter conflicts with `security_group_ids`.
+               
+               > **NOTE:** Either `security_group_ids` or `security_groups` must be set with valid security group IDs.
         :param pulumi.Input[_builtins.bool] source_dest_check: Indicates whether the source and destination IP address check feature is enabled. To improve network security, enable this feature. Default value: `false`. Valid values: `true`, `false`.
-        :param pulumi.Input[_builtins.str] status: The status of the ENI.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the ENI.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of the VSwitch in the specified VPC. The private IP addresses assigned to the ENI must be available IP addresses within the CIDR block of the VSwitch.
         """
@@ -1276,7 +1324,9 @@ class EcsNetworkInterface(pulumi.CustomResource):
     @pulumi.getter(name="ipv4PrefixCount")
     def ipv4_prefix_count(self) -> pulumi.Output[_builtins.int]:
         """
-        The number of IPv4 prefixes that can be automatically created by ECS. Valid values: 1 to 10. **NOTE:** You cannot specify both the `ipv4_prefixes` and `ipv4_prefix_count` parameters.
+        The number of IPv4 prefixes that can be automatically created by ECS. Valid values: `1` to `10`. This parameter conflicts with `ipv4_prefixes`, `private_ip_addresses`, `secondary_private_ip_address_count`, `private_ip_addresses`, `private_ips_count`.
+
+        > **NOTE:** You cannot specify both the `ipv4_prefixes` and `ipv4_prefix_count` parameters.
         """
         return pulumi.get(self, "ipv4_prefix_count")
 
@@ -1284,7 +1334,7 @@ class EcsNetworkInterface(pulumi.CustomResource):
     @pulumi.getter(name="ipv4Prefixes")
     def ipv4_prefixes(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        A list of IPv4 prefixes to be assigned to the ENI. Support up to 10.
+        A list of IPv4 prefixes to be assigned to the ENI. Support up to 10. This parameter conflicts with `ipv4_prefix_count`, `private_ip_addresses`, `secondary_private_ip_address_count`, `private_ip_addresses`, `private_ips_count`.
         """
         return pulumi.get(self, "ipv4_prefixes")
 
@@ -1292,7 +1342,9 @@ class EcsNetworkInterface(pulumi.CustomResource):
     @pulumi.getter(name="ipv6AddressCount")
     def ipv6_address_count(self) -> pulumi.Output[_builtins.int]:
         """
-        The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: 1 to 10. **NOTE:** You cannot specify both the `ipv6_addresses` and `ipv6_address_count` parameters.
+        The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: `1` to `10`. It conflicts with `ipv6_addresses`.
+
+        > **NOTE:** You cannot specify both the `ipv6_addresses` and `ipv6_address_count` parameters.
         """
         return pulumi.get(self, "ipv6_address_count")
 
@@ -1300,7 +1352,7 @@ class EcsNetworkInterface(pulumi.CustomResource):
     @pulumi.getter(name="ipv6Addresses")
     def ipv6_addresses(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        A list of IPv6 address to be assigned to the primary ENI. Support up to 10.
+        A list of IPv6 address to be assigned to the primary ENI. Support up to 10. It conflicts with `ipv6_address_count`.
         """
         return pulumi.get(self, "ipv6_addresses")
 
@@ -1308,7 +1360,7 @@ class EcsNetworkInterface(pulumi.CustomResource):
     @pulumi.getter
     def mac(self) -> pulumi.Output[_builtins.str]:
         """
-        The MAC address of the ENI.
+        (String) The MAC address of the ENI.
         """
         return pulumi.get(self, "mac")
 
@@ -1341,7 +1393,7 @@ class EcsNetworkInterface(pulumi.CustomResource):
     @pulumi.getter(name="primaryIpAddress")
     def primary_ip_address(self) -> pulumi.Output[_builtins.str]:
         """
-        The primary private IP address of the ENI. The specified IP address must be available within the CIDR block of the VSwitch. If this parameter is not specified, an available IP address is assigned from the VSwitch CIDR block at random.
+        The primary private IP address of the ENI. The specified IP address must be available within the CIDR block of the VSwitch. If this parameter is not specified, an available IP address is assigned from the VSwitch CIDR block at random. This parameter conflicts with `private_ip`.
         """
         return pulumi.get(self, "primary_ip_address")
 
@@ -1350,7 +1402,7 @@ class EcsNetworkInterface(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'private_ip' has been deprecated from provider version 1.123.1. New field 'primary_ip_address' instead""")
     def private_ip(self) -> pulumi.Output[_builtins.str]:
         """
-        Field `private_ip` has been deprecated from provider version 1.123.1. New field `primary_ip_address` instead
+        Field `private_ip` has been deprecated from provider version 1.123.1. New field `primary_ip_address` instead. This parameter conflicts with `primary_ip_address`.
         """
         return pulumi.get(self, "private_ip")
 
@@ -1358,7 +1410,7 @@ class EcsNetworkInterface(pulumi.CustomResource):
     @pulumi.getter(name="privateIpAddresses")
     def private_ip_addresses(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        Specifies secondary private IP address N of the ENI. This IP address must be an available IP address within the CIDR block of the VSwitch to which the ENI belongs.
+        Specifies secondary private IP address N of the ENI. This IP address must be an available IP address within the CIDR block of the VSwitch to which the ENI belongs. This parameter conflicts with `private_ips`, `secondary_private_ip_address_count`, `private_ips_count`, `ipv4_prefixes`, `ipv4_prefix_count`.
         """
         return pulumi.get(self, "private_ip_addresses")
 
@@ -1367,7 +1419,7 @@ class EcsNetworkInterface(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'private_ips' has been deprecated from provider version 1.123.1. New field 'private_ip_addresses' instead""")
     def private_ips(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        Field `private_ips` has been deprecated from provider version 1.123.1. New field `private_ip_addresses` instead
+        Field `private_ips` has been deprecated from provider version 1.123.1. New field `private_ip_addresses` instead. This parameter conflicts with `private_ip_addresses`, `secondary_private_ip_address_count`, `private_ips_count`, `ipv4_prefixes`, `ipv4_prefix_count`.
         """
         return pulumi.get(self, "private_ips")
 
@@ -1376,7 +1428,7 @@ class EcsNetworkInterface(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'private_ips_count' has been deprecated from provider version 1.123.1. New field 'secondary_private_ip_address_count' instead""")
     def private_ips_count(self) -> pulumi.Output[_builtins.int]:
         """
-        Field `private_ips_count` has been deprecated from provider version 1.123.1. New field `secondary_private_ip_address_count` instead
+        Field `private_ips_count` has been deprecated from provider version 1.123.1. New field `secondary_private_ip_address_count` instead. This parameter conflicts with `secondary_private_ip_address_count`, `private_ip_addresses`, `private_ips`, `ipv4_prefixes`, `ipv4_prefix_count`.
         """
         return pulumi.get(self, "private_ips_count")
 
@@ -1400,7 +1452,7 @@ class EcsNetworkInterface(pulumi.CustomResource):
     @pulumi.getter(name="secondaryPrivateIpAddressCount")
     def secondary_private_ip_address_count(self) -> pulumi.Output[_builtins.int]:
         """
-        The number of private IP addresses that can be automatically created by ECS.
+        The number of private IP addresses that can be automatically created by ECS. This parameter conflicts with `private_ips_count`, `private_ip_addresses`, `private_ips`, `ipv4_prefixes`, `ipv4_prefix_count`.
         """
         return pulumi.get(self, "secondary_private_ip_address_count")
 
@@ -1408,7 +1460,9 @@ class EcsNetworkInterface(pulumi.CustomResource):
     @pulumi.getter(name="securityGroupIds")
     def security_group_ids(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        The ID of security group N. The security groups and the ENI must belong to the same VPC. The valid values of N are based on the maximum number of security groups to which an ENI can be added. **NOTE:** Either `security_group_ids` or `security_groups` must be set with valid security group IDs.
+        The ID of security group N. The security groups and the ENI must belong to the same VPC. The valid values of N are based on the maximum number of security groups to which an ENI can be added. This parameter conflicts with `security_groups`.
+
+        > **NOTE:** Either `security_group_ids` or `security_groups` must be set with valid security group IDs.
         """
         return pulumi.get(self, "security_group_ids")
 
@@ -1417,7 +1471,9 @@ class EcsNetworkInterface(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'security_groups' has been deprecated from provider version 1.123.1. New field 'security_group_ids' instead""")
     def security_groups(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        Field `security_groups` has been deprecated from provider version 1.123.1. New field `security_group_ids` instead. **NOTE:** Either `security_group_ids` or `security_groups` must be set with valid security group IDs.
+        Field `security_groups` has been deprecated from provider version 1.123.1. New field `security_group_ids` instead. This parameter conflicts with `security_group_ids`.
+
+        > **NOTE:** Either `security_group_ids` or `security_groups` must be set with valid security group IDs.
         """
         return pulumi.get(self, "security_groups")
 
@@ -1433,7 +1489,7 @@ class EcsNetworkInterface(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the ENI.
+        (String) The status of the ENI.
         """
         return pulumi.get(self, "status")
 

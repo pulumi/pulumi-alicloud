@@ -154,7 +154,7 @@ namespace Pulumi.AliCloud.Cfg
         public string? OutputFile { get; set; }
 
         /// <summary>
-        /// The status of the resource. Valid values `ACTIVE`, `CREATING`.
+        /// The status of the resource. Valid values `ACTIVE`, `CREATING`, `INACTIVE`.
         /// </summary>
         [Input("status")]
         public string? Status { get; set; }
@@ -198,7 +198,7 @@ namespace Pulumi.AliCloud.Cfg
         public Input<string>? OutputFile { get; set; }
 
         /// <summary>
-        /// The status of the resource. Valid values `ACTIVE`, `CREATING`.
+        /// The status of the resource. Valid values `ACTIVE`, `CREATING`, `INACTIVE`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -221,16 +221,16 @@ namespace Pulumi.AliCloud.Cfg
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Compliance Pack names.
+        /// (List) A list of Compliance Pack names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of Config Compliance Packs. Each element contains the following attributes:
+        /// A list of Config Compliance Packs.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetCompliancePacksPackResult> Packs;
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         public readonly string? Status;
 

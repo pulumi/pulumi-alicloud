@@ -11,27 +11,27 @@ import java.util.Objects;
 @CustomType
 public final class GetIpv6EgressRulesRule {
     /**
-     * @return The description of the egress-only rule.
+     * @return (String) The description of the egress-only rule.
      * 
      */
     private String description;
     /**
-     * @return The ID of the Ipv6 Egress Rule. The value formats as `&lt;ipv6_gateway_id&gt;:&lt;ipv6_egress_rule_id&gt;`.
+     * @return (String) The ID of the Ipv6 Egress Rule. The value formats as `&lt;ipv6_gateway_id&gt;:&lt;ipv6_egress_rule_id&gt;`.
      * 
      */
     private String id;
     /**
-     * @return The ID of the instance to which the egress-only rule is applied.
+     * @return The ID of the instance that is associated with the IPv6 address to which the egress-only rule is applied.
      * 
      */
     private String instanceId;
     /**
-     * @return The type of the instance to which the egress-only rule is applied.
+     * @return (String) The type of the instance to which the egress-only rule is applied.
      * 
      */
     private String instanceType;
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     private String ipv6EgressRuleId;
@@ -46,42 +46,42 @@ public final class GetIpv6EgressRulesRule {
      */
     private String ipv6GatewayId;
     /**
-     * @return The status of the resource. Valid values: `Available`, `Pending` and `Deleting`.
+     * @return The status of the resource. Valid values: `Available`, `Deleting`, `Pending`.
      * 
      */
     private String status;
 
     private GetIpv6EgressRulesRule() {}
     /**
-     * @return The description of the egress-only rule.
+     * @return (String) The description of the egress-only rule.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of the Ipv6 Egress Rule. The value formats as `&lt;ipv6_gateway_id&gt;:&lt;ipv6_egress_rule_id&gt;`.
+     * @return (String) The ID of the Ipv6 Egress Rule. The value formats as `&lt;ipv6_gateway_id&gt;:&lt;ipv6_egress_rule_id&gt;`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ID of the instance to which the egress-only rule is applied.
+     * @return The ID of the instance that is associated with the IPv6 address to which the egress-only rule is applied.
      * 
      */
     public String instanceId() {
         return this.instanceId;
     }
     /**
-     * @return The type of the instance to which the egress-only rule is applied.
+     * @return (String) The type of the instance to which the egress-only rule is applied.
      * 
      */
     public String instanceType() {
         return this.instanceType;
     }
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public String ipv6EgressRuleId() {
@@ -102,7 +102,7 @@ public final class GetIpv6EgressRulesRule {
         return this.ipv6GatewayId;
     }
     /**
-     * @return The status of the resource. Valid values: `Available`, `Pending` and `Deleting`.
+     * @return The status of the resource. Valid values: `Available`, `Deleting`, `Pending`.
      * 
      */
     public String status() {

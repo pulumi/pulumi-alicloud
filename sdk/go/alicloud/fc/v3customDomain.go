@@ -314,9 +314,9 @@ import (
 type V3CustomDomain struct {
 	pulumi.CustomResourceState
 
-	// The ID of your Alibaba Cloud account (primary account).
+	// (String) The ID of your Alibaba Cloud account (primary account).
 	AccountId pulumi.StringOutput `pulumi:"accountId"`
-	// API version of Function Compute.
+	// (String) API version of Function Compute.
 	ApiVersion pulumi.StringOutput `pulumi:"apiVersion"`
 	// Permission authentication configuration See `authConfig` below.
 	AuthConfig V3CustomDomainAuthConfigPtrOutput `pulumi:"authConfig"`
@@ -326,17 +326,17 @@ type V3CustomDomain struct {
 	CertificateId pulumi.StringOutput `pulumi:"certificateId"`
 	// Cross-Origin Resource Sharing (CORS) configuration, used to control which origins can access resources under the custom domain. See `corsConfig` below.
 	CorsConfig V3CustomDomainCorsConfigPtrOutput `pulumi:"corsConfig"`
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The name of the resource
 	CustomDomainName pulumi.StringOutput `pulumi:"customDomainName"`
-	// The last time the custom domain name was Updated.
+	// (String) The last time the custom domain name was Updated.
 	LastModifiedTime pulumi.StringOutput `pulumi:"lastModifiedTime"`
-	// The protocol type supported by the domain name. HTTP: only HTTP protocol is supported. HTTPS: only HTTPS is supported. HTTP,HTTPS: Supports HTTP and HTTPS protocols.
+	// The protocol type supported by the domain name. HTTP: only HTTP protocol is supported. HTTPS: only HTTPS is supported. HTTP,HTTPS: Supports HTTP and HTTPS protocols. Valid values: `HTTP`, `HTTPS`, `HTTP,HTTPS`.
 	Protocol pulumi.StringPtrOutput `pulumi:"protocol"`
 	// Route matching rule configuration See `routeConfig` below.
 	RouteConfig V3CustomDomainRouteConfigPtrOutput `pulumi:"routeConfig"`
-	// Number of subdomains.
+	// (String) Number of subdomains.
 	SubdomainCount pulumi.StringOutput `pulumi:"subdomainCount"`
 	// TLS configuration information See `tlsConfig` below.
 	TlsConfig V3CustomDomainTlsConfigOutput `pulumi:"tlsConfig"`
@@ -374,9 +374,9 @@ func GetV3CustomDomain(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering V3CustomDomain resources.
 type v3customDomainState struct {
-	// The ID of your Alibaba Cloud account (primary account).
+	// (String) The ID of your Alibaba Cloud account (primary account).
 	AccountId *string `pulumi:"accountId"`
-	// API version of Function Compute.
+	// (String) API version of Function Compute.
 	ApiVersion *string `pulumi:"apiVersion"`
 	// Permission authentication configuration See `authConfig` below.
 	AuthConfig *V3CustomDomainAuthConfig `pulumi:"authConfig"`
@@ -386,17 +386,17 @@ type v3customDomainState struct {
 	CertificateId *string `pulumi:"certificateId"`
 	// Cross-Origin Resource Sharing (CORS) configuration, used to control which origins can access resources under the custom domain. See `corsConfig` below.
 	CorsConfig *V3CustomDomainCorsConfig `pulumi:"corsConfig"`
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime *string `pulumi:"createTime"`
 	// The name of the resource
 	CustomDomainName *string `pulumi:"customDomainName"`
-	// The last time the custom domain name was Updated.
+	// (String) The last time the custom domain name was Updated.
 	LastModifiedTime *string `pulumi:"lastModifiedTime"`
-	// The protocol type supported by the domain name. HTTP: only HTTP protocol is supported. HTTPS: only HTTPS is supported. HTTP,HTTPS: Supports HTTP and HTTPS protocols.
+	// The protocol type supported by the domain name. HTTP: only HTTP protocol is supported. HTTPS: only HTTPS is supported. HTTP,HTTPS: Supports HTTP and HTTPS protocols. Valid values: `HTTP`, `HTTPS`, `HTTP,HTTPS`.
 	Protocol *string `pulumi:"protocol"`
 	// Route matching rule configuration See `routeConfig` below.
 	RouteConfig *V3CustomDomainRouteConfig `pulumi:"routeConfig"`
-	// Number of subdomains.
+	// (String) Number of subdomains.
 	SubdomainCount *string `pulumi:"subdomainCount"`
 	// TLS configuration information See `tlsConfig` below.
 	TlsConfig *V3CustomDomainTlsConfig `pulumi:"tlsConfig"`
@@ -405,9 +405,9 @@ type v3customDomainState struct {
 }
 
 type V3CustomDomainState struct {
-	// The ID of your Alibaba Cloud account (primary account).
+	// (String) The ID of your Alibaba Cloud account (primary account).
 	AccountId pulumi.StringPtrInput
-	// API version of Function Compute.
+	// (String) API version of Function Compute.
 	ApiVersion pulumi.StringPtrInput
 	// Permission authentication configuration See `authConfig` below.
 	AuthConfig V3CustomDomainAuthConfigPtrInput
@@ -417,17 +417,17 @@ type V3CustomDomainState struct {
 	CertificateId pulumi.StringPtrInput
 	// Cross-Origin Resource Sharing (CORS) configuration, used to control which origins can access resources under the custom domain. See `corsConfig` below.
 	CorsConfig V3CustomDomainCorsConfigPtrInput
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringPtrInput
 	// The name of the resource
 	CustomDomainName pulumi.StringPtrInput
-	// The last time the custom domain name was Updated.
+	// (String) The last time the custom domain name was Updated.
 	LastModifiedTime pulumi.StringPtrInput
-	// The protocol type supported by the domain name. HTTP: only HTTP protocol is supported. HTTPS: only HTTPS is supported. HTTP,HTTPS: Supports HTTP and HTTPS protocols.
+	// The protocol type supported by the domain name. HTTP: only HTTP protocol is supported. HTTPS: only HTTPS is supported. HTTP,HTTPS: Supports HTTP and HTTPS protocols. Valid values: `HTTP`, `HTTPS`, `HTTP,HTTPS`.
 	Protocol pulumi.StringPtrInput
 	// Route matching rule configuration See `routeConfig` below.
 	RouteConfig V3CustomDomainRouteConfigPtrInput
-	// Number of subdomains.
+	// (String) Number of subdomains.
 	SubdomainCount pulumi.StringPtrInput
 	// TLS configuration information See `tlsConfig` below.
 	TlsConfig V3CustomDomainTlsConfigPtrInput
@@ -456,7 +456,7 @@ type v3customDomainArgs struct {
 	CorsConfig *V3CustomDomainCorsConfig `pulumi:"corsConfig"`
 	// The name of the resource
 	CustomDomainName *string `pulumi:"customDomainName"`
-	// The protocol type supported by the domain name. HTTP: only HTTP protocol is supported. HTTPS: only HTTPS is supported. HTTP,HTTPS: Supports HTTP and HTTPS protocols.
+	// The protocol type supported by the domain name. HTTP: only HTTP protocol is supported. HTTPS: only HTTPS is supported. HTTP,HTTPS: Supports HTTP and HTTPS protocols. Valid values: `HTTP`, `HTTPS`, `HTTP,HTTPS`.
 	Protocol *string `pulumi:"protocol"`
 	// Route matching rule configuration See `routeConfig` below.
 	RouteConfig *V3CustomDomainRouteConfig `pulumi:"routeConfig"`
@@ -478,7 +478,7 @@ type V3CustomDomainArgs struct {
 	CorsConfig V3CustomDomainCorsConfigPtrInput
 	// The name of the resource
 	CustomDomainName pulumi.StringPtrInput
-	// The protocol type supported by the domain name. HTTP: only HTTP protocol is supported. HTTPS: only HTTPS is supported. HTTP,HTTPS: Supports HTTP and HTTPS protocols.
+	// The protocol type supported by the domain name. HTTP: only HTTP protocol is supported. HTTPS: only HTTPS is supported. HTTP,HTTPS: Supports HTTP and HTTPS protocols. Valid values: `HTTP`, `HTTPS`, `HTTP,HTTPS`.
 	Protocol pulumi.StringPtrInput
 	// Route matching rule configuration See `routeConfig` below.
 	RouteConfig V3CustomDomainRouteConfigPtrInput
@@ -575,12 +575,12 @@ func (o V3CustomDomainOutput) ToV3CustomDomainOutputWithContext(ctx context.Cont
 	return o
 }
 
-// The ID of your Alibaba Cloud account (primary account).
+// (String) The ID of your Alibaba Cloud account (primary account).
 func (o V3CustomDomainOutput) AccountId() pulumi.StringOutput {
 	return o.ApplyT(func(v *V3CustomDomain) pulumi.StringOutput { return v.AccountId }).(pulumi.StringOutput)
 }
 
-// API version of Function Compute.
+// (String) API version of Function Compute.
 func (o V3CustomDomainOutput) ApiVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *V3CustomDomain) pulumi.StringOutput { return v.ApiVersion }).(pulumi.StringOutput)
 }
@@ -605,7 +605,7 @@ func (o V3CustomDomainOutput) CorsConfig() V3CustomDomainCorsConfigPtrOutput {
 	return o.ApplyT(func(v *V3CustomDomain) V3CustomDomainCorsConfigPtrOutput { return v.CorsConfig }).(V3CustomDomainCorsConfigPtrOutput)
 }
 
-// The creation time of the resource.
+// (String) The creation time of the resource.
 func (o V3CustomDomainOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *V3CustomDomain) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -615,12 +615,12 @@ func (o V3CustomDomainOutput) CustomDomainName() pulumi.StringOutput {
 	return o.ApplyT(func(v *V3CustomDomain) pulumi.StringOutput { return v.CustomDomainName }).(pulumi.StringOutput)
 }
 
-// The last time the custom domain name was Updated.
+// (String) The last time the custom domain name was Updated.
 func (o V3CustomDomainOutput) LastModifiedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *V3CustomDomain) pulumi.StringOutput { return v.LastModifiedTime }).(pulumi.StringOutput)
 }
 
-// The protocol type supported by the domain name. HTTP: only HTTP protocol is supported. HTTPS: only HTTPS is supported. HTTP,HTTPS: Supports HTTP and HTTPS protocols.
+// The protocol type supported by the domain name. HTTP: only HTTP protocol is supported. HTTPS: only HTTPS is supported. HTTP,HTTPS: Supports HTTP and HTTPS protocols. Valid values: `HTTP`, `HTTPS`, `HTTP,HTTPS`.
 func (o V3CustomDomainOutput) Protocol() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *V3CustomDomain) pulumi.StringPtrOutput { return v.Protocol }).(pulumi.StringPtrOutput)
 }
@@ -630,7 +630,7 @@ func (o V3CustomDomainOutput) RouteConfig() V3CustomDomainRouteConfigPtrOutput {
 	return o.ApplyT(func(v *V3CustomDomain) V3CustomDomainRouteConfigPtrOutput { return v.RouteConfig }).(V3CustomDomainRouteConfigPtrOutput)
 }
 
-// Number of subdomains.
+// (String) Number of subdomains.
 func (o V3CustomDomainOutput) SubdomainCount() pulumi.StringOutput {
 	return o.ApplyT(func(v *V3CustomDomain) pulumi.StringOutput { return v.SubdomainCount }).(pulumi.StringOutput)
 }

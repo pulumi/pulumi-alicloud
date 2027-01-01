@@ -110,11 +110,11 @@ type GetDBClusterLakeVersionsResult struct {
 	OutputFile *string  `pulumi:"outputFile"`
 	PageNumber *int     `pulumi:"pageNumber"`
 	PageSize   *int     `pulumi:"pageSize"`
-	// The ID of the resource group.
+	// (String) The ID of the resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status *string `pulumi:"status"`
-	// A list of Adb Db Clusters. Each element contains the following attributes:
+	// A list of Adb Db Clusters.
 	Versions []GetDBClusterLakeVersionsVersion `pulumi:"versions"`
 }
 
@@ -183,17 +183,17 @@ func (o GetDBClusterLakeVersionsResultOutput) PageSize() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetDBClusterLakeVersionsResult) *int { return v.PageSize }).(pulumi.IntPtrOutput)
 }
 
-// The ID of the resource group.
+// (String) The ID of the resource group.
 func (o GetDBClusterLakeVersionsResultOutput) ResourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDBClusterLakeVersionsResult) *string { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }
 
-// The status of the resource.
+// (String) The status of the resource.
 func (o GetDBClusterLakeVersionsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDBClusterLakeVersionsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// A list of Adb Db Clusters. Each element contains the following attributes:
+// A list of Adb Db Clusters.
 func (o GetDBClusterLakeVersionsResultOutput) Versions() GetDBClusterLakeVersionsVersionArrayOutput {
 	return o.ApplyT(func(v GetDBClusterLakeVersionsResult) []GetDBClusterLakeVersionsVersion { return v.Versions }).(GetDBClusterLakeVersionsVersionArrayOutput)
 }

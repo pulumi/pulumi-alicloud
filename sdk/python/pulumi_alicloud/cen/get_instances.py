@@ -65,7 +65,7 @@ class GetInstancesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of CEN instances IDs.
+        (List) A list of CEN instances IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -73,7 +73,7 @@ class GetInstancesResult:
     @pulumi.getter
     def instances(self) -> Sequence['outputs.GetInstancesInstanceResult']:
         """
-        A list of CEN instances. Each element contains the following attributes:
+        A list of CEN instances.
         """
         return pulumi.get(self, "instances")
 
@@ -86,7 +86,7 @@ class GetInstancesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of CEN instances names.
+        (List) A list of CEN instances names.
         """
         return pulumi.get(self, "names")
 
@@ -99,7 +99,7 @@ class GetInstancesResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        Status of the CEN instance, including "Creating", "Active" and "Deleting".
+        (String) Status of the CEN instance, including "Creating", "Active" and "Deleting".
         """
         return pulumi.get(self, "status")
 
@@ -107,7 +107,7 @@ class GetInstancesResult:
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        A map of tags assigned to the Cen Instance.
+        (Map) A map of tags assigned to the Cen Instance.
         """
         return pulumi.get(self, "tags")
 
@@ -137,6 +137,8 @@ def get_instances(ids: Optional[Sequence[_builtins.str]] = None,
     """
     This data source provides CEN instances available to the user.
 
+    > **NOTE:** Available since v1.18.0.
+
     ## Example Usage
 
     ```python
@@ -152,7 +154,7 @@ def get_instances(ids: Optional[Sequence[_builtins.str]] = None,
     :param Sequence[_builtins.str] ids: A list of CEN instances IDs.
     :param _builtins.str name_regex: A regex string to filter CEN instances by name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str status: The status of CEN instance. Valid value: `Active`, `Creating` and `Deleting`.
+    :param _builtins.str status: The status of CEN instance. Valid value: `Active`, `Creating` and `Deleting`. Valid values: `Active`, `Creating`, `Deleting`.
     :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
     """
     __args__ = dict()
@@ -182,6 +184,8 @@ def get_instances_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_built
     """
     This data source provides CEN instances available to the user.
 
+    > **NOTE:** Available since v1.18.0.
+
     ## Example Usage
 
     ```python
@@ -197,7 +201,7 @@ def get_instances_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_built
     :param Sequence[_builtins.str] ids: A list of CEN instances IDs.
     :param _builtins.str name_regex: A regex string to filter CEN instances by name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str status: The status of CEN instance. Valid value: `Active`, `Creating` and `Deleting`.
+    :param _builtins.str status: The status of CEN instance. Valid value: `Active`, `Creating` and `Deleting`. Valid values: `Active`, `Creating`, `Deleting`.
     :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
     """
     __args__ = dict()

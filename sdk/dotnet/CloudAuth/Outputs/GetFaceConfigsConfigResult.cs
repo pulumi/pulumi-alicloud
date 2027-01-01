@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.CloudAuth.Outputs
     public sealed class GetFaceConfigsConfigResult
     {
         /// <summary>
-        /// Scene name.
+        /// (String) Scene name.
         /// </summary>
         public readonly string BizName;
         /// <summary>
-        /// Scene type. **NOTE:** The BizType cannot exceed 32 characters and can only use English letters, numbers and dashes (-).
+        /// (String) Scene type.
         /// </summary>
         public readonly string BizType;
         /// <summary>
-        /// The Update Time.
+        /// (String) The Update Time.
         /// </summary>
         public readonly string GmtUpdated;
 

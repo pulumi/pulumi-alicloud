@@ -135,7 +135,7 @@ export class SiteMonitor extends pulumi.CustomResource {
      */
     declare public readonly alertIds: pulumi.Output<string[] | undefined>;
     /**
-     * (Deprecated since v1.262.0) Field `createTime` has been deprecated from provider version 1.262.0.
+     * (Deprecated since v1.262.0, String) Field `createTime` has been deprecated from provider version 1.262.0.
      *
      * @deprecated Field `createTime` has been deprecated from provider version 1.262.0.
      */
@@ -145,7 +145,9 @@ export class SiteMonitor extends pulumi.CustomResource {
      */
     declare public readonly customSchedule: pulumi.Output<outputs.cms.SiteMonitorCustomSchedule | undefined>;
     /**
-     * The monitoring interval of the site monitoring task. Unit: minutes. Valid values: `1`, `5`, `15`, `30` and `60`. Default value: `1`. **NOTE:** From version 1.207.0, `interval` can be set to `30`, `60`.
+     * The monitoring interval of the site monitoring task. Unit: minutes. Valid values: `1`, `5`, `15`, `30` and `60`. Default value: `1`.
+     *
+     * > **NOTE:** From version 1.207.0, `interval` can be set to `30`, `60`.
      */
     declare public readonly interval: pulumi.Output<string>;
     /**
@@ -171,7 +173,7 @@ export class SiteMonitor extends pulumi.CustomResource {
      */
     declare public readonly taskName: pulumi.Output<string>;
     /**
-     * (Deprecated since v1.262.0) Field `taskState` has been deprecated from provider version 1.262.0. New field `status` instead.
+     * (Deprecated since v1.262.0, String) Field `taskState` has been deprecated from provider version 1.262.0. New field `status` instead.
      *
      * @deprecated Field `taskState` has been deprecated from provider version 1.262.0. New field `status` instead.
      */
@@ -181,7 +183,7 @@ export class SiteMonitor extends pulumi.CustomResource {
      */
     declare public readonly taskType: pulumi.Output<string>;
     /**
-     * (Deprecated since v1.262.0) Field `updateTime` has been deprecated from provider version 1.262.0.
+     * (Deprecated since v1.262.0, String) Field `updateTime` has been deprecated from provider version 1.262.0.
      *
      * @deprecated Field `updateTime` has been deprecated from provider version 1.262.0.
      */
@@ -264,7 +266,7 @@ export interface SiteMonitorState {
      */
     alertIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * (Deprecated since v1.262.0) Field `createTime` has been deprecated from provider version 1.262.0.
+     * (Deprecated since v1.262.0, String) Field `createTime` has been deprecated from provider version 1.262.0.
      *
      * @deprecated Field `createTime` has been deprecated from provider version 1.262.0.
      */
@@ -274,7 +276,9 @@ export interface SiteMonitorState {
      */
     customSchedule?: pulumi.Input<inputs.cms.SiteMonitorCustomSchedule | undefined>;
     /**
-     * The monitoring interval of the site monitoring task. Unit: minutes. Valid values: `1`, `5`, `15`, `30` and `60`. Default value: `1`. **NOTE:** From version 1.207.0, `interval` can be set to `30`, `60`.
+     * The monitoring interval of the site monitoring task. Unit: minutes. Valid values: `1`, `5`, `15`, `30` and `60`. Default value: `1`.
+     *
+     * > **NOTE:** From version 1.207.0, `interval` can be set to `30`, `60`.
      */
     interval?: pulumi.Input<string | undefined>;
     /**
@@ -300,7 +304,7 @@ export interface SiteMonitorState {
      */
     taskName?: pulumi.Input<string | undefined>;
     /**
-     * (Deprecated since v1.262.0) Field `taskState` has been deprecated from provider version 1.262.0. New field `status` instead.
+     * (Deprecated since v1.262.0, String) Field `taskState` has been deprecated from provider version 1.262.0. New field `status` instead.
      *
      * @deprecated Field `taskState` has been deprecated from provider version 1.262.0. New field `status` instead.
      */
@@ -310,7 +314,7 @@ export interface SiteMonitorState {
      */
     taskType?: pulumi.Input<string | undefined>;
     /**
-     * (Deprecated since v1.262.0) Field `updateTime` has been deprecated from provider version 1.262.0.
+     * (Deprecated since v1.262.0, String) Field `updateTime` has been deprecated from provider version 1.262.0.
      *
      * @deprecated Field `updateTime` has been deprecated from provider version 1.262.0.
      */
@@ -340,7 +344,9 @@ export interface SiteMonitorArgs {
      */
     customSchedule?: pulumi.Input<inputs.cms.SiteMonitorCustomSchedule | undefined>;
     /**
-     * The monitoring interval of the site monitoring task. Unit: minutes. Valid values: `1`, `5`, `15`, `30` and `60`. Default value: `1`. **NOTE:** From version 1.207.0, `interval` can be set to `30`, `60`.
+     * The monitoring interval of the site monitoring task. Unit: minutes. Valid values: `1`, `5`, `15`, `30` and `60`. Default value: `1`.
+     *
+     * > **NOTE:** From version 1.207.0, `interval` can be set to `30`, `60`.
      */
     interval?: pulumi.Input<string | undefined>;
     /**

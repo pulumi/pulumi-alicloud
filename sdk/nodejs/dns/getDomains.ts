@@ -58,6 +58,9 @@ export interface GetDomainsArgs {
      * A regex string to filter results by the domain name.
      */
     domainNameRegex?: string;
+    /**
+     * Default to `false`. Set it to `true` can output more details about resource attributes.
+     */
     enableDetails?: boolean;
     /**
      * Domain group ID, if not filled, the default is all groups.
@@ -114,17 +117,17 @@ export interface GetDomainsArgs {
  */
 export interface GetDomainsResult {
     /**
-     * Indicates whether the domain is an Alibaba Cloud domain.
+     * (Bool) Indicates whether the domain is an Alibaba Cloud domain.
      */
     readonly aliDomain?: boolean;
     readonly domainNameRegex?: string;
     /**
-     * A list of domains. Each element contains the following attributes:
+     * A list of domains.
      */
     readonly domains: outputs.dns.GetDomainsDomain[];
     readonly enableDetails?: boolean;
     /**
-     * Id of group that contains the domain.
+     * (String) Id of group that contains the domain.
      */
     readonly groupId?: string;
     readonly groupNameRegex?: string;
@@ -133,29 +136,32 @@ export interface GetDomainsResult {
      */
     readonly id: string;
     /**
-     * A list of domain IDs.
+     * (List) A list of domain IDs.
      */
     readonly ids: string[];
     /**
-     * Cloud analysis product ID of the domain.
+     * (String) Cloud analysis product ID of the domain.
      */
     readonly instanceId?: string;
     readonly keyWord?: string;
     readonly lang?: string;
     /**
-     * A list of domain names.
+     * (List) A list of domain names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The Id of resource group which the dns belongs.
+     * (String) The Id of resource group which the dns belongs.
      */
     readonly resourceGroupId?: string;
     readonly searchMode?: string;
     readonly starmark?: boolean;
+    /**
+     * (Map) The tags of the domain.
+     */
     readonly tags?: {[key: string]: string};
     /**
-     * Cloud resolution version ID.
+     * (String) Cloud resolution version ID.
      */
     readonly versionCode?: string;
 }
@@ -211,6 +217,9 @@ export interface GetDomainsOutputArgs {
      * A regex string to filter results by the domain name.
      */
     domainNameRegex?: pulumi.Input<string | undefined>;
+    /**
+     * Default to `false`. Set it to `true` can output more details about resource attributes.
+     */
     enableDetails?: pulumi.Input<boolean | undefined>;
     /**
      * Domain group ID, if not filled, the default is all groups.

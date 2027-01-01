@@ -19,12 +19,12 @@ public final class GetDefenseRulesRule {
      */
     private List<GetDefenseRulesRuleConfig> configs;
     /**
-     * @return Sources of protection.
+     * @return (String) Sources of protection.
      * 
      */
     private String defenseOrigin;
     /**
-     * @return The WAF protection scenario to be created.
+     * @return (String) The WAF protection scenario to be created.
      * 
      */
     private String defenseScene;
@@ -34,37 +34,37 @@ public final class GetDefenseRulesRule {
      */
     private String defenseType;
     /**
-     * @return The modification time of the protection rule.
+     * @return (String) The modification time of the protection rule.
      * 
      */
     private String gmtModified;
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     private String id;
     /**
-     * @return The protection object corresponding to the rule to be queried.
+     * @return (String) The protection object corresponding to the rule to be queried.
      * 
      */
     private String resource;
     /**
-     * @return The protection rule ID.
+     * @return (String) The ID of the core Web protection rule.
      * 
      */
     private Integer ruleId;
     /**
-     * @return The rule name.
+     * @return (String) The rule name.
      * 
      */
     private String ruleName;
     /**
-     * @return Protection rule status.
+     * @return (Int) The status of Web core protection rules.
      * 
      */
     private Integer ruleStatus;
     /**
-     * @return The protection template ID of the protection rule to be created.
+     * @return (Int) The protection template ID of the protection rule to be created.
      * 
      */
     private Integer templateId;
@@ -78,14 +78,14 @@ public final class GetDefenseRulesRule {
         return this.configs;
     }
     /**
-     * @return Sources of protection.
+     * @return (String) Sources of protection.
      * 
      */
     public String defenseOrigin() {
         return this.defenseOrigin;
     }
     /**
-     * @return The WAF protection scenario to be created.
+     * @return (String) The WAF protection scenario to be created.
      * 
      */
     public String defenseScene() {
@@ -99,49 +99,49 @@ public final class GetDefenseRulesRule {
         return this.defenseType;
     }
     /**
-     * @return The modification time of the protection rule.
+     * @return (String) The modification time of the protection rule.
      * 
      */
     public String gmtModified() {
         return this.gmtModified;
     }
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The protection object corresponding to the rule to be queried.
+     * @return (String) The protection object corresponding to the rule to be queried.
      * 
      */
     public String resource() {
         return this.resource;
     }
     /**
-     * @return The protection rule ID.
+     * @return (String) The ID of the core Web protection rule.
      * 
      */
     public Integer ruleId() {
         return this.ruleId;
     }
     /**
-     * @return The rule name.
+     * @return (String) The rule name.
      * 
      */
     public String ruleName() {
         return this.ruleName;
     }
     /**
-     * @return Protection rule status.
+     * @return (Int) The status of Web core protection rules.
      * 
      */
     public Integer ruleStatus() {
         return this.ruleStatus;
     }
     /**
-     * @return The protection template ID of the protection rule to be created.
+     * @return (Int) The protection template ID of the protection rule to be created.
      * 
      */
     public Integer templateId() {

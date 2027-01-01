@@ -57,7 +57,7 @@ class GetAccountsResult:
     @pulumi.getter
     def accounts(self) -> Sequence['outputs.GetAccountsAccountResult']:
         """
-        A list of Click House Accounts. Each element contains the following attributes:
+        A list of Click House Accounts.
         """
         return pulumi.get(self, "accounts")
 
@@ -65,7 +65,7 @@ class GetAccountsResult:
     @pulumi.getter(name="dbClusterId")
     def db_cluster_id(self) -> _builtins.str:
         """
-        The DBCluster id.
+        (String) The DBCluster id.
         """
         return pulumi.get(self, "db_cluster_id")
 
@@ -91,7 +91,7 @@ class GetAccountsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Account names.
+        (List) A list of Account names.
         """
         return pulumi.get(self, "names")
 
@@ -104,7 +104,7 @@ class GetAccountsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -191,7 +191,7 @@ def get_accounts(db_cluster_id: Optional[_builtins.str] = None,
     :param Sequence[_builtins.str] ids: A list of Account IDs. Its element value is same as Account Name.
     :param _builtins.str name_regex: A regex string to filter results by Account name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str status: The status of the resource. Valid Status: `Creating`,`Available`,`Deleting`.
+    :param _builtins.str status: The status of the resource. Valid Status: `Creating`,`Available`,`Deleting`. Valid values: `Creating`, `Available`, `Deleting`.
     """
     __args__ = dict()
     __args__['dbClusterId'] = db_cluster_id
@@ -277,7 +277,7 @@ def get_accounts_output(db_cluster_id: pulumi.Input[Optional[_builtins.str]] = N
     :param Sequence[_builtins.str] ids: A list of Account IDs. Its element value is same as Account Name.
     :param _builtins.str name_regex: A regex string to filter results by Account name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str status: The status of the resource. Valid Status: `Creating`,`Available`,`Deleting`.
+    :param _builtins.str status: The status of the resource. Valid Status: `Creating`,`Available`,`Deleting`. Valid values: `Creating`, `Available`, `Deleting`.
     """
     __args__ = dict()
     __args__['dbClusterId'] = db_cluster_id

@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Eci.Outputs
     public sealed class GetContainerGroupsGroupDnsConfigResult
     {
         /// <summary>
-        /// The list of DNS server IP addresses.
+        /// (List) The list of DNS server IP addresses.
         /// </summary>
         public readonly ImmutableArray<string> NameServers;
         /// <summary>
@@ -22,7 +22,7 @@ namespace Pulumi.AliCloud.Eci.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetContainerGroupsGroupDnsConfigOptionResult> Options;
         /// <summary>
-        /// The list of DNS lookup domains.
+        /// (List) The list of DNS lookup domains.
         /// </summary>
         public readonly ImmutableArray<string> Searches;
 

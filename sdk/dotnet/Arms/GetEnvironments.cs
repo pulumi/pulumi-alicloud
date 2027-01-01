@@ -334,11 +334,11 @@ namespace Pulumi.AliCloud.Arms
     public sealed class GetEnvironmentsResult
     {
         /// <summary>
-        /// The type of the environment instance.
+        /// (String) The type of the environment instance.
         /// </summary>
         public readonly string? EnvironmentType;
         /// <summary>
-        /// A list of ARMS Environments. Each element contains the following attributes:
+        /// A list of ARMS Environments.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEnvironmentsEnvironmentResult> Environments;
         /// <summary>
@@ -348,16 +348,16 @@ namespace Pulumi.AliCloud.Arms
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of ARMS Environment names.
+        /// (List) A list of ARMS Environment names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The ID of the resource group.
+        /// (String) The ID of the resource group.
         /// </summary>
         public readonly string? ResourceGroupId;
         /// <summary>
-        /// The tags of the environment resource.
+        /// (Map) The tags of the environment resource.
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
 

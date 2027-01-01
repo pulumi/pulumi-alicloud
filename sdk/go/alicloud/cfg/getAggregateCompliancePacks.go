@@ -81,12 +81,12 @@ type GetAggregateCompliancePacksResult struct {
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Config Aggregate Compliance Pack names.
+	// (List) A list of Config Aggregate Compliance Pack names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of Config Aggregate Compliance Packs. Each element contains the following attributes:
+	// A list of Config Aggregate Compliance Packs.
 	Packs []GetAggregateCompliancePacksPack `pulumi:"packs"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status *string `pulumi:"status"`
 }
 
@@ -151,7 +151,7 @@ func (o GetAggregateCompliancePacksResultOutput) NameRegex() pulumi.StringPtrOut
 	return o.ApplyT(func(v GetAggregateCompliancePacksResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Config Aggregate Compliance Pack names.
+// (List) A list of Config Aggregate Compliance Pack names.
 func (o GetAggregateCompliancePacksResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAggregateCompliancePacksResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -160,12 +160,12 @@ func (o GetAggregateCompliancePacksResultOutput) OutputFile() pulumi.StringPtrOu
 	return o.ApplyT(func(v GetAggregateCompliancePacksResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of Config Aggregate Compliance Packs. Each element contains the following attributes:
+// A list of Config Aggregate Compliance Packs.
 func (o GetAggregateCompliancePacksResultOutput) Packs() GetAggregateCompliancePacksPackArrayOutput {
 	return o.ApplyT(func(v GetAggregateCompliancePacksResult) []GetAggregateCompliancePacksPack { return v.Packs }).(GetAggregateCompliancePacksPackArrayOutput)
 }
 
-// The status of the resource.
+// (String) The status of the resource.
 func (o GetAggregateCompliancePacksResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAggregateCompliancePacksResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

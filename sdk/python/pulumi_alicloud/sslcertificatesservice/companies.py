@@ -59,7 +59,7 @@ class CompaniesResult:
     @pulumi.getter
     def companies(self) -> Sequence['outputs.CompaniesCompanyResult']:
         """
-        A list of Company Entries. Each element contains the following attributes:
+        A list of Company Entries.
         """
         return pulumi.get(self, "companies")
 
@@ -67,7 +67,7 @@ class CompaniesResult:
     @pulumi.getter(name="companyId")
     def company_id(self) -> Optional[_builtins.int]:
         """
-        The ID of the company.
+        (Int) The ID of the company.
         """
         return pulumi.get(self, "company_id")
 
@@ -83,7 +83,7 @@ class CompaniesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Company IDs.
+        (List) A list of Company IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -101,7 +101,7 @@ class CompaniesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of name of Companies.
+        (List) A list of name of Companies.
         """
         return pulumi.get(self, "names")
 

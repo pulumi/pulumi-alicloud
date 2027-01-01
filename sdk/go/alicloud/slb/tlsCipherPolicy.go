@@ -16,7 +16,7 @@ import (
 //
 // For information about SLB Tls Cipher Policy and how to use it, see [What is Tls Cipher Policy](https://www.alibabacloud.com/help/doc-detail/196714.htm).
 //
-// > **NOTE:** Available in v1.135.0+.
+// > **NOTE:** Available since v1.135.0+.
 //
 // ## Example Usage
 //
@@ -67,7 +67,7 @@ type TlsCipherPolicy struct {
 
 	// The encryption algorithms supported. It depends on the value of `tlsVersions`.
 	Ciphers pulumi.StringArrayOutput `pulumi:"ciphers"`
-	// TLS policy instance state.
+	// (String) TLS policy instance state.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// TLS policy name. Length is from 2 to 128, or in both the English and Chinese characters must be with an uppercase/lowercase letter or a Chinese character and the beginning, may contain numbers, in dot `.`, underscore `_` or dash `-`.
 	TlsCipherPolicyName pulumi.StringOutput `pulumi:"tlsCipherPolicyName"`
@@ -116,7 +116,7 @@ func GetTlsCipherPolicy(ctx *pulumi.Context,
 type tlsCipherPolicyState struct {
 	// The encryption algorithms supported. It depends on the value of `tlsVersions`.
 	Ciphers []string `pulumi:"ciphers"`
-	// TLS policy instance state.
+	// (String) TLS policy instance state.
 	Status *string `pulumi:"status"`
 	// TLS policy name. Length is from 2 to 128, or in both the English and Chinese characters must be with an uppercase/lowercase letter or a Chinese character and the beginning, may contain numbers, in dot `.`, underscore `_` or dash `-`.
 	TlsCipherPolicyName *string `pulumi:"tlsCipherPolicyName"`
@@ -127,7 +127,7 @@ type tlsCipherPolicyState struct {
 type TlsCipherPolicyState struct {
 	// The encryption algorithms supported. It depends on the value of `tlsVersions`.
 	Ciphers pulumi.StringArrayInput
-	// TLS policy instance state.
+	// (String) TLS policy instance state.
 	Status pulumi.StringPtrInput
 	// TLS policy name. Length is from 2 to 128, or in both the English and Chinese characters must be with an uppercase/lowercase letter or a Chinese character and the beginning, may contain numbers, in dot `.`, underscore `_` or dash `-`.
 	TlsCipherPolicyName pulumi.StringPtrInput
@@ -256,7 +256,7 @@ func (o TlsCipherPolicyOutput) Ciphers() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *TlsCipherPolicy) pulumi.StringArrayOutput { return v.Ciphers }).(pulumi.StringArrayOutput)
 }
 
-// TLS policy instance state.
+// (String) TLS policy instance state.
 func (o TlsCipherPolicyOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *TlsCipherPolicy) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

@@ -138,7 +138,8 @@ import (
 //	}
 //
 // ```
-// Multiple accounts Usage
+//
+// # Multiple accounts Usage
 //
 // ```go
 // package main
@@ -179,7 +180,8 @@ import (
 //	}
 //
 // ```
-// Resource Directory Usage
+//
+// # Resource Directory Usage
 //
 // ```go
 // package main
@@ -276,7 +278,7 @@ type Audit struct {
 	DisplayName pulumi.StringOutput `pulumi:"displayName"`
 	// Multi-account configuration, please fill in multiple aliuid.
 	MultiAccounts pulumi.StringArrayOutput `pulumi:"multiAccounts"`
-	// Resource Directory type. Optional values are all or custom. If the value is custom, argument multiAccount should be provided.
+	// Resource Directory type. Optional values are all or custom. If the value is custom, argument `multiAccount` should be provided. Valid values: `custom`, `all`.
 	ResourceDirectoryType pulumi.StringPtrOutput `pulumi:"resourceDirectoryType"`
 	// Log audit detailed configuration.
 	VariableMap pulumi.StringMapOutput `pulumi:"variableMap"`
@@ -324,7 +326,7 @@ type auditState struct {
 	DisplayName *string `pulumi:"displayName"`
 	// Multi-account configuration, please fill in multiple aliuid.
 	MultiAccounts []string `pulumi:"multiAccounts"`
-	// Resource Directory type. Optional values are all or custom. If the value is custom, argument multiAccount should be provided.
+	// Resource Directory type. Optional values are all or custom. If the value is custom, argument `multiAccount` should be provided. Valid values: `custom`, `all`.
 	ResourceDirectoryType *string `pulumi:"resourceDirectoryType"`
 	// Log audit detailed configuration.
 	VariableMap map[string]string `pulumi:"variableMap"`
@@ -337,7 +339,7 @@ type AuditState struct {
 	DisplayName pulumi.StringPtrInput
 	// Multi-account configuration, please fill in multiple aliuid.
 	MultiAccounts pulumi.StringArrayInput
-	// Resource Directory type. Optional values are all or custom. If the value is custom, argument multiAccount should be provided.
+	// Resource Directory type. Optional values are all or custom. If the value is custom, argument `multiAccount` should be provided. Valid values: `custom`, `all`.
 	ResourceDirectoryType pulumi.StringPtrInput
 	// Log audit detailed configuration.
 	VariableMap pulumi.StringMapInput
@@ -360,7 +362,7 @@ type auditArgs struct {
 	DisplayName string `pulumi:"displayName"`
 	// Multi-account configuration, please fill in multiple aliuid.
 	MultiAccounts []string `pulumi:"multiAccounts"`
-	// Resource Directory type. Optional values are all or custom. If the value is custom, argument multiAccount should be provided.
+	// Resource Directory type. Optional values are all or custom. If the value is custom, argument `multiAccount` should be provided. Valid values: `custom`, `all`.
 	ResourceDirectoryType *string `pulumi:"resourceDirectoryType"`
 	// Log audit detailed configuration.
 	VariableMap map[string]string `pulumi:"variableMap"`
@@ -374,7 +376,7 @@ type AuditArgs struct {
 	DisplayName pulumi.StringInput
 	// Multi-account configuration, please fill in multiple aliuid.
 	MultiAccounts pulumi.StringArrayInput
-	// Resource Directory type. Optional values are all or custom. If the value is custom, argument multiAccount should be provided.
+	// Resource Directory type. Optional values are all or custom. If the value is custom, argument `multiAccount` should be provided. Valid values: `custom`, `all`.
 	ResourceDirectoryType pulumi.StringPtrInput
 	// Log audit detailed configuration.
 	VariableMap pulumi.StringMapInput
@@ -482,7 +484,7 @@ func (o AuditOutput) MultiAccounts() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Audit) pulumi.StringArrayOutput { return v.MultiAccounts }).(pulumi.StringArrayOutput)
 }
 
-// Resource Directory type. Optional values are all or custom. If the value is custom, argument multiAccount should be provided.
+// Resource Directory type. Optional values are all or custom. If the value is custom, argument `multiAccount` should be provided. Valid values: `custom`, `all`.
 func (o AuditOutput) ResourceDirectoryType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Audit) pulumi.StringPtrOutput { return v.ResourceDirectoryType }).(pulumi.StringPtrOutput)
 }

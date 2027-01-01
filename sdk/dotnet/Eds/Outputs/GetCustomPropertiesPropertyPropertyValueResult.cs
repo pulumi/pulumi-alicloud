@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Eds.Outputs
     public sealed class GetCustomPropertiesPropertyPropertyValueResult
     {
         /// <summary>
-        /// The value of an attribute.
+        /// (String) The value of an attribute.
         /// </summary>
         public readonly string PropertyValue;
         /// <summary>
-        /// The value of an attribute id.
+        /// (String) The value of an attribute id.
         /// </summary>
         public readonly string PropertyValueId;
 

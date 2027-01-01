@@ -15,12 +15,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetIpamIpamPoolAllocationsResult {
     /**
-     * @return A list of Ipam Pool Allocation Entries. Each element contains the following attributes:
+     * @return A list of Ipam Pool Allocation Entries.
      * 
      */
     private List<GetIpamIpamPoolAllocationsAllocation> allocations;
     /**
-     * @return The allocated address segment.
+     * @return (String) The allocated address segment.
      * 
      */
     private @Nullable String cidr;
@@ -30,28 +30,28 @@ public final class GetIpamIpamPoolAllocationsResult {
      */
     private String id;
     /**
-     * @return A list of Ipam Pool Allocation IDs.
+     * @return (List) A list of Ipam Pool Allocation IDs.
      * 
      */
     private List<String> ids;
     /**
-     * @return The instance ID of the ipam pool allocation.
+     * @return (String) The instance ID of the ipam pool allocation.
      * 
      */
     private @Nullable String ipamPoolAllocationId;
     /**
-     * @return The name of the ipam pool allocation.It must be 1 to 128 characters in length and cannot start with &#39;http:// &#39;or &#39;https.
+     * @return (String) The name of the ipam pool allocation.It must be 1 to 128 characters in length and cannot start with `http://` or `https`.
      * 
      */
     private @Nullable String ipamPoolAllocationName;
     /**
-     * @return The ID of the IPAM Pool.
+     * @return (String) The ID of the IPAM Pool.
      * 
      */
     private String ipamPoolId;
     private @Nullable String nameRegex;
     /**
-     * @return A list of name of Ipam Pool Allocations.
+     * @return (List) A list of name of Ipam Pool Allocations.
      * 
      */
     private List<String> names;
@@ -59,14 +59,14 @@ public final class GetIpamIpamPoolAllocationsResult {
 
     private GetIpamIpamPoolAllocationsResult() {}
     /**
-     * @return A list of Ipam Pool Allocation Entries. Each element contains the following attributes:
+     * @return A list of Ipam Pool Allocation Entries.
      * 
      */
     public List<GetIpamIpamPoolAllocationsAllocation> allocations() {
         return this.allocations;
     }
     /**
-     * @return The allocated address segment.
+     * @return (String) The allocated address segment.
      * 
      */
     public Optional<String> cidr() {
@@ -80,28 +80,28 @@ public final class GetIpamIpamPoolAllocationsResult {
         return this.id;
     }
     /**
-     * @return A list of Ipam Pool Allocation IDs.
+     * @return (List) A list of Ipam Pool Allocation IDs.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return The instance ID of the ipam pool allocation.
+     * @return (String) The instance ID of the ipam pool allocation.
      * 
      */
     public Optional<String> ipamPoolAllocationId() {
         return Optional.ofNullable(this.ipamPoolAllocationId);
     }
     /**
-     * @return The name of the ipam pool allocation.It must be 1 to 128 characters in length and cannot start with &#39;http:// &#39;or &#39;https.
+     * @return (String) The name of the ipam pool allocation.It must be 1 to 128 characters in length and cannot start with `http://` or `https`.
      * 
      */
     public Optional<String> ipamPoolAllocationName() {
         return Optional.ofNullable(this.ipamPoolAllocationName);
     }
     /**
-     * @return The ID of the IPAM Pool.
+     * @return (String) The ID of the IPAM Pool.
      * 
      */
     public String ipamPoolId() {
@@ -111,7 +111,7 @@ public final class GetIpamIpamPoolAllocationsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of name of Ipam Pool Allocations.
+     * @return (List) A list of name of Ipam Pool Allocations.
      * 
      */
     public List<String> names() {

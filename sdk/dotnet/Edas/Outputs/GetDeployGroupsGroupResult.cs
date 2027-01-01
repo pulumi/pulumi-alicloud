@@ -18,35 +18,35 @@ namespace Pulumi.AliCloud.Edas.Outputs
         /// </summary>
         public readonly string AppId;
         /// <summary>
-        /// The version of the deployment package for the application.
+        /// (String) The version of the deployment package for the application.
         /// </summary>
         public readonly string AppVersionId;
         /// <summary>
-        /// The ID of the cluster that you want to create the application.
+        /// (String) The ID of the cluster that you want to create the application.
         /// </summary>
         public readonly string ClusterId;
         /// <summary>
-        /// The time when the instance group was created.
+        /// (Int) The time when the instance group was created.
         /// </summary>
         public readonly int CreateTime;
         /// <summary>
-        /// The ID of the instance group.
+        /// (String) The ID of the instance group.
         /// </summary>
         public readonly string GroupId;
         /// <summary>
-        /// The name of the instance group. The length cannot exceed 64 characters.
+        /// (String) The name of the instance group. The length cannot exceed 64 characters.
         /// </summary>
         public readonly string GroupName;
         /// <summary>
-        /// The type of the instance group. Valid values: 0: Default group. 1: Phased release is disabled for traffic management. 2: Phased release is enabled for traffic management.
+        /// (Int) The type of the instance group. Valid values: `0`: Default group. 1: Phased release is disabled for traffic management. 2: Phased release is enabled for traffic management.
         /// </summary>
         public readonly int GroupType;
         /// <summary>
-        /// The version of the deployment package for the instance group that was created.
+        /// (String) The version of the deployment package for the instance group that was created.
         /// </summary>
         public readonly string PackageVersionId;
         /// <summary>
-        /// The time when the instance group was updated.
+        /// (Int) The time when the instance group was updated.
         /// </summary>
         public readonly int UpdateTime;
 

@@ -13,22 +13,22 @@ import java.util.Objects;
 @CustomType
 public final class CertificatesCertificate {
     /**
-     * @return The encryption algorithm of the certificate.
+     * @return (String) The encryption algorithm of the certificate.
      * 
      */
     private String algorithm;
     /**
-     * @return The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
+     * @return (String) The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
      * 
      */
     private String certIdentifier;
     /**
-     * @return The ID of the certificate.
+     * @return (Int) The ID of the certificate.
      * 
      */
     private Integer certificateId;
     /**
-     * @return The name of the certificate.
+     * @return (String) The name of the certificate.
      * 
      */
     private String certificateName;
@@ -43,27 +43,27 @@ public final class CertificatesCertificate {
      */
     private String certificateStatus;
     /**
-     * @return The common name of the certificate.
+     * @return (String) The common name of the certificate.
      * 
      */
     private String commonName;
     /**
-     * @return All domain names covered by the certificate, separated by commas.
+     * @return (String) All domain names covered by the certificate, separated by commas.
      * 
      */
     private String domain;
     /**
-     * @return Indicates whether the private key of the certificate is held on the server side.
+     * @return (Bool) Indicates whether the private key of the certificate is held on the server side.
      * 
      */
     private Boolean existPrivateKey;
     /**
-     * @return The public key fingerprint of the certificate.
+     * @return (String) The public key fingerprint of the certificate.
      * 
      */
     private String fingerPrint;
     /**
-     * @return The ID of the resource supplied above.
+     * @return (Int) The ID of the resource supplied above.
      * 
      */
     private Integer id;
@@ -73,50 +73,50 @@ public final class CertificatesCertificate {
      */
     private String instanceId;
     /**
-     * @return The certificate authority that issued the certificate.
+     * @return (String) The certificate authority that issued the certificate.
      * 
      */
     private String issuer;
     /**
-     * @return The key length of the certificate algorithm.
+     * @return (Int) The key length of the certificate algorithm.
      * 
      */
     private Integer keySize;
     /**
-     * @return The end of the certificate validity period.
+     * @return (Int) The end of the certificate validity period.
      * 
      */
     private Integer notAfter;
     /**
-     * @return The start of the certificate validity period.
+     * @return (Int) The start of the certificate validity period.
      * 
      */
     private Integer notBefore;
 
     private CertificatesCertificate() {}
     /**
-     * @return The encryption algorithm of the certificate.
+     * @return (String) The encryption algorithm of the certificate.
      * 
      */
     public String algorithm() {
         return this.algorithm;
     }
     /**
-     * @return The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
+     * @return (String) The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
      * 
      */
     public String certIdentifier() {
         return this.certIdentifier;
     }
     /**
-     * @return The ID of the certificate.
+     * @return (Int) The ID of the certificate.
      * 
      */
     public Integer certificateId() {
         return this.certificateId;
     }
     /**
-     * @return The name of the certificate.
+     * @return (String) The name of the certificate.
      * 
      */
     public String certificateName() {
@@ -137,35 +137,35 @@ public final class CertificatesCertificate {
         return this.certificateStatus;
     }
     /**
-     * @return The common name of the certificate.
+     * @return (String) The common name of the certificate.
      * 
      */
     public String commonName() {
         return this.commonName;
     }
     /**
-     * @return All domain names covered by the certificate, separated by commas.
+     * @return (String) All domain names covered by the certificate, separated by commas.
      * 
      */
     public String domain() {
         return this.domain;
     }
     /**
-     * @return Indicates whether the private key of the certificate is held on the server side.
+     * @return (Bool) Indicates whether the private key of the certificate is held on the server side.
      * 
      */
     public Boolean existPrivateKey() {
         return this.existPrivateKey;
     }
     /**
-     * @return The public key fingerprint of the certificate.
+     * @return (String) The public key fingerprint of the certificate.
      * 
      */
     public String fingerPrint() {
         return this.fingerPrint;
     }
     /**
-     * @return The ID of the resource supplied above.
+     * @return (Int) The ID of the resource supplied above.
      * 
      */
     public Integer id() {
@@ -179,28 +179,28 @@ public final class CertificatesCertificate {
         return this.instanceId;
     }
     /**
-     * @return The certificate authority that issued the certificate.
+     * @return (String) The certificate authority that issued the certificate.
      * 
      */
     public String issuer() {
         return this.issuer;
     }
     /**
-     * @return The key length of the certificate algorithm.
+     * @return (Int) The key length of the certificate algorithm.
      * 
      */
     public Integer keySize() {
         return this.keySize;
     }
     /**
-     * @return The end of the certificate validity period.
+     * @return (Int) The end of the certificate validity period.
      * 
      */
     public Integer notAfter() {
         return this.notAfter;
     }
     /**
-     * @return The start of the certificate validity period.
+     * @return (Int) The start of the certificate validity period.
      * 
      */
     public Integer notBefore() {

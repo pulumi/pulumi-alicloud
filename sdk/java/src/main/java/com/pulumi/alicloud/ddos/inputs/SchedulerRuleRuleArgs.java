@@ -32,14 +32,18 @@ public final class SchedulerRuleRuleArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The region where the interaction resource that is used in the scheduling rule is deployed. **NOTE:** This parameter is returned only if the RuleType parameter is set to 2.
+     * The region where the interaction resource that is used in the scheduling rule is deployed.
+     * 
+     * &gt; **NOTE:** This parameter is returned only if the RuleType parameter is set to 2.
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return The region where the interaction resource that is used in the scheduling rule is deployed. **NOTE:** This parameter is returned only if the RuleType parameter is set to 2.
+     * @return The region where the interaction resource that is used in the scheduling rule is deployed.
+     * 
+     * &gt; **NOTE:** This parameter is returned only if the RuleType parameter is set to 2.
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -169,7 +173,9 @@ public final class SchedulerRuleRuleArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param regionId The region where the interaction resource that is used in the scheduling rule is deployed. **NOTE:** This parameter is returned only if the RuleType parameter is set to 2.
+         * @param regionId The region where the interaction resource that is used in the scheduling rule is deployed.
+         * 
+         * &gt; **NOTE:** This parameter is returned only if the RuleType parameter is set to 2.
          * 
          * @return builder
          * 
@@ -180,7 +186,9 @@ public final class SchedulerRuleRuleArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param regionId The region where the interaction resource that is used in the scheduling rule is deployed. **NOTE:** This parameter is returned only if the RuleType parameter is set to 2.
+         * @param regionId The region where the interaction resource that is used in the scheduling rule is deployed.
+         * 
+         * &gt; **NOTE:** This parameter is returned only if the RuleType parameter is set to 2.
          * 
          * @return builder
          * 

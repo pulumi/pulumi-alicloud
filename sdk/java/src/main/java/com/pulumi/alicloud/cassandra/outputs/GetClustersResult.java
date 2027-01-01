@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetClustersResult {
     /**
-     * @return A list of Cassandra clusters. Its every element contains the following attributes:
+     * @return A list of Cassandra clusters.
      * 
      */
     private List<GetClustersCluster> clusters;
@@ -26,26 +26,26 @@ public final class GetClustersResult {
      */
     private String id;
     /**
-     * @return The list of Cassandra cluster ids.
+     * @return (List) The list of Cassandra cluster ids.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return The name list of Cassandra clusters.
+     * @return (List) The name list of Cassandra clusters.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return A mapping of tags to assign to the resource.
+     * @return (Optional, Map) A mapping of tags to assign to the resource.
      * 
      */
     private @Nullable Map<String,String> tags;
 
     private GetClustersResult() {}
     /**
-     * @return A list of Cassandra clusters. Its every element contains the following attributes:
+     * @return A list of Cassandra clusters.
      * 
      */
     public List<GetClustersCluster> clusters() {
@@ -59,7 +59,7 @@ public final class GetClustersResult {
         return this.id;
     }
     /**
-     * @return The list of Cassandra cluster ids.
+     * @return (List) The list of Cassandra cluster ids.
      * 
      */
     public List<String> ids() {
@@ -69,7 +69,7 @@ public final class GetClustersResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return The name list of Cassandra clusters.
+     * @return (List) The name list of Cassandra clusters.
      * 
      */
     public List<String> names() {
@@ -79,7 +79,7 @@ public final class GetClustersResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A mapping of tags to assign to the resource.
+     * @return (Optional, Map) A mapping of tags to assign to the resource.
      * 
      */
     public Map<String,String> tags() {

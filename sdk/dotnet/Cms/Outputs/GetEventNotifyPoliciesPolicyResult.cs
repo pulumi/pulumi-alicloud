@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Cms.Outputs
     public sealed class GetEventNotifyPoliciesPolicyResult
     {
         /// <summary>
-        /// The creation time.
+        /// (String) The creation time.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The description.
+        /// (String) The description.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// Indicates whether the policy is enabled.
+        /// (Bool) Indicates whether the policy is enabled.
         /// </summary>
         public readonly bool Enabled;
         /// <summary>
-        /// The ID of the resource supplied above.
+        /// (String) The ID of the resource supplied above.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -38,27 +38,27 @@ namespace Pulumi.AliCloud.Cms.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEventNotifyPoliciesPolicyNotifyStrategyResult> NotifyStrategies;
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. Response plan sub-entities: escalation, repeated notification, automatic recovery, and action integration.
+        /// Response plan sub-entities: escalation, repeated notification, automatic recovery, and action integration.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEventNotifyPoliciesPolicyResponsePlanResult> ResponsePlans;
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. Subscription sub-entities: event filtering, cross-workspace routing, and the switch for legacy product event subscription.
+        /// Subscription sub-entities: event filtering, cross-workspace routing, and the switch for legacy product event subscription.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEventNotifyPoliciesPolicySubscriptionResult> Subscriptions;
         /// <summary>
-        /// The update time.
+        /// (String) The update time.
         /// </summary>
         public readonly string UpdateTime;
         /// <summary>
-        /// The user ID.
+        /// (String) The user ID.
         /// </summary>
         public readonly string UserId;
         /// <summary>
-        /// The unique identifier of the notification policy, which is returned by the creation API.
+        /// (String) The unique identifier of the notification policy, which is returned by the creation API.
         /// </summary>
         public readonly string Uuid;
         /// <summary>
-        /// Private parameter for update operation.
+        /// (Int) Private parameter for update operation.
         /// </summary>
         public readonly int Version;
         /// <summary>

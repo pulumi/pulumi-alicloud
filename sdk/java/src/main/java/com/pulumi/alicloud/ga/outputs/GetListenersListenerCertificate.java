@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetListenersListenerCertificate {
     /**
-     * @return The ID of the Listener.
+     * @return (String) The id of the certificate.
      * 
      */
     private String id;
     /**
-     * @return The type of the certificate.
+     * @return (String) The type of the certificate.
      * 
      */
     private String type;
 
     private GetListenersListenerCertificate() {}
     /**
-     * @return The ID of the Listener.
+     * @return (String) The id of the certificate.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The type of the certificate.
+     * @return (String) The type of the certificate.
      * 
      */
     public String type() {

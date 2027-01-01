@@ -77,7 +77,7 @@ type KvNamespace struct {
 	Description pulumi.StringOutput `pulumi:"description"`
 	// Namespace name. The name can contain letters, digits, hyphens (-), and underscores (_).
 	Namespace pulumi.StringOutput `pulumi:"namespace"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -121,7 +121,7 @@ type kvNamespaceState struct {
 	Description *string `pulumi:"description"`
 	// Namespace name. The name can contain letters, digits, hyphens (-), and underscores (_).
 	Namespace *string `pulumi:"namespace"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status *string `pulumi:"status"`
 }
 
@@ -130,7 +130,7 @@ type KvNamespaceState struct {
 	Description pulumi.StringPtrInput
 	// Namespace name. The name can contain letters, digits, hyphens (-), and underscores (_).
 	Namespace pulumi.StringPtrInput
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringPtrInput
 }
 
@@ -256,7 +256,7 @@ func (o KvNamespaceOutput) Namespace() pulumi.StringOutput {
 	return o.ApplyT(func(v *KvNamespace) pulumi.StringOutput { return v.Namespace }).(pulumi.StringOutput)
 }
 
-// The status of the resource
+// (String) The status of the resource
 func (o KvNamespaceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *KvNamespace) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

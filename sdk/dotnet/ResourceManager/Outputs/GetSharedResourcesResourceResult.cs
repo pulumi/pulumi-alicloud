@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.ResourceManager.Outputs
     public sealed class GetSharedResourcesResourceResult
     {
         /// <summary>
-        /// The ID of the Shared Resource. It formats as `&lt;resource_id&gt;:&lt;resource_type&gt;`.
+        /// (String) The ID of the Shared Resource. It formats as `&lt;resource_id&gt;:&lt;resource_type&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ID of the shared resource.
+        /// (String) The ID of the shared resource.
         /// </summary>
         public readonly string ResourceId;
         /// <summary>
@@ -26,7 +26,7 @@ namespace Pulumi.AliCloud.ResourceManager.Outputs
         /// </summary>
         public readonly string ResourceShareId;
         /// <summary>
-        /// The type of shared resource.
+        /// (String) The type of shared resource.
         /// </summary>
         public readonly string ResourceType;
         /// <summary>

@@ -52,7 +52,7 @@ public final class ScalingConfigurationDataDisk {
      */
     private @Nullable String kmsKeyId;
     /**
-     * @return The name of data disk N. Valid values of N: 1 to 16. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: null.
+     * @return The name of data disk N. Valid values of N: 1 to 16. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: `null`.
      * 
      */
     private @Nullable String name;
@@ -67,7 +67,7 @@ public final class ScalingConfigurationDataDisk {
      */
     private @Nullable Integer provisionedIops;
     /**
-     * @return Size of data disk, in GB. The value ranges [5,2000] for a cloud disk, [5,1024] for an ephemeral disk, [5,800] for an ephemeralSsd disk, [20,32768] for cloud_efficiency, cloud_ssd, cloudEssd disk.
+     * @return Size of data disk, in GB. The value ranges [5,2000] for a cloud disk, [5,1024] for an ephemeral disk, [5,800] for an `ephemeralSsd` disk, [20,32768] for `cloudEfficiency`, `cloudSsd`, `cloudEssd` disk.
      * 
      */
     private @Nullable Integer size;
@@ -131,7 +131,7 @@ public final class ScalingConfigurationDataDisk {
         return Optional.ofNullable(this.kmsKeyId);
     }
     /**
-     * @return The name of data disk N. Valid values of N: 1 to 16. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: null.
+     * @return The name of data disk N. Valid values of N: 1 to 16. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: `null`.
      * 
      */
     public Optional<String> name() {
@@ -152,7 +152,7 @@ public final class ScalingConfigurationDataDisk {
         return Optional.ofNullable(this.provisionedIops);
     }
     /**
-     * @return Size of data disk, in GB. The value ranges [5,2000] for a cloud disk, [5,1024] for an ephemeral disk, [5,800] for an ephemeralSsd disk, [20,32768] for cloud_efficiency, cloud_ssd, cloudEssd disk.
+     * @return Size of data disk, in GB. The value ranges [5,2000] for a cloud disk, [5,1024] for an ephemeral disk, [5,800] for an `ephemeralSsd` disk, [20,32768] for `cloudEfficiency`, `cloudSsd`, `cloudEssd` disk.
      * 
      */
     public Optional<Integer> size() {

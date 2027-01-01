@@ -68,19 +68,19 @@ import (
 type Aicluster struct {
 	pulumi.CustomResourceState
 
-	// (Sensitive, Available since 1.284.0) The API key for accessing the AI cluster. This field is marked as sensitive and will be hidden in pulumi preview/apply output. To retrieve its value, use `terraform output` with `-json` flag or read from state file directly.
+	// (Sensitive, String, Available since 1.284.0) The API key for accessing the AI cluster. This field is marked as sensitive and will be hidden in pulumi preview/apply output. To retrieve its value, use `terraform output` with `-json` flag or read from state file directly.
 	ApiKey pulumi.StringOutput `pulumi:"apiKey"`
 	// Whether to enable auto-renewal.
 	AutoRenew pulumi.StringPtrOutput `pulumi:"autoRenew"`
 	// Whether to use coupons automatically. Default value: `true`.
 	AutoUseCoupon pulumi.BoolPtrOutput `pulumi:"autoUseCoupon"`
-	// (Available since 1.284.0) The connection string of the AI cluster endpoint.
+	// (String, Available since 1.284.0) The connection string of the AI cluster endpoint.
 	ConnectionString pulumi.StringOutput `pulumi:"connectionString"`
 	// The description of the AI DB cluster.
 	DbClusterDescription pulumi.StringPtrOutput `pulumi:"dbClusterDescription"`
 	// The ID of the associated DB cluster.
 	DbClusterId pulumi.StringPtrOutput `pulumi:"dbClusterId"`
-	// The DB node class of the AI cluster.
+	// The DB node class of the AI cluster. The specification must be available in the target region and compatible with `modelName` and the GPU card type; otherwise, the request fails with `P_ILLEGAL_CUSTOM_SPEC`. For custom models, refer to `DescribeAvailableModels` and its `Items[].DBInstanceClass` field for the deployment specifications registered for the model.
 	DbNodeClass pulumi.StringOutput `pulumi:"dbNodeClass"`
 	// The extension type. Valid values: `maas`, `custom`.
 	Extension pulumi.StringPtrOutput `pulumi:"extension"`
@@ -90,11 +90,13 @@ type Aicluster struct {
 	KubeType pulumi.StringPtrOutput `pulumi:"kubeType"`
 	// The model name. Example: `Qwen3.5-9B`.
 	ModelName pulumi.StringPtrOutput `pulumi:"modelName"`
-	// The model type. Example: `public`.
+	// (String) The model type. Example: `public`.
 	ModelType pulumi.StringOutput `pulumi:"modelType"`
 	// The billing method. Valid values: `Postpaid`, `Prepaid`.
 	PayType pulumi.StringOutput `pulumi:"payType"`
-	// The subscription period.
+	// The subscription period type. It is required when `payType` is `Prepaid`. Supported values:
+	// - `Year`: Yearly subscription; `usedTime` is the number of years.
+	// - `Month`: Monthly subscription; `usedTime` is the number of months.
 	Period pulumi.StringPtrOutput `pulumi:"period"`
 	// The promotion code.
 	PromotionCode pulumi.StringPtrOutput `pulumi:"promotionCode"`
@@ -102,9 +104,9 @@ type Aicluster struct {
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
 	// The security group ID.
 	SecurityGroupId pulumi.StringPtrOutput `pulumi:"securityGroupId"`
-	// The status of the AI cluster.
+	// (String) The status of the AI cluster.
 	Status pulumi.StringOutput `pulumi:"status"`
-	// The subscription duration.
+	// The subscription duration, in units of `period`. It is required when `payType` is `Prepaid`. The value must be an integer from `1` to `9` when `period` is `Month`, or from `1` to `3` when `period` is `Year`.
 	UsedTime pulumi.StringPtrOutput `pulumi:"usedTime"`
 	// The VPC ID.
 	VpcId pulumi.StringOutput `pulumi:"vpcId"`
@@ -163,19 +165,19 @@ func GetAicluster(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Aicluster resources.
 type aiclusterState struct {
-	// (Sensitive, Available since 1.284.0) The API key for accessing the AI cluster. This field is marked as sensitive and will be hidden in pulumi preview/apply output. To retrieve its value, use `terraform output` with `-json` flag or read from state file directly.
+	// (Sensitive, String, Available since 1.284.0) The API key for accessing the AI cluster. This field is marked as sensitive and will be hidden in pulumi preview/apply output. To retrieve its value, use `terraform output` with `-json` flag or read from state file directly.
 	ApiKey *string `pulumi:"apiKey"`
 	// Whether to enable auto-renewal.
 	AutoRenew *string `pulumi:"autoRenew"`
 	// Whether to use coupons automatically. Default value: `true`.
 	AutoUseCoupon *bool `pulumi:"autoUseCoupon"`
-	// (Available since 1.284.0) The connection string of the AI cluster endpoint.
+	// (String, Available since 1.284.0) The connection string of the AI cluster endpoint.
 	ConnectionString *string `pulumi:"connectionString"`
 	// The description of the AI DB cluster.
 	DbClusterDescription *string `pulumi:"dbClusterDescription"`
 	// The ID of the associated DB cluster.
 	DbClusterId *string `pulumi:"dbClusterId"`
-	// The DB node class of the AI cluster.
+	// The DB node class of the AI cluster. The specification must be available in the target region and compatible with `modelName` and the GPU card type; otherwise, the request fails with `P_ILLEGAL_CUSTOM_SPEC`. For custom models, refer to `DescribeAvailableModels` and its `Items[].DBInstanceClass` field for the deployment specifications registered for the model.
 	DbNodeClass *string `pulumi:"dbNodeClass"`
 	// The extension type. Valid values: `maas`, `custom`.
 	Extension *string `pulumi:"extension"`
@@ -185,11 +187,13 @@ type aiclusterState struct {
 	KubeType *string `pulumi:"kubeType"`
 	// The model name. Example: `Qwen3.5-9B`.
 	ModelName *string `pulumi:"modelName"`
-	// The model type. Example: `public`.
+	// (String) The model type. Example: `public`.
 	ModelType *string `pulumi:"modelType"`
 	// The billing method. Valid values: `Postpaid`, `Prepaid`.
 	PayType *string `pulumi:"payType"`
-	// The subscription period.
+	// The subscription period type. It is required when `payType` is `Prepaid`. Supported values:
+	// - `Year`: Yearly subscription; `usedTime` is the number of years.
+	// - `Month`: Monthly subscription; `usedTime` is the number of months.
 	Period *string `pulumi:"period"`
 	// The promotion code.
 	PromotionCode *string `pulumi:"promotionCode"`
@@ -197,9 +201,9 @@ type aiclusterState struct {
 	RegionId *string `pulumi:"regionId"`
 	// The security group ID.
 	SecurityGroupId *string `pulumi:"securityGroupId"`
-	// The status of the AI cluster.
+	// (String) The status of the AI cluster.
 	Status *string `pulumi:"status"`
-	// The subscription duration.
+	// The subscription duration, in units of `period`. It is required when `payType` is `Prepaid`. The value must be an integer from `1` to `9` when `period` is `Month`, or from `1` to `3` when `period` is `Year`.
 	UsedTime *string `pulumi:"usedTime"`
 	// The VPC ID.
 	VpcId *string `pulumi:"vpcId"`
@@ -210,19 +214,19 @@ type aiclusterState struct {
 }
 
 type AiclusterState struct {
-	// (Sensitive, Available since 1.284.0) The API key for accessing the AI cluster. This field is marked as sensitive and will be hidden in pulumi preview/apply output. To retrieve its value, use `terraform output` with `-json` flag or read from state file directly.
+	// (Sensitive, String, Available since 1.284.0) The API key for accessing the AI cluster. This field is marked as sensitive and will be hidden in pulumi preview/apply output. To retrieve its value, use `terraform output` with `-json` flag or read from state file directly.
 	ApiKey pulumi.StringPtrInput
 	// Whether to enable auto-renewal.
 	AutoRenew pulumi.StringPtrInput
 	// Whether to use coupons automatically. Default value: `true`.
 	AutoUseCoupon pulumi.BoolPtrInput
-	// (Available since 1.284.0) The connection string of the AI cluster endpoint.
+	// (String, Available since 1.284.0) The connection string of the AI cluster endpoint.
 	ConnectionString pulumi.StringPtrInput
 	// The description of the AI DB cluster.
 	DbClusterDescription pulumi.StringPtrInput
 	// The ID of the associated DB cluster.
 	DbClusterId pulumi.StringPtrInput
-	// The DB node class of the AI cluster.
+	// The DB node class of the AI cluster. The specification must be available in the target region and compatible with `modelName` and the GPU card type; otherwise, the request fails with `P_ILLEGAL_CUSTOM_SPEC`. For custom models, refer to `DescribeAvailableModels` and its `Items[].DBInstanceClass` field for the deployment specifications registered for the model.
 	DbNodeClass pulumi.StringPtrInput
 	// The extension type. Valid values: `maas`, `custom`.
 	Extension pulumi.StringPtrInput
@@ -232,11 +236,13 @@ type AiclusterState struct {
 	KubeType pulumi.StringPtrInput
 	// The model name. Example: `Qwen3.5-9B`.
 	ModelName pulumi.StringPtrInput
-	// The model type. Example: `public`.
+	// (String) The model type. Example: `public`.
 	ModelType pulumi.StringPtrInput
 	// The billing method. Valid values: `Postpaid`, `Prepaid`.
 	PayType pulumi.StringPtrInput
-	// The subscription period.
+	// The subscription period type. It is required when `payType` is `Prepaid`. Supported values:
+	// - `Year`: Yearly subscription; `usedTime` is the number of years.
+	// - `Month`: Monthly subscription; `usedTime` is the number of months.
 	Period pulumi.StringPtrInput
 	// The promotion code.
 	PromotionCode pulumi.StringPtrInput
@@ -244,9 +250,9 @@ type AiclusterState struct {
 	RegionId pulumi.StringPtrInput
 	// The security group ID.
 	SecurityGroupId pulumi.StringPtrInput
-	// The status of the AI cluster.
+	// (String) The status of the AI cluster.
 	Status pulumi.StringPtrInput
-	// The subscription duration.
+	// The subscription duration, in units of `period`. It is required when `payType` is `Prepaid`. The value must be an integer from `1` to `9` when `period` is `Month`, or from `1` to `3` when `period` is `Year`.
 	UsedTime pulumi.StringPtrInput
 	// The VPC ID.
 	VpcId pulumi.StringPtrInput
@@ -275,7 +281,7 @@ type aiclusterArgs struct {
 	DbClusterDescription *string `pulumi:"dbClusterDescription"`
 	// The ID of the associated DB cluster.
 	DbClusterId *string `pulumi:"dbClusterId"`
-	// The DB node class of the AI cluster.
+	// The DB node class of the AI cluster. The specification must be available in the target region and compatible with `modelName` and the GPU card type; otherwise, the request fails with `P_ILLEGAL_CUSTOM_SPEC`. For custom models, refer to `DescribeAvailableModels` and its `Items[].DBInstanceClass` field for the deployment specifications registered for the model.
 	DbNodeClass string `pulumi:"dbNodeClass"`
 	// The extension type. Valid values: `maas`, `custom`.
 	Extension *string `pulumi:"extension"`
@@ -287,7 +293,9 @@ type aiclusterArgs struct {
 	ModelName *string `pulumi:"modelName"`
 	// The billing method. Valid values: `Postpaid`, `Prepaid`.
 	PayType string `pulumi:"payType"`
-	// The subscription period.
+	// The subscription period type. It is required when `payType` is `Prepaid`. Supported values:
+	// - `Year`: Yearly subscription; `usedTime` is the number of years.
+	// - `Month`: Monthly subscription; `usedTime` is the number of months.
 	Period *string `pulumi:"period"`
 	// The promotion code.
 	PromotionCode *string `pulumi:"promotionCode"`
@@ -295,7 +303,7 @@ type aiclusterArgs struct {
 	RegionId string `pulumi:"regionId"`
 	// The security group ID.
 	SecurityGroupId *string `pulumi:"securityGroupId"`
-	// The subscription duration.
+	// The subscription duration, in units of `period`. It is required when `payType` is `Prepaid`. The value must be an integer from `1` to `9` when `period` is `Month`, or from `1` to `3` when `period` is `Year`.
 	UsedTime *string `pulumi:"usedTime"`
 	// The VPC ID.
 	VpcId string `pulumi:"vpcId"`
@@ -315,7 +323,7 @@ type AiclusterArgs struct {
 	DbClusterDescription pulumi.StringPtrInput
 	// The ID of the associated DB cluster.
 	DbClusterId pulumi.StringPtrInput
-	// The DB node class of the AI cluster.
+	// The DB node class of the AI cluster. The specification must be available in the target region and compatible with `modelName` and the GPU card type; otherwise, the request fails with `P_ILLEGAL_CUSTOM_SPEC`. For custom models, refer to `DescribeAvailableModels` and its `Items[].DBInstanceClass` field for the deployment specifications registered for the model.
 	DbNodeClass pulumi.StringInput
 	// The extension type. Valid values: `maas`, `custom`.
 	Extension pulumi.StringPtrInput
@@ -327,7 +335,9 @@ type AiclusterArgs struct {
 	ModelName pulumi.StringPtrInput
 	// The billing method. Valid values: `Postpaid`, `Prepaid`.
 	PayType pulumi.StringInput
-	// The subscription period.
+	// The subscription period type. It is required when `payType` is `Prepaid`. Supported values:
+	// - `Year`: Yearly subscription; `usedTime` is the number of years.
+	// - `Month`: Monthly subscription; `usedTime` is the number of months.
 	Period pulumi.StringPtrInput
 	// The promotion code.
 	PromotionCode pulumi.StringPtrInput
@@ -335,7 +345,7 @@ type AiclusterArgs struct {
 	RegionId pulumi.StringInput
 	// The security group ID.
 	SecurityGroupId pulumi.StringPtrInput
-	// The subscription duration.
+	// The subscription duration, in units of `period`. It is required when `payType` is `Prepaid`. The value must be an integer from `1` to `9` when `period` is `Month`, or from `1` to `3` when `period` is `Year`.
 	UsedTime pulumi.StringPtrInput
 	// The VPC ID.
 	VpcId pulumi.StringInput
@@ -432,7 +442,7 @@ func (o AiclusterOutput) ToAiclusterOutputWithContext(ctx context.Context) Aiclu
 	return o
 }
 
-// (Sensitive, Available since 1.284.0) The API key for accessing the AI cluster. This field is marked as sensitive and will be hidden in pulumi preview/apply output. To retrieve its value, use `terraform output` with `-json` flag or read from state file directly.
+// (Sensitive, String, Available since 1.284.0) The API key for accessing the AI cluster. This field is marked as sensitive and will be hidden in pulumi preview/apply output. To retrieve its value, use `terraform output` with `-json` flag or read from state file directly.
 func (o AiclusterOutput) ApiKey() pulumi.StringOutput {
 	return o.ApplyT(func(v *Aicluster) pulumi.StringOutput { return v.ApiKey }).(pulumi.StringOutput)
 }
@@ -447,7 +457,7 @@ func (o AiclusterOutput) AutoUseCoupon() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Aicluster) pulumi.BoolPtrOutput { return v.AutoUseCoupon }).(pulumi.BoolPtrOutput)
 }
 
-// (Available since 1.284.0) The connection string of the AI cluster endpoint.
+// (String, Available since 1.284.0) The connection string of the AI cluster endpoint.
 func (o AiclusterOutput) ConnectionString() pulumi.StringOutput {
 	return o.ApplyT(func(v *Aicluster) pulumi.StringOutput { return v.ConnectionString }).(pulumi.StringOutput)
 }
@@ -462,7 +472,7 @@ func (o AiclusterOutput) DbClusterId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Aicluster) pulumi.StringPtrOutput { return v.DbClusterId }).(pulumi.StringPtrOutput)
 }
 
-// The DB node class of the AI cluster.
+// The DB node class of the AI cluster. The specification must be available in the target region and compatible with `modelName` and the GPU card type; otherwise, the request fails with `P_ILLEGAL_CUSTOM_SPEC`. For custom models, refer to `DescribeAvailableModels` and its `Items[].DBInstanceClass` field for the deployment specifications registered for the model.
 func (o AiclusterOutput) DbNodeClass() pulumi.StringOutput {
 	return o.ApplyT(func(v *Aicluster) pulumi.StringOutput { return v.DbNodeClass }).(pulumi.StringOutput)
 }
@@ -487,7 +497,7 @@ func (o AiclusterOutput) ModelName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Aicluster) pulumi.StringPtrOutput { return v.ModelName }).(pulumi.StringPtrOutput)
 }
 
-// The model type. Example: `public`.
+// (String) The model type. Example: `public`.
 func (o AiclusterOutput) ModelType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Aicluster) pulumi.StringOutput { return v.ModelType }).(pulumi.StringOutput)
 }
@@ -497,7 +507,9 @@ func (o AiclusterOutput) PayType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Aicluster) pulumi.StringOutput { return v.PayType }).(pulumi.StringOutput)
 }
 
-// The subscription period.
+// The subscription period type. It is required when `payType` is `Prepaid`. Supported values:
+// - `Year`: Yearly subscription; `usedTime` is the number of years.
+// - `Month`: Monthly subscription; `usedTime` is the number of months.
 func (o AiclusterOutput) Period() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Aicluster) pulumi.StringPtrOutput { return v.Period }).(pulumi.StringPtrOutput)
 }
@@ -517,12 +529,12 @@ func (o AiclusterOutput) SecurityGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Aicluster) pulumi.StringPtrOutput { return v.SecurityGroupId }).(pulumi.StringPtrOutput)
 }
 
-// The status of the AI cluster.
+// (String) The status of the AI cluster.
 func (o AiclusterOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Aicluster) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
 
-// The subscription duration.
+// The subscription duration, in units of `period`. It is required when `payType` is `Prepaid`. The value must be an integer from `1` to `9` when `period` is `Month`, or from `1` to `3` when `period` is `Year`.
 func (o AiclusterOutput) UsedTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Aicluster) pulumi.StringPtrOutput { return v.UsedTime }).(pulumi.StringPtrOutput)
 }

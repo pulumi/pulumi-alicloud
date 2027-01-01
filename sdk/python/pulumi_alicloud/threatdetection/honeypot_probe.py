@@ -39,13 +39,13 @@ class HoneypotProbeArgs:
         :param pulumi.Input[_builtins.str] display_name: Probe display name.
         :param pulumi.Input[_builtins.str] probe_type: Probe type, support `host_probe` and `vpc_black_hole_probe`.
         :param pulumi.Input[_builtins.bool] arp: ARP spoofing detection.**true**: Enable **false**: Disabled
-        :param pulumi.Input[Sequence[pulumi.Input['HoneypotProbeHoneypotBindListArgs']]] honeypot_bind_lists: Configure the service.See the following `Block HoneypotBindList`.
+        :param pulumi.Input[Sequence[pulumi.Input['HoneypotProbeHoneypotBindListArgs']]] honeypot_bind_lists: Configure the service.See the following `honeypot_bind_list` below.
         :param pulumi.Input[_builtins.bool] ping: Ping scan detection. Value: **true**: Enable **false**: Disabled
         :param pulumi.Input[_builtins.str] probe_version: The version of the probe.
         :param pulumi.Input[_builtins.str] proxy_ip: The IP address of the proxy.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] service_ip_lists: Listen to the IP address list.
-        :param pulumi.Input[_builtins.str] uuid: Machine uuid, **probe_type** is `host_probe`. This value cannot be empty.
-        :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC. **probe_type** is `vpc_black_hole_probe`. This value cannot be empty.
+        :param pulumi.Input[_builtins.str] uuid: Machine uuid, `probe_type` is `host_probe`. This value cannot be empty. It conflicts with `vpc_id`.
+        :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC. `probe_type` is `vpc_black_hole_probe`. This value cannot be empty. It conflicts with `uuid`.
         """
         pulumi.set(__self__, "control_node_id", control_node_id)
         pulumi.set(__self__, "display_name", display_name)
@@ -119,7 +119,7 @@ class HoneypotProbeArgs:
     @pulumi.getter(name="honeypotBindLists")
     def honeypot_bind_lists(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['HoneypotProbeHoneypotBindListArgs']]]]:
         """
-        Configure the service.See the following `Block HoneypotBindList`.
+        Configure the service.See the following `honeypot_bind_list` below.
         """
         return pulumi.get(self, "honeypot_bind_lists")
 
@@ -179,7 +179,7 @@ class HoneypotProbeArgs:
     @pulumi.getter
     def uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Machine uuid, **probe_type** is `host_probe`. This value cannot be empty.
+        Machine uuid, `probe_type` is `host_probe`. This value cannot be empty. It conflicts with `vpc_id`.
         """
         return pulumi.get(self, "uuid")
 
@@ -191,7 +191,7 @@ class HoneypotProbeArgs:
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the VPC. **probe_type** is `vpc_black_hole_probe`. This value cannot be empty.
+        The ID of the VPC. `probe_type` is `vpc_black_hole_probe`. This value cannot be empty. It conflicts with `uuid`.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -222,16 +222,16 @@ class _HoneypotProbeState:
         :param pulumi.Input[_builtins.bool] arp: ARP spoofing detection.**true**: Enable **false**: Disabled
         :param pulumi.Input[_builtins.str] control_node_id: The ID of the management node.
         :param pulumi.Input[_builtins.str] display_name: Probe display name.
-        :param pulumi.Input[Sequence[pulumi.Input['HoneypotProbeHoneypotBindListArgs']]] honeypot_bind_lists: Configure the service.See the following `Block HoneypotBindList`.
-        :param pulumi.Input[_builtins.str] honeypot_probe_id: The first ID of the resource
+        :param pulumi.Input[Sequence[pulumi.Input['HoneypotProbeHoneypotBindListArgs']]] honeypot_bind_lists: Configure the service.See the following `honeypot_bind_list` below.
+        :param pulumi.Input[_builtins.str] honeypot_probe_id: (String) The first ID of the resource
         :param pulumi.Input[_builtins.bool] ping: Ping scan detection. Value: **true**: Enable **false**: Disabled
         :param pulumi.Input[_builtins.str] probe_type: Probe type, support `host_probe` and `vpc_black_hole_probe`.
         :param pulumi.Input[_builtins.str] probe_version: The version of the probe.
         :param pulumi.Input[_builtins.str] proxy_ip: The IP address of the proxy.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] service_ip_lists: Listen to the IP address list.
-        :param pulumi.Input[_builtins.str] status: The status of the resource
-        :param pulumi.Input[_builtins.str] uuid: Machine uuid, **probe_type** is `host_probe`. This value cannot be empty.
-        :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC. **probe_type** is `vpc_black_hole_probe`. This value cannot be empty.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
+        :param pulumi.Input[_builtins.str] uuid: Machine uuid, `probe_type` is `host_probe`. This value cannot be empty. It conflicts with `vpc_id`.
+        :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC. `probe_type` is `vpc_black_hole_probe`. This value cannot be empty. It conflicts with `uuid`.
         """
         if arp is not None:
             pulumi.set(__self__, "arp", arp)
@@ -300,7 +300,7 @@ class _HoneypotProbeState:
     @pulumi.getter(name="honeypotBindLists")
     def honeypot_bind_lists(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['HoneypotProbeHoneypotBindListArgs']]]]:
         """
-        Configure the service.See the following `Block HoneypotBindList`.
+        Configure the service.See the following `honeypot_bind_list` below.
         """
         return pulumi.get(self, "honeypot_bind_lists")
 
@@ -312,7 +312,7 @@ class _HoneypotProbeState:
     @pulumi.getter(name="honeypotProbeId")
     def honeypot_probe_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The first ID of the resource
+        (String) The first ID of the resource
         """
         return pulumi.get(self, "honeypot_probe_id")
 
@@ -384,7 +384,7 @@ class _HoneypotProbeState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 
@@ -396,7 +396,7 @@ class _HoneypotProbeState:
     @pulumi.getter
     def uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Machine uuid, **probe_type** is `host_probe`. This value cannot be empty.
+        Machine uuid, `probe_type` is `host_probe`. This value cannot be empty. It conflicts with `vpc_id`.
         """
         return pulumi.get(self, "uuid")
 
@@ -408,7 +408,7 @@ class _HoneypotProbeState:
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the VPC. **probe_type** is `vpc_black_hole_probe`. This value cannot be empty.
+        The ID of the VPC. `probe_type` is `vpc_black_hole_probe`. This value cannot be empty. It conflicts with `uuid`.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -482,14 +482,14 @@ class HoneypotProbe(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] arp: ARP spoofing detection.**true**: Enable **false**: Disabled
         :param pulumi.Input[_builtins.str] control_node_id: The ID of the management node.
         :param pulumi.Input[_builtins.str] display_name: Probe display name.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['HoneypotProbeHoneypotBindListArgs', 'HoneypotProbeHoneypotBindListArgsDict', 'outputs.HoneypotProbeHoneypotBindList']]]] honeypot_bind_lists: Configure the service.See the following `Block HoneypotBindList`.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['HoneypotProbeHoneypotBindListArgs', 'HoneypotProbeHoneypotBindListArgsDict', 'outputs.HoneypotProbeHoneypotBindList']]]] honeypot_bind_lists: Configure the service.See the following `honeypot_bind_list` below.
         :param pulumi.Input[_builtins.bool] ping: Ping scan detection. Value: **true**: Enable **false**: Disabled
         :param pulumi.Input[_builtins.str] probe_type: Probe type, support `host_probe` and `vpc_black_hole_probe`.
         :param pulumi.Input[_builtins.str] probe_version: The version of the probe.
         :param pulumi.Input[_builtins.str] proxy_ip: The IP address of the proxy.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] service_ip_lists: Listen to the IP address list.
-        :param pulumi.Input[_builtins.str] uuid: Machine uuid, **probe_type** is `host_probe`. This value cannot be empty.
-        :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC. **probe_type** is `vpc_black_hole_probe`. This value cannot be empty.
+        :param pulumi.Input[_builtins.str] uuid: Machine uuid, `probe_type` is `host_probe`. This value cannot be empty. It conflicts with `vpc_id`.
+        :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC. `probe_type` is `vpc_black_hole_probe`. This value cannot be empty. It conflicts with `uuid`.
         """
         ...
     @overload
@@ -626,16 +626,16 @@ class HoneypotProbe(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] arp: ARP spoofing detection.**true**: Enable **false**: Disabled
         :param pulumi.Input[_builtins.str] control_node_id: The ID of the management node.
         :param pulumi.Input[_builtins.str] display_name: Probe display name.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['HoneypotProbeHoneypotBindListArgs', 'HoneypotProbeHoneypotBindListArgsDict', 'outputs.HoneypotProbeHoneypotBindList']]]] honeypot_bind_lists: Configure the service.See the following `Block HoneypotBindList`.
-        :param pulumi.Input[_builtins.str] honeypot_probe_id: The first ID of the resource
+        :param pulumi.Input[Sequence[pulumi.Input[Union['HoneypotProbeHoneypotBindListArgs', 'HoneypotProbeHoneypotBindListArgsDict', 'outputs.HoneypotProbeHoneypotBindList']]]] honeypot_bind_lists: Configure the service.See the following `honeypot_bind_list` below.
+        :param pulumi.Input[_builtins.str] honeypot_probe_id: (String) The first ID of the resource
         :param pulumi.Input[_builtins.bool] ping: Ping scan detection. Value: **true**: Enable **false**: Disabled
         :param pulumi.Input[_builtins.str] probe_type: Probe type, support `host_probe` and `vpc_black_hole_probe`.
         :param pulumi.Input[_builtins.str] probe_version: The version of the probe.
         :param pulumi.Input[_builtins.str] proxy_ip: The IP address of the proxy.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] service_ip_lists: Listen to the IP address list.
-        :param pulumi.Input[_builtins.str] status: The status of the resource
-        :param pulumi.Input[_builtins.str] uuid: Machine uuid, **probe_type** is `host_probe`. This value cannot be empty.
-        :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC. **probe_type** is `vpc_black_hole_probe`. This value cannot be empty.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
+        :param pulumi.Input[_builtins.str] uuid: Machine uuid, `probe_type` is `host_probe`. This value cannot be empty. It conflicts with `vpc_id`.
+        :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC. `probe_type` is `vpc_black_hole_probe`. This value cannot be empty. It conflicts with `uuid`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -716,7 +716,7 @@ class HoneypotProbe(pulumi.CustomResource):
     @pulumi.getter(name="honeypotBindLists")
     def honeypot_bind_lists(self) -> pulumi.Output[Optional[Sequence['outputs.HoneypotProbeHoneypotBindList']]]:
         """
-        Configure the service.See the following `Block HoneypotBindList`.
+        Configure the service.See the following `honeypot_bind_list` below.
         """
         return pulumi.get(self, "honeypot_bind_lists")
 
@@ -724,7 +724,7 @@ class HoneypotProbe(pulumi.CustomResource):
     @pulumi.getter(name="honeypotProbeId")
     def honeypot_probe_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The first ID of the resource
+        (String) The first ID of the resource
         """
         return pulumi.get(self, "honeypot_probe_id")
 
@@ -772,7 +772,7 @@ class HoneypotProbe(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 
@@ -780,7 +780,7 @@ class HoneypotProbe(pulumi.CustomResource):
     @pulumi.getter
     def uuid(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Machine uuid, **probe_type** is `host_probe`. This value cannot be empty.
+        Machine uuid, `probe_type` is `host_probe`. This value cannot be empty. It conflicts with `vpc_id`.
         """
         return pulumi.get(self, "uuid")
 
@@ -788,7 +788,7 @@ class HoneypotProbe(pulumi.CustomResource):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The ID of the VPC. **probe_type** is `vpc_black_hole_probe`. This value cannot be empty.
+        The ID of the VPC. `probe_type` is `vpc_black_hole_probe`. This value cannot be empty. It conflicts with `uuid`.
         """
         return pulumi.get(self, "vpc_id")
 

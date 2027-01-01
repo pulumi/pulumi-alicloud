@@ -91,14 +91,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:quotas/quotaAlarm:QuotaAlarm")
 public class QuotaAlarm extends com.pulumi.resources.CustomResource {
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public Output<String> createTime() {
@@ -175,32 +175,28 @@ public class QuotaAlarm extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.threshold);
     }
     /**
-     * The threshold percent of Quota Alarm.
+     * The threshold percent of Quota Alarm. Exactly one of `thresholdPercent` and `threshold` must be specified.
      * 
      */
     @Export(name="thresholdPercent", refs={Double.class}, tree="[0]")
     private Output</* @Nullable */ Double> thresholdPercent;
 
     /**
-     * @return The threshold percent of Quota Alarm.
+     * @return The threshold percent of Quota Alarm. Exactly one of `thresholdPercent` and `threshold` must be specified.
      * 
      */
     public Output<Optional<Double>> thresholdPercent() {
         return Codegen.optional(this.thresholdPercent);
     }
     /**
-     * Quota alarm type. Value:
-     * - used: Quota used alarm.
-     * - usable: alarm for the remaining available quota.
+     * Quota alarm type. Supported values:
      * 
      */
     @Export(name="thresholdType", refs={String.class}, tree="[0]")
     private Output<String> thresholdType;
 
     /**
-     * @return Quota alarm type. Value:
-     * - used: Quota used alarm.
-     * - usable: alarm for the remaining available quota.
+     * @return Quota alarm type. Supported values:
      * 
      */
     public Output<String> thresholdType() {

@@ -13,12 +13,12 @@ import java.util.Objects;
 @CustomType
 public final class GetDbInstancePlansPlan {
     /**
-     * @return The name of the Plan.
+     * @return (String) The name of the Plan.
      * 
      */
     private String dbInstancePlanName;
     /**
-     * @return The ID of the resource. The value formats as `&lt;db_instance_id&gt;:&lt;plan_id&gt;`.
+     * @return (String) The ID of the resource. The value formats as `&lt;db_instance_id&gt;:&lt;plan_id&gt;`.
      * 
      */
     private String id;
@@ -27,14 +27,18 @@ public final class GetDbInstancePlansPlan {
      * 
      */
     private List<GetDbInstancePlansPlanPlanConfig> planConfigs;
+    /**
+     * @return (String) The description of the Plan.
+     * 
+     */
     private String planDesc;
     /**
-     * @return The end time of the Plan.
+     * @return (String) The end time of the Plan.
      * 
      */
     private String planEndDate;
     /**
-     * @return The ID of DB Instance Plan.
+     * @return (String) The ID of DB Instance Plan.
      * 
      */
     private String planId;
@@ -44,7 +48,7 @@ public final class GetDbInstancePlansPlan {
      */
     private String planScheduleType;
     /**
-     * @return The start time of the Plan.
+     * @return (String) The start time of the Plan.
      * 
      */
     private String planStartDate;
@@ -54,21 +58,21 @@ public final class GetDbInstancePlansPlan {
      */
     private String planType;
     /**
-     * @return The Status of the Plan.
+     * @return Planning Status. Valid values: `active`, `cancel`, `deleted`, `finished`.
      * 
      */
     private String status;
 
     private GetDbInstancePlansPlan() {}
     /**
-     * @return The name of the Plan.
+     * @return (String) The name of the Plan.
      * 
      */
     public String dbInstancePlanName() {
         return this.dbInstancePlanName;
     }
     /**
-     * @return The ID of the resource. The value formats as `&lt;db_instance_id&gt;:&lt;plan_id&gt;`.
+     * @return (String) The ID of the resource. The value formats as `&lt;db_instance_id&gt;:&lt;plan_id&gt;`.
      * 
      */
     public String id() {
@@ -81,18 +85,22 @@ public final class GetDbInstancePlansPlan {
     public List<GetDbInstancePlansPlanPlanConfig> planConfigs() {
         return this.planConfigs;
     }
+    /**
+     * @return (String) The description of the Plan.
+     * 
+     */
     public String planDesc() {
         return this.planDesc;
     }
     /**
-     * @return The end time of the Plan.
+     * @return (String) The end time of the Plan.
      * 
      */
     public String planEndDate() {
         return this.planEndDate;
     }
     /**
-     * @return The ID of DB Instance Plan.
+     * @return (String) The ID of DB Instance Plan.
      * 
      */
     public String planId() {
@@ -106,7 +114,7 @@ public final class GetDbInstancePlansPlan {
         return this.planScheduleType;
     }
     /**
-     * @return The start time of the Plan.
+     * @return (String) The start time of the Plan.
      * 
      */
     public String planStartDate() {
@@ -120,7 +128,7 @@ public final class GetDbInstancePlansPlan {
         return this.planType;
     }
     /**
-     * @return The Status of the Plan.
+     * @return Planning Status. Valid values: `active`, `cancel`, `deleted`, `finished`.
      * 
      */
     public String status() {

@@ -11,74 +11,74 @@ import java.util.Objects;
 @CustomType
 public final class GetApiKeysKey {
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     private String createTime;
     /**
-     * @return The description of the API key.
+     * @return (String) The description of the API key.
      * 
      */
     private String description;
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     private String id;
     /**
-     * @return The ID of the API key.
+     * @return (String) The ID of the API key.
      * 
      */
     private String keyId;
     /**
-     * @return The name of the API key.
+     * @return (String) The name of the API key.
      * 
      */
     private String keyName;
     /**
-     * @return The prefix of the API key.
+     * @return (String) The prefix of the API key.
      * 
      */
     private String keyPrefix;
 
     private GetApiKeysKey() {}
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The description of the API key.
+     * @return (String) The description of the API key.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ID of the API key.
+     * @return (String) The ID of the API key.
      * 
      */
     public String keyId() {
         return this.keyId;
     }
     /**
-     * @return The name of the API key.
+     * @return (String) The name of the API key.
      * 
      */
     public String keyName() {
         return this.keyName;
     }
     /**
-     * @return The prefix of the API key.
+     * @return (String) The prefix of the API key.
      * 
      */
     public String keyPrefix() {

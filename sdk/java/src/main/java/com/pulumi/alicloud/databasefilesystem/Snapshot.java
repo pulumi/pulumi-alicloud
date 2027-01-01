@@ -17,11 +17,11 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
- * &gt; **NOTE:** This resource has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS](https://help.aliyun.com/en/dbfs/).
+ * &gt; **DEPRECATED:** This resource has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS](https://www.alibabacloud.com/help/en/dbfs/).
  * 
  * Provides a Database File System (DBFS) Snapshot resource.
  * 
- * For information about Database File System (DBFS) Snapshot and how to use it, see [What is Snapshot](https://help.aliyun.com/zh/dbfs/developer-reference/api-dbfs-2020-04-18-createsnapshot).
+ * For information about Database File System (DBFS) Snapshot and how to use it, see [What is Snapshot](https://www.alibabacloud.com/help/en/dbfs/developer-reference/api-dbfs-2020-04-18-createsnapshot).
  * 
  * &gt; **NOTE:** Available since v1.156.0.
  * 
@@ -84,14 +84,18 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:databasefilesystem/snapshot:Snapshot")
 public class Snapshot extends com.pulumi.resources.CustomResource {
     /**
-     * The description of the snapshot. The `description` must be `2` to `256` characters in length. It cannot start with `http://` or `https://`. **NOTE:** From version 1.233.1, `description` can be modified.
+     * The description of the snapshot. The `description` must be `2` to `256` characters in length. It cannot start with `http://` or `https://`.
+     * 
+     * &gt; **NOTE:** From version 1.233.1, `description` can be modified.
      * 
      */
     @Export(name="description", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> description;
 
     /**
-     * @return The description of the snapshot. The `description` must be `2` to `256` characters in length. It cannot start with `http://` or `https://`. **NOTE:** From version 1.233.1, `description` can be modified.
+     * @return The description of the snapshot. The `description` must be `2` to `256` characters in length. It cannot start with `http://` or `https://`.
+     * 
+     * &gt; **NOTE:** From version 1.233.1, `description` can be modified.
      * 
      */
     public Output<Optional<String>> description() {
@@ -140,28 +144,32 @@ public class Snapshot extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.retentionDays);
     }
     /**
-     * The name of the snapshot. The `snapshotName` must be `2` to `128` characters in length. It must start with a large or small letter or Chinese, and cannot start with `http://`, `https://`, `auto` or `dbfs-auto`. It can contain numbers, colons (:), underscores (_), or hyphens (-). **NOTE:** From version 1.233.1, `snapshotName` can be modified.
+     * The name of the snapshot. The `snapshotName` must be `2` to `128` characters in length. It must start with a large or small letter or Chinese, and cannot start with `http://`, `https://`, `auto` or `dbfs-auto`. It can contain numbers, colons (:), underscores (_), or hyphens (-).
+     * 
+     * &gt; **NOTE:** From version 1.233.1, `snapshotName` can be modified.
      * 
      */
     @Export(name="snapshotName", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> snapshotName;
 
     /**
-     * @return The name of the snapshot. The `snapshotName` must be `2` to `128` characters in length. It must start with a large or small letter or Chinese, and cannot start with `http://`, `https://`, `auto` or `dbfs-auto`. It can contain numbers, colons (:), underscores (_), or hyphens (-). **NOTE:** From version 1.233.1, `snapshotName` can be modified.
+     * @return The name of the snapshot. The `snapshotName` must be `2` to `128` characters in length. It must start with a large or small letter or Chinese, and cannot start with `http://`, `https://`, `auto` or `dbfs-auto`. It can contain numbers, colons (:), underscores (_), or hyphens (-).
+     * 
+     * &gt; **NOTE:** From version 1.233.1, `snapshotName` can be modified.
      * 
      */
     public Output<Optional<String>> snapshotName() {
         return Codegen.optional(this.snapshotName);
     }
     /**
-     * The status of the Snapshot.
+     * (String) The status of the Snapshot.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the Snapshot.
+     * @return (String) The status of the Snapshot.
      * 
      */
     public Output<String> status() {

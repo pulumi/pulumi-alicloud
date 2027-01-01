@@ -153,14 +153,14 @@ public class Attachment extends com.pulumi.resources.CustomResource {
         return this.backendServers;
     }
     /**
-     * Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to false.
+     * Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to `false`.
      * 
      */
     @Export(name="deleteProtectionValidation", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> deleteProtectionValidation;
 
     /**
-     * @return Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to false.
+     * @return Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to `false`.
      * 
      */
     public Output<Optional<Boolean>> deleteProtectionValidation() {
@@ -195,28 +195,28 @@ public class Attachment extends com.pulumi.resources.CustomResource {
         return this.loadBalancerId;
     }
     /**
-     * Type of the instances. Valid value ecs, eni. Default to ecs.
+     * Type of the instances. Valid value ecs, eni. Default to `ecs`. Valid values: `eni`, `ecs`.
      * 
      */
     @Export(name="serverType", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> serverType;
 
     /**
-     * @return Type of the instances. Valid value ecs, eni. Default to ecs.
+     * @return Type of the instances. Valid value ecs, eni. Default to `ecs`. Valid values: `eni`, `ecs`.
      * 
      */
     public Output<Optional<String>> serverType() {
         return Codegen.optional(this.serverType);
     }
     /**
-     * Weight of the instances. Valid value range: [0-100]. Default to 100.
+     * Weight of the instances. Valid value range: [0-100]. Default to `100`.
      * 
      */
     @Export(name="weight", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> weight;
 
     /**
-     * @return Weight of the instances. Valid value range: [0-100]. Default to 100.
+     * @return Weight of the instances. Valid value range: [0-100]. Default to `100`.
      * 
      */
     public Output<Optional<Integer>> weight() {

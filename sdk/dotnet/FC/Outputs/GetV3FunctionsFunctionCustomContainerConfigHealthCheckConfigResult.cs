@@ -14,27 +14,27 @@ namespace Pulumi.AliCloud.FC.Outputs
     public sealed class GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigResult
     {
         /// <summary>
-        /// The health check failure threshold. The system considers the health check failure when the health check fails. The value range is 1~120. The default value is 3.
+        /// (Int) The health check failure threshold. The system considers the health check failure when the health check fails. The value range is 1~120. The default value is 3.
         /// </summary>
         public readonly int FailureThreshold;
         /// <summary>
-        /// The URL of the container's custom health check. No more than 2048 characters in length.
+        /// (String) The URL of the container's custom health check. No more than 2048 characters in length.
         /// </summary>
         public readonly string HttpGetUrl;
         /// <summary>
-        /// The delay between the start of the container and the initiation of the health check. Value range 0~120. The default value is 0.
+        /// (Int) The delay between the start of the container and the initiation of the health check. Value range 0~120. The default value is 0.
         /// </summary>
         public readonly int InitialDelaySeconds;
         /// <summary>
-        /// Health check cycle. The value range is 1~120. The default value is 3.
+        /// (Int) Health check cycle. The value range is 1~120. The default value is 3.
         /// </summary>
         public readonly int PeriodSeconds;
         /// <summary>
-        /// The threshold for the number of successful health checks. When the threshold is reached, the system considers that the health check is successful. The value range is 1~120. The default value is 1.
+        /// (Int) The threshold for the number of successful health checks. When the threshold is reached, the system considers that the health check is successful. The value range is 1~120. The default value is 1.
         /// </summary>
         public readonly int SuccessThreshold;
         /// <summary>
-        /// Health check timeout. Value range 1~3. The default value is 1.
+        /// (Int) Health check timeout. Value range 1~3. The default value is 1.
         /// </summary>
         public readonly int TimeoutSeconds;
 

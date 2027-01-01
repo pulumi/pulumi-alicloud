@@ -18,14 +18,14 @@ public final class GetSnapshotsPlainArgs extends com.pulumi.resources.InvokeArgs
     public static final GetSnapshotsPlainArgs Empty = new GetSnapshotsPlainArgs();
 
     /**
-     * The bucket name of OSS. While sourceType equals `OSS`, this parameter must be set.
+     * The bucket name of OSS. While `sourceType` equals `OSS`, this parameter must be set.
      * 
      */
     @Import(name="bucket")
     private @Nullable String bucket;
 
     /**
-     * @return The bucket name of OSS. While sourceType equals `OSS`, this parameter must be set.
+     * @return The bucket name of OSS. While `sourceType` equals `OSS`, this parameter must be set.
      * 
      */
     public Optional<String> bucket() {
@@ -33,14 +33,18 @@ public final class GetSnapshotsPlainArgs extends com.pulumi.resources.InvokeArgs
     }
 
     /**
-     * Timestamp of Snapshot completion. Note The time format of the API adopts the ISO 8601 format, such as 2021-07-09T15:45:30CST or 2021-07-09T07:45:30Z. **Note**: While `completeTimeChecker` equals `BETWEEN`, this field should be formatted such as `&#34;2021-08-20T14:17:15CST,2021-08-26T14:17:15CST&#34;`, The first part of this string is the start time, the second part is the end time, and the two parts should be separated by commas.
+     * Timestamp of Snapshot completion. Note The time format of the API adopts the ISO 8601 format, such as 2021-07-09T15:45:30CST or 2021-07-09T07:45:30Z.
+     * 
+     * &gt; **NOTE:** : While `completeTimeChecker` equals `BETWEEN`, this field should be formatted such as `&#34;2021-08-20T14:17:15CST,2021-08-26T14:17:15CST&#34;`, The first part of this string is the start time, the second part is the end time, and the two parts should be separated by commas.
      * 
      */
     @Import(name="completeTime")
     private @Nullable String completeTime;
 
     /**
-     * @return Timestamp of Snapshot completion. Note The time format of the API adopts the ISO 8601 format, such as 2021-07-09T15:45:30CST or 2021-07-09T07:45:30Z. **Note**: While `completeTimeChecker` equals `BETWEEN`, this field should be formatted such as `&#34;2021-08-20T14:17:15CST,2021-08-26T14:17:15CST&#34;`, The first part of this string is the start time, the second part is the end time, and the two parts should be separated by commas.
+     * @return Timestamp of Snapshot completion. Note The time format of the API adopts the ISO 8601 format, such as 2021-07-09T15:45:30CST or 2021-07-09T07:45:30Z.
+     * 
+     * &gt; **NOTE:** : While `completeTimeChecker` equals `BETWEEN`, this field should be formatted such as `&#34;2021-08-20T14:17:15CST,2021-08-26T14:17:15CST&#34;`, The first part of this string is the start time, the second part is the end time, and the two parts should be separated by commas.
      * 
      */
     public Optional<String> completeTime() {
@@ -48,14 +52,14 @@ public final class GetSnapshotsPlainArgs extends com.pulumi.resources.InvokeArgs
     }
 
     /**
-     * Complete time filter operator. Optional values: `MATCH_TERM`, `GREATER_THAN`, `GREATER_THAN_OR_EQUAL`, `LESS_THAN`, `LESS_THAN_OR_EQUAL`, `BETWEEN`.
+     * Complete time filter operator. Optional values: `MATCH_TERM`, `GREATER_THAN`, `GREATER_THAN_OR_EQUAL`, `LESS_THAN`, `LESS_THAN_OR_EQUAL`, `BETWEEN`. Valid values: `MATCH_TERM`, `GREATER_THAN`, `GREATER_THAN_OR_EQUAL`, `LESS_THAN`, `LESS_THAN_OR_EQUAL`, `BETWEEN`, `IN`, `NOT_IN`.
      * 
      */
     @Import(name="completeTimeChecker")
     private @Nullable String completeTimeChecker;
 
     /**
-     * @return Complete time filter operator. Optional values: `MATCH_TERM`, `GREATER_THAN`, `GREATER_THAN_OR_EQUAL`, `LESS_THAN`, `LESS_THAN_OR_EQUAL`, `BETWEEN`.
+     * @return Complete time filter operator. Optional values: `MATCH_TERM`, `GREATER_THAN`, `GREATER_THAN_OR_EQUAL`, `LESS_THAN`, `LESS_THAN_OR_EQUAL`, `BETWEEN`. Valid values: `MATCH_TERM`, `GREATER_THAN`, `GREATER_THAN_OR_EQUAL`, `LESS_THAN`, `LESS_THAN_OR_EQUAL`, `BETWEEN`, `IN`, `NOT_IN`.
      * 
      */
     public Optional<String> completeTimeChecker() {
@@ -63,14 +67,18 @@ public final class GetSnapshotsPlainArgs extends com.pulumi.resources.InvokeArgs
     }
 
     /**
-     * File system creation timestamp of Nas. While sourceType equals `NAS`, this parameter must be set. **Note** The time format of the API adopts the ISO 8601 format, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
+     * File system creation timestamp of Nas. While `sourceType` equals `NAS`, this parameter must be set.
+     * 
+     * &gt; **NOTE:** The time format of the API adopts the ISO 8601 format, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
      * 
      */
     @Import(name="createTime")
     private @Nullable String createTime;
 
     /**
-     * @return File system creation timestamp of Nas. While sourceType equals `NAS`, this parameter must be set. **Note** The time format of the API adopts the ISO 8601 format, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
+     * @return File system creation timestamp of Nas. While `sourceType` equals `NAS`, this parameter must be set.
+     * 
+     * &gt; **NOTE:** The time format of the API adopts the ISO 8601 format, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
      * 
      */
     public Optional<String> createTime() {
@@ -78,14 +86,14 @@ public final class GetSnapshotsPlainArgs extends com.pulumi.resources.InvokeArgs
     }
 
     /**
-     * The File System ID of Nas. While sourceType equals `NAS`, this parameter must be set.
+     * The File System ID of Nas. While `sourceType` equals `NAS`, this parameter must be set.
      * 
      */
     @Import(name="fileSystemId")
     private @Nullable String fileSystemId;
 
     /**
-     * @return The File System ID of Nas. While sourceType equals `NAS`, this parameter must be set.
+     * @return The File System ID of Nas. While `sourceType` equals `NAS`, this parameter must be set.
      * 
      */
     public Optional<String> fileSystemId() {
@@ -108,23 +116,31 @@ public final class GetSnapshotsPlainArgs extends com.pulumi.resources.InvokeArgs
     }
 
     /**
-     * The ID of ECS instance. The ecs backup client must have been installed on the host. While sourceType equals `ECS_FILE`, this parameter must be set.
+     * The ID of ECS instance. The ecs backup client must have been installed on the host. While `sourceType` equals `ECS_FILE`, this parameter must be set.
      * 
      */
     @Import(name="instanceId")
     private @Nullable String instanceId;
 
     /**
-     * @return The ID of ECS instance. The ecs backup client must have been installed on the host. While sourceType equals `ECS_FILE`, this parameter must be set.
+     * @return The ID of ECS instance. The ecs backup client must have been installed on the host. While `sourceType` equals `ECS_FILE`, this parameter must be set.
      * 
      */
     public Optional<String> instanceId() {
         return Optional.ofNullable(this.instanceId);
     }
 
+    /**
+     * The limit of snapshots to query.
+     * 
+     */
     @Import(name="limit")
     private @Nullable Integer limit;
 
+    /**
+     * @return The limit of snapshots to query.
+     * 
+     */
     public Optional<Integer> limit() {
         return Optional.ofNullable(this.limit);
     }
@@ -144,9 +160,17 @@ public final class GetSnapshotsPlainArgs extends com.pulumi.resources.InvokeArgs
         return Optional.ofNullable(this.outputFile);
     }
 
+    /**
+     * The query string used to filter snapshots.
+     * 
+     */
     @Import(name="query")
     private @Nullable String query;
 
+    /**
+     * @return The query string used to filter snapshots.
+     * 
+     */
     public Optional<String> query() {
         return Optional.ofNullable(this.query);
     }
@@ -233,7 +257,7 @@ public final class GetSnapshotsPlainArgs extends com.pulumi.resources.InvokeArgs
         }
 
         /**
-         * @param bucket The bucket name of OSS. While sourceType equals `OSS`, this parameter must be set.
+         * @param bucket The bucket name of OSS. While `sourceType` equals `OSS`, this parameter must be set.
          * 
          * @return builder
          * 
@@ -244,7 +268,9 @@ public final class GetSnapshotsPlainArgs extends com.pulumi.resources.InvokeArgs
         }
 
         /**
-         * @param completeTime Timestamp of Snapshot completion. Note The time format of the API adopts the ISO 8601 format, such as 2021-07-09T15:45:30CST or 2021-07-09T07:45:30Z. **Note**: While `completeTimeChecker` equals `BETWEEN`, this field should be formatted such as `&#34;2021-08-20T14:17:15CST,2021-08-26T14:17:15CST&#34;`, The first part of this string is the start time, the second part is the end time, and the two parts should be separated by commas.
+         * @param completeTime Timestamp of Snapshot completion. Note The time format of the API adopts the ISO 8601 format, such as 2021-07-09T15:45:30CST or 2021-07-09T07:45:30Z.
+         * 
+         * &gt; **NOTE:** : While `completeTimeChecker` equals `BETWEEN`, this field should be formatted such as `&#34;2021-08-20T14:17:15CST,2021-08-26T14:17:15CST&#34;`, The first part of this string is the start time, the second part is the end time, and the two parts should be separated by commas.
          * 
          * @return builder
          * 
@@ -255,7 +281,7 @@ public final class GetSnapshotsPlainArgs extends com.pulumi.resources.InvokeArgs
         }
 
         /**
-         * @param completeTimeChecker Complete time filter operator. Optional values: `MATCH_TERM`, `GREATER_THAN`, `GREATER_THAN_OR_EQUAL`, `LESS_THAN`, `LESS_THAN_OR_EQUAL`, `BETWEEN`.
+         * @param completeTimeChecker Complete time filter operator. Optional values: `MATCH_TERM`, `GREATER_THAN`, `GREATER_THAN_OR_EQUAL`, `LESS_THAN`, `LESS_THAN_OR_EQUAL`, `BETWEEN`. Valid values: `MATCH_TERM`, `GREATER_THAN`, `GREATER_THAN_OR_EQUAL`, `LESS_THAN`, `LESS_THAN_OR_EQUAL`, `BETWEEN`, `IN`, `NOT_IN`.
          * 
          * @return builder
          * 
@@ -266,7 +292,9 @@ public final class GetSnapshotsPlainArgs extends com.pulumi.resources.InvokeArgs
         }
 
         /**
-         * @param createTime File system creation timestamp of Nas. While sourceType equals `NAS`, this parameter must be set. **Note** The time format of the API adopts the ISO 8601 format, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
+         * @param createTime File system creation timestamp of Nas. While `sourceType` equals `NAS`, this parameter must be set.
+         * 
+         * &gt; **NOTE:** The time format of the API adopts the ISO 8601 format, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
          * 
          * @return builder
          * 
@@ -277,7 +305,7 @@ public final class GetSnapshotsPlainArgs extends com.pulumi.resources.InvokeArgs
         }
 
         /**
-         * @param fileSystemId The File System ID of Nas. While sourceType equals `NAS`, this parameter must be set.
+         * @param fileSystemId The File System ID of Nas. While `sourceType` equals `NAS`, this parameter must be set.
          * 
          * @return builder
          * 
@@ -309,7 +337,7 @@ public final class GetSnapshotsPlainArgs extends com.pulumi.resources.InvokeArgs
         }
 
         /**
-         * @param instanceId The ID of ECS instance. The ecs backup client must have been installed on the host. While sourceType equals `ECS_FILE`, this parameter must be set.
+         * @param instanceId The ID of ECS instance. The ecs backup client must have been installed on the host. While `sourceType` equals `ECS_FILE`, this parameter must be set.
          * 
          * @return builder
          * 
@@ -319,6 +347,12 @@ public final class GetSnapshotsPlainArgs extends com.pulumi.resources.InvokeArgs
             return this;
         }
 
+        /**
+         * @param limit The limit of snapshots to query.
+         * 
+         * @return builder
+         * 
+         */
         public Builder limit(@Nullable Integer limit) {
             $.limit = limit;
             return this;
@@ -335,6 +369,12 @@ public final class GetSnapshotsPlainArgs extends com.pulumi.resources.InvokeArgs
             return this;
         }
 
+        /**
+         * @param query The query string used to filter snapshots.
+         * 
+         * @return builder
+         * 
+         */
         public Builder query(@Nullable String query) {
             $.query = query;
             return this;

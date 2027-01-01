@@ -11,14 +11,14 @@ import java.util.Objects;
 @CustomType
 public final class GetZonesZone {
     /**
-     * @return ID of the zone.
+     * @return (String) ID of the zone.
      * 
      */
     private String id;
 
     private GetZonesZone() {}
     /**
-     * @return ID of the zone.
+     * @return (String) ID of the zone.
      * 
      */
     public String id() {

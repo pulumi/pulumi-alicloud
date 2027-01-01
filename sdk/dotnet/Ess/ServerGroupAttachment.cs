@@ -141,13 +141,21 @@ namespace Pulumi.AliCloud.Ess
     /// ```
     /// 
     /// 📚 Need more examples? VIEW MORE EXAMPLES
+    /// 
+    /// ## Import
+    /// 
+    /// Ess Server Group Attachment can be imported using the id, e.g.
+    /// 
+    /// ```sh
+    /// $ pulumi import alicloud:ess/serverGroupAttachment:ServerGroupAttachment example &lt;id&gt;
+    /// ```
     /// </summary>
     [AliCloudResourceType("alicloud:ess/serverGroupAttachment:ServerGroupAttachment")]
     public partial class ServerGroupAttachment : global::Pulumi.CustomResource
     {
         /// <summary>
         /// If instances of scaling group are attached/removed from backend server when
-        /// server group from scaling group. Default to false.
+        /// server group from scaling group. Default to `False`.
         /// </summary>
         [Output("forceAttach")]
         public Output<bool?> ForceAttach { get; private set; } = null!;
@@ -171,7 +179,8 @@ namespace Pulumi.AliCloud.Ess
         public Output<string> ServerGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The type of server group N. Valid values: ALB, NLB, GWLB.
+        /// The type of server group N. Valid values: `ALB`, `NLB`, `GWLB`.
+        /// 
         /// &gt; **NOTE:** From version 1.279.0, `Type` can be set to `GWLB`.
         /// </summary>
         [Output("type")]
@@ -231,7 +240,7 @@ namespace Pulumi.AliCloud.Ess
     {
         /// <summary>
         /// If instances of scaling group are attached/removed from backend server when
-        /// server group from scaling group. Default to false.
+        /// server group from scaling group. Default to `False`.
         /// </summary>
         [Input("forceAttach")]
         public Input<bool>? ForceAttach { get; set; }
@@ -255,7 +264,8 @@ namespace Pulumi.AliCloud.Ess
         public Input<string> ServerGroupId { get; set; } = null!;
 
         /// <summary>
-        /// The type of server group N. Valid values: ALB, NLB, GWLB.
+        /// The type of server group N. Valid values: `ALB`, `NLB`, `GWLB`.
+        /// 
         /// &gt; **NOTE:** From version 1.279.0, `Type` can be set to `GWLB`.
         /// </summary>
         [Input("type", required: true)]
@@ -277,7 +287,7 @@ namespace Pulumi.AliCloud.Ess
     {
         /// <summary>
         /// If instances of scaling group are attached/removed from backend server when
-        /// server group from scaling group. Default to false.
+        /// server group from scaling group. Default to `False`.
         /// </summary>
         [Input("forceAttach")]
         public Input<bool>? ForceAttach { get; set; }
@@ -301,7 +311,8 @@ namespace Pulumi.AliCloud.Ess
         public Input<string>? ServerGroupId { get; set; }
 
         /// <summary>
-        /// The type of server group N. Valid values: ALB, NLB, GWLB.
+        /// The type of server group N. Valid values: `ALB`, `NLB`, `GWLB`.
+        /// 
         /// &gt; **NOTE:** From version 1.279.0, `Type` can be set to `GWLB`.
         /// </summary>
         [Input("type")]

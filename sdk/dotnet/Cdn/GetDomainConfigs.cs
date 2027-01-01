@@ -355,16 +355,16 @@ namespace Pulumi.AliCloud.Cdn
     public sealed class GetDomainConfigsResult
     {
         /// <summary>
-        /// The ID of the feature configuration.
+        /// (String) The ID of the feature configuration.
         /// </summary>
         public readonly string? ConfigId;
         /// <summary>
-        /// A list of Domain Configs. Each element contains the following attributes:
+        /// A list of Domain Configs.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDomainConfigsConfigResult> Configs;
         public readonly string DomainName;
         /// <summary>
-        /// The name of the feature.
+        /// (String) The name of the feature.
         /// </summary>
         public readonly string? FunctionName;
         /// <summary>
@@ -374,12 +374,12 @@ namespace Pulumi.AliCloud.Cdn
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Domain Config names.
+        /// (List) A list of Domain Config names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The status of the configuration.
+        /// (String) The status of the configuration.
         /// </summary>
         public readonly string? Status;
 

@@ -11,27 +11,27 @@ import java.util.Objects;
 @CustomType
 public final class GetTransitRouterRouteTablesTable {
     /**
-     * @return The ID of the Transit Router Route Table.
+     * @return (String) The ID of the Transit Router Route Table.
      * 
      */
     private String id;
     /**
-     * @return The status of the route table. Valid values: `Creating`, `Active`, `Deleting`.
+     * @return The status of the route table. Valid values: `Active`, `Creating`, `Deleting`, `Updating`.
      * 
      */
     private String status;
     /**
-     * @return The description of the route table.
+     * @return (String) The description of the route table.
      * 
      */
     private String transitRouterRouteTableDescription;
     /**
-     * @return The ID of the Transit Router Route Table.
+     * @return (String) The ID of the Transit Router Route Table.
      * 
      */
     private String transitRouterRouteTableId;
     /**
-     * @return The name of the route table.
+     * @return (String) The name of the route table.
      * 
      */
     private String transitRouterRouteTableName;
@@ -43,35 +43,35 @@ public final class GetTransitRouterRouteTablesTable {
 
     private GetTransitRouterRouteTablesTable() {}
     /**
-     * @return The ID of the Transit Router Route Table.
+     * @return (String) The ID of the Transit Router Route Table.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The status of the route table. Valid values: `Creating`, `Active`, `Deleting`.
+     * @return The status of the route table. Valid values: `Active`, `Creating`, `Deleting`, `Updating`.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The description of the route table.
+     * @return (String) The description of the route table.
      * 
      */
     public String transitRouterRouteTableDescription() {
         return this.transitRouterRouteTableDescription;
     }
     /**
-     * @return The ID of the Transit Router Route Table.
+     * @return (String) The ID of the Transit Router Route Table.
      * 
      */
     public String transitRouterRouteTableId() {
         return this.transitRouterRouteTableId;
     }
     /**
-     * @return The name of the route table.
+     * @return (String) The name of the route table.
      * 
      */
     public String transitRouterRouteTableName() {

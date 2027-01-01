@@ -18,8 +18,6 @@ import (
 //
 // > **NOTE:** Available since v1.133.0.
 //
-// > **NOTE:** This version only supports forwarding rules in the request direction.
-//
 // ## Example Usage
 //
 // # Basic Usage
@@ -291,7 +289,7 @@ type Rule struct {
 	RuleConditions RuleRuleConditionArrayOutput `pulumi:"ruleConditions"`
 	// The name of the forwarding rule. The name must be 2 to 128 characters in length, and can contain letters, digits, periods (.), underscores (_), and hyphens (-). The name must start with a letter.
 	RuleName pulumi.StringOutput `pulumi:"ruleName"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -358,7 +356,7 @@ type ruleState struct {
 	RuleConditions []RuleRuleCondition `pulumi:"ruleConditions"`
 	// The name of the forwarding rule. The name must be 2 to 128 characters in length, and can contain letters, digits, periods (.), underscores (_), and hyphens (-). The name must start with a letter.
 	RuleName *string `pulumi:"ruleName"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status *string `pulumi:"status"`
 }
 
@@ -381,7 +379,7 @@ type RuleState struct {
 	RuleConditions RuleRuleConditionArrayInput
 	// The name of the forwarding rule. The name must be 2 to 128 characters in length, and can contain letters, digits, periods (.), underscores (_), and hyphens (-). The name must start with a letter.
 	RuleName pulumi.StringPtrInput
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringPtrInput
 }
 
@@ -564,7 +562,7 @@ func (o RuleOutput) RuleName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Rule) pulumi.StringOutput { return v.RuleName }).(pulumi.StringOutput)
 }
 
-// The status of the resource.
+// (String) The status of the resource.
 func (o RuleOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Rule) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

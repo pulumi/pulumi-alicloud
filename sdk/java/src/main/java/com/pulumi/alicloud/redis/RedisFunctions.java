@@ -6,7 +6,10 @@ package com.pulumi.alicloud.redis;
 import com.pulumi.alicloud.Utilities;
 import com.pulumi.alicloud.redis.inputs.GetGlobalSecurityIpGroupsArgs;
 import com.pulumi.alicloud.redis.inputs.GetGlobalSecurityIpGroupsPlainArgs;
+import com.pulumi.alicloud.redis.inputs.GetTairAiGatewayInstancesArgs;
+import com.pulumi.alicloud.redis.inputs.GetTairAiGatewayInstancesPlainArgs;
 import com.pulumi.alicloud.redis.outputs.GetGlobalSecurityIpGroupsResult;
+import com.pulumi.alicloud.redis.outputs.GetTairAiGatewayInstancesResult;
 import com.pulumi.core.Output;
 import com.pulumi.core.TypeShape;
 import com.pulumi.deployment.Deployment;
@@ -392,5 +395,572 @@ public final class RedisFunctions {
      */
     public static CompletableFuture<GetGlobalSecurityIpGroupsResult> getGlobalSecurityIpGroupsPlain(GetGlobalSecurityIpGroupsPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("alicloud:redis/getGlobalSecurityIpGroups:getGlobalSecurityIpGroups", TypeShape.of(GetGlobalSecurityIpGroupsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the Tair AI Gateway Instances of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.4.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
+     * import com.pulumi.std.StdFunctions;
+     * import com.pulumi.std.inputs.CidrsubnetArgs;
+     * import com.pulumi.alicloud.redis.TairAiGatewayInstance;
+     * import com.pulumi.alicloud.redis.TairAiGatewayInstanceArgs;
+     * import com.pulumi.alicloud.redis.RedisFunctions;
+     * import com.pulumi.alicloud.redis.inputs.GetTairAiGatewayInstancesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
+     *             .vpcName(name)
+     *             .cidrBlock("172.16.0.0/12")
+     *             .build());
+     * 
+     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
+     *             .vpcId(defaultNetwork.id())
+     *             .zoneId("cn-hangzhou-j")
+     *             .cidrBlock(StdFunctions.cidrsubnet(CidrsubnetArgs.builder()
+     *                 .input(defaultNetwork.cidrBlock())
+     *                 .newbits(8)
+     *                 .netnum(4)
+     *                 .build()).applyValue(_invoke -> _invoke.result()))
+     *             .build());
+     * 
+     *         var defaultTairAiGatewayInstance = new TairAiGatewayInstance("defaultTairAiGatewayInstance", TairAiGatewayInstanceArgs.builder()
+     *             .gatewayName(name)
+     *             .gatewayType("aigw.std.2")
+     *             .chargeType("PostPaid")
+     *             .zoneId("cn-hangzhou-j")
+     *             .vpcId(defaultNetwork.id())
+     *             .vSwitchId(defaultSwitch.id())
+     *             .build());
+     * 
+     *         final var default = RedisFunctions.getTairAiGatewayInstances(GetTairAiGatewayInstancesArgs.builder()
+     *             .ids(defaultTairAiGatewayInstance.id())
+     *             .vpcId(defaultNetwork.id())
+     *             .zoneId("cn-hangzhou-j")
+     *             .build());
+     * 
+     *         ctx.export("instanceId", default_.applyValue(_default_ -> _default_.instances().get(0).instanceId()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetTairAiGatewayInstancesResult> getTairAiGatewayInstances() {
+        return getTairAiGatewayInstances(GetTairAiGatewayInstancesArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the Tair AI Gateway Instances of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.4.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
+     * import com.pulumi.std.StdFunctions;
+     * import com.pulumi.std.inputs.CidrsubnetArgs;
+     * import com.pulumi.alicloud.redis.TairAiGatewayInstance;
+     * import com.pulumi.alicloud.redis.TairAiGatewayInstanceArgs;
+     * import com.pulumi.alicloud.redis.RedisFunctions;
+     * import com.pulumi.alicloud.redis.inputs.GetTairAiGatewayInstancesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
+     *             .vpcName(name)
+     *             .cidrBlock("172.16.0.0/12")
+     *             .build());
+     * 
+     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
+     *             .vpcId(defaultNetwork.id())
+     *             .zoneId("cn-hangzhou-j")
+     *             .cidrBlock(StdFunctions.cidrsubnet(CidrsubnetArgs.builder()
+     *                 .input(defaultNetwork.cidrBlock())
+     *                 .newbits(8)
+     *                 .netnum(4)
+     *                 .build()).applyValue(_invoke -> _invoke.result()))
+     *             .build());
+     * 
+     *         var defaultTairAiGatewayInstance = new TairAiGatewayInstance("defaultTairAiGatewayInstance", TairAiGatewayInstanceArgs.builder()
+     *             .gatewayName(name)
+     *             .gatewayType("aigw.std.2")
+     *             .chargeType("PostPaid")
+     *             .zoneId("cn-hangzhou-j")
+     *             .vpcId(defaultNetwork.id())
+     *             .vSwitchId(defaultSwitch.id())
+     *             .build());
+     * 
+     *         final var default = RedisFunctions.getTairAiGatewayInstances(GetTairAiGatewayInstancesArgs.builder()
+     *             .ids(defaultTairAiGatewayInstance.id())
+     *             .vpcId(defaultNetwork.id())
+     *             .zoneId("cn-hangzhou-j")
+     *             .build());
+     * 
+     *         ctx.export("instanceId", default_.applyValue(_default_ -> _default_.instances().get(0).instanceId()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetTairAiGatewayInstancesResult> getTairAiGatewayInstancesPlain() {
+        return getTairAiGatewayInstancesPlain(GetTairAiGatewayInstancesPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the Tair AI Gateway Instances of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.4.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
+     * import com.pulumi.std.StdFunctions;
+     * import com.pulumi.std.inputs.CidrsubnetArgs;
+     * import com.pulumi.alicloud.redis.TairAiGatewayInstance;
+     * import com.pulumi.alicloud.redis.TairAiGatewayInstanceArgs;
+     * import com.pulumi.alicloud.redis.RedisFunctions;
+     * import com.pulumi.alicloud.redis.inputs.GetTairAiGatewayInstancesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
+     *             .vpcName(name)
+     *             .cidrBlock("172.16.0.0/12")
+     *             .build());
+     * 
+     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
+     *             .vpcId(defaultNetwork.id())
+     *             .zoneId("cn-hangzhou-j")
+     *             .cidrBlock(StdFunctions.cidrsubnet(CidrsubnetArgs.builder()
+     *                 .input(defaultNetwork.cidrBlock())
+     *                 .newbits(8)
+     *                 .netnum(4)
+     *                 .build()).applyValue(_invoke -> _invoke.result()))
+     *             .build());
+     * 
+     *         var defaultTairAiGatewayInstance = new TairAiGatewayInstance("defaultTairAiGatewayInstance", TairAiGatewayInstanceArgs.builder()
+     *             .gatewayName(name)
+     *             .gatewayType("aigw.std.2")
+     *             .chargeType("PostPaid")
+     *             .zoneId("cn-hangzhou-j")
+     *             .vpcId(defaultNetwork.id())
+     *             .vSwitchId(defaultSwitch.id())
+     *             .build());
+     * 
+     *         final var default = RedisFunctions.getTairAiGatewayInstances(GetTairAiGatewayInstancesArgs.builder()
+     *             .ids(defaultTairAiGatewayInstance.id())
+     *             .vpcId(defaultNetwork.id())
+     *             .zoneId("cn-hangzhou-j")
+     *             .build());
+     * 
+     *         ctx.export("instanceId", default_.applyValue(_default_ -> _default_.instances().get(0).instanceId()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetTairAiGatewayInstancesResult> getTairAiGatewayInstances(GetTairAiGatewayInstancesArgs args) {
+        return getTairAiGatewayInstances(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the Tair AI Gateway Instances of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.4.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
+     * import com.pulumi.std.StdFunctions;
+     * import com.pulumi.std.inputs.CidrsubnetArgs;
+     * import com.pulumi.alicloud.redis.TairAiGatewayInstance;
+     * import com.pulumi.alicloud.redis.TairAiGatewayInstanceArgs;
+     * import com.pulumi.alicloud.redis.RedisFunctions;
+     * import com.pulumi.alicloud.redis.inputs.GetTairAiGatewayInstancesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
+     *             .vpcName(name)
+     *             .cidrBlock("172.16.0.0/12")
+     *             .build());
+     * 
+     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
+     *             .vpcId(defaultNetwork.id())
+     *             .zoneId("cn-hangzhou-j")
+     *             .cidrBlock(StdFunctions.cidrsubnet(CidrsubnetArgs.builder()
+     *                 .input(defaultNetwork.cidrBlock())
+     *                 .newbits(8)
+     *                 .netnum(4)
+     *                 .build()).applyValue(_invoke -> _invoke.result()))
+     *             .build());
+     * 
+     *         var defaultTairAiGatewayInstance = new TairAiGatewayInstance("defaultTairAiGatewayInstance", TairAiGatewayInstanceArgs.builder()
+     *             .gatewayName(name)
+     *             .gatewayType("aigw.std.2")
+     *             .chargeType("PostPaid")
+     *             .zoneId("cn-hangzhou-j")
+     *             .vpcId(defaultNetwork.id())
+     *             .vSwitchId(defaultSwitch.id())
+     *             .build());
+     * 
+     *         final var default = RedisFunctions.getTairAiGatewayInstances(GetTairAiGatewayInstancesArgs.builder()
+     *             .ids(defaultTairAiGatewayInstance.id())
+     *             .vpcId(defaultNetwork.id())
+     *             .zoneId("cn-hangzhou-j")
+     *             .build());
+     * 
+     *         ctx.export("instanceId", default_.applyValue(_default_ -> _default_.instances().get(0).instanceId()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetTairAiGatewayInstancesResult> getTairAiGatewayInstancesPlain(GetTairAiGatewayInstancesPlainArgs args) {
+        return getTairAiGatewayInstancesPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the Tair AI Gateway Instances of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.4.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
+     * import com.pulumi.std.StdFunctions;
+     * import com.pulumi.std.inputs.CidrsubnetArgs;
+     * import com.pulumi.alicloud.redis.TairAiGatewayInstance;
+     * import com.pulumi.alicloud.redis.TairAiGatewayInstanceArgs;
+     * import com.pulumi.alicloud.redis.RedisFunctions;
+     * import com.pulumi.alicloud.redis.inputs.GetTairAiGatewayInstancesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
+     *             .vpcName(name)
+     *             .cidrBlock("172.16.0.0/12")
+     *             .build());
+     * 
+     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
+     *             .vpcId(defaultNetwork.id())
+     *             .zoneId("cn-hangzhou-j")
+     *             .cidrBlock(StdFunctions.cidrsubnet(CidrsubnetArgs.builder()
+     *                 .input(defaultNetwork.cidrBlock())
+     *                 .newbits(8)
+     *                 .netnum(4)
+     *                 .build()).applyValue(_invoke -> _invoke.result()))
+     *             .build());
+     * 
+     *         var defaultTairAiGatewayInstance = new TairAiGatewayInstance("defaultTairAiGatewayInstance", TairAiGatewayInstanceArgs.builder()
+     *             .gatewayName(name)
+     *             .gatewayType("aigw.std.2")
+     *             .chargeType("PostPaid")
+     *             .zoneId("cn-hangzhou-j")
+     *             .vpcId(defaultNetwork.id())
+     *             .vSwitchId(defaultSwitch.id())
+     *             .build());
+     * 
+     *         final var default = RedisFunctions.getTairAiGatewayInstances(GetTairAiGatewayInstancesArgs.builder()
+     *             .ids(defaultTairAiGatewayInstance.id())
+     *             .vpcId(defaultNetwork.id())
+     *             .zoneId("cn-hangzhou-j")
+     *             .build());
+     * 
+     *         ctx.export("instanceId", default_.applyValue(_default_ -> _default_.instances().get(0).instanceId()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetTairAiGatewayInstancesResult> getTairAiGatewayInstances(GetTairAiGatewayInstancesArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:redis/getTairAiGatewayInstances:getTairAiGatewayInstances", TypeShape.of(GetTairAiGatewayInstancesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the Tair AI Gateway Instances of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.4.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
+     * import com.pulumi.std.StdFunctions;
+     * import com.pulumi.std.inputs.CidrsubnetArgs;
+     * import com.pulumi.alicloud.redis.TairAiGatewayInstance;
+     * import com.pulumi.alicloud.redis.TairAiGatewayInstanceArgs;
+     * import com.pulumi.alicloud.redis.RedisFunctions;
+     * import com.pulumi.alicloud.redis.inputs.GetTairAiGatewayInstancesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
+     *             .vpcName(name)
+     *             .cidrBlock("172.16.0.0/12")
+     *             .build());
+     * 
+     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
+     *             .vpcId(defaultNetwork.id())
+     *             .zoneId("cn-hangzhou-j")
+     *             .cidrBlock(StdFunctions.cidrsubnet(CidrsubnetArgs.builder()
+     *                 .input(defaultNetwork.cidrBlock())
+     *                 .newbits(8)
+     *                 .netnum(4)
+     *                 .build()).applyValue(_invoke -> _invoke.result()))
+     *             .build());
+     * 
+     *         var defaultTairAiGatewayInstance = new TairAiGatewayInstance("defaultTairAiGatewayInstance", TairAiGatewayInstanceArgs.builder()
+     *             .gatewayName(name)
+     *             .gatewayType("aigw.std.2")
+     *             .chargeType("PostPaid")
+     *             .zoneId("cn-hangzhou-j")
+     *             .vpcId(defaultNetwork.id())
+     *             .vSwitchId(defaultSwitch.id())
+     *             .build());
+     * 
+     *         final var default = RedisFunctions.getTairAiGatewayInstances(GetTairAiGatewayInstancesArgs.builder()
+     *             .ids(defaultTairAiGatewayInstance.id())
+     *             .vpcId(defaultNetwork.id())
+     *             .zoneId("cn-hangzhou-j")
+     *             .build());
+     * 
+     *         ctx.export("instanceId", default_.applyValue(_default_ -> _default_.instances().get(0).instanceId()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetTairAiGatewayInstancesResult> getTairAiGatewayInstances(GetTairAiGatewayInstancesArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:redis/getTairAiGatewayInstances:getTairAiGatewayInstances", TypeShape.of(GetTairAiGatewayInstancesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the Tair AI Gateway Instances of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.4.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
+     * import com.pulumi.std.StdFunctions;
+     * import com.pulumi.std.inputs.CidrsubnetArgs;
+     * import com.pulumi.alicloud.redis.TairAiGatewayInstance;
+     * import com.pulumi.alicloud.redis.TairAiGatewayInstanceArgs;
+     * import com.pulumi.alicloud.redis.RedisFunctions;
+     * import com.pulumi.alicloud.redis.inputs.GetTairAiGatewayInstancesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
+     *             .vpcName(name)
+     *             .cidrBlock("172.16.0.0/12")
+     *             .build());
+     * 
+     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
+     *             .vpcId(defaultNetwork.id())
+     *             .zoneId("cn-hangzhou-j")
+     *             .cidrBlock(StdFunctions.cidrsubnet(CidrsubnetArgs.builder()
+     *                 .input(defaultNetwork.cidrBlock())
+     *                 .newbits(8)
+     *                 .netnum(4)
+     *                 .build()).applyValue(_invoke -> _invoke.result()))
+     *             .build());
+     * 
+     *         var defaultTairAiGatewayInstance = new TairAiGatewayInstance("defaultTairAiGatewayInstance", TairAiGatewayInstanceArgs.builder()
+     *             .gatewayName(name)
+     *             .gatewayType("aigw.std.2")
+     *             .chargeType("PostPaid")
+     *             .zoneId("cn-hangzhou-j")
+     *             .vpcId(defaultNetwork.id())
+     *             .vSwitchId(defaultSwitch.id())
+     *             .build());
+     * 
+     *         final var default = RedisFunctions.getTairAiGatewayInstances(GetTairAiGatewayInstancesArgs.builder()
+     *             .ids(defaultTairAiGatewayInstance.id())
+     *             .vpcId(defaultNetwork.id())
+     *             .zoneId("cn-hangzhou-j")
+     *             .build());
+     * 
+     *         ctx.export("instanceId", default_.applyValue(_default_ -> _default_.instances().get(0).instanceId()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetTairAiGatewayInstancesResult> getTairAiGatewayInstancesPlain(GetTairAiGatewayInstancesPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:redis/getTairAiGatewayInstances:getTairAiGatewayInstances", TypeShape.of(GetTairAiGatewayInstancesResult.class), args, Utilities.withVersion(options));
     }
 }

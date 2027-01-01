@@ -12,38 +12,38 @@ import java.util.Objects;
 @CustomType
 public final class GetServicesServicePort {
     /**
-     * @return Port name.
+     * @return (String) Port name.
      * 
      */
     private String name;
     /**
-     * @return Port number.
+     * @return (Int) Port number.
      * 
      */
     private Integer port;
     /**
-     * @return Service protocol.
+     * @return (String) Protocol TCP|UDP.
      * 
      */
     private String protocol;
 
     private GetServicesServicePort() {}
     /**
-     * @return Port name.
+     * @return (String) Port name.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return Port number.
+     * @return (Int) Port number.
      * 
      */
     public Integer port() {
         return this.port;
     }
     /**
-     * @return Service protocol.
+     * @return (String) Protocol TCP|UDP.
      * 
      */
     public String protocol() {

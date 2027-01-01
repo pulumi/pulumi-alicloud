@@ -17,14 +17,14 @@ public final class BackupState extends com.pulumi.resources.ResourceArgs {
     public static final BackupState Empty = new BackupState();
 
     /**
-     * Backup ID.
+     * (Int) Backup ID.
      * 
      */
     @Import(name="backupId")
     private @Nullable Output<Integer> backupId;
 
     /**
-     * @return Backup ID.
+     * @return (Int) Backup ID.
      * 
      */
     public Optional<Output<Integer>> backupId() {
@@ -66,14 +66,14 @@ public final class BackupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Backup status.
+     * (String) Backup status.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Backup status.
+     * @return (String) Backup status.
      * 
      */
     public Optional<Output<String>> status() {
@@ -108,7 +108,7 @@ public final class BackupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param backupId Backup ID.
+         * @param backupId (Int) Backup ID.
          * 
          * @return builder
          * 
@@ -119,7 +119,7 @@ public final class BackupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param backupId Backup ID.
+         * @param backupId (Int) Backup ID.
          * 
          * @return builder
          * 
@@ -175,7 +175,7 @@ public final class BackupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Backup status.
+         * @param status (String) Backup status.
          * 
          * @return builder
          * 
@@ -186,7 +186,7 @@ public final class BackupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Backup status.
+         * @param status (String) Backup status.
          * 
          * @return builder
          * 

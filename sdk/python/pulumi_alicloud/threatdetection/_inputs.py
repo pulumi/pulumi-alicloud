@@ -23,6 +23,22 @@ __all__ = [
     'AttackPathWhitelistAttackPathAssetListArgsDict',
     'CheckConfigSelectedCheckArgs',
     'CheckConfigSelectedCheckArgsDict',
+    'CustomCheckItemAssistInfoArgs',
+    'CustomCheckItemAssistInfoArgsDict',
+    'CustomCheckItemDescriptionArgs',
+    'CustomCheckItemDescriptionArgsDict',
+    'CustomCheckItemSolutionArgs',
+    'CustomCheckItemSolutionArgsDict',
+    'CustomCheckItemTimeoutsArgs',
+    'CustomCheckItemTimeoutsArgsDict',
+    'DataSetRecordTimeoutsArgs',
+    'DataSetRecordTimeoutsArgsDict',
+    'DataSetTimeoutsArgs',
+    'DataSetTimeoutsArgsDict',
+    'DataStorageTimeoutsArgs',
+    'DataStorageTimeoutsArgsDict',
+    'DetectionRuleTimeoutsArgs',
+    'DetectionRuleTimeoutsArgsDict',
     'HoneypotPresetMetaArgs',
     'HoneypotPresetMetaArgsDict',
     'HoneypotProbeHoneypotBindListArgs',
@@ -31,6 +47,26 @@ __all__ = [
     'HoneypotProbeHoneypotBindListBindPortListArgsDict',
     'InstancePostPayModuleSwitchObjArgs',
     'InstancePostPayModuleSwitchObjArgsDict',
+    'NormalizationRuleTimeoutsArgs',
+    'NormalizationRuleTimeoutsArgsDict',
+    'PlaybookPlaybookInputConfigArgs',
+    'PlaybookPlaybookInputConfigArgsDict',
+    'PlaybookPlaybookOutputConfigArgs',
+    'PlaybookPlaybookOutputConfigArgsDict',
+    'PlaybookTimeoutsArgs',
+    'PlaybookTimeoutsArgsDict',
+    'ResponseRuleResponseActionConfigArgs',
+    'ResponseRuleResponseActionConfigArgsDict',
+    'ResponseRuleResponseActionConfigDisposeParamArgs',
+    'ResponseRuleResponseActionConfigDisposeParamArgsDict',
+    'ResponseRuleResponseExecutionConditionArgs',
+    'ResponseRuleResponseExecutionConditionArgsDict',
+    'ResponseRuleResponseExecutionConditionGroupArgs',
+    'ResponseRuleResponseExecutionConditionGroupArgsDict',
+    'ResponseRuleResponseExecutionConditionGroupConditionArgs',
+    'ResponseRuleResponseExecutionConditionGroupConditionArgsDict',
+    'ResponseRuleTimeoutsArgs',
+    'ResponseRuleTimeoutsArgsDict',
     'SasTrailServiceTrailArgs',
     'SasTrailServiceTrailArgsDict',
 ]
@@ -385,10 +421,459 @@ class CheckConfigSelectedCheckArgs:
         pulumi.set(self, "section_id", value)
 
 
+class CustomCheckItemAssistInfoArgsDict(TypedDict):
+    value: pulumi.Input[_builtins.str]
+    """
+    The help information content.
+    """
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The text type. Only `text` is supported. Defaults to `text`.
+    """
+
+@pulumi.input_type
+class CustomCheckItemAssistInfoArgs:
+    def __init__(__self__, *,
+                 value: pulumi.Input[_builtins.str],
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] value: The help information content.
+        :param pulumi.Input[_builtins.str] type: The text type. Only `text` is supported. Defaults to `text`.
+        """
+        pulumi.set(__self__, "value", value)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[_builtins.str]:
+        """
+        The help information content.
+        """
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The text type. Only `text` is supported. Defaults to `text`.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "type", value)
+
+
+class CustomCheckItemDescriptionArgsDict(TypedDict):
+    value: pulumi.Input[_builtins.str]
+    """
+    The description content.
+    """
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The text type. Only `text` is supported. Defaults to `text`.
+    """
+
+@pulumi.input_type
+class CustomCheckItemDescriptionArgs:
+    def __init__(__self__, *,
+                 value: pulumi.Input[_builtins.str],
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] value: The description content.
+        :param pulumi.Input[_builtins.str] type: The text type. Only `text` is supported. Defaults to `text`.
+        """
+        pulumi.set(__self__, "value", value)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[_builtins.str]:
+        """
+        The description content.
+        """
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The text type. Only `text` is supported. Defaults to `text`.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "type", value)
+
+
+class CustomCheckItemSolutionArgsDict(TypedDict):
+    value: pulumi.Input[_builtins.str]
+    """
+    The solution content.
+    """
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The text type. Only `text` is supported. Defaults to `text`.
+    """
+
+@pulumi.input_type
+class CustomCheckItemSolutionArgs:
+    def __init__(__self__, *,
+                 value: pulumi.Input[_builtins.str],
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] value: The solution content.
+        :param pulumi.Input[_builtins.str] type: The text type. Only `text` is supported. Defaults to `text`.
+        """
+        pulumi.set(__self__, "value", value)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[_builtins.str]:
+        """
+        The solution content.
+        """
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The text type. Only `text` is supported. Defaults to `text`.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "type", value)
+
+
+class CustomCheckItemTimeoutsArgsDict(TypedDict):
+    create: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+    delete: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+    """
+    update: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+
+@pulumi.input_type
+class CustomCheckItemTimeoutsArgs:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional[_builtins.str]] = None,
+                 delete: pulumi.Input[Optional[_builtins.str]] = None,
+                 update: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param pulumi.Input[_builtins.str] update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "create", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @delete.setter
+    def delete(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "delete", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
+
+    @update.setter
+    def update(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "update", value)
+
+
+class DataSetRecordTimeoutsArgsDict(TypedDict):
+    create: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+    delete: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+    """
+
+@pulumi.input_type
+class DataSetRecordTimeoutsArgs:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional[_builtins.str]] = None,
+                 delete: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "create", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @delete.setter
+    def delete(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "delete", value)
+
+
+class DataSetTimeoutsArgsDict(TypedDict):
+    create: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Used when creating the data set.
+    """
+    delete: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Used when deleting the data set.
+    """
+    update: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Used when updating the data set.
+    """
+
+@pulumi.input_type
+class DataSetTimeoutsArgs:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional[_builtins.str]] = None,
+                 delete: pulumi.Input[Optional[_builtins.str]] = None,
+                 update: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] create: Used when creating the data set.
+        :param pulumi.Input[_builtins.str] delete: Used when deleting the data set.
+        :param pulumi.Input[_builtins.str] update: Used when updating the data set.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Used when creating the data set.
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "create", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Used when deleting the data set.
+        """
+        return pulumi.get(self, "delete")
+
+    @delete.setter
+    def delete(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "delete", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Used when updating the data set.
+        """
+        return pulumi.get(self, "update")
+
+    @update.setter
+    def update(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "update", value)
+
+
+class DataStorageTimeoutsArgsDict(TypedDict):
+    create: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+    update: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+
+@pulumi.input_type
+class DataStorageTimeoutsArgs:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional[_builtins.str]] = None,
+                 update: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "create", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
+
+    @update.setter
+    def update(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "update", value)
+
+
+class DetectionRuleTimeoutsArgsDict(TypedDict):
+    create: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+    delete: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+    """
+    update: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+
+@pulumi.input_type
+class DetectionRuleTimeoutsArgs:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional[_builtins.str]] = None,
+                 delete: pulumi.Input[Optional[_builtins.str]] = None,
+                 update: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param pulumi.Input[_builtins.str] update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "create", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @delete.setter
+    def delete(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "delete", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
+
+    @update.setter
+    def update(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "update", value)
+
+
 class HoneypotPresetMetaArgsDict(TypedDict):
     burp: pulumi.Input[_builtins.str]
     """
-    Burp counter.
+    Burp counter. Valid values: `close`, `open`.
     """
     portrait_option: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
@@ -396,7 +881,7 @@ class HoneypotPresetMetaArgsDict(TypedDict):
     """
     trojan_git: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Git countered.
+    Git countered. Valid values: `close`, `open`.
     """
 
 @pulumi.input_type
@@ -406,9 +891,9 @@ class HoneypotPresetMetaArgs:
                  portrait_option: pulumi.Input[Optional[_builtins.bool]] = None,
                  trojan_git: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] burp: Burp counter.
+        :param pulumi.Input[_builtins.str] burp: Burp counter. Valid values: `close`, `open`.
         :param pulumi.Input[_builtins.bool] portrait_option: Social traceability.
-        :param pulumi.Input[_builtins.str] trojan_git: Git countered.
+        :param pulumi.Input[_builtins.str] trojan_git: Git countered. Valid values: `close`, `open`.
         """
         pulumi.set(__self__, "burp", burp)
         if portrait_option is not None:
@@ -420,7 +905,7 @@ class HoneypotPresetMetaArgs:
     @pulumi.getter
     def burp(self) -> pulumi.Input[_builtins.str]:
         """
-        Burp counter.
+        Burp counter. Valid values: `close`, `open`.
         """
         return pulumi.get(self, "burp")
 
@@ -444,7 +929,7 @@ class HoneypotPresetMetaArgs:
     @pulumi.getter(name="trojanGit")
     def trojan_git(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Git countered.
+        Git countered. Valid values: `close`, `open`.
         """
         return pulumi.get(self, "trojan_git")
 
@@ -456,7 +941,7 @@ class HoneypotPresetMetaArgs:
 class HoneypotProbeHoneypotBindListArgsDict(TypedDict):
     bind_port_lists: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['HoneypotProbeHoneypotBindListBindPortListArgsDict']]]]]
     """
-    List of listening ports.See the following `Block BindPortList`.
+    List of listening ports.See the following `bind_port_list` below.
     """
     honeypot_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -469,7 +954,7 @@ class HoneypotProbeHoneypotBindListArgs:
                  bind_port_lists: pulumi.Input[Optional[Sequence[pulumi.Input['HoneypotProbeHoneypotBindListBindPortListArgs']]]] = None,
                  honeypot_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[Sequence[pulumi.Input['HoneypotProbeHoneypotBindListBindPortListArgs']]] bind_port_lists: List of listening ports.See the following `Block BindPortList`.
+        :param pulumi.Input[Sequence[pulumi.Input['HoneypotProbeHoneypotBindListBindPortListArgs']]] bind_port_lists: List of listening ports.See the following `bind_port_list` below.
         :param pulumi.Input[_builtins.str] honeypot_id: Honeypot ID.
         """
         if bind_port_lists is not None:
@@ -481,7 +966,7 @@ class HoneypotProbeHoneypotBindListArgs:
     @pulumi.getter(name="bindPortLists")
     def bind_port_lists(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['HoneypotProbeHoneypotBindListBindPortListArgs']]]]:
         """
-        List of listening ports.See the following `Block BindPortList`.
+        List of listening ports.See the following `bind_port_list` below.
         """
         return pulumi.get(self, "bind_port_lists")
 
@@ -616,6 +1101,10 @@ class InstancePostPayModuleSwitchObjArgsDict(TypedDict):
     """
     Agentless Detection Module. Valid values:
     """
+    ai_digital: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The AI digital human module. Valid values:
+    """
     anti_ransomware: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Anti-Ransomware Module. Valid values:
@@ -628,6 +1117,10 @@ class InstancePostPayModuleSwitchObjArgsDict(TypedDict):
     """
     Cloud Security Configuration Check Module. Valid values:
     """
+    cspm_instance: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The Agentic cloud security configuration check module. Valid values:
+    """
     ctdr: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Threat Analysis and Response Module. Valid values:
@@ -635,6 +1128,10 @@ class InstancePostPayModuleSwitchObjArgsDict(TypedDict):
     ctdr_storage: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Log Management Module. Valid values:
+    """
+    image_scan: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The image scan module. Valid values:
     """
     post_host: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -665,11 +1162,14 @@ class InstancePostPayModuleSwitchObjArgsDict(TypedDict):
 class InstancePostPayModuleSwitchObjArgs:
     def __init__(__self__, *,
                  agentless: pulumi.Input[Optional[_builtins.int]] = None,
+                 ai_digital: pulumi.Input[Optional[_builtins.int]] = None,
                  anti_ransomware: pulumi.Input[Optional[_builtins.int]] = None,
                  basic_service: pulumi.Input[Optional[_builtins.int]] = None,
                  cspm: pulumi.Input[Optional[_builtins.int]] = None,
+                 cspm_instance: pulumi.Input[Optional[_builtins.int]] = None,
                  ctdr: pulumi.Input[Optional[_builtins.int]] = None,
                  ctdr_storage: pulumi.Input[Optional[_builtins.int]] = None,
+                 image_scan: pulumi.Input[Optional[_builtins.int]] = None,
                  post_host: pulumi.Input[Optional[_builtins.int]] = None,
                  rasp: pulumi.Input[Optional[_builtins.int]] = None,
                  sdk: pulumi.Input[Optional[_builtins.int]] = None,
@@ -678,11 +1178,14 @@ class InstancePostPayModuleSwitchObjArgs:
                  web_lock: pulumi.Input[Optional[_builtins.int]] = None):
         """
         :param pulumi.Input[_builtins.int] agentless: Agentless Detection Module. Valid values:
+        :param pulumi.Input[_builtins.int] ai_digital: The AI digital human module. Valid values:
         :param pulumi.Input[_builtins.int] anti_ransomware: Anti-Ransomware Module. Valid values:
         :param pulumi.Input[_builtins.int] basic_service: Basic service module. Valid values:
         :param pulumi.Input[_builtins.int] cspm: Cloud Security Configuration Check Module. Valid values:
+        :param pulumi.Input[_builtins.int] cspm_instance: The Agentic cloud security configuration check module. Valid values:
         :param pulumi.Input[_builtins.int] ctdr: Threat Analysis and Response Module. Valid values:
         :param pulumi.Input[_builtins.int] ctdr_storage: Log Management Module. Valid values:
+        :param pulumi.Input[_builtins.int] image_scan: The image scan module. Valid values:
         :param pulumi.Input[_builtins.int] post_host: Host and Container Security Module. Valid values:
         :param pulumi.Input[_builtins.int] rasp: Application Protection Module. Valid values:
         :param pulumi.Input[_builtins.int] sdk: Malicious File Detection SDK Module. Valid values:
@@ -692,16 +1195,22 @@ class InstancePostPayModuleSwitchObjArgs:
         """
         if agentless is not None:
             pulumi.set(__self__, "agentless", agentless)
+        if ai_digital is not None:
+            pulumi.set(__self__, "ai_digital", ai_digital)
         if anti_ransomware is not None:
             pulumi.set(__self__, "anti_ransomware", anti_ransomware)
         if basic_service is not None:
             pulumi.set(__self__, "basic_service", basic_service)
         if cspm is not None:
             pulumi.set(__self__, "cspm", cspm)
+        if cspm_instance is not None:
+            pulumi.set(__self__, "cspm_instance", cspm_instance)
         if ctdr is not None:
             pulumi.set(__self__, "ctdr", ctdr)
         if ctdr_storage is not None:
             pulumi.set(__self__, "ctdr_storage", ctdr_storage)
+        if image_scan is not None:
+            pulumi.set(__self__, "image_scan", image_scan)
         if post_host is not None:
             pulumi.set(__self__, "post_host", post_host)
         if rasp is not None:
@@ -726,6 +1235,18 @@ class InstancePostPayModuleSwitchObjArgs:
     @agentless.setter
     def agentless(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "agentless", value)
+
+    @_builtins.property
+    @pulumi.getter(name="aiDigital")
+    def ai_digital(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The AI digital human module. Valid values:
+        """
+        return pulumi.get(self, "ai_digital")
+
+    @ai_digital.setter
+    def ai_digital(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "ai_digital", value)
 
     @_builtins.property
     @pulumi.getter(name="antiRansomware")
@@ -764,6 +1285,18 @@ class InstancePostPayModuleSwitchObjArgs:
         pulumi.set(self, "cspm", value)
 
     @_builtins.property
+    @pulumi.getter(name="cspmInstance")
+    def cspm_instance(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The Agentic cloud security configuration check module. Valid values:
+        """
+        return pulumi.get(self, "cspm_instance")
+
+    @cspm_instance.setter
+    def cspm_instance(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "cspm_instance", value)
+
+    @_builtins.property
     @pulumi.getter
     def ctdr(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
@@ -786,6 +1319,18 @@ class InstancePostPayModuleSwitchObjArgs:
     @ctdr_storage.setter
     def ctdr_storage(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "ctdr_storage", value)
+
+    @_builtins.property
+    @pulumi.getter(name="imageScan")
+    def image_scan(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The image scan module. Valid values:
+        """
+        return pulumi.get(self, "image_scan")
+
+    @image_scan.setter
+    def image_scan(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "image_scan", value)
 
     @_builtins.property
     @pulumi.getter(name="postHost")
@@ -860,16 +1405,933 @@ class InstancePostPayModuleSwitchObjArgs:
         pulumi.set(self, "web_lock", value)
 
 
+class NormalizationRuleTimeoutsArgsDict(TypedDict):
+    create: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+    delete: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+    """
+    update: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+
+@pulumi.input_type
+class NormalizationRuleTimeoutsArgs:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional[_builtins.str]] = None,
+                 delete: pulumi.Input[Optional[_builtins.str]] = None,
+                 update: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param pulumi.Input[_builtins.str] update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "create", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @delete.setter
+    def delete(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "delete", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
+
+    @update.setter
+    def update(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "update", value)
+
+
+class PlaybookPlaybookInputConfigArgsDict(TypedDict):
+    arrayed: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether the input field is an array. Defaults to `false`.
+    """
+    default_value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The default value of the input field.
+    """
+    field_check_regex: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The regular expression used to validate the input field.
+    """
+    field_class: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The class of the input field. Valid values: `normal` and `custom`. Defaults to `normal`. When set to `custom`, the API supports nested `field_configs`, which are not managed by this resource.
+    """
+    field_description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The description of the input field.
+    """
+    field_example: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The example value of the input field.
+    """
+    field_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The name of the input field.
+    """
+    field_path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The path of the input field. The API does not return this value for top-level input fields; the provider retains the configured value in state. After importing a playbook, restore this value in configuration because it cannot be recovered from the API.
+    """
+    field_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The type of the input field. Valid values: `String`, `Long`, `Integer`, `Double`, `Boolean`, `ip`, `file`, `process`, `incident`, `alert`, `host`, `domain` and `container`.
+    """
+    required: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether the input field is required. Defaults to `false`.
+    """
+
+@pulumi.input_type
+class PlaybookPlaybookInputConfigArgs:
+    def __init__(__self__, *,
+                 arrayed: pulumi.Input[Optional[_builtins.bool]] = None,
+                 default_value: pulumi.Input[Optional[_builtins.str]] = None,
+                 field_check_regex: pulumi.Input[Optional[_builtins.str]] = None,
+                 field_class: pulumi.Input[Optional[_builtins.str]] = None,
+                 field_description: pulumi.Input[Optional[_builtins.str]] = None,
+                 field_example: pulumi.Input[Optional[_builtins.str]] = None,
+                 field_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 field_path: pulumi.Input[Optional[_builtins.str]] = None,
+                 field_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 required: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] arrayed: Whether the input field is an array. Defaults to `false`.
+        :param pulumi.Input[_builtins.str] default_value: The default value of the input field.
+        :param pulumi.Input[_builtins.str] field_check_regex: The regular expression used to validate the input field.
+        :param pulumi.Input[_builtins.str] field_class: The class of the input field. Valid values: `normal` and `custom`. Defaults to `normal`. When set to `custom`, the API supports nested `field_configs`, which are not managed by this resource.
+        :param pulumi.Input[_builtins.str] field_description: The description of the input field.
+        :param pulumi.Input[_builtins.str] field_example: The example value of the input field.
+        :param pulumi.Input[_builtins.str] field_name: The name of the input field.
+        :param pulumi.Input[_builtins.str] field_path: The path of the input field. The API does not return this value for top-level input fields; the provider retains the configured value in state. After importing a playbook, restore this value in configuration because it cannot be recovered from the API.
+        :param pulumi.Input[_builtins.str] field_type: The type of the input field. Valid values: `String`, `Long`, `Integer`, `Double`, `Boolean`, `ip`, `file`, `process`, `incident`, `alert`, `host`, `domain` and `container`.
+        :param pulumi.Input[_builtins.bool] required: Whether the input field is required. Defaults to `false`.
+        """
+        if arrayed is not None:
+            pulumi.set(__self__, "arrayed", arrayed)
+        if default_value is not None:
+            pulumi.set(__self__, "default_value", default_value)
+        if field_check_regex is not None:
+            pulumi.set(__self__, "field_check_regex", field_check_regex)
+        if field_class is not None:
+            pulumi.set(__self__, "field_class", field_class)
+        if field_description is not None:
+            pulumi.set(__self__, "field_description", field_description)
+        if field_example is not None:
+            pulumi.set(__self__, "field_example", field_example)
+        if field_name is not None:
+            pulumi.set(__self__, "field_name", field_name)
+        if field_path is not None:
+            pulumi.set(__self__, "field_path", field_path)
+        if field_type is not None:
+            pulumi.set(__self__, "field_type", field_type)
+        if required is not None:
+            pulumi.set(__self__, "required", required)
+
+    @_builtins.property
+    @pulumi.getter
+    def arrayed(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether the input field is an array. Defaults to `false`.
+        """
+        return pulumi.get(self, "arrayed")
+
+    @arrayed.setter
+    def arrayed(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "arrayed", value)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultValue")
+    def default_value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The default value of the input field.
+        """
+        return pulumi.get(self, "default_value")
+
+    @default_value.setter
+    def default_value(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "default_value", value)
+
+    @_builtins.property
+    @pulumi.getter(name="fieldCheckRegex")
+    def field_check_regex(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The regular expression used to validate the input field.
+        """
+        return pulumi.get(self, "field_check_regex")
+
+    @field_check_regex.setter
+    def field_check_regex(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "field_check_regex", value)
+
+    @_builtins.property
+    @pulumi.getter(name="fieldClass")
+    def field_class(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The class of the input field. Valid values: `normal` and `custom`. Defaults to `normal`. When set to `custom`, the API supports nested `field_configs`, which are not managed by this resource.
+        """
+        return pulumi.get(self, "field_class")
+
+    @field_class.setter
+    def field_class(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "field_class", value)
+
+    @_builtins.property
+    @pulumi.getter(name="fieldDescription")
+    def field_description(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The description of the input field.
+        """
+        return pulumi.get(self, "field_description")
+
+    @field_description.setter
+    def field_description(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "field_description", value)
+
+    @_builtins.property
+    @pulumi.getter(name="fieldExample")
+    def field_example(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The example value of the input field.
+        """
+        return pulumi.get(self, "field_example")
+
+    @field_example.setter
+    def field_example(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "field_example", value)
+
+    @_builtins.property
+    @pulumi.getter(name="fieldName")
+    def field_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The name of the input field.
+        """
+        return pulumi.get(self, "field_name")
+
+    @field_name.setter
+    def field_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "field_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="fieldPath")
+    def field_path(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The path of the input field. The API does not return this value for top-level input fields; the provider retains the configured value in state. After importing a playbook, restore this value in configuration because it cannot be recovered from the API.
+        """
+        return pulumi.get(self, "field_path")
+
+    @field_path.setter
+    def field_path(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "field_path", value)
+
+    @_builtins.property
+    @pulumi.getter(name="fieldType")
+    def field_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The type of the input field. Valid values: `String`, `Long`, `Integer`, `Double`, `Boolean`, `ip`, `file`, `process`, `incident`, `alert`, `host`, `domain` and `container`.
+        """
+        return pulumi.get(self, "field_type")
+
+    @field_type.setter
+    def field_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "field_type", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def required(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether the input field is required. Defaults to `false`.
+        """
+        return pulumi.get(self, "required")
+
+    @required.setter
+    def required(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "required", value)
+
+
+class PlaybookPlaybookOutputConfigArgsDict(TypedDict):
+    default_value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The default value of the output field.
+    """
+    field_description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The description of the output field.
+    """
+    field_example: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The example value of the output field.
+    """
+    field_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The name of the output field.
+    """
+    field_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The type of the output field. Valid values: `String`, `Long`, `Integer`, `Double` and `Boolean`.
+    """
+
+@pulumi.input_type
+class PlaybookPlaybookOutputConfigArgs:
+    def __init__(__self__, *,
+                 default_value: pulumi.Input[Optional[_builtins.str]] = None,
+                 field_description: pulumi.Input[Optional[_builtins.str]] = None,
+                 field_example: pulumi.Input[Optional[_builtins.str]] = None,
+                 field_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 field_type: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] default_value: The default value of the output field.
+        :param pulumi.Input[_builtins.str] field_description: The description of the output field.
+        :param pulumi.Input[_builtins.str] field_example: The example value of the output field.
+        :param pulumi.Input[_builtins.str] field_name: The name of the output field.
+        :param pulumi.Input[_builtins.str] field_type: The type of the output field. Valid values: `String`, `Long`, `Integer`, `Double` and `Boolean`.
+        """
+        if default_value is not None:
+            pulumi.set(__self__, "default_value", default_value)
+        if field_description is not None:
+            pulumi.set(__self__, "field_description", field_description)
+        if field_example is not None:
+            pulumi.set(__self__, "field_example", field_example)
+        if field_name is not None:
+            pulumi.set(__self__, "field_name", field_name)
+        if field_type is not None:
+            pulumi.set(__self__, "field_type", field_type)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultValue")
+    def default_value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The default value of the output field.
+        """
+        return pulumi.get(self, "default_value")
+
+    @default_value.setter
+    def default_value(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "default_value", value)
+
+    @_builtins.property
+    @pulumi.getter(name="fieldDescription")
+    def field_description(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The description of the output field.
+        """
+        return pulumi.get(self, "field_description")
+
+    @field_description.setter
+    def field_description(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "field_description", value)
+
+    @_builtins.property
+    @pulumi.getter(name="fieldExample")
+    def field_example(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The example value of the output field.
+        """
+        return pulumi.get(self, "field_example")
+
+    @field_example.setter
+    def field_example(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "field_example", value)
+
+    @_builtins.property
+    @pulumi.getter(name="fieldName")
+    def field_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The name of the output field.
+        """
+        return pulumi.get(self, "field_name")
+
+    @field_name.setter
+    def field_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "field_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="fieldType")
+    def field_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The type of the output field. Valid values: `String`, `Long`, `Integer`, `Double` and `Boolean`.
+        """
+        return pulumi.get(self, "field_type")
+
+    @field_type.setter
+    def field_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "field_type", value)
+
+
+class PlaybookTimeoutsArgsDict(TypedDict):
+    create: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+    delete: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+    """
+    update: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+
+@pulumi.input_type
+class PlaybookTimeoutsArgs:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional[_builtins.str]] = None,
+                 delete: pulumi.Input[Optional[_builtins.str]] = None,
+                 update: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param pulumi.Input[_builtins.str] update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "create", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @delete.setter
+    def delete(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "delete", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
+
+    @update.setter
+    def update(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "update", value)
+
+
+class ResponseRuleResponseActionConfigArgsDict(TypedDict):
+    action_type: pulumi.Input[_builtins.str]
+    """
+    The type of the action, stored as `actionType`. Valid values: `doPlaybook`, `changeEventStatus`, `changeThreatLevel`, `addEventTag`, `deleteEventTag` and `alertWhitelist`.
+    """
+    dispose_param: NotRequired[pulumi.Input[Optional['ResponseRuleResponseActionConfigDisposeParamArgsDict']]]
+    """
+    The disposal parameters of a `doPlaybook` action, stored as `disposeParam`. At most one block is supported. See `dispose_param` below.
+    """
+    entity_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The entity template the playbook operates on, stored as `entityType`; for example `template-ip`, `template-alert` or `template-incident` as stored on the service rules.
+    """
+    event_status: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The target event status, stored as `eventStatus`. Required for a `changeEventStatus` action. The service rules returned by `ListResponseRules` use `10` for the processed status.
+    """
+    playbook_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The display name of the playbook, stored as `playbookName`. Used by a `doPlaybook` action.
+    """
+    playbook_uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The UUID of the playbook, stored as `playbookUuid`. Required for a `doPlaybook` action.
+    """
+    priority: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The execution order of the action, stored as `priority`.
+    """
+    threat_level: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The target threat level, stored as `threatLevel`. Required for a `changeThreatLevel` action.
+
+    The provider validates the fields required by each action type but does not add local trigger/action combination restrictions. The service validates the combination when the rule is written. In particular, `changeThreatLevel` is supported with `response_trigger_type = "alert"`, and `alertWhitelist` is supported with `response_trigger_type = "event"` or `"event_update"`.
+
+    The published API reference documents the `doPlaybook` example fields (`playbookName`, `playbookUuid` and `disposeParam`) and the service stores `response_action_config` verbatim; the other action types accept the action type and common optional fields listed above. Configure the documented or observed fields for the action type in use.
+    """
+
+@pulumi.input_type
+class ResponseRuleResponseActionConfigArgs:
+    def __init__(__self__, *,
+                 action_type: pulumi.Input[_builtins.str],
+                 dispose_param: pulumi.Input[Optional['ResponseRuleResponseActionConfigDisposeParamArgs']] = None,
+                 entity_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 event_status: pulumi.Input[Optional[_builtins.int]] = None,
+                 playbook_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 playbook_uuid: pulumi.Input[Optional[_builtins.str]] = None,
+                 priority: pulumi.Input[Optional[_builtins.int]] = None,
+                 threat_level: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] action_type: The type of the action, stored as `actionType`. Valid values: `doPlaybook`, `changeEventStatus`, `changeThreatLevel`, `addEventTag`, `deleteEventTag` and `alertWhitelist`.
+        :param pulumi.Input['ResponseRuleResponseActionConfigDisposeParamArgs'] dispose_param: The disposal parameters of a `doPlaybook` action, stored as `disposeParam`. At most one block is supported. See `dispose_param` below.
+        :param pulumi.Input[_builtins.str] entity_type: The entity template the playbook operates on, stored as `entityType`; for example `template-ip`, `template-alert` or `template-incident` as stored on the service rules.
+        :param pulumi.Input[_builtins.int] event_status: The target event status, stored as `eventStatus`. Required for a `changeEventStatus` action. The service rules returned by `ListResponseRules` use `10` for the processed status.
+        :param pulumi.Input[_builtins.str] playbook_name: The display name of the playbook, stored as `playbookName`. Used by a `doPlaybook` action.
+        :param pulumi.Input[_builtins.str] playbook_uuid: The UUID of the playbook, stored as `playbookUuid`. Required for a `doPlaybook` action.
+        :param pulumi.Input[_builtins.int] priority: The execution order of the action, stored as `priority`.
+        :param pulumi.Input[_builtins.str] threat_level: The target threat level, stored as `threatLevel`. Required for a `changeThreatLevel` action.
+               
+               The provider validates the fields required by each action type but does not add local trigger/action combination restrictions. The service validates the combination when the rule is written. In particular, `changeThreatLevel` is supported with `response_trigger_type = "alert"`, and `alertWhitelist` is supported with `response_trigger_type = "event"` or `"event_update"`.
+               
+               The published API reference documents the `doPlaybook` example fields (`playbookName`, `playbookUuid` and `disposeParam`) and the service stores `response_action_config` verbatim; the other action types accept the action type and common optional fields listed above. Configure the documented or observed fields for the action type in use.
+        """
+        pulumi.set(__self__, "action_type", action_type)
+        if dispose_param is not None:
+            pulumi.set(__self__, "dispose_param", dispose_param)
+        if entity_type is not None:
+            pulumi.set(__self__, "entity_type", entity_type)
+        if event_status is not None:
+            pulumi.set(__self__, "event_status", event_status)
+        if playbook_name is not None:
+            pulumi.set(__self__, "playbook_name", playbook_name)
+        if playbook_uuid is not None:
+            pulumi.set(__self__, "playbook_uuid", playbook_uuid)
+        if priority is not None:
+            pulumi.set(__self__, "priority", priority)
+        if threat_level is not None:
+            pulumi.set(__self__, "threat_level", threat_level)
+
+    @_builtins.property
+    @pulumi.getter(name="actionType")
+    def action_type(self) -> pulumi.Input[_builtins.str]:
+        """
+        The type of the action, stored as `actionType`. Valid values: `doPlaybook`, `changeEventStatus`, `changeThreatLevel`, `addEventTag`, `deleteEventTag` and `alertWhitelist`.
+        """
+        return pulumi.get(self, "action_type")
+
+    @action_type.setter
+    def action_type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "action_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="disposeParam")
+    def dispose_param(self) -> pulumi.Input[Optional['ResponseRuleResponseActionConfigDisposeParamArgs']]:
+        """
+        The disposal parameters of a `doPlaybook` action, stored as `disposeParam`. At most one block is supported. See `dispose_param` below.
+        """
+        return pulumi.get(self, "dispose_param")
+
+    @dispose_param.setter
+    def dispose_param(self, value: pulumi.Input[Optional['ResponseRuleResponseActionConfigDisposeParamArgs']]):
+        pulumi.set(self, "dispose_param", value)
+
+    @_builtins.property
+    @pulumi.getter(name="entityType")
+    def entity_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The entity template the playbook operates on, stored as `entityType`; for example `template-ip`, `template-alert` or `template-incident` as stored on the service rules.
+        """
+        return pulumi.get(self, "entity_type")
+
+    @entity_type.setter
+    def entity_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "entity_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="eventStatus")
+    def event_status(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The target event status, stored as `eventStatus`. Required for a `changeEventStatus` action. The service rules returned by `ListResponseRules` use `10` for the processed status.
+        """
+        return pulumi.get(self, "event_status")
+
+    @event_status.setter
+    def event_status(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "event_status", value)
+
+    @_builtins.property
+    @pulumi.getter(name="playbookName")
+    def playbook_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The display name of the playbook, stored as `playbookName`. Used by a `doPlaybook` action.
+        """
+        return pulumi.get(self, "playbook_name")
+
+    @playbook_name.setter
+    def playbook_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "playbook_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="playbookUuid")
+    def playbook_uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The UUID of the playbook, stored as `playbookUuid`. Required for a `doPlaybook` action.
+        """
+        return pulumi.get(self, "playbook_uuid")
+
+    @playbook_uuid.setter
+    def playbook_uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "playbook_uuid", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def priority(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The execution order of the action, stored as `priority`.
+        """
+        return pulumi.get(self, "priority")
+
+    @priority.setter
+    def priority(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "priority", value)
+
+    @_builtins.property
+    @pulumi.getter(name="threatLevel")
+    def threat_level(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The target threat level, stored as `threatLevel`. Required for a `changeThreatLevel` action.
+
+        The provider validates the fields required by each action type but does not add local trigger/action combination restrictions. The service validates the combination when the rule is written. In particular, `changeThreatLevel` is supported with `response_trigger_type = "alert"`, and `alertWhitelist` is supported with `response_trigger_type = "event"` or `"event_update"`.
+
+        The published API reference documents the `doPlaybook` example fields (`playbookName`, `playbookUuid` and `disposeParam`) and the service stores `response_action_config` verbatim; the other action types accept the action type and common optional fields listed above. Configure the documented or observed fields for the action type in use.
+        """
+        return pulumi.get(self, "threat_level")
+
+    @threat_level.setter
+    def threat_level(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "threat_level", value)
+
+
+class ResponseRuleResponseActionConfigDisposeParamArgsDict(TypedDict):
+    period: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The valid period of the disposal action, stored as `disposeParam.period`. For example `7d`.
+    """
+
+@pulumi.input_type
+class ResponseRuleResponseActionConfigDisposeParamArgs:
+    def __init__(__self__, *,
+                 period: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] period: The valid period of the disposal action, stored as `disposeParam.period`. For example `7d`.
+        """
+        if period is not None:
+            pulumi.set(__self__, "period", period)
+
+    @_builtins.property
+    @pulumi.getter
+    def period(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The valid period of the disposal action, stored as `disposeParam.period`. For example `7d`.
+        """
+        return pulumi.get(self, "period")
+
+    @period.setter
+    def period(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "period", value)
+
+
+class ResponseRuleResponseExecutionConditionArgsDict(TypedDict):
+    groups: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['ResponseRuleResponseExecutionConditionGroupArgsDict']]]]]
+    """
+    The condition groups. At least one block is required. See `groups` below.
+    """
+    logic: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The logical operator combining the conditions inside the group. Valid values: `AND` and `OR`. Defaults to `AND`.
+    """
+
+@pulumi.input_type
+class ResponseRuleResponseExecutionConditionArgs:
+    def __init__(__self__, *,
+                 groups: pulumi.Input[Optional[Sequence[pulumi.Input['ResponseRuleResponseExecutionConditionGroupArgs']]]] = None,
+                 logic: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input['ResponseRuleResponseExecutionConditionGroupArgs']]] groups: The condition groups. At least one block is required. See `groups` below.
+        :param pulumi.Input[_builtins.str] logic: The logical operator combining the conditions inside the group. Valid values: `AND` and `OR`. Defaults to `AND`.
+        """
+        if groups is not None:
+            pulumi.set(__self__, "groups", groups)
+        if logic is not None:
+            pulumi.set(__self__, "logic", logic)
+
+    @_builtins.property
+    @pulumi.getter
+    def groups(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ResponseRuleResponseExecutionConditionGroupArgs']]]]:
+        """
+        The condition groups. At least one block is required. See `groups` below.
+        """
+        return pulumi.get(self, "groups")
+
+    @groups.setter
+    def groups(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ResponseRuleResponseExecutionConditionGroupArgs']]]]):
+        pulumi.set(self, "groups", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def logic(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The logical operator combining the conditions inside the group. Valid values: `AND` and `OR`. Defaults to `AND`.
+        """
+        return pulumi.get(self, "logic")
+
+    @logic.setter
+    def logic(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "logic", value)
+
+
+class ResponseRuleResponseExecutionConditionGroupArgsDict(TypedDict):
+    conditions: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['ResponseRuleResponseExecutionConditionGroupConditionArgsDict']]]]]
+    """
+    The conditions of the group. Configure at least one block, a non-empty `nested_groups` value, or both.
+    """
+    logic: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The logical operator combining the conditions inside the group. Valid values: `AND` and `OR`. Defaults to `AND`.
+    """
+    nested_groups: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Additional condition groups nested inside this group, as a JSON array of group objects with the same `logic` and `conditions` shape. Use it for structures nested deeper than the two structured levels (`groups` and their `conditions`); the nested groups are appended to the group's `conditions` array after the simple conditions when the request is serialized. The provider keeps the configured JSON text in state and treats semantically equal JSON documents as unchanged, so any valid JSON formatting is accepted. Empty or whitespace-only values are invalid; omit the argument to remove nested groups.
+    """
+
+@pulumi.input_type
+class ResponseRuleResponseExecutionConditionGroupArgs:
+    def __init__(__self__, *,
+                 conditions: pulumi.Input[Optional[Sequence[pulumi.Input['ResponseRuleResponseExecutionConditionGroupConditionArgs']]]] = None,
+                 logic: pulumi.Input[Optional[_builtins.str]] = None,
+                 nested_groups: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input['ResponseRuleResponseExecutionConditionGroupConditionArgs']]] conditions: The conditions of the group. Configure at least one block, a non-empty `nested_groups` value, or both.
+        :param pulumi.Input[_builtins.str] logic: The logical operator combining the conditions inside the group. Valid values: `AND` and `OR`. Defaults to `AND`.
+        :param pulumi.Input[_builtins.str] nested_groups: Additional condition groups nested inside this group, as a JSON array of group objects with the same `logic` and `conditions` shape. Use it for structures nested deeper than the two structured levels (`groups` and their `conditions`); the nested groups are appended to the group's `conditions` array after the simple conditions when the request is serialized. The provider keeps the configured JSON text in state and treats semantically equal JSON documents as unchanged, so any valid JSON formatting is accepted. Empty or whitespace-only values are invalid; omit the argument to remove nested groups.
+        """
+        if conditions is not None:
+            pulumi.set(__self__, "conditions", conditions)
+        if logic is not None:
+            pulumi.set(__self__, "logic", logic)
+        if nested_groups is not None:
+            pulumi.set(__self__, "nested_groups", nested_groups)
+
+    @_builtins.property
+    @pulumi.getter
+    def conditions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ResponseRuleResponseExecutionConditionGroupConditionArgs']]]]:
+        """
+        The conditions of the group. Configure at least one block, a non-empty `nested_groups` value, or both.
+        """
+        return pulumi.get(self, "conditions")
+
+    @conditions.setter
+    def conditions(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ResponseRuleResponseExecutionConditionGroupConditionArgs']]]]):
+        pulumi.set(self, "conditions", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def logic(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The logical operator combining the conditions inside the group. Valid values: `AND` and `OR`. Defaults to `AND`.
+        """
+        return pulumi.get(self, "logic")
+
+    @logic.setter
+    def logic(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "logic", value)
+
+    @_builtins.property
+    @pulumi.getter(name="nestedGroups")
+    def nested_groups(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Additional condition groups nested inside this group, as a JSON array of group objects with the same `logic` and `conditions` shape. Use it for structures nested deeper than the two structured levels (`groups` and their `conditions`); the nested groups are appended to the group's `conditions` array after the simple conditions when the request is serialized. The provider keeps the configured JSON text in state and treats semantically equal JSON documents as unchanged, so any valid JSON formatting is accepted. Empty or whitespace-only values are invalid; omit the argument to remove nested groups.
+        """
+        return pulumi.get(self, "nested_groups")
+
+    @nested_groups.setter
+    def nested_groups(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "nested_groups", value)
+
+
+class ResponseRuleResponseExecutionConditionGroupConditionArgsDict(TypedDict):
+    left_value: pulumi.Input[_builtins.str]
+    """
+    The field name checked by the condition, stored as `left.value`.
+    """
+    operator: pulumi.Input[_builtins.str]
+    """
+    The comparison operator, stored as `operator`.
+    """
+    right_value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The comparison value, stored as `right.value`. Required unless the operator takes no right value (`isEmpty` and `notEmpty`); for those operators, omit this argument instead of configuring an empty string.
+    """
+
+@pulumi.input_type
+class ResponseRuleResponseExecutionConditionGroupConditionArgs:
+    def __init__(__self__, *,
+                 left_value: pulumi.Input[_builtins.str],
+                 operator: pulumi.Input[_builtins.str],
+                 right_value: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] left_value: The field name checked by the condition, stored as `left.value`.
+        :param pulumi.Input[_builtins.str] operator: The comparison operator, stored as `operator`.
+        :param pulumi.Input[_builtins.str] right_value: The comparison value, stored as `right.value`. Required unless the operator takes no right value (`isEmpty` and `notEmpty`); for those operators, omit this argument instead of configuring an empty string.
+        """
+        pulumi.set(__self__, "left_value", left_value)
+        pulumi.set(__self__, "operator", operator)
+        if right_value is not None:
+            pulumi.set(__self__, "right_value", right_value)
+
+    @_builtins.property
+    @pulumi.getter(name="leftValue")
+    def left_value(self) -> pulumi.Input[_builtins.str]:
+        """
+        The field name checked by the condition, stored as `left.value`.
+        """
+        return pulumi.get(self, "left_value")
+
+    @left_value.setter
+    def left_value(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "left_value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def operator(self) -> pulumi.Input[_builtins.str]:
+        """
+        The comparison operator, stored as `operator`.
+        """
+        return pulumi.get(self, "operator")
+
+    @operator.setter
+    def operator(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "operator", value)
+
+    @_builtins.property
+    @pulumi.getter(name="rightValue")
+    def right_value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The comparison value, stored as `right.value`. Required unless the operator takes no right value (`isEmpty` and `notEmpty`); for those operators, omit this argument instead of configuring an empty string.
+        """
+        return pulumi.get(self, "right_value")
+
+    @right_value.setter
+    def right_value(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "right_value", value)
+
+
+class ResponseRuleTimeoutsArgsDict(TypedDict):
+    create: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+    delete: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+    """
+    update: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+
+@pulumi.input_type
+class ResponseRuleTimeoutsArgs:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional[_builtins.str]] = None,
+                 delete: pulumi.Input[Optional[_builtins.str]] = None,
+                 update: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param pulumi.Input[_builtins.str] update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "create", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @delete.setter
+    def delete(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "delete", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
+
+    @update.setter
+    def update(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "update", value)
+
+
 class SasTrailServiceTrailArgsDict(TypedDict):
     config: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Service tracking on status. The value is:
-    - **on:** Open
-    - **off:** off.
+    (String) Service tracking on status. The value is:
     """
     update_time: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The timestamp of the last service update. Unit: milliseconds.
+    (Int) The timestamp of the last service update. Unit: milliseconds.
     """
 
 @pulumi.input_type
@@ -878,10 +2340,8 @@ class SasTrailServiceTrailArgs:
                  config: pulumi.Input[Optional[_builtins.str]] = None,
                  update_time: pulumi.Input[Optional[_builtins.int]] = None):
         """
-        :param pulumi.Input[_builtins.str] config: Service tracking on status. The value is:
-               - **on:** Open
-               - **off:** off.
-        :param pulumi.Input[_builtins.int] update_time: The timestamp of the last service update. Unit: milliseconds.
+        :param pulumi.Input[_builtins.str] config: (String) Service tracking on status. The value is:
+        :param pulumi.Input[_builtins.int] update_time: (Int) The timestamp of the last service update. Unit: milliseconds.
         """
         if config is not None:
             pulumi.set(__self__, "config", config)
@@ -892,9 +2352,7 @@ class SasTrailServiceTrailArgs:
     @pulumi.getter
     def config(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Service tracking on status. The value is:
-        - **on:** Open
-        - **off:** off.
+        (String) Service tracking on status. The value is:
         """
         return pulumi.get(self, "config")
 
@@ -906,7 +2364,7 @@ class SasTrailServiceTrailArgs:
     @pulumi.getter(name="updateTime")
     def update_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The timestamp of the last service update. Unit: milliseconds.
+        (Int) The timestamp of the last service update. Unit: milliseconds.
         """
         return pulumi.get(self, "update_time")
 

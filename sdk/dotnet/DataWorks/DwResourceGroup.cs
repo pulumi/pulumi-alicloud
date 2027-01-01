@@ -104,7 +104,7 @@ namespace Pulumi.AliCloud.DataWorks
         public Output<bool?> AutoRenew { get; private set; } = null!;
 
         /// <summary>
-        /// Resource group creation time
+        /// (Int) Resource group creation time
         /// </summary>
         [Output("createTime")]
         public Output<int> CreateTime { get; private set; } = null!;
@@ -164,7 +164,7 @@ namespace Pulumi.AliCloud.DataWorks
         public Output<int?> Specification { get; private set; } = null!;
 
         /// <summary>
-        /// Resource group status:
+        /// (String) Resource group status:
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -308,7 +308,7 @@ namespace Pulumi.AliCloud.DataWorks
         public Input<bool>? AutoRenew { get; set; }
 
         /// <summary>
-        /// Resource group creation time
+        /// (Int) Resource group creation time
         /// </summary>
         [Input("createTime")]
         public Input<int>? CreateTime { get; set; }
@@ -368,7 +368,7 @@ namespace Pulumi.AliCloud.DataWorks
         public Input<int>? Specification { get; set; }
 
         /// <summary>
-        /// Resource group status:
+        /// (String) Resource group status:
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

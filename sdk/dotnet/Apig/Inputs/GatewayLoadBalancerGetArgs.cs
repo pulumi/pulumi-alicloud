@@ -13,25 +13,25 @@ namespace Pulumi.AliCloud.Apig.Inputs
     public sealed class GatewayLoadBalancerGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The address of the load balancer for the gateway.
+        /// (String) The address of the load balancer for the gateway.
         /// </summary>
         [Input("address")]
         public Input<string>? Address { get; set; }
 
         /// <summary>
-        /// The IP version of the load balancer.
+        /// (String) The IP version of the load balancer.
         /// </summary>
         [Input("addressIpVersion")]
         public Input<string>? AddressIpVersion { get; set; }
 
         /// <summary>
-        /// The load balancer address type.
+        /// (String) The load balancer address type.
         /// </summary>
         [Input("addressType")]
         public Input<string>? AddressType { get; set; }
 
         /// <summary>
-        /// Indicates whether this is the default ingress address of the gateway.
+        /// (Bool) Indicates whether this is the default ingress address of the gateway.
         /// </summary>
         [Input("gatewayDefault")]
         public Input<bool>? GatewayDefault { get; set; }
@@ -40,7 +40,7 @@ namespace Pulumi.AliCloud.Apig.Inputs
         private InputList<string>? _ipv4Addresses;
 
         /// <summary>
-        /// The list of IPv4 addresses.
+        /// (List) The list of IPv4 addresses.
         /// </summary>
         public InputList<string> Ipv4Addresses
         {
@@ -52,7 +52,7 @@ namespace Pulumi.AliCloud.Apig.Inputs
         private InputList<string>? _ipv6Addresses;
 
         /// <summary>
-        /// The list of IPv6 addresses.
+        /// (List) The list of IPv6 addresses.
         /// </summary>
         public InputList<string> Ipv6Addresses
         {
@@ -61,13 +61,13 @@ namespace Pulumi.AliCloud.Apig.Inputs
         }
 
         /// <summary>
-        /// The ID of the load balancer associated with the gateway.
+        /// (String) The ID of the load balancer associated with the gateway.
         /// </summary>
         [Input("loadBalancerId")]
         public Input<string>? LoadBalancerId { get; set; }
 
         /// <summary>
-        /// The load balancing provisioning mode for the gateway.
+        /// (String) The load balancing provisioning mode for the gateway.
         /// </summary>
         [Input("mode")]
         public Input<string>? Mode { get; set; }
@@ -85,13 +85,13 @@ namespace Pulumi.AliCloud.Apig.Inputs
         }
 
         /// <summary>
-        /// The status of the gateway.
+        /// (String) The status of the load balancer.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// The type of the load balancer.
+        /// (String) The type of the load balancer.
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }

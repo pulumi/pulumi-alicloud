@@ -451,10 +451,10 @@ class GetNamespacesNamespaceResult(dict):
                  namespace_id: _builtins.str,
                  namespace_name: _builtins.str):
         """
-        :param _builtins.str description: The description of the resource.
-        :param _builtins.str id: The ID of the resource.
-        :param _builtins.str namespace_id: The ID of the Namespace.
-        :param _builtins.str namespace_name: The name of the resource.
+        :param _builtins.str description: (String) The description of the resource.
+        :param _builtins.str id: (String) The ID of the resource.
+        :param _builtins.str namespace_id: (String) The ID of the Namespace.
+        :param _builtins.str namespace_name: (String) The name of the resource.
         """
         pulumi.set(__self__, "description", description)
         pulumi.set(__self__, "id", id)
@@ -465,7 +465,7 @@ class GetNamespacesNamespaceResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the resource.
+        (String) The description of the resource.
         """
         return pulumi.get(self, "description")
 
@@ -473,7 +473,7 @@ class GetNamespacesNamespaceResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the resource.
+        (String) The ID of the resource.
         """
         return pulumi.get(self, "id")
 
@@ -481,7 +481,7 @@ class GetNamespacesNamespaceResult(dict):
     @pulumi.getter(name="namespaceId")
     def namespace_id(self) -> _builtins.str:
         """
-        The ID of the Namespace.
+        (String) The ID of the Namespace.
         """
         return pulumi.get(self, "namespace_id")
 
@@ -489,7 +489,7 @@ class GetNamespacesNamespaceResult(dict):
     @pulumi.getter(name="namespaceName")
     def namespace_name(self) -> _builtins.str:
         """
-        The name of the resource.
+        (String) The name of the resource.
         """
         return pulumi.get(self, "namespace_name")
 

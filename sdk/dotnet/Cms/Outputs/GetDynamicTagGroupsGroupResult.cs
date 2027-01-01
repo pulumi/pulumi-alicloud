@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Cms.Outputs
     public sealed class GetDynamicTagGroupsGroupResult
     {
         /// <summary>
-        /// The ID of the tag rule.
+        /// (String) The ID of the tag rule.
         /// </summary>
         public readonly string DynamicTagRuleId;
         /// <summary>
-        /// The ID of the Dynamic Tag Group.
+        /// (String) The ID of the Dynamic Tag Group.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The relationship between conditional expressions. Valid values: `And`, `Or`.
+        /// (String) The relationship between conditional expressions. Valid values: `And`, `Or`.
         /// </summary>
         public readonly string MatchExpressFilterRelation;
         /// <summary>

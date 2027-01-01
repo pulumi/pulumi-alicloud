@@ -51,7 +51,7 @@ class GetScalingGroupsResult:
     @pulumi.getter
     def groups(self) -> Sequence['outputs.GetScalingGroupsGroupResult']:
         """
-        A list of scaling groups. Each element contains the following attributes:
+        A list of scaling groups.
         """
         return pulumi.get(self, "groups")
 
@@ -67,7 +67,7 @@ class GetScalingGroupsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of scaling group ids.
+        (List) A list of scaling group ids.
         """
         return pulumi.get(self, "ids")
 
@@ -80,7 +80,7 @@ class GetScalingGroupsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of scaling group names.
+        (List) A list of scaling group names.
         """
         return pulumi.get(self, "names")
 

@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetEciScalingConfigurationsResult {
     /**
-     * @return A list of ECI scaling configurations. Each element contains the following attributes:
+     * @return A list of ECI scaling configurations.
      * 
      */
     private List<GetEciScalingConfigurationsConfiguration> configurations;
@@ -25,26 +25,26 @@ public final class GetEciScalingConfigurationsResult {
      */
     private String id;
     /**
-     * @return A list of scaling configuration IDs.
+     * @return (List) A list of scaling configuration IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of scaling configuration names.
+     * @return (List) A list of scaling configuration names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return ID of the scaling group.
+     * @return (String) ID of the scaling group.
      * 
      */
     private @Nullable String scalingGroupId;
 
     private GetEciScalingConfigurationsResult() {}
     /**
-     * @return A list of ECI scaling configurations. Each element contains the following attributes:
+     * @return A list of ECI scaling configurations.
      * 
      */
     public List<GetEciScalingConfigurationsConfiguration> configurations() {
@@ -58,7 +58,7 @@ public final class GetEciScalingConfigurationsResult {
         return this.id;
     }
     /**
-     * @return A list of scaling configuration IDs.
+     * @return (List) A list of scaling configuration IDs.
      * 
      */
     public List<String> ids() {
@@ -68,7 +68,7 @@ public final class GetEciScalingConfigurationsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of scaling configuration names.
+     * @return (List) A list of scaling configuration names.
      * 
      */
     public List<String> names() {
@@ -78,7 +78,7 @@ public final class GetEciScalingConfigurationsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return ID of the scaling group.
+     * @return (String) ID of the scaling group.
      * 
      */
     public Optional<String> scalingGroupId() {

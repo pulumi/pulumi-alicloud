@@ -65,10 +65,10 @@ type GetVpcEndpointServiceResourcesArgs struct {
 type GetVpcEndpointServiceResourcesResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Vpc Endpoint Service Resource IDs.
+	// (List) A list of Vpc Endpoint Service Resource IDs.
 	Ids        []string `pulumi:"ids"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of Privatelink Vpc Endpoint Service Resources. Each element contains the following attributes:
+	// A list of Privatelink Vpc Endpoint Service Resources.
 	Resources []GetVpcEndpointServiceResourcesResource `pulumi:"resources"`
 	ServiceId string                                   `pulumi:"serviceId"`
 }
@@ -110,7 +110,7 @@ func (o GetVpcEndpointServiceResourcesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpcEndpointServiceResourcesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Vpc Endpoint Service Resource IDs.
+// (List) A list of Vpc Endpoint Service Resource IDs.
 func (o GetVpcEndpointServiceResourcesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetVpcEndpointServiceResourcesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -119,7 +119,7 @@ func (o GetVpcEndpointServiceResourcesResultOutput) OutputFile() pulumi.StringPt
 	return o.ApplyT(func(v GetVpcEndpointServiceResourcesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of Privatelink Vpc Endpoint Service Resources. Each element contains the following attributes:
+// A list of Privatelink Vpc Endpoint Service Resources.
 func (o GetVpcEndpointServiceResourcesResultOutput) Resources() GetVpcEndpointServiceResourcesResourceArrayOutput {
 	return o.ApplyT(func(v GetVpcEndpointServiceResourcesResult) []GetVpcEndpointServiceResourcesResource {
 		return v.Resources

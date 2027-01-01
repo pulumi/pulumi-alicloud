@@ -12,158 +12,158 @@ import java.util.Objects;
 @CustomType
 public final class GetClustersCluster {
     /**
-     * @return The ID of the cluster that you want to create the application.
+     * @return (String) The ID of the cluster that you want to create the application.
      * 
      */
     private String clusterId;
     /**
-     * @return The name of the cluster.
+     * @return (String) The name of the cluster.
      * 
      */
     private String clusterName;
     /**
-     * @return The type of the cluster, Valid values: 1: Swarm cluster. 2: ECS cluster. 3: Kubernetes cluster.
+     * @return (Int) The type of the cluster, Valid values: `1`: Swarm cluster. 2: ECS cluster. 3: Kubernetes cluster.
      * 
      */
     private Integer clusterType;
     /**
-     * @return The total number of CPUs in the cluster.
+     * @return (Int) The total number of CPUs in the cluster.
      * 
      */
     private Integer cpu;
     /**
-     * @return The number of used CPUs in the cluster.
+     * @return (Int) The number of used CPUs in the cluster.
      * 
      */
     private Integer cpuUsed;
     /**
-     * @return Cluster&#39;s creation time.
+     * @return (Int) Cluster&#39;s creation time.
      * 
      */
     private Integer createTime;
     /**
-     * @return The total amount of memory in the cluser. Unit: MB.
+     * @return (Int) The total amount of memory in the cluser. Unit: MB.
      * 
      */
     private Integer mem;
     /**
-     * @return The amount of used memory in the cluser. Unit: MB.
+     * @return (Int) The amount of used memory in the cluser. Unit: MB.
      * 
      */
     private Integer memUsed;
     /**
-     * @return The network type of the cluster. Valid values: 1: classic network. 2: VPC.
+     * @return (Int) The network type of the cluster. Valid values: `1`: classic network. 2: VPC.
      * 
      */
     private Integer networkMode;
     /**
-     * @return The number of the Elastic Compute Service (ECS) instances that are deployed to the cluster.
+     * @return (Int) The number of the Elastic Compute Service (ECS) instances that are deployed to the cluster.
      * 
      */
     private Integer nodeNum;
     /**
-     * @return The ID of the namespace the application belongs to.
+     * @return (String) The ID of the namespace the application belongs to.
      * 
      */
     private String regionId;
     /**
-     * @return The time when the cluster was last updated.
+     * @return (Int) The time when the cluster was last updated.
      * 
      */
     private Integer updateTime;
     /**
-     * @return The ID of the Virtual Private Cloud (VPC) for the cluster.
+     * @return (String) The ID of the Virtual Private Cloud (VPC) for the cluster.
      * 
      */
     private String vpcId;
 
     private GetClustersCluster() {}
     /**
-     * @return The ID of the cluster that you want to create the application.
+     * @return (String) The ID of the cluster that you want to create the application.
      * 
      */
     public String clusterId() {
         return this.clusterId;
     }
     /**
-     * @return The name of the cluster.
+     * @return (String) The name of the cluster.
      * 
      */
     public String clusterName() {
         return this.clusterName;
     }
     /**
-     * @return The type of the cluster, Valid values: 1: Swarm cluster. 2: ECS cluster. 3: Kubernetes cluster.
+     * @return (Int) The type of the cluster, Valid values: `1`: Swarm cluster. 2: ECS cluster. 3: Kubernetes cluster.
      * 
      */
     public Integer clusterType() {
         return this.clusterType;
     }
     /**
-     * @return The total number of CPUs in the cluster.
+     * @return (Int) The total number of CPUs in the cluster.
      * 
      */
     public Integer cpu() {
         return this.cpu;
     }
     /**
-     * @return The number of used CPUs in the cluster.
+     * @return (Int) The number of used CPUs in the cluster.
      * 
      */
     public Integer cpuUsed() {
         return this.cpuUsed;
     }
     /**
-     * @return Cluster&#39;s creation time.
+     * @return (Int) Cluster&#39;s creation time.
      * 
      */
     public Integer createTime() {
         return this.createTime;
     }
     /**
-     * @return The total amount of memory in the cluser. Unit: MB.
+     * @return (Int) The total amount of memory in the cluser. Unit: MB.
      * 
      */
     public Integer mem() {
         return this.mem;
     }
     /**
-     * @return The amount of used memory in the cluser. Unit: MB.
+     * @return (Int) The amount of used memory in the cluser. Unit: MB.
      * 
      */
     public Integer memUsed() {
         return this.memUsed;
     }
     /**
-     * @return The network type of the cluster. Valid values: 1: classic network. 2: VPC.
+     * @return (Int) The network type of the cluster. Valid values: `1`: classic network. 2: VPC.
      * 
      */
     public Integer networkMode() {
         return this.networkMode;
     }
     /**
-     * @return The number of the Elastic Compute Service (ECS) instances that are deployed to the cluster.
+     * @return (Int) The number of the Elastic Compute Service (ECS) instances that are deployed to the cluster.
      * 
      */
     public Integer nodeNum() {
         return this.nodeNum;
     }
     /**
-     * @return The ID of the namespace the application belongs to.
+     * @return (String) The ID of the namespace the application belongs to.
      * 
      */
     public String regionId() {
         return this.regionId;
     }
     /**
-     * @return The time when the cluster was last updated.
+     * @return (Int) The time when the cluster was last updated.
      * 
      */
     public Integer updateTime() {
         return this.updateTime;
     }
     /**
-     * @return The ID of the Virtual Private Cloud (VPC) for the cluster.
+     * @return (String) The ID of the Virtual Private Cloud (VPC) for the cluster.
      * 
      */
     public String vpcId() {

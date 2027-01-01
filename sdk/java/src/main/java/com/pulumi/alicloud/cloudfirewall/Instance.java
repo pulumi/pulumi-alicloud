@@ -63,6 +63,7 @@ import javax.annotation.Nullable;
  * </pre>
  * 
  * create a subscription instance
+ * 
  * <pre>
  * {@code
  * package generated_program;
@@ -141,14 +142,14 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.autoAssetProtection;
     }
     /**
-     * Public network processing capability. Valid values: 10 to 15000. Unit: Mbps.
+     * Public network processing capability. Valid values: `10` to `15000`. Unit: Mbps.
      * 
      */
     @Export(name="bandWidth", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> bandWidth;
 
     /**
-     * @return Public network processing capability. Valid values: 10 to 15000. Unit: Mbps.
+     * @return Public network processing capability. Valid values: `10` to `15000`. Unit: Mbps.
      * 
      */
     public Output<Optional<Integer>> bandWidth() {
@@ -169,56 +170,64 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.cfwAccount);
     }
     /**
-     * Whether to use log audit. Valid values: `true`, `false`. **NOTE:** From version 1.232.0, When `paymentType` is set to `PayAsYouGo`, `cfwLog` can only be set to `true`, `cfwLog` cannot be modified to `false`.
+     * Whether to use log audit. Valid values: `true`, `false`.
+     * 
+     * &gt; **NOTE:** From version 1.232.0, When `paymentType` is set to `PayAsYouGo`, `cfwLog` can only be set to `true`, `cfwLog` cannot be modified to `false`.
      * 
      */
     @Export(name="cfwLog", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> cfwLog;
 
     /**
-     * @return Whether to use log audit. Valid values: `true`, `false`. **NOTE:** From version 1.232.0, When `paymentType` is set to `PayAsYouGo`, `cfwLog` can only be set to `true`, `cfwLog` cannot be modified to `false`.
+     * @return Whether to use log audit. Valid values: `true`, `false`.
+     * 
+     * &gt; **NOTE:** From version 1.232.0, When `paymentType` is set to `PayAsYouGo`, `cfwLog` can only be set to `true`, `cfwLog` cannot be modified to `false`.
      * 
      */
     public Output<Optional<Boolean>> cfwLog() {
         return Codegen.optional(this.cfwLog);
     }
     /**
-     * The log storage capacity. **NOTE:** From version 1.232.0, When `paymentType` is set to `PayAsYouGo`, or `cfwLog` is set to `false`, `cfwLogStorage` will be ignored.
+     * The log storage capacity.
+     * 
+     * &gt; **NOTE:** From version 1.232.0, When `paymentType` is set to `PayAsYouGo`, or `cfwLog` is set to `false`, `cfwLogStorage` will be ignored.
      * 
      */
     @Export(name="cfwLogStorage", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> cfwLogStorage;
 
     /**
-     * @return The log storage capacity. **NOTE:** From version 1.232.0, When `paymentType` is set to `PayAsYouGo`, or `cfwLog` is set to `false`, `cfwLogStorage` will be ignored.
+     * @return The log storage capacity.
+     * 
+     * &gt; **NOTE:** From version 1.232.0, When `paymentType` is set to `PayAsYouGo`, or `cfwLog` is set to `false`, `cfwLogStorage` will be ignored.
      * 
      */
     public Output<Optional<Integer>> cfwLogStorage() {
         return Codegen.optional(this.cfwLogStorage);
     }
     /**
-     * The creation time.
+     * (String) The creation time.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time.
+     * @return (String) The creation time.
      * 
      */
     public Output<String> createTime() {
         return this.createTime;
     }
     /**
-     * The end time.
+     * (String) The end time.
      * 
      */
     @Export(name="endTime", refs={String.class}, tree="[0]")
     private Output<String> endTime;
 
     /**
-     * @return The end time.
+     * @return (String) The end time.
      * 
      */
     public Output<String> endTime() {
@@ -253,14 +262,14 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.instanceCount);
     }
     /**
-     * The number of public IPs that can be protected. Valid values: 20 to 4000.
+     * The number of public IPs that can be protected. Valid values: `20` to `4000`.
      * 
      */
     @Export(name="ipNumber", refs={Integer.class}, tree="[0]")
     private Output<Integer> ipNumber;
 
     /**
-     * @return The number of public IPs that can be protected. Valid values: 20 to 4000.
+     * @return The number of public IPs that can be protected. Valid values: `20` to `4000`.
      * 
      */
     public Output<Integer> ipNumber() {
@@ -281,56 +290,68 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.logistics);
     }
     /**
-     * The type of modification. Valid values: `Upgrade`, `Downgrade`. **NOTE:** The `modifyType` is required when you execute an update operation.
+     * The type of modification. Valid values: `Upgrade`, `Downgrade`.
+     * 
+     * &gt; **NOTE:** The `modifyType` is required when you execute an update operation.
      * 
      */
     @Export(name="modifyType", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> modifyType;
 
     /**
-     * @return The type of modification. Valid values: `Upgrade`, `Downgrade`. **NOTE:** The `modifyType` is required when you execute an update operation.
+     * @return The type of modification. Valid values: `Upgrade`, `Downgrade`.
+     * 
+     * &gt; **NOTE:** The `modifyType` is required when you execute an update operation.
      * 
      */
     public Output<Optional<String>> modifyType() {
         return Codegen.optional(this.modifyType);
     }
     /**
-     * The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`. **NOTE:** From version 1.220.0, `paymentType` can be set to `PayAsYouGo`.
+     * The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
+     * 
+     * &gt; **NOTE:** From version 1.220.0, `paymentType` can be set to `PayAsYouGo`.
      * 
      */
     @Export(name="paymentType", refs={String.class}, tree="[0]")
     private Output<String> paymentType;
 
     /**
-     * @return The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`. **NOTE:** From version 1.220.0, `paymentType` can be set to `PayAsYouGo`.
+     * @return The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
+     * 
+     * &gt; **NOTE:** From version 1.220.0, `paymentType` can be set to `PayAsYouGo`.
      * 
      */
     public Output<String> paymentType() {
         return this.paymentType;
     }
     /**
-     * The prepaid period. Valid values: `1`, `3`, `6`, `12`, `24`, `36`. **NOTE:** 1 and 3 available since 1.204.1. If `paymentType` is set to `Subscription`, `period` is required. Otherwise, it will be ignored.
+     * The prepaid period. Valid values: `1`, `3`, `6`, `12`, `24`, `36`.
+     * 
+     * &gt; **NOTE:** 1 and 3 available since 1.204.1. If `paymentType` is set to `Subscription`, `period` is required. Otherwise, it will be ignored.
      * 
      */
     @Export(name="period", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> period;
 
     /**
-     * @return The prepaid period. Valid values: `1`, `3`, `6`, `12`, `24`, `36`. **NOTE:** 1 and 3 available since 1.204.1. If `paymentType` is set to `Subscription`, `period` is required. Otherwise, it will be ignored.
+     * @return The prepaid period. Valid values: `1`, `3`, `6`, `12`, `24`, `36`.
+     * 
+     * &gt; **NOTE:** 1 and 3 available since 1.204.1. If `paymentType` is set to `Subscription`, `period` is required. Otherwise, it will be ignored.
      * 
      */
     public Output<Optional<Integer>> period() {
         return Codegen.optional(this.period);
     }
     /**
-     * The release time.
+     * (String) The release time.
      * 
      */
     @Export(name="releaseTime", refs={String.class}, tree="[0]")
     private Output<String> releaseTime;
 
     /**
-     * @return The release time.
+     * @return (String) The release time.
      * 
      */
     public Output<String> releaseTime() {
@@ -354,16 +375,18 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.renewPeriod;
     }
     /**
-     * Auto-Renewal Duration. It is required under the condition that `renewalStatus` is `AutoRenewal`. Valid values: `1`, `2`, `3`, `6`, `12`.
-     * **NOTE:** `renewalDuration` takes effect only if `paymentType` is set to `Subscription`, and `renewalStatus` is set to `AutoRenewal`.
+     * Auto-Renewal Duration. It is required under the condition that `renewalStatus` is `AutoRenewal`. Valid values: `1`, `2`, `3`, `6`, `12`. This parameter conflicts with `renewPeriod`.
+     * 
+     * &gt; **NOTE:** `renewalDuration` takes effect only if `paymentType` is set to `Subscription`, and `renewalStatus` is set to `AutoRenewal`.
      * 
      */
     @Export(name="renewalDuration", refs={Integer.class}, tree="[0]")
     private Output<Integer> renewalDuration;
 
     /**
-     * @return Auto-Renewal Duration. It is required under the condition that `renewalStatus` is `AutoRenewal`. Valid values: `1`, `2`, `3`, `6`, `12`.
-     * **NOTE:** `renewalDuration` takes effect only if `paymentType` is set to `Subscription`, and `renewalStatus` is set to `AutoRenewal`.
+     * @return Auto-Renewal Duration. It is required under the condition that `renewalStatus` is `AutoRenewal`. Valid values: `1`, `2`, `3`, `6`, `12`. This parameter conflicts with `renewPeriod`.
+     * 
+     * &gt; **NOTE:** `renewalDuration` takes effect only if `paymentType` is set to `Subscription`, and `renewalStatus` is set to `AutoRenewal`.
      * 
      */
     public Output<Integer> renewalDuration() {
@@ -388,7 +411,8 @@ public class Instance extends com.pulumi.resources.CustomResource {
      * - `AutoRenewal`: Auto renewal.
      * - `ManualRenewal`: Manual renewal.
      * - `NotRenewal`: No renewal any longer. After you specify this value, Alibaba Cloud stop sending notification of instance expiry, and only gives a brief reminder on the third day before the instance expiry.
-     *   **NOTE:** `renewalStatus` takes effect only if `paymentType` is set to `Subscription`.
+     * 
+     * &gt; **NOTE:** `renewalStatus` takes effect only if `paymentType` is set to `Subscription`.
      * 
      */
     @Export(name="renewalStatus", refs={String.class}, tree="[0]")
@@ -399,49 +423,50 @@ public class Instance extends com.pulumi.resources.CustomResource {
      * - `AutoRenewal`: Auto renewal.
      * - `ManualRenewal`: Manual renewal.
      * - `NotRenewal`: No renewal any longer. After you specify this value, Alibaba Cloud stop sending notification of instance expiry, and only gives a brief reminder on the third day before the instance expiry.
-     *   **NOTE:** `renewalStatus` takes effect only if `paymentType` is set to `Subscription`.
+     * 
+     * &gt; **NOTE:** `renewalStatus` takes effect only if `paymentType` is set to `Subscription`.
      * 
      */
     public Output<String> renewalStatus() {
         return this.renewalStatus;
     }
     /**
-     * Current version. Valid values: `premiumVersion`, `enterpriseVersion`,`ultimateVersion`.
+     * Current version. Valid values: `enterpriseVersion`, `paygVersion`, `premiumVersion`, `ultimateVersion`.
      * 
      */
     @Export(name="spec", refs={String.class}, tree="[0]")
     private Output<String> spec;
 
     /**
-     * @return Current version. Valid values: `premiumVersion`, `enterpriseVersion`,`ultimateVersion`.
+     * @return Current version. Valid values: `enterpriseVersion`, `paygVersion`, `premiumVersion`, `ultimateVersion`.
      * 
      */
     public Output<String> spec() {
         return this.spec;
     }
     /**
-     * The status of Cloud Firewall Instance.
+     * (String) The status of Cloud Firewall Instance.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of Cloud Firewall Instance.
+     * @return (String) The status of Cloud Firewall Instance.
      * 
      */
     public Output<String> status() {
         return this.status;
     }
     /**
-     * (Available since v1.232.0) The user status of Cloud Firewall Instance.
+     * (Bool, Available since v1.232.0) The user status of Cloud Firewall Instance.
      * 
      */
     @Export(name="userStatus", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> userStatus;
 
     /**
-     * @return (Available since v1.232.0) The user status of Cloud Firewall Instance.
+     * @return (Bool, Available since v1.232.0) The user status of Cloud Firewall Instance.
      * 
      */
     public Output<Boolean> userStatus() {

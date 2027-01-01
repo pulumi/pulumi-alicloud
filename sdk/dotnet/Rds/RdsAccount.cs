@@ -103,7 +103,7 @@ namespace Pulumi.AliCloud.Rds
     public partial class RdsAccount : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The description of the account. The value must be 2 to 256 characters in length. The value can contain letters, digits, underscores (_), and hyphens (-), and must start with a letter.
+        /// The description of the account. The value must be 2 to 256 characters in length. The value can contain letters, digits, underscores (_), and hyphens (-), and must start with a letter. This parameter conflicts with `Description`.
         /// 
         /// &gt; **NOTE:** The name cannot start with http:// or https://.
         /// </summary>
@@ -145,16 +145,16 @@ namespace Pulumi.AliCloud.Rds
         public Output<string?> AccountPasswordWo { get; private set; } = null!;
 
         /// <summary>
-        /// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `AccountPasswordWo` changes.
+        /// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `AccountPasswordWo` changes. This parameter must be specified together with `AccountPasswordWo`.
         /// </summary>
         [Output("accountPasswordWoVersion")]
         public Output<int?> AccountPasswordWoVersion { get; private set; } = null!;
 
         /// <summary>
-        /// The account type. Valid values:
-        /// * Normal: standard account (default).
-        /// * Super: privileged account.
-        /// * Sysadmin: system admin account. The account type is available only for ApsaraDB RDS for SQL Server instances.
+        /// The account type. This parameter conflicts with `Type`. Valid values:
+        /// * `Normal`: standard account (default).
+        /// * `Super`: privileged account.
+        /// * `Sysadmin`: system admin account. The account type is available only for ApsaraDB RDS for SQL Server instances.
         /// 
         /// &gt; **NOTE:** Before you create a system admin account, check whether the RDS instance meets all prerequisites. For more information, See [Create a system admin account](https://help.aliyun.com/zh/rds/apsaradb-rds-for-sql-server/create-a-system-admin-account-for-an-apsaradb-rds-for-sql-server-instance?spm=api-workbench.API%20Document.0.0.529e2defHKoZ3o).
         /// </summary>
@@ -226,9 +226,9 @@ namespace Pulumi.AliCloud.Rds
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
-        /// The attribute has been deprecated from 1.120.0 and using `AccountType` instead.
+        /// The attribute has been deprecated from 1.120.0 and using `AccountType` instead. Valid values: `Normal`, `Super`. This parameter conflicts with `AccountType`.
         /// 
-        /// &gt; **NOTE**: Only MySQL engine is supported resets permissions of the privileged account.
+        /// &gt; **NOTE:** Only MySQL engine is supported resets permissions of the privileged account.
         /// </summary>
         [Output("type")]
         [Obsolete(@"Field 'type' has been deprecated from provider version 1.120.0. New field 'account_type' instead.")]
@@ -287,7 +287,7 @@ namespace Pulumi.AliCloud.Rds
     public sealed class RdsAccountArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The description of the account. The value must be 2 to 256 characters in length. The value can contain letters, digits, underscores (_), and hyphens (-), and must start with a letter.
+        /// The description of the account. The value must be 2 to 256 characters in length. The value can contain letters, digits, underscores (_), and hyphens (-), and must start with a letter. This parameter conflicts with `Description`.
         /// 
         /// &gt; **NOTE:** The name cannot start with http:// or https://.
         /// </summary>
@@ -349,16 +349,16 @@ namespace Pulumi.AliCloud.Rds
         }
 
         /// <summary>
-        /// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `AccountPasswordWo` changes.
+        /// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `AccountPasswordWo` changes. This parameter must be specified together with `AccountPasswordWo`.
         /// </summary>
         [Input("accountPasswordWoVersion")]
         public Input<int>? AccountPasswordWoVersion { get; set; }
 
         /// <summary>
-        /// The account type. Valid values:
-        /// * Normal: standard account (default).
-        /// * Super: privileged account.
-        /// * Sysadmin: system admin account. The account type is available only for ApsaraDB RDS for SQL Server instances.
+        /// The account type. This parameter conflicts with `Type`. Valid values:
+        /// * `Normal`: standard account (default).
+        /// * `Super`: privileged account.
+        /// * `Sysadmin`: system admin account. The account type is available only for ApsaraDB RDS for SQL Server instances.
         /// 
         /// &gt; **NOTE:** Before you create a system admin account, check whether the RDS instance meets all prerequisites. For more information, See [Create a system admin account](https://help.aliyun.com/zh/rds/apsaradb-rds-for-sql-server/create-a-system-admin-account-for-an-apsaradb-rds-for-sql-server-instance?spm=api-workbench.API%20Document.0.0.529e2defHKoZ3o).
         /// </summary>
@@ -446,9 +446,9 @@ namespace Pulumi.AliCloud.Rds
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// The attribute has been deprecated from 1.120.0 and using `AccountType` instead.
+        /// The attribute has been deprecated from 1.120.0 and using `AccountType` instead. Valid values: `Normal`, `Super`. This parameter conflicts with `AccountType`.
         /// 
-        /// &gt; **NOTE**: Only MySQL engine is supported resets permissions of the privileged account.
+        /// &gt; **NOTE:** Only MySQL engine is supported resets permissions of the privileged account.
         /// </summary>
         [Input("type")]
         [Obsolete(@"Field 'type' has been deprecated from provider version 1.120.0. New field 'account_type' instead.")]
@@ -463,7 +463,7 @@ namespace Pulumi.AliCloud.Rds
     public sealed class RdsAccountState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The description of the account. The value must be 2 to 256 characters in length. The value can contain letters, digits, underscores (_), and hyphens (-), and must start with a letter.
+        /// The description of the account. The value must be 2 to 256 characters in length. The value can contain letters, digits, underscores (_), and hyphens (-), and must start with a letter. This parameter conflicts with `Description`.
         /// 
         /// &gt; **NOTE:** The name cannot start with http:// or https://.
         /// </summary>
@@ -525,16 +525,16 @@ namespace Pulumi.AliCloud.Rds
         }
 
         /// <summary>
-        /// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `AccountPasswordWo` changes.
+        /// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `AccountPasswordWo` changes. This parameter must be specified together with `AccountPasswordWo`.
         /// </summary>
         [Input("accountPasswordWoVersion")]
         public Input<int>? AccountPasswordWoVersion { get; set; }
 
         /// <summary>
-        /// The account type. Valid values:
-        /// * Normal: standard account (default).
-        /// * Super: privileged account.
-        /// * Sysadmin: system admin account. The account type is available only for ApsaraDB RDS for SQL Server instances.
+        /// The account type. This parameter conflicts with `Type`. Valid values:
+        /// * `Normal`: standard account (default).
+        /// * `Super`: privileged account.
+        /// * `Sysadmin`: system admin account. The account type is available only for ApsaraDB RDS for SQL Server instances.
         /// 
         /// &gt; **NOTE:** Before you create a system admin account, check whether the RDS instance meets all prerequisites. For more information, See [Create a system admin account](https://help.aliyun.com/zh/rds/apsaradb-rds-for-sql-server/create-a-system-admin-account-for-an-apsaradb-rds-for-sql-server-instance?spm=api-workbench.API%20Document.0.0.529e2defHKoZ3o).
         /// </summary>
@@ -622,9 +622,9 @@ namespace Pulumi.AliCloud.Rds
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// The attribute has been deprecated from 1.120.0 and using `AccountType` instead.
+        /// The attribute has been deprecated from 1.120.0 and using `AccountType` instead. Valid values: `Normal`, `Super`. This parameter conflicts with `AccountType`.
         /// 
-        /// &gt; **NOTE**: Only MySQL engine is supported resets permissions of the privileged account.
+        /// &gt; **NOTE:** Only MySQL engine is supported resets permissions of the privileged account.
         /// </summary>
         [Input("type")]
         [Obsolete(@"Field 'type' has been deprecated from provider version 1.120.0. New field 'account_type' instead.")]

@@ -32,16 +32,16 @@ public final class ServerGroupServer {
      */
     private @Nullable Boolean remoteIpEnabled;
     /**
-     * @return The ID of the server group.
+     * @return (String) The ID of the server group.
      * 
      */
     private @Nullable String serverGroupId;
     /**
      * @return The ID of the backend server. You can specify at most 200 servers in each call.
      * 
-     * *   If the server group is of the `Instance` type, set ServerId to the ID of a resource of the `Ecs`, `Eni`, or `Eci` type.
+     * * If the server group is of the `Instance` type, set ServerId to the ID of a resource of the `Ecs`, `Eni`, or `Eci` type.
      * 
-     * *   If the server group is of the `Ip` type, set ServerId to IP addresses.
+     * * If the server group is of the `Ip` type, set ServerId to IP addresses.
      * 
      * &gt; **NOTE:**   You cannot perform this operation on a server group of the Function Compute type. You can call the [ListServerGroups](https://www.alibabacloud.com/help/en/doc-detail/213627.html) operation to query the type of server groups.
      * 
@@ -66,7 +66,7 @@ public final class ServerGroupServer {
      */
     private String serverType;
     /**
-     * @return The status of the resource
+     * @return (String) The addition status of the backend server. Value:
      * 
      */
     private @Nullable String status;
@@ -74,7 +74,8 @@ public final class ServerGroupServer {
      * @return The weight of the backend server. Valid values: `0` to `100`. Default value: `0`. If the value is set to `0`, no requests are forwarded to the server. You can specify at most 200 servers in each call.
      * 
      * &gt; **NOTE:**   Default value: `0`. We strongly recommend specifying this parameter.
-     * **NOTE:**   You do not need to set this parameter if you set `ServerType` to `Fc`.
+     * 
+     * &gt; **NOTE:**   You do not need to set this parameter if you set `ServerType` to `Fc`.
      * 
      */
     private @Nullable Integer weight;
@@ -104,7 +105,7 @@ public final class ServerGroupServer {
         return Optional.ofNullable(this.remoteIpEnabled);
     }
     /**
-     * @return The ID of the server group.
+     * @return (String) The ID of the server group.
      * 
      */
     public Optional<String> serverGroupId() {
@@ -113,9 +114,9 @@ public final class ServerGroupServer {
     /**
      * @return The ID of the backend server. You can specify at most 200 servers in each call.
      * 
-     * *   If the server group is of the `Instance` type, set ServerId to the ID of a resource of the `Ecs`, `Eni`, or `Eci` type.
+     * * If the server group is of the `Instance` type, set ServerId to the ID of a resource of the `Ecs`, `Eni`, or `Eci` type.
      * 
-     * *   If the server group is of the `Ip` type, set ServerId to IP addresses.
+     * * If the server group is of the `Ip` type, set ServerId to IP addresses.
      * 
      * &gt; **NOTE:**   You cannot perform this operation on a server group of the Function Compute type. You can call the [ListServerGroups](https://www.alibabacloud.com/help/en/doc-detail/213627.html) operation to query the type of server groups.
      * 
@@ -146,7 +147,7 @@ public final class ServerGroupServer {
         return this.serverType;
     }
     /**
-     * @return The status of the resource
+     * @return (String) The addition status of the backend server. Value:
      * 
      */
     public Optional<String> status() {
@@ -156,7 +157,8 @@ public final class ServerGroupServer {
      * @return The weight of the backend server. Valid values: `0` to `100`. Default value: `0`. If the value is set to `0`, no requests are forwarded to the server. You can specify at most 200 servers in each call.
      * 
      * &gt; **NOTE:**   Default value: `0`. We strongly recommend specifying this parameter.
-     * **NOTE:**   You do not need to set this parameter if you set `ServerType` to `Fc`.
+     * 
+     * &gt; **NOTE:**   You do not need to set this parameter if you set `ServerType` to `Fc`.
      * 
      */
     public Optional<Integer> weight() {

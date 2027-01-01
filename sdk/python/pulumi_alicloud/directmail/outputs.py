@@ -13,13 +13,368 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from .. import _utilities
+from . import outputs
 
 __all__ = [
+    'ConfigSetValidationOption',
+    'DedicatedIpPoolIp',
+    'GetConfigSetsSetResult',
+    'GetConfigSetsSetValidationOptionResult',
+    'GetDedicatedIpPoolsPoolResult',
+    'GetDedicatedIpPoolsPoolIpResult',
     'GetDomainsDomainResult',
     'GetMailAddressesAddressResult',
     'GetReceiversReceiverseResult',
     'GetTagsTagResult',
 ]
+
+@pulumi.output_type
+class ConfigSetValidationOption(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "forbiddenStatusLists":
+            suggest = "forbidden_status_lists"
+        elif key == "forbiddenSubStatusLists":
+            suggest = "forbidden_sub_status_lists"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ConfigSetValidationOption. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ConfigSetValidationOption.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ConfigSetValidationOption.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 enabled: Optional[_builtins.bool] = None,
+                 forbidden_status_lists: Optional[Sequence[_builtins.str]] = None,
+                 forbidden_sub_status_lists: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param _builtins.bool enabled: Whether the address validation feature is enabled. true: enabled (the BASIC_ONLY mode of the ValidateEmail API). false: disabled.
+        :param Sequence[_builtins.str] forbidden_status_lists: The list of address validation main statuses to block. Before sending, the system pre-validates the recipient address; messages whose validation main status matches this list are rejected. Valid values: `INVALID`, `CATCH_ALL`, `DO_NOT_MAIL`, `UNKNOWN`.
+        :param Sequence[_builtins.str] forbidden_sub_status_lists: The list of address validation sub-statuses to block, providing finer-grained interception control than the main statuses. Takes effect as a union with ForbiddenStatusList (a hit in either list blocks the message). Valid values: `NO_DNS_ENTRIES`, `MISSPELLED`, `DOES_NOT_ACCEPT_MAIL`, `MAILBOX_NOT_EXISTS`, `SYSTEM_ERROR`, `MX_FORWARD`, `SYNTAX_INVALID`, `ROLE_ACCOUNT`, `SMTP_CONNECT_FAILED`, `DISABLED`, `UNSPECIFIED`, `IP_UNROUTABLE`, `GRAY_LIST`, `MAILBOX_FULL`, `DISPOSABLE`, `TIMEOUT_EXCEEDED`.
+        """
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+        if forbidden_status_lists is not None:
+            pulumi.set(__self__, "forbidden_status_lists", forbidden_status_lists)
+        if forbidden_sub_status_lists is not None:
+            pulumi.set(__self__, "forbidden_sub_status_lists", forbidden_sub_status_lists)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> Optional[_builtins.bool]:
+        """
+        Whether the address validation feature is enabled. true: enabled (the BASIC_ONLY mode of the ValidateEmail API). false: disabled.
+        """
+        return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="forbiddenStatusLists")
+    def forbidden_status_lists(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        The list of address validation main statuses to block. Before sending, the system pre-validates the recipient address; messages whose validation main status matches this list are rejected. Valid values: `INVALID`, `CATCH_ALL`, `DO_NOT_MAIL`, `UNKNOWN`.
+        """
+        return pulumi.get(self, "forbidden_status_lists")
+
+    @_builtins.property
+    @pulumi.getter(name="forbiddenSubStatusLists")
+    def forbidden_sub_status_lists(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        The list of address validation sub-statuses to block, providing finer-grained interception control than the main statuses. Takes effect as a union with ForbiddenStatusList (a hit in either list blocks the message). Valid values: `NO_DNS_ENTRIES`, `MISSPELLED`, `DOES_NOT_ACCEPT_MAIL`, `MAILBOX_NOT_EXISTS`, `SYSTEM_ERROR`, `MX_FORWARD`, `SYNTAX_INVALID`, `ROLE_ACCOUNT`, `SMTP_CONNECT_FAILED`, `DISABLED`, `UNSPECIFIED`, `IP_UNROUTABLE`, `GRAY_LIST`, `MAILBOX_FULL`, `DISPOSABLE`, `TIMEOUT_EXCEEDED`.
+        """
+        return pulumi.get(self, "forbidden_sub_status_lists")
+
+
+@pulumi.output_type
+class DedicatedIpPoolIp(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "zoneId":
+            suggest = "zone_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DedicatedIpPoolIp. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DedicatedIpPoolIp.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DedicatedIpPoolIp.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 id: Optional[_builtins.str] = None,
+                 ip: Optional[_builtins.str] = None,
+                 zone_id: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str id: (Computed, String, Available since v2.2.0) The ID of the purchased instance.
+        :param _builtins.str ip: (Computed, String, Available since v2.2.0) The IP address.
+        :param _builtins.str zone_id: (Computed, String, Available since v2.2.0) The zone ID.
+        """
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+        if ip is not None:
+            pulumi.set(__self__, "ip", ip)
+        if zone_id is not None:
+            pulumi.set(__self__, "zone_id", zone_id)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> Optional[_builtins.str]:
+        """
+        (Computed, String, Available since v2.2.0) The ID of the purchased instance.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter
+    def ip(self) -> Optional[_builtins.str]:
+        """
+        (Computed, String, Available since v2.2.0) The IP address.
+        """
+        return pulumi.get(self, "ip")
+
+    @_builtins.property
+    @pulumi.getter(name="zoneId")
+    def zone_id(self) -> Optional[_builtins.str]:
+        """
+        (Computed, String, Available since v2.2.0) The zone ID.
+        """
+        return pulumi.get(self, "zone_id")
+
+
+@pulumi.output_type
+class GetConfigSetsSetResult(dict):
+    def __init__(__self__, *,
+                 description: _builtins.str,
+                 id: _builtins.str,
+                 ip_pool_id: _builtins.str,
+                 ip_pool_name: _builtins.str,
+                 is_public_channel_backoff: _builtins.bool,
+                 name: _builtins.str,
+                 validation_options: Sequence['outputs.GetConfigSetsSetValidationOptionResult']):
+        """
+        :param _builtins.str description: (Computed, String, Available since v2.2.0) The description of the configuration set.
+        :param _builtins.str id: (Computed, String, Available since v2.2.0) The ID of the configuration set.
+        :param _builtins.str ip_pool_id: (Computed, String, Available since v2.2.0) The ID of the associated IP pool.
+        :param _builtins.str ip_pool_name: (Computed, String, Available since v2.2.0) The name of the associated IP pool.
+        :param _builtins.bool is_public_channel_backoff: (Computed, Bool, Available since v2.2.0) Whether to fall back to the public channel when the associated dedicated IP pool has problems.
+        :param _builtins.str name: (Computed, String, Available since v2.2.0) The name of the configuration set.
+        :param Sequence['GetConfigSetsSetValidationOptionArgs'] validation_options: (Computed, List, Available since v2.2.0) Address validation options.
+        """
+        pulumi.set(__self__, "description", description)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "ip_pool_id", ip_pool_id)
+        pulumi.set(__self__, "ip_pool_name", ip_pool_name)
+        pulumi.set(__self__, "is_public_channel_backoff", is_public_channel_backoff)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "validation_options", validation_options)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> _builtins.str:
+        """
+        (Computed, String, Available since v2.2.0) The description of the configuration set.
+        """
+        return pulumi.get(self, "description")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        (Computed, String, Available since v2.2.0) The ID of the configuration set.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="ipPoolId")
+    def ip_pool_id(self) -> _builtins.str:
+        """
+        (Computed, String, Available since v2.2.0) The ID of the associated IP pool.
+        """
+        return pulumi.get(self, "ip_pool_id")
+
+    @_builtins.property
+    @pulumi.getter(name="ipPoolName")
+    def ip_pool_name(self) -> _builtins.str:
+        """
+        (Computed, String, Available since v2.2.0) The name of the associated IP pool.
+        """
+        return pulumi.get(self, "ip_pool_name")
+
+    @_builtins.property
+    @pulumi.getter(name="isPublicChannelBackoff")
+    def is_public_channel_backoff(self) -> _builtins.bool:
+        """
+        (Computed, Bool, Available since v2.2.0) Whether to fall back to the public channel when the associated dedicated IP pool has problems.
+        """
+        return pulumi.get(self, "is_public_channel_backoff")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        (Computed, String, Available since v2.2.0) The name of the configuration set.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="validationOptions")
+    def validation_options(self) -> Sequence['outputs.GetConfigSetsSetValidationOptionResult']:
+        """
+        (Computed, List, Available since v2.2.0) Address validation options.
+        """
+        return pulumi.get(self, "validation_options")
+
+
+@pulumi.output_type
+class GetConfigSetsSetValidationOptionResult(dict):
+    def __init__(__self__, *,
+                 enabled: _builtins.bool,
+                 forbidden_status_lists: Sequence[_builtins.str],
+                 forbidden_sub_status_lists: Sequence[_builtins.str]):
+        """
+        :param _builtins.bool enabled: (Computed, Bool, Available since v2.2.0) Whether the address validation feature is enabled.
+        :param Sequence[_builtins.str] forbidden_status_lists: (Computed, List, Available since v2.2.0) The list of address validation main statuses to block.
+        :param Sequence[_builtins.str] forbidden_sub_status_lists: (Computed, List, Available since v2.2.0) The list of address validation sub-statuses to block, providing finer-grained interception control than the main statuses.
+        """
+        pulumi.set(__self__, "enabled", enabled)
+        pulumi.set(__self__, "forbidden_status_lists", forbidden_status_lists)
+        pulumi.set(__self__, "forbidden_sub_status_lists", forbidden_sub_status_lists)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> _builtins.bool:
+        """
+        (Computed, Bool, Available since v2.2.0) Whether the address validation feature is enabled.
+        """
+        return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="forbiddenStatusLists")
+    def forbidden_status_lists(self) -> Sequence[_builtins.str]:
+        """
+        (Computed, List, Available since v2.2.0) The list of address validation main statuses to block.
+        """
+        return pulumi.get(self, "forbidden_status_lists")
+
+    @_builtins.property
+    @pulumi.getter(name="forbiddenSubStatusLists")
+    def forbidden_sub_status_lists(self) -> Sequence[_builtins.str]:
+        """
+        (Computed, List, Available since v2.2.0) The list of address validation sub-statuses to block, providing finer-grained interception control than the main statuses.
+        """
+        return pulumi.get(self, "forbidden_sub_status_lists")
+
+
+@pulumi.output_type
+class GetDedicatedIpPoolsPoolResult(dict):
+    def __init__(__self__, *,
+                 create_time: _builtins.str,
+                 id: _builtins.str,
+                 ip_count: _builtins.int,
+                 ips: Sequence['outputs.GetDedicatedIpPoolsPoolIpResult'],
+                 name: _builtins.str):
+        """
+        :param _builtins.str create_time: (Computed, String, Available since v2.2.0) The creation time.
+        :param _builtins.str id: (Computed, String, Available since v2.2.0) The ID of the purchased instance.
+        :param _builtins.int ip_count: (Computed, Int, Available since v2.2.0) The number of source IP addresses.
+        :param Sequence['GetDedicatedIpPoolsPoolIpArgs'] ips: (Computed, List, Available since v2.2.0) The list of IP addresses in the pool.
+        :param _builtins.str name: (Computed, String, Available since v2.2.0) The name of the IP pool.
+        """
+        pulumi.set(__self__, "create_time", create_time)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "ip_count", ip_count)
+        pulumi.set(__self__, "ips", ips)
+        pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter(name="createTime")
+    def create_time(self) -> _builtins.str:
+        """
+        (Computed, String, Available since v2.2.0) The creation time.
+        """
+        return pulumi.get(self, "create_time")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        (Computed, String, Available since v2.2.0) The ID of the purchased instance.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="ipCount")
+    def ip_count(self) -> _builtins.int:
+        """
+        (Computed, Int, Available since v2.2.0) The number of source IP addresses.
+        """
+        return pulumi.get(self, "ip_count")
+
+    @_builtins.property
+    @pulumi.getter
+    def ips(self) -> Sequence['outputs.GetDedicatedIpPoolsPoolIpResult']:
+        """
+        (Computed, List, Available since v2.2.0) The list of IP addresses in the pool.
+        """
+        return pulumi.get(self, "ips")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        (Computed, String, Available since v2.2.0) The name of the IP pool.
+        """
+        return pulumi.get(self, "name")
+
+
+@pulumi.output_type
+class GetDedicatedIpPoolsPoolIpResult(dict):
+    def __init__(__self__, *,
+                 id: _builtins.str,
+                 ip: _builtins.str,
+                 zone_id: _builtins.str):
+        """
+        :param _builtins.str id: (Computed, String, Available since v2.2.0) The ID of the purchased instance.
+        :param _builtins.str ip: (Computed, String, Available since v2.2.0) The IP address.
+        :param _builtins.str zone_id: (Computed, String, Available since v2.2.0) The zone ID.
+        """
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "ip", ip)
+        pulumi.set(__self__, "zone_id", zone_id)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        (Computed, String, Available since v2.2.0) The ID of the purchased instance.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter
+    def ip(self) -> _builtins.str:
+        """
+        (Computed, String, Available since v2.2.0) The IP address.
+        """
+        return pulumi.get(self, "ip")
+
+    @_builtins.property
+    @pulumi.getter(name="zoneId")
+    def zone_id(self) -> _builtins.str:
+        """
+        (Computed, String, Available since v2.2.0) The zone ID.
+        """
+        return pulumi.get(self, "zone_id")
+
 
 @pulumi.output_type
 class GetDomainsDomainResult(dict):
@@ -54,35 +409,35 @@ class GetDomainsDomainResult(dict):
                  tl_domain_name: _builtins.str,
                  tracef_record: _builtins.str):
         """
-        :param _builtins.str cname_auth_status: Indicates whether your ownership of the domain is verified.
-        :param _builtins.str cname_confirm_status: Indicates whether the CNAME record is successfully verified. **Note:** `cname_confirm_status` takes effect only if `enable_details` is set to `true`.
-        :param _builtins.str cname_record: The value of the CNAME record. **Note:** `cname_record` takes effect only if `enable_details` is set to `true`.
-        :param _builtins.str create_time: The time when the DNS record was created.
-        :param _builtins.str default_domain: The default domain name. **Note:** `default_domain` takes effect only if `enable_details` is set to `true`.
-        :param _builtins.str dkim_auth_status: (Available since v1.227.1) The DKIM validation flag. **Note:** `dkim_auth_status` takes effect only if `enable_details` is set to `true`.
-        :param _builtins.str dkim_public_key: (Available since v1.227.1) The DKIM public key. **Note:** `dkim_public_key` takes effect only if `enable_details` is set to `true`.
-        :param _builtins.str dkim_rr: (Available since v1.227.1) The DKIM Host Record. **Note:** `dkim_rr` takes effect only if `enable_details` is set to `true`.
-        :param _builtins.str dmarc_auth_status: (Available since v1.227.1) The DMARC validation flag. **Note:** `dmarc_auth_status` takes effect only if `enable_details` is set to `true`.
-        :param _builtins.str dmarc_host_record: (Available since v1.227.1) The DMARC Host Record. **Note:** `dmarc_host_record` takes effect only if `enable_details` is set to `true`.
-        :param _builtins.str dmarc_record: (Available since v1.227.1) The DMARC record. **Note:** `dmarc_record` takes effect only if `enable_details` is set to `true`.
-        :param _builtins.str dns_dmarc: (Available since v1.227.1) The DMARC record value resolved through public DNS. **Note:** `dns_dmarc` takes effect only if `enable_details` is set to `true`.
-        :param _builtins.str dns_mx: The MX record value resolved through public DNS. **Note:** `dns_mx` takes effect only if `enable_details` is set to `true`.
-        :param _builtins.str dns_spf: The SPF record value resolved through public DNS. **Note:** `dns_spf` takes effect only if `enable_details` is set to `true`.
-        :param _builtins.str dns_txt: The TXT record value resolved through public DNS. **Note:** `dns_txt` takes effect only if `enable_details` is set to `true`.
-        :param _builtins.str domain_id: The ID of the domain name.
-        :param _builtins.str domain_name: The domain name.
-        :param _builtins.str domain_record: (Available since v1.227.1) The value of the Domain record.
-        :param _builtins.str domain_type: The type of the domain. **Note:** `domain_type` takes effect only if `enable_details` is set to `true`.
-        :param _builtins.str host_record: (Available since v1.227.1) The value of the host record. **Note:** `host_record` takes effect only if `enable_details` is set to `true`.
-        :param _builtins.str icp_status: The status of ICP filing.
-        :param _builtins.str id: The ID of the Domain.
-        :param _builtins.str mx_auth_status: Indicates whether the MX record is successfully verified.
-        :param _builtins.str mx_record: The MX verification record provided by the Direct Mail console. **Note:** `mx_record` takes effect only if `enable_details` is set to `true`.
-        :param _builtins.str spf_auth_status: Indicates whether the SPF record is successfully verified.
-        :param _builtins.str spf_record: The SPF verification record provided by the Direct Mail console. **Note:** `spf_record` takes effect only if `enable_details` is set to `true`.
+        :param _builtins.str cname_auth_status: (String) Indicates whether your ownership of the domain is verified.
+        :param _builtins.str cname_confirm_status: (String) Indicates whether the CNAME record is successfully verified.
+        :param _builtins.str cname_record: (String) The value of the CNAME record.
+        :param _builtins.str create_time: (String) The time when the DNS record was created.
+        :param _builtins.str default_domain: (String) The default domain name.
+        :param _builtins.str dkim_auth_status: (String, Available since v1.227.1) The DKIM validation flag.
+        :param _builtins.str dkim_public_key: (String, Available since v1.227.1) The DKIM public key.
+        :param _builtins.str dkim_rr: (String, Available since v1.227.1) The DKIM Host Record.
+        :param _builtins.str dmarc_auth_status: (String, Available since v1.227.1) The DMARC validation flag.
+        :param _builtins.str dmarc_host_record: (String, Available since v1.227.1) The DMARC Host Record.
+        :param _builtins.str dmarc_record: (String, Available since v1.227.1) The DMARC record.
+        :param _builtins.str dns_dmarc: (String, Available since v1.227.1) The DMARC record value resolved through public DNS.
+        :param _builtins.str dns_mx: (String) The MX record value resolved through public DNS.
+        :param _builtins.str dns_spf: (String) The SPF record value resolved through public DNS.
+        :param _builtins.str dns_txt: (String) The TXT record value resolved through public DNS.
+        :param _builtins.str domain_id: (String) The ID of the domain name.
+        :param _builtins.str domain_name: (String) The domain name.
+        :param _builtins.str domain_record: (String, Available since v1.227.1) The value of the Domain record.
+        :param _builtins.str domain_type: (String) The type of the domain.
+        :param _builtins.str host_record: (String, Available since v1.227.1) The value of the host record.
+        :param _builtins.str icp_status: (String) The status of ICP filing.
+        :param _builtins.str id: (String) The ID of the Domain.
+        :param _builtins.str mx_auth_status: (String) Indicates whether the MX record is successfully verified.
+        :param _builtins.str mx_record: (String) The MX verification record provided by the Direct Mail console.
+        :param _builtins.str spf_auth_status: (String) Indicates whether the SPF record is successfully verified.
+        :param _builtins.str spf_record: (String) The SPF verification record provided by the Direct Mail console.
         :param _builtins.str status: The status of the domain name. Valid values:
-        :param _builtins.str tl_domain_name: The primary domain name. **Note:** `tl_domain_name` takes effect only if `enable_details` is set to `true`.
-        :param _builtins.str tracef_record: The CNAME verification record provided by the Direct Mail console. **Note:** `tracef_record` takes effect only if `enable_details` is set to `true`.
+        :param _builtins.str tl_domain_name: (String) The primary domain name.
+        :param _builtins.str tracef_record: (String) The CNAME verification record provided by the Direct Mail console.
         """
         pulumi.set(__self__, "cname_auth_status", cname_auth_status)
         pulumi.set(__self__, "cname_confirm_status", cname_confirm_status)
@@ -118,7 +473,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="cnameAuthStatus")
     def cname_auth_status(self) -> _builtins.str:
         """
-        Indicates whether your ownership of the domain is verified.
+        (String) Indicates whether your ownership of the domain is verified.
         """
         return pulumi.get(self, "cname_auth_status")
 
@@ -126,7 +481,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="cnameConfirmStatus")
     def cname_confirm_status(self) -> _builtins.str:
         """
-        Indicates whether the CNAME record is successfully verified. **Note:** `cname_confirm_status` takes effect only if `enable_details` is set to `true`.
+        (String) Indicates whether the CNAME record is successfully verified.
         """
         return pulumi.get(self, "cname_confirm_status")
 
@@ -134,7 +489,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="cnameRecord")
     def cname_record(self) -> _builtins.str:
         """
-        The value of the CNAME record. **Note:** `cname_record` takes effect only if `enable_details` is set to `true`.
+        (String) The value of the CNAME record.
         """
         return pulumi.get(self, "cname_record")
 
@@ -142,7 +497,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The time when the DNS record was created.
+        (String) The time when the DNS record was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -150,7 +505,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="defaultDomain")
     def default_domain(self) -> _builtins.str:
         """
-        The default domain name. **Note:** `default_domain` takes effect only if `enable_details` is set to `true`.
+        (String) The default domain name.
         """
         return pulumi.get(self, "default_domain")
 
@@ -158,7 +513,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="dkimAuthStatus")
     def dkim_auth_status(self) -> _builtins.str:
         """
-        (Available since v1.227.1) The DKIM validation flag. **Note:** `dkim_auth_status` takes effect only if `enable_details` is set to `true`.
+        (String, Available since v1.227.1) The DKIM validation flag.
         """
         return pulumi.get(self, "dkim_auth_status")
 
@@ -166,7 +521,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="dkimPublicKey")
     def dkim_public_key(self) -> _builtins.str:
         """
-        (Available since v1.227.1) The DKIM public key. **Note:** `dkim_public_key` takes effect only if `enable_details` is set to `true`.
+        (String, Available since v1.227.1) The DKIM public key.
         """
         return pulumi.get(self, "dkim_public_key")
 
@@ -174,7 +529,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="dkimRr")
     def dkim_rr(self) -> _builtins.str:
         """
-        (Available since v1.227.1) The DKIM Host Record. **Note:** `dkim_rr` takes effect only if `enable_details` is set to `true`.
+        (String, Available since v1.227.1) The DKIM Host Record.
         """
         return pulumi.get(self, "dkim_rr")
 
@@ -182,7 +537,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="dmarcAuthStatus")
     def dmarc_auth_status(self) -> _builtins.str:
         """
-        (Available since v1.227.1) The DMARC validation flag. **Note:** `dmarc_auth_status` takes effect only if `enable_details` is set to `true`.
+        (String, Available since v1.227.1) The DMARC validation flag.
         """
         return pulumi.get(self, "dmarc_auth_status")
 
@@ -190,7 +545,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="dmarcHostRecord")
     def dmarc_host_record(self) -> _builtins.str:
         """
-        (Available since v1.227.1) The DMARC Host Record. **Note:** `dmarc_host_record` takes effect only if `enable_details` is set to `true`.
+        (String, Available since v1.227.1) The DMARC Host Record.
         """
         return pulumi.get(self, "dmarc_host_record")
 
@@ -198,7 +553,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="dmarcRecord")
     def dmarc_record(self) -> _builtins.str:
         """
-        (Available since v1.227.1) The DMARC record. **Note:** `dmarc_record` takes effect only if `enable_details` is set to `true`.
+        (String, Available since v1.227.1) The DMARC record.
         """
         return pulumi.get(self, "dmarc_record")
 
@@ -206,7 +561,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="dnsDmarc")
     def dns_dmarc(self) -> _builtins.str:
         """
-        (Available since v1.227.1) The DMARC record value resolved through public DNS. **Note:** `dns_dmarc` takes effect only if `enable_details` is set to `true`.
+        (String, Available since v1.227.1) The DMARC record value resolved through public DNS.
         """
         return pulumi.get(self, "dns_dmarc")
 
@@ -214,7 +569,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="dnsMx")
     def dns_mx(self) -> _builtins.str:
         """
-        The MX record value resolved through public DNS. **Note:** `dns_mx` takes effect only if `enable_details` is set to `true`.
+        (String) The MX record value resolved through public DNS.
         """
         return pulumi.get(self, "dns_mx")
 
@@ -222,7 +577,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="dnsSpf")
     def dns_spf(self) -> _builtins.str:
         """
-        The SPF record value resolved through public DNS. **Note:** `dns_spf` takes effect only if `enable_details` is set to `true`.
+        (String) The SPF record value resolved through public DNS.
         """
         return pulumi.get(self, "dns_spf")
 
@@ -230,7 +585,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="dnsTxt")
     def dns_txt(self) -> _builtins.str:
         """
-        The TXT record value resolved through public DNS. **Note:** `dns_txt` takes effect only if `enable_details` is set to `true`.
+        (String) The TXT record value resolved through public DNS.
         """
         return pulumi.get(self, "dns_txt")
 
@@ -238,7 +593,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="domainId")
     def domain_id(self) -> _builtins.str:
         """
-        The ID of the domain name.
+        (String) The ID of the domain name.
         """
         return pulumi.get(self, "domain_id")
 
@@ -246,7 +601,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="domainName")
     def domain_name(self) -> _builtins.str:
         """
-        The domain name.
+        (String) The domain name.
         """
         return pulumi.get(self, "domain_name")
 
@@ -254,7 +609,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="domainRecord")
     def domain_record(self) -> _builtins.str:
         """
-        (Available since v1.227.1) The value of the Domain record.
+        (String, Available since v1.227.1) The value of the Domain record.
         """
         return pulumi.get(self, "domain_record")
 
@@ -262,7 +617,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="domainType")
     def domain_type(self) -> _builtins.str:
         """
-        The type of the domain. **Note:** `domain_type` takes effect only if `enable_details` is set to `true`.
+        (String) The type of the domain.
         """
         return pulumi.get(self, "domain_type")
 
@@ -270,7 +625,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="hostRecord")
     def host_record(self) -> _builtins.str:
         """
-        (Available since v1.227.1) The value of the host record. **Note:** `host_record` takes effect only if `enable_details` is set to `true`.
+        (String, Available since v1.227.1) The value of the host record.
         """
         return pulumi.get(self, "host_record")
 
@@ -278,7 +633,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="icpStatus")
     def icp_status(self) -> _builtins.str:
         """
-        The status of ICP filing.
+        (String) The status of ICP filing.
         """
         return pulumi.get(self, "icp_status")
 
@@ -286,7 +641,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Domain.
+        (String) The ID of the Domain.
         """
         return pulumi.get(self, "id")
 
@@ -294,7 +649,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="mxAuthStatus")
     def mx_auth_status(self) -> _builtins.str:
         """
-        Indicates whether the MX record is successfully verified.
+        (String) Indicates whether the MX record is successfully verified.
         """
         return pulumi.get(self, "mx_auth_status")
 
@@ -302,7 +657,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="mxRecord")
     def mx_record(self) -> _builtins.str:
         """
-        The MX verification record provided by the Direct Mail console. **Note:** `mx_record` takes effect only if `enable_details` is set to `true`.
+        (String) The MX verification record provided by the Direct Mail console.
         """
         return pulumi.get(self, "mx_record")
 
@@ -310,7 +665,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="spfAuthStatus")
     def spf_auth_status(self) -> _builtins.str:
         """
-        Indicates whether the SPF record is successfully verified.
+        (String) Indicates whether the SPF record is successfully verified.
         """
         return pulumi.get(self, "spf_auth_status")
 
@@ -318,7 +673,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="spfRecord")
     def spf_record(self) -> _builtins.str:
         """
-        The SPF verification record provided by the Direct Mail console. **Note:** `spf_record` takes effect only if `enable_details` is set to `true`.
+        (String) The SPF verification record provided by the Direct Mail console.
         """
         return pulumi.get(self, "spf_record")
 
@@ -334,7 +689,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="tlDomainName")
     def tl_domain_name(self) -> _builtins.str:
         """
-        The primary domain name. **Note:** `tl_domain_name` takes effect only if `enable_details` is set to `true`.
+        (String) The primary domain name.
         """
         return pulumi.get(self, "tl_domain_name")
 
@@ -342,7 +697,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="tracefRecord")
     def tracef_record(self) -> _builtins.str:
         """
-        The CNAME verification record provided by the Direct Mail console. **Note:** `tracef_record` takes effect only if `enable_details` is set to `true`.
+        (String) The CNAME verification record provided by the Direct Mail console.
         """
         return pulumi.get(self, "tracef_record")
 
@@ -364,18 +719,18 @@ class GetMailAddressesAddressResult(dict):
                  sendtype: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str account_name: The sender address.
-        :param _builtins.str create_time: The creation of the record time.
-        :param _builtins.str daily_count: On the quota limit.
-        :param _builtins.str daily_req_count: On the quota.
-        :param _builtins.str domain_status: Domain name status. Valid values: `0`, `1`.
-        :param _builtins.str id: The ID of the Mail Address.
-        :param _builtins.str mail_address_id: The sender address ID.
-        :param _builtins.str month_count: Monthly quota limit.
-        :param _builtins.str month_req_count: Months amount.
-        :param _builtins.str reply_address: Return address.
-        :param _builtins.str reply_status: If using STMP address status.
-        :param _builtins.str sendtype: Account type.
+        :param _builtins.str account_name: (String) The sender address.
+        :param _builtins.str create_time: (String) The creation of the record time.
+        :param _builtins.str daily_count: (String) On the quota limit.
+        :param _builtins.str daily_req_count: (String) On the quota.
+        :param _builtins.str domain_status: (String) Domain name status. Valid values: `0`, `1`.
+        :param _builtins.str id: (String) The ID of the Mail Address.
+        :param _builtins.str mail_address_id: (String) The sender address ID.
+        :param _builtins.str month_count: (String) Monthly quota limit.
+        :param _builtins.str month_req_count: (String) Months amount.
+        :param _builtins.str reply_address: (String) Return address.
+        :param _builtins.str reply_status: (String) If using STMP address status.
+        :param _builtins.str sendtype: Account type. Valid values: `batch`, `trigger`.
         :param _builtins.str status: Account Status. Valid values: `0`, `1`. Freeze: 1, normal: 0.
         """
         pulumi.set(__self__, "account_name", account_name)
@@ -396,7 +751,7 @@ class GetMailAddressesAddressResult(dict):
     @pulumi.getter(name="accountName")
     def account_name(self) -> _builtins.str:
         """
-        The sender address.
+        (String) The sender address.
         """
         return pulumi.get(self, "account_name")
 
@@ -404,7 +759,7 @@ class GetMailAddressesAddressResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation of the record time.
+        (String) The creation of the record time.
         """
         return pulumi.get(self, "create_time")
 
@@ -412,7 +767,7 @@ class GetMailAddressesAddressResult(dict):
     @pulumi.getter(name="dailyCount")
     def daily_count(self) -> _builtins.str:
         """
-        On the quota limit.
+        (String) On the quota limit.
         """
         return pulumi.get(self, "daily_count")
 
@@ -420,7 +775,7 @@ class GetMailAddressesAddressResult(dict):
     @pulumi.getter(name="dailyReqCount")
     def daily_req_count(self) -> _builtins.str:
         """
-        On the quota.
+        (String) On the quota.
         """
         return pulumi.get(self, "daily_req_count")
 
@@ -428,7 +783,7 @@ class GetMailAddressesAddressResult(dict):
     @pulumi.getter(name="domainStatus")
     def domain_status(self) -> _builtins.str:
         """
-        Domain name status. Valid values: `0`, `1`.
+        (String) Domain name status. Valid values: `0`, `1`.
         """
         return pulumi.get(self, "domain_status")
 
@@ -436,7 +791,7 @@ class GetMailAddressesAddressResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Mail Address.
+        (String) The ID of the Mail Address.
         """
         return pulumi.get(self, "id")
 
@@ -444,7 +799,7 @@ class GetMailAddressesAddressResult(dict):
     @pulumi.getter(name="mailAddressId")
     def mail_address_id(self) -> _builtins.str:
         """
-        The sender address ID.
+        (String) The sender address ID.
         """
         return pulumi.get(self, "mail_address_id")
 
@@ -452,7 +807,7 @@ class GetMailAddressesAddressResult(dict):
     @pulumi.getter(name="monthCount")
     def month_count(self) -> _builtins.str:
         """
-        Monthly quota limit.
+        (String) Monthly quota limit.
         """
         return pulumi.get(self, "month_count")
 
@@ -460,7 +815,7 @@ class GetMailAddressesAddressResult(dict):
     @pulumi.getter(name="monthReqCount")
     def month_req_count(self) -> _builtins.str:
         """
-        Months amount.
+        (String) Months amount.
         """
         return pulumi.get(self, "month_req_count")
 
@@ -468,7 +823,7 @@ class GetMailAddressesAddressResult(dict):
     @pulumi.getter(name="replyAddress")
     def reply_address(self) -> _builtins.str:
         """
-        Return address.
+        (String) Return address.
         """
         return pulumi.get(self, "reply_address")
 
@@ -476,7 +831,7 @@ class GetMailAddressesAddressResult(dict):
     @pulumi.getter(name="replyStatus")
     def reply_status(self) -> _builtins.str:
         """
-        If using STMP address status.
+        (String) If using STMP address status.
         """
         return pulumi.get(self, "reply_status")
 
@@ -484,7 +839,7 @@ class GetMailAddressesAddressResult(dict):
     @pulumi.getter
     def sendtype(self) -> _builtins.str:
         """
-        Account type.
+        Account type. Valid values: `batch`, `trigger`.
         """
         return pulumi.get(self, "sendtype")
 
@@ -508,13 +863,13 @@ class GetReceiversReceiverseResult(dict):
                  receivers_name: _builtins.str,
                  status: _builtins.int):
         """
-        :param _builtins.str create_time: The creation time of the resource.
-        :param _builtins.str description: The description.
-        :param _builtins.str id: The ID of the Receivers.
-        :param _builtins.str receivers_alias: The Receivers Alias.
-        :param _builtins.str receivers_id: The first ID of the resource.
-        :param _builtins.str receivers_name: The name of the resource.
-        :param _builtins.int status: The status of the resource.
+        :param _builtins.str create_time: (String) The creation time of the resource.
+        :param _builtins.str description: (String) The description.
+        :param _builtins.str id: (String) The ID of the Receivers.
+        :param _builtins.str receivers_alias: (String) The Receivers Alias.
+        :param _builtins.str receivers_id: (String) The first ID of the resource.
+        :param _builtins.str receivers_name: (String) The name of the resource.
+        :param _builtins.int status: The status of the resource. Valid Values: `0` means uploading, `1` means upload completed.
         """
         pulumi.set(__self__, "create_time", create_time)
         pulumi.set(__self__, "description", description)
@@ -528,7 +883,7 @@ class GetReceiversReceiverseResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -536,7 +891,7 @@ class GetReceiversReceiverseResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description.
+        (String) The description.
         """
         return pulumi.get(self, "description")
 
@@ -544,7 +899,7 @@ class GetReceiversReceiverseResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Receivers.
+        (String) The ID of the Receivers.
         """
         return pulumi.get(self, "id")
 
@@ -552,7 +907,7 @@ class GetReceiversReceiverseResult(dict):
     @pulumi.getter(name="receiversAlias")
     def receivers_alias(self) -> _builtins.str:
         """
-        The Receivers Alias.
+        (String) The Receivers Alias.
         """
         return pulumi.get(self, "receivers_alias")
 
@@ -560,7 +915,7 @@ class GetReceiversReceiverseResult(dict):
     @pulumi.getter(name="receiversId")
     def receivers_id(self) -> _builtins.str:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "receivers_id")
 
@@ -568,7 +923,7 @@ class GetReceiversReceiverseResult(dict):
     @pulumi.getter(name="receiversName")
     def receivers_name(self) -> _builtins.str:
         """
-        The name of the resource.
+        (String) The name of the resource.
         """
         return pulumi.get(self, "receivers_name")
 
@@ -576,7 +931,7 @@ class GetReceiversReceiverseResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.int:
         """
-        The status of the resource.
+        The status of the resource. Valid Values: `0` means uploading, `1` means upload completed.
         """
         return pulumi.get(self, "status")
 
@@ -588,9 +943,9 @@ class GetTagsTagResult(dict):
                  tag_id: _builtins.str,
                  tag_name: _builtins.str):
         """
-        :param _builtins.str id: The ID of the tag.
-        :param _builtins.str tag_id: The ID of the tag.
-        :param _builtins.str tag_name: The name of the tag.
+        :param _builtins.str id: (String) The ID of the tag.
+        :param _builtins.str tag_id: (String) The ID of the tag.
+        :param _builtins.str tag_name: (String) The name of the tag.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "tag_id", tag_id)
@@ -600,7 +955,7 @@ class GetTagsTagResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the tag.
+        (String) The ID of the tag.
         """
         return pulumi.get(self, "id")
 
@@ -608,7 +963,7 @@ class GetTagsTagResult(dict):
     @pulumi.getter(name="tagId")
     def tag_id(self) -> _builtins.str:
         """
-        The ID of the tag.
+        (String) The ID of the tag.
         """
         return pulumi.get(self, "tag_id")
 
@@ -616,7 +971,7 @@ class GetTagsTagResult(dict):
     @pulumi.getter(name="tagName")
     def tag_name(self) -> _builtins.str:
         """
-        The name of the tag.
+        (String) The name of the tag.
         """
         return pulumi.get(self, "tag_name")
 

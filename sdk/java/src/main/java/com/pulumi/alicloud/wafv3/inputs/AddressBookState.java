@@ -17,14 +17,14 @@ public final class AddressBookState extends com.pulumi.resources.ResourceArgs {
     public static final AddressBookState Empty = new AddressBookState();
 
     /**
-     * The ID of the Address Book.
+     * (String) The ID of the Address Book.
      * 
      */
     @Import(name="addressBookId")
     private @Nullable Output<String> addressBookId;
 
     /**
-     * @return The ID of the Address Book.
+     * @return (String) The ID of the Address Book.
      * 
      */
     public Optional<Output<String>> addressBookId() {
@@ -140,7 +140,7 @@ public final class AddressBookState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param addressBookId The ID of the Address Book.
+         * @param addressBookId (String) The ID of the Address Book.
          * 
          * @return builder
          * 
@@ -151,7 +151,7 @@ public final class AddressBookState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param addressBookId The ID of the Address Book.
+         * @param addressBookId (String) The ID of the Address Book.
          * 
          * @return builder
          * 

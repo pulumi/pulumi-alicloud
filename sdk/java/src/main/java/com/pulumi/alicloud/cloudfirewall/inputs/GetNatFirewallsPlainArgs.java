@@ -167,14 +167,14 @@ public final class GetNatFirewallsPlainArgs extends com.pulumi.resources.InvokeA
     }
 
     /**
-     * The status of the resource
+     * The status of the NAT firewall. Supported values:
      * 
      */
     @Import(name="status")
     private @Nullable String status;
 
     /**
-     * @return The status of the resource
+     * @return The status of the NAT firewall. Supported values:
      * 
      */
     public Optional<String> status() {
@@ -352,7 +352,7 @@ public final class GetNatFirewallsPlainArgs extends com.pulumi.resources.InvokeA
         }
 
         /**
-         * @param status The status of the resource
+         * @param status The status of the NAT firewall. Supported values:
          * 
          * @return builder
          * 

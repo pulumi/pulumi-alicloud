@@ -73,14 +73,14 @@ public final class ShardingNetworkPrivateAddressState extends com.pulumi.resourc
     }
 
     /**
-     * The connection string of the instance.
+     * (String) The connection string of the instance.
      * 
      */
     @Import(name="networkAddresses")
     private @Nullable Output<List<ShardingNetworkPrivateAddressNetworkAddressArgs>> networkAddresses;
 
     /**
-     * @return The connection string of the instance.
+     * @return (String) The connection string of the instance.
      * 
      */
     public Optional<Output<List<ShardingNetworkPrivateAddressNetworkAddressArgs>>> networkAddresses() {
@@ -220,7 +220,7 @@ public final class ShardingNetworkPrivateAddressState extends com.pulumi.resourc
         }
 
         /**
-         * @param networkAddresses The connection string of the instance.
+         * @param networkAddresses (String) The connection string of the instance.
          * 
          * @return builder
          * 
@@ -231,7 +231,7 @@ public final class ShardingNetworkPrivateAddressState extends com.pulumi.resourc
         }
 
         /**
-         * @param networkAddresses The connection string of the instance.
+         * @param networkAddresses (String) The connection string of the instance.
          * 
          * @return builder
          * 
@@ -241,7 +241,7 @@ public final class ShardingNetworkPrivateAddressState extends com.pulumi.resourc
         }
 
         /**
-         * @param networkAddresses The connection string of the instance.
+         * @param networkAddresses (String) The connection string of the instance.
          * 
          * @return builder
          * 

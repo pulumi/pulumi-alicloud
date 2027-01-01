@@ -19,17 +19,17 @@ import java.util.Objects;
 @CustomType
 public final class GetDedicatedHostsHost {
     /**
-     * @return The policy used to migrate the instances from the dedicated host when the dedicated host fails or needs to be repaired online.
+     * @return (String) The policy used to migrate the instances from the dedicated host when the dedicated host fails or needs to be repaired online.
      * 
      */
     private String actionOnMaintenance;
     /**
-     * @return Specifies whether to add the dedicated host to the resource pool for automatic deployment.
+     * @return (String) Specifies whether to add the dedicated host to the resource pool for automatic deployment.
      * 
      */
     private String autoPlacement;
     /**
-     * @return The automatic release time of the dedicated host.
+     * @return (String) The automatic release time of the dedicated host.
      * 
      */
     private String autoReleaseTime;
@@ -39,12 +39,12 @@ public final class GetDedicatedHostsHost {
      */
     private List<GetDedicatedHostsHostCapacity> capacities;
     /**
-     * @return A mapping of tags to assign to the resource.
+     * @return (Int) A mapping of tags to assign to the resource.
      * 
      */
     private Integer cores;
     /**
-     * @return (Available since v1.123.1) CPU oversold ratio.
+     * @return (Float, Available since v1.123.1) CPU oversold ratio.
      * 
      */
     private Double cpuOverCommitRatio;
@@ -64,22 +64,22 @@ public final class GetDedicatedHostsHost {
      */
     private String dedicatedHostType;
     /**
-     * @return The description of the dedicated host.
+     * @return (String) The description of the dedicated host.
      * 
      */
     private String description;
     /**
-     * @return The expiration time of the subscription dedicated host.
+     * @return (String) The expiration time of the subscription dedicated host.
      * 
      */
     private String expiredTime;
     /**
-     * @return The GPU model.
+     * @return (String) The GPU model.
      * 
      */
     private String gpuSpec;
     /**
-     * @return ID of the ECS Dedicated Host.
+     * @return (String) ID of the ECS Dedicated Host.
      * 
      */
     private String id;
@@ -89,12 +89,12 @@ public final class GetDedicatedHostsHost {
      */
     private List<GetDedicatedHostsHostInstance> instances;
     /**
-     * @return The machine code of the dedicated host.
+     * @return (String) The machine code of the dedicated host.
      * 
      */
     private String machineId;
     /**
-     * @return dedicated host network parameters. contains the following attributes:
+     * @return dedicated host network parameters.
      * 
      */
     private List<GetDedicatedHostsHostNetworkAttribute> networkAttributes;
@@ -104,12 +104,12 @@ public final class GetDedicatedHostsHost {
      */
     private List<GetDedicatedHostsHostOperationLock> operationLocks;
     /**
-     * @return The billing method of the dedicated host.
+     * @return (String) The billing method of the dedicated host.
      * 
      */
     private String paymentType;
     /**
-     * @return The number of physical GPUs.
+     * @return (Int) The number of physical GPUs.
      * 
      */
     private Integer physicalGpus;
@@ -119,32 +119,32 @@ public final class GetDedicatedHostsHost {
      */
     private String resourceGroupId;
     /**
-     * @return The unit of the subscription billing method.
+     * @return (String) The unit of the subscription billing method.
      * 
      */
     private String saleCycle;
     /**
-     * @return The number of physical CPUs.
+     * @return (Int) The number of physical CPUs.
      * 
      */
     private Integer sockets;
     /**
-     * @return The status of the ECS Dedicated Host. Valid Value: `Available`, `Creating`, `PermanentFailure`, `Released`, `UnderAssessment`.
+     * @return The status of the ECS Dedicated Host. Valid Value: `Available`, `Creating`, `PermanentFailure`, `Released`, `UnderAssessment`. Valid values: `Available`, `Creating`, `PermanentFailure`, `Released`, `UnderAssessment`.
      * 
      */
     private String status;
     /**
-     * @return (Available since v1.123.1) A custom instance type family supported by a dedicated host.
+     * @return (List, Available since v1.123.1) A custom instance type family supported by a dedicated host.
      * 
      */
     private List<String> supportedCustomInstanceTypeFamilies;
     /**
-     * @return (Available since v1.123.1) ECS instance type family supported by the dedicated host.
+     * @return (List, Available since v1.123.1) ECS instance type family supported by the dedicated host.
      * 
      */
     private List<String> supportedInstanceTypeFamilies;
     /**
-     * @return The list of ECS instance.
+     * @return (List) The list of ECS instance.
      * 
      */
     private List<String> supportedInstanceTypesLists;
@@ -161,21 +161,21 @@ public final class GetDedicatedHostsHost {
 
     private GetDedicatedHostsHost() {}
     /**
-     * @return The policy used to migrate the instances from the dedicated host when the dedicated host fails or needs to be repaired online.
+     * @return (String) The policy used to migrate the instances from the dedicated host when the dedicated host fails or needs to be repaired online.
      * 
      */
     public String actionOnMaintenance() {
         return this.actionOnMaintenance;
     }
     /**
-     * @return Specifies whether to add the dedicated host to the resource pool for automatic deployment.
+     * @return (String) Specifies whether to add the dedicated host to the resource pool for automatic deployment.
      * 
      */
     public String autoPlacement() {
         return this.autoPlacement;
     }
     /**
-     * @return The automatic release time of the dedicated host.
+     * @return (String) The automatic release time of the dedicated host.
      * 
      */
     public String autoReleaseTime() {
@@ -189,14 +189,14 @@ public final class GetDedicatedHostsHost {
         return this.capacities;
     }
     /**
-     * @return A mapping of tags to assign to the resource.
+     * @return (Int) A mapping of tags to assign to the resource.
      * 
      */
     public Integer cores() {
         return this.cores;
     }
     /**
-     * @return (Available since v1.123.1) CPU oversold ratio.
+     * @return (Float, Available since v1.123.1) CPU oversold ratio.
      * 
      */
     public Double cpuOverCommitRatio() {
@@ -224,28 +224,28 @@ public final class GetDedicatedHostsHost {
         return this.dedicatedHostType;
     }
     /**
-     * @return The description of the dedicated host.
+     * @return (String) The description of the dedicated host.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The expiration time of the subscription dedicated host.
+     * @return (String) The expiration time of the subscription dedicated host.
      * 
      */
     public String expiredTime() {
         return this.expiredTime;
     }
     /**
-     * @return The GPU model.
+     * @return (String) The GPU model.
      * 
      */
     public String gpuSpec() {
         return this.gpuSpec;
     }
     /**
-     * @return ID of the ECS Dedicated Host.
+     * @return (String) ID of the ECS Dedicated Host.
      * 
      */
     public String id() {
@@ -259,14 +259,14 @@ public final class GetDedicatedHostsHost {
         return this.instances;
     }
     /**
-     * @return The machine code of the dedicated host.
+     * @return (String) The machine code of the dedicated host.
      * 
      */
     public String machineId() {
         return this.machineId;
     }
     /**
-     * @return dedicated host network parameters. contains the following attributes:
+     * @return dedicated host network parameters.
      * 
      */
     public List<GetDedicatedHostsHostNetworkAttribute> networkAttributes() {
@@ -280,14 +280,14 @@ public final class GetDedicatedHostsHost {
         return this.operationLocks;
     }
     /**
-     * @return The billing method of the dedicated host.
+     * @return (String) The billing method of the dedicated host.
      * 
      */
     public String paymentType() {
         return this.paymentType;
     }
     /**
-     * @return The number of physical GPUs.
+     * @return (Int) The number of physical GPUs.
      * 
      */
     public Integer physicalGpus() {
@@ -301,42 +301,42 @@ public final class GetDedicatedHostsHost {
         return this.resourceGroupId;
     }
     /**
-     * @return The unit of the subscription billing method.
+     * @return (String) The unit of the subscription billing method.
      * 
      */
     public String saleCycle() {
         return this.saleCycle;
     }
     /**
-     * @return The number of physical CPUs.
+     * @return (Int) The number of physical CPUs.
      * 
      */
     public Integer sockets() {
         return this.sockets;
     }
     /**
-     * @return The status of the ECS Dedicated Host. Valid Value: `Available`, `Creating`, `PermanentFailure`, `Released`, `UnderAssessment`.
+     * @return The status of the ECS Dedicated Host. Valid Value: `Available`, `Creating`, `PermanentFailure`, `Released`, `UnderAssessment`. Valid values: `Available`, `Creating`, `PermanentFailure`, `Released`, `UnderAssessment`.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return (Available since v1.123.1) A custom instance type family supported by a dedicated host.
+     * @return (List, Available since v1.123.1) A custom instance type family supported by a dedicated host.
      * 
      */
     public List<String> supportedCustomInstanceTypeFamilies() {
         return this.supportedCustomInstanceTypeFamilies;
     }
     /**
-     * @return (Available since v1.123.1) ECS instance type family supported by the dedicated host.
+     * @return (List, Available since v1.123.1) ECS instance type family supported by the dedicated host.
      * 
      */
     public List<String> supportedInstanceTypeFamilies() {
         return this.supportedInstanceTypeFamilies;
     }
     /**
-     * @return The list of ECS instance.
+     * @return (List) The list of ECS instance.
      * 
      */
     public List<String> supportedInstanceTypesLists() {

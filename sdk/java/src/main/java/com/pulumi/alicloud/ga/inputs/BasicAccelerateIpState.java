@@ -16,14 +16,14 @@ public final class BasicAccelerateIpState extends com.pulumi.resources.ResourceA
     public static final BasicAccelerateIpState Empty = new BasicAccelerateIpState();
 
     /**
-     * The address of the Basic Accelerate IP.
+     * (String) The address of the Basic Accelerate IP.
      * 
      */
     @Import(name="accelerateIpAddress")
     private @Nullable Output<String> accelerateIpAddress;
 
     /**
-     * @return The address of the Basic Accelerate IP.
+     * @return (String) The address of the Basic Accelerate IP.
      * 
      */
     public Optional<Output<String>> accelerateIpAddress() {
@@ -61,14 +61,14 @@ public final class BasicAccelerateIpState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The status of the Basic Accelerate IP instance.
+     * (String) The status of the Basic Accelerate IP instance.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the Basic Accelerate IP instance.
+     * @return (String) The status of the Basic Accelerate IP instance.
      * 
      */
     public Optional<Output<String>> status() {
@@ -103,7 +103,7 @@ public final class BasicAccelerateIpState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param accelerateIpAddress The address of the Basic Accelerate IP.
+         * @param accelerateIpAddress (String) The address of the Basic Accelerate IP.
          * 
          * @return builder
          * 
@@ -114,7 +114,7 @@ public final class BasicAccelerateIpState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param accelerateIpAddress The address of the Basic Accelerate IP.
+         * @param accelerateIpAddress (String) The address of the Basic Accelerate IP.
          * 
          * @return builder
          * 
@@ -166,7 +166,7 @@ public final class BasicAccelerateIpState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param status The status of the Basic Accelerate IP instance.
+         * @param status (String) The status of the Basic Accelerate IP instance.
          * 
          * @return builder
          * 
@@ -177,7 +177,7 @@ public final class BasicAccelerateIpState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param status The status of the Basic Accelerate IP instance.
+         * @param status (String) The status of the Basic Accelerate IP instance.
          * 
          * @return builder
          * 

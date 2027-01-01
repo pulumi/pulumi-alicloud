@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Cen Inter Region Traffic Qos Policies of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.195.0+.
+ * > **NOTE:** Available since v1.195.0+.
  *
  * ## Example Usage
  *
@@ -65,7 +65,7 @@ export interface GetInterRegionTrafficQosPoliciesArgs {
      */
     outputFile?: string;
     /**
-     * The status of the traffic scheduling policy. Valid Value: `Creating`, `Active`, `Modifying`, `Deleting`, `Deleted`.
+     * The status of the traffic scheduling policy. Valid Value: `Creating`, `Active`, `Modifying`, `Deleting`, `Deleted`. Valid values: `Creating`, `Active`, `Modifying`, `Deleting`, `Deleted`.
      */
     status?: string;
     /**
@@ -101,34 +101,34 @@ export interface GetInterRegionTrafficQosPoliciesResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of Inter Region Traffic Qos Policy names.
+     * (List) A list of Inter Region Traffic Qos Policy names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * A list of Cen Inter Region Traffic Qos Policies. Each element contains the following attributes:
+     * A list of Cen Inter Region Traffic Qos Policies.
      */
     readonly policies: outputs.cen.GetInterRegionTrafficQosPoliciesPolicy[];
     /**
-     * The status of the Inter Region Traffic Qos Policy.
+     * (String) The status of the Inter Region Traffic Qos Policy.
      */
     readonly status?: string;
     readonly trafficQosPolicyDescription?: string;
     readonly trafficQosPolicyId?: string;
     readonly trafficQosPolicyName?: string;
     /**
-     * The ID of the inter-region connection.
+     * (String) The ID of the inter-region connection.
      */
     readonly transitRouterAttachmentId: string;
     /**
-     * The ID of the transit router.
+     * (String) The ID of the transit router.
      */
     readonly transitRouterId: string;
 }
 /**
  * This data source provides the Cen Inter Region Traffic Qos Policies of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.195.0+.
+ * > **NOTE:** Available since v1.195.0+.
  *
  * ## Example Usage
  *
@@ -184,7 +184,7 @@ export interface GetInterRegionTrafficQosPoliciesOutputArgs {
      */
     outputFile?: pulumi.Input<string | undefined>;
     /**
-     * The status of the traffic scheduling policy. Valid Value: `Creating`, `Active`, `Modifying`, `Deleting`, `Deleted`.
+     * The status of the traffic scheduling policy. Valid Value: `Creating`, `Active`, `Modifying`, `Deleting`, `Deleted`. Valid values: `Creating`, `Active`, `Modifying`, `Deleting`, `Deleted`.
      */
     status?: pulumi.Input<string | undefined>;
     /**

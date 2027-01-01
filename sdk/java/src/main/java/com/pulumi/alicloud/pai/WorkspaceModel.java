@@ -251,6 +251,20 @@ public class WorkspaceModel extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.origin);
     }
     /**
+     * The parameter size. Unit: M (million parameters). A value of `0` is treated as unset. Removing this argument keeps the current value.
+     * 
+     */
+    @Export(name="parameterSize", refs={Integer.class}, tree="[0]")
+    private Output<Integer> parameterSize;
+
+    /**
+     * @return The parameter size. Unit: M (million parameters). A value of `0` is treated as unset. Removing this argument keeps the current value.
+     * 
+     */
+    public Output<Integer> parameterSize() {
+        return this.parameterSize;
+    }
+    /**
      * The task of the model. Describes the specific problem that the model solves. Example: text-classification.
      * 
      */

@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides Cen Inter Region Traffic Qos Queue available to the user.
  *
- * > **NOTE:** Available in 1.195.0+
+ * > **NOTE:** Available since v1.195.0+
  *
  * ## Example Usage
  *
@@ -66,28 +66,28 @@ export interface GetInterRegionTrafficQosQueuesResult {
      */
     readonly id: string;
     /**
-     * A list of Inter Region Traffic Qos Queue IDs.
+     * (List) A list of Inter Region Traffic Qos Queue IDs.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of name of Inter Region Traffic Qos Queues.
+     * (List) A list of name of Inter Region Traffic Qos Queues.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * A list of Inter Region Traffic Qos Queue Entries. Each element contains the following attributes:
+     * A list of Inter Region Traffic Qos Queue Entries.
      */
     readonly queues: outputs.cen.GetInterRegionTrafficQosQueuesQueue[];
     /**
-     * The ID of the traffic scheduling policy.
+     * (String) The ID of the traffic scheduling policy.
      */
     readonly trafficQosPolicyId: string;
 }
 /**
  * This data source provides Cen Inter Region Traffic Qos Queue available to the user.
  *
- * > **NOTE:** Available in 1.195.0+
+ * > **NOTE:** Available since v1.195.0+
  *
  * ## Example Usage
  *

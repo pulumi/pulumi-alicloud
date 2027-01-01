@@ -53,7 +53,7 @@ public final class RouteTableArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * . Field &#39;name&#39; has been deprecated from provider version 1.119.1. New field &#39;route_table_name&#39; instead.
+     * . Field `name` has been deprecated from provider version 1.119.1. New field `routeTableName` instead.
      * 
      * @deprecated Field &#39;name&#39; has been deprecated since provider version 1.119.1. New field &#39;route_table_name&#39; instead.
      * 
@@ -63,7 +63,7 @@ public final class RouteTableArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> name;
 
     /**
-     * @return . Field &#39;name&#39; has been deprecated from provider version 1.119.1. New field &#39;route_table_name&#39; instead.
+     * @return . Field `name` has been deprecated from provider version 1.119.1. New field `routeTableName` instead.
      * 
      * @deprecated Field &#39;name&#39; has been deprecated since provider version 1.119.1. New field &#39;route_table_name&#39; instead.
      * 
@@ -214,7 +214,7 @@ public final class RouteTableArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name . Field &#39;name&#39; has been deprecated from provider version 1.119.1. New field &#39;route_table_name&#39; instead.
+         * @param name . Field `name` has been deprecated from provider version 1.119.1. New field `routeTableName` instead.
          * 
          * @return builder
          * 
@@ -228,7 +228,7 @@ public final class RouteTableArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name . Field &#39;name&#39; has been deprecated from provider version 1.119.1. New field &#39;route_table_name&#39; instead.
+         * @param name . Field `name` has been deprecated from provider version 1.119.1. New field `routeTableName` instead.
          * 
          * @return builder
          * 

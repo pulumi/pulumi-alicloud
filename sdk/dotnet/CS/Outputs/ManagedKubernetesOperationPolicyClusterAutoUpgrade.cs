@@ -17,7 +17,8 @@ namespace Pulumi.AliCloud.CS.Outputs
         /// The automatic cluster upgrade channel. Valid values: `Patch`, `Stable`, `Rapid`.
         /// 
         /// for example:
-        /// ```
+        /// 
+        /// ```text
         /// operation_policy {
         /// cluster_auto_upgrade {
         /// enabled = true
@@ -28,7 +29,7 @@ namespace Pulumi.AliCloud.CS.Outputs
         /// </summary>
         public readonly string? Channel;
         /// <summary>
-        /// Whether the RRSA feature has been enabled.
+        /// (Bool) Whether the RRSA feature has been enabled.
         /// </summary>
         public readonly bool? Enabled;
 

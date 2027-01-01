@@ -62,7 +62,7 @@ type Config struct {
 	Code pulumi.StringPtrOutput `pulumi:"code"`
 	// Abnormal Alarm General Description of the Configuration Item.
 	Description pulumi.StringOutput `pulumi:"description"`
-	// The language of the request and response. Valid values: `zh`,`en`.
+	// The language of the request and response. Valid values: `zh`,`en`. Default Value: `zh`.
 	Lang pulumi.StringPtrOutput `pulumi:"lang"`
 	// The Specified Exception Alarm Generic by Using the Value. Code Different Values for This Parameter the Specific Meaning of Different:
 	Value pulumi.StringPtrOutput `pulumi:"value"`
@@ -102,7 +102,7 @@ type configState struct {
 	Code *string `pulumi:"code"`
 	// Abnormal Alarm General Description of the Configuration Item.
 	Description *string `pulumi:"description"`
-	// The language of the request and response. Valid values: `zh`,`en`.
+	// The language of the request and response. Valid values: `zh`,`en`. Default Value: `zh`.
 	Lang *string `pulumi:"lang"`
 	// The Specified Exception Alarm Generic by Using the Value. Code Different Values for This Parameter the Specific Meaning of Different:
 	Value *string `pulumi:"value"`
@@ -113,7 +113,7 @@ type ConfigState struct {
 	Code pulumi.StringPtrInput
 	// Abnormal Alarm General Description of the Configuration Item.
 	Description pulumi.StringPtrInput
-	// The language of the request and response. Valid values: `zh`,`en`.
+	// The language of the request and response. Valid values: `zh`,`en`. Default Value: `zh`.
 	Lang pulumi.StringPtrInput
 	// The Specified Exception Alarm Generic by Using the Value. Code Different Values for This Parameter the Specific Meaning of Different:
 	Value pulumi.StringPtrInput
@@ -134,7 +134,7 @@ type configArgs struct {
 	Code *string `pulumi:"code"`
 	// Abnormal Alarm General Description of the Configuration Item.
 	Description *string `pulumi:"description"`
-	// The language of the request and response. Valid values: `zh`,`en`.
+	// The language of the request and response. Valid values: `zh`,`en`. Default Value: `zh`.
 	Lang *string `pulumi:"lang"`
 	// The Specified Exception Alarm Generic by Using the Value. Code Different Values for This Parameter the Specific Meaning of Different:
 	Value *string `pulumi:"value"`
@@ -146,7 +146,7 @@ type ConfigArgs struct {
 	Code pulumi.StringPtrInput
 	// Abnormal Alarm General Description of the Configuration Item.
 	Description pulumi.StringPtrInput
-	// The language of the request and response. Valid values: `zh`,`en`.
+	// The language of the request and response. Valid values: `zh`,`en`. Default Value: `zh`.
 	Lang pulumi.StringPtrInput
 	// The Specified Exception Alarm Generic by Using the Value. Code Different Values for This Parameter the Specific Meaning of Different:
 	Value pulumi.StringPtrInput
@@ -249,7 +249,7 @@ func (o ConfigOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v *Config) pulumi.StringOutput { return v.Description }).(pulumi.StringOutput)
 }
 
-// The language of the request and response. Valid values: `zh`,`en`.
+// The language of the request and response. Valid values: `zh`,`en`. Default Value: `zh`.
 func (o ConfigOutput) Lang() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Config) pulumi.StringPtrOutput { return v.Lang }).(pulumi.StringPtrOutput)
 }

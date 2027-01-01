@@ -217,17 +217,17 @@ namespace Pulumi.AliCloud.Vpc
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// A list of Vpc Prefix Lists. Each element contains the following attributes:
+        /// A list of Vpc Prefix Lists.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetPrefixListsListResult> Lists;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Prefix List names.
+        /// (List) A list of Prefix List names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The name of the prefix list.
+        /// (String) The name of the prefix list.
         /// </summary>
         public readonly string? PrefixListName;
 

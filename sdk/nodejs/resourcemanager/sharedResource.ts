@@ -97,7 +97,7 @@ export class SharedResource extends pulumi.CustomResource {
     }
 
     /**
-     * The time when the shared resource was associated with the resource share.
+     * (String) The time when the shared resource was associated with the resource share.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -113,7 +113,7 @@ export class SharedResource extends pulumi.CustomResource {
     /**
      * Associated resource ARN.
      *
-     * > **NOTE:**  This parameter is not available when the association type 'AssociationType' is the resource consumer 'Target'.
+     * > **NOTE:**  This parameter is not available when the association type `AssociationType` is the resource consumer `Target`.
      */
     declare public readonly resourceArn: pulumi.Output<string>;
     /**
@@ -133,7 +133,7 @@ export class SharedResource extends pulumi.CustomResource {
      */
     declare public readonly resourceType: pulumi.Output<string>;
     /**
-     * The association status.
+     * (String) The association status.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -184,7 +184,7 @@ export class SharedResource extends pulumi.CustomResource {
  */
 export interface SharedResourceState {
     /**
-     * The time when the shared resource was associated with the resource share.
+     * (String) The time when the shared resource was associated with the resource share.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -200,7 +200,7 @@ export interface SharedResourceState {
     /**
      * Associated resource ARN.
      *
-     * > **NOTE:**  This parameter is not available when the association type 'AssociationType' is the resource consumer 'Target'.
+     * > **NOTE:**  This parameter is not available when the association type `AssociationType` is the resource consumer `Target`.
      */
     resourceArn?: pulumi.Input<string | undefined>;
     /**
@@ -220,7 +220,7 @@ export interface SharedResourceState {
      */
     resourceType?: pulumi.Input<string | undefined>;
     /**
-     * The association status.
+     * (String) The association status.
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -242,7 +242,7 @@ export interface SharedResourceArgs {
     /**
      * Associated resource ARN.
      *
-     * > **NOTE:**  This parameter is not available when the association type 'AssociationType' is the resource consumer 'Target'.
+     * > **NOTE:**  This parameter is not available when the association type `AssociationType` is the resource consumer `Target`.
      */
     resourceArn?: pulumi.Input<string | undefined>;
     /**

@@ -130,7 +130,11 @@ type GetScalingRulesArgs struct {
 	OutputFile *string `pulumi:"outputFile"`
 	// Scaling group id the scaling rules belong to.
 	ScalingGroupId *string `pulumi:"scalingGroupId"`
-	// Type of scaling rule.
+	// The type of the scaling rule. Supported values:
+	// - `SimpleScalingRule`: Simple scaling rule.
+	// - `TargetTrackingScalingRule`: Target tracking scaling rule.
+	// - `StepScalingRule`: Step scaling rule.
+	// - `PredictiveScalingRule`: Predictive scaling rule.
 	Type *string `pulumi:"type"`
 }
 
@@ -138,17 +142,17 @@ type GetScalingRulesArgs struct {
 type GetScalingRulesResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of scaling rule ids.
+	// (List) A list of scaling rule ids.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of scaling rule names.
+	// (List) A list of scaling rule names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of scaling rules. Each element contains the following attributes:
+	// A list of scaling rules.
 	Rules []GetScalingRulesRule `pulumi:"rules"`
-	// ID of the scaling group.
+	// (String) ID of the scaling group.
 	ScalingGroupId *string `pulumi:"scalingGroupId"`
-	// Type of the scaling rule.
+	// (String) Type of the scaling rule.
 	Type *string `pulumi:"type"`
 }
 
@@ -167,7 +171,11 @@ type GetScalingRulesOutputArgs struct {
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
 	// Scaling group id the scaling rules belong to.
 	ScalingGroupId pulumi.StringPtrInput `pulumi:"scalingGroupId"`
-	// Type of scaling rule.
+	// The type of the scaling rule. Supported values:
+	// - `SimpleScalingRule`: Simple scaling rule.
+	// - `TargetTrackingScalingRule`: Target tracking scaling rule.
+	// - `StepScalingRule`: Step scaling rule.
+	// - `PredictiveScalingRule`: Predictive scaling rule.
 	Type pulumi.StringPtrInput `pulumi:"type"`
 }
 
@@ -195,7 +203,7 @@ func (o GetScalingRulesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingRulesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of scaling rule ids.
+// (List) A list of scaling rule ids.
 func (o GetScalingRulesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetScalingRulesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -204,7 +212,7 @@ func (o GetScalingRulesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetScalingRulesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of scaling rule names.
+// (List) A list of scaling rule names.
 func (o GetScalingRulesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetScalingRulesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -213,17 +221,17 @@ func (o GetScalingRulesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetScalingRulesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of scaling rules. Each element contains the following attributes:
+// A list of scaling rules.
 func (o GetScalingRulesResultOutput) Rules() GetScalingRulesRuleArrayOutput {
 	return o.ApplyT(func(v GetScalingRulesResult) []GetScalingRulesRule { return v.Rules }).(GetScalingRulesRuleArrayOutput)
 }
 
-// ID of the scaling group.
+// (String) ID of the scaling group.
 func (o GetScalingRulesResultOutput) ScalingGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetScalingRulesResult) *string { return v.ScalingGroupId }).(pulumi.StringPtrOutput)
 }
 
-// Type of the scaling rule.
+// (String) Type of the scaling rule.
 func (o GetScalingRulesResultOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetScalingRulesResult) *string { return v.Type }).(pulumi.StringPtrOutput)
 }

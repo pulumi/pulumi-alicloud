@@ -168,7 +168,7 @@ namespace Pulumi.AliCloud
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The sending status of the message. Valid values : `Success`, `Failed`.
+        /// (String) The sending status of the message. Valid values : `Success`, `Failed`.
         /// </summary>
         public readonly string Status;
         public readonly int Type;

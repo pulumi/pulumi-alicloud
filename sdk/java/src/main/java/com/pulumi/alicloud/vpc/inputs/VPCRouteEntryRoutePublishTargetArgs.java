@@ -17,14 +17,14 @@ public final class VPCRouteEntryRoutePublishTargetArgs extends com.pulumi.resour
     public static final VPCRouteEntryRoutePublishTargetArgs Empty = new VPCRouteEntryRoutePublishTargetArgs();
 
     /**
-     * Route Publish Status
+     * (String) Route Publish Status
      * 
      */
     @Import(name="publishStatus")
     private @Nullable Output<String> publishStatus;
 
     /**
-     * @return Route Publish Status
+     * @return (String) Route Publish Status
      * 
      */
     public Optional<Output<String>> publishStatus() {
@@ -47,14 +47,14 @@ public final class VPCRouteEntryRoutePublishTargetArgs extends com.pulumi.resour
     }
 
     /**
-     * Route publish target type
+     * Route publish target type. Valid values: `ECR`.
      * 
      */
     @Import(name="targetType", required=true)
     private Output<String> targetType;
 
     /**
-     * @return Route publish target type
+     * @return Route publish target type. Valid values: `ECR`.
      * 
      */
     public Output<String> targetType() {
@@ -88,7 +88,7 @@ public final class VPCRouteEntryRoutePublishTargetArgs extends com.pulumi.resour
         }
 
         /**
-         * @param publishStatus Route Publish Status
+         * @param publishStatus (String) Route Publish Status
          * 
          * @return builder
          * 
@@ -99,7 +99,7 @@ public final class VPCRouteEntryRoutePublishTargetArgs extends com.pulumi.resour
         }
 
         /**
-         * @param publishStatus Route Publish Status
+         * @param publishStatus (String) Route Publish Status
          * 
          * @return builder
          * 
@@ -130,7 +130,7 @@ public final class VPCRouteEntryRoutePublishTargetArgs extends com.pulumi.resour
         }
 
         /**
-         * @param targetType Route publish target type
+         * @param targetType Route publish target type. Valid values: `ECR`.
          * 
          * @return builder
          * 
@@ -141,7 +141,7 @@ public final class VPCRouteEntryRoutePublishTargetArgs extends com.pulumi.resour
         }
 
         /**
-         * @param targetType Route publish target type
+         * @param targetType Route publish target type. Valid values: `ECR`.
          * 
          * @return builder
          * 

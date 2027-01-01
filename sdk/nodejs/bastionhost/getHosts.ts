@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Bastionhost Hosts of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.135.0+.
+ * > **NOTE:** Available since v1.135.0.
  *
  * ## Example Usage
  *
@@ -80,7 +80,7 @@ export interface GetHostsArgs {
      */
     nameRegex?: string;
     /**
-     * Specify the new create the host's operating system. Valid values: Linux Windows.
+     * Specify the new create the host's operating system. Valid values: `Linux`, `Windows`.
      */
     osType?: string;
     /**
@@ -88,7 +88,7 @@ export interface GetHostsArgs {
      */
     outputFile?: string;
     /**
-     * Specify the new create a host of source. Valid values: Local: localhost Ecs:ECS instance Rds:RDS exclusive cluster host.
+     * Specify the new create a host of source. Valid values: `Ecs`, `Local`, `Rds`.
      */
     source?: string;
     /**
@@ -96,7 +96,9 @@ export interface GetHostsArgs {
      */
     sourceInstanceId?: string;
     /**
-     * The source instance state.
+     * The source instance state. Supported values:
+     * - `Normal`: Normal.
+     * - `Release`: Released.
      */
     sourceInstanceState?: string;
 }
@@ -107,26 +109,47 @@ export interface GetHostsArgs {
 export interface GetHostsResult {
     readonly enableDetails?: boolean;
     readonly hostAddress?: string;
+    /**
+     * (String) Specify the new create a host name of the supports up to 128 characters.
+     */
     readonly hostName?: string;
+    /**
+     * A list of Bastionhost Hosts.
+     */
     readonly hosts: outputs.bastionhost.GetHostsHost[];
     /**
      * The provider-assigned unique ID for this managed resource.
      */
     readonly id: string;
     readonly ids: string[];
+    /**
+     * (String) Specify the new create a host where the Bastion host ID of.
+     */
     readonly instanceId: string;
     readonly nameRegex?: string;
+    /**
+     * (List) A list of Host names.
+     */
     readonly names: string[];
+    /**
+     * (String) Specify the new create the host's operating system. Valid values: `Linux` Windows.
+     */
     readonly osType?: string;
     readonly outputFile?: string;
+    /**
+     * (String) Specify the new create a host of source. Valid values: `Local`: localhost Ecs:ECS instance Rds:RDS exclusive cluster host.
+     */
     readonly source?: string;
+    /**
+     * (String) Specify the newly created ECS instance ID or dedicated cluster host ID.
+     */
     readonly sourceInstanceId?: string;
     readonly sourceInstanceState?: string;
 }
 /**
  * This data source provides the Bastionhost Hosts of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.135.0+.
+ * > **NOTE:** Available since v1.135.0.
  *
  * ## Example Usage
  *
@@ -197,7 +220,7 @@ export interface GetHostsOutputArgs {
      */
     nameRegex?: pulumi.Input<string | undefined>;
     /**
-     * Specify the new create the host's operating system. Valid values: Linux Windows.
+     * Specify the new create the host's operating system. Valid values: `Linux`, `Windows`.
      */
     osType?: pulumi.Input<string | undefined>;
     /**
@@ -205,7 +228,7 @@ export interface GetHostsOutputArgs {
      */
     outputFile?: pulumi.Input<string | undefined>;
     /**
-     * Specify the new create a host of source. Valid values: Local: localhost Ecs:ECS instance Rds:RDS exclusive cluster host.
+     * Specify the new create a host of source. Valid values: `Ecs`, `Local`, `Rds`.
      */
     source?: pulumi.Input<string | undefined>;
     /**
@@ -213,7 +236,9 @@ export interface GetHostsOutputArgs {
      */
     sourceInstanceId?: pulumi.Input<string | undefined>;
     /**
-     * The source instance state.
+     * The source instance state. Supported values:
+     * - `Normal`: Normal.
+     * - `Release`: Released.
      */
     sourceInstanceState?: pulumi.Input<string | undefined>;
 }

@@ -186,9 +186,9 @@ import (
 type FlowPipeline struct {
 	pulumi.CustomResourceState
 
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
-	// The pipeline definition. For more information, see the sample pipeline definition).
+	// The pipeline definition. For more information, see the [sample pipeline definition](https://www.alibabacloud.com/help/en/pai/developer-reference/api-paiflow-2021-02-02-createpipeline).
 	Manifest pulumi.StringOutput `pulumi:"manifest"`
 	// The ID of the workspace.
 	WorkspaceId pulumi.StringOutput `pulumi:"workspaceId"`
@@ -230,18 +230,18 @@ func GetFlowPipeline(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering FlowPipeline resources.
 type flowPipelineState struct {
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime *string `pulumi:"createTime"`
-	// The pipeline definition. For more information, see the sample pipeline definition).
+	// The pipeline definition. For more information, see the [sample pipeline definition](https://www.alibabacloud.com/help/en/pai/developer-reference/api-paiflow-2021-02-02-createpipeline).
 	Manifest *string `pulumi:"manifest"`
 	// The ID of the workspace.
 	WorkspaceId *string `pulumi:"workspaceId"`
 }
 
 type FlowPipelineState struct {
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringPtrInput
-	// The pipeline definition. For more information, see the sample pipeline definition).
+	// The pipeline definition. For more information, see the [sample pipeline definition](https://www.alibabacloud.com/help/en/pai/developer-reference/api-paiflow-2021-02-02-createpipeline).
 	Manifest pulumi.StringPtrInput
 	// The ID of the workspace.
 	WorkspaceId pulumi.StringPtrInput
@@ -258,7 +258,7 @@ func FlowPipelineExists(ctx *pulumi.Context,
 }
 
 type flowPipelineArgs struct {
-	// The pipeline definition. For more information, see the sample pipeline definition).
+	// The pipeline definition. For more information, see the [sample pipeline definition](https://www.alibabacloud.com/help/en/pai/developer-reference/api-paiflow-2021-02-02-createpipeline).
 	Manifest string `pulumi:"manifest"`
 	// The ID of the workspace.
 	WorkspaceId string `pulumi:"workspaceId"`
@@ -266,7 +266,7 @@ type flowPipelineArgs struct {
 
 // The set of arguments for constructing a FlowPipeline resource.
 type FlowPipelineArgs struct {
-	// The pipeline definition. For more information, see the sample pipeline definition).
+	// The pipeline definition. For more information, see the [sample pipeline definition](https://www.alibabacloud.com/help/en/pai/developer-reference/api-paiflow-2021-02-02-createpipeline).
 	Manifest pulumi.StringInput
 	// The ID of the workspace.
 	WorkspaceId pulumi.StringInput
@@ -359,12 +359,12 @@ func (o FlowPipelineOutput) ToFlowPipelineOutputWithContext(ctx context.Context)
 	return o
 }
 
-// The creation time of the resource.
+// (String) The creation time of the resource.
 func (o FlowPipelineOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *FlowPipeline) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The pipeline definition. For more information, see the sample pipeline definition).
+// The pipeline definition. For more information, see the [sample pipeline definition](https://www.alibabacloud.com/help/en/pai/developer-reference/api-paiflow-2021-02-02-createpipeline).
 func (o FlowPipelineOutput) Manifest() pulumi.StringOutput {
 	return o.ApplyT(func(v *FlowPipeline) pulumi.StringOutput { return v.Manifest }).(pulumi.StringOutput)
 }

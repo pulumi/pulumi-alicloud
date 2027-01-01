@@ -18,19 +18,19 @@ namespace Pulumi.AliCloud.Ess.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetScalingRulesRuleHybridMetricDimensionResult> Dimensions;
         /// <summary>
-        /// (Available since v1.250.0) The metric expression that consists of multiple Hybrid Cloud Monitoring metrics. It calculates a result used to trigger scaling events. The expression is written in Reverse Polish Notation (RPN) format and includes only the following operators: +, -, *, /.
+        /// (String, Available since v1.250.0) The metric expression that consists of multiple Hybrid Cloud Monitoring metrics. It calculates a result used to trigger scaling events. The expression is written in Reverse Polish Notation (RPN) format and includes only the following operators: +, -, *, /.
         /// </summary>
         public readonly string Expression;
         /// <summary>
-        /// (Available since v1.250.0) The reference ID of the metric in the metric expression.
+        /// (String, Available since v1.250.0) The reference ID of the metric in the metric expression.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// (Available since v1.250.0) The name of the Hybrid Cloud Monitoring metric.
+        /// (String, Available since v1.250.0) The name of the Hybrid Cloud Monitoring metric.
         /// </summary>
         public readonly string MetricName;
         /// <summary>
-        /// (Available since v1.250.0) The statistical method of the metric data.
+        /// (String, Available since v1.250.0) The statistical method of the metric data.
         /// </summary>
         public readonly string Statistic;
 

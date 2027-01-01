@@ -28,10 +28,14 @@ class SnapshotArgs:
         The set of arguments for constructing a Snapshot resource.
 
         :param pulumi.Input[_builtins.str] instance_id: The ID of the Database File System.
-        :param pulumi.Input[_builtins.str] description: The description of the snapshot. The `description` must be `2` to `256` characters in length. It cannot start with `http://` or `https://`. **NOTE:** From version 1.233.1, `description` can be modified.
+        :param pulumi.Input[_builtins.str] description: The description of the snapshot. The `description` must be `2` to `256` characters in length. It cannot start with `http://` or `https://`.
+               
+               > **NOTE:** From version 1.233.1, `description` can be modified.
         :param pulumi.Input[_builtins.bool] force: Specifies whether to force delete the snapshot. Valid values:
         :param pulumi.Input[_builtins.int] retention_days: The retention period of the snapshot. Valid values: `1` to `65536`.
-        :param pulumi.Input[_builtins.str] snapshot_name: The name of the snapshot. The `snapshot_name` must be `2` to `128` characters in length. It must start with a large or small letter or Chinese, and cannot start with `http://`, `https://`, `auto` or `dbfs-auto`. It can contain numbers, colons (:), underscores (_), or hyphens (-). **NOTE:** From version 1.233.1, `snapshot_name` can be modified.
+        :param pulumi.Input[_builtins.str] snapshot_name: The name of the snapshot. The `snapshot_name` must be `2` to `128` characters in length. It must start with a large or small letter or Chinese, and cannot start with `http://`, `https://`, `auto` or `dbfs-auto`. It can contain numbers, colons (:), underscores (_), or hyphens (-).
+               
+               > **NOTE:** From version 1.233.1, `snapshot_name` can be modified.
         """
         pulumi.set(__self__, "instance_id", instance_id)
         if description is not None:
@@ -59,7 +63,9 @@ class SnapshotArgs:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The description of the snapshot. The `description` must be `2` to `256` characters in length. It cannot start with `http://` or `https://`. **NOTE:** From version 1.233.1, `description` can be modified.
+        The description of the snapshot. The `description` must be `2` to `256` characters in length. It cannot start with `http://` or `https://`.
+
+        > **NOTE:** From version 1.233.1, `description` can be modified.
         """
         return pulumi.get(self, "description")
 
@@ -95,7 +101,9 @@ class SnapshotArgs:
     @pulumi.getter(name="snapshotName")
     def snapshot_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the snapshot. The `snapshot_name` must be `2` to `128` characters in length. It must start with a large or small letter or Chinese, and cannot start with `http://`, `https://`, `auto` or `dbfs-auto`. It can contain numbers, colons (:), underscores (_), or hyphens (-). **NOTE:** From version 1.233.1, `snapshot_name` can be modified.
+        The name of the snapshot. The `snapshot_name` must be `2` to `128` characters in length. It must start with a large or small letter or Chinese, and cannot start with `http://`, `https://`, `auto` or `dbfs-auto`. It can contain numbers, colons (:), underscores (_), or hyphens (-).
+
+        > **NOTE:** From version 1.233.1, `snapshot_name` can be modified.
         """
         return pulumi.get(self, "snapshot_name")
 
@@ -116,12 +124,16 @@ class _SnapshotState:
         """
         Input properties used for looking up and filtering Snapshot resources.
 
-        :param pulumi.Input[_builtins.str] description: The description of the snapshot. The `description` must be `2` to `256` characters in length. It cannot start with `http://` or `https://`. **NOTE:** From version 1.233.1, `description` can be modified.
+        :param pulumi.Input[_builtins.str] description: The description of the snapshot. The `description` must be `2` to `256` characters in length. It cannot start with `http://` or `https://`.
+               
+               > **NOTE:** From version 1.233.1, `description` can be modified.
         :param pulumi.Input[_builtins.bool] force: Specifies whether to force delete the snapshot. Valid values:
         :param pulumi.Input[_builtins.str] instance_id: The ID of the Database File System.
         :param pulumi.Input[_builtins.int] retention_days: The retention period of the snapshot. Valid values: `1` to `65536`.
-        :param pulumi.Input[_builtins.str] snapshot_name: The name of the snapshot. The `snapshot_name` must be `2` to `128` characters in length. It must start with a large or small letter or Chinese, and cannot start with `http://`, `https://`, `auto` or `dbfs-auto`. It can contain numbers, colons (:), underscores (_), or hyphens (-). **NOTE:** From version 1.233.1, `snapshot_name` can be modified.
-        :param pulumi.Input[_builtins.str] status: The status of the Snapshot.
+        :param pulumi.Input[_builtins.str] snapshot_name: The name of the snapshot. The `snapshot_name` must be `2` to `128` characters in length. It must start with a large or small letter or Chinese, and cannot start with `http://`, `https://`, `auto` or `dbfs-auto`. It can contain numbers, colons (:), underscores (_), or hyphens (-).
+               
+               > **NOTE:** From version 1.233.1, `snapshot_name` can be modified.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Snapshot.
         """
         if description is not None:
             pulumi.set(__self__, "description", description)
@@ -140,7 +152,9 @@ class _SnapshotState:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The description of the snapshot. The `description` must be `2` to `256` characters in length. It cannot start with `http://` or `https://`. **NOTE:** From version 1.233.1, `description` can be modified.
+        The description of the snapshot. The `description` must be `2` to `256` characters in length. It cannot start with `http://` or `https://`.
+
+        > **NOTE:** From version 1.233.1, `description` can be modified.
         """
         return pulumi.get(self, "description")
 
@@ -188,7 +202,9 @@ class _SnapshotState:
     @pulumi.getter(name="snapshotName")
     def snapshot_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the snapshot. The `snapshot_name` must be `2` to `128` characters in length. It must start with a large or small letter or Chinese, and cannot start with `http://`, `https://`, `auto` or `dbfs-auto`. It can contain numbers, colons (:), underscores (_), or hyphens (-). **NOTE:** From version 1.233.1, `snapshot_name` can be modified.
+        The name of the snapshot. The `snapshot_name` must be `2` to `128` characters in length. It must start with a large or small letter or Chinese, and cannot start with `http://`, `https://`, `auto` or `dbfs-auto`. It can contain numbers, colons (:), underscores (_), or hyphens (-).
+
+        > **NOTE:** From version 1.233.1, `snapshot_name` can be modified.
         """
         return pulumi.get(self, "snapshot_name")
 
@@ -200,7 +216,7 @@ class _SnapshotState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the Snapshot.
+        (String) The status of the Snapshot.
         """
         return pulumi.get(self, "status")
 
@@ -222,11 +238,11 @@ class Snapshot(pulumi.CustomResource):
                  snapshot_name: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        > **NOTE:** This resource has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS](https://help.aliyun.com/en/dbfs/).
+        > **DEPRECATED:** This resource has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS](https://www.alibabacloud.com/help/en/dbfs/).
 
         Provides a Database File System (DBFS) Snapshot resource.
 
-        For information about Database File System (DBFS) Snapshot and how to use it, see [What is Snapshot](https://help.aliyun.com/zh/dbfs/developer-reference/api-dbfs-2020-04-18-createsnapshot).
+        For information about Database File System (DBFS) Snapshot and how to use it, see [What is Snapshot](https://www.alibabacloud.com/help/en/dbfs/developer-reference/api-dbfs-2020-04-18-createsnapshot).
 
         > **NOTE:** Available since v1.156.0.
 
@@ -263,11 +279,15 @@ class Snapshot(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] description: The description of the snapshot. The `description` must be `2` to `256` characters in length. It cannot start with `http://` or `https://`. **NOTE:** From version 1.233.1, `description` can be modified.
+        :param pulumi.Input[_builtins.str] description: The description of the snapshot. The `description` must be `2` to `256` characters in length. It cannot start with `http://` or `https://`.
+               
+               > **NOTE:** From version 1.233.1, `description` can be modified.
         :param pulumi.Input[_builtins.bool] force: Specifies whether to force delete the snapshot. Valid values:
         :param pulumi.Input[_builtins.str] instance_id: The ID of the Database File System.
         :param pulumi.Input[_builtins.int] retention_days: The retention period of the snapshot. Valid values: `1` to `65536`.
-        :param pulumi.Input[_builtins.str] snapshot_name: The name of the snapshot. The `snapshot_name` must be `2` to `128` characters in length. It must start with a large or small letter or Chinese, and cannot start with `http://`, `https://`, `auto` or `dbfs-auto`. It can contain numbers, colons (:), underscores (_), or hyphens (-). **NOTE:** From version 1.233.1, `snapshot_name` can be modified.
+        :param pulumi.Input[_builtins.str] snapshot_name: The name of the snapshot. The `snapshot_name` must be `2` to `128` characters in length. It must start with a large or small letter or Chinese, and cannot start with `http://`, `https://`, `auto` or `dbfs-auto`. It can contain numbers, colons (:), underscores (_), or hyphens (-).
+               
+               > **NOTE:** From version 1.233.1, `snapshot_name` can be modified.
         """
         ...
     @overload
@@ -276,11 +296,11 @@ class Snapshot(pulumi.CustomResource):
                  args: SnapshotArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        > **NOTE:** This resource has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS](https://help.aliyun.com/en/dbfs/).
+        > **DEPRECATED:** This resource has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS](https://www.alibabacloud.com/help/en/dbfs/).
 
         Provides a Database File System (DBFS) Snapshot resource.
 
-        For information about Database File System (DBFS) Snapshot and how to use it, see [What is Snapshot](https://help.aliyun.com/zh/dbfs/developer-reference/api-dbfs-2020-04-18-createsnapshot).
+        For information about Database File System (DBFS) Snapshot and how to use it, see [What is Snapshot](https://www.alibabacloud.com/help/en/dbfs/developer-reference/api-dbfs-2020-04-18-createsnapshot).
 
         > **NOTE:** Available since v1.156.0.
 
@@ -375,12 +395,16 @@ class Snapshot(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] description: The description of the snapshot. The `description` must be `2` to `256` characters in length. It cannot start with `http://` or `https://`. **NOTE:** From version 1.233.1, `description` can be modified.
+        :param pulumi.Input[_builtins.str] description: The description of the snapshot. The `description` must be `2` to `256` characters in length. It cannot start with `http://` or `https://`.
+               
+               > **NOTE:** From version 1.233.1, `description` can be modified.
         :param pulumi.Input[_builtins.bool] force: Specifies whether to force delete the snapshot. Valid values:
         :param pulumi.Input[_builtins.str] instance_id: The ID of the Database File System.
         :param pulumi.Input[_builtins.int] retention_days: The retention period of the snapshot. Valid values: `1` to `65536`.
-        :param pulumi.Input[_builtins.str] snapshot_name: The name of the snapshot. The `snapshot_name` must be `2` to `128` characters in length. It must start with a large or small letter or Chinese, and cannot start with `http://`, `https://`, `auto` or `dbfs-auto`. It can contain numbers, colons (:), underscores (_), or hyphens (-). **NOTE:** From version 1.233.1, `snapshot_name` can be modified.
-        :param pulumi.Input[_builtins.str] status: The status of the Snapshot.
+        :param pulumi.Input[_builtins.str] snapshot_name: The name of the snapshot. The `snapshot_name` must be `2` to `128` characters in length. It must start with a large or small letter or Chinese, and cannot start with `http://`, `https://`, `auto` or `dbfs-auto`. It can contain numbers, colons (:), underscores (_), or hyphens (-).
+               
+               > **NOTE:** From version 1.233.1, `snapshot_name` can be modified.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Snapshot.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -416,7 +440,9 @@ class Snapshot(pulumi.CustomResource):
     @pulumi.getter
     def description(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The description of the snapshot. The `description` must be `2` to `256` characters in length. It cannot start with `http://` or `https://`. **NOTE:** From version 1.233.1, `description` can be modified.
+        The description of the snapshot. The `description` must be `2` to `256` characters in length. It cannot start with `http://` or `https://`.
+
+        > **NOTE:** From version 1.233.1, `description` can be modified.
         """
         return pulumi.get(self, "description")
 
@@ -448,7 +474,9 @@ class Snapshot(pulumi.CustomResource):
     @pulumi.getter(name="snapshotName")
     def snapshot_name(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The name of the snapshot. The `snapshot_name` must be `2` to `128` characters in length. It must start with a large or small letter or Chinese, and cannot start with `http://`, `https://`, `auto` or `dbfs-auto`. It can contain numbers, colons (:), underscores (_), or hyphens (-). **NOTE:** From version 1.233.1, `snapshot_name` can be modified.
+        The name of the snapshot. The `snapshot_name` must be `2` to `128` characters in length. It must start with a large or small letter or Chinese, and cannot start with `http://`, `https://`, `auto` or `dbfs-auto`. It can contain numbers, colons (:), underscores (_), or hyphens (-).
+
+        > **NOTE:** From version 1.233.1, `snapshot_name` can be modified.
         """
         return pulumi.get(self, "snapshot_name")
 
@@ -456,7 +484,7 @@ class Snapshot(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the Snapshot.
+        (String) The status of the Snapshot.
         """
         return pulumi.get(self, "status")
 

@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         /// <summary>
         /// This data source provides the Threat Detection Backup Policies of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.195.0+.
+        /// &gt; **NOTE:** Available since v1.195.0.
         /// 
         /// ## Example Usage
         /// 
@@ -55,7 +55,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         /// <summary>
         /// This data source provides the Threat Detection Backup Policies of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.195.0+.
+        /// &gt; **NOTE:** Available since v1.195.0.
         /// 
         /// ## Example Usage
         /// 
@@ -96,7 +96,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         /// <summary>
         /// This data source provides the Threat Detection Backup Policies of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.195.0+.
+        /// &gt; **NOTE:** Available since v1.195.0.
         /// 
         /// ## Example Usage
         /// 
@@ -138,6 +138,9 @@ namespace Pulumi.AliCloud.ThreatDetection
 
     public sealed class GetBackupPoliciesArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// The page number. Must be greater than 0.
+        /// </summary>
         [Input("currentPage")]
         public int? CurrentPage { get; set; }
 
@@ -181,7 +184,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// The status of the anti-ransomware policy. Valid Value: `Enabled`, `Disabled`, `Closed`.
+        /// The status of the anti-ransomware policy. Valid Value: `Enabled`, `Disabled`, `Closed`. Valid values: `Enabled`, `Disabled`, `Closed`.
         /// </summary>
         [Input("status")]
         public string? Status { get; set; }
@@ -194,6 +197,9 @@ namespace Pulumi.AliCloud.ThreatDetection
 
     public sealed class GetBackupPoliciesInvokeArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// The page number. Must be greater than 0.
+        /// </summary>
         [Input("currentPage")]
         public Input<int>? CurrentPage { get; set; }
 
@@ -237,7 +243,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         public Input<int>? PageSize { get; set; }
 
         /// <summary>
-        /// The status of the anti-ransomware policy. Valid Value: `Enabled`, `Disabled`, `Closed`.
+        /// The status of the anti-ransomware policy. Valid Value: `Enabled`, `Disabled`, `Closed`. Valid values: `Enabled`, `Disabled`, `Closed`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -262,17 +268,17 @@ namespace Pulumi.AliCloud.ThreatDetection
         public readonly string? Name;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Threat Detection Backup Policy names.
+        /// (List) A list of Threat Detection Backup Policy names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         public readonly int? PageSize;
         /// <summary>
-        /// A list of Threat Detection Backup policies. Each element contains the following attributes:
+        /// A list of Threat Detection Backup policies.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetBackupPoliciesPolicyResult> Policies;
         /// <summary>
-        /// The status of the anti-ransomware policy.
+        /// (String) The status of the anti-ransomware policy.
         /// </summary>
         public readonly string? Status;
 

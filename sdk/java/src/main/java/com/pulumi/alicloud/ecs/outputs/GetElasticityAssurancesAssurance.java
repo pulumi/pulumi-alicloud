@@ -21,42 +21,42 @@ public final class GetElasticityAssurancesAssurance {
      */
     private List<GetElasticityAssurancesAssuranceAllocatedResource> allocatedResources;
     /**
-     * @return Description of flexible guarantee service.
+     * @return (String) Description of flexible guarantee service.
      * 
      */
     private String description;
     /**
-     * @return The first ID of the resource
+     * @return (String) The first ID of the resource
      * 
      */
     private String elasticityAssuranceId;
     /**
-     * @return Flexible guarantee service failure time.
+     * @return (String) Flexible guarantee service failure time.
      * 
      */
     private String endTime;
     /**
-     * @return ID of flexible guarantee service.
+     * @return (String) ID of flexible guarantee service.
      * 
      */
     private String id;
     /**
-     * @return The billing method of the instance. Possible value: PostPaid. Currently, only pay-as-you-go is supported.
+     * @return (String) The billing method of the instance. Possible value: PostPaid. Currently, only pay-as-you-go is supported.
      * 
      */
     private String instanceChargeType;
     /**
-     * @return The ID of the elasticity assurance.
+     * @return (String) The ID of the elasticity assurance.
      * 
      */
     private String privatePoolOptionsId;
     /**
-     * @return The matching mode of flexible guarantee service. Possible values:-Open: flexible guarantee service for Open mode.-Target: specifies the flexible guarantee service of the mode.
+     * @return (String) The matching mode of flexible guarantee service. Possible values:-Open: flexible guarantee service for Open mode.-Target: specifies the flexible guarantee service of the mode.
      * 
      */
     private String privatePoolOptionsMatchCriteria;
     /**
-     * @return The name of the elasticity assurance.
+     * @return (String) The name of the elasticity assurance.
      * 
      */
     private String privatePoolOptionsName;
@@ -66,12 +66,12 @@ public final class GetElasticityAssurancesAssurance {
      */
     private String resourceGroupId;
     /**
-     * @return Flexible guarantee service effective time.
+     * @return (String) Flexible guarantee service effective time.
      * 
      */
     private String startTime;
     /**
-     * @return Flexible guarantee effective way. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
+     * @return (String) Flexible guarantee effective way. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
      * 
      */
     private String startTimeType;
@@ -86,12 +86,12 @@ public final class GetElasticityAssurancesAssurance {
      */
     private @Nullable Map<String,String> tags;
     /**
-     * @return The total number of flexible guarantee services.
+     * @return (String) The total number of flexible guarantee services.
      * 
      */
     private String totalAssuranceTimes;
     /**
-     * @return This parameter is not yet available.
+     * @return (Int) This parameter is not yet available.
      * 
      */
     private Integer usedAssuranceTimes;
@@ -105,56 +105,56 @@ public final class GetElasticityAssurancesAssurance {
         return this.allocatedResources;
     }
     /**
-     * @return Description of flexible guarantee service.
+     * @return (String) Description of flexible guarantee service.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The first ID of the resource
+     * @return (String) The first ID of the resource
      * 
      */
     public String elasticityAssuranceId() {
         return this.elasticityAssuranceId;
     }
     /**
-     * @return Flexible guarantee service failure time.
+     * @return (String) Flexible guarantee service failure time.
      * 
      */
     public String endTime() {
         return this.endTime;
     }
     /**
-     * @return ID of flexible guarantee service.
+     * @return (String) ID of flexible guarantee service.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The billing method of the instance. Possible value: PostPaid. Currently, only pay-as-you-go is supported.
+     * @return (String) The billing method of the instance. Possible value: PostPaid. Currently, only pay-as-you-go is supported.
      * 
      */
     public String instanceChargeType() {
         return this.instanceChargeType;
     }
     /**
-     * @return The ID of the elasticity assurance.
+     * @return (String) The ID of the elasticity assurance.
      * 
      */
     public String privatePoolOptionsId() {
         return this.privatePoolOptionsId;
     }
     /**
-     * @return The matching mode of flexible guarantee service. Possible values:-Open: flexible guarantee service for Open mode.-Target: specifies the flexible guarantee service of the mode.
+     * @return (String) The matching mode of flexible guarantee service. Possible values:-Open: flexible guarantee service for Open mode.-Target: specifies the flexible guarantee service of the mode.
      * 
      */
     public String privatePoolOptionsMatchCriteria() {
         return this.privatePoolOptionsMatchCriteria;
     }
     /**
-     * @return The name of the elasticity assurance.
+     * @return (String) The name of the elasticity assurance.
      * 
      */
     public String privatePoolOptionsName() {
@@ -168,14 +168,14 @@ public final class GetElasticityAssurancesAssurance {
         return this.resourceGroupId;
     }
     /**
-     * @return Flexible guarantee service effective time.
+     * @return (String) Flexible guarantee service effective time.
      * 
      */
     public String startTime() {
         return this.startTime;
     }
     /**
-     * @return Flexible guarantee effective way. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
+     * @return (String) Flexible guarantee effective way. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
      * 
      */
     public String startTimeType() {
@@ -196,14 +196,14 @@ public final class GetElasticityAssurancesAssurance {
         return this.tags == null ? Map.of() : this.tags;
     }
     /**
-     * @return The total number of flexible guarantee services.
+     * @return (String) The total number of flexible guarantee services.
      * 
      */
     public String totalAssuranceTimes() {
         return this.totalAssuranceTimes;
     }
     /**
-     * @return This parameter is not yet available.
+     * @return (Int) This parameter is not yet available.
      * 
      */
     public Integer usedAssuranceTimes() {

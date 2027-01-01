@@ -122,18 +122,14 @@ public class AppGroup extends com.pulumi.resources.CustomResource {
         return this.appName;
     }
     /**
-     * Application type.
-     * - 1, general application.
-     * - 2, k8s application.
+     * Application type. Supported values:
      * 
      */
     @Export(name="appType", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> appType;
 
     /**
-     * @return Application type.
-     * - 1, general application.
-     * - 2, k8s application.
+     * @return Application type. Supported values:
      * 
      */
     public Output<Optional<Integer>> appType() {
@@ -242,28 +238,36 @@ public class AppGroup extends com.pulumi.resources.CustomResource {
         return this.maxJobs;
     }
     /**
-     * Alarm configuration JSON field. Supported keys include `sendChannel` (alarm channels, e.g. `&#34;sms,ding&#34;`), `alarmType` (alarm type, e.g. `&#34;Contacts&#34;` or `&#34;CustomContacts&#34;`), and `webhookIsAtAll` (whether webhook {@literal @}all). **Note:** When `monitorContactsJson` is specified, `alarmType` must be explicitly included in `monitorConfigJson` (typically `&#34;CustomContacts&#34;` for custom contacts or `&#34;Contacts&#34;` for contact groups); otherwise the API will automatically append `alarmType` which causes configuration drift on subsequent plans.
+     * Alarm configuration JSON field. Supported keys include `sendChannel` (alarm channels, e.g. `&#34;sms,ding&#34;`), `alarmType` (alarm type, e.g. `&#34;Contacts&#34;` or `&#34;CustomContacts&#34;`), and `webhookIsAtAll` (whether webhook {@literal @}all).
+     * 
+     * &gt; **NOTE:** When `monitorContactsJson` is specified, `alarmType` must be explicitly included in `monitorConfigJson` (typically `&#34;CustomContacts&#34;` for custom contacts or `&#34;Contacts&#34;` for contact groups); otherwise the API will automatically append `alarmType` which causes configuration drift on subsequent plans.
      * 
      */
     @Export(name="monitorConfigJson", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> monitorConfigJson;
 
     /**
-     * @return Alarm configuration JSON field. Supported keys include `sendChannel` (alarm channels, e.g. `&#34;sms,ding&#34;`), `alarmType` (alarm type, e.g. `&#34;Contacts&#34;` or `&#34;CustomContacts&#34;`), and `webhookIsAtAll` (whether webhook {@literal @}all). **Note:** When `monitorContactsJson` is specified, `alarmType` must be explicitly included in `monitorConfigJson` (typically `&#34;CustomContacts&#34;` for custom contacts or `&#34;Contacts&#34;` for contact groups); otherwise the API will automatically append `alarmType` which causes configuration drift on subsequent plans.
+     * @return Alarm configuration JSON field. Supported keys include `sendChannel` (alarm channels, e.g. `&#34;sms,ding&#34;`), `alarmType` (alarm type, e.g. `&#34;Contacts&#34;` or `&#34;CustomContacts&#34;`), and `webhookIsAtAll` (whether webhook {@literal @}all).
+     * 
+     * &gt; **NOTE:** When `monitorContactsJson` is specified, `alarmType` must be explicitly included in `monitorConfigJson` (typically `&#34;CustomContacts&#34;` for custom contacts or `&#34;Contacts&#34;` for contact groups); otherwise the API will automatically append `alarmType` which causes configuration drift on subsequent plans.
      * 
      */
     public Output<Optional<String>> monitorConfigJson() {
         return Codegen.optional(this.monitorConfigJson);
     }
     /**
-     * Alarm contact JSON format. **Note:** This field only takes effect when `monitorConfigJson` contains an `alarmType` value (e.g. `&#34;CustomContacts&#34;` or `&#34;Contacts&#34;`). The format depends on `alarmType`: for `&#34;CustomContacts&#34;`, use `[{&#34;userName&#34;:&#34;name&#34;,&#34;userPhone&#34;:&#34;phone&#34;,&#34;ding&#34;:&#34;webhookUrl&#34;}]`; for `&#34;Contacts&#34;`, use `[{&#34;name&#34;:&#34;contactGroupName&#34;}]`.
+     * Alarm contact JSON format.
+     * 
+     * &gt; **NOTE:** This field only takes effect when `monitorConfigJson` contains an `alarmType` value (e.g. `&#34;CustomContacts&#34;` or `&#34;Contacts&#34;`). The format depends on `alarmType`: for `&#34;CustomContacts&#34;`, use `[{&#34;userName&#34;:&#34;name&#34;,&#34;userPhone&#34;:&#34;phone&#34;,&#34;ding&#34;:&#34;webhookUrl&#34;}]`; for `&#34;Contacts&#34;`, use `[{&#34;name&#34;:&#34;contactGroupName&#34;}]`.
      * 
      */
     @Export(name="monitorContactsJson", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> monitorContactsJson;
 
     /**
-     * @return Alarm contact JSON format. **Note:** This field only takes effect when `monitorConfigJson` contains an `alarmType` value (e.g. `&#34;CustomContacts&#34;` or `&#34;Contacts&#34;`). The format depends on `alarmType`: for `&#34;CustomContacts&#34;`, use `[{&#34;userName&#34;:&#34;name&#34;,&#34;userPhone&#34;:&#34;phone&#34;,&#34;ding&#34;:&#34;webhookUrl&#34;}]`; for `&#34;Contacts&#34;`, use `[{&#34;name&#34;:&#34;contactGroupName&#34;}]`.
+     * @return Alarm contact JSON format.
+     * 
+     * &gt; **NOTE:** This field only takes effect when `monitorConfigJson` contains an `alarmType` value (e.g. `&#34;CustomContacts&#34;` or `&#34;Contacts&#34;`). The format depends on `alarmType`: for `&#34;CustomContacts&#34;`, use `[{&#34;userName&#34;:&#34;name&#34;,&#34;userPhone&#34;:&#34;phone&#34;,&#34;ding&#34;:&#34;webhookUrl&#34;}]`; for `&#34;Contacts&#34;`, use `[{&#34;name&#34;:&#34;contactGroupName&#34;}]`.
      * 
      */
     public Output<Optional<String>> monitorContactsJson() {

@@ -109,19 +109,19 @@ type GetRouterGrantAssociationsArgs struct {
 
 // A collection of values returned by getRouterGrantAssociations.
 type GetRouterGrantAssociationsResult struct {
-	// A list of Grant Associations. Each element contains the following attributes:
+	// A list of Grant Associations.
 	Associations []GetRouterGrantAssociationsAssociation `pulumi:"associations"`
 	CallerType   *string                                 `pulumi:"callerType"`
-	// The ID of the Express Connect Router instance.
+	// (String) The ID of the Express Connect Router instance.
 	EcrId string `pulumi:"ecrId"`
 	// The provider-assigned unique ID for this managed resource.
 	Id  string   `pulumi:"id"`
 	Ids []string `pulumi:"ids"`
-	// The ID of the authorized instance.
+	// (String) The ID of the authorized instance.
 	InstanceId *string `pulumi:"instanceId"`
-	// The ID of the region to which the authorized instance belongs.
+	// (String) The ID of the region to which the authorized instance belongs.
 	InstanceRegionId *string `pulumi:"instanceRegionId"`
-	// The type of the network instance.
+	// (String) The type of the network instance.
 	InstanceType *string `pulumi:"instanceType"`
 	OutputFile   *string `pulumi:"outputFile"`
 }
@@ -170,7 +170,7 @@ func (o GetRouterGrantAssociationsResultOutput) ToGetRouterGrantAssociationsResu
 	return o
 }
 
-// A list of Grant Associations. Each element contains the following attributes:
+// A list of Grant Associations.
 func (o GetRouterGrantAssociationsResultOutput) Associations() GetRouterGrantAssociationsAssociationArrayOutput {
 	return o.ApplyT(func(v GetRouterGrantAssociationsResult) []GetRouterGrantAssociationsAssociation {
 		return v.Associations
@@ -181,7 +181,7 @@ func (o GetRouterGrantAssociationsResultOutput) CallerType() pulumi.StringPtrOut
 	return o.ApplyT(func(v GetRouterGrantAssociationsResult) *string { return v.CallerType }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the Express Connect Router instance.
+// (String) The ID of the Express Connect Router instance.
 func (o GetRouterGrantAssociationsResultOutput) EcrId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterGrantAssociationsResult) string { return v.EcrId }).(pulumi.StringOutput)
 }
@@ -195,17 +195,17 @@ func (o GetRouterGrantAssociationsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRouterGrantAssociationsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// The ID of the authorized instance.
+// (String) The ID of the authorized instance.
 func (o GetRouterGrantAssociationsResultOutput) InstanceId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRouterGrantAssociationsResult) *string { return v.InstanceId }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the region to which the authorized instance belongs.
+// (String) The ID of the region to which the authorized instance belongs.
 func (o GetRouterGrantAssociationsResultOutput) InstanceRegionId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRouterGrantAssociationsResult) *string { return v.InstanceRegionId }).(pulumi.StringPtrOutput)
 }
 
-// The type of the network instance.
+// (String) The type of the network instance.
 func (o GetRouterGrantAssociationsResultOutput) InstanceType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRouterGrantAssociationsResult) *string { return v.InstanceType }).(pulumi.StringPtrOutput)
 }

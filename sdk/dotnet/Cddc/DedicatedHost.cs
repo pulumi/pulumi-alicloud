@@ -123,7 +123,7 @@ namespace Pulumi.AliCloud.Cddc
         public Output<string> DedicatedHostGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the host.
+        /// (String) The ID of the host.
         /// </summary>
         [Output("dedicatedHostId")]
         public Output<string> DedicatedHostId { get; private set; } = null!;
@@ -147,7 +147,9 @@ namespace Pulumi.AliCloud.Cddc
         public Output<string?> ImageCategory { get; private set; } = null!;
 
         /// <summary>
-        /// Host password. **NOTE:** The creation of a host password is supported only when the database type is `Tair-PMem`.
+        /// Host password.
+        /// 
+        /// &gt; **NOTE:** The creation of a host password is supported only when the database type is `Tair-PMem`.
         /// </summary>
         [Output("osPassword")]
         public Output<string?> OsPassword { get; private set; } = null!;
@@ -165,7 +167,7 @@ namespace Pulumi.AliCloud.Cddc
         public Output<string?> Period { get; private set; } = null!;
 
         /// <summary>
-        /// The state of the host. Valid values: `0:` The host is being created. `1`: The host is running. `2`: The host is faulty. `3`: The host is ready for deactivation. `4`: The host is being maintained. `5`: The host is deactivated. `6`: The host is restarting. `7`: The host is locked.
+        /// (String) The state of the host. Valid values: `0:` The host is being created. `1`: The host is running. `2`: The host is faulty. `3`: The host is ready for deactivation. `4`: The host is being maintained. `5`: The host is deactivated. `6`: The host is restarting. `7`: The host is locked.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -287,7 +289,9 @@ namespace Pulumi.AliCloud.Cddc
         private Input<string>? _osPassword;
 
         /// <summary>
-        /// Host password. **NOTE:** The creation of a host password is supported only when the database type is `Tair-PMem`.
+        /// Host password.
+        /// 
+        /// &gt; **NOTE:** The creation of a host password is supported only when the database type is `Tair-PMem`.
         /// </summary>
         public Input<string>? OsPassword
         {
@@ -371,7 +375,7 @@ namespace Pulumi.AliCloud.Cddc
         public Input<string>? DedicatedHostGroupId { get; set; }
 
         /// <summary>
-        /// The ID of the host.
+        /// (String) The ID of the host.
         /// </summary>
         [Input("dedicatedHostId")]
         public Input<string>? DedicatedHostId { get; set; }
@@ -398,7 +402,9 @@ namespace Pulumi.AliCloud.Cddc
         private Input<string>? _osPassword;
 
         /// <summary>
-        /// Host password. **NOTE:** The creation of a host password is supported only when the database type is `Tair-PMem`.
+        /// Host password.
+        /// 
+        /// &gt; **NOTE:** The creation of a host password is supported only when the database type is `Tair-PMem`.
         /// </summary>
         public Input<string>? OsPassword
         {
@@ -423,7 +429,7 @@ namespace Pulumi.AliCloud.Cddc
         public Input<string>? Period { get; set; }
 
         /// <summary>
-        /// The state of the host. Valid values: `0:` The host is being created. `1`: The host is running. `2`: The host is faulty. `3`: The host is ready for deactivation. `4`: The host is being maintained. `5`: The host is deactivated. `6`: The host is restarting. `7`: The host is locked.
+        /// (String) The state of the host. Valid values: `0:` The host is being created. `1`: The host is running. `2`: The host is faulty. `3`: The host is ready for deactivation. `4`: The host is being maintained. `5`: The host is deactivated. `6`: The host is restarting. `7`: The host is locked.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

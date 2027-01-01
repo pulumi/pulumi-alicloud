@@ -18,11 +18,11 @@ namespace Pulumi.AliCloud.Apig.Outputs
         /// </summary>
         public readonly string GatewayId;
         /// <summary>
-        /// The gateway name.
+        /// (String) The gateway name.
         /// </summary>
         public readonly string GatewayName;
         /// <summary>
-        /// The ID of the resource supplied above.
+        /// (String) The ID of the resource supplied above.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -34,7 +34,7 @@ namespace Pulumi.AliCloud.Apig.Outputs
         /// </summary>
         public readonly string PluginClassName;
         /// <summary>
-        /// The plugin ID.
+        /// (String) The plugin ID.
         /// </summary>
         public readonly string PluginId;
 

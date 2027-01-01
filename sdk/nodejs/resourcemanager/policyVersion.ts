@@ -24,26 +24,26 @@ import * as utilities from "../utilities";
  * const name = config.get("name") || "tfexample";
  * const example = new alicloud.resourcemanager.Policy("example", {
  *     policyName: name,
- *     policyDocument: `\\t\\t{
- * \\t\\t\\t\\"Statement\\": [{
- * \\t\\t\\t\\t\\"Action\\": [\\"oss:*\\"],
- * \\t\\t\\t\\t\\"Effect\\": \\"Allow\\",
- * \\t\\t\\t\\t\\"Resource\\": [\\"acs:oss:*:*:*\\"]
- * \\t\\t\\t}],
- * \\t\\t\\t\\"Version\\": \\"1\\"
- * \\t\\t}
+ *     policyDocument: `  {
+ *    \\"Statement\\": [{
+ *     \\"Action\\": [\\"oss:*\\"],
+ *     \\"Effect\\": \\"Allow\\",
+ *     \\"Resource\\": [\\"acs:oss:*:*:*\\"]
+ *    }],
+ *    \\"Version\\": \\"1\\"
+ *   }
  * `,
  * });
  * const examplePolicyVersion = new alicloud.resourcemanager.PolicyVersion("example", {
  *     policyName: example.policyName,
- *     policyDocument: `\\t\\t{
- * \\t\\t\\t\\"Statement\\": [{
- * \\t\\t\\t\\t\\"Action\\": [\\"oss:*\\"],
- * \\t\\t\\t\\t\\"Effect\\": \\"Allow\\",
- * \\t\\t\\t\\t\\"Resource\\": [\\"acs:oss:*:*:myphotos\\"]
- * \\t\\t\\t}],
- * \\t\\t\\t\\"Version\\": \\"1\\"
- * \\t\\t}
+ *     policyDocument: `  {
+ *    \\"Statement\\": [{
+ *     \\"Action\\": [\\"oss:*\\"],
+ *     \\"Effect\\": \\"Allow\\",
+ *     \\"Resource\\": [\\"acs:oss:*:*:myphotos\\"]
+ *    }],
+ *    \\"Version\\": \\"1\\"
+ *   }
  * `,
  * });
  * ```

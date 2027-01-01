@@ -87,7 +87,7 @@ export class ApplicationEndpoint extends pulumi.CustomResource {
      */
     declare public readonly endpointId: pulumi.Output<string>;
     /**
-     * The network type of the endpoint. Valid value: `Public`.
+     * The network type of the endpoint. Valid value: `Public`. Valid values: `Public`.
      */
     declare public readonly netType: pulumi.Output<string>;
 
@@ -140,7 +140,7 @@ export interface ApplicationEndpointState {
      */
     endpointId?: pulumi.Input<string | undefined>;
     /**
-     * The network type of the endpoint. Valid value: `Public`.
+     * The network type of the endpoint. Valid value: `Public`. Valid values: `Public`.
      */
     netType?: pulumi.Input<string | undefined>;
 }
@@ -158,7 +158,7 @@ export interface ApplicationEndpointArgs {
      */
     endpointId: pulumi.Input<string>;
     /**
-     * The network type of the endpoint. Valid value: `Public`.
+     * The network type of the endpoint. Valid value: `Public`. Valid values: `Public`.
      */
     netType: pulumi.Input<string>;
 }

@@ -11,50 +11,50 @@ import java.util.Objects;
 @CustomType
 public final class GetAccessStrategiesStrategyLine {
     /**
-     * @return The code of the source region group.
+     * @return (String) The code of the source region group.
      * 
      */
     private String groupCode;
     /**
-     * @return The name of the source region group.
+     * @return (String) The name of the source region group.
      * 
      */
     private String groupName;
     /**
-     * @return The line code of the source region.
+     * @return (String) The line code of the source region.
      * 
      */
     private String lineCode;
     /**
-     * @return The line name of the source region.
+     * @return (String) The line name of the source region.
      * 
      */
     private String lineName;
 
     private GetAccessStrategiesStrategyLine() {}
     /**
-     * @return The code of the source region group.
+     * @return (String) The code of the source region group.
      * 
      */
     public String groupCode() {
         return this.groupCode;
     }
     /**
-     * @return The name of the source region group.
+     * @return (String) The name of the source region group.
      * 
      */
     public String groupName() {
         return this.groupName;
     }
     /**
-     * @return The line code of the source region.
+     * @return (String) The line code of the source region.
      * 
      */
     public String lineCode() {
         return this.lineCode;
     }
     /**
-     * @return The line name of the source region.
+     * @return (String) The line name of the source region.
      * 
      */
     public String lineName() {

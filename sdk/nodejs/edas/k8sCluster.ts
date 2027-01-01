@@ -123,7 +123,7 @@ export class K8sCluster extends pulumi.CustomResource {
     }
 
     /**
-     * The import status of cluster:
+     * (Int) The import status of cluster:
      * `1`: success.
      * `2`: failed.
      * `3`: importing.
@@ -131,11 +131,11 @@ export class K8sCluster extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly clusterImportStatus: pulumi.Output<number>;
     /**
-     * The name of the cluster that you want to create.
+     * (String) The name of the cluster that you want to create.
      */
     declare public /*out*/ readonly clusterName: pulumi.Output<string>;
     /**
-     * The type of the cluster that you want to create. Valid values only: 5: K8s cluster.
+     * (Int) The type of the cluster that you want to create. Valid values only: 5: K8s cluster.
      */
     declare public /*out*/ readonly clusterType: pulumi.Output<number>;
     /**
@@ -147,11 +147,11 @@ export class K8sCluster extends pulumi.CustomResource {
      */
     declare public readonly namespaceId: pulumi.Output<string | undefined>;
     /**
-     * The network type of the cluster that you want to create. Valid values: 1: classic network. 2: VPC.
+     * (Int) The network type of the cluster that you want to create. Valid values: `1`: classic network. 2: VPC.
      */
     declare public /*out*/ readonly networkMode: pulumi.Output<number>;
     /**
-     * The ID of the Virtual Private Cloud (VPC) for the cluster.
+     * (String) The ID of the Virtual Private Cloud (VPC) for the cluster.
      */
     declare public /*out*/ readonly vpcId: pulumi.Output<string>;
 
@@ -198,7 +198,7 @@ export class K8sCluster extends pulumi.CustomResource {
  */
 export interface K8sClusterState {
     /**
-     * The import status of cluster:
+     * (Int) The import status of cluster:
      * `1`: success.
      * `2`: failed.
      * `3`: importing.
@@ -206,11 +206,11 @@ export interface K8sClusterState {
      */
     clusterImportStatus?: pulumi.Input<number | undefined>;
     /**
-     * The name of the cluster that you want to create.
+     * (String) The name of the cluster that you want to create.
      */
     clusterName?: pulumi.Input<string | undefined>;
     /**
-     * The type of the cluster that you want to create. Valid values only: 5: K8s cluster.
+     * (Int) The type of the cluster that you want to create. Valid values only: 5: K8s cluster.
      */
     clusterType?: pulumi.Input<number | undefined>;
     /**
@@ -222,11 +222,11 @@ export interface K8sClusterState {
      */
     namespaceId?: pulumi.Input<string | undefined>;
     /**
-     * The network type of the cluster that you want to create. Valid values: 1: classic network. 2: VPC.
+     * (Int) The network type of the cluster that you want to create. Valid values: `1`: classic network. 2: VPC.
      */
     networkMode?: pulumi.Input<number | undefined>;
     /**
-     * The ID of the Virtual Private Cloud (VPC) for the cluster.
+     * (String) The ID of the Virtual Private Cloud (VPC) for the cluster.
      */
     vpcId?: pulumi.Input<string | undefined>;
 }

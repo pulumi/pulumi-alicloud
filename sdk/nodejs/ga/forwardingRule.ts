@@ -175,7 +175,7 @@ export class ForwardingRule extends pulumi.CustomResource {
      */
     declare public readonly acceleratorId: pulumi.Output<string>;
     /**
-     * The ID of the Forwarding Rule.
+     * (String) The ID of the Forwarding Rule.
      */
     declare public /*out*/ readonly forwardingRuleId: pulumi.Output<string>;
     /**
@@ -183,7 +183,7 @@ export class ForwardingRule extends pulumi.CustomResource {
      */
     declare public readonly forwardingRuleName: pulumi.Output<string | undefined>;
     /**
-     * The status of the Forwarding Rule.
+     * (String) The status of the Forwarding Rule.
      */
     declare public /*out*/ readonly forwardingRuleStatus: pulumi.Output<string>;
     /**
@@ -191,7 +191,7 @@ export class ForwardingRule extends pulumi.CustomResource {
      */
     declare public readonly listenerId: pulumi.Output<string>;
     /**
-     * Forwarding policy priority.
+     * Forwarding policy priority. Valid values: `1` to `10000`. A smaller value indicates a higher priority.
      */
     declare public readonly priority: pulumi.Output<number>;
     /**
@@ -261,7 +261,7 @@ export interface ForwardingRuleState {
      */
     acceleratorId?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the Forwarding Rule.
+     * (String) The ID of the Forwarding Rule.
      */
     forwardingRuleId?: pulumi.Input<string | undefined>;
     /**
@@ -269,7 +269,7 @@ export interface ForwardingRuleState {
      */
     forwardingRuleName?: pulumi.Input<string | undefined>;
     /**
-     * The status of the Forwarding Rule.
+     * (String) The status of the Forwarding Rule.
      */
     forwardingRuleStatus?: pulumi.Input<string | undefined>;
     /**
@@ -277,7 +277,7 @@ export interface ForwardingRuleState {
      */
     listenerId?: pulumi.Input<string | undefined>;
     /**
-     * Forwarding policy priority.
+     * Forwarding policy priority. Valid values: `1` to `10000`. A smaller value indicates a higher priority.
      */
     priority?: pulumi.Input<number | undefined>;
     /**
@@ -307,7 +307,7 @@ export interface ForwardingRuleArgs {
      */
     listenerId: pulumi.Input<string>;
     /**
-     * Forwarding policy priority.
+     * Forwarding policy priority. Valid values: `1` to `10000`. A smaller value indicates a higher priority.
      */
     priority?: pulumi.Input<number | undefined>;
     /**

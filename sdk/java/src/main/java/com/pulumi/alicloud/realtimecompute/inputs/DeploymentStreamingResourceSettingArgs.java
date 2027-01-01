@@ -48,14 +48,14 @@ public final class DeploymentStreamingResourceSettingArgs extends com.pulumi.res
     }
 
     /**
-     * Resource mode used in streaming mode, valid values: BASIC or EXPERT
+     * Resource mode used in streaming mode, valid values: `BASIC` or `EXPERT`
      * 
      */
     @Import(name="resourceSettingMode")
     private @Nullable Output<String> resourceSettingMode;
 
     /**
-     * @return Resource mode used in streaming mode, valid values: BASIC or EXPERT
+     * @return Resource mode used in streaming mode, valid values: `BASIC` or `EXPERT`
      * 
      */
     public Optional<Output<String>> resourceSettingMode() {
@@ -131,7 +131,7 @@ public final class DeploymentStreamingResourceSettingArgs extends com.pulumi.res
         }
 
         /**
-         * @param resourceSettingMode Resource mode used in streaming mode, valid values: BASIC or EXPERT
+         * @param resourceSettingMode Resource mode used in streaming mode, valid values: `BASIC` or `EXPERT`
          * 
          * @return builder
          * 
@@ -142,7 +142,7 @@ public final class DeploymentStreamingResourceSettingArgs extends com.pulumi.res
         }
 
         /**
-         * @param resourceSettingMode Resource mode used in streaming mode, valid values: BASIC or EXPERT
+         * @param resourceSettingMode Resource mode used in streaming mode, valid values: `BASIC` or `EXPERT`
          * 
          * @return builder
          * 

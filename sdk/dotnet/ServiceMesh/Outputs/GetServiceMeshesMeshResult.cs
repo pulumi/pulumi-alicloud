@@ -14,59 +14,59 @@ namespace Pulumi.AliCloud.ServiceMesh.Outputs
     public sealed class GetServiceMeshesMeshResult
     {
         /// <summary>
-        /// The Cluster List.
+        /// (List) The Cluster List.
         /// </summary>
         public readonly ImmutableArray<string> Clusters;
         /// <summary>
-        /// The created time of the Service Mesh instance.
+        /// (String) The created time of the Service Mesh instance.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// Grid instance version type. **Note:** `Edition` takes effect only if `EnableDetails` is set to `True`.
+        /// (String) Grid instance version type.
         /// </summary>
         public readonly string Edition;
         /// <summary>
-        /// The endpoint details. **Note:** `Endpoints` takes effect only if `EnableDetails` is set to `True`.
+        /// The endpoint details.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetServiceMeshesMeshEndpointResult> Endpoints;
         /// <summary>
-        /// The returned error message.
+        /// (String) The returned error message.
         /// </summary>
         public readonly string ErrorMessage;
         /// <summary>
-        /// The ID of the Service Mesh instance.
+        /// (String) The ID of the Service Mesh instance.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// (Available since v1.170.0) The Istio Operator Version. **Note:** `IstioOperatorVersion` takes effect only if `EnableDetails` is set to `True`.
+        /// (String, Available since v1.170.0) The Istio Operator Version.
         /// </summary>
         public readonly string IstioOperatorVersion;
         /// <summary>
-        /// The content of Kube config. **Note:** `KubeConfig` takes effect only if `EnableDetails` is set to `True`.
+        /// (String) The content of Kube config.
         /// </summary>
         public readonly string KubeConfig;
         /// <summary>
-        /// The configuration of the Load Balancer. **Note:** `LoadBalancer` takes effect only if `EnableDetails` is set to `True`.
+        /// The configuration of the Load Balancer.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetServiceMeshesMeshLoadBalancerResult> LoadBalancers;
         /// <summary>
-        /// The configuration of the Service grid. **Note:** `MeshConfig` takes effect only if `EnableDetails` is set to `True`.
+        /// The configuration of the Service grid.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetServiceMeshesMeshMeshConfigResult> MeshConfigs;
         /// <summary>
-        /// The configuration of the Service grid network. **Note:** `Network` takes effect only if `EnableDetails` is set to `True`.
+        /// The configuration of the Service grid network.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetServiceMeshesMeshNetworkResult> Networks;
         /// <summary>
-        /// The ID of the Service Mesh instance.
+        /// (String) The ID of the Service Mesh instance.
         /// </summary>
         public readonly string ServiceMeshId;
         /// <summary>
-        /// The name of the Service Mesh instance.
+        /// (String) The name of the Service Mesh instance.
         /// </summary>
         public readonly string ServiceMeshName;
         /// <summary>
-        /// (Available since v1.170.0) The SideCar Version. **Note:** `SidecarVersion` takes effect only if `EnableDetails` is set to `True`.
+        /// (String, Available since v1.170.0) The SideCar Version.
         /// </summary>
         public readonly string SidecarVersion;
         /// <summary>
@@ -74,7 +74,7 @@ namespace Pulumi.AliCloud.ServiceMesh.Outputs
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The version of the Service Mesh instance.
+        /// (String) The version of the Service Mesh instance.
         /// </summary>
         public readonly string Version;
 

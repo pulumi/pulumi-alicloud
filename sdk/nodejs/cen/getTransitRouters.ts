@@ -7,21 +7,9 @@ import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
 /**
- * This data source provides CEN Transit Routers available to the user.[What is Cen Transit Routers](https://help.aliyun.com/document_detail/261219.html)
+ * This data source provides CEN Transit Routers available to the user.[What is Cen Transit Routers](https://www.alibabacloud.com/help/doc-detail/261219.html)
  *
- * > **NOTE:** Available in 1.126.0+
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as alicloud from "@pulumi/alicloud";
- *
- * const _default = alicloud.cen.getTransitRouters({
- *     cenId: "cen-id1",
- * });
- * export const firstTransitRoutersType = _default.then(_default => _default.transitRouters?.[0]?.type);
- * ```
+ * > **NOTE:** Available since v1.126.0+
  */
 export function getTransitRouters(args: GetTransitRoutersArgs, opts?: pulumi.InvokeOptions): Promise<GetTransitRoutersResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -45,7 +33,7 @@ export interface GetTransitRoutersArgs {
      */
     cenId: string;
     /**
-     * A list of resource id. The element value is same as <cen_id>:<transit_router_id>`.
+     * A list of resource id. The element value is same as `<cen_id>:<transit_router_id>`.
      */
     ids?: string[];
     /**
@@ -75,7 +63,7 @@ export interface GetTransitRoutersArgs {
  */
 export interface GetTransitRoutersResult {
     /**
-     * The ID of the CEN instance.
+     * (String) The ID of the CEN instance.
      */
     readonly cenId: string;
     /**
@@ -85,40 +73,28 @@ export interface GetTransitRoutersResult {
     readonly ids?: string[];
     readonly nameRegex?: string;
     /**
-     * A list of  CEN Transit Routers names.
+     * (List) A list of  CEN Transit Routers names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The status of the transit router attachment.
+     * (String) The status of the transit router attachment.
      */
     readonly status?: string;
     /**
-     * The ID of the transit router.
+     * (String) The ID of the transit router.
      */
     readonly transitRouterId?: string;
     readonly transitRouterIds?: string[];
     /**
-     * A list of CEN Transit Routers. Each element contains the following attributes:
+     * A list of CEN Transit Routers.
      */
     readonly transitRouters: outputs.cen.GetTransitRoutersTransitRouter[];
 }
 /**
- * This data source provides CEN Transit Routers available to the user.[What is Cen Transit Routers](https://help.aliyun.com/document_detail/261219.html)
+ * This data source provides CEN Transit Routers available to the user.[What is Cen Transit Routers](https://www.alibabacloud.com/help/doc-detail/261219.html)
  *
- * > **NOTE:** Available in 1.126.0+
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as alicloud from "@pulumi/alicloud";
- *
- * const _default = alicloud.cen.getTransitRouters({
- *     cenId: "cen-id1",
- * });
- * export const firstTransitRoutersType = _default.then(_default => _default.transitRouters?.[0]?.type);
- * ```
+ * > **NOTE:** Available since v1.126.0+
  */
 export function getTransitRoutersOutput(args: GetTransitRoutersOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetTransitRoutersResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -142,7 +118,7 @@ export interface GetTransitRoutersOutputArgs {
      */
     cenId: pulumi.Input<string>;
     /**
-     * A list of resource id. The element value is same as <cen_id>:<transit_router_id>`.
+     * A list of resource id. The element value is same as `<cen_id>:<transit_router_id>`.
      */
     ids?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**

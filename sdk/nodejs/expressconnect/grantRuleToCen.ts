@@ -107,7 +107,7 @@ export class GrantRuleToCen extends pulumi.CustomResource {
      */
     declare public readonly cenOwnerId: pulumi.Output<string>;
     /**
-     * (Available since v1.263.0) The time when the instance was created.
+     * (String, Available since v1.263.0) The time when the instance was created.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -166,7 +166,7 @@ export interface GrantRuleToCenState {
      */
     cenOwnerId?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.263.0) The time when the instance was created.
+     * (String, Available since v1.263.0) The time when the instance was created.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**

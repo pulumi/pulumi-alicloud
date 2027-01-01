@@ -45,7 +45,7 @@ public final class GroupPolicyAttachmentArgs extends com.pulumi.resources.Resour
     }
 
     /**
-     * Policy type.
+     * Policy type. Valid values: `System`, `Custom`.
      * - Custom: Custom policy.
      * - System: System policy.
      * 
@@ -54,7 +54,7 @@ public final class GroupPolicyAttachmentArgs extends com.pulumi.resources.Resour
     private Output<String> policyType;
 
     /**
-     * @return Policy type.
+     * @return Policy type. Valid values: `System`, `Custom`.
      * - Custom: Custom policy.
      * - System: System policy.
      * 
@@ -132,7 +132,7 @@ public final class GroupPolicyAttachmentArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param policyType Policy type.
+         * @param policyType Policy type. Valid values: `System`, `Custom`.
          * - Custom: Custom policy.
          * - System: System policy.
          * 
@@ -145,7 +145,7 @@ public final class GroupPolicyAttachmentArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param policyType Policy type.
+         * @param policyType Policy type. Valid values: `System`, `Custom`.
          * - Custom: Custom policy.
          * - System: System policy.
          * 

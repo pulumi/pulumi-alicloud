@@ -113,14 +113,14 @@ public final class EipAddressState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The time when the EIP was created.
+     * (String) The time when the EIP was created.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The time when the EIP was created.
+     * @return (String) The time when the EIP was created.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -185,7 +185,7 @@ public final class EipAddressState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * . Field &#39;instance_charge_type&#39; has been deprecated from provider version 1.126.0. New field &#39;payment_type&#39; instead.
+     * . Field `instanceChargeType` has been deprecated from provider version 1.126.0. New field `paymentType` instead. Valid values: `Subscription`, `PayAsYouGo`, `PrePaid`, `PostPaid`.
      * 
      * @deprecated Field &#39;instance_charge_type&#39; has been deprecated since provider version 1.126.0. New field &#39;payment_type&#39; instead.
      * 
@@ -195,7 +195,7 @@ public final class EipAddressState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> instanceChargeType;
 
     /**
-     * @return . Field &#39;instance_charge_type&#39; has been deprecated from provider version 1.126.0. New field &#39;payment_type&#39; instead.
+     * @return . Field `instanceChargeType` has been deprecated from provider version 1.126.0. New field `paymentType` instead. Valid values: `Subscription`, `PayAsYouGo`, `PrePaid`, `PostPaid`.
      * 
      * @deprecated Field &#39;instance_charge_type&#39; has been deprecated since provider version 1.126.0. New field &#39;payment_type&#39; instead.
      * 
@@ -248,7 +248,7 @@ public final class EipAddressState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The line type. Valid values:
+     * The line type. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`, `BGP_FinanceCloud`, `BGP_International`.
      * - `BGP` (default): BGP (Multi-ISP) line The BGP (Multi-ISP) line is supported in all regions.
      * - `BGP_PRO`: BGP (Multi-ISP) Pro line The BGP (Multi-ISP) Pro line is supported in the China (Hong Kong), Singapore, Malaysia (Kuala Lumpur), Philippines (Manila), Indonesia (Jakarta), and Thailand (Bangkok) regions.
      * 
@@ -269,7 +269,7 @@ public final class EipAddressState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> isp;
 
     /**
-     * @return The line type. Valid values:
+     * @return The line type. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`, `BGP_FinanceCloud`, `BGP_International`.
      * - `BGP` (default): BGP (Multi-ISP) line The BGP (Multi-ISP) line is supported in all regions.
      * - `BGP_PRO`: BGP (Multi-ISP) Pro line The BGP (Multi-ISP) Pro line is supported in the China (Hong Kong), Singapore, Malaysia (Kuala Lumpur), Philippines (Manila), Indonesia (Jakarta), and Thailand (Bangkok) regions.
      * 
@@ -342,7 +342,7 @@ public final class EipAddressState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * . Field &#39;name&#39; has been deprecated from provider version 1.126.0. New field &#39;address_name&#39; instead.
+     * . Field `name` has been deprecated from provider version 1.126.0. New field `addressName` instead.
      * 
      * @deprecated Field &#39;name&#39; has been deprecated since provider version 1.126.0. New field &#39;address_name&#39; instead.
      * 
@@ -352,7 +352,7 @@ public final class EipAddressState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> name;
 
     /**
-     * @return . Field &#39;name&#39; has been deprecated from provider version 1.126.0. New field &#39;address_name&#39; instead.
+     * @return . Field `name` has been deprecated from provider version 1.126.0. New field `addressName` instead.
      * 
      * @deprecated Field &#39;name&#39; has been deprecated since provider version 1.126.0. New field &#39;address_name&#39; instead.
      * 
@@ -363,14 +363,14 @@ public final class EipAddressState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The network type. By default, this value is set to `public`, which specifies the public network type.
+     * The network type. By default, this value is set to `public`, which specifies the public network type. Valid values: `public`.
      * 
      */
     @Import(name="netmode")
     private @Nullable Output<String> netmode;
 
     /**
-     * @return The network type. By default, this value is set to `public`, which specifies the public network type.
+     * @return The network type. By default, this value is set to `public`, which specifies the public network type. Valid values: `public`.
      * 
      */
     public Optional<Output<String>> netmode() {
@@ -378,7 +378,7 @@ public final class EipAddressState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The billing method of the EIP. Valid values:
+     * The billing method of the EIP. This parameter conflicts with `instanceChargeType`. Valid values: `Subscription`, `PayAsYouGo`, `PrePaid`, `PostPaid`.
      * - `Subscription`: subscription
      * - `PayAsYouGo` (default): pay-as-you-go
      * 
@@ -389,7 +389,7 @@ public final class EipAddressState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> paymentType;
 
     /**
-     * @return The billing method of the EIP. Valid values:
+     * @return The billing method of the EIP. This parameter conflicts with `instanceChargeType`. Valid values: `Subscription`, `PayAsYouGo`, `PrePaid`, `PostPaid`.
      * - `Subscription`: subscription
      * - `PayAsYouGo` (default): pay-as-you-go
      * 
@@ -492,14 +492,14 @@ public final class EipAddressState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The state of the EIP.
+     * (String) The state of the EIP.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The state of the EIP.
+     * @return (String) The state of the EIP.
      * 
      */
     public Optional<Output<String>> status() {
@@ -714,7 +714,7 @@ public final class EipAddressState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The time when the EIP was created.
+         * @param createTime (String) The time when the EIP was created.
          * 
          * @return builder
          * 
@@ -725,7 +725,7 @@ public final class EipAddressState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The time when the EIP was created.
+         * @param createTime (String) The time when the EIP was created.
          * 
          * @return builder
          * 
@@ -810,7 +810,7 @@ public final class EipAddressState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param instanceChargeType . Field &#39;instance_charge_type&#39; has been deprecated from provider version 1.126.0. New field &#39;payment_type&#39; instead.
+         * @param instanceChargeType . Field `instanceChargeType` has been deprecated from provider version 1.126.0. New field `paymentType` instead. Valid values: `Subscription`, `PayAsYouGo`, `PrePaid`, `PostPaid`.
          * 
          * @return builder
          * 
@@ -824,7 +824,7 @@ public final class EipAddressState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param instanceChargeType . Field &#39;instance_charge_type&#39; has been deprecated from provider version 1.126.0. New field &#39;payment_type&#39; instead.
+         * @param instanceChargeType . Field `instanceChargeType` has been deprecated from provider version 1.126.0. New field `paymentType` instead. Valid values: `Subscription`, `PayAsYouGo`, `PrePaid`, `PostPaid`.
          * 
          * @return builder
          * 
@@ -891,7 +891,7 @@ public final class EipAddressState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param isp The line type. Valid values:
+         * @param isp The line type. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`, `BGP_FinanceCloud`, `BGP_International`.
          * - `BGP` (default): BGP (Multi-ISP) line The BGP (Multi-ISP) line is supported in all regions.
          * - `BGP_PRO`: BGP (Multi-ISP) Pro line The BGP (Multi-ISP) Pro line is supported in the China (Hong Kong), Singapore, Malaysia (Kuala Lumpur), Philippines (Manila), Indonesia (Jakarta), and Thailand (Bangkok) regions.
          * 
@@ -916,7 +916,7 @@ public final class EipAddressState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param isp The line type. Valid values:
+         * @param isp The line type. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`, `BGP_FinanceCloud`, `BGP_International`.
          * - `BGP` (default): BGP (Multi-ISP) line The BGP (Multi-ISP) line is supported in all regions.
          * - `BGP_PRO`: BGP (Multi-ISP) Pro line The BGP (Multi-ISP) Pro line is supported in the China (Hong Kong), Singapore, Malaysia (Kuala Lumpur), Philippines (Manila), Indonesia (Jakarta), and Thailand (Bangkok) regions.
          * 
@@ -1009,7 +1009,7 @@ public final class EipAddressState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name . Field &#39;name&#39; has been deprecated from provider version 1.126.0. New field &#39;address_name&#39; instead.
+         * @param name . Field `name` has been deprecated from provider version 1.126.0. New field `addressName` instead.
          * 
          * @return builder
          * 
@@ -1023,7 +1023,7 @@ public final class EipAddressState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name . Field &#39;name&#39; has been deprecated from provider version 1.126.0. New field &#39;address_name&#39; instead.
+         * @param name . Field `name` has been deprecated from provider version 1.126.0. New field `addressName` instead.
          * 
          * @return builder
          * 
@@ -1036,7 +1036,7 @@ public final class EipAddressState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param netmode The network type. By default, this value is set to `public`, which specifies the public network type.
+         * @param netmode The network type. By default, this value is set to `public`, which specifies the public network type. Valid values: `public`.
          * 
          * @return builder
          * 
@@ -1047,7 +1047,7 @@ public final class EipAddressState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param netmode The network type. By default, this value is set to `public`, which specifies the public network type.
+         * @param netmode The network type. By default, this value is set to `public`, which specifies the public network type. Valid values: `public`.
          * 
          * @return builder
          * 
@@ -1057,7 +1057,7 @@ public final class EipAddressState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param paymentType The billing method of the EIP. Valid values:
+         * @param paymentType The billing method of the EIP. This parameter conflicts with `instanceChargeType`. Valid values: `Subscription`, `PayAsYouGo`, `PrePaid`, `PostPaid`.
          * - `Subscription`: subscription
          * - `PayAsYouGo` (default): pay-as-you-go
          * 
@@ -1072,7 +1072,7 @@ public final class EipAddressState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param paymentType The billing method of the EIP. Valid values:
+         * @param paymentType The billing method of the EIP. This parameter conflicts with `instanceChargeType`. Valid values: `Subscription`, `PayAsYouGo`, `PrePaid`, `PostPaid`.
          * - `Subscription`: subscription
          * - `PayAsYouGo` (default): pay-as-you-go
          * 
@@ -1219,7 +1219,7 @@ public final class EipAddressState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The state of the EIP.
+         * @param status (String) The state of the EIP.
          * 
          * @return builder
          * 
@@ -1230,7 +1230,7 @@ public final class EipAddressState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The state of the EIP.
+         * @param status (String) The state of the EIP.
          * 
          * @return builder
          * 

@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Rds.Outputs
     public sealed class GetCrossRegionsRegionResult
     {
         /// <summary>
-        /// ID of the region.
+        /// (String) ID of the region.
         /// </summary>
         public readonly string Id;
 

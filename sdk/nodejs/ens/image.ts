@@ -94,7 +94,7 @@ export class Image extends pulumi.CustomResource {
     }
 
     /**
-     * The image creation time.
+     * (String) The image creation time.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -110,7 +110,7 @@ export class Image extends pulumi.CustomResource {
      */
     declare public readonly instanceId: pulumi.Output<string | undefined>;
     /**
-     * The state of the image.
+     * (String) The state of the image.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -159,7 +159,7 @@ export class Image extends pulumi.CustomResource {
  */
 export interface ImageState {
     /**
-     * The image creation time.
+     * (String) The image creation time.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -175,7 +175,7 @@ export interface ImageState {
      */
     instanceId?: pulumi.Input<string | undefined>;
     /**
-     * The state of the image.
+     * (String) The state of the image.
      */
     status?: pulumi.Input<string | undefined>;
     /**

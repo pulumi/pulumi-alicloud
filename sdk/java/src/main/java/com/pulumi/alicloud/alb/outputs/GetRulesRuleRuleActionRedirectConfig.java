@@ -11,74 +11,74 @@ import java.util.Objects;
 @CustomType
 public final class GetRulesRuleRuleActionRedirectConfig {
     /**
-     * @return The host name of the destination to which requests are redirected within ALB.
+     * @return (String) The host name of the destination to which requests are redirected within ALB.
      * 
      */
     private String host;
     /**
-     * @return The redirect method.
+     * @return (String) The redirect method.
      * 
      */
     private String httpCode;
     /**
-     * @return The path to which requests are to be redirected within ALB.
+     * @return (String) The path to which requests are to be redirected within ALB.
      * 
      */
     private String path;
     /**
-     * @return The port of the destination to which requests are redirected.
+     * @return (String) The port of the destination to which requests are redirected.
      * 
      */
     private String port;
     /**
-     * @return The protocol of the requests to be redirected.
+     * @return (String) The protocol of the requests to be redirected.
      * 
      */
     private String protocol;
     /**
-     * @return The query string of the request to be redirected within ALB.
+     * @return (String) The query string of the request to be redirected within ALB.
      * 
      */
     private String query;
 
     private GetRulesRuleRuleActionRedirectConfig() {}
     /**
-     * @return The host name of the destination to which requests are redirected within ALB.
+     * @return (String) The host name of the destination to which requests are redirected within ALB.
      * 
      */
     public String host() {
         return this.host;
     }
     /**
-     * @return The redirect method.
+     * @return (String) The redirect method.
      * 
      */
     public String httpCode() {
         return this.httpCode;
     }
     /**
-     * @return The path to which requests are to be redirected within ALB.
+     * @return (String) The path to which requests are to be redirected within ALB.
      * 
      */
     public String path() {
         return this.path;
     }
     /**
-     * @return The port of the destination to which requests are redirected.
+     * @return (String) The port of the destination to which requests are redirected.
      * 
      */
     public String port() {
         return this.port;
     }
     /**
-     * @return The protocol of the requests to be redirected.
+     * @return (String) The protocol of the requests to be redirected.
      * 
      */
     public String protocol() {
         return this.protocol;
     }
     /**
-     * @return The query string of the request to be redirected within ALB.
+     * @return (String) The query string of the request to be redirected within ALB.
      * 
      */
     public String query() {

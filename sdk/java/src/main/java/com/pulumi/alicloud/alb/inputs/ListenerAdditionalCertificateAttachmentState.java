@@ -31,14 +31,14 @@ public final class ListenerAdditionalCertificateAttachmentState extends com.pulu
     }
 
     /**
-     * The type of the certificate.
+     * (String) The type of the certificate.
      * 
      */
     @Import(name="certificateType")
     private @Nullable Output<String> certificateType;
 
     /**
-     * @return The type of the certificate.
+     * @return (String) The type of the certificate.
      * 
      */
     public Optional<Output<String>> certificateType() {
@@ -61,14 +61,14 @@ public final class ListenerAdditionalCertificateAttachmentState extends com.pulu
     }
 
     /**
-     * The status of the certificate.
+     * (String) The status of the certificate.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the certificate.
+     * @return (String) The status of the certificate.
      * 
      */
     public Optional<Output<String>> status() {
@@ -124,7 +124,7 @@ public final class ListenerAdditionalCertificateAttachmentState extends com.pulu
         }
 
         /**
-         * @param certificateType The type of the certificate.
+         * @param certificateType (String) The type of the certificate.
          * 
          * @return builder
          * 
@@ -135,7 +135,7 @@ public final class ListenerAdditionalCertificateAttachmentState extends com.pulu
         }
 
         /**
-         * @param certificateType The type of the certificate.
+         * @param certificateType (String) The type of the certificate.
          * 
          * @return builder
          * 
@@ -166,7 +166,7 @@ public final class ListenerAdditionalCertificateAttachmentState extends com.pulu
         }
 
         /**
-         * @param status The status of the certificate.
+         * @param status (String) The status of the certificate.
          * 
          * @return builder
          * 
@@ -177,7 +177,7 @@ public final class ListenerAdditionalCertificateAttachmentState extends com.pulu
         }
 
         /**
-         * @param status The status of the certificate.
+         * @param status (String) The status of the certificate.
          * 
          * @return builder
          * 

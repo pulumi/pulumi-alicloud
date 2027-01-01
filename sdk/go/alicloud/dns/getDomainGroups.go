@@ -11,7 +11,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// > **NOTE:** This datasource has been deprecated from v1.3.2. Please use the datasource `dns.getGroups` instead.
+// > **DEPRECATED:** This data source has been deprecated from v1.3.2. Please use the data source `dns.getGroups` instead.
 func GetDomainGroups(ctx *pulumi.Context, args *GetDomainGroupsArgs, opts ...pulumi.InvokeOption) (*GetDomainGroupsResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetDomainGroupsResult
@@ -24,18 +24,23 @@ func GetDomainGroups(ctx *pulumi.Context, args *GetDomainGroupsArgs, opts ...pul
 
 // A collection of arguments for invoking getDomainGroups.
 type GetDomainGroupsArgs struct {
-	Ids        []string `pulumi:"ids"`
-	NameRegex  *string  `pulumi:"nameRegex"`
-	OutputFile *string  `pulumi:"outputFile"`
+	// A list of group IDs.
+	Ids []string `pulumi:"ids"`
+	// A regex string to filter results by group name.
+	NameRegex *string `pulumi:"nameRegex"`
+	// File name where to save data source results (after running `pulumi preview`).
+	OutputFile *string `pulumi:"outputFile"`
 }
 
 // A collection of values returned by getDomainGroups.
 type GetDomainGroupsResult struct {
+	// A list of groups.
 	Groups []GetDomainGroupsGroup `pulumi:"groups"`
 	// The provider-assigned unique ID for this managed resource.
-	Id         string   `pulumi:"id"`
-	Ids        []string `pulumi:"ids"`
-	NameRegex  *string  `pulumi:"nameRegex"`
+	Id        string   `pulumi:"id"`
+	Ids       []string `pulumi:"ids"`
+	NameRegex *string  `pulumi:"nameRegex"`
+	// (List) A list of group names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
 }
@@ -47,9 +52,12 @@ func GetDomainGroupsOutput(ctx *pulumi.Context, args GetDomainGroupsOutputArgs, 
 
 // A collection of arguments for invoking getDomainGroups.
 type GetDomainGroupsOutputArgs struct {
-	Ids        pulumi.StringArrayInput `pulumi:"ids"`
-	NameRegex  pulumi.StringPtrInput   `pulumi:"nameRegex"`
-	OutputFile pulumi.StringPtrInput   `pulumi:"outputFile"`
+	// A list of group IDs.
+	Ids pulumi.StringArrayInput `pulumi:"ids"`
+	// A regex string to filter results by group name.
+	NameRegex pulumi.StringPtrInput `pulumi:"nameRegex"`
+	// File name where to save data source results (after running `pulumi preview`).
+	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
 }
 
 func (GetDomainGroupsOutputArgs) ElementType() reflect.Type {
@@ -71,6 +79,7 @@ func (o GetDomainGroupsResultOutput) ToGetDomainGroupsResultOutputWithContext(ct
 	return o
 }
 
+// A list of groups.
 func (o GetDomainGroupsResultOutput) Groups() GetDomainGroupsGroupArrayOutput {
 	return o.ApplyT(func(v GetDomainGroupsResult) []GetDomainGroupsGroup { return v.Groups }).(GetDomainGroupsGroupArrayOutput)
 }
@@ -88,6 +97,7 @@ func (o GetDomainGroupsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDomainGroupsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
+// (List) A list of group names.
 func (o GetDomainGroupsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDomainGroupsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }

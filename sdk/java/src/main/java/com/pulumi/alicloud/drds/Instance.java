@@ -99,14 +99,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:drds/instance:Instance")
 public class Instance extends com.pulumi.resources.CustomResource {
     /**
-     * (Available since v1.196.0) The connection string of the DRDS instance.
+     * (String, Available since v1.196.0) The connection string of the DRDS instance.
      * 
      */
     @Export(name="connectionString", refs={String.class}, tree="[0]")
     private Output<String> connectionString;
 
     /**
-     * @return (Available since v1.196.0) The connection string of the DRDS instance.
+     * @return (String, Available since v1.196.0) The connection string of the DRDS instance.
      * 
      */
     public Output<String> connectionString() {
@@ -141,7 +141,10 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.instanceChargeType);
     }
     /**
-     * The parameter of the instance series. **NOTE:**  `drds.sn1.4c8g`,`drds.sn1.8c16g`,`drds.sn1.16c32g`,`drds.sn1.32c64g` are no longer supported. Valid values:
+     * The parameter of the instance series.
+     * 
+     * &gt; **NOTE:** `drds.sn1.4c8g`,`drds.sn1.8c16g`,`drds.sn1.16c32g`,`drds.sn1.32c64g` are no longer supported. Valid values:
+     * 
      * - `drds.sn2.4c16g` Starter Edition.
      * - `drds.sn2.8c32g` Standard Edition.
      * - `drds.sn2.16c64g` Enterprise Edition.
@@ -151,7 +154,10 @@ public class Instance extends com.pulumi.resources.CustomResource {
     private Output<String> instanceSeries;
 
     /**
-     * @return The parameter of the instance series. **NOTE:**  `drds.sn1.4c8g`,`drds.sn1.8c16g`,`drds.sn1.16c32g`,`drds.sn1.32c64g` are no longer supported. Valid values:
+     * @return The parameter of the instance series.
+     * 
+     * &gt; **NOTE:** `drds.sn1.4c8g`,`drds.sn1.8c16g`,`drds.sn1.16c32g`,`drds.sn1.32c64g` are no longer supported. Valid values:
+     * 
      * - `drds.sn2.4c16g` Starter Edition.
      * - `drds.sn2.8c32g` Standard Edition.
      * - `drds.sn2.16c64g` Enterprise Edition.
@@ -175,14 +181,14 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.mysqlVersion;
     }
     /**
-     * (Available since v1.196.0) The connection port of the DRDS instance.
+     * (String, Available since v1.196.0) The connection port of the DRDS instance.
      * 
      */
     @Export(name="port", refs={String.class}, tree="[0]")
     private Output<String> port;
 
     /**
-     * @return (Available since v1.196.0) The connection port of the DRDS instance.
+     * @return (String, Available since v1.196.0) The connection port of the DRDS instance.
      * 
      */
     public Output<String> port() {

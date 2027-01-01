@@ -14,13 +14,18 @@ import javax.annotation.Nullable;
 public final class ClusterDbClusterIpArray {
     /**
      * @return The name of the IP whitelist group. The group name must be 2 to 120 characters in length and consists of lowercase letters and digits. It must start with a letter, and end with a letter or a digit.
-     * **NOTE:** If the specified whitelist group name does not exist, the whitelist group is created. If the specified whitelist group name exists, the whitelist group is modified. If you do not specify this parameter, the default group is modified. You can create a maximum of 50 IP whitelist groups for a cluster.
+     * 
+     * &gt; **NOTE:** If the specified whitelist group name does not exist, the whitelist group is created. If the specified whitelist group name exists, the whitelist group is modified. If you do not specify this parameter, the default group is modified. You can create a maximum of 50 IP whitelist groups for a cluster.
      * 
      */
     private @Nullable String dbClusterIpArrayName;
     /**
-     * @return The method for modifying the IP whitelist. Valid values are `Cover`, `Append`, `Delete`.
-     * **NOTE:** There does not recommend setting modifyMode to `Append` or `Delete` and it will bring a potential diff error.
+     * @return The method for modifying the IP whitelist. Supported values:
+     * - `Cover`: Overwrites the original IP whitelist (default).
+     * - `Append`: Appends IP addresses.
+     * - `Delete`: Deletes IP addresses.
+     * 
+     * &gt; **NOTE:** There does not recommend setting modifyMode to `Append` or `Delete` and it will bring a potential diff error.
      * 
      */
     private @Nullable String modifyMode;
@@ -33,15 +38,20 @@ public final class ClusterDbClusterIpArray {
     private ClusterDbClusterIpArray() {}
     /**
      * @return The name of the IP whitelist group. The group name must be 2 to 120 characters in length and consists of lowercase letters and digits. It must start with a letter, and end with a letter or a digit.
-     * **NOTE:** If the specified whitelist group name does not exist, the whitelist group is created. If the specified whitelist group name exists, the whitelist group is modified. If you do not specify this parameter, the default group is modified. You can create a maximum of 50 IP whitelist groups for a cluster.
+     * 
+     * &gt; **NOTE:** If the specified whitelist group name does not exist, the whitelist group is created. If the specified whitelist group name exists, the whitelist group is modified. If you do not specify this parameter, the default group is modified. You can create a maximum of 50 IP whitelist groups for a cluster.
      * 
      */
     public Optional<String> dbClusterIpArrayName() {
         return Optional.ofNullable(this.dbClusterIpArrayName);
     }
     /**
-     * @return The method for modifying the IP whitelist. Valid values are `Cover`, `Append`, `Delete`.
-     * **NOTE:** There does not recommend setting modifyMode to `Append` or `Delete` and it will bring a potential diff error.
+     * @return The method for modifying the IP whitelist. Supported values:
+     * - `Cover`: Overwrites the original IP whitelist (default).
+     * - `Append`: Appends IP addresses.
+     * - `Delete`: Deletes IP addresses.
+     * 
+     * &gt; **NOTE:** There does not recommend setting modifyMode to `Append` or `Delete` and it will bring a potential diff error.
      * 
      */
     public Optional<String> modifyMode() {

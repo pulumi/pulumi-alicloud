@@ -12,7 +12,7 @@ import java.util.Objects;
 @CustomType
 public final class GetResourceGroupsGroup {
     /**
-     * @return Creation time.
+     * @return (String) Creation time.
      * 
      */
     private String createTime;
@@ -27,7 +27,7 @@ public final class GetResourceGroupsGroup {
      */
     private String groupName;
     /**
-     * @return Query type, value description:
+     * @return (String) Query type, value description:
      * * **etl**: Batch query mode.
      * * **interactive**: interactive Query mode
      * * **default_type**: the default query mode.
@@ -35,24 +35,24 @@ public final class GetResourceGroupsGroup {
      */
     private String groupType;
     /**
-     * @return The `key` of the resource supplied above.The value is formulated as `&lt;db_cluster_id&gt;:&lt;group_name&gt;`.
+     * @return (String) The `key` of the resource supplied above.The value is formulated as `&lt;db_cluster_id&gt;:&lt;group_name&gt;`.
      * 
      */
     private String id;
     /**
-     * @return The number of nodes. The default number of nodes is 0. The number of nodes must be less than or equal to the number of nodes whose resource name is USER_DEFAULT.
+     * @return (Int) The number of nodes. The default number of nodes is 0. The number of nodes must be less than or equal to the number of nodes whose resource name is USER_DEFAULT.
      * 
      */
     private Integer nodeNum;
     /**
-     * @return Binding User.
+     * @return (String) Binding User.
      * 
      */
     private String user;
 
     private GetResourceGroupsGroup() {}
     /**
-     * @return Creation time.
+     * @return (String) Creation time.
      * 
      */
     public String createTime() {
@@ -73,7 +73,7 @@ public final class GetResourceGroupsGroup {
         return this.groupName;
     }
     /**
-     * @return Query type, value description:
+     * @return (String) Query type, value description:
      * * **etl**: Batch query mode.
      * * **interactive**: interactive Query mode
      * * **default_type**: the default query mode.
@@ -83,21 +83,21 @@ public final class GetResourceGroupsGroup {
         return this.groupType;
     }
     /**
-     * @return The `key` of the resource supplied above.The value is formulated as `&lt;db_cluster_id&gt;:&lt;group_name&gt;`.
+     * @return (String) The `key` of the resource supplied above.The value is formulated as `&lt;db_cluster_id&gt;:&lt;group_name&gt;`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The number of nodes. The default number of nodes is 0. The number of nodes must be less than or equal to the number of nodes whose resource name is USER_DEFAULT.
+     * @return (Int) The number of nodes. The default number of nodes is 0. The number of nodes must be less than or equal to the number of nodes whose resource name is USER_DEFAULT.
      * 
      */
     public Integer nodeNum() {
         return this.nodeNum;
     }
     /**
-     * @return Binding User.
+     * @return (String) Binding User.
      * 
      */
     public String user() {

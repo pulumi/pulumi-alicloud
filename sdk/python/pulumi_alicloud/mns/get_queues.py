@@ -61,7 +61,7 @@ class GetQueuesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of queue names.
+        (List) A list of queue names.
         """
         return pulumi.get(self, "names")
 
@@ -74,7 +74,7 @@ class GetQueuesResult:
     @pulumi.getter
     def queues(self) -> Sequence['outputs.GetQueuesQueueResult']:
         """
-        A list of queues. Each element contains the following attributes:
+        A list of queues.
         """
         return pulumi.get(self, "queues")
 

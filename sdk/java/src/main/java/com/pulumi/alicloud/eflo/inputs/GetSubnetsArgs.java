@@ -17,9 +17,17 @@ public final class GetSubnetsArgs extends com.pulumi.resources.InvokeArgs {
 
     public static final GetSubnetsArgs Empty = new GetSubnetsArgs();
 
+    /**
+     * A list of Subnet IDs.
+     * 
+     */
     @Import(name="ids")
     private @Nullable Output<List<String>> ids;
 
+    /**
+     * @return A list of Subnet IDs.
+     * 
+     */
     public Optional<Output<List<String>>> ids() {
         return Optional.ofNullable(this.ids);
     }
@@ -84,14 +92,14 @@ public final class GetSubnetsArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * The status of the resource.
+     * The status of the resource. Valid values: `Available`, `Not Available`, `Executing`, `Deleting`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return The status of the resource. Valid values: `Available`, `Not Available`, `Executing`, `Deleting`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -131,8 +139,8 @@ public final class GetSubnetsArgs extends com.pulumi.resources.InvokeArgs {
     /**
      * Eflo subnet usage type, optional value:
      * - General type is not filled in
-     * - OOB:OOB type
-     * - LB: LB type
+     * - `OOB`:OOB type
+     * - `LB`: LB type
      * 
      */
     @Import(name="type")
@@ -141,8 +149,8 @@ public final class GetSubnetsArgs extends com.pulumi.resources.InvokeArgs {
     /**
      * @return Eflo subnet usage type, optional value:
      * - General type is not filled in
-     * - OOB:OOB type
-     * - LB: LB type
+     * - `OOB`:OOB type
+     * - `LB`: LB type
      * 
      */
     public Optional<Output<String>> type() {
@@ -214,15 +222,33 @@ public final class GetSubnetsArgs extends com.pulumi.resources.InvokeArgs {
             $ = new GetSubnetsArgs(Objects.requireNonNull(defaults));
         }
 
+        /**
+         * @param ids A list of Subnet IDs.
+         * 
+         * @return builder
+         * 
+         */
         public Builder ids(@Nullable Output<List<String>> ids) {
             $.ids = ids;
             return this;
         }
 
+        /**
+         * @param ids A list of Subnet IDs.
+         * 
+         * @return builder
+         * 
+         */
         public Builder ids(List<String> ids) {
             return ids(Output.of(ids));
         }
 
+        /**
+         * @param ids A list of Subnet IDs.
+         * 
+         * @return builder
+         * 
+         */
         public Builder ids(String... ids) {
             return ids(List.of(ids));
         }
@@ -309,7 +335,7 @@ public final class GetSubnetsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status The status of the resource. Valid values: `Available`, `Not Available`, `Executing`, `Deleting`.
          * 
          * @return builder
          * 
@@ -320,7 +346,7 @@ public final class GetSubnetsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status The status of the resource. Valid values: `Available`, `Not Available`, `Executing`, `Deleting`.
          * 
          * @return builder
          * 
@@ -374,8 +400,8 @@ public final class GetSubnetsArgs extends com.pulumi.resources.InvokeArgs {
         /**
          * @param type Eflo subnet usage type, optional value:
          * - General type is not filled in
-         * - OOB:OOB type
-         * - LB: LB type
+         * - `OOB`:OOB type
+         * - `LB`: LB type
          * 
          * @return builder
          * 
@@ -388,8 +414,8 @@ public final class GetSubnetsArgs extends com.pulumi.resources.InvokeArgs {
         /**
          * @param type Eflo subnet usage type, optional value:
          * - General type is not filled in
-         * - OOB:OOB type
-         * - LB: LB type
+         * - `OOB`:OOB type
+         * - `LB`: LB type
          * 
          * @return builder
          * 

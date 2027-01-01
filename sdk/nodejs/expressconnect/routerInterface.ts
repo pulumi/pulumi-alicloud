@@ -124,7 +124,7 @@ export class RouterInterface extends pulumi.CustomResource {
      */
     declare public readonly accessPointId: pulumi.Output<string | undefined>;
     /**
-     * . Field 'name' has been deprecated from provider version 1.263.0.
+     * . Field `name` has been deprecated from provider version 1.263.0.
      *
      * @deprecated Field 'auto_pay' has been deprecated since provider version 1.263.0.
      */
@@ -134,23 +134,23 @@ export class RouterInterface extends pulumi.CustomResource {
      */
     declare public readonly autoRenew: pulumi.Output<boolean | undefined>;
     /**
-     * The bandwidth of the router interface
+     * (Int) The bandwidth of the router interface
      */
     declare public /*out*/ readonly bandwidth: pulumi.Output<number>;
     /**
-     * The service status of the router interface.
+     * (String) The service status of the router interface.
      */
     declare public /*out*/ readonly businessStatus: pulumi.Output<string>;
     /**
-     * Time the connection was established
+     * (String) Time the connection was established
      */
     declare public /*out*/ readonly connectedTime: pulumi.Output<string>;
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
-     * CrossBorder
+     * (Bool) CrossBorder
      */
     declare public /*out*/ readonly crossBorder: pulumi.Output<boolean>;
     /**
@@ -162,7 +162,7 @@ export class RouterInterface extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * End Time of Prepaid
+     * (String) End Time of Prepaid
      */
     declare public /*out*/ readonly endTime: pulumi.Output<string>;
     /**
@@ -170,7 +170,7 @@ export class RouterInterface extends pulumi.CustomResource {
      */
     declare public readonly fastLinkMode: pulumi.Output<boolean | undefined>;
     /**
-     * Whether there is renewal data
+     * (String) Whether there is renewal data
      */
     declare public /*out*/ readonly hasReservationData: pulumi.Output<string>;
     /**
@@ -194,15 +194,15 @@ export class RouterInterface extends pulumi.CustomResource {
      */
     declare public readonly oppositeAccessPointId: pulumi.Output<string | undefined>;
     /**
-     * opposite bandwidth
+     * (Int) opposite bandwidth
      */
     declare public /*out*/ readonly oppositeBandwidth: pulumi.Output<number>;
     /**
-     * The service status of the router interface on the opposite end of the connection.
+     * (String) The service status of the router interface on the opposite end of the connection.
      */
     declare public /*out*/ readonly oppositeInterfaceBusinessStatus: pulumi.Output<string>;
     /**
-     * . Field 'router_table_id' has been deprecated from provider version 1.263.0.
+     * . Field `routerTableId` has been deprecated from provider version 1.263.0.
      *
      * @deprecated Field 'opposite_interface_id' has been deprecated since provider version 1.263.0.
      */
@@ -212,11 +212,11 @@ export class RouterInterface extends pulumi.CustomResource {
      */
     declare public readonly oppositeInterfaceOwnerId: pulumi.Output<string | undefined>;
     /**
-     * Specifications of the interface of the peer router.
+     * (String) Specifications of the interface of the peer router.
      */
     declare public /*out*/ readonly oppositeInterfaceSpec: pulumi.Output<string>;
     /**
-     * The status of the router interface on the peer of the connection.
+     * (String) The status of the router interface on the peer of the connection.
      */
     declare public /*out*/ readonly oppositeInterfaceStatus: pulumi.Output<string>;
     /**
@@ -229,24 +229,22 @@ export class RouterInterface extends pulumi.CustomResource {
     declare public readonly oppositeRouterId: pulumi.Output<string | undefined>;
     /**
      * The router type associated with the peer router interface. Valid values:
-     * - VRouter: VPC router.
-     * - VBR: Virtual Border Router.
+     * - `VRouter`: VPC router.
+     * - `VBR`: Virtual Border Router.
      */
     declare public readonly oppositeRouterType: pulumi.Output<string>;
     /**
-     * The peer VPC ID
+     * (String) The peer VPC ID
      */
     declare public /*out*/ readonly oppositeVpcInstanceId: pulumi.Output<string>;
     /**
      * The payment method of the router interface. Valid values:
-     * - Subscription : PrePaid.
-     * - PayAsYouGo : PostPaid.
+     * - `Subscription` : PrePaid.
+     * - `PayAsYouGo` : PostPaid.
      */
     declare public readonly paymentType: pulumi.Output<string>;
     /**
-     * Purchase duration, value:
-     * - When you choose to pay on a monthly basis, the value range is **1 to 9**.
-     * - When you choose to pay per year, the value range is **1 to 3**.
+     * The purchase duration. Valid values: `1` to `9` when paying monthly, or `1` to `3` when paying yearly.
      *
      * > **NOTE:**  `period` is required when the value of the parameter `paymentType` is `Subscription`.
      *
@@ -264,19 +262,19 @@ export class RouterInterface extends pulumi.CustomResource {
      */
     declare public readonly pricingCycle: pulumi.Output<string | undefined>;
     /**
-     * ReservationActiveTime
+     * (String) ReservationActiveTime
      */
     declare public /*out*/ readonly reservationActiveTime: pulumi.Output<string>;
     /**
-     * Renew Bandwidth
+     * (String) Renew Bandwidth
      */
     declare public /*out*/ readonly reservationBandwidth: pulumi.Output<string>;
     /**
-     * Payment Type for Renewal
+     * (String) Payment Type for Renewal
      */
     declare public /*out*/ readonly reservationInternetChargeType: pulumi.Output<string>;
     /**
-     * Renewal Order Type
+     * (String) Renewal Order Type
      */
     declare public /*out*/ readonly reservationOrderType: pulumi.Output<string>;
     /**
@@ -285,8 +283,8 @@ export class RouterInterface extends pulumi.CustomResource {
     declare public readonly resourceGroupId: pulumi.Output<string>;
     /**
      * The role of the router interface. Valid values:
-     * - InitiatingSide : the initiator of the connection.
-     * - AcceptingSide : Connect to the receiving end.
+     * - `InitiatingSide` : the initiator of the connection.
+     * - `AcceptingSide` : Connect to the receiving end.
      */
     declare public readonly role: pulumi.Output<string>;
     /**
@@ -294,7 +292,7 @@ export class RouterInterface extends pulumi.CustomResource {
      */
     declare public readonly routerId: pulumi.Output<string>;
     /**
-     * The first ID of the resource
+     * (String) The first ID of the resource
      */
     declare public /*out*/ readonly routerInterfaceId: pulumi.Output<string>;
     /**
@@ -303,40 +301,41 @@ export class RouterInterface extends pulumi.CustomResource {
     declare public readonly routerInterfaceName: pulumi.Output<string | undefined>;
     /**
      * The type of the router where the routing table resides. Valid values:
-     * - VRouter:VPC router
-     * - VBR: Border Router
+     * - `VRouter`:VPC router
+     * - `VBR`: Border Router
      */
     declare public readonly routerType: pulumi.Output<string>;
     /**
      * The specification of the router interface. The available specifications and corresponding bandwidth values are as follows:
-     * - Mini.2: 2 Mbps
-     * - Mini.5: 5 Mbps
-     * - Small.1: 10 Mbps
-     * - Small.2: 20 Mbps
-     * - Small.5: 50 Mbps
-     * - Middle.1: 100 Mbps
-     * - Middle.2: 200 Mbps
-     * - Middle.5: 500 Mbps
-     * - Large.1: 1000 Mbps
-     * - Large.2: 2000 Mbps
-     * - Large.5: 5000 Mbps
-     * - Xlarge.1: 10000 Mbps
+     * - `Mini.2`: 2 Mbps
+     * - `Mini.5`: 5 Mbps
+     * - `Small.1`: 10 Mbps
+     * - `Small.2`: 20 Mbps
+     * - `Small.5`: 50 Mbps
+     * - `Middle.1`: 100 Mbps
+     * - `Middle.2`: 200 Mbps
+     * - `Middle.5`: 500 Mbps
+     * - `Large.1`: 1000 Mbps
+     * - `Large.2`: 2000 Mbps
+     * - `Large.5`: 5000 Mbps
+     * - `Xlarge.1`: 10000 Mbps
+     * - `Negative`
      *
      * When the Role is AcceptingSide (connecting to the receiving end), the Spec value is Negative, which means that the specification is not involved in creating the receiving end router interface.
      */
     declare public readonly spec: pulumi.Output<string>;
     /**
      * Resource attribute fields that represent the status of the resource. Value range:
-     * - Idle : Initialize.
-     * - Connecting : the initiator is in the process of Connecting.
-     * - AcceptingConnecting : the receiving end is being connected.
-     * - Activating : Restoring.
-     * - Active : Normal.
-     * - Modifying : Modifying.
-     * - Deactivating : Freezing.
-     * - Inactive : Frozen.
-     * - Deleting : Deleting.
-     * - Deleted : Deleted.
+     * - `Idle` : Initialize.
+     * - `Connecting` : the initiator is in the process of Connecting.
+     * - `AcceptingConnecting` : the receiving end is being connected.
+     * - `Activating` : Restoring.
+     * - `Active` : Normal.
+     * - `Modifying` : Modifying.
+     * - `Deactivating` : Freezing.
+     * - `Inactive` : Frozen.
+     * - `Deleting` : Deleting.
+     * - `Deleted` : Deleted.
      */
     declare public readonly status: pulumi.Output<string>;
     /**
@@ -346,7 +345,7 @@ export class RouterInterface extends pulumi.CustomResource {
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * ID of the local VPC in the peering connection
+     * (String) ID of the local VPC in the peering connection
      */
     declare public /*out*/ readonly vpcInstanceId: pulumi.Output<string>;
 
@@ -485,7 +484,7 @@ export interface RouterInterfaceState {
      */
     accessPointId?: pulumi.Input<string | undefined>;
     /**
-     * . Field 'name' has been deprecated from provider version 1.263.0.
+     * . Field `name` has been deprecated from provider version 1.263.0.
      *
      * @deprecated Field 'auto_pay' has been deprecated since provider version 1.263.0.
      */
@@ -495,23 +494,23 @@ export interface RouterInterfaceState {
      */
     autoRenew?: pulumi.Input<boolean | undefined>;
     /**
-     * The bandwidth of the router interface
+     * (Int) The bandwidth of the router interface
      */
     bandwidth?: pulumi.Input<number | undefined>;
     /**
-     * The service status of the router interface.
+     * (String) The service status of the router interface.
      */
     businessStatus?: pulumi.Input<string | undefined>;
     /**
-     * Time the connection was established
+     * (String) Time the connection was established
      */
     connectedTime?: pulumi.Input<string | undefined>;
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
-     * CrossBorder
+     * (Bool) CrossBorder
      */
     crossBorder?: pulumi.Input<boolean | undefined>;
     /**
@@ -523,7 +522,7 @@ export interface RouterInterfaceState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * End Time of Prepaid
+     * (String) End Time of Prepaid
      */
     endTime?: pulumi.Input<string | undefined>;
     /**
@@ -531,7 +530,7 @@ export interface RouterInterfaceState {
      */
     fastLinkMode?: pulumi.Input<boolean | undefined>;
     /**
-     * Whether there is renewal data
+     * (String) Whether there is renewal data
      */
     hasReservationData?: pulumi.Input<string | undefined>;
     /**
@@ -555,15 +554,15 @@ export interface RouterInterfaceState {
      */
     oppositeAccessPointId?: pulumi.Input<string | undefined>;
     /**
-     * opposite bandwidth
+     * (Int) opposite bandwidth
      */
     oppositeBandwidth?: pulumi.Input<number | undefined>;
     /**
-     * The service status of the router interface on the opposite end of the connection.
+     * (String) The service status of the router interface on the opposite end of the connection.
      */
     oppositeInterfaceBusinessStatus?: pulumi.Input<string | undefined>;
     /**
-     * . Field 'router_table_id' has been deprecated from provider version 1.263.0.
+     * . Field `routerTableId` has been deprecated from provider version 1.263.0.
      *
      * @deprecated Field 'opposite_interface_id' has been deprecated since provider version 1.263.0.
      */
@@ -573,11 +572,11 @@ export interface RouterInterfaceState {
      */
     oppositeInterfaceOwnerId?: pulumi.Input<string | undefined>;
     /**
-     * Specifications of the interface of the peer router.
+     * (String) Specifications of the interface of the peer router.
      */
     oppositeInterfaceSpec?: pulumi.Input<string | undefined>;
     /**
-     * The status of the router interface on the peer of the connection.
+     * (String) The status of the router interface on the peer of the connection.
      */
     oppositeInterfaceStatus?: pulumi.Input<string | undefined>;
     /**
@@ -590,24 +589,22 @@ export interface RouterInterfaceState {
     oppositeRouterId?: pulumi.Input<string | undefined>;
     /**
      * The router type associated with the peer router interface. Valid values:
-     * - VRouter: VPC router.
-     * - VBR: Virtual Border Router.
+     * - `VRouter`: VPC router.
+     * - `VBR`: Virtual Border Router.
      */
     oppositeRouterType?: pulumi.Input<string | undefined>;
     /**
-     * The peer VPC ID
+     * (String) The peer VPC ID
      */
     oppositeVpcInstanceId?: pulumi.Input<string | undefined>;
     /**
      * The payment method of the router interface. Valid values:
-     * - Subscription : PrePaid.
-     * - PayAsYouGo : PostPaid.
+     * - `Subscription` : PrePaid.
+     * - `PayAsYouGo` : PostPaid.
      */
     paymentType?: pulumi.Input<string | undefined>;
     /**
-     * Purchase duration, value:
-     * - When you choose to pay on a monthly basis, the value range is **1 to 9**.
-     * - When you choose to pay per year, the value range is **1 to 3**.
+     * The purchase duration. Valid values: `1` to `9` when paying monthly, or `1` to `3` when paying yearly.
      *
      * > **NOTE:**  `period` is required when the value of the parameter `paymentType` is `Subscription`.
      *
@@ -625,19 +622,19 @@ export interface RouterInterfaceState {
      */
     pricingCycle?: pulumi.Input<string | undefined>;
     /**
-     * ReservationActiveTime
+     * (String) ReservationActiveTime
      */
     reservationActiveTime?: pulumi.Input<string | undefined>;
     /**
-     * Renew Bandwidth
+     * (String) Renew Bandwidth
      */
     reservationBandwidth?: pulumi.Input<string | undefined>;
     /**
-     * Payment Type for Renewal
+     * (String) Payment Type for Renewal
      */
     reservationInternetChargeType?: pulumi.Input<string | undefined>;
     /**
-     * Renewal Order Type
+     * (String) Renewal Order Type
      */
     reservationOrderType?: pulumi.Input<string | undefined>;
     /**
@@ -646,8 +643,8 @@ export interface RouterInterfaceState {
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
      * The role of the router interface. Valid values:
-     * - InitiatingSide : the initiator of the connection.
-     * - AcceptingSide : Connect to the receiving end.
+     * - `InitiatingSide` : the initiator of the connection.
+     * - `AcceptingSide` : Connect to the receiving end.
      */
     role?: pulumi.Input<string | undefined>;
     /**
@@ -655,7 +652,7 @@ export interface RouterInterfaceState {
      */
     routerId?: pulumi.Input<string | undefined>;
     /**
-     * The first ID of the resource
+     * (String) The first ID of the resource
      */
     routerInterfaceId?: pulumi.Input<string | undefined>;
     /**
@@ -664,40 +661,41 @@ export interface RouterInterfaceState {
     routerInterfaceName?: pulumi.Input<string | undefined>;
     /**
      * The type of the router where the routing table resides. Valid values:
-     * - VRouter:VPC router
-     * - VBR: Border Router
+     * - `VRouter`:VPC router
+     * - `VBR`: Border Router
      */
     routerType?: pulumi.Input<string | undefined>;
     /**
      * The specification of the router interface. The available specifications and corresponding bandwidth values are as follows:
-     * - Mini.2: 2 Mbps
-     * - Mini.5: 5 Mbps
-     * - Small.1: 10 Mbps
-     * - Small.2: 20 Mbps
-     * - Small.5: 50 Mbps
-     * - Middle.1: 100 Mbps
-     * - Middle.2: 200 Mbps
-     * - Middle.5: 500 Mbps
-     * - Large.1: 1000 Mbps
-     * - Large.2: 2000 Mbps
-     * - Large.5: 5000 Mbps
-     * - Xlarge.1: 10000 Mbps
+     * - `Mini.2`: 2 Mbps
+     * - `Mini.5`: 5 Mbps
+     * - `Small.1`: 10 Mbps
+     * - `Small.2`: 20 Mbps
+     * - `Small.5`: 50 Mbps
+     * - `Middle.1`: 100 Mbps
+     * - `Middle.2`: 200 Mbps
+     * - `Middle.5`: 500 Mbps
+     * - `Large.1`: 1000 Mbps
+     * - `Large.2`: 2000 Mbps
+     * - `Large.5`: 5000 Mbps
+     * - `Xlarge.1`: 10000 Mbps
+     * - `Negative`
      *
      * When the Role is AcceptingSide (connecting to the receiving end), the Spec value is Negative, which means that the specification is not involved in creating the receiving end router interface.
      */
     spec?: pulumi.Input<string | undefined>;
     /**
      * Resource attribute fields that represent the status of the resource. Value range:
-     * - Idle : Initialize.
-     * - Connecting : the initiator is in the process of Connecting.
-     * - AcceptingConnecting : the receiving end is being connected.
-     * - Activating : Restoring.
-     * - Active : Normal.
-     * - Modifying : Modifying.
-     * - Deactivating : Freezing.
-     * - Inactive : Frozen.
-     * - Deleting : Deleting.
-     * - Deleted : Deleted.
+     * - `Idle` : Initialize.
+     * - `Connecting` : the initiator is in the process of Connecting.
+     * - `AcceptingConnecting` : the receiving end is being connected.
+     * - `Activating` : Restoring.
+     * - `Active` : Normal.
+     * - `Modifying` : Modifying.
+     * - `Deactivating` : Freezing.
+     * - `Inactive` : Frozen.
+     * - `Deleting` : Deleting.
+     * - `Deleted` : Deleted.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -707,7 +705,7 @@ export interface RouterInterfaceState {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * ID of the local VPC in the peering connection
+     * (String) ID of the local VPC in the peering connection
      */
     vpcInstanceId?: pulumi.Input<string | undefined>;
 }
@@ -721,7 +719,7 @@ export interface RouterInterfaceArgs {
      */
     accessPointId?: pulumi.Input<string | undefined>;
     /**
-     * . Field 'name' has been deprecated from provider version 1.263.0.
+     * . Field `name` has been deprecated from provider version 1.263.0.
      *
      * @deprecated Field 'auto_pay' has been deprecated since provider version 1.263.0.
      */
@@ -763,7 +761,7 @@ export interface RouterInterfaceArgs {
      */
     oppositeAccessPointId?: pulumi.Input<string | undefined>;
     /**
-     * . Field 'router_table_id' has been deprecated from provider version 1.263.0.
+     * . Field `routerTableId` has been deprecated from provider version 1.263.0.
      *
      * @deprecated Field 'opposite_interface_id' has been deprecated since provider version 1.263.0.
      */
@@ -782,20 +780,18 @@ export interface RouterInterfaceArgs {
     oppositeRouterId?: pulumi.Input<string | undefined>;
     /**
      * The router type associated with the peer router interface. Valid values:
-     * - VRouter: VPC router.
-     * - VBR: Virtual Border Router.
+     * - `VRouter`: VPC router.
+     * - `VBR`: Virtual Border Router.
      */
     oppositeRouterType?: pulumi.Input<string | undefined>;
     /**
      * The payment method of the router interface. Valid values:
-     * - Subscription : PrePaid.
-     * - PayAsYouGo : PostPaid.
+     * - `Subscription` : PrePaid.
+     * - `PayAsYouGo` : PostPaid.
      */
     paymentType?: pulumi.Input<string | undefined>;
     /**
-     * Purchase duration, value:
-     * - When you choose to pay on a monthly basis, the value range is **1 to 9**.
-     * - When you choose to pay per year, the value range is **1 to 3**.
+     * The purchase duration. Valid values: `1` to `9` when paying monthly, or `1` to `3` when paying yearly.
      *
      * > **NOTE:**  `period` is required when the value of the parameter `paymentType` is `Subscription`.
      *
@@ -818,8 +814,8 @@ export interface RouterInterfaceArgs {
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
      * The role of the router interface. Valid values:
-     * - InitiatingSide : the initiator of the connection.
-     * - AcceptingSide : Connect to the receiving end.
+     * - `InitiatingSide` : the initiator of the connection.
+     * - `AcceptingSide` : Connect to the receiving end.
      */
     role: pulumi.Input<string>;
     /**
@@ -832,40 +828,41 @@ export interface RouterInterfaceArgs {
     routerInterfaceName?: pulumi.Input<string | undefined>;
     /**
      * The type of the router where the routing table resides. Valid values:
-     * - VRouter:VPC router
-     * - VBR: Border Router
+     * - `VRouter`:VPC router
+     * - `VBR`: Border Router
      */
     routerType: pulumi.Input<string>;
     /**
      * The specification of the router interface. The available specifications and corresponding bandwidth values are as follows:
-     * - Mini.2: 2 Mbps
-     * - Mini.5: 5 Mbps
-     * - Small.1: 10 Mbps
-     * - Small.2: 20 Mbps
-     * - Small.5: 50 Mbps
-     * - Middle.1: 100 Mbps
-     * - Middle.2: 200 Mbps
-     * - Middle.5: 500 Mbps
-     * - Large.1: 1000 Mbps
-     * - Large.2: 2000 Mbps
-     * - Large.5: 5000 Mbps
-     * - Xlarge.1: 10000 Mbps
+     * - `Mini.2`: 2 Mbps
+     * - `Mini.5`: 5 Mbps
+     * - `Small.1`: 10 Mbps
+     * - `Small.2`: 20 Mbps
+     * - `Small.5`: 50 Mbps
+     * - `Middle.1`: 100 Mbps
+     * - `Middle.2`: 200 Mbps
+     * - `Middle.5`: 500 Mbps
+     * - `Large.1`: 1000 Mbps
+     * - `Large.2`: 2000 Mbps
+     * - `Large.5`: 5000 Mbps
+     * - `Xlarge.1`: 10000 Mbps
+     * - `Negative`
      *
      * When the Role is AcceptingSide (connecting to the receiving end), the Spec value is Negative, which means that the specification is not involved in creating the receiving end router interface.
      */
     spec: pulumi.Input<string>;
     /**
      * Resource attribute fields that represent the status of the resource. Value range:
-     * - Idle : Initialize.
-     * - Connecting : the initiator is in the process of Connecting.
-     * - AcceptingConnecting : the receiving end is being connected.
-     * - Activating : Restoring.
-     * - Active : Normal.
-     * - Modifying : Modifying.
-     * - Deactivating : Freezing.
-     * - Inactive : Frozen.
-     * - Deleting : Deleting.
-     * - Deleted : Deleted.
+     * - `Idle` : Initialize.
+     * - `Connecting` : the initiator is in the process of Connecting.
+     * - `AcceptingConnecting` : the receiving end is being connected.
+     * - `Activating` : Restoring.
+     * - `Active` : Normal.
+     * - `Modifying` : Modifying.
+     * - `Deactivating` : Freezing.
+     * - `Inactive` : Frozen.
+     * - `Deleting` : Deleting.
+     * - `Deleted` : Deleted.
      */
     status?: pulumi.Input<string | undefined>;
     /**

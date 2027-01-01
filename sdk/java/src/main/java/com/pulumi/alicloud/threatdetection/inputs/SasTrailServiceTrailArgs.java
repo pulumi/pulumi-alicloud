@@ -17,18 +17,14 @@ public final class SasTrailServiceTrailArgs extends com.pulumi.resources.Resourc
     public static final SasTrailServiceTrailArgs Empty = new SasTrailServiceTrailArgs();
 
     /**
-     * Service tracking on status. The value is:
-     * - **on:** Open
-     * - **off:** off.
+     * (String) Service tracking on status. The value is:
      * 
      */
     @Import(name="config")
     private @Nullable Output<String> config;
 
     /**
-     * @return Service tracking on status. The value is:
-     * - **on:** Open
-     * - **off:** off.
+     * @return (String) Service tracking on status. The value is:
      * 
      */
     public Optional<Output<String>> config() {
@@ -36,14 +32,14 @@ public final class SasTrailServiceTrailArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The timestamp of the last service update. Unit: milliseconds.
+     * (Int) The timestamp of the last service update. Unit: milliseconds.
      * 
      */
     @Import(name="updateTime")
     private @Nullable Output<Integer> updateTime;
 
     /**
-     * @return The timestamp of the last service update. Unit: milliseconds.
+     * @return (Int) The timestamp of the last service update. Unit: milliseconds.
      * 
      */
     public Optional<Output<Integer>> updateTime() {
@@ -76,9 +72,7 @@ public final class SasTrailServiceTrailArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param config Service tracking on status. The value is:
-         * - **on:** Open
-         * - **off:** off.
+         * @param config (String) Service tracking on status. The value is:
          * 
          * @return builder
          * 
@@ -89,9 +83,7 @@ public final class SasTrailServiceTrailArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param config Service tracking on status. The value is:
-         * - **on:** Open
-         * - **off:** off.
+         * @param config (String) Service tracking on status. The value is:
          * 
          * @return builder
          * 
@@ -101,7 +93,7 @@ public final class SasTrailServiceTrailArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param updateTime The timestamp of the last service update. Unit: milliseconds.
+         * @param updateTime (Int) The timestamp of the last service update. Unit: milliseconds.
          * 
          * @return builder
          * 
@@ -112,7 +104,7 @@ public final class SasTrailServiceTrailArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param updateTime The timestamp of the last service update. Unit: milliseconds.
+         * @param updateTime (Int) The timestamp of the last service update. Unit: milliseconds.
          * 
          * @return builder
          * 

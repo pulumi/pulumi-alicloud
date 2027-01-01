@@ -47,14 +47,14 @@ public final class GetSecurityGroupRulesArgs extends com.pulumi.resources.Invoke
     }
 
     /**
-     * The IP protocol. Valid values are: `tcp`, `udp`, `icmp`, `gre` and `all`.
+     * The IP protocol. Supported values:
      * 
      */
     @Import(name="ipProtocol")
     private @Nullable Output<String> ipProtocol;
 
     /**
-     * @return The IP protocol. Valid values are: `tcp`, `udp`, `icmp`, `gre` and `all`.
+     * @return The IP protocol. Supported values:
      * 
      */
     public Optional<Output<String>> ipProtocol() {
@@ -62,14 +62,14 @@ public final class GetSecurityGroupRulesArgs extends com.pulumi.resources.Invoke
     }
 
     /**
-     * Refers to the network type. Can be either `internet` or `intranet`. The default value is `internet`.
+     * Refers to the network type. Can be either `internet` or `intranet`. The default value is `internet`. Valid values: `internet`, `intranet`.
      * 
      */
     @Import(name="nicType")
     private @Nullable Output<String> nicType;
 
     /**
-     * @return Refers to the network type. Can be either `internet` or `intranet`. The default value is `internet`.
+     * @return Refers to the network type. Can be either `internet` or `intranet`. The default value is `internet`. Valid values: `internet`, `intranet`.
      * 
      */
     public Optional<Output<String>> nicType() {
@@ -92,14 +92,14 @@ public final class GetSecurityGroupRulesArgs extends com.pulumi.resources.Invoke
     }
 
     /**
-     * Authorization policy. Can be either `accept` or `drop`. The default value is `accept`.
+     * Authorization policy. Can be either `accept` or `drop`. The default value is `accept`. Valid values: `accept`, `drop`.
      * 
      */
     @Import(name="policy")
     private @Nullable Output<String> policy;
 
     /**
-     * @return Authorization policy. Can be either `accept` or `drop`. The default value is `accept`.
+     * @return Authorization policy. Can be either `accept` or `drop`. The default value is `accept`. Valid values: `accept`, `drop`.
      * 
      */
     public Optional<Output<String>> policy() {
@@ -178,7 +178,7 @@ public final class GetSecurityGroupRulesArgs extends com.pulumi.resources.Invoke
         }
 
         /**
-         * @param ipProtocol The IP protocol. Valid values are: `tcp`, `udp`, `icmp`, `gre` and `all`.
+         * @param ipProtocol The IP protocol. Supported values:
          * 
          * @return builder
          * 
@@ -189,7 +189,7 @@ public final class GetSecurityGroupRulesArgs extends com.pulumi.resources.Invoke
         }
 
         /**
-         * @param ipProtocol The IP protocol. Valid values are: `tcp`, `udp`, `icmp`, `gre` and `all`.
+         * @param ipProtocol The IP protocol. Supported values:
          * 
          * @return builder
          * 
@@ -199,7 +199,7 @@ public final class GetSecurityGroupRulesArgs extends com.pulumi.resources.Invoke
         }
 
         /**
-         * @param nicType Refers to the network type. Can be either `internet` or `intranet`. The default value is `internet`.
+         * @param nicType Refers to the network type. Can be either `internet` or `intranet`. The default value is `internet`. Valid values: `internet`, `intranet`.
          * 
          * @return builder
          * 
@@ -210,7 +210,7 @@ public final class GetSecurityGroupRulesArgs extends com.pulumi.resources.Invoke
         }
 
         /**
-         * @param nicType Refers to the network type. Can be either `internet` or `intranet`. The default value is `internet`.
+         * @param nicType Refers to the network type. Can be either `internet` or `intranet`. The default value is `internet`. Valid values: `internet`, `intranet`.
          * 
          * @return builder
          * 
@@ -241,7 +241,7 @@ public final class GetSecurityGroupRulesArgs extends com.pulumi.resources.Invoke
         }
 
         /**
-         * @param policy Authorization policy. Can be either `accept` or `drop`. The default value is `accept`.
+         * @param policy Authorization policy. Can be either `accept` or `drop`. The default value is `accept`. Valid values: `accept`, `drop`.
          * 
          * @return builder
          * 
@@ -252,7 +252,7 @@ public final class GetSecurityGroupRulesArgs extends com.pulumi.resources.Invoke
         }
 
         /**
-         * @param policy Authorization policy. Can be either `accept` or `drop`. The default value is `accept`.
+         * @param policy Authorization policy. Can be either `accept` or `drop`. The default value is `accept`. Valid values: `accept`, `drop`.
          * 
          * @return builder
          * 

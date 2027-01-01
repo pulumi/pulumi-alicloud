@@ -18,7 +18,7 @@ namespace Pulumi.AliCloud.Cms.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEventNotifyPoliciesPolicyNotifyStrategyCustomTemplateEntryResult> CustomTemplateEntries;
         /// <summary>
-        /// The description.
+        /// (String) The description.
         /// </summary>
         public readonly string Description;
         /// <summary>
@@ -26,7 +26,7 @@ namespace Pulumi.AliCloud.Cms.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEventNotifyPoliciesPolicyNotifyStrategyGroupingSettingResult> GroupingSettings;
         /// <summary>
-        /// Indicates whether to ignore notifications for recovered events. `True` means no recovery notification is sent.
+        /// (Bool) Indicates whether to ignore notifications for recovered events. `True` means no recovery notification is sent.
         /// </summary>
         public readonly bool IgnoreRestoredNotification;
         /// <summary>

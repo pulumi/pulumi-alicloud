@@ -238,7 +238,7 @@ export class Listener extends pulumi.CustomResource {
      */
     declare public readonly proxyProtocolEnabled: pulumi.Output<boolean>;
     /**
-     * The ID of the region where the Network Load Balancer (NLB) instance is deployed.
+     * (String) The ID of the region where the Network Load Balancer (NLB) instance is deployed.
      * You can call the [DescribeRegions](https://www.alibabacloud.com/help/en/doc-detail/443657.html) operation to query the most recent region list.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
@@ -433,7 +433,7 @@ export interface ListenerState {
      */
     proxyProtocolEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * The ID of the region where the Network Load Balancer (NLB) instance is deployed.
+     * (String) The ID of the region where the Network Load Balancer (NLB) instance is deployed.
      * You can call the [DescribeRegions](https://www.alibabacloud.com/help/en/doc-detail/443657.html) operation to query the most recent region list.
      */
     regionId?: pulumi.Input<string | undefined>;

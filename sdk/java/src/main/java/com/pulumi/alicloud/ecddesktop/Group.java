@@ -186,70 +186,70 @@ public class Group extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.comments);
     }
     /**
-     * The number of vCPUs.
+     * (Int) The number of vCPUs.
      * 
      */
     @Export(name="cpu", refs={Integer.class}, tree="[0]")
     private Output<Integer> cpu;
 
     /**
-     * @return The number of vCPUs.
+     * @return (Int) The number of vCPUs.
      * 
      */
     public Output<Integer> cpu() {
         return this.cpu;
     }
     /**
-     * The time when the desktop group was created. The time follows the ISO 8601 standard in UTC.
+     * (String) The time when the desktop group was created. The time follows the ISO 8601 standard in UTC.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The time when the desktop group was created. The time follows the ISO 8601 standard in UTC.
+     * @return (String) The time when the desktop group was created. The time follows the ISO 8601 standard in UTC.
      * 
      */
     public Output<String> createTime() {
         return this.createTime;
     }
     /**
-     * The ID of the Alibaba Cloud account that created the desktop group.
+     * (String) The ID of the Alibaba Cloud account that created the desktop group.
      * 
      */
     @Export(name="creator", refs={String.class}, tree="[0]")
     private Output<String> creator;
 
     /**
-     * @return The ID of the Alibaba Cloud account that created the desktop group.
+     * @return (String) The ID of the Alibaba Cloud account that created the desktop group.
      * 
      */
     public Output<String> creator() {
         return this.creator;
     }
     /**
-     * The category of the data disk.
+     * (String) The category of the data disk.
      * 
      */
     @Export(name="dataDiskCategory", refs={String.class}, tree="[0]")
     private Output<String> dataDiskCategory;
 
     /**
-     * @return The category of the data disk.
+     * @return (String) The category of the data disk.
      * 
      */
     public Output<String> dataDiskCategory() {
         return this.dataDiskCategory;
     }
     /**
-     * The size of the data disk. Unit: GiB.
+     * (String) The size of the data disk. Unit: GiB.
      * 
      */
     @Export(name="dataDiskSize", refs={String.class}, tree="[0]")
     private Output<String> dataDiskSize;
 
     /**
-     * @return The size of the data disk. Unit: GiB.
+     * @return (String) The size of the data disk. Unit: GiB.
      * 
      */
     public Output<String> dataDiskSize() {
@@ -284,14 +284,14 @@ public class Group extends com.pulumi.resources.CustomResource {
         return this.directoryId;
     }
     /**
-     * The type of the directory.
+     * (String) The type of the directory.
      * 
      */
     @Export(name="directoryType", refs={String.class}, tree="[0]")
     private Output<String> directoryType;
 
     /**
-     * @return The type of the directory.
+     * @return (String) The type of the directory.
      * 
      */
     public Output<String> directoryType() {
@@ -312,42 +312,42 @@ public class Group extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.endUserIds);
     }
     /**
-     * The time when the subscription desktop group expires. The time follows the ISO 8601 standard in UTC.
+     * (String) The time when the subscription desktop group expires. The time follows the ISO 8601 standard in UTC.
      * 
      */
     @Export(name="expiredTime", refs={String.class}, tree="[0]")
     private Output<String> expiredTime;
 
     /**
-     * @return The time when the subscription desktop group expires. The time follows the ISO 8601 standard in UTC.
+     * @return (String) The time when the subscription desktop group expires. The time follows the ISO 8601 standard in UTC.
      * 
      */
     public Output<String> expiredTime() {
         return this.expiredTime;
     }
     /**
-     * The number of GPUs.
+     * (Float) The number of GPUs.
      * 
      */
     @Export(name="gpuCount", refs={Double.class}, tree="[0]")
     private Output<Double> gpuCount;
 
     /**
-     * @return The number of GPUs.
+     * @return (Float) The number of GPUs.
      * 
      */
     public Output<Double> gpuCount() {
         return this.gpuCount;
     }
     /**
-     * The GPU specifications.
+     * (String) The GPU specifications.
      * 
      */
     @Export(name="gpuSpec", refs={String.class}, tree="[0]")
     private Output<String> gpuSpec;
 
     /**
-     * @return The GPU specifications.
+     * @return (String) The GPU specifications.
      * 
      */
     public Output<String> gpuSpec() {
@@ -382,14 +382,14 @@ public class Group extends com.pulumi.resources.CustomResource {
         return this.maxDesktopsCount;
     }
     /**
-     * The memory size. Unit: MiB.
+     * (Int) The memory size. Unit: MiB.
      * 
      */
     @Export(name="memory", refs={Integer.class}, tree="[0]")
     private Output<Integer> memory;
 
     /**
-     * @return The memory size. Unit: MiB.
+     * @return (Int) The memory size. Unit: MiB.
      * 
      */
     public Output<Integer> memory() {
@@ -424,42 +424,42 @@ public class Group extends com.pulumi.resources.CustomResource {
         return this.officeSiteId;
     }
     /**
-     * The name of the office network.
+     * (String) The name of the office network.
      * 
      */
     @Export(name="officeSiteName", refs={String.class}, tree="[0]")
     private Output<String> officeSiteName;
 
     /**
-     * @return The name of the office network.
+     * @return (String) The name of the office network.
      * 
      */
     public Output<String> officeSiteName() {
         return this.officeSiteName;
     }
     /**
-     * The type of the account system of the office network.
+     * (String) The type of the account system of the office network.
      * 
      */
     @Export(name="officeSiteType", refs={String.class}, tree="[0]")
     private Output<String> officeSiteType;
 
     /**
-     * @return The type of the account system of the office network.
+     * @return (String) The type of the account system of the office network.
      * 
      */
     public Output<String> officeSiteType() {
         return this.officeSiteType;
     }
     /**
-     * The name of the desktop template.
+     * (String) The name of the desktop template.
      * 
      */
     @Export(name="ownBundleName", refs={String.class}, tree="[0]")
     private Output<String> ownBundleName;
 
     /**
-     * @return The name of the desktop template.
+     * @return (String) The name of the desktop template.
      * 
      */
     public Output<String> ownBundleName() {
@@ -494,28 +494,28 @@ public class Group extends com.pulumi.resources.CustomResource {
         return this.policyGroupId;
     }
     /**
-     * The name of the policy group.
+     * (String) The name of the policy group.
      * 
      */
     @Export(name="policyGroupName", refs={String.class}, tree="[0]")
     private Output<String> policyGroupName;
 
     /**
-     * @return The name of the policy group.
+     * @return (String) The name of the policy group.
      * 
      */
     public Output<String> policyGroupName() {
         return this.policyGroupName;
     }
     /**
-     * The type of the resource.
+     * (Int) The type of the resource.
      * 
      */
     @Export(name="resType", refs={Integer.class}, tree="[0]")
     private Output<Integer> resType;
 
     /**
-     * @return The type of the resource.
+     * @return (Int) The type of the resource.
      * 
      */
     public Output<Integer> resType() {
@@ -536,28 +536,28 @@ public class Group extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.scaleStrategyId);
     }
     /**
-     * The category of the system disk.
+     * (String) The category of the system disk.
      * 
      */
     @Export(name="systemDiskCategory", refs={String.class}, tree="[0]")
     private Output<String> systemDiskCategory;
 
     /**
-     * @return The category of the system disk.
+     * @return (String) The category of the system disk.
      * 
      */
     public Output<String> systemDiskCategory() {
         return this.systemDiskCategory;
     }
     /**
-     * The size of the system disk. Unit: GiB.
+     * (Int) The size of the system disk. Unit: GiB.
      * 
      */
     @Export(name="systemDiskSize", refs={Integer.class}, tree="[0]")
     private Output<Integer> systemDiskSize;
 
     /**
-     * @return The size of the system disk. Unit: GiB.
+     * @return (Int) The size of the system disk. Unit: GiB.
      * 
      */
     public Output<Integer> systemDiskSize() {

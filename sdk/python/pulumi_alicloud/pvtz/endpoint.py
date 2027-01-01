@@ -30,7 +30,9 @@ class EndpointArgs:
         The set of arguments for constructing a Endpoint resource.
 
         :param pulumi.Input[_builtins.str] endpoint_name: The name of the resource.
-        :param pulumi.Input[Sequence[pulumi.Input['EndpointIpConfigArgs']]] ip_configs: The Ip Configs. See `ip_configs` below. **NOTE:** In order to ensure high availability, add at least 2 and up to 6.
+        :param pulumi.Input[Sequence[pulumi.Input['EndpointIpConfigArgs']]] ip_configs: The Ip Configs. See `ip_configs` below.
+               
+               > **NOTE:** In order to ensure high availability, add at least 2 and up to 6.
         :param pulumi.Input[_builtins.str] security_group_id: The ID of the Security Group.
         :param pulumi.Input[_builtins.str] vpc_id: The VPC ID.
         :param pulumi.Input[_builtins.str] vpc_region_id: The Region of the VPC.
@@ -57,7 +59,9 @@ class EndpointArgs:
     @pulumi.getter(name="ipConfigs")
     def ip_configs(self) -> pulumi.Input[Sequence[pulumi.Input['EndpointIpConfigArgs']]]:
         """
-        The Ip Configs. See `ip_configs` below. **NOTE:** In order to ensure high availability, add at least 2 and up to 6.
+        The Ip Configs. See `ip_configs` below.
+
+        > **NOTE:** In order to ensure high availability, add at least 2 and up to 6.
         """
         return pulumi.get(self, "ip_configs")
 
@@ -115,9 +119,11 @@ class _EndpointState:
         Input properties used for looking up and filtering Endpoint resources.
 
         :param pulumi.Input[_builtins.str] endpoint_name: The name of the resource.
-        :param pulumi.Input[Sequence[pulumi.Input['EndpointIpConfigArgs']]] ip_configs: The Ip Configs. See `ip_configs` below. **NOTE:** In order to ensure high availability, add at least 2 and up to 6.
+        :param pulumi.Input[Sequence[pulumi.Input['EndpointIpConfigArgs']]] ip_configs: The Ip Configs. See `ip_configs` below.
+               
+               > **NOTE:** In order to ensure high availability, add at least 2 and up to 6.
         :param pulumi.Input[_builtins.str] security_group_id: The ID of the Security Group.
-        :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `CHANGE_FAILED`, `CHANGE_INIT`, `EXCEPTION`, `FAILED`, `INIT`, `SUCCESS`.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource. Valid values: `CHANGE_FAILED`, `CHANGE_INIT`, `EXCEPTION`, `FAILED`, `INIT`, `SUCCESS`.
         :param pulumi.Input[_builtins.str] vpc_id: The VPC ID.
         :param pulumi.Input[_builtins.str] vpc_region_id: The Region of the VPC.
         """
@@ -150,7 +156,9 @@ class _EndpointState:
     @pulumi.getter(name="ipConfigs")
     def ip_configs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['EndpointIpConfigArgs']]]]:
         """
-        The Ip Configs. See `ip_configs` below. **NOTE:** In order to ensure high availability, add at least 2 and up to 6.
+        The Ip Configs. See `ip_configs` below.
+
+        > **NOTE:** In order to ensure high availability, add at least 2 and up to 6.
         """
         return pulumi.get(self, "ip_configs")
 
@@ -174,7 +182,7 @@ class _EndpointState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource. Valid values: `CHANGE_FAILED`, `CHANGE_INIT`, `EXCEPTION`, `FAILED`, `INIT`, `SUCCESS`.
+        (String) The status of the resource. Valid values: `CHANGE_FAILED`, `CHANGE_INIT`, `EXCEPTION`, `FAILED`, `INIT`, `SUCCESS`.
         """
         return pulumi.get(self, "status")
 
@@ -289,7 +297,9 @@ class Endpoint(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] endpoint_name: The name of the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['EndpointIpConfigArgs', 'EndpointIpConfigArgsDict', 'outputs.EndpointIpConfig']]]] ip_configs: The Ip Configs. See `ip_configs` below. **NOTE:** In order to ensure high availability, add at least 2 and up to 6.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['EndpointIpConfigArgs', 'EndpointIpConfigArgsDict', 'outputs.EndpointIpConfig']]]] ip_configs: The Ip Configs. See `ip_configs` below.
+               
+               > **NOTE:** In order to ensure high availability, add at least 2 and up to 6.
         :param pulumi.Input[_builtins.str] security_group_id: The ID of the Security Group.
         :param pulumi.Input[_builtins.str] vpc_id: The VPC ID.
         :param pulumi.Input[_builtins.str] vpc_region_id: The Region of the VPC.
@@ -436,9 +446,11 @@ class Endpoint(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] endpoint_name: The name of the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['EndpointIpConfigArgs', 'EndpointIpConfigArgsDict', 'outputs.EndpointIpConfig']]]] ip_configs: The Ip Configs. See `ip_configs` below. **NOTE:** In order to ensure high availability, add at least 2 and up to 6.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['EndpointIpConfigArgs', 'EndpointIpConfigArgsDict', 'outputs.EndpointIpConfig']]]] ip_configs: The Ip Configs. See `ip_configs` below.
+               
+               > **NOTE:** In order to ensure high availability, add at least 2 and up to 6.
         :param pulumi.Input[_builtins.str] security_group_id: The ID of the Security Group.
-        :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `CHANGE_FAILED`, `CHANGE_INIT`, `EXCEPTION`, `FAILED`, `INIT`, `SUCCESS`.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource. Valid values: `CHANGE_FAILED`, `CHANGE_INIT`, `EXCEPTION`, `FAILED`, `INIT`, `SUCCESS`.
         :param pulumi.Input[_builtins.str] vpc_id: The VPC ID.
         :param pulumi.Input[_builtins.str] vpc_region_id: The Region of the VPC.
         """
@@ -484,7 +496,9 @@ class Endpoint(pulumi.CustomResource):
     @pulumi.getter(name="ipConfigs")
     def ip_configs(self) -> pulumi.Output[Sequence['outputs.EndpointIpConfig']]:
         """
-        The Ip Configs. See `ip_configs` below. **NOTE:** In order to ensure high availability, add at least 2 and up to 6.
+        The Ip Configs. See `ip_configs` below.
+
+        > **NOTE:** In order to ensure high availability, add at least 2 and up to 6.
         """
         return pulumi.get(self, "ip_configs")
 
@@ -500,7 +514,7 @@ class Endpoint(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource. Valid values: `CHANGE_FAILED`, `CHANGE_INIT`, `EXCEPTION`, `FAILED`, `INIT`, `SUCCESS`.
+        (String) The status of the resource. Valid values: `CHANGE_FAILED`, `CHANGE_INIT`, `EXCEPTION`, `FAILED`, `INIT`, `SUCCESS`.
         """
         return pulumi.get(self, "status")
 

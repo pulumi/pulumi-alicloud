@@ -20,6 +20,8 @@ import (
 //
 // > **NOTE:** Available since v1.240.0.
 //
+// > **NOTE:** Reading or importing a gateway requires the `apig:ListGatewayFeatures` permission. Changing `logConfig` additionally requires the `apig:UpdateGatewayFeature` permission.
+//
 // ## Example Usage
 //
 // # Basic Usage
@@ -30,8 +32,10 @@ import (
 // import (
 //
 //	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/apig"
+//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/log"
 //	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/resourcemanager"
 //	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/vpc"
+//	"github.com/pulumi/pulumi-random/sdk/v4/go/random"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config"
 //
@@ -60,13 +64,28 @@ import (
 //			if err != nil {
 //				return err
 //			}
+//			defaultInteger, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
+//				Max: 99999,
+//				Min: 10000,
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			defaultProject, err := log.NewProject(ctx, "default", &log.ProjectArgs{
+//				ProjectName: pulumi.Sprintf("terraform-example-%v", defaultInteger.Result),
+//				Description: pulumi.String(name),
+//			})
+//			if err != nil {
+//				return err
+//			}
 //			_, err = apig.NewGateway(ctx, "default", &apig.GatewayArgs{
 //				NetworkAccessConfig: &apig.GatewayNetworkAccessConfigArgs{
 //					Type: pulumi.String("Intranet"),
 //				},
 //				LogConfig: &apig.GatewayLogConfigArgs{
 //					Sls: &apig.GatewayLogConfigSlsArgs{
-//						Enable: pulumi.Bool(false),
+//						Enable:      pulumi.Bool(true),
+//						ProjectName: defaultProject.ProjectName,
 //					},
 //				},
 //				ResourceGroupId: pulumi.String(_default.Ids[1]),
@@ -110,13 +129,13 @@ import (
 type Gateway struct {
 	pulumi.CustomResourceState
 
-	// The source from which the gateway was created.
+	// (String) The source from which the gateway was created.
 	CreateFrom pulumi.StringOutput `pulumi:"createFrom"`
-	// The creation timestamp. Unit: milliseconds.
+	// (Int) The creation timestamp. Unit: milliseconds.
 	CreateTime pulumi.IntOutput `pulumi:"createTime"`
 	// The list of environments associated with the gateway.
 	Environments GatewayEnvironmentArrayOutput `pulumi:"environments"`
-	// Timestamp indicating when the subscription expires. Unit: milliseconds.
+	// (Int) Timestamp indicating when the subscription expires. Unit: milliseconds.
 	ExpireTime pulumi.IntOutput `pulumi:"expireTime"`
 	// Gateway instance edition. Valid values:
 	// - Professional: Standard instance.
@@ -131,36 +150,52 @@ type Gateway struct {
 	GatewayType pulumi.StringOutput `pulumi:"gatewayType"`
 	// The list of Gateway ingress addresses.
 	LoadBalancers GatewayLoadBalancerArrayOutput `pulumi:"loadBalancers"`
-	// The log configuration for the gateway instance. See `logConfig` below. **Note: The parameter is immutable after resource creation.**
+	// The log configuration for the gateway instance. See `logConfig` below. Removing this block disables SLS logging and clears the SLS project configured on the gateway.
 	LogConfig GatewayLogConfigPtrOutput `pulumi:"logConfig"`
 	// The network access type of the gateway instance. See `networkAccessConfig` below. **Note: The parameter is immutable after resource creation.**
 	NetworkAccessConfig GatewayNetworkAccessConfigPtrOutput `pulumi:"networkAccessConfig"`
 	// Payment type. Valid values:
-	// - PayAsYouGo: Pay-as-you-go.
-	// - Subscription: Subscription.
+	// - `PayAsYouGo`: Pay-as-you-go.
+	// - `Subscription`: Subscription.
 	PaymentType pulumi.StringOutput `pulumi:"paymentType"`
 	// The ID of the destination resource group.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
 	// The security group of the gateway.
 	SecurityGroups GatewaySecurityGroupArrayOutput `pulumi:"securityGroups"`
-	// Gateway specification:
-	// - apigw.small.x1: Small specification.
+	// Gateway specification. Supported values:
+	// - `apigw.small.x1`: Small specification.
+	// - `apigw.small.x2`: Small specification 2.
+	// - `apigw.small.x4`: Small specification 4.
+	// - `apigw.medium.x1`: Medium specification.
+	// - `apigw.medium.x2`: Medium specification 2.
+	// - `apigw.medium.x3`: Medium specification 3.
+	// - `apigw.large.x1`: Large specification.
+	// - `apigw.large.x2`: Large specification 2.
+	// - `apigw.large.x3`: Large specification 3.
+	// - `apigw.large.x4`: Large specification 4.
+	// - `apigw.dev.x1`: Developer specification.
+	// - `apigw.serverless.v2`: API multi-tenant Serverless V2 specification.
+	// - `aigw.serverless.v2`: General V2 transition specification for AI Serverless.
+	// - `aigw.serverless.v2.standard`: AI multi-tenant V2 standard specification.
+	// - `aigw.serverless.v2.enterprise`: AI multi-tenant V2 enterprise specification.
+	//
+	// > **NOTE:** `spec` is required when `gatewayEdition` is `Serverless` or `MultiTenantServerless`. `apigw.serverless.v2` is allowed only with the API `gatewayType`; `aigw.serverless.v2` is a transitional V2 input that must be normalized by `gatewayMode` or the request is rejected.
 	Spec pulumi.StringPtrOutput `pulumi:"spec"`
-	// The status of the gateway.
+	// (String) The status of the load balancer.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The tag of the resource
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
-	// The target version of the gateway instance.
+	// (String) The target version of the gateway instance.
 	TargetVersion pulumi.StringOutput `pulumi:"targetVersion"`
-	// The timestamp when the gateway was last updated. Unit: milliseconds.
+	// (Int) The timestamp when the gateway was last updated. Unit: milliseconds.
 	UpdateTime pulumi.IntOutput `pulumi:"updateTime"`
-	// The current running version of the gateway instance.
+	// (String) The current running version of the gateway instance.
 	Version pulumi.StringOutput `pulumi:"version"`
 	// The Virtual Private Cloud (VPC) associated with the gateway. See `vpc` below.
 	Vpc GatewayVpcPtrOutput `pulumi:"vpc"`
 	// The vSwitch associated with the gateway. See `vswitch` below.
 	Vswitch GatewayVswitchPtrOutput `pulumi:"vswitch"`
-	// The availability zone selection option for the gateway. See `zoneConfig` below. **Note: The parameter is immutable after resource creation.**
+	// The availability zone selection option for the gateway. See `zoneConfig` below. **Note: The parameter is immutable after resource creation. This parameter is not returned by the API and must be manually configured after import.**
 	ZoneConfig GatewayZoneConfigOutput `pulumi:"zoneConfig"`
 	// The list of zones associated with the gateway. See `zones` below.
 	Zones GatewayZoneArrayOutput `pulumi:"zones"`
@@ -202,13 +237,13 @@ func GetGateway(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Gateway resources.
 type gatewayState struct {
-	// The source from which the gateway was created.
+	// (String) The source from which the gateway was created.
 	CreateFrom *string `pulumi:"createFrom"`
-	// The creation timestamp. Unit: milliseconds.
+	// (Int) The creation timestamp. Unit: milliseconds.
 	CreateTime *int `pulumi:"createTime"`
 	// The list of environments associated with the gateway.
 	Environments []GatewayEnvironment `pulumi:"environments"`
-	// Timestamp indicating when the subscription expires. Unit: milliseconds.
+	// (Int) Timestamp indicating when the subscription expires. Unit: milliseconds.
 	ExpireTime *int `pulumi:"expireTime"`
 	// Gateway instance edition. Valid values:
 	// - Professional: Standard instance.
@@ -223,49 +258,65 @@ type gatewayState struct {
 	GatewayType *string `pulumi:"gatewayType"`
 	// The list of Gateway ingress addresses.
 	LoadBalancers []GatewayLoadBalancer `pulumi:"loadBalancers"`
-	// The log configuration for the gateway instance. See `logConfig` below. **Note: The parameter is immutable after resource creation.**
+	// The log configuration for the gateway instance. See `logConfig` below. Removing this block disables SLS logging and clears the SLS project configured on the gateway.
 	LogConfig *GatewayLogConfig `pulumi:"logConfig"`
 	// The network access type of the gateway instance. See `networkAccessConfig` below. **Note: The parameter is immutable after resource creation.**
 	NetworkAccessConfig *GatewayNetworkAccessConfig `pulumi:"networkAccessConfig"`
 	// Payment type. Valid values:
-	// - PayAsYouGo: Pay-as-you-go.
-	// - Subscription: Subscription.
+	// - `PayAsYouGo`: Pay-as-you-go.
+	// - `Subscription`: Subscription.
 	PaymentType *string `pulumi:"paymentType"`
 	// The ID of the destination resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// The security group of the gateway.
 	SecurityGroups []GatewaySecurityGroup `pulumi:"securityGroups"`
-	// Gateway specification:
-	// - apigw.small.x1: Small specification.
+	// Gateway specification. Supported values:
+	// - `apigw.small.x1`: Small specification.
+	// - `apigw.small.x2`: Small specification 2.
+	// - `apigw.small.x4`: Small specification 4.
+	// - `apigw.medium.x1`: Medium specification.
+	// - `apigw.medium.x2`: Medium specification 2.
+	// - `apigw.medium.x3`: Medium specification 3.
+	// - `apigw.large.x1`: Large specification.
+	// - `apigw.large.x2`: Large specification 2.
+	// - `apigw.large.x3`: Large specification 3.
+	// - `apigw.large.x4`: Large specification 4.
+	// - `apigw.dev.x1`: Developer specification.
+	// - `apigw.serverless.v2`: API multi-tenant Serverless V2 specification.
+	// - `aigw.serverless.v2`: General V2 transition specification for AI Serverless.
+	// - `aigw.serverless.v2.standard`: AI multi-tenant V2 standard specification.
+	// - `aigw.serverless.v2.enterprise`: AI multi-tenant V2 enterprise specification.
+	//
+	// > **NOTE:** `spec` is required when `gatewayEdition` is `Serverless` or `MultiTenantServerless`. `apigw.serverless.v2` is allowed only with the API `gatewayType`; `aigw.serverless.v2` is a transitional V2 input that must be normalized by `gatewayMode` or the request is rejected.
 	Spec *string `pulumi:"spec"`
-	// The status of the gateway.
+	// (String) The status of the load balancer.
 	Status *string `pulumi:"status"`
 	// The tag of the resource
 	Tags map[string]string `pulumi:"tags"`
-	// The target version of the gateway instance.
+	// (String) The target version of the gateway instance.
 	TargetVersion *string `pulumi:"targetVersion"`
-	// The timestamp when the gateway was last updated. Unit: milliseconds.
+	// (Int) The timestamp when the gateway was last updated. Unit: milliseconds.
 	UpdateTime *int `pulumi:"updateTime"`
-	// The current running version of the gateway instance.
+	// (String) The current running version of the gateway instance.
 	Version *string `pulumi:"version"`
 	// The Virtual Private Cloud (VPC) associated with the gateway. See `vpc` below.
 	Vpc *GatewayVpc `pulumi:"vpc"`
 	// The vSwitch associated with the gateway. See `vswitch` below.
 	Vswitch *GatewayVswitch `pulumi:"vswitch"`
-	// The availability zone selection option for the gateway. See `zoneConfig` below. **Note: The parameter is immutable after resource creation.**
+	// The availability zone selection option for the gateway. See `zoneConfig` below. **Note: The parameter is immutable after resource creation. This parameter is not returned by the API and must be manually configured after import.**
 	ZoneConfig *GatewayZoneConfig `pulumi:"zoneConfig"`
 	// The list of zones associated with the gateway. See `zones` below.
 	Zones []GatewayZone `pulumi:"zones"`
 }
 
 type GatewayState struct {
-	// The source from which the gateway was created.
+	// (String) The source from which the gateway was created.
 	CreateFrom pulumi.StringPtrInput
-	// The creation timestamp. Unit: milliseconds.
+	// (Int) The creation timestamp. Unit: milliseconds.
 	CreateTime pulumi.IntPtrInput
 	// The list of environments associated with the gateway.
 	Environments GatewayEnvironmentArrayInput
-	// Timestamp indicating when the subscription expires. Unit: milliseconds.
+	// (Int) Timestamp indicating when the subscription expires. Unit: milliseconds.
 	ExpireTime pulumi.IntPtrInput
 	// Gateway instance edition. Valid values:
 	// - Professional: Standard instance.
@@ -280,36 +331,52 @@ type GatewayState struct {
 	GatewayType pulumi.StringPtrInput
 	// The list of Gateway ingress addresses.
 	LoadBalancers GatewayLoadBalancerArrayInput
-	// The log configuration for the gateway instance. See `logConfig` below. **Note: The parameter is immutable after resource creation.**
+	// The log configuration for the gateway instance. See `logConfig` below. Removing this block disables SLS logging and clears the SLS project configured on the gateway.
 	LogConfig GatewayLogConfigPtrInput
 	// The network access type of the gateway instance. See `networkAccessConfig` below. **Note: The parameter is immutable after resource creation.**
 	NetworkAccessConfig GatewayNetworkAccessConfigPtrInput
 	// Payment type. Valid values:
-	// - PayAsYouGo: Pay-as-you-go.
-	// - Subscription: Subscription.
+	// - `PayAsYouGo`: Pay-as-you-go.
+	// - `Subscription`: Subscription.
 	PaymentType pulumi.StringPtrInput
 	// The ID of the destination resource group.
 	ResourceGroupId pulumi.StringPtrInput
 	// The security group of the gateway.
 	SecurityGroups GatewaySecurityGroupArrayInput
-	// Gateway specification:
-	// - apigw.small.x1: Small specification.
+	// Gateway specification. Supported values:
+	// - `apigw.small.x1`: Small specification.
+	// - `apigw.small.x2`: Small specification 2.
+	// - `apigw.small.x4`: Small specification 4.
+	// - `apigw.medium.x1`: Medium specification.
+	// - `apigw.medium.x2`: Medium specification 2.
+	// - `apigw.medium.x3`: Medium specification 3.
+	// - `apigw.large.x1`: Large specification.
+	// - `apigw.large.x2`: Large specification 2.
+	// - `apigw.large.x3`: Large specification 3.
+	// - `apigw.large.x4`: Large specification 4.
+	// - `apigw.dev.x1`: Developer specification.
+	// - `apigw.serverless.v2`: API multi-tenant Serverless V2 specification.
+	// - `aigw.serverless.v2`: General V2 transition specification for AI Serverless.
+	// - `aigw.serverless.v2.standard`: AI multi-tenant V2 standard specification.
+	// - `aigw.serverless.v2.enterprise`: AI multi-tenant V2 enterprise specification.
+	//
+	// > **NOTE:** `spec` is required when `gatewayEdition` is `Serverless` or `MultiTenantServerless`. `apigw.serverless.v2` is allowed only with the API `gatewayType`; `aigw.serverless.v2` is a transitional V2 input that must be normalized by `gatewayMode` or the request is rejected.
 	Spec pulumi.StringPtrInput
-	// The status of the gateway.
+	// (String) The status of the load balancer.
 	Status pulumi.StringPtrInput
 	// The tag of the resource
 	Tags pulumi.StringMapInput
-	// The target version of the gateway instance.
+	// (String) The target version of the gateway instance.
 	TargetVersion pulumi.StringPtrInput
-	// The timestamp when the gateway was last updated. Unit: milliseconds.
+	// (Int) The timestamp when the gateway was last updated. Unit: milliseconds.
 	UpdateTime pulumi.IntPtrInput
-	// The current running version of the gateway instance.
+	// (String) The current running version of the gateway instance.
 	Version pulumi.StringPtrInput
 	// The Virtual Private Cloud (VPC) associated with the gateway. See `vpc` below.
 	Vpc GatewayVpcPtrInput
 	// The vSwitch associated with the gateway. See `vswitch` below.
 	Vswitch GatewayVswitchPtrInput
-	// The availability zone selection option for the gateway. See `zoneConfig` below. **Note: The parameter is immutable after resource creation.**
+	// The availability zone selection option for the gateway. See `zoneConfig` below. **Note: The parameter is immutable after resource creation. This parameter is not returned by the API and must be manually configured after import.**
 	ZoneConfig GatewayZoneConfigPtrInput
 	// The list of zones associated with the gateway. See `zones` below.
 	Zones GatewayZoneArrayInput
@@ -337,18 +404,34 @@ type gatewayArgs struct {
 	// - API: API Gateway
 	// - AI: AI Gateway
 	GatewayType *string `pulumi:"gatewayType"`
-	// The log configuration for the gateway instance. See `logConfig` below. **Note: The parameter is immutable after resource creation.**
+	// The log configuration for the gateway instance. See `logConfig` below. Removing this block disables SLS logging and clears the SLS project configured on the gateway.
 	LogConfig *GatewayLogConfig `pulumi:"logConfig"`
 	// The network access type of the gateway instance. See `networkAccessConfig` below. **Note: The parameter is immutable after resource creation.**
 	NetworkAccessConfig *GatewayNetworkAccessConfig `pulumi:"networkAccessConfig"`
 	// Payment type. Valid values:
-	// - PayAsYouGo: Pay-as-you-go.
-	// - Subscription: Subscription.
+	// - `PayAsYouGo`: Pay-as-you-go.
+	// - `Subscription`: Subscription.
 	PaymentType string `pulumi:"paymentType"`
 	// The ID of the destination resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// Gateway specification:
-	// - apigw.small.x1: Small specification.
+	// Gateway specification. Supported values:
+	// - `apigw.small.x1`: Small specification.
+	// - `apigw.small.x2`: Small specification 2.
+	// - `apigw.small.x4`: Small specification 4.
+	// - `apigw.medium.x1`: Medium specification.
+	// - `apigw.medium.x2`: Medium specification 2.
+	// - `apigw.medium.x3`: Medium specification 3.
+	// - `apigw.large.x1`: Large specification.
+	// - `apigw.large.x2`: Large specification 2.
+	// - `apigw.large.x3`: Large specification 3.
+	// - `apigw.large.x4`: Large specification 4.
+	// - `apigw.dev.x1`: Developer specification.
+	// - `apigw.serverless.v2`: API multi-tenant Serverless V2 specification.
+	// - `aigw.serverless.v2`: General V2 transition specification for AI Serverless.
+	// - `aigw.serverless.v2.standard`: AI multi-tenant V2 standard specification.
+	// - `aigw.serverless.v2.enterprise`: AI multi-tenant V2 enterprise specification.
+	//
+	// > **NOTE:** `spec` is required when `gatewayEdition` is `Serverless` or `MultiTenantServerless`. `apigw.serverless.v2` is allowed only with the API `gatewayType`; `aigw.serverless.v2` is a transitional V2 input that must be normalized by `gatewayMode` or the request is rejected.
 	Spec *string `pulumi:"spec"`
 	// The tag of the resource
 	Tags map[string]string `pulumi:"tags"`
@@ -356,7 +439,7 @@ type gatewayArgs struct {
 	Vpc *GatewayVpc `pulumi:"vpc"`
 	// The vSwitch associated with the gateway. See `vswitch` below.
 	Vswitch *GatewayVswitch `pulumi:"vswitch"`
-	// The availability zone selection option for the gateway. See `zoneConfig` below. **Note: The parameter is immutable after resource creation.**
+	// The availability zone selection option for the gateway. See `zoneConfig` below. **Note: The parameter is immutable after resource creation. This parameter is not returned by the API and must be manually configured after import.**
 	ZoneConfig GatewayZoneConfig `pulumi:"zoneConfig"`
 	// The list of zones associated with the gateway. See `zones` below.
 	Zones []GatewayZone `pulumi:"zones"`
@@ -375,18 +458,34 @@ type GatewayArgs struct {
 	// - API: API Gateway
 	// - AI: AI Gateway
 	GatewayType pulumi.StringPtrInput
-	// The log configuration for the gateway instance. See `logConfig` below. **Note: The parameter is immutable after resource creation.**
+	// The log configuration for the gateway instance. See `logConfig` below. Removing this block disables SLS logging and clears the SLS project configured on the gateway.
 	LogConfig GatewayLogConfigPtrInput
 	// The network access type of the gateway instance. See `networkAccessConfig` below. **Note: The parameter is immutable after resource creation.**
 	NetworkAccessConfig GatewayNetworkAccessConfigPtrInput
 	// Payment type. Valid values:
-	// - PayAsYouGo: Pay-as-you-go.
-	// - Subscription: Subscription.
+	// - `PayAsYouGo`: Pay-as-you-go.
+	// - `Subscription`: Subscription.
 	PaymentType pulumi.StringInput
 	// The ID of the destination resource group.
 	ResourceGroupId pulumi.StringPtrInput
-	// Gateway specification:
-	// - apigw.small.x1: Small specification.
+	// Gateway specification. Supported values:
+	// - `apigw.small.x1`: Small specification.
+	// - `apigw.small.x2`: Small specification 2.
+	// - `apigw.small.x4`: Small specification 4.
+	// - `apigw.medium.x1`: Medium specification.
+	// - `apigw.medium.x2`: Medium specification 2.
+	// - `apigw.medium.x3`: Medium specification 3.
+	// - `apigw.large.x1`: Large specification.
+	// - `apigw.large.x2`: Large specification 2.
+	// - `apigw.large.x3`: Large specification 3.
+	// - `apigw.large.x4`: Large specification 4.
+	// - `apigw.dev.x1`: Developer specification.
+	// - `apigw.serverless.v2`: API multi-tenant Serverless V2 specification.
+	// - `aigw.serverless.v2`: General V2 transition specification for AI Serverless.
+	// - `aigw.serverless.v2.standard`: AI multi-tenant V2 standard specification.
+	// - `aigw.serverless.v2.enterprise`: AI multi-tenant V2 enterprise specification.
+	//
+	// > **NOTE:** `spec` is required when `gatewayEdition` is `Serverless` or `MultiTenantServerless`. `apigw.serverless.v2` is allowed only with the API `gatewayType`; `aigw.serverless.v2` is a transitional V2 input that must be normalized by `gatewayMode` or the request is rejected.
 	Spec pulumi.StringPtrInput
 	// The tag of the resource
 	Tags pulumi.StringMapInput
@@ -394,7 +493,7 @@ type GatewayArgs struct {
 	Vpc GatewayVpcPtrInput
 	// The vSwitch associated with the gateway. See `vswitch` below.
 	Vswitch GatewayVswitchPtrInput
-	// The availability zone selection option for the gateway. See `zoneConfig` below. **Note: The parameter is immutable after resource creation.**
+	// The availability zone selection option for the gateway. See `zoneConfig` below. **Note: The parameter is immutable after resource creation. This parameter is not returned by the API and must be manually configured after import.**
 	ZoneConfig GatewayZoneConfigInput
 	// The list of zones associated with the gateway. See `zones` below.
 	Zones GatewayZoneArrayInput
@@ -487,12 +586,12 @@ func (o GatewayOutput) ToGatewayOutputWithContext(ctx context.Context) GatewayOu
 	return o
 }
 
-// The source from which the gateway was created.
+// (String) The source from which the gateway was created.
 func (o GatewayOutput) CreateFrom() pulumi.StringOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.StringOutput { return v.CreateFrom }).(pulumi.StringOutput)
 }
 
-// The creation timestamp. Unit: milliseconds.
+// (Int) The creation timestamp. Unit: milliseconds.
 func (o GatewayOutput) CreateTime() pulumi.IntOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.IntOutput { return v.CreateTime }).(pulumi.IntOutput)
 }
@@ -502,7 +601,7 @@ func (o GatewayOutput) Environments() GatewayEnvironmentArrayOutput {
 	return o.ApplyT(func(v *Gateway) GatewayEnvironmentArrayOutput { return v.Environments }).(GatewayEnvironmentArrayOutput)
 }
 
-// Timestamp indicating when the subscription expires. Unit: milliseconds.
+// (Int) Timestamp indicating when the subscription expires. Unit: milliseconds.
 func (o GatewayOutput) ExpireTime() pulumi.IntOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.IntOutput { return v.ExpireTime }).(pulumi.IntOutput)
 }
@@ -532,7 +631,7 @@ func (o GatewayOutput) LoadBalancers() GatewayLoadBalancerArrayOutput {
 	return o.ApplyT(func(v *Gateway) GatewayLoadBalancerArrayOutput { return v.LoadBalancers }).(GatewayLoadBalancerArrayOutput)
 }
 
-// The log configuration for the gateway instance. See `logConfig` below. **Note: The parameter is immutable after resource creation.**
+// The log configuration for the gateway instance. See `logConfig` below. Removing this block disables SLS logging and clears the SLS project configured on the gateway.
 func (o GatewayOutput) LogConfig() GatewayLogConfigPtrOutput {
 	return o.ApplyT(func(v *Gateway) GatewayLogConfigPtrOutput { return v.LogConfig }).(GatewayLogConfigPtrOutput)
 }
@@ -543,8 +642,8 @@ func (o GatewayOutput) NetworkAccessConfig() GatewayNetworkAccessConfigPtrOutput
 }
 
 // Payment type. Valid values:
-// - PayAsYouGo: Pay-as-you-go.
-// - Subscription: Subscription.
+// - `PayAsYouGo`: Pay-as-you-go.
+// - `Subscription`: Subscription.
 func (o GatewayOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.StringOutput { return v.PaymentType }).(pulumi.StringOutput)
 }
@@ -559,13 +658,29 @@ func (o GatewayOutput) SecurityGroups() GatewaySecurityGroupArrayOutput {
 	return o.ApplyT(func(v *Gateway) GatewaySecurityGroupArrayOutput { return v.SecurityGroups }).(GatewaySecurityGroupArrayOutput)
 }
 
-// Gateway specification:
-// - apigw.small.x1: Small specification.
+// Gateway specification. Supported values:
+// - `apigw.small.x1`: Small specification.
+// - `apigw.small.x2`: Small specification 2.
+// - `apigw.small.x4`: Small specification 4.
+// - `apigw.medium.x1`: Medium specification.
+// - `apigw.medium.x2`: Medium specification 2.
+// - `apigw.medium.x3`: Medium specification 3.
+// - `apigw.large.x1`: Large specification.
+// - `apigw.large.x2`: Large specification 2.
+// - `apigw.large.x3`: Large specification 3.
+// - `apigw.large.x4`: Large specification 4.
+// - `apigw.dev.x1`: Developer specification.
+// - `apigw.serverless.v2`: API multi-tenant Serverless V2 specification.
+// - `aigw.serverless.v2`: General V2 transition specification for AI Serverless.
+// - `aigw.serverless.v2.standard`: AI multi-tenant V2 standard specification.
+// - `aigw.serverless.v2.enterprise`: AI multi-tenant V2 enterprise specification.
+//
+// > **NOTE:** `spec` is required when `gatewayEdition` is `Serverless` or `MultiTenantServerless`. `apigw.serverless.v2` is allowed only with the API `gatewayType`; `aigw.serverless.v2` is a transitional V2 input that must be normalized by `gatewayMode` or the request is rejected.
 func (o GatewayOutput) Spec() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.StringPtrOutput { return v.Spec }).(pulumi.StringPtrOutput)
 }
 
-// The status of the gateway.
+// (String) The status of the load balancer.
 func (o GatewayOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
@@ -575,17 +690,17 @@ func (o GatewayOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The target version of the gateway instance.
+// (String) The target version of the gateway instance.
 func (o GatewayOutput) TargetVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.StringOutput { return v.TargetVersion }).(pulumi.StringOutput)
 }
 
-// The timestamp when the gateway was last updated. Unit: milliseconds.
+// (Int) The timestamp when the gateway was last updated. Unit: milliseconds.
 func (o GatewayOutput) UpdateTime() pulumi.IntOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.IntOutput { return v.UpdateTime }).(pulumi.IntOutput)
 }
 
-// The current running version of the gateway instance.
+// (String) The current running version of the gateway instance.
 func (o GatewayOutput) Version() pulumi.StringOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.StringOutput { return v.Version }).(pulumi.StringOutput)
 }
@@ -600,7 +715,7 @@ func (o GatewayOutput) Vswitch() GatewayVswitchPtrOutput {
 	return o.ApplyT(func(v *Gateway) GatewayVswitchPtrOutput { return v.Vswitch }).(GatewayVswitchPtrOutput)
 }
 
-// The availability zone selection option for the gateway. See `zoneConfig` below. **Note: The parameter is immutable after resource creation.**
+// The availability zone selection option for the gateway. See `zoneConfig` below. **Note: The parameter is immutable after resource creation. This parameter is not returned by the API and must be manually configured after import.**
 func (o GatewayOutput) ZoneConfig() GatewayZoneConfigOutput {
 	return o.ApplyT(func(v *Gateway) GatewayZoneConfigOutput { return v.ZoneConfig }).(GatewayZoneConfigOutput)
 }

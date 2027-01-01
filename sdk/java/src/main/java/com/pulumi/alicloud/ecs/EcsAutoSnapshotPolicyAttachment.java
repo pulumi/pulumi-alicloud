@@ -130,14 +130,14 @@ public class EcsAutoSnapshotPolicyAttachment extends com.pulumi.resources.Custom
         return this.diskId;
     }
     /**
-     * (Available since v1.271.0) The ID of the region where the automatic snapshot policy and the cloud disk are located.
+     * (String, Available since v1.271.0) The ID of the region where the automatic snapshot policy and the cloud disk are located.
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return (Available since v1.271.0) The ID of the region where the automatic snapshot policy and the cloud disk are located.
+     * @return (String, Available since v1.271.0) The ID of the region where the automatic snapshot policy and the cloud disk are located.
      * 
      */
     public Output<String> regionId() {

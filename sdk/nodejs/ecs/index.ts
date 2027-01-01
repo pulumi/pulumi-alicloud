@@ -40,6 +40,11 @@ export type DedicatedHost = import("./dedicatedHost").DedicatedHost;
 export const DedicatedHost: typeof import("./dedicatedHost").DedicatedHost = null as any;
 utilities.lazyLoad(exports, ["DedicatedHost"], () => require("./dedicatedHost"));
 
+export { DiagnosticReportArgs, DiagnosticReportState } from "./diagnosticReport";
+export type DiagnosticReport = import("./diagnosticReport").DiagnosticReport;
+export const DiagnosticReport: typeof import("./diagnosticReport").DiagnosticReport = null as any;
+utilities.lazyLoad(exports, ["DiagnosticReport"], () => require("./diagnosticReport"));
+
 export { DiskArgs, DiskState } from "./disk";
 export type Disk = import("./disk").Disk;
 export const Disk: typeof import("./disk").Disk = null as any;
@@ -185,6 +190,11 @@ export const getActivations: typeof import("./getActivations").getActivations = 
 export const getActivationsOutput: typeof import("./getActivations").getActivationsOutput = null as any;
 utilities.lazyLoad(exports, ["getActivations","getActivationsOutput"], () => require("./getActivations"));
 
+export { GetAutoProvisioningGroupsArgs, GetAutoProvisioningGroupsResult, GetAutoProvisioningGroupsOutputArgs } from "./getAutoProvisioningGroups";
+export const getAutoProvisioningGroups: typeof import("./getAutoProvisioningGroups").getAutoProvisioningGroups = null as any;
+export const getAutoProvisioningGroupsOutput: typeof import("./getAutoProvisioningGroups").getAutoProvisioningGroupsOutput = null as any;
+utilities.lazyLoad(exports, ["getAutoProvisioningGroups","getAutoProvisioningGroupsOutput"], () => require("./getAutoProvisioningGroups"));
+
 export { GetAutoSnapshotPoliciesArgs, GetAutoSnapshotPoliciesResult, GetAutoSnapshotPoliciesOutputArgs } from "./getAutoSnapshotPolicies";
 export const getAutoSnapshotPolicies: typeof import("./getAutoSnapshotPolicies").getAutoSnapshotPolicies = null as any;
 export const getAutoSnapshotPoliciesOutput: typeof import("./getAutoSnapshotPolicies").getAutoSnapshotPoliciesOutput = null as any;
@@ -300,6 +310,11 @@ export const getHpcClusters: typeof import("./getHpcClusters").getHpcClusters = 
 export const getHpcClustersOutput: typeof import("./getHpcClusters").getHpcClustersOutput = null as any;
 utilities.lazyLoad(exports, ["getHpcClusters","getHpcClustersOutput"], () => require("./getHpcClusters"));
 
+export { GetImagePipelineExecutionsArgs, GetImagePipelineExecutionsResult, GetImagePipelineExecutionsOutputArgs } from "./getImagePipelineExecutions";
+export const getImagePipelineExecutions: typeof import("./getImagePipelineExecutions").getImagePipelineExecutions = null as any;
+export const getImagePipelineExecutionsOutput: typeof import("./getImagePipelineExecutions").getImagePipelineExecutionsOutput = null as any;
+utilities.lazyLoad(exports, ["getImagePipelineExecutions","getImagePipelineExecutionsOutput"], () => require("./getImagePipelineExecutions"));
+
 export { GetImagesArgs, GetImagesResult, GetImagesOutputArgs } from "./getImages";
 export const getImages: typeof import("./getImages").getImages = null as any;
 export const getImagesOutput: typeof import("./getImages").getImagesOutput = null as any;
@@ -334,6 +349,11 @@ export { GetNetworkInterfacesArgs, GetNetworkInterfacesResult, GetNetworkInterfa
 export const getNetworkInterfaces: typeof import("./getNetworkInterfaces").getNetworkInterfaces = null as any;
 export const getNetworkInterfacesOutput: typeof import("./getNetworkInterfaces").getNetworkInterfacesOutput = null as any;
 utilities.lazyLoad(exports, ["getNetworkInterfaces","getNetworkInterfacesOutput"], () => require("./getNetworkInterfaces"));
+
+export { GetPlanMaintenanceWindowsArgs, GetPlanMaintenanceWindowsResult, GetPlanMaintenanceWindowsOutputArgs } from "./getPlanMaintenanceWindows";
+export const getPlanMaintenanceWindows: typeof import("./getPlanMaintenanceWindows").getPlanMaintenanceWindows = null as any;
+export const getPlanMaintenanceWindowsOutput: typeof import("./getPlanMaintenanceWindows").getPlanMaintenanceWindowsOutput = null as any;
+utilities.lazyLoad(exports, ["getPlanMaintenanceWindows","getPlanMaintenanceWindowsOutput"], () => require("./getPlanMaintenanceWindows"));
 
 export { GetSecurityGroupRulesArgs, GetSecurityGroupRulesResult, GetSecurityGroupRulesOutputArgs } from "./getSecurityGroupRules";
 export const getSecurityGroupRules: typeof import("./getSecurityGroupRules").getSecurityGroupRules = null as any;
@@ -405,6 +425,11 @@ export type LaunchTemplate = import("./launchTemplate").LaunchTemplate;
 export const LaunchTemplate: typeof import("./launchTemplate").LaunchTemplate = null as any;
 utilities.lazyLoad(exports, ["LaunchTemplate"], () => require("./launchTemplate"));
 
+export { PlanMaintenanceWindowArgs, PlanMaintenanceWindowState } from "./planMaintenanceWindow";
+export type PlanMaintenanceWindow = import("./planMaintenanceWindow").PlanMaintenanceWindow;
+export const PlanMaintenanceWindow: typeof import("./planMaintenanceWindow").PlanMaintenanceWindow = null as any;
+utilities.lazyLoad(exports, ["PlanMaintenanceWindow"], () => require("./planMaintenanceWindow"));
+
 export { RamRoleAttachmentArgs, RamRoleAttachmentState } from "./ramRoleAttachment";
 export type RamRoleAttachment = import("./ramRoleAttachment").RamRoleAttachment;
 export const RamRoleAttachment: typeof import("./ramRoleAttachment").RamRoleAttachment = null as any;
@@ -429,6 +454,11 @@ export { SnapshotArgs, SnapshotState } from "./snapshot";
 export type Snapshot = import("./snapshot").Snapshot;
 export const Snapshot: typeof import("./snapshot").Snapshot = null as any;
 utilities.lazyLoad(exports, ["Snapshot"], () => require("./snapshot"));
+
+export { SnapshotLockArgs, SnapshotLockState } from "./snapshotLock";
+export type SnapshotLock = import("./snapshotLock").SnapshotLock;
+export const SnapshotLock: typeof import("./snapshotLock").SnapshotLock = null as any;
+utilities.lazyLoad(exports, ["SnapshotLock"], () => require("./snapshotLock"));
 
 export { SnapshotPolicyArgs, SnapshotPolicyState } from "./snapshotPolicy";
 export type SnapshotPolicy = import("./snapshotPolicy").SnapshotPolicy;
@@ -459,6 +489,8 @@ const _module = {
                 return new CopyImage(name, <any>undefined, { urn })
             case "alicloud:ecs/dedicatedHost:DedicatedHost":
                 return new DedicatedHost(name, <any>undefined, { urn })
+            case "alicloud:ecs/diagnosticReport:DiagnosticReport":
+                return new DiagnosticReport(name, <any>undefined, { urn })
             case "alicloud:ecs/disk:Disk":
                 return new Disk(name, <any>undefined, { urn })
             case "alicloud:ecs/diskAttachment:DiskAttachment":
@@ -537,6 +569,8 @@ const _module = {
                 return new KeyPairAttachment(name, <any>undefined, { urn })
             case "alicloud:ecs/launchTemplate:LaunchTemplate":
                 return new LaunchTemplate(name, <any>undefined, { urn })
+            case "alicloud:ecs/planMaintenanceWindow:PlanMaintenanceWindow":
+                return new PlanMaintenanceWindow(name, <any>undefined, { urn })
             case "alicloud:ecs/ramRoleAttachment:RamRoleAttachment":
                 return new RamRoleAttachment(name, <any>undefined, { urn })
             case "alicloud:ecs/reservedInstance:ReservedInstance":
@@ -547,6 +581,8 @@ const _module = {
                 return new SecurityGroupRule(name, <any>undefined, { urn })
             case "alicloud:ecs/snapshot:Snapshot":
                 return new Snapshot(name, <any>undefined, { urn })
+            case "alicloud:ecs/snapshotLock:SnapshotLock":
+                return new SnapshotLock(name, <any>undefined, { urn })
             case "alicloud:ecs/snapshotPolicy:SnapshotPolicy":
                 return new SnapshotPolicy(name, <any>undefined, { urn })
             case "alicloud:ecs/storageCapacityUnit:StorageCapacityUnit":
@@ -563,6 +599,7 @@ pulumi.runtime.registerResourceModule("alicloud", "ecs/capacityReservation", _mo
 pulumi.runtime.registerResourceModule("alicloud", "ecs/command", _module)
 pulumi.runtime.registerResourceModule("alicloud", "ecs/copyImage", _module)
 pulumi.runtime.registerResourceModule("alicloud", "ecs/dedicatedHost", _module)
+pulumi.runtime.registerResourceModule("alicloud", "ecs/diagnosticReport", _module)
 pulumi.runtime.registerResourceModule("alicloud", "ecs/disk", _module)
 pulumi.runtime.registerResourceModule("alicloud", "ecs/diskAttachment", _module)
 pulumi.runtime.registerResourceModule("alicloud", "ecs/diskDefaultKmsKey", _module)
@@ -602,10 +639,12 @@ pulumi.runtime.registerResourceModule("alicloud", "ecs/instance", _module)
 pulumi.runtime.registerResourceModule("alicloud", "ecs/keyPair", _module)
 pulumi.runtime.registerResourceModule("alicloud", "ecs/keyPairAttachment", _module)
 pulumi.runtime.registerResourceModule("alicloud", "ecs/launchTemplate", _module)
+pulumi.runtime.registerResourceModule("alicloud", "ecs/planMaintenanceWindow", _module)
 pulumi.runtime.registerResourceModule("alicloud", "ecs/ramRoleAttachment", _module)
 pulumi.runtime.registerResourceModule("alicloud", "ecs/reservedInstance", _module)
 pulumi.runtime.registerResourceModule("alicloud", "ecs/securityGroup", _module)
 pulumi.runtime.registerResourceModule("alicloud", "ecs/securityGroupRule", _module)
 pulumi.runtime.registerResourceModule("alicloud", "ecs/snapshot", _module)
+pulumi.runtime.registerResourceModule("alicloud", "ecs/snapshotLock", _module)
 pulumi.runtime.registerResourceModule("alicloud", "ecs/snapshotPolicy", _module)
 pulumi.runtime.registerResourceModule("alicloud", "ecs/storageCapacityUnit", _module)

@@ -19,6 +19,8 @@ import (
 //
 // > **NOTE:** Available since v1.95.0.
 //
+// > **NOTE:** At least one of `ossBucketName`, `slsProjectArn`, and `maxComputeProjectArn` must be specified to define the delivery target of the trail. Omitting all three is rejected by the ActionTrail `CreateTrail`/`UpdateTrail` API at apply time, so set one of them to avoid an apply-time error.
+//
 // ## Example Usage
 //
 // # Basic Usage
@@ -105,13 +107,13 @@ import (
 type Trail struct {
 	pulumi.CustomResourceState
 
-	// (Available since v1.256.0) The time when the trail was created.
+	// (String, Available since v1.256.0) The time when the trail was created.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
-	// The regions where the trail tracks data events. The value is a comma-separated list of region IDs.
+	// The regions where the trail tracks data events, as a comma-separated string of region IDs. Required when configuring `eventSelectors`. Configure both arguments together.
 	DataEventTrailRegion pulumi.StringPtrOutput `pulumi:"dataEventTrailRegion"`
 	// The read/write type of the events to be delivered. Default value: `All`. Valid values: `Read`, `Write`, `All`.
 	EventRw pulumi.StringOutput `pulumi:"eventRw"`
-	// The configuration of the data event selector. This parameter is a JSON array that can contain a maximum of 20 elements.
+	// The data event selectors as a JSON string encoding an array of up to 20 objects. Use `jsonencode` and configure `dataEventTrailRegion` with it. Each object identifies a supported service with `ServiceName`. `ReadWriteType` selects the data event type. Valid values: `Read`, `Write`, `All`. The `EventName` and `ResourceArn` filters use `Equals` and `NotEquals` arrays, with at most 10 values in total per filter. See [PutDataEventSelector](https://www.alibabacloud.com/help/en/actiontrail/developer-reference/api-actiontrail-2020-07-06-putdataeventselector) for supported selector structure.
 	EventSelectors pulumi.StringPtrOutput `pulumi:"eventSelectors"`
 	// Specifies whether to create a multi-account trail. Default value: `false`. Valid values:
 	IsOrganizationTrail pulumi.BoolPtrOutput `pulumi:"isOrganizationTrail"`
@@ -133,7 +135,7 @@ type Trail struct {
 	OssKeyPrefix pulumi.StringPtrOutput `pulumi:"ossKeyPrefix"`
 	// The name of the RAM role that the user allows ActionTrail to access OSS service.
 	OssWriteRoleArn pulumi.StringPtrOutput `pulumi:"ossWriteRoleArn"`
-	// (Available since v1.256.0) The home region of the trail.
+	// (String, Available since v1.256.0) The home region of the trail.
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
 	// Field `roleName` has been deprecated from provider version 1.118.0.
 	//
@@ -145,7 +147,7 @@ type Trail struct {
 	SlsWriteRoleArn pulumi.StringOutput `pulumi:"slsWriteRoleArn"`
 	// The status of the trail. Default value: `Enable`. Valid values: `Enable`, `Disable`.
 	Status pulumi.StringOutput `pulumi:"status"`
-	// The name of the trail to be created.
+	// The trail name, unique within the account. It must be 6 to 36 characters long, start with a lowercase letter, and contain only lowercase letters, digits, hyphens (-), and underscores (_). Specify exactly one of `trailName` and the deprecated `name` argument. Changing the name replaces the trail.
 	TrailName pulumi.StringOutput `pulumi:"trailName"`
 	// The region of the trail.
 	TrailRegion pulumi.StringOutput `pulumi:"trailRegion"`
@@ -181,13 +183,13 @@ func GetTrail(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Trail resources.
 type trailState struct {
-	// (Available since v1.256.0) The time when the trail was created.
+	// (String, Available since v1.256.0) The time when the trail was created.
 	CreateTime *string `pulumi:"createTime"`
-	// The regions where the trail tracks data events. The value is a comma-separated list of region IDs.
+	// The regions where the trail tracks data events, as a comma-separated string of region IDs. Required when configuring `eventSelectors`. Configure both arguments together.
 	DataEventTrailRegion *string `pulumi:"dataEventTrailRegion"`
 	// The read/write type of the events to be delivered. Default value: `All`. Valid values: `Read`, `Write`, `All`.
 	EventRw *string `pulumi:"eventRw"`
-	// The configuration of the data event selector. This parameter is a JSON array that can contain a maximum of 20 elements.
+	// The data event selectors as a JSON string encoding an array of up to 20 objects. Use `jsonencode` and configure `dataEventTrailRegion` with it. Each object identifies a supported service with `ServiceName`. `ReadWriteType` selects the data event type. Valid values: `Read`, `Write`, `All`. The `EventName` and `ResourceArn` filters use `Equals` and `NotEquals` arrays, with at most 10 values in total per filter. See [PutDataEventSelector](https://www.alibabacloud.com/help/en/actiontrail/developer-reference/api-actiontrail-2020-07-06-putdataeventselector) for supported selector structure.
 	EventSelectors *string `pulumi:"eventSelectors"`
 	// Specifies whether to create a multi-account trail. Default value: `false`. Valid values:
 	IsOrganizationTrail *bool `pulumi:"isOrganizationTrail"`
@@ -209,7 +211,7 @@ type trailState struct {
 	OssKeyPrefix *string `pulumi:"ossKeyPrefix"`
 	// The name of the RAM role that the user allows ActionTrail to access OSS service.
 	OssWriteRoleArn *string `pulumi:"ossWriteRoleArn"`
-	// (Available since v1.256.0) The home region of the trail.
+	// (String, Available since v1.256.0) The home region of the trail.
 	RegionId *string `pulumi:"regionId"`
 	// Field `roleName` has been deprecated from provider version 1.118.0.
 	//
@@ -221,20 +223,20 @@ type trailState struct {
 	SlsWriteRoleArn *string `pulumi:"slsWriteRoleArn"`
 	// The status of the trail. Default value: `Enable`. Valid values: `Enable`, `Disable`.
 	Status *string `pulumi:"status"`
-	// The name of the trail to be created.
+	// The trail name, unique within the account. It must be 6 to 36 characters long, start with a lowercase letter, and contain only lowercase letters, digits, hyphens (-), and underscores (_). Specify exactly one of `trailName` and the deprecated `name` argument. Changing the name replaces the trail.
 	TrailName *string `pulumi:"trailName"`
 	// The region of the trail.
 	TrailRegion *string `pulumi:"trailRegion"`
 }
 
 type TrailState struct {
-	// (Available since v1.256.0) The time when the trail was created.
+	// (String, Available since v1.256.0) The time when the trail was created.
 	CreateTime pulumi.StringPtrInput
-	// The regions where the trail tracks data events. The value is a comma-separated list of region IDs.
+	// The regions where the trail tracks data events, as a comma-separated string of region IDs. Required when configuring `eventSelectors`. Configure both arguments together.
 	DataEventTrailRegion pulumi.StringPtrInput
 	// The read/write type of the events to be delivered. Default value: `All`. Valid values: `Read`, `Write`, `All`.
 	EventRw pulumi.StringPtrInput
-	// The configuration of the data event selector. This parameter is a JSON array that can contain a maximum of 20 elements.
+	// The data event selectors as a JSON string encoding an array of up to 20 objects. Use `jsonencode` and configure `dataEventTrailRegion` with it. Each object identifies a supported service with `ServiceName`. `ReadWriteType` selects the data event type. Valid values: `Read`, `Write`, `All`. The `EventName` and `ResourceArn` filters use `Equals` and `NotEquals` arrays, with at most 10 values in total per filter. See [PutDataEventSelector](https://www.alibabacloud.com/help/en/actiontrail/developer-reference/api-actiontrail-2020-07-06-putdataeventselector) for supported selector structure.
 	EventSelectors pulumi.StringPtrInput
 	// Specifies whether to create a multi-account trail. Default value: `false`. Valid values:
 	IsOrganizationTrail pulumi.BoolPtrInput
@@ -256,7 +258,7 @@ type TrailState struct {
 	OssKeyPrefix pulumi.StringPtrInput
 	// The name of the RAM role that the user allows ActionTrail to access OSS service.
 	OssWriteRoleArn pulumi.StringPtrInput
-	// (Available since v1.256.0) The home region of the trail.
+	// (String, Available since v1.256.0) The home region of the trail.
 	RegionId pulumi.StringPtrInput
 	// Field `roleName` has been deprecated from provider version 1.118.0.
 	//
@@ -268,7 +270,7 @@ type TrailState struct {
 	SlsWriteRoleArn pulumi.StringPtrInput
 	// The status of the trail. Default value: `Enable`. Valid values: `Enable`, `Disable`.
 	Status pulumi.StringPtrInput
-	// The name of the trail to be created.
+	// The trail name, unique within the account. It must be 6 to 36 characters long, start with a lowercase letter, and contain only lowercase letters, digits, hyphens (-), and underscores (_). Specify exactly one of `trailName` and the deprecated `name` argument. Changing the name replaces the trail.
 	TrailName pulumi.StringPtrInput
 	// The region of the trail.
 	TrailRegion pulumi.StringPtrInput
@@ -285,11 +287,11 @@ func TrailExists(ctx *pulumi.Context,
 }
 
 type trailArgs struct {
-	// The regions where the trail tracks data events. The value is a comma-separated list of region IDs.
+	// The regions where the trail tracks data events, as a comma-separated string of region IDs. Required when configuring `eventSelectors`. Configure both arguments together.
 	DataEventTrailRegion *string `pulumi:"dataEventTrailRegion"`
 	// The read/write type of the events to be delivered. Default value: `All`. Valid values: `Read`, `Write`, `All`.
 	EventRw *string `pulumi:"eventRw"`
-	// The configuration of the data event selector. This parameter is a JSON array that can contain a maximum of 20 elements.
+	// The data event selectors as a JSON string encoding an array of up to 20 objects. Use `jsonencode` and configure `dataEventTrailRegion` with it. Each object identifies a supported service with `ServiceName`. `ReadWriteType` selects the data event type. Valid values: `Read`, `Write`, `All`. The `EventName` and `ResourceArn` filters use `Equals` and `NotEquals` arrays, with at most 10 values in total per filter. See [PutDataEventSelector](https://www.alibabacloud.com/help/en/actiontrail/developer-reference/api-actiontrail-2020-07-06-putdataeventselector) for supported selector structure.
 	EventSelectors *string `pulumi:"eventSelectors"`
 	// Specifies whether to create a multi-account trail. Default value: `false`. Valid values:
 	IsOrganizationTrail *bool `pulumi:"isOrganizationTrail"`
@@ -321,7 +323,7 @@ type trailArgs struct {
 	SlsWriteRoleArn *string `pulumi:"slsWriteRoleArn"`
 	// The status of the trail. Default value: `Enable`. Valid values: `Enable`, `Disable`.
 	Status *string `pulumi:"status"`
-	// The name of the trail to be created.
+	// The trail name, unique within the account. It must be 6 to 36 characters long, start with a lowercase letter, and contain only lowercase letters, digits, hyphens (-), and underscores (_). Specify exactly one of `trailName` and the deprecated `name` argument. Changing the name replaces the trail.
 	TrailName *string `pulumi:"trailName"`
 	// The region of the trail.
 	TrailRegion *string `pulumi:"trailRegion"`
@@ -329,11 +331,11 @@ type trailArgs struct {
 
 // The set of arguments for constructing a Trail resource.
 type TrailArgs struct {
-	// The regions where the trail tracks data events. The value is a comma-separated list of region IDs.
+	// The regions where the trail tracks data events, as a comma-separated string of region IDs. Required when configuring `eventSelectors`. Configure both arguments together.
 	DataEventTrailRegion pulumi.StringPtrInput
 	// The read/write type of the events to be delivered. Default value: `All`. Valid values: `Read`, `Write`, `All`.
 	EventRw pulumi.StringPtrInput
-	// The configuration of the data event selector. This parameter is a JSON array that can contain a maximum of 20 elements.
+	// The data event selectors as a JSON string encoding an array of up to 20 objects. Use `jsonencode` and configure `dataEventTrailRegion` with it. Each object identifies a supported service with `ServiceName`. `ReadWriteType` selects the data event type. Valid values: `Read`, `Write`, `All`. The `EventName` and `ResourceArn` filters use `Equals` and `NotEquals` arrays, with at most 10 values in total per filter. See [PutDataEventSelector](https://www.alibabacloud.com/help/en/actiontrail/developer-reference/api-actiontrail-2020-07-06-putdataeventselector) for supported selector structure.
 	EventSelectors pulumi.StringPtrInput
 	// Specifies whether to create a multi-account trail. Default value: `false`. Valid values:
 	IsOrganizationTrail pulumi.BoolPtrInput
@@ -365,7 +367,7 @@ type TrailArgs struct {
 	SlsWriteRoleArn pulumi.StringPtrInput
 	// The status of the trail. Default value: `Enable`. Valid values: `Enable`, `Disable`.
 	Status pulumi.StringPtrInput
-	// The name of the trail to be created.
+	// The trail name, unique within the account. It must be 6 to 36 characters long, start with a lowercase letter, and contain only lowercase letters, digits, hyphens (-), and underscores (_). Specify exactly one of `trailName` and the deprecated `name` argument. Changing the name replaces the trail.
 	TrailName pulumi.StringPtrInput
 	// The region of the trail.
 	TrailRegion pulumi.StringPtrInput
@@ -458,12 +460,12 @@ func (o TrailOutput) ToTrailOutputWithContext(ctx context.Context) TrailOutput {
 	return o
 }
 
-// (Available since v1.256.0) The time when the trail was created.
+// (String, Available since v1.256.0) The time when the trail was created.
 func (o TrailOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Trail) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The regions where the trail tracks data events. The value is a comma-separated list of region IDs.
+// The regions where the trail tracks data events, as a comma-separated string of region IDs. Required when configuring `eventSelectors`. Configure both arguments together.
 func (o TrailOutput) DataEventTrailRegion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Trail) pulumi.StringPtrOutput { return v.DataEventTrailRegion }).(pulumi.StringPtrOutput)
 }
@@ -473,7 +475,7 @@ func (o TrailOutput) EventRw() pulumi.StringOutput {
 	return o.ApplyT(func(v *Trail) pulumi.StringOutput { return v.EventRw }).(pulumi.StringOutput)
 }
 
-// The configuration of the data event selector. This parameter is a JSON array that can contain a maximum of 20 elements.
+// The data event selectors as a JSON string encoding an array of up to 20 objects. Use `jsonencode` and configure `dataEventTrailRegion` with it. Each object identifies a supported service with `ServiceName`. `ReadWriteType` selects the data event type. Valid values: `Read`, `Write`, `All`. The `EventName` and `ResourceArn` filters use `Equals` and `NotEquals` arrays, with at most 10 values in total per filter. See [PutDataEventSelector](https://www.alibabacloud.com/help/en/actiontrail/developer-reference/api-actiontrail-2020-07-06-putdataeventselector) for supported selector structure.
 func (o TrailOutput) EventSelectors() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Trail) pulumi.StringPtrOutput { return v.EventSelectors }).(pulumi.StringPtrOutput)
 }
@@ -522,7 +524,7 @@ func (o TrailOutput) OssWriteRoleArn() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Trail) pulumi.StringPtrOutput { return v.OssWriteRoleArn }).(pulumi.StringPtrOutput)
 }
 
-// (Available since v1.256.0) The home region of the trail.
+// (String, Available since v1.256.0) The home region of the trail.
 func (o TrailOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Trail) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }
@@ -549,7 +551,7 @@ func (o TrailOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Trail) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
 
-// The name of the trail to be created.
+// The trail name, unique within the account. It must be 6 to 36 characters long, start with a lowercase letter, and contain only lowercase letters, digits, hyphens (-), and underscores (_). Specify exactly one of `trailName` and the deprecated `name` argument. Changing the name replaces the trail.
 func (o TrailOutput) TrailName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Trail) pulumi.StringOutput { return v.TrailName }).(pulumi.StringOutput)
 }

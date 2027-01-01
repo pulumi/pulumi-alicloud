@@ -13,6 +13,8 @@ import (
 
 // This data source provides Alibaba Cloud regions.
 //
+// > **NOTE:** Available since v0.1.0
+//
 // ## Example Usage
 //
 // ```go
@@ -67,11 +69,11 @@ type GetRegionsResult struct {
 	Current bool `pulumi:"current"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of region IDs.
+	// (List) A list of region IDs.
 	Ids        []string `pulumi:"ids"`
 	Name       string   `pulumi:"name"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of regions. Each element contains the following attributes:
+	// A list of regions.
 	Regions []GetRegionsRegion `pulumi:"regions"`
 }
 
@@ -121,7 +123,7 @@ func (o GetRegionsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRegionsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of region IDs.
+// (List) A list of region IDs.
 func (o GetRegionsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRegionsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -134,7 +136,7 @@ func (o GetRegionsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRegionsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of regions. Each element contains the following attributes:
+// A list of regions.
 func (o GetRegionsResultOutput) Regions() GetRegionsRegionArrayOutput {
 	return o.ApplyT(func(v GetRegionsResult) []GetRegionsRegion { return v.Regions }).(GetRegionsRegionArrayOutput)
 }

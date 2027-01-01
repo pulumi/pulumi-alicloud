@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Dns
         /// <summary>
         /// This data source provides the Alidns Address Pools of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.152.0+.
+        /// &gt; **NOTE:** Available since v1.152.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -58,7 +58,7 @@ namespace Pulumi.AliCloud.Dns
         /// <summary>
         /// This data source provides the Alidns Address Pools of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.152.0+.
+        /// &gt; **NOTE:** Available since v1.152.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -102,7 +102,7 @@ namespace Pulumi.AliCloud.Dns
         /// <summary>
         /// This data source provides the Alidns Address Pools of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.152.0+.
+        /// &gt; **NOTE:** Available since v1.152.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -243,10 +243,19 @@ namespace Pulumi.AliCloud.Dns
         /// </summary>
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
+        /// <summary>
+        /// (String) The id of the instance.
+        /// </summary>
         public readonly string InstanceId;
         public readonly string? NameRegex;
+        /// <summary>
+        /// (List) A list of Address Pool names.
+        /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
+        /// <summary>
+        /// A list of Alidns Address Pools.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetAddressPoolsPoolResult> Pools;
 
         [OutputConstructor]

@@ -52,11 +52,11 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) }{{@code
  *         var example = new Flow("example", FlowArgs.builder()
  *             .definition("""
- *   version: v1beta1
- *   type: flow
- *   steps:
- *     - type: pass
- *       name: helloworld
+ * version: v1beta1
+ * type: flow
+ * steps:
+ *   - type: pass
+ *     name: helloworld
  *             """)
  *             .description("tf-exampleFnFFlow983041")
  *             .name("tf-exampleSchedule")
@@ -119,14 +119,14 @@ public class Schedule extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.description);
     }
     /**
-     * Specifies whether to enable the time-based schedule you want to create. Valid values: `false`, `true`.
+     * Specifies whether to enable the time-based schedule you want to create. Valid values: `false`, `true`. Default Value: `true`.
      * 
      */
     @Export(name="enable", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> enable;
 
     /**
-     * @return Specifies whether to enable the time-based schedule you want to create. Valid values: `false`, `true`.
+     * @return Specifies whether to enable the time-based schedule you want to create. Valid values: `false`, `true`. Default Value: `true`.
      * 
      */
     public Output<Optional<Boolean>> enable() {
@@ -147,14 +147,14 @@ public class Schedule extends com.pulumi.resources.CustomResource {
         return this.flowName;
     }
     /**
-     * The time when the time-based schedule was last updated.
+     * (String) The time when the time-based schedule was last updated.
      * 
      */
     @Export(name="lastModifiedTime", refs={String.class}, tree="[0]")
     private Output<String> lastModifiedTime;
 
     /**
-     * @return The time when the time-based schedule was last updated.
+     * @return (String) The time when the time-based schedule was last updated.
      * 
      */
     public Output<String> lastModifiedTime() {
@@ -175,14 +175,14 @@ public class Schedule extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.payload);
     }
     /**
-     * The ID of the time-based schedule.
+     * (String) The ID of the time-based schedule.
      * 
      */
     @Export(name="scheduleId", refs={String.class}, tree="[0]")
     private Output<String> scheduleId;
 
     /**
-     * @return The ID of the time-based schedule.
+     * @return (String) The ID of the time-based schedule.
      * 
      */
     public Output<String> scheduleId() {

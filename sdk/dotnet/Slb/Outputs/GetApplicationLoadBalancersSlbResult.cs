@@ -18,23 +18,23 @@ namespace Pulumi.AliCloud.Slb.Outputs
         /// </summary>
         public readonly string Address;
         /// <summary>
-        /// The creation time of the SLB.
+        /// (String) The creation time of the SLB.
         /// </summary>
         public readonly string CreationTime;
         /// <summary>
-        /// ID of the SLB.
+        /// (String) ID of the SLB.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Whether the SLB is internet-facing.
+        /// (Bool) Whether the SLB is internet-facing.
         /// </summary>
         public readonly bool Internet;
         /// <summary>
-        /// Master availability zone of the SLB.
+        /// (String) Master availability zone of the SLB.
         /// </summary>
         public readonly string MasterAvailabilityZone;
         /// <summary>
-        /// The name of the SLB.
+        /// (String) The name of the SLB.
         /// </summary>
         public readonly string Name;
         /// <summary>
@@ -42,11 +42,11 @@ namespace Pulumi.AliCloud.Slb.Outputs
         /// </summary>
         public readonly string NetworkType;
         /// <summary>
-        /// Region ID the SLB belongs to.
+        /// (String) Region ID the SLB belongs to.
         /// </summary>
         public readonly string RegionId;
         /// <summary>
-        /// Slave availability zone of the SLB.
+        /// (String) Slave availability zone of the SLB.
         /// </summary>
         public readonly string SlaveAvailabilityZone;
         /// <summary>

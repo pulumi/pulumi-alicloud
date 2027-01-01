@@ -11,14 +11,14 @@ import java.util.Objects;
 @CustomType
 public final class GetClustersClusterAutoMode {
     /**
-     * @return Whether to enable cluster automatic upgrade.
+     * @return (Bool) Whether to enable cluster automatic upgrade.
      * 
      */
     private Boolean enabled;
 
     private GetClustersClusterAutoMode() {}
     /**
-     * @return Whether to enable cluster automatic upgrade.
+     * @return (Bool) Whether to enable cluster automatic upgrade.
      * 
      */
     public Boolean enabled() {

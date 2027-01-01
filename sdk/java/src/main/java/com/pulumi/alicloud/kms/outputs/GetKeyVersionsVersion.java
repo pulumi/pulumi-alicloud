@@ -11,12 +11,12 @@ import java.util.Objects;
 @CustomType
 public final class GetKeyVersionsVersion {
     /**
-     * @return Date and time when the key version was created (UTC time).
+     * @return (String) Date and time when the key version was created (UTC time).
      * 
      */
     private String createTime;
     /**
-     * @return ID of the KMS KeyVersion resource.
+     * @return (String) ID of the KMS KeyVersion resource.
      * 
      */
     private String id;
@@ -26,21 +26,21 @@ public final class GetKeyVersionsVersion {
      */
     private String keyId;
     /**
-     * @return ID of the key version.
+     * @return (String) ID of the key version.
      * 
      */
     private String keyVersionId;
 
     private GetKeyVersionsVersion() {}
     /**
-     * @return Date and time when the key version was created (UTC time).
+     * @return (String) Date and time when the key version was created (UTC time).
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return ID of the KMS KeyVersion resource.
+     * @return (String) ID of the KMS KeyVersion resource.
      * 
      */
     public String id() {
@@ -54,7 +54,7 @@ public final class GetKeyVersionsVersion {
         return this.keyId;
     }
     /**
-     * @return ID of the key version.
+     * @return (String) ID of the key version.
      * 
      */
     public String keyVersionId() {

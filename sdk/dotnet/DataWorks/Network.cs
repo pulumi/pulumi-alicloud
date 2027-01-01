@@ -121,7 +121,7 @@ namespace Pulumi.AliCloud.DataWorks
     public partial class Network : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Time when the network resource was created
+        /// (Int) Time when the network resource was created
         /// </summary>
         [Output("createTime")]
         public Output<int> CreateTime { get; private set; } = null!;
@@ -133,7 +133,7 @@ namespace Pulumi.AliCloud.DataWorks
         public Output<string> DwResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// Network Resource Status
+        /// (String) Network Resource Status
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -223,7 +223,7 @@ namespace Pulumi.AliCloud.DataWorks
     public sealed class NetworkState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Time when the network resource was created
+        /// (Int) Time when the network resource was created
         /// </summary>
         [Input("createTime")]
         public Input<int>? CreateTime { get; set; }
@@ -235,7 +235,7 @@ namespace Pulumi.AliCloud.DataWorks
         public Input<string>? DwResourceGroupId { get; set; }
 
         /// <summary>
-        /// Network Resource Status
+        /// (String) Network Resource Status
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

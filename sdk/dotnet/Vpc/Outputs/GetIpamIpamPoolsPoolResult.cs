@@ -14,43 +14,43 @@ namespace Pulumi.AliCloud.Vpc.Outputs
     public sealed class GetIpamIpamPoolsPoolResult
     {
         /// <summary>
-        /// The default network mask assigned by the IPAM address pool.IPv4 network mask value range: **0 to 32** bits.
+        /// (Int) The default network mask assigned by the IPAM address pool.IPv4 network mask value range: **0 to 32** bits.
         /// </summary>
         public readonly int AllocationDefaultCidrMask;
         /// <summary>
-        /// The maximum network mask assigned by the IPAM address pool.IPv4 network mask value range: **0 to 32** bits.
+        /// (Int) The maximum network mask assigned by the IPAM address pool.IPv4 network mask value range: **0 to 32** bits.
         /// </summary>
         public readonly int AllocationMaxCidrMask;
         /// <summary>
-        /// The minimum Network mask assigned by the IPAM address pool.IPv4 network mask value range: **0 to 32** bits.
+        /// (Int) The minimum Network mask assigned by the IPAM address pool.IPv4 network mask value range: **0 to 32** bits.
         /// </summary>
         public readonly int AllocationMinCidrMask;
         /// <summary>
-        /// Whether the automatic import function is enabled for the address pool.
+        /// (Bool) Whether the automatic import function is enabled for the address pool.
         /// </summary>
         public readonly bool AutoImport;
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// Whether it is a child address pool. Value:-**true**: Yes.-**false**: No.
+        /// (Bool) Whether it is a child address pool. Value:-**true**: Yes.-**false**: No.
         /// </summary>
         public readonly bool HasSubPool;
         /// <summary>
-        /// The ID of the resource supplied above.
+        /// (String) The ID of the resource supplied above.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The IP protocol version. Currently, only **IPv4** is supported * *.
+        /// (String) The IP protocol version. Currently, only **IPv4** is supported **.
         /// </summary>
         public readonly string IpVersion;
         /// <summary>
-        /// Ipam id.
+        /// (String) Ipam id.
         /// </summary>
         public readonly string IpamId;
         /// <summary>
-        /// The description of the IPAM address pool.It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+        /// (String) The description of the IPAM address pool.It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with `http://` or `Https`. If it is not filled in, it is empty. The default value is empty.
         /// </summary>
         public readonly string IpamPoolDescription;
         /// <summary>
@@ -66,7 +66,7 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly string IpamScopeId;
         /// <summary>
-        /// The depth of the IPAM address pool. Value range: **0 to 10 * *.
+        /// (Int) The depth of the IPAM address pool. Value range: **0 to 10**.
         /// </summary>
         public readonly int PoolDepth;
         /// <summary>
@@ -74,7 +74,7 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly string PoolRegionId;
         /// <summary>
-        /// The region ID of the resource.
+        /// (String) The region ID of the resource.
         /// </summary>
         public readonly string RegionId;
         /// <summary>
@@ -86,7 +86,7 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly string SourceIpamPoolId;
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         public readonly string Status;
         /// <summary>

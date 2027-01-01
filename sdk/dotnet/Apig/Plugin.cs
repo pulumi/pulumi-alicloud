@@ -108,7 +108,7 @@ namespace Pulumi.AliCloud.Apig
         public Output<string> GatewayId { get; private set; } = null!;
 
         /// <summary>
-        /// The gateway name.
+        /// (String) The gateway name.
         /// </summary>
         [Output("gatewayName")]
         public Output<string> GatewayName { get; private set; } = null!;
@@ -122,7 +122,7 @@ namespace Pulumi.AliCloud.Apig
         public Output<string> PluginClassId { get; private set; } = null!;
 
         /// <summary>
-        /// The filter parameter for the plugin class name.
+        /// (String) The filter parameter for the plugin class name.
         /// </summary>
         [Output("pluginClassName")]
         public Output<string> PluginClassName { get; private set; } = null!;
@@ -206,7 +206,7 @@ namespace Pulumi.AliCloud.Apig
         public Input<string>? GatewayId { get; set; }
 
         /// <summary>
-        /// The gateway name.
+        /// (String) The gateway name.
         /// </summary>
         [Input("gatewayName")]
         public Input<string>? GatewayName { get; set; }
@@ -220,7 +220,7 @@ namespace Pulumi.AliCloud.Apig
         public Input<string>? PluginClassId { get; set; }
 
         /// <summary>
-        /// The filter parameter for the plugin class name.
+        /// (String) The filter parameter for the plugin class name.
         /// </summary>
         [Input("pluginClassName")]
         public Input<string>? PluginClassName { get; set; }

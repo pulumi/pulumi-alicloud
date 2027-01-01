@@ -14,87 +14,87 @@ namespace Pulumi.AliCloud.Hbr.Outputs
     public sealed class GetOtsSnapshotsSnapshotResult
     {
         /// <summary>
-        /// The actual amount of backup snapshots after duplicates are removed. Unit: bytes.
+        /// (String) The actual amount of backup snapshots after duplicates are removed. Unit: bytes.
         /// </summary>
         public readonly string ActualBytes;
         /// <summary>
-        /// The backup type. Valid value: `COMPLETE`, which indicates full backup.
+        /// (String) The backup type. Valid value: `COMPLETE`, which indicates full backup.
         /// </summary>
         public readonly string BackupType;
         /// <summary>
-        /// The total amount of data. Unit: bytes.
+        /// (String) The total amount of data. Unit: bytes.
         /// </summary>
         public readonly string BytesTotal;
         /// <summary>
-        /// The time when the backup snapshot was completed. This value is a UNIX timestamp. Unit: seconds.
+        /// (String) The time when the backup snapshot was completed. This value is a UNIX timestamp. Unit: seconds.
         /// </summary>
         public readonly string CompleteTime;
         /// <summary>
-        /// The time when the Table store instance was created. This value is a UNIX timestamp. Unit: seconds.
+        /// (String) The time when the Table store instance was created. This value is a UNIX timestamp. Unit: seconds.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The time when the backup snapshot was created. This value is a UNIX timestamp. Unit: seconds.
+        /// (String) The time when the backup snapshot was created. This value is a UNIX timestamp. Unit: seconds.
         /// </summary>
         public readonly string CreatedTime;
         /// <summary>
-        /// The ID of the backup snapshot.
+        /// (String) The ID of the backup snapshot.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The name of the Table store instance.
+        /// (String) The name of the Table store instance.
         /// </summary>
         public readonly string InstanceName;
         /// <summary>
-        /// The ID of the backup job.
+        /// (String) The ID of the backup job.
         /// </summary>
         public readonly string JobId;
         /// <summary>
-        /// The hash value of the parent backup snapshot.
+        /// (String) The hash value of the parent backup snapshot.
         /// </summary>
         public readonly string ParentSnapshotHash;
         /// <summary>
-        /// The time when the backup job ended. This value is a UNIX timestamp. Unit: milliseconds.
+        /// (String) The time when the backup job ended. This value is a UNIX timestamp. Unit: milliseconds.
         /// </summary>
         public readonly string RangeEnd;
         /// <summary>
-        /// The time when the backup job started. This value is a UNIX timestamp. Unit: milliseconds.
+        /// (String) The time when the backup job started. This value is a UNIX timestamp. Unit: milliseconds.
         /// </summary>
         public readonly string RangeStart;
         /// <summary>
-        /// The retention period of the backup snapshot.
+        /// (String) The retention period of the backup snapshot.
         /// </summary>
         public readonly string Retention;
         /// <summary>
-        /// The hash value of the backup snapshot.
+        /// (String) The hash value of the backup snapshot.
         /// </summary>
         public readonly string SnapshotHash;
         /// <summary>
-        /// The ID of the backup snapshot.
+        /// (String) The ID of the backup snapshot.
         /// </summary>
         public readonly string SnapshotId;
         /// <summary>
-        /// The type of the data source. Valid values: `ECS_FILE`,`PARTIAL_COMPLETE`,`FAILED`
+        /// (String) The type of the data source. Valid values: `ECS_FILE`,`PARTIAL_COMPLETE`,`FAILED`
         /// </summary>
         public readonly string SourceType;
         /// <summary>
-        /// The start time of the backup snapshot. This value is a UNIX timestamp. Unit: seconds.
+        /// The start time of the backup. This value must be a UNIX timestamp. Unit: milliseconds.
         /// </summary>
         public readonly string StartTime;
         /// <summary>
-        /// The status of the backup job. Valid values: `COMPLETE`,`PARTIAL_COMPLETE`,`FAILED`.
+        /// (String) The status of the backup job. Valid values: `COMPLETE`,`PARTIAL_COMPLETE`,`FAILED`.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The name of the table in the Table store instance.
+        /// (String) The name of the table in the Table store instance.
         /// </summary>
         public readonly string TableName;
         /// <summary>
-        /// The time when the backup snapshot was updated. This value is a UNIX timestamp. Unit: seconds.
+        /// (String) The time when the backup snapshot was updated. This value is a UNIX timestamp. Unit: seconds.
         /// </summary>
         public readonly string UpdatedTime;
         /// <summary>
-        /// The ID of the backup vault that stores the backup snapshot.
+        /// (String) The ID of the backup vault that stores the backup snapshot.
         /// </summary>
         public readonly string VaultId;
 

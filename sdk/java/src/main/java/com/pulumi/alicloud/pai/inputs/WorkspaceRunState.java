@@ -16,14 +16,14 @@ public final class WorkspaceRunState extends com.pulumi.resources.ResourceArgs {
     public static final WorkspaceRunState Empty = new WorkspaceRunState();
 
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -76,14 +76,22 @@ public final class WorkspaceRunState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Resource attribute fields representing the source type
+     * The source type of the PAI workload associated with the run. Supported values:
+     * - `TrainingService`: PAI TrainingService.
+     * - `DLC`: Data Lake Compute (DLC).
+     * 
+     * &gt; **NOTE:** The default is empty (not set).
      * 
      */
     @Import(name="sourceType")
     private @Nullable Output<String> sourceType;
 
     /**
-     * @return Resource attribute fields representing the source type
+     * @return The source type of the PAI workload associated with the run. Supported values:
+     * - `TrainingService`: PAI TrainingService.
+     * - `DLC`: Data Lake Compute (DLC).
+     * 
+     * &gt; **NOTE:** The default is empty (not set).
      * 
      */
     public Optional<Output<String>> sourceType() {
@@ -119,7 +127,7 @@ public final class WorkspaceRunState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 
@@ -130,7 +138,7 @@ public final class WorkspaceRunState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 
@@ -203,7 +211,11 @@ public final class WorkspaceRunState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sourceType Resource attribute fields representing the source type
+         * @param sourceType The source type of the PAI workload associated with the run. Supported values:
+         * - `TrainingService`: PAI TrainingService.
+         * - `DLC`: Data Lake Compute (DLC).
+         * 
+         * &gt; **NOTE:** The default is empty (not set).
          * 
          * @return builder
          * 
@@ -214,7 +226,11 @@ public final class WorkspaceRunState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sourceType Resource attribute fields representing the source type
+         * @param sourceType The source type of the PAI workload associated with the run. Supported values:
+         * - `TrainingService`: PAI TrainingService.
+         * - `DLC`: Data Lake Compute (DLC).
+         * 
+         * &gt; **NOTE:** The default is empty (not set).
          * 
          * @return builder
          * 

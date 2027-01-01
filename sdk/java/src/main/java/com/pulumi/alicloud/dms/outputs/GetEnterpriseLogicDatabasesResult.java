@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetEnterpriseLogicDatabasesResult {
     /**
-     * @return A list of Logic Database Entries. Each element contains the following attributes:
+     * @return A list of Logic Database Entries.
      * 
      */
     private List<GetEnterpriseLogicDatabasesDatabase> databases;
@@ -25,7 +25,7 @@ public final class GetEnterpriseLogicDatabasesResult {
      */
     private String id;
     /**
-     * @return A list of Logic Database IDs.
+     * @return (List) A list of Logic Database IDs.
      * 
      */
     private List<String> ids;
@@ -33,7 +33,7 @@ public final class GetEnterpriseLogicDatabasesResult {
 
     private GetEnterpriseLogicDatabasesResult() {}
     /**
-     * @return A list of Logic Database Entries. Each element contains the following attributes:
+     * @return A list of Logic Database Entries.
      * 
      */
     public List<GetEnterpriseLogicDatabasesDatabase> databases() {
@@ -47,7 +47,7 @@ public final class GetEnterpriseLogicDatabasesResult {
         return this.id;
     }
     /**
-     * @return A list of Logic Database IDs.
+     * @return (List) A list of Logic Database IDs.
      * 
      */
     public List<String> ids() {

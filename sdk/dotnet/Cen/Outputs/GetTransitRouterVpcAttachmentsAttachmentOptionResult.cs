@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Cen.Outputs
     public sealed class GetTransitRouterVpcAttachmentsAttachmentOptionResult
     {
         /// <summary>
-        /// Indicates whether appliance mode is enabled.
+        /// (String) Indicates whether appliance mode is enabled.
         /// </summary>
         public readonly string ApplianceModeSupport;
         /// <summary>
-        /// Indicates whether IPv6 is supported.
+        /// (String) Indicates whether IPv6 is supported.
         /// </summary>
         public readonly string Ipv6Support;
 

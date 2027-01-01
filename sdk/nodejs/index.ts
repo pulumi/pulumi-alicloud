@@ -5,10 +5,24 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "./utilities";
 
 // Export members:
+export const arnBuild: typeof import("./arnBuild").arnBuild = null as any;
+export const arnBuildOutput: typeof import("./arnBuild").arnBuildOutput = null as any;
+utilities.lazyLoad(exports, ["arnBuild","arnBuildOutput"], () => require("./arnBuild"));
+
+export { ArnParseResult } from "./arnParse";
+export const arnParse: typeof import("./arnParse").arnParse = null as any;
+export const arnParseOutput: typeof import("./arnParse").arnParseOutput = null as any;
+utilities.lazyLoad(exports, ["arnParse","arnParseOutput"], () => require("./arnParse"));
+
 export { GetAccountResult } from "./getAccount";
 export const getAccount: typeof import("./getAccount").getAccount = null as any;
 export const getAccountOutput: typeof import("./getAccount").getAccountOutput = null as any;
 utilities.lazyLoad(exports, ["getAccount","getAccountOutput"], () => require("./getAccount"));
+
+export { GetAppStreamingAppsArgs, GetAppStreamingAppsResult, GetAppStreamingAppsOutputArgs } from "./getAppStreamingApps";
+export const getAppStreamingApps: typeof import("./getAppStreamingApps").getAppStreamingApps = null as any;
+export const getAppStreamingAppsOutput: typeof import("./getAppStreamingApps").getAppStreamingAppsOutput = null as any;
+utilities.lazyLoad(exports, ["getAppStreamingApps","getAppStreamingAppsOutput"], () => require("./getAppStreamingApps"));
 
 export { GetCallerIdentityResult } from "./getCallerIdentity";
 export const getCallerIdentity: typeof import("./getCallerIdentity").getCallerIdentity = null as any;
@@ -93,6 +107,9 @@ utilities.lazyLoad(exports, ["StarRocksInstance"], () => require("./starRocksIns
 import * as ackone from "./ackone";
 import * as actiontrail from "./actiontrail";
 import * as adb from "./adb";
+import * as agentloop from "./agentloop";
+import * as agentloopcontextstore from "./agentloopcontextstore";
+import * as agentloopevaluator from "./agentloopevaluator";
 import * as alb from "./alb";
 import * as alidnscloudgtm from "./alidnscloudgtm";
 import * as alidnscloudgtmaddress from "./alidnscloudgtmaddress";
@@ -102,6 +119,8 @@ import * as amqp from "./amqp";
 import * as apig from "./apig";
 import * as apigateway from "./apigateway";
 import * as arms from "./arms";
+import * as bailian from "./bailian";
+import * as bailianworkspace from "./bailianworkspace";
 import * as bastionhost from "./bastionhost";
 import * as bp from "./bp";
 import * as brain from "./brain";
@@ -141,6 +160,8 @@ import * as ddos from "./ddos";
 import * as dds from "./dds";
 import * as dfs from "./dfs";
 import * as directmail from "./directmail";
+import * as dlfnext from "./dlfnext";
+import * as dlfnextvpc from "./dlfnextvpc";
 import * as dms from "./dms";
 import * as dns from "./dns";
 import * as drds from "./drds";
@@ -174,6 +195,7 @@ import * as gwlb from "./gwlb";
 import * as hbase from "./hbase";
 import * as hbr from "./hbr";
 import * as hologram from "./hologram";
+import * as hsm from "./hsm";
 import * as imm from "./imm";
 import * as imp from "./imp";
 import * as ims from "./ims";
@@ -209,11 +231,13 @@ import * as rdc from "./rdc";
 import * as rds from "./rds";
 import * as realtimecompute from "./realtimecompute";
 import * as redis from "./redis";
+import * as reserved from "./reserved";
 import * as resourcemanager from "./resourcemanager";
 import * as rocketmq from "./rocketmq";
 import * as ros from "./ros";
 import * as sae from "./sae";
 import * as sag from "./sag";
+import * as sandbox from "./sandbox";
 import * as scdn from "./scdn";
 import * as schedulerx from "./schedulerx";
 import * as sddp from "./sddp";
@@ -230,6 +254,7 @@ import * as sslcertificatesservicecertificate from "./sslcertificatesservicecert
 import * as sslcertificatesserviceinstance from "./sslcertificatesserviceinstance";
 import * as sslcertificatesservicepca from "./sslcertificatesservicepca";
 import * as sslcertificatesservicepcacert from "./sslcertificatesservicepcacert";
+import * as sslcertificatesservicepcacertificate from "./sslcertificatesservicepcacertificate";
 import * as starrocks from "./starrocks";
 import * as tag from "./tag";
 import * as threatdetection from "./threatdetection";
@@ -247,6 +272,9 @@ export {
     ackone,
     actiontrail,
     adb,
+    agentloop,
+    agentloopcontextstore,
+    agentloopevaluator,
     alb,
     alidnscloudgtm,
     alidnscloudgtmaddress,
@@ -256,6 +284,8 @@ export {
     apig,
     apigateway,
     arms,
+    bailian,
+    bailianworkspace,
     bastionhost,
     bp,
     brain,
@@ -295,6 +325,8 @@ export {
     dds,
     dfs,
     directmail,
+    dlfnext,
+    dlfnextvpc,
     dms,
     dns,
     drds,
@@ -328,6 +360,7 @@ export {
     hbase,
     hbr,
     hologram,
+    hsm,
     imm,
     imp,
     ims,
@@ -363,11 +396,13 @@ export {
     rds,
     realtimecompute,
     redis,
+    reserved,
     resourcemanager,
     rocketmq,
     ros,
     sae,
     sag,
+    sandbox,
     scdn,
     schedulerx,
     sddp,
@@ -384,6 +419,7 @@ export {
     sslcertificatesserviceinstance,
     sslcertificatesservicepca,
     sslcertificatesservicepcacert,
+    sslcertificatesservicepcacertificate,
     starrocks,
     tag,
     threatdetection,

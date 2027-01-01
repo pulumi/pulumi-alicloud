@@ -86,7 +86,7 @@ type BucketRequestPayment struct {
 
 	// The name of the bucket.
 	Bucket pulumi.StringOutput `pulumi:"bucket"`
-	// The payer of the request and traffic fees.Valid values: BucketOwner: request and traffic fees are paid by the bucket owner. Requester: request and traffic fees are paid by the requester.
+	// The payer of the request and traffic fees.Valid values: `BucketOwner`, `Requester`. Requester: request and traffic fees are paid by the requester.
 	Payer pulumi.StringOutput `pulumi:"payer"`
 }
 
@@ -125,14 +125,14 @@ func GetBucketRequestPayment(ctx *pulumi.Context,
 type bucketRequestPaymentState struct {
 	// The name of the bucket.
 	Bucket *string `pulumi:"bucket"`
-	// The payer of the request and traffic fees.Valid values: BucketOwner: request and traffic fees are paid by the bucket owner. Requester: request and traffic fees are paid by the requester.
+	// The payer of the request and traffic fees.Valid values: `BucketOwner`, `Requester`. Requester: request and traffic fees are paid by the requester.
 	Payer *string `pulumi:"payer"`
 }
 
 type BucketRequestPaymentState struct {
 	// The name of the bucket.
 	Bucket pulumi.StringPtrInput
-	// The payer of the request and traffic fees.Valid values: BucketOwner: request and traffic fees are paid by the bucket owner. Requester: request and traffic fees are paid by the requester.
+	// The payer of the request and traffic fees.Valid values: `BucketOwner`, `Requester`. Requester: request and traffic fees are paid by the requester.
 	Payer pulumi.StringPtrInput
 }
 
@@ -149,7 +149,7 @@ func BucketRequestPaymentExists(ctx *pulumi.Context,
 type bucketRequestPaymentArgs struct {
 	// The name of the bucket.
 	Bucket string `pulumi:"bucket"`
-	// The payer of the request and traffic fees.Valid values: BucketOwner: request and traffic fees are paid by the bucket owner. Requester: request and traffic fees are paid by the requester.
+	// The payer of the request and traffic fees.Valid values: `BucketOwner`, `Requester`. Requester: request and traffic fees are paid by the requester.
 	Payer *string `pulumi:"payer"`
 }
 
@@ -157,7 +157,7 @@ type bucketRequestPaymentArgs struct {
 type BucketRequestPaymentArgs struct {
 	// The name of the bucket.
 	Bucket pulumi.StringInput
-	// The payer of the request and traffic fees.Valid values: BucketOwner: request and traffic fees are paid by the bucket owner. Requester: request and traffic fees are paid by the requester.
+	// The payer of the request and traffic fees.Valid values: `BucketOwner`, `Requester`. Requester: request and traffic fees are paid by the requester.
 	Payer pulumi.StringPtrInput
 }
 
@@ -253,7 +253,7 @@ func (o BucketRequestPaymentOutput) Bucket() pulumi.StringOutput {
 	return o.ApplyT(func(v *BucketRequestPayment) pulumi.StringOutput { return v.Bucket }).(pulumi.StringOutput)
 }
 
-// The payer of the request and traffic fees.Valid values: BucketOwner: request and traffic fees are paid by the bucket owner. Requester: request and traffic fees are paid by the requester.
+// The payer of the request and traffic fees.Valid values: `BucketOwner`, `Requester`. Requester: request and traffic fees are paid by the requester.
 func (o BucketRequestPaymentOutput) Payer() pulumi.StringOutput {
 	return o.ApplyT(func(v *BucketRequestPayment) pulumi.StringOutput { return v.Payer }).(pulumi.StringOutput)
 }

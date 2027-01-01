@@ -93,7 +93,7 @@ class GetGatewayVcoRoutesResult:
     @pulumi.getter
     def routes(self) -> Sequence['outputs.GetGatewayVcoRoutesRouteResult']:
         """
-        A list of Vpn Gateway Vco Routes. Each element contains the following attributes:
+        A list of Vpn Gateway Vco Routes.
         """
         return pulumi.get(self, "routes")
 
@@ -101,7 +101,7 @@ class GetGatewayVcoRoutesResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the vpn route entry.
+        (String) The status of the vpn route entry.
         """
         return pulumi.get(self, "status")
 
@@ -109,7 +109,7 @@ class GetGatewayVcoRoutesResult:
     @pulumi.getter(name="vpnConnectionId")
     def vpn_connection_id(self) -> _builtins.str:
         """
-        The id of the vpn connection.
+        (String) The id of the vpn connection.
         """
         return pulumi.get(self, "vpn_connection_id")
 

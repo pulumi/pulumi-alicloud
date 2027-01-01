@@ -160,7 +160,7 @@ namespace Pulumi.AliCloud.Ga
         public string? OutputFile { get; set; }
 
         /// <summary>
-        /// The status of the Global Accelerator Basic Accelerate Ip Endpoint Relation. Valid Value: `Active`.
+        /// The status of the Global Accelerator Basic Accelerate Ip Endpoint Relation. Valid Value: `Active`. Valid values: `Active`.
         /// </summary>
         [Input("status")]
         public string? Status { get; set; }
@@ -210,7 +210,7 @@ namespace Pulumi.AliCloud.Ga
         public Input<string>? OutputFile { get; set; }
 
         /// <summary>
-        /// The status of the Global Accelerator Basic Accelerate Ip Endpoint Relation. Valid Value: `Active`.
+        /// The status of the Global Accelerator Basic Accelerate Ip Endpoint Relation. Valid Value: `Active`. Valid values: `Active`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -226,15 +226,15 @@ namespace Pulumi.AliCloud.Ga
     public sealed class GetBasicAccelerateIpEndpointRelationsResult
     {
         /// <summary>
-        /// The ID of the Basic Accelerate IP.
+        /// (String) The ID of the Basic Accelerate IP.
         /// </summary>
         public readonly string? AccelerateIpId;
         /// <summary>
-        /// The ID of the Global Accelerator Basic Accelerator instance.
+        /// (String) The ID of the Global Accelerator Basic Accelerator instance.
         /// </summary>
         public readonly string AcceleratorId;
         /// <summary>
-        /// The ID of the Basic Endpoint.
+        /// (String) The ID of the Basic Endpoint.
         /// </summary>
         public readonly string? EndpointId;
         /// <summary>
@@ -244,11 +244,11 @@ namespace Pulumi.AliCloud.Ga
         public readonly ImmutableArray<string> Ids;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of Global Accelerator Basic Accelerate Ip Endpoint Relations. Each element contains the following attributes:
+        /// A list of Global Accelerator Basic Accelerate Ip Endpoint Relations.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetBasicAccelerateIpEndpointRelationsRelationResult> Relations;
         /// <summary>
-        /// The status of the Basic Accelerate Ip Endpoint Relation.
+        /// (String) The status of the Basic Accelerate Ip Endpoint Relation.
         /// </summary>
         public readonly string? Status;
 

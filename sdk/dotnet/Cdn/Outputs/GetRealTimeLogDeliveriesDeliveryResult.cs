@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.Cdn.Outputs
     public sealed class GetRealTimeLogDeliveriesDeliveryResult
     {
         /// <summary>
-        /// Real-Time Log Service Domain.
+        /// The domain name.
         /// </summary>
         public readonly string Domain;
         /// <summary>
-        /// The ID of the Real Time Log Delivery.
+        /// (String) The ID of the Real Time Log Delivery.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The name of the Logstore that collects log data from Alibaba Cloud Content Delivery Network (CDN) in real time.
+        /// (String) The name of the Logstore that collects log data from Alibaba Cloud Content Delivery Network (CDN) in real time.
         /// </summary>
         public readonly string Logstore;
         /// <summary>
-        /// The name of the Log Service project that is used for real-time log delivery.
+        /// (String) The name of the Log Service project that is used for real-time log delivery.
         /// </summary>
         public readonly string Project;
         /// <summary>
-        /// The region where the Log Service project is deployed.
+        /// (String) The region where the Log Service project is deployed.
         /// </summary>
         public readonly string SlsRegion;
         /// <summary>

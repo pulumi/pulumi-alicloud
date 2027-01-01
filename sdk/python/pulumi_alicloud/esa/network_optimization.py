@@ -42,9 +42,9 @@ class NetworkOptimizationArgs:
         :param pulumi.Input[_builtins.str] rule_enable: Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
         :param pulumi.Input[_builtins.str] rule_name: Rule name.
         :param pulumi.Input[_builtins.int] sequence: The rule execution order prioritizes lower numerical values. It is only applicable when setting or modifying the order of individual rule configurations.
-        :param pulumi.Input[_builtins.int] site_version: The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+        :param pulumi.Input[_builtins.int] site_version: The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `0`.
         :param pulumi.Input[_builtins.str] smart_routing: Whether to enable smart routing service, default is disabled. Value range:
-        :param pulumi.Input[_builtins.str] upload_max_filesize: Maximum upload file size, in MB, value range: 100～500.
+        :param pulumi.Input[_builtins.str] upload_max_filesize: Maximum upload file size, in MB, value range: `100～500`.
         :param pulumi.Input[_builtins.str] websocket: Whether to enable Websocket, default is enabled. Value range:
         """
         pulumi.set(__self__, "site_id", site_id)
@@ -159,7 +159,7 @@ class NetworkOptimizationArgs:
     @pulumi.getter(name="siteVersion")
     def site_version(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+        The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `0`.
         """
         return pulumi.get(self, "site_version")
 
@@ -183,7 +183,7 @@ class NetworkOptimizationArgs:
     @pulumi.getter(name="uploadMaxFilesize")
     def upload_max_filesize(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Maximum upload file size, in MB, value range: 100～500.
+        Maximum upload file size, in MB, value range: `100～500`.
         """
         return pulumi.get(self, "upload_max_filesize")
 
@@ -222,7 +222,7 @@ class _NetworkOptimizationState:
         """
         Input properties used for looking up and filtering NetworkOptimization resources.
 
-        :param pulumi.Input[_builtins.int] config_id: ConfigId of the configuration, which can be obtained by calling the ListNetworkOptimizations.
+        :param pulumi.Input[_builtins.int] config_id: (Int) ConfigId of the configuration, which can be obtained by calling the ListNetworkOptimizations.
         :param pulumi.Input[_builtins.str] grpc: Whether to enable GRPC, default is disabled. Value range:
         :param pulumi.Input[_builtins.str] http2_origin: Whether to enable HTTP2 origin, default is disabled. Value range:
         :param pulumi.Input[_builtins.str] rule: Rule content, using conditional expressions to match user requests. When adding global configuration, this parameter does not need to be set. There are two usage scenarios:
@@ -232,9 +232,9 @@ class _NetworkOptimizationState:
         :param pulumi.Input[_builtins.str] rule_name: Rule name.
         :param pulumi.Input[_builtins.int] sequence: The rule execution order prioritizes lower numerical values. It is only applicable when setting or modifying the order of individual rule configurations.
         :param pulumi.Input[_builtins.str] site_id: Site ID.
-        :param pulumi.Input[_builtins.int] site_version: The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+        :param pulumi.Input[_builtins.int] site_version: The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `0`.
         :param pulumi.Input[_builtins.str] smart_routing: Whether to enable smart routing service, default is disabled. Value range:
-        :param pulumi.Input[_builtins.str] upload_max_filesize: Maximum upload file size, in MB, value range: 100～500.
+        :param pulumi.Input[_builtins.str] upload_max_filesize: Maximum upload file size, in MB, value range: `100～500`.
         :param pulumi.Input[_builtins.str] websocket: Whether to enable Websocket, default is enabled. Value range:
         """
         if config_id is not None:
@@ -266,7 +266,7 @@ class _NetworkOptimizationState:
     @pulumi.getter(name="configId")
     def config_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        ConfigId of the configuration, which can be obtained by calling the ListNetworkOptimizations.
+        (Int) ConfigId of the configuration, which can be obtained by calling the ListNetworkOptimizations.
         """
         return pulumi.get(self, "config_id")
 
@@ -364,7 +364,7 @@ class _NetworkOptimizationState:
     @pulumi.getter(name="siteVersion")
     def site_version(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+        The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `0`.
         """
         return pulumi.get(self, "site_version")
 
@@ -388,7 +388,7 @@ class _NetworkOptimizationState:
     @pulumi.getter(name="uploadMaxFilesize")
     def upload_max_filesize(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Maximum upload file size, in MB, value range: 100～500.
+        Maximum upload file size, in MB, value range: `100～500`.
         """
         return pulumi.get(self, "upload_max_filesize")
 
@@ -487,9 +487,9 @@ class NetworkOptimization(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] rule_name: Rule name.
         :param pulumi.Input[_builtins.int] sequence: The rule execution order prioritizes lower numerical values. It is only applicable when setting or modifying the order of individual rule configurations.
         :param pulumi.Input[_builtins.str] site_id: Site ID.
-        :param pulumi.Input[_builtins.int] site_version: The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+        :param pulumi.Input[_builtins.int] site_version: The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `0`.
         :param pulumi.Input[_builtins.str] smart_routing: Whether to enable smart routing service, default is disabled. Value range:
-        :param pulumi.Input[_builtins.str] upload_max_filesize: Maximum upload file size, in MB, value range: 100～500.
+        :param pulumi.Input[_builtins.str] upload_max_filesize: Maximum upload file size, in MB, value range: `100～500`.
         :param pulumi.Input[_builtins.str] websocket: Whether to enable Websocket, default is enabled. Value range:
         """
         ...
@@ -625,7 +625,7 @@ class NetworkOptimization(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.int] config_id: ConfigId of the configuration, which can be obtained by calling the ListNetworkOptimizations.
+        :param pulumi.Input[_builtins.int] config_id: (Int) ConfigId of the configuration, which can be obtained by calling the ListNetworkOptimizations.
         :param pulumi.Input[_builtins.str] grpc: Whether to enable GRPC, default is disabled. Value range:
         :param pulumi.Input[_builtins.str] http2_origin: Whether to enable HTTP2 origin, default is disabled. Value range:
         :param pulumi.Input[_builtins.str] rule: Rule content, using conditional expressions to match user requests. When adding global configuration, this parameter does not need to be set. There are two usage scenarios:
@@ -635,9 +635,9 @@ class NetworkOptimization(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] rule_name: Rule name.
         :param pulumi.Input[_builtins.int] sequence: The rule execution order prioritizes lower numerical values. It is only applicable when setting or modifying the order of individual rule configurations.
         :param pulumi.Input[_builtins.str] site_id: Site ID.
-        :param pulumi.Input[_builtins.int] site_version: The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+        :param pulumi.Input[_builtins.int] site_version: The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `0`.
         :param pulumi.Input[_builtins.str] smart_routing: Whether to enable smart routing service, default is disabled. Value range:
-        :param pulumi.Input[_builtins.str] upload_max_filesize: Maximum upload file size, in MB, value range: 100～500.
+        :param pulumi.Input[_builtins.str] upload_max_filesize: Maximum upload file size, in MB, value range: `100～500`.
         :param pulumi.Input[_builtins.str] websocket: Whether to enable Websocket, default is enabled. Value range:
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -692,7 +692,7 @@ class NetworkOptimization(pulumi.CustomResource):
     @pulumi.getter(name="configId")
     def config_id(self) -> pulumi.Output[_builtins.int]:
         """
-        ConfigId of the configuration, which can be obtained by calling the ListNetworkOptimizations.
+        (Int) ConfigId of the configuration, which can be obtained by calling the ListNetworkOptimizations.
         """
         return pulumi.get(self, "config_id")
 
@@ -758,7 +758,7 @@ class NetworkOptimization(pulumi.CustomResource):
     @pulumi.getter(name="siteVersion")
     def site_version(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+        The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `0`.
         """
         return pulumi.get(self, "site_version")
 
@@ -774,7 +774,7 @@ class NetworkOptimization(pulumi.CustomResource):
     @pulumi.getter(name="uploadMaxFilesize")
     def upload_max_filesize(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Maximum upload file size, in MB, value range: 100～500.
+        Maximum upload file size, in MB, value range: `100～500`.
         """
         return pulumi.get(self, "upload_max_filesize")
 

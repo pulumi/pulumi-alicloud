@@ -21,7 +21,7 @@ public final class GetEventNotifyPoliciesPolicyNotifyStrategy {
      */
     private List<GetEventNotifyPoliciesPolicyNotifyStrategyCustomTemplateEntry> customTemplateEntries;
     /**
-     * @return The description.
+     * @return (String) The description.
      * 
      */
     private String description;
@@ -31,7 +31,7 @@ public final class GetEventNotifyPoliciesPolicyNotifyStrategy {
      */
     private List<GetEventNotifyPoliciesPolicyNotifyStrategyGroupingSetting> groupingSettings;
     /**
-     * @return Indicates whether to ignore notifications for recovered events. `true` means no recovery notification is sent.
+     * @return (Bool) Indicates whether to ignore notifications for recovered events. `true` means no recovery notification is sent.
      * 
      */
     private Boolean ignoreRestoredNotification;
@@ -50,7 +50,7 @@ public final class GetEventNotifyPoliciesPolicyNotifyStrategy {
         return this.customTemplateEntries;
     }
     /**
-     * @return The description.
+     * @return (String) The description.
      * 
      */
     public String description() {
@@ -64,7 +64,7 @@ public final class GetEventNotifyPoliciesPolicyNotifyStrategy {
         return this.groupingSettings;
     }
     /**
-     * @return Indicates whether to ignore notifications for recovered events. `true` means no recovery notification is sent.
+     * @return (Bool) Indicates whether to ignore notifications for recovered events. `true` means no recovery notification is sent.
      * 
      */
     public Boolean ignoreRestoredNotification() {

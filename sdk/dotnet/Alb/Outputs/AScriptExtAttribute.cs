@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Alb.Outputs
     public sealed class AScriptExtAttribute
     {
         /// <summary>
-        /// Key to extend attribute
+        /// Key to extend attribute. Valid values: `EsDebug`.
         /// </summary>
         public readonly string? AttributeKey;
         /// <summary>

@@ -92,7 +92,7 @@ import (
 type CustomResponseCodeRule struct {
 	pulumi.CustomResourceState
 
-	// The ID of the configuration.
+	// (String) The ID of the configuration.
 	ConfigId pulumi.StringOutput `pulumi:"configId"`
 	// Response page.
 	PageId pulumi.StringOutput `pulumi:"pageId"`
@@ -103,10 +103,7 @@ type CustomResponseCodeRule struct {
 	// - Match all incoming requests: Set the value to true.
 	// - Set the value to a custom expression, for example, (http.host eq "video.example.com"): Match the specified request.
 	Rule pulumi.StringPtrOutput `pulumi:"rule"`
-	// Specifies whether to enable the rule. Valid values: You do not need to set this parameter when you add global configurations. Valid values:
-	//
-	// - on
-	// - off
+	// Specifies whether to enable the rule. You do not need to set this parameter when you add global configurations. Valid values:
 	RuleEnable pulumi.StringPtrOutput `pulumi:"ruleEnable"`
 	// The rule name.
 	RuleName pulumi.StringPtrOutput `pulumi:"ruleName"`
@@ -157,7 +154,7 @@ func GetCustomResponseCodeRule(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering CustomResponseCodeRule resources.
 type customResponseCodeRuleState struct {
-	// The ID of the configuration.
+	// (String) The ID of the configuration.
 	ConfigId *string `pulumi:"configId"`
 	// Response page.
 	PageId *string `pulumi:"pageId"`
@@ -168,10 +165,7 @@ type customResponseCodeRuleState struct {
 	// - Match all incoming requests: Set the value to true.
 	// - Set the value to a custom expression, for example, (http.host eq "video.example.com"): Match the specified request.
 	Rule *string `pulumi:"rule"`
-	// Specifies whether to enable the rule. Valid values: You do not need to set this parameter when you add global configurations. Valid values:
-	//
-	// - on
-	// - off
+	// Specifies whether to enable the rule. You do not need to set this parameter when you add global configurations. Valid values:
 	RuleEnable *string `pulumi:"ruleEnable"`
 	// The rule name.
 	RuleName *string `pulumi:"ruleName"`
@@ -184,7 +178,7 @@ type customResponseCodeRuleState struct {
 }
 
 type CustomResponseCodeRuleState struct {
-	// The ID of the configuration.
+	// (String) The ID of the configuration.
 	ConfigId pulumi.StringPtrInput
 	// Response page.
 	PageId pulumi.StringPtrInput
@@ -195,10 +189,7 @@ type CustomResponseCodeRuleState struct {
 	// - Match all incoming requests: Set the value to true.
 	// - Set the value to a custom expression, for example, (http.host eq "video.example.com"): Match the specified request.
 	Rule pulumi.StringPtrInput
-	// Specifies whether to enable the rule. Valid values: You do not need to set this parameter when you add global configurations. Valid values:
-	//
-	// - on
-	// - off
+	// Specifies whether to enable the rule. You do not need to set this parameter when you add global configurations. Valid values:
 	RuleEnable pulumi.StringPtrInput
 	// The rule name.
 	RuleName pulumi.StringPtrInput
@@ -230,10 +221,7 @@ type customResponseCodeRuleArgs struct {
 	// - Match all incoming requests: Set the value to true.
 	// - Set the value to a custom expression, for example, (http.host eq "video.example.com"): Match the specified request.
 	Rule *string `pulumi:"rule"`
-	// Specifies whether to enable the rule. Valid values: You do not need to set this parameter when you add global configurations. Valid values:
-	//
-	// - on
-	// - off
+	// Specifies whether to enable the rule. You do not need to set this parameter when you add global configurations. Valid values:
 	RuleEnable *string `pulumi:"ruleEnable"`
 	// The rule name.
 	RuleName *string `pulumi:"ruleName"`
@@ -256,10 +244,7 @@ type CustomResponseCodeRuleArgs struct {
 	// - Match all incoming requests: Set the value to true.
 	// - Set the value to a custom expression, for example, (http.host eq "video.example.com"): Match the specified request.
 	Rule pulumi.StringPtrInput
-	// Specifies whether to enable the rule. Valid values: You do not need to set this parameter when you add global configurations. Valid values:
-	//
-	// - on
-	// - off
+	// Specifies whether to enable the rule. You do not need to set this parameter when you add global configurations. Valid values:
 	RuleEnable pulumi.StringPtrInput
 	// The rule name.
 	RuleName pulumi.StringPtrInput
@@ -358,7 +343,7 @@ func (o CustomResponseCodeRuleOutput) ToCustomResponseCodeRuleOutputWithContext(
 	return o
 }
 
-// The ID of the configuration.
+// (String) The ID of the configuration.
 func (o CustomResponseCodeRuleOutput) ConfigId() pulumi.StringOutput {
 	return o.ApplyT(func(v *CustomResponseCodeRule) pulumi.StringOutput { return v.ConfigId }).(pulumi.StringOutput)
 }
@@ -381,10 +366,7 @@ func (o CustomResponseCodeRuleOutput) Rule() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *CustomResponseCodeRule) pulumi.StringPtrOutput { return v.Rule }).(pulumi.StringPtrOutput)
 }
 
-// Specifies whether to enable the rule. Valid values: You do not need to set this parameter when you add global configurations. Valid values:
-//
-// - on
-// - off
+// Specifies whether to enable the rule. You do not need to set this parameter when you add global configurations. Valid values:
 func (o CustomResponseCodeRuleOutput) RuleEnable() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *CustomResponseCodeRule) pulumi.StringPtrOutput { return v.RuleEnable }).(pulumi.StringPtrOutput)
 }

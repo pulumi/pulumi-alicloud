@@ -126,14 +126,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:apig/secret:Secret")
 public class Secret extends com.pulumi.resources.CustomResource {
     /**
-     * The creation timestamp of the secret.
+     * (Int) The creation timestamp of the secret.
      * 
      */
     @Export(name="createTimestamp", refs={Integer.class}, tree="[0]")
     private Output<Integer> createTimestamp;
 
     /**
-     * @return The creation timestamp of the secret.
+     * @return (Int) The creation timestamp of the secret.
      * 
      */
     public Output<Integer> createTimestamp() {
@@ -154,14 +154,18 @@ public class Secret extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.description);
     }
     /**
-     * The gateway type.
+     * The gateway type. Supported values:
+     * - `API`: API gateway.
+     * - `AI`: AI gateway.
      * 
      */
     @Export(name="gatewayType", refs={String.class}, tree="[0]")
     private Output<String> gatewayType;
 
     /**
-     * @return The gateway type.
+     * @return The gateway type. Supported values:
+     * - `API`: API gateway.
+     * - `AI`: AI gateway.
      * 
      */
     public Output<String> gatewayType() {
@@ -196,14 +200,14 @@ public class Secret extends com.pulumi.resources.CustomResource {
         return this.name;
     }
     /**
-     * The reference count of the secret.
+     * (Int) The reference count of the secret.
      * 
      */
     @Export(name="referenceCount", refs={Integer.class}, tree="[0]")
     private Output<Integer> referenceCount;
 
     /**
-     * @return The reference count of the secret.
+     * @return (Int) The reference count of the secret.
      * 
      */
     public Output<Integer> referenceCount() {
@@ -238,28 +242,28 @@ public class Secret extends com.pulumi.resources.CustomResource {
         return this.secretSource;
     }
     /**
-     * The status of the secret.
+     * (String) The status of the secret.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the secret.
+     * @return (String) The status of the secret.
      * 
      */
     public Output<String> status() {
         return this.status;
     }
     /**
-     * The update timestamp of the secret.
+     * (Int) The update timestamp of the secret.
      * 
      */
     @Export(name="updateTimestamp", refs={Integer.class}, tree="[0]")
     private Output<Integer> updateTimestamp;
 
     /**
-     * @return The update timestamp of the secret.
+     * @return (Int) The update timestamp of the secret.
      * 
      */
     public Output<Integer> updateTimestamp() {

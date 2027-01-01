@@ -12,26 +12,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class BucketReplicationProgress {
     /**
-     * @return The percentage of the replicated historical data. This element is valid only when historicalObjectReplication is set to enabled.
+     * @return (String) The percentage of the replicated historical data. This element is valid only when `historicalObjectReplication` is set to enabled.
      * 
      */
     private @Nullable String historicalObject;
     /**
-     * @return The time used to distinguish new data from historical data. Data that is written to the source bucket before the time is replicated to the destination bucket as new data. The value of this element is in GMT.
+     * @return (String) The time used to distinguish new data from historical data. Data that is written to the source bucket before the time is replicated to the destination bucket as new data. The value of this element is in GMT.
      * 
      */
     private @Nullable String newObject;
 
     private BucketReplicationProgress() {}
     /**
-     * @return The percentage of the replicated historical data. This element is valid only when historicalObjectReplication is set to enabled.
+     * @return (String) The percentage of the replicated historical data. This element is valid only when `historicalObjectReplication` is set to enabled.
      * 
      */
     public Optional<String> historicalObject() {
         return Optional.ofNullable(this.historicalObject);
     }
     /**
-     * @return The time used to distinguish new data from historical data. Data that is written to the source bucket before the time is replicated to the destination bucket as new data. The value of this element is in GMT.
+     * @return (String) The time used to distinguish new data from historical data. Data that is written to the source bucket before the time is replicated to the destination bucket as new data. The value of this element is in GMT.
      * 
      */
     public Optional<String> newObject() {

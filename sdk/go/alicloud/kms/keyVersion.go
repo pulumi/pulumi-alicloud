@@ -14,7 +14,7 @@ import (
 
 // Provides a Alikms Key Version resource. For information about Alikms Key Version and how to use it, see [What is Resource Alikms Key Version](https://www.alibabacloud.com/help/doc-detail/133838.htm).
 //
-// > **NOTE:** Available in v1.85.0+.
+// > **NOTE:** Available since v1.85.0.
 //
 // ## Example Usage
 //
@@ -64,7 +64,7 @@ type KeyVersion struct {
 	//
 	// > **NOTE:** The minimum interval for creating a Alikms key version is 7 days.
 	KeyId pulumi.StringOutput `pulumi:"keyId"`
-	// The id of the Alikms key version.
+	// (String) The id of the Alikms key version.
 	KeyVersionId pulumi.StringOutput `pulumi:"keyVersionId"`
 }
 
@@ -105,7 +105,7 @@ type keyVersionState struct {
 	//
 	// > **NOTE:** The minimum interval for creating a Alikms key version is 7 days.
 	KeyId *string `pulumi:"keyId"`
-	// The id of the Alikms key version.
+	// (String) The id of the Alikms key version.
 	KeyVersionId *string `pulumi:"keyVersionId"`
 }
 
@@ -114,7 +114,7 @@ type KeyVersionState struct {
 	//
 	// > **NOTE:** The minimum interval for creating a Alikms key version is 7 days.
 	KeyId pulumi.StringPtrInput
-	// The id of the Alikms key version.
+	// (String) The id of the Alikms key version.
 	KeyVersionId pulumi.StringPtrInput
 }
 
@@ -237,7 +237,7 @@ func (o KeyVersionOutput) KeyId() pulumi.StringOutput {
 	return o.ApplyT(func(v *KeyVersion) pulumi.StringOutput { return v.KeyId }).(pulumi.StringOutput)
 }
 
-// The id of the Alikms key version.
+// (String) The id of the Alikms key version.
 func (o KeyVersionOutput) KeyVersionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *KeyVersion) pulumi.StringOutput { return v.KeyVersionId }).(pulumi.StringOutput)
 }

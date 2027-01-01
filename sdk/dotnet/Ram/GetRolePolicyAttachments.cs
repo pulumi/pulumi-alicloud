@@ -32,21 +32,21 @@ namespace Pulumi.AliCloud.Ram
         ///     var role = new AliCloud.Ram.Role("role", new()
         ///     {
         ///         Name = "roleName",
-        ///         Document = @"    {
-        ///       \""Statement\"": [
-        ///         {
-        ///           \""Action\"": \""sts:AssumeRole\"",
-        ///           \""Effect\"": \""Allow\"",
-        ///           \""Principal\"": {
-        ///             \""Service\"": [
-        ///               \""apigateway.aliyuncs.com\"", 
-        ///               \""ecs.aliyuncs.com\""
-        ///             ]
-        ///           }
-        ///         }
-        ///       ],
-        ///       \""Version\"": \""1\""
+        ///         Document = @"{
+        ///   \""Statement\"": [
+        ///     {
+        ///       \""Action\"": \""sts:AssumeRole\"",
+        ///       \""Effect\"": \""Allow\"",
+        ///       \""Principal\"": {
+        ///         \""Service\"": [
+        ///           \""apigateway.aliyuncs.com\"",
+        ///           \""ecs.aliyuncs.com\""
+        ///         ]
+        ///       }
         ///     }
+        ///   ],
+        ///   \""Version\"": \""1\""
+        /// }
         /// ",
         ///         Description = "this is a role test.",
         ///     });
@@ -60,22 +60,22 @@ namespace Pulumi.AliCloud.Ram
         ///     var policy = new AliCloud.Ram.Policy("policy", new()
         ///     {
         ///         PolicyName = $"tf-example-{defaultInteger.Result}",
-        ///         PolicyDocument = @"  {
-        ///     \""Statement\"": [
-        ///       {
-        ///         \""Action\"": [
-        ///           \""oss:ListObjects\"",
-        ///           \""oss:GetObject\""
-        ///         ],
-        ///         \""Effect\"": \""Allow\"",
-        ///         \""Resource\"": [
-        ///           \""acs:oss:*:*:mybucket\"",
-        ///           \""acs:oss:*:*:mybucket/*\""
-        ///         ]
-        ///       }
-        ///     ],
-        ///       \""Version\"": \""1\""
-        ///   }
+        ///         PolicyDocument = @"{
+        ///   \""Statement\"": [
+        ///     {
+        ///       \""Action\"": [
+        ///         \""oss:ListObjects\"",
+        ///         \""oss:GetObject\""
+        ///       ],
+        ///       \""Effect\"": \""Allow\"",
+        ///       \""Resource\"": [
+        ///         \""acs:oss:*:*:mybucket\"",
+        ///         \""acs:oss:*:*:mybucket/*\""
+        ///       ]
+        ///     }
+        ///   ],
+        ///     \""Version\"": \""1\""
+        /// }
         /// ",
         ///         Description = "this is a policy test",
         ///     });
@@ -127,21 +127,21 @@ namespace Pulumi.AliCloud.Ram
         ///     var role = new AliCloud.Ram.Role("role", new()
         ///     {
         ///         Name = "roleName",
-        ///         Document = @"    {
-        ///       \""Statement\"": [
-        ///         {
-        ///           \""Action\"": \""sts:AssumeRole\"",
-        ///           \""Effect\"": \""Allow\"",
-        ///           \""Principal\"": {
-        ///             \""Service\"": [
-        ///               \""apigateway.aliyuncs.com\"", 
-        ///               \""ecs.aliyuncs.com\""
-        ///             ]
-        ///           }
-        ///         }
-        ///       ],
-        ///       \""Version\"": \""1\""
+        ///         Document = @"{
+        ///   \""Statement\"": [
+        ///     {
+        ///       \""Action\"": \""sts:AssumeRole\"",
+        ///       \""Effect\"": \""Allow\"",
+        ///       \""Principal\"": {
+        ///         \""Service\"": [
+        ///           \""apigateway.aliyuncs.com\"",
+        ///           \""ecs.aliyuncs.com\""
+        ///         ]
+        ///       }
         ///     }
+        ///   ],
+        ///   \""Version\"": \""1\""
+        /// }
         /// ",
         ///         Description = "this is a role test.",
         ///     });
@@ -155,22 +155,22 @@ namespace Pulumi.AliCloud.Ram
         ///     var policy = new AliCloud.Ram.Policy("policy", new()
         ///     {
         ///         PolicyName = $"tf-example-{defaultInteger.Result}",
-        ///         PolicyDocument = @"  {
-        ///     \""Statement\"": [
-        ///       {
-        ///         \""Action\"": [
-        ///           \""oss:ListObjects\"",
-        ///           \""oss:GetObject\""
-        ///         ],
-        ///         \""Effect\"": \""Allow\"",
-        ///         \""Resource\"": [
-        ///           \""acs:oss:*:*:mybucket\"",
-        ///           \""acs:oss:*:*:mybucket/*\""
-        ///         ]
-        ///       }
-        ///     ],
-        ///       \""Version\"": \""1\""
-        ///   }
+        ///         PolicyDocument = @"{
+        ///   \""Statement\"": [
+        ///     {
+        ///       \""Action\"": [
+        ///         \""oss:ListObjects\"",
+        ///         \""oss:GetObject\""
+        ///       ],
+        ///       \""Effect\"": \""Allow\"",
+        ///       \""Resource\"": [
+        ///         \""acs:oss:*:*:mybucket\"",
+        ///         \""acs:oss:*:*:mybucket/*\""
+        ///       ]
+        ///     }
+        ///   ],
+        ///     \""Version\"": \""1\""
+        /// }
         /// ",
         ///         Description = "this is a policy test",
         ///     });
@@ -222,21 +222,21 @@ namespace Pulumi.AliCloud.Ram
         ///     var role = new AliCloud.Ram.Role("role", new()
         ///     {
         ///         Name = "roleName",
-        ///         Document = @"    {
-        ///       \""Statement\"": [
-        ///         {
-        ///           \""Action\"": \""sts:AssumeRole\"",
-        ///           \""Effect\"": \""Allow\"",
-        ///           \""Principal\"": {
-        ///             \""Service\"": [
-        ///               \""apigateway.aliyuncs.com\"", 
-        ///               \""ecs.aliyuncs.com\""
-        ///             ]
-        ///           }
-        ///         }
-        ///       ],
-        ///       \""Version\"": \""1\""
+        ///         Document = @"{
+        ///   \""Statement\"": [
+        ///     {
+        ///       \""Action\"": \""sts:AssumeRole\"",
+        ///       \""Effect\"": \""Allow\"",
+        ///       \""Principal\"": {
+        ///         \""Service\"": [
+        ///           \""apigateway.aliyuncs.com\"",
+        ///           \""ecs.aliyuncs.com\""
+        ///         ]
+        ///       }
         ///     }
+        ///   ],
+        ///   \""Version\"": \""1\""
+        /// }
         /// ",
         ///         Description = "this is a role test.",
         ///     });
@@ -250,22 +250,22 @@ namespace Pulumi.AliCloud.Ram
         ///     var policy = new AliCloud.Ram.Policy("policy", new()
         ///     {
         ///         PolicyName = $"tf-example-{defaultInteger.Result}",
-        ///         PolicyDocument = @"  {
-        ///     \""Statement\"": [
-        ///       {
-        ///         \""Action\"": [
-        ///           \""oss:ListObjects\"",
-        ///           \""oss:GetObject\""
-        ///         ],
-        ///         \""Effect\"": \""Allow\"",
-        ///         \""Resource\"": [
-        ///           \""acs:oss:*:*:mybucket\"",
-        ///           \""acs:oss:*:*:mybucket/*\""
-        ///         ]
-        ///       }
-        ///     ],
-        ///       \""Version\"": \""1\""
-        ///   }
+        ///         PolicyDocument = @"{
+        ///   \""Statement\"": [
+        ///     {
+        ///       \""Action\"": [
+        ///         \""oss:ListObjects\"",
+        ///         \""oss:GetObject\""
+        ///       ],
+        ///       \""Effect\"": \""Allow\"",
+        ///       \""Resource\"": [
+        ///         \""acs:oss:*:*:mybucket\"",
+        ///         \""acs:oss:*:*:mybucket/*\""
+        ///       ]
+        ///     }
+        ///   ],
+        ///     \""Version\"": \""1\""
+        /// }
         /// ",
         ///         Description = "this is a policy test",
         ///     });
@@ -367,7 +367,7 @@ namespace Pulumi.AliCloud.Ram
     public sealed class GetRolePolicyAttachmentsResult
     {
         /// <summary>
-        /// A list of Role Policy Attachment Entries. Each element contains the following attributes:
+        /// A list of Role Policy Attachment Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetRolePolicyAttachmentsAttachmentResult> Attachments;
         /// <summary>
@@ -375,7 +375,7 @@ namespace Pulumi.AliCloud.Ram
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Role Policy Attachment IDs.
+        /// (List) A list of Role Policy Attachment IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? OutputFile;

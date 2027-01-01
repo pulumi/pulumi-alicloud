@@ -11,37 +11,37 @@ import java.util.Objects;
 @CustomType
 public final class GetPluginClassesClass {
     /**
-     * @return The alias of the plugin class.
+     * @return (String) The alias of the plugin class.
      * 
      */
     private String alias;
     /**
-     * @return The description of the plugin class, which introduces the main functions of the plugin.
+     * @return (String) The description of the plugin class, which introduces the main functions of the plugin.
      * 
      */
     private String description;
     /**
-     * @return The document of the plugin class, which describes the functions and usage of the plugin in detail. It is available when `enableDetails` is set to `true`.
+     * @return (String) The document of the plugin class, which describes the functions and usage of the plugin in detail. It is available when `enableDetails` is set to `true`.
      * 
      */
     private String document;
     /**
-     * @return The ID of the Plugin Class. It is the same as `pluginClassId`.
+     * @return (String) The ID of the Plugin Class. It is the same as `pluginClassId`.
      * 
      */
     private String id;
     /**
-     * @return The ID of the plugin class.
+     * @return (String) The ID of the plugin class.
      * 
      */
     private String pluginClassId;
     /**
-     * @return The name of the plugin class.
+     * @return (String) The name of the plugin class.
      * 
      */
     private String pluginClassName;
     /**
-     * @return The publish status of the plugin class. Valid values: `Success` (published successfully), `Failed` (failed to be published), `Publishing` (being published). Only a plugin class in the `Success` status can be installed.
+     * @return (String) The publish status of the plugin class. Valid values: `Success` (published successfully), `Failed` (failed to be published), `Publishing` (being published). Only a plugin class in the `Success` status can be installed.
      * 
      */
     private String status;
@@ -51,61 +51,61 @@ public final class GetPluginClassesClass {
      */
     private String type;
     /**
-     * @return The version of the plugin class.
+     * @return (String) The version of the plugin class.
      * 
      */
     private String version;
     /**
-     * @return The programming language of the wasm plugin. It is available when `enableDetails` is set to `true`.
+     * @return (String) The programming language of the wasm plugin. It is available when `enableDetails` is set to `true`.
      * 
      */
     private String wasmLanguage;
 
     private GetPluginClassesClass() {}
     /**
-     * @return The alias of the plugin class.
+     * @return (String) The alias of the plugin class.
      * 
      */
     public String alias() {
         return this.alias;
     }
     /**
-     * @return The description of the plugin class, which introduces the main functions of the plugin.
+     * @return (String) The description of the plugin class, which introduces the main functions of the plugin.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The document of the plugin class, which describes the functions and usage of the plugin in detail. It is available when `enableDetails` is set to `true`.
+     * @return (String) The document of the plugin class, which describes the functions and usage of the plugin in detail. It is available when `enableDetails` is set to `true`.
      * 
      */
     public String document() {
         return this.document;
     }
     /**
-     * @return The ID of the Plugin Class. It is the same as `pluginClassId`.
+     * @return (String) The ID of the Plugin Class. It is the same as `pluginClassId`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ID of the plugin class.
+     * @return (String) The ID of the plugin class.
      * 
      */
     public String pluginClassId() {
         return this.pluginClassId;
     }
     /**
-     * @return The name of the plugin class.
+     * @return (String) The name of the plugin class.
      * 
      */
     public String pluginClassName() {
         return this.pluginClassName;
     }
     /**
-     * @return The publish status of the plugin class. Valid values: `Success` (published successfully), `Failed` (failed to be published), `Publishing` (being published). Only a plugin class in the `Success` status can be installed.
+     * @return (String) The publish status of the plugin class. Valid values: `Success` (published successfully), `Failed` (failed to be published), `Publishing` (being published). Only a plugin class in the `Success` status can be installed.
      * 
      */
     public String status() {
@@ -119,14 +119,14 @@ public final class GetPluginClassesClass {
         return this.type;
     }
     /**
-     * @return The version of the plugin class.
+     * @return (String) The version of the plugin class.
      * 
      */
     public String version() {
         return this.version;
     }
     /**
-     * @return The programming language of the wasm plugin. It is available when `enableDetails` is set to `true`.
+     * @return (String) The programming language of the wasm plugin. It is available when `enableDetails` is set to `true`.
      * 
      */
     public String wasmLanguage() {

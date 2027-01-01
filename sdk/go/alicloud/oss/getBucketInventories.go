@@ -22,7 +22,11 @@ import (
 //
 // import (
 //
+//	"fmt"
+//
+//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud"
 //	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/oss"
+//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/ram"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config"
 //
@@ -35,14 +39,97 @@ import (
 //			if param := cfg.Get("name"); param != "" {
 //				name = param
 //			}
+//			current, err := alicloud.GetAccount(ctx, map[string]interface{}{}, nil)
+//			if err != nil {
+//				return err
+//			}
 //			createBucket, err := oss.NewBucket(ctx, "CreateBucket", &oss.BucketArgs{
 //				StorageClass: pulumi.String("Standard"),
 //			})
 //			if err != nil {
 //				return err
 //			}
+//			destinationBucket, err := oss.NewBucket(ctx, "DestinationBucket", &oss.BucketArgs{
+//				StorageClass: pulumi.String("Standard"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			defaultRole, err := ram.NewRole(ctx, "default", &ram.RoleArgs{
+//				RoleName:    pulumi.Sprintf("%v-inventory", name),
+//				Description: pulumi.String("The role that OSS assumes to export the inventory manifest."),
+//				Force:       pulumi.Bool(true),
+//				AssumeRolePolicyDocument: pulumi.String(`{
+//	  \"Statement\": [
+//	    {
+//	      \"Action\": \"sts:AssumeRole\",
+//	      \"Effect\": \"Allow\",
+//	      \"Principal\": {
+//	        \"Service\": [
+//	          \"oss.aliyuncs.com\"
+//	        ]
+//	      }
+//	    }
+//	  ],
+//	  \"Version\": \"1\"
+//	}
+//
+// `),
+//
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			defaultPolicy, err := ram.NewPolicy(ctx, "default", &ram.PolicyArgs{
+//				PolicyName: pulumi.Sprintf("%v-inventory", name),
+//				Force:      pulumi.Bool(true),
+//				PolicyDocument: pulumi.All(createBucket.ID(), destinationBucket.ID()).ApplyT(func(_args []interface{}) (string, error) {
+//					createBucketId := _args[0].(pulumi.ID)
+//					destinationBucketId := _args[1].(pulumi.ID)
+//					return fmt.Sprintf(`{
+//	  \"Statement\": [
+//	    {
+//	      \"Action\": [\"oss:GetObject\", \"oss:ListObjects\", \"oss:PutObject\", \"oss:AbortMultipartUpload\"],
+//	      \"Effect\": \"Allow\",
+//	      \"Resource\": [
+//	        \"acs:oss:*:*:%v\",
+//	        \"acs:oss:*:*:%v/*\",
+//	        \"acs:oss:*:*:%v/*\"
+//	      ]
+//	    }
+//	  ],
+//	  \"Version\": \"1\"
+//	}
+//
+// `, createBucketId, createBucketId, destinationBucketId), nil
+//
+//				}).(pulumi.StringOutput),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			defaultRolePolicyAttachment, err := ram.NewRolePolicyAttachment(ctx, "default", &ram.RolePolicyAttachmentArgs{
+//				PolicyName: defaultPolicy.PolicyName,
+//				PolicyType: defaultPolicy.Type,
+//				RoleName:   defaultRole.RoleName,
+//			})
+//			if err != nil {
+//				return err
+//			}
 //			defaultBucketInventory, err := oss.NewBucketInventory(ctx, "default", &oss.BucketInventoryArgs{
-//				Destination: &oss.BucketInventoryDestinationArgs{},
+//				Destination: &oss.BucketInventoryDestinationArgs{
+//					OssBucketDestination: &oss.BucketInventoryDestinationOssBucketDestinationArgs{
+//						Format:    pulumi.String("CSV"),
+//						AccountId: pulumi.String(current.Id),
+//						RoleArn: defaultRolePolicyAttachment.RoleName.ApplyT(func(roleName string) (string, error) {
+//							return fmt.Sprintf("acs:ram::%v:role/%v", current.Id, roleName), nil
+//						}).(pulumi.StringOutput),
+//						Bucket: destinationBucket.ID().ApplyT(func(id pulumi.ID) (string, error) {
+//							return fmt.Sprintf("acs:oss:::%v", id), nil
+//						}).(pulumi.StringOutput),
+//						Prefix: pulumi.String("inventory/"),
+//					},
+//				},
 //				OptionalFields: &oss.BucketInventoryOptionalFieldsArgs{
 //					Fields: pulumi.StringArray{
 //						pulumi.String("Size"),
@@ -50,19 +137,13 @@ import (
 //						pulumi.String("ETag"),
 //					},
 //				},
-//				Bucket: createBucket.ID(),
-//				Filter: &oss.BucketInventoryFilterArgs{
-//					Prefix:         pulumi.String("Pics/"),
-//					LowerSizeBound: pulumi.Int(256),
-//					UpperSizeBound: pulumi.Int(999999),
-//					StorageClass:   pulumi.String("Standard"),
-//				},
+//				Bucket:                 createBucket.ID(),
 //				IncludedObjectVersions: pulumi.String("Current"),
 //				Schedule: &oss.BucketInventoryScheduleArgs{
 //					Frequency: pulumi.String("Daily"),
 //				},
 //				InventoryId: pulumi.String("report01"),
-//				IsEnabled:   pulumi.Bool(false),
+//				IsEnabled:   pulumi.Bool(true),
 //			})
 //			if err != nil {
 //				return err
@@ -103,13 +184,13 @@ type GetBucketInventoriesArgs struct {
 
 // A collection of values returned by getBucketInventories.
 type GetBucketInventoriesResult struct {
-	// The Bucket where the exported manifest file is stored.
+	// (String) The Bucket where the exported manifest file is stored.
 	Bucket string `pulumi:"bucket"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Bucket Inventory IDs.
+	// (List) A list of Bucket Inventory IDs.
 	Ids []string `pulumi:"ids"`
-	// A list of Bucket Inventory Entries. Each element contains the following attributes:
+	// A list of Bucket Inventory Entries.
 	Inventories []GetBucketInventoriesInventory `pulumi:"inventories"`
 	OutputFile  *string                         `pulumi:"outputFile"`
 }
@@ -148,7 +229,7 @@ func (o GetBucketInventoriesResultOutput) ToGetBucketInventoriesResultOutputWith
 	return o
 }
 
-// The Bucket where the exported manifest file is stored.
+// (String) The Bucket where the exported manifest file is stored.
 func (o GetBucketInventoriesResultOutput) Bucket() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBucketInventoriesResult) string { return v.Bucket }).(pulumi.StringOutput)
 }
@@ -158,12 +239,12 @@ func (o GetBucketInventoriesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBucketInventoriesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Bucket Inventory IDs.
+// (List) A list of Bucket Inventory IDs.
 func (o GetBucketInventoriesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetBucketInventoriesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// A list of Bucket Inventory Entries. Each element contains the following attributes:
+// A list of Bucket Inventory Entries.
 func (o GetBucketInventoriesResultOutput) Inventories() GetBucketInventoriesInventoryArrayOutput {
 	return o.ApplyT(func(v GetBucketInventoriesResult) []GetBucketInventoriesInventory { return v.Inventories }).(GetBucketInventoriesInventoryArrayOutput)
 }

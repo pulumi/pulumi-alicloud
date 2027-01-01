@@ -76,7 +76,7 @@ class GetDomainTxtGuidResult:
     @pulumi.getter
     def rr(self) -> _builtins.str:
         """
-        Host record.
+        (String) Host record.
         """
         return pulumi.get(self, "rr")
 
@@ -89,7 +89,7 @@ class GetDomainTxtGuidResult:
     @pulumi.getter
     def value(self) -> _builtins.str:
         """
-        Record the value.
+        (String) Record the value.
         """
         return pulumi.get(self, "value")
 
@@ -117,7 +117,7 @@ def get_domain_txt_guid(domain_name: Optional[_builtins.str] = None,
     """
     Provides the generation of txt records to realize the retrieval and verification of domain names.
 
-    > **NOTE:** Available in v1.80.0+.
+    > **NOTE:** Available since v1.80.0+
 
     ## Example Usage
 
@@ -125,7 +125,7 @@ def get_domain_txt_guid(domain_name: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_alicloud as alicloud
 
-    this = alicloud.dns.get_domain_txt_guid(domain_name="test111.abc",
+    this = alicloud.dns.get_domain_txt_guid(domain_name="example111.abc",
         type="ADD_SUB_DOMAIN")
     pulumi.export("rr", this.rr)
     pulumi.export("value", this.value)
@@ -133,9 +133,9 @@ def get_domain_txt_guid(domain_name: Optional[_builtins.str] = None,
 
 
     :param _builtins.str domain_name: Verified domain name.
-    :param _builtins.str lang: User language.
+    :param _builtins.str lang: User language. Valid values: `en`, `zh`, `jp`.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str type: Txt verification function. Value:`ADD_SUB_DOMAIN`, `RETRIEVAL`.
+    :param _builtins.str type: Txt verification function. Value:`ADD_SUB_DOMAIN`, `RETRIEVAL`. Valid values: `ADD_SUB_DOMAIN`, `RETRIEVAL`.
     """
     __args__ = dict()
     __args__['domainName'] = domain_name
@@ -161,7 +161,7 @@ def get_domain_txt_guid_output(domain_name: pulumi.Input[Optional[_builtins.str]
     """
     Provides the generation of txt records to realize the retrieval and verification of domain names.
 
-    > **NOTE:** Available in v1.80.0+.
+    > **NOTE:** Available since v1.80.0+
 
     ## Example Usage
 
@@ -169,7 +169,7 @@ def get_domain_txt_guid_output(domain_name: pulumi.Input[Optional[_builtins.str]
     import pulumi
     import pulumi_alicloud as alicloud
 
-    this = alicloud.dns.get_domain_txt_guid(domain_name="test111.abc",
+    this = alicloud.dns.get_domain_txt_guid(domain_name="example111.abc",
         type="ADD_SUB_DOMAIN")
     pulumi.export("rr", this.rr)
     pulumi.export("value", this.value)
@@ -177,9 +177,9 @@ def get_domain_txt_guid_output(domain_name: pulumi.Input[Optional[_builtins.str]
 
 
     :param _builtins.str domain_name: Verified domain name.
-    :param _builtins.str lang: User language.
+    :param _builtins.str lang: User language. Valid values: `en`, `zh`, `jp`.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str type: Txt verification function. Value:`ADD_SUB_DOMAIN`, `RETRIEVAL`.
+    :param _builtins.str type: Txt verification function. Value:`ADD_SUB_DOMAIN`, `RETRIEVAL`. Valid values: `ADD_SUB_DOMAIN`, `RETRIEVAL`.
     """
     __args__ = dict()
     __args__['domainName'] = domain_name

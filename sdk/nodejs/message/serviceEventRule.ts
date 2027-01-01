@@ -119,8 +119,9 @@ export class ServiceEventRule extends pulumi.CustomResource {
     }
 
     /**
-     * DIRECT: directly delivers to a single queue (1:1) without creating a Topic;
-     * - BROADCAST: BROADCAST to all subscription queues (1:N). You need to create a Topic;
+     * The delivery mode of the event notification rule. Supported values:
+     * - `DIRECT`: directly delivers to a single queue (1:1) without creating a Topic.
+     * - `BROADCAST`: BROADCAST to all subscription queues (1:N). You need to create a Topic.
      */
     declare public readonly deliveryMode: pulumi.Output<string>;
     /**
@@ -182,8 +183,9 @@ export class ServiceEventRule extends pulumi.CustomResource {
  */
 export interface ServiceEventRuleState {
     /**
-     * DIRECT: directly delivers to a single queue (1:1) without creating a Topic;
-     * - BROADCAST: BROADCAST to all subscription queues (1:N). You need to create a Topic;
+     * The delivery mode of the event notification rule. Supported values:
+     * - `DIRECT`: directly delivers to a single queue (1:1) without creating a Topic.
+     * - `BROADCAST`: BROADCAST to all subscription queues (1:N). You need to create a Topic.
      */
     deliveryMode?: pulumi.Input<string | undefined>;
     /**
@@ -209,8 +211,9 @@ export interface ServiceEventRuleState {
  */
 export interface ServiceEventRuleArgs {
     /**
-     * DIRECT: directly delivers to a single queue (1:1) without creating a Topic;
-     * - BROADCAST: BROADCAST to all subscription queues (1:N). You need to create a Topic;
+     * The delivery mode of the event notification rule. Supported values:
+     * - `DIRECT`: directly delivers to a single queue (1:1) without creating a Topic.
+     * - `BROADCAST`: BROADCAST to all subscription queues (1:N). You need to create a Topic.
      */
     deliveryMode?: pulumi.Input<string | undefined>;
     /**

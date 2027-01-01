@@ -18,14 +18,14 @@ public final class ExperimentPlanTemplateState extends com.pulumi.resources.Reso
     public static final ExperimentPlanTemplateState Empty = new ExperimentPlanTemplateState();
 
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -67,14 +67,14 @@ public final class ExperimentPlanTemplateState extends com.pulumi.resources.Reso
     }
 
     /**
-     * The ID of the template.
+     * (String) The ID of the template.
      * 
      */
     @Import(name="templateId")
     private @Nullable Output<String> templateId;
 
     /**
-     * @return The ID of the template.
+     * @return (String) The ID of the template.
      * 
      */
     public Optional<Output<String>> templateId() {
@@ -141,7 +141,7 @@ public final class ExperimentPlanTemplateState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param createTime The creation time of the resource.
+         * @param createTime (String) The creation time of the resource.
          * 
          * @return builder
          * 
@@ -152,7 +152,7 @@ public final class ExperimentPlanTemplateState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param createTime The creation time of the resource.
+         * @param createTime (String) The creation time of the resource.
          * 
          * @return builder
          * 
@@ -208,7 +208,7 @@ public final class ExperimentPlanTemplateState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param templateId The ID of the template.
+         * @param templateId (String) The ID of the template.
          * 
          * @return builder
          * 
@@ -219,7 +219,7 @@ public final class ExperimentPlanTemplateState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param templateId The ID of the template.
+         * @param templateId (String) The ID of the template.
          * 
          * @return builder
          * 

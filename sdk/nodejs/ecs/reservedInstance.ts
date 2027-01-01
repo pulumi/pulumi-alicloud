@@ -11,6 +11,8 @@ import * as utilities from "../utilities";
  *
  * > **NOTE:** Available since v1.65.0.
  *
+ * > **NOTE:** Destroying a `Subscription` instance fails with an error since v2.1.0. A reserved instance cannot be released and remains valid until it expires. To remove the instance from the state only, run `terraform state rm`.
+ *
  * ## Example Usage
  *
  * ```typescript
@@ -33,6 +35,10 @@ import * as utilities from "../utilities";
  * ```
  *
  * 📚 Need more examples? VIEW MORE EXAMPLES
+ *
+ * ## Removing alicloud.ecs.ReservedInstance from your configuration
+ *
+ * The alicloud.ecs.ReservedInstance resource allows you to manage your ReservedInstance, but Terraform cannot destroy it. Removing this resource from your configuration will remove it from your statefile and management, but will not destroy the ReservedInstance.
  *
  * ## Import
  *
@@ -82,15 +88,15 @@ export class ReservedInstance extends pulumi.CustomResource {
     }
 
     /**
-     * Indicates the sharing status of the reserved instance when the AllocationType parameter is set to Shared. Valid values: `allocated`: The reserved instance is allocated to another account. `beAllocated`: The reserved instance is allocated by another account.
+     * (String) Indicates the sharing status of the reserved instance when the AllocationType parameter is set to Shared. Valid values: `allocated`: The reserved instance is allocated to another account. `beAllocated`: The reserved instance is allocated by another account.
      */
     declare public /*out*/ readonly allocationStatus: pulumi.Output<string>;
     /**
-     * The auto-renewal term of the reserved instance. This parameter takes effect only when AutoRenew is set to true. Valid values: 1, 12, 36, and 60. Default value when `periodUnit` is set to Month: 1 Default value when `periodUnit` is set to Year: 12
+     * The auto-renewal term of the reserved instance. This parameter takes effect only when AutoRenew is set to true. Valid values: `1`, `12`, `36`, and `60`. Default value when `periodUnit` is set to Month: 1 Default value when `periodUnit` is set to Year: 12
      */
     declare public readonly autoRenewPeriod: pulumi.Output<number>;
     /**
-     * The time when the reserved instance was created.
+     * (String) The time when the reserved instance was created.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -98,7 +104,7 @@ export class ReservedInstance extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * The time when the reserved instance expires.
+     * (String) The time when the reserved instance expires.
      */
     declare public /*out*/ readonly expiredTime: pulumi.Output<string>;
     /**
@@ -127,17 +133,21 @@ export class ReservedInstance extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly operationLocks: pulumi.Output<outputs.ecs.ReservedInstanceOperationLock[]>;
     /**
-     * The validity period of the reserved instance. Default value: `1`. **NOTE:** From version 1.183.0, `period` can be set to `5`, when `periodUnit` is `Year`.
+     * The validity period of the reserved instance. Default value: `1`.
+     *
+     * > **NOTE:** From version 1.183.0, `period` can be set to `5`, when `periodUnit` is `Year`.
      * - When `periodUnit` is `Year`, Valid values: `1`, `3`, `5`.
      * - When `periodUnit` is `Month`, Valid values: `1`.
      */
     declare public readonly period: pulumi.Output<number | undefined>;
     /**
-     * The unit of the validity period of the reserved instance. Valid value: `Month`, `Year`. Default value: `Year`. **NOTE:** From version 1.183.0, `periodUnit` can be set to `Month`.
+     * The unit of the validity period of the reserved instance. Valid value: `Month`, `Year`. Default value: `Year`. Valid values: `Month`, `Year`.
+     *
+     * > **NOTE:** From version 1.183.0, `periodUnit` can be set to `Month`.
      */
     declare public readonly periodUnit: pulumi.Output<string | undefined>;
     /**
-     * The operating system type of the image used by the instance. Optional values: `Windows`, `Linux`. Default is `Linux`.
+     * The operating system type of the image used by the instance. Optional values: `Windows`, `Linux`. Default is `Linux`. Valid values: `Windows`, `Linux`.
      */
     declare public readonly platform: pulumi.Output<string>;
     /**
@@ -153,15 +163,15 @@ export class ReservedInstance extends pulumi.CustomResource {
      */
     declare public readonly resourceGroupId: pulumi.Output<string>;
     /**
-     * Scope of the RI. Optional values: `Region`: region-level, `Zone`: zone-level. Default is `Region`.
+     * Scope of the RI. Optional values: `Region`: region-level, `Zone`: zone-level. Default is `Region`. Valid values: `Region`, `Zone`.
      */
     declare public readonly scope: pulumi.Output<string>;
     /**
-     * The time when the reserved instance took effect.
+     * (String) The time when the reserved instance took effect.
      */
     declare public /*out*/ readonly startTime: pulumi.Output<string>;
     /**
-     * The status of the reserved instance.
+     * (String) The status of the reserved instance.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -244,15 +254,15 @@ export class ReservedInstance extends pulumi.CustomResource {
  */
 export interface ReservedInstanceState {
     /**
-     * Indicates the sharing status of the reserved instance when the AllocationType parameter is set to Shared. Valid values: `allocated`: The reserved instance is allocated to another account. `beAllocated`: The reserved instance is allocated by another account.
+     * (String) Indicates the sharing status of the reserved instance when the AllocationType parameter is set to Shared. Valid values: `allocated`: The reserved instance is allocated to another account. `beAllocated`: The reserved instance is allocated by another account.
      */
     allocationStatus?: pulumi.Input<string | undefined>;
     /**
-     * The auto-renewal term of the reserved instance. This parameter takes effect only when AutoRenew is set to true. Valid values: 1, 12, 36, and 60. Default value when `periodUnit` is set to Month: 1 Default value when `periodUnit` is set to Year: 12
+     * The auto-renewal term of the reserved instance. This parameter takes effect only when AutoRenew is set to true. Valid values: `1`, `12`, `36`, and `60`. Default value when `periodUnit` is set to Month: 1 Default value when `periodUnit` is set to Year: 12
      */
     autoRenewPeriod?: pulumi.Input<number | undefined>;
     /**
-     * The time when the reserved instance was created.
+     * (String) The time when the reserved instance was created.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -260,7 +270,7 @@ export interface ReservedInstanceState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The time when the reserved instance expires.
+     * (String) The time when the reserved instance expires.
      */
     expiredTime?: pulumi.Input<string | undefined>;
     /**
@@ -289,17 +299,21 @@ export interface ReservedInstanceState {
      */
     operationLocks?: pulumi.Input<pulumi.Input<inputs.ecs.ReservedInstanceOperationLock>[] | undefined>;
     /**
-     * The validity period of the reserved instance. Default value: `1`. **NOTE:** From version 1.183.0, `period` can be set to `5`, when `periodUnit` is `Year`.
+     * The validity period of the reserved instance. Default value: `1`.
+     *
+     * > **NOTE:** From version 1.183.0, `period` can be set to `5`, when `periodUnit` is `Year`.
      * - When `periodUnit` is `Year`, Valid values: `1`, `3`, `5`.
      * - When `periodUnit` is `Month`, Valid values: `1`.
      */
     period?: pulumi.Input<number | undefined>;
     /**
-     * The unit of the validity period of the reserved instance. Valid value: `Month`, `Year`. Default value: `Year`. **NOTE:** From version 1.183.0, `periodUnit` can be set to `Month`.
+     * The unit of the validity period of the reserved instance. Valid value: `Month`, `Year`. Default value: `Year`. Valid values: `Month`, `Year`.
+     *
+     * > **NOTE:** From version 1.183.0, `periodUnit` can be set to `Month`.
      */
     periodUnit?: pulumi.Input<string | undefined>;
     /**
-     * The operating system type of the image used by the instance. Optional values: `Windows`, `Linux`. Default is `Linux`.
+     * The operating system type of the image used by the instance. Optional values: `Windows`, `Linux`. Default is `Linux`. Valid values: `Windows`, `Linux`.
      */
     platform?: pulumi.Input<string | undefined>;
     /**
@@ -315,15 +329,15 @@ export interface ReservedInstanceState {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * Scope of the RI. Optional values: `Region`: region-level, `Zone`: zone-level. Default is `Region`.
+     * Scope of the RI. Optional values: `Region`: region-level, `Zone`: zone-level. Default is `Region`. Valid values: `Region`, `Zone`.
      */
     scope?: pulumi.Input<string | undefined>;
     /**
-     * The time when the reserved instance took effect.
+     * (String) The time when the reserved instance took effect.
      */
     startTime?: pulumi.Input<string | undefined>;
     /**
-     * The status of the reserved instance.
+     * (String) The status of the reserved instance.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -341,7 +355,7 @@ export interface ReservedInstanceState {
  */
 export interface ReservedInstanceArgs {
     /**
-     * The auto-renewal term of the reserved instance. This parameter takes effect only when AutoRenew is set to true. Valid values: 1, 12, 36, and 60. Default value when `periodUnit` is set to Month: 1 Default value when `periodUnit` is set to Year: 12
+     * The auto-renewal term of the reserved instance. This parameter takes effect only when AutoRenew is set to true. Valid values: `1`, `12`, `36`, and `60`. Default value when `periodUnit` is set to Month: 1 Default value when `periodUnit` is set to Year: 12
      */
     autoRenewPeriod?: pulumi.Input<number | undefined>;
     /**
@@ -370,17 +384,21 @@ export interface ReservedInstanceArgs {
      */
     offeringType?: pulumi.Input<string | undefined>;
     /**
-     * The validity period of the reserved instance. Default value: `1`. **NOTE:** From version 1.183.0, `period` can be set to `5`, when `periodUnit` is `Year`.
+     * The validity period of the reserved instance. Default value: `1`.
+     *
+     * > **NOTE:** From version 1.183.0, `period` can be set to `5`, when `periodUnit` is `Year`.
      * - When `periodUnit` is `Year`, Valid values: `1`, `3`, `5`.
      * - When `periodUnit` is `Month`, Valid values: `1`.
      */
     period?: pulumi.Input<number | undefined>;
     /**
-     * The unit of the validity period of the reserved instance. Valid value: `Month`, `Year`. Default value: `Year`. **NOTE:** From version 1.183.0, `periodUnit` can be set to `Month`.
+     * The unit of the validity period of the reserved instance. Valid value: `Month`, `Year`. Default value: `Year`. Valid values: `Month`, `Year`.
+     *
+     * > **NOTE:** From version 1.183.0, `periodUnit` can be set to `Month`.
      */
     periodUnit?: pulumi.Input<string | undefined>;
     /**
-     * The operating system type of the image used by the instance. Optional values: `Windows`, `Linux`. Default is `Linux`.
+     * The operating system type of the image used by the instance. Optional values: `Windows`, `Linux`. Default is `Linux`. Valid values: `Windows`, `Linux`.
      */
     platform?: pulumi.Input<string | undefined>;
     /**
@@ -396,7 +414,7 @@ export interface ReservedInstanceArgs {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * Scope of the RI. Optional values: `Region`: region-level, `Zone`: zone-level. Default is `Region`.
+     * Scope of the RI. Optional values: `Region`: region-level, `Zone`: zone-level. Default is `Region`. Valid values: `Region`, `Zone`.
      */
     scope?: pulumi.Input<string | undefined>;
     /**

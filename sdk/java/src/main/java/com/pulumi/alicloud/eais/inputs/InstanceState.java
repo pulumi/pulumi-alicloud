@@ -35,14 +35,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -116,14 +116,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * EAIS instance type
+     * EAIS instance type. Valid values: `eais.ei-a6.2xlarge`, `eais.ei-a6.medium`.
      * 
      */
     @Import(name="instanceType")
     private @Nullable Output<String> instanceType;
 
     /**
-     * @return EAIS instance type
+     * @return EAIS instance type. Valid values: `eais.ei-a6.2xlarge`, `eais.ei-a6.medium`.
      * 
      */
     public Optional<Output<String>> instanceType() {
@@ -131,14 +131,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Region ID
+     * (String) Region ID
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return Region ID
+     * @return (String) Region ID
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -176,14 +176,36 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the resource
+     * The status of the EAIS instance. Supported values:
+     * - `Attaching`: The instance is being attached.
+     * - `Available`: The instance is available.
+     * - `Bindable`: The instance is ready to be bound.
+     * - `Bound`: The instance is bound.
+     * - `Detaching`: The instance is being detached.
+     * - `InUse`: The instance is in use.
+     * - `Starting`: The instance is starting.
+     * - `Stopped`: The instance is stopped.
+     * - `Unavailable`: The instance is unavailable.
+     * 
+     * &gt; **NOTE:** The status reached after creation depends on `category`: when `category` is `eais` (the default) or not set the instance reaches `Available`; when `category` is `jupyter` it reaches `InUse`; when `category` is `ei` it reaches `Bindable`. For a `jupyter` instance, set `status` to `InUse` to start it or to `Stopped` to stop it.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return The status of the EAIS instance. Supported values:
+     * - `Attaching`: The instance is being attached.
+     * - `Available`: The instance is available.
+     * - `Bindable`: The instance is ready to be bound.
+     * - `Bound`: The instance is bound.
+     * - `Detaching`: The instance is being detached.
+     * - `InUse`: The instance is in use.
+     * - `Starting`: The instance is starting.
+     * - `Stopped`: The instance is stopped.
+     * - `Unavailable`: The instance is unavailable.
+     * 
+     * &gt; **NOTE:** The status reached after creation depends on `category`: when `category` is `eais` (the default) or not set the instance reaches `Available`; when `category` is `jupyter` it reaches `InUse`; when `category` is `ei` it reaches `Bindable`. For a `jupyter` instance, set `status` to `InUse` to start it or to `Stopped` to stop it.
      * 
      */
     public Optional<Output<String>> status() {
@@ -278,7 +300,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 
@@ -289,7 +311,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 
@@ -399,7 +421,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param instanceType EAIS instance type
+         * @param instanceType EAIS instance type. Valid values: `eais.ei-a6.2xlarge`, `eais.ei-a6.medium`.
          * 
          * @return builder
          * 
@@ -410,7 +432,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param instanceType EAIS instance type
+         * @param instanceType EAIS instance type. Valid values: `eais.ei-a6.2xlarge`, `eais.ei-a6.medium`.
          * 
          * @return builder
          * 
@@ -420,7 +442,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId Region ID
+         * @param regionId (String) Region ID
          * 
          * @return builder
          * 
@@ -431,7 +453,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId Region ID
+         * @param regionId (String) Region ID
          * 
          * @return builder
          * 
@@ -483,7 +505,18 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the resource
+         * @param status The status of the EAIS instance. Supported values:
+         * - `Attaching`: The instance is being attached.
+         * - `Available`: The instance is available.
+         * - `Bindable`: The instance is ready to be bound.
+         * - `Bound`: The instance is bound.
+         * - `Detaching`: The instance is being detached.
+         * - `InUse`: The instance is in use.
+         * - `Starting`: The instance is starting.
+         * - `Stopped`: The instance is stopped.
+         * - `Unavailable`: The instance is unavailable.
+         * 
+         * &gt; **NOTE:** The status reached after creation depends on `category`: when `category` is `eais` (the default) or not set the instance reaches `Available`; when `category` is `jupyter` it reaches `InUse`; when `category` is `ei` it reaches `Bindable`. For a `jupyter` instance, set `status` to `InUse` to start it or to `Stopped` to stop it.
          * 
          * @return builder
          * 
@@ -494,7 +527,18 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the resource
+         * @param status The status of the EAIS instance. Supported values:
+         * - `Attaching`: The instance is being attached.
+         * - `Available`: The instance is available.
+         * - `Bindable`: The instance is ready to be bound.
+         * - `Bound`: The instance is bound.
+         * - `Detaching`: The instance is being detached.
+         * - `InUse`: The instance is in use.
+         * - `Starting`: The instance is starting.
+         * - `Stopped`: The instance is stopped.
+         * - `Unavailable`: The instance is unavailable.
+         * 
+         * &gt; **NOTE:** The status reached after creation depends on `category`: when `category` is `eais` (the default) or not set the instance reaches `Available`; when `category` is `jupyter` it reaches `InUse`; when `category` is `ei` it reaches `Bindable`. For a `jupyter` instance, set `status` to `InUse` to start it or to `Stopped` to stop it.
          * 
          * @return builder
          * 

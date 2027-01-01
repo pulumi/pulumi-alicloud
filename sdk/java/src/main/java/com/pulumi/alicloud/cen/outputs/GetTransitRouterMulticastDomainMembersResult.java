@@ -21,18 +21,18 @@ public final class GetTransitRouterMulticastDomainMembersResult {
     private String id;
     private List<String> ids;
     /**
-     * @return A list of Transit Router Multicast Domain Member Entries. Each element contains the following attributes:
+     * @return A list of Transit Router Multicast Domain Member Entries.
      * 
      */
     private List<GetTransitRouterMulticastDomainMembersMember> members;
     /**
-     * @return ENI ID of multicast member.
+     * @return (String) ENI ID of multicast member.
      * 
      */
     private @Nullable String networkInterfaceId;
     private @Nullable String outputFile;
     /**
-     * @return The ID of the multicast domain to which the multicast member belongs.
+     * @return (String) The ID of the multicast domain to which the multicast member belongs.
      * 
      */
     private String transitRouterMulticastDomainId;
@@ -49,14 +49,14 @@ public final class GetTransitRouterMulticastDomainMembersResult {
         return this.ids;
     }
     /**
-     * @return A list of Transit Router Multicast Domain Member Entries. Each element contains the following attributes:
+     * @return A list of Transit Router Multicast Domain Member Entries.
      * 
      */
     public List<GetTransitRouterMulticastDomainMembersMember> members() {
         return this.members;
     }
     /**
-     * @return ENI ID of multicast member.
+     * @return (String) ENI ID of multicast member.
      * 
      */
     public Optional<String> networkInterfaceId() {
@@ -66,7 +66,7 @@ public final class GetTransitRouterMulticastDomainMembersResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The ID of the multicast domain to which the multicast member belongs.
+     * @return (String) The ID of the multicast domain to which the multicast member belongs.
      * 
      */
     public String transitRouterMulticastDomainId() {

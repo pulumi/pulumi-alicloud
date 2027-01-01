@@ -16,14 +16,14 @@ public final class EdgeKubernetesConnectionArgs extends com.pulumi.resources.Res
     public static final EdgeKubernetesConnectionArgs Empty = new EdgeKubernetesConnectionArgs();
 
     /**
-     * API Server Internet endpoint.
+     * (String) API Server Internet endpoint.
      * 
      */
     @Import(name="apiServerInternet")
     private @Nullable Output<String> apiServerInternet;
 
     /**
-     * @return API Server Internet endpoint.
+     * @return (String) API Server Internet endpoint.
      * 
      */
     public Optional<Output<String>> apiServerInternet() {
@@ -31,14 +31,14 @@ public final class EdgeKubernetesConnectionArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * API Server Intranet endpoint.
+     * (String) API Server Intranet endpoint.
      * 
      */
     @Import(name="apiServerIntranet")
     private @Nullable Output<String> apiServerIntranet;
 
     /**
-     * @return API Server Intranet endpoint.
+     * @return (String) API Server Intranet endpoint.
      * 
      */
     public Optional<Output<String>> apiServerIntranet() {
@@ -46,14 +46,14 @@ public final class EdgeKubernetesConnectionArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * Master node SSH IP address.
+     * (String) Master node SSH IP address.
      * 
      */
     @Import(name="masterPublicIp")
     private @Nullable Output<String> masterPublicIp;
 
     /**
-     * @return Master node SSH IP address.
+     * @return (String) Master node SSH IP address.
      * 
      */
     public Optional<Output<String>> masterPublicIp() {
@@ -61,14 +61,14 @@ public final class EdgeKubernetesConnectionArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * Service Access Domain.
+     * (String) Service Access Domain.
      * 
      */
     @Import(name="serviceDomain")
     private @Nullable Output<String> serviceDomain;
 
     /**
-     * @return Service Access Domain.
+     * @return (String) Service Access Domain.
      * 
      */
     public Optional<Output<String>> serviceDomain() {
@@ -103,7 +103,7 @@ public final class EdgeKubernetesConnectionArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param apiServerInternet API Server Internet endpoint.
+         * @param apiServerInternet (String) API Server Internet endpoint.
          * 
          * @return builder
          * 
@@ -114,7 +114,7 @@ public final class EdgeKubernetesConnectionArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param apiServerInternet API Server Internet endpoint.
+         * @param apiServerInternet (String) API Server Internet endpoint.
          * 
          * @return builder
          * 
@@ -124,7 +124,7 @@ public final class EdgeKubernetesConnectionArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param apiServerIntranet API Server Intranet endpoint.
+         * @param apiServerIntranet (String) API Server Intranet endpoint.
          * 
          * @return builder
          * 
@@ -135,7 +135,7 @@ public final class EdgeKubernetesConnectionArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param apiServerIntranet API Server Intranet endpoint.
+         * @param apiServerIntranet (String) API Server Intranet endpoint.
          * 
          * @return builder
          * 
@@ -145,7 +145,7 @@ public final class EdgeKubernetesConnectionArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param masterPublicIp Master node SSH IP address.
+         * @param masterPublicIp (String) Master node SSH IP address.
          * 
          * @return builder
          * 
@@ -156,7 +156,7 @@ public final class EdgeKubernetesConnectionArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param masterPublicIp Master node SSH IP address.
+         * @param masterPublicIp (String) Master node SSH IP address.
          * 
          * @return builder
          * 
@@ -166,7 +166,7 @@ public final class EdgeKubernetesConnectionArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param serviceDomain Service Access Domain.
+         * @param serviceDomain (String) Service Access Domain.
          * 
          * @return builder
          * 
@@ -177,7 +177,7 @@ public final class EdgeKubernetesConnectionArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param serviceDomain Service Access Domain.
+         * @param serviceDomain (String) Service Access Domain.
          * 
          * @return builder
          * 

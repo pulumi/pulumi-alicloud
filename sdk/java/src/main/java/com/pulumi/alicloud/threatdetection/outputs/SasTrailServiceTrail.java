@@ -13,30 +13,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class SasTrailServiceTrail {
     /**
-     * @return Service tracking on status. The value is:
-     * - **on:** Open
-     * - **off:** off.
+     * @return (String) Service tracking on status. The value is:
      * 
      */
     private @Nullable String config;
     /**
-     * @return The timestamp of the last service update. Unit: milliseconds.
+     * @return (Int) The timestamp of the last service update. Unit: milliseconds.
      * 
      */
     private @Nullable Integer updateTime;
 
     private SasTrailServiceTrail() {}
     /**
-     * @return Service tracking on status. The value is:
-     * - **on:** Open
-     * - **off:** off.
+     * @return (String) Service tracking on status. The value is:
      * 
      */
     public Optional<String> config() {
         return Optional.ofNullable(this.config);
     }
     /**
-     * @return The timestamp of the last service update. Unit: milliseconds.
+     * @return (Int) The timestamp of the last service update. Unit: milliseconds.
      * 
      */
     public Optional<Integer> updateTime() {

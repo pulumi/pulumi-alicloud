@@ -16,7 +16,15 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetAclsResult {
     private @Nullable List<String> aclIds;
+    /**
+     * @return (String) The ACL Name.
+     * 
+     */
     private @Nullable String aclName;
+    /**
+     * @return A list of Alb Acls.
+     * 
+     */
     private List<GetAclsAcl> acls;
     private @Nullable Boolean enableDetails;
     /**
@@ -26,18 +34,38 @@ public final class GetAclsResult {
     private String id;
     private List<String> ids;
     private @Nullable String nameRegex;
+    /**
+     * @return (List) A list of Acl names.
+     * 
+     */
     private List<String> names;
     private @Nullable String outputFile;
+    /**
+     * @return (String) Resource Group to Which the Number.
+     * 
+     */
     private @Nullable String resourceGroupId;
+    /**
+     * @return (String) The status of the ACL entry. Valid values: `Adding` , `Available` and `Removing`. `Adding`: The entry is being added. `Available`: The entry is added and available. `Removing`: The entry is being removed.
+     * 
+     */
     private @Nullable String status;
 
     private GetAclsResult() {}
     public List<String> aclIds() {
         return this.aclIds == null ? List.of() : this.aclIds;
     }
+    /**
+     * @return (String) The ACL Name.
+     * 
+     */
     public Optional<String> aclName() {
         return Optional.ofNullable(this.aclName);
     }
+    /**
+     * @return A list of Alb Acls.
+     * 
+     */
     public List<GetAclsAcl> acls() {
         return this.acls;
     }
@@ -57,15 +85,27 @@ public final class GetAclsResult {
     public Optional<String> nameRegex() {
         return Optional.ofNullable(this.nameRegex);
     }
+    /**
+     * @return (List) A list of Acl names.
+     * 
+     */
     public List<String> names() {
         return this.names;
     }
     public Optional<String> outputFile() {
         return Optional.ofNullable(this.outputFile);
     }
+    /**
+     * @return (String) Resource Group to Which the Number.
+     * 
+     */
     public Optional<String> resourceGroupId() {
         return Optional.ofNullable(this.resourceGroupId);
     }
+    /**
+     * @return (String) The status of the ACL entry. Valid values: `Adding` , `Available` and `Removing`. `Adding`: The entry is being added. `Available`: The entry is added and available. `Removing`: The entry is being removed.
+     * 
+     */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }

@@ -59,7 +59,7 @@ namespace Pulumi.AliCloud.GraphDatabase
     public partial class DbInstance : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// (Available in 1.196.0+)  The connection string of the instance.
+        /// (String, Available in 1.196.0+)  The connection string of the instance.
         /// </summary>
         [Output("connectionString")]
         public Output<string> ConnectionString { get; private set; } = null!;
@@ -119,13 +119,13 @@ namespace Pulumi.AliCloud.GraphDatabase
         public Output<string> PaymentType { get; private set; } = null!;
 
         /// <summary>
-        /// (Available in 1.196.0+) The connection port of the instance.
+        /// (String, Available in 1.196.0+) The connection port of the instance.
         /// </summary>
         [Output("port")]
         public Output<string> Port { get; private set; } = null!;
 
         /// <summary>
-        /// Instance status. Value range: `Creating`, `Running`, `Deleting`, `Rebooting`, `DBInstanceClassChanging`, `NetAddressCreating` and `NetAddressDeleting`.
+        /// (String) Instance status. Value range: `Creating`, `Running`, `Deleting`, `Rebooting`, `DBInstanceClassChanging`, `NetAddressCreating` and `NetAddressDeleting`.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -281,7 +281,7 @@ namespace Pulumi.AliCloud.GraphDatabase
     public sealed class DbInstanceState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// (Available in 1.196.0+)  The connection string of the instance.
+        /// (String, Available in 1.196.0+)  The connection string of the instance.
         /// </summary>
         [Input("connectionString")]
         public Input<string>? ConnectionString { get; set; }
@@ -347,13 +347,13 @@ namespace Pulumi.AliCloud.GraphDatabase
         public Input<string>? PaymentType { get; set; }
 
         /// <summary>
-        /// (Available in 1.196.0+) The connection port of the instance.
+        /// (String, Available in 1.196.0+) The connection port of the instance.
         /// </summary>
         [Input("port")]
         public Input<string>? Port { get; set; }
 
         /// <summary>
-        /// Instance status. Value range: `Creating`, `Running`, `Deleting`, `Rebooting`, `DBInstanceClassChanging`, `NetAddressCreating` and `NetAddressDeleting`.
+        /// (String) Instance status. Value range: `Creating`, `Running`, `Deleting`, `Rebooting`, `DBInstanceClassChanging`, `NetAddressCreating` and `NetAddressDeleting`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

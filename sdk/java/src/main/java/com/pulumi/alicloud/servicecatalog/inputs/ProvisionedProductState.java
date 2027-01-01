@@ -20,14 +20,14 @@ public final class ProvisionedProductState extends com.pulumi.resources.Resource
     public static final ProvisionedProductState Empty = new ProvisionedProductState();
 
     /**
-     * The creation time of the product instance
+     * (String) The creation time of the product instance
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the product instance
+     * @return (String) The creation time of the product instance
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -35,14 +35,14 @@ public final class ProvisionedProductState extends com.pulumi.resources.Resource
     }
 
     /**
-     * The ID of the last instance operation task
+     * (String) The ID of the last instance operation task
      * 
      */
     @Import(name="lastProvisioningTaskId")
     private @Nullable Output<String> lastProvisioningTaskId;
 
     /**
-     * @return The ID of the last instance operation task
+     * @return (String) The ID of the last instance operation task
      * 
      */
     public Optional<Output<String>> lastProvisioningTaskId() {
@@ -50,14 +50,14 @@ public final class ProvisionedProductState extends com.pulumi.resources.Resource
     }
 
     /**
-     * The ID of the last successful instance operation task
+     * (String) The ID of the last successful instance operation task
      * 
      */
     @Import(name="lastSuccessfulProvisioningTaskId")
     private @Nullable Output<String> lastSuccessfulProvisioningTaskId;
 
     /**
-     * @return The ID of the last successful instance operation task
+     * @return (String) The ID of the last successful instance operation task
      * 
      */
     public Optional<Output<String>> lastSuccessfulProvisioningTaskId() {
@@ -65,14 +65,14 @@ public final class ProvisionedProductState extends com.pulumi.resources.Resource
     }
 
     /**
-     * The ID of the last task
+     * (String) The ID of the last task
      * 
      */
     @Import(name="lastTaskId")
     private @Nullable Output<String> lastTaskId;
 
     /**
-     * @return The ID of the last task
+     * @return (String) The ID of the last task
      * 
      */
     public Optional<Output<String>> lastTaskId() {
@@ -95,14 +95,14 @@ public final class ProvisionedProductState extends com.pulumi.resources.Resource
     }
 
     /**
-     * The RAM entity ID of the owner
+     * (String) The RAM entity ID of the owner
      * 
      */
     @Import(name="ownerPrincipalId")
     private @Nullable Output<String> ownerPrincipalId;
 
     /**
-     * @return The RAM entity ID of the owner
+     * @return (String) The RAM entity ID of the owner
      * 
      */
     public Optional<Output<String>> ownerPrincipalId() {
@@ -110,14 +110,14 @@ public final class ProvisionedProductState extends com.pulumi.resources.Resource
     }
 
     /**
-     * The RAM entity type of the owner
+     * (String) The RAM entity type of the owner
      * 
      */
     @Import(name="ownerPrincipalType")
     private @Nullable Output<String> ownerPrincipalType;
 
     /**
-     * @return The RAM entity type of the owner
+     * @return (String) The RAM entity type of the owner
      * 
      */
     public Optional<Output<String>> ownerPrincipalType() {
@@ -125,14 +125,14 @@ public final class ProvisionedProductState extends com.pulumi.resources.Resource
     }
 
     /**
-     * Template parameters entered by the user.The maximum value of N is 200.See the following `Block Parameters`.
+     * Template parameters entered by the user.The maximum value of N is 200.See `parameters` below.
      * 
      */
     @Import(name="parameters")
     private @Nullable Output<List<ProvisionedProductParameterArgs>> parameters;
 
     /**
-     * @return Template parameters entered by the user.The maximum value of N is 200.See the following `Block Parameters`.
+     * @return Template parameters entered by the user.The maximum value of N is 200.See `parameters` below.
      * 
      */
     public Optional<Output<List<ProvisionedProductParameterArgs>>> parameters() {
@@ -170,14 +170,14 @@ public final class ProvisionedProductState extends com.pulumi.resources.Resource
     }
 
     /**
-     * The name of the product
+     * (String) The name of the product
      * 
      */
     @Import(name="productName")
     private @Nullable Output<String> productName;
 
     /**
-     * @return The name of the product
+     * @return (String) The name of the product
      * 
      */
     public Optional<Output<String>> productName() {
@@ -200,14 +200,14 @@ public final class ProvisionedProductState extends com.pulumi.resources.Resource
     }
 
     /**
-     * The name of the product version
+     * (String) The name of the product version
      * 
      */
     @Import(name="productVersionName")
     private @Nullable Output<String> productVersionName;
 
     /**
-     * @return The name of the product version
+     * @return (String) The name of the product version
      * 
      */
     public Optional<Output<String>> productVersionName() {
@@ -215,14 +215,14 @@ public final class ProvisionedProductState extends com.pulumi.resources.Resource
     }
 
     /**
-     * The ARN of the product instance
+     * (String) The ARN of the product instance
      * 
      */
     @Import(name="provisionedProductArn")
     private @Nullable Output<String> provisionedProductArn;
 
     /**
-     * @return The ARN of the product instance
+     * @return (String) The ARN of the product instance
      * 
      */
     public Optional<Output<String>> provisionedProductArn() {
@@ -260,14 +260,14 @@ public final class ProvisionedProductState extends com.pulumi.resources.Resource
     }
 
     /**
-     * Instance type.The value is RosStack, which indicates the stack of Alibaba Cloud resource orchestration service (ROS).
+     * (String) Instance type.The value is RosStack, which indicates the stack of Alibaba Cloud resource orchestration service (ROS).
      * 
      */
     @Import(name="provisionedProductType")
     private @Nullable Output<String> provisionedProductType;
 
     /**
-     * @return Instance type.The value is RosStack, which indicates the stack of Alibaba Cloud resource orchestration service (ROS).
+     * @return (String) Instance type.The value is RosStack, which indicates the stack of Alibaba Cloud resource orchestration service (ROS).
      * 
      */
     public Optional<Output<String>> provisionedProductType() {
@@ -275,14 +275,14 @@ public final class ProvisionedProductState extends com.pulumi.resources.Resource
     }
 
     /**
-     * The ID of the ROS stack
+     * (String) The ID of the ROS stack
      * 
      */
     @Import(name="stackId")
     private @Nullable Output<String> stackId;
 
     /**
-     * @return The ID of the ROS stack
+     * @return (String) The ID of the ROS stack
      * 
      */
     public Optional<Output<String>> stackId() {
@@ -305,14 +305,14 @@ public final class ProvisionedProductState extends com.pulumi.resources.Resource
     }
 
     /**
-     * Instance status
+     * (String) Instance status
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Instance status
+     * @return (String) Instance status
      * 
      */
     public Optional<Output<String>> status() {
@@ -320,14 +320,14 @@ public final class ProvisionedProductState extends com.pulumi.resources.Resource
     }
 
     /**
-     * The status message of the product instance
+     * (String) The status message of the product instance
      * 
      */
     @Import(name="statusMessage")
     private @Nullable Output<String> statusMessage;
 
     /**
-     * @return The status message of the product instance
+     * @return (String) The status message of the product instance
      * 
      */
     public Optional<Output<String>> statusMessage() {
@@ -395,7 +395,7 @@ public final class ProvisionedProductState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param createTime The creation time of the product instance
+         * @param createTime (String) The creation time of the product instance
          * 
          * @return builder
          * 
@@ -406,7 +406,7 @@ public final class ProvisionedProductState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param createTime The creation time of the product instance
+         * @param createTime (String) The creation time of the product instance
          * 
          * @return builder
          * 
@@ -416,7 +416,7 @@ public final class ProvisionedProductState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param lastProvisioningTaskId The ID of the last instance operation task
+         * @param lastProvisioningTaskId (String) The ID of the last instance operation task
          * 
          * @return builder
          * 
@@ -427,7 +427,7 @@ public final class ProvisionedProductState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param lastProvisioningTaskId The ID of the last instance operation task
+         * @param lastProvisioningTaskId (String) The ID of the last instance operation task
          * 
          * @return builder
          * 
@@ -437,7 +437,7 @@ public final class ProvisionedProductState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param lastSuccessfulProvisioningTaskId The ID of the last successful instance operation task
+         * @param lastSuccessfulProvisioningTaskId (String) The ID of the last successful instance operation task
          * 
          * @return builder
          * 
@@ -448,7 +448,7 @@ public final class ProvisionedProductState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param lastSuccessfulProvisioningTaskId The ID of the last successful instance operation task
+         * @param lastSuccessfulProvisioningTaskId (String) The ID of the last successful instance operation task
          * 
          * @return builder
          * 
@@ -458,7 +458,7 @@ public final class ProvisionedProductState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param lastTaskId The ID of the last task
+         * @param lastTaskId (String) The ID of the last task
          * 
          * @return builder
          * 
@@ -469,7 +469,7 @@ public final class ProvisionedProductState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param lastTaskId The ID of the last task
+         * @param lastTaskId (String) The ID of the last task
          * 
          * @return builder
          * 
@@ -510,7 +510,7 @@ public final class ProvisionedProductState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param ownerPrincipalId The RAM entity ID of the owner
+         * @param ownerPrincipalId (String) The RAM entity ID of the owner
          * 
          * @return builder
          * 
@@ -521,7 +521,7 @@ public final class ProvisionedProductState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param ownerPrincipalId The RAM entity ID of the owner
+         * @param ownerPrincipalId (String) The RAM entity ID of the owner
          * 
          * @return builder
          * 
@@ -531,7 +531,7 @@ public final class ProvisionedProductState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param ownerPrincipalType The RAM entity type of the owner
+         * @param ownerPrincipalType (String) The RAM entity type of the owner
          * 
          * @return builder
          * 
@@ -542,7 +542,7 @@ public final class ProvisionedProductState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param ownerPrincipalType The RAM entity type of the owner
+         * @param ownerPrincipalType (String) The RAM entity type of the owner
          * 
          * @return builder
          * 
@@ -552,7 +552,7 @@ public final class ProvisionedProductState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param parameters Template parameters entered by the user.The maximum value of N is 200.See the following `Block Parameters`.
+         * @param parameters Template parameters entered by the user.The maximum value of N is 200.See `parameters` below.
          * 
          * @return builder
          * 
@@ -563,7 +563,7 @@ public final class ProvisionedProductState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param parameters Template parameters entered by the user.The maximum value of N is 200.See the following `Block Parameters`.
+         * @param parameters Template parameters entered by the user.The maximum value of N is 200.See `parameters` below.
          * 
          * @return builder
          * 
@@ -573,7 +573,7 @@ public final class ProvisionedProductState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param parameters Template parameters entered by the user.The maximum value of N is 200.See the following `Block Parameters`.
+         * @param parameters Template parameters entered by the user.The maximum value of N is 200.See `parameters` below.
          * 
          * @return builder
          * 
@@ -625,7 +625,7 @@ public final class ProvisionedProductState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param productName The name of the product
+         * @param productName (String) The name of the product
          * 
          * @return builder
          * 
@@ -636,7 +636,7 @@ public final class ProvisionedProductState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param productName The name of the product
+         * @param productName (String) The name of the product
          * 
          * @return builder
          * 
@@ -667,7 +667,7 @@ public final class ProvisionedProductState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param productVersionName The name of the product version
+         * @param productVersionName (String) The name of the product version
          * 
          * @return builder
          * 
@@ -678,7 +678,7 @@ public final class ProvisionedProductState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param productVersionName The name of the product version
+         * @param productVersionName (String) The name of the product version
          * 
          * @return builder
          * 
@@ -688,7 +688,7 @@ public final class ProvisionedProductState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param provisionedProductArn The ARN of the product instance
+         * @param provisionedProductArn (String) The ARN of the product instance
          * 
          * @return builder
          * 
@@ -699,7 +699,7 @@ public final class ProvisionedProductState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param provisionedProductArn The ARN of the product instance
+         * @param provisionedProductArn (String) The ARN of the product instance
          * 
          * @return builder
          * 
@@ -751,7 +751,7 @@ public final class ProvisionedProductState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param provisionedProductType Instance type.The value is RosStack, which indicates the stack of Alibaba Cloud resource orchestration service (ROS).
+         * @param provisionedProductType (String) Instance type.The value is RosStack, which indicates the stack of Alibaba Cloud resource orchestration service (ROS).
          * 
          * @return builder
          * 
@@ -762,7 +762,7 @@ public final class ProvisionedProductState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param provisionedProductType Instance type.The value is RosStack, which indicates the stack of Alibaba Cloud resource orchestration service (ROS).
+         * @param provisionedProductType (String) Instance type.The value is RosStack, which indicates the stack of Alibaba Cloud resource orchestration service (ROS).
          * 
          * @return builder
          * 
@@ -772,7 +772,7 @@ public final class ProvisionedProductState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param stackId The ID of the ROS stack
+         * @param stackId (String) The ID of the ROS stack
          * 
          * @return builder
          * 
@@ -783,7 +783,7 @@ public final class ProvisionedProductState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param stackId The ID of the ROS stack
+         * @param stackId (String) The ID of the ROS stack
          * 
          * @return builder
          * 
@@ -814,7 +814,7 @@ public final class ProvisionedProductState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param status Instance status
+         * @param status (String) Instance status
          * 
          * @return builder
          * 
@@ -825,7 +825,7 @@ public final class ProvisionedProductState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param status Instance status
+         * @param status (String) Instance status
          * 
          * @return builder
          * 
@@ -835,7 +835,7 @@ public final class ProvisionedProductState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param statusMessage The status message of the product instance
+         * @param statusMessage (String) The status message of the product instance
          * 
          * @return builder
          * 
@@ -846,7 +846,7 @@ public final class ProvisionedProductState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param statusMessage The status message of the product instance
+         * @param statusMessage (String) The status message of the product instance
          * 
          * @return builder
          * 

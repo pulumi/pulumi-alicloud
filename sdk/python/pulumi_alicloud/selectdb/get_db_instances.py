@@ -61,7 +61,7 @@ class GetDbInstancesResult:
     @pulumi.getter
     def instances(self) -> Sequence['outputs.GetDbInstancesInstanceResult']:
         """
-        A list of SelectDB DBInstance. Each element contains the following attributes:
+        A list of SelectDB DBInstance.
         """
         return pulumi.get(self, "instances")
 

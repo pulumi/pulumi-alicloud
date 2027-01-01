@@ -142,7 +142,7 @@ namespace Pulumi.AliCloud.Vpn
     public sealed class GetGatewayVpnAttachmentsResult
     {
         /// <summary>
-        /// A list of Vpn Attachment Entries. Each element contains the following attributes:
+        /// A list of Vpn Attachment Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetGatewayVpnAttachmentsAttachmentResult> Attachments;
         /// <summary>
@@ -150,19 +150,19 @@ namespace Pulumi.AliCloud.Vpn
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Vpn Attachment IDs.
+        /// (List) A list of Vpn Attachment IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of name of Vpn Attachments.
+        /// (List) A list of name of Vpn Attachments.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         public readonly int? PageNumber;
         public readonly int? PageSize;
         /// <summary>
-        /// The negotiation status of Tunnel. - **ike_sa_not_established**: Phase 1 negotiations failed.- **ike_sa_established**: Phase 1 negotiations succeeded.- **ipsec_sa_not_established**: Phase 2 negotiations failed.- **ipsec_sa_established**: Phase 2 negotiations succeeded.
+        /// (String) The negotiation status of Tunnel. - `IkeSaNotEstablished`: Phase 1 negotiations failed.- `IkeSaEstablished`: Phase 1 negotiations succeeded.- `IpsecSaNotEstablished`: Phase 2 negotiations failed.- `IpsecSaEstablished`: Phase 2 negotiations succeeded.
         /// </summary>
         public readonly string? Status;
 

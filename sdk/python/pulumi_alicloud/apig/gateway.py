@@ -38,9 +38,9 @@ class GatewayArgs:
         The set of arguments for constructing a Gateway resource.
 
         :param pulumi.Input[_builtins.str] payment_type: Payment type. Valid values:
-               - PayAsYouGo: Pay-as-you-go.
-               - Subscription: Subscription.
-        :param pulumi.Input['GatewayZoneConfigArgs'] zone_config: The availability zone selection option for the gateway. See `zone_config` below. **Note: The parameter is immutable after resource creation.**
+               - `PayAsYouGo`: Pay-as-you-go.
+               - `Subscription`: Subscription.
+        :param pulumi.Input['GatewayZoneConfigArgs'] zone_config: The availability zone selection option for the gateway. See `zone_config` below. **Note: The parameter is immutable after resource creation. This parameter is not returned by the API and must be manually configured after import.**
         :param pulumi.Input[_builtins.str] gateway_edition: Gateway instance edition. Valid values:
                - Professional: Standard instance.
                - Serverless: Serverless instance.
@@ -49,11 +49,27 @@ class GatewayArgs:
         :param pulumi.Input[_builtins.str] gateway_type: The gateway type. Valid values:
                - API: API Gateway
                - AI: AI Gateway
-        :param pulumi.Input['GatewayLogConfigArgs'] log_config: The log configuration for the gateway instance. See `log_config` below. **Note: The parameter is immutable after resource creation.**
+        :param pulumi.Input['GatewayLogConfigArgs'] log_config: The log configuration for the gateway instance. See `log_config` below. Removing this block disables SLS logging and clears the SLS project configured on the gateway.
         :param pulumi.Input['GatewayNetworkAccessConfigArgs'] network_access_config: The network access type of the gateway instance. See `network_access_config` below. **Note: The parameter is immutable after resource creation.**
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the destination resource group.
-        :param pulumi.Input[_builtins.str] spec: Gateway specification:
-               - apigw.small.x1: Small specification.
+        :param pulumi.Input[_builtins.str] spec: Gateway specification. Supported values:
+               - `apigw.small.x1`: Small specification.
+               - `apigw.small.x2`: Small specification 2.
+               - `apigw.small.x4`: Small specification 4.
+               - `apigw.medium.x1`: Medium specification.
+               - `apigw.medium.x2`: Medium specification 2.
+               - `apigw.medium.x3`: Medium specification 3.
+               - `apigw.large.x1`: Large specification.
+               - `apigw.large.x2`: Large specification 2.
+               - `apigw.large.x3`: Large specification 3.
+               - `apigw.large.x4`: Large specification 4.
+               - `apigw.dev.x1`: Developer specification.
+               - `apigw.serverless.v2`: API multi-tenant Serverless V2 specification.
+               - `aigw.serverless.v2`: General V2 transition specification for AI Serverless.
+               - `aigw.serverless.v2.standard`: AI multi-tenant V2 standard specification.
+               - `aigw.serverless.v2.enterprise`: AI multi-tenant V2 enterprise specification.
+               
+               > **NOTE:** `spec` is required when `gateway_edition` is `Serverless` or `MultiTenantServerless`. `apigw.serverless.v2` is allowed only with the API `gateway_type`; `aigw.serverless.v2` is a transitional V2 input that must be normalized by `gatewayMode` or the request is rejected.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
         :param pulumi.Input['GatewayVpcArgs'] vpc: The Virtual Private Cloud (VPC) associated with the gateway. See `vpc` below.
         :param pulumi.Input['GatewayVswitchArgs'] vswitch: The vSwitch associated with the gateway. See `vswitch` below.
@@ -89,8 +105,8 @@ class GatewayArgs:
     def payment_type(self) -> pulumi.Input[_builtins.str]:
         """
         Payment type. Valid values:
-        - PayAsYouGo: Pay-as-you-go.
-        - Subscription: Subscription.
+        - `PayAsYouGo`: Pay-as-you-go.
+        - `Subscription`: Subscription.
         """
         return pulumi.get(self, "payment_type")
 
@@ -102,7 +118,7 @@ class GatewayArgs:
     @pulumi.getter(name="zoneConfig")
     def zone_config(self) -> pulumi.Input['GatewayZoneConfigArgs']:
         """
-        The availability zone selection option for the gateway. See `zone_config` below. **Note: The parameter is immutable after resource creation.**
+        The availability zone selection option for the gateway. See `zone_config` below. **Note: The parameter is immutable after resource creation. This parameter is not returned by the API and must be manually configured after import.**
         """
         return pulumi.get(self, "zone_config")
 
@@ -155,7 +171,7 @@ class GatewayArgs:
     @pulumi.getter(name="logConfig")
     def log_config(self) -> pulumi.Input[Optional['GatewayLogConfigArgs']]:
         """
-        The log configuration for the gateway instance. See `log_config` below. **Note: The parameter is immutable after resource creation.**
+        The log configuration for the gateway instance. See `log_config` below. Removing this block disables SLS logging and clears the SLS project configured on the gateway.
         """
         return pulumi.get(self, "log_config")
 
@@ -191,8 +207,24 @@ class GatewayArgs:
     @pulumi.getter
     def spec(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Gateway specification:
-        - apigw.small.x1: Small specification.
+        Gateway specification. Supported values:
+        - `apigw.small.x1`: Small specification.
+        - `apigw.small.x2`: Small specification 2.
+        - `apigw.small.x4`: Small specification 4.
+        - `apigw.medium.x1`: Medium specification.
+        - `apigw.medium.x2`: Medium specification 2.
+        - `apigw.medium.x3`: Medium specification 3.
+        - `apigw.large.x1`: Large specification.
+        - `apigw.large.x2`: Large specification 2.
+        - `apigw.large.x3`: Large specification 3.
+        - `apigw.large.x4`: Large specification 4.
+        - `apigw.dev.x1`: Developer specification.
+        - `apigw.serverless.v2`: API multi-tenant Serverless V2 specification.
+        - `aigw.serverless.v2`: General V2 transition specification for AI Serverless.
+        - `aigw.serverless.v2.standard`: AI multi-tenant V2 standard specification.
+        - `aigw.serverless.v2.enterprise`: AI multi-tenant V2 enterprise specification.
+
+        > **NOTE:** `spec` is required when `gateway_edition` is `Serverless` or `MultiTenantServerless`. `apigw.serverless.v2` is allowed only with the API `gateway_type`; `aigw.serverless.v2` is a transitional V2 input that must be normalized by `gatewayMode` or the request is rejected.
         """
         return pulumi.get(self, "spec")
 
@@ -278,10 +310,10 @@ class _GatewayState:
         """
         Input properties used for looking up and filtering Gateway resources.
 
-        :param pulumi.Input[_builtins.str] create_from: The source from which the gateway was created.
-        :param pulumi.Input[_builtins.int] create_time: The creation timestamp. Unit: milliseconds.
+        :param pulumi.Input[_builtins.str] create_from: (String) The source from which the gateway was created.
+        :param pulumi.Input[_builtins.int] create_time: (Int) The creation timestamp. Unit: milliseconds.
         :param pulumi.Input[Sequence[pulumi.Input['GatewayEnvironmentArgs']]] environments: The list of environments associated with the gateway.
-        :param pulumi.Input[_builtins.int] expire_time: Timestamp indicating when the subscription expires. Unit: milliseconds.
+        :param pulumi.Input[_builtins.int] expire_time: (Int) Timestamp indicating when the subscription expires. Unit: milliseconds.
         :param pulumi.Input[_builtins.str] gateway_edition: Gateway instance edition. Valid values:
                - Professional: Standard instance.
                - Serverless: Serverless instance.
@@ -291,23 +323,39 @@ class _GatewayState:
                - API: API Gateway
                - AI: AI Gateway
         :param pulumi.Input[Sequence[pulumi.Input['GatewayLoadBalancerArgs']]] load_balancers: The list of Gateway ingress addresses.
-        :param pulumi.Input['GatewayLogConfigArgs'] log_config: The log configuration for the gateway instance. See `log_config` below. **Note: The parameter is immutable after resource creation.**
+        :param pulumi.Input['GatewayLogConfigArgs'] log_config: The log configuration for the gateway instance. See `log_config` below. Removing this block disables SLS logging and clears the SLS project configured on the gateway.
         :param pulumi.Input['GatewayNetworkAccessConfigArgs'] network_access_config: The network access type of the gateway instance. See `network_access_config` below. **Note: The parameter is immutable after resource creation.**
         :param pulumi.Input[_builtins.str] payment_type: Payment type. Valid values:
-               - PayAsYouGo: Pay-as-you-go.
-               - Subscription: Subscription.
+               - `PayAsYouGo`: Pay-as-you-go.
+               - `Subscription`: Subscription.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the destination resource group.
         :param pulumi.Input[Sequence[pulumi.Input['GatewaySecurityGroupArgs']]] security_groups: The security group of the gateway.
-        :param pulumi.Input[_builtins.str] spec: Gateway specification:
-               - apigw.small.x1: Small specification.
-        :param pulumi.Input[_builtins.str] status: The status of the gateway.
+        :param pulumi.Input[_builtins.str] spec: Gateway specification. Supported values:
+               - `apigw.small.x1`: Small specification.
+               - `apigw.small.x2`: Small specification 2.
+               - `apigw.small.x4`: Small specification 4.
+               - `apigw.medium.x1`: Medium specification.
+               - `apigw.medium.x2`: Medium specification 2.
+               - `apigw.medium.x3`: Medium specification 3.
+               - `apigw.large.x1`: Large specification.
+               - `apigw.large.x2`: Large specification 2.
+               - `apigw.large.x3`: Large specification 3.
+               - `apigw.large.x4`: Large specification 4.
+               - `apigw.dev.x1`: Developer specification.
+               - `apigw.serverless.v2`: API multi-tenant Serverless V2 specification.
+               - `aigw.serverless.v2`: General V2 transition specification for AI Serverless.
+               - `aigw.serverless.v2.standard`: AI multi-tenant V2 standard specification.
+               - `aigw.serverless.v2.enterprise`: AI multi-tenant V2 enterprise specification.
+               
+               > **NOTE:** `spec` is required when `gateway_edition` is `Serverless` or `MultiTenantServerless`. `apigw.serverless.v2` is allowed only with the API `gateway_type`; `aigw.serverless.v2` is a transitional V2 input that must be normalized by `gatewayMode` or the request is rejected.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the load balancer.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
-        :param pulumi.Input[_builtins.str] target_version: The target version of the gateway instance.
-        :param pulumi.Input[_builtins.int] update_time: The timestamp when the gateway was last updated. Unit: milliseconds.
-        :param pulumi.Input[_builtins.str] version: The current running version of the gateway instance.
+        :param pulumi.Input[_builtins.str] target_version: (String) The target version of the gateway instance.
+        :param pulumi.Input[_builtins.int] update_time: (Int) The timestamp when the gateway was last updated. Unit: milliseconds.
+        :param pulumi.Input[_builtins.str] version: (String) The current running version of the gateway instance.
         :param pulumi.Input['GatewayVpcArgs'] vpc: The Virtual Private Cloud (VPC) associated with the gateway. See `vpc` below.
         :param pulumi.Input['GatewayVswitchArgs'] vswitch: The vSwitch associated with the gateway. See `vswitch` below.
-        :param pulumi.Input['GatewayZoneConfigArgs'] zone_config: The availability zone selection option for the gateway. See `zone_config` below. **Note: The parameter is immutable after resource creation.**
+        :param pulumi.Input['GatewayZoneConfigArgs'] zone_config: The availability zone selection option for the gateway. See `zone_config` below. **Note: The parameter is immutable after resource creation. This parameter is not returned by the API and must be manually configured after import.**
         :param pulumi.Input[Sequence[pulumi.Input['GatewayZoneArgs']]] zones: The list of zones associated with the gateway. See `zones` below.
         """
         if create_from is not None:
@@ -361,7 +409,7 @@ class _GatewayState:
     @pulumi.getter(name="createFrom")
     def create_from(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The source from which the gateway was created.
+        (String) The source from which the gateway was created.
         """
         return pulumi.get(self, "create_from")
 
@@ -373,7 +421,7 @@ class _GatewayState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The creation timestamp. Unit: milliseconds.
+        (Int) The creation timestamp. Unit: milliseconds.
         """
         return pulumi.get(self, "create_time")
 
@@ -397,7 +445,7 @@ class _GatewayState:
     @pulumi.getter(name="expireTime")
     def expire_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Timestamp indicating when the subscription expires. Unit: milliseconds.
+        (Int) Timestamp indicating when the subscription expires. Unit: milliseconds.
         """
         return pulumi.get(self, "expire_time")
 
@@ -462,7 +510,7 @@ class _GatewayState:
     @pulumi.getter(name="logConfig")
     def log_config(self) -> pulumi.Input[Optional['GatewayLogConfigArgs']]:
         """
-        The log configuration for the gateway instance. See `log_config` below. **Note: The parameter is immutable after resource creation.**
+        The log configuration for the gateway instance. See `log_config` below. Removing this block disables SLS logging and clears the SLS project configured on the gateway.
         """
         return pulumi.get(self, "log_config")
 
@@ -487,8 +535,8 @@ class _GatewayState:
     def payment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Payment type. Valid values:
-        - PayAsYouGo: Pay-as-you-go.
-        - Subscription: Subscription.
+        - `PayAsYouGo`: Pay-as-you-go.
+        - `Subscription`: Subscription.
         """
         return pulumi.get(self, "payment_type")
 
@@ -524,8 +572,24 @@ class _GatewayState:
     @pulumi.getter
     def spec(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Gateway specification:
-        - apigw.small.x1: Small specification.
+        Gateway specification. Supported values:
+        - `apigw.small.x1`: Small specification.
+        - `apigw.small.x2`: Small specification 2.
+        - `apigw.small.x4`: Small specification 4.
+        - `apigw.medium.x1`: Medium specification.
+        - `apigw.medium.x2`: Medium specification 2.
+        - `apigw.medium.x3`: Medium specification 3.
+        - `apigw.large.x1`: Large specification.
+        - `apigw.large.x2`: Large specification 2.
+        - `apigw.large.x3`: Large specification 3.
+        - `apigw.large.x4`: Large specification 4.
+        - `apigw.dev.x1`: Developer specification.
+        - `apigw.serverless.v2`: API multi-tenant Serverless V2 specification.
+        - `aigw.serverless.v2`: General V2 transition specification for AI Serverless.
+        - `aigw.serverless.v2.standard`: AI multi-tenant V2 standard specification.
+        - `aigw.serverless.v2.enterprise`: AI multi-tenant V2 enterprise specification.
+
+        > **NOTE:** `spec` is required when `gateway_edition` is `Serverless` or `MultiTenantServerless`. `apigw.serverless.v2` is allowed only with the API `gateway_type`; `aigw.serverless.v2` is a transitional V2 input that must be normalized by `gatewayMode` or the request is rejected.
         """
         return pulumi.get(self, "spec")
 
@@ -537,7 +601,7 @@ class _GatewayState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the gateway.
+        (String) The status of the load balancer.
         """
         return pulumi.get(self, "status")
 
@@ -561,7 +625,7 @@ class _GatewayState:
     @pulumi.getter(name="targetVersion")
     def target_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The target version of the gateway instance.
+        (String) The target version of the gateway instance.
         """
         return pulumi.get(self, "target_version")
 
@@ -573,7 +637,7 @@ class _GatewayState:
     @pulumi.getter(name="updateTime")
     def update_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The timestamp when the gateway was last updated. Unit: milliseconds.
+        (Int) The timestamp when the gateway was last updated. Unit: milliseconds.
         """
         return pulumi.get(self, "update_time")
 
@@ -585,7 +649,7 @@ class _GatewayState:
     @pulumi.getter
     def version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The current running version of the gateway instance.
+        (String) The current running version of the gateway instance.
         """
         return pulumi.get(self, "version")
 
@@ -621,7 +685,7 @@ class _GatewayState:
     @pulumi.getter(name="zoneConfig")
     def zone_config(self) -> pulumi.Input[Optional['GatewayZoneConfigArgs']]:
         """
-        The availability zone selection option for the gateway. See `zone_config` below. **Note: The parameter is immutable after resource creation.**
+        The availability zone selection option for the gateway. See `zone_config` below. **Note: The parameter is immutable after resource creation. This parameter is not returned by the API and must be manually configured after import.**
         """
         return pulumi.get(self, "zone_config")
 
@@ -671,6 +735,8 @@ class Gateway(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.240.0.
 
+        > **NOTE:** Reading or importing a gateway requires the `apig:ListGatewayFeatures` permission. Changing `log_config` additionally requires the `apig:UpdateGatewayFeature` permission.
+
         ## Example Usage
 
         Basic Usage
@@ -678,6 +744,7 @@ class Gateway(pulumi.CustomResource):
         ```python
         import pulumi
         import pulumi_alicloud as alicloud
+        import pulumi_random as random
 
         config = pulumi.Config()
         name = config.get("name")
@@ -686,13 +753,20 @@ class Gateway(pulumi.CustomResource):
         default = alicloud.resourcemanager.get_resource_groups()
         default_get_networks = alicloud.vpc.get_networks(name_regex="^default-NODELETING$")
         default_get_switches = alicloud.vpc.get_switches(vpc_id=default_get_networks.ids[0])
+        default_integer = random.Integer("default",
+            max=99999,
+            min=10000)
+        default_project = alicloud.log.Project("default",
+            project_name=f"terraform-example-{default_integer['result']}",
+            description=name)
         default_gateway = alicloud.apig.Gateway("default",
             network_access_config={
                 "type": "Intranet",
             },
             log_config={
                 "sls": {
-                    "enable": False,
+                    "enable": True,
+                    "project_name": default_project.project_name,
                 },
             },
             resource_group_id=default.ids[1],
@@ -737,18 +811,34 @@ class Gateway(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] gateway_type: The gateway type. Valid values:
                - API: API Gateway
                - AI: AI Gateway
-        :param pulumi.Input[Union['GatewayLogConfigArgs', 'GatewayLogConfigArgsDict', 'outputs.GatewayLogConfig']] log_config: The log configuration for the gateway instance. See `log_config` below. **Note: The parameter is immutable after resource creation.**
+        :param pulumi.Input[Union['GatewayLogConfigArgs', 'GatewayLogConfigArgsDict', 'outputs.GatewayLogConfig']] log_config: The log configuration for the gateway instance. See `log_config` below. Removing this block disables SLS logging and clears the SLS project configured on the gateway.
         :param pulumi.Input[Union['GatewayNetworkAccessConfigArgs', 'GatewayNetworkAccessConfigArgsDict', 'outputs.GatewayNetworkAccessConfig']] network_access_config: The network access type of the gateway instance. See `network_access_config` below. **Note: The parameter is immutable after resource creation.**
         :param pulumi.Input[_builtins.str] payment_type: Payment type. Valid values:
-               - PayAsYouGo: Pay-as-you-go.
-               - Subscription: Subscription.
+               - `PayAsYouGo`: Pay-as-you-go.
+               - `Subscription`: Subscription.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the destination resource group.
-        :param pulumi.Input[_builtins.str] spec: Gateway specification:
-               - apigw.small.x1: Small specification.
+        :param pulumi.Input[_builtins.str] spec: Gateway specification. Supported values:
+               - `apigw.small.x1`: Small specification.
+               - `apigw.small.x2`: Small specification 2.
+               - `apigw.small.x4`: Small specification 4.
+               - `apigw.medium.x1`: Medium specification.
+               - `apigw.medium.x2`: Medium specification 2.
+               - `apigw.medium.x3`: Medium specification 3.
+               - `apigw.large.x1`: Large specification.
+               - `apigw.large.x2`: Large specification 2.
+               - `apigw.large.x3`: Large specification 3.
+               - `apigw.large.x4`: Large specification 4.
+               - `apigw.dev.x1`: Developer specification.
+               - `apigw.serverless.v2`: API multi-tenant Serverless V2 specification.
+               - `aigw.serverless.v2`: General V2 transition specification for AI Serverless.
+               - `aigw.serverless.v2.standard`: AI multi-tenant V2 standard specification.
+               - `aigw.serverless.v2.enterprise`: AI multi-tenant V2 enterprise specification.
+               
+               > **NOTE:** `spec` is required when `gateway_edition` is `Serverless` or `MultiTenantServerless`. `apigw.serverless.v2` is allowed only with the API `gateway_type`; `aigw.serverless.v2` is a transitional V2 input that must be normalized by `gatewayMode` or the request is rejected.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
         :param pulumi.Input[Union['GatewayVpcArgs', 'GatewayVpcArgsDict', 'outputs.GatewayVpc']] vpc: The Virtual Private Cloud (VPC) associated with the gateway. See `vpc` below.
         :param pulumi.Input[Union['GatewayVswitchArgs', 'GatewayVswitchArgsDict', 'outputs.GatewayVswitch']] vswitch: The vSwitch associated with the gateway. See `vswitch` below.
-        :param pulumi.Input[Union['GatewayZoneConfigArgs', 'GatewayZoneConfigArgsDict', 'outputs.GatewayZoneConfig']] zone_config: The availability zone selection option for the gateway. See `zone_config` below. **Note: The parameter is immutable after resource creation.**
+        :param pulumi.Input[Union['GatewayZoneConfigArgs', 'GatewayZoneConfigArgsDict', 'outputs.GatewayZoneConfig']] zone_config: The availability zone selection option for the gateway. See `zone_config` below. **Note: The parameter is immutable after resource creation. This parameter is not returned by the API and must be manually configured after import.**
         :param pulumi.Input[Sequence[pulumi.Input[Union['GatewayZoneArgs', 'GatewayZoneArgsDict', 'outputs.GatewayZone']]]] zones: The list of zones associated with the gateway. See `zones` below.
         """
         ...
@@ -766,6 +856,8 @@ class Gateway(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.240.0.
 
+        > **NOTE:** Reading or importing a gateway requires the `apig:ListGatewayFeatures` permission. Changing `log_config` additionally requires the `apig:UpdateGatewayFeature` permission.
+
         ## Example Usage
 
         Basic Usage
@@ -773,6 +865,7 @@ class Gateway(pulumi.CustomResource):
         ```python
         import pulumi
         import pulumi_alicloud as alicloud
+        import pulumi_random as random
 
         config = pulumi.Config()
         name = config.get("name")
@@ -781,13 +874,20 @@ class Gateway(pulumi.CustomResource):
         default = alicloud.resourcemanager.get_resource_groups()
         default_get_networks = alicloud.vpc.get_networks(name_regex="^default-NODELETING$")
         default_get_switches = alicloud.vpc.get_switches(vpc_id=default_get_networks.ids[0])
+        default_integer = random.Integer("default",
+            max=99999,
+            min=10000)
+        default_project = alicloud.log.Project("default",
+            project_name=f"terraform-example-{default_integer['result']}",
+            description=name)
         default_gateway = alicloud.apig.Gateway("default",
             network_access_config={
                 "type": "Intranet",
             },
             log_config={
                 "sls": {
-                    "enable": False,
+                    "enable": True,
+                    "project_name": default_project.project_name,
                 },
             },
             resource_group_id=default.ids[1],
@@ -926,10 +1026,10 @@ class Gateway(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_from: The source from which the gateway was created.
-        :param pulumi.Input[_builtins.int] create_time: The creation timestamp. Unit: milliseconds.
+        :param pulumi.Input[_builtins.str] create_from: (String) The source from which the gateway was created.
+        :param pulumi.Input[_builtins.int] create_time: (Int) The creation timestamp. Unit: milliseconds.
         :param pulumi.Input[Sequence[pulumi.Input[Union['GatewayEnvironmentArgs', 'GatewayEnvironmentArgsDict', 'outputs.GatewayEnvironment']]]] environments: The list of environments associated with the gateway.
-        :param pulumi.Input[_builtins.int] expire_time: Timestamp indicating when the subscription expires. Unit: milliseconds.
+        :param pulumi.Input[_builtins.int] expire_time: (Int) Timestamp indicating when the subscription expires. Unit: milliseconds.
         :param pulumi.Input[_builtins.str] gateway_edition: Gateway instance edition. Valid values:
                - Professional: Standard instance.
                - Serverless: Serverless instance.
@@ -939,23 +1039,39 @@ class Gateway(pulumi.CustomResource):
                - API: API Gateway
                - AI: AI Gateway
         :param pulumi.Input[Sequence[pulumi.Input[Union['GatewayLoadBalancerArgs', 'GatewayLoadBalancerArgsDict', 'outputs.GatewayLoadBalancer']]]] load_balancers: The list of Gateway ingress addresses.
-        :param pulumi.Input[Union['GatewayLogConfigArgs', 'GatewayLogConfigArgsDict', 'outputs.GatewayLogConfig']] log_config: The log configuration for the gateway instance. See `log_config` below. **Note: The parameter is immutable after resource creation.**
+        :param pulumi.Input[Union['GatewayLogConfigArgs', 'GatewayLogConfigArgsDict', 'outputs.GatewayLogConfig']] log_config: The log configuration for the gateway instance. See `log_config` below. Removing this block disables SLS logging and clears the SLS project configured on the gateway.
         :param pulumi.Input[Union['GatewayNetworkAccessConfigArgs', 'GatewayNetworkAccessConfigArgsDict', 'outputs.GatewayNetworkAccessConfig']] network_access_config: The network access type of the gateway instance. See `network_access_config` below. **Note: The parameter is immutable after resource creation.**
         :param pulumi.Input[_builtins.str] payment_type: Payment type. Valid values:
-               - PayAsYouGo: Pay-as-you-go.
-               - Subscription: Subscription.
+               - `PayAsYouGo`: Pay-as-you-go.
+               - `Subscription`: Subscription.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the destination resource group.
         :param pulumi.Input[Sequence[pulumi.Input[Union['GatewaySecurityGroupArgs', 'GatewaySecurityGroupArgsDict', 'outputs.GatewaySecurityGroup']]]] security_groups: The security group of the gateway.
-        :param pulumi.Input[_builtins.str] spec: Gateway specification:
-               - apigw.small.x1: Small specification.
-        :param pulumi.Input[_builtins.str] status: The status of the gateway.
+        :param pulumi.Input[_builtins.str] spec: Gateway specification. Supported values:
+               - `apigw.small.x1`: Small specification.
+               - `apigw.small.x2`: Small specification 2.
+               - `apigw.small.x4`: Small specification 4.
+               - `apigw.medium.x1`: Medium specification.
+               - `apigw.medium.x2`: Medium specification 2.
+               - `apigw.medium.x3`: Medium specification 3.
+               - `apigw.large.x1`: Large specification.
+               - `apigw.large.x2`: Large specification 2.
+               - `apigw.large.x3`: Large specification 3.
+               - `apigw.large.x4`: Large specification 4.
+               - `apigw.dev.x1`: Developer specification.
+               - `apigw.serverless.v2`: API multi-tenant Serverless V2 specification.
+               - `aigw.serverless.v2`: General V2 transition specification for AI Serverless.
+               - `aigw.serverless.v2.standard`: AI multi-tenant V2 standard specification.
+               - `aigw.serverless.v2.enterprise`: AI multi-tenant V2 enterprise specification.
+               
+               > **NOTE:** `spec` is required when `gateway_edition` is `Serverless` or `MultiTenantServerless`. `apigw.serverless.v2` is allowed only with the API `gateway_type`; `aigw.serverless.v2` is a transitional V2 input that must be normalized by `gatewayMode` or the request is rejected.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the load balancer.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
-        :param pulumi.Input[_builtins.str] target_version: The target version of the gateway instance.
-        :param pulumi.Input[_builtins.int] update_time: The timestamp when the gateway was last updated. Unit: milliseconds.
-        :param pulumi.Input[_builtins.str] version: The current running version of the gateway instance.
+        :param pulumi.Input[_builtins.str] target_version: (String) The target version of the gateway instance.
+        :param pulumi.Input[_builtins.int] update_time: (Int) The timestamp when the gateway was last updated. Unit: milliseconds.
+        :param pulumi.Input[_builtins.str] version: (String) The current running version of the gateway instance.
         :param pulumi.Input[Union['GatewayVpcArgs', 'GatewayVpcArgsDict', 'outputs.GatewayVpc']] vpc: The Virtual Private Cloud (VPC) associated with the gateway. See `vpc` below.
         :param pulumi.Input[Union['GatewayVswitchArgs', 'GatewayVswitchArgsDict', 'outputs.GatewayVswitch']] vswitch: The vSwitch associated with the gateway. See `vswitch` below.
-        :param pulumi.Input[Union['GatewayZoneConfigArgs', 'GatewayZoneConfigArgsDict', 'outputs.GatewayZoneConfig']] zone_config: The availability zone selection option for the gateway. See `zone_config` below. **Note: The parameter is immutable after resource creation.**
+        :param pulumi.Input[Union['GatewayZoneConfigArgs', 'GatewayZoneConfigArgsDict', 'outputs.GatewayZoneConfig']] zone_config: The availability zone selection option for the gateway. See `zone_config` below. **Note: The parameter is immutable after resource creation. This parameter is not returned by the API and must be manually configured after import.**
         :param pulumi.Input[Sequence[pulumi.Input[Union['GatewayZoneArgs', 'GatewayZoneArgsDict', 'outputs.GatewayZone']]]] zones: The list of zones associated with the gateway. See `zones` below.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -1043,7 +1159,7 @@ class Gateway(pulumi.CustomResource):
     @pulumi.getter(name="createFrom")
     def create_from(self) -> pulumi.Output[_builtins.str]:
         """
-        The source from which the gateway was created.
+        (String) The source from which the gateway was created.
         """
         return pulumi.get(self, "create_from")
 
@@ -1051,7 +1167,7 @@ class Gateway(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.int]:
         """
-        The creation timestamp. Unit: milliseconds.
+        (Int) The creation timestamp. Unit: milliseconds.
         """
         return pulumi.get(self, "create_time")
 
@@ -1067,7 +1183,7 @@ class Gateway(pulumi.CustomResource):
     @pulumi.getter(name="expireTime")
     def expire_time(self) -> pulumi.Output[_builtins.int]:
         """
-        Timestamp indicating when the subscription expires. Unit: milliseconds.
+        (Int) Timestamp indicating when the subscription expires. Unit: milliseconds.
         """
         return pulumi.get(self, "expire_time")
 
@@ -1112,7 +1228,7 @@ class Gateway(pulumi.CustomResource):
     @pulumi.getter(name="logConfig")
     def log_config(self) -> pulumi.Output[Optional['outputs.GatewayLogConfig']]:
         """
-        The log configuration for the gateway instance. See `log_config` below. **Note: The parameter is immutable after resource creation.**
+        The log configuration for the gateway instance. See `log_config` below. Removing this block disables SLS logging and clears the SLS project configured on the gateway.
         """
         return pulumi.get(self, "log_config")
 
@@ -1129,8 +1245,8 @@ class Gateway(pulumi.CustomResource):
     def payment_type(self) -> pulumi.Output[_builtins.str]:
         """
         Payment type. Valid values:
-        - PayAsYouGo: Pay-as-you-go.
-        - Subscription: Subscription.
+        - `PayAsYouGo`: Pay-as-you-go.
+        - `Subscription`: Subscription.
         """
         return pulumi.get(self, "payment_type")
 
@@ -1154,8 +1270,24 @@ class Gateway(pulumi.CustomResource):
     @pulumi.getter
     def spec(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Gateway specification:
-        - apigw.small.x1: Small specification.
+        Gateway specification. Supported values:
+        - `apigw.small.x1`: Small specification.
+        - `apigw.small.x2`: Small specification 2.
+        - `apigw.small.x4`: Small specification 4.
+        - `apigw.medium.x1`: Medium specification.
+        - `apigw.medium.x2`: Medium specification 2.
+        - `apigw.medium.x3`: Medium specification 3.
+        - `apigw.large.x1`: Large specification.
+        - `apigw.large.x2`: Large specification 2.
+        - `apigw.large.x3`: Large specification 3.
+        - `apigw.large.x4`: Large specification 4.
+        - `apigw.dev.x1`: Developer specification.
+        - `apigw.serverless.v2`: API multi-tenant Serverless V2 specification.
+        - `aigw.serverless.v2`: General V2 transition specification for AI Serverless.
+        - `aigw.serverless.v2.standard`: AI multi-tenant V2 standard specification.
+        - `aigw.serverless.v2.enterprise`: AI multi-tenant V2 enterprise specification.
+
+        > **NOTE:** `spec` is required when `gateway_edition` is `Serverless` or `MultiTenantServerless`. `apigw.serverless.v2` is allowed only with the API `gateway_type`; `aigw.serverless.v2` is a transitional V2 input that must be normalized by `gatewayMode` or the request is rejected.
         """
         return pulumi.get(self, "spec")
 
@@ -1163,7 +1295,7 @@ class Gateway(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the gateway.
+        (String) The status of the load balancer.
         """
         return pulumi.get(self, "status")
 
@@ -1179,7 +1311,7 @@ class Gateway(pulumi.CustomResource):
     @pulumi.getter(name="targetVersion")
     def target_version(self) -> pulumi.Output[_builtins.str]:
         """
-        The target version of the gateway instance.
+        (String) The target version of the gateway instance.
         """
         return pulumi.get(self, "target_version")
 
@@ -1187,7 +1319,7 @@ class Gateway(pulumi.CustomResource):
     @pulumi.getter(name="updateTime")
     def update_time(self) -> pulumi.Output[_builtins.int]:
         """
-        The timestamp when the gateway was last updated. Unit: milliseconds.
+        (Int) The timestamp when the gateway was last updated. Unit: milliseconds.
         """
         return pulumi.get(self, "update_time")
 
@@ -1195,7 +1327,7 @@ class Gateway(pulumi.CustomResource):
     @pulumi.getter
     def version(self) -> pulumi.Output[_builtins.str]:
         """
-        The current running version of the gateway instance.
+        (String) The current running version of the gateway instance.
         """
         return pulumi.get(self, "version")
 
@@ -1219,7 +1351,7 @@ class Gateway(pulumi.CustomResource):
     @pulumi.getter(name="zoneConfig")
     def zone_config(self) -> pulumi.Output['outputs.GatewayZoneConfig']:
         """
-        The availability zone selection option for the gateway. See `zone_config` below. **Note: The parameter is immutable after resource creation.**
+        The availability zone selection option for the gateway. See `zone_config` below. **Note: The parameter is immutable after resource creation. This parameter is not returned by the API and must be manually configured after import.**
         """
         return pulumi.get(self, "zone_config")
 

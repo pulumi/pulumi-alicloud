@@ -12,11 +12,11 @@ namespace Pulumi.AliCloud.CR
     public static class GetRepos
     {
         /// <summary>
-        /// &gt; **DEPRECATION NOTICE:** This data source is deprecated and will be removed in a future release.
+        /// &gt; **DEPRECATED:** This data source has been deprecated and will be removed in a future release.
         /// 
         /// This data source provides a list Container Registry repositories on Alibaba Cloud.
         /// 
-        /// &gt; **NOTE:** Available in v1.35.0+
+        /// &gt; **NOTE:** Available since v1.35.0.
         /// 
         /// ## Example Usage
         /// 
@@ -46,11 +46,11 @@ namespace Pulumi.AliCloud.CR
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetReposResult>("alicloud:cr/getRepos:getRepos", args ?? new GetReposArgs(), options.WithDefaults());
 
         /// <summary>
-        /// &gt; **DEPRECATION NOTICE:** This data source is deprecated and will be removed in a future release.
+        /// &gt; **DEPRECATED:** This data source has been deprecated and will be removed in a future release.
         /// 
         /// This data source provides a list Container Registry repositories on Alibaba Cloud.
         /// 
-        /// &gt; **NOTE:** Available in v1.35.0+
+        /// &gt; **NOTE:** Available since v1.35.0.
         /// 
         /// ## Example Usage
         /// 
@@ -80,11 +80,11 @@ namespace Pulumi.AliCloud.CR
             => global::Pulumi.Deployment.Instance.Invoke<GetReposResult>("alicloud:cr/getRepos:getRepos", args ?? new GetReposInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// &gt; **DEPRECATION NOTICE:** This data source is deprecated and will be removed in a future release.
+        /// &gt; **DEPRECATED:** This data source has been deprecated and will be removed in a future release.
         /// 
         /// This data source provides a list Container Registry repositories on Alibaba Cloud.
         /// 
-        /// &gt; **NOTE:** Available in v1.35.0+
+        /// &gt; **NOTE:** Available since v1.35.0.
         /// 
         /// ## Example Usage
         /// 
@@ -189,21 +189,21 @@ namespace Pulumi.AliCloud.CR
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of matched Container Registry Repositories. Its element is set to `Names`.
+        /// (List) A list of matched Container Registry Repositories. Its element is set to `Names`.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of repository names.
+        /// (List) A list of repository names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         /// <summary>
-        /// Name of container registry namespace where repo is located.
+        /// (String) Name of container registry namespace where repo is located.
         /// </summary>
         public readonly string? Namespace;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of matched Container Registry Namespaces. Each element contains the following attributes:
+        /// A list of matched Container Registry Namespaces.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetReposRepoResult> Repos;
 

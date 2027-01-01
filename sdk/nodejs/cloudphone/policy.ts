@@ -94,15 +94,15 @@ export class Policy extends pulumi.CustomResource {
     }
 
     /**
-     * Whether to turn on local camera redirection.
+     * Whether to turn on local camera redirection. Valid values: `on`, `off`.
      */
     declare public readonly cameraRedirect: pulumi.Output<string>;
     /**
-     * Clipboard permissions.
+     * Clipboard permissions. Valid values: `read`, `write`, `readwrite`, `off`.
      */
     declare public readonly clipboard: pulumi.Output<string>;
     /**
-     * Whether to lock the resolution.
+     * Whether to lock the resolution. Valid values: `on`, `off`.
      */
     declare public readonly lockResolution: pulumi.Output<string>;
     /**
@@ -162,15 +162,15 @@ export class Policy extends pulumi.CustomResource {
  */
 export interface PolicyState {
     /**
-     * Whether to turn on local camera redirection.
+     * Whether to turn on local camera redirection. Valid values: `on`, `off`.
      */
     cameraRedirect?: pulumi.Input<string | undefined>;
     /**
-     * Clipboard permissions.
+     * Clipboard permissions. Valid values: `read`, `write`, `readwrite`, `off`.
      */
     clipboard?: pulumi.Input<string | undefined>;
     /**
-     * Whether to lock the resolution.
+     * Whether to lock the resolution. Valid values: `on`, `off`.
      */
     lockResolution?: pulumi.Input<string | undefined>;
     /**
@@ -196,15 +196,15 @@ export interface PolicyState {
  */
 export interface PolicyArgs {
     /**
-     * Whether to turn on local camera redirection.
+     * Whether to turn on local camera redirection. Valid values: `on`, `off`.
      */
     cameraRedirect?: pulumi.Input<string | undefined>;
     /**
-     * Clipboard permissions.
+     * Clipboard permissions. Valid values: `read`, `write`, `readwrite`, `off`.
      */
     clipboard?: pulumi.Input<string | undefined>;
     /**
-     * Whether to lock the resolution.
+     * Whether to lock the resolution. Valid values: `on`, `off`.
      */
     lockResolution?: pulumi.Input<string | undefined>;
     /**

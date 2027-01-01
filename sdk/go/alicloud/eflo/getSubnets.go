@@ -11,9 +11,9 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// This data source provides Eflo Subnet available to the user.[What is Subnet](https://help.aliyun.com/document_detail/604977.html)
+// This data source provides Eflo Subnet available to the user.[What is Subnet](https://www.alibabacloud.com/help/doc-detail/604977.html)
 //
-// > **NOTE:** Available in 1.204.0+
+// > **NOTE:** Available since v1.204.0
 //
 // ## Example Usage
 //
@@ -56,6 +56,7 @@ func GetSubnets(ctx *pulumi.Context, args *GetSubnetsArgs, opts ...pulumi.Invoke
 
 // A collection of arguments for invoking getSubnets.
 type GetSubnetsArgs struct {
+	// A list of Subnet IDs.
 	Ids []string `pulumi:"ids"`
 	// A regex string to filter results by Group Metric Rule name.
 	NameRegex *string `pulumi:"nameRegex"`
@@ -65,7 +66,7 @@ type GetSubnetsArgs struct {
 	PageSize   *int    `pulumi:"pageSize"`
 	// Resource Group ID.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The status of the resource.
+	// The status of the resource. Valid values: `Available`, `Not Available`, `Executing`, `Deleting`.
 	Status *string `pulumi:"status"`
 	// Primary key ID.
 	SubnetId *string `pulumi:"subnetId"`
@@ -73,8 +74,8 @@ type GetSubnetsArgs struct {
 	SubnetName *string `pulumi:"subnetName"`
 	// Eflo subnet usage type, optional value:
 	// - General type is not filled in
-	// - OOB:OOB type
-	// - LB: LB type
+	// - `OOB`:OOB type
+	// - `LB`: LB type
 	Type *string `pulumi:"type"`
 	// The Eflo VPD ID.
 	VpdId *string `pulumi:"vpdId"`
@@ -85,29 +86,30 @@ type GetSubnetsArgs struct {
 // A collection of values returned by getSubnets.
 type GetSubnetsResult struct {
 	// The provider-assigned unique ID for this managed resource.
-	Id        string   `pulumi:"id"`
+	Id string `pulumi:"id"`
+	// (List) A list of Subnet IDs.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of name of Subnets.
+	// (List) A list of name of Subnets.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
 	PageNumber *int     `pulumi:"pageNumber"`
 	PageSize   *int     `pulumi:"pageSize"`
-	// Resource Group ID.
+	// (String) Resource Group ID.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status *string `pulumi:"status"`
-	// The Eflo subnet ID.
+	// (String) The Eflo subnet ID.
 	SubnetId *string `pulumi:"subnetId"`
-	// The Subnet name.
+	// (String) The Subnet name.
 	SubnetName *string `pulumi:"subnetName"`
-	// A list of Subnet Entries. Each element contains the following attributes:
+	// A list of Subnet Entries.
 	Subnets []GetSubnetsSubnet `pulumi:"subnets"`
-	// Eflo subnet usage type.
+	// (String) Eflo subnet usage type.
 	Type *string `pulumi:"type"`
-	// Eflo VPD ID.
+	// (String) Eflo VPD ID.
 	VpdId *string `pulumi:"vpdId"`
-	// The zone ID of the resource.
+	// (String) The zone ID of the resource.
 	ZoneId *string `pulumi:"zoneId"`
 }
 
@@ -118,6 +120,7 @@ func GetSubnetsOutput(ctx *pulumi.Context, args GetSubnetsOutputArgs, opts ...pu
 
 // A collection of arguments for invoking getSubnets.
 type GetSubnetsOutputArgs struct {
+	// A list of Subnet IDs.
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
 	// A regex string to filter results by Group Metric Rule name.
 	NameRegex pulumi.StringPtrInput `pulumi:"nameRegex"`
@@ -127,7 +130,7 @@ type GetSubnetsOutputArgs struct {
 	PageSize   pulumi.IntPtrInput    `pulumi:"pageSize"`
 	// Resource Group ID.
 	ResourceGroupId pulumi.StringPtrInput `pulumi:"resourceGroupId"`
-	// The status of the resource.
+	// The status of the resource. Valid values: `Available`, `Not Available`, `Executing`, `Deleting`.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 	// Primary key ID.
 	SubnetId pulumi.StringPtrInput `pulumi:"subnetId"`
@@ -135,8 +138,8 @@ type GetSubnetsOutputArgs struct {
 	SubnetName pulumi.StringPtrInput `pulumi:"subnetName"`
 	// Eflo subnet usage type, optional value:
 	// - General type is not filled in
-	// - OOB:OOB type
-	// - LB: LB type
+	// - `OOB`:OOB type
+	// - `LB`: LB type
 	Type pulumi.StringPtrInput `pulumi:"type"`
 	// The Eflo VPD ID.
 	VpdId pulumi.StringPtrInput `pulumi:"vpdId"`
@@ -168,6 +171,7 @@ func (o GetSubnetsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSubnetsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
+// (List) A list of Subnet IDs.
 func (o GetSubnetsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetSubnetsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -176,7 +180,7 @@ func (o GetSubnetsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSubnetsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of name of Subnets.
+// (List) A list of name of Subnets.
 func (o GetSubnetsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetSubnetsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -193,42 +197,42 @@ func (o GetSubnetsResultOutput) PageSize() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetSubnetsResult) *int { return v.PageSize }).(pulumi.IntPtrOutput)
 }
 
-// Resource Group ID.
+// (String) Resource Group ID.
 func (o GetSubnetsResultOutput) ResourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSubnetsResult) *string { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }
 
-// The status of the resource.
+// (String) The status of the resource.
 func (o GetSubnetsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSubnetsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// The Eflo subnet ID.
+// (String) The Eflo subnet ID.
 func (o GetSubnetsResultOutput) SubnetId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSubnetsResult) *string { return v.SubnetId }).(pulumi.StringPtrOutput)
 }
 
-// The Subnet name.
+// (String) The Subnet name.
 func (o GetSubnetsResultOutput) SubnetName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSubnetsResult) *string { return v.SubnetName }).(pulumi.StringPtrOutput)
 }
 
-// A list of Subnet Entries. Each element contains the following attributes:
+// A list of Subnet Entries.
 func (o GetSubnetsResultOutput) Subnets() GetSubnetsSubnetArrayOutput {
 	return o.ApplyT(func(v GetSubnetsResult) []GetSubnetsSubnet { return v.Subnets }).(GetSubnetsSubnetArrayOutput)
 }
 
-// Eflo subnet usage type.
+// (String) Eflo subnet usage type.
 func (o GetSubnetsResultOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSubnetsResult) *string { return v.Type }).(pulumi.StringPtrOutput)
 }
 
-// Eflo VPD ID.
+// (String) Eflo VPD ID.
 func (o GetSubnetsResultOutput) VpdId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSubnetsResult) *string { return v.VpdId }).(pulumi.StringPtrOutput)
 }
 
-// The zone ID of the resource.
+// (String) The zone ID of the resource.
 func (o GetSubnetsResultOutput) ZoneId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSubnetsResult) *string { return v.ZoneId }).(pulumi.StringPtrOutput)
 }

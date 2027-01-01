@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
  *
  * For more information about how to use it, see [RocketMQ Topic Management API](https://www.alibabacloud.com/help/doc-detail/29591.html).
  *
- * > **NOTE:** Available in 1.53.0+
+ * > **NOTE:** Available since v1.53.0+.
  *
  * ## Example Usage
  *
@@ -93,7 +93,7 @@ export class Topic extends pulumi.CustomResource {
      */
     declare public readonly instanceId: pulumi.Output<string>;
     /**
-     * The type of the message. Read [Ons Topic Create](https://www.alibabacloud.com/help/doc-detail/29591.html) for further details.
+     * The type of the message. Read [Ons Topic Create](https://www.alibabacloud.com/help/doc-detail/29591.html) for further details. Valid values: `0`, `1`, `2`, `4`, `5`.
      */
     declare public readonly messageType: pulumi.Output<number>;
     /**
@@ -115,13 +115,13 @@ export class Topic extends pulumi.CustomResource {
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * Replaced by `topicName` after version 1.97.0.
+     * Replaced by `topicName` after version 1.97.0. This parameter conflicts with `topicName`.
      *
      * @deprecated Field 'topic' has been deprecated from version 1.97.0. Use 'topic_name' instead.
      */
     declare public readonly topic: pulumi.Output<string>;
     /**
-     * Name of the topic. Two topics on a single instance cannot have the same name and the name cannot start with 'GID' or 'CID'. The length cannot exceed 64 characters.
+     * Name of the topic. Two topics on a single instance cannot have the same name and the name cannot start with `GID` or `CID`. The length cannot exceed 64 characters.
      */
     declare public readonly topicName: pulumi.Output<string>;
 
@@ -175,7 +175,7 @@ export interface TopicState {
      */
     instanceId?: pulumi.Input<string | undefined>;
     /**
-     * The type of the message. Read [Ons Topic Create](https://www.alibabacloud.com/help/doc-detail/29591.html) for further details.
+     * The type of the message. Read [Ons Topic Create](https://www.alibabacloud.com/help/doc-detail/29591.html) for further details. Valid values: `0`, `1`, `2`, `4`, `5`.
      */
     messageType?: pulumi.Input<number | undefined>;
     /**
@@ -197,13 +197,13 @@ export interface TopicState {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * Replaced by `topicName` after version 1.97.0.
+     * Replaced by `topicName` after version 1.97.0. This parameter conflicts with `topicName`.
      *
      * @deprecated Field 'topic' has been deprecated from version 1.97.0. Use 'topic_name' instead.
      */
     topic?: pulumi.Input<string | undefined>;
     /**
-     * Name of the topic. Two topics on a single instance cannot have the same name and the name cannot start with 'GID' or 'CID'. The length cannot exceed 64 characters.
+     * Name of the topic. Two topics on a single instance cannot have the same name and the name cannot start with `GID` or `CID`. The length cannot exceed 64 characters.
      */
     topicName?: pulumi.Input<string | undefined>;
 }
@@ -217,7 +217,7 @@ export interface TopicArgs {
      */
     instanceId: pulumi.Input<string>;
     /**
-     * The type of the message. Read [Ons Topic Create](https://www.alibabacloud.com/help/doc-detail/29591.html) for further details.
+     * The type of the message. Read [Ons Topic Create](https://www.alibabacloud.com/help/doc-detail/29591.html) for further details. Valid values: `0`, `1`, `2`, `4`, `5`.
      */
     messageType: pulumi.Input<number>;
     /**
@@ -239,13 +239,13 @@ export interface TopicArgs {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * Replaced by `topicName` after version 1.97.0.
+     * Replaced by `topicName` after version 1.97.0. This parameter conflicts with `topicName`.
      *
      * @deprecated Field 'topic' has been deprecated from version 1.97.0. Use 'topic_name' instead.
      */
     topic?: pulumi.Input<string | undefined>;
     /**
-     * Name of the topic. Two topics on a single instance cannot have the same name and the name cannot start with 'GID' or 'CID'. The length cannot exceed 64 characters.
+     * Name of the topic. Two topics on a single instance cannot have the same name and the name cannot start with `GID` or `CID`. The length cannot exceed 64 characters.
      */
     topicName?: pulumi.Input<string | undefined>;
 }

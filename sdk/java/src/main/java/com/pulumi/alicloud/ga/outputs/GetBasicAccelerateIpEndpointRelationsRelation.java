@@ -21,12 +21,12 @@ public final class GetBasicAccelerateIpEndpointRelationsRelation {
      */
     private String acceleratorId;
     /**
-     * @return The name of the Basic Endpoint.
+     * @return (String) The name of the Basic Endpoint.
      * 
      */
     private String basicEndpointName;
     /**
-     * @return The address of the Basic Endpoint.
+     * @return (String) The address of the Basic Endpoint.
      * 
      */
     private String endpointAddress;
@@ -36,37 +36,37 @@ public final class GetBasicAccelerateIpEndpointRelationsRelation {
      */
     private String endpointId;
     /**
-     * @return The sub address of the Basic Endpoint.
+     * @return (String) The sub address of the Basic Endpoint.
      * 
      */
     private String endpointSubAddress;
     /**
-     * @return The sub address type of the Basic Endpoint.
+     * @return (String) The sub address type of the Basic Endpoint.
      * 
      */
     private String endpointSubAddressType;
     /**
-     * @return The type of the Basic Endpoint.
+     * @return (String) The type of the Basic Endpoint.
      * 
      */
     private String endpointType;
     /**
-     * @return The zone id of the Basic Endpoint.
+     * @return (String) The zone id of the Basic Endpoint.
      * 
      */
     private String endpointZoneId;
     /**
-     * @return The id of the Global Accelerator Basic Accelerate Ip Endpoint Relation. It formats as `&lt;accelerator_id&gt;:&lt;accelerate_ip_id&gt;:&lt;endpoint_id&gt;`.
+     * @return (String) The id of the Global Accelerator Basic Accelerate Ip Endpoint Relation. It formats as `&lt;accelerator_id&gt;:&lt;accelerate_ip_id&gt;:&lt;endpoint_id&gt;`.
      * 
      */
     private String id;
     /**
-     * @return The address of the Basic Accelerate IP.
+     * @return (String) The address of the Basic Accelerate IP.
      * 
      */
     private String ipAddress;
     /**
-     * @return The status of the Global Accelerator Basic Accelerate Ip Endpoint Relation. Valid Value: `active`.
+     * @return The status of the Global Accelerator Basic Accelerate Ip Endpoint Relation. Valid Value: `active`. Valid values: `active`.
      * 
      */
     private String status;
@@ -87,14 +87,14 @@ public final class GetBasicAccelerateIpEndpointRelationsRelation {
         return this.acceleratorId;
     }
     /**
-     * @return The name of the Basic Endpoint.
+     * @return (String) The name of the Basic Endpoint.
      * 
      */
     public String basicEndpointName() {
         return this.basicEndpointName;
     }
     /**
-     * @return The address of the Basic Endpoint.
+     * @return (String) The address of the Basic Endpoint.
      * 
      */
     public String endpointAddress() {
@@ -108,49 +108,49 @@ public final class GetBasicAccelerateIpEndpointRelationsRelation {
         return this.endpointId;
     }
     /**
-     * @return The sub address of the Basic Endpoint.
+     * @return (String) The sub address of the Basic Endpoint.
      * 
      */
     public String endpointSubAddress() {
         return this.endpointSubAddress;
     }
     /**
-     * @return The sub address type of the Basic Endpoint.
+     * @return (String) The sub address type of the Basic Endpoint.
      * 
      */
     public String endpointSubAddressType() {
         return this.endpointSubAddressType;
     }
     /**
-     * @return The type of the Basic Endpoint.
+     * @return (String) The type of the Basic Endpoint.
      * 
      */
     public String endpointType() {
         return this.endpointType;
     }
     /**
-     * @return The zone id of the Basic Endpoint.
+     * @return (String) The zone id of the Basic Endpoint.
      * 
      */
     public String endpointZoneId() {
         return this.endpointZoneId;
     }
     /**
-     * @return The id of the Global Accelerator Basic Accelerate Ip Endpoint Relation. It formats as `&lt;accelerator_id&gt;:&lt;accelerate_ip_id&gt;:&lt;endpoint_id&gt;`.
+     * @return (String) The id of the Global Accelerator Basic Accelerate Ip Endpoint Relation. It formats as `&lt;accelerator_id&gt;:&lt;accelerate_ip_id&gt;:&lt;endpoint_id&gt;`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The address of the Basic Accelerate IP.
+     * @return (String) The address of the Basic Accelerate IP.
      * 
      */
     public String ipAddress() {
         return this.ipAddress;
     }
     /**
-     * @return The status of the Global Accelerator Basic Accelerate Ip Endpoint Relation. Valid Value: `active`.
+     * @return The status of the Global Accelerator Basic Accelerate Ip Endpoint Relation. Valid Value: `active`. Valid values: `active`.
      * 
      */
     public String status() {

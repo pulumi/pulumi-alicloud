@@ -20,7 +20,7 @@ public final class ClusterSubscriptionConfig {
      */
     private @Nullable Boolean autoPayOrder;
     /**
-     * @return Auto renew for prepaid, ’true’ or ‘false’ . Default value: false.
+     * @return Auto renew for prepaid, ’true’ or ‘false’ . Default value: `false`.
      * 
      */
     private @Nullable Boolean autoRenew;
@@ -30,7 +30,7 @@ public final class ClusterSubscriptionConfig {
      */
     private @Nullable Integer autoRenewDuration;
     /**
-     * @return If paymentType is Subscription, this should be specified. Supported value: Month or Year.
+     * @return If paymentType is Subscription, this should be specified. Supported value: Month or Year. Valid values: `Month`, `Year`.
      * 
      */
     private @Nullable String autoRenewDurationUnit;
@@ -40,7 +40,7 @@ public final class ClusterSubscriptionConfig {
      */
     private Integer paymentDuration;
     /**
-     * @return If paymentType is Subscription, this should be specified. Supported value: Month or Year.
+     * @return If paymentType is Subscription, this should be specified. Supported value: Month or Year. Valid values: `Month`, `Year`.
      * 
      */
     private String paymentDurationUnit;
@@ -54,7 +54,7 @@ public final class ClusterSubscriptionConfig {
         return Optional.ofNullable(this.autoPayOrder);
     }
     /**
-     * @return Auto renew for prepaid, ’true’ or ‘false’ . Default value: false.
+     * @return Auto renew for prepaid, ’true’ or ‘false’ . Default value: `false`.
      * 
      */
     public Optional<Boolean> autoRenew() {
@@ -68,7 +68,7 @@ public final class ClusterSubscriptionConfig {
         return Optional.ofNullable(this.autoRenewDuration);
     }
     /**
-     * @return If paymentType is Subscription, this should be specified. Supported value: Month or Year.
+     * @return If paymentType is Subscription, this should be specified. Supported value: Month or Year. Valid values: `Month`, `Year`.
      * 
      */
     public Optional<String> autoRenewDurationUnit() {
@@ -82,7 +82,7 @@ public final class ClusterSubscriptionConfig {
         return this.paymentDuration;
     }
     /**
-     * @return If paymentType is Subscription, this should be specified. Supported value: Month or Year.
+     * @return If paymentType is Subscription, this should be specified. Supported value: Month or Year. Valid values: `Month`, `Year`.
      * 
      */
     public String paymentDurationUnit() {

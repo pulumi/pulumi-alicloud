@@ -15,6 +15,8 @@ else:
 from .. import _utilities
 
 __all__ = [
+    'InstanceIpWhitelistArgs',
+    'InstanceIpWhitelistArgsDict',
     'InstanceSlbConnAddrArgs',
     'InstanceSlbConnAddrArgsDict',
     'InstanceUiProxyConnAddrArgs',
@@ -23,18 +25,87 @@ __all__ = [
     'InstanceZkConnAddrArgsDict',
 ]
 
+class InstanceIpWhitelistArgsDict(TypedDict):
+    group_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    (Optional, String) The name of the whitelist group for the target instance. It must be configured for every block.
+    """
+    ip_lists: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    (Optional, Set) The IP addresses or CIDR blocks in this group. At least one value must be configured for every block. The order of values does not affect the plan.
+    """
+    ip_version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    (Optional, String) The IP version of the group Valid values:
+    """
+
+@pulumi.input_type
+class InstanceIpWhitelistArgs:
+    def __init__(__self__, *,
+                 group_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 ip_lists: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 ip_version: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] group_name: (Optional, String) The name of the whitelist group for the target instance. It must be configured for every block.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ip_lists: (Optional, Set) The IP addresses or CIDR blocks in this group. At least one value must be configured for every block. The order of values does not affect the plan.
+        :param pulumi.Input[_builtins.str] ip_version: (Optional, String) The IP version of the group Valid values:
+        """
+        if group_name is not None:
+            pulumi.set(__self__, "group_name", group_name)
+        if ip_lists is not None:
+            pulumi.set(__self__, "ip_lists", ip_lists)
+        if ip_version is not None:
+            pulumi.set(__self__, "ip_version", ip_version)
+
+    @_builtins.property
+    @pulumi.getter(name="groupName")
+    def group_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (Optional, String) The name of the whitelist group for the target instance. It must be configured for every block.
+        """
+        return pulumi.get(self, "group_name")
+
+    @group_name.setter
+    def group_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "group_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="ipLists")
+    def ip_lists(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        (Optional, Set) The IP addresses or CIDR blocks in this group. At least one value must be configured for every block. The order of values does not affect the plan.
+        """
+        return pulumi.get(self, "ip_lists")
+
+    @ip_lists.setter
+    def ip_lists(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "ip_lists", value)
+
+    @_builtins.property
+    @pulumi.getter(name="ipVersion")
+    def ip_version(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (Optional, String) The IP version of the group Valid values:
+        """
+        return pulumi.get(self, "ip_version")
+
+    @ip_version.setter
+    def ip_version(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "ip_version", value)
+
+
 class InstanceSlbConnAddrArgsDict(TypedDict):
     conn_addr: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The Phoenix address.
+    (Computed, String) The Phoenix address.
     """
     conn_addr_port: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The number of the port over which Phoenix connects to the instance.
+    (Computed, String) The number of the port over which Phoenix connects to the instance.
     """
     net_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The type of the network. Valid values:
+    (Computed, String) The type of the network. Valid values:
     """
 
 @pulumi.input_type
@@ -44,9 +115,9 @@ class InstanceSlbConnAddrArgs:
                  conn_addr_port: pulumi.Input[Optional[_builtins.str]] = None,
                  net_type: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] conn_addr: The Phoenix address.
-        :param pulumi.Input[_builtins.str] conn_addr_port: The number of the port over which Phoenix connects to the instance.
-        :param pulumi.Input[_builtins.str] net_type: The type of the network. Valid values:
+        :param pulumi.Input[_builtins.str] conn_addr: (Computed, String) The Phoenix address.
+        :param pulumi.Input[_builtins.str] conn_addr_port: (Computed, String) The number of the port over which Phoenix connects to the instance.
+        :param pulumi.Input[_builtins.str] net_type: (Computed, String) The type of the network. Valid values:
         """
         if conn_addr is not None:
             pulumi.set(__self__, "conn_addr", conn_addr)
@@ -59,7 +130,7 @@ class InstanceSlbConnAddrArgs:
     @pulumi.getter(name="connAddr")
     def conn_addr(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Phoenix address.
+        (Computed, String) The Phoenix address.
         """
         return pulumi.get(self, "conn_addr")
 
@@ -71,7 +142,7 @@ class InstanceSlbConnAddrArgs:
     @pulumi.getter(name="connAddrPort")
     def conn_addr_port(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The number of the port over which Phoenix connects to the instance.
+        (Computed, String) The number of the port over which Phoenix connects to the instance.
         """
         return pulumi.get(self, "conn_addr_port")
 
@@ -83,7 +154,7 @@ class InstanceSlbConnAddrArgs:
     @pulumi.getter(name="netType")
     def net_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the network. Valid values:
+        (Computed, String) The type of the network. Valid values:
         """
         return pulumi.get(self, "net_type")
 
@@ -95,15 +166,15 @@ class InstanceSlbConnAddrArgs:
 class InstanceUiProxyConnAddrArgsDict(TypedDict):
     conn_addr: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The Phoenix address.
+    (Computed, String) The Phoenix address.
     """
     conn_addr_port: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The number of the port over which Phoenix connects to the instance.
+    (Computed, String) The number of the port over which Phoenix connects to the instance.
     """
     net_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The type of the network. Valid values:
+    (Computed, String) The type of the network. Valid values:
     """
 
 @pulumi.input_type
@@ -113,9 +184,9 @@ class InstanceUiProxyConnAddrArgs:
                  conn_addr_port: pulumi.Input[Optional[_builtins.str]] = None,
                  net_type: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] conn_addr: The Phoenix address.
-        :param pulumi.Input[_builtins.str] conn_addr_port: The number of the port over which Phoenix connects to the instance.
-        :param pulumi.Input[_builtins.str] net_type: The type of the network. Valid values:
+        :param pulumi.Input[_builtins.str] conn_addr: (Computed, String) The Phoenix address.
+        :param pulumi.Input[_builtins.str] conn_addr_port: (Computed, String) The number of the port over which Phoenix connects to the instance.
+        :param pulumi.Input[_builtins.str] net_type: (Computed, String) The type of the network. Valid values:
         """
         if conn_addr is not None:
             pulumi.set(__self__, "conn_addr", conn_addr)
@@ -128,7 +199,7 @@ class InstanceUiProxyConnAddrArgs:
     @pulumi.getter(name="connAddr")
     def conn_addr(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Phoenix address.
+        (Computed, String) The Phoenix address.
         """
         return pulumi.get(self, "conn_addr")
 
@@ -140,7 +211,7 @@ class InstanceUiProxyConnAddrArgs:
     @pulumi.getter(name="connAddrPort")
     def conn_addr_port(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The number of the port over which Phoenix connects to the instance.
+        (Computed, String) The number of the port over which Phoenix connects to the instance.
         """
         return pulumi.get(self, "conn_addr_port")
 
@@ -152,7 +223,7 @@ class InstanceUiProxyConnAddrArgs:
     @pulumi.getter(name="netType")
     def net_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the network. Valid values:
+        (Computed, String) The type of the network. Valid values:
         """
         return pulumi.get(self, "net_type")
 
@@ -164,15 +235,15 @@ class InstanceUiProxyConnAddrArgs:
 class InstanceZkConnAddrArgsDict(TypedDict):
     conn_addr: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The Phoenix address.
+    (Computed, String) The Phoenix address.
     """
     conn_addr_port: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The number of the port over which Phoenix connects to the instance.
+    (Computed, String) The number of the port over which Phoenix connects to the instance.
     """
     net_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The type of the network. Valid values:
+    (Computed, String) The type of the network. Valid values:
     """
 
 @pulumi.input_type
@@ -182,9 +253,9 @@ class InstanceZkConnAddrArgs:
                  conn_addr_port: pulumi.Input[Optional[_builtins.str]] = None,
                  net_type: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] conn_addr: The Phoenix address.
-        :param pulumi.Input[_builtins.str] conn_addr_port: The number of the port over which Phoenix connects to the instance.
-        :param pulumi.Input[_builtins.str] net_type: The type of the network. Valid values:
+        :param pulumi.Input[_builtins.str] conn_addr: (Computed, String) The Phoenix address.
+        :param pulumi.Input[_builtins.str] conn_addr_port: (Computed, String) The number of the port over which Phoenix connects to the instance.
+        :param pulumi.Input[_builtins.str] net_type: (Computed, String) The type of the network. Valid values:
         """
         if conn_addr is not None:
             pulumi.set(__self__, "conn_addr", conn_addr)
@@ -197,7 +268,7 @@ class InstanceZkConnAddrArgs:
     @pulumi.getter(name="connAddr")
     def conn_addr(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Phoenix address.
+        (Computed, String) The Phoenix address.
         """
         return pulumi.get(self, "conn_addr")
 
@@ -209,7 +280,7 @@ class InstanceZkConnAddrArgs:
     @pulumi.getter(name="connAddrPort")
     def conn_addr_port(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The number of the port over which Phoenix connects to the instance.
+        (Computed, String) The number of the port over which Phoenix connects to the instance.
         """
         return pulumi.get(self, "conn_addr_port")
 
@@ -221,7 +292,7 @@ class InstanceZkConnAddrArgs:
     @pulumi.getter(name="netType")
     def net_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the network. Valid values:
+        (Computed, String) The type of the network. Valid values:
         """
         return pulumi.get(self, "net_type")
 

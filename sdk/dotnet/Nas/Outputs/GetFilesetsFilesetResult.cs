@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Nas.Outputs
     public sealed class GetFilesetsFilesetResult
     {
         /// <summary>
-        /// The time when Fileset was created.
+        /// (String) The time when Fileset was created.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// Description of Fileset.
+        /// (String) Description of Fileset.
         /// </summary>
         public readonly string Description;
         /// <summary>
@@ -26,23 +26,23 @@ namespace Pulumi.AliCloud.Nas.Outputs
         /// </summary>
         public readonly string FileSystemId;
         /// <summary>
-        /// The path of Fileset.
+        /// (String) The path of Fileset.
         /// </summary>
         public readonly string FileSystemPath;
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         public readonly string FilesetId;
         /// <summary>
-        /// The ID of the Fileset.
+        /// (String) The ID of the Fileset.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The status of the fileset.
+        /// The status of the fileset. Valid values: `CREATED`, `CREATING`, `RELEASED`, `RELEASING`.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The latest update time of Fileset.
+        /// (String) The latest update time of Fileset.
         /// </summary>
         public readonly string UpdateTime;
 

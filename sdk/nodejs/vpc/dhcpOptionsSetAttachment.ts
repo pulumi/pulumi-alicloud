@@ -95,7 +95,7 @@ export class DhcpOptionsSetAttachment extends pulumi.CustomResource {
      */
     declare public readonly dryRun: pulumi.Output<boolean | undefined>;
     /**
-     * The status of the VPC network that is associated with the DHCP options set.  Valid values: `InUse` or `Pending`.
+     * (String) The status of the VPC network that is associated with the DHCP options set.  Valid values: `InUse` or `Pending`.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -151,7 +151,7 @@ export interface DhcpOptionsSetAttachmentState {
      */
     dryRun?: pulumi.Input<boolean | undefined>;
     /**
-     * The status of the VPC network that is associated with the DHCP options set.  Valid values: `InUse` or `Pending`.
+     * (String) The status of the VPC network that is associated with the DHCP options set.  Valid values: `InUse` or `Pending`.
      */
     status?: pulumi.Input<string | undefined>;
     /**

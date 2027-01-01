@@ -118,14 +118,18 @@ public class Accelerator extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.autoUseCoupon);
     }
     /**
-     * The bandwidth of the GA instance. Unit: Mbps. Valid values: `200` to `5000`. **NOTE:** This parameter is required only when `accessMode` in `ipSetConfig` is set to `Anycast`.
+     * The bandwidth of the GA instance. Unit: Mbps. Valid values: `200` to `5000`.
+     * 
+     * &gt; **NOTE:** This parameter is required only when `accessMode` in `ipSetConfig` is set to `Anycast`.
      * 
      */
     @Export(name="bandwidth", refs={Integer.class}, tree="[0]")
     private Output<Integer> bandwidth;
 
     /**
-     * @return The bandwidth of the GA instance. Unit: Mbps. Valid values: `200` to `5000`. **NOTE:** This parameter is required only when `accessMode` in `ipSetConfig` is set to `Anycast`.
+     * @return The bandwidth of the GA instance. Unit: Mbps. Valid values: `200` to `5000`.
+     * 
+     * &gt; **NOTE:** This parameter is required only when `accessMode` in `ipSetConfig` is set to `Anycast`.
      * 
      */
     public Output<Integer> bandwidth() {
@@ -150,14 +154,18 @@ public class Accelerator extends com.pulumi.resources.CustomResource {
         return this.bandwidthBillingType;
     }
     /**
-     * The type of cross-border acceleration. Default value: `bgpPro`. Valid values: `bgpPro`, `private`. **NOTE:** `crossBorderMode` is valid only when `crossBorderStatus` is set to `true`.
+     * The type of cross-border acceleration. Default value: `bgpPro`. Valid values: `bgpPro`, `private`.
+     * 
+     * &gt; **NOTE:** `crossBorderMode` is valid only when `crossBorderStatus` is set to `true`.
      * 
      */
     @Export(name="crossBorderMode", refs={String.class}, tree="[0]")
     private Output<String> crossBorderMode;
 
     /**
-     * @return The type of cross-border acceleration. Default value: `bgpPro`. Valid values: `bgpPro`, `private`. **NOTE:** `crossBorderMode` is valid only when `crossBorderStatus` is set to `true`.
+     * @return The type of cross-border acceleration. Default value: `bgpPro`. Valid values: `bgpPro`, `private`.
+     * 
+     * &gt; **NOTE:** `crossBorderMode` is valid only when `crossBorderStatus` is set to `true`.
      * 
      */
     public Output<String> crossBorderMode() {
@@ -256,14 +264,18 @@ public class Accelerator extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.pricingCycle);
     }
     /**
-     * The code of the coupon. **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
+     * The code of the coupon.
+     * 
+     * &gt; **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
      * 
      */
     @Export(name="promotionOptionNo", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> promotionOptionNo;
 
     /**
-     * @return The code of the coupon. **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
+     * @return The code of the coupon.
+     * 
+     * &gt; **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
      * 
      */
     public Output<Optional<String>> promotionOptionNo() {
@@ -290,14 +302,18 @@ public class Accelerator extends com.pulumi.resources.CustomResource {
         return this.renewalStatus;
     }
     /**
-     * The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+     * The ID of the resource group.
+     * 
+     * &gt; **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
      * 
      */
     @Export(name="resourceGroupId", refs={String.class}, tree="[0]")
     private Output<String> resourceGroupId;
 
     /**
-     * @return The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+     * @return The ID of the resource group.
+     * 
+     * &gt; **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
      * 
      */
     public Output<String> resourceGroupId() {
@@ -318,14 +334,14 @@ public class Accelerator extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.spec);
     }
     /**
-     * The status of the GA instance.
+     * (String) The status of the GA instance.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the GA instance.
+     * @return (String) The status of the GA instance.
      * 
      */
     public Output<String> status() {

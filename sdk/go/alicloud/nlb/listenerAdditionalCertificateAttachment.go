@@ -286,7 +286,7 @@ type ListenerAdditionalCertificateAttachment struct {
 	DryRun pulumi.BoolPtrOutput `pulumi:"dryRun"`
 	// The listener ID. You must specify the ID of a listener that uses SSL over TCP.
 	ListenerId pulumi.StringOutput `pulumi:"listenerId"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -332,7 +332,7 @@ type listenerAdditionalCertificateAttachmentState struct {
 	DryRun *bool `pulumi:"dryRun"`
 	// The listener ID. You must specify the ID of a listener that uses SSL over TCP.
 	ListenerId *string `pulumi:"listenerId"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status *string `pulumi:"status"`
 }
 
@@ -343,7 +343,7 @@ type ListenerAdditionalCertificateAttachmentState struct {
 	DryRun pulumi.BoolPtrInput
 	// The listener ID. You must specify the ID of a listener that uses SSL over TCP.
 	ListenerId pulumi.StringPtrInput
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringPtrInput
 }
 
@@ -478,7 +478,7 @@ func (o ListenerAdditionalCertificateAttachmentOutput) ListenerId() pulumi.Strin
 	return o.ApplyT(func(v *ListenerAdditionalCertificateAttachment) pulumi.StringOutput { return v.ListenerId }).(pulumi.StringOutput)
 }
 
-// The status of the resource
+// (String) The status of the resource
 func (o ListenerAdditionalCertificateAttachmentOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *ListenerAdditionalCertificateAttachment) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

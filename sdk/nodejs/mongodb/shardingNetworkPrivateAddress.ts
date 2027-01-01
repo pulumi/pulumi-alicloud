@@ -135,7 +135,7 @@ export class ShardingNetworkPrivateAddress extends pulumi.CustomResource {
      */
     declare public readonly dbInstanceId: pulumi.Output<string>;
     /**
-     * The connection string of the instance.
+     * (String) The connection string of the instance.
      */
     declare public /*out*/ readonly networkAddresses: pulumi.Output<outputs.mongodb.ShardingNetworkPrivateAddressNetworkAddress[]>;
     /**
@@ -213,7 +213,7 @@ export interface ShardingNetworkPrivateAddressState {
      */
     dbInstanceId?: pulumi.Input<string | undefined>;
     /**
-     * The connection string of the instance.
+     * (String) The connection string of the instance.
      */
     networkAddresses?: pulumi.Input<pulumi.Input<inputs.mongodb.ShardingNetworkPrivateAddressNetworkAddress>[] | undefined>;
     /**

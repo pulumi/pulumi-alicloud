@@ -142,7 +142,7 @@ namespace Pulumi.AliCloud.Ebs
     public partial class SolutionInstance : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Solution Instance Creation Time.
+        /// (String) Solution Instance Creation Time.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -178,7 +178,7 @@ namespace Pulumi.AliCloud.Ebs
         public Output<string> SolutionInstanceName { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -292,7 +292,7 @@ namespace Pulumi.AliCloud.Ebs
     public sealed class SolutionInstanceState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Solution Instance Creation Time.
+        /// (String) Solution Instance Creation Time.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -334,7 +334,7 @@ namespace Pulumi.AliCloud.Ebs
         public Input<string>? SolutionInstanceName { get; set; }
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

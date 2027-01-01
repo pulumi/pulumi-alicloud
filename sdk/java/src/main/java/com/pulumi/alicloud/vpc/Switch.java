@@ -223,28 +223,32 @@ public class Switch extends com.pulumi.resources.CustomResource {
         return this.availabilityZone;
     }
     /**
-     * The IPv4 CIDR block of the VSwitch. The subnet mask must be `16` to `29` bits in length. **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `cidrBlock` is required.
+     * The IPv4 CIDR block of the VSwitch. The subnet mask must be `16` to `29` bits in length.
+     * 
+     * &gt; **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `cidrBlock` is required.
      * 
      */
     @Export(name="cidrBlock", refs={String.class}, tree="[0]")
     private Output<String> cidrBlock;
 
     /**
-     * @return The IPv4 CIDR block of the VSwitch. The subnet mask must be `16` to `29` bits in length. **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `cidrBlock` is required.
+     * @return The IPv4 CIDR block of the VSwitch. The subnet mask must be `16` to `29` bits in length.
+     * 
+     * &gt; **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `cidrBlock` is required.
      * 
      */
     public Output<String> cidrBlock() {
         return this.cidrBlock;
     }
     /**
-     * The creation time of the VSwitch.
+     * (String) The creation time of the VSwitch.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the VSwitch.
+     * @return (String) The creation time of the VSwitch.
      * 
      */
     public Output<String> createTime() {
@@ -279,14 +283,14 @@ public class Switch extends com.pulumi.resources.CustomResource {
         return this.enableIpv6;
     }
     /**
-     * The IPv6 CIDR block of the VSwitch.
+     * (String) The IPv6 CIDR block of the VSwitch.
      * 
      */
     @Export(name="ipv6CidrBlock", refs={String.class}, tree="[0]")
     private Output<String> ipv6CidrBlock;
 
     /**
-     * @return The IPv6 CIDR block of the VSwitch.
+     * @return (String) The IPv6 CIDR block of the VSwitch.
      * 
      */
     public Output<String> ipv6CidrBlock() {
@@ -344,14 +348,14 @@ public class Switch extends com.pulumi.resources.CustomResource {
         return this.name;
     }
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Output<String> status() {
@@ -372,14 +376,18 @@ public class Switch extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.tags);
     }
     /**
-     * The VPC ID. **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `vpcId` is required.
+     * The VPC ID.
+     * 
+     * &gt; **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `vpcId` is required.
      * 
      */
     @Export(name="vpcId", refs={String.class}, tree="[0]")
     private Output<String> vpcId;
 
     /**
-     * @return The VPC ID. **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `vpcId` is required.
+     * @return The VPC ID.
+     * 
+     * &gt; **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `vpcId` is required.
      * 
      */
     public Output<String> vpcId() {
@@ -418,14 +426,18 @@ public class Switch extends com.pulumi.resources.CustomResource {
         return this.vswitchName;
     }
     /**
-     * The AZ for the VSwitch. **Note:** Required for a VPC VSwitch.
+     * The AZ for the VSwitch.
+     * 
+     * &gt; **NOTE:** Required for a VPC VSwitch.
      * 
      */
     @Export(name="zoneId", refs={String.class}, tree="[0]")
     private Output<String> zoneId;
 
     /**
-     * @return The AZ for the VSwitch. **Note:** Required for a VPC VSwitch.
+     * @return The AZ for the VSwitch.
+     * 
+     * &gt; **NOTE:** Required for a VPC VSwitch.
      * 
      */
     public Output<String> zoneId() {

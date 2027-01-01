@@ -117,7 +117,7 @@ namespace Pulumi.AliCloud.Eds
     public partial class Command : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The Contents of the Script to Base64 Encoded Transmission.
+        /// The content of the script to run on the cloud desktop. The script type is specified by `CommandType`. The content can be plain text or Base64-encoded content, and the Base64-encoded content cannot exceed 16 KB. When the content is Base64-encoded, set `ContentEncoding` to `Base64`; when `ContentEncoding` is omitted or set to `PlainText`, the content is passed as plain text. For example, `Ipconfig` with `CommandType` set to `RunBatScript` and `ContentEncoding` set to `PlainText`.
         /// </summary>
         [Output("commandContent")]
         public Output<string> CommandContent { get; private set; } = null!;
@@ -141,7 +141,7 @@ namespace Pulumi.AliCloud.Eds
         public Output<string> DesktopId { get; private set; } = null!;
 
         /// <summary>
-        /// Script Is Executed in the Overall Implementation of the State. Valid values: `Pending`, `Failed`, `PartialFailed`, `Running`, `Stopped`, `Stopping`, `Finished`, `Success`.
+        /// (String) Script Is Executed in the Overall Implementation of the State. Valid values: `Pending`, `Failed`, `PartialFailed`, `Running`, `Stopped`, `Stopping`, `Finished`, `Success`.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -199,7 +199,7 @@ namespace Pulumi.AliCloud.Eds
     public sealed class CommandArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The Contents of the Script to Base64 Encoded Transmission.
+        /// The content of the script to run on the cloud desktop. The script type is specified by `CommandType`. The content can be plain text or Base64-encoded content, and the Base64-encoded content cannot exceed 16 KB. When the content is Base64-encoded, set `ContentEncoding` to `Base64`; when `ContentEncoding` is omitted or set to `PlainText`, the content is passed as plain text. For example, `Ipconfig` with `CommandType` set to `RunBatScript` and `ContentEncoding` set to `PlainText`.
         /// </summary>
         [Input("commandContent", required: true)]
         public Input<string> CommandContent { get; set; } = null!;
@@ -237,7 +237,7 @@ namespace Pulumi.AliCloud.Eds
     public sealed class CommandState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The Contents of the Script to Base64 Encoded Transmission.
+        /// The content of the script to run on the cloud desktop. The script type is specified by `CommandType`. The content can be plain text or Base64-encoded content, and the Base64-encoded content cannot exceed 16 KB. When the content is Base64-encoded, set `ContentEncoding` to `Base64`; when `ContentEncoding` is omitted or set to `PlainText`, the content is passed as plain text. For example, `Ipconfig` with `CommandType` set to `RunBatScript` and `ContentEncoding` set to `PlainText`.
         /// </summary>
         [Input("commandContent")]
         public Input<string>? CommandContent { get; set; }
@@ -261,7 +261,7 @@ namespace Pulumi.AliCloud.Eds
         public Input<string>? DesktopId { get; set; }
 
         /// <summary>
-        /// Script Is Executed in the Overall Implementation of the State. Valid values: `Pending`, `Failed`, `PartialFailed`, `Running`, `Stopped`, `Stopping`, `Finished`, `Success`.
+        /// (String) Script Is Executed in the Overall Implementation of the State. Valid values: `Pending`, `Failed`, `PartialFailed`, `Running`, `Stopped`, `Stopping`, `Finished`, `Success`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Apig.Outputs
     public sealed class GatewayZoneConfig
     {
         /// <summary>
-        /// Zone selection option.
+        /// Zone selection option. Valid values: `Auto`, `Manual`.
         /// </summary>
         public readonly string SelectOption;
 

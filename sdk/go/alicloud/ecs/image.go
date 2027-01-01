@@ -141,21 +141,21 @@ import (
 type Image struct {
 	pulumi.CustomResourceState
 
-	// The system architecture of the system disk. If you specify a data disk snapshot to create the system disk of the custom image, you must use Architecture to specify the system architecture of the system disk. Valid values: `i386`, `x86\_64`, `arm64`. Default value: `x86\_64`.
+	// The system architecture of the system disk. If you specify a data disk snapshot to create the system disk of the custom image, you must use Architecture to specify the system architecture of the system disk. Valid values: `arm64`, `i386`, `x8664`. Default value: `x86\_64`.
 	Architecture pulumi.StringPtrOutput `pulumi:"architecture"`
 	// The new boot mode of the image. Valid values:
 	//
-	// *   BIOS: Basic Input/Output System (BIOS)
+	// * BIOS: Basic Input/Output System (BIOS)
 	//
-	// *   UEFI: Unified Extensible Firmware Interface (UEFI)
+	// * UEFI: Unified Extensible Firmware Interface (UEFI)
 	//
-	// *   UEFI-Preferred: BIOS and UEFI
+	// * UEFI-Preferred: BIOS and UEFI
 	//
 	// > **NOTE:**   Before you change the boot mode, we recommend that you obtain the boot modes supported by the image. If you specify an unsupported boot mode for the image, ECS instances that use the image cannot start as expected. If you do not know which boot modes are supported by the image, we recommend that you use the image check feature to perform a check. For information about the image check feature, see [Overview](https://www.alibabacloud.com/help/en/doc-detail/439819.html).
 	//
 	// > **NOTE:**   For information about the UEFI-Preferred boot mode, see [Best practices for ECS instance boot modes](https://www.alibabacloud.com/help/en/doc-detail/2244655.html).
 	BootMode pulumi.StringOutput `pulumi:"bootMode"`
-	// The create time
+	// (String) The create time
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Not the public attribute and it used to automatically delete dependence snapshots while deleting the image.
 	DeleteAutoSnapshot pulumi.BoolPtrOutput `pulumi:"deleteAutoSnapshot"`
@@ -173,7 +173,7 @@ type Image struct {
 	// - true: forcibly deletes the custom image, ignoring whether the current image is used by other instances.
 	// - false: The custom image is deleted normally. Before deleting the custom image, check whether the current image is used by other instances.
 	//
-	// Default value: false
+	// Default value: `false`
 	Force pulumi.BoolPtrOutput `pulumi:"force"`
 	// The name of the image family. The name must be 2 to 128 characters in length. It must start with a letter and cannot start with acs: or aliyun. It cannot contain http:// or https://. It can contain letters, digits, periods (.), colons (:), underscores (\_), and hyphens (-). By default, this parameter is empty.
 	ImageFamily pulumi.StringPtrOutput `pulumi:"imageFamily"`
@@ -187,7 +187,7 @@ type Image struct {
 	InstanceId pulumi.StringPtrOutput `pulumi:"instanceId"`
 	// The type of the license that is used to activate the operating system after the image is imported. Set the value to BYOL. BYOL: The license that comes with the source operating system is used. When you use the BYOL license, make sure that your license key is supported by Alibaba Cloud.
 	LicenseType pulumi.StringPtrOutput `pulumi:"licenseType"`
-	// . Field 'name' has been deprecated from provider version 1.227.0. New field 'image_name' instead.
+	// . Field `name` has been deprecated from provider version 1.227.0. New field `imageName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated since provider version 1.227.0. New field 'image_name' instead.
 	Name pulumi.StringOutput `pulumi:"name"`
@@ -199,13 +199,15 @@ type Image struct {
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
 	// The ID of the snapshot that you want to use to create the custom image.
 	SnapshotId pulumi.StringPtrOutput `pulumi:"snapshotId"`
-	// The status of the image. By default, if you do not specify this parameter, only images in the Available state are returned.
+	// (String) The status of the image. By default, if you do not specify this parameter, only images in the Available state are returned.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The tag
 	//
 	// The following arguments will be discarded. Please use new fields as soon as possible:
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
-	// Indicates whether the image is available. Valid values:
+	// (Bool) Indicates whether the image is available. Valid values:
+	// * true: The image is available and can be used to create ECS instances.
+	// * false: The image is unavailable and cannot be used to create ECS instances.
 	Usable pulumi.BoolOutput `pulumi:"usable"`
 }
 
@@ -239,21 +241,21 @@ func GetImage(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Image resources.
 type imageState struct {
-	// The system architecture of the system disk. If you specify a data disk snapshot to create the system disk of the custom image, you must use Architecture to specify the system architecture of the system disk. Valid values: `i386`, `x86\_64`, `arm64`. Default value: `x86\_64`.
+	// The system architecture of the system disk. If you specify a data disk snapshot to create the system disk of the custom image, you must use Architecture to specify the system architecture of the system disk. Valid values: `arm64`, `i386`, `x8664`. Default value: `x86\_64`.
 	Architecture *string `pulumi:"architecture"`
 	// The new boot mode of the image. Valid values:
 	//
-	// *   BIOS: Basic Input/Output System (BIOS)
+	// * BIOS: Basic Input/Output System (BIOS)
 	//
-	// *   UEFI: Unified Extensible Firmware Interface (UEFI)
+	// * UEFI: Unified Extensible Firmware Interface (UEFI)
 	//
-	// *   UEFI-Preferred: BIOS and UEFI
+	// * UEFI-Preferred: BIOS and UEFI
 	//
 	// > **NOTE:**   Before you change the boot mode, we recommend that you obtain the boot modes supported by the image. If you specify an unsupported boot mode for the image, ECS instances that use the image cannot start as expected. If you do not know which boot modes are supported by the image, we recommend that you use the image check feature to perform a check. For information about the image check feature, see [Overview](https://www.alibabacloud.com/help/en/doc-detail/439819.html).
 	//
 	// > **NOTE:**   For information about the UEFI-Preferred boot mode, see [Best practices for ECS instance boot modes](https://www.alibabacloud.com/help/en/doc-detail/2244655.html).
 	BootMode *string `pulumi:"bootMode"`
-	// The create time
+	// (String) The create time
 	CreateTime *string `pulumi:"createTime"`
 	// Not the public attribute and it used to automatically delete dependence snapshots while deleting the image.
 	DeleteAutoSnapshot *bool `pulumi:"deleteAutoSnapshot"`
@@ -271,7 +273,7 @@ type imageState struct {
 	// - true: forcibly deletes the custom image, ignoring whether the current image is used by other instances.
 	// - false: The custom image is deleted normally. Before deleting the custom image, check whether the current image is used by other instances.
 	//
-	// Default value: false
+	// Default value: `false`
 	Force *bool `pulumi:"force"`
 	// The name of the image family. The name must be 2 to 128 characters in length. It must start with a letter and cannot start with acs: or aliyun. It cannot contain http:// or https://. It can contain letters, digits, periods (.), colons (:), underscores (\_), and hyphens (-). By default, this parameter is empty.
 	ImageFamily *string `pulumi:"imageFamily"`
@@ -285,7 +287,7 @@ type imageState struct {
 	InstanceId *string `pulumi:"instanceId"`
 	// The type of the license that is used to activate the operating system after the image is imported. Set the value to BYOL. BYOL: The license that comes with the source operating system is used. When you use the BYOL license, make sure that your license key is supported by Alibaba Cloud.
 	LicenseType *string `pulumi:"licenseType"`
-	// . Field 'name' has been deprecated from provider version 1.227.0. New field 'image_name' instead.
+	// . Field `name` has been deprecated from provider version 1.227.0. New field `imageName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated since provider version 1.227.0. New field 'image_name' instead.
 	Name *string `pulumi:"name"`
@@ -297,32 +299,34 @@ type imageState struct {
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// The ID of the snapshot that you want to use to create the custom image.
 	SnapshotId *string `pulumi:"snapshotId"`
-	// The status of the image. By default, if you do not specify this parameter, only images in the Available state are returned.
+	// (String) The status of the image. By default, if you do not specify this parameter, only images in the Available state are returned.
 	Status *string `pulumi:"status"`
 	// The tag
 	//
 	// The following arguments will be discarded. Please use new fields as soon as possible:
 	Tags map[string]string `pulumi:"tags"`
-	// Indicates whether the image is available. Valid values:
+	// (Bool) Indicates whether the image is available. Valid values:
+	// * true: The image is available and can be used to create ECS instances.
+	// * false: The image is unavailable and cannot be used to create ECS instances.
 	Usable *bool `pulumi:"usable"`
 }
 
 type ImageState struct {
-	// The system architecture of the system disk. If you specify a data disk snapshot to create the system disk of the custom image, you must use Architecture to specify the system architecture of the system disk. Valid values: `i386`, `x86\_64`, `arm64`. Default value: `x86\_64`.
+	// The system architecture of the system disk. If you specify a data disk snapshot to create the system disk of the custom image, you must use Architecture to specify the system architecture of the system disk. Valid values: `arm64`, `i386`, `x8664`. Default value: `x86\_64`.
 	Architecture pulumi.StringPtrInput
 	// The new boot mode of the image. Valid values:
 	//
-	// *   BIOS: Basic Input/Output System (BIOS)
+	// * BIOS: Basic Input/Output System (BIOS)
 	//
-	// *   UEFI: Unified Extensible Firmware Interface (UEFI)
+	// * UEFI: Unified Extensible Firmware Interface (UEFI)
 	//
-	// *   UEFI-Preferred: BIOS and UEFI
+	// * UEFI-Preferred: BIOS and UEFI
 	//
 	// > **NOTE:**   Before you change the boot mode, we recommend that you obtain the boot modes supported by the image. If you specify an unsupported boot mode for the image, ECS instances that use the image cannot start as expected. If you do not know which boot modes are supported by the image, we recommend that you use the image check feature to perform a check. For information about the image check feature, see [Overview](https://www.alibabacloud.com/help/en/doc-detail/439819.html).
 	//
 	// > **NOTE:**   For information about the UEFI-Preferred boot mode, see [Best practices for ECS instance boot modes](https://www.alibabacloud.com/help/en/doc-detail/2244655.html).
 	BootMode pulumi.StringPtrInput
-	// The create time
+	// (String) The create time
 	CreateTime pulumi.StringPtrInput
 	// Not the public attribute and it used to automatically delete dependence snapshots while deleting the image.
 	DeleteAutoSnapshot pulumi.BoolPtrInput
@@ -340,7 +344,7 @@ type ImageState struct {
 	// - true: forcibly deletes the custom image, ignoring whether the current image is used by other instances.
 	// - false: The custom image is deleted normally. Before deleting the custom image, check whether the current image is used by other instances.
 	//
-	// Default value: false
+	// Default value: `false`
 	Force pulumi.BoolPtrInput
 	// The name of the image family. The name must be 2 to 128 characters in length. It must start with a letter and cannot start with acs: or aliyun. It cannot contain http:// or https://. It can contain letters, digits, periods (.), colons (:), underscores (\_), and hyphens (-). By default, this parameter is empty.
 	ImageFamily pulumi.StringPtrInput
@@ -354,7 +358,7 @@ type ImageState struct {
 	InstanceId pulumi.StringPtrInput
 	// The type of the license that is used to activate the operating system after the image is imported. Set the value to BYOL. BYOL: The license that comes with the source operating system is used. When you use the BYOL license, make sure that your license key is supported by Alibaba Cloud.
 	LicenseType pulumi.StringPtrInput
-	// . Field 'name' has been deprecated from provider version 1.227.0. New field 'image_name' instead.
+	// . Field `name` has been deprecated from provider version 1.227.0. New field `imageName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated since provider version 1.227.0. New field 'image_name' instead.
 	Name pulumi.StringPtrInput
@@ -366,13 +370,15 @@ type ImageState struct {
 	ResourceGroupId pulumi.StringPtrInput
 	// The ID of the snapshot that you want to use to create the custom image.
 	SnapshotId pulumi.StringPtrInput
-	// The status of the image. By default, if you do not specify this parameter, only images in the Available state are returned.
+	// (String) The status of the image. By default, if you do not specify this parameter, only images in the Available state are returned.
 	Status pulumi.StringPtrInput
 	// The tag
 	//
 	// The following arguments will be discarded. Please use new fields as soon as possible:
 	Tags pulumi.StringMapInput
-	// Indicates whether the image is available. Valid values:
+	// (Bool) Indicates whether the image is available. Valid values:
+	// * true: The image is available and can be used to create ECS instances.
+	// * false: The image is unavailable and cannot be used to create ECS instances.
 	Usable pulumi.BoolPtrInput
 }
 
@@ -387,15 +393,15 @@ func ImageExists(ctx *pulumi.Context,
 }
 
 type imageArgs struct {
-	// The system architecture of the system disk. If you specify a data disk snapshot to create the system disk of the custom image, you must use Architecture to specify the system architecture of the system disk. Valid values: `i386`, `x86\_64`, `arm64`. Default value: `x86\_64`.
+	// The system architecture of the system disk. If you specify a data disk snapshot to create the system disk of the custom image, you must use Architecture to specify the system architecture of the system disk. Valid values: `arm64`, `i386`, `x8664`. Default value: `x86\_64`.
 	Architecture *string `pulumi:"architecture"`
 	// The new boot mode of the image. Valid values:
 	//
-	// *   BIOS: Basic Input/Output System (BIOS)
+	// * BIOS: Basic Input/Output System (BIOS)
 	//
-	// *   UEFI: Unified Extensible Firmware Interface (UEFI)
+	// * UEFI: Unified Extensible Firmware Interface (UEFI)
 	//
-	// *   UEFI-Preferred: BIOS and UEFI
+	// * UEFI-Preferred: BIOS and UEFI
 	//
 	// > **NOTE:**   Before you change the boot mode, we recommend that you obtain the boot modes supported by the image. If you specify an unsupported boot mode for the image, ECS instances that use the image cannot start as expected. If you do not know which boot modes are supported by the image, we recommend that you use the image check feature to perform a check. For information about the image check feature, see [Overview](https://www.alibabacloud.com/help/en/doc-detail/439819.html).
 	//
@@ -417,7 +423,7 @@ type imageArgs struct {
 	// - true: forcibly deletes the custom image, ignoring whether the current image is used by other instances.
 	// - false: The custom image is deleted normally. Before deleting the custom image, check whether the current image is used by other instances.
 	//
-	// Default value: false
+	// Default value: `false`
 	Force *bool `pulumi:"force"`
 	// The name of the image family. The name must be 2 to 128 characters in length. It must start with a letter and cannot start with acs: or aliyun. It cannot contain http:// or https://. It can contain letters, digits, periods (.), colons (:), underscores (\_), and hyphens (-). By default, this parameter is empty.
 	ImageFamily *string `pulumi:"imageFamily"`
@@ -431,7 +437,7 @@ type imageArgs struct {
 	InstanceId *string `pulumi:"instanceId"`
 	// The type of the license that is used to activate the operating system after the image is imported. Set the value to BYOL. BYOL: The license that comes with the source operating system is used. When you use the BYOL license, make sure that your license key is supported by Alibaba Cloud.
 	LicenseType *string `pulumi:"licenseType"`
-	// . Field 'name' has been deprecated from provider version 1.227.0. New field 'image_name' instead.
+	// . Field `name` has been deprecated from provider version 1.227.0. New field `imageName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated since provider version 1.227.0. New field 'image_name' instead.
 	Name *string `pulumi:"name"`
@@ -451,15 +457,15 @@ type imageArgs struct {
 
 // The set of arguments for constructing a Image resource.
 type ImageArgs struct {
-	// The system architecture of the system disk. If you specify a data disk snapshot to create the system disk of the custom image, you must use Architecture to specify the system architecture of the system disk. Valid values: `i386`, `x86\_64`, `arm64`. Default value: `x86\_64`.
+	// The system architecture of the system disk. If you specify a data disk snapshot to create the system disk of the custom image, you must use Architecture to specify the system architecture of the system disk. Valid values: `arm64`, `i386`, `x8664`. Default value: `x86\_64`.
 	Architecture pulumi.StringPtrInput
 	// The new boot mode of the image. Valid values:
 	//
-	// *   BIOS: Basic Input/Output System (BIOS)
+	// * BIOS: Basic Input/Output System (BIOS)
 	//
-	// *   UEFI: Unified Extensible Firmware Interface (UEFI)
+	// * UEFI: Unified Extensible Firmware Interface (UEFI)
 	//
-	// *   UEFI-Preferred: BIOS and UEFI
+	// * UEFI-Preferred: BIOS and UEFI
 	//
 	// > **NOTE:**   Before you change the boot mode, we recommend that you obtain the boot modes supported by the image. If you specify an unsupported boot mode for the image, ECS instances that use the image cannot start as expected. If you do not know which boot modes are supported by the image, we recommend that you use the image check feature to perform a check. For information about the image check feature, see [Overview](https://www.alibabacloud.com/help/en/doc-detail/439819.html).
 	//
@@ -481,7 +487,7 @@ type ImageArgs struct {
 	// - true: forcibly deletes the custom image, ignoring whether the current image is used by other instances.
 	// - false: The custom image is deleted normally. Before deleting the custom image, check whether the current image is used by other instances.
 	//
-	// Default value: false
+	// Default value: `false`
 	Force pulumi.BoolPtrInput
 	// The name of the image family. The name must be 2 to 128 characters in length. It must start with a letter and cannot start with acs: or aliyun. It cannot contain http:// or https://. It can contain letters, digits, periods (.), colons (:), underscores (\_), and hyphens (-). By default, this parameter is empty.
 	ImageFamily pulumi.StringPtrInput
@@ -495,7 +501,7 @@ type ImageArgs struct {
 	InstanceId pulumi.StringPtrInput
 	// The type of the license that is used to activate the operating system after the image is imported. Set the value to BYOL. BYOL: The license that comes with the source operating system is used. When you use the BYOL license, make sure that your license key is supported by Alibaba Cloud.
 	LicenseType pulumi.StringPtrInput
-	// . Field 'name' has been deprecated from provider version 1.227.0. New field 'image_name' instead.
+	// . Field `name` has been deprecated from provider version 1.227.0. New field `imageName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated since provider version 1.227.0. New field 'image_name' instead.
 	Name pulumi.StringPtrInput
@@ -600,18 +606,18 @@ func (o ImageOutput) ToImageOutputWithContext(ctx context.Context) ImageOutput {
 	return o
 }
 
-// The system architecture of the system disk. If you specify a data disk snapshot to create the system disk of the custom image, you must use Architecture to specify the system architecture of the system disk. Valid values: `i386`, `x86\_64`, `arm64`. Default value: `x86\_64`.
+// The system architecture of the system disk. If you specify a data disk snapshot to create the system disk of the custom image, you must use Architecture to specify the system architecture of the system disk. Valid values: `arm64`, `i386`, `x8664`. Default value: `x86\_64`.
 func (o ImageOutput) Architecture() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Image) pulumi.StringPtrOutput { return v.Architecture }).(pulumi.StringPtrOutput)
 }
 
 // The new boot mode of the image. Valid values:
 //
-// *   BIOS: Basic Input/Output System (BIOS)
+// * BIOS: Basic Input/Output System (BIOS)
 //
-// *   UEFI: Unified Extensible Firmware Interface (UEFI)
+// * UEFI: Unified Extensible Firmware Interface (UEFI)
 //
-// *   UEFI-Preferred: BIOS and UEFI
+// * UEFI-Preferred: BIOS and UEFI
 //
 // > **NOTE:**   Before you change the boot mode, we recommend that you obtain the boot modes supported by the image. If you specify an unsupported boot mode for the image, ECS instances that use the image cannot start as expected. If you do not know which boot modes are supported by the image, we recommend that you use the image check feature to perform a check. For information about the image check feature, see [Overview](https://www.alibabacloud.com/help/en/doc-detail/439819.html).
 //
@@ -620,7 +626,7 @@ func (o ImageOutput) BootMode() pulumi.StringOutput {
 	return o.ApplyT(func(v *Image) pulumi.StringOutput { return v.BootMode }).(pulumi.StringOutput)
 }
 
-// The create time
+// (String) The create time
 func (o ImageOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Image) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -656,7 +662,7 @@ func (o ImageOutput) Features() ImageFeaturesOutput {
 // - true: forcibly deletes the custom image, ignoring whether the current image is used by other instances.
 // - false: The custom image is deleted normally. Before deleting the custom image, check whether the current image is used by other instances.
 //
-// Default value: false
+// Default value: `false`
 func (o ImageOutput) Force() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Image) pulumi.BoolPtrOutput { return v.Force }).(pulumi.BoolPtrOutput)
 }
@@ -688,7 +694,7 @@ func (o ImageOutput) LicenseType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Image) pulumi.StringPtrOutput { return v.LicenseType }).(pulumi.StringPtrOutput)
 }
 
-// . Field 'name' has been deprecated from provider version 1.227.0. New field 'image_name' instead.
+// . Field `name` has been deprecated from provider version 1.227.0. New field `imageName` instead.
 //
 // Deprecated: Field 'name' has been deprecated since provider version 1.227.0. New field 'image_name' instead.
 func (o ImageOutput) Name() pulumi.StringOutput {
@@ -712,7 +718,7 @@ func (o ImageOutput) SnapshotId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Image) pulumi.StringPtrOutput { return v.SnapshotId }).(pulumi.StringPtrOutput)
 }
 
-// The status of the image. By default, if you do not specify this parameter, only images in the Available state are returned.
+// (String) The status of the image. By default, if you do not specify this parameter, only images in the Available state are returned.
 func (o ImageOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Image) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
@@ -724,7 +730,9 @@ func (o ImageOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *Image) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// Indicates whether the image is available. Valid values:
+// (Bool) Indicates whether the image is available. Valid values:
+// * true: The image is available and can be used to create ECS instances.
+// * false: The image is unavailable and cannot be used to create ECS instances.
 func (o ImageOutput) Usable() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Image) pulumi.BoolOutput { return v.Usable }).(pulumi.BoolOutput)
 }

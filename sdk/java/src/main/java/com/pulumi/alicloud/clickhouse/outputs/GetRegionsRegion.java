@@ -13,26 +13,26 @@ import java.util.Objects;
 @CustomType
 public final class GetRegionsRegion {
     /**
-     * @return The Region ID.
+     * @return You can use specified `regionId` to find the region and available zones information that supports ClickHouse. It conflicts with `current`.
      * 
      */
     private String regionId;
     /**
-     * @return A list of available zone ids in the region_id.
+     * @return A list of available zone ids in the `regionId`.
      * 
      */
     private List<GetRegionsRegionZoneId> zoneIds;
 
     private GetRegionsRegion() {}
     /**
-     * @return The Region ID.
+     * @return You can use specified `regionId` to find the region and available zones information that supports ClickHouse. It conflicts with `current`.
      * 
      */
     public String regionId() {
         return this.regionId;
     }
     /**
-     * @return A list of available zone ids in the region_id.
+     * @return A list of available zone ids in the `regionId`.
      * 
      */
     public List<GetRegionsRegionZoneId> zoneIds() {

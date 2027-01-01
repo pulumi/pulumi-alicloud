@@ -52,14 +52,16 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * cluster type
+     * The cluster type. Supported values:
+     * - `Lite`: Lite cluster.
      * 
      */
     @Import(name="clusterType")
     private @Nullable Output<String> clusterType;
 
     /**
-     * @return cluster type
+     * @return The cluster type. Supported values:
+     * - `Lite`: Lite cluster.
      * 
      */
     public Optional<Output<String>> clusterType() {
@@ -67,14 +69,14 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Component (software instance) See `components` below.
+     * Component (software instance) See `components` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
      * 
      */
     @Import(name="components")
     private @Nullable Output<List<ClusterComponentArgs>> components;
 
     /**
-     * @return Component (software instance) See `components` below.
+     * @return Component (software instance) See `components` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
      * 
      */
     public Optional<Output<List<ClusterComponentArgs>>> components() {
@@ -82,14 +84,14 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -112,14 +114,14 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Whether to allow skipping failed nodes. Default value: False
+     * Whether to allow skipping failed nodes. Default value: `False`
      * 
      */
     @Import(name="ignoreFailedNodeTasks")
     private @Nullable Output<Boolean> ignoreFailedNodeTasks;
 
     /**
-     * @return Whether to allow skipping failed nodes. Default value: False
+     * @return Whether to allow skipping failed nodes. Default value: `False`
      * 
      */
     public Optional<Output<Boolean>> ignoreFailedNodeTasks() {
@@ -127,14 +129,14 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Network Information See `networks` below.
+     * Network Information See `networks` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
      * 
      */
     @Import(name="networks")
     private @Nullable Output<ClusterNetworksArgs> networks;
 
     /**
-     * @return Network Information See `networks` below.
+     * @return Network Information See `networks` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
      * 
      */
     public Optional<Output<ClusterNetworksArgs>> networks() {
@@ -157,14 +159,14 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Node Group List See `nodeGroups` below.
+     * Node Group List See `nodeGroups` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
      * 
      */
     @Import(name="nodeGroups")
     private @Nullable Output<List<ClusterNodeGroupArgs>> nodeGroups;
 
     /**
-     * @return Node Group List See `nodeGroups` below.
+     * @return Node Group List See `nodeGroups` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
      * 
      */
     public Optional<Output<List<ClusterNodeGroupArgs>>> nodeGroups() {
@@ -202,14 +204,14 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the resource
+     * (String) The status of the resource
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public Optional<Output<String>> status() {
@@ -311,7 +313,8 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param clusterType cluster type
+         * @param clusterType The cluster type. Supported values:
+         * - `Lite`: Lite cluster.
          * 
          * @return builder
          * 
@@ -322,7 +325,8 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param clusterType cluster type
+         * @param clusterType The cluster type. Supported values:
+         * - `Lite`: Lite cluster.
          * 
          * @return builder
          * 
@@ -332,7 +336,7 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param components Component (software instance) See `components` below.
+         * @param components Component (software instance) See `components` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
          * 
          * @return builder
          * 
@@ -343,7 +347,7 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param components Component (software instance) See `components` below.
+         * @param components Component (software instance) See `components` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
          * 
          * @return builder
          * 
@@ -353,7 +357,7 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param components Component (software instance) See `components` below.
+         * @param components Component (software instance) See `components` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
          * 
          * @return builder
          * 
@@ -363,7 +367,7 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 
@@ -374,7 +378,7 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 
@@ -405,7 +409,7 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ignoreFailedNodeTasks Whether to allow skipping failed nodes. Default value: False
+         * @param ignoreFailedNodeTasks Whether to allow skipping failed nodes. Default value: `False`
          * 
          * @return builder
          * 
@@ -416,7 +420,7 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ignoreFailedNodeTasks Whether to allow skipping failed nodes. Default value: False
+         * @param ignoreFailedNodeTasks Whether to allow skipping failed nodes. Default value: `False`
          * 
          * @return builder
          * 
@@ -426,7 +430,7 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param networks Network Information See `networks` below.
+         * @param networks Network Information See `networks` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
          * 
          * @return builder
          * 
@@ -437,7 +441,7 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param networks Network Information See `networks` below.
+         * @param networks Network Information See `networks` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
          * 
          * @return builder
          * 
@@ -478,7 +482,7 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param nodeGroups Node Group List See `nodeGroups` below.
+         * @param nodeGroups Node Group List See `nodeGroups` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
          * 
          * @return builder
          * 
@@ -489,7 +493,7 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param nodeGroups Node Group List See `nodeGroups` below.
+         * @param nodeGroups Node Group List See `nodeGroups` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
          * 
          * @return builder
          * 
@@ -499,7 +503,7 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param nodeGroups Node Group List See `nodeGroups` below.
+         * @param nodeGroups Node Group List See `nodeGroups` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
          * 
          * @return builder
          * 
@@ -551,7 +555,7 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the resource
+         * @param status (String) The status of the resource
          * 
          * @return builder
          * 
@@ -562,7 +566,7 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the resource
+         * @param status (String) The status of the resource
          * 
          * @return builder
          * 

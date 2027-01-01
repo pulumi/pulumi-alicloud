@@ -13,7 +13,7 @@ namespace Pulumi.AliCloud.Alb.Inputs
     public sealed class AScriptExtAttributeGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Key to extend attribute
+        /// Key to extend attribute. Valid values: `EsDebug`.
         /// </summary>
         [Input("attributeKey")]
         public Input<string>? AttributeKey { get; set; }

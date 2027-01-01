@@ -18,7 +18,7 @@ import (
 //
 // > **NOTE:** The `plaintextWo` and `plaintextWoVersion` arguments require Terraform v1.11.0 or later. When `plaintextWo` is in use, `plaintext` is empty in the state and plan.
 //
-// > **NOTE**: Using this data provider will allow you to conceal secret data within your resource definitions but does not take care of protecting that data in all Terraform logging and state output. Please take care to secure your secret data beyond just the Terraform configuration.
+// > **NOTE:** Using this data provider will allow you to conceal secret data within your resource definitions but does not take care of protecting that data in all Terraform logging and state output. Please take care to secure your secret data beyond just the Terraform configuration.
 //
 // ## Example Usage
 //
@@ -56,10 +56,18 @@ import (
 // ```
 //
 // 📚 Need more examples? VIEW MORE EXAMPLES
+//
+// ## Import
+//
+// Kms Ciphertext can be imported using the id, e.g.
+//
+// ```sh
+// $ pulumi import alicloud:kms/ciphertext:Ciphertext example <id>
+// ```
 type Ciphertext struct {
 	pulumi.CustomResourceState
 
-	// The ciphertext of the data key encrypted with the primary CMK version.
+	// (String) The ciphertext of the data key encrypted with the primary CMK version.
 	CiphertextBlob pulumi.StringOutput `pulumi:"ciphertextBlob"`
 	// The Encryption context. If you specify this parameter here, it is also required when you call the Decrypt API operation. For more information, see [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm).
 	EncryptionContext pulumi.StringMapOutput `pulumi:"encryptionContext"`
@@ -70,7 +78,7 @@ type Ciphertext struct {
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// The write-only plaintext to be encrypted which must be encoded in Base64. It is only sent to the server when the resource is created and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `plaintextWoVersion`. Exactly one of `plaintext` and `plaintextWo` can be set.
 	PlaintextWo pulumi.StringPtrOutput `pulumi:"plaintextWo"`
-	// The version of the write-only plaintext. The write-only plaintext is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `plaintextWo` value.
+	// The version of the write-only plaintext. The write-only plaintext is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `plaintextWo` value. This parameter must be specified together with `plaintextWo`.
 	PlaintextWoVersion pulumi.IntPtrOutput `pulumi:"plaintextWoVersion"`
 }
 
@@ -118,7 +126,7 @@ func GetCiphertext(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Ciphertext resources.
 type ciphertextState struct {
-	// The ciphertext of the data key encrypted with the primary CMK version.
+	// (String) The ciphertext of the data key encrypted with the primary CMK version.
 	CiphertextBlob *string `pulumi:"ciphertextBlob"`
 	// The Encryption context. If you specify this parameter here, it is also required when you call the Decrypt API operation. For more information, see [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm).
 	EncryptionContext map[string]string `pulumi:"encryptionContext"`
@@ -129,12 +137,12 @@ type ciphertextState struct {
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// The write-only plaintext to be encrypted which must be encoded in Base64. It is only sent to the server when the resource is created and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `plaintextWoVersion`. Exactly one of `plaintext` and `plaintextWo` can be set.
 	PlaintextWo *string `pulumi:"plaintextWo"`
-	// The version of the write-only plaintext. The write-only plaintext is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `plaintextWo` value.
+	// The version of the write-only plaintext. The write-only plaintext is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `plaintextWo` value. This parameter must be specified together with `plaintextWo`.
 	PlaintextWoVersion *int `pulumi:"plaintextWoVersion"`
 }
 
 type CiphertextState struct {
-	// The ciphertext of the data key encrypted with the primary CMK version.
+	// (String) The ciphertext of the data key encrypted with the primary CMK version.
 	CiphertextBlob pulumi.StringPtrInput
 	// The Encryption context. If you specify this parameter here, it is also required when you call the Decrypt API operation. For more information, see [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm).
 	EncryptionContext pulumi.StringMapInput
@@ -145,7 +153,7 @@ type CiphertextState struct {
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// The write-only plaintext to be encrypted which must be encoded in Base64. It is only sent to the server when the resource is created and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `plaintextWoVersion`. Exactly one of `plaintext` and `plaintextWo` can be set.
 	PlaintextWo pulumi.StringPtrInput
-	// The version of the write-only plaintext. The write-only plaintext is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `plaintextWo` value.
+	// The version of the write-only plaintext. The write-only plaintext is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `plaintextWo` value. This parameter must be specified together with `plaintextWo`.
 	PlaintextWoVersion pulumi.IntPtrInput
 }
 
@@ -169,7 +177,7 @@ type ciphertextArgs struct {
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// The write-only plaintext to be encrypted which must be encoded in Base64. It is only sent to the server when the resource is created and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `plaintextWoVersion`. Exactly one of `plaintext` and `plaintextWo` can be set.
 	PlaintextWo *string `pulumi:"plaintextWo"`
-	// The version of the write-only plaintext. The write-only plaintext is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `plaintextWo` value.
+	// The version of the write-only plaintext. The write-only plaintext is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `plaintextWo` value. This parameter must be specified together with `plaintextWo`.
 	PlaintextWoVersion *int `pulumi:"plaintextWoVersion"`
 }
 
@@ -184,7 +192,7 @@ type CiphertextArgs struct {
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// The write-only plaintext to be encrypted which must be encoded in Base64. It is only sent to the server when the resource is created and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `plaintextWoVersion`. Exactly one of `plaintext` and `plaintextWo` can be set.
 	PlaintextWo pulumi.StringPtrInput
-	// The version of the write-only plaintext. The write-only plaintext is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `plaintextWo` value.
+	// The version of the write-only plaintext. The write-only plaintext is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `plaintextWo` value. This parameter must be specified together with `plaintextWo`.
 	PlaintextWoVersion pulumi.IntPtrInput
 }
 
@@ -275,7 +283,7 @@ func (o CiphertextOutput) ToCiphertextOutputWithContext(ctx context.Context) Cip
 	return o
 }
 
-// The ciphertext of the data key encrypted with the primary CMK version.
+// (String) The ciphertext of the data key encrypted with the primary CMK version.
 func (o CiphertextOutput) CiphertextBlob() pulumi.StringOutput {
 	return o.ApplyT(func(v *Ciphertext) pulumi.StringOutput { return v.CiphertextBlob }).(pulumi.StringOutput)
 }
@@ -301,7 +309,7 @@ func (o CiphertextOutput) PlaintextWo() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Ciphertext) pulumi.StringPtrOutput { return v.PlaintextWo }).(pulumi.StringPtrOutput)
 }
 
-// The version of the write-only plaintext. The write-only plaintext is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `plaintextWo` value.
+// The version of the write-only plaintext. The write-only plaintext is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `plaintextWo` value. This parameter must be specified together with `plaintextWo`.
 func (o CiphertextOutput) PlaintextWoVersion() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Ciphertext) pulumi.IntPtrOutput { return v.PlaintextWoVersion }).(pulumi.IntPtrOutput)
 }

@@ -12,146 +12,146 @@ import java.util.Objects;
 @CustomType
 public final class GetSecurityGroupsGroupPermission {
     /**
-     * @return Creation time, UTC time.
+     * @return (String) Creation time, UTC time.
      * 
      */
     private String creationTime;
     /**
-     * @return Rule description information.
+     * @return (String) Rule description information.
      * 
      */
     private String description;
     /**
-     * @return Destination IP address segment for outbound authorization.
+     * @return (String) Destination IP address segment for outbound authorization.
      * 
      */
     private String destCidrIp;
     /**
-     * @return Authorized direction.
+     * @return (String) Authorized direction.
      * 
      */
     private String direction;
     /**
-     * @return IP protocol.
+     * @return (String) IP protocol.
      * 
      */
     private String ipProtocol;
     /**
-     * @return The target IPv6 address segment.
+     * @return (String) The target IPv6 address segment.
      * 
      */
     private String ipv6DestCidrIp;
     /**
-     * @return The source IPv6 address segment.
+     * @return (String) The source IPv6 address segment.
      * 
      */
     private String ipv6SourceCidrIp;
     /**
-     * @return Authorization Policy.
+     * @return (String) Authorization Policy.
      * 
      */
     private String policy;
     /**
-     * @return Source end port range.
+     * @return (String) Source end port range.
      * 
      */
     private String portRange;
     /**
-     * @return Rule Priority.
+     * @return (Int) Rule Priority.
      * 
      */
     private Integer priority;
     /**
-     * @return Source IP address segment, used for inbound authorization.
+     * @return (String) Source IP address segment, used for inbound authorization.
      * 
      */
     private String sourceCidrIp;
     /**
-     * @return The port range of the source security group.
+     * @return (String) The port range of the source security group.
      * 
      */
     private String sourcePortRange;
 
     private GetSecurityGroupsGroupPermission() {}
     /**
-     * @return Creation time, UTC time.
+     * @return (String) Creation time, UTC time.
      * 
      */
     public String creationTime() {
         return this.creationTime;
     }
     /**
-     * @return Rule description information.
+     * @return (String) Rule description information.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return Destination IP address segment for outbound authorization.
+     * @return (String) Destination IP address segment for outbound authorization.
      * 
      */
     public String destCidrIp() {
         return this.destCidrIp;
     }
     /**
-     * @return Authorized direction.
+     * @return (String) Authorized direction.
      * 
      */
     public String direction() {
         return this.direction;
     }
     /**
-     * @return IP protocol.
+     * @return (String) IP protocol.
      * 
      */
     public String ipProtocol() {
         return this.ipProtocol;
     }
     /**
-     * @return The target IPv6 address segment.
+     * @return (String) The target IPv6 address segment.
      * 
      */
     public String ipv6DestCidrIp() {
         return this.ipv6DestCidrIp;
     }
     /**
-     * @return The source IPv6 address segment.
+     * @return (String) The source IPv6 address segment.
      * 
      */
     public String ipv6SourceCidrIp() {
         return this.ipv6SourceCidrIp;
     }
     /**
-     * @return Authorization Policy.
+     * @return (String) Authorization Policy.
      * 
      */
     public String policy() {
         return this.policy;
     }
     /**
-     * @return Source end port range.
+     * @return (String) Source end port range.
      * 
      */
     public String portRange() {
         return this.portRange;
     }
     /**
-     * @return Rule Priority.
+     * @return (Int) Rule Priority.
      * 
      */
     public Integer priority() {
         return this.priority;
     }
     /**
-     * @return Source IP address segment, used for inbound authorization.
+     * @return (String) Source IP address segment, used for inbound authorization.
      * 
      */
     public String sourceCidrIp() {
         return this.sourceCidrIp;
     }
     /**
-     * @return The port range of the source security group.
+     * @return (String) The port range of the source security group.
      * 
      */
     public String sourcePortRange() {

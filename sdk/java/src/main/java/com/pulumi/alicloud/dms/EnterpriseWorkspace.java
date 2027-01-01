@@ -103,14 +103,14 @@ public class EnterpriseWorkspace extends com.pulumi.resources.CustomResource {
         return this.description;
     }
     /**
-     * The region ID of the resource.
+     * (String) The region ID of the resource.
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return The region ID of the resource.
+     * @return (String) The region ID of the resource.
      * 
      */
     public Output<String> regionId() {

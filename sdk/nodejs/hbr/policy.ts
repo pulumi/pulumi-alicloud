@@ -96,7 +96,7 @@ export class Policy extends pulumi.CustomResource {
     }
 
     /**
-     * Policy creation time
+     * (String) Policy creation time
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -152,7 +152,7 @@ export class Policy extends pulumi.CustomResource {
  */
 export interface PolicyState {
     /**
-     * Policy creation time
+     * (String) Policy creation time
      */
     createTime?: pulumi.Input<string | undefined>;
     /**

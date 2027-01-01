@@ -36,16 +36,22 @@ class ServiceArgs:
         The set of arguments for constructing a Service resource.
 
         :param pulumi.Input[_builtins.str] description: The Function Compute Service description.
-        :param pulumi.Input[_builtins.bool] internet_access: Whether to allow the Service to access Internet. Default to "true".
-        :param pulumi.Input['ServiceLogConfigArgs'] log_config: Provide this to store your Function Compute Service logs. Fields documented below. See [Create a Service](https://www.alibabacloud.com/help/doc-detail/51924.htm). `log_config` requires the following: (**NOTE:** If both `project` and `logstore` are empty, log_config is considered to be empty or unset.). See `log_config` below.
+        :param pulumi.Input[_builtins.bool] internet_access: Whether to allow the Service to access Internet. Default to `true`.
+        :param pulumi.Input['ServiceLogConfigArgs'] log_config: Provide this to store your Function Compute Service logs. Fields documented below. See [Create a Service](https://www.alibabacloud.com/help/doc-detail/51924.htm). `log_config` requires the following: (
+               
+               > **NOTE:** If both `project` and `logstore` are empty, log_config is considered to be empty or unset.). See `log_config` below.
         :param pulumi.Input[_builtins.str] name: The Function Compute Service name. It is the only in one Alicloud account and is conflict with `name_prefix`.
         :param pulumi.Input[_builtins.str] name_prefix: Setting a prefix to get a only name. It is conflict with `name`.
         :param pulumi.Input['ServiceNasConfigArgs'] nas_config: Provide [NAS configuration](https://www.alibabacloud.com/help/doc-detail/87401.htm) to allow Function Compute Service to access your NAS resources. See `nas_config` below.
         :param pulumi.Input[_builtins.bool] publish: Whether to publish creation/change as new Function Compute Service Version. Defaults to `false`.
         :param pulumi.Input[_builtins.str] role: RAM role arn attached to the Function Compute Service. This governs both who / what can invoke your Function, as well as what resources our Function has access to. See [User Permissions](https://www.alibabacloud.com/help/doc-detail/52885.htm) for more details.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map for tagging resources.
-        :param pulumi.Input['ServiceTracingConfigArgs'] tracing_config: Provide this to allow your Function Compute to report tracing information. Fields documented below. See [Function Compute Tracing Config](https://help.aliyun.com/document_detail/189805.html). `tracing_config` requires the following: (**NOTE:** If both `type` and `params` are empty, tracing_config is considered to be empty or unset.). See `tracing_config` below.
-        :param pulumi.Input['ServiceVpcConfigArgs'] vpc_config: Provide this to allow your Function Compute Service to access your VPC. Fields documented below. See [Function Compute Service in VPC](https://www.alibabacloud.com/help/faq-detail/72959.htm). `vpc_config` requires the following: (**NOTE:** If both `vswitch_ids` and `security_group_id` are empty, vpc_config is considered to be empty or unset.). See `vpc_config` below.
+        :param pulumi.Input['ServiceTracingConfigArgs'] tracing_config: Provide this to allow your Function Compute to report tracing information. Fields documented below. See [Function Compute Tracing Config](https://help.aliyun.com/document_detail/189805.html). `tracing_config` requires the following: (
+               
+               > **NOTE:** If both `type` and `params` are empty, tracing_config is considered to be empty or unset.). See `tracing_config` below.
+        :param pulumi.Input['ServiceVpcConfigArgs'] vpc_config: Provide this to allow your Function Compute Service to access your VPC. Fields documented below. See [Function Compute Service in VPC](https://www.alibabacloud.com/help/faq-detail/72959.htm). `vpc_config` requires the following: (
+               
+               > **NOTE:** If both `vswitch_ids` and `security_group_id` are empty, vpc_config is considered to be empty or unset.). See `vpc_config` below.
         """
         if description is not None:
             pulumi.set(__self__, "description", description)
@@ -86,7 +92,7 @@ class ServiceArgs:
     @pulumi.getter(name="internetAccess")
     def internet_access(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to allow the Service to access Internet. Default to "true".
+        Whether to allow the Service to access Internet. Default to `true`.
         """
         return pulumi.get(self, "internet_access")
 
@@ -98,7 +104,9 @@ class ServiceArgs:
     @pulumi.getter(name="logConfig")
     def log_config(self) -> pulumi.Input[Optional['ServiceLogConfigArgs']]:
         """
-        Provide this to store your Function Compute Service logs. Fields documented below. See [Create a Service](https://www.alibabacloud.com/help/doc-detail/51924.htm). `log_config` requires the following: (**NOTE:** If both `project` and `logstore` are empty, log_config is considered to be empty or unset.). See `log_config` below.
+        Provide this to store your Function Compute Service logs. Fields documented below. See [Create a Service](https://www.alibabacloud.com/help/doc-detail/51924.htm). `log_config` requires the following: (
+
+        > **NOTE:** If both `project` and `logstore` are empty, log_config is considered to be empty or unset.). See `log_config` below.
         """
         return pulumi.get(self, "log_config")
 
@@ -182,7 +190,9 @@ class ServiceArgs:
     @pulumi.getter(name="tracingConfig")
     def tracing_config(self) -> pulumi.Input[Optional['ServiceTracingConfigArgs']]:
         """
-        Provide this to allow your Function Compute to report tracing information. Fields documented below. See [Function Compute Tracing Config](https://help.aliyun.com/document_detail/189805.html). `tracing_config` requires the following: (**NOTE:** If both `type` and `params` are empty, tracing_config is considered to be empty or unset.). See `tracing_config` below.
+        Provide this to allow your Function Compute to report tracing information. Fields documented below. See [Function Compute Tracing Config](https://help.aliyun.com/document_detail/189805.html). `tracing_config` requires the following: (
+
+        > **NOTE:** If both `type` and `params` are empty, tracing_config is considered to be empty or unset.). See `tracing_config` below.
         """
         return pulumi.get(self, "tracing_config")
 
@@ -194,7 +204,9 @@ class ServiceArgs:
     @pulumi.getter(name="vpcConfig")
     def vpc_config(self) -> pulumi.Input[Optional['ServiceVpcConfigArgs']]:
         """
-        Provide this to allow your Function Compute Service to access your VPC. Fields documented below. See [Function Compute Service in VPC](https://www.alibabacloud.com/help/faq-detail/72959.htm). `vpc_config` requires the following: (**NOTE:** If both `vswitch_ids` and `security_group_id` are empty, vpc_config is considered to be empty or unset.). See `vpc_config` below.
+        Provide this to allow your Function Compute Service to access your VPC. Fields documented below. See [Function Compute Service in VPC](https://www.alibabacloud.com/help/faq-detail/72959.htm). `vpc_config` requires the following: (
+
+        > **NOTE:** If both `vswitch_ids` and `security_group_id` are empty, vpc_config is considered to be empty or unset.). See `vpc_config` below.
         """
         return pulumi.get(self, "vpc_config")
 
@@ -224,19 +236,25 @@ class _ServiceState:
         Input properties used for looking up and filtering Service resources.
 
         :param pulumi.Input[_builtins.str] description: The Function Compute Service description.
-        :param pulumi.Input[_builtins.bool] internet_access: Whether to allow the Service to access Internet. Default to "true".
-        :param pulumi.Input[_builtins.str] last_modified: The date this resource was last modified.
-        :param pulumi.Input['ServiceLogConfigArgs'] log_config: Provide this to store your Function Compute Service logs. Fields documented below. See [Create a Service](https://www.alibabacloud.com/help/doc-detail/51924.htm). `log_config` requires the following: (**NOTE:** If both `project` and `logstore` are empty, log_config is considered to be empty or unset.). See `log_config` below.
+        :param pulumi.Input[_builtins.bool] internet_access: Whether to allow the Service to access Internet. Default to `true`.
+        :param pulumi.Input[_builtins.str] last_modified: (String) The date this resource was last modified.
+        :param pulumi.Input['ServiceLogConfigArgs'] log_config: Provide this to store your Function Compute Service logs. Fields documented below. See [Create a Service](https://www.alibabacloud.com/help/doc-detail/51924.htm). `log_config` requires the following: (
+               
+               > **NOTE:** If both `project` and `logstore` are empty, log_config is considered to be empty or unset.). See `log_config` below.
         :param pulumi.Input[_builtins.str] name: The Function Compute Service name. It is the only in one Alicloud account and is conflict with `name_prefix`.
         :param pulumi.Input[_builtins.str] name_prefix: Setting a prefix to get a only name. It is conflict with `name`.
         :param pulumi.Input['ServiceNasConfigArgs'] nas_config: Provide [NAS configuration](https://www.alibabacloud.com/help/doc-detail/87401.htm) to allow Function Compute Service to access your NAS resources. See `nas_config` below.
         :param pulumi.Input[_builtins.bool] publish: Whether to publish creation/change as new Function Compute Service Version. Defaults to `false`.
         :param pulumi.Input[_builtins.str] role: RAM role arn attached to the Function Compute Service. This governs both who / what can invoke your Function, as well as what resources our Function has access to. See [User Permissions](https://www.alibabacloud.com/help/doc-detail/52885.htm) for more details.
-        :param pulumi.Input[_builtins.str] service_id: The Function Compute Service ID.
+        :param pulumi.Input[_builtins.str] service_id: (String) The Function Compute Service ID.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map for tagging resources.
-        :param pulumi.Input['ServiceTracingConfigArgs'] tracing_config: Provide this to allow your Function Compute to report tracing information. Fields documented below. See [Function Compute Tracing Config](https://help.aliyun.com/document_detail/189805.html). `tracing_config` requires the following: (**NOTE:** If both `type` and `params` are empty, tracing_config is considered to be empty or unset.). See `tracing_config` below.
-        :param pulumi.Input[_builtins.str] version: The latest published version of your Function Compute Service.
-        :param pulumi.Input['ServiceVpcConfigArgs'] vpc_config: Provide this to allow your Function Compute Service to access your VPC. Fields documented below. See [Function Compute Service in VPC](https://www.alibabacloud.com/help/faq-detail/72959.htm). `vpc_config` requires the following: (**NOTE:** If both `vswitch_ids` and `security_group_id` are empty, vpc_config is considered to be empty or unset.). See `vpc_config` below.
+        :param pulumi.Input['ServiceTracingConfigArgs'] tracing_config: Provide this to allow your Function Compute to report tracing information. Fields documented below. See [Function Compute Tracing Config](https://help.aliyun.com/document_detail/189805.html). `tracing_config` requires the following: (
+               
+               > **NOTE:** If both `type` and `params` are empty, tracing_config is considered to be empty or unset.). See `tracing_config` below.
+        :param pulumi.Input[_builtins.str] version: (String) The latest published version of your Function Compute Service.
+        :param pulumi.Input['ServiceVpcConfigArgs'] vpc_config: Provide this to allow your Function Compute Service to access your VPC. Fields documented below. See [Function Compute Service in VPC](https://www.alibabacloud.com/help/faq-detail/72959.htm). `vpc_config` requires the following: (
+               
+               > **NOTE:** If both `vswitch_ids` and `security_group_id` are empty, vpc_config is considered to be empty or unset.). See `vpc_config` below.
         """
         if description is not None:
             pulumi.set(__self__, "description", description)
@@ -283,7 +301,7 @@ class _ServiceState:
     @pulumi.getter(name="internetAccess")
     def internet_access(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to allow the Service to access Internet. Default to "true".
+        Whether to allow the Service to access Internet. Default to `true`.
         """
         return pulumi.get(self, "internet_access")
 
@@ -295,7 +313,7 @@ class _ServiceState:
     @pulumi.getter(name="lastModified")
     def last_modified(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The date this resource was last modified.
+        (String) The date this resource was last modified.
         """
         return pulumi.get(self, "last_modified")
 
@@ -307,7 +325,9 @@ class _ServiceState:
     @pulumi.getter(name="logConfig")
     def log_config(self) -> pulumi.Input[Optional['ServiceLogConfigArgs']]:
         """
-        Provide this to store your Function Compute Service logs. Fields documented below. See [Create a Service](https://www.alibabacloud.com/help/doc-detail/51924.htm). `log_config` requires the following: (**NOTE:** If both `project` and `logstore` are empty, log_config is considered to be empty or unset.). See `log_config` below.
+        Provide this to store your Function Compute Service logs. Fields documented below. See [Create a Service](https://www.alibabacloud.com/help/doc-detail/51924.htm). `log_config` requires the following: (
+
+        > **NOTE:** If both `project` and `logstore` are empty, log_config is considered to be empty or unset.). See `log_config` below.
         """
         return pulumi.get(self, "log_config")
 
@@ -379,7 +399,7 @@ class _ServiceState:
     @pulumi.getter(name="serviceId")
     def service_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Function Compute Service ID.
+        (String) The Function Compute Service ID.
         """
         return pulumi.get(self, "service_id")
 
@@ -403,7 +423,9 @@ class _ServiceState:
     @pulumi.getter(name="tracingConfig")
     def tracing_config(self) -> pulumi.Input[Optional['ServiceTracingConfigArgs']]:
         """
-        Provide this to allow your Function Compute to report tracing information. Fields documented below. See [Function Compute Tracing Config](https://help.aliyun.com/document_detail/189805.html). `tracing_config` requires the following: (**NOTE:** If both `type` and `params` are empty, tracing_config is considered to be empty or unset.). See `tracing_config` below.
+        Provide this to allow your Function Compute to report tracing information. Fields documented below. See [Function Compute Tracing Config](https://help.aliyun.com/document_detail/189805.html). `tracing_config` requires the following: (
+
+        > **NOTE:** If both `type` and `params` are empty, tracing_config is considered to be empty or unset.). See `tracing_config` below.
         """
         return pulumi.get(self, "tracing_config")
 
@@ -415,7 +437,7 @@ class _ServiceState:
     @pulumi.getter
     def version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The latest published version of your Function Compute Service.
+        (String) The latest published version of your Function Compute Service.
         """
         return pulumi.get(self, "version")
 
@@ -427,7 +449,9 @@ class _ServiceState:
     @pulumi.getter(name="vpcConfig")
     def vpc_config(self) -> pulumi.Input[Optional['ServiceVpcConfigArgs']]:
         """
-        Provide this to allow your Function Compute Service to access your VPC. Fields documented below. See [Function Compute Service in VPC](https://www.alibabacloud.com/help/faq-detail/72959.htm). `vpc_config` requires the following: (**NOTE:** If both `vswitch_ids` and `security_group_id` are empty, vpc_config is considered to be empty or unset.). See `vpc_config` below.
+        Provide this to allow your Function Compute Service to access your VPC. Fields documented below. See [Function Compute Service in VPC](https://www.alibabacloud.com/help/faq-detail/72959.htm). `vpc_config` requires the following: (
+
+        > **NOTE:** If both `vswitch_ids` and `security_group_id` are empty, vpc_config is considered to be empty or unset.). See `vpc_config` below.
         """
         return pulumi.get(self, "vpc_config")
 
@@ -458,9 +482,9 @@ class Service(pulumi.CustomResource):
         Provides a Alicloud Function Compute Service resource. The resource is the base of launching Function and Trigger configuration.
         For information about Service and how to use it, see [What is Function Compute](https://www.alibabacloud.com/help/en/fc/developer-reference/api-fc-open-2021-04-06-createservice).
 
-        > **NOTE:** The resource requires a provider field 'account_id'. See account_id.
+        > **NOTE:** The resource requires a provider field `account_id`. See the provider configuration.
 
-        > **NOTE:** If you happen the error "Argument 'internetAccess' is not supported", you need to log on web console and click button "Apply VPC Function"
+        > **NOTE:** If you happen the error "Argument `internetAccess` is not supported", you need to log on web console and click button "Apply VPC Function"
         which is in the upper of [Function Service Web Console](https://fc.console.aliyun.com/) page.
 
         > **NOTE:** Currently not all regions support Function Compute Service.
@@ -487,16 +511,22 @@ class Service(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] description: The Function Compute Service description.
-        :param pulumi.Input[_builtins.bool] internet_access: Whether to allow the Service to access Internet. Default to "true".
-        :param pulumi.Input[Union['ServiceLogConfigArgs', 'ServiceLogConfigArgsDict', 'outputs.ServiceLogConfig']] log_config: Provide this to store your Function Compute Service logs. Fields documented below. See [Create a Service](https://www.alibabacloud.com/help/doc-detail/51924.htm). `log_config` requires the following: (**NOTE:** If both `project` and `logstore` are empty, log_config is considered to be empty or unset.). See `log_config` below.
+        :param pulumi.Input[_builtins.bool] internet_access: Whether to allow the Service to access Internet. Default to `true`.
+        :param pulumi.Input[Union['ServiceLogConfigArgs', 'ServiceLogConfigArgsDict', 'outputs.ServiceLogConfig']] log_config: Provide this to store your Function Compute Service logs. Fields documented below. See [Create a Service](https://www.alibabacloud.com/help/doc-detail/51924.htm). `log_config` requires the following: (
+               
+               > **NOTE:** If both `project` and `logstore` are empty, log_config is considered to be empty or unset.). See `log_config` below.
         :param pulumi.Input[_builtins.str] name: The Function Compute Service name. It is the only in one Alicloud account and is conflict with `name_prefix`.
         :param pulumi.Input[_builtins.str] name_prefix: Setting a prefix to get a only name. It is conflict with `name`.
         :param pulumi.Input[Union['ServiceNasConfigArgs', 'ServiceNasConfigArgsDict', 'outputs.ServiceNasConfig']] nas_config: Provide [NAS configuration](https://www.alibabacloud.com/help/doc-detail/87401.htm) to allow Function Compute Service to access your NAS resources. See `nas_config` below.
         :param pulumi.Input[_builtins.bool] publish: Whether to publish creation/change as new Function Compute Service Version. Defaults to `false`.
         :param pulumi.Input[_builtins.str] role: RAM role arn attached to the Function Compute Service. This governs both who / what can invoke your Function, as well as what resources our Function has access to. See [User Permissions](https://www.alibabacloud.com/help/doc-detail/52885.htm) for more details.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map for tagging resources.
-        :param pulumi.Input[Union['ServiceTracingConfigArgs', 'ServiceTracingConfigArgsDict', 'outputs.ServiceTracingConfig']] tracing_config: Provide this to allow your Function Compute to report tracing information. Fields documented below. See [Function Compute Tracing Config](https://help.aliyun.com/document_detail/189805.html). `tracing_config` requires the following: (**NOTE:** If both `type` and `params` are empty, tracing_config is considered to be empty or unset.). See `tracing_config` below.
-        :param pulumi.Input[Union['ServiceVpcConfigArgs', 'ServiceVpcConfigArgsDict', 'outputs.ServiceVpcConfig']] vpc_config: Provide this to allow your Function Compute Service to access your VPC. Fields documented below. See [Function Compute Service in VPC](https://www.alibabacloud.com/help/faq-detail/72959.htm). `vpc_config` requires the following: (**NOTE:** If both `vswitch_ids` and `security_group_id` are empty, vpc_config is considered to be empty or unset.). See `vpc_config` below.
+        :param pulumi.Input[Union['ServiceTracingConfigArgs', 'ServiceTracingConfigArgsDict', 'outputs.ServiceTracingConfig']] tracing_config: Provide this to allow your Function Compute to report tracing information. Fields documented below. See [Function Compute Tracing Config](https://help.aliyun.com/document_detail/189805.html). `tracing_config` requires the following: (
+               
+               > **NOTE:** If both `type` and `params` are empty, tracing_config is considered to be empty or unset.). See `tracing_config` below.
+        :param pulumi.Input[Union['ServiceVpcConfigArgs', 'ServiceVpcConfigArgsDict', 'outputs.ServiceVpcConfig']] vpc_config: Provide this to allow your Function Compute Service to access your VPC. Fields documented below. See [Function Compute Service in VPC](https://www.alibabacloud.com/help/faq-detail/72959.htm). `vpc_config` requires the following: (
+               
+               > **NOTE:** If both `vswitch_ids` and `security_group_id` are empty, vpc_config is considered to be empty or unset.). See `vpc_config` below.
         """
         ...
     @overload
@@ -508,9 +538,9 @@ class Service(pulumi.CustomResource):
         Provides a Alicloud Function Compute Service resource. The resource is the base of launching Function and Trigger configuration.
         For information about Service and how to use it, see [What is Function Compute](https://www.alibabacloud.com/help/en/fc/developer-reference/api-fc-open-2021-04-06-createservice).
 
-        > **NOTE:** The resource requires a provider field 'account_id'. See account_id.
+        > **NOTE:** The resource requires a provider field `account_id`. See the provider configuration.
 
-        > **NOTE:** If you happen the error "Argument 'internetAccess' is not supported", you need to log on web console and click button "Apply VPC Function"
+        > **NOTE:** If you happen the error "Argument `internetAccess` is not supported", you need to log on web console and click button "Apply VPC Function"
         which is in the upper of [Function Service Web Console](https://fc.console.aliyun.com/) page.
 
         > **NOTE:** Currently not all regions support Function Compute Service.
@@ -615,19 +645,25 @@ class Service(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] description: The Function Compute Service description.
-        :param pulumi.Input[_builtins.bool] internet_access: Whether to allow the Service to access Internet. Default to "true".
-        :param pulumi.Input[_builtins.str] last_modified: The date this resource was last modified.
-        :param pulumi.Input[Union['ServiceLogConfigArgs', 'ServiceLogConfigArgsDict', 'outputs.ServiceLogConfig']] log_config: Provide this to store your Function Compute Service logs. Fields documented below. See [Create a Service](https://www.alibabacloud.com/help/doc-detail/51924.htm). `log_config` requires the following: (**NOTE:** If both `project` and `logstore` are empty, log_config is considered to be empty or unset.). See `log_config` below.
+        :param pulumi.Input[_builtins.bool] internet_access: Whether to allow the Service to access Internet. Default to `true`.
+        :param pulumi.Input[_builtins.str] last_modified: (String) The date this resource was last modified.
+        :param pulumi.Input[Union['ServiceLogConfigArgs', 'ServiceLogConfigArgsDict', 'outputs.ServiceLogConfig']] log_config: Provide this to store your Function Compute Service logs. Fields documented below. See [Create a Service](https://www.alibabacloud.com/help/doc-detail/51924.htm). `log_config` requires the following: (
+               
+               > **NOTE:** If both `project` and `logstore` are empty, log_config is considered to be empty or unset.). See `log_config` below.
         :param pulumi.Input[_builtins.str] name: The Function Compute Service name. It is the only in one Alicloud account and is conflict with `name_prefix`.
         :param pulumi.Input[_builtins.str] name_prefix: Setting a prefix to get a only name. It is conflict with `name`.
         :param pulumi.Input[Union['ServiceNasConfigArgs', 'ServiceNasConfigArgsDict', 'outputs.ServiceNasConfig']] nas_config: Provide [NAS configuration](https://www.alibabacloud.com/help/doc-detail/87401.htm) to allow Function Compute Service to access your NAS resources. See `nas_config` below.
         :param pulumi.Input[_builtins.bool] publish: Whether to publish creation/change as new Function Compute Service Version. Defaults to `false`.
         :param pulumi.Input[_builtins.str] role: RAM role arn attached to the Function Compute Service. This governs both who / what can invoke your Function, as well as what resources our Function has access to. See [User Permissions](https://www.alibabacloud.com/help/doc-detail/52885.htm) for more details.
-        :param pulumi.Input[_builtins.str] service_id: The Function Compute Service ID.
+        :param pulumi.Input[_builtins.str] service_id: (String) The Function Compute Service ID.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map for tagging resources.
-        :param pulumi.Input[Union['ServiceTracingConfigArgs', 'ServiceTracingConfigArgsDict', 'outputs.ServiceTracingConfig']] tracing_config: Provide this to allow your Function Compute to report tracing information. Fields documented below. See [Function Compute Tracing Config](https://help.aliyun.com/document_detail/189805.html). `tracing_config` requires the following: (**NOTE:** If both `type` and `params` are empty, tracing_config is considered to be empty or unset.). See `tracing_config` below.
-        :param pulumi.Input[_builtins.str] version: The latest published version of your Function Compute Service.
-        :param pulumi.Input[Union['ServiceVpcConfigArgs', 'ServiceVpcConfigArgsDict', 'outputs.ServiceVpcConfig']] vpc_config: Provide this to allow your Function Compute Service to access your VPC. Fields documented below. See [Function Compute Service in VPC](https://www.alibabacloud.com/help/faq-detail/72959.htm). `vpc_config` requires the following: (**NOTE:** If both `vswitch_ids` and `security_group_id` are empty, vpc_config is considered to be empty or unset.). See `vpc_config` below.
+        :param pulumi.Input[Union['ServiceTracingConfigArgs', 'ServiceTracingConfigArgsDict', 'outputs.ServiceTracingConfig']] tracing_config: Provide this to allow your Function Compute to report tracing information. Fields documented below. See [Function Compute Tracing Config](https://help.aliyun.com/document_detail/189805.html). `tracing_config` requires the following: (
+               
+               > **NOTE:** If both `type` and `params` are empty, tracing_config is considered to be empty or unset.). See `tracing_config` below.
+        :param pulumi.Input[_builtins.str] version: (String) The latest published version of your Function Compute Service.
+        :param pulumi.Input[Union['ServiceVpcConfigArgs', 'ServiceVpcConfigArgsDict', 'outputs.ServiceVpcConfig']] vpc_config: Provide this to allow your Function Compute Service to access your VPC. Fields documented below. See [Function Compute Service in VPC](https://www.alibabacloud.com/help/faq-detail/72959.htm). `vpc_config` requires the following: (
+               
+               > **NOTE:** If both `vswitch_ids` and `security_group_id` are empty, vpc_config is considered to be empty or unset.). See `vpc_config` below.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -695,7 +731,7 @@ class Service(pulumi.CustomResource):
     @pulumi.getter(name="internetAccess")
     def internet_access(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Whether to allow the Service to access Internet. Default to "true".
+        Whether to allow the Service to access Internet. Default to `true`.
         """
         return pulumi.get(self, "internet_access")
 
@@ -703,7 +739,7 @@ class Service(pulumi.CustomResource):
     @pulumi.getter(name="lastModified")
     def last_modified(self) -> pulumi.Output[_builtins.str]:
         """
-        The date this resource was last modified.
+        (String) The date this resource was last modified.
         """
         return pulumi.get(self, "last_modified")
 
@@ -711,7 +747,9 @@ class Service(pulumi.CustomResource):
     @pulumi.getter(name="logConfig")
     def log_config(self) -> pulumi.Output[Optional['outputs.ServiceLogConfig']]:
         """
-        Provide this to store your Function Compute Service logs. Fields documented below. See [Create a Service](https://www.alibabacloud.com/help/doc-detail/51924.htm). `log_config` requires the following: (**NOTE:** If both `project` and `logstore` are empty, log_config is considered to be empty or unset.). See `log_config` below.
+        Provide this to store your Function Compute Service logs. Fields documented below. See [Create a Service](https://www.alibabacloud.com/help/doc-detail/51924.htm). `log_config` requires the following: (
+
+        > **NOTE:** If both `project` and `logstore` are empty, log_config is considered to be empty or unset.). See `log_config` below.
         """
         return pulumi.get(self, "log_config")
 
@@ -759,7 +797,7 @@ class Service(pulumi.CustomResource):
     @pulumi.getter(name="serviceId")
     def service_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The Function Compute Service ID.
+        (String) The Function Compute Service ID.
         """
         return pulumi.get(self, "service_id")
 
@@ -775,7 +813,9 @@ class Service(pulumi.CustomResource):
     @pulumi.getter(name="tracingConfig")
     def tracing_config(self) -> pulumi.Output[Optional['outputs.ServiceTracingConfig']]:
         """
-        Provide this to allow your Function Compute to report tracing information. Fields documented below. See [Function Compute Tracing Config](https://help.aliyun.com/document_detail/189805.html). `tracing_config` requires the following: (**NOTE:** If both `type` and `params` are empty, tracing_config is considered to be empty or unset.). See `tracing_config` below.
+        Provide this to allow your Function Compute to report tracing information. Fields documented below. See [Function Compute Tracing Config](https://help.aliyun.com/document_detail/189805.html). `tracing_config` requires the following: (
+
+        > **NOTE:** If both `type` and `params` are empty, tracing_config is considered to be empty or unset.). See `tracing_config` below.
         """
         return pulumi.get(self, "tracing_config")
 
@@ -783,7 +823,7 @@ class Service(pulumi.CustomResource):
     @pulumi.getter
     def version(self) -> pulumi.Output[_builtins.str]:
         """
-        The latest published version of your Function Compute Service.
+        (String) The latest published version of your Function Compute Service.
         """
         return pulumi.get(self, "version")
 
@@ -791,7 +831,9 @@ class Service(pulumi.CustomResource):
     @pulumi.getter(name="vpcConfig")
     def vpc_config(self) -> pulumi.Output[Optional['outputs.ServiceVpcConfig']]:
         """
-        Provide this to allow your Function Compute Service to access your VPC. Fields documented below. See [Function Compute Service in VPC](https://www.alibabacloud.com/help/faq-detail/72959.htm). `vpc_config` requires the following: (**NOTE:** If both `vswitch_ids` and `security_group_id` are empty, vpc_config is considered to be empty or unset.). See `vpc_config` below.
+        Provide this to allow your Function Compute Service to access your VPC. Fields documented below. See [Function Compute Service in VPC](https://www.alibabacloud.com/help/faq-detail/72959.htm). `vpc_config` requires the following: (
+
+        > **NOTE:** If both `vswitch_ids` and `security_group_id` are empty, vpc_config is considered to be empty or unset.). See `vpc_config` below.
         """
         return pulumi.get(self, "vpc_config")
 

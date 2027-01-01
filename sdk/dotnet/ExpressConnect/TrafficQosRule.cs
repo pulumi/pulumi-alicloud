@@ -94,7 +94,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         /// <summary>
         /// The traffic of the QoS rule matches the Destination IPv4 network segment.
         /// 
-        /// &gt; **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr * *.
+        /// &gt; **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr**.
         /// </summary>
         [Output("dstCidr")]
         public Output<string?> DstCidr { get; private set; } = null!;
@@ -102,7 +102,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         /// <summary>
         /// The QoS rule traffic matches the Destination IPv6 network segment.
         /// 
-        /// &gt; **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr * *.
+        /// &gt; **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr**.
         /// </summary>
         [Output("dstIpv6Cidr")]
         public Output<string?> DstIpv6Cidr { get; private set; } = null!;
@@ -144,8 +144,8 @@ namespace Pulumi.AliCloud.ExpressConnect
         /// <summary>
         /// QoS rule protocol type, value:
         /// - `ALL`
-        /// - **ICMP(IPv4)**
-        /// - **ICMPv6(IPv6)* *
+        /// - `ICMP(IPv4)`
+        /// - `ICMPv6(IPv6)`
         /// - `TCP`
         /// - `UDP`
         /// - `GRE`
@@ -153,12 +153,12 @@ namespace Pulumi.AliCloud.ExpressConnect
         /// - `Telnet`
         /// - `HTTP`
         /// - `HTTPS`
-        /// - **MS SQL**
+        /// - `MS SQL`
         /// - `Oracle`
         /// - `MySql`
         /// - `RDP`
-        /// - `PostgreSQL`
         /// - `Redis`
+        /// - `Postgre SQL`
         /// </summary>
         [Output("protocol")]
         public Output<string> Protocol { get; private set; } = null!;
@@ -183,20 +183,20 @@ namespace Pulumi.AliCloud.ExpressConnect
 
         /// <summary>
         /// The description of the QoS rule.
-        /// The length is 0 to 256 characters and cannot start with 'http:// 'or 'https.
+        /// The length is 0 to 256 characters and cannot start with `http://` or `Https`.
         /// </summary>
         [Output("ruleDescription")]
         public Output<string?> RuleDescription { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the QoS rule.
+        /// (String) The ID of the QoS rule.
         /// </summary>
         [Output("ruleId")]
         public Output<string> RuleId { get; private set; } = null!;
 
         /// <summary>
         /// The name of the QoS rule.
-        /// The length is 0 to 128 characters and cannot start with 'http:// 'or 'https.
+        /// The length is 0 to 128 characters and cannot start with `http://` or `Https`.
         /// </summary>
         [Output("ruleName")]
         public Output<string?> RuleName { get; private set; } = null!;
@@ -204,7 +204,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         /// <summary>
         /// The QoS rule traffic matches the source IPv4 CIDR block.
         /// 
-        /// &gt; **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr * *.
+        /// &gt; **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr**.
         /// </summary>
         [Output("srcCidr")]
         public Output<string?> SrcCidr { get; private set; } = null!;
@@ -212,7 +212,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         /// <summary>
         /// The QoS rule traffic matches the source IPv6 network segment.
         /// 
-        /// &gt; **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr * *.
+        /// &gt; **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr**.
         /// </summary>
         [Output("srcIpv6Cidr")]
         public Output<string?> SrcIpv6Cidr { get; private set; } = null!;
@@ -224,7 +224,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Output<string> SrcPortRange { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the QoS rule. Value:
+        /// (String) The status of the QoS rule. Value:
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -278,7 +278,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         /// <summary>
         /// The traffic of the QoS rule matches the Destination IPv4 network segment.
         /// 
-        /// &gt; **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr * *.
+        /// &gt; **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr**.
         /// </summary>
         [Input("dstCidr")]
         public Input<string>? DstCidr { get; set; }
@@ -286,7 +286,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         /// <summary>
         /// The QoS rule traffic matches the Destination IPv6 network segment.
         /// 
-        /// &gt; **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr * *.
+        /// &gt; **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr**.
         /// </summary>
         [Input("dstIpv6Cidr")]
         public Input<string>? DstIpv6Cidr { get; set; }
@@ -328,8 +328,8 @@ namespace Pulumi.AliCloud.ExpressConnect
         /// <summary>
         /// QoS rule protocol type, value:
         /// - `ALL`
-        /// - **ICMP(IPv4)**
-        /// - **ICMPv6(IPv6)* *
+        /// - `ICMP(IPv4)`
+        /// - `ICMPv6(IPv6)`
         /// - `TCP`
         /// - `UDP`
         /// - `GRE`
@@ -337,12 +337,12 @@ namespace Pulumi.AliCloud.ExpressConnect
         /// - `Telnet`
         /// - `HTTP`
         /// - `HTTPS`
-        /// - **MS SQL**
+        /// - `MS SQL`
         /// - `Oracle`
         /// - `MySql`
         /// - `RDP`
-        /// - `PostgreSQL`
         /// - `Redis`
+        /// - `Postgre SQL`
         /// </summary>
         [Input("protocol", required: true)]
         public Input<string> Protocol { get; set; } = null!;
@@ -367,14 +367,14 @@ namespace Pulumi.AliCloud.ExpressConnect
 
         /// <summary>
         /// The description of the QoS rule.
-        /// The length is 0 to 256 characters and cannot start with 'http:// 'or 'https.
+        /// The length is 0 to 256 characters and cannot start with `http://` or `Https`.
         /// </summary>
         [Input("ruleDescription")]
         public Input<string>? RuleDescription { get; set; }
 
         /// <summary>
         /// The name of the QoS rule.
-        /// The length is 0 to 128 characters and cannot start with 'http:// 'or 'https.
+        /// The length is 0 to 128 characters and cannot start with `http://` or `Https`.
         /// </summary>
         [Input("ruleName")]
         public Input<string>? RuleName { get; set; }
@@ -382,7 +382,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         /// <summary>
         /// The QoS rule traffic matches the source IPv4 CIDR block.
         /// 
-        /// &gt; **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr * *.
+        /// &gt; **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr**.
         /// </summary>
         [Input("srcCidr")]
         public Input<string>? SrcCidr { get; set; }
@@ -390,7 +390,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         /// <summary>
         /// The QoS rule traffic matches the source IPv6 network segment.
         /// 
-        /// &gt; **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr * *.
+        /// &gt; **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr**.
         /// </summary>
         [Input("srcIpv6Cidr")]
         public Input<string>? SrcIpv6Cidr { get; set; }
@@ -412,7 +412,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         /// <summary>
         /// The traffic of the QoS rule matches the Destination IPv4 network segment.
         /// 
-        /// &gt; **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr * *.
+        /// &gt; **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr**.
         /// </summary>
         [Input("dstCidr")]
         public Input<string>? DstCidr { get; set; }
@@ -420,7 +420,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         /// <summary>
         /// The QoS rule traffic matches the Destination IPv6 network segment.
         /// 
-        /// &gt; **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr * *.
+        /// &gt; **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr**.
         /// </summary>
         [Input("dstIpv6Cidr")]
         public Input<string>? DstIpv6Cidr { get; set; }
@@ -462,8 +462,8 @@ namespace Pulumi.AliCloud.ExpressConnect
         /// <summary>
         /// QoS rule protocol type, value:
         /// - `ALL`
-        /// - **ICMP(IPv4)**
-        /// - **ICMPv6(IPv6)* *
+        /// - `ICMP(IPv4)`
+        /// - `ICMPv6(IPv6)`
         /// - `TCP`
         /// - `UDP`
         /// - `GRE`
@@ -471,12 +471,12 @@ namespace Pulumi.AliCloud.ExpressConnect
         /// - `Telnet`
         /// - `HTTP`
         /// - `HTTPS`
-        /// - **MS SQL**
+        /// - `MS SQL`
         /// - `Oracle`
         /// - `MySql`
         /// - `RDP`
-        /// - `PostgreSQL`
         /// - `Redis`
+        /// - `Postgre SQL`
         /// </summary>
         [Input("protocol")]
         public Input<string>? Protocol { get; set; }
@@ -501,20 +501,20 @@ namespace Pulumi.AliCloud.ExpressConnect
 
         /// <summary>
         /// The description of the QoS rule.
-        /// The length is 0 to 256 characters and cannot start with 'http:// 'or 'https.
+        /// The length is 0 to 256 characters and cannot start with `http://` or `Https`.
         /// </summary>
         [Input("ruleDescription")]
         public Input<string>? RuleDescription { get; set; }
 
         /// <summary>
-        /// The ID of the QoS rule.
+        /// (String) The ID of the QoS rule.
         /// </summary>
         [Input("ruleId")]
         public Input<string>? RuleId { get; set; }
 
         /// <summary>
         /// The name of the QoS rule.
-        /// The length is 0 to 128 characters and cannot start with 'http:// 'or 'https.
+        /// The length is 0 to 128 characters and cannot start with `http://` or `Https`.
         /// </summary>
         [Input("ruleName")]
         public Input<string>? RuleName { get; set; }
@@ -522,7 +522,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         /// <summary>
         /// The QoS rule traffic matches the source IPv4 CIDR block.
         /// 
-        /// &gt; **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr * *.
+        /// &gt; **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr**.
         /// </summary>
         [Input("srcCidr")]
         public Input<string>? SrcCidr { get; set; }
@@ -530,7 +530,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         /// <summary>
         /// The QoS rule traffic matches the source IPv6 network segment.
         /// 
-        /// &gt; **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr * *.
+        /// &gt; **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr**.
         /// </summary>
         [Input("srcIpv6Cidr")]
         public Input<string>? SrcIpv6Cidr { get; set; }
@@ -542,7 +542,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Input<string>? SrcPortRange { get; set; }
 
         /// <summary>
-        /// The status of the QoS rule. Value:
+        /// (String) The status of the QoS rule. Value:
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

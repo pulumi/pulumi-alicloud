@@ -38,7 +38,7 @@ type V2Function struct {
 	CodeChecksum pulumi.StringOutput `pulumi:"codeChecksum"`
 	// The CPU specification of the function. The unit is vCPU, which is a multiple of the 0.05 vCPU.
 	Cpu pulumi.Float64PtrOutput `pulumi:"cpu"`
-	// create time of function.
+	// (String) create time of function.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Custom-container runtime related function configuration. See `customContainerConfig` below.
 	CustomContainerConfig V2FunctionCustomContainerConfigPtrOutput `pulumi:"customContainerConfig"`
@@ -54,7 +54,7 @@ type V2Function struct {
 	DiskSize pulumi.IntPtrOutput `pulumi:"diskSize"`
 	// The environment variable set for the function can get the value of the environment variable in the function. For more information, see Environment Variables.
 	EnvironmentVariables pulumi.StringMapOutput `pulumi:"environmentVariables"`
-	// The Function Compute service function arn. It formats as `acs:fc:<region>:<uid>:services/<serviceName>.LATEST/functions/<functionName>`.
+	// (String) The Function Compute service function arn. It formats as `acs:fc:<region>:<uid>:services/<serviceName>.LATEST/functions/<functionName>`.
 	FunctionArn pulumi.StringOutput `pulumi:"functionArn"`
 	// function name.
 	FunctionName pulumi.StringOutput `pulumi:"functionName"`
@@ -78,6 +78,7 @@ type V2Function struct {
 	// - **g1**: Same as **fc.gpu.tesla.1**.
 	InstanceType pulumi.StringOutput `pulumi:"instanceType"`
 	// List of layers.
+	//
 	// > **NOTE:**  Multiple layers will be merged in the order of array subscripts from large to small, and the contents of layers with small subscripts will overwrite the files with the same name of layers with large subscripts.
 	Layers pulumi.StringArrayOutput `pulumi:"layers"`
 	// memory size needed by function.
@@ -140,7 +141,7 @@ type v2functionState struct {
 	CodeChecksum *string `pulumi:"codeChecksum"`
 	// The CPU specification of the function. The unit is vCPU, which is a multiple of the 0.05 vCPU.
 	Cpu *float64 `pulumi:"cpu"`
-	// create time of function.
+	// (String) create time of function.
 	CreateTime *string `pulumi:"createTime"`
 	// Custom-container runtime related function configuration. See `customContainerConfig` below.
 	CustomContainerConfig *V2FunctionCustomContainerConfig `pulumi:"customContainerConfig"`
@@ -156,7 +157,7 @@ type v2functionState struct {
 	DiskSize *int `pulumi:"diskSize"`
 	// The environment variable set for the function can get the value of the environment variable in the function. For more information, see Environment Variables.
 	EnvironmentVariables map[string]string `pulumi:"environmentVariables"`
-	// The Function Compute service function arn. It formats as `acs:fc:<region>:<uid>:services/<serviceName>.LATEST/functions/<functionName>`.
+	// (String) The Function Compute service function arn. It formats as `acs:fc:<region>:<uid>:services/<serviceName>.LATEST/functions/<functionName>`.
 	FunctionArn *string `pulumi:"functionArn"`
 	// function name.
 	FunctionName *string `pulumi:"functionName"`
@@ -180,6 +181,7 @@ type v2functionState struct {
 	// - **g1**: Same as **fc.gpu.tesla.1**.
 	InstanceType *string `pulumi:"instanceType"`
 	// List of layers.
+	//
 	// > **NOTE:**  Multiple layers will be merged in the order of array subscripts from large to small, and the contents of layers with small subscripts will overwrite the files with the same name of layers with large subscripts.
 	Layers []string `pulumi:"layers"`
 	// memory size needed by function.
@@ -201,7 +203,7 @@ type V2FunctionState struct {
 	CodeChecksum pulumi.StringPtrInput
 	// The CPU specification of the function. The unit is vCPU, which is a multiple of the 0.05 vCPU.
 	Cpu pulumi.Float64PtrInput
-	// create time of function.
+	// (String) create time of function.
 	CreateTime pulumi.StringPtrInput
 	// Custom-container runtime related function configuration. See `customContainerConfig` below.
 	CustomContainerConfig V2FunctionCustomContainerConfigPtrInput
@@ -217,7 +219,7 @@ type V2FunctionState struct {
 	DiskSize pulumi.IntPtrInput
 	// The environment variable set for the function can get the value of the environment variable in the function. For more information, see Environment Variables.
 	EnvironmentVariables pulumi.StringMapInput
-	// The Function Compute service function arn. It formats as `acs:fc:<region>:<uid>:services/<serviceName>.LATEST/functions/<functionName>`.
+	// (String) The Function Compute service function arn. It formats as `acs:fc:<region>:<uid>:services/<serviceName>.LATEST/functions/<functionName>`.
 	FunctionArn pulumi.StringPtrInput
 	// function name.
 	FunctionName pulumi.StringPtrInput
@@ -241,6 +243,7 @@ type V2FunctionState struct {
 	// - **g1**: Same as **fc.gpu.tesla.1**.
 	InstanceType pulumi.StringPtrInput
 	// List of layers.
+	//
 	// > **NOTE:**  Multiple layers will be merged in the order of array subscripts from large to small, and the contents of layers with small subscripts will overwrite the files with the same name of layers with large subscripts.
 	Layers pulumi.StringArrayInput
 	// memory size needed by function.
@@ -308,6 +311,7 @@ type v2functionArgs struct {
 	// - **g1**: Same as **fc.gpu.tesla.1**.
 	InstanceType *string `pulumi:"instanceType"`
 	// List of layers.
+	//
 	// > **NOTE:**  Multiple layers will be merged in the order of array subscripts from large to small, and the contents of layers with small subscripts will overwrite the files with the same name of layers with large subscripts.
 	Layers []string `pulumi:"layers"`
 	// memory size needed by function.
@@ -366,6 +370,7 @@ type V2FunctionArgs struct {
 	// - **g1**: Same as **fc.gpu.tesla.1**.
 	InstanceType pulumi.StringPtrInput
 	// List of layers.
+	//
 	// > **NOTE:**  Multiple layers will be merged in the order of array subscripts from large to small, and the contents of layers with small subscripts will overwrite the files with the same name of layers with large subscripts.
 	Layers pulumi.StringArrayInput
 	// memory size needed by function.
@@ -485,7 +490,7 @@ func (o V2FunctionOutput) Cpu() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v *V2Function) pulumi.Float64PtrOutput { return v.Cpu }).(pulumi.Float64PtrOutput)
 }
 
-// create time of function.
+// (String) create time of function.
 func (o V2FunctionOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *V2Function) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -525,7 +530,7 @@ func (o V2FunctionOutput) EnvironmentVariables() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *V2Function) pulumi.StringMapOutput { return v.EnvironmentVariables }).(pulumi.StringMapOutput)
 }
 
-// The Function Compute service function arn. It formats as `acs:fc:<region>:<uid>:services/<serviceName>.LATEST/functions/<functionName>`.
+// (String) The Function Compute service function arn. It formats as `acs:fc:<region>:<uid>:services/<serviceName>.LATEST/functions/<functionName>`.
 func (o V2FunctionOutput) FunctionArn() pulumi.StringOutput {
 	return o.ApplyT(func(v *V2Function) pulumi.StringOutput { return v.FunctionArn }).(pulumi.StringOutput)
 }
@@ -576,6 +581,7 @@ func (o V2FunctionOutput) InstanceType() pulumi.StringOutput {
 }
 
 // List of layers.
+//
 // > **NOTE:**  Multiple layers will be merged in the order of array subscripts from large to small, and the contents of layers with small subscripts will overwrite the files with the same name of layers with large subscripts.
 func (o V2FunctionOutput) Layers() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *V2Function) pulumi.StringArrayOutput { return v.Layers }).(pulumi.StringArrayOutput)

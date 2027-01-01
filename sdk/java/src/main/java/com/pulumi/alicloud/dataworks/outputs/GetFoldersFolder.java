@@ -10,14 +10,18 @@ import java.util.Objects;
 
 @CustomType
 public final class GetFoldersFolder {
+    /**
+     * @return (String) The ID of the Folder.
+     * 
+     */
     private String folderId;
     /**
-     * @return Folder Path.
+     * @return (String) Folder Path.
      * 
      */
     private String folderPath;
     /**
-     * @return The Folder ID.
+     * @return (String) The Folder ID.
      * 
      */
     private String id;
@@ -28,18 +32,22 @@ public final class GetFoldersFolder {
     private String projectId;
 
     private GetFoldersFolder() {}
+    /**
+     * @return (String) The ID of the Folder.
+     * 
+     */
     public String folderId() {
         return this.folderId;
     }
     /**
-     * @return Folder Path.
+     * @return (String) Folder Path.
      * 
      */
     public String folderPath() {
         return this.folderPath;
     }
     /**
-     * @return The Folder ID.
+     * @return (String) The Folder ID.
      * 
      */
     public String id() {

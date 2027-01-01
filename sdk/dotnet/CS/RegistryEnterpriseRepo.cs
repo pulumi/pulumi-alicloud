@@ -108,7 +108,7 @@ namespace Pulumi.AliCloud.CS
         public Output<string> Namespace { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the repository.
+        /// (String) The ID of the repository.
         /// </summary>
         [Output("repoId")]
         public Output<string> RepoId { get; private set; } = null!;
@@ -256,7 +256,7 @@ namespace Pulumi.AliCloud.CS
         public Input<string>? Namespace { get; set; }
 
         /// <summary>
-        /// The ID of the repository.
+        /// (String) The ID of the repository.
         /// </summary>
         [Input("repoId")]
         public Input<string>? RepoId { get; set; }

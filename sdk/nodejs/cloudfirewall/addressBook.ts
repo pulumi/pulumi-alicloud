@@ -84,7 +84,7 @@ export class AddressBook extends pulumi.CustomResource {
     }
 
     /**
-     * (Available since v1.286.0) The number of addresses in the Address Book.
+     * (Int, Available since v1.286.0) The number of addresses in the Address Book.
      */
     declare public /*out*/ readonly addressListCount: pulumi.Output<number>;
     /**
@@ -117,7 +117,8 @@ export class AddressBook extends pulumi.CustomResource {
     declare public readonly groupName: pulumi.Output<string>;
     /**
      * The type of the Address Book. Valid values: `ip`, `ipv6`, `domain`, `port`, `tag`, `asset`, `assetIpv6`.
-     * **NOTE:** From version 1.213.1, `groupType` can be set to `ipv6`, `domain`, `port`. From version 1.286.0, `groupType` can be set to `asset`, `assetIpv6`.
+     *
+     * > **NOTE:** From version 1.213.1, `groupType` can be set to `ipv6`, `domain`, `port`. From version 1.286.0, `groupType` can be set to `asset`, `assetIpv6`.
      */
     declare public readonly groupType: pulumi.Output<string>;
     /**
@@ -125,7 +126,7 @@ export class AddressBook extends pulumi.CustomResource {
      */
     declare public readonly lang: pulumi.Output<string | undefined>;
     /**
-     * (Available since v1.286.0) The number of times that the Address Book is referenced.
+     * (Int, Available since v1.286.0) The number of times that the Address Book is referenced.
      */
     declare public /*out*/ readonly referenceCount: pulumi.Output<number>;
     /**
@@ -192,7 +193,7 @@ export class AddressBook extends pulumi.CustomResource {
  */
 export interface AddressBookState {
     /**
-     * (Available since v1.286.0) The number of addresses in the Address Book.
+     * (Int, Available since v1.286.0) The number of addresses in the Address Book.
      */
     addressListCount?: pulumi.Input<number | undefined>;
     /**
@@ -225,7 +226,8 @@ export interface AddressBookState {
     groupName?: pulumi.Input<string | undefined>;
     /**
      * The type of the Address Book. Valid values: `ip`, `ipv6`, `domain`, `port`, `tag`, `asset`, `assetIpv6`.
-     * **NOTE:** From version 1.213.1, `groupType` can be set to `ipv6`, `domain`, `port`. From version 1.286.0, `groupType` can be set to `asset`, `assetIpv6`.
+     *
+     * > **NOTE:** From version 1.213.1, `groupType` can be set to `ipv6`, `domain`, `port`. From version 1.286.0, `groupType` can be set to `asset`, `assetIpv6`.
      */
     groupType?: pulumi.Input<string | undefined>;
     /**
@@ -233,7 +235,7 @@ export interface AddressBookState {
      */
     lang?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.286.0) The number of times that the Address Book is referenced.
+     * (Int, Available since v1.286.0) The number of times that the Address Book is referenced.
      */
     referenceCount?: pulumi.Input<number | undefined>;
     /**
@@ -276,7 +278,8 @@ export interface AddressBookArgs {
     groupName: pulumi.Input<string>;
     /**
      * The type of the Address Book. Valid values: `ip`, `ipv6`, `domain`, `port`, `tag`, `asset`, `assetIpv6`.
-     * **NOTE:** From version 1.213.1, `groupType` can be set to `ipv6`, `domain`, `port`. From version 1.286.0, `groupType` can be set to `asset`, `assetIpv6`.
+     *
+     * > **NOTE:** From version 1.213.1, `groupType` can be set to `ipv6`, `domain`, `port`. From version 1.286.0, `groupType` can be set to `asset`, `assetIpv6`.
      */
     groupType: pulumi.Input<string>;
     /**

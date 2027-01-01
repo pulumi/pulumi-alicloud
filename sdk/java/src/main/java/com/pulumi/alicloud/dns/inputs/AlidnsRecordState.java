@@ -47,14 +47,14 @@ public final class AlidnsRecordState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The resolution line of domain record. When the `type` is `FORWORD_URL`, this parameter must be `default`. Default value is `default`. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/alibaba-cloud-dns/latest/adding-a-dns-record) or using alicloud.dns.getResolutionLines in data source to get the value.
+     * The resolution line of domain record. When the `type` is `FORWORD_URL`, this parameter must be `default`. Default value is `default`. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/alibaba-cloud-dns/latest/adding-a-dns-record) or using `alicloud.dns.getResolutionLines` in data source to get the value.
      * 
      */
     @Import(name="line")
     private @Nullable Output<String> line;
 
     /**
-     * @return The resolution line of domain record. When the `type` is `FORWORD_URL`, this parameter must be `default`. Default value is `default`. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/alibaba-cloud-dns/latest/adding-a-dns-record) or using alicloud.dns.getResolutionLines in data source to get the value.
+     * @return The resolution line of domain record. When the `type` is `FORWORD_URL`, this parameter must be `default`. Default value is `default`. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/alibaba-cloud-dns/latest/adding-a-dns-record) or using `alicloud.dns.getResolutionLines` in data source to get the value.
      * 
      */
     public Optional<Output<String>> line() {
@@ -92,14 +92,14 @@ public final class AlidnsRecordState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Host record for the domain record. This hostRecord can have at most 253 characters, and each part split with `.` can have at most 63 characters, and must contain only alphanumeric characters or hyphens, such as `-`, `.`, `*`, `{@literal @}`, and must not begin or end with `-`.
+     * Host record for the domain record. This `hostRecord` can have at most 253 characters, and each part split with `.` can have at most 63 characters, and must contain only alphanumeric characters or hyphens, such as `-`, `.`, `*`, `{@literal @}`, and must not begin or end with `-`.
      * 
      */
     @Import(name="rr")
     private @Nullable Output<String> rr;
 
     /**
-     * @return Host record for the domain record. This hostRecord can have at most 253 characters, and each part split with `.` can have at most 63 characters, and must contain only alphanumeric characters or hyphens, such as `-`, `.`, `*`, `{@literal @}`, and must not begin or end with `-`.
+     * @return Host record for the domain record. This `hostRecord` can have at most 253 characters, and each part split with `.` can have at most 63 characters, and must contain only alphanumeric characters or hyphens, such as `-`, `.`, `*`, `{@literal @}`, and must not begin or end with `-`.
      * 
      */
     public Optional<Output<String>> rr() {
@@ -107,14 +107,14 @@ public final class AlidnsRecordState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the domain record. Valid values: `ENABLE`,`DISABLE`.
+     * The status of the domain record. Valid values: `ENABLE`,`DISABLE`. Default Value: `ENABLE`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the domain record. Valid values: `ENABLE`,`DISABLE`.
+     * @return The status of the domain record. Valid values: `ENABLE`,`DISABLE`. Default Value: `ENABLE`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -258,7 +258,7 @@ public final class AlidnsRecordState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param line The resolution line of domain record. When the `type` is `FORWORD_URL`, this parameter must be `default`. Default value is `default`. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/alibaba-cloud-dns/latest/adding-a-dns-record) or using alicloud.dns.getResolutionLines in data source to get the value.
+         * @param line The resolution line of domain record. When the `type` is `FORWORD_URL`, this parameter must be `default`. Default value is `default`. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/alibaba-cloud-dns/latest/adding-a-dns-record) or using `alicloud.dns.getResolutionLines` in data source to get the value.
          * 
          * @return builder
          * 
@@ -269,7 +269,7 @@ public final class AlidnsRecordState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param line The resolution line of domain record. When the `type` is `FORWORD_URL`, this parameter must be `default`. Default value is `default`. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/alibaba-cloud-dns/latest/adding-a-dns-record) or using alicloud.dns.getResolutionLines in data source to get the value.
+         * @param line The resolution line of domain record. When the `type` is `FORWORD_URL`, this parameter must be `default`. Default value is `default`. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/alibaba-cloud-dns/latest/adding-a-dns-record) or using `alicloud.dns.getResolutionLines` in data source to get the value.
          * 
          * @return builder
          * 
@@ -321,7 +321,7 @@ public final class AlidnsRecordState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param rr Host record for the domain record. This hostRecord can have at most 253 characters, and each part split with `.` can have at most 63 characters, and must contain only alphanumeric characters or hyphens, such as `-`, `.`, `*`, `{@literal @}`, and must not begin or end with `-`.
+         * @param rr Host record for the domain record. This `hostRecord` can have at most 253 characters, and each part split with `.` can have at most 63 characters, and must contain only alphanumeric characters or hyphens, such as `-`, `.`, `*`, `{@literal @}`, and must not begin or end with `-`.
          * 
          * @return builder
          * 
@@ -332,7 +332,7 @@ public final class AlidnsRecordState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param rr Host record for the domain record. This hostRecord can have at most 253 characters, and each part split with `.` can have at most 63 characters, and must contain only alphanumeric characters or hyphens, such as `-`, `.`, `*`, `{@literal @}`, and must not begin or end with `-`.
+         * @param rr Host record for the domain record. This `hostRecord` can have at most 253 characters, and each part split with `.` can have at most 63 characters, and must contain only alphanumeric characters or hyphens, such as `-`, `.`, `*`, `{@literal @}`, and must not begin or end with `-`.
          * 
          * @return builder
          * 
@@ -342,7 +342,7 @@ public final class AlidnsRecordState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the domain record. Valid values: `ENABLE`,`DISABLE`.
+         * @param status The status of the domain record. Valid values: `ENABLE`,`DISABLE`. Default Value: `ENABLE`.
          * 
          * @return builder
          * 
@@ -353,7 +353,7 @@ public final class AlidnsRecordState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the domain record. Valid values: `ENABLE`,`DISABLE`.
+         * @param status The status of the domain record. Valid values: `ENABLE`,`DISABLE`. Default Value: `ENABLE`.
          * 
          * @return builder
          * 

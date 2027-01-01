@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// > **NOTE:** This resource has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS](https://help.aliyun.com/en/dbfs/).
+// > **DEPRECATED:** This resource has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS API documentation](https://next.api.alibabacloud.com/product/DBFS).
 //
 // Using this data source can create Dbfs service-linked roles(SLR). Dbfs may need to access another Alibaba Cloud service to implement a specific feature. In this case, Dbfs must assume a specific service-linked role, which is a Resource Access Management (RAM) role, to obtain permissions to access another Alibaba Cloud service.
 //
@@ -60,7 +60,7 @@ type ServiceLinkedRole struct {
 
 	// The product name for SLR. Dbfs can automatically create the following service-linked roles: `AliyunServiceRoleForDbfs`.
 	ProductName pulumi.StringOutput `pulumi:"productName"`
-	// The status of the service Associated role. Valid Values: `true`: Created. `false`: not created.
+	// (Bool) The status of the service Associated role. Valid Values: `true`: Created. `false`: not created.
 	Status pulumi.BoolOutput `pulumi:"status"`
 }
 
@@ -99,14 +99,14 @@ func GetServiceLinkedRole(ctx *pulumi.Context,
 type serviceLinkedRoleState struct {
 	// The product name for SLR. Dbfs can automatically create the following service-linked roles: `AliyunServiceRoleForDbfs`.
 	ProductName *string `pulumi:"productName"`
-	// The status of the service Associated role. Valid Values: `true`: Created. `false`: not created.
+	// (Bool) The status of the service Associated role. Valid Values: `true`: Created. `false`: not created.
 	Status *bool `pulumi:"status"`
 }
 
 type ServiceLinkedRoleState struct {
 	// The product name for SLR. Dbfs can automatically create the following service-linked roles: `AliyunServiceRoleForDbfs`.
 	ProductName pulumi.StringPtrInput
-	// The status of the service Associated role. Valid Values: `true`: Created. `false`: not created.
+	// (Bool) The status of the service Associated role. Valid Values: `true`: Created. `false`: not created.
 	Status pulumi.BoolPtrInput
 }
 
@@ -223,7 +223,7 @@ func (o ServiceLinkedRoleOutput) ProductName() pulumi.StringOutput {
 	return o.ApplyT(func(v *ServiceLinkedRole) pulumi.StringOutput { return v.ProductName }).(pulumi.StringOutput)
 }
 
-// The status of the service Associated role. Valid Values: `true`: Created. `false`: not created.
+// (Bool) The status of the service Associated role. Valid Values: `true`: Created. `false`: not created.
 func (o ServiceLinkedRoleOutput) Status() pulumi.BoolOutput {
 	return o.ApplyT(func(v *ServiceLinkedRole) pulumi.BoolOutput { return v.Status }).(pulumi.BoolOutput)
 }

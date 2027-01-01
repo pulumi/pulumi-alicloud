@@ -82,7 +82,7 @@ namespace Pulumi.AliCloud.clickHouseEnterpriseDbCluster
     public partial class BackupPolicy : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Backup retention time.
+        /// Backup retention period in `Days` (`BackupRetentionPeriod`).
         /// </summary>
         [Output("backupRetentionPeriod")]
         public Output<int> BackupRetentionPeriod { get; private set; } = null!;
@@ -94,7 +94,14 @@ namespace Pulumi.AliCloud.clickHouseEnterpriseDbCluster
         public Output<string> DbInstanceId { get; private set; } = null!;
 
         /// <summary>
-        /// Backup period.
+        /// The backup period. Specify one or more backup days of the week, separated by commas (`,`). Supported values:
+        /// - `Monday`: Monday.
+        /// - `Tuesday`: Tuesday.
+        /// - `Wednesday`: Wednesday.
+        /// - `Thursday`: Thursday.
+        /// - `Friday`: Friday.
+        /// - `Saturday`: Saturday.
+        /// - `Sunday`: Sunday.
         /// </summary>
         [Output("preferredBackupPeriod")]
         public Output<string> PreferredBackupPeriod { get; private set; } = null!;
@@ -152,7 +159,7 @@ namespace Pulumi.AliCloud.clickHouseEnterpriseDbCluster
     public sealed class BackupPolicyArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Backup retention time.
+        /// Backup retention period in `Days` (`BackupRetentionPeriod`).
         /// </summary>
         [Input("backupRetentionPeriod", required: true)]
         public Input<int> BackupRetentionPeriod { get; set; } = null!;
@@ -164,7 +171,14 @@ namespace Pulumi.AliCloud.clickHouseEnterpriseDbCluster
         public Input<string> DbInstanceId { get; set; } = null!;
 
         /// <summary>
-        /// Backup period.
+        /// The backup period. Specify one or more backup days of the week, separated by commas (`,`). Supported values:
+        /// - `Monday`: Monday.
+        /// - `Tuesday`: Tuesday.
+        /// - `Wednesday`: Wednesday.
+        /// - `Thursday`: Thursday.
+        /// - `Friday`: Friday.
+        /// - `Saturday`: Saturday.
+        /// - `Sunday`: Sunday.
         /// </summary>
         [Input("preferredBackupPeriod", required: true)]
         public Input<string> PreferredBackupPeriod { get; set; } = null!;
@@ -184,7 +198,7 @@ namespace Pulumi.AliCloud.clickHouseEnterpriseDbCluster
     public sealed class BackupPolicyState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Backup retention time.
+        /// Backup retention period in `Days` (`BackupRetentionPeriod`).
         /// </summary>
         [Input("backupRetentionPeriod")]
         public Input<int>? BackupRetentionPeriod { get; set; }
@@ -196,7 +210,14 @@ namespace Pulumi.AliCloud.clickHouseEnterpriseDbCluster
         public Input<string>? DbInstanceId { get; set; }
 
         /// <summary>
-        /// Backup period.
+        /// The backup period. Specify one or more backup days of the week, separated by commas (`,`). Supported values:
+        /// - `Monday`: Monday.
+        /// - `Tuesday`: Tuesday.
+        /// - `Wednesday`: Wednesday.
+        /// - `Thursday`: Thursday.
+        /// - `Friday`: Friday.
+        /// - `Saturday`: Saturday.
+        /// - `Sunday`: Sunday.
         /// </summary>
         [Input("preferredBackupPeriod")]
         public Input<string>? PreferredBackupPeriod { get; set; }

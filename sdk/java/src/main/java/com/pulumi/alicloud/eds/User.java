@@ -10,6 +10,8 @@ import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Export;
 import com.pulumi.core.annotations.ResourceType;
 import com.pulumi.core.internal.Codegen;
+import java.lang.Boolean;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
 import java.util.Optional;
@@ -21,6 +23,8 @@ import javax.annotation.Nullable;
  * For information about Elastic Desktop Service (ECD) User and how to use it, see [What is User](https://www.alibabacloud.com/help/en/wuying-workspace/developer-reference/api-eds-user-2021-03-08-createusers-desktop).
  * 
  * &gt; **NOTE:** Available since v1.142.0.
+ * 
+ * &gt; **NOTE:** The arguments `password`, `autoLockTime`, `businessChannel`, `isLocalAdmin`, `logoutSession` and `userPassword` are write-only: the API never returns them, so the provider cannot detect changes made outside Terraform even when they are configured. In addition, `password`, `userPassword` and `isLocalAdmin` are ForceNew: configuring them for an imported existing user plans a destroy and recreate of that user.
  * 
  * ## Example Usage
  * 
@@ -52,7 +56,6 @@ import javax.annotation.Nullable;
  *             .endUserId("terraform_example123")
  *             .email("tf.example}{@literal @}{@code abc.com")
  *             .phone("18888888888")
- *             .password("Example_123")
  *             .build());
  * 
  *     }}{@code
@@ -73,6 +76,34 @@ import javax.annotation.Nullable;
  */
 @ResourceType(type="alicloud:eds/user:User")
 public class User extends com.pulumi.resources.CustomResource {
+    /**
+     * The time when the account is automatically locked. When creating the account, use the `yyyy-MM-dd HH:mm:ss` format. The unlock operation only accepts a date, so a configured date-time value is normalized to its date part (`yyyy-MM-dd`) when the account is unlocked. Because the API only accepts this value through the unlock operation, changing this argument when the remote account is `Locked` requires an explicit `status = &#34;Unlocked&#34;` configuration; otherwise the update is rejected before any remote write. An explicitly configured `status = &#34;Locked&#34;` is enforced after the unlock operation. Removing this argument from the configuration is not supported.
+     * 
+     */
+    @Export(name="autoLockTime", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> autoLockTime;
+
+    /**
+     * @return The time when the account is automatically locked. When creating the account, use the `yyyy-MM-dd HH:mm:ss` format. The unlock operation only accepts a date, so a configured date-time value is normalized to its date part (`yyyy-MM-dd`) when the account is unlocked. Because the API only accepts this value through the unlock operation, changing this argument when the remote account is `Locked` requires an explicit `status = &#34;Unlocked&#34;` configuration; otherwise the update is rejected before any remote write. An explicitly configured `status = &#34;Locked&#34;` is enforced after the unlock operation. Removing this argument from the configuration is not supported.
+     * 
+     */
+    public Output<Optional<String>> autoLockTime() {
+        return Codegen.optional(this.autoLockTime);
+    }
+    /**
+     * The business channel sent with `CreateUsers`, `DescribeUsers`, `LockUsers`, `UnlockUsers`, `RemoveUsers` and group membership operations. When omitted, the provider omits `BusinessChannel` and the API default `ENTERPRISE` applies. The API does not return this value. Changing or removing this argument issues the operation matching the current remote status; removal restores the server-side default for subsequent operations.
+     * 
+     */
+    @Export(name="businessChannel", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> businessChannel;
+
+    /**
+     * @return The business channel sent with `CreateUsers`, `DescribeUsers`, `LockUsers`, `UnlockUsers`, `RemoveUsers` and group membership operations. When omitted, the provider omits `BusinessChannel` and the API default `ENTERPRISE` applies. The API does not return this value. Changing or removing this argument issues the operation matching the current remote status; removal restores the server-side default for subsequent operations.
+     * 
+     */
+    public Output<Optional<String>> businessChannel() {
+        return Codegen.optional(this.businessChannel);
+    }
     /**
      * The email of the user email.
      * 
@@ -102,6 +133,76 @@ public class User extends com.pulumi.resources.CustomResource {
         return this.endUserId;
     }
     /**
+     * The IDs of the user groups to which the account belongs. At most `100` IDs can be configured. When configured, `groupIdList` is the authoritative set of memberships: the provider adds missing groups and removes any group that is not listed, including groups added outside Terraform or present on an imported user. Setting `groupIdList = []` removes the account from all groups. Removing the argument from the configuration leaves the current membership unchanged.
+     * 
+     */
+    @Export(name="groupIdLists", refs={List.class,String.class}, tree="[0,1]")
+    private Output<List<String>> groupIdLists;
+
+    /**
+     * @return The IDs of the user groups to which the account belongs. At most `100` IDs can be configured. When configured, `groupIdList` is the authoritative set of memberships: the provider adds missing groups and removes any group that is not listed, including groups added outside Terraform or present on an imported user. Setting `groupIdList = []` removes the account from all groups. Removing the argument from the configuration leaves the current membership unchanged.
+     * 
+     */
+    public Output<List<String>> groupIdLists() {
+        return this.groupIdLists;
+    }
+    /**
+     * Whether the account is a local administrator. Changing this argument recreates the user.
+     * 
+     */
+    @Export(name="isLocalAdmin", refs={Boolean.class}, tree="[0]")
+    private Output</* @Nullable */ Boolean> isLocalAdmin;
+
+    /**
+     * @return Whether the account is a local administrator. Changing this argument recreates the user.
+     * 
+     */
+    public Output<Optional<Boolean>> isLocalAdmin() {
+        return Codegen.optional(this.isLocalAdmin);
+    }
+    /**
+     * Whether to log out the current session when locking the account. If this argument is omitted, the provider omits `LogoutSession` from `LockUsers` and preserves the server-side default. An explicitly configured `false` or `true` value is sent with an accepted lock request. Configuring or changing this argument requires an explicit `status = &#34;Locked&#34;` configuration in the same apply; otherwise the operation is rejected before any remote write.
+     * 
+     */
+    @Export(name="logoutSession", refs={Boolean.class}, tree="[0]")
+    private Output</* @Nullable */ Boolean> logoutSession;
+
+    /**
+     * @return Whether to log out the current session when locking the account. If this argument is omitted, the provider omits `LogoutSession` from `LockUsers` and preserves the server-side default. An explicitly configured `false` or `true` value is sent with an accepted lock request. Configuring or changing this argument requires an explicit `status = &#34;Locked&#34;` configuration in the same apply; otherwise the operation is rejected before any remote write.
+     * 
+     */
+    public Output<Optional<Boolean>> logoutSession() {
+        return Codegen.optional(this.logoutSession);
+    }
+    /**
+     * The ID of the organization to which the account belongs. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+     * 
+     */
+    @Export(name="orgId", refs={String.class}, tree="[0]")
+    private Output<String> orgId;
+
+    /**
+     * @return The ID of the organization to which the account belongs. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+     * 
+     */
+    public Output<String> orgId() {
+        return this.orgId;
+    }
+    /**
+     * The activation type of the account. Valid values: `CreateFromManager`, `Normal`. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+     * 
+     */
+    @Export(name="ownerType", refs={String.class}, tree="[0]")
+    private Output<String> ownerType;
+
+    /**
+     * @return The activation type of the account. Valid values: `CreateFromManager`, `Normal`. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+     * 
+     */
+    public Output<String> ownerType() {
+        return this.ownerType;
+    }
+    /**
      * The password of the user password.
      * 
      */
@@ -114,6 +215,20 @@ public class User extends com.pulumi.resources.CustomResource {
      */
     public Output<Optional<String>> password() {
         return Codegen.optional(this.password);
+    }
+    /**
+     * The password expiration period in days. Valid values: `30` to `365`. This feature is in invitational preview. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+     * 
+     */
+    @Export(name="passwordExpireDays", refs={Integer.class}, tree="[0]")
+    private Output<Integer> passwordExpireDays;
+
+    /**
+     * @return The password expiration period in days. Valid values: `30` to `365`. This feature is in invitational preview. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+     * 
+     */
+    public Output<Integer> passwordExpireDays() {
+        return this.passwordExpireDays;
     }
     /**
      * The phone of the mobile phone number.
@@ -130,6 +245,34 @@ public class User extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.phone);
     }
     /**
+     * The display name of the user. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+     * 
+     */
+    @Export(name="realNickName", refs={String.class}, tree="[0]")
+    private Output<String> realNickName;
+
+    /**
+     * @return The display name of the user. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+     * 
+     */
+    public Output<String> realNickName() {
+        return this.realNickName;
+    }
+    /**
+     * The remark of the account. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+     * 
+     */
+    @Export(name="remark", refs={String.class}, tree="[0]")
+    private Output<String> remark;
+
+    /**
+     * @return The remark of the account. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+     * 
+     */
+    public Output<String> remark() {
+        return this.remark;
+    }
+    /**
      * The status of the resource. Valid values: `Unlocked`, `Locked`.
      * 
      */
@@ -142,6 +285,20 @@ public class User extends com.pulumi.resources.CustomResource {
      */
     public Output<String> status() {
         return this.status;
+    }
+    /**
+     * The password set for the user in the `Users` list when creating the account. It is different from `password`. The password must contain at least 10 characters and at least three of the following four character classes: uppercase letters, lowercase letters, digits, and non-space special characters. Changing this argument recreates the user.
+     * 
+     */
+    @Export(name="userPassword", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> userPassword;
+
+    /**
+     * @return The password set for the user in the `Users` list when creating the account. It is different from `password`. The password must contain at least 10 characters and at least three of the following four character classes: uppercase letters, lowercase letters, digits, and non-space special characters. Changing this argument recreates the user.
+     * 
+     */
+    public Output<Optional<String>> userPassword() {
+        return Codegen.optional(this.userPassword);
     }
 
     /**
@@ -184,7 +341,8 @@ public class User extends com.pulumi.resources.CustomResource {
         var defaultOptions = com.pulumi.resources.CustomResourceOptions.builder()
             .version(Utilities.getVersion())
             .additionalSecretOutputs(List.of(
-                "password"
+                "password",
+                "userPassword"
             ))
             .build();
         return com.pulumi.resources.CustomResourceOptions.merge(defaultOptions, options, id);

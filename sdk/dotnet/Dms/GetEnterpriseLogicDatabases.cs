@@ -36,7 +36,7 @@ namespace Pulumi.AliCloud.Dms
         /// 
         ///     var @default = AliCloud.Dms.GetEnterpriseLogicDatabases.Invoke(new()
         ///     {
-        ///         InstanceId = dmsEnterpriseInstancesDs.Apply(getEnterpriseInstancesResult =&gt; getEnterpriseInstancesResult.Instances[0]?.InstanceId),
+        ///         OutputFile = "logic_databases.json",
         ///     });
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
@@ -74,7 +74,7 @@ namespace Pulumi.AliCloud.Dms
         /// 
         ///     var @default = AliCloud.Dms.GetEnterpriseLogicDatabases.Invoke(new()
         ///     {
-        ///         InstanceId = dmsEnterpriseInstancesDs.Apply(getEnterpriseInstancesResult =&gt; getEnterpriseInstancesResult.Instances[0]?.InstanceId),
+        ///         OutputFile = "logic_databases.json",
         ///     });
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
@@ -112,7 +112,7 @@ namespace Pulumi.AliCloud.Dms
         /// 
         ///     var @default = AliCloud.Dms.GetEnterpriseLogicDatabases.Invoke(new()
         ///     {
-        ///         InstanceId = dmsEnterpriseInstancesDs.Apply(getEnterpriseInstancesResult =&gt; getEnterpriseInstancesResult.Instances[0]?.InstanceId),
+        ///         OutputFile = "logic_databases.json",
         ///     });
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
@@ -184,7 +184,7 @@ namespace Pulumi.AliCloud.Dms
     public sealed class GetEnterpriseLogicDatabasesResult
     {
         /// <summary>
-        /// A list of Logic Database Entries. Each element contains the following attributes:
+        /// A list of Logic Database Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEnterpriseLogicDatabasesDatabaseResult> Databases;
         /// <summary>
@@ -192,7 +192,7 @@ namespace Pulumi.AliCloud.Dms
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Logic Database IDs.
+        /// (List) A list of Logic Database IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? OutputFile;

@@ -167,6 +167,14 @@ import (
 // ```
 //
 // 📚 Need more examples? VIEW MORE EXAMPLES
+//
+// ## Import
+//
+// Edas Application Scale can be imported using the id, e.g.
+//
+// ```sh
+// $ pulumi import alicloud:edas/applicationScale:ApplicationScale example <id>
+// ```
 type ApplicationScale struct {
 	pulumi.CustomResourceState
 
@@ -174,7 +182,7 @@ type ApplicationScale struct {
 	AppId pulumi.StringOutput `pulumi:"appId"`
 	// The ID of the instance group to which you want to add ECS instances to scale out the application.
 	DeployGroup pulumi.StringOutput `pulumi:"deployGroup"`
-	// The ecc information of the resource supplied above. The value is formulated as `<ecc1,ecc2>`.
+	// (String) The ecc information of the resource supplied above. The value is formulated as `<ecc1,ecc2>`.
 	EccInfo pulumi.StringOutput `pulumi:"eccInfo"`
 	// The IDs of the Elastic Compute Unit (ECU) where you want to deploy the application. Type: List.
 	EcuInfos pulumi.StringArrayOutput `pulumi:"ecuInfos"`
@@ -225,7 +233,7 @@ type applicationScaleState struct {
 	AppId *string `pulumi:"appId"`
 	// The ID of the instance group to which you want to add ECS instances to scale out the application.
 	DeployGroup *string `pulumi:"deployGroup"`
-	// The ecc information of the resource supplied above. The value is formulated as `<ecc1,ecc2>`.
+	// (String) The ecc information of the resource supplied above. The value is formulated as `<ecc1,ecc2>`.
 	EccInfo *string `pulumi:"eccInfo"`
 	// The IDs of the Elastic Compute Unit (ECU) where you want to deploy the application. Type: List.
 	EcuInfos []string `pulumi:"ecuInfos"`
@@ -238,7 +246,7 @@ type ApplicationScaleState struct {
 	AppId pulumi.StringPtrInput
 	// The ID of the instance group to which you want to add ECS instances to scale out the application.
 	DeployGroup pulumi.StringPtrInput
-	// The ecc information of the resource supplied above. The value is formulated as `<ecc1,ecc2>`.
+	// (String) The ecc information of the resource supplied above. The value is formulated as `<ecc1,ecc2>`.
 	EccInfo pulumi.StringPtrInput
 	// The IDs of the Elastic Compute Unit (ECU) where you want to deploy the application. Type: List.
 	EcuInfos pulumi.StringArrayInput
@@ -376,7 +384,7 @@ func (o ApplicationScaleOutput) DeployGroup() pulumi.StringOutput {
 	return o.ApplyT(func(v *ApplicationScale) pulumi.StringOutput { return v.DeployGroup }).(pulumi.StringOutput)
 }
 
-// The ecc information of the resource supplied above. The value is formulated as `<ecc1,ecc2>`.
+// (String) The ecc information of the resource supplied above. The value is formulated as `<ecc1,ecc2>`.
 func (o ApplicationScaleOutput) EccInfo() pulumi.StringOutput {
 	return o.ApplyT(func(v *ApplicationScale) pulumi.StringOutput { return v.EccInfo }).(pulumi.StringOutput)
 }

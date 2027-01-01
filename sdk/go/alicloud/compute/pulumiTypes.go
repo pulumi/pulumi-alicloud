@@ -364,7 +364,7 @@ func (o NestServiceInstanceOperationMetadataPtrOutput) Resources() pulumi.String
 }
 
 type GetNestServiceInstancesFilter struct {
-	// The name of the service.
+	// The name of the filter. Valid Values: `Name`, `ServiceInstanceName`, `ServiceInstanceId`, `ServiceId`, `Version`, `Status`, `DeployType`, `ServiceType`, `OperationStartTimeBefore`, `OperationStartTimeAfter`, `OperationEndTimeBefore`, `OperationEndTimeAfter`, `OperatedServiceInstanceId`, `OperationServiceInstanceId`, `EnableInstanceOps`.
 	Name *string `pulumi:"name"`
 	// Set of values that are accepted for the given field.
 	Values []string `pulumi:"values"`
@@ -382,7 +382,7 @@ type GetNestServiceInstancesFilterInput interface {
 }
 
 type GetNestServiceInstancesFilterArgs struct {
-	// The name of the service.
+	// The name of the filter. Valid Values: `Name`, `ServiceInstanceName`, `ServiceInstanceId`, `ServiceId`, `Version`, `Status`, `DeployType`, `ServiceType`, `OperationStartTimeBefore`, `OperationStartTimeAfter`, `OperationEndTimeBefore`, `OperationEndTimeAfter`, `OperatedServiceInstanceId`, `OperationServiceInstanceId`, `EnableInstanceOps`.
 	Name pulumi.StringPtrInput `pulumi:"name"`
 	// Set of values that are accepted for the given field.
 	Values pulumi.StringArrayInput `pulumi:"values"`
@@ -439,7 +439,7 @@ func (o GetNestServiceInstancesFilterOutput) ToGetNestServiceInstancesFilterOutp
 	return o
 }
 
-// The name of the service.
+// The name of the filter. Valid Values: `Name`, `ServiceInstanceName`, `ServiceInstanceId`, `ServiceId`, `Version`, `Status`, `DeployType`, `ServiceType`, `OperationStartTimeBefore`, `OperationStartTimeAfter`, `OperationEndTimeBefore`, `OperationEndTimeAfter`, `OperatedServiceInstanceId`, `OperationServiceInstanceId`, `EnableInstanceOps`.
 func (o GetNestServiceInstancesFilterOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNestServiceInstancesFilter) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
@@ -470,33 +470,33 @@ func (o GetNestServiceInstancesFilterArrayOutput) Index(i pulumi.IntInput) GetNe
 }
 
 type GetNestServiceInstancesServiceInstance struct {
-	// Whether the service instance has the O&M function.
+	// (Bool) Whether the service instance has the O&M function.
 	EnableInstanceOps bool `pulumi:"enableInstanceOps"`
-	// The ID of the Service Instance.
+	// (String) The ID of the Service Instance.
 	Id string `pulumi:"id"`
-	// The ID of the imported service instance.
+	// (String) The ID of the imported service instance.
 	OperatedServiceInstanceId string `pulumi:"operatedServiceInstanceId"`
-	// The end time of O&M.
+	// (String) The end time of O&M.
 	OperationEndTime string `pulumi:"operationEndTime"`
-	// The start time of O&M.
+	// (String) The start time of O&M.
 	OperationStartTime string `pulumi:"operationStartTime"`
-	// The parameters entered by the deployment service instance.
+	// (String) The parameters entered by the deployment service instance.
 	Parameters string `pulumi:"parameters"`
-	// The list of imported resources.
+	// (String) The list of imported resources.
 	Resources string `pulumi:"resources"`
-	// The ID of the Service Instance.
+	// (String) The ID of the Service Instance.
 	ServiceInstanceId string `pulumi:"serviceInstanceId"`
-	// The name of the Service Instance.
+	// (String) The name of the Service Instance.
 	ServiceInstanceName string `pulumi:"serviceInstanceName"`
 	// Service details.
 	Services []GetNestServiceInstancesServiceInstanceService `pulumi:"services"`
-	// The source of the Service Instance.
+	// (String) The source of the Service Instance.
 	Source string `pulumi:"source"`
 	// The status of the Service Instance. Valid Values: `Created`, `Deploying`, `DeployedFailed`, `Deployed`, `Upgrading`, `Deleting`, `Deleted`, `DeletedFailed`.
 	Status string `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
-	// The name of the template.
+	// (String) The name of the template.
 	TemplateName string `pulumi:"templateName"`
 }
 
@@ -512,33 +512,33 @@ type GetNestServiceInstancesServiceInstanceInput interface {
 }
 
 type GetNestServiceInstancesServiceInstanceArgs struct {
-	// Whether the service instance has the O&M function.
+	// (Bool) Whether the service instance has the O&M function.
 	EnableInstanceOps pulumi.BoolInput `pulumi:"enableInstanceOps"`
-	// The ID of the Service Instance.
+	// (String) The ID of the Service Instance.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of the imported service instance.
+	// (String) The ID of the imported service instance.
 	OperatedServiceInstanceId pulumi.StringInput `pulumi:"operatedServiceInstanceId"`
-	// The end time of O&M.
+	// (String) The end time of O&M.
 	OperationEndTime pulumi.StringInput `pulumi:"operationEndTime"`
-	// The start time of O&M.
+	// (String) The start time of O&M.
 	OperationStartTime pulumi.StringInput `pulumi:"operationStartTime"`
-	// The parameters entered by the deployment service instance.
+	// (String) The parameters entered by the deployment service instance.
 	Parameters pulumi.StringInput `pulumi:"parameters"`
-	// The list of imported resources.
+	// (String) The list of imported resources.
 	Resources pulumi.StringInput `pulumi:"resources"`
-	// The ID of the Service Instance.
+	// (String) The ID of the Service Instance.
 	ServiceInstanceId pulumi.StringInput `pulumi:"serviceInstanceId"`
-	// The name of the Service Instance.
+	// (String) The name of the Service Instance.
 	ServiceInstanceName pulumi.StringInput `pulumi:"serviceInstanceName"`
 	// Service details.
 	Services GetNestServiceInstancesServiceInstanceServiceArrayInput `pulumi:"services"`
-	// The source of the Service Instance.
+	// (String) The source of the Service Instance.
 	Source pulumi.StringInput `pulumi:"source"`
 	// The status of the Service Instance. Valid Values: `Created`, `Deploying`, `DeployedFailed`, `Deployed`, `Upgrading`, `Deleting`, `Deleted`, `DeletedFailed`.
 	Status pulumi.StringInput `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
-	// The name of the template.
+	// (String) The name of the template.
 	TemplateName pulumi.StringInput `pulumi:"templateName"`
 }
 
@@ -593,47 +593,47 @@ func (o GetNestServiceInstancesServiceInstanceOutput) ToGetNestServiceInstancesS
 	return o
 }
 
-// Whether the service instance has the O&M function.
+// (Bool) Whether the service instance has the O&M function.
 func (o GetNestServiceInstancesServiceInstanceOutput) EnableInstanceOps() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetNestServiceInstancesServiceInstance) bool { return v.EnableInstanceOps }).(pulumi.BoolOutput)
 }
 
-// The ID of the Service Instance.
+// (String) The ID of the Service Instance.
 func (o GetNestServiceInstancesServiceInstanceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNestServiceInstancesServiceInstance) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the imported service instance.
+// (String) The ID of the imported service instance.
 func (o GetNestServiceInstancesServiceInstanceOutput) OperatedServiceInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNestServiceInstancesServiceInstance) string { return v.OperatedServiceInstanceId }).(pulumi.StringOutput)
 }
 
-// The end time of O&M.
+// (String) The end time of O&M.
 func (o GetNestServiceInstancesServiceInstanceOutput) OperationEndTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNestServiceInstancesServiceInstance) string { return v.OperationEndTime }).(pulumi.StringOutput)
 }
 
-// The start time of O&M.
+// (String) The start time of O&M.
 func (o GetNestServiceInstancesServiceInstanceOutput) OperationStartTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNestServiceInstancesServiceInstance) string { return v.OperationStartTime }).(pulumi.StringOutput)
 }
 
-// The parameters entered by the deployment service instance.
+// (String) The parameters entered by the deployment service instance.
 func (o GetNestServiceInstancesServiceInstanceOutput) Parameters() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNestServiceInstancesServiceInstance) string { return v.Parameters }).(pulumi.StringOutput)
 }
 
-// The list of imported resources.
+// (String) The list of imported resources.
 func (o GetNestServiceInstancesServiceInstanceOutput) Resources() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNestServiceInstancesServiceInstance) string { return v.Resources }).(pulumi.StringOutput)
 }
 
-// The ID of the Service Instance.
+// (String) The ID of the Service Instance.
 func (o GetNestServiceInstancesServiceInstanceOutput) ServiceInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNestServiceInstancesServiceInstance) string { return v.ServiceInstanceId }).(pulumi.StringOutput)
 }
 
-// The name of the Service Instance.
+// (String) The name of the Service Instance.
 func (o GetNestServiceInstancesServiceInstanceOutput) ServiceInstanceName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNestServiceInstancesServiceInstance) string { return v.ServiceInstanceName }).(pulumi.StringOutput)
 }
@@ -645,7 +645,7 @@ func (o GetNestServiceInstancesServiceInstanceOutput) Services() GetNestServiceI
 	}).(GetNestServiceInstancesServiceInstanceServiceArrayOutput)
 }
 
-// The source of the Service Instance.
+// (String) The source of the Service Instance.
 func (o GetNestServiceInstancesServiceInstanceOutput) Source() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNestServiceInstancesServiceInstance) string { return v.Source }).(pulumi.StringOutput)
 }
@@ -660,7 +660,7 @@ func (o GetNestServiceInstancesServiceInstanceOutput) Tags() pulumi.StringMapOut
 	return o.ApplyT(func(v GetNestServiceInstancesServiceInstance) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The name of the template.
+// (String) The name of the template.
 func (o GetNestServiceInstancesServiceInstanceOutput) TemplateName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNestServiceInstancesServiceInstance) string { return v.TemplateName }).(pulumi.StringOutput)
 }
@@ -686,25 +686,25 @@ func (o GetNestServiceInstancesServiceInstanceArrayOutput) Index(i pulumi.IntInp
 }
 
 type GetNestServiceInstancesServiceInstanceService struct {
-	// The type of the deployment.
+	// (String) The type of the deployment.
 	DeployType string `pulumi:"deployType"`
-	// The time of publish.
+	// (String) The time of publish.
 	PublishTime string `pulumi:"publishTime"`
-	// The id of the service.
+	// (String) The id of the service.
 	ServiceId string `pulumi:"serviceId"`
 	// Service information.
 	ServiceInfos []GetNestServiceInstancesServiceInstanceServiceServiceInfo `pulumi:"serviceInfos"`
-	// The type of the service.
+	// (String) The type of the service.
 	ServiceType string `pulumi:"serviceType"`
 	// The status of the Service Instance. Valid Values: `Created`, `Deploying`, `DeployedFailed`, `Deployed`, `Upgrading`, `Deleting`, `Deleted`, `DeletedFailed`.
 	Status string `pulumi:"status"`
-	// The name of the supplier.
+	// (String) The name of the supplier.
 	SupplierName string `pulumi:"supplierName"`
-	// The url of the supplier.
+	// (String) The url of the supplier.
 	SupplierUrl string `pulumi:"supplierUrl"`
-	// The version of the service.
+	// (String) The version of the service.
 	Version string `pulumi:"version"`
-	// The version name of the service.
+	// (String) The version name of the service.
 	VersionName string `pulumi:"versionName"`
 }
 
@@ -720,25 +720,25 @@ type GetNestServiceInstancesServiceInstanceServiceInput interface {
 }
 
 type GetNestServiceInstancesServiceInstanceServiceArgs struct {
-	// The type of the deployment.
+	// (String) The type of the deployment.
 	DeployType pulumi.StringInput `pulumi:"deployType"`
-	// The time of publish.
+	// (String) The time of publish.
 	PublishTime pulumi.StringInput `pulumi:"publishTime"`
-	// The id of the service.
+	// (String) The id of the service.
 	ServiceId pulumi.StringInput `pulumi:"serviceId"`
 	// Service information.
 	ServiceInfos GetNestServiceInstancesServiceInstanceServiceServiceInfoArrayInput `pulumi:"serviceInfos"`
-	// The type of the service.
+	// (String) The type of the service.
 	ServiceType pulumi.StringInput `pulumi:"serviceType"`
 	// The status of the Service Instance. Valid Values: `Created`, `Deploying`, `DeployedFailed`, `Deployed`, `Upgrading`, `Deleting`, `Deleted`, `DeletedFailed`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The name of the supplier.
+	// (String) The name of the supplier.
 	SupplierName pulumi.StringInput `pulumi:"supplierName"`
-	// The url of the supplier.
+	// (String) The url of the supplier.
 	SupplierUrl pulumi.StringInput `pulumi:"supplierUrl"`
-	// The version of the service.
+	// (String) The version of the service.
 	Version pulumi.StringInput `pulumi:"version"`
-	// The version name of the service.
+	// (String) The version name of the service.
 	VersionName pulumi.StringInput `pulumi:"versionName"`
 }
 
@@ -793,17 +793,17 @@ func (o GetNestServiceInstancesServiceInstanceServiceOutput) ToGetNestServiceIns
 	return o
 }
 
-// The type of the deployment.
+// (String) The type of the deployment.
 func (o GetNestServiceInstancesServiceInstanceServiceOutput) DeployType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNestServiceInstancesServiceInstanceService) string { return v.DeployType }).(pulumi.StringOutput)
 }
 
-// The time of publish.
+// (String) The time of publish.
 func (o GetNestServiceInstancesServiceInstanceServiceOutput) PublishTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNestServiceInstancesServiceInstanceService) string { return v.PublishTime }).(pulumi.StringOutput)
 }
 
-// The id of the service.
+// (String) The id of the service.
 func (o GetNestServiceInstancesServiceInstanceServiceOutput) ServiceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNestServiceInstancesServiceInstanceService) string { return v.ServiceId }).(pulumi.StringOutput)
 }
@@ -815,7 +815,7 @@ func (o GetNestServiceInstancesServiceInstanceServiceOutput) ServiceInfos() GetN
 	}).(GetNestServiceInstancesServiceInstanceServiceServiceInfoArrayOutput)
 }
 
-// The type of the service.
+// (String) The type of the service.
 func (o GetNestServiceInstancesServiceInstanceServiceOutput) ServiceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNestServiceInstancesServiceInstanceService) string { return v.ServiceType }).(pulumi.StringOutput)
 }
@@ -825,22 +825,22 @@ func (o GetNestServiceInstancesServiceInstanceServiceOutput) Status() pulumi.Str
 	return o.ApplyT(func(v GetNestServiceInstancesServiceInstanceService) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The name of the supplier.
+// (String) The name of the supplier.
 func (o GetNestServiceInstancesServiceInstanceServiceOutput) SupplierName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNestServiceInstancesServiceInstanceService) string { return v.SupplierName }).(pulumi.StringOutput)
 }
 
-// The url of the supplier.
+// (String) The url of the supplier.
 func (o GetNestServiceInstancesServiceInstanceServiceOutput) SupplierUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNestServiceInstancesServiceInstanceService) string { return v.SupplierUrl }).(pulumi.StringOutput)
 }
 
-// The version of the service.
+// (String) The version of the service.
 func (o GetNestServiceInstancesServiceInstanceServiceOutput) Version() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNestServiceInstancesServiceInstanceService) string { return v.Version }).(pulumi.StringOutput)
 }
 
-// The version name of the service.
+// (String) The version name of the service.
 func (o GetNestServiceInstancesServiceInstanceServiceOutput) VersionName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNestServiceInstancesServiceInstanceService) string { return v.VersionName }).(pulumi.StringOutput)
 }
@@ -866,13 +866,13 @@ func (o GetNestServiceInstancesServiceInstanceServiceArrayOutput) Index(i pulumi
 }
 
 type GetNestServiceInstancesServiceInstanceServiceServiceInfo struct {
-	// The image of the service.
+	// (String) The image of the service.
 	Image string `pulumi:"image"`
-	// The locale of the service.
+	// (String) The locale of the service.
 	Locale string `pulumi:"locale"`
-	// The name of the service.
+	// (String) The name of the service.
 	Name string `pulumi:"name"`
-	// The short description of the service.
+	// (String) The short description of the service.
 	ShortDescription string `pulumi:"shortDescription"`
 }
 
@@ -888,13 +888,13 @@ type GetNestServiceInstancesServiceInstanceServiceServiceInfoInput interface {
 }
 
 type GetNestServiceInstancesServiceInstanceServiceServiceInfoArgs struct {
-	// The image of the service.
+	// (String) The image of the service.
 	Image pulumi.StringInput `pulumi:"image"`
-	// The locale of the service.
+	// (String) The locale of the service.
 	Locale pulumi.StringInput `pulumi:"locale"`
-	// The name of the service.
+	// (String) The name of the service.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The short description of the service.
+	// (String) The short description of the service.
 	ShortDescription pulumi.StringInput `pulumi:"shortDescription"`
 }
 
@@ -949,22 +949,22 @@ func (o GetNestServiceInstancesServiceInstanceServiceServiceInfoOutput) ToGetNes
 	return o
 }
 
-// The image of the service.
+// (String) The image of the service.
 func (o GetNestServiceInstancesServiceInstanceServiceServiceInfoOutput) Image() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNestServiceInstancesServiceInstanceServiceServiceInfo) string { return v.Image }).(pulumi.StringOutput)
 }
 
-// The locale of the service.
+// (String) The locale of the service.
 func (o GetNestServiceInstancesServiceInstanceServiceServiceInfoOutput) Locale() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNestServiceInstancesServiceInstanceServiceServiceInfo) string { return v.Locale }).(pulumi.StringOutput)
 }
 
-// The name of the service.
+// (String) The name of the service.
 func (o GetNestServiceInstancesServiceInstanceServiceServiceInfoOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNestServiceInstancesServiceInstanceServiceServiceInfo) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The short description of the service.
+// (String) The short description of the service.
 func (o GetNestServiceInstancesServiceInstanceServiceServiceInfoOutput) ShortDescription() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNestServiceInstancesServiceInstanceServiceServiceInfo) string { return v.ShortDescription }).(pulumi.StringOutput)
 }

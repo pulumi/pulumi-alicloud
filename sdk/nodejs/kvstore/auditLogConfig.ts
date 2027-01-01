@@ -108,7 +108,7 @@ export class AuditLogConfig extends pulumi.CustomResource {
     }
 
     /**
-     * Instance Creation Time.
+     * (String) Instance Creation Time.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -130,7 +130,7 @@ export class AuditLogConfig extends pulumi.CustomResource {
      */
     declare public readonly retention: pulumi.Output<number | undefined>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -173,7 +173,7 @@ export class AuditLogConfig extends pulumi.CustomResource {
  */
 export interface AuditLogConfigState {
     /**
-     * Instance Creation Time.
+     * (String) Instance Creation Time.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -195,7 +195,7 @@ export interface AuditLogConfigState {
      */
     retention?: pulumi.Input<number | undefined>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     status?: pulumi.Input<string | undefined>;
 }

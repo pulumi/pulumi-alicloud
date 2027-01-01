@@ -66,7 +66,7 @@ class GetNetworkOptimizationsResult:
     @pulumi.getter(name="configId")
     def config_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the Configuration.
+        (String) The ID of the Configuration.
         """
         return pulumi.get(self, "config_id")
 
@@ -74,7 +74,7 @@ class GetNetworkOptimizationsResult:
     @pulumi.getter(name="configType")
     def config_type(self) -> Optional[_builtins.str]:
         """
-        The type of the Configuration.
+        (String) The type of the Configuration.
         """
         return pulumi.get(self, "config_type")
 
@@ -100,7 +100,7 @@ class GetNetworkOptimizationsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Network Optimization names.
+        (List) A list of Network Optimization names.
         """
         return pulumi.get(self, "names")
 
@@ -108,7 +108,7 @@ class GetNetworkOptimizationsResult:
     @pulumi.getter
     def optimizations(self) -> Sequence['outputs.GetNetworkOptimizationsOptimizationResult']:
         """
-        A list of Network Optimizations. Each element contains the following attributes:
+        A list of Network Optimizations.
         """
         return pulumi.get(self, "optimizations")
 
@@ -121,7 +121,7 @@ class GetNetworkOptimizationsResult:
     @pulumi.getter(name="ruleName")
     def rule_name(self) -> Optional[_builtins.str]:
         """
-        Rule name.
+        (String) Rule name.
         """
         return pulumi.get(self, "rule_name")
 
@@ -134,7 +134,7 @@ class GetNetworkOptimizationsResult:
     @pulumi.getter(name="siteVersion")
     def site_version(self) -> Optional[_builtins.int]:
         """
-        The version of the site.
+        (Int) The version of the site.
         """
         return pulumi.get(self, "site_version")
 

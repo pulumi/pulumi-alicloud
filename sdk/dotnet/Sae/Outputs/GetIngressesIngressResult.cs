@@ -14,35 +14,35 @@ namespace Pulumi.AliCloud.Sae.Outputs
     public sealed class GetIngressesIngressResult
     {
         /// <summary>
-        /// Cert Id.
+        /// (String) Cert Id.
         /// </summary>
         public readonly string CertId;
         /// <summary>
-        /// Default Rule.
+        /// (String) Default Rule.
         /// </summary>
         public readonly string DefaultRule;
         /// <summary>
-        /// Description.
+        /// (String) Description.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of the Ingress.
+        /// (String) The ID of the Ingress.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         public readonly string IngressId;
         /// <summary>
-        /// SLB listening port.
+        /// (Int) SLB listening port.
         /// </summary>
         public readonly int ListenerPort;
         /// <summary>
-        /// The Id of Namespace.It can contain 2 to 32 characters.The value is in format {RegionId}:{namespace}.
+        /// The Id of Namespace.It can contain 2 to 32 lowercase characters.The value is in format `{RegionId}:{namespace}`
         /// </summary>
         public readonly string NamespaceId;
         /// <summary>
-        /// SLB ID.
+        /// (String) SLB ID.
         /// </summary>
         public readonly string SlbId;
 

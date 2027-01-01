@@ -92,14 +92,14 @@ public final class GetBasicAccelerateIpsPlainArgs extends com.pulumi.resources.I
     }
 
     /**
-     * The status of the Global Accelerator Basic Accelerate IP instance. Valid Value: `active`, `binding`, `bound`, `unbinding`, `deleting`.
+     * The status of the Global Accelerator Basic Accelerate IP instance. Valid Value: `active`, `binding`, `bound`, `unbinding`, `deleting`. Valid values: `active`, `binding`, `bound`, `unbinding`, `deleting`.
      * 
      */
     @Import(name="status")
     private @Nullable String status;
 
     /**
-     * @return The status of the Global Accelerator Basic Accelerate IP instance. Valid Value: `active`, `binding`, `bound`, `unbinding`, `deleting`.
+     * @return The status of the Global Accelerator Basic Accelerate IP instance. Valid Value: `active`, `binding`, `bound`, `unbinding`, `deleting`. Valid values: `active`, `binding`, `bound`, `unbinding`, `deleting`.
      * 
      */
     public Optional<String> status() {
@@ -201,7 +201,7 @@ public final class GetBasicAccelerateIpsPlainArgs extends com.pulumi.resources.I
         }
 
         /**
-         * @param status The status of the Global Accelerator Basic Accelerate IP instance. Valid Value: `active`, `binding`, `bound`, `unbinding`, `deleting`.
+         * @param status The status of the Global Accelerator Basic Accelerate IP instance. Valid Value: `active`, `binding`, `bound`, `unbinding`, `deleting`. Valid values: `active`, `binding`, `bound`, `unbinding`, `deleting`.
          * 
          * @return builder
          * 

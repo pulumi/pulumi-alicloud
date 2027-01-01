@@ -64,14 +64,14 @@ public final class CustomDiskState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Creation time.
+     * (String) Creation time.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return Creation time.
+     * @return (String) Creation time.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -94,7 +94,7 @@ public final class CustomDiskState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The disk description. It must be 2 to 256 characters in length and cannot start with &#39;http:// &#39;or &#39;https.
+     * The disk description. It must be 2 to 256 characters in length and cannot start with `http://` or `https`.
      * 
      * &gt; **NOTE:** From version 1.281.0, `description` can be modified.
      * 
@@ -103,7 +103,7 @@ public final class CustomDiskState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> description;
 
     /**
-     * @return The disk description. It must be 2 to 256 characters in length and cannot start with &#39;http:// &#39;or &#39;https.
+     * @return The disk description. It must be 2 to 256 characters in length and cannot start with `http://` or `https`.
      * 
      * &gt; **NOTE:** From version 1.281.0, `description` can be modified.
      * 
@@ -269,14 +269,14 @@ public final class CustomDiskState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The region ID. You can view the region ID through the DescribeRegions interface.
+     * (String) The region ID. You can view the region ID through the DescribeRegions interface.
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return The region ID. You can view the region ID through the DescribeRegions interface.
+     * @return (String) The region ID. You can view the region ID through the DescribeRegions interface.
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -314,9 +314,9 @@ public final class CustomDiskState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The snapshot used to create the cloud disk. Snapshots made on or before July 15, 2013 cannot be used to create cloud disks. The &#39;SnapshotId&#39; parameter and the &#39;Size&#39; parameter have the following limitations:
-     * - If the snapshot capacity corresponding to the &#39;SnapshotId&#39; parameter is greater than the set &#39;Size&#39; parameter value, the actual size of the cloud disk created is the size of the specified snapshot.
-     * - If the snapshot capacity corresponding to the &#39;SnapshotId&#39; parameter is less than the set &#39;Size&#39; parameter value, the size of the cloud disk created is the specified &#39;Size&#39; parameter value.
+     * The snapshot used to create the cloud disk. Snapshots made on or before July 15, 2013 cannot be used to create cloud disks. The `SnapshotId` parameter and the `Size` parameter have the following limitations:
+     * - If the snapshot capacity corresponding to the `SnapshotId` parameter is greater than the set `Size` parameter value, the actual size of the cloud disk created is the size of the specified snapshot.
+     * - If the snapshot capacity corresponding to the `SnapshotId` parameter is less than the set `Size` parameter value, the size of the cloud disk created is the specified `Size` parameter value.
      * - Snapshots are not supported for creating elastic temporary disks.
      * 
      */
@@ -324,9 +324,9 @@ public final class CustomDiskState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> snapshotId;
 
     /**
-     * @return The snapshot used to create the cloud disk. Snapshots made on or before July 15, 2013 cannot be used to create cloud disks. The &#39;SnapshotId&#39; parameter and the &#39;Size&#39; parameter have the following limitations:
-     * - If the snapshot capacity corresponding to the &#39;SnapshotId&#39; parameter is greater than the set &#39;Size&#39; parameter value, the actual size of the cloud disk created is the size of the specified snapshot.
-     * - If the snapshot capacity corresponding to the &#39;SnapshotId&#39; parameter is less than the set &#39;Size&#39; parameter value, the size of the cloud disk created is the specified &#39;Size&#39; parameter value.
+     * @return The snapshot used to create the cloud disk. Snapshots made on or before July 15, 2013 cannot be used to create cloud disks. The `SnapshotId` parameter and the `Size` parameter have the following limitations:
+     * - If the snapshot capacity corresponding to the `SnapshotId` parameter is greater than the set `Size` parameter value, the actual size of the cloud disk created is the size of the specified snapshot.
+     * - If the snapshot capacity corresponding to the `SnapshotId` parameter is less than the set `Size` parameter value, the size of the cloud disk created is the specified `Size` parameter value.
      * - Snapshots are not supported for creating elastic temporary disks.
      * 
      */
@@ -335,14 +335,14 @@ public final class CustomDiskState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Disk status.
+     * (String) Disk status.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Disk status.
+     * @return (String) Disk status.
      * 
      */
     public Optional<Output<String>> status() {
@@ -365,18 +365,14 @@ public final class CustomDiskState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The method of expanding the disk. Value range:
-     * offline (default): offline expansion. After the expansion, the instance must be restarted to take effect.
-     * online: online expansion, which can be completed without restarting the instance.
+     * The method of expanding the disk. Supported values:
      * 
      */
     @Import(name="type")
     private @Nullable Output<String> type;
 
     /**
-     * @return The method of expanding the disk. Value range:
-     * offline (default): offline expansion. After the expansion, the instance must be restarted to take effect.
-     * online: online expansion, which can be completed without restarting the instance.
+     * @return The method of expanding the disk. Supported values:
      * 
      */
     public Optional<Output<String>> type() {
@@ -507,7 +503,7 @@ public final class CustomDiskState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime Creation time.
+         * @param createTime (String) Creation time.
          * 
          * @return builder
          * 
@@ -518,7 +514,7 @@ public final class CustomDiskState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime Creation time.
+         * @param createTime (String) Creation time.
          * 
          * @return builder
          * 
@@ -549,7 +545,7 @@ public final class CustomDiskState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param description The disk description. It must be 2 to 256 characters in length and cannot start with &#39;http:// &#39;or &#39;https.
+         * @param description The disk description. It must be 2 to 256 characters in length and cannot start with `http://` or `https`.
          * 
          * &gt; **NOTE:** From version 1.281.0, `description` can be modified.
          * 
@@ -562,7 +558,7 @@ public final class CustomDiskState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param description The disk description. It must be 2 to 256 characters in length and cannot start with &#39;http:// &#39;or &#39;https.
+         * @param description The disk description. It must be 2 to 256 characters in length and cannot start with `http://` or `https`.
          * 
          * &gt; **NOTE:** From version 1.281.0, `description` can be modified.
          * 
@@ -778,7 +774,7 @@ public final class CustomDiskState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId The region ID. You can view the region ID through the DescribeRegions interface.
+         * @param regionId (String) The region ID. You can view the region ID through the DescribeRegions interface.
          * 
          * @return builder
          * 
@@ -789,7 +785,7 @@ public final class CustomDiskState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId The region ID. You can view the region ID through the DescribeRegions interface.
+         * @param regionId (String) The region ID. You can view the region ID through the DescribeRegions interface.
          * 
          * @return builder
          * 
@@ -841,9 +837,9 @@ public final class CustomDiskState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param snapshotId The snapshot used to create the cloud disk. Snapshots made on or before July 15, 2013 cannot be used to create cloud disks. The &#39;SnapshotId&#39; parameter and the &#39;Size&#39; parameter have the following limitations:
-         * - If the snapshot capacity corresponding to the &#39;SnapshotId&#39; parameter is greater than the set &#39;Size&#39; parameter value, the actual size of the cloud disk created is the size of the specified snapshot.
-         * - If the snapshot capacity corresponding to the &#39;SnapshotId&#39; parameter is less than the set &#39;Size&#39; parameter value, the size of the cloud disk created is the specified &#39;Size&#39; parameter value.
+         * @param snapshotId The snapshot used to create the cloud disk. Snapshots made on or before July 15, 2013 cannot be used to create cloud disks. The `SnapshotId` parameter and the `Size` parameter have the following limitations:
+         * - If the snapshot capacity corresponding to the `SnapshotId` parameter is greater than the set `Size` parameter value, the actual size of the cloud disk created is the size of the specified snapshot.
+         * - If the snapshot capacity corresponding to the `SnapshotId` parameter is less than the set `Size` parameter value, the size of the cloud disk created is the specified `Size` parameter value.
          * - Snapshots are not supported for creating elastic temporary disks.
          * 
          * @return builder
@@ -855,9 +851,9 @@ public final class CustomDiskState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param snapshotId The snapshot used to create the cloud disk. Snapshots made on or before July 15, 2013 cannot be used to create cloud disks. The &#39;SnapshotId&#39; parameter and the &#39;Size&#39; parameter have the following limitations:
-         * - If the snapshot capacity corresponding to the &#39;SnapshotId&#39; parameter is greater than the set &#39;Size&#39; parameter value, the actual size of the cloud disk created is the size of the specified snapshot.
-         * - If the snapshot capacity corresponding to the &#39;SnapshotId&#39; parameter is less than the set &#39;Size&#39; parameter value, the size of the cloud disk created is the specified &#39;Size&#39; parameter value.
+         * @param snapshotId The snapshot used to create the cloud disk. Snapshots made on or before July 15, 2013 cannot be used to create cloud disks. The `SnapshotId` parameter and the `Size` parameter have the following limitations:
+         * - If the snapshot capacity corresponding to the `SnapshotId` parameter is greater than the set `Size` parameter value, the actual size of the cloud disk created is the size of the specified snapshot.
+         * - If the snapshot capacity corresponding to the `SnapshotId` parameter is less than the set `Size` parameter value, the size of the cloud disk created is the specified `Size` parameter value.
          * - Snapshots are not supported for creating elastic temporary disks.
          * 
          * @return builder
@@ -868,7 +864,7 @@ public final class CustomDiskState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Disk status.
+         * @param status (String) Disk status.
          * 
          * @return builder
          * 
@@ -879,7 +875,7 @@ public final class CustomDiskState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Disk status.
+         * @param status (String) Disk status.
          * 
          * @return builder
          * 
@@ -910,9 +906,7 @@ public final class CustomDiskState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param type The method of expanding the disk. Value range:
-         * offline (default): offline expansion. After the expansion, the instance must be restarted to take effect.
-         * online: online expansion, which can be completed without restarting the instance.
+         * @param type The method of expanding the disk. Supported values:
          * 
          * @return builder
          * 
@@ -923,9 +917,7 @@ public final class CustomDiskState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param type The method of expanding the disk. Value range:
-         * offline (default): offline expansion. After the expansion, the instance must be restarted to take effect.
-         * online: online expansion, which can be completed without restarting the instance.
+         * @param type The method of expanding the disk. Supported values:
          * 
          * @return builder
          * 

@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.FC.Outputs
     public sealed class GetV3FunctionsFunctionResult
     {
         /// <summary>
-        /// The code package size of the function returned by the system, in byte Example : 1024
+        /// (Int) The code package size of the function returned by the system, in byte Example : 1024
         /// </summary>
         public readonly int CodeSize;
         /// <summary>
-        /// The CPU specification of the function. The unit is vCPU, which is a multiple of the 0.05 vCPU.
+        /// (Float) The CPU specification of the function. The unit is vCPU, which is a multiple of the 0.05 vCPU.
         /// </summary>
         public readonly double Cpu;
         /// <summary>
-        /// The creation time of the function.
+        /// (String) The creation time of the function.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
@@ -38,27 +38,27 @@ namespace Pulumi.AliCloud.FC.Outputs
         /// </summary>
         public readonly Outputs.GetV3FunctionsFunctionCustomRuntimeConfigResult CustomRuntimeConfig;
         /// <summary>
-        /// The description of the function. The function compute system does not use this attribute value, but we recommend that you set a concise and clear description for the function.
+        /// (String) The description of the function. The function compute system does not use this attribute value, but we recommend that you set a concise and clear description for the function.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The disk specification of the function, in MB. The optional value is 512 MB or 10240MB.
+        /// (Int) The disk specification of the function, in MB. The optional value is 512 MB or 10240MB.
         /// </summary>
         public readonly int DiskSize;
         /// <summary>
-        /// The environment variable set for the function, you can get the value of the environment variable in the function.
+        /// (Map) The environment variable set for the function, you can get the value of the environment variable in the function.
         /// </summary>
         public readonly ImmutableDictionary<string, string> EnvironmentVariables;
         /// <summary>
-        /// ARN of function
+        /// (String) ARN of function
         /// </summary>
         public readonly string FunctionArn;
         /// <summary>
-        /// The first ID of the resource
+        /// (String) The first ID of the resource
         /// </summary>
         public readonly string FunctionId;
         /// <summary>
-        /// The function name. Consists of uppercase and lowercase letters, digits (0 to 9), underscores (_), and dashes (-). It must begin with an English letter (a ~ z), (A ~ Z), or an underscore (_). Case sensitive. The length is 1~128 characters.
+        /// (String) The function name. Consists of uppercase and lowercase letters, digits (0 to 9), underscores (_), and dashes (-). It must begin with an English letter (a ~ z), (A ~ Z), or an underscore (_). Case sensitive. The length is 1~128 characters.
         /// </summary>
         public readonly string FunctionName;
         /// <summary>
@@ -66,23 +66,23 @@ namespace Pulumi.AliCloud.FC.Outputs
         /// </summary>
         public readonly Outputs.GetV3FunctionsFunctionGpuConfigResult GpuConfig;
         /// <summary>
-        /// The execution entry of the callback method, which is similar to the request handler.
+        /// (String) The execution entry of the callback method, which is similar to the request handler.
         /// </summary>
         public readonly string Handler;
         /// <summary>
-        /// The ID of the resource supplied above.
+        /// (String) The ID of the resource supplied above.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Destroy an instance when the instance no-request duration exceeds this attribute. -1 means that the threshold is cleared and the system default behavior is used.
+        /// (Int) Destroy an instance when the instance no-request duration exceeds this attribute. -1 means that the threshold is cleared and the system default behavior is used.
         /// </summary>
         public readonly int IdleTimeout;
         /// <summary>
-        /// Maximum instance concurrency.
+        /// (Int) Maximum instance concurrency.
         /// </summary>
         public readonly int InstanceConcurrency;
         /// <summary>
-        /// Instance isolation mode
+        /// (String) Instance isolation mode
         /// </summary>
         public readonly string InstanceIsolationMode;
         /// <summary>
@@ -90,7 +90,7 @@ namespace Pulumi.AliCloud.FC.Outputs
         /// </summary>
         public readonly Outputs.GetV3FunctionsFunctionInstanceLifecycleConfigResult InstanceLifecycleConfig;
         /// <summary>
-        /// Allow function to access public network
+        /// (Bool) Allow function to access public network
         /// </summary>
         public readonly bool InternetAccess;
         /// <summary>
@@ -98,19 +98,19 @@ namespace Pulumi.AliCloud.FC.Outputs
         /// </summary>
         public readonly Outputs.GetV3FunctionsFunctionInvocationRestrictionResult InvocationRestriction;
         /// <summary>
-        /// Last time the function was Updated
+        /// (String) Last modified time of invocation restriction.
         /// </summary>
         public readonly string LastModifiedTime;
         /// <summary>
-        /// The status of the last function update operation. When the function is created successfully, the value is Successful. Optional values are Successful, Failed, and InProgress.
+        /// (String) The status of the last function update operation. When the function is created successfully, the value is Successful. Optional values are Successful, Failed, and InProgress.
         /// </summary>
         public readonly string LastUpdateStatus;
         /// <summary>
-        /// The reason that caused the last function to update the Operation State to the current value
+        /// (String) The reason that caused the last function to update the Operation State to the current value
         /// </summary>
         public readonly string LastUpdateStatusReason;
         /// <summary>
-        /// Status code of the reason that caused the last function update operation status to the current value
+        /// (String) Status code of the reason that caused the last function update operation status to the current value
         /// </summary>
         public readonly string LastUpdateStatusReasonCode;
         /// <summary>
@@ -122,7 +122,7 @@ namespace Pulumi.AliCloud.FC.Outputs
         /// </summary>
         public readonly Outputs.GetV3FunctionsFunctionLogConfigResult LogConfig;
         /// <summary>
-        /// The memory specification of the function. The unit is MB. The memory size is a multiple of 64MB. The minimum value is 128MB and the maximum value is 32GB. At the same time, the ratio of cpu to memorySize (calculated by GB) should be between 1:1 and 1:4.
+        /// (Int) The memory specification of the function. The unit is MB. The memory size is a multiple of 64MB. The minimum value is 128MB and the maximum value is 32GB. At the same time, the ratio of cpu to memorySize (calculated by GB) should be between 1:1 and 1:4.
         /// </summary>
         public readonly int MemorySize;
         /// <summary>
@@ -138,39 +138,39 @@ namespace Pulumi.AliCloud.FC.Outputs
         /// </summary>
         public readonly string ResourceGroupId;
         /// <summary>
-        /// The user is authorized to the RAM role of function compute. After the configuration, function compute will assume this role to generate temporary access credentials. In the function, you can use the temporary access credentials of the role to access the specified Alibaba cloud service, such as OSS and OTS
+        /// (String) The user is authorized to the RAM role of function compute. After the configuration, function compute will assume this role to generate temporary access credentials. In the function, you can use the temporary access credentials of the role to access the specified Alibaba cloud service, such as OSS and OTS
         /// </summary>
         public readonly string Role;
         /// <summary>
-        /// Function runtime type
+        /// (String) Function runtime type
         /// </summary>
         public readonly string Runtime;
         /// <summary>
-        /// The affinity policy of the function compute call request. To implement the request affinity of the MCP SSE protocol, set it to MCP_SSE. If Cookie affinity is used, it can be set to GENERATED_COOKIE. If Header affinity is used, it can be set to HEADER_FIELD. If it is not set or set to NONE, the affinity effect is not set, and the request is routed according to the default scheduling policy of the function calculation system.
+        /// (String) The affinity policy of the function compute call request. To implement the request affinity of the MCP SSE protocol, set it to MCP_SSE. If Cookie affinity is used, it can be set to GENERATED_COOKIE. If Header affinity is used, it can be set to HEADER_FIELD. If it is not set or set to NONE, the affinity effect is not set, and the request is routed according to the default scheduling policy of the function calculation system.
         /// </summary>
         public readonly string SessionAffinity;
         /// <summary>
-        /// When you set the sessionAffinity affinity type, you need to set the relevant affinity configuration. For example, the MCP_SSE affinity needs to fill in the mcpssessionaffinityconfig configuration. The Cookie affinity needs to be filled with the CookieSessionAffinityConfig configuration, and the Header Field affinity needs to be filled with the HeaderFieldSessionAffinityConfig configuration.
+        /// (String) When you set the sessionAffinity affinity type, you need to set the relevant affinity configuration. For example, the MCP_SSE affinity needs to fill in the mcpssessionaffinityconfig configuration. The Cookie affinity needs to be filled with the CookieSessionAffinityConfig configuration, and the Header Field affinity needs to be filled with the HeaderFieldSessionAffinityConfig configuration.
         /// </summary>
         public readonly string SessionAffinityConfig;
         /// <summary>
-        /// Function Status
+        /// (String) Function Status
         /// </summary>
         public readonly string State;
         /// <summary>
-        /// The reason why the function is in the current state
+        /// (String) The reason why the function is in the current state
         /// </summary>
         public readonly string StateReason;
         /// <summary>
-        /// The status code of the reason the function is in the current state.
+        /// (String) The status code of the reason the function is in the current state.
         /// </summary>
         public readonly string StateReasonCode;
         /// <summary>
-        /// The tag of the resource
+        /// (Map) The tag of the resource
         /// </summary>
         public readonly ImmutableDictionary<string, string> Tags;
         /// <summary>
-        /// The maximum running time of the function, in seconds.
+        /// (Int) The timeout time of the callback method, in seconds.
         /// </summary>
         public readonly int Timeout;
         /// <summary>

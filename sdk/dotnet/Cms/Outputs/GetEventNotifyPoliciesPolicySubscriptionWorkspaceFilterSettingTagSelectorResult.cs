@@ -18,11 +18,11 @@ namespace Pulumi.AliCloud.Cms.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEventNotifyPoliciesPolicySubscriptionWorkspaceFilterSettingTagSelectorConditionResult> Conditions;
         /// <summary>
-        /// The relational expression.
+        /// (String) The relational expression.
         /// </summary>
         public readonly string Expression;
         /// <summary>
-        /// The condition relation.
+        /// (String) The condition relation.
         /// </summary>
         public readonly string Relation;
 

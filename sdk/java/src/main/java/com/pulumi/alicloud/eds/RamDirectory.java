@@ -155,14 +155,14 @@ public class RamDirectory extends com.pulumi.resources.CustomResource {
         return this.ramDirectoryName;
     }
     /**
-     * The status of directory.
+     * (String) The status of directory.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of directory.
+     * @return (String) The status of directory.
      * 
      */
     public Output<String> status() {

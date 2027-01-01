@@ -13,7 +13,7 @@ import (
 
 // This data source provides a list of DMS User Tenants in an Alibaba Cloud account according to the specified filters.
 //
-// > **NOTE:** Available in 1.161.0+
+// > **NOTE:** Available since v1.161.0.
 //
 // ## Example Usage
 //
@@ -58,7 +58,7 @@ type GetUserTenantsArgs struct {
 	Ids []string `pulumi:"ids"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
-	// The status of the user tenant.
+	// The status of the user tenant. Valid values: `ACTIVE`, `IN_ACTIVE`.
 	Status *string `pulumi:"status"`
 }
 
@@ -66,14 +66,14 @@ type GetUserTenantsArgs struct {
 type GetUserTenantsResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of DMS User Tenant IDs (UID).
+	// (List) A list of DMS User Tenant IDs (UID).
 	Ids []string `pulumi:"ids"`
-	// A list of DMS User Tenant names.
+	// (List) A list of DMS User Tenant names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The status of the user tenant.
+	// (String) The status of the user tenant.
 	Status *string `pulumi:"status"`
-	// A list of DMS User Tenants. Each element contains the following attributes:
+	// A list of DMS User Tenants.
 	Tenants []GetUserTenantsTenant `pulumi:"tenants"`
 }
 
@@ -88,7 +88,7 @@ type GetUserTenantsOutputArgs struct {
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
-	// The status of the user tenant.
+	// The status of the user tenant. Valid values: `ACTIVE`, `IN_ACTIVE`.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 }
 
@@ -116,12 +116,12 @@ func (o GetUserTenantsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUserTenantsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of DMS User Tenant IDs (UID).
+// (List) A list of DMS User Tenant IDs (UID).
 func (o GetUserTenantsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetUserTenantsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// A list of DMS User Tenant names.
+// (List) A list of DMS User Tenant names.
 func (o GetUserTenantsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetUserTenantsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -130,12 +130,12 @@ func (o GetUserTenantsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetUserTenantsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The status of the user tenant.
+// (String) The status of the user tenant.
 func (o GetUserTenantsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetUserTenantsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// A list of DMS User Tenants. Each element contains the following attributes:
+// A list of DMS User Tenants.
 func (o GetUserTenantsResultOutput) Tenants() GetUserTenantsTenantArrayOutput {
 	return o.ApplyT(func(v GetUserTenantsResult) []GetUserTenantsTenant { return v.Tenants }).(GetUserTenantsTenantArrayOutput)
 }

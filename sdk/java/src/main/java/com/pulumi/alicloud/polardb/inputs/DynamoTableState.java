@@ -52,14 +52,14 @@ public final class DynamoTableState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ARN of the table, if returned by the endpoint.
+     * (String) The ARN of the table, if returned by the endpoint.
      * 
      */
     @Import(name="arn")
     private @Nullable Output<String> arn;
 
     /**
-     * @return The ARN of the table, if returned by the endpoint.
+     * @return (String) The ARN of the table, if returned by the endpoint.
      * 
      */
     public Optional<Output<String>> arn() {
@@ -327,7 +327,7 @@ public final class DynamoTableState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param arn The ARN of the table, if returned by the endpoint.
+         * @param arn (String) The ARN of the table, if returned by the endpoint.
          * 
          * @return builder
          * 
@@ -338,7 +338,7 @@ public final class DynamoTableState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param arn The ARN of the table, if returned by the endpoint.
+         * @param arn (String) The ARN of the table, if returned by the endpoint.
          * 
          * @return builder
          * 

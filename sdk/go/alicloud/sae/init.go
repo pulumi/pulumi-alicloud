@@ -35,6 +35,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &LoadBalancerInternet{}
 	case "alicloud:sae/loadBalancerIntranet:LoadBalancerIntranet":
 		r = &LoadBalancerIntranet{}
+	case "alicloud:sae/loadBalancerNlb:LoadBalancerNlb":
+		r = &LoadBalancerNlb{}
 	case "alicloud:sae/namespace:Namespace":
 		r = &Namespace{}
 	default:
@@ -83,6 +85,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"alicloud",
 		"sae/loadBalancerIntranet",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"sae/loadBalancerNlb",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

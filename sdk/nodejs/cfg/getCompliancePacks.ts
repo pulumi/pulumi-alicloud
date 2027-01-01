@@ -59,7 +59,7 @@ export interface GetCompliancePacksArgs {
      */
     outputFile?: string;
     /**
-     * The status of the resource. Valid values `ACTIVE`, `CREATING`.
+     * The status of the resource. Valid values `ACTIVE`, `CREATING`, `INACTIVE`.
      */
     status?: string;
 }
@@ -76,16 +76,16 @@ export interface GetCompliancePacksResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of Compliance Pack names.
+     * (List) A list of Compliance Pack names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * A list of Config Compliance Packs. Each element contains the following attributes:
+     * A list of Config Compliance Packs.
      */
     readonly packs: outputs.cfg.GetCompliancePacksPack[];
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     readonly status?: string;
 }
@@ -142,7 +142,7 @@ export interface GetCompliancePacksOutputArgs {
      */
     outputFile?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource. Valid values `ACTIVE`, `CREATING`.
+     * The status of the resource. Valid values `ACTIVE`, `CREATING`, `INACTIVE`.
      */
     status?: pulumi.Input<string | undefined>;
 }

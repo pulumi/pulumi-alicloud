@@ -11,12 +11,12 @@ import java.util.Objects;
 @CustomType
 public final class GetTransitRouteTableAggregationsTransitRouteTableAggregation {
     /**
-     * @return The ID of the Transit Route Table Aggregation. It formats as `&lt;transit_route_table_id&gt;:&lt;transit_route_table_aggregation_cidr&gt;`.
+     * @return (String) The ID of the Transit Route Table Aggregation. It formats as `&lt;transit_route_table_id&gt;:&lt;transit_route_table_aggregation_cidr&gt;`.
      * 
      */
     private String id;
     /**
-     * @return The route type of the aggregate route.
+     * @return (String) The route type of the aggregate route.
      * 
      */
     private String routeType;
@@ -31,17 +31,17 @@ public final class GetTransitRouteTableAggregationsTransitRouteTableAggregation 
      */
     private String transitRouteTableAggregationCidr;
     /**
-     * @return The description of the aggregate route.
+     * @return (String) The description of the aggregate route.
      * 
      */
     private String transitRouteTableAggregationDescription;
     /**
-     * @return The name of the aggregate route.
+     * @return (String) The name of the aggregate route.
      * 
      */
     private String transitRouteTableAggregationName;
     /**
-     * @return The scope of networks that you want to advertise the aggregate route.
+     * @return (String) The scope of networks that you want to advertise the aggregate route.
      * 
      */
     private String transitRouteTableAggregationScope;
@@ -53,14 +53,14 @@ public final class GetTransitRouteTableAggregationsTransitRouteTableAggregation 
 
     private GetTransitRouteTableAggregationsTransitRouteTableAggregation() {}
     /**
-     * @return The ID of the Transit Route Table Aggregation. It formats as `&lt;transit_route_table_id&gt;:&lt;transit_route_table_aggregation_cidr&gt;`.
+     * @return (String) The ID of the Transit Route Table Aggregation. It formats as `&lt;transit_route_table_id&gt;:&lt;transit_route_table_aggregation_cidr&gt;`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The route type of the aggregate route.
+     * @return (String) The route type of the aggregate route.
      * 
      */
     public String routeType() {
@@ -81,21 +81,21 @@ public final class GetTransitRouteTableAggregationsTransitRouteTableAggregation 
         return this.transitRouteTableAggregationCidr;
     }
     /**
-     * @return The description of the aggregate route.
+     * @return (String) The description of the aggregate route.
      * 
      */
     public String transitRouteTableAggregationDescription() {
         return this.transitRouteTableAggregationDescription;
     }
     /**
-     * @return The name of the aggregate route.
+     * @return (String) The name of the aggregate route.
      * 
      */
     public String transitRouteTableAggregationName() {
         return this.transitRouteTableAggregationName;
     }
     /**
-     * @return The scope of networks that you want to advertise the aggregate route.
+     * @return (String) The scope of networks that you want to advertise the aggregate route.
      * 
      */
     public String transitRouteTableAggregationScope() {

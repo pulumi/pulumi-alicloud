@@ -17,14 +17,14 @@ public final class DiAlarmRuleNotificationSettingsNotificationReceiverArgs exten
     public static final DiAlarmRuleNotificationSettingsNotificationReceiverArgs Empty = new DiAlarmRuleNotificationSettingsNotificationReceiverArgs();
 
     /**
-     * The type of the receiver. Valid values: AliyunUid/DingToken/FeishuToken/WebHookUrl.
+     * The type of the receiver. Valid values: `AliyunUid`/`DingToken`/`FeishuToken`/`WebHookUrl`.
      * 
      */
     @Import(name="receiverType")
     private @Nullable Output<String> receiverType;
 
     /**
-     * @return The type of the receiver. Valid values: AliyunUid/DingToken/FeishuToken/WebHookUrl.
+     * @return The type of the receiver. Valid values: `AliyunUid`/`DingToken`/`FeishuToken`/`WebHookUrl`.
      * 
      */
     public Optional<Output<String>> receiverType() {
@@ -72,7 +72,7 @@ public final class DiAlarmRuleNotificationSettingsNotificationReceiverArgs exten
         }
 
         /**
-         * @param receiverType The type of the receiver. Valid values: AliyunUid/DingToken/FeishuToken/WebHookUrl.
+         * @param receiverType The type of the receiver. Valid values: `AliyunUid`/`DingToken`/`FeishuToken`/`WebHookUrl`.
          * 
          * @return builder
          * 
@@ -83,7 +83,7 @@ public final class DiAlarmRuleNotificationSettingsNotificationReceiverArgs exten
         }
 
         /**
-         * @param receiverType The type of the receiver. Valid values: AliyunUid/DingToken/FeishuToken/WebHookUrl.
+         * @param receiverType The type of the receiver. Valid values: `AliyunUid`/`DingToken`/`FeishuToken`/`WebHookUrl`.
          * 
          * @return builder
          * 

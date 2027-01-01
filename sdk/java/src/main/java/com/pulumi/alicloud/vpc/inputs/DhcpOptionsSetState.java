@@ -21,7 +21,7 @@ public final class DhcpOptionsSetState extends com.pulumi.resources.ResourceArgs
     public static final DhcpOptionsSetState Empty = new DhcpOptionsSetState();
 
     /**
-     * Field &#39;associate_vpcs&#39; has been deprecated from provider version 1.153.0 and it will be removed in the future version. Please use the new resource &#39;alicloud_vpc_dhcp_options_set_attachment&#39; to attach DhcpOptionsSet and Vpc. See `associateVpcs` below.
+     * Field `associateVpcs` has been deprecated from provider version 1.153.0 and it will be removed in the future version. Please use the new resource `alicloud.vpc.DhcpOptionsSetAttachment` to attach DhcpOptionsSet and Vpc. See `associateVpcs` below.
      * 
      * @deprecated Field &#39;associate_vpcs&#39; has been deprecated from provider version 1.153.0. Field &#39;associate_vpcs&#39; has been deprecated from provider version 1.153.0 and it will be removed in the future version. Please use the new resource &#39;alicloud_vpc_dhcp_options_set_attachment&#39; to attach DhcpOptionsSet and Vpc.
      * 
@@ -31,7 +31,7 @@ public final class DhcpOptionsSetState extends com.pulumi.resources.ResourceArgs
     private @Nullable Output<List<DhcpOptionsSetAssociateVpcArgs>> associateVpcs;
 
     /**
-     * @return Field &#39;associate_vpcs&#39; has been deprecated from provider version 1.153.0 and it will be removed in the future version. Please use the new resource &#39;alicloud_vpc_dhcp_options_set_attachment&#39; to attach DhcpOptionsSet and Vpc. See `associateVpcs` below.
+     * @return Field `associateVpcs` has been deprecated from provider version 1.153.0 and it will be removed in the future version. Please use the new resource `alicloud.vpc.DhcpOptionsSetAttachment` to attach DhcpOptionsSet and Vpc. See `associateVpcs` below.
      * 
      * @deprecated Field &#39;associate_vpcs&#39; has been deprecated from provider version 1.153.0. Field &#39;associate_vpcs&#39; has been deprecated from provider version 1.153.0 and it will be removed in the future version. Please use the new resource &#39;alicloud_vpc_dhcp_options_set_attachment&#39; to attach DhcpOptionsSet and Vpc.
      * 
@@ -124,8 +124,8 @@ public final class DhcpOptionsSetState extends com.pulumi.resources.ResourceArgs
 
     /**
      * The lease time of the IPv6 DHCP option set.
-     * When the lease time is set to hours: Unit: h. Value range: 24h ~ 1176h,87600h ~ 175200h. Default value: 87600h.
-     * When the lease time is set to day: Unit: d. Value range: 1d ~ 49d,3650d ~ 7300d. Default value: 1d.
+     * When the lease time is set to hours: Unit: h. Value range: 24h ~ 1176h,87600h ~ 175200h. Default value: `87600h`.
+     * When the lease time is set to day: Unit: d. Value range: 1d ~ 49d,3650d ~ 7300d. Default value: `1d`.
      * 
      */
     @Import(name="ipv6LeaseTime")
@@ -133,8 +133,8 @@ public final class DhcpOptionsSetState extends com.pulumi.resources.ResourceArgs
 
     /**
      * @return The lease time of the IPv6 DHCP option set.
-     * When the lease time is set to hours: Unit: h. Value range: 24h ~ 1176h,87600h ~ 175200h. Default value: 87600h.
-     * When the lease time is set to day: Unit: d. Value range: 1d ~ 49d,3650d ~ 7300d. Default value: 1d.
+     * When the lease time is set to hours: Unit: h. Value range: 24h ~ 1176h,87600h ~ 175200h. Default value: `87600h`.
+     * When the lease time is set to day: Unit: d. Value range: 1d ~ 49d,3650d ~ 7300d. Default value: `1d`.
      * 
      */
     public Optional<Output<String>> ipv6LeaseTime() {
@@ -143,8 +143,8 @@ public final class DhcpOptionsSetState extends com.pulumi.resources.ResourceArgs
 
     /**
      * The lease time of the IPv4 addresses for the DHCP options set.
-     * If you use hours as the unit, valid values are 24h to 1176h and 87600h to 175200h. Default value: 87600h.
-     * If you use days as the unit, valid values are 1d to 49d and 3650d to 7300d. Default value: 3650d.
+     * If you use hours as the unit, valid values are 24h to 1176h and 87600h to 175200h. Default value: `87600h`.
+     * If you use days as the unit, valid values are 1d to 49d and 3650d to 7300d. Default value: `3650d`.
      * 
      */
     @Import(name="leaseTime")
@@ -152,8 +152,8 @@ public final class DhcpOptionsSetState extends com.pulumi.resources.ResourceArgs
 
     /**
      * @return The lease time of the IPv4 addresses for the DHCP options set.
-     * If you use hours as the unit, valid values are 24h to 1176h and 87600h to 175200h. Default value: 87600h.
-     * If you use days as the unit, valid values are 1d to 49d and 3650d to 7300d. Default value: 3650d.
+     * If you use hours as the unit, valid values are 24h to 1176h and 87600h to 175200h. Default value: `87600h`.
+     * If you use days as the unit, valid values are 1d to 49d and 3650d to 7300d. Default value: `3650d`.
      * 
      */
     public Optional<Output<String>> leaseTime() {
@@ -161,14 +161,14 @@ public final class DhcpOptionsSetState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The ID of the account to which the DHCP options set belongs.
+     * (Int) The ID of the account to which the DHCP options set belongs.
      * 
      */
     @Import(name="ownerId")
     private @Nullable Output<Integer> ownerId;
 
     /**
-     * @return The ID of the account to which the DHCP options set belongs.
+     * @return (Int) The ID of the account to which the DHCP options set belongs.
      * 
      */
     public Optional<Output<Integer>> ownerId() {
@@ -191,14 +191,14 @@ public final class DhcpOptionsSetState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Optional<Output<String>> status() {
@@ -256,7 +256,7 @@ public final class DhcpOptionsSetState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param associateVpcs Field &#39;associate_vpcs&#39; has been deprecated from provider version 1.153.0 and it will be removed in the future version. Please use the new resource &#39;alicloud_vpc_dhcp_options_set_attachment&#39; to attach DhcpOptionsSet and Vpc. See `associateVpcs` below.
+         * @param associateVpcs Field `associateVpcs` has been deprecated from provider version 1.153.0 and it will be removed in the future version. Please use the new resource `alicloud.vpc.DhcpOptionsSetAttachment` to attach DhcpOptionsSet and Vpc. See `associateVpcs` below.
          * 
          * @return builder
          * 
@@ -270,7 +270,7 @@ public final class DhcpOptionsSetState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param associateVpcs Field &#39;associate_vpcs&#39; has been deprecated from provider version 1.153.0 and it will be removed in the future version. Please use the new resource &#39;alicloud_vpc_dhcp_options_set_attachment&#39; to attach DhcpOptionsSet and Vpc. See `associateVpcs` below.
+         * @param associateVpcs Field `associateVpcs` has been deprecated from provider version 1.153.0 and it will be removed in the future version. Please use the new resource `alicloud.vpc.DhcpOptionsSetAttachment` to attach DhcpOptionsSet and Vpc. See `associateVpcs` below.
          * 
          * @return builder
          * 
@@ -283,7 +283,7 @@ public final class DhcpOptionsSetState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param associateVpcs Field &#39;associate_vpcs&#39; has been deprecated from provider version 1.153.0 and it will be removed in the future version. Please use the new resource &#39;alicloud_vpc_dhcp_options_set_attachment&#39; to attach DhcpOptionsSet and Vpc. See `associateVpcs` below.
+         * @param associateVpcs Field `associateVpcs` has been deprecated from provider version 1.153.0 and it will be removed in the future version. Please use the new resource `alicloud.vpc.DhcpOptionsSetAttachment` to attach DhcpOptionsSet and Vpc. See `associateVpcs` below.
          * 
          * @return builder
          * 
@@ -408,8 +408,8 @@ public final class DhcpOptionsSetState extends com.pulumi.resources.ResourceArgs
 
         /**
          * @param ipv6LeaseTime The lease time of the IPv6 DHCP option set.
-         * When the lease time is set to hours: Unit: h. Value range: 24h ~ 1176h,87600h ~ 175200h. Default value: 87600h.
-         * When the lease time is set to day: Unit: d. Value range: 1d ~ 49d,3650d ~ 7300d. Default value: 1d.
+         * When the lease time is set to hours: Unit: h. Value range: 24h ~ 1176h,87600h ~ 175200h. Default value: `87600h`.
+         * When the lease time is set to day: Unit: d. Value range: 1d ~ 49d,3650d ~ 7300d. Default value: `1d`.
          * 
          * @return builder
          * 
@@ -421,8 +421,8 @@ public final class DhcpOptionsSetState extends com.pulumi.resources.ResourceArgs
 
         /**
          * @param ipv6LeaseTime The lease time of the IPv6 DHCP option set.
-         * When the lease time is set to hours: Unit: h. Value range: 24h ~ 1176h,87600h ~ 175200h. Default value: 87600h.
-         * When the lease time is set to day: Unit: d. Value range: 1d ~ 49d,3650d ~ 7300d. Default value: 1d.
+         * When the lease time is set to hours: Unit: h. Value range: 24h ~ 1176h,87600h ~ 175200h. Default value: `87600h`.
+         * When the lease time is set to day: Unit: d. Value range: 1d ~ 49d,3650d ~ 7300d. Default value: `1d`.
          * 
          * @return builder
          * 
@@ -433,8 +433,8 @@ public final class DhcpOptionsSetState extends com.pulumi.resources.ResourceArgs
 
         /**
          * @param leaseTime The lease time of the IPv4 addresses for the DHCP options set.
-         * If you use hours as the unit, valid values are 24h to 1176h and 87600h to 175200h. Default value: 87600h.
-         * If you use days as the unit, valid values are 1d to 49d and 3650d to 7300d. Default value: 3650d.
+         * If you use hours as the unit, valid values are 24h to 1176h and 87600h to 175200h. Default value: `87600h`.
+         * If you use days as the unit, valid values are 1d to 49d and 3650d to 7300d. Default value: `3650d`.
          * 
          * @return builder
          * 
@@ -446,8 +446,8 @@ public final class DhcpOptionsSetState extends com.pulumi.resources.ResourceArgs
 
         /**
          * @param leaseTime The lease time of the IPv4 addresses for the DHCP options set.
-         * If you use hours as the unit, valid values are 24h to 1176h and 87600h to 175200h. Default value: 87600h.
-         * If you use days as the unit, valid values are 1d to 49d and 3650d to 7300d. Default value: 3650d.
+         * If you use hours as the unit, valid values are 24h to 1176h and 87600h to 175200h. Default value: `87600h`.
+         * If you use days as the unit, valid values are 1d to 49d and 3650d to 7300d. Default value: `3650d`.
          * 
          * @return builder
          * 
@@ -457,7 +457,7 @@ public final class DhcpOptionsSetState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param ownerId The ID of the account to which the DHCP options set belongs.
+         * @param ownerId (Int) The ID of the account to which the DHCP options set belongs.
          * 
          * @return builder
          * 
@@ -468,7 +468,7 @@ public final class DhcpOptionsSetState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param ownerId The ID of the account to which the DHCP options set belongs.
+         * @param ownerId (Int) The ID of the account to which the DHCP options set belongs.
          * 
          * @return builder
          * 
@@ -499,7 +499,7 @@ public final class DhcpOptionsSetState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status (String) The status of the resource.
          * 
          * @return builder
          * 
@@ -510,7 +510,7 @@ public final class DhcpOptionsSetState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status (String) The status of the resource.
          * 
          * @return builder
          * 

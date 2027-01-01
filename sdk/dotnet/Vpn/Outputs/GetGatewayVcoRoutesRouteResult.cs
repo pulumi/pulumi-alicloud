@@ -14,27 +14,27 @@ namespace Pulumi.AliCloud.Vpn.Outputs
     public sealed class GetGatewayVcoRoutesRouteResult
     {
         /// <summary>
-        /// List of autonomous system numbers through which BGP routing entries pass.
+        /// (String) List of autonomous system numbers through which BGP routing entries pass.
         /// </summary>
         public readonly string AsPath;
         /// <summary>
-        /// The creation time of the VPN destination route.
+        /// (String) The creation time of the VPN destination route.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The ID of the Vpn Gateway Vco Routes.
+        /// (String) The ID of the Vpn Gateway Vco Routes.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The next hop of the destination route.
+        /// (String) The next hop of the destination route.
         /// </summary>
         public readonly string NextHop;
         /// <summary>
-        /// The destination network segment of the destination route.
+        /// (String) The destination network segment of the destination route.
         /// </summary>
         public readonly string RouteDest;
         /// <summary>
-        /// The source CIDR block of the destination route.
+        /// (String) The source CIDR block of the destination route.
         /// </summary>
         public readonly string Source;
         /// <summary>
@@ -46,7 +46,7 @@ namespace Pulumi.AliCloud.Vpn.Outputs
         /// </summary>
         public readonly string VpnConnectionId;
         /// <summary>
-        /// The weight value of the destination route.
+        /// (Int) The weight value of the destination route.
         /// </summary>
         public readonly int Weight;
 

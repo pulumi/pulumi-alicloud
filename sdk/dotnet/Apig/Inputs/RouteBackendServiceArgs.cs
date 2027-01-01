@@ -13,7 +13,7 @@ namespace Pulumi.AliCloud.Apig.Inputs
     public sealed class RouteBackendServiceArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The name of the second-level domain name.
+        /// (String) The name of the second-level domain name.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -25,7 +25,7 @@ namespace Pulumi.AliCloud.Apig.Inputs
         public Input<int>? Port { get; set; }
 
         /// <summary>
-        /// The domain protocol, such as HTTP or HTTPS.
+        /// (String) The domain protocol, such as HTTP or HTTPS.
         /// </summary>
         [Input("protocol")]
         public Input<string>? Protocol { get; set; }

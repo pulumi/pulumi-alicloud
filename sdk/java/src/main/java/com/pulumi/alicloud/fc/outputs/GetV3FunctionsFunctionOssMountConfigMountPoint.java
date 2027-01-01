@@ -12,62 +12,62 @@ import java.util.Objects;
 @CustomType
 public final class GetV3FunctionsFunctionOssMountConfigMountPoint {
     /**
-     * @return OSS Bucket name.
+     * @return (String) OSS Bucket name.
      * 
      */
     private String bucketName;
     /**
-     * @return Path of the mounted OSS Bucket.
+     * @return (String) Path of the mounted OSS Bucket.
      * 
      */
     private String bucketPath;
     /**
-     * @return OSS access endpoint.
+     * @return (String) OSS access endpoint.
      * 
      */
     private String endpoint;
     /**
-     * @return Mount Directory.
+     * @return (String) Mount Directory.
      * 
      */
     private String mountDir;
     /**
-     * @return Read-only.
+     * @return (Bool) Read-only.
      * 
      */
     private Boolean readOnly;
 
     private GetV3FunctionsFunctionOssMountConfigMountPoint() {}
     /**
-     * @return OSS Bucket name.
+     * @return (String) OSS Bucket name.
      * 
      */
     public String bucketName() {
         return this.bucketName;
     }
     /**
-     * @return Path of the mounted OSS Bucket.
+     * @return (String) Path of the mounted OSS Bucket.
      * 
      */
     public String bucketPath() {
         return this.bucketPath;
     }
     /**
-     * @return OSS access endpoint.
+     * @return (String) OSS access endpoint.
      * 
      */
     public String endpoint() {
         return this.endpoint;
     }
     /**
-     * @return Mount Directory.
+     * @return (String) Mount Directory.
      * 
      */
     public String mountDir() {
         return this.mountDir;
     }
     /**
-     * @return Read-only.
+     * @return (Bool) Read-only.
      * 
      */
     public Boolean readOnly() {

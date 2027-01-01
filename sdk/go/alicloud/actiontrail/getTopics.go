@@ -13,7 +13,7 @@ import (
 
 // This data source provides a list of ALIKAFKA Topics in an Alibaba Cloud account according to the specified filters.
 //
-// > **NOTE:** Available in 1.56.0+
+// > **NOTE:** Available since v1.56.0.
 //
 // ## Example Usage
 //
@@ -74,17 +74,17 @@ type GetTopicsResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id  string   `pulumi:"id"`
 	Ids []string `pulumi:"ids"`
-	// The instanceId of the instance.
+	// (String) The `instanceId` of the instance.
 	InstanceId string  `pulumi:"instanceId"`
 	NameRegex  *string `pulumi:"nameRegex"`
-	// A list of topic names.
+	// (List) A list of topic names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
 	PageNumber *int     `pulumi:"pageNumber"`
 	PageSize   *int     `pulumi:"pageSize"`
-	// The name of the topic.
+	// (String) The name of the topic.
 	Topic *string `pulumi:"topic"`
-	// A list of topics. Each element contains the following attributes:
+	// A list of topics. Each element contains the following attributes. See `topics` for the optional argument block.
 	Topics     []GetTopicsTopic `pulumi:"topics"`
 	TotalCount int              `pulumi:"totalCount"`
 }
@@ -138,7 +138,7 @@ func (o GetTopicsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetTopicsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// The instanceId of the instance.
+// (String) The `instanceId` of the instance.
 func (o GetTopicsResultOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTopicsResult) string { return v.InstanceId }).(pulumi.StringOutput)
 }
@@ -147,7 +147,7 @@ func (o GetTopicsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetTopicsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of topic names.
+// (List) A list of topic names.
 func (o GetTopicsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetTopicsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -164,12 +164,12 @@ func (o GetTopicsResultOutput) PageSize() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetTopicsResult) *int { return v.PageSize }).(pulumi.IntPtrOutput)
 }
 
-// The name of the topic.
+// (String) The name of the topic.
 func (o GetTopicsResultOutput) Topic() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetTopicsResult) *string { return v.Topic }).(pulumi.StringPtrOutput)
 }
 
-// A list of topics. Each element contains the following attributes:
+// A list of topics. Each element contains the following attributes. See `topics` for the optional argument block.
 func (o GetTopicsResultOutput) Topics() GetTopicsTopicArrayOutput {
 	return o.ApplyT(func(v GetTopicsResult) []GetTopicsTopic { return v.Topics }).(GetTopicsTopicArrayOutput)
 }

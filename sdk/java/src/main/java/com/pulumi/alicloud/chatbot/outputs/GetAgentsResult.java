@@ -16,12 +16,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetAgentsResult {
     /**
-     * @return The agent Name.
+     * @return (String) The agent Name.
      * 
      */
     private String agentName;
     /**
-     * @return A list of availability zones. Each element contains the following attributes:
+     * @return A list of availability zones.
      * 
      */
     private List<GetAgentsAgent> agents;
@@ -30,10 +30,14 @@ public final class GetAgentsResult {
      * 
      */
     private String id;
+    /**
+     * @return (List) A list of chatbot agents IDs.
+     * 
+     */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of chatbot agents names.
+     * @return (List) A list of chatbot agents names.
      * 
      */
     private List<String> names;
@@ -43,14 +47,14 @@ public final class GetAgentsResult {
 
     private GetAgentsResult() {}
     /**
-     * @return The agent Name.
+     * @return (String) The agent Name.
      * 
      */
     public String agentName() {
         return this.agentName;
     }
     /**
-     * @return A list of availability zones. Each element contains the following attributes:
+     * @return A list of availability zones.
      * 
      */
     public List<GetAgentsAgent> agents() {
@@ -63,6 +67,10 @@ public final class GetAgentsResult {
     public String id() {
         return this.id;
     }
+    /**
+     * @return (List) A list of chatbot agents IDs.
+     * 
+     */
     public List<String> ids() {
         return this.ids;
     }
@@ -70,7 +78,7 @@ public final class GetAgentsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of chatbot agents names.
+     * @return (List) A list of chatbot agents names.
      * 
      */
     public List<String> names() {

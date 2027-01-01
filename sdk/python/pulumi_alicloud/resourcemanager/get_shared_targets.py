@@ -69,7 +69,7 @@ class GetSharedTargetsResult:
     @pulumi.getter(name="resourceShareId")
     def resource_share_id(self) -> Optional[_builtins.str]:
         """
-        The resource shared ID of resource manager.
+        (String) The resource shared ID of resource manager.
         """
         return pulumi.get(self, "resource_share_id")
 
@@ -77,7 +77,7 @@ class GetSharedTargetsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of shared target.
+        (String) The status of shared target.
         """
         return pulumi.get(self, "status")
 
@@ -85,7 +85,7 @@ class GetSharedTargetsResult:
     @pulumi.getter
     def targets(self) -> Sequence['outputs.GetSharedTargetsTargetResult']:
         """
-        A list of Resource Manager Shared Targets. Each element contains the following attributes:
+        A list of Resource Manager Shared Targets.
         """
         return pulumi.get(self, "targets")
 

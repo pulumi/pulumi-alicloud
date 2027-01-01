@@ -107,7 +107,9 @@ export class BgpPeer extends pulumi.CustomResource {
     }
 
     /**
-     * The BFD hop count. Valid values: `1` to `255`. **NOTE:** The attribute is valid when the attribute `enableBfd` is `true`. The parameter specifies the maximum number of network devices that a packet can traverse from the source to the destination. You can set a proper value based on the factors that affect the physical connection.
+     * The BFD hop count. Valid values: `1` to `255`.
+     *
+     * > **NOTE:** The attribute is valid when the attribute `enableBfd` is `true`. The parameter specifies the maximum number of network devices that a packet can traverse from the source to the destination. You can set a proper value based on the factors that affect the physical connection.
      */
     declare public readonly bfdMultiHop: pulumi.Output<number | undefined>;
     /**
@@ -115,7 +117,7 @@ export class BgpPeer extends pulumi.CustomResource {
      */
     declare public readonly bgpGroupId: pulumi.Output<string>;
     /**
-     * The name of the BGP neighbor.
+     * (String) The name of the BGP neighbor.
      */
     declare public /*out*/ readonly bgpPeerName: pulumi.Output<string>;
     /**
@@ -131,7 +133,7 @@ export class BgpPeer extends pulumi.CustomResource {
      */
     declare public readonly peerIpAddress: pulumi.Output<string>;
     /**
-     * Status of BGP neighbors.
+     * (String) Status of BGP neighbors.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -178,7 +180,9 @@ export class BgpPeer extends pulumi.CustomResource {
  */
 export interface BgpPeerState {
     /**
-     * The BFD hop count. Valid values: `1` to `255`. **NOTE:** The attribute is valid when the attribute `enableBfd` is `true`. The parameter specifies the maximum number of network devices that a packet can traverse from the source to the destination. You can set a proper value based on the factors that affect the physical connection.
+     * The BFD hop count. Valid values: `1` to `255`.
+     *
+     * > **NOTE:** The attribute is valid when the attribute `enableBfd` is `true`. The parameter specifies the maximum number of network devices that a packet can traverse from the source to the destination. You can set a proper value based on the factors that affect the physical connection.
      */
     bfdMultiHop?: pulumi.Input<number | undefined>;
     /**
@@ -186,7 +190,7 @@ export interface BgpPeerState {
      */
     bgpGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The name of the BGP neighbor.
+     * (String) The name of the BGP neighbor.
      */
     bgpPeerName?: pulumi.Input<string | undefined>;
     /**
@@ -202,7 +206,7 @@ export interface BgpPeerState {
      */
     peerIpAddress?: pulumi.Input<string | undefined>;
     /**
-     * Status of BGP neighbors.
+     * (String) Status of BGP neighbors.
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -212,7 +216,9 @@ export interface BgpPeerState {
  */
 export interface BgpPeerArgs {
     /**
-     * The BFD hop count. Valid values: `1` to `255`. **NOTE:** The attribute is valid when the attribute `enableBfd` is `true`. The parameter specifies the maximum number of network devices that a packet can traverse from the source to the destination. You can set a proper value based on the factors that affect the physical connection.
+     * The BFD hop count. Valid values: `1` to `255`.
+     *
+     * > **NOTE:** The attribute is valid when the attribute `enableBfd` is `true`. The parameter specifies the maximum number of network devices that a packet can traverse from the source to the destination. You can set a proper value based on the factors that affect the physical connection.
      */
     bfdMultiHop?: pulumi.Input<number | undefined>;
     /**

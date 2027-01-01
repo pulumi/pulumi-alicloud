@@ -16,7 +16,7 @@ import (
 //
 // For information about DAS Switch Das Pro and how to use it, see [What is Switch Das Pro](https://www.alibabacloud.com/help/en/database-autonomy-service/latest/enabledaspro).
 //
-// > **NOTE:** Deprecated since v1.249.0.
+// > **DEPRECATED:** Deprecated since v1.249.0.
 //
 // > **DEPRECATED:**  This resource has been deprecated from version `1.249.0`.
 //
@@ -123,7 +123,7 @@ type SwitchDasPro struct {
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
 	// The storage duration of SQL Explorer data. Valid values: `30`, `180`, `365`, `1095`, `1825`. Unit: days. Default value: `30`.
 	SqlRetention pulumi.IntOutput `pulumi:"sqlRetention"`
-	// Whether the database instance has DAS professional.
+	// (Bool) Whether the database instance has DAS professional.
 	Status pulumi.BoolOutput `pulumi:"status"`
 	// The ID of the Alibaba Cloud account that is used to create the database instance.
 	UserId pulumi.StringOutput `pulumi:"userId"`
@@ -166,7 +166,7 @@ type switchDasProState struct {
 	InstanceId *string `pulumi:"instanceId"`
 	// The storage duration of SQL Explorer data. Valid values: `30`, `180`, `365`, `1095`, `1825`. Unit: days. Default value: `30`.
 	SqlRetention *int `pulumi:"sqlRetention"`
-	// Whether the database instance has DAS professional.
+	// (Bool) Whether the database instance has DAS professional.
 	Status *bool `pulumi:"status"`
 	// The ID of the Alibaba Cloud account that is used to create the database instance.
 	UserId *string `pulumi:"userId"`
@@ -177,7 +177,7 @@ type SwitchDasProState struct {
 	InstanceId pulumi.StringPtrInput
 	// The storage duration of SQL Explorer data. Valid values: `30`, `180`, `365`, `1095`, `1825`. Unit: days. Default value: `30`.
 	SqlRetention pulumi.IntPtrInput
-	// Whether the database instance has DAS professional.
+	// (Bool) Whether the database instance has DAS professional.
 	Status pulumi.BoolPtrInput
 	// The ID of the Alibaba Cloud account that is used to create the database instance.
 	UserId pulumi.StringPtrInput
@@ -309,7 +309,7 @@ func (o SwitchDasProOutput) SqlRetention() pulumi.IntOutput {
 	return o.ApplyT(func(v *SwitchDasPro) pulumi.IntOutput { return v.SqlRetention }).(pulumi.IntOutput)
 }
 
-// Whether the database instance has DAS professional.
+// (Bool) Whether the database instance has DAS professional.
 func (o SwitchDasProOutput) Status() pulumi.BoolOutput {
 	return o.ApplyT(func(v *SwitchDasPro) pulumi.BoolOutput { return v.Status }).(pulumi.BoolOutput)
 }

@@ -123,14 +123,14 @@ public class BucketCors extends com.pulumi.resources.CustomResource {
         return this.corsRules;
     }
     /**
-     * Specifies whether to return the Vary: Origin header. Valid values: true: returns the Vary: Origin header, regardless of whether the request is a cross-origin request or whether the cross-origin request succeeds. false: does not return the Vary: Origin header. This element is valid only when at least one CORS rule is configured.
+     * Specifies whether to return the Vary: Origin header. Valid values: `true`: returns the Vary: Origin header, regardless of whether the request is a cross-origin request or whether the cross-origin request succeeds. false: does not return the Vary: Origin header. This element is valid only when at least one CORS rule is configured.
      * 
      */
     @Export(name="responseVary", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> responseVary;
 
     /**
-     * @return Specifies whether to return the Vary: Origin header. Valid values: true: returns the Vary: Origin header, regardless of whether the request is a cross-origin request or whether the cross-origin request succeeds. false: does not return the Vary: Origin header. This element is valid only when at least one CORS rule is configured.
+     * @return Specifies whether to return the Vary: Origin header. Valid values: `true`: returns the Vary: Origin header, regardless of whether the request is a cross-origin request or whether the cross-origin request succeeds. false: does not return the Vary: Origin header. This element is valid only when at least one CORS rule is configured.
      * 
      */
     public Output<Boolean> responseVary() {

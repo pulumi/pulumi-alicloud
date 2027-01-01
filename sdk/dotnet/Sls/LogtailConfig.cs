@@ -133,7 +133,7 @@ namespace Pulumi.AliCloud.Sls
         public Output<string?> InputDetail { get; private set; } = null!;
 
         /// <summary>
-        /// Method of log entry
+        /// Method of log entry. Valid values: `Plugin`, `File`.
         /// </summary>
         [Output("inputType")]
         public Output<string?> InputType { get; private set; } = null!;
@@ -233,7 +233,7 @@ namespace Pulumi.AliCloud.Sls
         public Input<string>? InputDetail { get; set; }
 
         /// <summary>
-        /// Method of log entry
+        /// Method of log entry. Valid values: `Plugin`, `File`.
         /// </summary>
         [Input("inputType")]
         public Input<string>? InputType { get; set; }
@@ -295,7 +295,7 @@ namespace Pulumi.AliCloud.Sls
         public Input<string>? InputDetail { get; set; }
 
         /// <summary>
-        /// Method of log entry
+        /// Method of log entry. Valid values: `Plugin`, `File`.
         /// </summary>
         [Input("inputType")]
         public Input<string>? InputType { get; set; }

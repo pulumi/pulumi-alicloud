@@ -73,7 +73,7 @@ class GetUsersResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of ram user IDs.
+        (List) A list of ram user IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -86,7 +86,7 @@ class GetUsersResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of ram user's name.
+        (List) A list of ram user's name.
         """
         return pulumi.get(self, "names")
 
@@ -109,7 +109,7 @@ class GetUsersResult:
     @pulumi.getter
     def users(self) -> Sequence['outputs.GetUsersUserResult']:
         """
-        A list of users. Each element contains the following attributes:
+        A list of users.
         """
         return pulumi.get(self, "users")
 
@@ -164,22 +164,22 @@ def get_users(group_name: Optional[_builtins.str] = None,
         user_names=[default_user.name])
     default_policy = alicloud.ram.Policy("default",
         policy_name="ram-policy-example",
-        policy_document=\"\"\"\\t\\t\\t{
-    \\t\\t\\t\\t\\"Statement\\": [
-    \\t\\t\\t\\t {
-    \\t\\t\\t\\t\\t\\"Action\\": [
-    \\t\\t\\t\\t\\t\\"oss:ListObjects\\",
-    \\t\\t\\t\\t\\t\\"oss:ListObjects\\"
-    \\t\\t\\t  \\t\\t],
-    \\t\\t\\t  \\t\\t\\"Effect\\": \\"Deny\\",
-    \\t\\t\\t  \\t\\t\\"Resource\\": [
-    \\t\\t\\t\\t\\t\\t\\"acs:oss:*:*:mybucket\\",
-    \\t\\t\\t\\t\\t\\t\\"acs:oss:*:*:mybucket/*\\"
-    \\t\\t\\t  \\t\\t]
-    \\t\\t\\t\\t }
-    \\t\\t  \\t\\t],
-    \\t\\t\\t\\t\\"Version\\": \\"1\\"
-    \\t\\t\\t}
+        policy_document=\"\"\"   {
+        \\"Statement\\": [
+         {
+         \\"Action\\": [
+         \\"oss:ListObjects\\",
+         \\"oss:ListObjects\\"
+           ],
+           \\"Effect\\": \\"Deny\\",
+           \\"Resource\\": [
+          \\"acs:oss:*:*:mybucket\\",
+          \\"acs:oss:*:*:mybucket/*\\"
+           ]
+         }
+          ],
+        \\"Version\\": \\"1\\"
+       }
     \"\"\",
         description="this is a policy example",
         force=True)
@@ -256,22 +256,22 @@ def get_users_output(group_name: pulumi.Input[Optional[_builtins.str]] = None,
         user_names=[default_user.name])
     default_policy = alicloud.ram.Policy("default",
         policy_name="ram-policy-example",
-        policy_document=\"\"\"\\t\\t\\t{
-    \\t\\t\\t\\t\\"Statement\\": [
-    \\t\\t\\t\\t {
-    \\t\\t\\t\\t\\t\\"Action\\": [
-    \\t\\t\\t\\t\\t\\"oss:ListObjects\\",
-    \\t\\t\\t\\t\\t\\"oss:ListObjects\\"
-    \\t\\t\\t  \\t\\t],
-    \\t\\t\\t  \\t\\t\\"Effect\\": \\"Deny\\",
-    \\t\\t\\t  \\t\\t\\"Resource\\": [
-    \\t\\t\\t\\t\\t\\t\\"acs:oss:*:*:mybucket\\",
-    \\t\\t\\t\\t\\t\\t\\"acs:oss:*:*:mybucket/*\\"
-    \\t\\t\\t  \\t\\t]
-    \\t\\t\\t\\t }
-    \\t\\t  \\t\\t],
-    \\t\\t\\t\\t\\"Version\\": \\"1\\"
-    \\t\\t\\t}
+        policy_document=\"\"\"   {
+        \\"Statement\\": [
+         {
+         \\"Action\\": [
+         \\"oss:ListObjects\\",
+         \\"oss:ListObjects\\"
+           ],
+           \\"Effect\\": \\"Deny\\",
+           \\"Resource\\": [
+          \\"acs:oss:*:*:mybucket\\",
+          \\"acs:oss:*:*:mybucket/*\\"
+           ]
+         }
+          ],
+        \\"Version\\": \\"1\\"
+       }
     \"\"\",
         description="this is a policy example",
         force=True)

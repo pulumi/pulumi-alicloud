@@ -69,7 +69,7 @@ export interface GetContactsArgs {
  */
 export interface GetContactsResult {
     /**
-     * A list of Contact Entries. Each element contains the following attributes:
+     * A list of Contact Entries.
      */
     readonly contacts: outputs.sslcertificatesservice.GetContactsContact[];
     readonly enableDetails?: boolean;
@@ -78,11 +78,11 @@ export interface GetContactsResult {
      */
     readonly id: string;
     /**
-     * A list of Contact IDs.
+     * (List) A list of Contact IDs.
      */
     readonly ids: string[];
     /**
-     * The name of the contact.
+     * (String) The name of the contact.
      */
     readonly name?: string;
     readonly outputFile?: string;

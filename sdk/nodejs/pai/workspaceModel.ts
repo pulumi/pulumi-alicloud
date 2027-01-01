@@ -147,6 +147,10 @@ export class WorkspaceModel extends pulumi.CustomResource {
      */
     declare public readonly origin: pulumi.Output<string | undefined>;
     /**
+     * The parameter size. Unit: M (million parameters). A value of `0` is treated as unset. Removing this argument keeps the current value.
+     */
+    declare public readonly parameterSize: pulumi.Output<number>;
+    /**
      * The task of the model. Describes the specific problem that the model solves. Example: text-classification.
      */
     declare public readonly task: pulumi.Output<string | undefined>;
@@ -178,6 +182,7 @@ export class WorkspaceModel extends pulumi.CustomResource {
             resourceInputs["modelType"] = state?.modelType;
             resourceInputs["orderNumber"] = state?.orderNumber;
             resourceInputs["origin"] = state?.origin;
+            resourceInputs["parameterSize"] = state?.parameterSize;
             resourceInputs["task"] = state?.task;
             resourceInputs["workspaceId"] = state?.workspaceId;
         } else {
@@ -195,6 +200,7 @@ export class WorkspaceModel extends pulumi.CustomResource {
             resourceInputs["modelType"] = args?.modelType;
             resourceInputs["orderNumber"] = args?.orderNumber;
             resourceInputs["origin"] = args?.origin;
+            resourceInputs["parameterSize"] = args?.parameterSize;
             resourceInputs["task"] = args?.task;
             resourceInputs["workspaceId"] = args?.workspaceId;
         }
@@ -249,6 +255,10 @@ export interface WorkspaceModelState {
      * The source of the model. The community or organization to which the source model belongs, such as ModelScope or HuggingFace.
      */
     origin?: pulumi.Input<string | undefined>;
+    /**
+     * The parameter size. Unit: M (million parameters). A value of `0` is treated as unset. Removing this argument keeps the current value.
+     */
+    parameterSize?: pulumi.Input<number | undefined>;
     /**
      * The task of the model. Describes the specific problem that the model solves. Example: text-classification.
      */
@@ -305,6 +315,10 @@ export interface WorkspaceModelArgs {
      * The source of the model. The community or organization to which the source model belongs, such as ModelScope or HuggingFace.
      */
     origin?: pulumi.Input<string | undefined>;
+    /**
+     * The parameter size. Unit: M (million parameters). A value of `0` is treated as unset. Removing this argument keeps the current value.
+     */
+    parameterSize?: pulumi.Input<number | undefined>;
     /**
      * The task of the model. Describes the specific problem that the model solves. Example: text-classification.
      */

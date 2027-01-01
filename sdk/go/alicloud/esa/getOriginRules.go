@@ -116,23 +116,23 @@ type GetOriginRulesArgs struct {
 
 // A collection of values returned by getOriginRules.
 type GetOriginRulesResult struct {
-	// The ID of the Configuration.
+	// (String) The ID of the Configuration.
 	ConfigId *string `pulumi:"configId"`
-	// The type of the Configuration.
+	// (String) The type of the Configuration.
 	ConfigType *string `pulumi:"configType"`
 	// The provider-assigned unique ID for this managed resource.
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Origin Rule names.
+	// (List) A list of Origin Rule names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// Rule name.
+	// (String) Rule name.
 	RuleName *string `pulumi:"ruleName"`
-	// A list of Origin Rules. Each element contains the following attributes:
+	// A list of Origin Rules.
 	Rules  []GetOriginRulesRule `pulumi:"rules"`
 	SiteId string               `pulumi:"siteId"`
-	// The version of the site.
+	// (Int) The version of the site.
 	SiteVersion *int `pulumi:"siteVersion"`
 }
 
@@ -180,12 +180,12 @@ func (o GetOriginRulesResultOutput) ToGetOriginRulesResultOutputWithContext(ctx 
 	return o
 }
 
-// The ID of the Configuration.
+// (String) The ID of the Configuration.
 func (o GetOriginRulesResultOutput) ConfigId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetOriginRulesResult) *string { return v.ConfigId }).(pulumi.StringPtrOutput)
 }
 
-// The type of the Configuration.
+// (String) The type of the Configuration.
 func (o GetOriginRulesResultOutput) ConfigType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetOriginRulesResult) *string { return v.ConfigType }).(pulumi.StringPtrOutput)
 }
@@ -203,7 +203,7 @@ func (o GetOriginRulesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetOriginRulesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Origin Rule names.
+// (List) A list of Origin Rule names.
 func (o GetOriginRulesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetOriginRulesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -212,12 +212,12 @@ func (o GetOriginRulesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetOriginRulesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// Rule name.
+// (String) Rule name.
 func (o GetOriginRulesResultOutput) RuleName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetOriginRulesResult) *string { return v.RuleName }).(pulumi.StringPtrOutput)
 }
 
-// A list of Origin Rules. Each element contains the following attributes:
+// A list of Origin Rules.
 func (o GetOriginRulesResultOutput) Rules() GetOriginRulesRuleArrayOutput {
 	return o.ApplyT(func(v GetOriginRulesResult) []GetOriginRulesRule { return v.Rules }).(GetOriginRulesRuleArrayOutput)
 }
@@ -226,7 +226,7 @@ func (o GetOriginRulesResultOutput) SiteId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOriginRulesResult) string { return v.SiteId }).(pulumi.StringOutput)
 }
 
-// The version of the site.
+// (Int) The version of the site.
 func (o GetOriginRulesResultOutput) SiteVersion() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetOriginRulesResult) *int { return v.SiteVersion }).(pulumi.IntPtrOutput)
 }

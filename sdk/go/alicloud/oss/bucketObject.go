@@ -120,25 +120,25 @@ import (
 type BucketObject struct {
 	pulumi.CustomResourceState
 
-	// The [canned ACL](https://www.alibabacloud.com/help/doc-detail/52284.htm) to apply. Defaults to `private`.
+	// The [canned ACL](https://www.alibabacloud.com/help/doc-detail/52284.htm) to apply. Defaults to `private`. Valid values: `private`, `public-read`, `public-read-write`.
 	Acl pulumi.StringPtrOutput `pulumi:"acl"`
 	// The name of the bucket to put the file in.
 	Bucket pulumi.StringOutput `pulumi:"bucket"`
 	// Specifies caching behavior along the request/reply chain. Read [RFC2616 Cache-Control](https://www.ietf.org/rfc/rfc2616.txt) for further details.
 	CacheControl pulumi.StringPtrOutput `pulumi:"cacheControl"`
-	// The literal content being uploaded to the bucket.
+	// The literal content being uploaded to the bucket. It conflicts with `source`.
 	Content pulumi.StringPtrOutput `pulumi:"content"`
 	// Specifies presentational information for the object. Read [RFC2616 Content-Disposition](https://www.ietf.org/rfc/rfc2616.txt) for further details.
 	ContentDisposition pulumi.StringPtrOutput `pulumi:"contentDisposition"`
 	// Specifies what content encodings have been applied to the object and thus what decoding mechanisms must be applied to obtain the media-type referenced by the Content-Type header field. Read [RFC2616 Content-Encoding](https://www.ietf.org/rfc/rfc2616.txt) for further details.
 	ContentEncoding pulumi.StringPtrOutput `pulumi:"contentEncoding"`
-	// the content length of request.
+	// (String) the content length of request.
 	ContentLength pulumi.StringOutput `pulumi:"contentLength"`
 	// The MD5 digest of the content for OSS data-integrity verification. Accepts a 32-character **hex** MD5 digest (as produced by Terraform's `md5()` and `filemd5()` functions; the provider converts it to base64), or a **base64**-encoded MD5 digest (RFC 1864, 16 bytes). Values that are neither a valid hex MD5 digest nor valid base64 are rejected by the provider. Read [MD5](https://www.alibabacloud.com/help/doc-detail/31978.htm) for the computing method.
 	ContentMd5 pulumi.StringPtrOutput `pulumi:"contentMd5"`
 	// A standard MIME type describing the format of the object data, e.g. application/octet-stream. All Valid MIME Types are valid for this input.
 	ContentType pulumi.StringOutput `pulumi:"contentType"`
-	// the ETag generated for the object (an MD5 sum of the object content).
+	// (String) the ETag generated for the object (an MD5 sum of the object content).
 	Etag pulumi.StringOutput `pulumi:"etag"`
 	// Specifies expire date for the the request/response. Read [RFC2616 Expires](https://www.ietf.org/rfc/rfc2616.txt) for further details.
 	Expires pulumi.StringPtrOutput `pulumi:"expires"`
@@ -146,17 +146,15 @@ type BucketObject struct {
 	Key pulumi.StringOutput `pulumi:"key"`
 	// Specifies the primary key managed by KMS. This parameter is valid when the value of `serverSideEncryption` is set to KMS.
 	KmsKeyId pulumi.StringPtrOutput `pulumi:"kmsKeyId"`
-	// The retention mode of the object worm policy. Valid value: `COMPLIANCE`. Must be set together with `objectWormRetainUntilDate`. The bucket must have object worm enabled. **Note: The parameter is immutable after resource creation.** Updating `objectWormRetainUntilDate` calls `PutObjectRetention` and does not re-upload the object.
+	// The retention mode of the object worm policy. Valid value: `COMPLIANCE`. Must be set together with `objectWormRetainUntilDate`. The bucket must have object worm enabled. **Note: The parameter is immutable after resource creation.** Updating `objectWormRetainUntilDate` calls `PutObjectRetention` and does not re-upload the object. Valid values: `COMPLIANCE`. This parameter must be specified together with `objectWormRetainUntilDate`.
 	ObjectWormMode pulumi.StringOutput `pulumi:"objectWormMode"`
-	// The UTC time at which the object retention expires, in ISO8601 format with millisecond precision (for example `2026-09-30T00:00:00.000Z`). Must be set together with `objectWormMode`.
-	//
-	// > **Note:** Either `source` or `content` must be provided to specify the bucket content. These two arguments are mutually-exclusive.
+	// The UTC time at which the object retention expires, in ISO8601 format with millisecond precision (for example `2026-09-30T00:00:00.000Z`). Must be set together with `objectWormMode`. This parameter must be specified together with `objectWormMode`.
 	ObjectWormRetainUntilDate pulumi.StringOutput `pulumi:"objectWormRetainUntilDate"`
 	// Specifies server-side encryption of the object in OSS. Valid values are `AES256`, `KMS`. Default value is `AES256`.
 	ServerSideEncryption pulumi.StringPtrOutput `pulumi:"serverSideEncryption"`
-	// The path to the source file being uploaded to the bucket.
+	// The path to the source file being uploaded to the bucket. It conflicts with `content`.
 	Source pulumi.StringPtrOutput `pulumi:"source"`
-	// A unique version ID value for the object, if bucket versioning is enabled.
+	// (String) A unique version ID value for the object, if bucket versioning is enabled.
 	VersionId pulumi.StringOutput `pulumi:"versionId"`
 }
 
@@ -196,25 +194,25 @@ func GetBucketObject(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering BucketObject resources.
 type bucketObjectState struct {
-	// The [canned ACL](https://www.alibabacloud.com/help/doc-detail/52284.htm) to apply. Defaults to `private`.
+	// The [canned ACL](https://www.alibabacloud.com/help/doc-detail/52284.htm) to apply. Defaults to `private`. Valid values: `private`, `public-read`, `public-read-write`.
 	Acl *string `pulumi:"acl"`
 	// The name of the bucket to put the file in.
 	Bucket *string `pulumi:"bucket"`
 	// Specifies caching behavior along the request/reply chain. Read [RFC2616 Cache-Control](https://www.ietf.org/rfc/rfc2616.txt) for further details.
 	CacheControl *string `pulumi:"cacheControl"`
-	// The literal content being uploaded to the bucket.
+	// The literal content being uploaded to the bucket. It conflicts with `source`.
 	Content *string `pulumi:"content"`
 	// Specifies presentational information for the object. Read [RFC2616 Content-Disposition](https://www.ietf.org/rfc/rfc2616.txt) for further details.
 	ContentDisposition *string `pulumi:"contentDisposition"`
 	// Specifies what content encodings have been applied to the object and thus what decoding mechanisms must be applied to obtain the media-type referenced by the Content-Type header field. Read [RFC2616 Content-Encoding](https://www.ietf.org/rfc/rfc2616.txt) for further details.
 	ContentEncoding *string `pulumi:"contentEncoding"`
-	// the content length of request.
+	// (String) the content length of request.
 	ContentLength *string `pulumi:"contentLength"`
 	// The MD5 digest of the content for OSS data-integrity verification. Accepts a 32-character **hex** MD5 digest (as produced by Terraform's `md5()` and `filemd5()` functions; the provider converts it to base64), or a **base64**-encoded MD5 digest (RFC 1864, 16 bytes). Values that are neither a valid hex MD5 digest nor valid base64 are rejected by the provider. Read [MD5](https://www.alibabacloud.com/help/doc-detail/31978.htm) for the computing method.
 	ContentMd5 *string `pulumi:"contentMd5"`
 	// A standard MIME type describing the format of the object data, e.g. application/octet-stream. All Valid MIME Types are valid for this input.
 	ContentType *string `pulumi:"contentType"`
-	// the ETag generated for the object (an MD5 sum of the object content).
+	// (String) the ETag generated for the object (an MD5 sum of the object content).
 	Etag *string `pulumi:"etag"`
 	// Specifies expire date for the the request/response. Read [RFC2616 Expires](https://www.ietf.org/rfc/rfc2616.txt) for further details.
 	Expires *string `pulumi:"expires"`
@@ -222,40 +220,38 @@ type bucketObjectState struct {
 	Key *string `pulumi:"key"`
 	// Specifies the primary key managed by KMS. This parameter is valid when the value of `serverSideEncryption` is set to KMS.
 	KmsKeyId *string `pulumi:"kmsKeyId"`
-	// The retention mode of the object worm policy. Valid value: `COMPLIANCE`. Must be set together with `objectWormRetainUntilDate`. The bucket must have object worm enabled. **Note: The parameter is immutable after resource creation.** Updating `objectWormRetainUntilDate` calls `PutObjectRetention` and does not re-upload the object.
+	// The retention mode of the object worm policy. Valid value: `COMPLIANCE`. Must be set together with `objectWormRetainUntilDate`. The bucket must have object worm enabled. **Note: The parameter is immutable after resource creation.** Updating `objectWormRetainUntilDate` calls `PutObjectRetention` and does not re-upload the object. Valid values: `COMPLIANCE`. This parameter must be specified together with `objectWormRetainUntilDate`.
 	ObjectWormMode *string `pulumi:"objectWormMode"`
-	// The UTC time at which the object retention expires, in ISO8601 format with millisecond precision (for example `2026-09-30T00:00:00.000Z`). Must be set together with `objectWormMode`.
-	//
-	// > **Note:** Either `source` or `content` must be provided to specify the bucket content. These two arguments are mutually-exclusive.
+	// The UTC time at which the object retention expires, in ISO8601 format with millisecond precision (for example `2026-09-30T00:00:00.000Z`). Must be set together with `objectWormMode`. This parameter must be specified together with `objectWormMode`.
 	ObjectWormRetainUntilDate *string `pulumi:"objectWormRetainUntilDate"`
 	// Specifies server-side encryption of the object in OSS. Valid values are `AES256`, `KMS`. Default value is `AES256`.
 	ServerSideEncryption *string `pulumi:"serverSideEncryption"`
-	// The path to the source file being uploaded to the bucket.
+	// The path to the source file being uploaded to the bucket. It conflicts with `content`.
 	Source *string `pulumi:"source"`
-	// A unique version ID value for the object, if bucket versioning is enabled.
+	// (String) A unique version ID value for the object, if bucket versioning is enabled.
 	VersionId *string `pulumi:"versionId"`
 }
 
 type BucketObjectState struct {
-	// The [canned ACL](https://www.alibabacloud.com/help/doc-detail/52284.htm) to apply. Defaults to `private`.
+	// The [canned ACL](https://www.alibabacloud.com/help/doc-detail/52284.htm) to apply. Defaults to `private`. Valid values: `private`, `public-read`, `public-read-write`.
 	Acl pulumi.StringPtrInput
 	// The name of the bucket to put the file in.
 	Bucket pulumi.StringPtrInput
 	// Specifies caching behavior along the request/reply chain. Read [RFC2616 Cache-Control](https://www.ietf.org/rfc/rfc2616.txt) for further details.
 	CacheControl pulumi.StringPtrInput
-	// The literal content being uploaded to the bucket.
+	// The literal content being uploaded to the bucket. It conflicts with `source`.
 	Content pulumi.StringPtrInput
 	// Specifies presentational information for the object. Read [RFC2616 Content-Disposition](https://www.ietf.org/rfc/rfc2616.txt) for further details.
 	ContentDisposition pulumi.StringPtrInput
 	// Specifies what content encodings have been applied to the object and thus what decoding mechanisms must be applied to obtain the media-type referenced by the Content-Type header field. Read [RFC2616 Content-Encoding](https://www.ietf.org/rfc/rfc2616.txt) for further details.
 	ContentEncoding pulumi.StringPtrInput
-	// the content length of request.
+	// (String) the content length of request.
 	ContentLength pulumi.StringPtrInput
 	// The MD5 digest of the content for OSS data-integrity verification. Accepts a 32-character **hex** MD5 digest (as produced by Terraform's `md5()` and `filemd5()` functions; the provider converts it to base64), or a **base64**-encoded MD5 digest (RFC 1864, 16 bytes). Values that are neither a valid hex MD5 digest nor valid base64 are rejected by the provider. Read [MD5](https://www.alibabacloud.com/help/doc-detail/31978.htm) for the computing method.
 	ContentMd5 pulumi.StringPtrInput
 	// A standard MIME type describing the format of the object data, e.g. application/octet-stream. All Valid MIME Types are valid for this input.
 	ContentType pulumi.StringPtrInput
-	// the ETag generated for the object (an MD5 sum of the object content).
+	// (String) the ETag generated for the object (an MD5 sum of the object content).
 	Etag pulumi.StringPtrInput
 	// Specifies expire date for the the request/response. Read [RFC2616 Expires](https://www.ietf.org/rfc/rfc2616.txt) for further details.
 	Expires pulumi.StringPtrInput
@@ -263,17 +259,15 @@ type BucketObjectState struct {
 	Key pulumi.StringPtrInput
 	// Specifies the primary key managed by KMS. This parameter is valid when the value of `serverSideEncryption` is set to KMS.
 	KmsKeyId pulumi.StringPtrInput
-	// The retention mode of the object worm policy. Valid value: `COMPLIANCE`. Must be set together with `objectWormRetainUntilDate`. The bucket must have object worm enabled. **Note: The parameter is immutable after resource creation.** Updating `objectWormRetainUntilDate` calls `PutObjectRetention` and does not re-upload the object.
+	// The retention mode of the object worm policy. Valid value: `COMPLIANCE`. Must be set together with `objectWormRetainUntilDate`. The bucket must have object worm enabled. **Note: The parameter is immutable after resource creation.** Updating `objectWormRetainUntilDate` calls `PutObjectRetention` and does not re-upload the object. Valid values: `COMPLIANCE`. This parameter must be specified together with `objectWormRetainUntilDate`.
 	ObjectWormMode pulumi.StringPtrInput
-	// The UTC time at which the object retention expires, in ISO8601 format with millisecond precision (for example `2026-09-30T00:00:00.000Z`). Must be set together with `objectWormMode`.
-	//
-	// > **Note:** Either `source` or `content` must be provided to specify the bucket content. These two arguments are mutually-exclusive.
+	// The UTC time at which the object retention expires, in ISO8601 format with millisecond precision (for example `2026-09-30T00:00:00.000Z`). Must be set together with `objectWormMode`. This parameter must be specified together with `objectWormMode`.
 	ObjectWormRetainUntilDate pulumi.StringPtrInput
 	// Specifies server-side encryption of the object in OSS. Valid values are `AES256`, `KMS`. Default value is `AES256`.
 	ServerSideEncryption pulumi.StringPtrInput
-	// The path to the source file being uploaded to the bucket.
+	// The path to the source file being uploaded to the bucket. It conflicts with `content`.
 	Source pulumi.StringPtrInput
-	// A unique version ID value for the object, if bucket versioning is enabled.
+	// (String) A unique version ID value for the object, if bucket versioning is enabled.
 	VersionId pulumi.StringPtrInput
 }
 
@@ -288,13 +282,13 @@ func BucketObjectExists(ctx *pulumi.Context,
 }
 
 type bucketObjectArgs struct {
-	// The [canned ACL](https://www.alibabacloud.com/help/doc-detail/52284.htm) to apply. Defaults to `private`.
+	// The [canned ACL](https://www.alibabacloud.com/help/doc-detail/52284.htm) to apply. Defaults to `private`. Valid values: `private`, `public-read`, `public-read-write`.
 	Acl *string `pulumi:"acl"`
 	// The name of the bucket to put the file in.
 	Bucket string `pulumi:"bucket"`
 	// Specifies caching behavior along the request/reply chain. Read [RFC2616 Cache-Control](https://www.ietf.org/rfc/rfc2616.txt) for further details.
 	CacheControl *string `pulumi:"cacheControl"`
-	// The literal content being uploaded to the bucket.
+	// The literal content being uploaded to the bucket. It conflicts with `source`.
 	Content *string `pulumi:"content"`
 	// Specifies presentational information for the object. Read [RFC2616 Content-Disposition](https://www.ietf.org/rfc/rfc2616.txt) for further details.
 	ContentDisposition *string `pulumi:"contentDisposition"`
@@ -310,27 +304,25 @@ type bucketObjectArgs struct {
 	Key string `pulumi:"key"`
 	// Specifies the primary key managed by KMS. This parameter is valid when the value of `serverSideEncryption` is set to KMS.
 	KmsKeyId *string `pulumi:"kmsKeyId"`
-	// The retention mode of the object worm policy. Valid value: `COMPLIANCE`. Must be set together with `objectWormRetainUntilDate`. The bucket must have object worm enabled. **Note: The parameter is immutable after resource creation.** Updating `objectWormRetainUntilDate` calls `PutObjectRetention` and does not re-upload the object.
+	// The retention mode of the object worm policy. Valid value: `COMPLIANCE`. Must be set together with `objectWormRetainUntilDate`. The bucket must have object worm enabled. **Note: The parameter is immutable after resource creation.** Updating `objectWormRetainUntilDate` calls `PutObjectRetention` and does not re-upload the object. Valid values: `COMPLIANCE`. This parameter must be specified together with `objectWormRetainUntilDate`.
 	ObjectWormMode *string `pulumi:"objectWormMode"`
-	// The UTC time at which the object retention expires, in ISO8601 format with millisecond precision (for example `2026-09-30T00:00:00.000Z`). Must be set together with `objectWormMode`.
-	//
-	// > **Note:** Either `source` or `content` must be provided to specify the bucket content. These two arguments are mutually-exclusive.
+	// The UTC time at which the object retention expires, in ISO8601 format with millisecond precision (for example `2026-09-30T00:00:00.000Z`). Must be set together with `objectWormMode`. This parameter must be specified together with `objectWormMode`.
 	ObjectWormRetainUntilDate *string `pulumi:"objectWormRetainUntilDate"`
 	// Specifies server-side encryption of the object in OSS. Valid values are `AES256`, `KMS`. Default value is `AES256`.
 	ServerSideEncryption *string `pulumi:"serverSideEncryption"`
-	// The path to the source file being uploaded to the bucket.
+	// The path to the source file being uploaded to the bucket. It conflicts with `content`.
 	Source *string `pulumi:"source"`
 }
 
 // The set of arguments for constructing a BucketObject resource.
 type BucketObjectArgs struct {
-	// The [canned ACL](https://www.alibabacloud.com/help/doc-detail/52284.htm) to apply. Defaults to `private`.
+	// The [canned ACL](https://www.alibabacloud.com/help/doc-detail/52284.htm) to apply. Defaults to `private`. Valid values: `private`, `public-read`, `public-read-write`.
 	Acl pulumi.StringPtrInput
 	// The name of the bucket to put the file in.
 	Bucket pulumi.StringInput
 	// Specifies caching behavior along the request/reply chain. Read [RFC2616 Cache-Control](https://www.ietf.org/rfc/rfc2616.txt) for further details.
 	CacheControl pulumi.StringPtrInput
-	// The literal content being uploaded to the bucket.
+	// The literal content being uploaded to the bucket. It conflicts with `source`.
 	Content pulumi.StringPtrInput
 	// Specifies presentational information for the object. Read [RFC2616 Content-Disposition](https://www.ietf.org/rfc/rfc2616.txt) for further details.
 	ContentDisposition pulumi.StringPtrInput
@@ -346,15 +338,13 @@ type BucketObjectArgs struct {
 	Key pulumi.StringInput
 	// Specifies the primary key managed by KMS. This parameter is valid when the value of `serverSideEncryption` is set to KMS.
 	KmsKeyId pulumi.StringPtrInput
-	// The retention mode of the object worm policy. Valid value: `COMPLIANCE`. Must be set together with `objectWormRetainUntilDate`. The bucket must have object worm enabled. **Note: The parameter is immutable after resource creation.** Updating `objectWormRetainUntilDate` calls `PutObjectRetention` and does not re-upload the object.
+	// The retention mode of the object worm policy. Valid value: `COMPLIANCE`. Must be set together with `objectWormRetainUntilDate`. The bucket must have object worm enabled. **Note: The parameter is immutable after resource creation.** Updating `objectWormRetainUntilDate` calls `PutObjectRetention` and does not re-upload the object. Valid values: `COMPLIANCE`. This parameter must be specified together with `objectWormRetainUntilDate`.
 	ObjectWormMode pulumi.StringPtrInput
-	// The UTC time at which the object retention expires, in ISO8601 format with millisecond precision (for example `2026-09-30T00:00:00.000Z`). Must be set together with `objectWormMode`.
-	//
-	// > **Note:** Either `source` or `content` must be provided to specify the bucket content. These two arguments are mutually-exclusive.
+	// The UTC time at which the object retention expires, in ISO8601 format with millisecond precision (for example `2026-09-30T00:00:00.000Z`). Must be set together with `objectWormMode`. This parameter must be specified together with `objectWormMode`.
 	ObjectWormRetainUntilDate pulumi.StringPtrInput
 	// Specifies server-side encryption of the object in OSS. Valid values are `AES256`, `KMS`. Default value is `AES256`.
 	ServerSideEncryption pulumi.StringPtrInput
-	// The path to the source file being uploaded to the bucket.
+	// The path to the source file being uploaded to the bucket. It conflicts with `content`.
 	Source pulumi.StringPtrInput
 }
 
@@ -445,7 +435,7 @@ func (o BucketObjectOutput) ToBucketObjectOutputWithContext(ctx context.Context)
 	return o
 }
 
-// The [canned ACL](https://www.alibabacloud.com/help/doc-detail/52284.htm) to apply. Defaults to `private`.
+// The [canned ACL](https://www.alibabacloud.com/help/doc-detail/52284.htm) to apply. Defaults to `private`. Valid values: `private`, `public-read`, `public-read-write`.
 func (o BucketObjectOutput) Acl() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *BucketObject) pulumi.StringPtrOutput { return v.Acl }).(pulumi.StringPtrOutput)
 }
@@ -460,7 +450,7 @@ func (o BucketObjectOutput) CacheControl() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *BucketObject) pulumi.StringPtrOutput { return v.CacheControl }).(pulumi.StringPtrOutput)
 }
 
-// The literal content being uploaded to the bucket.
+// The literal content being uploaded to the bucket. It conflicts with `source`.
 func (o BucketObjectOutput) Content() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *BucketObject) pulumi.StringPtrOutput { return v.Content }).(pulumi.StringPtrOutput)
 }
@@ -475,7 +465,7 @@ func (o BucketObjectOutput) ContentEncoding() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *BucketObject) pulumi.StringPtrOutput { return v.ContentEncoding }).(pulumi.StringPtrOutput)
 }
 
-// the content length of request.
+// (String) the content length of request.
 func (o BucketObjectOutput) ContentLength() pulumi.StringOutput {
 	return o.ApplyT(func(v *BucketObject) pulumi.StringOutput { return v.ContentLength }).(pulumi.StringOutput)
 }
@@ -490,7 +480,7 @@ func (o BucketObjectOutput) ContentType() pulumi.StringOutput {
 	return o.ApplyT(func(v *BucketObject) pulumi.StringOutput { return v.ContentType }).(pulumi.StringOutput)
 }
 
-// the ETag generated for the object (an MD5 sum of the object content).
+// (String) the ETag generated for the object (an MD5 sum of the object content).
 func (o BucketObjectOutput) Etag() pulumi.StringOutput {
 	return o.ApplyT(func(v *BucketObject) pulumi.StringOutput { return v.Etag }).(pulumi.StringOutput)
 }
@@ -510,14 +500,12 @@ func (o BucketObjectOutput) KmsKeyId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *BucketObject) pulumi.StringPtrOutput { return v.KmsKeyId }).(pulumi.StringPtrOutput)
 }
 
-// The retention mode of the object worm policy. Valid value: `COMPLIANCE`. Must be set together with `objectWormRetainUntilDate`. The bucket must have object worm enabled. **Note: The parameter is immutable after resource creation.** Updating `objectWormRetainUntilDate` calls `PutObjectRetention` and does not re-upload the object.
+// The retention mode of the object worm policy. Valid value: `COMPLIANCE`. Must be set together with `objectWormRetainUntilDate`. The bucket must have object worm enabled. **Note: The parameter is immutable after resource creation.** Updating `objectWormRetainUntilDate` calls `PutObjectRetention` and does not re-upload the object. Valid values: `COMPLIANCE`. This parameter must be specified together with `objectWormRetainUntilDate`.
 func (o BucketObjectOutput) ObjectWormMode() pulumi.StringOutput {
 	return o.ApplyT(func(v *BucketObject) pulumi.StringOutput { return v.ObjectWormMode }).(pulumi.StringOutput)
 }
 
-// The UTC time at which the object retention expires, in ISO8601 format with millisecond precision (for example `2026-09-30T00:00:00.000Z`). Must be set together with `objectWormMode`.
-//
-// > **Note:** Either `source` or `content` must be provided to specify the bucket content. These two arguments are mutually-exclusive.
+// The UTC time at which the object retention expires, in ISO8601 format with millisecond precision (for example `2026-09-30T00:00:00.000Z`). Must be set together with `objectWormMode`. This parameter must be specified together with `objectWormMode`.
 func (o BucketObjectOutput) ObjectWormRetainUntilDate() pulumi.StringOutput {
 	return o.ApplyT(func(v *BucketObject) pulumi.StringOutput { return v.ObjectWormRetainUntilDate }).(pulumi.StringOutput)
 }
@@ -527,12 +515,12 @@ func (o BucketObjectOutput) ServerSideEncryption() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *BucketObject) pulumi.StringPtrOutput { return v.ServerSideEncryption }).(pulumi.StringPtrOutput)
 }
 
-// The path to the source file being uploaded to the bucket.
+// The path to the source file being uploaded to the bucket. It conflicts with `content`.
 func (o BucketObjectOutput) Source() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *BucketObject) pulumi.StringPtrOutput { return v.Source }).(pulumi.StringPtrOutput)
 }
 
-// A unique version ID value for the object, if bucket versioning is enabled.
+// (String) A unique version ID value for the object, if bucket versioning is enabled.
 func (o BucketObjectOutput) VersionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *BucketObject) pulumi.StringOutput { return v.VersionId }).(pulumi.StringOutput)
 }

@@ -32,14 +32,14 @@ public final class BucketStyleArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Style category, valid values: image, document, video.
+     * Style category, valid values: `image`, `document`, `video`.
      * 
      */
     @Import(name="category")
     private @Nullable Output<String> category;
 
     /**
-     * @return Style category, valid values: image, document, video.
+     * @return Style category, valid values: `image`, `document`, `video`.
      * 
      */
     public Optional<Output<String>> category() {
@@ -125,7 +125,7 @@ public final class BucketStyleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param category Style category, valid values: image, document, video.
+         * @param category Style category, valid values: `image`, `document`, `video`.
          * 
          * @return builder
          * 
@@ -136,7 +136,7 @@ public final class BucketStyleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param category Style category, valid values: image, document, video.
+         * @param category Style category, valid values: `image`, `document`, `video`.
          * 
          * @return builder
          * 

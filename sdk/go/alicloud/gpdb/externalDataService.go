@@ -112,19 +112,19 @@ import (
 type ExternalDataService struct {
 	pulumi.CustomResourceState
 
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Instance ID
 	DbInstanceId pulumi.StringOutput `pulumi:"dbInstanceId"`
 	// Service Description
 	ServiceDescription pulumi.StringPtrOutput `pulumi:"serviceDescription"`
-	// Service ID
+	// (Int) Service ID
 	ServiceId pulumi.IntOutput `pulumi:"serviceId"`
 	// Service Name
 	ServiceName pulumi.StringOutput `pulumi:"serviceName"`
-	// Service Specifications
+	// The service specification in CU (compute units). The supported value is `8`.
 	ServiceSpec pulumi.StringOutput `pulumi:"serviceSpec"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -167,36 +167,36 @@ func GetExternalDataService(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering ExternalDataService resources.
 type externalDataServiceState struct {
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime *string `pulumi:"createTime"`
 	// Instance ID
 	DbInstanceId *string `pulumi:"dbInstanceId"`
 	// Service Description
 	ServiceDescription *string `pulumi:"serviceDescription"`
-	// Service ID
+	// (Int) Service ID
 	ServiceId *int `pulumi:"serviceId"`
 	// Service Name
 	ServiceName *string `pulumi:"serviceName"`
-	// Service Specifications
+	// The service specification in CU (compute units). The supported value is `8`.
 	ServiceSpec *string `pulumi:"serviceSpec"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status *string `pulumi:"status"`
 }
 
 type ExternalDataServiceState struct {
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringPtrInput
 	// Instance ID
 	DbInstanceId pulumi.StringPtrInput
 	// Service Description
 	ServiceDescription pulumi.StringPtrInput
-	// Service ID
+	// (Int) Service ID
 	ServiceId pulumi.IntPtrInput
 	// Service Name
 	ServiceName pulumi.StringPtrInput
-	// Service Specifications
+	// The service specification in CU (compute units). The supported value is `8`.
 	ServiceSpec pulumi.StringPtrInput
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringPtrInput
 }
 
@@ -217,7 +217,7 @@ type externalDataServiceArgs struct {
 	ServiceDescription *string `pulumi:"serviceDescription"`
 	// Service Name
 	ServiceName string `pulumi:"serviceName"`
-	// Service Specifications
+	// The service specification in CU (compute units). The supported value is `8`.
 	ServiceSpec string `pulumi:"serviceSpec"`
 }
 
@@ -229,7 +229,7 @@ type ExternalDataServiceArgs struct {
 	ServiceDescription pulumi.StringPtrInput
 	// Service Name
 	ServiceName pulumi.StringInput
-	// Service Specifications
+	// The service specification in CU (compute units). The supported value is `8`.
 	ServiceSpec pulumi.StringInput
 }
 
@@ -320,7 +320,7 @@ func (o ExternalDataServiceOutput) ToExternalDataServiceOutputWithContext(ctx co
 	return o
 }
 
-// The creation time of the resource
+// (String) The creation time of the resource
 func (o ExternalDataServiceOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *ExternalDataService) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -335,7 +335,7 @@ func (o ExternalDataServiceOutput) ServiceDescription() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ExternalDataService) pulumi.StringPtrOutput { return v.ServiceDescription }).(pulumi.StringPtrOutput)
 }
 
-// Service ID
+// (Int) Service ID
 func (o ExternalDataServiceOutput) ServiceId() pulumi.IntOutput {
 	return o.ApplyT(func(v *ExternalDataService) pulumi.IntOutput { return v.ServiceId }).(pulumi.IntOutput)
 }
@@ -345,12 +345,12 @@ func (o ExternalDataServiceOutput) ServiceName() pulumi.StringOutput {
 	return o.ApplyT(func(v *ExternalDataService) pulumi.StringOutput { return v.ServiceName }).(pulumi.StringOutput)
 }
 
-// Service Specifications
+// The service specification in CU (compute units). The supported value is `8`.
 func (o ExternalDataServiceOutput) ServiceSpec() pulumi.StringOutput {
 	return o.ApplyT(func(v *ExternalDataService) pulumi.StringOutput { return v.ServiceSpec }).(pulumi.StringOutput)
 }
 
-// The status of the resource
+// (String) The status of the resource
 func (o ExternalDataServiceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *ExternalDataService) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

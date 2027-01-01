@@ -13,6 +13,8 @@ import (
 
 // This data source provides information about the current account.
 //
+// > **NOTE:** Available since v1.15.0+.
+//
 // ## Example Usage
 //
 // ```go

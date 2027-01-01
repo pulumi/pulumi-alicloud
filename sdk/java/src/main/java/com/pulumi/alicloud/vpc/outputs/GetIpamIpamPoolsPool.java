@@ -14,52 +14,52 @@ import java.util.Objects;
 @CustomType
 public final class GetIpamIpamPoolsPool {
     /**
-     * @return The default network mask assigned by the IPAM address pool.IPv4 network mask value range: **0 to 32** bits.
+     * @return (Int) The default network mask assigned by the IPAM address pool.IPv4 network mask value range: **0 to 32** bits.
      * 
      */
     private Integer allocationDefaultCidrMask;
     /**
-     * @return The maximum network mask assigned by the IPAM address pool.IPv4 network mask value range: **0 to 32** bits.
+     * @return (Int) The maximum network mask assigned by the IPAM address pool.IPv4 network mask value range: **0 to 32** bits.
      * 
      */
     private Integer allocationMaxCidrMask;
     /**
-     * @return The minimum Network mask assigned by the IPAM address pool.IPv4 network mask value range: **0 to 32** bits.
+     * @return (Int) The minimum Network mask assigned by the IPAM address pool.IPv4 network mask value range: **0 to 32** bits.
      * 
      */
     private Integer allocationMinCidrMask;
     /**
-     * @return Whether the automatic import function is enabled for the address pool.
+     * @return (Bool) Whether the automatic import function is enabled for the address pool.
      * 
      */
     private Boolean autoImport;
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     private String createTime;
     /**
-     * @return Whether it is a child address pool. Value:-**true**: Yes.-**false**: No.
+     * @return (Bool) Whether it is a child address pool. Value:-**true**: Yes.-**false**: No.
      * 
      */
     private Boolean hasSubPool;
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     private String id;
     /**
-     * @return The IP protocol version. Currently, only **IPv4** is supported * *.
+     * @return (String) The IP protocol version. Currently, only **IPv4** is supported **.
      * 
      */
     private String ipVersion;
     /**
-     * @return Ipam id.
+     * @return (String) Ipam id.
      * 
      */
     private String ipamId;
     /**
-     * @return The description of the IPAM address pool.It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with &#39;http:// &#39;or &#39;https. If it is not filled in, it is empty. The default value is empty.
+     * @return (String) The description of the IPAM address pool.It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
      * 
      */
     private String ipamPoolDescription;
@@ -79,7 +79,7 @@ public final class GetIpamIpamPoolsPool {
      */
     private String ipamScopeId;
     /**
-     * @return The depth of the IPAM address pool. Value range: **0 to 10 * *.
+     * @return (Int) The depth of the IPAM address pool. Value range: **0 to 10**.
      * 
      */
     private Integer poolDepth;
@@ -89,7 +89,7 @@ public final class GetIpamIpamPoolsPool {
      */
     private String poolRegionId;
     /**
-     * @return The region ID of the resource.
+     * @return (String) The region ID of the resource.
      * 
      */
     private String regionId;
@@ -104,7 +104,7 @@ public final class GetIpamIpamPoolsPool {
      */
     private String sourceIpamPoolId;
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     private String status;
@@ -116,70 +116,70 @@ public final class GetIpamIpamPoolsPool {
 
     private GetIpamIpamPoolsPool() {}
     /**
-     * @return The default network mask assigned by the IPAM address pool.IPv4 network mask value range: **0 to 32** bits.
+     * @return (Int) The default network mask assigned by the IPAM address pool.IPv4 network mask value range: **0 to 32** bits.
      * 
      */
     public Integer allocationDefaultCidrMask() {
         return this.allocationDefaultCidrMask;
     }
     /**
-     * @return The maximum network mask assigned by the IPAM address pool.IPv4 network mask value range: **0 to 32** bits.
+     * @return (Int) The maximum network mask assigned by the IPAM address pool.IPv4 network mask value range: **0 to 32** bits.
      * 
      */
     public Integer allocationMaxCidrMask() {
         return this.allocationMaxCidrMask;
     }
     /**
-     * @return The minimum Network mask assigned by the IPAM address pool.IPv4 network mask value range: **0 to 32** bits.
+     * @return (Int) The minimum Network mask assigned by the IPAM address pool.IPv4 network mask value range: **0 to 32** bits.
      * 
      */
     public Integer allocationMinCidrMask() {
         return this.allocationMinCidrMask;
     }
     /**
-     * @return Whether the automatic import function is enabled for the address pool.
+     * @return (Bool) Whether the automatic import function is enabled for the address pool.
      * 
      */
     public Boolean autoImport() {
         return this.autoImport;
     }
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return Whether it is a child address pool. Value:-**true**: Yes.-**false**: No.
+     * @return (Bool) Whether it is a child address pool. Value:-**true**: Yes.-**false**: No.
      * 
      */
     public Boolean hasSubPool() {
         return this.hasSubPool;
     }
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The IP protocol version. Currently, only **IPv4** is supported * *.
+     * @return (String) The IP protocol version. Currently, only **IPv4** is supported **.
      * 
      */
     public String ipVersion() {
         return this.ipVersion;
     }
     /**
-     * @return Ipam id.
+     * @return (String) Ipam id.
      * 
      */
     public String ipamId() {
         return this.ipamId;
     }
     /**
-     * @return The description of the IPAM address pool.It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with &#39;http:// &#39;or &#39;https. If it is not filled in, it is empty. The default value is empty.
+     * @return (String) The description of the IPAM address pool.It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
      * 
      */
     public String ipamPoolDescription() {
@@ -207,7 +207,7 @@ public final class GetIpamIpamPoolsPool {
         return this.ipamScopeId;
     }
     /**
-     * @return The depth of the IPAM address pool. Value range: **0 to 10 * *.
+     * @return (Int) The depth of the IPAM address pool. Value range: **0 to 10**.
      * 
      */
     public Integer poolDepth() {
@@ -221,7 +221,7 @@ public final class GetIpamIpamPoolsPool {
         return this.poolRegionId;
     }
     /**
-     * @return The region ID of the resource.
+     * @return (String) The region ID of the resource.
      * 
      */
     public String regionId() {
@@ -242,7 +242,7 @@ public final class GetIpamIpamPoolsPool {
         return this.sourceIpamPoolId;
     }
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public String status() {

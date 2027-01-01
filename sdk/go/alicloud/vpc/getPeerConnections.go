@@ -76,20 +76,20 @@ type GetPeerConnectionsArgs struct {
 
 // A collection of values returned by getPeerConnections.
 type GetPeerConnectionsResult struct {
-	// A list of Vpc Peer Connections. Each element contains the following attributes:
+	// A list of Vpc Peer Connections.
 	Connections []GetPeerConnectionsConnection `pulumi:"connections"`
 	// The provider-assigned unique ID for this managed resource.
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of PeerConnection names.
+	// (List) A list of PeerConnection names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The name of the resource.
+	// (String) The name of the resource.
 	PeerConnectionName *string `pulumi:"peerConnectionName"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status *string `pulumi:"status"`
-	// The ID of the requester VPC.
+	// (String) The ID of the requester VPC.
 	VpcId *string `pulumi:"vpcId"`
 }
 
@@ -133,7 +133,7 @@ func (o GetPeerConnectionsResultOutput) ToGetPeerConnectionsResultOutputWithCont
 	return o
 }
 
-// A list of Vpc Peer Connections. Each element contains the following attributes:
+// A list of Vpc Peer Connections.
 func (o GetPeerConnectionsResultOutput) Connections() GetPeerConnectionsConnectionArrayOutput {
 	return o.ApplyT(func(v GetPeerConnectionsResult) []GetPeerConnectionsConnection { return v.Connections }).(GetPeerConnectionsConnectionArrayOutput)
 }
@@ -151,7 +151,7 @@ func (o GetPeerConnectionsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetPeerConnectionsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of PeerConnection names.
+// (List) A list of PeerConnection names.
 func (o GetPeerConnectionsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetPeerConnectionsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -160,17 +160,17 @@ func (o GetPeerConnectionsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetPeerConnectionsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The name of the resource.
+// (String) The name of the resource.
 func (o GetPeerConnectionsResultOutput) PeerConnectionName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetPeerConnectionsResult) *string { return v.PeerConnectionName }).(pulumi.StringPtrOutput)
 }
 
-// The status of the resource.
+// (String) The status of the resource.
 func (o GetPeerConnectionsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetPeerConnectionsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the requester VPC.
+// (String) The ID of the requester VPC.
 func (o GetPeerConnectionsResultOutput) VpcId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetPeerConnectionsResult) *string { return v.VpcId }).(pulumi.StringPtrOutput)
 }

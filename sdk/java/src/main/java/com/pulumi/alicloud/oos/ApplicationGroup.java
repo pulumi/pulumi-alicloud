@@ -104,86 +104,98 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:oos/applicationGroup:ApplicationGroup")
 public class ApplicationGroup extends com.pulumi.resources.CustomResource {
     /**
-     * The name of the Application group.
+     * The name of the application group.
      * 
      */
     @Export(name="applicationGroupName", refs={String.class}, tree="[0]")
     private Output<String> applicationGroupName;
 
     /**
-     * @return The name of the Application group.
+     * @return The name of the application group.
      * 
      */
     public Output<String> applicationGroupName() {
         return this.applicationGroupName;
     }
     /**
-     * The name of the Application.
+     * The name of the application.
      * 
      */
     @Export(name="applicationName", refs={String.class}, tree="[0]")
     private Output<String> applicationName;
 
     /**
-     * @return The name of the Application.
+     * @return The name of the application.
      * 
      */
     public Output<String> applicationName() {
         return this.applicationName;
     }
     /**
-     * The region ID of the deployment.
+     * The ID of the CloudMonitor application group. Use the `id` of an `alicloud.cms.MonitorGroup` resource or an existing CloudMonitor group ID. Changing this argument to a different non-empty value forces resource replacement. After a non-empty value is set, removing this argument or setting it to `&#34;&#34;` retains the current CloudMonitor binding and does not replace the resource.
+     * 
+     */
+    @Export(name="cmsGroupId", refs={String.class}, tree="[0]")
+    private Output<String> cmsGroupId;
+
+    /**
+     * @return The ID of the CloudMonitor application group. Use the `id` of an `alicloud.cms.MonitorGroup` resource or an existing CloudMonitor group ID. Changing this argument to a different non-empty value forces resource replacement. After a non-empty value is set, removing this argument or setting it to `&#34;&#34;` retains the current CloudMonitor binding and does not replace the resource.
+     * 
+     */
+    public Output<String> cmsGroupId() {
+        return this.cmsGroupId;
+    }
+    /**
+     * The ID of the region in which the related resources reside.
      * 
      */
     @Export(name="deployRegionId", refs={String.class}, tree="[0]")
     private Output<String> deployRegionId;
 
     /**
-     * @return The region ID of the deployment.
+     * @return The ID of the region in which the related resources reside.
      * 
      */
     public Output<String> deployRegionId() {
         return this.deployRegionId;
     }
     /**
-     * Application group description information.
+     * The description of the application group.
      * 
      */
     @Export(name="description", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> description;
 
     /**
-     * @return Application group description information.
+     * @return The description of the application group.
      * 
      */
     public Output<Optional<String>> description() {
         return Codegen.optional(this.description);
     }
     /**
-     * The tag key must be passed in at the same time as the tag value (import_tag_value) or none, not just one. If both `importTagKey` and `importTagValue` are left empty, the default is app-{ApplicationName} (application name).
+     * The key of the tag. You must set both `importTagKey` and `importTagValue`, or leave both of them empty. If you do not set `importTagKey` and `importTagValue`, the default key is `app-{ApplicationName}`.
      * 
      */
     @Export(name="importTagKey", refs={String.class}, tree="[0]")
     private Output<String> importTagKey;
 
     /**
-     * @return The tag key must be passed in at the same time as the tag value (import_tag_value) or none, not just one. If both `importTagKey` and `importTagValue` are left empty, the default is app-{ApplicationName} (application name).
+     * @return The key of the tag. You must set both `importTagKey` and `importTagValue`, or leave both of them empty. If you do not set `importTagKey` and `importTagValue`, the default key is `app-{ApplicationName}`.
      * 
      */
     public Output<String> importTagKey() {
         return this.importTagKey;
     }
     /**
-     * The tag value must be passed in at the same time as the tag key (import_tag_key) or none, not just one. If both `importTagKey` and `importTagValue` are left empty, the default is application group name.
-     * .
+     * The value of the tag. You must set both `importTagKey` and `importTagValue`, or leave both of them empty. If you do not set `importTagKey` and `importTagValue`, the application group name is used for this parameter by default.
      * 
      */
     @Export(name="importTagValue", refs={String.class}, tree="[0]")
     private Output<String> importTagValue;
 
     /**
-     * @return The tag value must be passed in at the same time as the tag key (import_tag_key) or none, not just one. If both `importTagKey` and `importTagValue` are left empty, the default is application group name.
-     * .
+     * @return The value of the tag. You must set both `importTagKey` and `importTagValue`, or leave both of them empty. If you do not set `importTagKey` and `importTagValue`, the application group name is used for this parameter by default.
      * 
      */
     public Output<String> importTagValue() {

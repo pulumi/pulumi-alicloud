@@ -83,7 +83,7 @@ class _VpcNetworkAclAttachmentState:
         :param pulumi.Input[_builtins.str] network_acl_id: The ID of the network ACL instance.
         :param pulumi.Input[_builtins.str] resource_id: The ID of the associated  vswitch instance.
         :param pulumi.Input[_builtins.str] resource_type: The type of the associated resource. Valid values: `VSwitch`.
-        :param pulumi.Input[_builtins.str] status: The status of the Network Acl Attachment.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Network Acl Attachment.
         """
         if network_acl_id is not None:
             pulumi.set(__self__, "network_acl_id", network_acl_id)
@@ -134,7 +134,7 @@ class _VpcNetworkAclAttachmentState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the Network Acl Attachment.
+        (String) The status of the Network Acl Attachment.
         """
         return pulumi.get(self, "status")
 
@@ -318,7 +318,7 @@ class VpcNetworkAclAttachment(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] network_acl_id: The ID of the network ACL instance.
         :param pulumi.Input[_builtins.str] resource_id: The ID of the associated  vswitch instance.
         :param pulumi.Input[_builtins.str] resource_type: The type of the associated resource. Valid values: `VSwitch`.
-        :param pulumi.Input[_builtins.str] status: The status of the Network Acl Attachment.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Network Acl Attachment.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -372,7 +372,7 @@ class VpcNetworkAclAttachment(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the Network Acl Attachment.
+        (String) The status of the Network Acl Attachment.
         """
         return pulumi.get(self, "status")
 

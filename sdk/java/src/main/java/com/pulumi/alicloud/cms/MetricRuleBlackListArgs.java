@@ -20,14 +20,14 @@ public final class MetricRuleBlackListArgs extends com.pulumi.resources.Resource
     public static final MetricRuleBlackListArgs Empty = new MetricRuleBlackListArgs();
 
     /**
-     * Cloud service classification. For example, Redis includes kvstore_standard, kvstore_sharding, and kvstore_splitrw.
+     * Cloud service classification. For example, Redis includes `kvstoreStandard`, `kvstoreSharding`, and `kvstoreSplitrw`.
      * 
      */
     @Import(name="category", required=true)
     private Output<String> category;
 
     /**
-     * @return Cloud service classification. For example, Redis includes kvstore_standard, kvstore_sharding, and kvstore_splitrw.
+     * @return Cloud service classification. For example, Redis includes `kvstoreStandard`, `kvstoreSharding`, and `kvstoreSplitrw`.
      * 
      */
     public Output<String> category() {
@@ -170,14 +170,14 @@ public final class MetricRuleBlackListArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * Application Group ID list. The format is JSON Array.&gt; This parameter is displayed only when &#39;ScopeType&#39; is &#39;GROUP.
+     * Application Group ID list. The format is JSON Array. This parameter is displayed only when `ScopeType` is `GROUP`.
      * 
      */
     @Import(name="scopeValues")
     private @Nullable Output<List<String>> scopeValues;
 
     /**
-     * @return Application Group ID list. The format is JSON Array.&gt; This parameter is displayed only when &#39;ScopeType&#39; is &#39;GROUP.
+     * @return Application Group ID list. The format is JSON Array. This parameter is displayed only when `ScopeType` is `GROUP`.
      * 
      */
     public Optional<Output<List<String>>> scopeValues() {
@@ -219,7 +219,7 @@ public final class MetricRuleBlackListArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param category Cloud service classification. For example, Redis includes kvstore_standard, kvstore_sharding, and kvstore_splitrw.
+         * @param category Cloud service classification. For example, Redis includes `kvstoreStandard`, `kvstoreSharding`, and `kvstoreSplitrw`.
          * 
          * @return builder
          * 
@@ -230,7 +230,7 @@ public final class MetricRuleBlackListArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param category Cloud service classification. For example, Redis includes kvstore_standard, kvstore_sharding, and kvstore_splitrw.
+         * @param category Cloud service classification. For example, Redis includes `kvstoreStandard`, `kvstoreSharding`, and `kvstoreSplitrw`.
          * 
          * @return builder
          * 
@@ -449,7 +449,7 @@ public final class MetricRuleBlackListArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param scopeValues Application Group ID list. The format is JSON Array.&gt; This parameter is displayed only when &#39;ScopeType&#39; is &#39;GROUP.
+         * @param scopeValues Application Group ID list. The format is JSON Array. This parameter is displayed only when `ScopeType` is `GROUP`.
          * 
          * @return builder
          * 
@@ -460,7 +460,7 @@ public final class MetricRuleBlackListArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param scopeValues Application Group ID list. The format is JSON Array.&gt; This parameter is displayed only when &#39;ScopeType&#39; is &#39;GROUP.
+         * @param scopeValues Application Group ID list. The format is JSON Array. This parameter is displayed only when `ScopeType` is `GROUP`.
          * 
          * @return builder
          * 
@@ -470,7 +470,7 @@ public final class MetricRuleBlackListArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param scopeValues Application Group ID list. The format is JSON Array.&gt; This parameter is displayed only when &#39;ScopeType&#39; is &#39;GROUP.
+         * @param scopeValues Application Group ID list. The format is JSON Array. This parameter is displayed only when `ScopeType` is `GROUP`.
          * 
          * @return builder
          * 

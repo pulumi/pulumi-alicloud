@@ -19,7 +19,7 @@ public final class GetEcsDedicatedHostClustersCluster {
      */
     private List<GetEcsDedicatedHostClustersClusterDedicatedHostClusterCapacity> dedicatedHostClusterCapacities;
     /**
-     * @return The ID of the dedicated host cluster.
+     * @return (String) The ID of the dedicated host cluster.
      * 
      */
     private String dedicatedHostClusterId;
@@ -29,22 +29,22 @@ public final class GetEcsDedicatedHostClustersCluster {
      */
     private String dedicatedHostClusterName;
     /**
-     * @return The IDs of dedicated hosts in the dedicated host cluster.
+     * @return (List) The IDs of dedicated hosts in the dedicated host cluster.
      * 
      */
     private List<String> dedicatedHostIds;
     /**
-     * @return The description of the dedicated host cluster.
+     * @return (String) The description of the dedicated host cluster.
      * 
      */
     private String description;
     /**
-     * @return The ID of the Dedicated Host Cluster.
+     * @return (String) The ID of the Dedicated Host Cluster.
      * 
      */
     private String id;
     /**
-     * @return The ID of the resource group to which the dedicated host cluster belongs.
+     * @return (String) The ID of the resource group to which the dedicated host cluster belongs.
      * 
      */
     private String resourceGroupId;
@@ -68,7 +68,7 @@ public final class GetEcsDedicatedHostClustersCluster {
         return this.dedicatedHostClusterCapacities;
     }
     /**
-     * @return The ID of the dedicated host cluster.
+     * @return (String) The ID of the dedicated host cluster.
      * 
      */
     public String dedicatedHostClusterId() {
@@ -82,28 +82,28 @@ public final class GetEcsDedicatedHostClustersCluster {
         return this.dedicatedHostClusterName;
     }
     /**
-     * @return The IDs of dedicated hosts in the dedicated host cluster.
+     * @return (List) The IDs of dedicated hosts in the dedicated host cluster.
      * 
      */
     public List<String> dedicatedHostIds() {
         return this.dedicatedHostIds;
     }
     /**
-     * @return The description of the dedicated host cluster.
+     * @return (String) The description of the dedicated host cluster.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of the Dedicated Host Cluster.
+     * @return (String) The ID of the Dedicated Host Cluster.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ID of the resource group to which the dedicated host cluster belongs.
+     * @return (String) The ID of the resource group to which the dedicated host cluster belongs.
      * 
      */
     public String resourceGroupId() {

@@ -15,7 +15,7 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
- * Provides a Resource Manager Policy resource.&#92;
+ * Provides a Resource Manager Policy resource.
  * For information about Resource Manager Policy and how to use it, see [What is Resource Manager Policy](https://www.alibabacloud.com/help/en/doc-detail/93732.htm).
  * 
  * &gt; **NOTE:** Available since v1.83.0.
@@ -51,14 +51,14 @@ import javax.annotation.Nullable;
  *         var example = new Policy("example", PolicyArgs.builder()
  *             .policyName(name)
  *             .policyDocument("""
- * }&#92;{@code t}&#92;{@code t}{{@code
- * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "Statement}&#92;{@code ": [}{{@code
- * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "Action}&#92;{@code ": [}&#92;{@code "oss:*}&#92;{@code "],
- * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code ",
- * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "Resource}&#92;{@code ": [}&#92;{@code "acs:oss:*:*:*}&#92;{@code "]
- * }&#92;{@code t}&#92;{@code t}&#92;{@code t}}{@code ],
- * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
- * }&#92;{@code t}&#92;{@code t}}{@code
+ *   }{{@code
+ *    }&#92;{@code "Statement}&#92;{@code ": [}{{@code
+ *     }&#92;{@code "Action}&#92;{@code ": [}&#92;{@code "oss:*}&#92;{@code "],
+ *     }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code ",
+ *     }&#92;{@code "Resource}&#92;{@code ": [}&#92;{@code "acs:oss:*:*:*}&#92;{@code "]
+ *    }}{@code ],
+ *    }&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
+ *   }}{@code
  *             """)
  *             .build());
  * 
@@ -81,7 +81,7 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:resourcemanager/policy:Policy")
 public class Policy extends com.pulumi.resources.CustomResource {
     /**
-     * The version of the policy. Default to v1.
+     * The version of the policy. Default to `v1`.
      * 
      * @deprecated Field &#39;default_version&#39; has been deprecated from provider version 1.90.0
      * 
@@ -91,7 +91,7 @@ public class Policy extends com.pulumi.resources.CustomResource {
     private Output<String> defaultVersion;
 
     /**
-     * @return The version of the policy. Default to v1.
+     * @return The version of the policy. Default to `v1`.
      * 
      */
     public Output<String> defaultVersion() {
@@ -140,14 +140,14 @@ public class Policy extends com.pulumi.resources.CustomResource {
         return this.policyName;
     }
     /**
-     * The type of the policy. Valid values: `Custom`, `System`.
+     * (String) The type of the policy. Valid values: `Custom`, `System`.
      * 
      */
     @Export(name="policyType", refs={String.class}, tree="[0]")
     private Output<String> policyType;
 
     /**
-     * @return The type of the policy. Valid values: `Custom`, `System`.
+     * @return (String) The type of the policy. Valid values: `Custom`, `System`.
      * 
      */
     public Output<String> policyType() {

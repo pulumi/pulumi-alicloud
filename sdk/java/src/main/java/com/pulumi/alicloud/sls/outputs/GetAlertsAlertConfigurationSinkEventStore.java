@@ -12,62 +12,62 @@ import java.util.Objects;
 @CustomType
 public final class GetAlertsAlertConfigurationSinkEventStore {
     /**
-     * @return Open.
+     * @return (Bool) Open.
      * 
      */
     private Boolean enabled;
     /**
-     * @return SLS service endpoint.
+     * @return (String) SLS service endpoint.
      * 
      */
     private String endpoint;
     /**
-     * @return Event Library Name.
+     * @return (String) Event Library Name.
      * 
      */
     private String eventStore;
     /**
-     * @return Project Name.
+     * @return (String) Project Name.
      * 
      */
     private String project;
     /**
-     * @return Roles used to write alarm data to the event Library.
+     * @return (String) Roles used to write alarm data to the event Library.
      * 
      */
     private String roleArn;
 
     private GetAlertsAlertConfigurationSinkEventStore() {}
     /**
-     * @return Open.
+     * @return (Bool) Open.
      * 
      */
     public Boolean enabled() {
         return this.enabled;
     }
     /**
-     * @return SLS service endpoint.
+     * @return (String) SLS service endpoint.
      * 
      */
     public String endpoint() {
         return this.endpoint;
     }
     /**
-     * @return Event Library Name.
+     * @return (String) Event Library Name.
      * 
      */
     public String eventStore() {
         return this.eventStore;
     }
     /**
-     * @return Project Name.
+     * @return (String) Project Name.
      * 
      */
     public String project() {
         return this.project;
     }
     /**
-     * @return Roles used to write alarm data to the event Library.
+     * @return (String) Roles used to write alarm data to the event Library.
      * 
      */
     public String roleArn() {

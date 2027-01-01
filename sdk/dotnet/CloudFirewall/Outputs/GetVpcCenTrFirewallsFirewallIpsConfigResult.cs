@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.CloudFirewall.Outputs
     public sealed class GetVpcCenTrFirewallsFirewallIpsConfigResult
     {
         /// <summary>
-        /// Basic rule switch. Value:-**1**: On-**0**: Closed state.
+        /// (Int) Basic rule switch. Value:-**1**: On-**0**: Closed state.
         /// </summary>
         public readonly int BasicRules;
         /// <summary>
-        /// Virtual patch switch. Value:-**1**: On-**0**: Closed state.
+        /// (Int) Virtual patch switch. Value:-**1**: On-**0**: Closed state.
         /// </summary>
         public readonly int EnableAllPatch;
         /// <summary>
-        /// IPS defense mode. Value:-**1**: Intercept mode-**0**: Observation mode.
+        /// (Int) IPS defense mode. Value:-**1**: Intercept mode-**0**: Observation mode.
         /// </summary>
         public readonly int RunMode;
 

@@ -12,62 +12,62 @@ import java.util.Objects;
 @CustomType
 public final class GetDomainsDomainSource {
     /**
-     * @return The Back-to-Source Address.
+     * @return (String) The Back-to-Source Address.
      * 
      */
     private String content;
     /**
-     * @return State.
+     * @return (String) State.
      * 
      */
     private String enabled;
     /**
-     * @return Port.
+     * @return (Int) Port.
      * 
      */
     private Integer port;
     /**
-     * @return Priority.
+     * @return (String) Priority.
      * 
      */
     private String priority;
     /**
-     * @return the Origin Server Type. Valid Values: Ipaddr: IP Source Station Domain: the Domain Name, See Extra Domain Quota OSS: OSS Bucket as a Source Station.
+     * @return (String) the Origin Server Type. Valid Values: `Ipaddr`: IP Source Station Domain: the Domain Name, See Extra Domain Quota OSS: OSS Bucket as a Source Station.
      * 
      */
     private String type;
 
     private GetDomainsDomainSource() {}
     /**
-     * @return The Back-to-Source Address.
+     * @return (String) The Back-to-Source Address.
      * 
      */
     public String content() {
         return this.content;
     }
     /**
-     * @return State.
+     * @return (String) State.
      * 
      */
     public String enabled() {
         return this.enabled;
     }
     /**
-     * @return Port.
+     * @return (Int) Port.
      * 
      */
     public Integer port() {
         return this.port;
     }
     /**
-     * @return Priority.
+     * @return (String) Priority.
      * 
      */
     public String priority() {
         return this.priority;
     }
     /**
-     * @return the Origin Server Type. Valid Values: Ipaddr: IP Source Station Domain: the Domain Name, See Extra Domain Quota OSS: OSS Bucket as a Source Station.
+     * @return (String) the Origin Server Type. Valid Values: `Ipaddr`: IP Source Station Domain: the Domain Name, See Extra Domain Quota OSS: OSS Bucket as a Source Station.
      * 
      */
     public String type() {

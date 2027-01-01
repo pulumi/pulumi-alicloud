@@ -129,28 +129,28 @@ public class HoneypotProbe extends com.pulumi.resources.CustomResource {
         return this.displayName;
     }
     /**
-     * Configure the service.See the following `Block HoneypotBindList`.
+     * Configure the service.See the following `honeypotBindList` below.
      * 
      */
     @Export(name="honeypotBindLists", refs={List.class,HoneypotProbeHoneypotBindList.class}, tree="[0,1]")
     private Output</* @Nullable */ List<HoneypotProbeHoneypotBindList>> honeypotBindLists;
 
     /**
-     * @return Configure the service.See the following `Block HoneypotBindList`.
+     * @return Configure the service.See the following `honeypotBindList` below.
      * 
      */
     public Output<Optional<List<HoneypotProbeHoneypotBindList>>> honeypotBindLists() {
         return Codegen.optional(this.honeypotBindLists);
     }
     /**
-     * The first ID of the resource
+     * (String) The first ID of the resource
      * 
      */
     @Export(name="honeypotProbeId", refs={String.class}, tree="[0]")
     private Output<String> honeypotProbeId;
 
     /**
-     * @return The first ID of the resource
+     * @return (String) The first ID of the resource
      * 
      */
     public Output<String> honeypotProbeId() {
@@ -227,42 +227,42 @@ public class HoneypotProbe extends com.pulumi.resources.CustomResource {
         return this.serviceIpLists;
     }
     /**
-     * The status of the resource
+     * (String) The status of the resource
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public Output<String> status() {
         return this.status;
     }
     /**
-     * Machine uuid, **probe_type** is `hostProbe`. This value cannot be empty.
+     * Machine uuid, `probeType` is `hostProbe`. This value cannot be empty. It conflicts with `vpcId`.
      * 
      */
     @Export(name="uuid", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> uuid;
 
     /**
-     * @return Machine uuid, **probe_type** is `hostProbe`. This value cannot be empty.
+     * @return Machine uuid, `probeType` is `hostProbe`. This value cannot be empty. It conflicts with `vpcId`.
      * 
      */
     public Output<Optional<String>> uuid() {
         return Codegen.optional(this.uuid);
     }
     /**
-     * The ID of the VPC. **probe_type** is `vpcBlackHoleProbe`. This value cannot be empty.
+     * The ID of the VPC. `probeType` is `vpcBlackHoleProbe`. This value cannot be empty. It conflicts with `uuid`.
      * 
      */
     @Export(name="vpcId", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> vpcId;
 
     /**
-     * @return The ID of the VPC. **probe_type** is `vpcBlackHoleProbe`. This value cannot be empty.
+     * @return The ID of the VPC. `probeType` is `vpcBlackHoleProbe`. This value cannot be empty. It conflicts with `uuid`.
      * 
      */
     public Output<Optional<String>> vpcId() {

@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.Sae.Outputs
     public sealed class GetGreyTagRoutesRouteDubboRuleItemResult
     {
         /// <summary>
-        /// The comparison operator.
+        /// (String) The comparison operator.
         /// </summary>
         public readonly string Cond;
         /// <summary>
-        /// The parameter value gets the expression.
+        /// (String) The parameter value gets the expression.
         /// </summary>
         public readonly string Expr;
         /// <summary>
-        /// The parameter number.
+        /// (Int) The parameter number.
         /// </summary>
         public readonly int Index;
         /// <summary>
-        /// The operator.
+        /// (String) The operator.
         /// </summary>
         public readonly string Operator;
         /// <summary>
-        /// The value of the parameter.
+        /// (String) The value of the parameter.
         /// </summary>
         public readonly string Value;
 

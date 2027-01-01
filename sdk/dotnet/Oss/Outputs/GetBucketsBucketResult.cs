@@ -14,67 +14,67 @@ namespace Pulumi.AliCloud.Oss.Outputs
     public sealed class GetBucketsBucketResult
     {
         /// <summary>
-        /// Bucket access control list. Possible values: `Private`, `public-read` and `public-read-write`.
+        /// (String) Bucket access control list. Possible values: `Private`, `public-read` and `public-read-write`.
         /// </summary>
         public readonly string Acl;
         /// <summary>
-        /// A list of CORS rule configurations. Each element contains the following attributes:
+        /// A list of CORS rule configurations.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetBucketsBucketCorsRuleResult> CorsRules;
         /// <summary>
-        /// Bucket creation date.
+        /// (String) Bucket creation date.
         /// </summary>
         public readonly string CreationDate;
         /// <summary>
-        /// Internet domain name for accessing the bucket from outside.
+        /// (String) Internet domain name for accessing the bucket from outside.
         /// </summary>
         public readonly string ExtranetEndpoint;
         /// <summary>
-        /// Intranet domain name for accessing the bucket from an ECS instance in the same region.
+        /// (String) Intranet domain name for accessing the bucket from an ECS instance in the same region.
         /// </summary>
         public readonly string IntranetEndpoint;
         /// <summary>
-        /// A list CORS of lifecycle configurations. When Lifecycle is enabled, OSS automatically deletes the objects or transitions the objects (to another storage class) corresponding the lifecycle rules on a regular basis. Each element contains the following attributes:
+        /// A list CORS of lifecycle configurations. When Lifecycle is enabled, OSS automatically deletes the objects or transitions the objects (to another storage class) corresponding the lifecycle rules on a regular basis.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetBucketsBucketLifecycleRuleResult> LifecycleRules;
         /// <summary>
-        /// Region of the data center where the bucket is located.
+        /// (String) Region of the data center where the bucket is located.
         /// </summary>
         public readonly string Location;
         /// <summary>
-        /// A list of one element containing configuration parameters used for storing access log information. It contains the following attributes:
+        /// A list of one element containing configuration parameters used for storing access log information.
         /// </summary>
         public readonly Outputs.GetBucketsBucketLoggingResult Logging;
         /// <summary>
-        /// Bucket name.
+        /// (String) Bucket name.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// Bucket owner.
+        /// (String) Bucket owner.
         /// </summary>
         public readonly string Owner;
         /// <summary>
-        /// The policies configured for a specified bucket.
+        /// (String) The policies configured for a specified bucket.
         /// </summary>
         public readonly string Policy;
         /// <summary>
-        /// Redundancy type. Possible values: `LRS`, and `ZRS`.
+        /// (String) Redundancy type. Possible values: `LRS`, and `ZRS`.
         /// </summary>
         public readonly string RedundancyType;
         /// <summary>
-        /// A list of one element containing referer configuration. It contains the following attributes:
+        /// A list of one element containing referer configuration.
         /// </summary>
         public readonly Outputs.GetBucketsBucketRefererConfigResult RefererConfig;
         /// <summary>
-        /// A configuration of default encryption for a bucket. It contains the following attributes:
+        /// A configuration of default encryption for a bucket.
         /// </summary>
         public readonly Outputs.GetBucketsBucketServerSideEncryptionRuleResult ServerSideEncryptionRule;
         /// <summary>
-        /// Object storage type. Possible values: `Standard`, `IA`, `Archive` and `ColdArchive`.
+        /// (String) Object storage type. Possible values: `Standard`, `IA`, `Archive` and `ColdArchive`.
         /// </summary>
         public readonly string StorageClass;
         /// <summary>
-        /// A mapping of tags.
+        /// (Map) A mapping of tags.
         /// </summary>
         public readonly ImmutableDictionary<string, string> Tags;
         /// <summary>
@@ -82,7 +82,7 @@ namespace Pulumi.AliCloud.Oss.Outputs
         /// </summary>
         public readonly Outputs.GetBucketsBucketVersioningResult Versioning;
         /// <summary>
-        /// A list of one element containing configuration parameters used when the bucket is used as a website. It contains the following attributes:
+        /// A list of one element containing configuration parameters used when the bucket is used as a website.
         /// </summary>
         public readonly Outputs.GetBucketsBucketWebsiteResult Website;
 

@@ -59,7 +59,7 @@ namespace Pulumi.AliCloud.Nlb.Outputs
         /// </summary>
         public readonly string? HealthCheckReq;
         /// <summary>
-        /// The protocol that you want to use for health checks. Valid values: `TCP` (default) and `HTTP`.
+        /// The protocol that you want to use for health checks. Valid values: `HTTP`, `TCP`, `UDP`.
         /// </summary>
         public readonly string? HealthCheckType;
         /// <summary>

@@ -7,10 +7,10 @@ import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
 /**
- * The `alicloud.drds.Instance` data source provides a collection of DRDS instances available in Alibaba Cloud account.
+ * The `alicloud.drds.getInstances` data source provides a collection of DRDS instances available in Alibaba Cloud account.
  * Filters support regular expression for the instance name, searches by tags, and other filters which are listed below.
  *
- * > **NOTE:** Available in 1.35.0+.
+ * > **NOTE:** Available since v1.35.0+.
  *
  * ## Example Usage
  *
@@ -19,8 +19,8 @@ import * as utilities from "../utilities";
  * import * as alicloud from "@pulumi/alicloud";
  *
  * const drdsInstancesDs = alicloud.drds.getInstances({
- *    nameRegex: "drds-\\d+",
- *    ids: ["drdsabc123456"],
+ *     nameRegex: "drds-\\d+",
+ *     ids: ["drdsabc123456"],
  * });
  * export const firstDbInstanceId = drdsInstancesDs.then(drdsInstancesDs => drdsInstancesDs.instances?.[0]?.id);
  * ```
@@ -49,11 +49,14 @@ export interface GetInstancesArgs {
      */
     ids?: string[];
     /**
-     * A regex string to filter results by instance description. It is deprecated since v1.91.0 and will be removed in a future release, please use 'description_regex' instead.
+     * A regex string to filter results by instance description. It is deprecated since v1.91.0 and will be removed in a future release, please use `descriptionRegex` instead.
      *
      * @deprecated Field 'name_regex' is deprecated and will be removed in a future release. Please use 'description_regex' instead.
      */
     nameRegex?: string;
+    /**
+     * File name where to save data source results (after running `pulumi preview`).
+     */
     outputFile?: string;
 }
 
@@ -63,7 +66,7 @@ export interface GetInstancesArgs {
 export interface GetInstancesResult {
     readonly descriptionRegex?: string;
     /**
-     * A list of DRDS descriptions.
+     * (List) A list of DRDS descriptions.
      */
     readonly descriptions: string[];
     /**
@@ -71,7 +74,7 @@ export interface GetInstancesResult {
      */
     readonly id: string;
     /**
-     * A list of DRDS instance IDs.
+     * (List) A list of DRDS instance IDs.
      */
     readonly ids: string[];
     /**
@@ -85,10 +88,10 @@ export interface GetInstancesResult {
     readonly outputFile?: string;
 }
 /**
- * The `alicloud.drds.Instance` data source provides a collection of DRDS instances available in Alibaba Cloud account.
+ * The `alicloud.drds.getInstances` data source provides a collection of DRDS instances available in Alibaba Cloud account.
  * Filters support regular expression for the instance name, searches by tags, and other filters which are listed below.
  *
- * > **NOTE:** Available in 1.35.0+.
+ * > **NOTE:** Available since v1.35.0+.
  *
  * ## Example Usage
  *
@@ -97,8 +100,8 @@ export interface GetInstancesResult {
  * import * as alicloud from "@pulumi/alicloud";
  *
  * const drdsInstancesDs = alicloud.drds.getInstances({
- *    nameRegex: "drds-\\d+",
- *    ids: ["drdsabc123456"],
+ *     nameRegex: "drds-\\d+",
+ *     ids: ["drdsabc123456"],
  * });
  * export const firstDbInstanceId = drdsInstancesDs.then(drdsInstancesDs => drdsInstancesDs.instances?.[0]?.id);
  * ```
@@ -127,10 +130,13 @@ export interface GetInstancesOutputArgs {
      */
     ids?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * A regex string to filter results by instance description. It is deprecated since v1.91.0 and will be removed in a future release, please use 'description_regex' instead.
+     * A regex string to filter results by instance description. It is deprecated since v1.91.0 and will be removed in a future release, please use `descriptionRegex` instead.
      *
      * @deprecated Field 'name_regex' is deprecated and will be removed in a future release. Please use 'description_regex' instead.
      */
     nameRegex?: pulumi.Input<string | undefined>;
+    /**
+     * File name where to save data source results (after running `pulumi preview`).
+     */
     outputFile?: pulumi.Input<string | undefined>;
 }

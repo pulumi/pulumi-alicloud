@@ -49,7 +49,7 @@ namespace Pulumi.AliCloud.Vpn.Inputs
         public Input<string>? Sip { get; set; }
 
         /// <summary>
-        /// The negotiation status of Tunnel.
+        /// (String) The negotiation status of Tunnel.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

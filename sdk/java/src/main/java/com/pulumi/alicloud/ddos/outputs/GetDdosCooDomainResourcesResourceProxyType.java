@@ -13,26 +13,26 @@ import java.util.Objects;
 @CustomType
 public final class GetDdosCooDomainResourcesResourceProxyType {
     /**
-     * @return The forwarding port.
+     * @return (List) The forwarding port.
      * 
      */
     private List<Integer> proxyPorts;
     /**
-     * @return Protocol type.
+     * @return (String) Protocol type.
      * 
      */
     private String proxyType;
 
     private GetDdosCooDomainResourcesResourceProxyType() {}
     /**
-     * @return The forwarding port.
+     * @return (List) The forwarding port.
      * 
      */
     public List<Integer> proxyPorts() {
         return this.proxyPorts;
     }
     /**
-     * @return Protocol type.
+     * @return (String) Protocol type.
      * 
      */
     public String proxyType() {

@@ -137,7 +137,7 @@ export class DbInstanceEndpointAddress extends pulumi.CustomResource {
     }
 
     /**
-     * The endpoint of the instance.
+     * (String) The endpoint of the instance.
      */
     declare public /*out*/ readonly connectionString: pulumi.Output<string>;
     /**
@@ -153,11 +153,11 @@ export class DbInstanceEndpointAddress extends pulumi.CustomResource {
      */
     declare public readonly dbInstanceId: pulumi.Output<string>;
     /**
-     * The IP address of the endpoint.
+     * (String) The IP address of the endpoint.
      */
     declare public /*out*/ readonly ipAddress: pulumi.Output<string>;
     /**
-     * The type of the IP address.
+     * (String) The type of the IP address.
      */
     declare public /*out*/ readonly ipType: pulumi.Output<string>;
     /**
@@ -217,7 +217,7 @@ export class DbInstanceEndpointAddress extends pulumi.CustomResource {
  */
 export interface DbInstanceEndpointAddressState {
     /**
-     * The endpoint of the instance.
+     * (String) The endpoint of the instance.
      */
     connectionString?: pulumi.Input<string | undefined>;
     /**
@@ -233,11 +233,11 @@ export interface DbInstanceEndpointAddressState {
      */
     dbInstanceId?: pulumi.Input<string | undefined>;
     /**
-     * The IP address of the endpoint.
+     * (String) The IP address of the endpoint.
      */
     ipAddress?: pulumi.Input<string | undefined>;
     /**
-     * The type of the IP address.
+     * (String) The type of the IP address.
      */
     ipType?: pulumi.Input<string | undefined>;
     /**

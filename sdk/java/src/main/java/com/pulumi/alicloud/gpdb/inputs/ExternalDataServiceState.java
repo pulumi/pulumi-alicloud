@@ -17,14 +17,14 @@ public final class ExternalDataServiceState extends com.pulumi.resources.Resourc
     public static final ExternalDataServiceState Empty = new ExternalDataServiceState();
 
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -62,14 +62,14 @@ public final class ExternalDataServiceState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Service ID
+     * (Int) Service ID
      * 
      */
     @Import(name="serviceId")
     private @Nullable Output<Integer> serviceId;
 
     /**
-     * @return Service ID
+     * @return (Int) Service ID
      * 
      */
     public Optional<Output<Integer>> serviceId() {
@@ -92,14 +92,14 @@ public final class ExternalDataServiceState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Service Specifications
+     * The service specification in CU (compute units). The supported value is `8`.
      * 
      */
     @Import(name="serviceSpec")
     private @Nullable Output<String> serviceSpec;
 
     /**
-     * @return Service Specifications
+     * @return The service specification in CU (compute units). The supported value is `8`.
      * 
      */
     public Optional<Output<String>> serviceSpec() {
@@ -107,14 +107,14 @@ public final class ExternalDataServiceState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The status of the resource
+     * (String) The status of the resource
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public Optional<Output<String>> status() {
@@ -152,7 +152,7 @@ public final class ExternalDataServiceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 
@@ -163,7 +163,7 @@ public final class ExternalDataServiceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 
@@ -215,7 +215,7 @@ public final class ExternalDataServiceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param serviceId Service ID
+         * @param serviceId (Int) Service ID
          * 
          * @return builder
          * 
@@ -226,7 +226,7 @@ public final class ExternalDataServiceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param serviceId Service ID
+         * @param serviceId (Int) Service ID
          * 
          * @return builder
          * 
@@ -257,7 +257,7 @@ public final class ExternalDataServiceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param serviceSpec Service Specifications
+         * @param serviceSpec The service specification in CU (compute units). The supported value is `8`.
          * 
          * @return builder
          * 
@@ -268,7 +268,7 @@ public final class ExternalDataServiceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param serviceSpec Service Specifications
+         * @param serviceSpec The service specification in CU (compute units). The supported value is `8`.
          * 
          * @return builder
          * 
@@ -278,7 +278,7 @@ public final class ExternalDataServiceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param status The status of the resource
+         * @param status (String) The status of the resource
          * 
          * @return builder
          * 
@@ -289,7 +289,7 @@ public final class ExternalDataServiceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param status The status of the resource
+         * @param status (String) The status of the resource
          * 
          * @return builder
          * 

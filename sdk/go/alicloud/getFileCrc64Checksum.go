@@ -13,7 +13,7 @@ import (
 
 // This data source compute file crc64 checksum.
 //
-// > **NOTE:** Available in 1.59.0+.
+// > **NOTE:** Available since v1.59.0+.
 //
 // ## Example Usage
 //
@@ -54,13 +54,14 @@ func GetFileCrc64Checksum(ctx *pulumi.Context, args *GetFileCrc64ChecksumArgs, o
 // A collection of arguments for invoking getFileCrc64Checksum.
 type GetFileCrc64ChecksumArgs struct {
 	// The name of the file to be computed crc64 checksum.
-	Filename   string  `pulumi:"filename"`
+	Filename string `pulumi:"filename"`
+	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
 }
 
 // A collection of values returned by getFileCrc64Checksum.
 type GetFileCrc64ChecksumResult struct {
-	// the file checksum of crc64.
+	// (String) the file checksum of crc64.
 	Checksum string `pulumi:"checksum"`
 	Filename string `pulumi:"filename"`
 	// The provider-assigned unique ID for this managed resource.
@@ -76,7 +77,8 @@ func GetFileCrc64ChecksumOutput(ctx *pulumi.Context, args GetFileCrc64ChecksumOu
 // A collection of arguments for invoking getFileCrc64Checksum.
 type GetFileCrc64ChecksumOutputArgs struct {
 	// The name of the file to be computed crc64 checksum.
-	Filename   pulumi.StringInput    `pulumi:"filename"`
+	Filename pulumi.StringInput `pulumi:"filename"`
+	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
 }
 
@@ -99,7 +101,7 @@ func (o GetFileCrc64ChecksumResultOutput) ToGetFileCrc64ChecksumResultOutputWith
 	return o
 }
 
-// the file checksum of crc64.
+// (String) the file checksum of crc64.
 func (o GetFileCrc64ChecksumResultOutput) Checksum() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFileCrc64ChecksumResult) string { return v.Checksum }).(pulumi.StringOutput)
 }

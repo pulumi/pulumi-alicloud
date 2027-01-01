@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.Vpc.Outputs
     public sealed class GetIpv6EgressRulesRuleResult
     {
         /// <summary>
-        /// The description of the egress-only rule.
+        /// (String) The description of the egress-only rule.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of the Ipv6 Egress Rule. The value formats as `&lt;ipv6_gateway_id&gt;:&lt;ipv6_egress_rule_id&gt;`.
+        /// (String) The ID of the Ipv6 Egress Rule. The value formats as `&lt;ipv6_gateway_id&gt;:&lt;ipv6_egress_rule_id&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ID of the instance to which the egress-only rule is applied.
+        /// The ID of the instance that is associated with the IPv6 address to which the egress-only rule is applied.
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// The type of the instance to which the egress-only rule is applied.
+        /// (String) The type of the instance to which the egress-only rule is applied.
         /// </summary>
         public readonly string InstanceType;
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         public readonly string Ipv6EgressRuleId;
         /// <summary>
@@ -42,7 +42,7 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly string Ipv6GatewayId;
         /// <summary>
-        /// The status of the resource. Valid values: `Available`, `Pending` and `Deleting`.
+        /// The status of the resource. Valid values: `Available`, `Deleting`, `Pending`.
         /// </summary>
         public readonly string Status;
 

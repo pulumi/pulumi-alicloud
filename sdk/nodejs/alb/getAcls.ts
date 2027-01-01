@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Application Load Balancer (ALB) Acls of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.133.0+.
+ * > **NOTE:** Available since v1.133.0.
  *
  * ## Example Usage
  *
@@ -85,7 +85,13 @@ export interface GetAclsArgs {
  */
 export interface GetAclsResult {
     readonly aclIds?: string[];
+    /**
+     * (String) The ACL Name.
+     */
     readonly aclName?: string;
+    /**
+     * A list of Alb Acls.
+     */
     readonly acls: outputs.alb.GetAclsAcl[];
     readonly enableDetails?: boolean;
     /**
@@ -94,15 +100,24 @@ export interface GetAclsResult {
     readonly id: string;
     readonly ids: string[];
     readonly nameRegex?: string;
+    /**
+     * (List) A list of Acl names.
+     */
     readonly names: string[];
     readonly outputFile?: string;
+    /**
+     * (String) Resource Group to Which the Number.
+     */
     readonly resourceGroupId?: string;
+    /**
+     * (String) The status of the ACL entry. Valid values: `Adding` , `Available` and `Removing`. `Adding`: The entry is being added. `Available`: The entry is added and available. `Removing`: The entry is being removed.
+     */
     readonly status?: string;
 }
 /**
  * This data source provides the Application Load Balancer (ALB) Acls of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.133.0+.
+ * > **NOTE:** Available since v1.133.0.
  *
  * ## Example Usage
  *

@@ -19,14 +19,14 @@ public final class ResourceGroupState extends com.pulumi.resources.ResourceArgs 
     public static final ResourceGroupState Empty = new ResourceGroupState();
 
     /**
-     * The ID of the Alibaba Cloud account to which the resource group belongs.
+     * (String) The ID of the Alibaba Cloud account to which the resource group belongs.
      * 
      */
     @Import(name="accountId")
     private @Nullable Output<String> accountId;
 
     /**
-     * @return The ID of the Alibaba Cloud account to which the resource group belongs.
+     * @return (String) The ID of the Alibaba Cloud account to which the resource group belongs.
      * 
      */
     public Optional<Output<String>> accountId() {
@@ -49,7 +49,7 @@ public final class ResourceGroupState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Field `name` has been deprecated from provider version 1.114.0. New field `resourceGroupName` instead.
+     * Field `name` has been deprecated from provider version 1.114.0. Use `resourceGroupName` instead. This argument conflicts with `resourceGroupName`; one of them is required when creating a resource group.
      * 
      * @deprecated Field `name` has been deprecated from provider version 1.114.0. New field `resourceGroupName` instead.
      * 
@@ -59,7 +59,7 @@ public final class ResourceGroupState extends com.pulumi.resources.ResourceArgs 
     private @Nullable Output<String> name;
 
     /**
-     * @return Field `name` has been deprecated from provider version 1.114.0. New field `resourceGroupName` instead.
+     * @return Field `name` has been deprecated from provider version 1.114.0. Use `resourceGroupName` instead. This argument conflicts with `resourceGroupName`; one of them is required when creating a resource group.
      * 
      * @deprecated Field `name` has been deprecated from provider version 1.114.0. New field `resourceGroupName` instead.
      * 
@@ -70,14 +70,14 @@ public final class ResourceGroupState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The status of the resource group in all regions.
+     * The status of the resource group in all regions. See `regionStatuses` below.
      * 
      */
     @Import(name="regionStatuses")
     private @Nullable Output<List<ResourceGroupRegionStatusArgs>> regionStatuses;
 
     /**
-     * @return The status of the resource group in all regions.
+     * @return The status of the resource group in all regions. See `regionStatuses` below.
      * 
      */
     public Optional<Output<List<ResourceGroupRegionStatusArgs>>> regionStatuses() {
@@ -85,14 +85,14 @@ public final class ResourceGroupState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The unique identifier of the resource group. The identifier must be 3 to 50 characters in length and can contain letters, digits, and hyphens (-). The identifier must start with a letter.
+     * The unique identifier of the resource group. Specify exactly one of `resourceGroupName` and the deprecated `name` when creating a resource group; the arguments conflict with each other. Use `resourceGroupName` for new configurations. The identifier must be 2 to 50 characters in length and can contain letters, digits, and hyphens (-). The identifier must start with a letter.
      * 
      */
     @Import(name="resourceGroupName")
     private @Nullable Output<String> resourceGroupName;
 
     /**
-     * @return The unique identifier of the resource group. The identifier must be 3 to 50 characters in length and can contain letters, digits, and hyphens (-). The identifier must start with a letter.
+     * @return The unique identifier of the resource group. Specify exactly one of `resourceGroupName` and the deprecated `name` when creating a resource group; the arguments conflict with each other. Use `resourceGroupName` for new configurations. The identifier must be 2 to 50 characters in length and can contain letters, digits, and hyphens (-). The identifier must start with a letter.
      * 
      */
     public Optional<Output<String>> resourceGroupName() {
@@ -100,14 +100,14 @@ public final class ResourceGroupState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The status of the resource group.
+     * (String) The status of the resource group.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource group.
+     * @return (String) The status of the resource group.
      * 
      */
     public Optional<Output<String>> status() {
@@ -160,7 +160,7 @@ public final class ResourceGroupState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param accountId The ID of the Alibaba Cloud account to which the resource group belongs.
+         * @param accountId (String) The ID of the Alibaba Cloud account to which the resource group belongs.
          * 
          * @return builder
          * 
@@ -171,7 +171,7 @@ public final class ResourceGroupState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param accountId The ID of the Alibaba Cloud account to which the resource group belongs.
+         * @param accountId (String) The ID of the Alibaba Cloud account to which the resource group belongs.
          * 
          * @return builder
          * 
@@ -202,7 +202,7 @@ public final class ResourceGroupState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param name Field `name` has been deprecated from provider version 1.114.0. New field `resourceGroupName` instead.
+         * @param name Field `name` has been deprecated from provider version 1.114.0. Use `resourceGroupName` instead. This argument conflicts with `resourceGroupName`; one of them is required when creating a resource group.
          * 
          * @return builder
          * 
@@ -216,7 +216,7 @@ public final class ResourceGroupState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param name Field `name` has been deprecated from provider version 1.114.0. New field `resourceGroupName` instead.
+         * @param name Field `name` has been deprecated from provider version 1.114.0. Use `resourceGroupName` instead. This argument conflicts with `resourceGroupName`; one of them is required when creating a resource group.
          * 
          * @return builder
          * 
@@ -229,7 +229,7 @@ public final class ResourceGroupState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param regionStatuses The status of the resource group in all regions.
+         * @param regionStatuses The status of the resource group in all regions. See `regionStatuses` below.
          * 
          * @return builder
          * 
@@ -240,7 +240,7 @@ public final class ResourceGroupState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param regionStatuses The status of the resource group in all regions.
+         * @param regionStatuses The status of the resource group in all regions. See `regionStatuses` below.
          * 
          * @return builder
          * 
@@ -250,7 +250,7 @@ public final class ResourceGroupState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param regionStatuses The status of the resource group in all regions.
+         * @param regionStatuses The status of the resource group in all regions. See `regionStatuses` below.
          * 
          * @return builder
          * 
@@ -260,7 +260,7 @@ public final class ResourceGroupState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param resourceGroupName The unique identifier of the resource group. The identifier must be 3 to 50 characters in length and can contain letters, digits, and hyphens (-). The identifier must start with a letter.
+         * @param resourceGroupName The unique identifier of the resource group. Specify exactly one of `resourceGroupName` and the deprecated `name` when creating a resource group; the arguments conflict with each other. Use `resourceGroupName` for new configurations. The identifier must be 2 to 50 characters in length and can contain letters, digits, and hyphens (-). The identifier must start with a letter.
          * 
          * @return builder
          * 
@@ -271,7 +271,7 @@ public final class ResourceGroupState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param resourceGroupName The unique identifier of the resource group. The identifier must be 3 to 50 characters in length and can contain letters, digits, and hyphens (-). The identifier must start with a letter.
+         * @param resourceGroupName The unique identifier of the resource group. Specify exactly one of `resourceGroupName` and the deprecated `name` when creating a resource group; the arguments conflict with each other. Use `resourceGroupName` for new configurations. The identifier must be 2 to 50 characters in length and can contain letters, digits, and hyphens (-). The identifier must start with a letter.
          * 
          * @return builder
          * 
@@ -281,7 +281,7 @@ public final class ResourceGroupState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param status The status of the resource group.
+         * @param status (String) The status of the resource group.
          * 
          * @return builder
          * 
@@ -292,7 +292,7 @@ public final class ResourceGroupState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param status The status of the resource group.
+         * @param status (String) The status of the resource group.
          * 
          * @return builder
          * 

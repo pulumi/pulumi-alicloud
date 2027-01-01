@@ -111,8 +111,9 @@ namespace Pulumi.AliCloud.Nas
         /// Whether to create an IPv6 mount point.
         /// 
         /// Value:
-        /// - true: create
-        /// - false (default): not created
+        /// 
+        /// * true: create
+        /// * false (default): not created
         /// 
         /// &gt; **NOTE:**  currently, only extreme NAS supports IPv6 function in various regions in mainland China, and IPv6 function needs to be turned on for this file system.
         /// </summary>
@@ -126,13 +127,14 @@ namespace Pulumi.AliCloud.Nas
         public Output<string> FileSystemId { get; private set; } = null!;
 
         /// <summary>
-        /// The domain name of the Mount point.
+        /// (String) The domain name of the Mount point.
         /// </summary>
         [Output("mountTargetDomain")]
         public Output<string> MountTargetDomain { get; private set; } = null!;
 
         /// <summary>
-        /// Network type.
+        /// Network type. Supported values:
+        /// - `Vpc`: Virtual Private Cloud.
         /// </summary>
         [Output("networkType")]
         public Output<string> NetworkType { get; private set; } = null!;
@@ -217,8 +219,9 @@ namespace Pulumi.AliCloud.Nas
         /// Whether to create an IPv6 mount point.
         /// 
         /// Value:
-        /// - true: create
-        /// - false (default): not created
+        /// 
+        /// * true: create
+        /// * false (default): not created
         /// 
         /// &gt; **NOTE:**  currently, only extreme NAS supports IPv6 function in various regions in mainland China, and IPv6 function needs to be turned on for this file system.
         /// </summary>
@@ -232,7 +235,8 @@ namespace Pulumi.AliCloud.Nas
         public Input<string> FileSystemId { get; set; } = null!;
 
         /// <summary>
-        /// Network type.
+        /// Network type. Supported values:
+        /// - `Vpc`: Virtual Private Cloud.
         /// </summary>
         [Input("networkType")]
         public Input<string>? NetworkType { get; set; }
@@ -279,8 +283,9 @@ namespace Pulumi.AliCloud.Nas
         /// Whether to create an IPv6 mount point.
         /// 
         /// Value:
-        /// - true: create
-        /// - false (default): not created
+        /// 
+        /// * true: create
+        /// * false (default): not created
         /// 
         /// &gt; **NOTE:**  currently, only extreme NAS supports IPv6 function in various regions in mainland China, and IPv6 function needs to be turned on for this file system.
         /// </summary>
@@ -294,13 +299,14 @@ namespace Pulumi.AliCloud.Nas
         public Input<string>? FileSystemId { get; set; }
 
         /// <summary>
-        /// The domain name of the Mount point.
+        /// (String) The domain name of the Mount point.
         /// </summary>
         [Input("mountTargetDomain")]
         public Input<string>? MountTargetDomain { get; set; }
 
         /// <summary>
-        /// Network type.
+        /// Network type. Supported values:
+        /// - `Vpc`: Virtual Private Cloud.
         /// </summary>
         [Input("networkType")]
         public Input<string>? NetworkType { get; set; }

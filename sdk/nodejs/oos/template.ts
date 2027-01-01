@@ -111,19 +111,19 @@ export class Template extends pulumi.CustomResource {
      */
     declare public readonly content: pulumi.Output<string>;
     /**
-     * The creator of the template.
+     * (String) The creator of the template.
      */
     declare public /*out*/ readonly createdBy: pulumi.Output<string>;
     /**
-     * The time when the template is created.
+     * (String) The time when the template is created.
      */
     declare public /*out*/ readonly createdDate: pulumi.Output<string>;
     /**
-     * The description of the template.
+     * (String) The description of the template.
      */
     declare public /*out*/ readonly description: pulumi.Output<string>;
     /**
-     * Is it triggered successfully.
+     * (Bool) Is it triggered successfully.
      */
     declare public /*out*/ readonly hasTrigger: pulumi.Output<boolean>;
     /**
@@ -131,7 +131,7 @@ export class Template extends pulumi.CustomResource {
      */
     declare public readonly resourceGroupId: pulumi.Output<string>;
     /**
-     * The sharing type of the template. The sharing type of templates created by users are set to Private. The sharing type of common templates provided by OOS are set to Public.
+     * (String) The sharing type of the template. The sharing type of templates created by users are set to Private. The sharing type of common templates provided by OOS are set to Public.
      */
     declare public /*out*/ readonly shareType: pulumi.Output<string>;
     /**
@@ -139,11 +139,11 @@ export class Template extends pulumi.CustomResource {
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * The format of the template. The format can be JSON or YAML. The system automatically identifies the format.
+     * (String) The format of the template. The format can be JSON or YAML. The system automatically identifies the format.
      */
     declare public /*out*/ readonly templateFormat: pulumi.Output<string>;
     /**
-     * The id of OOS Template.
+     * (String) The id of OOS Template.
      */
     declare public /*out*/ readonly templateId: pulumi.Output<string>;
     /**
@@ -151,19 +151,19 @@ export class Template extends pulumi.CustomResource {
      */
     declare public readonly templateName: pulumi.Output<string>;
     /**
-     * The type of OOS Template. `Automation` means the implementation of Alibaba Cloud API template, `Package` means represents a template for installing software.
+     * (String) The type of OOS Template. `Automation` means the implementation of Alibaba Cloud API template, `Package` means represents a template for installing software.
      */
     declare public /*out*/ readonly templateType: pulumi.Output<string>;
     /**
-     * The version of OOS Template.
+     * (String) The version of OOS Template.
      */
     declare public /*out*/ readonly templateVersion: pulumi.Output<string>;
     /**
-     * The user who updated the template.
+     * (String) The user who updated the template.
      */
     declare public /*out*/ readonly updatedBy: pulumi.Output<string>;
     /**
-     * The time when the template was updated.
+     * (String) The time when the template was updated.
      */
     declare public /*out*/ readonly updatedDate: pulumi.Output<string>;
     /**
@@ -245,19 +245,19 @@ export interface TemplateState {
      */
     content?: pulumi.Input<string | undefined>;
     /**
-     * The creator of the template.
+     * (String) The creator of the template.
      */
     createdBy?: pulumi.Input<string | undefined>;
     /**
-     * The time when the template is created.
+     * (String) The time when the template is created.
      */
     createdDate?: pulumi.Input<string | undefined>;
     /**
-     * The description of the template.
+     * (String) The description of the template.
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * Is it triggered successfully.
+     * (Bool) Is it triggered successfully.
      */
     hasTrigger?: pulumi.Input<boolean | undefined>;
     /**
@@ -265,7 +265,7 @@ export interface TemplateState {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The sharing type of the template. The sharing type of templates created by users are set to Private. The sharing type of common templates provided by OOS are set to Public.
+     * (String) The sharing type of the template. The sharing type of templates created by users are set to Private. The sharing type of common templates provided by OOS are set to Public.
      */
     shareType?: pulumi.Input<string | undefined>;
     /**
@@ -273,11 +273,11 @@ export interface TemplateState {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * The format of the template. The format can be JSON or YAML. The system automatically identifies the format.
+     * (String) The format of the template. The format can be JSON or YAML. The system automatically identifies the format.
      */
     templateFormat?: pulumi.Input<string | undefined>;
     /**
-     * The id of OOS Template.
+     * (String) The id of OOS Template.
      */
     templateId?: pulumi.Input<string | undefined>;
     /**
@@ -285,19 +285,19 @@ export interface TemplateState {
      */
     templateName?: pulumi.Input<string | undefined>;
     /**
-     * The type of OOS Template. `Automation` means the implementation of Alibaba Cloud API template, `Package` means represents a template for installing software.
+     * (String) The type of OOS Template. `Automation` means the implementation of Alibaba Cloud API template, `Package` means represents a template for installing software.
      */
     templateType?: pulumi.Input<string | undefined>;
     /**
-     * The version of OOS Template.
+     * (String) The version of OOS Template.
      */
     templateVersion?: pulumi.Input<string | undefined>;
     /**
-     * The user who updated the template.
+     * (String) The user who updated the template.
      */
     updatedBy?: pulumi.Input<string | undefined>;
     /**
-     * The time when the template was updated.
+     * (String) The time when the template was updated.
      */
     updatedDate?: pulumi.Input<string | undefined>;
     /**

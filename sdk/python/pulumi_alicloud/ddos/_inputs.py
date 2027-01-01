@@ -72,7 +72,7 @@ class BgpPolicyContentArgsDict(TypedDict):
     """
     intelligence_level: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Smart mode. Valid values: weak, hard, and default.
+    Smart mode. Valid values: `weak`, `hard`, and `default`.
     """
     layer4_rule_lists: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['BgpPolicyContentLayer4RuleListArgsDict']]]]]
     """
@@ -130,7 +130,7 @@ class BgpPolicyContentArgs:
         :param pulumi.Input[_builtins.bool] enable_drop_icmp: Switch to discard ICMP.
         :param pulumi.Input[_builtins.bool] enable_intelligence: Whether the intelligent switch is on.
         :param pulumi.Input[Sequence[pulumi.Input['BgpPolicyContentFingerPrintRuleListArgs']]] finger_print_rule_lists: Fingerprint Rules. See `finger_print_rule_list` below.
-        :param pulumi.Input[_builtins.str] intelligence_level: Smart mode. Valid values: weak, hard, and default.
+        :param pulumi.Input[_builtins.str] intelligence_level: Smart mode. Valid values: `weak`, `hard`, and `default`.
         :param pulumi.Input[Sequence[pulumi.Input['BgpPolicyContentLayer4RuleListArgs']]] layer4_rule_lists: L4 protection rules. See `layer4_rule_list` below.
         :param pulumi.Input[Sequence[pulumi.Input['BgpPolicyContentPortRuleListArgs']]] port_rule_lists: Port Rule List. See `port_rule_list` below.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] reflect_block_udp_port_lists: Reflective port filtering.
@@ -233,7 +233,7 @@ class BgpPolicyContentArgs:
     @pulumi.getter(name="intelligenceLevel")
     def intelligence_level(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Smart mode. Valid values: weak, hard, and default.
+        Smart mode. Valid values: `weak`, `hard`, and `default`.
         """
         return pulumi.get(self, "intelligence_level")
 
@@ -385,7 +385,7 @@ class BgpPolicyContentFingerPrintRuleListArgsDict(TypedDict):
     """
     payload_bytes: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Load match, hexadecimal string; Similar to 'abcd'.
+    Load match, hexadecimal string; Similar to `abcd`.
     """
     rate_value: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -420,7 +420,7 @@ class BgpPolicyContentFingerPrintRuleListArgs:
         :param pulumi.Input[_builtins.int] src_port_start: Source port start 0-65535.
         :param pulumi.Input[_builtins.str] finger_print_rule_id: The UUID of the rule is required to be deleted and modified, and it is not required to be created.
         :param pulumi.Input[_builtins.int] offset: Offset.
-        :param pulumi.Input[_builtins.str] payload_bytes: Load match, hexadecimal string; Similar to 'abcd'.
+        :param pulumi.Input[_builtins.str] payload_bytes: Load match, hexadecimal string; Similar to `abcd`.
         :param pulumi.Input[_builtins.int] rate_value: Speed limit value 1-100000.
         """
         pulumi.set(__self__, "dst_port_end", dst_port_end)
@@ -577,7 +577,7 @@ class BgpPolicyContentFingerPrintRuleListArgs:
     @pulumi.getter(name="payloadBytes")
     def payload_bytes(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Load match, hexadecimal string; Similar to 'abcd'.
+        Load match, hexadecimal string; Similar to `abcd`.
         """
         return pulumi.get(self, "payload_bytes")
 
@@ -601,7 +601,7 @@ class BgpPolicyContentFingerPrintRuleListArgs:
 class BgpPolicyContentLayer4RuleListArgsDict(TypedDict):
     action: pulumi.Input[_builtins.str]
     """
-    1 for observation 2 for blocking.
+    The action of the layer 4 rule. Valid values: `observe` and `block`.
     """
     condition_lists: pulumi.Input[Sequence[pulumi.Input['BgpPolicyContentLayer4RuleListConditionListArgsDict']]]
     """
@@ -639,7 +639,7 @@ class BgpPolicyContentLayer4RuleListArgs:
                  name: pulumi.Input[_builtins.str],
                  priority: pulumi.Input[_builtins.int]):
         """
-        :param pulumi.Input[_builtins.str] action: 1 for observation 2 for blocking.
+        :param pulumi.Input[_builtins.str] action: The action of the layer 4 rule. Valid values: `observe` and `block`.
         :param pulumi.Input[Sequence[pulumi.Input['BgpPolicyContentLayer4RuleListConditionListArgs']]] condition_lists: Matching Condition. See `condition_list` below.
         :param pulumi.Input[_builtins.int] limited: .
         :param pulumi.Input[_builtins.str] match: 0 indicates that the condition is not met 1 indicates that the condition is met.
@@ -659,7 +659,7 @@ class BgpPolicyContentLayer4RuleListArgs:
     @pulumi.getter
     def action(self) -> pulumi.Input[_builtins.str]:
         """
-        1 for observation 2 for blocking.
+        The action of the layer 4 rule. Valid values: `observe` and `block`.
         """
         return pulumi.get(self, "action")
 
@@ -983,7 +983,7 @@ class BgpPolicyContentSourceBlockListArgsDict(TypedDict):
     """
     type: pulumi.Input[_builtins.int]
     """
-    Type
+    The type of the policy, for example `l4`.
     """
 
 @pulumi.input_type
@@ -997,7 +997,7 @@ class BgpPolicyContentSourceBlockListArgs:
         :param pulumi.Input[_builtins.int] block_expire_seconds: Statistical cycle range 60-1200.
         :param pulumi.Input[_builtins.int] every_seconds: The time (unit second) for automatically releasing the black after triggering the speed limit is 60~2592000.
         :param pulumi.Input[_builtins.int] exceed_limit_times: The number of times the speed limit is exceeded in a statistical period ranges from 1 to 1200.
-        :param pulumi.Input[_builtins.int] type: Type
+        :param pulumi.Input[_builtins.int] type: The type of the policy, for example `l4`.
         """
         pulumi.set(__self__, "block_expire_seconds", block_expire_seconds)
         pulumi.set(__self__, "every_seconds", every_seconds)
@@ -1044,7 +1044,7 @@ class BgpPolicyContentSourceBlockListArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[_builtins.int]:
         """
-        Type
+        The type of the policy, for example `l4`.
         """
         return pulumi.get(self, "type")
 
@@ -1788,7 +1788,9 @@ class SchedulerRuleRuleArgsDict(TypedDict):
     """
     region_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The region where the interaction resource that is used in the scheduling rule is deployed. **NOTE:** This parameter is returned only if the RuleType parameter is set to 2.
+    The region where the interaction resource that is used in the scheduling rule is deployed.
+
+    > **NOTE:** This parameter is returned only if the RuleType parameter is set to 2.
     """
     status: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -1824,7 +1826,9 @@ class SchedulerRuleRuleArgs:
                  value_type: pulumi.Input[Optional[_builtins.int]] = None):
         """
         :param pulumi.Input[_builtins.int] priority: The priority of the rule.
-        :param pulumi.Input[_builtins.str] region_id: The region where the interaction resource that is used in the scheduling rule is deployed. **NOTE:** This parameter is returned only if the RuleType parameter is set to 2.
+        :param pulumi.Input[_builtins.str] region_id: The region where the interaction resource that is used in the scheduling rule is deployed.
+               
+               > **NOTE:** This parameter is returned only if the RuleType parameter is set to 2.
         :param pulumi.Input[_builtins.int] status: The status of the scheduling rule.
         :param pulumi.Input[_builtins.str] type: The address type of the interaction resource. Valid values:
                `A`: IPv4 address.
@@ -1865,7 +1869,9 @@ class SchedulerRuleRuleArgs:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The region where the interaction resource that is used in the scheduling rule is deployed. **NOTE:** This parameter is returned only if the RuleType parameter is set to 2.
+        The region where the interaction resource that is used in the scheduling rule is deployed.
+
+        > **NOTE:** This parameter is returned only if the RuleType parameter is set to 2.
         """
         return pulumi.get(self, "region_id")
 

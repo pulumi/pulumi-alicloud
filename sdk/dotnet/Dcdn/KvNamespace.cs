@@ -53,7 +53,7 @@ namespace Pulumi.AliCloud.Dcdn
     /// Dcdn Kv Namespace can be imported using the id, e.g.
     /// 
     /// ```sh
-    /// $ terraform import alicloud_dcdn_kv_namespace.example 
+    /// $ terraform import alicloud_dcdn_kv_namespace.example
     /// ```
     /// </summary>
     [AliCloudResourceType("alicloud:dcdn/kvNamespace:KvNamespace")]
@@ -72,7 +72,7 @@ namespace Pulumi.AliCloud.Dcdn
         public Output<string> Namespace { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -156,7 +156,7 @@ namespace Pulumi.AliCloud.Dcdn
         public Input<string>? Namespace { get; set; }
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

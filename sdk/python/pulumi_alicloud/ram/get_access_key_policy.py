@@ -44,7 +44,7 @@ class GetAccessKeyPolicyResult:
     @pulumi.getter(name="accessKeyPolicy")
     def access_key_policy(self) -> _builtins.str:
         """
-        The network access restriction policy in JSON format.
+        (String) The network access restriction policy in JSON format.
         """
         return pulumi.get(self, "access_key_policy")
 

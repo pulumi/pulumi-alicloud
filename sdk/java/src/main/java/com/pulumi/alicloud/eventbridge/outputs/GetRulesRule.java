@@ -13,7 +13,7 @@ import java.util.Objects;
 @CustomType
 public final class GetRulesRule {
     /**
-     * @return The description of rule.
+     * @return (String) The description of rule.
      * 
      */
     private String description;
@@ -23,22 +23,22 @@ public final class GetRulesRule {
      */
     private String eventBusName;
     /**
-     * @return The pattern to match interested events.
+     * @return (String) The pattern to match interested events.
      * 
      */
     private String filterPattern;
     /**
-     * @return The ID of the Rule.
+     * @return (String) The ID of the Rule.
      * 
      */
     private String id;
     /**
-     * @return The name of rule.
+     * @return (String) The name of rule.
      * 
      */
     private String ruleName;
     /**
-     * @return Rule status, either Enable or Disable.
+     * @return Rule status, either Enable or Disable. Valid values: `DISABLE`, `ENABLE`.
      * 
      */
     private String status;
@@ -50,7 +50,7 @@ public final class GetRulesRule {
 
     private GetRulesRule() {}
     /**
-     * @return The description of rule.
+     * @return (String) The description of rule.
      * 
      */
     public String description() {
@@ -64,28 +64,28 @@ public final class GetRulesRule {
         return this.eventBusName;
     }
     /**
-     * @return The pattern to match interested events.
+     * @return (String) The pattern to match interested events.
      * 
      */
     public String filterPattern() {
         return this.filterPattern;
     }
     /**
-     * @return The ID of the Rule.
+     * @return (String) The ID of the Rule.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The name of rule.
+     * @return (String) The name of rule.
      * 
      */
     public String ruleName() {
         return this.ruleName;
     }
     /**
-     * @return Rule status, either Enable or Disable.
+     * @return Rule status, either Enable or Disable. Valid values: `DISABLE`, `ENABLE`.
      * 
      */
     public String status() {

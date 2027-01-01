@@ -19,7 +19,7 @@ public final class ProtocolMountTargetState extends com.pulumi.resources.Resourc
 
     /**
      * The permission group name.
-     * Default value: DEFAULT_VPC_GROUP_NAME
+     * Default value: `DEFAULT_VPC_GROUP_NAME`
      * 
      */
     @Import(name="accessGroupName")
@@ -27,7 +27,7 @@ public final class ProtocolMountTargetState extends com.pulumi.resources.Resourc
 
     /**
      * @return The permission group name.
-     * Default value: DEFAULT_VPC_GROUP_NAME
+     * Default value: `DEFAULT_VPC_GROUP_NAME`
      * 
      */
     public Optional<Output<String>> accessGroupName() {
@@ -35,14 +35,14 @@ public final class ProtocolMountTargetState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -53,6 +53,7 @@ public final class ProtocolMountTargetState extends com.pulumi.resources.Resourc
      * Description of the protocol service mount target. Display as the export directory name in the console.
      * 
      * Limitations:
+     * 
      * - Length is 2~128 English or Chinese characters.
      * - It must start with an uppercase or lowercase letter or a Chinese character. It cannot start with http:// or https.
      * - Can contain numbers, colons (:), underscores (_), or dashes (-).
@@ -65,6 +66,7 @@ public final class ProtocolMountTargetState extends com.pulumi.resources.Resourc
      * @return Description of the protocol service mount target. Display as the export directory name in the console.
      * 
      * Limitations:
+     * 
      * - Length is 2~128 English or Chinese characters.
      * - It must start with an uppercase or lowercase letter or a Chinese character. It cannot start with http:// or https.
      * - Can contain numbers, colons (:), underscores (_), or dashes (-).
@@ -94,14 +96,14 @@ public final class ProtocolMountTargetState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Protocol Service Mount Target ID
+     * (String) Protocol Service Mount Target ID
      * 
      */
     @Import(name="exportId")
     private @Nullable Output<String> exportId;
 
     /**
-     * @return Protocol Service Mount Target ID
+     * @return (String) Protocol Service Mount Target ID
      * 
      */
     public Optional<Output<String>> exportId() {
@@ -127,6 +129,7 @@ public final class ProtocolMountTargetState extends com.pulumi.resources.Resourc
      * The ID of the Fileset to be mounted.
      * 
      * Limitations:
+     * 
      * - The Fileset must already exist.
      * - A Fileset allows only one export directory to be created.
      * - Fileset and Path can and must specify only one.
@@ -139,6 +142,7 @@ public final class ProtocolMountTargetState extends com.pulumi.resources.Resourc
      * @return The ID of the Fileset to be mounted.
      * 
      * Limitations:
+     * 
      * - The Fileset must already exist.
      * - A Fileset allows only one export directory to be created.
      * - Fileset and Path can and must specify only one.
@@ -152,11 +156,13 @@ public final class ProtocolMountTargetState extends com.pulumi.resources.Resourc
      * The path of the CPFS directory to be mounted.
      * 
      * Limitations:
+     * 
      * - The directory must be an existing directory on the CPFS.
      * - Only one export is allowed for the same directory.
      * - Fileset and Path can and must specify only one.
      * 
      * Format:
+     * 
      * - 1~1024 characters in length.
      * - Use UTF-8 encoding.
      * - Must start and end with a forward slash (/) and root directory is/.
@@ -169,11 +175,13 @@ public final class ProtocolMountTargetState extends com.pulumi.resources.Resourc
      * @return The path of the CPFS directory to be mounted.
      * 
      * Limitations:
+     * 
      * - The directory must be an existing directory on the CPFS.
      * - Only one export is allowed for the same directory.
      * - Fileset and Path can and must specify only one.
      * 
      * Format:
+     * 
      * - 1~1024 characters in length.
      * - Use UTF-8 encoding.
      * - Must start and end with a forward slash (/) and root directory is/.
@@ -199,14 +207,14 @@ public final class ProtocolMountTargetState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Status
+     * (String) Status
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Status
+     * @return (String) Status
      * 
      */
     public Optional<Output<String>> status() {
@@ -298,7 +306,7 @@ public final class ProtocolMountTargetState extends com.pulumi.resources.Resourc
 
         /**
          * @param accessGroupName The permission group name.
-         * Default value: DEFAULT_VPC_GROUP_NAME
+         * Default value: `DEFAULT_VPC_GROUP_NAME`
          * 
          * @return builder
          * 
@@ -310,7 +318,7 @@ public final class ProtocolMountTargetState extends com.pulumi.resources.Resourc
 
         /**
          * @param accessGroupName The permission group name.
-         * Default value: DEFAULT_VPC_GROUP_NAME
+         * Default value: `DEFAULT_VPC_GROUP_NAME`
          * 
          * @return builder
          * 
@@ -320,7 +328,7 @@ public final class ProtocolMountTargetState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 
@@ -331,7 +339,7 @@ public final class ProtocolMountTargetState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 
@@ -344,6 +352,7 @@ public final class ProtocolMountTargetState extends com.pulumi.resources.Resourc
          * @param description Description of the protocol service mount target. Display as the export directory name in the console.
          * 
          * Limitations:
+         * 
          * - Length is 2~128 English or Chinese characters.
          * - It must start with an uppercase or lowercase letter or a Chinese character. It cannot start with http:// or https.
          * - Can contain numbers, colons (:), underscores (_), or dashes (-).
@@ -360,6 +369,7 @@ public final class ProtocolMountTargetState extends com.pulumi.resources.Resourc
          * @param description Description of the protocol service mount target. Display as the export directory name in the console.
          * 
          * Limitations:
+         * 
          * - Length is 2~128 English or Chinese characters.
          * - It must start with an uppercase or lowercase letter or a Chinese character. It cannot start with http:// or https.
          * - Can contain numbers, colons (:), underscores (_), or dashes (-).
@@ -397,7 +407,7 @@ public final class ProtocolMountTargetState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param exportId Protocol Service Mount Target ID
+         * @param exportId (String) Protocol Service Mount Target ID
          * 
          * @return builder
          * 
@@ -408,7 +418,7 @@ public final class ProtocolMountTargetState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param exportId Protocol Service Mount Target ID
+         * @param exportId (String) Protocol Service Mount Target ID
          * 
          * @return builder
          * 
@@ -442,6 +452,7 @@ public final class ProtocolMountTargetState extends com.pulumi.resources.Resourc
          * @param fsetId The ID of the Fileset to be mounted.
          * 
          * Limitations:
+         * 
          * - The Fileset must already exist.
          * - A Fileset allows only one export directory to be created.
          * - Fileset and Path can and must specify only one.
@@ -458,6 +469,7 @@ public final class ProtocolMountTargetState extends com.pulumi.resources.Resourc
          * @param fsetId The ID of the Fileset to be mounted.
          * 
          * Limitations:
+         * 
          * - The Fileset must already exist.
          * - A Fileset allows only one export directory to be created.
          * - Fileset and Path can and must specify only one.
@@ -473,11 +485,13 @@ public final class ProtocolMountTargetState extends com.pulumi.resources.Resourc
          * @param path The path of the CPFS directory to be mounted.
          * 
          * Limitations:
+         * 
          * - The directory must be an existing directory on the CPFS.
          * - Only one export is allowed for the same directory.
          * - Fileset and Path can and must specify only one.
          * 
          * Format:
+         * 
          * - 1~1024 characters in length.
          * - Use UTF-8 encoding.
          * - Must start and end with a forward slash (/) and root directory is/.
@@ -494,11 +508,13 @@ public final class ProtocolMountTargetState extends com.pulumi.resources.Resourc
          * @param path The path of the CPFS directory to be mounted.
          * 
          * Limitations:
+         * 
          * - The directory must be an existing directory on the CPFS.
          * - Only one export is allowed for the same directory.
          * - Fileset and Path can and must specify only one.
          * 
          * Format:
+         * 
          * - 1~1024 characters in length.
          * - Use UTF-8 encoding.
          * - Must start and end with a forward slash (/) and root directory is/.
@@ -532,7 +548,7 @@ public final class ProtocolMountTargetState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param status Status
+         * @param status (String) Status
          * 
          * @return builder
          * 
@@ -543,7 +559,7 @@ public final class ProtocolMountTargetState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param status Status
+         * @param status (String) Status
          * 
          * @return builder
          * 

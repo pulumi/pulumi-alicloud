@@ -241,14 +241,14 @@ public class Account extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.payerAccountId);
     }
     /**
-     * Account registration status. Value:
+     * (String) Account registration status. Value:
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Account registration status. Value:
+     * @return (String) Account registration status. Value:
      * 
      */
     public Output<String> status() {

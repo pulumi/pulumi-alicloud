@@ -94,16 +94,16 @@ export interface GetArtifactLifecycleRulesResult {
      */
     readonly id: string;
     /**
-     * A list of Artifact Lifecycle Rule IDs.
+     * (List) A list of Artifact Lifecycle Rule IDs.
      */
     readonly ids: string[];
     /**
-     * Instance ID.
+     * (String) Instance ID.
      */
     readonly instanceId: string;
     readonly outputFile?: string;
     /**
-     * A list of Artifact Lifecycle Rule Entries. Each element contains the following attributes:
+     * A list of Artifact Lifecycle Rule Entries.
      */
     readonly rules: outputs.cr.GetArtifactLifecycleRulesRule[];
 }

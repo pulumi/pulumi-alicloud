@@ -147,7 +147,7 @@ export class GatewayLogging extends pulumi.CustomResource {
      */
     declare public readonly slsProject: pulumi.Output<string>;
     /**
-     * The status of the resource. Valid values: `Enabled`, `Disable`.
+     * The status of the resource. Valid values: `Enabled`, `Disabled`.
      */
     declare public readonly status: pulumi.Output<string>;
 
@@ -206,7 +206,7 @@ export interface GatewayLoggingState {
      */
     slsProject?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource. Valid values: `Enabled`, `Disable`.
+     * The status of the resource. Valid values: `Enabled`, `Disabled`.
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -228,7 +228,7 @@ export interface GatewayLoggingArgs {
      */
     slsProject: pulumi.Input<string>;
     /**
-     * The status of the resource. Valid values: `Enabled`, `Disable`.
+     * The status of the resource. Valid values: `Enabled`, `Disabled`.
      */
     status?: pulumi.Input<string | undefined>;
 }

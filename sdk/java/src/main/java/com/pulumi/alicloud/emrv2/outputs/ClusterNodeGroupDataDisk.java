@@ -14,7 +14,9 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ClusterNodeGroupDataDisk {
     /**
-     * @return The type of the data disk. Valid values: `cloudEfficiency`, `cloudEssd`, `cloud`, `localHddPro`, `localDisk`, `localSsdPro`. **NOTE:** Since version v1.230.0, the categories `cloud`, `localHddPro`, `localDisk`, `localSsdPro` are available.
+     * @return The type of the data disk. Valid values: `cloud`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`, `localDisk`, `localHddPro`, `localSsdPro`.
+     * 
+     * &gt; **NOTE:** Since version v1.230.0, the categories `cloud`, `localHddPro`, `localDisk`, `localSsdPro` are available.
      * 
      */
     private String category;
@@ -36,7 +38,9 @@ public final class ClusterNodeGroupDataDisk {
 
     private ClusterNodeGroupDataDisk() {}
     /**
-     * @return The type of the data disk. Valid values: `cloudEfficiency`, `cloudEssd`, `cloud`, `localHddPro`, `localDisk`, `localSsdPro`. **NOTE:** Since version v1.230.0, the categories `cloud`, `localHddPro`, `localDisk`, `localSsdPro` are available.
+     * @return The type of the data disk. Valid values: `cloud`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`, `localDisk`, `localHddPro`, `localSsdPro`.
+     * 
+     * &gt; **NOTE:** Since version v1.230.0, the categories `cloud`, `localHddPro`, `localDisk`, `localSsdPro` are available.
      * 
      */
     public String category() {

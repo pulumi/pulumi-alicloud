@@ -14,31 +14,31 @@ namespace Pulumi.AliCloud.Oos.Outputs
     public sealed class GetSecretParametersParameterResult
     {
         /// <summary>
-        /// The constraints of the encryption parameter. **Note:** `Constraints` takes effect only if `EnableDetails` is set to `True`.
+        /// (String) The constraints of the encryption parameter.
         /// </summary>
         public readonly string Constraints;
         /// <summary>
-        /// The time when the encryption parameter was created.
+        /// (String) The time when the encryption parameter was created.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The user who created the encryption parameter.
+        /// (String) The user who created the encryption parameter.
         /// </summary>
         public readonly string CreatedBy;
         /// <summary>
-        /// The description of the encryption parameter.
+        /// (String) The description of the encryption parameter.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of the Secret Parameter.
+        /// (String) The ID of the Secret Parameter.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ID of the key of Key Management Service (KMS) that is used for encryption.
+        /// (String) The ID of the key of Key Management Service (KMS) that is used for encryption.
         /// </summary>
         public readonly string KeyId;
         /// <summary>
-        /// The version number of the encryption parameter.
+        /// (Int) The version number of the encryption parameter.
         /// </summary>
         public readonly int ParameterVersion;
         /// <summary>
@@ -46,7 +46,7 @@ namespace Pulumi.AliCloud.Oos.Outputs
         /// </summary>
         public readonly string ResourceGroupId;
         /// <summary>
-        /// The ID of the encryption parameter.
+        /// (String) The ID of the encryption parameter.
         /// </summary>
         public readonly string SecretParameterId;
         /// <summary>
@@ -54,7 +54,7 @@ namespace Pulumi.AliCloud.Oos.Outputs
         /// </summary>
         public readonly string SecretParameterName;
         /// <summary>
-        /// The share type of the encryption parameter.
+        /// (String) The share type of the encryption parameter.
         /// </summary>
         public readonly string ShareType;
         /// <summary>
@@ -62,19 +62,19 @@ namespace Pulumi.AliCloud.Oos.Outputs
         /// </summary>
         public readonly ImmutableDictionary<string, string> Tags;
         /// <summary>
-        /// The type of the parameter.
+        /// (String) The type of the parameter.
         /// </summary>
         public readonly string Type;
         /// <summary>
-        /// The user who updated the encryption parameter.
+        /// (String) The user who updated the encryption parameter.
         /// </summary>
         public readonly string UpdatedBy;
         /// <summary>
-        /// The time when the encryption parameter was updated.
+        /// (String) The time when the encryption parameter was updated.
         /// </summary>
         public readonly string UpdatedDate;
         /// <summary>
-        /// (Available since v1.231.0) The value of the encryption parameter. **Note:** `Value` takes effect only if `WithDecryption` is set to `True`.
+        /// (String, Available since v1.231.0) The value of the encryption parameter.
         /// </summary>
         public readonly string Value;
 

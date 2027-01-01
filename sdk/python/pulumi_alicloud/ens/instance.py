@@ -64,15 +64,15 @@ class InstanceArgs:
         The set of arguments for constructing a Instance resource.
 
         :param pulumi.Input[_builtins.str] instance_type: The specification of the instance. Example value: ens.sn1.small
-        :param pulumi.Input[_builtins.str] payment_type: Instance payment method. Since v1.230.0, you can modify payment_type. Optional values:
-               - Subscription: prepaid, annual and monthly
-               - PayAsYouGo: Pay by volume
+        :param pulumi.Input[_builtins.str] payment_type: Instance payment method. Since v1.230.0, you can modify `payment_type`. Optional values:
+               - `Subscription`: prepaid, annual and monthly
+               - `PayAsYouGo`: Pay by volume
         :param pulumi.Input[_builtins.str] schedule_area_level: Scheduling level, through which node-level scheduling or area scheduling is performed. Optional values:
                - Node-level scheduling: Region
                - Regional scheduling: Big (region),Middle (province),Small (city)
-        :param pulumi.Input[_builtins.int] amount: The number of instances created, with a minimum of 1 and a maximum of 100
+        :param pulumi.Input[_builtins.int] amount: The number of instances created, with a minimum of 1 and a maximum of 100. Default Value: `1`.
         :param pulumi.Input[_builtins.str] auto_release_time: The automatic release time of the pay-as-you-go instance. According to the [ISO 8601] standard, UTC +0 time is used. The format is: 'yyyy-MM-ddTHH:mm:ssZ '.
-               - If the second ('ss') value is not '00', it is automatically taken as the start of the current minute ('mm').
+               - If the second (`ss`) value is not '00', it is automatically taken as the start of the current minute (`mm`).
                - The minimum release time is one hour after the current time.
         :param pulumi.Input[_builtins.bool] auto_renew: Whether to automatically renew the logo. The default value is false. This parameter is invalid when you pay by volume.
         :param pulumi.Input[_builtins.str] auto_use_coupon: Whether to use vouchers. The default is to use. Value:
@@ -92,7 +92,7 @@ class InstanceArgs:
                - true: Force
                - false (default): non-mandatory
         :param pulumi.Input[_builtins.str] host_name: The host name of the instance. Example value: test-HostName
-        :param pulumi.Input[_builtins.str] image_id: The image ID of the instance. The arm version card cannot be filled in. Other specifications are required. Example value: m-5si16wo6simkt267p8b7h * * * *
+        :param pulumi.Input[_builtins.str] image_id: The image ID of the instance. The arm version card cannot be filled in. Other specifications are required. Example value: m-5si16wo6simkt267p8b7h
         :param pulumi.Input[_builtins.bool] include_data_disks: Whether the Payment type of the disk created with the instance is converted.
         :param pulumi.Input[_builtins.str] instance_charge_strategy: The instance billing policy. Optional values:
                - instance: instance granularity (the subscription method does not support instance)
@@ -104,10 +104,7 @@ class InstanceArgs:
                - BandwidthByDay: Daily peak bandwidth
                - 95bandwidthbymonth: 95 peak bandwidth
         :param pulumi.Input[_builtins.int] internet_max_bandwidth_out: Maximum public network bandwidth. The field type is Long, and the precision may be lost during serialization/deserialization. Please note that the value must not be greater than 9007199254740991
-        :param pulumi.Input[_builtins.str] ip_type: The IP type. Value:
-               - ipv4 (default):IPv4
-               - ipv6:IPv6
-               - ipv4Andipv6:IPv4 and IPv6
+        :param pulumi.Input[_builtins.str] ip_type: The IP type. Supported values:
         :param pulumi.Input[_builtins.str] key_pair_name: The key pair name.
                
                > **NOTE:**  At least one of `Password`, `KeyPairName`, and **PasswordInherit.
@@ -128,15 +125,18 @@ class InstanceArgs:
         :param pulumi.Input[_builtins.str] scheduling_price_strategy: Scheduling price policy. If it is not filled in, the default priority is low price. Value:
                - PriceLowPriority
                - PriceLowPriority (priority low price)
-        :param pulumi.Input[_builtins.str] scheduling_strategy: Scheduling policy. Optional values:
-               - Concentrate for node-level scheduling
-               - For regional scheduling, Concentrate, Disperse
+        :param pulumi.Input[_builtins.str] scheduling_strategy: Scheduling policy. Supported values:
+               - `Concentrate`: Concentrate scheduling; required for node-level scheduling.
+               - `Disperse`: Disperse scheduling; supported for regional scheduling.
         :param pulumi.Input[_builtins.str] security_id: ID of the security group to which the instance belongs.
-        :param pulumi.Input[_builtins.str] spot_strategy: The bidding strategy for pay-as-you-go instances. It takes effect when the value of the 'InstanceChargeType' parameter is set to 'PostPaid. Value range:
+        :param pulumi.Input[_builtins.str] spot_strategy: The bidding strategy for pay-as-you-go instances. It takes effect when the value of the `InstanceChargeType` parameter is set to `PostPaid`. Valid values:
                - NoSpot: normal pay-as-you-go instance (default)
                - SpotAsPriceGo: The system automatically bids, following the actual price in the current market.
-        :param pulumi.Input[_builtins.str] status: Status of the instance
-        :param pulumi.Input['InstanceSystemDiskArgs'] system_disk: System Disk Specification. SystemDisk is a non-required parameter when InstanceType is x86_pm,x86_bmi,x86_bm,pc_bmi, or arm_bmi. SystemDisk is a required parameter when instanceType is other specification families. See `system_disk` below.
+        :param pulumi.Input[_builtins.str] status: The status of the instance. Supported values:
+               - `Running`: Running.
+               - `Stopped`: Stopped.
+               - `Expired`: Expired.
+        :param pulumi.Input['InstanceSystemDiskArgs'] system_disk: System Disk Specification. SystemDisk is a non-required parameter when InstanceType is `x86_pm`,`x86_bmi`,`x86_bm`,`pc_bmi`, or `arm_bmi`. SystemDisk is a required parameter when instanceType is other specification families. See `system_disk` below.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag bound to the instance
         :param pulumi.Input[_builtins.bool] unique_suffix: Indicates whether to add an ordered suffix to HostName and InstanceName. The ordered suffix starts from 001 and cannot exceed 999.
         :param pulumi.Input[_builtins.str] user_data: User-defined data, maximum support 16KB. You can pass in the UserData information. The UserData is encoded in Base64 format.
@@ -234,9 +234,9 @@ class InstanceArgs:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[_builtins.str]:
         """
-        Instance payment method. Since v1.230.0, you can modify payment_type. Optional values:
-        - Subscription: prepaid, annual and monthly
-        - PayAsYouGo: Pay by volume
+        Instance payment method. Since v1.230.0, you can modify `payment_type`. Optional values:
+        - `Subscription`: prepaid, annual and monthly
+        - `PayAsYouGo`: Pay by volume
         """
         return pulumi.get(self, "payment_type")
 
@@ -262,7 +262,7 @@ class InstanceArgs:
     @pulumi.getter
     def amount(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of instances created, with a minimum of 1 and a maximum of 100
+        The number of instances created, with a minimum of 1 and a maximum of 100. Default Value: `1`.
         """
         return pulumi.get(self, "amount")
 
@@ -275,7 +275,7 @@ class InstanceArgs:
     def auto_release_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The automatic release time of the pay-as-you-go instance. According to the [ISO 8601] standard, UTC +0 time is used. The format is: 'yyyy-MM-ddTHH:mm:ssZ '.
-        - If the second ('ss') value is not '00', it is automatically taken as the start of the current minute ('mm').
+        - If the second (`ss`) value is not '00', it is automatically taken as the start of the current minute (`mm`).
         - The minimum release time is one hour after the current time.
         """
         return pulumi.get(self, "auto_release_time")
@@ -394,7 +394,7 @@ class InstanceArgs:
     @pulumi.getter(name="imageId")
     def image_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The image ID of the instance. The arm version card cannot be filled in. Other specifications are required. Example value: m-5si16wo6simkt267p8b7h * * * *
+        The image ID of the instance. The arm version card cannot be filled in. Other specifications are required. Example value: m-5si16wo6simkt267p8b7h
         """
         return pulumi.get(self, "image_id")
 
@@ -472,10 +472,7 @@ class InstanceArgs:
     @pulumi.getter(name="ipType")
     def ip_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The IP type. Value:
-        - ipv4 (default):IPv4
-        - ipv6:IPv6
-        - ipv4Andipv6:IPv4 and IPv6
+        The IP type. Supported values:
         """
         return pulumi.get(self, "ip_type")
 
@@ -617,9 +614,9 @@ class InstanceArgs:
     @pulumi.getter(name="schedulingStrategy")
     def scheduling_strategy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Scheduling policy. Optional values:
-        - Concentrate for node-level scheduling
-        - For regional scheduling, Concentrate, Disperse
+        Scheduling policy. Supported values:
+        - `Concentrate`: Concentrate scheduling; required for node-level scheduling.
+        - `Disperse`: Disperse scheduling; supported for regional scheduling.
         """
         return pulumi.get(self, "scheduling_strategy")
 
@@ -643,7 +640,7 @@ class InstanceArgs:
     @pulumi.getter(name="spotStrategy")
     def spot_strategy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The bidding strategy for pay-as-you-go instances. It takes effect when the value of the 'InstanceChargeType' parameter is set to 'PostPaid. Value range:
+        The bidding strategy for pay-as-you-go instances. It takes effect when the value of the `InstanceChargeType` parameter is set to `PostPaid`. Valid values:
         - NoSpot: normal pay-as-you-go instance (default)
         - SpotAsPriceGo: The system automatically bids, following the actual price in the current market.
         """
@@ -657,7 +654,10 @@ class InstanceArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Status of the instance
+        The status of the instance. Supported values:
+        - `Running`: Running.
+        - `Stopped`: Stopped.
+        - `Expired`: Expired.
         """
         return pulumi.get(self, "status")
 
@@ -669,7 +669,7 @@ class InstanceArgs:
     @pulumi.getter(name="systemDisk")
     def system_disk(self) -> pulumi.Input[Optional['InstanceSystemDiskArgs']]:
         """
-        System Disk Specification. SystemDisk is a non-required parameter when InstanceType is x86_pm,x86_bmi,x86_bm,pc_bmi, or arm_bmi. SystemDisk is a required parameter when instanceType is other specification families. See `system_disk` below.
+        System Disk Specification. SystemDisk is a non-required parameter when InstanceType is `x86_pm`,`x86_bmi`,`x86_bm`,`pc_bmi`, or `arm_bmi`. SystemDisk is a required parameter when instanceType is other specification families. See `system_disk` below.
         """
         return pulumi.get(self, "system_disk")
 
@@ -771,9 +771,9 @@ class _InstanceState:
         """
         Input properties used for looking up and filtering Instance resources.
 
-        :param pulumi.Input[_builtins.int] amount: The number of instances created, with a minimum of 1 and a maximum of 100
+        :param pulumi.Input[_builtins.int] amount: The number of instances created, with a minimum of 1 and a maximum of 100. Default Value: `1`.
         :param pulumi.Input[_builtins.str] auto_release_time: The automatic release time of the pay-as-you-go instance. According to the [ISO 8601] standard, UTC +0 time is used. The format is: 'yyyy-MM-ddTHH:mm:ssZ '.
-               - If the second ('ss') value is not '00', it is automatically taken as the start of the current minute ('mm').
+               - If the second (`ss`) value is not '00', it is automatically taken as the start of the current minute (`mm`).
                - The minimum release time is one hour after the current time.
         :param pulumi.Input[_builtins.bool] auto_renew: Whether to automatically renew the logo. The default value is false. This parameter is invalid when you pay by volume.
         :param pulumi.Input[_builtins.str] auto_use_coupon: Whether to use vouchers. The default is to use. Value:
@@ -793,7 +793,7 @@ class _InstanceState:
                - true: Force
                - false (default): non-mandatory
         :param pulumi.Input[_builtins.str] host_name: The host name of the instance. Example value: test-HostName
-        :param pulumi.Input[_builtins.str] image_id: The image ID of the instance. The arm version card cannot be filled in. Other specifications are required. Example value: m-5si16wo6simkt267p8b7h * * * *
+        :param pulumi.Input[_builtins.str] image_id: The image ID of the instance. The arm version card cannot be filled in. Other specifications are required. Example value: m-5si16wo6simkt267p8b7h
         :param pulumi.Input[_builtins.bool] include_data_disks: Whether the Payment type of the disk created with the instance is converted.
         :param pulumi.Input[_builtins.str] instance_charge_strategy: The instance billing policy. Optional values:
                - instance: instance granularity (the subscription method does not support instance)
@@ -806,10 +806,7 @@ class _InstanceState:
                - BandwidthByDay: Daily peak bandwidth
                - 95bandwidthbymonth: 95 peak bandwidth
         :param pulumi.Input[_builtins.int] internet_max_bandwidth_out: Maximum public network bandwidth. The field type is Long, and the precision may be lost during serialization/deserialization. Please note that the value must not be greater than 9007199254740991
-        :param pulumi.Input[_builtins.str] ip_type: The IP type. Value:
-               - ipv4 (default):IPv4
-               - ipv6:IPv6
-               - ipv4Andipv6:IPv4 and IPv6
+        :param pulumi.Input[_builtins.str] ip_type: The IP type. Supported values:
         :param pulumi.Input[_builtins.str] key_pair_name: The key pair name.
                
                > **NOTE:**  At least one of `Password`, `KeyPairName`, and **PasswordInherit.
@@ -817,9 +814,9 @@ class _InstanceState:
         :param pulumi.Input[_builtins.str] net_work_id: The network ID of the instance. Can only be used in node-level scheduling
         :param pulumi.Input[_builtins.str] password: The instance password. At least one of Password, KeyPairName, and PasswordInherit
         :param pulumi.Input[_builtins.bool] password_inherit: Whether to use image preset password prompt: Password and KeyPairNamePasswordInherit must be passed
-        :param pulumi.Input[_builtins.str] payment_type: Instance payment method. Since v1.230.0, you can modify payment_type. Optional values:
-               - Subscription: prepaid, annual and monthly
-               - PayAsYouGo: Pay by volume
+        :param pulumi.Input[_builtins.str] payment_type: Instance payment method. Since v1.230.0, you can modify `payment_type`. Optional values:
+               - `Subscription`: prepaid, annual and monthly
+               - `PayAsYouGo`: Pay by volume
         :param pulumi.Input[_builtins.int] period: The duration of the resource purchase. Value method:
                - If PeriodUnit is set to Day, Period can only be set to 3.
                - If PeriodUnit is set to Month, Period can be set to 1-9,12.
@@ -836,15 +833,18 @@ class _InstanceState:
         :param pulumi.Input[_builtins.str] scheduling_price_strategy: Scheduling price policy. If it is not filled in, the default priority is low price. Value:
                - PriceLowPriority
                - PriceLowPriority (priority low price)
-        :param pulumi.Input[_builtins.str] scheduling_strategy: Scheduling policy. Optional values:
-               - Concentrate for node-level scheduling
-               - For regional scheduling, Concentrate, Disperse
+        :param pulumi.Input[_builtins.str] scheduling_strategy: Scheduling policy. Supported values:
+               - `Concentrate`: Concentrate scheduling; required for node-level scheduling.
+               - `Disperse`: Disperse scheduling; supported for regional scheduling.
         :param pulumi.Input[_builtins.str] security_id: ID of the security group to which the instance belongs.
-        :param pulumi.Input[_builtins.str] spot_strategy: The bidding strategy for pay-as-you-go instances. It takes effect when the value of the 'InstanceChargeType' parameter is set to 'PostPaid. Value range:
+        :param pulumi.Input[_builtins.str] spot_strategy: The bidding strategy for pay-as-you-go instances. It takes effect when the value of the `InstanceChargeType` parameter is set to `PostPaid`. Valid values:
                - NoSpot: normal pay-as-you-go instance (default)
                - SpotAsPriceGo: The system automatically bids, following the actual price in the current market.
-        :param pulumi.Input[_builtins.str] status: Status of the instance
-        :param pulumi.Input['InstanceSystemDiskArgs'] system_disk: System Disk Specification. SystemDisk is a non-required parameter when InstanceType is x86_pm,x86_bmi,x86_bm,pc_bmi, or arm_bmi. SystemDisk is a required parameter when instanceType is other specification families. See `system_disk` below.
+        :param pulumi.Input[_builtins.str] status: The status of the instance. Supported values:
+               - `Running`: Running.
+               - `Stopped`: Stopped.
+               - `Expired`: Expired.
+        :param pulumi.Input['InstanceSystemDiskArgs'] system_disk: System Disk Specification. SystemDisk is a non-required parameter when InstanceType is `x86_pm`,`x86_bmi`,`x86_bm`,`pc_bmi`, or `arm_bmi`. SystemDisk is a required parameter when instanceType is other specification families. See `system_disk` below.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag bound to the instance
         :param pulumi.Input[_builtins.bool] unique_suffix: Indicates whether to add an ordered suffix to HostName and InstanceName. The ordered suffix starts from 001 and cannot exceed 999.
         :param pulumi.Input[_builtins.str] user_data: User-defined data, maximum support 16KB. You can pass in the UserData information. The UserData is encoded in Base64 format.
@@ -933,7 +933,7 @@ class _InstanceState:
     @pulumi.getter
     def amount(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of instances created, with a minimum of 1 and a maximum of 100
+        The number of instances created, with a minimum of 1 and a maximum of 100. Default Value: `1`.
         """
         return pulumi.get(self, "amount")
 
@@ -946,7 +946,7 @@ class _InstanceState:
     def auto_release_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The automatic release time of the pay-as-you-go instance. According to the [ISO 8601] standard, UTC +0 time is used. The format is: 'yyyy-MM-ddTHH:mm:ssZ '.
-        - If the second ('ss') value is not '00', it is automatically taken as the start of the current minute ('mm').
+        - If the second (`ss`) value is not '00', it is automatically taken as the start of the current minute (`mm`).
         - The minimum release time is one hour after the current time.
         """
         return pulumi.get(self, "auto_release_time")
@@ -1065,7 +1065,7 @@ class _InstanceState:
     @pulumi.getter(name="imageId")
     def image_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The image ID of the instance. The arm version card cannot be filled in. Other specifications are required. Example value: m-5si16wo6simkt267p8b7h * * * *
+        The image ID of the instance. The arm version card cannot be filled in. Other specifications are required. Example value: m-5si16wo6simkt267p8b7h
         """
         return pulumi.get(self, "image_id")
 
@@ -1155,10 +1155,7 @@ class _InstanceState:
     @pulumi.getter(name="ipType")
     def ip_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The IP type. Value:
-        - ipv4 (default):IPv4
-        - ipv6:IPv6
-        - ipv4Andipv6:IPv4 and IPv6
+        The IP type. Supported values:
         """
         return pulumi.get(self, "ip_type")
 
@@ -1232,9 +1229,9 @@ class _InstanceState:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Instance payment method. Since v1.230.0, you can modify payment_type. Optional values:
-        - Subscription: prepaid, annual and monthly
-        - PayAsYouGo: Pay by volume
+        Instance payment method. Since v1.230.0, you can modify `payment_type`. Optional values:
+        - `Subscription`: prepaid, annual and monthly
+        - `PayAsYouGo`: Pay by volume
         """
         return pulumi.get(self, "payment_type")
 
@@ -1328,9 +1325,9 @@ class _InstanceState:
     @pulumi.getter(name="schedulingStrategy")
     def scheduling_strategy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Scheduling policy. Optional values:
-        - Concentrate for node-level scheduling
-        - For regional scheduling, Concentrate, Disperse
+        Scheduling policy. Supported values:
+        - `Concentrate`: Concentrate scheduling; required for node-level scheduling.
+        - `Disperse`: Disperse scheduling; supported for regional scheduling.
         """
         return pulumi.get(self, "scheduling_strategy")
 
@@ -1354,7 +1351,7 @@ class _InstanceState:
     @pulumi.getter(name="spotStrategy")
     def spot_strategy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The bidding strategy for pay-as-you-go instances. It takes effect when the value of the 'InstanceChargeType' parameter is set to 'PostPaid. Value range:
+        The bidding strategy for pay-as-you-go instances. It takes effect when the value of the `InstanceChargeType` parameter is set to `PostPaid`. Valid values:
         - NoSpot: normal pay-as-you-go instance (default)
         - SpotAsPriceGo: The system automatically bids, following the actual price in the current market.
         """
@@ -1368,7 +1365,10 @@ class _InstanceState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Status of the instance
+        The status of the instance. Supported values:
+        - `Running`: Running.
+        - `Stopped`: Stopped.
+        - `Expired`: Expired.
         """
         return pulumi.get(self, "status")
 
@@ -1380,7 +1380,7 @@ class _InstanceState:
     @pulumi.getter(name="systemDisk")
     def system_disk(self) -> pulumi.Input[Optional['InstanceSystemDiskArgs']]:
         """
-        System Disk Specification. SystemDisk is a non-required parameter when InstanceType is x86_pm,x86_bmi,x86_bm,pc_bmi, or arm_bmi. SystemDisk is a required parameter when instanceType is other specification families. See `system_disk` below.
+        System Disk Specification. SystemDisk is a non-required parameter when InstanceType is `x86_pm`,`x86_bmi`,`x86_bm`,`pc_bmi`, or `arm_bmi`. SystemDisk is a required parameter when instanceType is other specification families. See `system_disk` below.
         """
         return pulumi.get(self, "system_disk")
 
@@ -1560,9 +1560,9 @@ class Instance(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.int] amount: The number of instances created, with a minimum of 1 and a maximum of 100
+        :param pulumi.Input[_builtins.int] amount: The number of instances created, with a minimum of 1 and a maximum of 100. Default Value: `1`.
         :param pulumi.Input[_builtins.str] auto_release_time: The automatic release time of the pay-as-you-go instance. According to the [ISO 8601] standard, UTC +0 time is used. The format is: 'yyyy-MM-ddTHH:mm:ssZ '.
-               - If the second ('ss') value is not '00', it is automatically taken as the start of the current minute ('mm').
+               - If the second (`ss`) value is not '00', it is automatically taken as the start of the current minute (`mm`).
                - The minimum release time is one hour after the current time.
         :param pulumi.Input[_builtins.bool] auto_renew: Whether to automatically renew the logo. The default value is false. This parameter is invalid when you pay by volume.
         :param pulumi.Input[_builtins.str] auto_use_coupon: Whether to use vouchers. The default is to use. Value:
@@ -1582,7 +1582,7 @@ class Instance(pulumi.CustomResource):
                - true: Force
                - false (default): non-mandatory
         :param pulumi.Input[_builtins.str] host_name: The host name of the instance. Example value: test-HostName
-        :param pulumi.Input[_builtins.str] image_id: The image ID of the instance. The arm version card cannot be filled in. Other specifications are required. Example value: m-5si16wo6simkt267p8b7h * * * *
+        :param pulumi.Input[_builtins.str] image_id: The image ID of the instance. The arm version card cannot be filled in. Other specifications are required. Example value: m-5si16wo6simkt267p8b7h
         :param pulumi.Input[_builtins.bool] include_data_disks: Whether the Payment type of the disk created with the instance is converted.
         :param pulumi.Input[_builtins.str] instance_charge_strategy: The instance billing policy. Optional values:
                - instance: instance granularity (the subscription method does not support instance)
@@ -1595,10 +1595,7 @@ class Instance(pulumi.CustomResource):
                - BandwidthByDay: Daily peak bandwidth
                - 95bandwidthbymonth: 95 peak bandwidth
         :param pulumi.Input[_builtins.int] internet_max_bandwidth_out: Maximum public network bandwidth. The field type is Long, and the precision may be lost during serialization/deserialization. Please note that the value must not be greater than 9007199254740991
-        :param pulumi.Input[_builtins.str] ip_type: The IP type. Value:
-               - ipv4 (default):IPv4
-               - ipv6:IPv6
-               - ipv4Andipv6:IPv4 and IPv6
+        :param pulumi.Input[_builtins.str] ip_type: The IP type. Supported values:
         :param pulumi.Input[_builtins.str] key_pair_name: The key pair name.
                
                > **NOTE:**  At least one of `Password`, `KeyPairName`, and **PasswordInherit.
@@ -1606,9 +1603,9 @@ class Instance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] net_work_id: The network ID of the instance. Can only be used in node-level scheduling
         :param pulumi.Input[_builtins.str] password: The instance password. At least one of Password, KeyPairName, and PasswordInherit
         :param pulumi.Input[_builtins.bool] password_inherit: Whether to use image preset password prompt: Password and KeyPairNamePasswordInherit must be passed
-        :param pulumi.Input[_builtins.str] payment_type: Instance payment method. Since v1.230.0, you can modify payment_type. Optional values:
-               - Subscription: prepaid, annual and monthly
-               - PayAsYouGo: Pay by volume
+        :param pulumi.Input[_builtins.str] payment_type: Instance payment method. Since v1.230.0, you can modify `payment_type`. Optional values:
+               - `Subscription`: prepaid, annual and monthly
+               - `PayAsYouGo`: Pay by volume
         :param pulumi.Input[_builtins.int] period: The duration of the resource purchase. Value method:
                - If PeriodUnit is set to Day, Period can only be set to 3.
                - If PeriodUnit is set to Month, Period can be set to 1-9,12.
@@ -1625,15 +1622,18 @@ class Instance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] scheduling_price_strategy: Scheduling price policy. If it is not filled in, the default priority is low price. Value:
                - PriceLowPriority
                - PriceLowPriority (priority low price)
-        :param pulumi.Input[_builtins.str] scheduling_strategy: Scheduling policy. Optional values:
-               - Concentrate for node-level scheduling
-               - For regional scheduling, Concentrate, Disperse
+        :param pulumi.Input[_builtins.str] scheduling_strategy: Scheduling policy. Supported values:
+               - `Concentrate`: Concentrate scheduling; required for node-level scheduling.
+               - `Disperse`: Disperse scheduling; supported for regional scheduling.
         :param pulumi.Input[_builtins.str] security_id: ID of the security group to which the instance belongs.
-        :param pulumi.Input[_builtins.str] spot_strategy: The bidding strategy for pay-as-you-go instances. It takes effect when the value of the 'InstanceChargeType' parameter is set to 'PostPaid. Value range:
+        :param pulumi.Input[_builtins.str] spot_strategy: The bidding strategy for pay-as-you-go instances. It takes effect when the value of the `InstanceChargeType` parameter is set to `PostPaid`. Valid values:
                - NoSpot: normal pay-as-you-go instance (default)
                - SpotAsPriceGo: The system automatically bids, following the actual price in the current market.
-        :param pulumi.Input[_builtins.str] status: Status of the instance
-        :param pulumi.Input[Union['InstanceSystemDiskArgs', 'InstanceSystemDiskArgsDict', 'outputs.InstanceSystemDisk']] system_disk: System Disk Specification. SystemDisk is a non-required parameter when InstanceType is x86_pm,x86_bmi,x86_bm,pc_bmi, or arm_bmi. SystemDisk is a required parameter when instanceType is other specification families. See `system_disk` below.
+        :param pulumi.Input[_builtins.str] status: The status of the instance. Supported values:
+               - `Running`: Running.
+               - `Stopped`: Stopped.
+               - `Expired`: Expired.
+        :param pulumi.Input[Union['InstanceSystemDiskArgs', 'InstanceSystemDiskArgsDict', 'outputs.InstanceSystemDisk']] system_disk: System Disk Specification. SystemDisk is a non-required parameter when InstanceType is `x86_pm`,`x86_bmi`,`x86_bm`,`pc_bmi`, or `arm_bmi`. SystemDisk is a required parameter when instanceType is other specification families. See `system_disk` below.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag bound to the instance
         :param pulumi.Input[_builtins.bool] unique_suffix: Indicates whether to add an ordered suffix to HostName and InstanceName. The ordered suffix starts from 001 and cannot exceed 999.
         :param pulumi.Input[_builtins.str] user_data: User-defined data, maximum support 16KB. You can pass in the UserData information. The UserData is encoded in Base64 format.
@@ -1886,9 +1886,9 @@ class Instance(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.int] amount: The number of instances created, with a minimum of 1 and a maximum of 100
+        :param pulumi.Input[_builtins.int] amount: The number of instances created, with a minimum of 1 and a maximum of 100. Default Value: `1`.
         :param pulumi.Input[_builtins.str] auto_release_time: The automatic release time of the pay-as-you-go instance. According to the [ISO 8601] standard, UTC +0 time is used. The format is: 'yyyy-MM-ddTHH:mm:ssZ '.
-               - If the second ('ss') value is not '00', it is automatically taken as the start of the current minute ('mm').
+               - If the second (`ss`) value is not '00', it is automatically taken as the start of the current minute (`mm`).
                - The minimum release time is one hour after the current time.
         :param pulumi.Input[_builtins.bool] auto_renew: Whether to automatically renew the logo. The default value is false. This parameter is invalid when you pay by volume.
         :param pulumi.Input[_builtins.str] auto_use_coupon: Whether to use vouchers. The default is to use. Value:
@@ -1908,7 +1908,7 @@ class Instance(pulumi.CustomResource):
                - true: Force
                - false (default): non-mandatory
         :param pulumi.Input[_builtins.str] host_name: The host name of the instance. Example value: test-HostName
-        :param pulumi.Input[_builtins.str] image_id: The image ID of the instance. The arm version card cannot be filled in. Other specifications are required. Example value: m-5si16wo6simkt267p8b7h * * * *
+        :param pulumi.Input[_builtins.str] image_id: The image ID of the instance. The arm version card cannot be filled in. Other specifications are required. Example value: m-5si16wo6simkt267p8b7h
         :param pulumi.Input[_builtins.bool] include_data_disks: Whether the Payment type of the disk created with the instance is converted.
         :param pulumi.Input[_builtins.str] instance_charge_strategy: The instance billing policy. Optional values:
                - instance: instance granularity (the subscription method does not support instance)
@@ -1921,10 +1921,7 @@ class Instance(pulumi.CustomResource):
                - BandwidthByDay: Daily peak bandwidth
                - 95bandwidthbymonth: 95 peak bandwidth
         :param pulumi.Input[_builtins.int] internet_max_bandwidth_out: Maximum public network bandwidth. The field type is Long, and the precision may be lost during serialization/deserialization. Please note that the value must not be greater than 9007199254740991
-        :param pulumi.Input[_builtins.str] ip_type: The IP type. Value:
-               - ipv4 (default):IPv4
-               - ipv6:IPv6
-               - ipv4Andipv6:IPv4 and IPv6
+        :param pulumi.Input[_builtins.str] ip_type: The IP type. Supported values:
         :param pulumi.Input[_builtins.str] key_pair_name: The key pair name.
                
                > **NOTE:**  At least one of `Password`, `KeyPairName`, and **PasswordInherit.
@@ -1932,9 +1929,9 @@ class Instance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] net_work_id: The network ID of the instance. Can only be used in node-level scheduling
         :param pulumi.Input[_builtins.str] password: The instance password. At least one of Password, KeyPairName, and PasswordInherit
         :param pulumi.Input[_builtins.bool] password_inherit: Whether to use image preset password prompt: Password and KeyPairNamePasswordInherit must be passed
-        :param pulumi.Input[_builtins.str] payment_type: Instance payment method. Since v1.230.0, you can modify payment_type. Optional values:
-               - Subscription: prepaid, annual and monthly
-               - PayAsYouGo: Pay by volume
+        :param pulumi.Input[_builtins.str] payment_type: Instance payment method. Since v1.230.0, you can modify `payment_type`. Optional values:
+               - `Subscription`: prepaid, annual and monthly
+               - `PayAsYouGo`: Pay by volume
         :param pulumi.Input[_builtins.int] period: The duration of the resource purchase. Value method:
                - If PeriodUnit is set to Day, Period can only be set to 3.
                - If PeriodUnit is set to Month, Period can be set to 1-9,12.
@@ -1951,15 +1948,18 @@ class Instance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] scheduling_price_strategy: Scheduling price policy. If it is not filled in, the default priority is low price. Value:
                - PriceLowPriority
                - PriceLowPriority (priority low price)
-        :param pulumi.Input[_builtins.str] scheduling_strategy: Scheduling policy. Optional values:
-               - Concentrate for node-level scheduling
-               - For regional scheduling, Concentrate, Disperse
+        :param pulumi.Input[_builtins.str] scheduling_strategy: Scheduling policy. Supported values:
+               - `Concentrate`: Concentrate scheduling; required for node-level scheduling.
+               - `Disperse`: Disperse scheduling; supported for regional scheduling.
         :param pulumi.Input[_builtins.str] security_id: ID of the security group to which the instance belongs.
-        :param pulumi.Input[_builtins.str] spot_strategy: The bidding strategy for pay-as-you-go instances. It takes effect when the value of the 'InstanceChargeType' parameter is set to 'PostPaid. Value range:
+        :param pulumi.Input[_builtins.str] spot_strategy: The bidding strategy for pay-as-you-go instances. It takes effect when the value of the `InstanceChargeType` parameter is set to `PostPaid`. Valid values:
                - NoSpot: normal pay-as-you-go instance (default)
                - SpotAsPriceGo: The system automatically bids, following the actual price in the current market.
-        :param pulumi.Input[_builtins.str] status: Status of the instance
-        :param pulumi.Input[Union['InstanceSystemDiskArgs', 'InstanceSystemDiskArgsDict', 'outputs.InstanceSystemDisk']] system_disk: System Disk Specification. SystemDisk is a non-required parameter when InstanceType is x86_pm,x86_bmi,x86_bm,pc_bmi, or arm_bmi. SystemDisk is a required parameter when instanceType is other specification families. See `system_disk` below.
+        :param pulumi.Input[_builtins.str] status: The status of the instance. Supported values:
+               - `Running`: Running.
+               - `Stopped`: Stopped.
+               - `Expired`: Expired.
+        :param pulumi.Input[Union['InstanceSystemDiskArgs', 'InstanceSystemDiskArgsDict', 'outputs.InstanceSystemDisk']] system_disk: System Disk Specification. SystemDisk is a non-required parameter when InstanceType is `x86_pm`,`x86_bmi`,`x86_bm`,`pc_bmi`, or `arm_bmi`. SystemDisk is a required parameter when instanceType is other specification families. See `system_disk` below.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag bound to the instance
         :param pulumi.Input[_builtins.bool] unique_suffix: Indicates whether to add an ordered suffix to HostName and InstanceName. The ordered suffix starts from 001 and cannot exceed 999.
         :param pulumi.Input[_builtins.str] user_data: User-defined data, maximum support 16KB. You can pass in the UserData information. The UserData is encoded in Base64 format.
@@ -2098,7 +2098,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter
     def amount(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The number of instances created, with a minimum of 1 and a maximum of 100
+        The number of instances created, with a minimum of 1 and a maximum of 100. Default Value: `1`.
         """
         return pulumi.get(self, "amount")
 
@@ -2107,7 +2107,7 @@ class Instance(pulumi.CustomResource):
     def auto_release_time(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         The automatic release time of the pay-as-you-go instance. According to the [ISO 8601] standard, UTC +0 time is used. The format is: 'yyyy-MM-ddTHH:mm:ssZ '.
-        - If the second ('ss') value is not '00', it is automatically taken as the start of the current minute ('mm').
+        - If the second (`ss`) value is not '00', it is automatically taken as the start of the current minute (`mm`).
         - The minimum release time is one hour after the current time.
         """
         return pulumi.get(self, "auto_release_time")
@@ -2190,7 +2190,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="imageId")
     def image_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The image ID of the instance. The arm version card cannot be filled in. Other specifications are required. Example value: m-5si16wo6simkt267p8b7h * * * *
+        The image ID of the instance. The arm version card cannot be filled in. Other specifications are required. Example value: m-5si16wo6simkt267p8b7h
         """
         return pulumi.get(self, "image_id")
 
@@ -2252,10 +2252,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="ipType")
     def ip_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The IP type. Value:
-        - ipv4 (default):IPv4
-        - ipv6:IPv6
-        - ipv4Andipv6:IPv4 and IPv6
+        The IP type. Supported values:
         """
         return pulumi.get(self, "ip_type")
 
@@ -2305,9 +2302,9 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Instance payment method. Since v1.230.0, you can modify payment_type. Optional values:
-        - Subscription: prepaid, annual and monthly
-        - PayAsYouGo: Pay by volume
+        Instance payment method. Since v1.230.0, you can modify `payment_type`. Optional values:
+        - `Subscription`: prepaid, annual and monthly
+        - `PayAsYouGo`: Pay by volume
         """
         return pulumi.get(self, "payment_type")
 
@@ -2373,9 +2370,9 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="schedulingStrategy")
     def scheduling_strategy(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Scheduling policy. Optional values:
-        - Concentrate for node-level scheduling
-        - For regional scheduling, Concentrate, Disperse
+        Scheduling policy. Supported values:
+        - `Concentrate`: Concentrate scheduling; required for node-level scheduling.
+        - `Disperse`: Disperse scheduling; supported for regional scheduling.
         """
         return pulumi.get(self, "scheduling_strategy")
 
@@ -2391,7 +2388,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="spotStrategy")
     def spot_strategy(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The bidding strategy for pay-as-you-go instances. It takes effect when the value of the 'InstanceChargeType' parameter is set to 'PostPaid. Value range:
+        The bidding strategy for pay-as-you-go instances. It takes effect when the value of the `InstanceChargeType` parameter is set to `PostPaid`. Valid values:
         - NoSpot: normal pay-as-you-go instance (default)
         - SpotAsPriceGo: The system automatically bids, following the actual price in the current market.
         """
@@ -2401,7 +2398,10 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Status of the instance
+        The status of the instance. Supported values:
+        - `Running`: Running.
+        - `Stopped`: Stopped.
+        - `Expired`: Expired.
         """
         return pulumi.get(self, "status")
 
@@ -2409,7 +2409,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="systemDisk")
     def system_disk(self) -> pulumi.Output[Optional['outputs.InstanceSystemDisk']]:
         """
-        System Disk Specification. SystemDisk is a non-required parameter when InstanceType is x86_pm,x86_bmi,x86_bm,pc_bmi, or arm_bmi. SystemDisk is a required parameter when instanceType is other specification families. See `system_disk` below.
+        System Disk Specification. SystemDisk is a non-required parameter when InstanceType is `x86_pm`,`x86_bmi`,`x86_bm`,`pc_bmi`, or `arm_bmi`. SystemDisk is a required parameter when instanceType is other specification families. See `system_disk` below.
         """
         return pulumi.get(self, "system_disk")
 

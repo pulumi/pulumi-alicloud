@@ -72,23 +72,24 @@ type GetKeyPairsArgs struct {
 
 // A collection of values returned by getKeyPairs.
 type GetKeyPairsResult struct {
-	// Finger print of the key pair.
+	// (String) Finger print of the key pair.
 	FingerPrint *string `pulumi:"fingerPrint"`
 	// The provider-assigned unique ID for this managed resource.
 	Id  string   `pulumi:"id"`
 	Ids []string `pulumi:"ids"`
-	// A list of key pairs. Each element contains the following attributes:
+	// (Deprecated) A list of key pairs.
 	//
 	// Deprecated: Field `keyPairs` has been deprecated from provider version 1.121.0. New field `pairs` instead.
 	KeyPairs  []GetKeyPairsKeyPair `pulumi:"keyPairs"`
 	NameRegex *string              `pulumi:"nameRegex"`
-	// A list of key pair names.
-	Names      []string          `pulumi:"names"`
-	OutputFile *string           `pulumi:"outputFile"`
-	Pairs      []GetKeyPairsPair `pulumi:"pairs"`
-	// The Id of resource group.
+	// (List) A list of key pair names.
+	Names      []string `pulumi:"names"`
+	OutputFile *string  `pulumi:"outputFile"`
+	// A list of key pairs.
+	Pairs []GetKeyPairsPair `pulumi:"pairs"`
+	// (String) The Id of resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// (Optional, Available in v1.66.0+) A mapping of tags to assign to the resource.
+	// (Map) A map of tags assigned to the key pair.
 	Tags map[string]string `pulumi:"tags"`
 }
 
@@ -132,7 +133,7 @@ func (o GetKeyPairsResultOutput) ToGetKeyPairsResultOutputWithContext(ctx contex
 	return o
 }
 
-// Finger print of the key pair.
+// (String) Finger print of the key pair.
 func (o GetKeyPairsResultOutput) FingerPrint() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetKeyPairsResult) *string { return v.FingerPrint }).(pulumi.StringPtrOutput)
 }
@@ -146,7 +147,7 @@ func (o GetKeyPairsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetKeyPairsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// A list of key pairs. Each element contains the following attributes:
+// (Deprecated) A list of key pairs.
 //
 // Deprecated: Field `keyPairs` has been deprecated from provider version 1.121.0. New field `pairs` instead.
 func (o GetKeyPairsResultOutput) KeyPairs() GetKeyPairsKeyPairArrayOutput {
@@ -157,7 +158,7 @@ func (o GetKeyPairsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetKeyPairsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of key pair names.
+// (List) A list of key pair names.
 func (o GetKeyPairsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetKeyPairsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -166,16 +167,17 @@ func (o GetKeyPairsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetKeyPairsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
+// A list of key pairs.
 func (o GetKeyPairsResultOutput) Pairs() GetKeyPairsPairArrayOutput {
 	return o.ApplyT(func(v GetKeyPairsResult) []GetKeyPairsPair { return v.Pairs }).(GetKeyPairsPairArrayOutput)
 }
 
-// The Id of resource group.
+// (String) The Id of resource group.
 func (o GetKeyPairsResultOutput) ResourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetKeyPairsResult) *string { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }
 
-// (Optional, Available in v1.66.0+) A mapping of tags to assign to the resource.
+// (Map) A map of tags assigned to the key pair.
 func (o GetKeyPairsResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetKeyPairsResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }

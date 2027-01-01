@@ -25,7 +25,7 @@ namespace Pulumi.AliCloud.Governance.Inputs
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// The baseline item version.
+        /// The baseline item version. Valid values: `1.0`.
         /// </summary>
         [Input("version")]
         public Input<string>? Version { get; set; }

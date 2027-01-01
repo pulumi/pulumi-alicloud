@@ -46,14 +46,14 @@ public final class ApplicationEndpointState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The network type of the endpoint. Valid value: `Public`.
+     * The network type of the endpoint. Valid value: `Public`. Valid values: `Public`.
      * 
      */
     @Import(name="netType")
     private @Nullable Output<String> netType;
 
     /**
-     * @return The network type of the endpoint. Valid value: `Public`.
+     * @return The network type of the endpoint. Valid value: `Public`. Valid values: `Public`.
      * 
      */
     public Optional<Output<String>> netType() {
@@ -129,7 +129,7 @@ public final class ApplicationEndpointState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param netType The network type of the endpoint. Valid value: `Public`.
+         * @param netType The network type of the endpoint. Valid value: `Public`. Valid values: `Public`.
          * 
          * @return builder
          * 
@@ -140,7 +140,7 @@ public final class ApplicationEndpointState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param netType The network type of the endpoint. Valid value: `Public`.
+         * @param netType The network type of the endpoint. Valid value: `Public`. Valid values: `Public`.
          * 
          * @return builder
          * 

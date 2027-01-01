@@ -35,14 +35,14 @@ public final class JobState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The first ID of the resource
+     * (String) The first ID of the resource
      * 
      */
     @Import(name="jobId")
     private @Nullable Output<String> jobId;
 
     /**
-     * @return The first ID of the resource
+     * @return (String) The first ID of the resource
      * 
      */
     public Optional<Output<String>> jobId() {
@@ -144,7 +144,7 @@ public final class JobState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Job Stop Policy
+     * Job Stop Policy. Valid values: `NONE`, `STOP_WITH_SAVEPOINT`, `STOP_WITH_DRAIN`.
      * 
      * &gt; **NOTE:** This parameter only applies during resource update. If modified in isolation without other property changes, Terraform will not trigger any action.
      * 
@@ -153,7 +153,7 @@ public final class JobState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> stopStrategy;
 
     /**
-     * @return Job Stop Policy
+     * @return Job Stop Policy. Valid values: `NONE`, `STOP_WITH_SAVEPOINT`, `STOP_WITH_DRAIN`.
      * 
      * &gt; **NOTE:** This parameter only applies during resource update. If modified in isolation without other property changes, Terraform will not trigger any action.
      * 
@@ -216,7 +216,7 @@ public final class JobState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param jobId The first ID of the resource
+         * @param jobId (String) The first ID of the resource
          * 
          * @return builder
          * 
@@ -227,7 +227,7 @@ public final class JobState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param jobId The first ID of the resource
+         * @param jobId (String) The first ID of the resource
          * 
          * @return builder
          * 
@@ -377,7 +377,7 @@ public final class JobState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param stopStrategy Job Stop Policy
+         * @param stopStrategy Job Stop Policy. Valid values: `NONE`, `STOP_WITH_SAVEPOINT`, `STOP_WITH_DRAIN`.
          * 
          * &gt; **NOTE:** This parameter only applies during resource update. If modified in isolation without other property changes, Terraform will not trigger any action.
          * 
@@ -390,7 +390,7 @@ public final class JobState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param stopStrategy Job Stop Policy
+         * @param stopStrategy Job Stop Policy. Valid values: `NONE`, `STOP_WITH_SAVEPOINT`, `STOP_WITH_DRAIN`.
          * 
          * &gt; **NOTE:** This parameter only applies during resource update. If modified in isolation without other property changes, Terraform will not trigger any action.
          * 

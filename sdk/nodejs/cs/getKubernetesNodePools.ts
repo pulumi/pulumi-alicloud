@@ -125,15 +125,15 @@ export interface GetKubernetesNodePoolsResult {
      */
     readonly id: string;
     /**
-     * A list of Nodepool IDs.
+     * (List) A list of Nodepool IDs.
      */
     readonly ids: string[];
     /**
-     * The name of node pool.
+     * (String) The name of node pool.
      */
     readonly nodePoolName?: string;
     /**
-     * A list of Nodepool Entries. Each element contains the following attributes:
+     * A list of Nodepool Entries.
      */
     readonly nodepools: outputs.cs.GetKubernetesNodePoolsNodepool[];
     readonly outputFile?: string;

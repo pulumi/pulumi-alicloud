@@ -14,31 +14,31 @@ namespace Pulumi.AliCloud.Eds.Outputs
     public sealed class GetPolicyGroupsGroupAuthorizeSecurityPolicyRuleResult
     {
         /// <summary>
-        /// The cidrip of security rules.
+        /// (String) The cidrip of security rules.
         /// </summary>
         public readonly string CidrIp;
         /// <summary>
-        /// The description of security rules.
+        /// (String) The description of security rules.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ip protocol of security rules.
+        /// (String) The ip protocol of security rules.
         /// </summary>
         public readonly string IpProtocol;
         /// <summary>
-        /// The policy of security rules.
+        /// (String) The policy of security rules.
         /// </summary>
         public readonly string Policy;
         /// <summary>
-        /// The port range of security rules.
+        /// (String) The port range of security rules.
         /// </summary>
         public readonly string PortRange;
         /// <summary>
-        /// The priority of security rules.
+        /// (String) The priority of security rules.
         /// </summary>
         public readonly string Priority;
         /// <summary>
-        /// The type of security rules.
+        /// (String) The type of security rules.
         /// </summary>
         public readonly string Type;
 

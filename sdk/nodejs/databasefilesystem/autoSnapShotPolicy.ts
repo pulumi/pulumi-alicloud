@@ -5,7 +5,7 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
 /**
- * > **NOTE:** This resource has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS](https://help.aliyun.com/en/dbfs/).
+ * > **DEPRECATED:** This resource has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS API documentation](https://next.api.alibabacloud.com/product/DBFS).
  *
  * Provides a Dbfs Auto Snap Shot Policy resource.
  *
@@ -79,19 +79,19 @@ export class AutoSnapShotPolicy extends pulumi.CustomResource {
     }
 
     /**
-     * The number of database file systems set by the automatic snapshot policy.
+     * (Int) The number of database file systems set by the automatic snapshot policy.
      */
     declare public /*out*/ readonly appliedDbfsNumber: pulumi.Output<number>;
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
-     * Last modification time of automatic snapshot policy
+     * (String) Last modification time of automatic snapshot policy
      */
     declare public /*out*/ readonly lastModified: pulumi.Output<string>;
     /**
-     * Automatic snapshot policy ID
+     * (String) Automatic snapshot policy ID
      */
     declare public /*out*/ readonly policyId: pulumi.Output<string>;
     /**
@@ -107,11 +107,11 @@ export class AutoSnapShotPolicy extends pulumi.CustomResource {
      */
     declare public readonly retentionDays: pulumi.Output<number>;
     /**
-     * Automatic snapshot policy status
+     * (String) Automatic snapshot policy status
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
-     * Automatic snapshot policy status details
+     * (String) Automatic snapshot policy status details
      */
     declare public /*out*/ readonly statusDetail: pulumi.Output<string>;
     /**
@@ -177,19 +177,19 @@ export class AutoSnapShotPolicy extends pulumi.CustomResource {
  */
 export interface AutoSnapShotPolicyState {
     /**
-     * The number of database file systems set by the automatic snapshot policy.
+     * (Int) The number of database file systems set by the automatic snapshot policy.
      */
     appliedDbfsNumber?: pulumi.Input<number | undefined>;
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
-     * Last modification time of automatic snapshot policy
+     * (String) Last modification time of automatic snapshot policy
      */
     lastModified?: pulumi.Input<string | undefined>;
     /**
-     * Automatic snapshot policy ID
+     * (String) Automatic snapshot policy ID
      */
     policyId?: pulumi.Input<string | undefined>;
     /**
@@ -205,11 +205,11 @@ export interface AutoSnapShotPolicyState {
      */
     retentionDays?: pulumi.Input<number | undefined>;
     /**
-     * Automatic snapshot policy status
+     * (String) Automatic snapshot policy status
      */
     status?: pulumi.Input<string | undefined>;
     /**
-     * Automatic snapshot policy status details
+     * (String) Automatic snapshot policy status details
      */
     statusDetail?: pulumi.Input<string | undefined>;
     /**

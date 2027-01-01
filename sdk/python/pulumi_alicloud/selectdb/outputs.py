@@ -97,13 +97,13 @@ class DbClusterParamChangeLog(dict):
                  new_value: Optional[_builtins.str] = None,
                  old_value: Optional[_builtins.str] = None):
         """
-        :param _builtins.int config_id: The id of parameter change.
-        :param _builtins.str gmt_created: When the parameter change is created.
-        :param _builtins.str gmt_modified: When the parameter change is modified.
-        :param _builtins.bool is_applied: Whether the parameter changing is applied.
-        :param _builtins.str name: Changed parameter name.
-        :param _builtins.str new_value: The new value of parameter.
-        :param _builtins.str old_value: The old value of parameter.
+        :param _builtins.int config_id: (Int) The id of parameter change.
+        :param _builtins.str gmt_created: (String) When the parameter change is created.
+        :param _builtins.str gmt_modified: (String) When the parameter change is modified.
+        :param _builtins.bool is_applied: (Bool) Whether the parameter changing is applied.
+        :param _builtins.str name: (String) Changed parameter name.
+        :param _builtins.str new_value: (String) The new value of parameter.
+        :param _builtins.str old_value: (String) The old value of parameter.
         """
         if config_id is not None:
             pulumi.set(__self__, "config_id", config_id)
@@ -124,7 +124,7 @@ class DbClusterParamChangeLog(dict):
     @pulumi.getter(name="configId")
     def config_id(self) -> Optional[_builtins.int]:
         """
-        The id of parameter change.
+        (Int) The id of parameter change.
         """
         return pulumi.get(self, "config_id")
 
@@ -132,7 +132,7 @@ class DbClusterParamChangeLog(dict):
     @pulumi.getter(name="gmtCreated")
     def gmt_created(self) -> Optional[_builtins.str]:
         """
-        When the parameter change is created.
+        (String) When the parameter change is created.
         """
         return pulumi.get(self, "gmt_created")
 
@@ -140,7 +140,7 @@ class DbClusterParamChangeLog(dict):
     @pulumi.getter(name="gmtModified")
     def gmt_modified(self) -> Optional[_builtins.str]:
         """
-        When the parameter change is modified.
+        (String) When the parameter change is modified.
         """
         return pulumi.get(self, "gmt_modified")
 
@@ -148,7 +148,7 @@ class DbClusterParamChangeLog(dict):
     @pulumi.getter(name="isApplied")
     def is_applied(self) -> Optional[_builtins.bool]:
         """
-        Whether the parameter changing is applied.
+        (Bool) Whether the parameter changing is applied.
         """
         return pulumi.get(self, "is_applied")
 
@@ -156,7 +156,7 @@ class DbClusterParamChangeLog(dict):
     @pulumi.getter
     def name(self) -> Optional[_builtins.str]:
         """
-        Changed parameter name.
+        (String) Changed parameter name.
         """
         return pulumi.get(self, "name")
 
@@ -164,7 +164,7 @@ class DbClusterParamChangeLog(dict):
     @pulumi.getter(name="newValue")
     def new_value(self) -> Optional[_builtins.str]:
         """
-        The new value of parameter.
+        (String) The new value of parameter.
         """
         return pulumi.get(self, "new_value")
 
@@ -172,7 +172,7 @@ class DbClusterParamChangeLog(dict):
     @pulumi.getter(name="oldValue")
     def old_value(self) -> Optional[_builtins.str]:
         """
-        The old value of parameter.
+        (String) The old value of parameter.
         """
         return pulumi.get(self, "old_value")
 
@@ -264,11 +264,11 @@ class DbInstanceInstanceNetInfo(dict):
                  vpc_instance_id: Optional[_builtins.str] = None,
                  vswitch_id: Optional[_builtins.str] = None):
         """
-        :param _builtins.str connection_string: The connection string of the instance.
-        :param _builtins.str db_ip: The IP address of the instance.
-        :param _builtins.str net_type: The network type of the instance.
+        :param _builtins.str connection_string: (String) The connection string of the instance.
+        :param _builtins.str db_ip: (String) The IP address of the instance.
+        :param _builtins.str net_type: (String) The network type of the instance.
         :param Sequence['DbInstanceInstanceNetInfoPortListArgs'] port_lists: A list for port provides SelectDB service.
-        :param _builtins.str vpc_instance_id: The VPC ID.
+        :param _builtins.str vpc_instance_id: (String) The VPC ID.
         :param _builtins.str vswitch_id: The ID of vswitch for DBInstance.
         """
         if connection_string is not None:
@@ -288,7 +288,7 @@ class DbInstanceInstanceNetInfo(dict):
     @pulumi.getter(name="connectionString")
     def connection_string(self) -> Optional[_builtins.str]:
         """
-        The connection string of the instance.
+        (String) The connection string of the instance.
         """
         return pulumi.get(self, "connection_string")
 
@@ -296,7 +296,7 @@ class DbInstanceInstanceNetInfo(dict):
     @pulumi.getter(name="dbIp")
     def db_ip(self) -> Optional[_builtins.str]:
         """
-        The IP address of the instance.
+        (String) The IP address of the instance.
         """
         return pulumi.get(self, "db_ip")
 
@@ -304,7 +304,7 @@ class DbInstanceInstanceNetInfo(dict):
     @pulumi.getter(name="netType")
     def net_type(self) -> Optional[_builtins.str]:
         """
-        The network type of the instance.
+        (String) The network type of the instance.
         """
         return pulumi.get(self, "net_type")
 
@@ -320,7 +320,7 @@ class DbInstanceInstanceNetInfo(dict):
     @pulumi.getter(name="vpcInstanceId")
     def vpc_instance_id(self) -> Optional[_builtins.str]:
         """
-        The VPC ID.
+        (String) The VPC ID.
         """
         return pulumi.get(self, "vpc_instance_id")
 
@@ -339,8 +339,8 @@ class DbInstanceInstanceNetInfoPortList(dict):
                  port: Optional[_builtins.str] = None,
                  protocol: Optional[_builtins.str] = None):
         """
-        :param _builtins.str port: The port that is used to connect.
-        :param _builtins.str protocol: The protocol of the port.
+        :param _builtins.str port: (String) The port that is used to connect.
+        :param _builtins.str protocol: (String) The protocol of the port.
         """
         if port is not None:
             pulumi.set(__self__, "port", port)
@@ -351,7 +351,7 @@ class DbInstanceInstanceNetInfoPortList(dict):
     @pulumi.getter
     def port(self) -> Optional[_builtins.str]:
         """
-        The port that is used to connect.
+        (String) The port that is used to connect.
         """
         return pulumi.get(self, "port")
 
@@ -359,7 +359,7 @@ class DbInstanceInstanceNetInfoPortList(dict):
     @pulumi.getter
     def protocol(self) -> Optional[_builtins.str]:
         """
-        The protocol of the port.
+        (String) The protocol of the port.
         """
         return pulumi.get(self, "protocol")
 
@@ -398,11 +398,11 @@ class DbInstanceSecurityIpList(dict):
                  security_ip_list: Optional[_builtins.str] = None,
                  security_ip_type: Optional[_builtins.str] = None):
         """
-        :param _builtins.str group_name: Security group name.
-        :param _builtins.str group_tag: The tag of Security group.
-        :param _builtins.str list_net_type: The network type of Security group.
-        :param _builtins.str security_ip_list: The IP list of Security group. Each single IP value should be Separated by comma.
-        :param _builtins.str security_ip_type: The IP address type. Valid values: `ipv4`, `ipv6` (not supported).
+        :param _builtins.str group_name: (String) Security group name.
+        :param _builtins.str group_tag: (String) The tag of Security group.
+        :param _builtins.str list_net_type: (String) The network type of Security group.
+        :param _builtins.str security_ip_list: (String) The IP list of Security group. Each single IP value should be Separated by comma.
+        :param _builtins.str security_ip_type: (String) The IP address type. Valid values: `ipv4`, `ipv6` (not supported).
         """
         if group_name is not None:
             pulumi.set(__self__, "group_name", group_name)
@@ -419,7 +419,7 @@ class DbInstanceSecurityIpList(dict):
     @pulumi.getter(name="groupName")
     def group_name(self) -> Optional[_builtins.str]:
         """
-        Security group name.
+        (String) Security group name.
         """
         return pulumi.get(self, "group_name")
 
@@ -427,7 +427,7 @@ class DbInstanceSecurityIpList(dict):
     @pulumi.getter(name="groupTag")
     def group_tag(self) -> Optional[_builtins.str]:
         """
-        The tag of Security group.
+        (String) The tag of Security group.
         """
         return pulumi.get(self, "group_tag")
 
@@ -435,7 +435,7 @@ class DbInstanceSecurityIpList(dict):
     @pulumi.getter(name="listNetType")
     def list_net_type(self) -> Optional[_builtins.str]:
         """
-        The network type of Security group.
+        (String) The network type of Security group.
         """
         return pulumi.get(self, "list_net_type")
 
@@ -443,7 +443,7 @@ class DbInstanceSecurityIpList(dict):
     @pulumi.getter(name="securityIpList")
     def security_ip_list(self) -> Optional[_builtins.str]:
         """
-        The IP list of Security group. Each single IP value should be Separated by comma.
+        (String) The IP list of Security group. Each single IP value should be Separated by comma.
         """
         return pulumi.get(self, "security_ip_list")
 
@@ -451,7 +451,7 @@ class DbInstanceSecurityIpList(dict):
     @pulumi.getter(name="securityIpType")
     def security_ip_type(self) -> Optional[_builtins.str]:
         """
-        The IP address type. Valid values: `ipv4`, `ipv6` (not supported).
+        (String) The IP address type. Valid values: `ipv4`, `ipv6` (not supported).
         """
         return pulumi.get(self, "security_ip_type")
 
@@ -478,24 +478,24 @@ class GetDbClustersClusterResult(dict):
                  vpc_id: _builtins.str,
                  zone_id: _builtins.str):
         """
-        :param _builtins.int cache_size: The cache size for DBCluster.
-        :param _builtins.int cpu: The cpu resource amount of DBCluster. Depends on `db_cluster_class`.
-        :param _builtins.str create_time: The creation time of the resource.
-        :param _builtins.str db_cluster_class: The DBCluster class. db_cluster_class has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
-        :param _builtins.str db_cluster_description: The DBCluster description.
-        :param _builtins.str db_cluster_id: The cluster ID.
-        :param _builtins.str db_instance_id: The instance ID.
-        :param _builtins.str engine: The Engine of the DBCluster.
-        :param _builtins.str engine_version: The engine version of the DBCluster.
-        :param _builtins.str id: The resource ID in terraform of DBCluster. It formats as <db_instance_id>:<db_cluster_id>.
-        :param _builtins.int memory: The memory resource amount of DBCluster. Depends on `db_cluster_class`.
+        :param _builtins.int cache_size: (Int) The cache size for DBCluster.
+        :param _builtins.int cpu: (Int) The cpu resource amount of DBCluster. Depends on `db_cluster_class`.
+        :param _builtins.str create_time: (String) The creation time of the resource.
+        :param _builtins.str db_cluster_class: (String) The DBCluster class. `db_cluster_class` has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
+        :param _builtins.str db_cluster_description: (String) The DBCluster description.
+        :param _builtins.str db_cluster_id: (String) The cluster ID.
+        :param _builtins.str db_instance_id: (String) The instance ID.
+        :param _builtins.str engine: (String) The Engine of the DBCluster.
+        :param _builtins.str engine_version: (String) The engine version of the DBCluster.
+        :param _builtins.str id: (String) The resource ID in terraform of DBCluster. It formats as `<db_instance_id>:<db_cluster_id>`.
+        :param _builtins.int memory: (Int) The memory resource amount of DBCluster. Depends on `db_cluster_class`.
         :param Sequence['GetDbClustersClusterParamChangeLogArgs'] param_change_logs: The configuration change logs of parameters.
         :param Sequence['GetDbClustersClusterParamArgs'] params: The details about each parameter in DBCluster returned.
-        :param _builtins.str payment_type: The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
-        :param _builtins.str region_id: The ID of region for the cluster.
-        :param _builtins.str status: The status of the DBCluster. Valid values: `ACTIVATION`,`CREATING`,`DELETING`,`RESTARTING`,`ORDER_PREPARING`.
-        :param _builtins.str vpc_id: The ID of the VPC for the cluster.
-        :param _builtins.str zone_id: The ID of zone for the cluster.
+        :param _builtins.str payment_type: (String) The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
+        :param _builtins.str region_id: (String) The ID of region for the cluster.
+        :param _builtins.str status: (String) The status of the DBCluster. Valid values: `ACTIVATION`,`CREATING`,`DELETING`,`RESTARTING`,`ORDER_PREPARING`.
+        :param _builtins.str vpc_id: (String) The ID of the VPC for the cluster.
+        :param _builtins.str zone_id: (String) The ID of zone for the cluster.
         """
         pulumi.set(__self__, "cache_size", cache_size)
         pulumi.set(__self__, "cpu", cpu)
@@ -520,7 +520,7 @@ class GetDbClustersClusterResult(dict):
     @pulumi.getter(name="cacheSize")
     def cache_size(self) -> _builtins.int:
         """
-        The cache size for DBCluster.
+        (Int) The cache size for DBCluster.
         """
         return pulumi.get(self, "cache_size")
 
@@ -528,7 +528,7 @@ class GetDbClustersClusterResult(dict):
     @pulumi.getter
     def cpu(self) -> _builtins.int:
         """
-        The cpu resource amount of DBCluster. Depends on `db_cluster_class`.
+        (Int) The cpu resource amount of DBCluster. Depends on `db_cluster_class`.
         """
         return pulumi.get(self, "cpu")
 
@@ -536,7 +536,7 @@ class GetDbClustersClusterResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -544,7 +544,7 @@ class GetDbClustersClusterResult(dict):
     @pulumi.getter(name="dbClusterClass")
     def db_cluster_class(self) -> _builtins.str:
         """
-        The DBCluster class. db_cluster_class has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
+        (String) The DBCluster class. `db_cluster_class` has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
         """
         return pulumi.get(self, "db_cluster_class")
 
@@ -552,7 +552,7 @@ class GetDbClustersClusterResult(dict):
     @pulumi.getter(name="dbClusterDescription")
     def db_cluster_description(self) -> _builtins.str:
         """
-        The DBCluster description.
+        (String) The DBCluster description.
         """
         return pulumi.get(self, "db_cluster_description")
 
@@ -560,7 +560,7 @@ class GetDbClustersClusterResult(dict):
     @pulumi.getter(name="dbClusterId")
     def db_cluster_id(self) -> _builtins.str:
         """
-        The cluster ID.
+        (String) The cluster ID.
         """
         return pulumi.get(self, "db_cluster_id")
 
@@ -568,7 +568,7 @@ class GetDbClustersClusterResult(dict):
     @pulumi.getter(name="dbInstanceId")
     def db_instance_id(self) -> _builtins.str:
         """
-        The instance ID.
+        (String) The instance ID.
         """
         return pulumi.get(self, "db_instance_id")
 
@@ -576,7 +576,7 @@ class GetDbClustersClusterResult(dict):
     @pulumi.getter
     def engine(self) -> _builtins.str:
         """
-        The Engine of the DBCluster.
+        (String) The Engine of the DBCluster.
         """
         return pulumi.get(self, "engine")
 
@@ -584,7 +584,7 @@ class GetDbClustersClusterResult(dict):
     @pulumi.getter(name="engineVersion")
     def engine_version(self) -> _builtins.str:
         """
-        The engine version of the DBCluster.
+        (String) The engine version of the DBCluster.
         """
         return pulumi.get(self, "engine_version")
 
@@ -592,7 +592,7 @@ class GetDbClustersClusterResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The resource ID in terraform of DBCluster. It formats as <db_instance_id>:<db_cluster_id>.
+        (String) The resource ID in terraform of DBCluster. It formats as `<db_instance_id>:<db_cluster_id>`.
         """
         return pulumi.get(self, "id")
 
@@ -600,7 +600,7 @@ class GetDbClustersClusterResult(dict):
     @pulumi.getter
     def memory(self) -> _builtins.int:
         """
-        The memory resource amount of DBCluster. Depends on `db_cluster_class`.
+        (Int) The memory resource amount of DBCluster. Depends on `db_cluster_class`.
         """
         return pulumi.get(self, "memory")
 
@@ -624,7 +624,7 @@ class GetDbClustersClusterResult(dict):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> _builtins.str:
         """
-        The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
+        (String) The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -632,7 +632,7 @@ class GetDbClustersClusterResult(dict):
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
         """
-        The ID of region for the cluster.
+        (String) The ID of region for the cluster.
         """
         return pulumi.get(self, "region_id")
 
@@ -640,7 +640,7 @@ class GetDbClustersClusterResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the DBCluster. Valid values: `ACTIVATION`,`CREATING`,`DELETING`,`RESTARTING`,`ORDER_PREPARING`.
+        (String) The status of the DBCluster. Valid values: `ACTIVATION`,`CREATING`,`DELETING`,`RESTARTING`,`ORDER_PREPARING`.
         """
         return pulumi.get(self, "status")
 
@@ -648,7 +648,7 @@ class GetDbClustersClusterResult(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        The ID of the VPC for the cluster.
+        (String) The ID of the VPC for the cluster.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -656,7 +656,7 @@ class GetDbClustersClusterResult(dict):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> _builtins.str:
         """
-        The ID of zone for the cluster.
+        (String) The ID of zone for the cluster.
         """
         return pulumi.get(self, "zone_id")
 
@@ -673,14 +673,14 @@ class GetDbClustersClusterParamResult(dict):
                  param_category: _builtins.str,
                  value: _builtins.str):
         """
-        :param _builtins.str comment: The comments on the parameter.
-        :param _builtins.str default_value: The default value of the parameter.
-        :param _builtins.int is_dynamic: Indicates whether the parameter immediately takes effect without requiring a restart.
-        :param _builtins.int is_user_modifiable: Indicates whether the parameter is modifiable.
-        :param _builtins.str name: Changed parameter name.
-        :param _builtins.str optional: The value range of the parameter.
-        :param _builtins.str param_category: The category of the parameter.
-        :param _builtins.str value: The new value of Parameter.
+        :param _builtins.str comment: (String) The comments on the parameter.
+        :param _builtins.str default_value: (String) The default value of the parameter.
+        :param _builtins.int is_dynamic: (Int) Indicates whether the parameter immediately takes effect without requiring a restart.
+        :param _builtins.int is_user_modifiable: (Int) Indicates whether the parameter is modifiable.
+        :param _builtins.str name: (String) Changed parameter name.
+        :param _builtins.str optional: (String) The value range of the parameter.
+        :param _builtins.str param_category: (String) The category of the parameter.
+        :param _builtins.str value: (String) The new value of Parameter.
         """
         pulumi.set(__self__, "comment", comment)
         pulumi.set(__self__, "default_value", default_value)
@@ -695,7 +695,7 @@ class GetDbClustersClusterParamResult(dict):
     @pulumi.getter
     def comment(self) -> _builtins.str:
         """
-        The comments on the parameter.
+        (String) The comments on the parameter.
         """
         return pulumi.get(self, "comment")
 
@@ -703,7 +703,7 @@ class GetDbClustersClusterParamResult(dict):
     @pulumi.getter(name="defaultValue")
     def default_value(self) -> _builtins.str:
         """
-        The default value of the parameter.
+        (String) The default value of the parameter.
         """
         return pulumi.get(self, "default_value")
 
@@ -711,7 +711,7 @@ class GetDbClustersClusterParamResult(dict):
     @pulumi.getter(name="isDynamic")
     def is_dynamic(self) -> _builtins.int:
         """
-        Indicates whether the parameter immediately takes effect without requiring a restart.
+        (Int) Indicates whether the parameter immediately takes effect without requiring a restart.
         """
         return pulumi.get(self, "is_dynamic")
 
@@ -719,7 +719,7 @@ class GetDbClustersClusterParamResult(dict):
     @pulumi.getter(name="isUserModifiable")
     def is_user_modifiable(self) -> _builtins.int:
         """
-        Indicates whether the parameter is modifiable.
+        (Int) Indicates whether the parameter is modifiable.
         """
         return pulumi.get(self, "is_user_modifiable")
 
@@ -727,7 +727,7 @@ class GetDbClustersClusterParamResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Changed parameter name.
+        (String) Changed parameter name.
         """
         return pulumi.get(self, "name")
 
@@ -735,7 +735,7 @@ class GetDbClustersClusterParamResult(dict):
     @pulumi.getter
     def optional(self) -> _builtins.str:
         """
-        The value range of the parameter.
+        (String) The value range of the parameter.
         """
         return pulumi.get(self, "optional")
 
@@ -743,7 +743,7 @@ class GetDbClustersClusterParamResult(dict):
     @pulumi.getter(name="paramCategory")
     def param_category(self) -> _builtins.str:
         """
-        The category of the parameter.
+        (String) The category of the parameter.
         """
         return pulumi.get(self, "param_category")
 
@@ -751,7 +751,7 @@ class GetDbClustersClusterParamResult(dict):
     @pulumi.getter
     def value(self) -> _builtins.str:
         """
-        The new value of Parameter.
+        (String) The new value of Parameter.
         """
         return pulumi.get(self, "value")
 
@@ -767,13 +767,13 @@ class GetDbClustersClusterParamChangeLogResult(dict):
                  new_value: _builtins.str,
                  old_value: _builtins.str):
         """
-        :param _builtins.int config_id: The id of parameter change.
-        :param _builtins.str gmt_created: When the parameter change is created.
-        :param _builtins.str gmt_modified: When the parameter change is modified.
-        :param _builtins.int is_applied: Whether the parameter changing is applied.
-        :param _builtins.str name: Changed parameter name.
-        :param _builtins.str new_value: The new value of parameter.
-        :param _builtins.str old_value: The old value of parameter.
+        :param _builtins.int config_id: (Int) The id of parameter change.
+        :param _builtins.str gmt_created: (String) When the parameter change is created.
+        :param _builtins.str gmt_modified: (String) When the parameter change is modified.
+        :param _builtins.int is_applied: (Int) Whether the parameter changing is applied.
+        :param _builtins.str name: (String) Changed parameter name.
+        :param _builtins.str new_value: (String) The new value of parameter.
+        :param _builtins.str old_value: (String) The old value of parameter.
         """
         pulumi.set(__self__, "config_id", config_id)
         pulumi.set(__self__, "gmt_created", gmt_created)
@@ -787,7 +787,7 @@ class GetDbClustersClusterParamChangeLogResult(dict):
     @pulumi.getter(name="configId")
     def config_id(self) -> _builtins.int:
         """
-        The id of parameter change.
+        (Int) The id of parameter change.
         """
         return pulumi.get(self, "config_id")
 
@@ -795,7 +795,7 @@ class GetDbClustersClusterParamChangeLogResult(dict):
     @pulumi.getter(name="gmtCreated")
     def gmt_created(self) -> _builtins.str:
         """
-        When the parameter change is created.
+        (String) When the parameter change is created.
         """
         return pulumi.get(self, "gmt_created")
 
@@ -803,7 +803,7 @@ class GetDbClustersClusterParamChangeLogResult(dict):
     @pulumi.getter(name="gmtModified")
     def gmt_modified(self) -> _builtins.str:
         """
-        When the parameter change is modified.
+        (String) When the parameter change is modified.
         """
         return pulumi.get(self, "gmt_modified")
 
@@ -811,7 +811,7 @@ class GetDbClustersClusterParamChangeLogResult(dict):
     @pulumi.getter(name="isApplied")
     def is_applied(self) -> _builtins.int:
         """
-        Whether the parameter changing is applied.
+        (Int) Whether the parameter changing is applied.
         """
         return pulumi.get(self, "is_applied")
 
@@ -819,7 +819,7 @@ class GetDbClustersClusterParamChangeLogResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Changed parameter name.
+        (String) Changed parameter name.
         """
         return pulumi.get(self, "name")
 
@@ -827,7 +827,7 @@ class GetDbClustersClusterParamChangeLogResult(dict):
     @pulumi.getter(name="newValue")
     def new_value(self) -> _builtins.str:
         """
-        The new value of parameter.
+        (String) The new value of parameter.
         """
         return pulumi.get(self, "new_value")
 
@@ -835,7 +835,7 @@ class GetDbClustersClusterParamChangeLogResult(dict):
     @pulumi.getter(name="oldValue")
     def old_value(self) -> _builtins.str:
         """
-        The old value of parameter.
+        (String) The old value of parameter.
         """
         return pulumi.get(self, "old_value")
 
@@ -870,32 +870,32 @@ class GetDbInstancesInstanceResult(dict):
                  vswitch_id: _builtins.str,
                  zone_id: _builtins.str):
         """
-        :param _builtins.int cache_size_postpaid: The sum of cache size for every `PayAsYouGo` clusters in DBInstance.
-        :param _builtins.int cache_size_prepaid: The sum of cache size for every `Subscription` clusters in DBInstance.
-        :param _builtins.int cluster_count_postpaid: The sum of cluster counts for `PayAsYouGo` clusters in DBInstance.
-        :param _builtins.int cluster_count_prepaid: The sum of cluster counts for `Subscription` clusters in DBInstance.
-        :param _builtins.int cpu_postpaid: The sum of cpu resource amount for every `PayAsYouGo` clusters in DBInstance.
-        :param _builtins.int cpu_prepaid: The sum of cpu resource amount for every `Subscription` clusters in DBInstance.
-        :param _builtins.str db_instance_description: The DBInstance description.
-        :param _builtins.str db_instance_id: The instance ID.
-        :param _builtins.str engine: The Engine of the DBInstance.
-        :param _builtins.str engine_minor_version: The engine minor version of the DBInstance.
-        :param _builtins.str engine_version: The engine version of the DBInstance.
-        :param _builtins.str gmt_created: The time when DBInstance is created.
-        :param _builtins.str gmt_expired: The time when DBInstance will be expired. Available on `Subscription` DBInstance.
-        :param _builtins.str gmt_modified: The time when DBInstance is modified.
-        :param _builtins.str id: The resource ID in terraform of DBInstance.
-        :param _builtins.str lock_mode: The lock mode of the instance. Set the value to lock, which specifies that the instance is locked when it automatically expires or has an overdue payment.
-        :param _builtins.str lock_reason: The reason why the instance is locked.
-        :param _builtins.int memory_postpaid: The sum of memory resource amount offor every `PayAsYouGo` clusters in DBInstance.
-        :param _builtins.int memory_prepaid: The sum of memory resource amount offor every `Subscription` clusters in DBInstance.
-        :param _builtins.str payment_type: The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
-        :param _builtins.str region_id: The ID of region for DBInstance.
-        :param _builtins.str status: The status of the DBInstance. Valid values: `ACTIVATION`,`CREATING`,`DELETING`,`RESTARTING`,`ORDER_PREPARING`.
-        :param _builtins.str sub_domain: The sub domain of DBInstance.
-        :param _builtins.str vpc_id: The ID of the VPC for DBInstance.
-        :param _builtins.str vswitch_id: The ID of vswitch for DBInstance.
-        :param _builtins.str zone_id: The ID of zone for DBInstance.
+        :param _builtins.int cache_size_postpaid: (Int) The sum of cache size for every `PayAsYouGo` clusters in DBInstance.
+        :param _builtins.int cache_size_prepaid: (Int) The sum of cache size for every `Subscription` clusters in DBInstance.
+        :param _builtins.int cluster_count_postpaid: (Int) The sum of cluster counts for `PayAsYouGo` clusters in DBInstance.
+        :param _builtins.int cluster_count_prepaid: (Int) The sum of cluster counts for `Subscription` clusters in DBInstance.
+        :param _builtins.int cpu_postpaid: (Int) The sum of cpu resource amount for every `PayAsYouGo` clusters in DBInstance.
+        :param _builtins.int cpu_prepaid: (Int) The sum of cpu resource amount for every `Subscription` clusters in DBInstance.
+        :param _builtins.str db_instance_description: (String) The DBInstance description.
+        :param _builtins.str db_instance_id: (String) The instance ID.
+        :param _builtins.str engine: (String) The Engine of the DBInstance.
+        :param _builtins.str engine_minor_version: (String) The engine minor version of the DBInstance.
+        :param _builtins.str engine_version: (String) The engine version of the DBInstance.
+        :param _builtins.str gmt_created: (String) The time when DBInstance is created.
+        :param _builtins.str gmt_expired: (String) The time when DBInstance will be expired. Available on `Subscription` DBInstance.
+        :param _builtins.str gmt_modified: (String) The time when DBInstance is modified.
+        :param _builtins.str id: (String) The resource ID in terraform of DBInstance.
+        :param _builtins.str lock_mode: (String) The lock mode of the instance. Set the value to lock, which specifies that the instance is locked when it automatically expires or has an overdue payment.
+        :param _builtins.str lock_reason: (String) The reason why the instance is locked.
+        :param _builtins.int memory_postpaid: (Int) The sum of memory resource amount offor every `PayAsYouGo` clusters in DBInstance.
+        :param _builtins.int memory_prepaid: (Int) The sum of memory resource amount offor every `Subscription` clusters in DBInstance.
+        :param _builtins.str payment_type: (String) The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
+        :param _builtins.str region_id: (String) The ID of region for DBInstance.
+        :param _builtins.str status: (String) The status of the DBInstance. Valid values: `ACTIVATION`,`CREATING`,`DELETING`,`RESTARTING`,`ORDER_PREPARING`.
+        :param _builtins.str sub_domain: (String) The sub domain of DBInstance.
+        :param _builtins.str vpc_id: (String) The ID of the VPC for DBInstance.
+        :param _builtins.str vswitch_id: (String) The ID of vswitch for DBInstance.
+        :param _builtins.str zone_id: (String) The ID of zone for DBInstance.
         """
         pulumi.set(__self__, "cache_size_postpaid", cache_size_postpaid)
         pulumi.set(__self__, "cache_size_prepaid", cache_size_prepaid)
@@ -928,7 +928,7 @@ class GetDbInstancesInstanceResult(dict):
     @pulumi.getter(name="cacheSizePostpaid")
     def cache_size_postpaid(self) -> _builtins.int:
         """
-        The sum of cache size for every `PayAsYouGo` clusters in DBInstance.
+        (Int) The sum of cache size for every `PayAsYouGo` clusters in DBInstance.
         """
         return pulumi.get(self, "cache_size_postpaid")
 
@@ -936,7 +936,7 @@ class GetDbInstancesInstanceResult(dict):
     @pulumi.getter(name="cacheSizePrepaid")
     def cache_size_prepaid(self) -> _builtins.int:
         """
-        The sum of cache size for every `Subscription` clusters in DBInstance.
+        (Int) The sum of cache size for every `Subscription` clusters in DBInstance.
         """
         return pulumi.get(self, "cache_size_prepaid")
 
@@ -944,7 +944,7 @@ class GetDbInstancesInstanceResult(dict):
     @pulumi.getter(name="clusterCountPostpaid")
     def cluster_count_postpaid(self) -> _builtins.int:
         """
-        The sum of cluster counts for `PayAsYouGo` clusters in DBInstance.
+        (Int) The sum of cluster counts for `PayAsYouGo` clusters in DBInstance.
         """
         return pulumi.get(self, "cluster_count_postpaid")
 
@@ -952,7 +952,7 @@ class GetDbInstancesInstanceResult(dict):
     @pulumi.getter(name="clusterCountPrepaid")
     def cluster_count_prepaid(self) -> _builtins.int:
         """
-        The sum of cluster counts for `Subscription` clusters in DBInstance.
+        (Int) The sum of cluster counts for `Subscription` clusters in DBInstance.
         """
         return pulumi.get(self, "cluster_count_prepaid")
 
@@ -960,7 +960,7 @@ class GetDbInstancesInstanceResult(dict):
     @pulumi.getter(name="cpuPostpaid")
     def cpu_postpaid(self) -> _builtins.int:
         """
-        The sum of cpu resource amount for every `PayAsYouGo` clusters in DBInstance.
+        (Int) The sum of cpu resource amount for every `PayAsYouGo` clusters in DBInstance.
         """
         return pulumi.get(self, "cpu_postpaid")
 
@@ -968,7 +968,7 @@ class GetDbInstancesInstanceResult(dict):
     @pulumi.getter(name="cpuPrepaid")
     def cpu_prepaid(self) -> _builtins.int:
         """
-        The sum of cpu resource amount for every `Subscription` clusters in DBInstance.
+        (Int) The sum of cpu resource amount for every `Subscription` clusters in DBInstance.
         """
         return pulumi.get(self, "cpu_prepaid")
 
@@ -976,7 +976,7 @@ class GetDbInstancesInstanceResult(dict):
     @pulumi.getter(name="dbInstanceDescription")
     def db_instance_description(self) -> _builtins.str:
         """
-        The DBInstance description.
+        (String) The DBInstance description.
         """
         return pulumi.get(self, "db_instance_description")
 
@@ -984,7 +984,7 @@ class GetDbInstancesInstanceResult(dict):
     @pulumi.getter(name="dbInstanceId")
     def db_instance_id(self) -> _builtins.str:
         """
-        The instance ID.
+        (String) The instance ID.
         """
         return pulumi.get(self, "db_instance_id")
 
@@ -992,7 +992,7 @@ class GetDbInstancesInstanceResult(dict):
     @pulumi.getter
     def engine(self) -> _builtins.str:
         """
-        The Engine of the DBInstance.
+        (String) The Engine of the DBInstance.
         """
         return pulumi.get(self, "engine")
 
@@ -1000,7 +1000,7 @@ class GetDbInstancesInstanceResult(dict):
     @pulumi.getter(name="engineMinorVersion")
     def engine_minor_version(self) -> _builtins.str:
         """
-        The engine minor version of the DBInstance.
+        (String) The engine minor version of the DBInstance.
         """
         return pulumi.get(self, "engine_minor_version")
 
@@ -1008,7 +1008,7 @@ class GetDbInstancesInstanceResult(dict):
     @pulumi.getter(name="engineVersion")
     def engine_version(self) -> _builtins.str:
         """
-        The engine version of the DBInstance.
+        (String) The engine version of the DBInstance.
         """
         return pulumi.get(self, "engine_version")
 
@@ -1016,7 +1016,7 @@ class GetDbInstancesInstanceResult(dict):
     @pulumi.getter(name="gmtCreated")
     def gmt_created(self) -> _builtins.str:
         """
-        The time when DBInstance is created.
+        (String) The time when DBInstance is created.
         """
         return pulumi.get(self, "gmt_created")
 
@@ -1024,7 +1024,7 @@ class GetDbInstancesInstanceResult(dict):
     @pulumi.getter(name="gmtExpired")
     def gmt_expired(self) -> _builtins.str:
         """
-        The time when DBInstance will be expired. Available on `Subscription` DBInstance.
+        (String) The time when DBInstance will be expired. Available on `Subscription` DBInstance.
         """
         return pulumi.get(self, "gmt_expired")
 
@@ -1032,7 +1032,7 @@ class GetDbInstancesInstanceResult(dict):
     @pulumi.getter(name="gmtModified")
     def gmt_modified(self) -> _builtins.str:
         """
-        The time when DBInstance is modified.
+        (String) The time when DBInstance is modified.
         """
         return pulumi.get(self, "gmt_modified")
 
@@ -1040,7 +1040,7 @@ class GetDbInstancesInstanceResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The resource ID in terraform of DBInstance.
+        (String) The resource ID in terraform of DBInstance.
         """
         return pulumi.get(self, "id")
 
@@ -1048,7 +1048,7 @@ class GetDbInstancesInstanceResult(dict):
     @pulumi.getter(name="lockMode")
     def lock_mode(self) -> _builtins.str:
         """
-        The lock mode of the instance. Set the value to lock, which specifies that the instance is locked when it automatically expires or has an overdue payment.
+        (String) The lock mode of the instance. Set the value to lock, which specifies that the instance is locked when it automatically expires or has an overdue payment.
         """
         return pulumi.get(self, "lock_mode")
 
@@ -1056,7 +1056,7 @@ class GetDbInstancesInstanceResult(dict):
     @pulumi.getter(name="lockReason")
     def lock_reason(self) -> _builtins.str:
         """
-        The reason why the instance is locked.
+        (String) The reason why the instance is locked.
         """
         return pulumi.get(self, "lock_reason")
 
@@ -1064,7 +1064,7 @@ class GetDbInstancesInstanceResult(dict):
     @pulumi.getter(name="memoryPostpaid")
     def memory_postpaid(self) -> _builtins.int:
         """
-        The sum of memory resource amount offor every `PayAsYouGo` clusters in DBInstance.
+        (Int) The sum of memory resource amount offor every `PayAsYouGo` clusters in DBInstance.
         """
         return pulumi.get(self, "memory_postpaid")
 
@@ -1072,7 +1072,7 @@ class GetDbInstancesInstanceResult(dict):
     @pulumi.getter(name="memoryPrepaid")
     def memory_prepaid(self) -> _builtins.int:
         """
-        The sum of memory resource amount offor every `Subscription` clusters in DBInstance.
+        (Int) The sum of memory resource amount offor every `Subscription` clusters in DBInstance.
         """
         return pulumi.get(self, "memory_prepaid")
 
@@ -1080,7 +1080,7 @@ class GetDbInstancesInstanceResult(dict):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> _builtins.str:
         """
-        The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
+        (String) The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -1088,7 +1088,7 @@ class GetDbInstancesInstanceResult(dict):
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
         """
-        The ID of region for DBInstance.
+        (String) The ID of region for DBInstance.
         """
         return pulumi.get(self, "region_id")
 
@@ -1096,7 +1096,7 @@ class GetDbInstancesInstanceResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the DBInstance. Valid values: `ACTIVATION`,`CREATING`,`DELETING`,`RESTARTING`,`ORDER_PREPARING`.
+        (String) The status of the DBInstance. Valid values: `ACTIVATION`,`CREATING`,`DELETING`,`RESTARTING`,`ORDER_PREPARING`.
         """
         return pulumi.get(self, "status")
 
@@ -1104,7 +1104,7 @@ class GetDbInstancesInstanceResult(dict):
     @pulumi.getter(name="subDomain")
     def sub_domain(self) -> _builtins.str:
         """
-        The sub domain of DBInstance.
+        (String) The sub domain of DBInstance.
         """
         return pulumi.get(self, "sub_domain")
 
@@ -1112,7 +1112,7 @@ class GetDbInstancesInstanceResult(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        The ID of the VPC for DBInstance.
+        (String) The ID of the VPC for DBInstance.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -1120,7 +1120,7 @@ class GetDbInstancesInstanceResult(dict):
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> _builtins.str:
         """
-        The ID of vswitch for DBInstance.
+        (String) The ID of vswitch for DBInstance.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -1128,7 +1128,7 @@ class GetDbInstancesInstanceResult(dict):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> _builtins.str:
         """
-        The ID of zone for DBInstance.
+        (String) The ID of zone for DBInstance.
         """
         return pulumi.get(self, "zone_id")
 

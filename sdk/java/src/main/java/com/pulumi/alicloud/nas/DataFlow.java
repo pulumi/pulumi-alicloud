@@ -149,14 +149,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:nas/dataFlow:DataFlow")
 public class DataFlow extends com.pulumi.resources.CustomResource {
     /**
-     * The ID of the Data flow.
+     * (String) The ID of the Data flow.
      * 
      */
     @Export(name="dataFlowId", refs={String.class}, tree="[0]")
     private Output<String> dataFlowId;
 
     /**
-     * @return The ID of the Data flow.
+     * @return (String) The ID of the Data flow.
      * 
      */
     public Output<String> dataFlowId() {
@@ -271,14 +271,18 @@ public class DataFlow extends com.pulumi.resources.CustomResource {
         return this.status;
     }
     /**
-     * The maximum transmission bandwidth of data flow, unit: `MB/s`. Valid values: `1200`, `1500`, `600`. **NOTE:** The transmission bandwidth of data flow must be less than the IO bandwidth of the file system.
+     * The maximum transmission bandwidth of data flow, unit: `MB/s`. Valid values: `1200`, `1500`, `600`.
+     * 
+     * &gt; **NOTE:** The transmission bandwidth of data flow must be less than the IO bandwidth of the file system.
      * 
      */
     @Export(name="throughput", refs={Integer.class}, tree="[0]")
     private Output<Integer> throughput;
 
     /**
-     * @return The maximum transmission bandwidth of data flow, unit: `MB/s`. Valid values: `1200`, `1500`, `600`. **NOTE:** The transmission bandwidth of data flow must be less than the IO bandwidth of the file system.
+     * @return The maximum transmission bandwidth of data flow, unit: `MB/s`. Valid values: `1200`, `1500`, `600`.
+     * 
+     * &gt; **NOTE:** The transmission bandwidth of data flow must be less than the IO bandwidth of the file system.
      * 
      */
     public Output<Integer> throughput() {

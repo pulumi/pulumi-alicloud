@@ -94,14 +94,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:ens/image:Image")
 public class Image extends com.pulumi.resources.CustomResource {
     /**
-     * The image creation time.
+     * (String) The image creation time.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The image creation time.
+     * @return (String) The image creation time.
      * 
      */
     public Output<String> createTime() {
@@ -150,14 +150,14 @@ public class Image extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.instanceId);
     }
     /**
-     * The state of the image.
+     * (String) The state of the image.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The state of the image.
+     * @return (String) The state of the image.
      * 
      */
     public Output<String> status() {

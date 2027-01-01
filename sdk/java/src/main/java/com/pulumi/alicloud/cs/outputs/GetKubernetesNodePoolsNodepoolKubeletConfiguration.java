@@ -15,132 +15,132 @@ import java.util.Objects;
 @CustomType
 public final class GetKubernetesNodePoolsNodepoolKubeletConfiguration {
     /**
-     * @return Allowed sysctl mode whitelist.
+     * @return (List) Allowed sysctl mode whitelist.
      * 
      */
     private List<String> allowedUnsafeSysctls;
     /**
-     * @return The list of IP addresses of the cluster DNS servers.
+     * @return (List) The list of IP addresses of the cluster DNS servers.
      * 
      */
     private List<String> clusterDns;
     /**
-     * @return The maximum number of log files that can exist in each container.
+     * @return (String) The maximum number of log files that can exist in each container.
      * 
      */
     private String containerLogMaxFiles;
     /**
-     * @return The maximum size that can be reached before a log file is rotated.
+     * @return (String) The maximum size that can be reached before a log file is rotated.
      * 
      */
     private String containerLogMaxSize;
     /**
-     * @return Specifies the maximum number of concurrent workers required to perform log rotation operations.
+     * @return (String) Specifies the maximum number of concurrent workers required to perform log rotation operations.
      * 
      */
     private String containerLogMaxWorkers;
     /**
-     * @return Specifies the duration for which container logs are monitored for log rotation.
+     * @return (String) Specifies the duration for which container logs are monitored for log rotation.
      * 
      */
     private String containerLogMonitorInterval;
     /**
-     * @return CPU CFS quota constraint switch.
+     * @return (String) CPU CFS quota constraint switch.
      * 
      */
     private String cpuCfsQuota;
     /**
-     * @return CPU CFS quota period value.
+     * @return (String) CPU CFS quota period value.
      * 
      */
     private String cpuCfsQuotaPeriod;
     /**
-     * @return Same as cpuManagerPolicy. The name of the policy to use. Requires the CPUManager feature gate to be enabled. Valid value is `none` or `static`.
+     * @return (String) Same as cpuManagerPolicy. The name of the policy to use. Requires the CPUManager feature gate to be enabled. Valid value is `none` or `static`.
      * 
      */
     private String cpuManagerPolicy;
     /**
-     * @return Same as eventBurst. The maximum size of a burst of event creations, temporarily allows event creations to burst to this number, while still not exceeding `eventRecordQps`. It is only used when `eventRecordQps` is greater than 0. Valid value is `[0-100]`.
+     * @return (String) Same as eventBurst. The maximum size of a burst of event creations, temporarily allows event creations to burst to this number, while still not exceeding `eventRecordQps`. It is only used when `eventRecordQps` is greater than 0. Valid value is `[0-100]`.
      * 
      */
     private String eventBurst;
     /**
-     * @return Same as eventRecordQPS. The maximum event creations per second. If 0, there is no limit enforced. Valid value is `[0-50]`.
+     * @return (String) Same as eventRecordQPS. The maximum event creations per second. If 0, there is no limit enforced. Valid value is `[0-50]`.
      * 
      */
     private String eventRecordQps;
     /**
-     * @return Same as evictionHard. The map of signal names to quantities that defines hard eviction thresholds. For example: `{&#34;memory.available&#34; = &#34;300Mi&#34;}`.
+     * @return (Map) Same as evictionHard. The map of signal names to quantities that defines hard eviction thresholds. For example: `{&#34;memory.available&#34; = &#34;300Mi&#34;}`.
      * 
      */
     private Map<String,String> evictionHard;
     /**
-     * @return Same as evictionSoft. The map of signal names to quantities that defines soft eviction thresholds. For example: `{&#34;memory.available&#34; = &#34;300Mi&#34;}`.
+     * @return (Map) Same as evictionSoft. The map of signal names to quantities that defines soft eviction thresholds. For example: `{&#34;memory.available&#34; = &#34;300Mi&#34;}`.
      * 
      */
     private Map<String,String> evictionSoft;
     /**
-     * @return Same as evictionSoftGracePeriod. The map of signal names to quantities that defines grace periods for each soft eviction signal. For example: `{&#34;memory.available&#34; = &#34;30s&#34;}`.
+     * @return (Map) Same as evictionSoftGracePeriod. The map of signal names to quantities that defines grace periods for each soft eviction signal. For example: `{&#34;memory.available&#34; = &#34;30s&#34;}`.
      * 
      */
     private Map<String,String> evictionSoftGracePeriod;
     /**
-     * @return Feature switch to enable configuration of experimental features.
+     * @return (Map) Feature switch to enable configuration of experimental features.
      * 
      */
     private Map<String,String> featureGates;
     /**
-     * @return If the image usage exceeds this threshold, image garbage collection will continue.
+     * @return (String) If the image usage exceeds this threshold, image garbage collection will continue.
      * 
      */
     private String imageGcHighThresholdPercent;
     /**
-     * @return Image garbage collection is not performed when the image usage is below this threshold.
+     * @return (String) Image garbage collection is not performed when the image usage is below this threshold.
      * 
      */
     private String imageGcLowThresholdPercent;
     /**
-     * @return Same as kubeAPIBurst. The burst to allow while talking with kubernetes api-server. Valid value is `[0-100]`.
+     * @return (String) Same as kubeAPIBurst. The burst to allow while talking with kubernetes api-server. Valid value is `[0-100]`.
      * 
      */
     private String kubeApiBurst;
     /**
-     * @return Same as kubeAPIQPS. The QPS to use while talking with kubernetes api-server. Valid value is `[0-50]`.
+     * @return (String) Same as kubeAPIQPS. The QPS to use while talking with kubernetes api-server. Valid value is `[0-50]`.
      * 
      */
     private String kubeApiQps;
     /**
-     * @return Same as kubeReserved. The set of ResourceName=ResourceQuantity (e.g. cpu=200m,memory=150G) pairs that describe resources reserved for kubernetes system components. Currently, cpu, memory and local storage for root file system are supported. See [compute resources](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/) for more details.
+     * @return (Map) Same as kubeReserved. The set of ResourceName=ResourceQuantity (e.g. cpu=200m,memory=150G) pairs that describe resources reserved for kubernetes system components. Currently, cpu, memory and local storage for root file system are supported. See [compute resources](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/) for more details.
      * 
      */
     private Map<String,String> kubeReserved;
     /**
-     * @return The maximum number of running pods.
+     * @return (String) The maximum number of running pods.
      * 
      */
     private String maxPods;
     /**
-     * @return The policy to be used by the memory manager.
+     * @return (String) The policy to be used by the memory manager.
      * 
      */
     private String memoryManagerPolicy;
     /**
-     * @return The maximum number of PIDs that can be used in a Pod.
+     * @return (String) The maximum number of PIDs that can be used in a Pod.
      * 
      */
     private String podPidsLimit;
     /**
-     * @return Read-only port number.
+     * @return (String) Read-only port number.
      * 
      */
     private String readOnlyPort;
     /**
-     * @return Same as registryBurst. The maximum size of burst pulls, temporarily allows pulls to burst to this number, while still not exceeding `registryPullQps`. Only used if `registryPullQps` is greater than 0. Valid value is `[0-100]`.
+     * @return (String) Same as registryBurst. The maximum size of burst pulls, temporarily allows pulls to burst to this number, while still not exceeding `registryPullQps`. Only used if `registryPullQps` is greater than 0. Valid value is `[0-100]`.
      * 
      */
     private String registryBurst;
     /**
-     * @return Same as registryPullQPS. The limit of registry pulls per second. Setting it to `0` means no limit. Valid value is `[0-50]`.
+     * @return (String) Same as registryPullQPS. The limit of registry pulls per second. Setting it to `0` means no limit. Valid value is `[0-50]`.
      * 
      */
     private String registryPullQps;
@@ -150,17 +150,17 @@ public final class GetKubernetesNodePoolsNodepoolKubeletConfiguration {
      */
     private List<GetKubernetesNodePoolsNodepoolKubeletConfigurationReservedMemory> reservedMemories;
     /**
-     * @return Same as serializeImagePulls. When enabled, it tells the Kubelet to pull images one at a time. We recommend not changing the default value on nodes that run docker daemon with version &lt; 1.9 or an Aufs storage backend. Valid value is `true` or `false`.
+     * @return (String) Same as serializeImagePulls. When enabled, it tells the Kubelet to pull images one at a time. We recommend not changing the default value on nodes that run docker daemon with version &lt; 1.9 or an Aufs storage backend. Valid value is `true` or `false`.
      * 
      */
     private String serializeImagePulls;
     /**
-     * @return Same as systemReserved. The set of ResourceName=ResourceQuantity (e.g. cpu=200m,memory=150G) pairs that describe resources reserved for non-kubernetes components. Currently, only cpu and memory are supported. See [compute resources](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/) for more details.
+     * @return (Map) Same as systemReserved. The set of ResourceName=ResourceQuantity (e.g. cpu=200m,memory=150G) pairs that describe resources reserved for non-kubernetes components. Currently, only cpu and memory are supported. See [compute resources](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/) for more details.
      * 
      */
     private Map<String,String> systemReserved;
     /**
-     * @return Name of the Topology Manager policy used.
+     * @return (String) Name of the Topology Manager policy used.
      * 
      */
     private String topologyManagerPolicy;
@@ -172,182 +172,182 @@ public final class GetKubernetesNodePoolsNodepoolKubeletConfiguration {
 
     private GetKubernetesNodePoolsNodepoolKubeletConfiguration() {}
     /**
-     * @return Allowed sysctl mode whitelist.
+     * @return (List) Allowed sysctl mode whitelist.
      * 
      */
     public List<String> allowedUnsafeSysctls() {
         return this.allowedUnsafeSysctls;
     }
     /**
-     * @return The list of IP addresses of the cluster DNS servers.
+     * @return (List) The list of IP addresses of the cluster DNS servers.
      * 
      */
     public List<String> clusterDns() {
         return this.clusterDns;
     }
     /**
-     * @return The maximum number of log files that can exist in each container.
+     * @return (String) The maximum number of log files that can exist in each container.
      * 
      */
     public String containerLogMaxFiles() {
         return this.containerLogMaxFiles;
     }
     /**
-     * @return The maximum size that can be reached before a log file is rotated.
+     * @return (String) The maximum size that can be reached before a log file is rotated.
      * 
      */
     public String containerLogMaxSize() {
         return this.containerLogMaxSize;
     }
     /**
-     * @return Specifies the maximum number of concurrent workers required to perform log rotation operations.
+     * @return (String) Specifies the maximum number of concurrent workers required to perform log rotation operations.
      * 
      */
     public String containerLogMaxWorkers() {
         return this.containerLogMaxWorkers;
     }
     /**
-     * @return Specifies the duration for which container logs are monitored for log rotation.
+     * @return (String) Specifies the duration for which container logs are monitored for log rotation.
      * 
      */
     public String containerLogMonitorInterval() {
         return this.containerLogMonitorInterval;
     }
     /**
-     * @return CPU CFS quota constraint switch.
+     * @return (String) CPU CFS quota constraint switch.
      * 
      */
     public String cpuCfsQuota() {
         return this.cpuCfsQuota;
     }
     /**
-     * @return CPU CFS quota period value.
+     * @return (String) CPU CFS quota period value.
      * 
      */
     public String cpuCfsQuotaPeriod() {
         return this.cpuCfsQuotaPeriod;
     }
     /**
-     * @return Same as cpuManagerPolicy. The name of the policy to use. Requires the CPUManager feature gate to be enabled. Valid value is `none` or `static`.
+     * @return (String) Same as cpuManagerPolicy. The name of the policy to use. Requires the CPUManager feature gate to be enabled. Valid value is `none` or `static`.
      * 
      */
     public String cpuManagerPolicy() {
         return this.cpuManagerPolicy;
     }
     /**
-     * @return Same as eventBurst. The maximum size of a burst of event creations, temporarily allows event creations to burst to this number, while still not exceeding `eventRecordQps`. It is only used when `eventRecordQps` is greater than 0. Valid value is `[0-100]`.
+     * @return (String) Same as eventBurst. The maximum size of a burst of event creations, temporarily allows event creations to burst to this number, while still not exceeding `eventRecordQps`. It is only used when `eventRecordQps` is greater than 0. Valid value is `[0-100]`.
      * 
      */
     public String eventBurst() {
         return this.eventBurst;
     }
     /**
-     * @return Same as eventRecordQPS. The maximum event creations per second. If 0, there is no limit enforced. Valid value is `[0-50]`.
+     * @return (String) Same as eventRecordQPS. The maximum event creations per second. If 0, there is no limit enforced. Valid value is `[0-50]`.
      * 
      */
     public String eventRecordQps() {
         return this.eventRecordQps;
     }
     /**
-     * @return Same as evictionHard. The map of signal names to quantities that defines hard eviction thresholds. For example: `{&#34;memory.available&#34; = &#34;300Mi&#34;}`.
+     * @return (Map) Same as evictionHard. The map of signal names to quantities that defines hard eviction thresholds. For example: `{&#34;memory.available&#34; = &#34;300Mi&#34;}`.
      * 
      */
     public Map<String,String> evictionHard() {
         return this.evictionHard;
     }
     /**
-     * @return Same as evictionSoft. The map of signal names to quantities that defines soft eviction thresholds. For example: `{&#34;memory.available&#34; = &#34;300Mi&#34;}`.
+     * @return (Map) Same as evictionSoft. The map of signal names to quantities that defines soft eviction thresholds. For example: `{&#34;memory.available&#34; = &#34;300Mi&#34;}`.
      * 
      */
     public Map<String,String> evictionSoft() {
         return this.evictionSoft;
     }
     /**
-     * @return Same as evictionSoftGracePeriod. The map of signal names to quantities that defines grace periods for each soft eviction signal. For example: `{&#34;memory.available&#34; = &#34;30s&#34;}`.
+     * @return (Map) Same as evictionSoftGracePeriod. The map of signal names to quantities that defines grace periods for each soft eviction signal. For example: `{&#34;memory.available&#34; = &#34;30s&#34;}`.
      * 
      */
     public Map<String,String> evictionSoftGracePeriod() {
         return this.evictionSoftGracePeriod;
     }
     /**
-     * @return Feature switch to enable configuration of experimental features.
+     * @return (Map) Feature switch to enable configuration of experimental features.
      * 
      */
     public Map<String,String> featureGates() {
         return this.featureGates;
     }
     /**
-     * @return If the image usage exceeds this threshold, image garbage collection will continue.
+     * @return (String) If the image usage exceeds this threshold, image garbage collection will continue.
      * 
      */
     public String imageGcHighThresholdPercent() {
         return this.imageGcHighThresholdPercent;
     }
     /**
-     * @return Image garbage collection is not performed when the image usage is below this threshold.
+     * @return (String) Image garbage collection is not performed when the image usage is below this threshold.
      * 
      */
     public String imageGcLowThresholdPercent() {
         return this.imageGcLowThresholdPercent;
     }
     /**
-     * @return Same as kubeAPIBurst. The burst to allow while talking with kubernetes api-server. Valid value is `[0-100]`.
+     * @return (String) Same as kubeAPIBurst. The burst to allow while talking with kubernetes api-server. Valid value is `[0-100]`.
      * 
      */
     public String kubeApiBurst() {
         return this.kubeApiBurst;
     }
     /**
-     * @return Same as kubeAPIQPS. The QPS to use while talking with kubernetes api-server. Valid value is `[0-50]`.
+     * @return (String) Same as kubeAPIQPS. The QPS to use while talking with kubernetes api-server. Valid value is `[0-50]`.
      * 
      */
     public String kubeApiQps() {
         return this.kubeApiQps;
     }
     /**
-     * @return Same as kubeReserved. The set of ResourceName=ResourceQuantity (e.g. cpu=200m,memory=150G) pairs that describe resources reserved for kubernetes system components. Currently, cpu, memory and local storage for root file system are supported. See [compute resources](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/) for more details.
+     * @return (Map) Same as kubeReserved. The set of ResourceName=ResourceQuantity (e.g. cpu=200m,memory=150G) pairs that describe resources reserved for kubernetes system components. Currently, cpu, memory and local storage for root file system are supported. See [compute resources](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/) for more details.
      * 
      */
     public Map<String,String> kubeReserved() {
         return this.kubeReserved;
     }
     /**
-     * @return The maximum number of running pods.
+     * @return (String) The maximum number of running pods.
      * 
      */
     public String maxPods() {
         return this.maxPods;
     }
     /**
-     * @return The policy to be used by the memory manager.
+     * @return (String) The policy to be used by the memory manager.
      * 
      */
     public String memoryManagerPolicy() {
         return this.memoryManagerPolicy;
     }
     /**
-     * @return The maximum number of PIDs that can be used in a Pod.
+     * @return (String) The maximum number of PIDs that can be used in a Pod.
      * 
      */
     public String podPidsLimit() {
         return this.podPidsLimit;
     }
     /**
-     * @return Read-only port number.
+     * @return (String) Read-only port number.
      * 
      */
     public String readOnlyPort() {
         return this.readOnlyPort;
     }
     /**
-     * @return Same as registryBurst. The maximum size of burst pulls, temporarily allows pulls to burst to this number, while still not exceeding `registryPullQps`. Only used if `registryPullQps` is greater than 0. Valid value is `[0-100]`.
+     * @return (String) Same as registryBurst. The maximum size of burst pulls, temporarily allows pulls to burst to this number, while still not exceeding `registryPullQps`. Only used if `registryPullQps` is greater than 0. Valid value is `[0-100]`.
      * 
      */
     public String registryBurst() {
         return this.registryBurst;
     }
     /**
-     * @return Same as registryPullQPS. The limit of registry pulls per second. Setting it to `0` means no limit. Valid value is `[0-50]`.
+     * @return (String) Same as registryPullQPS. The limit of registry pulls per second. Setting it to `0` means no limit. Valid value is `[0-50]`.
      * 
      */
     public String registryPullQps() {
@@ -361,21 +361,21 @@ public final class GetKubernetesNodePoolsNodepoolKubeletConfiguration {
         return this.reservedMemories;
     }
     /**
-     * @return Same as serializeImagePulls. When enabled, it tells the Kubelet to pull images one at a time. We recommend not changing the default value on nodes that run docker daemon with version &lt; 1.9 or an Aufs storage backend. Valid value is `true` or `false`.
+     * @return (String) Same as serializeImagePulls. When enabled, it tells the Kubelet to pull images one at a time. We recommend not changing the default value on nodes that run docker daemon with version &lt; 1.9 or an Aufs storage backend. Valid value is `true` or `false`.
      * 
      */
     public String serializeImagePulls() {
         return this.serializeImagePulls;
     }
     /**
-     * @return Same as systemReserved. The set of ResourceName=ResourceQuantity (e.g. cpu=200m,memory=150G) pairs that describe resources reserved for non-kubernetes components. Currently, only cpu and memory are supported. See [compute resources](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/) for more details.
+     * @return (Map) Same as systemReserved. The set of ResourceName=ResourceQuantity (e.g. cpu=200m,memory=150G) pairs that describe resources reserved for non-kubernetes components. Currently, only cpu and memory are supported. See [compute resources](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/) for more details.
      * 
      */
     public Map<String,String> systemReserved() {
         return this.systemReserved;
     }
     /**
-     * @return Name of the Topology Manager policy used.
+     * @return (String) Name of the Topology Manager policy used.
      * 
      */
     public String topologyManagerPolicy() {

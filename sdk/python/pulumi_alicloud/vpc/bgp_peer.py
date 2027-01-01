@@ -28,7 +28,9 @@ class BgpPeerArgs:
         The set of arguments for constructing a BgpPeer resource.
 
         :param pulumi.Input[_builtins.str] bgp_group_id: The ID of the BGP group.
-        :param pulumi.Input[_builtins.int] bfd_multi_hop: The BFD hop count. Valid values: `1` to `255`. **NOTE:** The attribute is valid when the attribute `enable_bfd` is `true`. The parameter specifies the maximum number of network devices that a packet can traverse from the source to the destination. You can set a proper value based on the factors that affect the physical connection.
+        :param pulumi.Input[_builtins.int] bfd_multi_hop: The BFD hop count. Valid values: `1` to `255`.
+               
+               > **NOTE:** The attribute is valid when the attribute `enable_bfd` is `true`. The parameter specifies the maximum number of network devices that a packet can traverse from the source to the destination. You can set a proper value based on the factors that affect the physical connection.
         :param pulumi.Input[_builtins.bool] enable_bfd: Specifies whether to enable the Bidirectional Forwarding Detection (BFD) feature.
         :param pulumi.Input[_builtins.str] ip_version: The IP version.
         :param pulumi.Input[_builtins.str] peer_ip_address: The IP address of the BGP peer.
@@ -59,7 +61,9 @@ class BgpPeerArgs:
     @pulumi.getter(name="bfdMultiHop")
     def bfd_multi_hop(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The BFD hop count. Valid values: `1` to `255`. **NOTE:** The attribute is valid when the attribute `enable_bfd` is `true`. The parameter specifies the maximum number of network devices that a packet can traverse from the source to the destination. You can set a proper value based on the factors that affect the physical connection.
+        The BFD hop count. Valid values: `1` to `255`.
+
+        > **NOTE:** The attribute is valid when the attribute `enable_bfd` is `true`. The parameter specifies the maximum number of network devices that a packet can traverse from the source to the destination. You can set a proper value based on the factors that affect the physical connection.
         """
         return pulumi.get(self, "bfd_multi_hop")
 
@@ -117,13 +121,15 @@ class _BgpPeerState:
         """
         Input properties used for looking up and filtering BgpPeer resources.
 
-        :param pulumi.Input[_builtins.int] bfd_multi_hop: The BFD hop count. Valid values: `1` to `255`. **NOTE:** The attribute is valid when the attribute `enable_bfd` is `true`. The parameter specifies the maximum number of network devices that a packet can traverse from the source to the destination. You can set a proper value based on the factors that affect the physical connection.
+        :param pulumi.Input[_builtins.int] bfd_multi_hop: The BFD hop count. Valid values: `1` to `255`.
+               
+               > **NOTE:** The attribute is valid when the attribute `enable_bfd` is `true`. The parameter specifies the maximum number of network devices that a packet can traverse from the source to the destination. You can set a proper value based on the factors that affect the physical connection.
         :param pulumi.Input[_builtins.str] bgp_group_id: The ID of the BGP group.
-        :param pulumi.Input[_builtins.str] bgp_peer_name: The name of the BGP neighbor.
+        :param pulumi.Input[_builtins.str] bgp_peer_name: (String) The name of the BGP neighbor.
         :param pulumi.Input[_builtins.bool] enable_bfd: Specifies whether to enable the Bidirectional Forwarding Detection (BFD) feature.
         :param pulumi.Input[_builtins.str] ip_version: The IP version.
         :param pulumi.Input[_builtins.str] peer_ip_address: The IP address of the BGP peer.
-        :param pulumi.Input[_builtins.str] status: Status of BGP neighbors.
+        :param pulumi.Input[_builtins.str] status: (String) Status of BGP neighbors.
         """
         if bfd_multi_hop is not None:
             pulumi.set(__self__, "bfd_multi_hop", bfd_multi_hop)
@@ -144,7 +150,9 @@ class _BgpPeerState:
     @pulumi.getter(name="bfdMultiHop")
     def bfd_multi_hop(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The BFD hop count. Valid values: `1` to `255`. **NOTE:** The attribute is valid when the attribute `enable_bfd` is `true`. The parameter specifies the maximum number of network devices that a packet can traverse from the source to the destination. You can set a proper value based on the factors that affect the physical connection.
+        The BFD hop count. Valid values: `1` to `255`.
+
+        > **NOTE:** The attribute is valid when the attribute `enable_bfd` is `true`. The parameter specifies the maximum number of network devices that a packet can traverse from the source to the destination. You can set a proper value based on the factors that affect the physical connection.
         """
         return pulumi.get(self, "bfd_multi_hop")
 
@@ -168,7 +176,7 @@ class _BgpPeerState:
     @pulumi.getter(name="bgpPeerName")
     def bgp_peer_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the BGP neighbor.
+        (String) The name of the BGP neighbor.
         """
         return pulumi.get(self, "bgp_peer_name")
 
@@ -216,7 +224,7 @@ class _BgpPeerState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Status of BGP neighbors.
+        (String) Status of BGP neighbors.
         """
         return pulumi.get(self, "status")
 
@@ -299,7 +307,9 @@ class BgpPeer(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.int] bfd_multi_hop: The BFD hop count. Valid values: `1` to `255`. **NOTE:** The attribute is valid when the attribute `enable_bfd` is `true`. The parameter specifies the maximum number of network devices that a packet can traverse from the source to the destination. You can set a proper value based on the factors that affect the physical connection.
+        :param pulumi.Input[_builtins.int] bfd_multi_hop: The BFD hop count. Valid values: `1` to `255`.
+               
+               > **NOTE:** The attribute is valid when the attribute `enable_bfd` is `true`. The parameter specifies the maximum number of network devices that a packet can traverse from the source to the destination. You can set a proper value based on the factors that affect the physical connection.
         :param pulumi.Input[_builtins.str] bgp_group_id: The ID of the BGP group.
         :param pulumi.Input[_builtins.bool] enable_bfd: Specifies whether to enable the Bidirectional Forwarding Detection (BFD) feature.
         :param pulumi.Input[_builtins.str] ip_version: The IP version.
@@ -433,13 +443,15 @@ class BgpPeer(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.int] bfd_multi_hop: The BFD hop count. Valid values: `1` to `255`. **NOTE:** The attribute is valid when the attribute `enable_bfd` is `true`. The parameter specifies the maximum number of network devices that a packet can traverse from the source to the destination. You can set a proper value based on the factors that affect the physical connection.
+        :param pulumi.Input[_builtins.int] bfd_multi_hop: The BFD hop count. Valid values: `1` to `255`.
+               
+               > **NOTE:** The attribute is valid when the attribute `enable_bfd` is `true`. The parameter specifies the maximum number of network devices that a packet can traverse from the source to the destination. You can set a proper value based on the factors that affect the physical connection.
         :param pulumi.Input[_builtins.str] bgp_group_id: The ID of the BGP group.
-        :param pulumi.Input[_builtins.str] bgp_peer_name: The name of the BGP neighbor.
+        :param pulumi.Input[_builtins.str] bgp_peer_name: (String) The name of the BGP neighbor.
         :param pulumi.Input[_builtins.bool] enable_bfd: Specifies whether to enable the Bidirectional Forwarding Detection (BFD) feature.
         :param pulumi.Input[_builtins.str] ip_version: The IP version.
         :param pulumi.Input[_builtins.str] peer_ip_address: The IP address of the BGP peer.
-        :param pulumi.Input[_builtins.str] status: Status of BGP neighbors.
+        :param pulumi.Input[_builtins.str] status: (String) Status of BGP neighbors.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -478,7 +490,9 @@ class BgpPeer(pulumi.CustomResource):
     @pulumi.getter(name="bfdMultiHop")
     def bfd_multi_hop(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The BFD hop count. Valid values: `1` to `255`. **NOTE:** The attribute is valid when the attribute `enable_bfd` is `true`. The parameter specifies the maximum number of network devices that a packet can traverse from the source to the destination. You can set a proper value based on the factors that affect the physical connection.
+        The BFD hop count. Valid values: `1` to `255`.
+
+        > **NOTE:** The attribute is valid when the attribute `enable_bfd` is `true`. The parameter specifies the maximum number of network devices that a packet can traverse from the source to the destination. You can set a proper value based on the factors that affect the physical connection.
         """
         return pulumi.get(self, "bfd_multi_hop")
 
@@ -494,7 +508,7 @@ class BgpPeer(pulumi.CustomResource):
     @pulumi.getter(name="bgpPeerName")
     def bgp_peer_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the BGP neighbor.
+        (String) The name of the BGP neighbor.
         """
         return pulumi.get(self, "bgp_peer_name")
 
@@ -526,7 +540,7 @@ class BgpPeer(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Status of BGP neighbors.
+        (String) Status of BGP neighbors.
         """
         return pulumi.get(self, "status")
 

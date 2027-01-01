@@ -17,7 +17,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetTrailsResult {
     /**
-     * @return Field `actiontrails` has been deprecated from version 1.95.0. Use `trails` instead.&#34;
+     * @return (Deprecated since v1.95.0) Field `actiontrails` has been deprecated from version 1.95.0. Use `trails` instead. Each element contains the following attributes:
      * 
      * @deprecated Field &#39;actiontrails&#39; has been deprecated from version 1.95.0. Use &#39;trails&#39; instead.
      * 
@@ -30,7 +30,7 @@ public final class GetTrailsResult {
      */
     private String id;
     /**
-     * @return A list of ActionTrail Trail ids. It is the same as trail name.
+     * @return (List) A list of ActionTrail Trail ids. It is the same as trail name.
      * 
      */
     private List<String> ids;
@@ -38,13 +38,13 @@ public final class GetTrailsResult {
     private @Nullable Boolean includeShadowTrails;
     private @Nullable String nameRegex;
     /**
-     * @return A list of trail names.
+     * @return (List) A list of trail names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The status of the ActionTrail Trail.
+     * @return (String) The status of the ActionTrail Trail.
      * 
      */
     private @Nullable String status;
@@ -56,7 +56,7 @@ public final class GetTrailsResult {
 
     private GetTrailsResult() {}
     /**
-     * @return Field `actiontrails` has been deprecated from version 1.95.0. Use `trails` instead.&#34;
+     * @return (Deprecated since v1.95.0) Field `actiontrails` has been deprecated from version 1.95.0. Use `trails` instead. Each element contains the following attributes:
      * 
      * @deprecated Field &#39;actiontrails&#39; has been deprecated from version 1.95.0. Use &#39;trails&#39; instead.
      * 
@@ -73,7 +73,7 @@ public final class GetTrailsResult {
         return this.id;
     }
     /**
-     * @return A list of ActionTrail Trail ids. It is the same as trail name.
+     * @return (List) A list of ActionTrail Trail ids. It is the same as trail name.
      * 
      */
     public List<String> ids() {
@@ -89,7 +89,7 @@ public final class GetTrailsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of trail names.
+     * @return (List) A list of trail names.
      * 
      */
     public List<String> names() {
@@ -99,7 +99,7 @@ public final class GetTrailsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The status of the ActionTrail Trail.
+     * @return (String) The status of the ActionTrail Trail.
      * 
      */
     public Optional<String> status() {

@@ -42,7 +42,7 @@ export function getRegistryEnterpriseInstances(args?: GetRegistryEnterpriseInsta
  */
 export interface GetRegistryEnterpriseInstancesArgs {
     /**
-     * Default to `true`. Set it to true can output instance authorization token.
+     * Default to `false`. Set it to true can output instance authorization token.
      */
     enableDetails?: boolean;
     /**
@@ -73,21 +73,21 @@ export interface GetRegistryEnterpriseInstancesResult {
      */
     readonly id: string;
     /**
-     * A list of matched Container Registry Enterprise Edition instances. Its element is an instance uuid.
+     * (List) A list of matched Container Registry Enterprise Edition instances. Its element is an instance uuid.
      */
     readonly ids: string[];
     /**
-     * A list of matched Container Registry Enterprise Editioninstances. Each element contains the following attributes:
+     * A list of matched Container Registry Enterprise Editioninstances.
      */
     readonly instances: outputs.cs.GetRegistryEnterpriseInstancesInstance[];
     readonly nameRegex?: string;
     /**
-     * A list of instance names.
+     * (List) A list of instance names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * (Available since v1.288.0) A mapping of tags assigned to the instance.
+     * (Map, Available since v1.288.0) A mapping of tags assigned to the instance.
      */
     readonly tags?: {[key: string]: string};
 }
@@ -127,7 +127,7 @@ export function getRegistryEnterpriseInstancesOutput(args?: GetRegistryEnterpris
  */
 export interface GetRegistryEnterpriseInstancesOutputArgs {
     /**
-     * Default to `true`. Set it to true can output instance authorization token.
+     * Default to `false`. Set it to true can output instance authorization token.
      */
     enableDetails?: pulumi.Input<boolean | undefined>;
     /**

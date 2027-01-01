@@ -30,12 +30,12 @@ class EcFailoverTestJobArgs:
         The set of arguments for constructing a EcFailoverTestJob resource.
 
         :param pulumi.Input[_builtins.int] job_duration: Job duration.
-        :param pulumi.Input[_builtins.str] job_type: Job type.
+        :param pulumi.Input[_builtins.str] job_type: Job type. Valid values: `StartNow`, `StartLater`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] resource_ids: Resource id list.
-        :param pulumi.Input[_builtins.str] resource_type: Resource type.
+        :param pulumi.Input[_builtins.str] resource_type: Resource type. Valid values: `PHYSICALCONNECTION`.
         :param pulumi.Input[_builtins.str] description: Job description.
         :param pulumi.Input[_builtins.str] ec_failover_test_job_name: Job name.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `Init`, `Starting`, `Testing`, `Stopping`, `Stopped`, `Deleted`.
         """
         pulumi.set(__self__, "job_duration", job_duration)
         pulumi.set(__self__, "job_type", job_type)
@@ -64,7 +64,7 @@ class EcFailoverTestJobArgs:
     @pulumi.getter(name="jobType")
     def job_type(self) -> pulumi.Input[_builtins.str]:
         """
-        Job type.
+        Job type. Valid values: `StartNow`, `StartLater`.
         """
         return pulumi.get(self, "job_type")
 
@@ -88,7 +88,7 @@ class EcFailoverTestJobArgs:
     @pulumi.getter(name="resourceType")
     def resource_type(self) -> pulumi.Input[_builtins.str]:
         """
-        Resource type.
+        Resource type. Valid values: `PHYSICALCONNECTION`.
         """
         return pulumi.get(self, "resource_type")
 
@@ -124,7 +124,7 @@ class EcFailoverTestJobArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource.
+        The status of the resource. Valid values: `Init`, `Starting`, `Testing`, `Stopping`, `Stopped`, `Deleted`.
         """
         return pulumi.get(self, "status")
 
@@ -149,10 +149,10 @@ class _EcFailoverTestJobState:
         :param pulumi.Input[_builtins.str] description: Job description.
         :param pulumi.Input[_builtins.str] ec_failover_test_job_name: Job name.
         :param pulumi.Input[_builtins.int] job_duration: Job duration.
-        :param pulumi.Input[_builtins.str] job_type: Job type.
+        :param pulumi.Input[_builtins.str] job_type: Job type. Valid values: `StartNow`, `StartLater`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] resource_ids: Resource id list.
-        :param pulumi.Input[_builtins.str] resource_type: Resource type.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] resource_type: Resource type. Valid values: `PHYSICALCONNECTION`.
+        :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `Init`, `Starting`, `Testing`, `Stopping`, `Stopped`, `Deleted`.
         """
         if description is not None:
             pulumi.set(__self__, "description", description)
@@ -209,7 +209,7 @@ class _EcFailoverTestJobState:
     @pulumi.getter(name="jobType")
     def job_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Job type.
+        Job type. Valid values: `StartNow`, `StartLater`.
         """
         return pulumi.get(self, "job_type")
 
@@ -233,7 +233,7 @@ class _EcFailoverTestJobState:
     @pulumi.getter(name="resourceType")
     def resource_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Resource type.
+        Resource type. Valid values: `PHYSICALCONNECTION`.
         """
         return pulumi.get(self, "resource_type")
 
@@ -245,7 +245,7 @@ class _EcFailoverTestJobState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource.
+        The status of the resource. Valid values: `Init`, `Starting`, `Testing`, `Stopping`, `Stopped`, `Deleted`.
         """
         return pulumi.get(self, "status")
 
@@ -316,10 +316,10 @@ class EcFailoverTestJob(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] description: Job description.
         :param pulumi.Input[_builtins.str] ec_failover_test_job_name: Job name.
         :param pulumi.Input[_builtins.int] job_duration: Job duration.
-        :param pulumi.Input[_builtins.str] job_type: Job type.
+        :param pulumi.Input[_builtins.str] job_type: Job type. Valid values: `StartNow`, `StartLater`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] resource_ids: Resource id list.
-        :param pulumi.Input[_builtins.str] resource_type: Resource type.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] resource_type: Resource type. Valid values: `PHYSICALCONNECTION`.
+        :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `Init`, `Starting`, `Testing`, `Stopping`, `Stopped`, `Deleted`.
         """
         ...
     @overload
@@ -443,10 +443,10 @@ class EcFailoverTestJob(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] description: Job description.
         :param pulumi.Input[_builtins.str] ec_failover_test_job_name: Job name.
         :param pulumi.Input[_builtins.int] job_duration: Job duration.
-        :param pulumi.Input[_builtins.str] job_type: Job type.
+        :param pulumi.Input[_builtins.str] job_type: Job type. Valid values: `StartNow`, `StartLater`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] resource_ids: Resource id list.
-        :param pulumi.Input[_builtins.str] resource_type: Resource type.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] resource_type: Resource type. Valid values: `PHYSICALCONNECTION`.
+        :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `Init`, `Starting`, `Testing`, `Stopping`, `Stopped`, `Deleted`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -509,7 +509,7 @@ class EcFailoverTestJob(pulumi.CustomResource):
     @pulumi.getter(name="jobType")
     def job_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Job type.
+        Job type. Valid values: `StartNow`, `StartLater`.
         """
         return pulumi.get(self, "job_type")
 
@@ -525,7 +525,7 @@ class EcFailoverTestJob(pulumi.CustomResource):
     @pulumi.getter(name="resourceType")
     def resource_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Resource type.
+        Resource type. Valid values: `PHYSICALCONNECTION`.
         """
         return pulumi.get(self, "resource_type")
 
@@ -533,7 +533,7 @@ class EcFailoverTestJob(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource.
+        The status of the resource. Valid values: `Init`, `Starting`, `Testing`, `Stopping`, `Stopped`, `Deleted`.
         """
         return pulumi.get(self, "status")
 

@@ -37,7 +37,7 @@ class DbInstancePlanArgs:
         :param pulumi.Input[_builtins.str] db_instance_plan_name: The name of the Plan.
         :param pulumi.Input[Sequence[pulumi.Input['DbInstancePlanPlanConfigArgs']]] plan_configs: The execution information of the plan. See `plan_config` below.
         :param pulumi.Input[_builtins.str] plan_schedule_type: The execution mode of the plan. Valid values: `Postpone`, `Regular`.
-        :param pulumi.Input[_builtins.str] plan_type: The type of the Plan. Valid values: `PauseResume`, `Resize`.
+        :param pulumi.Input[_builtins.str] plan_type: The type of the Plan. Valid values: `ModifySpec`, `PauseResume`, `Resize`.
         :param pulumi.Input[_builtins.str] plan_desc: The description of the Plan.
         :param pulumi.Input[_builtins.str] plan_end_date: The end time of the Plan.
         :param pulumi.Input[_builtins.str] plan_start_date: The start time of the Plan.
@@ -109,7 +109,7 @@ class DbInstancePlanArgs:
     @pulumi.getter(name="planType")
     def plan_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The type of the Plan. Valid values: `PauseResume`, `Resize`.
+        The type of the Plan. Valid values: `ModifySpec`, `PauseResume`, `Resize`.
         """
         return pulumi.get(self, "plan_type")
 
@@ -187,10 +187,10 @@ class _DbInstancePlanState:
         :param pulumi.Input[Sequence[pulumi.Input['DbInstancePlanPlanConfigArgs']]] plan_configs: The execution information of the plan. See `plan_config` below.
         :param pulumi.Input[_builtins.str] plan_desc: The description of the Plan.
         :param pulumi.Input[_builtins.str] plan_end_date: The end time of the Plan.
-        :param pulumi.Input[_builtins.str] plan_id: The ID of the plan.
+        :param pulumi.Input[_builtins.str] plan_id: (String) The ID of the plan.
         :param pulumi.Input[_builtins.str] plan_schedule_type: The execution mode of the plan. Valid values: `Postpone`, `Regular`.
         :param pulumi.Input[_builtins.str] plan_start_date: The start time of the Plan.
-        :param pulumi.Input[_builtins.str] plan_type: The type of the Plan. Valid values: `PauseResume`, `Resize`.
+        :param pulumi.Input[_builtins.str] plan_type: The type of the Plan. Valid values: `ModifySpec`, `PauseResume`, `Resize`.
         :param pulumi.Input[_builtins.str] status: The Status of the Plan. Valid values: `active`, `cancel`.
         """
         if db_instance_id is not None:
@@ -278,7 +278,7 @@ class _DbInstancePlanState:
     @pulumi.getter(name="planId")
     def plan_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the plan.
+        (String) The ID of the plan.
         """
         return pulumi.get(self, "plan_id")
 
@@ -314,7 +314,7 @@ class _DbInstancePlanState:
     @pulumi.getter(name="planType")
     def plan_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the Plan. Valid values: `PauseResume`, `Resize`.
+        The type of the Plan. Valid values: `ModifySpec`, `PauseResume`, `Resize`.
         """
         return pulumi.get(self, "plan_type")
 
@@ -376,7 +376,7 @@ class DbInstancePlan(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] plan_end_date: The end time of the Plan.
         :param pulumi.Input[_builtins.str] plan_schedule_type: The execution mode of the plan. Valid values: `Postpone`, `Regular`.
         :param pulumi.Input[_builtins.str] plan_start_date: The start time of the Plan.
-        :param pulumi.Input[_builtins.str] plan_type: The type of the Plan. Valid values: `PauseResume`, `Resize`.
+        :param pulumi.Input[_builtins.str] plan_type: The type of the Plan. Valid values: `ModifySpec`, `PauseResume`, `Resize`.
         :param pulumi.Input[_builtins.str] status: The Status of the Plan. Valid values: `active`, `cancel`.
         """
         ...
@@ -486,10 +486,10 @@ class DbInstancePlan(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['DbInstancePlanPlanConfigArgs', 'DbInstancePlanPlanConfigArgsDict', 'outputs.DbInstancePlanPlanConfig']]]] plan_configs: The execution information of the plan. See `plan_config` below.
         :param pulumi.Input[_builtins.str] plan_desc: The description of the Plan.
         :param pulumi.Input[_builtins.str] plan_end_date: The end time of the Plan.
-        :param pulumi.Input[_builtins.str] plan_id: The ID of the plan.
+        :param pulumi.Input[_builtins.str] plan_id: (String) The ID of the plan.
         :param pulumi.Input[_builtins.str] plan_schedule_type: The execution mode of the plan. Valid values: `Postpone`, `Regular`.
         :param pulumi.Input[_builtins.str] plan_start_date: The start time of the Plan.
-        :param pulumi.Input[_builtins.str] plan_type: The type of the Plan. Valid values: `PauseResume`, `Resize`.
+        :param pulumi.Input[_builtins.str] plan_type: The type of the Plan. Valid values: `ModifySpec`, `PauseResume`, `Resize`.
         :param pulumi.Input[_builtins.str] status: The Status of the Plan. Valid values: `active`, `cancel`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -578,7 +578,7 @@ class DbInstancePlan(pulumi.CustomResource):
     @pulumi.getter(name="planId")
     def plan_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the plan.
+        (String) The ID of the plan.
         """
         return pulumi.get(self, "plan_id")
 
@@ -602,7 +602,7 @@ class DbInstancePlan(pulumi.CustomResource):
     @pulumi.getter(name="planType")
     def plan_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of the Plan. Valid values: `PauseResume`, `Resize`.
+        The type of the Plan. Valid values: `ModifySpec`, `PauseResume`, `Resize`.
         """
         return pulumi.get(self, "plan_type")
 

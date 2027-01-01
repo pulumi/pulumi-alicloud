@@ -12,38 +12,38 @@ import java.util.Objects;
 @CustomType
 public final class GetEcsDedicatedHostClustersClusterDedicatedHostClusterCapacityLocalStorageCapacity {
     /**
-     * @return The available capacity of the local disk. Unit: `GiB`.
+     * @return (Int) The available capacity of the local disk. Unit: `GiB`.
      * 
      */
     private Integer availableDisk;
     /**
-     * @return The category of the data disk. Valid values:`cloud`, `cloudEfficiency`, `cloudSsd`, `ephemeralSsd`, `cloudEssd`.
+     * @return (String) The category of the data disk. Valid values:`cloud`, `cloudEfficiency`, `cloudSsd`, `ephemeralSsd`, `cloudEssd`.
      * 
      */
     private String dataDiskCategory;
     /**
-     * @return The total capacity of the local disk. Unit: `GiB`.
+     * @return (Int) The total capacity of the local disk. Unit: `GiB`.
      * 
      */
     private Integer totalDisk;
 
     private GetEcsDedicatedHostClustersClusterDedicatedHostClusterCapacityLocalStorageCapacity() {}
     /**
-     * @return The available capacity of the local disk. Unit: `GiB`.
+     * @return (Int) The available capacity of the local disk. Unit: `GiB`.
      * 
      */
     public Integer availableDisk() {
         return this.availableDisk;
     }
     /**
-     * @return The category of the data disk. Valid values:`cloud`, `cloudEfficiency`, `cloudSsd`, `ephemeralSsd`, `cloudEssd`.
+     * @return (String) The category of the data disk. Valid values:`cloud`, `cloudEfficiency`, `cloudSsd`, `ephemeralSsd`, `cloudEssd`.
      * 
      */
     public String dataDiskCategory() {
         return this.dataDiskCategory;
     }
     /**
-     * @return The total capacity of the local disk. Unit: `GiB`.
+     * @return (Int) The total capacity of the local disk. Unit: `GiB`.
      * 
      */
     public Integer totalDisk() {

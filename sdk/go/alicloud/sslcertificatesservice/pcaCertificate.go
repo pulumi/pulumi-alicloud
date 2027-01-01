@@ -117,7 +117,7 @@ type PcaCertificate struct {
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
 	// The name of the province, municipality directly under the central government, or autonomous region where the organization is located
 	State pulumi.StringOutput `pulumi:"state"`
-	// The current CA status.
+	// (String) The current CA status.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// Tags
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -233,7 +233,7 @@ type pcaCertificateState struct {
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// The name of the province, municipality directly under the central government, or autonomous region where the organization is located
 	State *string `pulumi:"state"`
-	// The current CA status.
+	// (String) The current CA status.
 	Status *string `pulumi:"status"`
 	// Tags
 	Tags map[string]string `pulumi:"tags"`
@@ -296,7 +296,7 @@ type PcaCertificateState struct {
 	ResourceGroupId pulumi.StringPtrInput
 	// The name of the province, municipality directly under the central government, or autonomous region where the organization is located
 	State pulumi.StringPtrInput
-	// The current CA status.
+	// (String) The current CA status.
 	Status pulumi.StringPtrInput
 	// Tags
 	Tags pulumi.StringMapInput
@@ -623,7 +623,7 @@ func (o PcaCertificateOutput) State() pulumi.StringOutput {
 	return o.ApplyT(func(v *PcaCertificate) pulumi.StringOutput { return v.State }).(pulumi.StringOutput)
 }
 
-// The current CA status.
+// (String) The current CA status.
 func (o PcaCertificateOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *PcaCertificate) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

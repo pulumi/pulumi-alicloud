@@ -76,7 +76,8 @@ func GetAddressBooks(ctx *pulumi.Context, args *GetAddressBooksArgs, opts ...pul
 // A collection of arguments for invoking getAddressBooks.
 type GetAddressBooksArgs struct {
 	// The type of the Address Book. Valid values: `ip`, `ipv6`, `domain`, `port`, `tag`, `asset`, `assetIpv6`.
-	// **NOTE:** From version 1.213.1, `groupType` can be set to `ipv6`, `domain`, `port`. From version 1.286.0, `groupType` can be set to `asset`, `assetIpv6`.
+	//
+	// > **NOTE:** From version 1.213.1, `groupType` can be set to `ipv6`, `domain`, `port`. From version 1.286.0, `groupType` can be set to `asset`, `assetIpv6`.
 	GroupType *string `pulumi:"groupType"`
 	// A list of Address Book IDs.
 	Ids []string `pulumi:"ids"`
@@ -88,15 +89,15 @@ type GetAddressBooksArgs struct {
 
 // A collection of values returned by getAddressBooks.
 type GetAddressBooksResult struct {
-	// A list of Cloud Firewall Address Books. Each element contains the following attributes:
+	// A list of Cloud Firewall Address Books.
 	Books []GetAddressBooksBook `pulumi:"books"`
-	// The type of the Address Book.
+	// (String) The type of the Address Book.
 	GroupType *string `pulumi:"groupType"`
 	// The provider-assigned unique ID for this managed resource.
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Address Book names.
+	// (List) A list of Address Book names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
 }
@@ -109,7 +110,8 @@ func GetAddressBooksOutput(ctx *pulumi.Context, args GetAddressBooksOutputArgs, 
 // A collection of arguments for invoking getAddressBooks.
 type GetAddressBooksOutputArgs struct {
 	// The type of the Address Book. Valid values: `ip`, `ipv6`, `domain`, `port`, `tag`, `asset`, `assetIpv6`.
-	// **NOTE:** From version 1.213.1, `groupType` can be set to `ipv6`, `domain`, `port`. From version 1.286.0, `groupType` can be set to `asset`, `assetIpv6`.
+	//
+	// > **NOTE:** From version 1.213.1, `groupType` can be set to `ipv6`, `domain`, `port`. From version 1.286.0, `groupType` can be set to `asset`, `assetIpv6`.
 	GroupType pulumi.StringPtrInput `pulumi:"groupType"`
 	// A list of Address Book IDs.
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
@@ -138,12 +140,12 @@ func (o GetAddressBooksResultOutput) ToGetAddressBooksResultOutputWithContext(ct
 	return o
 }
 
-// A list of Cloud Firewall Address Books. Each element contains the following attributes:
+// A list of Cloud Firewall Address Books.
 func (o GetAddressBooksResultOutput) Books() GetAddressBooksBookArrayOutput {
 	return o.ApplyT(func(v GetAddressBooksResult) []GetAddressBooksBook { return v.Books }).(GetAddressBooksBookArrayOutput)
 }
 
-// The type of the Address Book.
+// (String) The type of the Address Book.
 func (o GetAddressBooksResultOutput) GroupType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAddressBooksResult) *string { return v.GroupType }).(pulumi.StringPtrOutput)
 }
@@ -161,7 +163,7 @@ func (o GetAddressBooksResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAddressBooksResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Address Book names.
+// (List) A list of Address Book names.
 func (o GetAddressBooksResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAddressBooksResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }

@@ -107,11 +107,11 @@ export class CapacityReservation extends pulumi.CustomResource {
      */
     declare public readonly dryRun: pulumi.Output<boolean | undefined>;
     /**
-     * end time of the capacity reservation. the capacity reservation will be  released at the end time automatically if set. otherwise it will last until manually released
+     * The expiration time of the capacity reservation service. The time format follows the ISO 8601 standard and must use UTC +0 time, in the format `yyyy-MM-ddTHH:mm:ssZ`. This parameter takes effect only when `endTimeType` is set to `Limited`. Example: `2021-10-30T06:32:00Z`.
      */
     declare public readonly endTime: pulumi.Output<string>;
     /**
-     * Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit.
+     * Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit. Valid values: `Limited`, `Unlimited`.
      */
     declare public readonly endTimeType: pulumi.Output<string>;
     /**
@@ -123,15 +123,15 @@ export class CapacityReservation extends pulumi.CustomResource {
      */
     declare public readonly instanceType: pulumi.Output<string>;
     /**
-     * The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: Open
+     * The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: `Open` Valid values: `Open`, `Target`.
      */
     declare public readonly matchCriteria: pulumi.Output<string>;
     /**
-     * The payment type of the resource
+     * (String) The payment type of the resource
      */
     declare public /*out*/ readonly paymentType: pulumi.Output<string>;
     /**
-     * platform of the capacity reservation, value range `windows`, `linux`.
+     * platform of the capacity reservation, value range `windows`, `linux`. Valid values: `linux`, `windows`.
      */
     declare public readonly platform: pulumi.Output<string>;
     /**
@@ -139,15 +139,15 @@ export class CapacityReservation extends pulumi.CustomResource {
      */
     declare public readonly resourceGroupId: pulumi.Output<string | undefined>;
     /**
-     * time of the capacity reservation which become active.
+     * (String) time of the capacity reservation which become active.
      */
     declare public /*out*/ readonly startTime: pulumi.Output<string>;
     /**
-     * The capacity is scheduled to take effect. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
+     * (String) The capacity is scheduled to take effect. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
      */
     declare public /*out*/ readonly startTimeType: pulumi.Output<string>;
     /**
-     * The status of the capacity reservation.
+     * (String) The status of the capacity reservation.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -155,7 +155,7 @@ export class CapacityReservation extends pulumi.CustomResource {
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * This parameter is under test and is not yet open for use.
+     * (String) This parameter is under test and is not yet open for use.
      */
     declare public /*out*/ readonly timeSlot: pulumi.Output<string>;
     /**
@@ -244,11 +244,11 @@ export interface CapacityReservationState {
      */
     dryRun?: pulumi.Input<boolean | undefined>;
     /**
-     * end time of the capacity reservation. the capacity reservation will be  released at the end time automatically if set. otherwise it will last until manually released
+     * The expiration time of the capacity reservation service. The time format follows the ISO 8601 standard and must use UTC +0 time, in the format `yyyy-MM-ddTHH:mm:ssZ`. This parameter takes effect only when `endTimeType` is set to `Limited`. Example: `2021-10-30T06:32:00Z`.
      */
     endTime?: pulumi.Input<string | undefined>;
     /**
-     * Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit.
+     * Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit. Valid values: `Limited`, `Unlimited`.
      */
     endTimeType?: pulumi.Input<string | undefined>;
     /**
@@ -260,15 +260,15 @@ export interface CapacityReservationState {
      */
     instanceType?: pulumi.Input<string | undefined>;
     /**
-     * The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: Open
+     * The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: `Open` Valid values: `Open`, `Target`.
      */
     matchCriteria?: pulumi.Input<string | undefined>;
     /**
-     * The payment type of the resource
+     * (String) The payment type of the resource
      */
     paymentType?: pulumi.Input<string | undefined>;
     /**
-     * platform of the capacity reservation, value range `windows`, `linux`.
+     * platform of the capacity reservation, value range `windows`, `linux`. Valid values: `linux`, `windows`.
      */
     platform?: pulumi.Input<string | undefined>;
     /**
@@ -276,15 +276,15 @@ export interface CapacityReservationState {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * time of the capacity reservation which become active.
+     * (String) time of the capacity reservation which become active.
      */
     startTime?: pulumi.Input<string | undefined>;
     /**
-     * The capacity is scheduled to take effect. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
+     * (String) The capacity is scheduled to take effect. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
      */
     startTimeType?: pulumi.Input<string | undefined>;
     /**
-     * The status of the capacity reservation.
+     * (String) The status of the capacity reservation.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -292,7 +292,7 @@ export interface CapacityReservationState {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * This parameter is under test and is not yet open for use.
+     * (String) This parameter is under test and is not yet open for use.
      */
     timeSlot?: pulumi.Input<string | undefined>;
     /**
@@ -318,11 +318,11 @@ export interface CapacityReservationArgs {
      */
     dryRun?: pulumi.Input<boolean | undefined>;
     /**
-     * end time of the capacity reservation. the capacity reservation will be  released at the end time automatically if set. otherwise it will last until manually released
+     * The expiration time of the capacity reservation service. The time format follows the ISO 8601 standard and must use UTC +0 time, in the format `yyyy-MM-ddTHH:mm:ssZ`. This parameter takes effect only when `endTimeType` is set to `Limited`. Example: `2021-10-30T06:32:00Z`.
      */
     endTime?: pulumi.Input<string | undefined>;
     /**
-     * Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit.
+     * Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit. Valid values: `Limited`, `Unlimited`.
      */
     endTimeType?: pulumi.Input<string | undefined>;
     /**
@@ -334,11 +334,11 @@ export interface CapacityReservationArgs {
      */
     instanceType: pulumi.Input<string>;
     /**
-     * The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: Open
+     * The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: `Open` Valid values: `Open`, `Target`.
      */
     matchCriteria?: pulumi.Input<string | undefined>;
     /**
-     * platform of the capacity reservation, value range `windows`, `linux`.
+     * platform of the capacity reservation, value range `windows`, `linux`. Valid values: `linux`, `windows`.
      */
     platform?: pulumi.Input<string | undefined>;
     /**

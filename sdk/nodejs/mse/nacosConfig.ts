@@ -68,7 +68,8 @@ import * as utilities from "../utilities";
  *
  * Microservice Engine (MSE) Nacos Config can be imported using the id, e.g.
  *
- * **Note**: If instance_id, namespace_id, data_id, and group contain ":", please replace it with "\\\\:", available since v1.243.0
+ * > **NOTE:** If instance_id, namespace_id, data_id, and group contain ":", please replace it with "\\\\:", available since v1.243.0
+ *
  * ```sh
  * $ pulumi import alicloud:mse/nacosConfig:NacosConfig example <instance_id>:<namespace_id>:<data_id>:<group>
  * ```
@@ -125,7 +126,7 @@ export class NacosConfig extends pulumi.CustomResource {
      */
     declare public readonly betaIps: pulumi.Output<string>;
     /**
-     * The content of the configuration.
+     * The content of the configuration. Its format is specified by `type`, for example `TEXT`, `JSON`, or `XML`. A configuration is uniquely identified by `dataId` and `group` within the specified `namespaceId` and `instanceId`, so `content` must match the format declared for that `type`.
      */
     declare public readonly content: pulumi.Output<string>;
     /**
@@ -137,7 +138,7 @@ export class NacosConfig extends pulumi.CustomResource {
      */
     declare public readonly desc: pulumi.Output<string | undefined>;
     /**
-     * The encryption key.
+     * (String) The encryption key.
      */
     declare public /*out*/ readonly encryptedDataKey: pulumi.Output<string>;
     /**
@@ -149,7 +150,7 @@ export class NacosConfig extends pulumi.CustomResource {
      */
     declare public readonly instanceId: pulumi.Output<string>;
     /**
-     * The id of Namespace. If you want to create a config under the `public` namespace, this parameter can be set to an empty string  *`""`* or just not set this parameter.
+     * The id of Namespace. If you want to create a config under the `public` namespace, this parameter can be set to an empty string `""` or just not set this parameter.
      */
     declare public readonly namespaceId: pulumi.Output<string | undefined>;
     /**
@@ -235,7 +236,7 @@ export interface NacosConfigState {
      */
     betaIps?: pulumi.Input<string | undefined>;
     /**
-     * The content of the configuration.
+     * The content of the configuration. Its format is specified by `type`, for example `TEXT`, `JSON`, or `XML`. A configuration is uniquely identified by `dataId` and `group` within the specified `namespaceId` and `instanceId`, so `content` must match the format declared for that `type`.
      */
     content?: pulumi.Input<string | undefined>;
     /**
@@ -247,7 +248,7 @@ export interface NacosConfigState {
      */
     desc?: pulumi.Input<string | undefined>;
     /**
-     * The encryption key.
+     * (String) The encryption key.
      */
     encryptedDataKey?: pulumi.Input<string | undefined>;
     /**
@@ -259,7 +260,7 @@ export interface NacosConfigState {
      */
     instanceId?: pulumi.Input<string | undefined>;
     /**
-     * The id of Namespace. If you want to create a config under the `public` namespace, this parameter can be set to an empty string  *`""`* or just not set this parameter.
+     * The id of Namespace. If you want to create a config under the `public` namespace, this parameter can be set to an empty string `""` or just not set this parameter.
      */
     namespaceId?: pulumi.Input<string | undefined>;
     /**
@@ -289,7 +290,7 @@ export interface NacosConfigArgs {
      */
     betaIps?: pulumi.Input<string | undefined>;
     /**
-     * The content of the configuration.
+     * The content of the configuration. Its format is specified by `type`, for example `TEXT`, `JSON`, or `XML`. A configuration is uniquely identified by `dataId` and `group` within the specified `namespaceId` and `instanceId`, so `content` must match the format declared for that `type`.
      */
     content: pulumi.Input<string>;
     /**
@@ -309,7 +310,7 @@ export interface NacosConfigArgs {
      */
     instanceId: pulumi.Input<string>;
     /**
-     * The id of Namespace. If you want to create a config under the `public` namespace, this parameter can be set to an empty string  *`""`* or just not set this parameter.
+     * The id of Namespace. If you want to create a config under the `public` namespace, this parameter can be set to an empty string `""` or just not set this parameter.
      */
     namespaceId?: pulumi.Input<string | undefined>;
     /**

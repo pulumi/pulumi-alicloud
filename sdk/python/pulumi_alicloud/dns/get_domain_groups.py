@@ -50,6 +50,9 @@ class GetDomainGroupsResult:
     @_builtins.property
     @pulumi.getter
     def groups(self) -> Sequence['outputs.GetDomainGroupsGroupResult']:
+        """
+        A list of groups.
+        """
         return pulumi.get(self, "groups")
 
     @_builtins.property
@@ -73,6 +76,9 @@ class GetDomainGroupsResult:
     @_builtins.property
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
+        """
+        (List) A list of group names.
+        """
         return pulumi.get(self, "names")
 
     @_builtins.property
@@ -100,7 +106,12 @@ def get_domain_groups(ids: Optional[Sequence[_builtins.str]] = None,
                       output_file: Optional[_builtins.str] = None,
                       opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetDomainGroupsResult:
     """
-    > **NOTE:** This datasource has been deprecated from v1.3.2. Please use the datasource `dns_get_groups` instead.
+    > **DEPRECATED:** This data source has been deprecated from v1.3.2. Please use the data source `dns_get_groups` instead.
+
+
+    :param Sequence[_builtins.str] ids: A list of group IDs.
+    :param _builtins.str name_regex: A regex string to filter results by group name.
+    :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     """
     __args__ = dict()
     __args__['ids'] = ids
@@ -121,7 +132,12 @@ def get_domain_groups_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_b
                              output_file: pulumi.Input[Optional[_builtins.str]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDomainGroupsResult]:
     """
-    > **NOTE:** This datasource has been deprecated from v1.3.2. Please use the datasource `dns_get_groups` instead.
+    > **DEPRECATED:** This data source has been deprecated from v1.3.2. Please use the data source `dns_get_groups` instead.
+
+
+    :param Sequence[_builtins.str] ids: A list of group IDs.
+    :param _builtins.str name_regex: A regex string to filter results by group name.
+    :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     """
     __args__ = dict()
     __args__['ids'] = ids

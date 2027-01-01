@@ -68,7 +68,7 @@ export class Domain extends pulumi.CustomResource {
      */
     declare public readonly accessType: pulumi.Output<string | undefined>;
     /**
-     * The CNAME assigned by WAF to the domain name.
+     * (String) The CNAME assigned by WAF to the domain name.
      */
     declare public /*out*/ readonly cname: pulumi.Output<string>;
     /**
@@ -76,7 +76,7 @@ export class Domain extends pulumi.CustomResource {
      */
     declare public readonly domain: pulumi.Output<string>;
     /**
-     * The domain ID.
+     * (String) The domain ID.
      */
     declare public /*out*/ readonly domainId: pulumi.Output<string>;
     /**
@@ -96,7 +96,7 @@ export class Domain extends pulumi.CustomResource {
      */
     declare public readonly resourceManagerResourceGroupId: pulumi.Output<string>;
     /**
-     * The status of the domain name.
+     * (Int) The status of the domain name.
      */
     declare public /*out*/ readonly status: pulumi.Output<number>;
     /**
@@ -169,7 +169,7 @@ export interface DomainState {
      */
     accessType?: pulumi.Input<string | undefined>;
     /**
-     * The CNAME assigned by WAF to the domain name.
+     * (String) The CNAME assigned by WAF to the domain name.
      */
     cname?: pulumi.Input<string | undefined>;
     /**
@@ -177,7 +177,7 @@ export interface DomainState {
      */
     domain?: pulumi.Input<string | undefined>;
     /**
-     * The domain ID.
+     * (String) The domain ID.
      */
     domainId?: pulumi.Input<string | undefined>;
     /**
@@ -197,7 +197,7 @@ export interface DomainState {
      */
     resourceManagerResourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the domain name.
+     * (Int) The status of the domain name.
      */
     status?: pulumi.Input<number | undefined>;
     /**

@@ -14,13 +14,21 @@ namespace Pulumi.AliCloud.Apig.Outputs
     public sealed class SourceK8sSourceInfo
     {
         /// <summary>
+        /// The gateway security group authorization rules. This parameter is only used during creation and is not returned by the API; it must be manually configured after import. Adding non-empty rules to an imported Source produces a `ForceNew` replacement plan. Review the plan and schedule a replacement window before applying it. Empty rules, empty strings and empty port ranges are rejected. See `AuthorizeSecurityGroupRules` below.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.SourceK8sSourceInfoAuthorizeSecurityGroupRule> AuthorizeSecurityGroupRules;
+        /// <summary>
         /// The ID of the ACK cluster.
         /// </summary>
         public readonly string? ClusterId;
 
         [OutputConstructor]
-        private SourceK8sSourceInfo(string? clusterId)
+        private SourceK8sSourceInfo(
+            ImmutableArray<Outputs.SourceK8sSourceInfoAuthorizeSecurityGroupRule> authorizeSecurityGroupRules,
+
+            string? clusterId)
         {
+            AuthorizeSecurityGroupRules = authorizeSecurityGroupRules;
             ClusterId = clusterId;
         }
     }

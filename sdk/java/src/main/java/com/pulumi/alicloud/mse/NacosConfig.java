@@ -115,7 +115,8 @@ import javax.annotation.Nullable;
  * 
  * Microservice Engine (MSE) Nacos Config can be imported using the id, e.g.
  * 
- * **Note**: If instance_id, namespace_id, data_id, and group contain &#34;:&#34;, please replace it with &#34;&#92;&#92;&#92;&#92;:&#34;, available since v1.243.0
+ * &gt; **NOTE:** If instance_id, namespace_id, data_id, and group contain &#34;:&#34;, please replace it with &#34;&#92;&#92;&#92;&#92;:&#34;, available since v1.243.0
+ * 
  * ```sh
  * $ pulumi import alicloud:mse/nacosConfig:NacosConfig example &lt;instance_id&gt;:&lt;namespace_id&gt;:&lt;data_id&gt;:&lt;group&gt;
  * ```
@@ -166,14 +167,14 @@ public class NacosConfig extends com.pulumi.resources.CustomResource {
         return this.betaIps;
     }
     /**
-     * The content of the configuration.
+     * The content of the configuration. Its format is specified by `type`, for example `TEXT`, `JSON`, or `XML`. A configuration is uniquely identified by `dataId` and `group` within the specified `namespaceId` and `instanceId`, so `content` must match the format declared for that `type`.
      * 
      */
     @Export(name="content", refs={String.class}, tree="[0]")
     private Output<String> content;
 
     /**
-     * @return The content of the configuration.
+     * @return The content of the configuration. Its format is specified by `type`, for example `TEXT`, `JSON`, or `XML`. A configuration is uniquely identified by `dataId` and `group` within the specified `namespaceId` and `instanceId`, so `content` must match the format declared for that `type`.
      * 
      */
     public Output<String> content() {
@@ -208,14 +209,14 @@ public class NacosConfig extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.desc);
     }
     /**
-     * The encryption key.
+     * (String) The encryption key.
      * 
      */
     @Export(name="encryptedDataKey", refs={String.class}, tree="[0]")
     private Output<String> encryptedDataKey;
 
     /**
-     * @return The encryption key.
+     * @return (String) The encryption key.
      * 
      */
     public Output<String> encryptedDataKey() {
@@ -250,14 +251,14 @@ public class NacosConfig extends com.pulumi.resources.CustomResource {
         return this.instanceId;
     }
     /**
-     * The id of Namespace. If you want to create a config under the `public` namespace, this parameter can be set to an empty string  *`&#34;&#34;`* or just not set this parameter.
+     * The id of Namespace. If you want to create a config under the `public` namespace, this parameter can be set to an empty string `&#34;&#34;` or just not set this parameter.
      * 
      */
     @Export(name="namespaceId", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> namespaceId;
 
     /**
-     * @return The id of Namespace. If you want to create a config under the `public` namespace, this parameter can be set to an empty string  *`&#34;&#34;`* or just not set this parameter.
+     * @return The id of Namespace. If you want to create a config under the `public` namespace, this parameter can be set to an empty string `&#34;&#34;` or just not set this parameter.
      * 
      */
     public Output<Optional<String>> namespaceId() {

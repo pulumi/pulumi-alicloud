@@ -13,19 +13,19 @@ namespace Pulumi.AliCloud.Hbase.Inputs
     public sealed class InstanceZkConnAddrArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The Phoenix address.
+        /// (Computed, String) The Phoenix address.
         /// </summary>
         [Input("connAddr")]
         public Input<string>? ConnAddr { get; set; }
 
         /// <summary>
-        /// The number of the port over which Phoenix connects to the instance.
+        /// (Computed, String) The number of the port over which Phoenix connects to the instance.
         /// </summary>
         [Input("connAddrPort")]
         public Input<string>? ConnAddrPort { get; set; }
 
         /// <summary>
-        /// The type of the network. Valid values:
+        /// (Computed, String) The type of the network. Valid values:
         /// </summary>
         [Input("netType")]
         public Input<string>? NetType { get; set; }

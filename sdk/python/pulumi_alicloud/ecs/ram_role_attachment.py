@@ -171,20 +171,20 @@ class RamRoleAttachment(pulumi.CustomResource):
             max=99999)
         default_role = alicloud.ram.Role("default",
             name=f"{name}-{default_integer['result']}",
-            document=\"\"\"\\t\\t{
-        \\t\\t\\t\\"Statement\\": [
-        \\t\\t\\t\\t{
-        \\t\\t\\t\\t\\t\\"Action\\": \\"sts:AssumeRole\\",
-        \\t\\t\\t\\t\\t\\"Effect\\": \\"Allow\\",
-        \\t\\t\\t\\t\\t\\"Principal\\": {
-        \\t\\t\\t\\t\\t\\t\\"Service\\": [
-        \\t\\t\\t\\t\\t\\t\\t\\"ecs.aliyuncs.com\\"
-        \\t\\t\\t\\t\\t\\t]
-        \\t\\t\\t\\t\\t}
-        \\t\\t\\t\\t}
-        \\t\\t  \\t],
-        \\t\\t\\t\\"Version\\": \\"1\\"
-        \\t\\t}
+            document=\"\"\"  {
+           \\"Statement\\": [
+            {
+             \\"Action\\": \\"sts:AssumeRole\\",
+             \\"Effect\\": \\"Allow\\",
+             \\"Principal\\": {
+              \\"Service\\": [
+               \\"ecs.aliyuncs.com\\"
+              ]
+             }
+            }
+             ],
+           \\"Version\\": \\"1\\"
+          }
         \"\"\",
             force=True)
         default_network = alicloud.vpc.Network("default",
@@ -268,20 +268,20 @@ class RamRoleAttachment(pulumi.CustomResource):
             max=99999)
         default_role = alicloud.ram.Role("default",
             name=f"{name}-{default_integer['result']}",
-            document=\"\"\"\\t\\t{
-        \\t\\t\\t\\"Statement\\": [
-        \\t\\t\\t\\t{
-        \\t\\t\\t\\t\\t\\"Action\\": \\"sts:AssumeRole\\",
-        \\t\\t\\t\\t\\t\\"Effect\\": \\"Allow\\",
-        \\t\\t\\t\\t\\t\\"Principal\\": {
-        \\t\\t\\t\\t\\t\\t\\"Service\\": [
-        \\t\\t\\t\\t\\t\\t\\t\\"ecs.aliyuncs.com\\"
-        \\t\\t\\t\\t\\t\\t]
-        \\t\\t\\t\\t\\t}
-        \\t\\t\\t\\t}
-        \\t\\t  \\t],
-        \\t\\t\\t\\"Version\\": \\"1\\"
-        \\t\\t}
+            document=\"\"\"  {
+           \\"Statement\\": [
+            {
+             \\"Action\\": \\"sts:AssumeRole\\",
+             \\"Effect\\": \\"Allow\\",
+             \\"Principal\\": {
+              \\"Service\\": [
+               \\"ecs.aliyuncs.com\\"
+              ]
+             }
+            }
+             ],
+           \\"Version\\": \\"1\\"
+          }
         \"\"\",
             force=True)
         default_network = alicloud.vpc.Network("default",

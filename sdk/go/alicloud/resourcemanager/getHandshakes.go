@@ -13,7 +13,7 @@ import (
 
 // This data source provides the Resource Manager Handshakes of the current Alibaba Cloud user.
 //
-// > **NOTE:**  Available in 1.86.0+.
+// > **NOTE:** Available since v1.86.0+.
 //
 // ## Example Usage
 //
@@ -64,14 +64,14 @@ type GetHandshakesArgs struct {
 // A collection of values returned by getHandshakes.
 type GetHandshakesResult struct {
 	EnableDetails *bool `pulumi:"enableDetails"`
-	// A list of Resource Manager Handshakes. Each element contains the following attributes:
+	// A list of Resource Manager Handshakes.
 	Handshakes []GetHandshakesHandshake `pulumi:"handshakes"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Resource Manager Handshake IDs.
+	// (List) A list of Resource Manager Handshake IDs.
 	Ids        []string `pulumi:"ids"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The status of the invitation.
+	// (String) The status of the invitation.
 	Status *string `pulumi:"status"`
 }
 
@@ -115,7 +115,7 @@ func (o GetHandshakesResultOutput) EnableDetails() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetHandshakesResult) *bool { return v.EnableDetails }).(pulumi.BoolPtrOutput)
 }
 
-// A list of Resource Manager Handshakes. Each element contains the following attributes:
+// A list of Resource Manager Handshakes.
 func (o GetHandshakesResultOutput) Handshakes() GetHandshakesHandshakeArrayOutput {
 	return o.ApplyT(func(v GetHandshakesResult) []GetHandshakesHandshake { return v.Handshakes }).(GetHandshakesHandshakeArrayOutput)
 }
@@ -125,7 +125,7 @@ func (o GetHandshakesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHandshakesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Resource Manager Handshake IDs.
+// (List) A list of Resource Manager Handshake IDs.
 func (o GetHandshakesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetHandshakesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -134,7 +134,7 @@ func (o GetHandshakesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetHandshakesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The status of the invitation.
+// (String) The status of the invitation.
 func (o GetHandshakesResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetHandshakesResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

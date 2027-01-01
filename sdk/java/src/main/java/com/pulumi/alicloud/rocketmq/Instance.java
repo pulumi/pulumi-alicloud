@@ -23,7 +23,7 @@ import javax.annotation.Nullable;
  * 
  * &gt; **NOTE:** The number of instances in the same region cannot exceed 8. At present, the resource does not support region &#34;mq-internet-access&#34; and &#34;ap-southeast-5&#34;.
  * 
- * &gt; **NOTE:** Available in 1.51.0+
+ * &gt; **NOTE:** Available since v1.51.0+.
  * 
  * ## Example Usage
  * 
@@ -98,28 +98,28 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.instanceName;
     }
     /**
-     * The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
+     * (Int) The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
      * 
      */
     @Export(name="instanceStatus", refs={Integer.class}, tree="[0]")
     private Output<Integer> instanceStatus;
 
     /**
-     * @return The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
+     * @return (Int) The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
      * 
      */
     public Output<Integer> instanceStatus() {
         return this.instanceStatus;
     }
     /**
-     * The edition of instance. 1 represents the postPaid edition, and 2 represents the platinum edition.
+     * (Int) The edition of instance. 1 represents the postPaid edition, and 2 represents the platinum edition.
      * 
      */
     @Export(name="instanceType", refs={Integer.class}, tree="[0]")
     private Output<Integer> instanceType;
 
     /**
-     * @return The edition of instance. 1 represents the postPaid edition, and 2 represents the platinum edition.
+     * @return (Int) The edition of instance. 1 represents the postPaid edition, and 2 represents the platinum edition.
      * 
      */
     public Output<Integer> instanceType() {
@@ -143,14 +143,14 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.name;
     }
     /**
-     * Platinum edition instance expiration time.
+     * (String) Platinum edition instance expiration time.
      * 
      */
     @Export(name="releaseTime", refs={String.class}, tree="[0]")
     private Output<String> releaseTime;
 
     /**
-     * @return Platinum edition instance expiration time.
+     * @return (String) Platinum edition instance expiration time.
      * 
      */
     public Output<String> releaseTime() {
@@ -171,14 +171,14 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.remark);
     }
     /**
-     * The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
+     * (Int) The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
      * 
      */
     @Export(name="status", refs={Integer.class}, tree="[0]")
     private Output<Integer> status;
 
     /**
-     * @return The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
+     * @return (Int) The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
      * 
      */
     public Output<Integer> status() {

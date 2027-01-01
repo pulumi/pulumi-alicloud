@@ -15,7 +15,7 @@ namespace Pulumi.AliCloud.Oss
         /// <summary>
         /// This data source provides the ots tables of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.40.0+.
+        /// &gt; **NOTE:** Available since v1.40.0.
         /// 
         /// ## Example Usage
         /// 
@@ -47,7 +47,7 @@ namespace Pulumi.AliCloud.Oss
         /// <summary>
         /// This data source provides the ots tables of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.40.0+.
+        /// &gt; **NOTE:** Available since v1.40.0.
         /// 
         /// ## Example Usage
         /// 
@@ -79,7 +79,7 @@ namespace Pulumi.AliCloud.Oss
         /// <summary>
         /// This data source provides the ots tables of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.40.0+.
+        /// &gt; **NOTE:** Available since v1.40.0.
         /// 
         /// ## Example Usage
         /// 
@@ -195,21 +195,21 @@ namespace Pulumi.AliCloud.Oss
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of table IDs.
+        /// (List) A list of table IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// The OTS instance name.
+        /// (String) The OTS instance name.
         /// </summary>
         public readonly string InstanceName;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of table names.
+        /// (List) A list of table names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of tables. Each element contains the following attributes:
+        /// A list of tables.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetTablesTableResult> Tables;
 

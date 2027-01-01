@@ -56,21 +56,21 @@ import javax.annotation.Nullable;
  *         var role = new Role("role", RoleArgs.builder()
  *             .roleName("roleName")
  *             .assumeRolePolicyDocument("""
+ * }{{@code
+ *   }&#92;{@code "Statement}&#92;{@code ": [
  *     }{{@code
- *       }&#92;{@code "Statement}&#92;{@code ": [
- *         }{{@code
- *           }&#92;{@code "Action}&#92;{@code ": }&#92;{@code "sts:AssumeRole}&#92;{@code ",
- *           }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code ",
- *           }&#92;{@code "Principal}&#92;{@code ": }{{@code
- *             }&#92;{@code "Service}&#92;{@code ": [
- *               }&#92;{@code "apigateway.aliyuncs.com}&#92;{@code ", 
- *               }&#92;{@code "ecs.aliyuncs.com}&#92;{@code "
- *             ]
- *           }}{@code
- *         }}{@code
- *       ],
- *       }&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
+ *       }&#92;{@code "Action}&#92;{@code ": }&#92;{@code "sts:AssumeRole}&#92;{@code ",
+ *       }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code ",
+ *       }&#92;{@code "Principal}&#92;{@code ": }{{@code
+ *         }&#92;{@code "Service}&#92;{@code ": [
+ *           }&#92;{@code "apigateway.aliyuncs.com}&#92;{@code ",
+ *           }&#92;{@code "ecs.aliyuncs.com}&#92;{@code "
+ *         ]
+ *       }}{@code
  *     }}{@code
+ *   ],
+ *   }&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
+ * }}{@code
  *             """)
  *             .description("this is a role test.")
  *             .build());
@@ -83,22 +83,22 @@ import javax.annotation.Nullable;
  *         var policy = new Policy("policy", PolicyArgs.builder()
  *             .policyName(String.format("tf-example-%s", default_.get("result")))
  *             .policyDocument("""
- *   }{{@code
- *     }&#92;{@code "Statement}&#92;{@code ": [
- *       }{{@code
- *         }&#92;{@code "Action}&#92;{@code ": [
- *           }&#92;{@code "oss:ListObjects}&#92;{@code ",
- *           }&#92;{@code "oss:GetObject}&#92;{@code "
- *         ],
- *         }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code ",
- *         }&#92;{@code "Resource}&#92;{@code ": [
- *           }&#92;{@code "acs:oss:*:*:mybucket}&#92;{@code ",
- *           }&#92;{@code "acs:oss:*:*:mybucket/*}&#92;{@code "
- *         ]
- *       }}{@code
- *     ],
- *       }&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
- *   }}{@code
+ * }{{@code
+ *   }&#92;{@code "Statement}&#92;{@code ": [
+ *     }{{@code
+ *       }&#92;{@code "Action}&#92;{@code ": [
+ *         }&#92;{@code "oss:ListObjects}&#92;{@code ",
+ *         }&#92;{@code "oss:GetObject}&#92;{@code "
+ *       ],
+ *       }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code ",
+ *       }&#92;{@code "Resource}&#92;{@code ": [
+ *         }&#92;{@code "acs:oss:*:*:mybucket}&#92;{@code ",
+ *         }&#92;{@code "acs:oss:*:*:mybucket/*}&#92;{@code "
+ *       ]
+ *     }}{@code
+ *   ],
+ *     }&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
+ * }}{@code
  *             """)
  *             .description("this is a policy test")
  *             .build());
@@ -142,7 +142,7 @@ public class RolePolicyAttachment extends com.pulumi.resources.CustomResource {
         return this.policyName;
     }
     /**
-     * Policy type.
+     * Policy type. Valid values: `System`, `Custom`.
      * - Custom: Custom policy.
      * - System: System policy.
      * 
@@ -151,7 +151,7 @@ public class RolePolicyAttachment extends com.pulumi.resources.CustomResource {
     private Output<String> policyType;
 
     /**
-     * @return Policy type.
+     * @return Policy type. Valid values: `System`, `Custom`.
      * - Custom: Custom policy.
      * - System: System policy.
      * 

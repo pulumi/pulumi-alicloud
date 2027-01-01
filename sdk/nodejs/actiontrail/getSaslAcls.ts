@@ -47,7 +47,7 @@ export interface GetSaslAclsArgs {
      */
     aclResourceName: string;
     /**
-     * Get results for the specified resource type.
+     * Get results for the specified resource type. Valid values: `Group`, `Topic`.
      */
     aclResourceType: string;
     /**
@@ -69,15 +69,15 @@ export interface GetSaslAclsArgs {
  */
 export interface GetSaslAclsResult {
     /**
-     * The resource name of the sasl acl.
+     * (String) The resource name of the sasl acl.
      */
     readonly aclResourceName: string;
     /**
-     * The resource type of the sasl acl.
+     * (String) The resource type of the sasl acl.
      */
     readonly aclResourceType: string;
     /**
-     * A list of sasl acls. Each element contains the following attributes:
+     * A list of sasl acls.
      */
     readonly acls: outputs.actiontrail.GetSaslAclsAcl[];
     /**
@@ -87,7 +87,7 @@ export interface GetSaslAclsResult {
     readonly instanceId: string;
     readonly outputFile?: string;
     /**
-     * The username of the sasl acl.
+     * (String) The username of the sasl acl.
      */
     readonly username: string;
 }
@@ -132,7 +132,7 @@ export interface GetSaslAclsOutputArgs {
      */
     aclResourceName: pulumi.Input<string>;
     /**
-     * Get results for the specified resource type.
+     * Get results for the specified resource type. Valid values: `Group`, `Topic`.
      */
     aclResourceType: pulumi.Input<string>;
     /**

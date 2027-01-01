@@ -20,6 +20,8 @@ import (
 //
 // > **NOTE:** Available since v1.112.0.
 //
+// > **NOTE:** Destroying a `Subscription` instance fails with an error since v2.1.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
+//
 // ## Example Usage
 //
 // # Basic Usage
@@ -75,9 +77,12 @@ type BandwidthPackage struct {
 	// The name of the bandwidth packet.
 	BandwidthPackageName pulumi.StringPtrOutput `pulumi:"bandwidthPackageName"`
 	// The bandwidth type of the bandwidth. Valid values: `Advanced`, `Basic`, `Enhanced`. If `type` is set to `Basic`, this parameter is required.
+	//
 	// > **NOTE:** At present, only basic can be configured to enhanced, but not enhanced and advanced to other types of accelerated bandwidth.
 	BandwidthType pulumi.StringPtrOutput `pulumi:"bandwidthType"`
-	// The billing type. Valid values: `PayBy95`, `PayByTraffic`. **NOTE:** `billingType` is valid only when `paymentType` is set to `PayAsYouGo`.
+	// The billing type. Valid values: `PayBy95`, `PayByTraffic`.
+	//
+	// > **NOTE:** `billingType` is valid only when `paymentType` is set to `PayAsYouGo`.
 	BillingType pulumi.StringPtrOutput `pulumi:"billingType"`
 	// Interworking area A of cross domain acceleration package. Only international stations support returning this parameter. Default value: `China-mainland`.
 	CbnGeographicRegionIda pulumi.StringOutput `pulumi:"cbnGeographicRegionIda"`
@@ -85,22 +90,30 @@ type BandwidthPackage struct {
 	CbnGeographicRegionIdb pulumi.StringOutput `pulumi:"cbnGeographicRegionIdb"`
 	// The description of bandwidth package.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// The subscription duration. **NOTE:** The ForceNew attribute has be removed from version 1.148.0. If `paymentType` is set to `Subscription`, this parameter is required.
+	// The subscription duration.
+	//
+	// > **NOTE:** The ForceNew attribute has be removed from version 1.148.0. If `paymentType` is set to `Subscription`, this parameter is required.
 	Duration pulumi.StringPtrOutput `pulumi:"duration"`
 	// The payment type of the bandwidth. Default value: `Subscription`. Valid values: `PayAsYouGo`, `Subscription`.
 	PaymentType pulumi.StringPtrOutput `pulumi:"paymentType"`
-	// The code of the coupon. **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
+	// The code of the coupon.
+	//
+	// > **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
 	PromotionOptionNo pulumi.StringPtrOutput `pulumi:"promotionOptionNo"`
-	// The minimum percentage for the pay-by-95th-percentile metering method. Valid values: `30` to `100`. **NOTE:** `ratio` is valid only when `billingType` is set to `PayBy95`.
+	// The minimum percentage for the pay-by-95th-percentile metering method. Valid values: `30` to `100`.
+	//
+	// > **NOTE:** `ratio` is valid only when `billingType` is set to `PayBy95`.
 	Ratio pulumi.IntPtrOutput `pulumi:"ratio"`
 	// Whether to renew a bandwidth packet. automatically or not. Valid values:
 	// - `AutoRenewal`: Enable auto renewal.
 	// - `Normal`: Disable auto renewal.
 	// - `NotRenewal`: No renewal any longer. After you specify this value, Alibaba Cloud stop sending notification of instance expiry, and only gives a brief reminder on the third day before the instance expiry.
 	RenewalStatus pulumi.StringOutput `pulumi:"renewalStatus"`
-	// The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+	// The ID of the resource group.
+	//
+	// > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
-	// The status of the Bandwidth Package.
+	// (String) The status of the Bandwidth Package.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -155,9 +168,12 @@ type bandwidthPackageState struct {
 	// The name of the bandwidth packet.
 	BandwidthPackageName *string `pulumi:"bandwidthPackageName"`
 	// The bandwidth type of the bandwidth. Valid values: `Advanced`, `Basic`, `Enhanced`. If `type` is set to `Basic`, this parameter is required.
+	//
 	// > **NOTE:** At present, only basic can be configured to enhanced, but not enhanced and advanced to other types of accelerated bandwidth.
 	BandwidthType *string `pulumi:"bandwidthType"`
-	// The billing type. Valid values: `PayBy95`, `PayByTraffic`. **NOTE:** `billingType` is valid only when `paymentType` is set to `PayAsYouGo`.
+	// The billing type. Valid values: `PayBy95`, `PayByTraffic`.
+	//
+	// > **NOTE:** `billingType` is valid only when `paymentType` is set to `PayAsYouGo`.
 	BillingType *string `pulumi:"billingType"`
 	// Interworking area A of cross domain acceleration package. Only international stations support returning this parameter. Default value: `China-mainland`.
 	CbnGeographicRegionIda *string `pulumi:"cbnGeographicRegionIda"`
@@ -165,22 +181,30 @@ type bandwidthPackageState struct {
 	CbnGeographicRegionIdb *string `pulumi:"cbnGeographicRegionIdb"`
 	// The description of bandwidth package.
 	Description *string `pulumi:"description"`
-	// The subscription duration. **NOTE:** The ForceNew attribute has be removed from version 1.148.0. If `paymentType` is set to `Subscription`, this parameter is required.
+	// The subscription duration.
+	//
+	// > **NOTE:** The ForceNew attribute has be removed from version 1.148.0. If `paymentType` is set to `Subscription`, this parameter is required.
 	Duration *string `pulumi:"duration"`
 	// The payment type of the bandwidth. Default value: `Subscription`. Valid values: `PayAsYouGo`, `Subscription`.
 	PaymentType *string `pulumi:"paymentType"`
-	// The code of the coupon. **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
+	// The code of the coupon.
+	//
+	// > **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
 	PromotionOptionNo *string `pulumi:"promotionOptionNo"`
-	// The minimum percentage for the pay-by-95th-percentile metering method. Valid values: `30` to `100`. **NOTE:** `ratio` is valid only when `billingType` is set to `PayBy95`.
+	// The minimum percentage for the pay-by-95th-percentile metering method. Valid values: `30` to `100`.
+	//
+	// > **NOTE:** `ratio` is valid only when `billingType` is set to `PayBy95`.
 	Ratio *int `pulumi:"ratio"`
 	// Whether to renew a bandwidth packet. automatically or not. Valid values:
 	// - `AutoRenewal`: Enable auto renewal.
 	// - `Normal`: Disable auto renewal.
 	// - `NotRenewal`: No renewal any longer. After you specify this value, Alibaba Cloud stop sending notification of instance expiry, and only gives a brief reminder on the third day before the instance expiry.
 	RenewalStatus *string `pulumi:"renewalStatus"`
-	// The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+	// The ID of the resource group.
+	//
+	// > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The status of the Bandwidth Package.
+	// (String) The status of the Bandwidth Package.
 	Status *string `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
@@ -200,9 +224,12 @@ type BandwidthPackageState struct {
 	// The name of the bandwidth packet.
 	BandwidthPackageName pulumi.StringPtrInput
 	// The bandwidth type of the bandwidth. Valid values: `Advanced`, `Basic`, `Enhanced`. If `type` is set to `Basic`, this parameter is required.
+	//
 	// > **NOTE:** At present, only basic can be configured to enhanced, but not enhanced and advanced to other types of accelerated bandwidth.
 	BandwidthType pulumi.StringPtrInput
-	// The billing type. Valid values: `PayBy95`, `PayByTraffic`. **NOTE:** `billingType` is valid only when `paymentType` is set to `PayAsYouGo`.
+	// The billing type. Valid values: `PayBy95`, `PayByTraffic`.
+	//
+	// > **NOTE:** `billingType` is valid only when `paymentType` is set to `PayAsYouGo`.
 	BillingType pulumi.StringPtrInput
 	// Interworking area A of cross domain acceleration package. Only international stations support returning this parameter. Default value: `China-mainland`.
 	CbnGeographicRegionIda pulumi.StringPtrInput
@@ -210,22 +237,30 @@ type BandwidthPackageState struct {
 	CbnGeographicRegionIdb pulumi.StringPtrInput
 	// The description of bandwidth package.
 	Description pulumi.StringPtrInput
-	// The subscription duration. **NOTE:** The ForceNew attribute has be removed from version 1.148.0. If `paymentType` is set to `Subscription`, this parameter is required.
+	// The subscription duration.
+	//
+	// > **NOTE:** The ForceNew attribute has be removed from version 1.148.0. If `paymentType` is set to `Subscription`, this parameter is required.
 	Duration pulumi.StringPtrInput
 	// The payment type of the bandwidth. Default value: `Subscription`. Valid values: `PayAsYouGo`, `Subscription`.
 	PaymentType pulumi.StringPtrInput
-	// The code of the coupon. **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
+	// The code of the coupon.
+	//
+	// > **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
 	PromotionOptionNo pulumi.StringPtrInput
-	// The minimum percentage for the pay-by-95th-percentile metering method. Valid values: `30` to `100`. **NOTE:** `ratio` is valid only when `billingType` is set to `PayBy95`.
+	// The minimum percentage for the pay-by-95th-percentile metering method. Valid values: `30` to `100`.
+	//
+	// > **NOTE:** `ratio` is valid only when `billingType` is set to `PayBy95`.
 	Ratio pulumi.IntPtrInput
 	// Whether to renew a bandwidth packet. automatically or not. Valid values:
 	// - `AutoRenewal`: Enable auto renewal.
 	// - `Normal`: Disable auto renewal.
 	// - `NotRenewal`: No renewal any longer. After you specify this value, Alibaba Cloud stop sending notification of instance expiry, and only gives a brief reminder on the third day before the instance expiry.
 	RenewalStatus pulumi.StringPtrInput
-	// The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+	// The ID of the resource group.
+	//
+	// > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
 	ResourceGroupId pulumi.StringPtrInput
-	// The status of the Bandwidth Package.
+	// (String) The status of the Bandwidth Package.
 	Status pulumi.StringPtrInput
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput
@@ -255,9 +290,12 @@ type bandwidthPackageArgs struct {
 	// The name of the bandwidth packet.
 	BandwidthPackageName *string `pulumi:"bandwidthPackageName"`
 	// The bandwidth type of the bandwidth. Valid values: `Advanced`, `Basic`, `Enhanced`. If `type` is set to `Basic`, this parameter is required.
+	//
 	// > **NOTE:** At present, only basic can be configured to enhanced, but not enhanced and advanced to other types of accelerated bandwidth.
 	BandwidthType *string `pulumi:"bandwidthType"`
-	// The billing type. Valid values: `PayBy95`, `PayByTraffic`. **NOTE:** `billingType` is valid only when `paymentType` is set to `PayAsYouGo`.
+	// The billing type. Valid values: `PayBy95`, `PayByTraffic`.
+	//
+	// > **NOTE:** `billingType` is valid only when `paymentType` is set to `PayAsYouGo`.
 	BillingType *string `pulumi:"billingType"`
 	// Interworking area A of cross domain acceleration package. Only international stations support returning this parameter. Default value: `China-mainland`.
 	CbnGeographicRegionIda *string `pulumi:"cbnGeographicRegionIda"`
@@ -265,20 +303,28 @@ type bandwidthPackageArgs struct {
 	CbnGeographicRegionIdb *string `pulumi:"cbnGeographicRegionIdb"`
 	// The description of bandwidth package.
 	Description *string `pulumi:"description"`
-	// The subscription duration. **NOTE:** The ForceNew attribute has be removed from version 1.148.0. If `paymentType` is set to `Subscription`, this parameter is required.
+	// The subscription duration.
+	//
+	// > **NOTE:** The ForceNew attribute has be removed from version 1.148.0. If `paymentType` is set to `Subscription`, this parameter is required.
 	Duration *string `pulumi:"duration"`
 	// The payment type of the bandwidth. Default value: `Subscription`. Valid values: `PayAsYouGo`, `Subscription`.
 	PaymentType *string `pulumi:"paymentType"`
-	// The code of the coupon. **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
+	// The code of the coupon.
+	//
+	// > **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
 	PromotionOptionNo *string `pulumi:"promotionOptionNo"`
-	// The minimum percentage for the pay-by-95th-percentile metering method. Valid values: `30` to `100`. **NOTE:** `ratio` is valid only when `billingType` is set to `PayBy95`.
+	// The minimum percentage for the pay-by-95th-percentile metering method. Valid values: `30` to `100`.
+	//
+	// > **NOTE:** `ratio` is valid only when `billingType` is set to `PayBy95`.
 	Ratio *int `pulumi:"ratio"`
 	// Whether to renew a bandwidth packet. automatically or not. Valid values:
 	// - `AutoRenewal`: Enable auto renewal.
 	// - `Normal`: Disable auto renewal.
 	// - `NotRenewal`: No renewal any longer. After you specify this value, Alibaba Cloud stop sending notification of instance expiry, and only gives a brief reminder on the third day before the instance expiry.
 	RenewalStatus *string `pulumi:"renewalStatus"`
-	// The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+	// The ID of the resource group.
+	//
+	// > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
@@ -299,9 +345,12 @@ type BandwidthPackageArgs struct {
 	// The name of the bandwidth packet.
 	BandwidthPackageName pulumi.StringPtrInput
 	// The bandwidth type of the bandwidth. Valid values: `Advanced`, `Basic`, `Enhanced`. If `type` is set to `Basic`, this parameter is required.
+	//
 	// > **NOTE:** At present, only basic can be configured to enhanced, but not enhanced and advanced to other types of accelerated bandwidth.
 	BandwidthType pulumi.StringPtrInput
-	// The billing type. Valid values: `PayBy95`, `PayByTraffic`. **NOTE:** `billingType` is valid only when `paymentType` is set to `PayAsYouGo`.
+	// The billing type. Valid values: `PayBy95`, `PayByTraffic`.
+	//
+	// > **NOTE:** `billingType` is valid only when `paymentType` is set to `PayAsYouGo`.
 	BillingType pulumi.StringPtrInput
 	// Interworking area A of cross domain acceleration package. Only international stations support returning this parameter. Default value: `China-mainland`.
 	CbnGeographicRegionIda pulumi.StringPtrInput
@@ -309,20 +358,28 @@ type BandwidthPackageArgs struct {
 	CbnGeographicRegionIdb pulumi.StringPtrInput
 	// The description of bandwidth package.
 	Description pulumi.StringPtrInput
-	// The subscription duration. **NOTE:** The ForceNew attribute has be removed from version 1.148.0. If `paymentType` is set to `Subscription`, this parameter is required.
+	// The subscription duration.
+	//
+	// > **NOTE:** The ForceNew attribute has be removed from version 1.148.0. If `paymentType` is set to `Subscription`, this parameter is required.
 	Duration pulumi.StringPtrInput
 	// The payment type of the bandwidth. Default value: `Subscription`. Valid values: `PayAsYouGo`, `Subscription`.
 	PaymentType pulumi.StringPtrInput
-	// The code of the coupon. **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
+	// The code of the coupon.
+	//
+	// > **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
 	PromotionOptionNo pulumi.StringPtrInput
-	// The minimum percentage for the pay-by-95th-percentile metering method. Valid values: `30` to `100`. **NOTE:** `ratio` is valid only when `billingType` is set to `PayBy95`.
+	// The minimum percentage for the pay-by-95th-percentile metering method. Valid values: `30` to `100`.
+	//
+	// > **NOTE:** `ratio` is valid only when `billingType` is set to `PayBy95`.
 	Ratio pulumi.IntPtrInput
 	// Whether to renew a bandwidth packet. automatically or not. Valid values:
 	// - `AutoRenewal`: Enable auto renewal.
 	// - `Normal`: Disable auto renewal.
 	// - `NotRenewal`: No renewal any longer. After you specify this value, Alibaba Cloud stop sending notification of instance expiry, and only gives a brief reminder on the third day before the instance expiry.
 	RenewalStatus pulumi.StringPtrInput
-	// The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+	// The ID of the resource group.
+	//
+	// > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
 	ResourceGroupId pulumi.StringPtrInput
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput
@@ -443,12 +500,15 @@ func (o BandwidthPackageOutput) BandwidthPackageName() pulumi.StringPtrOutput {
 }
 
 // The bandwidth type of the bandwidth. Valid values: `Advanced`, `Basic`, `Enhanced`. If `type` is set to `Basic`, this parameter is required.
+//
 // > **NOTE:** At present, only basic can be configured to enhanced, but not enhanced and advanced to other types of accelerated bandwidth.
 func (o BandwidthPackageOutput) BandwidthType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *BandwidthPackage) pulumi.StringPtrOutput { return v.BandwidthType }).(pulumi.StringPtrOutput)
 }
 
-// The billing type. Valid values: `PayBy95`, `PayByTraffic`. **NOTE:** `billingType` is valid only when `paymentType` is set to `PayAsYouGo`.
+// The billing type. Valid values: `PayBy95`, `PayByTraffic`.
+//
+// > **NOTE:** `billingType` is valid only when `paymentType` is set to `PayAsYouGo`.
 func (o BandwidthPackageOutput) BillingType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *BandwidthPackage) pulumi.StringPtrOutput { return v.BillingType }).(pulumi.StringPtrOutput)
 }
@@ -468,7 +528,9 @@ func (o BandwidthPackageOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *BandwidthPackage) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// The subscription duration. **NOTE:** The ForceNew attribute has be removed from version 1.148.0. If `paymentType` is set to `Subscription`, this parameter is required.
+// The subscription duration.
+//
+// > **NOTE:** The ForceNew attribute has be removed from version 1.148.0. If `paymentType` is set to `Subscription`, this parameter is required.
 func (o BandwidthPackageOutput) Duration() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *BandwidthPackage) pulumi.StringPtrOutput { return v.Duration }).(pulumi.StringPtrOutput)
 }
@@ -478,12 +540,16 @@ func (o BandwidthPackageOutput) PaymentType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *BandwidthPackage) pulumi.StringPtrOutput { return v.PaymentType }).(pulumi.StringPtrOutput)
 }
 
-// The code of the coupon. **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
+// The code of the coupon.
+//
+// > **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
 func (o BandwidthPackageOutput) PromotionOptionNo() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *BandwidthPackage) pulumi.StringPtrOutput { return v.PromotionOptionNo }).(pulumi.StringPtrOutput)
 }
 
-// The minimum percentage for the pay-by-95th-percentile metering method. Valid values: `30` to `100`. **NOTE:** `ratio` is valid only when `billingType` is set to `PayBy95`.
+// The minimum percentage for the pay-by-95th-percentile metering method. Valid values: `30` to `100`.
+//
+// > **NOTE:** `ratio` is valid only when `billingType` is set to `PayBy95`.
 func (o BandwidthPackageOutput) Ratio() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *BandwidthPackage) pulumi.IntPtrOutput { return v.Ratio }).(pulumi.IntPtrOutput)
 }
@@ -496,12 +562,14 @@ func (o BandwidthPackageOutput) RenewalStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v *BandwidthPackage) pulumi.StringOutput { return v.RenewalStatus }).(pulumi.StringOutput)
 }
 
-// The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+// The ID of the resource group.
+//
+// > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
 func (o BandwidthPackageOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *BandwidthPackage) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The status of the Bandwidth Package.
+// (String) The status of the Bandwidth Package.
 func (o BandwidthPackageOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *BandwidthPackage) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

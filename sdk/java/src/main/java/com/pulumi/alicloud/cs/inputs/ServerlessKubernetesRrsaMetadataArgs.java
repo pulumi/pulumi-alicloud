@@ -17,14 +17,14 @@ public final class ServerlessKubernetesRrsaMetadataArgs extends com.pulumi.resou
     public static final ServerlessKubernetesRrsaMetadataArgs Empty = new ServerlessKubernetesRrsaMetadataArgs();
 
     /**
-     * Whether the RRSA feature has been enabled.
+     * (Bool) Whether the RRSA feature has been enabled.
      * 
      */
     @Import(name="enabled")
     private @Nullable Output<Boolean> enabled;
 
     /**
-     * @return Whether the RRSA feature has been enabled.
+     * @return (Bool) Whether the RRSA feature has been enabled.
      * 
      */
     public Optional<Output<Boolean>> enabled() {
@@ -32,14 +32,14 @@ public final class ServerlessKubernetesRrsaMetadataArgs extends com.pulumi.resou
     }
 
     /**
-     * The arn of OIDC provider that was registered in RAM.
+     * (String) The arn of OIDC provider that was registered in RAM.
      * 
      */
     @Import(name="ramOidcProviderArn")
     private @Nullable Output<String> ramOidcProviderArn;
 
     /**
-     * @return The arn of OIDC provider that was registered in RAM.
+     * @return (String) The arn of OIDC provider that was registered in RAM.
      * 
      */
     public Optional<Output<String>> ramOidcProviderArn() {
@@ -47,14 +47,14 @@ public final class ServerlessKubernetesRrsaMetadataArgs extends com.pulumi.resou
     }
 
     /**
-     * The name of OIDC Provider that was registered in RAM.
+     * (String) The name of OIDC Provider that was registered in RAM.
      * 
      */
     @Import(name="ramOidcProviderName")
     private @Nullable Output<String> ramOidcProviderName;
 
     /**
-     * @return The name of OIDC Provider that was registered in RAM.
+     * @return (String) The name of OIDC Provider that was registered in RAM.
      * 
      */
     public Optional<Output<String>> ramOidcProviderName() {
@@ -62,14 +62,14 @@ public final class ServerlessKubernetesRrsaMetadataArgs extends com.pulumi.resou
     }
 
     /**
-     * The issuer URL of RRSA OIDC Token.
+     * (String) The issuer URL of RRSA OIDC Token.
      * 
      */
     @Import(name="rrsaOidcIssuerUrl")
     private @Nullable Output<String> rrsaOidcIssuerUrl;
 
     /**
-     * @return The issuer URL of RRSA OIDC Token.
+     * @return (String) The issuer URL of RRSA OIDC Token.
      * 
      */
     public Optional<Output<String>> rrsaOidcIssuerUrl() {
@@ -104,7 +104,7 @@ public final class ServerlessKubernetesRrsaMetadataArgs extends com.pulumi.resou
         }
 
         /**
-         * @param enabled Whether the RRSA feature has been enabled.
+         * @param enabled (Bool) Whether the RRSA feature has been enabled.
          * 
          * @return builder
          * 
@@ -115,7 +115,7 @@ public final class ServerlessKubernetesRrsaMetadataArgs extends com.pulumi.resou
         }
 
         /**
-         * @param enabled Whether the RRSA feature has been enabled.
+         * @param enabled (Bool) Whether the RRSA feature has been enabled.
          * 
          * @return builder
          * 
@@ -125,7 +125,7 @@ public final class ServerlessKubernetesRrsaMetadataArgs extends com.pulumi.resou
         }
 
         /**
-         * @param ramOidcProviderArn The arn of OIDC provider that was registered in RAM.
+         * @param ramOidcProviderArn (String) The arn of OIDC provider that was registered in RAM.
          * 
          * @return builder
          * 
@@ -136,7 +136,7 @@ public final class ServerlessKubernetesRrsaMetadataArgs extends com.pulumi.resou
         }
 
         /**
-         * @param ramOidcProviderArn The arn of OIDC provider that was registered in RAM.
+         * @param ramOidcProviderArn (String) The arn of OIDC provider that was registered in RAM.
          * 
          * @return builder
          * 
@@ -146,7 +146,7 @@ public final class ServerlessKubernetesRrsaMetadataArgs extends com.pulumi.resou
         }
 
         /**
-         * @param ramOidcProviderName The name of OIDC Provider that was registered in RAM.
+         * @param ramOidcProviderName (String) The name of OIDC Provider that was registered in RAM.
          * 
          * @return builder
          * 
@@ -157,7 +157,7 @@ public final class ServerlessKubernetesRrsaMetadataArgs extends com.pulumi.resou
         }
 
         /**
-         * @param ramOidcProviderName The name of OIDC Provider that was registered in RAM.
+         * @param ramOidcProviderName (String) The name of OIDC Provider that was registered in RAM.
          * 
          * @return builder
          * 
@@ -167,7 +167,7 @@ public final class ServerlessKubernetesRrsaMetadataArgs extends com.pulumi.resou
         }
 
         /**
-         * @param rrsaOidcIssuerUrl The issuer URL of RRSA OIDC Token.
+         * @param rrsaOidcIssuerUrl (String) The issuer URL of RRSA OIDC Token.
          * 
          * @return builder
          * 
@@ -178,7 +178,7 @@ public final class ServerlessKubernetesRrsaMetadataArgs extends com.pulumi.resou
         }
 
         /**
-         * @param rrsaOidcIssuerUrl The issuer URL of RRSA OIDC Token.
+         * @param rrsaOidcIssuerUrl (String) The issuer URL of RRSA OIDC Token.
          * 
          * @return builder
          * 

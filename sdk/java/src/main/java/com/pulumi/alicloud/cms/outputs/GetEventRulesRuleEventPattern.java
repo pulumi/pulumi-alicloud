@@ -13,7 +13,7 @@ import java.util.Objects;
 @CustomType
 public final class GetEventRulesRuleEventPattern {
     /**
-     * @return The list of event types.
+     * @return (List) The list of event types.
      * 
      */
     private List<String> eventTypeLists;
@@ -23,29 +23,29 @@ public final class GetEventRulesRuleEventPattern {
      */
     private List<GetEventRulesRuleEventPatternKeywordFilter> keywordFilters;
     /**
-     * @return The list of event levels.
+     * @return (List) The list of event levels.
      * 
      */
     private List<String> levelLists;
     /**
-     * @return The list of event names.
+     * @return (List) The list of event names.
      * 
      */
     private List<String> nameLists;
     /**
-     * @return The type of the cloud service.
+     * @return (String) The type of the cloud service.
      * 
      */
     private String product;
     /**
-     * @return The SQL condition that is used to filter events.
+     * @return (String) The SQL condition that is used to filter events.
      * 
      */
     private String sqlFilter;
 
     private GetEventRulesRuleEventPattern() {}
     /**
-     * @return The list of event types.
+     * @return (List) The list of event types.
      * 
      */
     public List<String> eventTypeLists() {
@@ -59,28 +59,28 @@ public final class GetEventRulesRuleEventPattern {
         return this.keywordFilters;
     }
     /**
-     * @return The list of event levels.
+     * @return (List) The list of event levels.
      * 
      */
     public List<String> levelLists() {
         return this.levelLists;
     }
     /**
-     * @return The list of event names.
+     * @return (List) The list of event names.
      * 
      */
     public List<String> nameLists() {
         return this.nameLists;
     }
     /**
-     * @return The type of the cloud service.
+     * @return (String) The type of the cloud service.
      * 
      */
     public String product() {
         return this.product;
     }
     /**
-     * @return The SQL condition that is used to filter events.
+     * @return (String) The SQL condition that is used to filter events.
      * 
      */
     public String sqlFilter() {

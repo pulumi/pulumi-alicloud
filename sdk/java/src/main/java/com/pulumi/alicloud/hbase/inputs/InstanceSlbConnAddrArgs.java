@@ -16,14 +16,14 @@ public final class InstanceSlbConnAddrArgs extends com.pulumi.resources.Resource
     public static final InstanceSlbConnAddrArgs Empty = new InstanceSlbConnAddrArgs();
 
     /**
-     * The Phoenix address.
+     * (Computed, String) The Phoenix address.
      * 
      */
     @Import(name="connAddr")
     private @Nullable Output<String> connAddr;
 
     /**
-     * @return The Phoenix address.
+     * @return (Computed, String) The Phoenix address.
      * 
      */
     public Optional<Output<String>> connAddr() {
@@ -31,14 +31,14 @@ public final class InstanceSlbConnAddrArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * The number of the port over which Phoenix connects to the instance.
+     * (Computed, String) The number of the port over which Phoenix connects to the instance.
      * 
      */
     @Import(name="connAddrPort")
     private @Nullable Output<String> connAddrPort;
 
     /**
-     * @return The number of the port over which Phoenix connects to the instance.
+     * @return (Computed, String) The number of the port over which Phoenix connects to the instance.
      * 
      */
     public Optional<Output<String>> connAddrPort() {
@@ -46,14 +46,14 @@ public final class InstanceSlbConnAddrArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * The type of the network. Valid values:
+     * (Computed, String) The type of the network. Valid values:
      * 
      */
     @Import(name="netType")
     private @Nullable Output<String> netType;
 
     /**
-     * @return The type of the network. Valid values:
+     * @return (Computed, String) The type of the network. Valid values:
      * 
      */
     public Optional<Output<String>> netType() {
@@ -87,7 +87,7 @@ public final class InstanceSlbConnAddrArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param connAddr The Phoenix address.
+         * @param connAddr (Computed, String) The Phoenix address.
          * 
          * @return builder
          * 
@@ -98,7 +98,7 @@ public final class InstanceSlbConnAddrArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param connAddr The Phoenix address.
+         * @param connAddr (Computed, String) The Phoenix address.
          * 
          * @return builder
          * 
@@ -108,7 +108,7 @@ public final class InstanceSlbConnAddrArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param connAddrPort The number of the port over which Phoenix connects to the instance.
+         * @param connAddrPort (Computed, String) The number of the port over which Phoenix connects to the instance.
          * 
          * @return builder
          * 
@@ -119,7 +119,7 @@ public final class InstanceSlbConnAddrArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param connAddrPort The number of the port over which Phoenix connects to the instance.
+         * @param connAddrPort (Computed, String) The number of the port over which Phoenix connects to the instance.
          * 
          * @return builder
          * 
@@ -129,7 +129,7 @@ public final class InstanceSlbConnAddrArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param netType The type of the network. Valid values:
+         * @param netType (Computed, String) The type of the network. Valid values:
          * 
          * @return builder
          * 
@@ -140,7 +140,7 @@ public final class InstanceSlbConnAddrArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param netType The type of the network. Valid values:
+         * @param netType (Computed, String) The type of the network. Valid values:
          * 
          * @return builder
          * 

@@ -14,12 +14,12 @@ import java.util.Objects;
 @CustomType
 public final class GetServiceMeshesMeshMeshConfigSidecarInjector {
     /**
-     * @return Whether to enable by Pod Annotations automatic injection Sidecar.
+     * @return (Bool) Whether to enable by Pod Annotations automatic injection Sidecar.
      * 
      */
     private Boolean autoInjectionPolicyEnabled;
     /**
-     * @return Whether it is the all namespaces you turn on the auto injection capabilities.
+     * @return (Bool) Whether it is the all namespaces you turn on the auto injection capabilities.
      * 
      */
     private Boolean enableNamespacesByDefault;
@@ -29,41 +29,41 @@ public final class GetServiceMeshesMeshMeshConfigSidecarInjector {
      */
     private List<GetServiceMeshesMeshMeshConfigSidecarInjectorInitCniConfiguration> initCniConfigurations;
     /**
-     * @return Sidecar injector Pods on the throttle.
+     * @return (String) Sidecar injector Pods on the throttle.
      * 
      */
     private String limitCpu;
     /**
-     * @return The memory limit  of the Sidecar injector Pods.
+     * @return (String) The memory limit  of the Sidecar injector Pods.
      * 
      */
     private String limitMemory;
     /**
-     * @return The requested cpu the Sidecar injector Pods.
+     * @return (String) The requested cpu the Sidecar injector Pods.
      * 
      */
     private String requestCpu;
     /**
-     * @return The requested memory the Sidecar injector Pods.
+     * @return (String) The requested memory the Sidecar injector Pods.
      * 
      */
     private String requestMemory;
     /**
-     * @return Other automatic injection Sidecar configuration (in YAML format).
+     * @return (String) Other automatic injection Sidecar configuration (in YAML format).
      * 
      */
     private String sidecarInjectorWebhookAsYaml;
 
     private GetServiceMeshesMeshMeshConfigSidecarInjector() {}
     /**
-     * @return Whether to enable by Pod Annotations automatic injection Sidecar.
+     * @return (Bool) Whether to enable by Pod Annotations automatic injection Sidecar.
      * 
      */
     public Boolean autoInjectionPolicyEnabled() {
         return this.autoInjectionPolicyEnabled;
     }
     /**
-     * @return Whether it is the all namespaces you turn on the auto injection capabilities.
+     * @return (Bool) Whether it is the all namespaces you turn on the auto injection capabilities.
      * 
      */
     public Boolean enableNamespacesByDefault() {
@@ -77,35 +77,35 @@ public final class GetServiceMeshesMeshMeshConfigSidecarInjector {
         return this.initCniConfigurations;
     }
     /**
-     * @return Sidecar injector Pods on the throttle.
+     * @return (String) Sidecar injector Pods on the throttle.
      * 
      */
     public String limitCpu() {
         return this.limitCpu;
     }
     /**
-     * @return The memory limit  of the Sidecar injector Pods.
+     * @return (String) The memory limit  of the Sidecar injector Pods.
      * 
      */
     public String limitMemory() {
         return this.limitMemory;
     }
     /**
-     * @return The requested cpu the Sidecar injector Pods.
+     * @return (String) The requested cpu the Sidecar injector Pods.
      * 
      */
     public String requestCpu() {
         return this.requestCpu;
     }
     /**
-     * @return The requested memory the Sidecar injector Pods.
+     * @return (String) The requested memory the Sidecar injector Pods.
      * 
      */
     public String requestMemory() {
         return this.requestMemory;
     }
     /**
-     * @return Other automatic injection Sidecar configuration (in YAML format).
+     * @return (String) Other automatic injection Sidecar configuration (in YAML format).
      * 
      */
     public String sidecarInjectorWebhookAsYaml() {

@@ -54,7 +54,7 @@ class GetMasterSlaveServerGroupsResult:
     @pulumi.getter
     def groups(self) -> Sequence['outputs.GetMasterSlaveServerGroupsGroupResult']:
         """
-        A list of SLB master slave server groups. Each element contains the following attributes:
+        A list of SLB master slave server groups.
         """
         return pulumi.get(self, "groups")
 
@@ -70,7 +70,7 @@ class GetMasterSlaveServerGroupsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of SLB master slave server groups IDs.
+        (List) A list of SLB master slave server groups IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -88,7 +88,7 @@ class GetMasterSlaveServerGroupsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of SLB master slave server groups names.
+        (List) A list of SLB master slave server groups names.
         """
         return pulumi.get(self, "names")
 
@@ -121,7 +121,7 @@ def get_master_slave_server_groups(ids: Optional[Sequence[_builtins.str]] = None
     """
     This data source provides the master slave server groups related to a server load balancer.
 
-    > **NOTE:** Available in 1.54.0+
+    > **NOTE:** Available since v1.54.0.
 
 
     :param Sequence[_builtins.str] ids: A list of master slave server group IDs to filter results.
@@ -153,7 +153,7 @@ def get_master_slave_server_groups_output(ids: pulumi.Input[Optional[Sequence[pu
     """
     This data source provides the master slave server groups related to a server load balancer.
 
-    > **NOTE:** Available in 1.54.0+
+    > **NOTE:** Available since v1.54.0.
 
 
     :param Sequence[_builtins.str] ids: A list of master slave server group IDs to filter results.

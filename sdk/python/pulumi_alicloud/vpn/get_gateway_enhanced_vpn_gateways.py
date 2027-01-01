@@ -62,7 +62,7 @@ class GetGatewayEnhancedVpnGatewaysResult:
     @pulumi.getter
     def gateways(self) -> Sequence['outputs.GetGatewayEnhancedVpnGatewaysGatewayResult']:
         """
-        A list of Enhanced Vpn Gateway Entries. Each element contains the following attributes:
+        A list of Enhanced Vpn Gateway Entries.
         """
         return pulumi.get(self, "gateways")
 
@@ -78,7 +78,7 @@ class GetGatewayEnhancedVpnGatewaysResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Enhanced Vpn Gateway IDs.
+        (List) A list of Enhanced Vpn Gateway IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -91,7 +91,7 @@ class GetGatewayEnhancedVpnGatewaysResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -99,7 +99,7 @@ class GetGatewayEnhancedVpnGatewaysResult:
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the VPC to which the VPN gateway belongs.
+        (String) The ID of the VPC to which the VPN gateway belongs.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -107,7 +107,7 @@ class GetGatewayEnhancedVpnGatewaysResult:
     @pulumi.getter(name="vpnInstanceId")
     def vpn_instance_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the VPN gateway.
+        (String) The ID of the VPN gateway.
         """
         return pulumi.get(self, "vpn_instance_id")
 
@@ -189,7 +189,7 @@ def get_gateway_enhanced_vpn_gateways(enable_details: Optional[_builtins.bool] =
     :param _builtins.bool enable_details: Default to `false`. Set it to `true` to query detailed attributes.
     :param Sequence[_builtins.str] ids: A list of Enhanced Vpn Gateway IDs.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str status: The status of the resource
+    :param _builtins.str status: The status of the resource. Supported values:
     :param _builtins.str vpc_id: The ID of the VPC to which the VPN gateway belongs.
     :param _builtins.str vpn_instance_id: The ID of the VPN gateway.
     """
@@ -273,7 +273,7 @@ def get_gateway_enhanced_vpn_gateways_output(enable_details: pulumi.Input[Option
     :param _builtins.bool enable_details: Default to `false`. Set it to `true` to query detailed attributes.
     :param Sequence[_builtins.str] ids: A list of Enhanced Vpn Gateway IDs.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str status: The status of the resource
+    :param _builtins.str status: The status of the resource. Supported values:
     :param _builtins.str vpc_id: The ID of the VPC to which the VPN gateway belongs.
     :param _builtins.str vpn_instance_id: The ID of the VPN gateway.
     """

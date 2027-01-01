@@ -31,7 +31,18 @@ class ClientInstanceAttachmentArgs:
         :param pulumi.Input[_builtins.str] instance_id: The EAIS instance ID.
         :param pulumi.Input[_builtins.str] category: EAIS instance category, valid values: `eais`, `ei`, default is `eais`.
         :param pulumi.Input[_builtins.str] ei_instance_type: The Ei instance specification, which is used to filter matching specifications for updating.
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] status: The status of the EAIS instance. Supported values:
+               - `Attaching`: The instance is being attached.
+               - `Available`: The instance is available.
+               - `Bindable`: The instance is ready to be bound.
+               - `Bound`: The instance is bound.
+               - `Detaching`: The instance is being detached.
+               - `InUse`: The instance is in use.
+               - `Starting`: The instance is starting.
+               - `Stopped`: The instance is stopped.
+               - `Unavailable`: The instance is unavailable.
+               
+               > **NOTE:** Setting `status` takes effect only when `category` is `ei` — set it to `InUse` to start the EI instance, or to `Bound` to stop it. When `category` is `eais` (the default) or not set, changes to `status` are ignored.
         """
         pulumi.set(__self__, "client_instance_id", client_instance_id)
         pulumi.set(__self__, "instance_id", instance_id)
@@ -94,7 +105,18 @@ class ClientInstanceAttachmentArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource
+        The status of the EAIS instance. Supported values:
+        - `Attaching`: The instance is being attached.
+        - `Available`: The instance is available.
+        - `Bindable`: The instance is ready to be bound.
+        - `Bound`: The instance is bound.
+        - `Detaching`: The instance is being detached.
+        - `InUse`: The instance is in use.
+        - `Starting`: The instance is starting.
+        - `Stopped`: The instance is stopped.
+        - `Unavailable`: The instance is unavailable.
+
+        > **NOTE:** Setting `status` takes effect only when `category` is `ei` — set it to `InUse` to start the EI instance, or to `Bound` to stop it. When `category` is `eais` (the default) or not set, changes to `status` are ignored.
         """
         return pulumi.get(self, "status")
 
@@ -118,11 +140,22 @@ class _ClientInstanceAttachmentState:
 
         :param pulumi.Input[_builtins.str] category: EAIS instance category, valid values: `eais`, `ei`, default is `eais`.
         :param pulumi.Input[_builtins.str] client_instance_id: The ID of the ECS or ECI instance bound to the EAIS instance.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
         :param pulumi.Input[_builtins.str] ei_instance_type: The Ei instance specification, which is used to filter matching specifications for updating.
         :param pulumi.Input[_builtins.str] instance_id: The EAIS instance ID.
-        :param pulumi.Input[_builtins.str] region_id: The region ID of the resource
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID of the resource
+        :param pulumi.Input[_builtins.str] status: The status of the EAIS instance. Supported values:
+               - `Attaching`: The instance is being attached.
+               - `Available`: The instance is available.
+               - `Bindable`: The instance is ready to be bound.
+               - `Bound`: The instance is bound.
+               - `Detaching`: The instance is being detached.
+               - `InUse`: The instance is in use.
+               - `Starting`: The instance is starting.
+               - `Stopped`: The instance is stopped.
+               - `Unavailable`: The instance is unavailable.
+               
+               > **NOTE:** Setting `status` takes effect only when `category` is `ei` — set it to `InUse` to start the EI instance, or to `Bound` to stop it. When `category` is `eais` (the default) or not set, changes to `status` are ignored.
         """
         if category is not None:
             pulumi.set(__self__, "category", category)
@@ -167,7 +200,7 @@ class _ClientInstanceAttachmentState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -203,7 +236,7 @@ class _ClientInstanceAttachmentState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The region ID of the resource
+        (String) The region ID of the resource
         """
         return pulumi.get(self, "region_id")
 
@@ -215,7 +248,18 @@ class _ClientInstanceAttachmentState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource
+        The status of the EAIS instance. Supported values:
+        - `Attaching`: The instance is being attached.
+        - `Available`: The instance is available.
+        - `Bindable`: The instance is ready to be bound.
+        - `Bound`: The instance is bound.
+        - `Detaching`: The instance is being detached.
+        - `InUse`: The instance is in use.
+        - `Starting`: The instance is starting.
+        - `Stopped`: The instance is stopped.
+        - `Unavailable`: The instance is unavailable.
+
+        > **NOTE:** Setting `status` takes effect only when `category` is `ei` — set it to `InUse` to start the EI instance, or to `Bound` to stop it. When `category` is `eais` (the default) or not set, changes to `status` are ignored.
         """
         return pulumi.get(self, "status")
 
@@ -340,7 +384,18 @@ class ClientInstanceAttachment(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] client_instance_id: The ID of the ECS or ECI instance bound to the EAIS instance.
         :param pulumi.Input[_builtins.str] ei_instance_type: The Ei instance specification, which is used to filter matching specifications for updating.
         :param pulumi.Input[_builtins.str] instance_id: The EAIS instance ID.
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] status: The status of the EAIS instance. Supported values:
+               - `Attaching`: The instance is being attached.
+               - `Available`: The instance is available.
+               - `Bindable`: The instance is ready to be bound.
+               - `Bound`: The instance is bound.
+               - `Detaching`: The instance is being detached.
+               - `InUse`: The instance is in use.
+               - `Starting`: The instance is starting.
+               - `Stopped`: The instance is stopped.
+               - `Unavailable`: The instance is unavailable.
+               
+               > **NOTE:** Setting `status` takes effect only when `category` is `ei` — set it to `InUse` to start the EI instance, or to `Bound` to stop it. When `category` is `eais` (the default) or not set, changes to `status` are ignored.
         """
         ...
     @overload
@@ -512,11 +567,22 @@ class ClientInstanceAttachment(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] category: EAIS instance category, valid values: `eais`, `ei`, default is `eais`.
         :param pulumi.Input[_builtins.str] client_instance_id: The ID of the ECS or ECI instance bound to the EAIS instance.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
         :param pulumi.Input[_builtins.str] ei_instance_type: The Ei instance specification, which is used to filter matching specifications for updating.
         :param pulumi.Input[_builtins.str] instance_id: The EAIS instance ID.
-        :param pulumi.Input[_builtins.str] region_id: The region ID of the resource
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID of the resource
+        :param pulumi.Input[_builtins.str] status: The status of the EAIS instance. Supported values:
+               - `Attaching`: The instance is being attached.
+               - `Available`: The instance is available.
+               - `Bindable`: The instance is ready to be bound.
+               - `Bound`: The instance is bound.
+               - `Detaching`: The instance is being detached.
+               - `InUse`: The instance is in use.
+               - `Starting`: The instance is starting.
+               - `Stopped`: The instance is stopped.
+               - `Unavailable`: The instance is unavailable.
+               
+               > **NOTE:** Setting `status` takes effect only when `category` is `ei` — set it to `InUse` to start the EI instance, or to `Bound` to stop it. When `category` is `eais` (the default) or not set, changes to `status` are ignored.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -571,7 +637,7 @@ class ClientInstanceAttachment(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -595,7 +661,7 @@ class ClientInstanceAttachment(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The region ID of the resource
+        (String) The region ID of the resource
         """
         return pulumi.get(self, "region_id")
 
@@ -603,7 +669,18 @@ class ClientInstanceAttachment(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource
+        The status of the EAIS instance. Supported values:
+        - `Attaching`: The instance is being attached.
+        - `Available`: The instance is available.
+        - `Bindable`: The instance is ready to be bound.
+        - `Bound`: The instance is bound.
+        - `Detaching`: The instance is being detached.
+        - `InUse`: The instance is in use.
+        - `Starting`: The instance is starting.
+        - `Stopped`: The instance is stopped.
+        - `Unavailable`: The instance is unavailable.
+
+        > **NOTE:** Setting `status` takes effect only when `category` is `ei` — set it to `InUse` to start the EI instance, or to `Bound` to stop it. When `category` is `eais` (the default) or not set, changes to `status` are ignored.
         """
         return pulumi.get(self, "status")
 

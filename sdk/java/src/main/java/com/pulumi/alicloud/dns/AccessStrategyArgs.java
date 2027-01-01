@@ -82,14 +82,18 @@ public final class AccessStrategyArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The load balancing policy of the primary address pool group. Valid values: `ALL_RR`, `RATIO`. **NOTE:** The `defaultLbaStrategy` is required under the condition that `strategyMode` is `GEO`.
+     * The load balancing policy of the primary address pool group. Valid values: `ALL_RR`, `RATIO`.
+     * 
+     * &gt; **NOTE:** The `defaultLbaStrategy` is required under the condition that `strategyMode` is `GEO`.
      * 
      */
     @Import(name="defaultLbaStrategy")
     private @Nullable Output<String> defaultLbaStrategy;
 
     /**
-     * @return The load balancing policy of the primary address pool group. Valid values: `ALL_RR`, `RATIO`. **NOTE:** The `defaultLbaStrategy` is required under the condition that `strategyMode` is `GEO`.
+     * @return The load balancing policy of the primary address pool group. Valid values: `ALL_RR`, `RATIO`.
+     * 
+     * &gt; **NOTE:** The `defaultLbaStrategy` is required under the condition that `strategyMode` is `GEO`.
      * 
      */
     public Optional<Output<String>> defaultLbaStrategy() {
@@ -97,14 +101,18 @@ public final class AccessStrategyArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The maximum number of addresses returned by the primary address pool set. **NOTE:** The `defaultMaxReturnAddrNum` is required under the condition that `strategyMode` is `LATENCY`.
+     * The maximum number of addresses returned by the primary address pool set.
+     * 
+     * &gt; **NOTE:** The `defaultMaxReturnAddrNum` is required under the condition that `strategyMode` is `LATENCY`.
      * 
      */
     @Import(name="defaultMaxReturnAddrNum")
     private @Nullable Output<Integer> defaultMaxReturnAddrNum;
 
     /**
-     * @return The maximum number of addresses returned by the primary address pool set. **NOTE:** The `defaultMaxReturnAddrNum` is required under the condition that `strategyMode` is `LATENCY`.
+     * @return The maximum number of addresses returned by the primary address pool set.
+     * 
+     * &gt; **NOTE:** The `defaultMaxReturnAddrNum` is required under the condition that `strategyMode` is `LATENCY`.
      * 
      */
     public Optional<Output<Integer>> defaultMaxReturnAddrNum() {
@@ -247,14 +255,18 @@ public final class AccessStrategyArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The source regions. See `lines` below for details. **NOTE:** The `lines` is required under the condition that `strategyMode` is `GEO`.
+     * The source regions. See `lines` below for details.
+     * 
+     * &gt; **NOTE:** The `lines` is required under the condition that `strategyMode` is `GEO`.
      * 
      */
     @Import(name="lines")
     private @Nullable Output<List<AccessStrategyLineArgs>> lines;
 
     /**
-     * @return The source regions. See `lines` below for details. **NOTE:** The `lines` is required under the condition that `strategyMode` is `GEO`.
+     * @return The source regions. See `lines` below for details.
+     * 
+     * &gt; **NOTE:** The `lines` is required under the condition that `strategyMode` is `GEO`.
      * 
      */
     public Optional<Output<List<AccessStrategyLineArgs>>> lines() {
@@ -427,7 +439,9 @@ public final class AccessStrategyArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param defaultLbaStrategy The load balancing policy of the primary address pool group. Valid values: `ALL_RR`, `RATIO`. **NOTE:** The `defaultLbaStrategy` is required under the condition that `strategyMode` is `GEO`.
+         * @param defaultLbaStrategy The load balancing policy of the primary address pool group. Valid values: `ALL_RR`, `RATIO`.
+         * 
+         * &gt; **NOTE:** The `defaultLbaStrategy` is required under the condition that `strategyMode` is `GEO`.
          * 
          * @return builder
          * 
@@ -438,7 +452,9 @@ public final class AccessStrategyArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param defaultLbaStrategy The load balancing policy of the primary address pool group. Valid values: `ALL_RR`, `RATIO`. **NOTE:** The `defaultLbaStrategy` is required under the condition that `strategyMode` is `GEO`.
+         * @param defaultLbaStrategy The load balancing policy of the primary address pool group. Valid values: `ALL_RR`, `RATIO`.
+         * 
+         * &gt; **NOTE:** The `defaultLbaStrategy` is required under the condition that `strategyMode` is `GEO`.
          * 
          * @return builder
          * 
@@ -448,7 +464,9 @@ public final class AccessStrategyArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param defaultMaxReturnAddrNum The maximum number of addresses returned by the primary address pool set. **NOTE:** The `defaultMaxReturnAddrNum` is required under the condition that `strategyMode` is `LATENCY`.
+         * @param defaultMaxReturnAddrNum The maximum number of addresses returned by the primary address pool set.
+         * 
+         * &gt; **NOTE:** The `defaultMaxReturnAddrNum` is required under the condition that `strategyMode` is `LATENCY`.
          * 
          * @return builder
          * 
@@ -459,7 +477,9 @@ public final class AccessStrategyArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param defaultMaxReturnAddrNum The maximum number of addresses returned by the primary address pool set. **NOTE:** The `defaultMaxReturnAddrNum` is required under the condition that `strategyMode` is `LATENCY`.
+         * @param defaultMaxReturnAddrNum The maximum number of addresses returned by the primary address pool set.
+         * 
+         * &gt; **NOTE:** The `defaultMaxReturnAddrNum` is required under the condition that `strategyMode` is `LATENCY`.
          * 
          * @return builder
          * 
@@ -668,7 +688,9 @@ public final class AccessStrategyArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param lines The source regions. See `lines` below for details. **NOTE:** The `lines` is required under the condition that `strategyMode` is `GEO`.
+         * @param lines The source regions. See `lines` below for details.
+         * 
+         * &gt; **NOTE:** The `lines` is required under the condition that `strategyMode` is `GEO`.
          * 
          * @return builder
          * 
@@ -679,7 +701,9 @@ public final class AccessStrategyArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param lines The source regions. See `lines` below for details. **NOTE:** The `lines` is required under the condition that `strategyMode` is `GEO`.
+         * @param lines The source regions. See `lines` below for details.
+         * 
+         * &gt; **NOTE:** The `lines` is required under the condition that `strategyMode` is `GEO`.
          * 
          * @return builder
          * 
@@ -689,7 +713,9 @@ public final class AccessStrategyArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param lines The source regions. See `lines` below for details. **NOTE:** The `lines` is required under the condition that `strategyMode` is `GEO`.
+         * @param lines The source regions. See `lines` below for details.
+         * 
+         * &gt; **NOTE:** The `lines` is required under the condition that `strategyMode` is `GEO`.
          * 
          * @return builder
          * 

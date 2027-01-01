@@ -84,7 +84,7 @@ class GetInstanceTypesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of emr instance types IDs.
+        (List) A list of emr instance types IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -117,7 +117,7 @@ class GetInstanceTypesResult:
     @pulumi.getter
     def types(self) -> Sequence['outputs.GetInstanceTypesTypeResult']:
         """
-        A list of emr instance types. Each element contains the following attributes:
+        A list of emr instance types.
         """
         return pulumi.get(self, "types")
 
@@ -125,7 +125,7 @@ class GetInstanceTypesResult:
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> Optional[_builtins.str]:
         """
-        The available zone id in Alibaba Cloud account
+        (String) The available zone id in Alibaba Cloud account
         """
         return pulumi.get(self, "zone_id")
 
@@ -162,7 +162,7 @@ def get_instance_types(cluster_type: Optional[_builtins.str] = None,
     The `emr_get_instance_types` data source provides a collection of ecs
     instance types available in Alibaba Cloud account when create a emr cluster.
 
-    > **NOTE:** Available in 1.59.0+
+    > **NOTE:** Available since v1.59.0+.
 
     ## Example Usage
 
@@ -183,12 +183,16 @@ def get_instance_types(cluster_type: Optional[_builtins.str] = None,
     ```
 
 
-    :param _builtins.str cluster_type: The cluster type of the emr cluster instance. Possible values: `HADOOP`, `KAFKA`, `ZOOKEEPER`, `DRUID`.
-    :param _builtins.str destination_resource: The destination resource of emr cluster instance
+    :param _builtins.str cluster_type: The cluster type of the EMR cluster instance. Supported values:
+           - `HADOOP`: Hadoop.
+           - `KAFKA`: Kafka.
+           - `ZOOKEEPER`: ZooKeeper.
+           - `DRUID`: Druid.
+    :param _builtins.str destination_resource: The destination resource of emr cluster instance. Valid values: `Zone`, `Network`, `InstanceType`, `SystemDisk`, `DataDisk`.
     :param _builtins.str instance_charge_type: Filter the results by charge type. Valid values: `PrePaid` and `PostPaid`. Default to `PostPaid`.
     :param _builtins.str instance_type: Filter the specific ecs instance type to create emr cluster.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.bool support_local_storage: Whether the current storage disk is local or not.
+    :param _builtins.bool support_local_storage: Whether the current storage disk is local or not. Default Value: `false`.
     :param Sequence[_builtins.str] support_node_types: The specific supported node type list.
            Possible values may be any one or combination of these: ["MASTER", "CORE", "TASK", "GATEWAY"]
     :param _builtins.str zone_id: The supported resources of specific zoneId.
@@ -230,7 +234,7 @@ def get_instance_types_output(cluster_type: pulumi.Input[Optional[_builtins.str]
     The `emr_get_instance_types` data source provides a collection of ecs
     instance types available in Alibaba Cloud account when create a emr cluster.
 
-    > **NOTE:** Available in 1.59.0+
+    > **NOTE:** Available since v1.59.0+.
 
     ## Example Usage
 
@@ -251,12 +255,16 @@ def get_instance_types_output(cluster_type: pulumi.Input[Optional[_builtins.str]
     ```
 
 
-    :param _builtins.str cluster_type: The cluster type of the emr cluster instance. Possible values: `HADOOP`, `KAFKA`, `ZOOKEEPER`, `DRUID`.
-    :param _builtins.str destination_resource: The destination resource of emr cluster instance
+    :param _builtins.str cluster_type: The cluster type of the EMR cluster instance. Supported values:
+           - `HADOOP`: Hadoop.
+           - `KAFKA`: Kafka.
+           - `ZOOKEEPER`: ZooKeeper.
+           - `DRUID`: Druid.
+    :param _builtins.str destination_resource: The destination resource of emr cluster instance. Valid values: `Zone`, `Network`, `InstanceType`, `SystemDisk`, `DataDisk`.
     :param _builtins.str instance_charge_type: Filter the results by charge type. Valid values: `PrePaid` and `PostPaid`. Default to `PostPaid`.
     :param _builtins.str instance_type: Filter the specific ecs instance type to create emr cluster.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.bool support_local_storage: Whether the current storage disk is local or not.
+    :param _builtins.bool support_local_storage: Whether the current storage disk is local or not. Default Value: `false`.
     :param Sequence[_builtins.str] support_node_types: The specific supported node type list.
            Possible values may be any one or combination of these: ["MASTER", "CORE", "TASK", "GATEWAY"]
     :param _builtins.str zone_id: The supported resources of specific zoneId.

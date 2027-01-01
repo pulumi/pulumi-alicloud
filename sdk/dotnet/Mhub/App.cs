@@ -12,7 +12,7 @@ namespace Pulumi.AliCloud.Mhub
     /// <summary>
     /// Provides a MHUB App resource.
     /// 
-    /// For information about MHUB App and how to use it, see [What is App](https://help.aliyun.com/product/65109.html).
+    /// For information about MHUB App and how to use it, see [What is App](https://www.alibabacloud.com/help).
     /// 
     /// &gt; **NOTE:** Available since v1.138.0+.
     /// 
@@ -68,7 +68,9 @@ namespace Pulumi.AliCloud.Mhub
         public Output<string> AppName { get; private set; } = null!;
 
         /// <summary>
-        /// The app id of iOS. **NOTE:** Either `BundleId` or `PackageName` must be set.
+        /// The app id of iOS. It conflicts with `PackageName`.
+        /// 
+        /// &gt; **NOTE:** Either `BundleId` or `PackageName` must be set.
         /// </summary>
         [Output("bundleId")]
         public Output<string?> BundleId { get; private set; } = null!;
@@ -86,7 +88,9 @@ namespace Pulumi.AliCloud.Mhub
         public Output<string> IndustryId { get; private set; } = null!;
 
         /// <summary>
-        /// Android App package name. **NOTE:** Either `BundleId` or `PackageName` must be set.
+        /// Android App package name. It conflicts with `BundleId`.
+        /// 
+        /// &gt; **NOTE:** Either `BundleId` or `PackageName` must be set.
         /// </summary>
         [Output("packageName")]
         public Output<string?> PackageName { get; private set; } = null!;
@@ -156,7 +160,9 @@ namespace Pulumi.AliCloud.Mhub
         public Input<string> AppName { get; set; } = null!;
 
         /// <summary>
-        /// The app id of iOS. **NOTE:** Either `BundleId` or `PackageName` must be set.
+        /// The app id of iOS. It conflicts with `PackageName`.
+        /// 
+        /// &gt; **NOTE:** Either `BundleId` or `PackageName` must be set.
         /// </summary>
         [Input("bundleId")]
         public Input<string>? BundleId { get; set; }
@@ -174,7 +180,9 @@ namespace Pulumi.AliCloud.Mhub
         public Input<string>? IndustryId { get; set; }
 
         /// <summary>
-        /// Android App package name. **NOTE:** Either `BundleId` or `PackageName` must be set.
+        /// Android App package name. It conflicts with `BundleId`.
+        /// 
+        /// &gt; **NOTE:** Either `BundleId` or `PackageName` must be set.
         /// </summary>
         [Input("packageName")]
         public Input<string>? PackageName { get; set; }
@@ -206,7 +214,9 @@ namespace Pulumi.AliCloud.Mhub
         public Input<string>? AppName { get; set; }
 
         /// <summary>
-        /// The app id of iOS. **NOTE:** Either `BundleId` or `PackageName` must be set.
+        /// The app id of iOS. It conflicts with `PackageName`.
+        /// 
+        /// &gt; **NOTE:** Either `BundleId` or `PackageName` must be set.
         /// </summary>
         [Input("bundleId")]
         public Input<string>? BundleId { get; set; }
@@ -224,7 +234,9 @@ namespace Pulumi.AliCloud.Mhub
         public Input<string>? IndustryId { get; set; }
 
         /// <summary>
-        /// Android App package name. **NOTE:** Either `BundleId` or `PackageName` must be set.
+        /// Android App package name. It conflicts with `BundleId`.
+        /// 
+        /// &gt; **NOTE:** Either `BundleId` or `PackageName` must be set.
         /// </summary>
         [Input("packageName")]
         public Input<string>? PackageName { get; set; }

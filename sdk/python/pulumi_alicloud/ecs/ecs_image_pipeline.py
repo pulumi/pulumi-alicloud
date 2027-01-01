@@ -44,7 +44,9 @@ class EcsImagePipelineArgs:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] add_accounts: The ID of Alibaba Cloud account to which to share the created image.
         :param pulumi.Input[_builtins.str] build_content: The content of the image template. The content cannot be greater than 16 KB in size, and can contain up to 127 commands.
         :param pulumi.Input[_builtins.bool] delete_instance_on_failure: Specifies whether to release the intermediate instance if the image cannot be created.
-        :param pulumi.Input[_builtins.str] description: The description of the image template. The description must be `2` to `256` characters in length and cannot start with `http://` or `https://`. **Note:** If the intermediate instance cannot be started, the instance is released by default.
+        :param pulumi.Input[_builtins.str] description: The description of the image template. The description must be `2` to `256` characters in length and cannot start with `http://` or `https://`.
+               
+               > **NOTE:** If the intermediate instance cannot be started, the instance is released by default.
         :param pulumi.Input[_builtins.str] image_name: The name prefix of the image to be created. The prefix must be `2` to `64` characters in length. It must start with a letter and cannot start with `http://` or `https://`. It can contain letters, digits, colons (:), underscores (_), periods (.),and hyphens (-).
         :param pulumi.Input[_builtins.str] instance_type: The instance type of the instance. You can call the DescribeInstanceTypes operation to query instance types. If you do not specify this parameter, an instance type that provides the fewest vCPUs and memory resources is automatically selected. This configuration is subject to resource availability of instance types. For example, the `ecs.g6.large` instance type is selected by default. If available `ecs.g6.large` resources are insufficient, the `ecs.g6.xlarge` instance type is selected.
         :param pulumi.Input[_builtins.int] internet_max_bandwidth_out: The size of the outbound public bandwidth for the intermediate instance. Unit: `Mbit/s`. Valid values: `0` to `100`. Default value: `0`.
@@ -150,7 +152,9 @@ class EcsImagePipelineArgs:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The description of the image template. The description must be `2` to `256` characters in length and cannot start with `http://` or `https://`. **Note:** If the intermediate instance cannot be started, the instance is released by default.
+        The description of the image template. The description must be `2` to `256` characters in length and cannot start with `http://` or `https://`.
+
+        > **NOTE:** If the intermediate instance cannot be started, the instance is released by default.
         """
         return pulumi.get(self, "description")
 
@@ -295,7 +299,9 @@ class _EcsImagePipelineState:
                - IMAGE_FAMILY: image family.
         :param pulumi.Input[_builtins.str] build_content: The content of the image template. The content cannot be greater than 16 KB in size, and can contain up to 127 commands.
         :param pulumi.Input[_builtins.bool] delete_instance_on_failure: Specifies whether to release the intermediate instance if the image cannot be created.
-        :param pulumi.Input[_builtins.str] description: The description of the image template. The description must be `2` to `256` characters in length and cannot start with `http://` or `https://`. **Note:** If the intermediate instance cannot be started, the instance is released by default.
+        :param pulumi.Input[_builtins.str] description: The description of the image template. The description must be `2` to `256` characters in length and cannot start with `http://` or `https://`.
+               
+               > **NOTE:** If the intermediate instance cannot be started, the instance is released by default.
         :param pulumi.Input[_builtins.str] image_name: The name prefix of the image to be created. The prefix must be `2` to `64` characters in length. It must start with a letter and cannot start with `http://` or `https://`. It can contain letters, digits, colons (:), underscores (_), periods (.),and hyphens (-).
         :param pulumi.Input[_builtins.str] instance_type: The instance type of the instance. You can call the DescribeInstanceTypes operation to query instance types. If you do not specify this parameter, an instance type that provides the fewest vCPUs and memory resources is automatically selected. This configuration is subject to resource availability of instance types. For example, the `ecs.g6.large` instance type is selected by default. If available `ecs.g6.large` resources are insufficient, the `ecs.g6.xlarge` instance type is selected.
         :param pulumi.Input[_builtins.int] internet_max_bandwidth_out: The size of the outbound public bandwidth for the intermediate instance. Unit: `Mbit/s`. Valid values: `0` to `100`. Default value: `0`.
@@ -403,7 +409,9 @@ class _EcsImagePipelineState:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The description of the image template. The description must be `2` to `256` characters in length and cannot start with `http://` or `https://`. **Note:** If the intermediate instance cannot be started, the instance is released by default.
+        The description of the image template. The description must be `2` to `256` characters in length and cannot start with `http://` or `https://`.
+
+        > **NOTE:** If the intermediate instance cannot be started, the instance is released by default.
         """
         return pulumi.get(self, "description")
 
@@ -547,7 +555,7 @@ class EcsImagePipeline(pulumi.CustomResource):
 
         For information about ECS Image Pipeline and how to use it, see [What is Image Pipeline](https://www.alibabacloud.com/help/en/doc-detail/200427.html).
 
-        > **NOTE:** Available in v1.163.0+.
+        > **NOTE:** Available since v1.163.0+.
 
         ## Example Usage
 
@@ -616,7 +624,9 @@ class EcsImagePipeline(pulumi.CustomResource):
                - IMAGE_FAMILY: image family.
         :param pulumi.Input[_builtins.str] build_content: The content of the image template. The content cannot be greater than 16 KB in size, and can contain up to 127 commands.
         :param pulumi.Input[_builtins.bool] delete_instance_on_failure: Specifies whether to release the intermediate instance if the image cannot be created.
-        :param pulumi.Input[_builtins.str] description: The description of the image template. The description must be `2` to `256` characters in length and cannot start with `http://` or `https://`. **Note:** If the intermediate instance cannot be started, the instance is released by default.
+        :param pulumi.Input[_builtins.str] description: The description of the image template. The description must be `2` to `256` characters in length and cannot start with `http://` or `https://`.
+               
+               > **NOTE:** If the intermediate instance cannot be started, the instance is released by default.
         :param pulumi.Input[_builtins.str] image_name: The name prefix of the image to be created. The prefix must be `2` to `64` characters in length. It must start with a letter and cannot start with `http://` or `https://`. It can contain letters, digits, colons (:), underscores (_), periods (.),and hyphens (-).
         :param pulumi.Input[_builtins.str] instance_type: The instance type of the instance. You can call the DescribeInstanceTypes operation to query instance types. If you do not specify this parameter, an instance type that provides the fewest vCPUs and memory resources is automatically selected. This configuration is subject to resource availability of instance types. For example, the `ecs.g6.large` instance type is selected by default. If available `ecs.g6.large` resources are insufficient, the `ecs.g6.xlarge` instance type is selected.
         :param pulumi.Input[_builtins.int] internet_max_bandwidth_out: The size of the outbound public bandwidth for the intermediate instance. Unit: `Mbit/s`. Valid values: `0` to `100`. Default value: `0`.
@@ -638,7 +648,7 @@ class EcsImagePipeline(pulumi.CustomResource):
 
         For information about ECS Image Pipeline and how to use it, see [What is Image Pipeline](https://www.alibabacloud.com/help/en/doc-detail/200427.html).
 
-        > **NOTE:** Available in v1.163.0+.
+        > **NOTE:** Available since v1.163.0+.
 
         ## Example Usage
 
@@ -795,7 +805,9 @@ class EcsImagePipeline(pulumi.CustomResource):
                - IMAGE_FAMILY: image family.
         :param pulumi.Input[_builtins.str] build_content: The content of the image template. The content cannot be greater than 16 KB in size, and can contain up to 127 commands.
         :param pulumi.Input[_builtins.bool] delete_instance_on_failure: Specifies whether to release the intermediate instance if the image cannot be created.
-        :param pulumi.Input[_builtins.str] description: The description of the image template. The description must be `2` to `256` characters in length and cannot start with `http://` or `https://`. **Note:** If the intermediate instance cannot be started, the instance is released by default.
+        :param pulumi.Input[_builtins.str] description: The description of the image template. The description must be `2` to `256` characters in length and cannot start with `http://` or `https://`.
+               
+               > **NOTE:** If the intermediate instance cannot be started, the instance is released by default.
         :param pulumi.Input[_builtins.str] image_name: The name prefix of the image to be created. The prefix must be `2` to `64` characters in length. It must start with a letter and cannot start with `http://` or `https://`. It can contain letters, digits, colons (:), underscores (_), periods (.),and hyphens (-).
         :param pulumi.Input[_builtins.str] instance_type: The instance type of the instance. You can call the DescribeInstanceTypes operation to query instance types. If you do not specify this parameter, an instance type that provides the fewest vCPUs and memory resources is automatically selected. This configuration is subject to resource availability of instance types. For example, the `ecs.g6.large` instance type is selected by default. If available `ecs.g6.large` resources are insufficient, the `ecs.g6.xlarge` instance type is selected.
         :param pulumi.Input[_builtins.int] internet_max_bandwidth_out: The size of the outbound public bandwidth for the intermediate instance. Unit: `Mbit/s`. Valid values: `0` to `100`. Default value: `0`.
@@ -909,7 +921,9 @@ class EcsImagePipeline(pulumi.CustomResource):
     @pulumi.getter
     def description(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The description of the image template. The description must be `2` to `256` characters in length and cannot start with `http://` or `https://`. **Note:** If the intermediate instance cannot be started, the instance is released by default.
+        The description of the image template. The description must be `2` to `256` characters in length and cannot start with `http://` or `https://`.
+
+        > **NOTE:** If the intermediate instance cannot be started, the instance is released by default.
         """
         return pulumi.get(self, "description")
 

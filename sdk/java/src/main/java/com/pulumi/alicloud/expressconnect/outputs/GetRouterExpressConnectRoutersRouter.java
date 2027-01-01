@@ -12,22 +12,22 @@ import java.util.Objects;
 @CustomType
 public final class GetRouterExpressConnectRoutersRouter {
     /**
-     * @return The ASN of the ECR instance.
+     * @return (String) The ASN of the ECR instance.
      * 
      */
     private String alibabaSideAsn;
     /**
-     * @return The business status of the service instance.
+     * @return (String) The business status of the service instance.
      * 
      */
     private String bizStatus;
     /**
-     * @return The time when the ECR was created.
+     * @return (String) The time when the ECR was created.
      * 
      */
     private String createTime;
     /**
-     * @return The description of the ECR instance.
+     * @return (String) The description of the ECR instance.
      * 
      */
     private String description;
@@ -42,17 +42,17 @@ public final class GetRouterExpressConnectRoutersRouter {
      */
     private String ecrName;
     /**
-     * @return The ID of the Express Connect Router.
+     * @return (String) The ID of the Express Connect Router.
      * 
      */
     private String id;
     /**
-     * @return The time when the ECR was modified.
+     * @return (String) The time when the ECR was modified.
      * 
      */
     private String modifyTime;
     /**
-     * @return The ID of the Alibaba Cloud account to which the ECR belongs.
+     * @return (String) The ID of the Alibaba Cloud account to which the ECR belongs.
      * 
      */
     private String ownerId;
@@ -74,28 +74,28 @@ public final class GetRouterExpressConnectRoutersRouter {
 
     private GetRouterExpressConnectRoutersRouter() {}
     /**
-     * @return The ASN of the ECR instance.
+     * @return (String) The ASN of the ECR instance.
      * 
      */
     public String alibabaSideAsn() {
         return this.alibabaSideAsn;
     }
     /**
-     * @return The business status of the service instance.
+     * @return (String) The business status of the service instance.
      * 
      */
     public String bizStatus() {
         return this.bizStatus;
     }
     /**
-     * @return The time when the ECR was created.
+     * @return (String) The time when the ECR was created.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The description of the ECR instance.
+     * @return (String) The description of the ECR instance.
      * 
      */
     public String description() {
@@ -116,21 +116,21 @@ public final class GetRouterExpressConnectRoutersRouter {
         return this.ecrName;
     }
     /**
-     * @return The ID of the Express Connect Router.
+     * @return (String) The ID of the Express Connect Router.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The time when the ECR was modified.
+     * @return (String) The time when the ECR was modified.
      * 
      */
     public String modifyTime() {
         return this.modifyTime;
     }
     /**
-     * @return The ID of the Alibaba Cloud account to which the ECR belongs.
+     * @return (String) The ID of the Alibaba Cloud account to which the ECR belongs.
      * 
      */
     public String ownerId() {

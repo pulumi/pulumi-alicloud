@@ -13,6 +13,8 @@ import (
 
 // The VPN customers gateways data source lists a number of VPN customer gateways resource information owned by an Alicloud account.
 //
+// > **NOTE:** Available since v1.18.0+.
+//
 // ## Example Usage
 //
 // ```go
@@ -65,14 +67,14 @@ type GetCustomerGatewaysArgs struct {
 
 // A collection of values returned by getCustomerGateways.
 type GetCustomerGatewaysResult struct {
-	// A list of VPN customer gateways. Each element contains the following attributes:
+	// A list of VPN customer gateways.
 	Gateways []GetCustomerGatewaysGateway `pulumi:"gateways"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// IDs of VPN customer gateway.
+	// (List) IDs of VPN customer gateway.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// names of VPN customer gateway.
+	// (List) names of VPN customer gateway.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
 }
@@ -111,7 +113,7 @@ func (o GetCustomerGatewaysResultOutput) ToGetCustomerGatewaysResultOutputWithCo
 	return o
 }
 
-// A list of VPN customer gateways. Each element contains the following attributes:
+// A list of VPN customer gateways.
 func (o GetCustomerGatewaysResultOutput) Gateways() GetCustomerGatewaysGatewayArrayOutput {
 	return o.ApplyT(func(v GetCustomerGatewaysResult) []GetCustomerGatewaysGateway { return v.Gateways }).(GetCustomerGatewaysGatewayArrayOutput)
 }
@@ -121,7 +123,7 @@ func (o GetCustomerGatewaysResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCustomerGatewaysResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// IDs of VPN customer gateway.
+// (List) IDs of VPN customer gateway.
 func (o GetCustomerGatewaysResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetCustomerGatewaysResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -130,7 +132,7 @@ func (o GetCustomerGatewaysResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetCustomerGatewaysResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// names of VPN customer gateway.
+// (List) names of VPN customer gateway.
 func (o GetCustomerGatewaysResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetCustomerGatewaysResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }

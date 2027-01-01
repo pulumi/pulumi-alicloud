@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Alb.Outputs
     public sealed class GetRulesRuleRuleActionForwardGroupConfigServerGroupTupleResult
     {
         /// <summary>
-        /// The ID of the destination server group to which requests are forwarded.
+        /// (String) The ID of the destination server group to which requests are forwarded.
         /// </summary>
         public readonly string ServerGroupId;
         /// <summary>
-        /// The Weight of server group.
+        /// (Int) The Weight of server group.
         /// </summary>
         public readonly int Weight;
 

@@ -56,7 +56,7 @@ func GetPermission(ctx *pulumi.Context, args *GetPermissionArgs, opts ...pulumi.
 
 // A collection of arguments for invoking getPermission.
 type GetPermissionArgs struct {
-	// Setting the value to `On` to assigns a RAM role to Tair (Redis OSS-Compatible) And Memcache (KVStore). If has been enabled, return the result. Valid values: "On" or "Off". Default to "Off".
+	// Setting the value to `On` to assigns a RAM role to Tair (Redis OSS-Compatible) And Memcache (KVStore). If has been enabled, return the result. Valid values: `On` or `Off`. Default to `Off`.
 	Enable *string `pulumi:"enable"`
 }
 
@@ -65,7 +65,7 @@ type GetPermissionResult struct {
 	Enable *string `pulumi:"enable"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// The current service enable status.
+	// (String) The current service enable status.
 	Status string `pulumi:"status"`
 }
 
@@ -76,7 +76,7 @@ func GetPermissionOutput(ctx *pulumi.Context, args GetPermissionOutputArgs, opts
 
 // A collection of arguments for invoking getPermission.
 type GetPermissionOutputArgs struct {
-	// Setting the value to `On` to assigns a RAM role to Tair (Redis OSS-Compatible) And Memcache (KVStore). If has been enabled, return the result. Valid values: "On" or "Off". Default to "Off".
+	// Setting the value to `On` to assigns a RAM role to Tair (Redis OSS-Compatible) And Memcache (KVStore). If has been enabled, return the result. Valid values: `On` or `Off`. Default to `Off`.
 	Enable pulumi.StringPtrInput `pulumi:"enable"`
 }
 
@@ -108,7 +108,7 @@ func (o GetPermissionResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPermissionResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The current service enable status.
+// (String) The current service enable status.
 func (o GetPermissionResultOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPermissionResult) string { return v.Status }).(pulumi.StringOutput)
 }

@@ -19,7 +19,7 @@ import javax.annotation.Nullable;
  * 
  * For information about Database Gateway Gateway and how to use it, see [What is Gateway](https://www.alibabacloud.com/help/doc-detail/123415.htm).
  * 
- * &gt; **NOTE:** Available in v1.135.0+.
+ * &gt; **NOTE:** Available since v1.135.0+.
  * 
  * ## Example Usage
  * 
@@ -98,14 +98,14 @@ public class Gateway extends com.pulumi.resources.CustomResource {
         return this.gatewayName;
     }
     /**
-     * The status of gateway. Valid values: `EXCEPTION`, `NEW`, `RUNNING`, `STOPPED`.
+     * (String) The status of gateway. Valid values: `EXCEPTION`, `NEW`, `RUNNING`, `STOPPED`.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of gateway. Valid values: `EXCEPTION`, `NEW`, `RUNNING`, `STOPPED`.
+     * @return (String) The status of gateway. Valid values: `EXCEPTION`, `NEW`, `RUNNING`, `STOPPED`.
      * 
      */
     public Output<String> status() {

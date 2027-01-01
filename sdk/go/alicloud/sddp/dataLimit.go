@@ -181,7 +181,9 @@ type DataLimit struct {
 	EngineType pulumi.StringPtrOutput `pulumi:"engineType"`
 	// The lang.
 	Lang pulumi.StringPtrOutput `pulumi:"lang"`
-	// The retention period of raw logs after you enable the log auditing feature. Unit: day. Valid values: `180`, `30`, `365`, `90`. **NOTE:** The`logStoreDay` is valid when the `auditStatus` is `1`.
+	// The retention period of raw logs after you enable the log auditing feature. Unit: day. Valid values: `180`, `30`, `365`, `90`.
+	//
+	// > **NOTE:** The`logStoreDay` is valid when the `auditStatus` is `1`.
 	LogStoreDay pulumi.IntPtrOutput `pulumi:"logStoreDay"`
 	// The ID of the data asset.
 	ParentId pulumi.StringPtrOutput `pulumi:"parentId"`
@@ -236,7 +238,9 @@ type dataLimitState struct {
 	EngineType *string `pulumi:"engineType"`
 	// The lang.
 	Lang *string `pulumi:"lang"`
-	// The retention period of raw logs after you enable the log auditing feature. Unit: day. Valid values: `180`, `30`, `365`, `90`. **NOTE:** The`logStoreDay` is valid when the `auditStatus` is `1`.
+	// The retention period of raw logs after you enable the log auditing feature. Unit: day. Valid values: `180`, `30`, `365`, `90`.
+	//
+	// > **NOTE:** The`logStoreDay` is valid when the `auditStatus` is `1`.
 	LogStoreDay *int `pulumi:"logStoreDay"`
 	// The ID of the data asset.
 	ParentId *string `pulumi:"parentId"`
@@ -259,7 +263,9 @@ type DataLimitState struct {
 	EngineType pulumi.StringPtrInput
 	// The lang.
 	Lang pulumi.StringPtrInput
-	// The retention period of raw logs after you enable the log auditing feature. Unit: day. Valid values: `180`, `30`, `365`, `90`. **NOTE:** The`logStoreDay` is valid when the `auditStatus` is `1`.
+	// The retention period of raw logs after you enable the log auditing feature. Unit: day. Valid values: `180`, `30`, `365`, `90`.
+	//
+	// > **NOTE:** The`logStoreDay` is valid when the `auditStatus` is `1`.
 	LogStoreDay pulumi.IntPtrInput
 	// The ID of the data asset.
 	ParentId pulumi.StringPtrInput
@@ -292,7 +298,9 @@ type dataLimitArgs struct {
 	EngineType *string `pulumi:"engineType"`
 	// The lang.
 	Lang *string `pulumi:"lang"`
-	// The retention period of raw logs after you enable the log auditing feature. Unit: day. Valid values: `180`, `30`, `365`, `90`. **NOTE:** The`logStoreDay` is valid when the `auditStatus` is `1`.
+	// The retention period of raw logs after you enable the log auditing feature. Unit: day. Valid values: `180`, `30`, `365`, `90`.
+	//
+	// > **NOTE:** The`logStoreDay` is valid when the `auditStatus` is `1`.
 	LogStoreDay *int `pulumi:"logStoreDay"`
 	// The ID of the data asset.
 	ParentId *string `pulumi:"parentId"`
@@ -316,7 +324,9 @@ type DataLimitArgs struct {
 	EngineType pulumi.StringPtrInput
 	// The lang.
 	Lang pulumi.StringPtrInput
-	// The retention period of raw logs after you enable the log auditing feature. Unit: day. Valid values: `180`, `30`, `365`, `90`. **NOTE:** The`logStoreDay` is valid when the `auditStatus` is `1`.
+	// The retention period of raw logs after you enable the log auditing feature. Unit: day. Valid values: `180`, `30`, `365`, `90`.
+	//
+	// > **NOTE:** The`logStoreDay` is valid when the `auditStatus` is `1`.
 	LogStoreDay pulumi.IntPtrInput
 	// The ID of the data asset.
 	ParentId pulumi.StringPtrInput
@@ -434,7 +444,9 @@ func (o DataLimitOutput) Lang() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DataLimit) pulumi.StringPtrOutput { return v.Lang }).(pulumi.StringPtrOutput)
 }
 
-// The retention period of raw logs after you enable the log auditing feature. Unit: day. Valid values: `180`, `30`, `365`, `90`. **NOTE:** The`logStoreDay` is valid when the `auditStatus` is `1`.
+// The retention period of raw logs after you enable the log auditing feature. Unit: day. Valid values: `180`, `30`, `365`, `90`.
+//
+// > **NOTE:** The`logStoreDay` is valid when the `auditStatus` is `1`.
 func (o DataLimitOutput) LogStoreDay() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DataLimit) pulumi.IntPtrOutput { return v.LogStoreDay }).(pulumi.IntPtrOutput)
 }

@@ -73,7 +73,7 @@ class GetEndpointGroupsResult:
     @pulumi.getter
     def groups(self) -> Sequence['outputs.GetEndpointGroupsGroupResult']:
         """
-        A list of Ga Endpoint Groups. Each element contains the following attributes:
+        A list of Ga Endpoint Groups.
         """
         return pulumi.get(self, "groups")
 
@@ -94,7 +94,7 @@ class GetEndpointGroupsResult:
     @pulumi.getter(name="listenerId")
     def listener_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the listener that is associated with the endpoint group.
+        (String) The ID of the listener that is associated with the endpoint group.
         """
         return pulumi.get(self, "listener_id")
 
@@ -107,7 +107,7 @@ class GetEndpointGroupsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Endpoint Group names.
+        (List) A list of Endpoint Group names.
         """
         return pulumi.get(self, "names")
 
@@ -120,7 +120,7 @@ class GetEndpointGroupsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the endpoint group.
+        (String) The status of the endpoint group.
         """
         return pulumi.get(self, "status")
 

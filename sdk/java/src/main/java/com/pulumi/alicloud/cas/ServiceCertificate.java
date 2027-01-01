@@ -150,14 +150,32 @@ public class ServiceCertificate extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.cert);
     }
     /**
-     * A custom name for the certificate. The name can be up to 64 characters long and can contain any character type, such as letters, numbers, and underscores. **NOTE:** From version 1.260.1, `certificateName` can be modified.
+     * (String, Available since v2.3.0) The global certificate identifier in the format of &#34;id+region&#34;, e.g. &#34;13781326-cn-hangzhou&#34;.
+     * 
+     */
+    @Export(name="certIdentifier", refs={String.class}, tree="[0]")
+    private Output<String> certIdentifier;
+
+    /**
+     * @return (String, Available since v2.3.0) The global certificate identifier in the format of &#34;id+region&#34;, e.g. &#34;13781326-cn-hangzhou&#34;.
+     * 
+     */
+    public Output<String> certIdentifier() {
+        return this.certIdentifier;
+    }
+    /**
+     * A custom name for the certificate. The name can be up to 64 characters long and can contain any character type, such as letters, numbers, and underscores.
+     * 
+     * &gt; **NOTE:** From version 1.260.1, `certificateName` can be modified.
      * 
      */
     @Export(name="certificateName", refs={String.class}, tree="[0]")
     private Output<String> certificateName;
 
     /**
-     * @return A custom name for the certificate. The name can be up to 64 characters long and can contain any character type, such as letters, numbers, and underscores. **NOTE:** From version 1.260.1, `certificateName` can be modified.
+     * @return A custom name for the certificate. The name can be up to 64 characters long and can contain any character type, such as letters, numbers, and underscores.
+     * 
+     * &gt; **NOTE:** From version 1.260.1, `certificateName` can be modified.
      * 
      */
     public Output<String> certificateName() {
@@ -222,14 +240,14 @@ public class ServiceCertificate extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.keyWo);
     }
     /**
-     * The version of the write-only private key. The write-only private key is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `keyWo` value.
+     * The version of the write-only private key. The write-only private key is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `keyWo` value. This parameter must be specified together with `keyWo`.
      * 
      */
     @Export(name="keyWoVersion", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> keyWoVersion;
 
     /**
-     * @return The version of the write-only private key. The write-only private key is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `keyWo` value.
+     * @return The version of the write-only private key. The write-only private key is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `keyWo` value. This parameter must be specified together with `keyWo`.
      * 
      */
     public Output<Optional<Integer>> keyWoVersion() {

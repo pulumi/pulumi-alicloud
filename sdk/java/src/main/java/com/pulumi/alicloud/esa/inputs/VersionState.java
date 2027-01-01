@@ -17,14 +17,14 @@ public final class VersionState extends com.pulumi.resources.ResourceArgs {
     public static final VersionState Empty = new VersionState();
 
     /**
-     * The creation time. The date format follows ISO8601 notation and uses UTC time. The format is yyyy-MM-ddTHH:mm:ssZ.
+     * (String) The creation time. The date format follows ISO8601 notation and uses UTC time. The format is yyyy-MM-ddTHH:mm:ssZ.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time. The date format follows ISO8601 notation and uses UTC time. The format is yyyy-MM-ddTHH:mm:ssZ.
+     * @return (String) The creation time. The date format follows ISO8601 notation and uses UTC time. The format is yyyy-MM-ddTHH:mm:ssZ.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -47,14 +47,14 @@ public final class VersionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
      * 
      */
     @Import(name="originVersion")
     private @Nullable Output<Integer> originVersion;
 
     /**
-     * @return The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+     * @return The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
      * 
      */
     public Optional<Output<Integer>> originVersion() {
@@ -77,14 +77,14 @@ public final class VersionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+     * (Int) The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
      * 
      */
     @Import(name="siteVersion")
     private @Nullable Output<Integer> siteVersion;
 
     /**
-     * @return The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+     * @return (Int) The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
      * 
      */
     public Optional<Output<Integer>> siteVersion() {
@@ -92,14 +92,14 @@ public final class VersionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Site version status:：`online`.：`configuring`._faild`：`configureFaild`.
+     * (String) Site version status: `online`, `configuring`, `faild`, `configureFaild`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Site version status:：`online`.：`configuring`._faild`：`configureFaild`.
+     * @return (String) Site version status: `online`, `configuring`, `faild`, `configureFaild`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -136,7 +136,7 @@ public final class VersionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time. The date format follows ISO8601 notation and uses UTC time. The format is yyyy-MM-ddTHH:mm:ssZ.
+         * @param createTime (String) The creation time. The date format follows ISO8601 notation and uses UTC time. The format is yyyy-MM-ddTHH:mm:ssZ.
          * 
          * @return builder
          * 
@@ -147,7 +147,7 @@ public final class VersionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time. The date format follows ISO8601 notation and uses UTC time. The format is yyyy-MM-ddTHH:mm:ssZ.
+         * @param createTime (String) The creation time. The date format follows ISO8601 notation and uses UTC time. The format is yyyy-MM-ddTHH:mm:ssZ.
          * 
          * @return builder
          * 
@@ -178,7 +178,7 @@ public final class VersionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param originVersion The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+         * @param originVersion The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
          * 
          * @return builder
          * 
@@ -189,7 +189,7 @@ public final class VersionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param originVersion The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+         * @param originVersion The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
          * 
          * @return builder
          * 
@@ -220,7 +220,7 @@ public final class VersionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param siteVersion The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+         * @param siteVersion (Int) The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
          * 
          * @return builder
          * 
@@ -231,7 +231,7 @@ public final class VersionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param siteVersion The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+         * @param siteVersion (Int) The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
          * 
          * @return builder
          * 
@@ -241,7 +241,7 @@ public final class VersionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Site version status:：`online`.：`configuring`._faild`：`configureFaild`.
+         * @param status (String) Site version status: `online`, `configuring`, `faild`, `configureFaild`.
          * 
          * @return builder
          * 
@@ -252,7 +252,7 @@ public final class VersionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Site version status:：`online`.：`configuring`._faild`：`configureFaild`.
+         * @param status (String) Site version status: `online`, `configuring`, `faild`, `configureFaild`.
          * 
          * @return builder
          * 

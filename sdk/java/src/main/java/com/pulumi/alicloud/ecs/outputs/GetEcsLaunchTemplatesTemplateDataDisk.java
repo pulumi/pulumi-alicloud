@@ -13,98 +13,98 @@ import java.util.Objects;
 @CustomType
 public final class GetEcsLaunchTemplatesTemplateDataDisk {
     /**
-     * @return The category of the system disk.
+     * @return (String) The category of the system disk.
      * 
      */
     private String category;
     /**
-     * @return Specifies whether to release the system disk when the instance is released.
+     * @return (Bool) Specifies whether to release the system disk when the instance is released.
      * 
      */
     private Boolean deleteWithInstance;
     /**
-     * @return System disk description.
+     * @return (String) System disk description.
      * 
      */
     private String description;
     /**
-     * @return Encrypted the data in this disk.
+     * @return (Bool) Encrypted the data in this disk.
      * 
      */
     private Boolean encrypted;
     /**
-     * @return System disk name.
+     * @return (String) System disk name.
      * 
      */
     private String name;
     /**
-     * @return The performance level of the ESSD used as the system disk.
+     * @return (String) The performance level of the ESSD used as the system disk.
      * 
      */
     private String performanceLevel;
     /**
-     * @return Size of the system disk, measured in GB.
+     * @return (Int) Size of the system disk, measured in GB.
      * 
      */
     private Integer size;
     /**
-     * @return The snapshot ID used to initialize the data disk. If the size specified by snapshot is greater that the size of the disk, use the size specified by snapshot as the size of the data disk.
+     * @return (String) The snapshot ID used to initialize the data disk. If the size specified by snapshot is greater that the size of the disk, use the size specified by snapshot as the size of the data disk.
      * 
      */
     private String snapshotId;
 
     private GetEcsLaunchTemplatesTemplateDataDisk() {}
     /**
-     * @return The category of the system disk.
+     * @return (String) The category of the system disk.
      * 
      */
     public String category() {
         return this.category;
     }
     /**
-     * @return Specifies whether to release the system disk when the instance is released.
+     * @return (Bool) Specifies whether to release the system disk when the instance is released.
      * 
      */
     public Boolean deleteWithInstance() {
         return this.deleteWithInstance;
     }
     /**
-     * @return System disk description.
+     * @return (String) System disk description.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return Encrypted the data in this disk.
+     * @return (Bool) Encrypted the data in this disk.
      * 
      */
     public Boolean encrypted() {
         return this.encrypted;
     }
     /**
-     * @return System disk name.
+     * @return (String) System disk name.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return The performance level of the ESSD used as the system disk.
+     * @return (String) The performance level of the ESSD used as the system disk.
      * 
      */
     public String performanceLevel() {
         return this.performanceLevel;
     }
     /**
-     * @return Size of the system disk, measured in GB.
+     * @return (Int) Size of the system disk, measured in GB.
      * 
      */
     public Integer size() {
         return this.size;
     }
     /**
-     * @return The snapshot ID used to initialize the data disk. If the size specified by snapshot is greater that the size of the disk, use the size specified by snapshot as the size of the data disk.
+     * @return (String) The snapshot ID used to initialize the data disk. If the size specified by snapshot is greater that the size of the disk, use the size specified by snapshot as the size of the data disk.
      * 
      */
     public String snapshotId() {

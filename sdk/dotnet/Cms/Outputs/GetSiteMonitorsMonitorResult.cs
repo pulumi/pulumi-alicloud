@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Cms.Outputs
     public sealed class GetSiteMonitorsMonitorResult
     {
         /// <summary>
-        /// Address.
+        /// (String) Address.
         /// </summary>
         public readonly string Address;
         /// <summary>
-        /// CreateTime.
+        /// (String) CreateTime.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// Monitoring frequency.
+        /// (String) Monitoring frequency.
         /// </summary>
         public readonly string Interval;
         /// <summary>
@@ -30,11 +30,19 @@ namespace Pulumi.AliCloud.Cms.Outputs
         /// </summary>
         public readonly string TaskId;
         /// <summary>
-        /// Task Name.
+        /// (String) Task Name.
         /// </summary>
         public readonly string TaskName;
         /// <summary>
-        /// Task Type.
+        /// The site monitoring task probe type. Supported values:
+        /// - `HTTP`: HTTP probe.
+        /// - `PING`: PING probe.
+        /// - `TCP`: TCP probe.
+        /// - `UDP`: UDP probe.
+        /// - `DNS`: DNS probe.
+        /// - `SMTP`: SMTP probe.
+        /// - `POP3`: POP3 probe.
+        /// - `FTP`: FTP probe.
         /// </summary>
         public readonly string TaskType;
 

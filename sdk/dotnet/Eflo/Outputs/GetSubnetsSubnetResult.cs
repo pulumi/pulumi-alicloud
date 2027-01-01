@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.Eflo.Outputs
     public sealed class GetSubnetsSubnetResult
     {
         /// <summary>
-        /// Network segment
+        /// (String) Network segment
         /// </summary>
         public readonly string Cidr;
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// Modification time
+        /// (String) Modification time
         /// </summary>
         public readonly string GmtModified;
         /// <summary>
-        /// The ID of the resource.
+        /// (String) The ID of the resource.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Error message
+        /// (String) Error message
         /// </summary>
         public readonly string Message;
         /// <summary>
@@ -38,7 +38,7 @@ namespace Pulumi.AliCloud.Eflo.Outputs
         /// </summary>
         public readonly string ResourceGroupId;
         /// <summary>
-        /// The status of the resource.
+        /// The status of the resource. Valid values: `Available`, `Not Available`, `Executing`, `Deleting`.
         /// </summary>
         public readonly string Status;
         /// <summary>
@@ -52,8 +52,8 @@ namespace Pulumi.AliCloud.Eflo.Outputs
         /// <summary>
         /// Eflo subnet usage type, optional value:
         /// - General type is not filled in
-        /// - OOB:OOB type
-        /// - LB: LB type
+        /// - `OOB`:OOB type
+        /// - `LB`: LB type
         /// </summary>
         public readonly string Type;
         /// <summary>

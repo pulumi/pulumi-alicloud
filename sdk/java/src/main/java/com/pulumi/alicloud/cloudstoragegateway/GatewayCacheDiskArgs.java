@@ -18,14 +18,18 @@ public final class GatewayCacheDiskArgs extends com.pulumi.resources.ResourceArg
     public static final GatewayCacheDiskArgs Empty = new GatewayCacheDiskArgs();
 
     /**
-     * The type of the cache disk. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`. **NOTE:** From version 1.227.0, `cacheDiskCategory` can be set to `cloudEssd`.
+     * The type of the cache disk. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`.
+     * 
+     * &gt; **NOTE:** From version 1.227.0, `cacheDiskCategory` can be set to `cloudEssd`.
      * 
      */
     @Import(name="cacheDiskCategory")
     private @Nullable Output<String> cacheDiskCategory;
 
     /**
-     * @return The type of the cache disk. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`. **NOTE:** From version 1.227.0, `cacheDiskCategory` can be set to `cloudEssd`.
+     * @return The type of the cache disk. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`.
+     * 
+     * &gt; **NOTE:** From version 1.227.0, `cacheDiskCategory` can be set to `cloudEssd`.
      * 
      */
     public Optional<Output<String>> cacheDiskCategory() {
@@ -63,14 +67,18 @@ public final class GatewayCacheDiskArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The performance level (PL) of the Enterprise SSD (ESSD). Valid values: `PL1`, `PL2`, `PL3`. **NOTE:** If `cacheDiskCategory` is set to `cloudEssd`, `performanceLevel` is required.
+     * The performance level (PL) of the Enterprise SSD (ESSD). Valid values: `PL1`, `PL2`, `PL3`.
+     * 
+     * &gt; **NOTE:** If `cacheDiskCategory` is set to `cloudEssd`, `performanceLevel` is required.
      * 
      */
     @Import(name="performanceLevel")
     private @Nullable Output<String> performanceLevel;
 
     /**
-     * @return The performance level (PL) of the Enterprise SSD (ESSD). Valid values: `PL1`, `PL2`, `PL3`. **NOTE:** If `cacheDiskCategory` is set to `cloudEssd`, `performanceLevel` is required.
+     * @return The performance level (PL) of the Enterprise SSD (ESSD). Valid values: `PL1`, `PL2`, `PL3`.
+     * 
+     * &gt; **NOTE:** If `cacheDiskCategory` is set to `cloudEssd`, `performanceLevel` is required.
      * 
      */
     public Optional<Output<String>> performanceLevel() {
@@ -105,7 +113,9 @@ public final class GatewayCacheDiskArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param cacheDiskCategory The type of the cache disk. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`. **NOTE:** From version 1.227.0, `cacheDiskCategory` can be set to `cloudEssd`.
+         * @param cacheDiskCategory The type of the cache disk. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`.
+         * 
+         * &gt; **NOTE:** From version 1.227.0, `cacheDiskCategory` can be set to `cloudEssd`.
          * 
          * @return builder
          * 
@@ -116,7 +126,9 @@ public final class GatewayCacheDiskArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param cacheDiskCategory The type of the cache disk. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`. **NOTE:** From version 1.227.0, `cacheDiskCategory` can be set to `cloudEssd`.
+         * @param cacheDiskCategory The type of the cache disk. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`.
+         * 
+         * &gt; **NOTE:** From version 1.227.0, `cacheDiskCategory` can be set to `cloudEssd`.
          * 
          * @return builder
          * 
@@ -168,7 +180,9 @@ public final class GatewayCacheDiskArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param performanceLevel The performance level (PL) of the Enterprise SSD (ESSD). Valid values: `PL1`, `PL2`, `PL3`. **NOTE:** If `cacheDiskCategory` is set to `cloudEssd`, `performanceLevel` is required.
+         * @param performanceLevel The performance level (PL) of the Enterprise SSD (ESSD). Valid values: `PL1`, `PL2`, `PL3`.
+         * 
+         * &gt; **NOTE:** If `cacheDiskCategory` is set to `cloudEssd`, `performanceLevel` is required.
          * 
          * @return builder
          * 
@@ -179,7 +193,9 @@ public final class GatewayCacheDiskArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param performanceLevel The performance level (PL) of the Enterprise SSD (ESSD). Valid values: `PL1`, `PL2`, `PL3`. **NOTE:** If `cacheDiskCategory` is set to `cloudEssd`, `performanceLevel` is required.
+         * @param performanceLevel The performance level (PL) of the Enterprise SSD (ESSD). Valid values: `PL1`, `PL2`, `PL3`.
+         * 
+         * &gt; **NOTE:** If `cacheDiskCategory` is set to `cloudEssd`, `performanceLevel` is required.
          * 
          * @return builder
          * 

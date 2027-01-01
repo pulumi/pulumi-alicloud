@@ -56,6 +56,9 @@ class GetPhysicalConnectionsResult:
     @_builtins.property
     @pulumi.getter
     def connections(self) -> Sequence['outputs.GetPhysicalConnectionsConnectionResult']:
+        """
+        A list of Express Connect Physical Connections.
+        """
         return pulumi.get(self, "connections")
 
     @_builtins.property
@@ -84,6 +87,9 @@ class GetPhysicalConnectionsResult:
     @_builtins.property
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
+        """
+        (List) A list of Physical Connection names.
+        """
         return pulumi.get(self, "names")
 
     @_builtins.property
@@ -94,6 +100,9 @@ class GetPhysicalConnectionsResult:
     @_builtins.property
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
+        """
+        (String) Resources on Behalf of a State of the Resource Attribute Field.
+        """
         return pulumi.get(self, "status")
 
 
@@ -122,7 +131,7 @@ def get_physical_connections(ids: Optional[Sequence[_builtins.str]] = None,
     """
     This data source provides the Express Connect Physical Connections of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.132.0+.
+    > **NOTE:** Available since v1.132.0.
 
     ## Example Usage
 
@@ -143,7 +152,7 @@ def get_physical_connections(ids: Optional[Sequence[_builtins.str]] = None,
     :param _builtins.bool include_reservation_data: The include reservation data.
     :param _builtins.str name_regex: A regex string to filter results by Physical Connection name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str status: Resources on Behalf of a State of the Resource Attribute Field. Valid values: `Canceled`, `Enabled`, `Terminated`.
+    :param _builtins.str status: Resources on Behalf of a State of the Resource Attribute Field. Valid values: `Allocated`, `Allocating`, `Allocation Failed`, `Approved`, `Canceled`, `Confirmed`, `Enabled`, `Initial`, `Rejected`, `Terminated`.
     """
     __args__ = dict()
     __args__['ids'] = ids
@@ -172,7 +181,7 @@ def get_physical_connections_output(ids: pulumi.Input[Optional[Sequence[pulumi.I
     """
     This data source provides the Express Connect Physical Connections of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.132.0+.
+    > **NOTE:** Available since v1.132.0.
 
     ## Example Usage
 
@@ -193,7 +202,7 @@ def get_physical_connections_output(ids: pulumi.Input[Optional[Sequence[pulumi.I
     :param _builtins.bool include_reservation_data: The include reservation data.
     :param _builtins.str name_regex: A regex string to filter results by Physical Connection name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str status: Resources on Behalf of a State of the Resource Attribute Field. Valid values: `Canceled`, `Enabled`, `Terminated`.
+    :param _builtins.str status: Resources on Behalf of a State of the Resource Attribute Field. Valid values: `Allocated`, `Allocating`, `Allocation Failed`, `Approved`, `Canceled`, `Confirmed`, `Enabled`, `Initial`, `Rejected`, `Terminated`.
     """
     __args__ = dict()
     __args__['ids'] = ids

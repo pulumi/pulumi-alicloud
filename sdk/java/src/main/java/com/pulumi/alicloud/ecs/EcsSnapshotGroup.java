@@ -170,28 +170,28 @@ public class EcsSnapshotGroup extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.description);
     }
     /**
-     * The ID of disk for which to create snapshots. You can specify multiple disk IDs across instances with the same zone.
+     * The ID of disk for which to create snapshots. You can specify multiple disk IDs across instances with the same zone. It conflicts with `excludeDiskId`.
      * 
      */
     @Export(name="diskIds", refs={List.class,String.class}, tree="[0,1]")
     private Output</* @Nullable */ List<String>> diskIds;
 
     /**
-     * @return The ID of disk for which to create snapshots. You can specify multiple disk IDs across instances with the same zone.
+     * @return The ID of disk for which to create snapshots. You can specify multiple disk IDs across instances with the same zone. It conflicts with `excludeDiskId`.
      * 
      */
     public Output<Optional<List<String>>> diskIds() {
         return Codegen.optional(this.diskIds);
     }
     /**
-     * The ID of disk N for which you do not need to create snapshots. After this parameter is specified, the created snapshot-consistent group does not contain snapshots of the disk.
+     * The ID of disk N for which you do not need to create snapshots. After this parameter is specified, the created snapshot-consistent group does not contain snapshots of the disk. It conflicts with `diskId`.
      * 
      */
     @Export(name="excludeDiskIds", refs={List.class,String.class}, tree="[0,1]")
     private Output</* @Nullable */ List<String>> excludeDiskIds;
 
     /**
-     * @return The ID of disk N for which you do not need to create snapshots. After this parameter is specified, the created snapshot-consistent group does not contain snapshots of the disk.
+     * @return The ID of disk N for which you do not need to create snapshots. After this parameter is specified, the created snapshot-consistent group does not contain snapshots of the disk. It conflicts with `diskId`.
      * 
      */
     public Output<Optional<List<String>>> excludeDiskIds() {
@@ -268,14 +268,14 @@ public class EcsSnapshotGroup extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.snapshotGroupName);
     }
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Output<String> status() {

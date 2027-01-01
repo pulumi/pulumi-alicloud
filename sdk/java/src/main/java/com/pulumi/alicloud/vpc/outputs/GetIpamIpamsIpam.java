@@ -13,27 +13,27 @@ import java.util.Objects;
 @CustomType
 public final class GetIpamIpamsIpam {
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     private String createTime;
     /**
-     * @return After an IPAM is created, the association between the resource discovery created by the system by default and the IPAM.
+     * @return (String) After an IPAM is created, the association between the resource discovery created by the system by default and the IPAM.
      * 
      */
     private String defaultResourceDiscoveryAssociationId;
     /**
-     * @return After IPAM is created, the system creates resource discovery by default.
+     * @return (String) After IPAM is created, the system creates resource discovery by default.
      * 
      */
     private String defaultResourceDiscoveryId;
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     private String id;
     /**
-     * @return The description of IPAM.It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with &#39;http: // &#39;or &#39;https. If the description is not filled in, it is blank. The default value is blank.
+     * @return (String) The description of IPAM.It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with `http://` or `https`. If the description is not filled in, it is blank. The default value is blank.
      * 
      */
     private String ipamDescription;
@@ -48,22 +48,22 @@ public final class GetIpamIpamsIpam {
      */
     private String ipamName;
     /**
-     * @return After an IPAM is created, the scope of the private network IPAM created by the system by default.
+     * @return (String) After an IPAM is created, the scope of the private network IPAM created by the system by default.
      * 
      */
     private String privateDefaultScopeId;
     /**
-     * @return After an IPAM is created, the public network IPAM is created by default.
+     * @return (String) After an IPAM is created, the public network IPAM is created by default.
      * 
      */
     private String publicDefaultScopeId;
     /**
-     * @return The region ID of the resource.
+     * @return (String) The region ID of the resource.
      * 
      */
     private String regionId;
     /**
-     * @return The number of resource discovery objects associated with IPAM.
+     * @return (Int) The number of resource discovery objects associated with IPAM.
      * 
      */
     private Integer resourceDiscoveryAssociationCount;
@@ -73,7 +73,7 @@ public final class GetIpamIpamsIpam {
      */
     private String resourceGroupId;
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     private String status;
@@ -85,35 +85,35 @@ public final class GetIpamIpamsIpam {
 
     private GetIpamIpamsIpam() {}
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return After an IPAM is created, the association between the resource discovery created by the system by default and the IPAM.
+     * @return (String) After an IPAM is created, the association between the resource discovery created by the system by default and the IPAM.
      * 
      */
     public String defaultResourceDiscoveryAssociationId() {
         return this.defaultResourceDiscoveryAssociationId;
     }
     /**
-     * @return After IPAM is created, the system creates resource discovery by default.
+     * @return (String) After IPAM is created, the system creates resource discovery by default.
      * 
      */
     public String defaultResourceDiscoveryId() {
         return this.defaultResourceDiscoveryId;
     }
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The description of IPAM.It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with &#39;http: // &#39;or &#39;https. If the description is not filled in, it is blank. The default value is blank.
+     * @return (String) The description of IPAM.It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with `http://` or `https`. If the description is not filled in, it is blank. The default value is blank.
      * 
      */
     public String ipamDescription() {
@@ -134,28 +134,28 @@ public final class GetIpamIpamsIpam {
         return this.ipamName;
     }
     /**
-     * @return After an IPAM is created, the scope of the private network IPAM created by the system by default.
+     * @return (String) After an IPAM is created, the scope of the private network IPAM created by the system by default.
      * 
      */
     public String privateDefaultScopeId() {
         return this.privateDefaultScopeId;
     }
     /**
-     * @return After an IPAM is created, the public network IPAM is created by default.
+     * @return (String) After an IPAM is created, the public network IPAM is created by default.
      * 
      */
     public String publicDefaultScopeId() {
         return this.publicDefaultScopeId;
     }
     /**
-     * @return The region ID of the resource.
+     * @return (String) The region ID of the resource.
      * 
      */
     public String regionId() {
         return this.regionId;
     }
     /**
-     * @return The number of resource discovery objects associated with IPAM.
+     * @return (Int) The number of resource discovery objects associated with IPAM.
      * 
      */
     public Integer resourceDiscoveryAssociationCount() {
@@ -169,7 +169,7 @@ public final class GetIpamIpamsIpam {
         return this.resourceGroupId;
     }
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public String status() {

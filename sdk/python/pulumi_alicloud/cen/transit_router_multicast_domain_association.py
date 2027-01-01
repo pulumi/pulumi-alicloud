@@ -80,7 +80,7 @@ class _TransitRouterMulticastDomainAssociationState:
         """
         Input properties used for looking up and filtering TransitRouterMulticastDomainAssociation resources.
 
-        :param pulumi.Input[_builtins.str] status: The status of the Transit Router Multicast Domain Association.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Transit Router Multicast Domain Association.
         :param pulumi.Input[_builtins.str] transit_router_attachment_id: The ID of the VPC connection.
         :param pulumi.Input[_builtins.str] transit_router_multicast_domain_id: The ID of the multicast domain.
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of the vSwitch.
@@ -98,7 +98,7 @@ class _TransitRouterMulticastDomainAssociationState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the Transit Router Multicast Domain Association.
+        (String) The status of the Transit Router Multicast Domain Association.
         """
         return pulumi.get(self, "status")
 
@@ -347,7 +347,7 @@ class TransitRouterMulticastDomainAssociation(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] status: The status of the Transit Router Multicast Domain Association.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Transit Router Multicast Domain Association.
         :param pulumi.Input[_builtins.str] transit_router_attachment_id: The ID of the VPC connection.
         :param pulumi.Input[_builtins.str] transit_router_multicast_domain_id: The ID of the multicast domain.
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of the vSwitch.
@@ -380,7 +380,7 @@ class TransitRouterMulticastDomainAssociation(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the Transit Router Multicast Domain Association.
+        (String) The status of the Transit Router Multicast Domain Association.
         """
         return pulumi.get(self, "status")
 

@@ -116,8 +116,8 @@ class _RouteEntryState:
         :param pulumi.Input[_builtins.str] next_hop: The next hop of the destination route.
         :param pulumi.Input[_builtins.bool] publish_vpc: Whether to issue the destination route to the VPC.
         :param pulumi.Input[_builtins.str] route_dest: The destination network segment of the destination route.
-        :param pulumi.Input[_builtins.str] route_entry_type: (Available since v1.161.0) The type of the vpn route entry.
-        :param pulumi.Input[_builtins.str] status: (Available since v1.161.0) The status of the vpn route entry.
+        :param pulumi.Input[_builtins.str] route_entry_type: (String, Available since v1.161.0) The type of the vpn route entry.
+        :param pulumi.Input[_builtins.str] status: (String, Available since v1.161.0) The status of the vpn route entry.
         :param pulumi.Input[_builtins.str] vpn_gateway_id: The id of the vpn gateway.
         :param pulumi.Input[_builtins.int] weight: The value should be 0 or 100.
         """
@@ -176,7 +176,7 @@ class _RouteEntryState:
     @pulumi.getter(name="routeEntryType")
     def route_entry_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.161.0) The type of the vpn route entry.
+        (String, Available since v1.161.0) The type of the vpn route entry.
         """
         return pulumi.get(self, "route_entry_type")
 
@@ -188,7 +188,7 @@ class _RouteEntryState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.161.0) The status of the vpn route entry.
+        (String, Available since v1.161.0) The status of the vpn route entry.
         """
         return pulumi.get(self, "status")
 
@@ -556,8 +556,8 @@ class RouteEntry(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] next_hop: The next hop of the destination route.
         :param pulumi.Input[_builtins.bool] publish_vpc: Whether to issue the destination route to the VPC.
         :param pulumi.Input[_builtins.str] route_dest: The destination network segment of the destination route.
-        :param pulumi.Input[_builtins.str] route_entry_type: (Available since v1.161.0) The type of the vpn route entry.
-        :param pulumi.Input[_builtins.str] status: (Available since v1.161.0) The status of the vpn route entry.
+        :param pulumi.Input[_builtins.str] route_entry_type: (String, Available since v1.161.0) The type of the vpn route entry.
+        :param pulumi.Input[_builtins.str] status: (String, Available since v1.161.0) The status of the vpn route entry.
         :param pulumi.Input[_builtins.str] vpn_gateway_id: The id of the vpn gateway.
         :param pulumi.Input[_builtins.int] weight: The value should be 0 or 100.
         """
@@ -622,7 +622,7 @@ class RouteEntry(pulumi.CustomResource):
     @pulumi.getter(name="routeEntryType")
     def route_entry_type(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.161.0) The type of the vpn route entry.
+        (String, Available since v1.161.0) The type of the vpn route entry.
         """
         return pulumi.get(self, "route_entry_type")
 
@@ -630,7 +630,7 @@ class RouteEntry(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.161.0) The status of the vpn route entry.
+        (String, Available since v1.161.0) The status of the vpn route entry.
         """
         return pulumi.get(self, "status")
 

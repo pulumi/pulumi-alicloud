@@ -30,8 +30,8 @@ class EipArgs:
         The set of arguments for constructing a Eip resource.
 
         :param pulumi.Input[_builtins.str] ens_region_id: Ens node ID.
-        :param pulumi.Input[_builtins.str] internet_charge_type: The metering method of the EIP. Valid value: `95BandwidthByMonth`.
-        :param pulumi.Input[_builtins.str] payment_type: The billing method of the EIP. Valid value: `PayAsYouGo`.
+        :param pulumi.Input[_builtins.str] internet_charge_type: The metering method of the EIP. Valid value: `95BandwidthByMonth`. Valid values: `95BandwidthByMonth`.
+        :param pulumi.Input[_builtins.str] payment_type: The billing method of the EIP. Valid value: `PayAsYouGo`. Valid values: `PayAsYouGo`.
         :param pulumi.Input[_builtins.int] bandwidth: The maximum bandwidth of the EIP. Default value: `5`. Valid values: `5` to `10000`. Unit: Mbit/s.
         :param pulumi.Input[_builtins.str] description: The description of the EIP.
         :param pulumi.Input[_builtins.str] eip_name: The name of the EIP.
@@ -65,7 +65,7 @@ class EipArgs:
     @pulumi.getter(name="internetChargeType")
     def internet_charge_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The metering method of the EIP. Valid value: `95BandwidthByMonth`.
+        The metering method of the EIP. Valid value: `95BandwidthByMonth`. Valid values: `95BandwidthByMonth`.
         """
         return pulumi.get(self, "internet_charge_type")
 
@@ -77,7 +77,7 @@ class EipArgs:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The billing method of the EIP. Valid value: `PayAsYouGo`.
+        The billing method of the EIP. Valid value: `PayAsYouGo`. Valid values: `PayAsYouGo`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -150,14 +150,14 @@ class _EipState:
         Input properties used for looking up and filtering Eip resources.
 
         :param pulumi.Input[_builtins.int] bandwidth: The maximum bandwidth of the EIP. Default value: `5`. Valid values: `5` to `10000`. Unit: Mbit/s.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the EIP instance.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the EIP instance.
         :param pulumi.Input[_builtins.str] description: The description of the EIP.
         :param pulumi.Input[_builtins.str] eip_name: The name of the EIP.
         :param pulumi.Input[_builtins.str] ens_region_id: Ens node ID.
-        :param pulumi.Input[_builtins.str] internet_charge_type: The metering method of the EIP. Valid value: `95BandwidthByMonth`.
+        :param pulumi.Input[_builtins.str] internet_charge_type: The metering method of the EIP. Valid value: `95BandwidthByMonth`. Valid values: `95BandwidthByMonth`.
         :param pulumi.Input[_builtins.str] isp: The Internet service provider. Valid value: `cmcc`, `unicom`, `telecom`.
-        :param pulumi.Input[_builtins.str] payment_type: The billing method of the EIP. Valid value: `PayAsYouGo`.
-        :param pulumi.Input[_builtins.str] status: The status of the EIP.
+        :param pulumi.Input[_builtins.str] payment_type: The billing method of the EIP. Valid value: `PayAsYouGo`. Valid values: `PayAsYouGo`.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the EIP.
         """
         if bandwidth is not None:
             pulumi.set(__self__, "bandwidth", bandwidth)
@@ -194,7 +194,7 @@ class _EipState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the EIP instance.
+        (String) The creation time of the EIP instance.
         """
         return pulumi.get(self, "create_time")
 
@@ -242,7 +242,7 @@ class _EipState:
     @pulumi.getter(name="internetChargeType")
     def internet_charge_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The metering method of the EIP. Valid value: `95BandwidthByMonth`.
+        The metering method of the EIP. Valid value: `95BandwidthByMonth`. Valid values: `95BandwidthByMonth`.
         """
         return pulumi.get(self, "internet_charge_type")
 
@@ -266,7 +266,7 @@ class _EipState:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The billing method of the EIP. Valid value: `PayAsYouGo`.
+        The billing method of the EIP. Valid value: `PayAsYouGo`. Valid values: `PayAsYouGo`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -278,7 +278,7 @@ class _EipState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the EIP.
+        (String) The status of the EIP.
         """
         return pulumi.get(self, "status")
 
@@ -349,9 +349,9 @@ class Eip(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] description: The description of the EIP.
         :param pulumi.Input[_builtins.str] eip_name: The name of the EIP.
         :param pulumi.Input[_builtins.str] ens_region_id: Ens node ID.
-        :param pulumi.Input[_builtins.str] internet_charge_type: The metering method of the EIP. Valid value: `95BandwidthByMonth`.
+        :param pulumi.Input[_builtins.str] internet_charge_type: The metering method of the EIP. Valid value: `95BandwidthByMonth`. Valid values: `95BandwidthByMonth`.
         :param pulumi.Input[_builtins.str] isp: The Internet service provider. Valid value: `cmcc`, `unicom`, `telecom`.
-        :param pulumi.Input[_builtins.str] payment_type: The billing method of the EIP. Valid value: `PayAsYouGo`.
+        :param pulumi.Input[_builtins.str] payment_type: The billing method of the EIP. Valid value: `PayAsYouGo`. Valid values: `PayAsYouGo`.
         """
         ...
     @overload
@@ -474,14 +474,14 @@ class Eip(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.int] bandwidth: The maximum bandwidth of the EIP. Default value: `5`. Valid values: `5` to `10000`. Unit: Mbit/s.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the EIP instance.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the EIP instance.
         :param pulumi.Input[_builtins.str] description: The description of the EIP.
         :param pulumi.Input[_builtins.str] eip_name: The name of the EIP.
         :param pulumi.Input[_builtins.str] ens_region_id: Ens node ID.
-        :param pulumi.Input[_builtins.str] internet_charge_type: The metering method of the EIP. Valid value: `95BandwidthByMonth`.
+        :param pulumi.Input[_builtins.str] internet_charge_type: The metering method of the EIP. Valid value: `95BandwidthByMonth`. Valid values: `95BandwidthByMonth`.
         :param pulumi.Input[_builtins.str] isp: The Internet service provider. Valid value: `cmcc`, `unicom`, `telecom`.
-        :param pulumi.Input[_builtins.str] payment_type: The billing method of the EIP. Valid value: `PayAsYouGo`.
-        :param pulumi.Input[_builtins.str] status: The status of the EIP.
+        :param pulumi.Input[_builtins.str] payment_type: The billing method of the EIP. Valid value: `PayAsYouGo`. Valid values: `PayAsYouGo`.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the EIP.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -534,7 +534,7 @@ class Eip(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the EIP instance.
+        (String) The creation time of the EIP instance.
         """
         return pulumi.get(self, "create_time")
 
@@ -566,7 +566,7 @@ class Eip(pulumi.CustomResource):
     @pulumi.getter(name="internetChargeType")
     def internet_charge_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The metering method of the EIP. Valid value: `95BandwidthByMonth`.
+        The metering method of the EIP. Valid value: `95BandwidthByMonth`. Valid values: `95BandwidthByMonth`.
         """
         return pulumi.get(self, "internet_charge_type")
 
@@ -582,7 +582,7 @@ class Eip(pulumi.CustomResource):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The billing method of the EIP. Valid value: `PayAsYouGo`.
+        The billing method of the EIP. Valid value: `PayAsYouGo`. Valid values: `PayAsYouGo`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -590,7 +590,7 @@ class Eip(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the EIP.
+        (String) The status of the EIP.
         """
         return pulumi.get(self, "status")
 

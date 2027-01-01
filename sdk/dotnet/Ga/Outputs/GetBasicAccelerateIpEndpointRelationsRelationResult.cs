@@ -22,11 +22,11 @@ namespace Pulumi.AliCloud.Ga.Outputs
         /// </summary>
         public readonly string AcceleratorId;
         /// <summary>
-        /// The name of the Basic Endpoint.
+        /// (String) The name of the Basic Endpoint.
         /// </summary>
         public readonly string BasicEndpointName;
         /// <summary>
-        /// The address of the Basic Endpoint.
+        /// (String) The address of the Basic Endpoint.
         /// </summary>
         public readonly string EndpointAddress;
         /// <summary>
@@ -34,31 +34,31 @@ namespace Pulumi.AliCloud.Ga.Outputs
         /// </summary>
         public readonly string EndpointId;
         /// <summary>
-        /// The sub address of the Basic Endpoint.
+        /// (String) The sub address of the Basic Endpoint.
         /// </summary>
         public readonly string EndpointSubAddress;
         /// <summary>
-        /// The sub address type of the Basic Endpoint.
+        /// (String) The sub address type of the Basic Endpoint.
         /// </summary>
         public readonly string EndpointSubAddressType;
         /// <summary>
-        /// The type of the Basic Endpoint.
+        /// (String) The type of the Basic Endpoint.
         /// </summary>
         public readonly string EndpointType;
         /// <summary>
-        /// The zone id of the Basic Endpoint.
+        /// (String) The zone id of the Basic Endpoint.
         /// </summary>
         public readonly string EndpointZoneId;
         /// <summary>
-        /// The id of the Global Accelerator Basic Accelerate Ip Endpoint Relation. It formats as `&lt;accelerator_id&gt;:&lt;accelerate_ip_id&gt;:&lt;endpoint_id&gt;`.
+        /// (String) The id of the Global Accelerator Basic Accelerate Ip Endpoint Relation. It formats as `&lt;accelerator_id&gt;:&lt;accelerate_ip_id&gt;:&lt;endpoint_id&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The address of the Basic Accelerate IP.
+        /// (String) The address of the Basic Accelerate IP.
         /// </summary>
         public readonly string IpAddress;
         /// <summary>
-        /// The status of the Global Accelerator Basic Accelerate Ip Endpoint Relation. Valid Value: `Active`.
+        /// The status of the Global Accelerator Basic Accelerate Ip Endpoint Relation. Valid Value: `Active`. Valid values: `Active`.
         /// </summary>
         public readonly string Status;
 

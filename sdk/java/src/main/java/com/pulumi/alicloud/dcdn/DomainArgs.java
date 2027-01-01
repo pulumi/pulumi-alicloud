@@ -50,14 +50,14 @@ public final class DomainArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The region of the SSL certificate. This parameter takes effect only when `CertType` is set to `cas`. Default value: **cn-hangzhou**. Valid values: **cn-hangzhou** and **ap-southeast-1**.
+     * The region of the SSL certificate. This parameter takes effect only when `CertType` is set to `cas`. Default value: `cn-hangzhou`. Valid values: `cn-hangzhou` and **ap-southeast-1**.
      * 
      */
     @Import(name="certRegion")
     private @Nullable Output<String> certRegion;
 
     /**
-     * @return The region of the SSL certificate. This parameter takes effect only when `CertType` is set to `cas`. Default value: **cn-hangzhou**. Valid values: **cn-hangzhou** and **ap-southeast-1**.
+     * @return The region of the SSL certificate. This parameter takes effect only when `CertType` is set to `cas`. Default value: `cn-hangzhou`. Valid values: `cn-hangzhou` and **ap-southeast-1**.
      * 
      */
     public Optional<Output<String>> certRegion() {
@@ -65,14 +65,14 @@ public final class DomainArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The certificate type.
+     * The certificate type. Valid values: `upload`, `cas`, `free`.
      * 
      */
     @Import(name="certType")
     private @Nullable Output<String> certType;
 
     /**
-     * @return The certificate type.
+     * @return The certificate type. Valid values: `upload`, `cas`, `free`.
      * 
      */
     public Optional<Output<String>> certType() {
@@ -215,14 +215,14 @@ public final class DomainArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Specifies whether to enable the SSL certificate. Valid values:
+     * Specifies whether to enable the SSL certificate. Default Value: `off`. Valid values:
      * 
      */
     @Import(name="sslProtocol")
     private @Nullable Output<String> sslProtocol;
 
     /**
-     * @return Specifies whether to enable the SSL certificate. Valid values:
+     * @return Specifies whether to enable the SSL certificate. Default Value: `off`. Valid values:
      * 
      */
     public Optional<Output<String>> sslProtocol() {
@@ -373,7 +373,7 @@ public final class DomainArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param certRegion The region of the SSL certificate. This parameter takes effect only when `CertType` is set to `cas`. Default value: **cn-hangzhou**. Valid values: **cn-hangzhou** and **ap-southeast-1**.
+         * @param certRegion The region of the SSL certificate. This parameter takes effect only when `CertType` is set to `cas`. Default value: `cn-hangzhou`. Valid values: `cn-hangzhou` and **ap-southeast-1**.
          * 
          * @return builder
          * 
@@ -384,7 +384,7 @@ public final class DomainArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param certRegion The region of the SSL certificate. This parameter takes effect only when `CertType` is set to `cas`. Default value: **cn-hangzhou**. Valid values: **cn-hangzhou** and **ap-southeast-1**.
+         * @param certRegion The region of the SSL certificate. This parameter takes effect only when `CertType` is set to `cas`. Default value: `cn-hangzhou`. Valid values: `cn-hangzhou` and **ap-southeast-1**.
          * 
          * @return builder
          * 
@@ -394,7 +394,7 @@ public final class DomainArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param certType The certificate type.
+         * @param certType The certificate type. Valid values: `upload`, `cas`, `free`.
          * 
          * @return builder
          * 
@@ -405,7 +405,7 @@ public final class DomainArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param certType The certificate type.
+         * @param certType The certificate type. Valid values: `upload`, `cas`, `free`.
          * 
          * @return builder
          * 
@@ -614,7 +614,7 @@ public final class DomainArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sslProtocol Specifies whether to enable the SSL certificate. Valid values:
+         * @param sslProtocol Specifies whether to enable the SSL certificate. Default Value: `off`. Valid values:
          * 
          * @return builder
          * 
@@ -625,7 +625,7 @@ public final class DomainArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sslProtocol Specifies whether to enable the SSL certificate. Valid values:
+         * @param sslProtocol Specifies whether to enable the SSL certificate. Default Value: `off`. Valid values:
          * 
          * @return builder
          * 

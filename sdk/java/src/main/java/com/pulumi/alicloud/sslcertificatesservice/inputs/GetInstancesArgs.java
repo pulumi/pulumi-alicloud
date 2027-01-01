@@ -18,14 +18,14 @@ public final class GetInstancesArgs extends com.pulumi.resources.InvokeArgs {
     public static final GetInstancesArgs Empty = new GetInstancesArgs();
 
     /**
-     * The certificate brand. Valid values: WoSign, CFCA, DigiCert, GeoTrust, GlobalSign, vTrus, and Alibaba.
+     * The certificate brand. Valid values: `WoSign`, `CFCA`, `DigiCert`, `GeoTrust`, `GlobalSign`, `vTrus`, and `Alibaba`.
      * 
      */
     @Import(name="brand")
     private @Nullable Output<String> brand;
 
     /**
-     * @return The certificate brand. Valid values: WoSign, CFCA, DigiCert, GeoTrust, GlobalSign, vTrus, and Alibaba.
+     * @return The certificate brand. Valid values: `WoSign`, `CFCA`, `DigiCert`, `GeoTrust`, `GlobalSign`, `vTrus`, and `Alibaba`.
      * 
      */
     public Optional<Output<String>> brand() {
@@ -48,14 +48,14 @@ public final class GetInstancesArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * The type of the certificate. Valid values: DV, OV, and EV.
+     * The type of the certificate. Valid values: `DV`, `OV`, and `EV`.
      * 
      */
     @Import(name="certificateType")
     private @Nullable Output<String> certificateType;
 
     /**
-     * @return The type of the certificate. Valid values: DV, OV, and EV.
+     * @return The type of the certificate. Valid values: `DV`, `OV`, and `EV`.
      * 
      */
     public Optional<Output<String>> certificateType() {
@@ -93,14 +93,14 @@ public final class GetInstancesArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * The instance type. Valid values: BUY: official certificate; TEST: test certificate.
+     * The instance type. Valid values: `BUY`: official certificate; TEST: test certificate.
      * 
      */
     @Import(name="instanceType")
     private @Nullable Output<String> instanceType;
 
     /**
-     * @return The instance type. Valid values: BUY: official certificate; TEST: test certificate.
+     * @return The instance type. Valid values: `BUY`: official certificate; TEST: test certificate.
      * 
      */
     public Optional<Output<String>> instanceType() {
@@ -201,7 +201,7 @@ public final class GetInstancesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param brand The certificate brand. Valid values: WoSign, CFCA, DigiCert, GeoTrust, GlobalSign, vTrus, and Alibaba.
+         * @param brand The certificate brand. Valid values: `WoSign`, `CFCA`, `DigiCert`, `GeoTrust`, `GlobalSign`, `vTrus`, and `Alibaba`.
          * 
          * @return builder
          * 
@@ -212,7 +212,7 @@ public final class GetInstancesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param brand The certificate brand. Valid values: WoSign, CFCA, DigiCert, GeoTrust, GlobalSign, vTrus, and Alibaba.
+         * @param brand The certificate brand. Valid values: `WoSign`, `CFCA`, `DigiCert`, `GeoTrust`, `GlobalSign`, `vTrus`, and `Alibaba`.
          * 
          * @return builder
          * 
@@ -243,7 +243,7 @@ public final class GetInstancesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param certificateType The type of the certificate. Valid values: DV, OV, and EV.
+         * @param certificateType The type of the certificate. Valid values: `DV`, `OV`, and `EV`.
          * 
          * @return builder
          * 
@@ -254,7 +254,7 @@ public final class GetInstancesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param certificateType The type of the certificate. Valid values: DV, OV, and EV.
+         * @param certificateType The type of the certificate. Valid values: `DV`, `OV`, and `EV`.
          * 
          * @return builder
          * 
@@ -316,7 +316,7 @@ public final class GetInstancesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param instanceType The instance type. Valid values: BUY: official certificate; TEST: test certificate.
+         * @param instanceType The instance type. Valid values: `BUY`: official certificate; TEST: test certificate.
          * 
          * @return builder
          * 
@@ -327,7 +327,7 @@ public final class GetInstancesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param instanceType The instance type. Valid values: BUY: official certificate; TEST: test certificate.
+         * @param instanceType The instance type. Valid values: `BUY`: official certificate; TEST: test certificate.
          * 
          * @return builder
          * 

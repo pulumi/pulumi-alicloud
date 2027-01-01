@@ -258,7 +258,7 @@ namespace Pulumi.AliCloud.Rds
 
         /// <summary>
         /// The maximum outbound public bandwidth for Custom for SQL Server, measured in Mbit/s.
-        /// Valid values: 0 to 1024. Default value: 0.
+        /// Valid values: `0` to `1024`. Default value: `0`.
         /// 
         /// &gt; **NOTE:** This parameter is immutable. Changing it after creation has no effect.
         /// </summary>
@@ -314,7 +314,7 @@ namespace Pulumi.AliCloud.Rds
         public Output<string> PrivateIpAddress { get; private set; } = null!;
 
         /// <summary>
-        /// The region ID.
+        /// (String) The region ID.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
@@ -379,7 +379,7 @@ namespace Pulumi.AliCloud.Rds
         public Output<Outputs.CustomSystemDisk?> SystemDisk { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the system disk attached to the Custom instance.
+        /// (String) The ID of the system disk attached to the Custom instance.
         /// </summary>
         [Output("systemDiskId")]
         public Output<string> SystemDiskId { get; private set; } = null!;
@@ -587,7 +587,7 @@ namespace Pulumi.AliCloud.Rds
 
         /// <summary>
         /// The maximum outbound public bandwidth for Custom for SQL Server, measured in Mbit/s.
-        /// Valid values: 0 to 1024. Default value: 0.
+        /// Valid values: `0` to `1024`. Default value: `0`.
         /// 
         /// &gt; **NOTE:** This parameter is immutable. Changing it after creation has no effect.
         /// </summary>
@@ -878,7 +878,7 @@ namespace Pulumi.AliCloud.Rds
 
         /// <summary>
         /// The maximum outbound public bandwidth for Custom for SQL Server, measured in Mbit/s.
-        /// Valid values: 0 to 1024. Default value: 0.
+        /// Valid values: `0` to `1024`. Default value: `0`.
         /// 
         /// &gt; **NOTE:** This parameter is immutable. Changing it after creation has no effect.
         /// </summary>
@@ -934,7 +934,7 @@ namespace Pulumi.AliCloud.Rds
         public Input<string>? PrivateIpAddress { get; set; }
 
         /// <summary>
-        /// The region ID.
+        /// (String) The region ID.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
@@ -1005,7 +1005,7 @@ namespace Pulumi.AliCloud.Rds
         public Input<Inputs.CustomSystemDiskGetArgs>? SystemDisk { get; set; }
 
         /// <summary>
-        /// The ID of the system disk attached to the Custom instance.
+        /// (String) The ID of the system disk attached to the Custom instance.
         /// </summary>
         [Input("systemDiskId")]
         public Input<string>? SystemDiskId { get; set; }

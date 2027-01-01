@@ -58,6 +58,9 @@ class GetInstancesResult:
     @_builtins.property
     @pulumi.getter
     def descriptions(self) -> Sequence[_builtins.str]:
+        """
+        (List) A list of descriptions of the matched instances.
+        """
         return pulumi.get(self, "descriptions")
 
     @_builtins.property
@@ -77,7 +80,7 @@ class GetInstancesResult:
     @pulumi.getter
     def instances(self) -> Sequence['outputs.GetInstancesInstanceResult']:
         """
-        A list of apis. Each element contains the following attributes:
+        A list of apis.
         """
         return pulumi.get(self, "instances")
 
@@ -90,7 +93,7 @@ class GetInstancesResult:
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        A map of tags assigned to the bastionhost instance.
+        (Map) A map of tags assigned to the bastionhost instance.
         """
         return pulumi.get(self, "tags")
 

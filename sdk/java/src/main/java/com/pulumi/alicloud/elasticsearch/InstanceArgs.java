@@ -5,8 +5,10 @@ package com.pulumi.alicloud.elasticsearch;
 
 import com.pulumi.alicloud.elasticsearch.inputs.InstanceClientNodeConfigurationArgs;
 import com.pulumi.alicloud.elasticsearch.inputs.InstanceDataNodeConfigurationArgs;
+import com.pulumi.alicloud.elasticsearch.inputs.InstanceIndexNodeConfigurationArgs;
 import com.pulumi.alicloud.elasticsearch.inputs.InstanceKibanaConfigurationArgs;
 import com.pulumi.alicloud.elasticsearch.inputs.InstanceMasterConfigurationArgs;
+import com.pulumi.alicloud.elasticsearch.inputs.InstanceSearchNodeConfigurationArgs;
 import com.pulumi.alicloud.elasticsearch.inputs.InstanceWarmNodeConfigurationArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
@@ -197,7 +199,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The data node disk type. Supported values: cloud_ssd, cloud_efficiency.
+     * The data node disk type. Supported values: `cloudSsd`, `cloudEfficiency`.
      * 
      * @deprecated Field &#39;data_node_disk_type&#39; has been deprecated since provider version 1.262.0. New field &#39;data_node_configuration.disk_type&#39; instead.
      * 
@@ -207,7 +209,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> dataNodeDiskType;
 
     /**
-     * @return The data node disk type. Supported values: cloud_ssd, cloud_efficiency.
+     * @return The data node disk type. Supported values: `cloudSsd`, `cloudEfficiency`.
      * 
      * @deprecated Field &#39;data_node_disk_type&#39; has been deprecated since provider version 1.262.0. New field &#39;data_node_configuration.disk_type&#39; instead.
      * 
@@ -334,9 +336,24 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * Configuration of index nodes for the Elasticsearch cluster. Search (query) and index nodes are supported only on Elasticsearch `9.99` instances and cannot coexist with data nodes, cold nodes, or coordinator nodes; a `9.99` instance is composed of these node roles and they are set at creation. **Note: The `spec` parameter is immutable after resource creation.** See `indexNodeConfiguration` below.
+     * 
+     */
+    @Import(name="indexNodeConfiguration")
+    private @Nullable Output<InstanceIndexNodeConfigurationArgs> indexNodeConfiguration;
+
+    /**
+     * @return Configuration of index nodes for the Elasticsearch cluster. Search (query) and index nodes are supported only on Elasticsearch `9.99` instances and cannot coexist with data nodes, cold nodes, or coordinator nodes; a `9.99` instance is composed of these node roles and they are set at creation. **Note: The `spec` parameter is immutable after resource creation.** See `indexNodeConfiguration` below.
+     * 
+     */
+    public Optional<Output<InstanceIndexNodeConfigurationArgs>> indexNodeConfiguration() {
+        return Optional.ofNullable(this.indexNodeConfiguration);
+    }
+
+    /**
      * Edition type:
-     * - x-pack: Creates a commercial edition instance, or a kernel-enhanced edition instance without Indexing Service or OpenStore enabled.
-     * - IS: Creates a kernel-enhanced edition instance with Indexing Service or OpenStore enabled.
+     * - `x-pack`: Creates a commercial edition instance, or a kernel-enhanced edition instance without Indexing Service or OpenStore enabled.
+     * - `IS`: Creates a kernel-enhanced edition instance with Indexing Service or OpenStore enabled.
      * 
      */
     @Import(name="instanceCategory")
@@ -344,8 +361,8 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return Edition type:
-     * - x-pack: Creates a commercial edition instance, or a kernel-enhanced edition instance without Indexing Service or OpenStore enabled.
-     * - IS: Creates a kernel-enhanced edition instance with Indexing Service or OpenStore enabled.
+     * - `x-pack`: Creates a commercial edition instance, or a kernel-enhanced edition instance without Indexing Service or OpenStore enabled.
+     * - `IS`: Creates a kernel-enhanced edition instance with Indexing Service or OpenStore enabled.
      * 
      */
     public Optional<Output<String>> instanceCategory() {
@@ -353,7 +370,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Valid values are `PrePaid`, `PostPaid`. Default to `PostPaid`. From version 1.69.0, the Elasticsearch cluster allows you to update your instanceChargeYpe from `PostPaid` to `PrePaid`, the following attributes are required: `period`. Use `paymentType` instead with values `PayAsYouGo` or `Subscription`.
+     * Valid values are `PrePaid`, `PostPaid`. Default to `PostPaid`. From version 1.69.0, the Elasticsearch cluster allows you to update your `instanceChargeType` between `PostPaid` and `PrePaid` in both directions. When you convert the instance to `PrePaid`, the following attribute is required: `period`. Use `paymentType` instead with values `PayAsYouGo` or `Subscription`.
      * 
      * @deprecated Field &#39;instance_charge_type&#39; has been deprecated since provider version 1.262.0. New field &#39;payment_type&#39; instead.
      * 
@@ -363,7 +380,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> instanceChargeType;
 
     /**
-     * @return Valid values are `PrePaid`, `PostPaid`. Default to `PostPaid`. From version 1.69.0, the Elasticsearch cluster allows you to update your instanceChargeYpe from `PostPaid` to `PrePaid`, the following attributes are required: `period`. Use `paymentType` instead with values `PayAsYouGo` or `Subscription`.
+     * @return Valid values are `PrePaid`, `PostPaid`. Default to `PostPaid`. From version 1.69.0, the Elasticsearch cluster allows you to update your `instanceChargeType` between `PostPaid` and `PrePaid` in both directions. When you convert the instance to `PrePaid`, the following attribute is required: `period`. Use `paymentType` instead with values `PayAsYouGo` or `Subscription`.
      * 
      * @deprecated Field &#39;instance_charge_type&#39; has been deprecated since provider version 1.262.0. New field &#39;payment_type&#39; instead.
      * 
@@ -455,14 +472,14 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * An KMS encrypts password used to an instance. If the `password` is filled in, this field will be ignored, but you have to specify one of `password` and `kmsEncryptedPassword` fields.
+     * An KMS encrypts password used to an instance. If the `password` is filled in, this field will be ignored. You have to specify one of `password`, `kmsEncryptedPassword` and `passwordWo` fields when creating the instance. An in-place update does not require a password source unless you want to change the password, and removing `password` or `kmsEncryptedPassword` from the configuration does not reset the instance password.
      * 
      */
     @Import(name="kmsEncryptedPassword")
     private @Nullable Output<String> kmsEncryptedPassword;
 
     /**
-     * @return An KMS encrypts password used to an instance. If the `password` is filled in, this field will be ignored, but you have to specify one of `password` and `kmsEncryptedPassword` fields.
+     * @return An KMS encrypts password used to an instance. If the `password` is filled in, this field will be ignored. You have to specify one of `password`, `kmsEncryptedPassword` and `passwordWo` fields when creating the instance. An in-place update does not require a password source unless you want to change the password, and removing `password` or `kmsEncryptedPassword` from the configuration does not reset the instance password.
      * 
      */
     public Optional<Output<String>> kmsEncryptedPassword() {
@@ -500,7 +517,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The single master node storage space. Valid values are `PrePaid`, `PostPaid`.
+     * The single master node storage space. Valid values are `cloudSsd`, `cloudEssd`.
      * 
      * @deprecated Field &#39;master_node_disk_type&#39; has been deprecated since provider version 1.262.0. New field &#39;master_configuration.disk_type&#39; instead.
      * 
@@ -510,7 +527,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> masterNodeDiskType;
 
     /**
-     * @return The single master node storage space. Valid values are `PrePaid`, `PostPaid`.
+     * @return The single master node storage space. Valid values are `cloudSsd`, `cloudEssd`.
      * 
      * @deprecated Field &#39;master_node_disk_type&#39; has been deprecated since provider version 1.262.0. New field &#39;master_configuration.disk_type&#39; instead.
      * 
@@ -542,9 +559,9 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Configuration change type. Valid values:
-     * - upgrade (default): Upgrade configuration
-     * - downgrade: Downgrade configuration.
+     * Configuration change type. Supported values:
+     * - `UPGRADE` (default): Upgrade configuration
+     * - `DOWNGRADE`: Downgrade configuration.
      * 
      * &gt; **NOTE:** This parameter only takes effect when other resource properties are also modified. Changing this parameter alone will not trigger a resource update.
      * 
@@ -553,9 +570,9 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> orderActionType;
 
     /**
-     * @return Configuration change type. Valid values:
-     * - upgrade (default): Upgrade configuration
-     * - downgrade: Downgrade configuration.
+     * @return Configuration change type. Supported values:
+     * - `UPGRADE` (default): Upgrade configuration
+     * - `DOWNGRADE`: Downgrade configuration.
      * 
      * &gt; **NOTE:** This parameter only takes effect when other resource properties are also modified. Changing this parameter alone will not trigger a resource update.
      * 
@@ -565,14 +582,14 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The access password for the instance. It must be 8 to 32 characters in length and contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters (!{@literal @}#$%^&amp;*()_+-=).
+     * The access password for the instance. It must be 8 to 32 characters in length and contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters (!{@literal @}#$%^&amp;*()_+-=). One of `password`, `kmsEncryptedPassword` and `passwordWo` is required when creating the instance. Removing `password` from the configuration does not reset the instance password on later in-place updates.
      * 
      */
     @Import(name="password")
     private @Nullable Output<String> password;
 
     /**
-     * @return The access password for the instance. It must be 8 to 32 characters in length and contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters (!{@literal @}#$%^&amp;*()_+-=).
+     * @return The access password for the instance. It must be 8 to 32 characters in length and contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters (!{@literal @}#$%^&amp;*()_+-=). One of `password`, `kmsEncryptedPassword` and `passwordWo` is required when creating the instance. Removing `password` from the configuration does not reset the instance password on later in-place updates.
      * 
      */
     public Optional<Output<String>> password() {
@@ -580,9 +597,43 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The write-only password of the account. It is only sent to the server when the resource is created or the `passwordWoVersion` changes and is never stored in the state or plan. This parameter conflicts with `password`, `kmsEncryptedPassword`. This parameter must be specified together with `passwordWoVersion`.
+     * 
+     */
+    @Import(name="passwordWo")
+    private @Nullable Output<String> passwordWo;
+
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The write-only password of the account. It is only sent to the server when the resource is created or the `passwordWoVersion` changes and is never stored in the state or plan. This parameter conflicts with `password`, `kmsEncryptedPassword`. This parameter must be specified together with `passwordWoVersion`.
+     * 
+     */
+    public Optional<Output<String>> passwordWo() {
+        return Optional.ofNullable(this.passwordWo);
+    }
+
+    /**
+     * The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `passwordWo` changes. This parameter must be specified together with `passwordWo`.
+     * 
+     */
+    @Import(name="passwordWoVersion")
+    private @Nullable Output<Integer> passwordWoVersion;
+
+    /**
+     * @return The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `passwordWo` changes. This parameter must be specified together with `passwordWo`.
+     * 
+     */
+    public Optional<Output<Integer>> passwordWoVersion() {
+        return Optional.ofNullable(this.passwordWoVersion);
+    }
+
+    /**
      * The billing method of the instance. Supported values:
      * - `PayAsYouGo`: Pay-as-you-go
      * - `Subscription`: Subscription
+     * 
+     * &gt; **NOTE:** The billing method of the instance can be converted in both directions between `PayAsYouGo` and `Subscription`. When you convert the instance to `Subscription`, the `period` attribute is required.
      * 
      */
     @Import(name="paymentType")
@@ -593,20 +644,22 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
      * - `PayAsYouGo`: Pay-as-you-go
      * - `Subscription`: Subscription
      * 
+     * &gt; **NOTE:** The billing method of the instance can be converted in both directions between `PayAsYouGo` and `Subscription`. When you convert the instance to `Subscription`, the `period` attribute is required.
+     * 
      */
     public Optional<Output<String>> paymentType() {
         return Optional.ofNullable(this.paymentType);
     }
 
     /**
-     * The duration that you will buy Elasticsearch instance (in month). It is valid when PaymentType is `Subscription`. Valid values: [1~9], 12, 24, 36. Default to 1. From version 1.69.2, when to modify this value, the resource can renewal a `PrePaid` instance.
+     * The duration that you will buy Elasticsearch instance (in month). It is valid when PaymentType is `Subscription`. Valid values: `1~9`, 12, 24, 36. Default to `1`. From version 1.69.2, when to modify this value, the resource can renewal a `PrePaid` instance.
      * 
      */
     @Import(name="period")
     private @Nullable Output<Integer> period;
 
     /**
-     * @return The duration that you will buy Elasticsearch instance (in month). It is valid when PaymentType is `Subscription`. Valid values: [1~9], 12, 24, 36. Default to 1. From version 1.69.2, when to modify this value, the resource can renewal a `PrePaid` instance.
+     * @return The duration that you will buy Elasticsearch instance (in month). It is valid when PaymentType is `Subscription`. Valid values: `1~9`, 12, 24, 36. Default to `1`. From version 1.69.2, when to modify this value, the resource can renewal a `PrePaid` instance.
      * 
      */
     public Optional<Output<Integer>> period() {
@@ -629,14 +682,18 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The access protocol. Supported protocols: HTTP and HTTPS.
+     * The access protocol. Supported protocols: HTTP and HTTPS. Valid values: `HTTP`, `HTTPS`.
+     * 
+     * &gt; **NOTE:** For instances of version 7.10 and earlier (region-dependent for 7.10), setting `protocol` to `HTTPS` requires dedicated coordinating nodes. Without them, the creation fails with the `HttpsNeedClientNode` error, and coordinating nodes purchased on these versions cannot be disabled or removed afterwards. Set `clientNodeConfiguration` (or the deprecated `clientNodeSpec` and `clientNodeAmount`) together with `protocol` on affected versions. Instances of version 7.16 and later do not require coordinating nodes for `HTTPS`. For more information, see [FAQ about Alibaba Cloud Elasticsearch clusters](https://www.alibabacloud.com/help/en/es/support/faq-about-alibaba-cloud-elasticsearch-clusters).
      * 
      */
     @Import(name="protocol")
     private @Nullable Output<String> protocol;
 
     /**
-     * @return The access protocol. Supported protocols: HTTP and HTTPS.
+     * @return The access protocol. Supported protocols: HTTP and HTTPS. Valid values: `HTTP`, `HTTPS`.
+     * 
+     * &gt; **NOTE:** For instances of version 7.10 and earlier (region-dependent for 7.10), setting `protocol` to `HTTPS` requires dedicated coordinating nodes. Without them, the creation fails with the `HttpsNeedClientNode` error, and coordinating nodes purchased on these versions cannot be disabled or removed afterwards. Set `clientNodeConfiguration` (or the deprecated `clientNodeSpec` and `clientNodeAmount`) together with `protocol` on affected versions. Instances of version 7.16 and later do not require coordinating nodes for `HTTPS`. For more information, see [FAQ about Alibaba Cloud Elasticsearch clusters](https://www.alibabacloud.com/help/en/es/support/faq-about-alibaba-cloud-elasticsearch-clusters).
      * 
      */
     public Optional<Output<String>> protocol() {
@@ -703,18 +760,33 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the resource group to which the instance belongs.
+     * The ID of the resource group to which the instance belongs. Updating this field moves the instance to the target resource group via ResourceManager MoveResources.
      * 
      */
     @Import(name="resourceGroupId")
     private @Nullable Output<String> resourceGroupId;
 
     /**
-     * @return The ID of the resource group to which the instance belongs.
+     * @return The ID of the resource group to which the instance belongs. Updating this field moves the instance to the target resource group via ResourceManager MoveResources.
      * 
      */
     public Optional<Output<String>> resourceGroupId() {
         return Optional.ofNullable(this.resourceGroupId);
+    }
+
+    /**
+     * Configuration of search (query) nodes for the Elasticsearch cluster. Search (query) and index nodes are supported only on Elasticsearch `9.99` instances and cannot coexist with data nodes, cold nodes, or coordinator nodes; a `9.99` instance is composed of these node roles and they are set at creation. **Note: The `spec` parameter is immutable after resource creation.** See `searchNodeConfiguration` below.
+     * 
+     */
+    @Import(name="searchNodeConfiguration")
+    private @Nullable Output<InstanceSearchNodeConfigurationArgs> searchNodeConfiguration;
+
+    /**
+     * @return Configuration of search (query) nodes for the Elasticsearch cluster. Search (query) and index nodes are supported only on Elasticsearch `9.99` instances and cannot coexist with data nodes, cold nodes, or coordinator nodes; a `9.99` instance is composed of these node roles and they are set at creation. **Note: The `spec` parameter is immutable after resource creation.** See `searchNodeConfiguration` below.
+     * 
+     */
+    public Optional<Output<InstanceSearchNodeConfigurationArgs>> searchNodeConfiguration() {
+        return Optional.ofNullable(this.searchNodeConfiguration);
     }
 
     /**
@@ -901,7 +973,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The warm node disk type. Supported values:  cloud_efficiency.
+     * The warm node disk type. Supported values:  `cloudEfficiency`.
      * 
      * @deprecated Field &#39;warm_node_amount&#39; has been deprecated since provider version 1.262.0. New field &#39;warm_node_configuration.disk_type&#39; instead.
      * 
@@ -911,7 +983,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> warmNodeDiskType;
 
     /**
-     * @return The warm node disk type. Supported values:  cloud_efficiency.
+     * @return The warm node disk type. Supported values:  `cloudEfficiency`.
      * 
      * @deprecated Field &#39;warm_node_amount&#39; has been deprecated since provider version 1.262.0. New field &#39;warm_node_configuration.disk_type&#39; instead.
      * 
@@ -943,7 +1015,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The number of zones for the instance. Valid values: 1, 2, and 3. Default value: 1.
+     * The number of zones for the instance. Valid values: `1`, `2`, and `3`. Default value: `1`.
      * 
      * The following arguments will be discarded. Please use new fields as soon as possible:
      * 
@@ -952,7 +1024,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<Integer> zoneCount;
 
     /**
-     * @return The number of zones for the instance. Valid values: 1, 2, and 3. Default value: 1.
+     * @return The number of zones for the instance. Valid values: `1`, `2`, and `3`. Default value: `1`.
      * 
      * The following arguments will be discarded. Please use new fields as soon as possible:
      * 
@@ -980,6 +1052,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         this.enableKibanaPublicNetwork = $.enableKibanaPublicNetwork;
         this.enablePublic = $.enablePublic;
         this.force = $.force;
+        this.indexNodeConfiguration = $.indexNodeConfiguration;
         this.instanceCategory = $.instanceCategory;
         this.instanceChargeType = $.instanceChargeType;
         this.kibanaConfiguration = $.kibanaConfiguration;
@@ -994,6 +1067,8 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         this.masterNodeSpec = $.masterNodeSpec;
         this.orderActionType = $.orderActionType;
         this.password = $.password;
+        this.passwordWo = $.passwordWo;
+        this.passwordWoVersion = $.passwordWoVersion;
         this.paymentType = $.paymentType;
         this.period = $.period;
         this.privateWhitelists = $.privateWhitelists;
@@ -1002,6 +1077,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         this.renewStatus = $.renewStatus;
         this.renewalDurationUnit = $.renewalDurationUnit;
         this.resourceGroupId = $.resourceGroupId;
+        this.searchNodeConfiguration = $.searchNodeConfiguration;
         this.settingConfig = $.settingConfig;
         this.tags = $.tags;
         this.updateStrategy = $.updateStrategy;
@@ -1260,7 +1336,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dataNodeDiskType The data node disk type. Supported values: cloud_ssd, cloud_efficiency.
+         * @param dataNodeDiskType The data node disk type. Supported values: `cloudSsd`, `cloudEfficiency`.
          * 
          * @return builder
          * 
@@ -1274,7 +1350,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dataNodeDiskType The data node disk type. Supported values: cloud_ssd, cloud_efficiency.
+         * @param dataNodeDiskType The data node disk type. Supported values: `cloudSsd`, `cloudEfficiency`.
          * 
          * @return builder
          * 
@@ -1439,9 +1515,30 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
+         * @param indexNodeConfiguration Configuration of index nodes for the Elasticsearch cluster. Search (query) and index nodes are supported only on Elasticsearch `9.99` instances and cannot coexist with data nodes, cold nodes, or coordinator nodes; a `9.99` instance is composed of these node roles and they are set at creation. **Note: The `spec` parameter is immutable after resource creation.** See `indexNodeConfiguration` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder indexNodeConfiguration(@Nullable Output<InstanceIndexNodeConfigurationArgs> indexNodeConfiguration) {
+            $.indexNodeConfiguration = indexNodeConfiguration;
+            return this;
+        }
+
+        /**
+         * @param indexNodeConfiguration Configuration of index nodes for the Elasticsearch cluster. Search (query) and index nodes are supported only on Elasticsearch `9.99` instances and cannot coexist with data nodes, cold nodes, or coordinator nodes; a `9.99` instance is composed of these node roles and they are set at creation. **Note: The `spec` parameter is immutable after resource creation.** See `indexNodeConfiguration` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder indexNodeConfiguration(InstanceIndexNodeConfigurationArgs indexNodeConfiguration) {
+            return indexNodeConfiguration(Output.of(indexNodeConfiguration));
+        }
+
+        /**
          * @param instanceCategory Edition type:
-         * - x-pack: Creates a commercial edition instance, or a kernel-enhanced edition instance without Indexing Service or OpenStore enabled.
-         * - IS: Creates a kernel-enhanced edition instance with Indexing Service or OpenStore enabled.
+         * - `x-pack`: Creates a commercial edition instance, or a kernel-enhanced edition instance without Indexing Service or OpenStore enabled.
+         * - `IS`: Creates a kernel-enhanced edition instance with Indexing Service or OpenStore enabled.
          * 
          * @return builder
          * 
@@ -1453,8 +1550,8 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param instanceCategory Edition type:
-         * - x-pack: Creates a commercial edition instance, or a kernel-enhanced edition instance without Indexing Service or OpenStore enabled.
-         * - IS: Creates a kernel-enhanced edition instance with Indexing Service or OpenStore enabled.
+         * - `x-pack`: Creates a commercial edition instance, or a kernel-enhanced edition instance without Indexing Service or OpenStore enabled.
+         * - `IS`: Creates a kernel-enhanced edition instance with Indexing Service or OpenStore enabled.
          * 
          * @return builder
          * 
@@ -1464,7 +1561,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param instanceChargeType Valid values are `PrePaid`, `PostPaid`. Default to `PostPaid`. From version 1.69.0, the Elasticsearch cluster allows you to update your instanceChargeYpe from `PostPaid` to `PrePaid`, the following attributes are required: `period`. Use `paymentType` instead with values `PayAsYouGo` or `Subscription`.
+         * @param instanceChargeType Valid values are `PrePaid`, `PostPaid`. Default to `PostPaid`. From version 1.69.0, the Elasticsearch cluster allows you to update your `instanceChargeType` between `PostPaid` and `PrePaid` in both directions. When you convert the instance to `PrePaid`, the following attribute is required: `period`. Use `paymentType` instead with values `PayAsYouGo` or `Subscription`.
          * 
          * @return builder
          * 
@@ -1478,7 +1575,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param instanceChargeType Valid values are `PrePaid`, `PostPaid`. Default to `PostPaid`. From version 1.69.0, the Elasticsearch cluster allows you to update your instanceChargeYpe from `PostPaid` to `PrePaid`, the following attributes are required: `period`. Use `paymentType` instead with values `PayAsYouGo` or `Subscription`.
+         * @param instanceChargeType Valid values are `PrePaid`, `PostPaid`. Default to `PostPaid`. From version 1.69.0, the Elasticsearch cluster allows you to update your `instanceChargeType` between `PostPaid` and `PrePaid` in both directions. When you convert the instance to `PrePaid`, the following attribute is required: `period`. Use `paymentType` instead with values `PayAsYouGo` or `Subscription`.
          * 
          * @return builder
          * 
@@ -1622,7 +1719,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param kmsEncryptedPassword An KMS encrypts password used to an instance. If the `password` is filled in, this field will be ignored, but you have to specify one of `password` and `kmsEncryptedPassword` fields.
+         * @param kmsEncryptedPassword An KMS encrypts password used to an instance. If the `password` is filled in, this field will be ignored. You have to specify one of `password`, `kmsEncryptedPassword` and `passwordWo` fields when creating the instance. An in-place update does not require a password source unless you want to change the password, and removing `password` or `kmsEncryptedPassword` from the configuration does not reset the instance password.
          * 
          * @return builder
          * 
@@ -1633,7 +1730,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param kmsEncryptedPassword An KMS encrypts password used to an instance. If the `password` is filled in, this field will be ignored, but you have to specify one of `password` and `kmsEncryptedPassword` fields.
+         * @param kmsEncryptedPassword An KMS encrypts password used to an instance. If the `password` is filled in, this field will be ignored. You have to specify one of `password`, `kmsEncryptedPassword` and `passwordWo` fields when creating the instance. An in-place update does not require a password source unless you want to change the password, and removing `password` or `kmsEncryptedPassword` from the configuration does not reset the instance password.
          * 
          * @return builder
          * 
@@ -1685,7 +1782,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param masterNodeDiskType The single master node storage space. Valid values are `PrePaid`, `PostPaid`.
+         * @param masterNodeDiskType The single master node storage space. Valid values are `cloudSsd`, `cloudEssd`.
          * 
          * @return builder
          * 
@@ -1699,7 +1796,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param masterNodeDiskType The single master node storage space. Valid values are `PrePaid`, `PostPaid`.
+         * @param masterNodeDiskType The single master node storage space. Valid values are `cloudSsd`, `cloudEssd`.
          * 
          * @return builder
          * 
@@ -1739,9 +1836,9 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param orderActionType Configuration change type. Valid values:
-         * - upgrade (default): Upgrade configuration
-         * - downgrade: Downgrade configuration.
+         * @param orderActionType Configuration change type. Supported values:
+         * - `UPGRADE` (default): Upgrade configuration
+         * - `DOWNGRADE`: Downgrade configuration.
          * 
          * &gt; **NOTE:** This parameter only takes effect when other resource properties are also modified. Changing this parameter alone will not trigger a resource update.
          * 
@@ -1754,9 +1851,9 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param orderActionType Configuration change type. Valid values:
-         * - upgrade (default): Upgrade configuration
-         * - downgrade: Downgrade configuration.
+         * @param orderActionType Configuration change type. Supported values:
+         * - `UPGRADE` (default): Upgrade configuration
+         * - `DOWNGRADE`: Downgrade configuration.
          * 
          * &gt; **NOTE:** This parameter only takes effect when other resource properties are also modified. Changing this parameter alone will not trigger a resource update.
          * 
@@ -1768,7 +1865,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param password The access password for the instance. It must be 8 to 32 characters in length and contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters (!{@literal @}#$%^&amp;*()_+-=).
+         * @param password The access password for the instance. It must be 8 to 32 characters in length and contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters (!{@literal @}#$%^&amp;*()_+-=). One of `password`, `kmsEncryptedPassword` and `passwordWo` is required when creating the instance. Removing `password` from the configuration does not reset the instance password on later in-place updates.
          * 
          * @return builder
          * 
@@ -1779,7 +1876,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param password The access password for the instance. It must be 8 to 32 characters in length and contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters (!{@literal @}#$%^&amp;*()_+-=).
+         * @param password The access password for the instance. It must be 8 to 32 characters in length and contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters (!{@literal @}#$%^&amp;*()_+-=). One of `password`, `kmsEncryptedPassword` and `passwordWo` is required when creating the instance. Removing `password` from the configuration does not reset the instance password on later in-place updates.
          * 
          * @return builder
          * 
@@ -1789,9 +1886,55 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
+         * @param passwordWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * The write-only password of the account. It is only sent to the server when the resource is created or the `passwordWoVersion` changes and is never stored in the state or plan. This parameter conflicts with `password`, `kmsEncryptedPassword`. This parameter must be specified together with `passwordWoVersion`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder passwordWo(@Nullable Output<String> passwordWo) {
+            $.passwordWo = passwordWo;
+            return this;
+        }
+
+        /**
+         * @param passwordWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * The write-only password of the account. It is only sent to the server when the resource is created or the `passwordWoVersion` changes and is never stored in the state or plan. This parameter conflicts with `password`, `kmsEncryptedPassword`. This parameter must be specified together with `passwordWoVersion`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder passwordWo(String passwordWo) {
+            return passwordWo(Output.of(passwordWo));
+        }
+
+        /**
+         * @param passwordWoVersion The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `passwordWo` changes. This parameter must be specified together with `passwordWo`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder passwordWoVersion(@Nullable Output<Integer> passwordWoVersion) {
+            $.passwordWoVersion = passwordWoVersion;
+            return this;
+        }
+
+        /**
+         * @param passwordWoVersion The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `passwordWo` changes. This parameter must be specified together with `passwordWo`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder passwordWoVersion(Integer passwordWoVersion) {
+            return passwordWoVersion(Output.of(passwordWoVersion));
+        }
+
+        /**
          * @param paymentType The billing method of the instance. Supported values:
          * - `PayAsYouGo`: Pay-as-you-go
          * - `Subscription`: Subscription
+         * 
+         * &gt; **NOTE:** The billing method of the instance can be converted in both directions between `PayAsYouGo` and `Subscription`. When you convert the instance to `Subscription`, the `period` attribute is required.
          * 
          * @return builder
          * 
@@ -1806,6 +1949,8 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
          * - `PayAsYouGo`: Pay-as-you-go
          * - `Subscription`: Subscription
          * 
+         * &gt; **NOTE:** The billing method of the instance can be converted in both directions between `PayAsYouGo` and `Subscription`. When you convert the instance to `Subscription`, the `period` attribute is required.
+         * 
          * @return builder
          * 
          */
@@ -1814,7 +1959,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param period The duration that you will buy Elasticsearch instance (in month). It is valid when PaymentType is `Subscription`. Valid values: [1~9], 12, 24, 36. Default to 1. From version 1.69.2, when to modify this value, the resource can renewal a `PrePaid` instance.
+         * @param period The duration that you will buy Elasticsearch instance (in month). It is valid when PaymentType is `Subscription`. Valid values: `1~9`, 12, 24, 36. Default to `1`. From version 1.69.2, when to modify this value, the resource can renewal a `PrePaid` instance.
          * 
          * @return builder
          * 
@@ -1825,7 +1970,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param period The duration that you will buy Elasticsearch instance (in month). It is valid when PaymentType is `Subscription`. Valid values: [1~9], 12, 24, 36. Default to 1. From version 1.69.2, when to modify this value, the resource can renewal a `PrePaid` instance.
+         * @param period The duration that you will buy Elasticsearch instance (in month). It is valid when PaymentType is `Subscription`. Valid values: `1~9`, 12, 24, 36. Default to `1`. From version 1.69.2, when to modify this value, the resource can renewal a `PrePaid` instance.
          * 
          * @return builder
          * 
@@ -1866,7 +2011,9 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param protocol The access protocol. Supported protocols: HTTP and HTTPS.
+         * @param protocol The access protocol. Supported protocols: HTTP and HTTPS. Valid values: `HTTP`, `HTTPS`.
+         * 
+         * &gt; **NOTE:** For instances of version 7.10 and earlier (region-dependent for 7.10), setting `protocol` to `HTTPS` requires dedicated coordinating nodes. Without them, the creation fails with the `HttpsNeedClientNode` error, and coordinating nodes purchased on these versions cannot be disabled or removed afterwards. Set `clientNodeConfiguration` (or the deprecated `clientNodeSpec` and `clientNodeAmount`) together with `protocol` on affected versions. Instances of version 7.16 and later do not require coordinating nodes for `HTTPS`. For more information, see [FAQ about Alibaba Cloud Elasticsearch clusters](https://www.alibabacloud.com/help/en/es/support/faq-about-alibaba-cloud-elasticsearch-clusters).
          * 
          * @return builder
          * 
@@ -1877,7 +2024,9 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param protocol The access protocol. Supported protocols: HTTP and HTTPS.
+         * @param protocol The access protocol. Supported protocols: HTTP and HTTPS. Valid values: `HTTP`, `HTTPS`.
+         * 
+         * &gt; **NOTE:** For instances of version 7.10 and earlier (region-dependent for 7.10), setting `protocol` to `HTTPS` requires dedicated coordinating nodes. Without them, the creation fails with the `HttpsNeedClientNode` error, and coordinating nodes purchased on these versions cannot be disabled or removed afterwards. Set `clientNodeConfiguration` (or the deprecated `clientNodeSpec` and `clientNodeAmount`) together with `protocol` on affected versions. Instances of version 7.16 and later do not require coordinating nodes for `HTTPS`. For more information, see [FAQ about Alibaba Cloud Elasticsearch clusters](https://www.alibabacloud.com/help/en/es/support/faq-about-alibaba-cloud-elasticsearch-clusters).
          * 
          * @return builder
          * 
@@ -1974,7 +2123,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resourceGroupId The ID of the resource group to which the instance belongs.
+         * @param resourceGroupId The ID of the resource group to which the instance belongs. Updating this field moves the instance to the target resource group via ResourceManager MoveResources.
          * 
          * @return builder
          * 
@@ -1985,13 +2134,34 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resourceGroupId The ID of the resource group to which the instance belongs.
+         * @param resourceGroupId The ID of the resource group to which the instance belongs. Updating this field moves the instance to the target resource group via ResourceManager MoveResources.
          * 
          * @return builder
          * 
          */
         public Builder resourceGroupId(String resourceGroupId) {
             return resourceGroupId(Output.of(resourceGroupId));
+        }
+
+        /**
+         * @param searchNodeConfiguration Configuration of search (query) nodes for the Elasticsearch cluster. Search (query) and index nodes are supported only on Elasticsearch `9.99` instances and cannot coexist with data nodes, cold nodes, or coordinator nodes; a `9.99` instance is composed of these node roles and they are set at creation. **Note: The `spec` parameter is immutable after resource creation.** See `searchNodeConfiguration` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder searchNodeConfiguration(@Nullable Output<InstanceSearchNodeConfigurationArgs> searchNodeConfiguration) {
+            $.searchNodeConfiguration = searchNodeConfiguration;
+            return this;
+        }
+
+        /**
+         * @param searchNodeConfiguration Configuration of search (query) nodes for the Elasticsearch cluster. Search (query) and index nodes are supported only on Elasticsearch `9.99` instances and cannot coexist with data nodes, cold nodes, or coordinator nodes; a `9.99` instance is composed of these node roles and they are set at creation. **Note: The `spec` parameter is immutable after resource creation.** See `searchNodeConfiguration` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder searchNodeConfiguration(InstanceSearchNodeConfigurationArgs searchNodeConfiguration) {
+            return searchNodeConfiguration(Output.of(searchNodeConfiguration));
         }
 
         /**
@@ -2232,7 +2402,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param warmNodeDiskType The warm node disk type. Supported values:  cloud_efficiency.
+         * @param warmNodeDiskType The warm node disk type. Supported values:  `cloudEfficiency`.
          * 
          * @return builder
          * 
@@ -2246,7 +2416,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param warmNodeDiskType The warm node disk type. Supported values:  cloud_efficiency.
+         * @param warmNodeDiskType The warm node disk type. Supported values:  `cloudEfficiency`.
          * 
          * @return builder
          * 
@@ -2286,7 +2456,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param zoneCount The number of zones for the instance. Valid values: 1, 2, and 3. Default value: 1.
+         * @param zoneCount The number of zones for the instance. Valid values: `1`, `2`, and `3`. Default value: `1`.
          * 
          * The following arguments will be discarded. Please use new fields as soon as possible:
          * 
@@ -2299,7 +2469,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param zoneCount The number of zones for the instance. Valid values: 1, 2, and 3. Default value: 1.
+         * @param zoneCount The number of zones for the instance. Valid values: `1`, `2`, and `3`. Default value: `1`.
          * 
          * The following arguments will be discarded. Please use new fields as soon as possible:
          * 

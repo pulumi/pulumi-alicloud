@@ -106,11 +106,12 @@ export class RouterVbrChildInstance extends pulumi.CustomResource {
      */
     declare public readonly childInstanceRegionId: pulumi.Output<string>;
     /**
-     * The type of the network instance. Value: `VBR`: VBR instance.
+     * The type of the network instance. Supported values:
+     * - `VBR`: VBR instance.
      */
     declare public readonly childInstanceType: pulumi.Output<string>;
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -122,7 +123,7 @@ export class RouterVbrChildInstance extends pulumi.CustomResource {
      */
     declare public readonly ecrId: pulumi.Output<string>;
     /**
-     * Binding relationship status of leased line gateway subinstances.
+     * (String) Binding relationship status of leased line gateway subinstances.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -194,11 +195,12 @@ export interface RouterVbrChildInstanceState {
      */
     childInstanceRegionId?: pulumi.Input<string | undefined>;
     /**
-     * The type of the network instance. Value: `VBR`: VBR instance.
+     * The type of the network instance. Supported values:
+     * - `VBR`: VBR instance.
      */
     childInstanceType?: pulumi.Input<string | undefined>;
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -210,7 +212,7 @@ export interface RouterVbrChildInstanceState {
      */
     ecrId?: pulumi.Input<string | undefined>;
     /**
-     * Binding relationship status of leased line gateway subinstances.
+     * (String) Binding relationship status of leased line gateway subinstances.
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -234,7 +236,8 @@ export interface RouterVbrChildInstanceArgs {
      */
     childInstanceRegionId: pulumi.Input<string>;
     /**
-     * The type of the network instance. Value: `VBR`: VBR instance.
+     * The type of the network instance. Supported values:
+     * - `VBR`: VBR instance.
      */
     childInstanceType: pulumi.Input<string>;
     /**

@@ -102,14 +102,14 @@ public class ApplicationEndpoint extends com.pulumi.resources.CustomResource {
         return this.endpointId;
     }
     /**
-     * The network type of the endpoint. Valid value: `Public`.
+     * The network type of the endpoint. Valid value: `Public`. Valid values: `Public`.
      * 
      */
     @Export(name="netType", refs={String.class}, tree="[0]")
     private Output<String> netType;
 
     /**
-     * @return The network type of the endpoint. Valid value: `Public`.
+     * @return The network type of the endpoint. Valid value: `Public`. Valid values: `Public`.
      * 
      */
     public Output<String> netType() {

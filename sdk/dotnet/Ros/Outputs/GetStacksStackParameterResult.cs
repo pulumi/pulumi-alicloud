@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Ros.Outputs
     public sealed class GetStacksStackParameterResult
     {
         /// <summary>
-        /// The key of parameters.
+        /// (String) The key of parameters.
         /// </summary>
         public readonly string ParameterKey;
         /// <summary>
-        /// The value of parameters.
+        /// (String) The value of parameters.
         /// </summary>
         public readonly string ParameterValue;
 

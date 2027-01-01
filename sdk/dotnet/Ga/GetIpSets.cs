@@ -209,11 +209,11 @@ namespace Pulumi.AliCloud.Ga
         public readonly ImmutableArray<string> Ids;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of Ga Ip Sets. Each element contains the following attributes:
+        /// A list of Ga Ip Sets.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetIpSetsSetResult> Sets;
         /// <summary>
-        /// The status of the acceleration region.
+        /// (String) The status of the acceleration region.
         /// </summary>
         public readonly string? Status;
 

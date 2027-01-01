@@ -126,14 +126,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:pai/workspaceDatasetversion:WorkspaceDatasetversion")
 public class WorkspaceDatasetversion extends com.pulumi.resources.CustomResource {
     /**
-     * Update time.
+     * (String) Update time.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return Update time.
+     * @return (String) Update time.
      * 
      */
     public Output<String> createTime() {
@@ -168,18 +168,18 @@ public class WorkspaceDatasetversion extends com.pulumi.resources.CustomResource
         return Codegen.optional(this.dataSize);
     }
     /**
-     * The data source type. The following values are supported:
-     * - OSS: Alibaba Cloud Object Storage (OSS).
-     * - NAS: Alibaba cloud file storage (NAS).
+     * The data source type. Supported values:
+     * - `OSS`: Alibaba Cloud Object Storage (OSS).
+     * - `NAS`: Alibaba Cloud File Storage (NAS).
      * 
      */
     @Export(name="dataSourceType", refs={String.class}, tree="[0]")
     private Output<String> dataSourceType;
 
     /**
-     * @return The data source type. The following values are supported:
-     * - OSS: Alibaba Cloud Object Storage (OSS).
-     * - NAS: Alibaba cloud file storage (NAS).
+     * @return The data source type. Supported values:
+     * - `OSS`: Alibaba Cloud Object Storage (OSS).
+     * - `NAS`: Alibaba Cloud File Storage (NAS).
      * 
      */
     public Output<String> dataSourceType() {
@@ -228,18 +228,14 @@ public class WorkspaceDatasetversion extends com.pulumi.resources.CustomResource
         return Codegen.optional(this.labels);
     }
     /**
-     * The extended field, which is of the JsonString type.
-     * 
-     * When DLC uses a dataset, you can specify the default Mount path for the dataset by configuring the mountPath field.
+     * The extended fields, as a JSON string. To set the default mount path used when DLC mounts the dataset version, set the `mountPath` key, for example `{&#34;mountPath&#34;:&#34;/mnt/data/version/&#34;}`.
      * 
      */
     @Export(name="options", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> options;
 
     /**
-     * @return The extended field, which is of the JsonString type.
-     * 
-     * When DLC uses a dataset, you can specify the default Mount path for the dataset by configuring the mountPath field.
+     * @return The extended fields, as a JSON string. To set the default mount path used when DLC mounts the dataset version, set the `mountPath` key, for example `{&#34;mountPath&#34;:&#34;/mnt/data/version/&#34;}`.
      * 
      */
     public Output<Optional<String>> options() {
@@ -247,8 +243,8 @@ public class WorkspaceDatasetversion extends com.pulumi.resources.CustomResource
     }
     /**
      * The properties of the dataset. The following values are supported:
-     * - FILE: FILE.
-     * - DIRECTORY: folder.
+     * - `FILE`: FILE.
+     * - `DIRECTORY`: folder.
      * 
      */
     @Export(name="property", refs={String.class}, tree="[0]")
@@ -256,8 +252,8 @@ public class WorkspaceDatasetversion extends com.pulumi.resources.CustomResource
 
     /**
      * @return The properties of the dataset. The following values are supported:
-     * - FILE: FILE.
-     * - DIRECTORY: folder.
+     * - `FILE`: FILE.
+     * - `DIRECTORY`: folder.
      * 
      */
     public Output<String> property() {
@@ -278,14 +274,24 @@ public class WorkspaceDatasetversion extends com.pulumi.resources.CustomResource
         return Codegen.optional(this.sourceId);
     }
     /**
-     * The data source type. The default value is USER.
+     * The data source type. Supported values:
+     * - `PAI_PUBLIC_DATASET`: PAI public dataset.
+     * - `ITAG`: A dataset generated from iTAG annotation results.
+     * - `USER`: A user-registered dataset.
+     * 
+     * Default value: `USER`.
      * 
      */
     @Export(name="sourceType", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> sourceType;
 
     /**
-     * @return The data source type. The default value is USER.
+     * @return The data source type. Supported values:
+     * - `PAI_PUBLIC_DATASET`: PAI public dataset.
+     * - `ITAG`: A dataset generated from iTAG annotation results.
+     * - `USER`: A user-registered dataset.
+     * 
+     * Default value: `USER`.
      * 
      */
     public Output<Optional<String>> sourceType() {
@@ -326,14 +332,14 @@ public class WorkspaceDatasetversion extends com.pulumi.resources.CustomResource
         return this.uri;
     }
     /**
-     * The name of the resource
+     * (String) The name of the resource
      * 
      */
     @Export(name="versionName", refs={String.class}, tree="[0]")
     private Output<String> versionName;
 
     /**
-     * @return The name of the resource
+     * @return (String) The name of the resource
      * 
      */
     public Output<String> versionName() {

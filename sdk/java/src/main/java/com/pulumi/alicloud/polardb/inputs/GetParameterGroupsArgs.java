@@ -17,14 +17,14 @@ public final class GetParameterGroupsArgs extends com.pulumi.resources.InvokeArg
     public static final GetParameterGroupsArgs Empty = new GetParameterGroupsArgs();
 
     /**
-     * The type of the database engine. Only `MySQL` is supported.
+     * The type of the database engine. Only `MySQL` is supported. Valid values: `MySQL`.
      * 
      */
     @Import(name="dbType")
     private @Nullable Output<String> dbType;
 
     /**
-     * @return The type of the database engine. Only `MySQL` is supported.
+     * @return The type of the database engine. Only `MySQL` is supported. Valid values: `MySQL`.
      * 
      */
     public Optional<Output<String>> dbType() {
@@ -120,7 +120,7 @@ public final class GetParameterGroupsArgs extends com.pulumi.resources.InvokeArg
         }
 
         /**
-         * @param dbType The type of the database engine. Only `MySQL` is supported.
+         * @param dbType The type of the database engine. Only `MySQL` is supported. Valid values: `MySQL`.
          * 
          * @return builder
          * 
@@ -131,7 +131,7 @@ public final class GetParameterGroupsArgs extends com.pulumi.resources.InvokeArg
         }
 
         /**
-         * @param dbType The type of the database engine. Only `MySQL` is supported.
+         * @param dbType The type of the database engine. Only `MySQL` is supported. Valid values: `MySQL`.
          * 
          * @return builder
          * 

@@ -14,7 +14,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class AlarmExpression {
     /**
-     * @return The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported value: &gt;=, &lt;=, &gt;, &lt;. Defaults to &gt;=.
+     * @return The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported values: `&gt;=`, `&lt;=`, `&gt;`, `&lt;`. Defaults to `&gt;=`.
      * 
      */
     private @Nullable String comparisonOperator;
@@ -24,12 +24,12 @@ public final class AlarmExpression {
      */
     private @Nullable String metricName;
     /**
-     * @return The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to 300.
+     * @return The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to `300`.
      * 
      */
     private @Nullable Integer period;
     /**
-     * @return The statistic to apply to the alarm&#39;s associated metric. Supported value: Average, Minimum, Maximum. Defaults to Average.
+     * @return The statistic to apply to the alarm&#39;s associated metric. Supported value: Average, Minimum, Maximum. Defaults to `Average`.
      * 
      */
     private @Nullable String statistics;
@@ -41,7 +41,7 @@ public final class AlarmExpression {
 
     private AlarmExpression() {}
     /**
-     * @return The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported value: &gt;=, &lt;=, &gt;, &lt;. Defaults to &gt;=.
+     * @return The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported values: `&gt;=`, `&lt;=`, `&gt;`, `&lt;`. Defaults to `&gt;=`.
      * 
      */
     public Optional<String> comparisonOperator() {
@@ -55,14 +55,14 @@ public final class AlarmExpression {
         return Optional.ofNullable(this.metricName);
     }
     /**
-     * @return The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to 300.
+     * @return The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to `300`.
      * 
      */
     public Optional<Integer> period() {
         return Optional.ofNullable(this.period);
     }
     /**
-     * @return The statistic to apply to the alarm&#39;s associated metric. Supported value: Average, Minimum, Maximum. Defaults to Average.
+     * @return The statistic to apply to the alarm&#39;s associated metric. Supported value: Average, Minimum, Maximum. Defaults to `Average`.
      * 
      */
     public Optional<String> statistics() {

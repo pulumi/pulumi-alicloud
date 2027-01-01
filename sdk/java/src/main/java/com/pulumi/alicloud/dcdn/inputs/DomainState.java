@@ -49,14 +49,14 @@ public final class DomainState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The region of the SSL certificate. This parameter takes effect only when `CertType` is set to `cas`. Default value: **cn-hangzhou**. Valid values: **cn-hangzhou** and **ap-southeast-1**.
+     * The region of the SSL certificate. This parameter takes effect only when `CertType` is set to `cas`. Default value: `cn-hangzhou`. Valid values: `cn-hangzhou` and **ap-southeast-1**.
      * 
      */
     @Import(name="certRegion")
     private @Nullable Output<String> certRegion;
 
     /**
-     * @return The region of the SSL certificate. This parameter takes effect only when `CertType` is set to `cas`. Default value: **cn-hangzhou**. Valid values: **cn-hangzhou** and **ap-southeast-1**.
+     * @return The region of the SSL certificate. This parameter takes effect only when `CertType` is set to `cas`. Default value: `cn-hangzhou`. Valid values: `cn-hangzhou` and **ap-southeast-1**.
      * 
      */
     public Optional<Output<String>> certRegion() {
@@ -64,14 +64,14 @@ public final class DomainState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The certificate type.
+     * The certificate type. Valid values: `upload`, `cas`, `free`.
      * 
      */
     @Import(name="certType")
     private @Nullable Output<String> certType;
 
     /**
-     * @return The certificate type.
+     * @return The certificate type. Valid values: `upload`, `cas`, `free`.
      * 
      */
     public Optional<Output<String>> certType() {
@@ -94,14 +94,14 @@ public final class DomainState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The CNAME domain name corresponding to the accelerated domain name.
+     * (String) The CNAME domain name corresponding to the accelerated domain name.
      * 
      */
     @Import(name="cname")
     private @Nullable Output<String> cname;
 
     /**
-     * @return The CNAME domain name corresponding to the accelerated domain name.
+     * @return (String) The CNAME domain name corresponding to the accelerated domain name.
      * 
      */
     public Optional<Output<String>> cname() {
@@ -109,14 +109,14 @@ public final class DomainState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The time when the accelerated domain name was created.
+     * (String) The time when the accelerated domain name was created.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The time when the accelerated domain name was created.
+     * @return (String) The time when the accelerated domain name was created.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -244,14 +244,14 @@ public final class DomainState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Specifies whether to enable the SSL certificate. Valid values:
+     * Specifies whether to enable the SSL certificate. Default Value: `off`. Valid values:
      * 
      */
     @Import(name="sslProtocol")
     private @Nullable Output<String> sslProtocol;
 
     /**
-     * @return Specifies whether to enable the SSL certificate. Valid values:
+     * @return Specifies whether to enable the SSL certificate. Default Value: `off`. Valid values:
      * 
      */
     public Optional<Output<String>> sslProtocol() {
@@ -404,7 +404,7 @@ public final class DomainState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param certRegion The region of the SSL certificate. This parameter takes effect only when `CertType` is set to `cas`. Default value: **cn-hangzhou**. Valid values: **cn-hangzhou** and **ap-southeast-1**.
+         * @param certRegion The region of the SSL certificate. This parameter takes effect only when `CertType` is set to `cas`. Default value: `cn-hangzhou`. Valid values: `cn-hangzhou` and **ap-southeast-1**.
          * 
          * @return builder
          * 
@@ -415,7 +415,7 @@ public final class DomainState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param certRegion The region of the SSL certificate. This parameter takes effect only when `CertType` is set to `cas`. Default value: **cn-hangzhou**. Valid values: **cn-hangzhou** and **ap-southeast-1**.
+         * @param certRegion The region of the SSL certificate. This parameter takes effect only when `CertType` is set to `cas`. Default value: `cn-hangzhou`. Valid values: `cn-hangzhou` and **ap-southeast-1**.
          * 
          * @return builder
          * 
@@ -425,7 +425,7 @@ public final class DomainState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param certType The certificate type.
+         * @param certType The certificate type. Valid values: `upload`, `cas`, `free`.
          * 
          * @return builder
          * 
@@ -436,7 +436,7 @@ public final class DomainState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param certType The certificate type.
+         * @param certType The certificate type. Valid values: `upload`, `cas`, `free`.
          * 
          * @return builder
          * 
@@ -467,7 +467,7 @@ public final class DomainState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param cname The CNAME domain name corresponding to the accelerated domain name.
+         * @param cname (String) The CNAME domain name corresponding to the accelerated domain name.
          * 
          * @return builder
          * 
@@ -478,7 +478,7 @@ public final class DomainState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param cname The CNAME domain name corresponding to the accelerated domain name.
+         * @param cname (String) The CNAME domain name corresponding to the accelerated domain name.
          * 
          * @return builder
          * 
@@ -488,7 +488,7 @@ public final class DomainState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The time when the accelerated domain name was created.
+         * @param createTime (String) The time when the accelerated domain name was created.
          * 
          * @return builder
          * 
@@ -499,7 +499,7 @@ public final class DomainState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The time when the accelerated domain name was created.
+         * @param createTime (String) The time when the accelerated domain name was created.
          * 
          * @return builder
          * 
@@ -687,7 +687,7 @@ public final class DomainState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sslProtocol Specifies whether to enable the SSL certificate. Valid values:
+         * @param sslProtocol Specifies whether to enable the SSL certificate. Default Value: `off`. Valid values:
          * 
          * @return builder
          * 
@@ -698,7 +698,7 @@ public final class DomainState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sslProtocol Specifies whether to enable the SSL certificate. Valid values:
+         * @param sslProtocol Specifies whether to enable the SSL certificate. Default Value: `off`. Valid values:
          * 
          * @return builder
          * 

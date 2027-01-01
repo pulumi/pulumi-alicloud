@@ -57,7 +57,7 @@ class GetCaCertificatesResult:
     @pulumi.getter
     def certificates(self) -> Sequence['outputs.GetCaCertificatesCertificateResult']:
         """
-        A list of SLB ca certificates. Each element contains the following attributes:
+        A list of SLB ca certificates.
         """
         return pulumi.get(self, "certificates")
 
@@ -73,7 +73,7 @@ class GetCaCertificatesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of SLB ca certificates IDs.
+        (List) A list of SLB ca certificates IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -86,7 +86,7 @@ class GetCaCertificatesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of SLB ca certificates names.
+        (List) A list of SLB ca certificates names.
         """
         return pulumi.get(self, "names")
 
@@ -99,7 +99,7 @@ class GetCaCertificatesResult:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> Optional[_builtins.str]:
         """
-        The resource group Id of CA certificate.
+        (String) The resource group Id of CA certificate.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -107,7 +107,7 @@ class GetCaCertificatesResult:
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        (Available in v1.66.0+) A mapping of tags to assign to the resource.
+        (Map, Available in v1.66.0+) A mapping of tags to assign to the resource.
         """
         return pulumi.get(self, "tags")
 
@@ -136,6 +136,8 @@ def get_ca_certificates(ids: Optional[Sequence[_builtins.str]] = None,
                         opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetCaCertificatesResult:
     """
     This data source provides the CA certificate list.
+
+    > **NOTE:** Available since v1.22.0.
 
     ## Example Usage
 
@@ -180,6 +182,8 @@ def get_ca_certificates_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCaCertificatesResult]:
     """
     This data source provides the CA certificate list.
+
+    > **NOTE:** Available since v1.22.0.
 
     ## Example Usage
 

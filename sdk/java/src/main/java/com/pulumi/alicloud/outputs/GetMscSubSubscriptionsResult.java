@@ -21,7 +21,7 @@ public final class GetMscSubSubscriptionsResult {
     private String id;
     private @Nullable String outputFile;
     /**
-     * @return A list of Msc Sub Subscriptions. Each element contains the following attributes:
+     * @return A list of Msc Sub Subscriptions.
      * 
      */
     private List<GetMscSubSubscriptionsSubscription> subscriptions;
@@ -38,7 +38,7 @@ public final class GetMscSubSubscriptionsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of Msc Sub Subscriptions. Each element contains the following attributes:
+     * @return A list of Msc Sub Subscriptions.
      * 
      */
     public List<GetMscSubSubscriptionsSubscription> subscriptions() {

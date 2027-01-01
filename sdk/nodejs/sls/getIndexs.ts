@@ -120,11 +120,11 @@ export interface GetIndexsResult {
      */
     readonly id: string;
     /**
-     * A list of Index IDs.
+     * (List) A list of Index IDs.
      */
     readonly ids: string[];
     /**
-     * A list of Index Entries. Each element contains the following attributes:
+     * A list of Index Entries.
      */
     readonly indexs: outputs.sls.GetIndexsIndex[];
     readonly logstoreName: string;

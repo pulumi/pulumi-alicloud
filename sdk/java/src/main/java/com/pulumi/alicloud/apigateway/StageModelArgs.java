@@ -47,14 +47,14 @@ public final class StageModelArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name of the Stage Model. It must be 2-10 uppercase letters or digits. Valid values: cannot be `RELEASE`, `PRE`, or `TEST`.
+     * The name of the Stage Model. It must be 2-10 uppercase letters or digits. Valid values: `cannot` be `RELEASE`, `PRE`, or `TEST`.
      * 
      */
     @Import(name="stageModelName", required=true)
     private Output<String> stageModelName;
 
     /**
-     * @return The name of the Stage Model. It must be 2-10 uppercase letters or digits. Valid values: cannot be `RELEASE`, `PRE`, or `TEST`.
+     * @return The name of the Stage Model. It must be 2-10 uppercase letters or digits. Valid values: `cannot` be `RELEASE`, `PRE`, or `TEST`.
      * 
      */
     public Output<String> stageModelName() {
@@ -130,7 +130,7 @@ public final class StageModelArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param stageModelName The name of the Stage Model. It must be 2-10 uppercase letters or digits. Valid values: cannot be `RELEASE`, `PRE`, or `TEST`.
+         * @param stageModelName The name of the Stage Model. It must be 2-10 uppercase letters or digits. Valid values: `cannot` be `RELEASE`, `PRE`, or `TEST`.
          * 
          * @return builder
          * 
@@ -141,7 +141,7 @@ public final class StageModelArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param stageModelName The name of the Stage Model. It must be 2-10 uppercase letters or digits. Valid values: cannot be `RELEASE`, `PRE`, or `TEST`.
+         * @param stageModelName The name of the Stage Model. It must be 2-10 uppercase letters or digits. Valid values: `cannot` be `RELEASE`, `PRE`, or `TEST`.
          * 
          * @return builder
          * 

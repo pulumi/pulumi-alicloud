@@ -7,11 +7,11 @@ import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
 /**
- * > **DEPRECATION NOTICE:** This data source is deprecated and will be removed in a future release.
+ * > **DEPRECATED:** This data source has been deprecated and will be removed in a future release.
  *
  * This data source provides a list Container Registry namespaces on Alibaba Cloud.
  *
- * > **NOTE:** Available in v1.35.0+
+ * > **NOTE:** Available since v1.35.0+
  *
  * ## Example Usage
  *
@@ -59,26 +59,26 @@ export interface GetNamespacesResult {
      */
     readonly id: string;
     /**
-     * A list of matched Container Registry namespaces. Its element is a namespace name.
+     * (List) A list of matched Container Registry namespaces. Its element is a namespace name.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of namespace names.
+     * (List) A list of namespace names.
      */
     readonly names: string[];
     /**
-     * A list of matched Container Registry namespaces. Each element contains the following attributes:
+     * A list of matched Container Registry namespaces.
      */
     readonly namespaces: outputs.cr.GetNamespacesNamespace[];
     readonly outputFile?: string;
 }
 /**
- * > **DEPRECATION NOTICE:** This data source is deprecated and will be removed in a future release.
+ * > **DEPRECATED:** This data source has been deprecated and will be removed in a future release.
  *
  * This data source provides a list Container Registry namespaces on Alibaba Cloud.
  *
- * > **NOTE:** Available in v1.35.0+
+ * > **NOTE:** Available since v1.35.0+
  *
  * ## Example Usage
  *

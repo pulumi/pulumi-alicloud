@@ -123,21 +123,21 @@ export interface GetPoliciesResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * (Available since v1.42.0) A list of Policy names.
+     * (List, Available since v1.42.0) A list of Policy names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * A list of Policy. Each element contains the following attributes:
+     * A list of Policy.
      */
     readonly policies: outputs.ram.GetPoliciesPolicy[];
     readonly roleName?: string;
     /**
-     * (Available since v1.262.1) The tags of the Policy.
+     * (Map, Available since v1.262.1) The tags of the Policy.
      */
     readonly tags?: {[key: string]: string};
     /**
-     * The type of the policy.
+     * (String) The type of the policy.
      */
     readonly type?: string;
     readonly userName?: string;

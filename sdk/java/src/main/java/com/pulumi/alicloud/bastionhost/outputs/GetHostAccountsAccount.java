@@ -12,12 +12,12 @@ import java.util.Objects;
 @CustomType
 public final class GetHostAccountsAccount {
     /**
-     * @return Whether to set a new password.
+     * @return (Bool) Whether to set a new password.
      * 
      */
     private Boolean hasPassword;
     /**
-     * @return Hosting account ID.
+     * @return (String) Hosting account ID.
      * 
      */
     private String hostAccountId;
@@ -32,7 +32,7 @@ public final class GetHostAccountsAccount {
      */
     private String hostId;
     /**
-     * @return The ID of the Host Account.
+     * @return (String) The ID of the Host Account.
      * 
      */
     private String id;
@@ -42,26 +42,26 @@ public final class GetHostAccountsAccount {
      */
     private String instanceId;
     /**
-     * @return The situation where the private keys of the fingerprint information.
+     * @return (String) The situation where the private keys of the fingerprint information.
      * 
      */
     private String privateKeyFingerprint;
     /**
-     * @return Specify the new hosting account of the agreement name. Valid values: USING SSH and RDP.
+     * @return Specify the new hosting account of the agreement name. Valid values: `SSH` and `RDP`.
      * 
      */
     private String protocolName;
 
     private GetHostAccountsAccount() {}
     /**
-     * @return Whether to set a new password.
+     * @return (Bool) Whether to set a new password.
      * 
      */
     public Boolean hasPassword() {
         return this.hasPassword;
     }
     /**
-     * @return Hosting account ID.
+     * @return (String) Hosting account ID.
      * 
      */
     public String hostAccountId() {
@@ -82,7 +82,7 @@ public final class GetHostAccountsAccount {
         return this.hostId;
     }
     /**
-     * @return The ID of the Host Account.
+     * @return (String) The ID of the Host Account.
      * 
      */
     public String id() {
@@ -96,14 +96,14 @@ public final class GetHostAccountsAccount {
         return this.instanceId;
     }
     /**
-     * @return The situation where the private keys of the fingerprint information.
+     * @return (String) The situation where the private keys of the fingerprint information.
      * 
      */
     public String privateKeyFingerprint() {
         return this.privateKeyFingerprint;
     }
     /**
-     * @return Specify the new hosting account of the agreement name. Valid values: USING SSH and RDP.
+     * @return Specify the new hosting account of the agreement name. Valid values: `SSH` and `RDP`.
      * 
      */
     public String protocolName() {

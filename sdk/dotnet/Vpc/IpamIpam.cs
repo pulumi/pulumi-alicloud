@@ -61,14 +61,14 @@ namespace Pulumi.AliCloud.Vpc
     public partial class IpamIpam : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
 
         /// <summary>
         /// The description of IPAM.
-        /// It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with 'http: // 'or 'https. If the description is not filled in, it is blank. The default value is blank.
+        /// It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with `http://` or `Https`. If the description is not filled in, it is blank. The default value is blank.
         /// </summary>
         [Output("ipamDescription")]
         public Output<string?> IpamDescription { get; private set; } = null!;
@@ -86,19 +86,19 @@ namespace Pulumi.AliCloud.Vpc
         public Output<ImmutableArray<string>> OperatingRegionLists { get; private set; } = null!;
 
         /// <summary>
-        /// After an IPAM is created, the scope of the private network IPAM created by the system by default.
+        /// (String) After an IPAM is created, the scope of the private network IPAM created by the system by default.
         /// </summary>
         [Output("privateDefaultScopeId")]
         public Output<string> PrivateDefaultScopeId { get; private set; } = null!;
 
         /// <summary>
-        /// After an IPAM is created, the public network IPAM is created by default.
+        /// (String) After an IPAM is created, the public network IPAM is created by default.
         /// </summary>
         [Output("publicDefaultScopeId")]
         public Output<string> PublicDefaultScopeId { get; private set; } = null!;
 
         /// <summary>
-        /// The region ID of the resource.
+        /// (String) The region ID of the resource.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
@@ -110,7 +110,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -169,7 +169,7 @@ namespace Pulumi.AliCloud.Vpc
     {
         /// <summary>
         /// The description of IPAM.
-        /// It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with 'http: // 'or 'https. If the description is not filled in, it is blank. The default value is blank.
+        /// It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with `http://` or `Https`. If the description is not filled in, it is blank. The default value is blank.
         /// </summary>
         [Input("ipamDescription")]
         public Input<string>? IpamDescription { get; set; }
@@ -219,14 +219,14 @@ namespace Pulumi.AliCloud.Vpc
     public sealed class IpamIpamState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
 
         /// <summary>
         /// The description of IPAM.
-        /// It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with 'http: // 'or 'https. If the description is not filled in, it is blank. The default value is blank.
+        /// It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with `http://` or `Https`. If the description is not filled in, it is blank. The default value is blank.
         /// </summary>
         [Input("ipamDescription")]
         public Input<string>? IpamDescription { get; set; }
@@ -250,19 +250,19 @@ namespace Pulumi.AliCloud.Vpc
         }
 
         /// <summary>
-        /// After an IPAM is created, the scope of the private network IPAM created by the system by default.
+        /// (String) After an IPAM is created, the scope of the private network IPAM created by the system by default.
         /// </summary>
         [Input("privateDefaultScopeId")]
         public Input<string>? PrivateDefaultScopeId { get; set; }
 
         /// <summary>
-        /// After an IPAM is created, the public network IPAM is created by default.
+        /// (String) After an IPAM is created, the public network IPAM is created by default.
         /// </summary>
         [Input("publicDefaultScopeId")]
         public Input<string>? PublicDefaultScopeId { get; set; }
 
         /// <summary>
-        /// The region ID of the resource.
+        /// (String) The region ID of the resource.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
@@ -274,7 +274,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

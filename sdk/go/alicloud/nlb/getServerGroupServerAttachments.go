@@ -71,13 +71,13 @@ type GetServerGroupServerAttachmentsArgs struct {
 
 // A collection of values returned by getServerGroupServerAttachments.
 type GetServerGroupServerAttachmentsResult struct {
-	// A list of Nlb Server Group Server Attachments. Each element contains the following attributes:
+	// A list of Nlb Server Group Server Attachments.
 	Attachments []GetServerGroupServerAttachmentsAttachment `pulumi:"attachments"`
 	// The provider-assigned unique ID for this managed resource.
 	Id         string   `pulumi:"id"`
 	Ids        []string `pulumi:"ids"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The ID of the server group.
+	// (String) The ID of the server group.
 	ServerGroupId *string  `pulumi:"serverGroupId"`
 	ServerIds     []string `pulumi:"serverIds"`
 	ServerIps     []string `pulumi:"serverIps"`
@@ -121,7 +121,7 @@ func (o GetServerGroupServerAttachmentsResultOutput) ToGetServerGroupServerAttac
 	return o
 }
 
-// A list of Nlb Server Group Server Attachments. Each element contains the following attributes:
+// A list of Nlb Server Group Server Attachments.
 func (o GetServerGroupServerAttachmentsResultOutput) Attachments() GetServerGroupServerAttachmentsAttachmentArrayOutput {
 	return o.ApplyT(func(v GetServerGroupServerAttachmentsResult) []GetServerGroupServerAttachmentsAttachment {
 		return v.Attachments
@@ -141,7 +141,7 @@ func (o GetServerGroupServerAttachmentsResultOutput) OutputFile() pulumi.StringP
 	return o.ApplyT(func(v GetServerGroupServerAttachmentsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the server group.
+// (String) The ID of the server group.
 func (o GetServerGroupServerAttachmentsResultOutput) ServerGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetServerGroupServerAttachmentsResult) *string { return v.ServerGroupId }).(pulumi.StringPtrOutput)
 }

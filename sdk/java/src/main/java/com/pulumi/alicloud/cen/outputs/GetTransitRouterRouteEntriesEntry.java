@@ -5,76 +5,217 @@ package com.pulumi.alicloud.cen.outputs;
 
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import java.lang.Boolean;
 import java.lang.String;
 import java.util.Objects;
 
 @CustomType
 public final class GetTransitRouterRouteEntriesEntry {
+    /**
+     * @return (String) The ID of the CEN Transit Router Route Entry.
+     * 
+     */
     private String id;
+    /**
+     * @return The status of the transit router route entry. Valid values: `Active`, `Creating`, `Deleting` and `Updating`.
+     * 
+     */
     private String status;
+    /**
+     * @return (String) The time when the route entry was created.
+     * 
+     */
+    private String transitRouterRouteEntryCreateTime;
+    /**
+     * @return (String) The description of the transit router route entry.
+     * 
+     */
     private String transitRouterRouteEntryDescription;
     /**
-     * @return The target network segment of the route entry.
+     * @return The destination CIDR block of the route entry.
+     * 
+     * &gt; **NOTE:** This parameter is about to be deprecated by the API. We recommend that you use `routeFilter` instead.
      * 
      */
     private String transitRouterRouteEntryDestinationCidrBlock;
+    /**
+     * @return (String) The ID of the route entry.
+     * 
+     */
     private String transitRouterRouteEntryId;
+    /**
+     * @return (String) The name of the transit router route entry.
+     * 
+     */
     private String transitRouterRouteEntryName;
     /**
-     * @return ID of the next hop.
+     * @return The ID of the next hop.
      * 
      */
     private String transitRouterRouteEntryNextHopId;
     /**
-     * @return Type of the next hop.
+     * @return The resource ID of the next hop.
+     * 
+     */
+    private String transitRouterRouteEntryNextHopResourceId;
+    /**
+     * @return The resource type of the next hop. Valid values: `VPC`, `VBR`, `TR`, `VPN`.
+     * 
+     */
+    private String transitRouterRouteEntryNextHopResourceType;
+    /**
+     * @return The type of the next hop. Valid values: `BlackHole`, `Attachment`.
      * 
      */
     private String transitRouterRouteEntryNextHopType;
     /**
-     * @return Type of the route entry.
+     * @return (Bool) Indicates whether the route entry is in operational mode.
+     * 
+     */
+    private Boolean transitRouterRouteEntryOperationalMode;
+    /**
+     * @return The origin resource ID of the route entry.
+     * 
+     */
+    private String transitRouterRouteEntryOriginResourceId;
+    /**
+     * @return The origin resource type of the route entry. Valid values: `VPC`, `VBR`, `TR`, `VPN`.
+     * 
+     */
+    private String transitRouterRouteEntryOriginResourceType;
+    /**
+     * @return (String) The ID of the prefix list.
+     * 
+     */
+    private String transitRouterRouteEntryPrefixListId;
+    /**
+     * @return (String) The tag of the route entry.
+     * 
+     */
+    private String transitRouterRouteEntryTag;
+    /**
+     * @return The type of the route entry. Valid values: `Static`, `Propagated`.
      * 
      */
     private String transitRouterRouteEntryType;
 
     private GetTransitRouterRouteEntriesEntry() {}
+    /**
+     * @return (String) The ID of the CEN Transit Router Route Entry.
+     * 
+     */
     public String id() {
         return this.id;
     }
+    /**
+     * @return The status of the transit router route entry. Valid values: `Active`, `Creating`, `Deleting` and `Updating`.
+     * 
+     */
     public String status() {
         return this.status;
     }
+    /**
+     * @return (String) The time when the route entry was created.
+     * 
+     */
+    public String transitRouterRouteEntryCreateTime() {
+        return this.transitRouterRouteEntryCreateTime;
+    }
+    /**
+     * @return (String) The description of the transit router route entry.
+     * 
+     */
     public String transitRouterRouteEntryDescription() {
         return this.transitRouterRouteEntryDescription;
     }
     /**
-     * @return The target network segment of the route entry.
+     * @return The destination CIDR block of the route entry.
+     * 
+     * &gt; **NOTE:** This parameter is about to be deprecated by the API. We recommend that you use `routeFilter` instead.
      * 
      */
     public String transitRouterRouteEntryDestinationCidrBlock() {
         return this.transitRouterRouteEntryDestinationCidrBlock;
     }
+    /**
+     * @return (String) The ID of the route entry.
+     * 
+     */
     public String transitRouterRouteEntryId() {
         return this.transitRouterRouteEntryId;
     }
+    /**
+     * @return (String) The name of the transit router route entry.
+     * 
+     */
     public String transitRouterRouteEntryName() {
         return this.transitRouterRouteEntryName;
     }
     /**
-     * @return ID of the next hop.
+     * @return The ID of the next hop.
      * 
      */
     public String transitRouterRouteEntryNextHopId() {
         return this.transitRouterRouteEntryNextHopId;
     }
     /**
-     * @return Type of the next hop.
+     * @return The resource ID of the next hop.
+     * 
+     */
+    public String transitRouterRouteEntryNextHopResourceId() {
+        return this.transitRouterRouteEntryNextHopResourceId;
+    }
+    /**
+     * @return The resource type of the next hop. Valid values: `VPC`, `VBR`, `TR`, `VPN`.
+     * 
+     */
+    public String transitRouterRouteEntryNextHopResourceType() {
+        return this.transitRouterRouteEntryNextHopResourceType;
+    }
+    /**
+     * @return The type of the next hop. Valid values: `BlackHole`, `Attachment`.
      * 
      */
     public String transitRouterRouteEntryNextHopType() {
         return this.transitRouterRouteEntryNextHopType;
     }
     /**
-     * @return Type of the route entry.
+     * @return (Bool) Indicates whether the route entry is in operational mode.
+     * 
+     */
+    public Boolean transitRouterRouteEntryOperationalMode() {
+        return this.transitRouterRouteEntryOperationalMode;
+    }
+    /**
+     * @return The origin resource ID of the route entry.
+     * 
+     */
+    public String transitRouterRouteEntryOriginResourceId() {
+        return this.transitRouterRouteEntryOriginResourceId;
+    }
+    /**
+     * @return The origin resource type of the route entry. Valid values: `VPC`, `VBR`, `TR`, `VPN`.
+     * 
+     */
+    public String transitRouterRouteEntryOriginResourceType() {
+        return this.transitRouterRouteEntryOriginResourceType;
+    }
+    /**
+     * @return (String) The ID of the prefix list.
+     * 
+     */
+    public String transitRouterRouteEntryPrefixListId() {
+        return this.transitRouterRouteEntryPrefixListId;
+    }
+    /**
+     * @return (String) The tag of the route entry.
+     * 
+     */
+    public String transitRouterRouteEntryTag() {
+        return this.transitRouterRouteEntryTag;
+    }
+    /**
+     * @return The type of the route entry. Valid values: `Static`, `Propagated`.
      * 
      */
     public String transitRouterRouteEntryType() {
@@ -92,24 +233,40 @@ public final class GetTransitRouterRouteEntriesEntry {
     public static final class Builder {
         private String id;
         private String status;
+        private String transitRouterRouteEntryCreateTime;
         private String transitRouterRouteEntryDescription;
         private String transitRouterRouteEntryDestinationCidrBlock;
         private String transitRouterRouteEntryId;
         private String transitRouterRouteEntryName;
         private String transitRouterRouteEntryNextHopId;
+        private String transitRouterRouteEntryNextHopResourceId;
+        private String transitRouterRouteEntryNextHopResourceType;
         private String transitRouterRouteEntryNextHopType;
+        private Boolean transitRouterRouteEntryOperationalMode;
+        private String transitRouterRouteEntryOriginResourceId;
+        private String transitRouterRouteEntryOriginResourceType;
+        private String transitRouterRouteEntryPrefixListId;
+        private String transitRouterRouteEntryTag;
         private String transitRouterRouteEntryType;
         public Builder() {}
         public Builder(GetTransitRouterRouteEntriesEntry defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.id = defaults.id;
     	      this.status = defaults.status;
+    	      this.transitRouterRouteEntryCreateTime = defaults.transitRouterRouteEntryCreateTime;
     	      this.transitRouterRouteEntryDescription = defaults.transitRouterRouteEntryDescription;
     	      this.transitRouterRouteEntryDestinationCidrBlock = defaults.transitRouterRouteEntryDestinationCidrBlock;
     	      this.transitRouterRouteEntryId = defaults.transitRouterRouteEntryId;
     	      this.transitRouterRouteEntryName = defaults.transitRouterRouteEntryName;
     	      this.transitRouterRouteEntryNextHopId = defaults.transitRouterRouteEntryNextHopId;
+    	      this.transitRouterRouteEntryNextHopResourceId = defaults.transitRouterRouteEntryNextHopResourceId;
+    	      this.transitRouterRouteEntryNextHopResourceType = defaults.transitRouterRouteEntryNextHopResourceType;
     	      this.transitRouterRouteEntryNextHopType = defaults.transitRouterRouteEntryNextHopType;
+    	      this.transitRouterRouteEntryOperationalMode = defaults.transitRouterRouteEntryOperationalMode;
+    	      this.transitRouterRouteEntryOriginResourceId = defaults.transitRouterRouteEntryOriginResourceId;
+    	      this.transitRouterRouteEntryOriginResourceType = defaults.transitRouterRouteEntryOriginResourceType;
+    	      this.transitRouterRouteEntryPrefixListId = defaults.transitRouterRouteEntryPrefixListId;
+    	      this.transitRouterRouteEntryTag = defaults.transitRouterRouteEntryTag;
     	      this.transitRouterRouteEntryType = defaults.transitRouterRouteEntryType;
         }
 
@@ -127,6 +284,14 @@ public final class GetTransitRouterRouteEntriesEntry {
               throw new MissingRequiredPropertyException("GetTransitRouterRouteEntriesEntry", "status");
             }
             this.status = status;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder transitRouterRouteEntryCreateTime(String transitRouterRouteEntryCreateTime) {
+            if (transitRouterRouteEntryCreateTime == null) {
+              throw new MissingRequiredPropertyException("GetTransitRouterRouteEntriesEntry", "transitRouterRouteEntryCreateTime");
+            }
+            this.transitRouterRouteEntryCreateTime = transitRouterRouteEntryCreateTime;
             return this;
         }
         @CustomType.Setter
@@ -170,11 +335,67 @@ public final class GetTransitRouterRouteEntriesEntry {
             return this;
         }
         @CustomType.Setter
+        public Builder transitRouterRouteEntryNextHopResourceId(String transitRouterRouteEntryNextHopResourceId) {
+            if (transitRouterRouteEntryNextHopResourceId == null) {
+              throw new MissingRequiredPropertyException("GetTransitRouterRouteEntriesEntry", "transitRouterRouteEntryNextHopResourceId");
+            }
+            this.transitRouterRouteEntryNextHopResourceId = transitRouterRouteEntryNextHopResourceId;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder transitRouterRouteEntryNextHopResourceType(String transitRouterRouteEntryNextHopResourceType) {
+            if (transitRouterRouteEntryNextHopResourceType == null) {
+              throw new MissingRequiredPropertyException("GetTransitRouterRouteEntriesEntry", "transitRouterRouteEntryNextHopResourceType");
+            }
+            this.transitRouterRouteEntryNextHopResourceType = transitRouterRouteEntryNextHopResourceType;
+            return this;
+        }
+        @CustomType.Setter
         public Builder transitRouterRouteEntryNextHopType(String transitRouterRouteEntryNextHopType) {
             if (transitRouterRouteEntryNextHopType == null) {
               throw new MissingRequiredPropertyException("GetTransitRouterRouteEntriesEntry", "transitRouterRouteEntryNextHopType");
             }
             this.transitRouterRouteEntryNextHopType = transitRouterRouteEntryNextHopType;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder transitRouterRouteEntryOperationalMode(Boolean transitRouterRouteEntryOperationalMode) {
+            if (transitRouterRouteEntryOperationalMode == null) {
+              throw new MissingRequiredPropertyException("GetTransitRouterRouteEntriesEntry", "transitRouterRouteEntryOperationalMode");
+            }
+            this.transitRouterRouteEntryOperationalMode = transitRouterRouteEntryOperationalMode;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder transitRouterRouteEntryOriginResourceId(String transitRouterRouteEntryOriginResourceId) {
+            if (transitRouterRouteEntryOriginResourceId == null) {
+              throw new MissingRequiredPropertyException("GetTransitRouterRouteEntriesEntry", "transitRouterRouteEntryOriginResourceId");
+            }
+            this.transitRouterRouteEntryOriginResourceId = transitRouterRouteEntryOriginResourceId;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder transitRouterRouteEntryOriginResourceType(String transitRouterRouteEntryOriginResourceType) {
+            if (transitRouterRouteEntryOriginResourceType == null) {
+              throw new MissingRequiredPropertyException("GetTransitRouterRouteEntriesEntry", "transitRouterRouteEntryOriginResourceType");
+            }
+            this.transitRouterRouteEntryOriginResourceType = transitRouterRouteEntryOriginResourceType;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder transitRouterRouteEntryPrefixListId(String transitRouterRouteEntryPrefixListId) {
+            if (transitRouterRouteEntryPrefixListId == null) {
+              throw new MissingRequiredPropertyException("GetTransitRouterRouteEntriesEntry", "transitRouterRouteEntryPrefixListId");
+            }
+            this.transitRouterRouteEntryPrefixListId = transitRouterRouteEntryPrefixListId;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder transitRouterRouteEntryTag(String transitRouterRouteEntryTag) {
+            if (transitRouterRouteEntryTag == null) {
+              throw new MissingRequiredPropertyException("GetTransitRouterRouteEntriesEntry", "transitRouterRouteEntryTag");
+            }
+            this.transitRouterRouteEntryTag = transitRouterRouteEntryTag;
             return this;
         }
         @CustomType.Setter
@@ -189,12 +410,20 @@ public final class GetTransitRouterRouteEntriesEntry {
             final var _resultValue = new GetTransitRouterRouteEntriesEntry();
             _resultValue.id = id;
             _resultValue.status = status;
+            _resultValue.transitRouterRouteEntryCreateTime = transitRouterRouteEntryCreateTime;
             _resultValue.transitRouterRouteEntryDescription = transitRouterRouteEntryDescription;
             _resultValue.transitRouterRouteEntryDestinationCidrBlock = transitRouterRouteEntryDestinationCidrBlock;
             _resultValue.transitRouterRouteEntryId = transitRouterRouteEntryId;
             _resultValue.transitRouterRouteEntryName = transitRouterRouteEntryName;
             _resultValue.transitRouterRouteEntryNextHopId = transitRouterRouteEntryNextHopId;
+            _resultValue.transitRouterRouteEntryNextHopResourceId = transitRouterRouteEntryNextHopResourceId;
+            _resultValue.transitRouterRouteEntryNextHopResourceType = transitRouterRouteEntryNextHopResourceType;
             _resultValue.transitRouterRouteEntryNextHopType = transitRouterRouteEntryNextHopType;
+            _resultValue.transitRouterRouteEntryOperationalMode = transitRouterRouteEntryOperationalMode;
+            _resultValue.transitRouterRouteEntryOriginResourceId = transitRouterRouteEntryOriginResourceId;
+            _resultValue.transitRouterRouteEntryOriginResourceType = transitRouterRouteEntryOriginResourceType;
+            _resultValue.transitRouterRouteEntryPrefixListId = transitRouterRouteEntryPrefixListId;
+            _resultValue.transitRouterRouteEntryTag = transitRouterRouteEntryTag;
             _resultValue.transitRouterRouteEntryType = transitRouterRouteEntryType;
             return _resultValue;
         }

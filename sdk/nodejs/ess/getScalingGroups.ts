@@ -89,7 +89,7 @@ export interface GetScalingGroupsArgs {
  */
 export interface GetScalingGroupsResult {
     /**
-     * A list of scaling groups. Each element contains the following attributes:
+     * A list of scaling groups.
      */
     readonly groups: outputs.ess.GetScalingGroupsGroup[];
     /**
@@ -97,12 +97,12 @@ export interface GetScalingGroupsResult {
      */
     readonly id: string;
     /**
-     * A list of scaling group ids.
+     * (List) A list of scaling group ids.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of scaling group names.
+     * (List) A list of scaling group names.
      */
     readonly names: string[];
     readonly outputFile?: string;

@@ -96,6 +96,7 @@ public final class BandwidthPackageArgs extends com.pulumi.resources.ResourceArg
 
     /**
      * The bandwidth type of the bandwidth. Valid values: `Advanced`, `Basic`, `Enhanced`. If `type` is set to `Basic`, this parameter is required.
+     * 
      * &gt; **NOTE:** At present, only basic can be configured to enhanced, but not enhanced and advanced to other types of accelerated bandwidth.
      * 
      */
@@ -104,6 +105,7 @@ public final class BandwidthPackageArgs extends com.pulumi.resources.ResourceArg
 
     /**
      * @return The bandwidth type of the bandwidth. Valid values: `Advanced`, `Basic`, `Enhanced`. If `type` is set to `Basic`, this parameter is required.
+     * 
      * &gt; **NOTE:** At present, only basic can be configured to enhanced, but not enhanced and advanced to other types of accelerated bandwidth.
      * 
      */
@@ -112,14 +114,18 @@ public final class BandwidthPackageArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The billing type. Valid values: `PayBy95`, `PayByTraffic`. **NOTE:** `billingType` is valid only when `paymentType` is set to `PayAsYouGo`.
+     * The billing type. Valid values: `PayBy95`, `PayByTraffic`.
+     * 
+     * &gt; **NOTE:** `billingType` is valid only when `paymentType` is set to `PayAsYouGo`.
      * 
      */
     @Import(name="billingType")
     private @Nullable Output<String> billingType;
 
     /**
-     * @return The billing type. Valid values: `PayBy95`, `PayByTraffic`. **NOTE:** `billingType` is valid only when `paymentType` is set to `PayAsYouGo`.
+     * @return The billing type. Valid values: `PayBy95`, `PayByTraffic`.
+     * 
+     * &gt; **NOTE:** `billingType` is valid only when `paymentType` is set to `PayAsYouGo`.
      * 
      */
     public Optional<Output<String>> billingType() {
@@ -172,14 +178,18 @@ public final class BandwidthPackageArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The subscription duration. **NOTE:** The ForceNew attribute has be removed from version 1.148.0. If `paymentType` is set to `Subscription`, this parameter is required.
+     * The subscription duration.
+     * 
+     * &gt; **NOTE:** The ForceNew attribute has be removed from version 1.148.0. If `paymentType` is set to `Subscription`, this parameter is required.
      * 
      */
     @Import(name="duration")
     private @Nullable Output<String> duration;
 
     /**
-     * @return The subscription duration. **NOTE:** The ForceNew attribute has be removed from version 1.148.0. If `paymentType` is set to `Subscription`, this parameter is required.
+     * @return The subscription duration.
+     * 
+     * &gt; **NOTE:** The ForceNew attribute has be removed from version 1.148.0. If `paymentType` is set to `Subscription`, this parameter is required.
      * 
      */
     public Optional<Output<String>> duration() {
@@ -202,14 +212,18 @@ public final class BandwidthPackageArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The code of the coupon. **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
+     * The code of the coupon.
+     * 
+     * &gt; **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
      * 
      */
     @Import(name="promotionOptionNo")
     private @Nullable Output<String> promotionOptionNo;
 
     /**
-     * @return The code of the coupon. **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
+     * @return The code of the coupon.
+     * 
+     * &gt; **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
      * 
      */
     public Optional<Output<String>> promotionOptionNo() {
@@ -217,14 +231,18 @@ public final class BandwidthPackageArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The minimum percentage for the pay-by-95th-percentile metering method. Valid values: `30` to `100`. **NOTE:** `ratio` is valid only when `billingType` is set to `PayBy95`.
+     * The minimum percentage for the pay-by-95th-percentile metering method. Valid values: `30` to `100`.
+     * 
+     * &gt; **NOTE:** `ratio` is valid only when `billingType` is set to `PayBy95`.
      * 
      */
     @Import(name="ratio")
     private @Nullable Output<Integer> ratio;
 
     /**
-     * @return The minimum percentage for the pay-by-95th-percentile metering method. Valid values: `30` to `100`. **NOTE:** `ratio` is valid only when `billingType` is set to `PayBy95`.
+     * @return The minimum percentage for the pay-by-95th-percentile metering method. Valid values: `30` to `100`.
+     * 
+     * &gt; **NOTE:** `ratio` is valid only when `billingType` is set to `PayBy95`.
      * 
      */
     public Optional<Output<Integer>> ratio() {
@@ -253,14 +271,18 @@ public final class BandwidthPackageArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+     * The ID of the resource group.
+     * 
+     * &gt; **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
      * 
      */
     @Import(name="resourceGroupId")
     private @Nullable Output<String> resourceGroupId;
 
     /**
-     * @return The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+     * @return The ID of the resource group.
+     * 
+     * &gt; **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
      * 
      */
     public Optional<Output<String>> resourceGroupId() {
@@ -445,6 +467,7 @@ public final class BandwidthPackageArgs extends com.pulumi.resources.ResourceArg
 
         /**
          * @param bandwidthType The bandwidth type of the bandwidth. Valid values: `Advanced`, `Basic`, `Enhanced`. If `type` is set to `Basic`, this parameter is required.
+         * 
          * &gt; **NOTE:** At present, only basic can be configured to enhanced, but not enhanced and advanced to other types of accelerated bandwidth.
          * 
          * @return builder
@@ -457,6 +480,7 @@ public final class BandwidthPackageArgs extends com.pulumi.resources.ResourceArg
 
         /**
          * @param bandwidthType The bandwidth type of the bandwidth. Valid values: `Advanced`, `Basic`, `Enhanced`. If `type` is set to `Basic`, this parameter is required.
+         * 
          * &gt; **NOTE:** At present, only basic can be configured to enhanced, but not enhanced and advanced to other types of accelerated bandwidth.
          * 
          * @return builder
@@ -467,7 +491,9 @@ public final class BandwidthPackageArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param billingType The billing type. Valid values: `PayBy95`, `PayByTraffic`. **NOTE:** `billingType` is valid only when `paymentType` is set to `PayAsYouGo`.
+         * @param billingType The billing type. Valid values: `PayBy95`, `PayByTraffic`.
+         * 
+         * &gt; **NOTE:** `billingType` is valid only when `paymentType` is set to `PayAsYouGo`.
          * 
          * @return builder
          * 
@@ -478,7 +504,9 @@ public final class BandwidthPackageArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param billingType The billing type. Valid values: `PayBy95`, `PayByTraffic`. **NOTE:** `billingType` is valid only when `paymentType` is set to `PayAsYouGo`.
+         * @param billingType The billing type. Valid values: `PayBy95`, `PayByTraffic`.
+         * 
+         * &gt; **NOTE:** `billingType` is valid only when `paymentType` is set to `PayAsYouGo`.
          * 
          * @return builder
          * 
@@ -551,7 +579,9 @@ public final class BandwidthPackageArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param duration The subscription duration. **NOTE:** The ForceNew attribute has be removed from version 1.148.0. If `paymentType` is set to `Subscription`, this parameter is required.
+         * @param duration The subscription duration.
+         * 
+         * &gt; **NOTE:** The ForceNew attribute has be removed from version 1.148.0. If `paymentType` is set to `Subscription`, this parameter is required.
          * 
          * @return builder
          * 
@@ -562,7 +592,9 @@ public final class BandwidthPackageArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param duration The subscription duration. **NOTE:** The ForceNew attribute has be removed from version 1.148.0. If `paymentType` is set to `Subscription`, this parameter is required.
+         * @param duration The subscription duration.
+         * 
+         * &gt; **NOTE:** The ForceNew attribute has be removed from version 1.148.0. If `paymentType` is set to `Subscription`, this parameter is required.
          * 
          * @return builder
          * 
@@ -593,7 +625,9 @@ public final class BandwidthPackageArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param promotionOptionNo The code of the coupon. **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
+         * @param promotionOptionNo The code of the coupon.
+         * 
+         * &gt; **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
          * 
          * @return builder
          * 
@@ -604,7 +638,9 @@ public final class BandwidthPackageArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param promotionOptionNo The code of the coupon. **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
+         * @param promotionOptionNo The code of the coupon.
+         * 
+         * &gt; **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
          * 
          * @return builder
          * 
@@ -614,7 +650,9 @@ public final class BandwidthPackageArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param ratio The minimum percentage for the pay-by-95th-percentile metering method. Valid values: `30` to `100`. **NOTE:** `ratio` is valid only when `billingType` is set to `PayBy95`.
+         * @param ratio The minimum percentage for the pay-by-95th-percentile metering method. Valid values: `30` to `100`.
+         * 
+         * &gt; **NOTE:** `ratio` is valid only when `billingType` is set to `PayBy95`.
          * 
          * @return builder
          * 
@@ -625,7 +663,9 @@ public final class BandwidthPackageArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param ratio The minimum percentage for the pay-by-95th-percentile metering method. Valid values: `30` to `100`. **NOTE:** `ratio` is valid only when `billingType` is set to `PayBy95`.
+         * @param ratio The minimum percentage for the pay-by-95th-percentile metering method. Valid values: `30` to `100`.
+         * 
+         * &gt; **NOTE:** `ratio` is valid only when `billingType` is set to `PayBy95`.
          * 
          * @return builder
          * 
@@ -662,7 +702,9 @@ public final class BandwidthPackageArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param resourceGroupId The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+         * @param resourceGroupId The ID of the resource group.
+         * 
+         * &gt; **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
          * 
          * @return builder
          * 
@@ -673,7 +715,9 @@ public final class BandwidthPackageArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param resourceGroupId The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+         * @param resourceGroupId The ID of the resource group.
+         * 
+         * &gt; **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
          * 
          * @return builder
          * 

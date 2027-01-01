@@ -37,22 +37,10 @@ class ClientUserDefineRuleArgs:
         """
         The set of arguments for constructing a ClientUserDefineRule resource.
 
-        :param pulumi.Input[_builtins.int] action_type: The operation type. Value:
-               - **0**: plus White
-               - **1**: Plus Black.
+        :param pulumi.Input[_builtins.int] action_type: The operation type. Supported values:
         :param pulumi.Input[_builtins.str] client_user_define_rule_name: The custom rule name.
         :param pulumi.Input[_builtins.str] platform: The operating system type. Value:
-               - **windows**:widows
-               - **linux**:linux
-               - **all**: all.
-        :param pulumi.Input[_builtins.int] type: The rule type. Value:
-               - **1**: Process hash
-               - **2**: command line
-               - **3**: Process network
-               - **4**: File reading and writing
-               - **5**: Operate the registry
-               - **6**: Load Dynamic Link Library
-               - **7**: File Rename.
+        :param pulumi.Input[_builtins.int] type: The rule type. Supported values:
         :param pulumi.Input[_builtins.str] cmdline: Command line. When the value of the Type attribute is 2, 3, 4, 5, 6, or 7, the command line field is required.
         :param pulumi.Input[_builtins.str] file_path: The file path. When the value of the Type attribute is 4 or 6, 7, the FilePath field is required.
         :param pulumi.Input[_builtins.str] hash: Process hash list. When the value of the Type attribute is 1, the Hash attribute is required.
@@ -96,9 +84,7 @@ class ClientUserDefineRuleArgs:
     @pulumi.getter(name="actionType")
     def action_type(self) -> pulumi.Input[_builtins.int]:
         """
-        The operation type. Value:
-        - **0**: plus White
-        - **1**: Plus Black.
+        The operation type. Supported values:
         """
         return pulumi.get(self, "action_type")
 
@@ -123,9 +109,6 @@ class ClientUserDefineRuleArgs:
     def platform(self) -> pulumi.Input[_builtins.str]:
         """
         The operating system type. Value:
-        - **windows**:widows
-        - **linux**:linux
-        - **all**: all.
         """
         return pulumi.get(self, "platform")
 
@@ -137,14 +120,7 @@ class ClientUserDefineRuleArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[_builtins.int]:
         """
-        The rule type. Value:
-        - **1**: Process hash
-        - **2**: command line
-        - **3**: Process network
-        - **4**: File reading and writing
-        - **5**: Operate the registry
-        - **6**: Load Dynamic Link Library
-        - **7**: File Rename.
+        The rule type. Supported values:
         """
         return pulumi.get(self, "type")
 
@@ -307,12 +283,10 @@ class _ClientUserDefineRuleState:
         """
         Input properties used for looking up and filtering ClientUserDefineRule resources.
 
-        :param pulumi.Input[_builtins.int] action_type: The operation type. Value:
-               - **0**: plus White
-               - **1**: Plus Black.
+        :param pulumi.Input[_builtins.int] action_type: The operation type. Supported values:
         :param pulumi.Input[_builtins.str] client_user_define_rule_name: The custom rule name.
         :param pulumi.Input[_builtins.str] cmdline: Command line. When the value of the Type attribute is 2, 3, 4, 5, 6, or 7, the command line field is required.
-        :param pulumi.Input[_builtins.int] create_time: The creation time of the resource.
+        :param pulumi.Input[_builtins.int] create_time: (Int) The creation time of the resource.
         :param pulumi.Input[_builtins.str] file_path: The file path. When the value of the Type attribute is 4 or 6, 7, the FilePath field is required.
         :param pulumi.Input[_builtins.str] hash: Process hash list. When the value of the Type attribute is 1, the Hash attribute is required.
         :param pulumi.Input[_builtins.str] ip: IP address. When the value of the Type attribute is 3, the Ip attribute is required.
@@ -320,21 +294,11 @@ class _ClientUserDefineRuleState:
         :param pulumi.Input[_builtins.str] parent_cmdline: The parent command line.
         :param pulumi.Input[_builtins.str] parent_proc_path: Parent process path.
         :param pulumi.Input[_builtins.str] platform: The operating system type. Value:
-               - **windows**:widows
-               - **linux**:linux
-               - **all**: all.
         :param pulumi.Input[_builtins.str] port_str: The port number. When the value of the Type attribute is 3, the PortStr attribute is required. Value range: **1-65535**.
         :param pulumi.Input[_builtins.str] proc_path: The process path. When the Type attribute is set to 2, 3, 4, 5, 6, or 7, the ProcPath attribute is required.
         :param pulumi.Input[_builtins.str] registry_content: The registry value. When the value of the Type attribute is 5, the RegistryKey attribute is required.
         :param pulumi.Input[_builtins.str] registry_key: The registry key. When the value of the Type attribute is 5, the RegistryKey attribute is required.
-        :param pulumi.Input[_builtins.int] type: The rule type. Value:
-               - **1**: Process hash
-               - **2**: command line
-               - **3**: Process network
-               - **4**: File reading and writing
-               - **5**: Operate the registry
-               - **6**: Load Dynamic Link Library
-               - **7**: File Rename.
+        :param pulumi.Input[_builtins.int] type: The rule type. Supported values:
         """
         if action_type is not None:
             pulumi.set(__self__, "action_type", action_type)
@@ -373,9 +337,7 @@ class _ClientUserDefineRuleState:
     @pulumi.getter(name="actionType")
     def action_type(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The operation type. Value:
-        - **0**: plus White
-        - **1**: Plus Black.
+        The operation type. Supported values:
         """
         return pulumi.get(self, "action_type")
 
@@ -411,7 +373,7 @@ class _ClientUserDefineRuleState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The creation time of the resource.
+        (Int) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -496,9 +458,6 @@ class _ClientUserDefineRuleState:
     def platform(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The operating system type. Value:
-        - **windows**:widows
-        - **linux**:linux
-        - **all**: all.
         """
         return pulumi.get(self, "platform")
 
@@ -558,14 +517,7 @@ class _ClientUserDefineRuleState:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The rule type. Value:
-        - **1**: Process hash
-        - **2**: command line
-        - **3**: Process network
-        - **4**: File reading and writing
-        - **5**: Operate the registry
-        - **6**: Load Dynamic Link Library
-        - **7**: File Rename.
+        The rule type. Supported values:
         """
         return pulumi.get(self, "type")
 
@@ -641,9 +593,7 @@ class ClientUserDefineRule(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.int] action_type: The operation type. Value:
-               - **0**: plus White
-               - **1**: Plus Black.
+        :param pulumi.Input[_builtins.int] action_type: The operation type. Supported values:
         :param pulumi.Input[_builtins.str] client_user_define_rule_name: The custom rule name.
         :param pulumi.Input[_builtins.str] cmdline: Command line. When the value of the Type attribute is 2, 3, 4, 5, 6, or 7, the command line field is required.
         :param pulumi.Input[_builtins.str] file_path: The file path. When the value of the Type attribute is 4 or 6, 7, the FilePath field is required.
@@ -653,21 +603,11 @@ class ClientUserDefineRule(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] parent_cmdline: The parent command line.
         :param pulumi.Input[_builtins.str] parent_proc_path: Parent process path.
         :param pulumi.Input[_builtins.str] platform: The operating system type. Value:
-               - **windows**:widows
-               - **linux**:linux
-               - **all**: all.
         :param pulumi.Input[_builtins.str] port_str: The port number. When the value of the Type attribute is 3, the PortStr attribute is required. Value range: **1-65535**.
         :param pulumi.Input[_builtins.str] proc_path: The process path. When the Type attribute is set to 2, 3, 4, 5, 6, or 7, the ProcPath attribute is required.
         :param pulumi.Input[_builtins.str] registry_content: The registry value. When the value of the Type attribute is 5, the RegistryKey attribute is required.
         :param pulumi.Input[_builtins.str] registry_key: The registry key. When the value of the Type attribute is 5, the RegistryKey attribute is required.
-        :param pulumi.Input[_builtins.int] type: The rule type. Value:
-               - **1**: Process hash
-               - **2**: command line
-               - **3**: Process network
-               - **4**: File reading and writing
-               - **5**: Operate the registry
-               - **6**: Load Dynamic Link Library
-               - **7**: File Rename.
+        :param pulumi.Input[_builtins.int] type: The rule type. Supported values:
         """
         ...
     @overload
@@ -814,12 +754,10 @@ class ClientUserDefineRule(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.int] action_type: The operation type. Value:
-               - **0**: plus White
-               - **1**: Plus Black.
+        :param pulumi.Input[_builtins.int] action_type: The operation type. Supported values:
         :param pulumi.Input[_builtins.str] client_user_define_rule_name: The custom rule name.
         :param pulumi.Input[_builtins.str] cmdline: Command line. When the value of the Type attribute is 2, 3, 4, 5, 6, or 7, the command line field is required.
-        :param pulumi.Input[_builtins.int] create_time: The creation time of the resource.
+        :param pulumi.Input[_builtins.int] create_time: (Int) The creation time of the resource.
         :param pulumi.Input[_builtins.str] file_path: The file path. When the value of the Type attribute is 4 or 6, 7, the FilePath field is required.
         :param pulumi.Input[_builtins.str] hash: Process hash list. When the value of the Type attribute is 1, the Hash attribute is required.
         :param pulumi.Input[_builtins.str] ip: IP address. When the value of the Type attribute is 3, the Ip attribute is required.
@@ -827,21 +765,11 @@ class ClientUserDefineRule(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] parent_cmdline: The parent command line.
         :param pulumi.Input[_builtins.str] parent_proc_path: Parent process path.
         :param pulumi.Input[_builtins.str] platform: The operating system type. Value:
-               - **windows**:widows
-               - **linux**:linux
-               - **all**: all.
         :param pulumi.Input[_builtins.str] port_str: The port number. When the value of the Type attribute is 3, the PortStr attribute is required. Value range: **1-65535**.
         :param pulumi.Input[_builtins.str] proc_path: The process path. When the Type attribute is set to 2, 3, 4, 5, 6, or 7, the ProcPath attribute is required.
         :param pulumi.Input[_builtins.str] registry_content: The registry value. When the value of the Type attribute is 5, the RegistryKey attribute is required.
         :param pulumi.Input[_builtins.str] registry_key: The registry key. When the value of the Type attribute is 5, the RegistryKey attribute is required.
-        :param pulumi.Input[_builtins.int] type: The rule type. Value:
-               - **1**: Process hash
-               - **2**: command line
-               - **3**: Process network
-               - **4**: File reading and writing
-               - **5**: Operate the registry
-               - **6**: Load Dynamic Link Library
-               - **7**: File Rename.
+        :param pulumi.Input[_builtins.int] type: The rule type. Supported values:
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -907,9 +835,7 @@ class ClientUserDefineRule(pulumi.CustomResource):
     @pulumi.getter(name="actionType")
     def action_type(self) -> pulumi.Output[_builtins.int]:
         """
-        The operation type. Value:
-        - **0**: plus White
-        - **1**: Plus Black.
+        The operation type. Supported values:
         """
         return pulumi.get(self, "action_type")
 
@@ -933,7 +859,7 @@ class ClientUserDefineRule(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.int]:
         """
-        The creation time of the resource.
+        (Int) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -990,9 +916,6 @@ class ClientUserDefineRule(pulumi.CustomResource):
     def platform(self) -> pulumi.Output[_builtins.str]:
         """
         The operating system type. Value:
-        - **windows**:widows
-        - **linux**:linux
-        - **all**: all.
         """
         return pulumi.get(self, "platform")
 
@@ -1032,14 +955,7 @@ class ClientUserDefineRule(pulumi.CustomResource):
     @pulumi.getter
     def type(self) -> pulumi.Output[_builtins.int]:
         """
-        The rule type. Value:
-        - **1**: Process hash
-        - **2**: command line
-        - **3**: Process network
-        - **4**: File reading and writing
-        - **5**: Operate the registry
-        - **6**: Load Dynamic Link Library
-        - **7**: File Rename.
+        The rule type. Supported values:
         """
         return pulumi.get(self, "type")
 

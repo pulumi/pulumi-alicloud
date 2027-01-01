@@ -10,9 +10,17 @@ import java.util.Objects;
 
 @CustomType
 public final class GetAcceleratorsAcceleratorIpSetConfig {
+    /**
+     * @return (String) The access mode of the IP set.
+     * 
+     */
     private String accessMode;
 
     private GetAcceleratorsAcceleratorIpSetConfig() {}
+    /**
+     * @return (String) The access mode of the IP set.
+     * 
+     */
     public String accessMode() {
         return this.accessMode;
     }

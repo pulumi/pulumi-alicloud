@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Cfg.Outputs
     public sealed class GetRulesRuleResult
     {
         /// <summary>
-        /// The ID of the Alibaba Cloud account.
+        /// (String) The ID of the Alibaba Cloud account.
         /// </summary>
         public readonly string AccountId;
         /// <summary>
-        /// The compliance package ID.
+        /// (String) The compliance package ID.
         /// </summary>
         public readonly string CompliancePackId;
         /// <summary>
@@ -26,59 +26,59 @@ namespace Pulumi.AliCloud.Cfg.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetRulesRuleComplianceResult> Compliances;
         /// <summary>
-        /// The ARN of the Config Rule.
+        /// (String) The ARN of the Config Rule.
         /// </summary>
         public readonly string ConfigRuleArn;
         /// <summary>
-        /// The ID of the Config Rule.
+        /// (String) The ID of the Config Rule.
         /// </summary>
         public readonly string ConfigRuleId;
         /// <summary>
-        /// Field `ConfigRuleState` has been deprecated from provider version 1.124.1. New field `Status` instead.
+        /// Field `ConfigRuleState` has been deprecated from provider version 1.124.1. New field `Status` instead. Valid values: `ACTIVE`, `DELETING`, `DELETING_RESULTS`, `EVALUATING`, `INACTIVE`.
         /// </summary>
         public readonly string ConfigRuleState;
         /// <summary>
-        /// (Available since v1.124.1) A list of trigger types of config rule.
+        /// (String, Available since v1.124.1) A list of trigger types of config rule.
         /// </summary>
         public readonly string ConfigRuleTriggerTypes;
         /// <summary>
-        /// The description of the Config Rule.
+        /// (String) The description of the Config Rule.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// Event source of the Config Rule.
+        /// (String) Event source of the Config Rule.
         /// </summary>
         public readonly string EventSource;
         /// <summary>
-        /// (Available since v1.124.1) The scope of exclude of resource ids.
+        /// (String, Available since v1.124.1) The scope of exclude of resource ids.
         /// </summary>
         public readonly string ExcludeResourceIdsScope;
         /// <summary>
-        /// The ID of the Config Rule.
+        /// (String) The ID of the Config Rule.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The input parameters of the Config Rule.
+        /// (Map) The input parameters of the Config Rule.
         /// </summary>
         public readonly ImmutableDictionary<string, string> InputParameters;
         /// <summary>
-        /// (Available since v1.124.1) The frequency of maximum execution.
+        /// (String, Available since v1.124.1) The frequency of maximum execution.
         /// </summary>
         public readonly string MaximumExecutionFrequency;
         /// <summary>
-        /// the timestamp of the Config Rule modified.
+        /// (String) the timestamp of the Config Rule modified.
         /// </summary>
         public readonly string ModifiedTimestamp;
         /// <summary>
-        /// (Available since v1.124.1) The scope of region ids.
+        /// (String, Available since v1.124.1) The scope of region ids.
         /// </summary>
         public readonly string RegionIdsScope;
         /// <summary>
-        /// (Available since v1.124.1) The scope of resource group ids.
+        /// (String, Available since v1.124.1) The scope of resource group ids.
         /// </summary>
         public readonly string ResourceGroupIdsScope;
         /// <summary>
-        /// (Available since v1.124.1) The scope of resource types.
+        /// (List, Available since v1.124.1) The scope of resource types.
         /// </summary>
         public readonly ImmutableArray<string> ResourceTypesScopes;
         /// <summary>
@@ -90,23 +90,23 @@ namespace Pulumi.AliCloud.Cfg.Outputs
         /// </summary>
         public readonly string RuleName;
         /// <summary>
-        /// The types of the resources to be evaluated against the rule.
+        /// (List) The types of the resources to be evaluated against the rule.
         /// </summary>
         public readonly ImmutableArray<string> ScopeComplianceResourceTypes;
         /// <summary>
-        /// Rule trigger mechanism.
+        /// (String) Rule trigger mechanism.
         /// </summary>
         public readonly string SourceDetailMessageType;
         /// <summary>
-        /// The identifier of the managed rule or the arn of the custom function.
+        /// (String) The identifier of the managed rule or the arn of the custom function.
         /// </summary>
         public readonly string SourceIdentifier;
         /// <summary>
-        /// Rule execution cycle.
+        /// (String) Rule execution cycle.
         /// </summary>
         public readonly string SourceMaximumExecutionFrequency;
         /// <summary>
-        /// The source owner of the Config Rule.
+        /// (String) The source owner of the Config Rule.
         /// </summary>
         public readonly string SourceOwner;
         /// <summary>
@@ -114,11 +114,11 @@ namespace Pulumi.AliCloud.Cfg.Outputs
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// (Available since v1.124.1) The scope of tag key.
+        /// (String, Available since v1.124.1) The scope of tag key.
         /// </summary>
         public readonly string TagKeyScope;
         /// <summary>
-        /// (Available since v1.124.1) The scope of tag value.
+        /// (String, Available since v1.124.1) The scope of tag value.
         /// </summary>
         public readonly string TagValueScope;
 

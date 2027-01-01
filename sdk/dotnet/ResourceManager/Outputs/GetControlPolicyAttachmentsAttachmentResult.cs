@@ -14,27 +14,27 @@ namespace Pulumi.AliCloud.ResourceManager.Outputs
     public sealed class GetControlPolicyAttachmentsAttachmentResult
     {
         /// <summary>
-        /// The attach date.
+        /// (String) The attach date.
         /// </summary>
         public readonly string AttachDate;
         /// <summary>
-        /// The description of policy.
+        /// (String) The description of policy.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of the Control Policy Attachment.
+        /// (String) The ID of the Control Policy Attachment.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ID of policy.
+        /// (String) The ID of policy.
         /// </summary>
         public readonly string PolicyId;
         /// <summary>
-        /// The name of policy.
+        /// (String) The name of policy.
         /// </summary>
         public readonly string PolicyName;
         /// <summary>
-        /// The type of policy.
+        /// The policy type of control policy. Valid values: `Custom` and `System`.
         /// </summary>
         public readonly string PolicyType;
 

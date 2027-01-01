@@ -89,8 +89,8 @@ type AccessPoint struct {
 	// - internet: the access point can be accessed through both external and internal Endpoint.
 	NetworkOrigin pulumi.StringOutput `pulumi:"networkOrigin"`
 	// Configuration of Access Point Blocking Public Access See `publicAccessBlockConfiguration` below.
-	PublicAccessBlockConfiguration AccessPointPublicAccessBlockConfigurationPtrOutput `pulumi:"publicAccessBlockConfiguration"`
-	// The status of the resource
+	PublicAccessBlockConfiguration AccessPointPublicAccessBlockConfigurationOutput `pulumi:"publicAccessBlockConfiguration"`
+	// (String) The status of the resource
 	Status pulumi.StringOutput `pulumi:"status"`
 	// If the Network Origin is vpc, the VPC source information is saved here. See `vpcConfiguration` below.
 	VpcConfiguration AccessPointVpcConfigurationPtrOutput `pulumi:"vpcConfiguration"`
@@ -145,7 +145,7 @@ type accessPointState struct {
 	NetworkOrigin *string `pulumi:"networkOrigin"`
 	// Configuration of Access Point Blocking Public Access See `publicAccessBlockConfiguration` below.
 	PublicAccessBlockConfiguration *AccessPointPublicAccessBlockConfiguration `pulumi:"publicAccessBlockConfiguration"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status *string `pulumi:"status"`
 	// If the Network Origin is vpc, the VPC source information is saved here. See `vpcConfiguration` below.
 	VpcConfiguration *AccessPointVpcConfiguration `pulumi:"vpcConfiguration"`
@@ -162,7 +162,7 @@ type AccessPointState struct {
 	NetworkOrigin pulumi.StringPtrInput
 	// Configuration of Access Point Blocking Public Access See `publicAccessBlockConfiguration` below.
 	PublicAccessBlockConfiguration AccessPointPublicAccessBlockConfigurationPtrInput
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringPtrInput
 	// If the Network Origin is vpc, the VPC source information is saved here. See `vpcConfiguration` below.
 	VpcConfiguration AccessPointVpcConfigurationPtrInput
@@ -314,13 +314,13 @@ func (o AccessPointOutput) NetworkOrigin() pulumi.StringOutput {
 }
 
 // Configuration of Access Point Blocking Public Access See `publicAccessBlockConfiguration` below.
-func (o AccessPointOutput) PublicAccessBlockConfiguration() AccessPointPublicAccessBlockConfigurationPtrOutput {
-	return o.ApplyT(func(v *AccessPoint) AccessPointPublicAccessBlockConfigurationPtrOutput {
+func (o AccessPointOutput) PublicAccessBlockConfiguration() AccessPointPublicAccessBlockConfigurationOutput {
+	return o.ApplyT(func(v *AccessPoint) AccessPointPublicAccessBlockConfigurationOutput {
 		return v.PublicAccessBlockConfiguration
-	}).(AccessPointPublicAccessBlockConfigurationPtrOutput)
+	}).(AccessPointPublicAccessBlockConfigurationOutput)
 }
 
-// The status of the resource
+// (String) The status of the resource
 func (o AccessPointOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *AccessPoint) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

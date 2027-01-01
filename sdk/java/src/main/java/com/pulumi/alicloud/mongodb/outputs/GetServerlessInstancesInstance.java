@@ -16,7 +16,7 @@ import java.util.Objects;
 @CustomType
 public final class GetServerlessInstancesInstance {
     /**
-     * @return The read/write throughput consumed by the instance.
+     * @return (Int) The read/write throughput consumed by the instance.
      * 
      */
     private Integer capacityUnit;
@@ -31,82 +31,82 @@ public final class GetServerlessInstancesInstance {
      */
     private String dbInstanceDescription;
     /**
-     * @return The db instance id.
+     * @return (String) The db instance id.
      * 
      */
     private String dbInstanceId;
     /**
-     * @return The db instance release protection.
+     * @return (Bool) The db instance release protection.
      * 
      */
     private Boolean dbInstanceReleaseProtection;
     /**
-     * @return The db instance storage.
+     * @return (Int) The db instance storage.
      * 
      */
     private Integer dbInstanceStorage;
     /**
-     * @return The database engine of the instance.
+     * @return (String) The database engine of the instance.
      * 
      */
     private String engine;
     /**
-     * @return The database version number. Valid values: `4.2`.
+     * @return (String) The database version number. Valid values: `4.2`.
      * 
      */
     private String engineVersion;
     /**
-     * @return The time when the subscription instance expires. The time is in the `yyyy-MM-ddTHH:mmZ` format. The time is displayed in UTC.
+     * @return (String) The time when the subscription instance expires. The time is in the `yyyy-MM-ddTHH:mmZ` format. The time is displayed in UTC.
      * 
      */
     private String expireTime;
     /**
-     * @return The ID of the Serverless Instance.
+     * @return (String) The ID of the Serverless Instance.
      * 
      */
     private String id;
     /**
-     * @return Indicates the type of the instance. Valid values: `0`: physical machine. `1`: ECS. `2`: DOCKER. `18`: k8s new architecture instance.
+     * @return (String) Indicates the type of the instance. Valid values: `0`: physical machine. `1`: ECS. `2`: DOCKER. `18`: k8s new architecture instance.
      * 
      */
     private String kindCode;
     /**
-     * @return The locked status of the instance.
+     * @return (String) The locked status of the instance.
      * 
      */
     private String lockMode;
     /**
-     * @return The start time of the maintenance window. The time is in the `HH:mmZ` format. The time is displayed in UTC.
+     * @return (String) The start time of the maintenance window. The time is in the `HH:mmZ` format. The time is displayed in UTC.
      * 
      */
     private String maintainEndTime;
     /**
-     * @return The end time of the maintenance window. The time is in the `HH:mmZ` format. The time is displayed in UTC.
+     * @return (String) The end time of the maintenance window. The time is in the `HH:mmZ` format. The time is displayed in UTC.
      * 
      */
     private String maintainStartTime;
     /**
-     * @return Instance maximum connections.
+     * @return (Int) Instance maximum connections.
      * 
      */
     private Integer maxConnections;
     /**
-     * @return The maximum IOPS of the instance.
+     * @return (Int) The maximum IOPS of the instance.
      * 
      */
     private Integer maxIops;
     /**
-     * @return The network type of the instance.
+     * @return The network type of the instance. Valid values: `Classic` or `VPC`.
      * 
      */
     private String networkType;
     /**
-     * @return The Payment type of the instance.
+     * @return (String) The Payment type of the instance.
      * 
      */
     private String paymentType;
     /**
-     * @return The access protocol type of the instance. Valid values: `mongodb`, `dynamodb`.
+     * @return (String) The access protocol type of the instance. Valid values: `mongodb`, `dynamodb`.
      * 
      */
     private String protocolType;
@@ -121,22 +121,22 @@ public final class GetServerlessInstancesInstance {
      */
     private List<GetServerlessInstancesInstanceSecurityIpGroup> securityIpGroups;
     /**
-     * @return The status of the instance.
+     * @return The instance status. Valid values: `Creating`, `DBInstanceClassChanging`, `DBInstanceNetTypeChanging`, `Deleting`, `EngineVersionUpgrading`, `GuardSwitching`, `HASwitching`, `Importing`, `ImportingFromOthers`, `LinkSwitching`, `MinorVersionUpgrading`, `NodeCreating`, `NodeDeleting`, `Rebooting`, `Restoring`, `Running`, `SSLModifying`, `TDEModifying`, `TempDBInstanceCreating`, `Transing`, `TransingToOthers`, `released`.
      * 
      */
     private String status;
     /**
-     * @return The storage engine used by the instance.
+     * @return (String) The storage engine used by the instance.
      * 
      */
     private String storageEngine;
     /**
-     * @return The tag of the resource.
+     * @return A mapping of tags to assign to the resource.
      * 
      */
     private Map<String,String> tags;
     /**
-     * @return Intranet secret free access mode.
+     * @return (String) Intranet secret free access mode.
      * 
      */
     private String vpcAuthMode;
@@ -158,7 +158,7 @@ public final class GetServerlessInstancesInstance {
 
     private GetServerlessInstancesInstance() {}
     /**
-     * @return The read/write throughput consumed by the instance.
+     * @return (Int) The read/write throughput consumed by the instance.
      * 
      */
     public Integer capacityUnit() {
@@ -179,112 +179,112 @@ public final class GetServerlessInstancesInstance {
         return this.dbInstanceDescription;
     }
     /**
-     * @return The db instance id.
+     * @return (String) The db instance id.
      * 
      */
     public String dbInstanceId() {
         return this.dbInstanceId;
     }
     /**
-     * @return The db instance release protection.
+     * @return (Bool) The db instance release protection.
      * 
      */
     public Boolean dbInstanceReleaseProtection() {
         return this.dbInstanceReleaseProtection;
     }
     /**
-     * @return The db instance storage.
+     * @return (Int) The db instance storage.
      * 
      */
     public Integer dbInstanceStorage() {
         return this.dbInstanceStorage;
     }
     /**
-     * @return The database engine of the instance.
+     * @return (String) The database engine of the instance.
      * 
      */
     public String engine() {
         return this.engine;
     }
     /**
-     * @return The database version number. Valid values: `4.2`.
+     * @return (String) The database version number. Valid values: `4.2`.
      * 
      */
     public String engineVersion() {
         return this.engineVersion;
     }
     /**
-     * @return The time when the subscription instance expires. The time is in the `yyyy-MM-ddTHH:mmZ` format. The time is displayed in UTC.
+     * @return (String) The time when the subscription instance expires. The time is in the `yyyy-MM-ddTHH:mmZ` format. The time is displayed in UTC.
      * 
      */
     public String expireTime() {
         return this.expireTime;
     }
     /**
-     * @return The ID of the Serverless Instance.
+     * @return (String) The ID of the Serverless Instance.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Indicates the type of the instance. Valid values: `0`: physical machine. `1`: ECS. `2`: DOCKER. `18`: k8s new architecture instance.
+     * @return (String) Indicates the type of the instance. Valid values: `0`: physical machine. `1`: ECS. `2`: DOCKER. `18`: k8s new architecture instance.
      * 
      */
     public String kindCode() {
         return this.kindCode;
     }
     /**
-     * @return The locked status of the instance.
+     * @return (String) The locked status of the instance.
      * 
      */
     public String lockMode() {
         return this.lockMode;
     }
     /**
-     * @return The start time of the maintenance window. The time is in the `HH:mmZ` format. The time is displayed in UTC.
+     * @return (String) The start time of the maintenance window. The time is in the `HH:mmZ` format. The time is displayed in UTC.
      * 
      */
     public String maintainEndTime() {
         return this.maintainEndTime;
     }
     /**
-     * @return The end time of the maintenance window. The time is in the `HH:mmZ` format. The time is displayed in UTC.
+     * @return (String) The end time of the maintenance window. The time is in the `HH:mmZ` format. The time is displayed in UTC.
      * 
      */
     public String maintainStartTime() {
         return this.maintainStartTime;
     }
     /**
-     * @return Instance maximum connections.
+     * @return (Int) Instance maximum connections.
      * 
      */
     public Integer maxConnections() {
         return this.maxConnections;
     }
     /**
-     * @return The maximum IOPS of the instance.
+     * @return (Int) The maximum IOPS of the instance.
      * 
      */
     public Integer maxIops() {
         return this.maxIops;
     }
     /**
-     * @return The network type of the instance.
+     * @return The network type of the instance. Valid values: `Classic` or `VPC`.
      * 
      */
     public String networkType() {
         return this.networkType;
     }
     /**
-     * @return The Payment type of the instance.
+     * @return (String) The Payment type of the instance.
      * 
      */
     public String paymentType() {
         return this.paymentType;
     }
     /**
-     * @return The access protocol type of the instance. Valid values: `mongodb`, `dynamodb`.
+     * @return (String) The access protocol type of the instance. Valid values: `mongodb`, `dynamodb`.
      * 
      */
     public String protocolType() {
@@ -305,28 +305,28 @@ public final class GetServerlessInstancesInstance {
         return this.securityIpGroups;
     }
     /**
-     * @return The status of the instance.
+     * @return The instance status. Valid values: `Creating`, `DBInstanceClassChanging`, `DBInstanceNetTypeChanging`, `Deleting`, `EngineVersionUpgrading`, `GuardSwitching`, `HASwitching`, `Importing`, `ImportingFromOthers`, `LinkSwitching`, `MinorVersionUpgrading`, `NodeCreating`, `NodeDeleting`, `Rebooting`, `Restoring`, `Running`, `SSLModifying`, `TDEModifying`, `TempDBInstanceCreating`, `Transing`, `TransingToOthers`, `released`.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The storage engine used by the instance.
+     * @return (String) The storage engine used by the instance.
      * 
      */
     public String storageEngine() {
         return this.storageEngine;
     }
     /**
-     * @return The tag of the resource.
+     * @return A mapping of tags to assign to the resource.
      * 
      */
     public Map<String,String> tags() {
         return this.tags;
     }
     /**
-     * @return Intranet secret free access mode.
+     * @return (String) Intranet secret free access mode.
      * 
      */
     public String vpcAuthMode() {

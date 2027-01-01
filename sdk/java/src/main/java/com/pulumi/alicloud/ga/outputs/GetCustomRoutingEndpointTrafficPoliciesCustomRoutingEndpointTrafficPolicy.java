@@ -23,7 +23,7 @@ public final class GetCustomRoutingEndpointTrafficPoliciesCustomRoutingEndpointT
      */
     private String address;
     /**
-     * @return The ID of the Custom Routing Endpoint Traffic Policy.
+     * @return (String) The ID of the Custom Routing Endpoint Traffic Policy.
      * 
      */
     private String customRoutingEndpointTrafficPolicyId;
@@ -38,7 +38,7 @@ public final class GetCustomRoutingEndpointTrafficPoliciesCustomRoutingEndpointT
      */
     private String endpointId;
     /**
-     * @return The id of the Global Accelerator Custom Routing Endpoint Traffic Policy. It formats as `&lt;endpoint_id&gt;:&lt;custom_routing_endpoint_traffic_policy_id&gt;`.
+     * @return (String) The id of the Global Accelerator Custom Routing Endpoint Traffic Policy. It formats as `&lt;endpoint_id&gt;:&lt;custom_routing_endpoint_traffic_policy_id&gt;`.
      * 
      */
     private String id;
@@ -69,7 +69,7 @@ public final class GetCustomRoutingEndpointTrafficPoliciesCustomRoutingEndpointT
         return this.address;
     }
     /**
-     * @return The ID of the Custom Routing Endpoint Traffic Policy.
+     * @return (String) The ID of the Custom Routing Endpoint Traffic Policy.
      * 
      */
     public String customRoutingEndpointTrafficPolicyId() {
@@ -90,7 +90,7 @@ public final class GetCustomRoutingEndpointTrafficPoliciesCustomRoutingEndpointT
         return this.endpointId;
     }
     /**
-     * @return The id of the Global Accelerator Custom Routing Endpoint Traffic Policy. It formats as `&lt;endpoint_id&gt;:&lt;custom_routing_endpoint_traffic_policy_id&gt;`.
+     * @return (String) The id of the Global Accelerator Custom Routing Endpoint Traffic Policy. It formats as `&lt;endpoint_id&gt;:&lt;custom_routing_endpoint_traffic_policy_id&gt;`.
      * 
      */
     public String id() {

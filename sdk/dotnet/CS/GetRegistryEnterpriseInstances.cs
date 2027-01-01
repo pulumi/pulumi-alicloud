@@ -112,7 +112,7 @@ namespace Pulumi.AliCloud.CS
     public sealed class GetRegistryEnterpriseInstancesArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Default to `True`. Set it to true can output instance authorization token.
+        /// Default to `False`. Set it to true can output instance authorization token.
         /// </summary>
         [Input("enableDetails")]
         public bool? EnableDetails { get; set; }
@@ -162,7 +162,7 @@ namespace Pulumi.AliCloud.CS
     public sealed class GetRegistryEnterpriseInstancesInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Default to `True`. Set it to true can output instance authorization token.
+        /// Default to `False`. Set it to true can output instance authorization token.
         /// </summary>
         [Input("enableDetails")]
         public Input<bool>? EnableDetails { get; set; }
@@ -219,21 +219,21 @@ namespace Pulumi.AliCloud.CS
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of matched Container Registry Enterprise Edition instances. Its element is an instance uuid.
+        /// (List) A list of matched Container Registry Enterprise Edition instances. Its element is an instance uuid.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// A list of matched Container Registry Enterprise Editioninstances. Each element contains the following attributes:
+        /// A list of matched Container Registry Enterprise Editioninstances.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetRegistryEnterpriseInstancesInstanceResult> Instances;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of instance names.
+        /// (List) A list of instance names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// (Available since v1.288.0) A mapping of tags assigned to the instance.
+        /// (Map, Available since v1.288.0) A mapping of tags assigned to the instance.
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
 

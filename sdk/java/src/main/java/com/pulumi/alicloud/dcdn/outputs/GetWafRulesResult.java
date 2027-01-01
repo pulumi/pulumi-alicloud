@@ -26,7 +26,7 @@ public final class GetWafRulesResult {
     private @Nullable Integer pageSize;
     private @Nullable String queryArgs;
     /**
-     * @return A list of Waf Rule Entries. Each element contains the following attributes:
+     * @return A list of Waf Rule Entries.
      * 
      */
     private List<GetWafRulesWafRule> wafRules;
@@ -55,7 +55,7 @@ public final class GetWafRulesResult {
         return Optional.ofNullable(this.queryArgs);
     }
     /**
-     * @return A list of Waf Rule Entries. Each element contains the following attributes:
+     * @return A list of Waf Rule Entries.
      * 
      */
     public List<GetWafRulesWafRule> wafRules() {

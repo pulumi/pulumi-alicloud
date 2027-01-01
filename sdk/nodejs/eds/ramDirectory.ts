@@ -108,7 +108,7 @@ export class RamDirectory extends pulumi.CustomResource {
      */
     declare public readonly ramDirectoryName: pulumi.Output<string>;
     /**
-     * The status of directory.
+     * (String) The status of directory.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -176,7 +176,7 @@ export interface RamDirectoryState {
      */
     ramDirectoryName?: pulumi.Input<string | undefined>;
     /**
-     * The status of directory.
+     * (String) The status of directory.
      */
     status?: pulumi.Input<string | undefined>;
     /**

@@ -30,8 +30,6 @@ import * as utilities from "../utilities";
  * const defaultCustomerGateway = new alicloud.vpn.CustomerGateway("default", {
  *     ipAddress: "1.1.1.8",
  *     customerGatewayName: name,
- * }, {
- *     dependsOn: [defaultTransitRouterCidr],
  * });
  * const defaultGatewayVpnAttachment = new alicloud.vpn.GatewayVpnAttachment("default", {
  *     networkType: "public",
@@ -168,11 +166,11 @@ export interface GetTransitRouterVpnAttachmentsArgs {
  */
 export interface GetTransitRouterVpnAttachmentsResult {
     /**
-     * A list of Transit Router Vpn Attachment Entries. Each element contains the following attributes:
+     * A list of Transit Router Vpn Attachment Entries.
      */
     readonly attachments: outputs.cen.GetTransitRouterVpnAttachmentsAttachment[];
     /**
-     * (Available since v1.245.0) The ID of the Cloud Enterprise Network (CEN) instance.
+     * (String, Available since v1.245.0) The ID of the Cloud Enterprise Network (CEN) instance.
      */
     readonly cenId?: string;
     /**
@@ -182,24 +180,24 @@ export interface GetTransitRouterVpnAttachmentsResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of name of Transit Router Vpn Attachments.
+     * (List) A list of name of Transit Router Vpn Attachments.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The status of the VPN connection.
+     * (String) The status of the VPN connection.
      */
     readonly status?: string;
     /**
-     * (Available since v1.245.0) The tag of the resource.
+     * (Map, Available since v1.245.0) The tag of the resource.
      */
     readonly tags?: {[key: string]: string};
     /**
-     * (Available since v1.245.0) The ID of the VPN attachment.
+     * (String, Available since v1.245.0) The ID of the VPN attachment.
      */
     readonly transitRouterAttachmentId?: string;
     /**
-     * The ID of the transit router.
+     * (String) The ID of the transit router.
      */
     readonly transitRouterId?: string;
 }
@@ -227,8 +225,6 @@ export interface GetTransitRouterVpnAttachmentsResult {
  * const defaultCustomerGateway = new alicloud.vpn.CustomerGateway("default", {
  *     ipAddress: "1.1.1.8",
  *     customerGatewayName: name,
- * }, {
- *     dependsOn: [defaultTransitRouterCidr],
  * });
  * const defaultGatewayVpnAttachment = new alicloud.vpn.GatewayVpnAttachment("default", {
  *     networkType: "public",

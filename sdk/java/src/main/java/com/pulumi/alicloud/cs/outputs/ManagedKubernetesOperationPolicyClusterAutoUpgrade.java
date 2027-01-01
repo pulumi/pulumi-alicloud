@@ -20,7 +20,7 @@ public final class ManagedKubernetesOperationPolicyClusterAutoUpgrade {
      */
     private @Nullable String channel;
     /**
-     * @return Whether the RRSA feature has been enabled.
+     * @return (Bool) Whether the RRSA feature has been enabled.
      * 
      */
     private @Nullable Boolean enabled;
@@ -36,7 +36,7 @@ public final class ManagedKubernetesOperationPolicyClusterAutoUpgrade {
         return Optional.ofNullable(this.channel);
     }
     /**
-     * @return Whether the RRSA feature has been enabled.
+     * @return (Bool) Whether the RRSA feature has been enabled.
      * 
      */
     public Optional<Boolean> enabled() {

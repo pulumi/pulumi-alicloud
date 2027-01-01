@@ -65,7 +65,7 @@ class GetInstancesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Instance IDs.
+        (List) A list of Instance IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -73,7 +73,7 @@ class GetInstancesResult:
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> Optional[_builtins.str]:
         """
-        The first ID of the resource
+        (String) The first ID of the resource
         """
         return pulumi.get(self, "instance_id")
 
@@ -81,7 +81,7 @@ class GetInstancesResult:
     @pulumi.getter
     def instances(self) -> Sequence['outputs.GetInstancesInstanceResult']:
         """
-        A list of Instance Entries. Each element contains the following attributes:
+        A list of Instance Entries.
         """
         return pulumi.get(self, "instances")
 
@@ -132,7 +132,7 @@ def get_instances(ids: Optional[Sequence[_builtins.str]] = None,
     """
     This data source provides Threat Detection Instance available to the user.[What is Instance](https://www.alibabacloud.com/help/en/security-center/latest/what-is-security-center)
 
-    > **NOTE:** Available in 1.199.0+
+    > **NOTE:** Available since v1.199.0.
 
     ## Example Usage
 
@@ -179,7 +179,7 @@ def get_instances_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_built
     """
     This data source provides Threat Detection Instance available to the user.[What is Instance](https://www.alibabacloud.com/help/en/security-center/latest/what-is-security-center)
 
-    > **NOTE:** Available in 1.199.0+
+    > **NOTE:** Available since v1.199.0.
 
     ## Example Usage
 

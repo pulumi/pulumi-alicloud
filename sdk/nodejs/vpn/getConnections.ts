@@ -68,11 +68,11 @@ export interface GetConnectionsArgs {
  */
 export interface GetConnectionsResult {
     /**
-     * A list of VPN connections. Each element contains the following attributes:
+     * A list of VPN connections.
      */
     readonly connections: outputs.vpn.GetConnectionsConnection[];
     /**
-     * The ID of the customer gateway in Tunnel.
+     * (String) The ID of the customer gateway in Tunnel.
      */
     readonly customerGatewayId?: string;
     /**
@@ -80,17 +80,17 @@ export interface GetConnectionsResult {
      */
     readonly id: string;
     /**
-     * (Optional) IDs of the VPN connections.
+     * (List) IDs of the VPN connections.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * (Optional) names of the VPN connections.
+     * (List) Names of the VPN connections.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * ID of the VPN gateway.
+     * (String) ID of the VPN gateway.
      */
     readonly vpnGatewayId?: string;
 }

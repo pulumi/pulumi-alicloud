@@ -15,17 +15,17 @@ import java.util.Objects;
 @CustomType
 public final class GetSourcesSource {
     /**
-     * @return The reason for the association status.
+     * @return (String) The reason for the association status.
      * 
      */
     private String associationReason;
     /**
-     * @return The association status of the source.
+     * @return (String) The association status of the source.
      * 
      */
     private String associationStatus;
     /**
-     * @return The creation timestamp of the source.
+     * @return (Int) The creation timestamp of the source.
      * 
      */
     private Integer createTime;
@@ -35,7 +35,7 @@ public final class GetSourcesSource {
      */
     private String gatewayId;
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     private String id;
@@ -55,12 +55,12 @@ public final class GetSourcesSource {
      */
     private String resourceGroupId;
     /**
-     * @return The ID of the source.
+     * @return (String) The ID of the source.
      * 
      */
     private String sourceId;
     /**
-     * @return The name of the source.
+     * @return (String) The name of the source.
      * 
      */
     private String sourceName;
@@ -70,28 +70,28 @@ public final class GetSourcesSource {
      */
     private String type;
     /**
-     * @return The update timestamp of the source.
+     * @return (Int) The update timestamp of the source.
      * 
      */
     private Integer updateTime;
 
     private GetSourcesSource() {}
     /**
-     * @return The reason for the association status.
+     * @return (String) The reason for the association status.
      * 
      */
     public String associationReason() {
         return this.associationReason;
     }
     /**
-     * @return The association status of the source.
+     * @return (String) The association status of the source.
      * 
      */
     public String associationStatus() {
         return this.associationStatus;
     }
     /**
-     * @return The creation timestamp of the source.
+     * @return (Int) The creation timestamp of the source.
      * 
      */
     public Integer createTime() {
@@ -105,7 +105,7 @@ public final class GetSourcesSource {
         return this.gatewayId;
     }
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     public String id() {
@@ -133,14 +133,14 @@ public final class GetSourcesSource {
         return this.resourceGroupId;
     }
     /**
-     * @return The ID of the source.
+     * @return (String) The ID of the source.
      * 
      */
     public String sourceId() {
         return this.sourceId;
     }
     /**
-     * @return The name of the source.
+     * @return (String) The name of the source.
      * 
      */
     public String sourceName() {
@@ -154,7 +154,7 @@ public final class GetSourcesSource {
         return this.type;
     }
     /**
-     * @return The update timestamp of the source.
+     * @return (Int) The update timestamp of the source.
      * 
      */
     public Integer updateTime() {

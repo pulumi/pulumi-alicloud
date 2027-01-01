@@ -31,11 +31,15 @@ class DatabaseArgs:
 
         :param pulumi.Input[_builtins.str] db_cluster_id: The ID of cluster.
         :param pulumi.Input[_builtins.str] db_name: The name of the database. It may consist of lower case letters, numbers, and underlines, and must start with a letterand have no more than 64 characters.
-        :param pulumi.Input[_builtins.str] account_name: The name of the account that is authorized to access the database. **NOTE:** From version 1.265.0, `account_name` can be modified. However, only PolarDB for PostgreSQL (Compatible with Oracle) and PolarDB for PostgreSQL cluster can be modified.
+        :param pulumi.Input[_builtins.str] account_name: The name of the account that is authorized to access the database.
+               
+               > **NOTE:** From version 1.265.0, `account_name` can be modified. However, only PolarDB for PostgreSQL (Compatible with Oracle) and PolarDB for PostgreSQL cluster can be modified.
         :param pulumi.Input[_builtins.str] character_set_name: The character set that is used by the cluster. For more information, see [Character set tables](https://www.alibabacloud.com/help/en/doc-detail/99716.html).
         :param pulumi.Input[_builtins.str] collate: The language that defines the collation rules in the database.
+               
                > **NOTE:** The locale must be compatible with the character set set set by `character_set_name`. This parameter is required for a PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL cluster. This parameter is optional for a PolarDB for MySQL cluster.
         :param pulumi.Input[_builtins.str] ctype: The language that indicates the character type of the database.
+               
                > **NOTE:** The language must be compatible with the character set that is specified by `character_set_name`. The value that you specify must be the same as the value of `collate`. This parameter is required for PolarDB for PostgreSQL (Compatible with Oracle) clusters or PolarDB for PostgreSQL clusters. This parameter is optional for PolarDB for MySQL clusters.This parameter is required for a PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL cluster. This parameter is optional for a PolarDB for MySQL cluster.
         :param pulumi.Input[_builtins.str] db_description: The description of the database. The description must meet the following requirements:
                - It cannot start with `http://` or `https://`.
@@ -82,7 +86,9 @@ class DatabaseArgs:
     @pulumi.getter(name="accountName")
     def account_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the account that is authorized to access the database. **NOTE:** From version 1.265.0, `account_name` can be modified. However, only PolarDB for PostgreSQL (Compatible with Oracle) and PolarDB for PostgreSQL cluster can be modified.
+        The name of the account that is authorized to access the database.
+
+        > **NOTE:** From version 1.265.0, `account_name` can be modified. However, only PolarDB for PostgreSQL (Compatible with Oracle) and PolarDB for PostgreSQL cluster can be modified.
         """
         return pulumi.get(self, "account_name")
 
@@ -107,6 +113,7 @@ class DatabaseArgs:
     def collate(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The language that defines the collation rules in the database.
+
         > **NOTE:** The locale must be compatible with the character set set set by `character_set_name`. This parameter is required for a PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL cluster. This parameter is optional for a PolarDB for MySQL cluster.
         """
         return pulumi.get(self, "collate")
@@ -120,6 +127,7 @@ class DatabaseArgs:
     def ctype(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The language that indicates the character type of the database.
+
         > **NOTE:** The language must be compatible with the character set that is specified by `character_set_name`. The value that you specify must be the same as the value of `collate`. This parameter is required for PolarDB for PostgreSQL (Compatible with Oracle) clusters or PolarDB for PostgreSQL clusters. This parameter is optional for PolarDB for MySQL clusters.This parameter is required for a PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL cluster. This parameter is optional for a PolarDB for MySQL cluster.
         """
         return pulumi.get(self, "ctype")
@@ -157,18 +165,22 @@ class _DatabaseState:
         """
         Input properties used for looking up and filtering Database resources.
 
-        :param pulumi.Input[_builtins.str] account_name: The name of the account that is authorized to access the database. **NOTE:** From version 1.265.0, `account_name` can be modified. However, only PolarDB for PostgreSQL (Compatible with Oracle) and PolarDB for PostgreSQL cluster can be modified.
+        :param pulumi.Input[_builtins.str] account_name: The name of the account that is authorized to access the database.
+               
+               > **NOTE:** From version 1.265.0, `account_name` can be modified. However, only PolarDB for PostgreSQL (Compatible with Oracle) and PolarDB for PostgreSQL cluster can be modified.
         :param pulumi.Input[_builtins.str] character_set_name: The character set that is used by the cluster. For more information, see [Character set tables](https://www.alibabacloud.com/help/en/doc-detail/99716.html).
         :param pulumi.Input[_builtins.str] collate: The language that defines the collation rules in the database.
+               
                > **NOTE:** The locale must be compatible with the character set set set by `character_set_name`. This parameter is required for a PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL cluster. This parameter is optional for a PolarDB for MySQL cluster.
         :param pulumi.Input[_builtins.str] ctype: The language that indicates the character type of the database.
+               
                > **NOTE:** The language must be compatible with the character set that is specified by `character_set_name`. The value that you specify must be the same as the value of `collate`. This parameter is required for PolarDB for PostgreSQL (Compatible with Oracle) clusters or PolarDB for PostgreSQL clusters. This parameter is optional for PolarDB for MySQL clusters.This parameter is required for a PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL cluster. This parameter is optional for a PolarDB for MySQL cluster.
         :param pulumi.Input[_builtins.str] db_cluster_id: The ID of cluster.
         :param pulumi.Input[_builtins.str] db_description: The description of the database. The description must meet the following requirements:
                - It cannot start with `http://` or `https://`.
                - It must be 2 to 256 characters in length.
         :param pulumi.Input[_builtins.str] db_name: The name of the database. It may consist of lower case letters, numbers, and underlines, and must start with a letterand have no more than 64 characters.
-        :param pulumi.Input[_builtins.str] status: (Available since v1.265.0) The state of the database.
+        :param pulumi.Input[_builtins.str] status: (String, Available since v1.265.0) The state of the database.
         """
         if account_name is not None:
             pulumi.set(__self__, "account_name", account_name)
@@ -191,7 +203,9 @@ class _DatabaseState:
     @pulumi.getter(name="accountName")
     def account_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the account that is authorized to access the database. **NOTE:** From version 1.265.0, `account_name` can be modified. However, only PolarDB for PostgreSQL (Compatible with Oracle) and PolarDB for PostgreSQL cluster can be modified.
+        The name of the account that is authorized to access the database.
+
+        > **NOTE:** From version 1.265.0, `account_name` can be modified. However, only PolarDB for PostgreSQL (Compatible with Oracle) and PolarDB for PostgreSQL cluster can be modified.
         """
         return pulumi.get(self, "account_name")
 
@@ -216,6 +230,7 @@ class _DatabaseState:
     def collate(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The language that defines the collation rules in the database.
+
         > **NOTE:** The locale must be compatible with the character set set set by `character_set_name`. This parameter is required for a PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL cluster. This parameter is optional for a PolarDB for MySQL cluster.
         """
         return pulumi.get(self, "collate")
@@ -229,6 +244,7 @@ class _DatabaseState:
     def ctype(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The language that indicates the character type of the database.
+
         > **NOTE:** The language must be compatible with the character set that is specified by `character_set_name`. The value that you specify must be the same as the value of `collate`. This parameter is required for PolarDB for PostgreSQL (Compatible with Oracle) clusters or PolarDB for PostgreSQL clusters. This parameter is optional for PolarDB for MySQL clusters.This parameter is required for a PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL cluster. This parameter is optional for a PolarDB for MySQL cluster.
         """
         return pulumi.get(self, "ctype")
@@ -279,7 +295,7 @@ class _DatabaseState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.265.0) The state of the database.
+        (String, Available since v1.265.0) The state of the database.
         """
         return pulumi.get(self, "status")
 
@@ -356,11 +372,15 @@ class Database(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] account_name: The name of the account that is authorized to access the database. **NOTE:** From version 1.265.0, `account_name` can be modified. However, only PolarDB for PostgreSQL (Compatible with Oracle) and PolarDB for PostgreSQL cluster can be modified.
+        :param pulumi.Input[_builtins.str] account_name: The name of the account that is authorized to access the database.
+               
+               > **NOTE:** From version 1.265.0, `account_name` can be modified. However, only PolarDB for PostgreSQL (Compatible with Oracle) and PolarDB for PostgreSQL cluster can be modified.
         :param pulumi.Input[_builtins.str] character_set_name: The character set that is used by the cluster. For more information, see [Character set tables](https://www.alibabacloud.com/help/en/doc-detail/99716.html).
         :param pulumi.Input[_builtins.str] collate: The language that defines the collation rules in the database.
+               
                > **NOTE:** The locale must be compatible with the character set set set by `character_set_name`. This parameter is required for a PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL cluster. This parameter is optional for a PolarDB for MySQL cluster.
         :param pulumi.Input[_builtins.str] ctype: The language that indicates the character type of the database.
+               
                > **NOTE:** The language must be compatible with the character set that is specified by `character_set_name`. The value that you specify must be the same as the value of `collate`. This parameter is required for PolarDB for PostgreSQL (Compatible with Oracle) clusters or PolarDB for PostgreSQL clusters. This parameter is optional for PolarDB for MySQL clusters.This parameter is required for a PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL cluster. This parameter is optional for a PolarDB for MySQL cluster.
         :param pulumi.Input[_builtins.str] db_cluster_id: The ID of cluster.
         :param pulumi.Input[_builtins.str] db_description: The description of the database. The description must meet the following requirements:
@@ -494,18 +514,22 @@ class Database(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] account_name: The name of the account that is authorized to access the database. **NOTE:** From version 1.265.0, `account_name` can be modified. However, only PolarDB for PostgreSQL (Compatible with Oracle) and PolarDB for PostgreSQL cluster can be modified.
+        :param pulumi.Input[_builtins.str] account_name: The name of the account that is authorized to access the database.
+               
+               > **NOTE:** From version 1.265.0, `account_name` can be modified. However, only PolarDB for PostgreSQL (Compatible with Oracle) and PolarDB for PostgreSQL cluster can be modified.
         :param pulumi.Input[_builtins.str] character_set_name: The character set that is used by the cluster. For more information, see [Character set tables](https://www.alibabacloud.com/help/en/doc-detail/99716.html).
         :param pulumi.Input[_builtins.str] collate: The language that defines the collation rules in the database.
+               
                > **NOTE:** The locale must be compatible with the character set set set by `character_set_name`. This parameter is required for a PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL cluster. This parameter is optional for a PolarDB for MySQL cluster.
         :param pulumi.Input[_builtins.str] ctype: The language that indicates the character type of the database.
+               
                > **NOTE:** The language must be compatible with the character set that is specified by `character_set_name`. The value that you specify must be the same as the value of `collate`. This parameter is required for PolarDB for PostgreSQL (Compatible with Oracle) clusters or PolarDB for PostgreSQL clusters. This parameter is optional for PolarDB for MySQL clusters.This parameter is required for a PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL cluster. This parameter is optional for a PolarDB for MySQL cluster.
         :param pulumi.Input[_builtins.str] db_cluster_id: The ID of cluster.
         :param pulumi.Input[_builtins.str] db_description: The description of the database. The description must meet the following requirements:
                - It cannot start with `http://` or `https://`.
                - It must be 2 to 256 characters in length.
         :param pulumi.Input[_builtins.str] db_name: The name of the database. It may consist of lower case letters, numbers, and underlines, and must start with a letterand have no more than 64 characters.
-        :param pulumi.Input[_builtins.str] status: (Available since v1.265.0) The state of the database.
+        :param pulumi.Input[_builtins.str] status: (String, Available since v1.265.0) The state of the database.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -547,7 +571,9 @@ class Database(pulumi.CustomResource):
     @pulumi.getter(name="accountName")
     def account_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the account that is authorized to access the database. **NOTE:** From version 1.265.0, `account_name` can be modified. However, only PolarDB for PostgreSQL (Compatible with Oracle) and PolarDB for PostgreSQL cluster can be modified.
+        The name of the account that is authorized to access the database.
+
+        > **NOTE:** From version 1.265.0, `account_name` can be modified. However, only PolarDB for PostgreSQL (Compatible with Oracle) and PolarDB for PostgreSQL cluster can be modified.
         """
         return pulumi.get(self, "account_name")
 
@@ -564,6 +590,7 @@ class Database(pulumi.CustomResource):
     def collate(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         The language that defines the collation rules in the database.
+
         > **NOTE:** The locale must be compatible with the character set set set by `character_set_name`. This parameter is required for a PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL cluster. This parameter is optional for a PolarDB for MySQL cluster.
         """
         return pulumi.get(self, "collate")
@@ -573,6 +600,7 @@ class Database(pulumi.CustomResource):
     def ctype(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         The language that indicates the character type of the database.
+
         > **NOTE:** The language must be compatible with the character set that is specified by `character_set_name`. The value that you specify must be the same as the value of `collate`. This parameter is required for PolarDB for PostgreSQL (Compatible with Oracle) clusters or PolarDB for PostgreSQL clusters. This parameter is optional for PolarDB for MySQL clusters.This parameter is required for a PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL cluster. This parameter is optional for a PolarDB for MySQL cluster.
         """
         return pulumi.get(self, "ctype")
@@ -607,7 +635,7 @@ class Database(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.265.0) The state of the database.
+        (String, Available since v1.265.0) The state of the database.
         """
         return pulumi.get(self, "status")
 

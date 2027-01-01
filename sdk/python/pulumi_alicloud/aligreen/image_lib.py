@@ -27,11 +27,11 @@ class ImageLibArgs:
         """
         The set of arguments for constructing a ImageLib resource.
 
-        :param pulumi.Input[_builtins.str] category: The category of the image library. Valid values: BLACK: a blacklist, WHITE: a whitelist, REVIEW: a review list
+        :param pulumi.Input[_builtins.str] category: The category of the image library. Valid values: `BLACK`: a blacklist, WHITE: a whitelist, REVIEW: a review list
         :param pulumi.Input[_builtins.str] image_lib_name: The name of the image library defined by the customer. It can contain no more than 20 characters in Chinese, English, and underscore (_).
-        :param pulumi.Input[_builtins.str] scene: The moderation scenario to which the custom image library applies. Valid values: PORN: pornography detection, AD: ad detection, ILLEGAL: terrorist content detection
+        :param pulumi.Input[_builtins.str] scene: The moderation scenario to which the custom image library applies. Valid values: `PORN`: pornography detection, AD: ad detection, ILLEGAL: terrorist content detection
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] biz_types: List of business scenarios. For example: ["bizTypeA", "bizTypeB", "bizTypeC"]
-        :param pulumi.Input[_builtins.bool] enable: Specifies whether to enable the image library. Valid values: true: Enable the image library. This is the default value. false: Disable the image library.
+        :param pulumi.Input[_builtins.bool] enable: Specifies whether to enable the image library. Valid values: `true`: Enable the image library. This is the default value. false: Disable the image library.
         """
         pulumi.set(__self__, "category", category)
         pulumi.set(__self__, "image_lib_name", image_lib_name)
@@ -45,7 +45,7 @@ class ImageLibArgs:
     @pulumi.getter
     def category(self) -> pulumi.Input[_builtins.str]:
         """
-        The category of the image library. Valid values: BLACK: a blacklist, WHITE: a whitelist, REVIEW: a review list
+        The category of the image library. Valid values: `BLACK`: a blacklist, WHITE: a whitelist, REVIEW: a review list
         """
         return pulumi.get(self, "category")
 
@@ -69,7 +69,7 @@ class ImageLibArgs:
     @pulumi.getter
     def scene(self) -> pulumi.Input[_builtins.str]:
         """
-        The moderation scenario to which the custom image library applies. Valid values: PORN: pornography detection, AD: ad detection, ILLEGAL: terrorist content detection
+        The moderation scenario to which the custom image library applies. Valid values: `PORN`: pornography detection, AD: ad detection, ILLEGAL: terrorist content detection
         """
         return pulumi.get(self, "scene")
 
@@ -93,7 +93,7 @@ class ImageLibArgs:
     @pulumi.getter
     def enable(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether to enable the image library. Valid values: true: Enable the image library. This is the default value. false: Disable the image library.
+        Specifies whether to enable the image library. Valid values: `true`: Enable the image library. This is the default value. false: Disable the image library.
         """
         return pulumi.get(self, "enable")
 
@@ -114,10 +114,10 @@ class _ImageLibState:
         Input properties used for looking up and filtering ImageLib resources.
 
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] biz_types: List of business scenarios. For example: ["bizTypeA", "bizTypeB", "bizTypeC"]
-        :param pulumi.Input[_builtins.str] category: The category of the image library. Valid values: BLACK: a blacklist, WHITE: a whitelist, REVIEW: a review list
-        :param pulumi.Input[_builtins.bool] enable: Specifies whether to enable the image library. Valid values: true: Enable the image library. This is the default value. false: Disable the image library.
+        :param pulumi.Input[_builtins.str] category: The category of the image library. Valid values: `BLACK`: a blacklist, WHITE: a whitelist, REVIEW: a review list
+        :param pulumi.Input[_builtins.bool] enable: Specifies whether to enable the image library. Valid values: `true`: Enable the image library. This is the default value. false: Disable the image library.
         :param pulumi.Input[_builtins.str] image_lib_name: The name of the image library defined by the customer. It can contain no more than 20 characters in Chinese, English, and underscore (_).
-        :param pulumi.Input[_builtins.str] scene: The moderation scenario to which the custom image library applies. Valid values: PORN: pornography detection, AD: ad detection, ILLEGAL: terrorist content detection
+        :param pulumi.Input[_builtins.str] scene: The moderation scenario to which the custom image library applies. Valid values: `PORN`: pornography detection, AD: ad detection, ILLEGAL: terrorist content detection
         """
         if biz_types is not None:
             pulumi.set(__self__, "biz_types", biz_types)
@@ -146,7 +146,7 @@ class _ImageLibState:
     @pulumi.getter
     def category(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The category of the image library. Valid values: BLACK: a blacklist, WHITE: a whitelist, REVIEW: a review list
+        The category of the image library. Valid values: `BLACK`: a blacklist, WHITE: a whitelist, REVIEW: a review list
         """
         return pulumi.get(self, "category")
 
@@ -158,7 +158,7 @@ class _ImageLibState:
     @pulumi.getter
     def enable(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether to enable the image library. Valid values: true: Enable the image library. This is the default value. false: Disable the image library.
+        Specifies whether to enable the image library. Valid values: `true`: Enable the image library. This is the default value. false: Disable the image library.
         """
         return pulumi.get(self, "enable")
 
@@ -182,7 +182,7 @@ class _ImageLibState:
     @pulumi.getter
     def scene(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The moderation scenario to which the custom image library applies. Valid values: PORN: pornography detection, AD: ad detection, ILLEGAL: terrorist content detection
+        The moderation scenario to which the custom image library applies. Valid values: `PORN`: pornography detection, AD: ad detection, ILLEGAL: terrorist content detection
         """
         return pulumi.get(self, "scene")
 
@@ -247,10 +247,10 @@ class ImageLib(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] biz_types: List of business scenarios. For example: ["bizTypeA", "bizTypeB", "bizTypeC"]
-        :param pulumi.Input[_builtins.str] category: The category of the image library. Valid values: BLACK: a blacklist, WHITE: a whitelist, REVIEW: a review list
-        :param pulumi.Input[_builtins.bool] enable: Specifies whether to enable the image library. Valid values: true: Enable the image library. This is the default value. false: Disable the image library.
+        :param pulumi.Input[_builtins.str] category: The category of the image library. Valid values: `BLACK`: a blacklist, WHITE: a whitelist, REVIEW: a review list
+        :param pulumi.Input[_builtins.bool] enable: Specifies whether to enable the image library. Valid values: `true`: Enable the image library. This is the default value. false: Disable the image library.
         :param pulumi.Input[_builtins.str] image_lib_name: The name of the image library defined by the customer. It can contain no more than 20 characters in Chinese, English, and underscore (_).
-        :param pulumi.Input[_builtins.str] scene: The moderation scenario to which the custom image library applies. Valid values: PORN: pornography detection, AD: ad detection, ILLEGAL: terrorist content detection
+        :param pulumi.Input[_builtins.str] scene: The moderation scenario to which the custom image library applies. Valid values: `PORN`: pornography detection, AD: ad detection, ILLEGAL: terrorist content detection
         """
         ...
     @overload
@@ -362,10 +362,10 @@ class ImageLib(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] biz_types: List of business scenarios. For example: ["bizTypeA", "bizTypeB", "bizTypeC"]
-        :param pulumi.Input[_builtins.str] category: The category of the image library. Valid values: BLACK: a blacklist, WHITE: a whitelist, REVIEW: a review list
-        :param pulumi.Input[_builtins.bool] enable: Specifies whether to enable the image library. Valid values: true: Enable the image library. This is the default value. false: Disable the image library.
+        :param pulumi.Input[_builtins.str] category: The category of the image library. Valid values: `BLACK`: a blacklist, WHITE: a whitelist, REVIEW: a review list
+        :param pulumi.Input[_builtins.bool] enable: Specifies whether to enable the image library. Valid values: `true`: Enable the image library. This is the default value. false: Disable the image library.
         :param pulumi.Input[_builtins.str] image_lib_name: The name of the image library defined by the customer. It can contain no more than 20 characters in Chinese, English, and underscore (_).
-        :param pulumi.Input[_builtins.str] scene: The moderation scenario to which the custom image library applies. Valid values: PORN: pornography detection, AD: ad detection, ILLEGAL: terrorist content detection
+        :param pulumi.Input[_builtins.str] scene: The moderation scenario to which the custom image library applies. Valid values: `PORN`: pornography detection, AD: ad detection, ILLEGAL: terrorist content detection
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -406,7 +406,7 @@ class ImageLib(pulumi.CustomResource):
     @pulumi.getter
     def category(self) -> pulumi.Output[_builtins.str]:
         """
-        The category of the image library. Valid values: BLACK: a blacklist, WHITE: a whitelist, REVIEW: a review list
+        The category of the image library. Valid values: `BLACK`: a blacklist, WHITE: a whitelist, REVIEW: a review list
         """
         return pulumi.get(self, "category")
 
@@ -414,7 +414,7 @@ class ImageLib(pulumi.CustomResource):
     @pulumi.getter
     def enable(self) -> pulumi.Output[_builtins.bool]:
         """
-        Specifies whether to enable the image library. Valid values: true: Enable the image library. This is the default value. false: Disable the image library.
+        Specifies whether to enable the image library. Valid values: `true`: Enable the image library. This is the default value. false: Disable the image library.
         """
         return pulumi.get(self, "enable")
 
@@ -430,7 +430,7 @@ class ImageLib(pulumi.CustomResource):
     @pulumi.getter
     def scene(self) -> pulumi.Output[_builtins.str]:
         """
-        The moderation scenario to which the custom image library applies. Valid values: PORN: pornography detection, AD: ad detection, ILLEGAL: terrorist content detection
+        The moderation scenario to which the custom image library applies. Valid values: `PORN`: pornography detection, AD: ad detection, ILLEGAL: terrorist content detection
         """
         return pulumi.get(self, "scene")
 

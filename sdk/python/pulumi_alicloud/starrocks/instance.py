@@ -409,7 +409,7 @@ class _InstanceState:
         :param pulumi.Input[_builtins.bool] auto_renew: Whether to enable automatic renewal. This is only meaningful when payType is set to PrePaid. Disabled by default.
         :param pulumi.Input[Sequence[pulumi.Input['InstanceBackendNodeGroupArgs']]] backend_node_groups: BackendNodeGroups See `backend_node_groups` below.
         :param pulumi.Input[_builtins.str] cluster_zone_id: ZoneId of instance.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the instance.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the instance.
         :param pulumi.Input[_builtins.int] duration: Duration of purchase. It is only meaningful when payType is set to PrePaid.
         :param pulumi.Input[_builtins.bool] encrypted: Whether encrypted
         :param pulumi.Input[Sequence[pulumi.Input['InstanceFrontendNodeGroupArgs']]] frontend_node_groups: FrontendNodeGroups See `frontend_node_groups` below.
@@ -428,13 +428,13 @@ class _InstanceState:
                - Year
                  This is only meaningful when PayType is set to PrePaid.
         :param pulumi.Input[_builtins.str] promotion_option_no: Promotion
-        :param pulumi.Input[_builtins.str] region_id: The region ID of the instance.
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID of the instance.
         :param pulumi.Input[_builtins.str] resource_group_id: ResourceGroupId
         :param pulumi.Input[_builtins.str] run_mode: The run mode of the instance:
                - shared_nothing
                - shared_data
                - lakehouse
-        :param pulumi.Input[_builtins.str] status: The status of the instance.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the instance.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Tag list of the instance.
         :param pulumi.Input[_builtins.str] version: The version of the instance.
         :param pulumi.Input[_builtins.str] vpc_id: The VPC ID of the instance.
@@ -541,7 +541,7 @@ class _InstanceState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the instance.
+        (String) The creation time of the instance.
         """
         return pulumi.get(self, "create_time")
 
@@ -692,7 +692,7 @@ class _InstanceState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The region ID of the instance.
+        (String) The region ID of the instance.
         """
         return pulumi.get(self, "region_id")
 
@@ -731,7 +731,7 @@ class _InstanceState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the instance.
+        (String) The status of the instance.
         """
         return pulumi.get(self, "status")
 
@@ -1170,7 +1170,7 @@ class Instance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] auto_renew: Whether to enable automatic renewal. This is only meaningful when payType is set to PrePaid. Disabled by default.
         :param pulumi.Input[Sequence[pulumi.Input[Union['InstanceBackendNodeGroupArgs', 'InstanceBackendNodeGroupArgsDict', 'outputs.InstanceBackendNodeGroup']]]] backend_node_groups: BackendNodeGroups See `backend_node_groups` below.
         :param pulumi.Input[_builtins.str] cluster_zone_id: ZoneId of instance.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the instance.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the instance.
         :param pulumi.Input[_builtins.int] duration: Duration of purchase. It is only meaningful when payType is set to PrePaid.
         :param pulumi.Input[_builtins.bool] encrypted: Whether encrypted
         :param pulumi.Input[Sequence[pulumi.Input[Union['InstanceFrontendNodeGroupArgs', 'InstanceFrontendNodeGroupArgsDict', 'outputs.InstanceFrontendNodeGroup']]]] frontend_node_groups: FrontendNodeGroups See `frontend_node_groups` below.
@@ -1189,13 +1189,13 @@ class Instance(pulumi.CustomResource):
                - Year
                  This is only meaningful when PayType is set to PrePaid.
         :param pulumi.Input[_builtins.str] promotion_option_no: Promotion
-        :param pulumi.Input[_builtins.str] region_id: The region ID of the instance.
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID of the instance.
         :param pulumi.Input[_builtins.str] resource_group_id: ResourceGroupId
         :param pulumi.Input[_builtins.str] run_mode: The run mode of the instance:
                - shared_nothing
                - shared_data
                - lakehouse
-        :param pulumi.Input[_builtins.str] status: The status of the instance.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the instance.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Tag list of the instance.
         :param pulumi.Input[_builtins.str] version: The version of the instance.
         :param pulumi.Input[_builtins.str] vpc_id: The VPC ID of the instance.
@@ -1321,7 +1321,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the instance.
+        (String) The creation time of the instance.
         """
         return pulumi.get(self, "create_time")
 
@@ -1424,7 +1424,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The region ID of the instance.
+        (String) The region ID of the instance.
         """
         return pulumi.get(self, "region_id")
 
@@ -1451,7 +1451,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the instance.
+        (String) The status of the instance.
         """
         return pulumi.get(self, "status")
 

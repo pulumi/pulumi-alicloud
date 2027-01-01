@@ -47,8 +47,8 @@ public final class AccessKeyArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * The status of the AccessKey. Value:
-     * - Active: Activated.
-     * - Inactive: Disabled.
+     * - `Active`: Activated.
+     * - `Inactive`: Disabled.
      * 
      */
     @Import(name="status")
@@ -56,8 +56,8 @@ public final class AccessKeyArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return The status of the AccessKey. Value:
-     * - Active: Activated.
-     * - Inactive: Disabled.
+     * - `Active`: Activated.
+     * - `Inactive`: Disabled.
      * 
      */
     public Optional<Output<String>> status() {
@@ -150,8 +150,8 @@ public final class AccessKeyArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param status The status of the AccessKey. Value:
-         * - Active: Activated.
-         * - Inactive: Disabled.
+         * - `Active`: Activated.
+         * - `Inactive`: Disabled.
          * 
          * @return builder
          * 
@@ -163,8 +163,8 @@ public final class AccessKeyArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param status The status of the AccessKey. Value:
-         * - Active: Activated.
-         * - Inactive: Disabled.
+         * - `Active`: Activated.
+         * - `Inactive`: Disabled.
          * 
          * @return builder
          * 

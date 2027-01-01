@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Click House Regions of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.138.0+.
+ * > **NOTE:** Available since v1.138.0.
  *
  * ## Example Usage
  *
@@ -42,7 +42,7 @@ export function getRegions(args?: GetRegionsArgs, opts?: pulumi.InvokeOptions): 
  */
 export interface GetRegionsArgs {
     /**
-     * Set to true to match only the region configured in the provider. Default value: `true`.
+     * Set to true to match only the region configured in the provider. Default value: `true`. It conflicts with `regionId`.
      */
     current?: boolean;
     /**
@@ -50,7 +50,7 @@ export interface GetRegionsArgs {
      */
     outputFile?: string;
     /**
-     * You can use specified regionId to find the region and available zones information that supports ClickHouse.
+     * You can use specified `regionId` to find the region and available zones information that supports ClickHouse. It conflicts with `current`.
      */
     regionId?: string;
 }
@@ -65,13 +65,19 @@ export interface GetRegionsResult {
      */
     readonly id: string;
     readonly outputFile?: string;
+    /**
+     * (String) The Region ID.
+     */
     readonly regionId?: string;
+    /**
+     * A list of Click House Regions.
+     */
     readonly regions: outputs.clickhouse.GetRegionsRegion[];
 }
 /**
  * This data source provides the Click House Regions of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.138.0+.
+ * > **NOTE:** Available since v1.138.0.
  *
  * ## Example Usage
  *
@@ -104,7 +110,7 @@ export function getRegionsOutput(args?: GetRegionsOutputArgs, opts?: pulumi.Invo
  */
 export interface GetRegionsOutputArgs {
     /**
-     * Set to true to match only the region configured in the provider. Default value: `true`.
+     * Set to true to match only the region configured in the provider. Default value: `true`. It conflicts with `regionId`.
      */
     current?: pulumi.Input<boolean | undefined>;
     /**
@@ -112,7 +118,7 @@ export interface GetRegionsOutputArgs {
      */
     outputFile?: pulumi.Input<string | undefined>;
     /**
-     * You can use specified regionId to find the region and available zones information that supports ClickHouse.
+     * You can use specified `regionId` to find the region and available zones information that supports ClickHouse. It conflicts with `current`.
      */
     regionId?: pulumi.Input<string | undefined>;
 }

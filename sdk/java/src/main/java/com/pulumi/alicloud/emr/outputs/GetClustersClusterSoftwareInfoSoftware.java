@@ -13,62 +13,62 @@ import java.util.Objects;
 @CustomType
 public final class GetClustersClusterSoftwareInfoSoftware {
     /**
-     * @return The name of the service.
+     * @return (String) The name of the service.
      * 
      */
     private String displayName;
     /**
-     * @return The internal name of the service.
+     * @return (String) The internal name of the service.
      * 
      */
     private String name;
     /**
-     * @return Whether it shows.
+     * @return (Bool) Whether it shows.
      * 
      */
     private Boolean onlyDisplay;
     /**
-     * @return Startup type.
+     * @return (Int) Startup type.
      * 
      */
     private Integer startTpe;
     /**
-     * @return Service version.
+     * @return (String) Service version.
      * 
      */
     private String version;
 
     private GetClustersClusterSoftwareInfoSoftware() {}
     /**
-     * @return The name of the service.
+     * @return (String) The name of the service.
      * 
      */
     public String displayName() {
         return this.displayName;
     }
     /**
-     * @return The internal name of the service.
+     * @return (String) The internal name of the service.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return Whether it shows.
+     * @return (Bool) Whether it shows.
      * 
      */
     public Boolean onlyDisplay() {
         return this.onlyDisplay;
     }
     /**
-     * @return Startup type.
+     * @return (Int) Startup type.
      * 
      */
     public Integer startTpe() {
         return this.startTpe;
     }
     /**
-     * @return Service version.
+     * @return (String) Service version.
      * 
      */
     public String version() {

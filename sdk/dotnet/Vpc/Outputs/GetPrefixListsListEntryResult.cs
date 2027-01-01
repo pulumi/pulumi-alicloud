@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Vpc.Outputs
     public sealed class GetPrefixListsListEntryResult
     {
         /// <summary>
-        /// The CIDR address block of the prefix list.
+        /// (String) The CIDR address block of the prefix list.
         /// </summary>
         public readonly string Cidr;
         /// <summary>
-        /// The description of the cidr entry.
+        /// (String) The description of the cidr entry.
         /// </summary>
         public readonly string Description;
 

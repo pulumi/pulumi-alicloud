@@ -32,14 +32,14 @@ public final class SiteSiteWafSettingsBotManagementLikelyBotsArgs extends com.pu
     }
 
     /**
-     * Rule ID.
+     * (Int) Rule ID.
      * 
      */
     @Import(name="id")
     private @Nullable Output<Integer> id;
 
     /**
-     * @return Rule ID.
+     * @return (Int) Rule ID.
      * 
      */
     public Optional<Output<Integer>> id() {
@@ -93,7 +93,7 @@ public final class SiteSiteWafSettingsBotManagementLikelyBotsArgs extends com.pu
         }
 
         /**
-         * @param id Rule ID.
+         * @param id (Int) Rule ID.
          * 
          * @return builder
          * 
@@ -104,7 +104,7 @@ public final class SiteSiteWafSettingsBotManagementLikelyBotsArgs extends com.pu
         }
 
         /**
-         * @param id Rule ID.
+         * @param id (Int) Rule ID.
          * 
          * @return builder
          * 

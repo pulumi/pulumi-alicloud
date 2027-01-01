@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.CS.Outputs
     public sealed class EdgeKubernetesWorkerNode
     {
         /// <summary>
-        /// ID of the node.
+        /// (String) ID of the node.
         /// </summary>
         public readonly string? Id;
         /// <summary>
@@ -22,7 +22,7 @@ namespace Pulumi.AliCloud.CS.Outputs
         /// </summary>
         public readonly string? Name;
         /// <summary>
-        /// The private IP address of node.
+        /// (String) The private IP address of node.
         /// </summary>
         public readonly string? PrivateIp;
 

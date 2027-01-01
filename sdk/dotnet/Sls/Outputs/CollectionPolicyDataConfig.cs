@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Sls.Outputs
     public sealed class CollectionPolicyDataConfig
     {
         /// <summary>
-        /// This setting is valid only when the log type is a global log type—for example, when productCode is sls.
+        /// (String) This setting is valid only when the log type is a global log type—for example, when productCode is sls.
         /// </summary>
         public readonly string? DataProject;
         /// <summary>

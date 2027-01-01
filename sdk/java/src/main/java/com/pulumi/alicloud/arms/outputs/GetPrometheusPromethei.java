@@ -12,72 +12,72 @@ import java.util.Objects;
 @CustomType
 public final class GetPrometheusPromethei {
     /**
-     * @return (Available since v1.214.0) The authorization token. **Note:** `authToken` takes effect only if `enableDetails` is set to `true`.
+     * @return (String, Available since v1.214.0) The authorization token.
      * 
      */
     private String authToken;
     /**
-     * @return The ID of the cluster.
+     * @return (String) The ID of the cluster.
      * 
      */
     private String clusterId;
     /**
-     * @return The name of the cluster.
+     * @return (String) The name of the cluster.
      * 
      */
     private String clusterName;
     /**
-     * @return The type of the cluster.
+     * @return (String) The type of the cluster.
      * 
      */
     private String clusterType;
     /**
-     * @return The ID of the Grafana workspace.
+     * @return (String) The ID of the Grafana workspace.
      * 
      */
     private String grafanaInstanceId;
     /**
-     * @return (Available since v1.214.0) The public URL for the HTTP API. **Note:** `httpApiInterUrl` takes effect only if `enableDetails` is set to `true`.
+     * @return (String, Available since v1.214.0) The public URL for the HTTP API.
      * 
      */
     private String httpApiInterUrl;
     /**
-     * @return (Available since v1.214.0) The internal URL for the HTTP API. **Note:** `httpApiIntraUrl` takes effect only if `enableDetails` is set to `true`.
+     * @return (String, Available since v1.214.0) The internal URL for the HTTP API.
      * 
      */
     private String httpApiIntraUrl;
     /**
-     * @return The ID of the Prometheus.
+     * @return (String) The ID of the Prometheus.
      * 
      */
     private String id;
     /**
-     * @return (Available since v1.214.0) The public URL for Pushgateway. **Note:** `pushGateWayInterUrl` takes effect only if `enableDetails` is set to `true`.
+     * @return (String, Available since v1.214.0) The public URL for Pushgateway.
      * 
      */
     private String pushGateWayInterUrl;
     /**
-     * @return (Available since v1.214.0) The internal URL for Pushgateway. **Note:** `pushGateWayIntraUrl` takes effect only if `enableDetails` is set to `true`.
+     * @return (String, Available since v1.214.0) The internal URL for Pushgateway.
      * 
      */
     private String pushGateWayIntraUrl;
     /**
-     * @return (Available since v1.214.0) The public URL for remote read. **Note:** `remoteReadInterUrl` takes effect only if `enableDetails` is set to `true`.
+     * @return (String, Available since v1.214.0) The public URL for remote read.
      * 
      */
     private String remoteReadInterUrl;
     /**
-     * @return (Available since v1.214.0) The internal URL for remote read. **Note:** `remoteReadIntraUrl` takes effect only if `enableDetails` is set to `true`.
+     * @return (String, Available since v1.214.0) The internal URL for remote read.
      * 
      */
     private String remoteReadIntraUrl;
     /**
-     * @return (Available since v1.214.0) The public URL for remote write. **Note:** `remoteWriteInterUrl` takes effect only if `enableDetails` is set to `true`.
+     * @return (String, Available since v1.214.0) The public URL for remote write.
      * 
      */
     private String remoteWriteInterUrl;
     /**
-     * @return (Available since v1.214.0) The internal URL for remote write. **Note:** `remoteWriteIntraUrl` takes effect only if `enableDetails` is set to `true`.
+     * @return (String, Available since v1.214.0) The internal URL for remote write.
      * 
      */
     private String remoteWriteIntraUrl;
@@ -87,12 +87,12 @@ public final class GetPrometheusPromethei {
      */
     private String resourceGroupId;
     /**
-     * @return The ID of the security group.
+     * @return (String) The ID of the security group.
      * 
      */
     private String securityGroupId;
     /**
-     * @return The child instance json string of the globalView instance.
+     * @return (String) The child instance json string of the globalView instance.
      * 
      */
     private String subClustersJson;
@@ -102,110 +102,110 @@ public final class GetPrometheusPromethei {
      */
     private Map<String,String> tags;
     /**
-     * @return The ID of the VPC.
+     * @return (String) The ID of the VPC.
      * 
      */
     private String vpcId;
     /**
-     * @return The ID of the VSwitch.
+     * @return (String) The ID of the VSwitch.
      * 
      */
     private String vswitchId;
 
     private GetPrometheusPromethei() {}
     /**
-     * @return (Available since v1.214.0) The authorization token. **Note:** `authToken` takes effect only if `enableDetails` is set to `true`.
+     * @return (String, Available since v1.214.0) The authorization token.
      * 
      */
     public String authToken() {
         return this.authToken;
     }
     /**
-     * @return The ID of the cluster.
+     * @return (String) The ID of the cluster.
      * 
      */
     public String clusterId() {
         return this.clusterId;
     }
     /**
-     * @return The name of the cluster.
+     * @return (String) The name of the cluster.
      * 
      */
     public String clusterName() {
         return this.clusterName;
     }
     /**
-     * @return The type of the cluster.
+     * @return (String) The type of the cluster.
      * 
      */
     public String clusterType() {
         return this.clusterType;
     }
     /**
-     * @return The ID of the Grafana workspace.
+     * @return (String) The ID of the Grafana workspace.
      * 
      */
     public String grafanaInstanceId() {
         return this.grafanaInstanceId;
     }
     /**
-     * @return (Available since v1.214.0) The public URL for the HTTP API. **Note:** `httpApiInterUrl` takes effect only if `enableDetails` is set to `true`.
+     * @return (String, Available since v1.214.0) The public URL for the HTTP API.
      * 
      */
     public String httpApiInterUrl() {
         return this.httpApiInterUrl;
     }
     /**
-     * @return (Available since v1.214.0) The internal URL for the HTTP API. **Note:** `httpApiIntraUrl` takes effect only if `enableDetails` is set to `true`.
+     * @return (String, Available since v1.214.0) The internal URL for the HTTP API.
      * 
      */
     public String httpApiIntraUrl() {
         return this.httpApiIntraUrl;
     }
     /**
-     * @return The ID of the Prometheus.
+     * @return (String) The ID of the Prometheus.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return (Available since v1.214.0) The public URL for Pushgateway. **Note:** `pushGateWayInterUrl` takes effect only if `enableDetails` is set to `true`.
+     * @return (String, Available since v1.214.0) The public URL for Pushgateway.
      * 
      */
     public String pushGateWayInterUrl() {
         return this.pushGateWayInterUrl;
     }
     /**
-     * @return (Available since v1.214.0) The internal URL for Pushgateway. **Note:** `pushGateWayIntraUrl` takes effect only if `enableDetails` is set to `true`.
+     * @return (String, Available since v1.214.0) The internal URL for Pushgateway.
      * 
      */
     public String pushGateWayIntraUrl() {
         return this.pushGateWayIntraUrl;
     }
     /**
-     * @return (Available since v1.214.0) The public URL for remote read. **Note:** `remoteReadInterUrl` takes effect only if `enableDetails` is set to `true`.
+     * @return (String, Available since v1.214.0) The public URL for remote read.
      * 
      */
     public String remoteReadInterUrl() {
         return this.remoteReadInterUrl;
     }
     /**
-     * @return (Available since v1.214.0) The internal URL for remote read. **Note:** `remoteReadIntraUrl` takes effect only if `enableDetails` is set to `true`.
+     * @return (String, Available since v1.214.0) The internal URL for remote read.
      * 
      */
     public String remoteReadIntraUrl() {
         return this.remoteReadIntraUrl;
     }
     /**
-     * @return (Available since v1.214.0) The public URL for remote write. **Note:** `remoteWriteInterUrl` takes effect only if `enableDetails` is set to `true`.
+     * @return (String, Available since v1.214.0) The public URL for remote write.
      * 
      */
     public String remoteWriteInterUrl() {
         return this.remoteWriteInterUrl;
     }
     /**
-     * @return (Available since v1.214.0) The internal URL for remote write. **Note:** `remoteWriteIntraUrl` takes effect only if `enableDetails` is set to `true`.
+     * @return (String, Available since v1.214.0) The internal URL for remote write.
      * 
      */
     public String remoteWriteIntraUrl() {
@@ -219,14 +219,14 @@ public final class GetPrometheusPromethei {
         return this.resourceGroupId;
     }
     /**
-     * @return The ID of the security group.
+     * @return (String) The ID of the security group.
      * 
      */
     public String securityGroupId() {
         return this.securityGroupId;
     }
     /**
-     * @return The child instance json string of the globalView instance.
+     * @return (String) The child instance json string of the globalView instance.
      * 
      */
     public String subClustersJson() {
@@ -240,14 +240,14 @@ public final class GetPrometheusPromethei {
         return this.tags;
     }
     /**
-     * @return The ID of the VPC.
+     * @return (String) The ID of the VPC.
      * 
      */
     public String vpcId() {
         return this.vpcId;
     }
     /**
-     * @return The ID of the VSwitch.
+     * @return (String) The ID of the VSwitch.
      * 
      */
     public String vswitchId() {

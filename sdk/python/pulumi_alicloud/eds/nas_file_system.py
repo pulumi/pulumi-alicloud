@@ -28,11 +28,14 @@ class NasFileSystemArgs:
         """
         The set of arguments for constructing a NasFileSystem resource.
 
-        :param pulumi.Input[_builtins.str] office_site_id: The ID of office site.
-        :param pulumi.Input[_builtins.str] description: The description of nas file system.
+        :param pulumi.Input[_builtins.str] office_site_id: Workspace ID.
+        :param pulumi.Input[_builtins.str] description: Description of the NAS file system.
         :param pulumi.Input[_builtins.str] file_system_id: The filesystem id of nas file system.
         :param pulumi.Input[_builtins.str] mount_target_domain: The domain of mount target.
-        :param pulumi.Input[_builtins.str] nas_file_system_name: The name of nas file system.
+        :param pulumi.Input[_builtins.str] nas_file_system_name: Name of the NAS file system. The file name must follow these rules:
+               - Length: 2 to 128 English or Chinese characters.
+               - Must start with an uppercase or lowercase letter or a Chinese character, cannot start with http:// or https://.
+               - Can include numbers, underscores (_), or hyphens (-).
         :param pulumi.Input[_builtins.bool] reset: The mount point is in an inactive state, reset the mount point of the NAS file system. Default to `false`.
         """
         pulumi.set(__self__, "office_site_id", office_site_id)
@@ -51,7 +54,7 @@ class NasFileSystemArgs:
     @pulumi.getter(name="officeSiteId")
     def office_site_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The ID of office site.
+        Workspace ID.
         """
         return pulumi.get(self, "office_site_id")
 
@@ -63,7 +66,7 @@ class NasFileSystemArgs:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The description of nas file system.
+        Description of the NAS file system.
         """
         return pulumi.get(self, "description")
 
@@ -99,7 +102,10 @@ class NasFileSystemArgs:
     @pulumi.getter(name="nasFileSystemName")
     def nas_file_system_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of nas file system.
+        Name of the NAS file system. The file name must follow these rules:
+        - Length: 2 to 128 English or Chinese characters.
+        - Must start with an uppercase or lowercase letter or a Chinese character, cannot start with http:// or https://.
+        - Can include numbers, underscores (_), or hyphens (-).
         """
         return pulumi.get(self, "nas_file_system_name")
 
@@ -129,17 +135,22 @@ class _NasFileSystemState:
                  nas_file_system_name: pulumi.Input[Optional[_builtins.str]] = None,
                  office_site_id: pulumi.Input[Optional[_builtins.str]] = None,
                  reset: pulumi.Input[Optional[_builtins.bool]] = None,
-                 status: pulumi.Input[Optional[_builtins.str]] = None):
+                 status: pulumi.Input[Optional[_builtins.str]] = None,
+                 zone_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering NasFileSystem resources.
 
-        :param pulumi.Input[_builtins.str] description: The description of nas file system.
+        :param pulumi.Input[_builtins.str] description: Description of the NAS file system.
         :param pulumi.Input[_builtins.str] file_system_id: The filesystem id of nas file system.
         :param pulumi.Input[_builtins.str] mount_target_domain: The domain of mount target.
-        :param pulumi.Input[_builtins.str] nas_file_system_name: The name of nas file system.
-        :param pulumi.Input[_builtins.str] office_site_id: The ID of office site.
+        :param pulumi.Input[_builtins.str] nas_file_system_name: Name of the NAS file system. The file name must follow these rules:
+               - Length: 2 to 128 English or Chinese characters.
+               - Must start with an uppercase or lowercase letter or a Chinese character, cannot start with http:// or https://.
+               - Can include numbers, underscores (_), or hyphens (-).
+        :param pulumi.Input[_builtins.str] office_site_id: Workspace ID.
         :param pulumi.Input[_builtins.bool] reset: The mount point is in an inactive state, reset the mount point of the NAS file system. Default to `false`.
-        :param pulumi.Input[_builtins.str] status: The status of nas file system. Valid values: `Pending`, `Running`, `Stopped`,`Deleting`, `Deleted`, `Invalid`.
+        :param pulumi.Input[_builtins.str] status: (String) The status of nas file system. Valid values: `Pending`, `Running`, `Stopped`,`Deleting`, `Deleted`, `Invalid`.
+        :param pulumi.Input[_builtins.str] zone_id: (String, Available since v2.8.0) The zone ID of the NAS file system.
         """
         if description is not None:
             pulumi.set(__self__, "description", description)
@@ -155,12 +166,14 @@ class _NasFileSystemState:
             pulumi.set(__self__, "reset", reset)
         if status is not None:
             pulumi.set(__self__, "status", status)
+        if zone_id is not None:
+            pulumi.set(__self__, "zone_id", zone_id)
 
     @_builtins.property
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The description of nas file system.
+        Description of the NAS file system.
         """
         return pulumi.get(self, "description")
 
@@ -196,7 +209,10 @@ class _NasFileSystemState:
     @pulumi.getter(name="nasFileSystemName")
     def nas_file_system_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of nas file system.
+        Name of the NAS file system. The file name must follow these rules:
+        - Length: 2 to 128 English or Chinese characters.
+        - Must start with an uppercase or lowercase letter or a Chinese character, cannot start with http:// or https://.
+        - Can include numbers, underscores (_), or hyphens (-).
         """
         return pulumi.get(self, "nas_file_system_name")
 
@@ -208,7 +224,7 @@ class _NasFileSystemState:
     @pulumi.getter(name="officeSiteId")
     def office_site_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of office site.
+        Workspace ID.
         """
         return pulumi.get(self, "office_site_id")
 
@@ -232,13 +248,25 @@ class _NasFileSystemState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of nas file system. Valid values: `Pending`, `Running`, `Stopped`,`Deleting`, `Deleted`, `Invalid`.
+        (String) The status of nas file system. Valid values: `Pending`, `Running`, `Stopped`,`Deleting`, `Deleted`, `Invalid`.
         """
         return pulumi.get(self, "status")
 
     @status.setter
     def status(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "status", value)
+
+    @_builtins.property
+    @pulumi.getter(name="zoneId")
+    def zone_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (String, Available since v2.8.0) The zone ID of the NAS file system.
+        """
+        return pulumi.get(self, "zone_id")
+
+    @zone_id.setter
+    def zone_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "zone_id", value)
 
 
 @pulumi.type_token("alicloud:eds/nasFileSystem:NasFileSystem")
@@ -301,11 +329,14 @@ class NasFileSystem(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] description: The description of nas file system.
+        :param pulumi.Input[_builtins.str] description: Description of the NAS file system.
         :param pulumi.Input[_builtins.str] file_system_id: The filesystem id of nas file system.
         :param pulumi.Input[_builtins.str] mount_target_domain: The domain of mount target.
-        :param pulumi.Input[_builtins.str] nas_file_system_name: The name of nas file system.
-        :param pulumi.Input[_builtins.str] office_site_id: The ID of office site.
+        :param pulumi.Input[_builtins.str] nas_file_system_name: Name of the NAS file system. The file name must follow these rules:
+               - Length: 2 to 128 English or Chinese characters.
+               - Must start with an uppercase or lowercase letter or a Chinese character, cannot start with http:// or https://.
+               - Can include numbers, underscores (_), or hyphens (-).
+        :param pulumi.Input[_builtins.str] office_site_id: Workspace ID.
         :param pulumi.Input[_builtins.bool] reset: The mount point is in an inactive state, reset the mount point of the NAS file system. Default to `false`.
         """
         ...
@@ -398,6 +429,7 @@ class NasFileSystem(pulumi.CustomResource):
             __props__.__dict__["office_site_id"] = office_site_id
             __props__.__dict__["reset"] = reset
             __props__.__dict__["status"] = None
+            __props__.__dict__["zone_id"] = None
         super(NasFileSystem, __self__).__init__(
             'alicloud:eds/nasFileSystem:NasFileSystem',
             resource_name,
@@ -414,7 +446,8 @@ class NasFileSystem(pulumi.CustomResource):
             nas_file_system_name: pulumi.Input[Optional[_builtins.str]] = None,
             office_site_id: pulumi.Input[Optional[_builtins.str]] = None,
             reset: pulumi.Input[Optional[_builtins.bool]] = None,
-            status: pulumi.Input[Optional[_builtins.str]] = None) -> 'NasFileSystem':
+            status: pulumi.Input[Optional[_builtins.str]] = None,
+            zone_id: pulumi.Input[Optional[_builtins.str]] = None) -> 'NasFileSystem':
         """
         Get an existing NasFileSystem resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -422,13 +455,17 @@ class NasFileSystem(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] description: The description of nas file system.
+        :param pulumi.Input[_builtins.str] description: Description of the NAS file system.
         :param pulumi.Input[_builtins.str] file_system_id: The filesystem id of nas file system.
         :param pulumi.Input[_builtins.str] mount_target_domain: The domain of mount target.
-        :param pulumi.Input[_builtins.str] nas_file_system_name: The name of nas file system.
-        :param pulumi.Input[_builtins.str] office_site_id: The ID of office site.
+        :param pulumi.Input[_builtins.str] nas_file_system_name: Name of the NAS file system. The file name must follow these rules:
+               - Length: 2 to 128 English or Chinese characters.
+               - Must start with an uppercase or lowercase letter or a Chinese character, cannot start with http:// or https://.
+               - Can include numbers, underscores (_), or hyphens (-).
+        :param pulumi.Input[_builtins.str] office_site_id: Workspace ID.
         :param pulumi.Input[_builtins.bool] reset: The mount point is in an inactive state, reset the mount point of the NAS file system. Default to `false`.
-        :param pulumi.Input[_builtins.str] status: The status of nas file system. Valid values: `Pending`, `Running`, `Stopped`,`Deleting`, `Deleted`, `Invalid`.
+        :param pulumi.Input[_builtins.str] status: (String) The status of nas file system. Valid values: `Pending`, `Running`, `Stopped`,`Deleting`, `Deleted`, `Invalid`.
+        :param pulumi.Input[_builtins.str] zone_id: (String, Available since v2.8.0) The zone ID of the NAS file system.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -441,6 +478,7 @@ class NasFileSystem(pulumi.CustomResource):
         __props__.__dict__["office_site_id"] = office_site_id
         __props__.__dict__["reset"] = reset
         __props__.__dict__["status"] = status
+        __props__.__dict__["zone_id"] = zone_id
         return NasFileSystem(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
@@ -452,7 +490,8 @@ class NasFileSystem(pulumi.CustomResource):
             nas_file_system_name: pulumi.Input[Optional[_builtins.str]] = None,
             office_site_id: pulumi.Input[Optional[_builtins.str]] = None,
             reset: pulumi.Input[Optional[_builtins.bool]] = None,
-            status: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+            status: pulumi.Input[Optional[_builtins.str]] = None,
+            zone_id: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["description"] = description
         __props__["fileSystemId"] = file_system_id
@@ -461,13 +500,14 @@ class NasFileSystem(pulumi.CustomResource):
         __props__["officeSiteId"] = office_site_id
         __props__["reset"] = reset
         __props__["status"] = status
+        __props__["zoneId"] = zone_id
         return pulumi.runtime.exists_resource(None, 'alicloud:eds/nasFileSystem:NasFileSystem', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter
     def description(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The description of nas file system.
+        Description of the NAS file system.
         """
         return pulumi.get(self, "description")
 
@@ -491,7 +531,10 @@ class NasFileSystem(pulumi.CustomResource):
     @pulumi.getter(name="nasFileSystemName")
     def nas_file_system_name(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The name of nas file system.
+        Name of the NAS file system. The file name must follow these rules:
+        - Length: 2 to 128 English or Chinese characters.
+        - Must start with an uppercase or lowercase letter or a Chinese character, cannot start with http:// or https://.
+        - Can include numbers, underscores (_), or hyphens (-).
         """
         return pulumi.get(self, "nas_file_system_name")
 
@@ -499,7 +542,7 @@ class NasFileSystem(pulumi.CustomResource):
     @pulumi.getter(name="officeSiteId")
     def office_site_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of office site.
+        Workspace ID.
         """
         return pulumi.get(self, "office_site_id")
 
@@ -515,7 +558,15 @@ class NasFileSystem(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of nas file system. Valid values: `Pending`, `Running`, `Stopped`,`Deleting`, `Deleted`, `Invalid`.
+        (String) The status of nas file system. Valid values: `Pending`, `Running`, `Stopped`,`Deleting`, `Deleted`, `Invalid`.
         """
         return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter(name="zoneId")
+    def zone_id(self) -> pulumi.Output[_builtins.str]:
+        """
+        (String, Available since v2.8.0) The zone ID of the NAS file system.
+        """
+        return pulumi.get(self, "zone_id")
 

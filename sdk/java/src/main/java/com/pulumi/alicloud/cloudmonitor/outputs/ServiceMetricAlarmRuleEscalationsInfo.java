@@ -14,7 +14,7 @@ import javax.annotation.Nullable;
 public final class ServiceMetricAlarmRuleEscalationsInfo {
     private @Nullable String comparisonOperator;
     /**
-     * @return Precondition for triggering a Warn-level alert.
+     * @return (String) Precondition for triggering a Warn-level alert.
      * 
      */
     private @Nullable String preCondition;
@@ -27,7 +27,7 @@ public final class ServiceMetricAlarmRuleEscalationsInfo {
         return Optional.ofNullable(this.comparisonOperator);
     }
     /**
-     * @return Precondition for triggering a Warn-level alert.
+     * @return (String) Precondition for triggering a Warn-level alert.
      * 
      */
     public Optional<String> preCondition() {

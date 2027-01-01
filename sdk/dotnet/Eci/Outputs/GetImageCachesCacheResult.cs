@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Eci.Outputs
     public sealed class GetImageCachesCacheResult
     {
         /// <summary>
-        /// The id of container group.
+        /// (String) The id of container group.
         /// </summary>
         public readonly string ContainerGroupId;
         /// <summary>
@@ -22,15 +22,15 @@ namespace Pulumi.AliCloud.Eci.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetImageCachesCacheEventResult> Events;
         /// <summary>
-        /// The time of expired.
+        /// (String) The time of expired.
         /// </summary>
         public readonly string ExpireDateTime;
         /// <summary>
-        /// The ID of the ECI Image Cache.
+        /// (String) The ID of the ECI Image Cache.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The id of the ECI Image Cache.
+        /// (String) The id of the ECI Image Cache.
         /// </summary>
         public readonly string ImageCacheId;
         /// <summary>
@@ -38,11 +38,11 @@ namespace Pulumi.AliCloud.Eci.Outputs
         /// </summary>
         public readonly string ImageCacheName;
         /// <summary>
-        /// The list of cached images.
+        /// (List) The list of cached images.
         /// </summary>
         public readonly ImmutableArray<string> Images;
         /// <summary>
-        /// The progress of ECI Image Cache.
+        /// (String) The progress of ECI Image Cache.
         /// </summary>
         public readonly string Progress;
         /// <summary>
@@ -50,7 +50,7 @@ namespace Pulumi.AliCloud.Eci.Outputs
         /// </summary>
         public readonly string SnapshotId;
         /// <summary>
-        /// The status of ECI Image Cache.
+        /// The status of ECI Image Cache. Valid values: `Creating`, `Failed`, `Preparing`, `Ready`.
         /// </summary>
         public readonly string Status;
 

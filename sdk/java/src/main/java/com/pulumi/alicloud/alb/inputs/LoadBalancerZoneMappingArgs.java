@@ -19,14 +19,14 @@ public final class LoadBalancerZoneMappingArgs extends com.pulumi.resources.Reso
     public static final LoadBalancerZoneMappingArgs Empty = new LoadBalancerZoneMappingArgs();
 
     /**
-     * An IP address of the IPv4 type.
+     * (String) An IP address of the IPv4 type.
      * 
      */
     @Import(name="address")
     private @Nullable Output<String> address;
 
     /**
-     * @return An IP address of the IPv4 type.
+     * @return (String) An IP address of the IPv4 type.
      * 
      */
     public Optional<Output<String>> address() {
@@ -49,14 +49,14 @@ public final class LoadBalancerZoneMappingArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * The type of the EIP instance.
+     * The type of the EIP instance. Valid values: `Common`, `Anycast`. When omitted during creation, the API default `Common` is used. For an existing or imported load balancer, omitting this field keeps the current state value; the provider populates the attribute from the API response during read, and the value can be empty when the response omits the EIP type (for example, an Intranet load balancer).
      * 
      */
     @Import(name="eipType")
     private @Nullable Output<String> eipType;
 
     /**
-     * @return The type of the EIP instance.
+     * @return The type of the EIP instance. Valid values: `Common`, `Anycast`. When omitted during creation, the API default `Common` is used. For an existing or imported load balancer, omitting this field keeps the current state value; the provider populates the attribute from the API response during read, and the value can be empty when the response omits the EIP type (for example, an Intranet load balancer).
      * 
      */
     public Optional<Output<String>> eipType() {
@@ -79,14 +79,14 @@ public final class LoadBalancerZoneMappingArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * An IP address of the IPv6 type.
+     * (String) An IP address of the IPv6 type.
      * 
      */
     @Import(name="ipv6Address")
     private @Nullable Output<String> ipv6Address;
 
     /**
-     * @return An IP address of the IPv6 type.
+     * @return (String) An IP address of the IPv6 type.
      * 
      */
     public Optional<Output<String>> ipv6Address() {
@@ -170,7 +170,7 @@ public final class LoadBalancerZoneMappingArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param address An IP address of the IPv4 type.
+         * @param address (String) An IP address of the IPv4 type.
          * 
          * @return builder
          * 
@@ -181,7 +181,7 @@ public final class LoadBalancerZoneMappingArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param address An IP address of the IPv4 type.
+         * @param address (String) An IP address of the IPv4 type.
          * 
          * @return builder
          * 
@@ -212,7 +212,7 @@ public final class LoadBalancerZoneMappingArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param eipType The type of the EIP instance.
+         * @param eipType The type of the EIP instance. Valid values: `Common`, `Anycast`. When omitted during creation, the API default `Common` is used. For an existing or imported load balancer, omitting this field keeps the current state value; the provider populates the attribute from the API response during read, and the value can be empty when the response omits the EIP type (for example, an Intranet load balancer).
          * 
          * @return builder
          * 
@@ -223,7 +223,7 @@ public final class LoadBalancerZoneMappingArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param eipType The type of the EIP instance.
+         * @param eipType The type of the EIP instance. Valid values: `Common`, `Anycast`. When omitted during creation, the API default `Common` is used. For an existing or imported load balancer, omitting this field keeps the current state value; the provider populates the attribute from the API response during read, and the value can be empty when the response omits the EIP type (for example, an Intranet load balancer).
          * 
          * @return builder
          * 
@@ -254,7 +254,7 @@ public final class LoadBalancerZoneMappingArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param ipv6Address An IP address of the IPv6 type.
+         * @param ipv6Address (String) An IP address of the IPv6 type.
          * 
          * @return builder
          * 
@@ -265,7 +265,7 @@ public final class LoadBalancerZoneMappingArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param ipv6Address An IP address of the IPv6 type.
+         * @param ipv6Address (String) An IP address of the IPv6 type.
          * 
          * @return builder
          * 

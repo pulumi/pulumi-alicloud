@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides a list of ALIKAFKA Topics in an Alibaba Cloud account according to the specified filters.
  *
- * > **NOTE:** Available in 1.56.0+
+ * > **NOTE:** Available since v1.56.0.
  *
  * ## Example Usage
  *
@@ -76,23 +76,23 @@ export interface GetTopicsResult {
     readonly id: string;
     readonly ids: string[];
     /**
-     * The instanceId of the instance.
+     * (String) The `instanceId` of the instance.
      */
     readonly instanceId: string;
     readonly nameRegex?: string;
     /**
-     * A list of topic names.
+     * (List) A list of topic names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     readonly pageNumber?: number;
     readonly pageSize?: number;
     /**
-     * The name of the topic.
+     * (String) The name of the topic.
      */
     readonly topic?: string;
     /**
-     * A list of topics. Each element contains the following attributes:
+     * A list of topics. Each element contains the following attributes. See `topics` for the optional argument block.
      */
     readonly topics: outputs.actiontrail.GetTopicsTopic[];
     readonly totalCount: number;
@@ -100,7 +100,7 @@ export interface GetTopicsResult {
 /**
  * This data source provides a list of ALIKAFKA Topics in an Alibaba Cloud account according to the specified filters.
  *
- * > **NOTE:** Available in 1.56.0+
+ * > **NOTE:** Available since v1.56.0.
  *
  * ## Example Usage
  *

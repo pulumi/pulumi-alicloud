@@ -13,6 +13,8 @@ import (
 
 // This data source provides the CA certificate list.
 //
+// > **NOTE:** Available since v1.22.0.
+//
 // ## Example Usage
 //
 // ```go
@@ -63,19 +65,19 @@ type GetCaCertificatesArgs struct {
 
 // A collection of values returned by getCaCertificates.
 type GetCaCertificatesResult struct {
-	// A list of SLB ca certificates. Each element contains the following attributes:
+	// A list of SLB ca certificates.
 	Certificates []GetCaCertificatesCertificate `pulumi:"certificates"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of SLB ca certificates IDs.
+	// (List) A list of SLB ca certificates IDs.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of SLB ca certificates names.
+	// (List) A list of SLB ca certificates names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The resource group Id of CA certificate.
+	// (String) The resource group Id of CA certificate.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// (Available in v1.66.0+) A mapping of tags to assign to the resource.
+	// (Map, Available in v1.66.0+) A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
 }
 
@@ -117,7 +119,7 @@ func (o GetCaCertificatesResultOutput) ToGetCaCertificatesResultOutputWithContex
 	return o
 }
 
-// A list of SLB ca certificates. Each element contains the following attributes:
+// A list of SLB ca certificates.
 func (o GetCaCertificatesResultOutput) Certificates() GetCaCertificatesCertificateArrayOutput {
 	return o.ApplyT(func(v GetCaCertificatesResult) []GetCaCertificatesCertificate { return v.Certificates }).(GetCaCertificatesCertificateArrayOutput)
 }
@@ -127,7 +129,7 @@ func (o GetCaCertificatesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCaCertificatesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of SLB ca certificates IDs.
+// (List) A list of SLB ca certificates IDs.
 func (o GetCaCertificatesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetCaCertificatesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -136,7 +138,7 @@ func (o GetCaCertificatesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetCaCertificatesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of SLB ca certificates names.
+// (List) A list of SLB ca certificates names.
 func (o GetCaCertificatesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetCaCertificatesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -145,12 +147,12 @@ func (o GetCaCertificatesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetCaCertificatesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The resource group Id of CA certificate.
+// (String) The resource group Id of CA certificate.
 func (o GetCaCertificatesResultOutput) ResourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetCaCertificatesResult) *string { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }
 
-// (Available in v1.66.0+) A mapping of tags to assign to the resource.
+// (Map, Available in v1.66.0+) A mapping of tags to assign to the resource.
 func (o GetCaCertificatesResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetCaCertificatesResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }

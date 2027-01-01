@@ -17,8 +17,11 @@ from . import outputs
 
 __all__ = [
     'CustomPropertyPropertyValue',
+    'DesktopDesktopTimer',
     'EcdPolicyGroupAuthorizeAccessPolicyRule',
     'EcdPolicyGroupAuthorizeSecurityPolicyRule',
+    'EcdPolicyGroupClientType',
+    'EcdPolicyGroupDomainResolveRule',
     'GetAdConnectorDirectoriesDirectoryResult',
     'GetAdConnectorDirectoriesDirectoryAdConnectorResult',
     'GetAdConnectorOfficeSitesSiteResult',
@@ -33,6 +36,7 @@ __all__ = [
     'GetCustomPropertiesPropertyPropertyValueResult',
     'GetDesktopTypesTypeResult',
     'GetDesktopsDesktopResult',
+    'GetDesktopsDesktopDiskResult',
     'GetImagesImageResult',
     'GetNasFileSystemsSystemResult',
     'GetNetworkPackagesPackageResult',
@@ -96,6 +100,126 @@ class CustomPropertyPropertyValue(dict):
         The value of an attribute id.
         """
         return pulumi.get(self, "property_value_id")
+
+
+@pulumi.output_type
+class DesktopDesktopTimer(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "allowClientSetting":
+            suggest = "allow_client_setting"
+        elif key == "cronExpression":
+            suggest = "cron_expression"
+        elif key == "operationType":
+            suggest = "operation_type"
+        elif key == "resetType":
+            suggest = "reset_type"
+        elif key == "timerType":
+            suggest = "timer_type"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DesktopDesktopTimer. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DesktopDesktopTimer.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DesktopDesktopTimer.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 allow_client_setting: Optional[_builtins.bool] = None,
+                 cron_expression: Optional[_builtins.str] = None,
+                 enforce: Optional[_builtins.bool] = None,
+                 interval: Optional[_builtins.int] = None,
+                 operation_type: Optional[_builtins.str] = None,
+                 reset_type: Optional[_builtins.str] = None,
+                 timer_type: Optional[_builtins.str] = None):
+        """
+        :param _builtins.bool allow_client_setting: Whether to allow the end user to configure the scheduled timer task. Default to `false`.
+        :param _builtins.str cron_expression: The cron expression of the scheduled timer task. The cron expression uses UTC time. For example, to execute at 00:00 Beijing time every day, set the value to `0 0 16 ? * 1,2,3,4,5,6,7`.
+        :param _builtins.bool enforce: Whether to force the execution of the scheduled timer task.
+        :param _builtins.int interval: The time interval, in minutes.
+        :param _builtins.str operation_type: The operation type of the scheduled timer task, only valid when `timer_type` is `NoConnect`. Valid values: `Hibernate`, `Shutdown`.
+               
+               > **NOTE:** `desktop_timers` is a write-only field. Since the DescribeDesktops API does not return timer configurations, Terraform cannot detect drift on this field, and the field is ignored when importing. Removing the block stops Terraform from managing the timers: no update is sent, because `ModifyDesktopTimer` rejects a request that sets neither a timer type nor timer entries, so previously configured timers stay on the cloud desktop.
+        :param _builtins.str reset_type: The reset type of the Desktop. Valid values: `RESET_TYPE_BOTH`, `RESET_TYPE_SYSTEM`.
+        :param _builtins.str timer_type: The type of the scheduled timer task. Required when a `desktop_timers` block is configured. Valid values: `LoginAutoConnect`, `LogoutShutdown`, `NoConnect`, `NoOperationDisconnect`, `NoOperationReboot`, `NoOperationShutdown`, `TimerBoot`, `TimerReboot`, `TimerReset`, `TimerShutdown`.
+        """
+        if allow_client_setting is not None:
+            pulumi.set(__self__, "allow_client_setting", allow_client_setting)
+        if cron_expression is not None:
+            pulumi.set(__self__, "cron_expression", cron_expression)
+        if enforce is not None:
+            pulumi.set(__self__, "enforce", enforce)
+        if interval is not None:
+            pulumi.set(__self__, "interval", interval)
+        if operation_type is not None:
+            pulumi.set(__self__, "operation_type", operation_type)
+        if reset_type is not None:
+            pulumi.set(__self__, "reset_type", reset_type)
+        if timer_type is not None:
+            pulumi.set(__self__, "timer_type", timer_type)
+
+    @_builtins.property
+    @pulumi.getter(name="allowClientSetting")
+    def allow_client_setting(self) -> Optional[_builtins.bool]:
+        """
+        Whether to allow the end user to configure the scheduled timer task. Default to `false`.
+        """
+        return pulumi.get(self, "allow_client_setting")
+
+    @_builtins.property
+    @pulumi.getter(name="cronExpression")
+    def cron_expression(self) -> Optional[_builtins.str]:
+        """
+        The cron expression of the scheduled timer task. The cron expression uses UTC time. For example, to execute at 00:00 Beijing time every day, set the value to `0 0 16 ? * 1,2,3,4,5,6,7`.
+        """
+        return pulumi.get(self, "cron_expression")
+
+    @_builtins.property
+    @pulumi.getter
+    def enforce(self) -> Optional[_builtins.bool]:
+        """
+        Whether to force the execution of the scheduled timer task.
+        """
+        return pulumi.get(self, "enforce")
+
+    @_builtins.property
+    @pulumi.getter
+    def interval(self) -> Optional[_builtins.int]:
+        """
+        The time interval, in minutes.
+        """
+        return pulumi.get(self, "interval")
+
+    @_builtins.property
+    @pulumi.getter(name="operationType")
+    def operation_type(self) -> Optional[_builtins.str]:
+        """
+        The operation type of the scheduled timer task, only valid when `timer_type` is `NoConnect`. Valid values: `Hibernate`, `Shutdown`.
+
+        > **NOTE:** `desktop_timers` is a write-only field. Since the DescribeDesktops API does not return timer configurations, Terraform cannot detect drift on this field, and the field is ignored when importing. Removing the block stops Terraform from managing the timers: no update is sent, because `ModifyDesktopTimer` rejects a request that sets neither a timer type nor timer entries, so previously configured timers stay on the cloud desktop.
+        """
+        return pulumi.get(self, "operation_type")
+
+    @_builtins.property
+    @pulumi.getter(name="resetType")
+    def reset_type(self) -> Optional[_builtins.str]:
+        """
+        The reset type of the Desktop. Valid values: `RESET_TYPE_BOTH`, `RESET_TYPE_SYSTEM`.
+        """
+        return pulumi.get(self, "reset_type")
+
+    @_builtins.property
+    @pulumi.getter(name="timerType")
+    def timer_type(self) -> Optional[_builtins.str]:
+        """
+        The type of the scheduled timer task. Required when a `desktop_timers` block is configured. Valid values: `LoginAutoConnect`, `LogoutShutdown`, `NoConnect`, `NoOperationDisconnect`, `NoOperationReboot`, `NoOperationShutdown`, `TimerBoot`, `TimerReboot`, `TimerReset`, `TimerShutdown`.
+        """
+        return pulumi.get(self, "timer_type")
 
 
 @pulumi.output_type
@@ -259,6 +383,105 @@ class EcdPolicyGroupAuthorizeSecurityPolicyRule(dict):
 
 
 @pulumi.output_type
+class EcdPolicyGroupClientType(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "clientType":
+            suggest = "client_type"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in EcdPolicyGroupClientType. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        EcdPolicyGroupClientType.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        EcdPolicyGroupClientType.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 client_type: Optional[_builtins.str] = None,
+                 status: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str client_type: The client type. Valid values: `android`, `html5`, `ios`, `macos`, `windows`.
+        :param _builtins.str status: Whether to allow the client type to access. Valid values: `off`, `on`.
+               
+               > **NOTE:** `client_types` manages only the client types listed in the configuration; types that are not listed are not sent to the API and are left to the service. `DescribePolicyGroups` returns every client type, but unconfigured entries are not written back to state, and entries that omit `status` are not read back either, so out-of-band changes to those values are not detected. `pulumi import` does not populate `client_types`; apply the configuration again to manage the client types. Removing all `client_types` blocks calls `ModifyPolicyGroup` without client-type parameters, which the API treats as allowing every client type.
+        """
+        if client_type is not None:
+            pulumi.set(__self__, "client_type", client_type)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+
+    @_builtins.property
+    @pulumi.getter(name="clientType")
+    def client_type(self) -> Optional[_builtins.str]:
+        """
+        The client type. Valid values: `android`, `html5`, `ios`, `macos`, `windows`.
+        """
+        return pulumi.get(self, "client_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> Optional[_builtins.str]:
+        """
+        Whether to allow the client type to access. Valid values: `off`, `on`.
+
+        > **NOTE:** `client_types` manages only the client types listed in the configuration; types that are not listed are not sent to the API and are left to the service. `DescribePolicyGroups` returns every client type, but unconfigured entries are not written back to state, and entries that omit `status` are not read back either, so out-of-band changes to those values are not detected. `pulumi import` does not populate `client_types`; apply the configuration again to manage the client types. Removing all `client_types` blocks calls `ModifyPolicyGroup` without client-type parameters, which the API treats as allowing every client type.
+        """
+        return pulumi.get(self, "status")
+
+
+@pulumi.output_type
+class EcdPolicyGroupDomainResolveRule(dict):
+    def __init__(__self__, *,
+                 description: Optional[_builtins.str] = None,
+                 domain: Optional[_builtins.str] = None,
+                 policy: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str description: The description of the rule.
+               
+               > **NOTE:** `domain_resolve_rule` is effective only when `domain_resolve_rule_type` is `on`, and at least one rule block is required while the switch is `on`. An `on` switch without rule blocks, rule blocks together with `off`, rule blocks without the switch, and a rule block with an empty `domain` are all rejected at plan time. To remove the domain access control configuration, set `domain_resolve_rule_type` to `off` and drop the rule blocks in the same apply; `ModifyPolicyGroup` keeps omitted parameters, so dropping the blocks without disabling the switch does not clear the rules already stored on the server.
+        :param _builtins.str domain: The domain. Must be non-empty when a rule block is configured. The domain supports the `*` wildcard, e.g. `*.example.com`.
+        :param _builtins.str policy: The resolve policy. Valid values: `allow`, `block`.
+        """
+        if description is not None:
+            pulumi.set(__self__, "description", description)
+        if domain is not None:
+            pulumi.set(__self__, "domain", domain)
+        if policy is not None:
+            pulumi.set(__self__, "policy", policy)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> Optional[_builtins.str]:
+        """
+        The description of the rule.
+
+        > **NOTE:** `domain_resolve_rule` is effective only when `domain_resolve_rule_type` is `on`, and at least one rule block is required while the switch is `on`. An `on` switch without rule blocks, rule blocks together with `off`, rule blocks without the switch, and a rule block with an empty `domain` are all rejected at plan time. To remove the domain access control configuration, set `domain_resolve_rule_type` to `off` and drop the rule blocks in the same apply; `ModifyPolicyGroup` keeps omitted parameters, so dropping the blocks without disabling the switch does not clear the rules already stored on the server.
+        """
+        return pulumi.get(self, "description")
+
+    @_builtins.property
+    @pulumi.getter
+    def domain(self) -> Optional[_builtins.str]:
+        """
+        The domain. Must be non-empty when a rule block is configured. The domain supports the `*` wildcard, e.g. `*.example.com`.
+        """
+        return pulumi.get(self, "domain")
+
+    @_builtins.property
+    @pulumi.getter
+    def policy(self) -> Optional[_builtins.str]:
+        """
+        The resolve policy. Valid values: `allow`, `block`.
+        """
+        return pulumi.get(self, "policy")
+
+
+@pulumi.output_type
 class GetAdConnectorDirectoriesDirectoryResult(dict):
     def __init__(__self__, *,
                  ad_connector_directory_id: _builtins.str,
@@ -281,25 +504,25 @@ class GetAdConnectorDirectoriesDirectoryResult(dict):
                  vpc_id: _builtins.str,
                  vswitch_ids: Sequence[_builtins.str]):
         """
-        :param _builtins.str ad_connector_directory_id: The ID of the ad connector directory.
+        :param _builtins.str ad_connector_directory_id: (String) The ID of the ad connector directory.
         :param Sequence['GetAdConnectorDirectoriesDirectoryAdConnectorArgs'] ad_connectors: The AD connectors.
-        :param _builtins.str create_time: The CreateTime of resource.
-        :param _builtins.str custom_security_group_id: The ID of the security group.
-        :param _builtins.str directory_name: The name of directory.
-        :param _builtins.str directory_type: The name of the domain.
-        :param Sequence[_builtins.str] dns_addresses: The address of DNSAddress.
-        :param _builtins.str dns_user_name: The username of DNS.
-        :param _builtins.str domain_name: The name of the domain.
-        :param _builtins.str domain_user_name: domain admin user name.
-        :param _builtins.bool enable_admin_access: Whether to grant local administrator rights to users who use cloud desktops.
-        :param _builtins.str id: The ID of the Ad Connector Directory.
-        :param _builtins.bool mfa_enabled: Whether MFA authentication is enabled. After all AD users in this directory log on to the cloud desktop, enter the correct password and then enter the dynamic verification code generated by the MFA device.
-        :param _builtins.str status: The status of directory.
-        :param Sequence[_builtins.str] sub_dns_addresses: The Enterprise already has the DNS address of the AD subdomain.
-        :param _builtins.str sub_domain_name: The Enterprise already has a fully qualified domain name (FQDN) of an AD subdomain, with both a host name and a domain name.
-        :param _builtins.str trust_password: The trust password.
-        :param _builtins.str vpc_id: The ID of the vpc.
-        :param Sequence[_builtins.str] vswitch_ids: List of vSwitch IDs in the directory.
+        :param _builtins.str create_time: (String) The CreateTime of resource.
+        :param _builtins.str custom_security_group_id: (String) The ID of the security group.
+        :param _builtins.str directory_name: (String) The name of directory.
+        :param _builtins.str directory_type: (String) The name of the domain.
+        :param Sequence[_builtins.str] dns_addresses: (List) The address of DNSAddress.
+        :param _builtins.str dns_user_name: (String) The username of DNS.
+        :param _builtins.str domain_name: (String) The name of the domain.
+        :param _builtins.str domain_user_name: (String) domain admin user name.
+        :param _builtins.bool enable_admin_access: (Bool) Whether to grant local administrator rights to users who use cloud desktops.
+        :param _builtins.str id: (String) The ID of the Ad Connector Directory.
+        :param _builtins.bool mfa_enabled: (Bool) Whether MFA authentication is enabled. After all AD users in this directory log on to the cloud desktop, enter the correct password and then enter the dynamic verification code generated by the MFA device.
+        :param _builtins.str status: The status of directory. Valid values: `REGISTERING`, `REGISTERED`, `DEREGISTERING`, `NEEDCONFIGTRUST`, `CONFIGTRUSTFAILED`, `DEREGISTERED`, `ERROR`, `CONFIGTRUSTING`, `NEEDCONFIGUSER`.
+        :param Sequence[_builtins.str] sub_dns_addresses: (List) The Enterprise already has the DNS address of the AD subdomain.
+        :param _builtins.str sub_domain_name: (String) The Enterprise already has a fully qualified domain name (FQDN) of an AD subdomain, with both a host name and a domain name.
+        :param _builtins.str trust_password: (String) The trust password.
+        :param _builtins.str vpc_id: (String) The ID of the vpc.
+        :param Sequence[_builtins.str] vswitch_ids: (List) List of vSwitch IDs in the directory.
         """
         pulumi.set(__self__, "ad_connector_directory_id", ad_connector_directory_id)
         pulumi.set(__self__, "ad_connectors", ad_connectors)
@@ -325,7 +548,7 @@ class GetAdConnectorDirectoriesDirectoryResult(dict):
     @pulumi.getter(name="adConnectorDirectoryId")
     def ad_connector_directory_id(self) -> _builtins.str:
         """
-        The ID of the ad connector directory.
+        (String) The ID of the ad connector directory.
         """
         return pulumi.get(self, "ad_connector_directory_id")
 
@@ -341,7 +564,7 @@ class GetAdConnectorDirectoriesDirectoryResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The CreateTime of resource.
+        (String) The CreateTime of resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -349,7 +572,7 @@ class GetAdConnectorDirectoriesDirectoryResult(dict):
     @pulumi.getter(name="customSecurityGroupId")
     def custom_security_group_id(self) -> _builtins.str:
         """
-        The ID of the security group.
+        (String) The ID of the security group.
         """
         return pulumi.get(self, "custom_security_group_id")
 
@@ -357,7 +580,7 @@ class GetAdConnectorDirectoriesDirectoryResult(dict):
     @pulumi.getter(name="directoryName")
     def directory_name(self) -> _builtins.str:
         """
-        The name of directory.
+        (String) The name of directory.
         """
         return pulumi.get(self, "directory_name")
 
@@ -365,7 +588,7 @@ class GetAdConnectorDirectoriesDirectoryResult(dict):
     @pulumi.getter(name="directoryType")
     def directory_type(self) -> _builtins.str:
         """
-        The name of the domain.
+        (String) The name of the domain.
         """
         return pulumi.get(self, "directory_type")
 
@@ -373,7 +596,7 @@ class GetAdConnectorDirectoriesDirectoryResult(dict):
     @pulumi.getter(name="dnsAddresses")
     def dns_addresses(self) -> Sequence[_builtins.str]:
         """
-        The address of DNSAddress.
+        (List) The address of DNSAddress.
         """
         return pulumi.get(self, "dns_addresses")
 
@@ -381,7 +604,7 @@ class GetAdConnectorDirectoriesDirectoryResult(dict):
     @pulumi.getter(name="dnsUserName")
     def dns_user_name(self) -> _builtins.str:
         """
-        The username of DNS.
+        (String) The username of DNS.
         """
         return pulumi.get(self, "dns_user_name")
 
@@ -389,7 +612,7 @@ class GetAdConnectorDirectoriesDirectoryResult(dict):
     @pulumi.getter(name="domainName")
     def domain_name(self) -> _builtins.str:
         """
-        The name of the domain.
+        (String) The name of the domain.
         """
         return pulumi.get(self, "domain_name")
 
@@ -397,7 +620,7 @@ class GetAdConnectorDirectoriesDirectoryResult(dict):
     @pulumi.getter(name="domainUserName")
     def domain_user_name(self) -> _builtins.str:
         """
-        domain admin user name.
+        (String) domain admin user name.
         """
         return pulumi.get(self, "domain_user_name")
 
@@ -405,7 +628,7 @@ class GetAdConnectorDirectoriesDirectoryResult(dict):
     @pulumi.getter(name="enableAdminAccess")
     def enable_admin_access(self) -> _builtins.bool:
         """
-        Whether to grant local administrator rights to users who use cloud desktops.
+        (Bool) Whether to grant local administrator rights to users who use cloud desktops.
         """
         return pulumi.get(self, "enable_admin_access")
 
@@ -413,7 +636,7 @@ class GetAdConnectorDirectoriesDirectoryResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Ad Connector Directory.
+        (String) The ID of the Ad Connector Directory.
         """
         return pulumi.get(self, "id")
 
@@ -421,7 +644,7 @@ class GetAdConnectorDirectoriesDirectoryResult(dict):
     @pulumi.getter(name="mfaEnabled")
     def mfa_enabled(self) -> _builtins.bool:
         """
-        Whether MFA authentication is enabled. After all AD users in this directory log on to the cloud desktop, enter the correct password and then enter the dynamic verification code generated by the MFA device.
+        (Bool) Whether MFA authentication is enabled. After all AD users in this directory log on to the cloud desktop, enter the correct password and then enter the dynamic verification code generated by the MFA device.
         """
         return pulumi.get(self, "mfa_enabled")
 
@@ -429,7 +652,7 @@ class GetAdConnectorDirectoriesDirectoryResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of directory.
+        The status of directory. Valid values: `REGISTERING`, `REGISTERED`, `DEREGISTERING`, `NEEDCONFIGTRUST`, `CONFIGTRUSTFAILED`, `DEREGISTERED`, `ERROR`, `CONFIGTRUSTING`, `NEEDCONFIGUSER`.
         """
         return pulumi.get(self, "status")
 
@@ -437,7 +660,7 @@ class GetAdConnectorDirectoriesDirectoryResult(dict):
     @pulumi.getter(name="subDnsAddresses")
     def sub_dns_addresses(self) -> Sequence[_builtins.str]:
         """
-        The Enterprise already has the DNS address of the AD subdomain.
+        (List) The Enterprise already has the DNS address of the AD subdomain.
         """
         return pulumi.get(self, "sub_dns_addresses")
 
@@ -445,7 +668,7 @@ class GetAdConnectorDirectoriesDirectoryResult(dict):
     @pulumi.getter(name="subDomainName")
     def sub_domain_name(self) -> _builtins.str:
         """
-        The Enterprise already has a fully qualified domain name (FQDN) of an AD subdomain, with both a host name and a domain name.
+        (String) The Enterprise already has a fully qualified domain name (FQDN) of an AD subdomain, with both a host name and a domain name.
         """
         return pulumi.get(self, "sub_domain_name")
 
@@ -453,7 +676,7 @@ class GetAdConnectorDirectoriesDirectoryResult(dict):
     @pulumi.getter(name="trustPassword")
     def trust_password(self) -> _builtins.str:
         """
-        The trust password.
+        (String) The trust password.
         """
         return pulumi.get(self, "trust_password")
 
@@ -461,7 +684,7 @@ class GetAdConnectorDirectoriesDirectoryResult(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        The ID of the vpc.
+        (String) The ID of the vpc.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -469,7 +692,7 @@ class GetAdConnectorDirectoriesDirectoryResult(dict):
     @pulumi.getter(name="vswitchIds")
     def vswitch_ids(self) -> Sequence[_builtins.str]:
         """
-        List of vSwitch IDs in the directory.
+        (List) List of vSwitch IDs in the directory.
         """
         return pulumi.get(self, "vswitch_ids")
 
@@ -484,12 +707,12 @@ class GetAdConnectorDirectoriesDirectoryAdConnectorResult(dict):
                  trust_key: _builtins.str,
                  vswitch_id: _builtins.str):
         """
-        :param _builtins.str ad_connector_address: The address of AD connector.
-        :param _builtins.str connector_status: The status of connector.
-        :param _builtins.str network_interface_id: The ID of the network interface.
-        :param _builtins.str specification: The AD Connector specifications.
-        :param _builtins.str trust_key: The AD Connector control trust password.
-        :param _builtins.str vswitch_id: The ID of vSwitch.
+        :param _builtins.str ad_connector_address: (String) The address of AD connector.
+        :param _builtins.str connector_status: (String) The status of connector.
+        :param _builtins.str network_interface_id: (String) The ID of the network interface.
+        :param _builtins.str specification: (String) The AD Connector specifications.
+        :param _builtins.str trust_key: (String) The AD Connector control trust password.
+        :param _builtins.str vswitch_id: (String) The ID of vSwitch.
         """
         pulumi.set(__self__, "ad_connector_address", ad_connector_address)
         pulumi.set(__self__, "connector_status", connector_status)
@@ -502,7 +725,7 @@ class GetAdConnectorDirectoriesDirectoryAdConnectorResult(dict):
     @pulumi.getter(name="adConnectorAddress")
     def ad_connector_address(self) -> _builtins.str:
         """
-        The address of AD connector.
+        (String) The address of AD connector.
         """
         return pulumi.get(self, "ad_connector_address")
 
@@ -510,7 +733,7 @@ class GetAdConnectorDirectoriesDirectoryAdConnectorResult(dict):
     @pulumi.getter(name="connectorStatus")
     def connector_status(self) -> _builtins.str:
         """
-        The status of connector.
+        (String) The status of connector.
         """
         return pulumi.get(self, "connector_status")
 
@@ -518,7 +741,7 @@ class GetAdConnectorDirectoriesDirectoryAdConnectorResult(dict):
     @pulumi.getter(name="networkInterfaceId")
     def network_interface_id(self) -> _builtins.str:
         """
-        The ID of the network interface.
+        (String) The ID of the network interface.
         """
         return pulumi.get(self, "network_interface_id")
 
@@ -526,7 +749,7 @@ class GetAdConnectorDirectoriesDirectoryAdConnectorResult(dict):
     @pulumi.getter
     def specification(self) -> _builtins.str:
         """
-        The AD Connector specifications.
+        (String) The AD Connector specifications.
         """
         return pulumi.get(self, "specification")
 
@@ -534,7 +757,7 @@ class GetAdConnectorDirectoriesDirectoryAdConnectorResult(dict):
     @pulumi.getter(name="trustKey")
     def trust_key(self) -> _builtins.str:
         """
-        The AD Connector control trust password.
+        (String) The AD Connector control trust password.
         """
         return pulumi.get(self, "trust_key")
 
@@ -542,7 +765,7 @@ class GetAdConnectorDirectoriesDirectoryAdConnectorResult(dict):
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> _builtins.str:
         """
-        The ID of vSwitch.
+        (String) The ID of vSwitch.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -581,36 +804,45 @@ class GetAdConnectorOfficeSitesSiteResult(dict):
                  vpc_id: _builtins.str,
                  vswitch_ids: Sequence[_builtins.str]):
         """
-        :param _builtins.str ad_connector_office_site_name: The Name of the ad connector office site.
+        :param _builtins.str ad_connector_office_site_name: (String) The Name of the ad connector office site.
         :param Sequence['GetAdConnectorOfficeSitesSiteAdConnectorArgs'] ad_connectors: AD Connector Collection of Information.
-        :param _builtins.int bandwidth: The Internet Bandwidth Peak. Possible Values: 0~200. If This Field Is Set to 0, Indicates That There Is No Open Internet Access.
-        :param _builtins.str cen_id: Cloud Enterprise Network Instance Id.
-        :param _builtins.str cidr_block: Workspace Corresponds to the Security Office Network of IPv4 Segment.
-        :param _builtins.str create_time: Workspace Creation Time.
-        :param _builtins.str custom_security_group_id: Security Group ID.
-        :param _builtins.str desktop_access_type: The method that is used to connect the client to cloud desktops.
-        :param _builtins.str desktop_vpc_endpoint: The endpoint that is used to connect to cloud desktops over a VPC.
-        :param Sequence[_builtins.str] dns_addresses: Enterprise Ad Corresponding DNS Address.
-        :param _builtins.str dns_user_name: The Easy-to-Use DNS Name.
-        :param _builtins.str domain_name: Enterprise of Ad Domain Name.
-        :param _builtins.str domain_user_name: The Domain Administrator's Username.
-        :param _builtins.bool enable_admin_access: Whether to Use Cloud Desktop User Empowerment of Local Administrator Permissions.
-        :param _builtins.bool enable_cross_desktop_access: Indicates whether the desktop communication feature is enabled for cloud desktops in the same workspace. After the feature is enabled, the cloud desktops in the same workspace can access each other.
-        :param _builtins.bool enable_internet_access: Whether the Open Internet Access Function.
-        :param Sequence[_builtins.str] file_system_ids: NAS File System ID.
-        :param _builtins.str id: The ID of the Ad Connector Office Site.
+        :param _builtins.int bandwidth: (Int) The Internet Bandwidth Peak. Possible Values: 0~200. If This Field Is Set to 0, Indicates That There Is No Open Internet Access.
+        :param _builtins.str cen_id: (String) Cloud Enterprise Network Instance Id.
+        :param _builtins.str cidr_block: (String) Workspace Corresponds to the Security Office Network of IPv4 Segment.
+        :param _builtins.str create_time: (String) Workspace Creation Time.
+        :param _builtins.str custom_security_group_id: (String) Security Group ID.
+        :param _builtins.str desktop_access_type: (String) The method that is used to connect the client to cloud desktops.
+        :param _builtins.str desktop_vpc_endpoint: (String) The endpoint that is used to connect to cloud desktops over a VPC.
+        :param Sequence[_builtins.str] dns_addresses: (List) Enterprise Ad Corresponding DNS Address.
+        :param _builtins.str dns_user_name: (String) The Easy-to-Use DNS Name.
+        :param _builtins.str domain_name: (String) Enterprise of Ad Domain Name.
+        :param _builtins.str domain_user_name: (String) The Domain Administrator's Username.
+        :param _builtins.bool enable_admin_access: (Bool) Whether to Use Cloud Desktop User Empowerment of Local Administrator Permissions.
+        :param _builtins.bool enable_cross_desktop_access: (Bool) Indicates whether the desktop communication feature is enabled for cloud desktops in the same workspace. After the feature is enabled, the cloud desktops in the same workspace can access each other.
+        :param _builtins.bool enable_internet_access: (Bool) Whether the Open Internet Access Function.
+        :param Sequence[_builtins.str] file_system_ids: (List) NAS File System ID.
+        :param _builtins.str id: (String) The ID of the Ad Connector Office Site.
         :param Sequence['GetAdConnectorOfficeSitesSiteLogArgs'] logs: Registered Log Information.
-        :param _builtins.bool mfa_enabled: Whether to Enable Multi-Factor Authentication MFA.
-        :param _builtins.str network_package_id: The ID of the Internet Access.
-        :param _builtins.str office_site_id: The ID of the Workspace.
-        :param _builtins.str office_site_type: Workspace Account System Type. Possible Values: Simple: Convenient Account. AD_CONNECTOR: Enterprise Ad Account.
-        :param _builtins.bool sso_enabled: Whether to Enable Single Sign-on (SSO) for User-Based SSO.
-        :param _builtins.str status: The workspace status.
-        :param Sequence[_builtins.str] sub_domain_dns_addresses: Sub-Domain DNS Address.
-        :param _builtins.str sub_domain_name: The AD Domain DNS Name.
-        :param _builtins.str trust_password: The AD Trust Password.
-        :param _builtins.str vpc_id: Security Office VPC ID.
-        :param Sequence[_builtins.str] vswitch_ids: The vswitch ids.
+        :param _builtins.bool mfa_enabled: (Bool) Whether to Enable Multi-Factor Authentication MFA.
+        :param _builtins.str network_package_id: (String) The ID of the Internet Access.
+        :param _builtins.str office_site_id: (String) The ID of the Workspace.
+        :param _builtins.str office_site_type: (String) Workspace Account System Type. Possible Values: Simple: Convenient Account. AD_CONNECTOR: Enterprise Ad Account.
+        :param _builtins.bool sso_enabled: (Bool) Whether to Enable Single Sign-on (SSO) for User-Based SSO.
+        :param _builtins.str status: The workspace status. Valid values:
+               - `REGISTERING`: The workspace is being registered.
+               - `REGISTERED`: The workspace is registered.
+               - `DEREGISTERING`: The workspace is being deregistered.
+               - `DEREGISTERED`: The workspace is deregistered.
+               - `ERROR`: The configurations of the workspace are invalid.
+               - `NEEDCONFIGTRUST`: The trust relationship needs to be configured.
+               - `NEEDCONFIGUSER`: Users need to be configured.
+               - `CONFIGTRUSTING`: The trust relationship is being configured.
+               - `CONFIGTRUSTFAILED`: The trust relationship fails to be configured.
+        :param Sequence[_builtins.str] sub_domain_dns_addresses: (List) Sub-Domain DNS Address.
+        :param _builtins.str sub_domain_name: (String) The AD Domain DNS Name.
+        :param _builtins.str trust_password: (String) The AD Trust Password.
+        :param _builtins.str vpc_id: (String) Security Office VPC ID.
+        :param Sequence[_builtins.str] vswitch_ids: (List) The vswitch ids.
         """
         pulumi.set(__self__, "ad_connector_office_site_name", ad_connector_office_site_name)
         pulumi.set(__self__, "ad_connectors", ad_connectors)
@@ -647,7 +879,7 @@ class GetAdConnectorOfficeSitesSiteResult(dict):
     @pulumi.getter(name="adConnectorOfficeSiteName")
     def ad_connector_office_site_name(self) -> _builtins.str:
         """
-        The Name of the ad connector office site.
+        (String) The Name of the ad connector office site.
         """
         return pulumi.get(self, "ad_connector_office_site_name")
 
@@ -663,7 +895,7 @@ class GetAdConnectorOfficeSitesSiteResult(dict):
     @pulumi.getter
     def bandwidth(self) -> _builtins.int:
         """
-        The Internet Bandwidth Peak. Possible Values: 0~200. If This Field Is Set to 0, Indicates That There Is No Open Internet Access.
+        (Int) The Internet Bandwidth Peak. Possible Values: 0~200. If This Field Is Set to 0, Indicates That There Is No Open Internet Access.
         """
         return pulumi.get(self, "bandwidth")
 
@@ -671,7 +903,7 @@ class GetAdConnectorOfficeSitesSiteResult(dict):
     @pulumi.getter(name="cenId")
     def cen_id(self) -> _builtins.str:
         """
-        Cloud Enterprise Network Instance Id.
+        (String) Cloud Enterprise Network Instance Id.
         """
         return pulumi.get(self, "cen_id")
 
@@ -679,7 +911,7 @@ class GetAdConnectorOfficeSitesSiteResult(dict):
     @pulumi.getter(name="cidrBlock")
     def cidr_block(self) -> _builtins.str:
         """
-        Workspace Corresponds to the Security Office Network of IPv4 Segment.
+        (String) Workspace Corresponds to the Security Office Network of IPv4 Segment.
         """
         return pulumi.get(self, "cidr_block")
 
@@ -687,7 +919,7 @@ class GetAdConnectorOfficeSitesSiteResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        Workspace Creation Time.
+        (String) Workspace Creation Time.
         """
         return pulumi.get(self, "create_time")
 
@@ -695,7 +927,7 @@ class GetAdConnectorOfficeSitesSiteResult(dict):
     @pulumi.getter(name="customSecurityGroupId")
     def custom_security_group_id(self) -> _builtins.str:
         """
-        Security Group ID.
+        (String) Security Group ID.
         """
         return pulumi.get(self, "custom_security_group_id")
 
@@ -703,7 +935,7 @@ class GetAdConnectorOfficeSitesSiteResult(dict):
     @pulumi.getter(name="desktopAccessType")
     def desktop_access_type(self) -> _builtins.str:
         """
-        The method that is used to connect the client to cloud desktops.
+        (String) The method that is used to connect the client to cloud desktops.
         """
         return pulumi.get(self, "desktop_access_type")
 
@@ -711,7 +943,7 @@ class GetAdConnectorOfficeSitesSiteResult(dict):
     @pulumi.getter(name="desktopVpcEndpoint")
     def desktop_vpc_endpoint(self) -> _builtins.str:
         """
-        The endpoint that is used to connect to cloud desktops over a VPC.
+        (String) The endpoint that is used to connect to cloud desktops over a VPC.
         """
         return pulumi.get(self, "desktop_vpc_endpoint")
 
@@ -719,7 +951,7 @@ class GetAdConnectorOfficeSitesSiteResult(dict):
     @pulumi.getter(name="dnsAddresses")
     def dns_addresses(self) -> Sequence[_builtins.str]:
         """
-        Enterprise Ad Corresponding DNS Address.
+        (List) Enterprise Ad Corresponding DNS Address.
         """
         return pulumi.get(self, "dns_addresses")
 
@@ -727,7 +959,7 @@ class GetAdConnectorOfficeSitesSiteResult(dict):
     @pulumi.getter(name="dnsUserName")
     def dns_user_name(self) -> _builtins.str:
         """
-        The Easy-to-Use DNS Name.
+        (String) The Easy-to-Use DNS Name.
         """
         return pulumi.get(self, "dns_user_name")
 
@@ -735,7 +967,7 @@ class GetAdConnectorOfficeSitesSiteResult(dict):
     @pulumi.getter(name="domainName")
     def domain_name(self) -> _builtins.str:
         """
-        Enterprise of Ad Domain Name.
+        (String) Enterprise of Ad Domain Name.
         """
         return pulumi.get(self, "domain_name")
 
@@ -743,7 +975,7 @@ class GetAdConnectorOfficeSitesSiteResult(dict):
     @pulumi.getter(name="domainUserName")
     def domain_user_name(self) -> _builtins.str:
         """
-        The Domain Administrator's Username.
+        (String) The Domain Administrator's Username.
         """
         return pulumi.get(self, "domain_user_name")
 
@@ -751,7 +983,7 @@ class GetAdConnectorOfficeSitesSiteResult(dict):
     @pulumi.getter(name="enableAdminAccess")
     def enable_admin_access(self) -> _builtins.bool:
         """
-        Whether to Use Cloud Desktop User Empowerment of Local Administrator Permissions.
+        (Bool) Whether to Use Cloud Desktop User Empowerment of Local Administrator Permissions.
         """
         return pulumi.get(self, "enable_admin_access")
 
@@ -759,7 +991,7 @@ class GetAdConnectorOfficeSitesSiteResult(dict):
     @pulumi.getter(name="enableCrossDesktopAccess")
     def enable_cross_desktop_access(self) -> _builtins.bool:
         """
-        Indicates whether the desktop communication feature is enabled for cloud desktops in the same workspace. After the feature is enabled, the cloud desktops in the same workspace can access each other.
+        (Bool) Indicates whether the desktop communication feature is enabled for cloud desktops in the same workspace. After the feature is enabled, the cloud desktops in the same workspace can access each other.
         """
         return pulumi.get(self, "enable_cross_desktop_access")
 
@@ -767,7 +999,7 @@ class GetAdConnectorOfficeSitesSiteResult(dict):
     @pulumi.getter(name="enableInternetAccess")
     def enable_internet_access(self) -> _builtins.bool:
         """
-        Whether the Open Internet Access Function.
+        (Bool) Whether the Open Internet Access Function.
         """
         return pulumi.get(self, "enable_internet_access")
 
@@ -775,7 +1007,7 @@ class GetAdConnectorOfficeSitesSiteResult(dict):
     @pulumi.getter(name="fileSystemIds")
     def file_system_ids(self) -> Sequence[_builtins.str]:
         """
-        NAS File System ID.
+        (List) NAS File System ID.
         """
         return pulumi.get(self, "file_system_ids")
 
@@ -783,7 +1015,7 @@ class GetAdConnectorOfficeSitesSiteResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Ad Connector Office Site.
+        (String) The ID of the Ad Connector Office Site.
         """
         return pulumi.get(self, "id")
 
@@ -799,7 +1031,7 @@ class GetAdConnectorOfficeSitesSiteResult(dict):
     @pulumi.getter(name="mfaEnabled")
     def mfa_enabled(self) -> _builtins.bool:
         """
-        Whether to Enable Multi-Factor Authentication MFA.
+        (Bool) Whether to Enable Multi-Factor Authentication MFA.
         """
         return pulumi.get(self, "mfa_enabled")
 
@@ -807,7 +1039,7 @@ class GetAdConnectorOfficeSitesSiteResult(dict):
     @pulumi.getter(name="networkPackageId")
     def network_package_id(self) -> _builtins.str:
         """
-        The ID of the Internet Access.
+        (String) The ID of the Internet Access.
         """
         return pulumi.get(self, "network_package_id")
 
@@ -815,7 +1047,7 @@ class GetAdConnectorOfficeSitesSiteResult(dict):
     @pulumi.getter(name="officeSiteId")
     def office_site_id(self) -> _builtins.str:
         """
-        The ID of the Workspace.
+        (String) The ID of the Workspace.
         """
         return pulumi.get(self, "office_site_id")
 
@@ -823,7 +1055,7 @@ class GetAdConnectorOfficeSitesSiteResult(dict):
     @pulumi.getter(name="officeSiteType")
     def office_site_type(self) -> _builtins.str:
         """
-        Workspace Account System Type. Possible Values: Simple: Convenient Account. AD_CONNECTOR: Enterprise Ad Account.
+        (String) Workspace Account System Type. Possible Values: Simple: Convenient Account. AD_CONNECTOR: Enterprise Ad Account.
         """
         return pulumi.get(self, "office_site_type")
 
@@ -831,7 +1063,7 @@ class GetAdConnectorOfficeSitesSiteResult(dict):
     @pulumi.getter(name="ssoEnabled")
     def sso_enabled(self) -> _builtins.bool:
         """
-        Whether to Enable Single Sign-on (SSO) for User-Based SSO.
+        (Bool) Whether to Enable Single Sign-on (SSO) for User-Based SSO.
         """
         return pulumi.get(self, "sso_enabled")
 
@@ -839,7 +1071,16 @@ class GetAdConnectorOfficeSitesSiteResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The workspace status.
+        The workspace status. Valid values:
+        - `REGISTERING`: The workspace is being registered.
+        - `REGISTERED`: The workspace is registered.
+        - `DEREGISTERING`: The workspace is being deregistered.
+        - `DEREGISTERED`: The workspace is deregistered.
+        - `ERROR`: The configurations of the workspace are invalid.
+        - `NEEDCONFIGTRUST`: The trust relationship needs to be configured.
+        - `NEEDCONFIGUSER`: Users need to be configured.
+        - `CONFIGTRUSTING`: The trust relationship is being configured.
+        - `CONFIGTRUSTFAILED`: The trust relationship fails to be configured.
         """
         return pulumi.get(self, "status")
 
@@ -847,7 +1088,7 @@ class GetAdConnectorOfficeSitesSiteResult(dict):
     @pulumi.getter(name="subDomainDnsAddresses")
     def sub_domain_dns_addresses(self) -> Sequence[_builtins.str]:
         """
-        Sub-Domain DNS Address.
+        (List) Sub-Domain DNS Address.
         """
         return pulumi.get(self, "sub_domain_dns_addresses")
 
@@ -855,7 +1096,7 @@ class GetAdConnectorOfficeSitesSiteResult(dict):
     @pulumi.getter(name="subDomainName")
     def sub_domain_name(self) -> _builtins.str:
         """
-        The AD Domain DNS Name.
+        (String) The AD Domain DNS Name.
         """
         return pulumi.get(self, "sub_domain_name")
 
@@ -863,7 +1104,7 @@ class GetAdConnectorOfficeSitesSiteResult(dict):
     @pulumi.getter(name="trustPassword")
     def trust_password(self) -> _builtins.str:
         """
-        The AD Trust Password.
+        (String) The AD Trust Password.
         """
         return pulumi.get(self, "trust_password")
 
@@ -871,7 +1112,7 @@ class GetAdConnectorOfficeSitesSiteResult(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        Security Office VPC ID.
+        (String) Security Office VPC ID.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -879,7 +1120,7 @@ class GetAdConnectorOfficeSitesSiteResult(dict):
     @pulumi.getter(name="vswitchIds")
     def vswitch_ids(self) -> Sequence[_builtins.str]:
         """
-        The vswitch ids.
+        (List) The vswitch ids.
         """
         return pulumi.get(self, "vswitch_ids")
 
@@ -892,10 +1133,10 @@ class GetAdConnectorOfficeSitesSiteAdConnectorResult(dict):
                  network_interface_id: _builtins.str,
                  vswitch_id: _builtins.str):
         """
-        :param _builtins.str ad_connector_address: AD Connector across Zones, Its Connection Addresses.
-        :param _builtins.str connector_status: AD Connector of the State. Possible Values: Creating: in the Creation of. Connecting: Connection. Requires the User to Your Own Ad Configured on the Domain to Which. Running: Run. Expired: If You Are out-of-Date. CONNECT_ERROR: Connection Error.
-        :param _builtins.str network_interface_id: AD Connector Mount of the Card ID.
-        :param _builtins.str vswitch_id: AD Connector in the Network Corresponding to the ID of the vSwitch in.
+        :param _builtins.str ad_connector_address: (String) AD Connector across Zones, Its Connection Addresses.
+        :param _builtins.str connector_status: (String) AD Connector of the State. Possible Values: Creating: in the Creation of. Connecting: Connection. Requires the User to Your Own Ad Configured on the Domain to Which. Running: Run. Expired: If You Are out-of-Date. CONNECT_ERROR: Connection Error.
+        :param _builtins.str network_interface_id: (String) AD Connector Mount of the Card ID.
+        :param _builtins.str vswitch_id: (String) AD Connector in the Network Corresponding to the ID of the vSwitch in.
         """
         pulumi.set(__self__, "ad_connector_address", ad_connector_address)
         pulumi.set(__self__, "connector_status", connector_status)
@@ -906,7 +1147,7 @@ class GetAdConnectorOfficeSitesSiteAdConnectorResult(dict):
     @pulumi.getter(name="adConnectorAddress")
     def ad_connector_address(self) -> _builtins.str:
         """
-        AD Connector across Zones, Its Connection Addresses.
+        (String) AD Connector across Zones, Its Connection Addresses.
         """
         return pulumi.get(self, "ad_connector_address")
 
@@ -914,7 +1155,7 @@ class GetAdConnectorOfficeSitesSiteAdConnectorResult(dict):
     @pulumi.getter(name="connectorStatus")
     def connector_status(self) -> _builtins.str:
         """
-        AD Connector of the State. Possible Values: Creating: in the Creation of. Connecting: Connection. Requires the User to Your Own Ad Configured on the Domain to Which. Running: Run. Expired: If You Are out-of-Date. CONNECT_ERROR: Connection Error.
+        (String) AD Connector of the State. Possible Values: Creating: in the Creation of. Connecting: Connection. Requires the User to Your Own Ad Configured on the Domain to Which. Running: Run. Expired: If You Are out-of-Date. CONNECT_ERROR: Connection Error.
         """
         return pulumi.get(self, "connector_status")
 
@@ -922,7 +1163,7 @@ class GetAdConnectorOfficeSitesSiteAdConnectorResult(dict):
     @pulumi.getter(name="networkInterfaceId")
     def network_interface_id(self) -> _builtins.str:
         """
-        AD Connector Mount of the Card ID.
+        (String) AD Connector Mount of the Card ID.
         """
         return pulumi.get(self, "network_interface_id")
 
@@ -930,7 +1171,7 @@ class GetAdConnectorOfficeSitesSiteAdConnectorResult(dict):
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> _builtins.str:
         """
-        AD Connector in the Network Corresponding to the ID of the vSwitch in.
+        (String) AD Connector in the Network Corresponding to the ID of the vSwitch in.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -943,10 +1184,10 @@ class GetAdConnectorOfficeSitesSiteLogResult(dict):
                  step: _builtins.str,
                  time_stamp: _builtins.str):
         """
-        :param _builtins.str level: Log Level. Possible Values: Info: Information Error: Error Warn: Warning.
-        :param _builtins.str message: The Log Details.
-        :param _builtins.str step: Log Information Corresponding to the Step.
-        :param _builtins.str time_stamp: Log Print Time.
+        :param _builtins.str level: (String) Log Level. Possible Values: Info: Information Error: Error Warn: Warning.
+        :param _builtins.str message: (String) The Log Details.
+        :param _builtins.str step: (String) Log Information Corresponding to the Step.
+        :param _builtins.str time_stamp: (String) Log Print Time.
         """
         pulumi.set(__self__, "level", level)
         pulumi.set(__self__, "message", message)
@@ -957,7 +1198,7 @@ class GetAdConnectorOfficeSitesSiteLogResult(dict):
     @pulumi.getter
     def level(self) -> _builtins.str:
         """
-        Log Level. Possible Values: Info: Information Error: Error Warn: Warning.
+        (String) Log Level. Possible Values: Info: Information Error: Error Warn: Warning.
         """
         return pulumi.get(self, "level")
 
@@ -965,7 +1206,7 @@ class GetAdConnectorOfficeSitesSiteLogResult(dict):
     @pulumi.getter
     def message(self) -> _builtins.str:
         """
-        The Log Details.
+        (String) The Log Details.
         """
         return pulumi.get(self, "message")
 
@@ -973,7 +1214,7 @@ class GetAdConnectorOfficeSitesSiteLogResult(dict):
     @pulumi.getter
     def step(self) -> _builtins.str:
         """
-        Log Information Corresponding to the Step.
+        (String) Log Information Corresponding to the Step.
         """
         return pulumi.get(self, "step")
 
@@ -981,7 +1222,7 @@ class GetAdConnectorOfficeSitesSiteLogResult(dict):
     @pulumi.getter(name="timeStamp")
     def time_stamp(self) -> _builtins.str:
         """
-        Log Print Time.
+        (String) Log Print Time.
         """
         return pulumi.get(self, "time_stamp")
 
@@ -1000,16 +1241,16 @@ class GetBundlesBundleResult(dict):
                  image_id: _builtins.str,
                  os_type: _builtins.str):
         """
-        :param _builtins.str bundle_id: The bundle id of the bundle.
-        :param _builtins.str bundle_name: The name of the bundle.
+        :param _builtins.str bundle_id: A list of bundle IDs used to filter the results.
+        :param _builtins.str bundle_name: (String) The name of the bundle.
         :param _builtins.str bundle_type: The bundle type of  the bundle. Valid values: `SYSTEM`,`CUSTOM`.
-        :param _builtins.str description: The description of the bundle.
-        :param _builtins.str desktop_type: The desktop type of the bundle.
+        :param _builtins.str description: (String) The description of the bundle.
+        :param _builtins.str desktop_type: (String) The desktop type of the bundle.
         :param Sequence['GetBundlesBundleDesktopTypeAttributeArgs'] desktop_type_attributes: The desktop type attribute of the bundle.
         :param Sequence['GetBundlesBundleDiskArgs'] disks: The disks of the bundle.
-        :param _builtins.str id: The ID of the bundle.
-        :param _builtins.str image_id: The image id attribute of the bundle.
-        :param _builtins.str os_type: The os type attribute of the bundle.
+        :param _builtins.str id: (String) The ID of the bundle.
+        :param _builtins.str image_id: (String) The image id attribute of the bundle.
+        :param _builtins.str os_type: (String) The os type attribute of the bundle.
         """
         pulumi.set(__self__, "bundle_id", bundle_id)
         pulumi.set(__self__, "bundle_name", bundle_name)
@@ -1026,7 +1267,7 @@ class GetBundlesBundleResult(dict):
     @pulumi.getter(name="bundleId")
     def bundle_id(self) -> _builtins.str:
         """
-        The bundle id of the bundle.
+        A list of bundle IDs used to filter the results.
         """
         return pulumi.get(self, "bundle_id")
 
@@ -1034,7 +1275,7 @@ class GetBundlesBundleResult(dict):
     @pulumi.getter(name="bundleName")
     def bundle_name(self) -> _builtins.str:
         """
-        The name of the bundle.
+        (String) The name of the bundle.
         """
         return pulumi.get(self, "bundle_name")
 
@@ -1050,7 +1291,7 @@ class GetBundlesBundleResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the bundle.
+        (String) The description of the bundle.
         """
         return pulumi.get(self, "description")
 
@@ -1058,7 +1299,7 @@ class GetBundlesBundleResult(dict):
     @pulumi.getter(name="desktopType")
     def desktop_type(self) -> _builtins.str:
         """
-        The desktop type of the bundle.
+        (String) The desktop type of the bundle.
         """
         return pulumi.get(self, "desktop_type")
 
@@ -1082,7 +1323,7 @@ class GetBundlesBundleResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the bundle.
+        (String) The ID of the bundle.
         """
         return pulumi.get(self, "id")
 
@@ -1090,7 +1331,7 @@ class GetBundlesBundleResult(dict):
     @pulumi.getter(name="imageId")
     def image_id(self) -> _builtins.str:
         """
-        The image id attribute of the bundle.
+        (String) The image id attribute of the bundle.
         """
         return pulumi.get(self, "image_id")
 
@@ -1098,7 +1339,7 @@ class GetBundlesBundleResult(dict):
     @pulumi.getter(name="osType")
     def os_type(self) -> _builtins.str:
         """
-        The os type attribute of the bundle.
+        (String) The os type attribute of the bundle.
         """
         return pulumi.get(self, "os_type")
 
@@ -1111,10 +1352,10 @@ class GetBundlesBundleDesktopTypeAttributeResult(dict):
                  gpu_spec: _builtins.str,
                  memory_size: _builtins.str):
         """
-        :param _builtins.int cpu_count: The cpu count attribute of the bundle.
-        :param _builtins.str gpu_count: The gpu count attribute of the bundle.
-        :param _builtins.str gpu_spec: The gpu spec attribute of the bundle.
-        :param _builtins.str memory_size: The memory size attribute of the bundle.
+        :param _builtins.int cpu_count: (Int) The cpu count attribute of the bundle.
+        :param _builtins.str gpu_count: (String) The gpu count attribute of the bundle.
+        :param _builtins.str gpu_spec: (String) The gpu spec attribute of the bundle.
+        :param _builtins.str memory_size: (String) The memory size attribute of the bundle.
         """
         pulumi.set(__self__, "cpu_count", cpu_count)
         pulumi.set(__self__, "gpu_count", gpu_count)
@@ -1125,7 +1366,7 @@ class GetBundlesBundleDesktopTypeAttributeResult(dict):
     @pulumi.getter(name="cpuCount")
     def cpu_count(self) -> _builtins.int:
         """
-        The cpu count attribute of the bundle.
+        (Int) The cpu count attribute of the bundle.
         """
         return pulumi.get(self, "cpu_count")
 
@@ -1133,7 +1374,7 @@ class GetBundlesBundleDesktopTypeAttributeResult(dict):
     @pulumi.getter(name="gpuCount")
     def gpu_count(self) -> _builtins.str:
         """
-        The gpu count attribute of the bundle.
+        (String) The gpu count attribute of the bundle.
         """
         return pulumi.get(self, "gpu_count")
 
@@ -1141,7 +1382,7 @@ class GetBundlesBundleDesktopTypeAttributeResult(dict):
     @pulumi.getter(name="gpuSpec")
     def gpu_spec(self) -> _builtins.str:
         """
-        The gpu spec attribute of the bundle.
+        (String) The gpu spec attribute of the bundle.
         """
         return pulumi.get(self, "gpu_spec")
 
@@ -1149,7 +1390,7 @@ class GetBundlesBundleDesktopTypeAttributeResult(dict):
     @pulumi.getter(name="memorySize")
     def memory_size(self) -> _builtins.str:
         """
-        The memory size attribute of the bundle.
+        (String) The memory size attribute of the bundle.
         """
         return pulumi.get(self, "memory_size")
 
@@ -1160,8 +1401,8 @@ class GetBundlesBundleDiskResult(dict):
                  disk_size: _builtins.str,
                  disk_type: _builtins.str):
         """
-        :param _builtins.str disk_size: The disk size attribute of the bundle.
-        :param _builtins.str disk_type: The disk type attribute of the bundle.
+        :param _builtins.str disk_size: (String) The disk size attribute of the bundle.
+        :param _builtins.str disk_type: (String) The disk type attribute of the bundle.
         """
         pulumi.set(__self__, "disk_size", disk_size)
         pulumi.set(__self__, "disk_type", disk_type)
@@ -1170,7 +1411,7 @@ class GetBundlesBundleDiskResult(dict):
     @pulumi.getter(name="diskSize")
     def disk_size(self) -> _builtins.str:
         """
-        The disk size attribute of the bundle.
+        (String) The disk size attribute of the bundle.
         """
         return pulumi.get(self, "disk_size")
 
@@ -1178,7 +1419,7 @@ class GetBundlesBundleDiskResult(dict):
     @pulumi.getter(name="diskType")
     def disk_type(self) -> _builtins.str:
         """
-        The disk type attribute of the bundle.
+        (String) The disk type attribute of the bundle.
         """
         return pulumi.get(self, "disk_type")
 
@@ -1194,12 +1435,12 @@ class GetCommandsCommandResult(dict):
                  invoke_id: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str command_content: The Contents of the Script to Base64 Encoded Transmission.
+        :param _builtins.str command_content: (String) The Contents of the Script to Base64 Encoded Transmission.
         :param _builtins.str command_type: The Script Type. Valid values: `RunBatScript`, `RunPowerShellScript`.
-        :param _builtins.str create_time: The Task of Creation Time.
-        :param _builtins.str id: The ID of the Command.
+        :param _builtins.str create_time: (String) The Task of Creation Time.
+        :param _builtins.str id: (String) The ID of the Command.
         :param Sequence['GetCommandsCommandInvokeDesktopArgs'] invoke_desktops: The Implementation of the Target Cloud Desktop Collection.
-        :param _builtins.str invoke_id: The invoke id of the Command.
+        :param _builtins.str invoke_id: (String) The invoke id of the Command.
         :param _builtins.str status: Script Is Executed in the Overall Implementation of the State. Valid values: `Pending`, `Failed`, `PartialFailed`, `Running`, `Stopped`, `Stopping`, `Finished`, `Success`.
         """
         pulumi.set(__self__, "command_content", command_content)
@@ -1214,7 +1455,7 @@ class GetCommandsCommandResult(dict):
     @pulumi.getter(name="commandContent")
     def command_content(self) -> _builtins.str:
         """
-        The Contents of the Script to Base64 Encoded Transmission.
+        (String) The Contents of the Script to Base64 Encoded Transmission.
         """
         return pulumi.get(self, "command_content")
 
@@ -1230,7 +1471,7 @@ class GetCommandsCommandResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The Task of Creation Time.
+        (String) The Task of Creation Time.
         """
         return pulumi.get(self, "create_time")
 
@@ -1238,7 +1479,7 @@ class GetCommandsCommandResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Command.
+        (String) The ID of the Command.
         """
         return pulumi.get(self, "id")
 
@@ -1254,7 +1495,7 @@ class GetCommandsCommandResult(dict):
     @pulumi.getter(name="invokeId")
     def invoke_id(self) -> _builtins.str:
         """
-        The invoke id of the Command.
+        (String) The invoke id of the Command.
         """
         return pulumi.get(self, "invoke_id")
 
@@ -1283,16 +1524,16 @@ class GetCommandsCommandInvokeDesktopResult(dict):
                  stop_time: _builtins.str):
         """
         :param _builtins.str desktop_id: The desktop id of the Desktop.
-        :param _builtins.int dropped: Output Field Text Length Exceeds 24 KB of Truncated Discarded Text Length.
-        :param _builtins.str error_code: Command of the Failure Or Perform the Reason for the Failure of the Code.
-        :param _builtins.str error_info: Command of the Failure Or Perform the Reason for the Failure of the Details.
-        :param _builtins.str exit_code: Command of the Failure Or Perform the Reason for the Failure of the Details.
-        :param _builtins.str finish_time: The Script Process until the End of Time.
-        :param _builtins.str invocation_status: A Single Cloud Desktop Script Progress Status.
-        :param _builtins.str output: Script the Output of the Process.
-        :param _builtins.int repeats: Command in the Desktop Implementation.
-        :param _builtins.str start_time: The Script Process on the Desktop, in the Start Timing of the Execution.
-        :param _builtins.str stop_time: If You Use the invocation Indicates That the Call of the Time.
+        :param _builtins.int dropped: (Int) Output Field Text Length Exceeds 24 KB of Truncated Discarded Text Length.
+        :param _builtins.str error_code: (String) Command of the Failure Or Perform the Reason for the Failure of the Code.
+        :param _builtins.str error_info: (String) Command of the Failure Or Perform the Reason for the Failure of the Details.
+        :param _builtins.str exit_code: (String) Command of the Failure Or Perform the Reason for the Failure of the Details.
+        :param _builtins.str finish_time: (String) The Script Process until the End of Time.
+        :param _builtins.str invocation_status: (String) A Single Cloud Desktop Script Progress Status.
+        :param _builtins.str output: (String) Script the Output of the Process.
+        :param _builtins.int repeats: (Int) Command in the Desktop Implementation.
+        :param _builtins.str start_time: (String) The Script Process on the Desktop, in the Start Timing of the Execution.
+        :param _builtins.str stop_time: (String) If You Use the invocation Indicates That the Call of the Time.
         """
         pulumi.set(__self__, "desktop_id", desktop_id)
         pulumi.set(__self__, "dropped", dropped)
@@ -1318,7 +1559,7 @@ class GetCommandsCommandInvokeDesktopResult(dict):
     @pulumi.getter
     def dropped(self) -> _builtins.int:
         """
-        Output Field Text Length Exceeds 24 KB of Truncated Discarded Text Length.
+        (Int) Output Field Text Length Exceeds 24 KB of Truncated Discarded Text Length.
         """
         return pulumi.get(self, "dropped")
 
@@ -1326,7 +1567,7 @@ class GetCommandsCommandInvokeDesktopResult(dict):
     @pulumi.getter(name="errorCode")
     def error_code(self) -> _builtins.str:
         """
-        Command of the Failure Or Perform the Reason for the Failure of the Code.
+        (String) Command of the Failure Or Perform the Reason for the Failure of the Code.
         """
         return pulumi.get(self, "error_code")
 
@@ -1334,7 +1575,7 @@ class GetCommandsCommandInvokeDesktopResult(dict):
     @pulumi.getter(name="errorInfo")
     def error_info(self) -> _builtins.str:
         """
-        Command of the Failure Or Perform the Reason for the Failure of the Details.
+        (String) Command of the Failure Or Perform the Reason for the Failure of the Details.
         """
         return pulumi.get(self, "error_info")
 
@@ -1342,7 +1583,7 @@ class GetCommandsCommandInvokeDesktopResult(dict):
     @pulumi.getter(name="exitCode")
     def exit_code(self) -> _builtins.str:
         """
-        Command of the Failure Or Perform the Reason for the Failure of the Details.
+        (String) Command of the Failure Or Perform the Reason for the Failure of the Details.
         """
         return pulumi.get(self, "exit_code")
 
@@ -1350,7 +1591,7 @@ class GetCommandsCommandInvokeDesktopResult(dict):
     @pulumi.getter(name="finishTime")
     def finish_time(self) -> _builtins.str:
         """
-        The Script Process until the End of Time.
+        (String) The Script Process until the End of Time.
         """
         return pulumi.get(self, "finish_time")
 
@@ -1358,7 +1599,7 @@ class GetCommandsCommandInvokeDesktopResult(dict):
     @pulumi.getter(name="invocationStatus")
     def invocation_status(self) -> _builtins.str:
         """
-        A Single Cloud Desktop Script Progress Status.
+        (String) A Single Cloud Desktop Script Progress Status.
         """
         return pulumi.get(self, "invocation_status")
 
@@ -1366,7 +1607,7 @@ class GetCommandsCommandInvokeDesktopResult(dict):
     @pulumi.getter
     def output(self) -> _builtins.str:
         """
-        Script the Output of the Process.
+        (String) Script the Output of the Process.
         """
         return pulumi.get(self, "output")
 
@@ -1374,7 +1615,7 @@ class GetCommandsCommandInvokeDesktopResult(dict):
     @pulumi.getter
     def repeats(self) -> _builtins.int:
         """
-        Command in the Desktop Implementation.
+        (Int) Command in the Desktop Implementation.
         """
         return pulumi.get(self, "repeats")
 
@@ -1382,7 +1623,7 @@ class GetCommandsCommandInvokeDesktopResult(dict):
     @pulumi.getter(name="startTime")
     def start_time(self) -> _builtins.str:
         """
-        The Script Process on the Desktop, in the Start Timing of the Execution.
+        (String) The Script Process on the Desktop, in the Start Timing of the Execution.
         """
         return pulumi.get(self, "start_time")
 
@@ -1390,7 +1631,7 @@ class GetCommandsCommandInvokeDesktopResult(dict):
     @pulumi.getter(name="stopTime")
     def stop_time(self) -> _builtins.str:
         """
-        If You Use the invocation Indicates That the Call of the Time.
+        (String) If You Use the invocation Indicates That the Call of the Time.
         """
         return pulumi.get(self, "stop_time")
 
@@ -1403,9 +1644,9 @@ class GetCustomPropertiesPropertyResult(dict):
                  property_key: _builtins.str,
                  property_values: Sequence['outputs.GetCustomPropertiesPropertyPropertyValueResult']):
         """
-        :param _builtins.str custom_property_id: The first ID of the resource.
-        :param _builtins.str id: The ID of the Custom Property.
-        :param _builtins.str property_key: The Custom attribute key.
+        :param _builtins.str custom_property_id: (String) The first ID of the resource.
+        :param _builtins.str id: (String) The ID of the Custom Property.
+        :param _builtins.str property_key: (String) The Custom attribute key.
         :param Sequence['GetCustomPropertiesPropertyPropertyValueArgs'] property_values: Custom attribute sets the value of.
         """
         pulumi.set(__self__, "custom_property_id", custom_property_id)
@@ -1417,7 +1658,7 @@ class GetCustomPropertiesPropertyResult(dict):
     @pulumi.getter(name="customPropertyId")
     def custom_property_id(self) -> _builtins.str:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "custom_property_id")
 
@@ -1425,7 +1666,7 @@ class GetCustomPropertiesPropertyResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Custom Property.
+        (String) The ID of the Custom Property.
         """
         return pulumi.get(self, "id")
 
@@ -1433,7 +1674,7 @@ class GetCustomPropertiesPropertyResult(dict):
     @pulumi.getter(name="propertyKey")
     def property_key(self) -> _builtins.str:
         """
-        The Custom attribute key.
+        (String) The Custom attribute key.
         """
         return pulumi.get(self, "property_key")
 
@@ -1452,8 +1693,8 @@ class GetCustomPropertiesPropertyPropertyValueResult(dict):
                  property_value: _builtins.str,
                  property_value_id: _builtins.str):
         """
-        :param _builtins.str property_value: The value of an attribute.
-        :param _builtins.str property_value_id: The value of an attribute id.
+        :param _builtins.str property_value: (String) The value of an attribute.
+        :param _builtins.str property_value_id: (String) The value of an attribute id.
         """
         pulumi.set(__self__, "property_value", property_value)
         pulumi.set(__self__, "property_value_id", property_value_id)
@@ -1462,7 +1703,7 @@ class GetCustomPropertiesPropertyPropertyValueResult(dict):
     @pulumi.getter(name="propertyValue")
     def property_value(self) -> _builtins.str:
         """
-        The value of an attribute.
+        (String) The value of an attribute.
         """
         return pulumi.get(self, "property_value")
 
@@ -1470,7 +1711,7 @@ class GetCustomPropertiesPropertyPropertyValueResult(dict):
     @pulumi.getter(name="propertyValueId")
     def property_value_id(self) -> _builtins.str:
         """
-        The value of an attribute id.
+        (String) The value of an attribute id.
         """
         return pulumi.get(self, "property_value_id")
 
@@ -1490,15 +1731,15 @@ class GetDesktopTypesTypeResult(dict):
                  system_disk_size: _builtins.str):
         """
         :param _builtins.str cpu_count: The CPU cores.
-        :param _builtins.str data_disk_size: The size of the data disk. Unit: GiB.
-        :param _builtins.str desktop_type_id: Specification ID.
+        :param _builtins.str data_disk_size: (String) The size of the data disk. Unit: GiB.
+        :param _builtins.str desktop_type_id: (String) Specification ID.
         :param _builtins.float gpu_count: The GPU cores.
-        :param _builtins.str gpu_spec: The GPU video memory.
-        :param _builtins.str id: The ID of the Desktop Type.
-        :param _builtins.str instance_type_family: The Specification family.
+        :param _builtins.str gpu_spec: (String) The GPU video memory.
+        :param _builtins.str id: (String) The ID of the Desktop Type.
+        :param _builtins.str instance_type_family: The Specification family. Valid values: `eds.graphics`, `eds.hf`, `eds.general`, `ecd.graphics`, `ecd.performance`, `ecd.advanced`, `ecd.basic`.
         :param _builtins.str memory_size: The Memory size. Unit: MiB.
-        :param _builtins.str status: The status of the resource.
-        :param _builtins.str system_disk_size: The size of the system disk. Unit: GiB.
+        :param _builtins.str status: The status of the resource. Valid values: `SUFFICIENT`.
+        :param _builtins.str system_disk_size: (String) The size of the system disk. Unit: GiB.
         """
         pulumi.set(__self__, "cpu_count", cpu_count)
         pulumi.set(__self__, "data_disk_size", data_disk_size)
@@ -1523,7 +1764,7 @@ class GetDesktopTypesTypeResult(dict):
     @pulumi.getter(name="dataDiskSize")
     def data_disk_size(self) -> _builtins.str:
         """
-        The size of the data disk. Unit: GiB.
+        (String) The size of the data disk. Unit: GiB.
         """
         return pulumi.get(self, "data_disk_size")
 
@@ -1531,7 +1772,7 @@ class GetDesktopTypesTypeResult(dict):
     @pulumi.getter(name="desktopTypeId")
     def desktop_type_id(self) -> _builtins.str:
         """
-        Specification ID.
+        (String) Specification ID.
         """
         return pulumi.get(self, "desktop_type_id")
 
@@ -1547,7 +1788,7 @@ class GetDesktopTypesTypeResult(dict):
     @pulumi.getter(name="gpuSpec")
     def gpu_spec(self) -> _builtins.str:
         """
-        The GPU video memory.
+        (String) The GPU video memory.
         """
         return pulumi.get(self, "gpu_spec")
 
@@ -1555,7 +1796,7 @@ class GetDesktopTypesTypeResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Desktop Type.
+        (String) The ID of the Desktop Type.
         """
         return pulumi.get(self, "id")
 
@@ -1563,7 +1804,7 @@ class GetDesktopTypesTypeResult(dict):
     @pulumi.getter(name="instanceTypeFamily")
     def instance_type_family(self) -> _builtins.str:
         """
-        The Specification family.
+        The Specification family. Valid values: `eds.graphics`, `eds.hf`, `eds.general`, `ecd.graphics`, `ecd.performance`, `ecd.advanced`, `ecd.basic`.
         """
         return pulumi.get(self, "instance_type_family")
 
@@ -1579,7 +1820,7 @@ class GetDesktopTypesTypeResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the resource.
+        The status of the resource. Valid values: `SUFFICIENT`.
         """
         return pulumi.get(self, "status")
 
@@ -1587,7 +1828,7 @@ class GetDesktopTypesTypeResult(dict):
     @pulumi.getter(name="systemDiskSize")
     def system_disk_size(self) -> _builtins.str:
         """
-        The size of the system disk. Unit: GiB.
+        (String) The size of the system disk. Unit: GiB.
         """
         return pulumi.get(self, "system_disk_size")
 
@@ -1601,6 +1842,7 @@ class GetDesktopsDesktopResult(dict):
                  desktop_name: _builtins.str,
                  desktop_type: _builtins.str,
                  directory_id: _builtins.str,
+                 disks: Sequence['outputs.GetDesktopsDesktopDiskResult'],
                  end_user_ids: Sequence[_builtins.str],
                  expired_time: _builtins.str,
                  id: _builtins.str,
@@ -1612,22 +1854,23 @@ class GetDesktopsDesktopResult(dict):
                  status: _builtins.str,
                  system_disk_size: _builtins.int):
         """
-        :param _builtins.int cpu: The number of CPUs.
-        :param _builtins.str create_time: The creation time of the Desktop.
-        :param _builtins.str desktop_id: The desktop id of the Desktop.
-        :param _builtins.str desktop_name: The desktop name of the Desktop.
-        :param _builtins.str desktop_type: The desktop type of the Desktop.
-        :param _builtins.str directory_id: The directory id of the Desktop.
-        :param Sequence[_builtins.str] end_user_ids: The desktop end user id of the Desktop.
-        :param _builtins.str expired_time: The expired time of the Desktop.
-        :param _builtins.str id: The ID of the Desktop.
-        :param _builtins.str image_id: The image id of the Desktop.
-        :param _builtins.str memory: The memory of the Desktop.
-        :param _builtins.str network_interface_id: The network interface id of the Desktop.
-        :param _builtins.str payment_type: The payment type of the Desktop.
-        :param _builtins.str policy_group_id: The policy group id of the Desktop.
-        :param _builtins.str status: The status of the Desktop. Valid values: `Deleted`, `Expired`, `Pending`, `Running`, `Starting`, `Stopped`, `Stopping`.
-        :param _builtins.int system_disk_size: The system disk size of the Desktop.
+        :param _builtins.int cpu: (Int) The number of CPUs.
+        :param _builtins.str create_time: (String) The creation time of the cloud desktop.
+        :param _builtins.str desktop_id: (String) The cloud desktop ID.
+        :param _builtins.str desktop_name: The cloud desktop name.
+        :param _builtins.str desktop_type: (String) The specifications of the cloud desktop.
+        :param _builtins.str directory_id: (String) The directory ID.
+        :param Sequence['GetDesktopsDesktopDiskArgs'] disks: (Available since v2.3.0) The disk information.
+        :param Sequence[_builtins.str] end_user_ids: The authorized users of the cloud desktop.
+        :param _builtins.str expired_time: (String) The expiration time of the subscription cloud desktop.
+        :param _builtins.str id: (String) The ID of the Desktop.
+        :param _builtins.str image_id: (String) The image ID.
+        :param _builtins.str memory: (String) The memory size.
+        :param _builtins.str network_interface_id: (String) The ID of the secondary elastic network interface (ENI) created by the cloud desktop service for a RAM or AD user.
+        :param _builtins.str payment_type: (String) The billing method of the cloud desktop.
+        :param _builtins.str policy_group_id: The cloud desktop policy ID.
+        :param _builtins.str status: The cloud desktop status. Valid values: `Starting`, `Pending`, `Running`, `Rebuilding`, `Stopping`, `Stopped`, `Deleted`, `Expired`.
+        :param _builtins.int system_disk_size: (Int) The system disk size of the Desktop.
         """
         pulumi.set(__self__, "cpu", cpu)
         pulumi.set(__self__, "create_time", create_time)
@@ -1635,6 +1878,7 @@ class GetDesktopsDesktopResult(dict):
         pulumi.set(__self__, "desktop_name", desktop_name)
         pulumi.set(__self__, "desktop_type", desktop_type)
         pulumi.set(__self__, "directory_id", directory_id)
+        pulumi.set(__self__, "disks", disks)
         pulumi.set(__self__, "end_user_ids", end_user_ids)
         pulumi.set(__self__, "expired_time", expired_time)
         pulumi.set(__self__, "id", id)
@@ -1650,7 +1894,7 @@ class GetDesktopsDesktopResult(dict):
     @pulumi.getter
     def cpu(self) -> _builtins.int:
         """
-        The number of CPUs.
+        (Int) The number of CPUs.
         """
         return pulumi.get(self, "cpu")
 
@@ -1658,7 +1902,7 @@ class GetDesktopsDesktopResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of the Desktop.
+        (String) The creation time of the cloud desktop.
         """
         return pulumi.get(self, "create_time")
 
@@ -1666,7 +1910,7 @@ class GetDesktopsDesktopResult(dict):
     @pulumi.getter(name="desktopId")
     def desktop_id(self) -> _builtins.str:
         """
-        The desktop id of the Desktop.
+        (String) The cloud desktop ID.
         """
         return pulumi.get(self, "desktop_id")
 
@@ -1674,7 +1918,7 @@ class GetDesktopsDesktopResult(dict):
     @pulumi.getter(name="desktopName")
     def desktop_name(self) -> _builtins.str:
         """
-        The desktop name of the Desktop.
+        The cloud desktop name.
         """
         return pulumi.get(self, "desktop_name")
 
@@ -1682,7 +1926,7 @@ class GetDesktopsDesktopResult(dict):
     @pulumi.getter(name="desktopType")
     def desktop_type(self) -> _builtins.str:
         """
-        The desktop type of the Desktop.
+        (String) The specifications of the cloud desktop.
         """
         return pulumi.get(self, "desktop_type")
 
@@ -1690,15 +1934,23 @@ class GetDesktopsDesktopResult(dict):
     @pulumi.getter(name="directoryId")
     def directory_id(self) -> _builtins.str:
         """
-        The directory id of the Desktop.
+        (String) The directory ID.
         """
         return pulumi.get(self, "directory_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def disks(self) -> Sequence['outputs.GetDesktopsDesktopDiskResult']:
+        """
+        (Available since v2.3.0) The disk information.
+        """
+        return pulumi.get(self, "disks")
 
     @_builtins.property
     @pulumi.getter(name="endUserIds")
     def end_user_ids(self) -> Sequence[_builtins.str]:
         """
-        The desktop end user id of the Desktop.
+        The authorized users of the cloud desktop.
         """
         return pulumi.get(self, "end_user_ids")
 
@@ -1706,7 +1958,7 @@ class GetDesktopsDesktopResult(dict):
     @pulumi.getter(name="expiredTime")
     def expired_time(self) -> _builtins.str:
         """
-        The expired time of the Desktop.
+        (String) The expiration time of the subscription cloud desktop.
         """
         return pulumi.get(self, "expired_time")
 
@@ -1714,7 +1966,7 @@ class GetDesktopsDesktopResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Desktop.
+        (String) The ID of the Desktop.
         """
         return pulumi.get(self, "id")
 
@@ -1722,7 +1974,7 @@ class GetDesktopsDesktopResult(dict):
     @pulumi.getter(name="imageId")
     def image_id(self) -> _builtins.str:
         """
-        The image id of the Desktop.
+        (String) The image ID.
         """
         return pulumi.get(self, "image_id")
 
@@ -1730,7 +1982,7 @@ class GetDesktopsDesktopResult(dict):
     @pulumi.getter
     def memory(self) -> _builtins.str:
         """
-        The memory of the Desktop.
+        (String) The memory size.
         """
         return pulumi.get(self, "memory")
 
@@ -1738,7 +1990,7 @@ class GetDesktopsDesktopResult(dict):
     @pulumi.getter(name="networkInterfaceId")
     def network_interface_id(self) -> _builtins.str:
         """
-        The network interface id of the Desktop.
+        (String) The ID of the secondary elastic network interface (ENI) created by the cloud desktop service for a RAM or AD user.
         """
         return pulumi.get(self, "network_interface_id")
 
@@ -1746,7 +1998,7 @@ class GetDesktopsDesktopResult(dict):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> _builtins.str:
         """
-        The payment type of the Desktop.
+        (String) The billing method of the cloud desktop.
         """
         return pulumi.get(self, "payment_type")
 
@@ -1754,7 +2006,7 @@ class GetDesktopsDesktopResult(dict):
     @pulumi.getter(name="policyGroupId")
     def policy_group_id(self) -> _builtins.str:
         """
-        The policy group id of the Desktop.
+        The cloud desktop policy ID.
         """
         return pulumi.get(self, "policy_group_id")
 
@@ -1762,7 +2014,7 @@ class GetDesktopsDesktopResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the Desktop. Valid values: `Deleted`, `Expired`, `Pending`, `Running`, `Starting`, `Stopped`, `Stopping`.
+        The cloud desktop status. Valid values: `Starting`, `Pending`, `Running`, `Rebuilding`, `Stopping`, `Stopped`, `Deleted`, `Expired`.
         """
         return pulumi.get(self, "status")
 
@@ -1770,9 +2022,71 @@ class GetDesktopsDesktopResult(dict):
     @pulumi.getter(name="systemDiskSize")
     def system_disk_size(self) -> _builtins.int:
         """
-        The system disk size of the Desktop.
+        (Int) The system disk size of the Desktop.
         """
         return pulumi.get(self, "system_disk_size")
+
+
+@pulumi.output_type
+class GetDesktopsDesktopDiskResult(dict):
+    def __init__(__self__, *,
+                 disk_category: _builtins.str,
+                 disk_id: _builtins.str,
+                 disk_size: _builtins.int,
+                 disk_type: _builtins.str,
+                 performance_level: _builtins.str):
+        """
+        :param _builtins.str disk_category: (String) The disk category.
+        :param _builtins.str disk_id: (String) The disk ID.
+        :param _builtins.int disk_size: (Int) The disk size.
+        :param _builtins.str disk_type: (String) The disk type.
+        :param _builtins.str performance_level: (String) The performance level of the enhanced standard SSD cloud disk.
+        """
+        pulumi.set(__self__, "disk_category", disk_category)
+        pulumi.set(__self__, "disk_id", disk_id)
+        pulumi.set(__self__, "disk_size", disk_size)
+        pulumi.set(__self__, "disk_type", disk_type)
+        pulumi.set(__self__, "performance_level", performance_level)
+
+    @_builtins.property
+    @pulumi.getter(name="diskCategory")
+    def disk_category(self) -> _builtins.str:
+        """
+        (String) The disk category.
+        """
+        return pulumi.get(self, "disk_category")
+
+    @_builtins.property
+    @pulumi.getter(name="diskId")
+    def disk_id(self) -> _builtins.str:
+        """
+        (String) The disk ID.
+        """
+        return pulumi.get(self, "disk_id")
+
+    @_builtins.property
+    @pulumi.getter(name="diskSize")
+    def disk_size(self) -> _builtins.int:
+        """
+        (Int) The disk size.
+        """
+        return pulumi.get(self, "disk_size")
+
+    @_builtins.property
+    @pulumi.getter(name="diskType")
+    def disk_type(self) -> _builtins.str:
+        """
+        (String) The disk type.
+        """
+        return pulumi.get(self, "disk_type")
+
+    @_builtins.property
+    @pulumi.getter(name="performanceLevel")
+    def performance_level(self) -> _builtins.str:
+        """
+        (String) The performance level of the enhanced standard SSD cloud disk.
+        """
+        return pulumi.get(self, "performance_level")
 
 
 @pulumi.output_type
@@ -1791,17 +2105,17 @@ class GetImagesImageResult(dict):
                  size: _builtins.int,
                  status: _builtins.str):
         """
-        :param _builtins.str create_time: The creation time of the image.
-        :param _builtins.int data_disk_size: The size of data disk of the image.
-        :param _builtins.str description: The description of the image.
-        :param _builtins.bool gpu_category: The Gpu Category of the image.
-        :param _builtins.str id: The ID of the Image.
-        :param _builtins.str image_id: The image id of the image.
-        :param _builtins.str image_name: The image name.
+        :param _builtins.str create_time: (String) The creation time of the image.
+        :param _builtins.int data_disk_size: (Int) The size of data disk of the image.
+        :param _builtins.str description: (String) The description of the image.
+        :param _builtins.bool gpu_category: (Bool) The Gpu Category of the image.
+        :param _builtins.str id: (String) The ID of the Image.
+        :param _builtins.str image_id: (String) The image id of the image.
+        :param _builtins.str image_name: (String) The image name.
         :param _builtins.str image_type: The image type of the image. Valid values: `SYSTEM`, `CUSTOM`.
-        :param _builtins.str os_type: The os type of the image.
-        :param _builtins.str progress: The progress of the image.
-        :param _builtins.int size: The size of the image.
+        :param _builtins.str os_type: The operating system type of the image. Valid values: `Windows` and `Linux`.
+        :param _builtins.str progress: (String) The progress of the image.
+        :param _builtins.int size: (Int) The size of the image.
         :param _builtins.str status: The status of the image. Valid values: `Creating`, `Available`, `CreateFailed`.
         """
         pulumi.set(__self__, "create_time", create_time)
@@ -1821,7 +2135,7 @@ class GetImagesImageResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of the image.
+        (String) The creation time of the image.
         """
         return pulumi.get(self, "create_time")
 
@@ -1829,7 +2143,7 @@ class GetImagesImageResult(dict):
     @pulumi.getter(name="dataDiskSize")
     def data_disk_size(self) -> _builtins.int:
         """
-        The size of data disk of the image.
+        (Int) The size of data disk of the image.
         """
         return pulumi.get(self, "data_disk_size")
 
@@ -1837,7 +2151,7 @@ class GetImagesImageResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the image.
+        (String) The description of the image.
         """
         return pulumi.get(self, "description")
 
@@ -1845,7 +2159,7 @@ class GetImagesImageResult(dict):
     @pulumi.getter(name="gpuCategory")
     def gpu_category(self) -> _builtins.bool:
         """
-        The Gpu Category of the image.
+        (Bool) The Gpu Category of the image.
         """
         return pulumi.get(self, "gpu_category")
 
@@ -1853,7 +2167,7 @@ class GetImagesImageResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Image.
+        (String) The ID of the Image.
         """
         return pulumi.get(self, "id")
 
@@ -1861,7 +2175,7 @@ class GetImagesImageResult(dict):
     @pulumi.getter(name="imageId")
     def image_id(self) -> _builtins.str:
         """
-        The image id of the image.
+        (String) The image id of the image.
         """
         return pulumi.get(self, "image_id")
 
@@ -1869,7 +2183,7 @@ class GetImagesImageResult(dict):
     @pulumi.getter(name="imageName")
     def image_name(self) -> _builtins.str:
         """
-        The image name.
+        (String) The image name.
         """
         return pulumi.get(self, "image_name")
 
@@ -1885,7 +2199,7 @@ class GetImagesImageResult(dict):
     @pulumi.getter(name="osType")
     def os_type(self) -> _builtins.str:
         """
-        The os type of the image.
+        The operating system type of the image. Valid values: `Windows` and `Linux`.
         """
         return pulumi.get(self, "os_type")
 
@@ -1893,7 +2207,7 @@ class GetImagesImageResult(dict):
     @pulumi.getter
     def progress(self) -> _builtins.str:
         """
-        The progress of the image.
+        (String) The progress of the image.
         """
         return pulumi.get(self, "progress")
 
@@ -1901,7 +2215,7 @@ class GetImagesImageResult(dict):
     @pulumi.getter
     def size(self) -> _builtins.int:
         """
-        The size of the image.
+        (Int) The size of the image.
         """
         return pulumi.get(self, "size")
 
@@ -1934,22 +2248,22 @@ class GetNasFileSystemsSystemResult(dict):
                  support_acl: _builtins.bool,
                  zone_id: _builtins.str):
         """
-        :param _builtins.str capacity: The capacity of nas file system.
-        :param _builtins.str create_time: The create time of nas file system.
-        :param _builtins.str description: The description of nas file system.
-        :param _builtins.str file_system_id: The filesystem id of nas file system.
-        :param _builtins.str file_system_type: The type of nas file system.
-        :param _builtins.str id: The ID of the Nas File System.
-        :param _builtins.str metered_size: The size of metered.
-        :param _builtins.str mount_target_domain: The domain of mount target.
-        :param _builtins.str mount_target_status: The status of mount target. Valid values: `Pending`, `Active`, `Inactive`,`Deleting`,`Invalid`.
-        :param _builtins.str nas_file_system_name: The name of nas file system.
+        :param _builtins.str capacity: (String) The capacity of nas file system.
+        :param _builtins.str create_time: (String) The create time of nas file system.
+        :param _builtins.str description: (String) The description of nas file system.
+        :param _builtins.str file_system_id: (String) The filesystem id of nas file system.
+        :param _builtins.str file_system_type: (String) The type of nas file system.
+        :param _builtins.str id: (String) The ID of the Nas File System.
+        :param _builtins.str metered_size: (String) The size of metered.
+        :param _builtins.str mount_target_domain: (String) The domain of mount target.
+        :param _builtins.str mount_target_status: (String) The status of mount target. Valid values: `Pending`, `Active`, `Inactive`,`Deleting`,`Invalid`.
+        :param _builtins.str nas_file_system_name: (String) The name of nas file system.
         :param _builtins.str office_site_id: The ID of office site.
-        :param _builtins.str office_site_name: The name of office site.
+        :param _builtins.str office_site_name: (String) The name of office site.
         :param _builtins.str status: The status of nas file system. Valid values: `Pending`, `Running`, `Stopped`,`Deleting`, `Deleted`, `Invalid`.
-        :param _builtins.str storage_type: The storage type of nas file system.
-        :param _builtins.bool support_acl: Whether to support Acl.
-        :param _builtins.str zone_id: The zone id of nas file system.
+        :param _builtins.str storage_type: (String) The storage type of nas file system.
+        :param _builtins.bool support_acl: (Bool) Whether to support Acl.
+        :param _builtins.str zone_id: (String) The zone id of nas file system.
         """
         pulumi.set(__self__, "capacity", capacity)
         pulumi.set(__self__, "create_time", create_time)
@@ -1972,7 +2286,7 @@ class GetNasFileSystemsSystemResult(dict):
     @pulumi.getter
     def capacity(self) -> _builtins.str:
         """
-        The capacity of nas file system.
+        (String) The capacity of nas file system.
         """
         return pulumi.get(self, "capacity")
 
@@ -1980,7 +2294,7 @@ class GetNasFileSystemsSystemResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The create time of nas file system.
+        (String) The create time of nas file system.
         """
         return pulumi.get(self, "create_time")
 
@@ -1988,7 +2302,7 @@ class GetNasFileSystemsSystemResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of nas file system.
+        (String) The description of nas file system.
         """
         return pulumi.get(self, "description")
 
@@ -1996,7 +2310,7 @@ class GetNasFileSystemsSystemResult(dict):
     @pulumi.getter(name="fileSystemId")
     def file_system_id(self) -> _builtins.str:
         """
-        The filesystem id of nas file system.
+        (String) The filesystem id of nas file system.
         """
         return pulumi.get(self, "file_system_id")
 
@@ -2004,7 +2318,7 @@ class GetNasFileSystemsSystemResult(dict):
     @pulumi.getter(name="fileSystemType")
     def file_system_type(self) -> _builtins.str:
         """
-        The type of nas file system.
+        (String) The type of nas file system.
         """
         return pulumi.get(self, "file_system_type")
 
@@ -2012,7 +2326,7 @@ class GetNasFileSystemsSystemResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Nas File System.
+        (String) The ID of the Nas File System.
         """
         return pulumi.get(self, "id")
 
@@ -2020,7 +2334,7 @@ class GetNasFileSystemsSystemResult(dict):
     @pulumi.getter(name="meteredSize")
     def metered_size(self) -> _builtins.str:
         """
-        The size of metered.
+        (String) The size of metered.
         """
         return pulumi.get(self, "metered_size")
 
@@ -2028,7 +2342,7 @@ class GetNasFileSystemsSystemResult(dict):
     @pulumi.getter(name="mountTargetDomain")
     def mount_target_domain(self) -> _builtins.str:
         """
-        The domain of mount target.
+        (String) The domain of mount target.
         """
         return pulumi.get(self, "mount_target_domain")
 
@@ -2036,7 +2350,7 @@ class GetNasFileSystemsSystemResult(dict):
     @pulumi.getter(name="mountTargetStatus")
     def mount_target_status(self) -> _builtins.str:
         """
-        The status of mount target. Valid values: `Pending`, `Active`, `Inactive`,`Deleting`,`Invalid`.
+        (String) The status of mount target. Valid values: `Pending`, `Active`, `Inactive`,`Deleting`,`Invalid`.
         """
         return pulumi.get(self, "mount_target_status")
 
@@ -2044,7 +2358,7 @@ class GetNasFileSystemsSystemResult(dict):
     @pulumi.getter(name="nasFileSystemName")
     def nas_file_system_name(self) -> _builtins.str:
         """
-        The name of nas file system.
+        (String) The name of nas file system.
         """
         return pulumi.get(self, "nas_file_system_name")
 
@@ -2060,7 +2374,7 @@ class GetNasFileSystemsSystemResult(dict):
     @pulumi.getter(name="officeSiteName")
     def office_site_name(self) -> _builtins.str:
         """
-        The name of office site.
+        (String) The name of office site.
         """
         return pulumi.get(self, "office_site_name")
 
@@ -2076,7 +2390,7 @@ class GetNasFileSystemsSystemResult(dict):
     @pulumi.getter(name="storageType")
     def storage_type(self) -> _builtins.str:
         """
-        The storage type of nas file system.
+        (String) The storage type of nas file system.
         """
         return pulumi.get(self, "storage_type")
 
@@ -2084,7 +2398,7 @@ class GetNasFileSystemsSystemResult(dict):
     @pulumi.getter(name="supportAcl")
     def support_acl(self) -> _builtins.bool:
         """
-        Whether to support Acl.
+        (Bool) Whether to support Acl.
         """
         return pulumi.get(self, "support_acl")
 
@@ -2092,7 +2406,7 @@ class GetNasFileSystemsSystemResult(dict):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> _builtins.str:
         """
-        The zone id of nas file system.
+        (String) The zone id of nas file system.
         """
         return pulumi.get(self, "zone_id")
 
@@ -2111,15 +2425,15 @@ class GetNetworkPackagesPackageResult(dict):
                  office_site_name: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.int bandwidth: The bandwidth of package.
-        :param _builtins.str create_time: The creation time of network package.
-        :param Sequence[_builtins.str] eip_addresses: The public IP address list of the network packet.
-        :param _builtins.str expired_time: The expired time of package.
-        :param _builtins.str id: The ID of the Network Package.
-        :param _builtins.str internet_charge_type: The internet charge type  of  package.
-        :param _builtins.str network_package_id: The ID of network package.
-        :param _builtins.str office_site_id: The ID of office site.
-        :param _builtins.str office_site_name: The name of office site.
+        :param _builtins.int bandwidth: (Int) The bandwidth of package.
+        :param _builtins.str create_time: (String) The creation time of network package.
+        :param Sequence[_builtins.str] eip_addresses: (List) The public IP address list of the network packet.
+        :param _builtins.str expired_time: (String) The expired time of package.
+        :param _builtins.str id: (String) The ID of the Network Package.
+        :param _builtins.str internet_charge_type: (String) The internet charge type  of  package.
+        :param _builtins.str network_package_id: (String) The ID of network package.
+        :param _builtins.str office_site_id: (String) The ID of office site.
+        :param _builtins.str office_site_name: (String) The name of office site.
         :param _builtins.str status: The status of network package. Valid values: `Creating`, `InUse`, `Releasing`,`Released`.
         """
         pulumi.set(__self__, "bandwidth", bandwidth)
@@ -2137,7 +2451,7 @@ class GetNetworkPackagesPackageResult(dict):
     @pulumi.getter
     def bandwidth(self) -> _builtins.int:
         """
-        The bandwidth of package.
+        (Int) The bandwidth of package.
         """
         return pulumi.get(self, "bandwidth")
 
@@ -2145,7 +2459,7 @@ class GetNetworkPackagesPackageResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of network package.
+        (String) The creation time of network package.
         """
         return pulumi.get(self, "create_time")
 
@@ -2153,7 +2467,7 @@ class GetNetworkPackagesPackageResult(dict):
     @pulumi.getter(name="eipAddresses")
     def eip_addresses(self) -> Sequence[_builtins.str]:
         """
-        The public IP address list of the network packet.
+        (List) The public IP address list of the network packet.
         """
         return pulumi.get(self, "eip_addresses")
 
@@ -2161,7 +2475,7 @@ class GetNetworkPackagesPackageResult(dict):
     @pulumi.getter(name="expiredTime")
     def expired_time(self) -> _builtins.str:
         """
-        The expired time of package.
+        (String) The expired time of package.
         """
         return pulumi.get(self, "expired_time")
 
@@ -2169,7 +2483,7 @@ class GetNetworkPackagesPackageResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Network Package.
+        (String) The ID of the Network Package.
         """
         return pulumi.get(self, "id")
 
@@ -2177,7 +2491,7 @@ class GetNetworkPackagesPackageResult(dict):
     @pulumi.getter(name="internetChargeType")
     def internet_charge_type(self) -> _builtins.str:
         """
-        The internet charge type  of  package.
+        (String) The internet charge type  of  package.
         """
         return pulumi.get(self, "internet_charge_type")
 
@@ -2185,7 +2499,7 @@ class GetNetworkPackagesPackageResult(dict):
     @pulumi.getter(name="networkPackageId")
     def network_package_id(self) -> _builtins.str:
         """
-        The ID of network package.
+        (String) The ID of network package.
         """
         return pulumi.get(self, "network_package_id")
 
@@ -2193,7 +2507,7 @@ class GetNetworkPackagesPackageResult(dict):
     @pulumi.getter(name="officeSiteId")
     def office_site_id(self) -> _builtins.str:
         """
-        The ID of office site.
+        (String) The ID of office site.
         """
         return pulumi.get(self, "office_site_id")
 
@@ -2201,7 +2515,7 @@ class GetNetworkPackagesPackageResult(dict):
     @pulumi.getter(name="officeSiteName")
     def office_site_name(self) -> _builtins.str:
         """
-        The name of office site.
+        (String) The name of office site.
         """
         return pulumi.get(self, "office_site_name")
 
@@ -2243,27 +2557,27 @@ class GetPolicyGroupsGroupResult(dict):
         """
         :param Sequence['GetPolicyGroupsGroupAuthorizeAccessPolicyRuleArgs'] authorize_access_policy_rules: The rule of authorize access rule.
         :param Sequence['GetPolicyGroupsGroupAuthorizeSecurityPolicyRuleArgs'] authorize_security_policy_rules: The policy rule.
-        :param _builtins.str camera_redirect: Whether to enable local camera redirection. Valid values: `on`, `off`.
-        :param _builtins.str clipboard: The clipboard policy.
-        :param _builtins.str domain_list: The list of domain.
-        :param _builtins.int eds_count: The count of eds.
-        :param _builtins.str html_access: The access of html5.
-        :param _builtins.str html_file_transfer: The html5 file transfer.
-        :param _builtins.str id: The ID of the Policy Group.
-        :param _builtins.str local_drive: Local drive redirect policy.
-        :param _builtins.str policy_group_id: The policy group id.
-        :param _builtins.str policy_group_name: The name of policy group.
-        :param _builtins.str policy_group_type: The type of policy group.
-        :param _builtins.str recording: Whether to enable screen recording. Valid values: `off`, `alltime`, `period`.
-        :param _builtins.str recording_end_time: The end time of recording.
-        :param _builtins.int recording_fps: The fps of recording. Valid values: `2`, `5`, `10`, `15`.
-        :param _builtins.str recording_start_time: The start time of recording.
-        :param _builtins.str status: The status of policy.
-        :param _builtins.str usb_redirect: The usb redirect policy.
-        :param _builtins.str visual_quality: The quality of visual.sae_ecdsae_nameecd_po
-        :param _builtins.str watermark: The watermark policy.
-        :param _builtins.str watermark_transparency: The watermark transparency.
-        :param _builtins.str watermark_type: The type of watemark.
+        :param _builtins.str camera_redirect: (String, Available in 1.171.0+) Whether to enable local camera redirection. Valid values: `on`, `off`.
+        :param _builtins.str clipboard: (String) The clipboard policy.
+        :param _builtins.str domain_list: (String) The list of domain.
+        :param _builtins.int eds_count: (Int) The count of eds.
+        :param _builtins.str html_access: (String) The access of html5.
+        :param _builtins.str html_file_transfer: (String) The html5 file transfer.
+        :param _builtins.str id: (String) The ID of the Policy Group.
+        :param _builtins.str local_drive: (String) Local drive redirect policy.
+        :param _builtins.str policy_group_id: (String) The policy group id.
+        :param _builtins.str policy_group_name: (String) The name of policy group.
+        :param _builtins.str policy_group_type: (String) The type of policy group.
+        :param _builtins.str recording: (String, Available in 1.171.0+) Whether to enable screen recording. Valid values: `off`, `alltime`, `period`.
+        :param _builtins.str recording_end_time: (String, Available in 1.171.0+) The end time of recording.
+        :param _builtins.int recording_fps: (Int, Available in 1.171.0+) The fps of recording. Valid values: `2`, `5`, `10`, `15`.
+        :param _builtins.str recording_start_time: (String, Available in 1.171.0+) The start time of recording.
+        :param _builtins.str status: The status of policy. Valid values: `AVAILABLE`, `CREATING`.
+        :param _builtins.str usb_redirect: (String) The usb redirect policy.
+        :param _builtins.str visual_quality: (String) The quality of the visual display.
+        :param _builtins.str watermark: (String) The watermark policy.
+        :param _builtins.str watermark_transparency: (String) The watermark transparency.
+        :param _builtins.str watermark_type: (String) The type of watemark.
         """
         pulumi.set(__self__, "authorize_access_policy_rules", authorize_access_policy_rules)
         pulumi.set(__self__, "authorize_security_policy_rules", authorize_security_policy_rules)
@@ -2309,7 +2623,7 @@ class GetPolicyGroupsGroupResult(dict):
     @pulumi.getter(name="cameraRedirect")
     def camera_redirect(self) -> _builtins.str:
         """
-        Whether to enable local camera redirection. Valid values: `on`, `off`.
+        (String, Available in 1.171.0+) Whether to enable local camera redirection. Valid values: `on`, `off`.
         """
         return pulumi.get(self, "camera_redirect")
 
@@ -2317,7 +2631,7 @@ class GetPolicyGroupsGroupResult(dict):
     @pulumi.getter
     def clipboard(self) -> _builtins.str:
         """
-        The clipboard policy.
+        (String) The clipboard policy.
         """
         return pulumi.get(self, "clipboard")
 
@@ -2325,7 +2639,7 @@ class GetPolicyGroupsGroupResult(dict):
     @pulumi.getter(name="domainList")
     def domain_list(self) -> _builtins.str:
         """
-        The list of domain.
+        (String) The list of domain.
         """
         return pulumi.get(self, "domain_list")
 
@@ -2333,7 +2647,7 @@ class GetPolicyGroupsGroupResult(dict):
     @pulumi.getter(name="edsCount")
     def eds_count(self) -> _builtins.int:
         """
-        The count of eds.
+        (Int) The count of eds.
         """
         return pulumi.get(self, "eds_count")
 
@@ -2341,7 +2655,7 @@ class GetPolicyGroupsGroupResult(dict):
     @pulumi.getter(name="htmlAccess")
     def html_access(self) -> _builtins.str:
         """
-        The access of html5.
+        (String) The access of html5.
         """
         return pulumi.get(self, "html_access")
 
@@ -2349,7 +2663,7 @@ class GetPolicyGroupsGroupResult(dict):
     @pulumi.getter(name="htmlFileTransfer")
     def html_file_transfer(self) -> _builtins.str:
         """
-        The html5 file transfer.
+        (String) The html5 file transfer.
         """
         return pulumi.get(self, "html_file_transfer")
 
@@ -2357,7 +2671,7 @@ class GetPolicyGroupsGroupResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Policy Group.
+        (String) The ID of the Policy Group.
         """
         return pulumi.get(self, "id")
 
@@ -2365,7 +2679,7 @@ class GetPolicyGroupsGroupResult(dict):
     @pulumi.getter(name="localDrive")
     def local_drive(self) -> _builtins.str:
         """
-        Local drive redirect policy.
+        (String) Local drive redirect policy.
         """
         return pulumi.get(self, "local_drive")
 
@@ -2373,7 +2687,7 @@ class GetPolicyGroupsGroupResult(dict):
     @pulumi.getter(name="policyGroupId")
     def policy_group_id(self) -> _builtins.str:
         """
-        The policy group id.
+        (String) The policy group id.
         """
         return pulumi.get(self, "policy_group_id")
 
@@ -2381,7 +2695,7 @@ class GetPolicyGroupsGroupResult(dict):
     @pulumi.getter(name="policyGroupName")
     def policy_group_name(self) -> _builtins.str:
         """
-        The name of policy group.
+        (String) The name of policy group.
         """
         return pulumi.get(self, "policy_group_name")
 
@@ -2389,7 +2703,7 @@ class GetPolicyGroupsGroupResult(dict):
     @pulumi.getter(name="policyGroupType")
     def policy_group_type(self) -> _builtins.str:
         """
-        The type of policy group.
+        (String) The type of policy group.
         """
         return pulumi.get(self, "policy_group_type")
 
@@ -2397,7 +2711,7 @@ class GetPolicyGroupsGroupResult(dict):
     @pulumi.getter
     def recording(self) -> _builtins.str:
         """
-        Whether to enable screen recording. Valid values: `off`, `alltime`, `period`.
+        (String, Available in 1.171.0+) Whether to enable screen recording. Valid values: `off`, `alltime`, `period`.
         """
         return pulumi.get(self, "recording")
 
@@ -2405,7 +2719,7 @@ class GetPolicyGroupsGroupResult(dict):
     @pulumi.getter(name="recordingEndTime")
     def recording_end_time(self) -> _builtins.str:
         """
-        The end time of recording.
+        (String, Available in 1.171.0+) The end time of recording.
         """
         return pulumi.get(self, "recording_end_time")
 
@@ -2413,7 +2727,7 @@ class GetPolicyGroupsGroupResult(dict):
     @pulumi.getter(name="recordingFps")
     def recording_fps(self) -> _builtins.int:
         """
-        The fps of recording. Valid values: `2`, `5`, `10`, `15`.
+        (Int, Available in 1.171.0+) The fps of recording. Valid values: `2`, `5`, `10`, `15`.
         """
         return pulumi.get(self, "recording_fps")
 
@@ -2421,7 +2735,7 @@ class GetPolicyGroupsGroupResult(dict):
     @pulumi.getter(name="recordingStartTime")
     def recording_start_time(self) -> _builtins.str:
         """
-        The start time of recording.
+        (String, Available in 1.171.0+) The start time of recording.
         """
         return pulumi.get(self, "recording_start_time")
 
@@ -2429,7 +2743,7 @@ class GetPolicyGroupsGroupResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of policy.
+        The status of policy. Valid values: `AVAILABLE`, `CREATING`.
         """
         return pulumi.get(self, "status")
 
@@ -2437,7 +2751,7 @@ class GetPolicyGroupsGroupResult(dict):
     @pulumi.getter(name="usbRedirect")
     def usb_redirect(self) -> _builtins.str:
         """
-        The usb redirect policy.
+        (String) The usb redirect policy.
         """
         return pulumi.get(self, "usb_redirect")
 
@@ -2445,7 +2759,7 @@ class GetPolicyGroupsGroupResult(dict):
     @pulumi.getter(name="visualQuality")
     def visual_quality(self) -> _builtins.str:
         """
-        The quality of visual.sae_ecdsae_nameecd_po
+        (String) The quality of the visual display.
         """
         return pulumi.get(self, "visual_quality")
 
@@ -2453,7 +2767,7 @@ class GetPolicyGroupsGroupResult(dict):
     @pulumi.getter
     def watermark(self) -> _builtins.str:
         """
-        The watermark policy.
+        (String) The watermark policy.
         """
         return pulumi.get(self, "watermark")
 
@@ -2461,7 +2775,7 @@ class GetPolicyGroupsGroupResult(dict):
     @pulumi.getter(name="watermarkTransparency")
     def watermark_transparency(self) -> _builtins.str:
         """
-        The watermark transparency.
+        (String) The watermark transparency.
         """
         return pulumi.get(self, "watermark_transparency")
 
@@ -2469,7 +2783,7 @@ class GetPolicyGroupsGroupResult(dict):
     @pulumi.getter(name="watermarkType")
     def watermark_type(self) -> _builtins.str:
         """
-        The type of watemark.
+        (String) The type of watemark.
         """
         return pulumi.get(self, "watermark_type")
 
@@ -2480,8 +2794,8 @@ class GetPolicyGroupsGroupAuthorizeAccessPolicyRuleResult(dict):
                  cidr_ip: _builtins.str,
                  description: _builtins.str):
         """
-        :param _builtins.str cidr_ip: The cidrip of authorize access rule..
-        :param _builtins.str description: The description of authorize access rule.
+        :param _builtins.str cidr_ip: (String) The cidrip of security rules.
+        :param _builtins.str description: (String) The description of security rules.
         """
         pulumi.set(__self__, "cidr_ip", cidr_ip)
         pulumi.set(__self__, "description", description)
@@ -2490,7 +2804,7 @@ class GetPolicyGroupsGroupAuthorizeAccessPolicyRuleResult(dict):
     @pulumi.getter(name="cidrIp")
     def cidr_ip(self) -> _builtins.str:
         """
-        The cidrip of authorize access rule..
+        (String) The cidrip of security rules.
         """
         return pulumi.get(self, "cidr_ip")
 
@@ -2498,7 +2812,7 @@ class GetPolicyGroupsGroupAuthorizeAccessPolicyRuleResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of authorize access rule.
+        (String) The description of security rules.
         """
         return pulumi.get(self, "description")
 
@@ -2514,13 +2828,13 @@ class GetPolicyGroupsGroupAuthorizeSecurityPolicyRuleResult(dict):
                  priority: _builtins.str,
                  type: _builtins.str):
         """
-        :param _builtins.str cidr_ip: The cidrip of security rules.
-        :param _builtins.str description: The description of security rules.
-        :param _builtins.str ip_protocol: The ip protocol of security rules.
-        :param _builtins.str policy: The policy of security rules.
-        :param _builtins.str port_range: The port range of security rules.
-        :param _builtins.str priority: The priority of security rules.
-        :param _builtins.str type: The type of security rules.
+        :param _builtins.str cidr_ip: (String) The cidrip of security rules.
+        :param _builtins.str description: (String) The description of security rules.
+        :param _builtins.str ip_protocol: (String) The ip protocol of security rules.
+        :param _builtins.str policy: (String) The policy of security rules.
+        :param _builtins.str port_range: (String) The port range of security rules.
+        :param _builtins.str priority: (String) The priority of security rules.
+        :param _builtins.str type: (String) The type of security rules.
         """
         pulumi.set(__self__, "cidr_ip", cidr_ip)
         pulumi.set(__self__, "description", description)
@@ -2534,7 +2848,7 @@ class GetPolicyGroupsGroupAuthorizeSecurityPolicyRuleResult(dict):
     @pulumi.getter(name="cidrIp")
     def cidr_ip(self) -> _builtins.str:
         """
-        The cidrip of security rules.
+        (String) The cidrip of security rules.
         """
         return pulumi.get(self, "cidr_ip")
 
@@ -2542,7 +2856,7 @@ class GetPolicyGroupsGroupAuthorizeSecurityPolicyRuleResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of security rules.
+        (String) The description of security rules.
         """
         return pulumi.get(self, "description")
 
@@ -2550,7 +2864,7 @@ class GetPolicyGroupsGroupAuthorizeSecurityPolicyRuleResult(dict):
     @pulumi.getter(name="ipProtocol")
     def ip_protocol(self) -> _builtins.str:
         """
-        The ip protocol of security rules.
+        (String) The ip protocol of security rules.
         """
         return pulumi.get(self, "ip_protocol")
 
@@ -2558,7 +2872,7 @@ class GetPolicyGroupsGroupAuthorizeSecurityPolicyRuleResult(dict):
     @pulumi.getter
     def policy(self) -> _builtins.str:
         """
-        The policy of security rules.
+        (String) The policy of security rules.
         """
         return pulumi.get(self, "policy")
 
@@ -2566,7 +2880,7 @@ class GetPolicyGroupsGroupAuthorizeSecurityPolicyRuleResult(dict):
     @pulumi.getter(name="portRange")
     def port_range(self) -> _builtins.str:
         """
-        The port range of security rules.
+        (String) The port range of security rules.
         """
         return pulumi.get(self, "port_range")
 
@@ -2574,7 +2888,7 @@ class GetPolicyGroupsGroupAuthorizeSecurityPolicyRuleResult(dict):
     @pulumi.getter
     def priority(self) -> _builtins.str:
         """
-        The priority of security rules.
+        (String) The priority of security rules.
         """
         return pulumi.get(self, "priority")
 
@@ -2582,7 +2896,7 @@ class GetPolicyGroupsGroupAuthorizeSecurityPolicyRuleResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The type of security rules.
+        (String) The type of security rules.
         """
         return pulumi.get(self, "type")
 
@@ -2619,32 +2933,32 @@ class GetRamDirectoriesDirectoryResult(dict):
                  vswitch_ids: Sequence[_builtins.str]):
         """
         :param Sequence['GetRamDirectoriesDirectoryAdConnectorArgs'] ad_connectors: The AD connectors.
-        :param _builtins.str create_time: The CreateTime of resource.
-        :param _builtins.str custom_security_group_id: The id of the custom security group.
-        :param _builtins.str desktop_access_type: The desktop access type.
-        :param _builtins.str desktop_vpc_endpoint: The desktop vpc endpoint.
-        :param _builtins.str directory_type: The directory type.
-        :param Sequence[_builtins.str] dns_addresses: The address of DNSAddress.
-        :param _builtins.str dns_user_name: The username of DNS.
-        :param _builtins.str domain_name: The name of the domain.
-        :param _builtins.str domain_password: The domain password.
-        :param _builtins.str domain_user_name: The username of the domain.
-        :param _builtins.bool enable_admin_access: Whether to enable admin access.
-        :param _builtins.bool enable_cross_desktop_access: Whether to enable cross desktop access.
-        :param _builtins.bool enable_internet_access: Whether enable internet access.
-        :param Sequence[_builtins.str] file_system_ids: The ids of filesystem.
-        :param _builtins.str id: The ID of the Ram Directory.
+        :param _builtins.str create_time: (String) The CreateTime of resource.
+        :param _builtins.str custom_security_group_id: (String) The id of the custom security group.
+        :param _builtins.str desktop_access_type: (String) The desktop access type.
+        :param _builtins.str desktop_vpc_endpoint: (String) The desktop vpc endpoint.
+        :param _builtins.str directory_type: (String) The directory type.
+        :param Sequence[_builtins.str] dns_addresses: (List) The address of DNSAddress.
+        :param _builtins.str dns_user_name: (String) The username of DNS.
+        :param _builtins.str domain_name: (String) The name of the domain.
+        :param _builtins.str domain_password: (String) The domain password.
+        :param _builtins.str domain_user_name: (String) The username of the domain.
+        :param _builtins.bool enable_admin_access: (Bool) Whether to enable admin access.
+        :param _builtins.bool enable_cross_desktop_access: (Bool) Whether to enable cross desktop access.
+        :param _builtins.bool enable_internet_access: (Bool) Whether enable internet access.
+        :param Sequence[_builtins.str] file_system_ids: (List) The ids of filesystem.
+        :param _builtins.str id: (String) The ID of the Ram Directory.
         :param Sequence['GetRamDirectoriesDirectoryLogArgs'] logs: The register log information.
-        :param _builtins.bool mfa_enabled: Whether to enable MFA.
-        :param _builtins.str ram_directory_id: The ID of ram directory.
-        :param _builtins.str ram_directory_name: The name of directory.
-        :param _builtins.bool sso_enabled: Whether to enable SSO.
-        :param _builtins.str status: The status of directory.
-        :param Sequence[_builtins.str] sub_dns_addresses: The address of sub DNS.
-        :param _builtins.str sub_domain_name: The Name of the sub-domain.
-        :param _builtins.str trust_password: The trust password.
-        :param _builtins.str vpc_id: The ID of the vpc.
-        :param Sequence[_builtins.str] vswitch_ids: List of vSwitch IDs in the directory.
+        :param _builtins.bool mfa_enabled: (Bool) Whether to enable MFA.
+        :param _builtins.str ram_directory_id: (String) The ID of ram directory.
+        :param _builtins.str ram_directory_name: (String) The name of directory.
+        :param _builtins.bool sso_enabled: (Bool) Whether to enable SSO.
+        :param _builtins.str status: The status of directory. Valid values: `REGISTERING`, `REGISTERED`, `DEREGISTERING`, `NEEDCONFIGTRUST`, `CONFIGTRUSTFAILED`, `DEREGISTERED`, `ERROR`, `CONFIGTRUSTING`, `NEEDCONFIGUSER`.
+        :param Sequence[_builtins.str] sub_dns_addresses: (List) The address of sub DNS.
+        :param _builtins.str sub_domain_name: (String) The Name of the sub-domain.
+        :param _builtins.str trust_password: (String) The trust password.
+        :param _builtins.str vpc_id: (String) The ID of the vpc.
+        :param Sequence[_builtins.str] vswitch_ids: (List) List of vSwitch IDs in the directory.
         """
         pulumi.set(__self__, "ad_connectors", ad_connectors)
         pulumi.set(__self__, "create_time", create_time)
@@ -2686,7 +3000,7 @@ class GetRamDirectoriesDirectoryResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The CreateTime of resource.
+        (String) The CreateTime of resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -2694,7 +3008,7 @@ class GetRamDirectoriesDirectoryResult(dict):
     @pulumi.getter(name="customSecurityGroupId")
     def custom_security_group_id(self) -> _builtins.str:
         """
-        The id of the custom security group.
+        (String) The id of the custom security group.
         """
         return pulumi.get(self, "custom_security_group_id")
 
@@ -2702,7 +3016,7 @@ class GetRamDirectoriesDirectoryResult(dict):
     @pulumi.getter(name="desktopAccessType")
     def desktop_access_type(self) -> _builtins.str:
         """
-        The desktop access type.
+        (String) The desktop access type.
         """
         return pulumi.get(self, "desktop_access_type")
 
@@ -2710,7 +3024,7 @@ class GetRamDirectoriesDirectoryResult(dict):
     @pulumi.getter(name="desktopVpcEndpoint")
     def desktop_vpc_endpoint(self) -> _builtins.str:
         """
-        The desktop vpc endpoint.
+        (String) The desktop vpc endpoint.
         """
         return pulumi.get(self, "desktop_vpc_endpoint")
 
@@ -2718,7 +3032,7 @@ class GetRamDirectoriesDirectoryResult(dict):
     @pulumi.getter(name="directoryType")
     def directory_type(self) -> _builtins.str:
         """
-        The directory type.
+        (String) The directory type.
         """
         return pulumi.get(self, "directory_type")
 
@@ -2726,7 +3040,7 @@ class GetRamDirectoriesDirectoryResult(dict):
     @pulumi.getter(name="dnsAddresses")
     def dns_addresses(self) -> Sequence[_builtins.str]:
         """
-        The address of DNSAddress.
+        (List) The address of DNSAddress.
         """
         return pulumi.get(self, "dns_addresses")
 
@@ -2734,7 +3048,7 @@ class GetRamDirectoriesDirectoryResult(dict):
     @pulumi.getter(name="dnsUserName")
     def dns_user_name(self) -> _builtins.str:
         """
-        The username of DNS.
+        (String) The username of DNS.
         """
         return pulumi.get(self, "dns_user_name")
 
@@ -2742,7 +3056,7 @@ class GetRamDirectoriesDirectoryResult(dict):
     @pulumi.getter(name="domainName")
     def domain_name(self) -> _builtins.str:
         """
-        The name of the domain.
+        (String) The name of the domain.
         """
         return pulumi.get(self, "domain_name")
 
@@ -2750,7 +3064,7 @@ class GetRamDirectoriesDirectoryResult(dict):
     @pulumi.getter(name="domainPassword")
     def domain_password(self) -> _builtins.str:
         """
-        The domain password.
+        (String) The domain password.
         """
         return pulumi.get(self, "domain_password")
 
@@ -2758,7 +3072,7 @@ class GetRamDirectoriesDirectoryResult(dict):
     @pulumi.getter(name="domainUserName")
     def domain_user_name(self) -> _builtins.str:
         """
-        The username of the domain.
+        (String) The username of the domain.
         """
         return pulumi.get(self, "domain_user_name")
 
@@ -2766,7 +3080,7 @@ class GetRamDirectoriesDirectoryResult(dict):
     @pulumi.getter(name="enableAdminAccess")
     def enable_admin_access(self) -> _builtins.bool:
         """
-        Whether to enable admin access.
+        (Bool) Whether to enable admin access.
         """
         return pulumi.get(self, "enable_admin_access")
 
@@ -2774,7 +3088,7 @@ class GetRamDirectoriesDirectoryResult(dict):
     @pulumi.getter(name="enableCrossDesktopAccess")
     def enable_cross_desktop_access(self) -> _builtins.bool:
         """
-        Whether to enable cross desktop access.
+        (Bool) Whether to enable cross desktop access.
         """
         return pulumi.get(self, "enable_cross_desktop_access")
 
@@ -2782,7 +3096,7 @@ class GetRamDirectoriesDirectoryResult(dict):
     @pulumi.getter(name="enableInternetAccess")
     def enable_internet_access(self) -> _builtins.bool:
         """
-        Whether enable internet access.
+        (Bool) Whether enable internet access.
         """
         return pulumi.get(self, "enable_internet_access")
 
@@ -2790,7 +3104,7 @@ class GetRamDirectoriesDirectoryResult(dict):
     @pulumi.getter(name="fileSystemIds")
     def file_system_ids(self) -> Sequence[_builtins.str]:
         """
-        The ids of filesystem.
+        (List) The ids of filesystem.
         """
         return pulumi.get(self, "file_system_ids")
 
@@ -2798,7 +3112,7 @@ class GetRamDirectoriesDirectoryResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Ram Directory.
+        (String) The ID of the Ram Directory.
         """
         return pulumi.get(self, "id")
 
@@ -2814,7 +3128,7 @@ class GetRamDirectoriesDirectoryResult(dict):
     @pulumi.getter(name="mfaEnabled")
     def mfa_enabled(self) -> _builtins.bool:
         """
-        Whether to enable MFA.
+        (Bool) Whether to enable MFA.
         """
         return pulumi.get(self, "mfa_enabled")
 
@@ -2822,7 +3136,7 @@ class GetRamDirectoriesDirectoryResult(dict):
     @pulumi.getter(name="ramDirectoryId")
     def ram_directory_id(self) -> _builtins.str:
         """
-        The ID of ram directory.
+        (String) The ID of ram directory.
         """
         return pulumi.get(self, "ram_directory_id")
 
@@ -2830,7 +3144,7 @@ class GetRamDirectoriesDirectoryResult(dict):
     @pulumi.getter(name="ramDirectoryName")
     def ram_directory_name(self) -> _builtins.str:
         """
-        The name of directory.
+        (String) The name of directory.
         """
         return pulumi.get(self, "ram_directory_name")
 
@@ -2838,7 +3152,7 @@ class GetRamDirectoriesDirectoryResult(dict):
     @pulumi.getter(name="ssoEnabled")
     def sso_enabled(self) -> _builtins.bool:
         """
-        Whether to enable SSO.
+        (Bool) Whether to enable SSO.
         """
         return pulumi.get(self, "sso_enabled")
 
@@ -2846,7 +3160,7 @@ class GetRamDirectoriesDirectoryResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of directory.
+        The status of directory. Valid values: `REGISTERING`, `REGISTERED`, `DEREGISTERING`, `NEEDCONFIGTRUST`, `CONFIGTRUSTFAILED`, `DEREGISTERED`, `ERROR`, `CONFIGTRUSTING`, `NEEDCONFIGUSER`.
         """
         return pulumi.get(self, "status")
 
@@ -2854,7 +3168,7 @@ class GetRamDirectoriesDirectoryResult(dict):
     @pulumi.getter(name="subDnsAddresses")
     def sub_dns_addresses(self) -> Sequence[_builtins.str]:
         """
-        The address of sub DNS.
+        (List) The address of sub DNS.
         """
         return pulumi.get(self, "sub_dns_addresses")
 
@@ -2862,7 +3176,7 @@ class GetRamDirectoriesDirectoryResult(dict):
     @pulumi.getter(name="subDomainName")
     def sub_domain_name(self) -> _builtins.str:
         """
-        The Name of the sub-domain.
+        (String) The Name of the sub-domain.
         """
         return pulumi.get(self, "sub_domain_name")
 
@@ -2870,7 +3184,7 @@ class GetRamDirectoriesDirectoryResult(dict):
     @pulumi.getter(name="trustPassword")
     def trust_password(self) -> _builtins.str:
         """
-        The trust password.
+        (String) The trust password.
         """
         return pulumi.get(self, "trust_password")
 
@@ -2878,7 +3192,7 @@ class GetRamDirectoriesDirectoryResult(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        The ID of the vpc.
+        (String) The ID of the vpc.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -2886,7 +3200,7 @@ class GetRamDirectoriesDirectoryResult(dict):
     @pulumi.getter(name="vswitchIds")
     def vswitch_ids(self) -> Sequence[_builtins.str]:
         """
-        List of vSwitch IDs in the directory.
+        (List) List of vSwitch IDs in the directory.
         """
         return pulumi.get(self, "vswitch_ids")
 
@@ -2899,10 +3213,10 @@ class GetRamDirectoriesDirectoryAdConnectorResult(dict):
                  network_interface_id: _builtins.str,
                  vswitch_id: _builtins.str):
         """
-        :param _builtins.str ad_connector_address: The address of AD connector.
-        :param _builtins.str connector_status: The status of connector.
-        :param _builtins.str network_interface_id: The ID of the network interface.
-        :param _builtins.str vswitch_id: The ID of vSwitch.
+        :param _builtins.str ad_connector_address: (String) The address of AD connector.
+        :param _builtins.str connector_status: (String) The status of connector.
+        :param _builtins.str network_interface_id: (String) The ID of the network interface.
+        :param _builtins.str vswitch_id: (String) The ID of vSwitch.
         """
         pulumi.set(__self__, "ad_connector_address", ad_connector_address)
         pulumi.set(__self__, "connector_status", connector_status)
@@ -2913,7 +3227,7 @@ class GetRamDirectoriesDirectoryAdConnectorResult(dict):
     @pulumi.getter(name="adConnectorAddress")
     def ad_connector_address(self) -> _builtins.str:
         """
-        The address of AD connector.
+        (String) The address of AD connector.
         """
         return pulumi.get(self, "ad_connector_address")
 
@@ -2921,7 +3235,7 @@ class GetRamDirectoriesDirectoryAdConnectorResult(dict):
     @pulumi.getter(name="connectorStatus")
     def connector_status(self) -> _builtins.str:
         """
-        The status of connector.
+        (String) The status of connector.
         """
         return pulumi.get(self, "connector_status")
 
@@ -2929,7 +3243,7 @@ class GetRamDirectoriesDirectoryAdConnectorResult(dict):
     @pulumi.getter(name="networkInterfaceId")
     def network_interface_id(self) -> _builtins.str:
         """
-        The ID of the network interface.
+        (String) The ID of the network interface.
         """
         return pulumi.get(self, "network_interface_id")
 
@@ -2937,7 +3251,7 @@ class GetRamDirectoriesDirectoryAdConnectorResult(dict):
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> _builtins.str:
         """
-        The ID of vSwitch.
+        (String) The ID of vSwitch.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -2950,10 +3264,10 @@ class GetRamDirectoriesDirectoryLogResult(dict):
                  step: _builtins.str,
                  time_stamp: _builtins.str):
         """
-        :param _builtins.str level: The level of log.
-        :param _builtins.str message: The message of log.
-        :param _builtins.str step: The step of log.
-        :param _builtins.str time_stamp: The time stamp of log.
+        :param _builtins.str level: (String) The level of log.
+        :param _builtins.str message: (String) The message of log.
+        :param _builtins.str step: (String) The step of log.
+        :param _builtins.str time_stamp: (String) The time stamp of log.
         """
         pulumi.set(__self__, "level", level)
         pulumi.set(__self__, "message", message)
@@ -2964,7 +3278,7 @@ class GetRamDirectoriesDirectoryLogResult(dict):
     @pulumi.getter
     def level(self) -> _builtins.str:
         """
-        The level of log.
+        (String) The level of log.
         """
         return pulumi.get(self, "level")
 
@@ -2972,7 +3286,7 @@ class GetRamDirectoriesDirectoryLogResult(dict):
     @pulumi.getter
     def message(self) -> _builtins.str:
         """
-        The message of log.
+        (String) The message of log.
         """
         return pulumi.get(self, "message")
 
@@ -2980,7 +3294,7 @@ class GetRamDirectoriesDirectoryLogResult(dict):
     @pulumi.getter
     def step(self) -> _builtins.str:
         """
-        The step of log.
+        (String) The step of log.
         """
         return pulumi.get(self, "step")
 
@@ -2988,7 +3302,7 @@ class GetRamDirectoriesDirectoryLogResult(dict):
     @pulumi.getter(name="timeStamp")
     def time_stamp(self) -> _builtins.str:
         """
-        The time stamp of log.
+        (String) The time stamp of log.
         """
         return pulumi.get(self, "time_stamp")
 
@@ -3027,36 +3341,36 @@ class GetSimpleOfficeSitesSiteResult(dict):
                  vpc_id: _builtins.str,
                  vswitch_ids: Sequence[_builtins.str]):
         """
-        :param _builtins.int bandwidth: The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new datasource alicloud_ecd_network_packages.
-        :param _builtins.str cen_id: Cloud Enterprise Network Instance Id.
-        :param _builtins.str cidr_block: Workspace Corresponds to the Security Office Network of IPv4 Segment.
-        :param _builtins.str create_time: Workspace Creation Time.
-        :param _builtins.str custom_security_group_id: Security Group ID.
-        :param _builtins.str desktop_access_type: Connect to the Cloud Desktop Allows the Use of the Access Mode of. Possible Values: the Internet: Only Allows the Client to Public Cloud Desktop. Virtual Private Cloud (VPC): Only Allows in the Virtual Private Cloud (VPC) in the Client to Connect to the Cloud Desktop. Any: Not by Way of Limitation. Use Client to Connect to the Cloud Desktop When It Is Possible to Choose the Connection.
-        :param _builtins.str desktop_vpc_endpoint: The Desktop Vpc Endpoint.
-        :param Sequence[_builtins.str] dns_addresses: Enterprise Ad Corresponding DNS Address.
-        :param _builtins.str dns_user_name: Easy-to-Use DNS Name.
-        :param _builtins.str domain_name: Enterprise of Ad Domain Name.
-        :param _builtins.str domain_password: Domain of the User Who Will Administer This Target Application Password.
-        :param _builtins.str domain_user_name: The Domain Administrator's Username.
-        :param _builtins.bool enable_admin_access: Whether to Use Cloud Desktop User Empowerment of Local Administrator Permissions.
-        :param _builtins.bool enable_cross_desktop_access: Enable Cross-Desktop Access.
-        :param _builtins.bool enable_internet_access: Whether the Open Internet Access Function.
-        :param Sequence[_builtins.str] file_system_ids: NAS File System ID.
-        :param _builtins.str id: The ID of the Simple Office Site.
-        :param _builtins.bool mfa_enabled: Whether to Enable Multi-Factor Authentication MFA.
-        :param _builtins.str network_package_id: Internet Access ID.
-        :param _builtins.str office_site_id: The Workspace ID.
-        :param _builtins.str office_site_type: Workspace Account System Type. Possible Values: Simple: Convenient Account. AD_CONNECTOR: Enterprise Ad Account.
-        :param _builtins.str simple_office_site_name: The simple office site name.
-        :param _builtins.bool sso_enabled: Whether to Enable Single Sign-on (SSO) for User-Based SSO.
-        :param _builtins.bool sso_status: Whether to Enable Single Sign-on (SSO) for User-Based SSO.
-        :param _builtins.str status: Workspace State. Possible Values: Registering: Registered in the Registered: Registered.
-        :param Sequence[_builtins.str] sub_dns_addresses: AD Subdomain of the DNS Address.
-        :param _builtins.str sub_domain_name: AD Domain DNS Name.
-        :param _builtins.str trust_password: AD Trust Password.
-        :param _builtins.str vpc_id: Security Office VPC ID.
-        :param Sequence[_builtins.str] vswitch_ids: The vswitch ids.
+        :param _builtins.int bandwidth: (Deprecated from 1.142.0, Int) The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new datasource `eds_get_network_packages`.
+        :param _builtins.str cen_id: (String) Cloud Enterprise Network Instance Id.
+        :param _builtins.str cidr_block: (String) Workspace Corresponds to the Security Office Network of IPv4 Segment.
+        :param _builtins.str create_time: (String) Workspace Creation Time.
+        :param _builtins.str custom_security_group_id: (String) Security Group ID.
+        :param _builtins.str desktop_access_type: (String) Connect to the Cloud Desktop Allows the Use of the Access Mode of. Possible Values: the Internet: Only Allows the Client to Public Cloud Desktop. Virtual Private Cloud (VPC): Only Allows in the Virtual Private Cloud (VPC) in the Client to Connect to the Cloud Desktop. Any: Not by Way of Limitation. Use Client to Connect to the Cloud Desktop When It Is Possible to Choose the Connection.
+        :param _builtins.str desktop_vpc_endpoint: (String) The Desktop Vpc Endpoint.
+        :param Sequence[_builtins.str] dns_addresses: (List) Enterprise Ad Corresponding DNS Address.
+        :param _builtins.str dns_user_name: (String) Easy-to-Use DNS Name.
+        :param _builtins.str domain_name: (String) Enterprise of Ad Domain Name.
+        :param _builtins.str domain_password: (String) Domain of the User Who Will Administer This Target Application Password.
+        :param _builtins.str domain_user_name: (String) The Domain Administrator's Username.
+        :param _builtins.bool enable_admin_access: (Bool) Whether to Use Cloud Desktop User Empowerment of Local Administrator Permissions.
+        :param _builtins.bool enable_cross_desktop_access: (Bool) Enable Cross-Desktop Access.
+        :param _builtins.bool enable_internet_access: (Deprecated from 1.142.0, Bool) Whether the Open Internet Access Function.
+        :param Sequence[_builtins.str] file_system_ids: (List) NAS File System ID.
+        :param _builtins.str id: (String) The ID of the Simple Office Site.
+        :param _builtins.bool mfa_enabled: (Bool) Whether to Enable Multi-Factor Authentication MFA.
+        :param _builtins.str network_package_id: (String) Internet Access ID.
+        :param _builtins.str office_site_id: (String) The Workspace ID.
+        :param _builtins.str office_site_type: (String) Workspace Account System Type. Possible Values: Simple: Convenient Account. AD_CONNECTOR: Enterprise Ad Account.
+        :param _builtins.str simple_office_site_name: (String) The simple office site name.
+        :param _builtins.bool sso_enabled: (Bool) Whether to Enable Single Sign-on (SSO) for User-Based SSO.
+        :param _builtins.bool sso_status: (Bool) Whether to Enable Single Sign-on (SSO) for User-Based SSO.
+        :param _builtins.str status: Workspace State. Valid values: `REGISTERED`,`REGISTERING`.
+        :param Sequence[_builtins.str] sub_dns_addresses: (List) AD Subdomain of the DNS Address.
+        :param _builtins.str sub_domain_name: (String) AD Domain DNS Name.
+        :param _builtins.str trust_password: (String) AD Trust Password.
+        :param _builtins.str vpc_id: (String) Security Office VPC ID.
+        :param Sequence[_builtins.str] vswitch_ids: (List) The vswitch ids.
         """
         pulumi.set(__self__, "bandwidth", bandwidth)
         pulumi.set(__self__, "cen_id", cen_id)
@@ -3094,7 +3408,7 @@ class GetSimpleOfficeSitesSiteResult(dict):
     @_utilities.deprecated("""Field 'bandwidth' has been deprecated from provider version 1.142.0.""")
     def bandwidth(self) -> _builtins.int:
         """
-        The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new datasource alicloud_ecd_network_packages.
+        (Deprecated from 1.142.0, Int) The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new datasource `eds_get_network_packages`.
         """
         return pulumi.get(self, "bandwidth")
 
@@ -3102,7 +3416,7 @@ class GetSimpleOfficeSitesSiteResult(dict):
     @pulumi.getter(name="cenId")
     def cen_id(self) -> _builtins.str:
         """
-        Cloud Enterprise Network Instance Id.
+        (String) Cloud Enterprise Network Instance Id.
         """
         return pulumi.get(self, "cen_id")
 
@@ -3110,7 +3424,7 @@ class GetSimpleOfficeSitesSiteResult(dict):
     @pulumi.getter(name="cidrBlock")
     def cidr_block(self) -> _builtins.str:
         """
-        Workspace Corresponds to the Security Office Network of IPv4 Segment.
+        (String) Workspace Corresponds to the Security Office Network of IPv4 Segment.
         """
         return pulumi.get(self, "cidr_block")
 
@@ -3118,7 +3432,7 @@ class GetSimpleOfficeSitesSiteResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        Workspace Creation Time.
+        (String) Workspace Creation Time.
         """
         return pulumi.get(self, "create_time")
 
@@ -3126,7 +3440,7 @@ class GetSimpleOfficeSitesSiteResult(dict):
     @pulumi.getter(name="customSecurityGroupId")
     def custom_security_group_id(self) -> _builtins.str:
         """
-        Security Group ID.
+        (String) Security Group ID.
         """
         return pulumi.get(self, "custom_security_group_id")
 
@@ -3134,7 +3448,7 @@ class GetSimpleOfficeSitesSiteResult(dict):
     @pulumi.getter(name="desktopAccessType")
     def desktop_access_type(self) -> _builtins.str:
         """
-        Connect to the Cloud Desktop Allows the Use of the Access Mode of. Possible Values: the Internet: Only Allows the Client to Public Cloud Desktop. Virtual Private Cloud (VPC): Only Allows in the Virtual Private Cloud (VPC) in the Client to Connect to the Cloud Desktop. Any: Not by Way of Limitation. Use Client to Connect to the Cloud Desktop When It Is Possible to Choose the Connection.
+        (String) Connect to the Cloud Desktop Allows the Use of the Access Mode of. Possible Values: the Internet: Only Allows the Client to Public Cloud Desktop. Virtual Private Cloud (VPC): Only Allows in the Virtual Private Cloud (VPC) in the Client to Connect to the Cloud Desktop. Any: Not by Way of Limitation. Use Client to Connect to the Cloud Desktop When It Is Possible to Choose the Connection.
         """
         return pulumi.get(self, "desktop_access_type")
 
@@ -3142,7 +3456,7 @@ class GetSimpleOfficeSitesSiteResult(dict):
     @pulumi.getter(name="desktopVpcEndpoint")
     def desktop_vpc_endpoint(self) -> _builtins.str:
         """
-        The Desktop Vpc Endpoint.
+        (String) The Desktop Vpc Endpoint.
         """
         return pulumi.get(self, "desktop_vpc_endpoint")
 
@@ -3150,7 +3464,7 @@ class GetSimpleOfficeSitesSiteResult(dict):
     @pulumi.getter(name="dnsAddresses")
     def dns_addresses(self) -> Sequence[_builtins.str]:
         """
-        Enterprise Ad Corresponding DNS Address.
+        (List) Enterprise Ad Corresponding DNS Address.
         """
         return pulumi.get(self, "dns_addresses")
 
@@ -3158,7 +3472,7 @@ class GetSimpleOfficeSitesSiteResult(dict):
     @pulumi.getter(name="dnsUserName")
     def dns_user_name(self) -> _builtins.str:
         """
-        Easy-to-Use DNS Name.
+        (String) Easy-to-Use DNS Name.
         """
         return pulumi.get(self, "dns_user_name")
 
@@ -3166,7 +3480,7 @@ class GetSimpleOfficeSitesSiteResult(dict):
     @pulumi.getter(name="domainName")
     def domain_name(self) -> _builtins.str:
         """
-        Enterprise of Ad Domain Name.
+        (String) Enterprise of Ad Domain Name.
         """
         return pulumi.get(self, "domain_name")
 
@@ -3174,7 +3488,7 @@ class GetSimpleOfficeSitesSiteResult(dict):
     @pulumi.getter(name="domainPassword")
     def domain_password(self) -> _builtins.str:
         """
-        Domain of the User Who Will Administer This Target Application Password.
+        (String) Domain of the User Who Will Administer This Target Application Password.
         """
         return pulumi.get(self, "domain_password")
 
@@ -3182,7 +3496,7 @@ class GetSimpleOfficeSitesSiteResult(dict):
     @pulumi.getter(name="domainUserName")
     def domain_user_name(self) -> _builtins.str:
         """
-        The Domain Administrator's Username.
+        (String) The Domain Administrator's Username.
         """
         return pulumi.get(self, "domain_user_name")
 
@@ -3190,7 +3504,7 @@ class GetSimpleOfficeSitesSiteResult(dict):
     @pulumi.getter(name="enableAdminAccess")
     def enable_admin_access(self) -> _builtins.bool:
         """
-        Whether to Use Cloud Desktop User Empowerment of Local Administrator Permissions.
+        (Bool) Whether to Use Cloud Desktop User Empowerment of Local Administrator Permissions.
         """
         return pulumi.get(self, "enable_admin_access")
 
@@ -3198,7 +3512,7 @@ class GetSimpleOfficeSitesSiteResult(dict):
     @pulumi.getter(name="enableCrossDesktopAccess")
     def enable_cross_desktop_access(self) -> _builtins.bool:
         """
-        Enable Cross-Desktop Access.
+        (Bool) Enable Cross-Desktop Access.
         """
         return pulumi.get(self, "enable_cross_desktop_access")
 
@@ -3207,7 +3521,7 @@ class GetSimpleOfficeSitesSiteResult(dict):
     @_utilities.deprecated("""Field 'enable_internet_access' has been deprecated from provider version 1.142.0.""")
     def enable_internet_access(self) -> _builtins.bool:
         """
-        Whether the Open Internet Access Function.
+        (Deprecated from 1.142.0, Bool) Whether the Open Internet Access Function.
         """
         return pulumi.get(self, "enable_internet_access")
 
@@ -3215,7 +3529,7 @@ class GetSimpleOfficeSitesSiteResult(dict):
     @pulumi.getter(name="fileSystemIds")
     def file_system_ids(self) -> Sequence[_builtins.str]:
         """
-        NAS File System ID.
+        (List) NAS File System ID.
         """
         return pulumi.get(self, "file_system_ids")
 
@@ -3223,7 +3537,7 @@ class GetSimpleOfficeSitesSiteResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Simple Office Site.
+        (String) The ID of the Simple Office Site.
         """
         return pulumi.get(self, "id")
 
@@ -3231,7 +3545,7 @@ class GetSimpleOfficeSitesSiteResult(dict):
     @pulumi.getter(name="mfaEnabled")
     def mfa_enabled(self) -> _builtins.bool:
         """
-        Whether to Enable Multi-Factor Authentication MFA.
+        (Bool) Whether to Enable Multi-Factor Authentication MFA.
         """
         return pulumi.get(self, "mfa_enabled")
 
@@ -3239,7 +3553,7 @@ class GetSimpleOfficeSitesSiteResult(dict):
     @pulumi.getter(name="networkPackageId")
     def network_package_id(self) -> _builtins.str:
         """
-        Internet Access ID.
+        (String) Internet Access ID.
         """
         return pulumi.get(self, "network_package_id")
 
@@ -3247,7 +3561,7 @@ class GetSimpleOfficeSitesSiteResult(dict):
     @pulumi.getter(name="officeSiteId")
     def office_site_id(self) -> _builtins.str:
         """
-        The Workspace ID.
+        (String) The Workspace ID.
         """
         return pulumi.get(self, "office_site_id")
 
@@ -3255,7 +3569,7 @@ class GetSimpleOfficeSitesSiteResult(dict):
     @pulumi.getter(name="officeSiteType")
     def office_site_type(self) -> _builtins.str:
         """
-        Workspace Account System Type. Possible Values: Simple: Convenient Account. AD_CONNECTOR: Enterprise Ad Account.
+        (String) Workspace Account System Type. Possible Values: Simple: Convenient Account. AD_CONNECTOR: Enterprise Ad Account.
         """
         return pulumi.get(self, "office_site_type")
 
@@ -3263,7 +3577,7 @@ class GetSimpleOfficeSitesSiteResult(dict):
     @pulumi.getter(name="simpleOfficeSiteName")
     def simple_office_site_name(self) -> _builtins.str:
         """
-        The simple office site name.
+        (String) The simple office site name.
         """
         return pulumi.get(self, "simple_office_site_name")
 
@@ -3271,7 +3585,7 @@ class GetSimpleOfficeSitesSiteResult(dict):
     @pulumi.getter(name="ssoEnabled")
     def sso_enabled(self) -> _builtins.bool:
         """
-        Whether to Enable Single Sign-on (SSO) for User-Based SSO.
+        (Bool) Whether to Enable Single Sign-on (SSO) for User-Based SSO.
         """
         return pulumi.get(self, "sso_enabled")
 
@@ -3279,7 +3593,7 @@ class GetSimpleOfficeSitesSiteResult(dict):
     @pulumi.getter(name="ssoStatus")
     def sso_status(self) -> _builtins.bool:
         """
-        Whether to Enable Single Sign-on (SSO) for User-Based SSO.
+        (Bool) Whether to Enable Single Sign-on (SSO) for User-Based SSO.
         """
         return pulumi.get(self, "sso_status")
 
@@ -3287,7 +3601,7 @@ class GetSimpleOfficeSitesSiteResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        Workspace State. Possible Values: Registering: Registered in the Registered: Registered.
+        Workspace State. Valid values: `REGISTERED`,`REGISTERING`.
         """
         return pulumi.get(self, "status")
 
@@ -3295,7 +3609,7 @@ class GetSimpleOfficeSitesSiteResult(dict):
     @pulumi.getter(name="subDnsAddresses")
     def sub_dns_addresses(self) -> Sequence[_builtins.str]:
         """
-        AD Subdomain of the DNS Address.
+        (List) AD Subdomain of the DNS Address.
         """
         return pulumi.get(self, "sub_dns_addresses")
 
@@ -3303,7 +3617,7 @@ class GetSimpleOfficeSitesSiteResult(dict):
     @pulumi.getter(name="subDomainName")
     def sub_domain_name(self) -> _builtins.str:
         """
-        AD Domain DNS Name.
+        (String) AD Domain DNS Name.
         """
         return pulumi.get(self, "sub_domain_name")
 
@@ -3311,7 +3625,7 @@ class GetSimpleOfficeSitesSiteResult(dict):
     @pulumi.getter(name="trustPassword")
     def trust_password(self) -> _builtins.str:
         """
-        AD Trust Password.
+        (String) AD Trust Password.
         """
         return pulumi.get(self, "trust_password")
 
@@ -3319,7 +3633,7 @@ class GetSimpleOfficeSitesSiteResult(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        Security Office VPC ID.
+        (String) Security Office VPC ID.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -3327,7 +3641,7 @@ class GetSimpleOfficeSitesSiteResult(dict):
     @pulumi.getter(name="vswitchIds")
     def vswitch_ids(self) -> Sequence[_builtins.str]:
         """
-        The vswitch ids.
+        (List) The vswitch ids.
         """
         return pulumi.get(self, "vswitch_ids")
 
@@ -3348,18 +3662,18 @@ class GetSnapshotsSnapshotResult(dict):
                  source_disk_type: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str create_time: The time when the snapshot was created.
-        :param _builtins.str description: The description of the snapshot.
-        :param _builtins.str desktop_id: The ID of the cloud desktop to which the snapshot belongs.
-        :param _builtins.str id: The ID of the Snapshot.
-        :param _builtins.str progress: The progress of creating the snapshot.
-        :param _builtins.int remain_time: The remaining time that is required to create the snapshot. Unit: seconds.
-        :param _builtins.str snapshot_id: The ID of the snapshot.
-        :param _builtins.str snapshot_name: The name of the snapshot.
-        :param _builtins.str snapshot_type: The type of the snapshot.
-        :param _builtins.str source_disk_size: The capacity of the source disk. Unit: GiB.
-        :param _builtins.str source_disk_type: The type of the source disk.
-        :param _builtins.str status: The status of the snapshot.
+        :param _builtins.str create_time: (String) The time when the snapshot was created.
+        :param _builtins.str description: (String) The description of the snapshot.
+        :param _builtins.str desktop_id: The ID of the Desktop.
+        :param _builtins.str id: (String) The ID of the Snapshot.
+        :param _builtins.str progress: (String) The progress of creating the snapshot.
+        :param _builtins.int remain_time: (Int) The remaining time that is required to create the snapshot. Unit: seconds.
+        :param _builtins.str snapshot_id: The ID of the Snapshot.
+        :param _builtins.str snapshot_name: (String) The name of the snapshot.
+        :param _builtins.str snapshot_type: (String) The type of the snapshot.
+        :param _builtins.str source_disk_size: (String) The capacity of the source disk. Unit: GiB.
+        :param _builtins.str source_disk_type: (String) The type of the source disk.
+        :param _builtins.str status: (String) The status of the snapshot.
         """
         pulumi.set(__self__, "create_time", create_time)
         pulumi.set(__self__, "description", description)
@@ -3378,7 +3692,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The time when the snapshot was created.
+        (String) The time when the snapshot was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -3386,7 +3700,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the snapshot.
+        (String) The description of the snapshot.
         """
         return pulumi.get(self, "description")
 
@@ -3394,7 +3708,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="desktopId")
     def desktop_id(self) -> _builtins.str:
         """
-        The ID of the cloud desktop to which the snapshot belongs.
+        The ID of the Desktop.
         """
         return pulumi.get(self, "desktop_id")
 
@@ -3402,7 +3716,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Snapshot.
+        (String) The ID of the Snapshot.
         """
         return pulumi.get(self, "id")
 
@@ -3410,7 +3724,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter
     def progress(self) -> _builtins.str:
         """
-        The progress of creating the snapshot.
+        (String) The progress of creating the snapshot.
         """
         return pulumi.get(self, "progress")
 
@@ -3418,7 +3732,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="remainTime")
     def remain_time(self) -> _builtins.int:
         """
-        The remaining time that is required to create the snapshot. Unit: seconds.
+        (Int) The remaining time that is required to create the snapshot. Unit: seconds.
         """
         return pulumi.get(self, "remain_time")
 
@@ -3426,7 +3740,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="snapshotId")
     def snapshot_id(self) -> _builtins.str:
         """
-        The ID of the snapshot.
+        The ID of the Snapshot.
         """
         return pulumi.get(self, "snapshot_id")
 
@@ -3434,7 +3748,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="snapshotName")
     def snapshot_name(self) -> _builtins.str:
         """
-        The name of the snapshot.
+        (String) The name of the snapshot.
         """
         return pulumi.get(self, "snapshot_name")
 
@@ -3442,7 +3756,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="snapshotType")
     def snapshot_type(self) -> _builtins.str:
         """
-        The type of the snapshot.
+        (String) The type of the snapshot.
         """
         return pulumi.get(self, "snapshot_type")
 
@@ -3450,7 +3764,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="sourceDiskSize")
     def source_disk_size(self) -> _builtins.str:
         """
-        The capacity of the source disk. Unit: GiB.
+        (String) The capacity of the source disk. Unit: GiB.
         """
         return pulumi.get(self, "source_disk_size")
 
@@ -3458,7 +3772,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="sourceDiskType")
     def source_disk_type(self) -> _builtins.str:
         """
-        The type of the source disk.
+        (String) The type of the source disk.
         """
         return pulumi.get(self, "source_disk_type")
 
@@ -3466,7 +3780,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the snapshot.
+        (String) The status of the snapshot.
         """
         return pulumi.get(self, "status")
 
@@ -3480,11 +3794,11 @@ class GetUsersUserResult(dict):
                  phone: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str email: The email of the user email.
-        :param _builtins.str end_user_id: The Username. The custom setting is composed of lowercase letters, numbers and underscores, and the length is 3~24 characters.
-        :param _builtins.str id: The ID of the user id.
-        :param _builtins.str phone: The phone of the mobile phone number.
-        :param _builtins.str status: The status of the resource.
+        :param _builtins.str email: (String) The email of the user email.
+        :param _builtins.str end_user_id: (String) The Username. The custom setting is composed of lowercase letters, numbers and underscores, and the length is 3~24 characters.
+        :param _builtins.str id: (String) The ID of the user id.
+        :param _builtins.str phone: (String) The phone of the mobile phone number.
+        :param _builtins.str status: The status of the resource. Valid values: `Unlocked`, `Locked`.
         """
         pulumi.set(__self__, "email", email)
         pulumi.set(__self__, "end_user_id", end_user_id)
@@ -3496,7 +3810,7 @@ class GetUsersUserResult(dict):
     @pulumi.getter
     def email(self) -> _builtins.str:
         """
-        The email of the user email.
+        (String) The email of the user email.
         """
         return pulumi.get(self, "email")
 
@@ -3504,7 +3818,7 @@ class GetUsersUserResult(dict):
     @pulumi.getter(name="endUserId")
     def end_user_id(self) -> _builtins.str:
         """
-        The Username. The custom setting is composed of lowercase letters, numbers and underscores, and the length is 3~24 characters.
+        (String) The Username. The custom setting is composed of lowercase letters, numbers and underscores, and the length is 3~24 characters.
         """
         return pulumi.get(self, "end_user_id")
 
@@ -3512,7 +3826,7 @@ class GetUsersUserResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the user id.
+        (String) The ID of the user id.
         """
         return pulumi.get(self, "id")
 
@@ -3520,7 +3834,7 @@ class GetUsersUserResult(dict):
     @pulumi.getter
     def phone(self) -> _builtins.str:
         """
-        The phone of the mobile phone number.
+        (String) The phone of the mobile phone number.
         """
         return pulumi.get(self, "phone")
 
@@ -3528,7 +3842,7 @@ class GetUsersUserResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the resource.
+        The status of the resource. Valid values: `Unlocked`, `Locked`.
         """
         return pulumi.get(self, "status")
 
@@ -3538,7 +3852,7 @@ class GetZonesZoneResult(dict):
     def __init__(__self__, *,
                  zone_id: _builtins.str):
         """
-        :param _builtins.str zone_id: String to filter results by zone id.
+        :param _builtins.str zone_id: (String) String to filter results by zone id.
         """
         pulumi.set(__self__, "zone_id", zone_id)
 
@@ -3546,7 +3860,7 @@ class GetZonesZoneResult(dict):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> _builtins.str:
         """
-        String to filter results by zone id.
+        (String) String to filter results by zone id.
         """
         return pulumi.get(self, "zone_id")
 

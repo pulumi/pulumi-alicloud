@@ -13,7 +13,7 @@ import java.util.Objects;
 @CustomType
 public final class GetDefenseRulesRuleConfigTimeConfigWeekTimePeriod {
     /**
-     * @return The time period of each day when the rule is effective.
+     * @return (String) The time period of each day when the rule is effective.
      * 
      */
     private String day;
@@ -25,7 +25,7 @@ public final class GetDefenseRulesRuleConfigTimeConfigWeekTimePeriod {
 
     private GetDefenseRulesRuleConfigTimeConfigWeekTimePeriod() {}
     /**
-     * @return The time period of each day when the rule is effective.
+     * @return (String) The time period of each day when the rule is effective.
      * 
      */
     public String day() {

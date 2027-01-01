@@ -278,11 +278,11 @@ func (o DomainTlsCipherSuitesConfigTlsCipherSuiteArrayOutput) Index(i pulumi.Int
 }
 
 type GatewayEnvironment struct {
-	// The alias of the environment.
+	// (String) The alias of the environment.
 	Alias *string `pulumi:"alias"`
-	// The ID of the environment.
+	// (String) The ID of the environment.
 	EnvironmentId *string `pulumi:"environmentId"`
-	// The name of the availability zone for the gateway.
+	// (String) The name of the availability zone for the gateway.
 	Name *string `pulumi:"name"`
 }
 
@@ -298,11 +298,11 @@ type GatewayEnvironmentInput interface {
 }
 
 type GatewayEnvironmentArgs struct {
-	// The alias of the environment.
+	// (String) The alias of the environment.
 	Alias pulumi.StringPtrInput `pulumi:"alias"`
-	// The ID of the environment.
+	// (String) The ID of the environment.
 	EnvironmentId pulumi.StringPtrInput `pulumi:"environmentId"`
-	// The name of the availability zone for the gateway.
+	// (String) The name of the availability zone for the gateway.
 	Name pulumi.StringPtrInput `pulumi:"name"`
 }
 
@@ -357,17 +357,17 @@ func (o GatewayEnvironmentOutput) ToGatewayEnvironmentOutputWithContext(ctx cont
 	return o
 }
 
-// The alias of the environment.
+// (String) The alias of the environment.
 func (o GatewayEnvironmentOutput) Alias() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GatewayEnvironment) *string { return v.Alias }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the environment.
+// (String) The ID of the environment.
 func (o GatewayEnvironmentOutput) EnvironmentId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GatewayEnvironment) *string { return v.EnvironmentId }).(pulumi.StringPtrOutput)
 }
 
-// The name of the availability zone for the gateway.
+// (String) The name of the availability zone for the gateway.
 func (o GatewayEnvironmentOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GatewayEnvironment) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
@@ -393,27 +393,27 @@ func (o GatewayEnvironmentArrayOutput) Index(i pulumi.IntInput) GatewayEnvironme
 }
 
 type GatewayLoadBalancer struct {
-	// The address of the load balancer for the gateway.
+	// (String) The address of the load balancer for the gateway.
 	Address *string `pulumi:"address"`
-	// The IP version of the load balancer.
+	// (String) The IP version of the load balancer.
 	AddressIpVersion *string `pulumi:"addressIpVersion"`
-	// The load balancer address type.
+	// (String) The load balancer address type.
 	AddressType *string `pulumi:"addressType"`
-	// Indicates whether this is the default ingress address of the gateway.
+	// (Bool) Indicates whether this is the default ingress address of the gateway.
 	GatewayDefault *bool `pulumi:"gatewayDefault"`
-	// The list of IPv4 addresses.
+	// (List) The list of IPv4 addresses.
 	Ipv4Addresses []string `pulumi:"ipv4Addresses"`
-	// The list of IPv6 addresses.
+	// (List) The list of IPv6 addresses.
 	Ipv6Addresses []string `pulumi:"ipv6Addresses"`
-	// The ID of the load balancer associated with the gateway.
+	// (String) The ID of the load balancer associated with the gateway.
 	LoadBalancerId *string `pulumi:"loadBalancerId"`
-	// The load balancing provisioning mode for the gateway.
+	// (String) The load balancing provisioning mode for the gateway.
 	Mode *string `pulumi:"mode"`
 	// The list of listening ports.
 	Ports []GatewayLoadBalancerPort `pulumi:"ports"`
-	// The status of the gateway.
+	// (String) The status of the load balancer.
 	Status *string `pulumi:"status"`
-	// The type of the load balancer.
+	// (String) The type of the load balancer.
 	Type *string `pulumi:"type"`
 }
 
@@ -429,27 +429,27 @@ type GatewayLoadBalancerInput interface {
 }
 
 type GatewayLoadBalancerArgs struct {
-	// The address of the load balancer for the gateway.
+	// (String) The address of the load balancer for the gateway.
 	Address pulumi.StringPtrInput `pulumi:"address"`
-	// The IP version of the load balancer.
+	// (String) The IP version of the load balancer.
 	AddressIpVersion pulumi.StringPtrInput `pulumi:"addressIpVersion"`
-	// The load balancer address type.
+	// (String) The load balancer address type.
 	AddressType pulumi.StringPtrInput `pulumi:"addressType"`
-	// Indicates whether this is the default ingress address of the gateway.
+	// (Bool) Indicates whether this is the default ingress address of the gateway.
 	GatewayDefault pulumi.BoolPtrInput `pulumi:"gatewayDefault"`
-	// The list of IPv4 addresses.
+	// (List) The list of IPv4 addresses.
 	Ipv4Addresses pulumi.StringArrayInput `pulumi:"ipv4Addresses"`
-	// The list of IPv6 addresses.
+	// (List) The list of IPv6 addresses.
 	Ipv6Addresses pulumi.StringArrayInput `pulumi:"ipv6Addresses"`
-	// The ID of the load balancer associated with the gateway.
+	// (String) The ID of the load balancer associated with the gateway.
 	LoadBalancerId pulumi.StringPtrInput `pulumi:"loadBalancerId"`
-	// The load balancing provisioning mode for the gateway.
+	// (String) The load balancing provisioning mode for the gateway.
 	Mode pulumi.StringPtrInput `pulumi:"mode"`
 	// The list of listening ports.
 	Ports GatewayLoadBalancerPortArrayInput `pulumi:"ports"`
-	// The status of the gateway.
+	// (String) The status of the load balancer.
 	Status pulumi.StringPtrInput `pulumi:"status"`
-	// The type of the load balancer.
+	// (String) The type of the load balancer.
 	Type pulumi.StringPtrInput `pulumi:"type"`
 }
 
@@ -504,42 +504,42 @@ func (o GatewayLoadBalancerOutput) ToGatewayLoadBalancerOutputWithContext(ctx co
 	return o
 }
 
-// The address of the load balancer for the gateway.
+// (String) The address of the load balancer for the gateway.
 func (o GatewayLoadBalancerOutput) Address() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GatewayLoadBalancer) *string { return v.Address }).(pulumi.StringPtrOutput)
 }
 
-// The IP version of the load balancer.
+// (String) The IP version of the load balancer.
 func (o GatewayLoadBalancerOutput) AddressIpVersion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GatewayLoadBalancer) *string { return v.AddressIpVersion }).(pulumi.StringPtrOutput)
 }
 
-// The load balancer address type.
+// (String) The load balancer address type.
 func (o GatewayLoadBalancerOutput) AddressType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GatewayLoadBalancer) *string { return v.AddressType }).(pulumi.StringPtrOutput)
 }
 
-// Indicates whether this is the default ingress address of the gateway.
+// (Bool) Indicates whether this is the default ingress address of the gateway.
 func (o GatewayLoadBalancerOutput) GatewayDefault() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GatewayLoadBalancer) *bool { return v.GatewayDefault }).(pulumi.BoolPtrOutput)
 }
 
-// The list of IPv4 addresses.
+// (List) The list of IPv4 addresses.
 func (o GatewayLoadBalancerOutput) Ipv4Addresses() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GatewayLoadBalancer) []string { return v.Ipv4Addresses }).(pulumi.StringArrayOutput)
 }
 
-// The list of IPv6 addresses.
+// (List) The list of IPv6 addresses.
 func (o GatewayLoadBalancerOutput) Ipv6Addresses() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GatewayLoadBalancer) []string { return v.Ipv6Addresses }).(pulumi.StringArrayOutput)
 }
 
-// The ID of the load balancer associated with the gateway.
+// (String) The ID of the load balancer associated with the gateway.
 func (o GatewayLoadBalancerOutput) LoadBalancerId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GatewayLoadBalancer) *string { return v.LoadBalancerId }).(pulumi.StringPtrOutput)
 }
 
-// The load balancing provisioning mode for the gateway.
+// (String) The load balancing provisioning mode for the gateway.
 func (o GatewayLoadBalancerOutput) Mode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GatewayLoadBalancer) *string { return v.Mode }).(pulumi.StringPtrOutput)
 }
@@ -549,12 +549,12 @@ func (o GatewayLoadBalancerOutput) Ports() GatewayLoadBalancerPortArrayOutput {
 	return o.ApplyT(func(v GatewayLoadBalancer) []GatewayLoadBalancerPort { return v.Ports }).(GatewayLoadBalancerPortArrayOutput)
 }
 
-// The status of the gateway.
+// (String) The status of the load balancer.
 func (o GatewayLoadBalancerOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GatewayLoadBalancer) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// The type of the load balancer.
+// (String) The type of the load balancer.
 func (o GatewayLoadBalancerOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GatewayLoadBalancer) *string { return v.Type }).(pulumi.StringPtrOutput)
 }
@@ -580,9 +580,9 @@ func (o GatewayLoadBalancerArrayOutput) Index(i pulumi.IntInput) GatewayLoadBala
 }
 
 type GatewayLoadBalancerPort struct {
-	// The port number of the load balancer listener.
+	// (Int) The port number of the load balancer listener.
 	Port *int `pulumi:"port"`
-	// The protocol of the load balancer listener.
+	// (String) The protocol of the load balancer listener.
 	Protocol *string `pulumi:"protocol"`
 }
 
@@ -598,9 +598,9 @@ type GatewayLoadBalancerPortInput interface {
 }
 
 type GatewayLoadBalancerPortArgs struct {
-	// The port number of the load balancer listener.
+	// (Int) The port number of the load balancer listener.
 	Port pulumi.IntPtrInput `pulumi:"port"`
-	// The protocol of the load balancer listener.
+	// (String) The protocol of the load balancer listener.
 	Protocol pulumi.StringPtrInput `pulumi:"protocol"`
 }
 
@@ -655,12 +655,12 @@ func (o GatewayLoadBalancerPortOutput) ToGatewayLoadBalancerPortOutputWithContex
 	return o
 }
 
-// The port number of the load balancer listener.
+// (Int) The port number of the load balancer listener.
 func (o GatewayLoadBalancerPortOutput) Port() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GatewayLoadBalancerPort) *int { return v.Port }).(pulumi.IntPtrOutput)
 }
 
-// The protocol of the load balancer listener.
+// (String) The protocol of the load balancer listener.
 func (o GatewayLoadBalancerPortOutput) Protocol() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GatewayLoadBalancerPort) *string { return v.Protocol }).(pulumi.StringPtrOutput)
 }
@@ -823,8 +823,10 @@ func (o GatewayLogConfigPtrOutput) Sls() GatewayLogConfigSlsPtrOutput {
 }
 
 type GatewayLogConfigSls struct {
-	// The Simple Log Service configuration for the gateway.
+	// Whether to enable Simple Log Service for the gateway. If omitted, the current setting on the gateway is preserved instead of being planned back to `false`.
 	Enable *bool `pulumi:"enable"`
+	// The name of an existing SLS project. It takes effect together with `enable`: when `enable` is `true`, the gateway writes its logs to this project. When `enable` is `false`, the project name is kept in the gateway configuration but logging stays disabled. If omitted, the SLS project currently configured on the gateway is preserved instead of being planned back to empty. Changing or explicitly removing this value updates the log configuration of the gateway in place.
+	ProjectName *string `pulumi:"projectName"`
 }
 
 // GatewayLogConfigSlsInput is an input type that accepts GatewayLogConfigSlsArgs and GatewayLogConfigSlsOutput values.
@@ -839,8 +841,10 @@ type GatewayLogConfigSlsInput interface {
 }
 
 type GatewayLogConfigSlsArgs struct {
-	// The Simple Log Service configuration for the gateway.
+	// Whether to enable Simple Log Service for the gateway. If omitted, the current setting on the gateway is preserved instead of being planned back to `false`.
 	Enable pulumi.BoolPtrInput `pulumi:"enable"`
+	// The name of an existing SLS project. It takes effect together with `enable`: when `enable` is `true`, the gateway writes its logs to this project. When `enable` is `false`, the project name is kept in the gateway configuration but logging stays disabled. If omitted, the SLS project currently configured on the gateway is preserved instead of being planned back to empty. Changing or explicitly removing this value updates the log configuration of the gateway in place.
+	ProjectName pulumi.StringPtrInput `pulumi:"projectName"`
 }
 
 func (GatewayLogConfigSlsArgs) ElementType() reflect.Type {
@@ -920,9 +924,14 @@ func (o GatewayLogConfigSlsOutput) ToGatewayLogConfigSlsPtrOutputWithContext(ctx
 	}).(GatewayLogConfigSlsPtrOutput)
 }
 
-// The Simple Log Service configuration for the gateway.
+// Whether to enable Simple Log Service for the gateway. If omitted, the current setting on the gateway is preserved instead of being planned back to `false`.
 func (o GatewayLogConfigSlsOutput) Enable() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GatewayLogConfigSls) *bool { return v.Enable }).(pulumi.BoolPtrOutput)
+}
+
+// The name of an existing SLS project. It takes effect together with `enable`: when `enable` is `true`, the gateway writes its logs to this project. When `enable` is `false`, the project name is kept in the gateway configuration but logging stays disabled. If omitted, the SLS project currently configured on the gateway is preserved instead of being planned back to empty. Changing or explicitly removing this value updates the log configuration of the gateway in place.
+func (o GatewayLogConfigSlsOutput) ProjectName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GatewayLogConfigSls) *string { return v.ProjectName }).(pulumi.StringPtrOutput)
 }
 
 type GatewayLogConfigSlsPtrOutput struct{ *pulumi.OutputState }
@@ -949,7 +958,7 @@ func (o GatewayLogConfigSlsPtrOutput) Elem() GatewayLogConfigSlsOutput {
 	}).(GatewayLogConfigSlsOutput)
 }
 
-// The Simple Log Service configuration for the gateway.
+// Whether to enable Simple Log Service for the gateway. If omitted, the current setting on the gateway is preserved instead of being planned back to `false`.
 func (o GatewayLogConfigSlsPtrOutput) Enable() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *GatewayLogConfigSls) *bool {
 		if v == nil {
@@ -957,6 +966,16 @@ func (o GatewayLogConfigSlsPtrOutput) Enable() pulumi.BoolPtrOutput {
 		}
 		return v.Enable
 	}).(pulumi.BoolPtrOutput)
+}
+
+// The name of an existing SLS project. It takes effect together with `enable`: when `enable` is `true`, the gateway writes its logs to this project. When `enable` is `false`, the project name is kept in the gateway configuration but logging stays disabled. If omitted, the SLS project currently configured on the gateway is preserved instead of being planned back to empty. Changing or explicitly removing this value updates the log configuration of the gateway in place.
+func (o GatewayLogConfigSlsPtrOutput) ProjectName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GatewayLogConfigSls) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ProjectName
+	}).(pulumi.StringPtrOutput)
 }
 
 type GatewayNetworkAccessConfig struct {
@@ -1097,9 +1116,9 @@ func (o GatewayNetworkAccessConfigPtrOutput) Type() pulumi.StringPtrOutput {
 }
 
 type GatewaySecurityGroup struct {
-	// The name of the availability zone for the gateway.
+	// (String) The name of the availability zone for the gateway.
 	Name *string `pulumi:"name"`
-	// The ID of the security group.
+	// (String) The ID of the security group.
 	SecurityGroupId *string `pulumi:"securityGroupId"`
 }
 
@@ -1115,9 +1134,9 @@ type GatewaySecurityGroupInput interface {
 }
 
 type GatewaySecurityGroupArgs struct {
-	// The name of the availability zone for the gateway.
+	// (String) The name of the availability zone for the gateway.
 	Name pulumi.StringPtrInput `pulumi:"name"`
-	// The ID of the security group.
+	// (String) The ID of the security group.
 	SecurityGroupId pulumi.StringPtrInput `pulumi:"securityGroupId"`
 }
 
@@ -1172,12 +1191,12 @@ func (o GatewaySecurityGroupOutput) ToGatewaySecurityGroupOutputWithContext(ctx 
 	return o
 }
 
-// The name of the availability zone for the gateway.
+// (String) The name of the availability zone for the gateway.
 func (o GatewaySecurityGroupOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GatewaySecurityGroup) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the security group.
+// (String) The ID of the security group.
 func (o GatewaySecurityGroupOutput) SecurityGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GatewaySecurityGroup) *string { return v.SecurityGroupId }).(pulumi.StringPtrOutput)
 }
@@ -1203,7 +1222,7 @@ func (o GatewaySecurityGroupArrayOutput) Index(i pulumi.IntInput) GatewaySecurit
 }
 
 type GatewayVpc struct {
-	// The name of the availability zone for the gateway.
+	// (String) The name of the availability zone for the gateway.
 	Name *string `pulumi:"name"`
 	// The ID of the VPC network associated with the gateway.
 	VpcId string `pulumi:"vpcId"`
@@ -1221,7 +1240,7 @@ type GatewayVpcInput interface {
 }
 
 type GatewayVpcArgs struct {
-	// The name of the availability zone for the gateway.
+	// (String) The name of the availability zone for the gateway.
 	Name pulumi.StringPtrInput `pulumi:"name"`
 	// The ID of the VPC network associated with the gateway.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
@@ -1304,7 +1323,7 @@ func (o GatewayVpcOutput) ToGatewayVpcPtrOutputWithContext(ctx context.Context) 
 	}).(GatewayVpcPtrOutput)
 }
 
-// The name of the availability zone for the gateway.
+// (String) The name of the availability zone for the gateway.
 func (o GatewayVpcOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GatewayVpc) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
@@ -1338,7 +1357,7 @@ func (o GatewayVpcPtrOutput) Elem() GatewayVpcOutput {
 	}).(GatewayVpcOutput)
 }
 
-// The name of the availability zone for the gateway.
+// (String) The name of the availability zone for the gateway.
 func (o GatewayVpcPtrOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *GatewayVpc) *string {
 		if v == nil {
@@ -1359,7 +1378,7 @@ func (o GatewayVpcPtrOutput) VpcId() pulumi.StringPtrOutput {
 }
 
 type GatewayVswitch struct {
-	// The name of the availability zone for the gateway.
+	// (String) The name of the availability zone for the gateway.
 	Name *string `pulumi:"name"`
 	// The ID of the virtual switch.
 	VswitchId *string `pulumi:"vswitchId"`
@@ -1377,7 +1396,7 @@ type GatewayVswitchInput interface {
 }
 
 type GatewayVswitchArgs struct {
-	// The name of the availability zone for the gateway.
+	// (String) The name of the availability zone for the gateway.
 	Name pulumi.StringPtrInput `pulumi:"name"`
 	// The ID of the virtual switch.
 	VswitchId pulumi.StringPtrInput `pulumi:"vswitchId"`
@@ -1460,7 +1479,7 @@ func (o GatewayVswitchOutput) ToGatewayVswitchPtrOutputWithContext(ctx context.C
 	}).(GatewayVswitchPtrOutput)
 }
 
-// The name of the availability zone for the gateway.
+// (String) The name of the availability zone for the gateway.
 func (o GatewayVswitchOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GatewayVswitch) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
@@ -1494,7 +1513,7 @@ func (o GatewayVswitchPtrOutput) Elem() GatewayVswitchOutput {
 	}).(GatewayVswitchOutput)
 }
 
-// The name of the availability zone for the gateway.
+// (String) The name of the availability zone for the gateway.
 func (o GatewayVswitchPtrOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *GatewayVswitch) *string {
 		if v == nil {
@@ -1515,7 +1534,7 @@ func (o GatewayVswitchPtrOutput) VswitchId() pulumi.StringPtrOutput {
 }
 
 type GatewayZone struct {
-	// The name of the availability zone for the gateway.
+	// (String) The name of the availability zone for the gateway.
 	Name *string `pulumi:"name"`
 	// The ID of the virtual switch in the availability zone.
 	VswitchId *string `pulumi:"vswitchId"`
@@ -1535,7 +1554,7 @@ type GatewayZoneInput interface {
 }
 
 type GatewayZoneArgs struct {
-	// The name of the availability zone for the gateway.
+	// (String) The name of the availability zone for the gateway.
 	Name pulumi.StringPtrInput `pulumi:"name"`
 	// The ID of the virtual switch in the availability zone.
 	VswitchId pulumi.StringPtrInput `pulumi:"vswitchId"`
@@ -1594,7 +1613,7 @@ func (o GatewayZoneOutput) ToGatewayZoneOutputWithContext(ctx context.Context) G
 	return o
 }
 
-// The name of the availability zone for the gateway.
+// (String) The name of the availability zone for the gateway.
 func (o GatewayZoneOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GatewayZone) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
@@ -1630,7 +1649,7 @@ func (o GatewayZoneArrayOutput) Index(i pulumi.IntInput) GatewayZoneOutput {
 }
 
 type GatewayZoneConfig struct {
-	// Zone selection option.
+	// Zone selection option. Valid values: `Auto`, `Manual`.
 	SelectOption string `pulumi:"selectOption"`
 }
 
@@ -1646,7 +1665,7 @@ type GatewayZoneConfigInput interface {
 }
 
 type GatewayZoneConfigArgs struct {
-	// Zone selection option.
+	// Zone selection option. Valid values: `Auto`, `Manual`.
 	SelectOption pulumi.StringInput `pulumi:"selectOption"`
 }
 
@@ -1727,7 +1746,7 @@ func (o GatewayZoneConfigOutput) ToGatewayZoneConfigPtrOutputWithContext(ctx con
 	}).(GatewayZoneConfigPtrOutput)
 }
 
-// Zone selection option.
+// Zone selection option. Valid values: `Auto`, `Manual`.
 func (o GatewayZoneConfigOutput) SelectOption() pulumi.StringOutput {
 	return o.ApplyT(func(v GatewayZoneConfig) string { return v.SelectOption }).(pulumi.StringOutput)
 }
@@ -1756,13 +1775,796 @@ func (o GatewayZoneConfigPtrOutput) Elem() GatewayZoneConfigOutput {
 	}).(GatewayZoneConfigOutput)
 }
 
-// Zone selection option.
+// Zone selection option. Valid values: `Auto`, `Manual`.
 func (o GatewayZoneConfigPtrOutput) SelectOption() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *GatewayZoneConfig) *string {
 		if v == nil {
 			return nil
 		}
 		return &v.SelectOption
+	}).(pulumi.StringPtrOutput)
+}
+
+type OperationMock struct {
+	// Whether to enable mock.
+	Enable bool `pulumi:"enable"`
+	// The mock response status code.
+	ResponseCode int `pulumi:"responseCode"`
+	// The mock response content.
+	ResponseContent string `pulumi:"responseContent"`
+}
+
+// OperationMockInput is an input type that accepts OperationMockArgs and OperationMockOutput values.
+// You can construct a concrete instance of `OperationMockInput` via:
+//
+//	OperationMockArgs{...}
+type OperationMockInput interface {
+	pulumi.Input
+
+	ToOperationMockOutput() OperationMockOutput
+	ToOperationMockOutputWithContext(context.Context) OperationMockOutput
+}
+
+type OperationMockArgs struct {
+	// Whether to enable mock.
+	Enable pulumi.BoolInput `pulumi:"enable"`
+	// The mock response status code.
+	ResponseCode pulumi.IntInput `pulumi:"responseCode"`
+	// The mock response content.
+	ResponseContent pulumi.StringInput `pulumi:"responseContent"`
+}
+
+func (OperationMockArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OperationMock)(nil)).Elem()
+}
+
+func (i OperationMockArgs) ToOperationMockOutput() OperationMockOutput {
+	return i.ToOperationMockOutputWithContext(context.Background())
+}
+
+func (i OperationMockArgs) ToOperationMockOutputWithContext(ctx context.Context) OperationMockOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OperationMockOutput)
+}
+
+// OperationMockArrayInput is an input type that accepts OperationMockArray and OperationMockArrayOutput values.
+// You can construct a concrete instance of `OperationMockArrayInput` via:
+//
+//	OperationMockArray{ OperationMockArgs{...} }
+type OperationMockArrayInput interface {
+	pulumi.Input
+
+	ToOperationMockArrayOutput() OperationMockArrayOutput
+	ToOperationMockArrayOutputWithContext(context.Context) OperationMockArrayOutput
+}
+
+type OperationMockArray []OperationMockInput
+
+func (OperationMockArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OperationMock)(nil)).Elem()
+}
+
+func (i OperationMockArray) ToOperationMockArrayOutput() OperationMockArrayOutput {
+	return i.ToOperationMockArrayOutputWithContext(context.Background())
+}
+
+func (i OperationMockArray) ToOperationMockArrayOutputWithContext(ctx context.Context) OperationMockArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OperationMockArrayOutput)
+}
+
+type OperationMockOutput struct{ *pulumi.OutputState }
+
+func (OperationMockOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OperationMock)(nil)).Elem()
+}
+
+func (o OperationMockOutput) ToOperationMockOutput() OperationMockOutput {
+	return o
+}
+
+func (o OperationMockOutput) ToOperationMockOutputWithContext(ctx context.Context) OperationMockOutput {
+	return o
+}
+
+// Whether to enable mock.
+func (o OperationMockOutput) Enable() pulumi.BoolOutput {
+	return o.ApplyT(func(v OperationMock) bool { return v.Enable }).(pulumi.BoolOutput)
+}
+
+// The mock response status code.
+func (o OperationMockOutput) ResponseCode() pulumi.IntOutput {
+	return o.ApplyT(func(v OperationMock) int { return v.ResponseCode }).(pulumi.IntOutput)
+}
+
+// The mock response content.
+func (o OperationMockOutput) ResponseContent() pulumi.StringOutput {
+	return o.ApplyT(func(v OperationMock) string { return v.ResponseContent }).(pulumi.StringOutput)
+}
+
+type OperationMockArrayOutput struct{ *pulumi.OutputState }
+
+func (OperationMockArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OperationMock)(nil)).Elem()
+}
+
+func (o OperationMockArrayOutput) ToOperationMockArrayOutput() OperationMockArrayOutput {
+	return o
+}
+
+func (o OperationMockArrayOutput) ToOperationMockArrayOutputWithContext(ctx context.Context) OperationMockArrayOutput {
+	return o
+}
+
+func (o OperationMockArrayOutput) Index(i pulumi.IntInput) OperationMockOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) OperationMock {
+		return vs[0].([]OperationMock)[vs[1].(int)]
+	}).(OperationMockOutput)
+}
+
+type OperationTimeouts struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create *string `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete *string `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+	Read *string `pulumi:"read"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update *string `pulumi:"update"`
+}
+
+// OperationTimeoutsInput is an input type that accepts OperationTimeoutsArgs and OperationTimeoutsOutput values.
+// You can construct a concrete instance of `OperationTimeoutsInput` via:
+//
+//	OperationTimeoutsArgs{...}
+type OperationTimeoutsInput interface {
+	pulumi.Input
+
+	ToOperationTimeoutsOutput() OperationTimeoutsOutput
+	ToOperationTimeoutsOutputWithContext(context.Context) OperationTimeoutsOutput
+}
+
+type OperationTimeoutsArgs struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete pulumi.StringPtrInput `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+	Read pulumi.StringPtrInput `pulumi:"read"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update pulumi.StringPtrInput `pulumi:"update"`
+}
+
+func (OperationTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OperationTimeouts)(nil)).Elem()
+}
+
+func (i OperationTimeoutsArgs) ToOperationTimeoutsOutput() OperationTimeoutsOutput {
+	return i.ToOperationTimeoutsOutputWithContext(context.Background())
+}
+
+func (i OperationTimeoutsArgs) ToOperationTimeoutsOutputWithContext(ctx context.Context) OperationTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OperationTimeoutsOutput)
+}
+
+func (i OperationTimeoutsArgs) ToOperationTimeoutsPtrOutput() OperationTimeoutsPtrOutput {
+	return i.ToOperationTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i OperationTimeoutsArgs) ToOperationTimeoutsPtrOutputWithContext(ctx context.Context) OperationTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OperationTimeoutsOutput).ToOperationTimeoutsPtrOutputWithContext(ctx)
+}
+
+// OperationTimeoutsPtrInput is an input type that accepts OperationTimeoutsArgs, OperationTimeoutsPtr and OperationTimeoutsPtrOutput values.
+// You can construct a concrete instance of `OperationTimeoutsPtrInput` via:
+//
+//	        OperationTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type OperationTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToOperationTimeoutsPtrOutput() OperationTimeoutsPtrOutput
+	ToOperationTimeoutsPtrOutputWithContext(context.Context) OperationTimeoutsPtrOutput
+}
+
+type operationTimeoutsPtrType OperationTimeoutsArgs
+
+func OperationTimeoutsPtr(v *OperationTimeoutsArgs) OperationTimeoutsPtrInput {
+	return (*operationTimeoutsPtrType)(v)
+}
+
+func (*operationTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**OperationTimeouts)(nil)).Elem()
+}
+
+func (i *operationTimeoutsPtrType) ToOperationTimeoutsPtrOutput() OperationTimeoutsPtrOutput {
+	return i.ToOperationTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *operationTimeoutsPtrType) ToOperationTimeoutsPtrOutputWithContext(ctx context.Context) OperationTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OperationTimeoutsPtrOutput)
+}
+
+type OperationTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (OperationTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OperationTimeouts)(nil)).Elem()
+}
+
+func (o OperationTimeoutsOutput) ToOperationTimeoutsOutput() OperationTimeoutsOutput {
+	return o
+}
+
+func (o OperationTimeoutsOutput) ToOperationTimeoutsOutputWithContext(ctx context.Context) OperationTimeoutsOutput {
+	return o
+}
+
+func (o OperationTimeoutsOutput) ToOperationTimeoutsPtrOutput() OperationTimeoutsPtrOutput {
+	return o.ToOperationTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o OperationTimeoutsOutput) ToOperationTimeoutsPtrOutputWithContext(ctx context.Context) OperationTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v OperationTimeouts) *OperationTimeouts {
+		return &v
+	}).(OperationTimeoutsPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o OperationTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OperationTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o OperationTimeoutsOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OperationTimeouts) *string { return v.Delete }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+func (o OperationTimeoutsOutput) Read() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OperationTimeouts) *string { return v.Read }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o OperationTimeoutsOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OperationTimeouts) *string { return v.Update }).(pulumi.StringPtrOutput)
+}
+
+type OperationTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (OperationTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**OperationTimeouts)(nil)).Elem()
+}
+
+func (o OperationTimeoutsPtrOutput) ToOperationTimeoutsPtrOutput() OperationTimeoutsPtrOutput {
+	return o
+}
+
+func (o OperationTimeoutsPtrOutput) ToOperationTimeoutsPtrOutputWithContext(ctx context.Context) OperationTimeoutsPtrOutput {
+	return o
+}
+
+func (o OperationTimeoutsPtrOutput) Elem() OperationTimeoutsOutput {
+	return o.ApplyT(func(v *OperationTimeouts) OperationTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret OperationTimeouts
+		return ret
+	}).(OperationTimeoutsOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o OperationTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *OperationTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o OperationTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *OperationTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+func (o OperationTimeoutsPtrOutput) Read() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *OperationTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Read
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o OperationTimeoutsPtrOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *OperationTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Update
+	}).(pulumi.StringPtrOutput)
+}
+
+type PluginAttachmentPluginClassInfo struct {
+	// (Computed, String) The execution priority of the plugin.
+	ExecutePriority string `pulumi:"executePriority"`
+	// (Computed, String) The execution stage of the plugin.
+	ExecuteStage string `pulumi:"executeStage"`
+	// (Computed, String) The plugin class name.
+	Name string `pulumi:"name"`
+	// (Computed, String) The plugin class type.
+	Type string `pulumi:"type"`
+}
+
+// PluginAttachmentPluginClassInfoInput is an input type that accepts PluginAttachmentPluginClassInfoArgs and PluginAttachmentPluginClassInfoOutput values.
+// You can construct a concrete instance of `PluginAttachmentPluginClassInfoInput` via:
+//
+//	PluginAttachmentPluginClassInfoArgs{...}
+type PluginAttachmentPluginClassInfoInput interface {
+	pulumi.Input
+
+	ToPluginAttachmentPluginClassInfoOutput() PluginAttachmentPluginClassInfoOutput
+	ToPluginAttachmentPluginClassInfoOutputWithContext(context.Context) PluginAttachmentPluginClassInfoOutput
+}
+
+type PluginAttachmentPluginClassInfoArgs struct {
+	// (Computed, String) The execution priority of the plugin.
+	ExecutePriority pulumi.StringInput `pulumi:"executePriority"`
+	// (Computed, String) The execution stage of the plugin.
+	ExecuteStage pulumi.StringInput `pulumi:"executeStage"`
+	// (Computed, String) The plugin class name.
+	Name pulumi.StringInput `pulumi:"name"`
+	// (Computed, String) The plugin class type.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (PluginAttachmentPluginClassInfoArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PluginAttachmentPluginClassInfo)(nil)).Elem()
+}
+
+func (i PluginAttachmentPluginClassInfoArgs) ToPluginAttachmentPluginClassInfoOutput() PluginAttachmentPluginClassInfoOutput {
+	return i.ToPluginAttachmentPluginClassInfoOutputWithContext(context.Background())
+}
+
+func (i PluginAttachmentPluginClassInfoArgs) ToPluginAttachmentPluginClassInfoOutputWithContext(ctx context.Context) PluginAttachmentPluginClassInfoOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PluginAttachmentPluginClassInfoOutput)
+}
+
+// PluginAttachmentPluginClassInfoArrayInput is an input type that accepts PluginAttachmentPluginClassInfoArray and PluginAttachmentPluginClassInfoArrayOutput values.
+// You can construct a concrete instance of `PluginAttachmentPluginClassInfoArrayInput` via:
+//
+//	PluginAttachmentPluginClassInfoArray{ PluginAttachmentPluginClassInfoArgs{...} }
+type PluginAttachmentPluginClassInfoArrayInput interface {
+	pulumi.Input
+
+	ToPluginAttachmentPluginClassInfoArrayOutput() PluginAttachmentPluginClassInfoArrayOutput
+	ToPluginAttachmentPluginClassInfoArrayOutputWithContext(context.Context) PluginAttachmentPluginClassInfoArrayOutput
+}
+
+type PluginAttachmentPluginClassInfoArray []PluginAttachmentPluginClassInfoInput
+
+func (PluginAttachmentPluginClassInfoArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PluginAttachmentPluginClassInfo)(nil)).Elem()
+}
+
+func (i PluginAttachmentPluginClassInfoArray) ToPluginAttachmentPluginClassInfoArrayOutput() PluginAttachmentPluginClassInfoArrayOutput {
+	return i.ToPluginAttachmentPluginClassInfoArrayOutputWithContext(context.Background())
+}
+
+func (i PluginAttachmentPluginClassInfoArray) ToPluginAttachmentPluginClassInfoArrayOutputWithContext(ctx context.Context) PluginAttachmentPluginClassInfoArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PluginAttachmentPluginClassInfoArrayOutput)
+}
+
+type PluginAttachmentPluginClassInfoOutput struct{ *pulumi.OutputState }
+
+func (PluginAttachmentPluginClassInfoOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PluginAttachmentPluginClassInfo)(nil)).Elem()
+}
+
+func (o PluginAttachmentPluginClassInfoOutput) ToPluginAttachmentPluginClassInfoOutput() PluginAttachmentPluginClassInfoOutput {
+	return o
+}
+
+func (o PluginAttachmentPluginClassInfoOutput) ToPluginAttachmentPluginClassInfoOutputWithContext(ctx context.Context) PluginAttachmentPluginClassInfoOutput {
+	return o
+}
+
+// (Computed, String) The execution priority of the plugin.
+func (o PluginAttachmentPluginClassInfoOutput) ExecutePriority() pulumi.StringOutput {
+	return o.ApplyT(func(v PluginAttachmentPluginClassInfo) string { return v.ExecutePriority }).(pulumi.StringOutput)
+}
+
+// (Computed, String) The execution stage of the plugin.
+func (o PluginAttachmentPluginClassInfoOutput) ExecuteStage() pulumi.StringOutput {
+	return o.ApplyT(func(v PluginAttachmentPluginClassInfo) string { return v.ExecuteStage }).(pulumi.StringOutput)
+}
+
+// (Computed, String) The plugin class name.
+func (o PluginAttachmentPluginClassInfoOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v PluginAttachmentPluginClassInfo) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// (Computed, String) The plugin class type.
+func (o PluginAttachmentPluginClassInfoOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v PluginAttachmentPluginClassInfo) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type PluginAttachmentPluginClassInfoArrayOutput struct{ *pulumi.OutputState }
+
+func (PluginAttachmentPluginClassInfoArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PluginAttachmentPluginClassInfo)(nil)).Elem()
+}
+
+func (o PluginAttachmentPluginClassInfoArrayOutput) ToPluginAttachmentPluginClassInfoArrayOutput() PluginAttachmentPluginClassInfoArrayOutput {
+	return o
+}
+
+func (o PluginAttachmentPluginClassInfoArrayOutput) ToPluginAttachmentPluginClassInfoArrayOutputWithContext(ctx context.Context) PluginAttachmentPluginClassInfoArrayOutput {
+	return o
+}
+
+func (o PluginAttachmentPluginClassInfoArrayOutput) Index(i pulumi.IntInput) PluginAttachmentPluginClassInfoOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PluginAttachmentPluginClassInfo {
+		return vs[0].([]PluginAttachmentPluginClassInfo)[vs[1].(int)]
+	}).(PluginAttachmentPluginClassInfoOutput)
+}
+
+type PluginAttachmentTimeouts struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create *string `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete *string `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+	Read *string `pulumi:"read"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update *string `pulumi:"update"`
+}
+
+// PluginAttachmentTimeoutsInput is an input type that accepts PluginAttachmentTimeoutsArgs and PluginAttachmentTimeoutsOutput values.
+// You can construct a concrete instance of `PluginAttachmentTimeoutsInput` via:
+//
+//	PluginAttachmentTimeoutsArgs{...}
+type PluginAttachmentTimeoutsInput interface {
+	pulumi.Input
+
+	ToPluginAttachmentTimeoutsOutput() PluginAttachmentTimeoutsOutput
+	ToPluginAttachmentTimeoutsOutputWithContext(context.Context) PluginAttachmentTimeoutsOutput
+}
+
+type PluginAttachmentTimeoutsArgs struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete pulumi.StringPtrInput `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+	Read pulumi.StringPtrInput `pulumi:"read"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update pulumi.StringPtrInput `pulumi:"update"`
+}
+
+func (PluginAttachmentTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PluginAttachmentTimeouts)(nil)).Elem()
+}
+
+func (i PluginAttachmentTimeoutsArgs) ToPluginAttachmentTimeoutsOutput() PluginAttachmentTimeoutsOutput {
+	return i.ToPluginAttachmentTimeoutsOutputWithContext(context.Background())
+}
+
+func (i PluginAttachmentTimeoutsArgs) ToPluginAttachmentTimeoutsOutputWithContext(ctx context.Context) PluginAttachmentTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PluginAttachmentTimeoutsOutput)
+}
+
+func (i PluginAttachmentTimeoutsArgs) ToPluginAttachmentTimeoutsPtrOutput() PluginAttachmentTimeoutsPtrOutput {
+	return i.ToPluginAttachmentTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i PluginAttachmentTimeoutsArgs) ToPluginAttachmentTimeoutsPtrOutputWithContext(ctx context.Context) PluginAttachmentTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PluginAttachmentTimeoutsOutput).ToPluginAttachmentTimeoutsPtrOutputWithContext(ctx)
+}
+
+// PluginAttachmentTimeoutsPtrInput is an input type that accepts PluginAttachmentTimeoutsArgs, PluginAttachmentTimeoutsPtr and PluginAttachmentTimeoutsPtrOutput values.
+// You can construct a concrete instance of `PluginAttachmentTimeoutsPtrInput` via:
+//
+//	        PluginAttachmentTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type PluginAttachmentTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToPluginAttachmentTimeoutsPtrOutput() PluginAttachmentTimeoutsPtrOutput
+	ToPluginAttachmentTimeoutsPtrOutputWithContext(context.Context) PluginAttachmentTimeoutsPtrOutput
+}
+
+type pluginAttachmentTimeoutsPtrType PluginAttachmentTimeoutsArgs
+
+func PluginAttachmentTimeoutsPtr(v *PluginAttachmentTimeoutsArgs) PluginAttachmentTimeoutsPtrInput {
+	return (*pluginAttachmentTimeoutsPtrType)(v)
+}
+
+func (*pluginAttachmentTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PluginAttachmentTimeouts)(nil)).Elem()
+}
+
+func (i *pluginAttachmentTimeoutsPtrType) ToPluginAttachmentTimeoutsPtrOutput() PluginAttachmentTimeoutsPtrOutput {
+	return i.ToPluginAttachmentTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *pluginAttachmentTimeoutsPtrType) ToPluginAttachmentTimeoutsPtrOutputWithContext(ctx context.Context) PluginAttachmentTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PluginAttachmentTimeoutsPtrOutput)
+}
+
+type PluginAttachmentTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (PluginAttachmentTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PluginAttachmentTimeouts)(nil)).Elem()
+}
+
+func (o PluginAttachmentTimeoutsOutput) ToPluginAttachmentTimeoutsOutput() PluginAttachmentTimeoutsOutput {
+	return o
+}
+
+func (o PluginAttachmentTimeoutsOutput) ToPluginAttachmentTimeoutsOutputWithContext(ctx context.Context) PluginAttachmentTimeoutsOutput {
+	return o
+}
+
+func (o PluginAttachmentTimeoutsOutput) ToPluginAttachmentTimeoutsPtrOutput() PluginAttachmentTimeoutsPtrOutput {
+	return o.ToPluginAttachmentTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o PluginAttachmentTimeoutsOutput) ToPluginAttachmentTimeoutsPtrOutputWithContext(ctx context.Context) PluginAttachmentTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PluginAttachmentTimeouts) *PluginAttachmentTimeouts {
+		return &v
+	}).(PluginAttachmentTimeoutsPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o PluginAttachmentTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PluginAttachmentTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o PluginAttachmentTimeoutsOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PluginAttachmentTimeouts) *string { return v.Delete }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+func (o PluginAttachmentTimeoutsOutput) Read() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PluginAttachmentTimeouts) *string { return v.Read }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o PluginAttachmentTimeoutsOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PluginAttachmentTimeouts) *string { return v.Update }).(pulumi.StringPtrOutput)
+}
+
+type PluginAttachmentTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (PluginAttachmentTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PluginAttachmentTimeouts)(nil)).Elem()
+}
+
+func (o PluginAttachmentTimeoutsPtrOutput) ToPluginAttachmentTimeoutsPtrOutput() PluginAttachmentTimeoutsPtrOutput {
+	return o
+}
+
+func (o PluginAttachmentTimeoutsPtrOutput) ToPluginAttachmentTimeoutsPtrOutputWithContext(ctx context.Context) PluginAttachmentTimeoutsPtrOutput {
+	return o
+}
+
+func (o PluginAttachmentTimeoutsPtrOutput) Elem() PluginAttachmentTimeoutsOutput {
+	return o.ApplyT(func(v *PluginAttachmentTimeouts) PluginAttachmentTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret PluginAttachmentTimeouts
+		return ret
+	}).(PluginAttachmentTimeoutsOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o PluginAttachmentTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PluginAttachmentTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o PluginAttachmentTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PluginAttachmentTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+func (o PluginAttachmentTimeoutsPtrOutput) Read() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PluginAttachmentTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Read
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o PluginAttachmentTimeoutsPtrOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PluginAttachmentTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Update
+	}).(pulumi.StringPtrOutput)
+}
+
+type PolicyAttachmentTimeouts struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create *string `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete *string `pulumi:"delete"`
+}
+
+// PolicyAttachmentTimeoutsInput is an input type that accepts PolicyAttachmentTimeoutsArgs and PolicyAttachmentTimeoutsOutput values.
+// You can construct a concrete instance of `PolicyAttachmentTimeoutsInput` via:
+//
+//	PolicyAttachmentTimeoutsArgs{...}
+type PolicyAttachmentTimeoutsInput interface {
+	pulumi.Input
+
+	ToPolicyAttachmentTimeoutsOutput() PolicyAttachmentTimeoutsOutput
+	ToPolicyAttachmentTimeoutsOutputWithContext(context.Context) PolicyAttachmentTimeoutsOutput
+}
+
+type PolicyAttachmentTimeoutsArgs struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete pulumi.StringPtrInput `pulumi:"delete"`
+}
+
+func (PolicyAttachmentTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PolicyAttachmentTimeouts)(nil)).Elem()
+}
+
+func (i PolicyAttachmentTimeoutsArgs) ToPolicyAttachmentTimeoutsOutput() PolicyAttachmentTimeoutsOutput {
+	return i.ToPolicyAttachmentTimeoutsOutputWithContext(context.Background())
+}
+
+func (i PolicyAttachmentTimeoutsArgs) ToPolicyAttachmentTimeoutsOutputWithContext(ctx context.Context) PolicyAttachmentTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PolicyAttachmentTimeoutsOutput)
+}
+
+func (i PolicyAttachmentTimeoutsArgs) ToPolicyAttachmentTimeoutsPtrOutput() PolicyAttachmentTimeoutsPtrOutput {
+	return i.ToPolicyAttachmentTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i PolicyAttachmentTimeoutsArgs) ToPolicyAttachmentTimeoutsPtrOutputWithContext(ctx context.Context) PolicyAttachmentTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PolicyAttachmentTimeoutsOutput).ToPolicyAttachmentTimeoutsPtrOutputWithContext(ctx)
+}
+
+// PolicyAttachmentTimeoutsPtrInput is an input type that accepts PolicyAttachmentTimeoutsArgs, PolicyAttachmentTimeoutsPtr and PolicyAttachmentTimeoutsPtrOutput values.
+// You can construct a concrete instance of `PolicyAttachmentTimeoutsPtrInput` via:
+//
+//	        PolicyAttachmentTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type PolicyAttachmentTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToPolicyAttachmentTimeoutsPtrOutput() PolicyAttachmentTimeoutsPtrOutput
+	ToPolicyAttachmentTimeoutsPtrOutputWithContext(context.Context) PolicyAttachmentTimeoutsPtrOutput
+}
+
+type policyAttachmentTimeoutsPtrType PolicyAttachmentTimeoutsArgs
+
+func PolicyAttachmentTimeoutsPtr(v *PolicyAttachmentTimeoutsArgs) PolicyAttachmentTimeoutsPtrInput {
+	return (*policyAttachmentTimeoutsPtrType)(v)
+}
+
+func (*policyAttachmentTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PolicyAttachmentTimeouts)(nil)).Elem()
+}
+
+func (i *policyAttachmentTimeoutsPtrType) ToPolicyAttachmentTimeoutsPtrOutput() PolicyAttachmentTimeoutsPtrOutput {
+	return i.ToPolicyAttachmentTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *policyAttachmentTimeoutsPtrType) ToPolicyAttachmentTimeoutsPtrOutputWithContext(ctx context.Context) PolicyAttachmentTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PolicyAttachmentTimeoutsPtrOutput)
+}
+
+type PolicyAttachmentTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (PolicyAttachmentTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PolicyAttachmentTimeouts)(nil)).Elem()
+}
+
+func (o PolicyAttachmentTimeoutsOutput) ToPolicyAttachmentTimeoutsOutput() PolicyAttachmentTimeoutsOutput {
+	return o
+}
+
+func (o PolicyAttachmentTimeoutsOutput) ToPolicyAttachmentTimeoutsOutputWithContext(ctx context.Context) PolicyAttachmentTimeoutsOutput {
+	return o
+}
+
+func (o PolicyAttachmentTimeoutsOutput) ToPolicyAttachmentTimeoutsPtrOutput() PolicyAttachmentTimeoutsPtrOutput {
+	return o.ToPolicyAttachmentTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o PolicyAttachmentTimeoutsOutput) ToPolicyAttachmentTimeoutsPtrOutputWithContext(ctx context.Context) PolicyAttachmentTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PolicyAttachmentTimeouts) *PolicyAttachmentTimeouts {
+		return &v
+	}).(PolicyAttachmentTimeoutsPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o PolicyAttachmentTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PolicyAttachmentTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o PolicyAttachmentTimeoutsOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PolicyAttachmentTimeouts) *string { return v.Delete }).(pulumi.StringPtrOutput)
+}
+
+type PolicyAttachmentTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (PolicyAttachmentTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PolicyAttachmentTimeouts)(nil)).Elem()
+}
+
+func (o PolicyAttachmentTimeoutsPtrOutput) ToPolicyAttachmentTimeoutsPtrOutput() PolicyAttachmentTimeoutsPtrOutput {
+	return o
+}
+
+func (o PolicyAttachmentTimeoutsPtrOutput) ToPolicyAttachmentTimeoutsPtrOutputWithContext(ctx context.Context) PolicyAttachmentTimeoutsPtrOutput {
+	return o
+}
+
+func (o PolicyAttachmentTimeoutsPtrOutput) Elem() PolicyAttachmentTimeoutsOutput {
+	return o.ApplyT(func(v *PolicyAttachmentTimeouts) PolicyAttachmentTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret PolicyAttachmentTimeouts
+		return ret
+	}).(PolicyAttachmentTimeoutsOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o PolicyAttachmentTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PolicyAttachmentTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o PolicyAttachmentTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PolicyAttachmentTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
 	}).(pulumi.StringPtrOutput)
 }
 
@@ -1939,11 +2741,11 @@ func (o RouteBackendPtrOutput) Services() RouteBackendServiceArrayOutput {
 }
 
 type RouteBackendService struct {
-	// The name of the second-level domain name.
+	// (String) The name of the second-level domain name.
 	Name *string `pulumi:"name"`
 	// Service port. Do not specify this parameter for dynamic ports.
 	Port *int `pulumi:"port"`
-	// The domain protocol, such as HTTP or HTTPS.
+	// (String) The domain protocol, such as HTTP or HTTPS.
 	Protocol *string `pulumi:"protocol"`
 	// The unique identifier of the backend service to which this route forwards traffic.
 	ServiceId *string `pulumi:"serviceId"`
@@ -1965,11 +2767,11 @@ type RouteBackendServiceInput interface {
 }
 
 type RouteBackendServiceArgs struct {
-	// The name of the second-level domain name.
+	// (String) The name of the second-level domain name.
 	Name pulumi.StringPtrInput `pulumi:"name"`
 	// Service port. Do not specify this parameter for dynamic ports.
 	Port pulumi.IntPtrInput `pulumi:"port"`
-	// The domain protocol, such as HTTP or HTTPS.
+	// (String) The domain protocol, such as HTTP or HTTPS.
 	Protocol pulumi.StringPtrInput `pulumi:"protocol"`
 	// The unique identifier of the backend service to which this route forwards traffic.
 	ServiceId pulumi.StringPtrInput `pulumi:"serviceId"`
@@ -2030,7 +2832,7 @@ func (o RouteBackendServiceOutput) ToRouteBackendServiceOutputWithContext(ctx co
 	return o
 }
 
-// The name of the second-level domain name.
+// (String) The name of the second-level domain name.
 func (o RouteBackendServiceOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RouteBackendService) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
@@ -2040,7 +2842,7 @@ func (o RouteBackendServiceOutput) Port() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v RouteBackendService) *int { return v.Port }).(pulumi.IntPtrOutput)
 }
 
-// The domain protocol, such as HTTP or HTTPS.
+// (String) The domain protocol, such as HTTP or HTTPS.
 func (o RouteBackendServiceOutput) Protocol() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RouteBackendService) *string { return v.Protocol }).(pulumi.StringPtrOutput)
 }
@@ -2081,13 +2883,13 @@ func (o RouteBackendServiceArrayOutput) Index(i pulumi.IntInput) RouteBackendSer
 }
 
 type RouteEnvironmentInfo struct {
-	// The alias of the environment name.
+	// (String) The alias of the environment name.
 	Alias *string `pulumi:"alias"`
 	// The unique identifier of the APIG environment where this route is published and deployed.
 	EnvironmentId *string `pulumi:"environmentId"`
 	// The gateway instance information corresponding to the environment.
 	GatewayInfos []RouteEnvironmentInfoGatewayInfo `pulumi:"gatewayInfos"`
-	// The name of the second-level domain name.
+	// (String) The name of the second-level domain name.
 	Name *string `pulumi:"name"`
 	// The default second-level domain names of the environment.
 	SubDomains []RouteEnvironmentInfoSubDomain `pulumi:"subDomains"`
@@ -2105,13 +2907,13 @@ type RouteEnvironmentInfoInput interface {
 }
 
 type RouteEnvironmentInfoArgs struct {
-	// The alias of the environment name.
+	// (String) The alias of the environment name.
 	Alias pulumi.StringPtrInput `pulumi:"alias"`
 	// The unique identifier of the APIG environment where this route is published and deployed.
 	EnvironmentId pulumi.StringPtrInput `pulumi:"environmentId"`
 	// The gateway instance information corresponding to the environment.
 	GatewayInfos RouteEnvironmentInfoGatewayInfoArrayInput `pulumi:"gatewayInfos"`
-	// The name of the second-level domain name.
+	// (String) The name of the second-level domain name.
 	Name pulumi.StringPtrInput `pulumi:"name"`
 	// The default second-level domain names of the environment.
 	SubDomains RouteEnvironmentInfoSubDomainArrayInput `pulumi:"subDomains"`
@@ -2194,7 +2996,7 @@ func (o RouteEnvironmentInfoOutput) ToRouteEnvironmentInfoPtrOutputWithContext(c
 	}).(RouteEnvironmentInfoPtrOutput)
 }
 
-// The alias of the environment name.
+// (String) The alias of the environment name.
 func (o RouteEnvironmentInfoOutput) Alias() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RouteEnvironmentInfo) *string { return v.Alias }).(pulumi.StringPtrOutput)
 }
@@ -2209,7 +3011,7 @@ func (o RouteEnvironmentInfoOutput) GatewayInfos() RouteEnvironmentInfoGatewayIn
 	return o.ApplyT(func(v RouteEnvironmentInfo) []RouteEnvironmentInfoGatewayInfo { return v.GatewayInfos }).(RouteEnvironmentInfoGatewayInfoArrayOutput)
 }
 
-// The name of the second-level domain name.
+// (String) The name of the second-level domain name.
 func (o RouteEnvironmentInfoOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RouteEnvironmentInfo) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
@@ -2243,7 +3045,7 @@ func (o RouteEnvironmentInfoPtrOutput) Elem() RouteEnvironmentInfoOutput {
 	}).(RouteEnvironmentInfoOutput)
 }
 
-// The alias of the environment name.
+// (String) The alias of the environment name.
 func (o RouteEnvironmentInfoPtrOutput) Alias() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *RouteEnvironmentInfo) *string {
 		if v == nil {
@@ -2273,7 +3075,7 @@ func (o RouteEnvironmentInfoPtrOutput) GatewayInfos() RouteEnvironmentInfoGatewa
 	}).(RouteEnvironmentInfoGatewayInfoArrayOutput)
 }
 
-// The name of the second-level domain name.
+// (String) The name of the second-level domain name.
 func (o RouteEnvironmentInfoPtrOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *RouteEnvironmentInfo) *string {
 		if v == nil {
@@ -2294,11 +3096,11 @@ func (o RouteEnvironmentInfoPtrOutput) SubDomains() RouteEnvironmentInfoSubDomai
 }
 
 type RouteEnvironmentInfoGatewayInfo struct {
-	// The edition of the gateway instance.
+	// (String) The edition of the gateway instance.
 	GatewayEdition *string `pulumi:"gatewayEdition"`
-	// The ID of the Cloud-native API Gateway.
+	// (String) The ID of the Cloud-native API Gateway.
 	GatewayId *string `pulumi:"gatewayId"`
-	// The name of the second-level domain name.
+	// (String) The name of the second-level domain name.
 	Name *string `pulumi:"name"`
 }
 
@@ -2314,11 +3116,11 @@ type RouteEnvironmentInfoGatewayInfoInput interface {
 }
 
 type RouteEnvironmentInfoGatewayInfoArgs struct {
-	// The edition of the gateway instance.
+	// (String) The edition of the gateway instance.
 	GatewayEdition pulumi.StringPtrInput `pulumi:"gatewayEdition"`
-	// The ID of the Cloud-native API Gateway.
+	// (String) The ID of the Cloud-native API Gateway.
 	GatewayId pulumi.StringPtrInput `pulumi:"gatewayId"`
-	// The name of the second-level domain name.
+	// (String) The name of the second-level domain name.
 	Name pulumi.StringPtrInput `pulumi:"name"`
 }
 
@@ -2373,17 +3175,17 @@ func (o RouteEnvironmentInfoGatewayInfoOutput) ToRouteEnvironmentInfoGatewayInfo
 	return o
 }
 
-// The edition of the gateway instance.
+// (String) The edition of the gateway instance.
 func (o RouteEnvironmentInfoGatewayInfoOutput) GatewayEdition() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RouteEnvironmentInfoGatewayInfo) *string { return v.GatewayEdition }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the Cloud-native API Gateway.
+// (String) The ID of the Cloud-native API Gateway.
 func (o RouteEnvironmentInfoGatewayInfoOutput) GatewayId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RouteEnvironmentInfoGatewayInfo) *string { return v.GatewayId }).(pulumi.StringPtrOutput)
 }
 
-// The name of the second-level domain name.
+// (String) The name of the second-level domain name.
 func (o RouteEnvironmentInfoGatewayInfoOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RouteEnvironmentInfoGatewayInfo) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
@@ -2409,13 +3211,13 @@ func (o RouteEnvironmentInfoGatewayInfoArrayOutput) Index(i pulumi.IntInput) Rou
 }
 
 type RouteEnvironmentInfoSubDomain struct {
-	// The ID of the second-level domain name.
+	// (String) The ID of the second-level domain name.
 	DomainId *string `pulumi:"domainId"`
-	// The name of the second-level domain name.
+	// (String) The name of the second-level domain name.
 	Name *string `pulumi:"name"`
-	// The domain access type, such as Intranet or Internet.
+	// (String) The domain access type, such as Intranet or Internet.
 	NetworkType *string `pulumi:"networkType"`
-	// The domain protocol, such as HTTP or HTTPS.
+	// (String) The domain protocol, such as HTTP or HTTPS.
 	Protocol *string `pulumi:"protocol"`
 }
 
@@ -2431,13 +3233,13 @@ type RouteEnvironmentInfoSubDomainInput interface {
 }
 
 type RouteEnvironmentInfoSubDomainArgs struct {
-	// The ID of the second-level domain name.
+	// (String) The ID of the second-level domain name.
 	DomainId pulumi.StringPtrInput `pulumi:"domainId"`
-	// The name of the second-level domain name.
+	// (String) The name of the second-level domain name.
 	Name pulumi.StringPtrInput `pulumi:"name"`
-	// The domain access type, such as Intranet or Internet.
+	// (String) The domain access type, such as Intranet or Internet.
 	NetworkType pulumi.StringPtrInput `pulumi:"networkType"`
-	// The domain protocol, such as HTTP or HTTPS.
+	// (String) The domain protocol, such as HTTP or HTTPS.
 	Protocol pulumi.StringPtrInput `pulumi:"protocol"`
 }
 
@@ -2492,22 +3294,22 @@ func (o RouteEnvironmentInfoSubDomainOutput) ToRouteEnvironmentInfoSubDomainOutp
 	return o
 }
 
-// The ID of the second-level domain name.
+// (String) The ID of the second-level domain name.
 func (o RouteEnvironmentInfoSubDomainOutput) DomainId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RouteEnvironmentInfoSubDomain) *string { return v.DomainId }).(pulumi.StringPtrOutput)
 }
 
-// The name of the second-level domain name.
+// (String) The name of the second-level domain name.
 func (o RouteEnvironmentInfoSubDomainOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RouteEnvironmentInfoSubDomain) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
 
-// The domain access type, such as Intranet or Internet.
+// (String) The domain access type, such as Intranet or Internet.
 func (o RouteEnvironmentInfoSubDomainOutput) NetworkType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RouteEnvironmentInfoSubDomain) *string { return v.NetworkType }).(pulumi.StringPtrOutput)
 }
 
-// The domain protocol, such as HTTP or HTTPS.
+// (String) The domain protocol, such as HTTP or HTTPS.
 func (o RouteEnvironmentInfoSubDomainOutput) Protocol() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RouteEnvironmentInfoSubDomain) *string { return v.Protocol }).(pulumi.StringPtrOutput)
 }
@@ -2537,7 +3339,7 @@ type RouteMatch struct {
 	Headers []RouteMatchHeader `pulumi:"headers"`
 	// Specifies whether the path is case-sensitive.
 	IgnoreUriCase *bool `pulumi:"ignoreUriCase"`
-	// The request method. Valid values: GET, HEAD, POST, PUT, DELETE, CONNECT, OPTION, TRACE, and PATCH.
+	// The request method. Valid values: `GET`, `HEAD`, `POST`, `PUT`, `DELETE`, `CONNECT`, `OPTION`, `TRACE`, and `PATCH`.
 	Methods []string `pulumi:"methods"`
 	// The path rule. See `path` below.
 	Path *RouteMatchPath `pulumi:"path"`
@@ -2561,7 +3363,7 @@ type RouteMatchArgs struct {
 	Headers RouteMatchHeaderArrayInput `pulumi:"headers"`
 	// Specifies whether the path is case-sensitive.
 	IgnoreUriCase pulumi.BoolPtrInput `pulumi:"ignoreUriCase"`
-	// The request method. Valid values: GET, HEAD, POST, PUT, DELETE, CONNECT, OPTION, TRACE, and PATCH.
+	// The request method. Valid values: `GET`, `HEAD`, `POST`, `PUT`, `DELETE`, `CONNECT`, `OPTION`, `TRACE`, and `PATCH`.
 	Methods pulumi.StringArrayInput `pulumi:"methods"`
 	// The path rule. See `path` below.
 	Path RouteMatchPathPtrInput `pulumi:"path"`
@@ -2656,7 +3458,7 @@ func (o RouteMatchOutput) IgnoreUriCase() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v RouteMatch) *bool { return v.IgnoreUriCase }).(pulumi.BoolPtrOutput)
 }
 
-// The request method. Valid values: GET, HEAD, POST, PUT, DELETE, CONNECT, OPTION, TRACE, and PATCH.
+// The request method. Valid values: `GET`, `HEAD`, `POST`, `PUT`, `DELETE`, `CONNECT`, `OPTION`, `TRACE`, and `PATCH`.
 func (o RouteMatchOutput) Methods() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v RouteMatch) []string { return v.Methods }).(pulumi.StringArrayOutput)
 }
@@ -2715,7 +3517,7 @@ func (o RouteMatchPtrOutput) IgnoreUriCase() pulumi.BoolPtrOutput {
 	}).(pulumi.BoolPtrOutput)
 }
 
-// The request method. Valid values: GET, HEAD, POST, PUT, DELETE, CONNECT, OPTION, TRACE, and PATCH.
+// The request method. Valid values: `GET`, `HEAD`, `POST`, `PUT`, `DELETE`, `CONNECT`, `OPTION`, `TRACE`, and `PATCH`.
 func (o RouteMatchPtrOutput) Methods() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *RouteMatch) []string {
 		if v == nil {
@@ -2746,9 +3548,9 @@ func (o RouteMatchPtrOutput) QueryParams() RouteMatchQueryParamArrayOutput {
 }
 
 type RouteMatchHeader struct {
-	// The name of the second-level domain name.
+	// (String) The name of the second-level domain name.
 	Name *string `pulumi:"name"`
-	// The matching rule for the query parameter. Valid values: Exact (exact match), Prefix (prefix match), and Regex (regular expression match).
+	// The matching rule for the query parameter. Valid values: `Exact` (exact match), Prefix (prefix match), and Regex (regular expression match).
 	Type *string `pulumi:"type"`
 	// The query parameter value that incoming requests must supply to be routed by this route.
 	Value *string `pulumi:"value"`
@@ -2766,9 +3568,9 @@ type RouteMatchHeaderInput interface {
 }
 
 type RouteMatchHeaderArgs struct {
-	// The name of the second-level domain name.
+	// (String) The name of the second-level domain name.
 	Name pulumi.StringPtrInput `pulumi:"name"`
-	// The matching rule for the query parameter. Valid values: Exact (exact match), Prefix (prefix match), and Regex (regular expression match).
+	// The matching rule for the query parameter. Valid values: `Exact` (exact match), Prefix (prefix match), and Regex (regular expression match).
 	Type pulumi.StringPtrInput `pulumi:"type"`
 	// The query parameter value that incoming requests must supply to be routed by this route.
 	Value pulumi.StringPtrInput `pulumi:"value"`
@@ -2825,12 +3627,12 @@ func (o RouteMatchHeaderOutput) ToRouteMatchHeaderOutputWithContext(ctx context.
 	return o
 }
 
-// The name of the second-level domain name.
+// (String) The name of the second-level domain name.
 func (o RouteMatchHeaderOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RouteMatchHeader) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
 
-// The matching rule for the query parameter. Valid values: Exact (exact match), Prefix (prefix match), and Regex (regular expression match).
+// The matching rule for the query parameter. Valid values: `Exact` (exact match), Prefix (prefix match), and Regex (regular expression match).
 func (o RouteMatchHeaderOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RouteMatchHeader) *string { return v.Type }).(pulumi.StringPtrOutput)
 }
@@ -2861,7 +3663,7 @@ func (o RouteMatchHeaderArrayOutput) Index(i pulumi.IntInput) RouteMatchHeaderOu
 }
 
 type RouteMatchPath struct {
-	// The matching rule for the query parameter. Valid values: Exact (exact match), Prefix (prefix match), and Regex (regular expression match).
+	// The matching rule for the query parameter. Valid values: `Exact` (exact match), Prefix (prefix match), and Regex (regular expression match).
 	Type *string `pulumi:"type"`
 	// The query parameter value that incoming requests must supply to be routed by this route.
 	Value *string `pulumi:"value"`
@@ -2879,7 +3681,7 @@ type RouteMatchPathInput interface {
 }
 
 type RouteMatchPathArgs struct {
-	// The matching rule for the query parameter. Valid values: Exact (exact match), Prefix (prefix match), and Regex (regular expression match).
+	// The matching rule for the query parameter. Valid values: `Exact` (exact match), Prefix (prefix match), and Regex (regular expression match).
 	Type pulumi.StringPtrInput `pulumi:"type"`
 	// The query parameter value that incoming requests must supply to be routed by this route.
 	Value pulumi.StringPtrInput `pulumi:"value"`
@@ -2962,7 +3764,7 @@ func (o RouteMatchPathOutput) ToRouteMatchPathPtrOutputWithContext(ctx context.C
 	}).(RouteMatchPathPtrOutput)
 }
 
-// The matching rule for the query parameter. Valid values: Exact (exact match), Prefix (prefix match), and Regex (regular expression match).
+// The matching rule for the query parameter. Valid values: `Exact` (exact match), Prefix (prefix match), and Regex (regular expression match).
 func (o RouteMatchPathOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RouteMatchPath) *string { return v.Type }).(pulumi.StringPtrOutput)
 }
@@ -2996,7 +3798,7 @@ func (o RouteMatchPathPtrOutput) Elem() RouteMatchPathOutput {
 	}).(RouteMatchPathOutput)
 }
 
-// The matching rule for the query parameter. Valid values: Exact (exact match), Prefix (prefix match), and Regex (regular expression match).
+// The matching rule for the query parameter. Valid values: `Exact` (exact match), Prefix (prefix match), and Regex (regular expression match).
 func (o RouteMatchPathPtrOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *RouteMatchPath) *string {
 		if v == nil {
@@ -3017,9 +3819,9 @@ func (o RouteMatchPathPtrOutput) Value() pulumi.StringPtrOutput {
 }
 
 type RouteMatchQueryParam struct {
-	// The name of the second-level domain name.
+	// (String) The name of the second-level domain name.
 	Name *string `pulumi:"name"`
-	// The matching rule for the query parameter. Valid values: Exact (exact match), Prefix (prefix match), and Regex (regular expression match).
+	// The matching rule for the query parameter. Valid values: `Exact` (exact match), Prefix (prefix match), and Regex (regular expression match).
 	Type *string `pulumi:"type"`
 	// The query parameter value that incoming requests must supply to be routed by this route.
 	Value *string `pulumi:"value"`
@@ -3037,9 +3839,9 @@ type RouteMatchQueryParamInput interface {
 }
 
 type RouteMatchQueryParamArgs struct {
-	// The name of the second-level domain name.
+	// (String) The name of the second-level domain name.
 	Name pulumi.StringPtrInput `pulumi:"name"`
-	// The matching rule for the query parameter. Valid values: Exact (exact match), Prefix (prefix match), and Regex (regular expression match).
+	// The matching rule for the query parameter. Valid values: `Exact` (exact match), Prefix (prefix match), and Regex (regular expression match).
 	Type pulumi.StringPtrInput `pulumi:"type"`
 	// The query parameter value that incoming requests must supply to be routed by this route.
 	Value pulumi.StringPtrInput `pulumi:"value"`
@@ -3096,12 +3898,12 @@ func (o RouteMatchQueryParamOutput) ToRouteMatchQueryParamOutputWithContext(ctx 
 	return o
 }
 
-// The name of the second-level domain name.
+// (String) The name of the second-level domain name.
 func (o RouteMatchQueryParamOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RouteMatchQueryParam) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
 
-// The matching rule for the query parameter. Valid values: Exact (exact match), Prefix (prefix match), and Regex (regular expression match).
+// The matching rule for the query parameter. Valid values: `Exact` (exact match), Prefix (prefix match), and Regex (regular expression match).
 func (o RouteMatchQueryParamOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RouteMatchQueryParam) *string { return v.Type }).(pulumi.StringPtrOutput)
 }
@@ -3790,9 +4592,9 @@ func (o ServiceOutlierDetectionConfigPtrOutput) Interval() pulumi.IntPtrOutput {
 }
 
 type ServicePort struct {
-	// Port name.
+	// (String) Port name.
 	Name *string `pulumi:"name"`
-	// Port number.
+	// (Int) Port number.
 	Port *int `pulumi:"port"`
 	// Service protocol.
 	//
@@ -3812,9 +4614,9 @@ type ServicePortInput interface {
 }
 
 type ServicePortArgs struct {
-	// Port name.
+	// (String) Port name.
 	Name pulumi.StringPtrInput `pulumi:"name"`
-	// Port number.
+	// (Int) Port number.
 	Port pulumi.IntPtrInput `pulumi:"port"`
 	// Service protocol.
 	//
@@ -3873,12 +4675,12 @@ func (o ServicePortOutput) ToServicePortOutputWithContext(ctx context.Context) S
 	return o
 }
 
-// Port name.
+// (String) Port name.
 func (o ServicePortOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ServicePort) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
 
-// Port number.
+// (Int) Port number.
 func (o ServicePortOutput) Port() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ServicePort) *int { return v.Port }).(pulumi.IntPtrOutput)
 }
@@ -3911,6 +4713,8 @@ func (o ServicePortArrayOutput) Index(i pulumi.IntInput) ServicePortOutput {
 }
 
 type SourceK8sSourceInfo struct {
+	// The gateway security group authorization rules. This parameter is only used during creation and is not returned by the API; it must be manually configured after import. Adding non-empty rules to an imported Source produces a `ForceNew` replacement plan. Review the plan and schedule a replacement window before applying it. Empty rules, empty strings and empty port ranges are rejected. See `authorizeSecurityGroupRules` below.
+	AuthorizeSecurityGroupRules []SourceK8sSourceInfoAuthorizeSecurityGroupRule `pulumi:"authorizeSecurityGroupRules"`
 	// The ID of the ACK cluster.
 	ClusterId *string `pulumi:"clusterId"`
 }
@@ -3927,6 +4731,8 @@ type SourceK8sSourceInfoInput interface {
 }
 
 type SourceK8sSourceInfoArgs struct {
+	// The gateway security group authorization rules. This parameter is only used during creation and is not returned by the API; it must be manually configured after import. Adding non-empty rules to an imported Source produces a `ForceNew` replacement plan. Review the plan and schedule a replacement window before applying it. Empty rules, empty strings and empty port ranges are rejected. See `authorizeSecurityGroupRules` below.
+	AuthorizeSecurityGroupRules SourceK8sSourceInfoAuthorizeSecurityGroupRuleArrayInput `pulumi:"authorizeSecurityGroupRules"`
 	// The ID of the ACK cluster.
 	ClusterId pulumi.StringPtrInput `pulumi:"clusterId"`
 }
@@ -4008,6 +4814,13 @@ func (o SourceK8sSourceInfoOutput) ToSourceK8sSourceInfoPtrOutputWithContext(ctx
 	}).(SourceK8sSourceInfoPtrOutput)
 }
 
+// The gateway security group authorization rules. This parameter is only used during creation and is not returned by the API; it must be manually configured after import. Adding non-empty rules to an imported Source produces a `ForceNew` replacement plan. Review the plan and schedule a replacement window before applying it. Empty rules, empty strings and empty port ranges are rejected. See `authorizeSecurityGroupRules` below.
+func (o SourceK8sSourceInfoOutput) AuthorizeSecurityGroupRules() SourceK8sSourceInfoAuthorizeSecurityGroupRuleArrayOutput {
+	return o.ApplyT(func(v SourceK8sSourceInfo) []SourceK8sSourceInfoAuthorizeSecurityGroupRule {
+		return v.AuthorizeSecurityGroupRules
+	}).(SourceK8sSourceInfoAuthorizeSecurityGroupRuleArrayOutput)
+}
+
 // The ID of the ACK cluster.
 func (o SourceK8sSourceInfoOutput) ClusterId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SourceK8sSourceInfo) *string { return v.ClusterId }).(pulumi.StringPtrOutput)
@@ -4037,6 +4850,16 @@ func (o SourceK8sSourceInfoPtrOutput) Elem() SourceK8sSourceInfoOutput {
 	}).(SourceK8sSourceInfoOutput)
 }
 
+// The gateway security group authorization rules. This parameter is only used during creation and is not returned by the API; it must be manually configured after import. Adding non-empty rules to an imported Source produces a `ForceNew` replacement plan. Review the plan and schedule a replacement window before applying it. Empty rules, empty strings and empty port ranges are rejected. See `authorizeSecurityGroupRules` below.
+func (o SourceK8sSourceInfoPtrOutput) AuthorizeSecurityGroupRules() SourceK8sSourceInfoAuthorizeSecurityGroupRuleArrayOutput {
+	return o.ApplyT(func(v *SourceK8sSourceInfo) []SourceK8sSourceInfoAuthorizeSecurityGroupRule {
+		if v == nil {
+			return nil
+		}
+		return v.AuthorizeSecurityGroupRules
+	}).(SourceK8sSourceInfoAuthorizeSecurityGroupRuleArrayOutput)
+}
+
 // The ID of the ACK cluster.
 func (o SourceK8sSourceInfoPtrOutput) ClusterId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *SourceK8sSourceInfo) *string {
@@ -4047,10 +4870,125 @@ func (o SourceK8sSourceInfoPtrOutput) ClusterId() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+type SourceK8sSourceInfoAuthorizeSecurityGroupRule struct {
+	// The description of the security group authorization rule.
+	Description *string `pulumi:"description"`
+	// The port ranges to authorize, for example `8080/8082`.
+	PortRanges []string `pulumi:"portRanges"`
+	// The ID of the security group to authorize.
+	SecurityGroupId *string `pulumi:"securityGroupId"`
+}
+
+// SourceK8sSourceInfoAuthorizeSecurityGroupRuleInput is an input type that accepts SourceK8sSourceInfoAuthorizeSecurityGroupRuleArgs and SourceK8sSourceInfoAuthorizeSecurityGroupRuleOutput values.
+// You can construct a concrete instance of `SourceK8sSourceInfoAuthorizeSecurityGroupRuleInput` via:
+//
+//	SourceK8sSourceInfoAuthorizeSecurityGroupRuleArgs{...}
+type SourceK8sSourceInfoAuthorizeSecurityGroupRuleInput interface {
+	pulumi.Input
+
+	ToSourceK8sSourceInfoAuthorizeSecurityGroupRuleOutput() SourceK8sSourceInfoAuthorizeSecurityGroupRuleOutput
+	ToSourceK8sSourceInfoAuthorizeSecurityGroupRuleOutputWithContext(context.Context) SourceK8sSourceInfoAuthorizeSecurityGroupRuleOutput
+}
+
+type SourceK8sSourceInfoAuthorizeSecurityGroupRuleArgs struct {
+	// The description of the security group authorization rule.
+	Description pulumi.StringPtrInput `pulumi:"description"`
+	// The port ranges to authorize, for example `8080/8082`.
+	PortRanges pulumi.StringArrayInput `pulumi:"portRanges"`
+	// The ID of the security group to authorize.
+	SecurityGroupId pulumi.StringPtrInput `pulumi:"securityGroupId"`
+}
+
+func (SourceK8sSourceInfoAuthorizeSecurityGroupRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SourceK8sSourceInfoAuthorizeSecurityGroupRule)(nil)).Elem()
+}
+
+func (i SourceK8sSourceInfoAuthorizeSecurityGroupRuleArgs) ToSourceK8sSourceInfoAuthorizeSecurityGroupRuleOutput() SourceK8sSourceInfoAuthorizeSecurityGroupRuleOutput {
+	return i.ToSourceK8sSourceInfoAuthorizeSecurityGroupRuleOutputWithContext(context.Background())
+}
+
+func (i SourceK8sSourceInfoAuthorizeSecurityGroupRuleArgs) ToSourceK8sSourceInfoAuthorizeSecurityGroupRuleOutputWithContext(ctx context.Context) SourceK8sSourceInfoAuthorizeSecurityGroupRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SourceK8sSourceInfoAuthorizeSecurityGroupRuleOutput)
+}
+
+// SourceK8sSourceInfoAuthorizeSecurityGroupRuleArrayInput is an input type that accepts SourceK8sSourceInfoAuthorizeSecurityGroupRuleArray and SourceK8sSourceInfoAuthorizeSecurityGroupRuleArrayOutput values.
+// You can construct a concrete instance of `SourceK8sSourceInfoAuthorizeSecurityGroupRuleArrayInput` via:
+//
+//	SourceK8sSourceInfoAuthorizeSecurityGroupRuleArray{ SourceK8sSourceInfoAuthorizeSecurityGroupRuleArgs{...} }
+type SourceK8sSourceInfoAuthorizeSecurityGroupRuleArrayInput interface {
+	pulumi.Input
+
+	ToSourceK8sSourceInfoAuthorizeSecurityGroupRuleArrayOutput() SourceK8sSourceInfoAuthorizeSecurityGroupRuleArrayOutput
+	ToSourceK8sSourceInfoAuthorizeSecurityGroupRuleArrayOutputWithContext(context.Context) SourceK8sSourceInfoAuthorizeSecurityGroupRuleArrayOutput
+}
+
+type SourceK8sSourceInfoAuthorizeSecurityGroupRuleArray []SourceK8sSourceInfoAuthorizeSecurityGroupRuleInput
+
+func (SourceK8sSourceInfoAuthorizeSecurityGroupRuleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]SourceK8sSourceInfoAuthorizeSecurityGroupRule)(nil)).Elem()
+}
+
+func (i SourceK8sSourceInfoAuthorizeSecurityGroupRuleArray) ToSourceK8sSourceInfoAuthorizeSecurityGroupRuleArrayOutput() SourceK8sSourceInfoAuthorizeSecurityGroupRuleArrayOutput {
+	return i.ToSourceK8sSourceInfoAuthorizeSecurityGroupRuleArrayOutputWithContext(context.Background())
+}
+
+func (i SourceK8sSourceInfoAuthorizeSecurityGroupRuleArray) ToSourceK8sSourceInfoAuthorizeSecurityGroupRuleArrayOutputWithContext(ctx context.Context) SourceK8sSourceInfoAuthorizeSecurityGroupRuleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SourceK8sSourceInfoAuthorizeSecurityGroupRuleArrayOutput)
+}
+
+type SourceK8sSourceInfoAuthorizeSecurityGroupRuleOutput struct{ *pulumi.OutputState }
+
+func (SourceK8sSourceInfoAuthorizeSecurityGroupRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SourceK8sSourceInfoAuthorizeSecurityGroupRule)(nil)).Elem()
+}
+
+func (o SourceK8sSourceInfoAuthorizeSecurityGroupRuleOutput) ToSourceK8sSourceInfoAuthorizeSecurityGroupRuleOutput() SourceK8sSourceInfoAuthorizeSecurityGroupRuleOutput {
+	return o
+}
+
+func (o SourceK8sSourceInfoAuthorizeSecurityGroupRuleOutput) ToSourceK8sSourceInfoAuthorizeSecurityGroupRuleOutputWithContext(ctx context.Context) SourceK8sSourceInfoAuthorizeSecurityGroupRuleOutput {
+	return o
+}
+
+// The description of the security group authorization rule.
+func (o SourceK8sSourceInfoAuthorizeSecurityGroupRuleOutput) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SourceK8sSourceInfoAuthorizeSecurityGroupRule) *string { return v.Description }).(pulumi.StringPtrOutput)
+}
+
+// The port ranges to authorize, for example `8080/8082`.
+func (o SourceK8sSourceInfoAuthorizeSecurityGroupRuleOutput) PortRanges() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v SourceK8sSourceInfoAuthorizeSecurityGroupRule) []string { return v.PortRanges }).(pulumi.StringArrayOutput)
+}
+
+// The ID of the security group to authorize.
+func (o SourceK8sSourceInfoAuthorizeSecurityGroupRuleOutput) SecurityGroupId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SourceK8sSourceInfoAuthorizeSecurityGroupRule) *string { return v.SecurityGroupId }).(pulumi.StringPtrOutput)
+}
+
+type SourceK8sSourceInfoAuthorizeSecurityGroupRuleArrayOutput struct{ *pulumi.OutputState }
+
+func (SourceK8sSourceInfoAuthorizeSecurityGroupRuleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]SourceK8sSourceInfoAuthorizeSecurityGroupRule)(nil)).Elem()
+}
+
+func (o SourceK8sSourceInfoAuthorizeSecurityGroupRuleArrayOutput) ToSourceK8sSourceInfoAuthorizeSecurityGroupRuleArrayOutput() SourceK8sSourceInfoAuthorizeSecurityGroupRuleArrayOutput {
+	return o
+}
+
+func (o SourceK8sSourceInfoAuthorizeSecurityGroupRuleArrayOutput) ToSourceK8sSourceInfoAuthorizeSecurityGroupRuleArrayOutputWithContext(ctx context.Context) SourceK8sSourceInfoAuthorizeSecurityGroupRuleArrayOutput {
+	return o
+}
+
+func (o SourceK8sSourceInfoAuthorizeSecurityGroupRuleArrayOutput) Index(i pulumi.IntInput) SourceK8sSourceInfoAuthorizeSecurityGroupRuleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) SourceK8sSourceInfoAuthorizeSecurityGroupRule {
+		return vs[0].([]SourceK8sSourceInfoAuthorizeSecurityGroupRule)[vs[1].(int)]
+	}).(SourceK8sSourceInfoAuthorizeSecurityGroupRuleOutput)
+}
+
 type SourceNacosSourceInfo struct {
-	// The access address of the Nacos instance.
+	// (String) The access address of the Nacos instance.
 	Address *string `pulumi:"address"`
-	// The ID of the Nacos cluster.
+	// (String) The ID of the Nacos cluster.
 	ClusterId *string `pulumi:"clusterId"`
 	// The ID of the MSE Nacos instance.
 	InstanceId *string `pulumi:"instanceId"`
@@ -4068,9 +5006,9 @@ type SourceNacosSourceInfoInput interface {
 }
 
 type SourceNacosSourceInfoArgs struct {
-	// The access address of the Nacos instance.
+	// (String) The access address of the Nacos instance.
 	Address pulumi.StringPtrInput `pulumi:"address"`
-	// The ID of the Nacos cluster.
+	// (String) The ID of the Nacos cluster.
 	ClusterId pulumi.StringPtrInput `pulumi:"clusterId"`
 	// The ID of the MSE Nacos instance.
 	InstanceId pulumi.StringPtrInput `pulumi:"instanceId"`
@@ -4153,12 +5091,12 @@ func (o SourceNacosSourceInfoOutput) ToSourceNacosSourceInfoPtrOutputWithContext
 	}).(SourceNacosSourceInfoPtrOutput)
 }
 
-// The access address of the Nacos instance.
+// (String) The access address of the Nacos instance.
 func (o SourceNacosSourceInfoOutput) Address() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SourceNacosSourceInfo) *string { return v.Address }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the Nacos cluster.
+// (String) The ID of the Nacos cluster.
 func (o SourceNacosSourceInfoOutput) ClusterId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SourceNacosSourceInfo) *string { return v.ClusterId }).(pulumi.StringPtrOutput)
 }
@@ -4192,7 +5130,7 @@ func (o SourceNacosSourceInfoPtrOutput) Elem() SourceNacosSourceInfoOutput {
 	}).(SourceNacosSourceInfoOutput)
 }
 
-// The access address of the Nacos instance.
+// (String) The access address of the Nacos instance.
 func (o SourceNacosSourceInfoPtrOutput) Address() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *SourceNacosSourceInfo) *string {
 		if v == nil {
@@ -4202,7 +5140,7 @@ func (o SourceNacosSourceInfoPtrOutput) Address() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// The ID of the Nacos cluster.
+// (String) The ID of the Nacos cluster.
 func (o SourceNacosSourceInfoPtrOutput) ClusterId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *SourceNacosSourceInfo) *string {
 		if v == nil {
@@ -4223,25 +5161,25 @@ func (o SourceNacosSourceInfoPtrOutput) InstanceId() pulumi.StringPtrOutput {
 }
 
 type GetAiModelProvidersProvider struct {
-	// A list of AI service summaries currently bound to this model vendor. Each element contains the following attributes:
+	// A list of AI service summaries currently bound to this model vendor.
 	BoundServices []GetAiModelProvidersProviderBoundService `pulumi:"boundServices"`
-	// Model supplier presentation name.
+	// (String) Model supplier presentation name.
 	DisplayName string `pulumi:"displayName"`
 	// The ID of the AI gateway instance. The target instance must exist, belong to the current account, and be of the AI gateway type.
 	GatewayId string `pulumi:"gatewayId"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id string `pulumi:"id"`
-	// A list of model cards currently associated with the model supplier. Each element contains the following attributes:
+	// A list of model cards currently associated with the model supplier.
 	ModelCards []GetAiModelProvidersProviderModelCard `pulumi:"modelCards"`
-	// The number of model cards currently associated with the model supplier.
+	// (Int) The number of model cards currently associated with the model supplier.
 	ModelCount int `pulumi:"modelCount"`
-	// The model provider identifier.
+	// (String) The model provider identifier.
 	ModelProvider string `pulumi:"modelProvider"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	ModelProviderId string `pulumi:"modelProviderId"`
-	// The model source.
+	// (String) The model source.
 	Source string `pulumi:"source"`
-	// The last update time of the model card.
+	// (String) The last update time of the model card.
 	UpdateTime string `pulumi:"updateTime"`
 }
 
@@ -4257,25 +5195,25 @@ type GetAiModelProvidersProviderInput interface {
 }
 
 type GetAiModelProvidersProviderArgs struct {
-	// A list of AI service summaries currently bound to this model vendor. Each element contains the following attributes:
+	// A list of AI service summaries currently bound to this model vendor.
 	BoundServices GetAiModelProvidersProviderBoundServiceArrayInput `pulumi:"boundServices"`
-	// Model supplier presentation name.
+	// (String) Model supplier presentation name.
 	DisplayName pulumi.StringInput `pulumi:"displayName"`
 	// The ID of the AI gateway instance. The target instance must exist, belong to the current account, and be of the AI gateway type.
 	GatewayId pulumi.StringInput `pulumi:"gatewayId"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id pulumi.StringInput `pulumi:"id"`
-	// A list of model cards currently associated with the model supplier. Each element contains the following attributes:
+	// A list of model cards currently associated with the model supplier.
 	ModelCards GetAiModelProvidersProviderModelCardArrayInput `pulumi:"modelCards"`
-	// The number of model cards currently associated with the model supplier.
+	// (Int) The number of model cards currently associated with the model supplier.
 	ModelCount pulumi.IntInput `pulumi:"modelCount"`
-	// The model provider identifier.
+	// (String) The model provider identifier.
 	ModelProvider pulumi.StringInput `pulumi:"modelProvider"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	ModelProviderId pulumi.StringInput `pulumi:"modelProviderId"`
-	// The model source.
+	// (String) The model source.
 	Source pulumi.StringInput `pulumi:"source"`
-	// The last update time of the model card.
+	// (String) The last update time of the model card.
 	UpdateTime pulumi.StringInput `pulumi:"updateTime"`
 }
 
@@ -4330,12 +5268,12 @@ func (o GetAiModelProvidersProviderOutput) ToGetAiModelProvidersProviderOutputWi
 	return o
 }
 
-// A list of AI service summaries currently bound to this model vendor. Each element contains the following attributes:
+// A list of AI service summaries currently bound to this model vendor.
 func (o GetAiModelProvidersProviderOutput) BoundServices() GetAiModelProvidersProviderBoundServiceArrayOutput {
 	return o.ApplyT(func(v GetAiModelProvidersProvider) []GetAiModelProvidersProviderBoundService { return v.BoundServices }).(GetAiModelProvidersProviderBoundServiceArrayOutput)
 }
 
-// Model supplier presentation name.
+// (String) Model supplier presentation name.
 func (o GetAiModelProvidersProviderOutput) DisplayName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAiModelProvidersProvider) string { return v.DisplayName }).(pulumi.StringOutput)
 }
@@ -4345,37 +5283,37 @@ func (o GetAiModelProvidersProviderOutput) GatewayId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAiModelProvidersProvider) string { return v.GatewayId }).(pulumi.StringOutput)
 }
 
-// The ID of the resource supplied above.
+// (String) The ID of the resource supplied above.
 func (o GetAiModelProvidersProviderOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAiModelProvidersProvider) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of model cards currently associated with the model supplier. Each element contains the following attributes:
+// A list of model cards currently associated with the model supplier.
 func (o GetAiModelProvidersProviderOutput) ModelCards() GetAiModelProvidersProviderModelCardArrayOutput {
 	return o.ApplyT(func(v GetAiModelProvidersProvider) []GetAiModelProvidersProviderModelCard { return v.ModelCards }).(GetAiModelProvidersProviderModelCardArrayOutput)
 }
 
-// The number of model cards currently associated with the model supplier.
+// (Int) The number of model cards currently associated with the model supplier.
 func (o GetAiModelProvidersProviderOutput) ModelCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAiModelProvidersProvider) int { return v.ModelCount }).(pulumi.IntOutput)
 }
 
-// The model provider identifier.
+// (String) The model provider identifier.
 func (o GetAiModelProvidersProviderOutput) ModelProvider() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAiModelProvidersProvider) string { return v.ModelProvider }).(pulumi.StringOutput)
 }
 
-// The first ID of the resource.
+// (String) The first ID of the resource.
 func (o GetAiModelProvidersProviderOutput) ModelProviderId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAiModelProvidersProvider) string { return v.ModelProviderId }).(pulumi.StringOutput)
 }
 
-// The model source.
+// (String) The model source.
 func (o GetAiModelProvidersProviderOutput) Source() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAiModelProvidersProvider) string { return v.Source }).(pulumi.StringOutput)
 }
 
-// The last update time of the model card.
+// (String) The last update time of the model card.
 func (o GetAiModelProvidersProviderOutput) UpdateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAiModelProvidersProvider) string { return v.UpdateTime }).(pulumi.StringOutput)
 }
@@ -4401,25 +5339,25 @@ func (o GetAiModelProvidersProviderArrayOutput) Index(i pulumi.IntInput) GetAiMo
 }
 
 type GetAiModelProvidersProviderBoundService struct {
-	// The express type of the AI service.
+	// (String) The express type of the AI service.
 	ExpressType string `pulumi:"expressType"`
-	// The group name of the AI service.
+	// (String) The group name of the AI service.
 	GroupName string `pulumi:"groupName"`
-	// The name of the AI service.
+	// (String) The name of the AI service.
 	Name string `pulumi:"name"`
-	// The namespace of the AI service.
+	// (String) The namespace of the AI service.
 	Namespace string `pulumi:"namespace"`
-	// The PAI workspace ID.
+	// (String) The PAI workspace ID.
 	PaiWorkspaceId string `pulumi:"paiWorkspaceId"`
-	// The PAI workspace name.
+	// (String) The PAI workspace name.
 	PaiWorkspaceName string `pulumi:"paiWorkspaceName"`
-	// The qualifier of the AI service.
+	// (String) The qualifier of the AI service.
 	Qualifier string `pulumi:"qualifier"`
-	// The ID of the AI service.
+	// (String) The ID of the AI service.
 	ServiceId string `pulumi:"serviceId"`
-	// The source type of the AI service.
+	// (String) The source type of the AI service.
 	SourceType string `pulumi:"sourceType"`
-	// The status of the AI service.
+	// (String) The status of the AI service.
 	Status string `pulumi:"status"`
 }
 
@@ -4435,25 +5373,25 @@ type GetAiModelProvidersProviderBoundServiceInput interface {
 }
 
 type GetAiModelProvidersProviderBoundServiceArgs struct {
-	// The express type of the AI service.
+	// (String) The express type of the AI service.
 	ExpressType pulumi.StringInput `pulumi:"expressType"`
-	// The group name of the AI service.
+	// (String) The group name of the AI service.
 	GroupName pulumi.StringInput `pulumi:"groupName"`
-	// The name of the AI service.
+	// (String) The name of the AI service.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The namespace of the AI service.
+	// (String) The namespace of the AI service.
 	Namespace pulumi.StringInput `pulumi:"namespace"`
-	// The PAI workspace ID.
+	// (String) The PAI workspace ID.
 	PaiWorkspaceId pulumi.StringInput `pulumi:"paiWorkspaceId"`
-	// The PAI workspace name.
+	// (String) The PAI workspace name.
 	PaiWorkspaceName pulumi.StringInput `pulumi:"paiWorkspaceName"`
-	// The qualifier of the AI service.
+	// (String) The qualifier of the AI service.
 	Qualifier pulumi.StringInput `pulumi:"qualifier"`
-	// The ID of the AI service.
+	// (String) The ID of the AI service.
 	ServiceId pulumi.StringInput `pulumi:"serviceId"`
-	// The source type of the AI service.
+	// (String) The source type of the AI service.
 	SourceType pulumi.StringInput `pulumi:"sourceType"`
-	// The status of the AI service.
+	// (String) The status of the AI service.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -4508,52 +5446,52 @@ func (o GetAiModelProvidersProviderBoundServiceOutput) ToGetAiModelProvidersProv
 	return o
 }
 
-// The express type of the AI service.
+// (String) The express type of the AI service.
 func (o GetAiModelProvidersProviderBoundServiceOutput) ExpressType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAiModelProvidersProviderBoundService) string { return v.ExpressType }).(pulumi.StringOutput)
 }
 
-// The group name of the AI service.
+// (String) The group name of the AI service.
 func (o GetAiModelProvidersProviderBoundServiceOutput) GroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAiModelProvidersProviderBoundService) string { return v.GroupName }).(pulumi.StringOutput)
 }
 
-// The name of the AI service.
+// (String) The name of the AI service.
 func (o GetAiModelProvidersProviderBoundServiceOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAiModelProvidersProviderBoundService) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The namespace of the AI service.
+// (String) The namespace of the AI service.
 func (o GetAiModelProvidersProviderBoundServiceOutput) Namespace() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAiModelProvidersProviderBoundService) string { return v.Namespace }).(pulumi.StringOutput)
 }
 
-// The PAI workspace ID.
+// (String) The PAI workspace ID.
 func (o GetAiModelProvidersProviderBoundServiceOutput) PaiWorkspaceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAiModelProvidersProviderBoundService) string { return v.PaiWorkspaceId }).(pulumi.StringOutput)
 }
 
-// The PAI workspace name.
+// (String) The PAI workspace name.
 func (o GetAiModelProvidersProviderBoundServiceOutput) PaiWorkspaceName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAiModelProvidersProviderBoundService) string { return v.PaiWorkspaceName }).(pulumi.StringOutput)
 }
 
-// The qualifier of the AI service.
+// (String) The qualifier of the AI service.
 func (o GetAiModelProvidersProviderBoundServiceOutput) Qualifier() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAiModelProvidersProviderBoundService) string { return v.Qualifier }).(pulumi.StringOutput)
 }
 
-// The ID of the AI service.
+// (String) The ID of the AI service.
 func (o GetAiModelProvidersProviderBoundServiceOutput) ServiceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAiModelProvidersProviderBoundService) string { return v.ServiceId }).(pulumi.StringOutput)
 }
 
-// The source type of the AI service.
+// (String) The source type of the AI service.
 func (o GetAiModelProvidersProviderBoundServiceOutput) SourceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAiModelProvidersProviderBoundService) string { return v.SourceType }).(pulumi.StringOutput)
 }
 
-// The status of the AI service.
+// (String) The status of the AI service.
 func (o GetAiModelProvidersProviderBoundServiceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAiModelProvidersProviderBoundService) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -4581,15 +5519,15 @@ func (o GetAiModelProvidersProviderBoundServiceArrayOutput) Index(i pulumi.IntIn
 type GetAiModelProvidersProviderModelCard struct {
 	// The ID of the AI gateway instance. The target instance must exist, belong to the current account, and be of the AI gateway type.
 	GatewayId string `pulumi:"gatewayId"`
-	// The ID of the model card.
+	// (String) The ID of the model card.
 	ModelCardId string `pulumi:"modelCardId"`
-	// The model name.
+	// (String) The model name.
 	ModelName string `pulumi:"modelName"`
-	// The model provider identifier.
+	// (String) The model provider identifier.
 	ModelProvider string `pulumi:"modelProvider"`
-	// The model source.
+	// (String) The model source.
 	Source string `pulumi:"source"`
-	// The last update time of the model card.
+	// (String) The last update time of the model card.
 	UpdateTime string `pulumi:"updateTime"`
 }
 
@@ -4607,15 +5545,15 @@ type GetAiModelProvidersProviderModelCardInput interface {
 type GetAiModelProvidersProviderModelCardArgs struct {
 	// The ID of the AI gateway instance. The target instance must exist, belong to the current account, and be of the AI gateway type.
 	GatewayId pulumi.StringInput `pulumi:"gatewayId"`
-	// The ID of the model card.
+	// (String) The ID of the model card.
 	ModelCardId pulumi.StringInput `pulumi:"modelCardId"`
-	// The model name.
+	// (String) The model name.
 	ModelName pulumi.StringInput `pulumi:"modelName"`
-	// The model provider identifier.
+	// (String) The model provider identifier.
 	ModelProvider pulumi.StringInput `pulumi:"modelProvider"`
-	// The model source.
+	// (String) The model source.
 	Source pulumi.StringInput `pulumi:"source"`
-	// The last update time of the model card.
+	// (String) The last update time of the model card.
 	UpdateTime pulumi.StringInput `pulumi:"updateTime"`
 }
 
@@ -4675,27 +5613,27 @@ func (o GetAiModelProvidersProviderModelCardOutput) GatewayId() pulumi.StringOut
 	return o.ApplyT(func(v GetAiModelProvidersProviderModelCard) string { return v.GatewayId }).(pulumi.StringOutput)
 }
 
-// The ID of the model card.
+// (String) The ID of the model card.
 func (o GetAiModelProvidersProviderModelCardOutput) ModelCardId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAiModelProvidersProviderModelCard) string { return v.ModelCardId }).(pulumi.StringOutput)
 }
 
-// The model name.
+// (String) The model name.
 func (o GetAiModelProvidersProviderModelCardOutput) ModelName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAiModelProvidersProviderModelCard) string { return v.ModelName }).(pulumi.StringOutput)
 }
 
-// The model provider identifier.
+// (String) The model provider identifier.
 func (o GetAiModelProvidersProviderModelCardOutput) ModelProvider() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAiModelProvidersProviderModelCard) string { return v.ModelProvider }).(pulumi.StringOutput)
 }
 
-// The model source.
+// (String) The model source.
 func (o GetAiModelProvidersProviderModelCardOutput) Source() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAiModelProvidersProviderModelCard) string { return v.Source }).(pulumi.StringOutput)
 }
 
-// The last update time of the model card.
+// (String) The last update time of the model card.
 func (o GetAiModelProvidersProviderModelCardOutput) UpdateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAiModelProvidersProviderModelCard) string { return v.UpdateTime }).(pulumi.StringOutput)
 }
@@ -4720,36 +5658,187 @@ func (o GetAiModelProvidersProviderModelCardArrayOutput) Index(i pulumi.IntInput
 	}).(GetAiModelProvidersProviderModelCardOutput)
 }
 
-type GetDomainsDomain struct {
-	// **NOTE:** This field is only available when `enableDetails` is `true`. CA certificate identifier.
-	CaCertIdentifier string `pulumi:"caCertIdentifier"`
-	// tls cert identifier.
-	CertIdentifier string `pulumi:"certIdentifier"`
-	// client CA certificate.
-	ClientCaCert string `pulumi:"clientCaCert"`
-	// domain id.
-	DomainId string `pulumi:"domainId"`
-	// domain name.
-	DomainName string `pulumi:"domainName"`
-	// domain scope.
-	DomainScope string `pulumi:"domainScope"`
-	// Set the HTTPS protocol type and whether to enable forced HTTPS redirection.
-	ForceHttps bool `pulumi:"forceHttps"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. Whether to enable http2 settings.
-	Http2Option string `pulumi:"http2Option"`
-	// The ID of the resource supplied above.
+type GetConsumerGroupsGroup struct {
+	// The number of consumers in the consumer group.
+	ConsumerCount int `pulumi:"consumerCount"`
+	// The consumer group ID.
+	ConsumerGroupId string `pulumi:"consumerGroupId"`
+	// The creation timestamp of the consumer group.
+	CreateTimestamp int `pulumi:"createTimestamp"`
+	// The consumer group description.
+	Description string `pulumi:"description"`
+	// The type of the gateway. Valid values: `API`, `AI`. The ListConsumerGroups API requires this parameter.
+	GatewayType string `pulumi:"gatewayType"`
+	// The ID of the Consumer Group.
 	Id string `pulumi:"id"`
-	// Whether to enable mTLS mutual authentication.
+	// The consumer group name.
+	Name string `pulumi:"name"`
+}
+
+// GetConsumerGroupsGroupInput is an input type that accepts GetConsumerGroupsGroupArgs and GetConsumerGroupsGroupOutput values.
+// You can construct a concrete instance of `GetConsumerGroupsGroupInput` via:
+//
+//	GetConsumerGroupsGroupArgs{...}
+type GetConsumerGroupsGroupInput interface {
+	pulumi.Input
+
+	ToGetConsumerGroupsGroupOutput() GetConsumerGroupsGroupOutput
+	ToGetConsumerGroupsGroupOutputWithContext(context.Context) GetConsumerGroupsGroupOutput
+}
+
+type GetConsumerGroupsGroupArgs struct {
+	// The number of consumers in the consumer group.
+	ConsumerCount pulumi.IntInput `pulumi:"consumerCount"`
+	// The consumer group ID.
+	ConsumerGroupId pulumi.StringInput `pulumi:"consumerGroupId"`
+	// The creation timestamp of the consumer group.
+	CreateTimestamp pulumi.IntInput `pulumi:"createTimestamp"`
+	// The consumer group description.
+	Description pulumi.StringInput `pulumi:"description"`
+	// The type of the gateway. Valid values: `API`, `AI`. The ListConsumerGroups API requires this parameter.
+	GatewayType pulumi.StringInput `pulumi:"gatewayType"`
+	// The ID of the Consumer Group.
+	Id pulumi.StringInput `pulumi:"id"`
+	// The consumer group name.
+	Name pulumi.StringInput `pulumi:"name"`
+}
+
+func (GetConsumerGroupsGroupArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConsumerGroupsGroup)(nil)).Elem()
+}
+
+func (i GetConsumerGroupsGroupArgs) ToGetConsumerGroupsGroupOutput() GetConsumerGroupsGroupOutput {
+	return i.ToGetConsumerGroupsGroupOutputWithContext(context.Background())
+}
+
+func (i GetConsumerGroupsGroupArgs) ToGetConsumerGroupsGroupOutputWithContext(ctx context.Context) GetConsumerGroupsGroupOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConsumerGroupsGroupOutput)
+}
+
+// GetConsumerGroupsGroupArrayInput is an input type that accepts GetConsumerGroupsGroupArray and GetConsumerGroupsGroupArrayOutput values.
+// You can construct a concrete instance of `GetConsumerGroupsGroupArrayInput` via:
+//
+//	GetConsumerGroupsGroupArray{ GetConsumerGroupsGroupArgs{...} }
+type GetConsumerGroupsGroupArrayInput interface {
+	pulumi.Input
+
+	ToGetConsumerGroupsGroupArrayOutput() GetConsumerGroupsGroupArrayOutput
+	ToGetConsumerGroupsGroupArrayOutputWithContext(context.Context) GetConsumerGroupsGroupArrayOutput
+}
+
+type GetConsumerGroupsGroupArray []GetConsumerGroupsGroupInput
+
+func (GetConsumerGroupsGroupArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConsumerGroupsGroup)(nil)).Elem()
+}
+
+func (i GetConsumerGroupsGroupArray) ToGetConsumerGroupsGroupArrayOutput() GetConsumerGroupsGroupArrayOutput {
+	return i.ToGetConsumerGroupsGroupArrayOutputWithContext(context.Background())
+}
+
+func (i GetConsumerGroupsGroupArray) ToGetConsumerGroupsGroupArrayOutputWithContext(ctx context.Context) GetConsumerGroupsGroupArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConsumerGroupsGroupArrayOutput)
+}
+
+type GetConsumerGroupsGroupOutput struct{ *pulumi.OutputState }
+
+func (GetConsumerGroupsGroupOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConsumerGroupsGroup)(nil)).Elem()
+}
+
+func (o GetConsumerGroupsGroupOutput) ToGetConsumerGroupsGroupOutput() GetConsumerGroupsGroupOutput {
+	return o
+}
+
+func (o GetConsumerGroupsGroupOutput) ToGetConsumerGroupsGroupOutputWithContext(ctx context.Context) GetConsumerGroupsGroupOutput {
+	return o
+}
+
+// The number of consumers in the consumer group.
+func (o GetConsumerGroupsGroupOutput) ConsumerCount() pulumi.IntOutput {
+	return o.ApplyT(func(v GetConsumerGroupsGroup) int { return v.ConsumerCount }).(pulumi.IntOutput)
+}
+
+// The consumer group ID.
+func (o GetConsumerGroupsGroupOutput) ConsumerGroupId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetConsumerGroupsGroup) string { return v.ConsumerGroupId }).(pulumi.StringOutput)
+}
+
+// The creation timestamp of the consumer group.
+func (o GetConsumerGroupsGroupOutput) CreateTimestamp() pulumi.IntOutput {
+	return o.ApplyT(func(v GetConsumerGroupsGroup) int { return v.CreateTimestamp }).(pulumi.IntOutput)
+}
+
+// The consumer group description.
+func (o GetConsumerGroupsGroupOutput) Description() pulumi.StringOutput {
+	return o.ApplyT(func(v GetConsumerGroupsGroup) string { return v.Description }).(pulumi.StringOutput)
+}
+
+// The type of the gateway. Valid values: `API`, `AI`. The ListConsumerGroups API requires this parameter.
+func (o GetConsumerGroupsGroupOutput) GatewayType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetConsumerGroupsGroup) string { return v.GatewayType }).(pulumi.StringOutput)
+}
+
+// The ID of the Consumer Group.
+func (o GetConsumerGroupsGroupOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetConsumerGroupsGroup) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// The consumer group name.
+func (o GetConsumerGroupsGroupOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetConsumerGroupsGroup) string { return v.Name }).(pulumi.StringOutput)
+}
+
+type GetConsumerGroupsGroupArrayOutput struct{ *pulumi.OutputState }
+
+func (GetConsumerGroupsGroupArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConsumerGroupsGroup)(nil)).Elem()
+}
+
+func (o GetConsumerGroupsGroupArrayOutput) ToGetConsumerGroupsGroupArrayOutput() GetConsumerGroupsGroupArrayOutput {
+	return o
+}
+
+func (o GetConsumerGroupsGroupArrayOutput) ToGetConsumerGroupsGroupArrayOutputWithContext(ctx context.Context) GetConsumerGroupsGroupArrayOutput {
+	return o
+}
+
+func (o GetConsumerGroupsGroupArrayOutput) Index(i pulumi.IntInput) GetConsumerGroupsGroupOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetConsumerGroupsGroup {
+		return vs[0].([]GetConsumerGroupsGroup)[vs[1].(int)]
+	}).(GetConsumerGroupsGroupOutput)
+}
+
+type GetDomainsDomain struct {
+	// (String) CA certificate identifier.
+	CaCertIdentifier string `pulumi:"caCertIdentifier"`
+	// (String) tls cert identifier.
+	CertIdentifier string `pulumi:"certIdentifier"`
+	// (String) client CA certificate.
+	ClientCaCert string `pulumi:"clientCaCert"`
+	// (String) domain id.
+	DomainId string `pulumi:"domainId"`
+	// (String) domain name.
+	DomainName string `pulumi:"domainName"`
+	// (String) domain scope.
+	DomainScope string `pulumi:"domainScope"`
+	// (Bool) Set the HTTPS protocol type and whether to enable forced HTTPS redirection.
+	ForceHttps bool `pulumi:"forceHttps"`
+	// (String) Whether to enable http2 settings.
+	Http2Option string `pulumi:"http2Option"`
+	// (String) The ID of the resource supplied above.
+	Id string `pulumi:"id"`
+	// (Bool) Whether to enable mTLS mutual authentication.
 	MTlsEnabled bool `pulumi:"mTlsEnabled"`
-	// Protocol, HTTP/HTTPS.
+	// (String) Protocol, HTTP/HTTPS.
 	Protocol string `pulumi:"protocol"`
 	// The ID of the resource group
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. TlsCipherSuitesConfig.
+	// TlsCipherSuitesConfig.
 	TlsCipherSuitesConfigs []GetDomainsDomainTlsCipherSuitesConfig `pulumi:"tlsCipherSuitesConfigs"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The maximum version of the TLS protocol.
+	// (String) The maximum version of the TLS protocol.
 	TlsMax string `pulumi:"tlsMax"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The minimum version of the TLS protocol.
+	// (String) The minimum version of the TLS protocol.
 	TlsMin string `pulumi:"tlsMin"`
 }
 
@@ -4765,35 +5854,35 @@ type GetDomainsDomainInput interface {
 }
 
 type GetDomainsDomainArgs struct {
-	// **NOTE:** This field is only available when `enableDetails` is `true`. CA certificate identifier.
+	// (String) CA certificate identifier.
 	CaCertIdentifier pulumi.StringInput `pulumi:"caCertIdentifier"`
-	// tls cert identifier.
+	// (String) tls cert identifier.
 	CertIdentifier pulumi.StringInput `pulumi:"certIdentifier"`
-	// client CA certificate.
+	// (String) client CA certificate.
 	ClientCaCert pulumi.StringInput `pulumi:"clientCaCert"`
-	// domain id.
+	// (String) domain id.
 	DomainId pulumi.StringInput `pulumi:"domainId"`
-	// domain name.
+	// (String) domain name.
 	DomainName pulumi.StringInput `pulumi:"domainName"`
-	// domain scope.
+	// (String) domain scope.
 	DomainScope pulumi.StringInput `pulumi:"domainScope"`
-	// Set the HTTPS protocol type and whether to enable forced HTTPS redirection.
+	// (Bool) Set the HTTPS protocol type and whether to enable forced HTTPS redirection.
 	ForceHttps pulumi.BoolInput `pulumi:"forceHttps"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. Whether to enable http2 settings.
+	// (String) Whether to enable http2 settings.
 	Http2Option pulumi.StringInput `pulumi:"http2Option"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Whether to enable mTLS mutual authentication.
+	// (Bool) Whether to enable mTLS mutual authentication.
 	MTlsEnabled pulumi.BoolInput `pulumi:"mTlsEnabled"`
-	// Protocol, HTTP/HTTPS.
+	// (String) Protocol, HTTP/HTTPS.
 	Protocol pulumi.StringInput `pulumi:"protocol"`
 	// The ID of the resource group
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. TlsCipherSuitesConfig.
+	// TlsCipherSuitesConfig.
 	TlsCipherSuitesConfigs GetDomainsDomainTlsCipherSuitesConfigArrayInput `pulumi:"tlsCipherSuitesConfigs"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The maximum version of the TLS protocol.
+	// (String) The maximum version of the TLS protocol.
 	TlsMax pulumi.StringInput `pulumi:"tlsMax"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The minimum version of the TLS protocol.
+	// (String) The minimum version of the TLS protocol.
 	TlsMin pulumi.StringInput `pulumi:"tlsMin"`
 }
 
@@ -4848,57 +5937,57 @@ func (o GetDomainsDomainOutput) ToGetDomainsDomainOutputWithContext(ctx context.
 	return o
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. CA certificate identifier.
+// (String) CA certificate identifier.
 func (o GetDomainsDomainOutput) CaCertIdentifier() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.CaCertIdentifier }).(pulumi.StringOutput)
 }
 
-// tls cert identifier.
+// (String) tls cert identifier.
 func (o GetDomainsDomainOutput) CertIdentifier() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.CertIdentifier }).(pulumi.StringOutput)
 }
 
-// client CA certificate.
+// (String) client CA certificate.
 func (o GetDomainsDomainOutput) ClientCaCert() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.ClientCaCert }).(pulumi.StringOutput)
 }
 
-// domain id.
+// (String) domain id.
 func (o GetDomainsDomainOutput) DomainId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.DomainId }).(pulumi.StringOutput)
 }
 
-// domain name.
+// (String) domain name.
 func (o GetDomainsDomainOutput) DomainName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.DomainName }).(pulumi.StringOutput)
 }
 
-// domain scope.
+// (String) domain scope.
 func (o GetDomainsDomainOutput) DomainScope() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.DomainScope }).(pulumi.StringOutput)
 }
 
-// Set the HTTPS protocol type and whether to enable forced HTTPS redirection.
+// (Bool) Set the HTTPS protocol type and whether to enable forced HTTPS redirection.
 func (o GetDomainsDomainOutput) ForceHttps() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetDomainsDomain) bool { return v.ForceHttps }).(pulumi.BoolOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. Whether to enable http2 settings.
+// (String) Whether to enable http2 settings.
 func (o GetDomainsDomainOutput) Http2Option() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.Http2Option }).(pulumi.StringOutput)
 }
 
-// The ID of the resource supplied above.
+// (String) The ID of the resource supplied above.
 func (o GetDomainsDomainOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Whether to enable mTLS mutual authentication.
+// (Bool) Whether to enable mTLS mutual authentication.
 func (o GetDomainsDomainOutput) MTlsEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetDomainsDomain) bool { return v.MTlsEnabled }).(pulumi.BoolOutput)
 }
 
-// Protocol, HTTP/HTTPS.
+// (String) Protocol, HTTP/HTTPS.
 func (o GetDomainsDomainOutput) Protocol() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.Protocol }).(pulumi.StringOutput)
 }
@@ -4908,17 +5997,17 @@ func (o GetDomainsDomainOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. TlsCipherSuitesConfig.
+// TlsCipherSuitesConfig.
 func (o GetDomainsDomainOutput) TlsCipherSuitesConfigs() GetDomainsDomainTlsCipherSuitesConfigArrayOutput {
 	return o.ApplyT(func(v GetDomainsDomain) []GetDomainsDomainTlsCipherSuitesConfig { return v.TlsCipherSuitesConfigs }).(GetDomainsDomainTlsCipherSuitesConfigArrayOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The maximum version of the TLS protocol.
+// (String) The maximum version of the TLS protocol.
 func (o GetDomainsDomainOutput) TlsMax() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.TlsMax }).(pulumi.StringOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The minimum version of the TLS protocol.
+// (String) The minimum version of the TLS protocol.
 func (o GetDomainsDomainOutput) TlsMin() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.TlsMin }).(pulumi.StringOutput)
 }
@@ -4944,7 +6033,7 @@ func (o GetDomainsDomainArrayOutput) Index(i pulumi.IntInput) GetDomainsDomainOu
 }
 
 type GetDomainsDomainTlsCipherSuitesConfig struct {
-	// config type, Default or Custom.
+	// (String) config type, Default or Custom.
 	ConfigType string `pulumi:"configType"`
 	// tls Cipher Suite.
 	TlsCipherSuites []GetDomainsDomainTlsCipherSuitesConfigTlsCipherSuite `pulumi:"tlsCipherSuites"`
@@ -4962,7 +6051,7 @@ type GetDomainsDomainTlsCipherSuitesConfigInput interface {
 }
 
 type GetDomainsDomainTlsCipherSuitesConfigArgs struct {
-	// config type, Default or Custom.
+	// (String) config type, Default or Custom.
 	ConfigType pulumi.StringInput `pulumi:"configType"`
 	// tls Cipher Suite.
 	TlsCipherSuites GetDomainsDomainTlsCipherSuitesConfigTlsCipherSuiteArrayInput `pulumi:"tlsCipherSuites"`
@@ -5019,7 +6108,7 @@ func (o GetDomainsDomainTlsCipherSuitesConfigOutput) ToGetDomainsDomainTlsCipher
 	return o
 }
 
-// config type, Default or Custom.
+// (String) config type, Default or Custom.
 func (o GetDomainsDomainTlsCipherSuitesConfigOutput) ConfigType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomainTlsCipherSuitesConfig) string { return v.ConfigType }).(pulumi.StringOutput)
 }
@@ -5052,9 +6141,9 @@ func (o GetDomainsDomainTlsCipherSuitesConfigArrayOutput) Index(i pulumi.IntInpu
 }
 
 type GetDomainsDomainTlsCipherSuitesConfigTlsCipherSuite struct {
-	// cipher suite name.
+	// (String) cipher suite name.
 	Name string `pulumi:"name"`
-	// support versions.
+	// (List) support versions.
 	SupportVersions []string `pulumi:"supportVersions"`
 }
 
@@ -5070,9 +6159,9 @@ type GetDomainsDomainTlsCipherSuitesConfigTlsCipherSuiteInput interface {
 }
 
 type GetDomainsDomainTlsCipherSuitesConfigTlsCipherSuiteArgs struct {
-	// cipher suite name.
+	// (String) cipher suite name.
 	Name pulumi.StringInput `pulumi:"name"`
-	// support versions.
+	// (List) support versions.
 	SupportVersions pulumi.StringArrayInput `pulumi:"supportVersions"`
 }
 
@@ -5127,12 +6216,12 @@ func (o GetDomainsDomainTlsCipherSuitesConfigTlsCipherSuiteOutput) ToGetDomainsD
 	return o
 }
 
-// cipher suite name.
+// (String) cipher suite name.
 func (o GetDomainsDomainTlsCipherSuitesConfigTlsCipherSuiteOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomainTlsCipherSuitesConfigTlsCipherSuite) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// support versions.
+// (List) support versions.
 func (o GetDomainsDomainTlsCipherSuitesConfigTlsCipherSuiteOutput) SupportVersions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDomainsDomainTlsCipherSuitesConfigTlsCipherSuite) []string { return v.SupportVersions }).(pulumi.StringArrayOutput)
 }
@@ -5158,49 +6247,49 @@ func (o GetDomainsDomainTlsCipherSuitesConfigTlsCipherSuiteArrayOutput) Index(i 
 }
 
 type GetGatewaysGateway struct {
-	// The source from which the gateway was created.
+	// (String) The source from which the gateway was created.
 	CreateFrom string `pulumi:"createFrom"`
-	// Creation timestamp.
+	// (Int) Creation timestamp.
 	CreateTime int `pulumi:"createTime"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The list of environments associated with the gateway.
+	// The list of environments associated with the gateway.
 	Environments []GetGatewaysGatewayEnvironment `pulumi:"environments"`
-	// Timestamp indicating when the subscription expires.
+	// (Int) Timestamp indicating when the subscription expires.
 	ExpireTime int `pulumi:"expireTime"`
-	// Gateway instance edition:.
+	// (String) Gateway instance edition:.
 	GatewayEdition string `pulumi:"gatewayEdition"`
 	// Cloud-native API gateway ID.
 	GatewayId string `pulumi:"gatewayId"`
 	// The name of the gateway.
 	GatewayName string `pulumi:"gatewayName"`
-	// The gateway type.
+	// (String) The gateway type.
 	GatewayType string `pulumi:"gatewayType"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id string `pulumi:"id"`
 	// The list of Gateway ingress addresses.
 	LoadBalancers []GetGatewaysGatewayLoadBalancer `pulumi:"loadBalancers"`
-	// Payment type:.
+	// (String) Payment type:.
 	PaymentType string `pulumi:"paymentType"`
 	// The ID of the resource group.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
 	// Security group of the gateway.
 	SecurityGroups []GetGatewaysGatewaySecurityGroup `pulumi:"securityGroups"`
-	// Gateway specification:.
+	// (String) Gateway specification:.
 	Spec string `pulumi:"spec"`
-	// Gateway status:.
+	// (String) Load balancer status:.
 	Status string `pulumi:"status"`
 	// List of second-level domain names.
 	SubDomainInfos []GetGatewaysGatewaySubDomainInfo `pulumi:"subDomainInfos"`
 	// The tag of the resource.
 	Tags map[string]string `pulumi:"tags"`
-	// The target version of the gateway instance.
+	// (String) The target version of the gateway instance.
 	TargetVersion string `pulumi:"targetVersion"`
-	// The timestamp when the resource was last updated.
+	// (Int) The timestamp when the resource was last updated.
 	UpdateTime int `pulumi:"updateTime"`
-	// The current running version of the gateway instance.
+	// (String) The current running version of the gateway instance.
 	Version string `pulumi:"version"`
 	// The Virtual Private Cloud (VPC) associated with the gateway.
 	Vpcs []GetGatewaysGatewayVpc `pulumi:"vpcs"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The vSwitch associated with the gateway.
+	// The vSwitch associated with the gateway.
 	Vswitches []GetGatewaysGatewayVswitch `pulumi:"vswitches"`
 	// The list of zones associated with the gateway.
 	Zones []GetGatewaysGatewayZone `pulumi:"zones"`
@@ -5218,49 +6307,49 @@ type GetGatewaysGatewayInput interface {
 }
 
 type GetGatewaysGatewayArgs struct {
-	// The source from which the gateway was created.
+	// (String) The source from which the gateway was created.
 	CreateFrom pulumi.StringInput `pulumi:"createFrom"`
-	// Creation timestamp.
+	// (Int) Creation timestamp.
 	CreateTime pulumi.IntInput `pulumi:"createTime"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The list of environments associated with the gateway.
+	// The list of environments associated with the gateway.
 	Environments GetGatewaysGatewayEnvironmentArrayInput `pulumi:"environments"`
-	// Timestamp indicating when the subscription expires.
+	// (Int) Timestamp indicating when the subscription expires.
 	ExpireTime pulumi.IntInput `pulumi:"expireTime"`
-	// Gateway instance edition:.
+	// (String) Gateway instance edition:.
 	GatewayEdition pulumi.StringInput `pulumi:"gatewayEdition"`
 	// Cloud-native API gateway ID.
 	GatewayId pulumi.StringInput `pulumi:"gatewayId"`
 	// The name of the gateway.
 	GatewayName pulumi.StringInput `pulumi:"gatewayName"`
-	// The gateway type.
+	// (String) The gateway type.
 	GatewayType pulumi.StringInput `pulumi:"gatewayType"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The list of Gateway ingress addresses.
 	LoadBalancers GetGatewaysGatewayLoadBalancerArrayInput `pulumi:"loadBalancers"`
-	// Payment type:.
+	// (String) Payment type:.
 	PaymentType pulumi.StringInput `pulumi:"paymentType"`
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
 	// Security group of the gateway.
 	SecurityGroups GetGatewaysGatewaySecurityGroupArrayInput `pulumi:"securityGroups"`
-	// Gateway specification:.
+	// (String) Gateway specification:.
 	Spec pulumi.StringInput `pulumi:"spec"`
-	// Gateway status:.
+	// (String) Load balancer status:.
 	Status pulumi.StringInput `pulumi:"status"`
 	// List of second-level domain names.
 	SubDomainInfos GetGatewaysGatewaySubDomainInfoArrayInput `pulumi:"subDomainInfos"`
 	// The tag of the resource.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
-	// The target version of the gateway instance.
+	// (String) The target version of the gateway instance.
 	TargetVersion pulumi.StringInput `pulumi:"targetVersion"`
-	// The timestamp when the resource was last updated.
+	// (Int) The timestamp when the resource was last updated.
 	UpdateTime pulumi.IntInput `pulumi:"updateTime"`
-	// The current running version of the gateway instance.
+	// (String) The current running version of the gateway instance.
 	Version pulumi.StringInput `pulumi:"version"`
 	// The Virtual Private Cloud (VPC) associated with the gateway.
 	Vpcs GetGatewaysGatewayVpcArrayInput `pulumi:"vpcs"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The vSwitch associated with the gateway.
+	// The vSwitch associated with the gateway.
 	Vswitches GetGatewaysGatewayVswitchArrayInput `pulumi:"vswitches"`
 	// The list of zones associated with the gateway.
 	Zones GetGatewaysGatewayZoneArrayInput `pulumi:"zones"`
@@ -5317,27 +6406,27 @@ func (o GetGatewaysGatewayOutput) ToGetGatewaysGatewayOutputWithContext(ctx cont
 	return o
 }
 
-// The source from which the gateway was created.
+// (String) The source from which the gateway was created.
 func (o GetGatewaysGatewayOutput) CreateFrom() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.CreateFrom }).(pulumi.StringOutput)
 }
 
-// Creation timestamp.
+// (Int) Creation timestamp.
 func (o GetGatewaysGatewayOutput) CreateTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) int { return v.CreateTime }).(pulumi.IntOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The list of environments associated with the gateway.
+// The list of environments associated with the gateway.
 func (o GetGatewaysGatewayOutput) Environments() GetGatewaysGatewayEnvironmentArrayOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) []GetGatewaysGatewayEnvironment { return v.Environments }).(GetGatewaysGatewayEnvironmentArrayOutput)
 }
 
-// Timestamp indicating when the subscription expires.
+// (Int) Timestamp indicating when the subscription expires.
 func (o GetGatewaysGatewayOutput) ExpireTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) int { return v.ExpireTime }).(pulumi.IntOutput)
 }
 
-// Gateway instance edition:.
+// (String) Gateway instance edition:.
 func (o GetGatewaysGatewayOutput) GatewayEdition() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.GatewayEdition }).(pulumi.StringOutput)
 }
@@ -5352,12 +6441,12 @@ func (o GetGatewaysGatewayOutput) GatewayName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.GatewayName }).(pulumi.StringOutput)
 }
 
-// The gateway type.
+// (String) The gateway type.
 func (o GetGatewaysGatewayOutput) GatewayType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.GatewayType }).(pulumi.StringOutput)
 }
 
-// The ID of the resource supplied above.
+// (String) The ID of the resource supplied above.
 func (o GetGatewaysGatewayOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -5367,7 +6456,7 @@ func (o GetGatewaysGatewayOutput) LoadBalancers() GetGatewaysGatewayLoadBalancer
 	return o.ApplyT(func(v GetGatewaysGateway) []GetGatewaysGatewayLoadBalancer { return v.LoadBalancers }).(GetGatewaysGatewayLoadBalancerArrayOutput)
 }
 
-// Payment type:.
+// (String) Payment type:.
 func (o GetGatewaysGatewayOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.PaymentType }).(pulumi.StringOutput)
 }
@@ -5382,12 +6471,12 @@ func (o GetGatewaysGatewayOutput) SecurityGroups() GetGatewaysGatewaySecurityGro
 	return o.ApplyT(func(v GetGatewaysGateway) []GetGatewaysGatewaySecurityGroup { return v.SecurityGroups }).(GetGatewaysGatewaySecurityGroupArrayOutput)
 }
 
-// Gateway specification:.
+// (String) Gateway specification:.
 func (o GetGatewaysGatewayOutput) Spec() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.Spec }).(pulumi.StringOutput)
 }
 
-// Gateway status:.
+// (String) Load balancer status:.
 func (o GetGatewaysGatewayOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -5402,17 +6491,17 @@ func (o GetGatewaysGatewayOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The target version of the gateway instance.
+// (String) The target version of the gateway instance.
 func (o GetGatewaysGatewayOutput) TargetVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.TargetVersion }).(pulumi.StringOutput)
 }
 
-// The timestamp when the resource was last updated.
+// (Int) The timestamp when the resource was last updated.
 func (o GetGatewaysGatewayOutput) UpdateTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) int { return v.UpdateTime }).(pulumi.IntOutput)
 }
 
-// The current running version of the gateway instance.
+// (String) The current running version of the gateway instance.
 func (o GetGatewaysGatewayOutput) Version() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.Version }).(pulumi.StringOutput)
 }
@@ -5422,7 +6511,7 @@ func (o GetGatewaysGatewayOutput) Vpcs() GetGatewaysGatewayVpcArrayOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) []GetGatewaysGatewayVpc { return v.Vpcs }).(GetGatewaysGatewayVpcArrayOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The vSwitch associated with the gateway.
+// The vSwitch associated with the gateway.
 func (o GetGatewaysGatewayOutput) Vswitches() GetGatewaysGatewayVswitchArrayOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) []GetGatewaysGatewayVswitch { return v.Vswitches }).(GetGatewaysGatewayVswitchArrayOutput)
 }
@@ -5453,11 +6542,11 @@ func (o GetGatewaysGatewayArrayOutput) Index(i pulumi.IntInput) GetGatewaysGatew
 }
 
 type GetGatewaysGatewayEnvironment struct {
-	// The alias of the environment.
+	// (String) The alias of the environment.
 	Alias string `pulumi:"alias"`
-	// The ID of the environment.
+	// (String) The ID of the environment.
 	EnvironmentId string `pulumi:"environmentId"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The name of the availability zone for the gateway.
+	// (String) The name of the availability zone for the gateway.
 	Name string `pulumi:"name"`
 }
 
@@ -5473,11 +6562,11 @@ type GetGatewaysGatewayEnvironmentInput interface {
 }
 
 type GetGatewaysGatewayEnvironmentArgs struct {
-	// The alias of the environment.
+	// (String) The alias of the environment.
 	Alias pulumi.StringInput `pulumi:"alias"`
-	// The ID of the environment.
+	// (String) The ID of the environment.
 	EnvironmentId pulumi.StringInput `pulumi:"environmentId"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The name of the availability zone for the gateway.
+	// (String) The name of the availability zone for the gateway.
 	Name pulumi.StringInput `pulumi:"name"`
 }
 
@@ -5532,17 +6621,17 @@ func (o GetGatewaysGatewayEnvironmentOutput) ToGetGatewaysGatewayEnvironmentOutp
 	return o
 }
 
-// The alias of the environment.
+// (String) The alias of the environment.
 func (o GetGatewaysGatewayEnvironmentOutput) Alias() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGatewayEnvironment) string { return v.Alias }).(pulumi.StringOutput)
 }
 
-// The ID of the environment.
+// (String) The ID of the environment.
 func (o GetGatewaysGatewayEnvironmentOutput) EnvironmentId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGatewayEnvironment) string { return v.EnvironmentId }).(pulumi.StringOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The name of the availability zone for the gateway.
+// (String) The name of the availability zone for the gateway.
 func (o GetGatewaysGatewayEnvironmentOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGatewayEnvironment) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -5568,27 +6657,27 @@ func (o GetGatewaysGatewayEnvironmentArrayOutput) Index(i pulumi.IntInput) GetGa
 }
 
 type GetGatewaysGatewayLoadBalancer struct {
-	// The address of the load balancer for the gateway.
+	// (String) The address of the load balancer for the gateway.
 	Address string `pulumi:"address"`
-	// IP version:.
+	// (String) IP version:.
 	AddressIpVersion string `pulumi:"addressIpVersion"`
-	// Load balancer address type:.
+	// (String) Load balancer address type:.
 	AddressType string `pulumi:"addressType"`
-	// Indicates whether this is the default ingress address of the gateway.
+	// (Bool) Indicates whether this is the default ingress address of the gateway.
 	GatewayDefault bool `pulumi:"gatewayDefault"`
-	// The list of IPv4 addresses.
+	// (List) The list of IPv4 addresses.
 	Ipv4Addresses []string `pulumi:"ipv4Addresses"`
-	// The list of IPv6 addresses.
+	// (List) The list of IPv6 addresses.
 	Ipv6Addresses []string `pulumi:"ipv6Addresses"`
-	// The ID of the load balancer associated with the gateway.
+	// (String) The ID of the load balancer associated with the gateway.
 	LoadBalancerId string `pulumi:"loadBalancerId"`
-	// Load balancing provisioning mode for the gateway:.
+	// (String) Load balancing provisioning mode for the gateway:.
 	Mode string `pulumi:"mode"`
 	// The list of listening ports.
 	Ports []GetGatewaysGatewayLoadBalancerPort `pulumi:"ports"`
-	// Gateway status:.
+	// (String) Load balancer status:.
 	Status string `pulumi:"status"`
-	// Load balancer type:.
+	// (String) Load balancer type:.
 	Type string `pulumi:"type"`
 }
 
@@ -5604,27 +6693,27 @@ type GetGatewaysGatewayLoadBalancerInput interface {
 }
 
 type GetGatewaysGatewayLoadBalancerArgs struct {
-	// The address of the load balancer for the gateway.
+	// (String) The address of the load balancer for the gateway.
 	Address pulumi.StringInput `pulumi:"address"`
-	// IP version:.
+	// (String) IP version:.
 	AddressIpVersion pulumi.StringInput `pulumi:"addressIpVersion"`
-	// Load balancer address type:.
+	// (String) Load balancer address type:.
 	AddressType pulumi.StringInput `pulumi:"addressType"`
-	// Indicates whether this is the default ingress address of the gateway.
+	// (Bool) Indicates whether this is the default ingress address of the gateway.
 	GatewayDefault pulumi.BoolInput `pulumi:"gatewayDefault"`
-	// The list of IPv4 addresses.
+	// (List) The list of IPv4 addresses.
 	Ipv4Addresses pulumi.StringArrayInput `pulumi:"ipv4Addresses"`
-	// The list of IPv6 addresses.
+	// (List) The list of IPv6 addresses.
 	Ipv6Addresses pulumi.StringArrayInput `pulumi:"ipv6Addresses"`
-	// The ID of the load balancer associated with the gateway.
+	// (String) The ID of the load balancer associated with the gateway.
 	LoadBalancerId pulumi.StringInput `pulumi:"loadBalancerId"`
-	// Load balancing provisioning mode for the gateway:.
+	// (String) Load balancing provisioning mode for the gateway:.
 	Mode pulumi.StringInput `pulumi:"mode"`
 	// The list of listening ports.
 	Ports GetGatewaysGatewayLoadBalancerPortArrayInput `pulumi:"ports"`
-	// Gateway status:.
+	// (String) Load balancer status:.
 	Status pulumi.StringInput `pulumi:"status"`
-	// Load balancer type:.
+	// (String) Load balancer type:.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -5679,42 +6768,42 @@ func (o GetGatewaysGatewayLoadBalancerOutput) ToGetGatewaysGatewayLoadBalancerOu
 	return o
 }
 
-// The address of the load balancer for the gateway.
+// (String) The address of the load balancer for the gateway.
 func (o GetGatewaysGatewayLoadBalancerOutput) Address() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGatewayLoadBalancer) string { return v.Address }).(pulumi.StringOutput)
 }
 
-// IP version:.
+// (String) IP version:.
 func (o GetGatewaysGatewayLoadBalancerOutput) AddressIpVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGatewayLoadBalancer) string { return v.AddressIpVersion }).(pulumi.StringOutput)
 }
 
-// Load balancer address type:.
+// (String) Load balancer address type:.
 func (o GetGatewaysGatewayLoadBalancerOutput) AddressType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGatewayLoadBalancer) string { return v.AddressType }).(pulumi.StringOutput)
 }
 
-// Indicates whether this is the default ingress address of the gateway.
+// (Bool) Indicates whether this is the default ingress address of the gateway.
 func (o GetGatewaysGatewayLoadBalancerOutput) GatewayDefault() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetGatewaysGatewayLoadBalancer) bool { return v.GatewayDefault }).(pulumi.BoolOutput)
 }
 
-// The list of IPv4 addresses.
+// (List) The list of IPv4 addresses.
 func (o GetGatewaysGatewayLoadBalancerOutput) Ipv4Addresses() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetGatewaysGatewayLoadBalancer) []string { return v.Ipv4Addresses }).(pulumi.StringArrayOutput)
 }
 
-// The list of IPv6 addresses.
+// (List) The list of IPv6 addresses.
 func (o GetGatewaysGatewayLoadBalancerOutput) Ipv6Addresses() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetGatewaysGatewayLoadBalancer) []string { return v.Ipv6Addresses }).(pulumi.StringArrayOutput)
 }
 
-// The ID of the load balancer associated with the gateway.
+// (String) The ID of the load balancer associated with the gateway.
 func (o GetGatewaysGatewayLoadBalancerOutput) LoadBalancerId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGatewayLoadBalancer) string { return v.LoadBalancerId }).(pulumi.StringOutput)
 }
 
-// Load balancing provisioning mode for the gateway:.
+// (String) Load balancing provisioning mode for the gateway:.
 func (o GetGatewaysGatewayLoadBalancerOutput) Mode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGatewayLoadBalancer) string { return v.Mode }).(pulumi.StringOutput)
 }
@@ -5724,12 +6813,12 @@ func (o GetGatewaysGatewayLoadBalancerOutput) Ports() GetGatewaysGatewayLoadBala
 	return o.ApplyT(func(v GetGatewaysGatewayLoadBalancer) []GetGatewaysGatewayLoadBalancerPort { return v.Ports }).(GetGatewaysGatewayLoadBalancerPortArrayOutput)
 }
 
-// Gateway status:.
+// (String) Load balancer status:.
 func (o GetGatewaysGatewayLoadBalancerOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGatewayLoadBalancer) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// Load balancer type:.
+// (String) Load balancer type:.
 func (o GetGatewaysGatewayLoadBalancerOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGatewayLoadBalancer) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -5755,9 +6844,9 @@ func (o GetGatewaysGatewayLoadBalancerArrayOutput) Index(i pulumi.IntInput) GetG
 }
 
 type GetGatewaysGatewayLoadBalancerPort struct {
-	// The port number of the load balancer listener.
+	// (Int) The port number of the load balancer listener.
 	Port int `pulumi:"port"`
-	// The protocol used by the secondary domain name.
+	// (String) The protocol used by the secondary domain name.
 	Protocol string `pulumi:"protocol"`
 }
 
@@ -5773,9 +6862,9 @@ type GetGatewaysGatewayLoadBalancerPortInput interface {
 }
 
 type GetGatewaysGatewayLoadBalancerPortArgs struct {
-	// The port number of the load balancer listener.
+	// (Int) The port number of the load balancer listener.
 	Port pulumi.IntInput `pulumi:"port"`
-	// The protocol used by the secondary domain name.
+	// (String) The protocol used by the secondary domain name.
 	Protocol pulumi.StringInput `pulumi:"protocol"`
 }
 
@@ -5830,12 +6919,12 @@ func (o GetGatewaysGatewayLoadBalancerPortOutput) ToGetGatewaysGatewayLoadBalanc
 	return o
 }
 
-// The port number of the load balancer listener.
+// (Int) The port number of the load balancer listener.
 func (o GetGatewaysGatewayLoadBalancerPortOutput) Port() pulumi.IntOutput {
 	return o.ApplyT(func(v GetGatewaysGatewayLoadBalancerPort) int { return v.Port }).(pulumi.IntOutput)
 }
 
-// The protocol used by the secondary domain name.
+// (String) The protocol used by the secondary domain name.
 func (o GetGatewaysGatewayLoadBalancerPortOutput) Protocol() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGatewayLoadBalancerPort) string { return v.Protocol }).(pulumi.StringOutput)
 }
@@ -5861,9 +6950,9 @@ func (o GetGatewaysGatewayLoadBalancerPortArrayOutput) Index(i pulumi.IntInput) 
 }
 
 type GetGatewaysGatewaySecurityGroup struct {
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The name of the availability zone for the gateway.
+	// (String) The name of the availability zone for the gateway.
 	Name string `pulumi:"name"`
-	// The ID of the security group.
+	// (String) The ID of the security group.
 	SecurityGroupId string `pulumi:"securityGroupId"`
 }
 
@@ -5879,9 +6968,9 @@ type GetGatewaysGatewaySecurityGroupInput interface {
 }
 
 type GetGatewaysGatewaySecurityGroupArgs struct {
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The name of the availability zone for the gateway.
+	// (String) The name of the availability zone for the gateway.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The ID of the security group.
+	// (String) The ID of the security group.
 	SecurityGroupId pulumi.StringInput `pulumi:"securityGroupId"`
 }
 
@@ -5936,12 +7025,12 @@ func (o GetGatewaysGatewaySecurityGroupOutput) ToGetGatewaysGatewaySecurityGroup
 	return o
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The name of the availability zone for the gateway.
+// (String) The name of the availability zone for the gateway.
 func (o GetGatewaysGatewaySecurityGroupOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGatewaySecurityGroup) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The ID of the security group.
+// (String) The ID of the security group.
 func (o GetGatewaysGatewaySecurityGroupOutput) SecurityGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGatewaySecurityGroup) string { return v.SecurityGroupId }).(pulumi.StringOutput)
 }
@@ -5967,13 +7056,13 @@ func (o GetGatewaysGatewaySecurityGroupArrayOutput) Index(i pulumi.IntInput) Get
 }
 
 type GetGatewaysGatewaySubDomainInfo struct {
-	// The ID of the secondary domain name for the gateway.
+	// (String) The ID of the secondary domain name for the gateway.
 	DomainId string `pulumi:"domainId"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The name of the availability zone for the gateway.
+	// (String) The name of the availability zone for the gateway.
 	Name string `pulumi:"name"`
-	// Network type:.
+	// (String) Network type:.
 	NetworkType string `pulumi:"networkType"`
-	// The protocol used by the secondary domain name.
+	// (String) The protocol used by the secondary domain name.
 	Protocol string `pulumi:"protocol"`
 }
 
@@ -5989,13 +7078,13 @@ type GetGatewaysGatewaySubDomainInfoInput interface {
 }
 
 type GetGatewaysGatewaySubDomainInfoArgs struct {
-	// The ID of the secondary domain name for the gateway.
+	// (String) The ID of the secondary domain name for the gateway.
 	DomainId pulumi.StringInput `pulumi:"domainId"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The name of the availability zone for the gateway.
+	// (String) The name of the availability zone for the gateway.
 	Name pulumi.StringInput `pulumi:"name"`
-	// Network type:.
+	// (String) Network type:.
 	NetworkType pulumi.StringInput `pulumi:"networkType"`
-	// The protocol used by the secondary domain name.
+	// (String) The protocol used by the secondary domain name.
 	Protocol pulumi.StringInput `pulumi:"protocol"`
 }
 
@@ -6050,22 +7139,22 @@ func (o GetGatewaysGatewaySubDomainInfoOutput) ToGetGatewaysGatewaySubDomainInfo
 	return o
 }
 
-// The ID of the secondary domain name for the gateway.
+// (String) The ID of the secondary domain name for the gateway.
 func (o GetGatewaysGatewaySubDomainInfoOutput) DomainId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGatewaySubDomainInfo) string { return v.DomainId }).(pulumi.StringOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The name of the availability zone for the gateway.
+// (String) The name of the availability zone for the gateway.
 func (o GetGatewaysGatewaySubDomainInfoOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGatewaySubDomainInfo) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// Network type:.
+// (String) Network type:.
 func (o GetGatewaysGatewaySubDomainInfoOutput) NetworkType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGatewaySubDomainInfo) string { return v.NetworkType }).(pulumi.StringOutput)
 }
 
-// The protocol used by the secondary domain name.
+// (String) The protocol used by the secondary domain name.
 func (o GetGatewaysGatewaySubDomainInfoOutput) Protocol() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGatewaySubDomainInfo) string { return v.Protocol }).(pulumi.StringOutput)
 }
@@ -6091,9 +7180,9 @@ func (o GetGatewaysGatewaySubDomainInfoArrayOutput) Index(i pulumi.IntInput) Get
 }
 
 type GetGatewaysGatewayVpc struct {
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The name of the availability zone for the gateway.
+	// (String) The name of the availability zone for the gateway.
 	Name string `pulumi:"name"`
-	// The ID of the VPC network associated with the gateway.
+	// (String) The ID of the VPC network associated with the gateway.
 	VpcId string `pulumi:"vpcId"`
 }
 
@@ -6109,9 +7198,9 @@ type GetGatewaysGatewayVpcInput interface {
 }
 
 type GetGatewaysGatewayVpcArgs struct {
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The name of the availability zone for the gateway.
+	// (String) The name of the availability zone for the gateway.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The ID of the VPC network associated with the gateway.
+	// (String) The ID of the VPC network associated with the gateway.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
 }
 
@@ -6166,12 +7255,12 @@ func (o GetGatewaysGatewayVpcOutput) ToGetGatewaysGatewayVpcOutputWithContext(ct
 	return o
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The name of the availability zone for the gateway.
+// (String) The name of the availability zone for the gateway.
 func (o GetGatewaysGatewayVpcOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGatewayVpc) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The ID of the VPC network associated with the gateway.
+// (String) The ID of the VPC network associated with the gateway.
 func (o GetGatewaysGatewayVpcOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGatewayVpc) string { return v.VpcId }).(pulumi.StringOutput)
 }
@@ -6197,9 +7286,9 @@ func (o GetGatewaysGatewayVpcArrayOutput) Index(i pulumi.IntInput) GetGatewaysGa
 }
 
 type GetGatewaysGatewayVswitch struct {
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The name of the availability zone for the gateway.
+	// (String) The name of the availability zone for the gateway.
 	Name string `pulumi:"name"`
-	// The ID of the virtual switch in the availability zone.
+	// (String) The ID of the virtual switch in the availability zone.
 	VswitchId string `pulumi:"vswitchId"`
 }
 
@@ -6215,9 +7304,9 @@ type GetGatewaysGatewayVswitchInput interface {
 }
 
 type GetGatewaysGatewayVswitchArgs struct {
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The name of the availability zone for the gateway.
+	// (String) The name of the availability zone for the gateway.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The ID of the virtual switch in the availability zone.
+	// (String) The ID of the virtual switch in the availability zone.
 	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
 }
 
@@ -6272,12 +7361,12 @@ func (o GetGatewaysGatewayVswitchOutput) ToGetGatewaysGatewayVswitchOutputWithCo
 	return o
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The name of the availability zone for the gateway.
+// (String) The name of the availability zone for the gateway.
 func (o GetGatewaysGatewayVswitchOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGatewayVswitch) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The ID of the virtual switch in the availability zone.
+// (String) The ID of the virtual switch in the availability zone.
 func (o GetGatewaysGatewayVswitchOutput) VswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGatewayVswitch) string { return v.VswitchId }).(pulumi.StringOutput)
 }
@@ -6303,11 +7392,11 @@ func (o GetGatewaysGatewayVswitchArrayOutput) Index(i pulumi.IntInput) GetGatewa
 }
 
 type GetGatewaysGatewayZone struct {
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The name of the availability zone for the gateway.
+	// (String) The name of the availability zone for the gateway.
 	Name string `pulumi:"name"`
-	// The ID of the virtual switch in the availability zone.
+	// (String) The ID of the virtual switch in the availability zone.
 	VswitchId string `pulumi:"vswitchId"`
-	// The ID of the availability zone for the gateway.
+	// (String) The ID of the availability zone for the gateway.
 	ZoneId string `pulumi:"zoneId"`
 }
 
@@ -6323,11 +7412,11 @@ type GetGatewaysGatewayZoneInput interface {
 }
 
 type GetGatewaysGatewayZoneArgs struct {
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The name of the availability zone for the gateway.
+	// (String) The name of the availability zone for the gateway.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The ID of the virtual switch in the availability zone.
+	// (String) The ID of the virtual switch in the availability zone.
 	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
-	// The ID of the availability zone for the gateway.
+	// (String) The ID of the availability zone for the gateway.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
 }
 
@@ -6382,17 +7471,17 @@ func (o GetGatewaysGatewayZoneOutput) ToGetGatewaysGatewayZoneOutputWithContext(
 	return o
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The name of the availability zone for the gateway.
+// (String) The name of the availability zone for the gateway.
 func (o GetGatewaysGatewayZoneOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGatewayZone) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The ID of the virtual switch in the availability zone.
+// (String) The ID of the virtual switch in the availability zone.
 func (o GetGatewaysGatewayZoneOutput) VswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGatewayZone) string { return v.VswitchId }).(pulumi.StringOutput)
 }
 
-// The ID of the availability zone for the gateway.
+// (String) The ID of the availability zone for the gateway.
 func (o GetGatewaysGatewayZoneOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGatewayZone) string { return v.ZoneId }).(pulumi.StringOutput)
 }
@@ -6417,26 +7506,400 @@ func (o GetGatewaysGatewayZoneArrayOutput) Index(i pulumi.IntInput) GetGatewaysG
 	}).(GetGatewaysGatewayZoneOutput)
 }
 
-type GetPluginClassesClass struct {
-	// The alias of the plugin class.
-	Alias string `pulumi:"alias"`
-	// The description of the plugin class, which introduces the main functions of the plugin.
+type GetOperationsOperation struct {
+	// (Int) The creation timestamp of the operation, in milliseconds.
+	CreateTime int `pulumi:"createTime"`
+	// (String) The description of the operation.
 	Description string `pulumi:"description"`
-	// The document of the plugin class, which describes the functions and usage of the plugin in detail. It is available when `enableDetails` is set to `true`.
-	Document string `pulumi:"document"`
-	// The ID of the Plugin Class. It is the same as `pluginClassId`.
+	// The ID of the HTTP API whose operations are listed.
+	HttpApiId string `pulumi:"httpApiId"`
+	// (String) The ID of the operation, in the format `<http_api_id>:<operation_id>`.
 	Id string `pulumi:"id"`
-	// The ID of the plugin class.
-	PluginClassId string `pulumi:"pluginClassId"`
-	// The name of the plugin class.
+	// Filter results by HTTP method, for example `GET`. Valid values: `GET`, `POST`, `PUT`, `DELETE`, `HEAD`, `OPTIONS`, `PATCH`, `TRACE` and `CONNECT`.
+	Method string `pulumi:"method"`
+	// (String) The ID of the operation.
+	OperationId string `pulumi:"operationId"`
+	// (String) The name of the operation.
+	OperationName string `pulumi:"operationName"`
+	// (String) The path of the operation.
+	Path string `pulumi:"path"`
+}
+
+// GetOperationsOperationInput is an input type that accepts GetOperationsOperationArgs and GetOperationsOperationOutput values.
+// You can construct a concrete instance of `GetOperationsOperationInput` via:
+//
+//	GetOperationsOperationArgs{...}
+type GetOperationsOperationInput interface {
+	pulumi.Input
+
+	ToGetOperationsOperationOutput() GetOperationsOperationOutput
+	ToGetOperationsOperationOutputWithContext(context.Context) GetOperationsOperationOutput
+}
+
+type GetOperationsOperationArgs struct {
+	// (Int) The creation timestamp of the operation, in milliseconds.
+	CreateTime pulumi.IntInput `pulumi:"createTime"`
+	// (String) The description of the operation.
+	Description pulumi.StringInput `pulumi:"description"`
+	// The ID of the HTTP API whose operations are listed.
+	HttpApiId pulumi.StringInput `pulumi:"httpApiId"`
+	// (String) The ID of the operation, in the format `<http_api_id>:<operation_id>`.
+	Id pulumi.StringInput `pulumi:"id"`
+	// Filter results by HTTP method, for example `GET`. Valid values: `GET`, `POST`, `PUT`, `DELETE`, `HEAD`, `OPTIONS`, `PATCH`, `TRACE` and `CONNECT`.
+	Method pulumi.StringInput `pulumi:"method"`
+	// (String) The ID of the operation.
+	OperationId pulumi.StringInput `pulumi:"operationId"`
+	// (String) The name of the operation.
+	OperationName pulumi.StringInput `pulumi:"operationName"`
+	// (String) The path of the operation.
+	Path pulumi.StringInput `pulumi:"path"`
+}
+
+func (GetOperationsOperationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOperationsOperation)(nil)).Elem()
+}
+
+func (i GetOperationsOperationArgs) ToGetOperationsOperationOutput() GetOperationsOperationOutput {
+	return i.ToGetOperationsOperationOutputWithContext(context.Background())
+}
+
+func (i GetOperationsOperationArgs) ToGetOperationsOperationOutputWithContext(ctx context.Context) GetOperationsOperationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOperationsOperationOutput)
+}
+
+// GetOperationsOperationArrayInput is an input type that accepts GetOperationsOperationArray and GetOperationsOperationArrayOutput values.
+// You can construct a concrete instance of `GetOperationsOperationArrayInput` via:
+//
+//	GetOperationsOperationArray{ GetOperationsOperationArgs{...} }
+type GetOperationsOperationArrayInput interface {
+	pulumi.Input
+
+	ToGetOperationsOperationArrayOutput() GetOperationsOperationArrayOutput
+	ToGetOperationsOperationArrayOutputWithContext(context.Context) GetOperationsOperationArrayOutput
+}
+
+type GetOperationsOperationArray []GetOperationsOperationInput
+
+func (GetOperationsOperationArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOperationsOperation)(nil)).Elem()
+}
+
+func (i GetOperationsOperationArray) ToGetOperationsOperationArrayOutput() GetOperationsOperationArrayOutput {
+	return i.ToGetOperationsOperationArrayOutputWithContext(context.Background())
+}
+
+func (i GetOperationsOperationArray) ToGetOperationsOperationArrayOutputWithContext(ctx context.Context) GetOperationsOperationArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOperationsOperationArrayOutput)
+}
+
+type GetOperationsOperationOutput struct{ *pulumi.OutputState }
+
+func (GetOperationsOperationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOperationsOperation)(nil)).Elem()
+}
+
+func (o GetOperationsOperationOutput) ToGetOperationsOperationOutput() GetOperationsOperationOutput {
+	return o
+}
+
+func (o GetOperationsOperationOutput) ToGetOperationsOperationOutputWithContext(ctx context.Context) GetOperationsOperationOutput {
+	return o
+}
+
+// (Int) The creation timestamp of the operation, in milliseconds.
+func (o GetOperationsOperationOutput) CreateTime() pulumi.IntOutput {
+	return o.ApplyT(func(v GetOperationsOperation) int { return v.CreateTime }).(pulumi.IntOutput)
+}
+
+// (String) The description of the operation.
+func (o GetOperationsOperationOutput) Description() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOperationsOperation) string { return v.Description }).(pulumi.StringOutput)
+}
+
+// The ID of the HTTP API whose operations are listed.
+func (o GetOperationsOperationOutput) HttpApiId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOperationsOperation) string { return v.HttpApiId }).(pulumi.StringOutput)
+}
+
+// (String) The ID of the operation, in the format `<http_api_id>:<operation_id>`.
+func (o GetOperationsOperationOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOperationsOperation) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// Filter results by HTTP method, for example `GET`. Valid values: `GET`, `POST`, `PUT`, `DELETE`, `HEAD`, `OPTIONS`, `PATCH`, `TRACE` and `CONNECT`.
+func (o GetOperationsOperationOutput) Method() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOperationsOperation) string { return v.Method }).(pulumi.StringOutput)
+}
+
+// (String) The ID of the operation.
+func (o GetOperationsOperationOutput) OperationId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOperationsOperation) string { return v.OperationId }).(pulumi.StringOutput)
+}
+
+// (String) The name of the operation.
+func (o GetOperationsOperationOutput) OperationName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOperationsOperation) string { return v.OperationName }).(pulumi.StringOutput)
+}
+
+// (String) The path of the operation.
+func (o GetOperationsOperationOutput) Path() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOperationsOperation) string { return v.Path }).(pulumi.StringOutput)
+}
+
+type GetOperationsOperationArrayOutput struct{ *pulumi.OutputState }
+
+func (GetOperationsOperationArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOperationsOperation)(nil)).Elem()
+}
+
+func (o GetOperationsOperationArrayOutput) ToGetOperationsOperationArrayOutput() GetOperationsOperationArrayOutput {
+	return o
+}
+
+func (o GetOperationsOperationArrayOutput) ToGetOperationsOperationArrayOutputWithContext(ctx context.Context) GetOperationsOperationArrayOutput {
+	return o
+}
+
+func (o GetOperationsOperationArrayOutput) Index(i pulumi.IntInput) GetOperationsOperationOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOperationsOperation {
+		return vs[0].([]GetOperationsOperation)[vs[1].(int)]
+	}).(GetOperationsOperationOutput)
+}
+
+type GetPluginAttachmentsAttachment struct {
+	// The ID of an attachment target.
+	AttachResourceId string `pulumi:"attachResourceId"`
+	// (Computed, List) The IDs of the resources the plugin is attached to.
+	AttachResourceIds []string `pulumi:"attachResourceIds"`
+	// (Computed, List) The names of the attachment targets.
+	AttachResourceNames []string `pulumi:"attachResourceNames"`
+	// (Computed, List) The parent resource IDs of the attachment targets. Populated when `attachResourceType` is a single `Operation` or `GatewayRoute` value (the provider requests `withParentResource=true`); for other or multiple types it may be empty.
+	AttachResourceParentIds []string `pulumi:"attachResourceParentIds"`
+	// The type of the attachment targets. Multiple types can be passed as a comma-separated string, for example `HttpApi,Operation`. Valid values: `HttpApi`, `Operation`, `GatewayRoute`, `Gateway`, `GatewayDomain`. A single `Operation` or `GatewayRoute` value also requests `withParentResource=true` so `attachResourceParentIds` is populated.
+	AttachResourceType string `pulumi:"attachResourceType"`
+	// (Computed, Bool) Whether the plugin attachment is enabled.
+	Enable bool `pulumi:"enable"`
+	// The ID of the APIG environment.
+	EnvironmentId string `pulumi:"environmentId"`
+	// (Computed, String) The execution priority of the plugin.
+	ExecutePriority string `pulumi:"executePriority"`
+	// (Computed, String) The execution stage of the plugin.
+	ExecuteStage string `pulumi:"executeStage"`
+	// (Computed, String) The ID of the plugin attachment.
+	PluginAttachmentId string `pulumi:"pluginAttachmentId"`
+	// (Computed, String) The plugin class name.
 	PluginClassName string `pulumi:"pluginClassName"`
-	// The publish status of the plugin class. Valid values: `Success` (published successfully), `Failed` (failed to be published), `Publishing` (being published). Only a plugin class in the `Success` status can be installed.
+	// (Computed, String) The plugin class type.
+	PluginClassType string `pulumi:"pluginClassType"`
+	// (Computed, String) The base64-encoded plugin configuration.
+	PluginConfig string `pulumi:"pluginConfig"`
+	// The ID of the plugin.
+	PluginId string `pulumi:"pluginId"`
+}
+
+// GetPluginAttachmentsAttachmentInput is an input type that accepts GetPluginAttachmentsAttachmentArgs and GetPluginAttachmentsAttachmentOutput values.
+// You can construct a concrete instance of `GetPluginAttachmentsAttachmentInput` via:
+//
+//	GetPluginAttachmentsAttachmentArgs{...}
+type GetPluginAttachmentsAttachmentInput interface {
+	pulumi.Input
+
+	ToGetPluginAttachmentsAttachmentOutput() GetPluginAttachmentsAttachmentOutput
+	ToGetPluginAttachmentsAttachmentOutputWithContext(context.Context) GetPluginAttachmentsAttachmentOutput
+}
+
+type GetPluginAttachmentsAttachmentArgs struct {
+	// The ID of an attachment target.
+	AttachResourceId pulumi.StringInput `pulumi:"attachResourceId"`
+	// (Computed, List) The IDs of the resources the plugin is attached to.
+	AttachResourceIds pulumi.StringArrayInput `pulumi:"attachResourceIds"`
+	// (Computed, List) The names of the attachment targets.
+	AttachResourceNames pulumi.StringArrayInput `pulumi:"attachResourceNames"`
+	// (Computed, List) The parent resource IDs of the attachment targets. Populated when `attachResourceType` is a single `Operation` or `GatewayRoute` value (the provider requests `withParentResource=true`); for other or multiple types it may be empty.
+	AttachResourceParentIds pulumi.StringArrayInput `pulumi:"attachResourceParentIds"`
+	// The type of the attachment targets. Multiple types can be passed as a comma-separated string, for example `HttpApi,Operation`. Valid values: `HttpApi`, `Operation`, `GatewayRoute`, `Gateway`, `GatewayDomain`. A single `Operation` or `GatewayRoute` value also requests `withParentResource=true` so `attachResourceParentIds` is populated.
+	AttachResourceType pulumi.StringInput `pulumi:"attachResourceType"`
+	// (Computed, Bool) Whether the plugin attachment is enabled.
+	Enable pulumi.BoolInput `pulumi:"enable"`
+	// The ID of the APIG environment.
+	EnvironmentId pulumi.StringInput `pulumi:"environmentId"`
+	// (Computed, String) The execution priority of the plugin.
+	ExecutePriority pulumi.StringInput `pulumi:"executePriority"`
+	// (Computed, String) The execution stage of the plugin.
+	ExecuteStage pulumi.StringInput `pulumi:"executeStage"`
+	// (Computed, String) The ID of the plugin attachment.
+	PluginAttachmentId pulumi.StringInput `pulumi:"pluginAttachmentId"`
+	// (Computed, String) The plugin class name.
+	PluginClassName pulumi.StringInput `pulumi:"pluginClassName"`
+	// (Computed, String) The plugin class type.
+	PluginClassType pulumi.StringInput `pulumi:"pluginClassType"`
+	// (Computed, String) The base64-encoded plugin configuration.
+	PluginConfig pulumi.StringInput `pulumi:"pluginConfig"`
+	// The ID of the plugin.
+	PluginId pulumi.StringInput `pulumi:"pluginId"`
+}
+
+func (GetPluginAttachmentsAttachmentArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPluginAttachmentsAttachment)(nil)).Elem()
+}
+
+func (i GetPluginAttachmentsAttachmentArgs) ToGetPluginAttachmentsAttachmentOutput() GetPluginAttachmentsAttachmentOutput {
+	return i.ToGetPluginAttachmentsAttachmentOutputWithContext(context.Background())
+}
+
+func (i GetPluginAttachmentsAttachmentArgs) ToGetPluginAttachmentsAttachmentOutputWithContext(ctx context.Context) GetPluginAttachmentsAttachmentOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPluginAttachmentsAttachmentOutput)
+}
+
+// GetPluginAttachmentsAttachmentArrayInput is an input type that accepts GetPluginAttachmentsAttachmentArray and GetPluginAttachmentsAttachmentArrayOutput values.
+// You can construct a concrete instance of `GetPluginAttachmentsAttachmentArrayInput` via:
+//
+//	GetPluginAttachmentsAttachmentArray{ GetPluginAttachmentsAttachmentArgs{...} }
+type GetPluginAttachmentsAttachmentArrayInput interface {
+	pulumi.Input
+
+	ToGetPluginAttachmentsAttachmentArrayOutput() GetPluginAttachmentsAttachmentArrayOutput
+	ToGetPluginAttachmentsAttachmentArrayOutputWithContext(context.Context) GetPluginAttachmentsAttachmentArrayOutput
+}
+
+type GetPluginAttachmentsAttachmentArray []GetPluginAttachmentsAttachmentInput
+
+func (GetPluginAttachmentsAttachmentArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPluginAttachmentsAttachment)(nil)).Elem()
+}
+
+func (i GetPluginAttachmentsAttachmentArray) ToGetPluginAttachmentsAttachmentArrayOutput() GetPluginAttachmentsAttachmentArrayOutput {
+	return i.ToGetPluginAttachmentsAttachmentArrayOutputWithContext(context.Background())
+}
+
+func (i GetPluginAttachmentsAttachmentArray) ToGetPluginAttachmentsAttachmentArrayOutputWithContext(ctx context.Context) GetPluginAttachmentsAttachmentArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPluginAttachmentsAttachmentArrayOutput)
+}
+
+type GetPluginAttachmentsAttachmentOutput struct{ *pulumi.OutputState }
+
+func (GetPluginAttachmentsAttachmentOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPluginAttachmentsAttachment)(nil)).Elem()
+}
+
+func (o GetPluginAttachmentsAttachmentOutput) ToGetPluginAttachmentsAttachmentOutput() GetPluginAttachmentsAttachmentOutput {
+	return o
+}
+
+func (o GetPluginAttachmentsAttachmentOutput) ToGetPluginAttachmentsAttachmentOutputWithContext(ctx context.Context) GetPluginAttachmentsAttachmentOutput {
+	return o
+}
+
+// The ID of an attachment target.
+func (o GetPluginAttachmentsAttachmentOutput) AttachResourceId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPluginAttachmentsAttachment) string { return v.AttachResourceId }).(pulumi.StringOutput)
+}
+
+// (Computed, List) The IDs of the resources the plugin is attached to.
+func (o GetPluginAttachmentsAttachmentOutput) AttachResourceIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetPluginAttachmentsAttachment) []string { return v.AttachResourceIds }).(pulumi.StringArrayOutput)
+}
+
+// (Computed, List) The names of the attachment targets.
+func (o GetPluginAttachmentsAttachmentOutput) AttachResourceNames() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetPluginAttachmentsAttachment) []string { return v.AttachResourceNames }).(pulumi.StringArrayOutput)
+}
+
+// (Computed, List) The parent resource IDs of the attachment targets. Populated when `attachResourceType` is a single `Operation` or `GatewayRoute` value (the provider requests `withParentResource=true`); for other or multiple types it may be empty.
+func (o GetPluginAttachmentsAttachmentOutput) AttachResourceParentIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetPluginAttachmentsAttachment) []string { return v.AttachResourceParentIds }).(pulumi.StringArrayOutput)
+}
+
+// The type of the attachment targets. Multiple types can be passed as a comma-separated string, for example `HttpApi,Operation`. Valid values: `HttpApi`, `Operation`, `GatewayRoute`, `Gateway`, `GatewayDomain`. A single `Operation` or `GatewayRoute` value also requests `withParentResource=true` so `attachResourceParentIds` is populated.
+func (o GetPluginAttachmentsAttachmentOutput) AttachResourceType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPluginAttachmentsAttachment) string { return v.AttachResourceType }).(pulumi.StringOutput)
+}
+
+// (Computed, Bool) Whether the plugin attachment is enabled.
+func (o GetPluginAttachmentsAttachmentOutput) Enable() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetPluginAttachmentsAttachment) bool { return v.Enable }).(pulumi.BoolOutput)
+}
+
+// The ID of the APIG environment.
+func (o GetPluginAttachmentsAttachmentOutput) EnvironmentId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPluginAttachmentsAttachment) string { return v.EnvironmentId }).(pulumi.StringOutput)
+}
+
+// (Computed, String) The execution priority of the plugin.
+func (o GetPluginAttachmentsAttachmentOutput) ExecutePriority() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPluginAttachmentsAttachment) string { return v.ExecutePriority }).(pulumi.StringOutput)
+}
+
+// (Computed, String) The execution stage of the plugin.
+func (o GetPluginAttachmentsAttachmentOutput) ExecuteStage() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPluginAttachmentsAttachment) string { return v.ExecuteStage }).(pulumi.StringOutput)
+}
+
+// (Computed, String) The ID of the plugin attachment.
+func (o GetPluginAttachmentsAttachmentOutput) PluginAttachmentId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPluginAttachmentsAttachment) string { return v.PluginAttachmentId }).(pulumi.StringOutput)
+}
+
+// (Computed, String) The plugin class name.
+func (o GetPluginAttachmentsAttachmentOutput) PluginClassName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPluginAttachmentsAttachment) string { return v.PluginClassName }).(pulumi.StringOutput)
+}
+
+// (Computed, String) The plugin class type.
+func (o GetPluginAttachmentsAttachmentOutput) PluginClassType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPluginAttachmentsAttachment) string { return v.PluginClassType }).(pulumi.StringOutput)
+}
+
+// (Computed, String) The base64-encoded plugin configuration.
+func (o GetPluginAttachmentsAttachmentOutput) PluginConfig() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPluginAttachmentsAttachment) string { return v.PluginConfig }).(pulumi.StringOutput)
+}
+
+// The ID of the plugin.
+func (o GetPluginAttachmentsAttachmentOutput) PluginId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPluginAttachmentsAttachment) string { return v.PluginId }).(pulumi.StringOutput)
+}
+
+type GetPluginAttachmentsAttachmentArrayOutput struct{ *pulumi.OutputState }
+
+func (GetPluginAttachmentsAttachmentArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPluginAttachmentsAttachment)(nil)).Elem()
+}
+
+func (o GetPluginAttachmentsAttachmentArrayOutput) ToGetPluginAttachmentsAttachmentArrayOutput() GetPluginAttachmentsAttachmentArrayOutput {
+	return o
+}
+
+func (o GetPluginAttachmentsAttachmentArrayOutput) ToGetPluginAttachmentsAttachmentArrayOutputWithContext(ctx context.Context) GetPluginAttachmentsAttachmentArrayOutput {
+	return o
+}
+
+func (o GetPluginAttachmentsAttachmentArrayOutput) Index(i pulumi.IntInput) GetPluginAttachmentsAttachmentOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetPluginAttachmentsAttachment {
+		return vs[0].([]GetPluginAttachmentsAttachment)[vs[1].(int)]
+	}).(GetPluginAttachmentsAttachmentOutput)
+}
+
+type GetPluginClassesClass struct {
+	// (String) The alias of the plugin class.
+	Alias string `pulumi:"alias"`
+	// (String) The description of the plugin class, which introduces the main functions of the plugin.
+	Description string `pulumi:"description"`
+	// (String) The document of the plugin class, which describes the functions and usage of the plugin in detail. It is available when `enableDetails` is set to `true`.
+	Document string `pulumi:"document"`
+	// (String) The ID of the Plugin Class. It is the same as `pluginClassId`.
+	Id string `pulumi:"id"`
+	// (String) The ID of the plugin class.
+	PluginClassId string `pulumi:"pluginClassId"`
+	// (String) The name of the plugin class.
+	PluginClassName string `pulumi:"pluginClassName"`
+	// (String) The publish status of the plugin class. Valid values: `Success` (published successfully), `Failed` (failed to be published), `Publishing` (being published). Only a plugin class in the `Success` status can be installed.
 	Status string `pulumi:"status"`
 	// The type of the plugin class used to filter results. Valid values: `Auth`, `FlowControl`, `FlowObservation`, `Security`, `TransportProtocol`, `Other`.
 	Type string `pulumi:"type"`
-	// The version of the plugin class.
+	// (String) The version of the plugin class.
 	Version string `pulumi:"version"`
-	// The programming language of the wasm plugin. It is available when `enableDetails` is set to `true`.
+	// (String) The programming language of the wasm plugin. It is available when `enableDetails` is set to `true`.
 	WasmLanguage string `pulumi:"wasmLanguage"`
 }
 
@@ -6452,25 +7915,25 @@ type GetPluginClassesClassInput interface {
 }
 
 type GetPluginClassesClassArgs struct {
-	// The alias of the plugin class.
+	// (String) The alias of the plugin class.
 	Alias pulumi.StringInput `pulumi:"alias"`
-	// The description of the plugin class, which introduces the main functions of the plugin.
+	// (String) The description of the plugin class, which introduces the main functions of the plugin.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The document of the plugin class, which describes the functions and usage of the plugin in detail. It is available when `enableDetails` is set to `true`.
+	// (String) The document of the plugin class, which describes the functions and usage of the plugin in detail. It is available when `enableDetails` is set to `true`.
 	Document pulumi.StringInput `pulumi:"document"`
-	// The ID of the Plugin Class. It is the same as `pluginClassId`.
+	// (String) The ID of the Plugin Class. It is the same as `pluginClassId`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of the plugin class.
+	// (String) The ID of the plugin class.
 	PluginClassId pulumi.StringInput `pulumi:"pluginClassId"`
-	// The name of the plugin class.
+	// (String) The name of the plugin class.
 	PluginClassName pulumi.StringInput `pulumi:"pluginClassName"`
-	// The publish status of the plugin class. Valid values: `Success` (published successfully), `Failed` (failed to be published), `Publishing` (being published). Only a plugin class in the `Success` status can be installed.
+	// (String) The publish status of the plugin class. Valid values: `Success` (published successfully), `Failed` (failed to be published), `Publishing` (being published). Only a plugin class in the `Success` status can be installed.
 	Status pulumi.StringInput `pulumi:"status"`
 	// The type of the plugin class used to filter results. Valid values: `Auth`, `FlowControl`, `FlowObservation`, `Security`, `TransportProtocol`, `Other`.
 	Type pulumi.StringInput `pulumi:"type"`
-	// The version of the plugin class.
+	// (String) The version of the plugin class.
 	Version pulumi.StringInput `pulumi:"version"`
-	// The programming language of the wasm plugin. It is available when `enableDetails` is set to `true`.
+	// (String) The programming language of the wasm plugin. It is available when `enableDetails` is set to `true`.
 	WasmLanguage pulumi.StringInput `pulumi:"wasmLanguage"`
 }
 
@@ -6525,37 +7988,37 @@ func (o GetPluginClassesClassOutput) ToGetPluginClassesClassOutputWithContext(ct
 	return o
 }
 
-// The alias of the plugin class.
+// (String) The alias of the plugin class.
 func (o GetPluginClassesClassOutput) Alias() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPluginClassesClass) string { return v.Alias }).(pulumi.StringOutput)
 }
 
-// The description of the plugin class, which introduces the main functions of the plugin.
+// (String) The description of the plugin class, which introduces the main functions of the plugin.
 func (o GetPluginClassesClassOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPluginClassesClass) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The document of the plugin class, which describes the functions and usage of the plugin in detail. It is available when `enableDetails` is set to `true`.
+// (String) The document of the plugin class, which describes the functions and usage of the plugin in detail. It is available when `enableDetails` is set to `true`.
 func (o GetPluginClassesClassOutput) Document() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPluginClassesClass) string { return v.Document }).(pulumi.StringOutput)
 }
 
-// The ID of the Plugin Class. It is the same as `pluginClassId`.
+// (String) The ID of the Plugin Class. It is the same as `pluginClassId`.
 func (o GetPluginClassesClassOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPluginClassesClass) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the plugin class.
+// (String) The ID of the plugin class.
 func (o GetPluginClassesClassOutput) PluginClassId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPluginClassesClass) string { return v.PluginClassId }).(pulumi.StringOutput)
 }
 
-// The name of the plugin class.
+// (String) The name of the plugin class.
 func (o GetPluginClassesClassOutput) PluginClassName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPluginClassesClass) string { return v.PluginClassName }).(pulumi.StringOutput)
 }
 
-// The publish status of the plugin class. Valid values: `Success` (published successfully), `Failed` (failed to be published), `Publishing` (being published). Only a plugin class in the `Success` status can be installed.
+// (String) The publish status of the plugin class. Valid values: `Success` (published successfully), `Failed` (failed to be published), `Publishing` (being published). Only a plugin class in the `Success` status can be installed.
 func (o GetPluginClassesClassOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPluginClassesClass) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -6565,12 +8028,12 @@ func (o GetPluginClassesClassOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPluginClassesClass) string { return v.Type }).(pulumi.StringOutput)
 }
 
-// The version of the plugin class.
+// (String) The version of the plugin class.
 func (o GetPluginClassesClassOutput) Version() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPluginClassesClass) string { return v.Version }).(pulumi.StringOutput)
 }
 
-// The programming language of the wasm plugin. It is available when `enableDetails` is set to `true`.
+// (String) The programming language of the wasm plugin. It is available when `enableDetails` is set to `true`.
 func (o GetPluginClassesClassOutput) WasmLanguage() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPluginClassesClass) string { return v.WasmLanguage }).(pulumi.StringOutput)
 }
@@ -6598,15 +8061,15 @@ func (o GetPluginClassesClassArrayOutput) Index(i pulumi.IntInput) GetPluginClas
 type GetPluginsPlugin struct {
 	// The filter parameter for the gateway instance ID.
 	GatewayId string `pulumi:"gatewayId"`
-	// The gateway name.
+	// (String) The gateway name.
 	GatewayName string `pulumi:"gatewayName"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id string `pulumi:"id"`
 	// The plugin class ID.
 	PluginClassId string `pulumi:"pluginClassId"`
 	// The filter parameter for the plugin class name.
 	PluginClassName string `pulumi:"pluginClassName"`
-	// The plugin ID.
+	// (String) The plugin ID.
 	PluginId string `pulumi:"pluginId"`
 }
 
@@ -6624,15 +8087,15 @@ type GetPluginsPluginInput interface {
 type GetPluginsPluginArgs struct {
 	// The filter parameter for the gateway instance ID.
 	GatewayId pulumi.StringInput `pulumi:"gatewayId"`
-	// The gateway name.
+	// (String) The gateway name.
 	GatewayName pulumi.StringInput `pulumi:"gatewayName"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The plugin class ID.
 	PluginClassId pulumi.StringInput `pulumi:"pluginClassId"`
 	// The filter parameter for the plugin class name.
 	PluginClassName pulumi.StringInput `pulumi:"pluginClassName"`
-	// The plugin ID.
+	// (String) The plugin ID.
 	PluginId pulumi.StringInput `pulumi:"pluginId"`
 }
 
@@ -6692,12 +8155,12 @@ func (o GetPluginsPluginOutput) GatewayId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPluginsPlugin) string { return v.GatewayId }).(pulumi.StringOutput)
 }
 
-// The gateway name.
+// (String) The gateway name.
 func (o GetPluginsPluginOutput) GatewayName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPluginsPlugin) string { return v.GatewayName }).(pulumi.StringOutput)
 }
 
-// The ID of the resource supplied above.
+// (String) The ID of the resource supplied above.
 func (o GetPluginsPluginOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPluginsPlugin) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -6712,7 +8175,7 @@ func (o GetPluginsPluginOutput) PluginClassName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPluginsPlugin) string { return v.PluginClassName }).(pulumi.StringOutput)
 }
 
-// The plugin ID.
+// (String) The plugin ID.
 func (o GetPluginsPluginOutput) PluginId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPluginsPlugin) string { return v.PluginId }).(pulumi.StringOutput)
 }
@@ -6746,19 +8209,19 @@ type GetPoliciesPolicy struct {
 	EnvironmentId string `pulumi:"environmentId"`
 	// Gateway id.
 	GatewayId string `pulumi:"gatewayId"`
-	// The ID of the Policy.
+	// (String) The ID of the Policy.
 	Id string `pulumi:"id"`
-	// Policy attachment id.
+	// (String) Policy attachment id.
 	PolicyAttachmentId string `pulumi:"policyAttachmentId"`
-	// Policy class id.
+	// (String) Policy class id.
 	PolicyClassId string `pulumi:"policyClassId"`
-	// Policy class name.
+	// (String) Policy class name.
 	PolicyClassName string `pulumi:"policyClassName"`
-	// Policy configuration.
+	// (String) Policy configuration.
 	PolicyConfig string `pulumi:"policyConfig"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	PolicyId string `pulumi:"policyId"`
-	// Policy name.
+	// (String) Policy name.
 	PolicyName string `pulumi:"policyName"`
 }
 
@@ -6782,19 +8245,19 @@ type GetPoliciesPolicyArgs struct {
 	EnvironmentId pulumi.StringInput `pulumi:"environmentId"`
 	// Gateway id.
 	GatewayId pulumi.StringInput `pulumi:"gatewayId"`
-	// The ID of the Policy.
+	// (String) The ID of the Policy.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Policy attachment id.
+	// (String) Policy attachment id.
 	PolicyAttachmentId pulumi.StringInput `pulumi:"policyAttachmentId"`
-	// Policy class id.
+	// (String) Policy class id.
 	PolicyClassId pulumi.StringInput `pulumi:"policyClassId"`
-	// Policy class name.
+	// (String) Policy class name.
 	PolicyClassName pulumi.StringInput `pulumi:"policyClassName"`
-	// Policy configuration.
+	// (String) Policy configuration.
 	PolicyConfig pulumi.StringInput `pulumi:"policyConfig"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	PolicyId pulumi.StringInput `pulumi:"policyId"`
-	// Policy name.
+	// (String) Policy name.
 	PolicyName pulumi.StringInput `pulumi:"policyName"`
 }
 
@@ -6869,37 +8332,37 @@ func (o GetPoliciesPolicyOutput) GatewayId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPoliciesPolicy) string { return v.GatewayId }).(pulumi.StringOutput)
 }
 
-// The ID of the Policy.
+// (String) The ID of the Policy.
 func (o GetPoliciesPolicyOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPoliciesPolicy) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Policy attachment id.
+// (String) Policy attachment id.
 func (o GetPoliciesPolicyOutput) PolicyAttachmentId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPoliciesPolicy) string { return v.PolicyAttachmentId }).(pulumi.StringOutput)
 }
 
-// Policy class id.
+// (String) Policy class id.
 func (o GetPoliciesPolicyOutput) PolicyClassId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPoliciesPolicy) string { return v.PolicyClassId }).(pulumi.StringOutput)
 }
 
-// Policy class name.
+// (String) Policy class name.
 func (o GetPoliciesPolicyOutput) PolicyClassName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPoliciesPolicy) string { return v.PolicyClassName }).(pulumi.StringOutput)
 }
 
-// Policy configuration.
+// (String) Policy configuration.
 func (o GetPoliciesPolicyOutput) PolicyConfig() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPoliciesPolicy) string { return v.PolicyConfig }).(pulumi.StringOutput)
 }
 
-// The first ID of the resource.
+// (String) The first ID of the resource.
 func (o GetPoliciesPolicyOutput) PolicyId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPoliciesPolicy) string { return v.PolicyId }).(pulumi.StringOutput)
 }
 
-// Policy name.
+// (String) Policy name.
 func (o GetPoliciesPolicyOutput) PolicyName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPoliciesPolicy) string { return v.PolicyName }).(pulumi.StringOutput)
 }
@@ -6922,6 +8385,157 @@ func (o GetPoliciesPolicyArrayOutput) Index(i pulumi.IntInput) GetPoliciesPolicy
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetPoliciesPolicy {
 		return vs[0].([]GetPoliciesPolicy)[vs[1].(int)]
 	}).(GetPoliciesPolicyOutput)
+}
+
+type GetPolicyAttachmentsAttachment struct {
+	// The ID of the attached resource.
+	AttachResourceId string `pulumi:"attachResourceId"`
+	// The type of the attached resource. Valid values: `Domain`, `Gateway`, `GatewayRoute`, `GatewayService`, `HttpApi`, `Operation`, `Route`, `Service`, `ServicePort`, `LLMApi`. The value set is the `CreatePolicyAttachment` API enum and differs from the create-and-attach mode of `apig.Policy`, which accepts `GatewayServicePort` and does not accept `Route`, `Service`, `ServicePort` or `LLMApi`.
+	AttachResourceType string `pulumi:"attachResourceType"`
+	// The environment ID to which the policies are attached.
+	EnvironmentId string `pulumi:"environmentId"`
+	// The gateway ID to which the policies are attached.
+	GatewayId string `pulumi:"gatewayId"`
+	// The ID of the Policy Attachment.
+	Id string `pulumi:"id"`
+	// The policy attachment ID.
+	PolicyAttachmentId string `pulumi:"policyAttachmentId"`
+	// The policy ID.
+	PolicyId string `pulumi:"policyId"`
+}
+
+// GetPolicyAttachmentsAttachmentInput is an input type that accepts GetPolicyAttachmentsAttachmentArgs and GetPolicyAttachmentsAttachmentOutput values.
+// You can construct a concrete instance of `GetPolicyAttachmentsAttachmentInput` via:
+//
+//	GetPolicyAttachmentsAttachmentArgs{...}
+type GetPolicyAttachmentsAttachmentInput interface {
+	pulumi.Input
+
+	ToGetPolicyAttachmentsAttachmentOutput() GetPolicyAttachmentsAttachmentOutput
+	ToGetPolicyAttachmentsAttachmentOutputWithContext(context.Context) GetPolicyAttachmentsAttachmentOutput
+}
+
+type GetPolicyAttachmentsAttachmentArgs struct {
+	// The ID of the attached resource.
+	AttachResourceId pulumi.StringInput `pulumi:"attachResourceId"`
+	// The type of the attached resource. Valid values: `Domain`, `Gateway`, `GatewayRoute`, `GatewayService`, `HttpApi`, `Operation`, `Route`, `Service`, `ServicePort`, `LLMApi`. The value set is the `CreatePolicyAttachment` API enum and differs from the create-and-attach mode of `apig.Policy`, which accepts `GatewayServicePort` and does not accept `Route`, `Service`, `ServicePort` or `LLMApi`.
+	AttachResourceType pulumi.StringInput `pulumi:"attachResourceType"`
+	// The environment ID to which the policies are attached.
+	EnvironmentId pulumi.StringInput `pulumi:"environmentId"`
+	// The gateway ID to which the policies are attached.
+	GatewayId pulumi.StringInput `pulumi:"gatewayId"`
+	// The ID of the Policy Attachment.
+	Id pulumi.StringInput `pulumi:"id"`
+	// The policy attachment ID.
+	PolicyAttachmentId pulumi.StringInput `pulumi:"policyAttachmentId"`
+	// The policy ID.
+	PolicyId pulumi.StringInput `pulumi:"policyId"`
+}
+
+func (GetPolicyAttachmentsAttachmentArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPolicyAttachmentsAttachment)(nil)).Elem()
+}
+
+func (i GetPolicyAttachmentsAttachmentArgs) ToGetPolicyAttachmentsAttachmentOutput() GetPolicyAttachmentsAttachmentOutput {
+	return i.ToGetPolicyAttachmentsAttachmentOutputWithContext(context.Background())
+}
+
+func (i GetPolicyAttachmentsAttachmentArgs) ToGetPolicyAttachmentsAttachmentOutputWithContext(ctx context.Context) GetPolicyAttachmentsAttachmentOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPolicyAttachmentsAttachmentOutput)
+}
+
+// GetPolicyAttachmentsAttachmentArrayInput is an input type that accepts GetPolicyAttachmentsAttachmentArray and GetPolicyAttachmentsAttachmentArrayOutput values.
+// You can construct a concrete instance of `GetPolicyAttachmentsAttachmentArrayInput` via:
+//
+//	GetPolicyAttachmentsAttachmentArray{ GetPolicyAttachmentsAttachmentArgs{...} }
+type GetPolicyAttachmentsAttachmentArrayInput interface {
+	pulumi.Input
+
+	ToGetPolicyAttachmentsAttachmentArrayOutput() GetPolicyAttachmentsAttachmentArrayOutput
+	ToGetPolicyAttachmentsAttachmentArrayOutputWithContext(context.Context) GetPolicyAttachmentsAttachmentArrayOutput
+}
+
+type GetPolicyAttachmentsAttachmentArray []GetPolicyAttachmentsAttachmentInput
+
+func (GetPolicyAttachmentsAttachmentArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPolicyAttachmentsAttachment)(nil)).Elem()
+}
+
+func (i GetPolicyAttachmentsAttachmentArray) ToGetPolicyAttachmentsAttachmentArrayOutput() GetPolicyAttachmentsAttachmentArrayOutput {
+	return i.ToGetPolicyAttachmentsAttachmentArrayOutputWithContext(context.Background())
+}
+
+func (i GetPolicyAttachmentsAttachmentArray) ToGetPolicyAttachmentsAttachmentArrayOutputWithContext(ctx context.Context) GetPolicyAttachmentsAttachmentArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPolicyAttachmentsAttachmentArrayOutput)
+}
+
+type GetPolicyAttachmentsAttachmentOutput struct{ *pulumi.OutputState }
+
+func (GetPolicyAttachmentsAttachmentOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPolicyAttachmentsAttachment)(nil)).Elem()
+}
+
+func (o GetPolicyAttachmentsAttachmentOutput) ToGetPolicyAttachmentsAttachmentOutput() GetPolicyAttachmentsAttachmentOutput {
+	return o
+}
+
+func (o GetPolicyAttachmentsAttachmentOutput) ToGetPolicyAttachmentsAttachmentOutputWithContext(ctx context.Context) GetPolicyAttachmentsAttachmentOutput {
+	return o
+}
+
+// The ID of the attached resource.
+func (o GetPolicyAttachmentsAttachmentOutput) AttachResourceId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPolicyAttachmentsAttachment) string { return v.AttachResourceId }).(pulumi.StringOutput)
+}
+
+// The type of the attached resource. Valid values: `Domain`, `Gateway`, `GatewayRoute`, `GatewayService`, `HttpApi`, `Operation`, `Route`, `Service`, `ServicePort`, `LLMApi`. The value set is the `CreatePolicyAttachment` API enum and differs from the create-and-attach mode of `apig.Policy`, which accepts `GatewayServicePort` and does not accept `Route`, `Service`, `ServicePort` or `LLMApi`.
+func (o GetPolicyAttachmentsAttachmentOutput) AttachResourceType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPolicyAttachmentsAttachment) string { return v.AttachResourceType }).(pulumi.StringOutput)
+}
+
+// The environment ID to which the policies are attached.
+func (o GetPolicyAttachmentsAttachmentOutput) EnvironmentId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPolicyAttachmentsAttachment) string { return v.EnvironmentId }).(pulumi.StringOutput)
+}
+
+// The gateway ID to which the policies are attached.
+func (o GetPolicyAttachmentsAttachmentOutput) GatewayId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPolicyAttachmentsAttachment) string { return v.GatewayId }).(pulumi.StringOutput)
+}
+
+// The ID of the Policy Attachment.
+func (o GetPolicyAttachmentsAttachmentOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPolicyAttachmentsAttachment) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// The policy attachment ID.
+func (o GetPolicyAttachmentsAttachmentOutput) PolicyAttachmentId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPolicyAttachmentsAttachment) string { return v.PolicyAttachmentId }).(pulumi.StringOutput)
+}
+
+// The policy ID.
+func (o GetPolicyAttachmentsAttachmentOutput) PolicyId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPolicyAttachmentsAttachment) string { return v.PolicyId }).(pulumi.StringOutput)
+}
+
+type GetPolicyAttachmentsAttachmentArrayOutput struct{ *pulumi.OutputState }
+
+func (GetPolicyAttachmentsAttachmentArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPolicyAttachmentsAttachment)(nil)).Elem()
+}
+
+func (o GetPolicyAttachmentsAttachmentArrayOutput) ToGetPolicyAttachmentsAttachmentArrayOutput() GetPolicyAttachmentsAttachmentArrayOutput {
+	return o
+}
+
+func (o GetPolicyAttachmentsAttachmentArrayOutput) ToGetPolicyAttachmentsAttachmentArrayOutputWithContext(ctx context.Context) GetPolicyAttachmentsAttachmentArrayOutput {
+	return o
+}
+
+func (o GetPolicyAttachmentsAttachmentArrayOutput) Index(i pulumi.IntInput) GetPolicyAttachmentsAttachmentOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetPolicyAttachmentsAttachment {
+		return vs[0].([]GetPolicyAttachmentsAttachment)[vs[1].(int)]
+	}).(GetPolicyAttachmentsAttachmentOutput)
 }
 
 type GetRoutesEnvironmentInfo struct {
@@ -7138,11 +8752,11 @@ func (o GetRoutesEnvironmentInfoPtrOutput) SubDomains() GetRoutesEnvironmentInfo
 }
 
 type GetRoutesEnvironmentInfoGatewayInfo struct {
-	// The edition of the gateway instance.
+	// (String) The edition of the gateway instance.
 	GatewayEdition string `pulumi:"gatewayEdition"`
-	// The ID of the Cloud-native API Gateway.
+	// (String) The ID of the Cloud-native API Gateway.
 	GatewayId string `pulumi:"gatewayId"`
-	// The parameter name.
+	// (String) The parameter name.
 	Name string `pulumi:"name"`
 }
 
@@ -7158,11 +8772,11 @@ type GetRoutesEnvironmentInfoGatewayInfoInput interface {
 }
 
 type GetRoutesEnvironmentInfoGatewayInfoArgs struct {
-	// The edition of the gateway instance.
+	// (String) The edition of the gateway instance.
 	GatewayEdition pulumi.StringInput `pulumi:"gatewayEdition"`
-	// The ID of the Cloud-native API Gateway.
+	// (String) The ID of the Cloud-native API Gateway.
 	GatewayId pulumi.StringInput `pulumi:"gatewayId"`
-	// The parameter name.
+	// (String) The parameter name.
 	Name pulumi.StringInput `pulumi:"name"`
 }
 
@@ -7217,17 +8831,17 @@ func (o GetRoutesEnvironmentInfoGatewayInfoOutput) ToGetRoutesEnvironmentInfoGat
 	return o
 }
 
-// The edition of the gateway instance.
+// (String) The edition of the gateway instance.
 func (o GetRoutesEnvironmentInfoGatewayInfoOutput) GatewayEdition() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRoutesEnvironmentInfoGatewayInfo) string { return v.GatewayEdition }).(pulumi.StringOutput)
 }
 
-// The ID of the Cloud-native API Gateway.
+// (String) The ID of the Cloud-native API Gateway.
 func (o GetRoutesEnvironmentInfoGatewayInfoOutput) GatewayId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRoutesEnvironmentInfoGatewayInfo) string { return v.GatewayId }).(pulumi.StringOutput)
 }
 
-// The parameter name.
+// (String) The parameter name.
 func (o GetRoutesEnvironmentInfoGatewayInfoOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRoutesEnvironmentInfoGatewayInfo) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -7253,13 +8867,13 @@ func (o GetRoutesEnvironmentInfoGatewayInfoArrayOutput) Index(i pulumi.IntInput)
 }
 
 type GetRoutesEnvironmentInfoSubDomain struct {
-	// The ID of the second-level domain name.
+	// (String) The ID of the second-level domain name.
 	DomainId string `pulumi:"domainId"`
-	// The parameter name.
+	// (String) The parameter name.
 	Name string `pulumi:"name"`
-	// The domain access type, such as Intranet or Internet.
+	// (String) The domain access type, such as Intranet or Internet.
 	NetworkType string `pulumi:"networkType"`
-	// The domain protocol, such as HTTP or HTTPS.
+	// (String) The domain protocol, such as HTTP or HTTPS.
 	Protocol string `pulumi:"protocol"`
 }
 
@@ -7275,13 +8889,13 @@ type GetRoutesEnvironmentInfoSubDomainInput interface {
 }
 
 type GetRoutesEnvironmentInfoSubDomainArgs struct {
-	// The ID of the second-level domain name.
+	// (String) The ID of the second-level domain name.
 	DomainId pulumi.StringInput `pulumi:"domainId"`
-	// The parameter name.
+	// (String) The parameter name.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The domain access type, such as Intranet or Internet.
+	// (String) The domain access type, such as Intranet or Internet.
 	NetworkType pulumi.StringInput `pulumi:"networkType"`
-	// The domain protocol, such as HTTP or HTTPS.
+	// (String) The domain protocol, such as HTTP or HTTPS.
 	Protocol pulumi.StringInput `pulumi:"protocol"`
 }
 
@@ -7336,22 +8950,22 @@ func (o GetRoutesEnvironmentInfoSubDomainOutput) ToGetRoutesEnvironmentInfoSubDo
 	return o
 }
 
-// The ID of the second-level domain name.
+// (String) The ID of the second-level domain name.
 func (o GetRoutesEnvironmentInfoSubDomainOutput) DomainId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRoutesEnvironmentInfoSubDomain) string { return v.DomainId }).(pulumi.StringOutput)
 }
 
-// The parameter name.
+// (String) The parameter name.
 func (o GetRoutesEnvironmentInfoSubDomainOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRoutesEnvironmentInfoSubDomain) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The domain access type, such as Intranet or Internet.
+// (String) The domain access type, such as Intranet or Internet.
 func (o GetRoutesEnvironmentInfoSubDomainOutput) NetworkType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRoutesEnvironmentInfoSubDomain) string { return v.NetworkType }).(pulumi.StringOutput)
 }
 
-// The domain protocol, such as HTTP or HTTPS.
+// (String) The domain protocol, such as HTTP or HTTPS.
 func (o GetRoutesEnvironmentInfoSubDomainOutput) Protocol() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRoutesEnvironmentInfoSubDomain) string { return v.Protocol }).(pulumi.StringOutput)
 }
@@ -7379,29 +8993,38 @@ func (o GetRoutesEnvironmentInfoSubDomainArrayOutput) Index(i pulumi.IntInput) G
 type GetRoutesRoute struct {
 	// Backend service.
 	Backends []GetRoutesRouteBackend `pulumi:"backends"`
-	// Indicates whether the route is a built-in route.
+	// (String) Indicates whether the route is a built-in route.
 	Builtin string `pulumi:"builtin"`
-	// The creation time in UTC format: yyyy-MM-ddTHH:mm:ssZ.
+	// (String) The creation time in UTC format: yyyy-MM-ddTHH:mm:ssZ.
 	CreateTime string `pulumi:"createTime"`
-	// The description of the route.
+	// (String) The description of the route.
 	Description string `pulumi:"description"`
 	// The domain name information.
 	DomainInfos []GetRoutesRouteDomainInfo `pulumi:"domainInfos"`
 	// The environment information of the route. See `environmentInfo` below.
 	EnvironmentInfos []GetRoutesRouteEnvironmentInfo `pulumi:"environmentInfos"`
-	// The publishing status of the route on each gateway.
+	// (Map) The publishing status of the route on each gateway.
 	GatewayStatus map[string]string `pulumi:"gatewayStatus"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id string `pulumi:"id"`
 	// The route match rule.
 	Matches []GetRoutesRouteMatch `pulumi:"matches"`
-	// The route ID.
+	// (String) The route ID.
 	RouteId string `pulumi:"routeId"`
 	// The name of the route.
 	RouteName string `pulumi:"routeName"`
-	// The deployment status of the route.
+	// The deployment status of the route. Supported values:
+	// - `Deploying`: Deploying.
+	// - `DeployedWithChanges`: Deployed with changes.
+	// - `Undeploying`: Undeploying.
+	// - `NotDeployed`: Not deployed.
+	// - `Deployed`: Deployed.
+	// - `UndeployFailed`: Undeploy failed.
+	// - `DeployFailed`: Deploy failed.
+	//
+	// > **NOTE:** When `status` is used as a filter, it is sent as the `deployStatuses` query parameter; the filter may accept only a subset of the status values returned in the response.
 	Status string `pulumi:"status"`
-	// The update time in Greenwich Mean Time (GMT).
+	// (String) The update time in Greenwich Mean Time (GMT).
 	UpdateTime string `pulumi:"updateTime"`
 }
 
@@ -7419,29 +9042,38 @@ type GetRoutesRouteInput interface {
 type GetRoutesRouteArgs struct {
 	// Backend service.
 	Backends GetRoutesRouteBackendArrayInput `pulumi:"backends"`
-	// Indicates whether the route is a built-in route.
+	// (String) Indicates whether the route is a built-in route.
 	Builtin pulumi.StringInput `pulumi:"builtin"`
-	// The creation time in UTC format: yyyy-MM-ddTHH:mm:ssZ.
+	// (String) The creation time in UTC format: yyyy-MM-ddTHH:mm:ssZ.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The description of the route.
+	// (String) The description of the route.
 	Description pulumi.StringInput `pulumi:"description"`
 	// The domain name information.
 	DomainInfos GetRoutesRouteDomainInfoArrayInput `pulumi:"domainInfos"`
 	// The environment information of the route. See `environmentInfo` below.
 	EnvironmentInfos GetRoutesRouteEnvironmentInfoArrayInput `pulumi:"environmentInfos"`
-	// The publishing status of the route on each gateway.
+	// (Map) The publishing status of the route on each gateway.
 	GatewayStatus pulumi.StringMapInput `pulumi:"gatewayStatus"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The route match rule.
 	Matches GetRoutesRouteMatchArrayInput `pulumi:"matches"`
-	// The route ID.
+	// (String) The route ID.
 	RouteId pulumi.StringInput `pulumi:"routeId"`
 	// The name of the route.
 	RouteName pulumi.StringInput `pulumi:"routeName"`
-	// The deployment status of the route.
+	// The deployment status of the route. Supported values:
+	// - `Deploying`: Deploying.
+	// - `DeployedWithChanges`: Deployed with changes.
+	// - `Undeploying`: Undeploying.
+	// - `NotDeployed`: Not deployed.
+	// - `Deployed`: Deployed.
+	// - `UndeployFailed`: Undeploy failed.
+	// - `DeployFailed`: Deploy failed.
+	//
+	// > **NOTE:** When `status` is used as a filter, it is sent as the `deployStatuses` query parameter; the filter may accept only a subset of the status values returned in the response.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The update time in Greenwich Mean Time (GMT).
+	// (String) The update time in Greenwich Mean Time (GMT).
 	UpdateTime pulumi.StringInput `pulumi:"updateTime"`
 }
 
@@ -7501,17 +9133,17 @@ func (o GetRoutesRouteOutput) Backends() GetRoutesRouteBackendArrayOutput {
 	return o.ApplyT(func(v GetRoutesRoute) []GetRoutesRouteBackend { return v.Backends }).(GetRoutesRouteBackendArrayOutput)
 }
 
-// Indicates whether the route is a built-in route.
+// (String) Indicates whether the route is a built-in route.
 func (o GetRoutesRouteOutput) Builtin() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRoutesRoute) string { return v.Builtin }).(pulumi.StringOutput)
 }
 
-// The creation time in UTC format: yyyy-MM-ddTHH:mm:ssZ.
+// (String) The creation time in UTC format: yyyy-MM-ddTHH:mm:ssZ.
 func (o GetRoutesRouteOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRoutesRoute) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The description of the route.
+// (String) The description of the route.
 func (o GetRoutesRouteOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRoutesRoute) string { return v.Description }).(pulumi.StringOutput)
 }
@@ -7526,12 +9158,12 @@ func (o GetRoutesRouteOutput) EnvironmentInfos() GetRoutesRouteEnvironmentInfoAr
 	return o.ApplyT(func(v GetRoutesRoute) []GetRoutesRouteEnvironmentInfo { return v.EnvironmentInfos }).(GetRoutesRouteEnvironmentInfoArrayOutput)
 }
 
-// The publishing status of the route on each gateway.
+// (Map) The publishing status of the route on each gateway.
 func (o GetRoutesRouteOutput) GatewayStatus() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetRoutesRoute) map[string]string { return v.GatewayStatus }).(pulumi.StringMapOutput)
 }
 
-// The ID of the resource supplied above.
+// (String) The ID of the resource supplied above.
 func (o GetRoutesRouteOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRoutesRoute) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -7541,7 +9173,7 @@ func (o GetRoutesRouteOutput) Matches() GetRoutesRouteMatchArrayOutput {
 	return o.ApplyT(func(v GetRoutesRoute) []GetRoutesRouteMatch { return v.Matches }).(GetRoutesRouteMatchArrayOutput)
 }
 
-// The route ID.
+// (String) The route ID.
 func (o GetRoutesRouteOutput) RouteId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRoutesRoute) string { return v.RouteId }).(pulumi.StringOutput)
 }
@@ -7551,12 +9183,21 @@ func (o GetRoutesRouteOutput) RouteName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRoutesRoute) string { return v.RouteName }).(pulumi.StringOutput)
 }
 
-// The deployment status of the route.
+// The deployment status of the route. Supported values:
+// - `Deploying`: Deploying.
+// - `DeployedWithChanges`: Deployed with changes.
+// - `Undeploying`: Undeploying.
+// - `NotDeployed`: Not deployed.
+// - `Deployed`: Deployed.
+// - `UndeployFailed`: Undeploy failed.
+// - `DeployFailed`: Deploy failed.
+//
+// > **NOTE:** When `status` is used as a filter, it is sent as the `deployStatuses` query parameter; the filter may accept only a subset of the status values returned in the response.
 func (o GetRoutesRouteOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRoutesRoute) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The update time in Greenwich Mean Time (GMT).
+// (String) The update time in Greenwich Mean Time (GMT).
 func (o GetRoutesRouteOutput) UpdateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRoutesRoute) string { return v.UpdateTime }).(pulumi.StringOutput)
 }
@@ -7582,7 +9223,7 @@ func (o GetRoutesRouteArrayOutput) Index(i pulumi.IntInput) GetRoutesRouteOutput
 }
 
 type GetRoutesRouteBackend struct {
-	// The backend service scenario.
+	// (String) The backend service scenario.
 	Scene string `pulumi:"scene"`
 	// Backend service.
 	Services []GetRoutesRouteBackendService `pulumi:"services"`
@@ -7600,7 +9241,7 @@ type GetRoutesRouteBackendInput interface {
 }
 
 type GetRoutesRouteBackendArgs struct {
-	// The backend service scenario.
+	// (String) The backend service scenario.
 	Scene pulumi.StringInput `pulumi:"scene"`
 	// Backend service.
 	Services GetRoutesRouteBackendServiceArrayInput `pulumi:"services"`
@@ -7657,7 +9298,7 @@ func (o GetRoutesRouteBackendOutput) ToGetRoutesRouteBackendOutputWithContext(ct
 	return o
 }
 
-// The backend service scenario.
+// (String) The backend service scenario.
 func (o GetRoutesRouteBackendOutput) Scene() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRoutesRouteBackend) string { return v.Scene }).(pulumi.StringOutput)
 }
@@ -7688,17 +9329,17 @@ func (o GetRoutesRouteBackendArrayOutput) Index(i pulumi.IntInput) GetRoutesRout
 }
 
 type GetRoutesRouteBackendService struct {
-	// The parameter name.
+	// (String) The parameter name.
 	Name string `pulumi:"name"`
-	// Service port.
+	// (Int) Service port.
 	Port int `pulumi:"port"`
-	// The domain protocol, such as HTTP or HTTPS.
+	// (String) The domain protocol, such as HTTP or HTTPS.
 	Protocol string `pulumi:"protocol"`
-	// Service ID.
+	// (String) Service ID.
 	ServiceId string `pulumi:"serviceId"`
-	// Service version.
+	// (String) Service version.
 	Version string `pulumi:"version"`
-	// The percentage value of the traffic ratio.
+	// (Int) The percentage value of the traffic ratio.
 	Weight int `pulumi:"weight"`
 }
 
@@ -7714,17 +9355,17 @@ type GetRoutesRouteBackendServiceInput interface {
 }
 
 type GetRoutesRouteBackendServiceArgs struct {
-	// The parameter name.
+	// (String) The parameter name.
 	Name pulumi.StringInput `pulumi:"name"`
-	// Service port.
+	// (Int) Service port.
 	Port pulumi.IntInput `pulumi:"port"`
-	// The domain protocol, such as HTTP or HTTPS.
+	// (String) The domain protocol, such as HTTP or HTTPS.
 	Protocol pulumi.StringInput `pulumi:"protocol"`
-	// Service ID.
+	// (String) Service ID.
 	ServiceId pulumi.StringInput `pulumi:"serviceId"`
-	// Service version.
+	// (String) Service version.
 	Version pulumi.StringInput `pulumi:"version"`
-	// The percentage value of the traffic ratio.
+	// (Int) The percentage value of the traffic ratio.
 	Weight pulumi.IntInput `pulumi:"weight"`
 }
 
@@ -7779,32 +9420,32 @@ func (o GetRoutesRouteBackendServiceOutput) ToGetRoutesRouteBackendServiceOutput
 	return o
 }
 
-// The parameter name.
+// (String) The parameter name.
 func (o GetRoutesRouteBackendServiceOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRoutesRouteBackendService) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// Service port.
+// (Int) Service port.
 func (o GetRoutesRouteBackendServiceOutput) Port() pulumi.IntOutput {
 	return o.ApplyT(func(v GetRoutesRouteBackendService) int { return v.Port }).(pulumi.IntOutput)
 }
 
-// The domain protocol, such as HTTP or HTTPS.
+// (String) The domain protocol, such as HTTP or HTTPS.
 func (o GetRoutesRouteBackendServiceOutput) Protocol() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRoutesRouteBackendService) string { return v.Protocol }).(pulumi.StringOutput)
 }
 
-// Service ID.
+// (String) Service ID.
 func (o GetRoutesRouteBackendServiceOutput) ServiceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRoutesRouteBackendService) string { return v.ServiceId }).(pulumi.StringOutput)
 }
 
-// Service version.
+// (String) Service version.
 func (o GetRoutesRouteBackendServiceOutput) Version() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRoutesRouteBackendService) string { return v.Version }).(pulumi.StringOutput)
 }
 
-// The percentage value of the traffic ratio.
+// (Int) The percentage value of the traffic ratio.
 func (o GetRoutesRouteBackendServiceOutput) Weight() pulumi.IntOutput {
 	return o.ApplyT(func(v GetRoutesRouteBackendService) int { return v.Weight }).(pulumi.IntOutput)
 }
@@ -7830,11 +9471,11 @@ func (o GetRoutesRouteBackendServiceArrayOutput) Index(i pulumi.IntInput) GetRou
 }
 
 type GetRoutesRouteDomainInfo struct {
-	// The ID of the second-level domain name.
+	// (String) The ID of the second-level domain name.
 	DomainId string `pulumi:"domainId"`
-	// The parameter name.
+	// (String) The parameter name.
 	Name string `pulumi:"name"`
-	// The domain protocol, such as HTTP or HTTPS.
+	// (String) The domain protocol, such as HTTP or HTTPS.
 	Protocol string `pulumi:"protocol"`
 }
 
@@ -7850,11 +9491,11 @@ type GetRoutesRouteDomainInfoInput interface {
 }
 
 type GetRoutesRouteDomainInfoArgs struct {
-	// The ID of the second-level domain name.
+	// (String) The ID of the second-level domain name.
 	DomainId pulumi.StringInput `pulumi:"domainId"`
-	// The parameter name.
+	// (String) The parameter name.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The domain protocol, such as HTTP or HTTPS.
+	// (String) The domain protocol, such as HTTP or HTTPS.
 	Protocol pulumi.StringInput `pulumi:"protocol"`
 }
 
@@ -7909,17 +9550,17 @@ func (o GetRoutesRouteDomainInfoOutput) ToGetRoutesRouteDomainInfoOutputWithCont
 	return o
 }
 
-// The ID of the second-level domain name.
+// (String) The ID of the second-level domain name.
 func (o GetRoutesRouteDomainInfoOutput) DomainId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRoutesRouteDomainInfo) string { return v.DomainId }).(pulumi.StringOutput)
 }
 
-// The parameter name.
+// (String) The parameter name.
 func (o GetRoutesRouteDomainInfoOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRoutesRouteDomainInfo) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The domain protocol, such as HTTP or HTTPS.
+// (String) The domain protocol, such as HTTP or HTTPS.
 func (o GetRoutesRouteDomainInfoOutput) Protocol() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRoutesRouteDomainInfo) string { return v.Protocol }).(pulumi.StringOutput)
 }
@@ -8080,11 +9721,11 @@ func (o GetRoutesRouteEnvironmentInfoArrayOutput) Index(i pulumi.IntInput) GetRo
 }
 
 type GetRoutesRouteEnvironmentInfoGatewayInfo struct {
-	// The edition of the gateway instance.
+	// (String) The edition of the gateway instance.
 	GatewayEdition string `pulumi:"gatewayEdition"`
-	// The ID of the Cloud-native API Gateway.
+	// (String) The ID of the Cloud-native API Gateway.
 	GatewayId string `pulumi:"gatewayId"`
-	// The parameter name.
+	// (String) The parameter name.
 	Name string `pulumi:"name"`
 }
 
@@ -8100,11 +9741,11 @@ type GetRoutesRouteEnvironmentInfoGatewayInfoInput interface {
 }
 
 type GetRoutesRouteEnvironmentInfoGatewayInfoArgs struct {
-	// The edition of the gateway instance.
+	// (String) The edition of the gateway instance.
 	GatewayEdition pulumi.StringInput `pulumi:"gatewayEdition"`
-	// The ID of the Cloud-native API Gateway.
+	// (String) The ID of the Cloud-native API Gateway.
 	GatewayId pulumi.StringInput `pulumi:"gatewayId"`
-	// The parameter name.
+	// (String) The parameter name.
 	Name pulumi.StringInput `pulumi:"name"`
 }
 
@@ -8159,17 +9800,17 @@ func (o GetRoutesRouteEnvironmentInfoGatewayInfoOutput) ToGetRoutesRouteEnvironm
 	return o
 }
 
-// The edition of the gateway instance.
+// (String) The edition of the gateway instance.
 func (o GetRoutesRouteEnvironmentInfoGatewayInfoOutput) GatewayEdition() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRoutesRouteEnvironmentInfoGatewayInfo) string { return v.GatewayEdition }).(pulumi.StringOutput)
 }
 
-// The ID of the Cloud-native API Gateway.
+// (String) The ID of the Cloud-native API Gateway.
 func (o GetRoutesRouteEnvironmentInfoGatewayInfoOutput) GatewayId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRoutesRouteEnvironmentInfoGatewayInfo) string { return v.GatewayId }).(pulumi.StringOutput)
 }
 
-// The parameter name.
+// (String) The parameter name.
 func (o GetRoutesRouteEnvironmentInfoGatewayInfoOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRoutesRouteEnvironmentInfoGatewayInfo) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -8195,13 +9836,13 @@ func (o GetRoutesRouteEnvironmentInfoGatewayInfoArrayOutput) Index(i pulumi.IntI
 }
 
 type GetRoutesRouteEnvironmentInfoSubDomain struct {
-	// The ID of the second-level domain name.
+	// (String) The ID of the second-level domain name.
 	DomainId string `pulumi:"domainId"`
-	// The parameter name.
+	// (String) The parameter name.
 	Name string `pulumi:"name"`
-	// The domain access type, such as Intranet or Internet.
+	// (String) The domain access type, such as Intranet or Internet.
 	NetworkType string `pulumi:"networkType"`
-	// The domain protocol, such as HTTP or HTTPS.
+	// (String) The domain protocol, such as HTTP or HTTPS.
 	Protocol string `pulumi:"protocol"`
 }
 
@@ -8217,13 +9858,13 @@ type GetRoutesRouteEnvironmentInfoSubDomainInput interface {
 }
 
 type GetRoutesRouteEnvironmentInfoSubDomainArgs struct {
-	// The ID of the second-level domain name.
+	// (String) The ID of the second-level domain name.
 	DomainId pulumi.StringInput `pulumi:"domainId"`
-	// The parameter name.
+	// (String) The parameter name.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The domain access type, such as Intranet or Internet.
+	// (String) The domain access type, such as Intranet or Internet.
 	NetworkType pulumi.StringInput `pulumi:"networkType"`
-	// The domain protocol, such as HTTP or HTTPS.
+	// (String) The domain protocol, such as HTTP or HTTPS.
 	Protocol pulumi.StringInput `pulumi:"protocol"`
 }
 
@@ -8278,22 +9919,22 @@ func (o GetRoutesRouteEnvironmentInfoSubDomainOutput) ToGetRoutesRouteEnvironmen
 	return o
 }
 
-// The ID of the second-level domain name.
+// (String) The ID of the second-level domain name.
 func (o GetRoutesRouteEnvironmentInfoSubDomainOutput) DomainId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRoutesRouteEnvironmentInfoSubDomain) string { return v.DomainId }).(pulumi.StringOutput)
 }
 
-// The parameter name.
+// (String) The parameter name.
 func (o GetRoutesRouteEnvironmentInfoSubDomainOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRoutesRouteEnvironmentInfoSubDomain) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The domain access type, such as Intranet or Internet.
+// (String) The domain access type, such as Intranet or Internet.
 func (o GetRoutesRouteEnvironmentInfoSubDomainOutput) NetworkType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRoutesRouteEnvironmentInfoSubDomain) string { return v.NetworkType }).(pulumi.StringOutput)
 }
 
-// The domain protocol, such as HTTP or HTTPS.
+// (String) The domain protocol, such as HTTP or HTTPS.
 func (o GetRoutesRouteEnvironmentInfoSubDomainOutput) Protocol() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRoutesRouteEnvironmentInfoSubDomain) string { return v.Protocol }).(pulumi.StringOutput)
 }
@@ -8321,9 +9962,9 @@ func (o GetRoutesRouteEnvironmentInfoSubDomainArrayOutput) Index(i pulumi.IntInp
 type GetRoutesRouteMatch struct {
 	// The list of HTTP request header matching rules.
 	Headers []GetRoutesRouteMatchHeader `pulumi:"headers"`
-	// Specifies whether the path is case-sensitive.
+	// (Bool) Specifies whether the path is case-sensitive.
 	IgnoreUriCase bool `pulumi:"ignoreUriCase"`
-	// The request method.
+	// (List) The request method.
 	Methods []string `pulumi:"methods"`
 	// The path rule.
 	Paths []GetRoutesRouteMatchPath `pulumi:"paths"`
@@ -8345,9 +9986,9 @@ type GetRoutesRouteMatchInput interface {
 type GetRoutesRouteMatchArgs struct {
 	// The list of HTTP request header matching rules.
 	Headers GetRoutesRouteMatchHeaderArrayInput `pulumi:"headers"`
-	// Specifies whether the path is case-sensitive.
+	// (Bool) Specifies whether the path is case-sensitive.
 	IgnoreUriCase pulumi.BoolInput `pulumi:"ignoreUriCase"`
-	// The request method.
+	// (List) The request method.
 	Methods pulumi.StringArrayInput `pulumi:"methods"`
 	// The path rule.
 	Paths GetRoutesRouteMatchPathArrayInput `pulumi:"paths"`
@@ -8411,12 +10052,12 @@ func (o GetRoutesRouteMatchOutput) Headers() GetRoutesRouteMatchHeaderArrayOutpu
 	return o.ApplyT(func(v GetRoutesRouteMatch) []GetRoutesRouteMatchHeader { return v.Headers }).(GetRoutesRouteMatchHeaderArrayOutput)
 }
 
-// Specifies whether the path is case-sensitive.
+// (Bool) Specifies whether the path is case-sensitive.
 func (o GetRoutesRouteMatchOutput) IgnoreUriCase() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetRoutesRouteMatch) bool { return v.IgnoreUriCase }).(pulumi.BoolOutput)
 }
 
-// The request method.
+// (List) The request method.
 func (o GetRoutesRouteMatchOutput) Methods() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRoutesRouteMatch) []string { return v.Methods }).(pulumi.StringArrayOutput)
 }
@@ -8452,11 +10093,11 @@ func (o GetRoutesRouteMatchArrayOutput) Index(i pulumi.IntInput) GetRoutesRouteM
 }
 
 type GetRoutesRouteMatchHeader struct {
-	// The parameter name.
+	// (String) The parameter name.
 	Name string `pulumi:"name"`
-	// The matching rule for the query parameter.
+	// (String) The matching rule for the query parameter.
 	Type string `pulumi:"type"`
-	// The parameter value.
+	// (String) The parameter value.
 	Value string `pulumi:"value"`
 }
 
@@ -8472,11 +10113,11 @@ type GetRoutesRouteMatchHeaderInput interface {
 }
 
 type GetRoutesRouteMatchHeaderArgs struct {
-	// The parameter name.
+	// (String) The parameter name.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The matching rule for the query parameter.
+	// (String) The matching rule for the query parameter.
 	Type pulumi.StringInput `pulumi:"type"`
-	// The parameter value.
+	// (String) The parameter value.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -8531,17 +10172,17 @@ func (o GetRoutesRouteMatchHeaderOutput) ToGetRoutesRouteMatchHeaderOutputWithCo
 	return o
 }
 
-// The parameter name.
+// (String) The parameter name.
 func (o GetRoutesRouteMatchHeaderOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRoutesRouteMatchHeader) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The matching rule for the query parameter.
+// (String) The matching rule for the query parameter.
 func (o GetRoutesRouteMatchHeaderOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRoutesRouteMatchHeader) string { return v.Type }).(pulumi.StringOutput)
 }
 
-// The parameter value.
+// (String) The parameter value.
 func (o GetRoutesRouteMatchHeaderOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRoutesRouteMatchHeader) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -8567,9 +10208,9 @@ func (o GetRoutesRouteMatchHeaderArrayOutput) Index(i pulumi.IntInput) GetRoutes
 }
 
 type GetRoutesRouteMatchPath struct {
-	// The matching rule for the query parameter.
+	// (String) The matching rule for the query parameter.
 	Type string `pulumi:"type"`
-	// The parameter value.
+	// (String) The parameter value.
 	Value string `pulumi:"value"`
 }
 
@@ -8585,9 +10226,9 @@ type GetRoutesRouteMatchPathInput interface {
 }
 
 type GetRoutesRouteMatchPathArgs struct {
-	// The matching rule for the query parameter.
+	// (String) The matching rule for the query parameter.
 	Type pulumi.StringInput `pulumi:"type"`
-	// The parameter value.
+	// (String) The parameter value.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -8642,12 +10283,12 @@ func (o GetRoutesRouteMatchPathOutput) ToGetRoutesRouteMatchPathOutputWithContex
 	return o
 }
 
-// The matching rule for the query parameter.
+// (String) The matching rule for the query parameter.
 func (o GetRoutesRouteMatchPathOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRoutesRouteMatchPath) string { return v.Type }).(pulumi.StringOutput)
 }
 
-// The parameter value.
+// (String) The parameter value.
 func (o GetRoutesRouteMatchPathOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRoutesRouteMatchPath) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -8673,11 +10314,11 @@ func (o GetRoutesRouteMatchPathArrayOutput) Index(i pulumi.IntInput) GetRoutesRo
 }
 
 type GetRoutesRouteMatchQueryParam struct {
-	// The parameter name.
+	// (String) The parameter name.
 	Name string `pulumi:"name"`
-	// The matching rule for the query parameter.
+	// (String) The matching rule for the query parameter.
 	Type string `pulumi:"type"`
-	// The parameter value.
+	// (String) The parameter value.
 	Value string `pulumi:"value"`
 }
 
@@ -8693,11 +10334,11 @@ type GetRoutesRouteMatchQueryParamInput interface {
 }
 
 type GetRoutesRouteMatchQueryParamArgs struct {
-	// The parameter name.
+	// (String) The parameter name.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The matching rule for the query parameter.
+	// (String) The matching rule for the query parameter.
 	Type pulumi.StringInput `pulumi:"type"`
-	// The parameter value.
+	// (String) The parameter value.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -8752,17 +10393,17 @@ func (o GetRoutesRouteMatchQueryParamOutput) ToGetRoutesRouteMatchQueryParamOutp
 	return o
 }
 
-// The parameter name.
+// (String) The parameter name.
 func (o GetRoutesRouteMatchQueryParamOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRoutesRouteMatchQueryParam) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The matching rule for the query parameter.
+// (String) The matching rule for the query parameter.
 func (o GetRoutesRouteMatchQueryParamOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRoutesRouteMatchQueryParam) string { return v.Type }).(pulumi.StringOutput)
 }
 
-// The parameter value.
+// (String) The parameter value.
 func (o GetRoutesRouteMatchQueryParamOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRoutesRouteMatchQueryParam) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -8788,27 +10429,27 @@ func (o GetRoutesRouteMatchQueryParamArrayOutput) Index(i pulumi.IntInput) GetRo
 }
 
 type GetSecretsSecret struct {
-	// The creation timestamp of the secret.
+	// (String) The creation timestamp of the secret.
 	CreateTimestamp string `pulumi:"createTimestamp"`
-	// The secret description.
+	// (String) The secret description.
 	Description string `pulumi:"description"`
 	// The gateway type associated with the secret. Valid values: `AI`, `API`.
 	GatewayType string `pulumi:"gatewayType"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id string `pulumi:"id"`
 	// The KMS config of the secret.
 	KmsConfigs []GetSecretsSecretKmsConfig `pulumi:"kmsConfigs"`
-	// The secret name.
+	// (String) The secret name.
 	Name string `pulumi:"name"`
-	// The reference count of the secret.
+	// (Int) The reference count of the secret.
 	ReferenceCount int `pulumi:"referenceCount"`
-	// The secret ID.
+	// (String) The secret ID.
 	SecretId string `pulumi:"secretId"`
-	// The secret source.
+	// (String) The secret source.
 	SecretSource string `pulumi:"secretSource"`
 	// The current status of the secret. Valid values: `ENABLE`, `DISABLE`, `DELETED`.
 	Status string `pulumi:"status"`
-	// The update timestamp of the secret.
+	// (String) The update timestamp of the secret.
 	UpdateTimestamp string `pulumi:"updateTimestamp"`
 }
 
@@ -8824,27 +10465,27 @@ type GetSecretsSecretInput interface {
 }
 
 type GetSecretsSecretArgs struct {
-	// The creation timestamp of the secret.
+	// (String) The creation timestamp of the secret.
 	CreateTimestamp pulumi.StringInput `pulumi:"createTimestamp"`
-	// The secret description.
+	// (String) The secret description.
 	Description pulumi.StringInput `pulumi:"description"`
 	// The gateway type associated with the secret. Valid values: `AI`, `API`.
 	GatewayType pulumi.StringInput `pulumi:"gatewayType"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The KMS config of the secret.
 	KmsConfigs GetSecretsSecretKmsConfigArrayInput `pulumi:"kmsConfigs"`
-	// The secret name.
+	// (String) The secret name.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The reference count of the secret.
+	// (Int) The reference count of the secret.
 	ReferenceCount pulumi.IntInput `pulumi:"referenceCount"`
-	// The secret ID.
+	// (String) The secret ID.
 	SecretId pulumi.StringInput `pulumi:"secretId"`
-	// The secret source.
+	// (String) The secret source.
 	SecretSource pulumi.StringInput `pulumi:"secretSource"`
 	// The current status of the secret. Valid values: `ENABLE`, `DISABLE`, `DELETED`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The update timestamp of the secret.
+	// (String) The update timestamp of the secret.
 	UpdateTimestamp pulumi.StringInput `pulumi:"updateTimestamp"`
 }
 
@@ -8899,12 +10540,12 @@ func (o GetSecretsSecretOutput) ToGetSecretsSecretOutputWithContext(ctx context.
 	return o
 }
 
-// The creation timestamp of the secret.
+// (String) The creation timestamp of the secret.
 func (o GetSecretsSecretOutput) CreateTimestamp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecretsSecret) string { return v.CreateTimestamp }).(pulumi.StringOutput)
 }
 
-// The secret description.
+// (String) The secret description.
 func (o GetSecretsSecretOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecretsSecret) string { return v.Description }).(pulumi.StringOutput)
 }
@@ -8914,7 +10555,7 @@ func (o GetSecretsSecretOutput) GatewayType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecretsSecret) string { return v.GatewayType }).(pulumi.StringOutput)
 }
 
-// The ID of the resource supplied above.
+// (String) The ID of the resource supplied above.
 func (o GetSecretsSecretOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecretsSecret) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -8924,22 +10565,22 @@ func (o GetSecretsSecretOutput) KmsConfigs() GetSecretsSecretKmsConfigArrayOutpu
 	return o.ApplyT(func(v GetSecretsSecret) []GetSecretsSecretKmsConfig { return v.KmsConfigs }).(GetSecretsSecretKmsConfigArrayOutput)
 }
 
-// The secret name.
+// (String) The secret name.
 func (o GetSecretsSecretOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecretsSecret) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The reference count of the secret.
+// (Int) The reference count of the secret.
 func (o GetSecretsSecretOutput) ReferenceCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetSecretsSecret) int { return v.ReferenceCount }).(pulumi.IntOutput)
 }
 
-// The secret ID.
+// (String) The secret ID.
 func (o GetSecretsSecretOutput) SecretId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecretsSecret) string { return v.SecretId }).(pulumi.StringOutput)
 }
 
-// The secret source.
+// (String) The secret source.
 func (o GetSecretsSecretOutput) SecretSource() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecretsSecret) string { return v.SecretSource }).(pulumi.StringOutput)
 }
@@ -8949,7 +10590,7 @@ func (o GetSecretsSecretOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecretsSecret) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The update timestamp of the secret.
+// (String) The update timestamp of the secret.
 func (o GetSecretsSecretOutput) UpdateTimestamp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecretsSecret) string { return v.UpdateTimestamp }).(pulumi.StringOutput)
 }
@@ -8975,13 +10616,13 @@ func (o GetSecretsSecretArrayOutput) Index(i pulumi.IntInput) GetSecretsSecretOu
 }
 
 type GetSecretsSecretKmsConfig struct {
-	// The KMS instance ID.
+	// (String) The KMS instance ID.
 	KmsInstanceId string `pulumi:"kmsInstanceId"`
-	// The KMS key ID.
+	// (String) The KMS key ID.
 	KmsKeyId string `pulumi:"kmsKeyId"`
-	// The KMS secret arn.
+	// (String) The KMS secret arn.
 	KmsSecretArn string `pulumi:"kmsSecretArn"`
-	// The version ID.
+	// (String) The version ID.
 	VersionId string `pulumi:"versionId"`
 }
 
@@ -8997,13 +10638,13 @@ type GetSecretsSecretKmsConfigInput interface {
 }
 
 type GetSecretsSecretKmsConfigArgs struct {
-	// The KMS instance ID.
+	// (String) The KMS instance ID.
 	KmsInstanceId pulumi.StringInput `pulumi:"kmsInstanceId"`
-	// The KMS key ID.
+	// (String) The KMS key ID.
 	KmsKeyId pulumi.StringInput `pulumi:"kmsKeyId"`
-	// The KMS secret arn.
+	// (String) The KMS secret arn.
 	KmsSecretArn pulumi.StringInput `pulumi:"kmsSecretArn"`
-	// The version ID.
+	// (String) The version ID.
 	VersionId pulumi.StringInput `pulumi:"versionId"`
 }
 
@@ -9058,22 +10699,22 @@ func (o GetSecretsSecretKmsConfigOutput) ToGetSecretsSecretKmsConfigOutputWithCo
 	return o
 }
 
-// The KMS instance ID.
+// (String) The KMS instance ID.
 func (o GetSecretsSecretKmsConfigOutput) KmsInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecretsSecretKmsConfig) string { return v.KmsInstanceId }).(pulumi.StringOutput)
 }
 
-// The KMS key ID.
+// (String) The KMS key ID.
 func (o GetSecretsSecretKmsConfigOutput) KmsKeyId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecretsSecretKmsConfig) string { return v.KmsKeyId }).(pulumi.StringOutput)
 }
 
-// The KMS secret arn.
+// (String) The KMS secret arn.
 func (o GetSecretsSecretKmsConfigOutput) KmsSecretArn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecretsSecretKmsConfig) string { return v.KmsSecretArn }).(pulumi.StringOutput)
 }
 
-// The version ID.
+// (String) The version ID.
 func (o GetSecretsSecretKmsConfigOutput) VersionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecretsSecretKmsConfig) string { return v.VersionId }).(pulumi.StringOutput)
 }
@@ -9099,52 +10740,54 @@ func (o GetSecretsSecretKmsConfigArrayOutput) Index(i pulumi.IntInput) GetSecret
 }
 
 type GetServicesService struct {
-	// A list of domain names or fixed addresses.
+	// (List) A list of domain names or fixed addresses.
 	Addresses []string `pulumi:"addresses"`
-	// Creation timestamp.
+	// (Int) Creation timestamp.
 	CreateTimestamp int `pulumi:"createTimestamp"`
-	// DNS servers.
+	// (List) DNS servers.
 	DnsServers []string `pulumi:"dnsServers"`
-	// Express type.
+	// (String) Express type.
 	ExpressType string `pulumi:"expressType"`
 	// The ID of the Cloud Native API Gateway.
 	GatewayId string `pulumi:"gatewayId"`
 	// Health check configuration.
 	HealthCheckConfigs []GetServicesServiceHealthCheckConfig `pulumi:"healthCheckConfigs"`
-	// Health status.
+	// (String) Health status.
 	HealthStatus string `pulumi:"healthStatus"`
-	// Healthy panic threshold.
+	// (Float) Healthy panic threshold.
 	HealthyPanicThreshold float64 `pulumi:"healthyPanicThreshold"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id string `pulumi:"id"`
-	// The namespace of the service.
+	// (String) The namespace of the service.
 	Namespace string `pulumi:"namespace"`
 	// Outlier detection configuration.
 	OutlierDetectionConfigs []GetServicesServiceOutlierDetectionConfig `pulumi:"outlierDetectionConfigs"`
-	// Outlier endpoints.
+	// (List) Outlier endpoints.
 	OutlierEndpoints []string `pulumi:"outlierEndpoints"`
 	// Port information.
 	Ports []GetServicesServicePort `pulumi:"ports"`
-	// Service protocol.
+	// (String) Protocol TCP|UDP.
 	Protocol string `pulumi:"protocol"`
-	// The function version or alias.
+	// (String) The function version or alias.
 	Qualifier string `pulumi:"qualifier"`
 	// The ID of the resource group
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// Runtime detail error code.
+	// (String) Runtime detail error code.
 	RuntimeDetailErrorCode string `pulumi:"runtimeDetailErrorCode"`
-	// Runtime detail status.
+	// (String) Runtime detail status.
 	RuntimeDetailStatus string `pulumi:"runtimeDetailStatus"`
-	// service id.
+	// (String) service id.
 	ServiceId string `pulumi:"serviceId"`
-	// Service Name, need to fill in manually when sourceType is VIP/DNS/AI.
+	// (String) Service Name, need to fill in manually when sourceType is VIP/DNS/AI.
 	ServiceName string `pulumi:"serviceName"`
 	// service source type, optional value is K8S/MSE_NACOS/FC3/SAE_K8S_SERVICE/VIP/DNS/AI
 	SourceType string `pulumi:"sourceType"`
-	// Unhealthy endpoints.
+	// (List) Unhealthy endpoints.
 	UnhealthyEndpoints []string `pulumi:"unhealthyEndpoints"`
-	// Update timestamp.
+	// (Int) Update timestamp.
 	UpdateTimestamp int `pulumi:"updateTimestamp"`
+	// (Bool, Available since v2.8.0) Whether the service accesses backend services through your VPC. If the API does not return this value, the service keeps the historical egress rule and `useSocks5Proxy` is `false`.
+	UseSocks5Proxy bool `pulumi:"useSocks5Proxy"`
 }
 
 // GetServicesServiceInput is an input type that accepts GetServicesServiceArgs and GetServicesServiceOutput values.
@@ -9159,52 +10802,54 @@ type GetServicesServiceInput interface {
 }
 
 type GetServicesServiceArgs struct {
-	// A list of domain names or fixed addresses.
+	// (List) A list of domain names or fixed addresses.
 	Addresses pulumi.StringArrayInput `pulumi:"addresses"`
-	// Creation timestamp.
+	// (Int) Creation timestamp.
 	CreateTimestamp pulumi.IntInput `pulumi:"createTimestamp"`
-	// DNS servers.
+	// (List) DNS servers.
 	DnsServers pulumi.StringArrayInput `pulumi:"dnsServers"`
-	// Express type.
+	// (String) Express type.
 	ExpressType pulumi.StringInput `pulumi:"expressType"`
 	// The ID of the Cloud Native API Gateway.
 	GatewayId pulumi.StringInput `pulumi:"gatewayId"`
 	// Health check configuration.
 	HealthCheckConfigs GetServicesServiceHealthCheckConfigArrayInput `pulumi:"healthCheckConfigs"`
-	// Health status.
+	// (String) Health status.
 	HealthStatus pulumi.StringInput `pulumi:"healthStatus"`
-	// Healthy panic threshold.
+	// (Float) Healthy panic threshold.
 	HealthyPanicThreshold pulumi.Float64Input `pulumi:"healthyPanicThreshold"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The namespace of the service.
+	// (String) The namespace of the service.
 	Namespace pulumi.StringInput `pulumi:"namespace"`
 	// Outlier detection configuration.
 	OutlierDetectionConfigs GetServicesServiceOutlierDetectionConfigArrayInput `pulumi:"outlierDetectionConfigs"`
-	// Outlier endpoints.
+	// (List) Outlier endpoints.
 	OutlierEndpoints pulumi.StringArrayInput `pulumi:"outlierEndpoints"`
 	// Port information.
 	Ports GetServicesServicePortArrayInput `pulumi:"ports"`
-	// Service protocol.
+	// (String) Protocol TCP|UDP.
 	Protocol pulumi.StringInput `pulumi:"protocol"`
-	// The function version or alias.
+	// (String) The function version or alias.
 	Qualifier pulumi.StringInput `pulumi:"qualifier"`
 	// The ID of the resource group
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// Runtime detail error code.
+	// (String) Runtime detail error code.
 	RuntimeDetailErrorCode pulumi.StringInput `pulumi:"runtimeDetailErrorCode"`
-	// Runtime detail status.
+	// (String) Runtime detail status.
 	RuntimeDetailStatus pulumi.StringInput `pulumi:"runtimeDetailStatus"`
-	// service id.
+	// (String) service id.
 	ServiceId pulumi.StringInput `pulumi:"serviceId"`
-	// Service Name, need to fill in manually when sourceType is VIP/DNS/AI.
+	// (String) Service Name, need to fill in manually when sourceType is VIP/DNS/AI.
 	ServiceName pulumi.StringInput `pulumi:"serviceName"`
 	// service source type, optional value is K8S/MSE_NACOS/FC3/SAE_K8S_SERVICE/VIP/DNS/AI
 	SourceType pulumi.StringInput `pulumi:"sourceType"`
-	// Unhealthy endpoints.
+	// (List) Unhealthy endpoints.
 	UnhealthyEndpoints pulumi.StringArrayInput `pulumi:"unhealthyEndpoints"`
-	// Update timestamp.
+	// (Int) Update timestamp.
 	UpdateTimestamp pulumi.IntInput `pulumi:"updateTimestamp"`
+	// (Bool, Available since v2.8.0) Whether the service accesses backend services through your VPC. If the API does not return this value, the service keeps the historical egress rule and `useSocks5Proxy` is `false`.
+	UseSocks5Proxy pulumi.BoolInput `pulumi:"useSocks5Proxy"`
 }
 
 func (GetServicesServiceArgs) ElementType() reflect.Type {
@@ -9258,22 +10903,22 @@ func (o GetServicesServiceOutput) ToGetServicesServiceOutputWithContext(ctx cont
 	return o
 }
 
-// A list of domain names or fixed addresses.
+// (List) A list of domain names or fixed addresses.
 func (o GetServicesServiceOutput) Addresses() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetServicesService) []string { return v.Addresses }).(pulumi.StringArrayOutput)
 }
 
-// Creation timestamp.
+// (Int) Creation timestamp.
 func (o GetServicesServiceOutput) CreateTimestamp() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServicesService) int { return v.CreateTimestamp }).(pulumi.IntOutput)
 }
 
-// DNS servers.
+// (List) DNS servers.
 func (o GetServicesServiceOutput) DnsServers() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetServicesService) []string { return v.DnsServers }).(pulumi.StringArrayOutput)
 }
 
-// Express type.
+// (String) Express type.
 func (o GetServicesServiceOutput) ExpressType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServicesService) string { return v.ExpressType }).(pulumi.StringOutput)
 }
@@ -9288,22 +10933,22 @@ func (o GetServicesServiceOutput) HealthCheckConfigs() GetServicesServiceHealthC
 	return o.ApplyT(func(v GetServicesService) []GetServicesServiceHealthCheckConfig { return v.HealthCheckConfigs }).(GetServicesServiceHealthCheckConfigArrayOutput)
 }
 
-// Health status.
+// (String) Health status.
 func (o GetServicesServiceOutput) HealthStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServicesService) string { return v.HealthStatus }).(pulumi.StringOutput)
 }
 
-// Healthy panic threshold.
+// (Float) Healthy panic threshold.
 func (o GetServicesServiceOutput) HealthyPanicThreshold() pulumi.Float64Output {
 	return o.ApplyT(func(v GetServicesService) float64 { return v.HealthyPanicThreshold }).(pulumi.Float64Output)
 }
 
-// The ID of the resource supplied above.
+// (String) The ID of the resource supplied above.
 func (o GetServicesServiceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServicesService) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The namespace of the service.
+// (String) The namespace of the service.
 func (o GetServicesServiceOutput) Namespace() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServicesService) string { return v.Namespace }).(pulumi.StringOutput)
 }
@@ -9315,7 +10960,7 @@ func (o GetServicesServiceOutput) OutlierDetectionConfigs() GetServicesServiceOu
 	}).(GetServicesServiceOutlierDetectionConfigArrayOutput)
 }
 
-// Outlier endpoints.
+// (List) Outlier endpoints.
 func (o GetServicesServiceOutput) OutlierEndpoints() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetServicesService) []string { return v.OutlierEndpoints }).(pulumi.StringArrayOutput)
 }
@@ -9325,12 +10970,12 @@ func (o GetServicesServiceOutput) Ports() GetServicesServicePortArrayOutput {
 	return o.ApplyT(func(v GetServicesService) []GetServicesServicePort { return v.Ports }).(GetServicesServicePortArrayOutput)
 }
 
-// Service protocol.
+// (String) Protocol TCP|UDP.
 func (o GetServicesServiceOutput) Protocol() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServicesService) string { return v.Protocol }).(pulumi.StringOutput)
 }
 
-// The function version or alias.
+// (String) The function version or alias.
 func (o GetServicesServiceOutput) Qualifier() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServicesService) string { return v.Qualifier }).(pulumi.StringOutput)
 }
@@ -9340,22 +10985,22 @@ func (o GetServicesServiceOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServicesService) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// Runtime detail error code.
+// (String) Runtime detail error code.
 func (o GetServicesServiceOutput) RuntimeDetailErrorCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServicesService) string { return v.RuntimeDetailErrorCode }).(pulumi.StringOutput)
 }
 
-// Runtime detail status.
+// (String) Runtime detail status.
 func (o GetServicesServiceOutput) RuntimeDetailStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServicesService) string { return v.RuntimeDetailStatus }).(pulumi.StringOutput)
 }
 
-// service id.
+// (String) service id.
 func (o GetServicesServiceOutput) ServiceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServicesService) string { return v.ServiceId }).(pulumi.StringOutput)
 }
 
-// Service Name, need to fill in manually when sourceType is VIP/DNS/AI.
+// (String) Service Name, need to fill in manually when sourceType is VIP/DNS/AI.
 func (o GetServicesServiceOutput) ServiceName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServicesService) string { return v.ServiceName }).(pulumi.StringOutput)
 }
@@ -9365,14 +11010,19 @@ func (o GetServicesServiceOutput) SourceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServicesService) string { return v.SourceType }).(pulumi.StringOutput)
 }
 
-// Unhealthy endpoints.
+// (List) Unhealthy endpoints.
 func (o GetServicesServiceOutput) UnhealthyEndpoints() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetServicesService) []string { return v.UnhealthyEndpoints }).(pulumi.StringArrayOutput)
 }
 
-// Update timestamp.
+// (Int) Update timestamp.
 func (o GetServicesServiceOutput) UpdateTimestamp() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServicesService) int { return v.UpdateTimestamp }).(pulumi.IntOutput)
+}
+
+// (Bool, Available since v2.8.0) Whether the service accesses backend services through your VPC. If the API does not return this value, the service keeps the historical egress rule and `useSocks5Proxy` is `false`.
+func (o GetServicesServiceOutput) UseSocks5Proxy() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetServicesService) bool { return v.UseSocks5Proxy }).(pulumi.BoolOutput)
 }
 
 type GetServicesServiceArrayOutput struct{ *pulumi.OutputState }
@@ -9396,23 +11046,23 @@ func (o GetServicesServiceArrayOutput) Index(i pulumi.IntInput) GetServicesServi
 }
 
 type GetServicesServiceHealthCheckConfig struct {
-	// Whether to enable outlier detection.
+	// (Bool) Whether to enable outlier detection.
 	Enable bool `pulumi:"enable"`
-	// Expected HTTP status codes.
+	// (List) Expected HTTP status codes.
 	ExpectedStatuses []string `pulumi:"expectedStatuses"`
-	// Healthy threshold.
+	// (Int) Healthy threshold.
 	HealthyThreshold int `pulumi:"healthyThreshold"`
-	// Health check host (optional when protocol is HTTP).
+	// (String) Health check host (optional when protocol is HTTP).
 	HttpHost string `pulumi:"httpHost"`
-	// Health check path (required when protocol is HTTP).
+	// (String) Health check path (required when protocol is HTTP).
 	HttpPath string `pulumi:"httpPath"`
-	// Detection interval.
+	// (Int) Detection interval.
 	Interval int `pulumi:"interval"`
-	// Service protocol.
+	// (String) Protocol TCP|UDP.
 	Protocol string `pulumi:"protocol"`
-	// Health check response timeout.
+	// (Int) Health check response timeout.
 	Timeout int `pulumi:"timeout"`
-	// Unhealthy threshold.
+	// (Int) Unhealthy threshold.
 	UnhealthyThreshold int `pulumi:"unhealthyThreshold"`
 }
 
@@ -9428,23 +11078,23 @@ type GetServicesServiceHealthCheckConfigInput interface {
 }
 
 type GetServicesServiceHealthCheckConfigArgs struct {
-	// Whether to enable outlier detection.
+	// (Bool) Whether to enable outlier detection.
 	Enable pulumi.BoolInput `pulumi:"enable"`
-	// Expected HTTP status codes.
+	// (List) Expected HTTP status codes.
 	ExpectedStatuses pulumi.StringArrayInput `pulumi:"expectedStatuses"`
-	// Healthy threshold.
+	// (Int) Healthy threshold.
 	HealthyThreshold pulumi.IntInput `pulumi:"healthyThreshold"`
-	// Health check host (optional when protocol is HTTP).
+	// (String) Health check host (optional when protocol is HTTP).
 	HttpHost pulumi.StringInput `pulumi:"httpHost"`
-	// Health check path (required when protocol is HTTP).
+	// (String) Health check path (required when protocol is HTTP).
 	HttpPath pulumi.StringInput `pulumi:"httpPath"`
-	// Detection interval.
+	// (Int) Detection interval.
 	Interval pulumi.IntInput `pulumi:"interval"`
-	// Service protocol.
+	// (String) Protocol TCP|UDP.
 	Protocol pulumi.StringInput `pulumi:"protocol"`
-	// Health check response timeout.
+	// (Int) Health check response timeout.
 	Timeout pulumi.IntInput `pulumi:"timeout"`
-	// Unhealthy threshold.
+	// (Int) Unhealthy threshold.
 	UnhealthyThreshold pulumi.IntInput `pulumi:"unhealthyThreshold"`
 }
 
@@ -9499,47 +11149,47 @@ func (o GetServicesServiceHealthCheckConfigOutput) ToGetServicesServiceHealthChe
 	return o
 }
 
-// Whether to enable outlier detection.
+// (Bool) Whether to enable outlier detection.
 func (o GetServicesServiceHealthCheckConfigOutput) Enable() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetServicesServiceHealthCheckConfig) bool { return v.Enable }).(pulumi.BoolOutput)
 }
 
-// Expected HTTP status codes.
+// (List) Expected HTTP status codes.
 func (o GetServicesServiceHealthCheckConfigOutput) ExpectedStatuses() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetServicesServiceHealthCheckConfig) []string { return v.ExpectedStatuses }).(pulumi.StringArrayOutput)
 }
 
-// Healthy threshold.
+// (Int) Healthy threshold.
 func (o GetServicesServiceHealthCheckConfigOutput) HealthyThreshold() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServicesServiceHealthCheckConfig) int { return v.HealthyThreshold }).(pulumi.IntOutput)
 }
 
-// Health check host (optional when protocol is HTTP).
+// (String) Health check host (optional when protocol is HTTP).
 func (o GetServicesServiceHealthCheckConfigOutput) HttpHost() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServicesServiceHealthCheckConfig) string { return v.HttpHost }).(pulumi.StringOutput)
 }
 
-// Health check path (required when protocol is HTTP).
+// (String) Health check path (required when protocol is HTTP).
 func (o GetServicesServiceHealthCheckConfigOutput) HttpPath() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServicesServiceHealthCheckConfig) string { return v.HttpPath }).(pulumi.StringOutput)
 }
 
-// Detection interval.
+// (Int) Detection interval.
 func (o GetServicesServiceHealthCheckConfigOutput) Interval() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServicesServiceHealthCheckConfig) int { return v.Interval }).(pulumi.IntOutput)
 }
 
-// Service protocol.
+// (String) Protocol TCP|UDP.
 func (o GetServicesServiceHealthCheckConfigOutput) Protocol() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServicesServiceHealthCheckConfig) string { return v.Protocol }).(pulumi.StringOutput)
 }
 
-// Health check response timeout.
+// (Int) Health check response timeout.
 func (o GetServicesServiceHealthCheckConfigOutput) Timeout() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServicesServiceHealthCheckConfig) int { return v.Timeout }).(pulumi.IntOutput)
 }
 
-// Unhealthy threshold.
+// (Int) Unhealthy threshold.
 func (o GetServicesServiceHealthCheckConfigOutput) UnhealthyThreshold() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServicesServiceHealthCheckConfig) int { return v.UnhealthyThreshold }).(pulumi.IntOutput)
 }
@@ -9565,15 +11215,15 @@ func (o GetServicesServiceHealthCheckConfigArrayOutput) Index(i pulumi.IntInput)
 }
 
 type GetServicesServiceOutlierDetectionConfig struct {
-	// Base ejection time.
+	// (Int) Base ejection time.
 	BaseEjectionTime int `pulumi:"baseEjectionTime"`
-	// Whether to enable outlier detection.
+	// (Bool) Whether to enable outlier detection.
 	Enable bool `pulumi:"enable"`
-	// Failure percentage minimum hosts.
+	// (Int) Failure percentage minimum hosts.
 	FailurePercentageMinimumHosts int `pulumi:"failurePercentageMinimumHosts"`
-	// Failure percentage threshold.
+	// (Int) Failure percentage threshold.
 	FailurePercentageThreshold int `pulumi:"failurePercentageThreshold"`
-	// Detection interval.
+	// (Int) Detection interval.
 	Interval int `pulumi:"interval"`
 }
 
@@ -9589,15 +11239,15 @@ type GetServicesServiceOutlierDetectionConfigInput interface {
 }
 
 type GetServicesServiceOutlierDetectionConfigArgs struct {
-	// Base ejection time.
+	// (Int) Base ejection time.
 	BaseEjectionTime pulumi.IntInput `pulumi:"baseEjectionTime"`
-	// Whether to enable outlier detection.
+	// (Bool) Whether to enable outlier detection.
 	Enable pulumi.BoolInput `pulumi:"enable"`
-	// Failure percentage minimum hosts.
+	// (Int) Failure percentage minimum hosts.
 	FailurePercentageMinimumHosts pulumi.IntInput `pulumi:"failurePercentageMinimumHosts"`
-	// Failure percentage threshold.
+	// (Int) Failure percentage threshold.
 	FailurePercentageThreshold pulumi.IntInput `pulumi:"failurePercentageThreshold"`
-	// Detection interval.
+	// (Int) Detection interval.
 	Interval pulumi.IntInput `pulumi:"interval"`
 }
 
@@ -9652,27 +11302,27 @@ func (o GetServicesServiceOutlierDetectionConfigOutput) ToGetServicesServiceOutl
 	return o
 }
 
-// Base ejection time.
+// (Int) Base ejection time.
 func (o GetServicesServiceOutlierDetectionConfigOutput) BaseEjectionTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServicesServiceOutlierDetectionConfig) int { return v.BaseEjectionTime }).(pulumi.IntOutput)
 }
 
-// Whether to enable outlier detection.
+// (Bool) Whether to enable outlier detection.
 func (o GetServicesServiceOutlierDetectionConfigOutput) Enable() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetServicesServiceOutlierDetectionConfig) bool { return v.Enable }).(pulumi.BoolOutput)
 }
 
-// Failure percentage minimum hosts.
+// (Int) Failure percentage minimum hosts.
 func (o GetServicesServiceOutlierDetectionConfigOutput) FailurePercentageMinimumHosts() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServicesServiceOutlierDetectionConfig) int { return v.FailurePercentageMinimumHosts }).(pulumi.IntOutput)
 }
 
-// Failure percentage threshold.
+// (Int) Failure percentage threshold.
 func (o GetServicesServiceOutlierDetectionConfigOutput) FailurePercentageThreshold() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServicesServiceOutlierDetectionConfig) int { return v.FailurePercentageThreshold }).(pulumi.IntOutput)
 }
 
-// Detection interval.
+// (Int) Detection interval.
 func (o GetServicesServiceOutlierDetectionConfigOutput) Interval() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServicesServiceOutlierDetectionConfig) int { return v.Interval }).(pulumi.IntOutput)
 }
@@ -9698,11 +11348,11 @@ func (o GetServicesServiceOutlierDetectionConfigArrayOutput) Index(i pulumi.IntI
 }
 
 type GetServicesServicePort struct {
-	// Port name.
+	// (String) Port name.
 	Name string `pulumi:"name"`
-	// Port number.
+	// (Int) Port number.
 	Port int `pulumi:"port"`
-	// Service protocol.
+	// (String) Protocol TCP|UDP.
 	Protocol string `pulumi:"protocol"`
 }
 
@@ -9718,11 +11368,11 @@ type GetServicesServicePortInput interface {
 }
 
 type GetServicesServicePortArgs struct {
-	// Port name.
+	// (String) Port name.
 	Name pulumi.StringInput `pulumi:"name"`
-	// Port number.
+	// (Int) Port number.
 	Port pulumi.IntInput `pulumi:"port"`
-	// Service protocol.
+	// (String) Protocol TCP|UDP.
 	Protocol pulumi.StringInput `pulumi:"protocol"`
 }
 
@@ -9777,17 +11427,17 @@ func (o GetServicesServicePortOutput) ToGetServicesServicePortOutputWithContext(
 	return o
 }
 
-// Port name.
+// (String) Port name.
 func (o GetServicesServicePortOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServicesServicePort) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// Port number.
+// (Int) Port number.
 func (o GetServicesServicePortOutput) Port() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServicesServicePort) int { return v.Port }).(pulumi.IntOutput)
 }
 
-// Service protocol.
+// (String) Protocol TCP|UDP.
 func (o GetServicesServicePortOutput) Protocol() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServicesServicePort) string { return v.Protocol }).(pulumi.StringOutput)
 }
@@ -9813,15 +11463,15 @@ func (o GetServicesServicePortArrayOutput) Index(i pulumi.IntInput) GetServicesS
 }
 
 type GetSourcesSource struct {
-	// The reason for the association status.
+	// (String) The reason for the association status.
 	AssociationReason string `pulumi:"associationReason"`
-	// The association status of the source.
+	// (String) The association status of the source.
 	AssociationStatus string `pulumi:"associationStatus"`
-	// The creation timestamp of the source.
+	// (Int) The creation timestamp of the source.
 	CreateTime int `pulumi:"createTime"`
 	// The ID of the gateway instance.
 	GatewayId string `pulumi:"gatewayId"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id string `pulumi:"id"`
 	// The ACK cluster source information.
 	K8sSourceInfos []GetSourcesSourceK8sSourceInfo `pulumi:"k8sSourceInfos"`
@@ -9829,13 +11479,13 @@ type GetSourcesSource struct {
 	NacosSourceInfos []GetSourcesSourceNacosSourceInfo `pulumi:"nacosSourceInfos"`
 	// The ID of the resource group.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// The ID of the source.
+	// (String) The ID of the source.
 	SourceId string `pulumi:"sourceId"`
-	// The name of the source.
+	// (String) The name of the source.
 	SourceName string `pulumi:"sourceName"`
 	// The type of the source. Valid values: `K8S`, `MSE_NACOS`.
 	Type string `pulumi:"type"`
-	// The update timestamp of the source.
+	// (Int) The update timestamp of the source.
 	UpdateTime int `pulumi:"updateTime"`
 }
 
@@ -9851,15 +11501,15 @@ type GetSourcesSourceInput interface {
 }
 
 type GetSourcesSourceArgs struct {
-	// The reason for the association status.
+	// (String) The reason for the association status.
 	AssociationReason pulumi.StringInput `pulumi:"associationReason"`
-	// The association status of the source.
+	// (String) The association status of the source.
 	AssociationStatus pulumi.StringInput `pulumi:"associationStatus"`
-	// The creation timestamp of the source.
+	// (Int) The creation timestamp of the source.
 	CreateTime pulumi.IntInput `pulumi:"createTime"`
 	// The ID of the gateway instance.
 	GatewayId pulumi.StringInput `pulumi:"gatewayId"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The ACK cluster source information.
 	K8sSourceInfos GetSourcesSourceK8sSourceInfoArrayInput `pulumi:"k8sSourceInfos"`
@@ -9867,13 +11517,13 @@ type GetSourcesSourceArgs struct {
 	NacosSourceInfos GetSourcesSourceNacosSourceInfoArrayInput `pulumi:"nacosSourceInfos"`
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// The ID of the source.
+	// (String) The ID of the source.
 	SourceId pulumi.StringInput `pulumi:"sourceId"`
-	// The name of the source.
+	// (String) The name of the source.
 	SourceName pulumi.StringInput `pulumi:"sourceName"`
 	// The type of the source. Valid values: `K8S`, `MSE_NACOS`.
 	Type pulumi.StringInput `pulumi:"type"`
-	// The update timestamp of the source.
+	// (Int) The update timestamp of the source.
 	UpdateTime pulumi.IntInput `pulumi:"updateTime"`
 }
 
@@ -9928,17 +11578,17 @@ func (o GetSourcesSourceOutput) ToGetSourcesSourceOutputWithContext(ctx context.
 	return o
 }
 
-// The reason for the association status.
+// (String) The reason for the association status.
 func (o GetSourcesSourceOutput) AssociationReason() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSourcesSource) string { return v.AssociationReason }).(pulumi.StringOutput)
 }
 
-// The association status of the source.
+// (String) The association status of the source.
 func (o GetSourcesSourceOutput) AssociationStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSourcesSource) string { return v.AssociationStatus }).(pulumi.StringOutput)
 }
 
-// The creation timestamp of the source.
+// (Int) The creation timestamp of the source.
 func (o GetSourcesSourceOutput) CreateTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetSourcesSource) int { return v.CreateTime }).(pulumi.IntOutput)
 }
@@ -9948,7 +11598,7 @@ func (o GetSourcesSourceOutput) GatewayId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSourcesSource) string { return v.GatewayId }).(pulumi.StringOutput)
 }
 
-// The ID of the resource supplied above.
+// (String) The ID of the resource supplied above.
 func (o GetSourcesSourceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSourcesSource) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -9968,12 +11618,12 @@ func (o GetSourcesSourceOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSourcesSource) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The ID of the source.
+// (String) The ID of the source.
 func (o GetSourcesSourceOutput) SourceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSourcesSource) string { return v.SourceId }).(pulumi.StringOutput)
 }
 
-// The name of the source.
+// (String) The name of the source.
 func (o GetSourcesSourceOutput) SourceName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSourcesSource) string { return v.SourceName }).(pulumi.StringOutput)
 }
@@ -9983,7 +11633,7 @@ func (o GetSourcesSourceOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSourcesSource) string { return v.Type }).(pulumi.StringOutput)
 }
 
-// The update timestamp of the source.
+// (Int) The update timestamp of the source.
 func (o GetSourcesSourceOutput) UpdateTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetSourcesSource) int { return v.UpdateTime }).(pulumi.IntOutput)
 }
@@ -10009,7 +11659,7 @@ func (o GetSourcesSourceArrayOutput) Index(i pulumi.IntInput) GetSourcesSourceOu
 }
 
 type GetSourcesSourceK8sSourceInfo struct {
-	// The ID of the Nacos cluster.
+	// (String) The ID of the Nacos cluster.
 	ClusterId string `pulumi:"clusterId"`
 }
 
@@ -10025,7 +11675,7 @@ type GetSourcesSourceK8sSourceInfoInput interface {
 }
 
 type GetSourcesSourceK8sSourceInfoArgs struct {
-	// The ID of the Nacos cluster.
+	// (String) The ID of the Nacos cluster.
 	ClusterId pulumi.StringInput `pulumi:"clusterId"`
 }
 
@@ -10080,7 +11730,7 @@ func (o GetSourcesSourceK8sSourceInfoOutput) ToGetSourcesSourceK8sSourceInfoOutp
 	return o
 }
 
-// The ID of the Nacos cluster.
+// (String) The ID of the Nacos cluster.
 func (o GetSourcesSourceK8sSourceInfoOutput) ClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSourcesSourceK8sSourceInfo) string { return v.ClusterId }).(pulumi.StringOutput)
 }
@@ -10106,11 +11756,11 @@ func (o GetSourcesSourceK8sSourceInfoArrayOutput) Index(i pulumi.IntInput) GetSo
 }
 
 type GetSourcesSourceNacosSourceInfo struct {
-	// The access address of the Nacos instance.
+	// (String) The access address of the Nacos instance.
 	Address string `pulumi:"address"`
-	// The ID of the Nacos cluster.
+	// (String) The ID of the Nacos cluster.
 	ClusterId string `pulumi:"clusterId"`
-	// The ID of the MSE Nacos instance.
+	// (String) The ID of the MSE Nacos instance.
 	InstanceId string `pulumi:"instanceId"`
 }
 
@@ -10126,11 +11776,11 @@ type GetSourcesSourceNacosSourceInfoInput interface {
 }
 
 type GetSourcesSourceNacosSourceInfoArgs struct {
-	// The access address of the Nacos instance.
+	// (String) The access address of the Nacos instance.
 	Address pulumi.StringInput `pulumi:"address"`
-	// The ID of the Nacos cluster.
+	// (String) The ID of the Nacos cluster.
 	ClusterId pulumi.StringInput `pulumi:"clusterId"`
-	// The ID of the MSE Nacos instance.
+	// (String) The ID of the MSE Nacos instance.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
 }
 
@@ -10185,17 +11835,17 @@ func (o GetSourcesSourceNacosSourceInfoOutput) ToGetSourcesSourceNacosSourceInfo
 	return o
 }
 
-// The access address of the Nacos instance.
+// (String) The access address of the Nacos instance.
 func (o GetSourcesSourceNacosSourceInfoOutput) Address() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSourcesSourceNacosSourceInfo) string { return v.Address }).(pulumi.StringOutput)
 }
 
-// The ID of the Nacos cluster.
+// (String) The ID of the Nacos cluster.
 func (o GetSourcesSourceNacosSourceInfoOutput) ClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSourcesSourceNacosSourceInfo) string { return v.ClusterId }).(pulumi.StringOutput)
 }
 
-// The ID of the MSE Nacos instance.
+// (String) The ID of the MSE Nacos instance.
 func (o GetSourcesSourceNacosSourceInfoOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSourcesSourceNacosSourceInfo) string { return v.InstanceId }).(pulumi.StringOutput)
 }
@@ -10247,6 +11897,16 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GatewayZoneArrayInput)(nil)).Elem(), GatewayZoneArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GatewayZoneConfigInput)(nil)).Elem(), GatewayZoneConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GatewayZoneConfigPtrInput)(nil)).Elem(), GatewayZoneConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OperationMockInput)(nil)).Elem(), OperationMockArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OperationMockArrayInput)(nil)).Elem(), OperationMockArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OperationTimeoutsInput)(nil)).Elem(), OperationTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OperationTimeoutsPtrInput)(nil)).Elem(), OperationTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PluginAttachmentPluginClassInfoInput)(nil)).Elem(), PluginAttachmentPluginClassInfoArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PluginAttachmentPluginClassInfoArrayInput)(nil)).Elem(), PluginAttachmentPluginClassInfoArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PluginAttachmentTimeoutsInput)(nil)).Elem(), PluginAttachmentTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PluginAttachmentTimeoutsPtrInput)(nil)).Elem(), PluginAttachmentTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PolicyAttachmentTimeoutsInput)(nil)).Elem(), PolicyAttachmentTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PolicyAttachmentTimeoutsPtrInput)(nil)).Elem(), PolicyAttachmentTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RouteBackendInput)(nil)).Elem(), RouteBackendArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RouteBackendPtrInput)(nil)).Elem(), RouteBackendArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RouteBackendServiceInput)(nil)).Elem(), RouteBackendServiceArgs{})
@@ -10275,6 +11935,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ServicePortArrayInput)(nil)).Elem(), ServicePortArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SourceK8sSourceInfoInput)(nil)).Elem(), SourceK8sSourceInfoArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SourceK8sSourceInfoPtrInput)(nil)).Elem(), SourceK8sSourceInfoArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SourceK8sSourceInfoAuthorizeSecurityGroupRuleInput)(nil)).Elem(), SourceK8sSourceInfoAuthorizeSecurityGroupRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SourceK8sSourceInfoAuthorizeSecurityGroupRuleArrayInput)(nil)).Elem(), SourceK8sSourceInfoAuthorizeSecurityGroupRuleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SourceNacosSourceInfoInput)(nil)).Elem(), SourceNacosSourceInfoArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SourceNacosSourceInfoPtrInput)(nil)).Elem(), SourceNacosSourceInfoArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAiModelProvidersProviderInput)(nil)).Elem(), GetAiModelProvidersProviderArgs{})
@@ -10283,6 +11945,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAiModelProvidersProviderBoundServiceArrayInput)(nil)).Elem(), GetAiModelProvidersProviderBoundServiceArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAiModelProvidersProviderModelCardInput)(nil)).Elem(), GetAiModelProvidersProviderModelCardArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAiModelProvidersProviderModelCardArrayInput)(nil)).Elem(), GetAiModelProvidersProviderModelCardArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConsumerGroupsGroupInput)(nil)).Elem(), GetConsumerGroupsGroupArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConsumerGroupsGroupArrayInput)(nil)).Elem(), GetConsumerGroupsGroupArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDomainsDomainInput)(nil)).Elem(), GetDomainsDomainArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDomainsDomainArrayInput)(nil)).Elem(), GetDomainsDomainArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDomainsDomainTlsCipherSuitesConfigInput)(nil)).Elem(), GetDomainsDomainTlsCipherSuitesConfigArgs{})
@@ -10307,12 +11971,18 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetGatewaysGatewayVswitchArrayInput)(nil)).Elem(), GetGatewaysGatewayVswitchArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetGatewaysGatewayZoneInput)(nil)).Elem(), GetGatewaysGatewayZoneArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetGatewaysGatewayZoneArrayInput)(nil)).Elem(), GetGatewaysGatewayZoneArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOperationsOperationInput)(nil)).Elem(), GetOperationsOperationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOperationsOperationArrayInput)(nil)).Elem(), GetOperationsOperationArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPluginAttachmentsAttachmentInput)(nil)).Elem(), GetPluginAttachmentsAttachmentArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPluginAttachmentsAttachmentArrayInput)(nil)).Elem(), GetPluginAttachmentsAttachmentArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPluginClassesClassInput)(nil)).Elem(), GetPluginClassesClassArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPluginClassesClassArrayInput)(nil)).Elem(), GetPluginClassesClassArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPluginsPluginInput)(nil)).Elem(), GetPluginsPluginArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPluginsPluginArrayInput)(nil)).Elem(), GetPluginsPluginArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPoliciesPolicyInput)(nil)).Elem(), GetPoliciesPolicyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPoliciesPolicyArrayInput)(nil)).Elem(), GetPoliciesPolicyArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPolicyAttachmentsAttachmentInput)(nil)).Elem(), GetPolicyAttachmentsAttachmentArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPolicyAttachmentsAttachmentArrayInput)(nil)).Elem(), GetPolicyAttachmentsAttachmentArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRoutesEnvironmentInfoInput)(nil)).Elem(), GetRoutesEnvironmentInfoArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRoutesEnvironmentInfoPtrInput)(nil)).Elem(), GetRoutesEnvironmentInfoArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRoutesEnvironmentInfoGatewayInfoInput)(nil)).Elem(), GetRoutesEnvironmentInfoGatewayInfoArgs{})
@@ -10385,6 +12055,16 @@ func init() {
 	pulumi.RegisterOutputType(GatewayZoneArrayOutput{})
 	pulumi.RegisterOutputType(GatewayZoneConfigOutput{})
 	pulumi.RegisterOutputType(GatewayZoneConfigPtrOutput{})
+	pulumi.RegisterOutputType(OperationMockOutput{})
+	pulumi.RegisterOutputType(OperationMockArrayOutput{})
+	pulumi.RegisterOutputType(OperationTimeoutsOutput{})
+	pulumi.RegisterOutputType(OperationTimeoutsPtrOutput{})
+	pulumi.RegisterOutputType(PluginAttachmentPluginClassInfoOutput{})
+	pulumi.RegisterOutputType(PluginAttachmentPluginClassInfoArrayOutput{})
+	pulumi.RegisterOutputType(PluginAttachmentTimeoutsOutput{})
+	pulumi.RegisterOutputType(PluginAttachmentTimeoutsPtrOutput{})
+	pulumi.RegisterOutputType(PolicyAttachmentTimeoutsOutput{})
+	pulumi.RegisterOutputType(PolicyAttachmentTimeoutsPtrOutput{})
 	pulumi.RegisterOutputType(RouteBackendOutput{})
 	pulumi.RegisterOutputType(RouteBackendPtrOutput{})
 	pulumi.RegisterOutputType(RouteBackendServiceOutput{})
@@ -10413,6 +12093,8 @@ func init() {
 	pulumi.RegisterOutputType(ServicePortArrayOutput{})
 	pulumi.RegisterOutputType(SourceK8sSourceInfoOutput{})
 	pulumi.RegisterOutputType(SourceK8sSourceInfoPtrOutput{})
+	pulumi.RegisterOutputType(SourceK8sSourceInfoAuthorizeSecurityGroupRuleOutput{})
+	pulumi.RegisterOutputType(SourceK8sSourceInfoAuthorizeSecurityGroupRuleArrayOutput{})
 	pulumi.RegisterOutputType(SourceNacosSourceInfoOutput{})
 	pulumi.RegisterOutputType(SourceNacosSourceInfoPtrOutput{})
 	pulumi.RegisterOutputType(GetAiModelProvidersProviderOutput{})
@@ -10421,6 +12103,8 @@ func init() {
 	pulumi.RegisterOutputType(GetAiModelProvidersProviderBoundServiceArrayOutput{})
 	pulumi.RegisterOutputType(GetAiModelProvidersProviderModelCardOutput{})
 	pulumi.RegisterOutputType(GetAiModelProvidersProviderModelCardArrayOutput{})
+	pulumi.RegisterOutputType(GetConsumerGroupsGroupOutput{})
+	pulumi.RegisterOutputType(GetConsumerGroupsGroupArrayOutput{})
 	pulumi.RegisterOutputType(GetDomainsDomainOutput{})
 	pulumi.RegisterOutputType(GetDomainsDomainArrayOutput{})
 	pulumi.RegisterOutputType(GetDomainsDomainTlsCipherSuitesConfigOutput{})
@@ -10445,12 +12129,18 @@ func init() {
 	pulumi.RegisterOutputType(GetGatewaysGatewayVswitchArrayOutput{})
 	pulumi.RegisterOutputType(GetGatewaysGatewayZoneOutput{})
 	pulumi.RegisterOutputType(GetGatewaysGatewayZoneArrayOutput{})
+	pulumi.RegisterOutputType(GetOperationsOperationOutput{})
+	pulumi.RegisterOutputType(GetOperationsOperationArrayOutput{})
+	pulumi.RegisterOutputType(GetPluginAttachmentsAttachmentOutput{})
+	pulumi.RegisterOutputType(GetPluginAttachmentsAttachmentArrayOutput{})
 	pulumi.RegisterOutputType(GetPluginClassesClassOutput{})
 	pulumi.RegisterOutputType(GetPluginClassesClassArrayOutput{})
 	pulumi.RegisterOutputType(GetPluginsPluginOutput{})
 	pulumi.RegisterOutputType(GetPluginsPluginArrayOutput{})
 	pulumi.RegisterOutputType(GetPoliciesPolicyOutput{})
 	pulumi.RegisterOutputType(GetPoliciesPolicyArrayOutput{})
+	pulumi.RegisterOutputType(GetPolicyAttachmentsAttachmentOutput{})
+	pulumi.RegisterOutputType(GetPolicyAttachmentsAttachmentArrayOutput{})
 	pulumi.RegisterOutputType(GetRoutesEnvironmentInfoOutput{})
 	pulumi.RegisterOutputType(GetRoutesEnvironmentInfoPtrOutput{})
 	pulumi.RegisterOutputType(GetRoutesEnvironmentInfoGatewayInfoOutput{})

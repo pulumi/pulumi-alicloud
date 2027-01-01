@@ -65,13 +65,17 @@ type Accelerator struct {
 	AutoRenewDuration pulumi.IntOutput `pulumi:"autoRenewDuration"`
 	// Use coupons to pay bills automatically. Default value: `false`. Valid values:
 	AutoUseCoupon pulumi.BoolPtrOutput `pulumi:"autoUseCoupon"`
-	// The bandwidth of the GA instance. Unit: Mbps. Valid values: `200` to `5000`. **NOTE:** This parameter is required only when `accessMode` in `ipSetConfig` is set to `Anycast`.
+	// The bandwidth of the GA instance. Unit: Mbps. Valid values: `200` to `5000`.
+	//
+	// > **NOTE:** This parameter is required only when `accessMode` in `ipSetConfig` is set to `Anycast`.
 	Bandwidth pulumi.IntOutput `pulumi:"bandwidth"`
 	// The bandwidth billing method. Default value: `BandwidthPackage`. Valid values:
 	// - `BandwidthPackage`: billed based on bandwidth plans.
 	// - `CDT`: billed based on data transfer.
 	BandwidthBillingType pulumi.StringOutput `pulumi:"bandwidthBillingType"`
-	// The type of cross-border acceleration. Default value: `bgpPro`. Valid values: `bgpPro`, `private`. **NOTE:** `crossBorderMode` is valid only when `crossBorderStatus` is set to `true`.
+	// The type of cross-border acceleration. Default value: `bgpPro`. Valid values: `bgpPro`, `private`.
+	//
+	// > **NOTE:** `crossBorderMode` is valid only when `crossBorderStatus` is set to `true`.
 	CrossBorderMode pulumi.StringOutput `pulumi:"crossBorderMode"`
 	// Indicates whether cross-border acceleration is enabled. Default value: `false`. Valid values:
 	CrossBorderStatus pulumi.BoolPtrOutput `pulumi:"crossBorderStatus"`
@@ -89,18 +93,22 @@ type Accelerator struct {
 	// - `Month`: billed on a monthly basis.
 	// - `Year`: billed on an annual basis.
 	PricingCycle pulumi.StringPtrOutput `pulumi:"pricingCycle"`
-	// The code of the coupon. **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
+	// The code of the coupon.
+	//
+	// > **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
 	PromotionOptionNo pulumi.StringPtrOutput `pulumi:"promotionOptionNo"`
 	// Whether to renew an accelerator automatically or not. Default value: `Normal`. Valid values:
 	// - `AutoRenewal`: Enable auto renewal.
 	// - `Normal`: Disable auto renewal.
 	// - `NotRenewal`: No renewal any longer. After you specify this value, Alibaba Cloud stop sending notification of instance expiry, and only gives a brief reminder on the third day before the instance expiry.
 	RenewalStatus pulumi.StringOutput `pulumi:"renewalStatus"`
-	// The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+	// The ID of the resource group.
+	//
+	// > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
 	// The instance type of the GA instance. Specification of global acceleration instance. Valid values:
 	Spec pulumi.StringPtrOutput `pulumi:"spec"`
-	// The status of the GA instance.
+	// (String) The status of the GA instance.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -142,13 +150,17 @@ type acceleratorState struct {
 	AutoRenewDuration *int `pulumi:"autoRenewDuration"`
 	// Use coupons to pay bills automatically. Default value: `false`. Valid values:
 	AutoUseCoupon *bool `pulumi:"autoUseCoupon"`
-	// The bandwidth of the GA instance. Unit: Mbps. Valid values: `200` to `5000`. **NOTE:** This parameter is required only when `accessMode` in `ipSetConfig` is set to `Anycast`.
+	// The bandwidth of the GA instance. Unit: Mbps. Valid values: `200` to `5000`.
+	//
+	// > **NOTE:** This parameter is required only when `accessMode` in `ipSetConfig` is set to `Anycast`.
 	Bandwidth *int `pulumi:"bandwidth"`
 	// The bandwidth billing method. Default value: `BandwidthPackage`. Valid values:
 	// - `BandwidthPackage`: billed based on bandwidth plans.
 	// - `CDT`: billed based on data transfer.
 	BandwidthBillingType *string `pulumi:"bandwidthBillingType"`
-	// The type of cross-border acceleration. Default value: `bgpPro`. Valid values: `bgpPro`, `private`. **NOTE:** `crossBorderMode` is valid only when `crossBorderStatus` is set to `true`.
+	// The type of cross-border acceleration. Default value: `bgpPro`. Valid values: `bgpPro`, `private`.
+	//
+	// > **NOTE:** `crossBorderMode` is valid only when `crossBorderStatus` is set to `true`.
 	CrossBorderMode *string `pulumi:"crossBorderMode"`
 	// Indicates whether cross-border acceleration is enabled. Default value: `false`. Valid values:
 	CrossBorderStatus *bool `pulumi:"crossBorderStatus"`
@@ -166,18 +178,22 @@ type acceleratorState struct {
 	// - `Month`: billed on a monthly basis.
 	// - `Year`: billed on an annual basis.
 	PricingCycle *string `pulumi:"pricingCycle"`
-	// The code of the coupon. **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
+	// The code of the coupon.
+	//
+	// > **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
 	PromotionOptionNo *string `pulumi:"promotionOptionNo"`
 	// Whether to renew an accelerator automatically or not. Default value: `Normal`. Valid values:
 	// - `AutoRenewal`: Enable auto renewal.
 	// - `Normal`: Disable auto renewal.
 	// - `NotRenewal`: No renewal any longer. After you specify this value, Alibaba Cloud stop sending notification of instance expiry, and only gives a brief reminder on the third day before the instance expiry.
 	RenewalStatus *string `pulumi:"renewalStatus"`
-	// The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+	// The ID of the resource group.
+	//
+	// > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// The instance type of the GA instance. Specification of global acceleration instance. Valid values:
 	Spec *string `pulumi:"spec"`
-	// The status of the GA instance.
+	// (String) The status of the GA instance.
 	Status *string `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
@@ -190,13 +206,17 @@ type AcceleratorState struct {
 	AutoRenewDuration pulumi.IntPtrInput
 	// Use coupons to pay bills automatically. Default value: `false`. Valid values:
 	AutoUseCoupon pulumi.BoolPtrInput
-	// The bandwidth of the GA instance. Unit: Mbps. Valid values: `200` to `5000`. **NOTE:** This parameter is required only when `accessMode` in `ipSetConfig` is set to `Anycast`.
+	// The bandwidth of the GA instance. Unit: Mbps. Valid values: `200` to `5000`.
+	//
+	// > **NOTE:** This parameter is required only when `accessMode` in `ipSetConfig` is set to `Anycast`.
 	Bandwidth pulumi.IntPtrInput
 	// The bandwidth billing method. Default value: `BandwidthPackage`. Valid values:
 	// - `BandwidthPackage`: billed based on bandwidth plans.
 	// - `CDT`: billed based on data transfer.
 	BandwidthBillingType pulumi.StringPtrInput
-	// The type of cross-border acceleration. Default value: `bgpPro`. Valid values: `bgpPro`, `private`. **NOTE:** `crossBorderMode` is valid only when `crossBorderStatus` is set to `true`.
+	// The type of cross-border acceleration. Default value: `bgpPro`. Valid values: `bgpPro`, `private`.
+	//
+	// > **NOTE:** `crossBorderMode` is valid only when `crossBorderStatus` is set to `true`.
 	CrossBorderMode pulumi.StringPtrInput
 	// Indicates whether cross-border acceleration is enabled. Default value: `false`. Valid values:
 	CrossBorderStatus pulumi.BoolPtrInput
@@ -214,18 +234,22 @@ type AcceleratorState struct {
 	// - `Month`: billed on a monthly basis.
 	// - `Year`: billed on an annual basis.
 	PricingCycle pulumi.StringPtrInput
-	// The code of the coupon. **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
+	// The code of the coupon.
+	//
+	// > **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
 	PromotionOptionNo pulumi.StringPtrInput
 	// Whether to renew an accelerator automatically or not. Default value: `Normal`. Valid values:
 	// - `AutoRenewal`: Enable auto renewal.
 	// - `Normal`: Disable auto renewal.
 	// - `NotRenewal`: No renewal any longer. After you specify this value, Alibaba Cloud stop sending notification of instance expiry, and only gives a brief reminder on the third day before the instance expiry.
 	RenewalStatus pulumi.StringPtrInput
-	// The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+	// The ID of the resource group.
+	//
+	// > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
 	ResourceGroupId pulumi.StringPtrInput
 	// The instance type of the GA instance. Specification of global acceleration instance. Valid values:
 	Spec pulumi.StringPtrInput
-	// The status of the GA instance.
+	// (String) The status of the GA instance.
 	Status pulumi.StringPtrInput
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput
@@ -248,13 +272,17 @@ type acceleratorArgs struct {
 	AutoRenewDuration *int `pulumi:"autoRenewDuration"`
 	// Use coupons to pay bills automatically. Default value: `false`. Valid values:
 	AutoUseCoupon *bool `pulumi:"autoUseCoupon"`
-	// The bandwidth of the GA instance. Unit: Mbps. Valid values: `200` to `5000`. **NOTE:** This parameter is required only when `accessMode` in `ipSetConfig` is set to `Anycast`.
+	// The bandwidth of the GA instance. Unit: Mbps. Valid values: `200` to `5000`.
+	//
+	// > **NOTE:** This parameter is required only when `accessMode` in `ipSetConfig` is set to `Anycast`.
 	Bandwidth *int `pulumi:"bandwidth"`
 	// The bandwidth billing method. Default value: `BandwidthPackage`. Valid values:
 	// - `BandwidthPackage`: billed based on bandwidth plans.
 	// - `CDT`: billed based on data transfer.
 	BandwidthBillingType *string `pulumi:"bandwidthBillingType"`
-	// The type of cross-border acceleration. Default value: `bgpPro`. Valid values: `bgpPro`, `private`. **NOTE:** `crossBorderMode` is valid only when `crossBorderStatus` is set to `true`.
+	// The type of cross-border acceleration. Default value: `bgpPro`. Valid values: `bgpPro`, `private`.
+	//
+	// > **NOTE:** `crossBorderMode` is valid only when `crossBorderStatus` is set to `true`.
 	CrossBorderMode *string `pulumi:"crossBorderMode"`
 	// Indicates whether cross-border acceleration is enabled. Default value: `false`. Valid values:
 	CrossBorderStatus *bool `pulumi:"crossBorderStatus"`
@@ -272,14 +300,18 @@ type acceleratorArgs struct {
 	// - `Month`: billed on a monthly basis.
 	// - `Year`: billed on an annual basis.
 	PricingCycle *string `pulumi:"pricingCycle"`
-	// The code of the coupon. **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
+	// The code of the coupon.
+	//
+	// > **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
 	PromotionOptionNo *string `pulumi:"promotionOptionNo"`
 	// Whether to renew an accelerator automatically or not. Default value: `Normal`. Valid values:
 	// - `AutoRenewal`: Enable auto renewal.
 	// - `Normal`: Disable auto renewal.
 	// - `NotRenewal`: No renewal any longer. After you specify this value, Alibaba Cloud stop sending notification of instance expiry, and only gives a brief reminder on the third day before the instance expiry.
 	RenewalStatus *string `pulumi:"renewalStatus"`
-	// The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+	// The ID of the resource group.
+	//
+	// > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// The instance type of the GA instance. Specification of global acceleration instance. Valid values:
 	Spec *string `pulumi:"spec"`
@@ -295,13 +327,17 @@ type AcceleratorArgs struct {
 	AutoRenewDuration pulumi.IntPtrInput
 	// Use coupons to pay bills automatically. Default value: `false`. Valid values:
 	AutoUseCoupon pulumi.BoolPtrInput
-	// The bandwidth of the GA instance. Unit: Mbps. Valid values: `200` to `5000`. **NOTE:** This parameter is required only when `accessMode` in `ipSetConfig` is set to `Anycast`.
+	// The bandwidth of the GA instance. Unit: Mbps. Valid values: `200` to `5000`.
+	//
+	// > **NOTE:** This parameter is required only when `accessMode` in `ipSetConfig` is set to `Anycast`.
 	Bandwidth pulumi.IntPtrInput
 	// The bandwidth billing method. Default value: `BandwidthPackage`. Valid values:
 	// - `BandwidthPackage`: billed based on bandwidth plans.
 	// - `CDT`: billed based on data transfer.
 	BandwidthBillingType pulumi.StringPtrInput
-	// The type of cross-border acceleration. Default value: `bgpPro`. Valid values: `bgpPro`, `private`. **NOTE:** `crossBorderMode` is valid only when `crossBorderStatus` is set to `true`.
+	// The type of cross-border acceleration. Default value: `bgpPro`. Valid values: `bgpPro`, `private`.
+	//
+	// > **NOTE:** `crossBorderMode` is valid only when `crossBorderStatus` is set to `true`.
 	CrossBorderMode pulumi.StringPtrInput
 	// Indicates whether cross-border acceleration is enabled. Default value: `false`. Valid values:
 	CrossBorderStatus pulumi.BoolPtrInput
@@ -319,14 +355,18 @@ type AcceleratorArgs struct {
 	// - `Month`: billed on a monthly basis.
 	// - `Year`: billed on an annual basis.
 	PricingCycle pulumi.StringPtrInput
-	// The code of the coupon. **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
+	// The code of the coupon.
+	//
+	// > **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
 	PromotionOptionNo pulumi.StringPtrInput
 	// Whether to renew an accelerator automatically or not. Default value: `Normal`. Valid values:
 	// - `AutoRenewal`: Enable auto renewal.
 	// - `Normal`: Disable auto renewal.
 	// - `NotRenewal`: No renewal any longer. After you specify this value, Alibaba Cloud stop sending notification of instance expiry, and only gives a brief reminder on the third day before the instance expiry.
 	RenewalStatus pulumi.StringPtrInput
-	// The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+	// The ID of the resource group.
+	//
+	// > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
 	ResourceGroupId pulumi.StringPtrInput
 	// The instance type of the GA instance. Specification of global acceleration instance. Valid values:
 	Spec pulumi.StringPtrInput
@@ -436,7 +476,9 @@ func (o AcceleratorOutput) AutoUseCoupon() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Accelerator) pulumi.BoolPtrOutput { return v.AutoUseCoupon }).(pulumi.BoolPtrOutput)
 }
 
-// The bandwidth of the GA instance. Unit: Mbps. Valid values: `200` to `5000`. **NOTE:** This parameter is required only when `accessMode` in `ipSetConfig` is set to `Anycast`.
+// The bandwidth of the GA instance. Unit: Mbps. Valid values: `200` to `5000`.
+//
+// > **NOTE:** This parameter is required only when `accessMode` in `ipSetConfig` is set to `Anycast`.
 func (o AcceleratorOutput) Bandwidth() pulumi.IntOutput {
 	return o.ApplyT(func(v *Accelerator) pulumi.IntOutput { return v.Bandwidth }).(pulumi.IntOutput)
 }
@@ -448,7 +490,9 @@ func (o AcceleratorOutput) BandwidthBillingType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Accelerator) pulumi.StringOutput { return v.BandwidthBillingType }).(pulumi.StringOutput)
 }
 
-// The type of cross-border acceleration. Default value: `bgpPro`. Valid values: `bgpPro`, `private`. **NOTE:** `crossBorderMode` is valid only when `crossBorderStatus` is set to `true`.
+// The type of cross-border acceleration. Default value: `bgpPro`. Valid values: `bgpPro`, `private`.
+//
+// > **NOTE:** `crossBorderMode` is valid only when `crossBorderStatus` is set to `true`.
 func (o AcceleratorOutput) CrossBorderMode() pulumi.StringOutput {
 	return o.ApplyT(func(v *Accelerator) pulumi.StringOutput { return v.CrossBorderMode }).(pulumi.StringOutput)
 }
@@ -487,7 +531,9 @@ func (o AcceleratorOutput) PricingCycle() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Accelerator) pulumi.StringPtrOutput { return v.PricingCycle }).(pulumi.StringPtrOutput)
 }
 
-// The code of the coupon. **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
+// The code of the coupon.
+//
+// > **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
 func (o AcceleratorOutput) PromotionOptionNo() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Accelerator) pulumi.StringPtrOutput { return v.PromotionOptionNo }).(pulumi.StringPtrOutput)
 }
@@ -500,7 +546,9 @@ func (o AcceleratorOutput) RenewalStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v *Accelerator) pulumi.StringOutput { return v.RenewalStatus }).(pulumi.StringOutput)
 }
 
-// The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+// The ID of the resource group.
+//
+// > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
 func (o AcceleratorOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Accelerator) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
@@ -510,7 +558,7 @@ func (o AcceleratorOutput) Spec() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Accelerator) pulumi.StringPtrOutput { return v.Spec }).(pulumi.StringPtrOutput)
 }
 
-// The status of the GA instance.
+// (String) The status of the GA instance.
 func (o AcceleratorOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Accelerator) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

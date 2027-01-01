@@ -14,81 +14,87 @@ namespace Pulumi.AliCloud.CloudStorageGateway.Outputs
     public sealed class GetGatewaysGatewayResult
     {
         /// <summary>
-        /// gateway .
+        /// (String) gateway .
         /// </summary>
         public readonly string ActivatedTime;
+        /// <summary>
+        /// (String) gateway buy url.
+        /// </summary>
         public readonly string BuyUrl;
         /// <summary>
-        /// gateway category.
+        /// (String) gateway category.
         /// </summary>
         public readonly string Category;
         /// <summary>
-        /// gateway created timestamp in second format.
+        /// (String) gateway created timestamp in second format.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// gateway description.
+        /// (String) gateway description.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// gateway ecs instance id.
+        /// (String) gateway ecs instance id.
         /// </summary>
         public readonly string EcsInstanceId;
         /// <summary>
-        /// gateway expiration status.
+        /// (Int) gateway expiration status.
         /// </summary>
         public readonly int ExpireStatus;
         /// <summary>
-        /// gateway expiration timestamp in second format.
+        /// (String) gateway expiration timestamp in second format.
         /// </summary>
         public readonly string ExpiredTime;
         /// <summary>
-        /// gateway class.
+        /// (String) gateway class.
         /// </summary>
         public readonly string GatewayClass;
         /// <summary>
-        /// gateway id.
+        /// (String) gateway id.
         /// </summary>
         public readonly string GatewayId;
         /// <summary>
-        /// gateway name.
+        /// (String) gateway name.
         /// </summary>
         public readonly string GatewayName;
         /// <summary>
-        /// gateway version.
+        /// (String) gateway version.
         /// </summary>
         public readonly string GatewayVersion;
         /// <summary>
-        /// The ID of the Gateway.
+        /// (String) The ID of the Gateway.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// gateway service ip.
+        /// (String) gateway service ip.
         /// </summary>
         public readonly string InnerIp;
         /// <summary>
-        /// gateway public ip.
+        /// (String) gateway public ip.
         /// </summary>
         public readonly string Ip;
         /// <summary>
-        /// whether subscription gateway is released after expiration or not.
+        /// (Bool) whether subscription gateway is released after expiration or not.
         /// </summary>
         public readonly bool IsReleaseAfterExpiration;
         /// <summary>
-        /// gateway location.
+        /// (String) gateway location.
         /// </summary>
         public readonly string Location;
         /// <summary>
-        /// gateway payment type. The Payment type of gateway. The valid value: `PayAsYouGo`, `Subscription`.
+        /// (String) gateway payment type. The Payment type of gateway. The valid value: `PayAsYouGo`, `Subscription`.
         /// </summary>
         public readonly string PaymentType;
         /// <summary>
-        /// gateway public network bandwidth.
+        /// (Int) gateway public network bandwidth.
         /// </summary>
         public readonly int PublicNetworkBandwidth;
+        /// <summary>
+        /// (String) gateway renew url.
+        /// </summary>
         public readonly string RenewUrl;
         /// <summary>
-        /// gateway status.
+        /// gateway status. Valid values: `Deactivated`, `Rebooting`, `Failed`, `Starting`, `Stopped`, `Unknown`, `Stopping`, `Activated`, `Deleting`, `Deploying`, `Initialized`, `Modifying`, `Running`, `Upgrading`.
         /// </summary>
         public readonly string Status;
         /// <summary>
@@ -96,19 +102,19 @@ namespace Pulumi.AliCloud.CloudStorageGateway.Outputs
         /// </summary>
         public readonly string StorageBundleId;
         /// <summary>
-        /// gateway task id.
+        /// (String) gateway task id.
         /// </summary>
         public readonly string TaskId;
         /// <summary>
-        /// gateway type.
+        /// (String) gateway type.
         /// </summary>
         public readonly string Type;
         /// <summary>
-        /// gateway vpc id.
+        /// (String) gateway vpc id.
         /// </summary>
         public readonly string VpcId;
         /// <summary>
-        /// The vswitch id.
+        /// (String) The vswitch id.
         /// </summary>
         public readonly string VswitchId;
 

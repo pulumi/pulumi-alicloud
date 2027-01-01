@@ -25,7 +25,7 @@ namespace Pulumi.AliCloud.Emrv2.Inputs
         public Input<string> MetricName { get; set; } = null!;
 
         /// <summary>
-        /// The statistics for this scaling rule specific metrics trigger.
+        /// The statistics for this scaling rule specific metrics trigger. Valid values: `MAX`, `MIN`, `AVG`.
         /// </summary>
         [Input("statistics", required: true)]
         public Input<string> Statistics { get; set; } = null!;

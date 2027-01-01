@@ -29,7 +29,7 @@ import javax.annotation.Nullable;
  * 
  * &gt; **NOTE:** Available since v1.212.0.
  * 
- * &gt; **NOTE:** Destroying a `Subscription` instance fails with an error since v1.294.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
+ * &gt; **NOTE:** From `v2.3.0`, destroying a `Subscription` (prepaid) instance automatically unsubscribes it through the BssOpenApi `RefundInstance` API with `ImmediatelyRelease` enabled and waits for the instance to be released before clearing the Terraform state. If the refund cannot be confirmed (for example the commodity is not supported for self-service refund), the Terraform state is retained so the destroy can be retried. In versions prior to `v2.3.0` (including v1.294.0), prepaid instances are not unsubscribed on destroy; you must manually unsubscribe them in the console. A `PayAsYouGo` (postpaid) instance keeps using the RocketMQ `DeleteInstance` API.
  * 
  * ## Example Usage
  * 
@@ -53,7 +53,6 @@ import javax.annotation.Nullable;
  * import com.pulumi.alicloud.rocketmq.RocketMQInstance;
  * import com.pulumi.alicloud.rocketmq.RocketMQInstanceArgs;
  * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceProductInfoArgs;
- * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceSoftwareArgs;
  * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoArgs;
  * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoVpcInfoArgs;
  * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoVpcInfoVswitchArgs;
@@ -111,9 +110,6 @@ import javax.annotation.Nullable;
  *                 "192.168.0.0/16",
  *                 "10.10.0.0/16",
  *                 "172.168.0.0/16")
- *             .software(RocketMQInstanceSoftwareArgs.builder()
- *                 .maintainTime("02:00-06:00")
- *                 .build())
  *             .tags(Map.ofEntries(
  *                 Map.entry("Created", "TF"),
  *                 Map.entry("For", "example")
@@ -221,11 +217,21 @@ public class RocketMQInstance extends com.pulumi.resources.CustomResource {
     /**
      * Commodity code
      * 
+     * Domestic station (China) values:
+     * 
      * ons_rmqsub_public_cn: Package year and month instance
      * 
      * ons_rmqpost_public_cn: Pay-As-You-Go instance
      * 
-     * Next: Serverless instances
+     * ons_rmqsrvlesspost_public_cn: Serverless instance
+     * 
+     * International station values:
+     * 
+     * ons_rmqsub_public_intl: Package year and month instance
+     * 
+     * ons_rmqpost_public_intl: Pay-As-You-Go instance
+     * 
+     * ons_rmqsrvlesspost_public_intl: Serverless instance. Valid values: `onsRmqsubPublicCn`, `onsRmqpostPublicCn`, `onsRmqsrvlesspostPublicCn`, `onsRmqsubPublicIntl`, `onsRmqpostPublicIntl`, `onsRmqsrvlesspostPublicIntl`.
      * 
      */
     @Export(name="commodityCode", refs={String.class}, tree="[0]")
@@ -234,25 +240,35 @@ public class RocketMQInstance extends com.pulumi.resources.CustomResource {
     /**
      * @return Commodity code
      * 
+     * Domestic station (China) values:
+     * 
      * ons_rmqsub_public_cn: Package year and month instance
      * 
      * ons_rmqpost_public_cn: Pay-As-You-Go instance
      * 
-     * Next: Serverless instances
+     * ons_rmqsrvlesspost_public_cn: Serverless instance
+     * 
+     * International station values:
+     * 
+     * ons_rmqsub_public_intl: Package year and month instance
+     * 
+     * ons_rmqpost_public_intl: Pay-As-You-Go instance
+     * 
+     * ons_rmqsrvlesspost_public_intl: Serverless instance. Valid values: `onsRmqsubPublicCn`, `onsRmqpostPublicCn`, `onsRmqsrvlesspostPublicCn`, `onsRmqsubPublicIntl`, `onsRmqpostPublicIntl`, `onsRmqsrvlesspostPublicIntl`.
      * 
      */
     public Output<String> commodityCode() {
         return this.commodityCode;
     }
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Output<String> createTime() {
@@ -263,14 +279,14 @@ public class RocketMQInstance extends com.pulumi.resources.CustomResource {
      * 
      */
     @Export(name="instanceName", refs={String.class}, tree="[0]")
-    private Output</* @Nullable */ String> instanceName;
+    private Output<String> instanceName;
 
     /**
      * @return The name of instance
      * 
      */
-    public Output<Optional<String>> instanceName() {
-        return Codegen.optional(this.instanceName);
+    public Output<String> instanceName() {
+        return this.instanceName;
     }
     /**
      * The ip whitelist.
@@ -304,8 +320,8 @@ public class RocketMQInstance extends com.pulumi.resources.CustomResource {
      * The payment type for the instance. Alibaba Cloud Message Queue RocketMQ version supports two types of payment:
      * 
      * The parameter values are as follows:
-     * - PayAsYouGo: Pay-as-you-go, a post-payment model where you pay after usage.
-     * - Subscription: Subscription-based, a pre-payment model where you pay before usage.
+     * - `PayAsYouGo`: Pay-as-you-go, a post-payment model where you pay after usage.
+     * - `Subscription`: Subscription-based, a pre-payment model where you pay before usage.
      * 
      * For more information, please refer to [Billing Methods](https://help.aliyun.com/zh/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/product-overview/overview-2).
      * 
@@ -317,8 +333,8 @@ public class RocketMQInstance extends com.pulumi.resources.CustomResource {
      * @return The payment type for the instance. Alibaba Cloud Message Queue RocketMQ version supports two types of payment:
      * 
      * The parameter values are as follows:
-     * - PayAsYouGo: Pay-as-you-go, a post-payment model where you pay after usage.
-     * - Subscription: Subscription-based, a pre-payment model where you pay before usage.
+     * - `PayAsYouGo`: Pay-as-you-go, a post-payment model where you pay after usage.
+     * - `Subscription`: Subscription-based, a pre-payment model where you pay before usage.
      * 
      * For more information, please refer to [Billing Methods](https://help.aliyun.com/zh/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/product-overview/overview-2).
      * 
@@ -352,8 +368,8 @@ public class RocketMQInstance extends com.pulumi.resources.CustomResource {
      * The minimum periodic unit for the duration of purchase.
      * 
      * The parameter values are as follows:
-     * - Month: Purchase on a monthly basis
-     * - Year: Purchase on an annual basis
+     * - `Month`: Purchase on a monthly basis
+     * - `Year`: Purchase on an annual basis
      * 
      */
     @Export(name="periodUnit", refs={String.class}, tree="[0]")
@@ -363,8 +379,8 @@ public class RocketMQInstance extends com.pulumi.resources.CustomResource {
      * @return The minimum periodic unit for the duration of purchase.
      * 
      * The parameter values are as follows:
-     * - Month: Purchase on a monthly basis
-     * - Year: Purchase on an annual basis
+     * - `Month`: Purchase on a monthly basis
+     * - `Year`: Purchase on an annual basis
      * 
      */
     public Output<String> periodUnit() {
@@ -385,14 +401,14 @@ public class RocketMQInstance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.productInfo);
     }
     /**
-     * (Available since v1.245.0) The ID of the region in which the instance resides.
+     * (String, Available since v1.245.0) The ID of the region in which the instance resides.
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return (Available since v1.245.0) The ID of the region in which the instance resides.
+     * @return (String, Available since v1.245.0) The ID of the region in which the instance resides.
      * 
      */
     public Output<String> regionId() {
@@ -430,9 +446,6 @@ public class RocketMQInstance extends com.pulumi.resources.CustomResource {
      * The primary series encoding for the instance. For specific differences between the primary series, please refer to [Product Selection](https://help.aliyun.com/zh/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/product-overview/instance-selection).
      * 
      * The parameter values are as follows:
-     * - standard: Standard Edition
-     * - ultimate: Platinum Edition
-     * - professional: Professional Edition
      * 
      */
     @Export(name="seriesCode", refs={String.class}, tree="[0]")
@@ -442,9 +455,6 @@ public class RocketMQInstance extends com.pulumi.resources.CustomResource {
      * @return The primary series encoding for the instance. For specific differences between the primary series, please refer to [Product Selection](https://help.aliyun.com/zh/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/product-overview/instance-selection).
      * 
      * The parameter values are as follows:
-     * - standard: Standard Edition
-     * - ultimate: Platinum Edition
-     * - professional: Professional Edition
      * 
      */
     public Output<String> seriesCode() {
@@ -479,14 +489,14 @@ public class RocketMQInstance extends com.pulumi.resources.CustomResource {
         return this.software;
     }
     /**
-     * The status of the instance
+     * (String) The status of the instance
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the instance
+     * @return (String) The status of the instance
      * 
      */
     public Output<String> status() {
@@ -496,11 +506,6 @@ public class RocketMQInstance extends com.pulumi.resources.CustomResource {
      * The sub-series encoding for the instance. For specific differences between the sub-series, please refer to [Product Selection](https://help.aliyun.com/zh/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/product-overview/instance-selection).
      * 
      * The parameter values are as follows:
-     * - cluster_ha: Cluster High Availability Edition
-     * - single_node: Single Node Testing Edition
-     * - serverless：Serverless instance
-     *   **NOTE:** From version 1.245.0, `subSeriesCode` can be set to `serverless`.
-     *   When selecting the primary series as ultimate (Platinum Edition), the sub-series can only be chosen as clusterHa (Cluster High Availability Edition).
      * 
      */
     @Export(name="subSeriesCode", refs={String.class}, tree="[0]")
@@ -510,11 +515,6 @@ public class RocketMQInstance extends com.pulumi.resources.CustomResource {
      * @return The sub-series encoding for the instance. For specific differences between the sub-series, please refer to [Product Selection](https://help.aliyun.com/zh/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/product-overview/instance-selection).
      * 
      * The parameter values are as follows:
-     * - cluster_ha: Cluster High Availability Edition
-     * - single_node: Single Node Testing Edition
-     * - serverless：Serverless instance
-     *   **NOTE:** From version 1.245.0, `subSeriesCode` can be set to `serverless`.
-     *   When selecting the primary series as ultimate (Platinum Edition), the sub-series can only be chosen as clusterHa (Cluster High Availability Edition).
      * 
      */
     public Output<String> subSeriesCode() {

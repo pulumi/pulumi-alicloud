@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.MongoDB.Outputs
     public sealed class GetShardingAuditFiltersFilterResult
     {
         /// <summary>
-        /// Audit state. Valid values: `Enable`, `Disabled`.
+        /// (String) Audit state. Valid values: `Enable`, `Disabled`.
         /// </summary>
         public readonly string AuditStatus;
         /// <summary>
@@ -22,31 +22,31 @@ namespace Pulumi.AliCloud.MongoDB.Outputs
         /// </summary>
         public readonly string DbInstanceId;
         /// <summary>
-        /// The type of logs collected by the audit log feature of the instance. When every node role shares the same filter, this is that common value (for example `admin,slow`); otherwise it is the API's per-role merged view (for example `mongos@admin,slow-db@admin`).
+        /// (String) The type of logs collected by the audit log feature of the instance. When every node role shares the same filter, this is that common value (for example `admin,slow`); otherwise it is the API's per-role merged view (for example `mongos@admin,slow-db@admin`).
         /// </summary>
         public readonly string Filter;
         /// <summary>
-        /// The hot storage duration of the audit log, in days.
+        /// (Int) The hot storage duration of the audit log, in days.
         /// </summary>
         public readonly int HotStoragePeriod;
         /// <summary>
-        /// The ID of the Sharding Audit Filter, same as `DbInstanceId`.
+        /// (String) The ID of the Sharding Audit Filter, same as `DbInstanceId`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The region ID of the sharding cluster instance.
+        /// (String) The region ID of the sharding cluster instance.
         /// </summary>
         public readonly string RegionId;
         /// <summary>
-        /// The node role scope of the returned filter. The data source reads every node role at once, so the API returns its merged-view marker `Logic` rather than a single role.
+        /// (String) The node role scope of the returned filter. The data source reads every node role at once, so the API returns its merged-view marker `Logic` rather than a single role.
         /// </summary>
         public readonly string RoleType;
         /// <summary>
-        /// The edition of the audit log. Valid values: `Standard`, `V2_Standard`.
+        /// (String) The edition of the audit log. Valid values: `Standard`, `V2_Standard`.
         /// </summary>
         public readonly string ServiceType;
         /// <summary>
-        /// Audit log retention duration, in days.
+        /// (Int) Audit log retention duration, in days.
         /// </summary>
         public readonly int StoragePeriod;
 

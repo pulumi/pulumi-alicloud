@@ -215,7 +215,7 @@ export class Cluster extends pulumi.CustomResource {
      */
     declare public readonly clusterName: pulumi.Output<string>;
     /**
-     * EMR Cluster Type, e.g. DATALAKE, OLAP, DATAFLOW, DATASERVING, CUSTOM etc. You can find all valid EMR cluster type in emr web console.
+     * EMR Cluster Type, e.g. DATALAKE, OLAP, DATAFLOW, DATASERVING, CUSTOM etc. You can find all valid EMR cluster type in emr web console. Valid values: `DATALAKE`, `OLAP`, `DATAFLOW`, `DATASERVING`, `CUSTOM`.
      */
     declare public readonly clusterType: pulumi.Output<string>;
     /**
@@ -223,7 +223,7 @@ export class Cluster extends pulumi.CustomResource {
      */
     declare public readonly deletionProtection: pulumi.Output<boolean | undefined>;
     /**
-     * The deploy mode of EMR cluster. Supported value: NORMAL or HA.
+     * The deploy mode of EMR cluster. Supported value: NORMAL or HA. Valid values: `NORMAL`, `HA`.
      */
     declare public readonly deployMode: pulumi.Output<string>;
     /**
@@ -235,11 +235,15 @@ export class Cluster extends pulumi.CustomResource {
      */
     declare public readonly nodeAttributes: pulumi.Output<outputs.emrv2.ClusterNodeAttribute[]>;
     /**
-     * Groups of node, You can specify MASTER as a group, CORE as a group (just like the above example). See `nodeGroups` below. **NOTE:** Since version 1.227.0, the type of `nodeGroups` changed from Set to List.
+     * Groups of node, You can specify MASTER as a group, CORE as a group (just like the above example). See `nodeGroups` below.
+     *
+     * > **NOTE:** Since version 1.227.0, the type of `nodeGroups` changed from Set to List.
      */
     declare public readonly nodeGroups: pulumi.Output<outputs.emrv2.ClusterNodeGroup[]>;
     /**
-     * Payment Type for this cluster. Supported value: PayAsYouGo or Subscription. **NOTE:** From version 1.227.0, `paymentType` can be modified.
+     * Payment Type for this cluster. Supported value: PayAsYouGo or Subscription. Valid values: `PayAsYouGo`, `Subscription`.
+     *
+     * > **NOTE:** From version 1.227.0, `paymentType` can be modified.
      */
     declare public readonly paymentType: pulumi.Output<string>;
     /**
@@ -251,7 +255,7 @@ export class Cluster extends pulumi.CustomResource {
      */
     declare public readonly resourceGroupId: pulumi.Output<string>;
     /**
-     * The security mode of EMR cluster. Supported value: NORMAL or KERBEROS.
+     * The security mode of EMR cluster. Supported value: NORMAL or KERBEROS. Valid values: `NORMAL`, `KERBEROS`.
      */
     declare public readonly securityMode: pulumi.Output<string>;
     /**
@@ -355,7 +359,7 @@ export interface ClusterState {
      */
     clusterName?: pulumi.Input<string | undefined>;
     /**
-     * EMR Cluster Type, e.g. DATALAKE, OLAP, DATAFLOW, DATASERVING, CUSTOM etc. You can find all valid EMR cluster type in emr web console.
+     * EMR Cluster Type, e.g. DATALAKE, OLAP, DATAFLOW, DATASERVING, CUSTOM etc. You can find all valid EMR cluster type in emr web console. Valid values: `DATALAKE`, `OLAP`, `DATAFLOW`, `DATASERVING`, `CUSTOM`.
      */
     clusterType?: pulumi.Input<string | undefined>;
     /**
@@ -363,7 +367,7 @@ export interface ClusterState {
      */
     deletionProtection?: pulumi.Input<boolean | undefined>;
     /**
-     * The deploy mode of EMR cluster. Supported value: NORMAL or HA.
+     * The deploy mode of EMR cluster. Supported value: NORMAL or HA. Valid values: `NORMAL`, `HA`.
      */
     deployMode?: pulumi.Input<string | undefined>;
     /**
@@ -375,11 +379,15 @@ export interface ClusterState {
      */
     nodeAttributes?: pulumi.Input<pulumi.Input<inputs.emrv2.ClusterNodeAttribute>[] | undefined>;
     /**
-     * Groups of node, You can specify MASTER as a group, CORE as a group (just like the above example). See `nodeGroups` below. **NOTE:** Since version 1.227.0, the type of `nodeGroups` changed from Set to List.
+     * Groups of node, You can specify MASTER as a group, CORE as a group (just like the above example). See `nodeGroups` below.
+     *
+     * > **NOTE:** Since version 1.227.0, the type of `nodeGroups` changed from Set to List.
      */
     nodeGroups?: pulumi.Input<pulumi.Input<inputs.emrv2.ClusterNodeGroup>[] | undefined>;
     /**
-     * Payment Type for this cluster. Supported value: PayAsYouGo or Subscription. **NOTE:** From version 1.227.0, `paymentType` can be modified.
+     * Payment Type for this cluster. Supported value: PayAsYouGo or Subscription. Valid values: `PayAsYouGo`, `Subscription`.
+     *
+     * > **NOTE:** From version 1.227.0, `paymentType` can be modified.
      */
     paymentType?: pulumi.Input<string | undefined>;
     /**
@@ -391,7 +399,7 @@ export interface ClusterState {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The security mode of EMR cluster. Supported value: NORMAL or KERBEROS.
+     * The security mode of EMR cluster. Supported value: NORMAL or KERBEROS. Valid values: `NORMAL`, `KERBEROS`.
      */
     securityMode?: pulumi.Input<string | undefined>;
     /**
@@ -425,7 +433,7 @@ export interface ClusterArgs {
      */
     clusterName: pulumi.Input<string>;
     /**
-     * EMR Cluster Type, e.g. DATALAKE, OLAP, DATAFLOW, DATASERVING, CUSTOM etc. You can find all valid EMR cluster type in emr web console.
+     * EMR Cluster Type, e.g. DATALAKE, OLAP, DATAFLOW, DATASERVING, CUSTOM etc. You can find all valid EMR cluster type in emr web console. Valid values: `DATALAKE`, `OLAP`, `DATAFLOW`, `DATASERVING`, `CUSTOM`.
      */
     clusterType: pulumi.Input<string>;
     /**
@@ -433,7 +441,7 @@ export interface ClusterArgs {
      */
     deletionProtection?: pulumi.Input<boolean | undefined>;
     /**
-     * The deploy mode of EMR cluster. Supported value: NORMAL or HA.
+     * The deploy mode of EMR cluster. Supported value: NORMAL or HA. Valid values: `NORMAL`, `HA`.
      */
     deployMode?: pulumi.Input<string | undefined>;
     /**
@@ -445,11 +453,15 @@ export interface ClusterArgs {
      */
     nodeAttributes: pulumi.Input<pulumi.Input<inputs.emrv2.ClusterNodeAttribute>[]>;
     /**
-     * Groups of node, You can specify MASTER as a group, CORE as a group (just like the above example). See `nodeGroups` below. **NOTE:** Since version 1.227.0, the type of `nodeGroups` changed from Set to List.
+     * Groups of node, You can specify MASTER as a group, CORE as a group (just like the above example). See `nodeGroups` below.
+     *
+     * > **NOTE:** Since version 1.227.0, the type of `nodeGroups` changed from Set to List.
      */
     nodeGroups: pulumi.Input<pulumi.Input<inputs.emrv2.ClusterNodeGroup>[]>;
     /**
-     * Payment Type for this cluster. Supported value: PayAsYouGo or Subscription. **NOTE:** From version 1.227.0, `paymentType` can be modified.
+     * Payment Type for this cluster. Supported value: PayAsYouGo or Subscription. Valid values: `PayAsYouGo`, `Subscription`.
+     *
+     * > **NOTE:** From version 1.227.0, `paymentType` can be modified.
      */
     paymentType?: pulumi.Input<string | undefined>;
     /**
@@ -461,7 +473,7 @@ export interface ClusterArgs {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The security mode of EMR cluster. Supported value: NORMAL or KERBEROS.
+     * The security mode of EMR cluster. Supported value: NORMAL or KERBEROS. Valid values: `NORMAL`, `KERBEROS`.
      */
     securityMode?: pulumi.Input<string | undefined>;
     /**

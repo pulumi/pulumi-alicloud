@@ -12,26 +12,26 @@ import java.util.Objects;
 @CustomType
 public final class GetCustomRoutingPortMappingsCustomRoutingPortMappingDestinationSocketAddress {
     /**
-     * @return The service IP address of the backend instance.
+     * @return (String) The service IP address of the backend instance.
      * 
      */
     private String ipAddress;
     /**
-     * @return The service port of the backend instance.
+     * @return (Int) The service port of the backend instance.
      * 
      */
     private Integer port;
 
     private GetCustomRoutingPortMappingsCustomRoutingPortMappingDestinationSocketAddress() {}
     /**
-     * @return The service IP address of the backend instance.
+     * @return (String) The service IP address of the backend instance.
      * 
      */
     public String ipAddress() {
         return this.ipAddress;
     }
     /**
-     * @return The service port of the backend instance.
+     * @return (Int) The service port of the backend instance.
      * 
      */
     public Integer port() {

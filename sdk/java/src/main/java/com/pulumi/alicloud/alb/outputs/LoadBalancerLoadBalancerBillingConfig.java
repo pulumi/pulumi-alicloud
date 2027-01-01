@@ -11,14 +11,14 @@ import java.util.Objects;
 @CustomType
 public final class LoadBalancerLoadBalancerBillingConfig {
     /**
-     * @return Pay Type
+     * @return Pay Type. Valid values: `PayAsYouGo`.
      * 
      */
     private String payType;
 
     private LoadBalancerLoadBalancerBillingConfig() {}
     /**
-     * @return Pay Type
+     * @return Pay Type. Valid values: `PayAsYouGo`.
      * 
      */
     public String payType() {

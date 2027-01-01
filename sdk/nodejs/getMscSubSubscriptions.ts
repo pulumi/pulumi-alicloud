@@ -51,7 +51,7 @@ export interface GetMscSubSubscriptionsResult {
     readonly id: string;
     readonly outputFile?: string;
     /**
-     * A list of Msc Sub Subscriptions. Each element contains the following attributes:
+     * A list of Msc Sub Subscriptions.
      */
     readonly subscriptions: outputs.GetMscSubSubscriptionsSubscription[];
 }

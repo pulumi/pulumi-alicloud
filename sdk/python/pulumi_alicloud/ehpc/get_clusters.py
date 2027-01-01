@@ -57,7 +57,7 @@ class GetClustersResult:
     @pulumi.getter
     def clusters(self) -> Sequence['outputs.GetClustersClusterResult']:
         """
-        A list of Ehpc Clusters. Each element contains the following attributes:
+        A list of Ehpc Clusters.
         """
         return pulumi.get(self, "clusters")
 
@@ -88,7 +88,7 @@ class GetClustersResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Cluster names.
+        (List) A list of Cluster names.
         """
         return pulumi.get(self, "names")
 
@@ -101,7 +101,7 @@ class GetClustersResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -152,7 +152,7 @@ def get_clusters(enable_details: Optional[_builtins.bool] = None,
     :param Sequence[_builtins.str] ids: A list of Cluster IDs.
     :param _builtins.str name_regex: A regex string to filter results by Cluster name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str status: The status of the resource. Valid values:
+    :param _builtins.str status: The status of the resource. Valid values: `creating`, `exception`, `initing`, `releasing`, `running`, `stopped`, `uninit`.
     """
     __args__ = dict()
     __args__['enableDetails'] = enable_details
@@ -202,7 +202,7 @@ def get_clusters_output(enable_details: pulumi.Input[Optional[_builtins.bool]] =
     :param Sequence[_builtins.str] ids: A list of Cluster IDs.
     :param _builtins.str name_regex: A regex string to filter results by Cluster name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str status: The status of the resource. Valid values:
+    :param _builtins.str status: The status of the resource. Valid values: `creating`, `exception`, `initing`, `releasing`, `running`, `stopped`, `uninit`.
     """
     __args__ = dict()
     __args__['enableDetails'] = enable_details

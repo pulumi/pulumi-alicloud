@@ -14,31 +14,31 @@ namespace Pulumi.AliCloud.CloudFirewall.Outputs
     public sealed class GetInstanceMembersMemberResult
     {
         /// <summary>
-        /// When the cloud firewall member account was added.&gt; use second-level timestamp format.
+        /// (Int) When the cloud firewall member account was added.&gt; use second-level timestamp format.
         /// </summary>
         public readonly int CreateTime;
         /// <summary>
-        /// The instance id.
+        /// (String) The instance id.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Remarks of cloud firewall member accounts.
+        /// (String) Remarks of cloud firewall member accounts.
         /// </summary>
         public readonly string MemberDesc;
         /// <summary>
-        /// The name of the cloud firewall member account.
+        /// (String) The name of the cloud firewall member account.
         /// </summary>
         public readonly string MemberDisplayName;
         /// <summary>
-        /// The UID of the cloud firewall member account.
+        /// (String) The UID of the cloud firewall member account.
         /// </summary>
         public readonly string MemberUid;
         /// <summary>
-        /// The last modification time of the cloud firewall member account.&gt; use second-level timestamp format.
+        /// (Int) The last modification time of the cloud firewall member account.&gt; use second-level timestamp format.
         /// </summary>
         public readonly int ModifyTime;
         /// <summary>
-        /// The resource attribute field that represents the resource status.
+        /// (String) The resource attribute field that represents the resource status.
         /// </summary>
         public readonly string Status;
 

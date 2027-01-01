@@ -94,25 +94,25 @@ namespace Pulumi.AliCloud.Oos
         public Output<string> Content { get; private set; } = null!;
 
         /// <summary>
-        /// The creator of the template.
+        /// (String) The creator of the template.
         /// </summary>
         [Output("createdBy")]
         public Output<string> CreatedBy { get; private set; } = null!;
 
         /// <summary>
-        /// The time when the template is created.
+        /// (String) The time when the template is created.
         /// </summary>
         [Output("createdDate")]
         public Output<string> CreatedDate { get; private set; } = null!;
 
         /// <summary>
-        /// The description of the template.
+        /// (String) The description of the template.
         /// </summary>
         [Output("description")]
         public Output<string> Description { get; private set; } = null!;
 
         /// <summary>
-        /// Is it triggered successfully.
+        /// (Bool) Is it triggered successfully.
         /// </summary>
         [Output("hasTrigger")]
         public Output<bool> HasTrigger { get; private set; } = null!;
@@ -124,7 +124,7 @@ namespace Pulumi.AliCloud.Oos
         public Output<string> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The sharing type of the template. The sharing type of templates created by users are set to Private. The sharing type of common templates provided by OOS are set to Public.
+        /// (String) The sharing type of the template. The sharing type of templates created by users are set to Private. The sharing type of common templates provided by OOS are set to Public.
         /// </summary>
         [Output("shareType")]
         public Output<string> ShareType { get; private set; } = null!;
@@ -136,13 +136,13 @@ namespace Pulumi.AliCloud.Oos
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// The format of the template. The format can be JSON or YAML. The system automatically identifies the format.
+        /// (String) The format of the template. The format can be JSON or YAML. The system automatically identifies the format.
         /// </summary>
         [Output("templateFormat")]
         public Output<string> TemplateFormat { get; private set; } = null!;
 
         /// <summary>
-        /// The id of OOS Template.
+        /// (String) The id of OOS Template.
         /// </summary>
         [Output("templateId")]
         public Output<string> TemplateId { get; private set; } = null!;
@@ -154,25 +154,25 @@ namespace Pulumi.AliCloud.Oos
         public Output<string> TemplateName { get; private set; } = null!;
 
         /// <summary>
-        /// The type of OOS Template. `Automation` means the implementation of Alibaba Cloud API template, `Package` means represents a template for installing software.
+        /// (String) The type of OOS Template. `Automation` means the implementation of Alibaba Cloud API template, `Package` means represents a template for installing software.
         /// </summary>
         [Output("templateType")]
         public Output<string> TemplateType { get; private set; } = null!;
 
         /// <summary>
-        /// The version of OOS Template.
+        /// (String) The version of OOS Template.
         /// </summary>
         [Output("templateVersion")]
         public Output<string> TemplateVersion { get; private set; } = null!;
 
         /// <summary>
-        /// The user who updated the template.
+        /// (String) The user who updated the template.
         /// </summary>
         [Output("updatedBy")]
         public Output<string> UpdatedBy { get; private set; } = null!;
 
         /// <summary>
-        /// The time when the template was updated.
+        /// (String) The time when the template was updated.
         /// </summary>
         [Output("updatedDate")]
         public Output<string> UpdatedDate { get; private set; } = null!;
@@ -292,25 +292,25 @@ namespace Pulumi.AliCloud.Oos
         public Input<string>? Content { get; set; }
 
         /// <summary>
-        /// The creator of the template.
+        /// (String) The creator of the template.
         /// </summary>
         [Input("createdBy")]
         public Input<string>? CreatedBy { get; set; }
 
         /// <summary>
-        /// The time when the template is created.
+        /// (String) The time when the template is created.
         /// </summary>
         [Input("createdDate")]
         public Input<string>? CreatedDate { get; set; }
 
         /// <summary>
-        /// The description of the template.
+        /// (String) The description of the template.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// Is it triggered successfully.
+        /// (Bool) Is it triggered successfully.
         /// </summary>
         [Input("hasTrigger")]
         public Input<bool>? HasTrigger { get; set; }
@@ -322,7 +322,7 @@ namespace Pulumi.AliCloud.Oos
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The sharing type of the template. The sharing type of templates created by users are set to Private. The sharing type of common templates provided by OOS are set to Public.
+        /// (String) The sharing type of the template. The sharing type of templates created by users are set to Private. The sharing type of common templates provided by OOS are set to Public.
         /// </summary>
         [Input("shareType")]
         public Input<string>? ShareType { get; set; }
@@ -340,13 +340,13 @@ namespace Pulumi.AliCloud.Oos
         }
 
         /// <summary>
-        /// The format of the template. The format can be JSON or YAML. The system automatically identifies the format.
+        /// (String) The format of the template. The format can be JSON or YAML. The system automatically identifies the format.
         /// </summary>
         [Input("templateFormat")]
         public Input<string>? TemplateFormat { get; set; }
 
         /// <summary>
-        /// The id of OOS Template.
+        /// (String) The id of OOS Template.
         /// </summary>
         [Input("templateId")]
         public Input<string>? TemplateId { get; set; }
@@ -358,25 +358,25 @@ namespace Pulumi.AliCloud.Oos
         public Input<string>? TemplateName { get; set; }
 
         /// <summary>
-        /// The type of OOS Template. `Automation` means the implementation of Alibaba Cloud API template, `Package` means represents a template for installing software.
+        /// (String) The type of OOS Template. `Automation` means the implementation of Alibaba Cloud API template, `Package` means represents a template for installing software.
         /// </summary>
         [Input("templateType")]
         public Input<string>? TemplateType { get; set; }
 
         /// <summary>
-        /// The version of OOS Template.
+        /// (String) The version of OOS Template.
         /// </summary>
         [Input("templateVersion")]
         public Input<string>? TemplateVersion { get; set; }
 
         /// <summary>
-        /// The user who updated the template.
+        /// (String) The user who updated the template.
         /// </summary>
         [Input("updatedBy")]
         public Input<string>? UpdatedBy { get; set; }
 
         /// <summary>
-        /// The time when the template was updated.
+        /// (String) The time when the template was updated.
         /// </summary>
         [Input("updatedDate")]
         public Input<string>? UpdatedDate { get; set; }

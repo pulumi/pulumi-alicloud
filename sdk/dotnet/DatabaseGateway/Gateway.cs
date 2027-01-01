@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.DatabaseGateway
     /// 
     /// For information about Database Gateway Gateway and how to use it, see [What is Gateway](https://www.alibabacloud.com/help/doc-detail/123415.htm).
     /// 
-    /// &gt; **NOTE:** Available in v1.135.0+.
+    /// &gt; **NOTE:** Available since v1.135.0+.
     /// 
     /// ## Example Usage
     /// 
@@ -62,7 +62,7 @@ namespace Pulumi.AliCloud.DatabaseGateway
         public Output<string> GatewayName { get; private set; } = null!;
 
         /// <summary>
-        /// The status of gateway. Valid values: `EXCEPTION`, `NEW`, `RUNNING`, `STOPPED`.
+        /// (String) The status of gateway. Valid values: `EXCEPTION`, `NEW`, `RUNNING`, `STOPPED`.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -146,7 +146,7 @@ namespace Pulumi.AliCloud.DatabaseGateway
         public Input<string>? GatewayName { get; set; }
 
         /// <summary>
-        /// The status of gateway. Valid values: `EXCEPTION`, `NEW`, `RUNNING`, `STOPPED`.
+        /// (String) The status of gateway. Valid values: `EXCEPTION`, `NEW`, `RUNNING`, `STOPPED`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

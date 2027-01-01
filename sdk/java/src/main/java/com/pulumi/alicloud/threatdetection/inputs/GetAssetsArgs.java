@@ -19,14 +19,18 @@ public final class GetAssetsArgs extends com.pulumi.resources.InvokeArgs {
     public static final GetAssetsArgs Empty = new GetAssetsArgs();
 
     /**
-     * Set the conditions for searching assets. This parameter is in JSON format. Note the case when you enter the parameter. **NOTE:** You can search for assets by using conditions such as the instance ID, instance name, VPC ID, region, and public IP address of the asset.
+     * Set the conditions for searching assets. This parameter is in JSON format. Note the case when you enter the parameter.
+     * 
+     * &gt; **NOTE:** You can search for assets by using conditions such as the instance ID, instance name, VPC ID, region, and public IP address of the asset.
      * 
      */
     @Import(name="criteria")
     private @Nullable Output<String> criteria;
 
     /**
-     * @return Set the conditions for searching assets. This parameter is in JSON format. Note the case when you enter the parameter. **NOTE:** You can search for assets by using conditions such as the instance ID, instance name, VPC ID, region, and public IP address of the asset.
+     * @return Set the conditions for searching assets. This parameter is in JSON format. Note the case when you enter the parameter.
+     * 
+     * &gt; **NOTE:** You can search for assets by using conditions such as the instance ID, instance name, VPC ID, region, and public IP address of the asset.
      * 
      */
     public Optional<Output<String>> criteria() {
@@ -71,8 +75,8 @@ public final class GetAssetsArgs extends com.pulumi.resources.InvokeArgs {
 
     /**
      * Set the logical relationship between multiple search conditions. The default value is **OR**. Valid values:
-     * - **OR**: indicates that the relationship between multiple search conditions is **OR**.
-     * - **AND**: indicates that the relationship between multiple search conditions is **AND**.
+     * - `OR`: indicates that the relationship between multiple search conditions is **OR**.
+     * - `AND`: indicates that the relationship between multiple search conditions is **AND**.
      * 
      */
     @Import(name="logicalExp")
@@ -80,8 +84,8 @@ public final class GetAssetsArgs extends com.pulumi.resources.InvokeArgs {
 
     /**
      * @return Set the logical relationship between multiple search conditions. The default value is **OR**. Valid values:
-     * - **OR**: indicates that the relationship between multiple search conditions is **OR**.
-     * - **AND**: indicates that the relationship between multiple search conditions is **AND**.
+     * - `OR`: indicates that the relationship between multiple search conditions is **OR**.
+     * - `AND`: indicates that the relationship between multiple search conditions is **AND**.
      * 
      */
     public Optional<Output<String>> logicalExp() {
@@ -90,8 +94,6 @@ public final class GetAssetsArgs extends com.pulumi.resources.InvokeArgs {
 
     /**
      * The type of asset to query. Value:
-     * - **ecs**: server.
-     * - **cloud_product**: Cloud product.
      * 
      */
     @Import(name="machineTypes")
@@ -99,8 +101,6 @@ public final class GetAssetsArgs extends com.pulumi.resources.InvokeArgs {
 
     /**
      * @return The type of asset to query. Value:
-     * - **ecs**: server.
-     * - **cloud_product**: Cloud product.
      * 
      */
     public Optional<Output<String>> machineTypes() {
@@ -108,14 +108,14 @@ public final class GetAssetsArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * Specifies whether to internationalize the name of the default group. Default value: false
+     * Specifies whether to internationalize the name of the default group. Default value: `false`
      * 
      */
     @Import(name="noGroupTrace")
     private @Nullable Output<Boolean> noGroupTrace;
 
     /**
-     * @return Specifies whether to internationalize the name of the default group. Default value: false
+     * @return Specifies whether to internationalize the name of the default group. Default value: `false`
      * 
      */
     public Optional<Output<Boolean>> noGroupTrace() {
@@ -184,7 +184,9 @@ public final class GetAssetsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param criteria Set the conditions for searching assets. This parameter is in JSON format. Note the case when you enter the parameter. **NOTE:** You can search for assets by using conditions such as the instance ID, instance name, VPC ID, region, and public IP address of the asset.
+         * @param criteria Set the conditions for searching assets. This parameter is in JSON format. Note the case when you enter the parameter.
+         * 
+         * &gt; **NOTE:** You can search for assets by using conditions such as the instance ID, instance name, VPC ID, region, and public IP address of the asset.
          * 
          * @return builder
          * 
@@ -195,7 +197,9 @@ public final class GetAssetsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param criteria Set the conditions for searching assets. This parameter is in JSON format. Note the case when you enter the parameter. **NOTE:** You can search for assets by using conditions such as the instance ID, instance name, VPC ID, region, and public IP address of the asset.
+         * @param criteria Set the conditions for searching assets. This parameter is in JSON format. Note the case when you enter the parameter.
+         * 
+         * &gt; **NOTE:** You can search for assets by using conditions such as the instance ID, instance name, VPC ID, region, and public IP address of the asset.
          * 
          * @return builder
          * 
@@ -264,8 +268,8 @@ public final class GetAssetsArgs extends com.pulumi.resources.InvokeArgs {
 
         /**
          * @param logicalExp Set the logical relationship between multiple search conditions. The default value is **OR**. Valid values:
-         * - **OR**: indicates that the relationship between multiple search conditions is **OR**.
-         * - **AND**: indicates that the relationship between multiple search conditions is **AND**.
+         * - `OR`: indicates that the relationship between multiple search conditions is **OR**.
+         * - `AND`: indicates that the relationship between multiple search conditions is **AND**.
          * 
          * @return builder
          * 
@@ -277,8 +281,8 @@ public final class GetAssetsArgs extends com.pulumi.resources.InvokeArgs {
 
         /**
          * @param logicalExp Set the logical relationship between multiple search conditions. The default value is **OR**. Valid values:
-         * - **OR**: indicates that the relationship between multiple search conditions is **OR**.
-         * - **AND**: indicates that the relationship between multiple search conditions is **AND**.
+         * - `OR`: indicates that the relationship between multiple search conditions is **OR**.
+         * - `AND`: indicates that the relationship between multiple search conditions is **AND**.
          * 
          * @return builder
          * 
@@ -289,8 +293,6 @@ public final class GetAssetsArgs extends com.pulumi.resources.InvokeArgs {
 
         /**
          * @param machineTypes The type of asset to query. Value:
-         * - **ecs**: server.
-         * - **cloud_product**: Cloud product.
          * 
          * @return builder
          * 
@@ -302,8 +304,6 @@ public final class GetAssetsArgs extends com.pulumi.resources.InvokeArgs {
 
         /**
          * @param machineTypes The type of asset to query. Value:
-         * - **ecs**: server.
-         * - **cloud_product**: Cloud product.
          * 
          * @return builder
          * 
@@ -313,7 +313,7 @@ public final class GetAssetsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param noGroupTrace Specifies whether to internationalize the name of the default group. Default value: false
+         * @param noGroupTrace Specifies whether to internationalize the name of the default group. Default value: `false`
          * 
          * @return builder
          * 
@@ -324,7 +324,7 @@ public final class GetAssetsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param noGroupTrace Specifies whether to internationalize the name of the default group. Default value: false
+         * @param noGroupTrace Specifies whether to internationalize the name of the default group. Default value: `false`
          * 
          * @return builder
          * 

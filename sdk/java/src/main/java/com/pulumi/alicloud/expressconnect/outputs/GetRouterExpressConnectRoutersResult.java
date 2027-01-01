@@ -16,12 +16,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetRouterExpressConnectRoutersResult {
     /**
-     * @return The ID of ECR.
+     * @return (String) The ID of ECR.
      * 
      */
     private @Nullable String ecrId;
     /**
-     * @return The name of ECR.
+     * @return (String) The name of ECR.
      * 
      */
     private @Nullable String ecrName;
@@ -33,42 +33,42 @@ public final class GetRouterExpressConnectRoutersResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Express Connect Router names.
+     * @return (List) A list of Express Connect Router names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The ID of the resource group to which the ECR instance belongs.
+     * @return (String) The ID of the resource group to which the ECR instance belongs.
      * 
      */
     private @Nullable String resourceGroupId;
     /**
-     * @return A list of Express Connect Routers. Each element contains the following attributes:
+     * @return A list of Express Connect Routers.
      * 
      */
     private List<GetRouterExpressConnectRoutersRouter> routers;
     /**
-     * @return The deployment status of the service instance.
+     * @return (String) The deployment status of the service instance.
      * 
      */
     private @Nullable String status;
     /**
-     * @return A mapping of tags to assign to the resource.
+     * @return (Map) A mapping of tags to assign to the resource.
      * 
      */
     private @Nullable Map<String,String> tags;
 
     private GetRouterExpressConnectRoutersResult() {}
     /**
-     * @return The ID of ECR.
+     * @return (String) The ID of ECR.
      * 
      */
     public Optional<String> ecrId() {
         return Optional.ofNullable(this.ecrId);
     }
     /**
-     * @return The name of ECR.
+     * @return (String) The name of ECR.
      * 
      */
     public Optional<String> ecrName() {
@@ -88,7 +88,7 @@ public final class GetRouterExpressConnectRoutersResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Express Connect Router names.
+     * @return (List) A list of Express Connect Router names.
      * 
      */
     public List<String> names() {
@@ -98,28 +98,28 @@ public final class GetRouterExpressConnectRoutersResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The ID of the resource group to which the ECR instance belongs.
+     * @return (String) The ID of the resource group to which the ECR instance belongs.
      * 
      */
     public Optional<String> resourceGroupId() {
         return Optional.ofNullable(this.resourceGroupId);
     }
     /**
-     * @return A list of Express Connect Routers. Each element contains the following attributes:
+     * @return A list of Express Connect Routers.
      * 
      */
     public List<GetRouterExpressConnectRoutersRouter> routers() {
         return this.routers;
     }
     /**
-     * @return The deployment status of the service instance.
+     * @return (String) The deployment status of the service instance.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return A mapping of tags to assign to the resource.
+     * @return (Map) A mapping of tags to assign to the resource.
      * 
      */
     public Map<String,String> tags() {

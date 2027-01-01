@@ -81,7 +81,7 @@ namespace Pulumi.AliCloud.Cms
     public partial class HybridMonitorFcTask : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The ID of the monitoring task.
+        /// (String) The ID of the monitoring task.
         /// </summary>
         [Output("hybridMonitorFcTaskId")]
         public Output<string> HybridMonitorFcTaskId { get; private set; } = null!;
@@ -177,7 +177,7 @@ namespace Pulumi.AliCloud.Cms
     public sealed class HybridMonitorFcTaskState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ID of the monitoring task.
+        /// (String) The ID of the monitoring task.
         /// </summary>
         [Input("hybridMonitorFcTaskId")]
         public Input<string>? HybridMonitorFcTaskId { get; set; }

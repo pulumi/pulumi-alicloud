@@ -51,12 +51,6 @@ namespace Pulumi.AliCloud.Cen
         ///     {
         ///         IpAddress = "1.1.1.8",
         ///         CustomerGatewayName = name,
-        ///     }, new CustomResourceOptions
-        ///     {
-        ///         DependsOn =
-        ///         {
-        ///             defaultTransitRouterCidr,
-        ///         },
         ///     });
         /// 
         ///     var defaultGatewayVpnAttachment = new AliCloud.Vpn.GatewayVpnAttachment("default", new()
@@ -200,12 +194,6 @@ namespace Pulumi.AliCloud.Cen
         ///     {
         ///         IpAddress = "1.1.1.8",
         ///         CustomerGatewayName = name,
-        ///     }, new CustomResourceOptions
-        ///     {
-        ///         DependsOn =
-        ///         {
-        ///             defaultTransitRouterCidr,
-        ///         },
         ///     });
         /// 
         ///     var defaultGatewayVpnAttachment = new AliCloud.Vpn.GatewayVpnAttachment("default", new()
@@ -349,12 +337,6 @@ namespace Pulumi.AliCloud.Cen
         ///     {
         ///         IpAddress = "1.1.1.8",
         ///         CustomerGatewayName = name,
-        ///     }, new CustomResourceOptions
-        ///     {
-        ///         DependsOn =
-        ///         {
-        ///             defaultTransitRouterCidr,
-        ///         },
         ///     });
         /// 
         ///     var defaultGatewayVpnAttachment = new AliCloud.Vpn.GatewayVpnAttachment("default", new()
@@ -601,11 +583,11 @@ namespace Pulumi.AliCloud.Cen
     public sealed class GetTransitRouterVpnAttachmentsResult
     {
         /// <summary>
-        /// A list of Transit Router Vpn Attachment Entries. Each element contains the following attributes:
+        /// A list of Transit Router Vpn Attachment Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetTransitRouterVpnAttachmentsAttachmentResult> Attachments;
         /// <summary>
-        /// (Available since v1.245.0) The ID of the Cloud Enterprise Network (CEN) instance.
+        /// (String, Available since v1.245.0) The ID of the Cloud Enterprise Network (CEN) instance.
         /// </summary>
         public readonly string? CenId;
         /// <summary>
@@ -615,24 +597,24 @@ namespace Pulumi.AliCloud.Cen
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of name of Transit Router Vpn Attachments.
+        /// (List) A list of name of Transit Router Vpn Attachments.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The status of the VPN connection.
+        /// (String) The status of the VPN connection.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// (Available since v1.245.0) The tag of the resource.
+        /// (Map, Available since v1.245.0) The tag of the resource.
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
         /// <summary>
-        /// (Available since v1.245.0) The ID of the VPN attachment.
+        /// (String, Available since v1.245.0) The ID of the VPN attachment.
         /// </summary>
         public readonly string? TransitRouterAttachmentId;
         /// <summary>
-        /// The ID of the transit router.
+        /// (String) The ID of the transit router.
         /// </summary>
         public readonly string? TransitRouterId;
 

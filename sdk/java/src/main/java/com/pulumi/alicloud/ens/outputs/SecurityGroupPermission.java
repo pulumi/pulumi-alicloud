@@ -29,13 +29,13 @@ public final class SecurityGroupPermission {
      */
     private @Nullable String destCidrIp;
     /**
-     * @return Authorized direction
+     * @return Authorized direction. Valid values: `ingress`, `egress`.
      * Example value: ingress
      * 
      */
     private @Nullable String direction;
     /**
-     * @return IP protocol
+     * @return IP protocol. Valid values: `TCP`, `UDP`, `ICMP`, `ALL`.
      * Example value: TCP
      * 
      */
@@ -51,7 +51,7 @@ public final class SecurityGroupPermission {
      */
     private @Nullable String ipv6SourceCidrIp;
     /**
-     * @return Authorization Policy
+     * @return Authorization Policy. Valid values: `Accept`, `Drop`.
      * Example value: Accept
      * 
      */
@@ -103,7 +103,7 @@ public final class SecurityGroupPermission {
         return Optional.ofNullable(this.destCidrIp);
     }
     /**
-     * @return Authorized direction
+     * @return Authorized direction. Valid values: `ingress`, `egress`.
      * Example value: ingress
      * 
      */
@@ -111,7 +111,7 @@ public final class SecurityGroupPermission {
         return Optional.ofNullable(this.direction);
     }
     /**
-     * @return IP protocol
+     * @return IP protocol. Valid values: `TCP`, `UDP`, `ICMP`, `ALL`.
      * Example value: TCP
      * 
      */
@@ -133,7 +133,7 @@ public final class SecurityGroupPermission {
         return Optional.ofNullable(this.ipv6SourceCidrIp);
     }
     /**
-     * @return Authorization Policy
+     * @return Authorization Policy. Valid values: `Accept`, `Drop`.
      * Example value: Accept
      * 
      */

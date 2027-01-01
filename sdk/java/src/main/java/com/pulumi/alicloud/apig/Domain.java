@@ -224,14 +224,14 @@ public class Domain extends com.pulumi.resources.CustomResource {
         return this.protocol;
     }
     /**
-     * Resource group ID (https://help.aliyun.com/document_detail/151181.html).
+     * Resource group ID. See [the resource group documentation](https://help.aliyun.com/document_detail/151181.html).
      * 
      */
     @Export(name="resourceGroupId", refs={String.class}, tree="[0]")
     private Output<String> resourceGroupId;
 
     /**
-     * @return Resource group ID (https://help.aliyun.com/document_detail/151181.html).
+     * @return Resource group ID. See [the resource group documentation](https://help.aliyun.com/document_detail/151181.html).
      * 
      */
     public Output<String> resourceGroupId() {

@@ -87,7 +87,7 @@ namespace Pulumi.AliCloud.Cen
         public Output<bool> PublishCidrRoute { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the CIDR block.
+        /// (String) The ID of the CIDR block.
         /// </summary>
         [Output("transitRouterCidrId")]
         public Output<string> TransitRouterCidrId { get; private set; } = null!;
@@ -211,7 +211,7 @@ namespace Pulumi.AliCloud.Cen
         public Input<bool>? PublishCidrRoute { get; set; }
 
         /// <summary>
-        /// The ID of the CIDR block.
+        /// (String) The ID of the CIDR block.
         /// </summary>
         [Input("transitRouterCidrId")]
         public Input<string>? TransitRouterCidrId { get; set; }

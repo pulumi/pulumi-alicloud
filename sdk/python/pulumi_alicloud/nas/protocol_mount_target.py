@@ -35,10 +35,11 @@ class ProtocolMountTargetArgs:
         :param pulumi.Input[_builtins.str] file_system_id: The ID of the file system.
         :param pulumi.Input[_builtins.str] protocol_service_id: Protocol Service ID
         :param pulumi.Input[_builtins.str] access_group_name: The permission group name.
-               Default value: DEFAULT_VPC_GROUP_NAME
+               Default value: `DEFAULT_VPC_GROUP_NAME`
         :param pulumi.Input[_builtins.str] description: Description of the protocol service mount target. Display as the export directory name in the console.
                
                Limitations:
+               
                - Length is 2~128 English or Chinese characters.
                - It must start with an uppercase or lowercase letter or a Chinese character. It cannot start with http:// or https.
                - Can contain numbers, colons (:), underscores (_), or dashes (-).
@@ -48,17 +49,20 @@ class ProtocolMountTargetArgs:
         :param pulumi.Input[_builtins.str] fset_id: The ID of the Fileset to be mounted.
                
                Limitations:
+               
                - The Fileset must already exist.
                - A Fileset allows only one export directory to be created.
                - Fileset and Path can and must specify only one.
         :param pulumi.Input[_builtins.str] path: The path of the CPFS directory to be mounted.
                
                Limitations:
+               
                - The directory must be an existing directory on the CPFS.
                - Only one export is allowed for the same directory.
                - Fileset and Path can and must specify only one.
                
                Format:
+               
                - 1~1024 characters in length.
                - Use UTF-8 encoding.
                - Must start and end with a forward slash (/) and root directory is/.
@@ -115,7 +119,7 @@ class ProtocolMountTargetArgs:
     def access_group_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The permission group name.
-        Default value: DEFAULT_VPC_GROUP_NAME
+        Default value: `DEFAULT_VPC_GROUP_NAME`
         """
         return pulumi.get(self, "access_group_name")
 
@@ -130,6 +134,7 @@ class ProtocolMountTargetArgs:
         Description of the protocol service mount target. Display as the export directory name in the console.
 
         Limitations:
+
         - Length is 2~128 English or Chinese characters.
         - It must start with an uppercase or lowercase letter or a Chinese character. It cannot start with http:// or https.
         - Can contain numbers, colons (:), underscores (_), or dashes (-).
@@ -161,6 +166,7 @@ class ProtocolMountTargetArgs:
         The ID of the Fileset to be mounted.
 
         Limitations:
+
         - The Fileset must already exist.
         - A Fileset allows only one export directory to be created.
         - Fileset and Path can and must specify only one.
@@ -178,11 +184,13 @@ class ProtocolMountTargetArgs:
         The path of the CPFS directory to be mounted.
 
         Limitations:
+
         - The directory must be an existing directory on the CPFS.
         - Only one export is allowed for the same directory.
         - Fileset and Path can and must specify only one.
 
         Format:
+
         - 1~1024 characters in length.
         - Use UTF-8 encoding.
         - Must start and end with a forward slash (/) and root directory is/.
@@ -251,38 +259,42 @@ class _ProtocolMountTargetState:
         Input properties used for looking up and filtering ProtocolMountTarget resources.
 
         :param pulumi.Input[_builtins.str] access_group_name: The permission group name.
-               Default value: DEFAULT_VPC_GROUP_NAME
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
+               Default value: `DEFAULT_VPC_GROUP_NAME`
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
         :param pulumi.Input[_builtins.str] description: Description of the protocol service mount target. Display as the export directory name in the console.
                
                Limitations:
+               
                - Length is 2~128 English or Chinese characters.
                - It must start with an uppercase or lowercase letter or a Chinese character. It cannot start with http:// or https.
                - Can contain numbers, colons (:), underscores (_), or dashes (-).
         :param pulumi.Input[_builtins.bool] dry_run: DryRun
                
                > **NOTE:** This parameter only applies during resource creation, update or deletion. If modified in isolation without other property changes, Terraform will not trigger any action.
-        :param pulumi.Input[_builtins.str] export_id: Protocol Service Mount Target ID
+        :param pulumi.Input[_builtins.str] export_id: (String) Protocol Service Mount Target ID
         :param pulumi.Input[_builtins.str] file_system_id: The ID of the file system.
         :param pulumi.Input[_builtins.str] fset_id: The ID of the Fileset to be mounted.
                
                Limitations:
+               
                - The Fileset must already exist.
                - A Fileset allows only one export directory to be created.
                - Fileset and Path can and must specify only one.
         :param pulumi.Input[_builtins.str] path: The path of the CPFS directory to be mounted.
                
                Limitations:
+               
                - The directory must be an existing directory on the CPFS.
                - Only one export is allowed for the same directory.
                - Fileset and Path can and must specify only one.
                
                Format:
+               
                - 1~1024 characters in length.
                - Use UTF-8 encoding.
                - Must start and end with a forward slash (/) and root directory is/.
         :param pulumi.Input[_builtins.str] protocol_service_id: Protocol Service ID
-        :param pulumi.Input[_builtins.str] status: Status
+        :param pulumi.Input[_builtins.str] status: (String) Status
         :param pulumi.Input[_builtins.str] vpc_id: The VPC ID of the protocol service mount point.
         :param pulumi.Input[_builtins.str] vswitch_id: The vSwitch ID of the protocol service mount target.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vswitch_ids: The vSwitch IDs of the protocol service mount target.
@@ -320,7 +332,7 @@ class _ProtocolMountTargetState:
     def access_group_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The permission group name.
-        Default value: DEFAULT_VPC_GROUP_NAME
+        Default value: `DEFAULT_VPC_GROUP_NAME`
         """
         return pulumi.get(self, "access_group_name")
 
@@ -332,7 +344,7 @@ class _ProtocolMountTargetState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -347,6 +359,7 @@ class _ProtocolMountTargetState:
         Description of the protocol service mount target. Display as the export directory name in the console.
 
         Limitations:
+
         - Length is 2~128 English or Chinese characters.
         - It must start with an uppercase or lowercase letter or a Chinese character. It cannot start with http:// or https.
         - Can contain numbers, colons (:), underscores (_), or dashes (-).
@@ -375,7 +388,7 @@ class _ProtocolMountTargetState:
     @pulumi.getter(name="exportId")
     def export_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Protocol Service Mount Target ID
+        (String) Protocol Service Mount Target ID
         """
         return pulumi.get(self, "export_id")
 
@@ -402,6 +415,7 @@ class _ProtocolMountTargetState:
         The ID of the Fileset to be mounted.
 
         Limitations:
+
         - The Fileset must already exist.
         - A Fileset allows only one export directory to be created.
         - Fileset and Path can and must specify only one.
@@ -419,11 +433,13 @@ class _ProtocolMountTargetState:
         The path of the CPFS directory to be mounted.
 
         Limitations:
+
         - The directory must be an existing directory on the CPFS.
         - Only one export is allowed for the same directory.
         - Fileset and Path can and must specify only one.
 
         Format:
+
         - 1~1024 characters in length.
         - Use UTF-8 encoding.
         - Must start and end with a forward slash (/) and root directory is/.
@@ -450,7 +466,7 @@ class _ProtocolMountTargetState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Status
+        (String) Status
         """
         return pulumi.get(self, "status")
 
@@ -588,10 +604,11 @@ class ProtocolMountTarget(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] access_group_name: The permission group name.
-               Default value: DEFAULT_VPC_GROUP_NAME
+               Default value: `DEFAULT_VPC_GROUP_NAME`
         :param pulumi.Input[_builtins.str] description: Description of the protocol service mount target. Display as the export directory name in the console.
                
                Limitations:
+               
                - Length is 2~128 English or Chinese characters.
                - It must start with an uppercase or lowercase letter or a Chinese character. It cannot start with http:// or https.
                - Can contain numbers, colons (:), underscores (_), or dashes (-).
@@ -602,17 +619,20 @@ class ProtocolMountTarget(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] fset_id: The ID of the Fileset to be mounted.
                
                Limitations:
+               
                - The Fileset must already exist.
                - A Fileset allows only one export directory to be created.
                - Fileset and Path can and must specify only one.
         :param pulumi.Input[_builtins.str] path: The path of the CPFS directory to be mounted.
                
                Limitations:
+               
                - The directory must be an existing directory on the CPFS.
                - Only one export is allowed for the same directory.
                - Fileset and Path can and must specify only one.
                
                Format:
+               
                - 1~1024 characters in length.
                - Use UTF-8 encoding.
                - Must start and end with a forward slash (/) and root directory is/.
@@ -782,38 +802,42 @@ class ProtocolMountTarget(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] access_group_name: The permission group name.
-               Default value: DEFAULT_VPC_GROUP_NAME
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
+               Default value: `DEFAULT_VPC_GROUP_NAME`
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
         :param pulumi.Input[_builtins.str] description: Description of the protocol service mount target. Display as the export directory name in the console.
                
                Limitations:
+               
                - Length is 2~128 English or Chinese characters.
                - It must start with an uppercase or lowercase letter or a Chinese character. It cannot start with http:// or https.
                - Can contain numbers, colons (:), underscores (_), or dashes (-).
         :param pulumi.Input[_builtins.bool] dry_run: DryRun
                
                > **NOTE:** This parameter only applies during resource creation, update or deletion. If modified in isolation without other property changes, Terraform will not trigger any action.
-        :param pulumi.Input[_builtins.str] export_id: Protocol Service Mount Target ID
+        :param pulumi.Input[_builtins.str] export_id: (String) Protocol Service Mount Target ID
         :param pulumi.Input[_builtins.str] file_system_id: The ID of the file system.
         :param pulumi.Input[_builtins.str] fset_id: The ID of the Fileset to be mounted.
                
                Limitations:
+               
                - The Fileset must already exist.
                - A Fileset allows only one export directory to be created.
                - Fileset and Path can and must specify only one.
         :param pulumi.Input[_builtins.str] path: The path of the CPFS directory to be mounted.
                
                Limitations:
+               
                - The directory must be an existing directory on the CPFS.
                - Only one export is allowed for the same directory.
                - Fileset and Path can and must specify only one.
                
                Format:
+               
                - 1~1024 characters in length.
                - Use UTF-8 encoding.
                - Must start and end with a forward slash (/) and root directory is/.
         :param pulumi.Input[_builtins.str] protocol_service_id: Protocol Service ID
-        :param pulumi.Input[_builtins.str] status: Status
+        :param pulumi.Input[_builtins.str] status: (String) Status
         :param pulumi.Input[_builtins.str] vpc_id: The VPC ID of the protocol service mount point.
         :param pulumi.Input[_builtins.str] vswitch_id: The vSwitch ID of the protocol service mount target.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vswitch_ids: The vSwitch IDs of the protocol service mount target.
@@ -875,7 +899,7 @@ class ProtocolMountTarget(pulumi.CustomResource):
     def access_group_name(self) -> pulumi.Output[_builtins.str]:
         """
         The permission group name.
-        Default value: DEFAULT_VPC_GROUP_NAME
+        Default value: `DEFAULT_VPC_GROUP_NAME`
         """
         return pulumi.get(self, "access_group_name")
 
@@ -883,7 +907,7 @@ class ProtocolMountTarget(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -894,6 +918,7 @@ class ProtocolMountTarget(pulumi.CustomResource):
         Description of the protocol service mount target. Display as the export directory name in the console.
 
         Limitations:
+
         - Length is 2~128 English or Chinese characters.
         - It must start with an uppercase or lowercase letter or a Chinese character. It cannot start with http:// or https.
         - Can contain numbers, colons (:), underscores (_), or dashes (-).
@@ -914,7 +939,7 @@ class ProtocolMountTarget(pulumi.CustomResource):
     @pulumi.getter(name="exportId")
     def export_id(self) -> pulumi.Output[_builtins.str]:
         """
-        Protocol Service Mount Target ID
+        (String) Protocol Service Mount Target ID
         """
         return pulumi.get(self, "export_id")
 
@@ -933,6 +958,7 @@ class ProtocolMountTarget(pulumi.CustomResource):
         The ID of the Fileset to be mounted.
 
         Limitations:
+
         - The Fileset must already exist.
         - A Fileset allows only one export directory to be created.
         - Fileset and Path can and must specify only one.
@@ -946,11 +972,13 @@ class ProtocolMountTarget(pulumi.CustomResource):
         The path of the CPFS directory to be mounted.
 
         Limitations:
+
         - The directory must be an existing directory on the CPFS.
         - Only one export is allowed for the same directory.
         - Fileset and Path can and must specify only one.
 
         Format:
+
         - 1~1024 characters in length.
         - Use UTF-8 encoding.
         - Must start and end with a forward slash (/) and root directory is/.
@@ -969,7 +997,7 @@ class ProtocolMountTarget(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Status
+        (String) Status
         """
         return pulumi.get(self, "status")
 

@@ -30,7 +30,7 @@ namespace Pulumi.AliCloud.Brain
     /// {
     ///     var example = new AliCloud.Brain.IndustrialPidOrganization("example", new()
     ///     {
-    ///         PidOrganizationName = "tf-testAcc",
+    ///         PidOrganizationName = "tf-example",
     ///     });
     /// 
     /// });

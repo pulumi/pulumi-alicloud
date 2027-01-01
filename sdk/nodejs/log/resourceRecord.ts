@@ -119,7 +119,7 @@ export class ResourceRecord extends pulumi.CustomResource {
      */
     declare public readonly recordId: pulumi.Output<string>;
     /**
-     * The name defined in log_resource, log service have some internal resource, like sls.common.user, sls.common.user_group. More detail see [Resource Data Structure](https://www.alibabacloud.com/help/en/sls/developer-reference/data-structure-of-alert-resource-data).
+     * The name defined in `logResource`, log service have some internal resource, such as `sls.common.user` and `sls.common.user_group`. More detail see [Resource Data Structure](https://www.alibabacloud.com/help/en/sls/developer-reference/data-structure-of-alert-resource-data).
      */
     declare public readonly resourceName: pulumi.Output<string>;
     /**
@@ -181,7 +181,7 @@ export interface ResourceRecordState {
      */
     recordId?: pulumi.Input<string | undefined>;
     /**
-     * The name defined in log_resource, log service have some internal resource, like sls.common.user, sls.common.user_group. More detail see [Resource Data Structure](https://www.alibabacloud.com/help/en/sls/developer-reference/data-structure-of-alert-resource-data).
+     * The name defined in `logResource`, log service have some internal resource, such as `sls.common.user` and `sls.common.user_group`. More detail see [Resource Data Structure](https://www.alibabacloud.com/help/en/sls/developer-reference/data-structure-of-alert-resource-data).
      */
     resourceName?: pulumi.Input<string | undefined>;
     /**
@@ -203,7 +203,7 @@ export interface ResourceRecordArgs {
      */
     recordId: pulumi.Input<string>;
     /**
-     * The name defined in log_resource, log service have some internal resource, like sls.common.user, sls.common.user_group. More detail see [Resource Data Structure](https://www.alibabacloud.com/help/en/sls/developer-reference/data-structure-of-alert-resource-data).
+     * The name defined in `logResource`, log service have some internal resource, such as `sls.common.user` and `sls.common.user_group`. More detail see [Resource Data Structure](https://www.alibabacloud.com/help/en/sls/developer-reference/data-structure-of-alert-resource-data).
      */
     resourceName: pulumi.Input<string>;
     /**

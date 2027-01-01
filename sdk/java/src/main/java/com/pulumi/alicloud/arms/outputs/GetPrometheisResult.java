@@ -25,23 +25,23 @@ public final class GetPrometheisResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Prometheus names.
+     * @return (List) A list of Prometheus names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return A list of Prometheus. Each element contains the following attributes:
+     * @return A list of Prometheus.
      * 
      */
     private List<GetPrometheisPromethei> prometheis;
     /**
-     * @return The ID of the resource group.
+     * @return (String) The ID of the resource group.
      * 
      */
     private @Nullable String resourceGroupId;
     /**
-     * @return The tag of the Prometheus.
+     * @return (Map) The tag of the Prometheus.
      * 
      */
     private @Nullable Map<String,String> tags;
@@ -64,7 +64,7 @@ public final class GetPrometheisResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Prometheus names.
+     * @return (List) A list of Prometheus names.
      * 
      */
     public List<String> names() {
@@ -74,21 +74,21 @@ public final class GetPrometheisResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of Prometheus. Each element contains the following attributes:
+     * @return A list of Prometheus.
      * 
      */
     public List<GetPrometheisPromethei> prometheis() {
         return this.prometheis;
     }
     /**
-     * @return The ID of the resource group.
+     * @return (String) The ID of the resource group.
      * 
      */
     public Optional<String> resourceGroupId() {
         return Optional.ofNullable(this.resourceGroupId);
     }
     /**
-     * @return The tag of the Prometheus.
+     * @return (Map) The tag of the Prometheus.
      * 
      */
     public Map<String,String> tags() {

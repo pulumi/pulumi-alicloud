@@ -14,31 +14,31 @@ namespace Pulumi.AliCloud.Eais.Outputs
     public sealed class GetInstancesInstanceResult
     {
         /// <summary>
-        /// The ID of the ECS instance to be bound.
+        /// (String) The ID of the ECS instance to be bound.
         /// </summary>
         public readonly string ClientInstanceId;
         /// <summary>
-        /// The name of the ECS instance bound to the EAIS instance.
+        /// (String) The name of the ECS instance bound to the EAIS instance.
         /// </summary>
         public readonly string ClientInstanceName;
         /// <summary>
-        /// The type of the ECS instance bound to the EAIS instance.
+        /// (String) The type of the ECS instance bound to the EAIS instance.
         /// </summary>
         public readonly string ClientInstanceType;
         /// <summary>
-        /// The ID of the Instance.
+        /// (String) The ID of the Instance.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ID of the resource.
+        /// (String) The ID of the resource.
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// The name of the resource.
+        /// (String) The name of the resource.
         /// </summary>
         public readonly string InstanceName;
         /// <summary>
-        /// The type of the resource. Valid values: `eais.ei-a6.4xlarge`, `eais.ei-a6.2xlarge`, `eais.ei-a6.xlarge`, `eais.ei-a6.large`, `eais.ei-a6.medium`.
+        /// EAIS instance type. Valid values: `eais.ei-a6.4xlarge`, `eais.ei-a6.2xlarge`, `eais.ei-a6.xlarge`, `eais.ei-a6.large`, `eais.ei-a6.medium`.
         /// </summary>
         public readonly string InstanceType;
         /// <summary>
@@ -46,7 +46,7 @@ namespace Pulumi.AliCloud.Eais.Outputs
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The ID of the region to which the EAIS instance belongs.
+        /// (String) The ID of the region to which the EAIS instance belongs.
         /// </summary>
         public readonly string ZoneId;
 

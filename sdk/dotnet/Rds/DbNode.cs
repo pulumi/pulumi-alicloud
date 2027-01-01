@@ -120,19 +120,19 @@ namespace Pulumi.AliCloud.Rds
         public Output<string> DbInstanceId { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the node.
+        /// (String) The ID of the node.
         /// </summary>
         [Output("nodeId")]
         public Output<string> NodeId { get; private set; } = null!;
 
         /// <summary>
-        /// The region ID of the node.
+        /// (String) The region ID of the node.
         /// </summary>
         [Output("nodeRegionId")]
         public Output<string> NodeRegionId { get; private set; } = null!;
 
         /// <summary>
-        /// The role of node.
+        /// (String) The role of node.
         /// </summary>
         [Output("nodeRole")]
         public Output<string> NodeRole { get; private set; } = null!;
@@ -228,19 +228,19 @@ namespace Pulumi.AliCloud.Rds
         public Input<string>? DbInstanceId { get; set; }
 
         /// <summary>
-        /// The ID of the node.
+        /// (String) The ID of the node.
         /// </summary>
         [Input("nodeId")]
         public Input<string>? NodeId { get; set; }
 
         /// <summary>
-        /// The region ID of the node.
+        /// (String) The region ID of the node.
         /// </summary>
         [Input("nodeRegionId")]
         public Input<string>? NodeRegionId { get; set; }
 
         /// <summary>
-        /// The role of node.
+        /// (String) The role of node.
         /// </summary>
         [Input("nodeRole")]
         public Input<string>? NodeRole { get; set; }

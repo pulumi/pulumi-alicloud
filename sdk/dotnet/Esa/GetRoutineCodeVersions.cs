@@ -204,7 +204,7 @@ namespace Pulumi.AliCloud.Esa
         public readonly string RoutineName;
         public readonly string? SearchKeyWord;
         /// <summary>
-        /// A list of Routine Code Versions. Each element contains the following attributes:
+        /// A list of Routine Code Versions.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetRoutineCodeVersionsVersionResult> Versions;
 

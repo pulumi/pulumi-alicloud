@@ -16,10 +16,26 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class GetTemplatesResult {
+    /**
+     * @return (String) The category of the template.
+     * 
+     */
     private @Nullable String category;
+    /**
+     * @return (String) The user who created the template.
+     * 
+     */
     private @Nullable String createdBy;
+    /**
+     * @return (String) The time when the template was created.
+     * 
+     */
     private @Nullable String createdDate;
     private @Nullable String createdDateAfter;
+    /**
+     * @return (Bool) Whether the template has a trigger.
+     * 
+     */
     private @Nullable Boolean hasTrigger;
     /**
      * @return The provider-assigned unique ID for this managed resource.
@@ -27,42 +43,74 @@ public final class GetTemplatesResult {
      */
     private String id;
     /**
-     * @return A list of OOS Template ids. Each element in the list is same as template_name.
+     * @return (List) A list of OOS Template ids. Each element in the list is same as `templateName`.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return (Available in v1.114.0+) A list of OOS Template names.
+     * @return (List, Available in v1.114.0+) A list of OOS Template names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
+    /**
+     * @return (String) The sharing type of the template.
+     * 
+     */
     private @Nullable String shareType;
     private @Nullable String sortField;
     private @Nullable String sortOrder;
+    /**
+     * @return (Map) The tag of the resource.
+     * 
+     */
     private @Nullable Map<String,String> tags;
+    /**
+     * @return (String) The format of the template.
+     * 
+     */
     private @Nullable String templateFormat;
+    /**
+     * @return (String) The type of the OOS Template.
+     * 
+     */
     private @Nullable String templateType;
     /**
-     * @return A list of OOS Templates. Each element contains the following attributes:
+     * @return A list of OOS Templates.
      * 
      */
     private List<GetTemplatesTemplate> templates;
 
     private GetTemplatesResult() {}
+    /**
+     * @return (String) The category of the template.
+     * 
+     */
     public Optional<String> category() {
         return Optional.ofNullable(this.category);
     }
+    /**
+     * @return (String) The user who created the template.
+     * 
+     */
     public Optional<String> createdBy() {
         return Optional.ofNullable(this.createdBy);
     }
+    /**
+     * @return (String) The time when the template was created.
+     * 
+     */
     public Optional<String> createdDate() {
         return Optional.ofNullable(this.createdDate);
     }
     public Optional<String> createdDateAfter() {
         return Optional.ofNullable(this.createdDateAfter);
     }
+    /**
+     * @return (Bool) Whether the template has a trigger.
+     * 
+     */
     public Optional<Boolean> hasTrigger() {
         return Optional.ofNullable(this.hasTrigger);
     }
@@ -74,7 +122,7 @@ public final class GetTemplatesResult {
         return this.id;
     }
     /**
-     * @return A list of OOS Template ids. Each element in the list is same as template_name.
+     * @return (List) A list of OOS Template ids. Each element in the list is same as `templateName`.
      * 
      */
     public List<String> ids() {
@@ -84,7 +132,7 @@ public final class GetTemplatesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return (Available in v1.114.0+) A list of OOS Template names.
+     * @return (List, Available in v1.114.0+) A list of OOS Template names.
      * 
      */
     public List<String> names() {
@@ -93,6 +141,10 @@ public final class GetTemplatesResult {
     public Optional<String> outputFile() {
         return Optional.ofNullable(this.outputFile);
     }
+    /**
+     * @return (String) The sharing type of the template.
+     * 
+     */
     public Optional<String> shareType() {
         return Optional.ofNullable(this.shareType);
     }
@@ -102,17 +154,29 @@ public final class GetTemplatesResult {
     public Optional<String> sortOrder() {
         return Optional.ofNullable(this.sortOrder);
     }
+    /**
+     * @return (Map) The tag of the resource.
+     * 
+     */
     public Map<String,String> tags() {
         return this.tags == null ? Map.of() : this.tags;
     }
+    /**
+     * @return (String) The format of the template.
+     * 
+     */
     public Optional<String> templateFormat() {
         return Optional.ofNullable(this.templateFormat);
     }
+    /**
+     * @return (String) The type of the OOS Template.
+     * 
+     */
     public Optional<String> templateType() {
         return Optional.ofNullable(this.templateType);
     }
     /**
-     * @return A list of OOS Templates. Each element contains the following attributes:
+     * @return A list of OOS Templates.
      * 
      */
     public List<GetTemplatesTemplate> templates() {

@@ -90,27 +90,27 @@ export class Subnet extends pulumi.CustomResource {
      */
     declare public readonly cidr: pulumi.Output<string>;
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
-     * Modification time.
+     * (String) Modification time.
      */
     declare public /*out*/ readonly gmtModified: pulumi.Output<string>;
     /**
-     * Error message.
+     * (String) Error message.
      */
     declare public /*out*/ readonly message: pulumi.Output<string>;
     /**
-     * Resource Group ID.
+     * (String) Resource Group ID.
      */
     declare public /*out*/ readonly resourceGroupId: pulumi.Output<string>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
-     * The id of the subnet.
+     * (String) The id of the subnet.
      */
     declare public /*out*/ readonly subnetId: pulumi.Output<string>;
     /**
@@ -120,8 +120,8 @@ export class Subnet extends pulumi.CustomResource {
     /**
      * Eflo subnet usage type. optional value:
      * - General type is not filled in
-     * - OOB:OOB type
-     * - LB: LB type
+     * - `OOB`:OOB type
+     * - `LB`: LB type
      */
     declare public readonly type: pulumi.Output<string | undefined>;
     /**
@@ -197,27 +197,27 @@ export interface SubnetState {
      */
     cidr?: pulumi.Input<string | undefined>;
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
-     * Modification time.
+     * (String) Modification time.
      */
     gmtModified?: pulumi.Input<string | undefined>;
     /**
-     * Error message.
+     * (String) Error message.
      */
     message?: pulumi.Input<string | undefined>;
     /**
-     * Resource Group ID.
+     * (String) Resource Group ID.
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     status?: pulumi.Input<string | undefined>;
     /**
-     * The id of the subnet.
+     * (String) The id of the subnet.
      */
     subnetId?: pulumi.Input<string | undefined>;
     /**
@@ -227,8 +227,8 @@ export interface SubnetState {
     /**
      * Eflo subnet usage type. optional value:
      * - General type is not filled in
-     * - OOB:OOB type
-     * - LB: LB type
+     * - `OOB`:OOB type
+     * - `LB`: LB type
      */
     type?: pulumi.Input<string | undefined>;
     /**
@@ -256,8 +256,8 @@ export interface SubnetArgs {
     /**
      * Eflo subnet usage type. optional value:
      * - General type is not filled in
-     * - OOB:OOB type
-     * - LB: LB type
+     * - `OOB`:OOB type
+     * - `LB`: LB type
      */
     type?: pulumi.Input<string | undefined>;
     /**

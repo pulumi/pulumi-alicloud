@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.ResourceManager
         /// <summary>
         /// This data source provides the Resource Manager Resource Directories of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:**  Available in 1.86.0+.
+        /// &gt; **NOTE:** Available since v1.86.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -41,7 +41,7 @@ namespace Pulumi.AliCloud.ResourceManager
         /// <summary>
         /// This data source provides the Resource Manager Resource Directories of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:**  Available in 1.86.0+.
+        /// &gt; **NOTE:** Available since v1.86.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -68,7 +68,7 @@ namespace Pulumi.AliCloud.ResourceManager
         /// <summary>
         /// This data source provides the Resource Manager Resource Directories of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:**  Available in 1.86.0+.
+        /// &gt; **NOTE:** Available since v1.86.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -127,7 +127,7 @@ namespace Pulumi.AliCloud.ResourceManager
     public sealed class GetResourceDirectoriesResult
     {
         /// <summary>
-        /// A list of resource directories. Each element contains the following attributes:
+        /// A list of resource directories.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetResourceDirectoriesDirectoryResult> Directories;
         /// <summary>

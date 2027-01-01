@@ -16,7 +16,7 @@ namespace Pulumi.AliCloud.Dns
     /// 
     /// &gt; **NOTE:** The domain name which you want to add must be already registered and had not added by another account. Every domain name can only exist in a unique group.
     /// 
-    /// &gt; **NOTE:** Available in v1.81.0+.
+    /// &gt; **NOTE:** Available since v1.81.0+.
     /// 
     /// ## Example Usage
     /// 
@@ -56,11 +56,14 @@ namespace Pulumi.AliCloud.Dns
     [AliCloudResourceType("alicloud:dns/dnsDomain:DnsDomain")]
     public partial class DnsDomain : global::Pulumi.CustomResource
     {
+        /// <summary>
+        /// (Set) A list of the dns servers.
+        /// </summary>
         [Output("dnsServers")]
         public Output<ImmutableArray<string>> DnsServers { get; private set; } = null!;
 
         /// <summary>
-        /// The domain ID.
+        /// (String) The domain ID.
         /// </summary>
         [Output("domainId")]
         public Output<string> DomainId { get; private set; } = null!;
@@ -77,6 +80,9 @@ namespace Pulumi.AliCloud.Dns
         [Output("groupId")]
         public Output<string?> GroupId { get; private set; } = null!;
 
+        /// <summary>
+        /// (String) The group name of the domain.
+        /// </summary>
         [Output("groupName")]
         public Output<string> GroupName { get; private set; } = null!;
 
@@ -86,6 +92,9 @@ namespace Pulumi.AliCloud.Dns
         [Output("lang")]
         public Output<string?> Lang { get; private set; } = null!;
 
+        /// <summary>
+        /// (String) The punycode of the domain.
+        /// </summary>
         [Output("punyCode")]
         public Output<string> PunyCode { get; private set; } = null!;
 
@@ -209,6 +218,10 @@ namespace Pulumi.AliCloud.Dns
     {
         [Input("dnsServers")]
         private InputList<string>? _dnsServers;
+
+        /// <summary>
+        /// (Set) A list of the dns servers.
+        /// </summary>
         public InputList<string> DnsServers
         {
             get => _dnsServers ?? (_dnsServers = new InputList<string>());
@@ -216,7 +229,7 @@ namespace Pulumi.AliCloud.Dns
         }
 
         /// <summary>
-        /// The domain ID.
+        /// (String) The domain ID.
         /// </summary>
         [Input("domainId")]
         public Input<string>? DomainId { get; set; }
@@ -233,6 +246,9 @@ namespace Pulumi.AliCloud.Dns
         [Input("groupId")]
         public Input<string>? GroupId { get; set; }
 
+        /// <summary>
+        /// (String) The group name of the domain.
+        /// </summary>
         [Input("groupName")]
         public Input<string>? GroupName { get; set; }
 
@@ -242,6 +258,9 @@ namespace Pulumi.AliCloud.Dns
         [Input("lang")]
         public Input<string>? Lang { get; set; }
 
+        /// <summary>
+        /// (String) The punycode of the domain.
+        /// </summary>
         [Input("punyCode")]
         public Input<string>? PunyCode { get; set; }
 

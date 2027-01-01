@@ -63,24 +63,26 @@ type GetResourceGroupsArgs struct {
 	NameRegex *string `pulumi:"nameRegex"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
-	// The status of the resource group. Valid values: `Creating`, `Deleted`, `Deleting`, `OK` and `PendingDelete`. **NOTE:** From version 1.114.0, `status` can be set to `Deleting`.
+	// The status of the resource group. Valid values: `Creating`, `Deleted`, `Deleting`, `OK` and `PendingDelete`.
+	//
+	// > **NOTE:** From version 1.114.0, `status` can be set to `Deleting`.
 	Status *string `pulumi:"status"`
 }
 
 // A collection of values returned by getResourceGroups.
 type GetResourceGroupsResult struct {
 	EnableDetails *bool `pulumi:"enableDetails"`
-	// A list of resource groups. Each element contains the following attributes:
+	// A list of resource groups.
 	Groups []GetResourceGroupsGroup `pulumi:"groups"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
 	// A list of resource group IDs.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of resource group identifiers.
+	// (List) A list of resource group identifiers.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The status of the regional resource group.
+	// (String) The status of the regional resource group.
 	Status *string `pulumi:"status"`
 }
 
@@ -99,7 +101,9 @@ type GetResourceGroupsOutputArgs struct {
 	NameRegex pulumi.StringPtrInput `pulumi:"nameRegex"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
-	// The status of the resource group. Valid values: `Creating`, `Deleted`, `Deleting`, `OK` and `PendingDelete`. **NOTE:** From version 1.114.0, `status` can be set to `Deleting`.
+	// The status of the resource group. Valid values: `Creating`, `Deleted`, `Deleting`, `OK` and `PendingDelete`.
+	//
+	// > **NOTE:** From version 1.114.0, `status` can be set to `Deleting`.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 }
 
@@ -126,7 +130,7 @@ func (o GetResourceGroupsResultOutput) EnableDetails() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetResourceGroupsResult) *bool { return v.EnableDetails }).(pulumi.BoolPtrOutput)
 }
 
-// A list of resource groups. Each element contains the following attributes:
+// A list of resource groups.
 func (o GetResourceGroupsResultOutput) Groups() GetResourceGroupsGroupArrayOutput {
 	return o.ApplyT(func(v GetResourceGroupsResult) []GetResourceGroupsGroup { return v.Groups }).(GetResourceGroupsGroupArrayOutput)
 }
@@ -145,7 +149,7 @@ func (o GetResourceGroupsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetResourceGroupsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of resource group identifiers.
+// (List) A list of resource group identifiers.
 func (o GetResourceGroupsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetResourceGroupsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -154,7 +158,7 @@ func (o GetResourceGroupsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetResourceGroupsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The status of the regional resource group.
+// (String) The status of the regional resource group.
 func (o GetResourceGroupsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetResourceGroupsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

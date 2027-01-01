@@ -15,11 +15,93 @@ public final class ProviderSignVersionArgs extends com.pulumi.resources.Resource
 
     public static final ProviderSignVersionArgs Empty = new ProviderSignVersionArgs();
 
+    /**
+     * Overrides the default request signature version for CMS calls.
+     * 
+     */
+    @Import(name="cms")
+    private @Nullable Output<String> cms;
+
+    /**
+     * @return Overrides the default request signature version for CMS calls.
+     * 
+     */
+    public Optional<Output<String>> cms() {
+        return Optional.ofNullable(this.cms);
+    }
+
+    /**
+     * Default request signature version. V4 requires the physical signing region from provider configuration, the environment, or a CLI profile.
+     * 
+     */
+    @Import(name="default")
+    private @Nullable Output<String> default_;
+
+    /**
+     * @return Default request signature version. V4 requires the physical signing region from provider configuration, the environment, or a CLI profile.
+     * 
+     */
+    public Optional<Output<String>> default_() {
+        return Optional.ofNullable(this.default_);
+    }
+
+    /**
+     * Overrides the default request signature version for ECS calls.
+     * 
+     */
+    @Import(name="ecs")
+    private @Nullable Output<String> ecs;
+
+    /**
+     * @return Overrides the default request signature version for ECS calls.
+     * 
+     */
+    public Optional<Output<String>> ecs() {
+        return Optional.ofNullable(this.ecs);
+    }
+
+    /**
+     * MNS data plane request signature version. The legacy HMAC-SHA1 signature is kept unless this is set to v4 (or sign_version.default = v4 is set); set v1 to opt the MNS data plane out of a default v4 selection.
+     * 
+     */
+    @Import(name="mns")
+    private @Nullable Output<String> mns;
+
+    /**
+     * @return MNS data plane request signature version. The legacy HMAC-SHA1 signature is kept unless this is set to v4 (or sign_version.default = v4 is set); set v1 to opt the MNS data plane out of a default v4 selection.
+     * 
+     */
+    public Optional<Output<String>> mns() {
+        return Optional.ofNullable(this.mns);
+    }
+
+    /**
+     * Overrides the default request signature version for NAS calls.
+     * 
+     */
+    @Import(name="nas")
+    private @Nullable Output<String> nas;
+
+    /**
+     * @return Overrides the default request signature version for NAS calls.
+     * 
+     */
+    public Optional<Output<String>> nas() {
+        return Optional.ofNullable(this.nas);
+    }
+
     @Import(name="oss")
     private @Nullable Output<String> oss;
 
     public Optional<Output<String>> oss() {
         return Optional.ofNullable(this.oss);
+    }
+
+    @Import(name="ots")
+    private @Nullable Output<String> ots;
+
+    public Optional<Output<String>> ots() {
+        return Optional.ofNullable(this.ots);
     }
 
     @Import(name="sls")
@@ -29,11 +111,33 @@ public final class ProviderSignVersionArgs extends com.pulumi.resources.Resource
         return Optional.ofNullable(this.sls);
     }
 
+    /**
+     * Overrides the default request signature version for the VPC calls made by the provider&#39;s own products (including the cross-product vswitch, route table, NAT gateway, VPN gateway and router interface lookups).
+     * 
+     */
+    @Import(name="vpc")
+    private @Nullable Output<String> vpc;
+
+    /**
+     * @return Overrides the default request signature version for the VPC calls made by the provider&#39;s own products (including the cross-product vswitch, route table, NAT gateway, VPN gateway and router interface lookups).
+     * 
+     */
+    public Optional<Output<String>> vpc() {
+        return Optional.ofNullable(this.vpc);
+    }
+
     private ProviderSignVersionArgs() {}
 
     private ProviderSignVersionArgs(ProviderSignVersionArgs $) {
+        this.cms = $.cms;
+        this.default_ = $.default_;
+        this.ecs = $.ecs;
+        this.mns = $.mns;
+        this.nas = $.nas;
         this.oss = $.oss;
+        this.ots = $.ots;
         this.sls = $.sls;
+        this.vpc = $.vpc;
     }
 
     public static Builder builder() {
@@ -54,6 +158,111 @@ public final class ProviderSignVersionArgs extends com.pulumi.resources.Resource
             $ = new ProviderSignVersionArgs(Objects.requireNonNull(defaults));
         }
 
+        /**
+         * @param cms Overrides the default request signature version for CMS calls.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder cms(@Nullable Output<String> cms) {
+            $.cms = cms;
+            return this;
+        }
+
+        /**
+         * @param cms Overrides the default request signature version for CMS calls.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder cms(String cms) {
+            return cms(Output.of(cms));
+        }
+
+        /**
+         * @param default_ Default request signature version. V4 requires the physical signing region from provider configuration, the environment, or a CLI profile.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder default_(@Nullable Output<String> default_) {
+            $.default_ = default_;
+            return this;
+        }
+
+        /**
+         * @param default_ Default request signature version. V4 requires the physical signing region from provider configuration, the environment, or a CLI profile.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder default_(String default_) {
+            return default_(Output.of(default_));
+        }
+
+        /**
+         * @param ecs Overrides the default request signature version for ECS calls.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder ecs(@Nullable Output<String> ecs) {
+            $.ecs = ecs;
+            return this;
+        }
+
+        /**
+         * @param ecs Overrides the default request signature version for ECS calls.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder ecs(String ecs) {
+            return ecs(Output.of(ecs));
+        }
+
+        /**
+         * @param mns MNS data plane request signature version. The legacy HMAC-SHA1 signature is kept unless this is set to v4 (or sign_version.default = v4 is set); set v1 to opt the MNS data plane out of a default v4 selection.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder mns(@Nullable Output<String> mns) {
+            $.mns = mns;
+            return this;
+        }
+
+        /**
+         * @param mns MNS data plane request signature version. The legacy HMAC-SHA1 signature is kept unless this is set to v4 (or sign_version.default = v4 is set); set v1 to opt the MNS data plane out of a default v4 selection.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder mns(String mns) {
+            return mns(Output.of(mns));
+        }
+
+        /**
+         * @param nas Overrides the default request signature version for NAS calls.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder nas(@Nullable Output<String> nas) {
+            $.nas = nas;
+            return this;
+        }
+
+        /**
+         * @param nas Overrides the default request signature version for NAS calls.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder nas(String nas) {
+            return nas(Output.of(nas));
+        }
+
         public Builder oss(@Nullable Output<String> oss) {
             $.oss = oss;
             return this;
@@ -63,6 +272,15 @@ public final class ProviderSignVersionArgs extends com.pulumi.resources.Resource
             return oss(Output.of(oss));
         }
 
+        public Builder ots(@Nullable Output<String> ots) {
+            $.ots = ots;
+            return this;
+        }
+
+        public Builder ots(String ots) {
+            return ots(Output.of(ots));
+        }
+
         public Builder sls(@Nullable Output<String> sls) {
             $.sls = sls;
             return this;
@@ -70,6 +288,27 @@ public final class ProviderSignVersionArgs extends com.pulumi.resources.Resource
 
         public Builder sls(String sls) {
             return sls(Output.of(sls));
+        }
+
+        /**
+         * @param vpc Overrides the default request signature version for the VPC calls made by the provider&#39;s own products (including the cross-product vswitch, route table, NAT gateway, VPN gateway and router interface lookups).
+         * 
+         * @return builder
+         * 
+         */
+        public Builder vpc(@Nullable Output<String> vpc) {
+            $.vpc = vpc;
+            return this;
+        }
+
+        /**
+         * @param vpc Overrides the default request signature version for the VPC calls made by the provider&#39;s own products (including the cross-product vswitch, route table, NAT gateway, VPN gateway and router interface lookups).
+         * 
+         * @return builder
+         * 
+         */
+        public Builder vpc(String vpc) {
+            return vpc(Output.of(vpc));
         }
 
         public ProviderSignVersionArgs build() {

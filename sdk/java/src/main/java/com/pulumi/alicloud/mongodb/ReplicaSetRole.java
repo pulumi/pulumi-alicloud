@@ -128,14 +128,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:mongodb/replicaSetRole:ReplicaSetRole")
 public class ReplicaSetRole extends com.pulumi.resources.CustomResource {
     /**
-     * The connection address of the role.
+     * (String) The connection address of the role.
      * 
      */
     @Export(name="connectionDomain", refs={String.class}, tree="[0]")
     private Output<String> connectionDomain;
 
     /**
-     * @return The connection address of the role.
+     * @return (String) The connection address of the role.
      * 
      */
     public Output<String> connectionDomain() {
@@ -202,14 +202,14 @@ public class ReplicaSetRole extends com.pulumi.resources.CustomResource {
         return this.networkType;
     }
     /**
-     * The role of the related connection string.
+     * (String) The role of the related connection string.
      * 
      */
     @Export(name="replicaSetRole", refs={String.class}, tree="[0]")
     private Output<String> replicaSetRole;
 
     /**
-     * @return The role of the related connection string.
+     * @return (String) The role of the related connection string.
      * 
      */
     public Output<String> replicaSetRole() {

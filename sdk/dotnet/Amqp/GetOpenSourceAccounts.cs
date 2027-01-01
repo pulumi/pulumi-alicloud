@@ -385,7 +385,7 @@ namespace Pulumi.AliCloud.Amqp
     public sealed class GetOpenSourceAccountsResult
     {
         /// <summary>
-        /// A list of Open Source Account Entries. Each element contains the following attributes:
+        /// A list of Open Source Account Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetOpenSourceAccountsAccountResult> Accounts;
         /// <summary>
@@ -393,11 +393,11 @@ namespace Pulumi.AliCloud.Amqp
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Open Source Account IDs.
+        /// (List) A list of Open Source Account IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// Instance ID.
+        /// (String) Instance ID.
         /// </summary>
         public readonly string InstanceId;
         public readonly string? OutputFile;

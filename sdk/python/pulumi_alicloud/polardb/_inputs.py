@@ -19,6 +19,10 @@ __all__ = [
     'ApplicationComponentArgsDict',
     'ApplicationParameterArgs',
     'ApplicationParameterArgsDict',
+    'BackupPolicyAdvancedDataPolicyArgs',
+    'BackupPolicyAdvancedDataPolicyArgsDict',
+    'BackupPolicyAutoCreatedAdvancedDataPolicyArgs',
+    'BackupPolicyAutoCreatedAdvancedDataPolicyArgsDict',
     'BatchTaskTaskParamArgs',
     'BatchTaskTaskParamArgsDict',
     'ClusterDbClusterIpArrayArgs',
@@ -27,6 +31,8 @@ __all__ = [
     'ClusterDbRevisionVersionListArgsDict',
     'ClusterParameterArgs',
     'ClusterParameterArgsDict',
+    'CrossCloudTimeoutsArgs',
+    'CrossCloudTimeoutsArgsDict',
     'DynamoTableAttributeArgs',
     'DynamoTableAttributeArgsDict',
     'DynamoTableGlobalSecondaryIndexArgs',
@@ -39,8 +45,16 @@ __all__ = [
     'GatewayEndpointArgsDict',
     'GatewaySecurityIpArrayArgs',
     'GatewaySecurityIpArrayArgsDict',
+    'KnowledgeBaseTimeoutsArgs',
+    'KnowledgeBaseTimeoutsArgsDict',
+    'NetworkChannelTimeoutsArgs',
+    'NetworkChannelTimeoutsArgsDict',
     'ParameterGroupParameterArgs',
     'ParameterGroupParameterArgsDict',
+    'PolarFsEndpointAddressItemArgs',
+    'PolarFsEndpointAddressItemArgsDict',
+    'SearchTimeoutsArgs',
+    'SearchTimeoutsArgsDict',
 ]
 
 class ApplicationComponentArgsDict(TypedDict):
@@ -161,6 +175,660 @@ class ApplicationParameterArgs:
         pulumi.set(self, "parameter_value", value)
 
 
+class BackupPolicyAdvancedDataPolicyArgsDict(TypedDict):
+    dest_type: pulumi.Input[_builtins.str]
+    """
+    `level1`, `level2`, or `level2Cross`.
+    """
+    filter_type: pulumi.Input[_builtins.str]
+    """
+    `crontab` or `event`.
+    """
+    retention_type: pulumi.Input[_builtins.str]
+    """
+    `never` or `delay`.
+    """
+    src_type: pulumi.Input[_builtins.str]
+    """
+    `db`, `level1`, `level2`, or `level2Cross`.
+    """
+    auto_created: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether the service generated the rule.
+    """
+    bak_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Backup type supplied by the service.
+    """
+    dest_region: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Destination region. For same-region rules the provider region is used implicitly; for cross-region rules it must be set explicitly.
+    """
+    dump_action: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    `copy`.
+    """
+    filter_key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    `dayOfWeek`, `dayOfMonth`, `dayOfYear`, or `backupInterval`; required for `crontab`.
+    """
+    filter_value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Filter expression corresponding to `filter_key`.
+    """
+    only_preserve_one_each_day: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether to retain only one backup per day. If omitted, the service default is used.
+    """
+    only_preserve_one_each_hour: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Hourly preservation setting supplied by the service.
+    """
+    policy_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Service-assigned rule ID. Specify it to take over and update an existing custom rule after importing the cluster policy.
+    """
+    retention_value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Retention duration in days; required when `retention_type` is `delay`.
+    """
+    src_region: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Source region. For same-region rules the provider region is used implicitly; for cross-region rules it must be set explicitly.
+    """
+    storage_class: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Destination storage class.
+    """
+
+@pulumi.input_type
+class BackupPolicyAdvancedDataPolicyArgs:
+    def __init__(__self__, *,
+                 dest_type: pulumi.Input[_builtins.str],
+                 filter_type: pulumi.Input[_builtins.str],
+                 retention_type: pulumi.Input[_builtins.str],
+                 src_type: pulumi.Input[_builtins.str],
+                 auto_created: pulumi.Input[Optional[_builtins.bool]] = None,
+                 bak_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 dest_region: pulumi.Input[Optional[_builtins.str]] = None,
+                 dump_action: pulumi.Input[Optional[_builtins.str]] = None,
+                 filter_key: pulumi.Input[Optional[_builtins.str]] = None,
+                 filter_value: pulumi.Input[Optional[_builtins.str]] = None,
+                 only_preserve_one_each_day: pulumi.Input[Optional[_builtins.bool]] = None,
+                 only_preserve_one_each_hour: pulumi.Input[Optional[_builtins.bool]] = None,
+                 policy_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 retention_value: pulumi.Input[Optional[_builtins.str]] = None,
+                 src_region: pulumi.Input[Optional[_builtins.str]] = None,
+                 storage_class: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] dest_type: `level1`, `level2`, or `level2Cross`.
+        :param pulumi.Input[_builtins.str] filter_type: `crontab` or `event`.
+        :param pulumi.Input[_builtins.str] retention_type: `never` or `delay`.
+        :param pulumi.Input[_builtins.str] src_type: `db`, `level1`, `level2`, or `level2Cross`.
+        :param pulumi.Input[_builtins.bool] auto_created: Whether the service generated the rule.
+        :param pulumi.Input[_builtins.str] bak_type: Backup type supplied by the service.
+        :param pulumi.Input[_builtins.str] dest_region: Destination region. For same-region rules the provider region is used implicitly; for cross-region rules it must be set explicitly.
+        :param pulumi.Input[_builtins.str] dump_action: `copy`.
+        :param pulumi.Input[_builtins.str] filter_key: `dayOfWeek`, `dayOfMonth`, `dayOfYear`, or `backupInterval`; required for `crontab`.
+        :param pulumi.Input[_builtins.str] filter_value: Filter expression corresponding to `filter_key`.
+        :param pulumi.Input[_builtins.bool] only_preserve_one_each_day: Whether to retain only one backup per day. If omitted, the service default is used.
+        :param pulumi.Input[_builtins.bool] only_preserve_one_each_hour: Hourly preservation setting supplied by the service.
+        :param pulumi.Input[_builtins.str] policy_id: Service-assigned rule ID. Specify it to take over and update an existing custom rule after importing the cluster policy.
+        :param pulumi.Input[_builtins.str] retention_value: Retention duration in days; required when `retention_type` is `delay`.
+        :param pulumi.Input[_builtins.str] src_region: Source region. For same-region rules the provider region is used implicitly; for cross-region rules it must be set explicitly.
+        :param pulumi.Input[_builtins.str] storage_class: Destination storage class.
+        """
+        pulumi.set(__self__, "dest_type", dest_type)
+        pulumi.set(__self__, "filter_type", filter_type)
+        pulumi.set(__self__, "retention_type", retention_type)
+        pulumi.set(__self__, "src_type", src_type)
+        if auto_created is not None:
+            pulumi.set(__self__, "auto_created", auto_created)
+        if bak_type is not None:
+            pulumi.set(__self__, "bak_type", bak_type)
+        if dest_region is not None:
+            pulumi.set(__self__, "dest_region", dest_region)
+        if dump_action is not None:
+            pulumi.set(__self__, "dump_action", dump_action)
+        if filter_key is not None:
+            pulumi.set(__self__, "filter_key", filter_key)
+        if filter_value is not None:
+            pulumi.set(__self__, "filter_value", filter_value)
+        if only_preserve_one_each_day is not None:
+            pulumi.set(__self__, "only_preserve_one_each_day", only_preserve_one_each_day)
+        if only_preserve_one_each_hour is not None:
+            pulumi.set(__self__, "only_preserve_one_each_hour", only_preserve_one_each_hour)
+        if policy_id is not None:
+            pulumi.set(__self__, "policy_id", policy_id)
+        if retention_value is not None:
+            pulumi.set(__self__, "retention_value", retention_value)
+        if src_region is not None:
+            pulumi.set(__self__, "src_region", src_region)
+        if storage_class is not None:
+            pulumi.set(__self__, "storage_class", storage_class)
+
+    @_builtins.property
+    @pulumi.getter(name="destType")
+    def dest_type(self) -> pulumi.Input[_builtins.str]:
+        """
+        `level1`, `level2`, or `level2Cross`.
+        """
+        return pulumi.get(self, "dest_type")
+
+    @dest_type.setter
+    def dest_type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "dest_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="filterType")
+    def filter_type(self) -> pulumi.Input[_builtins.str]:
+        """
+        `crontab` or `event`.
+        """
+        return pulumi.get(self, "filter_type")
+
+    @filter_type.setter
+    def filter_type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "filter_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="retentionType")
+    def retention_type(self) -> pulumi.Input[_builtins.str]:
+        """
+        `never` or `delay`.
+        """
+        return pulumi.get(self, "retention_type")
+
+    @retention_type.setter
+    def retention_type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "retention_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="srcType")
+    def src_type(self) -> pulumi.Input[_builtins.str]:
+        """
+        `db`, `level1`, `level2`, or `level2Cross`.
+        """
+        return pulumi.get(self, "src_type")
+
+    @src_type.setter
+    def src_type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "src_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="autoCreated")
+    def auto_created(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether the service generated the rule.
+        """
+        return pulumi.get(self, "auto_created")
+
+    @auto_created.setter
+    def auto_created(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "auto_created", value)
+
+    @_builtins.property
+    @pulumi.getter(name="bakType")
+    def bak_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Backup type supplied by the service.
+        """
+        return pulumi.get(self, "bak_type")
+
+    @bak_type.setter
+    def bak_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "bak_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="destRegion")
+    def dest_region(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Destination region. For same-region rules the provider region is used implicitly; for cross-region rules it must be set explicitly.
+        """
+        return pulumi.get(self, "dest_region")
+
+    @dest_region.setter
+    def dest_region(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "dest_region", value)
+
+    @_builtins.property
+    @pulumi.getter(name="dumpAction")
+    def dump_action(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        `copy`.
+        """
+        return pulumi.get(self, "dump_action")
+
+    @dump_action.setter
+    def dump_action(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "dump_action", value)
+
+    @_builtins.property
+    @pulumi.getter(name="filterKey")
+    def filter_key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        `dayOfWeek`, `dayOfMonth`, `dayOfYear`, or `backupInterval`; required for `crontab`.
+        """
+        return pulumi.get(self, "filter_key")
+
+    @filter_key.setter
+    def filter_key(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "filter_key", value)
+
+    @_builtins.property
+    @pulumi.getter(name="filterValue")
+    def filter_value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Filter expression corresponding to `filter_key`.
+        """
+        return pulumi.get(self, "filter_value")
+
+    @filter_value.setter
+    def filter_value(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "filter_value", value)
+
+    @_builtins.property
+    @pulumi.getter(name="onlyPreserveOneEachDay")
+    def only_preserve_one_each_day(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to retain only one backup per day. If omitted, the service default is used.
+        """
+        return pulumi.get(self, "only_preserve_one_each_day")
+
+    @only_preserve_one_each_day.setter
+    def only_preserve_one_each_day(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "only_preserve_one_each_day", value)
+
+    @_builtins.property
+    @pulumi.getter(name="onlyPreserveOneEachHour")
+    def only_preserve_one_each_hour(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Hourly preservation setting supplied by the service.
+        """
+        return pulumi.get(self, "only_preserve_one_each_hour")
+
+    @only_preserve_one_each_hour.setter
+    def only_preserve_one_each_hour(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "only_preserve_one_each_hour", value)
+
+    @_builtins.property
+    @pulumi.getter(name="policyId")
+    def policy_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Service-assigned rule ID. Specify it to take over and update an existing custom rule after importing the cluster policy.
+        """
+        return pulumi.get(self, "policy_id")
+
+    @policy_id.setter
+    def policy_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "policy_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="retentionValue")
+    def retention_value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Retention duration in days; required when `retention_type` is `delay`.
+        """
+        return pulumi.get(self, "retention_value")
+
+    @retention_value.setter
+    def retention_value(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "retention_value", value)
+
+    @_builtins.property
+    @pulumi.getter(name="srcRegion")
+    def src_region(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Source region. For same-region rules the provider region is used implicitly; for cross-region rules it must be set explicitly.
+        """
+        return pulumi.get(self, "src_region")
+
+    @src_region.setter
+    def src_region(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "src_region", value)
+
+    @_builtins.property
+    @pulumi.getter(name="storageClass")
+    def storage_class(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Destination storage class.
+        """
+        return pulumi.get(self, "storage_class")
+
+    @storage_class.setter
+    def storage_class(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "storage_class", value)
+
+
+class BackupPolicyAutoCreatedAdvancedDataPolicyArgsDict(TypedDict):
+    auto_created: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    (Bool) Whether the service generated the rule.
+    """
+    bak_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    (String) Backup type.
+    """
+    dest_region: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    (String) Destination region.
+    """
+    dest_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    (String) Destination type.
+    """
+    dump_action: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    (String) Method for converting level-1 backups to level-2 backups.
+    """
+    filter_key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    (String) Scheduling key.
+    """
+    filter_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    (String) Scheduling type.
+    """
+    filter_value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    (String) Scheduling expression.
+    """
+    only_preserve_one_each_day: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    (Bool) Whether only one backup is retained per day.
+    """
+    only_preserve_one_each_hour: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    (Bool) Hourly preservation setting.
+    """
+    policy_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    (String) Service-assigned rule ID.
+    """
+    retention_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    (String) Retention period type.
+    """
+    retention_value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    (String) Retention duration in days.
+    """
+    src_region: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    (String) Source region.
+    """
+    src_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    (String) Source type.
+    """
+    storage_class: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    (String) Destination storage class.
+    """
+
+@pulumi.input_type
+class BackupPolicyAutoCreatedAdvancedDataPolicyArgs:
+    def __init__(__self__, *,
+                 auto_created: pulumi.Input[Optional[_builtins.bool]] = None,
+                 bak_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 dest_region: pulumi.Input[Optional[_builtins.str]] = None,
+                 dest_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 dump_action: pulumi.Input[Optional[_builtins.str]] = None,
+                 filter_key: pulumi.Input[Optional[_builtins.str]] = None,
+                 filter_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 filter_value: pulumi.Input[Optional[_builtins.str]] = None,
+                 only_preserve_one_each_day: pulumi.Input[Optional[_builtins.bool]] = None,
+                 only_preserve_one_each_hour: pulumi.Input[Optional[_builtins.bool]] = None,
+                 policy_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 retention_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 retention_value: pulumi.Input[Optional[_builtins.str]] = None,
+                 src_region: pulumi.Input[Optional[_builtins.str]] = None,
+                 src_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 storage_class: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] auto_created: (Bool) Whether the service generated the rule.
+        :param pulumi.Input[_builtins.str] bak_type: (String) Backup type.
+        :param pulumi.Input[_builtins.str] dest_region: (String) Destination region.
+        :param pulumi.Input[_builtins.str] dest_type: (String) Destination type.
+        :param pulumi.Input[_builtins.str] dump_action: (String) Method for converting level-1 backups to level-2 backups.
+        :param pulumi.Input[_builtins.str] filter_key: (String) Scheduling key.
+        :param pulumi.Input[_builtins.str] filter_type: (String) Scheduling type.
+        :param pulumi.Input[_builtins.str] filter_value: (String) Scheduling expression.
+        :param pulumi.Input[_builtins.bool] only_preserve_one_each_day: (Bool) Whether only one backup is retained per day.
+        :param pulumi.Input[_builtins.bool] only_preserve_one_each_hour: (Bool) Hourly preservation setting.
+        :param pulumi.Input[_builtins.str] policy_id: (String) Service-assigned rule ID.
+        :param pulumi.Input[_builtins.str] retention_type: (String) Retention period type.
+        :param pulumi.Input[_builtins.str] retention_value: (String) Retention duration in days.
+        :param pulumi.Input[_builtins.str] src_region: (String) Source region.
+        :param pulumi.Input[_builtins.str] src_type: (String) Source type.
+        :param pulumi.Input[_builtins.str] storage_class: (String) Destination storage class.
+        """
+        if auto_created is not None:
+            pulumi.set(__self__, "auto_created", auto_created)
+        if bak_type is not None:
+            pulumi.set(__self__, "bak_type", bak_type)
+        if dest_region is not None:
+            pulumi.set(__self__, "dest_region", dest_region)
+        if dest_type is not None:
+            pulumi.set(__self__, "dest_type", dest_type)
+        if dump_action is not None:
+            pulumi.set(__self__, "dump_action", dump_action)
+        if filter_key is not None:
+            pulumi.set(__self__, "filter_key", filter_key)
+        if filter_type is not None:
+            pulumi.set(__self__, "filter_type", filter_type)
+        if filter_value is not None:
+            pulumi.set(__self__, "filter_value", filter_value)
+        if only_preserve_one_each_day is not None:
+            pulumi.set(__self__, "only_preserve_one_each_day", only_preserve_one_each_day)
+        if only_preserve_one_each_hour is not None:
+            pulumi.set(__self__, "only_preserve_one_each_hour", only_preserve_one_each_hour)
+        if policy_id is not None:
+            pulumi.set(__self__, "policy_id", policy_id)
+        if retention_type is not None:
+            pulumi.set(__self__, "retention_type", retention_type)
+        if retention_value is not None:
+            pulumi.set(__self__, "retention_value", retention_value)
+        if src_region is not None:
+            pulumi.set(__self__, "src_region", src_region)
+        if src_type is not None:
+            pulumi.set(__self__, "src_type", src_type)
+        if storage_class is not None:
+            pulumi.set(__self__, "storage_class", storage_class)
+
+    @_builtins.property
+    @pulumi.getter(name="autoCreated")
+    def auto_created(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        (Bool) Whether the service generated the rule.
+        """
+        return pulumi.get(self, "auto_created")
+
+    @auto_created.setter
+    def auto_created(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "auto_created", value)
+
+    @_builtins.property
+    @pulumi.getter(name="bakType")
+    def bak_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (String) Backup type.
+        """
+        return pulumi.get(self, "bak_type")
+
+    @bak_type.setter
+    def bak_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "bak_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="destRegion")
+    def dest_region(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (String) Destination region.
+        """
+        return pulumi.get(self, "dest_region")
+
+    @dest_region.setter
+    def dest_region(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "dest_region", value)
+
+    @_builtins.property
+    @pulumi.getter(name="destType")
+    def dest_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (String) Destination type.
+        """
+        return pulumi.get(self, "dest_type")
+
+    @dest_type.setter
+    def dest_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "dest_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="dumpAction")
+    def dump_action(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (String) Method for converting level-1 backups to level-2 backups.
+        """
+        return pulumi.get(self, "dump_action")
+
+    @dump_action.setter
+    def dump_action(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "dump_action", value)
+
+    @_builtins.property
+    @pulumi.getter(name="filterKey")
+    def filter_key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (String) Scheduling key.
+        """
+        return pulumi.get(self, "filter_key")
+
+    @filter_key.setter
+    def filter_key(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "filter_key", value)
+
+    @_builtins.property
+    @pulumi.getter(name="filterType")
+    def filter_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (String) Scheduling type.
+        """
+        return pulumi.get(self, "filter_type")
+
+    @filter_type.setter
+    def filter_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "filter_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="filterValue")
+    def filter_value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (String) Scheduling expression.
+        """
+        return pulumi.get(self, "filter_value")
+
+    @filter_value.setter
+    def filter_value(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "filter_value", value)
+
+    @_builtins.property
+    @pulumi.getter(name="onlyPreserveOneEachDay")
+    def only_preserve_one_each_day(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        (Bool) Whether only one backup is retained per day.
+        """
+        return pulumi.get(self, "only_preserve_one_each_day")
+
+    @only_preserve_one_each_day.setter
+    def only_preserve_one_each_day(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "only_preserve_one_each_day", value)
+
+    @_builtins.property
+    @pulumi.getter(name="onlyPreserveOneEachHour")
+    def only_preserve_one_each_hour(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        (Bool) Hourly preservation setting.
+        """
+        return pulumi.get(self, "only_preserve_one_each_hour")
+
+    @only_preserve_one_each_hour.setter
+    def only_preserve_one_each_hour(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "only_preserve_one_each_hour", value)
+
+    @_builtins.property
+    @pulumi.getter(name="policyId")
+    def policy_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (String) Service-assigned rule ID.
+        """
+        return pulumi.get(self, "policy_id")
+
+    @policy_id.setter
+    def policy_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "policy_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="retentionType")
+    def retention_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (String) Retention period type.
+        """
+        return pulumi.get(self, "retention_type")
+
+    @retention_type.setter
+    def retention_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "retention_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="retentionValue")
+    def retention_value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (String) Retention duration in days.
+        """
+        return pulumi.get(self, "retention_value")
+
+    @retention_value.setter
+    def retention_value(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "retention_value", value)
+
+    @_builtins.property
+    @pulumi.getter(name="srcRegion")
+    def src_region(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (String) Source region.
+        """
+        return pulumi.get(self, "src_region")
+
+    @src_region.setter
+    def src_region(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "src_region", value)
+
+    @_builtins.property
+    @pulumi.getter(name="srcType")
+    def src_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (String) Source type.
+        """
+        return pulumi.get(self, "src_type")
+
+    @src_type.setter
+    def src_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "src_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="storageClass")
+    def storage_class(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (String) Destination storage class.
+        """
+        return pulumi.get(self, "storage_class")
+
+    @storage_class.setter
+    def storage_class(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "storage_class", value)
+
+
 class BatchTaskTaskParamArgsDict(TypedDict):
     skill_name: pulumi.Input[_builtins.str]
     """
@@ -213,12 +881,17 @@ class ClusterDbClusterIpArrayArgsDict(TypedDict):
     db_cluster_ip_array_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The name of the IP whitelist group. The group name must be 2 to 120 characters in length and consists of lowercase letters and digits. It must start with a letter, and end with a letter or a digit.
-    **NOTE:** If the specified whitelist group name does not exist, the whitelist group is created. If the specified whitelist group name exists, the whitelist group is modified. If you do not specify this parameter, the default group is modified. You can create a maximum of 50 IP whitelist groups for a cluster.
+
+    > **NOTE:** If the specified whitelist group name does not exist, the whitelist group is created. If the specified whitelist group name exists, the whitelist group is modified. If you do not specify this parameter, the default group is modified. You can create a maximum of 50 IP whitelist groups for a cluster.
     """
     modify_mode: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The method for modifying the IP whitelist. Valid values are `Cover`, `Append`, `Delete`.
-    **NOTE:** There does not recommend setting modify_mode to `Append` or `Delete` and it will bring a potential diff error.
+    The method for modifying the IP whitelist. Supported values:
+    - `Cover`: Overwrites the original IP whitelist (default).
+    - `Append`: Appends IP addresses.
+    - `Delete`: Deletes IP addresses.
+
+    > **NOTE:** There does not recommend setting modify_mode to `Append` or `Delete` and it will bring a potential diff error.
     """
     security_ips: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
@@ -233,9 +906,14 @@ class ClusterDbClusterIpArrayArgs:
                  security_ips: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
         :param pulumi.Input[_builtins.str] db_cluster_ip_array_name: The name of the IP whitelist group. The group name must be 2 to 120 characters in length and consists of lowercase letters and digits. It must start with a letter, and end with a letter or a digit.
-               **NOTE:** If the specified whitelist group name does not exist, the whitelist group is created. If the specified whitelist group name exists, the whitelist group is modified. If you do not specify this parameter, the default group is modified. You can create a maximum of 50 IP whitelist groups for a cluster.
-        :param pulumi.Input[_builtins.str] modify_mode: The method for modifying the IP whitelist. Valid values are `Cover`, `Append`, `Delete`.
-               **NOTE:** There does not recommend setting modify_mode to `Append` or `Delete` and it will bring a potential diff error.
+               
+               > **NOTE:** If the specified whitelist group name does not exist, the whitelist group is created. If the specified whitelist group name exists, the whitelist group is modified. If you do not specify this parameter, the default group is modified. You can create a maximum of 50 IP whitelist groups for a cluster.
+        :param pulumi.Input[_builtins.str] modify_mode: The method for modifying the IP whitelist. Supported values:
+               - `Cover`: Overwrites the original IP whitelist (default).
+               - `Append`: Appends IP addresses.
+               - `Delete`: Deletes IP addresses.
+               
+               > **NOTE:** There does not recommend setting modify_mode to `Append` or `Delete` and it will bring a potential diff error.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_ips: List of IP addresses allowed to access all databases of a cluster. The list contains up to 1,000 IP addresses, separated by commas. Supported formats include 0.0.0.0/0, 10.23.12.24 (IP), and 10.23.12.24/24 (Classless Inter-Domain Routing (CIDR) mode. /24 represents the length of the prefix in an IP address. The range of the prefix length is [1,32]).
         """
         if db_cluster_ip_array_name is not None:
@@ -250,7 +928,8 @@ class ClusterDbClusterIpArrayArgs:
     def db_cluster_ip_array_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the IP whitelist group. The group name must be 2 to 120 characters in length and consists of lowercase letters and digits. It must start with a letter, and end with a letter or a digit.
-        **NOTE:** If the specified whitelist group name does not exist, the whitelist group is created. If the specified whitelist group name exists, the whitelist group is modified. If you do not specify this parameter, the default group is modified. You can create a maximum of 50 IP whitelist groups for a cluster.
+
+        > **NOTE:** If the specified whitelist group name does not exist, the whitelist group is created. If the specified whitelist group name exists, the whitelist group is modified. If you do not specify this parameter, the default group is modified. You can create a maximum of 50 IP whitelist groups for a cluster.
         """
         return pulumi.get(self, "db_cluster_ip_array_name")
 
@@ -262,8 +941,12 @@ class ClusterDbClusterIpArrayArgs:
     @pulumi.getter(name="modifyMode")
     def modify_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The method for modifying the IP whitelist. Valid values are `Cover`, `Append`, `Delete`.
-        **NOTE:** There does not recommend setting modify_mode to `Append` or `Delete` and it will bring a potential diff error.
+        The method for modifying the IP whitelist. Supported values:
+        - `Cover`: Overwrites the original IP whitelist (default).
+        - `Append`: Appends IP addresses.
+        - `Delete`: Deletes IP addresses.
+
+        > **NOTE:** There does not recommend setting modify_mode to `Append` or `Delete` and it will bring a potential diff error.
         """
         return pulumi.get(self, "modify_mode")
 
@@ -287,19 +970,19 @@ class ClusterDbClusterIpArrayArgs:
 class ClusterDbRevisionVersionListArgsDict(TypedDict):
     release_note: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    (Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
+    (String, Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
     """
     release_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    (Available since v1.216.0) Database version release status. Valid values are `Stable`, `Old`, `HighRisk`.
+    (String, Available since v1.216.0) Database version release status. Valid values are `Stable`, `Old`, `HighRisk`.
     """
     revision_version_code: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    (Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
+    (String, Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
     """
     revision_version_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    (Available since v1.216.0) The revision version number of the database engine.
+    (String, Available since v1.216.0) The revision version number of the database engine.
     """
 
 @pulumi.input_type
@@ -310,10 +993,10 @@ class ClusterDbRevisionVersionListArgs:
                  revision_version_code: pulumi.Input[Optional[_builtins.str]] = None,
                  revision_version_name: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] release_note: (Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
-        :param pulumi.Input[_builtins.str] release_type: (Available since v1.216.0) Database version release status. Valid values are `Stable`, `Old`, `HighRisk`.
-        :param pulumi.Input[_builtins.str] revision_version_code: (Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
-        :param pulumi.Input[_builtins.str] revision_version_name: (Available since v1.216.0) The revision version number of the database engine.
+        :param pulumi.Input[_builtins.str] release_note: (String, Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
+        :param pulumi.Input[_builtins.str] release_type: (String, Available since v1.216.0) Database version release status. Valid values are `Stable`, `Old`, `HighRisk`.
+        :param pulumi.Input[_builtins.str] revision_version_code: (String, Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
+        :param pulumi.Input[_builtins.str] revision_version_name: (String, Available since v1.216.0) The revision version number of the database engine.
         """
         if release_note is not None:
             pulumi.set(__self__, "release_note", release_note)
@@ -328,7 +1011,7 @@ class ClusterDbRevisionVersionListArgs:
     @pulumi.getter(name="releaseNote")
     def release_note(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
+        (String, Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
         """
         return pulumi.get(self, "release_note")
 
@@ -340,7 +1023,7 @@ class ClusterDbRevisionVersionListArgs:
     @pulumi.getter(name="releaseType")
     def release_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.216.0) Database version release status. Valid values are `Stable`, `Old`, `HighRisk`.
+        (String, Available since v1.216.0) Database version release status. Valid values are `Stable`, `Old`, `HighRisk`.
         """
         return pulumi.get(self, "release_type")
 
@@ -352,7 +1035,7 @@ class ClusterDbRevisionVersionListArgs:
     @pulumi.getter(name="revisionVersionCode")
     def revision_version_code(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
+        (String, Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
         """
         return pulumi.get(self, "revision_version_code")
 
@@ -364,7 +1047,7 @@ class ClusterDbRevisionVersionListArgs:
     @pulumi.getter(name="revisionVersionName")
     def revision_version_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.216.0) The revision version number of the database engine.
+        (String, Available since v1.216.0) The revision version number of the database engine.
         """
         return pulumi.get(self, "revision_version_name")
 
@@ -418,6 +1101,35 @@ class ClusterParameterArgs:
     @value.setter
     def value(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "value", value)
+
+
+class CrossCloudTimeoutsArgsDict(TypedDict):
+    create: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+
+@pulumi.input_type
+class CrossCloudTimeoutsArgs:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "create", value)
 
 
 class DynamoTableAttributeArgsDict(TypedDict):
@@ -752,27 +1464,27 @@ class DynamoTableTtlArgs:
 class GatewayEndpointArgsDict(TypedDict):
     address: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The endpoint address.
+    (String) The endpoint address.
     """
     endpoint_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The endpoint ID.
+    (String) The endpoint ID.
     """
     gateway_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The gateway ID.
+    (String) The gateway ID.
     """
     network_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The network type. Valid values: `Private`, `Public`.
+    (String) The network type. Valid values: `Private`, `Public`.
     """
     port: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The endpoint port.
+    (Int) The endpoint port.
     """
     tunnel_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The tunnel ID.
+    (String) The tunnel ID.
     """
     vpc_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -790,12 +1502,12 @@ class GatewayEndpointArgs:
                  tunnel_id: pulumi.Input[Optional[_builtins.str]] = None,
                  vpc_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] address: The endpoint address.
-        :param pulumi.Input[_builtins.str] endpoint_id: The endpoint ID.
-        :param pulumi.Input[_builtins.str] gateway_id: The gateway ID.
-        :param pulumi.Input[_builtins.str] network_type: The network type. Valid values: `Private`, `Public`.
-        :param pulumi.Input[_builtins.int] port: The endpoint port.
-        :param pulumi.Input[_builtins.str] tunnel_id: The tunnel ID.
+        :param pulumi.Input[_builtins.str] address: (String) The endpoint address.
+        :param pulumi.Input[_builtins.str] endpoint_id: (String) The endpoint ID.
+        :param pulumi.Input[_builtins.str] gateway_id: (String) The gateway ID.
+        :param pulumi.Input[_builtins.str] network_type: (String) The network type. Valid values: `Private`, `Public`.
+        :param pulumi.Input[_builtins.int] port: (Int) The endpoint port.
+        :param pulumi.Input[_builtins.str] tunnel_id: (String) The tunnel ID.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC.
         """
         if address is not None:
@@ -817,7 +1529,7 @@ class GatewayEndpointArgs:
     @pulumi.getter
     def address(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The endpoint address.
+        (String) The endpoint address.
         """
         return pulumi.get(self, "address")
 
@@ -829,7 +1541,7 @@ class GatewayEndpointArgs:
     @pulumi.getter(name="endpointId")
     def endpoint_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The endpoint ID.
+        (String) The endpoint ID.
         """
         return pulumi.get(self, "endpoint_id")
 
@@ -841,7 +1553,7 @@ class GatewayEndpointArgs:
     @pulumi.getter(name="gatewayId")
     def gateway_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The gateway ID.
+        (String) The gateway ID.
         """
         return pulumi.get(self, "gateway_id")
 
@@ -853,7 +1565,7 @@ class GatewayEndpointArgs:
     @pulumi.getter(name="networkType")
     def network_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The network type. Valid values: `Private`, `Public`.
+        (String) The network type. Valid values: `Private`, `Public`.
         """
         return pulumi.get(self, "network_type")
 
@@ -865,7 +1577,7 @@ class GatewayEndpointArgs:
     @pulumi.getter
     def port(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The endpoint port.
+        (Int) The endpoint port.
         """
         return pulumi.get(self, "port")
 
@@ -877,7 +1589,7 @@ class GatewayEndpointArgs:
     @pulumi.getter(name="tunnelId")
     def tunnel_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The tunnel ID.
+        (String) The tunnel ID.
         """
         return pulumi.get(self, "tunnel_id")
 
@@ -901,11 +1613,11 @@ class GatewayEndpointArgs:
 class GatewaySecurityIpArrayArgsDict(TypedDict):
     ip_list: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The IP addresses in the whitelist group.
+    (String) The IP addresses in the whitelist group.
     """
     name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The whitelist group name.
+    (String) The whitelist group name.
     """
 
 @pulumi.input_type
@@ -914,8 +1626,8 @@ class GatewaySecurityIpArrayArgs:
                  ip_list: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] ip_list: The IP addresses in the whitelist group.
-        :param pulumi.Input[_builtins.str] name: The whitelist group name.
+        :param pulumi.Input[_builtins.str] ip_list: (String) The IP addresses in the whitelist group.
+        :param pulumi.Input[_builtins.str] name: (String) The whitelist group name.
         """
         if ip_list is not None:
             pulumi.set(__self__, "ip_list", ip_list)
@@ -926,7 +1638,7 @@ class GatewaySecurityIpArrayArgs:
     @pulumi.getter(name="ipList")
     def ip_list(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The IP addresses in the whitelist group.
+        (String) The IP addresses in the whitelist group.
         """
         return pulumi.get(self, "ip_list")
 
@@ -938,13 +1650,151 @@ class GatewaySecurityIpArrayArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The whitelist group name.
+        (String) The whitelist group name.
         """
         return pulumi.get(self, "name")
 
     @name.setter
     def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
+
+
+class KnowledgeBaseTimeoutsArgsDict(TypedDict):
+    create: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+    delete: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+    """
+    update: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+
+@pulumi.input_type
+class KnowledgeBaseTimeoutsArgs:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional[_builtins.str]] = None,
+                 delete: pulumi.Input[Optional[_builtins.str]] = None,
+                 update: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param pulumi.Input[_builtins.str] update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "create", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @delete.setter
+    def delete(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "delete", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
+
+    @update.setter
+    def update(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "update", value)
+
+
+class NetworkChannelTimeoutsArgsDict(TypedDict):
+    create: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+    delete: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+    """
+    read: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+    """
+
+@pulumi.input_type
+class NetworkChannelTimeoutsArgs:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional[_builtins.str]] = None,
+                 delete: pulumi.Input[Optional[_builtins.str]] = None,
+                 read: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param pulumi.Input[_builtins.str] read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if read is not None:
+            pulumi.set(__self__, "read", read)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "create", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @delete.setter
+    def delete(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "delete", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def read(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+        """
+        return pulumi.get(self, "read")
+
+    @read.setter
+    def read(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "read", value)
 
 
 class ParameterGroupParameterArgsDict(TypedDict):
@@ -994,5 +1844,223 @@ class ParameterGroupParameterArgs:
     @param_value.setter
     def param_value(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "param_value", value)
+
+
+class PolarFsEndpointAddressItemArgsDict(TypedDict):
+    connection_string: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    (String, Available since v2.1.0) The connection string.
+    """
+    ip_address: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    (String, Available since v2.1.0) The IP address.
+    """
+    net_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    (String, Available since v2.1.0) The network type.
+    """
+    port: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    (String, Available since v2.1.0) The port.
+    """
+    private_zone_connection_string: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    (String, Available since v2.1.0) The PrivateZone connection string.
+    """
+    vpc_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The VPC ID.
+    """
+    vswitch_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The vSwitch ID.
+    """
+
+@pulumi.input_type
+class PolarFsEndpointAddressItemArgs:
+    def __init__(__self__, *,
+                 connection_string: pulumi.Input[Optional[_builtins.str]] = None,
+                 ip_address: pulumi.Input[Optional[_builtins.str]] = None,
+                 net_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 port: pulumi.Input[Optional[_builtins.str]] = None,
+                 private_zone_connection_string: pulumi.Input[Optional[_builtins.str]] = None,
+                 vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 vswitch_id: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] connection_string: (String, Available since v2.1.0) The connection string.
+        :param pulumi.Input[_builtins.str] ip_address: (String, Available since v2.1.0) The IP address.
+        :param pulumi.Input[_builtins.str] net_type: (String, Available since v2.1.0) The network type.
+        :param pulumi.Input[_builtins.str] port: (String, Available since v2.1.0) The port.
+        :param pulumi.Input[_builtins.str] private_zone_connection_string: (String, Available since v2.1.0) The PrivateZone connection string.
+        :param pulumi.Input[_builtins.str] vpc_id: The VPC ID.
+        :param pulumi.Input[_builtins.str] vswitch_id: The vSwitch ID.
+        """
+        if connection_string is not None:
+            pulumi.set(__self__, "connection_string", connection_string)
+        if ip_address is not None:
+            pulumi.set(__self__, "ip_address", ip_address)
+        if net_type is not None:
+            pulumi.set(__self__, "net_type", net_type)
+        if port is not None:
+            pulumi.set(__self__, "port", port)
+        if private_zone_connection_string is not None:
+            pulumi.set(__self__, "private_zone_connection_string", private_zone_connection_string)
+        if vpc_id is not None:
+            pulumi.set(__self__, "vpc_id", vpc_id)
+        if vswitch_id is not None:
+            pulumi.set(__self__, "vswitch_id", vswitch_id)
+
+    @_builtins.property
+    @pulumi.getter(name="connectionString")
+    def connection_string(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (String, Available since v2.1.0) The connection string.
+        """
+        return pulumi.get(self, "connection_string")
+
+    @connection_string.setter
+    def connection_string(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "connection_string", value)
+
+    @_builtins.property
+    @pulumi.getter(name="ipAddress")
+    def ip_address(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (String, Available since v2.1.0) The IP address.
+        """
+        return pulumi.get(self, "ip_address")
+
+    @ip_address.setter
+    def ip_address(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "ip_address", value)
+
+    @_builtins.property
+    @pulumi.getter(name="netType")
+    def net_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (String, Available since v2.1.0) The network type.
+        """
+        return pulumi.get(self, "net_type")
+
+    @net_type.setter
+    def net_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "net_type", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (String, Available since v2.1.0) The port.
+        """
+        return pulumi.get(self, "port")
+
+    @port.setter
+    def port(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "port", value)
+
+    @_builtins.property
+    @pulumi.getter(name="privateZoneConnectionString")
+    def private_zone_connection_string(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (String, Available since v2.1.0) The PrivateZone connection string.
+        """
+        return pulumi.get(self, "private_zone_connection_string")
+
+    @private_zone_connection_string.setter
+    def private_zone_connection_string(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "private_zone_connection_string", value)
+
+    @_builtins.property
+    @pulumi.getter(name="vpcId")
+    def vpc_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The VPC ID.
+        """
+        return pulumi.get(self, "vpc_id")
+
+    @vpc_id.setter
+    def vpc_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "vpc_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="vswitchId")
+    def vswitch_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The vSwitch ID.
+        """
+        return pulumi.get(self, "vswitch_id")
+
+    @vswitch_id.setter
+    def vswitch_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "vswitch_id", value)
+
+
+class SearchTimeoutsArgsDict(TypedDict):
+    create: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+    delete: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+    """
+    update: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+
+@pulumi.input_type
+class SearchTimeoutsArgs:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional[_builtins.str]] = None,
+                 delete: pulumi.Input[Optional[_builtins.str]] = None,
+                 update: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param pulumi.Input[_builtins.str] update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "create", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @delete.setter
+    def delete(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "delete", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
+
+    @update.setter
+    def update(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "update", value)
 
 

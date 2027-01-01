@@ -72,7 +72,7 @@ class GetVirtualPhysicalConnectionsResult:
     @pulumi.getter(name="businessStatus")
     def business_status(self) -> Optional[_builtins.str]:
         """
-        The commercial status of the physical line. Value:-**Normal**: activated.-**Financialized**: Arrears locked.-**SecurityLocked**: locked for security reasons.
+        (String) The commercial status of the physical line. Value:-**Normal**: activated.-**Financialized**: Arrears locked.-**SecurityLocked**: locked for security reasons.
         """
         return pulumi.get(self, "business_status")
 
@@ -80,7 +80,7 @@ class GetVirtualPhysicalConnectionsResult:
     @pulumi.getter
     def connections(self) -> Sequence['outputs.GetVirtualPhysicalConnectionsConnectionResult']:
         """
-        A list of Virtual Physical Connection Entries. Each element contains the following attributes:
+        A list of Virtual Physical Connection Entries.
         """
         return pulumi.get(self, "connections")
 
@@ -96,7 +96,7 @@ class GetVirtualPhysicalConnectionsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Virtual Physical Connection IDs.
+        (List) A list of Virtual Physical Connection IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -114,7 +114,7 @@ class GetVirtualPhysicalConnectionsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of name of Virtual Physical Connections.
+        (List) A list of name of Virtual Physical Connections.
         """
         return pulumi.get(self, "names")
 
@@ -127,7 +127,7 @@ class GetVirtualPhysicalConnectionsResult:
     @pulumi.getter(name="parentPhysicalConnectionId")
     def parent_physical_connection_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the instance of the physical connection.
+        (String) The ID of the instance of the physical connection.
         """
         return pulumi.get(self, "parent_physical_connection_id")
 
@@ -140,7 +140,7 @@ class GetVirtualPhysicalConnectionsResult:
     @pulumi.getter(name="virtualPhysicalConnectionStatus")
     def virtual_physical_connection_status(self) -> Optional[_builtins.str]:
         """
-        The business status of the shared line. Value:-**Confirmed**: The shared line has been Confirmed to receive.-**UnConfirmed**: The shared line has not been confirmed to be received.-**Deleted**: The shared line has been Deleted.
+        (String) The business status of the shared line. Value:-**Confirmed**: The shared line has been Confirmed to receive.-**UnConfirmed**: The shared line has not been confirmed to be received.-**Deleted**: The shared line has been Deleted.
         """
         return pulumi.get(self, "virtual_physical_connection_status")
 
@@ -153,7 +153,7 @@ class GetVirtualPhysicalConnectionsResult:
     @pulumi.getter(name="vpconnAliUid")
     def vpconn_ali_uid(self) -> Optional[_builtins.str]:
         """
-        The ID of the Alibaba Cloud account (primary account) of the owner of the shared line.
+        (String) The ID of the Alibaba Cloud account (primary account) of the owner of the shared line.
         """
         return pulumi.get(self, "vpconn_ali_uid")
 
@@ -193,7 +193,7 @@ def get_virtual_physical_connections(business_status: Optional[_builtins.str] = 
     """
     This data source provides Express Connect Virtual Physical Connection available to the user.
 
-    > **NOTE:** Available in 1.196.0+
+    > **NOTE:** Available since v1.196.0
 
     ## Example Usage
 
@@ -211,18 +211,19 @@ def get_virtual_physical_connections(business_status: Optional[_builtins.str] = 
 
 
     :param _builtins.str business_status: The commercial status of the physical line. Value:
-           - **Normal**: activated.
-           - **Financialized**: Arrears locked.
-           - **SecurityLocked**: locked for security reasons.
+           - `Normal`: activated.
+           - `FinancialLocked`: Arrears locked.
+           - `SecurityLocked`: locked for security reasons.
     :param Sequence[_builtins.str] ids: A list of Virtual Physical Connection IDs.
+    :param _builtins.bool is_confirmed: Whether the virtual physical connection is confirmed.
     :param _builtins.str name_regex: A regex string to filter results by Group Metric Rule name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str parent_physical_connection_id: The ID of the instance of the physical connection.
     :param Sequence[_builtins.str] virtual_physical_connection_ids: The ID of the hosted connection. You can specify multiple hosted connection IDs.
     :param _builtins.str virtual_physical_connection_status: The business status of the shared line. Value:
-           - **Confirmed**: The shared line has been Confirmed to receive.
-           - **UnConfirmed**: The shared line has not been confirmed to be received.
-           - **Deleted**: The shared line has been Deleted.
+           - `Confirmed`: The shared line has been Confirmed to receive.
+           - `UnConfirmed`: The shared line has not been confirmed to be received.
+           - `Deleted`: The shared line has been Deleted.
     :param Sequence[_builtins.int] vlan_ids: The VLAN ID of the hosted connection. You can specify multiple VLAN IDs.
     :param _builtins.str vpconn_ali_uid: The ID of the Alibaba Cloud account (primary account) of the owner of the shared line.
     """
@@ -268,7 +269,7 @@ def get_virtual_physical_connections_output(business_status: pulumi.Input[Option
     """
     This data source provides Express Connect Virtual Physical Connection available to the user.
 
-    > **NOTE:** Available in 1.196.0+
+    > **NOTE:** Available since v1.196.0
 
     ## Example Usage
 
@@ -286,18 +287,19 @@ def get_virtual_physical_connections_output(business_status: pulumi.Input[Option
 
 
     :param _builtins.str business_status: The commercial status of the physical line. Value:
-           - **Normal**: activated.
-           - **Financialized**: Arrears locked.
-           - **SecurityLocked**: locked for security reasons.
+           - `Normal`: activated.
+           - `FinancialLocked`: Arrears locked.
+           - `SecurityLocked`: locked for security reasons.
     :param Sequence[_builtins.str] ids: A list of Virtual Physical Connection IDs.
+    :param _builtins.bool is_confirmed: Whether the virtual physical connection is confirmed.
     :param _builtins.str name_regex: A regex string to filter results by Group Metric Rule name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str parent_physical_connection_id: The ID of the instance of the physical connection.
     :param Sequence[_builtins.str] virtual_physical_connection_ids: The ID of the hosted connection. You can specify multiple hosted connection IDs.
     :param _builtins.str virtual_physical_connection_status: The business status of the shared line. Value:
-           - **Confirmed**: The shared line has been Confirmed to receive.
-           - **UnConfirmed**: The shared line has not been confirmed to be received.
-           - **Deleted**: The shared line has been Deleted.
+           - `Confirmed`: The shared line has been Confirmed to receive.
+           - `UnConfirmed`: The shared line has not been confirmed to be received.
+           - `Deleted`: The shared line has been Deleted.
     :param Sequence[_builtins.int] vlan_ids: The VLAN ID of the hosted connection. You can specify multiple VLAN IDs.
     :param _builtins.str vpconn_ali_uid: The ID of the Alibaba Cloud account (primary account) of the owner of the shared line.
     """

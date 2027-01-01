@@ -98,14 +98,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:hbr/policy:Policy")
 public class Policy extends com.pulumi.resources.CustomResource {
     /**
-     * Policy creation time
+     * (String) Policy creation time
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return Policy creation time
+     * @return (String) Policy creation time
      * 
      */
     public Output<String> createTime() {

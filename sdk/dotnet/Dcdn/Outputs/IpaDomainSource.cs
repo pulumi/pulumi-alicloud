@@ -26,7 +26,7 @@ namespace Pulumi.AliCloud.Dcdn.Outputs
         /// </summary>
         public readonly string Priority;
         /// <summary>
-        /// The type of the origin server. Valid values: `Ipaddr`, `Domain`, `Oss`.
+        /// The type of the origin server. Valid values: `Domain`, `Ipaddr`.
         /// </summary>
         public readonly string Type;
         /// <summary>

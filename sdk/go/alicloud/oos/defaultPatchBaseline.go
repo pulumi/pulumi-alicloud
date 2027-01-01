@@ -67,7 +67,7 @@ import (
 type DefaultPatchBaseline struct {
 	pulumi.CustomResourceState
 
-	// The ID of the patch baseline.
+	// (String) The ID of the patch baseline.
 	PatchBaselineId pulumi.StringOutput `pulumi:"patchBaselineId"`
 	// The name of the patch baseline.
 	PatchBaselineName pulumi.StringOutput `pulumi:"patchBaselineName"`
@@ -106,14 +106,14 @@ func GetDefaultPatchBaseline(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering DefaultPatchBaseline resources.
 type defaultPatchBaselineState struct {
-	// The ID of the patch baseline.
+	// (String) The ID of the patch baseline.
 	PatchBaselineId *string `pulumi:"patchBaselineId"`
 	// The name of the patch baseline.
 	PatchBaselineName *string `pulumi:"patchBaselineName"`
 }
 
 type DefaultPatchBaselineState struct {
-	// The ID of the patch baseline.
+	// (String) The ID of the patch baseline.
 	PatchBaselineId pulumi.StringPtrInput
 	// The name of the patch baseline.
 	PatchBaselineName pulumi.StringPtrInput
@@ -227,7 +227,7 @@ func (o DefaultPatchBaselineOutput) ToDefaultPatchBaselineOutputWithContext(ctx 
 	return o
 }
 
-// The ID of the patch baseline.
+// (String) The ID of the patch baseline.
 func (o DefaultPatchBaselineOutput) PatchBaselineId() pulumi.StringOutput {
 	return o.ApplyT(func(v *DefaultPatchBaseline) pulumi.StringOutput { return v.PatchBaselineId }).(pulumi.StringOutput)
 }

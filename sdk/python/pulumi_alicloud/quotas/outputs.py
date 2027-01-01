@@ -44,6 +44,10 @@ class ApplicationInfoDimension(dict):
     def __init__(__self__, *,
                  key: Optional[_builtins.str] = None,
                  value: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str key: The key of the dimension. You must configure `dimensions.N.key` and `dimensions.N.value` at the same time. The value range of N varies based on the number of dimensions that are supported by the related Alibaba Cloud service. You can call the [ListProductQuotaDimensions](https://next.api.aliyun.com/document/quotas/2020-05-10/ListProductQuotaDimensions) operation to query the dimensions that are supported by an Alibaba Cloud service. The number of elements in the returned array is N.
+        :param _builtins.str value: The value of the dimension. You must configure `dimensions.N.key` and `dimensions.N.value` at the same time. The value range of N varies based on the number of dimensions that are supported by the related Alibaba Cloud service. You can call the [ListProductQuotaDimensions](https://next.api.aliyun.com/document/quotas/2020-05-10/ListProductQuotaDimensions) operation to query the dimensions that are supported by an Alibaba Cloud service. The number of elements in the returned array is N.
+        """
         if key is not None:
             pulumi.set(__self__, "key", key)
         if value is not None:
@@ -52,11 +56,17 @@ class ApplicationInfoDimension(dict):
     @_builtins.property
     @pulumi.getter
     def key(self) -> Optional[_builtins.str]:
+        """
+        The key of the dimension. You must configure `dimensions.N.key` and `dimensions.N.value` at the same time. The value range of N varies based on the number of dimensions that are supported by the related Alibaba Cloud service. You can call the [ListProductQuotaDimensions](https://next.api.aliyun.com/document/quotas/2020-05-10/ListProductQuotaDimensions) operation to query the dimensions that are supported by an Alibaba Cloud service. The number of elements in the returned array is N.
+        """
         return pulumi.get(self, "key")
 
     @_builtins.property
     @pulumi.getter
     def value(self) -> Optional[_builtins.str]:
+        """
+        The value of the dimension. You must configure `dimensions.N.key` and `dimensions.N.value` at the same time. The value range of N varies based on the number of dimensions that are supported by the related Alibaba Cloud service. You can call the [ListProductQuotaDimensions](https://next.api.aliyun.com/document/quotas/2020-05-10/ListProductQuotaDimensions) operation to query the dimensions that are supported by an Alibaba Cloud service. The number of elements in the returned array is N.
+        """
         return pulumi.get(self, "value")
 
 
@@ -66,8 +76,8 @@ class QuotaAlarmQuotaDimension(dict):
                  key: Optional[_builtins.str] = None,
                  value: Optional[_builtins.str] = None):
         """
-        :param _builtins.str key: The Key of quota_dimensions.
-        :param _builtins.str value: The Value of quota_dimensions.
+        :param _builtins.str key: The Key of `quota_dimensions`.
+        :param _builtins.str value: The Value of `quota_dimensions`.
         """
         if key is not None:
             pulumi.set(__self__, "key", key)
@@ -78,7 +88,7 @@ class QuotaAlarmQuotaDimension(dict):
     @pulumi.getter
     def key(self) -> Optional[_builtins.str]:
         """
-        The Key of quota_dimensions.
+        The Key of `quota_dimensions`.
         """
         return pulumi.get(self, "key")
 
@@ -86,7 +96,7 @@ class QuotaAlarmQuotaDimension(dict):
     @pulumi.getter
     def value(self) -> Optional[_builtins.str]:
         """
-        The Value of quota_dimensions.
+        The Value of `quota_dimensions`.
         """
         return pulumi.get(self, "value")
 
@@ -206,25 +216,24 @@ class TemplateApplicationsQuotaApplicationDetail(dict):
                  reason: Optional[_builtins.str] = None,
                  status: Optional[_builtins.str] = None):
         """
-        :param _builtins.str aliyun_uid: Alibaba Cloud account (primary account).
-        :param _builtins.str application_id: The ID of the quota promotion request.
-        :param _builtins.float approve_value: The approved quota value of the quota increase request.
-        :param _builtins.str audit_reason: Approval comments on quota increase applications.
+        :param _builtins.str aliyun_uid: (String) Alibaba Cloud account (primary account).
+        :param _builtins.str application_id: (String) The ID of the quota promotion request.
+        :param _builtins.float approve_value: (Float) The approved quota value of the quota increase request.
+        :param _builtins.str audit_reason: (String) Approval comments on quota increase applications.
         :param Mapping[str, _builtins.str] dimensions: Quota dimension. See `dimensions` below.
         :param _builtins.str env_language: The language of the quota application result notification. Value:
                - zh (default): Chinese.
                - en: English.
-        :param _builtins.int notice_type: Whether to send notification of quota application result. Value:
-               - 0 (default): No.
-               - 3: Yes.
-        :param 'TemplateApplicationsQuotaApplicationDetailPeriodArgs' period: Quota calculation period.
-        :param _builtins.str quota_arn: Quota ARN.
-        :param _builtins.str quota_description: The quota description.
-        :param _builtins.str quota_name: The quota name.
-        :param _builtins.str quota_unit: Quota unit.
+        :param _builtins.int notice_type: Whether to send notification of the quota application result. Supported values:
+        :param 'TemplateApplicationsQuotaApplicationDetailPeriodArgs' period: Quota calculation period. See `period` below.
+        :param _builtins.str quota_arn: (String) Quota ARN.
+        :param _builtins.str quota_description: (String) The quota description.
+        :param _builtins.str quota_name: (String) The quota name.
+        :param _builtins.str quota_unit: (String) Quota unit.
         :param _builtins.str reason: Reason for quota application.
+               
                > **NOTE:**  The quota request is approved by the technical support of each cloud service. If you want to increase the chance of passing, please fill in a reasonable application value and detailed application reasons when applying for quota.
-        :param _builtins.str status: The approval status of the quota promotion application. Value:
+        :param _builtins.str status: (String) The approval status of the quota promotion application. Value:
                - Disagree: reject.
                - Approve: approved.
                - Process: under review.
@@ -263,7 +272,7 @@ class TemplateApplicationsQuotaApplicationDetail(dict):
     @pulumi.getter(name="aliyunUid")
     def aliyun_uid(self) -> Optional[_builtins.str]:
         """
-        Alibaba Cloud account (primary account).
+        (String) Alibaba Cloud account (primary account).
         """
         return pulumi.get(self, "aliyun_uid")
 
@@ -271,7 +280,7 @@ class TemplateApplicationsQuotaApplicationDetail(dict):
     @pulumi.getter(name="applicationId")
     def application_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the quota promotion request.
+        (String) The ID of the quota promotion request.
         """
         return pulumi.get(self, "application_id")
 
@@ -279,7 +288,7 @@ class TemplateApplicationsQuotaApplicationDetail(dict):
     @pulumi.getter(name="approveValue")
     def approve_value(self) -> Optional[_builtins.float]:
         """
-        The approved quota value of the quota increase request.
+        (Float) The approved quota value of the quota increase request.
         """
         return pulumi.get(self, "approve_value")
 
@@ -287,7 +296,7 @@ class TemplateApplicationsQuotaApplicationDetail(dict):
     @pulumi.getter(name="auditReason")
     def audit_reason(self) -> Optional[_builtins.str]:
         """
-        Approval comments on quota increase applications.
+        (String) Approval comments on quota increase applications.
         """
         return pulumi.get(self, "audit_reason")
 
@@ -313,9 +322,7 @@ class TemplateApplicationsQuotaApplicationDetail(dict):
     @pulumi.getter(name="noticeType")
     def notice_type(self) -> Optional[_builtins.int]:
         """
-        Whether to send notification of quota application result. Value:
-        - 0 (default): No.
-        - 3: Yes.
+        Whether to send notification of the quota application result. Supported values:
         """
         return pulumi.get(self, "notice_type")
 
@@ -323,7 +330,7 @@ class TemplateApplicationsQuotaApplicationDetail(dict):
     @pulumi.getter
     def period(self) -> Optional['outputs.TemplateApplicationsQuotaApplicationDetailPeriod']:
         """
-        Quota calculation period.
+        Quota calculation period. See `period` below.
         """
         return pulumi.get(self, "period")
 
@@ -331,7 +338,7 @@ class TemplateApplicationsQuotaApplicationDetail(dict):
     @pulumi.getter(name="quotaArn")
     def quota_arn(self) -> Optional[_builtins.str]:
         """
-        Quota ARN.
+        (String) Quota ARN.
         """
         return pulumi.get(self, "quota_arn")
 
@@ -339,7 +346,7 @@ class TemplateApplicationsQuotaApplicationDetail(dict):
     @pulumi.getter(name="quotaDescription")
     def quota_description(self) -> Optional[_builtins.str]:
         """
-        The quota description.
+        (String) The quota description.
         """
         return pulumi.get(self, "quota_description")
 
@@ -347,7 +354,7 @@ class TemplateApplicationsQuotaApplicationDetail(dict):
     @pulumi.getter(name="quotaName")
     def quota_name(self) -> Optional[_builtins.str]:
         """
-        The quota name.
+        (String) The quota name.
         """
         return pulumi.get(self, "quota_name")
 
@@ -355,7 +362,7 @@ class TemplateApplicationsQuotaApplicationDetail(dict):
     @pulumi.getter(name="quotaUnit")
     def quota_unit(self) -> Optional[_builtins.str]:
         """
-        Quota unit.
+        (String) Quota unit.
         """
         return pulumi.get(self, "quota_unit")
 
@@ -364,6 +371,7 @@ class TemplateApplicationsQuotaApplicationDetail(dict):
     def reason(self) -> Optional[_builtins.str]:
         """
         Reason for quota application.
+
         > **NOTE:**  The quota request is approved by the technical support of each cloud service. If you want to increase the chance of passing, please fill in a reasonable application value and detailed application reasons when applying for quota.
         """
         return pulumi.get(self, "reason")
@@ -372,7 +380,7 @@ class TemplateApplicationsQuotaApplicationDetail(dict):
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The approval status of the quota promotion application. Value:
+        (String) The approval status of the quota promotion application. Value:
         - Disagree: reject.
         - Approve: approved.
         - Process: under review.
@@ -406,8 +414,8 @@ class TemplateApplicationsQuotaApplicationDetailPeriod(dict):
                  period_unit: Optional[_builtins.str] = None,
                  period_value: Optional[_builtins.int] = None):
         """
-        :param _builtins.str period_unit: Quota calculation cycle unit.
-        :param _builtins.int period_value: The quota calculation period value.
+        :param _builtins.str period_unit: (String) Quota calculation cycle unit.
+        :param _builtins.int period_value: (Int) The quota calculation period value.
         """
         if period_unit is not None:
             pulumi.set(__self__, "period_unit", period_unit)
@@ -418,7 +426,7 @@ class TemplateApplicationsQuotaApplicationDetailPeriod(dict):
     @pulumi.getter(name="periodUnit")
     def period_unit(self) -> Optional[_builtins.str]:
         """
-        Quota calculation cycle unit.
+        (String) Quota calculation cycle unit.
         """
         return pulumi.get(self, "period_unit")
 
@@ -426,7 +434,7 @@ class TemplateApplicationsQuotaApplicationDetailPeriod(dict):
     @pulumi.getter(name="periodValue")
     def period_value(self) -> Optional[_builtins.int]:
         """
-        The quota calculation period value.
+        (Int) The quota calculation period value.
         """
         return pulumi.get(self, "period_value")
 
@@ -437,8 +445,8 @@ class TemplateQuotaDimension(dict):
                  key: Optional[_builtins.str] = None,
                  value: Optional[_builtins.str] = None):
         """
-        :param _builtins.str key: The Key of quota_dimensions.
-        :param _builtins.str value: The Value of quota_dimensions.
+        :param _builtins.str key: The Key of `quota_dimensions`.
+        :param _builtins.str value: The Value of `quota_dimensions`.
         """
         if key is not None:
             pulumi.set(__self__, "key", key)
@@ -449,7 +457,7 @@ class TemplateQuotaDimension(dict):
     @pulumi.getter
     def key(self) -> Optional[_builtins.str]:
         """
-        The Key of quota_dimensions.
+        The Key of `quota_dimensions`.
         """
         return pulumi.get(self, "key")
 
@@ -457,7 +465,7 @@ class TemplateQuotaDimension(dict):
     @pulumi.getter
     def value(self) -> Optional[_builtins.str]:
         """
-        The Value of quota_dimensions.
+        The Value of `quota_dimensions`.
         """
         return pulumi.get(self, "value")
 
@@ -481,6 +489,24 @@ class GetApplicationInfosApplicationResult(dict):
                  quota_unit: _builtins.str,
                  reason: _builtins.str,
                  status: _builtins.str):
+        """
+        :param _builtins.str application_id: (String) The first ID of the resource.
+        :param _builtins.str approve_value: (String) The approve value.
+        :param _builtins.str audit_reason: (String) The audit reason.
+        :param _builtins.float desire_value: (Float) The desire value of the quota application.
+        :param Sequence['GetApplicationInfosApplicationDimensionArgs'] dimensions: The quota dimensions. See `dimensions` below.
+        :param _builtins.str effective_time: (String) The effective time.
+        :param _builtins.str expire_time: (String) The expire time.
+        :param _builtins.str id: (String) The ID of the Application Info.
+        :param _builtins.int notice_type: (Int) The notice type.
+        :param _builtins.str product_code: The product code.
+        :param _builtins.str quota_action_code: The ID of quota action.
+        :param _builtins.str quota_description: (String) The description of the quota.
+        :param _builtins.str quota_name: (String) The name of the quota.
+        :param _builtins.str quota_unit: (String) The quota unit.
+        :param _builtins.str reason: (String) The reason of the quota application.
+        :param _builtins.str status: The status of the quota application. Valid Values: `Agree`, `Disagree` and `Process`.
+        """
         pulumi.set(__self__, "application_id", application_id)
         pulumi.set(__self__, "approve_value", approve_value)
         pulumi.set(__self__, "audit_reason", audit_reason)
@@ -501,81 +527,129 @@ class GetApplicationInfosApplicationResult(dict):
     @_builtins.property
     @pulumi.getter(name="applicationId")
     def application_id(self) -> _builtins.str:
+        """
+        (String) The first ID of the resource.
+        """
         return pulumi.get(self, "application_id")
 
     @_builtins.property
     @pulumi.getter(name="approveValue")
     def approve_value(self) -> _builtins.str:
+        """
+        (String) The approve value.
+        """
         return pulumi.get(self, "approve_value")
 
     @_builtins.property
     @pulumi.getter(name="auditReason")
     def audit_reason(self) -> _builtins.str:
+        """
+        (String) The audit reason.
+        """
         return pulumi.get(self, "audit_reason")
 
     @_builtins.property
     @pulumi.getter(name="desireValue")
     def desire_value(self) -> _builtins.float:
+        """
+        (Float) The desire value of the quota application.
+        """
         return pulumi.get(self, "desire_value")
 
     @_builtins.property
     @pulumi.getter
     def dimensions(self) -> Sequence['outputs.GetApplicationInfosApplicationDimensionResult']:
+        """
+        The quota dimensions. See `dimensions` below.
+        """
         return pulumi.get(self, "dimensions")
 
     @_builtins.property
     @pulumi.getter(name="effectiveTime")
     def effective_time(self) -> _builtins.str:
+        """
+        (String) The effective time.
+        """
         return pulumi.get(self, "effective_time")
 
     @_builtins.property
     @pulumi.getter(name="expireTime")
     def expire_time(self) -> _builtins.str:
+        """
+        (String) The expire time.
+        """
         return pulumi.get(self, "expire_time")
 
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
+        """
+        (String) The ID of the Application Info.
+        """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter(name="noticeType")
     def notice_type(self) -> _builtins.int:
+        """
+        (Int) The notice type.
+        """
         return pulumi.get(self, "notice_type")
 
     @_builtins.property
     @pulumi.getter(name="productCode")
     def product_code(self) -> _builtins.str:
+        """
+        The product code.
+        """
         return pulumi.get(self, "product_code")
 
     @_builtins.property
     @pulumi.getter(name="quotaActionCode")
     def quota_action_code(self) -> _builtins.str:
+        """
+        The ID of quota action.
+        """
         return pulumi.get(self, "quota_action_code")
 
     @_builtins.property
     @pulumi.getter(name="quotaDescription")
     def quota_description(self) -> _builtins.str:
+        """
+        (String) The description of the quota.
+        """
         return pulumi.get(self, "quota_description")
 
     @_builtins.property
     @pulumi.getter(name="quotaName")
     def quota_name(self) -> _builtins.str:
+        """
+        (String) The name of the quota.
+        """
         return pulumi.get(self, "quota_name")
 
     @_builtins.property
     @pulumi.getter(name="quotaUnit")
     def quota_unit(self) -> _builtins.str:
+        """
+        (String) The quota unit.
+        """
         return pulumi.get(self, "quota_unit")
 
     @_builtins.property
     @pulumi.getter
     def reason(self) -> _builtins.str:
+        """
+        (String) The reason of the quota application.
+        """
         return pulumi.get(self, "reason")
 
     @_builtins.property
     @pulumi.getter
     def status(self) -> _builtins.str:
+        """
+        The status of the quota application. Valid Values: `Agree`, `Disagree` and `Process`.
+        """
         return pulumi.get(self, "status")
 
 
@@ -584,17 +658,27 @@ class GetApplicationInfosApplicationDimensionResult(dict):
     def __init__(__self__, *,
                  key: _builtins.str,
                  value: _builtins.str):
+        """
+        :param _builtins.str key: The key of dimensions.
+        :param _builtins.str value: The value of dimensions.
+        """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "value", value)
 
     @_builtins.property
     @pulumi.getter
     def key(self) -> _builtins.str:
+        """
+        The key of dimensions.
+        """
         return pulumi.get(self, "key")
 
     @_builtins.property
     @pulumi.getter
     def value(self) -> _builtins.str:
+        """
+        The value of dimensions.
+        """
         return pulumi.get(self, "value")
 
 
@@ -603,6 +687,10 @@ class GetApplicationInfosDimensionResult(dict):
     def __init__(__self__, *,
                  key: Optional[_builtins.str] = None,
                  value: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str key: The key of dimensions.
+        :param _builtins.str value: The value of dimensions.
+        """
         if key is not None:
             pulumi.set(__self__, "key", key)
         if value is not None:
@@ -611,11 +699,17 @@ class GetApplicationInfosDimensionResult(dict):
     @_builtins.property
     @pulumi.getter
     def key(self) -> Optional[_builtins.str]:
+        """
+        The key of dimensions.
+        """
         return pulumi.get(self, "key")
 
     @_builtins.property
     @pulumi.getter
     def value(self) -> Optional[_builtins.str]:
+        """
+        The value of dimensions.
+        """
         return pulumi.get(self, "value")
 
 
@@ -632,15 +726,15 @@ class GetQuotaAlarmsAlarmResult(dict):
                  threshold_percent: _builtins.float,
                  web_hook: _builtins.str):
         """
-        :param _builtins.str alarm_id: The first ID of the resource.
-        :param _builtins.str id: The ID of the Quota Alarm.
+        :param _builtins.str alarm_id: (String) The first ID of the resource.
+        :param _builtins.str id: (String) The ID of the Quota Alarm.
         :param _builtins.str product_code: The Product Code.
         :param _builtins.str quota_action_code: The Quota Action Code.
         :param _builtins.str quota_alarm_name: The name of Quota Alarm.
-        :param Sequence['GetQuotaAlarmsAlarmQuotaDimensionArgs'] quota_dimensions: The Quota Dimensions.
-        :param _builtins.float threshold: The threshold of Quota Alarm.
-        :param _builtins.float threshold_percent: The threshold percent of Quota Alarm.
-        :param _builtins.str web_hook: The WebHook of Quota Alarm.
+        :param Sequence['GetQuotaAlarmsAlarmQuotaDimensionArgs'] quota_dimensions: The Quota Dimensions. See `quota_dimensions` below.
+        :param _builtins.float threshold: (Float) The threshold of Quota Alarm.
+        :param _builtins.float threshold_percent: (Float) The threshold percent of Quota Alarm.
+        :param _builtins.str web_hook: (String) The WebHook of Quota Alarm.
         """
         pulumi.set(__self__, "alarm_id", alarm_id)
         pulumi.set(__self__, "id", id)
@@ -656,7 +750,7 @@ class GetQuotaAlarmsAlarmResult(dict):
     @pulumi.getter(name="alarmId")
     def alarm_id(self) -> _builtins.str:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "alarm_id")
 
@@ -664,7 +758,7 @@ class GetQuotaAlarmsAlarmResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Quota Alarm.
+        (String) The ID of the Quota Alarm.
         """
         return pulumi.get(self, "id")
 
@@ -696,7 +790,7 @@ class GetQuotaAlarmsAlarmResult(dict):
     @pulumi.getter(name="quotaDimensions")
     def quota_dimensions(self) -> Sequence['outputs.GetQuotaAlarmsAlarmQuotaDimensionResult']:
         """
-        The Quota Dimensions.
+        The Quota Dimensions. See `quota_dimensions` below.
         """
         return pulumi.get(self, "quota_dimensions")
 
@@ -704,7 +798,7 @@ class GetQuotaAlarmsAlarmResult(dict):
     @pulumi.getter
     def threshold(self) -> _builtins.float:
         """
-        The threshold of Quota Alarm.
+        (Float) The threshold of Quota Alarm.
         """
         return pulumi.get(self, "threshold")
 
@@ -712,7 +806,7 @@ class GetQuotaAlarmsAlarmResult(dict):
     @pulumi.getter(name="thresholdPercent")
     def threshold_percent(self) -> _builtins.float:
         """
-        The threshold percent of Quota Alarm.
+        (Float) The threshold percent of Quota Alarm.
         """
         return pulumi.get(self, "threshold_percent")
 
@@ -720,7 +814,7 @@ class GetQuotaAlarmsAlarmResult(dict):
     @pulumi.getter(name="webHook")
     def web_hook(self) -> _builtins.str:
         """
-        The WebHook of Quota Alarm.
+        (String) The WebHook of Quota Alarm.
         """
         return pulumi.get(self, "web_hook")
 
@@ -731,8 +825,8 @@ class GetQuotaAlarmsAlarmQuotaDimensionResult(dict):
                  key: _builtins.str,
                  value: _builtins.str):
         """
-        :param _builtins.str key: The key of quota_dimensions.
-        :param _builtins.str value: The value of quota_dimensions.
+        :param _builtins.str key: The key of `quota_dimensions`.
+        :param _builtins.str value: The value of `quota_dimensions`.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "value", value)
@@ -741,7 +835,7 @@ class GetQuotaAlarmsAlarmQuotaDimensionResult(dict):
     @pulumi.getter
     def key(self) -> _builtins.str:
         """
-        The key of quota_dimensions.
+        The key of `quota_dimensions`.
         """
         return pulumi.get(self, "key")
 
@@ -749,7 +843,7 @@ class GetQuotaAlarmsAlarmQuotaDimensionResult(dict):
     @pulumi.getter
     def value(self) -> _builtins.str:
         """
-        The value of quota_dimensions.
+        The value of `quota_dimensions`.
         """
         return pulumi.get(self, "value")
 
@@ -759,6 +853,10 @@ class GetQuotaAlarmsQuotaDimensionResult(dict):
     def __init__(__self__, *,
                  key: Optional[_builtins.str] = None,
                  value: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str key: The key of `quota_dimensions`.
+        :param _builtins.str value: The value of `quota_dimensions`.
+        """
         if key is not None:
             pulumi.set(__self__, "key", key)
         if value is not None:
@@ -767,11 +865,17 @@ class GetQuotaAlarmsQuotaDimensionResult(dict):
     @_builtins.property
     @pulumi.getter
     def key(self) -> Optional[_builtins.str]:
+        """
+        The key of `quota_dimensions`.
+        """
         return pulumi.get(self, "key")
 
     @_builtins.property
     @pulumi.getter
     def value(self) -> Optional[_builtins.str]:
+        """
+        The value of `quota_dimensions`.
+        """
         return pulumi.get(self, "value")
 
 
@@ -795,22 +899,22 @@ class GetQuotaApplicationsApplicationResult(dict):
                  reason: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str application_id: The first ID of the resource.
-        :param _builtins.str approve_value: The approve value.
-        :param _builtins.str audit_reason: The audit reason.
-        :param _builtins.float desire_value: The desire value of the quota application.
-        :param Sequence['GetQuotaApplicationsApplicationDimensionArgs'] dimensions: The quota dimensions.
-        :param _builtins.str effective_time: The effective time.
-        :param _builtins.str expire_time: The expire time.
-        :param _builtins.str id: The ID of the Application Info.
-        :param _builtins.int notice_type: The notice type.
+        :param _builtins.str application_id: (String) The first ID of the resource.
+        :param _builtins.str approve_value: (String) The approve value.
+        :param _builtins.str audit_reason: (String) The audit reason.
+        :param _builtins.float desire_value: (Float) The desire value of the quota application.
+        :param Sequence['GetQuotaApplicationsApplicationDimensionArgs'] dimensions: The quota dimensions. See `dimensions` below.
+        :param _builtins.str effective_time: (String) The effective time.
+        :param _builtins.str expire_time: (String) The expire time.
+        :param _builtins.str id: (String) The ID of the Application Info.
+        :param _builtins.int notice_type: (Int) The notice type.
         :param _builtins.str product_code: The product code.
-        :param _builtins.str quota_action_code: The ID of quota action..
-        :param _builtins.str quota_description: The description of the quota.
-        :param _builtins.str quota_name: The name of the quota.
-        :param _builtins.str quota_unit: The quota unit.
-        :param _builtins.str reason: The reason of the quota application.
-        :param _builtins.str status: The status of the quota application.
+        :param _builtins.str quota_action_code: The ID of quota action.
+        :param _builtins.str quota_description: (String) The description of the quota.
+        :param _builtins.str quota_name: (String) The name of the quota.
+        :param _builtins.str quota_unit: (String) The quota unit.
+        :param _builtins.str reason: (String) The reason of the quota application.
+        :param _builtins.str status: The status of the quota application. Valid Values: `Agree`, `Disagree` and `Process`.
         """
         pulumi.set(__self__, "application_id", application_id)
         pulumi.set(__self__, "approve_value", approve_value)
@@ -833,7 +937,7 @@ class GetQuotaApplicationsApplicationResult(dict):
     @pulumi.getter(name="applicationId")
     def application_id(self) -> _builtins.str:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "application_id")
 
@@ -841,7 +945,7 @@ class GetQuotaApplicationsApplicationResult(dict):
     @pulumi.getter(name="approveValue")
     def approve_value(self) -> _builtins.str:
         """
-        The approve value.
+        (String) The approve value.
         """
         return pulumi.get(self, "approve_value")
 
@@ -849,7 +953,7 @@ class GetQuotaApplicationsApplicationResult(dict):
     @pulumi.getter(name="auditReason")
     def audit_reason(self) -> _builtins.str:
         """
-        The audit reason.
+        (String) The audit reason.
         """
         return pulumi.get(self, "audit_reason")
 
@@ -857,7 +961,7 @@ class GetQuotaApplicationsApplicationResult(dict):
     @pulumi.getter(name="desireValue")
     def desire_value(self) -> _builtins.float:
         """
-        The desire value of the quota application.
+        (Float) The desire value of the quota application.
         """
         return pulumi.get(self, "desire_value")
 
@@ -865,7 +969,7 @@ class GetQuotaApplicationsApplicationResult(dict):
     @pulumi.getter
     def dimensions(self) -> Sequence['outputs.GetQuotaApplicationsApplicationDimensionResult']:
         """
-        The quota dimensions.
+        The quota dimensions. See `dimensions` below.
         """
         return pulumi.get(self, "dimensions")
 
@@ -873,7 +977,7 @@ class GetQuotaApplicationsApplicationResult(dict):
     @pulumi.getter(name="effectiveTime")
     def effective_time(self) -> _builtins.str:
         """
-        The effective time.
+        (String) The effective time.
         """
         return pulumi.get(self, "effective_time")
 
@@ -881,7 +985,7 @@ class GetQuotaApplicationsApplicationResult(dict):
     @pulumi.getter(name="expireTime")
     def expire_time(self) -> _builtins.str:
         """
-        The expire time.
+        (String) The expire time.
         """
         return pulumi.get(self, "expire_time")
 
@@ -889,7 +993,7 @@ class GetQuotaApplicationsApplicationResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Application Info.
+        (String) The ID of the Application Info.
         """
         return pulumi.get(self, "id")
 
@@ -897,7 +1001,7 @@ class GetQuotaApplicationsApplicationResult(dict):
     @pulumi.getter(name="noticeType")
     def notice_type(self) -> _builtins.int:
         """
-        The notice type.
+        (Int) The notice type.
         """
         return pulumi.get(self, "notice_type")
 
@@ -913,7 +1017,7 @@ class GetQuotaApplicationsApplicationResult(dict):
     @pulumi.getter(name="quotaActionCode")
     def quota_action_code(self) -> _builtins.str:
         """
-        The ID of quota action..
+        The ID of quota action.
         """
         return pulumi.get(self, "quota_action_code")
 
@@ -921,7 +1025,7 @@ class GetQuotaApplicationsApplicationResult(dict):
     @pulumi.getter(name="quotaDescription")
     def quota_description(self) -> _builtins.str:
         """
-        The description of the quota.
+        (String) The description of the quota.
         """
         return pulumi.get(self, "quota_description")
 
@@ -929,7 +1033,7 @@ class GetQuotaApplicationsApplicationResult(dict):
     @pulumi.getter(name="quotaName")
     def quota_name(self) -> _builtins.str:
         """
-        The name of the quota.
+        (String) The name of the quota.
         """
         return pulumi.get(self, "quota_name")
 
@@ -937,7 +1041,7 @@ class GetQuotaApplicationsApplicationResult(dict):
     @pulumi.getter(name="quotaUnit")
     def quota_unit(self) -> _builtins.str:
         """
-        The quota unit.
+        (String) The quota unit.
         """
         return pulumi.get(self, "quota_unit")
 
@@ -945,7 +1049,7 @@ class GetQuotaApplicationsApplicationResult(dict):
     @pulumi.getter
     def reason(self) -> _builtins.str:
         """
-        The reason of the quota application.
+        (String) The reason of the quota application.
         """
         return pulumi.get(self, "reason")
 
@@ -953,7 +1057,7 @@ class GetQuotaApplicationsApplicationResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the quota application.
+        The status of the quota application. Valid Values: `Agree`, `Disagree` and `Process`.
         """
         return pulumi.get(self, "status")
 
@@ -992,6 +1096,10 @@ class GetQuotaApplicationsDimensionResult(dict):
     def __init__(__self__, *,
                  key: Optional[_builtins.str] = None,
                  value: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str key: The key of dimensions.
+        :param _builtins.str value: The value of dimensions.
+        """
         if key is not None:
             pulumi.set(__self__, "key", key)
         if value is not None:
@@ -1000,11 +1108,17 @@ class GetQuotaApplicationsDimensionResult(dict):
     @_builtins.property
     @pulumi.getter
     def key(self) -> Optional[_builtins.str]:
+        """
+        The key of dimensions.
+        """
         return pulumi.get(self, "key")
 
     @_builtins.property
     @pulumi.getter
     def value(self) -> Optional[_builtins.str]:
+        """
+        The value of dimensions.
+        """
         return pulumi.get(self, "value")
 
 
@@ -1056,19 +1170,19 @@ class GetQuotasQuotaResult(dict):
                  total_usage: _builtins.float,
                  unadjustable_detail: _builtins.str):
         """
-        :param _builtins.bool adjustable: Is the quota adjustable.
-        :param Sequence[_builtins.str] applicable_ranges: The range of quota adjustment.
-        :param _builtins.str applicable_type: The type of quota.
-        :param _builtins.bool consumable: Show used quota.
-        :param _builtins.str id: The ID of the Quota.
+        :param _builtins.bool adjustable: (Bool) Is the quota adjustable.
+        :param Sequence[_builtins.str] applicable_ranges: (List) The range of quota adjustment.
+        :param _builtins.str applicable_type: (String) The type of quota.
+        :param _builtins.bool consumable: (Bool) Show used quota.
+        :param _builtins.str id: (String) The ID of the Quota.
         :param _builtins.str quota_action_code: The quota action code.
-        :param _builtins.str quota_description: The quota description.
-        :param _builtins.str quota_name: The quota name.
-        :param _builtins.str quota_type: The quota type.
-        :param _builtins.str quota_unit: The quota unit.
-        :param _builtins.float total_quota: TotalQuota.
-        :param _builtins.float total_usage: The total of usage.
-        :param _builtins.str unadjustable_detail: The unadjustable detail.
+        :param _builtins.str quota_description: (String) The quota description.
+        :param _builtins.str quota_name: (String) The quota name.
+        :param _builtins.str quota_type: (String) The quota type.
+        :param _builtins.str quota_unit: (String) The quota unit.
+        :param _builtins.float total_quota: (Float) TotalQuota.
+        :param _builtins.float total_usage: (Float) The total of usage.
+        :param _builtins.str unadjustable_detail: (String) The unadjustable detail.
         """
         pulumi.set(__self__, "adjustable", adjustable)
         pulumi.set(__self__, "applicable_ranges", applicable_ranges)
@@ -1088,7 +1202,7 @@ class GetQuotasQuotaResult(dict):
     @pulumi.getter
     def adjustable(self) -> _builtins.bool:
         """
-        Is the quota adjustable.
+        (Bool) Is the quota adjustable.
         """
         return pulumi.get(self, "adjustable")
 
@@ -1096,7 +1210,7 @@ class GetQuotasQuotaResult(dict):
     @pulumi.getter(name="applicableRanges")
     def applicable_ranges(self) -> Sequence[_builtins.str]:
         """
-        The range of quota adjustment.
+        (List) The range of quota adjustment.
         """
         return pulumi.get(self, "applicable_ranges")
 
@@ -1104,7 +1218,7 @@ class GetQuotasQuotaResult(dict):
     @pulumi.getter(name="applicableType")
     def applicable_type(self) -> _builtins.str:
         """
-        The type of quota.
+        (String) The type of quota.
         """
         return pulumi.get(self, "applicable_type")
 
@@ -1112,7 +1226,7 @@ class GetQuotasQuotaResult(dict):
     @pulumi.getter
     def consumable(self) -> _builtins.bool:
         """
-        Show used quota.
+        (Bool) Show used quota.
         """
         return pulumi.get(self, "consumable")
 
@@ -1120,7 +1234,7 @@ class GetQuotasQuotaResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Quota.
+        (String) The ID of the Quota.
         """
         return pulumi.get(self, "id")
 
@@ -1136,7 +1250,7 @@ class GetQuotasQuotaResult(dict):
     @pulumi.getter(name="quotaDescription")
     def quota_description(self) -> _builtins.str:
         """
-        The quota description.
+        (String) The quota description.
         """
         return pulumi.get(self, "quota_description")
 
@@ -1144,7 +1258,7 @@ class GetQuotasQuotaResult(dict):
     @pulumi.getter(name="quotaName")
     def quota_name(self) -> _builtins.str:
         """
-        The quota name.
+        (String) The quota name.
         """
         return pulumi.get(self, "quota_name")
 
@@ -1152,7 +1266,7 @@ class GetQuotasQuotaResult(dict):
     @pulumi.getter(name="quotaType")
     def quota_type(self) -> _builtins.str:
         """
-        The quota type.
+        (String) The quota type.
         """
         return pulumi.get(self, "quota_type")
 
@@ -1160,7 +1274,7 @@ class GetQuotasQuotaResult(dict):
     @pulumi.getter(name="quotaUnit")
     def quota_unit(self) -> _builtins.str:
         """
-        The quota unit.
+        (String) The quota unit.
         """
         return pulumi.get(self, "quota_unit")
 
@@ -1168,7 +1282,7 @@ class GetQuotasQuotaResult(dict):
     @pulumi.getter(name="totalQuota")
     def total_quota(self) -> _builtins.float:
         """
-        TotalQuota.
+        (Float) TotalQuota.
         """
         return pulumi.get(self, "total_quota")
 
@@ -1176,7 +1290,7 @@ class GetQuotasQuotaResult(dict):
     @pulumi.getter(name="totalUsage")
     def total_usage(self) -> _builtins.float:
         """
-        The total of usage.
+        (Float) The total of usage.
         """
         return pulumi.get(self, "total_usage")
 
@@ -1184,7 +1298,7 @@ class GetQuotasQuotaResult(dict):
     @pulumi.getter(name="unadjustableDetail")
     def unadjustable_detail(self) -> _builtins.str:
         """
-        The unadjustable detail.
+        (String) The unadjustable detail.
         """
         return pulumi.get(self, "unadjustable_detail")
 
@@ -1206,19 +1320,22 @@ class GetTemplateApplicationsApplicationResult(dict):
                  quota_category: _builtins.str,
                  reason: _builtins.str):
         """
-        :param Sequence[_builtins.str] aliyun_uids: The list of Alibaba Cloud accounts (primary accounts) of the resource directory members to which the quota is applied.> Only 50 members can apply for quota increase in batch at a time. For more information about the members of the resource directory, see Query the list of all members in the resource directory.
-        :param _builtins.str apply_time: The UTC time of the quota increase application.
+        :param Sequence[_builtins.str] aliyun_uids: (List) The list of Alibaba Cloud accounts (primary accounts) of the resource directory members to which the quota is applied.> Only 50 members can apply for quota increase in batch at a time. For more information about the members of the resource directory, see Query the list of all members in the resource directory.
+        :param _builtins.str apply_time: (String) The UTC time of the quota increase application.
         :param Sequence['GetTemplateApplicationsApplicationAuditStatusVoArgs'] audit_status_vos: Quantity of requisitions in different approval statuses.
         :param _builtins.str batch_quota_application_id: The ID of the quota application batch.
-        :param _builtins.float desire_value: The value of the quota request.> The quota request is approved by the technical support of each cloud service. If you want to increase the chance of passing, please fill in a reasonable application value and detailed application reasons when applying for quota.
+        :param _builtins.float desire_value: (Float) The value of the quota request.> The quota request is approved by the technical support of each cloud service. If you want to increase the chance of passing, please fill in a reasonable application value and detailed application reasons when applying for quota.
         :param Sequence['GetTemplateApplicationsApplicationDimensionArgs'] dimensions: Quota dimension.
-        :param _builtins.str effective_time: The UTC time when the quota takes effect. This parameter applies only to the equity quota (WhiteListLabel).> If the current account does not select the effective time, the default is the submission time.
-        :param _builtins.str expire_time: The UTC time when the quota expires. This parameter applies only to the equity quota (WhiteListLabel).> If No Expiration Time is selected for the current account, the expiration time is 99 years from the effective time of the current quota.
-        :param _builtins.str id: The ID of the quota application batch.
+        :param _builtins.str effective_time: (String) The UTC time when the quota takes effect. This parameter applies only to the equity quota (WhiteListLabel).> If the current account does not select the effective time, the default is the submission time.
+        :param _builtins.str expire_time: (String) The UTC time when the quota expires. This parameter applies only to the equity quota (WhiteListLabel).> If No Expiration Time is selected for the current account, the expiration time is 99 years from the effective time of the current quota.
+        :param _builtins.str id: (String) The ID of the quota application batch.
         :param _builtins.str product_code: Cloud service name abbreviation.> For more information about cloud services that support quota centers, see Cloud services that support quota centers.
         :param _builtins.str quota_action_code: The quota ID.
-        :param _builtins.str quota_category: The quota type. Value: `CommonQuota`, `FlowControl` and `WhiteListLabel`.
-        :param _builtins.str reason: Reason for quota application.> The quota request is approved by the technical support of each cloud service. If you want to increase the chance of passing, please fill in a reasonable application value and detailed application reasons when applying for quota.
+        :param _builtins.str quota_category: The quota type. Supported values:
+               - `CommonQuota`: Common quota.
+               - `FlowControl`: Flow control.
+               - `WhiteListLabel`: Whitelist label.
+        :param _builtins.str reason: (String) Reason for quota application.> The quota request is approved by the technical support of each cloud service. If you want to increase the chance of passing, please fill in a reasonable application value and detailed application reasons when applying for quota.
         """
         pulumi.set(__self__, "aliyun_uids", aliyun_uids)
         pulumi.set(__self__, "apply_time", apply_time)
@@ -1238,7 +1355,7 @@ class GetTemplateApplicationsApplicationResult(dict):
     @pulumi.getter(name="aliyunUids")
     def aliyun_uids(self) -> Sequence[_builtins.str]:
         """
-        The list of Alibaba Cloud accounts (primary accounts) of the resource directory members to which the quota is applied.> Only 50 members can apply for quota increase in batch at a time. For more information about the members of the resource directory, see Query the list of all members in the resource directory.
+        (List) The list of Alibaba Cloud accounts (primary accounts) of the resource directory members to which the quota is applied.> Only 50 members can apply for quota increase in batch at a time. For more information about the members of the resource directory, see Query the list of all members in the resource directory.
         """
         return pulumi.get(self, "aliyun_uids")
 
@@ -1246,7 +1363,7 @@ class GetTemplateApplicationsApplicationResult(dict):
     @pulumi.getter(name="applyTime")
     def apply_time(self) -> _builtins.str:
         """
-        The UTC time of the quota increase application.
+        (String) The UTC time of the quota increase application.
         """
         return pulumi.get(self, "apply_time")
 
@@ -1270,7 +1387,7 @@ class GetTemplateApplicationsApplicationResult(dict):
     @pulumi.getter(name="desireValue")
     def desire_value(self) -> _builtins.float:
         """
-        The value of the quota request.> The quota request is approved by the technical support of each cloud service. If you want to increase the chance of passing, please fill in a reasonable application value and detailed application reasons when applying for quota.
+        (Float) The value of the quota request.> The quota request is approved by the technical support of each cloud service. If you want to increase the chance of passing, please fill in a reasonable application value and detailed application reasons when applying for quota.
         """
         return pulumi.get(self, "desire_value")
 
@@ -1286,7 +1403,7 @@ class GetTemplateApplicationsApplicationResult(dict):
     @pulumi.getter(name="effectiveTime")
     def effective_time(self) -> _builtins.str:
         """
-        The UTC time when the quota takes effect. This parameter applies only to the equity quota (WhiteListLabel).> If the current account does not select the effective time, the default is the submission time.
+        (String) The UTC time when the quota takes effect. This parameter applies only to the equity quota (WhiteListLabel).> If the current account does not select the effective time, the default is the submission time.
         """
         return pulumi.get(self, "effective_time")
 
@@ -1294,7 +1411,7 @@ class GetTemplateApplicationsApplicationResult(dict):
     @pulumi.getter(name="expireTime")
     def expire_time(self) -> _builtins.str:
         """
-        The UTC time when the quota expires. This parameter applies only to the equity quota (WhiteListLabel).> If No Expiration Time is selected for the current account, the expiration time is 99 years from the effective time of the current quota.
+        (String) The UTC time when the quota expires. This parameter applies only to the equity quota (WhiteListLabel).> If No Expiration Time is selected for the current account, the expiration time is 99 years from the effective time of the current quota.
         """
         return pulumi.get(self, "expire_time")
 
@@ -1302,7 +1419,7 @@ class GetTemplateApplicationsApplicationResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the quota application batch.
+        (String) The ID of the quota application batch.
         """
         return pulumi.get(self, "id")
 
@@ -1326,7 +1443,10 @@ class GetTemplateApplicationsApplicationResult(dict):
     @pulumi.getter(name="quotaCategory")
     def quota_category(self) -> _builtins.str:
         """
-        The quota type. Value: `CommonQuota`, `FlowControl` and `WhiteListLabel`.
+        The quota type. Supported values:
+        - `CommonQuota`: Common quota.
+        - `FlowControl`: Flow control.
+        - `WhiteListLabel`: Whitelist label.
         """
         return pulumi.get(self, "quota_category")
 
@@ -1334,7 +1454,7 @@ class GetTemplateApplicationsApplicationResult(dict):
     @pulumi.getter
     def reason(self) -> _builtins.str:
         """
-        Reason for quota application.> The quota request is approved by the technical support of each cloud service. If you want to increase the chance of passing, please fill in a reasonable application value and detailed application reasons when applying for quota.
+        (String) Reason for quota application.> The quota request is approved by the technical support of each cloud service. If you want to increase the chance of passing, please fill in a reasonable application value and detailed application reasons when applying for quota.
         """
         return pulumi.get(self, "reason")
 
@@ -1345,8 +1465,8 @@ class GetTemplateApplicationsApplicationAuditStatusVoResult(dict):
                  count: _builtins.int,
                  status: _builtins.str):
         """
-        :param _builtins.int count: Approval document quantity.
-        :param _builtins.str status: The approval status of the quota promotion application. Value:-Disagree: reject.-Approve: approved.-Process: under review.-Cancel: Closed.
+        :param _builtins.int count: (Int) Approval document quantity.
+        :param _builtins.str status: (String) The approval status of the quota promotion application. Value:-Disagree: reject.-Approve: approved.-Process: under review.-Cancel: Closed.
         """
         pulumi.set(__self__, "count", count)
         pulumi.set(__self__, "status", status)
@@ -1355,7 +1475,7 @@ class GetTemplateApplicationsApplicationAuditStatusVoResult(dict):
     @pulumi.getter
     def count(self) -> _builtins.int:
         """
-        Approval document quantity.
+        (Int) Approval document quantity.
         """
         return pulumi.get(self, "count")
 
@@ -1363,7 +1483,7 @@ class GetTemplateApplicationsApplicationAuditStatusVoResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The approval status of the quota promotion application. Value:-Disagree: reject.-Approve: approved.-Process: under review.-Cancel: Closed.
+        (String) The approval status of the quota promotion application. Value:-Disagree: reject.-Approve: approved.-Process: under review.-Cancel: Closed.
         """
         return pulumi.get(self, "status")
 
@@ -1374,8 +1494,8 @@ class GetTemplateApplicationsApplicationDimensionResult(dict):
                  key: _builtins.str,
                  value: _builtins.str):
         """
-        :param _builtins.str key: Quota dimension Key.
-        :param _builtins.str value: Quota dimension Value.
+        :param _builtins.str key: (String) Quota dimension Key.
+        :param _builtins.str value: (String) Quota dimension Value.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "value", value)
@@ -1384,7 +1504,7 @@ class GetTemplateApplicationsApplicationDimensionResult(dict):
     @pulumi.getter
     def key(self) -> _builtins.str:
         """
-        Quota dimension Key.
+        (String) Quota dimension Key.
         """
         return pulumi.get(self, "key")
 
@@ -1392,7 +1512,7 @@ class GetTemplateApplicationsApplicationDimensionResult(dict):
     @pulumi.getter
     def value(self) -> _builtins.str:
         """
-        Quota dimension Value.
+        (String) Quota dimension Value.
         """
         return pulumi.get(self, "value")
 

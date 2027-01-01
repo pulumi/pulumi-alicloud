@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Esa.Outputs
     public sealed class GetHttpsBasicConfigurationsConfigurationResult
     {
         /// <summary>
-        /// Custom cipher suite, indicating the specific encryption algorithm selected when CiphersuiteGroup is set to custom.
+        /// (String) Custom cipher suite, indicating the specific encryption algorithm selected when CiphersuiteGroup is set to custom.
         /// </summary>
         public readonly string Ciphersuite;
         /// <summary>
-        /// Cipher suite group.
+        /// (String) Cipher suite group.
         /// </summary>
         public readonly string CiphersuiteGroup;
         /// <summary>
@@ -30,31 +30,31 @@ namespace Pulumi.AliCloud.Esa.Outputs
         /// </summary>
         public readonly string ConfigType;
         /// <summary>
-        /// Whether to enable HTTP2.
+        /// (String) Whether to enable HTTP2.
         /// </summary>
         public readonly string Http2;
         /// <summary>
-        /// Whether to enable HTTP3.
+        /// (String) Whether to enable HTTP3.
         /// </summary>
         public readonly string Http3;
         /// <summary>
-        /// Whether to enable HTTPS.
+        /// (String) Whether to enable HTTPS.
         /// </summary>
         public readonly string Https;
         /// <summary>
-        /// The ID of the Https Basic Configuration.
+        /// (String) The ID of the Https Basic Configuration.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Whether to enable OCSP.
+        /// (String) Whether to enable OCSP.
         /// </summary>
         public readonly string OcspStapling;
         /// <summary>
-        /// Rule content.
+        /// (String) Rule content.
         /// </summary>
         public readonly string Rule;
         /// <summary>
-        /// Rule switch.
+        /// (String) Rule switch.
         /// </summary>
         public readonly string RuleEnable;
         /// <summary>
@@ -62,23 +62,23 @@ namespace Pulumi.AliCloud.Esa.Outputs
         /// </summary>
         public readonly string RuleName;
         /// <summary>
-        /// The rule execution order prioritizes lower numerical values.
+        /// (Int) The rule execution order prioritizes lower numerical values.
         /// </summary>
         public readonly int Sequence;
         /// <summary>
-        /// Whether to enable TLS1.0.
+        /// (String) Whether to enable TLS1.0.
         /// </summary>
         public readonly string Tls10;
         /// <summary>
-        /// Whether to enable TLS1.1.
+        /// (String) Whether to enable TLS1.1.
         /// </summary>
         public readonly string Tls11;
         /// <summary>
-        /// Whether to enable TLS1.2.
+        /// (String) Whether to enable TLS1.2.
         /// </summary>
         public readonly string Tls12;
         /// <summary>
-        /// Whether to enable TLS1.3.
+        /// (String) Whether to enable TLS1.3.
         /// </summary>
         public readonly string Tls13;
 

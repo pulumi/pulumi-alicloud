@@ -13,7 +13,7 @@ namespace Pulumi.AliCloud.Apig.Inputs
     public sealed class RouteMatchPathArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The matching rule for the query parameter. Valid values: Exact (exact match), Prefix (prefix match), and Regex (regular expression match).
+        /// The matching rule for the query parameter. Valid values: `Exact` (exact match), Prefix (prefix match), and Regex (regular expression match).
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }

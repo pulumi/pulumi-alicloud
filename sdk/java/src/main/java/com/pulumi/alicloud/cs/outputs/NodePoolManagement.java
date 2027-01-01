@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class NodePoolManagement {
     /**
-     * @return Whether to enable automatic repair. Valid values: `true`: Automatic repair. `false`: not automatically repaired. When `autoRepair` is `true`, this feature requires the `node-lifecycle-controller` and `ack-node-problem-detector` addons to be installed; see csKubernetesAddon for installation.
+     * @return Whether to enable automatic repair. Valid values: `true`: Automatic repair. `false`: not automatically repaired. Setting it to `false` suspends automatic repair without clearing the bound policy: `auto_repair_policy.auto_repair_policy_id` is retained, the policy just stops taking effect, and the policy no longer reports this node pool in `resourceIds` when it is queried. Turning `autoRepair` back on makes the retained policy take effect again. When `autoRepair` is `true`, this feature requires the `node-lifecycle-controller` add-on at version `v2.3.13-b581b592` or later and the `ack-node-problem-detector` add-on at version `1.2.41` or later; the service validates the installed versions and the error message contains the required minimum when an add-on is missing or too old. See `csKubernetesAddon` for installation.
      * 
      */
     private @Nullable Boolean autoRepair;
@@ -46,17 +46,17 @@ public final class NodePoolManagement {
      */
     private @Nullable NodePoolManagementAutoVulFixPolicy autoVulFixPolicy;
     /**
-     * @return Specifies whether to enable the managed node pool feature. Valid values: `true`: enables the managed node pool feature. `false`: disables the managed node pool feature. Other parameters in this section take effect only when you specify enable=true.
+     * @return Specifies whether to enable the managed node pool feature. Valid values: `true`: enables the managed node pool feature. `false`: disables the managed node pool feature. Other parameters in this section take effect only when you specify enable=true. Default Value: `true`.
      * 
      */
     private @Nullable Boolean enable;
     /**
-     * @return Maximum number of unavailable nodes. Default value: 1. Value range:&#92;[1,1000&#92;].
+     * @return Maximum number of unavailable nodes. Default value: `1`. Value range:&#92;[1,1000&#92;].
      * 
      */
     private @Nullable Integer maxUnavailable;
     /**
-     * @return Number of additional nodes. You have to specify one of surge, surge_percentage.
+     * @return Number of additional nodes. You have to specify one of surge, `surgePercentage`.
      * 
      * @deprecated Field &#39;surge&#39; has been deprecated from provider version 1.219.0. Number of additional nodes. You have to specify one of surge, surge_percentage.
      * 
@@ -64,7 +64,7 @@ public final class NodePoolManagement {
     @Deprecated
     private @Nullable Integer surge;
     /**
-     * @return Proportion of additional nodes. You have to specify one of surge, surge_percentage.
+     * @return Proportion of additional nodes. You have to specify one of surge, `surgePercentage`.
      * 
      * @deprecated Field &#39;surge_percentage&#39; has been deprecated from provider version 1.219.0. Proportion of additional nodes. You have to specify one of surge, surge_percentage.
      * 
@@ -74,7 +74,7 @@ public final class NodePoolManagement {
 
     private NodePoolManagement() {}
     /**
-     * @return Whether to enable automatic repair. Valid values: `true`: Automatic repair. `false`: not automatically repaired. When `autoRepair` is `true`, this feature requires the `node-lifecycle-controller` and `ack-node-problem-detector` addons to be installed; see csKubernetesAddon for installation.
+     * @return Whether to enable automatic repair. Valid values: `true`: Automatic repair. `false`: not automatically repaired. Setting it to `false` suspends automatic repair without clearing the bound policy: `auto_repair_policy.auto_repair_policy_id` is retained, the policy just stops taking effect, and the policy no longer reports this node pool in `resourceIds` when it is queried. Turning `autoRepair` back on makes the retained policy take effect again. When `autoRepair` is `true`, this feature requires the `node-lifecycle-controller` add-on at version `v2.3.13-b581b592` or later and the `ack-node-problem-detector` add-on at version `1.2.41` or later; the service validates the installed versions and the error message contains the required minimum when an add-on is missing or too old. See `csKubernetesAddon` for installation.
      * 
      */
     public Optional<Boolean> autoRepair() {
@@ -116,21 +116,21 @@ public final class NodePoolManagement {
         return Optional.ofNullable(this.autoVulFixPolicy);
     }
     /**
-     * @return Specifies whether to enable the managed node pool feature. Valid values: `true`: enables the managed node pool feature. `false`: disables the managed node pool feature. Other parameters in this section take effect only when you specify enable=true.
+     * @return Specifies whether to enable the managed node pool feature. Valid values: `true`: enables the managed node pool feature. `false`: disables the managed node pool feature. Other parameters in this section take effect only when you specify enable=true. Default Value: `true`.
      * 
      */
     public Optional<Boolean> enable() {
         return Optional.ofNullable(this.enable);
     }
     /**
-     * @return Maximum number of unavailable nodes. Default value: 1. Value range:&#92;[1,1000&#92;].
+     * @return Maximum number of unavailable nodes. Default value: `1`. Value range:&#92;[1,1000&#92;].
      * 
      */
     public Optional<Integer> maxUnavailable() {
         return Optional.ofNullable(this.maxUnavailable);
     }
     /**
-     * @return Number of additional nodes. You have to specify one of surge, surge_percentage.
+     * @return Number of additional nodes. You have to specify one of surge, `surgePercentage`.
      * 
      * @deprecated Field &#39;surge&#39; has been deprecated from provider version 1.219.0. Number of additional nodes. You have to specify one of surge, surge_percentage.
      * 
@@ -140,7 +140,7 @@ public final class NodePoolManagement {
         return Optional.ofNullable(this.surge);
     }
     /**
-     * @return Proportion of additional nodes. You have to specify one of surge, surge_percentage.
+     * @return Proportion of additional nodes. You have to specify one of surge, `surgePercentage`.
      * 
      * @deprecated Field &#39;surge_percentage&#39; has been deprecated from provider version 1.219.0. Proportion of additional nodes. You have to specify one of surge, surge_percentage.
      * 

@@ -18,7 +18,7 @@ namespace Pulumi.AliCloud.Cms.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEventNotifyPoliciesPolicySubscriptionWorkspaceFilterSettingTagSelectorResult> TagSelectors;
         /// <summary>
-        /// The list of workspace UUIDs.
+        /// (List) The list of workspace UUIDs.
         /// </summary>
         public readonly ImmutableArray<string> WorkspaceUuids;
 

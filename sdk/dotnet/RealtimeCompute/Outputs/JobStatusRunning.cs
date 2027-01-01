@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.RealtimeCompute.Outputs
     public sealed class JobStatusRunning
     {
         /// <summary>
-        /// Number of job restarts
+        /// (Int) Number of job restarts
         /// </summary>
         public readonly int? ObservedFlinkJobRestarts;
         /// <summary>
-        /// Flink job status
+        /// (String) Flink job status
         /// </summary>
         public readonly string? ObservedFlinkJobStatus;
 

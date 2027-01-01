@@ -95,15 +95,15 @@ class _HandshakeState:
         """
         Input properties used for looking up and filtering Handshake resources.
 
-        :param pulumi.Input[_builtins.str] create_time: The time when the invitation was created. The time is displayed in UTC.
-        :param pulumi.Input[_builtins.str] expire_time: The time when the invitation expires. The time is displayed in UTC.
-        :param pulumi.Input[_builtins.str] master_account_id: The ID of the management account of the resource directory.
-        :param pulumi.Input[_builtins.str] master_account_name: The name of the management account of the resource directory.
-        :param pulumi.Input[_builtins.str] modify_time: The time when the invitation was modified. The time is displayed in UTC.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the invitation was created. The time is displayed in UTC.
+        :param pulumi.Input[_builtins.str] expire_time: (String) The time when the invitation expires. The time is displayed in UTC.
+        :param pulumi.Input[_builtins.str] master_account_id: (String) The ID of the management account of the resource directory.
+        :param pulumi.Input[_builtins.str] master_account_name: (String) The name of the management account of the resource directory.
+        :param pulumi.Input[_builtins.str] modify_time: (String) The time when the invitation was modified. The time is displayed in UTC.
         :param pulumi.Input[_builtins.str] note: The description of the invitation.
                The description can be up to 1,024 characters in length.
-        :param pulumi.Input[_builtins.str] resource_directory_id: The ID of the resource directory.
-        :param pulumi.Input[_builtins.str] status: The status of the invitation.
+        :param pulumi.Input[_builtins.str] resource_directory_id: (String) The ID of the resource directory.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the invitation.
         :param pulumi.Input[_builtins.str] target_entity: The ID or logon email address of the account that you want to invite.
         :param pulumi.Input[_builtins.str] target_type: The type of the invited account. Valid values:
                
@@ -135,7 +135,7 @@ class _HandshakeState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the invitation was created. The time is displayed in UTC.
+        (String) The time when the invitation was created. The time is displayed in UTC.
         """
         return pulumi.get(self, "create_time")
 
@@ -147,7 +147,7 @@ class _HandshakeState:
     @pulumi.getter(name="expireTime")
     def expire_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the invitation expires. The time is displayed in UTC.
+        (String) The time when the invitation expires. The time is displayed in UTC.
         """
         return pulumi.get(self, "expire_time")
 
@@ -159,7 +159,7 @@ class _HandshakeState:
     @pulumi.getter(name="masterAccountId")
     def master_account_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the management account of the resource directory.
+        (String) The ID of the management account of the resource directory.
         """
         return pulumi.get(self, "master_account_id")
 
@@ -171,7 +171,7 @@ class _HandshakeState:
     @pulumi.getter(name="masterAccountName")
     def master_account_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the management account of the resource directory.
+        (String) The name of the management account of the resource directory.
         """
         return pulumi.get(self, "master_account_name")
 
@@ -183,7 +183,7 @@ class _HandshakeState:
     @pulumi.getter(name="modifyTime")
     def modify_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the invitation was modified. The time is displayed in UTC.
+        (String) The time when the invitation was modified. The time is displayed in UTC.
         """
         return pulumi.get(self, "modify_time")
 
@@ -208,7 +208,7 @@ class _HandshakeState:
     @pulumi.getter(name="resourceDirectoryId")
     def resource_directory_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the resource directory.
+        (String) The ID of the resource directory.
         """
         return pulumi.get(self, "resource_directory_id")
 
@@ -220,7 +220,7 @@ class _HandshakeState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the invitation.
+        (String) The status of the invitation.
         """
         return pulumi.get(self, "status")
 
@@ -420,15 +420,15 @@ class Handshake(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: The time when the invitation was created. The time is displayed in UTC.
-        :param pulumi.Input[_builtins.str] expire_time: The time when the invitation expires. The time is displayed in UTC.
-        :param pulumi.Input[_builtins.str] master_account_id: The ID of the management account of the resource directory.
-        :param pulumi.Input[_builtins.str] master_account_name: The name of the management account of the resource directory.
-        :param pulumi.Input[_builtins.str] modify_time: The time when the invitation was modified. The time is displayed in UTC.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the invitation was created. The time is displayed in UTC.
+        :param pulumi.Input[_builtins.str] expire_time: (String) The time when the invitation expires. The time is displayed in UTC.
+        :param pulumi.Input[_builtins.str] master_account_id: (String) The ID of the management account of the resource directory.
+        :param pulumi.Input[_builtins.str] master_account_name: (String) The name of the management account of the resource directory.
+        :param pulumi.Input[_builtins.str] modify_time: (String) The time when the invitation was modified. The time is displayed in UTC.
         :param pulumi.Input[_builtins.str] note: The description of the invitation.
                The description can be up to 1,024 characters in length.
-        :param pulumi.Input[_builtins.str] resource_directory_id: The ID of the resource directory.
-        :param pulumi.Input[_builtins.str] status: The status of the invitation.
+        :param pulumi.Input[_builtins.str] resource_directory_id: (String) The ID of the resource directory.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the invitation.
         :param pulumi.Input[_builtins.str] target_entity: The ID or logon email address of the account that you want to invite.
         :param pulumi.Input[_builtins.str] target_type: The type of the invited account. Valid values:
                
@@ -481,7 +481,7 @@ class Handshake(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when the invitation was created. The time is displayed in UTC.
+        (String) The time when the invitation was created. The time is displayed in UTC.
         """
         return pulumi.get(self, "create_time")
 
@@ -489,7 +489,7 @@ class Handshake(pulumi.CustomResource):
     @pulumi.getter(name="expireTime")
     def expire_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when the invitation expires. The time is displayed in UTC.
+        (String) The time when the invitation expires. The time is displayed in UTC.
         """
         return pulumi.get(self, "expire_time")
 
@@ -497,7 +497,7 @@ class Handshake(pulumi.CustomResource):
     @pulumi.getter(name="masterAccountId")
     def master_account_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the management account of the resource directory.
+        (String) The ID of the management account of the resource directory.
         """
         return pulumi.get(self, "master_account_id")
 
@@ -505,7 +505,7 @@ class Handshake(pulumi.CustomResource):
     @pulumi.getter(name="masterAccountName")
     def master_account_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the management account of the resource directory.
+        (String) The name of the management account of the resource directory.
         """
         return pulumi.get(self, "master_account_name")
 
@@ -513,7 +513,7 @@ class Handshake(pulumi.CustomResource):
     @pulumi.getter(name="modifyTime")
     def modify_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when the invitation was modified. The time is displayed in UTC.
+        (String) The time when the invitation was modified. The time is displayed in UTC.
         """
         return pulumi.get(self, "modify_time")
 
@@ -530,7 +530,7 @@ class Handshake(pulumi.CustomResource):
     @pulumi.getter(name="resourceDirectoryId")
     def resource_directory_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the resource directory.
+        (String) The ID of the resource directory.
         """
         return pulumi.get(self, "resource_directory_id")
 
@@ -538,7 +538,7 @@ class Handshake(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the invitation.
+        (String) The status of the invitation.
         """
         return pulumi.get(self, "status")
 

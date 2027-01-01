@@ -138,7 +138,7 @@ namespace Pulumi.AliCloud.Sae
         public Output<string> AppId { get; private set; } = null!;
 
         /// <summary>
-        /// Use designated private network SLBs that have been purchased to support non-shared instances.
+        /// (String) Use designated private network SLBs that have been purchased to support non-shared instances.
         /// </summary>
         [Output("intranetIp")]
         public Output<string> IntranetIp { get; private set; } = null!;
@@ -240,7 +240,7 @@ namespace Pulumi.AliCloud.Sae
         public Input<string>? AppId { get; set; }
 
         /// <summary>
-        /// Use designated private network SLBs that have been purchased to support non-shared instances.
+        /// (String) Use designated private network SLBs that have been purchased to support non-shared instances.
         /// </summary>
         [Input("intranetIp")]
         public Input<string>? IntranetIp { get; set; }

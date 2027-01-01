@@ -67,15 +67,15 @@ import * as utilities from "../utilities";
  *     operationMetadata: {
  *         operationStartTime: "1681281179000",
  *         operationEndTime: "1681367579000",
- *         resources: pulumi.interpolate`    {
- *       \"Type\": \"ResourceIds\",
- *       \"RegionId\": \"cn-hangzhou\",
- *       \"ResourceIds\": {
- *       \"ALIYUN::ECS::INSTANCE\": [
- *         \"${defaultInstance.id}\"
- *         ]
- *       } 
- *     }
+ *         resources: pulumi.interpolate`{
+ *   \"Type\": \"ResourceIds\",
+ *   \"RegionId\": \"cn-hangzhou\",
+ *   \"ResourceIds\": {
+ *   \"ALIYUN::ECS::INSTANCE\": [
+ *     \"${defaultInstance.id}\"
+ *     ]
+ *   }
+ * }
  * `,
  *     },
  *     tags: {
@@ -151,7 +151,7 @@ export class NestServiceInstance extends pulumi.CustomResource {
      */
     declare public readonly operationMetadata: pulumi.Output<outputs.compute.NestServiceInstanceOperationMetadata>;
     /**
-     * The parameters entered by the deployment service instance.
+     * The deployment parameters of the service instance, in JSON format. The keys are the parameters defined by the service template, such as `RegionId`, `VpcId`, `VSwitchId`, `SecurityGroupId`, `ZoneId`, `InstanceType`, `SystemDiskSize`, `DataDiskSize`, `Count` and `Password`. If the service instance contains deployment region information, set `RegionId` in the parameters. For example, `{"RegionId":"cn-hangzhou","ZoneId":"cn-hangzhou-i","VpcId":"vpc-xxx","VSwitchId":"vsw-xxx","SecurityGroupId":"sg-xxx","InstanceType":"ecs.g6.large","SystemDiskSize":40,"Count":2}`.
      */
     declare public readonly parameters: pulumi.Output<string | undefined>;
     /**
@@ -179,7 +179,7 @@ export class NestServiceInstance extends pulumi.CustomResource {
      */
     declare public readonly specificationName: pulumi.Output<string | undefined>;
     /**
-     * The status of the Service Instance.
+     * (String) The status of the Service Instance.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -267,7 +267,7 @@ export interface NestServiceInstanceState {
      */
     operationMetadata?: pulumi.Input<inputs.compute.NestServiceInstanceOperationMetadata | undefined>;
     /**
-     * The parameters entered by the deployment service instance.
+     * The deployment parameters of the service instance, in JSON format. The keys are the parameters defined by the service template, such as `RegionId`, `VpcId`, `VSwitchId`, `SecurityGroupId`, `ZoneId`, `InstanceType`, `SystemDiskSize`, `DataDiskSize`, `Count` and `Password`. If the service instance contains deployment region information, set `RegionId` in the parameters. For example, `{"RegionId":"cn-hangzhou","ZoneId":"cn-hangzhou-i","VpcId":"vpc-xxx","VSwitchId":"vsw-xxx","SecurityGroupId":"sg-xxx","InstanceType":"ecs.g6.large","SystemDiskSize":40,"Count":2}`.
      */
     parameters?: pulumi.Input<string | undefined>;
     /**
@@ -295,7 +295,7 @@ export interface NestServiceInstanceState {
      */
     specificationName?: pulumi.Input<string | undefined>;
     /**
-     * The status of the Service Instance.
+     * (String) The status of the Service Instance.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -329,7 +329,7 @@ export interface NestServiceInstanceArgs {
      */
     operationMetadata?: pulumi.Input<inputs.compute.NestServiceInstanceOperationMetadata | undefined>;
     /**
-     * The parameters entered by the deployment service instance.
+     * The deployment parameters of the service instance, in JSON format. The keys are the parameters defined by the service template, such as `RegionId`, `VpcId`, `VSwitchId`, `SecurityGroupId`, `ZoneId`, `InstanceType`, `SystemDiskSize`, `DataDiskSize`, `Count` and `Password`. If the service instance contains deployment region information, set `RegionId` in the parameters. For example, `{"RegionId":"cn-hangzhou","ZoneId":"cn-hangzhou-i","VpcId":"vpc-xxx","VSwitchId":"vsw-xxx","SecurityGroupId":"sg-xxx","InstanceType":"ecs.g6.large","SystemDiskSize":40,"Count":2}`.
      */
     parameters?: pulumi.Input<string | undefined>;
     /**

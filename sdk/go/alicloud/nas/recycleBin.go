@@ -16,7 +16,7 @@ import (
 //
 // For information about File Storage (NAS) Recycle Bin and how to use it, see [What is Recycle Bin](https://www.alibabacloud.com/help/en/doc-detail/264185.html).
 //
-// > **NOTE:** Available in v1.155.0+.
+// > **NOTE:** Available since v1.155.0+.
 //
 // ## Example Usage
 //
@@ -79,7 +79,7 @@ type RecycleBin struct {
 	FileSystemId pulumi.StringOutput `pulumi:"fileSystemId"`
 	// The period for which the files in the recycle bin are retained. Unit: days. Valid values: `1` to `180`.
 	ReservedDays pulumi.IntOutput `pulumi:"reservedDays"`
-	// The status of the recycle bin.
+	// (String) The status of the recycle bin.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -120,7 +120,7 @@ type recycleBinState struct {
 	FileSystemId *string `pulumi:"fileSystemId"`
 	// The period for which the files in the recycle bin are retained. Unit: days. Valid values: `1` to `180`.
 	ReservedDays *int `pulumi:"reservedDays"`
-	// The status of the recycle bin.
+	// (String) The status of the recycle bin.
 	Status *string `pulumi:"status"`
 }
 
@@ -129,7 +129,7 @@ type RecycleBinState struct {
 	FileSystemId pulumi.StringPtrInput
 	// The period for which the files in the recycle bin are retained. Unit: days. Valid values: `1` to `180`.
 	ReservedDays pulumi.IntPtrInput
-	// The status of the recycle bin.
+	// (String) The status of the recycle bin.
 	Status pulumi.StringPtrInput
 }
 
@@ -255,7 +255,7 @@ func (o RecycleBinOutput) ReservedDays() pulumi.IntOutput {
 	return o.ApplyT(func(v *RecycleBin) pulumi.IntOutput { return v.ReservedDays }).(pulumi.IntOutput)
 }
 
-// The status of the recycle bin.
+// (String) The status of the recycle bin.
 func (o RecycleBinOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *RecycleBin) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

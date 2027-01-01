@@ -14,22 +14,22 @@ import java.util.Objects;
 @CustomType
 public final class GetTrafficMirrorSessionsSession {
     /**
-     * @return Indicates whether traffic mirror sessions are enabled. default to `false`.
+     * @return Specifies whether to enable traffic mirror sessions. default to `false`.
      * 
      */
     private Boolean enabled;
     /**
-     * @return The ID of the Traffic Mirror Session.
+     * @return (String) The ID of the Traffic Mirror Session.
      * 
      */
     private String id;
     /**
-     * @return The maximum transmission unit (MTU).
+     * @return (Int) The maximum transmission unit (MTU).
      * 
      */
     private Integer packetLength;
     /**
-     * @return The priority of the traffic mirror session. A smaller value indicates a higher priority.
+     * @return The priority of the traffic mirror session. Valid values: `1` to `32766`. A smaller value indicates a higher priority. You cannot specify the same priority for traffic mirror sessions that are created in the same region with the same Alibaba Cloud account.
      * 
      */
     private Integer priority;
@@ -44,27 +44,27 @@ public final class GetTrafficMirrorSessionsSession {
      */
     private String trafficMirrorFilterId;
     /**
-     * @return The state of the traffic mirror session. Valid values: `Normal` or `FinancialLocked`. `Normal`: working as expected. `FinancialLocked`: locked due to overdue payments.
+     * @return (String) The state of the traffic mirror session. Valid values: `Normal` or `FinancialLocked`. `Normal`: working as expected. `FinancialLocked`: locked due to overdue payments.
      * 
      */
     private String trafficMirrorSessionBusinessStatus;
     /**
-     * @return The description of the traffic mirror session.
+     * @return (String) The description of the traffic mirror session.
      * 
      */
     private String trafficMirrorSessionDescription;
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     private String trafficMirrorSessionId;
     /**
-     * @return The name of the traffic mirror session.
+     * @return The name of the traffic mirror session. The name must be `2` to `128` characters in length and can contain digits, underscores (_), and hyphens (-). It must start with a letter.
      * 
      */
     private String trafficMirrorSessionName;
     /**
-     * @return The ID of the mirror source.
+     * @return (List) The ID of the mirror source.
      * 
      */
     private List<String> trafficMirrorSourceIds;
@@ -74,40 +74,40 @@ public final class GetTrafficMirrorSessionsSession {
      */
     private String trafficMirrorTargetId;
     /**
-     * @return The type of the mirror destination. Valid values: `NetworkInterface` or `SLB`. `NetworkInterface`: an ENI. `SLB`: an internal-facing SLB instance
+     * @return (String) The type of the mirror destination. Valid values: `NetworkInterface` or `SLB`. `NetworkInterface`: an ENI. `SLB`: an internal-facing SLB instance
      * 
      */
     private String trafficMirrorTargetType;
     /**
-     * @return You can specify VNIs to distinguish different mirrored traffic.
+     * @return (Int) You can specify VNIs to distinguish different mirrored traffic.
      * 
      */
     private Integer virtualNetworkId;
 
     private GetTrafficMirrorSessionsSession() {}
     /**
-     * @return Indicates whether traffic mirror sessions are enabled. default to `false`.
+     * @return Specifies whether to enable traffic mirror sessions. default to `false`.
      * 
      */
     public Boolean enabled() {
         return this.enabled;
     }
     /**
-     * @return The ID of the Traffic Mirror Session.
+     * @return (String) The ID of the Traffic Mirror Session.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The maximum transmission unit (MTU).
+     * @return (Int) The maximum transmission unit (MTU).
      * 
      */
     public Integer packetLength() {
         return this.packetLength;
     }
     /**
-     * @return The priority of the traffic mirror session. A smaller value indicates a higher priority.
+     * @return The priority of the traffic mirror session. Valid values: `1` to `32766`. A smaller value indicates a higher priority. You cannot specify the same priority for traffic mirror sessions that are created in the same region with the same Alibaba Cloud account.
      * 
      */
     public Integer priority() {
@@ -128,35 +128,35 @@ public final class GetTrafficMirrorSessionsSession {
         return this.trafficMirrorFilterId;
     }
     /**
-     * @return The state of the traffic mirror session. Valid values: `Normal` or `FinancialLocked`. `Normal`: working as expected. `FinancialLocked`: locked due to overdue payments.
+     * @return (String) The state of the traffic mirror session. Valid values: `Normal` or `FinancialLocked`. `Normal`: working as expected. `FinancialLocked`: locked due to overdue payments.
      * 
      */
     public String trafficMirrorSessionBusinessStatus() {
         return this.trafficMirrorSessionBusinessStatus;
     }
     /**
-     * @return The description of the traffic mirror session.
+     * @return (String) The description of the traffic mirror session.
      * 
      */
     public String trafficMirrorSessionDescription() {
         return this.trafficMirrorSessionDescription;
     }
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public String trafficMirrorSessionId() {
         return this.trafficMirrorSessionId;
     }
     /**
-     * @return The name of the traffic mirror session.
+     * @return The name of the traffic mirror session. The name must be `2` to `128` characters in length and can contain digits, underscores (_), and hyphens (-). It must start with a letter.
      * 
      */
     public String trafficMirrorSessionName() {
         return this.trafficMirrorSessionName;
     }
     /**
-     * @return The ID of the mirror source.
+     * @return (List) The ID of the mirror source.
      * 
      */
     public List<String> trafficMirrorSourceIds() {
@@ -170,14 +170,14 @@ public final class GetTrafficMirrorSessionsSession {
         return this.trafficMirrorTargetId;
     }
     /**
-     * @return The type of the mirror destination. Valid values: `NetworkInterface` or `SLB`. `NetworkInterface`: an ENI. `SLB`: an internal-facing SLB instance
+     * @return (String) The type of the mirror destination. Valid values: `NetworkInterface` or `SLB`. `NetworkInterface`: an ENI. `SLB`: an internal-facing SLB instance
      * 
      */
     public String trafficMirrorTargetType() {
         return this.trafficMirrorTargetType;
     }
     /**
-     * @return You can specify VNIs to distinguish different mirrored traffic.
+     * @return (Int) You can specify VNIs to distinguish different mirrored traffic.
      * 
      */
     public Integer virtualNetworkId() {

@@ -180,23 +180,18 @@ type DiJob struct {
 	DestinationDataSourceSettings DiJobDestinationDataSourceSettingArrayOutput `pulumi:"destinationDataSourceSettings"`
 	// The type of the target data source. Enumerated values: Hologres and Hive.
 	DestinationDataSourceType pulumi.StringOutput `pulumi:"destinationDataSourceType"`
-	// Integration Task Id
+	// (Int) Integration Task Id
 	DiJobId pulumi.IntOutput `pulumi:"diJobId"`
 	// Task Name.
 	JobName pulumi.StringOutput `pulumi:"jobName"`
 	// The dimension settings of the synchronization task, including the DDL processing policy, the source and destination column data type mapping policy, and the task runtime parameters. See `jobSettings` below.
 	JobSettings DiJobJobSettingsPtrOutput `pulumi:"jobSettings"`
-	// Synchronization type, optional enumeration values are:
-	//
-	// Fulllandrealtimeincremental (full and real-time incremental)
-	//
-	// RealtimeIncremental
-	//
-	// Full
-	//
-	// Offflineincremental
-	//
-	// FullAndOfflineIncremental (full amount + offline increment)
+	// Synchronization type. Supported values:
+	// - `Fulllandrealtimeincremental`: Full and real-time incremental.
+	// - `RealtimeIncremental`: Real-time incremental.
+	// - `Full`: Full.
+	// - `Offflineincremental`: Offline incremental.
+	// - `FullAndOfflineIncremental`: Full amount plus offline incremental.
 	MigrationType pulumi.StringOutput `pulumi:"migrationType"`
 	// Project Id
 	ProjectId pulumi.IntOutput `pulumi:"projectId"`
@@ -272,23 +267,18 @@ type diJobState struct {
 	DestinationDataSourceSettings []DiJobDestinationDataSourceSetting `pulumi:"destinationDataSourceSettings"`
 	// The type of the target data source. Enumerated values: Hologres and Hive.
 	DestinationDataSourceType *string `pulumi:"destinationDataSourceType"`
-	// Integration Task Id
+	// (Int) Integration Task Id
 	DiJobId *int `pulumi:"diJobId"`
 	// Task Name.
 	JobName *string `pulumi:"jobName"`
 	// The dimension settings of the synchronization task, including the DDL processing policy, the source and destination column data type mapping policy, and the task runtime parameters. See `jobSettings` below.
 	JobSettings *DiJobJobSettings `pulumi:"jobSettings"`
-	// Synchronization type, optional enumeration values are:
-	//
-	// Fulllandrealtimeincremental (full and real-time incremental)
-	//
-	// RealtimeIncremental
-	//
-	// Full
-	//
-	// Offflineincremental
-	//
-	// FullAndOfflineIncremental (full amount + offline increment)
+	// Synchronization type. Supported values:
+	// - `Fulllandrealtimeincremental`: Full and real-time incremental.
+	// - `RealtimeIncremental`: Real-time incremental.
+	// - `Full`: Full.
+	// - `Offflineincremental`: Offline incremental.
+	// - `FullAndOfflineIncremental`: Full amount plus offline incremental.
 	MigrationType *string `pulumi:"migrationType"`
 	// Project Id
 	ProjectId *int `pulumi:"projectId"`
@@ -311,23 +301,18 @@ type DiJobState struct {
 	DestinationDataSourceSettings DiJobDestinationDataSourceSettingArrayInput
 	// The type of the target data source. Enumerated values: Hologres and Hive.
 	DestinationDataSourceType pulumi.StringPtrInput
-	// Integration Task Id
+	// (Int) Integration Task Id
 	DiJobId pulumi.IntPtrInput
 	// Task Name.
 	JobName pulumi.StringPtrInput
 	// The dimension settings of the synchronization task, including the DDL processing policy, the source and destination column data type mapping policy, and the task runtime parameters. See `jobSettings` below.
 	JobSettings DiJobJobSettingsPtrInput
-	// Synchronization type, optional enumeration values are:
-	//
-	// Fulllandrealtimeincremental (full and real-time incremental)
-	//
-	// RealtimeIncremental
-	//
-	// Full
-	//
-	// Offflineincremental
-	//
-	// FullAndOfflineIncremental (full amount + offline increment)
+	// Synchronization type. Supported values:
+	// - `Fulllandrealtimeincremental`: Full and real-time incremental.
+	// - `RealtimeIncremental`: Real-time incremental.
+	// - `Full`: Full.
+	// - `Offflineincremental`: Offline incremental.
+	// - `FullAndOfflineIncremental`: Full amount plus offline incremental.
 	MigrationType pulumi.StringPtrInput
 	// Project Id
 	ProjectId pulumi.IntPtrInput
@@ -364,17 +349,12 @@ type diJobArgs struct {
 	JobName string `pulumi:"jobName"`
 	// The dimension settings of the synchronization task, including the DDL processing policy, the source and destination column data type mapping policy, and the task runtime parameters. See `jobSettings` below.
 	JobSettings *DiJobJobSettings `pulumi:"jobSettings"`
-	// Synchronization type, optional enumeration values are:
-	//
-	// Fulllandrealtimeincremental (full and real-time incremental)
-	//
-	// RealtimeIncremental
-	//
-	// Full
-	//
-	// Offflineincremental
-	//
-	// FullAndOfflineIncremental (full amount + offline increment)
+	// Synchronization type. Supported values:
+	// - `Fulllandrealtimeincremental`: Full and real-time incremental.
+	// - `RealtimeIncremental`: Real-time incremental.
+	// - `Full`: Full.
+	// - `Offflineincremental`: Offline incremental.
+	// - `FullAndOfflineIncremental`: Full amount plus offline incremental.
 	MigrationType string `pulumi:"migrationType"`
 	// Project Id
 	ProjectId *int `pulumi:"projectId"`
@@ -402,17 +382,12 @@ type DiJobArgs struct {
 	JobName pulumi.StringInput
 	// The dimension settings of the synchronization task, including the DDL processing policy, the source and destination column data type mapping policy, and the task runtime parameters. See `jobSettings` below.
 	JobSettings DiJobJobSettingsPtrInput
-	// Synchronization type, optional enumeration values are:
-	//
-	// Fulllandrealtimeincremental (full and real-time incremental)
-	//
-	// RealtimeIncremental
-	//
-	// Full
-	//
-	// Offflineincremental
-	//
-	// FullAndOfflineIncremental (full amount + offline increment)
+	// Synchronization type. Supported values:
+	// - `Fulllandrealtimeincremental`: Full and real-time incremental.
+	// - `RealtimeIncremental`: Real-time incremental.
+	// - `Full`: Full.
+	// - `Offflineincremental`: Offline incremental.
+	// - `FullAndOfflineIncremental`: Full amount plus offline incremental.
 	MigrationType pulumi.StringInput
 	// Project Id
 	ProjectId pulumi.IntPtrInput
@@ -530,7 +505,7 @@ func (o DiJobOutput) DestinationDataSourceType() pulumi.StringOutput {
 	return o.ApplyT(func(v *DiJob) pulumi.StringOutput { return v.DestinationDataSourceType }).(pulumi.StringOutput)
 }
 
-// Integration Task Id
+// (Int) Integration Task Id
 func (o DiJobOutput) DiJobId() pulumi.IntOutput {
 	return o.ApplyT(func(v *DiJob) pulumi.IntOutput { return v.DiJobId }).(pulumi.IntOutput)
 }
@@ -545,17 +520,12 @@ func (o DiJobOutput) JobSettings() DiJobJobSettingsPtrOutput {
 	return o.ApplyT(func(v *DiJob) DiJobJobSettingsPtrOutput { return v.JobSettings }).(DiJobJobSettingsPtrOutput)
 }
 
-// Synchronization type, optional enumeration values are:
-//
-// Fulllandrealtimeincremental (full and real-time incremental)
-//
-// # RealtimeIncremental
-//
-// # Full
-//
-// # Offflineincremental
-//
-// FullAndOfflineIncremental (full amount + offline increment)
+// Synchronization type. Supported values:
+// - `Fulllandrealtimeincremental`: Full and real-time incremental.
+// - `RealtimeIncremental`: Real-time incremental.
+// - `Full`: Full.
+// - `Offflineincremental`: Offline incremental.
+// - `FullAndOfflineIncremental`: Full amount plus offline incremental.
 func (o DiJobOutput) MigrationType() pulumi.StringOutput {
 	return o.ApplyT(func(v *DiJob) pulumi.StringOutput { return v.MigrationType }).(pulumi.StringOutput)
 }

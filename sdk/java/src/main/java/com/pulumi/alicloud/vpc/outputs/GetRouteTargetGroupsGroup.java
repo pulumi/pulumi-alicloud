@@ -14,22 +14,22 @@ import java.util.Objects;
 @CustomType
 public final class GetRouteTargetGroupsGroup {
     /**
-     * @return The configuration mode of the route target group.
+     * @return (String) The configuration mode of the route target group.
      * 
      */
     private String configMode;
     /**
-     * @return The time when the route target group was created.
+     * @return (String) The time when the route target group was created.
      * 
      */
     private String createTime;
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     private String id;
     /**
-     * @return The region ID of the VPC to which the route target group belongs.
+     * @return (String) The region ID of the VPC to which the route target group belongs.
      * 
      */
     private String regionId;
@@ -39,7 +39,7 @@ public final class GetRouteTargetGroupsGroup {
      */
     private String resourceGroupId;
     /**
-     * @return The description of the route target group.
+     * @return (String) The description of the route target group.
      * 
      */
     private String routeTargetGroupDescription;
@@ -50,20 +50,21 @@ public final class GetRouteTargetGroupsGroup {
      */
     private String routeTargetGroupId;
     /**
-     * @return The name of the route target group.
+     * @return (String) The name of the route target group.
      * 
      */
     private String routeTargetGroupName;
     /**
      * @return The member list of the route target group.
      * In active/standby mode, the following restrictions apply to route target group members:
+     * 
      * 1. The route target group must contain exactly two members.
      * 2. The route target group members must belong to different zones. See `routeTargetMemberList` below.
      * 
      */
     private List<GetRouteTargetGroupsGroupRouteTargetMemberList> routeTargetMemberLists;
     /**
-     * @return The status of the route target group. Valid values: `Pending`, `Available`.
+     * @return (String) The status of the route target group. Valid values: `Pending`, `Available`.
      * 
      */
     private String status;
@@ -80,28 +81,28 @@ public final class GetRouteTargetGroupsGroup {
 
     private GetRouteTargetGroupsGroup() {}
     /**
-     * @return The configuration mode of the route target group.
+     * @return (String) The configuration mode of the route target group.
      * 
      */
     public String configMode() {
         return this.configMode;
     }
     /**
-     * @return The time when the route target group was created.
+     * @return (String) The time when the route target group was created.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The region ID of the VPC to which the route target group belongs.
+     * @return (String) The region ID of the VPC to which the route target group belongs.
      * 
      */
     public String regionId() {
@@ -115,7 +116,7 @@ public final class GetRouteTargetGroupsGroup {
         return this.resourceGroupId;
     }
     /**
-     * @return The description of the route target group.
+     * @return (String) The description of the route target group.
      * 
      */
     public String routeTargetGroupDescription() {
@@ -130,7 +131,7 @@ public final class GetRouteTargetGroupsGroup {
         return this.routeTargetGroupId;
     }
     /**
-     * @return The name of the route target group.
+     * @return (String) The name of the route target group.
      * 
      */
     public String routeTargetGroupName() {
@@ -139,6 +140,7 @@ public final class GetRouteTargetGroupsGroup {
     /**
      * @return The member list of the route target group.
      * In active/standby mode, the following restrictions apply to route target group members:
+     * 
      * 1. The route target group must contain exactly two members.
      * 2. The route target group members must belong to different zones. See `routeTargetMemberList` below.
      * 
@@ -147,7 +149,7 @@ public final class GetRouteTargetGroupsGroup {
         return this.routeTargetMemberLists;
     }
     /**
-     * @return The status of the route target group. Valid values: `Pending`, `Available`.
+     * @return (String) The status of the route target group. Valid values: `Pending`, `Available`.
      * 
      */
     public String status() {

@@ -18,14 +18,14 @@ public final class CustomRoutingEndpointTrafficPolicyState extends com.pulumi.re
     public static final CustomRoutingEndpointTrafficPolicyState Empty = new CustomRoutingEndpointTrafficPolicyState();
 
     /**
-     * The ID of the GA instance.
+     * (String) The ID of the GA instance.
      * 
      */
     @Import(name="acceleratorId")
     private @Nullable Output<String> acceleratorId;
 
     /**
-     * @return The ID of the GA instance.
+     * @return (String) The ID of the GA instance.
      * 
      */
     public Optional<Output<String>> acceleratorId() {
@@ -48,14 +48,14 @@ public final class CustomRoutingEndpointTrafficPolicyState extends com.pulumi.re
     }
 
     /**
-     * The ID of the Custom Routing Endpoint Traffic Policy.
+     * (String) The ID of the Custom Routing Endpoint Traffic Policy.
      * 
      */
     @Import(name="customRoutingEndpointTrafficPolicyId")
     private @Nullable Output<String> customRoutingEndpointTrafficPolicyId;
 
     /**
-     * @return The ID of the Custom Routing Endpoint Traffic Policy.
+     * @return (String) The ID of the Custom Routing Endpoint Traffic Policy.
      * 
      */
     public Optional<Output<String>> customRoutingEndpointTrafficPolicyId() {
@@ -63,14 +63,14 @@ public final class CustomRoutingEndpointTrafficPolicyState extends com.pulumi.re
     }
 
     /**
-     * The ID of the endpoint group.
+     * (String) The ID of the endpoint group.
      * 
      */
     @Import(name="endpointGroupId")
     private @Nullable Output<String> endpointGroupId;
 
     /**
-     * @return The ID of the endpoint group.
+     * @return (String) The ID of the endpoint group.
      * 
      */
     public Optional<Output<String>> endpointGroupId() {
@@ -93,14 +93,14 @@ public final class CustomRoutingEndpointTrafficPolicyState extends com.pulumi.re
     }
 
     /**
-     * The ID of the listener.
+     * (String) The ID of the listener.
      * 
      */
     @Import(name="listenerId")
     private @Nullable Output<String> listenerId;
 
     /**
-     * @return The ID of the listener.
+     * @return (String) The ID of the listener.
      * 
      */
     public Optional<Output<String>> listenerId() {
@@ -123,14 +123,14 @@ public final class CustomRoutingEndpointTrafficPolicyState extends com.pulumi.re
     }
 
     /**
-     * The status of the Custom Routing Endpoint Traffic Policy.
+     * (String) The status of the Custom Routing Endpoint Traffic Policy.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the Custom Routing Endpoint Traffic Policy.
+     * @return (String) The status of the Custom Routing Endpoint Traffic Policy.
      * 
      */
     public Optional<Output<String>> status() {
@@ -169,7 +169,7 @@ public final class CustomRoutingEndpointTrafficPolicyState extends com.pulumi.re
         }
 
         /**
-         * @param acceleratorId The ID of the GA instance.
+         * @param acceleratorId (String) The ID of the GA instance.
          * 
          * @return builder
          * 
@@ -180,7 +180,7 @@ public final class CustomRoutingEndpointTrafficPolicyState extends com.pulumi.re
         }
 
         /**
-         * @param acceleratorId The ID of the GA instance.
+         * @param acceleratorId (String) The ID of the GA instance.
          * 
          * @return builder
          * 
@@ -211,7 +211,7 @@ public final class CustomRoutingEndpointTrafficPolicyState extends com.pulumi.re
         }
 
         /**
-         * @param customRoutingEndpointTrafficPolicyId The ID of the Custom Routing Endpoint Traffic Policy.
+         * @param customRoutingEndpointTrafficPolicyId (String) The ID of the Custom Routing Endpoint Traffic Policy.
          * 
          * @return builder
          * 
@@ -222,7 +222,7 @@ public final class CustomRoutingEndpointTrafficPolicyState extends com.pulumi.re
         }
 
         /**
-         * @param customRoutingEndpointTrafficPolicyId The ID of the Custom Routing Endpoint Traffic Policy.
+         * @param customRoutingEndpointTrafficPolicyId (String) The ID of the Custom Routing Endpoint Traffic Policy.
          * 
          * @return builder
          * 
@@ -232,7 +232,7 @@ public final class CustomRoutingEndpointTrafficPolicyState extends com.pulumi.re
         }
 
         /**
-         * @param endpointGroupId The ID of the endpoint group.
+         * @param endpointGroupId (String) The ID of the endpoint group.
          * 
          * @return builder
          * 
@@ -243,7 +243,7 @@ public final class CustomRoutingEndpointTrafficPolicyState extends com.pulumi.re
         }
 
         /**
-         * @param endpointGroupId The ID of the endpoint group.
+         * @param endpointGroupId (String) The ID of the endpoint group.
          * 
          * @return builder
          * 
@@ -274,7 +274,7 @@ public final class CustomRoutingEndpointTrafficPolicyState extends com.pulumi.re
         }
 
         /**
-         * @param listenerId The ID of the listener.
+         * @param listenerId (String) The ID of the listener.
          * 
          * @return builder
          * 
@@ -285,7 +285,7 @@ public final class CustomRoutingEndpointTrafficPolicyState extends com.pulumi.re
         }
 
         /**
-         * @param listenerId The ID of the listener.
+         * @param listenerId (String) The ID of the listener.
          * 
          * @return builder
          * 
@@ -326,7 +326,7 @@ public final class CustomRoutingEndpointTrafficPolicyState extends com.pulumi.re
         }
 
         /**
-         * @param status The status of the Custom Routing Endpoint Traffic Policy.
+         * @param status (String) The status of the Custom Routing Endpoint Traffic Policy.
          * 
          * @return builder
          * 
@@ -337,7 +337,7 @@ public final class CustomRoutingEndpointTrafficPolicyState extends com.pulumi.re
         }
 
         /**
-         * @param status The status of the Custom Routing Endpoint Traffic Policy.
+         * @param status (String) The status of the Custom Routing Endpoint Traffic Policy.
          * 
          * @return builder
          * 

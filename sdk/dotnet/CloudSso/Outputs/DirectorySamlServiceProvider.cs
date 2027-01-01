@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.CloudSso.Outputs
     public sealed class DirectorySamlServiceProvider
     {
         /// <summary>
-        /// ACS URL of SP.
+        /// (String) ACS URL of SP.
         /// </summary>
         public readonly string? AcsUrl;
         /// <summary>
@@ -26,11 +26,11 @@ namespace Pulumi.AliCloud.CloudSso.Outputs
         /// </summary>
         public readonly string? CertificateType;
         /// <summary>
-        /// SP metadata document (Base64 encoding).
+        /// (String) SP metadata document (Base64 encoding).
         /// </summary>
         public readonly string? EncodedMetadataDocument;
         /// <summary>
-        /// SP identity.
+        /// (String) SP identity.
         /// </summary>
         public readonly string? EntityId;
         /// <summary>

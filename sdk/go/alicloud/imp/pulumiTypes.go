@@ -14,7 +14,7 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type AppTemplateConfigList struct {
-	// Configuration item key. Valid values: ["config.appCallbackAuthKey","config.appCallbackUrl","config.callbackClass.live","config.callbackClass.user","config.livePullDomain","config.livePushDomain","config.multipleClientsLogin","config.regionId","config.streamChangeCallbackUrl"].
+	// Configuration item key. Valid values: `config.appCallbackAuthKey`, `config.appCallbackUrl`, `config.callbackClass.live`, `config.callbackClass.user`, `config.livePullDomain`, `config.livePushDomain`, `config.multipleClientsLogin`, `config.regionId`, `config.streamChangeCallbackUrl`.
 	Key *string `pulumi:"key"`
 	// Configuration item content.
 	//
@@ -34,7 +34,7 @@ type AppTemplateConfigListInput interface {
 }
 
 type AppTemplateConfigListArgs struct {
-	// Configuration item key. Valid values: ["config.appCallbackAuthKey","config.appCallbackUrl","config.callbackClass.live","config.callbackClass.user","config.livePullDomain","config.livePushDomain","config.multipleClientsLogin","config.regionId","config.streamChangeCallbackUrl"].
+	// Configuration item key. Valid values: `config.appCallbackAuthKey`, `config.appCallbackUrl`, `config.callbackClass.live`, `config.callbackClass.user`, `config.livePullDomain`, `config.livePushDomain`, `config.multipleClientsLogin`, `config.regionId`, `config.streamChangeCallbackUrl`.
 	Key pulumi.StringPtrInput `pulumi:"key"`
 	// Configuration item content.
 	//
@@ -93,7 +93,7 @@ func (o AppTemplateConfigListOutput) ToAppTemplateConfigListOutputWithContext(ct
 	return o
 }
 
-// Configuration item key. Valid values: ["config.appCallbackAuthKey","config.appCallbackUrl","config.callbackClass.live","config.callbackClass.user","config.livePullDomain","config.livePushDomain","config.multipleClientsLogin","config.regionId","config.streamChangeCallbackUrl"].
+// Configuration item key. Valid values: `config.appCallbackAuthKey`, `config.appCallbackUrl`, `config.callbackClass.live`, `config.callbackClass.user`, `config.livePullDomain`, `config.livePushDomain`, `config.multipleClientsLogin`, `config.regionId`, `config.streamChangeCallbackUrl`.
 func (o AppTemplateConfigListOutput) Key() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AppTemplateConfigList) *string { return v.Key }).(pulumi.StringPtrOutput)
 }
@@ -126,29 +126,29 @@ func (o AppTemplateConfigListArrayOutput) Index(i pulumi.IntInput) AppTemplateCo
 }
 
 type GetAppTemplatesTemplate struct {
-	// Apply template creator.
+	// (String) Apply template creator.
 	AppTemplateCreator string `pulumi:"appTemplateCreator"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	AppTemplateId string `pulumi:"appTemplateId"`
-	// The name of the resource.
+	// (String) The name of the resource.
 	AppTemplateName string `pulumi:"appTemplateName"`
-	// List of components.
+	// (List) List of components.
 	ComponentLists []string `pulumi:"componentLists"`
 	// List of config.
 	ConfigLists []GetAppTemplatesTemplateConfigList `pulumi:"configLists"`
-	// Creation time.
+	// (String) Creation time.
 	CreateTime string `pulumi:"createTime"`
-	// The ID of the App Template.
+	// (String) The ID of the App Template.
 	Id string `pulumi:"id"`
-	// Integration mode (Integrated SDK:paasSDK, Model Room: standardRoom).
+	// (String) Integration mode (Integrated SDK:paasSDK, Model Room: standardRoom).
 	IntegrationMode string `pulumi:"integrationMode"`
-	// Application Template scenario, e-commerce business, classroom classroom.
+	// (String) Application Template scenario, e-commerce business, classroom classroom.
 	Scene string `pulumi:"scene"`
-	// SDK information.
+	// (String) SDK information.
 	SdkInfo string `pulumi:"sdkInfo"`
-	// Model room information.
+	// (String) Model room information.
 	StandardRoomInfo string `pulumi:"standardRoomInfo"`
-	// Application template usage status.
+	// Application template usage status. Valid values: `attached`, `unattached`.
 	Status string `pulumi:"status"`
 }
 
@@ -164,29 +164,29 @@ type GetAppTemplatesTemplateInput interface {
 }
 
 type GetAppTemplatesTemplateArgs struct {
-	// Apply template creator.
+	// (String) Apply template creator.
 	AppTemplateCreator pulumi.StringInput `pulumi:"appTemplateCreator"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	AppTemplateId pulumi.StringInput `pulumi:"appTemplateId"`
-	// The name of the resource.
+	// (String) The name of the resource.
 	AppTemplateName pulumi.StringInput `pulumi:"appTemplateName"`
-	// List of components.
+	// (List) List of components.
 	ComponentLists pulumi.StringArrayInput `pulumi:"componentLists"`
 	// List of config.
 	ConfigLists GetAppTemplatesTemplateConfigListArrayInput `pulumi:"configLists"`
-	// Creation time.
+	// (String) Creation time.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The ID of the App Template.
+	// (String) The ID of the App Template.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Integration mode (Integrated SDK:paasSDK, Model Room: standardRoom).
+	// (String) Integration mode (Integrated SDK:paasSDK, Model Room: standardRoom).
 	IntegrationMode pulumi.StringInput `pulumi:"integrationMode"`
-	// Application Template scenario, e-commerce business, classroom classroom.
+	// (String) Application Template scenario, e-commerce business, classroom classroom.
 	Scene pulumi.StringInput `pulumi:"scene"`
-	// SDK information.
+	// (String) SDK information.
 	SdkInfo pulumi.StringInput `pulumi:"sdkInfo"`
-	// Model room information.
+	// (String) Model room information.
 	StandardRoomInfo pulumi.StringInput `pulumi:"standardRoomInfo"`
-	// Application template usage status.
+	// Application template usage status. Valid values: `attached`, `unattached`.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -241,22 +241,22 @@ func (o GetAppTemplatesTemplateOutput) ToGetAppTemplatesTemplateOutputWithContex
 	return o
 }
 
-// Apply template creator.
+// (String) Apply template creator.
 func (o GetAppTemplatesTemplateOutput) AppTemplateCreator() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAppTemplatesTemplate) string { return v.AppTemplateCreator }).(pulumi.StringOutput)
 }
 
-// The first ID of the resource.
+// (String) The first ID of the resource.
 func (o GetAppTemplatesTemplateOutput) AppTemplateId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAppTemplatesTemplate) string { return v.AppTemplateId }).(pulumi.StringOutput)
 }
 
-// The name of the resource.
+// (String) The name of the resource.
 func (o GetAppTemplatesTemplateOutput) AppTemplateName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAppTemplatesTemplate) string { return v.AppTemplateName }).(pulumi.StringOutput)
 }
 
-// List of components.
+// (List) List of components.
 func (o GetAppTemplatesTemplateOutput) ComponentLists() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAppTemplatesTemplate) []string { return v.ComponentLists }).(pulumi.StringArrayOutput)
 }
@@ -266,37 +266,37 @@ func (o GetAppTemplatesTemplateOutput) ConfigLists() GetAppTemplatesTemplateConf
 	return o.ApplyT(func(v GetAppTemplatesTemplate) []GetAppTemplatesTemplateConfigList { return v.ConfigLists }).(GetAppTemplatesTemplateConfigListArrayOutput)
 }
 
-// Creation time.
+// (String) Creation time.
 func (o GetAppTemplatesTemplateOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAppTemplatesTemplate) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The ID of the App Template.
+// (String) The ID of the App Template.
 func (o GetAppTemplatesTemplateOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAppTemplatesTemplate) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Integration mode (Integrated SDK:paasSDK, Model Room: standardRoom).
+// (String) Integration mode (Integrated SDK:paasSDK, Model Room: standardRoom).
 func (o GetAppTemplatesTemplateOutput) IntegrationMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAppTemplatesTemplate) string { return v.IntegrationMode }).(pulumi.StringOutput)
 }
 
-// Application Template scenario, e-commerce business, classroom classroom.
+// (String) Application Template scenario, e-commerce business, classroom classroom.
 func (o GetAppTemplatesTemplateOutput) Scene() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAppTemplatesTemplate) string { return v.Scene }).(pulumi.StringOutput)
 }
 
-// SDK information.
+// (String) SDK information.
 func (o GetAppTemplatesTemplateOutput) SdkInfo() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAppTemplatesTemplate) string { return v.SdkInfo }).(pulumi.StringOutput)
 }
 
-// Model room information.
+// (String) Model room information.
 func (o GetAppTemplatesTemplateOutput) StandardRoomInfo() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAppTemplatesTemplate) string { return v.StandardRoomInfo }).(pulumi.StringOutput)
 }
 
-// Application template usage status.
+// Application template usage status. Valid values: `attached`, `unattached`.
 func (o GetAppTemplatesTemplateOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAppTemplatesTemplate) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -322,9 +322,9 @@ func (o GetAppTemplatesTemplateArrayOutput) Index(i pulumi.IntInput) GetAppTempl
 }
 
 type GetAppTemplatesTemplateConfigList struct {
-	// Config key.
+	// (String) Config key.
 	Key string `pulumi:"key"`
-	// Config Value.
+	// (String) Config Value.
 	Value string `pulumi:"value"`
 }
 
@@ -340,9 +340,9 @@ type GetAppTemplatesTemplateConfigListInput interface {
 }
 
 type GetAppTemplatesTemplateConfigListArgs struct {
-	// Config key.
+	// (String) Config key.
 	Key pulumi.StringInput `pulumi:"key"`
-	// Config Value.
+	// (String) Config Value.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -397,12 +397,12 @@ func (o GetAppTemplatesTemplateConfigListOutput) ToGetAppTemplatesTemplateConfig
 	return o
 }
 
-// Config key.
+// (String) Config key.
 func (o GetAppTemplatesTemplateConfigListOutput) Key() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAppTemplatesTemplateConfigList) string { return v.Key }).(pulumi.StringOutput)
 }
 
-// Config Value.
+// (String) Config Value.
 func (o GetAppTemplatesTemplateConfigListOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAppTemplatesTemplateConfigList) string { return v.Value }).(pulumi.StringOutput)
 }

@@ -3,8 +3,10 @@
 
 package com.pulumi.alicloud.apig.outputs;
 
+import com.pulumi.alicloud.apig.outputs.SourceK8sSourceInfoAuthorizeSecurityGroupRule;
 import com.pulumi.core.annotations.CustomType;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -12,12 +14,24 @@ import javax.annotation.Nullable;
 @CustomType
 public final class SourceK8sSourceInfo {
     /**
+     * @return The gateway security group authorization rules. This parameter is only used during creation and is not returned by the API; it must be manually configured after import. Adding non-empty rules to an imported Source produces a `ForceNew` replacement plan. Review the plan and schedule a replacement window before applying it. Empty rules, empty strings and empty port ranges are rejected. See `authorizeSecurityGroupRules` below.
+     * 
+     */
+    private @Nullable List<SourceK8sSourceInfoAuthorizeSecurityGroupRule> authorizeSecurityGroupRules;
+    /**
      * @return The ID of the ACK cluster.
      * 
      */
     private @Nullable String clusterId;
 
     private SourceK8sSourceInfo() {}
+    /**
+     * @return The gateway security group authorization rules. This parameter is only used during creation and is not returned by the API; it must be manually configured after import. Adding non-empty rules to an imported Source produces a `ForceNew` replacement plan. Review the plan and schedule a replacement window before applying it. Empty rules, empty strings and empty port ranges are rejected. See `authorizeSecurityGroupRules` below.
+     * 
+     */
+    public List<SourceK8sSourceInfoAuthorizeSecurityGroupRule> authorizeSecurityGroupRules() {
+        return this.authorizeSecurityGroupRules == null ? List.of() : this.authorizeSecurityGroupRules;
+    }
     /**
      * @return The ID of the ACK cluster.
      * 
@@ -35,13 +49,24 @@ public final class SourceK8sSourceInfo {
     }
     @CustomType.Builder
     public static final class Builder {
+        private @Nullable List<SourceK8sSourceInfoAuthorizeSecurityGroupRule> authorizeSecurityGroupRules;
         private @Nullable String clusterId;
         public Builder() {}
         public Builder(SourceK8sSourceInfo defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.authorizeSecurityGroupRules = defaults.authorizeSecurityGroupRules;
     	      this.clusterId = defaults.clusterId;
         }
 
+        @CustomType.Setter
+        public Builder authorizeSecurityGroupRules(@Nullable List<SourceK8sSourceInfoAuthorizeSecurityGroupRule> authorizeSecurityGroupRules) {
+
+            this.authorizeSecurityGroupRules = authorizeSecurityGroupRules;
+            return this;
+        }
+        public Builder authorizeSecurityGroupRules(SourceK8sSourceInfoAuthorizeSecurityGroupRule... authorizeSecurityGroupRules) {
+            return authorizeSecurityGroupRules(List.of(authorizeSecurityGroupRules));
+        }
         @CustomType.Setter
         public Builder clusterId(@Nullable String clusterId) {
 
@@ -50,6 +75,7 @@ public final class SourceK8sSourceInfo {
         }
         public SourceK8sSourceInfo build() {
             final var _resultValue = new SourceK8sSourceInfo();
+            _resultValue.authorizeSecurityGroupRules = authorizeSecurityGroupRules;
             _resultValue.clusterId = clusterId;
             return _resultValue;
         }

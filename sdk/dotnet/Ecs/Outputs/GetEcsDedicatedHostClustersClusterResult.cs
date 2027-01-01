@@ -18,7 +18,7 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEcsDedicatedHostClustersClusterDedicatedHostClusterCapacityResult> DedicatedHostClusterCapacities;
         /// <summary>
-        /// The ID of the dedicated host cluster.
+        /// (String) The ID of the dedicated host cluster.
         /// </summary>
         public readonly string DedicatedHostClusterId;
         /// <summary>
@@ -26,19 +26,19 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly string DedicatedHostClusterName;
         /// <summary>
-        /// The IDs of dedicated hosts in the dedicated host cluster.
+        /// (List) The IDs of dedicated hosts in the dedicated host cluster.
         /// </summary>
         public readonly ImmutableArray<string> DedicatedHostIds;
         /// <summary>
-        /// The description of the dedicated host cluster.
+        /// (String) The description of the dedicated host cluster.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of the Dedicated Host Cluster.
+        /// (String) The ID of the Dedicated Host Cluster.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ID of the resource group to which the dedicated host cluster belongs.
+        /// (String) The ID of the resource group to which the dedicated host cluster belongs.
         /// </summary>
         public readonly string ResourceGroupId;
         /// <summary>

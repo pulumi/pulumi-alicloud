@@ -217,14 +217,14 @@ type GetAlertsArgs struct {
 
 // A collection of values returned by getAlerts.
 type GetAlertsResult struct {
-	// A list of Alert Entries. Each element contains the following attributes:
+	// A list of Alert Entries.
 	Alerts []GetAlertsAlert `pulumi:"alerts"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Alert IDs.
+	// (List) A list of Alert IDs.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of name of Alerts.
+	// (List) A list of name of Alerts.
 	Names       []string `pulumi:"names"`
 	OutputFile  *string  `pulumi:"outputFile"`
 	ProjectName string   `pulumi:"projectName"`
@@ -266,7 +266,7 @@ func (o GetAlertsResultOutput) ToGetAlertsResultOutputWithContext(ctx context.Co
 	return o
 }
 
-// A list of Alert Entries. Each element contains the following attributes:
+// A list of Alert Entries.
 func (o GetAlertsResultOutput) Alerts() GetAlertsAlertArrayOutput {
 	return o.ApplyT(func(v GetAlertsResult) []GetAlertsAlert { return v.Alerts }).(GetAlertsAlertArrayOutput)
 }
@@ -276,7 +276,7 @@ func (o GetAlertsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Alert IDs.
+// (List) A list of Alert IDs.
 func (o GetAlertsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAlertsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -285,7 +285,7 @@ func (o GetAlertsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAlertsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of name of Alerts.
+// (List) A list of name of Alerts.
 func (o GetAlertsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAlertsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }

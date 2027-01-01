@@ -33,14 +33,14 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The dataphin count. Valid values: 1 to 20.
+     * The dataphin count. Valid values: `1` to `20`.
      * 
      */
     @Import(name="dataphinCount")
     private @Nullable Output<String> dataphinCount;
 
     /**
-     * @return The dataphin count. Valid values: 1 to 20.
+     * @return The dataphin count. Valid values: `1` to `20`.
      * 
      */
     public Optional<Output<String>> dataphinCount() {
@@ -63,14 +63,18 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The modify type. Valid values: `Upgrade`, `Downgrade`.  **NOTE:** The `modifyType` is required when you execute a update operation.
+     * The modify type. Valid values: `Upgrade`, `Downgrade`.
+     * 
+     * &gt; **NOTE:** The `modifyType` is required when you execute a update operation.
      * 
      */
     @Import(name="modifyType")
     private @Nullable Output<String> modifyType;
 
     /**
-     * @return The modify type. Valid values: `Upgrade`, `Downgrade`.  **NOTE:** The `modifyType` is required when you execute a update operation.
+     * @return The modify type. Valid values: `Upgrade`, `Downgrade`.
+     * 
+     * &gt; **NOTE:** The `modifyType` is required when you execute a update operation.
      * 
      */
     public Optional<Output<String>> modifyType() {
@@ -123,14 +127,18 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Automatic renewal period. **NOTE:** The `renewPeriod` is required under the condition that renewalStatus is `AutoRenewal`,
+     * Automatic renewal period. Valid values: `1` to `12`.
+     * 
+     * &gt; **NOTE:** The `renewPeriod` is required under the condition that renewalStatus is `AutoRenewal`,
      * 
      */
     @Import(name="renewPeriod")
     private @Nullable Output<Integer> renewPeriod;
 
     /**
-     * @return Automatic renewal period. **NOTE:** The `renewPeriod` is required under the condition that renewalStatus is `AutoRenewal`,
+     * @return Automatic renewal period. Valid values: `1` to `12`.
+     * 
+     * &gt; **NOTE:** The `renewPeriod` is required under the condition that renewalStatus is `AutoRenewal`,
      * 
      */
     public Optional<Output<Integer>> renewPeriod() {
@@ -286,7 +294,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dataphinCount The dataphin count. Valid values: 1 to 20.
+         * @param dataphinCount The dataphin count. Valid values: `1` to `20`.
          * 
          * @return builder
          * 
@@ -297,7 +305,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dataphinCount The dataphin count. Valid values: 1 to 20.
+         * @param dataphinCount The dataphin count. Valid values: `1` to `20`.
          * 
          * @return builder
          * 
@@ -328,7 +336,9 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param modifyType The modify type. Valid values: `Upgrade`, `Downgrade`.  **NOTE:** The `modifyType` is required when you execute a update operation.
+         * @param modifyType The modify type. Valid values: `Upgrade`, `Downgrade`.
+         * 
+         * &gt; **NOTE:** The `modifyType` is required when you execute a update operation.
          * 
          * @return builder
          * 
@@ -339,7 +349,9 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param modifyType The modify type. Valid values: `Upgrade`, `Downgrade`.  **NOTE:** The `modifyType` is required when you execute a update operation.
+         * @param modifyType The modify type. Valid values: `Upgrade`, `Downgrade`.
+         * 
+         * &gt; **NOTE:** The `modifyType` is required when you execute a update operation.
          * 
          * @return builder
          * 
@@ -412,7 +424,9 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param renewPeriod Automatic renewal period. **NOTE:** The `renewPeriod` is required under the condition that renewalStatus is `AutoRenewal`,
+         * @param renewPeriod Automatic renewal period. Valid values: `1` to `12`.
+         * 
+         * &gt; **NOTE:** The `renewPeriod` is required under the condition that renewalStatus is `AutoRenewal`,
          * 
          * @return builder
          * 
@@ -423,7 +437,9 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param renewPeriod Automatic renewal period. **NOTE:** The `renewPeriod` is required under the condition that renewalStatus is `AutoRenewal`,
+         * @param renewPeriod Automatic renewal period. Valid values: `1` to `12`.
+         * 
+         * &gt; **NOTE:** The `renewPeriod` is required under the condition that renewalStatus is `AutoRenewal`,
          * 
          * @return builder
          * 

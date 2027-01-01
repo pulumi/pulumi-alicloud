@@ -182,14 +182,14 @@ public final class SmartagFlowLogState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The status of the flow log. Valid values:  `Active`: The flow log is enabled. `Inactive`: The flow log is disabled.
+     * The status of the flow log. Valid values:  `Active`, `Inactive`. `Inactive`: The flow log is disabled.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the flow log. Valid values:  `Active`: The flow log is enabled. `Inactive`: The flow log is disabled.
+     * @return The status of the flow log. Valid values:  `Active`, `Inactive`. `Inactive`: The flow log is disabled.
      * 
      */
     public Optional<Output<String>> status() {
@@ -463,7 +463,7 @@ public final class SmartagFlowLogState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param status The status of the flow log. Valid values:  `Active`: The flow log is enabled. `Inactive`: The flow log is disabled.
+         * @param status The status of the flow log. Valid values:  `Active`, `Inactive`. `Inactive`: The flow log is disabled.
          * 
          * @return builder
          * 
@@ -474,7 +474,7 @@ public final class SmartagFlowLogState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param status The status of the flow log. Valid values:  `Active`: The flow log is enabled. `Inactive`: The flow log is disabled.
+         * @param status The status of the flow log. Valid values:  `Active`, `Inactive`. `Inactive`: The flow log is disabled.
          * 
          * @return builder
          * 

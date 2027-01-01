@@ -120,23 +120,23 @@ func (o InstanceEnvironmentVarArrayOutput) Index(i pulumi.IntInput) InstanceEnvi
 }
 
 type GetInstancesInstance struct {
-	// The ID of the ECS instance to be bound.
+	// (String) The ID of the ECS instance to be bound.
 	ClientInstanceId string `pulumi:"clientInstanceId"`
-	// The name of the ECS instance bound to the EAIS instance.
+	// (String) The name of the ECS instance bound to the EAIS instance.
 	ClientInstanceName string `pulumi:"clientInstanceName"`
-	// The type of the ECS instance bound to the EAIS instance.
+	// (String) The type of the ECS instance bound to the EAIS instance.
 	ClientInstanceType string `pulumi:"clientInstanceType"`
-	// The ID of the Instance.
+	// (String) The ID of the Instance.
 	Id string `pulumi:"id"`
-	// The ID of the resource.
+	// (String) The ID of the resource.
 	InstanceId string `pulumi:"instanceId"`
-	// The name of the resource.
+	// (String) The name of the resource.
 	InstanceName string `pulumi:"instanceName"`
-	// The type of the resource. Valid values: `eais.ei-a6.4xlarge`, `eais.ei-a6.2xlarge`, `eais.ei-a6.xlarge`, `eais.ei-a6.large`, `eais.ei-a6.medium`.
+	// EAIS instance type. Valid values: `eais.ei-a6.4xlarge`, `eais.ei-a6.2xlarge`, `eais.ei-a6.xlarge`, `eais.ei-a6.large`, `eais.ei-a6.medium`.
 	InstanceType string `pulumi:"instanceType"`
 	// The status of the resource. Valid values: `Attaching`, `Available`, `Detaching`, `InUse`, `Starting`, `Unavailable`.
 	Status string `pulumi:"status"`
-	// The ID of the region to which the EAIS instance belongs.
+	// (String) The ID of the region to which the EAIS instance belongs.
 	ZoneId string `pulumi:"zoneId"`
 }
 
@@ -152,23 +152,23 @@ type GetInstancesInstanceInput interface {
 }
 
 type GetInstancesInstanceArgs struct {
-	// The ID of the ECS instance to be bound.
+	// (String) The ID of the ECS instance to be bound.
 	ClientInstanceId pulumi.StringInput `pulumi:"clientInstanceId"`
-	// The name of the ECS instance bound to the EAIS instance.
+	// (String) The name of the ECS instance bound to the EAIS instance.
 	ClientInstanceName pulumi.StringInput `pulumi:"clientInstanceName"`
-	// The type of the ECS instance bound to the EAIS instance.
+	// (String) The type of the ECS instance bound to the EAIS instance.
 	ClientInstanceType pulumi.StringInput `pulumi:"clientInstanceType"`
-	// The ID of the Instance.
+	// (String) The ID of the Instance.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of the resource.
+	// (String) The ID of the resource.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// The name of the resource.
+	// (String) The name of the resource.
 	InstanceName pulumi.StringInput `pulumi:"instanceName"`
-	// The type of the resource. Valid values: `eais.ei-a6.4xlarge`, `eais.ei-a6.2xlarge`, `eais.ei-a6.xlarge`, `eais.ei-a6.large`, `eais.ei-a6.medium`.
+	// EAIS instance type. Valid values: `eais.ei-a6.4xlarge`, `eais.ei-a6.2xlarge`, `eais.ei-a6.xlarge`, `eais.ei-a6.large`, `eais.ei-a6.medium`.
 	InstanceType pulumi.StringInput `pulumi:"instanceType"`
 	// The status of the resource. Valid values: `Attaching`, `Available`, `Detaching`, `InUse`, `Starting`, `Unavailable`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The ID of the region to which the EAIS instance belongs.
+	// (String) The ID of the region to which the EAIS instance belongs.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
 }
 
@@ -223,37 +223,37 @@ func (o GetInstancesInstanceOutput) ToGetInstancesInstanceOutputWithContext(ctx 
 	return o
 }
 
-// The ID of the ECS instance to be bound.
+// (String) The ID of the ECS instance to be bound.
 func (o GetInstancesInstanceOutput) ClientInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.ClientInstanceId }).(pulumi.StringOutput)
 }
 
-// The name of the ECS instance bound to the EAIS instance.
+// (String) The name of the ECS instance bound to the EAIS instance.
 func (o GetInstancesInstanceOutput) ClientInstanceName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.ClientInstanceName }).(pulumi.StringOutput)
 }
 
-// The type of the ECS instance bound to the EAIS instance.
+// (String) The type of the ECS instance bound to the EAIS instance.
 func (o GetInstancesInstanceOutput) ClientInstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.ClientInstanceType }).(pulumi.StringOutput)
 }
 
-// The ID of the Instance.
+// (String) The ID of the Instance.
 func (o GetInstancesInstanceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the resource.
+// (String) The ID of the resource.
 func (o GetInstancesInstanceOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The name of the resource.
+// (String) The name of the resource.
 func (o GetInstancesInstanceOutput) InstanceName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.InstanceName }).(pulumi.StringOutput)
 }
 
-// The type of the resource. Valid values: `eais.ei-a6.4xlarge`, `eais.ei-a6.2xlarge`, `eais.ei-a6.xlarge`, `eais.ei-a6.large`, `eais.ei-a6.medium`.
+// EAIS instance type. Valid values: `eais.ei-a6.4xlarge`, `eais.ei-a6.2xlarge`, `eais.ei-a6.xlarge`, `eais.ei-a6.large`, `eais.ei-a6.medium`.
 func (o GetInstancesInstanceOutput) InstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.InstanceType }).(pulumi.StringOutput)
 }
@@ -263,7 +263,7 @@ func (o GetInstancesInstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The ID of the region to which the EAIS instance belongs.
+// (String) The ID of the region to which the EAIS instance belongs.
 func (o GetInstancesInstanceOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.ZoneId }).(pulumi.StringOutput)
 }

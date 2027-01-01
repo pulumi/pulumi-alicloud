@@ -12,22 +12,22 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ShardingNetworkPublicAddressNetworkAddress {
     /**
-     * @return The remaining duration of the classic network address. Unit: `seconds`.
+     * @return (String) The remaining duration of the classic network address. Unit: `seconds`.
      * 
      */
     private @Nullable String expiredTime;
     /**
-     * @return The IP address of the instance.
+     * @return (String) The IP address of the instance.
      * 
      */
     private @Nullable String ipAddress;
     /**
-     * @return The endpoint of the instance.
+     * @return (String) The endpoint of the instance.
      * 
      */
     private @Nullable String networkAddress;
     /**
-     * @return The network type.
+     * @return (String) The network type.
      * 
      */
     private @Nullable String networkType;
@@ -37,55 +37,55 @@ public final class ShardingNetworkPublicAddressNetworkAddress {
      */
     private @Nullable String nodeId;
     /**
-     * @return The type of the node.
+     * @return (String) The type of the node.
      * 
      */
     private @Nullable String nodeType;
     /**
-     * @return The port number.
+     * @return (String) The port number.
      * 
      */
     private @Nullable String port;
     /**
-     * @return The role of the node.
+     * @return (String) The role of the node.
      * 
      */
     private @Nullable String role;
     /**
-     * @return The ID of the VPC.
+     * @return (String) The ID of the VPC.
      * 
      */
     private @Nullable String vpcId;
     /**
-     * @return The vSwitch ID of the VPC.
+     * @return (String) The vSwitch ID of the VPC.
      * 
      */
     private @Nullable String vswitchId;
 
     private ShardingNetworkPublicAddressNetworkAddress() {}
     /**
-     * @return The remaining duration of the classic network address. Unit: `seconds`.
+     * @return (String) The remaining duration of the classic network address. Unit: `seconds`.
      * 
      */
     public Optional<String> expiredTime() {
         return Optional.ofNullable(this.expiredTime);
     }
     /**
-     * @return The IP address of the instance.
+     * @return (String) The IP address of the instance.
      * 
      */
     public Optional<String> ipAddress() {
         return Optional.ofNullable(this.ipAddress);
     }
     /**
-     * @return The endpoint of the instance.
+     * @return (String) The endpoint of the instance.
      * 
      */
     public Optional<String> networkAddress() {
         return Optional.ofNullable(this.networkAddress);
     }
     /**
-     * @return The network type.
+     * @return (String) The network type.
      * 
      */
     public Optional<String> networkType() {
@@ -99,35 +99,35 @@ public final class ShardingNetworkPublicAddressNetworkAddress {
         return Optional.ofNullable(this.nodeId);
     }
     /**
-     * @return The type of the node.
+     * @return (String) The type of the node.
      * 
      */
     public Optional<String> nodeType() {
         return Optional.ofNullable(this.nodeType);
     }
     /**
-     * @return The port number.
+     * @return (String) The port number.
      * 
      */
     public Optional<String> port() {
         return Optional.ofNullable(this.port);
     }
     /**
-     * @return The role of the node.
+     * @return (String) The role of the node.
      * 
      */
     public Optional<String> role() {
         return Optional.ofNullable(this.role);
     }
     /**
-     * @return The ID of the VPC.
+     * @return (String) The ID of the VPC.
      * 
      */
     public Optional<String> vpcId() {
         return Optional.ofNullable(this.vpcId);
     }
     /**
-     * @return The vSwitch ID of the VPC.
+     * @return (String) The vSwitch ID of the VPC.
      * 
      */
     public Optional<String> vswitchId() {

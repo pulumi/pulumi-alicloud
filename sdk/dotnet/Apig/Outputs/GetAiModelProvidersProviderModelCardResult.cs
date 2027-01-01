@@ -18,23 +18,23 @@ namespace Pulumi.AliCloud.Apig.Outputs
         /// </summary>
         public readonly string GatewayId;
         /// <summary>
-        /// The ID of the model card.
+        /// (String) The ID of the model card.
         /// </summary>
         public readonly string ModelCardId;
         /// <summary>
-        /// The model name.
+        /// (String) The model name.
         /// </summary>
         public readonly string ModelName;
         /// <summary>
-        /// The model provider identifier.
+        /// (String) The model provider identifier.
         /// </summary>
         public readonly string ModelProvider;
         /// <summary>
-        /// The model source.
+        /// (String) The model source.
         /// </summary>
         public readonly string Source;
         /// <summary>
-        /// The last update time of the model card.
+        /// (String) The last update time of the model card.
         /// </summary>
         public readonly string UpdateTime;
 

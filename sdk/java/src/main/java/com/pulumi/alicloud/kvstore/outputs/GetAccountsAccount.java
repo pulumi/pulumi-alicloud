@@ -16,22 +16,22 @@ public final class GetAccountsAccount {
      */
     private String accountName;
     /**
-     * @return The privilege of account access database.
+     * @return (String) The privilege of account access database.
      * 
      */
     private String accountPrivilege;
     /**
-     * @return Privilege type of account.
+     * @return (String) Privilege type of account.
      * 
      */
     private String accountType;
     /**
-     * @return The description of account.
+     * @return (String) The description of account.
      * 
      */
     private String description;
     /**
-     * @return The ID of the Account.
+     * @return (String) The ID of the Account.
      * 
      */
     private String id;
@@ -41,7 +41,7 @@ public final class GetAccountsAccount {
      */
     private String instanceId;
     /**
-     * @return The status of account.
+     * @return The status of Tair (Redis OSS-Compatible) And Memcache (KVStore) Account. Valid Values: `Available`, `Unavailable`.
      * 
      */
     private String status;
@@ -55,28 +55,28 @@ public final class GetAccountsAccount {
         return this.accountName;
     }
     /**
-     * @return The privilege of account access database.
+     * @return (String) The privilege of account access database.
      * 
      */
     public String accountPrivilege() {
         return this.accountPrivilege;
     }
     /**
-     * @return Privilege type of account.
+     * @return (String) Privilege type of account.
      * 
      */
     public String accountType() {
         return this.accountType;
     }
     /**
-     * @return The description of account.
+     * @return (String) The description of account.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of the Account.
+     * @return (String) The ID of the Account.
      * 
      */
     public String id() {
@@ -90,7 +90,7 @@ public final class GetAccountsAccount {
         return this.instanceId;
     }
     /**
-     * @return The status of account.
+     * @return The status of Tair (Redis OSS-Compatible) And Memcache (KVStore) Account. Valid Values: `Available`, `Unavailable`.
      * 
      */
     public String status() {

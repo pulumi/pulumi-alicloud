@@ -109,23 +109,23 @@ export class ComputingGroup extends pulumi.CustomResource {
      */
     declare public readonly computingGroupDescription: pulumi.Output<string | undefined>;
     /**
-     * A list of computing group endpoint names.
+     * (List) A list of computing group endpoint names.
      */
     declare public /*out*/ readonly computingGroupEndpointNames: pulumi.Output<string[]>;
     /**
-     * List of computing group endpoints.
+     * (List) List of computing group endpoints.
      */
     declare public /*out*/ readonly computingGroupEndpoints: pulumi.Output<string[]>;
     /**
-     * A resource property field representing the primary resource ID.
+     * (String) A resource property field representing the primary resource ID.
      */
     declare public /*out*/ readonly computingGroupId: pulumi.Output<string>;
     /**
-     * List of public endpoints for the computing group.
+     * (List) List of public endpoints for the computing group.
      */
     declare public /*out*/ readonly computingGroupPublicEndpoints: pulumi.Output<string[]>;
     /**
-     * Computing group status.
+     * (String) Computing group status.
      */
     declare public /*out*/ readonly computingGroupStatus: pulumi.Output<string>;
     /**
@@ -216,23 +216,23 @@ export interface ComputingGroupState {
      */
     computingGroupDescription?: pulumi.Input<string | undefined>;
     /**
-     * A list of computing group endpoint names.
+     * (List) A list of computing group endpoint names.
      */
     computingGroupEndpointNames?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * List of computing group endpoints.
+     * (List) List of computing group endpoints.
      */
     computingGroupEndpoints?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * A resource property field representing the primary resource ID.
+     * (String) A resource property field representing the primary resource ID.
      */
     computingGroupId?: pulumi.Input<string | undefined>;
     /**
-     * List of public endpoints for the computing group.
+     * (List) List of public endpoints for the computing group.
      */
     computingGroupPublicEndpoints?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Computing group status.
+     * (String) Computing group status.
      */
     computingGroupStatus?: pulumi.Input<string | undefined>;
     /**

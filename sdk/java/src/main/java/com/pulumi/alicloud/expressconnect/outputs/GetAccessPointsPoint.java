@@ -18,47 +18,47 @@ public final class GetAccessPointsPoint {
      */
     private List<GetAccessPointsPointAccessPointFeatureModel> accessPointFeatureModels;
     /**
-     * @return The Access Point ID.
+     * @return (String) The Access Point ID.
      * 
      */
     private String accessPointId;
     /**
-     * @return Access Point Name.
+     * @return (String) Access Point Name.
      * 
      */
     private String accessPointName;
     /**
-     * @return The Access Point Is Located an ID.
+     * @return (String) The Access Point Is Located an ID.
      * 
      */
     private String attachedRegionNo;
     /**
-     * @return The Access Point Description.
+     * @return (String) The Access Point Description.
      * 
      */
     private String description;
     /**
-     * @return The Access Point Belongs to the Operator.
+     * @return (String) The Access Point Belongs to the Operator.
      * 
      */
     private String hostOperator;
     /**
-     * @return The ID of the Access Point.
+     * @return (String) The ID of the Access Point.
      * 
      */
     private String id;
     /**
-     * @return The Location of the Access Point.
+     * @return (String) The Location of the Access Point.
      * 
      */
     private String location;
     /**
-     * @return The Physical Connection to Which the Access Point State.
+     * @return The Physical Connection to Which the Access Point State. Valid values: `disabled`, `full`, `hot`, `recommended`.
      * 
      */
     private String status;
     /**
-     * @return The Physical Connection to Which the Network Type.
+     * @return (String) The Physical Connection to Which the Network Type.
      * 
      */
     private String type;
@@ -72,63 +72,63 @@ public final class GetAccessPointsPoint {
         return this.accessPointFeatureModels;
     }
     /**
-     * @return The Access Point ID.
+     * @return (String) The Access Point ID.
      * 
      */
     public String accessPointId() {
         return this.accessPointId;
     }
     /**
-     * @return Access Point Name.
+     * @return (String) Access Point Name.
      * 
      */
     public String accessPointName() {
         return this.accessPointName;
     }
     /**
-     * @return The Access Point Is Located an ID.
+     * @return (String) The Access Point Is Located an ID.
      * 
      */
     public String attachedRegionNo() {
         return this.attachedRegionNo;
     }
     /**
-     * @return The Access Point Description.
+     * @return (String) The Access Point Description.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The Access Point Belongs to the Operator.
+     * @return (String) The Access Point Belongs to the Operator.
      * 
      */
     public String hostOperator() {
         return this.hostOperator;
     }
     /**
-     * @return The ID of the Access Point.
+     * @return (String) The ID of the Access Point.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The Location of the Access Point.
+     * @return (String) The Location of the Access Point.
      * 
      */
     public String location() {
         return this.location;
     }
     /**
-     * @return The Physical Connection to Which the Access Point State.
+     * @return The Physical Connection to Which the Access Point State. Valid values: `disabled`, `full`, `hot`, `recommended`.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The Physical Connection to Which the Network Type.
+     * @return (String) The Physical Connection to Which the Network Type.
      * 
      */
     public String type() {

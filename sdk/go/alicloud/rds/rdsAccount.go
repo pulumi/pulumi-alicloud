@@ -120,7 +120,7 @@ import (
 type RdsAccount struct {
 	pulumi.CustomResourceState
 
-	// The description of the account. The value must be 2 to 256 characters in length. The value can contain letters, digits, underscores (_), and hyphens (-), and must start with a letter.
+	// The description of the account. The value must be 2 to 256 characters in length. The value can contain letters, digits, underscores (_), and hyphens (-), and must start with a letter. This parameter conflicts with `description`.
 	//
 	// > **NOTE:** The name cannot start with http:// or https://.
 	AccountDescription pulumi.StringOutput `pulumi:"accountDescription"`
@@ -146,12 +146,12 @@ type RdsAccount struct {
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// The write-only password of the account. It is only sent to the server when the resource is created or the `accountPasswordWoVersion` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `accountPasswordWoVersion`. It conflicts with `accountPassword`, `password` and `kmsEncryptedPassword`, and one of the four password sources must be set.
 	AccountPasswordWo pulumi.StringPtrOutput `pulumi:"accountPasswordWo"`
-	// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes.
+	// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes. This parameter must be specified together with `accountPasswordWo`.
 	AccountPasswordWoVersion pulumi.IntPtrOutput `pulumi:"accountPasswordWoVersion"`
-	// The account type. Valid values:
-	// * Normal: standard account (default).
-	// * Super: privileged account.
-	// * Sysadmin: system admin account. The account type is available only for ApsaraDB RDS for SQL Server instances.
+	// The account type. This parameter conflicts with `type`. Valid values:
+	// * `Normal`: standard account (default).
+	// * `Super`: privileged account.
+	// * `Sysadmin`: system admin account. The account type is available only for ApsaraDB RDS for SQL Server instances.
 	//
 	// > **NOTE:** Before you create a system admin account, check whether the RDS instance meets all prerequisites. For more information, See [Create a system admin account](https://help.aliyun.com/zh/rds/apsaradb-rds-for-sql-server/create-a-system-admin-account-for-an-apsaradb-rds-for-sql-server-instance?spm=api-workbench.API%20Document.0.0.529e2defHKoZ3o).
 	AccountType pulumi.StringOutput `pulumi:"accountType"`
@@ -183,9 +183,9 @@ type RdsAccount struct {
 	ResetPermissionFlag pulumi.BoolPtrOutput `pulumi:"resetPermissionFlag"`
 	// The status of the resource. Valid values: `Available`, `Unavailable`.
 	Status pulumi.StringOutput `pulumi:"status"`
-	// The attribute has been deprecated from 1.120.0 and using `accountType` instead.
+	// The attribute has been deprecated from 1.120.0 and using `accountType` instead. Valid values: `Normal`, `Super`. This parameter conflicts with `accountType`.
 	//
-	// > **NOTE**: Only MySQL engine is supported resets permissions of the privileged account.
+	// > **NOTE:** Only MySQL engine is supported resets permissions of the privileged account.
 	//
 	// Deprecated: Field 'type' has been deprecated from provider version 1.120.0. New field 'account_type' instead.
 	Type pulumi.StringOutput `pulumi:"type"`
@@ -236,7 +236,7 @@ func GetRdsAccount(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering RdsAccount resources.
 type rdsAccountState struct {
-	// The description of the account. The value must be 2 to 256 characters in length. The value can contain letters, digits, underscores (_), and hyphens (-), and must start with a letter.
+	// The description of the account. The value must be 2 to 256 characters in length. The value can contain letters, digits, underscores (_), and hyphens (-), and must start with a letter. This parameter conflicts with `description`.
 	//
 	// > **NOTE:** The name cannot start with http:// or https://.
 	AccountDescription *string `pulumi:"accountDescription"`
@@ -262,12 +262,12 @@ type rdsAccountState struct {
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// The write-only password of the account. It is only sent to the server when the resource is created or the `accountPasswordWoVersion` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `accountPasswordWoVersion`. It conflicts with `accountPassword`, `password` and `kmsEncryptedPassword`, and one of the four password sources must be set.
 	AccountPasswordWo *string `pulumi:"accountPasswordWo"`
-	// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes.
+	// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes. This parameter must be specified together with `accountPasswordWo`.
 	AccountPasswordWoVersion *int `pulumi:"accountPasswordWoVersion"`
-	// The account type. Valid values:
-	// * Normal: standard account (default).
-	// * Super: privileged account.
-	// * Sysadmin: system admin account. The account type is available only for ApsaraDB RDS for SQL Server instances.
+	// The account type. This parameter conflicts with `type`. Valid values:
+	// * `Normal`: standard account (default).
+	// * `Super`: privileged account.
+	// * `Sysadmin`: system admin account. The account type is available only for ApsaraDB RDS for SQL Server instances.
 	//
 	// > **NOTE:** Before you create a system admin account, check whether the RDS instance meets all prerequisites. For more information, See [Create a system admin account](https://help.aliyun.com/zh/rds/apsaradb-rds-for-sql-server/create-a-system-admin-account-for-an-apsaradb-rds-for-sql-server-instance?spm=api-workbench.API%20Document.0.0.529e2defHKoZ3o).
 	AccountType *string `pulumi:"accountType"`
@@ -299,16 +299,16 @@ type rdsAccountState struct {
 	ResetPermissionFlag *bool `pulumi:"resetPermissionFlag"`
 	// The status of the resource. Valid values: `Available`, `Unavailable`.
 	Status *string `pulumi:"status"`
-	// The attribute has been deprecated from 1.120.0 and using `accountType` instead.
+	// The attribute has been deprecated from 1.120.0 and using `accountType` instead. Valid values: `Normal`, `Super`. This parameter conflicts with `accountType`.
 	//
-	// > **NOTE**: Only MySQL engine is supported resets permissions of the privileged account.
+	// > **NOTE:** Only MySQL engine is supported resets permissions of the privileged account.
 	//
 	// Deprecated: Field 'type' has been deprecated from provider version 1.120.0. New field 'account_type' instead.
 	Type *string `pulumi:"type"`
 }
 
 type RdsAccountState struct {
-	// The description of the account. The value must be 2 to 256 characters in length. The value can contain letters, digits, underscores (_), and hyphens (-), and must start with a letter.
+	// The description of the account. The value must be 2 to 256 characters in length. The value can contain letters, digits, underscores (_), and hyphens (-), and must start with a letter. This parameter conflicts with `description`.
 	//
 	// > **NOTE:** The name cannot start with http:// or https://.
 	AccountDescription pulumi.StringPtrInput
@@ -334,12 +334,12 @@ type RdsAccountState struct {
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// The write-only password of the account. It is only sent to the server when the resource is created or the `accountPasswordWoVersion` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `accountPasswordWoVersion`. It conflicts with `accountPassword`, `password` and `kmsEncryptedPassword`, and one of the four password sources must be set.
 	AccountPasswordWo pulumi.StringPtrInput
-	// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes.
+	// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes. This parameter must be specified together with `accountPasswordWo`.
 	AccountPasswordWoVersion pulumi.IntPtrInput
-	// The account type. Valid values:
-	// * Normal: standard account (default).
-	// * Super: privileged account.
-	// * Sysadmin: system admin account. The account type is available only for ApsaraDB RDS for SQL Server instances.
+	// The account type. This parameter conflicts with `type`. Valid values:
+	// * `Normal`: standard account (default).
+	// * `Super`: privileged account.
+	// * `Sysadmin`: system admin account. The account type is available only for ApsaraDB RDS for SQL Server instances.
 	//
 	// > **NOTE:** Before you create a system admin account, check whether the RDS instance meets all prerequisites. For more information, See [Create a system admin account](https://help.aliyun.com/zh/rds/apsaradb-rds-for-sql-server/create-a-system-admin-account-for-an-apsaradb-rds-for-sql-server-instance?spm=api-workbench.API%20Document.0.0.529e2defHKoZ3o).
 	AccountType pulumi.StringPtrInput
@@ -371,9 +371,9 @@ type RdsAccountState struct {
 	ResetPermissionFlag pulumi.BoolPtrInput
 	// The status of the resource. Valid values: `Available`, `Unavailable`.
 	Status pulumi.StringPtrInput
-	// The attribute has been deprecated from 1.120.0 and using `accountType` instead.
+	// The attribute has been deprecated from 1.120.0 and using `accountType` instead. Valid values: `Normal`, `Super`. This parameter conflicts with `accountType`.
 	//
-	// > **NOTE**: Only MySQL engine is supported resets permissions of the privileged account.
+	// > **NOTE:** Only MySQL engine is supported resets permissions of the privileged account.
 	//
 	// Deprecated: Field 'type' has been deprecated from provider version 1.120.0. New field 'account_type' instead.
 	Type pulumi.StringPtrInput
@@ -390,7 +390,7 @@ func RdsAccountExists(ctx *pulumi.Context,
 }
 
 type rdsAccountArgs struct {
-	// The description of the account. The value must be 2 to 256 characters in length. The value can contain letters, digits, underscores (_), and hyphens (-), and must start with a letter.
+	// The description of the account. The value must be 2 to 256 characters in length. The value can contain letters, digits, underscores (_), and hyphens (-), and must start with a letter. This parameter conflicts with `description`.
 	//
 	// > **NOTE:** The name cannot start with http:// or https://.
 	AccountDescription *string `pulumi:"accountDescription"`
@@ -416,12 +416,12 @@ type rdsAccountArgs struct {
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// The write-only password of the account. It is only sent to the server when the resource is created or the `accountPasswordWoVersion` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `accountPasswordWoVersion`. It conflicts with `accountPassword`, `password` and `kmsEncryptedPassword`, and one of the four password sources must be set.
 	AccountPasswordWo *string `pulumi:"accountPasswordWo"`
-	// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes.
+	// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes. This parameter must be specified together with `accountPasswordWo`.
 	AccountPasswordWoVersion *int `pulumi:"accountPasswordWoVersion"`
-	// The account type. Valid values:
-	// * Normal: standard account (default).
-	// * Super: privileged account.
-	// * Sysadmin: system admin account. The account type is available only for ApsaraDB RDS for SQL Server instances.
+	// The account type. This parameter conflicts with `type`. Valid values:
+	// * `Normal`: standard account (default).
+	// * `Super`: privileged account.
+	// * `Sysadmin`: system admin account. The account type is available only for ApsaraDB RDS for SQL Server instances.
 	//
 	// > **NOTE:** Before you create a system admin account, check whether the RDS instance meets all prerequisites. For more information, See [Create a system admin account](https://help.aliyun.com/zh/rds/apsaradb-rds-for-sql-server/create-a-system-admin-account-for-an-apsaradb-rds-for-sql-server-instance?spm=api-workbench.API%20Document.0.0.529e2defHKoZ3o).
 	AccountType *string `pulumi:"accountType"`
@@ -453,9 +453,9 @@ type rdsAccountArgs struct {
 	ResetPermissionFlag *bool `pulumi:"resetPermissionFlag"`
 	// The status of the resource. Valid values: `Available`, `Unavailable`.
 	Status *string `pulumi:"status"`
-	// The attribute has been deprecated from 1.120.0 and using `accountType` instead.
+	// The attribute has been deprecated from 1.120.0 and using `accountType` instead. Valid values: `Normal`, `Super`. This parameter conflicts with `accountType`.
 	//
-	// > **NOTE**: Only MySQL engine is supported resets permissions of the privileged account.
+	// > **NOTE:** Only MySQL engine is supported resets permissions of the privileged account.
 	//
 	// Deprecated: Field 'type' has been deprecated from provider version 1.120.0. New field 'account_type' instead.
 	Type *string `pulumi:"type"`
@@ -463,7 +463,7 @@ type rdsAccountArgs struct {
 
 // The set of arguments for constructing a RdsAccount resource.
 type RdsAccountArgs struct {
-	// The description of the account. The value must be 2 to 256 characters in length. The value can contain letters, digits, underscores (_), and hyphens (-), and must start with a letter.
+	// The description of the account. The value must be 2 to 256 characters in length. The value can contain letters, digits, underscores (_), and hyphens (-), and must start with a letter. This parameter conflicts with `description`.
 	//
 	// > **NOTE:** The name cannot start with http:// or https://.
 	AccountDescription pulumi.StringPtrInput
@@ -489,12 +489,12 @@ type RdsAccountArgs struct {
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// The write-only password of the account. It is only sent to the server when the resource is created or the `accountPasswordWoVersion` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `accountPasswordWoVersion`. It conflicts with `accountPassword`, `password` and `kmsEncryptedPassword`, and one of the four password sources must be set.
 	AccountPasswordWo pulumi.StringPtrInput
-	// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes.
+	// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes. This parameter must be specified together with `accountPasswordWo`.
 	AccountPasswordWoVersion pulumi.IntPtrInput
-	// The account type. Valid values:
-	// * Normal: standard account (default).
-	// * Super: privileged account.
-	// * Sysadmin: system admin account. The account type is available only for ApsaraDB RDS for SQL Server instances.
+	// The account type. This parameter conflicts with `type`. Valid values:
+	// * `Normal`: standard account (default).
+	// * `Super`: privileged account.
+	// * `Sysadmin`: system admin account. The account type is available only for ApsaraDB RDS for SQL Server instances.
 	//
 	// > **NOTE:** Before you create a system admin account, check whether the RDS instance meets all prerequisites. For more information, See [Create a system admin account](https://help.aliyun.com/zh/rds/apsaradb-rds-for-sql-server/create-a-system-admin-account-for-an-apsaradb-rds-for-sql-server-instance?spm=api-workbench.API%20Document.0.0.529e2defHKoZ3o).
 	AccountType pulumi.StringPtrInput
@@ -526,9 +526,9 @@ type RdsAccountArgs struct {
 	ResetPermissionFlag pulumi.BoolPtrInput
 	// The status of the resource. Valid values: `Available`, `Unavailable`.
 	Status pulumi.StringPtrInput
-	// The attribute has been deprecated from 1.120.0 and using `accountType` instead.
+	// The attribute has been deprecated from 1.120.0 and using `accountType` instead. Valid values: `Normal`, `Super`. This parameter conflicts with `accountType`.
 	//
-	// > **NOTE**: Only MySQL engine is supported resets permissions of the privileged account.
+	// > **NOTE:** Only MySQL engine is supported resets permissions of the privileged account.
 	//
 	// Deprecated: Field 'type' has been deprecated from provider version 1.120.0. New field 'account_type' instead.
 	Type pulumi.StringPtrInput
@@ -621,7 +621,7 @@ func (o RdsAccountOutput) ToRdsAccountOutputWithContext(ctx context.Context) Rds
 	return o
 }
 
-// The description of the account. The value must be 2 to 256 characters in length. The value can contain letters, digits, underscores (_), and hyphens (-), and must start with a letter.
+// The description of the account. The value must be 2 to 256 characters in length. The value can contain letters, digits, underscores (_), and hyphens (-), and must start with a letter. This parameter conflicts with `description`.
 //
 // > **NOTE:** The name cannot start with http:// or https://.
 func (o RdsAccountOutput) AccountDescription() pulumi.StringOutput {
@@ -659,15 +659,15 @@ func (o RdsAccountOutput) AccountPasswordWo() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *RdsAccount) pulumi.StringPtrOutput { return v.AccountPasswordWo }).(pulumi.StringPtrOutput)
 }
 
-// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes.
+// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes. This parameter must be specified together with `accountPasswordWo`.
 func (o RdsAccountOutput) AccountPasswordWoVersion() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *RdsAccount) pulumi.IntPtrOutput { return v.AccountPasswordWoVersion }).(pulumi.IntPtrOutput)
 }
 
-// The account type. Valid values:
-// * Normal: standard account (default).
-// * Super: privileged account.
-// * Sysadmin: system admin account. The account type is available only for ApsaraDB RDS for SQL Server instances.
+// The account type. This parameter conflicts with `type`. Valid values:
+// * `Normal`: standard account (default).
+// * `Super`: privileged account.
+// * `Sysadmin`: system admin account. The account type is available only for ApsaraDB RDS for SQL Server instances.
 //
 // > **NOTE:** Before you create a system admin account, check whether the RDS instance meets all prerequisites. For more information, See [Create a system admin account](https://help.aliyun.com/zh/rds/apsaradb-rds-for-sql-server/create-a-system-admin-account-for-an-apsaradb-rds-for-sql-server-instance?spm=api-workbench.API%20Document.0.0.529e2defHKoZ3o).
 func (o RdsAccountOutput) AccountType() pulumi.StringOutput {
@@ -732,9 +732,9 @@ func (o RdsAccountOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *RdsAccount) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
 
-// The attribute has been deprecated from 1.120.0 and using `accountType` instead.
+// The attribute has been deprecated from 1.120.0 and using `accountType` instead. Valid values: `Normal`, `Super`. This parameter conflicts with `accountType`.
 //
-// > **NOTE**: Only MySQL engine is supported resets permissions of the privileged account.
+// > **NOTE:** Only MySQL engine is supported resets permissions of the privileged account.
 //
 // Deprecated: Field 'type' has been deprecated from provider version 1.120.0. New field 'account_type' instead.
 func (o RdsAccountOutput) Type() pulumi.StringOutput {

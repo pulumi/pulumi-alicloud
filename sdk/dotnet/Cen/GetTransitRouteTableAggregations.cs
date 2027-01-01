@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Cen
         /// <summary>
         /// This data source provides the Cen Transit Route Table Aggregations of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.202.0+.
+        /// &gt; **NOTE:** Available since v1.202.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -57,7 +57,7 @@ namespace Pulumi.AliCloud.Cen
         /// <summary>
         /// This data source provides the Cen Transit Route Table Aggregations of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.202.0+.
+        /// &gt; **NOTE:** Available since v1.202.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -100,7 +100,7 @@ namespace Pulumi.AliCloud.Cen
         /// <summary>
         /// This data source provides the Cen Transit Route Table Aggregations of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.202.0+.
+        /// &gt; **NOTE:** Available since v1.202.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -253,24 +253,24 @@ namespace Pulumi.AliCloud.Cen
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Transit Route Table Aggregation names.
+        /// (List) A list of Transit Route Table Aggregation names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The status of the Transit Route Table Aggregation.
+        /// (String) The status of the Transit Route Table Aggregation.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// The destination CIDR block of the aggregate route.
+        /// (String) The destination CIDR block of the aggregate route.
         /// </summary>
         public readonly string? TransitRouteTableAggregationCidr;
         /// <summary>
-        /// A list of Cen Transit Route Table Aggregations. Each element contains the following attributes:
+        /// A list of Cen Transit Route Table Aggregations.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetTransitRouteTableAggregationsTransitRouteTableAggregationResult> TransitRouteTableAggregations;
         /// <summary>
-        /// The ID of the route table of the Enterprise Edition transit router.
+        /// (String) The ID of the route table of the Enterprise Edition transit router.
         /// </summary>
         public readonly string TransitRouteTableId;
 

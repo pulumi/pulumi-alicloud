@@ -216,11 +216,11 @@ namespace Pulumi.AliCloud.Nlb
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// The listening protocol. Valid values: `TCP`, `UDP`, or `TCPSSL`.
+        /// (String) The listening protocol. Valid values: `TCP`, `UDP`, or `TCPSSL`.
         /// </summary>
         public readonly string? ListenerProtocol;
         /// <summary>
-        /// A list of Nlb Listeners. Each element contains the following attributes:
+        /// A list of Nlb Listeners.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetListenersListenerResult> Listeners;
         public readonly ImmutableArray<string> LoadBalancerIds;

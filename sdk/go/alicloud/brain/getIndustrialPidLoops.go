@@ -61,6 +61,7 @@ func GetIndustrialPidLoops(ctx *pulumi.Context, args *GetIndustrialPidLoopsArgs,
 
 // A collection of arguments for invoking getIndustrialPidLoops.
 type GetIndustrialPidLoopsArgs struct {
+	// Whether to detail the Pid Loops. Default to `false`. When it is set to `true`, the data source will query the Pid Loop details by `GetLoop`.
 	EnableDetails *bool `pulumi:"enableDetails"`
 	// A list of Pid Loop IDs.
 	Ids []string `pulumi:"ids"`
@@ -72,7 +73,7 @@ type GetIndustrialPidLoopsArgs struct {
 	PidLoopName *string `pulumi:"pidLoopName"`
 	// The pid project id.
 	PidProjectId string `pulumi:"pidProjectId"`
-	// The status of Pid Loop.
+	// The status of Pid Loop. Valid values: `0`, `1`.
 	Status *string `pulumi:"status"`
 }
 
@@ -82,16 +83,17 @@ type GetIndustrialPidLoopsResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id  string   `pulumi:"id"`
 	Ids []string `pulumi:"ids"`
-	// A list of Brain Industrial Pid Loops. Each element contains the following attributes:
+	// A list of Brain Industrial Pid Loops.
 	Loops     []GetIndustrialPidLoopsLoop `pulumi:"loops"`
 	NameRegex *string                     `pulumi:"nameRegex"`
-	// A list of Pid Loop names.
+	// (List) A list of Pid Loop names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The name of Pid Loop.
-	PidLoopName  *string `pulumi:"pidLoopName"`
-	PidProjectId string  `pulumi:"pidProjectId"`
-	// The status of Pid Loop.
+	// (String) The name of Pid Loop.
+	PidLoopName *string `pulumi:"pidLoopName"`
+	// (String) The pid project id of Pid Loop.
+	PidProjectId string `pulumi:"pidProjectId"`
+	// (String) The status of Pid Loop.
 	Status *string `pulumi:"status"`
 }
 
@@ -102,6 +104,7 @@ func GetIndustrialPidLoopsOutput(ctx *pulumi.Context, args GetIndustrialPidLoops
 
 // A collection of arguments for invoking getIndustrialPidLoops.
 type GetIndustrialPidLoopsOutputArgs struct {
+	// Whether to detail the Pid Loops. Default to `false`. When it is set to `true`, the data source will query the Pid Loop details by `GetLoop`.
 	EnableDetails pulumi.BoolPtrInput `pulumi:"enableDetails"`
 	// A list of Pid Loop IDs.
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
@@ -113,7 +116,7 @@ type GetIndustrialPidLoopsOutputArgs struct {
 	PidLoopName pulumi.StringPtrInput `pulumi:"pidLoopName"`
 	// The pid project id.
 	PidProjectId pulumi.StringInput `pulumi:"pidProjectId"`
-	// The status of Pid Loop.
+	// The status of Pid Loop. Valid values: `0`, `1`.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 }
 
@@ -149,7 +152,7 @@ func (o GetIndustrialPidLoopsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetIndustrialPidLoopsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// A list of Brain Industrial Pid Loops. Each element contains the following attributes:
+// A list of Brain Industrial Pid Loops.
 func (o GetIndustrialPidLoopsResultOutput) Loops() GetIndustrialPidLoopsLoopArrayOutput {
 	return o.ApplyT(func(v GetIndustrialPidLoopsResult) []GetIndustrialPidLoopsLoop { return v.Loops }).(GetIndustrialPidLoopsLoopArrayOutput)
 }
@@ -158,7 +161,7 @@ func (o GetIndustrialPidLoopsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetIndustrialPidLoopsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Pid Loop names.
+// (List) A list of Pid Loop names.
 func (o GetIndustrialPidLoopsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetIndustrialPidLoopsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -167,16 +170,17 @@ func (o GetIndustrialPidLoopsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetIndustrialPidLoopsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The name of Pid Loop.
+// (String) The name of Pid Loop.
 func (o GetIndustrialPidLoopsResultOutput) PidLoopName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetIndustrialPidLoopsResult) *string { return v.PidLoopName }).(pulumi.StringPtrOutput)
 }
 
+// (String) The pid project id of Pid Loop.
 func (o GetIndustrialPidLoopsResultOutput) PidProjectId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIndustrialPidLoopsResult) string { return v.PidProjectId }).(pulumi.StringOutput)
 }
 
-// The status of Pid Loop.
+// (String) The status of Pid Loop.
 func (o GetIndustrialPidLoopsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetIndustrialPidLoopsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

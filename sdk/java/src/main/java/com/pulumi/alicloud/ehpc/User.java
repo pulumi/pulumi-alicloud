@@ -253,14 +253,14 @@ public class User extends com.pulumi.resources.CustomResource {
         return this.group;
     }
     /**
-     * The user group ID.
+     * (String) The user group ID.
      * 
      */
     @Export(name="groupId", refs={String.class}, tree="[0]")
     private Output<String> groupId;
 
     /**
-     * @return The user group ID.
+     * @return (String) The user group ID.
      * 
      */
     public Output<String> groupId() {
@@ -303,14 +303,14 @@ public class User extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.password);
     }
     /**
-     * The user ID.
+     * (String) The user ID.
      * 
      */
     @Export(name="userId", refs={String.class}, tree="[0]")
     private Output<String> userId;
 
     /**
-     * @return The user ID.
+     * @return (String) The user ID.
      * 
      */
     public Output<String> userId() {

@@ -174,14 +174,14 @@ public class Job extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.deploymentId);
     }
     /**
-     * The first ID of the resource
+     * (String) The first ID of the resource
      * 
      */
     @Export(name="jobId", refs={String.class}, tree="[0]")
     private Output<String> jobId;
 
     /**
-     * @return The first ID of the resource
+     * @return (String) The first ID of the resource
      * 
      */
     public Output<String> jobId() {
@@ -276,7 +276,7 @@ public class Job extends com.pulumi.resources.CustomResource {
         return this.status;
     }
     /**
-     * Job Stop Policy
+     * Job Stop Policy. Valid values: `NONE`, `STOP_WITH_SAVEPOINT`, `STOP_WITH_DRAIN`.
      * 
      * &gt; **NOTE:** This parameter only applies during resource update. If modified in isolation without other property changes, Terraform will not trigger any action.
      * 
@@ -285,7 +285,7 @@ public class Job extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ String> stopStrategy;
 
     /**
-     * @return Job Stop Policy
+     * @return Job Stop Policy. Valid values: `NONE`, `STOP_WITH_SAVEPOINT`, `STOP_WITH_DRAIN`.
      * 
      * &gt; **NOTE:** This parameter only applies during resource update. If modified in isolation without other property changes, Terraform will not trigger any action.
      * 

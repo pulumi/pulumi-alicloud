@@ -17,14 +17,14 @@ public final class AppArgs extends com.pulumi.resources.ResourceArgs {
     public static final AppArgs Empty = new AppArgs();
 
     /**
-     * The description of the app. Defaults to null.
+     * The description of the app. Defaults to `null`.
      * 
      */
     @Import(name="description")
     private @Nullable Output<String> description;
 
     /**
-     * @return The description of the app. Defaults to null.
+     * @return The description of the app. Defaults to `null`.
      * 
      */
     public Optional<Output<String>> description() {
@@ -88,7 +88,7 @@ public final class AppArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param description The description of the app. Defaults to null.
+         * @param description The description of the app. Defaults to `null`.
          * 
          * @return builder
          * 
@@ -99,7 +99,7 @@ public final class AppArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param description The description of the app. Defaults to null.
+         * @param description The description of the app. Defaults to `null`.
          * 
          * @return builder
          * 

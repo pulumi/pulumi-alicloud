@@ -126,9 +126,9 @@ type ResourceGroup struct {
 	ClusterMode pulumi.StringOutput `pulumi:"clusterMode"`
 	// The resource specifications of a single compute cluster. Unit: ACU.
 	ClusterSizeResource pulumi.StringOutput `pulumi:"clusterSizeResource"`
-	// (Available since v1.261.0) The endpoint of the resource group.
+	// (String, Available since v1.261.0) The endpoint of the resource group.
 	ConnectionString pulumi.StringOutput `pulumi:"connectionString"`
-	// The time when the resource group was created.
+	// (String) The time when the resource group was created.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The ID of the DBCluster.
 	DbClusterId pulumi.StringOutput `pulumi:"dbClusterId"`
@@ -138,7 +138,7 @@ type ResourceGroup struct {
 	EngineParams pulumi.StringMapOutput `pulumi:"engineParams"`
 	// The name of the resource group. The `groupName` can be up to 255 characters in length and can contain digits, uppercase letters, hyphens (-), and underscores (_). It must start with a digit or uppercase letter.
 	GroupName pulumi.StringOutput `pulumi:"groupName"`
-	// The query execution mode. Default value: `interactive`. Valid values: `interactive`, `batch`.
+	// The query execution mode. Default value: `interactive`. Valid values: `batch`, `defaultType`, `interactive`, `job`.
 	GroupType pulumi.StringOutput `pulumi:"groupType"`
 	// The maximum number of compute clusters that are allowed in the resource group.
 	MaxClusterCount pulumi.IntPtrOutput `pulumi:"maxClusterCount"`
@@ -150,13 +150,13 @@ type ResourceGroup struct {
 	MinComputeResource pulumi.StringOutput `pulumi:"minComputeResource"`
 	// The number of nodes.
 	NodeNum pulumi.IntOutput `pulumi:"nodeNum"`
-	// (Available since v1.261.0) The port number of the resource group.
+	// (String, Available since v1.261.0) The port number of the resource group.
 	Port pulumi.StringOutput `pulumi:"port"`
-	// (Available since v1.261.0) The status of the resource group.
+	// (String, Available since v1.261.0) The status of the resource group.
 	Status pulumi.StringOutput `pulumi:"status"`
-	// The time when the resource group was updated.
+	// (String) The time when the resource group was updated.
 	UpdateTime pulumi.StringOutput `pulumi:"updateTime"`
-	// The database accounts that are associated with the resource group.
+	// (String) The database accounts that are associated with the resource group.
 	User pulumi.StringOutput `pulumi:"user"`
 	// The database accounts with which to associate the resource group.
 	Users pulumi.StringArrayOutput `pulumi:"users"`
@@ -202,9 +202,9 @@ type resourceGroupState struct {
 	ClusterMode *string `pulumi:"clusterMode"`
 	// The resource specifications of a single compute cluster. Unit: ACU.
 	ClusterSizeResource *string `pulumi:"clusterSizeResource"`
-	// (Available since v1.261.0) The endpoint of the resource group.
+	// (String, Available since v1.261.0) The endpoint of the resource group.
 	ConnectionString *string `pulumi:"connectionString"`
-	// The time when the resource group was created.
+	// (String) The time when the resource group was created.
 	CreateTime *string `pulumi:"createTime"`
 	// The ID of the DBCluster.
 	DbClusterId *string `pulumi:"dbClusterId"`
@@ -214,7 +214,7 @@ type resourceGroupState struct {
 	EngineParams map[string]string `pulumi:"engineParams"`
 	// The name of the resource group. The `groupName` can be up to 255 characters in length and can contain digits, uppercase letters, hyphens (-), and underscores (_). It must start with a digit or uppercase letter.
 	GroupName *string `pulumi:"groupName"`
-	// The query execution mode. Default value: `interactive`. Valid values: `interactive`, `batch`.
+	// The query execution mode. Default value: `interactive`. Valid values: `batch`, `defaultType`, `interactive`, `job`.
 	GroupType *string `pulumi:"groupType"`
 	// The maximum number of compute clusters that are allowed in the resource group.
 	MaxClusterCount *int `pulumi:"maxClusterCount"`
@@ -226,13 +226,13 @@ type resourceGroupState struct {
 	MinComputeResource *string `pulumi:"minComputeResource"`
 	// The number of nodes.
 	NodeNum *int `pulumi:"nodeNum"`
-	// (Available since v1.261.0) The port number of the resource group.
+	// (String, Available since v1.261.0) The port number of the resource group.
 	Port *string `pulumi:"port"`
-	// (Available since v1.261.0) The status of the resource group.
+	// (String, Available since v1.261.0) The status of the resource group.
 	Status *string `pulumi:"status"`
-	// The time when the resource group was updated.
+	// (String) The time when the resource group was updated.
 	UpdateTime *string `pulumi:"updateTime"`
-	// The database accounts that are associated with the resource group.
+	// (String) The database accounts that are associated with the resource group.
 	User *string `pulumi:"user"`
 	// The database accounts with which to associate the resource group.
 	Users []string `pulumi:"users"`
@@ -243,9 +243,9 @@ type ResourceGroupState struct {
 	ClusterMode pulumi.StringPtrInput
 	// The resource specifications of a single compute cluster. Unit: ACU.
 	ClusterSizeResource pulumi.StringPtrInput
-	// (Available since v1.261.0) The endpoint of the resource group.
+	// (String, Available since v1.261.0) The endpoint of the resource group.
 	ConnectionString pulumi.StringPtrInput
-	// The time when the resource group was created.
+	// (String) The time when the resource group was created.
 	CreateTime pulumi.StringPtrInput
 	// The ID of the DBCluster.
 	DbClusterId pulumi.StringPtrInput
@@ -255,7 +255,7 @@ type ResourceGroupState struct {
 	EngineParams pulumi.StringMapInput
 	// The name of the resource group. The `groupName` can be up to 255 characters in length and can contain digits, uppercase letters, hyphens (-), and underscores (_). It must start with a digit or uppercase letter.
 	GroupName pulumi.StringPtrInput
-	// The query execution mode. Default value: `interactive`. Valid values: `interactive`, `batch`.
+	// The query execution mode. Default value: `interactive`. Valid values: `batch`, `defaultType`, `interactive`, `job`.
 	GroupType pulumi.StringPtrInput
 	// The maximum number of compute clusters that are allowed in the resource group.
 	MaxClusterCount pulumi.IntPtrInput
@@ -267,13 +267,13 @@ type ResourceGroupState struct {
 	MinComputeResource pulumi.StringPtrInput
 	// The number of nodes.
 	NodeNum pulumi.IntPtrInput
-	// (Available since v1.261.0) The port number of the resource group.
+	// (String, Available since v1.261.0) The port number of the resource group.
 	Port pulumi.StringPtrInput
-	// (Available since v1.261.0) The status of the resource group.
+	// (String, Available since v1.261.0) The status of the resource group.
 	Status pulumi.StringPtrInput
-	// The time when the resource group was updated.
+	// (String) The time when the resource group was updated.
 	UpdateTime pulumi.StringPtrInput
-	// The database accounts that are associated with the resource group.
+	// (String) The database accounts that are associated with the resource group.
 	User pulumi.StringPtrInput
 	// The database accounts with which to associate the resource group.
 	Users pulumi.StringArrayInput
@@ -302,7 +302,7 @@ type resourceGroupArgs struct {
 	EngineParams map[string]string `pulumi:"engineParams"`
 	// The name of the resource group. The `groupName` can be up to 255 characters in length and can contain digits, uppercase letters, hyphens (-), and underscores (_). It must start with a digit or uppercase letter.
 	GroupName string `pulumi:"groupName"`
-	// The query execution mode. Default value: `interactive`. Valid values: `interactive`, `batch`.
+	// The query execution mode. Default value: `interactive`. Valid values: `batch`, `defaultType`, `interactive`, `job`.
 	GroupType *string `pulumi:"groupType"`
 	// The maximum number of compute clusters that are allowed in the resource group.
 	MaxClusterCount *int `pulumi:"maxClusterCount"`
@@ -332,7 +332,7 @@ type ResourceGroupArgs struct {
 	EngineParams pulumi.StringMapInput
 	// The name of the resource group. The `groupName` can be up to 255 characters in length and can contain digits, uppercase letters, hyphens (-), and underscores (_). It must start with a digit or uppercase letter.
 	GroupName pulumi.StringInput
-	// The query execution mode. Default value: `interactive`. Valid values: `interactive`, `batch`.
+	// The query execution mode. Default value: `interactive`. Valid values: `batch`, `defaultType`, `interactive`, `job`.
 	GroupType pulumi.StringPtrInput
 	// The maximum number of compute clusters that are allowed in the resource group.
 	MaxClusterCount pulumi.IntPtrInput
@@ -445,12 +445,12 @@ func (o ResourceGroupOutput) ClusterSizeResource() pulumi.StringOutput {
 	return o.ApplyT(func(v *ResourceGroup) pulumi.StringOutput { return v.ClusterSizeResource }).(pulumi.StringOutput)
 }
 
-// (Available since v1.261.0) The endpoint of the resource group.
+// (String, Available since v1.261.0) The endpoint of the resource group.
 func (o ResourceGroupOutput) ConnectionString() pulumi.StringOutput {
 	return o.ApplyT(func(v *ResourceGroup) pulumi.StringOutput { return v.ConnectionString }).(pulumi.StringOutput)
 }
 
-// The time when the resource group was created.
+// (String) The time when the resource group was created.
 func (o ResourceGroupOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *ResourceGroup) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -475,7 +475,7 @@ func (o ResourceGroupOutput) GroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v *ResourceGroup) pulumi.StringOutput { return v.GroupName }).(pulumi.StringOutput)
 }
 
-// The query execution mode. Default value: `interactive`. Valid values: `interactive`, `batch`.
+// The query execution mode. Default value: `interactive`. Valid values: `batch`, `defaultType`, `interactive`, `job`.
 func (o ResourceGroupOutput) GroupType() pulumi.StringOutput {
 	return o.ApplyT(func(v *ResourceGroup) pulumi.StringOutput { return v.GroupType }).(pulumi.StringOutput)
 }
@@ -505,22 +505,22 @@ func (o ResourceGroupOutput) NodeNum() pulumi.IntOutput {
 	return o.ApplyT(func(v *ResourceGroup) pulumi.IntOutput { return v.NodeNum }).(pulumi.IntOutput)
 }
 
-// (Available since v1.261.0) The port number of the resource group.
+// (String, Available since v1.261.0) The port number of the resource group.
 func (o ResourceGroupOutput) Port() pulumi.StringOutput {
 	return o.ApplyT(func(v *ResourceGroup) pulumi.StringOutput { return v.Port }).(pulumi.StringOutput)
 }
 
-// (Available since v1.261.0) The status of the resource group.
+// (String, Available since v1.261.0) The status of the resource group.
 func (o ResourceGroupOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *ResourceGroup) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
 
-// The time when the resource group was updated.
+// (String) The time when the resource group was updated.
 func (o ResourceGroupOutput) UpdateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *ResourceGroup) pulumi.StringOutput { return v.UpdateTime }).(pulumi.StringOutput)
 }
 
-// The database accounts that are associated with the resource group.
+// (String) The database accounts that are associated with the resource group.
 func (o ResourceGroupOutput) User() pulumi.StringOutput {
 	return o.ApplyT(func(v *ResourceGroup) pulumi.StringOutput { return v.User }).(pulumi.StringOutput)
 }

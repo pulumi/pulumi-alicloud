@@ -14,27 +14,27 @@ namespace Pulumi.AliCloud.Cms.Outputs
     public sealed class AlertRuleV2ConditionConfigCompositeEscalationEscalation
     {
         /// <summary>
-        /// Comparison operator
+        /// Comparison operator.
         /// </summary>
         public readonly string? ComparisonOperator;
         /// <summary>
-        /// Metric name
+        /// Metric name.
         /// </summary>
         public readonly string? MetricName;
         /// <summary>
-        /// Collection period (s)
+        /// Collection period in seconds.
         /// </summary>
         public readonly int? Period;
         /// <summary>
-        /// Precondition
+        /// Precondition.
         /// </summary>
         public readonly string? PreCondition;
         /// <summary>
-        /// Statistical Method
+        /// Statistical method.
         /// </summary>
         public readonly string? Statistics;
         /// <summary>
-        /// Threshold
+        /// Threshold.
         /// </summary>
         public readonly string? Threshold;
 

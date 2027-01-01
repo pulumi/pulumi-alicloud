@@ -80,7 +80,7 @@ class NodeArgs:
                > **NOTE:** This parameter only applies during resource update. If modified in isolation without other property changes, Terraform will not trigger any action.
         :param pulumi.Input[_builtins.int] readonly_replicas: The number of read-only nodes in the Shard.
                
-               Value range: `0` to `5` (integer). Default value: **0 * *.
+               Value range: `0` to `5` (integer). Default value: `0`.
                
                > **NOTE:**  This parameter is currently only supported by China Station.
         :param pulumi.Input[_builtins.bool] shard_direct: Whether to apply for the direct connection address of the Shard node. Value description:
@@ -283,7 +283,7 @@ class NodeArgs:
         """
         The number of read-only nodes in the Shard.
 
-        Value range: `0` to `5` (integer). Default value: **0 * *.
+        Value range: `0` to `5` (integer). Default value: `0`.
 
         > **NOTE:**  This parameter is currently only supported by China Station.
         """
@@ -373,7 +373,7 @@ class _NodeState:
         :param pulumi.Input[_builtins.str] from_app: Request Source, value description:
                - `OpenApi`: The request source is OpenApi.
         :param pulumi.Input[_builtins.str] node_class: The specifications of the Shard node or Mongos node. For more information, see Instance Specifications.
-        :param pulumi.Input[_builtins.str] node_id: The first ID of the resource
+        :param pulumi.Input[_builtins.str] node_id: (String) The first ID of the resource
         :param pulumi.Input[_builtins.int] node_storage: The disk space of the Node. Unit: GB.
                
                Value range: `10` to `2000`, with a step size of 10GB.
@@ -387,11 +387,11 @@ class _NodeState:
                > **NOTE:** This parameter only applies during resource update. If modified in isolation without other property changes, Terraform will not trigger any action.
         :param pulumi.Input[_builtins.int] readonly_replicas: The number of read-only nodes in the Shard.
                
-               Value range: `0` to `5` (integer). Default value: **0 * *.
+               Value range: `0` to `5` (integer). Default value: `0`.
                
                > **NOTE:**  This parameter is currently only supported by China Station.
         :param pulumi.Input[_builtins.bool] shard_direct: Whether to apply for the direct connection address of the Shard node. Value description:
-        :param pulumi.Input[_builtins.str] status: Running status of node in sharded cluster
+        :param pulumi.Input[_builtins.str] status: (String) Running status of node in sharded cluster
         :param pulumi.Input[_builtins.str] switch_time: The execution time of the change configuration, in the format of  yyyy-MM-dd T  HH:mm:ss Z(UTC time).
                
                > **NOTE:** This parameter only applies during resource update. If modified in isolation without other property changes, Terraform will not trigger any action.
@@ -552,7 +552,7 @@ class _NodeState:
     @pulumi.getter(name="nodeId")
     def node_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The first ID of the resource
+        (String) The first ID of the resource
         """
         return pulumi.get(self, "node_id")
 
@@ -610,7 +610,7 @@ class _NodeState:
         """
         The number of read-only nodes in the Shard.
 
-        Value range: `0` to `5` (integer). Default value: **0 * *.
+        Value range: `0` to `5` (integer). Default value: `0`.
 
         > **NOTE:**  This parameter is currently only supported by China Station.
         """
@@ -636,7 +636,7 @@ class _NodeState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Running status of node in sharded cluster
+        (String) Running status of node in sharded cluster
         """
         return pulumi.get(self, "status")
 
@@ -818,7 +818,7 @@ class Node(pulumi.CustomResource):
                > **NOTE:** This parameter only applies during resource update. If modified in isolation without other property changes, Terraform will not trigger any action.
         :param pulumi.Input[_builtins.int] readonly_replicas: The number of read-only nodes in the Shard.
                
-               Value range: `0` to `5` (integer). Default value: **0 * *.
+               Value range: `0` to `5` (integer). Default value: `0`.
                
                > **NOTE:**  This parameter is currently only supported by China Station.
         :param pulumi.Input[_builtins.bool] shard_direct: Whether to apply for the direct connection address of the Shard node. Value description:
@@ -1048,7 +1048,7 @@ class Node(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] from_app: Request Source, value description:
                - `OpenApi`: The request source is OpenApi.
         :param pulumi.Input[_builtins.str] node_class: The specifications of the Shard node or Mongos node. For more information, see Instance Specifications.
-        :param pulumi.Input[_builtins.str] node_id: The first ID of the resource
+        :param pulumi.Input[_builtins.str] node_id: (String) The first ID of the resource
         :param pulumi.Input[_builtins.int] node_storage: The disk space of the Node. Unit: GB.
                
                Value range: `10` to `2000`, with a step size of 10GB.
@@ -1062,11 +1062,11 @@ class Node(pulumi.CustomResource):
                > **NOTE:** This parameter only applies during resource update. If modified in isolation without other property changes, Terraform will not trigger any action.
         :param pulumi.Input[_builtins.int] readonly_replicas: The number of read-only nodes in the Shard.
                
-               Value range: `0` to `5` (integer). Default value: **0 * *.
+               Value range: `0` to `5` (integer). Default value: `0`.
                
                > **NOTE:**  This parameter is currently only supported by China Station.
         :param pulumi.Input[_builtins.bool] shard_direct: Whether to apply for the direct connection address of the Shard node. Value description:
-        :param pulumi.Input[_builtins.str] status: Running status of node in sharded cluster
+        :param pulumi.Input[_builtins.str] status: (String) Running status of node in sharded cluster
         :param pulumi.Input[_builtins.str] switch_time: The execution time of the change configuration, in the format of  yyyy-MM-dd T  HH:mm:ss Z(UTC time).
                
                > **NOTE:** This parameter only applies during resource update. If modified in isolation without other property changes, Terraform will not trigger any action.
@@ -1222,7 +1222,7 @@ class Node(pulumi.CustomResource):
     @pulumi.getter(name="nodeId")
     def node_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The first ID of the resource
+        (String) The first ID of the resource
         """
         return pulumi.get(self, "node_id")
 
@@ -1264,7 +1264,7 @@ class Node(pulumi.CustomResource):
         """
         The number of read-only nodes in the Shard.
 
-        Value range: `0` to `5` (integer). Default value: **0 * *.
+        Value range: `0` to `5` (integer). Default value: `0`.
 
         > **NOTE:**  This parameter is currently only supported by China Station.
         """
@@ -1282,7 +1282,7 @@ class Node(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Running status of node in sharded cluster
+        (String) Running status of node in sharded cluster
         """
         return pulumi.get(self, "status")
 

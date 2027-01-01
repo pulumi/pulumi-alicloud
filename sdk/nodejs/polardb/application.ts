@@ -125,11 +125,11 @@ export class Application extends pulumi.CustomResource {
      */
     declare public readonly aiDbClusterId: pulumi.Output<string | undefined>;
     /**
-     * The type of the application. Valid value `polarclaw`.
+     * The type of the application. Supported values:
      */
     declare public readonly applicationType: pulumi.Output<string>;
     /**
-     * The architecture of the application. Valid value `x86`.
+     * The CPU architecture of the application. Supported values:
      */
     declare public readonly architecture: pulumi.Output<string>;
     /**
@@ -173,7 +173,10 @@ export class Application extends pulumi.CustomResource {
      */
     declare public readonly modelName: pulumi.Output<string | undefined>;
     /**
-     * The method for modifying the IP whitelist. Valid values are `Cover`, `Append`, `Delete`.
+     * The method for modifying the IP whitelist. Supported values:
+     * - `Cover`: Overwrites the original IP whitelist (default).
+     * - `Append`: Appends IP addresses.
+     * - `Delete`: Deletes IP addresses.
      */
     declare public readonly modifyMode: pulumi.Output<string | undefined>;
     /**
@@ -186,6 +189,7 @@ export class Application extends pulumi.CustomResource {
     declare public readonly payType: pulumi.Output<string | undefined>;
     /**
      * The subscription duration in months. It is valid when `payType` is `PrePaid`. Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`.
+     *
      * > **NOTE:** The attribute `period` is only used to create Subscription instance. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
      */
     declare public readonly period: pulumi.Output<number | undefined>;
@@ -206,7 +210,7 @@ export class Application extends pulumi.CustomResource {
      */
     declare public readonly securityIpLists: pulumi.Output<string[] | undefined>;
     /**
-     * The status of the application.
+     * (String) The status of the application.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -319,11 +323,11 @@ export interface ApplicationState {
      */
     aiDbClusterId?: pulumi.Input<string | undefined>;
     /**
-     * The type of the application. Valid value `polarclaw`.
+     * The type of the application. Supported values:
      */
     applicationType?: pulumi.Input<string | undefined>;
     /**
-     * The architecture of the application. Valid value `x86`.
+     * The CPU architecture of the application. Supported values:
      */
     architecture?: pulumi.Input<string | undefined>;
     /**
@@ -367,7 +371,10 @@ export interface ApplicationState {
      */
     modelName?: pulumi.Input<string | undefined>;
     /**
-     * The method for modifying the IP whitelist. Valid values are `Cover`, `Append`, `Delete`.
+     * The method for modifying the IP whitelist. Supported values:
+     * - `Cover`: Overwrites the original IP whitelist (default).
+     * - `Append`: Appends IP addresses.
+     * - `Delete`: Deletes IP addresses.
      */
     modifyMode?: pulumi.Input<string | undefined>;
     /**
@@ -380,6 +387,7 @@ export interface ApplicationState {
     payType?: pulumi.Input<string | undefined>;
     /**
      * The subscription duration in months. It is valid when `payType` is `PrePaid`. Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`.
+     *
      * > **NOTE:** The attribute `period` is only used to create Subscription instance. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
      */
     period?: pulumi.Input<number | undefined>;
@@ -400,7 +408,7 @@ export interface ApplicationState {
      */
     securityIpLists?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The status of the application.
+     * (String) The status of the application.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -430,11 +438,11 @@ export interface ApplicationArgs {
      */
     aiDbClusterId?: pulumi.Input<string | undefined>;
     /**
-     * The type of the application. Valid value `polarclaw`.
+     * The type of the application. Supported values:
      */
     applicationType: pulumi.Input<string>;
     /**
-     * The architecture of the application. Valid value `x86`.
+     * The CPU architecture of the application. Supported values:
      */
     architecture: pulumi.Input<string>;
     /**
@@ -478,7 +486,10 @@ export interface ApplicationArgs {
      */
     modelName?: pulumi.Input<string | undefined>;
     /**
-     * The method for modifying the IP whitelist. Valid values are `Cover`, `Append`, `Delete`.
+     * The method for modifying the IP whitelist. Supported values:
+     * - `Cover`: Overwrites the original IP whitelist (default).
+     * - `Append`: Appends IP addresses.
+     * - `Delete`: Deletes IP addresses.
      */
     modifyMode?: pulumi.Input<string | undefined>;
     /**
@@ -491,6 +502,7 @@ export interface ApplicationArgs {
     payType?: pulumi.Input<string | undefined>;
     /**
      * The subscription duration in months. It is valid when `payType` is `PrePaid`. Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`.
+     *
      * > **NOTE:** The attribute `period` is only used to create Subscription instance. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
      */
     period?: pulumi.Input<number | undefined>;

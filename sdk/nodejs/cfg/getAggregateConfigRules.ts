@@ -70,7 +70,7 @@ export interface GetAggregateConfigRulesArgs {
      */
     outputFile?: string;
     /**
-     * The Risk Level. Valid values `1`: critical, `2`: warning, `3`: info.
+     * The risk level. Supported values:
      */
     riskLevel?: number;
     /**
@@ -84,11 +84,11 @@ export interface GetAggregateConfigRulesArgs {
  */
 export interface GetAggregateConfigRulesResult {
     /**
-     * The name of the rule.
+     * (String) The name of the rule.
      */
     readonly aggregateConfigRuleName?: string;
     /**
-     * The ID of Aggregator.
+     * (String) The ID of Aggregator.
      */
     readonly aggregatorId: string;
     readonly enableDetails?: boolean;
@@ -99,20 +99,20 @@ export interface GetAggregateConfigRulesResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of Aggregate Config Rule names.
+     * (List) A list of Aggregate Config Rule names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The risk level of the resources that are not compliant with the rule. Valid values: `1`: critical, `2`: warning, `3`: info.
+     * (Int) The risk level of the resources that are not compliant with the rule. Valid values: `1`: critical, `2`: warning, `3`: info.
      */
     readonly riskLevel?: number;
     /**
-     * A list of Config Aggregate Config Rules. Each element contains the following attributes:
+     * A list of Config Aggregate Config Rules.
      */
     readonly rules: outputs.cfg.GetAggregateConfigRulesRule[];
     /**
-     * The status of the rule.
+     * (String) The status of the rule.
      */
     readonly status?: string;
 }
@@ -180,7 +180,7 @@ export interface GetAggregateConfigRulesOutputArgs {
      */
     outputFile?: pulumi.Input<string | undefined>;
     /**
-     * The Risk Level. Valid values `1`: critical, `2`: warning, `3`: info.
+     * The risk level. Supported values:
      */
     riskLevel?: pulumi.Input<number | undefined>;
     /**

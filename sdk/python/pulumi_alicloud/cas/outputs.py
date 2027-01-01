@@ -41,19 +41,24 @@ class GetCertificatesCertificateResult(dict):
                  sans: _builtins.str,
                  start_date: _builtins.str):
         """
-        :param _builtins.bool buy_in_aliyun: The cert is buy from aliyun or not.
-        :param _builtins.str city: The cert's city.
-        :param _builtins.str common: The cert's common name.
-        :param _builtins.str country: The cert's country.
-        :param _builtins.str end_date: The cert's not valid after time.
-        :param _builtins.bool expired: The cert is expired or not.
-        :param _builtins.str id: The cert's id.
-        :param _builtins.str issuer: The cert's .
-        :param _builtins.str name: The cert's name.
-        :param _builtins.str org_name: The cert's organization.
-        :param _builtins.str province: The cert's province.
-        :param _builtins.str sans: The cert's subject alternative name.
-        :param _builtins.str start_date: The cert's not valid before time.
+        :param _builtins.bool buy_in_aliyun: (Bool) Whether the certificate was purchased from Aliyun.
+        :param _builtins.str cert: (String) The Cert of the certificate.
+        :param _builtins.str cert_id: (String) The ID of the certificate.
+        :param _builtins.str certificate_name: (String) The name of the certificate.
+        :param _builtins.str city: (String) The city in which the organization is located.
+        :param _builtins.str common: (String) The parent domain name of the certificate.
+        :param _builtins.str country: (String) The code of the country in which the organization is located.
+        :param _builtins.str end_date: (String) The time at which the certificate expires.
+        :param _builtins.bool expired: (Bool) Whether the certificate has expired.
+        :param _builtins.str fingerprint: (String) The fingerprint of the certificate.
+        :param _builtins.str id: (String) The ID of the Ssl Certificates Service Certificate.
+        :param _builtins.str issuer: (String) The issuer of the certificate.
+        :param _builtins.str key: (String) The Key of the certificate.
+        :param _builtins.str name: (Deprecated since v1.129.0, String) The name of the certificate. Use `certificate_name` instead.
+        :param _builtins.str org_name: (String) The name of the organization that is associated with the certificate.
+        :param _builtins.str province: (String) The province or autonomous region in which the organization is located.
+        :param _builtins.str sans: (String) All domain names that are bound to the certificate.
+        :param _builtins.str start_date: (String) The time at which the certificate starts to take effect.
         """
         pulumi.set(__self__, "buy_in_aliyun", buy_in_aliyun)
         pulumi.set(__self__, "cert", cert)
@@ -78,30 +83,39 @@ class GetCertificatesCertificateResult(dict):
     @pulumi.getter(name="buyInAliyun")
     def buy_in_aliyun(self) -> _builtins.bool:
         """
-        The cert is buy from aliyun or not.
+        (Bool) Whether the certificate was purchased from Aliyun.
         """
         return pulumi.get(self, "buy_in_aliyun")
 
     @_builtins.property
     @pulumi.getter
     def cert(self) -> _builtins.str:
+        """
+        (String) The Cert of the certificate.
+        """
         return pulumi.get(self, "cert")
 
     @_builtins.property
     @pulumi.getter(name="certId")
     def cert_id(self) -> _builtins.str:
+        """
+        (String) The ID of the certificate.
+        """
         return pulumi.get(self, "cert_id")
 
     @_builtins.property
     @pulumi.getter(name="certificateName")
     def certificate_name(self) -> _builtins.str:
+        """
+        (String) The name of the certificate.
+        """
         return pulumi.get(self, "certificate_name")
 
     @_builtins.property
     @pulumi.getter
     def city(self) -> _builtins.str:
         """
-        The cert's city.
+        (String) The city in which the organization is located.
         """
         return pulumi.get(self, "city")
 
@@ -109,7 +123,7 @@ class GetCertificatesCertificateResult(dict):
     @pulumi.getter
     def common(self) -> _builtins.str:
         """
-        The cert's common name.
+        (String) The parent domain name of the certificate.
         """
         return pulumi.get(self, "common")
 
@@ -117,7 +131,7 @@ class GetCertificatesCertificateResult(dict):
     @pulumi.getter
     def country(self) -> _builtins.str:
         """
-        The cert's country.
+        (String) The code of the country in which the organization is located.
         """
         return pulumi.get(self, "country")
 
@@ -125,7 +139,7 @@ class GetCertificatesCertificateResult(dict):
     @pulumi.getter(name="endDate")
     def end_date(self) -> _builtins.str:
         """
-        The cert's not valid after time.
+        (String) The time at which the certificate expires.
         """
         return pulumi.get(self, "end_date")
 
@@ -133,20 +147,23 @@ class GetCertificatesCertificateResult(dict):
     @pulumi.getter
     def expired(self) -> _builtins.bool:
         """
-        The cert is expired or not.
+        (Bool) Whether the certificate has expired.
         """
         return pulumi.get(self, "expired")
 
     @_builtins.property
     @pulumi.getter
     def fingerprint(self) -> _builtins.str:
+        """
+        (String) The fingerprint of the certificate.
+        """
         return pulumi.get(self, "fingerprint")
 
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The cert's id.
+        (String) The ID of the Ssl Certificates Service Certificate.
         """
         return pulumi.get(self, "id")
 
@@ -154,13 +171,16 @@ class GetCertificatesCertificateResult(dict):
     @pulumi.getter
     def issuer(self) -> _builtins.str:
         """
-        The cert's .
+        (String) The issuer of the certificate.
         """
         return pulumi.get(self, "issuer")
 
     @_builtins.property
     @pulumi.getter
     def key(self) -> _builtins.str:
+        """
+        (String) The Key of the certificate.
+        """
         return pulumi.get(self, "key")
 
     @_builtins.property
@@ -168,7 +188,7 @@ class GetCertificatesCertificateResult(dict):
     @_utilities.deprecated("""Field `name` has been deprecated from provider version 1.129.0. New field `certificate_name` instead.""")
     def name(self) -> _builtins.str:
         """
-        The cert's name.
+        (Deprecated since v1.129.0, String) The name of the certificate. Use `certificate_name` instead.
         """
         return pulumi.get(self, "name")
 
@@ -176,7 +196,7 @@ class GetCertificatesCertificateResult(dict):
     @pulumi.getter(name="orgName")
     def org_name(self) -> _builtins.str:
         """
-        The cert's organization.
+        (String) The name of the organization that is associated with the certificate.
         """
         return pulumi.get(self, "org_name")
 
@@ -184,7 +204,7 @@ class GetCertificatesCertificateResult(dict):
     @pulumi.getter
     def province(self) -> _builtins.str:
         """
-        The cert's province.
+        (String) The province or autonomous region in which the organization is located.
         """
         return pulumi.get(self, "province")
 
@@ -192,7 +212,7 @@ class GetCertificatesCertificateResult(dict):
     @pulumi.getter
     def sans(self) -> _builtins.str:
         """
-        The cert's subject alternative name.
+        (String) All domain names that are bound to the certificate.
         """
         return pulumi.get(self, "sans")
 
@@ -200,7 +220,7 @@ class GetCertificatesCertificateResult(dict):
     @pulumi.getter(name="startDate")
     def start_date(self) -> _builtins.str:
         """
-        The cert's not valid before time.
+        (String) The time at which the certificate starts to take effect.
         """
         return pulumi.get(self, "start_date")
 
@@ -227,24 +247,24 @@ class GetServiceCertificatesCertificateResult(dict):
                  sans: _builtins.str,
                  start_date: _builtins.str):
         """
-        :param _builtins.bool buy_in_aliyun: Whether the certificate was purchased from Aliyun. **Note:** From version 1.232.0, `buy_in_aliyun` takes effect only if `enable_details` is set to `true`.
-        :param _builtins.str cert: The Cert of the certificate. **Note:** `cert` takes effect only if `enable_details` is set to `true`.
-        :param _builtins.str cert_id: The ID of the certificate.
-        :param _builtins.str certificate_name: The name of the certificate.
-        :param _builtins.str city: The city in which the organization is located.
-        :param _builtins.str common: The parent domain name of the certificate.
-        :param _builtins.str country: The code of the country in which the organization is located.
-        :param _builtins.str end_date: The time at which the certificate expires.
-        :param _builtins.bool expired: Whether the certificate has expired.
-        :param _builtins.str fingerprint: The fingerprint of the certificate.
-        :param _builtins.str id: The ID of the Ssl Certificates Service Certificate.
-        :param _builtins.str issuer: The issuer of the certificate.
-        :param _builtins.str key: The Key of the certificate. **Note:** `key` takes effect only if `enable_details` is set to `true`.
-        :param _builtins.str name: (Deprecated since v1.129.0) The name of the certificate. **Note:** Field `name` has been deprecated from provider version 1.129.0. New field `certificate_name` instead.
-        :param _builtins.str org_name: The name of the organization that is associated with the certificate.
-        :param _builtins.str province: The province or autonomous region in which the organization is located.
-        :param _builtins.str sans: All domain names that are bound to the certificate.
-        :param _builtins.str start_date: The time at which the certificate starts to take effect.
+        :param _builtins.bool buy_in_aliyun: (Bool) Whether the certificate was purchased from Aliyun.
+        :param _builtins.str cert: (String) The Cert of the certificate.
+        :param _builtins.str cert_id: (String) The ID of the certificate.
+        :param _builtins.str certificate_name: (String) The name of the certificate.
+        :param _builtins.str city: (String) The city in which the organization is located.
+        :param _builtins.str common: (String) The parent domain name of the certificate.
+        :param _builtins.str country: (String) The code of the country in which the organization is located.
+        :param _builtins.str end_date: (String) The time at which the certificate expires.
+        :param _builtins.bool expired: (Bool) Whether the certificate has expired.
+        :param _builtins.str fingerprint: (String) The fingerprint of the certificate.
+        :param _builtins.str id: (String) The ID of the Ssl Certificates Service Certificate.
+        :param _builtins.str issuer: (String) The issuer of the certificate.
+        :param _builtins.str key: (String) The Key of the certificate.
+        :param _builtins.str name: (Deprecated since v1.129.0, String) The name of the certificate. Use `certificate_name` instead.
+        :param _builtins.str org_name: (String) The name of the organization that is associated with the certificate.
+        :param _builtins.str province: (String) The province or autonomous region in which the organization is located.
+        :param _builtins.str sans: (String) All domain names that are bound to the certificate.
+        :param _builtins.str start_date: (String) The time at which the certificate starts to take effect.
         """
         pulumi.set(__self__, "buy_in_aliyun", buy_in_aliyun)
         pulumi.set(__self__, "cert", cert)
@@ -269,7 +289,7 @@ class GetServiceCertificatesCertificateResult(dict):
     @pulumi.getter(name="buyInAliyun")
     def buy_in_aliyun(self) -> _builtins.bool:
         """
-        Whether the certificate was purchased from Aliyun. **Note:** From version 1.232.0, `buy_in_aliyun` takes effect only if `enable_details` is set to `true`.
+        (Bool) Whether the certificate was purchased from Aliyun.
         """
         return pulumi.get(self, "buy_in_aliyun")
 
@@ -277,7 +297,7 @@ class GetServiceCertificatesCertificateResult(dict):
     @pulumi.getter
     def cert(self) -> _builtins.str:
         """
-        The Cert of the certificate. **Note:** `cert` takes effect only if `enable_details` is set to `true`.
+        (String) The Cert of the certificate.
         """
         return pulumi.get(self, "cert")
 
@@ -285,7 +305,7 @@ class GetServiceCertificatesCertificateResult(dict):
     @pulumi.getter(name="certId")
     def cert_id(self) -> _builtins.str:
         """
-        The ID of the certificate.
+        (String) The ID of the certificate.
         """
         return pulumi.get(self, "cert_id")
 
@@ -293,7 +313,7 @@ class GetServiceCertificatesCertificateResult(dict):
     @pulumi.getter(name="certificateName")
     def certificate_name(self) -> _builtins.str:
         """
-        The name of the certificate.
+        (String) The name of the certificate.
         """
         return pulumi.get(self, "certificate_name")
 
@@ -301,7 +321,7 @@ class GetServiceCertificatesCertificateResult(dict):
     @pulumi.getter
     def city(self) -> _builtins.str:
         """
-        The city in which the organization is located.
+        (String) The city in which the organization is located.
         """
         return pulumi.get(self, "city")
 
@@ -309,7 +329,7 @@ class GetServiceCertificatesCertificateResult(dict):
     @pulumi.getter
     def common(self) -> _builtins.str:
         """
-        The parent domain name of the certificate.
+        (String) The parent domain name of the certificate.
         """
         return pulumi.get(self, "common")
 
@@ -317,7 +337,7 @@ class GetServiceCertificatesCertificateResult(dict):
     @pulumi.getter
     def country(self) -> _builtins.str:
         """
-        The code of the country in which the organization is located.
+        (String) The code of the country in which the organization is located.
         """
         return pulumi.get(self, "country")
 
@@ -325,7 +345,7 @@ class GetServiceCertificatesCertificateResult(dict):
     @pulumi.getter(name="endDate")
     def end_date(self) -> _builtins.str:
         """
-        The time at which the certificate expires.
+        (String) The time at which the certificate expires.
         """
         return pulumi.get(self, "end_date")
 
@@ -333,7 +353,7 @@ class GetServiceCertificatesCertificateResult(dict):
     @pulumi.getter
     def expired(self) -> _builtins.bool:
         """
-        Whether the certificate has expired.
+        (Bool) Whether the certificate has expired.
         """
         return pulumi.get(self, "expired")
 
@@ -341,7 +361,7 @@ class GetServiceCertificatesCertificateResult(dict):
     @pulumi.getter
     def fingerprint(self) -> _builtins.str:
         """
-        The fingerprint of the certificate.
+        (String) The fingerprint of the certificate.
         """
         return pulumi.get(self, "fingerprint")
 
@@ -349,7 +369,7 @@ class GetServiceCertificatesCertificateResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Ssl Certificates Service Certificate.
+        (String) The ID of the Ssl Certificates Service Certificate.
         """
         return pulumi.get(self, "id")
 
@@ -357,7 +377,7 @@ class GetServiceCertificatesCertificateResult(dict):
     @pulumi.getter
     def issuer(self) -> _builtins.str:
         """
-        The issuer of the certificate.
+        (String) The issuer of the certificate.
         """
         return pulumi.get(self, "issuer")
 
@@ -365,7 +385,7 @@ class GetServiceCertificatesCertificateResult(dict):
     @pulumi.getter
     def key(self) -> _builtins.str:
         """
-        The Key of the certificate. **Note:** `key` takes effect only if `enable_details` is set to `true`.
+        (String) The Key of the certificate.
         """
         return pulumi.get(self, "key")
 
@@ -374,7 +394,7 @@ class GetServiceCertificatesCertificateResult(dict):
     @_utilities.deprecated("""Field `name` has been deprecated from provider version 1.129.0. New field `certificate_name` instead.""")
     def name(self) -> _builtins.str:
         """
-        (Deprecated since v1.129.0) The name of the certificate. **Note:** Field `name` has been deprecated from provider version 1.129.0. New field `certificate_name` instead.
+        (Deprecated since v1.129.0, String) The name of the certificate. Use `certificate_name` instead.
         """
         return pulumi.get(self, "name")
 
@@ -382,7 +402,7 @@ class GetServiceCertificatesCertificateResult(dict):
     @pulumi.getter(name="orgName")
     def org_name(self) -> _builtins.str:
         """
-        The name of the organization that is associated with the certificate.
+        (String) The name of the organization that is associated with the certificate.
         """
         return pulumi.get(self, "org_name")
 
@@ -390,7 +410,7 @@ class GetServiceCertificatesCertificateResult(dict):
     @pulumi.getter
     def province(self) -> _builtins.str:
         """
-        The province or autonomous region in which the organization is located.
+        (String) The province or autonomous region in which the organization is located.
         """
         return pulumi.get(self, "province")
 
@@ -398,7 +418,7 @@ class GetServiceCertificatesCertificateResult(dict):
     @pulumi.getter
     def sans(self) -> _builtins.str:
         """
-        All domain names that are bound to the certificate.
+        (String) All domain names that are bound to the certificate.
         """
         return pulumi.get(self, "sans")
 
@@ -406,7 +426,7 @@ class GetServiceCertificatesCertificateResult(dict):
     @pulumi.getter(name="startDate")
     def start_date(self) -> _builtins.str:
         """
-        The time at which the certificate starts to take effect.
+        (String) The time at which the certificate starts to take effect.
         """
         return pulumi.get(self, "start_date")
 

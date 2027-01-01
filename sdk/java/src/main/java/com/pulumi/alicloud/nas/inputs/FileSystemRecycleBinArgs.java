@@ -17,14 +17,14 @@ public final class FileSystemRecycleBinArgs extends com.pulumi.resources.Resourc
     public static final FileSystemRecycleBinArgs Empty = new FileSystemRecycleBinArgs();
 
     /**
-     * Recycle Bin open time
+     * (String) Recycle Bin open time
      * 
      */
     @Import(name="enableTime")
     private @Nullable Output<String> enableTime;
 
     /**
-     * @return Recycle Bin open time
+     * @return (String) Recycle Bin open time
      * 
      */
     public Optional<Output<String>> enableTime() {
@@ -47,14 +47,14 @@ public final class FileSystemRecycleBinArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Amount of low-frequency data stored in the recycle bin. Unit: Byte.
+     * (Int) Amount of low-frequency data stored in the recycle bin. Unit: Byte.
      * 
      */
     @Import(name="secondarySize")
     private @Nullable Output<Integer> secondarySize;
 
     /**
-     * @return Amount of low-frequency data stored in the recycle bin. Unit: Byte.
+     * @return (Int) Amount of low-frequency data stored in the recycle bin. Unit: Byte.
      * 
      */
     public Optional<Output<Integer>> secondarySize() {
@@ -62,14 +62,14 @@ public final class FileSystemRecycleBinArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The amount of files stored in the Recycle Bin. Unit: Byte.
+     * (Int) The amount of files stored in the Recycle Bin. Unit: Byte.
      * 
      */
     @Import(name="size")
     private @Nullable Output<Integer> size;
 
     /**
-     * @return The amount of files stored in the Recycle Bin. Unit: Byte.
+     * @return (Int) The amount of files stored in the Recycle Bin. Unit: Byte.
      * 
      */
     public Optional<Output<Integer>> size() {
@@ -120,7 +120,7 @@ public final class FileSystemRecycleBinArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param enableTime Recycle Bin open time
+         * @param enableTime (String) Recycle Bin open time
          * 
          * @return builder
          * 
@@ -131,7 +131,7 @@ public final class FileSystemRecycleBinArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param enableTime Recycle Bin open time
+         * @param enableTime (String) Recycle Bin open time
          * 
          * @return builder
          * 
@@ -162,7 +162,7 @@ public final class FileSystemRecycleBinArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param secondarySize Amount of low-frequency data stored in the recycle bin. Unit: Byte.
+         * @param secondarySize (Int) Amount of low-frequency data stored in the recycle bin. Unit: Byte.
          * 
          * @return builder
          * 
@@ -173,7 +173,7 @@ public final class FileSystemRecycleBinArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param secondarySize Amount of low-frequency data stored in the recycle bin. Unit: Byte.
+         * @param secondarySize (Int) Amount of low-frequency data stored in the recycle bin. Unit: Byte.
          * 
          * @return builder
          * 
@@ -183,7 +183,7 @@ public final class FileSystemRecycleBinArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param size The amount of files stored in the Recycle Bin. Unit: Byte.
+         * @param size (Int) The amount of files stored in the Recycle Bin. Unit: Byte.
          * 
          * @return builder
          * 
@@ -194,7 +194,7 @@ public final class FileSystemRecycleBinArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param size The amount of files stored in the Recycle Bin. Unit: Byte.
+         * @param size (Int) The amount of files stored in the Recycle Bin. Unit: Byte.
          * 
          * @return builder
          * 

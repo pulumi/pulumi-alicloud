@@ -11,12 +11,12 @@ import java.util.Objects;
 @CustomType
 public final class GetInstancesInstance {
     /**
-     * @return Instance Description.
+     * @return (String) Instance Description.
      * 
      */
     private String description;
     /**
-     * @return The ID of the Instance.
+     * @return (String) The ID of the Instance.
      * 
      */
     private String id;
@@ -26,12 +26,15 @@ public final class GetInstancesInstance {
      */
     private String imageId;
     /**
-     * @return InstanceId.
+     * @return (String) InstanceId.
      * 
      */
     private String instanceId;
     /**
-     * @return Instance Name.
+     * @return The name of the instance. It must be 2 to 128 characters in length and must start with an
+     * uppercase letter or Chinese. It cannot start with http:// or https. It can contain Chinese, English, numbers,
+     * half-width colons (:), underscores (_), half-width periods (.), or dashes (-). The default value is the InstanceId of
+     * the instance.
      * 
      */
     private String instanceName;
@@ -41,7 +44,7 @@ public final class GetInstancesInstance {
      */
     private String instanceType;
     /**
-     * @return The Key Name.
+     * @return The name of the key pair of the mobile phone instance.
      * 
      */
     private String keyPairName;
@@ -51,42 +54,57 @@ public final class GetInstancesInstance {
      */
     private String paymentType;
     /**
-     * @return Resolution.
+     * @return (String, Available since v2.5.0) The private IP address of the instance.
+     * 
+     */
+    private String privateIp;
+    /**
+     * @return (String, Available since v2.5.0) The elastic public IP address of the instance. It is empty if no EIP is allocated.
+     * 
+     */
+    private String publicIp;
+    /**
+     * @return The selected resolution for the cloud mobile phone instance.
      * 
      */
     private String resolution;
     /**
-     * @return Security Group ID.
+     * @return (String) Security Group ID.
      * 
      */
     private String securityGroupId;
     /**
-     * @return Instance Status.
+     * @return Instance status. Valid values: `Pending`, `Running`, `Starting`, `Stopped`, `Stopping`
+     * .
      * 
      */
     private String status;
     /**
-     * @return VNC login address.
+     * @return (String) VNC login address.
      * 
      */
     private String vncUrl;
     /**
-     * @return The vswitch id.
+     * @return (String) The vswitch id.
      * 
      */
     private String vswitchId;
+    /**
+     * @return The zone ID of the ECP instance.
+     * 
+     */
     private String zoneId;
 
     private GetInstancesInstance() {}
     /**
-     * @return Instance Description.
+     * @return (String) Instance Description.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of the Instance.
+     * @return (String) The ID of the Instance.
      * 
      */
     public String id() {
@@ -100,14 +118,17 @@ public final class GetInstancesInstance {
         return this.imageId;
     }
     /**
-     * @return InstanceId.
+     * @return (String) InstanceId.
      * 
      */
     public String instanceId() {
         return this.instanceId;
     }
     /**
-     * @return Instance Name.
+     * @return The name of the instance. It must be 2 to 128 characters in length and must start with an
+     * uppercase letter or Chinese. It cannot start with http:// or https. It can contain Chinese, English, numbers,
+     * half-width colons (:), underscores (_), half-width periods (.), or dashes (-). The default value is the InstanceId of
+     * the instance.
      * 
      */
     public String instanceName() {
@@ -121,7 +142,7 @@ public final class GetInstancesInstance {
         return this.instanceType;
     }
     /**
-     * @return The Key Name.
+     * @return The name of the key pair of the mobile phone instance.
      * 
      */
     public String keyPairName() {
@@ -135,40 +156,59 @@ public final class GetInstancesInstance {
         return this.paymentType;
     }
     /**
-     * @return Resolution.
+     * @return (String, Available since v2.5.0) The private IP address of the instance.
+     * 
+     */
+    public String privateIp() {
+        return this.privateIp;
+    }
+    /**
+     * @return (String, Available since v2.5.0) The elastic public IP address of the instance. It is empty if no EIP is allocated.
+     * 
+     */
+    public String publicIp() {
+        return this.publicIp;
+    }
+    /**
+     * @return The selected resolution for the cloud mobile phone instance.
      * 
      */
     public String resolution() {
         return this.resolution;
     }
     /**
-     * @return Security Group ID.
+     * @return (String) Security Group ID.
      * 
      */
     public String securityGroupId() {
         return this.securityGroupId;
     }
     /**
-     * @return Instance Status.
+     * @return Instance status. Valid values: `Pending`, `Running`, `Starting`, `Stopped`, `Stopping`
+     * .
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return VNC login address.
+     * @return (String) VNC login address.
      * 
      */
     public String vncUrl() {
         return this.vncUrl;
     }
     /**
-     * @return The vswitch id.
+     * @return (String) The vswitch id.
      * 
      */
     public String vswitchId() {
         return this.vswitchId;
     }
+    /**
+     * @return The zone ID of the ECP instance.
+     * 
+     */
     public String zoneId() {
         return this.zoneId;
     }
@@ -190,6 +230,8 @@ public final class GetInstancesInstance {
         private String instanceType;
         private String keyPairName;
         private String paymentType;
+        private String privateIp;
+        private String publicIp;
         private String resolution;
         private String securityGroupId;
         private String status;
@@ -207,6 +249,8 @@ public final class GetInstancesInstance {
     	      this.instanceType = defaults.instanceType;
     	      this.keyPairName = defaults.keyPairName;
     	      this.paymentType = defaults.paymentType;
+    	      this.privateIp = defaults.privateIp;
+    	      this.publicIp = defaults.publicIp;
     	      this.resolution = defaults.resolution;
     	      this.securityGroupId = defaults.securityGroupId;
     	      this.status = defaults.status;
@@ -280,6 +324,22 @@ public final class GetInstancesInstance {
             return this;
         }
         @CustomType.Setter
+        public Builder privateIp(String privateIp) {
+            if (privateIp == null) {
+              throw new MissingRequiredPropertyException("GetInstancesInstance", "privateIp");
+            }
+            this.privateIp = privateIp;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder publicIp(String publicIp) {
+            if (publicIp == null) {
+              throw new MissingRequiredPropertyException("GetInstancesInstance", "publicIp");
+            }
+            this.publicIp = publicIp;
+            return this;
+        }
+        @CustomType.Setter
         public Builder resolution(String resolution) {
             if (resolution == null) {
               throw new MissingRequiredPropertyException("GetInstancesInstance", "resolution");
@@ -337,6 +397,8 @@ public final class GetInstancesInstance {
             _resultValue.instanceType = instanceType;
             _resultValue.keyPairName = keyPairName;
             _resultValue.paymentType = paymentType;
+            _resultValue.privateIp = privateIp;
+            _resultValue.publicIp = publicIp;
             _resultValue.resolution = resolution;
             _resultValue.securityGroupId = securityGroupId;
             _resultValue.status = status;

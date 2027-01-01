@@ -81,15 +81,15 @@ type GetIpsecServersResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id  string   `pulumi:"id"`
 	Ids []string `pulumi:"ids"`
-	// The name of the IPsec server.
+	// (String) The name of the IPsec server.
 	IpsecServerName *string `pulumi:"ipsecServerName"`
 	NameRegex       *string `pulumi:"nameRegex"`
-	// A list of Ipsec Server names.
+	// (List) A list of Ipsec Server names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of Vpn Ipsec Servers. Each element contains the following attributes:
+	// A list of Vpn Ipsec Servers.
 	Servers []GetIpsecServersServer `pulumi:"servers"`
-	// The ID of the VPN gateway.
+	// (String) The ID of the VPN gateway.
 	VpnGatewayId *string `pulumi:"vpnGatewayId"`
 }
 
@@ -140,7 +140,7 @@ func (o GetIpsecServersResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetIpsecServersResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// The name of the IPsec server.
+// (String) The name of the IPsec server.
 func (o GetIpsecServersResultOutput) IpsecServerName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetIpsecServersResult) *string { return v.IpsecServerName }).(pulumi.StringPtrOutput)
 }
@@ -149,7 +149,7 @@ func (o GetIpsecServersResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetIpsecServersResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Ipsec Server names.
+// (List) A list of Ipsec Server names.
 func (o GetIpsecServersResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetIpsecServersResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -158,12 +158,12 @@ func (o GetIpsecServersResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetIpsecServersResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of Vpn Ipsec Servers. Each element contains the following attributes:
+// A list of Vpn Ipsec Servers.
 func (o GetIpsecServersResultOutput) Servers() GetIpsecServersServerArrayOutput {
 	return o.ApplyT(func(v GetIpsecServersResult) []GetIpsecServersServer { return v.Servers }).(GetIpsecServersServerArrayOutput)
 }
 
-// The ID of the VPN gateway.
+// (String) The ID of the VPN gateway.
 func (o GetIpsecServersResultOutput) VpnGatewayId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetIpsecServersResult) *string { return v.VpnGatewayId }).(pulumi.StringPtrOutput)
 }

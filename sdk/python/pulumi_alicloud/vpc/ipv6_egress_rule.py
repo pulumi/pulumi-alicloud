@@ -119,10 +119,10 @@ class _Ipv6EgressRuleState:
         :param pulumi.Input[_builtins.str] description: The description of the egress-only rule. The description must be `2` to `256` characters in length. It cannot start with `http://` or `https://`.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the IPv6 address to which you want to apply the egress-only rule.
         :param pulumi.Input[_builtins.str] instance_type: The type of instance to which you want to apply the egress-only rule. Valid values: `Ipv6Address`. `Ipv6Address` (default): an IPv6 address.
-        :param pulumi.Input[_builtins.str] ipv6_egress_rule_id: The ID of the IPv6 EgressRule.
+        :param pulumi.Input[_builtins.str] ipv6_egress_rule_id: (String) The ID of the IPv6 EgressRule.
         :param pulumi.Input[_builtins.str] ipv6_egress_rule_name: The name of the egress-only rule. The name must be `2` to `128` characters in length, and can contain letters, digits, underscores (_), and hyphens (-). The name must start with a letter but cannot start with `http://` or `https://`.
         :param pulumi.Input[_builtins.str] ipv6_gateway_id: The ID of the IPv6 gateway.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         """
         if description is not None:
             pulumi.set(__self__, "description", description)
@@ -179,7 +179,7 @@ class _Ipv6EgressRuleState:
     @pulumi.getter(name="ipv6EgressRuleId")
     def ipv6_egress_rule_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the IPv6 EgressRule.
+        (String) The ID of the IPv6 EgressRule.
         """
         return pulumi.get(self, "ipv6_egress_rule_id")
 
@@ -215,7 +215,7 @@ class _Ipv6EgressRuleState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -477,10 +477,10 @@ class Ipv6EgressRule(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] description: The description of the egress-only rule. The description must be `2` to `256` characters in length. It cannot start with `http://` or `https://`.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the IPv6 address to which you want to apply the egress-only rule.
         :param pulumi.Input[_builtins.str] instance_type: The type of instance to which you want to apply the egress-only rule. Valid values: `Ipv6Address`. `Ipv6Address` (default): an IPv6 address.
-        :param pulumi.Input[_builtins.str] ipv6_egress_rule_id: The ID of the IPv6 EgressRule.
+        :param pulumi.Input[_builtins.str] ipv6_egress_rule_id: (String) The ID of the IPv6 EgressRule.
         :param pulumi.Input[_builtins.str] ipv6_egress_rule_name: The name of the egress-only rule. The name must be `2` to `128` characters in length, and can contain letters, digits, underscores (_), and hyphens (-). The name must start with a letter but cannot start with `http://` or `https://`.
         :param pulumi.Input[_builtins.str] ipv6_gateway_id: The ID of the IPv6 gateway.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -543,7 +543,7 @@ class Ipv6EgressRule(pulumi.CustomResource):
     @pulumi.getter(name="ipv6EgressRuleId")
     def ipv6_egress_rule_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the IPv6 EgressRule.
+        (String) The ID of the IPv6 EgressRule.
         """
         return pulumi.get(self, "ipv6_egress_rule_id")
 
@@ -567,7 +567,7 @@ class Ipv6EgressRule(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 

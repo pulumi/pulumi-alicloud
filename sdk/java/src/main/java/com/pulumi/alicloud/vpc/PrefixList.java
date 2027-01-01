@@ -26,6 +26,8 @@ import javax.annotation.Nullable;
  * 
  * &gt; **NOTE:** Available since v1.182.0.
  * 
+ * &gt; NOTE: The `entrys` field of this resource cannot be used together with `alicloud.vpc.PrefixListEntry` resources on the same prefix list. This resource reconciles `entrys` as a full set: its read records every cloud entry of the list, so even without `entrys` in the configuration its plans will propose removing entries added by `alicloud.vpc.PrefixListEntry` or out-of-band, and applying them will remove those entries. When the entries of this prefix list are managed by `alicloud.vpc.PrefixListEntry` resources in other modules or states, declare `lifecycle { ignoreChanges = [entrys] }` on this resource.
+ * 
  * ## Example Usage
  * 
  * Basic Usage
@@ -56,14 +58,14 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         final var config = ctx.config();
- *         final var name = config.get("name").orElse("tf-testacc-example");
+ *         final var name = config.get("name").orElse("tf-prefixlist-example");
  *         var defaultRg = new ResourceGroup("defaultRg", ResourceGroupArgs.builder()
- *             .displayName("tf-testacc-chenyi")
+ *             .displayName("tf-prefixlist-default-rg")
  *             .resourceGroupName(name)
  *             .build());
  * 
  *         var changeRg = new ResourceGroup("changeRg", ResourceGroupArgs.builder()
- *             .displayName("tf-testacc-chenyi-change")
+ *             .displayName("tf-prefixlist-change-rg")
  *             .resourceGroupName(String.format("%s1", name))
  *             .build());
  * 
@@ -98,42 +100,42 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:vpc/prefixList:PrefixList")
 public class PrefixList extends com.pulumi.resources.CustomResource {
     /**
-     * The time when the prefix list was created.
+     * (String) The time when the prefix list was created.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The time when the prefix list was created.
+     * @return (String) The time when the prefix list was created.
      * 
      */
     public Output<String> createTime() {
         return this.createTime;
     }
     /**
-     * The CIDR address block list of the prefix list.See the following `Block Entrys`.
+     * The CIDR address block list of the prefix list. See `entrys` below.
      * 
      */
     @Export(name="entrys", refs={List.class,PrefixListEntry.class}, tree="[0,1]")
     private Output</* @Nullable */ List<PrefixListEntry>> entrys;
 
     /**
-     * @return The CIDR address block list of the prefix list.See the following `Block Entrys`.
+     * @return The CIDR address block list of the prefix list. See `entrys` below.
      * 
      */
     public Output<Optional<List<PrefixListEntry>>> entrys() {
         return Codegen.optional(this.entrys);
     }
     /**
-     * The IP version of the prefix list. Value:-**IPV4**:IPv4 version.-**IPV6**:IPv6 version.
+     * The IP version of the prefix list. Value:-**IPV4**:IPv4 version.-**IPV6**:IPv6 version. Valid values: `IPV4`, `IPV6`.
      * 
      */
     @Export(name="ipVersion", refs={String.class}, tree="[0]")
     private Output<String> ipVersion;
 
     /**
-     * @return The IP version of the prefix list. Value:-**IPV4**:IPv4 version.-**IPV6**:IPv6 version.
+     * @return The IP version of the prefix list. Value:-**IPV4**:IPv4 version.-**IPV6**:IPv6 version. Valid values: `IPV4`, `IPV6`.
      * 
      */
     public Output<String> ipVersion() {
@@ -182,14 +184,14 @@ public class PrefixList extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.prefixListDescription);
     }
     /**
-     * The ID of the query Prefix List.
+     * (String) The instance ID of the prefix list.
      * 
      */
     @Export(name="prefixListId", refs={String.class}, tree="[0]")
     private Output<String> prefixListId;
 
     /**
-     * @return The ID of the query Prefix List.
+     * @return (String) The instance ID of the prefix list.
      * 
      */
     public Output<String> prefixListId() {
@@ -224,28 +226,28 @@ public class PrefixList extends com.pulumi.resources.CustomResource {
         return this.resourceGroupId;
     }
     /**
-     * The share type of the prefix list. Value:-**Shared**: indicates that the prefix list is a Shared prefix list.-Null: indicates that the prefix list is not a shared prefix list.
+     * (String) The share type of the prefix list. Value:-**Shared**: indicates that the prefix list is a Shared prefix list.-Null: indicates that the prefix list is not a shared prefix list.
      * 
      */
     @Export(name="shareType", refs={String.class}, tree="[0]")
     private Output<String> shareType;
 
     /**
-     * @return The share type of the prefix list. Value:-**Shared**: indicates that the prefix list is a Shared prefix list.-Null: indicates that the prefix list is not a shared prefix list.
+     * @return (String) The share type of the prefix list. Value:-**Shared**: indicates that the prefix list is a Shared prefix list.-Null: indicates that the prefix list is not a shared prefix list.
      * 
      */
     public Output<String> shareType() {
         return this.shareType;
     }
     /**
-     * Resource attribute fields that represent the status of the resource.
+     * (String) The association status of the prefix list. Value:-**Created**: Success.-**ModifyFailed**: is not associated with the latest version.-**Creating**: Creating.-**Modifying**: Modifying.-**Deleting**: Deleting.-**Deleted**: Deleted.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Resource attribute fields that represent the status of the resource.
+     * @return (String) The association status of the prefix list. Value:-**Created**: Success.-**ModifyFailed**: is not associated with the latest version.-**Creating**: Creating.-**Modifying**: Modifying.-**Deleting**: Deleting.-**Deleted**: Deleted.
      * 
      */
     public Output<String> status() {

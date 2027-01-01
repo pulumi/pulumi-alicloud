@@ -14,6 +14,7 @@ from .get_physical_connections import *
 from .get_router_express_connect_routers import *
 from .get_router_grant_associations import *
 from .get_router_interfaces import *
+from .get_router_route_map_associations import *
 from .get_router_tr_associations import *
 from .get_router_vbr_child_instances import *
 from .get_router_vpc_associations import *
@@ -25,6 +26,7 @@ from .physical_connection import *
 from .router_express_connect_router import *
 from .router_grant_association import *
 from .router_interface import *
+from .router_route_map_association import *
 from .router_tr_association import *
 from .router_vbr_child_instance import *
 from .router_vpc_association import *

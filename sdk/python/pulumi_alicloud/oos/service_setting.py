@@ -27,11 +27,17 @@ class ServiceSettingArgs:
         """
         The set of arguments for constructing a ServiceSetting resource.
 
-        :param pulumi.Input[_builtins.str] delivery_oss_bucket_name: The name of the OSS bucket. **NOTE:** When the `delivery_oss_enabled` is `true`, The `delivery_oss_bucket_name` is valid.
+        :param pulumi.Input[_builtins.str] delivery_oss_bucket_name: The name of the OSS bucket.
+               
+               > **NOTE:** When the `delivery_oss_enabled` is `true`, The `delivery_oss_bucket_name` is valid.
         :param pulumi.Input[_builtins.bool] delivery_oss_enabled: Is the recording function for the OSS delivery template enabled.
-        :param pulumi.Input[_builtins.str] delivery_oss_key_prefix: The Directory of the OSS bucket. **NOTE:** When the `delivery_oss_enabled` is `true`, The `delivery_oss_bucket_name` is valid.
+        :param pulumi.Input[_builtins.str] delivery_oss_key_prefix: The Directory of the OSS bucket.
+               
+               > **NOTE:** When the `delivery_oss_enabled` is `true`, The `delivery_oss_bucket_name` is valid.
         :param pulumi.Input[_builtins.bool] delivery_sls_enabled: Is the execution record function to SLS delivery Template turned on.
-        :param pulumi.Input[_builtins.str] delivery_sls_project_name: The name of SLS  Project. **NOTE:** When the `delivery_sls_enabled` is `true`, The `delivery_sls_project_name` is valid.
+        :param pulumi.Input[_builtins.str] delivery_sls_project_name: The name of SLS  Project.
+               
+               > **NOTE:** When the `delivery_sls_enabled` is `true`, The `delivery_sls_project_name` is valid.
         """
         if delivery_oss_bucket_name is not None:
             pulumi.set(__self__, "delivery_oss_bucket_name", delivery_oss_bucket_name)
@@ -48,7 +54,9 @@ class ServiceSettingArgs:
     @pulumi.getter(name="deliveryOssBucketName")
     def delivery_oss_bucket_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the OSS bucket. **NOTE:** When the `delivery_oss_enabled` is `true`, The `delivery_oss_bucket_name` is valid.
+        The name of the OSS bucket.
+
+        > **NOTE:** When the `delivery_oss_enabled` is `true`, The `delivery_oss_bucket_name` is valid.
         """
         return pulumi.get(self, "delivery_oss_bucket_name")
 
@@ -72,7 +80,9 @@ class ServiceSettingArgs:
     @pulumi.getter(name="deliveryOssKeyPrefix")
     def delivery_oss_key_prefix(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Directory of the OSS bucket. **NOTE:** When the `delivery_oss_enabled` is `true`, The `delivery_oss_bucket_name` is valid.
+        The Directory of the OSS bucket.
+
+        > **NOTE:** When the `delivery_oss_enabled` is `true`, The `delivery_oss_bucket_name` is valid.
         """
         return pulumi.get(self, "delivery_oss_key_prefix")
 
@@ -96,7 +106,9 @@ class ServiceSettingArgs:
     @pulumi.getter(name="deliverySlsProjectName")
     def delivery_sls_project_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of SLS  Project. **NOTE:** When the `delivery_sls_enabled` is `true`, The `delivery_sls_project_name` is valid.
+        The name of SLS  Project.
+
+        > **NOTE:** When the `delivery_sls_enabled` is `true`, The `delivery_sls_project_name` is valid.
         """
         return pulumi.get(self, "delivery_sls_project_name")
 
@@ -116,11 +128,17 @@ class _ServiceSettingState:
         """
         Input properties used for looking up and filtering ServiceSetting resources.
 
-        :param pulumi.Input[_builtins.str] delivery_oss_bucket_name: The name of the OSS bucket. **NOTE:** When the `delivery_oss_enabled` is `true`, The `delivery_oss_bucket_name` is valid.
+        :param pulumi.Input[_builtins.str] delivery_oss_bucket_name: The name of the OSS bucket.
+               
+               > **NOTE:** When the `delivery_oss_enabled` is `true`, The `delivery_oss_bucket_name` is valid.
         :param pulumi.Input[_builtins.bool] delivery_oss_enabled: Is the recording function for the OSS delivery template enabled.
-        :param pulumi.Input[_builtins.str] delivery_oss_key_prefix: The Directory of the OSS bucket. **NOTE:** When the `delivery_oss_enabled` is `true`, The `delivery_oss_bucket_name` is valid.
+        :param pulumi.Input[_builtins.str] delivery_oss_key_prefix: The Directory of the OSS bucket.
+               
+               > **NOTE:** When the `delivery_oss_enabled` is `true`, The `delivery_oss_bucket_name` is valid.
         :param pulumi.Input[_builtins.bool] delivery_sls_enabled: Is the execution record function to SLS delivery Template turned on.
-        :param pulumi.Input[_builtins.str] delivery_sls_project_name: The name of SLS  Project. **NOTE:** When the `delivery_sls_enabled` is `true`, The `delivery_sls_project_name` is valid.
+        :param pulumi.Input[_builtins.str] delivery_sls_project_name: The name of SLS  Project.
+               
+               > **NOTE:** When the `delivery_sls_enabled` is `true`, The `delivery_sls_project_name` is valid.
         """
         if delivery_oss_bucket_name is not None:
             pulumi.set(__self__, "delivery_oss_bucket_name", delivery_oss_bucket_name)
@@ -137,7 +155,9 @@ class _ServiceSettingState:
     @pulumi.getter(name="deliveryOssBucketName")
     def delivery_oss_bucket_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the OSS bucket. **NOTE:** When the `delivery_oss_enabled` is `true`, The `delivery_oss_bucket_name` is valid.
+        The name of the OSS bucket.
+
+        > **NOTE:** When the `delivery_oss_enabled` is `true`, The `delivery_oss_bucket_name` is valid.
         """
         return pulumi.get(self, "delivery_oss_bucket_name")
 
@@ -161,7 +181,9 @@ class _ServiceSettingState:
     @pulumi.getter(name="deliveryOssKeyPrefix")
     def delivery_oss_key_prefix(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Directory of the OSS bucket. **NOTE:** When the `delivery_oss_enabled` is `true`, The `delivery_oss_bucket_name` is valid.
+        The Directory of the OSS bucket.
+
+        > **NOTE:** When the `delivery_oss_enabled` is `true`, The `delivery_oss_bucket_name` is valid.
         """
         return pulumi.get(self, "delivery_oss_key_prefix")
 
@@ -185,7 +207,9 @@ class _ServiceSettingState:
     @pulumi.getter(name="deliverySlsProjectName")
     def delivery_sls_project_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of SLS  Project. **NOTE:** When the `delivery_sls_enabled` is `true`, The `delivery_sls_project_name` is valid.
+        The name of SLS  Project.
+
+        > **NOTE:** When the `delivery_sls_enabled` is `true`, The `delivery_sls_project_name` is valid.
         """
         return pulumi.get(self, "delivery_sls_project_name")
 
@@ -211,7 +235,7 @@ class ServiceSetting(pulumi.CustomResource):
 
         For information about OOS Service Setting and how to use it, see [What is Service Setting](https://www.alibabacloud.com/help/en/doc-detail/268700.html).
 
-        > **NOTE:** Available in v1.147.0+.
+        > **NOTE:** Available since v1.147.0.
 
         ## Example Usage
 
@@ -224,7 +248,7 @@ class ServiceSetting(pulumi.CustomResource):
         config = pulumi.Config()
         name = config.get("name")
         if name is None:
-            name = "tf-testaccoossetting"
+            name = "tf-example-oos-setting"
         default = alicloud.oss.Bucket("default", bucket=name)
         default_bucket_acl = alicloud.oss.BucketAcl("default",
             bucket=default.bucket,
@@ -251,11 +275,17 @@ class ServiceSetting(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] delivery_oss_bucket_name: The name of the OSS bucket. **NOTE:** When the `delivery_oss_enabled` is `true`, The `delivery_oss_bucket_name` is valid.
+        :param pulumi.Input[_builtins.str] delivery_oss_bucket_name: The name of the OSS bucket.
+               
+               > **NOTE:** When the `delivery_oss_enabled` is `true`, The `delivery_oss_bucket_name` is valid.
         :param pulumi.Input[_builtins.bool] delivery_oss_enabled: Is the recording function for the OSS delivery template enabled.
-        :param pulumi.Input[_builtins.str] delivery_oss_key_prefix: The Directory of the OSS bucket. **NOTE:** When the `delivery_oss_enabled` is `true`, The `delivery_oss_bucket_name` is valid.
+        :param pulumi.Input[_builtins.str] delivery_oss_key_prefix: The Directory of the OSS bucket.
+               
+               > **NOTE:** When the `delivery_oss_enabled` is `true`, The `delivery_oss_bucket_name` is valid.
         :param pulumi.Input[_builtins.bool] delivery_sls_enabled: Is the execution record function to SLS delivery Template turned on.
-        :param pulumi.Input[_builtins.str] delivery_sls_project_name: The name of SLS  Project. **NOTE:** When the `delivery_sls_enabled` is `true`, The `delivery_sls_project_name` is valid.
+        :param pulumi.Input[_builtins.str] delivery_sls_project_name: The name of SLS  Project.
+               
+               > **NOTE:** When the `delivery_sls_enabled` is `true`, The `delivery_sls_project_name` is valid.
         """
         ...
     @overload
@@ -268,7 +298,7 @@ class ServiceSetting(pulumi.CustomResource):
 
         For information about OOS Service Setting and how to use it, see [What is Service Setting](https://www.alibabacloud.com/help/en/doc-detail/268700.html).
 
-        > **NOTE:** Available in v1.147.0+.
+        > **NOTE:** Available since v1.147.0.
 
         ## Example Usage
 
@@ -281,7 +311,7 @@ class ServiceSetting(pulumi.CustomResource):
         config = pulumi.Config()
         name = config.get("name")
         if name is None:
-            name = "tf-testaccoossetting"
+            name = "tf-example-oos-setting"
         default = alicloud.oss.Bucket("default", bucket=name)
         default_bucket_acl = alicloud.oss.BucketAcl("default",
             bucket=default.bucket,
@@ -362,11 +392,17 @@ class ServiceSetting(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] delivery_oss_bucket_name: The name of the OSS bucket. **NOTE:** When the `delivery_oss_enabled` is `true`, The `delivery_oss_bucket_name` is valid.
+        :param pulumi.Input[_builtins.str] delivery_oss_bucket_name: The name of the OSS bucket.
+               
+               > **NOTE:** When the `delivery_oss_enabled` is `true`, The `delivery_oss_bucket_name` is valid.
         :param pulumi.Input[_builtins.bool] delivery_oss_enabled: Is the recording function for the OSS delivery template enabled.
-        :param pulumi.Input[_builtins.str] delivery_oss_key_prefix: The Directory of the OSS bucket. **NOTE:** When the `delivery_oss_enabled` is `true`, The `delivery_oss_bucket_name` is valid.
+        :param pulumi.Input[_builtins.str] delivery_oss_key_prefix: The Directory of the OSS bucket.
+               
+               > **NOTE:** When the `delivery_oss_enabled` is `true`, The `delivery_oss_bucket_name` is valid.
         :param pulumi.Input[_builtins.bool] delivery_sls_enabled: Is the execution record function to SLS delivery Template turned on.
-        :param pulumi.Input[_builtins.str] delivery_sls_project_name: The name of SLS  Project. **NOTE:** When the `delivery_sls_enabled` is `true`, The `delivery_sls_project_name` is valid.
+        :param pulumi.Input[_builtins.str] delivery_sls_project_name: The name of SLS  Project.
+               
+               > **NOTE:** When the `delivery_sls_enabled` is `true`, The `delivery_sls_project_name` is valid.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -399,7 +435,9 @@ class ServiceSetting(pulumi.CustomResource):
     @pulumi.getter(name="deliveryOssBucketName")
     def delivery_oss_bucket_name(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The name of the OSS bucket. **NOTE:** When the `delivery_oss_enabled` is `true`, The `delivery_oss_bucket_name` is valid.
+        The name of the OSS bucket.
+
+        > **NOTE:** When the `delivery_oss_enabled` is `true`, The `delivery_oss_bucket_name` is valid.
         """
         return pulumi.get(self, "delivery_oss_bucket_name")
 
@@ -415,7 +453,9 @@ class ServiceSetting(pulumi.CustomResource):
     @pulumi.getter(name="deliveryOssKeyPrefix")
     def delivery_oss_key_prefix(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The Directory of the OSS bucket. **NOTE:** When the `delivery_oss_enabled` is `true`, The `delivery_oss_bucket_name` is valid.
+        The Directory of the OSS bucket.
+
+        > **NOTE:** When the `delivery_oss_enabled` is `true`, The `delivery_oss_bucket_name` is valid.
         """
         return pulumi.get(self, "delivery_oss_key_prefix")
 
@@ -431,7 +471,9 @@ class ServiceSetting(pulumi.CustomResource):
     @pulumi.getter(name="deliverySlsProjectName")
     def delivery_sls_project_name(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The name of SLS  Project. **NOTE:** When the `delivery_sls_enabled` is `true`, The `delivery_sls_project_name` is valid.
+        The name of SLS  Project.
+
+        > **NOTE:** When the `delivery_sls_enabled` is `true`, The `delivery_sls_project_name` is valid.
         """
         return pulumi.get(self, "delivery_sls_project_name")
 

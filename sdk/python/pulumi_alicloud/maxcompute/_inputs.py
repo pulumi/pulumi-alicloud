@@ -126,7 +126,8 @@ class ProjectPropertiesArgsDict(TypedDict):
     encryption: NotRequired[pulumi.Input[Optional['ProjectPropertiesEncryptionArgsDict']]]
     """
     Storage encryption. For details, see [Storage Encryption](https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/storage-encryption)
-    > **NOTE :**:
+
+    > **NOTE:**
     To enable storage encryption, you need to modify the parameters of the basic attributes of the MaxCompute project. This operation permission is authenticated by RAM, and you need to have the Super_Administrator role permission of the corresponding project.
 
     To configure the permissions and IP whitelist parameters of the MaxCompute project, you must have the management permissions (Admin) of the corresponding project, including Super_Administrator, Admin, or custom management permissions. For more information, see the project management permissions list.
@@ -178,7 +179,8 @@ class ProjectPropertiesArgs:
         :param pulumi.Input[_builtins.bool] enable_decimal2: Whether to turn on Decimal2.0.
         :param pulumi.Input[_builtins.bool] enable_dr: Enable multi-AZ storage disaster tolerance. Valid values: `true`, `false`.
         :param pulumi.Input['ProjectPropertiesEncryptionArgs'] encryption: Storage encryption. For details, see [Storage Encryption](https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/storage-encryption)
-               > **NOTE :**:
+               
+               > **NOTE:**
                To enable storage encryption, you need to modify the parameters of the basic attributes of the MaxCompute project. This operation permission is authenticated by RAM, and you need to have the Super_Administrator role permission of the corresponding project.
                
                To configure the permissions and IP whitelist parameters of the MaxCompute project, you must have the management permissions (Admin) of the corresponding project, including Super_Administrator, Admin, or custom management permissions. For more information, see the project management permissions list.
@@ -257,7 +259,8 @@ class ProjectPropertiesArgs:
     def encryption(self) -> pulumi.Input[Optional['ProjectPropertiesEncryptionArgs']]:
         """
         Storage encryption. For details, see [Storage Encryption](https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/storage-encryption)
-        > **NOTE :**:
+
+        > **NOTE:**
         To enable storage encryption, you need to modify the parameters of the basic attributes of the MaxCompute project. This operation permission is authenticated by RAM, and you need to have the Super_Administrator role permission of the corresponding project.
 
         To configure the permissions and IP whitelist parameters of the MaxCompute project, you must have the management permissions (Admin) of the corresponding project, including Super_Administrator, Admin, or custom management permissions. For more information, see the project management permissions list.
@@ -416,7 +419,7 @@ class ProjectPropertiesEncryptionArgs:
 class ProjectPropertiesTableLifecycleArgsDict(TypedDict):
     type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Project type
+    (String) Project type
     """
     value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -429,7 +432,7 @@ class ProjectPropertiesTableLifecycleArgs:
                  type: pulumi.Input[Optional[_builtins.str]] = None,
                  value: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] type: Project type
+        :param pulumi.Input[_builtins.str] type: (String) Project type
         :param pulumi.Input[_builtins.str] value: The value of the life cycle, in days. The value range is 1~37231, and the default value is 37231.
         """
         if type is not None:
@@ -441,7 +444,7 @@ class ProjectPropertiesTableLifecycleArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Project type
+        (String) Project type
         """
         return pulumi.get(self, "type")
 
@@ -489,7 +492,7 @@ class ProjectSecurityPropertiesArgsDict(TypedDict):
     """
     using_policy: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Set whether to use the Policy permission control function (https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1), that is, set the CheckPermissionUsingACL attribute, which is in use by default.
+    Set whether to use the [Policy permission control function](https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1), that is, set the CheckPermissionUsingACL attribute, which is in use by default.
     """
 
 @pulumi.input_type
@@ -509,7 +512,7 @@ class ProjectSecurityPropertiesArgs:
         :param pulumi.Input[_builtins.bool] object_creator_has_grant_permission: The ObjectCreatorHasGrantPermission attribute is set to allow the object creator to have the authorization permission on the object. The default is the allowed state.
         :param pulumi.Input['ProjectSecurityPropertiesProjectProtectionArgs'] project_protection: Project protection See `project_protection` below.
         :param pulumi.Input[_builtins.bool] using_acl: Set whether to use the [ACL permission control function](https://www.alibabacloud.com/help/en/maxcompute/user-guide/maxcompute-permissions), that is, set the CheckPermissionUsingACL attribute, which is in use by default.
-        :param pulumi.Input[_builtins.bool] using_policy: Set whether to use the Policy permission control function (https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1), that is, set the CheckPermissionUsingACL attribute, which is in use by default.
+        :param pulumi.Input[_builtins.bool] using_policy: Set whether to use the [Policy permission control function](https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1), that is, set the CheckPermissionUsingACL attribute, which is in use by default.
         """
         if enable_download_privilege is not None:
             pulumi.set(__self__, "enable_download_privilege", enable_download_privilege)
@@ -602,7 +605,7 @@ class ProjectSecurityPropertiesArgs:
     @pulumi.getter(name="usingPolicy")
     def using_policy(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Set whether to use the Policy permission control function (https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1), that is, set the CheckPermissionUsingACL attribute, which is in use by default.
+        Set whether to use the [Policy permission control function](https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1), that is, set the CheckPermissionUsingACL attribute, which is in use by default.
         """
         return pulumi.get(self, "using_policy")
 
@@ -727,11 +730,11 @@ class QuotaPlanQuotaParameterArgsDict(TypedDict):
     """
     max_cu: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The value of maxCU in Reserved CUs.
+    (Int) The value of maxCU in Reserved CUs.
     """
     min_cu: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The value of minCU in Reserved CUs.
+    (Int) The value of minCU in Reserved CUs.
     """
 
 @pulumi.input_type
@@ -744,8 +747,8 @@ class QuotaPlanQuotaParameterArgs:
         :param pulumi.Input[_builtins.int] elastic_reserved_cu: The value of elastic Reserved CUs.
                
                > **NOTE:**  The total number of elastically reserved CUs in all the level-2 quotas is equal to the number of elastically reserved CUs in the level-1 quota..
-        :param pulumi.Input[_builtins.int] max_cu: The value of maxCU in Reserved CUs.
-        :param pulumi.Input[_builtins.int] min_cu: The value of minCU in Reserved CUs.
+        :param pulumi.Input[_builtins.int] max_cu: (Int) The value of maxCU in Reserved CUs.
+        :param pulumi.Input[_builtins.int] min_cu: (Int) The value of minCU in Reserved CUs.
         """
         pulumi.set(__self__, "elastic_reserved_cu", elastic_reserved_cu)
         if max_cu is not None:
@@ -771,7 +774,7 @@ class QuotaPlanQuotaParameterArgs:
     @pulumi.getter(name="maxCu")
     def max_cu(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The value of maxCU in Reserved CUs.
+        (Int) The value of maxCU in Reserved CUs.
         """
         return pulumi.get(self, "max_cu")
 
@@ -783,7 +786,7 @@ class QuotaPlanQuotaParameterArgs:
     @pulumi.getter(name="minCu")
     def min_cu(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The value of minCU in Reserved CUs.
+        (Int) The value of minCU in Reserved CUs.
         """
         return pulumi.get(self, "min_cu")
 
@@ -849,11 +852,11 @@ class QuotaPlanQuotaSubQuotaInfoListParameterArgsDict(TypedDict):
     """
     max_cu: pulumi.Input[_builtins.int]
     """
-    The value of maxCU in Reserved CUs.
+    (Int) The value of maxCU in Reserved CUs.
     """
     min_cu: pulumi.Input[_builtins.int]
     """
-    The value of minCU in Reserved CUs.
+    (Int) The value of minCU in Reserved CUs.
     """
 
 @pulumi.input_type
@@ -866,8 +869,8 @@ class QuotaPlanQuotaSubQuotaInfoListParameterArgs:
         :param pulumi.Input[_builtins.int] elastic_reserved_cu: The value of elastic Reserved CUs.
                
                > **NOTE:**  The total number of elastically reserved CUs in all the level-2 quotas is equal to the number of elastically reserved CUs in the level-1 quota..
-        :param pulumi.Input[_builtins.int] max_cu: The value of maxCU in Reserved CUs.
-        :param pulumi.Input[_builtins.int] min_cu: The value of minCU in Reserved CUs.
+        :param pulumi.Input[_builtins.int] max_cu: (Int) The value of maxCU in Reserved CUs.
+        :param pulumi.Input[_builtins.int] min_cu: (Int) The value of minCU in Reserved CUs.
         """
         pulumi.set(__self__, "elastic_reserved_cu", elastic_reserved_cu)
         pulumi.set(__self__, "max_cu", max_cu)
@@ -891,7 +894,7 @@ class QuotaPlanQuotaSubQuotaInfoListParameterArgs:
     @pulumi.getter(name="maxCu")
     def max_cu(self) -> pulumi.Input[_builtins.int]:
         """
-        The value of maxCU in Reserved CUs.
+        (Int) The value of maxCU in Reserved CUs.
         """
         return pulumi.get(self, "max_cu")
 
@@ -903,7 +906,7 @@ class QuotaPlanQuotaSubQuotaInfoListParameterArgs:
     @pulumi.getter(name="minCu")
     def min_cu(self) -> pulumi.Input[_builtins.int]:
         """
-        The value of minCU in Reserved CUs.
+        (Int) The value of minCU in Reserved CUs.
         """
         return pulumi.get(self, "min_cu")
 
@@ -919,7 +922,7 @@ class QuotaScheduleScheduleListArgsDict(TypedDict):
     """
     type: pulumi.Input[_builtins.str]
     """
-    The type of the quota plan. Valid values: daily
+    The type of the quota plan. Valid values: `daily`
 
     > **NOTE:** Currently, only daily is supported.
     """
@@ -936,7 +939,7 @@ class QuotaScheduleScheduleListArgs:
                  condition: pulumi.Input[Optional['QuotaScheduleScheduleListConditionArgs']] = None):
         """
         :param pulumi.Input[_builtins.str] plan: The name of the quota plan.
-        :param pulumi.Input[_builtins.str] type: The type of the quota plan. Valid values: daily
+        :param pulumi.Input[_builtins.str] type: The type of the quota plan. Valid values: `daily`
                
                > **NOTE:** Currently, only daily is supported.
         :param pulumi.Input['QuotaScheduleScheduleListConditionArgs'] condition: The value of effective condition. See `condition` below.
@@ -962,7 +965,7 @@ class QuotaScheduleScheduleListArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[_builtins.str]:
         """
-        The type of the quota plan. Valid values: daily
+        The type of the quota plan. Valid values: `daily`
 
         > **NOTE:** Currently, only daily is supported.
         """
@@ -1108,19 +1111,19 @@ class QuotaSubQuotaInfoListParameterArgsDict(TypedDict):
     """
     enable_priority: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Enable priority. Valid values: true/false, default: false
+    Enable priority. Valid values: `true`/`false`, default: `false`
     """
     force_reserved_min: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Exclusive or not. Valid values: true/false, default: false
+    Exclusive or not. Valid values: `true`/`false`, default: `false`
     """
     scheduler_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Scheduling policy. Valid values: Fifo/Fair, default: Fifo
+    Scheduling policy. Valid values: `Fifo`/`Fair`, default: `Fifo`
     """
     single_job_cu_limit: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Single job CU upper limit. Valid value: greater than or equal to 1
+    Single job CU upper limit. Valid value: `greater` than or equal to 1
 
     > **NOTE:** -- If you want to not restrict SingleJobCuLimit, please make sure that this parameter is not included in the configuration at all. That is, do not configure SingleJobCuLimit to "null" or any other invalid value
     """
@@ -1141,10 +1144,10 @@ class QuotaSubQuotaInfoListParameterArgs:
         :param pulumi.Input[_builtins.int] min_cu: The value of minCU in Reserved CUs.
                
                > **NOTE:**  -- The total value of minCU in all the level-2 quotas is equal to the value of minCU in the level-1 quota.    -- The value of minCU must be less than or equal to the value of maxCU in the level-2 quota and less than or equal to the value of minCU in the level-1 quota that you purchased.
-        :param pulumi.Input[_builtins.bool] enable_priority: Enable priority. Valid values: true/false, default: false
-        :param pulumi.Input[_builtins.bool] force_reserved_min: Exclusive or not. Valid values: true/false, default: false
-        :param pulumi.Input[_builtins.str] scheduler_type: Scheduling policy. Valid values: Fifo/Fair, default: Fifo
-        :param pulumi.Input[_builtins.int] single_job_cu_limit: Single job CU upper limit. Valid value: greater than or equal to 1
+        :param pulumi.Input[_builtins.bool] enable_priority: Enable priority. Valid values: `true`/`false`, default: `false`
+        :param pulumi.Input[_builtins.bool] force_reserved_min: Exclusive or not. Valid values: `true`/`false`, default: `false`
+        :param pulumi.Input[_builtins.str] scheduler_type: Scheduling policy. Valid values: `Fifo`/`Fair`, default: `Fifo`
+        :param pulumi.Input[_builtins.int] single_job_cu_limit: Single job CU upper limit. Valid value: `greater` than or equal to 1
                
                > **NOTE:** -- If you want to not restrict SingleJobCuLimit, please make sure that this parameter is not included in the configuration at all. That is, do not configure SingleJobCuLimit to "null" or any other invalid value
         """
@@ -1191,7 +1194,7 @@ class QuotaSubQuotaInfoListParameterArgs:
     @pulumi.getter(name="enablePriority")
     def enable_priority(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Enable priority. Valid values: true/false, default: false
+        Enable priority. Valid values: `true`/`false`, default: `false`
         """
         return pulumi.get(self, "enable_priority")
 
@@ -1203,7 +1206,7 @@ class QuotaSubQuotaInfoListParameterArgs:
     @pulumi.getter(name="forceReservedMin")
     def force_reserved_min(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Exclusive or not. Valid values: true/false, default: false
+        Exclusive or not. Valid values: `true`/`false`, default: `false`
         """
         return pulumi.get(self, "force_reserved_min")
 
@@ -1215,7 +1218,7 @@ class QuotaSubQuotaInfoListParameterArgs:
     @pulumi.getter(name="schedulerType")
     def scheduler_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Scheduling policy. Valid values: Fifo/Fair, default: Fifo
+        Scheduling policy. Valid values: `Fifo`/`Fair`, default: `Fifo`
         """
         return pulumi.get(self, "scheduler_type")
 
@@ -1227,7 +1230,7 @@ class QuotaSubQuotaInfoListParameterArgs:
     @pulumi.getter(name="singleJobCuLimit")
     def single_job_cu_limit(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Single job CU upper limit. Valid value: greater than or equal to 1
+        Single job CU upper limit. Valid value: `greater` than or equal to 1
 
         > **NOTE:** -- If you want to not restrict SingleJobCuLimit, please make sure that this parameter is not included in the configuration at all. That is, do not configure SingleJobCuLimit to "null" or any other invalid value
         """

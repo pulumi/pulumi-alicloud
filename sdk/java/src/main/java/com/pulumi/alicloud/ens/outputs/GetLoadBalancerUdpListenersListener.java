@@ -12,62 +12,62 @@ import java.util.Objects;
 @CustomType
 public final class GetLoadBalancerUdpListenersListener {
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The port used by the backend server of the load balancer instance.
+     * @return (Int) The port used by the backend server of the load balancer instance.
      * 
      */
     private Integer backendServerPort;
     /**
-     * @return The description of the listener.
+     * @return (String) The description of the listener.
      * 
      */
     private String description;
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. Whether EIP transparent transmission is enabled.
+     * @return (String) Whether EIP transparent transmission is enabled.
      * 
      */
     private String eipTransmit;
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The timeout period of the connection. Unit: seconds.
+     * @return (Int) The timeout period of the connection. Unit: seconds.
      * 
      */
     private Integer establishedTimeout;
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The port used for health checks.
+     * @return (Int) The port used for health checks.
      * 
      */
     private Integer healthCheckConnectPort;
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The amount of time to wait for a response from the health check. Unit: seconds.
+     * @return (Int) The amount of time to wait for a response from the health check. Unit: seconds.
      * 
      */
     private Integer healthCheckConnectTimeout;
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The expected response string for the UDP listener health check.
+     * @return (String) The expected response string for the UDP listener health check.
      * 
      */
     private String healthCheckExp;
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The interval between two consecutive health checks. Unit: seconds.
+     * @return (Int) The interval between two consecutive health checks. Unit: seconds.
      * 
      */
     private Integer healthCheckInterval;
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The request string for the UDP listener health check.
+     * @return (String) The request string for the UDP listener health check.
      * 
      */
     private String healthCheckReq;
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The number of consecutive successful health checks that must occur before a backend server is declared healthy.
+     * @return (Int) The number of consecutive successful health checks that must occur before a backend server is declared healthy.
      * 
      */
     private Integer healthyThreshold;
     /**
-     * @return The ID of the listener. The value is formulated as `&lt;load_balancer_id&gt;:&lt;listener_port&gt;`.
+     * @return (String) The ID of the listener. The value is formulated as `&lt;load_balancer_id&gt;:&lt;listener_port&gt;`.
      * 
      */
     private String id;
     /**
-     * @return The frontend port used by the load balancer instance.
+     * @return (Int) The frontend port used by the load balancer instance.
      * 
      */
     private Integer listenerPort;
@@ -77,106 +77,106 @@ public final class GetLoadBalancerUdpListenersListener {
      */
     private String loadBalancerId;
     /**
-     * @return The protocol of the listener. The value is `udp`.
+     * @return (String) The protocol of the listener. The value is `udp`.
      * 
      */
     private String protocol;
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The scheduling algorithm.
+     * @return (String) The scheduling algorithm.
      * 
      */
     private String scheduler;
     /**
-     * @return The status of the listener.
+     * @return (String) The status of the listener.
      * 
      */
     private String status;
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The number of consecutive failed health checks that must occur before a backend server is declared unhealthy.
+     * @return (Int) The number of consecutive failed health checks that must occur before a backend server is declared unhealthy.
      * 
      */
     private Integer unhealthyThreshold;
 
     private GetLoadBalancerUdpListenersListener() {}
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The port used by the backend server of the load balancer instance.
+     * @return (Int) The port used by the backend server of the load balancer instance.
      * 
      */
     public Integer backendServerPort() {
         return this.backendServerPort;
     }
     /**
-     * @return The description of the listener.
+     * @return (String) The description of the listener.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. Whether EIP transparent transmission is enabled.
+     * @return (String) Whether EIP transparent transmission is enabled.
      * 
      */
     public String eipTransmit() {
         return this.eipTransmit;
     }
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The timeout period of the connection. Unit: seconds.
+     * @return (Int) The timeout period of the connection. Unit: seconds.
      * 
      */
     public Integer establishedTimeout() {
         return this.establishedTimeout;
     }
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The port used for health checks.
+     * @return (Int) The port used for health checks.
      * 
      */
     public Integer healthCheckConnectPort() {
         return this.healthCheckConnectPort;
     }
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The amount of time to wait for a response from the health check. Unit: seconds.
+     * @return (Int) The amount of time to wait for a response from the health check. Unit: seconds.
      * 
      */
     public Integer healthCheckConnectTimeout() {
         return this.healthCheckConnectTimeout;
     }
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The expected response string for the UDP listener health check.
+     * @return (String) The expected response string for the UDP listener health check.
      * 
      */
     public String healthCheckExp() {
         return this.healthCheckExp;
     }
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The interval between two consecutive health checks. Unit: seconds.
+     * @return (Int) The interval between two consecutive health checks. Unit: seconds.
      * 
      */
     public Integer healthCheckInterval() {
         return this.healthCheckInterval;
     }
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The request string for the UDP listener health check.
+     * @return (String) The request string for the UDP listener health check.
      * 
      */
     public String healthCheckReq() {
         return this.healthCheckReq;
     }
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The number of consecutive successful health checks that must occur before a backend server is declared healthy.
+     * @return (Int) The number of consecutive successful health checks that must occur before a backend server is declared healthy.
      * 
      */
     public Integer healthyThreshold() {
         return this.healthyThreshold;
     }
     /**
-     * @return The ID of the listener. The value is formulated as `&lt;load_balancer_id&gt;:&lt;listener_port&gt;`.
+     * @return (String) The ID of the listener. The value is formulated as `&lt;load_balancer_id&gt;:&lt;listener_port&gt;`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The frontend port used by the load balancer instance.
+     * @return (Int) The frontend port used by the load balancer instance.
      * 
      */
     public Integer listenerPort() {
@@ -190,28 +190,28 @@ public final class GetLoadBalancerUdpListenersListener {
         return this.loadBalancerId;
     }
     /**
-     * @return The protocol of the listener. The value is `udp`.
+     * @return (String) The protocol of the listener. The value is `udp`.
      * 
      */
     public String protocol() {
         return this.protocol;
     }
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The scheduling algorithm.
+     * @return (String) The scheduling algorithm.
      * 
      */
     public String scheduler() {
         return this.scheduler;
     }
     /**
-     * @return The status of the listener.
+     * @return (String) The status of the listener.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The number of consecutive failed health checks that must occur before a backend server is declared unhealthy.
+     * @return (Int) The number of consecutive failed health checks that must occur before a backend server is declared unhealthy.
      * 
      */
     public Integer unhealthyThreshold() {

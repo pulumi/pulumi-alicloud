@@ -159,10 +159,10 @@ class _TransitRouterRouteEntryState:
                
                > **NOTE:** If transit_router_route_entry_next_hop_type is `Attachment`, transit_router_route_entry_next_hop_id is required.
                If transit_router_route_entry_next_hop_type is `BlackHole`, transit_router_route_entry_next_hop_id cannot be filled.
-        :param pulumi.Input[_builtins.str] status: The associating status of the Transit Router.
+        :param pulumi.Input[_builtins.str] status: (String) The associating status of the Transit Router.
         :param pulumi.Input[_builtins.str] transit_router_route_entry_description: The description of the transit router route entry.
         :param pulumi.Input[_builtins.str] transit_router_route_entry_destination_cidr_block: The CIDR of the transit router route entry.
-        :param pulumi.Input[_builtins.str] transit_router_route_entry_id: The ID of the route entry.
+        :param pulumi.Input[_builtins.str] transit_router_route_entry_id: (String) The ID of the route entry.
         :param pulumi.Input[_builtins.str] transit_router_route_entry_name: The name of the transit router route entry.
         :param pulumi.Input[_builtins.str] transit_router_route_entry_next_hop_id: The ID of the transit router route entry next hop.
         :param pulumi.Input[_builtins.str] transit_router_route_entry_next_hop_type: The Type of the transit router route entry next hop,Valid values `Attachment` and `BlackHole`.
@@ -206,7 +206,7 @@ class _TransitRouterRouteEntryState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The associating status of the Transit Router.
+        (String) The associating status of the Transit Router.
         """
         return pulumi.get(self, "status")
 
@@ -242,7 +242,7 @@ class _TransitRouterRouteEntryState:
     @pulumi.getter(name="transitRouterRouteEntryId")
     def transit_router_route_entry_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the route entry.
+        (String) The ID of the route entry.
         """
         return pulumi.get(self, "transit_router_route_entry_id")
 
@@ -540,10 +540,10 @@ class TransitRouterRouteEntry(pulumi.CustomResource):
                
                > **NOTE:** If transit_router_route_entry_next_hop_type is `Attachment`, transit_router_route_entry_next_hop_id is required.
                If transit_router_route_entry_next_hop_type is `BlackHole`, transit_router_route_entry_next_hop_id cannot be filled.
-        :param pulumi.Input[_builtins.str] status: The associating status of the Transit Router.
+        :param pulumi.Input[_builtins.str] status: (String) The associating status of the Transit Router.
         :param pulumi.Input[_builtins.str] transit_router_route_entry_description: The description of the transit router route entry.
         :param pulumi.Input[_builtins.str] transit_router_route_entry_destination_cidr_block: The CIDR of the transit router route entry.
-        :param pulumi.Input[_builtins.str] transit_router_route_entry_id: The ID of the route entry.
+        :param pulumi.Input[_builtins.str] transit_router_route_entry_id: (String) The ID of the route entry.
         :param pulumi.Input[_builtins.str] transit_router_route_entry_name: The name of the transit router route entry.
         :param pulumi.Input[_builtins.str] transit_router_route_entry_next_hop_id: The ID of the transit router route entry next hop.
         :param pulumi.Input[_builtins.str] transit_router_route_entry_next_hop_type: The Type of the transit router route entry next hop,Valid values `Attachment` and `BlackHole`.
@@ -603,7 +603,7 @@ class TransitRouterRouteEntry(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The associating status of the Transit Router.
+        (String) The associating status of the Transit Router.
         """
         return pulumi.get(self, "status")
 
@@ -627,7 +627,7 @@ class TransitRouterRouteEntry(pulumi.CustomResource):
     @pulumi.getter(name="transitRouterRouteEntryId")
     def transit_router_route_entry_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the route entry.
+        (String) The ID of the route entry.
         """
         return pulumi.get(self, "transit_router_route_entry_id")
 

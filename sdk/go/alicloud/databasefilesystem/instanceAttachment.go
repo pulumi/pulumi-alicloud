@@ -12,11 +12,11 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// > **NOTE:** This resource has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS](https://help.aliyun.com/en/dbfs/).
+// > **DEPRECATED:** This resource has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS API documentation](https://next.api.alibabacloud.com/product/DBFS).
 //
 // Provides a Database File System (DBFS) Instance Attachment resource.
 //
-// For information about Database File System (DBFS) Instance Attachment and how to use it, see [What is Snapshot](https://help.aliyun.com/zh/dbfs/developer-reference/api-dbfs-2020-04-18-attachdbfs).
+// For information about Database File System (DBFS) Instance Attachment and how to use it, see [AttachDbfs API](https://next.api.alibabacloud.com/document/DBFS/2020-04-18/AttachDbfs).
 //
 // > **NOTE:** Available since v1.156.0.
 //
@@ -141,7 +141,7 @@ type InstanceAttachment struct {
 	EcsId pulumi.StringOutput `pulumi:"ecsId"`
 	// The ID of the Database File System.
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
-	// The status of Instance Attachment.
+	// (String) The status of Instance Attachment.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -185,7 +185,7 @@ type instanceAttachmentState struct {
 	EcsId *string `pulumi:"ecsId"`
 	// The ID of the Database File System.
 	InstanceId *string `pulumi:"instanceId"`
-	// The status of Instance Attachment.
+	// (String) The status of Instance Attachment.
 	Status *string `pulumi:"status"`
 }
 
@@ -194,7 +194,7 @@ type InstanceAttachmentState struct {
 	EcsId pulumi.StringPtrInput
 	// The ID of the Database File System.
 	InstanceId pulumi.StringPtrInput
-	// The status of Instance Attachment.
+	// (String) The status of Instance Attachment.
 	Status pulumi.StringPtrInput
 }
 
@@ -320,7 +320,7 @@ func (o InstanceAttachmentOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *InstanceAttachment) pulumi.StringOutput { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The status of Instance Attachment.
+// (String) The status of Instance Attachment.
 func (o InstanceAttachmentOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *InstanceAttachment) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

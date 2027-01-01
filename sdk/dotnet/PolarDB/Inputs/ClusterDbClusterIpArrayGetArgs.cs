@@ -14,14 +14,19 @@ namespace Pulumi.AliCloud.PolarDB.Inputs
     {
         /// <summary>
         /// The name of the IP whitelist group. The group name must be 2 to 120 characters in length and consists of lowercase letters and digits. It must start with a letter, and end with a letter or a digit.
-        /// **NOTE:** If the specified whitelist group name does not exist, the whitelist group is created. If the specified whitelist group name exists, the whitelist group is modified. If you do not specify this parameter, the default group is modified. You can create a maximum of 50 IP whitelist groups for a cluster.
+        /// 
+        /// &gt; **NOTE:** If the specified whitelist group name does not exist, the whitelist group is created. If the specified whitelist group name exists, the whitelist group is modified. If you do not specify this parameter, the default group is modified. You can create a maximum of 50 IP whitelist groups for a cluster.
         /// </summary>
         [Input("dbClusterIpArrayName")]
         public Input<string>? DbClusterIpArrayName { get; set; }
 
         /// <summary>
-        /// The method for modifying the IP whitelist. Valid values are `Cover`, `Append`, `Delete`.
-        /// **NOTE:** There does not recommend setting ModifyMode to `Append` or `Delete` and it will bring a potential diff error.
+        /// The method for modifying the IP whitelist. Supported values:
+        /// - `Cover`: Overwrites the original IP whitelist (default).
+        /// - `Append`: Appends IP addresses.
+        /// - `Delete`: Deletes IP addresses.
+        /// 
+        /// &gt; **NOTE:** There does not recommend setting ModifyMode to `Append` or `Delete` and it will bring a potential diff error.
         /// </summary>
         [Input("modifyMode")]
         public Input<string>? ModifyMode { get; set; }

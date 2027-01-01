@@ -644,13 +644,13 @@ func (o StackInstancesDeploymentTargetsPtrOutput) RdFolderIds() pulumi.StringArr
 }
 
 type StackInstancesOperationPreferences struct {
-	// Number of failures tolerated per region. Valid values: 0 to 20. Conflicts with `failureTolerancePercentage`.
+	// Number of failures tolerated per region. Valid values: `0` to `20`. Conflicts with `failureTolerancePercentage`.
 	FailureToleranceCount *int `pulumi:"failureToleranceCount"`
-	// Percentage of failures tolerated per region. Valid values: 0 to 100. Conflicts with `failureToleranceCount`.
+	// Percentage of failures tolerated per region. Valid values: `0` to `100`. Conflicts with `failureToleranceCount`.
 	FailureTolerancePercentage *int `pulumi:"failureTolerancePercentage"`
-	// Maximum number of concurrent operations per region. Valid values: 1 to 20. Conflicts with `maxConcurrentPercentage`.
+	// Maximum number of concurrent operations per region. Valid values: `1` to `20`. Conflicts with `maxConcurrentPercentage`.
 	MaxConcurrentCount *int `pulumi:"maxConcurrentCount"`
-	// Maximum percentage of concurrent targets per region. Valid values: 1 to 100. Conflicts with `maxConcurrentCount`.
+	// Maximum percentage of concurrent targets per region. Valid values: `1` to `100`. Conflicts with `maxConcurrentCount`.
 	MaxConcurrentPercentage *int `pulumi:"maxConcurrentPercentage"`
 	// Concurrency type for regions. Valid values: `SEQUENTIAL`, `PARALLEL`.
 	RegionConcurrencyType *string `pulumi:"regionConcurrencyType"`
@@ -668,13 +668,13 @@ type StackInstancesOperationPreferencesInput interface {
 }
 
 type StackInstancesOperationPreferencesArgs struct {
-	// Number of failures tolerated per region. Valid values: 0 to 20. Conflicts with `failureTolerancePercentage`.
+	// Number of failures tolerated per region. Valid values: `0` to `20`. Conflicts with `failureTolerancePercentage`.
 	FailureToleranceCount pulumi.IntPtrInput `pulumi:"failureToleranceCount"`
-	// Percentage of failures tolerated per region. Valid values: 0 to 100. Conflicts with `failureToleranceCount`.
+	// Percentage of failures tolerated per region. Valid values: `0` to `100`. Conflicts with `failureToleranceCount`.
 	FailureTolerancePercentage pulumi.IntPtrInput `pulumi:"failureTolerancePercentage"`
-	// Maximum number of concurrent operations per region. Valid values: 1 to 20. Conflicts with `maxConcurrentPercentage`.
+	// Maximum number of concurrent operations per region. Valid values: `1` to `20`. Conflicts with `maxConcurrentPercentage`.
 	MaxConcurrentCount pulumi.IntPtrInput `pulumi:"maxConcurrentCount"`
-	// Maximum percentage of concurrent targets per region. Valid values: 1 to 100. Conflicts with `maxConcurrentCount`.
+	// Maximum percentage of concurrent targets per region. Valid values: `1` to `100`. Conflicts with `maxConcurrentCount`.
 	MaxConcurrentPercentage pulumi.IntPtrInput `pulumi:"maxConcurrentPercentage"`
 	// Concurrency type for regions. Valid values: `SEQUENTIAL`, `PARALLEL`.
 	RegionConcurrencyType pulumi.StringPtrInput `pulumi:"regionConcurrencyType"`
@@ -757,22 +757,22 @@ func (o StackInstancesOperationPreferencesOutput) ToStackInstancesOperationPrefe
 	}).(StackInstancesOperationPreferencesPtrOutput)
 }
 
-// Number of failures tolerated per region. Valid values: 0 to 20. Conflicts with `failureTolerancePercentage`.
+// Number of failures tolerated per region. Valid values: `0` to `20`. Conflicts with `failureTolerancePercentage`.
 func (o StackInstancesOperationPreferencesOutput) FailureToleranceCount() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v StackInstancesOperationPreferences) *int { return v.FailureToleranceCount }).(pulumi.IntPtrOutput)
 }
 
-// Percentage of failures tolerated per region. Valid values: 0 to 100. Conflicts with `failureToleranceCount`.
+// Percentage of failures tolerated per region. Valid values: `0` to `100`. Conflicts with `failureToleranceCount`.
 func (o StackInstancesOperationPreferencesOutput) FailureTolerancePercentage() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v StackInstancesOperationPreferences) *int { return v.FailureTolerancePercentage }).(pulumi.IntPtrOutput)
 }
 
-// Maximum number of concurrent operations per region. Valid values: 1 to 20. Conflicts with `maxConcurrentPercentage`.
+// Maximum number of concurrent operations per region. Valid values: `1` to `20`. Conflicts with `maxConcurrentPercentage`.
 func (o StackInstancesOperationPreferencesOutput) MaxConcurrentCount() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v StackInstancesOperationPreferences) *int { return v.MaxConcurrentCount }).(pulumi.IntPtrOutput)
 }
 
-// Maximum percentage of concurrent targets per region. Valid values: 1 to 100. Conflicts with `maxConcurrentCount`.
+// Maximum percentage of concurrent targets per region. Valid values: `1` to `100`. Conflicts with `maxConcurrentCount`.
 func (o StackInstancesOperationPreferencesOutput) MaxConcurrentPercentage() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v StackInstancesOperationPreferences) *int { return v.MaxConcurrentPercentage }).(pulumi.IntPtrOutput)
 }
@@ -806,7 +806,7 @@ func (o StackInstancesOperationPreferencesPtrOutput) Elem() StackInstancesOperat
 	}).(StackInstancesOperationPreferencesOutput)
 }
 
-// Number of failures tolerated per region. Valid values: 0 to 20. Conflicts with `failureTolerancePercentage`.
+// Number of failures tolerated per region. Valid values: `0` to `20`. Conflicts with `failureTolerancePercentage`.
 func (o StackInstancesOperationPreferencesPtrOutput) FailureToleranceCount() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *StackInstancesOperationPreferences) *int {
 		if v == nil {
@@ -816,7 +816,7 @@ func (o StackInstancesOperationPreferencesPtrOutput) FailureToleranceCount() pul
 	}).(pulumi.IntPtrOutput)
 }
 
-// Percentage of failures tolerated per region. Valid values: 0 to 100. Conflicts with `failureToleranceCount`.
+// Percentage of failures tolerated per region. Valid values: `0` to `100`. Conflicts with `failureToleranceCount`.
 func (o StackInstancesOperationPreferencesPtrOutput) FailureTolerancePercentage() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *StackInstancesOperationPreferences) *int {
 		if v == nil {
@@ -826,7 +826,7 @@ func (o StackInstancesOperationPreferencesPtrOutput) FailureTolerancePercentage(
 	}).(pulumi.IntPtrOutput)
 }
 
-// Maximum number of concurrent operations per region. Valid values: 1 to 20. Conflicts with `maxConcurrentPercentage`.
+// Maximum number of concurrent operations per region. Valid values: `1` to `20`. Conflicts with `maxConcurrentPercentage`.
 func (o StackInstancesOperationPreferencesPtrOutput) MaxConcurrentCount() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *StackInstancesOperationPreferences) *int {
 		if v == nil {
@@ -836,7 +836,7 @@ func (o StackInstancesOperationPreferencesPtrOutput) MaxConcurrentCount() pulumi
 	}).(pulumi.IntPtrOutput)
 }
 
-// Maximum percentage of concurrent targets per region. Valid values: 1 to 100. Conflicts with `maxConcurrentCount`.
+// Maximum percentage of concurrent targets per region. Valid values: `1` to `100`. Conflicts with `maxConcurrentCount`.
 func (o StackInstancesOperationPreferencesPtrOutput) MaxConcurrentPercentage() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *StackInstancesOperationPreferences) *int {
 		if v == nil {
@@ -963,27 +963,27 @@ func (o StackInstancesParameterOverrideArrayOutput) Index(i pulumi.IntInput) Sta
 }
 
 type StackInstancesStackInstance struct {
-	// The Alibaba Cloud account ID where the stack instance is deployed.
+	// (String) The Alibaba Cloud account ID where the stack instance is deployed.
 	AccountId *string `pulumi:"accountId"`
-	// The timestamp when drift detection was last performed.
+	// (String) The timestamp when drift detection was last performed.
 	DriftDetectionTime *string `pulumi:"driftDetectionTime"`
-	// The ID of the last operation performed on this stack instance.
+	// (String) The ID of the last operation performed on this stack instance.
 	LastOperationId *string `pulumi:"lastOperationId"`
-	// The Resource Directory folder ID (if applicable).
+	// (String) The Resource Directory folder ID (if applicable).
 	RdFolderId *string `pulumi:"rdFolderId"`
-	// The region ID where the stack instance is deployed.
+	// (String) The region ID where the stack instance is deployed.
 	RegionId *string `pulumi:"regionId"`
-	// The drift status of the stack. Valid values: `NOT_CHECKED`, `IN_SYNC`, `DRIFTED`, `CHECK_FAILED`, etc.
+	// (String) The drift status of the stack. Valid values: `NOT_CHECKED`, `IN_SYNC`, `DRIFTED`, `CHECK_FAILED`, etc.
 	StackDriftStatus *string `pulumi:"stackDriftStatus"`
-	// The ID of the stack group to which this instance belongs.
+	// (String) The ID of the stack group to which this instance belongs.
 	StackGroupId *string `pulumi:"stackGroupId"`
-	// The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation.
+	// The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
 	StackGroupName *string `pulumi:"stackGroupName"`
-	// The ID of the underlying stack.
+	// (String) The ID of the underlying stack.
 	StackId *string `pulumi:"stackId"`
-	// The status of the stack instance. Valid values: `CURRENT`, `OUTDATED`, `INOPERABLE`, `RUNNING`, `FAILED`, `SUCCEEDED`, etc.
+	// (String) The status of the stack instance. Valid values: `CURRENT`, `OUTDATED`, `INOPERABLE`, `RUNNING`, `FAILED`, `SUCCEEDED`, etc.
 	Status *string `pulumi:"status"`
-	// The reason for the current status of the stack instance.
+	// (String) The reason for the current status of the stack instance.
 	StatusReason *string `pulumi:"statusReason"`
 }
 
@@ -999,27 +999,27 @@ type StackInstancesStackInstanceInput interface {
 }
 
 type StackInstancesStackInstanceArgs struct {
-	// The Alibaba Cloud account ID where the stack instance is deployed.
+	// (String) The Alibaba Cloud account ID where the stack instance is deployed.
 	AccountId pulumi.StringPtrInput `pulumi:"accountId"`
-	// The timestamp when drift detection was last performed.
+	// (String) The timestamp when drift detection was last performed.
 	DriftDetectionTime pulumi.StringPtrInput `pulumi:"driftDetectionTime"`
-	// The ID of the last operation performed on this stack instance.
+	// (String) The ID of the last operation performed on this stack instance.
 	LastOperationId pulumi.StringPtrInput `pulumi:"lastOperationId"`
-	// The Resource Directory folder ID (if applicable).
+	// (String) The Resource Directory folder ID (if applicable).
 	RdFolderId pulumi.StringPtrInput `pulumi:"rdFolderId"`
-	// The region ID where the stack instance is deployed.
+	// (String) The region ID where the stack instance is deployed.
 	RegionId pulumi.StringPtrInput `pulumi:"regionId"`
-	// The drift status of the stack. Valid values: `NOT_CHECKED`, `IN_SYNC`, `DRIFTED`, `CHECK_FAILED`, etc.
+	// (String) The drift status of the stack. Valid values: `NOT_CHECKED`, `IN_SYNC`, `DRIFTED`, `CHECK_FAILED`, etc.
 	StackDriftStatus pulumi.StringPtrInput `pulumi:"stackDriftStatus"`
-	// The ID of the stack group to which this instance belongs.
+	// (String) The ID of the stack group to which this instance belongs.
 	StackGroupId pulumi.StringPtrInput `pulumi:"stackGroupId"`
-	// The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation.
+	// The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
 	StackGroupName pulumi.StringPtrInput `pulumi:"stackGroupName"`
-	// The ID of the underlying stack.
+	// (String) The ID of the underlying stack.
 	StackId pulumi.StringPtrInput `pulumi:"stackId"`
-	// The status of the stack instance. Valid values: `CURRENT`, `OUTDATED`, `INOPERABLE`, `RUNNING`, `FAILED`, `SUCCEEDED`, etc.
+	// (String) The status of the stack instance. Valid values: `CURRENT`, `OUTDATED`, `INOPERABLE`, `RUNNING`, `FAILED`, `SUCCEEDED`, etc.
 	Status pulumi.StringPtrInput `pulumi:"status"`
-	// The reason for the current status of the stack instance.
+	// (String) The reason for the current status of the stack instance.
 	StatusReason pulumi.StringPtrInput `pulumi:"statusReason"`
 }
 
@@ -1074,57 +1074,57 @@ func (o StackInstancesStackInstanceOutput) ToStackInstancesStackInstanceOutputWi
 	return o
 }
 
-// The Alibaba Cloud account ID where the stack instance is deployed.
+// (String) The Alibaba Cloud account ID where the stack instance is deployed.
 func (o StackInstancesStackInstanceOutput) AccountId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StackInstancesStackInstance) *string { return v.AccountId }).(pulumi.StringPtrOutput)
 }
 
-// The timestamp when drift detection was last performed.
+// (String) The timestamp when drift detection was last performed.
 func (o StackInstancesStackInstanceOutput) DriftDetectionTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StackInstancesStackInstance) *string { return v.DriftDetectionTime }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the last operation performed on this stack instance.
+// (String) The ID of the last operation performed on this stack instance.
 func (o StackInstancesStackInstanceOutput) LastOperationId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StackInstancesStackInstance) *string { return v.LastOperationId }).(pulumi.StringPtrOutput)
 }
 
-// The Resource Directory folder ID (if applicable).
+// (String) The Resource Directory folder ID (if applicable).
 func (o StackInstancesStackInstanceOutput) RdFolderId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StackInstancesStackInstance) *string { return v.RdFolderId }).(pulumi.StringPtrOutput)
 }
 
-// The region ID where the stack instance is deployed.
+// (String) The region ID where the stack instance is deployed.
 func (o StackInstancesStackInstanceOutput) RegionId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StackInstancesStackInstance) *string { return v.RegionId }).(pulumi.StringPtrOutput)
 }
 
-// The drift status of the stack. Valid values: `NOT_CHECKED`, `IN_SYNC`, `DRIFTED`, `CHECK_FAILED`, etc.
+// (String) The drift status of the stack. Valid values: `NOT_CHECKED`, `IN_SYNC`, `DRIFTED`, `CHECK_FAILED`, etc.
 func (o StackInstancesStackInstanceOutput) StackDriftStatus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StackInstancesStackInstance) *string { return v.StackDriftStatus }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the stack group to which this instance belongs.
+// (String) The ID of the stack group to which this instance belongs.
 func (o StackInstancesStackInstanceOutput) StackGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StackInstancesStackInstance) *string { return v.StackGroupId }).(pulumi.StringPtrOutput)
 }
 
-// The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation.
+// The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
 func (o StackInstancesStackInstanceOutput) StackGroupName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StackInstancesStackInstance) *string { return v.StackGroupName }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the underlying stack.
+// (String) The ID of the underlying stack.
 func (o StackInstancesStackInstanceOutput) StackId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StackInstancesStackInstance) *string { return v.StackId }).(pulumi.StringPtrOutput)
 }
 
-// The status of the stack instance. Valid values: `CURRENT`, `OUTDATED`, `INOPERABLE`, `RUNNING`, `FAILED`, `SUCCEEDED`, etc.
+// (String) The status of the stack instance. Valid values: `CURRENT`, `OUTDATED`, `INOPERABLE`, `RUNNING`, `FAILED`, `SUCCEEDED`, etc.
 func (o StackInstancesStackInstanceOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StackInstancesStackInstance) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// The reason for the current status of the stack instance.
+// (String) The reason for the current status of the stack instance.
 func (o StackInstancesStackInstanceOutput) StatusReason() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StackInstancesStackInstance) *string { return v.StatusReason }).(pulumi.StringPtrOutput)
 }
@@ -1364,7 +1364,7 @@ func (o TemplateScratchPreferenceParameterArrayOutput) Index(i pulumi.IntInput) 
 type TemplateScratchSourceResource struct {
 	// The ID of the Source Resource.
 	ResourceId string `pulumi:"resourceId"`
-	// The type of the Source resource.
+	// The type of the Source Resource.
 	ResourceType string `pulumi:"resourceType"`
 }
 
@@ -1382,7 +1382,7 @@ type TemplateScratchSourceResourceInput interface {
 type TemplateScratchSourceResourceArgs struct {
 	// The ID of the Source Resource.
 	ResourceId pulumi.StringInput `pulumi:"resourceId"`
-	// The type of the Source resource.
+	// The type of the Source Resource.
 	ResourceType pulumi.StringInput `pulumi:"resourceType"`
 }
 
@@ -1442,7 +1442,7 @@ func (o TemplateScratchSourceResourceOutput) ResourceId() pulumi.StringOutput {
 	return o.ApplyT(func(v TemplateScratchSourceResource) string { return v.ResourceId }).(pulumi.StringOutput)
 }
 
-// The type of the Source resource.
+// The type of the Source Resource.
 func (o TemplateScratchSourceResourceOutput) ResourceType() pulumi.StringOutput {
 	return o.ApplyT(func(v TemplateScratchSourceResource) string { return v.ResourceType }).(pulumi.StringOutput)
 }
@@ -1469,7 +1469,10 @@ func (o TemplateScratchSourceResourceArrayOutput) Index(i pulumi.IntInput) Templ
 
 type TemplateScratchSourceResourceGroup struct {
 	// The ID of the Source Resource Group.
-	ResourceGroupId     string   `pulumi:"resourceGroupId"`
+	ResourceGroupId string `pulumi:"resourceGroupId"`
+	// Source Resource type filter list. If the resource type list is specified, it means to scan the resources of the specified resource type and in the specified resource group; Otherwise, it means to scan all resources in the specified resource group.
+	//
+	// > **NOTE:** A maximum of `20` resource type filter can be configured.
 	ResourceTypeFilters []string `pulumi:"resourceTypeFilters"`
 }
 
@@ -1486,7 +1489,10 @@ type TemplateScratchSourceResourceGroupInput interface {
 
 type TemplateScratchSourceResourceGroupArgs struct {
 	// The ID of the Source Resource Group.
-	ResourceGroupId     pulumi.StringInput      `pulumi:"resourceGroupId"`
+	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
+	// Source Resource type filter list. If the resource type list is specified, it means to scan the resources of the specified resource type and in the specified resource group; Otherwise, it means to scan all resources in the specified resource group.
+	//
+	// > **NOTE:** A maximum of `20` resource type filter can be configured.
 	ResourceTypeFilters pulumi.StringArrayInput `pulumi:"resourceTypeFilters"`
 }
 
@@ -1572,6 +1578,9 @@ func (o TemplateScratchSourceResourceGroupOutput) ResourceGroupId() pulumi.Strin
 	return o.ApplyT(func(v TemplateScratchSourceResourceGroup) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
+// Source Resource type filter list. If the resource type list is specified, it means to scan the resources of the specified resource type and in the specified resource group; Otherwise, it means to scan all resources in the specified resource group.
+//
+// > **NOTE:** A maximum of `20` resource type filter can be configured.
 func (o TemplateScratchSourceResourceGroupOutput) ResourceTypeFilters() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v TemplateScratchSourceResourceGroup) []string { return v.ResourceTypeFilters }).(pulumi.StringArrayOutput)
 }
@@ -1610,6 +1619,9 @@ func (o TemplateScratchSourceResourceGroupPtrOutput) ResourceGroupId() pulumi.St
 	}).(pulumi.StringPtrOutput)
 }
 
+// Source Resource type filter list. If the resource type list is specified, it means to scan the resources of the specified resource type and in the specified resource group; Otherwise, it means to scan all resources in the specified resource group.
+//
+// > **NOTE:** A maximum of `20` resource type filter can be configured.
 func (o TemplateScratchSourceResourceGroupPtrOutput) ResourceTypeFilters() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *TemplateScratchSourceResourceGroup) []string {
 		if v == nil {
@@ -1620,9 +1632,14 @@ func (o TemplateScratchSourceResourceGroupPtrOutput) ResourceTypeFilters() pulum
 }
 
 type TemplateScratchSourceTag struct {
-	// Source label. **NOTE:** A maximum of 10 source labels can be configured.
-	ResourceTags        map[string]string `pulumi:"resourceTags"`
-	ResourceTypeFilters []string          `pulumi:"resourceTypeFilters"`
+	// Source label.
+	//
+	// > **NOTE:** A maximum of 10 source labels can be configured.
+	ResourceTags map[string]string `pulumi:"resourceTags"`
+	// Source Resource type filter list. If the resource type list is specified, it means to scan the resources of the specified resource type and in the specified resource group; Otherwise, it means to scan all resources in the specified resource group.
+	//
+	// > **NOTE:** A maximum of `20` resource type filter can be configured.
+	ResourceTypeFilters []string `pulumi:"resourceTypeFilters"`
 }
 
 // TemplateScratchSourceTagInput is an input type that accepts TemplateScratchSourceTagArgs and TemplateScratchSourceTagOutput values.
@@ -1637,8 +1654,13 @@ type TemplateScratchSourceTagInput interface {
 }
 
 type TemplateScratchSourceTagArgs struct {
-	// Source label. **NOTE:** A maximum of 10 source labels can be configured.
-	ResourceTags        pulumi.StringMapInput   `pulumi:"resourceTags"`
+	// Source label.
+	//
+	// > **NOTE:** A maximum of 10 source labels can be configured.
+	ResourceTags pulumi.StringMapInput `pulumi:"resourceTags"`
+	// Source Resource type filter list. If the resource type list is specified, it means to scan the resources of the specified resource type and in the specified resource group; Otherwise, it means to scan all resources in the specified resource group.
+	//
+	// > **NOTE:** A maximum of `20` resource type filter can be configured.
 	ResourceTypeFilters pulumi.StringArrayInput `pulumi:"resourceTypeFilters"`
 }
 
@@ -1719,11 +1741,16 @@ func (o TemplateScratchSourceTagOutput) ToTemplateScratchSourceTagPtrOutputWithC
 	}).(TemplateScratchSourceTagPtrOutput)
 }
 
-// Source label. **NOTE:** A maximum of 10 source labels can be configured.
+// Source label.
+//
+// > **NOTE:** A maximum of 10 source labels can be configured.
 func (o TemplateScratchSourceTagOutput) ResourceTags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v TemplateScratchSourceTag) map[string]string { return v.ResourceTags }).(pulumi.StringMapOutput)
 }
 
+// Source Resource type filter list. If the resource type list is specified, it means to scan the resources of the specified resource type and in the specified resource group; Otherwise, it means to scan all resources in the specified resource group.
+//
+// > **NOTE:** A maximum of `20` resource type filter can be configured.
 func (o TemplateScratchSourceTagOutput) ResourceTypeFilters() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v TemplateScratchSourceTag) []string { return v.ResourceTypeFilters }).(pulumi.StringArrayOutput)
 }
@@ -1752,7 +1779,9 @@ func (o TemplateScratchSourceTagPtrOutput) Elem() TemplateScratchSourceTagOutput
 	}).(TemplateScratchSourceTagOutput)
 }
 
-// Source label. **NOTE:** A maximum of 10 source labels can be configured.
+// Source label.
+//
+// > **NOTE:** A maximum of 10 source labels can be configured.
 func (o TemplateScratchSourceTagPtrOutput) ResourceTags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *TemplateScratchSourceTag) map[string]string {
 		if v == nil {
@@ -1762,6 +1791,9 @@ func (o TemplateScratchSourceTagPtrOutput) ResourceTags() pulumi.StringMapOutput
 	}).(pulumi.StringMapOutput)
 }
 
+// Source Resource type filter list. If the resource type list is specified, it means to scan the resources of the specified resource type and in the specified resource group; Otherwise, it means to scan all resources in the specified resource group.
+//
+// > **NOTE:** A maximum of `20` resource type filter can be configured.
 func (o TemplateScratchSourceTagPtrOutput) ResourceTypeFilters() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *TemplateScratchSourceTag) []string {
 		if v == nil {
@@ -1772,31 +1804,31 @@ func (o TemplateScratchSourceTagPtrOutput) ResourceTypeFilters() pulumi.StringAr
 }
 
 type GetChangeSetsSet struct {
-	// The ID of the change set.
+	// (String) The ID of the change set.
 	ChangeSetId string `pulumi:"changeSetId"`
 	// The name of the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
 	ChangeSetName string `pulumi:"changeSetName"`
-	// The type of the change set. Valid values:  CREATE: creates a change set for a new stack. UPDATE: creates a change set for an existing stack. IMPORT: creates a change set for a new stack or an existing stack to import non-ROS-managed resources. If you create a change set for a new stack, ROS creates a stack that has a unique stack ID. The stack is in the REVIEW_IN_PROGRESS state until you execute the change set.  You cannot use the UPDATE type to create a change set for a new stack or the CREATE type to create a change set for an existing stack.
+	// (String) The type of the change set. Valid values:  `CREATE`: creates a change set for a new stack. UPDATE: creates a change set for an existing stack. IMPORT: creates a change set for a new stack or an existing stack to import non-ROS-managed resources. If you create a change set for a new stack, ROS creates a stack that has a unique stack ID. The stack is in the REVIEW_IN_PROGRESS state until you execute the change set.  You cannot use the UPDATE type to create a change set for a new stack or the CREATE type to create a change set for an existing stack.
 	ChangeSetType string `pulumi:"changeSetType"`
-	// The description of the change set. The description can be up to 1,024 bytes in length.
+	// (String) The description of the change set. The description can be up to 1,024 bytes in length.
 	Description string `pulumi:"description"`
-	// Specifies whether to disable rollback on stack creation failure. Default value: false.  Valid values:  true: disables rollback on stack creation failure. false: enables rollback on stack creation failure. Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
+	// (Bool) Specifies whether to disable rollback on stack creation failure. Default value: `false`.  Valid values:  `true`: disables rollback on stack creation failure. false: enables rollback on stack creation failure. Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
 	DisableRollback bool `pulumi:"disableRollback"`
-	// The execution status of change set N. Maximum value of N: 5. Valid values:  UNAVAILABLE AVAILABLE EXECUTE_IN_PROGRESS EXECUTE_COMPLETE EXECUTE_FAILED OBSOLETE.
+	// (String) The execution status of change set N. Maximum value of N: 5. Valid values:  `UNAVAILABLE` AVAILABLE EXECUTE_IN_PROGRESS EXECUTE_COMPLETE EXECUTE_FAILED OBSOLETE.
 	ExecutionStatus string `pulumi:"executionStatus"`
-	// The ID of the Change Set.
+	// (String) The ID of the Change Set.
 	Id string `pulumi:"id"`
-	// Parameters.
+	// Parameters. See `parameters` below.
 	Parameters []GetChangeSetsSetParameter `pulumi:"parameters"`
 	// The ID of the stack for which you want to create the change set. ROS generates the change set by comparing the stack information with the information that you submit, such as a modified template or different inputs.
 	StackId string `pulumi:"stackId"`
-	// The name of the stack for which you want to create the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.  Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
+	// (String) The name of the stack for which you want to create the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.  Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
 	StackName string `pulumi:"stackName"`
-	// The status of the change set.
+	// The status of the change set. Valid Value: `CREATE_COMPLETE`, `CREATE_FAILED`, `CREATE_IN_PROGRESS`, `CREATE_PENDING`, `DELETE_COMPLETE` and `DELETE_FAILED`. Valid values: `CREATE_COMPLETE`, `CREATE_FAILED`, `CREATE_IN_PROGRESS`, `CREATE_PENDING`, `DELETE_COMPLETE`, `DELETE_FAILED`.
 	Status string `pulumi:"status"`
-	// The structure that contains the template body. The template body must be 1 to 524,288 bytes in length.  If the length of the template body is longer than required, we recommend that you add parameters to the HTTP POST request body to avoid request failures due to excessive length of URLs.  You can specify one of TemplateBody or TemplateURL parameters, but you cannot specify both of them.
+	// (String) The structure that contains the template body. The template body must be 1 to 524,288 bytes in length.  If the length of the template body is longer than required, we recommend that you add parameters to the HTTP POST request body to avoid request failures due to excessive length of URLs.  You can specify one of TemplateBody or TemplateURL parameters, but you cannot specify both of them.
 	TemplateBody string `pulumi:"templateBody"`
-	// Timeout In Minutes.
+	// (Int) Timeout In Minutes.
 	TimeoutInMinutes int `pulumi:"timeoutInMinutes"`
 }
 
@@ -1812,31 +1844,31 @@ type GetChangeSetsSetInput interface {
 }
 
 type GetChangeSetsSetArgs struct {
-	// The ID of the change set.
+	// (String) The ID of the change set.
 	ChangeSetId pulumi.StringInput `pulumi:"changeSetId"`
 	// The name of the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
 	ChangeSetName pulumi.StringInput `pulumi:"changeSetName"`
-	// The type of the change set. Valid values:  CREATE: creates a change set for a new stack. UPDATE: creates a change set for an existing stack. IMPORT: creates a change set for a new stack or an existing stack to import non-ROS-managed resources. If you create a change set for a new stack, ROS creates a stack that has a unique stack ID. The stack is in the REVIEW_IN_PROGRESS state until you execute the change set.  You cannot use the UPDATE type to create a change set for a new stack or the CREATE type to create a change set for an existing stack.
+	// (String) The type of the change set. Valid values:  `CREATE`: creates a change set for a new stack. UPDATE: creates a change set for an existing stack. IMPORT: creates a change set for a new stack or an existing stack to import non-ROS-managed resources. If you create a change set for a new stack, ROS creates a stack that has a unique stack ID. The stack is in the REVIEW_IN_PROGRESS state until you execute the change set.  You cannot use the UPDATE type to create a change set for a new stack or the CREATE type to create a change set for an existing stack.
 	ChangeSetType pulumi.StringInput `pulumi:"changeSetType"`
-	// The description of the change set. The description can be up to 1,024 bytes in length.
+	// (String) The description of the change set. The description can be up to 1,024 bytes in length.
 	Description pulumi.StringInput `pulumi:"description"`
-	// Specifies whether to disable rollback on stack creation failure. Default value: false.  Valid values:  true: disables rollback on stack creation failure. false: enables rollback on stack creation failure. Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
+	// (Bool) Specifies whether to disable rollback on stack creation failure. Default value: `false`.  Valid values:  `true`: disables rollback on stack creation failure. false: enables rollback on stack creation failure. Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
 	DisableRollback pulumi.BoolInput `pulumi:"disableRollback"`
-	// The execution status of change set N. Maximum value of N: 5. Valid values:  UNAVAILABLE AVAILABLE EXECUTE_IN_PROGRESS EXECUTE_COMPLETE EXECUTE_FAILED OBSOLETE.
+	// (String) The execution status of change set N. Maximum value of N: 5. Valid values:  `UNAVAILABLE` AVAILABLE EXECUTE_IN_PROGRESS EXECUTE_COMPLETE EXECUTE_FAILED OBSOLETE.
 	ExecutionStatus pulumi.StringInput `pulumi:"executionStatus"`
-	// The ID of the Change Set.
+	// (String) The ID of the Change Set.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Parameters.
+	// Parameters. See `parameters` below.
 	Parameters GetChangeSetsSetParameterArrayInput `pulumi:"parameters"`
 	// The ID of the stack for which you want to create the change set. ROS generates the change set by comparing the stack information with the information that you submit, such as a modified template or different inputs.
 	StackId pulumi.StringInput `pulumi:"stackId"`
-	// The name of the stack for which you want to create the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.  Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
+	// (String) The name of the stack for which you want to create the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.  Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
 	StackName pulumi.StringInput `pulumi:"stackName"`
-	// The status of the change set.
+	// The status of the change set. Valid Value: `CREATE_COMPLETE`, `CREATE_FAILED`, `CREATE_IN_PROGRESS`, `CREATE_PENDING`, `DELETE_COMPLETE` and `DELETE_FAILED`. Valid values: `CREATE_COMPLETE`, `CREATE_FAILED`, `CREATE_IN_PROGRESS`, `CREATE_PENDING`, `DELETE_COMPLETE`, `DELETE_FAILED`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The structure that contains the template body. The template body must be 1 to 524,288 bytes in length.  If the length of the template body is longer than required, we recommend that you add parameters to the HTTP POST request body to avoid request failures due to excessive length of URLs.  You can specify one of TemplateBody or TemplateURL parameters, but you cannot specify both of them.
+	// (String) The structure that contains the template body. The template body must be 1 to 524,288 bytes in length.  If the length of the template body is longer than required, we recommend that you add parameters to the HTTP POST request body to avoid request failures due to excessive length of URLs.  You can specify one of TemplateBody or TemplateURL parameters, but you cannot specify both of them.
 	TemplateBody pulumi.StringInput `pulumi:"templateBody"`
-	// Timeout In Minutes.
+	// (Int) Timeout In Minutes.
 	TimeoutInMinutes pulumi.IntInput `pulumi:"timeoutInMinutes"`
 }
 
@@ -1891,7 +1923,7 @@ func (o GetChangeSetsSetOutput) ToGetChangeSetsSetOutputWithContext(ctx context.
 	return o
 }
 
-// The ID of the change set.
+// (String) The ID of the change set.
 func (o GetChangeSetsSetOutput) ChangeSetId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetChangeSetsSet) string { return v.ChangeSetId }).(pulumi.StringOutput)
 }
@@ -1901,32 +1933,32 @@ func (o GetChangeSetsSetOutput) ChangeSetName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetChangeSetsSet) string { return v.ChangeSetName }).(pulumi.StringOutput)
 }
 
-// The type of the change set. Valid values:  CREATE: creates a change set for a new stack. UPDATE: creates a change set for an existing stack. IMPORT: creates a change set for a new stack or an existing stack to import non-ROS-managed resources. If you create a change set for a new stack, ROS creates a stack that has a unique stack ID. The stack is in the REVIEW_IN_PROGRESS state until you execute the change set.  You cannot use the UPDATE type to create a change set for a new stack or the CREATE type to create a change set for an existing stack.
+// (String) The type of the change set. Valid values:  `CREATE`: creates a change set for a new stack. UPDATE: creates a change set for an existing stack. IMPORT: creates a change set for a new stack or an existing stack to import non-ROS-managed resources. If you create a change set for a new stack, ROS creates a stack that has a unique stack ID. The stack is in the REVIEW_IN_PROGRESS state until you execute the change set.  You cannot use the UPDATE type to create a change set for a new stack or the CREATE type to create a change set for an existing stack.
 func (o GetChangeSetsSetOutput) ChangeSetType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetChangeSetsSet) string { return v.ChangeSetType }).(pulumi.StringOutput)
 }
 
-// The description of the change set. The description can be up to 1,024 bytes in length.
+// (String) The description of the change set. The description can be up to 1,024 bytes in length.
 func (o GetChangeSetsSetOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetChangeSetsSet) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// Specifies whether to disable rollback on stack creation failure. Default value: false.  Valid values:  true: disables rollback on stack creation failure. false: enables rollback on stack creation failure. Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
+// (Bool) Specifies whether to disable rollback on stack creation failure. Default value: `false`.  Valid values:  `true`: disables rollback on stack creation failure. false: enables rollback on stack creation failure. Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
 func (o GetChangeSetsSetOutput) DisableRollback() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetChangeSetsSet) bool { return v.DisableRollback }).(pulumi.BoolOutput)
 }
 
-// The execution status of change set N. Maximum value of N: 5. Valid values:  UNAVAILABLE AVAILABLE EXECUTE_IN_PROGRESS EXECUTE_COMPLETE EXECUTE_FAILED OBSOLETE.
+// (String) The execution status of change set N. Maximum value of N: 5. Valid values:  `UNAVAILABLE` AVAILABLE EXECUTE_IN_PROGRESS EXECUTE_COMPLETE EXECUTE_FAILED OBSOLETE.
 func (o GetChangeSetsSetOutput) ExecutionStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetChangeSetsSet) string { return v.ExecutionStatus }).(pulumi.StringOutput)
 }
 
-// The ID of the Change Set.
+// (String) The ID of the Change Set.
 func (o GetChangeSetsSetOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetChangeSetsSet) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Parameters.
+// Parameters. See `parameters` below.
 func (o GetChangeSetsSetOutput) Parameters() GetChangeSetsSetParameterArrayOutput {
 	return o.ApplyT(func(v GetChangeSetsSet) []GetChangeSetsSetParameter { return v.Parameters }).(GetChangeSetsSetParameterArrayOutput)
 }
@@ -1936,22 +1968,22 @@ func (o GetChangeSetsSetOutput) StackId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetChangeSetsSet) string { return v.StackId }).(pulumi.StringOutput)
 }
 
-// The name of the stack for which you want to create the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.  Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
+// (String) The name of the stack for which you want to create the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.  Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
 func (o GetChangeSetsSetOutput) StackName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetChangeSetsSet) string { return v.StackName }).(pulumi.StringOutput)
 }
 
-// The status of the change set.
+// The status of the change set. Valid Value: `CREATE_COMPLETE`, `CREATE_FAILED`, `CREATE_IN_PROGRESS`, `CREATE_PENDING`, `DELETE_COMPLETE` and `DELETE_FAILED`. Valid values: `CREATE_COMPLETE`, `CREATE_FAILED`, `CREATE_IN_PROGRESS`, `CREATE_PENDING`, `DELETE_COMPLETE`, `DELETE_FAILED`.
 func (o GetChangeSetsSetOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetChangeSetsSet) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The structure that contains the template body. The template body must be 1 to 524,288 bytes in length.  If the length of the template body is longer than required, we recommend that you add parameters to the HTTP POST request body to avoid request failures due to excessive length of URLs.  You can specify one of TemplateBody or TemplateURL parameters, but you cannot specify both of them.
+// (String) The structure that contains the template body. The template body must be 1 to 524,288 bytes in length.  If the length of the template body is longer than required, we recommend that you add parameters to the HTTP POST request body to avoid request failures due to excessive length of URLs.  You can specify one of TemplateBody or TemplateURL parameters, but you cannot specify both of them.
 func (o GetChangeSetsSetOutput) TemplateBody() pulumi.StringOutput {
 	return o.ApplyT(func(v GetChangeSetsSet) string { return v.TemplateBody }).(pulumi.StringOutput)
 }
 
-// Timeout In Minutes.
+// (Int) Timeout In Minutes.
 func (o GetChangeSetsSetOutput) TimeoutInMinutes() pulumi.IntOutput {
 	return o.ApplyT(func(v GetChangeSetsSet) int { return v.TimeoutInMinutes }).(pulumi.IntOutput)
 }
@@ -1977,9 +2009,9 @@ func (o GetChangeSetsSetArrayOutput) Index(i pulumi.IntInput) GetChangeSetsSetOu
 }
 
 type GetChangeSetsSetParameter struct {
-	// The parameters.
+	// (String) The parameters.
 	ParameterKey string `pulumi:"parameterKey"`
-	// The parameters.
+	// (String) The parameters.
 	ParameterValue string `pulumi:"parameterValue"`
 }
 
@@ -1995,9 +2027,9 @@ type GetChangeSetsSetParameterInput interface {
 }
 
 type GetChangeSetsSetParameterArgs struct {
-	// The parameters.
+	// (String) The parameters.
 	ParameterKey pulumi.StringInput `pulumi:"parameterKey"`
-	// The parameters.
+	// (String) The parameters.
 	ParameterValue pulumi.StringInput `pulumi:"parameterValue"`
 }
 
@@ -2052,12 +2084,12 @@ func (o GetChangeSetsSetParameterOutput) ToGetChangeSetsSetParameterOutputWithCo
 	return o
 }
 
-// The parameters.
+// (String) The parameters.
 func (o GetChangeSetsSetParameterOutput) ParameterKey() pulumi.StringOutput {
 	return o.ApplyT(func(v GetChangeSetsSetParameter) string { return v.ParameterKey }).(pulumi.StringOutput)
 }
 
-// The parameters.
+// (String) The parameters.
 func (o GetChangeSetsSetParameterOutput) ParameterValue() pulumi.StringOutput {
 	return o.ApplyT(func(v GetChangeSetsSetParameter) string { return v.ParameterValue }).(pulumi.StringOutput)
 }
@@ -2083,11 +2115,11 @@ func (o GetChangeSetsSetParameterArrayOutput) Index(i pulumi.IntInput) GetChange
 }
 
 type GetRegionsRegion struct {
-	// The name of the region.
+	// (String) The name of the region.
 	LocalName string `pulumi:"localName"`
-	// The endpoint of the region.
+	// (String) The endpoint of the region.
 	RegionEndpoint string `pulumi:"regionEndpoint"`
-	// The ID of the region.
+	// (String) The ID of the region.
 	RegionId string `pulumi:"regionId"`
 }
 
@@ -2103,11 +2135,11 @@ type GetRegionsRegionInput interface {
 }
 
 type GetRegionsRegionArgs struct {
-	// The name of the region.
+	// (String) The name of the region.
 	LocalName pulumi.StringInput `pulumi:"localName"`
-	// The endpoint of the region.
+	// (String) The endpoint of the region.
 	RegionEndpoint pulumi.StringInput `pulumi:"regionEndpoint"`
-	// The ID of the region.
+	// (String) The ID of the region.
 	RegionId pulumi.StringInput `pulumi:"regionId"`
 }
 
@@ -2162,17 +2194,17 @@ func (o GetRegionsRegionOutput) ToGetRegionsRegionOutputWithContext(ctx context.
 	return o
 }
 
-// The name of the region.
+// (String) The name of the region.
 func (o GetRegionsRegionOutput) LocalName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRegionsRegion) string { return v.LocalName }).(pulumi.StringOutput)
 }
 
-// The endpoint of the region.
+// (String) The endpoint of the region.
 func (o GetRegionsRegionOutput) RegionEndpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRegionsRegion) string { return v.RegionEndpoint }).(pulumi.StringOutput)
 }
 
-// The ID of the region.
+// (String) The ID of the region.
 func (o GetRegionsRegionOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRegionsRegion) string { return v.RegionId }).(pulumi.StringOutput)
 }
@@ -2198,23 +2230,23 @@ func (o GetRegionsRegionArrayOutput) Index(i pulumi.IntInput) GetRegionsRegionOu
 }
 
 type GetStackGroupsGroup struct {
-	// The name of the RAM administrator role assumed by ROS.
+	// (String) The name of the RAM administrator role assumed by ROS.
 	AdministrationRoleName string `pulumi:"administrationRoleName"`
-	// The description of the stack group.
+	// (String) The description of the stack group.
 	Description string `pulumi:"description"`
-	// The name of the RAM execution role assumed by the administrator role.
+	// (String) The name of the RAM execution role assumed by the administrator role.
 	ExecutionRoleName string `pulumi:"executionRoleName"`
-	// The ID of the Stack Group.
+	// (String) The ID of the Stack Group.
 	Id string `pulumi:"id"`
-	// The parameters.
+	// The parameters. See `parameters` below.
 	Parameters []GetStackGroupsGroupParameter `pulumi:"parameters"`
-	// The id of Stack Group.
+	// (String) The id of Stack Group.
 	StackGroupId string `pulumi:"stackGroupId"`
-	// The name of the stack group..
+	// (String) The name of the stack group..
 	StackGroupName string `pulumi:"stackGroupName"`
-	// The status of Stack Group.
+	// The status of Stack Group. Valid Values: `ACTIVE`, `DELETED`.
 	Status string `pulumi:"status"`
-	// The structure that contains the template body.
+	// (String) The structure that contains the template body.
 	TemplateBody string `pulumi:"templateBody"`
 }
 
@@ -2230,23 +2262,23 @@ type GetStackGroupsGroupInput interface {
 }
 
 type GetStackGroupsGroupArgs struct {
-	// The name of the RAM administrator role assumed by ROS.
+	// (String) The name of the RAM administrator role assumed by ROS.
 	AdministrationRoleName pulumi.StringInput `pulumi:"administrationRoleName"`
-	// The description of the stack group.
+	// (String) The description of the stack group.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The name of the RAM execution role assumed by the administrator role.
+	// (String) The name of the RAM execution role assumed by the administrator role.
 	ExecutionRoleName pulumi.StringInput `pulumi:"executionRoleName"`
-	// The ID of the Stack Group.
+	// (String) The ID of the Stack Group.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The parameters.
+	// The parameters. See `parameters` below.
 	Parameters GetStackGroupsGroupParameterArrayInput `pulumi:"parameters"`
-	// The id of Stack Group.
+	// (String) The id of Stack Group.
 	StackGroupId pulumi.StringInput `pulumi:"stackGroupId"`
-	// The name of the stack group..
+	// (String) The name of the stack group..
 	StackGroupName pulumi.StringInput `pulumi:"stackGroupName"`
-	// The status of Stack Group.
+	// The status of Stack Group. Valid Values: `ACTIVE`, `DELETED`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The structure that contains the template body.
+	// (String) The structure that contains the template body.
 	TemplateBody pulumi.StringInput `pulumi:"templateBody"`
 }
 
@@ -2301,47 +2333,47 @@ func (o GetStackGroupsGroupOutput) ToGetStackGroupsGroupOutputWithContext(ctx co
 	return o
 }
 
-// The name of the RAM administrator role assumed by ROS.
+// (String) The name of the RAM administrator role assumed by ROS.
 func (o GetStackGroupsGroupOutput) AdministrationRoleName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStackGroupsGroup) string { return v.AdministrationRoleName }).(pulumi.StringOutput)
 }
 
-// The description of the stack group.
+// (String) The description of the stack group.
 func (o GetStackGroupsGroupOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStackGroupsGroup) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The name of the RAM execution role assumed by the administrator role.
+// (String) The name of the RAM execution role assumed by the administrator role.
 func (o GetStackGroupsGroupOutput) ExecutionRoleName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStackGroupsGroup) string { return v.ExecutionRoleName }).(pulumi.StringOutput)
 }
 
-// The ID of the Stack Group.
+// (String) The ID of the Stack Group.
 func (o GetStackGroupsGroupOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStackGroupsGroup) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The parameters.
+// The parameters. See `parameters` below.
 func (o GetStackGroupsGroupOutput) Parameters() GetStackGroupsGroupParameterArrayOutput {
 	return o.ApplyT(func(v GetStackGroupsGroup) []GetStackGroupsGroupParameter { return v.Parameters }).(GetStackGroupsGroupParameterArrayOutput)
 }
 
-// The id of Stack Group.
+// (String) The id of Stack Group.
 func (o GetStackGroupsGroupOutput) StackGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStackGroupsGroup) string { return v.StackGroupId }).(pulumi.StringOutput)
 }
 
-// The name of the stack group..
+// (String) The name of the stack group..
 func (o GetStackGroupsGroupOutput) StackGroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStackGroupsGroup) string { return v.StackGroupName }).(pulumi.StringOutput)
 }
 
-// The status of Stack Group.
+// The status of Stack Group. Valid Values: `ACTIVE`, `DELETED`.
 func (o GetStackGroupsGroupOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStackGroupsGroup) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The structure that contains the template body.
+// (String) The structure that contains the template body.
 func (o GetStackGroupsGroupOutput) TemplateBody() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStackGroupsGroup) string { return v.TemplateBody }).(pulumi.StringOutput)
 }
@@ -2367,9 +2399,9 @@ func (o GetStackGroupsGroupArrayOutput) Index(i pulumi.IntInput) GetStackGroupsG
 }
 
 type GetStackGroupsGroupParameter struct {
-	// The parameter key.
+	// (String) The parameter key.
 	ParameterKey string `pulumi:"parameterKey"`
-	// The parameter value.
+	// (String) The parameter value.
 	ParameterValue string `pulumi:"parameterValue"`
 }
 
@@ -2385,9 +2417,9 @@ type GetStackGroupsGroupParameterInput interface {
 }
 
 type GetStackGroupsGroupParameterArgs struct {
-	// The parameter key.
+	// (String) The parameter key.
 	ParameterKey pulumi.StringInput `pulumi:"parameterKey"`
-	// The parameter value.
+	// (String) The parameter value.
 	ParameterValue pulumi.StringInput `pulumi:"parameterValue"`
 }
 
@@ -2442,12 +2474,12 @@ func (o GetStackGroupsGroupParameterOutput) ToGetStackGroupsGroupParameterOutput
 	return o
 }
 
-// The parameter key.
+// (String) The parameter key.
 func (o GetStackGroupsGroupParameterOutput) ParameterKey() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStackGroupsGroupParameter) string { return v.ParameterKey }).(pulumi.StringOutput)
 }
 
-// The parameter value.
+// (String) The parameter value.
 func (o GetStackGroupsGroupParameterOutput) ParameterValue() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStackGroupsGroupParameter) string { return v.ParameterValue }).(pulumi.StringOutput)
 }
@@ -2473,15 +2505,15 @@ func (o GetStackGroupsGroupParameterArrayOutput) Index(i pulumi.IntInput) GetSta
 }
 
 type GetStackInstancesInstance struct {
-	// The ID of the Stack Instance. The value formats as `<stack_group_name>:<stack_instance_account_id>:<stack_instance_region_id>`.
+	// (String) The ID of the Stack Instance. The value formats as `<stack_group_name>:<stack_instance_account_id>:<stack_instance_region_id>`.
 	Id string `pulumi:"id"`
 	// ParameterOverrides.
 	ParameterOverrides []GetStackInstancesInstanceParameterOverride `pulumi:"parameterOverrides"`
-	// The ID of the stack group.
+	// (String) The ID of the stack group.
 	StackGroupId string `pulumi:"stackGroupId"`
-	// The name of the stack group.
+	// The name of the stack group. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
 	StackGroupName string `pulumi:"stackGroupName"`
-	// The ID of the stack corresponding to the stack instance.
+	// (String) The ID of the stack corresponding to the stack instance.
 	StackId string `pulumi:"stackId"`
 	// The account to which the stack instance belongs.
 	StackInstanceAccountId string `pulumi:"stackInstanceAccountId"`
@@ -2494,7 +2526,7 @@ type GetStackInstancesInstance struct {
 	// * When the UpdateStackInstances or UpdateStackGroup operation is called to update stack instances, the corresponding stacks fail to be updated, or only some of the stack instances are updated.
 	// * The create or update operation is not complete.
 	Status string `pulumi:"status"`
-	// The reason why the stack is in its current state.
+	// (String) The reason why the stack is in its current state.
 	StatusReason string `pulumi:"statusReason"`
 }
 
@@ -2510,15 +2542,15 @@ type GetStackInstancesInstanceInput interface {
 }
 
 type GetStackInstancesInstanceArgs struct {
-	// The ID of the Stack Instance. The value formats as `<stack_group_name>:<stack_instance_account_id>:<stack_instance_region_id>`.
+	// (String) The ID of the Stack Instance. The value formats as `<stack_group_name>:<stack_instance_account_id>:<stack_instance_region_id>`.
 	Id pulumi.StringInput `pulumi:"id"`
 	// ParameterOverrides.
 	ParameterOverrides GetStackInstancesInstanceParameterOverrideArrayInput `pulumi:"parameterOverrides"`
-	// The ID of the stack group.
+	// (String) The ID of the stack group.
 	StackGroupId pulumi.StringInput `pulumi:"stackGroupId"`
-	// The name of the stack group.
+	// The name of the stack group. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
 	StackGroupName pulumi.StringInput `pulumi:"stackGroupName"`
-	// The ID of the stack corresponding to the stack instance.
+	// (String) The ID of the stack corresponding to the stack instance.
 	StackId pulumi.StringInput `pulumi:"stackId"`
 	// The account to which the stack instance belongs.
 	StackInstanceAccountId pulumi.StringInput `pulumi:"stackInstanceAccountId"`
@@ -2531,7 +2563,7 @@ type GetStackInstancesInstanceArgs struct {
 	// * When the UpdateStackInstances or UpdateStackGroup operation is called to update stack instances, the corresponding stacks fail to be updated, or only some of the stack instances are updated.
 	// * The create or update operation is not complete.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The reason why the stack is in its current state.
+	// (String) The reason why the stack is in its current state.
 	StatusReason pulumi.StringInput `pulumi:"statusReason"`
 }
 
@@ -2586,7 +2618,7 @@ func (o GetStackInstancesInstanceOutput) ToGetStackInstancesInstanceOutputWithCo
 	return o
 }
 
-// The ID of the Stack Instance. The value formats as `<stack_group_name>:<stack_instance_account_id>:<stack_instance_region_id>`.
+// (String) The ID of the Stack Instance. The value formats as `<stack_group_name>:<stack_instance_account_id>:<stack_instance_region_id>`.
 func (o GetStackInstancesInstanceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStackInstancesInstance) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -2598,17 +2630,17 @@ func (o GetStackInstancesInstanceOutput) ParameterOverrides() GetStackInstancesI
 	}).(GetStackInstancesInstanceParameterOverrideArrayOutput)
 }
 
-// The ID of the stack group.
+// (String) The ID of the stack group.
 func (o GetStackInstancesInstanceOutput) StackGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStackInstancesInstance) string { return v.StackGroupId }).(pulumi.StringOutput)
 }
 
-// The name of the stack group.
+// The name of the stack group. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
 func (o GetStackInstancesInstanceOutput) StackGroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStackInstancesInstance) string { return v.StackGroupName }).(pulumi.StringOutput)
 }
 
-// The ID of the stack corresponding to the stack instance.
+// (String) The ID of the stack corresponding to the stack instance.
 func (o GetStackInstancesInstanceOutput) StackId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStackInstancesInstance) string { return v.StackId }).(pulumi.StringOutput)
 }
@@ -2633,7 +2665,7 @@ func (o GetStackInstancesInstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStackInstancesInstance) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The reason why the stack is in its current state.
+// (String) The reason why the stack is in its current state.
 func (o GetStackInstancesInstanceOutput) StatusReason() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStackInstancesInstance) string { return v.StatusReason }).(pulumi.StringOutput)
 }
@@ -2659,9 +2691,9 @@ func (o GetStackInstancesInstanceArrayOutput) Index(i pulumi.IntInput) GetStackI
 }
 
 type GetStackInstancesInstanceParameterOverride struct {
-	// The key of override parameter.
+	// (String) The key of override parameter.
 	ParameterKey string `pulumi:"parameterKey"`
-	// The value of override parameter.
+	// (String) The value of override parameter.
 	ParameterValue string `pulumi:"parameterValue"`
 }
 
@@ -2677,9 +2709,9 @@ type GetStackInstancesInstanceParameterOverrideInput interface {
 }
 
 type GetStackInstancesInstanceParameterOverrideArgs struct {
-	// The key of override parameter.
+	// (String) The key of override parameter.
 	ParameterKey pulumi.StringInput `pulumi:"parameterKey"`
-	// The value of override parameter.
+	// (String) The value of override parameter.
 	ParameterValue pulumi.StringInput `pulumi:"parameterValue"`
 }
 
@@ -2734,12 +2766,12 @@ func (o GetStackInstancesInstanceParameterOverrideOutput) ToGetStackInstancesIns
 	return o
 }
 
-// The key of override parameter.
+// (String) The key of override parameter.
 func (o GetStackInstancesInstanceParameterOverrideOutput) ParameterKey() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStackInstancesInstanceParameterOverride) string { return v.ParameterKey }).(pulumi.StringOutput)
 }
 
-// The value of override parameter.
+// (String) The value of override parameter.
 func (o GetStackInstancesInstanceParameterOverrideOutput) ParameterValue() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStackInstancesInstanceParameterOverride) string { return v.ParameterValue }).(pulumi.StringOutput)
 }
@@ -2765,41 +2797,41 @@ func (o GetStackInstancesInstanceParameterOverrideArrayOutput) Index(i pulumi.In
 }
 
 type GetStacksStack struct {
-	// Specifies whether to enable deletion protection on the stack.
+	// (String) Specifies whether to enable deletion protection on the stack.
 	DeletionProtection string `pulumi:"deletionProtection"`
-	// The Description of the Stack.
+	// (String) The Description of the Stack.
 	Description string `pulumi:"description"`
-	// Specifies whether to disable rollback on stack creation failure..
+	// (Bool) Specifies whether to disable rollback on stack creation failure..
 	DisableRollback bool `pulumi:"disableRollback"`
-	// Drift DetectionTime.
+	// (String) Drift DetectionTime.
 	DriftDetectionTime string `pulumi:"driftDetectionTime"`
-	// The ID of the Stack.
+	// (String) The ID of the Stack.
 	Id string `pulumi:"id"`
 	// The parameters.
 	Parameters []GetStacksStackParameter `pulumi:"parameters"`
-	// Parent Stack Id.
+	// ParentStackId.
 	ParentStackId string `pulumi:"parentStackId"`
-	// The RamRoleName.
+	// (String) The RamRoleName.
 	RamRoleName string `pulumi:"ramRoleName"`
-	// Root Stack Id.
+	// (String) Root Stack Id.
 	RootStackId string `pulumi:"rootStackId"`
-	// Stack DriftStatus.
+	// (String) Stack DriftStatus.
 	StackDriftStatus string `pulumi:"stackDriftStatus"`
-	// Stack Id.
+	// (String) Stack Id.
 	StackId string `pulumi:"stackId"`
-	// Stack Name.
+	// StackName.
 	StackName string `pulumi:"stackName"`
-	// The structure that contains the stack policy body.
+	// (String) The structure that contains the stack policy body.
 	StackPolicyBody string `pulumi:"stackPolicyBody"`
 	// The status of Stack. Valid Values: `CREATE_COMPLETE`, `CREATE_FAILED`, `CREATE_IN_PROGRESS`, `DELETE_COMPLETE`, `DELETE_FAILED`, `DELETE_IN_PROGRESS`, `ROLLBACK_COMPLETE`, `ROLLBACK_FAILED`, `ROLLBACK_IN_PROGRESS`.
 	Status string `pulumi:"status"`
-	// Status Reason.
+	// (String) Status Reason.
 	StatusReason string `pulumi:"statusReason"`
 	// Query the instance bound to the tag. The format of the incoming value is `json` string, including `TagKey` and `TagValue`. `TagKey` cannot be null, and `TagValue` can be empty. Format example `{"key1":"value1"}`.
 	Tags map[string]string `pulumi:"tags"`
-	// Template Description.
+	// (String) Template Description.
 	TemplateDescription string `pulumi:"templateDescription"`
-	// Specifies whether to use the values that were passed last time for the parameters that you do not specify in the current request.
+	// (Int) Specifies whether to use the values that were passed last time for the parameters that you do not specify in the current request.
 	TimeoutInMinutes int `pulumi:"timeoutInMinutes"`
 }
 
@@ -2815,41 +2847,41 @@ type GetStacksStackInput interface {
 }
 
 type GetStacksStackArgs struct {
-	// Specifies whether to enable deletion protection on the stack.
+	// (String) Specifies whether to enable deletion protection on the stack.
 	DeletionProtection pulumi.StringInput `pulumi:"deletionProtection"`
-	// The Description of the Stack.
+	// (String) The Description of the Stack.
 	Description pulumi.StringInput `pulumi:"description"`
-	// Specifies whether to disable rollback on stack creation failure..
+	// (Bool) Specifies whether to disable rollback on stack creation failure..
 	DisableRollback pulumi.BoolInput `pulumi:"disableRollback"`
-	// Drift DetectionTime.
+	// (String) Drift DetectionTime.
 	DriftDetectionTime pulumi.StringInput `pulumi:"driftDetectionTime"`
-	// The ID of the Stack.
+	// (String) The ID of the Stack.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The parameters.
 	Parameters GetStacksStackParameterArrayInput `pulumi:"parameters"`
-	// Parent Stack Id.
+	// ParentStackId.
 	ParentStackId pulumi.StringInput `pulumi:"parentStackId"`
-	// The RamRoleName.
+	// (String) The RamRoleName.
 	RamRoleName pulumi.StringInput `pulumi:"ramRoleName"`
-	// Root Stack Id.
+	// (String) Root Stack Id.
 	RootStackId pulumi.StringInput `pulumi:"rootStackId"`
-	// Stack DriftStatus.
+	// (String) Stack DriftStatus.
 	StackDriftStatus pulumi.StringInput `pulumi:"stackDriftStatus"`
-	// Stack Id.
+	// (String) Stack Id.
 	StackId pulumi.StringInput `pulumi:"stackId"`
-	// Stack Name.
+	// StackName.
 	StackName pulumi.StringInput `pulumi:"stackName"`
-	// The structure that contains the stack policy body.
+	// (String) The structure that contains the stack policy body.
 	StackPolicyBody pulumi.StringInput `pulumi:"stackPolicyBody"`
 	// The status of Stack. Valid Values: `CREATE_COMPLETE`, `CREATE_FAILED`, `CREATE_IN_PROGRESS`, `DELETE_COMPLETE`, `DELETE_FAILED`, `DELETE_IN_PROGRESS`, `ROLLBACK_COMPLETE`, `ROLLBACK_FAILED`, `ROLLBACK_IN_PROGRESS`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// Status Reason.
+	// (String) Status Reason.
 	StatusReason pulumi.StringInput `pulumi:"statusReason"`
 	// Query the instance bound to the tag. The format of the incoming value is `json` string, including `TagKey` and `TagValue`. `TagKey` cannot be null, and `TagValue` can be empty. Format example `{"key1":"value1"}`.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
-	// Template Description.
+	// (String) Template Description.
 	TemplateDescription pulumi.StringInput `pulumi:"templateDescription"`
-	// Specifies whether to use the values that were passed last time for the parameters that you do not specify in the current request.
+	// (Int) Specifies whether to use the values that were passed last time for the parameters that you do not specify in the current request.
 	TimeoutInMinutes pulumi.IntInput `pulumi:"timeoutInMinutes"`
 }
 
@@ -2904,27 +2936,27 @@ func (o GetStacksStackOutput) ToGetStacksStackOutputWithContext(ctx context.Cont
 	return o
 }
 
-// Specifies whether to enable deletion protection on the stack.
+// (String) Specifies whether to enable deletion protection on the stack.
 func (o GetStacksStackOutput) DeletionProtection() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStacksStack) string { return v.DeletionProtection }).(pulumi.StringOutput)
 }
 
-// The Description of the Stack.
+// (String) The Description of the Stack.
 func (o GetStacksStackOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStacksStack) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// Specifies whether to disable rollback on stack creation failure..
+// (Bool) Specifies whether to disable rollback on stack creation failure..
 func (o GetStacksStackOutput) DisableRollback() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetStacksStack) bool { return v.DisableRollback }).(pulumi.BoolOutput)
 }
 
-// Drift DetectionTime.
+// (String) Drift DetectionTime.
 func (o GetStacksStackOutput) DriftDetectionTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStacksStack) string { return v.DriftDetectionTime }).(pulumi.StringOutput)
 }
 
-// The ID of the Stack.
+// (String) The ID of the Stack.
 func (o GetStacksStackOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStacksStack) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -2934,37 +2966,37 @@ func (o GetStacksStackOutput) Parameters() GetStacksStackParameterArrayOutput {
 	return o.ApplyT(func(v GetStacksStack) []GetStacksStackParameter { return v.Parameters }).(GetStacksStackParameterArrayOutput)
 }
 
-// Parent Stack Id.
+// ParentStackId.
 func (o GetStacksStackOutput) ParentStackId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStacksStack) string { return v.ParentStackId }).(pulumi.StringOutput)
 }
 
-// The RamRoleName.
+// (String) The RamRoleName.
 func (o GetStacksStackOutput) RamRoleName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStacksStack) string { return v.RamRoleName }).(pulumi.StringOutput)
 }
 
-// Root Stack Id.
+// (String) Root Stack Id.
 func (o GetStacksStackOutput) RootStackId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStacksStack) string { return v.RootStackId }).(pulumi.StringOutput)
 }
 
-// Stack DriftStatus.
+// (String) Stack DriftStatus.
 func (o GetStacksStackOutput) StackDriftStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStacksStack) string { return v.StackDriftStatus }).(pulumi.StringOutput)
 }
 
-// Stack Id.
+// (String) Stack Id.
 func (o GetStacksStackOutput) StackId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStacksStack) string { return v.StackId }).(pulumi.StringOutput)
 }
 
-// Stack Name.
+// StackName.
 func (o GetStacksStackOutput) StackName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStacksStack) string { return v.StackName }).(pulumi.StringOutput)
 }
 
-// The structure that contains the stack policy body.
+// (String) The structure that contains the stack policy body.
 func (o GetStacksStackOutput) StackPolicyBody() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStacksStack) string { return v.StackPolicyBody }).(pulumi.StringOutput)
 }
@@ -2974,7 +3006,7 @@ func (o GetStacksStackOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStacksStack) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// Status Reason.
+// (String) Status Reason.
 func (o GetStacksStackOutput) StatusReason() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStacksStack) string { return v.StatusReason }).(pulumi.StringOutput)
 }
@@ -2984,12 +3016,12 @@ func (o GetStacksStackOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetStacksStack) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// Template Description.
+// (String) Template Description.
 func (o GetStacksStackOutput) TemplateDescription() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStacksStack) string { return v.TemplateDescription }).(pulumi.StringOutput)
 }
 
-// Specifies whether to use the values that were passed last time for the parameters that you do not specify in the current request.
+// (Int) Specifies whether to use the values that were passed last time for the parameters that you do not specify in the current request.
 func (o GetStacksStackOutput) TimeoutInMinutes() pulumi.IntOutput {
 	return o.ApplyT(func(v GetStacksStack) int { return v.TimeoutInMinutes }).(pulumi.IntOutput)
 }
@@ -3015,9 +3047,9 @@ func (o GetStacksStackArrayOutput) Index(i pulumi.IntInput) GetStacksStackOutput
 }
 
 type GetStacksStackParameter struct {
-	// The key of parameters.
+	// (String) The key of parameters.
 	ParameterKey string `pulumi:"parameterKey"`
-	// The value of parameters.
+	// (String) The value of parameters.
 	ParameterValue string `pulumi:"parameterValue"`
 }
 
@@ -3033,9 +3065,9 @@ type GetStacksStackParameterInput interface {
 }
 
 type GetStacksStackParameterArgs struct {
-	// The key of parameters.
+	// (String) The key of parameters.
 	ParameterKey pulumi.StringInput `pulumi:"parameterKey"`
-	// The value of parameters.
+	// (String) The value of parameters.
 	ParameterValue pulumi.StringInput `pulumi:"parameterValue"`
 }
 
@@ -3090,12 +3122,12 @@ func (o GetStacksStackParameterOutput) ToGetStacksStackParameterOutputWithContex
 	return o
 }
 
-// The key of parameters.
+// (String) The key of parameters.
 func (o GetStacksStackParameterOutput) ParameterKey() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStacksStackParameter) string { return v.ParameterKey }).(pulumi.StringOutput)
 }
 
-// The value of parameters.
+// (String) The value of parameters.
 func (o GetStacksStackParameterOutput) ParameterValue() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStacksStackParameter) string { return v.ParameterValue }).(pulumi.StringOutput)
 }
@@ -3120,30 +3152,645 @@ func (o GetStacksStackParameterArrayOutput) Index(i pulumi.IntInput) GetStacksSt
 	}).(GetStacksStackParameterOutput)
 }
 
+type GetTemplateEstimateCostParameter struct {
+	// The name of the template parameter.
+	ParameterKey string `pulumi:"parameterKey"`
+	// The value of the template parameter.
+	ParameterValue string `pulumi:"parameterValue"`
+}
+
+// GetTemplateEstimateCostParameterInput is an input type that accepts GetTemplateEstimateCostParameterArgs and GetTemplateEstimateCostParameterOutput values.
+// You can construct a concrete instance of `GetTemplateEstimateCostParameterInput` via:
+//
+//	GetTemplateEstimateCostParameterArgs{...}
+type GetTemplateEstimateCostParameterInput interface {
+	pulumi.Input
+
+	ToGetTemplateEstimateCostParameterOutput() GetTemplateEstimateCostParameterOutput
+	ToGetTemplateEstimateCostParameterOutputWithContext(context.Context) GetTemplateEstimateCostParameterOutput
+}
+
+type GetTemplateEstimateCostParameterArgs struct {
+	// The name of the template parameter.
+	ParameterKey pulumi.StringInput `pulumi:"parameterKey"`
+	// The value of the template parameter.
+	ParameterValue pulumi.StringInput `pulumi:"parameterValue"`
+}
+
+func (GetTemplateEstimateCostParameterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTemplateEstimateCostParameter)(nil)).Elem()
+}
+
+func (i GetTemplateEstimateCostParameterArgs) ToGetTemplateEstimateCostParameterOutput() GetTemplateEstimateCostParameterOutput {
+	return i.ToGetTemplateEstimateCostParameterOutputWithContext(context.Background())
+}
+
+func (i GetTemplateEstimateCostParameterArgs) ToGetTemplateEstimateCostParameterOutputWithContext(ctx context.Context) GetTemplateEstimateCostParameterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetTemplateEstimateCostParameterOutput)
+}
+
+// GetTemplateEstimateCostParameterArrayInput is an input type that accepts GetTemplateEstimateCostParameterArray and GetTemplateEstimateCostParameterArrayOutput values.
+// You can construct a concrete instance of `GetTemplateEstimateCostParameterArrayInput` via:
+//
+//	GetTemplateEstimateCostParameterArray{ GetTemplateEstimateCostParameterArgs{...} }
+type GetTemplateEstimateCostParameterArrayInput interface {
+	pulumi.Input
+
+	ToGetTemplateEstimateCostParameterArrayOutput() GetTemplateEstimateCostParameterArrayOutput
+	ToGetTemplateEstimateCostParameterArrayOutputWithContext(context.Context) GetTemplateEstimateCostParameterArrayOutput
+}
+
+type GetTemplateEstimateCostParameterArray []GetTemplateEstimateCostParameterInput
+
+func (GetTemplateEstimateCostParameterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetTemplateEstimateCostParameter)(nil)).Elem()
+}
+
+func (i GetTemplateEstimateCostParameterArray) ToGetTemplateEstimateCostParameterArrayOutput() GetTemplateEstimateCostParameterArrayOutput {
+	return i.ToGetTemplateEstimateCostParameterArrayOutputWithContext(context.Background())
+}
+
+func (i GetTemplateEstimateCostParameterArray) ToGetTemplateEstimateCostParameterArrayOutputWithContext(ctx context.Context) GetTemplateEstimateCostParameterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetTemplateEstimateCostParameterArrayOutput)
+}
+
+type GetTemplateEstimateCostParameterOutput struct{ *pulumi.OutputState }
+
+func (GetTemplateEstimateCostParameterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTemplateEstimateCostParameter)(nil)).Elem()
+}
+
+func (o GetTemplateEstimateCostParameterOutput) ToGetTemplateEstimateCostParameterOutput() GetTemplateEstimateCostParameterOutput {
+	return o
+}
+
+func (o GetTemplateEstimateCostParameterOutput) ToGetTemplateEstimateCostParameterOutputWithContext(ctx context.Context) GetTemplateEstimateCostParameterOutput {
+	return o
+}
+
+// The name of the template parameter.
+func (o GetTemplateEstimateCostParameterOutput) ParameterKey() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTemplateEstimateCostParameter) string { return v.ParameterKey }).(pulumi.StringOutput)
+}
+
+// The value of the template parameter.
+func (o GetTemplateEstimateCostParameterOutput) ParameterValue() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTemplateEstimateCostParameter) string { return v.ParameterValue }).(pulumi.StringOutput)
+}
+
+type GetTemplateEstimateCostParameterArrayOutput struct{ *pulumi.OutputState }
+
+func (GetTemplateEstimateCostParameterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetTemplateEstimateCostParameter)(nil)).Elem()
+}
+
+func (o GetTemplateEstimateCostParameterArrayOutput) ToGetTemplateEstimateCostParameterArrayOutput() GetTemplateEstimateCostParameterArrayOutput {
+	return o
+}
+
+func (o GetTemplateEstimateCostParameterArrayOutput) ToGetTemplateEstimateCostParameterArrayOutputWithContext(ctx context.Context) GetTemplateEstimateCostParameterArrayOutput {
+	return o
+}
+
+func (o GetTemplateEstimateCostParameterArrayOutput) Index(i pulumi.IntInput) GetTemplateEstimateCostParameterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetTemplateEstimateCostParameter {
+		return vs[0].([]GetTemplateEstimateCostParameter)[vs[1].(int)]
+	}).(GetTemplateEstimateCostParameterOutput)
+}
+
+type GetTemplateEstimateCostResource struct {
+	// (String) The logical resource ID declared in the template.
+	LogicalId string `pulumi:"logicalId"`
+	// The inquiry result of the resource. See `result` below.
+	Result GetTemplateEstimateCostResourceResult `pulumi:"result"`
+	// (Bool) Whether the inquiry of the resource succeeded.
+	Success bool `pulumi:"success"`
+	// (String) The resource type declared in the template.
+	Type string `pulumi:"type"`
+}
+
+// GetTemplateEstimateCostResourceInput is an input type that accepts GetTemplateEstimateCostResourceArgs and GetTemplateEstimateCostResourceOutput values.
+// You can construct a concrete instance of `GetTemplateEstimateCostResourceInput` via:
+//
+//	GetTemplateEstimateCostResourceArgs{...}
+type GetTemplateEstimateCostResourceInput interface {
+	pulumi.Input
+
+	ToGetTemplateEstimateCostResourceOutput() GetTemplateEstimateCostResourceOutput
+	ToGetTemplateEstimateCostResourceOutputWithContext(context.Context) GetTemplateEstimateCostResourceOutput
+}
+
+type GetTemplateEstimateCostResourceArgs struct {
+	// (String) The logical resource ID declared in the template.
+	LogicalId pulumi.StringInput `pulumi:"logicalId"`
+	// The inquiry result of the resource. See `result` below.
+	Result GetTemplateEstimateCostResourceResultInput `pulumi:"result"`
+	// (Bool) Whether the inquiry of the resource succeeded.
+	Success pulumi.BoolInput `pulumi:"success"`
+	// (String) The resource type declared in the template.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (GetTemplateEstimateCostResourceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTemplateEstimateCostResource)(nil)).Elem()
+}
+
+func (i GetTemplateEstimateCostResourceArgs) ToGetTemplateEstimateCostResourceOutput() GetTemplateEstimateCostResourceOutput {
+	return i.ToGetTemplateEstimateCostResourceOutputWithContext(context.Background())
+}
+
+func (i GetTemplateEstimateCostResourceArgs) ToGetTemplateEstimateCostResourceOutputWithContext(ctx context.Context) GetTemplateEstimateCostResourceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetTemplateEstimateCostResourceOutput)
+}
+
+// GetTemplateEstimateCostResourceArrayInput is an input type that accepts GetTemplateEstimateCostResourceArray and GetTemplateEstimateCostResourceArrayOutput values.
+// You can construct a concrete instance of `GetTemplateEstimateCostResourceArrayInput` via:
+//
+//	GetTemplateEstimateCostResourceArray{ GetTemplateEstimateCostResourceArgs{...} }
+type GetTemplateEstimateCostResourceArrayInput interface {
+	pulumi.Input
+
+	ToGetTemplateEstimateCostResourceArrayOutput() GetTemplateEstimateCostResourceArrayOutput
+	ToGetTemplateEstimateCostResourceArrayOutputWithContext(context.Context) GetTemplateEstimateCostResourceArrayOutput
+}
+
+type GetTemplateEstimateCostResourceArray []GetTemplateEstimateCostResourceInput
+
+func (GetTemplateEstimateCostResourceArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetTemplateEstimateCostResource)(nil)).Elem()
+}
+
+func (i GetTemplateEstimateCostResourceArray) ToGetTemplateEstimateCostResourceArrayOutput() GetTemplateEstimateCostResourceArrayOutput {
+	return i.ToGetTemplateEstimateCostResourceArrayOutputWithContext(context.Background())
+}
+
+func (i GetTemplateEstimateCostResourceArray) ToGetTemplateEstimateCostResourceArrayOutputWithContext(ctx context.Context) GetTemplateEstimateCostResourceArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetTemplateEstimateCostResourceArrayOutput)
+}
+
+type GetTemplateEstimateCostResourceOutput struct{ *pulumi.OutputState }
+
+func (GetTemplateEstimateCostResourceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTemplateEstimateCostResource)(nil)).Elem()
+}
+
+func (o GetTemplateEstimateCostResourceOutput) ToGetTemplateEstimateCostResourceOutput() GetTemplateEstimateCostResourceOutput {
+	return o
+}
+
+func (o GetTemplateEstimateCostResourceOutput) ToGetTemplateEstimateCostResourceOutputWithContext(ctx context.Context) GetTemplateEstimateCostResourceOutput {
+	return o
+}
+
+// (String) The logical resource ID declared in the template.
+func (o GetTemplateEstimateCostResourceOutput) LogicalId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTemplateEstimateCostResource) string { return v.LogicalId }).(pulumi.StringOutput)
+}
+
+// The inquiry result of the resource. See `result` below.
+func (o GetTemplateEstimateCostResourceOutput) Result() GetTemplateEstimateCostResourceResultOutput {
+	return o.ApplyT(func(v GetTemplateEstimateCostResource) GetTemplateEstimateCostResourceResult { return v.Result }).(GetTemplateEstimateCostResourceResultOutput)
+}
+
+// (Bool) Whether the inquiry of the resource succeeded.
+func (o GetTemplateEstimateCostResourceOutput) Success() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetTemplateEstimateCostResource) bool { return v.Success }).(pulumi.BoolOutput)
+}
+
+// (String) The resource type declared in the template.
+func (o GetTemplateEstimateCostResourceOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTemplateEstimateCostResource) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type GetTemplateEstimateCostResourceArrayOutput struct{ *pulumi.OutputState }
+
+func (GetTemplateEstimateCostResourceArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetTemplateEstimateCostResource)(nil)).Elem()
+}
+
+func (o GetTemplateEstimateCostResourceArrayOutput) ToGetTemplateEstimateCostResourceArrayOutput() GetTemplateEstimateCostResourceArrayOutput {
+	return o
+}
+
+func (o GetTemplateEstimateCostResourceArrayOutput) ToGetTemplateEstimateCostResourceArrayOutputWithContext(ctx context.Context) GetTemplateEstimateCostResourceArrayOutput {
+	return o
+}
+
+func (o GetTemplateEstimateCostResourceArrayOutput) Index(i pulumi.IntInput) GetTemplateEstimateCostResourceOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetTemplateEstimateCostResource {
+		return vs[0].([]GetTemplateEstimateCostResource)[vs[1].(int)]
+	}).(GetTemplateEstimateCostResourceOutput)
+}
+
+type GetTemplateEstimateCostResourceResult struct {
+	// (String) The type of the inquiry. Valid values: `Buy` and `ModificationBuy`.
+	InquiryType string `pulumi:"inquiryType"`
+	// The order of the resource. See `order` below.
+	Order GetTemplateEstimateCostResourceResultOrder `pulumi:"order"`
+	// The supplementary order information of the resource. See `orderSupplement` below.
+	OrderSupplement GetTemplateEstimateCostResourceResultOrderSupplement `pulumi:"orderSupplement"`
+	// The pricing rules of the resource. See `rules` below.
+	Rules []GetTemplateEstimateCostResourceResultRule `pulumi:"rules"`
+}
+
+// GetTemplateEstimateCostResourceResultInput is an input type that accepts GetTemplateEstimateCostResourceResultArgs and GetTemplateEstimateCostResourceResultOutput values.
+// You can construct a concrete instance of `GetTemplateEstimateCostResourceResultInput` via:
+//
+//	GetTemplateEstimateCostResourceResultArgs{...}
+type GetTemplateEstimateCostResourceResultInput interface {
+	pulumi.Input
+
+	ToGetTemplateEstimateCostResourceResultOutput() GetTemplateEstimateCostResourceResultOutput
+	ToGetTemplateEstimateCostResourceResultOutputWithContext(context.Context) GetTemplateEstimateCostResourceResultOutput
+}
+
+type GetTemplateEstimateCostResourceResultArgs struct {
+	// (String) The type of the inquiry. Valid values: `Buy` and `ModificationBuy`.
+	InquiryType pulumi.StringInput `pulumi:"inquiryType"`
+	// The order of the resource. See `order` below.
+	Order GetTemplateEstimateCostResourceResultOrderInput `pulumi:"order"`
+	// The supplementary order information of the resource. See `orderSupplement` below.
+	OrderSupplement GetTemplateEstimateCostResourceResultOrderSupplementInput `pulumi:"orderSupplement"`
+	// The pricing rules of the resource. See `rules` below.
+	Rules GetTemplateEstimateCostResourceResultRuleArrayInput `pulumi:"rules"`
+}
+
+func (GetTemplateEstimateCostResourceResultArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTemplateEstimateCostResourceResult)(nil)).Elem()
+}
+
+func (i GetTemplateEstimateCostResourceResultArgs) ToGetTemplateEstimateCostResourceResultOutput() GetTemplateEstimateCostResourceResultOutput {
+	return i.ToGetTemplateEstimateCostResourceResultOutputWithContext(context.Background())
+}
+
+func (i GetTemplateEstimateCostResourceResultArgs) ToGetTemplateEstimateCostResourceResultOutputWithContext(ctx context.Context) GetTemplateEstimateCostResourceResultOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetTemplateEstimateCostResourceResultOutput)
+}
+
+type GetTemplateEstimateCostResourceResultOutput struct{ *pulumi.OutputState }
+
+func (GetTemplateEstimateCostResourceResultOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTemplateEstimateCostResourceResult)(nil)).Elem()
+}
+
+func (o GetTemplateEstimateCostResourceResultOutput) ToGetTemplateEstimateCostResourceResultOutput() GetTemplateEstimateCostResourceResultOutput {
+	return o
+}
+
+func (o GetTemplateEstimateCostResourceResultOutput) ToGetTemplateEstimateCostResourceResultOutputWithContext(ctx context.Context) GetTemplateEstimateCostResourceResultOutput {
+	return o
+}
+
+// (String) The type of the inquiry. Valid values: `Buy` and `ModificationBuy`.
+func (o GetTemplateEstimateCostResourceResultOutput) InquiryType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTemplateEstimateCostResourceResult) string { return v.InquiryType }).(pulumi.StringOutput)
+}
+
+// The order of the resource. See `order` below.
+func (o GetTemplateEstimateCostResourceResultOutput) Order() GetTemplateEstimateCostResourceResultOrderOutput {
+	return o.ApplyT(func(v GetTemplateEstimateCostResourceResult) GetTemplateEstimateCostResourceResultOrder {
+		return v.Order
+	}).(GetTemplateEstimateCostResourceResultOrderOutput)
+}
+
+// The supplementary order information of the resource. See `orderSupplement` below.
+func (o GetTemplateEstimateCostResourceResultOutput) OrderSupplement() GetTemplateEstimateCostResourceResultOrderSupplementOutput {
+	return o.ApplyT(func(v GetTemplateEstimateCostResourceResult) GetTemplateEstimateCostResourceResultOrderSupplement {
+		return v.OrderSupplement
+	}).(GetTemplateEstimateCostResourceResultOrderSupplementOutput)
+}
+
+// The pricing rules of the resource. See `rules` below.
+func (o GetTemplateEstimateCostResourceResultOutput) Rules() GetTemplateEstimateCostResourceResultRuleArrayOutput {
+	return o.ApplyT(func(v GetTemplateEstimateCostResourceResult) []GetTemplateEstimateCostResourceResultRule {
+		return v.Rules
+	}).(GetTemplateEstimateCostResourceResultRuleArrayOutput)
+}
+
+type GetTemplateEstimateCostResourceResultOrder struct {
+	// (String) The currency of the order amounts.
+	Currency string `pulumi:"currency"`
+	// (Float) The discount amount of the order.
+	DiscountAmount float64 `pulumi:"discountAmount"`
+	// (Float) The original amount of the order.
+	OriginalAmount float64 `pulumi:"originalAmount"`
+	// (List) The IDs of the pricing rules that the order applied.
+	RuleIds []int `pulumi:"ruleIds"`
+	// (Float) The tax amount of the order.
+	TaxAmount float64 `pulumi:"taxAmount"`
+	// (Float) The amount that is actually payable for the order.
+	TradeAmount float64 `pulumi:"tradeAmount"`
+}
+
+// GetTemplateEstimateCostResourceResultOrderInput is an input type that accepts GetTemplateEstimateCostResourceResultOrderArgs and GetTemplateEstimateCostResourceResultOrderOutput values.
+// You can construct a concrete instance of `GetTemplateEstimateCostResourceResultOrderInput` via:
+//
+//	GetTemplateEstimateCostResourceResultOrderArgs{...}
+type GetTemplateEstimateCostResourceResultOrderInput interface {
+	pulumi.Input
+
+	ToGetTemplateEstimateCostResourceResultOrderOutput() GetTemplateEstimateCostResourceResultOrderOutput
+	ToGetTemplateEstimateCostResourceResultOrderOutputWithContext(context.Context) GetTemplateEstimateCostResourceResultOrderOutput
+}
+
+type GetTemplateEstimateCostResourceResultOrderArgs struct {
+	// (String) The currency of the order amounts.
+	Currency pulumi.StringInput `pulumi:"currency"`
+	// (Float) The discount amount of the order.
+	DiscountAmount pulumi.Float64Input `pulumi:"discountAmount"`
+	// (Float) The original amount of the order.
+	OriginalAmount pulumi.Float64Input `pulumi:"originalAmount"`
+	// (List) The IDs of the pricing rules that the order applied.
+	RuleIds pulumi.IntArrayInput `pulumi:"ruleIds"`
+	// (Float) The tax amount of the order.
+	TaxAmount pulumi.Float64Input `pulumi:"taxAmount"`
+	// (Float) The amount that is actually payable for the order.
+	TradeAmount pulumi.Float64Input `pulumi:"tradeAmount"`
+}
+
+func (GetTemplateEstimateCostResourceResultOrderArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTemplateEstimateCostResourceResultOrder)(nil)).Elem()
+}
+
+func (i GetTemplateEstimateCostResourceResultOrderArgs) ToGetTemplateEstimateCostResourceResultOrderOutput() GetTemplateEstimateCostResourceResultOrderOutput {
+	return i.ToGetTemplateEstimateCostResourceResultOrderOutputWithContext(context.Background())
+}
+
+func (i GetTemplateEstimateCostResourceResultOrderArgs) ToGetTemplateEstimateCostResourceResultOrderOutputWithContext(ctx context.Context) GetTemplateEstimateCostResourceResultOrderOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetTemplateEstimateCostResourceResultOrderOutput)
+}
+
+type GetTemplateEstimateCostResourceResultOrderOutput struct{ *pulumi.OutputState }
+
+func (GetTemplateEstimateCostResourceResultOrderOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTemplateEstimateCostResourceResultOrder)(nil)).Elem()
+}
+
+func (o GetTemplateEstimateCostResourceResultOrderOutput) ToGetTemplateEstimateCostResourceResultOrderOutput() GetTemplateEstimateCostResourceResultOrderOutput {
+	return o
+}
+
+func (o GetTemplateEstimateCostResourceResultOrderOutput) ToGetTemplateEstimateCostResourceResultOrderOutputWithContext(ctx context.Context) GetTemplateEstimateCostResourceResultOrderOutput {
+	return o
+}
+
+// (String) The currency of the order amounts.
+func (o GetTemplateEstimateCostResourceResultOrderOutput) Currency() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTemplateEstimateCostResourceResultOrder) string { return v.Currency }).(pulumi.StringOutput)
+}
+
+// (Float) The discount amount of the order.
+func (o GetTemplateEstimateCostResourceResultOrderOutput) DiscountAmount() pulumi.Float64Output {
+	return o.ApplyT(func(v GetTemplateEstimateCostResourceResultOrder) float64 { return v.DiscountAmount }).(pulumi.Float64Output)
+}
+
+// (Float) The original amount of the order.
+func (o GetTemplateEstimateCostResourceResultOrderOutput) OriginalAmount() pulumi.Float64Output {
+	return o.ApplyT(func(v GetTemplateEstimateCostResourceResultOrder) float64 { return v.OriginalAmount }).(pulumi.Float64Output)
+}
+
+// (List) The IDs of the pricing rules that the order applied.
+func (o GetTemplateEstimateCostResourceResultOrderOutput) RuleIds() pulumi.IntArrayOutput {
+	return o.ApplyT(func(v GetTemplateEstimateCostResourceResultOrder) []int { return v.RuleIds }).(pulumi.IntArrayOutput)
+}
+
+// (Float) The tax amount of the order.
+func (o GetTemplateEstimateCostResourceResultOrderOutput) TaxAmount() pulumi.Float64Output {
+	return o.ApplyT(func(v GetTemplateEstimateCostResourceResultOrder) float64 { return v.TaxAmount }).(pulumi.Float64Output)
+}
+
+// (Float) The amount that is actually payable for the order.
+func (o GetTemplateEstimateCostResourceResultOrderOutput) TradeAmount() pulumi.Float64Output {
+	return o.ApplyT(func(v GetTemplateEstimateCostResourceResultOrder) float64 { return v.TradeAmount }).(pulumi.Float64Output)
+}
+
+type GetTemplateEstimateCostResourceResultOrderSupplement struct {
+	// (Bool) Whether the order renews automatically.
+	AutoRenew bool `pulumi:"autoRenew"`
+	// (String) The billing method of the order.
+	ChargeType string `pulumi:"chargeType"`
+	// (Int) The subscription period of the order.
+	Period int `pulumi:"period"`
+	// (String) The unit of the subscription period.
+	PeriodUnit string `pulumi:"periodUnit"`
+	// (String) The price type of the order.
+	PriceType string `pulumi:"priceType"`
+	// (Int) The purchased quantity of the resource.
+	Quantity int `pulumi:"quantity"`
+}
+
+// GetTemplateEstimateCostResourceResultOrderSupplementInput is an input type that accepts GetTemplateEstimateCostResourceResultOrderSupplementArgs and GetTemplateEstimateCostResourceResultOrderSupplementOutput values.
+// You can construct a concrete instance of `GetTemplateEstimateCostResourceResultOrderSupplementInput` via:
+//
+//	GetTemplateEstimateCostResourceResultOrderSupplementArgs{...}
+type GetTemplateEstimateCostResourceResultOrderSupplementInput interface {
+	pulumi.Input
+
+	ToGetTemplateEstimateCostResourceResultOrderSupplementOutput() GetTemplateEstimateCostResourceResultOrderSupplementOutput
+	ToGetTemplateEstimateCostResourceResultOrderSupplementOutputWithContext(context.Context) GetTemplateEstimateCostResourceResultOrderSupplementOutput
+}
+
+type GetTemplateEstimateCostResourceResultOrderSupplementArgs struct {
+	// (Bool) Whether the order renews automatically.
+	AutoRenew pulumi.BoolInput `pulumi:"autoRenew"`
+	// (String) The billing method of the order.
+	ChargeType pulumi.StringInput `pulumi:"chargeType"`
+	// (Int) The subscription period of the order.
+	Period pulumi.IntInput `pulumi:"period"`
+	// (String) The unit of the subscription period.
+	PeriodUnit pulumi.StringInput `pulumi:"periodUnit"`
+	// (String) The price type of the order.
+	PriceType pulumi.StringInput `pulumi:"priceType"`
+	// (Int) The purchased quantity of the resource.
+	Quantity pulumi.IntInput `pulumi:"quantity"`
+}
+
+func (GetTemplateEstimateCostResourceResultOrderSupplementArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTemplateEstimateCostResourceResultOrderSupplement)(nil)).Elem()
+}
+
+func (i GetTemplateEstimateCostResourceResultOrderSupplementArgs) ToGetTemplateEstimateCostResourceResultOrderSupplementOutput() GetTemplateEstimateCostResourceResultOrderSupplementOutput {
+	return i.ToGetTemplateEstimateCostResourceResultOrderSupplementOutputWithContext(context.Background())
+}
+
+func (i GetTemplateEstimateCostResourceResultOrderSupplementArgs) ToGetTemplateEstimateCostResourceResultOrderSupplementOutputWithContext(ctx context.Context) GetTemplateEstimateCostResourceResultOrderSupplementOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetTemplateEstimateCostResourceResultOrderSupplementOutput)
+}
+
+type GetTemplateEstimateCostResourceResultOrderSupplementOutput struct{ *pulumi.OutputState }
+
+func (GetTemplateEstimateCostResourceResultOrderSupplementOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTemplateEstimateCostResourceResultOrderSupplement)(nil)).Elem()
+}
+
+func (o GetTemplateEstimateCostResourceResultOrderSupplementOutput) ToGetTemplateEstimateCostResourceResultOrderSupplementOutput() GetTemplateEstimateCostResourceResultOrderSupplementOutput {
+	return o
+}
+
+func (o GetTemplateEstimateCostResourceResultOrderSupplementOutput) ToGetTemplateEstimateCostResourceResultOrderSupplementOutputWithContext(ctx context.Context) GetTemplateEstimateCostResourceResultOrderSupplementOutput {
+	return o
+}
+
+// (Bool) Whether the order renews automatically.
+func (o GetTemplateEstimateCostResourceResultOrderSupplementOutput) AutoRenew() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetTemplateEstimateCostResourceResultOrderSupplement) bool { return v.AutoRenew }).(pulumi.BoolOutput)
+}
+
+// (String) The billing method of the order.
+func (o GetTemplateEstimateCostResourceResultOrderSupplementOutput) ChargeType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTemplateEstimateCostResourceResultOrderSupplement) string { return v.ChargeType }).(pulumi.StringOutput)
+}
+
+// (Int) The subscription period of the order.
+func (o GetTemplateEstimateCostResourceResultOrderSupplementOutput) Period() pulumi.IntOutput {
+	return o.ApplyT(func(v GetTemplateEstimateCostResourceResultOrderSupplement) int { return v.Period }).(pulumi.IntOutput)
+}
+
+// (String) The unit of the subscription period.
+func (o GetTemplateEstimateCostResourceResultOrderSupplementOutput) PeriodUnit() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTemplateEstimateCostResourceResultOrderSupplement) string { return v.PeriodUnit }).(pulumi.StringOutput)
+}
+
+// (String) The price type of the order.
+func (o GetTemplateEstimateCostResourceResultOrderSupplementOutput) PriceType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTemplateEstimateCostResourceResultOrderSupplement) string { return v.PriceType }).(pulumi.StringOutput)
+}
+
+// (Int) The purchased quantity of the resource.
+func (o GetTemplateEstimateCostResourceResultOrderSupplementOutput) Quantity() pulumi.IntOutput {
+	return o.ApplyT(func(v GetTemplateEstimateCostResourceResultOrderSupplement) int { return v.Quantity }).(pulumi.IntOutput)
+}
+
+type GetTemplateEstimateCostResourceResultRule struct {
+	// (String) The name of the pricing rule.
+	Name string `pulumi:"name"`
+	// (Int) The description ID of the pricing rule.
+	RuleDescId int `pulumi:"ruleDescId"`
+}
+
+// GetTemplateEstimateCostResourceResultRuleInput is an input type that accepts GetTemplateEstimateCostResourceResultRuleArgs and GetTemplateEstimateCostResourceResultRuleOutput values.
+// You can construct a concrete instance of `GetTemplateEstimateCostResourceResultRuleInput` via:
+//
+//	GetTemplateEstimateCostResourceResultRuleArgs{...}
+type GetTemplateEstimateCostResourceResultRuleInput interface {
+	pulumi.Input
+
+	ToGetTemplateEstimateCostResourceResultRuleOutput() GetTemplateEstimateCostResourceResultRuleOutput
+	ToGetTemplateEstimateCostResourceResultRuleOutputWithContext(context.Context) GetTemplateEstimateCostResourceResultRuleOutput
+}
+
+type GetTemplateEstimateCostResourceResultRuleArgs struct {
+	// (String) The name of the pricing rule.
+	Name pulumi.StringInput `pulumi:"name"`
+	// (Int) The description ID of the pricing rule.
+	RuleDescId pulumi.IntInput `pulumi:"ruleDescId"`
+}
+
+func (GetTemplateEstimateCostResourceResultRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTemplateEstimateCostResourceResultRule)(nil)).Elem()
+}
+
+func (i GetTemplateEstimateCostResourceResultRuleArgs) ToGetTemplateEstimateCostResourceResultRuleOutput() GetTemplateEstimateCostResourceResultRuleOutput {
+	return i.ToGetTemplateEstimateCostResourceResultRuleOutputWithContext(context.Background())
+}
+
+func (i GetTemplateEstimateCostResourceResultRuleArgs) ToGetTemplateEstimateCostResourceResultRuleOutputWithContext(ctx context.Context) GetTemplateEstimateCostResourceResultRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetTemplateEstimateCostResourceResultRuleOutput)
+}
+
+// GetTemplateEstimateCostResourceResultRuleArrayInput is an input type that accepts GetTemplateEstimateCostResourceResultRuleArray and GetTemplateEstimateCostResourceResultRuleArrayOutput values.
+// You can construct a concrete instance of `GetTemplateEstimateCostResourceResultRuleArrayInput` via:
+//
+//	GetTemplateEstimateCostResourceResultRuleArray{ GetTemplateEstimateCostResourceResultRuleArgs{...} }
+type GetTemplateEstimateCostResourceResultRuleArrayInput interface {
+	pulumi.Input
+
+	ToGetTemplateEstimateCostResourceResultRuleArrayOutput() GetTemplateEstimateCostResourceResultRuleArrayOutput
+	ToGetTemplateEstimateCostResourceResultRuleArrayOutputWithContext(context.Context) GetTemplateEstimateCostResourceResultRuleArrayOutput
+}
+
+type GetTemplateEstimateCostResourceResultRuleArray []GetTemplateEstimateCostResourceResultRuleInput
+
+func (GetTemplateEstimateCostResourceResultRuleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetTemplateEstimateCostResourceResultRule)(nil)).Elem()
+}
+
+func (i GetTemplateEstimateCostResourceResultRuleArray) ToGetTemplateEstimateCostResourceResultRuleArrayOutput() GetTemplateEstimateCostResourceResultRuleArrayOutput {
+	return i.ToGetTemplateEstimateCostResourceResultRuleArrayOutputWithContext(context.Background())
+}
+
+func (i GetTemplateEstimateCostResourceResultRuleArray) ToGetTemplateEstimateCostResourceResultRuleArrayOutputWithContext(ctx context.Context) GetTemplateEstimateCostResourceResultRuleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetTemplateEstimateCostResourceResultRuleArrayOutput)
+}
+
+type GetTemplateEstimateCostResourceResultRuleOutput struct{ *pulumi.OutputState }
+
+func (GetTemplateEstimateCostResourceResultRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTemplateEstimateCostResourceResultRule)(nil)).Elem()
+}
+
+func (o GetTemplateEstimateCostResourceResultRuleOutput) ToGetTemplateEstimateCostResourceResultRuleOutput() GetTemplateEstimateCostResourceResultRuleOutput {
+	return o
+}
+
+func (o GetTemplateEstimateCostResourceResultRuleOutput) ToGetTemplateEstimateCostResourceResultRuleOutputWithContext(ctx context.Context) GetTemplateEstimateCostResourceResultRuleOutput {
+	return o
+}
+
+// (String) The name of the pricing rule.
+func (o GetTemplateEstimateCostResourceResultRuleOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTemplateEstimateCostResourceResultRule) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// (Int) The description ID of the pricing rule.
+func (o GetTemplateEstimateCostResourceResultRuleOutput) RuleDescId() pulumi.IntOutput {
+	return o.ApplyT(func(v GetTemplateEstimateCostResourceResultRule) int { return v.RuleDescId }).(pulumi.IntOutput)
+}
+
+type GetTemplateEstimateCostResourceResultRuleArrayOutput struct{ *pulumi.OutputState }
+
+func (GetTemplateEstimateCostResourceResultRuleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetTemplateEstimateCostResourceResultRule)(nil)).Elem()
+}
+
+func (o GetTemplateEstimateCostResourceResultRuleArrayOutput) ToGetTemplateEstimateCostResourceResultRuleArrayOutput() GetTemplateEstimateCostResourceResultRuleArrayOutput {
+	return o
+}
+
+func (o GetTemplateEstimateCostResourceResultRuleArrayOutput) ToGetTemplateEstimateCostResourceResultRuleArrayOutputWithContext(ctx context.Context) GetTemplateEstimateCostResourceResultRuleArrayOutput {
+	return o
+}
+
+func (o GetTemplateEstimateCostResourceResultRuleArrayOutput) Index(i pulumi.IntInput) GetTemplateEstimateCostResourceResultRuleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetTemplateEstimateCostResourceResultRule {
+		return vs[0].([]GetTemplateEstimateCostResourceResultRule)[vs[1].(int)]
+	}).(GetTemplateEstimateCostResourceResultRuleOutput)
+}
+
 type GetTemplateScratchesScratch struct {
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime string `pulumi:"createTime"`
-	// The description of the Template Scratch.
+	// (String) The description of the Template Scratch.
 	Description string `pulumi:"description"`
-	// The ID of the Template Scratch.
+	// (String) The ID of the Template Scratch.
 	Id string `pulumi:"id"`
-	// The Logical ID generation strategy of the Template Scratch.
+	// (String) The Logical ID generation strategy of the Template Scratch.
 	LogicalIdStrategy string `pulumi:"logicalIdStrategy"`
-	// Priority parameter.
+	// Priority parameter. See `preferenceParameters` below.
 	PreferenceParameters []GetTemplateScratchesScratchPreferenceParameter `pulumi:"preferenceParameters"`
-	// Source resource grouping.
+	// Source Resource grouping. See `sourceResourceGroup` below.
 	SourceResourceGroups []GetTemplateScratchesScratchSourceResourceGroup `pulumi:"sourceResourceGroups"`
-	// Source resource.
+	// Source Resource. See `sourceResources` below.
 	SourceResources []GetTemplateScratchesScratchSourceResource `pulumi:"sourceResources"`
-	// The Source label list.
+	// The Source label list. See `sourceTag` below.
 	SourceTags []GetTemplateScratchesScratchSourceTag `pulumi:"sourceTags"`
-	// A list of resource stacks associated with the resource scene.
+	// A list of resource stacks associated with the resource scene. See `stacks` below.
 	Stacks []GetTemplateScratchesScratchStack `pulumi:"stacks"`
-	// The status of the resource.
+	// The status of the resource. Valid Values: `GENERATE_IN_PROGRESS`, `GENERATE_COMPLETE` and `GENERATE_FAILED`.
 	Status string `pulumi:"status"`
-	// The ID of the Template Scratch.
+	// (String) The ID of the Template Scratch.
 	TemplateScratchId string `pulumi:"templateScratchId"`
-	// The type of the Template Scratch.
+	// The type of the template scratch. Valid Values: `ResourceImport`, `ArchitectureReplication`.
 	TemplateScratchType string `pulumi:"templateScratchType"`
 }
 
@@ -3159,29 +3806,29 @@ type GetTemplateScratchesScratchInput interface {
 }
 
 type GetTemplateScratchesScratchArgs struct {
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The description of the Template Scratch.
+	// (String) The description of the Template Scratch.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the Template Scratch.
+	// (String) The ID of the Template Scratch.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The Logical ID generation strategy of the Template Scratch.
+	// (String) The Logical ID generation strategy of the Template Scratch.
 	LogicalIdStrategy pulumi.StringInput `pulumi:"logicalIdStrategy"`
-	// Priority parameter.
+	// Priority parameter. See `preferenceParameters` below.
 	PreferenceParameters GetTemplateScratchesScratchPreferenceParameterArrayInput `pulumi:"preferenceParameters"`
-	// Source resource grouping.
+	// Source Resource grouping. See `sourceResourceGroup` below.
 	SourceResourceGroups GetTemplateScratchesScratchSourceResourceGroupArrayInput `pulumi:"sourceResourceGroups"`
-	// Source resource.
+	// Source Resource. See `sourceResources` below.
 	SourceResources GetTemplateScratchesScratchSourceResourceArrayInput `pulumi:"sourceResources"`
-	// The Source label list.
+	// The Source label list. See `sourceTag` below.
 	SourceTags GetTemplateScratchesScratchSourceTagArrayInput `pulumi:"sourceTags"`
-	// A list of resource stacks associated with the resource scene.
+	// A list of resource stacks associated with the resource scene. See `stacks` below.
 	Stacks GetTemplateScratchesScratchStackArrayInput `pulumi:"stacks"`
-	// The status of the resource.
+	// The status of the resource. Valid Values: `GENERATE_IN_PROGRESS`, `GENERATE_COMPLETE` and `GENERATE_FAILED`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The ID of the Template Scratch.
+	// (String) The ID of the Template Scratch.
 	TemplateScratchId pulumi.StringInput `pulumi:"templateScratchId"`
-	// The type of the Template Scratch.
+	// The type of the template scratch. Valid Values: `ResourceImport`, `ArchitectureReplication`.
 	TemplateScratchType pulumi.StringInput `pulumi:"templateScratchType"`
 }
 
@@ -3236,68 +3883,68 @@ func (o GetTemplateScratchesScratchOutput) ToGetTemplateScratchesScratchOutputWi
 	return o
 }
 
-// The creation time of the resource.
+// (String) The creation time of the resource.
 func (o GetTemplateScratchesScratchOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTemplateScratchesScratch) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The description of the Template Scratch.
+// (String) The description of the Template Scratch.
 func (o GetTemplateScratchesScratchOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTemplateScratchesScratch) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the Template Scratch.
+// (String) The ID of the Template Scratch.
 func (o GetTemplateScratchesScratchOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTemplateScratchesScratch) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The Logical ID generation strategy of the Template Scratch.
+// (String) The Logical ID generation strategy of the Template Scratch.
 func (o GetTemplateScratchesScratchOutput) LogicalIdStrategy() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTemplateScratchesScratch) string { return v.LogicalIdStrategy }).(pulumi.StringOutput)
 }
 
-// Priority parameter.
+// Priority parameter. See `preferenceParameters` below.
 func (o GetTemplateScratchesScratchOutput) PreferenceParameters() GetTemplateScratchesScratchPreferenceParameterArrayOutput {
 	return o.ApplyT(func(v GetTemplateScratchesScratch) []GetTemplateScratchesScratchPreferenceParameter {
 		return v.PreferenceParameters
 	}).(GetTemplateScratchesScratchPreferenceParameterArrayOutput)
 }
 
-// Source resource grouping.
+// Source Resource grouping. See `sourceResourceGroup` below.
 func (o GetTemplateScratchesScratchOutput) SourceResourceGroups() GetTemplateScratchesScratchSourceResourceGroupArrayOutput {
 	return o.ApplyT(func(v GetTemplateScratchesScratch) []GetTemplateScratchesScratchSourceResourceGroup {
 		return v.SourceResourceGroups
 	}).(GetTemplateScratchesScratchSourceResourceGroupArrayOutput)
 }
 
-// Source resource.
+// Source Resource. See `sourceResources` below.
 func (o GetTemplateScratchesScratchOutput) SourceResources() GetTemplateScratchesScratchSourceResourceArrayOutput {
 	return o.ApplyT(func(v GetTemplateScratchesScratch) []GetTemplateScratchesScratchSourceResource {
 		return v.SourceResources
 	}).(GetTemplateScratchesScratchSourceResourceArrayOutput)
 }
 
-// The Source label list.
+// The Source label list. See `sourceTag` below.
 func (o GetTemplateScratchesScratchOutput) SourceTags() GetTemplateScratchesScratchSourceTagArrayOutput {
 	return o.ApplyT(func(v GetTemplateScratchesScratch) []GetTemplateScratchesScratchSourceTag { return v.SourceTags }).(GetTemplateScratchesScratchSourceTagArrayOutput)
 }
 
-// A list of resource stacks associated with the resource scene.
+// A list of resource stacks associated with the resource scene. See `stacks` below.
 func (o GetTemplateScratchesScratchOutput) Stacks() GetTemplateScratchesScratchStackArrayOutput {
 	return o.ApplyT(func(v GetTemplateScratchesScratch) []GetTemplateScratchesScratchStack { return v.Stacks }).(GetTemplateScratchesScratchStackArrayOutput)
 }
 
-// The status of the resource.
+// The status of the resource. Valid Values: `GENERATE_IN_PROGRESS`, `GENERATE_COMPLETE` and `GENERATE_FAILED`.
 func (o GetTemplateScratchesScratchOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTemplateScratchesScratch) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The ID of the Template Scratch.
+// (String) The ID of the Template Scratch.
 func (o GetTemplateScratchesScratchOutput) TemplateScratchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTemplateScratchesScratch) string { return v.TemplateScratchId }).(pulumi.StringOutput)
 }
 
-// The type of the Template Scratch.
+// The type of the template scratch. Valid Values: `ResourceImport`, `ArchitectureReplication`.
 func (o GetTemplateScratchesScratchOutput) TemplateScratchType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTemplateScratchesScratch) string { return v.TemplateScratchType }).(pulumi.StringOutput)
 }
@@ -3323,9 +3970,9 @@ func (o GetTemplateScratchesScratchArrayOutput) Index(i pulumi.IntInput) GetTemp
 }
 
 type GetTemplateScratchesScratchPreferenceParameter struct {
-	// Priority parameter key.
+	// (String) Priority parameter key.
 	ParameterKey string `pulumi:"parameterKey"`
-	// Priority parameter value.
+	// (String) Priority parameter value.
 	ParameterValue string `pulumi:"parameterValue"`
 }
 
@@ -3341,9 +3988,9 @@ type GetTemplateScratchesScratchPreferenceParameterInput interface {
 }
 
 type GetTemplateScratchesScratchPreferenceParameterArgs struct {
-	// Priority parameter key.
+	// (String) Priority parameter key.
 	ParameterKey pulumi.StringInput `pulumi:"parameterKey"`
-	// Priority parameter value.
+	// (String) Priority parameter value.
 	ParameterValue pulumi.StringInput `pulumi:"parameterValue"`
 }
 
@@ -3398,12 +4045,12 @@ func (o GetTemplateScratchesScratchPreferenceParameterOutput) ToGetTemplateScrat
 	return o
 }
 
-// Priority parameter key.
+// (String) Priority parameter key.
 func (o GetTemplateScratchesScratchPreferenceParameterOutput) ParameterKey() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTemplateScratchesScratchPreferenceParameter) string { return v.ParameterKey }).(pulumi.StringOutput)
 }
 
-// Priority parameter value.
+// (String) Priority parameter value.
 func (o GetTemplateScratchesScratchPreferenceParameterOutput) ParameterValue() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTemplateScratchesScratchPreferenceParameter) string { return v.ParameterValue }).(pulumi.StringOutput)
 }
@@ -3429,9 +4076,9 @@ func (o GetTemplateScratchesScratchPreferenceParameterArrayOutput) Index(i pulum
 }
 
 type GetTemplateScratchesScratchSourceResource struct {
-	// The ID of the Source Resource.
+	// (String) The ID of the Source Resource.
 	ResourceId string `pulumi:"resourceId"`
-	// The type of the Source resource.
+	// (String) The type of the Source Resource.
 	ResourceType string `pulumi:"resourceType"`
 }
 
@@ -3447,9 +4094,9 @@ type GetTemplateScratchesScratchSourceResourceInput interface {
 }
 
 type GetTemplateScratchesScratchSourceResourceArgs struct {
-	// The ID of the Source Resource.
+	// (String) The ID of the Source Resource.
 	ResourceId pulumi.StringInput `pulumi:"resourceId"`
-	// The type of the Source resource.
+	// (String) The type of the Source Resource.
 	ResourceType pulumi.StringInput `pulumi:"resourceType"`
 }
 
@@ -3504,12 +4151,12 @@ func (o GetTemplateScratchesScratchSourceResourceOutput) ToGetTemplateScratchesS
 	return o
 }
 
-// The ID of the Source Resource.
+// (String) The ID of the Source Resource.
 func (o GetTemplateScratchesScratchSourceResourceOutput) ResourceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTemplateScratchesScratchSourceResource) string { return v.ResourceId }).(pulumi.StringOutput)
 }
 
-// The type of the Source resource.
+// (String) The type of the Source Resource.
 func (o GetTemplateScratchesScratchSourceResourceOutput) ResourceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTemplateScratchesScratchSourceResource) string { return v.ResourceType }).(pulumi.StringOutput)
 }
@@ -3535,9 +4182,9 @@ func (o GetTemplateScratchesScratchSourceResourceArrayOutput) Index(i pulumi.Int
 }
 
 type GetTemplateScratchesScratchSourceResourceGroup struct {
-	// The ID of the Source Resource Group.
+	// (String) The ID of the Source Resource Group.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// Source resource type filter list.
+	// (List) Source Resource type filter list.
 	ResourceTypeFilters []string `pulumi:"resourceTypeFilters"`
 }
 
@@ -3553,9 +4200,9 @@ type GetTemplateScratchesScratchSourceResourceGroupInput interface {
 }
 
 type GetTemplateScratchesScratchSourceResourceGroupArgs struct {
-	// The ID of the Source Resource Group.
+	// (String) The ID of the Source Resource Group.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// Source resource type filter list.
+	// (List) Source Resource type filter list.
 	ResourceTypeFilters pulumi.StringArrayInput `pulumi:"resourceTypeFilters"`
 }
 
@@ -3610,12 +4257,12 @@ func (o GetTemplateScratchesScratchSourceResourceGroupOutput) ToGetTemplateScrat
 	return o
 }
 
-// The ID of the Source Resource Group.
+// (String) The ID of the Source Resource Group.
 func (o GetTemplateScratchesScratchSourceResourceGroupOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTemplateScratchesScratchSourceResourceGroup) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// Source resource type filter list.
+// (List) Source Resource type filter list.
 func (o GetTemplateScratchesScratchSourceResourceGroupOutput) ResourceTypeFilters() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetTemplateScratchesScratchSourceResourceGroup) []string { return v.ResourceTypeFilters }).(pulumi.StringArrayOutput)
 }
@@ -3641,9 +4288,9 @@ func (o GetTemplateScratchesScratchSourceResourceGroupArrayOutput) Index(i pulum
 }
 
 type GetTemplateScratchesScratchSourceTag struct {
-	// Source label.
+	// (Map) Source label.
 	ResourceTags map[string]string `pulumi:"resourceTags"`
-	// Source resource type filter list.
+	// (List) Source Resource type filter list.
 	ResourceTypeFilters []string `pulumi:"resourceTypeFilters"`
 }
 
@@ -3659,9 +4306,9 @@ type GetTemplateScratchesScratchSourceTagInput interface {
 }
 
 type GetTemplateScratchesScratchSourceTagArgs struct {
-	// Source label.
+	// (Map) Source label.
 	ResourceTags pulumi.StringMapInput `pulumi:"resourceTags"`
-	// Source resource type filter list.
+	// (List) Source Resource type filter list.
 	ResourceTypeFilters pulumi.StringArrayInput `pulumi:"resourceTypeFilters"`
 }
 
@@ -3716,12 +4363,12 @@ func (o GetTemplateScratchesScratchSourceTagOutput) ToGetTemplateScratchesScratc
 	return o
 }
 
-// Source label.
+// (Map) Source label.
 func (o GetTemplateScratchesScratchSourceTagOutput) ResourceTags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetTemplateScratchesScratchSourceTag) map[string]string { return v.ResourceTags }).(pulumi.StringMapOutput)
 }
 
-// Source resource type filter list.
+// (List) Source Resource type filter list.
 func (o GetTemplateScratchesScratchSourceTagOutput) ResourceTypeFilters() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetTemplateScratchesScratchSourceTag) []string { return v.ResourceTypeFilters }).(pulumi.StringArrayOutput)
 }
@@ -3747,7 +4394,7 @@ func (o GetTemplateScratchesScratchSourceTagArrayOutput) Index(i pulumi.IntInput
 }
 
 type GetTemplateScratchesScratchStack struct {
-	// The ID of the Resource stack.
+	// (String) The ID of the Resource stack.
 	StackId string `pulumi:"stackId"`
 }
 
@@ -3763,7 +4410,7 @@ type GetTemplateScratchesScratchStackInput interface {
 }
 
 type GetTemplateScratchesScratchStackArgs struct {
-	// The ID of the Resource stack.
+	// (String) The ID of the Resource stack.
 	StackId pulumi.StringInput `pulumi:"stackId"`
 }
 
@@ -3818,7 +4465,7 @@ func (o GetTemplateScratchesScratchStackOutput) ToGetTemplateScratchesScratchSta
 	return o
 }
 
-// The ID of the Resource stack.
+// (String) The ID of the Resource stack.
 func (o GetTemplateScratchesScratchStackOutput) StackId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTemplateScratchesScratchStack) string { return v.StackId }).(pulumi.StringOutput)
 }
@@ -3844,27 +4491,27 @@ func (o GetTemplateScratchesScratchStackArrayOutput) Index(i pulumi.IntInput) Ge
 }
 
 type GetTemplatesTemplate struct {
-	// The ID of the change set.
+	// (String) The ID of the change set.
 	ChangeSetId string `pulumi:"changeSetId"`
-	// The description of the template. The description can be up to 256 characters in length.
+	// (String) The description of the template. The description can be up to 256 characters in length.
 	Description string `pulumi:"description"`
-	// The ID of the Template.
+	// (String) The ID of the Template.
 	Id string `pulumi:"id"`
-	// Share Type.
+	// Share Type. Valid Values: `Private`, `Shared`
 	ShareType string `pulumi:"shareType"`
-	// The name of the stack group. The name must be unique in a region.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+	// (String) The name of the stack group. The name must be unique in a region.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
 	StackGroupName string `pulumi:"stackGroupName"`
-	// The ID of the stack.
+	// (String) The ID of the stack.
 	StackId string `pulumi:"stackId"`
-	// Tags.
+	// Query the resource bound to the tag. The format of the incoming value is `json` string, including `TagKey` and `TagValue`. `TagKey` cannot be null, and `TagValue` can be empty. Format example `{"key1":"value1"}`.
 	Tags map[string]string `pulumi:"tags"`
-	// The structure that contains the template body. The template body must be 1 to 524,288 bytes in length.  If the length of the template body is longer than required, we recommend that you add parameters to the HTTP POST request body to avoid request failures due to excessive length of URLs.  You must specify one of the TemplateBody and TemplateURL parameters, but you cannot specify both of them.
+	// (String) The structure that contains the template body. The template body must be 1 to 524,288 bytes in length.  If the length of the template body is longer than required, we recommend that you add parameters to the HTTP POST request body to avoid request failures due to excessive length of URLs.  You must specify one of the TemplateBody and TemplateURL parameters, but you cannot specify both of them.
 	TemplateBody string `pulumi:"templateBody"`
-	// The ID of the template.
+	// (String) The ID of the template.
 	TemplateId string `pulumi:"templateId"`
-	// The name of the template.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+	// The name of the template.  The name can be up to 255 characters in length and can contain digits, letters, Chinese characters, hyphens (-), and underscores (_). It must start with a letter or Chinese character.
 	TemplateName string `pulumi:"templateName"`
-	// Template Version.
+	// (String) Template Version.
 	TemplateVersion string `pulumi:"templateVersion"`
 }
 
@@ -3880,27 +4527,27 @@ type GetTemplatesTemplateInput interface {
 }
 
 type GetTemplatesTemplateArgs struct {
-	// The ID of the change set.
+	// (String) The ID of the change set.
 	ChangeSetId pulumi.StringInput `pulumi:"changeSetId"`
-	// The description of the template. The description can be up to 256 characters in length.
+	// (String) The description of the template. The description can be up to 256 characters in length.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the Template.
+	// (String) The ID of the Template.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Share Type.
+	// Share Type. Valid Values: `Private`, `Shared`
 	ShareType pulumi.StringInput `pulumi:"shareType"`
-	// The name of the stack group. The name must be unique in a region.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+	// (String) The name of the stack group. The name must be unique in a region.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
 	StackGroupName pulumi.StringInput `pulumi:"stackGroupName"`
-	// The ID of the stack.
+	// (String) The ID of the stack.
 	StackId pulumi.StringInput `pulumi:"stackId"`
-	// Tags.
+	// Query the resource bound to the tag. The format of the incoming value is `json` string, including `TagKey` and `TagValue`. `TagKey` cannot be null, and `TagValue` can be empty. Format example `{"key1":"value1"}`.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
-	// The structure that contains the template body. The template body must be 1 to 524,288 bytes in length.  If the length of the template body is longer than required, we recommend that you add parameters to the HTTP POST request body to avoid request failures due to excessive length of URLs.  You must specify one of the TemplateBody and TemplateURL parameters, but you cannot specify both of them.
+	// (String) The structure that contains the template body. The template body must be 1 to 524,288 bytes in length.  If the length of the template body is longer than required, we recommend that you add parameters to the HTTP POST request body to avoid request failures due to excessive length of URLs.  You must specify one of the TemplateBody and TemplateURL parameters, but you cannot specify both of them.
 	TemplateBody pulumi.StringInput `pulumi:"templateBody"`
-	// The ID of the template.
+	// (String) The ID of the template.
 	TemplateId pulumi.StringInput `pulumi:"templateId"`
-	// The name of the template.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+	// The name of the template.  The name can be up to 255 characters in length and can contain digits, letters, Chinese characters, hyphens (-), and underscores (_). It must start with a letter or Chinese character.
 	TemplateName pulumi.StringInput `pulumi:"templateName"`
-	// Template Version.
+	// (String) Template Version.
 	TemplateVersion pulumi.StringInput `pulumi:"templateVersion"`
 }
 
@@ -3955,57 +4602,57 @@ func (o GetTemplatesTemplateOutput) ToGetTemplatesTemplateOutputWithContext(ctx 
 	return o
 }
 
-// The ID of the change set.
+// (String) The ID of the change set.
 func (o GetTemplatesTemplateOutput) ChangeSetId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTemplatesTemplate) string { return v.ChangeSetId }).(pulumi.StringOutput)
 }
 
-// The description of the template. The description can be up to 256 characters in length.
+// (String) The description of the template. The description can be up to 256 characters in length.
 func (o GetTemplatesTemplateOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTemplatesTemplate) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the Template.
+// (String) The ID of the Template.
 func (o GetTemplatesTemplateOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTemplatesTemplate) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Share Type.
+// Share Type. Valid Values: `Private`, `Shared`
 func (o GetTemplatesTemplateOutput) ShareType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTemplatesTemplate) string { return v.ShareType }).(pulumi.StringOutput)
 }
 
-// The name of the stack group. The name must be unique in a region.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+// (String) The name of the stack group. The name must be unique in a region.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
 func (o GetTemplatesTemplateOutput) StackGroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTemplatesTemplate) string { return v.StackGroupName }).(pulumi.StringOutput)
 }
 
-// The ID of the stack.
+// (String) The ID of the stack.
 func (o GetTemplatesTemplateOutput) StackId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTemplatesTemplate) string { return v.StackId }).(pulumi.StringOutput)
 }
 
-// Tags.
+// Query the resource bound to the tag. The format of the incoming value is `json` string, including `TagKey` and `TagValue`. `TagKey` cannot be null, and `TagValue` can be empty. Format example `{"key1":"value1"}`.
 func (o GetTemplatesTemplateOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetTemplatesTemplate) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The structure that contains the template body. The template body must be 1 to 524,288 bytes in length.  If the length of the template body is longer than required, we recommend that you add parameters to the HTTP POST request body to avoid request failures due to excessive length of URLs.  You must specify one of the TemplateBody and TemplateURL parameters, but you cannot specify both of them.
+// (String) The structure that contains the template body. The template body must be 1 to 524,288 bytes in length.  If the length of the template body is longer than required, we recommend that you add parameters to the HTTP POST request body to avoid request failures due to excessive length of URLs.  You must specify one of the TemplateBody and TemplateURL parameters, but you cannot specify both of them.
 func (o GetTemplatesTemplateOutput) TemplateBody() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTemplatesTemplate) string { return v.TemplateBody }).(pulumi.StringOutput)
 }
 
-// The ID of the template.
+// (String) The ID of the template.
 func (o GetTemplatesTemplateOutput) TemplateId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTemplatesTemplate) string { return v.TemplateId }).(pulumi.StringOutput)
 }
 
-// The name of the template.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+// The name of the template.  The name can be up to 255 characters in length and can contain digits, letters, Chinese characters, hyphens (-), and underscores (_). It must start with a letter or Chinese character.
 func (o GetTemplatesTemplateOutput) TemplateName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTemplatesTemplate) string { return v.TemplateName }).(pulumi.StringOutput)
 }
 
-// Template Version.
+// (String) Template Version.
 func (o GetTemplatesTemplateOutput) TemplateVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTemplatesTemplate) string { return v.TemplateVersion }).(pulumi.StringOutput)
 }
@@ -4075,6 +4722,15 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetStacksStackArrayInput)(nil)).Elem(), GetStacksStackArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetStacksStackParameterInput)(nil)).Elem(), GetStacksStackParameterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetStacksStackParameterArrayInput)(nil)).Elem(), GetStacksStackParameterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetTemplateEstimateCostParameterInput)(nil)).Elem(), GetTemplateEstimateCostParameterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetTemplateEstimateCostParameterArrayInput)(nil)).Elem(), GetTemplateEstimateCostParameterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetTemplateEstimateCostResourceInput)(nil)).Elem(), GetTemplateEstimateCostResourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetTemplateEstimateCostResourceArrayInput)(nil)).Elem(), GetTemplateEstimateCostResourceArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetTemplateEstimateCostResourceResultInput)(nil)).Elem(), GetTemplateEstimateCostResourceResultArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetTemplateEstimateCostResourceResultOrderInput)(nil)).Elem(), GetTemplateEstimateCostResourceResultOrderArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetTemplateEstimateCostResourceResultOrderSupplementInput)(nil)).Elem(), GetTemplateEstimateCostResourceResultOrderSupplementArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetTemplateEstimateCostResourceResultRuleInput)(nil)).Elem(), GetTemplateEstimateCostResourceResultRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetTemplateEstimateCostResourceResultRuleArrayInput)(nil)).Elem(), GetTemplateEstimateCostResourceResultRuleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetTemplateScratchesScratchInput)(nil)).Elem(), GetTemplateScratchesScratchArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetTemplateScratchesScratchArrayInput)(nil)).Elem(), GetTemplateScratchesScratchArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetTemplateScratchesScratchPreferenceParameterInput)(nil)).Elem(), GetTemplateScratchesScratchPreferenceParameterArgs{})
@@ -4133,6 +4789,15 @@ func init() {
 	pulumi.RegisterOutputType(GetStacksStackArrayOutput{})
 	pulumi.RegisterOutputType(GetStacksStackParameterOutput{})
 	pulumi.RegisterOutputType(GetStacksStackParameterArrayOutput{})
+	pulumi.RegisterOutputType(GetTemplateEstimateCostParameterOutput{})
+	pulumi.RegisterOutputType(GetTemplateEstimateCostParameterArrayOutput{})
+	pulumi.RegisterOutputType(GetTemplateEstimateCostResourceOutput{})
+	pulumi.RegisterOutputType(GetTemplateEstimateCostResourceArrayOutput{})
+	pulumi.RegisterOutputType(GetTemplateEstimateCostResourceResultOutput{})
+	pulumi.RegisterOutputType(GetTemplateEstimateCostResourceResultOrderOutput{})
+	pulumi.RegisterOutputType(GetTemplateEstimateCostResourceResultOrderSupplementOutput{})
+	pulumi.RegisterOutputType(GetTemplateEstimateCostResourceResultRuleOutput{})
+	pulumi.RegisterOutputType(GetTemplateEstimateCostResourceResultRuleArrayOutput{})
 	pulumi.RegisterOutputType(GetTemplateScratchesScratchOutput{})
 	pulumi.RegisterOutputType(GetTemplateScratchesScratchArrayOutput{})
 	pulumi.RegisterOutputType(GetTemplateScratchesScratchPreferenceParameterOutput{})

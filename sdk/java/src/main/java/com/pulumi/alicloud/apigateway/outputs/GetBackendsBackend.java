@@ -11,86 +11,86 @@ import java.util.Objects;
 @CustomType
 public final class GetBackendsBackend {
     /**
-     * @return The id of the Backend.
+     * @return (String) The id of the Backend.
      * 
      */
     private String backendId;
     /**
-     * @return The name of the Backend.
+     * @return (String) The name of the Backend.
      * 
      */
     private String backendName;
     /**
-     * @return The type of the Backend.
+     * @return (String) The type of the Backend.
      * 
      */
     private String backendType;
     /**
-     * @return The created time of the Backend.
+     * @return (String) The created time of the Backend.
      * 
      */
     private String createTime;
     /**
-     * @return The description of the Backend.
+     * @return (String) The description of the Backend.
      * 
      */
     private String description;
     /**
-     * @return The resource ID in terraform of Backend.
+     * @return (String) The resource ID in terraform of Backend.
      * 
      */
     private String id;
     /**
-     * @return The modified time of the Backend.
+     * @return (String) The modified time of the Backend.
      * 
      */
     private String modifiedTime;
 
     private GetBackendsBackend() {}
     /**
-     * @return The id of the Backend.
+     * @return (String) The id of the Backend.
      * 
      */
     public String backendId() {
         return this.backendId;
     }
     /**
-     * @return The name of the Backend.
+     * @return (String) The name of the Backend.
      * 
      */
     public String backendName() {
         return this.backendName;
     }
     /**
-     * @return The type of the Backend.
+     * @return (String) The type of the Backend.
      * 
      */
     public String backendType() {
         return this.backendType;
     }
     /**
-     * @return The created time of the Backend.
+     * @return (String) The created time of the Backend.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The description of the Backend.
+     * @return (String) The description of the Backend.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The resource ID in terraform of Backend.
+     * @return (String) The resource ID in terraform of Backend.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The modified time of the Backend.
+     * @return (String) The modified time of the Backend.
      * 
      */
     public String modifiedTime() {

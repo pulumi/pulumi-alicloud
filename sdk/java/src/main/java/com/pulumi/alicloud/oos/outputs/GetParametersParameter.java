@@ -13,32 +13,32 @@ import java.util.Objects;
 @CustomType
 public final class GetParametersParameter {
     /**
-     * @return The constraints of the common parameter. **Note:** `constraints` takes effect only if `enableDetails` is set to `true`.
+     * @return (String) The constraints of the common parameter.
      * 
      */
     private String constraints;
     /**
-     * @return The time when the common parameter was created.
+     * @return (String) The time when the common parameter was created.
      * 
      */
     private String createTime;
     /**
-     * @return The user who created the common parameter.
+     * @return (String) The user who created the common parameter.
      * 
      */
     private String createdBy;
     /**
-     * @return The description of the common parameter.
+     * @return (String) The description of the common parameter.
      * 
      */
     private String description;
     /**
-     * @return The ID of the Parameter. Its value is same as `parameterName`.
+     * @return (String) The ID of the Parameter. Its value is same as `parameterName`.
      * 
      */
     private String id;
     /**
-     * @return The ID of the common parameter.
+     * @return (String) The ID of the common parameter.
      * 
      */
     private String parameterId;
@@ -48,7 +48,7 @@ public final class GetParametersParameter {
      */
     private String parameterName;
     /**
-     * @return The version number of the common parameter.
+     * @return (Int) The version number of the common parameter.
      * 
      */
     private Integer parameterVersion;
@@ -58,7 +58,7 @@ public final class GetParametersParameter {
      */
     private String resourceGroupId;
     /**
-     * @return The share type of the common parameter.
+     * @return (String) The share type of the common parameter.
      * 
      */
     private String shareType;
@@ -73,59 +73,59 @@ public final class GetParametersParameter {
      */
     private String type;
     /**
-     * @return The user who updated the common parameter.
+     * @return (String) The user who updated the common parameter.
      * 
      */
     private String updatedBy;
     /**
-     * @return The time when the common parameter was updated.
+     * @return (String) The time when the common parameter was updated.
      * 
      */
     private String updatedDate;
     /**
-     * @return (Available since v1.231.0) The value of the common parameter. **Note:** `value` takes effect only if `enableDetails` is set to `true`.
+     * @return (String, Available since v1.231.0) The value of the common parameter.
      * 
      */
     private String value;
 
     private GetParametersParameter() {}
     /**
-     * @return The constraints of the common parameter. **Note:** `constraints` takes effect only if `enableDetails` is set to `true`.
+     * @return (String) The constraints of the common parameter.
      * 
      */
     public String constraints() {
         return this.constraints;
     }
     /**
-     * @return The time when the common parameter was created.
+     * @return (String) The time when the common parameter was created.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The user who created the common parameter.
+     * @return (String) The user who created the common parameter.
      * 
      */
     public String createdBy() {
         return this.createdBy;
     }
     /**
-     * @return The description of the common parameter.
+     * @return (String) The description of the common parameter.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of the Parameter. Its value is same as `parameterName`.
+     * @return (String) The ID of the Parameter. Its value is same as `parameterName`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ID of the common parameter.
+     * @return (String) The ID of the common parameter.
      * 
      */
     public String parameterId() {
@@ -139,7 +139,7 @@ public final class GetParametersParameter {
         return this.parameterName;
     }
     /**
-     * @return The version number of the common parameter.
+     * @return (Int) The version number of the common parameter.
      * 
      */
     public Integer parameterVersion() {
@@ -153,7 +153,7 @@ public final class GetParametersParameter {
         return this.resourceGroupId;
     }
     /**
-     * @return The share type of the common parameter.
+     * @return (String) The share type of the common parameter.
      * 
      */
     public String shareType() {
@@ -174,21 +174,21 @@ public final class GetParametersParameter {
         return this.type;
     }
     /**
-     * @return The user who updated the common parameter.
+     * @return (String) The user who updated the common parameter.
      * 
      */
     public String updatedBy() {
         return this.updatedBy;
     }
     /**
-     * @return The time when the common parameter was updated.
+     * @return (String) The time when the common parameter was updated.
      * 
      */
     public String updatedDate() {
         return this.updatedDate;
     }
     /**
-     * @return (Available since v1.231.0) The value of the common parameter. **Note:** `value` takes effect only if `enableDetails` is set to `true`.
+     * @return (String, Available since v1.231.0) The value of the common parameter.
      * 
      */
     public String value() {

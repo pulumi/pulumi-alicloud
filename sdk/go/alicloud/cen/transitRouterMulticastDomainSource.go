@@ -187,7 +187,7 @@ type TransitRouterMulticastDomainSource struct {
 	GroupIpAddress pulumi.StringOutput `pulumi:"groupIpAddress"`
 	// ENI ID of the multicast source.
 	NetworkInterfaceId pulumi.StringOutput `pulumi:"networkInterfaceId"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The ID of the multicast domain to which the multicast source belongs.
 	TransitRouterMulticastDomainId pulumi.StringOutput `pulumi:"transitRouterMulticastDomainId"`
@@ -238,7 +238,7 @@ type transitRouterMulticastDomainSourceState struct {
 	GroupIpAddress *string `pulumi:"groupIpAddress"`
 	// ENI ID of the multicast source.
 	NetworkInterfaceId *string `pulumi:"networkInterfaceId"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status *string `pulumi:"status"`
 	// The ID of the multicast domain to which the multicast source belongs.
 	TransitRouterMulticastDomainId *string `pulumi:"transitRouterMulticastDomainId"`
@@ -251,7 +251,7 @@ type TransitRouterMulticastDomainSourceState struct {
 	GroupIpAddress pulumi.StringPtrInput
 	// ENI ID of the multicast source.
 	NetworkInterfaceId pulumi.StringPtrInput
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringPtrInput
 	// The ID of the multicast domain to which the multicast source belongs.
 	TransitRouterMulticastDomainId pulumi.StringPtrInput
@@ -389,7 +389,7 @@ func (o TransitRouterMulticastDomainSourceOutput) NetworkInterfaceId() pulumi.St
 	return o.ApplyT(func(v *TransitRouterMulticastDomainSource) pulumi.StringOutput { return v.NetworkInterfaceId }).(pulumi.StringOutput)
 }
 
-// The status of the resource
+// (String) The status of the resource
 func (o TransitRouterMulticastDomainSourceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *TransitRouterMulticastDomainSource) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

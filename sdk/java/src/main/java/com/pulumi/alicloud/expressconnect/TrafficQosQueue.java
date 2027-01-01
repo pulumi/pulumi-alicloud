@@ -101,7 +101,7 @@ public class TrafficQosQueue extends com.pulumi.resources.CustomResource {
     /**
      * QoS queue bandwidth percentage.
      * 
-     * - When the QoS queue type is `Medium`, this field must be entered. Valid values: 1 to 100.
+     * - When the QoS queue type is `Medium`, this field must be entered. Valid values: `1` to `100`.
      * - When the QoS queue type is `Default`, this field is &#34;-&#34;.
      * 
      */
@@ -111,7 +111,7 @@ public class TrafficQosQueue extends com.pulumi.resources.CustomResource {
     /**
      * @return QoS queue bandwidth percentage.
      * 
-     * - When the QoS queue type is `Medium`, this field must be entered. Valid values: 1 to 100.
+     * - When the QoS queue type is `Medium`, this field must be entered. Valid values: `1` to `100`.
      * - When the QoS queue type is `Default`, this field is &#34;-&#34;.
      * 
      */
@@ -134,7 +134,7 @@ public class TrafficQosQueue extends com.pulumi.resources.CustomResource {
     }
     /**
      * The description of the QoS queue.
-     * The length is 0 to 256 characters and cannot start with &#39;http:// &#39;or &#39;https.
+     * The length is 0 to 256 characters and cannot start with `http://` or `https`.
      * 
      */
     @Export(name="queueDescription", refs={String.class}, tree="[0]")
@@ -142,21 +142,21 @@ public class TrafficQosQueue extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The description of the QoS queue.
-     * The length is 0 to 256 characters and cannot start with &#39;http:// &#39;or &#39;https.
+     * The length is 0 to 256 characters and cannot start with `http://` or `https`.
      * 
      */
     public Output<Optional<String>> queueDescription() {
         return Codegen.optional(this.queueDescription);
     }
     /**
-     * The ID of the QoS queue.
+     * (String) The ID of the QoS queue.
      * 
      */
     @Export(name="queueId", refs={String.class}, tree="[0]")
     private Output<String> queueId;
 
     /**
-     * @return The ID of the QoS queue.
+     * @return (String) The ID of the QoS queue.
      * 
      */
     public Output<String> queueId() {
@@ -164,7 +164,7 @@ public class TrafficQosQueue extends com.pulumi.resources.CustomResource {
     }
     /**
      * The name of the QoS queue.
-     * The length is 0 to 128 characters and cannot start with &#39;http:// &#39;or &#39;https.
+     * The length is 0 to 128 characters and cannot start with `http://` or `https`.
      * 
      */
     @Export(name="queueName", refs={String.class}, tree="[0]")
@@ -172,7 +172,7 @@ public class TrafficQosQueue extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The name of the QoS queue.
-     * The length is 0 to 128 characters and cannot start with &#39;http:// &#39;or &#39;https.
+     * The length is 0 to 128 characters and cannot start with `http://` or `https`.
      * 
      */
     public Output<Optional<String>> queueName() {
@@ -203,14 +203,14 @@ public class TrafficQosQueue extends com.pulumi.resources.CustomResource {
         return this.queueType;
     }
     /**
-     * The status of the resource
+     * (String) The status of the resource
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public Output<String> status() {

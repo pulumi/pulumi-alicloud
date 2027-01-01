@@ -100,7 +100,7 @@ import (
 type GatewayEndpoint struct {
 	pulumi.CustomResourceState
 
-	// The creation time of the VPC gateway endpoint.
+	// (String) The creation time of the VPC gateway endpoint.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The description of the VPC gateway endpoint.
 	// The length of the description information is between 1 and 255 characters.
@@ -111,11 +111,13 @@ type GatewayEndpoint struct {
 	PolicyDocument pulumi.StringPtrOutput `pulumi:"policyDocument"`
 	// The ID of the resource group to which the instance belongs.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
-	// The ID list of the route table associated with the VPC gateway endpoint. **NOTE:** this argument cannot be set at the same time as `vpc.GatewayEndpointRouteTableAttachment`.
+	// The ID list of the route table associated with the VPC gateway endpoint.
+	//
+	// > **NOTE:** this argument cannot be set at the same time as `vpc.GatewayEndpointRouteTableAttachment`.
 	RouteTables pulumi.StringArrayOutput `pulumi:"routeTables"`
 	// The endpoint service name.
 	ServiceName pulumi.StringOutput `pulumi:"serviceName"`
-	// The status of VPC gateway endpoint.
+	// (String) The status of VPC gateway endpoint.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The tags of the resource.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -159,7 +161,7 @@ func GetGatewayEndpoint(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering GatewayEndpoint resources.
 type gatewayEndpointState struct {
-	// The creation time of the VPC gateway endpoint.
+	// (String) The creation time of the VPC gateway endpoint.
 	CreateTime *string `pulumi:"createTime"`
 	// The description of the VPC gateway endpoint.
 	// The length of the description information is between 1 and 255 characters.
@@ -170,11 +172,13 @@ type gatewayEndpointState struct {
 	PolicyDocument *string `pulumi:"policyDocument"`
 	// The ID of the resource group to which the instance belongs.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The ID list of the route table associated with the VPC gateway endpoint. **NOTE:** this argument cannot be set at the same time as `vpc.GatewayEndpointRouteTableAttachment`.
+	// The ID list of the route table associated with the VPC gateway endpoint.
+	//
+	// > **NOTE:** this argument cannot be set at the same time as `vpc.GatewayEndpointRouteTableAttachment`.
 	RouteTables []string `pulumi:"routeTables"`
 	// The endpoint service name.
 	ServiceName *string `pulumi:"serviceName"`
-	// The status of VPC gateway endpoint.
+	// (String) The status of VPC gateway endpoint.
 	Status *string `pulumi:"status"`
 	// The tags of the resource.
 	Tags map[string]string `pulumi:"tags"`
@@ -183,7 +187,7 @@ type gatewayEndpointState struct {
 }
 
 type GatewayEndpointState struct {
-	// The creation time of the VPC gateway endpoint.
+	// (String) The creation time of the VPC gateway endpoint.
 	CreateTime pulumi.StringPtrInput
 	// The description of the VPC gateway endpoint.
 	// The length of the description information is between 1 and 255 characters.
@@ -194,11 +198,13 @@ type GatewayEndpointState struct {
 	PolicyDocument pulumi.StringPtrInput
 	// The ID of the resource group to which the instance belongs.
 	ResourceGroupId pulumi.StringPtrInput
-	// The ID list of the route table associated with the VPC gateway endpoint. **NOTE:** this argument cannot be set at the same time as `vpc.GatewayEndpointRouteTableAttachment`.
+	// The ID list of the route table associated with the VPC gateway endpoint.
+	//
+	// > **NOTE:** this argument cannot be set at the same time as `vpc.GatewayEndpointRouteTableAttachment`.
 	RouteTables pulumi.StringArrayInput
 	// The endpoint service name.
 	ServiceName pulumi.StringPtrInput
-	// The status of VPC gateway endpoint.
+	// (String) The status of VPC gateway endpoint.
 	Status pulumi.StringPtrInput
 	// The tags of the resource.
 	Tags pulumi.StringMapInput
@@ -226,7 +232,9 @@ type gatewayEndpointArgs struct {
 	PolicyDocument *string `pulumi:"policyDocument"`
 	// The ID of the resource group to which the instance belongs.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The ID list of the route table associated with the VPC gateway endpoint. **NOTE:** this argument cannot be set at the same time as `vpc.GatewayEndpointRouteTableAttachment`.
+	// The ID list of the route table associated with the VPC gateway endpoint.
+	//
+	// > **NOTE:** this argument cannot be set at the same time as `vpc.GatewayEndpointRouteTableAttachment`.
 	RouteTables []string `pulumi:"routeTables"`
 	// The endpoint service name.
 	ServiceName string `pulumi:"serviceName"`
@@ -247,7 +255,9 @@ type GatewayEndpointArgs struct {
 	PolicyDocument pulumi.StringPtrInput
 	// The ID of the resource group to which the instance belongs.
 	ResourceGroupId pulumi.StringPtrInput
-	// The ID list of the route table associated with the VPC gateway endpoint. **NOTE:** this argument cannot be set at the same time as `vpc.GatewayEndpointRouteTableAttachment`.
+	// The ID list of the route table associated with the VPC gateway endpoint.
+	//
+	// > **NOTE:** this argument cannot be set at the same time as `vpc.GatewayEndpointRouteTableAttachment`.
 	RouteTables pulumi.StringArrayInput
 	// The endpoint service name.
 	ServiceName pulumi.StringInput
@@ -344,7 +354,7 @@ func (o GatewayEndpointOutput) ToGatewayEndpointOutputWithContext(ctx context.Co
 	return o
 }
 
-// The creation time of the VPC gateway endpoint.
+// (String) The creation time of the VPC gateway endpoint.
 func (o GatewayEndpointOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *GatewayEndpoint) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -370,7 +380,9 @@ func (o GatewayEndpointOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *GatewayEndpoint) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The ID list of the route table associated with the VPC gateway endpoint. **NOTE:** this argument cannot be set at the same time as `vpc.GatewayEndpointRouteTableAttachment`.
+// The ID list of the route table associated with the VPC gateway endpoint.
+//
+// > **NOTE:** this argument cannot be set at the same time as `vpc.GatewayEndpointRouteTableAttachment`.
 func (o GatewayEndpointOutput) RouteTables() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *GatewayEndpoint) pulumi.StringArrayOutput { return v.RouteTables }).(pulumi.StringArrayOutput)
 }
@@ -380,7 +392,7 @@ func (o GatewayEndpointOutput) ServiceName() pulumi.StringOutput {
 	return o.ApplyT(func(v *GatewayEndpoint) pulumi.StringOutput { return v.ServiceName }).(pulumi.StringOutput)
 }
 
-// The status of VPC gateway endpoint.
+// (String) The status of VPC gateway endpoint.
 func (o GatewayEndpointOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *GatewayEndpoint) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

@@ -149,11 +149,11 @@ namespace Pulumi.AliCloud.Ess
         public Output<bool?> AutoMatchImageCache { get; private set; } = null!;
 
         /// <summary>
-        /// The name series of the elastic container instances created from the scaling configuration. If you want to use an ordered instance name, specify the value for this parameter in the following format: name_prefix(AUTO_INCREMENT)[begin_number,bits]name_suffix.
+        /// The name series of the elastic container instances created from the scaling configuration. If you want to use an ordered instance name, specify the value for this parameter in the following format: `NamePrefix`\(AUTO_INCREMENT\)[`BeginNumber`,bits]`NameSuffix`.
         /// name_prefix: the prefix of the hostname.
         /// (AUTO_INCREMENT): the sort method. This is a static field.
-        /// begin_number: the start value of the sequential values. Valid values: 0 to 999999.
-        /// bits: the number of digits in sequential values. Valid values: 1 to 6. If the number of digits in the specified BeginNumber value is greater than the value of the bits field, the bits field is automatically set to 6.
+        /// begin_number: the start value of the sequential values. Valid values: `0` to `999999`.
+        /// bits: the number of digits in sequential values. Valid values: `1` to `6`. If the number of digits in the specified BeginNumber value is greater than the value of the bits field, the bits field is automatically set to 6.
         /// name_suffix: the suffix of the hostname. This field is optional.
         /// </summary>
         [Output("containerGroupName")]
@@ -166,7 +166,7 @@ namespace Pulumi.AliCloud.Ess
         public Output<ImmutableArray<Outputs.EciScalingConfigurationContainer>> Containers { get; private set; } = null!;
 
         /// <summary>
-        /// Indicates whether the Cost Optimization feature is enabled. Valid values: true,false.
+        /// Indicates whether the Cost Optimization feature is enabled. Valid values: `True`,`False`.
         /// </summary>
         [Output("costOptimization")]
         public Output<bool?> CostOptimization { get; private set; } = null!;
@@ -204,7 +204,9 @@ namespace Pulumi.AliCloud.Ess
         public Output<ImmutableArray<Outputs.EciScalingConfigurationDnsConfigOption>> DnsConfigOptions { get; private set; } = null!;
 
         /// <summary>
-        /// dns policy of contain group.
+        /// The DNS policy of the container group. Valid values:
+        /// - `Default`: Inherit the DNS settings of the runtime environment.
+        /// - `None`: Use the DNS settings specified by the DNS configuration parameters.
         /// </summary>
         [Output("dnsPolicy")]
         public Output<string?> DnsPolicy { get; private set; } = null!;
@@ -235,7 +237,7 @@ namespace Pulumi.AliCloud.Ess
 
         /// <summary>
         /// The eci scaling configuration will be deleted forcibly with deleting its scaling group.
-        /// Default to false.
+        /// Default to `False`.
         /// </summary>
         [Output("forceDelete")]
         public Output<bool?> ForceDelete { get; private set; } = null!;
@@ -278,7 +280,7 @@ namespace Pulumi.AliCloud.Ess
         public Output<ImmutableArray<Outputs.EciScalingConfigurationInitContainer>> InitContainers { get; private set; } = null!;
 
         /// <summary>
-        /// The level of the instance family, which is used to filter instance types that meet the specified criteria. This parameter takes effect only if you set CostOptimization to true. Valid values: EntryLevel, EnterpriseLevel, CreditEntryLevel.
+        /// The level of the instance family, which is used to filter instance types that meet the specified criteria. This parameter takes effect only if you set CostOptimization to true. Valid values: `EntryLevel`, `EnterpriseLevel`, `CreditEntryLevel`.
         /// </summary>
         [Output("instanceFamilyLevel")]
         public Output<string?> InstanceFamilyLevel { get; private set; } = null!;
@@ -308,7 +310,7 @@ namespace Pulumi.AliCloud.Ess
         public Output<double?> Memory { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies whether to overwrite the data. Valid values: true, false.
+        /// Specifies whether to overwrite the data. Valid values: `True`, `False`. Default Value: `False`.
         /// </summary>
         [Output("override")]
         public Output<bool?> Override { get; private set; } = null!;
@@ -479,11 +481,11 @@ namespace Pulumi.AliCloud.Ess
         public Input<bool>? AutoMatchImageCache { get; set; }
 
         /// <summary>
-        /// The name series of the elastic container instances created from the scaling configuration. If you want to use an ordered instance name, specify the value for this parameter in the following format: name_prefix(AUTO_INCREMENT)[begin_number,bits]name_suffix.
+        /// The name series of the elastic container instances created from the scaling configuration. If you want to use an ordered instance name, specify the value for this parameter in the following format: `NamePrefix`\(AUTO_INCREMENT\)[`BeginNumber`,bits]`NameSuffix`.
         /// name_prefix: the prefix of the hostname.
         /// (AUTO_INCREMENT): the sort method. This is a static field.
-        /// begin_number: the start value of the sequential values. Valid values: 0 to 999999.
-        /// bits: the number of digits in sequential values. Valid values: 1 to 6. If the number of digits in the specified BeginNumber value is greater than the value of the bits field, the bits field is automatically set to 6.
+        /// begin_number: the start value of the sequential values. Valid values: `0` to `999999`.
+        /// bits: the number of digits in sequential values. Valid values: `1` to `6`. If the number of digits in the specified BeginNumber value is greater than the value of the bits field, the bits field is automatically set to 6.
         /// name_suffix: the suffix of the hostname. This field is optional.
         /// </summary>
         [Input("containerGroupName")]
@@ -502,7 +504,7 @@ namespace Pulumi.AliCloud.Ess
         }
 
         /// <summary>
-        /// Indicates whether the Cost Optimization feature is enabled. Valid values: true,false.
+        /// Indicates whether the Cost Optimization feature is enabled. Valid values: `True`,`False`.
         /// </summary>
         [Input("costOptimization")]
         public Input<bool>? CostOptimization { get; set; }
@@ -546,7 +548,9 @@ namespace Pulumi.AliCloud.Ess
         }
 
         /// <summary>
-        /// dns policy of contain group.
+        /// The DNS policy of the container group. Valid values:
+        /// - `Default`: Inherit the DNS settings of the runtime environment.
+        /// - `None`: Use the DNS settings specified by the DNS configuration parameters.
         /// </summary>
         [Input("dnsPolicy")]
         public Input<string>? DnsPolicy { get; set; }
@@ -577,7 +581,7 @@ namespace Pulumi.AliCloud.Ess
 
         /// <summary>
         /// The eci scaling configuration will be deleted forcibly with deleting its scaling group.
-        /// Default to false.
+        /// Default to `False`.
         /// </summary>
         [Input("forceDelete")]
         public Input<bool>? ForceDelete { get; set; }
@@ -638,7 +642,7 @@ namespace Pulumi.AliCloud.Ess
         }
 
         /// <summary>
-        /// The level of the instance family, which is used to filter instance types that meet the specified criteria. This parameter takes effect only if you set CostOptimization to true. Valid values: EntryLevel, EnterpriseLevel, CreditEntryLevel.
+        /// The level of the instance family, which is used to filter instance types that meet the specified criteria. This parameter takes effect only if you set CostOptimization to true. Valid values: `EntryLevel`, `EnterpriseLevel`, `CreditEntryLevel`.
         /// </summary>
         [Input("instanceFamilyLevel")]
         public Input<string>? InstanceFamilyLevel { get; set; }
@@ -674,7 +678,7 @@ namespace Pulumi.AliCloud.Ess
         public Input<double>? Memory { get; set; }
 
         /// <summary>
-        /// Specifies whether to overwrite the data. Valid values: true, false.
+        /// Specifies whether to overwrite the data. Valid values: `True`, `False`. Default Value: `False`.
         /// </summary>
         [Input("override")]
         public Input<bool>? Override { get; set; }
@@ -825,11 +829,11 @@ namespace Pulumi.AliCloud.Ess
         public Input<bool>? AutoMatchImageCache { get; set; }
 
         /// <summary>
-        /// The name series of the elastic container instances created from the scaling configuration. If you want to use an ordered instance name, specify the value for this parameter in the following format: name_prefix(AUTO_INCREMENT)[begin_number,bits]name_suffix.
+        /// The name series of the elastic container instances created from the scaling configuration. If you want to use an ordered instance name, specify the value for this parameter in the following format: `NamePrefix`\(AUTO_INCREMENT\)[`BeginNumber`,bits]`NameSuffix`.
         /// name_prefix: the prefix of the hostname.
         /// (AUTO_INCREMENT): the sort method. This is a static field.
-        /// begin_number: the start value of the sequential values. Valid values: 0 to 999999.
-        /// bits: the number of digits in sequential values. Valid values: 1 to 6. If the number of digits in the specified BeginNumber value is greater than the value of the bits field, the bits field is automatically set to 6.
+        /// begin_number: the start value of the sequential values. Valid values: `0` to `999999`.
+        /// bits: the number of digits in sequential values. Valid values: `1` to `6`. If the number of digits in the specified BeginNumber value is greater than the value of the bits field, the bits field is automatically set to 6.
         /// name_suffix: the suffix of the hostname. This field is optional.
         /// </summary>
         [Input("containerGroupName")]
@@ -848,7 +852,7 @@ namespace Pulumi.AliCloud.Ess
         }
 
         /// <summary>
-        /// Indicates whether the Cost Optimization feature is enabled. Valid values: true,false.
+        /// Indicates whether the Cost Optimization feature is enabled. Valid values: `True`,`False`.
         /// </summary>
         [Input("costOptimization")]
         public Input<bool>? CostOptimization { get; set; }
@@ -892,7 +896,9 @@ namespace Pulumi.AliCloud.Ess
         }
 
         /// <summary>
-        /// dns policy of contain group.
+        /// The DNS policy of the container group. Valid values:
+        /// - `Default`: Inherit the DNS settings of the runtime environment.
+        /// - `None`: Use the DNS settings specified by the DNS configuration parameters.
         /// </summary>
         [Input("dnsPolicy")]
         public Input<string>? DnsPolicy { get; set; }
@@ -923,7 +929,7 @@ namespace Pulumi.AliCloud.Ess
 
         /// <summary>
         /// The eci scaling configuration will be deleted forcibly with deleting its scaling group.
-        /// Default to false.
+        /// Default to `False`.
         /// </summary>
         [Input("forceDelete")]
         public Input<bool>? ForceDelete { get; set; }
@@ -984,7 +990,7 @@ namespace Pulumi.AliCloud.Ess
         }
 
         /// <summary>
-        /// The level of the instance family, which is used to filter instance types that meet the specified criteria. This parameter takes effect only if you set CostOptimization to true. Valid values: EntryLevel, EnterpriseLevel, CreditEntryLevel.
+        /// The level of the instance family, which is used to filter instance types that meet the specified criteria. This parameter takes effect only if you set CostOptimization to true. Valid values: `EntryLevel`, `EnterpriseLevel`, `CreditEntryLevel`.
         /// </summary>
         [Input("instanceFamilyLevel")]
         public Input<string>? InstanceFamilyLevel { get; set; }
@@ -1020,7 +1026,7 @@ namespace Pulumi.AliCloud.Ess
         public Input<double>? Memory { get; set; }
 
         /// <summary>
-        /// Specifies whether to overwrite the data. Valid values: true, false.
+        /// Specifies whether to overwrite the data. Valid values: `True`, `False`. Default Value: `False`.
         /// </summary>
         [Input("override")]
         public Input<bool>? Override { get; set; }

@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Ess
         /// <summary>
         /// This data source provides available alarm resources.
         /// 
-        /// &gt; **NOTE** Available in 1.72.0+
+        /// &gt; **NOTE:** Available since v1.72.0+.
         /// </summary>
         public static Task<GetAlarmsResult> InvokeAsync(GetAlarmsArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetAlarmsResult>("alicloud:ess/getAlarms:getAlarms", args ?? new GetAlarmsArgs(), options.WithDefaults());
@@ -22,7 +22,7 @@ namespace Pulumi.AliCloud.Ess
         /// <summary>
         /// This data source provides available alarm resources.
         /// 
-        /// &gt; **NOTE** Available in 1.72.0+
+        /// &gt; **NOTE:** Available since v1.72.0+.
         /// </summary>
         public static Output<GetAlarmsResult> Invoke(GetAlarmsInvokeArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetAlarmsResult>("alicloud:ess/getAlarms:getAlarms", args ?? new GetAlarmsInvokeArgs(), options.WithDefaults());
@@ -30,7 +30,7 @@ namespace Pulumi.AliCloud.Ess
         /// <summary>
         /// This data source provides available alarm resources.
         /// 
-        /// &gt; **NOTE** Available in 1.72.0+
+        /// &gt; **NOTE:** Available since v1.72.0+.
         /// </summary>
         public static Output<GetAlarmsResult> Invoke(GetAlarmsInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetAlarmsResult>("alicloud:ess/getAlarms:getAlarms", args ?? new GetAlarmsInvokeArgs(), options.WithDefaults());
@@ -52,7 +52,7 @@ namespace Pulumi.AliCloud.Ess
         }
 
         /// <summary>
-        /// The type for the alarm's associated metric. Supported value: system, custom. "system" means the metric data is collected by Aliyun Cloud Monitor Service(CMS), "custom" means the metric data is upload to CMS by users. Defaults to system.
+        /// The type for the alarm's associated metric. Supported value: system, custom. "system" means the metric data is collected by Aliyun Cloud Monitor Service(CMS), "custom" means the metric data is upload to CMS by users. Defaults to `System`. Valid values: `System`, `Custom`.
         /// </summary>
         [Input("metricType")]
         public string? MetricType { get; set; }
@@ -96,7 +96,7 @@ namespace Pulumi.AliCloud.Ess
         }
 
         /// <summary>
-        /// The type for the alarm's associated metric. Supported value: system, custom. "system" means the metric data is collected by Aliyun Cloud Monitor Service(CMS), "custom" means the metric data is upload to CMS by users. Defaults to system.
+        /// The type for the alarm's associated metric. Supported value: system, custom. "system" means the metric data is collected by Aliyun Cloud Monitor Service(CMS), "custom" means the metric data is upload to CMS by users. Defaults to `System`. Valid values: `System`, `Custom`.
         /// </summary>
         [Input("metricType")]
         public Input<string>? MetricType { get; set; }
@@ -130,7 +130,7 @@ namespace Pulumi.AliCloud.Ess
     public sealed class GetAlarmsResult
     {
         /// <summary>
-        /// A list of alarms. Each element contains the following attributes:
+        /// A list of alarms.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAlarmsAlarmResult> Alarms;
         /// <summary>
@@ -138,21 +138,21 @@ namespace Pulumi.AliCloud.Ess
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of alarm ids.
+        /// (List) A list of alarm ids.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// The type for the alarm's associated metric.
+        /// (String) The type for the alarm's associated metric.
         /// </summary>
         public readonly string? MetricType;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of alarm names.
+        /// (List) A list of alarm names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The scaling group associated with this alarm.
+        /// (String) The scaling group associated with this alarm.
         /// </summary>
         public readonly string? ScalingGroupId;
 

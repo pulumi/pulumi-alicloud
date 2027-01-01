@@ -44,7 +44,13 @@ class PrometheusArgs:
         :param pulumi.Input[_builtins.str] payment_type: The billing method. Valid values: `POSTPAY` (pay-as-you-go based on the amount of reported metrics), `POSTPAY_GB` (pay-as-you-go based on the amount of written metrics).
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[_builtins.str] security_group_id: The ID of the security group. This parameter is required, if you set `cluster_type` to `ecs` or `aliyun-cs`(ASK instance).
-        :param pulumi.Input[_builtins.str] sub_clusters_json: The child instance json string of the globalView instance.
+        :param pulumi.Input[_builtins.str] sub_clusters_json: The child instance JSON string of the globalView instance. Each element in the JSON array describes a child Prometheus instance:
+               - `clusterId`: The ID of the child Prometheus instance.
+               - `regionId`: The region ID of the child instance.
+               - `sourceName`: The name of the child instance.
+               - `sourceType`: The source type, for example `AlibabaPrometheus`.
+               - `userId`: The ID of the account that owns the child instance.
+               - `dataSource`: The data source of the child instance.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC. This parameter is required, if you set `cluster_type` to `ecs` or `aliyun-cs`(ASK instance).
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of the VSwitch. This parameter is required, if you set `cluster_type` to `ecs` or `aliyun-cs`(ASK instance).
@@ -186,7 +192,13 @@ class PrometheusArgs:
     @pulumi.getter(name="subClustersJson")
     def sub_clusters_json(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The child instance json string of the globalView instance.
+        The child instance JSON string of the globalView instance. Each element in the JSON array describes a child Prometheus instance:
+        - `clusterId`: The ID of the child Prometheus instance.
+        - `regionId`: The region ID of the child instance.
+        - `sourceName`: The name of the child instance.
+        - `sourceType`: The source type, for example `AlibabaPrometheus`.
+        - `userId`: The ID of the account that owns the child instance.
+        - `dataSource`: The data source of the child instance.
         """
         return pulumi.get(self, "sub_clusters_json")
 
@@ -259,7 +271,13 @@ class _PrometheusState:
         :param pulumi.Input[_builtins.str] payment_type: The billing method. Valid values: `POSTPAY` (pay-as-you-go based on the amount of reported metrics), `POSTPAY_GB` (pay-as-you-go based on the amount of written metrics).
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[_builtins.str] security_group_id: The ID of the security group. This parameter is required, if you set `cluster_type` to `ecs` or `aliyun-cs`(ASK instance).
-        :param pulumi.Input[_builtins.str] sub_clusters_json: The child instance json string of the globalView instance.
+        :param pulumi.Input[_builtins.str] sub_clusters_json: The child instance JSON string of the globalView instance. Each element in the JSON array describes a child Prometheus instance:
+               - `clusterId`: The ID of the child Prometheus instance.
+               - `regionId`: The region ID of the child instance.
+               - `sourceName`: The name of the child instance.
+               - `sourceType`: The source type, for example `AlibabaPrometheus`.
+               - `userId`: The ID of the account that owns the child instance.
+               - `dataSource`: The data source of the child instance.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC. This parameter is required, if you set `cluster_type` to `ecs` or `aliyun-cs`(ASK instance).
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of the VSwitch. This parameter is required, if you set `cluster_type` to `ecs` or `aliyun-cs`(ASK instance).
@@ -403,7 +421,13 @@ class _PrometheusState:
     @pulumi.getter(name="subClustersJson")
     def sub_clusters_json(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The child instance json string of the globalView instance.
+        The child instance JSON string of the globalView instance. Each element in the JSON array describes a child Prometheus instance:
+        - `clusterId`: The ID of the child Prometheus instance.
+        - `regionId`: The region ID of the child instance.
+        - `sourceName`: The name of the child instance.
+        - `sourceType`: The source type, for example `AlibabaPrometheus`.
+        - `userId`: The ID of the account that owns the child instance.
+        - `dataSource`: The data source of the child instance.
         """
         return pulumi.get(self, "sub_clusters_json")
 
@@ -536,7 +560,13 @@ class Prometheus(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] payment_type: The billing method. Valid values: `POSTPAY` (pay-as-you-go based on the amount of reported metrics), `POSTPAY_GB` (pay-as-you-go based on the amount of written metrics).
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[_builtins.str] security_group_id: The ID of the security group. This parameter is required, if you set `cluster_type` to `ecs` or `aliyun-cs`(ASK instance).
-        :param pulumi.Input[_builtins.str] sub_clusters_json: The child instance json string of the globalView instance.
+        :param pulumi.Input[_builtins.str] sub_clusters_json: The child instance JSON string of the globalView instance. Each element in the JSON array describes a child Prometheus instance:
+               - `clusterId`: The ID of the child Prometheus instance.
+               - `regionId`: The region ID of the child instance.
+               - `sourceName`: The name of the child instance.
+               - `sourceType`: The source type, for example `AlibabaPrometheus`.
+               - `userId`: The ID of the account that owns the child instance.
+               - `dataSource`: The data source of the child instance.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC. This parameter is required, if you set `cluster_type` to `ecs` or `aliyun-cs`(ASK instance).
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of the VSwitch. This parameter is required, if you set `cluster_type` to `ecs` or `aliyun-cs`(ASK instance).
@@ -697,7 +727,13 @@ class Prometheus(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] payment_type: The billing method. Valid values: `POSTPAY` (pay-as-you-go based on the amount of reported metrics), `POSTPAY_GB` (pay-as-you-go based on the amount of written metrics).
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[_builtins.str] security_group_id: The ID of the security group. This parameter is required, if you set `cluster_type` to `ecs` or `aliyun-cs`(ASK instance).
-        :param pulumi.Input[_builtins.str] sub_clusters_json: The child instance json string of the globalView instance.
+        :param pulumi.Input[_builtins.str] sub_clusters_json: The child instance JSON string of the globalView instance. Each element in the JSON array describes a child Prometheus instance:
+               - `clusterId`: The ID of the child Prometheus instance.
+               - `regionId`: The region ID of the child instance.
+               - `sourceName`: The name of the child instance.
+               - `sourceType`: The source type, for example `AlibabaPrometheus`.
+               - `userId`: The ID of the account that owns the child instance.
+               - `dataSource`: The data source of the child instance.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC. This parameter is required, if you set `cluster_type` to `ecs` or `aliyun-cs`(ASK instance).
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of the VSwitch. This parameter is required, if you set `cluster_type` to `ecs` or `aliyun-cs`(ASK instance).
@@ -829,7 +865,13 @@ class Prometheus(pulumi.CustomResource):
     @pulumi.getter(name="subClustersJson")
     def sub_clusters_json(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The child instance json string of the globalView instance.
+        The child instance JSON string of the globalView instance. Each element in the JSON array describes a child Prometheus instance:
+        - `clusterId`: The ID of the child Prometheus instance.
+        - `regionId`: The region ID of the child instance.
+        - `sourceName`: The name of the child instance.
+        - `sourceType`: The source type, for example `AlibabaPrometheus`.
+        - `userId`: The ID of the account that owns the child instance.
+        - `dataSource`: The data source of the child instance.
         """
         return pulumi.get(self, "sub_clusters_json")
 

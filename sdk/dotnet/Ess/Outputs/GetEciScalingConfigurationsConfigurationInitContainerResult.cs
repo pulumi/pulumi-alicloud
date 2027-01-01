@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Ess.Outputs
     public sealed class GetEciScalingConfigurationsConfigurationInitContainerResult
     {
         /// <summary>
-        /// Arguments passed to the init container.
+        /// (List) Arguments passed to the init container.
         /// </summary>
         public readonly ImmutableArray<string> Args;
         /// <summary>
-        /// Commands run by the init container.
+        /// (List) Commands run by the init container.
         /// </summary>
         public readonly ImmutableArray<string> Commands;
         /// <summary>
-        /// CPU size.
+        /// (Float) CPU size.
         /// </summary>
         public readonly double Cpu;
         /// <summary>
@@ -30,23 +30,23 @@ namespace Pulumi.AliCloud.Ess.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEciScalingConfigurationsConfigurationInitContainerEnvironmentVarResult> EnvironmentVars;
         /// <summary>
-        /// Number of GPUs.
+        /// (Int) Number of GPUs.
         /// </summary>
         public readonly int Gpu;
         /// <summary>
-        /// Init container image.
+        /// (String) Init container image.
         /// </summary>
         public readonly string Image;
         /// <summary>
-        /// Image pull policy.
+        /// (String) Image pull policy.
         /// </summary>
         public readonly string ImagePullPolicy;
         /// <summary>
-        /// Memory size.
+        /// (Float) Memory size.
         /// </summary>
         public readonly double Memory;
         /// <summary>
-        /// Name of the volume.
+        /// (String) Name of the volume.
         /// </summary>
         public readonly string Name;
         /// <summary>
@@ -54,15 +54,15 @@ namespace Pulumi.AliCloud.Ess.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEciScalingConfigurationsConfigurationInitContainerPortResult> Ports;
         /// <summary>
-        /// Linux capabilities to add.
+        /// (List) Linux capabilities to add.
         /// </summary>
         public readonly ImmutableArray<string> SecurityContextCapabilityAdds;
         /// <summary>
-        /// Whether the root file system is read-only.
+        /// (Bool) Whether the root file system is read-only.
         /// </summary>
         public readonly bool SecurityContextReadOnlyRootFileSystem;
         /// <summary>
-        /// UID to run the container as.
+        /// (Int) UID to run the container as.
         /// </summary>
         public readonly int SecurityContextRunAsUser;
         /// <summary>
@@ -70,7 +70,7 @@ namespace Pulumi.AliCloud.Ess.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEciScalingConfigurationsConfigurationInitContainerVolumeMountResult> VolumeMounts;
         /// <summary>
-        /// Working directory.
+        /// (String) Working directory.
         /// </summary>
         public readonly string WorkingDir;
 

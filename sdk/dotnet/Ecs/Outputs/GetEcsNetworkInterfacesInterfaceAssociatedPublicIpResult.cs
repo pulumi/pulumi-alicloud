@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Ecs.Outputs
     public sealed class GetEcsNetworkInterfacesInterfaceAssociatedPublicIpResult
     {
         /// <summary>
-        /// The EIP of the ENI.
+        /// (String) The EIP of the ENI.
         /// </summary>
         public readonly string PublicIpAddress;
 

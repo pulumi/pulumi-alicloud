@@ -85,7 +85,9 @@ namespace Pulumi.AliCloud.PolarDB
     public partial class Database : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The name of the account that is authorized to access the database. **NOTE:** From version 1.265.0, `AccountName` can be modified. However, only PolarDB for PostgreSQL (Compatible with Oracle) and PolarDB for PostgreSQL cluster can be modified.
+        /// The name of the account that is authorized to access the database.
+        /// 
+        /// &gt; **NOTE:** From version 1.265.0, `AccountName` can be modified. However, only PolarDB for PostgreSQL (Compatible with Oracle) and PolarDB for PostgreSQL cluster can be modified.
         /// </summary>
         [Output("accountName")]
         public Output<string> AccountName { get; private set; } = null!;
@@ -98,6 +100,7 @@ namespace Pulumi.AliCloud.PolarDB
 
         /// <summary>
         /// The language that defines the collation rules in the database.
+        /// 
         /// &gt; **NOTE:** The locale must be compatible with the character set set set by `CharacterSetName`. This parameter is required for a PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL cluster. This parameter is optional for a PolarDB for MySQL cluster.
         /// </summary>
         [Output("collate")]
@@ -105,6 +108,7 @@ namespace Pulumi.AliCloud.PolarDB
 
         /// <summary>
         /// The language that indicates the character type of the database.
+        /// 
         /// &gt; **NOTE:** The language must be compatible with the character set that is specified by `CharacterSetName`. The value that you specify must be the same as the value of `Collate`. This parameter is required for PolarDB for PostgreSQL (Compatible with Oracle) clusters or PolarDB for PostgreSQL clusters. This parameter is optional for PolarDB for MySQL clusters.This parameter is required for a PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL cluster. This parameter is optional for a PolarDB for MySQL cluster.
         /// </summary>
         [Output("ctype")]
@@ -131,7 +135,7 @@ namespace Pulumi.AliCloud.PolarDB
         public Output<string> DbName { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.265.0) The state of the database.
+        /// (String, Available since v1.265.0) The state of the database.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -183,7 +187,9 @@ namespace Pulumi.AliCloud.PolarDB
     public sealed class DatabaseArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The name of the account that is authorized to access the database. **NOTE:** From version 1.265.0, `AccountName` can be modified. However, only PolarDB for PostgreSQL (Compatible with Oracle) and PolarDB for PostgreSQL cluster can be modified.
+        /// The name of the account that is authorized to access the database.
+        /// 
+        /// &gt; **NOTE:** From version 1.265.0, `AccountName` can be modified. However, only PolarDB for PostgreSQL (Compatible with Oracle) and PolarDB for PostgreSQL cluster can be modified.
         /// </summary>
         [Input("accountName")]
         public Input<string>? AccountName { get; set; }
@@ -196,6 +202,7 @@ namespace Pulumi.AliCloud.PolarDB
 
         /// <summary>
         /// The language that defines the collation rules in the database.
+        /// 
         /// &gt; **NOTE:** The locale must be compatible with the character set set set by `CharacterSetName`. This parameter is required for a PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL cluster. This parameter is optional for a PolarDB for MySQL cluster.
         /// </summary>
         [Input("collate")]
@@ -203,6 +210,7 @@ namespace Pulumi.AliCloud.PolarDB
 
         /// <summary>
         /// The language that indicates the character type of the database.
+        /// 
         /// &gt; **NOTE:** The language must be compatible with the character set that is specified by `CharacterSetName`. The value that you specify must be the same as the value of `Collate`. This parameter is required for PolarDB for PostgreSQL (Compatible with Oracle) clusters or PolarDB for PostgreSQL clusters. This parameter is optional for PolarDB for MySQL clusters.This parameter is required for a PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL cluster. This parameter is optional for a PolarDB for MySQL cluster.
         /// </summary>
         [Input("ctype")]
@@ -237,7 +245,9 @@ namespace Pulumi.AliCloud.PolarDB
     public sealed class DatabaseState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The name of the account that is authorized to access the database. **NOTE:** From version 1.265.0, `AccountName` can be modified. However, only PolarDB for PostgreSQL (Compatible with Oracle) and PolarDB for PostgreSQL cluster can be modified.
+        /// The name of the account that is authorized to access the database.
+        /// 
+        /// &gt; **NOTE:** From version 1.265.0, `AccountName` can be modified. However, only PolarDB for PostgreSQL (Compatible with Oracle) and PolarDB for PostgreSQL cluster can be modified.
         /// </summary>
         [Input("accountName")]
         public Input<string>? AccountName { get; set; }
@@ -250,6 +260,7 @@ namespace Pulumi.AliCloud.PolarDB
 
         /// <summary>
         /// The language that defines the collation rules in the database.
+        /// 
         /// &gt; **NOTE:** The locale must be compatible with the character set set set by `CharacterSetName`. This parameter is required for a PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL cluster. This parameter is optional for a PolarDB for MySQL cluster.
         /// </summary>
         [Input("collate")]
@@ -257,6 +268,7 @@ namespace Pulumi.AliCloud.PolarDB
 
         /// <summary>
         /// The language that indicates the character type of the database.
+        /// 
         /// &gt; **NOTE:** The language must be compatible with the character set that is specified by `CharacterSetName`. The value that you specify must be the same as the value of `Collate`. This parameter is required for PolarDB for PostgreSQL (Compatible with Oracle) clusters or PolarDB for PostgreSQL clusters. This parameter is optional for PolarDB for MySQL clusters.This parameter is required for a PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL cluster. This parameter is optional for a PolarDB for MySQL cluster.
         /// </summary>
         [Input("ctype")]
@@ -283,7 +295,7 @@ namespace Pulumi.AliCloud.PolarDB
         public Input<string>? DbName { get; set; }
 
         /// <summary>
-        /// (Available since v1.265.0) The state of the database.
+        /// (String, Available since v1.265.0) The state of the database.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Ecs.Outputs
     public sealed class GetAutoSnapshotPoliciesPolicyTargetTagResult
     {
         /// <summary>
-        /// The key of the target tag.
+        /// (String) The key of the target tag.
         /// </summary>
         public readonly string TagKey;
         /// <summary>
-        /// The value of the target tag.
+        /// (String) The value of the target tag.
         /// </summary>
         public readonly string TagValue;
 

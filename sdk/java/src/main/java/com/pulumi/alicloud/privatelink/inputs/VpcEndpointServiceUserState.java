@@ -47,14 +47,14 @@ public final class VpcEndpointServiceUserState extends com.pulumi.resources.Reso
     }
 
     /**
-     * The whitelist in the format of ARN.
+     * The whitelist in the format of ARN. Use `*` to add every Alibaba Cloud account. You must specify one of `userId` and `userArn`.
      * 
      */
     @Import(name="userArn")
     private @Nullable Output<String> userArn;
 
     /**
-     * @return The whitelist in the format of ARN.
+     * @return The whitelist in the format of ARN. Use `*` to add every Alibaba Cloud account. You must specify one of `userId` and `userArn`.
      * 
      */
     public Optional<Output<String>> userArn() {
@@ -62,14 +62,18 @@ public final class VpcEndpointServiceUserState extends com.pulumi.resources.Reso
     }
 
     /**
-     * The ID of the Alibaba Cloud account in the whitelist of the endpoint service.
+     * The ID of the Alibaba Cloud account in the whitelist of the endpoint service. You must specify one of `userId` and `userArn`.
+     * 
+     * &gt; **NOTE:** Account-level ARNs such as `acs:ram:*:&lt;account_id&gt;:*` are normalized by the service into `userId` entries: `userId` is backfilled after creation and the two forms whitelist the same account. Pure ARN entries such as `*` have no `userId`, which stays empty. Changing `userArn` replaces the whitelist entry: the old entry is removed and the new one is added in the same update. Removing `userArn` from the configuration does not remove the member: the attribute is Optional + Computed, so clearing it produces no diff and the entry is kept as-is.
      * 
      */
     @Import(name="userId")
     private @Nullable Output<String> userId;
 
     /**
-     * @return The ID of the Alibaba Cloud account in the whitelist of the endpoint service.
+     * @return The ID of the Alibaba Cloud account in the whitelist of the endpoint service. You must specify one of `userId` and `userArn`.
+     * 
+     * &gt; **NOTE:** Account-level ARNs such as `acs:ram:*:&lt;account_id&gt;:*` are normalized by the service into `userId` entries: `userId` is backfilled after creation and the two forms whitelist the same account. Pure ARN entries such as `*` have no `userId`, which stays empty. Changing `userArn` replaces the whitelist entry: the old entry is removed and the new one is added in the same update. Removing `userArn` from the configuration does not remove the member: the attribute is Optional + Computed, so clearing it produces no diff and the entry is kept as-is.
      * 
      */
     public Optional<Output<String>> userId() {
@@ -146,7 +150,7 @@ public final class VpcEndpointServiceUserState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param userArn The whitelist in the format of ARN.
+         * @param userArn The whitelist in the format of ARN. Use `*` to add every Alibaba Cloud account. You must specify one of `userId` and `userArn`.
          * 
          * @return builder
          * 
@@ -157,7 +161,7 @@ public final class VpcEndpointServiceUserState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param userArn The whitelist in the format of ARN.
+         * @param userArn The whitelist in the format of ARN. Use `*` to add every Alibaba Cloud account. You must specify one of `userId` and `userArn`.
          * 
          * @return builder
          * 
@@ -167,7 +171,9 @@ public final class VpcEndpointServiceUserState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param userId The ID of the Alibaba Cloud account in the whitelist of the endpoint service.
+         * @param userId The ID of the Alibaba Cloud account in the whitelist of the endpoint service. You must specify one of `userId` and `userArn`.
+         * 
+         * &gt; **NOTE:** Account-level ARNs such as `acs:ram:*:&lt;account_id&gt;:*` are normalized by the service into `userId` entries: `userId` is backfilled after creation and the two forms whitelist the same account. Pure ARN entries such as `*` have no `userId`, which stays empty. Changing `userArn` replaces the whitelist entry: the old entry is removed and the new one is added in the same update. Removing `userArn` from the configuration does not remove the member: the attribute is Optional + Computed, so clearing it produces no diff and the entry is kept as-is.
          * 
          * @return builder
          * 
@@ -178,7 +184,9 @@ public final class VpcEndpointServiceUserState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param userId The ID of the Alibaba Cloud account in the whitelist of the endpoint service.
+         * @param userId The ID of the Alibaba Cloud account in the whitelist of the endpoint service. You must specify one of `userId` and `userArn`.
+         * 
+         * &gt; **NOTE:** Account-level ARNs such as `acs:ram:*:&lt;account_id&gt;:*` are normalized by the service into `userId` entries: `userId` is backfilled after creation and the two forms whitelist the same account. Pure ARN entries such as `*` have no `userId`, which stays empty. Changing `userArn` replaces the whitelist entry: the old entry is removed and the new one is added in the same update. Removing `userArn` from the configuration does not remove the member: the attribute is Optional + Computed, so clearing it produces no diff and the entry is kept as-is.
          * 
          * @return builder
          * 

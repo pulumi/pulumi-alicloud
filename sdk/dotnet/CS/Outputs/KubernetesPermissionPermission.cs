@@ -26,7 +26,7 @@ namespace Pulumi.AliCloud.CS.Outputs
         /// </summary>
         public readonly bool? IsRamRole;
         /// <summary>
-        /// The namespace to which the permissions are scoped. This parameter is required only if you set RoleType to namespace.
+        /// The namespace to which the permissions are scoped. This parameter is required only if you set `RoleType` to namespace.
         /// </summary>
         public readonly string? Namespace;
         /// <summary>

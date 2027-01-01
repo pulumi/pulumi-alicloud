@@ -13,13 +13,13 @@ namespace Pulumi.AliCloud.Apig.Inputs
     public sealed class GatewayLoadBalancerPortGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The port number of the load balancer listener.
+        /// (Int) The port number of the load balancer listener.
         /// </summary>
         [Input("port")]
         public Input<int>? Port { get; set; }
 
         /// <summary>
-        /// The protocol of the load balancer listener.
+        /// (String) The protocol of the load balancer listener.
         /// </summary>
         [Input("protocol")]
         public Input<string>? Protocol { get; set; }

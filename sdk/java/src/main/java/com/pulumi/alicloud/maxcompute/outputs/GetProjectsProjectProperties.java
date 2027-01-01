@@ -15,27 +15,27 @@ import java.util.Objects;
 @CustomType
 public final class GetProjectsProjectProperties {
     /**
-     * @return Whether to allow full table scan. Default: false.
+     * @return (Bool) Whether to allow full table scan. Default: `false`.
      * 
      */
     private Boolean allowFullScan;
     /**
-     * @return Whether to turn on Decimal2.0.
+     * @return (Bool) Whether to turn on Decimal2.0.
      * 
      */
     private Boolean enableDecimal2;
     /**
-     * @return Storage encryption. For details, see [Storage Encryption](https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/storage-encryption)&gt; **NOTE :**:To enable storage encryption, you need to modify the parameters of the basic attributes of the MaxCompute project. This operation permission is authenticated by RAM, and you need to have the Super_Administrator role permission of the corresponding project.To configure the permissions and IP whitelist parameters of the MaxCompute project, you must have the management permissions (Admin) of the corresponding project, including Super_Administrator, Admin, or custom management permissions. For more information, see the project management permissions list.You can turn on storage encryption only for projects that have not turned on storage encryption. For projects that have turned on storage encryption, you cannot turn off storage encryption or change the encryption algorithm.
+     * @return Storage encryption. For details, see [Storage Encryption](https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/storage-encryption)-&gt;
      * 
      */
     private GetProjectsProjectPropertiesEncryption encryption;
     /**
-     * @return Set the number of days to retain backup data. During this time, you can restore the current version to any backup version. The value range of days is [0,30], and the default value is 1. 0 means backup is turned off.The effective policy after adjusting the backup cycle is:Extend the backup cycle: The new backup cycle takes effect on the same day.Shorten the backup cycle: The system will automatically delete backup data that has exceeded the retention cycle.
+     * @return (Int) Set the number of days to retain backup data. During this time, you can restore the current version to any backup version. The value range of days is [0,30], and the default value is 1. 0 means backup is turned off.The effective policy after adjusting the backup cycle is:Extend the backup cycle: The new backup cycle takes effect on the same day.Shorten the backup cycle: The system will automatically delete backup data that has exceeded the retention cycle.
      * 
      */
     private Integer retentionDays;
     /**
-     * @return Set the maximum threshold of single SQL consumption, that is, set the ODPS. SQL. metering.value.max attribute. For details, see [Consumption Monitoring Alarm](https://www.alibabacloud.com/help/en/maxcompute/product-overview/consumption-control).Unit: scan volume (GB)* complexity.
+     * @return (String) Set the maximum threshold of single SQL consumption, that is, set the ODPS. SQL. metering.value.max attribute. For details, see [Consumption Monitoring Alarm](https://www.alibabacloud.com/help/en/maxcompute/product-overview/consumption-control).Unit: scan volume (GB)* complexity.
      * 
      */
     private String sqlMeteringMax;
@@ -45,47 +45,47 @@ public final class GetProjectsProjectProperties {
      */
     private GetProjectsProjectPropertiesTableLifecycle tableLifecycle;
     /**
-     * @return Project time zone, example value: Asia/Shanghai.
+     * @return (String) Project time zone, example value: Asia/Shanghai.
      * 
      */
     private String timezone;
     /**
-     * @return Data type version. Value:(1/2/hive)1: The original MaxCompute type system.2: New type system introduced by MaxCompute 2.0.hive: the type system of the Hive compatibility mode introduced by MaxCompute 2.0.
+     * @return (String) Data type version. Value:(1/2/hive)1: The original MaxCompute type system.2: New type system introduced by MaxCompute 2.0.hive: the type system of the Hive compatibility mode introduced by MaxCompute 2.0.
      * 
      */
     private String typeSystem;
 
     private GetProjectsProjectProperties() {}
     /**
-     * @return Whether to allow full table scan. Default: false.
+     * @return (Bool) Whether to allow full table scan. Default: `false`.
      * 
      */
     public Boolean allowFullScan() {
         return this.allowFullScan;
     }
     /**
-     * @return Whether to turn on Decimal2.0.
+     * @return (Bool) Whether to turn on Decimal2.0.
      * 
      */
     public Boolean enableDecimal2() {
         return this.enableDecimal2;
     }
     /**
-     * @return Storage encryption. For details, see [Storage Encryption](https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/storage-encryption)&gt; **NOTE :**:To enable storage encryption, you need to modify the parameters of the basic attributes of the MaxCompute project. This operation permission is authenticated by RAM, and you need to have the Super_Administrator role permission of the corresponding project.To configure the permissions and IP whitelist parameters of the MaxCompute project, you must have the management permissions (Admin) of the corresponding project, including Super_Administrator, Admin, or custom management permissions. For more information, see the project management permissions list.You can turn on storage encryption only for projects that have not turned on storage encryption. For projects that have turned on storage encryption, you cannot turn off storage encryption or change the encryption algorithm.
+     * @return Storage encryption. For details, see [Storage Encryption](https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/storage-encryption)-&gt;
      * 
      */
     public GetProjectsProjectPropertiesEncryption encryption() {
         return this.encryption;
     }
     /**
-     * @return Set the number of days to retain backup data. During this time, you can restore the current version to any backup version. The value range of days is [0,30], and the default value is 1. 0 means backup is turned off.The effective policy after adjusting the backup cycle is:Extend the backup cycle: The new backup cycle takes effect on the same day.Shorten the backup cycle: The system will automatically delete backup data that has exceeded the retention cycle.
+     * @return (Int) Set the number of days to retain backup data. During this time, you can restore the current version to any backup version. The value range of days is [0,30], and the default value is 1. 0 means backup is turned off.The effective policy after adjusting the backup cycle is:Extend the backup cycle: The new backup cycle takes effect on the same day.Shorten the backup cycle: The system will automatically delete backup data that has exceeded the retention cycle.
      * 
      */
     public Integer retentionDays() {
         return this.retentionDays;
     }
     /**
-     * @return Set the maximum threshold of single SQL consumption, that is, set the ODPS. SQL. metering.value.max attribute. For details, see [Consumption Monitoring Alarm](https://www.alibabacloud.com/help/en/maxcompute/product-overview/consumption-control).Unit: scan volume (GB)* complexity.
+     * @return (String) Set the maximum threshold of single SQL consumption, that is, set the ODPS. SQL. metering.value.max attribute. For details, see [Consumption Monitoring Alarm](https://www.alibabacloud.com/help/en/maxcompute/product-overview/consumption-control).Unit: scan volume (GB)* complexity.
      * 
      */
     public String sqlMeteringMax() {
@@ -99,14 +99,14 @@ public final class GetProjectsProjectProperties {
         return this.tableLifecycle;
     }
     /**
-     * @return Project time zone, example value: Asia/Shanghai.
+     * @return (String) Project time zone, example value: Asia/Shanghai.
      * 
      */
     public String timezone() {
         return this.timezone;
     }
     /**
-     * @return Data type version. Value:(1/2/hive)1: The original MaxCompute type system.2: New type system introduced by MaxCompute 2.0.hive: the type system of the Hive compatibility mode introduced by MaxCompute 2.0.
+     * @return (String) Data type version. Value:(1/2/hive)1: The original MaxCompute type system.2: New type system introduced by MaxCompute 2.0.hive: the type system of the Hive compatibility mode introduced by MaxCompute 2.0.
      * 
      */
     public String typeSystem() {

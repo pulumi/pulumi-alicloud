@@ -71,13 +71,15 @@ type Routine struct {
 	Code pulumi.StringPtrOutput `pulumi:"code"`
 	// The description attached to the committed code version.
 	CodeDescription pulumi.StringPtrOutput `pulumi:"codeDescription"`
-	// The time when the routine was created.
+	// (String) The time when the routine was created.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The environment whose environment variables are bundled when committing the code version. Valid values: `staging`, `production`. If not set, no environment variables are bundled.
 	DeployEnv pulumi.StringPtrOutput `pulumi:"deployEnv"`
 	// The description of the routine.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// The most recent committed code version of the routine.
+	// Specifies whether the routine contains Assets files. If not set, the value returned by the service is used. Changing this property forces a new resource to be created.
+	HasAssets pulumi.BoolOutput `pulumi:"hasAssets"`
+	// (String) The most recent committed code version of the routine.
 	LatestCodeVersion pulumi.StringOutput `pulumi:"latestCodeVersion"`
 	// Routine Name, which must be unique in the same account.
 	Name pulumi.StringOutput `pulumi:"name"`
@@ -117,13 +119,15 @@ type routineState struct {
 	Code *string `pulumi:"code"`
 	// The description attached to the committed code version.
 	CodeDescription *string `pulumi:"codeDescription"`
-	// The time when the routine was created.
+	// (String) The time when the routine was created.
 	CreateTime *string `pulumi:"createTime"`
 	// The environment whose environment variables are bundled when committing the code version. Valid values: `staging`, `production`. If not set, no environment variables are bundled.
 	DeployEnv *string `pulumi:"deployEnv"`
 	// The description of the routine.
 	Description *string `pulumi:"description"`
-	// The most recent committed code version of the routine.
+	// Specifies whether the routine contains Assets files. If not set, the value returned by the service is used. Changing this property forces a new resource to be created.
+	HasAssets *bool `pulumi:"hasAssets"`
+	// (String) The most recent committed code version of the routine.
 	LatestCodeVersion *string `pulumi:"latestCodeVersion"`
 	// Routine Name, which must be unique in the same account.
 	Name *string `pulumi:"name"`
@@ -134,13 +138,15 @@ type RoutineState struct {
 	Code pulumi.StringPtrInput
 	// The description attached to the committed code version.
 	CodeDescription pulumi.StringPtrInput
-	// The time when the routine was created.
+	// (String) The time when the routine was created.
 	CreateTime pulumi.StringPtrInput
 	// The environment whose environment variables are bundled when committing the code version. Valid values: `staging`, `production`. If not set, no environment variables are bundled.
 	DeployEnv pulumi.StringPtrInput
 	// The description of the routine.
 	Description pulumi.StringPtrInput
-	// The most recent committed code version of the routine.
+	// Specifies whether the routine contains Assets files. If not set, the value returned by the service is used. Changing this property forces a new resource to be created.
+	HasAssets pulumi.BoolPtrInput
+	// (String) The most recent committed code version of the routine.
 	LatestCodeVersion pulumi.StringPtrInput
 	// Routine Name, which must be unique in the same account.
 	Name pulumi.StringPtrInput
@@ -165,6 +171,8 @@ type routineArgs struct {
 	DeployEnv *string `pulumi:"deployEnv"`
 	// The description of the routine.
 	Description *string `pulumi:"description"`
+	// Specifies whether the routine contains Assets files. If not set, the value returned by the service is used. Changing this property forces a new resource to be created.
+	HasAssets *bool `pulumi:"hasAssets"`
 	// Routine Name, which must be unique in the same account.
 	Name *string `pulumi:"name"`
 }
@@ -179,6 +187,8 @@ type RoutineArgs struct {
 	DeployEnv pulumi.StringPtrInput
 	// The description of the routine.
 	Description pulumi.StringPtrInput
+	// Specifies whether the routine contains Assets files. If not set, the value returned by the service is used. Changing this property forces a new resource to be created.
+	HasAssets pulumi.BoolPtrInput
 	// Routine Name, which must be unique in the same account.
 	Name pulumi.StringPtrInput
 }
@@ -280,7 +290,7 @@ func (o RoutineOutput) CodeDescription() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Routine) pulumi.StringPtrOutput { return v.CodeDescription }).(pulumi.StringPtrOutput)
 }
 
-// The time when the routine was created.
+// (String) The time when the routine was created.
 func (o RoutineOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Routine) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -295,7 +305,12 @@ func (o RoutineOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Routine) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// The most recent committed code version of the routine.
+// Specifies whether the routine contains Assets files. If not set, the value returned by the service is used. Changing this property forces a new resource to be created.
+func (o RoutineOutput) HasAssets() pulumi.BoolOutput {
+	return o.ApplyT(func(v *Routine) pulumi.BoolOutput { return v.HasAssets }).(pulumi.BoolOutput)
+}
+
+// (String) The most recent committed code version of the routine.
 func (o RoutineOutput) LatestCodeVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *Routine) pulumi.StringOutput { return v.LatestCodeVersion }).(pulumi.StringOutput)
 }

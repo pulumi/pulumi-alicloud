@@ -123,15 +123,15 @@ type GetPoliciesResult struct {
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// (Available since v1.42.0) A list of Policy names.
+	// (List, Available since v1.42.0) A list of Policy names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of Policy. Each element contains the following attributes:
+	// A list of Policy.
 	Policies []GetPoliciesPolicy `pulumi:"policies"`
 	RoleName *string             `pulumi:"roleName"`
-	// (Available since v1.262.1) The tags of the Policy.
+	// (Map, Available since v1.262.1) The tags of the Policy.
 	Tags map[string]string `pulumi:"tags"`
-	// The type of the policy.
+	// (String) The type of the policy.
 	Type     *string `pulumi:"type"`
 	UserName *string `pulumi:"userName"`
 }
@@ -203,7 +203,7 @@ func (o GetPoliciesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetPoliciesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// (Available since v1.42.0) A list of Policy names.
+// (List, Available since v1.42.0) A list of Policy names.
 func (o GetPoliciesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetPoliciesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -212,7 +212,7 @@ func (o GetPoliciesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetPoliciesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of Policy. Each element contains the following attributes:
+// A list of Policy.
 func (o GetPoliciesResultOutput) Policies() GetPoliciesPolicyArrayOutput {
 	return o.ApplyT(func(v GetPoliciesResult) []GetPoliciesPolicy { return v.Policies }).(GetPoliciesPolicyArrayOutput)
 }
@@ -221,12 +221,12 @@ func (o GetPoliciesResultOutput) RoleName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetPoliciesResult) *string { return v.RoleName }).(pulumi.StringPtrOutput)
 }
 
-// (Available since v1.262.1) The tags of the Policy.
+// (Map, Available since v1.262.1) The tags of the Policy.
 func (o GetPoliciesResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetPoliciesResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The type of the policy.
+// (String) The type of the policy.
 func (o GetPoliciesResultOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetPoliciesResult) *string { return v.Type }).(pulumi.StringPtrOutput)
 }

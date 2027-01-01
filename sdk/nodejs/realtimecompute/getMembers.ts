@@ -113,16 +113,16 @@ export interface GetMembersResult {
     readonly id: string;
     readonly ids: string[];
     /**
-     * A list of Members. Each element contains the following attributes:
+     * A list of Members.
      */
     readonly members: outputs.realtimecompute.GetMembersMember[];
     /**
-     * The name of the namespace.
+     * (String) The name of the namespace.
      */
     readonly namespace: string;
     readonly outputFile?: string;
     /**
-     * The workspace ID.
+     * (String) The workspace ID.
      */
     readonly resourceId: string;
 }

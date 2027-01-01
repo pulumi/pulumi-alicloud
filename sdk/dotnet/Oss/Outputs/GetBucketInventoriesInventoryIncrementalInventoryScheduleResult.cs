@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Oss.Outputs
     public sealed class GetBucketInventoriesInventoryIncrementalInventoryScheduleResult
     {
         /// <summary>
-        /// Period for manifest file export.
+        /// (String) Period for manifest file export.
         /// </summary>
         public readonly int Frequency;
 

@@ -202,11 +202,11 @@ namespace Pulumi.AliCloud.Vpn
     public sealed class GetConnectionsResult
     {
         /// <summary>
-        /// A list of VPN connections. Each element contains the following attributes:
+        /// A list of VPN connections.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetConnectionsConnectionResult> Connections;
         /// <summary>
-        /// The ID of the customer gateway in Tunnel.
+        /// (String) The ID of the customer gateway in Tunnel.
         /// </summary>
         public readonly string? CustomerGatewayId;
         /// <summary>
@@ -214,17 +214,17 @@ namespace Pulumi.AliCloud.Vpn
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// (Optional) IDs of the VPN connections.
+        /// (List) IDs of the VPN connections.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// (Optional) names of the VPN connections.
+        /// (List) Names of the VPN connections.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// ID of the VPN gateway.
+        /// (String) ID of the VPN gateway.
         /// </summary>
         public readonly string? VpnGatewayId;
 

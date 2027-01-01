@@ -168,16 +168,16 @@ namespace Pulumi.AliCloud.Mns
         public readonly string Id;
         public readonly string? NamePrefix;
         /// <summary>
-        /// A list of subscription names.
+        /// (List) A list of subscription names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of subscriptions. Each element contains the following attributes:
+        /// A list of subscriptions.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetTopicSubscriptionsSubscriptionResult> Subscriptions;
         /// <summary>
-        /// The topic which The subscription belongs to was named with the name.
+        /// (String) The topic which The subscription belongs to was named with the name.
         /// </summary>
         public readonly string TopicName;
 

@@ -20,29 +20,29 @@ public final class GetTunnelsResult {
      */
     private String id;
     /**
-     * @return A list of tunnel IDs.
+     * @return (List) A list of tunnel IDs.
      * 
      */
     private List<String> ids;
     /**
-     * @return The OTS instance name.
+     * @return (String) The OTS instance name.
      * 
      */
     private String instanceName;
     private @Nullable String nameRegex;
     /**
-     * @return A list of tunnel names.
+     * @return (List) A list of tunnel names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The table name of the OTS which could not be changed.
+     * @return (String) The table name of the OTS which could not be changed.
      * 
      */
     private String tableName;
     /**
-     * @return A list of tunnels. Each element contains the following attributes:
+     * @return A list of tunnels.
      * 
      */
     private List<GetTunnelsTunnel> tunnels;
@@ -56,14 +56,14 @@ public final class GetTunnelsResult {
         return this.id;
     }
     /**
-     * @return A list of tunnel IDs.
+     * @return (List) A list of tunnel IDs.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return The OTS instance name.
+     * @return (String) The OTS instance name.
      * 
      */
     public String instanceName() {
@@ -73,7 +73,7 @@ public final class GetTunnelsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of tunnel names.
+     * @return (List) A list of tunnel names.
      * 
      */
     public List<String> names() {
@@ -83,14 +83,14 @@ public final class GetTunnelsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The table name of the OTS which could not be changed.
+     * @return (String) The table name of the OTS which could not be changed.
      * 
      */
     public String tableName() {
         return this.tableName;
     }
     /**
-     * @return A list of tunnels. Each element contains the following attributes:
+     * @return A list of tunnels.
      * 
      */
     public List<GetTunnelsTunnel> tunnels() {

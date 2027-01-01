@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.EventBridge.Outputs
     public sealed class GetRulesRuleResult
     {
         /// <summary>
-        /// The description of rule.
+        /// (String) The description of rule.
         /// </summary>
         public readonly string Description;
         /// <summary>
@@ -22,19 +22,19 @@ namespace Pulumi.AliCloud.EventBridge.Outputs
         /// </summary>
         public readonly string EventBusName;
         /// <summary>
-        /// The pattern to match interested events.
+        /// (String) The pattern to match interested events.
         /// </summary>
         public readonly string FilterPattern;
         /// <summary>
-        /// The ID of the Rule.
+        /// (String) The ID of the Rule.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The name of rule.
+        /// (String) The name of rule.
         /// </summary>
         public readonly string RuleName;
         /// <summary>
-        /// Rule status, either Enable or Disable.
+        /// Rule status, either Enable or Disable. Valid values: `DISABLE`, `ENABLE`.
         /// </summary>
         public readonly string Status;
         /// <summary>

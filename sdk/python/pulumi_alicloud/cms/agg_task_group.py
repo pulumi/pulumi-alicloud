@@ -38,11 +38,12 @@ class AggTaskGroupArgs:
         """
         The set of arguments for constructing a AggTaskGroup resource.
 
-        :param pulumi.Input[_builtins.str] agg_task_group_config: The configuration of the aggregation task group.
+        :param pulumi.Input[_builtins.str] agg_task_group_config: The configuration of the aggregation task group, in YAML. It contains a `groups` list; each group has a `name`, an `interval` (for example `60s`) and a `rules` list, and each rule has a `record` (the name of the aggregated metric, for example `node_namespace_pod:kube_pod_info:`) and an `expr` (the Prometheus expression that produces it).
         :param pulumi.Input[_builtins.str] agg_task_group_name: The name of the aggregation task group.
         :param pulumi.Input[_builtins.str] source_prometheus_id: The ID of the source Prometheus instance for the aggregation task group.
         :param pulumi.Input[_builtins.str] target_prometheus_id: The ID of the target Prometheus instance for the aggregation task group.
-        :param pulumi.Input[_builtins.str] agg_task_group_config_type: The type of the aggregation task group configuration.
+        :param pulumi.Input[_builtins.str] agg_task_group_config_type: The type of the aggregation task group configuration. Default value: `RecordingRuleYaml`. Supported values:
+               - `RecordingRuleYaml`: Open source Prometheus RecordingRule format.
         :param pulumi.Input[_builtins.str] cron_expr: The cron expression for scheduling when `schedule_mode` is set to `Cron`.
         :param pulumi.Input[_builtins.int] delay: The fixed delay for scheduling.
         :param pulumi.Input[_builtins.str] description: The description of the aggregation task group.
@@ -88,7 +89,7 @@ class AggTaskGroupArgs:
     @pulumi.getter(name="aggTaskGroupConfig")
     def agg_task_group_config(self) -> pulumi.Input[_builtins.str]:
         """
-        The configuration of the aggregation task group.
+        The configuration of the aggregation task group, in YAML. It contains a `groups` list; each group has a `name`, an `interval` (for example `60s`) and a `rules` list, and each rule has a `record` (the name of the aggregated metric, for example `node_namespace_pod:kube_pod_info:`) and an `expr` (the Prometheus expression that produces it).
         """
         return pulumi.get(self, "agg_task_group_config")
 
@@ -136,7 +137,8 @@ class AggTaskGroupArgs:
     @pulumi.getter(name="aggTaskGroupConfigType")
     def agg_task_group_config_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the aggregation task group configuration.
+        The type of the aggregation task group configuration. Default value: `RecordingRuleYaml`. Supported values:
+        - `RecordingRuleYaml`: Open source Prometheus RecordingRule format.
         """
         return pulumi.get(self, "agg_task_group_config_type")
 
@@ -301,9 +303,10 @@ class _AggTaskGroupState:
         """
         Input properties used for looking up and filtering AggTaskGroup resources.
 
-        :param pulumi.Input[_builtins.str] agg_task_group_config: The configuration of the aggregation task group.
-        :param pulumi.Input[_builtins.str] agg_task_group_config_type: The type of the aggregation task group configuration.
-        :param pulumi.Input[_builtins.str] agg_task_group_id: The ID of the aggregation task group.
+        :param pulumi.Input[_builtins.str] agg_task_group_config: The configuration of the aggregation task group, in YAML. It contains a `groups` list; each group has a `name`, an `interval` (for example `60s`) and a `rules` list, and each rule has a `record` (the name of the aggregated metric, for example `node_namespace_pod:kube_pod_info:`) and an `expr` (the Prometheus expression that produces it).
+        :param pulumi.Input[_builtins.str] agg_task_group_config_type: The type of the aggregation task group configuration. Default value: `RecordingRuleYaml`. Supported values:
+               - `RecordingRuleYaml`: Open source Prometheus RecordingRule format.
+        :param pulumi.Input[_builtins.str] agg_task_group_id: (String) The ID of the aggregation task group.
         :param pulumi.Input[_builtins.str] agg_task_group_name: The name of the aggregation task group.
         :param pulumi.Input[_builtins.str] cron_expr: The cron expression for scheduling when `schedule_mode` is set to `Cron`.
         :param pulumi.Input[_builtins.int] delay: The fixed delay for scheduling.
@@ -312,7 +315,7 @@ class _AggTaskGroupState:
         :param pulumi.Input[_builtins.int] max_run_time_in_seconds: The maximum retry time for an aggregation task.
         :param pulumi.Input[_builtins.bool] override_if_exists: Specifies whether to overwrite an existing resource with the same name.
         :param pulumi.Input[_builtins.str] precheck_string: The dry run configuration.
-        :param pulumi.Input[_builtins.str] region_id: The region ID.
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID.
         :param pulumi.Input[_builtins.str] schedule_mode: The scheduling mode. Valid values: `Cron` and `FixedRate`.
         :param pulumi.Input[_builtins.str] schedule_time_expr: The scheduling time expression.
         :param pulumi.Input[_builtins.str] source_prometheus_id: The ID of the source Prometheus instance for the aggregation task group.
@@ -361,7 +364,7 @@ class _AggTaskGroupState:
     @pulumi.getter(name="aggTaskGroupConfig")
     def agg_task_group_config(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The configuration of the aggregation task group.
+        The configuration of the aggregation task group, in YAML. It contains a `groups` list; each group has a `name`, an `interval` (for example `60s`) and a `rules` list, and each rule has a `record` (the name of the aggregated metric, for example `node_namespace_pod:kube_pod_info:`) and an `expr` (the Prometheus expression that produces it).
         """
         return pulumi.get(self, "agg_task_group_config")
 
@@ -373,7 +376,8 @@ class _AggTaskGroupState:
     @pulumi.getter(name="aggTaskGroupConfigType")
     def agg_task_group_config_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the aggregation task group configuration.
+        The type of the aggregation task group configuration. Default value: `RecordingRuleYaml`. Supported values:
+        - `RecordingRuleYaml`: Open source Prometheus RecordingRule format.
         """
         return pulumi.get(self, "agg_task_group_config_type")
 
@@ -385,7 +389,7 @@ class _AggTaskGroupState:
     @pulumi.getter(name="aggTaskGroupId")
     def agg_task_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the aggregation task group.
+        (String) The ID of the aggregation task group.
         """
         return pulumi.get(self, "agg_task_group_id")
 
@@ -493,7 +497,7 @@ class _AggTaskGroupState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The region ID.
+        (String) The region ID.
         """
         return pulumi.get(self, "region_id")
 
@@ -658,8 +662,9 @@ class AggTaskGroup(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] agg_task_group_config: The configuration of the aggregation task group.
-        :param pulumi.Input[_builtins.str] agg_task_group_config_type: The type of the aggregation task group configuration.
+        :param pulumi.Input[_builtins.str] agg_task_group_config: The configuration of the aggregation task group, in YAML. It contains a `groups` list; each group has a `name`, an `interval` (for example `60s`) and a `rules` list, and each rule has a `record` (the name of the aggregated metric, for example `node_namespace_pod:kube_pod_info:`) and an `expr` (the Prometheus expression that produces it).
+        :param pulumi.Input[_builtins.str] agg_task_group_config_type: The type of the aggregation task group configuration. Default value: `RecordingRuleYaml`. Supported values:
+               - `RecordingRuleYaml`: Open source Prometheus RecordingRule format.
         :param pulumi.Input[_builtins.str] agg_task_group_name: The name of the aggregation task group.
         :param pulumi.Input[_builtins.str] cron_expr: The cron expression for scheduling when `schedule_mode` is set to `Cron`.
         :param pulumi.Input[_builtins.int] delay: The fixed delay for scheduling.
@@ -841,9 +846,10 @@ class AggTaskGroup(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] agg_task_group_config: The configuration of the aggregation task group.
-        :param pulumi.Input[_builtins.str] agg_task_group_config_type: The type of the aggregation task group configuration.
-        :param pulumi.Input[_builtins.str] agg_task_group_id: The ID of the aggregation task group.
+        :param pulumi.Input[_builtins.str] agg_task_group_config: The configuration of the aggregation task group, in YAML. It contains a `groups` list; each group has a `name`, an `interval` (for example `60s`) and a `rules` list, and each rule has a `record` (the name of the aggregated metric, for example `node_namespace_pod:kube_pod_info:`) and an `expr` (the Prometheus expression that produces it).
+        :param pulumi.Input[_builtins.str] agg_task_group_config_type: The type of the aggregation task group configuration. Default value: `RecordingRuleYaml`. Supported values:
+               - `RecordingRuleYaml`: Open source Prometheus RecordingRule format.
+        :param pulumi.Input[_builtins.str] agg_task_group_id: (String) The ID of the aggregation task group.
         :param pulumi.Input[_builtins.str] agg_task_group_name: The name of the aggregation task group.
         :param pulumi.Input[_builtins.str] cron_expr: The cron expression for scheduling when `schedule_mode` is set to `Cron`.
         :param pulumi.Input[_builtins.int] delay: The fixed delay for scheduling.
@@ -852,7 +858,7 @@ class AggTaskGroup(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] max_run_time_in_seconds: The maximum retry time for an aggregation task.
         :param pulumi.Input[_builtins.bool] override_if_exists: Specifies whether to overwrite an existing resource with the same name.
         :param pulumi.Input[_builtins.str] precheck_string: The dry run configuration.
-        :param pulumi.Input[_builtins.str] region_id: The region ID.
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID.
         :param pulumi.Input[_builtins.str] schedule_mode: The scheduling mode. Valid values: `Cron` and `FixedRate`.
         :param pulumi.Input[_builtins.str] schedule_time_expr: The scheduling time expression.
         :param pulumi.Input[_builtins.str] source_prometheus_id: The ID of the source Prometheus instance for the aggregation task group.
@@ -930,7 +936,7 @@ class AggTaskGroup(pulumi.CustomResource):
     @pulumi.getter(name="aggTaskGroupConfig")
     def agg_task_group_config(self) -> pulumi.Output[_builtins.str]:
         """
-        The configuration of the aggregation task group.
+        The configuration of the aggregation task group, in YAML. It contains a `groups` list; each group has a `name`, an `interval` (for example `60s`) and a `rules` list, and each rule has a `record` (the name of the aggregated metric, for example `node_namespace_pod:kube_pod_info:`) and an `expr` (the Prometheus expression that produces it).
         """
         return pulumi.get(self, "agg_task_group_config")
 
@@ -938,7 +944,8 @@ class AggTaskGroup(pulumi.CustomResource):
     @pulumi.getter(name="aggTaskGroupConfigType")
     def agg_task_group_config_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The type of the aggregation task group configuration.
+        The type of the aggregation task group configuration. Default value: `RecordingRuleYaml`. Supported values:
+        - `RecordingRuleYaml`: Open source Prometheus RecordingRule format.
         """
         return pulumi.get(self, "agg_task_group_config_type")
 
@@ -946,7 +953,7 @@ class AggTaskGroup(pulumi.CustomResource):
     @pulumi.getter(name="aggTaskGroupId")
     def agg_task_group_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the aggregation task group.
+        (String) The ID of the aggregation task group.
         """
         return pulumi.get(self, "agg_task_group_id")
 
@@ -1018,7 +1025,7 @@ class AggTaskGroup(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The region ID.
+        (String) The region ID.
         """
         return pulumi.get(self, "region_id")
 

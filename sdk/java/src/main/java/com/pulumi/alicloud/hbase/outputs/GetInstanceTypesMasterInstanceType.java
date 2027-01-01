@@ -12,7 +12,7 @@ import java.util.Objects;
 @CustomType
 public final class GetInstanceTypesMasterInstanceType {
     /**
-     * @return Cpu size of the instance type.
+     * @return (Int) Cpu size of the instance type.
      * 
      */
     private Integer cpuSize;
@@ -22,14 +22,14 @@ public final class GetInstanceTypesMasterInstanceType {
      */
     private String instanceType;
     /**
-     * @return Mem size of the instance type.
+     * @return (Int) Mem size of the instance type.
      * 
      */
     private Integer memSize;
 
     private GetInstanceTypesMasterInstanceType() {}
     /**
-     * @return Cpu size of the instance type.
+     * @return (Int) Cpu size of the instance type.
      * 
      */
     public Integer cpuSize() {
@@ -43,7 +43,7 @@ public final class GetInstanceTypesMasterInstanceType {
         return this.instanceType;
     }
     /**
-     * @return Mem size of the instance type.
+     * @return (Int) Mem size of the instance type.
      * 
      */
     public Integer memSize() {

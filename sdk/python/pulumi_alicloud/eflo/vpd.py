@@ -29,7 +29,9 @@ class VpdArgs:
 
         :param pulumi.Input[_builtins.str] cidr: The CIDR block of the VPD.
         :param pulumi.Input[_builtins.str] vpd_name: The name of the VPD instance.
-        :param pulumi.Input[_builtins.str] resource_group_id: The Resource group ID. **NOTE:** From version 1.263.0, `resource_group_id` can be modified.
+        :param pulumi.Input[_builtins.str] resource_group_id: The Resource group ID.
+               
+               > **NOTE:** From version 1.263.0, `resource_group_id` can be modified.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] secondary_cidr_blocks: The additional CIDR block.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource.
         """
@@ -70,7 +72,9 @@ class VpdArgs:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Resource group ID. **NOTE:** From version 1.263.0, `resource_group_id` can be modified.
+        The Resource group ID.
+
+        > **NOTE:** From version 1.263.0, `resource_group_id` can be modified.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -119,12 +123,14 @@ class _VpdState:
         Input properties used for looking up and filtering Vpd resources.
 
         :param pulumi.Input[_builtins.str] cidr: The CIDR block of the VPD.
-        :param pulumi.Input[_builtins.str] create_time: The time when the activation code was created.
-        :param pulumi.Input[_builtins.str] gmt_modified: The time when the O&M task was modified.
-        :param pulumi.Input[_builtins.str] region_id: (Available since v1.263.0) The region ID.
-        :param pulumi.Input[_builtins.str] resource_group_id: The Resource group ID. **NOTE:** From version 1.263.0, `resource_group_id` can be modified.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the activation code was created.
+        :param pulumi.Input[_builtins.str] gmt_modified: (String) The time when the O&M task was modified.
+        :param pulumi.Input[_builtins.str] region_id: (String, Available since v1.263.0) The region ID.
+        :param pulumi.Input[_builtins.str] resource_group_id: The Resource group ID.
+               
+               > **NOTE:** From version 1.263.0, `resource_group_id` can be modified.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] secondary_cidr_blocks: The additional CIDR block.
-        :param pulumi.Input[_builtins.str] status: The current state of the instance.
+        :param pulumi.Input[_builtins.str] status: (String) The current state of the instance.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource.
         :param pulumi.Input[_builtins.str] vpd_name: The name of the VPD instance.
         """
@@ -163,7 +169,7 @@ class _VpdState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the activation code was created.
+        (String) The time when the activation code was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -175,7 +181,7 @@ class _VpdState:
     @pulumi.getter(name="gmtModified")
     def gmt_modified(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the O&M task was modified.
+        (String) The time when the O&M task was modified.
         """
         return pulumi.get(self, "gmt_modified")
 
@@ -187,7 +193,7 @@ class _VpdState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.263.0) The region ID.
+        (String, Available since v1.263.0) The region ID.
         """
         return pulumi.get(self, "region_id")
 
@@ -199,7 +205,9 @@ class _VpdState:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Resource group ID. **NOTE:** From version 1.263.0, `resource_group_id` can be modified.
+        The Resource group ID.
+
+        > **NOTE:** From version 1.263.0, `resource_group_id` can be modified.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -223,7 +231,7 @@ class _VpdState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The current state of the instance.
+        (String) The current state of the instance.
         """
         return pulumi.get(self, "status")
 
@@ -310,7 +318,9 @@ class Vpd(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] cidr: The CIDR block of the VPD.
-        :param pulumi.Input[_builtins.str] resource_group_id: The Resource group ID. **NOTE:** From version 1.263.0, `resource_group_id` can be modified.
+        :param pulumi.Input[_builtins.str] resource_group_id: The Resource group ID.
+               
+               > **NOTE:** From version 1.263.0, `resource_group_id` can be modified.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] secondary_cidr_blocks: The additional CIDR block.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource.
         :param pulumi.Input[_builtins.str] vpd_name: The name of the VPD instance.
@@ -429,12 +439,14 @@ class Vpd(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] cidr: The CIDR block of the VPD.
-        :param pulumi.Input[_builtins.str] create_time: The time when the activation code was created.
-        :param pulumi.Input[_builtins.str] gmt_modified: The time when the O&M task was modified.
-        :param pulumi.Input[_builtins.str] region_id: (Available since v1.263.0) The region ID.
-        :param pulumi.Input[_builtins.str] resource_group_id: The Resource group ID. **NOTE:** From version 1.263.0, `resource_group_id` can be modified.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the activation code was created.
+        :param pulumi.Input[_builtins.str] gmt_modified: (String) The time when the O&M task was modified.
+        :param pulumi.Input[_builtins.str] region_id: (String, Available since v1.263.0) The region ID.
+        :param pulumi.Input[_builtins.str] resource_group_id: The Resource group ID.
+               
+               > **NOTE:** From version 1.263.0, `resource_group_id` can be modified.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] secondary_cidr_blocks: The additional CIDR block.
-        :param pulumi.Input[_builtins.str] status: The current state of the instance.
+        :param pulumi.Input[_builtins.str] status: (String) The current state of the instance.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource.
         :param pulumi.Input[_builtins.str] vpd_name: The name of the VPD instance.
         """
@@ -489,7 +501,7 @@ class Vpd(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when the activation code was created.
+        (String) The time when the activation code was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -497,7 +509,7 @@ class Vpd(pulumi.CustomResource):
     @pulumi.getter(name="gmtModified")
     def gmt_modified(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when the O&M task was modified.
+        (String) The time when the O&M task was modified.
         """
         return pulumi.get(self, "gmt_modified")
 
@@ -505,7 +517,7 @@ class Vpd(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.263.0) The region ID.
+        (String, Available since v1.263.0) The region ID.
         """
         return pulumi.get(self, "region_id")
 
@@ -513,7 +525,9 @@ class Vpd(pulumi.CustomResource):
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The Resource group ID. **NOTE:** From version 1.263.0, `resource_group_id` can be modified.
+        The Resource group ID.
+
+        > **NOTE:** From version 1.263.0, `resource_group_id` can be modified.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -529,7 +543,7 @@ class Vpd(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The current state of the instance.
+        (String) The current state of the instance.
         """
         return pulumi.get(self, "status")
 

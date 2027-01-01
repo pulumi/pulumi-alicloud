@@ -59,6 +59,9 @@ class GetPatchBaselinesResult:
     @_builtins.property
     @pulumi.getter
     def baselines(self) -> Sequence['outputs.GetPatchBaselinesBaselineResult']:
+        """
+        A list of Oos Patch Baselines.
+        """
         return pulumi.get(self, "baselines")
 
     @_builtins.property
@@ -87,11 +90,17 @@ class GetPatchBaselinesResult:
     @_builtins.property
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
+        """
+        (List) A list of Patch Baseline names.
+        """
         return pulumi.get(self, "names")
 
     @_builtins.property
     @pulumi.getter(name="operationSystem")
     def operation_system(self) -> Optional[_builtins.str]:
+        """
+        (String) Operating system type.
+        """
         return pulumi.get(self, "operation_system")
 
     @_builtins.property
@@ -102,6 +111,9 @@ class GetPatchBaselinesResult:
     @_builtins.property
     @pulumi.getter(name="shareType")
     def share_type(self) -> Optional[_builtins.str]:
+        """
+        (String) Patch baseline sharing type.
+        """
         return pulumi.get(self, "share_type")
 
 
@@ -132,13 +144,13 @@ def get_patch_baselines(enable_details: Optional[_builtins.bool] = None,
     """
     This data source provides the Oos Patch Baselines of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.146.0+.
+    > **NOTE:** Available since v1.146.0.
 
 
     :param _builtins.bool enable_details: Default to `false`. Set it to `true` can output more details about resource attributes.
     :param Sequence[_builtins.str] ids: A list of Patch Baseline IDs. Its element value is same as Patch Baseline Name.
     :param _builtins.str name_regex: A regex string to filter results by Patch Baseline name.
-    :param _builtins.str operation_system: Operating system type. Valid values: `AliyunLinux`, `Anolis`, `CentOS`, `Debian`, `RedhatEnterpriseLinux`, `Ubuntu`, `Windows`.
+    :param _builtins.str operation_system: Operating system type. Valid values: `AliyunLinux`, `Anolis`, `CentOS`, `Centos`, `Debian`, `RedhatEnterpriseLinux`, `Ubuntu`, `Windows`.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str share_type: Patch baseline sharing type. Valid values: `Private`, `Public`.
     """
@@ -172,13 +184,13 @@ def get_patch_baselines_output(enable_details: pulumi.Input[Optional[_builtins.b
     """
     This data source provides the Oos Patch Baselines of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.146.0+.
+    > **NOTE:** Available since v1.146.0.
 
 
     :param _builtins.bool enable_details: Default to `false`. Set it to `true` can output more details about resource attributes.
     :param Sequence[_builtins.str] ids: A list of Patch Baseline IDs. Its element value is same as Patch Baseline Name.
     :param _builtins.str name_regex: A regex string to filter results by Patch Baseline name.
-    :param _builtins.str operation_system: Operating system type. Valid values: `AliyunLinux`, `Anolis`, `CentOS`, `Debian`, `RedhatEnterpriseLinux`, `Ubuntu`, `Windows`.
+    :param _builtins.str operation_system: Operating system type. Valid values: `AliyunLinux`, `Anolis`, `CentOS`, `Centos`, `Debian`, `RedhatEnterpriseLinux`, `Ubuntu`, `Windows`.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str share_type: Patch baseline sharing type. Valid values: `Private`, `Public`.
     """

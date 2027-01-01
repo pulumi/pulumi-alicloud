@@ -93,7 +93,7 @@ namespace Pulumi.AliCloud.Eais
         public Output<string> Category { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -124,13 +124,13 @@ namespace Pulumi.AliCloud.Eais
         public Output<string> InstanceName { get; private set; } = null!;
 
         /// <summary>
-        /// EAIS instance type
+        /// EAIS instance type. Valid values: `eais.ei-a6.2xlarge`, `eais.ei-a6.medium`.
         /// </summary>
         [Output("instanceType")]
         public Output<string> InstanceType { get; private set; } = null!;
 
         /// <summary>
-        /// Region ID
+        /// (String) Region ID
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
@@ -148,7 +148,18 @@ namespace Pulumi.AliCloud.Eais
         public Output<string> SecurityGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource
+        /// The status of the EAIS instance. Supported values:
+        /// - `Attaching`: The instance is being attached.
+        /// - `Available`: The instance is available.
+        /// - `Bindable`: The instance is ready to be bound.
+        /// - `Bound`: The instance is bound.
+        /// - `Detaching`: The instance is being detached.
+        /// - `InUse`: The instance is in use.
+        /// - `Starting`: The instance is starting.
+        /// - `Stopped`: The instance is stopped.
+        /// - `Unavailable`: The instance is unavailable.
+        /// 
+        /// &gt; **NOTE:** The status reached after creation depends on `Category`: when `Category` is `Eais` (the default) or not set the instance reaches `Available`; when `Category` is `Jupyter` it reaches `InUse`; when `Category` is `Ei` it reaches `Bindable`. For a `Jupyter` instance, set `Status` to `InUse` to start it or to `Stopped` to stop it.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -249,7 +260,7 @@ namespace Pulumi.AliCloud.Eais
         public Input<string>? InstanceName { get; set; }
 
         /// <summary>
-        /// EAIS instance type
+        /// EAIS instance type. Valid values: `eais.ei-a6.2xlarge`, `eais.ei-a6.medium`.
         /// </summary>
         [Input("instanceType", required: true)]
         public Input<string> InstanceType { get; set; } = null!;
@@ -267,7 +278,18 @@ namespace Pulumi.AliCloud.Eais
         public Input<string> SecurityGroupId { get; set; } = null!;
 
         /// <summary>
-        /// The status of the resource
+        /// The status of the EAIS instance. Supported values:
+        /// - `Attaching`: The instance is being attached.
+        /// - `Available`: The instance is available.
+        /// - `Bindable`: The instance is ready to be bound.
+        /// - `Bound`: The instance is bound.
+        /// - `Detaching`: The instance is being detached.
+        /// - `InUse`: The instance is in use.
+        /// - `Starting`: The instance is starting.
+        /// - `Stopped`: The instance is stopped.
+        /// - `Unavailable`: The instance is unavailable.
+        /// 
+        /// &gt; **NOTE:** The status reached after creation depends on `Category`: when `Category` is `Eais` (the default) or not set the instance reaches `Available`; when `Category` is `Jupyter` it reaches `InUse`; when `Category` is `Ei` it reaches `Bindable`. For a `Jupyter` instance, set `Status` to `InUse` to start it or to `Stopped` to stop it.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -305,7 +327,7 @@ namespace Pulumi.AliCloud.Eais
         public Input<string>? Category { get; set; }
 
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -342,13 +364,13 @@ namespace Pulumi.AliCloud.Eais
         public Input<string>? InstanceName { get; set; }
 
         /// <summary>
-        /// EAIS instance type
+        /// EAIS instance type. Valid values: `eais.ei-a6.2xlarge`, `eais.ei-a6.medium`.
         /// </summary>
         [Input("instanceType")]
         public Input<string>? InstanceType { get; set; }
 
         /// <summary>
-        /// Region ID
+        /// (String) Region ID
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
@@ -366,7 +388,18 @@ namespace Pulumi.AliCloud.Eais
         public Input<string>? SecurityGroupId { get; set; }
 
         /// <summary>
-        /// The status of the resource
+        /// The status of the EAIS instance. Supported values:
+        /// - `Attaching`: The instance is being attached.
+        /// - `Available`: The instance is available.
+        /// - `Bindable`: The instance is ready to be bound.
+        /// - `Bound`: The instance is bound.
+        /// - `Detaching`: The instance is being detached.
+        /// - `InUse`: The instance is in use.
+        /// - `Starting`: The instance is starting.
+        /// - `Stopped`: The instance is stopped.
+        /// - `Unavailable`: The instance is unavailable.
+        /// 
+        /// &gt; **NOTE:** The status reached after creation depends on `Category`: when `Category` is `Eais` (the default) or not set the instance reaches `Available`; when `Category` is `Jupyter` it reaches `InUse`; when `Category` is `Ei` it reaches `Bindable`. For a `Jupyter` instance, set `Status` to `InUse` to start it or to `Stopped` to stop it.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

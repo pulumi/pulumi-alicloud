@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.CloudMonitor.Outputs
     public sealed class GetServiceMetricAlarmRulesRuleCompositeExpressionResult
     {
         /// <summary>
-        /// The logical relationship between multiple metric-based alert conditions.
+        /// (String) The logical relationship between multiple metric-based alert conditions.
         /// </summary>
         public readonly string ExpressionListJoin;
         /// <summary>
@@ -22,15 +22,15 @@ namespace Pulumi.AliCloud.CloudMonitor.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetServiceMetricAlarmRulesRuleCompositeExpressionExpressionListResult> ExpressionLists;
         /// <summary>
-        /// The alert condition created by an expression.
+        /// (String) The alert condition created by an expression.
         /// </summary>
         public readonly string ExpressionRaw;
         /// <summary>
-        /// Alert severity level.
+        /// (String) Alert severity level.
         /// </summary>
         public readonly string Level;
         /// <summary>
-        /// The number of times the alert condition must be met before an alert notification is sent.
+        /// (Int) The number of times the alert condition must be met before an alert notification is sent.
         /// </summary>
         public readonly int Times;
 

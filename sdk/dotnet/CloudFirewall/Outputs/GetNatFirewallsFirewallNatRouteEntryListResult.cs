@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.CloudFirewall.Outputs
     public sealed class GetNatFirewallsFirewallNatRouteEntryListResult
     {
         /// <summary>
-        /// The destination network segment of the default route.
+        /// (String) The destination network segment of the default route.
         /// </summary>
         public readonly string DestinationCidr;
         /// <summary>
-        /// The next hop address of the original NAT gateway.
+        /// (String) The next hop address of the original NAT gateway.
         /// </summary>
         public readonly string NexthopId;
         /// <summary>
-        /// The network type of the next hop. Value: NatGateway : NAT Gateway.
+        /// (String) The network type of the next hop. Value: NatGateway : NAT Gateway.
         /// </summary>
         public readonly string NexthopType;
         /// <summary>
-        /// The route table where the default route of the NAT gateway is located.
+        /// (String) The route table where the default route of the NAT gateway is located.
         /// </summary>
         public readonly string RouteTableId;
 

@@ -20,6 +20,11 @@ export type WorkspaceCodeSource = import("./workspaceCodeSource").WorkspaceCodeS
 export const WorkspaceCodeSource: typeof import("./workspaceCodeSource").WorkspaceCodeSource = null as any;
 utilities.lazyLoad(exports, ["WorkspaceCodeSource"], () => require("./workspaceCodeSource"));
 
+export { WorkspaceConfigArgs, WorkspaceConfigState } from "./workspaceConfig";
+export type WorkspaceConfig = import("./workspaceConfig").WorkspaceConfig;
+export const WorkspaceConfig: typeof import("./workspaceConfig").WorkspaceConfig = null as any;
+utilities.lazyLoad(exports, ["WorkspaceConfig"], () => require("./workspaceConfig"));
+
 export { WorkspaceDatasetArgs, WorkspaceDatasetState } from "./workspaceDataset";
 export type WorkspaceDataset = import("./workspaceDataset").WorkspaceDataset;
 export const WorkspaceDataset: typeof import("./workspaceDataset").WorkspaceDataset = null as any;
@@ -29,6 +34,11 @@ export { WorkspaceDatasetversionArgs, WorkspaceDatasetversionState } from "./wor
 export type WorkspaceDatasetversion = import("./workspaceDatasetversion").WorkspaceDatasetversion;
 export const WorkspaceDatasetversion: typeof import("./workspaceDatasetversion").WorkspaceDatasetversion = null as any;
 utilities.lazyLoad(exports, ["WorkspaceDatasetversion"], () => require("./workspaceDatasetversion"));
+
+export { WorkspaceDefaultWorkspaceArgs, WorkspaceDefaultWorkspaceState } from "./workspaceDefaultWorkspace";
+export type WorkspaceDefaultWorkspace = import("./workspaceDefaultWorkspace").WorkspaceDefaultWorkspace;
+export const WorkspaceDefaultWorkspace: typeof import("./workspaceDefaultWorkspace").WorkspaceDefaultWorkspace = null as any;
+utilities.lazyLoad(exports, ["WorkspaceDefaultWorkspace"], () => require("./workspaceDefaultWorkspace"));
 
 export { WorkspaceExperimentArgs, WorkspaceExperimentState } from "./workspaceExperiment";
 export type WorkspaceExperiment = import("./workspaceExperiment").WorkspaceExperiment;
@@ -49,6 +59,11 @@ export { WorkspaceModelVersionArgs, WorkspaceModelVersionState } from "./workspa
 export type WorkspaceModelVersion = import("./workspaceModelVersion").WorkspaceModelVersion;
 export const WorkspaceModelVersion: typeof import("./workspaceModelVersion").WorkspaceModelVersion = null as any;
 utilities.lazyLoad(exports, ["WorkspaceModelVersion"], () => require("./workspaceModelVersion"));
+
+export { WorkspaceProductArgs, WorkspaceProductState } from "./workspaceProduct";
+export type WorkspaceProduct = import("./workspaceProduct").WorkspaceProduct;
+export const WorkspaceProduct: typeof import("./workspaceProduct").WorkspaceProduct = null as any;
+utilities.lazyLoad(exports, ["WorkspaceProduct"], () => require("./workspaceProduct"));
 
 export { WorkspaceRunArgs, WorkspaceRunState } from "./workspaceRun";
 export type WorkspaceRun = import("./workspaceRun").WorkspaceRun;
@@ -76,10 +91,14 @@ const _module = {
                 return new Service(name, <any>undefined, { urn })
             case "alicloud:pai/workspaceCodeSource:WorkspaceCodeSource":
                 return new WorkspaceCodeSource(name, <any>undefined, { urn })
+            case "alicloud:pai/workspaceConfig:WorkspaceConfig":
+                return new WorkspaceConfig(name, <any>undefined, { urn })
             case "alicloud:pai/workspaceDataset:WorkspaceDataset":
                 return new WorkspaceDataset(name, <any>undefined, { urn })
             case "alicloud:pai/workspaceDatasetversion:WorkspaceDatasetversion":
                 return new WorkspaceDatasetversion(name, <any>undefined, { urn })
+            case "alicloud:pai/workspaceDefaultWorkspace:WorkspaceDefaultWorkspace":
+                return new WorkspaceDefaultWorkspace(name, <any>undefined, { urn })
             case "alicloud:pai/workspaceExperiment:WorkspaceExperiment":
                 return new WorkspaceExperiment(name, <any>undefined, { urn })
             case "alicloud:pai/workspaceMember:WorkspaceMember":
@@ -88,6 +107,8 @@ const _module = {
                 return new WorkspaceModel(name, <any>undefined, { urn })
             case "alicloud:pai/workspaceModelVersion:WorkspaceModelVersion":
                 return new WorkspaceModelVersion(name, <any>undefined, { urn })
+            case "alicloud:pai/workspaceProduct:WorkspaceProduct":
+                return new WorkspaceProduct(name, <any>undefined, { urn })
             case "alicloud:pai/workspaceRun:WorkspaceRun":
                 return new WorkspaceRun(name, <any>undefined, { urn })
             case "alicloud:pai/workspaceUserConfig:WorkspaceUserConfig":
@@ -102,12 +123,15 @@ const _module = {
 pulumi.runtime.registerResourceModule("alicloud", "pai/flowPipeline", _module)
 pulumi.runtime.registerResourceModule("alicloud", "pai/service", _module)
 pulumi.runtime.registerResourceModule("alicloud", "pai/workspaceCodeSource", _module)
+pulumi.runtime.registerResourceModule("alicloud", "pai/workspaceConfig", _module)
 pulumi.runtime.registerResourceModule("alicloud", "pai/workspaceDataset", _module)
 pulumi.runtime.registerResourceModule("alicloud", "pai/workspaceDatasetversion", _module)
+pulumi.runtime.registerResourceModule("alicloud", "pai/workspaceDefaultWorkspace", _module)
 pulumi.runtime.registerResourceModule("alicloud", "pai/workspaceExperiment", _module)
 pulumi.runtime.registerResourceModule("alicloud", "pai/workspaceMember", _module)
 pulumi.runtime.registerResourceModule("alicloud", "pai/workspaceModel", _module)
 pulumi.runtime.registerResourceModule("alicloud", "pai/workspaceModelVersion", _module)
+pulumi.runtime.registerResourceModule("alicloud", "pai/workspaceProduct", _module)
 pulumi.runtime.registerResourceModule("alicloud", "pai/workspaceRun", _module)
 pulumi.runtime.registerResourceModule("alicloud", "pai/workspaceUserConfig", _module)
 pulumi.runtime.registerResourceModule("alicloud", "pai/workspaceWorkspace", _module)

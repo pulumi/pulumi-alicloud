@@ -70,7 +70,7 @@ class GetSecretVersionsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Kms Secret Version ids.
+        (List) A list of Kms Secret Version ids.
         """
         return pulumi.get(self, "ids")
 
@@ -88,7 +88,7 @@ class GetSecretVersionsResult:
     @pulumi.getter(name="secretName")
     def secret_name(self) -> _builtins.str:
         """
-        The name of the secret.
+        (String) The name of the secret.
         """
         return pulumi.get(self, "secret_name")
 
@@ -101,7 +101,7 @@ class GetSecretVersionsResult:
     @pulumi.getter
     def versions(self) -> Sequence['outputs.GetSecretVersionsVersionResult']:
         """
-        A list of KMS Secret Versions. Each element contains the following attributes:
+        A list of KMS Secret Versions.
         """
         return pulumi.get(self, "versions")
 
@@ -132,7 +132,7 @@ def get_secret_versions(enable_details: Optional[_builtins.bool] = None,
     """
     This data source provides a list of KMS Secret Versions in an Alibaba Cloud account according to the specified filters.
 
-    > **NOTE:** Available in v1.88.0+.
+    > **NOTE:** Available since v1.88.0+.
 
     ## Example Usage
 
@@ -147,7 +147,7 @@ def get_secret_versions(enable_details: Optional[_builtins.bool] = None,
     ```
 
 
-    :param _builtins.bool enable_details: Default to false and only output `secret_name`, `version_id`, `version_stages`. Set it to true can output more details.
+    :param _builtins.bool enable_details: Default to `false` and only output `secret_name`, `version_id`, `version_stages`. Set it to true can output more details.
     :param Sequence[_builtins.str] ids: A list of KMS Secret Version ids.
     :param _builtins.str include_deprecated: Specifies whether to return deprecated secret versions. Default to `false`.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
@@ -183,7 +183,7 @@ def get_secret_versions_output(enable_details: pulumi.Input[Optional[_builtins.b
     """
     This data source provides a list of KMS Secret Versions in an Alibaba Cloud account according to the specified filters.
 
-    > **NOTE:** Available in v1.88.0+.
+    > **NOTE:** Available since v1.88.0+.
 
     ## Example Usage
 
@@ -198,7 +198,7 @@ def get_secret_versions_output(enable_details: pulumi.Input[Optional[_builtins.b
     ```
 
 
-    :param _builtins.bool enable_details: Default to false and only output `secret_name`, `version_id`, `version_stages`. Set it to true can output more details.
+    :param _builtins.bool enable_details: Default to `false` and only output `secret_name`, `version_id`, `version_stages`. Set it to true can output more details.
     :param Sequence[_builtins.str] ids: A list of KMS Secret Version ids.
     :param _builtins.str include_deprecated: Specifies whether to return deprecated secret versions. Default to `false`.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).

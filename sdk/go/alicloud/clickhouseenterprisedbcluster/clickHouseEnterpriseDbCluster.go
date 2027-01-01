@@ -152,31 +152,31 @@ import (
 type ClickHouseEnterpriseDbCluster struct {
 	pulumi.CustomResourceState
 
-	// Instance type.
+	// (String) Instance type.
 	Category pulumi.StringOutput `pulumi:"category"`
-	// The billing method.
+	// (String) The billing method.
 	ChargeType pulumi.StringOutput `pulumi:"chargeType"`
-	// List of computing group IDs.
+	// (List) List of computing group IDs.
 	ComputingGroupIds pulumi.StringArrayOutput `pulumi:"computingGroupIds"`
-	// The cluster creation time, in the format yyyy-MM-ddTHH:mm:ssZ.
+	// (String) The cluster creation time, in the format yyyy-MM-ddTHH:mm:ssZ.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Cluster description.
 	Description pulumi.StringOutput `pulumi:"description"`
 	// List of endpoint details.
 	Endpoints ClickHouseEnterpriseDbClusterEndpointArrayOutput `pulumi:"endpoints"`
-	// The minor version number of the cluster engine.
+	// (String) The minor version number of the cluster engine.
 	EngineMinorVersion pulumi.StringOutput `pulumi:"engineMinorVersion"`
-	// Network type of the instance.
+	// (String) Network type of the instance.
 	InstanceNetworkType pulumi.StringOutput `pulumi:"instanceNetworkType"`
 	// The multi-zone configuration. See `multiZones` below.
 	MultiZones ClickHouseEnterpriseDbClusterMultiZoneArrayOutput `pulumi:"multiZones"`
-	// The number of nodes. Valid values: 2 to 16. This parameter is required when NodeScaleMin and NodeScaleMax are configured to define the auto-scaling range.
+	// The number of nodes. Valid values: `2` to `16`. This parameter is required when NodeScaleMin and NodeScaleMax are configured to define the auto-scaling range.
 	NodeCount pulumi.IntOutput `pulumi:"nodeCount"`
 	// Maximum value for serverless node auto scaling. Valid values range from 4 to 32 and must be greater than the minimum value.
 	NodeScaleMax pulumi.IntOutput `pulumi:"nodeScaleMax"`
-	// The minimum value for serverless node auto-scaling. Valid values: 4–32.
+	// The minimum value for serverless node auto-scaling. Valid values: `4` to `32`.
 	NodeScaleMin pulumi.IntOutput `pulumi:"nodeScaleMin"`
-	// The region ID.
+	// (String) The region ID.
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
 	// Resource group ID of the cluster.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
@@ -184,13 +184,13 @@ type ClickHouseEnterpriseDbCluster struct {
 	ScaleMax pulumi.StringOutput `pulumi:"scaleMax"`
 	// The minimum value for serverless auto scaling. This parameter is not recommended. We recommend that you use NodeCount, NodeScaleMin, and NodeScaleMax to configure auto scaling capabilities.
 	ScaleMin pulumi.StringOutput `pulumi:"scaleMin"`
-	// The instance status.
+	// (String) Status.
 	Status pulumi.StringOutput `pulumi:"status"`
-	// Pre-purchased storage capacity (GB).
+	// (String) Pre-purchased storage capacity (GB).
 	StorageQuota pulumi.StringOutput `pulumi:"storageQuota"`
-	// The storage capacity.
+	// (Int) The storage capacity.
 	StorageSize pulumi.IntOutput `pulumi:"storageSize"`
-	// The storage type.
+	// (String) The storage type.
 	StorageType pulumi.StringOutput `pulumi:"storageType"`
 	// Tag information.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -232,31 +232,31 @@ func GetClickHouseEnterpriseDbCluster(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering ClickHouseEnterpriseDbCluster resources.
 type clickHouseEnterpriseDbClusterState struct {
-	// Instance type.
+	// (String) Instance type.
 	Category *string `pulumi:"category"`
-	// The billing method.
+	// (String) The billing method.
 	ChargeType *string `pulumi:"chargeType"`
-	// List of computing group IDs.
+	// (List) List of computing group IDs.
 	ComputingGroupIds []string `pulumi:"computingGroupIds"`
-	// The cluster creation time, in the format yyyy-MM-ddTHH:mm:ssZ.
+	// (String) The cluster creation time, in the format yyyy-MM-ddTHH:mm:ssZ.
 	CreateTime *string `pulumi:"createTime"`
 	// Cluster description.
 	Description *string `pulumi:"description"`
 	// List of endpoint details.
 	Endpoints []ClickHouseEnterpriseDbClusterEndpoint `pulumi:"endpoints"`
-	// The minor version number of the cluster engine.
+	// (String) The minor version number of the cluster engine.
 	EngineMinorVersion *string `pulumi:"engineMinorVersion"`
-	// Network type of the instance.
+	// (String) Network type of the instance.
 	InstanceNetworkType *string `pulumi:"instanceNetworkType"`
 	// The multi-zone configuration. See `multiZones` below.
 	MultiZones []ClickHouseEnterpriseDbClusterMultiZone `pulumi:"multiZones"`
-	// The number of nodes. Valid values: 2 to 16. This parameter is required when NodeScaleMin and NodeScaleMax are configured to define the auto-scaling range.
+	// The number of nodes. Valid values: `2` to `16`. This parameter is required when NodeScaleMin and NodeScaleMax are configured to define the auto-scaling range.
 	NodeCount *int `pulumi:"nodeCount"`
 	// Maximum value for serverless node auto scaling. Valid values range from 4 to 32 and must be greater than the minimum value.
 	NodeScaleMax *int `pulumi:"nodeScaleMax"`
-	// The minimum value for serverless node auto-scaling. Valid values: 4–32.
+	// The minimum value for serverless node auto-scaling. Valid values: `4` to `32`.
 	NodeScaleMin *int `pulumi:"nodeScaleMin"`
-	// The region ID.
+	// (String) The region ID.
 	RegionId *string `pulumi:"regionId"`
 	// Resource group ID of the cluster.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
@@ -264,13 +264,13 @@ type clickHouseEnterpriseDbClusterState struct {
 	ScaleMax *string `pulumi:"scaleMax"`
 	// The minimum value for serverless auto scaling. This parameter is not recommended. We recommend that you use NodeCount, NodeScaleMin, and NodeScaleMax to configure auto scaling capabilities.
 	ScaleMin *string `pulumi:"scaleMin"`
-	// The instance status.
+	// (String) Status.
 	Status *string `pulumi:"status"`
-	// Pre-purchased storage capacity (GB).
+	// (String) Pre-purchased storage capacity (GB).
 	StorageQuota *string `pulumi:"storageQuota"`
-	// The storage capacity.
+	// (Int) The storage capacity.
 	StorageSize *int `pulumi:"storageSize"`
-	// The storage type.
+	// (String) The storage type.
 	StorageType *string `pulumi:"storageType"`
 	// Tag information.
 	Tags map[string]string `pulumi:"tags"`
@@ -283,31 +283,31 @@ type clickHouseEnterpriseDbClusterState struct {
 }
 
 type ClickHouseEnterpriseDbClusterState struct {
-	// Instance type.
+	// (String) Instance type.
 	Category pulumi.StringPtrInput
-	// The billing method.
+	// (String) The billing method.
 	ChargeType pulumi.StringPtrInput
-	// List of computing group IDs.
+	// (List) List of computing group IDs.
 	ComputingGroupIds pulumi.StringArrayInput
-	// The cluster creation time, in the format yyyy-MM-ddTHH:mm:ssZ.
+	// (String) The cluster creation time, in the format yyyy-MM-ddTHH:mm:ssZ.
 	CreateTime pulumi.StringPtrInput
 	// Cluster description.
 	Description pulumi.StringPtrInput
 	// List of endpoint details.
 	Endpoints ClickHouseEnterpriseDbClusterEndpointArrayInput
-	// The minor version number of the cluster engine.
+	// (String) The minor version number of the cluster engine.
 	EngineMinorVersion pulumi.StringPtrInput
-	// Network type of the instance.
+	// (String) Network type of the instance.
 	InstanceNetworkType pulumi.StringPtrInput
 	// The multi-zone configuration. See `multiZones` below.
 	MultiZones ClickHouseEnterpriseDbClusterMultiZoneArrayInput
-	// The number of nodes. Valid values: 2 to 16. This parameter is required when NodeScaleMin and NodeScaleMax are configured to define the auto-scaling range.
+	// The number of nodes. Valid values: `2` to `16`. This parameter is required when NodeScaleMin and NodeScaleMax are configured to define the auto-scaling range.
 	NodeCount pulumi.IntPtrInput
 	// Maximum value for serverless node auto scaling. Valid values range from 4 to 32 and must be greater than the minimum value.
 	NodeScaleMax pulumi.IntPtrInput
-	// The minimum value for serverless node auto-scaling. Valid values: 4–32.
+	// The minimum value for serverless node auto-scaling. Valid values: `4` to `32`.
 	NodeScaleMin pulumi.IntPtrInput
-	// The region ID.
+	// (String) The region ID.
 	RegionId pulumi.StringPtrInput
 	// Resource group ID of the cluster.
 	ResourceGroupId pulumi.StringPtrInput
@@ -315,13 +315,13 @@ type ClickHouseEnterpriseDbClusterState struct {
 	ScaleMax pulumi.StringPtrInput
 	// The minimum value for serverless auto scaling. This parameter is not recommended. We recommend that you use NodeCount, NodeScaleMin, and NodeScaleMax to configure auto scaling capabilities.
 	ScaleMin pulumi.StringPtrInput
-	// The instance status.
+	// (String) Status.
 	Status pulumi.StringPtrInput
-	// Pre-purchased storage capacity (GB).
+	// (String) Pre-purchased storage capacity (GB).
 	StorageQuota pulumi.StringPtrInput
-	// The storage capacity.
+	// (Int) The storage capacity.
 	StorageSize pulumi.IntPtrInput
-	// The storage type.
+	// (String) The storage type.
 	StorageType pulumi.StringPtrInput
 	// Tag information.
 	Tags pulumi.StringMapInput
@@ -348,11 +348,11 @@ type clickHouseEnterpriseDbClusterArgs struct {
 	Description *string `pulumi:"description"`
 	// The multi-zone configuration. See `multiZones` below.
 	MultiZones []ClickHouseEnterpriseDbClusterMultiZone `pulumi:"multiZones"`
-	// The number of nodes. Valid values: 2 to 16. This parameter is required when NodeScaleMin and NodeScaleMax are configured to define the auto-scaling range.
+	// The number of nodes. Valid values: `2` to `16`. This parameter is required when NodeScaleMin and NodeScaleMax are configured to define the auto-scaling range.
 	NodeCount *int `pulumi:"nodeCount"`
 	// Maximum value for serverless node auto scaling. Valid values range from 4 to 32 and must be greater than the minimum value.
 	NodeScaleMax *int `pulumi:"nodeScaleMax"`
-	// The minimum value for serverless node auto-scaling. Valid values: 4–32.
+	// The minimum value for serverless node auto-scaling. Valid values: `4` to `32`.
 	NodeScaleMin *int `pulumi:"nodeScaleMin"`
 	// Resource group ID of the cluster.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
@@ -376,11 +376,11 @@ type ClickHouseEnterpriseDbClusterArgs struct {
 	Description pulumi.StringPtrInput
 	// The multi-zone configuration. See `multiZones` below.
 	MultiZones ClickHouseEnterpriseDbClusterMultiZoneArrayInput
-	// The number of nodes. Valid values: 2 to 16. This parameter is required when NodeScaleMin and NodeScaleMax are configured to define the auto-scaling range.
+	// The number of nodes. Valid values: `2` to `16`. This parameter is required when NodeScaleMin and NodeScaleMax are configured to define the auto-scaling range.
 	NodeCount pulumi.IntPtrInput
 	// Maximum value for serverless node auto scaling. Valid values range from 4 to 32 and must be greater than the minimum value.
 	NodeScaleMax pulumi.IntPtrInput
-	// The minimum value for serverless node auto-scaling. Valid values: 4–32.
+	// The minimum value for serverless node auto-scaling. Valid values: `4` to `32`.
 	NodeScaleMin pulumi.IntPtrInput
 	// Resource group ID of the cluster.
 	ResourceGroupId pulumi.StringPtrInput
@@ -485,22 +485,22 @@ func (o ClickHouseEnterpriseDbClusterOutput) ToClickHouseEnterpriseDbClusterOutp
 	return o
 }
 
-// Instance type.
+// (String) Instance type.
 func (o ClickHouseEnterpriseDbClusterOutput) Category() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClickHouseEnterpriseDbCluster) pulumi.StringOutput { return v.Category }).(pulumi.StringOutput)
 }
 
-// The billing method.
+// (String) The billing method.
 func (o ClickHouseEnterpriseDbClusterOutput) ChargeType() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClickHouseEnterpriseDbCluster) pulumi.StringOutput { return v.ChargeType }).(pulumi.StringOutput)
 }
 
-// List of computing group IDs.
+// (List) List of computing group IDs.
 func (o ClickHouseEnterpriseDbClusterOutput) ComputingGroupIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *ClickHouseEnterpriseDbCluster) pulumi.StringArrayOutput { return v.ComputingGroupIds }).(pulumi.StringArrayOutput)
 }
 
-// The cluster creation time, in the format yyyy-MM-ddTHH:mm:ssZ.
+// (String) The cluster creation time, in the format yyyy-MM-ddTHH:mm:ssZ.
 func (o ClickHouseEnterpriseDbClusterOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClickHouseEnterpriseDbCluster) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -517,12 +517,12 @@ func (o ClickHouseEnterpriseDbClusterOutput) Endpoints() ClickHouseEnterpriseDbC
 	}).(ClickHouseEnterpriseDbClusterEndpointArrayOutput)
 }
 
-// The minor version number of the cluster engine.
+// (String) The minor version number of the cluster engine.
 func (o ClickHouseEnterpriseDbClusterOutput) EngineMinorVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClickHouseEnterpriseDbCluster) pulumi.StringOutput { return v.EngineMinorVersion }).(pulumi.StringOutput)
 }
 
-// Network type of the instance.
+// (String) Network type of the instance.
 func (o ClickHouseEnterpriseDbClusterOutput) InstanceNetworkType() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClickHouseEnterpriseDbCluster) pulumi.StringOutput { return v.InstanceNetworkType }).(pulumi.StringOutput)
 }
@@ -534,7 +534,7 @@ func (o ClickHouseEnterpriseDbClusterOutput) MultiZones() ClickHouseEnterpriseDb
 	}).(ClickHouseEnterpriseDbClusterMultiZoneArrayOutput)
 }
 
-// The number of nodes. Valid values: 2 to 16. This parameter is required when NodeScaleMin and NodeScaleMax are configured to define the auto-scaling range.
+// The number of nodes. Valid values: `2` to `16`. This parameter is required when NodeScaleMin and NodeScaleMax are configured to define the auto-scaling range.
 func (o ClickHouseEnterpriseDbClusterOutput) NodeCount() pulumi.IntOutput {
 	return o.ApplyT(func(v *ClickHouseEnterpriseDbCluster) pulumi.IntOutput { return v.NodeCount }).(pulumi.IntOutput)
 }
@@ -544,12 +544,12 @@ func (o ClickHouseEnterpriseDbClusterOutput) NodeScaleMax() pulumi.IntOutput {
 	return o.ApplyT(func(v *ClickHouseEnterpriseDbCluster) pulumi.IntOutput { return v.NodeScaleMax }).(pulumi.IntOutput)
 }
 
-// The minimum value for serverless node auto-scaling. Valid values: 4–32.
+// The minimum value for serverless node auto-scaling. Valid values: `4` to `32`.
 func (o ClickHouseEnterpriseDbClusterOutput) NodeScaleMin() pulumi.IntOutput {
 	return o.ApplyT(func(v *ClickHouseEnterpriseDbCluster) pulumi.IntOutput { return v.NodeScaleMin }).(pulumi.IntOutput)
 }
 
-// The region ID.
+// (String) The region ID.
 func (o ClickHouseEnterpriseDbClusterOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClickHouseEnterpriseDbCluster) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }
@@ -569,22 +569,22 @@ func (o ClickHouseEnterpriseDbClusterOutput) ScaleMin() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClickHouseEnterpriseDbCluster) pulumi.StringOutput { return v.ScaleMin }).(pulumi.StringOutput)
 }
 
-// The instance status.
+// (String) Status.
 func (o ClickHouseEnterpriseDbClusterOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClickHouseEnterpriseDbCluster) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
 
-// Pre-purchased storage capacity (GB).
+// (String) Pre-purchased storage capacity (GB).
 func (o ClickHouseEnterpriseDbClusterOutput) StorageQuota() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClickHouseEnterpriseDbCluster) pulumi.StringOutput { return v.StorageQuota }).(pulumi.StringOutput)
 }
 
-// The storage capacity.
+// (Int) The storage capacity.
 func (o ClickHouseEnterpriseDbClusterOutput) StorageSize() pulumi.IntOutput {
 	return o.ApplyT(func(v *ClickHouseEnterpriseDbCluster) pulumi.IntOutput { return v.StorageSize }).(pulumi.IntOutput)
 }
 
-// The storage type.
+// (String) The storage type.
 func (o ClickHouseEnterpriseDbClusterOutput) StorageType() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClickHouseEnterpriseDbCluster) pulumi.StringOutput { return v.StorageType }).(pulumi.StringOutput)
 }

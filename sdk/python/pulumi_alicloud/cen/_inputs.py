@@ -19,12 +19,16 @@ __all__ = [
     'TrafficMarkingPolicyTrafficMatchRuleArgsDict',
     'TransitRouterMulticastDomainOptionsArgs',
     'TransitRouterMulticastDomainOptionsArgsDict',
+    'TransitRouterServiceTimeoutsArgs',
+    'TransitRouterServiceTimeoutsArgsDict',
     'TransitRouterVpcAttachmentOptionsArgs',
     'TransitRouterVpcAttachmentOptionsArgsDict',
     'TransitRouterVpcAttachmentZoneMappingArgs',
     'TransitRouterVpcAttachmentZoneMappingArgsDict',
     'TransitRouterVpnAttachmentZoneArgs',
     'TransitRouterVpnAttachmentZoneArgsDict',
+    'GetTransitRouterRouteEntriesRouteFilterArgs',
+    'GetTransitRouterRouteEntriesRouteFilterArgsDict',
 ]
 
 class TrafficMarkingPolicyTrafficMatchRuleArgsDict(TypedDict):
@@ -39,18 +43,19 @@ class TrafficMarkingPolicyTrafficMatchRuleArgsDict(TypedDict):
     """
     dst_port_ranges: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]]
     """
-    The destination port of the traffic message. Valid values: **-1**, `1` to `65535`.
+    The destination port of the traffic message. Valid values: `-1`, `1` to `65535`.
 
     The flow classification rule matches the traffic of the destination port number in the destination port range. If the flow classification rule is not set, it means that the flow classification rule matches the traffic of any destination port number.
 
     The current parameter supports a maximum of 2 port numbers. The input format is described as follows:
-    - If you only enter a port number, such as 1, the system defaults to match the traffic with the destination port of 1.
-    - If you enter 2 port numbers, such as 1 and 200, the system defaults to match the traffic of the destination port in the range of 1 to 200.
+
+    - If you only enter a port number, such as 1, the system defaults to `match` the traffic with the destination port of 1.
+    - If you enter 2 port numbers, such as 1 and 200, the system defaults to `match` the traffic of the destination port in the range of 1 to 200.
     - If you enter 2 port numbers and one of them is - 1, the other port must also be - 1, indicating that it matches any destination port.
     """
     match_dscp: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The DSCP value of the traffic message. Valid values: `0` to **63 * *.
+    The DSCP value of the traffic message. Valid values: `0` to **63**.
 
     The flow classification rule matches the flow with the specified DSCP value. If the flow classification rule is not set, it means that the flow classification rule matches the flow with any DSCP value.
 
@@ -68,13 +73,14 @@ class TrafficMarkingPolicyTrafficMatchRuleArgsDict(TypedDict):
     """
     src_port_ranges: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]]
     """
-    The source port of the traffic message. Valid values: **-1**, `1` to `65535`.
+    The source port of the traffic message. Valid values: `-1`, `1` to `65535`.
 
     The flow classification rule matches the traffic of the source port number in the source port range. If it is not set, it means that the flow classification rule matches the traffic of any source port number.
 
     The current parameter supports entering up to two port numbers. The input format is described as follows:
-    - If you only enter a port number, such as 1, the system defaults to match the traffic with source port 1.
-    - If you enter two port numbers, such as 1 and 200, the system defaults to match the traffic with the source port in the range of 1 to 200.
+
+    - If you only enter a port number, such as 1, the system defaults to `match` the traffic with source port 1.
+    - If you enter two port numbers, such as 1 and 200, the system defaults to `match` the traffic with the source port in the range of 1 to 200.
     - If you enter two port numbers and one of them is - 1, the other port must also be - 1, indicating that it matches any source port.
     """
     traffic_match_rule_description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
@@ -104,15 +110,16 @@ class TrafficMarkingPolicyTrafficMatchRuleArgs:
         :param pulumi.Input[_builtins.str] address_family: IP Address Family
         :param pulumi.Input[_builtins.str] dst_cidr: The destination network segment of the traffic message.
                The flow classification matches the traffic of the destination IP address in the destination network segment. If the flow classification rule is not set, it means that the flow classification rule matches the traffic of any destination IP address.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] dst_port_ranges: The destination port of the traffic message. Valid values: **-1**, `1` to `65535`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] dst_port_ranges: The destination port of the traffic message. Valid values: `-1`, `1` to `65535`.
                
                The flow classification rule matches the traffic of the destination port number in the destination port range. If the flow classification rule is not set, it means that the flow classification rule matches the traffic of any destination port number.
                
                The current parameter supports a maximum of 2 port numbers. The input format is described as follows:
-               - If you only enter a port number, such as 1, the system defaults to match the traffic with the destination port of 1.
-               - If you enter 2 port numbers, such as 1 and 200, the system defaults to match the traffic of the destination port in the range of 1 to 200.
+               
+               - If you only enter a port number, such as 1, the system defaults to `match` the traffic with the destination port of 1.
+               - If you enter 2 port numbers, such as 1 and 200, the system defaults to `match` the traffic of the destination port in the range of 1 to 200.
                - If you enter 2 port numbers and one of them is - 1, the other port must also be - 1, indicating that it matches any destination port.
-        :param pulumi.Input[_builtins.int] match_dscp: The DSCP value of the traffic message. Valid values: `0` to **63 * *.
+        :param pulumi.Input[_builtins.int] match_dscp: The DSCP value of the traffic message. Valid values: `0` to **63**.
                
                The flow classification rule matches the flow with the specified DSCP value. If the flow classification rule is not set, it means that the flow classification rule matches the flow with any DSCP value.
                
@@ -121,13 +128,14 @@ class TrafficMarkingPolicyTrafficMatchRuleArgs:
                Stream classification rules can match traffic of multiple protocol types, such as `HTTP`, `HTTPS`, `TCP`, `UDP`, `SSH`, and **Telnet. For more protocol types, please log on to the [Cloud Enterprise Network Management Console](https://cen.console.aliyun.com/cen/list) to view.
         :param pulumi.Input[_builtins.str] src_cidr: The source network segment of the traffic message.
                The flow classification rule matches the traffic of the source IP address in the source network segment. If the flow classification rule is not set, it means that the flow classification rule matches the traffic of any source IP address.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] src_port_ranges: The source port of the traffic message. Valid values: **-1**, `1` to `65535`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] src_port_ranges: The source port of the traffic message. Valid values: `-1`, `1` to `65535`.
                
                The flow classification rule matches the traffic of the source port number in the source port range. If it is not set, it means that the flow classification rule matches the traffic of any source port number.
                
                The current parameter supports entering up to two port numbers. The input format is described as follows:
-               - If you only enter a port number, such as 1, the system defaults to match the traffic with source port 1.
-               - If you enter two port numbers, such as 1 and 200, the system defaults to match the traffic with the source port in the range of 1 to 200.
+               
+               - If you only enter a port number, such as 1, the system defaults to `match` the traffic with source port 1.
+               - If you enter two port numbers, such as 1 and 200, the system defaults to `match` the traffic with the source port in the range of 1 to 200.
                - If you enter two port numbers and one of them is - 1, the other port must also be - 1, indicating that it matches any source port.
         :param pulumi.Input[_builtins.str] traffic_match_rule_description: The description information of the stream classification rule.
                The description must be 2 to 128 characters in length and can contain numbers, dashes (-), and underscores (_).
@@ -182,13 +190,14 @@ class TrafficMarkingPolicyTrafficMatchRuleArgs:
     @pulumi.getter(name="dstPortRanges")
     def dst_port_ranges(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]:
         """
-        The destination port of the traffic message. Valid values: **-1**, `1` to `65535`.
+        The destination port of the traffic message. Valid values: `-1`, `1` to `65535`.
 
         The flow classification rule matches the traffic of the destination port number in the destination port range. If the flow classification rule is not set, it means that the flow classification rule matches the traffic of any destination port number.
 
         The current parameter supports a maximum of 2 port numbers. The input format is described as follows:
-        - If you only enter a port number, such as 1, the system defaults to match the traffic with the destination port of 1.
-        - If you enter 2 port numbers, such as 1 and 200, the system defaults to match the traffic of the destination port in the range of 1 to 200.
+
+        - If you only enter a port number, such as 1, the system defaults to `match` the traffic with the destination port of 1.
+        - If you enter 2 port numbers, such as 1 and 200, the system defaults to `match` the traffic of the destination port in the range of 1 to 200.
         - If you enter 2 port numbers and one of them is - 1, the other port must also be - 1, indicating that it matches any destination port.
         """
         return pulumi.get(self, "dst_port_ranges")
@@ -201,7 +210,7 @@ class TrafficMarkingPolicyTrafficMatchRuleArgs:
     @pulumi.getter(name="matchDscp")
     def match_dscp(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The DSCP value of the traffic message. Valid values: `0` to **63 * *.
+        The DSCP value of the traffic message. Valid values: `0` to **63**.
 
         The flow classification rule matches the flow with the specified DSCP value. If the flow classification rule is not set, it means that the flow classification rule matches the flow with any DSCP value.
 
@@ -243,13 +252,14 @@ class TrafficMarkingPolicyTrafficMatchRuleArgs:
     @pulumi.getter(name="srcPortRanges")
     def src_port_ranges(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]:
         """
-        The source port of the traffic message. Valid values: **-1**, `1` to `65535`.
+        The source port of the traffic message. Valid values: `-1`, `1` to `65535`.
 
         The flow classification rule matches the traffic of the source port number in the source port range. If it is not set, it means that the flow classification rule matches the traffic of any source port number.
 
         The current parameter supports entering up to two port numbers. The input format is described as follows:
-        - If you only enter a port number, such as 1, the system defaults to match the traffic with source port 1.
-        - If you enter two port numbers, such as 1 and 200, the system defaults to match the traffic with the source port in the range of 1 to 200.
+
+        - If you only enter a port number, such as 1, the system defaults to `match` the traffic with source port 1.
+        - If you enter two port numbers, such as 1 and 200, the system defaults to `match` the traffic with the source port in the range of 1 to 200.
         - If you enter two port numbers and one of them is - 1, the other port must also be - 1, indicating that it matches any source port.
         """
         return pulumi.get(self, "src_port_ranges")
@@ -312,6 +322,35 @@ class TransitRouterMulticastDomainOptionsArgs:
     @igmpv2_support.setter
     def igmpv2_support(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "igmpv2_support", value)
+
+
+class TransitRouterServiceTimeoutsArgsDict(TypedDict):
+    create: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+
+@pulumi.input_type
+class TransitRouterServiceTimeoutsArgs:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "create", value)
 
 
 class TransitRouterVpcAttachmentOptionsArgsDict(TypedDict):
@@ -460,5 +499,54 @@ class TransitRouterVpnAttachmentZoneArgs:
     @zone_id.setter
     def zone_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "zone_id", value)
+
+
+class GetTransitRouterRouteEntriesRouteFilterArgsDict(TypedDict):
+    key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    (Optional, String) The key of the route filter. Valid values: `PrefixExactMatchCidrs`, `LongestPrefixMatchCidrs`, `SubnetOfMatchCidrs`, `SupernetOfMatchCidrs`.
+    """
+    values: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    (Optional, List) The CIDR blocks of the route filter, up to 500 CIDR blocks.
+    """
+
+@pulumi.input_type
+class GetTransitRouterRouteEntriesRouteFilterArgs:
+    def __init__(__self__, *,
+                 key: pulumi.Input[Optional[_builtins.str]] = None,
+                 values: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+        """
+        :param pulumi.Input[_builtins.str] key: (Optional, String) The key of the route filter. Valid values: `PrefixExactMatchCidrs`, `LongestPrefixMatchCidrs`, `SubnetOfMatchCidrs`, `SupernetOfMatchCidrs`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: (Optional, List) The CIDR blocks of the route filter, up to 500 CIDR blocks.
+        """
+        if key is not None:
+            pulumi.set(__self__, "key", key)
+        if values is not None:
+            pulumi.set(__self__, "values", values)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (Optional, String) The key of the route filter. Valid values: `PrefixExactMatchCidrs`, `LongestPrefixMatchCidrs`, `SubnetOfMatchCidrs`, `SupernetOfMatchCidrs`.
+        """
+        return pulumi.get(self, "key")
+
+    @key.setter
+    def key(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "key", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        (Optional, List) The CIDR blocks of the route filter, up to 500 CIDR blocks.
+        """
+        return pulumi.get(self, "values")
+
+    @values.setter
+    def values(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "values", value)
 
 

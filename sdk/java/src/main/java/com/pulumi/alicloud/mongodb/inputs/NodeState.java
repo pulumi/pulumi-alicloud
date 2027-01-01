@@ -184,14 +184,14 @@ public final class NodeState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The first ID of the resource
+     * (String) The first ID of the resource
      * 
      */
     @Import(name="nodeId")
     private @Nullable Output<String> nodeId;
 
     /**
-     * @return The first ID of the resource
+     * @return (String) The first ID of the resource
      * 
      */
     public Optional<Output<String>> nodeId() {
@@ -262,7 +262,7 @@ public final class NodeState extends com.pulumi.resources.ResourceArgs {
     /**
      * The number of read-only nodes in the Shard.
      * 
-     * Value range: `0` to `5` (integer). Default value: **0 * *.
+     * Value range: `0` to `5` (integer). Default value: `0`.
      * 
      * &gt; **NOTE:**  This parameter is currently only supported by China Station.
      * 
@@ -273,7 +273,7 @@ public final class NodeState extends com.pulumi.resources.ResourceArgs {
     /**
      * @return The number of read-only nodes in the Shard.
      * 
-     * Value range: `0` to `5` (integer). Default value: **0 * *.
+     * Value range: `0` to `5` (integer). Default value: `0`.
      * 
      * &gt; **NOTE:**  This parameter is currently only supported by China Station.
      * 
@@ -298,14 +298,14 @@ public final class NodeState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Running status of node in sharded cluster
+     * (String) Running status of node in sharded cluster
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Running status of node in sharded cluster
+     * @return (String) Running status of node in sharded cluster
      * 
      */
     public Optional<Output<String>> status() {
@@ -585,7 +585,7 @@ public final class NodeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param nodeId The first ID of the resource
+         * @param nodeId (String) The first ID of the resource
          * 
          * @return builder
          * 
@@ -596,7 +596,7 @@ public final class NodeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param nodeId The first ID of the resource
+         * @param nodeId (String) The first ID of the resource
          * 
          * @return builder
          * 
@@ -687,7 +687,7 @@ public final class NodeState extends com.pulumi.resources.ResourceArgs {
         /**
          * @param readonlyReplicas The number of read-only nodes in the Shard.
          * 
-         * Value range: `0` to `5` (integer). Default value: **0 * *.
+         * Value range: `0` to `5` (integer). Default value: `0`.
          * 
          * &gt; **NOTE:**  This parameter is currently only supported by China Station.
          * 
@@ -702,7 +702,7 @@ public final class NodeState extends com.pulumi.resources.ResourceArgs {
         /**
          * @param readonlyReplicas The number of read-only nodes in the Shard.
          * 
-         * Value range: `0` to `5` (integer). Default value: **0 * *.
+         * Value range: `0` to `5` (integer). Default value: `0`.
          * 
          * &gt; **NOTE:**  This parameter is currently only supported by China Station.
          * 
@@ -735,7 +735,7 @@ public final class NodeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Running status of node in sharded cluster
+         * @param status (String) Running status of node in sharded cluster
          * 
          * @return builder
          * 
@@ -746,7 +746,7 @@ public final class NodeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Running status of node in sharded cluster
+         * @param status (String) Running status of node in sharded cluster
          * 
          * @return builder
          * 

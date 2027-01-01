@@ -26,19 +26,19 @@ public final class GetBackupPoliciesResult {
     private @Nullable String name;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Threat Detection Backup Policy names.
+     * @return (List) A list of Threat Detection Backup Policy names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     private @Nullable Integer pageSize;
     /**
-     * @return A list of Threat Detection Backup policies. Each element contains the following attributes:
+     * @return A list of Threat Detection Backup policies.
      * 
      */
     private List<GetBackupPoliciesPolicy> policies;
     /**
-     * @return The status of the anti-ransomware policy.
+     * @return (String) The status of the anti-ransomware policy.
      * 
      */
     private @Nullable String status;
@@ -67,7 +67,7 @@ public final class GetBackupPoliciesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Threat Detection Backup Policy names.
+     * @return (List) A list of Threat Detection Backup Policy names.
      * 
      */
     public List<String> names() {
@@ -80,14 +80,14 @@ public final class GetBackupPoliciesResult {
         return Optional.ofNullable(this.pageSize);
     }
     /**
-     * @return A list of Threat Detection Backup policies. Each element contains the following attributes:
+     * @return A list of Threat Detection Backup policies.
      * 
      */
     public List<GetBackupPoliciesPolicy> policies() {
         return this.policies;
     }
     /**
-     * @return The status of the anti-ransomware policy.
+     * @return (String) The status of the anti-ransomware policy.
      * 
      */
     public Optional<String> status() {

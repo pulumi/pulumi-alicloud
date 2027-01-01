@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Edas.Outputs
     public sealed class K8sSlbAttachmentSlbConfigPortMapping
     {
         /// <summary>
-        /// The ID of your tls certification, this is used for 'HTTPS' protocol only.
+        /// The ID of your tls certification, this is used for `HTTPS` protocol only.
         /// </summary>
         public readonly string? CertId;
         /// <summary>
-        /// The protocol of SLB instance configuration, values can be 'TCP', 'HTTP' or 'HTTPS'.
+        /// The protocol of SLB instance configuration, values can be `TCP`, `HTTP` or `HTTPS`. Valid values: `TCP`, `HTTP`, `HTTPS`.
         /// </summary>
         public readonly string LoadbalancerProtocol;
         /// <summary>

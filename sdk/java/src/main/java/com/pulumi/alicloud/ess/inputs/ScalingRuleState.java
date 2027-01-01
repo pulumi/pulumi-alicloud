@@ -24,9 +24,9 @@ public final class ScalingRuleState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * Adjustment mode of a scaling rule. Optional values:
-     * - QuantityChangeInCapacity: It is used to increase or decrease a specified number of ECS instances.
-     * - PercentChangeInCapacity: It is used to increase or decrease a specified proportion of ECS instances.
-     * - TotalCapacity: It is used to adjust the quantity of ECS instances in the current scaling group to a specified value.
+     * - `QuantityChangeInCapacity`: It is used to increase or decrease a specified number of ECS instances.
+     * - `PercentChangeInCapacity`: It is used to increase or decrease a specified proportion of ECS instances.
+     * - `TotalCapacity`: It is used to adjust the quantity of ECS instances in the current scaling group to a specified value.
      * 
      */
     @Import(name="adjustmentType")
@@ -34,9 +34,9 @@ public final class ScalingRuleState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return Adjustment mode of a scaling rule. Optional values:
-     * - QuantityChangeInCapacity: It is used to increase or decrease a specified number of ECS instances.
-     * - PercentChangeInCapacity: It is used to increase or decrease a specified proportion of ECS instances.
-     * - TotalCapacity: It is used to adjust the quantity of ECS instances in the current scaling group to a specified value.
+     * - `QuantityChangeInCapacity`: It is used to increase or decrease a specified number of ECS instances.
+     * - `PercentChangeInCapacity`: It is used to increase or decrease a specified proportion of ECS instances.
+     * - `TotalCapacity`: It is used to adjust the quantity of ECS instances in the current scaling group to a specified value.
      * 
      */
     public Optional<Output<String>> adjustmentType() {
@@ -80,14 +80,14 @@ public final class ScalingRuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The unique identifier of the scaling rule.
+     * (Computed, String) The unique identifier of the scaling rule.
      * 
      */
     @Import(name="ari")
     private @Nullable Output<String> ari;
 
     /**
-     * @return The unique identifier of the scaling rule.
+     * @return (Computed, String) The unique identifier of the scaling rule.
      * 
      */
     public Optional<Output<String>> ari() {
@@ -110,14 +110,14 @@ public final class ScalingRuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Indicates whether scale in by the target tracking policy is disabled. Default to false.
+     * Indicates whether scale in by the target tracking policy is disabled. Default to `false`.
      * 
      */
     @Import(name="disableScaleIn")
     private @Nullable Output<Boolean> disableScaleIn;
 
     /**
-     * @return Indicates whether scale in by the target tracking policy is disabled. Default to false.
+     * @return Indicates whether scale in by the target tracking policy is disabled. Default to `false`.
      * 
      */
     public Optional<Output<Boolean>> disableScaleIn() {
@@ -125,14 +125,14 @@ public final class ScalingRuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The estimated time, in seconds, until a newly launched instance will contribute CloudMonitor metrics. Default to 300.
+     * The estimated time, in seconds, until a newly launched instance will contribute CloudMonitor metrics. Default to `300`.
      * 
      */
     @Import(name="estimatedInstanceWarmup")
     private @Nullable Output<Integer> estimatedInstanceWarmup;
 
     /**
-     * @return The estimated time, in seconds, until a newly launched instance will contribute CloudMonitor metrics. Default to 300.
+     * @return The estimated time, in seconds, until a newly launched instance will contribute CloudMonitor metrics. Default to `300`.
      * 
      */
     public Optional<Output<Integer>> estimatedInstanceWarmup() {
@@ -200,14 +200,14 @@ public final class ScalingRuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The type of the metric. Valid values: system, custom, hybrid.
+     * The type of the metric. Valid values: `system`, `custom`, `hybrid`.
      * 
      */
     @Import(name="metricType")
     private @Nullable Output<String> metricType;
 
     /**
-     * @return The type of the metric. Valid values: system, custom, hybrid.
+     * @return The type of the metric. Valid values: `system`, `custom`, `hybrid`.
      * 
      */
     public Optional<Output<String>> metricType() {
@@ -230,14 +230,14 @@ public final class ScalingRuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The mode of the predictive scaling rule. Valid values: PredictAndScale, PredictOnly.
+     * The mode of the predictive scaling rule. Valid values: `PredictAndScale`, `PredictOnly`.
      * 
      */
     @Import(name="predictiveScalingMode")
     private @Nullable Output<String> predictiveScalingMode;
 
     /**
-     * @return The mode of the predictive scaling rule. Valid values: PredictAndScale, PredictOnly.
+     * @return The mode of the predictive scaling rule. Valid values: `PredictAndScale`, `PredictOnly`.
      * 
      */
     public Optional<Output<String>> predictiveScalingMode() {
@@ -245,14 +245,14 @@ public final class ScalingRuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The amount of buffer time before the prediction task runs. By default, all prediction tasks that are automatically created by a predictive scaling rule run on the hour. You can specify a buffer time to run prediction tasks and prepare resources in advance. Valid values: 0 to 60. Unit: minutes.
+     * The amount of buffer time before the prediction task runs. By default, all prediction tasks that are automatically created by a predictive scaling rule run on the hour. You can specify a buffer time to run prediction tasks and prepare resources in advance. Valid values: `0` to `60`. Unit: minutes.
      * 
      */
     @Import(name="predictiveTaskBufferTime")
     private @Nullable Output<Integer> predictiveTaskBufferTime;
 
     /**
-     * @return The amount of buffer time before the prediction task runs. By default, all prediction tasks that are automatically created by a predictive scaling rule run on the hour. You can specify a buffer time to run prediction tasks and prepare resources in advance. Valid values: 0 to 60. Unit: minutes.
+     * @return The amount of buffer time before the prediction task runs. By default, all prediction tasks that are automatically created by a predictive scaling rule run on the hour. You can specify a buffer time to run prediction tasks and prepare resources in advance. Valid values: `0` to `60`. Unit: minutes.
      * 
      */
     public Optional<Output<Integer>> predictiveTaskBufferTime() {
@@ -260,14 +260,14 @@ public final class ScalingRuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The action on the predicted maximum value. Valid values: MaxOverridePredictiveValue, PredictiveValueOverrideMax, PredictiveValueOverrideMaxWithBuffer.
+     * The action on the predicted maximum value. Valid values: `MaxOverridePredictiveValue`, `PredictiveValueOverrideMax`, `PredictiveValueOverrideMaxWithBuffer`.
      * 
      */
     @Import(name="predictiveValueBehavior")
     private @Nullable Output<String> predictiveValueBehavior;
 
     /**
-     * @return The action on the predicted maximum value. Valid values: MaxOverridePredictiveValue, PredictiveValueOverrideMax, PredictiveValueOverrideMaxWithBuffer.
+     * @return The action on the predicted maximum value. Valid values: `MaxOverridePredictiveValue`, `PredictiveValueOverrideMax`, `PredictiveValueOverrideMaxWithBuffer`.
      * 
      */
     public Optional<Output<String>> predictiveValueBehavior() {
@@ -275,14 +275,14 @@ public final class ScalingRuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ratio based on which the predicted value is increased if you set PredictiveValueBehavior to PredictiveValueOverrideMaxWithBuffer. If the predicted value increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks. Valid values: 0 to 100.
+     * The ratio based on which the predicted value is increased if you set PredictiveValueBehavior to PredictiveValueOverrideMaxWithBuffer. If the predicted value increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks. Valid values: `0` to `100`.
      * 
      */
     @Import(name="predictiveValueBuffer")
     private @Nullable Output<Integer> predictiveValueBuffer;
 
     /**
-     * @return The ratio based on which the predicted value is increased if you set PredictiveValueBehavior to PredictiveValueOverrideMaxWithBuffer. If the predicted value increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks. Valid values: 0 to 100.
+     * @return The ratio based on which the predicted value is increased if you set PredictiveValueBehavior to PredictiveValueOverrideMaxWithBuffer. If the predicted value increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks. Valid values: `0` to `100`.
      * 
      */
     public Optional<Output<Integer>> predictiveValueBuffer() {
@@ -350,14 +350,14 @@ public final class ScalingRuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The scaling rule type, either &#34;SimpleScalingRule&#34;, &#34;TargetTrackingScalingRule&#34;, &#34;StepScalingRule&#34;, &#34;PredictiveScalingRule&#34;. Default to &#34;SimpleScalingRule&#34;.
+     * The scaling rule type, either &#34;SimpleScalingRule&#34;, &#34;TargetTrackingScalingRule&#34;, &#34;StepScalingRule&#34;, &#34;PredictiveScalingRule&#34;. Default to `SimpleScalingRule`.
      * 
      */
     @Import(name="scalingRuleType")
     private @Nullable Output<String> scalingRuleType;
 
     /**
-     * @return The scaling rule type, either &#34;SimpleScalingRule&#34;, &#34;TargetTrackingScalingRule&#34;, &#34;StepScalingRule&#34;, &#34;PredictiveScalingRule&#34;. Default to &#34;SimpleScalingRule&#34;.
+     * @return The scaling rule type, either &#34;SimpleScalingRule&#34;, &#34;TargetTrackingScalingRule&#34;, &#34;StepScalingRule&#34;, &#34;PredictiveScalingRule&#34;. Default to `SimpleScalingRule`.
      * 
      */
     public Optional<Output<String>> scalingRuleType() {
@@ -443,9 +443,9 @@ public final class ScalingRuleState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param adjustmentType Adjustment mode of a scaling rule. Optional values:
-         * - QuantityChangeInCapacity: It is used to increase or decrease a specified number of ECS instances.
-         * - PercentChangeInCapacity: It is used to increase or decrease a specified proportion of ECS instances.
-         * - TotalCapacity: It is used to adjust the quantity of ECS instances in the current scaling group to a specified value.
+         * - `QuantityChangeInCapacity`: It is used to increase or decrease a specified number of ECS instances.
+         * - `PercentChangeInCapacity`: It is used to increase or decrease a specified proportion of ECS instances.
+         * - `TotalCapacity`: It is used to adjust the quantity of ECS instances in the current scaling group to a specified value.
          * 
          * @return builder
          * 
@@ -457,9 +457,9 @@ public final class ScalingRuleState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param adjustmentType Adjustment mode of a scaling rule. Optional values:
-         * - QuantityChangeInCapacity: It is used to increase or decrease a specified number of ECS instances.
-         * - PercentChangeInCapacity: It is used to increase or decrease a specified proportion of ECS instances.
-         * - TotalCapacity: It is used to adjust the quantity of ECS instances in the current scaling group to a specified value.
+         * - `QuantityChangeInCapacity`: It is used to increase or decrease a specified number of ECS instances.
+         * - `PercentChangeInCapacity`: It is used to increase or decrease a specified proportion of ECS instances.
+         * - `TotalCapacity`: It is used to adjust the quantity of ECS instances in the current scaling group to a specified value.
          * 
          * @return builder
          * 
@@ -517,7 +517,7 @@ public final class ScalingRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ari The unique identifier of the scaling rule.
+         * @param ari (Computed, String) The unique identifier of the scaling rule.
          * 
          * @return builder
          * 
@@ -528,7 +528,7 @@ public final class ScalingRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ari The unique identifier of the scaling rule.
+         * @param ari (Computed, String) The unique identifier of the scaling rule.
          * 
          * @return builder
          * 
@@ -559,7 +559,7 @@ public final class ScalingRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param disableScaleIn Indicates whether scale in by the target tracking policy is disabled. Default to false.
+         * @param disableScaleIn Indicates whether scale in by the target tracking policy is disabled. Default to `false`.
          * 
          * @return builder
          * 
@@ -570,7 +570,7 @@ public final class ScalingRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param disableScaleIn Indicates whether scale in by the target tracking policy is disabled. Default to false.
+         * @param disableScaleIn Indicates whether scale in by the target tracking policy is disabled. Default to `false`.
          * 
          * @return builder
          * 
@@ -580,7 +580,7 @@ public final class ScalingRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param estimatedInstanceWarmup The estimated time, in seconds, until a newly launched instance will contribute CloudMonitor metrics. Default to 300.
+         * @param estimatedInstanceWarmup The estimated time, in seconds, until a newly launched instance will contribute CloudMonitor metrics. Default to `300`.
          * 
          * @return builder
          * 
@@ -591,7 +591,7 @@ public final class ScalingRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param estimatedInstanceWarmup The estimated time, in seconds, until a newly launched instance will contribute CloudMonitor metrics. Default to 300.
+         * @param estimatedInstanceWarmup The estimated time, in seconds, until a newly launched instance will contribute CloudMonitor metrics. Default to `300`.
          * 
          * @return builder
          * 
@@ -695,7 +695,7 @@ public final class ScalingRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metricType The type of the metric. Valid values: system, custom, hybrid.
+         * @param metricType The type of the metric. Valid values: `system`, `custom`, `hybrid`.
          * 
          * @return builder
          * 
@@ -706,7 +706,7 @@ public final class ScalingRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metricType The type of the metric. Valid values: system, custom, hybrid.
+         * @param metricType The type of the metric. Valid values: `system`, `custom`, `hybrid`.
          * 
          * @return builder
          * 
@@ -737,7 +737,7 @@ public final class ScalingRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param predictiveScalingMode The mode of the predictive scaling rule. Valid values: PredictAndScale, PredictOnly.
+         * @param predictiveScalingMode The mode of the predictive scaling rule. Valid values: `PredictAndScale`, `PredictOnly`.
          * 
          * @return builder
          * 
@@ -748,7 +748,7 @@ public final class ScalingRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param predictiveScalingMode The mode of the predictive scaling rule. Valid values: PredictAndScale, PredictOnly.
+         * @param predictiveScalingMode The mode of the predictive scaling rule. Valid values: `PredictAndScale`, `PredictOnly`.
          * 
          * @return builder
          * 
@@ -758,7 +758,7 @@ public final class ScalingRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param predictiveTaskBufferTime The amount of buffer time before the prediction task runs. By default, all prediction tasks that are automatically created by a predictive scaling rule run on the hour. You can specify a buffer time to run prediction tasks and prepare resources in advance. Valid values: 0 to 60. Unit: minutes.
+         * @param predictiveTaskBufferTime The amount of buffer time before the prediction task runs. By default, all prediction tasks that are automatically created by a predictive scaling rule run on the hour. You can specify a buffer time to run prediction tasks and prepare resources in advance. Valid values: `0` to `60`. Unit: minutes.
          * 
          * @return builder
          * 
@@ -769,7 +769,7 @@ public final class ScalingRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param predictiveTaskBufferTime The amount of buffer time before the prediction task runs. By default, all prediction tasks that are automatically created by a predictive scaling rule run on the hour. You can specify a buffer time to run prediction tasks and prepare resources in advance. Valid values: 0 to 60. Unit: minutes.
+         * @param predictiveTaskBufferTime The amount of buffer time before the prediction task runs. By default, all prediction tasks that are automatically created by a predictive scaling rule run on the hour. You can specify a buffer time to run prediction tasks and prepare resources in advance. Valid values: `0` to `60`. Unit: minutes.
          * 
          * @return builder
          * 
@@ -779,7 +779,7 @@ public final class ScalingRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param predictiveValueBehavior The action on the predicted maximum value. Valid values: MaxOverridePredictiveValue, PredictiveValueOverrideMax, PredictiveValueOverrideMaxWithBuffer.
+         * @param predictiveValueBehavior The action on the predicted maximum value. Valid values: `MaxOverridePredictiveValue`, `PredictiveValueOverrideMax`, `PredictiveValueOverrideMaxWithBuffer`.
          * 
          * @return builder
          * 
@@ -790,7 +790,7 @@ public final class ScalingRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param predictiveValueBehavior The action on the predicted maximum value. Valid values: MaxOverridePredictiveValue, PredictiveValueOverrideMax, PredictiveValueOverrideMaxWithBuffer.
+         * @param predictiveValueBehavior The action on the predicted maximum value. Valid values: `MaxOverridePredictiveValue`, `PredictiveValueOverrideMax`, `PredictiveValueOverrideMaxWithBuffer`.
          * 
          * @return builder
          * 
@@ -800,7 +800,7 @@ public final class ScalingRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param predictiveValueBuffer The ratio based on which the predicted value is increased if you set PredictiveValueBehavior to PredictiveValueOverrideMaxWithBuffer. If the predicted value increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks. Valid values: 0 to 100.
+         * @param predictiveValueBuffer The ratio based on which the predicted value is increased if you set PredictiveValueBehavior to PredictiveValueOverrideMaxWithBuffer. If the predicted value increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks. Valid values: `0` to `100`.
          * 
          * @return builder
          * 
@@ -811,7 +811,7 @@ public final class ScalingRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param predictiveValueBuffer The ratio based on which the predicted value is increased if you set PredictiveValueBehavior to PredictiveValueOverrideMaxWithBuffer. If the predicted value increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks. Valid values: 0 to 100.
+         * @param predictiveValueBuffer The ratio based on which the predicted value is increased if you set PredictiveValueBehavior to PredictiveValueOverrideMaxWithBuffer. If the predicted value increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks. Valid values: `0` to `100`.
          * 
          * @return builder
          * 
@@ -905,7 +905,7 @@ public final class ScalingRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param scalingRuleType The scaling rule type, either &#34;SimpleScalingRule&#34;, &#34;TargetTrackingScalingRule&#34;, &#34;StepScalingRule&#34;, &#34;PredictiveScalingRule&#34;. Default to &#34;SimpleScalingRule&#34;.
+         * @param scalingRuleType The scaling rule type, either &#34;SimpleScalingRule&#34;, &#34;TargetTrackingScalingRule&#34;, &#34;StepScalingRule&#34;, &#34;PredictiveScalingRule&#34;. Default to `SimpleScalingRule`.
          * 
          * @return builder
          * 
@@ -916,7 +916,7 @@ public final class ScalingRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param scalingRuleType The scaling rule type, either &#34;SimpleScalingRule&#34;, &#34;TargetTrackingScalingRule&#34;, &#34;StepScalingRule&#34;, &#34;PredictiveScalingRule&#34;. Default to &#34;SimpleScalingRule&#34;.
+         * @param scalingRuleType The scaling rule type, either &#34;SimpleScalingRule&#34;, &#34;TargetTrackingScalingRule&#34;, &#34;StepScalingRule&#34;, &#34;PredictiveScalingRule&#34;. Default to `SimpleScalingRule`.
          * 
          * @return builder
          * 

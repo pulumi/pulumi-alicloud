@@ -16,14 +16,14 @@ public final class SqlFileState extends com.pulumi.resources.ResourceArgs {
     public static final SqlFileState Empty = new SqlFileState();
 
     /**
-     * Whether the SQL query script runs in batch mode.
+     * Whether the SQL query script runs in batch mode. Supported values:
      * 
      */
     @Import(name="batchMode")
     private @Nullable Output<String> batchMode;
 
     /**
-     * @return Whether the SQL query script runs in batch mode.
+     * @return Whether the SQL query script runs in batch mode. Supported values:
      * 
      */
     public Optional<Output<String>> batchMode() {
@@ -106,14 +106,14 @@ public final class SqlFileState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the SQL file.
+     * (String) The ID of the SQL file.
      * 
      */
     @Import(name="sqlFileId")
     private @Nullable Output<String> sqlFileId;
 
     /**
-     * @return The ID of the SQL file.
+     * @return (String) The ID of the SQL file.
      * 
      */
     public Optional<Output<String>> sqlFileId() {
@@ -121,14 +121,14 @@ public final class SqlFileState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The SQL script content.
+     * The content of the SQL query script that runs in the session cluster, for example `SELECT * FROM orders;` or `SELECT 1;`.
      * 
      */
     @Import(name="sqlScript")
     private @Nullable Output<String> sqlScript;
 
     /**
-     * @return The SQL script content.
+     * @return The content of the SQL query script that runs in the session cluster, for example `SELECT * FROM orders;` or `SELECT 1;`.
      * 
      */
     public Optional<Output<String>> sqlScript() {
@@ -183,7 +183,7 @@ public final class SqlFileState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param batchMode Whether the SQL query script runs in batch mode.
+         * @param batchMode Whether the SQL query script runs in batch mode. Supported values:
          * 
          * @return builder
          * 
@@ -194,7 +194,7 @@ public final class SqlFileState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param batchMode Whether the SQL query script runs in batch mode.
+         * @param batchMode Whether the SQL query script runs in batch mode. Supported values:
          * 
          * @return builder
          * 
@@ -309,7 +309,7 @@ public final class SqlFileState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sqlFileId The ID of the SQL file.
+         * @param sqlFileId (String) The ID of the SQL file.
          * 
          * @return builder
          * 
@@ -320,7 +320,7 @@ public final class SqlFileState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sqlFileId The ID of the SQL file.
+         * @param sqlFileId (String) The ID of the SQL file.
          * 
          * @return builder
          * 
@@ -330,7 +330,7 @@ public final class SqlFileState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sqlScript The SQL script content.
+         * @param sqlScript The content of the SQL query script that runs in the session cluster, for example `SELECT * FROM orders;` or `SELECT 1;`.
          * 
          * @return builder
          * 
@@ -341,7 +341,7 @@ public final class SqlFileState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sqlScript The SQL script content.
+         * @param sqlScript The content of the SQL query script that runs in the session cluster, for example `SELECT * FROM orders;` or `SELECT 1;`.
          * 
          * @return builder
          * 

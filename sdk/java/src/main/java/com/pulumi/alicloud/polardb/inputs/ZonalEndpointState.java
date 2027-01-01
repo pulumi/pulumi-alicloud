@@ -33,14 +33,14 @@ public final class ZonalEndpointState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Prefix of the specified endpoint. The prefix must be 6 to 30 characters in length, and can contain lowercase letters, digits, and hyphens (-), must start with a letter and end with a digit or letter.
+     * (Computed, String) Prefix of the specified endpoint. The prefix must be 6 to 30 characters in length, and can contain lowercase letters, digits, and hyphens (-), must start with a letter and end with a digit or letter.
      * 
      */
     @Import(name="connectionPrefix")
     private @Nullable Output<String> connectionPrefix;
 
     /**
-     * @return Prefix of the specified endpoint. The prefix must be 6 to 30 characters in length, and can contain lowercase letters, digits, and hyphens (-), must start with a letter and end with a digit or letter.
+     * @return (Computed, String) Prefix of the specified endpoint. The prefix must be 6 to 30 characters in length, and can contain lowercase letters, digits, and hyphens (-), must start with a letter and end with a digit or letter.
      * 
      */
     public Optional<Output<String>> connectionPrefix() {
@@ -63,14 +63,14 @@ public final class ZonalEndpointState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * referenced from the dbClusterNodesIds attribute of alicloud_polardb_zonal_db_cluster..
+     * referenced from the `dbClusterNodesIds` attribute of `alicloud.polardb.ZonalDbCluster`..
      * 
      */
     @Import(name="dbClusterNodesIds")
     private @Nullable Output<Map<String,String>> dbClusterNodesIds;
 
     /**
-     * @return referenced from the dbClusterNodesIds attribute of alicloud_polardb_zonal_db_cluster..
+     * @return referenced from the `dbClusterNodesIds` attribute of `alicloud.polardb.ZonalDbCluster`..
      * 
      */
     public Optional<Output<Map<String,String>>> dbClusterNodesIds() {
@@ -93,14 +93,14 @@ public final class ZonalEndpointState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The ID of the cluster endpoint.
+     * (String) The ID of the cluster endpoint.
      * 
      */
     @Import(name="dbEndpointId")
     private @Nullable Output<String> dbEndpointId;
 
     /**
-     * @return The ID of the cluster endpoint.
+     * @return (String) The ID of the cluster endpoint.
      * 
      */
     public Optional<Output<String>> dbEndpointId() {
@@ -138,14 +138,14 @@ public final class ZonalEndpointState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The network type of the endpoint address.
+     * The network type of the endpoint address. Valid values: `Private`.
      * 
      */
     @Import(name="netType")
     private @Nullable Output<String> netType;
 
     /**
-     * @return The network type of the endpoint address.
+     * @return The network type of the endpoint address. Valid values: `Private`.
      * 
      */
     public Optional<Output<String>> netType() {
@@ -153,14 +153,14 @@ public final class ZonalEndpointState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Node id list for endpoint configuration.
+     * (Computed, Set) Node id list for endpoint configuration.
      * 
      */
     @Import(name="nodes")
     private @Nullable Output<List<String>> nodes;
 
     /**
-     * @return Node id list for endpoint configuration.
+     * @return (Computed, Set) Node id list for endpoint configuration.
      * 
      */
     public Optional<Output<List<String>>> nodes() {
@@ -168,14 +168,14 @@ public final class ZonalEndpointState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The list of backend nodes for the endpoint, with the attribute values derived from the map key of db_cluster_nodes_ids.
+     * The list of backend nodes for the endpoint, with the attribute values derived from the map key of `dbClusterNodesIds`.
      * 
      */
     @Import(name="nodesKeys")
     private @Nullable Output<List<String>> nodesKeys;
 
     /**
-     * @return The list of backend nodes for the endpoint, with the attribute values derived from the map key of db_cluster_nodes_ids.
+     * @return The list of backend nodes for the endpoint, with the attribute values derived from the map key of `dbClusterNodesIds`.
      * 
      */
     public Optional<Output<List<String>>> nodesKeys() {
@@ -183,14 +183,14 @@ public final class ZonalEndpointState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Port of the specified endpoint. Valid values: 3000 to 5999.
+     * (Computed, String) Port of the specified endpoint. Valid values: `3000` to `5999`.
      * 
      */
     @Import(name="port")
     private @Nullable Output<String> port;
 
     /**
-     * @return Port of the specified endpoint. Valid values: 3000 to 5999.
+     * @return (Computed, String) Port of the specified endpoint. Valid values: `3000` to `5999`.
      * 
      */
     public Optional<Output<String>> port() {
@@ -302,7 +302,7 @@ public final class ZonalEndpointState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param connectionPrefix Prefix of the specified endpoint. The prefix must be 6 to 30 characters in length, and can contain lowercase letters, digits, and hyphens (-), must start with a letter and end with a digit or letter.
+         * @param connectionPrefix (Computed, String) Prefix of the specified endpoint. The prefix must be 6 to 30 characters in length, and can contain lowercase letters, digits, and hyphens (-), must start with a letter and end with a digit or letter.
          * 
          * @return builder
          * 
@@ -313,7 +313,7 @@ public final class ZonalEndpointState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param connectionPrefix Prefix of the specified endpoint. The prefix must be 6 to 30 characters in length, and can contain lowercase letters, digits, and hyphens (-), must start with a letter and end with a digit or letter.
+         * @param connectionPrefix (Computed, String) Prefix of the specified endpoint. The prefix must be 6 to 30 characters in length, and can contain lowercase letters, digits, and hyphens (-), must start with a letter and end with a digit or letter.
          * 
          * @return builder
          * 
@@ -344,7 +344,7 @@ public final class ZonalEndpointState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param dbClusterNodesIds referenced from the dbClusterNodesIds attribute of alicloud_polardb_zonal_db_cluster..
+         * @param dbClusterNodesIds referenced from the `dbClusterNodesIds` attribute of `alicloud.polardb.ZonalDbCluster`..
          * 
          * @return builder
          * 
@@ -355,7 +355,7 @@ public final class ZonalEndpointState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param dbClusterNodesIds referenced from the dbClusterNodesIds attribute of alicloud_polardb_zonal_db_cluster..
+         * @param dbClusterNodesIds referenced from the `dbClusterNodesIds` attribute of `alicloud.polardb.ZonalDbCluster`..
          * 
          * @return builder
          * 
@@ -386,7 +386,7 @@ public final class ZonalEndpointState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param dbEndpointId The ID of the cluster endpoint.
+         * @param dbEndpointId (String) The ID of the cluster endpoint.
          * 
          * @return builder
          * 
@@ -397,7 +397,7 @@ public final class ZonalEndpointState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param dbEndpointId The ID of the cluster endpoint.
+         * @param dbEndpointId (String) The ID of the cluster endpoint.
          * 
          * @return builder
          * 
@@ -449,7 +449,7 @@ public final class ZonalEndpointState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param netType The network type of the endpoint address.
+         * @param netType The network type of the endpoint address. Valid values: `Private`.
          * 
          * @return builder
          * 
@@ -460,7 +460,7 @@ public final class ZonalEndpointState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param netType The network type of the endpoint address.
+         * @param netType The network type of the endpoint address. Valid values: `Private`.
          * 
          * @return builder
          * 
@@ -470,7 +470,7 @@ public final class ZonalEndpointState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param nodes Node id list for endpoint configuration.
+         * @param nodes (Computed, Set) Node id list for endpoint configuration.
          * 
          * @return builder
          * 
@@ -481,7 +481,7 @@ public final class ZonalEndpointState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param nodes Node id list for endpoint configuration.
+         * @param nodes (Computed, Set) Node id list for endpoint configuration.
          * 
          * @return builder
          * 
@@ -491,7 +491,7 @@ public final class ZonalEndpointState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param nodes Node id list for endpoint configuration.
+         * @param nodes (Computed, Set) Node id list for endpoint configuration.
          * 
          * @return builder
          * 
@@ -501,7 +501,7 @@ public final class ZonalEndpointState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param nodesKeys The list of backend nodes for the endpoint, with the attribute values derived from the map key of db_cluster_nodes_ids.
+         * @param nodesKeys The list of backend nodes for the endpoint, with the attribute values derived from the map key of `dbClusterNodesIds`.
          * 
          * @return builder
          * 
@@ -512,7 +512,7 @@ public final class ZonalEndpointState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param nodesKeys The list of backend nodes for the endpoint, with the attribute values derived from the map key of db_cluster_nodes_ids.
+         * @param nodesKeys The list of backend nodes for the endpoint, with the attribute values derived from the map key of `dbClusterNodesIds`.
          * 
          * @return builder
          * 
@@ -522,7 +522,7 @@ public final class ZonalEndpointState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param nodesKeys The list of backend nodes for the endpoint, with the attribute values derived from the map key of db_cluster_nodes_ids.
+         * @param nodesKeys The list of backend nodes for the endpoint, with the attribute values derived from the map key of `dbClusterNodesIds`.
          * 
          * @return builder
          * 
@@ -532,7 +532,7 @@ public final class ZonalEndpointState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param port Port of the specified endpoint. Valid values: 3000 to 5999.
+         * @param port (Computed, String) Port of the specified endpoint. Valid values: `3000` to `5999`.
          * 
          * @return builder
          * 
@@ -543,7 +543,7 @@ public final class ZonalEndpointState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param port Port of the specified endpoint. Valid values: 3000 to 5999.
+         * @param port (Computed, String) Port of the specified endpoint. Valid values: `3000` to `5999`.
          * 
          * @return builder
          * 

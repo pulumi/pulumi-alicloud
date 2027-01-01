@@ -19,14 +19,14 @@ public final class HttpIncomingRequestHeaderModificationRuleState extends com.pu
     public static final HttpIncomingRequestHeaderModificationRuleState Empty = new HttpIncomingRequestHeaderModificationRuleState();
 
     /**
-     * Config Id
+     * (Int) Config Id
      * 
      */
     @Import(name="configId")
     private @Nullable Output<Integer> configId;
 
     /**
-     * @return Config Id
+     * @return (Int) Config Id
      * 
      */
     public Optional<Output<Integer>> configId() {
@@ -69,8 +69,6 @@ public final class HttpIncomingRequestHeaderModificationRuleState extends com.pu
 
     /**
      * Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
-     * - on: open.
-     * - off: close.
      * 
      */
     @Import(name="ruleEnable")
@@ -78,8 +76,6 @@ public final class HttpIncomingRequestHeaderModificationRuleState extends com.pu
 
     /**
      * @return Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
-     * - on: open.
-     * - off: close.
      * 
      */
     public Optional<Output<String>> ruleEnable() {
@@ -132,14 +128,14 @@ public final class HttpIncomingRequestHeaderModificationRuleState extends com.pu
     }
 
     /**
-     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
      * 
      */
     @Import(name="siteVersion")
     private @Nullable Output<Integer> siteVersion;
 
     /**
-     * @return The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+     * @return The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
      * 
      */
     public Optional<Output<Integer>> siteVersion() {
@@ -178,7 +174,7 @@ public final class HttpIncomingRequestHeaderModificationRuleState extends com.pu
         }
 
         /**
-         * @param configId Config Id
+         * @param configId (Int) Config Id
          * 
          * @return builder
          * 
@@ -189,7 +185,7 @@ public final class HttpIncomingRequestHeaderModificationRuleState extends com.pu
         }
 
         /**
-         * @param configId Config Id
+         * @param configId (Int) Config Id
          * 
          * @return builder
          * 
@@ -256,8 +252,6 @@ public final class HttpIncomingRequestHeaderModificationRuleState extends com.pu
 
         /**
          * @param ruleEnable Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
-         * - on: open.
-         * - off: close.
          * 
          * @return builder
          * 
@@ -269,8 +263,6 @@ public final class HttpIncomingRequestHeaderModificationRuleState extends com.pu
 
         /**
          * @param ruleEnable Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
-         * - on: open.
-         * - off: close.
          * 
          * @return builder
          * 
@@ -343,7 +335,7 @@ public final class HttpIncomingRequestHeaderModificationRuleState extends com.pu
         }
 
         /**
-         * @param siteVersion The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+         * @param siteVersion The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
          * 
          * @return builder
          * 
@@ -354,7 +346,7 @@ public final class HttpIncomingRequestHeaderModificationRuleState extends com.pu
         }
 
         /**
-         * @param siteVersion The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+         * @param siteVersion The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
          * 
          * @return builder
          * 

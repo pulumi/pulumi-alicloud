@@ -48,14 +48,14 @@ public final class GetEcsInvocationsArgs extends com.pulumi.resources.InvokeArgs
     }
 
     /**
-     * A list of Invocation IDs.
+     * A list of Invocation IDs. When `ids` is specified, each invocation is queried one by one to fetch its command output, and the returned invocations follow the order of the given `ids`; `pageNumber` has no effect in this case.
      * 
      */
     @Import(name="ids")
     private @Nullable Output<List<String>> ids;
 
     /**
-     * @return A list of Invocation IDs.
+     * @return A list of Invocation IDs. When `ids` is specified, each invocation is queried one by one to fetch its command output, and the returned invocations follow the order of the given `ids`; `pageNumber` has no effect in this case.
      * 
      */
     public Optional<Output<List<String>>> ids() {
@@ -179,7 +179,7 @@ public final class GetEcsInvocationsArgs extends com.pulumi.resources.InvokeArgs
         }
 
         /**
-         * @param ids A list of Invocation IDs.
+         * @param ids A list of Invocation IDs. When `ids` is specified, each invocation is queried one by one to fetch its command output, and the returned invocations follow the order of the given `ids`; `pageNumber` has no effect in this case.
          * 
          * @return builder
          * 
@@ -190,7 +190,7 @@ public final class GetEcsInvocationsArgs extends com.pulumi.resources.InvokeArgs
         }
 
         /**
-         * @param ids A list of Invocation IDs.
+         * @param ids A list of Invocation IDs. When `ids` is specified, each invocation is queried one by one to fetch its command output, and the returned invocations follow the order of the given `ids`; `pageNumber` has no effect in this case.
          * 
          * @return builder
          * 
@@ -200,7 +200,7 @@ public final class GetEcsInvocationsArgs extends com.pulumi.resources.InvokeArgs
         }
 
         /**
-         * @param ids A list of Invocation IDs.
+         * @param ids A list of Invocation IDs. When `ids` is specified, each invocation is queried one by one to fetch its command output, and the returned invocations follow the order of the given `ids`; `pageNumber` has no effect in this case.
          * 
          * @return builder
          * 

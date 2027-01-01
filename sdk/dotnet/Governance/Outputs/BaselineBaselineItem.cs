@@ -22,7 +22,7 @@ namespace Pulumi.AliCloud.Governance.Outputs
         /// </summary>
         public readonly string? Name;
         /// <summary>
-        /// The baseline item version.
+        /// The baseline item version. Valid values: `1.0`.
         /// </summary>
         public readonly string? Version;
 

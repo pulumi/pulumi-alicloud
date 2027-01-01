@@ -63,7 +63,7 @@ namespace Pulumi.AliCloud.ResourceManager
     public partial class Account : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// . Field 'abandon_able_check_id' has been deprecated from provider version 1.249.0. New field 'abandonable_check_id' instead.
+        /// . Field `AbandonAbleCheckId` has been deprecated from provider version 1.249.0. New field `AbandonableCheckId` instead.
         /// </summary>
         [Output("abandonAbleCheckIds")]
         [Obsolete(@"Field 'abandon_able_check_id' has been deprecated since provider version 1.248.0. New field 'abandonable_check_id' instead.")]
@@ -104,19 +104,19 @@ namespace Pulumi.AliCloud.ResourceManager
         public Output<bool?> ForceDelete { get; private set; } = null!;
 
         /// <summary>
-        /// Ways for members to join the resource directory.  invited, created
+        /// (String) Ways for members to join the resource directory.  invited, created
         /// </summary>
         [Output("joinMethod")]
         public Output<string> JoinMethod { get; private set; } = null!;
 
         /// <summary>
-        /// The time when the member joined the resource directory
+        /// (String) The time when the member joined the resource directory
         /// </summary>
         [Output("joinTime")]
         public Output<string> JoinTime { get; private set; } = null!;
 
         /// <summary>
-        /// The modification time of the invitation
+        /// (String) The modification time of the invitation
         /// </summary>
         [Output("modifyTime")]
         public Output<string> ModifyTime { get; private set; } = null!;
@@ -129,22 +129,18 @@ namespace Pulumi.AliCloud.ResourceManager
 
         /// <summary>
         /// The identity type of the member. Valid values:
-        /// - resell: The member is an account for a reseller. This is the default value. A relationship is automatically established between the member and the reseller. The management account of the resource directory must be used as the billing account of the member.
-        /// - non_resell: The member is not an account for a reseller. The member is an account that is not associated with a reseller. You can directly use the account to purchase Alibaba Cloud resources. The member is used as its own billing account.
-        /// 
-        /// &gt; **NOTE:**  This parameter is available only for resellers at the international site (alibabacloud.com).
         /// </summary>
         [Output("resellAccountType")]
         public Output<string?> ResellAccountType { get; private set; } = null!;
 
         /// <summary>
-        /// Resource directory ID
+        /// (String) Resource directory ID
         /// </summary>
         [Output("resourceDirectoryId")]
         public Output<string> ResourceDirectoryId { get; private set; } = null!;
 
         /// <summary>
-        /// Member joining status.  CreateSuccess,CreateVerifying,CreateFailed,CreateExpired,CreateCancelled,PromoteVerifying,PromoteFailed,PromoteExpired,PromoteCancelled,PromoteSuccess,InviteSuccess,Removed
+        /// (String) Member joining status.  CreateSuccess,CreateVerifying,CreateFailed,CreateExpired,CreateCancelled,PromoteVerifying,PromoteFailed,PromoteExpired,PromoteCancelled,PromoteSuccess,InviteSuccess,Removed
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -213,7 +209,7 @@ namespace Pulumi.AliCloud.ResourceManager
         private InputList<string>? _abandonAbleCheckIds;
 
         /// <summary>
-        /// . Field 'abandon_able_check_id' has been deprecated from provider version 1.249.0. New field 'abandonable_check_id' instead.
+        /// . Field `AbandonAbleCheckId` has been deprecated from provider version 1.249.0. New field `AbandonableCheckId` instead.
         /// </summary>
         [Obsolete(@"Field 'abandon_able_check_id' has been deprecated since provider version 1.248.0. New field 'abandonable_check_id' instead.")]
         public InputList<string> AbandonAbleCheckIds
@@ -270,10 +266,6 @@ namespace Pulumi.AliCloud.ResourceManager
 
         /// <summary>
         /// The identity type of the member. Valid values:
-        /// - resell: The member is an account for a reseller. This is the default value. A relationship is automatically established between the member and the reseller. The management account of the resource directory must be used as the billing account of the member.
-        /// - non_resell: The member is not an account for a reseller. The member is an account that is not associated with a reseller. You can directly use the account to purchase Alibaba Cloud resources. The member is used as its own billing account.
-        /// 
-        /// &gt; **NOTE:**  This parameter is available only for resellers at the international site (alibabacloud.com).
         /// </summary>
         [Input("resellAccountType")]
         public Input<string>? ResellAccountType { get; set; }
@@ -310,7 +302,7 @@ namespace Pulumi.AliCloud.ResourceManager
         private InputList<string>? _abandonAbleCheckIds;
 
         /// <summary>
-        /// . Field 'abandon_able_check_id' has been deprecated from provider version 1.249.0. New field 'abandonable_check_id' instead.
+        /// . Field `AbandonAbleCheckId` has been deprecated from provider version 1.249.0. New field `AbandonableCheckId` instead.
         /// </summary>
         [Obsolete(@"Field 'abandon_able_check_id' has been deprecated since provider version 1.248.0. New field 'abandonable_check_id' instead.")]
         public InputList<string> AbandonAbleCheckIds
@@ -360,19 +352,19 @@ namespace Pulumi.AliCloud.ResourceManager
         public Input<bool>? ForceDelete { get; set; }
 
         /// <summary>
-        /// Ways for members to join the resource directory.  invited, created
+        /// (String) Ways for members to join the resource directory.  invited, created
         /// </summary>
         [Input("joinMethod")]
         public Input<string>? JoinMethod { get; set; }
 
         /// <summary>
-        /// The time when the member joined the resource directory
+        /// (String) The time when the member joined the resource directory
         /// </summary>
         [Input("joinTime")]
         public Input<string>? JoinTime { get; set; }
 
         /// <summary>
-        /// The modification time of the invitation
+        /// (String) The modification time of the invitation
         /// </summary>
         [Input("modifyTime")]
         public Input<string>? ModifyTime { get; set; }
@@ -385,22 +377,18 @@ namespace Pulumi.AliCloud.ResourceManager
 
         /// <summary>
         /// The identity type of the member. Valid values:
-        /// - resell: The member is an account for a reseller. This is the default value. A relationship is automatically established between the member and the reseller. The management account of the resource directory must be used as the billing account of the member.
-        /// - non_resell: The member is not an account for a reseller. The member is an account that is not associated with a reseller. You can directly use the account to purchase Alibaba Cloud resources. The member is used as its own billing account.
-        /// 
-        /// &gt; **NOTE:**  This parameter is available only for resellers at the international site (alibabacloud.com).
         /// </summary>
         [Input("resellAccountType")]
         public Input<string>? ResellAccountType { get; set; }
 
         /// <summary>
-        /// Resource directory ID
+        /// (String) Resource directory ID
         /// </summary>
         [Input("resourceDirectoryId")]
         public Input<string>? ResourceDirectoryId { get; set; }
 
         /// <summary>
-        /// Member joining status.  CreateSuccess,CreateVerifying,CreateFailed,CreateExpired,CreateCancelled,PromoteVerifying,PromoteFailed,PromoteExpired,PromoteCancelled,PromoteSuccess,InviteSuccess,Removed
+        /// (String) Member joining status.  CreateSuccess,CreateVerifying,CreateFailed,CreateExpired,CreateCancelled,PromoteVerifying,PromoteFailed,PromoteExpired,PromoteCancelled,PromoteSuccess,InviteSuccess,Removed
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

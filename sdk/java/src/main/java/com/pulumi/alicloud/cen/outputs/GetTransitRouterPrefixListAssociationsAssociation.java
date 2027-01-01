@@ -12,22 +12,22 @@ import java.util.Objects;
 @CustomType
 public final class GetTransitRouterPrefixListAssociationsAssociation {
     /**
-     * @return The ID of the Cen Transit Router Prefix List Association. It formats as `&lt;prefix_list_id&gt;:&lt;transit_router_id&gt;:&lt;transit_router_table_id&gt;:&lt;next_hop&gt;`.
+     * @return (String) The ID of the Cen Transit Router Prefix List Association. It formats as `&lt;prefix_list_id&gt;:&lt;transit_router_id&gt;:&lt;transit_router_table_id&gt;:&lt;next_hop&gt;`.
      * 
      */
     private String id;
     /**
-     * @return The ID of the next hop connection.
+     * @return (String) The ID of the next hop connection.
      * 
      */
     private String nextHop;
     /**
-     * @return The ID of the network instance associated with the next hop connection.
+     * @return (String) The ID of the network instance associated with the next hop connection.
      * 
      */
     private String nextHopInstanceId;
     /**
-     * @return The type of the next hop.
+     * @return (String) The type of the next hop.
      * 
      */
     private String nextHopType;
@@ -42,7 +42,7 @@ public final class GetTransitRouterPrefixListAssociationsAssociation {
      */
     private String prefixListId;
     /**
-     * @return The status of the prefix list.
+     * @return The status of the prefix list. Valid Value: `Active`, `Updating`. Valid values: `Active`, `Updating`.
      * 
      */
     private String status;
@@ -59,28 +59,28 @@ public final class GetTransitRouterPrefixListAssociationsAssociation {
 
     private GetTransitRouterPrefixListAssociationsAssociation() {}
     /**
-     * @return The ID of the Cen Transit Router Prefix List Association. It formats as `&lt;prefix_list_id&gt;:&lt;transit_router_id&gt;:&lt;transit_router_table_id&gt;:&lt;next_hop&gt;`.
+     * @return (String) The ID of the Cen Transit Router Prefix List Association. It formats as `&lt;prefix_list_id&gt;:&lt;transit_router_id&gt;:&lt;transit_router_table_id&gt;:&lt;next_hop&gt;`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ID of the next hop connection.
+     * @return (String) The ID of the next hop connection.
      * 
      */
     public String nextHop() {
         return this.nextHop;
     }
     /**
-     * @return The ID of the network instance associated with the next hop connection.
+     * @return (String) The ID of the network instance associated with the next hop connection.
      * 
      */
     public String nextHopInstanceId() {
         return this.nextHopInstanceId;
     }
     /**
-     * @return The type of the next hop.
+     * @return (String) The type of the next hop.
      * 
      */
     public String nextHopType() {
@@ -101,7 +101,7 @@ public final class GetTransitRouterPrefixListAssociationsAssociation {
         return this.prefixListId;
     }
     /**
-     * @return The status of the prefix list.
+     * @return The status of the prefix list. Valid Value: `Active`, `Updating`. Valid values: `Active`, `Updating`.
      * 
      */
     public String status() {

@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Gpdb.Outputs
     public sealed class GetAccountsAccountResult
     {
         /// <summary>
-        /// The description of the account.
+        /// (String) The description of the account.
         /// </summary>
         public readonly string AccountDescription;
         /// <summary>
-        /// The name of the account.
+        /// (String) The name of the account.
         /// </summary>
         public readonly string AccountName;
         /// <summary>
@@ -26,7 +26,7 @@ namespace Pulumi.AliCloud.Gpdb.Outputs
         /// </summary>
         public readonly string DbInstanceId;
         /// <summary>
-        /// The ID of the Account. Its value is same as Queue Name.
+        /// (String) The ID of the Account. Its value is same as Queue Name.
         /// </summary>
         public readonly string Id;
         /// <summary>

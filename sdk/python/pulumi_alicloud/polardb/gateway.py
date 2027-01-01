@@ -38,12 +38,12 @@ class GatewayArgs:
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC.
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of the vSwitch.
         :param pulumi.Input[_builtins.bool] auto_renew: Whether to enable automatic renewal for a subscription gateway. Default value: `false`.
-        :param pulumi.Input[_builtins.str] db_cluster_class: The specifications of the PolarDB gateway.
-        :param pulumi.Input[_builtins.str] db_type: The database engine. Valid values: `MySQL`, `PostgreSQL`.
+        :param pulumi.Input[_builtins.str] db_cluster_class: The specifications of the PolarDB gateway. If not specified, the value returned by the gateway attribute API is used, so omitting it does not force replacement.
+        :param pulumi.Input[_builtins.str] db_type: The database engine. Valid values: `MySQL`, `PostgreSQL`. If not specified, the value returned by the gateway attribute API is used, so omitting it does not force replacement.
         :param pulumi.Input[_builtins.str] period: The unit of the subscription duration. Valid values: `Month`, `Year`. This argument is required when `pay_type` is `Prepaid`.
         :param pulumi.Input[_builtins.str] security_group_id: The ID of the security group.
         :param pulumi.Input[_builtins.int] used_time: The subscription duration. Valid values are `1` to `9` when `period` is `Month`, and `1` to `3` when `period` is `Year`. This argument is required when `pay_type` is `Prepaid`.
-        :param pulumi.Input[_builtins.str] zone_id: The zone ID of the PolarDB gateway.
+        :param pulumi.Input[_builtins.str] zone_id: The zone ID of the PolarDB gateway. If not specified, it is inferred from the zone of the specified `vswitch_id`.
         """
         pulumi.set(__self__, "pay_type", pay_type)
         pulumi.set(__self__, "vpc_id", vpc_id)
@@ -115,7 +115,7 @@ class GatewayArgs:
     @pulumi.getter(name="dbClusterClass")
     def db_cluster_class(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The specifications of the PolarDB gateway.
+        The specifications of the PolarDB gateway. If not specified, the value returned by the gateway attribute API is used, so omitting it does not force replacement.
         """
         return pulumi.get(self, "db_cluster_class")
 
@@ -127,7 +127,7 @@ class GatewayArgs:
     @pulumi.getter(name="dbType")
     def db_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The database engine. Valid values: `MySQL`, `PostgreSQL`.
+        The database engine. Valid values: `MySQL`, `PostgreSQL`. If not specified, the value returned by the gateway attribute API is used, so omitting it does not force replacement.
         """
         return pulumi.get(self, "db_type")
 
@@ -175,7 +175,7 @@ class GatewayArgs:
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The zone ID of the PolarDB gateway.
+        The zone ID of the PolarDB gateway. If not specified, it is inferred from the zone of the specified `vswitch_id`.
         """
         return pulumi.get(self, "zone_id")
 
@@ -213,27 +213,27 @@ class _GatewayState:
         Input properties used for looking up and filtering Gateway resources.
 
         :param pulumi.Input[_builtins.bool] auto_renew: Whether to enable automatic renewal for a subscription gateway. Default value: `false`.
-        :param pulumi.Input[_builtins.str] create_time: (Available since v1.290.0) The time when the PolarDB gateway was created.
-        :param pulumi.Input[_builtins.str] current_version: (Available since v1.290.0) The current gateway version.
-        :param pulumi.Input[_builtins.str] db_cluster_class: The specifications of the PolarDB gateway.
-        :param pulumi.Input[_builtins.str] db_type: The database engine. Valid values: `MySQL`, `PostgreSQL`.
-        :param pulumi.Input[_builtins.str] description: (Available since v1.290.0) The description of the PolarDB gateway.
-        :param pulumi.Input[Sequence[pulumi.Input['GatewayEndpointArgs']]] endpoints: (Available since v1.290.0) The endpoints of the PolarDB gateway. Each item contains the following attributes:
-        :param pulumi.Input[_builtins.str] expire_time: (Available since v1.290.0) The expiration time of the PolarDB gateway.
-        :param pulumi.Input[_builtins.bool] expired: (Available since v1.290.0) Indicates whether the PolarDB gateway has expired.
-        :param pulumi.Input[_builtins.str] latest_version: (Available since v1.290.0) The latest available gateway version.
-        :param pulumi.Input[_builtins.str] modify_time: (Available since v1.290.0) The time when the PolarDB gateway was last modified.
+        :param pulumi.Input[_builtins.str] create_time: (String, Available since v1.290.0) The time when the PolarDB gateway was created.
+        :param pulumi.Input[_builtins.str] current_version: (String, Available since v1.290.0) The current gateway version.
+        :param pulumi.Input[_builtins.str] db_cluster_class: The specifications of the PolarDB gateway. If not specified, the value returned by the gateway attribute API is used, so omitting it does not force replacement.
+        :param pulumi.Input[_builtins.str] db_type: The database engine. Valid values: `MySQL`, `PostgreSQL`. If not specified, the value returned by the gateway attribute API is used, so omitting it does not force replacement.
+        :param pulumi.Input[_builtins.str] description: (String, Available since v1.290.0) The description of the PolarDB gateway.
+        :param pulumi.Input[Sequence[pulumi.Input['GatewayEndpointArgs']]] endpoints: (Available since v1.290.0) The endpoints of the PolarDB gateway.
+        :param pulumi.Input[_builtins.str] expire_time: (String, Available since v1.290.0) The expiration time of the PolarDB gateway.
+        :param pulumi.Input[_builtins.bool] expired: (Bool, Available since v1.290.0) Indicates whether the PolarDB gateway has expired.
+        :param pulumi.Input[_builtins.str] latest_version: (String, Available since v1.290.0) The latest available gateway version.
+        :param pulumi.Input[_builtins.str] modify_time: (String, Available since v1.290.0) The time when the PolarDB gateway was last modified.
         :param pulumi.Input[_builtins.str] pay_type: The billing method. Valid values: `Postpaid`, `Prepaid`.
         :param pulumi.Input[_builtins.str] period: The unit of the subscription duration. Valid values: `Month`, `Year`. This argument is required when `pay_type` is `Prepaid`.
-        :param pulumi.Input[_builtins.str] region_id: (Available since v1.290.0) The region ID of the PolarDB gateway.
-        :param pulumi.Input[_builtins.str] running_version: (Available since v1.290.0) The running gateway version.
+        :param pulumi.Input[_builtins.str] region_id: (String, Available since v1.290.0) The region ID of the PolarDB gateway.
+        :param pulumi.Input[_builtins.str] running_version: (String, Available since v1.290.0) The running gateway version.
         :param pulumi.Input[_builtins.str] security_group_id: The ID of the security group.
-        :param pulumi.Input[Sequence[pulumi.Input['GatewaySecurityIpArrayArgs']]] security_ip_arrays: (Available since v1.290.0) The IP whitelist groups of the PolarDB gateway. Each item contains the following attributes:
-        :param pulumi.Input[_builtins.str] status: (Available since v1.290.0) The status of the PolarDB gateway.
+        :param pulumi.Input[Sequence[pulumi.Input['GatewaySecurityIpArrayArgs']]] security_ip_arrays: (Available since v1.290.0) The IP whitelist groups of the PolarDB gateway.
+        :param pulumi.Input[_builtins.str] status: (String, Available since v1.290.0) The status of the PolarDB gateway.
         :param pulumi.Input[_builtins.int] used_time: The subscription duration. Valid values are `1` to `9` when `period` is `Month`, and `1` to `3` when `period` is `Year`. This argument is required when `pay_type` is `Prepaid`.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC.
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of the vSwitch.
-        :param pulumi.Input[_builtins.str] zone_id: The zone ID of the PolarDB gateway.
+        :param pulumi.Input[_builtins.str] zone_id: The zone ID of the PolarDB gateway. If not specified, it is inferred from the zone of the specified `vswitch_id`.
         """
         if auto_renew is not None:
             pulumi.set(__self__, "auto_renew", auto_renew)
@@ -296,7 +296,7 @@ class _GatewayState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.290.0) The time when the PolarDB gateway was created.
+        (String, Available since v1.290.0) The time when the PolarDB gateway was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -308,7 +308,7 @@ class _GatewayState:
     @pulumi.getter(name="currentVersion")
     def current_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.290.0) The current gateway version.
+        (String, Available since v1.290.0) The current gateway version.
         """
         return pulumi.get(self, "current_version")
 
@@ -320,7 +320,7 @@ class _GatewayState:
     @pulumi.getter(name="dbClusterClass")
     def db_cluster_class(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The specifications of the PolarDB gateway.
+        The specifications of the PolarDB gateway. If not specified, the value returned by the gateway attribute API is used, so omitting it does not force replacement.
         """
         return pulumi.get(self, "db_cluster_class")
 
@@ -332,7 +332,7 @@ class _GatewayState:
     @pulumi.getter(name="dbType")
     def db_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The database engine. Valid values: `MySQL`, `PostgreSQL`.
+        The database engine. Valid values: `MySQL`, `PostgreSQL`. If not specified, the value returned by the gateway attribute API is used, so omitting it does not force replacement.
         """
         return pulumi.get(self, "db_type")
 
@@ -344,7 +344,7 @@ class _GatewayState:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.290.0) The description of the PolarDB gateway.
+        (String, Available since v1.290.0) The description of the PolarDB gateway.
         """
         return pulumi.get(self, "description")
 
@@ -356,7 +356,7 @@ class _GatewayState:
     @pulumi.getter
     def endpoints(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GatewayEndpointArgs']]]]:
         """
-        (Available since v1.290.0) The endpoints of the PolarDB gateway. Each item contains the following attributes:
+        (Available since v1.290.0) The endpoints of the PolarDB gateway.
         """
         return pulumi.get(self, "endpoints")
 
@@ -368,7 +368,7 @@ class _GatewayState:
     @pulumi.getter(name="expireTime")
     def expire_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.290.0) The expiration time of the PolarDB gateway.
+        (String, Available since v1.290.0) The expiration time of the PolarDB gateway.
         """
         return pulumi.get(self, "expire_time")
 
@@ -380,7 +380,7 @@ class _GatewayState:
     @pulumi.getter
     def expired(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        (Available since v1.290.0) Indicates whether the PolarDB gateway has expired.
+        (Bool, Available since v1.290.0) Indicates whether the PolarDB gateway has expired.
         """
         return pulumi.get(self, "expired")
 
@@ -392,7 +392,7 @@ class _GatewayState:
     @pulumi.getter(name="latestVersion")
     def latest_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.290.0) The latest available gateway version.
+        (String, Available since v1.290.0) The latest available gateway version.
         """
         return pulumi.get(self, "latest_version")
 
@@ -404,7 +404,7 @@ class _GatewayState:
     @pulumi.getter(name="modifyTime")
     def modify_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.290.0) The time when the PolarDB gateway was last modified.
+        (String, Available since v1.290.0) The time when the PolarDB gateway was last modified.
         """
         return pulumi.get(self, "modify_time")
 
@@ -440,7 +440,7 @@ class _GatewayState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.290.0) The region ID of the PolarDB gateway.
+        (String, Available since v1.290.0) The region ID of the PolarDB gateway.
         """
         return pulumi.get(self, "region_id")
 
@@ -452,7 +452,7 @@ class _GatewayState:
     @pulumi.getter(name="runningVersion")
     def running_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.290.0) The running gateway version.
+        (String, Available since v1.290.0) The running gateway version.
         """
         return pulumi.get(self, "running_version")
 
@@ -476,7 +476,7 @@ class _GatewayState:
     @pulumi.getter(name="securityIpArrays")
     def security_ip_arrays(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GatewaySecurityIpArrayArgs']]]]:
         """
-        (Available since v1.290.0) The IP whitelist groups of the PolarDB gateway. Each item contains the following attributes:
+        (Available since v1.290.0) The IP whitelist groups of the PolarDB gateway.
         """
         return pulumi.get(self, "security_ip_arrays")
 
@@ -488,7 +488,7 @@ class _GatewayState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.290.0) The status of the PolarDB gateway.
+        (String, Available since v1.290.0) The status of the PolarDB gateway.
         """
         return pulumi.get(self, "status")
 
@@ -536,7 +536,7 @@ class _GatewayState:
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The zone ID of the PolarDB gateway.
+        The zone ID of the PolarDB gateway. If not specified, it is inferred from the zone of the specified `vswitch_id`.
         """
         return pulumi.get(self, "zone_id")
 
@@ -595,19 +595,21 @@ class Gateway(pulumi.CustomResource):
         $ pulumi import alicloud:polardb/gateway:Gateway example gw-abc12345678
         ```
 
+        > **NOTE:** `pay_type`, `vpc_id`, `vswitch_id`, `db_type` and `db_cluster_class` are read back from the gateway attribute API after import. `db_type` and `db_cluster_class` are also `Computed`: when they are omitted in the configuration, the read-back values are kept without forcing replacement. The API does not return `zone_id`, `security_group_id`, `auto_renew`, `period` or `used_time`, so these arguments stay empty in the imported state; setting any of them in the configuration after import will show a difference and force replacement, since they are all `ForceNew`. When `zone_id` is omitted in the configuration, it is inferred from `vswitch_id` at creation time, which keeps the imported state consistent with the configuration.
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] auto_renew: Whether to enable automatic renewal for a subscription gateway. Default value: `false`.
-        :param pulumi.Input[_builtins.str] db_cluster_class: The specifications of the PolarDB gateway.
-        :param pulumi.Input[_builtins.str] db_type: The database engine. Valid values: `MySQL`, `PostgreSQL`.
+        :param pulumi.Input[_builtins.str] db_cluster_class: The specifications of the PolarDB gateway. If not specified, the value returned by the gateway attribute API is used, so omitting it does not force replacement.
+        :param pulumi.Input[_builtins.str] db_type: The database engine. Valid values: `MySQL`, `PostgreSQL`. If not specified, the value returned by the gateway attribute API is used, so omitting it does not force replacement.
         :param pulumi.Input[_builtins.str] pay_type: The billing method. Valid values: `Postpaid`, `Prepaid`.
         :param pulumi.Input[_builtins.str] period: The unit of the subscription duration. Valid values: `Month`, `Year`. This argument is required when `pay_type` is `Prepaid`.
         :param pulumi.Input[_builtins.str] security_group_id: The ID of the security group.
         :param pulumi.Input[_builtins.int] used_time: The subscription duration. Valid values are `1` to `9` when `period` is `Month`, and `1` to `3` when `period` is `Year`. This argument is required when `pay_type` is `Prepaid`.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC.
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of the vSwitch.
-        :param pulumi.Input[_builtins.str] zone_id: The zone ID of the PolarDB gateway.
+        :param pulumi.Input[_builtins.str] zone_id: The zone ID of the PolarDB gateway. If not specified, it is inferred from the zone of the specified `vswitch_id`.
         """
         ...
     @overload
@@ -647,6 +649,8 @@ class Gateway(pulumi.CustomResource):
         ```sh
         $ pulumi import alicloud:polardb/gateway:Gateway example gw-abc12345678
         ```
+
+        > **NOTE:** `pay_type`, `vpc_id`, `vswitch_id`, `db_type` and `db_cluster_class` are read back from the gateway attribute API after import. `db_type` and `db_cluster_class` are also `Computed`: when they are omitted in the configuration, the read-back values are kept without forcing replacement. The API does not return `zone_id`, `security_group_id`, `auto_renew`, `period` or `used_time`, so these arguments stay empty in the imported state; setting any of them in the configuration after import will show a difference and force replacement, since they are all `ForceNew`. When `zone_id` is omitted in the configuration, it is inferred from `vswitch_id` at creation time, which keeps the imported state consistent with the configuration.
 
 
         :param str resource_name: The name of the resource.
@@ -751,27 +755,27 @@ class Gateway(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] auto_renew: Whether to enable automatic renewal for a subscription gateway. Default value: `false`.
-        :param pulumi.Input[_builtins.str] create_time: (Available since v1.290.0) The time when the PolarDB gateway was created.
-        :param pulumi.Input[_builtins.str] current_version: (Available since v1.290.0) The current gateway version.
-        :param pulumi.Input[_builtins.str] db_cluster_class: The specifications of the PolarDB gateway.
-        :param pulumi.Input[_builtins.str] db_type: The database engine. Valid values: `MySQL`, `PostgreSQL`.
-        :param pulumi.Input[_builtins.str] description: (Available since v1.290.0) The description of the PolarDB gateway.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['GatewayEndpointArgs', 'GatewayEndpointArgsDict', 'outputs.GatewayEndpoint']]]] endpoints: (Available since v1.290.0) The endpoints of the PolarDB gateway. Each item contains the following attributes:
-        :param pulumi.Input[_builtins.str] expire_time: (Available since v1.290.0) The expiration time of the PolarDB gateway.
-        :param pulumi.Input[_builtins.bool] expired: (Available since v1.290.0) Indicates whether the PolarDB gateway has expired.
-        :param pulumi.Input[_builtins.str] latest_version: (Available since v1.290.0) The latest available gateway version.
-        :param pulumi.Input[_builtins.str] modify_time: (Available since v1.290.0) The time when the PolarDB gateway was last modified.
+        :param pulumi.Input[_builtins.str] create_time: (String, Available since v1.290.0) The time when the PolarDB gateway was created.
+        :param pulumi.Input[_builtins.str] current_version: (String, Available since v1.290.0) The current gateway version.
+        :param pulumi.Input[_builtins.str] db_cluster_class: The specifications of the PolarDB gateway. If not specified, the value returned by the gateway attribute API is used, so omitting it does not force replacement.
+        :param pulumi.Input[_builtins.str] db_type: The database engine. Valid values: `MySQL`, `PostgreSQL`. If not specified, the value returned by the gateway attribute API is used, so omitting it does not force replacement.
+        :param pulumi.Input[_builtins.str] description: (String, Available since v1.290.0) The description of the PolarDB gateway.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['GatewayEndpointArgs', 'GatewayEndpointArgsDict', 'outputs.GatewayEndpoint']]]] endpoints: (Available since v1.290.0) The endpoints of the PolarDB gateway.
+        :param pulumi.Input[_builtins.str] expire_time: (String, Available since v1.290.0) The expiration time of the PolarDB gateway.
+        :param pulumi.Input[_builtins.bool] expired: (Bool, Available since v1.290.0) Indicates whether the PolarDB gateway has expired.
+        :param pulumi.Input[_builtins.str] latest_version: (String, Available since v1.290.0) The latest available gateway version.
+        :param pulumi.Input[_builtins.str] modify_time: (String, Available since v1.290.0) The time when the PolarDB gateway was last modified.
         :param pulumi.Input[_builtins.str] pay_type: The billing method. Valid values: `Postpaid`, `Prepaid`.
         :param pulumi.Input[_builtins.str] period: The unit of the subscription duration. Valid values: `Month`, `Year`. This argument is required when `pay_type` is `Prepaid`.
-        :param pulumi.Input[_builtins.str] region_id: (Available since v1.290.0) The region ID of the PolarDB gateway.
-        :param pulumi.Input[_builtins.str] running_version: (Available since v1.290.0) The running gateway version.
+        :param pulumi.Input[_builtins.str] region_id: (String, Available since v1.290.0) The region ID of the PolarDB gateway.
+        :param pulumi.Input[_builtins.str] running_version: (String, Available since v1.290.0) The running gateway version.
         :param pulumi.Input[_builtins.str] security_group_id: The ID of the security group.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['GatewaySecurityIpArrayArgs', 'GatewaySecurityIpArrayArgsDict', 'outputs.GatewaySecurityIpArray']]]] security_ip_arrays: (Available since v1.290.0) The IP whitelist groups of the PolarDB gateway. Each item contains the following attributes:
-        :param pulumi.Input[_builtins.str] status: (Available since v1.290.0) The status of the PolarDB gateway.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['GatewaySecurityIpArrayArgs', 'GatewaySecurityIpArrayArgsDict', 'outputs.GatewaySecurityIpArray']]]] security_ip_arrays: (Available since v1.290.0) The IP whitelist groups of the PolarDB gateway.
+        :param pulumi.Input[_builtins.str] status: (String, Available since v1.290.0) The status of the PolarDB gateway.
         :param pulumi.Input[_builtins.int] used_time: The subscription duration. Valid values are `1` to `9` when `period` is `Month`, and `1` to `3` when `period` is `Year`. This argument is required when `pay_type` is `Prepaid`.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC.
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of the vSwitch.
-        :param pulumi.Input[_builtins.str] zone_id: The zone ID of the PolarDB gateway.
+        :param pulumi.Input[_builtins.str] zone_id: The zone ID of the PolarDB gateway. If not specified, it is inferred from the zone of the specified `vswitch_id`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -863,7 +867,7 @@ class Gateway(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.290.0) The time when the PolarDB gateway was created.
+        (String, Available since v1.290.0) The time when the PolarDB gateway was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -871,23 +875,23 @@ class Gateway(pulumi.CustomResource):
     @pulumi.getter(name="currentVersion")
     def current_version(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.290.0) The current gateway version.
+        (String, Available since v1.290.0) The current gateway version.
         """
         return pulumi.get(self, "current_version")
 
     @_builtins.property
     @pulumi.getter(name="dbClusterClass")
-    def db_cluster_class(self) -> pulumi.Output[Optional[_builtins.str]]:
+    def db_cluster_class(self) -> pulumi.Output[_builtins.str]:
         """
-        The specifications of the PolarDB gateway.
+        The specifications of the PolarDB gateway. If not specified, the value returned by the gateway attribute API is used, so omitting it does not force replacement.
         """
         return pulumi.get(self, "db_cluster_class")
 
     @_builtins.property
     @pulumi.getter(name="dbType")
-    def db_type(self) -> pulumi.Output[Optional[_builtins.str]]:
+    def db_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The database engine. Valid values: `MySQL`, `PostgreSQL`.
+        The database engine. Valid values: `MySQL`, `PostgreSQL`. If not specified, the value returned by the gateway attribute API is used, so omitting it does not force replacement.
         """
         return pulumi.get(self, "db_type")
 
@@ -895,7 +899,7 @@ class Gateway(pulumi.CustomResource):
     @pulumi.getter
     def description(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.290.0) The description of the PolarDB gateway.
+        (String, Available since v1.290.0) The description of the PolarDB gateway.
         """
         return pulumi.get(self, "description")
 
@@ -903,7 +907,7 @@ class Gateway(pulumi.CustomResource):
     @pulumi.getter
     def endpoints(self) -> pulumi.Output[Sequence['outputs.GatewayEndpoint']]:
         """
-        (Available since v1.290.0) The endpoints of the PolarDB gateway. Each item contains the following attributes:
+        (Available since v1.290.0) The endpoints of the PolarDB gateway.
         """
         return pulumi.get(self, "endpoints")
 
@@ -911,7 +915,7 @@ class Gateway(pulumi.CustomResource):
     @pulumi.getter(name="expireTime")
     def expire_time(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.290.0) The expiration time of the PolarDB gateway.
+        (String, Available since v1.290.0) The expiration time of the PolarDB gateway.
         """
         return pulumi.get(self, "expire_time")
 
@@ -919,7 +923,7 @@ class Gateway(pulumi.CustomResource):
     @pulumi.getter
     def expired(self) -> pulumi.Output[_builtins.bool]:
         """
-        (Available since v1.290.0) Indicates whether the PolarDB gateway has expired.
+        (Bool, Available since v1.290.0) Indicates whether the PolarDB gateway has expired.
         """
         return pulumi.get(self, "expired")
 
@@ -927,7 +931,7 @@ class Gateway(pulumi.CustomResource):
     @pulumi.getter(name="latestVersion")
     def latest_version(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.290.0) The latest available gateway version.
+        (String, Available since v1.290.0) The latest available gateway version.
         """
         return pulumi.get(self, "latest_version")
 
@@ -935,7 +939,7 @@ class Gateway(pulumi.CustomResource):
     @pulumi.getter(name="modifyTime")
     def modify_time(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.290.0) The time when the PolarDB gateway was last modified.
+        (String, Available since v1.290.0) The time when the PolarDB gateway was last modified.
         """
         return pulumi.get(self, "modify_time")
 
@@ -959,7 +963,7 @@ class Gateway(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.290.0) The region ID of the PolarDB gateway.
+        (String, Available since v1.290.0) The region ID of the PolarDB gateway.
         """
         return pulumi.get(self, "region_id")
 
@@ -967,7 +971,7 @@ class Gateway(pulumi.CustomResource):
     @pulumi.getter(name="runningVersion")
     def running_version(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.290.0) The running gateway version.
+        (String, Available since v1.290.0) The running gateway version.
         """
         return pulumi.get(self, "running_version")
 
@@ -983,7 +987,7 @@ class Gateway(pulumi.CustomResource):
     @pulumi.getter(name="securityIpArrays")
     def security_ip_arrays(self) -> pulumi.Output[Sequence['outputs.GatewaySecurityIpArray']]:
         """
-        (Available since v1.290.0) The IP whitelist groups of the PolarDB gateway. Each item contains the following attributes:
+        (Available since v1.290.0) The IP whitelist groups of the PolarDB gateway.
         """
         return pulumi.get(self, "security_ip_arrays")
 
@@ -991,7 +995,7 @@ class Gateway(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.290.0) The status of the PolarDB gateway.
+        (String, Available since v1.290.0) The status of the PolarDB gateway.
         """
         return pulumi.get(self, "status")
 
@@ -1023,7 +1027,7 @@ class Gateway(pulumi.CustomResource):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The zone ID of the PolarDB gateway.
+        The zone ID of the PolarDB gateway. If not specified, it is inferred from the zone of the specified `vswitch_id`.
         """
         return pulumi.get(self, "zone_id")
 

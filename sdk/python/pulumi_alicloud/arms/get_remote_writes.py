@@ -54,7 +54,7 @@ class GetRemoteWritesResult:
     @pulumi.getter(name="clusterId")
     def cluster_id(self) -> _builtins.str:
         """
-        The ID of the Prometheus instance.
+        (String) The ID of the Prometheus instance.
         """
         return pulumi.get(self, "cluster_id")
 
@@ -80,7 +80,7 @@ class GetRemoteWritesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Remote Write names.
+        (List) A list of Remote Write names.
         """
         return pulumi.get(self, "names")
 
@@ -93,7 +93,7 @@ class GetRemoteWritesResult:
     @pulumi.getter(name="remoteWrites")
     def remote_writes(self) -> Sequence['outputs.GetRemoteWritesRemoteWriteResult']:
         """
-        A list of Remote Writes. Each element contains the following attributes:
+        A list of Remote Writes.
         """
         return pulumi.get(self, "remote_writes")
 

@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Ecs
         /// <summary>
         /// Operation to query the reserved keywords of an ApsaraDB RDS instance. The reserved keywords cannot be used for the usernames of accounts or the names of databases.
         /// 
-        /// &gt; **NOTE:** Available in v1.196.0+
+        /// &gt; **NOTE:** Available since v1.196.0+
         /// 
         /// ## Example Usage
         /// 
@@ -45,7 +45,7 @@ namespace Pulumi.AliCloud.Ecs
         /// <summary>
         /// Operation to query the reserved keywords of an ApsaraDB RDS instance. The reserved keywords cannot be used for the usernames of accounts or the names of databases.
         /// 
-        /// &gt; **NOTE:** Available in v1.196.0+
+        /// &gt; **NOTE:** Available since v1.196.0+
         /// 
         /// ## Example Usage
         /// 
@@ -76,7 +76,7 @@ namespace Pulumi.AliCloud.Ecs
         /// <summary>
         /// Operation to query the reserved keywords of an ApsaraDB RDS instance. The reserved keywords cannot be used for the usernames of accounts or the names of databases.
         /// 
-        /// &gt; **NOTE:** Available in v1.196.0+
+        /// &gt; **NOTE:** Available since v1.196.0+
         /// 
         /// ## Example Usage
         /// 
@@ -155,12 +155,12 @@ namespace Pulumi.AliCloud.Ecs
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of keywords.
+        /// (List) A list of keywords.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string Key;
         /// <summary>
-        /// An array that consists of reserved keywords.
+        /// (List) An array that consists of reserved keywords.
         /// </summary>
         public readonly ImmutableArray<string> Keywords;
         public readonly string? OutputFile;

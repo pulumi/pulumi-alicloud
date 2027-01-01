@@ -14,7 +14,7 @@ import (
 // The `emr.getDiskTypes` data source provides a collection of data disk and
 // system disk types available in Alibaba Cloud account when create a emr cluster.
 //
-// > **NOTE:** Available in 1.60.0+
+// > **NOTE:** Available since v1.60.0+.
 //
 // ## Example Usage
 //
@@ -58,9 +58,13 @@ func GetDiskTypes(ctx *pulumi.Context, args *GetDiskTypesArgs, opts ...pulumi.In
 
 // A collection of arguments for invoking getDiskTypes.
 type GetDiskTypesArgs struct {
-	// The cluster type of the emr cluster instance. Possible values: `HADOOP`, `KAFKA`, `ZOOKEEPER`, `DRUID`.
+	// The cluster type of the EMR cluster instance. Supported values:
+	// - `HADOOP`: Hadoop.
+	// - `KAFKA`: Kafka.
+	// - `ZOOKEEPER`: ZooKeeper.
+	// - `DRUID`: Druid.
 	ClusterType string `pulumi:"clusterType"`
-	// The destination resource of emr cluster instance
+	// The destination resource of emr cluster instance. Valid values: `Zone`, `Network`, `InstanceType`, `SystemDisk`, `DataDisk`.
 	DestinationResource string `pulumi:"destinationResource"`
 	// Filter the results by charge type. Valid values: `PrePaid` and `PostPaid`. Default to `PostPaid`.
 	InstanceChargeType string `pulumi:"instanceChargeType"`
@@ -78,12 +82,12 @@ type GetDiskTypesResult struct {
 	DestinationResource string `pulumi:"destinationResource"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of data disk and system disk type IDs.
+	// (List) A list of data disk and system disk type IDs.
 	Ids                []string `pulumi:"ids"`
 	InstanceChargeType string   `pulumi:"instanceChargeType"`
 	InstanceType       string   `pulumi:"instanceType"`
 	OutputFile         *string  `pulumi:"outputFile"`
-	// A list of emr instance types. Each element contains the following attributes:
+	// A list of emr instance types.
 	Types  []GetDiskTypesType `pulumi:"types"`
 	ZoneId *string            `pulumi:"zoneId"`
 }
@@ -95,9 +99,13 @@ func GetDiskTypesOutput(ctx *pulumi.Context, args GetDiskTypesOutputArgs, opts .
 
 // A collection of arguments for invoking getDiskTypes.
 type GetDiskTypesOutputArgs struct {
-	// The cluster type of the emr cluster instance. Possible values: `HADOOP`, `KAFKA`, `ZOOKEEPER`, `DRUID`.
+	// The cluster type of the EMR cluster instance. Supported values:
+	// - `HADOOP`: Hadoop.
+	// - `KAFKA`: Kafka.
+	// - `ZOOKEEPER`: ZooKeeper.
+	// - `DRUID`: Druid.
 	ClusterType pulumi.StringInput `pulumi:"clusterType"`
-	// The destination resource of emr cluster instance
+	// The destination resource of emr cluster instance. Valid values: `Zone`, `Network`, `InstanceType`, `SystemDisk`, `DataDisk`.
 	DestinationResource pulumi.StringInput `pulumi:"destinationResource"`
 	// Filter the results by charge type. Valid values: `PrePaid` and `PostPaid`. Default to `PostPaid`.
 	InstanceChargeType pulumi.StringInput `pulumi:"instanceChargeType"`
@@ -141,7 +149,7 @@ func (o GetDiskTypesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDiskTypesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of data disk and system disk type IDs.
+// (List) A list of data disk and system disk type IDs.
 func (o GetDiskTypesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDiskTypesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -158,7 +166,7 @@ func (o GetDiskTypesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDiskTypesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of emr instance types. Each element contains the following attributes:
+// A list of emr instance types.
 func (o GetDiskTypesResultOutput) Types() GetDiskTypesTypeArrayOutput {
 	return o.ApplyT(func(v GetDiskTypesResult) []GetDiskTypesType { return v.Types }).(GetDiskTypesTypeArrayOutput)
 }

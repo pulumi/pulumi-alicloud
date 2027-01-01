@@ -37,8 +37,10 @@ class EcsInvocationArgs:
                * When you set `repeat_mode` to `Period`, you must specify `frequency`.
                * The value of the Frequency parameter is a cron expression. For more information, see [Cron expression](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/cron-expression).
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] parameters: The key-value pairs of custom parameters to be passed in when the custom parameter feature is enabled.  Number of custom parameters: 0 to 10.
-        :param pulumi.Input[_builtins.str] repeat_mode: Specifies how to run the command. Valid values: `Once`, `Period`, `NextRebootOnly`, `EveryReboot`. Default value: When `frequency` is not specified, the default value of `repeat_mode` is `Once`. When `frequency` is specified, `Period` is used as the value of `repeat_mode` regardless of whether `repeat_mode` is specified.
-        :param pulumi.Input[_builtins.bool] timed: Specifies whether to periodically run the command. Default value: `false`. **NOTE:** This parameter has been deprecated by the ECS API and no longer takes effect. To run a command periodically, set `repeat_mode` to `Period` and specify `frequency` instead. Existing configurations in which `timed` is set to `true` together with `frequency` are not affected because the command runs periodically as long as `frequency` is specified.
+        :param pulumi.Input[_builtins.str] repeat_mode: Specifies how to run the command. Valid values: `Once`, `Period`, `NextRebootOnly`, `EveryReboot`. The default value is `Once` when `frequency` is not specified. When `frequency` is specified, `Period` is used as the value of `repeat_mode` regardless of whether `repeat_mode` is specified.
+        :param pulumi.Input[_builtins.bool] timed: Specifies whether to periodically run the command. Default value: `false`.
+               
+               > **NOTE:** This parameter has been deprecated by the ECS API and no longer takes effect. To run a command periodically, set `repeat_mode` to `Period` and specify `frequency` instead. Existing configurations in which `timed` is set to `true` together with `frequency` are not affected because the command runs periodically as long as `frequency` is specified.
         :param pulumi.Input[_builtins.str] username: The username that is used to run the command on the ECS instance.
                * For Linux instances, the root username is used.
                * For Windows instances, the System username is used.
@@ -118,7 +120,7 @@ class EcsInvocationArgs:
     @pulumi.getter(name="repeatMode")
     def repeat_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies how to run the command. Valid values: `Once`, `Period`, `NextRebootOnly`, `EveryReboot`. Default value: When `frequency` is not specified, the default value of `repeat_mode` is `Once`. When `frequency` is specified, `Period` is used as the value of `repeat_mode` regardless of whether `repeat_mode` is specified.
+        Specifies how to run the command. Valid values: `Once`, `Period`, `NextRebootOnly`, `EveryReboot`. The default value is `Once` when `frequency` is not specified. When `frequency` is specified, `Period` is used as the value of `repeat_mode` regardless of whether `repeat_mode` is specified.
         """
         return pulumi.get(self, "repeat_mode")
 
@@ -131,7 +133,9 @@ class EcsInvocationArgs:
     @_utilities.deprecated("""Field `timed` has been deprecated because it is deprecated in the ECS API and takes no effect. To run a command periodically, set `repeat_mode` to `Period` and specify `frequency`.""")
     def timed(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether to periodically run the command. Default value: `false`. **NOTE:** This parameter has been deprecated by the ECS API and no longer takes effect. To run a command periodically, set `repeat_mode` to `Period` and specify `frequency` instead. Existing configurations in which `timed` is set to `true` together with `frequency` are not affected because the command runs periodically as long as `frequency` is specified.
+        Specifies whether to periodically run the command. Default value: `false`.
+
+        > **NOTE:** This parameter has been deprecated by the ECS API and no longer takes effect. To run a command periodically, set `repeat_mode` to `Period` and specify `frequency` instead. Existing configurations in which `timed` is set to `true` together with `frequency` are not affected because the command runs periodically as long as `frequency` is specified.
         """
         return pulumi.get(self, "timed")
 
@@ -189,9 +193,11 @@ class _EcsInvocationState:
                * The value of the Frequency parameter is a cron expression. For more information, see [Cron expression](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/cron-expression).
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] instance_ids: The list of instances to execute the command. You can specify up to 50 instance IDs.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] parameters: The key-value pairs of custom parameters to be passed in when the custom parameter feature is enabled.  Number of custom parameters: 0 to 10.
-        :param pulumi.Input[_builtins.str] repeat_mode: Specifies how to run the command. Valid values: `Once`, `Period`, `NextRebootOnly`, `EveryReboot`. Default value: When `frequency` is not specified, the default value of `repeat_mode` is `Once`. When `frequency` is specified, `Period` is used as the value of `repeat_mode` regardless of whether `repeat_mode` is specified.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
-        :param pulumi.Input[_builtins.bool] timed: Specifies whether to periodically run the command. Default value: `false`. **NOTE:** This parameter has been deprecated by the ECS API and no longer takes effect. To run a command periodically, set `repeat_mode` to `Period` and specify `frequency` instead. Existing configurations in which `timed` is set to `true` together with `frequency` are not affected because the command runs periodically as long as `frequency` is specified.
+        :param pulumi.Input[_builtins.str] repeat_mode: Specifies how to run the command. Valid values: `Once`, `Period`, `NextRebootOnly`, `EveryReboot`. The default value is `Once` when `frequency` is not specified. When `frequency` is specified, `Period` is used as the value of `repeat_mode` regardless of whether `repeat_mode` is specified.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
+        :param pulumi.Input[_builtins.bool] timed: Specifies whether to periodically run the command. Default value: `false`.
+               
+               > **NOTE:** This parameter has been deprecated by the ECS API and no longer takes effect. To run a command periodically, set `repeat_mode` to `Period` and specify `frequency` instead. Existing configurations in which `timed` is set to `true` together with `frequency` are not affected because the command runs periodically as long as `frequency` is specified.
         :param pulumi.Input[_builtins.str] username: The username that is used to run the command on the ECS instance.
                * For Linux instances, the root username is used.
                * For Windows instances, the System username is used.
@@ -275,7 +281,7 @@ class _EcsInvocationState:
     @pulumi.getter(name="repeatMode")
     def repeat_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies how to run the command. Valid values: `Once`, `Period`, `NextRebootOnly`, `EveryReboot`. Default value: When `frequency` is not specified, the default value of `repeat_mode` is `Once`. When `frequency` is specified, `Period` is used as the value of `repeat_mode` regardless of whether `repeat_mode` is specified.
+        Specifies how to run the command. Valid values: `Once`, `Period`, `NextRebootOnly`, `EveryReboot`. The default value is `Once` when `frequency` is not specified. When `frequency` is specified, `Period` is used as the value of `repeat_mode` regardless of whether `repeat_mode` is specified.
         """
         return pulumi.get(self, "repeat_mode")
 
@@ -287,7 +293,7 @@ class _EcsInvocationState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -300,7 +306,9 @@ class _EcsInvocationState:
     @_utilities.deprecated("""Field `timed` has been deprecated because it is deprecated in the ECS API and takes no effect. To run a command periodically, set `repeat_mode` to `Period` and specify `frequency`.""")
     def timed(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether to periodically run the command. Default value: `false`. **NOTE:** This parameter has been deprecated by the ECS API and no longer takes effect. To run a command periodically, set `repeat_mode` to `Period` and specify `frequency` instead. Existing configurations in which `timed` is set to `true` together with `frequency` are not affected because the command runs periodically as long as `frequency` is specified.
+        Specifies whether to periodically run the command. Default value: `false`.
+
+        > **NOTE:** This parameter has been deprecated by the ECS API and no longer takes effect. To run a command periodically, set `repeat_mode` to `Period` and specify `frequency` instead. Existing configurations in which `timed` is set to `true` together with `frequency` are not affected because the command runs periodically as long as `frequency` is specified.
         """
         return pulumi.get(self, "timed")
 
@@ -440,8 +448,10 @@ class EcsInvocation(pulumi.CustomResource):
                * The value of the Frequency parameter is a cron expression. For more information, see [Cron expression](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/cron-expression).
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] instance_ids: The list of instances to execute the command. You can specify up to 50 instance IDs.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] parameters: The key-value pairs of custom parameters to be passed in when the custom parameter feature is enabled.  Number of custom parameters: 0 to 10.
-        :param pulumi.Input[_builtins.str] repeat_mode: Specifies how to run the command. Valid values: `Once`, `Period`, `NextRebootOnly`, `EveryReboot`. Default value: When `frequency` is not specified, the default value of `repeat_mode` is `Once`. When `frequency` is specified, `Period` is used as the value of `repeat_mode` regardless of whether `repeat_mode` is specified.
-        :param pulumi.Input[_builtins.bool] timed: Specifies whether to periodically run the command. Default value: `false`. **NOTE:** This parameter has been deprecated by the ECS API and no longer takes effect. To run a command periodically, set `repeat_mode` to `Period` and specify `frequency` instead. Existing configurations in which `timed` is set to `true` together with `frequency` are not affected because the command runs periodically as long as `frequency` is specified.
+        :param pulumi.Input[_builtins.str] repeat_mode: Specifies how to run the command. Valid values: `Once`, `Period`, `NextRebootOnly`, `EveryReboot`. The default value is `Once` when `frequency` is not specified. When `frequency` is specified, `Period` is used as the value of `repeat_mode` regardless of whether `repeat_mode` is specified.
+        :param pulumi.Input[_builtins.bool] timed: Specifies whether to periodically run the command. Default value: `false`.
+               
+               > **NOTE:** This parameter has been deprecated by the ECS API and no longer takes effect. To run a command periodically, set `repeat_mode` to `Period` and specify `frequency` instead. Existing configurations in which `timed` is set to `true` together with `frequency` are not affected because the command runs periodically as long as `frequency` is specified.
         :param pulumi.Input[_builtins.str] username: The username that is used to run the command on the ECS instance.
                * For Linux instances, the root username is used.
                * For Windows instances, the System username is used.
@@ -612,9 +622,11 @@ class EcsInvocation(pulumi.CustomResource):
                * The value of the Frequency parameter is a cron expression. For more information, see [Cron expression](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/cron-expression).
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] instance_ids: The list of instances to execute the command. You can specify up to 50 instance IDs.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] parameters: The key-value pairs of custom parameters to be passed in when the custom parameter feature is enabled.  Number of custom parameters: 0 to 10.
-        :param pulumi.Input[_builtins.str] repeat_mode: Specifies how to run the command. Valid values: `Once`, `Period`, `NextRebootOnly`, `EveryReboot`. Default value: When `frequency` is not specified, the default value of `repeat_mode` is `Once`. When `frequency` is specified, `Period` is used as the value of `repeat_mode` regardless of whether `repeat_mode` is specified.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
-        :param pulumi.Input[_builtins.bool] timed: Specifies whether to periodically run the command. Default value: `false`. **NOTE:** This parameter has been deprecated by the ECS API and no longer takes effect. To run a command periodically, set `repeat_mode` to `Period` and specify `frequency` instead. Existing configurations in which `timed` is set to `true` together with `frequency` are not affected because the command runs periodically as long as `frequency` is specified.
+        :param pulumi.Input[_builtins.str] repeat_mode: Specifies how to run the command. Valid values: `Once`, `Period`, `NextRebootOnly`, `EveryReboot`. The default value is `Once` when `frequency` is not specified. When `frequency` is specified, `Period` is used as the value of `repeat_mode` regardless of whether `repeat_mode` is specified.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
+        :param pulumi.Input[_builtins.bool] timed: Specifies whether to periodically run the command. Default value: `false`.
+               
+               > **NOTE:** This parameter has been deprecated by the ECS API and no longer takes effect. To run a command periodically, set `repeat_mode` to `Period` and specify `frequency` instead. Existing configurations in which `timed` is set to `true` together with `frequency` are not affected because the command runs periodically as long as `frequency` is specified.
         :param pulumi.Input[_builtins.str] username: The username that is used to run the command on the ECS instance.
                * For Linux instances, the root username is used.
                * For Windows instances, the System username is used.
@@ -699,7 +711,7 @@ class EcsInvocation(pulumi.CustomResource):
     @pulumi.getter(name="repeatMode")
     def repeat_mode(self) -> pulumi.Output[_builtins.str]:
         """
-        Specifies how to run the command. Valid values: `Once`, `Period`, `NextRebootOnly`, `EveryReboot`. Default value: When `frequency` is not specified, the default value of `repeat_mode` is `Once`. When `frequency` is specified, `Period` is used as the value of `repeat_mode` regardless of whether `repeat_mode` is specified.
+        Specifies how to run the command. Valid values: `Once`, `Period`, `NextRebootOnly`, `EveryReboot`. The default value is `Once` when `frequency` is not specified. When `frequency` is specified, `Period` is used as the value of `repeat_mode` regardless of whether `repeat_mode` is specified.
         """
         return pulumi.get(self, "repeat_mode")
 
@@ -707,7 +719,7 @@ class EcsInvocation(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -716,7 +728,9 @@ class EcsInvocation(pulumi.CustomResource):
     @_utilities.deprecated("""Field `timed` has been deprecated because it is deprecated in the ECS API and takes no effect. To run a command periodically, set `repeat_mode` to `Period` and specify `frequency`.""")
     def timed(self) -> pulumi.Output[_builtins.bool]:
         """
-        Specifies whether to periodically run the command. Default value: `false`. **NOTE:** This parameter has been deprecated by the ECS API and no longer takes effect. To run a command periodically, set `repeat_mode` to `Period` and specify `frequency` instead. Existing configurations in which `timed` is set to `true` together with `frequency` are not affected because the command runs periodically as long as `frequency` is specified.
+        Specifies whether to periodically run the command. Default value: `false`.
+
+        > **NOTE:** This parameter has been deprecated by the ECS API and no longer takes effect. To run a command periodically, set `repeat_mode` to `Period` and specify `frequency` instead. Existing configurations in which `timed` is set to `true` together with `frequency` are not affected because the command runs periodically as long as `frequency` is specified.
         """
         return pulumi.get(self, "timed")
 

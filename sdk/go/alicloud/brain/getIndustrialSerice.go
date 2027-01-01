@@ -67,7 +67,7 @@ type GetIndustrialSericeResult struct {
 	Enable *string `pulumi:"enable"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// The current service enable status.
+	// (String) The current service enable status.
 	Status string `pulumi:"status"`
 }
 
@@ -112,7 +112,7 @@ func (o GetIndustrialSericeResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIndustrialSericeResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The current service enable status.
+// (String) The current service enable status.
 func (o GetIndustrialSericeResultOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIndustrialSericeResult) string { return v.Status }).(pulumi.StringOutput)
 }

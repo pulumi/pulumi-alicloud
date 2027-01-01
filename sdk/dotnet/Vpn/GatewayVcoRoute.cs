@@ -168,7 +168,7 @@ namespace Pulumi.AliCloud.Vpn
         public Output<string> RouteDest { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the vpn route entry.
+        /// (String) The status of the vpn route entry.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -288,7 +288,7 @@ namespace Pulumi.AliCloud.Vpn
         public Input<string>? RouteDest { get; set; }
 
         /// <summary>
-        /// The status of the vpn route entry.
+        /// (String) The status of the vpn route entry.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

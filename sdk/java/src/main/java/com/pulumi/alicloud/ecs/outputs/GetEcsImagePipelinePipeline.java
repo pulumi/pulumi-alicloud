@@ -16,62 +16,62 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetEcsImagePipelinePipeline {
     /**
-     * @return The IDs of Alibaba Cloud accounts to which the image was shared.
+     * @return (List) The IDs of Alibaba Cloud accounts to which the image was shared.
      * 
      */
     private List<String> addAccounts;
     /**
-     * @return The source image.
+     * @return (String) The source image.
      * 
      */
     private String baseImage;
     /**
-     * @return The type of the source image.
+     * @return (String) The type of the source image.
      * 
      */
     private String baseImageType;
     /**
-     * @return The content of the image template.
+     * @return (String) The content of the image template.
      * 
      */
     private String buildContent;
     /**
-     * @return The time when the image template was created.
+     * @return (String) The time when the image template was created.
      * 
      */
     private String creationTime;
     /**
-     * @return Indicates whether the intermediate instance was released when the image failed to be created.
+     * @return (Bool) Indicates whether the intermediate instance was released when the image failed to be created.
      * 
      */
     private Boolean deleteInstanceOnFailure;
     /**
-     * @return The description of the image template.
+     * @return (String) The description of the image template.
      * 
      */
     private String description;
     /**
-     * @return The ID of the Image Pipeline.
+     * @return (String) The ID of the Image Pipeline.
      * 
      */
     private String id;
     /**
-     * @return The name prefix of the created image.
+     * @return (String) The name prefix of the created image.
      * 
      */
     private String imageName;
     /**
-     * @return The ID of the image template.
+     * @return (String) The ID of the image template.
      * 
      */
     private String imagePipelineId;
     /**
-     * @return The instance type of the intermediate instance.
+     * @return (String) The instance type of the intermediate instance.
      * 
      */
     private String instanceType;
     /**
-     * @return The size of the outbound public bandwidth for the intermediate instance. Unit: `Mbit/s`.
+     * @return (Int) The size of the outbound public bandwidth for the intermediate instance. Unit: `Mbit/s`.
      * 
      */
     private Integer internetMaxBandwidthOut;
@@ -86,7 +86,7 @@ public final class GetEcsImagePipelinePipeline {
      */
     private String resourceGroupId;
     /**
-     * @return The system disk size of the intermediate instance. Unit: `GiB`.
+     * @return (Int) The system disk size of the intermediate instance. Unit: `GiB`.
      * 
      */
     private Integer systemDiskSize;
@@ -96,96 +96,96 @@ public final class GetEcsImagePipelinePipeline {
      */
     private @Nullable Map<String,String> tags;
     /**
-     * @return The IDs of regions to which to distribute the created image.
+     * @return (List) The IDs of regions to which to distribute the created image.
      * 
      */
     private List<String> toRegionIds;
     /**
-     * @return The vswitch id.
+     * @return (String) The vswitch id.
      * 
      */
     private String vswitchId;
 
     private GetEcsImagePipelinePipeline() {}
     /**
-     * @return The IDs of Alibaba Cloud accounts to which the image was shared.
+     * @return (List) The IDs of Alibaba Cloud accounts to which the image was shared.
      * 
      */
     public List<String> addAccounts() {
         return this.addAccounts;
     }
     /**
-     * @return The source image.
+     * @return (String) The source image.
      * 
      */
     public String baseImage() {
         return this.baseImage;
     }
     /**
-     * @return The type of the source image.
+     * @return (String) The type of the source image.
      * 
      */
     public String baseImageType() {
         return this.baseImageType;
     }
     /**
-     * @return The content of the image template.
+     * @return (String) The content of the image template.
      * 
      */
     public String buildContent() {
         return this.buildContent;
     }
     /**
-     * @return The time when the image template was created.
+     * @return (String) The time when the image template was created.
      * 
      */
     public String creationTime() {
         return this.creationTime;
     }
     /**
-     * @return Indicates whether the intermediate instance was released when the image failed to be created.
+     * @return (Bool) Indicates whether the intermediate instance was released when the image failed to be created.
      * 
      */
     public Boolean deleteInstanceOnFailure() {
         return this.deleteInstanceOnFailure;
     }
     /**
-     * @return The description of the image template.
+     * @return (String) The description of the image template.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of the Image Pipeline.
+     * @return (String) The ID of the Image Pipeline.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The name prefix of the created image.
+     * @return (String) The name prefix of the created image.
      * 
      */
     public String imageName() {
         return this.imageName;
     }
     /**
-     * @return The ID of the image template.
+     * @return (String) The ID of the image template.
      * 
      */
     public String imagePipelineId() {
         return this.imagePipelineId;
     }
     /**
-     * @return The instance type of the intermediate instance.
+     * @return (String) The instance type of the intermediate instance.
      * 
      */
     public String instanceType() {
         return this.instanceType;
     }
     /**
-     * @return The size of the outbound public bandwidth for the intermediate instance. Unit: `Mbit/s`.
+     * @return (Int) The size of the outbound public bandwidth for the intermediate instance. Unit: `Mbit/s`.
      * 
      */
     public Integer internetMaxBandwidthOut() {
@@ -206,7 +206,7 @@ public final class GetEcsImagePipelinePipeline {
         return this.resourceGroupId;
     }
     /**
-     * @return The system disk size of the intermediate instance. Unit: `GiB`.
+     * @return (Int) The system disk size of the intermediate instance. Unit: `GiB`.
      * 
      */
     public Integer systemDiskSize() {
@@ -220,14 +220,14 @@ public final class GetEcsImagePipelinePipeline {
         return this.tags == null ? Map.of() : this.tags;
     }
     /**
-     * @return The IDs of regions to which to distribute the created image.
+     * @return (List) The IDs of regions to which to distribute the created image.
      * 
      */
     public List<String> toRegionIds() {
         return this.toRegionIds;
     }
     /**
-     * @return The vswitch id.
+     * @return (String) The vswitch id.
      * 
      */
     public String vswitchId() {

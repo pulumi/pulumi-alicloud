@@ -121,20 +121,20 @@ export interface GetVariablesResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of Variable names.
+     * (List) A list of Variable names.
      */
     readonly names: string[];
     /**
-     * The name of the namespace.
+     * (String) The name of the namespace.
      */
     readonly namespace: string;
     readonly outputFile?: string;
     /**
-     * A list of Variables. Each element contains the following attributes:
+     * A list of Variables.
      */
     readonly variables: outputs.realtimecompute.GetVariablesVariable[];
     /**
-     * The workspace ID.
+     * (String) The workspace ID.
      */
     readonly workspace: string;
 }

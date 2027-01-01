@@ -123,14 +123,14 @@ public final class BgpPolicyContentFingerPrintRuleListArgs extends com.pulumi.re
     }
 
     /**
-     * Load match, hexadecimal string; Similar to &#39;abcd&#39;.
+     * Load match, hexadecimal string; Similar to `abcd`.
      * 
      */
     @Import(name="payloadBytes")
     private @Nullable Output<String> payloadBytes;
 
     /**
-     * @return Load match, hexadecimal string; Similar to &#39;abcd&#39;.
+     * @return Load match, hexadecimal string; Similar to `abcd`.
      * 
      */
     public Optional<Output<String>> payloadBytes() {
@@ -396,7 +396,7 @@ public final class BgpPolicyContentFingerPrintRuleListArgs extends com.pulumi.re
         }
 
         /**
-         * @param payloadBytes Load match, hexadecimal string; Similar to &#39;abcd&#39;.
+         * @param payloadBytes Load match, hexadecimal string; Similar to `abcd`.
          * 
          * @return builder
          * 
@@ -407,7 +407,7 @@ public final class BgpPolicyContentFingerPrintRuleListArgs extends com.pulumi.re
         }
 
         /**
-         * @param payloadBytes Load match, hexadecimal string; Similar to &#39;abcd&#39;.
+         * @param payloadBytes Load match, hexadecimal string; Similar to `abcd`.
          * 
          * @return builder
          * 

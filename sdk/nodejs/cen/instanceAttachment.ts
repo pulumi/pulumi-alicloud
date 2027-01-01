@@ -87,8 +87,6 @@ export class InstanceAttachment extends pulumi.CustomResource {
 
     /**
      * The account ID to which the CEN instance belongs.
-     *
-     * ->**NOTE:** Ensure that the child instance is not used in Express Connect.
      */
     declare public readonly cenOwnerId: pulumi.Output<number | undefined>;
     /**
@@ -112,7 +110,7 @@ export class InstanceAttachment extends pulumi.CustomResource {
      */
     declare public readonly instanceId: pulumi.Output<string>;
     /**
-     * The associating status of the network.
+     * (String) The associating status of the network.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -169,8 +167,6 @@ export class InstanceAttachment extends pulumi.CustomResource {
 export interface InstanceAttachmentState {
     /**
      * The account ID to which the CEN instance belongs.
-     *
-     * ->**NOTE:** Ensure that the child instance is not used in Express Connect.
      */
     cenOwnerId?: pulumi.Input<number | undefined>;
     /**
@@ -194,7 +190,7 @@ export interface InstanceAttachmentState {
      */
     instanceId?: pulumi.Input<string | undefined>;
     /**
-     * The associating status of the network.
+     * (String) The associating status of the network.
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -205,8 +201,6 @@ export interface InstanceAttachmentState {
 export interface InstanceAttachmentArgs {
     /**
      * The account ID to which the CEN instance belongs.
-     *
-     * ->**NOTE:** Ensure that the child instance is not used in Express Connect.
      */
     cenOwnerId?: pulumi.Input<number | undefined>;
     /**

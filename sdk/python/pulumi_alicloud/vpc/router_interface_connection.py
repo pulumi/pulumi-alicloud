@@ -28,10 +28,10 @@ class RouterInterfaceConnectionArgs:
         The set of arguments for constructing a RouterInterfaceConnection resource.
 
         :param pulumi.Input[_builtins.str] interface_id: One side router interface ID.
-        :param pulumi.Input[_builtins.str] opposite_interface_id: Another side router interface ID. It must belong the specified "opposite_interface_owner_id" account.
-        :param pulumi.Input[_builtins.str] opposite_interface_owner_id: Another side router interface account ID. Log on to the Alibaba Cloud console, select User Info > Account Management to check the account ID. Default to Provider account_id.
-        :param pulumi.Input[_builtins.str] opposite_router_id: Another side router ID. It must belong the specified "opposite_interface_owner_id" account. It is valid when field "opposite_interface_owner_id" is specified.
-        :param pulumi.Input[_builtins.str] opposite_router_type: Another side router Type. Optional value: VRouter, VBR. It is valid when field "opposite_interface_owner_id" is specified.
+        :param pulumi.Input[_builtins.str] opposite_interface_id: Another side router interface ID. It must belong the specified "`opposite_interface_owner_id`" account.
+        :param pulumi.Input[_builtins.str] opposite_interface_owner_id: Another side router interface account ID. Log on to the Alibaba Cloud console, select User Info > Account Management to check the account ID. When omitted, the Provider `account_id` is used.
+        :param pulumi.Input[_builtins.str] opposite_router_id: Another side router ID. It must belong the specified "`opposite_interface_owner_id`" account. It is valid when field "`opposite_interface_owner_id`" is specified.
+        :param pulumi.Input[_builtins.str] opposite_router_type: Another side router Type. Optional value: VRouter, VBR. It is valid when field "`opposite_interface_owner_id`" is specified. Default Value: `VRouter`.
                
                > **NOTE:** The value of "opposite_interface_owner_id" or "account_id" must be main account and not be sub account.
         """
@@ -60,7 +60,7 @@ class RouterInterfaceConnectionArgs:
     @pulumi.getter(name="oppositeInterfaceId")
     def opposite_interface_id(self) -> pulumi.Input[_builtins.str]:
         """
-        Another side router interface ID. It must belong the specified "opposite_interface_owner_id" account.
+        Another side router interface ID. It must belong the specified "`opposite_interface_owner_id`" account.
         """
         return pulumi.get(self, "opposite_interface_id")
 
@@ -72,7 +72,7 @@ class RouterInterfaceConnectionArgs:
     @pulumi.getter(name="oppositeInterfaceOwnerId")
     def opposite_interface_owner_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Another side router interface account ID. Log on to the Alibaba Cloud console, select User Info > Account Management to check the account ID. Default to Provider account_id.
+        Another side router interface account ID. Log on to the Alibaba Cloud console, select User Info > Account Management to check the account ID. When omitted, the Provider `account_id` is used.
         """
         return pulumi.get(self, "opposite_interface_owner_id")
 
@@ -84,7 +84,7 @@ class RouterInterfaceConnectionArgs:
     @pulumi.getter(name="oppositeRouterId")
     def opposite_router_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Another side router ID. It must belong the specified "opposite_interface_owner_id" account. It is valid when field "opposite_interface_owner_id" is specified.
+        Another side router ID. It must belong the specified "`opposite_interface_owner_id`" account. It is valid when field "`opposite_interface_owner_id`" is specified.
         """
         return pulumi.get(self, "opposite_router_id")
 
@@ -96,7 +96,7 @@ class RouterInterfaceConnectionArgs:
     @pulumi.getter(name="oppositeRouterType")
     def opposite_router_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Another side router Type. Optional value: VRouter, VBR. It is valid when field "opposite_interface_owner_id" is specified.
+        Another side router Type. Optional value: VRouter, VBR. It is valid when field "`opposite_interface_owner_id`" is specified. Default Value: `VRouter`.
 
         > **NOTE:** The value of "opposite_interface_owner_id" or "account_id" must be main account and not be sub account.
         """
@@ -119,10 +119,10 @@ class _RouterInterfaceConnectionState:
         Input properties used for looking up and filtering RouterInterfaceConnection resources.
 
         :param pulumi.Input[_builtins.str] interface_id: One side router interface ID.
-        :param pulumi.Input[_builtins.str] opposite_interface_id: Another side router interface ID. It must belong the specified "opposite_interface_owner_id" account.
-        :param pulumi.Input[_builtins.str] opposite_interface_owner_id: Another side router interface account ID. Log on to the Alibaba Cloud console, select User Info > Account Management to check the account ID. Default to Provider account_id.
-        :param pulumi.Input[_builtins.str] opposite_router_id: Another side router ID. It must belong the specified "opposite_interface_owner_id" account. It is valid when field "opposite_interface_owner_id" is specified.
-        :param pulumi.Input[_builtins.str] opposite_router_type: Another side router Type. Optional value: VRouter, VBR. It is valid when field "opposite_interface_owner_id" is specified.
+        :param pulumi.Input[_builtins.str] opposite_interface_id: Another side router interface ID. It must belong the specified "`opposite_interface_owner_id`" account.
+        :param pulumi.Input[_builtins.str] opposite_interface_owner_id: Another side router interface account ID. Log on to the Alibaba Cloud console, select User Info > Account Management to check the account ID. When omitted, the Provider `account_id` is used.
+        :param pulumi.Input[_builtins.str] opposite_router_id: Another side router ID. It must belong the specified "`opposite_interface_owner_id`" account. It is valid when field "`opposite_interface_owner_id`" is specified.
+        :param pulumi.Input[_builtins.str] opposite_router_type: Another side router Type. Optional value: VRouter, VBR. It is valid when field "`opposite_interface_owner_id`" is specified. Default Value: `VRouter`.
                
                > **NOTE:** The value of "opposite_interface_owner_id" or "account_id" must be main account and not be sub account.
         """
@@ -153,7 +153,7 @@ class _RouterInterfaceConnectionState:
     @pulumi.getter(name="oppositeInterfaceId")
     def opposite_interface_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Another side router interface ID. It must belong the specified "opposite_interface_owner_id" account.
+        Another side router interface ID. It must belong the specified "`opposite_interface_owner_id`" account.
         """
         return pulumi.get(self, "opposite_interface_id")
 
@@ -165,7 +165,7 @@ class _RouterInterfaceConnectionState:
     @pulumi.getter(name="oppositeInterfaceOwnerId")
     def opposite_interface_owner_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Another side router interface account ID. Log on to the Alibaba Cloud console, select User Info > Account Management to check the account ID. Default to Provider account_id.
+        Another side router interface account ID. Log on to the Alibaba Cloud console, select User Info > Account Management to check the account ID. When omitted, the Provider `account_id` is used.
         """
         return pulumi.get(self, "opposite_interface_owner_id")
 
@@ -177,7 +177,7 @@ class _RouterInterfaceConnectionState:
     @pulumi.getter(name="oppositeRouterId")
     def opposite_router_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Another side router ID. It must belong the specified "opposite_interface_owner_id" account. It is valid when field "opposite_interface_owner_id" is specified.
+        Another side router ID. It must belong the specified "`opposite_interface_owner_id`" account. It is valid when field "`opposite_interface_owner_id`" is specified.
         """
         return pulumi.get(self, "opposite_router_id")
 
@@ -189,7 +189,7 @@ class _RouterInterfaceConnectionState:
     @pulumi.getter(name="oppositeRouterType")
     def opposite_router_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Another side router Type. Optional value: VRouter, VBR. It is valid when field "opposite_interface_owner_id" is specified.
+        Another side router Type. Optional value: VRouter, VBR. It is valid when field "`opposite_interface_owner_id`" is specified. Default Value: `VRouter`.
 
         > **NOTE:** The value of "opposite_interface_owner_id" or "account_id" must be main account and not be sub account.
         """
@@ -224,7 +224,7 @@ class RouterInterfaceConnection(pulumi.CustomResource):
 
         > **NOTE:** A integrated router interface connection tunnel requires both InitiatingSide and AcceptingSide configuring opposite router interface.
 
-        > **NOTE:** Please remember to add a `depends_on` clause in the router interface connection from the InitiatingSide to the AcceptingSide, because the connection from the AcceptingSide to the InitiatingSide must be done first.
+        > **NOTE:** The router interface connection from the InitiatingSide to the AcceptingSide must reference the AcceptingSide connection, because the connection from the AcceptingSide to the InitiatingSide must be established first.
 
         ## Example Usage
 
@@ -267,9 +267,8 @@ class RouterInterfaceConnection(pulumi.CustomResource):
             opposite_interface_id=initiate.id)
         # A integrated router interface connection tunnel requires both InitiatingSide and AcceptingSide configuring opposite router interface.
         foo_router_interface_connection = alicloud.vpc.RouterInterfaceConnection("foo",
-            interface_id=initiate.id,
-            opposite_interface_id=opposite.id,
-            opts = pulumi.ResourceOptions(depends_on=[bar_router_interface_connection]))
+            interface_id=bar_router_interface_connection.opposite_interface_id,
+            opposite_interface_id=opposite.id)
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -286,10 +285,10 @@ class RouterInterfaceConnection(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] interface_id: One side router interface ID.
-        :param pulumi.Input[_builtins.str] opposite_interface_id: Another side router interface ID. It must belong the specified "opposite_interface_owner_id" account.
-        :param pulumi.Input[_builtins.str] opposite_interface_owner_id: Another side router interface account ID. Log on to the Alibaba Cloud console, select User Info > Account Management to check the account ID. Default to Provider account_id.
-        :param pulumi.Input[_builtins.str] opposite_router_id: Another side router ID. It must belong the specified "opposite_interface_owner_id" account. It is valid when field "opposite_interface_owner_id" is specified.
-        :param pulumi.Input[_builtins.str] opposite_router_type: Another side router Type. Optional value: VRouter, VBR. It is valid when field "opposite_interface_owner_id" is specified.
+        :param pulumi.Input[_builtins.str] opposite_interface_id: Another side router interface ID. It must belong the specified "`opposite_interface_owner_id`" account.
+        :param pulumi.Input[_builtins.str] opposite_interface_owner_id: Another side router interface account ID. Log on to the Alibaba Cloud console, select User Info > Account Management to check the account ID. When omitted, the Provider `account_id` is used.
+        :param pulumi.Input[_builtins.str] opposite_router_id: Another side router ID. It must belong the specified "`opposite_interface_owner_id`" account. It is valid when field "`opposite_interface_owner_id`" is specified.
+        :param pulumi.Input[_builtins.str] opposite_router_type: Another side router Type. Optional value: VRouter, VBR. It is valid when field "`opposite_interface_owner_id`" is specified. Default Value: `VRouter`.
                
                > **NOTE:** The value of "opposite_interface_owner_id" or "account_id" must be main account and not be sub account.
         """
@@ -311,7 +310,7 @@ class RouterInterfaceConnection(pulumi.CustomResource):
 
         > **NOTE:** A integrated router interface connection tunnel requires both InitiatingSide and AcceptingSide configuring opposite router interface.
 
-        > **NOTE:** Please remember to add a `depends_on` clause in the router interface connection from the InitiatingSide to the AcceptingSide, because the connection from the AcceptingSide to the InitiatingSide must be done first.
+        > **NOTE:** The router interface connection from the InitiatingSide to the AcceptingSide must reference the AcceptingSide connection, because the connection from the AcceptingSide to the InitiatingSide must be established first.
 
         ## Example Usage
 
@@ -354,9 +353,8 @@ class RouterInterfaceConnection(pulumi.CustomResource):
             opposite_interface_id=initiate.id)
         # A integrated router interface connection tunnel requires both InitiatingSide and AcceptingSide configuring opposite router interface.
         foo_router_interface_connection = alicloud.vpc.RouterInterfaceConnection("foo",
-            interface_id=initiate.id,
-            opposite_interface_id=opposite.id,
-            opts = pulumi.ResourceOptions(depends_on=[bar_router_interface_connection]))
+            interface_id=bar_router_interface_connection.opposite_interface_id,
+            opposite_interface_id=opposite.id)
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -431,10 +429,10 @@ class RouterInterfaceConnection(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] interface_id: One side router interface ID.
-        :param pulumi.Input[_builtins.str] opposite_interface_id: Another side router interface ID. It must belong the specified "opposite_interface_owner_id" account.
-        :param pulumi.Input[_builtins.str] opposite_interface_owner_id: Another side router interface account ID. Log on to the Alibaba Cloud console, select User Info > Account Management to check the account ID. Default to Provider account_id.
-        :param pulumi.Input[_builtins.str] opposite_router_id: Another side router ID. It must belong the specified "opposite_interface_owner_id" account. It is valid when field "opposite_interface_owner_id" is specified.
-        :param pulumi.Input[_builtins.str] opposite_router_type: Another side router Type. Optional value: VRouter, VBR. It is valid when field "opposite_interface_owner_id" is specified.
+        :param pulumi.Input[_builtins.str] opposite_interface_id: Another side router interface ID. It must belong the specified "`opposite_interface_owner_id`" account.
+        :param pulumi.Input[_builtins.str] opposite_interface_owner_id: Another side router interface account ID. Log on to the Alibaba Cloud console, select User Info > Account Management to check the account ID. When omitted, the Provider `account_id` is used.
+        :param pulumi.Input[_builtins.str] opposite_router_id: Another side router ID. It must belong the specified "`opposite_interface_owner_id`" account. It is valid when field "`opposite_interface_owner_id`" is specified.
+        :param pulumi.Input[_builtins.str] opposite_router_type: Another side router Type. Optional value: VRouter, VBR. It is valid when field "`opposite_interface_owner_id`" is specified. Default Value: `VRouter`.
                
                > **NOTE:** The value of "opposite_interface_owner_id" or "account_id" must be main account and not be sub account.
         """
@@ -477,7 +475,7 @@ class RouterInterfaceConnection(pulumi.CustomResource):
     @pulumi.getter(name="oppositeInterfaceId")
     def opposite_interface_id(self) -> pulumi.Output[_builtins.str]:
         """
-        Another side router interface ID. It must belong the specified "opposite_interface_owner_id" account.
+        Another side router interface ID. It must belong the specified "`opposite_interface_owner_id`" account.
         """
         return pulumi.get(self, "opposite_interface_id")
 
@@ -485,7 +483,7 @@ class RouterInterfaceConnection(pulumi.CustomResource):
     @pulumi.getter(name="oppositeInterfaceOwnerId")
     def opposite_interface_owner_id(self) -> pulumi.Output[_builtins.str]:
         """
-        Another side router interface account ID. Log on to the Alibaba Cloud console, select User Info > Account Management to check the account ID. Default to Provider account_id.
+        Another side router interface account ID. Log on to the Alibaba Cloud console, select User Info > Account Management to check the account ID. When omitted, the Provider `account_id` is used.
         """
         return pulumi.get(self, "opposite_interface_owner_id")
 
@@ -493,7 +491,7 @@ class RouterInterfaceConnection(pulumi.CustomResource):
     @pulumi.getter(name="oppositeRouterId")
     def opposite_router_id(self) -> pulumi.Output[_builtins.str]:
         """
-        Another side router ID. It must belong the specified "opposite_interface_owner_id" account. It is valid when field "opposite_interface_owner_id" is specified.
+        Another side router ID. It must belong the specified "`opposite_interface_owner_id`" account. It is valid when field "`opposite_interface_owner_id`" is specified.
         """
         return pulumi.get(self, "opposite_router_id")
 
@@ -501,7 +499,7 @@ class RouterInterfaceConnection(pulumi.CustomResource):
     @pulumi.getter(name="oppositeRouterType")
     def opposite_router_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Another side router Type. Optional value: VRouter, VBR. It is valid when field "opposite_interface_owner_id" is specified.
+        Another side router Type. Optional value: VRouter, VBR. It is valid when field "`opposite_interface_owner_id`" is specified. Default Value: `VRouter`.
 
         > **NOTE:** The value of "opposite_interface_owner_id" or "account_id" must be main account and not be sub account.
         """

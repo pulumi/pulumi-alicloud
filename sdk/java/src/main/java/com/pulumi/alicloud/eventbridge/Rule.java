@@ -34,17 +34,13 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.alicloud.AlicloudFunctions;
  * import com.pulumi.alicloud.eventbridge.EventBus;
  * import com.pulumi.alicloud.eventbridge.EventBusArgs;
- * import com.pulumi.alicloud.mns.Queue;
- * import com.pulumi.alicloud.mns.QueueArgs;
- * import com.pulumi.std.StdFunctions;
- * import com.pulumi.std.inputs.FormatArgs;
  * import com.pulumi.alicloud.eventbridge.Rule;
  * import com.pulumi.alicloud.eventbridge.RuleArgs;
  * import com.pulumi.alicloud.eventbridge.inputs.RuleTargetArgs;
  * import com.pulumi.alicloud.eventbridge.inputs.RuleTargetParamListArgs;
+ * import static com.pulumi.codegen.internal.Serialization.*;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -52,65 +48,60 @@ import javax.annotation.Nullable;
  * import java.nio.file.Files;
  * import java.nio.file.Paths;
  * 
- * public class App }{{@code
- *     public static void main(String[] args) }{{@code
+ * public class App {
+ *     public static void main(String[] args) {
  *         Pulumi.run(App::stack);
- *     }}{@code
+ *     }
  * 
- *     public static void stack(Context ctx) }{{@code
+ *     public static void stack(Context ctx) {
  *         final var config = ctx.config();
  *         final var name = config.get("name").orElse("tf-example");
- *         final var default = AlicloudFunctions.getAccount(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
- * 
- *         var defaultEventBus = new EventBus("defaultEventBus", EventBusArgs.builder()
+ *         var default_ = new EventBus("default", EventBusArgs.builder()
  *             .eventBusName(name)
  *             .build());
  * 
- *         var queue1 = new Queue("queue1", QueueArgs.builder()
- *             .name(name)
- *             .build());
- * 
- *         final var mnsEndpointA = StdFunctions.format(FormatArgs.builder()
- *             .input("acs:mns:cn-hangzhou:%s:queues/%s")
- *             .args(            
- *                 default_.id(),
- *                 queue1.name())
- *             .build()).result();
- * 
- *         final var fnfEndpoint = StdFunctions.format(FormatArgs.builder()
- *             .input("acs:fnf:cn-hangzhou:%s:flow/$}{{@code flow}}{@code ")
- *             .args(default_.id())
- *             .build()).result();
- * 
  *         var example = new Rule("example", RuleArgs.builder()
- *             .eventBusName(defaultEventBus.eventBusName())
+ *             .eventBusName(default_.eventBusName())
  *             .ruleName(name)
  *             .description("example")
- *             .filterPattern("}{&#92;{@code "source}&#92;{@code ":[}&#92;{@code "crmabc.newsletter}&#92;{@code "],}&#92;{@code "type}&#92;{@code ":[}&#92;{@code "UserSignUp}&#92;{@code ", }&#92;{@code "UserLogin}&#92;{@code "]}}{@code ")
+ *             .filterPattern(serializeJson(
+ *                 jsonObject(
+ *                     jsonProperty("source", jsonArray("crmabc.newsletter")),
+ *                     jsonProperty("type", jsonArray(
+ *                         "UserSignUp", 
+ *                         "UserLogin"
+ *                     ))
+ *                 )))
  *             .targets(RuleTargetArgs.builder()
  *                 .targetId("tf-example1")
- *                 .endpoint(mnsEndpointA)
- *                 .type("acs.mns.queue")
+ *                 .endpoint("http://www.aliyun.com")
+ *                 .type("http")
+ *                 .pushRetryStrategy("BACKOFF_RETRY")
  *                 .paramLists(                
  *                     RuleTargetParamListArgs.builder()
- *                         .resourceKey("queue")
- *                         .form("CONSTANT")
- *                         .value("tf-testaccEbRule")
- *                         .build(),
- *                     RuleTargetParamListArgs.builder()
  *                         .resourceKey("Body")
- *                         .form("ORIGINAL")
+ *                         .form("TEMPLATE")
+ *                         .template("This is ${v1}")
+ *                         .value(serializeJson(
+ *                             jsonObject(
+ *                                 jsonProperty("v1", "$.source")
+ *                             )))
  *                         .build(),
  *                     RuleTargetParamListArgs.builder()
+ *                         .resourceKey("url")
  *                         .form("CONSTANT")
- *                         .resourceKey("IsBase64Encode")
- *                         .value("true")
+ *                         .value("http://www.aliyun.com")
+ *                         .build(),
+ *                     RuleTargetParamListArgs.builder()
+ *                         .resourceKey("Network")
+ *                         .form("CONSTANT")
+ *                         .value("PublicNetwork")
  *                         .build())
  *                 .build())
  *             .build());
  * 
- *     }}{@code
- * }}{@code
+ *     }
+ * }
  * }
  * </pre>
  * 

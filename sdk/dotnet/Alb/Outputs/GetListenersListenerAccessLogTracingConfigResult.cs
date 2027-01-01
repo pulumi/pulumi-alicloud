@@ -14,21 +14,15 @@ namespace Pulumi.AliCloud.Alb.Outputs
     public sealed class GetListenersListenerAccessLogTracingConfigResult
     {
         /// <summary>
-        /// Xtrace Function. Value: True Or False. Default Value: False.
-        /// 
-        /// &gt; **NOTE:** Only Instances outside the Security Group to Access the Log Switch **accesslogenabled** Open, in Order to Set This Parameter to the **True**.
+        /// (Bool) Xtrace Function. Value: True Or False. Default Value: `False`.
         /// </summary>
         public readonly bool TracingEnabled;
         /// <summary>
-        /// Xtrace Sampling Rate. Value: **1~10000**.
-        /// 
-        /// &gt; **NOTE:** This attribute is valid when **tracingenabled** is **true**.
+        /// (Int) Xtrace Sampling Rate. Value: **1~10000**.
         /// </summary>
         public readonly int TracingSample;
         /// <summary>
-        /// Xtrace Type Value Is **Zipkin**.
-        /// 
-        /// &gt; **NOTE:** This attribute is valid when **tracingenabled** is **true**.
+        /// (String) Xtrace Type Value Is **Zipkin**.
         /// </summary>
         public readonly string TracingType;
 

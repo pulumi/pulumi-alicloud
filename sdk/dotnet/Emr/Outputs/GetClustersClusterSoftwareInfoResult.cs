@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Emr.Outputs
     public sealed class GetClustersClusterSoftwareInfoResult
     {
         /// <summary>
-        /// Cluster type:
+        /// (String) Cluster type.
         /// </summary>
         public readonly string ClusterType;
         /// <summary>
-        /// E-MapReduce version number.
+        /// (String) E-MapReduce version number.
         /// </summary>
         public readonly string EmrVer;
         /// <summary>

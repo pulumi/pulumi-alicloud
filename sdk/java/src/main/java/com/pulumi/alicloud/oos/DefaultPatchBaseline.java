@@ -78,14 +78,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:oos/defaultPatchBaseline:DefaultPatchBaseline")
 public class DefaultPatchBaseline extends com.pulumi.resources.CustomResource {
     /**
-     * The ID of the patch baseline.
+     * (String) The ID of the patch baseline.
      * 
      */
     @Export(name="patchBaselineId", refs={String.class}, tree="[0]")
     private Output<String> patchBaselineId;
 
     /**
-     * @return The ID of the patch baseline.
+     * @return (String) The ID of the patch baseline.
      * 
      */
     public Output<String> patchBaselineId() {

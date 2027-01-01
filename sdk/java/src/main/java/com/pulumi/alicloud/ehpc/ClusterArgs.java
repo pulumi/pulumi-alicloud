@@ -224,7 +224,7 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The mode in which the cluster is deployed. Valid values: `Standard`, `Simple`, `Tiny`. Default value: Standard.
+     * The mode in which the cluster is deployed. Valid values: `Standard`, `Simple`, `Tiny`. Default value: `Standard`.
      * - `Standard`: An account node, a scheduling node, a logon node, and multiple compute nodes are separately deployed.
      * - `Simple`: A management node, a logon node, and multiple compute nodes are deployed. The management node consists of an account node and a scheduling node. The logon node and compute nodes are separately deployed.
      * - `Tiny`: A management node and multiple compute nodes are deployed. The management node consists of an account node, a scheduling node, and a logon node. The compute nodes are separately deployed.
@@ -234,7 +234,7 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> deployMode;
 
     /**
-     * @return The mode in which the cluster is deployed. Valid values: `Standard`, `Simple`, `Tiny`. Default value: Standard.
+     * @return The mode in which the cluster is deployed. Valid values: `Standard`, `Simple`, `Tiny`. Default value: `Standard`.
      * - `Standard`: An account node, a scheduling node, a logon node, and multiple compute nodes are separately deployed.
      * - `Simple`: A management node, a logon node, and multiple compute nodes are deployed. The management node consists of an account node and a scheduling node. The logon node and compute nodes are separately deployed.
      * - `Tiny`: A management node and multiple compute nodes are deployed. The management node consists of an account node, a scheduling node, and a logon node. The compute nodes are separately deployed.
@@ -275,14 +275,14 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The billing method of the nodes.
+     * The billing method of the nodes. Valid values: `PostPaid`, `PrePaid`.
      * 
      */
     @Import(name="ecsChargeType")
     private @Nullable Output<String> ecsChargeType;
 
     /**
-     * @return The billing method of the nodes.
+     * @return The billing method of the nodes. Valid values: `PostPaid`, `PrePaid`.
      * 
      */
     public Optional<Output<String>> ecsChargeType() {
@@ -305,14 +305,18 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Specifies whether to enable the high availability feature. Default value: `false`.  **Note:** If high availability is enabled, a primary management node and a secondary management node are used.
+     * Specifies whether to enable the high availability feature. Default value: `false`.
+     * 
+     * &gt; **NOTE:** If high availability is enabled, a primary management node and a secondary management node are used.
      * 
      */
     @Import(name="haEnable")
     private @Nullable Output<Boolean> haEnable;
 
     /**
-     * @return Specifies whether to enable the high availability feature. Default value: `false`.  **Note:** If high availability is enabled, a primary management node and a secondary management node are used.
+     * @return Specifies whether to enable the high availability feature. Default value: `false`.
+     * 
+     * &gt; **NOTE:** If high availability is enabled, a primary management node and a secondary management node are used.
      * 
      */
     public Optional<Output<Boolean>> haEnable() {
@@ -395,14 +399,14 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name of the AccessKey pair.
+     * The name of the AccessKey pair. At least one of `keyPairName` and `password` must be specified.
      * 
      */
     @Import(name="keyPairName")
     private @Nullable Output<String> keyPairName;
 
     /**
-     * @return The name of the AccessKey pair.
+     * @return The name of the AccessKey pair. At least one of `keyPairName` and `password` must be specified.
      * 
      */
     public Optional<Output<String>> keyPairName() {
@@ -440,14 +444,14 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The number of the management nodes. Valid values: 1 and 2.
+     * The number of the management nodes. Valid values: `1` and `2`.
      * 
      */
     @Import(name="managerCount")
     private @Nullable Output<Integer> managerCount;
 
     /**
-     * @return The number of the management nodes. Valid values: 1 and 2.
+     * @return The number of the management nodes. Valid values: `1` and `2`.
      * 
      */
     public Optional<Output<Integer>> managerCount() {
@@ -521,14 +525,14 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The unit of the subscription duration. Valid values: `Year`, `Month`, `Hour`. Default value: `Month`.
+     * The unit of the subscription duration. Valid values: `Hour`, `Month`, `Week`, `Year`. Default value: `Month`.
      * 
      */
     @Import(name="periodUnit")
     private @Nullable Output<String> periodUnit;
 
     /**
-     * @return The unit of the subscription duration. Valid values: `Year`, `Month`, `Hour`. Default value: `Month`.
+     * @return The unit of the subscription duration. Valid values: `Hour`, `Month`, `Week`, `Year`. Default value: `Month`.
      * 
      */
     public Optional<Output<String>> periodUnit() {
@@ -828,14 +832,14 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The type of the protocol that is used by the file system. Valid values: `NFS`, `SMB`. Default value: `NFS`.
+     * The type of the protocol that is used by the file system. Valid values: `nfs`, `smb`.
      * 
      */
     @Import(name="volumeProtocol")
     private @Nullable Output<String> volumeProtocol;
 
     /**
-     * @return The type of the protocol that is used by the file system. Valid values: `NFS`, `SMB`. Default value: `NFS`.
+     * @return The type of the protocol that is used by the file system. Valid values: `nfs`, `smb`.
      * 
      */
     public Optional<Output<String>> volumeProtocol() {
@@ -1313,7 +1317,7 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param deployMode The mode in which the cluster is deployed. Valid values: `Standard`, `Simple`, `Tiny`. Default value: Standard.
+         * @param deployMode The mode in which the cluster is deployed. Valid values: `Standard`, `Simple`, `Tiny`. Default value: `Standard`.
          * - `Standard`: An account node, a scheduling node, a logon node, and multiple compute nodes are separately deployed.
          * - `Simple`: A management node, a logon node, and multiple compute nodes are deployed. The management node consists of an account node and a scheduling node. The logon node and compute nodes are separately deployed.
          * - `Tiny`: A management node and multiple compute nodes are deployed. The management node consists of an account node, a scheduling node, and a logon node. The compute nodes are separately deployed.
@@ -1327,7 +1331,7 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param deployMode The mode in which the cluster is deployed. Valid values: `Standard`, `Simple`, `Tiny`. Default value: Standard.
+         * @param deployMode The mode in which the cluster is deployed. Valid values: `Standard`, `Simple`, `Tiny`. Default value: `Standard`.
          * - `Standard`: An account node, a scheduling node, a logon node, and multiple compute nodes are separately deployed.
          * - `Simple`: A management node, a logon node, and multiple compute nodes are deployed. The management node consists of an account node and a scheduling node. The logon node and compute nodes are separately deployed.
          * - `Tiny`: A management node and multiple compute nodes are deployed. The management node consists of an account node, a scheduling node, and a logon node. The compute nodes are separately deployed.
@@ -1382,7 +1386,7 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ecsChargeType The billing method of the nodes.
+         * @param ecsChargeType The billing method of the nodes. Valid values: `PostPaid`, `PrePaid`.
          * 
          * @return builder
          * 
@@ -1393,7 +1397,7 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ecsChargeType The billing method of the nodes.
+         * @param ecsChargeType The billing method of the nodes. Valid values: `PostPaid`, `PrePaid`.
          * 
          * @return builder
          * 
@@ -1424,7 +1428,9 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param haEnable Specifies whether to enable the high availability feature. Default value: `false`.  **Note:** If high availability is enabled, a primary management node and a secondary management node are used.
+         * @param haEnable Specifies whether to enable the high availability feature. Default value: `false`.
+         * 
+         * &gt; **NOTE:** If high availability is enabled, a primary management node and a secondary management node are used.
          * 
          * @return builder
          * 
@@ -1435,7 +1441,9 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param haEnable Specifies whether to enable the high availability feature. Default value: `false`.  **Note:** If high availability is enabled, a primary management node and a secondary management node are used.
+         * @param haEnable Specifies whether to enable the high availability feature. Default value: `false`.
+         * 
+         * &gt; **NOTE:** If high availability is enabled, a primary management node and a secondary management node are used.
          * 
          * @return builder
          * 
@@ -1550,7 +1558,7 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param keyPairName The name of the AccessKey pair.
+         * @param keyPairName The name of the AccessKey pair. At least one of `keyPairName` and `password` must be specified.
          * 
          * @return builder
          * 
@@ -1561,7 +1569,7 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param keyPairName The name of the AccessKey pair.
+         * @param keyPairName The name of the AccessKey pair. At least one of `keyPairName` and `password` must be specified.
          * 
          * @return builder
          * 
@@ -1613,7 +1621,7 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param managerCount The number of the management nodes. Valid values: 1 and 2.
+         * @param managerCount The number of the management nodes. Valid values: `1` and `2`.
          * 
          * @return builder
          * 
@@ -1624,7 +1632,7 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param managerCount The number of the management nodes. Valid values: 1 and 2.
+         * @param managerCount The number of the management nodes. Valid values: `1` and `2`.
          * 
          * @return builder
          * 
@@ -1724,7 +1732,7 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param periodUnit The unit of the subscription duration. Valid values: `Year`, `Month`, `Hour`. Default value: `Month`.
+         * @param periodUnit The unit of the subscription duration. Valid values: `Hour`, `Month`, `Week`, `Year`. Default value: `Month`.
          * 
          * @return builder
          * 
@@ -1735,7 +1743,7 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param periodUnit The unit of the subscription duration. Valid values: `Year`, `Month`, `Hour`. Default value: `Month`.
+         * @param periodUnit The unit of the subscription duration. Valid values: `Hour`, `Month`, `Week`, `Year`. Default value: `Month`.
          * 
          * @return builder
          * 
@@ -2165,7 +2173,7 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param volumeProtocol The type of the protocol that is used by the file system. Valid values: `NFS`, `SMB`. Default value: `NFS`.
+         * @param volumeProtocol The type of the protocol that is used by the file system. Valid values: `nfs`, `smb`.
          * 
          * @return builder
          * 
@@ -2176,7 +2184,7 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param volumeProtocol The type of the protocol that is used by the file system. Valid values: `NFS`, `SMB`. Default value: `NFS`.
+         * @param volumeProtocol The type of the protocol that is used by the file system. Valid values: `nfs`, `smb`.
          * 
          * @return builder
          * 

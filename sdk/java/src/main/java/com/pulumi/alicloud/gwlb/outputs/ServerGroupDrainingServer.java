@@ -12,50 +12,50 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ServerGroupDrainingServer {
     /**
-     * @return The backend server ID.
+     * @return (String) The backend server ID.
      * 
      */
     private @Nullable String serverId;
     /**
-     * @return The IP address of the backend server.
+     * @return (String) The IP address of the backend server.
      * 
      */
     private @Nullable String serverIp;
     /**
-     * @return The type of the backend server. Valid values: `Ecs`, `Eni`, `Eci`, `Ip`.
+     * @return (String) The type of the backend server. Valid values: `Ecs`, `Eni`, `Eci`, `Ip`.
      * 
      */
     private @Nullable String serverType;
     /**
-     * @return Indicates the status of the backend server.
+     * @return (String) The status of the backend server. Valid values: `Draining`, `Removing`.
      * 
      */
     private @Nullable String status;
 
     private ServerGroupDrainingServer() {}
     /**
-     * @return The backend server ID.
+     * @return (String) The backend server ID.
      * 
      */
     public Optional<String> serverId() {
         return Optional.ofNullable(this.serverId);
     }
     /**
-     * @return The IP address of the backend server.
+     * @return (String) The IP address of the backend server.
      * 
      */
     public Optional<String> serverIp() {
         return Optional.ofNullable(this.serverIp);
     }
     /**
-     * @return The type of the backend server. Valid values: `Ecs`, `Eni`, `Eci`, `Ip`.
+     * @return (String) The type of the backend server. Valid values: `Ecs`, `Eni`, `Eci`, `Ip`.
      * 
      */
     public Optional<String> serverType() {
         return Optional.ofNullable(this.serverType);
     }
     /**
-     * @return Indicates the status of the backend server.
+     * @return (String) The status of the backend server. Valid values: `Draining`, `Removing`.
      * 
      */
     public Optional<String> status() {

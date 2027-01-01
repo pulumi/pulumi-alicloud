@@ -12,110 +12,110 @@ import java.util.Objects;
 @CustomType
 public final class GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfig {
     /**
-     * @return IKE auth Algorithm.
+     * @return (String) IKE auth Algorithm.
      * 
      */
     private String ikeAuthAlg;
     /**
-     * @return IKE encript algorithm.
+     * @return (String) IKE encript algorithm.
      * 
      */
     private String ikeEncAlg;
     /**
-     * @return IKE lifetime.
+     * @return (Int) IKE lifetime.
      * 
      */
     private Integer ikeLifetime;
     /**
-     * @return IKE Mode.
+     * @return (String) IKE Mode.
      * 
      */
     private String ikeMode;
     /**
-     * @return DH Group.
+     * @return (String) DH Group.
      * 
      */
     private String ikePfs;
     /**
-     * @return IKE Version.
+     * @return (String) IKE Version.
      * 
      */
     private String ikeVersion;
     /**
-     * @return The local Id.
+     * @return (String) The local Id.
      * 
      */
     private String localId;
     /**
-     * @return Preshared secret key.
+     * @return (String) Preshared secret key.
      * 
      */
     private String psk;
     /**
-     * @return Remote ID.
+     * @return (String) Remote ID.
      * 
      */
     private String remoteId;
 
     private GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfig() {}
     /**
-     * @return IKE auth Algorithm.
+     * @return (String) IKE auth Algorithm.
      * 
      */
     public String ikeAuthAlg() {
         return this.ikeAuthAlg;
     }
     /**
-     * @return IKE encript algorithm.
+     * @return (String) IKE encript algorithm.
      * 
      */
     public String ikeEncAlg() {
         return this.ikeEncAlg;
     }
     /**
-     * @return IKE lifetime.
+     * @return (Int) IKE lifetime.
      * 
      */
     public Integer ikeLifetime() {
         return this.ikeLifetime;
     }
     /**
-     * @return IKE Mode.
+     * @return (String) IKE Mode.
      * 
      */
     public String ikeMode() {
         return this.ikeMode;
     }
     /**
-     * @return DH Group.
+     * @return (String) DH Group.
      * 
      */
     public String ikePfs() {
         return this.ikePfs;
     }
     /**
-     * @return IKE Version.
+     * @return (String) IKE Version.
      * 
      */
     public String ikeVersion() {
         return this.ikeVersion;
     }
     /**
-     * @return The local Id.
+     * @return (String) The local Id.
      * 
      */
     public String localId() {
         return this.localId;
     }
     /**
-     * @return Preshared secret key.
+     * @return (String) Preshared secret key.
      * 
      */
     public String psk() {
         return this.psk;
     }
     /**
-     * @return Remote ID.
+     * @return (String) Remote ID.
      * 
      */
     public String remoteId() {

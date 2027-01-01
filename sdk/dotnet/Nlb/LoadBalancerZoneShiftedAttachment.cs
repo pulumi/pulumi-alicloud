@@ -106,7 +106,7 @@ namespace Pulumi.AliCloud.Nlb
         public Output<string> LoadBalancerId { get; private set; } = null!;
 
         /// <summary>
-        /// Status
+        /// (String) Status
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -202,7 +202,7 @@ namespace Pulumi.AliCloud.Nlb
         public Input<string>? LoadBalancerId { get; set; }
 
         /// <summary>
-        /// Status
+        /// (String) Status
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

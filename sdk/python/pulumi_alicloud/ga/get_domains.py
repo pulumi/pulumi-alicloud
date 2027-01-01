@@ -60,7 +60,7 @@ class GetDomainsResult:
     @pulumi.getter(name="acceleratorId")
     def accelerator_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the global acceleration instance.
+        (String) The ID of the global acceleration instance.
         """
         return pulumi.get(self, "accelerator_id")
 
@@ -68,7 +68,7 @@ class GetDomainsResult:
     @pulumi.getter
     def domain(self) -> Optional[_builtins.str]:
         """
-        The accelerated domain name to be added.
+        (String) The accelerated domain name to be added.
         """
         return pulumi.get(self, "domain")
 
@@ -76,7 +76,7 @@ class GetDomainsResult:
     @pulumi.getter
     def domains(self) -> Sequence['outputs.GetDomainsDomainResult']:
         """
-        A list of Domain Entries. Each element contains the following attributes:
+        A list of Domain Entries.
         """
         return pulumi.get(self, "domains")
 
@@ -112,7 +112,7 @@ class GetDomainsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 
@@ -172,7 +172,7 @@ def get_domains(accelerator_id: Optional[_builtins.str] = None,
 
 
     :param _builtins.str accelerator_id: The ID of the global acceleration instance.
-    :param _builtins.str domain: The accelerated domain name to be added. only top-level domain names are supported, such as 'example.com'.
+    :param _builtins.str domain: The accelerated domain name to be added. only top-level domain names are supported, such as `example.com`.
     :param Sequence[_builtins.str] ids: A list of Ga Domain IDs.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str status: The status of the resource. Valid values: `illegal`, `inactive`, `active`, `unknown`.
@@ -236,7 +236,7 @@ def get_domains_output(accelerator_id: pulumi.Input[Optional[_builtins.str]] = N
 
 
     :param _builtins.str accelerator_id: The ID of the global acceleration instance.
-    :param _builtins.str domain: The accelerated domain name to be added. only top-level domain names are supported, such as 'example.com'.
+    :param _builtins.str domain: The accelerated domain name to be added. only top-level domain names are supported, such as `example.com`.
     :param Sequence[_builtins.str] ids: A list of Ga Domain IDs.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str status: The status of the resource. Valid values: `illegal`, `inactive`, `active`, `unknown`.

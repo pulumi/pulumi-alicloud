@@ -14,43 +14,43 @@ namespace Pulumi.AliCloud.QuickBI.Outputs
     public sealed class GetUsersUserResult
     {
         /// <summary>
-        /// Alibaba Cloud account ID.
+        /// (String) Alibaba Cloud account ID.
         /// </summary>
         public readonly string AccountId;
         /// <summary>
-        /// An Alibaba Cloud account, Alibaba Cloud name.
+        /// (String) An Alibaba Cloud account, Alibaba Cloud name.
         /// </summary>
         public readonly string AccountName;
         /// <summary>
-        /// Whether it is the administrator. Valid values: `True` and `False`.
+        /// (Bool) Whether it is the administrator. Valid values: `True` and `False`.
         /// </summary>
         public readonly bool AdminUser;
         /// <summary>
-        /// Whether this is a permissions administrator. Valid values: `True` and `False`.
+        /// (Bool) Whether this is a permissions administrator. Valid values: `True` and `False`.
         /// </summary>
         public readonly bool AuthAdminUser;
         /// <summary>
-        /// The email of the user.
+        /// (String) The email of the user.
         /// </summary>
         public readonly string Email;
         /// <summary>
-        /// The ID of the User.
+        /// (String) The ID of the User.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The nickname of the user.
+        /// (String) The nickname of the user.
         /// </summary>
         public readonly string NickName;
         /// <summary>
-        /// The phone number of the user.
+        /// (String) The phone number of the user.
         /// </summary>
         public readonly string Phone;
         /// <summary>
-        /// The ID of the User.
+        /// (String) The ID of the User.
         /// </summary>
         public readonly string UserId;
         /// <summary>
-        /// The members of the organization of the type of role separately. Valid values: `Analyst`, `Developer` and `Visitor`.
+        /// (String) The members of the organization of the type of role separately. Valid values: `Analyst`, `Developer` and `Visitor`.
         /// </summary>
         public readonly string UserType;
 

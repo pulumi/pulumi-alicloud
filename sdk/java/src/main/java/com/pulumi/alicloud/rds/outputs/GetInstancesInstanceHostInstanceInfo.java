@@ -11,86 +11,86 @@ import java.util.Objects;
 @CustomType
 public final class GetInstancesInstanceHostInstanceInfo {
     /**
-     * @return The time when the secondary instance completed the synchronization of data from the primary instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+     * @return (String) The time when the secondary instance completed the synchronization of data from the primary instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
      * 
      */
     private String dataSyncTime;
     /**
-     * @return The time when the secondary instance received logs from the primary instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+     * @return (String) The time when the secondary instance received logs from the primary instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
      * 
      */
     private String logSyncTime;
     /**
-     * @return The ID of the instance.
+     * @return (String) The ID of the instance.
      * 
      */
     private String nodeId;
     /**
-     * @return The type of the node.
+     * @return (String) The type of the node.
      * 
      */
     private String nodeType;
     /**
-     * @return The region ID of the instance.
+     * @return (String) The region ID of the instance.
      * 
      */
     private String regionId;
     /**
-     * @return The synchronization status.
+     * @return (String) The synchronization status.
      * 
      */
     private String syncStatus;
     /**
-     * @return The ID of the zone.
+     * @return (String) The ID of the zone.
      * 
      */
     private String zoneId;
 
     private GetInstancesInstanceHostInstanceInfo() {}
     /**
-     * @return The time when the secondary instance completed the synchronization of data from the primary instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+     * @return (String) The time when the secondary instance completed the synchronization of data from the primary instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
      * 
      */
     public String dataSyncTime() {
         return this.dataSyncTime;
     }
     /**
-     * @return The time when the secondary instance received logs from the primary instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+     * @return (String) The time when the secondary instance received logs from the primary instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
      * 
      */
     public String logSyncTime() {
         return this.logSyncTime;
     }
     /**
-     * @return The ID of the instance.
+     * @return (String) The ID of the instance.
      * 
      */
     public String nodeId() {
         return this.nodeId;
     }
     /**
-     * @return The type of the node.
+     * @return (String) The type of the node.
      * 
      */
     public String nodeType() {
         return this.nodeType;
     }
     /**
-     * @return The region ID of the instance.
+     * @return (String) The region ID of the instance.
      * 
      */
     public String regionId() {
         return this.regionId;
     }
     /**
-     * @return The synchronization status.
+     * @return (String) The synchronization status.
      * 
      */
     public String syncStatus() {
         return this.syncStatus;
     }
     /**
-     * @return The ID of the zone.
+     * @return (String) The ID of the zone.
      * 
      */
     public String zoneId() {

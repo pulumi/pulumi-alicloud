@@ -73,7 +73,7 @@ class GetInstanceClassInfosResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Rds instance class codes.
+        (List) A list of Rds instance class codes.
         """
         return pulumi.get(self, "ids")
 
@@ -81,7 +81,7 @@ class GetInstanceClassInfosResult:
     @pulumi.getter
     def infos(self) -> Optional[Sequence['outputs.GetInstanceClassInfosInfoResult']]:
         """
-        A list of Rds available resource. Each element contains the following attributes:
+        A list of Rds available resource.
         """
         return pulumi.get(self, "infos")
 
@@ -120,7 +120,7 @@ def get_instance_class_infos(commodity_code: Optional[_builtins.str] = None,
     """
     This data source operation to query the instance types that are available to specific instances of Alibaba Cloud.
 
-    > **NOTE:** Available in v1.196.0+
+    > **NOTE:** Available since v1.196.0
 
     ## Example Usage
 
@@ -136,24 +136,16 @@ def get_instance_class_infos(commodity_code: Optional[_builtins.str] = None,
 
 
     :param _builtins.str commodity_code: The commodity code of the instance. Valid values:
-           * **bards**: The instance is a pay-as-you-go primary instance. This value is available on the China site (aliyun.com).
-           * **rds**: The instance is a subscription primary instance. This value is available on the China site (aliyun.com).
-           * **rords**: The instance is a pay-as-you-go read-only instance. This value is available on the China site (aliyun.com).
-           * **rds_rordspre_public_cn**: The instance is a subscription read-only instance. This value is available on the China site (aliyun.com).
-           * **bards_intl**: The instance is a pay-as-you-go primary instance. This value is available on the International site (alibabacloud.com).
-           * **rds_intl**: The instance is a subscription primary instance. This value is available on the International site (alibabacloud.com).
-           * **rords_intl**: The instance is a pay-as-you-go read-only instance. This value is available on the International site (alibabacloud.com).
-           * **rds_rordspre_public_intl**: The instance is a subscription read-only instance. This value is available on the International site (alibabacloud.com).
     :param _builtins.str db_instance_id: The ID of the primary instance.
-    :param Sequence[Union['GetInstanceClassInfosInfoArgs', 'GetInstanceClassInfosInfoArgsDict', 'outputs.GetInstanceClassInfosInfoResult']] infos: A list of Rds available resource. Each element contains the following attributes:
+    :param Sequence[Union['GetInstanceClassInfosInfoArgs', 'GetInstanceClassInfosInfoArgsDict', 'outputs.GetInstanceClassInfosInfoResult']] infos: A list of Rds available resource. See `infos` below.
     :param _builtins.str order_type: FThe type of order that you want to query. Valid values:
-           * **BUY**: specifies the query orders that are used to purchase instances.
-           * **UPGRADE**: specifies the query orders that are used to change the specifications of instances.
-           * **RENEW**: specifies the query orders that are used to renew instances.
-           * **CONVERT**: specifies the query orders that are used to change the billing methods of instances.
+           * `BUY`: specifies the query orders that are used to purchase instances.
+           * `UPGRADE`: specifies the query orders that are used to change the specifications of instances.
+           * `RENEW`: specifies the query orders that are used to renew instances.
+           * `CONVERT`: specifies the query orders that are used to change the billing methods of instances.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi up`).
            
-           > **NOTE**: If you use the CommodityCode parameter to query the instance types that are available to read-only instances, you must specify the DBInstanceId parameter.
+           > **NOTE:** If you use the CommodityCode parameter to query the instance types that are available to read-only instances, you must specify the DBInstanceId parameter.
     """
     __args__ = dict()
     __args__['commodityCode'] = commodity_code
@@ -181,7 +173,7 @@ def get_instance_class_infos_output(commodity_code: pulumi.Input[Optional[_built
     """
     This data source operation to query the instance types that are available to specific instances of Alibaba Cloud.
 
-    > **NOTE:** Available in v1.196.0+
+    > **NOTE:** Available since v1.196.0
 
     ## Example Usage
 
@@ -197,24 +189,16 @@ def get_instance_class_infos_output(commodity_code: pulumi.Input[Optional[_built
 
 
     :param _builtins.str commodity_code: The commodity code of the instance. Valid values:
-           * **bards**: The instance is a pay-as-you-go primary instance. This value is available on the China site (aliyun.com).
-           * **rds**: The instance is a subscription primary instance. This value is available on the China site (aliyun.com).
-           * **rords**: The instance is a pay-as-you-go read-only instance. This value is available on the China site (aliyun.com).
-           * **rds_rordspre_public_cn**: The instance is a subscription read-only instance. This value is available on the China site (aliyun.com).
-           * **bards_intl**: The instance is a pay-as-you-go primary instance. This value is available on the International site (alibabacloud.com).
-           * **rds_intl**: The instance is a subscription primary instance. This value is available on the International site (alibabacloud.com).
-           * **rords_intl**: The instance is a pay-as-you-go read-only instance. This value is available on the International site (alibabacloud.com).
-           * **rds_rordspre_public_intl**: The instance is a subscription read-only instance. This value is available on the International site (alibabacloud.com).
     :param _builtins.str db_instance_id: The ID of the primary instance.
-    :param Sequence[Union['GetInstanceClassInfosInfoArgs', 'GetInstanceClassInfosInfoArgsDict', 'outputs.GetInstanceClassInfosInfoResult']] infos: A list of Rds available resource. Each element contains the following attributes:
+    :param Sequence[Union['GetInstanceClassInfosInfoArgs', 'GetInstanceClassInfosInfoArgsDict', 'outputs.GetInstanceClassInfosInfoResult']] infos: A list of Rds available resource. See `infos` below.
     :param _builtins.str order_type: FThe type of order that you want to query. Valid values:
-           * **BUY**: specifies the query orders that are used to purchase instances.
-           * **UPGRADE**: specifies the query orders that are used to change the specifications of instances.
-           * **RENEW**: specifies the query orders that are used to renew instances.
-           * **CONVERT**: specifies the query orders that are used to change the billing methods of instances.
+           * `BUY`: specifies the query orders that are used to purchase instances.
+           * `UPGRADE`: specifies the query orders that are used to change the specifications of instances.
+           * `RENEW`: specifies the query orders that are used to renew instances.
+           * `CONVERT`: specifies the query orders that are used to change the billing methods of instances.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi up`).
            
-           > **NOTE**: If you use the CommodityCode parameter to query the instance types that are available to read-only instances, you must specify the DBInstanceId parameter.
+           > **NOTE:** If you use the CommodityCode parameter to query the instance types that are available to read-only instances, you must specify the DBInstanceId parameter.
     """
     __args__ = dict()
     __args__['commodityCode'] = commodity_code

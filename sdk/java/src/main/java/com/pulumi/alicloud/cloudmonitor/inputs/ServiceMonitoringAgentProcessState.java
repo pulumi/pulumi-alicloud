@@ -31,14 +31,14 @@ public final class ServiceMonitoringAgentProcessState extends com.pulumi.resourc
     }
 
     /**
-     * The ID of the process.
+     * (String) The ID of the process.
      * 
      */
     @Import(name="processId")
     private @Nullable Output<String> processId;
 
     /**
-     * @return The ID of the process.
+     * @return (String) The ID of the process.
      * 
      */
     public Optional<Output<String>> processId() {
@@ -124,7 +124,7 @@ public final class ServiceMonitoringAgentProcessState extends com.pulumi.resourc
         }
 
         /**
-         * @param processId The ID of the process.
+         * @param processId (String) The ID of the process.
          * 
          * @return builder
          * 
@@ -135,7 +135,7 @@ public final class ServiceMonitoringAgentProcessState extends com.pulumi.resourc
         }
 
         /**
-         * @param processId The ID of the process.
+         * @param processId (String) The ID of the process.
          * 
          * @return builder
          * 

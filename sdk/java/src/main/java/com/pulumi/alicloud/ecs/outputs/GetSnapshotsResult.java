@@ -16,10 +16,14 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class GetSnapshotsResult {
+    /**
+     * @return (String) The category of the snapshot.
+     * 
+     */
     private @Nullable String category;
     private @Nullable Boolean dryRun;
     /**
-     * @return Whether the snapshot is encrypted or not.
+     * @return (Bool) Whether the snapshot is encrypted or not.
      * 
      */
     private @Nullable Boolean encrypted;
@@ -29,50 +33,70 @@ public final class GetSnapshotsResult {
      */
     private String id;
     /**
-     * @return A list of snapshot IDs.
+     * @return (List) A list of snapshot IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String kmsKeyId;
     private @Nullable String nameRegex;
     /**
-     * @return A list of snapshots names.
+     * @return (List) A list of snapshots names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
+    /**
+     * @return (String) The resource group ID.
+     * 
+     */
     private @Nullable String resourceGroupId;
     private @Nullable String snapshotLinkId;
+    /**
+     * @return (String) The name of the snapshot.
+     * 
+     */
     private @Nullable String snapshotName;
+    /**
+     * @return (String) The type of the snapshot.
+     * 
+     */
     private @Nullable String snapshotType;
     /**
-     * @return A list of snapshots. Each element contains the following attributes:
+     * @return A list of snapshots.
      * 
      */
     private List<GetSnapshotsSnapshot> snapshots;
     /**
-     * @return Source disk attribute. Value range: `System`,`Data`.
+     * @return (String) Source disk attribute. Value range: `System`,`Data`.
      * 
      */
     private @Nullable String sourceDiskType;
     /**
-     * @return The snapshot status. Value range: `progressing`, `accomplished` and `failed`.
+     * @return (String) The snapshot status. Value range: `progressing`, `accomplished` and `failed`.
      * 
      */
     private @Nullable String status;
     /**
-     * @return A map of tags assigned to the snapshot.
+     * @return (Map) A map of tags assigned to the snapshot.
      * 
      */
     private @Nullable Map<String,String> tags;
+    /**
+     * @return (String) The type of the snapshot.
+     * 
+     */
     private @Nullable String type;
     /**
-     * @return Whether the snapshots are used to create resources or not. Value range: `image`, `disk`, `imageDisk` and `none`.
+     * @return (String) Whether the snapshots are used to create resources or not. Value range: `image`, `disk`, `imageDisk` and `none`.
      * 
      */
     private @Nullable String usage;
 
     private GetSnapshotsResult() {}
+    /**
+     * @return (String) The category of the snapshot.
+     * 
+     */
     public Optional<String> category() {
         return Optional.ofNullable(this.category);
     }
@@ -80,7 +104,7 @@ public final class GetSnapshotsResult {
         return Optional.ofNullable(this.dryRun);
     }
     /**
-     * @return Whether the snapshot is encrypted or not.
+     * @return (Bool) Whether the snapshot is encrypted or not.
      * 
      */
     public Optional<Boolean> encrypted() {
@@ -94,7 +118,7 @@ public final class GetSnapshotsResult {
         return this.id;
     }
     /**
-     * @return A list of snapshot IDs.
+     * @return (List) A list of snapshot IDs.
      * 
      */
     public List<String> ids() {
@@ -107,7 +131,7 @@ public final class GetSnapshotsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of snapshots names.
+     * @return (List) A list of snapshots names.
      * 
      */
     public List<String> names() {
@@ -116,51 +140,67 @@ public final class GetSnapshotsResult {
     public Optional<String> outputFile() {
         return Optional.ofNullable(this.outputFile);
     }
+    /**
+     * @return (String) The resource group ID.
+     * 
+     */
     public Optional<String> resourceGroupId() {
         return Optional.ofNullable(this.resourceGroupId);
     }
     public Optional<String> snapshotLinkId() {
         return Optional.ofNullable(this.snapshotLinkId);
     }
+    /**
+     * @return (String) The name of the snapshot.
+     * 
+     */
     public Optional<String> snapshotName() {
         return Optional.ofNullable(this.snapshotName);
     }
+    /**
+     * @return (String) The type of the snapshot.
+     * 
+     */
     public Optional<String> snapshotType() {
         return Optional.ofNullable(this.snapshotType);
     }
     /**
-     * @return A list of snapshots. Each element contains the following attributes:
+     * @return A list of snapshots.
      * 
      */
     public List<GetSnapshotsSnapshot> snapshots() {
         return this.snapshots;
     }
     /**
-     * @return Source disk attribute. Value range: `System`,`Data`.
+     * @return (String) Source disk attribute. Value range: `System`,`Data`.
      * 
      */
     public Optional<String> sourceDiskType() {
         return Optional.ofNullable(this.sourceDiskType);
     }
     /**
-     * @return The snapshot status. Value range: `progressing`, `accomplished` and `failed`.
+     * @return (String) The snapshot status. Value range: `progressing`, `accomplished` and `failed`.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return A map of tags assigned to the snapshot.
+     * @return (Map) A map of tags assigned to the snapshot.
      * 
      */
     public Map<String,String> tags() {
         return this.tags == null ? Map.of() : this.tags;
     }
+    /**
+     * @return (String) The type of the snapshot.
+     * 
+     */
     public Optional<String> type() {
         return Optional.ofNullable(this.type);
     }
     /**
-     * @return Whether the snapshots are used to create resources or not. Value range: `image`, `disk`, `imageDisk` and `none`.
+     * @return (String) Whether the snapshots are used to create resources or not. Value range: `image`, `disk`, `imageDisk` and `none`.
      * 
      */
     public Optional<String> usage() {

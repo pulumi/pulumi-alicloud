@@ -101,10 +101,10 @@ class _HoneypotNodeState:
 
         :param pulumi.Input[_builtins.bool] allow_honeypot_access_internet: Whether to allow honeypot access to the external network. Value:-**true**: Allow-**false**: Disabled
         :param pulumi.Input[_builtins.int] available_probe_num: Number of probes available.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
         :param pulumi.Input[_builtins.str] node_name: Management node name.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_group_probe_ip_lists: Release the collection of network segments.
-        :param pulumi.Input[_builtins.int] status: The status of the resource
+        :param pulumi.Input[_builtins.int] status: (Int) The status of the resource
         """
         if allow_honeypot_access_internet is not None:
             pulumi.set(__self__, "allow_honeypot_access_internet", allow_honeypot_access_internet)
@@ -147,7 +147,7 @@ class _HoneypotNodeState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -183,7 +183,7 @@ class _HoneypotNodeState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The status of the resource
+        (Int) The status of the resource
         """
         return pulumi.get(self, "status")
 
@@ -351,10 +351,10 @@ class HoneypotNode(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] allow_honeypot_access_internet: Whether to allow honeypot access to the external network. Value:-**true**: Allow-**false**: Disabled
         :param pulumi.Input[_builtins.int] available_probe_num: Number of probes available.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
         :param pulumi.Input[_builtins.str] node_name: Management node name.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_group_probe_ip_lists: Release the collection of network segments.
-        :param pulumi.Input[_builtins.int] status: The status of the resource
+        :param pulumi.Input[_builtins.int] status: (Int) The status of the resource
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -406,7 +406,7 @@ class HoneypotNode(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -430,7 +430,7 @@ class HoneypotNode(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.int]:
         """
-        The status of the resource
+        (Int) The status of the resource
         """
         return pulumi.get(self, "status")
 

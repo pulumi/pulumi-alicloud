@@ -13,7 +13,7 @@ import (
 
 // This data source provides a list of DMS Enterprise Users in an Alibaba Cloud account according to the specified filters.
 //
-// > **NOTE:** Available in 1.90.0+
+// > **NOTE:** Available since v1.90.0.
 //
 // ## Example Usage
 //
@@ -60,7 +60,7 @@ func GetEnterpriseUsers(ctx *pulumi.Context, args *GetEnterpriseUsersArgs, opts 
 type GetEnterpriseUsersArgs struct {
 	// A list of DMS Enterprise User IDs (UID).
 	Ids []string `pulumi:"ids"`
-	// A regex string to filter the results by the DMS Enterprise User nick_name.
+	// A regex string to filter the results by the DMS Enterprise User `nickName`.
 	NameRegex *string `pulumi:"nameRegex"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
@@ -68,7 +68,7 @@ type GetEnterpriseUsersArgs struct {
 	Role *string `pulumi:"role"`
 	// The keyword used to query users.
 	SearchKey *string `pulumi:"searchKey"`
-	// The status of the user.
+	// The status of the user. Valid values: `DELETE`, `DISABLE`, `NORMAL`.
 	Status *string `pulumi:"status"`
 	// The ID of the tenant in DMS Enterprise.
 	Tid *int `pulumi:"tid"`
@@ -78,18 +78,18 @@ type GetEnterpriseUsersArgs struct {
 type GetEnterpriseUsersResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of DMS Enterprise User IDs (UID).
+	// (List) A list of DMS Enterprise User IDs (UID).
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of DMS Enterprise User names.
+	// (List) A list of DMS Enterprise User names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
 	Role       *string  `pulumi:"role"`
 	SearchKey  *string  `pulumi:"searchKey"`
-	// The status of the user.
+	// (String) The status of the user.
 	Status *string `pulumi:"status"`
 	Tid    *int    `pulumi:"tid"`
-	// A list of DMS Enterprise Users. Each element contains the following attributes:
+	// A list of DMS Enterprise Users.
 	Users []GetEnterpriseUsersUser `pulumi:"users"`
 }
 
@@ -102,7 +102,7 @@ func GetEnterpriseUsersOutput(ctx *pulumi.Context, args GetEnterpriseUsersOutput
 type GetEnterpriseUsersOutputArgs struct {
 	// A list of DMS Enterprise User IDs (UID).
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
-	// A regex string to filter the results by the DMS Enterprise User nick_name.
+	// A regex string to filter the results by the DMS Enterprise User `nickName`.
 	NameRegex pulumi.StringPtrInput `pulumi:"nameRegex"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
@@ -110,7 +110,7 @@ type GetEnterpriseUsersOutputArgs struct {
 	Role pulumi.StringPtrInput `pulumi:"role"`
 	// The keyword used to query users.
 	SearchKey pulumi.StringPtrInput `pulumi:"searchKey"`
-	// The status of the user.
+	// The status of the user. Valid values: `DELETE`, `DISABLE`, `NORMAL`.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 	// The ID of the tenant in DMS Enterprise.
 	Tid pulumi.IntPtrInput `pulumi:"tid"`
@@ -140,7 +140,7 @@ func (o GetEnterpriseUsersResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseUsersResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of DMS Enterprise User IDs (UID).
+// (List) A list of DMS Enterprise User IDs (UID).
 func (o GetEnterpriseUsersResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEnterpriseUsersResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -149,7 +149,7 @@ func (o GetEnterpriseUsersResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEnterpriseUsersResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of DMS Enterprise User names.
+// (List) A list of DMS Enterprise User names.
 func (o GetEnterpriseUsersResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEnterpriseUsersResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -166,7 +166,7 @@ func (o GetEnterpriseUsersResultOutput) SearchKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEnterpriseUsersResult) *string { return v.SearchKey }).(pulumi.StringPtrOutput)
 }
 
-// The status of the user.
+// (String) The status of the user.
 func (o GetEnterpriseUsersResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEnterpriseUsersResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
@@ -175,7 +175,7 @@ func (o GetEnterpriseUsersResultOutput) Tid() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetEnterpriseUsersResult) *int { return v.Tid }).(pulumi.IntPtrOutput)
 }
 
-// A list of DMS Enterprise Users. Each element contains the following attributes:
+// A list of DMS Enterprise Users.
 func (o GetEnterpriseUsersResultOutput) Users() GetEnterpriseUsersUserArrayOutput {
 	return o.ApplyT(func(v GetEnterpriseUsersResult) []GetEnterpriseUsersUser { return v.Users }).(GetEnterpriseUsersUserArrayOutput)
 }

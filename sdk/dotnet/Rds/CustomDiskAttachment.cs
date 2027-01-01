@@ -40,27 +40,28 @@ namespace Pulumi.AliCloud.Rds
     ///     var defaultGetSwitches = AliCloud.Vpc.GetSwitches.Invoke(new()
     ///     {
     ///         VpcId = @default.Apply(getNetworksResult =&gt; getNetworksResult.Ids[0]),
-    ///         ZoneId = "cn-hangzhou-i",
+    ///         ZoneId = "cn-hangzhou-j",
     ///     });
     /// 
-    ///     var defaultGetSecurityGroups = AliCloud.Ecs.GetSecurityGroups.Invoke(new()
+    ///     var defaultSecurityGroup = new AliCloud.Ecs.SecurityGroup("default", new()
     ///     {
-    ///         VpcId = @default.Apply(getNetworksResult =&gt; getNetworksResult.Ids[0]),
-    ///         NameRegex = "default-NODELETING",
+    ///         SecurityGroupName = name,
+    ///         VpcId = @default.Apply(@default =&gt; @default.Apply(getNetworksResult =&gt; getNetworksResult.Ids[0])),
     ///     });
     /// 
     ///     var defaultCustom = new AliCloud.Rds.Custom("default", new()
     ///     {
-    ///         ZoneId = defaultGetSwitches.Apply(getSwitchesResult =&gt; getSwitchesResult.ZoneId),
+    ///         ZoneId = defaultGetSwitches.Apply(getSwitchesResult =&gt; getSwitchesResult.Vswitches[0]?.ZoneId),
     ///         InstanceChargeType = "PostPaid",
     ///         VswitchId = defaultGetSwitches.Apply(getSwitchesResult =&gt; getSwitchesResult.Ids[0]),
     ///         Amount = 1,
     ///         SecurityGroupIds = new[]
     ///         {
-    ///             defaultGetSecurityGroups.Apply(getSecurityGroupsResult =&gt; getSecurityGroupsResult.Ids[0]),
+    ///             defaultSecurityGroup.Id,
     ///         },
     ///         SystemDisk = new AliCloud.Rds.Inputs.CustomSystemDiskArgs
     ///         {
+    ///             Category = "cloud_essd",
     ///             Size = "40",
     ///         },
     ///         Force = true,
@@ -70,9 +71,9 @@ namespace Pulumi.AliCloud.Rds
     /// 
     ///     var defaultCustomDisk = new AliCloud.Rds.CustomDisk("default", new()
     ///     {
-    ///         ZoneId = defaultGetSwitches.Apply(getSwitchesResult =&gt; getSwitchesResult.ZoneId),
+    ///         ZoneId = defaultGetSwitches.Apply(getSwitchesResult =&gt; getSwitchesResult.Vswitches[0]?.ZoneId),
     ///         Size = 40,
-    ///         DiskCategory = "cloud_ssd",
+    ///         DiskCategory = "cloud_essd",
     ///         AutoPay = true,
     ///         DiskName = "ran_disk_attach",
     ///     });
@@ -112,7 +113,7 @@ namespace Pulumi.AliCloud.Rds
         public Output<bool> DeleteWithInstance { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the cloud disk to be mounted. The cloud disk ('DiskId') and the instance ('InstanceId') must be in the same zone.
+        /// The ID of the cloud disk to be mounted. The cloud disk (`DiskId`) and the instance (`InstanceId`) must be in the same zone.
         /// </summary>
         [Output("diskId")]
         public Output<string> DiskId { get; private set; } = null!;
@@ -124,16 +125,22 @@ namespace Pulumi.AliCloud.Rds
         public Output<string> InstanceId { get; private set; } = null!;
 
         /// <summary>
-        /// The region ID of the resource.
+        /// (String) The region ID of the resource.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the disk.
+        /// (String) The status of the disk.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
+
+        /// <summary>
+        /// (String, Available since v2.8.0) The zone ID of the disk.
+        /// </summary>
+        [Output("zoneId")]
+        public Output<string> ZoneId { get; private set; } = null!;
 
 
         /// <summary>
@@ -194,7 +201,7 @@ namespace Pulumi.AliCloud.Rds
         public Input<bool>? DeleteWithInstance { get; set; }
 
         /// <summary>
-        /// The ID of the cloud disk to be mounted. The cloud disk ('DiskId') and the instance ('InstanceId') must be in the same zone.
+        /// The ID of the cloud disk to be mounted. The cloud disk (`DiskId`) and the instance (`InstanceId`) must be in the same zone.
         /// </summary>
         [Input("diskId", required: true)]
         public Input<string> DiskId { get; set; } = null!;
@@ -226,7 +233,7 @@ namespace Pulumi.AliCloud.Rds
         public Input<bool>? DeleteWithInstance { get; set; }
 
         /// <summary>
-        /// The ID of the cloud disk to be mounted. The cloud disk ('DiskId') and the instance ('InstanceId') must be in the same zone.
+        /// The ID of the cloud disk to be mounted. The cloud disk (`DiskId`) and the instance (`InstanceId`) must be in the same zone.
         /// </summary>
         [Input("diskId")]
         public Input<string>? DiskId { get; set; }
@@ -238,16 +245,22 @@ namespace Pulumi.AliCloud.Rds
         public Input<string>? InstanceId { get; set; }
 
         /// <summary>
-        /// The region ID of the resource.
+        /// (String) The region ID of the resource.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
 
         /// <summary>
-        /// The status of the disk.
+        /// (String) The status of the disk.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
+
+        /// <summary>
+        /// (String, Available since v2.8.0) The zone ID of the disk.
+        /// </summary>
+        [Input("zoneId")]
+        public Input<string>? ZoneId { get; set; }
 
         public CustomDiskAttachmentState()
         {

@@ -172,14 +172,14 @@ public class LoadBalancerIntranet extends com.pulumi.resources.CustomResource {
         return this.appId;
     }
     /**
-     * Use designated private network SLBs that have been purchased to support non-shared instances.
+     * (String) Use designated private network SLBs that have been purchased to support non-shared instances.
      * 
      */
     @Export(name="intranetIp", refs={String.class}, tree="[0]")
     private Output<String> intranetIp;
 
     /**
-     * @return Use designated private network SLBs that have been purchased to support non-shared instances.
+     * @return (String) Use designated private network SLBs that have been purchased to support non-shared instances.
      * 
      */
     public Output<String> intranetIp() {

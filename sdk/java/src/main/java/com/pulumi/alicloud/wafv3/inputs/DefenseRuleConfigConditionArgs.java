@@ -16,7 +16,7 @@ public final class DefenseRuleConfigConditionArgs extends com.pulumi.resources.R
     public static final DefenseRuleConfigConditionArgs Empty = new DefenseRuleConfigConditionArgs();
 
     /**
-     * Match field. Valid values: URL, URLPath, IP, Referer, User-Agent, Params, Cookie, Content-Type, Content-Length, X-Forwarded-For, Post-Body, Http-Method, Header, Host, HttpCode, and SensitiveInfo.
+     * Match field. Valid values: `URL`, `URLPath`, `IP`, `Referer`, `User-Agent`, `Params`, `Cookie`, `Content-Type`, `Content-Length`, `X-Forwarded-For`, `Post-Body`, `Http-Method`, `Header`, `Host`, `HttpCode`, and `SensitiveInfo`.
      * 
      * &gt; **NOTE:**  Support for matching fields is based on the display in the WAF console. HttpCode and SensitiveInfo are the matching fields supported by the information leakage prevention rule (dlp).
      * 
@@ -25,7 +25,7 @@ public final class DefenseRuleConfigConditionArgs extends com.pulumi.resources.R
     private @Nullable Output<String> key;
 
     /**
-     * @return Match field. Valid values: URL, URLPath, IP, Referer, User-Agent, Params, Cookie, Content-Type, Content-Length, X-Forwarded-For, Post-Body, Http-Method, Header, Host, HttpCode, and SensitiveInfo.
+     * @return Match field. Valid values: `URL`, `URLPath`, `IP`, `Referer`, `User-Agent`, `Params`, `Cookie`, `Content-Type`, `Content-Length`, `X-Forwarded-For`, `Post-Body`, `Http-Method`, `Header`, `Host`, `HttpCode`, and `SensitiveInfo`.
      * 
      * &gt; **NOTE:**  Support for matching fields is based on the display in the WAF console. HttpCode and SensitiveInfo are the matching fields supported by the information leakage prevention rule (dlp).
      * 
@@ -167,7 +167,7 @@ public final class DefenseRuleConfigConditionArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param key Match field. Valid values: URL, URLPath, IP, Referer, User-Agent, Params, Cookie, Content-Type, Content-Length, X-Forwarded-For, Post-Body, Http-Method, Header, Host, HttpCode, and SensitiveInfo.
+         * @param key Match field. Valid values: `URL`, `URLPath`, `IP`, `Referer`, `User-Agent`, `Params`, `Cookie`, `Content-Type`, `Content-Length`, `X-Forwarded-For`, `Post-Body`, `Http-Method`, `Header`, `Host`, `HttpCode`, and `SensitiveInfo`.
          * 
          * &gt; **NOTE:**  Support for matching fields is based on the display in the WAF console. HttpCode and SensitiveInfo are the matching fields supported by the information leakage prevention rule (dlp).
          * 
@@ -180,7 +180,7 @@ public final class DefenseRuleConfigConditionArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param key Match field. Valid values: URL, URLPath, IP, Referer, User-Agent, Params, Cookie, Content-Type, Content-Length, X-Forwarded-For, Post-Body, Http-Method, Header, Host, HttpCode, and SensitiveInfo.
+         * @param key Match field. Valid values: `URL`, `URLPath`, `IP`, `Referer`, `User-Agent`, `Params`, `Cookie`, `Content-Type`, `Content-Length`, `X-Forwarded-For`, `Post-Body`, `Http-Method`, `Header`, `Host`, `HttpCode`, and `SensitiveInfo`.
          * 
          * &gt; **NOTE:**  Support for matching fields is based on the display in the WAF console. HttpCode and SensitiveInfo are the matching fields supported by the information leakage prevention rule (dlp).
          * 

@@ -23,6 +23,8 @@ import javax.annotation.Nullable;
  * 
  * &gt; **NOTE:** Available since v1.133.0.
  * 
+ * &gt; **NOTE:** Creating a restore job succeeds once the job is accepted by the service (`RUNNING`) or already `COMPLETE`; the `create` timeout only bounds this acceptance wait (default 3 minutes). If the job reaches `PARTIAL_COMPLETE` (partially successful per the HBR API), `FAILED`, `CANCELED` or `EXPIRED` within that window, creation fails with that terminal status; otherwise the terminal status is reflected by the `status` attribute on refresh.
+ * 
  * ## Example Usage
  * 
  * Basic Usage
@@ -127,6 +129,51 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
+ * CPFS Agentless Restore
+ * 
+ * This example restores an existing CPFS backup point to a target CPFS file system. Set the vault, snapshot ID, snapshot hash and target file system variables to values from your existing CPFS backup infrastructure.
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.alicloud.hbr.RestoreJob;
+ * import com.pulumi.alicloud.hbr.RestoreJobArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         final var config = ctx.config();
+ *         final var cpfsVaultId = config.require("cpfsVaultId");
+ *         final var cpfsSnapshotId = config.require("cpfsSnapshotId");
+ *         final var cpfsSnapshotHash = config.require("cpfsSnapshotHash");
+ *         final var cpfsTargetFileSystemId = config.require("cpfsTargetFileSystemId");
+ *         var cpfs = new RestoreJob("cpfs", RestoreJobArgs.builder()
+ *             .vaultId(cpfsVaultId)
+ *             .snapshotId(cpfsSnapshotId)
+ *             .snapshotHash(cpfsSnapshotHash)
+ *             .sourceType("CPFS")
+ *             .restoreType("CPFS")
+ *             .targetFileSystemId(cpfsTargetFileSystemId)
+ *             .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
  * &gt; **NOTE:** This resource can only be created, cannot be modified or deleted. Therefore, any modification of the resource attribute will not affect exist resource.
  * 
  * 📚 Need more examples? VIEW MORE EXAMPLES
@@ -185,56 +232,64 @@ public class RestoreJob extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.crossAccountUserId);
     }
     /**
-     * The exclude path. **NOTE:** Invalid while sourceType equals `OSS` or `NAS`. It&#39;s a json string with format:`[&#34;/excludePath]`, up to 255 characters. **WARNING:** If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
+     * The exclude path.
+     * 
+     * &gt; **NOTE:** Invalid while sourceType equals `OSS` or `NAS`. It&#39;s a json string with format:`[&#34;/excludePath]`, up to 255 characters. **WARNING:** If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
      * 
      */
     @Export(name="exclude", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> exclude;
 
     /**
-     * @return The exclude path. **NOTE:** Invalid while sourceType equals `OSS` or `NAS`. It&#39;s a json string with format:`[&#34;/excludePath]`, up to 255 characters. **WARNING:** If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
+     * @return The exclude path.
+     * 
+     * &gt; **NOTE:** Invalid while sourceType equals `OSS` or `NAS`. It&#39;s a json string with format:`[&#34;/excludePath]`, up to 255 characters. **WARNING:** If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
      * 
      */
     public Output<Optional<String>> exclude() {
         return Codegen.optional(this.exclude);
     }
     /**
-     * The include path. **NOTE:** Invalid while sourceType equals `OSS` or `NAS`. It&#39;s a json string with format:`[&#34;/includePath&#34;]`, Up to 255 characters. **WARNING:** The field is required while sourceType equals `OTS_TABLE` which means source table name. If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
+     * The include path.
+     * 
+     * &gt; **NOTE:** Invalid while sourceType equals `OSS` or `NAS`. It&#39;s a json string with format:`[&#34;/includePath&#34;]`, Up to 255 characters. **WARNING:** The field is required while sourceType equals `OTS_TABLE` which means source table name. If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
      * 
      */
     @Export(name="include", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> include;
 
     /**
-     * @return The include path. **NOTE:** Invalid while sourceType equals `OSS` or `NAS`. It&#39;s a json string with format:`[&#34;/includePath&#34;]`, Up to 255 characters. **WARNING:** The field is required while sourceType equals `OTS_TABLE` which means source table name. If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
+     * @return The include path.
+     * 
+     * &gt; **NOTE:** Invalid while sourceType equals `OSS` or `NAS`. It&#39;s a json string with format:`[&#34;/includePath&#34;]`, Up to 255 characters. **WARNING:** The field is required while sourceType equals `OTS_TABLE` which means source table name. If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
      * 
      */
     public Output<Optional<String>> include() {
         return Codegen.optional(this.include);
     }
     /**
-     * Recovery options. **NOTE:** Required while sourceType equals `OSS` or `NAS`, invalid while sourceType equals `ECS_FILE`. It&#39;s a json string with format:`&#34;{&#34;includes&#34;:[],&#34;excludes&#34;:[]}&#34;,`. Recovery options. When restores OTS_TABLE and real target time is the rangEnd time of the snapshot, it should be a string with format: `{&#34;UI_TargetTime&#34;:1650032529018}`.
+     * Recovery options, as a JSON string. For example: `{&#34;includes&#34;:[],&#34;excludes&#34;:[],&#34;conflictPolicy&#34;:&#34;OVERWRITE_EXISTING&#34;}`.
      * 
      */
     @Export(name="options", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> options;
 
     /**
-     * @return Recovery options. **NOTE:** Required while sourceType equals `OSS` or `NAS`, invalid while sourceType equals `ECS_FILE`. It&#39;s a json string with format:`&#34;{&#34;includes&#34;:[],&#34;excludes&#34;:[]}&#34;,`. Recovery options. When restores OTS_TABLE and real target time is the rangEnd time of the snapshot, it should be a string with format: `{&#34;UI_TargetTime&#34;:1650032529018}`.
+     * @return Recovery options, as a JSON string. For example: `{&#34;includes&#34;:[],&#34;excludes&#34;:[],&#34;conflictPolicy&#34;:&#34;OVERWRITE_EXISTING&#34;}`.
      * 
      */
     public Output<Optional<String>> options() {
         return Codegen.optional(this.options);
     }
     /**
-     * The details about the Tablestore instance. See the following `Block otsDetail`.
+     * The details about the Tablestore instance. See `otsDetail` below.
      * 
      */
     @Export(name="otsDetail", refs={RestoreJobOtsDetail.class}, tree="[0]")
     private Output<RestoreJobOtsDetail> otsDetail;
 
     /**
-     * @return The details about the Tablestore instance. See the following `Block otsDetail`.
+     * @return The details about the Tablestore instance. See `otsDetail` below.
      * 
      */
     public Output<RestoreJobOtsDetail> otsDetail() {
@@ -255,14 +310,18 @@ public class RestoreJob extends com.pulumi.resources.CustomResource {
         return this.restoreJobId;
     }
     /**
-     * The type of recovery destination. Valid values: `ECS_FILE`, `NAS`, `OSS`,`OTS_TABLE`,`UDM_ECS_ROLLBACK`. **Note**: Currently, there is a one-to-one correspondence between the data source type with the recovery destination type.
+     * The type of recovery destination. Valid values: `ECS_FILE`, `NAS`, `OSS`,`OTS_TABLE`,`UDM_ECS_ROLLBACK`,`CPFS`.
+     * 
+     * &gt; **NOTE:** : Currently, there is a one-to-one correspondence between the data source type with the recovery destination type.
      * 
      */
     @Export(name="restoreType", refs={String.class}, tree="[0]")
     private Output<String> restoreType;
 
     /**
-     * @return The type of recovery destination. Valid values: `ECS_FILE`, `NAS`, `OSS`,`OTS_TABLE`,`UDM_ECS_ROLLBACK`. **Note**: Currently, there is a one-to-one correspondence between the data source type with the recovery destination type.
+     * @return The type of recovery destination. Valid values: `ECS_FILE`, `NAS`, `OSS`,`OTS_TABLE`,`UDM_ECS_ROLLBACK`,`CPFS`.
+     * 
+     * &gt; **NOTE:** : Currently, there is a one-to-one correspondence between the data source type with the recovery destination type.
      * 
      */
     public Output<String> restoreType() {
@@ -297,42 +356,46 @@ public class RestoreJob extends com.pulumi.resources.CustomResource {
         return this.snapshotId;
     }
     /**
-     * The type of data source. Valid values: `ECS_FILE`, `NAS`, `OSS`,`OTS_TABLE`,`UDM_ECS`.
+     * The type of data source. Valid values: `ECS_FILE`, `NAS`, `OSS`,`OTS_TABLE`,`UDM_ECS`,`CPFS`.
      * 
      */
     @Export(name="sourceType", refs={String.class}, tree="[0]")
     private Output<String> sourceType;
 
     /**
-     * @return The type of data source. Valid values: `ECS_FILE`, `NAS`, `OSS`,`OTS_TABLE`,`UDM_ECS`.
+     * @return The type of data source. Valid values: `ECS_FILE`, `NAS`, `OSS`,`OTS_TABLE`,`UDM_ECS`,`CPFS`.
      * 
      */
     public Output<String> sourceType() {
         return this.sourceType;
     }
     /**
-     * The Restore Job Status.
+     * (String) The Restore Job Status.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The Restore Job Status.
+     * @return (String) The Restore Job Status.
      * 
      */
     public Output<String> status() {
         return this.status;
     }
     /**
-     * The target name of OSS bucket. **NOTE:** Required while sourceType equals `OSS`,
+     * The target name of OSS bucket.
+     * 
+     * &gt; **NOTE:** Required while sourceType equals `OSS`,
      * 
      */
     @Export(name="targetBucket", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> targetBucket;
 
     /**
-     * @return The target name of OSS bucket. **NOTE:** Required while sourceType equals `OSS`,
+     * @return The target name of OSS bucket.
+     * 
+     * &gt; **NOTE:** Required while sourceType equals `OSS`,
      * 
      */
     public Output<Optional<String>> targetBucket() {
@@ -353,18 +416,22 @@ public class RestoreJob extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.targetClientId);
     }
     /**
-     * The creation time of destination File System. **NOTE:** While sourceType equals `NAS`, this parameter must be set. **Note:** The time format of the API adopts the ISO 8601 format, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
+     * The creation time of destination File System.
+     * 
+     * &gt; **NOTE:** While `sourceType` equals `NAS`, this parameter must be set. It is not required when `sourceType` is `CPFS`, and is backfilled from the API response for every source type when returned; it is `Computed` so an omitted value keeps the API-returned time in state without forcing replacement. **Note:** The time format of the API adopts the ISO 8601 format, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
      * 
      */
     @Export(name="targetCreateTime", refs={String.class}, tree="[0]")
-    private Output</* @Nullable */ String> targetCreateTime;
+    private Output<String> targetCreateTime;
 
     /**
-     * @return The creation time of destination File System. **NOTE:** While sourceType equals `NAS`, this parameter must be set. **Note:** The time format of the API adopts the ISO 8601 format, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
+     * @return The creation time of destination File System.
+     * 
+     * &gt; **NOTE:** While `sourceType` equals `NAS`, this parameter must be set. It is not required when `sourceType` is `CPFS`, and is backfilled from the API response for every source type when returned; it is `Computed` so an omitted value keeps the API-returned time in state without forcing replacement. **Note:** The time format of the API adopts the ISO 8601 format, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
      * 
      */
-    public Output<Optional<String>> targetCreateTime() {
-        return Codegen.optional(this.targetCreateTime);
+    public Output<String> targetCreateTime() {
+        return this.targetCreateTime;
     }
     /**
      * The target data source ID.
@@ -381,98 +448,126 @@ public class RestoreJob extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.targetDataSourceId);
     }
     /**
-     * The ID of destination File System. **NOTE:** Required while sourceType equals `NAS`
+     * The ID of destination File System.
+     * 
+     * &gt; **NOTE:** Required while `sourceType` equals `NAS` or `CPFS`.
      * 
      */
     @Export(name="targetFileSystemId", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> targetFileSystemId;
 
     /**
-     * @return The ID of destination File System. **NOTE:** Required while sourceType equals `NAS`
+     * @return The ID of destination File System.
+     * 
+     * &gt; **NOTE:** Required while `sourceType` equals `NAS` or `CPFS`.
      * 
      */
     public Output<Optional<String>> targetFileSystemId() {
         return Codegen.optional(this.targetFileSystemId);
     }
     /**
-     * The target ID of ECS instance. **NOTE:** Required while sourceType equals `ECS_FILE`
+     * The target ID of ECS instance.
+     * 
+     * &gt; **NOTE:** Required while sourceType equals `ECS_FILE`
      * 
      */
     @Export(name="targetInstanceId", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> targetInstanceId;
 
     /**
-     * @return The target ID of ECS instance. **NOTE:** Required while sourceType equals `ECS_FILE`
+     * @return The target ID of ECS instance.
+     * 
+     * &gt; **NOTE:** Required while sourceType equals `ECS_FILE`
      * 
      */
     public Output<Optional<String>> targetInstanceId() {
         return Codegen.optional(this.targetInstanceId);
     }
     /**
-     * The name of the Table store instance to which you want to restore data.**WARNING:** Required while sourceType equals `OTS_TABLE`.
+     * The name of the Table store instance to which you want to restore data.
+     * 
+     * &gt; **WARNING:** Required while sourceType equals `OTS_TABLE`.
      * 
      */
     @Export(name="targetInstanceName", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> targetInstanceName;
 
     /**
-     * @return The name of the Table store instance to which you want to restore data.**WARNING:** Required while sourceType equals `OTS_TABLE`.
+     * @return The name of the Table store instance to which you want to restore data.
+     * 
+     * &gt; **WARNING:** Required while sourceType equals `OTS_TABLE`.
      * 
      */
     public Output<Optional<String>> targetInstanceName() {
         return Codegen.optional(this.targetInstanceName);
     }
     /**
-     * The target file path of (ECS) instance. **WARNING:** Required while sourceType equals `NAS` or `ECS_FILE`, If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
+     * The target file path of (ECS) instance.
+     * 
+     * &gt; **WARNING:** Required while sourceType equals `NAS` or `ECS_FILE`, If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
      * 
      */
     @Export(name="targetPath", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> targetPath;
 
     /**
-     * @return The target file path of (ECS) instance. **WARNING:** Required while sourceType equals `NAS` or `ECS_FILE`, If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
+     * @return The target file path of (ECS) instance.
+     * 
+     * &gt; **WARNING:** Required while sourceType equals `NAS` or `ECS_FILE`, If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
      * 
      */
     public Output<Optional<String>> targetPath() {
         return Codegen.optional(this.targetPath);
     }
     /**
-     * The target prefix of the OSS object. **WARNING:** Required while sourceType equals `OSS`. If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
+     * The target prefix of the OSS object.
+     * 
+     * &gt; **WARNING:** Required while sourceType equals `OSS`. If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
      * 
      */
     @Export(name="targetPrefix", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> targetPrefix;
 
     /**
-     * @return The target prefix of the OSS object. **WARNING:** Required while sourceType equals `OSS`. If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
+     * @return The target prefix of the OSS object.
+     * 
+     * &gt; **WARNING:** Required while sourceType equals `OSS`. If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
      * 
      */
     public Output<Optional<String>> targetPrefix() {
         return Codegen.optional(this.targetPrefix);
     }
     /**
-     * The name of the table that stores the restored data. **WARNING:** Required while sourceType equals `OTS_TABLE`.
+     * The name of the table that stores the restored data.
+     * 
+     * &gt; **WARNING:** Required while sourceType equals `OTS_TABLE`.
      * 
      */
     @Export(name="targetTableName", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> targetTableName;
 
     /**
-     * @return The name of the table that stores the restored data. **WARNING:** Required while sourceType equals `OTS_TABLE`.
+     * @return The name of the table that stores the restored data.
+     * 
+     * &gt; **WARNING:** Required while sourceType equals `OTS_TABLE`.
      * 
      */
     public Output<Optional<String>> targetTableName() {
         return Codegen.optional(this.targetTableName);
     }
     /**
-     * The time when data is restored to the Table store instance. This value is a UNIX timestamp. Unit: seconds. **WARNING:** Required while sourceType equals `OTS_TABLE`. **Note:** The time when data is restored to the Tablestore instance. It should be 0 if restores data at the End time of the snapshot.
+     * The time when data is restored to the Table store instance. This value is a UNIX timestamp. Unit: seconds.
+     * 
+     * &gt; **WARNING:** Required while sourceType equals `OTS_TABLE`. **Note:** The time when data is restored to the Tablestore instance. It should be 0 if restores data at the End time of the snapshot.
      * 
      */
     @Export(name="targetTime", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> targetTime;
 
     /**
-     * @return The time when data is restored to the Table store instance. This value is a UNIX timestamp. Unit: seconds. **WARNING:** Required while sourceType equals `OTS_TABLE`. **Note:** The time when data is restored to the Tablestore instance. It should be 0 if restores data at the End time of the snapshot.
+     * @return The time when data is restored to the Table store instance. This value is a UNIX timestamp. Unit: seconds.
+     * 
+     * &gt; **WARNING:** Required while sourceType equals `OTS_TABLE`. **Note:** The time when data is restored to the Tablestore instance. It should be 0 if restores data at the End time of the snapshot.
      * 
      */
     public Output<Optional<String>> targetTime() {

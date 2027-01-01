@@ -169,7 +169,7 @@ namespace Pulumi.AliCloud.sslCertificatesService
         public Output<string> State { get; private set; } = null!;
 
         /// <summary>
-        /// The current CA status.
+        /// (String) The current CA status.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -503,7 +503,7 @@ namespace Pulumi.AliCloud.sslCertificatesService
         public Input<string>? State { get; set; }
 
         /// <summary>
-        /// The current CA status.
+        /// (String) The current CA status.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

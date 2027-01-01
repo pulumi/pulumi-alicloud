@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Vpc Ipv4 Gateways of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.181.0+.
+ * > **NOTE:** Available since v1.181.0+.
  *
  * ## Example Usage
  *
@@ -74,23 +74,38 @@ export interface GetIpv4GatewaysArgs {
  * A collection of values returned by getIpv4Gateways.
  */
 export interface GetIpv4GatewaysResult {
+    /**
+     * A list of Vpc Ipv4 Gateways.
+     */
     readonly gateways: outputs.vpc.GetIpv4GatewaysGateway[];
     /**
      * The provider-assigned unique ID for this managed resource.
      */
     readonly id: string;
     readonly ids: string[];
+    /**
+     * (String) The name of the IPv4 gateway.
+     */
     readonly ipv4GatewayName?: string;
     readonly nameRegex?: string;
+    /**
+     * (List) A list of Ipv4 Gateway names.
+     */
     readonly names: string[];
     readonly outputFile?: string;
+    /**
+     * (String) The status of the resource.
+     */
     readonly status?: string;
+    /**
+     * (String) The ID of the VPC associated with the IPv4 Gateway.
+     */
     readonly vpcId?: string;
 }
 /**
  * This data source provides the Vpc Ipv4 Gateways of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.181.0+.
+ * > **NOTE:** Available since v1.181.0+.
  *
  * ## Example Usage
  *

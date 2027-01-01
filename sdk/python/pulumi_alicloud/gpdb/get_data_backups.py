@@ -72,7 +72,7 @@ class GetDataBackupsResult:
     @pulumi.getter(name="backupMode")
     def backup_mode(self) -> Optional[_builtins.str]:
         """
-        Backup mode.Full Backup Value Description:-**Automated**: The system is automatically backed up.-**Manual**: Manual backup.Recovery point value description:-**Automated**: The recovery point after a full backup.-**Manual**: The recovery point triggered manually by the user.-**Period**: The recovery point triggered periodically because of the backup policy.
+        (String) Backup mode.Full Backup Value Description:-**Automated**: The system is automatically backed up.-**Manual**: Manual backup.Recovery point value description:-**Automated**: The recovery point after a full backup.-**Manual**: The recovery point triggered manually by the user.-**Period**: The recovery point triggered periodically because of the backup policy.
         """
         return pulumi.get(self, "backup_mode")
 
@@ -80,7 +80,7 @@ class GetDataBackupsResult:
     @pulumi.getter
     def backups(self) -> Sequence['outputs.GetDataBackupsBackupResult']:
         """
-        A list of Data Backup Entries. Each element contains the following attributes:
+        A list of Data Backup Entries.
         """
         return pulumi.get(self, "backups")
 
@@ -93,7 +93,7 @@ class GetDataBackupsResult:
     @pulumi.getter(name="dataType")
     def data_type(self) -> Optional[_builtins.str]:
         """
-        The backup type. Value Description:-**DATA**: Full backup.-**RESTOREPOI**: Recoverable point.
+        (String) The backup type. Value Description:-**DATA**: Full backup.-**RESTOREPOI**: Recoverable point.
         """
         return pulumi.get(self, "data_type")
 
@@ -101,7 +101,7 @@ class GetDataBackupsResult:
     @pulumi.getter(name="dbInstanceId")
     def db_instance_id(self) -> _builtins.str:
         """
-        The instance ID.
+        (String) The instance ID.
         """
         return pulumi.get(self, "db_instance_id")
 
@@ -122,7 +122,7 @@ class GetDataBackupsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Data Backup IDs.
+        (List) A list of Data Backup IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -150,7 +150,7 @@ class GetDataBackupsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        Backup set status. Value Description:-Success: The backup has been completed.-Failed: Backup Failed.If not, return all.
+        (String) Backup set status. Value Description:-Success: The backup has been completed.-Failed: Backup Failed.If not, return all.
         """
         return pulumi.get(self, "status")
 

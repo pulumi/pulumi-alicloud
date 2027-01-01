@@ -108,25 +108,25 @@ type GetIpamIpamScopesArgs struct {
 type GetIpamIpamScopesResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Ipam Scope IDs.
+	// (List) A list of Ipam Scope IDs.
 	Ids []string `pulumi:"ids"`
-	// The id of the Ipam instance.
+	// (String) The id of the Ipam instance.
 	IpamId *string `pulumi:"ipamId"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	IpamScopeId *string `pulumi:"ipamScopeId"`
-	// The name of the resource.
+	// (String) The name of the resource.
 	IpamScopeName *string `pulumi:"ipamScopeName"`
-	// IPAM scope of action type:**private**.> Currently, only the role scope of the private network is supported.
+	// (String) IPAM scope of action type:**private**.> Currently, only the role scope of the private network is supported.
 	IpamScopeType *string `pulumi:"ipamScopeType"`
 	NameRegex     *string `pulumi:"nameRegex"`
-	// A list of name of Ipam Scopes.
+	// (List) A list of name of Ipam Scopes.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The ID of the resource group.
+	// (String) The ID of the resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// A list of Ipam Scope Entries. Each element contains the following attributes:
+	// A list of Ipam Scope Entries.
 	Scopes []GetIpamIpamScopesScope `pulumi:"scopes"`
-	// The tag of the resource.
+	// (Map) The tag of the resource.
 	Tags map[string]string `pulumi:"tags"`
 }
 
@@ -181,27 +181,27 @@ func (o GetIpamIpamScopesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpamIpamScopesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Ipam Scope IDs.
+// (List) A list of Ipam Scope IDs.
 func (o GetIpamIpamScopesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetIpamIpamScopesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// The id of the Ipam instance.
+// (String) The id of the Ipam instance.
 func (o GetIpamIpamScopesResultOutput) IpamId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetIpamIpamScopesResult) *string { return v.IpamId }).(pulumi.StringPtrOutput)
 }
 
-// The first ID of the resource.
+// (String) The first ID of the resource.
 func (o GetIpamIpamScopesResultOutput) IpamScopeId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetIpamIpamScopesResult) *string { return v.IpamScopeId }).(pulumi.StringPtrOutput)
 }
 
-// The name of the resource.
+// (String) The name of the resource.
 func (o GetIpamIpamScopesResultOutput) IpamScopeName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetIpamIpamScopesResult) *string { return v.IpamScopeName }).(pulumi.StringPtrOutput)
 }
 
-// IPAM scope of action type:**private**.> Currently, only the role scope of the private network is supported.
+// (String) IPAM scope of action type:**private**.> Currently, only the role scope of the private network is supported.
 func (o GetIpamIpamScopesResultOutput) IpamScopeType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetIpamIpamScopesResult) *string { return v.IpamScopeType }).(pulumi.StringPtrOutput)
 }
@@ -210,7 +210,7 @@ func (o GetIpamIpamScopesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetIpamIpamScopesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of name of Ipam Scopes.
+// (List) A list of name of Ipam Scopes.
 func (o GetIpamIpamScopesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetIpamIpamScopesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -219,17 +219,17 @@ func (o GetIpamIpamScopesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetIpamIpamScopesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the resource group.
+// (String) The ID of the resource group.
 func (o GetIpamIpamScopesResultOutput) ResourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetIpamIpamScopesResult) *string { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }
 
-// A list of Ipam Scope Entries. Each element contains the following attributes:
+// A list of Ipam Scope Entries.
 func (o GetIpamIpamScopesResultOutput) Scopes() GetIpamIpamScopesScopeArrayOutput {
 	return o.ApplyT(func(v GetIpamIpamScopesResult) []GetIpamIpamScopesScope { return v.Scopes }).(GetIpamIpamScopesScopeArrayOutput)
 }
 
-// The tag of the resource.
+// (Map) The tag of the resource.
 func (o GetIpamIpamScopesResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetIpamIpamScopesResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }

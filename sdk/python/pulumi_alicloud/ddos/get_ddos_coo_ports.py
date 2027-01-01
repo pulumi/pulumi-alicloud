@@ -54,7 +54,7 @@ class GetDdosCooPortsResult:
     @pulumi.getter(name="frontendPort")
     def frontend_port(self) -> Optional[_builtins.str]:
         """
-        The forwarding port.
+        (String) The forwarding port.
         """
         return pulumi.get(self, "frontend_port")
 
@@ -62,7 +62,7 @@ class GetDdosCooPortsResult:
     @pulumi.getter(name="frontendProtocol")
     def frontend_protocol(self) -> Optional[_builtins.str]:
         """
-        The forwarding protocol.
+        (String) The forwarding protocol.
         """
         return pulumi.get(self, "frontend_protocol")
 
@@ -83,7 +83,7 @@ class GetDdosCooPortsResult:
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        The Ddoscoo instance ID.
+        (String) The Ddoscoo instance ID.
         """
         return pulumi.get(self, "instance_id")
 
@@ -96,7 +96,7 @@ class GetDdosCooPortsResult:
     @pulumi.getter
     def ports(self) -> Sequence['outputs.GetDdosCooPortsPortResult']:
         """
-        A list of DdosCoo Ports. Each element contains the following attributes:
+        A list of DdosCoo Ports.
         """
         return pulumi.get(self, "ports")
 

@@ -13,7 +13,7 @@ import (
 
 // This data source provides a list of EDAS application in an Alibaba Cloud account according to the specified filters.
 //
-// > **NOTE:** Available in 1.82.0+
+// > **NOTE:** Available since v1.82.0+.
 //
 // ## Example Usage
 //
@@ -70,10 +70,10 @@ type GetApplicationsResult struct {
 	Applications []GetApplicationsApplication `pulumi:"applications"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of application IDs.
+	// (List) A list of application IDs.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of applications names.
+	// (List) A list of applications names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
 }
@@ -122,7 +122,7 @@ func (o GetApplicationsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of application IDs.
+// (List) A list of application IDs.
 func (o GetApplicationsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetApplicationsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -131,7 +131,7 @@ func (o GetApplicationsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetApplicationsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of applications names.
+// (List) A list of applications names.
 func (o GetApplicationsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetApplicationsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }

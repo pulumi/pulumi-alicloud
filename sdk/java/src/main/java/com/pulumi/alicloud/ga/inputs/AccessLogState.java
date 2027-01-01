@@ -106,14 +106,14 @@ public final class AccessLogState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Whether access log is enabled.
+     * (String) Whether access log is enabled.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Whether access log is enabled.
+     * @return (String) Whether access log is enabled.
      * 
      */
     public Optional<Output<String>> status() {
@@ -277,7 +277,7 @@ public final class AccessLogState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Whether access log is enabled.
+         * @param status (String) Whether access log is enabled.
          * 
          * @return builder
          * 
@@ -288,7 +288,7 @@ public final class AccessLogState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Whether access log is enabled.
+         * @param status (String) Whether access log is enabled.
          * 
          * @return builder
          * 

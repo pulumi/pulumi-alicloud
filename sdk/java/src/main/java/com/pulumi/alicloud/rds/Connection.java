@@ -124,28 +124,28 @@ public class Connection extends com.pulumi.resources.CustomResource {
         return this.babelfishPort;
     }
     /**
-     * Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 40 characters. Default to &lt;instance_id&gt; + &#39;tf&#39;.
+     * Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 40 characters. Default to `&lt;instance_id&gt;` + `tf`.
      * 
      */
     @Export(name="connectionPrefix", refs={String.class}, tree="[0]")
     private Output<String> connectionPrefix;
 
     /**
-     * @return Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 40 characters. Default to &lt;instance_id&gt; + &#39;tf&#39;.
+     * @return Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 40 characters. Default to `&lt;instance_id&gt;` + `tf`.
      * 
      */
     public Output<String> connectionPrefix() {
         return this.connectionPrefix;
     }
     /**
-     * Connection instance string.
+     * (String) Connection instance string.
      * 
      */
     @Export(name="connectionString", refs={String.class}, tree="[0]")
     private Output<String> connectionString;
 
     /**
-     * @return Connection instance string.
+     * @return (String) Connection instance string.
      * 
      */
     public Output<String> connectionString() {
@@ -166,28 +166,28 @@ public class Connection extends com.pulumi.resources.CustomResource {
         return this.instanceId;
     }
     /**
-     * The ip address of connection string.
+     * (String) The ip address of connection string.
      * 
      */
     @Export(name="ipAddress", refs={String.class}, tree="[0]")
     private Output<String> ipAddress;
 
     /**
-     * @return The ip address of connection string.
+     * @return (String) The ip address of connection string.
      * 
      */
     public Output<String> ipAddress() {
         return this.ipAddress;
     }
     /**
-     * Internet connection port. Valid value: [1000-5999]. Default to 3306.
+     * Internet connection port. Valid value: `1000-5999`. Default to `3306`.
      * 
      */
     @Export(name="port", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> port;
 
     /**
-     * @return Internet connection port. Valid value: [1000-5999]. Default to 3306.
+     * @return Internet connection port. Valid value: `1000-5999`. Default to `3306`.
      * 
      */
     public Output<Optional<String>> port() {

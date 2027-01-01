@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Arms.Outputs
     public sealed class GetDispatchRulesRuleNotifyRuleNotifyObjectResult
     {
         /// <summary>
-        /// The name of the contact or contact group.
+        /// (String) The name of the contact or contact group.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The ID of the contact or contact group.
+        /// (String) The ID of the contact or contact group.
         /// </summary>
         public readonly string NotifyObjectId;
         /// <summary>
-        /// The type of the alert contact.
+        /// (String) The type of the alert contact.
         /// </summary>
         public readonly string NotifyType;
 

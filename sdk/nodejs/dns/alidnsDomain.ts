@@ -78,11 +78,11 @@ export class AlidnsDomain extends pulumi.CustomResource {
     }
 
     /**
-     * A list of the dns server name.
+     * (Set) A list of the dns server name.
      */
     declare public /*out*/ readonly dnsServers: pulumi.Output<string[]>;
     /**
-     * The domain ID.
+     * (String) The domain ID.
      */
     declare public /*out*/ readonly domainId: pulumi.Output<string>;
     /**
@@ -94,7 +94,7 @@ export class AlidnsDomain extends pulumi.CustomResource {
      */
     declare public readonly groupId: pulumi.Output<string | undefined>;
     /**
-     * Domain name group name.
+     * (String) Domain name group name.
      */
     declare public /*out*/ readonly groupName: pulumi.Output<string>;
     /**
@@ -102,7 +102,7 @@ export class AlidnsDomain extends pulumi.CustomResource {
      */
     declare public readonly lang: pulumi.Output<string | undefined>;
     /**
-     * Only return punycode codes for Chinese domain names.
+     * (String) Only return punycode codes for Chinese domain names.
      */
     declare public /*out*/ readonly punyCode: pulumi.Output<string>;
     /**
@@ -169,11 +169,11 @@ export class AlidnsDomain extends pulumi.CustomResource {
  */
 export interface AlidnsDomainState {
     /**
-     * A list of the dns server name.
+     * (Set) A list of the dns server name.
      */
     dnsServers?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The domain ID.
+     * (String) The domain ID.
      */
     domainId?: pulumi.Input<string | undefined>;
     /**
@@ -185,7 +185,7 @@ export interface AlidnsDomainState {
      */
     groupId?: pulumi.Input<string | undefined>;
     /**
-     * Domain name group name.
+     * (String) Domain name group name.
      */
     groupName?: pulumi.Input<string | undefined>;
     /**
@@ -193,7 +193,7 @@ export interface AlidnsDomainState {
      */
     lang?: pulumi.Input<string | undefined>;
     /**
-     * Only return punycode codes for Chinese domain names.
+     * (String) Only return punycode codes for Chinese domain names.
      */
     punyCode?: pulumi.Input<string | undefined>;
     /**

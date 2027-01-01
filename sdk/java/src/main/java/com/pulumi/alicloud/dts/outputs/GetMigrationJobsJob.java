@@ -12,362 +12,362 @@ import java.util.Objects;
 @CustomType
 public final class GetMigrationJobsJob {
     /**
-     * @return Whether or not to execute DTS supports schema migration, full data migration, or full-data initialization.
+     * @return (Bool) Whether or not to execute DTS supports schema migration, full data migration, or full-data initialization.
      * 
      */
     private Boolean dataInitialization;
     /**
-     * @return Whether to perform incremental data migration for migration types or synchronization values include:
+     * @return (Bool) Whether to perform incremental data migration for migration types or synchronization values include:
      * 
      */
     private Boolean dataSynchronization;
     /**
-     * @return The Migration object, in the format of JSON strings.
+     * @return (String) The Migration object, in the format of JSON strings.
      * 
      */
     private String dbList;
     /**
-     * @return The name of migrate the database.
+     * @return (String) The name of migrate the database.
      * 
      */
     private String destinationEndpointDataBaseName;
     /**
-     * @return The type of destination database.
+     * @return (String) The type of destination database.
      * 
      */
     private String destinationEndpointEngineName;
     /**
-     * @return The ID of destination instance.
+     * @return (String) The ID of destination instance.
      * 
      */
     private String destinationEndpointInstanceId;
     /**
-     * @return The type of destination instance.
+     * @return (String) The type of destination instance.
      * 
      */
     private String destinationEndpointInstanceType;
     /**
-     * @return The ip of source endpoint.
+     * @return (String) The ip of source endpoint.
      * 
      */
     private String destinationEndpointIp;
     /**
-     * @return The SID of Oracle database.
+     * @return (String) The SID of Oracle database.
      * 
      */
     private String destinationEndpointOracleSid;
     /**
-     * @return The port of source endpoint.
+     * @return (String) The port of source endpoint.
      * 
      */
     private String destinationEndpointPort;
     /**
-     * @return The region of destination instance.
+     * @return (String) The region of destination instance.
      * 
      */
     private String destinationEndpointRegion;
     /**
-     * @return The username of database account.
+     * @return (String) The username of database account.
      * 
      */
     private String destinationEndpointUserName;
     /**
-     * @return The Migration instance ID. The ID of `alicloud.dts.MigrationInstance`.
+     * @return (String) The Migration instance ID. The ID of `alicloud.dts.MigrationInstance`.
      * 
      */
     private String dtsInstanceId;
     /**
-     * @return The ID of the Migration Job.
+     * @return (String) The ID of the Migration Job.
      * 
      */
     private String dtsJobId;
     /**
-     * @return The name of synchronization job.
+     * @return (String) The name of synchronization job.
      * 
      */
     private String dtsJobName;
     /**
-     * @return The ID of the Migration Job. Its value is same as `dtsJobId`.
+     * @return (String) The ID of the Migration Job. Its value is same as `dtsJobId`.
      * 
      */
     private String id;
     /**
-     * @return The payment type of the Migration Instance.
+     * @return (String) The payment type of the Migration Instance.
      * 
      */
     private String paymentType;
     /**
-     * @return The name of migrate the database.
+     * @return (String) The name of migrate the database.
      * 
      */
     private String sourceEndpointDatabaseName;
     /**
-     * @return The type of source database.
+     * @return (String) The type of source database.
      * 
      */
     private String sourceEndpointEngineName;
     /**
-     * @return The ID of source instance.
+     * @return (String) The ID of source instance.
      * 
      */
     private String sourceEndpointInstanceId;
     /**
-     * @return The type of source instance.
+     * @return (String) The type of source instance.
      * 
      */
     private String sourceEndpointInstanceType;
     /**
-     * @return The ip of source endpoint.
+     * @return (String) The ip of source endpoint.
      * 
      */
     private String sourceEndpointIp;
     /**
-     * @return The SID of Oracle database.
+     * @return (String) The SID of Oracle database.
      * 
      */
     private String sourceEndpointOracleSid;
     /**
-     * @return The Alibaba Cloud account ID to which the source instance belongs.
+     * @return (String) The Alibaba Cloud account ID to which the source instance belongs.
      * 
      */
     private String sourceEndpointOwnerId;
     /**
-     * @return The port of source endpoint.
+     * @return (String) The port of source endpoint.
      * 
      */
     private String sourceEndpointPort;
     /**
-     * @return The region of source instance.
+     * @return (String) The region of source instance.
      * 
      */
     private String sourceEndpointRegion;
     /**
-     * @return The name of the role configured for the cloud account to which the source instance belongs.
+     * @return (String) The name of the role configured for the cloud account to which the source instance belongs.
      * 
      */
     private String sourceEndpointRole;
     /**
-     * @return The username of database account.
+     * @return (String) The username of database account.
      * 
      */
     private String sourceEndpointUserName;
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     private String status;
     /**
-     * @return Whether to perform a database table structure to migrate or initialization.
+     * @return (Bool) Whether to perform a database table structure to migrate or initialization.
      * 
      */
     private Boolean structureInitialization;
 
     private GetMigrationJobsJob() {}
     /**
-     * @return Whether or not to execute DTS supports schema migration, full data migration, or full-data initialization.
+     * @return (Bool) Whether or not to execute DTS supports schema migration, full data migration, or full-data initialization.
      * 
      */
     public Boolean dataInitialization() {
         return this.dataInitialization;
     }
     /**
-     * @return Whether to perform incremental data migration for migration types or synchronization values include:
+     * @return (Bool) Whether to perform incremental data migration for migration types or synchronization values include:
      * 
      */
     public Boolean dataSynchronization() {
         return this.dataSynchronization;
     }
     /**
-     * @return The Migration object, in the format of JSON strings.
+     * @return (String) The Migration object, in the format of JSON strings.
      * 
      */
     public String dbList() {
         return this.dbList;
     }
     /**
-     * @return The name of migrate the database.
+     * @return (String) The name of migrate the database.
      * 
      */
     public String destinationEndpointDataBaseName() {
         return this.destinationEndpointDataBaseName;
     }
     /**
-     * @return The type of destination database.
+     * @return (String) The type of destination database.
      * 
      */
     public String destinationEndpointEngineName() {
         return this.destinationEndpointEngineName;
     }
     /**
-     * @return The ID of destination instance.
+     * @return (String) The ID of destination instance.
      * 
      */
     public String destinationEndpointInstanceId() {
         return this.destinationEndpointInstanceId;
     }
     /**
-     * @return The type of destination instance.
+     * @return (String) The type of destination instance.
      * 
      */
     public String destinationEndpointInstanceType() {
         return this.destinationEndpointInstanceType;
     }
     /**
-     * @return The ip of source endpoint.
+     * @return (String) The ip of source endpoint.
      * 
      */
     public String destinationEndpointIp() {
         return this.destinationEndpointIp;
     }
     /**
-     * @return The SID of Oracle database.
+     * @return (String) The SID of Oracle database.
      * 
      */
     public String destinationEndpointOracleSid() {
         return this.destinationEndpointOracleSid;
     }
     /**
-     * @return The port of source endpoint.
+     * @return (String) The port of source endpoint.
      * 
      */
     public String destinationEndpointPort() {
         return this.destinationEndpointPort;
     }
     /**
-     * @return The region of destination instance.
+     * @return (String) The region of destination instance.
      * 
      */
     public String destinationEndpointRegion() {
         return this.destinationEndpointRegion;
     }
     /**
-     * @return The username of database account.
+     * @return (String) The username of database account.
      * 
      */
     public String destinationEndpointUserName() {
         return this.destinationEndpointUserName;
     }
     /**
-     * @return The Migration instance ID. The ID of `alicloud.dts.MigrationInstance`.
+     * @return (String) The Migration instance ID. The ID of `alicloud.dts.MigrationInstance`.
      * 
      */
     public String dtsInstanceId() {
         return this.dtsInstanceId;
     }
     /**
-     * @return The ID of the Migration Job.
+     * @return (String) The ID of the Migration Job.
      * 
      */
     public String dtsJobId() {
         return this.dtsJobId;
     }
     /**
-     * @return The name of synchronization job.
+     * @return (String) The name of synchronization job.
      * 
      */
     public String dtsJobName() {
         return this.dtsJobName;
     }
     /**
-     * @return The ID of the Migration Job. Its value is same as `dtsJobId`.
+     * @return (String) The ID of the Migration Job. Its value is same as `dtsJobId`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The payment type of the Migration Instance.
+     * @return (String) The payment type of the Migration Instance.
      * 
      */
     public String paymentType() {
         return this.paymentType;
     }
     /**
-     * @return The name of migrate the database.
+     * @return (String) The name of migrate the database.
      * 
      */
     public String sourceEndpointDatabaseName() {
         return this.sourceEndpointDatabaseName;
     }
     /**
-     * @return The type of source database.
+     * @return (String) The type of source database.
      * 
      */
     public String sourceEndpointEngineName() {
         return this.sourceEndpointEngineName;
     }
     /**
-     * @return The ID of source instance.
+     * @return (String) The ID of source instance.
      * 
      */
     public String sourceEndpointInstanceId() {
         return this.sourceEndpointInstanceId;
     }
     /**
-     * @return The type of source instance.
+     * @return (String) The type of source instance.
      * 
      */
     public String sourceEndpointInstanceType() {
         return this.sourceEndpointInstanceType;
     }
     /**
-     * @return The ip of source endpoint.
+     * @return (String) The ip of source endpoint.
      * 
      */
     public String sourceEndpointIp() {
         return this.sourceEndpointIp;
     }
     /**
-     * @return The SID of Oracle database.
+     * @return (String) The SID of Oracle database.
      * 
      */
     public String sourceEndpointOracleSid() {
         return this.sourceEndpointOracleSid;
     }
     /**
-     * @return The Alibaba Cloud account ID to which the source instance belongs.
+     * @return (String) The Alibaba Cloud account ID to which the source instance belongs.
      * 
      */
     public String sourceEndpointOwnerId() {
         return this.sourceEndpointOwnerId;
     }
     /**
-     * @return The port of source endpoint.
+     * @return (String) The port of source endpoint.
      * 
      */
     public String sourceEndpointPort() {
         return this.sourceEndpointPort;
     }
     /**
-     * @return The region of source instance.
+     * @return (String) The region of source instance.
      * 
      */
     public String sourceEndpointRegion() {
         return this.sourceEndpointRegion;
     }
     /**
-     * @return The name of the role configured for the cloud account to which the source instance belongs.
+     * @return (String) The name of the role configured for the cloud account to which the source instance belongs.
      * 
      */
     public String sourceEndpointRole() {
         return this.sourceEndpointRole;
     }
     /**
-     * @return The username of database account.
+     * @return (String) The username of database account.
      * 
      */
     public String sourceEndpointUserName() {
         return this.sourceEndpointUserName;
     }
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return Whether to perform a database table structure to migrate or initialization.
+     * @return (Bool) Whether to perform a database table structure to migrate or initialization.
      * 
      */
     public Boolean structureInitialization() {

@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetModelsResult {
     /**
-     * @return The group of the model belongs to.
+     * @return (String) The group of the model belongs to.
      * 
      */
     private String groupId;
@@ -27,18 +27,18 @@ public final class GetModelsResult {
     private String id;
     private List<String> ids;
     /**
-     * @return The name of the Model.
+     * @return (String) The name of the Model.
      * 
      */
     private @Nullable String modelName;
     /**
-     * @return A list of Api Gateway Models. Each element contains the following attributes:
+     * @return A list of Api Gateway Models.
      * 
      */
     private List<GetModelsModel> models;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Model names.
+     * @return (List) A list of Model names.
      * 
      */
     private List<String> names;
@@ -48,7 +48,7 @@ public final class GetModelsResult {
 
     private GetModelsResult() {}
     /**
-     * @return The group of the model belongs to.
+     * @return (String) The group of the model belongs to.
      * 
      */
     public String groupId() {
@@ -65,14 +65,14 @@ public final class GetModelsResult {
         return this.ids;
     }
     /**
-     * @return The name of the Model.
+     * @return (String) The name of the Model.
      * 
      */
     public Optional<String> modelName() {
         return Optional.ofNullable(this.modelName);
     }
     /**
-     * @return A list of Api Gateway Models. Each element contains the following attributes:
+     * @return A list of Api Gateway Models.
      * 
      */
     public List<GetModelsModel> models() {
@@ -82,7 +82,7 @@ public final class GetModelsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Model names.
+     * @return (List) A list of Model names.
      * 
      */
     public List<String> names() {

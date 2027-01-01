@@ -20,96 +20,7 @@ import javax.annotation.Nullable;
  * 
  * &gt; **NOTE:** Available since v1.148.0.
  * 
- * ## Example Usage
- * 
- * Basic Usage
- * 
- * <pre>
- * {@code
- * package generated_program;
- * 
- * import com.pulumi.Context;
- * import com.pulumi.Pulumi;
- * import com.pulumi.core.Output;
- * import com.pulumi.alicloud.cloudsso.CloudssoFunctions;
- * import com.pulumi.alicloud.cloudsso.inputs.GetDirectoriesArgs;
- * import com.pulumi.alicloud.resourcemanager.ResourcemanagerFunctions;
- * import com.pulumi.alicloud.resourcemanager.inputs.GetResourceDirectoriesArgs;
- * import com.pulumi.alicloud.cloudsso.Directory;
- * import com.pulumi.alicloud.cloudsso.DirectoryArgs;
- * import com.pulumi.std.StdFunctions;
- * import com.pulumi.std.inputs.ConcatArgs;
- * import com.pulumi.random.Integer;
- * import com.pulumi.random.IntegerArgs;
- * import com.pulumi.alicloud.cloudsso.User;
- * import com.pulumi.alicloud.cloudsso.UserArgs;
- * import com.pulumi.alicloud.cloudsso.AccessConfiguration;
- * import com.pulumi.alicloud.cloudsso.AccessConfigurationArgs;
- * import com.pulumi.alicloud.cloudsso.AccessConfigurationProvisioning;
- * import com.pulumi.alicloud.cloudsso.AccessConfigurationProvisioningArgs;
- * import com.pulumi.codegen.internal.KeyedValue;
- * import java.util.ArrayList;
- * import java.util.Arrays;
- * import java.util.Map;
- * import java.io.File;
- * import java.nio.file.Files;
- * import java.nio.file.Paths;
- * 
- * public class App {
- *     public static void main(String[] args) {
- *         Pulumi.run(App::stack);
- *     }
- * 
- *     public static void stack(Context ctx) {
- *         final var config = ctx.config();
- *         final var name = config.get("name").orElse("tf-example");
- *         final var default = CloudssoFunctions.getDirectories(GetDirectoriesArgs.builder()
- *             .build());
- * 
- *         final var defaultGetResourceDirectories = ResourcemanagerFunctions.getResourceDirectories(GetResourceDirectoriesArgs.builder()
- *             .build());
- * 
- *         for (var i = 0; i < default_.ids().size() > 0 ? 0 : 1; i++) {
- *             new Directory("defaultDirectory-" + i, DirectoryArgs.builder()
- *                 .directoryName(name)
- *                 .build());
- * 
- *         
- * }
- *         final var directoryId = default_.ids().size() > 0 ? default_.ids()[0] : StdFunctions.concat(ConcatArgs.builder()
- *             .input(            
- *                 defaultDirectory.stream().map(element -> element.id()).collect(toList()),
- *                 "")
- *             .build()).result()[0];
- * 
- *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
- *             .min(10000)
- *             .max(99999)
- *             .build());
- * 
- *         var defaultUser = new User("defaultUser", UserArgs.builder()
- *             .directoryId(((String) directoryId))
- *             .userName(String.format("%s-%s", name,defaultInteger.get("result")))
- *             .build());
- * 
- *         var defaultAccessConfiguration = new AccessConfiguration("defaultAccessConfiguration", AccessConfigurationArgs.builder()
- *             .accessConfigurationName(String.format("%s-%s", name,defaultInteger.get("result")))
- *             .directoryId(((String) directoryId))
- *             .build());
- * 
- *         var defaultAccessConfigurationProvisioning = new AccessConfigurationProvisioning("defaultAccessConfigurationProvisioning", AccessConfigurationProvisioningArgs.builder()
- *             .directoryId(((String) directoryId))
- *             .accessConfigurationId(defaultAccessConfiguration.accessConfigurationId())
- *             .targetType("RD-Account")
- *             .targetId(defaultGetResourceDirectories.directories()[0].masterAccountId())
- *             .build());
- * 
- *     }
- * }
- * }
- * </pre>
- * 
- * 📚 Need more examples? VIEW MORE EXAMPLES
+ * &gt; **NOTE:** A CloudSSO management account can have only one directory. If your account already has a directory, set the `directoryId` variable to that directory ID so the example reuses it instead of creating a new directory.
  * 
  * ## Import
  * 
@@ -151,14 +62,14 @@ public class AccessConfigurationProvisioning extends com.pulumi.resources.Custom
         return this.directoryId;
     }
     /**
-     * The status of the resource. Valid values: `Provisioned`, `ReprovisionRequired` and `DeprovisionFailed`.
+     * The status of the resource. Valid values: `Provisioned`.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource. Valid values: `Provisioned`, `ReprovisionRequired` and `DeprovisionFailed`.
+     * @return The status of the resource. Valid values: `Provisioned`.
      * 
      */
     public Output<String> status() {

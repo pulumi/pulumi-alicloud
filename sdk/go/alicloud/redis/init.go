@@ -25,6 +25,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &Backup{}
 	case "alicloud:redis/globalSecurityIpGroup:GlobalSecurityIpGroup":
 		r = &GlobalSecurityIpGroup{}
+	case "alicloud:redis/tairAiGatewayInstance:TairAiGatewayInstance":
+		r = &TairAiGatewayInstance{}
 	case "alicloud:redis/tairInstance:TairInstance":
 		r = &TairInstance{}
 	default:
@@ -48,6 +50,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"alicloud",
 		"redis/globalSecurityIpGroup",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"redis/tairAiGatewayInstance",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

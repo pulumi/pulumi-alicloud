@@ -11,7 +11,7 @@ import java.util.Objects;
 @CustomType
 public final class GetServiceHybridDoubleWritesHybridDoubleWrite {
     /**
-     * @return The ID of the Hybrid Double Write. It formats as `&lt;source_namespace&gt;:&lt;source_user_id&gt;`.
+     * @return (String) The ID of the Hybrid Double Write. It formats as `&lt;source_namespace&gt;:&lt;source_user_id&gt;`.
      * 
      */
     private String id;
@@ -38,7 +38,7 @@ public final class GetServiceHybridDoubleWritesHybridDoubleWrite {
 
     private GetServiceHybridDoubleWritesHybridDoubleWrite() {}
     /**
-     * @return The ID of the Hybrid Double Write. It formats as `&lt;source_namespace&gt;:&lt;source_user_id&gt;`.
+     * @return (String) The ID of the Hybrid Double Write. It formats as `&lt;source_namespace&gt;:&lt;source_user_id&gt;`.
      * 
      */
     public String id() {

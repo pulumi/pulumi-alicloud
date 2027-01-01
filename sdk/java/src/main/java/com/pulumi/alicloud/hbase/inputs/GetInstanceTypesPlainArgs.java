@@ -15,14 +15,14 @@ public final class GetInstanceTypesPlainArgs extends com.pulumi.resources.Invoke
     public static final GetInstanceTypesPlainArgs Empty = new GetInstanceTypesPlainArgs();
 
     /**
-     * The charge type of create hbase cluster instance, `PrePaid` or `PostPaid`.
+     * The charge type of create hbase cluster instance, `PrePaid` or `PostPaid`. Default Value: `PostPaid`.
      * 
      */
     @Import(name="chargeType")
     private @Nullable String chargeType;
 
     /**
-     * @return The charge type of create hbase cluster instance, `PrePaid` or `PostPaid`.
+     * @return The charge type of create hbase cluster instance, `PrePaid` or `PostPaid`. Default Value: `PostPaid`.
      * 
      */
     public Optional<String> chargeType() {
@@ -30,14 +30,14 @@ public final class GetInstanceTypesPlainArgs extends com.pulumi.resources.Invoke
     }
 
     /**
-     * The disk type, `cloudSsd`, `cloudEssdPl1`, `cloudEfficiency`, `localHddPro`, `localSsdPro`.
+     * The disk type, `cloudSsd`, `cloudEssdPl1`, `cloudEfficiency`, `localHddPro`, `localSsdPro`. Valid values: `cloudSsd`, `cloudEssdPl1`, `cloudEfficiency`, `localHddPro`, `localSsdPro`.
      * 
      */
     @Import(name="diskType")
     private @Nullable String diskType;
 
     /**
-     * @return The disk type, `cloudSsd`, `cloudEssdPl1`, `cloudEfficiency`, `localHddPro`, `localSsdPro`.
+     * @return The disk type, `cloudSsd`, `cloudEssdPl1`, `cloudEfficiency`, `localHddPro`, `localSsdPro`. Valid values: `cloudSsd`, `cloudEssdPl1`, `cloudEfficiency`, `localHddPro`, `localSsdPro`.
      * 
      */
     public Optional<String> diskType() {
@@ -45,14 +45,14 @@ public final class GetInstanceTypesPlainArgs extends com.pulumi.resources.Invoke
     }
 
     /**
-     * The engine name, `singlehbase`, `hbase`, `hbaseue`, `bds`.
+     * The engine name, `singlehbase`, `hbase`, `hbaseue`, `bds`. Valid values: `singlehbase`, `hbase`, `hbaseue`, `bds`.
      * 
      */
     @Import(name="engine")
     private @Nullable String engine;
 
     /**
-     * @return The engine name, `singlehbase`, `hbase`, `hbaseue`, `bds`.
+     * @return The engine name, `singlehbase`, `hbase`, `hbaseue`, `bds`. Valid values: `singlehbase`, `hbase`, `hbaseue`, `bds`.
      * 
      */
     public Optional<String> engine() {
@@ -166,7 +166,7 @@ public final class GetInstanceTypesPlainArgs extends com.pulumi.resources.Invoke
         }
 
         /**
-         * @param chargeType The charge type of create hbase cluster instance, `PrePaid` or `PostPaid`.
+         * @param chargeType The charge type of create hbase cluster instance, `PrePaid` or `PostPaid`. Default Value: `PostPaid`.
          * 
          * @return builder
          * 
@@ -177,7 +177,7 @@ public final class GetInstanceTypesPlainArgs extends com.pulumi.resources.Invoke
         }
 
         /**
-         * @param diskType The disk type, `cloudSsd`, `cloudEssdPl1`, `cloudEfficiency`, `localHddPro`, `localSsdPro`.
+         * @param diskType The disk type, `cloudSsd`, `cloudEssdPl1`, `cloudEfficiency`, `localHddPro`, `localSsdPro`. Valid values: `cloudSsd`, `cloudEssdPl1`, `cloudEfficiency`, `localHddPro`, `localSsdPro`.
          * 
          * @return builder
          * 
@@ -188,7 +188,7 @@ public final class GetInstanceTypesPlainArgs extends com.pulumi.resources.Invoke
         }
 
         /**
-         * @param engine The engine name, `singlehbase`, `hbase`, `hbaseue`, `bds`.
+         * @param engine The engine name, `singlehbase`, `hbase`, `hbaseue`, `bds`. Valid values: `singlehbase`, `hbase`, `hbaseue`, `bds`.
          * 
          * @return builder
          * 

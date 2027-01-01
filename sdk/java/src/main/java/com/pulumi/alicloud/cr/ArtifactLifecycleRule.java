@@ -114,14 +114,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:cr/artifactLifecycleRule:ArtifactLifecycleRule")
 public class ArtifactLifecycleRule extends com.pulumi.resources.CustomResource {
     /**
-     * The first ID of the resource.
+     * (String) The first ID of the resource.
      * 
      */
     @Export(name="artifactLifecycleRuleId", refs={String.class}, tree="[0]")
     private Output<String> artifactLifecycleRuleId;
 
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public Output<String> artifactLifecycleRuleId() {
@@ -142,14 +142,14 @@ public class ArtifactLifecycleRule extends com.pulumi.resources.CustomResource {
         return this.auto;
     }
     /**
-     * Creation time.
+     * (Int) Creation time.
      * 
      */
     @Export(name="createTime", refs={Integer.class}, tree="[0]")
     private Output<Integer> createTime;
 
     /**
-     * @return Creation time.
+     * @return (Int) Creation time.
      * 
      */
     public Output<Integer> createTime() {
@@ -170,14 +170,14 @@ public class ArtifactLifecycleRule extends com.pulumi.resources.CustomResource {
         return this.instanceId;
     }
     /**
-     * Change time.
+     * (Int) Change time.
      * 
      */
     @Export(name="modifiedTime", refs={Integer.class}, tree="[0]")
     private Output<Integer> modifiedTime;
 
     /**
-     * @return Change time.
+     * @return (Int) Change time.
      * 
      */
     public Output<Integer> modifiedTime() {

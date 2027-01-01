@@ -24,6 +24,8 @@ import javax.annotation.Nullable;
  * 
  * &gt; **NOTE:** Available since v1.203.0.
  * 
+ * &gt; **NOTE:** Destroying a `Subscription` instance fails with an error since v2.1.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
+ * 
  * ## Example Usage
  * 
  * Basic Usage
@@ -137,11 +139,6 @@ public class BaseInstance extends com.pulumi.resources.CustomResource {
     }
     /**
      * The backup retention policy after the cluster is deleted. The values are as follows:
-     * - receive_all: Keep all backup sets;
-     * - delete_all: delete all backup sets;
-     * - receive_last: Keep the last backup set.
-     * 
-     * &gt; **NOTE:**   The default value is delete_all.
      * 
      */
     @Export(name="backupRetainMode", refs={String.class}, tree="[0]")
@@ -149,67 +146,62 @@ public class BaseInstance extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The backup retention policy after the cluster is deleted. The values are as follows:
-     * - receive_all: Keep all backup sets;
-     * - delete_all: delete all backup sets;
-     * - receive_last: Keep the last backup set.
-     * 
-     * &gt; **NOTE:**   The default value is delete_all.
      * 
      */
     public Output<Optional<String>> backupRetainMode() {
         return Codegen.optional(this.backupRetainMode);
     }
     /**
-     * The product code of the OceanBase cluster._oceanbasepre_public_cn: Domestic station cloud database package Year-to-month package._oceanbasepost_public_cn: The domestic station cloud database is paid by the hour._obpre_public_intl: International Station Cloud Database Package Monthly Package.
+     * (String) The product code of the OceanBase cluster._oceanbasepre_public_cn: Domestic station cloud database package Year-to-month package._oceanbasepost_public_cn: The domestic station cloud database is paid by the hour._obpre_public_intl: International Station Cloud Database Package Monthly Package.
      * 
      */
     @Export(name="commodityCode", refs={String.class}, tree="[0]")
     private Output<String> commodityCode;
 
     /**
-     * @return The product code of the OceanBase cluster._oceanbasepre_public_cn: Domestic station cloud database package Year-to-month package._oceanbasepost_public_cn: The domestic station cloud database is paid by the hour._obpre_public_intl: International Station Cloud Database Package Monthly Package.
+     * @return (String) The product code of the OceanBase cluster._oceanbasepre_public_cn: Domestic station cloud database package Year-to-month package._oceanbasepost_public_cn: The domestic station cloud database is paid by the hour._obpre_public_intl: International Station Cloud Database Package Monthly Package.
      * 
      */
     public Output<String> commodityCode() {
         return this.commodityCode;
     }
     /**
-     * The number of CPU cores of the cluster.
+     * (Computed, Int, Available since v1.230.0) The number of CPU cores of the cluster.
      * 
      */
     @Export(name="cpu", refs={Integer.class}, tree="[0]")
     private Output<Integer> cpu;
 
     /**
-     * @return The number of CPU cores of the cluster.
+     * @return (Computed, Int, Available since v1.230.0) The number of CPU cores of the cluster.
      * 
      */
     public Output<Integer> cpu() {
         return this.cpu;
     }
     /**
-     * Cpu architecture, x86, arm. If no, the default value is x86
+     * The CPU architecture. If not specified, the default value is `X86`. Valid values: `ARM`, `X86`.
      * 
      */
     @Export(name="cpuArch", refs={String.class}, tree="[0]")
     private Output<String> cpuArch;
 
     /**
-     * @return Cpu architecture, x86, arm. If no, the default value is x86
+     * @return The CPU architecture. If not specified, the default value is `X86`. Valid values: `ARM`, `X86`.
      * 
      */
     public Output<String> cpuArch() {
         return this.cpuArch;
     }
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Output<String> createTime() {
@@ -246,7 +238,7 @@ public class BaseInstance extends com.pulumi.resources.CustomResource {
         return this.diskSize;
     }
     /**
-     * The storage type of the cluster. Effective only in the standard cluster version (cloud disk).
+     * The storage type of the cluster. Effective only in the standard cluster version (cloud disk). Valid values: `cloudEssdPl1`, `cloudEssdPl0`.
      * 
      * Two types are currently supported:
      * - cloud_essd_pl1: cloud disk ESSD pl1.
@@ -257,7 +249,7 @@ public class BaseInstance extends com.pulumi.resources.CustomResource {
     private Output<String> diskType;
 
     /**
-     * @return The storage type of the cluster. Effective only in the standard cluster version (cloud disk).
+     * @return The storage type of the cluster. Effective only in the standard cluster version (cloud disk). Valid values: `cloudEssdPl1`, `cloudEssdPl0`.
      * 
      * Two types are currently supported:
      * - cloud_essd_pl1: cloud disk ESSD pl1.
@@ -381,8 +373,8 @@ public class BaseInstance extends com.pulumi.resources.CustomResource {
     }
     /**
      * The payment method of the instance. Value range:
-     * - Subscription: Package year and month. When you select this type of payment method, you must make sure that your account supports balance payment or credit payment. Otherwise, an InvalidPayMethod error message will be returned.
-     * - PayAsYouGo (default): Pay-as-you-go (default hourly billing).
+     * - `Subscription`: Package year and month. When you select this type of payment method, you must make sure that your account supports balance payment or credit payment. Otherwise, an InvalidPayMethod error message will be returned.
+     * - `PayAsYouGo` (default): Pay-as-you-go (default hourly billing).
      * 
      */
     @Export(name="paymentType", refs={String.class}, tree="[0]")
@@ -390,8 +382,8 @@ public class BaseInstance extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The payment method of the instance. Value range:
-     * - Subscription: Package year and month. When you select this type of payment method, you must make sure that your account supports balance payment or credit payment. Otherwise, an InvalidPayMethod error message will be returned.
-     * - PayAsYouGo (default): Pay-as-you-go (default hourly billing).
+     * - `Subscription`: Package year and month. When you select this type of payment method, you must make sure that your account supports balance payment or credit payment. Otherwise, an InvalidPayMethod error message will be returned.
+     * - `PayAsYouGo` (default): Pay-as-you-go (default hourly billing).
      * 
      */
     public Output<String> paymentType() {
@@ -416,7 +408,7 @@ public class BaseInstance extends com.pulumi.resources.CustomResource {
      * 
      * Package year and Month value range: Month.
      * 
-     * Default value: Month of the package, which is billed by volume. The default period is Hour.
+     * Default value: `Month` of the package, which is billed by volume. The default period is Hour. Valid values: `Month`, `Hour`.
      * 
      */
     @Export(name="periodUnit", refs={String.class}, tree="[0]")
@@ -427,7 +419,7 @@ public class BaseInstance extends com.pulumi.resources.CustomResource {
      * 
      * Package year and Month value range: Month.
      * 
-     * Default value: Month of the package, which is billed by volume. The default period is Hour.
+     * Default value: `Month` of the package, which is billed by volume. The default period is Hour. Valid values: `Month`, `Hour`.
      * 
      */
     public Output<Optional<String>> periodUnit() {
@@ -476,28 +468,28 @@ public class BaseInstance extends com.pulumi.resources.CustomResource {
         return this.resourceGroupId;
     }
     /**
-     * Series of OceanBase cluster instances-normal (default): Standard cluster version (cloud disk)-normal_SSD: Standard cluster version (local disk)-history: history Library cluster version.
+     * The series of the OceanBase cluster instances. Valid values: `normal`, `normalSsd`, `history`, `normalKv`, `normalHg`.
      * 
      */
     @Export(name="series", refs={String.class}, tree="[0]")
     private Output<String> series;
 
     /**
-     * @return Series of OceanBase cluster instances-normal (default): Standard cluster version (cloud disk)-normal_SSD: Standard cluster version (local disk)-history: history Library cluster version.
+     * @return The series of the OceanBase cluster instances. Valid values: `normal`, `normalSsd`, `history`, `normalKv`, `normalHg`.
      * 
      */
     public Output<String> series() {
         return this.series;
     }
     /**
-     * The status of the resource
+     * (String) The status of the resource
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public Output<String> status() {

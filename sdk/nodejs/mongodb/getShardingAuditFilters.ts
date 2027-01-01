@@ -91,11 +91,11 @@ export interface GetShardingAuditFiltersArgs {
  */
 export interface GetShardingAuditFiltersResult {
     /**
-     * The ID of the sharding cluster instance.
+     * (String) The ID of the sharding cluster instance.
      */
     readonly dbInstanceId: string;
     /**
-     * A list of Sharding Audit Filter. Each element contains the following attributes:
+     * A list of Sharding Audit Filter.
      */
     readonly filters: outputs.mongodb.GetShardingAuditFiltersFilter[];
     /**

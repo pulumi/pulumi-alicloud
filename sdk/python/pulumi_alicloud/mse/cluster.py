@@ -42,7 +42,10 @@ class ClusterArgs:
         """
         The set of arguments for constructing a Cluster resource.
 
-        :param pulumi.Input[_builtins.str] cluster_specification: The engine specification of MSE Cluster. **NOTE:** From version 1.188.0, `cluster_specification` can be modified. If you were an international user, please use the specification version ending with `_200_c`.Valid values:
+        :param pulumi.Input[_builtins.str] cluster_specification: The engine specification of MSE Cluster.
+               
+               > **NOTE:** From version 1.188.0, `cluster_specification` can be modified. If you were an international user, please use the specification version ending with `_200_c`.Valid values:
+               
                - Professional Edition
                - `MSE_SC_1_2_60_c`: 1C2G
                - `MSE_SC_2_4_60_c`: 2C4G
@@ -61,17 +64,21 @@ class ClusterArgs:
                - `MSE_SC_2_4_200_c`: 2C4G
                - Serverless Edition
                - `MSE_SC_SERVERLESS`: Available since v1.232.0
-        :param pulumi.Input[_builtins.str] cluster_type: The type of MSE Cluster.
+        :param pulumi.Input[_builtins.str] cluster_type: The type of MSE Cluster. Valid values: `Eureka`, `Nacos-Ans`, `ZooKeeper`.
         :param pulumi.Input[_builtins.str] cluster_version: The version of MSE Cluster. See [details](https://www.alibabacloud.com/help/en/mse/developer-reference/api-mse-2019-05-31-createcluster)
-        :param pulumi.Input[_builtins.int] instance_count: The count of instance. **NOTE:** From version 1.188.0, `instance_count` can be modified.
+        :param pulumi.Input[_builtins.int] instance_count: The count of instance.
+               
+               > **NOTE:** From version 1.188.0, `instance_count` can be modified.
         :param pulumi.Input[_builtins.str] net_type: The type of network. Valid values: `privatenet` and `pubnet` and `both`(Available since v1.232.0).
         :param pulumi.Input[_builtins.str] pub_network_flow: The public network bandwidth.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] acl_entry_lists: The whitelist. **NOTE:** This attribute is invalid when the value of `pub_network_flow` is `0` and the value of `net_type` is `privatenet`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] acl_entry_lists: The whitelist.
+               
+               > **NOTE:** This attribute is invalid when the value of `pub_network_flow` is `0` and the value of `net_type` is `privatenet`.
         :param pulumi.Input[_builtins.str] cluster_alias_name: The alias of MSE Cluster.
-        :param pulumi.Input[_builtins.str] connection_type: The connection type. Valid values: `slb`,`single_eni`(Available since v1.232.0). If your region is one of `ap-southeast-6、us-west-1、eu-central-1、us-east-1、ap-southeast-1`,and your cluster's mse_version is `mse_dev`,please use `single_eni`.
+        :param pulumi.Input[_builtins.str] connection_type: The connection type. Valid values: `slb`,`single_eni`(Available since v1.232.0). If your region is one of `ap-southeast-6、us-west-1、eu-central-1、us-east-1、ap-southeast-1`,and your cluster's `mse_version` is `mse_dev`,please use `single_eni`.
         :param pulumi.Input[_builtins.str] disk_type: The type of Disk.
-        :param pulumi.Input[_builtins.str] mse_version: The version of MSE. Valid values: `mse_dev` or `mse_pro` or `mse_serverless`(Available since v1.232.0).
-        :param pulumi.Input[_builtins.str] payment_type: Payment type: Subscription (prepaid), PayAsYouGo (postpaid). Default PayAsYouGo.
+        :param pulumi.Input[_builtins.str] mse_version: The version of MSE. Valid values: `mse_basic`, `mse_dev`, `mse_pro`, `mse_serverless`(Available since v1.232.0).
+        :param pulumi.Input[_builtins.str] payment_type: Payment type: Subscription (prepaid), PayAsYouGo (postpaid). Default PayAsYouGo. Valid values: `PayAsYouGo`, `Subscription`.
         :param pulumi.Input[_builtins.str] private_slb_specification: The specification of private network SLB.
         :param pulumi.Input[_builtins.str] pub_slb_specification: The specification of public network SLB. Serverless Instance could ignore this parameter.
         :param pulumi.Input[_builtins.str] request_pars: The extended request parameters in the JSON format.
@@ -120,7 +127,10 @@ class ClusterArgs:
     @pulumi.getter(name="clusterSpecification")
     def cluster_specification(self) -> pulumi.Input[_builtins.str]:
         """
-        The engine specification of MSE Cluster. **NOTE:** From version 1.188.0, `cluster_specification` can be modified. If you were an international user, please use the specification version ending with `_200_c`.Valid values:
+        The engine specification of MSE Cluster.
+
+        > **NOTE:** From version 1.188.0, `cluster_specification` can be modified. If you were an international user, please use the specification version ending with `_200_c`.Valid values:
+
         - Professional Edition
         - `MSE_SC_1_2_60_c`: 1C2G
         - `MSE_SC_2_4_60_c`: 2C4G
@@ -150,7 +160,7 @@ class ClusterArgs:
     @pulumi.getter(name="clusterType")
     def cluster_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The type of MSE Cluster.
+        The type of MSE Cluster. Valid values: `Eureka`, `Nacos-Ans`, `ZooKeeper`.
         """
         return pulumi.get(self, "cluster_type")
 
@@ -174,7 +184,9 @@ class ClusterArgs:
     @pulumi.getter(name="instanceCount")
     def instance_count(self) -> pulumi.Input[_builtins.int]:
         """
-        The count of instance. **NOTE:** From version 1.188.0, `instance_count` can be modified.
+        The count of instance.
+
+        > **NOTE:** From version 1.188.0, `instance_count` can be modified.
         """
         return pulumi.get(self, "instance_count")
 
@@ -210,7 +222,9 @@ class ClusterArgs:
     @pulumi.getter(name="aclEntryLists")
     def acl_entry_lists(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The whitelist. **NOTE:** This attribute is invalid when the value of `pub_network_flow` is `0` and the value of `net_type` is `privatenet`.
+        The whitelist.
+
+        > **NOTE:** This attribute is invalid when the value of `pub_network_flow` is `0` and the value of `net_type` is `privatenet`.
         """
         return pulumi.get(self, "acl_entry_lists")
 
@@ -234,7 +248,7 @@ class ClusterArgs:
     @pulumi.getter(name="connectionType")
     def connection_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The connection type. Valid values: `slb`,`single_eni`(Available since v1.232.0). If your region is one of `ap-southeast-6、us-west-1、eu-central-1、us-east-1、ap-southeast-1`,and your cluster's mse_version is `mse_dev`,please use `single_eni`.
+        The connection type. Valid values: `slb`,`single_eni`(Available since v1.232.0). If your region is one of `ap-southeast-6、us-west-1、eu-central-1、us-east-1、ap-southeast-1`,and your cluster's `mse_version` is `mse_dev`,please use `single_eni`.
         """
         return pulumi.get(self, "connection_type")
 
@@ -258,7 +272,7 @@ class ClusterArgs:
     @pulumi.getter(name="mseVersion")
     def mse_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The version of MSE. Valid values: `mse_dev` or `mse_pro` or `mse_serverless`(Available since v1.232.0).
+        The version of MSE. Valid values: `mse_basic`, `mse_dev`, `mse_pro`, `mse_serverless`(Available since v1.232.0).
         """
         return pulumi.get(self, "mse_version")
 
@@ -270,7 +284,7 @@ class ClusterArgs:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Payment type: Subscription (prepaid), PayAsYouGo (postpaid). Default PayAsYouGo.
+        Payment type: Subscription (prepaid), PayAsYouGo (postpaid). Default PayAsYouGo. Valid values: `PayAsYouGo`, `Subscription`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -404,11 +418,16 @@ class _ClusterState:
         """
         Input properties used for looking up and filtering Cluster resources.
 
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] acl_entry_lists: The whitelist. **NOTE:** This attribute is invalid when the value of `pub_network_flow` is `0` and the value of `net_type` is `privatenet`.
-        :param pulumi.Input[_builtins.str] app_version: (Available since v1.205.0) The application version.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] acl_entry_lists: The whitelist.
+               
+               > **NOTE:** This attribute is invalid when the value of `pub_network_flow` is `0` and the value of `net_type` is `privatenet`.
+        :param pulumi.Input[_builtins.str] app_version: (String, Available since v1.205.0) The application version.
         :param pulumi.Input[_builtins.str] cluster_alias_name: The alias of MSE Cluster.
-        :param pulumi.Input[_builtins.str] cluster_id: (Available since v1.162.0) The cluster id of Cluster.
-        :param pulumi.Input[_builtins.str] cluster_specification: The engine specification of MSE Cluster. **NOTE:** From version 1.188.0, `cluster_specification` can be modified. If you were an international user, please use the specification version ending with `_200_c`.Valid values:
+        :param pulumi.Input[_builtins.str] cluster_id: (String, Available since v1.162.0) The cluster id of Cluster.
+        :param pulumi.Input[_builtins.str] cluster_specification: The engine specification of MSE Cluster.
+               
+               > **NOTE:** From version 1.188.0, `cluster_specification` can be modified. If you were an international user, please use the specification version ending with `_200_c`.Valid values:
+               
                - Professional Edition
                - `MSE_SC_1_2_60_c`: 1C2G
                - `MSE_SC_2_4_60_c`: 2C4G
@@ -427,20 +446,22 @@ class _ClusterState:
                - `MSE_SC_2_4_200_c`: 2C4G
                - Serverless Edition
                - `MSE_SC_SERVERLESS`: Available since v1.232.0
-        :param pulumi.Input[_builtins.str] cluster_type: The type of MSE Cluster.
+        :param pulumi.Input[_builtins.str] cluster_type: The type of MSE Cluster. Valid values: `Eureka`, `Nacos-Ans`, `ZooKeeper`.
         :param pulumi.Input[_builtins.str] cluster_version: The version of MSE Cluster. See [details](https://www.alibabacloud.com/help/en/mse/developer-reference/api-mse-2019-05-31-createcluster)
-        :param pulumi.Input[_builtins.str] connection_type: The connection type. Valid values: `slb`,`single_eni`(Available since v1.232.0). If your region is one of `ap-southeast-6、us-west-1、eu-central-1、us-east-1、ap-southeast-1`,and your cluster's mse_version is `mse_dev`,please use `single_eni`.
+        :param pulumi.Input[_builtins.str] connection_type: The connection type. Valid values: `slb`,`single_eni`(Available since v1.232.0). If your region is one of `ap-southeast-6、us-west-1、eu-central-1、us-east-1、ap-southeast-1`,and your cluster's `mse_version` is `mse_dev`,please use `single_eni`.
         :param pulumi.Input[_builtins.str] disk_type: The type of Disk.
-        :param pulumi.Input[_builtins.int] instance_count: The count of instance. **NOTE:** From version 1.188.0, `instance_count` can be modified.
-        :param pulumi.Input[_builtins.str] mse_version: The version of MSE. Valid values: `mse_dev` or `mse_pro` or `mse_serverless`(Available since v1.232.0).
+        :param pulumi.Input[_builtins.int] instance_count: The count of instance.
+               
+               > **NOTE:** From version 1.188.0, `instance_count` can be modified.
+        :param pulumi.Input[_builtins.str] mse_version: The version of MSE. Valid values: `mse_basic`, `mse_dev`, `mse_pro`, `mse_serverless`(Available since v1.232.0).
         :param pulumi.Input[_builtins.str] net_type: The type of network. Valid values: `privatenet` and `pubnet` and `both`(Available since v1.232.0).
-        :param pulumi.Input[_builtins.str] payment_type: Payment type: Subscription (prepaid), PayAsYouGo (postpaid). Default PayAsYouGo.
+        :param pulumi.Input[_builtins.str] payment_type: Payment type: Subscription (prepaid), PayAsYouGo (postpaid). Default PayAsYouGo. Valid values: `PayAsYouGo`, `Subscription`.
         :param pulumi.Input[_builtins.str] private_slb_specification: The specification of private network SLB.
         :param pulumi.Input[_builtins.str] pub_network_flow: The public network bandwidth.
         :param pulumi.Input[_builtins.str] pub_slb_specification: The specification of public network SLB. Serverless Instance could ignore this parameter.
         :param pulumi.Input[_builtins.str] request_pars: The extended request parameters in the JSON format.
         :param pulumi.Input[_builtins.str] resource_group_id: The resource group of the resource.
-        :param pulumi.Input[_builtins.str] status: The status of MSE Cluster.
+        :param pulumi.Input[_builtins.str] status: (String) The status of MSE Cluster.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource.
         :param pulumi.Input[_builtins.str] version_code: The version code of MSE Cluster. You can keep the instance version up to date by setting the value to `LATEST` (Available since v1.257.0).
         :param pulumi.Input[_builtins.str] vpc_id: The id of the VPC.
@@ -497,7 +518,9 @@ class _ClusterState:
     @pulumi.getter(name="aclEntryLists")
     def acl_entry_lists(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The whitelist. **NOTE:** This attribute is invalid when the value of `pub_network_flow` is `0` and the value of `net_type` is `privatenet`.
+        The whitelist.
+
+        > **NOTE:** This attribute is invalid when the value of `pub_network_flow` is `0` and the value of `net_type` is `privatenet`.
         """
         return pulumi.get(self, "acl_entry_lists")
 
@@ -509,7 +532,7 @@ class _ClusterState:
     @pulumi.getter(name="appVersion")
     def app_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.205.0) The application version.
+        (String, Available since v1.205.0) The application version.
         """
         return pulumi.get(self, "app_version")
 
@@ -533,7 +556,7 @@ class _ClusterState:
     @pulumi.getter(name="clusterId")
     def cluster_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.162.0) The cluster id of Cluster.
+        (String, Available since v1.162.0) The cluster id of Cluster.
         """
         return pulumi.get(self, "cluster_id")
 
@@ -545,7 +568,10 @@ class _ClusterState:
     @pulumi.getter(name="clusterSpecification")
     def cluster_specification(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The engine specification of MSE Cluster. **NOTE:** From version 1.188.0, `cluster_specification` can be modified. If you were an international user, please use the specification version ending with `_200_c`.Valid values:
+        The engine specification of MSE Cluster.
+
+        > **NOTE:** From version 1.188.0, `cluster_specification` can be modified. If you were an international user, please use the specification version ending with `_200_c`.Valid values:
+
         - Professional Edition
         - `MSE_SC_1_2_60_c`: 1C2G
         - `MSE_SC_2_4_60_c`: 2C4G
@@ -575,7 +601,7 @@ class _ClusterState:
     @pulumi.getter(name="clusterType")
     def cluster_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of MSE Cluster.
+        The type of MSE Cluster. Valid values: `Eureka`, `Nacos-Ans`, `ZooKeeper`.
         """
         return pulumi.get(self, "cluster_type")
 
@@ -599,7 +625,7 @@ class _ClusterState:
     @pulumi.getter(name="connectionType")
     def connection_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The connection type. Valid values: `slb`,`single_eni`(Available since v1.232.0). If your region is one of `ap-southeast-6、us-west-1、eu-central-1、us-east-1、ap-southeast-1`,and your cluster's mse_version is `mse_dev`,please use `single_eni`.
+        The connection type. Valid values: `slb`,`single_eni`(Available since v1.232.0). If your region is one of `ap-southeast-6、us-west-1、eu-central-1、us-east-1、ap-southeast-1`,and your cluster's `mse_version` is `mse_dev`,please use `single_eni`.
         """
         return pulumi.get(self, "connection_type")
 
@@ -623,7 +649,9 @@ class _ClusterState:
     @pulumi.getter(name="instanceCount")
     def instance_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The count of instance. **NOTE:** From version 1.188.0, `instance_count` can be modified.
+        The count of instance.
+
+        > **NOTE:** From version 1.188.0, `instance_count` can be modified.
         """
         return pulumi.get(self, "instance_count")
 
@@ -635,7 +663,7 @@ class _ClusterState:
     @pulumi.getter(name="mseVersion")
     def mse_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The version of MSE. Valid values: `mse_dev` or `mse_pro` or `mse_serverless`(Available since v1.232.0).
+        The version of MSE. Valid values: `mse_basic`, `mse_dev`, `mse_pro`, `mse_serverless`(Available since v1.232.0).
         """
         return pulumi.get(self, "mse_version")
 
@@ -659,7 +687,7 @@ class _ClusterState:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Payment type: Subscription (prepaid), PayAsYouGo (postpaid). Default PayAsYouGo.
+        Payment type: Subscription (prepaid), PayAsYouGo (postpaid). Default PayAsYouGo. Valid values: `PayAsYouGo`, `Subscription`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -731,7 +759,7 @@ class _ClusterState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of MSE Cluster.
+        (String) The status of MSE Cluster.
         """
         return pulumi.get(self, "status")
 
@@ -872,9 +900,14 @@ class Cluster(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] acl_entry_lists: The whitelist. **NOTE:** This attribute is invalid when the value of `pub_network_flow` is `0` and the value of `net_type` is `privatenet`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] acl_entry_lists: The whitelist.
+               
+               > **NOTE:** This attribute is invalid when the value of `pub_network_flow` is `0` and the value of `net_type` is `privatenet`.
         :param pulumi.Input[_builtins.str] cluster_alias_name: The alias of MSE Cluster.
-        :param pulumi.Input[_builtins.str] cluster_specification: The engine specification of MSE Cluster. **NOTE:** From version 1.188.0, `cluster_specification` can be modified. If you were an international user, please use the specification version ending with `_200_c`.Valid values:
+        :param pulumi.Input[_builtins.str] cluster_specification: The engine specification of MSE Cluster.
+               
+               > **NOTE:** From version 1.188.0, `cluster_specification` can be modified. If you were an international user, please use the specification version ending with `_200_c`.Valid values:
+               
                - Professional Edition
                - `MSE_SC_1_2_60_c`: 1C2G
                - `MSE_SC_2_4_60_c`: 2C4G
@@ -893,14 +926,16 @@ class Cluster(pulumi.CustomResource):
                - `MSE_SC_2_4_200_c`: 2C4G
                - Serverless Edition
                - `MSE_SC_SERVERLESS`: Available since v1.232.0
-        :param pulumi.Input[_builtins.str] cluster_type: The type of MSE Cluster.
+        :param pulumi.Input[_builtins.str] cluster_type: The type of MSE Cluster. Valid values: `Eureka`, `Nacos-Ans`, `ZooKeeper`.
         :param pulumi.Input[_builtins.str] cluster_version: The version of MSE Cluster. See [details](https://www.alibabacloud.com/help/en/mse/developer-reference/api-mse-2019-05-31-createcluster)
-        :param pulumi.Input[_builtins.str] connection_type: The connection type. Valid values: `slb`,`single_eni`(Available since v1.232.0). If your region is one of `ap-southeast-6、us-west-1、eu-central-1、us-east-1、ap-southeast-1`,and your cluster's mse_version is `mse_dev`,please use `single_eni`.
+        :param pulumi.Input[_builtins.str] connection_type: The connection type. Valid values: `slb`,`single_eni`(Available since v1.232.0). If your region is one of `ap-southeast-6、us-west-1、eu-central-1、us-east-1、ap-southeast-1`,and your cluster's `mse_version` is `mse_dev`,please use `single_eni`.
         :param pulumi.Input[_builtins.str] disk_type: The type of Disk.
-        :param pulumi.Input[_builtins.int] instance_count: The count of instance. **NOTE:** From version 1.188.0, `instance_count` can be modified.
-        :param pulumi.Input[_builtins.str] mse_version: The version of MSE. Valid values: `mse_dev` or `mse_pro` or `mse_serverless`(Available since v1.232.0).
+        :param pulumi.Input[_builtins.int] instance_count: The count of instance.
+               
+               > **NOTE:** From version 1.188.0, `instance_count` can be modified.
+        :param pulumi.Input[_builtins.str] mse_version: The version of MSE. Valid values: `mse_basic`, `mse_dev`, `mse_pro`, `mse_serverless`(Available since v1.232.0).
         :param pulumi.Input[_builtins.str] net_type: The type of network. Valid values: `privatenet` and `pubnet` and `both`(Available since v1.232.0).
-        :param pulumi.Input[_builtins.str] payment_type: Payment type: Subscription (prepaid), PayAsYouGo (postpaid). Default PayAsYouGo.
+        :param pulumi.Input[_builtins.str] payment_type: Payment type: Subscription (prepaid), PayAsYouGo (postpaid). Default PayAsYouGo. Valid values: `PayAsYouGo`, `Subscription`.
         :param pulumi.Input[_builtins.str] private_slb_specification: The specification of private network SLB.
         :param pulumi.Input[_builtins.str] pub_network_flow: The public network bandwidth.
         :param pulumi.Input[_builtins.str] pub_slb_specification: The specification of public network SLB. Serverless Instance could ignore this parameter.
@@ -1091,11 +1126,16 @@ class Cluster(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] acl_entry_lists: The whitelist. **NOTE:** This attribute is invalid when the value of `pub_network_flow` is `0` and the value of `net_type` is `privatenet`.
-        :param pulumi.Input[_builtins.str] app_version: (Available since v1.205.0) The application version.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] acl_entry_lists: The whitelist.
+               
+               > **NOTE:** This attribute is invalid when the value of `pub_network_flow` is `0` and the value of `net_type` is `privatenet`.
+        :param pulumi.Input[_builtins.str] app_version: (String, Available since v1.205.0) The application version.
         :param pulumi.Input[_builtins.str] cluster_alias_name: The alias of MSE Cluster.
-        :param pulumi.Input[_builtins.str] cluster_id: (Available since v1.162.0) The cluster id of Cluster.
-        :param pulumi.Input[_builtins.str] cluster_specification: The engine specification of MSE Cluster. **NOTE:** From version 1.188.0, `cluster_specification` can be modified. If you were an international user, please use the specification version ending with `_200_c`.Valid values:
+        :param pulumi.Input[_builtins.str] cluster_id: (String, Available since v1.162.0) The cluster id of Cluster.
+        :param pulumi.Input[_builtins.str] cluster_specification: The engine specification of MSE Cluster.
+               
+               > **NOTE:** From version 1.188.0, `cluster_specification` can be modified. If you were an international user, please use the specification version ending with `_200_c`.Valid values:
+               
                - Professional Edition
                - `MSE_SC_1_2_60_c`: 1C2G
                - `MSE_SC_2_4_60_c`: 2C4G
@@ -1114,20 +1154,22 @@ class Cluster(pulumi.CustomResource):
                - `MSE_SC_2_4_200_c`: 2C4G
                - Serverless Edition
                - `MSE_SC_SERVERLESS`: Available since v1.232.0
-        :param pulumi.Input[_builtins.str] cluster_type: The type of MSE Cluster.
+        :param pulumi.Input[_builtins.str] cluster_type: The type of MSE Cluster. Valid values: `Eureka`, `Nacos-Ans`, `ZooKeeper`.
         :param pulumi.Input[_builtins.str] cluster_version: The version of MSE Cluster. See [details](https://www.alibabacloud.com/help/en/mse/developer-reference/api-mse-2019-05-31-createcluster)
-        :param pulumi.Input[_builtins.str] connection_type: The connection type. Valid values: `slb`,`single_eni`(Available since v1.232.0). If your region is one of `ap-southeast-6、us-west-1、eu-central-1、us-east-1、ap-southeast-1`,and your cluster's mse_version is `mse_dev`,please use `single_eni`.
+        :param pulumi.Input[_builtins.str] connection_type: The connection type. Valid values: `slb`,`single_eni`(Available since v1.232.0). If your region is one of `ap-southeast-6、us-west-1、eu-central-1、us-east-1、ap-southeast-1`,and your cluster's `mse_version` is `mse_dev`,please use `single_eni`.
         :param pulumi.Input[_builtins.str] disk_type: The type of Disk.
-        :param pulumi.Input[_builtins.int] instance_count: The count of instance. **NOTE:** From version 1.188.0, `instance_count` can be modified.
-        :param pulumi.Input[_builtins.str] mse_version: The version of MSE. Valid values: `mse_dev` or `mse_pro` or `mse_serverless`(Available since v1.232.0).
+        :param pulumi.Input[_builtins.int] instance_count: The count of instance.
+               
+               > **NOTE:** From version 1.188.0, `instance_count` can be modified.
+        :param pulumi.Input[_builtins.str] mse_version: The version of MSE. Valid values: `mse_basic`, `mse_dev`, `mse_pro`, `mse_serverless`(Available since v1.232.0).
         :param pulumi.Input[_builtins.str] net_type: The type of network. Valid values: `privatenet` and `pubnet` and `both`(Available since v1.232.0).
-        :param pulumi.Input[_builtins.str] payment_type: Payment type: Subscription (prepaid), PayAsYouGo (postpaid). Default PayAsYouGo.
+        :param pulumi.Input[_builtins.str] payment_type: Payment type: Subscription (prepaid), PayAsYouGo (postpaid). Default PayAsYouGo. Valid values: `PayAsYouGo`, `Subscription`.
         :param pulumi.Input[_builtins.str] private_slb_specification: The specification of private network SLB.
         :param pulumi.Input[_builtins.str] pub_network_flow: The public network bandwidth.
         :param pulumi.Input[_builtins.str] pub_slb_specification: The specification of public network SLB. Serverless Instance could ignore this parameter.
         :param pulumi.Input[_builtins.str] request_pars: The extended request parameters in the JSON format.
         :param pulumi.Input[_builtins.str] resource_group_id: The resource group of the resource.
-        :param pulumi.Input[_builtins.str] status: The status of MSE Cluster.
+        :param pulumi.Input[_builtins.str] status: (String) The status of MSE Cluster.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource.
         :param pulumi.Input[_builtins.str] version_code: The version code of MSE Cluster. You can keep the instance version up to date by setting the value to `LATEST` (Available since v1.257.0).
         :param pulumi.Input[_builtins.str] vpc_id: The id of the VPC.
@@ -1218,7 +1260,9 @@ class Cluster(pulumi.CustomResource):
     @pulumi.getter(name="aclEntryLists")
     def acl_entry_lists(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
         """
-        The whitelist. **NOTE:** This attribute is invalid when the value of `pub_network_flow` is `0` and the value of `net_type` is `privatenet`.
+        The whitelist.
+
+        > **NOTE:** This attribute is invalid when the value of `pub_network_flow` is `0` and the value of `net_type` is `privatenet`.
         """
         return pulumi.get(self, "acl_entry_lists")
 
@@ -1226,7 +1270,7 @@ class Cluster(pulumi.CustomResource):
     @pulumi.getter(name="appVersion")
     def app_version(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.205.0) The application version.
+        (String, Available since v1.205.0) The application version.
         """
         return pulumi.get(self, "app_version")
 
@@ -1242,7 +1286,7 @@ class Cluster(pulumi.CustomResource):
     @pulumi.getter(name="clusterId")
     def cluster_id(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.162.0) The cluster id of Cluster.
+        (String, Available since v1.162.0) The cluster id of Cluster.
         """
         return pulumi.get(self, "cluster_id")
 
@@ -1250,7 +1294,10 @@ class Cluster(pulumi.CustomResource):
     @pulumi.getter(name="clusterSpecification")
     def cluster_specification(self) -> pulumi.Output[_builtins.str]:
         """
-        The engine specification of MSE Cluster. **NOTE:** From version 1.188.0, `cluster_specification` can be modified. If you were an international user, please use the specification version ending with `_200_c`.Valid values:
+        The engine specification of MSE Cluster.
+
+        > **NOTE:** From version 1.188.0, `cluster_specification` can be modified. If you were an international user, please use the specification version ending with `_200_c`.Valid values:
+
         - Professional Edition
         - `MSE_SC_1_2_60_c`: 1C2G
         - `MSE_SC_2_4_60_c`: 2C4G
@@ -1276,7 +1323,7 @@ class Cluster(pulumi.CustomResource):
     @pulumi.getter(name="clusterType")
     def cluster_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of MSE Cluster.
+        The type of MSE Cluster. Valid values: `Eureka`, `Nacos-Ans`, `ZooKeeper`.
         """
         return pulumi.get(self, "cluster_type")
 
@@ -1292,7 +1339,7 @@ class Cluster(pulumi.CustomResource):
     @pulumi.getter(name="connectionType")
     def connection_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The connection type. Valid values: `slb`,`single_eni`(Available since v1.232.0). If your region is one of `ap-southeast-6、us-west-1、eu-central-1、us-east-1、ap-southeast-1`,and your cluster's mse_version is `mse_dev`,please use `single_eni`.
+        The connection type. Valid values: `slb`,`single_eni`(Available since v1.232.0). If your region is one of `ap-southeast-6、us-west-1、eu-central-1、us-east-1、ap-southeast-1`,and your cluster's `mse_version` is `mse_dev`,please use `single_eni`.
         """
         return pulumi.get(self, "connection_type")
 
@@ -1308,7 +1355,9 @@ class Cluster(pulumi.CustomResource):
     @pulumi.getter(name="instanceCount")
     def instance_count(self) -> pulumi.Output[_builtins.int]:
         """
-        The count of instance. **NOTE:** From version 1.188.0, `instance_count` can be modified.
+        The count of instance.
+
+        > **NOTE:** From version 1.188.0, `instance_count` can be modified.
         """
         return pulumi.get(self, "instance_count")
 
@@ -1316,7 +1365,7 @@ class Cluster(pulumi.CustomResource):
     @pulumi.getter(name="mseVersion")
     def mse_version(self) -> pulumi.Output[_builtins.str]:
         """
-        The version of MSE. Valid values: `mse_dev` or `mse_pro` or `mse_serverless`(Available since v1.232.0).
+        The version of MSE. Valid values: `mse_basic`, `mse_dev`, `mse_pro`, `mse_serverless`(Available since v1.232.0).
         """
         return pulumi.get(self, "mse_version")
 
@@ -1332,7 +1381,7 @@ class Cluster(pulumi.CustomResource):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Payment type: Subscription (prepaid), PayAsYouGo (postpaid). Default PayAsYouGo.
+        Payment type: Subscription (prepaid), PayAsYouGo (postpaid). Default PayAsYouGo. Valid values: `PayAsYouGo`, `Subscription`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -1380,7 +1429,7 @@ class Cluster(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of MSE Cluster.
+        (String) The status of MSE Cluster.
         """
         return pulumi.get(self, "status")
 

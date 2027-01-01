@@ -9,6 +9,8 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the CA certificate list.
  *
+ * > **NOTE:** Available since v1.22.0.
+ *
  * ## Example Usage
  *
  * ```typescript
@@ -62,7 +64,7 @@ export interface GetCaCertificatesArgs {
  */
 export interface GetCaCertificatesResult {
     /**
-     * A list of SLB ca certificates. Each element contains the following attributes:
+     * A list of SLB ca certificates.
      */
     readonly certificates: outputs.slb.GetCaCertificatesCertificate[];
     /**
@@ -70,26 +72,28 @@ export interface GetCaCertificatesResult {
      */
     readonly id: string;
     /**
-     * A list of SLB ca certificates IDs.
+     * (List) A list of SLB ca certificates IDs.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of SLB ca certificates names.
+     * (List) A list of SLB ca certificates names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The resource group Id of CA certificate.
+     * (String) The resource group Id of CA certificate.
      */
     readonly resourceGroupId?: string;
     /**
-     * (Available in v1.66.0+) A mapping of tags to assign to the resource.
+     * (Map, Available in v1.66.0+) A mapping of tags to assign to the resource.
      */
     readonly tags?: {[key: string]: string};
 }
 /**
  * This data source provides the CA certificate list.
+ *
+ * > **NOTE:** Available since v1.22.0.
  *
  * ## Example Usage
  *

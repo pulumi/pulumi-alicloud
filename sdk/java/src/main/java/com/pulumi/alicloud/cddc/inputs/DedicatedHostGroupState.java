@@ -33,14 +33,14 @@ public final class DedicatedHostGroupState extends com.pulumi.resources.Resource
     }
 
     /**
-     * The CPU overcommitment ratio of the dedicated cluster.Valid values: 100 to 300. Default value: 200.
+     * The CPU overcommitment ratio of the dedicated cluster.Valid values: `100` to `300`. Default value: `200`.
      * 
      */
     @Import(name="cpuAllocationRatio")
     private @Nullable Output<Integer> cpuAllocationRatio;
 
     /**
-     * @return The CPU overcommitment ratio of the dedicated cluster.Valid values: 100 to 300. Default value: 200.
+     * @return The CPU overcommitment ratio of the dedicated cluster.Valid values: `100` to `300`. Default value: `200`.
      * 
      */
     public Optional<Output<Integer>> cpuAllocationRatio() {
@@ -63,14 +63,18 @@ public final class DedicatedHostGroupState extends com.pulumi.resources.Resource
     }
 
     /**
-     * The Disk Allocation Ratio of the Dedicated Host Group. **NOTE:** When `engine = SQLServer`, this attribute does not support to set.
+     * The Disk Allocation Ratio of the Dedicated Host Group.
+     * 
+     * &gt; **NOTE:** When `engine = SQLServer`, this attribute does not support to set.
      * 
      */
     @Import(name="diskAllocationRatio")
     private @Nullable Output<Integer> diskAllocationRatio;
 
     /**
-     * @return The Disk Allocation Ratio of the Dedicated Host Group. **NOTE:** When `engine = SQLServer`, this attribute does not support to set.
+     * @return The Disk Allocation Ratio of the Dedicated Host Group.
+     * 
+     * &gt; **NOTE:** When `engine = SQLServer`, this attribute does not support to set.
      * 
      */
     public Optional<Output<Integer>> diskAllocationRatio() {
@@ -78,14 +82,18 @@ public final class DedicatedHostGroupState extends com.pulumi.resources.Resource
     }
 
     /**
-     * Database Engine Type.The database engine of the dedicated cluster. Valid values:`Redis`, `SQLServer`, `MySQL`, `PostgreSQL`, `MongoDB`, `alisql`, `tair`, `mssql`. **NOTE:** Since v1.210.0., the `engine = SQLServer` was deprecated.
+     * Database Engine Type.The database engine of the dedicated cluster. Valid values:`Redis`, `SQLServer`, `MySQL`, `PostgreSQL`, `MongoDB`, `alisql`, `tair`, `mssql`.
+     * 
+     * &gt; **NOTE:** Since v1.210.0., the `engine = SQLServer` was deprecated.
      * 
      */
     @Import(name="engine")
     private @Nullable Output<String> engine;
 
     /**
-     * @return Database Engine Type.The database engine of the dedicated cluster. Valid values:`Redis`, `SQLServer`, `MySQL`, `PostgreSQL`, `MongoDB`, `alisql`, `tair`, `mssql`. **NOTE:** Since v1.210.0., the `engine = SQLServer` was deprecated.
+     * @return Database Engine Type.The database engine of the dedicated cluster. Valid values:`Redis`, `SQLServer`, `MySQL`, `PostgreSQL`, `MongoDB`, `alisql`, `tair`, `mssql`.
+     * 
+     * &gt; **NOTE:** Since v1.210.0., the `engine = SQLServer` was deprecated.
      * 
      */
     public Optional<Output<String>> engine() {
@@ -124,7 +132,8 @@ public final class DedicatedHostGroupState extends com.pulumi.resources.Resource
 
     /**
      * Whether to enable the feature that allows you to have OS permissions on the hosts in the dedicated cluster. Valid values: `true` and `false`.
-     * **NOTE:** The `openPermission` should be `true` when `engine = &#34;SQLServer&#34;`
+     * 
+     * &gt; **NOTE:** The `openPermission` should be `true` when `engine = &#34;SQLServer&#34;`
      * 
      */
     @Import(name="openPermission")
@@ -132,7 +141,8 @@ public final class DedicatedHostGroupState extends com.pulumi.resources.Resource
 
     /**
      * @return Whether to enable the feature that allows you to have OS permissions on the hosts in the dedicated cluster. Valid values: `true` and `false`.
-     * **NOTE:** The `openPermission` should be `true` when `engine = &#34;SQLServer&#34;`
+     * 
+     * &gt; **NOTE:** The `openPermission` should be `true` when `engine = &#34;SQLServer&#34;`
      * 
      */
     public Optional<Output<Boolean>> openPermission() {
@@ -208,7 +218,7 @@ public final class DedicatedHostGroupState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param cpuAllocationRatio The CPU overcommitment ratio of the dedicated cluster.Valid values: 100 to 300. Default value: 200.
+         * @param cpuAllocationRatio The CPU overcommitment ratio of the dedicated cluster.Valid values: `100` to `300`. Default value: `200`.
          * 
          * @return builder
          * 
@@ -219,7 +229,7 @@ public final class DedicatedHostGroupState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param cpuAllocationRatio The CPU overcommitment ratio of the dedicated cluster.Valid values: 100 to 300. Default value: 200.
+         * @param cpuAllocationRatio The CPU overcommitment ratio of the dedicated cluster.Valid values: `100` to `300`. Default value: `200`.
          * 
          * @return builder
          * 
@@ -250,7 +260,9 @@ public final class DedicatedHostGroupState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param diskAllocationRatio The Disk Allocation Ratio of the Dedicated Host Group. **NOTE:** When `engine = SQLServer`, this attribute does not support to set.
+         * @param diskAllocationRatio The Disk Allocation Ratio of the Dedicated Host Group.
+         * 
+         * &gt; **NOTE:** When `engine = SQLServer`, this attribute does not support to set.
          * 
          * @return builder
          * 
@@ -261,7 +273,9 @@ public final class DedicatedHostGroupState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param diskAllocationRatio The Disk Allocation Ratio of the Dedicated Host Group. **NOTE:** When `engine = SQLServer`, this attribute does not support to set.
+         * @param diskAllocationRatio The Disk Allocation Ratio of the Dedicated Host Group.
+         * 
+         * &gt; **NOTE:** When `engine = SQLServer`, this attribute does not support to set.
          * 
          * @return builder
          * 
@@ -271,7 +285,9 @@ public final class DedicatedHostGroupState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param engine Database Engine Type.The database engine of the dedicated cluster. Valid values:`Redis`, `SQLServer`, `MySQL`, `PostgreSQL`, `MongoDB`, `alisql`, `tair`, `mssql`. **NOTE:** Since v1.210.0., the `engine = SQLServer` was deprecated.
+         * @param engine Database Engine Type.The database engine of the dedicated cluster. Valid values:`Redis`, `SQLServer`, `MySQL`, `PostgreSQL`, `MongoDB`, `alisql`, `tair`, `mssql`.
+         * 
+         * &gt; **NOTE:** Since v1.210.0., the `engine = SQLServer` was deprecated.
          * 
          * @return builder
          * 
@@ -282,7 +298,9 @@ public final class DedicatedHostGroupState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param engine Database Engine Type.The database engine of the dedicated cluster. Valid values:`Redis`, `SQLServer`, `MySQL`, `PostgreSQL`, `MongoDB`, `alisql`, `tair`, `mssql`. **NOTE:** Since v1.210.0., the `engine = SQLServer` was deprecated.
+         * @param engine Database Engine Type.The database engine of the dedicated cluster. Valid values:`Redis`, `SQLServer`, `MySQL`, `PostgreSQL`, `MongoDB`, `alisql`, `tair`, `mssql`.
+         * 
+         * &gt; **NOTE:** Since v1.210.0., the `engine = SQLServer` was deprecated.
          * 
          * @return builder
          * 
@@ -335,7 +353,8 @@ public final class DedicatedHostGroupState extends com.pulumi.resources.Resource
 
         /**
          * @param openPermission Whether to enable the feature that allows you to have OS permissions on the hosts in the dedicated cluster. Valid values: `true` and `false`.
-         * **NOTE:** The `openPermission` should be `true` when `engine = &#34;SQLServer&#34;`
+         * 
+         * &gt; **NOTE:** The `openPermission` should be `true` when `engine = &#34;SQLServer&#34;`
          * 
          * @return builder
          * 
@@ -347,7 +366,8 @@ public final class DedicatedHostGroupState extends com.pulumi.resources.Resource
 
         /**
          * @param openPermission Whether to enable the feature that allows you to have OS permissions on the hosts in the dedicated cluster. Valid values: `true` and `false`.
-         * **NOTE:** The `openPermission` should be `true` when `engine = &#34;SQLServer&#34;`
+         * 
+         * &gt; **NOTE:** The `openPermission` should be `true` when `engine = &#34;SQLServer&#34;`
          * 
          * @return builder
          * 

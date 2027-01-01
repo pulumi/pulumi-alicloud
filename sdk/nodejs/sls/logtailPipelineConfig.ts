@@ -44,7 +44,7 @@ import * as utilities from "../utilities";
  *     configName: `${name}-${_default.result}`,
  *     inputs: [{
  *         Type: "input_file",
- *         FilePaths: "[\\\"/home/*.log\\\"]",
+ *         FilePaths: "[\"/home/*.log\"]",
  *         EnableContainerDiscovery: "false",
  *         MaxDirSearchDepth: "0",
  *         FileEncoding: "utf8",
@@ -53,7 +53,7 @@ import * as utilities from "../utilities";
  *         Type: "processor_parse_regex_native",
  *         SourceKey: "content",
  *         Regex: ".*",
- *         Keys: "[\\\"key1\\\",\\\"key2\\\"]",
+ *         Keys: "[\"key1\",\"key2\"]",
  *     }],
  *     flushers: [{
  *         Type: "flusher_sls",

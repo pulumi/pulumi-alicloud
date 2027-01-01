@@ -14,6 +14,8 @@ namespace Pulumi.AliCloud
     /// 
     /// &gt; **NOTE:** Available since v1.132.0.
     /// 
+    /// &gt; **NOTE:** When the user creates a contact, the user should use `alicloud.getMscSubContactVerificationMessage` to receive the verification message and confirm it.
+    /// 
     /// ## Example Usage
     /// 
     /// Basic Usage
@@ -53,7 +55,9 @@ namespace Pulumi.AliCloud
     public partial class MscSubContract : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The User's Contact Name. **Note:** The name must be 2 to 12 characters in length.
+        /// The User's Contact Name.
+        /// 
+        /// &gt; **NOTE:** The name must be 2 to 12 characters in length.
         /// </summary>
         [Output("contactName")]
         public Output<string> ContactName { get; private set; } = null!;
@@ -72,8 +76,6 @@ namespace Pulumi.AliCloud
 
         /// <summary>
         /// The User's Position. Valid values: `CEO`, `Technical Director`, `Maintenance Director`, `Project Director`,`Finance Director` and `Other`.
-        /// 
-        /// &gt; **NOTE:** When the user creates a contact, the user should use `alicloud.getMscSubContactVerificationMessage` to receive the verification message and confirm it.
         /// </summary>
         [Output("position")]
         public Output<string> Position { get; private set; } = null!;
@@ -125,7 +127,9 @@ namespace Pulumi.AliCloud
     public sealed class MscSubContractArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The User's Contact Name. **Note:** The name must be 2 to 12 characters in length.
+        /// The User's Contact Name.
+        /// 
+        /// &gt; **NOTE:** The name must be 2 to 12 characters in length.
         /// </summary>
         [Input("contactName", required: true)]
         public Input<string> ContactName { get; set; } = null!;
@@ -144,8 +148,6 @@ namespace Pulumi.AliCloud
 
         /// <summary>
         /// The User's Position. Valid values: `CEO`, `Technical Director`, `Maintenance Director`, `Project Director`,`Finance Director` and `Other`.
-        /// 
-        /// &gt; **NOTE:** When the user creates a contact, the user should use `alicloud.getMscSubContactVerificationMessage` to receive the verification message and confirm it.
         /// </summary>
         [Input("position", required: true)]
         public Input<string> Position { get; set; } = null!;
@@ -159,7 +161,9 @@ namespace Pulumi.AliCloud
     public sealed class MscSubContractState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The User's Contact Name. **Note:** The name must be 2 to 12 characters in length.
+        /// The User's Contact Name.
+        /// 
+        /// &gt; **NOTE:** The name must be 2 to 12 characters in length.
         /// </summary>
         [Input("contactName")]
         public Input<string>? ContactName { get; set; }
@@ -178,8 +182,6 @@ namespace Pulumi.AliCloud
 
         /// <summary>
         /// The User's Position. Valid values: `CEO`, `Technical Director`, `Maintenance Director`, `Project Director`,`Finance Director` and `Other`.
-        /// 
-        /// &gt; **NOTE:** When the user creates a contact, the user should use `alicloud.getMscSubContactVerificationMessage` to receive the verification message and confirm it.
         /// </summary>
         [Input("position")]
         public Input<string>? Position { get; set; }

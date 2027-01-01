@@ -107,7 +107,7 @@ export class BgpIp extends pulumi.CustomResource {
      */
     declare public readonly resourceGroupId: pulumi.Output<string | undefined>;
     /**
-     * The status of the IP address.
+     * (String) The status of the IP address.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -171,7 +171,7 @@ export interface BgpIpState {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the IP address.
+     * (String) The status of the IP address.
      */
     status?: pulumi.Input<string | undefined>;
 }

@@ -47,7 +47,7 @@ import * as utilities from "../utilities";
  *     cenBandwidthPackageId: exampleBandwidthPackageAttachment.bandwidthPackageId,
  *     bandwidth: 5,
  *     transitRouterAttachmentDescription: name,
- *     transitRouterAttachmentName: name,
+ *     transitRouterPeerAttachmentName: name,
  * });
  * ```
  *
@@ -129,12 +129,12 @@ export class TransitRouterPeerAttachment extends pulumi.CustomResource {
      */
     declare public readonly cenId: pulumi.Output<string | undefined>;
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
-     * The default line type.
-     * Valid values: Platinum and Gold.
+     * The default line type. Valid values: `Platinum`, `Gold`.
+     * Valid values: `Platinum` and `Gold`.
      * Platinum is supported only when BandwidthType is set to DataTransfer.
      */
     declare public readonly defaultLinkType: pulumi.Output<string>;
@@ -142,6 +142,10 @@ export class TransitRouterPeerAttachment extends pulumi.CustomResource {
      * Whether to perform PreCheck on this request, including permissions and instance status verification. Value:
      */
     declare public readonly dryRun: pulumi.Output<boolean | undefined>;
+    /**
+     * Whether to forcibly delete the inter-region connection. The value is:
+     */
+    declare public readonly force: pulumi.Output<boolean | undefined>;
     /**
      * The ID of the peer transit router.
      */
@@ -151,11 +155,11 @@ export class TransitRouterPeerAttachment extends pulumi.CustomResource {
      */
     declare public readonly peerTransitRouterRegionId: pulumi.Output<string | undefined>;
     /**
-     * The ID of the region where the local Enterprise Edition transit router is deployed.
+     * (String) The ID of the region where the local Enterprise Edition transit router is deployed.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
-     * The resource type to attachment. Only support `VR` and default value is `VR`.
+     * The resource type of the transit router peer attachment. Defaults to `TR`. Valid values: `TR`.
      *
      * The following arguments will be discarded. Please use new fields as soon as possible:
      */
@@ -173,7 +177,7 @@ export class TransitRouterPeerAttachment extends pulumi.CustomResource {
      */
     declare public readonly routeTablePropagationEnabled: pulumi.Output<boolean | undefined>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -186,11 +190,11 @@ export class TransitRouterPeerAttachment extends pulumi.CustomResource {
      */
     declare public readonly transitRouterAttachmentDescription: pulumi.Output<string | undefined>;
     /**
-     * The ID of the inter-region connection.
+     * (String) The ID of the inter-region connection.
      */
     declare public /*out*/ readonly transitRouterAttachmentId: pulumi.Output<string>;
     /**
-     * . Field 'transit_router_attachment_name' has been deprecated from provider version 1.247.0. New field 'transit_router_peer_attachment_name' instead.
+     * . Field `transitRouterAttachmentName` has been deprecated from provider version 1.247.0. New field `transitRouterPeerAttachmentName` instead.
      *
      * @deprecated Field 'transit_router_attachment_name' has been deprecated since provider version 1.247.0. New field 'transit_router_peer_attachment_name' instead.
      */
@@ -226,6 +230,7 @@ export class TransitRouterPeerAttachment extends pulumi.CustomResource {
             resourceInputs["createTime"] = state?.createTime;
             resourceInputs["defaultLinkType"] = state?.defaultLinkType;
             resourceInputs["dryRun"] = state?.dryRun;
+            resourceInputs["force"] = state?.force;
             resourceInputs["peerTransitRouterId"] = state?.peerTransitRouterId;
             resourceInputs["peerTransitRouterRegionId"] = state?.peerTransitRouterRegionId;
             resourceInputs["regionId"] = state?.regionId;
@@ -251,6 +256,7 @@ export class TransitRouterPeerAttachment extends pulumi.CustomResource {
             resourceInputs["cenId"] = args?.cenId;
             resourceInputs["defaultLinkType"] = args?.defaultLinkType;
             resourceInputs["dryRun"] = args?.dryRun;
+            resourceInputs["force"] = args?.force;
             resourceInputs["peerTransitRouterId"] = args?.peerTransitRouterId;
             resourceInputs["peerTransitRouterRegionId"] = args?.peerTransitRouterRegionId;
             resourceInputs["resourceType"] = args?.resourceType;
@@ -304,12 +310,12 @@ export interface TransitRouterPeerAttachmentState {
      */
     cenId?: pulumi.Input<string | undefined>;
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
-     * The default line type.
-     * Valid values: Platinum and Gold.
+     * The default line type. Valid values: `Platinum`, `Gold`.
+     * Valid values: `Platinum` and `Gold`.
      * Platinum is supported only when BandwidthType is set to DataTransfer.
      */
     defaultLinkType?: pulumi.Input<string | undefined>;
@@ -317,6 +323,10 @@ export interface TransitRouterPeerAttachmentState {
      * Whether to perform PreCheck on this request, including permissions and instance status verification. Value:
      */
     dryRun?: pulumi.Input<boolean | undefined>;
+    /**
+     * Whether to forcibly delete the inter-region connection. The value is:
+     */
+    force?: pulumi.Input<boolean | undefined>;
     /**
      * The ID of the peer transit router.
      */
@@ -326,11 +336,11 @@ export interface TransitRouterPeerAttachmentState {
      */
     peerTransitRouterRegionId?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the region where the local Enterprise Edition transit router is deployed.
+     * (String) The ID of the region where the local Enterprise Edition transit router is deployed.
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
-     * The resource type to attachment. Only support `VR` and default value is `VR`.
+     * The resource type of the transit router peer attachment. Defaults to `TR`. Valid values: `TR`.
      *
      * The following arguments will be discarded. Please use new fields as soon as possible:
      */
@@ -348,7 +358,7 @@ export interface TransitRouterPeerAttachmentState {
      */
     routeTablePropagationEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -361,11 +371,11 @@ export interface TransitRouterPeerAttachmentState {
      */
     transitRouterAttachmentDescription?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the inter-region connection.
+     * (String) The ID of the inter-region connection.
      */
     transitRouterAttachmentId?: pulumi.Input<string | undefined>;
     /**
-     * . Field 'transit_router_attachment_name' has been deprecated from provider version 1.247.0. New field 'transit_router_peer_attachment_name' instead.
+     * . Field `transitRouterAttachmentName` has been deprecated from provider version 1.247.0. New field `transitRouterPeerAttachmentName` instead.
      *
      * @deprecated Field 'transit_router_attachment_name' has been deprecated since provider version 1.247.0. New field 'transit_router_peer_attachment_name' instead.
      */
@@ -414,8 +424,8 @@ export interface TransitRouterPeerAttachmentArgs {
      */
     cenId?: pulumi.Input<string | undefined>;
     /**
-     * The default line type.
-     * Valid values: Platinum and Gold.
+     * The default line type. Valid values: `Platinum`, `Gold`.
+     * Valid values: `Platinum` and `Gold`.
      * Platinum is supported only when BandwidthType is set to DataTransfer.
      */
     defaultLinkType?: pulumi.Input<string | undefined>;
@@ -423,6 +433,10 @@ export interface TransitRouterPeerAttachmentArgs {
      * Whether to perform PreCheck on this request, including permissions and instance status verification. Value:
      */
     dryRun?: pulumi.Input<boolean | undefined>;
+    /**
+     * Whether to forcibly delete the inter-region connection. The value is:
+     */
+    force?: pulumi.Input<boolean | undefined>;
     /**
      * The ID of the peer transit router.
      */
@@ -432,7 +446,7 @@ export interface TransitRouterPeerAttachmentArgs {
      */
     peerTransitRouterRegionId?: pulumi.Input<string | undefined>;
     /**
-     * The resource type to attachment. Only support `VR` and default value is `VR`.
+     * The resource type of the transit router peer attachment. Defaults to `TR`. Valid values: `TR`.
      *
      * The following arguments will be discarded. Please use new fields as soon as possible:
      */
@@ -459,7 +473,7 @@ export interface TransitRouterPeerAttachmentArgs {
      */
     transitRouterAttachmentDescription?: pulumi.Input<string | undefined>;
     /**
-     * . Field 'transit_router_attachment_name' has been deprecated from provider version 1.247.0. New field 'transit_router_peer_attachment_name' instead.
+     * . Field `transitRouterAttachmentName` has been deprecated from provider version 1.247.0. New field `transitRouterPeerAttachmentName` instead.
      *
      * @deprecated Field 'transit_router_attachment_name' has been deprecated since provider version 1.247.0. New field 'transit_router_peer_attachment_name' instead.
      */

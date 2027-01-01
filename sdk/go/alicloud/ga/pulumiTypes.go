@@ -157,7 +157,7 @@ func (o AcceleratorIpSetConfigPtrOutput) AccessMode() pulumi.StringPtrOutput {
 type AclAclEntry struct {
 	// The IP address(192.168.XX.XX) or CIDR(10.0.XX.XX/24) block that you want to add to the network ACL.
 	Entry *string `pulumi:"entry"`
-	// The description of the IP entry. The description must be `1` to `256` characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.),and underscores (_).
+	// The description of the IP entry. The description must be `1` to `256` characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), underscores (_), and Chinese characters.
 	EntryDescription *string `pulumi:"entryDescription"`
 }
 
@@ -175,7 +175,7 @@ type AclAclEntryInput interface {
 type AclAclEntryArgs struct {
 	// The IP address(192.168.XX.XX) or CIDR(10.0.XX.XX/24) block that you want to add to the network ACL.
 	Entry pulumi.StringPtrInput `pulumi:"entry"`
-	// The description of the IP entry. The description must be `1` to `256` characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.),and underscores (_).
+	// The description of the IP entry. The description must be `1` to `256` characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), underscores (_), and Chinese characters.
 	EntryDescription pulumi.StringPtrInput `pulumi:"entryDescription"`
 }
 
@@ -235,7 +235,7 @@ func (o AclAclEntryOutput) Entry() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AclAclEntry) *string { return v.Entry }).(pulumi.StringPtrOutput)
 }
 
-// The description of the IP entry. The description must be `1` to `256` characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.),and underscores (_).
+// The description of the IP entry. The description must be `1` to `256` characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), underscores (_), and Chinese characters.
 func (o AclAclEntryOutput) EntryDescription() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AclAclEntry) *string { return v.EntryDescription }).(pulumi.StringPtrOutput)
 }
@@ -374,6 +374,7 @@ type EndpointGroupEndpointConfiguration struct {
 	// The IP address or domain name of Endpoint N in the endpoint group.
 	Endpoint string `pulumi:"endpoint"`
 	// The private IP address of the ENI.
+	//
 	// > **NOTE:** `subAddress` is valid only when `type` is set to `ENI`.
 	SubAddress *string `pulumi:"subAddress"`
 	// The type of Endpoint N in the endpoint group. Valid values:
@@ -393,6 +394,7 @@ type EndpointGroupEndpointConfiguration struct {
 	// A list of vSwitches in the VPC. You can specify a maximum of two vSwitch IDs for an endpoint group of an intelligent routing listener. This parameter is required when the endpoint type is IpTarget. The vSwitch must belong to the VPC specified by the VpcId parameter.
 	VswitchIds []string `pulumi:"vswitchIds"`
 	// The weight of Endpoint N in the endpoint group. Valid values: `0` to `255`.
+	//
 	// > **NOTE:** If the weight of a terminal node is set to `0`, global acceleration will terminate the distribution of traffic to the terminal node. Please be careful.
 	Weight int `pulumi:"weight"`
 }
@@ -416,6 +418,7 @@ type EndpointGroupEndpointConfigurationArgs struct {
 	// The IP address or domain name of Endpoint N in the endpoint group.
 	Endpoint pulumi.StringInput `pulumi:"endpoint"`
 	// The private IP address of the ENI.
+	//
 	// > **NOTE:** `subAddress` is valid only when `type` is set to `ENI`.
 	SubAddress pulumi.StringPtrInput `pulumi:"subAddress"`
 	// The type of Endpoint N in the endpoint group. Valid values:
@@ -435,6 +438,7 @@ type EndpointGroupEndpointConfigurationArgs struct {
 	// A list of vSwitches in the VPC. You can specify a maximum of two vSwitch IDs for an endpoint group of an intelligent routing listener. This parameter is required when the endpoint type is IpTarget. The vSwitch must belong to the VPC specified by the VpcId parameter.
 	VswitchIds pulumi.StringArrayInput `pulumi:"vswitchIds"`
 	// The weight of Endpoint N in the endpoint group. Valid values: `0` to `255`.
+	//
 	// > **NOTE:** If the weight of a terminal node is set to `0`, global acceleration will terminate the distribution of traffic to the terminal node. Please be careful.
 	Weight pulumi.IntInput `pulumi:"weight"`
 }
@@ -506,6 +510,7 @@ func (o EndpointGroupEndpointConfigurationOutput) Endpoint() pulumi.StringOutput
 }
 
 // The private IP address of the ENI.
+//
 // > **NOTE:** `subAddress` is valid only when `type` is set to `ENI`.
 func (o EndpointGroupEndpointConfigurationOutput) SubAddress() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v EndpointGroupEndpointConfiguration) *string { return v.SubAddress }).(pulumi.StringPtrOutput)
@@ -537,6 +542,7 @@ func (o EndpointGroupEndpointConfigurationOutput) VswitchIds() pulumi.StringArra
 }
 
 // The weight of Endpoint N in the endpoint group. Valid values: `0` to `255`.
+//
 // > **NOTE:** If the weight of a terminal node is set to `0`, global acceleration will terminate the distribution of traffic to the terminal node. Please be careful.
 func (o EndpointGroupEndpointConfigurationOutput) Weight() pulumi.IntOutput {
 	return o.ApplyT(func(v EndpointGroupEndpointConfiguration) int { return v.Weight }).(pulumi.IntOutput)
@@ -720,6 +726,7 @@ func (o EndpointGroupPortOverridesPtrOutput) ListenerPort() pulumi.IntPtrOutput 
 
 type ForwardingRuleRuleAction struct {
 	// Forwarding configuration. See `forwardGroupConfig` below.
+	//
 	// > **NOTE:** From version 1.207.0, We recommend that you do not use `forwardGroupConfig`, and we recommend that you use the `ruleActionType` and `ruleActionValue` to configure forwarding actions.
 	ForwardGroupConfig *ForwardingRuleRuleActionForwardGroupConfig `pulumi:"forwardGroupConfig"`
 	// Forwarding priority.
@@ -743,6 +750,7 @@ type ForwardingRuleRuleActionInput interface {
 
 type ForwardingRuleRuleActionArgs struct {
 	// Forwarding configuration. See `forwardGroupConfig` below.
+	//
 	// > **NOTE:** From version 1.207.0, We recommend that you do not use `forwardGroupConfig`, and we recommend that you use the `ruleActionType` and `ruleActionValue` to configure forwarding actions.
 	ForwardGroupConfig ForwardingRuleRuleActionForwardGroupConfigPtrInput `pulumi:"forwardGroupConfig"`
 	// Forwarding priority.
@@ -805,6 +813,7 @@ func (o ForwardingRuleRuleActionOutput) ToForwardingRuleRuleActionOutputWithCont
 }
 
 // Forwarding configuration. See `forwardGroupConfig` below.
+//
 // > **NOTE:** From version 1.207.0, We recommend that you do not use `forwardGroupConfig`, and we recommend that you use the `ruleActionType` and `ruleActionValue` to configure forwarding actions.
 func (o ForwardingRuleRuleActionOutput) ForwardGroupConfig() ForwardingRuleRuleActionForwardGroupConfigPtrOutput {
 	return o.ApplyT(func(v ForwardingRuleRuleAction) *ForwardingRuleRuleActionForwardGroupConfig {
@@ -1085,11 +1094,14 @@ func (o ForwardingRuleRuleActionForwardGroupConfigServerGroupTupleArrayOutput) I
 
 type ForwardingRuleRuleCondition struct {
 	// The configuration of the domain name. See `hostConfig` below.
+	//
 	// > **NOTE:** From version 1.231.0, We recommend that you do not use `pathConfig` or `hostConfig`, and we recommend that you use the `ruleConditionType` and `ruleConditionValue` to configure forwarding conditions.
 	HostConfigs []ForwardingRuleRuleConditionHostConfig `pulumi:"hostConfigs"`
 	// The configuration of the path. See `pathConfig` below.
 	PathConfig *ForwardingRuleRuleConditionPathConfig `pulumi:"pathConfig"`
-	// The type of the forwarding conditions. Valid values: `Host`, `Path`, `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`. **NOTE:** From version 1.231.0, `ruleConditionType` can be set to `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`.
+	// The type of the forwarding conditions. Valid values: `Host`, `Path`, `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`.
+	//
+	// > **NOTE:** From version 1.231.0, `ruleConditionType` can be set to `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`.
 	RuleConditionType string `pulumi:"ruleConditionType"`
 	// The value of the forwarding condition type. For more information, see [How to use it](https://www.alibabacloud.com/help/en/global-accelerator/latest/api-ga-2019-11-20-createforwardingrules).
 	RuleConditionValue *string `pulumi:"ruleConditionValue"`
@@ -1108,11 +1120,14 @@ type ForwardingRuleRuleConditionInput interface {
 
 type ForwardingRuleRuleConditionArgs struct {
 	// The configuration of the domain name. See `hostConfig` below.
+	//
 	// > **NOTE:** From version 1.231.0, We recommend that you do not use `pathConfig` or `hostConfig`, and we recommend that you use the `ruleConditionType` and `ruleConditionValue` to configure forwarding conditions.
 	HostConfigs ForwardingRuleRuleConditionHostConfigArrayInput `pulumi:"hostConfigs"`
 	// The configuration of the path. See `pathConfig` below.
 	PathConfig ForwardingRuleRuleConditionPathConfigPtrInput `pulumi:"pathConfig"`
-	// The type of the forwarding conditions. Valid values: `Host`, `Path`, `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`. **NOTE:** From version 1.231.0, `ruleConditionType` can be set to `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`.
+	// The type of the forwarding conditions. Valid values: `Host`, `Path`, `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`.
+	//
+	// > **NOTE:** From version 1.231.0, `ruleConditionType` can be set to `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`.
 	RuleConditionType pulumi.StringInput `pulumi:"ruleConditionType"`
 	// The value of the forwarding condition type. For more information, see [How to use it](https://www.alibabacloud.com/help/en/global-accelerator/latest/api-ga-2019-11-20-createforwardingrules).
 	RuleConditionValue pulumi.StringPtrInput `pulumi:"ruleConditionValue"`
@@ -1170,6 +1185,7 @@ func (o ForwardingRuleRuleConditionOutput) ToForwardingRuleRuleConditionOutputWi
 }
 
 // The configuration of the domain name. See `hostConfig` below.
+//
 // > **NOTE:** From version 1.231.0, We recommend that you do not use `pathConfig` or `hostConfig`, and we recommend that you use the `ruleConditionType` and `ruleConditionValue` to configure forwarding conditions.
 func (o ForwardingRuleRuleConditionOutput) HostConfigs() ForwardingRuleRuleConditionHostConfigArrayOutput {
 	return o.ApplyT(func(v ForwardingRuleRuleCondition) []ForwardingRuleRuleConditionHostConfig { return v.HostConfigs }).(ForwardingRuleRuleConditionHostConfigArrayOutput)
@@ -1180,7 +1196,9 @@ func (o ForwardingRuleRuleConditionOutput) PathConfig() ForwardingRuleRuleCondit
 	return o.ApplyT(func(v ForwardingRuleRuleCondition) *ForwardingRuleRuleConditionPathConfig { return v.PathConfig }).(ForwardingRuleRuleConditionPathConfigPtrOutput)
 }
 
-// The type of the forwarding conditions. Valid values: `Host`, `Path`, `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`. **NOTE:** From version 1.231.0, `ruleConditionType` can be set to `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`.
+// The type of the forwarding conditions. Valid values: `Host`, `Path`, `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`.
+//
+// > **NOTE:** From version 1.231.0, `ruleConditionType` can be set to `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`.
 func (o ForwardingRuleRuleConditionOutput) RuleConditionType() pulumi.StringOutput {
 	return o.ApplyT(func(v ForwardingRuleRuleCondition) string { return v.RuleConditionType }).(pulumi.StringOutput)
 }
@@ -1860,12 +1878,187 @@ func (o ListenerPortRangeArrayOutput) Index(i pulumi.IntInput) ListenerPortRange
 	}).(ListenerPortRangeOutput)
 }
 
+type ResourceAttachmentTimeouts struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create *string `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete *string `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+	Read *string `pulumi:"read"`
+}
+
+// ResourceAttachmentTimeoutsInput is an input type that accepts ResourceAttachmentTimeoutsArgs and ResourceAttachmentTimeoutsOutput values.
+// You can construct a concrete instance of `ResourceAttachmentTimeoutsInput` via:
+//
+//	ResourceAttachmentTimeoutsArgs{...}
+type ResourceAttachmentTimeoutsInput interface {
+	pulumi.Input
+
+	ToResourceAttachmentTimeoutsOutput() ResourceAttachmentTimeoutsOutput
+	ToResourceAttachmentTimeoutsOutputWithContext(context.Context) ResourceAttachmentTimeoutsOutput
+}
+
+type ResourceAttachmentTimeoutsArgs struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete pulumi.StringPtrInput `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+	Read pulumi.StringPtrInput `pulumi:"read"`
+}
+
+func (ResourceAttachmentTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ResourceAttachmentTimeouts)(nil)).Elem()
+}
+
+func (i ResourceAttachmentTimeoutsArgs) ToResourceAttachmentTimeoutsOutput() ResourceAttachmentTimeoutsOutput {
+	return i.ToResourceAttachmentTimeoutsOutputWithContext(context.Background())
+}
+
+func (i ResourceAttachmentTimeoutsArgs) ToResourceAttachmentTimeoutsOutputWithContext(ctx context.Context) ResourceAttachmentTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ResourceAttachmentTimeoutsOutput)
+}
+
+func (i ResourceAttachmentTimeoutsArgs) ToResourceAttachmentTimeoutsPtrOutput() ResourceAttachmentTimeoutsPtrOutput {
+	return i.ToResourceAttachmentTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i ResourceAttachmentTimeoutsArgs) ToResourceAttachmentTimeoutsPtrOutputWithContext(ctx context.Context) ResourceAttachmentTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ResourceAttachmentTimeoutsOutput).ToResourceAttachmentTimeoutsPtrOutputWithContext(ctx)
+}
+
+// ResourceAttachmentTimeoutsPtrInput is an input type that accepts ResourceAttachmentTimeoutsArgs, ResourceAttachmentTimeoutsPtr and ResourceAttachmentTimeoutsPtrOutput values.
+// You can construct a concrete instance of `ResourceAttachmentTimeoutsPtrInput` via:
+//
+//	        ResourceAttachmentTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type ResourceAttachmentTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToResourceAttachmentTimeoutsPtrOutput() ResourceAttachmentTimeoutsPtrOutput
+	ToResourceAttachmentTimeoutsPtrOutputWithContext(context.Context) ResourceAttachmentTimeoutsPtrOutput
+}
+
+type resourceAttachmentTimeoutsPtrType ResourceAttachmentTimeoutsArgs
+
+func ResourceAttachmentTimeoutsPtr(v *ResourceAttachmentTimeoutsArgs) ResourceAttachmentTimeoutsPtrInput {
+	return (*resourceAttachmentTimeoutsPtrType)(v)
+}
+
+func (*resourceAttachmentTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ResourceAttachmentTimeouts)(nil)).Elem()
+}
+
+func (i *resourceAttachmentTimeoutsPtrType) ToResourceAttachmentTimeoutsPtrOutput() ResourceAttachmentTimeoutsPtrOutput {
+	return i.ToResourceAttachmentTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *resourceAttachmentTimeoutsPtrType) ToResourceAttachmentTimeoutsPtrOutputWithContext(ctx context.Context) ResourceAttachmentTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ResourceAttachmentTimeoutsPtrOutput)
+}
+
+type ResourceAttachmentTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (ResourceAttachmentTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ResourceAttachmentTimeouts)(nil)).Elem()
+}
+
+func (o ResourceAttachmentTimeoutsOutput) ToResourceAttachmentTimeoutsOutput() ResourceAttachmentTimeoutsOutput {
+	return o
+}
+
+func (o ResourceAttachmentTimeoutsOutput) ToResourceAttachmentTimeoutsOutputWithContext(ctx context.Context) ResourceAttachmentTimeoutsOutput {
+	return o
+}
+
+func (o ResourceAttachmentTimeoutsOutput) ToResourceAttachmentTimeoutsPtrOutput() ResourceAttachmentTimeoutsPtrOutput {
+	return o.ToResourceAttachmentTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o ResourceAttachmentTimeoutsOutput) ToResourceAttachmentTimeoutsPtrOutputWithContext(ctx context.Context) ResourceAttachmentTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ResourceAttachmentTimeouts) *ResourceAttachmentTimeouts {
+		return &v
+	}).(ResourceAttachmentTimeoutsPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o ResourceAttachmentTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ResourceAttachmentTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o ResourceAttachmentTimeoutsOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ResourceAttachmentTimeouts) *string { return v.Delete }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+func (o ResourceAttachmentTimeoutsOutput) Read() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ResourceAttachmentTimeouts) *string { return v.Read }).(pulumi.StringPtrOutput)
+}
+
+type ResourceAttachmentTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (ResourceAttachmentTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ResourceAttachmentTimeouts)(nil)).Elem()
+}
+
+func (o ResourceAttachmentTimeoutsPtrOutput) ToResourceAttachmentTimeoutsPtrOutput() ResourceAttachmentTimeoutsPtrOutput {
+	return o
+}
+
+func (o ResourceAttachmentTimeoutsPtrOutput) ToResourceAttachmentTimeoutsPtrOutputWithContext(ctx context.Context) ResourceAttachmentTimeoutsPtrOutput {
+	return o
+}
+
+func (o ResourceAttachmentTimeoutsPtrOutput) Elem() ResourceAttachmentTimeoutsOutput {
+	return o.ApplyT(func(v *ResourceAttachmentTimeouts) ResourceAttachmentTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret ResourceAttachmentTimeouts
+		return ret
+	}).(ResourceAttachmentTimeoutsOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o ResourceAttachmentTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ResourceAttachmentTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o ResourceAttachmentTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ResourceAttachmentTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+func (o ResourceAttachmentTimeoutsPtrOutput) Read() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ResourceAttachmentTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Read
+	}).(pulumi.StringPtrOutput)
+}
+
 type GetAcceleratorSpareIpAttachmentsAttachment struct {
 	// The ID of the global acceleration instance.
 	AcceleratorId string `pulumi:"acceleratorId"`
-	// The ID of the Accelerator Spare Ip Attachment.
+	// (String) The ID of the Accelerator Spare Ip Attachment.
 	Id string `pulumi:"id"`
-	// The standby IP address of CNAME. When the acceleration area is abnormal, the traffic is switched to the standby IP address.
+	// (String) The standby IP address of CNAME. When the acceleration area is abnormal, the traffic is switched to the standby IP address.
 	SpareIp string `pulumi:"spareIp"`
 	// The status of the standby CNAME IP address. Valid values: `active`, `inuse`.
 	Status string `pulumi:"status"`
@@ -1885,9 +2078,9 @@ type GetAcceleratorSpareIpAttachmentsAttachmentInput interface {
 type GetAcceleratorSpareIpAttachmentsAttachmentArgs struct {
 	// The ID of the global acceleration instance.
 	AcceleratorId pulumi.StringInput `pulumi:"acceleratorId"`
-	// The ID of the Accelerator Spare Ip Attachment.
+	// (String) The ID of the Accelerator Spare Ip Attachment.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The standby IP address of CNAME. When the acceleration area is abnormal, the traffic is switched to the standby IP address.
+	// (String) The standby IP address of CNAME. When the acceleration area is abnormal, the traffic is switched to the standby IP address.
 	SpareIp pulumi.StringInput `pulumi:"spareIp"`
 	// The status of the standby CNAME IP address. Valid values: `active`, `inuse`.
 	Status pulumi.StringInput `pulumi:"status"`
@@ -1949,12 +2142,12 @@ func (o GetAcceleratorSpareIpAttachmentsAttachmentOutput) AcceleratorId() pulumi
 	return o.ApplyT(func(v GetAcceleratorSpareIpAttachmentsAttachment) string { return v.AcceleratorId }).(pulumi.StringOutput)
 }
 
-// The ID of the Accelerator Spare Ip Attachment.
+// (String) The ID of the Accelerator Spare Ip Attachment.
 func (o GetAcceleratorSpareIpAttachmentsAttachmentOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAcceleratorSpareIpAttachmentsAttachment) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The standby IP address of CNAME. When the acceleration area is abnormal, the traffic is switched to the standby IP address.
+// (String) The standby IP address of CNAME. When the acceleration area is abnormal, the traffic is switched to the standby IP address.
 func (o GetAcceleratorSpareIpAttachmentsAttachmentOutput) SpareIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAcceleratorSpareIpAttachmentsAttachment) string { return v.SpareIp }).(pulumi.StringOutput)
 }
@@ -1985,11 +2178,11 @@ func (o GetAcceleratorSpareIpAttachmentsAttachmentArrayOutput) Index(i pulumi.In
 }
 
 type GetAcceleratorsAccelerator struct {
-	// The ID of the GA instance to query.
+	// (String) The ID of the GA instance to query.
 	AcceleratorId string `pulumi:"acceleratorId"`
-	// The Name of the GA instance.
+	// (String) The Name of the GA instance.
 	AcceleratorName string `pulumi:"acceleratorName"`
-	// Bandwidth value of cross-domain acceleration package.
+	// (Int) Bandwidth value of cross-domain acceleration package.
 	Bandwidth int `pulumi:"bandwidth"`
 	// The bandwidth billing method. Default value: `BandwidthPackage`. Valid values:
 	// - `BandwidthPackage`: billed based on bandwidth plans.
@@ -1997,26 +2190,27 @@ type GetAcceleratorsAccelerator struct {
 	BandwidthBillingType string `pulumi:"bandwidthBillingType"`
 	// Details of the basic bandwidth package bound to the global acceleration instance.
 	BasicBandwidthPackages []GetAcceleratorsAcceleratorBasicBandwidthPackage `pulumi:"basicBandwidthPackages"`
-	// The cloud enterprise network instance ID bound to the global acceleration instance.
+	// (String) The cloud enterprise network instance ID bound to the global acceleration instance.
 	CenId string `pulumi:"cenId"`
 	// Details of the cross-domain acceleration package bound to the global acceleration instance.
 	CrossDomainBandwidthPackages []GetAcceleratorsAcceleratorCrossDomainBandwidthPackage `pulumi:"crossDomainBandwidthPackages"`
-	// DDoS high-defense instance ID that is unbound from the global acceleration instance.
+	// (String) DDoS high-defense instance ID that is unbound from the global acceleration instance.
 	DdosId string `pulumi:"ddosId"`
-	// Descriptive information of the global acceleration instance.
+	// (String) Descriptive information of the global acceleration instance.
 	Description string `pulumi:"description"`
-	// CNAME address assigned by Global Acceleration instance.
+	// (String) CNAME address assigned by Global Acceleration instance.
 	DnsName string `pulumi:"dnsName"`
-	// Time when the global acceleration instance expires.
+	// (Int) Time when the global acceleration instance expires.
 	ExpiredTime int `pulumi:"expiredTime"`
-	// The ID of the Accelerator.
-	Id           string                                  `pulumi:"id"`
+	// (String) The ID of the Accelerator.
+	Id string `pulumi:"id"`
+	// The IP set configuration of the GA instance.
 	IpSetConfigs []GetAcceleratorsAcceleratorIpSetConfig `pulumi:"ipSetConfigs"`
-	// The billing method of the GA instance. Valid values: `POSTPAY`, `PREPAY`.
+	// (String) The billing method of the GA instance. Valid values: `POSTPAY`, `PREPAY`. This data source returns the API values `POSTPAY` (pay-as-you-go) and `PREPAY` (subscription). The corresponding `paymentType` values on the `ga.Accelerator` resource are `PayAsYouGo` and `Subscription`, respectively.
 	PaymentType string `pulumi:"paymentType"`
-	// CNAME of the Global Acceleration Linkage DDoS High Defense Instance.
+	// (String) CNAME of the Global Acceleration Linkage DDoS High Defense Instance.
 	SecondDnsName string `pulumi:"secondDnsName"`
-	// The instance type of the GA instance.
+	// (String) The instance type of the GA instance.
 	Spec string `pulumi:"spec"`
 	// The status of the GA instance. Valid values: `active`, `binding`, `configuring`, `deleting`, `finacialLocked`, `init`, `unbinding`.
 	Status string `pulumi:"status"`
@@ -2034,11 +2228,11 @@ type GetAcceleratorsAcceleratorInput interface {
 }
 
 type GetAcceleratorsAcceleratorArgs struct {
-	// The ID of the GA instance to query.
+	// (String) The ID of the GA instance to query.
 	AcceleratorId pulumi.StringInput `pulumi:"acceleratorId"`
-	// The Name of the GA instance.
+	// (String) The Name of the GA instance.
 	AcceleratorName pulumi.StringInput `pulumi:"acceleratorName"`
-	// Bandwidth value of cross-domain acceleration package.
+	// (Int) Bandwidth value of cross-domain acceleration package.
 	Bandwidth pulumi.IntInput `pulumi:"bandwidth"`
 	// The bandwidth billing method. Default value: `BandwidthPackage`. Valid values:
 	// - `BandwidthPackage`: billed based on bandwidth plans.
@@ -2046,26 +2240,27 @@ type GetAcceleratorsAcceleratorArgs struct {
 	BandwidthBillingType pulumi.StringInput `pulumi:"bandwidthBillingType"`
 	// Details of the basic bandwidth package bound to the global acceleration instance.
 	BasicBandwidthPackages GetAcceleratorsAcceleratorBasicBandwidthPackageArrayInput `pulumi:"basicBandwidthPackages"`
-	// The cloud enterprise network instance ID bound to the global acceleration instance.
+	// (String) The cloud enterprise network instance ID bound to the global acceleration instance.
 	CenId pulumi.StringInput `pulumi:"cenId"`
 	// Details of the cross-domain acceleration package bound to the global acceleration instance.
 	CrossDomainBandwidthPackages GetAcceleratorsAcceleratorCrossDomainBandwidthPackageArrayInput `pulumi:"crossDomainBandwidthPackages"`
-	// DDoS high-defense instance ID that is unbound from the global acceleration instance.
+	// (String) DDoS high-defense instance ID that is unbound from the global acceleration instance.
 	DdosId pulumi.StringInput `pulumi:"ddosId"`
-	// Descriptive information of the global acceleration instance.
+	// (String) Descriptive information of the global acceleration instance.
 	Description pulumi.StringInput `pulumi:"description"`
-	// CNAME address assigned by Global Acceleration instance.
+	// (String) CNAME address assigned by Global Acceleration instance.
 	DnsName pulumi.StringInput `pulumi:"dnsName"`
-	// Time when the global acceleration instance expires.
+	// (Int) Time when the global acceleration instance expires.
 	ExpiredTime pulumi.IntInput `pulumi:"expiredTime"`
-	// The ID of the Accelerator.
-	Id           pulumi.StringInput                              `pulumi:"id"`
+	// (String) The ID of the Accelerator.
+	Id pulumi.StringInput `pulumi:"id"`
+	// The IP set configuration of the GA instance.
 	IpSetConfigs GetAcceleratorsAcceleratorIpSetConfigArrayInput `pulumi:"ipSetConfigs"`
-	// The billing method of the GA instance. Valid values: `POSTPAY`, `PREPAY`.
+	// (String) The billing method of the GA instance. Valid values: `POSTPAY`, `PREPAY`. This data source returns the API values `POSTPAY` (pay-as-you-go) and `PREPAY` (subscription). The corresponding `paymentType` values on the `ga.Accelerator` resource are `PayAsYouGo` and `Subscription`, respectively.
 	PaymentType pulumi.StringInput `pulumi:"paymentType"`
-	// CNAME of the Global Acceleration Linkage DDoS High Defense Instance.
+	// (String) CNAME of the Global Acceleration Linkage DDoS High Defense Instance.
 	SecondDnsName pulumi.StringInput `pulumi:"secondDnsName"`
-	// The instance type of the GA instance.
+	// (String) The instance type of the GA instance.
 	Spec pulumi.StringInput `pulumi:"spec"`
 	// The status of the GA instance. Valid values: `active`, `binding`, `configuring`, `deleting`, `finacialLocked`, `init`, `unbinding`.
 	Status pulumi.StringInput `pulumi:"status"`
@@ -2122,17 +2317,17 @@ func (o GetAcceleratorsAcceleratorOutput) ToGetAcceleratorsAcceleratorOutputWith
 	return o
 }
 
-// The ID of the GA instance to query.
+// (String) The ID of the GA instance to query.
 func (o GetAcceleratorsAcceleratorOutput) AcceleratorId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAcceleratorsAccelerator) string { return v.AcceleratorId }).(pulumi.StringOutput)
 }
 
-// The Name of the GA instance.
+// (String) The Name of the GA instance.
 func (o GetAcceleratorsAcceleratorOutput) AcceleratorName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAcceleratorsAccelerator) string { return v.AcceleratorName }).(pulumi.StringOutput)
 }
 
-// Bandwidth value of cross-domain acceleration package.
+// (Int) Bandwidth value of cross-domain acceleration package.
 func (o GetAcceleratorsAcceleratorOutput) Bandwidth() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAcceleratorsAccelerator) int { return v.Bandwidth }).(pulumi.IntOutput)
 }
@@ -2151,7 +2346,7 @@ func (o GetAcceleratorsAcceleratorOutput) BasicBandwidthPackages() GetAccelerato
 	}).(GetAcceleratorsAcceleratorBasicBandwidthPackageArrayOutput)
 }
 
-// The cloud enterprise network instance ID bound to the global acceleration instance.
+// (String) The cloud enterprise network instance ID bound to the global acceleration instance.
 func (o GetAcceleratorsAcceleratorOutput) CenId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAcceleratorsAccelerator) string { return v.CenId }).(pulumi.StringOutput)
 }
@@ -2163,46 +2358,47 @@ func (o GetAcceleratorsAcceleratorOutput) CrossDomainBandwidthPackages() GetAcce
 	}).(GetAcceleratorsAcceleratorCrossDomainBandwidthPackageArrayOutput)
 }
 
-// DDoS high-defense instance ID that is unbound from the global acceleration instance.
+// (String) DDoS high-defense instance ID that is unbound from the global acceleration instance.
 func (o GetAcceleratorsAcceleratorOutput) DdosId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAcceleratorsAccelerator) string { return v.DdosId }).(pulumi.StringOutput)
 }
 
-// Descriptive information of the global acceleration instance.
+// (String) Descriptive information of the global acceleration instance.
 func (o GetAcceleratorsAcceleratorOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAcceleratorsAccelerator) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// CNAME address assigned by Global Acceleration instance.
+// (String) CNAME address assigned by Global Acceleration instance.
 func (o GetAcceleratorsAcceleratorOutput) DnsName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAcceleratorsAccelerator) string { return v.DnsName }).(pulumi.StringOutput)
 }
 
-// Time when the global acceleration instance expires.
+// (Int) Time when the global acceleration instance expires.
 func (o GetAcceleratorsAcceleratorOutput) ExpiredTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAcceleratorsAccelerator) int { return v.ExpiredTime }).(pulumi.IntOutput)
 }
 
-// The ID of the Accelerator.
+// (String) The ID of the Accelerator.
 func (o GetAcceleratorsAcceleratorOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAcceleratorsAccelerator) string { return v.Id }).(pulumi.StringOutput)
 }
 
+// The IP set configuration of the GA instance.
 func (o GetAcceleratorsAcceleratorOutput) IpSetConfigs() GetAcceleratorsAcceleratorIpSetConfigArrayOutput {
 	return o.ApplyT(func(v GetAcceleratorsAccelerator) []GetAcceleratorsAcceleratorIpSetConfig { return v.IpSetConfigs }).(GetAcceleratorsAcceleratorIpSetConfigArrayOutput)
 }
 
-// The billing method of the GA instance. Valid values: `POSTPAY`, `PREPAY`.
+// (String) The billing method of the GA instance. Valid values: `POSTPAY`, `PREPAY`. This data source returns the API values `POSTPAY` (pay-as-you-go) and `PREPAY` (subscription). The corresponding `paymentType` values on the `ga.Accelerator` resource are `PayAsYouGo` and `Subscription`, respectively.
 func (o GetAcceleratorsAcceleratorOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAcceleratorsAccelerator) string { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// CNAME of the Global Acceleration Linkage DDoS High Defense Instance.
+// (String) CNAME of the Global Acceleration Linkage DDoS High Defense Instance.
 func (o GetAcceleratorsAcceleratorOutput) SecondDnsName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAcceleratorsAccelerator) string { return v.SecondDnsName }).(pulumi.StringOutput)
 }
 
-// The instance type of the GA instance.
+// (String) The instance type of the GA instance.
 func (o GetAcceleratorsAcceleratorOutput) Spec() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAcceleratorsAccelerator) string { return v.Spec }).(pulumi.StringOutput)
 }
@@ -2233,11 +2429,11 @@ func (o GetAcceleratorsAcceleratorArrayOutput) Index(i pulumi.IntInput) GetAccel
 }
 
 type GetAcceleratorsAcceleratorBasicBandwidthPackage struct {
-	// Bandwidth value of cross-domain acceleration package.
+	// (Int) Bandwidth value of cross-domain acceleration package.
 	Bandwidth int `pulumi:"bandwidth"`
-	// The bandwidth type of the basic bandwidth package.
+	// (String) The bandwidth type of the basic bandwidth package.
 	BandwidthType string `pulumi:"bandwidthType"`
-	// Instance ID of the cross-domain acceleration package.
+	// (String) Instance ID of the cross-domain acceleration package.
 	InstanceId string `pulumi:"instanceId"`
 }
 
@@ -2253,11 +2449,11 @@ type GetAcceleratorsAcceleratorBasicBandwidthPackageInput interface {
 }
 
 type GetAcceleratorsAcceleratorBasicBandwidthPackageArgs struct {
-	// Bandwidth value of cross-domain acceleration package.
+	// (Int) Bandwidth value of cross-domain acceleration package.
 	Bandwidth pulumi.IntInput `pulumi:"bandwidth"`
-	// The bandwidth type of the basic bandwidth package.
+	// (String) The bandwidth type of the basic bandwidth package.
 	BandwidthType pulumi.StringInput `pulumi:"bandwidthType"`
-	// Instance ID of the cross-domain acceleration package.
+	// (String) Instance ID of the cross-domain acceleration package.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
 }
 
@@ -2312,17 +2508,17 @@ func (o GetAcceleratorsAcceleratorBasicBandwidthPackageOutput) ToGetAccelerators
 	return o
 }
 
-// Bandwidth value of cross-domain acceleration package.
+// (Int) Bandwidth value of cross-domain acceleration package.
 func (o GetAcceleratorsAcceleratorBasicBandwidthPackageOutput) Bandwidth() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAcceleratorsAcceleratorBasicBandwidthPackage) int { return v.Bandwidth }).(pulumi.IntOutput)
 }
 
-// The bandwidth type of the basic bandwidth package.
+// (String) The bandwidth type of the basic bandwidth package.
 func (o GetAcceleratorsAcceleratorBasicBandwidthPackageOutput) BandwidthType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAcceleratorsAcceleratorBasicBandwidthPackage) string { return v.BandwidthType }).(pulumi.StringOutput)
 }
 
-// Instance ID of the cross-domain acceleration package.
+// (String) Instance ID of the cross-domain acceleration package.
 func (o GetAcceleratorsAcceleratorBasicBandwidthPackageOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAcceleratorsAcceleratorBasicBandwidthPackage) string { return v.InstanceId }).(pulumi.StringOutput)
 }
@@ -2348,9 +2544,9 @@ func (o GetAcceleratorsAcceleratorBasicBandwidthPackageArrayOutput) Index(i pulu
 }
 
 type GetAcceleratorsAcceleratorCrossDomainBandwidthPackage struct {
-	// Bandwidth value of cross-domain acceleration package.
+	// (Int) Bandwidth value of cross-domain acceleration package.
 	Bandwidth int `pulumi:"bandwidth"`
-	// Instance ID of the cross-domain acceleration package.
+	// (String) Instance ID of the cross-domain acceleration package.
 	InstanceId string `pulumi:"instanceId"`
 }
 
@@ -2366,9 +2562,9 @@ type GetAcceleratorsAcceleratorCrossDomainBandwidthPackageInput interface {
 }
 
 type GetAcceleratorsAcceleratorCrossDomainBandwidthPackageArgs struct {
-	// Bandwidth value of cross-domain acceleration package.
+	// (Int) Bandwidth value of cross-domain acceleration package.
 	Bandwidth pulumi.IntInput `pulumi:"bandwidth"`
-	// Instance ID of the cross-domain acceleration package.
+	// (String) Instance ID of the cross-domain acceleration package.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
 }
 
@@ -2423,12 +2619,12 @@ func (o GetAcceleratorsAcceleratorCrossDomainBandwidthPackageOutput) ToGetAccele
 	return o
 }
 
-// Bandwidth value of cross-domain acceleration package.
+// (Int) Bandwidth value of cross-domain acceleration package.
 func (o GetAcceleratorsAcceleratorCrossDomainBandwidthPackageOutput) Bandwidth() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAcceleratorsAcceleratorCrossDomainBandwidthPackage) int { return v.Bandwidth }).(pulumi.IntOutput)
 }
 
-// Instance ID of the cross-domain acceleration package.
+// (String) Instance ID of the cross-domain acceleration package.
 func (o GetAcceleratorsAcceleratorCrossDomainBandwidthPackageOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAcceleratorsAcceleratorCrossDomainBandwidthPackage) string { return v.InstanceId }).(pulumi.StringOutput)
 }
@@ -2454,6 +2650,7 @@ func (o GetAcceleratorsAcceleratorCrossDomainBandwidthPackageArrayOutput) Index(
 }
 
 type GetAcceleratorsAcceleratorIpSetConfig struct {
+	// (String) The access mode of the IP set.
 	AccessMode string `pulumi:"accessMode"`
 }
 
@@ -2469,6 +2666,7 @@ type GetAcceleratorsAcceleratorIpSetConfigInput interface {
 }
 
 type GetAcceleratorsAcceleratorIpSetConfigArgs struct {
+	// (String) The access mode of the IP set.
 	AccessMode pulumi.StringInput `pulumi:"accessMode"`
 }
 
@@ -2523,6 +2721,7 @@ func (o GetAcceleratorsAcceleratorIpSetConfigOutput) ToGetAcceleratorsAccelerato
 	return o
 }
 
+// (String) The access mode of the IP set.
 func (o GetAcceleratorsAcceleratorIpSetConfigOutput) AccessMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAcceleratorsAcceleratorIpSetConfig) string { return v.AccessMode }).(pulumi.StringOutput)
 }
@@ -2550,13 +2749,13 @@ func (o GetAcceleratorsAcceleratorIpSetConfigArrayOutput) Index(i pulumi.IntInpu
 type GetAclsAcl struct {
 	// The entries of the Acl.
 	AclEntries []GetAclsAclAclEntry `pulumi:"aclEntries"`
-	// The  ID of the Acl.
+	// (String) The  ID of the Acl.
 	AclId string `pulumi:"aclId"`
 	// The name of the acl.
 	AclName string `pulumi:"aclName"`
-	// The address ip version.
+	// (String) The address ip version.
 	AddressIpVersion string `pulumi:"addressIpVersion"`
-	// The ID of the Acl. Its value is same as `aclId`.
+	// (String) The ID of the Acl. Its value is same as `aclId`.
 	Id string `pulumi:"id"`
 	// The status of the resource. Valid values: `active`, `configuring`, `deleting`, `init`.
 	Status string `pulumi:"status"`
@@ -2576,13 +2775,13 @@ type GetAclsAclInput interface {
 type GetAclsAclArgs struct {
 	// The entries of the Acl.
 	AclEntries GetAclsAclAclEntryArrayInput `pulumi:"aclEntries"`
-	// The  ID of the Acl.
+	// (String) The  ID of the Acl.
 	AclId pulumi.StringInput `pulumi:"aclId"`
 	// The name of the acl.
 	AclName pulumi.StringInput `pulumi:"aclName"`
-	// The address ip version.
+	// (String) The address ip version.
 	AddressIpVersion pulumi.StringInput `pulumi:"addressIpVersion"`
-	// The ID of the Acl. Its value is same as `aclId`.
+	// (String) The ID of the Acl. Its value is same as `aclId`.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The status of the resource. Valid values: `active`, `configuring`, `deleting`, `init`.
 	Status pulumi.StringInput `pulumi:"status"`
@@ -2644,7 +2843,7 @@ func (o GetAclsAclOutput) AclEntries() GetAclsAclAclEntryArrayOutput {
 	return o.ApplyT(func(v GetAclsAcl) []GetAclsAclAclEntry { return v.AclEntries }).(GetAclsAclAclEntryArrayOutput)
 }
 
-// The  ID of the Acl.
+// (String) The  ID of the Acl.
 func (o GetAclsAclOutput) AclId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAclsAcl) string { return v.AclId }).(pulumi.StringOutput)
 }
@@ -2654,12 +2853,12 @@ func (o GetAclsAclOutput) AclName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAclsAcl) string { return v.AclName }).(pulumi.StringOutput)
 }
 
-// The address ip version.
+// (String) The address ip version.
 func (o GetAclsAclOutput) AddressIpVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAclsAcl) string { return v.AddressIpVersion }).(pulumi.StringOutput)
 }
 
-// The ID of the Acl. Its value is same as `aclId`.
+// (String) The ID of the Acl. Its value is same as `aclId`.
 func (o GetAclsAclOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAclsAcl) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -2690,9 +2889,9 @@ func (o GetAclsAclArrayOutput) Index(i pulumi.IntInput) GetAclsAclOutput {
 }
 
 type GetAclsAclAclEntry struct {
-	// The IP entry that you want to add to the ACL.
+	// (String) The IP entry that you want to add to the ACL.
 	Entry string `pulumi:"entry"`
-	// The description of the IP entry.
+	// (String) The description of the IP entry.
 	EntryDescription string `pulumi:"entryDescription"`
 }
 
@@ -2708,9 +2907,9 @@ type GetAclsAclAclEntryInput interface {
 }
 
 type GetAclsAclAclEntryArgs struct {
-	// The IP entry that you want to add to the ACL.
+	// (String) The IP entry that you want to add to the ACL.
 	Entry pulumi.StringInput `pulumi:"entry"`
-	// The description of the IP entry.
+	// (String) The description of the IP entry.
 	EntryDescription pulumi.StringInput `pulumi:"entryDescription"`
 }
 
@@ -2765,12 +2964,12 @@ func (o GetAclsAclAclEntryOutput) ToGetAclsAclAclEntryOutputWithContext(ctx cont
 	return o
 }
 
-// The IP entry that you want to add to the ACL.
+// (String) The IP entry that you want to add to the ACL.
 func (o GetAclsAclAclEntryOutput) Entry() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAclsAclAclEntry) string { return v.Entry }).(pulumi.StringOutput)
 }
 
-// The description of the IP entry.
+// (String) The description of the IP entry.
 func (o GetAclsAclAclEntryOutput) EntryDescription() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAclsAclAclEntry) string { return v.EntryDescription }).(pulumi.StringOutput)
 }
@@ -2798,11 +2997,11 @@ func (o GetAclsAclAclEntryArrayOutput) Index(i pulumi.IntInput) GetAclsAclAclEnt
 type GetAdditionalCertificatesCertificate struct {
 	// The ID of the GA instance.
 	AcceleratorId string `pulumi:"acceleratorId"`
-	// The Certificate ID.
+	// (String) The Certificate ID.
 	CertificateId string `pulumi:"certificateId"`
-	// The domain name specified by the certificate.
+	// (String) The domain name specified by the certificate.
 	Domain string `pulumi:"domain"`
-	// The ID of the Additional Certificate. The value formats as `<accelerator_id>:<listener_id>:<domain>`.
+	// (String) The ID of the Additional Certificate. The value formats as `<accelerator_id>:<listener_id>:<domain>`.
 	Id string `pulumi:"id"`
 	// The ID of the listener. Only HTTPS listeners support this parameter.
 	ListenerId string `pulumi:"listenerId"`
@@ -2822,11 +3021,11 @@ type GetAdditionalCertificatesCertificateInput interface {
 type GetAdditionalCertificatesCertificateArgs struct {
 	// The ID of the GA instance.
 	AcceleratorId pulumi.StringInput `pulumi:"acceleratorId"`
-	// The Certificate ID.
+	// (String) The Certificate ID.
 	CertificateId pulumi.StringInput `pulumi:"certificateId"`
-	// The domain name specified by the certificate.
+	// (String) The domain name specified by the certificate.
 	Domain pulumi.StringInput `pulumi:"domain"`
-	// The ID of the Additional Certificate. The value formats as `<accelerator_id>:<listener_id>:<domain>`.
+	// (String) The ID of the Additional Certificate. The value formats as `<accelerator_id>:<listener_id>:<domain>`.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The ID of the listener. Only HTTPS listeners support this parameter.
 	ListenerId pulumi.StringInput `pulumi:"listenerId"`
@@ -2888,17 +3087,17 @@ func (o GetAdditionalCertificatesCertificateOutput) AcceleratorId() pulumi.Strin
 	return o.ApplyT(func(v GetAdditionalCertificatesCertificate) string { return v.AcceleratorId }).(pulumi.StringOutput)
 }
 
-// The Certificate ID.
+// (String) The Certificate ID.
 func (o GetAdditionalCertificatesCertificateOutput) CertificateId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAdditionalCertificatesCertificate) string { return v.CertificateId }).(pulumi.StringOutput)
 }
 
-// The domain name specified by the certificate.
+// (String) The domain name specified by the certificate.
 func (o GetAdditionalCertificatesCertificateOutput) Domain() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAdditionalCertificatesCertificate) string { return v.Domain }).(pulumi.StringOutput)
 }
 
-// The ID of the Additional Certificate. The value formats as `<accelerator_id>:<listener_id>:<domain>`.
+// (String) The ID of the Additional Certificate. The value formats as `<accelerator_id>:<listener_id>:<domain>`.
 func (o GetAdditionalCertificatesCertificateOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAdditionalCertificatesCertificate) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -2929,25 +3128,25 @@ func (o GetAdditionalCertificatesCertificateArrayOutput) Index(i pulumi.IntInput
 }
 
 type GetBandwidthPackagesPackage struct {
-	// The bandwidth value of bandwidth packet.
+	// (Int) The bandwidth value of bandwidth packet.
 	Bandwidth int `pulumi:"bandwidth"`
-	// The Resource ID of the bandwidth.
+	// (String) The Resource ID of the bandwidth.
 	BandwidthPackageId string `pulumi:"bandwidthPackageId"`
-	// The name of the bandwidth packet.
+	// (String) The name of the bandwidth packet.
 	BandwidthPackageName string `pulumi:"bandwidthPackageName"`
-	// The bandwidth type of the bandwidth.
+	// (String) The bandwidth type of the bandwidth.
 	BandwidthType string `pulumi:"bandwidthType"`
-	// Interworking area A of cross domain acceleration package. Only international stations support returning this parameter.
+	// (String) Interworking area A of cross domain acceleration package. Only international stations support returning this parameter.
 	CbnGeographicRegionIda string `pulumi:"cbnGeographicRegionIda"`
-	// Interworking area B of cross domain acceleration package. Only international stations support returning this parameter.
+	// (String) Interworking area B of cross domain acceleration package. Only international stations support returning this parameter.
 	CbnGeographicRegionIdb string `pulumi:"cbnGeographicRegionIdb"`
-	// The description of bandwidth package.
+	// (String) The description of bandwidth package.
 	Description string `pulumi:"description"`
-	// Bandwidth package expiration time.
+	// (String) Bandwidth package expiration time.
 	ExpiredTime string `pulumi:"expiredTime"`
-	// The ID of the Bandwidth Package.
+	// (String) The ID of the Bandwidth Package.
 	Id string `pulumi:"id"`
-	// The payment type of the bandwidth.
+	// (String) The payment type of the bandwidth.
 	PaymentType string `pulumi:"paymentType"`
 	// The status of the bandwidth plan. Valid values: `active`, `binded`, `binding`, `finacialLocked`, `init`, `unbinding`, `updating`.
 	Status string `pulumi:"status"`
@@ -2967,25 +3166,25 @@ type GetBandwidthPackagesPackageInput interface {
 }
 
 type GetBandwidthPackagesPackageArgs struct {
-	// The bandwidth value of bandwidth packet.
+	// (Int) The bandwidth value of bandwidth packet.
 	Bandwidth pulumi.IntInput `pulumi:"bandwidth"`
-	// The Resource ID of the bandwidth.
+	// (String) The Resource ID of the bandwidth.
 	BandwidthPackageId pulumi.StringInput `pulumi:"bandwidthPackageId"`
-	// The name of the bandwidth packet.
+	// (String) The name of the bandwidth packet.
 	BandwidthPackageName pulumi.StringInput `pulumi:"bandwidthPackageName"`
-	// The bandwidth type of the bandwidth.
+	// (String) The bandwidth type of the bandwidth.
 	BandwidthType pulumi.StringInput `pulumi:"bandwidthType"`
-	// Interworking area A of cross domain acceleration package. Only international stations support returning this parameter.
+	// (String) Interworking area A of cross domain acceleration package. Only international stations support returning this parameter.
 	CbnGeographicRegionIda pulumi.StringInput `pulumi:"cbnGeographicRegionIda"`
-	// Interworking area B of cross domain acceleration package. Only international stations support returning this parameter.
+	// (String) Interworking area B of cross domain acceleration package. Only international stations support returning this parameter.
 	CbnGeographicRegionIdb pulumi.StringInput `pulumi:"cbnGeographicRegionIdb"`
-	// The description of bandwidth package.
+	// (String) The description of bandwidth package.
 	Description pulumi.StringInput `pulumi:"description"`
-	// Bandwidth package expiration time.
+	// (String) Bandwidth package expiration time.
 	ExpiredTime pulumi.StringInput `pulumi:"expiredTime"`
-	// The ID of the Bandwidth Package.
+	// (String) The ID of the Bandwidth Package.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The payment type of the bandwidth.
+	// (String) The payment type of the bandwidth.
 	PaymentType pulumi.StringInput `pulumi:"paymentType"`
 	// The status of the bandwidth plan. Valid values: `active`, `binded`, `binding`, `finacialLocked`, `init`, `unbinding`, `updating`.
 	Status pulumi.StringInput `pulumi:"status"`
@@ -3044,52 +3243,52 @@ func (o GetBandwidthPackagesPackageOutput) ToGetBandwidthPackagesPackageOutputWi
 	return o
 }
 
-// The bandwidth value of bandwidth packet.
+// (Int) The bandwidth value of bandwidth packet.
 func (o GetBandwidthPackagesPackageOutput) Bandwidth() pulumi.IntOutput {
 	return o.ApplyT(func(v GetBandwidthPackagesPackage) int { return v.Bandwidth }).(pulumi.IntOutput)
 }
 
-// The Resource ID of the bandwidth.
+// (String) The Resource ID of the bandwidth.
 func (o GetBandwidthPackagesPackageOutput) BandwidthPackageId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBandwidthPackagesPackage) string { return v.BandwidthPackageId }).(pulumi.StringOutput)
 }
 
-// The name of the bandwidth packet.
+// (String) The name of the bandwidth packet.
 func (o GetBandwidthPackagesPackageOutput) BandwidthPackageName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBandwidthPackagesPackage) string { return v.BandwidthPackageName }).(pulumi.StringOutput)
 }
 
-// The bandwidth type of the bandwidth.
+// (String) The bandwidth type of the bandwidth.
 func (o GetBandwidthPackagesPackageOutput) BandwidthType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBandwidthPackagesPackage) string { return v.BandwidthType }).(pulumi.StringOutput)
 }
 
-// Interworking area A of cross domain acceleration package. Only international stations support returning this parameter.
+// (String) Interworking area A of cross domain acceleration package. Only international stations support returning this parameter.
 func (o GetBandwidthPackagesPackageOutput) CbnGeographicRegionIda() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBandwidthPackagesPackage) string { return v.CbnGeographicRegionIda }).(pulumi.StringOutput)
 }
 
-// Interworking area B of cross domain acceleration package. Only international stations support returning this parameter.
+// (String) Interworking area B of cross domain acceleration package. Only international stations support returning this parameter.
 func (o GetBandwidthPackagesPackageOutput) CbnGeographicRegionIdb() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBandwidthPackagesPackage) string { return v.CbnGeographicRegionIdb }).(pulumi.StringOutput)
 }
 
-// The description of bandwidth package.
+// (String) The description of bandwidth package.
 func (o GetBandwidthPackagesPackageOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBandwidthPackagesPackage) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// Bandwidth package expiration time.
+// (String) Bandwidth package expiration time.
 func (o GetBandwidthPackagesPackageOutput) ExpiredTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBandwidthPackagesPackage) string { return v.ExpiredTime }).(pulumi.StringOutput)
 }
 
-// The ID of the Bandwidth Package.
+// (String) The ID of the Bandwidth Package.
 func (o GetBandwidthPackagesPackageOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBandwidthPackagesPackage) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The payment type of the bandwidth.
+// (String) The payment type of the bandwidth.
 func (o GetBandwidthPackagesPackageOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBandwidthPackagesPackage) string { return v.PaymentType }).(pulumi.StringOutput)
 }
@@ -3129,25 +3328,25 @@ type GetBasicAccelerateIpEndpointRelationsRelation struct {
 	AccelerateIpId string `pulumi:"accelerateIpId"`
 	// The ID of the Global Accelerator Basic Accelerator instance.
 	AcceleratorId string `pulumi:"acceleratorId"`
-	// The name of the Basic Endpoint.
+	// (String) The name of the Basic Endpoint.
 	BasicEndpointName string `pulumi:"basicEndpointName"`
-	// The address of the Basic Endpoint.
+	// (String) The address of the Basic Endpoint.
 	EndpointAddress string `pulumi:"endpointAddress"`
 	// The ID of the Basic Endpoint.
 	EndpointId string `pulumi:"endpointId"`
-	// The sub address of the Basic Endpoint.
+	// (String) The sub address of the Basic Endpoint.
 	EndpointSubAddress string `pulumi:"endpointSubAddress"`
-	// The sub address type of the Basic Endpoint.
+	// (String) The sub address type of the Basic Endpoint.
 	EndpointSubAddressType string `pulumi:"endpointSubAddressType"`
-	// The type of the Basic Endpoint.
+	// (String) The type of the Basic Endpoint.
 	EndpointType string `pulumi:"endpointType"`
-	// The zone id of the Basic Endpoint.
+	// (String) The zone id of the Basic Endpoint.
 	EndpointZoneId string `pulumi:"endpointZoneId"`
-	// The id of the Global Accelerator Basic Accelerate Ip Endpoint Relation. It formats as `<accelerator_id>:<accelerate_ip_id>:<endpoint_id>`.
+	// (String) The id of the Global Accelerator Basic Accelerate Ip Endpoint Relation. It formats as `<accelerator_id>:<accelerate_ip_id>:<endpoint_id>`.
 	Id string `pulumi:"id"`
-	// The address of the Basic Accelerate IP.
+	// (String) The address of the Basic Accelerate IP.
 	IpAddress string `pulumi:"ipAddress"`
-	// The status of the Global Accelerator Basic Accelerate Ip Endpoint Relation. Valid Value: `active`.
+	// The status of the Global Accelerator Basic Accelerate Ip Endpoint Relation. Valid Value: `active`. Valid values: `active`.
 	Status string `pulumi:"status"`
 }
 
@@ -3167,25 +3366,25 @@ type GetBasicAccelerateIpEndpointRelationsRelationArgs struct {
 	AccelerateIpId pulumi.StringInput `pulumi:"accelerateIpId"`
 	// The ID of the Global Accelerator Basic Accelerator instance.
 	AcceleratorId pulumi.StringInput `pulumi:"acceleratorId"`
-	// The name of the Basic Endpoint.
+	// (String) The name of the Basic Endpoint.
 	BasicEndpointName pulumi.StringInput `pulumi:"basicEndpointName"`
-	// The address of the Basic Endpoint.
+	// (String) The address of the Basic Endpoint.
 	EndpointAddress pulumi.StringInput `pulumi:"endpointAddress"`
 	// The ID of the Basic Endpoint.
 	EndpointId pulumi.StringInput `pulumi:"endpointId"`
-	// The sub address of the Basic Endpoint.
+	// (String) The sub address of the Basic Endpoint.
 	EndpointSubAddress pulumi.StringInput `pulumi:"endpointSubAddress"`
-	// The sub address type of the Basic Endpoint.
+	// (String) The sub address type of the Basic Endpoint.
 	EndpointSubAddressType pulumi.StringInput `pulumi:"endpointSubAddressType"`
-	// The type of the Basic Endpoint.
+	// (String) The type of the Basic Endpoint.
 	EndpointType pulumi.StringInput `pulumi:"endpointType"`
-	// The zone id of the Basic Endpoint.
+	// (String) The zone id of the Basic Endpoint.
 	EndpointZoneId pulumi.StringInput `pulumi:"endpointZoneId"`
-	// The id of the Global Accelerator Basic Accelerate Ip Endpoint Relation. It formats as `<accelerator_id>:<accelerate_ip_id>:<endpoint_id>`.
+	// (String) The id of the Global Accelerator Basic Accelerate Ip Endpoint Relation. It formats as `<accelerator_id>:<accelerate_ip_id>:<endpoint_id>`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The address of the Basic Accelerate IP.
+	// (String) The address of the Basic Accelerate IP.
 	IpAddress pulumi.StringInput `pulumi:"ipAddress"`
-	// The status of the Global Accelerator Basic Accelerate Ip Endpoint Relation. Valid Value: `active`.
+	// The status of the Global Accelerator Basic Accelerate Ip Endpoint Relation. Valid Value: `active`. Valid values: `active`.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -3250,12 +3449,12 @@ func (o GetBasicAccelerateIpEndpointRelationsRelationOutput) AcceleratorId() pul
 	return o.ApplyT(func(v GetBasicAccelerateIpEndpointRelationsRelation) string { return v.AcceleratorId }).(pulumi.StringOutput)
 }
 
-// The name of the Basic Endpoint.
+// (String) The name of the Basic Endpoint.
 func (o GetBasicAccelerateIpEndpointRelationsRelationOutput) BasicEndpointName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBasicAccelerateIpEndpointRelationsRelation) string { return v.BasicEndpointName }).(pulumi.StringOutput)
 }
 
-// The address of the Basic Endpoint.
+// (String) The address of the Basic Endpoint.
 func (o GetBasicAccelerateIpEndpointRelationsRelationOutput) EndpointAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBasicAccelerateIpEndpointRelationsRelation) string { return v.EndpointAddress }).(pulumi.StringOutput)
 }
@@ -3265,37 +3464,37 @@ func (o GetBasicAccelerateIpEndpointRelationsRelationOutput) EndpointId() pulumi
 	return o.ApplyT(func(v GetBasicAccelerateIpEndpointRelationsRelation) string { return v.EndpointId }).(pulumi.StringOutput)
 }
 
-// The sub address of the Basic Endpoint.
+// (String) The sub address of the Basic Endpoint.
 func (o GetBasicAccelerateIpEndpointRelationsRelationOutput) EndpointSubAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBasicAccelerateIpEndpointRelationsRelation) string { return v.EndpointSubAddress }).(pulumi.StringOutput)
 }
 
-// The sub address type of the Basic Endpoint.
+// (String) The sub address type of the Basic Endpoint.
 func (o GetBasicAccelerateIpEndpointRelationsRelationOutput) EndpointSubAddressType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBasicAccelerateIpEndpointRelationsRelation) string { return v.EndpointSubAddressType }).(pulumi.StringOutput)
 }
 
-// The type of the Basic Endpoint.
+// (String) The type of the Basic Endpoint.
 func (o GetBasicAccelerateIpEndpointRelationsRelationOutput) EndpointType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBasicAccelerateIpEndpointRelationsRelation) string { return v.EndpointType }).(pulumi.StringOutput)
 }
 
-// The zone id of the Basic Endpoint.
+// (String) The zone id of the Basic Endpoint.
 func (o GetBasicAccelerateIpEndpointRelationsRelationOutput) EndpointZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBasicAccelerateIpEndpointRelationsRelation) string { return v.EndpointZoneId }).(pulumi.StringOutput)
 }
 
-// The id of the Global Accelerator Basic Accelerate Ip Endpoint Relation. It formats as `<accelerator_id>:<accelerate_ip_id>:<endpoint_id>`.
+// (String) The id of the Global Accelerator Basic Accelerate Ip Endpoint Relation. It formats as `<accelerator_id>:<accelerate_ip_id>:<endpoint_id>`.
 func (o GetBasicAccelerateIpEndpointRelationsRelationOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBasicAccelerateIpEndpointRelationsRelation) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The address of the Basic Accelerate IP.
+// (String) The address of the Basic Accelerate IP.
 func (o GetBasicAccelerateIpEndpointRelationsRelationOutput) IpAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBasicAccelerateIpEndpointRelationsRelation) string { return v.IpAddress }).(pulumi.StringOutput)
 }
 
-// The status of the Global Accelerator Basic Accelerate Ip Endpoint Relation. Valid Value: `active`.
+// The status of the Global Accelerator Basic Accelerate Ip Endpoint Relation. Valid Value: `active`. Valid values: `active`.
 func (o GetBasicAccelerateIpEndpointRelationsRelationOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBasicAccelerateIpEndpointRelationsRelation) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -3325,13 +3524,13 @@ type GetBasicAccelerateIpsIp struct {
 	AccelerateIpAddress string `pulumi:"accelerateIpAddress"`
 	// The id of the Basic Accelerate IP.
 	AccelerateIpId string `pulumi:"accelerateIpId"`
-	// The id of the Global Accelerator Basic Accelerator instance.
+	// (String) The id of the Global Accelerator Basic Accelerator instance.
 	AcceleratorId string `pulumi:"acceleratorId"`
-	// The id of the Basic Accelerate IP.
+	// (String) The id of the Basic Accelerate IP.
 	Id string `pulumi:"id"`
 	// The ID of the Basic Ip Set.
 	IpSetId string `pulumi:"ipSetId"`
-	// The status of the Global Accelerator Basic Accelerate IP instance. Valid Value: `active`, `binding`, `bound`, `unbinding`, `deleting`.
+	// The status of the Global Accelerator Basic Accelerate IP instance. Valid Value: `active`, `binding`, `bound`, `unbinding`, `deleting`. Valid values: `active`, `binding`, `bound`, `unbinding`, `deleting`.
 	Status string `pulumi:"status"`
 }
 
@@ -3351,13 +3550,13 @@ type GetBasicAccelerateIpsIpArgs struct {
 	AccelerateIpAddress pulumi.StringInput `pulumi:"accelerateIpAddress"`
 	// The id of the Basic Accelerate IP.
 	AccelerateIpId pulumi.StringInput `pulumi:"accelerateIpId"`
-	// The id of the Global Accelerator Basic Accelerator instance.
+	// (String) The id of the Global Accelerator Basic Accelerator instance.
 	AcceleratorId pulumi.StringInput `pulumi:"acceleratorId"`
-	// The id of the Basic Accelerate IP.
+	// (String) The id of the Basic Accelerate IP.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The ID of the Basic Ip Set.
 	IpSetId pulumi.StringInput `pulumi:"ipSetId"`
-	// The status of the Global Accelerator Basic Accelerate IP instance. Valid Value: `active`, `binding`, `bound`, `unbinding`, `deleting`.
+	// The status of the Global Accelerator Basic Accelerate IP instance. Valid Value: `active`, `binding`, `bound`, `unbinding`, `deleting`. Valid values: `active`, `binding`, `bound`, `unbinding`, `deleting`.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -3422,12 +3621,12 @@ func (o GetBasicAccelerateIpsIpOutput) AccelerateIpId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBasicAccelerateIpsIp) string { return v.AccelerateIpId }).(pulumi.StringOutput)
 }
 
-// The id of the Global Accelerator Basic Accelerator instance.
+// (String) The id of the Global Accelerator Basic Accelerator instance.
 func (o GetBasicAccelerateIpsIpOutput) AcceleratorId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBasicAccelerateIpsIp) string { return v.AcceleratorId }).(pulumi.StringOutput)
 }
 
-// The id of the Basic Accelerate IP.
+// (String) The id of the Basic Accelerate IP.
 func (o GetBasicAccelerateIpsIpOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBasicAccelerateIpsIp) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -3437,7 +3636,7 @@ func (o GetBasicAccelerateIpsIpOutput) IpSetId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBasicAccelerateIpsIp) string { return v.IpSetId }).(pulumi.StringOutput)
 }
 
-// The status of the Global Accelerator Basic Accelerate IP instance. Valid Value: `active`, `binding`, `bound`, `unbinding`, `deleting`.
+// The status of the Global Accelerator Basic Accelerate IP instance. Valid Value: `active`, `binding`, `bound`, `unbinding`, `deleting`. Valid values: `active`, `binding`, `bound`, `unbinding`, `deleting`.
 func (o GetBasicAccelerateIpsIpOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBasicAccelerateIpsIp) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -3468,31 +3667,31 @@ type GetBasicAcceleratorsAccelerator struct {
 	// - `CDT`: billed through Cloud Data Transfer (CDT) and based on data transfer.
 	// - `CDT95`: billed through CDT and based on the 95th percentile bandwidth. This bandwidth billing method is available only for users that are included in the whitelist.
 	BandwidthBillingType string `pulumi:"bandwidthBillingType"`
-	// The id of the Global Accelerator Basic Accelerator instance.
+	// (String) The id of the Global Accelerator Basic Accelerator instance.
 	BasicAcceleratorId string `pulumi:"basicAcceleratorId"`
-	// The name of the Global Accelerator Basic Accelerator instance.
+	// (String) The name of the Global Accelerator Basic Accelerator instance.
 	BasicAcceleratorName string `pulumi:"basicAcceleratorName"`
 	// The details about the basic bandwidth plan that is associated with the Global Accelerator Basic Accelerator instance.
 	BasicBandwidthPackages []GetBasicAcceleratorsAcceleratorBasicBandwidthPackage `pulumi:"basicBandwidthPackages"`
-	// The ID of the endpoint group that is associated with the Global Accelerator Basic Accelerator instance.
+	// (String) The ID of the endpoint group that is associated with the Global Accelerator Basic Accelerator instance.
 	BasicEndpointGroupId string `pulumi:"basicEndpointGroupId"`
-	// The ID of the acceleration region.
+	// (String) The ID of the acceleration region.
 	BasicIpSetId string `pulumi:"basicIpSetId"`
-	// The timestamp that indicates when the Global Accelerator Basic Accelerator instance was created.
+	// (Int) The timestamp that indicates when the Global Accelerator Basic Accelerator instance was created.
 	CreateTime int `pulumi:"createTime"`
-	// The details about the cross-region acceleration bandwidth plan that is associated with the Global Accelerator Basic Accelerator instance. **NOTE:** This array is returned only for Global Accelerator Basic Accelerator instances that are created on the International site.
+	// The details about the cross-region acceleration bandwidth plan that is associated with the Global Accelerator Basic Accelerator instance.
 	CrossDomainBandwidthPackages []GetBasicAcceleratorsAcceleratorCrossDomainBandwidthPackage `pulumi:"crossDomainBandwidthPackages"`
-	// The description of the Global Accelerator Basic Accelerator instance.
+	// (String) The description of the Global Accelerator Basic Accelerator instance.
 	Description string `pulumi:"description"`
-	// The timestamp that indicates when the Global Accelerator Basic Accelerator instance was expired.
+	// (Int) The timestamp that indicates when the Global Accelerator Basic Accelerator instance was expired.
 	ExpiredTime int `pulumi:"expiredTime"`
-	// The id of the Global Accelerator Basic Accelerator.
+	// (String) The id of the Global Accelerator Basic Accelerator.
 	Id string `pulumi:"id"`
-	// The billing method of the Global Accelerator Basic Accelerator instance.
+	// (String) The billing method of the Global Accelerator Basic Accelerator instance.
 	InstanceChargeType string `pulumi:"instanceChargeType"`
-	// The ID of the region where the Global Accelerator Basic Accelerator instance is deployed.
+	// (String) The ID of the region where the Global Accelerator Basic Accelerator instance is deployed.
 	RegionId string `pulumi:"regionId"`
-	// The status of the Global Accelerator Basic Accelerator instance. Valid Value: `init`, `active`, `configuring`, `binding`, `unbinding`, `deleting`, `finacialLocked`.
+	// The status of the Global Accelerator Basic Accelerator instance. Valid Value: `init`, `active`, `configuring`, `binding`, `unbinding`, `deleting`, `finacialLocked`. Valid values: `init`, `active`, `configuring`, `binding`, `unbinding`, `deleting`, `finacialLocked`.
 	Status string `pulumi:"status"`
 }
 
@@ -3513,31 +3712,31 @@ type GetBasicAcceleratorsAcceleratorArgs struct {
 	// - `CDT`: billed through Cloud Data Transfer (CDT) and based on data transfer.
 	// - `CDT95`: billed through CDT and based on the 95th percentile bandwidth. This bandwidth billing method is available only for users that are included in the whitelist.
 	BandwidthBillingType pulumi.StringInput `pulumi:"bandwidthBillingType"`
-	// The id of the Global Accelerator Basic Accelerator instance.
+	// (String) The id of the Global Accelerator Basic Accelerator instance.
 	BasicAcceleratorId pulumi.StringInput `pulumi:"basicAcceleratorId"`
-	// The name of the Global Accelerator Basic Accelerator instance.
+	// (String) The name of the Global Accelerator Basic Accelerator instance.
 	BasicAcceleratorName pulumi.StringInput `pulumi:"basicAcceleratorName"`
 	// The details about the basic bandwidth plan that is associated with the Global Accelerator Basic Accelerator instance.
 	BasicBandwidthPackages GetBasicAcceleratorsAcceleratorBasicBandwidthPackageArrayInput `pulumi:"basicBandwidthPackages"`
-	// The ID of the endpoint group that is associated with the Global Accelerator Basic Accelerator instance.
+	// (String) The ID of the endpoint group that is associated with the Global Accelerator Basic Accelerator instance.
 	BasicEndpointGroupId pulumi.StringInput `pulumi:"basicEndpointGroupId"`
-	// The ID of the acceleration region.
+	// (String) The ID of the acceleration region.
 	BasicIpSetId pulumi.StringInput `pulumi:"basicIpSetId"`
-	// The timestamp that indicates when the Global Accelerator Basic Accelerator instance was created.
+	// (Int) The timestamp that indicates when the Global Accelerator Basic Accelerator instance was created.
 	CreateTime pulumi.IntInput `pulumi:"createTime"`
-	// The details about the cross-region acceleration bandwidth plan that is associated with the Global Accelerator Basic Accelerator instance. **NOTE:** This array is returned only for Global Accelerator Basic Accelerator instances that are created on the International site.
+	// The details about the cross-region acceleration bandwidth plan that is associated with the Global Accelerator Basic Accelerator instance.
 	CrossDomainBandwidthPackages GetBasicAcceleratorsAcceleratorCrossDomainBandwidthPackageArrayInput `pulumi:"crossDomainBandwidthPackages"`
-	// The description of the Global Accelerator Basic Accelerator instance.
+	// (String) The description of the Global Accelerator Basic Accelerator instance.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The timestamp that indicates when the Global Accelerator Basic Accelerator instance was expired.
+	// (Int) The timestamp that indicates when the Global Accelerator Basic Accelerator instance was expired.
 	ExpiredTime pulumi.IntInput `pulumi:"expiredTime"`
-	// The id of the Global Accelerator Basic Accelerator.
+	// (String) The id of the Global Accelerator Basic Accelerator.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The billing method of the Global Accelerator Basic Accelerator instance.
+	// (String) The billing method of the Global Accelerator Basic Accelerator instance.
 	InstanceChargeType pulumi.StringInput `pulumi:"instanceChargeType"`
-	// The ID of the region where the Global Accelerator Basic Accelerator instance is deployed.
+	// (String) The ID of the region where the Global Accelerator Basic Accelerator instance is deployed.
 	RegionId pulumi.StringInput `pulumi:"regionId"`
-	// The status of the Global Accelerator Basic Accelerator instance. Valid Value: `init`, `active`, `configuring`, `binding`, `unbinding`, `deleting`, `finacialLocked`.
+	// The status of the Global Accelerator Basic Accelerator instance. Valid Value: `init`, `active`, `configuring`, `binding`, `unbinding`, `deleting`, `finacialLocked`. Valid values: `init`, `active`, `configuring`, `binding`, `unbinding`, `deleting`, `finacialLocked`.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -3600,12 +3799,12 @@ func (o GetBasicAcceleratorsAcceleratorOutput) BandwidthBillingType() pulumi.Str
 	return o.ApplyT(func(v GetBasicAcceleratorsAccelerator) string { return v.BandwidthBillingType }).(pulumi.StringOutput)
 }
 
-// The id of the Global Accelerator Basic Accelerator instance.
+// (String) The id of the Global Accelerator Basic Accelerator instance.
 func (o GetBasicAcceleratorsAcceleratorOutput) BasicAcceleratorId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBasicAcceleratorsAccelerator) string { return v.BasicAcceleratorId }).(pulumi.StringOutput)
 }
 
-// The name of the Global Accelerator Basic Accelerator instance.
+// (String) The name of the Global Accelerator Basic Accelerator instance.
 func (o GetBasicAcceleratorsAcceleratorOutput) BasicAcceleratorName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBasicAcceleratorsAccelerator) string { return v.BasicAcceleratorName }).(pulumi.StringOutput)
 }
@@ -3617,54 +3816,54 @@ func (o GetBasicAcceleratorsAcceleratorOutput) BasicBandwidthPackages() GetBasic
 	}).(GetBasicAcceleratorsAcceleratorBasicBandwidthPackageArrayOutput)
 }
 
-// The ID of the endpoint group that is associated with the Global Accelerator Basic Accelerator instance.
+// (String) The ID of the endpoint group that is associated with the Global Accelerator Basic Accelerator instance.
 func (o GetBasicAcceleratorsAcceleratorOutput) BasicEndpointGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBasicAcceleratorsAccelerator) string { return v.BasicEndpointGroupId }).(pulumi.StringOutput)
 }
 
-// The ID of the acceleration region.
+// (String) The ID of the acceleration region.
 func (o GetBasicAcceleratorsAcceleratorOutput) BasicIpSetId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBasicAcceleratorsAccelerator) string { return v.BasicIpSetId }).(pulumi.StringOutput)
 }
 
-// The timestamp that indicates when the Global Accelerator Basic Accelerator instance was created.
+// (Int) The timestamp that indicates when the Global Accelerator Basic Accelerator instance was created.
 func (o GetBasicAcceleratorsAcceleratorOutput) CreateTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetBasicAcceleratorsAccelerator) int { return v.CreateTime }).(pulumi.IntOutput)
 }
 
-// The details about the cross-region acceleration bandwidth plan that is associated with the Global Accelerator Basic Accelerator instance. **NOTE:** This array is returned only for Global Accelerator Basic Accelerator instances that are created on the International site.
+// The details about the cross-region acceleration bandwidth plan that is associated with the Global Accelerator Basic Accelerator instance.
 func (o GetBasicAcceleratorsAcceleratorOutput) CrossDomainBandwidthPackages() GetBasicAcceleratorsAcceleratorCrossDomainBandwidthPackageArrayOutput {
 	return o.ApplyT(func(v GetBasicAcceleratorsAccelerator) []GetBasicAcceleratorsAcceleratorCrossDomainBandwidthPackage {
 		return v.CrossDomainBandwidthPackages
 	}).(GetBasicAcceleratorsAcceleratorCrossDomainBandwidthPackageArrayOutput)
 }
 
-// The description of the Global Accelerator Basic Accelerator instance.
+// (String) The description of the Global Accelerator Basic Accelerator instance.
 func (o GetBasicAcceleratorsAcceleratorOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBasicAcceleratorsAccelerator) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The timestamp that indicates when the Global Accelerator Basic Accelerator instance was expired.
+// (Int) The timestamp that indicates when the Global Accelerator Basic Accelerator instance was expired.
 func (o GetBasicAcceleratorsAcceleratorOutput) ExpiredTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetBasicAcceleratorsAccelerator) int { return v.ExpiredTime }).(pulumi.IntOutput)
 }
 
-// The id of the Global Accelerator Basic Accelerator.
+// (String) The id of the Global Accelerator Basic Accelerator.
 func (o GetBasicAcceleratorsAcceleratorOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBasicAcceleratorsAccelerator) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The billing method of the Global Accelerator Basic Accelerator instance.
+// (String) The billing method of the Global Accelerator Basic Accelerator instance.
 func (o GetBasicAcceleratorsAcceleratorOutput) InstanceChargeType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBasicAcceleratorsAccelerator) string { return v.InstanceChargeType }).(pulumi.StringOutput)
 }
 
-// The ID of the region where the Global Accelerator Basic Accelerator instance is deployed.
+// (String) The ID of the region where the Global Accelerator Basic Accelerator instance is deployed.
 func (o GetBasicAcceleratorsAcceleratorOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBasicAcceleratorsAccelerator) string { return v.RegionId }).(pulumi.StringOutput)
 }
 
-// The status of the Global Accelerator Basic Accelerator instance. Valid Value: `init`, `active`, `configuring`, `binding`, `unbinding`, `deleting`, `finacialLocked`.
+// The status of the Global Accelerator Basic Accelerator instance. Valid Value: `init`, `active`, `configuring`, `binding`, `unbinding`, `deleting`, `finacialLocked`. Valid values: `init`, `active`, `configuring`, `binding`, `unbinding`, `deleting`, `finacialLocked`.
 func (o GetBasicAcceleratorsAcceleratorOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBasicAcceleratorsAccelerator) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -3690,11 +3889,11 @@ func (o GetBasicAcceleratorsAcceleratorArrayOutput) Index(i pulumi.IntInput) Get
 }
 
 type GetBasicAcceleratorsAcceleratorBasicBandwidthPackage struct {
-	// The bandwidth value of the cross-region acceleration bandwidth plan. Unit: Mbit/s.
+	// (Int) The bandwidth value of the cross-region acceleration bandwidth plan. Unit: Mbit/s.
 	Bandwidth int `pulumi:"bandwidth"`
-	// The type of the bandwidth that is provided by the basic bandwidth plan.
+	// (String) The type of the bandwidth that is provided by the basic bandwidth plan.
 	BandwidthType string `pulumi:"bandwidthType"`
-	// The ID of the cross-region acceleration bandwidth plan.
+	// (String) The ID of the cross-region acceleration bandwidth plan.
 	InstanceId string `pulumi:"instanceId"`
 }
 
@@ -3710,11 +3909,11 @@ type GetBasicAcceleratorsAcceleratorBasicBandwidthPackageInput interface {
 }
 
 type GetBasicAcceleratorsAcceleratorBasicBandwidthPackageArgs struct {
-	// The bandwidth value of the cross-region acceleration bandwidth plan. Unit: Mbit/s.
+	// (Int) The bandwidth value of the cross-region acceleration bandwidth plan. Unit: Mbit/s.
 	Bandwidth pulumi.IntInput `pulumi:"bandwidth"`
-	// The type of the bandwidth that is provided by the basic bandwidth plan.
+	// (String) The type of the bandwidth that is provided by the basic bandwidth plan.
 	BandwidthType pulumi.StringInput `pulumi:"bandwidthType"`
-	// The ID of the cross-region acceleration bandwidth plan.
+	// (String) The ID of the cross-region acceleration bandwidth plan.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
 }
 
@@ -3769,17 +3968,17 @@ func (o GetBasicAcceleratorsAcceleratorBasicBandwidthPackageOutput) ToGetBasicAc
 	return o
 }
 
-// The bandwidth value of the cross-region acceleration bandwidth plan. Unit: Mbit/s.
+// (Int) The bandwidth value of the cross-region acceleration bandwidth plan. Unit: Mbit/s.
 func (o GetBasicAcceleratorsAcceleratorBasicBandwidthPackageOutput) Bandwidth() pulumi.IntOutput {
 	return o.ApplyT(func(v GetBasicAcceleratorsAcceleratorBasicBandwidthPackage) int { return v.Bandwidth }).(pulumi.IntOutput)
 }
 
-// The type of the bandwidth that is provided by the basic bandwidth plan.
+// (String) The type of the bandwidth that is provided by the basic bandwidth plan.
 func (o GetBasicAcceleratorsAcceleratorBasicBandwidthPackageOutput) BandwidthType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBasicAcceleratorsAcceleratorBasicBandwidthPackage) string { return v.BandwidthType }).(pulumi.StringOutput)
 }
 
-// The ID of the cross-region acceleration bandwidth plan.
+// (String) The ID of the cross-region acceleration bandwidth plan.
 func (o GetBasicAcceleratorsAcceleratorBasicBandwidthPackageOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBasicAcceleratorsAcceleratorBasicBandwidthPackage) string { return v.InstanceId }).(pulumi.StringOutput)
 }
@@ -3805,9 +4004,9 @@ func (o GetBasicAcceleratorsAcceleratorBasicBandwidthPackageArrayOutput) Index(i
 }
 
 type GetBasicAcceleratorsAcceleratorCrossDomainBandwidthPackage struct {
-	// The bandwidth value of the cross-region acceleration bandwidth plan. Unit: Mbit/s.
+	// (Int) The bandwidth value of the cross-region acceleration bandwidth plan. Unit: Mbit/s.
 	Bandwidth int `pulumi:"bandwidth"`
-	// The ID of the cross-region acceleration bandwidth plan.
+	// (String) The ID of the cross-region acceleration bandwidth plan.
 	InstanceId string `pulumi:"instanceId"`
 }
 
@@ -3823,9 +4022,9 @@ type GetBasicAcceleratorsAcceleratorCrossDomainBandwidthPackageInput interface {
 }
 
 type GetBasicAcceleratorsAcceleratorCrossDomainBandwidthPackageArgs struct {
-	// The bandwidth value of the cross-region acceleration bandwidth plan. Unit: Mbit/s.
+	// (Int) The bandwidth value of the cross-region acceleration bandwidth plan. Unit: Mbit/s.
 	Bandwidth pulumi.IntInput `pulumi:"bandwidth"`
-	// The ID of the cross-region acceleration bandwidth plan.
+	// (String) The ID of the cross-region acceleration bandwidth plan.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
 }
 
@@ -3880,12 +4079,12 @@ func (o GetBasicAcceleratorsAcceleratorCrossDomainBandwidthPackageOutput) ToGetB
 	return o
 }
 
-// The bandwidth value of the cross-region acceleration bandwidth plan. Unit: Mbit/s.
+// (Int) The bandwidth value of the cross-region acceleration bandwidth plan. Unit: Mbit/s.
 func (o GetBasicAcceleratorsAcceleratorCrossDomainBandwidthPackageOutput) Bandwidth() pulumi.IntOutput {
 	return o.ApplyT(func(v GetBasicAcceleratorsAcceleratorCrossDomainBandwidthPackage) int { return v.Bandwidth }).(pulumi.IntOutput)
 }
 
-// The ID of the cross-region acceleration bandwidth plan.
+// (String) The ID of the cross-region acceleration bandwidth plan.
 func (o GetBasicAcceleratorsAcceleratorCrossDomainBandwidthPackageOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBasicAcceleratorsAcceleratorCrossDomainBandwidthPackage) string { return v.InstanceId }).(pulumi.StringOutput)
 }
@@ -3911,27 +4110,27 @@ func (o GetBasicAcceleratorsAcceleratorCrossDomainBandwidthPackageArrayOutput) I
 }
 
 type GetBasicEndpointsEndpoint struct {
-	// The ID of the Global Accelerator Basic Accelerator instance.
+	// (String) The ID of the Global Accelerator Basic Accelerator instance.
 	AcceleratorId string `pulumi:"acceleratorId"`
-	// The name of the Basic Endpoint.
+	// (String) The name of the Basic Endpoint.
 	BasicEndpointName string `pulumi:"basicEndpointName"`
-	// The address of the Basic Endpoint.
+	// (String) The address of the Basic Endpoint.
 	EndpointAddress string `pulumi:"endpointAddress"`
 	// The ID of the Basic Endpoint Group.
 	EndpointGroupId string `pulumi:"endpointGroupId"`
 	// The ID of the Basic Endpoint.
 	EndpointId string `pulumi:"endpointId"`
-	// The sub address of the Basic Endpoint.
+	// (String) The sub address of the Basic Endpoint.
 	EndpointSubAddress string `pulumi:"endpointSubAddress"`
-	// The sub address type of the Basic Endpoint.
+	// (String) The sub address type of the Basic Endpoint.
 	EndpointSubAddressType string `pulumi:"endpointSubAddressType"`
 	// The type of the Basic Endpoint. Valid values: `ENI`, `SLB`, `ECS` and `NLB`.
 	EndpointType string `pulumi:"endpointType"`
-	// The zone id of the Basic Endpoint.
+	// (String) The zone id of the Basic Endpoint.
 	EndpointZoneId string `pulumi:"endpointZoneId"`
-	// The id of the Global Accelerator Basic Endpoint. It formats as `<endpoint_group_id>:<endpoint_id>`.
+	// (String) The id of the Global Accelerator Basic Endpoint. It formats as `<endpoint_group_id>:<endpoint_id>`.
 	Id string `pulumi:"id"`
-	// The status of the Global Accelerator Basic Endpoint. Valid Value: `init`, `active`, `updating`, `binding`, `unbinding`, `deleting`, `bound`.
+	// The status of the Global Accelerator Basic Endpoint. Valid Value: `init`, `active`, `updating`, `binding`, `unbinding`, `deleting`, `bound`. Valid values: `init`, `active`, `updating`, `binding`, `unbinding`, `deleting`, `bound`.
 	Status string `pulumi:"status"`
 }
 
@@ -3947,27 +4146,27 @@ type GetBasicEndpointsEndpointInput interface {
 }
 
 type GetBasicEndpointsEndpointArgs struct {
-	// The ID of the Global Accelerator Basic Accelerator instance.
+	// (String) The ID of the Global Accelerator Basic Accelerator instance.
 	AcceleratorId pulumi.StringInput `pulumi:"acceleratorId"`
-	// The name of the Basic Endpoint.
+	// (String) The name of the Basic Endpoint.
 	BasicEndpointName pulumi.StringInput `pulumi:"basicEndpointName"`
-	// The address of the Basic Endpoint.
+	// (String) The address of the Basic Endpoint.
 	EndpointAddress pulumi.StringInput `pulumi:"endpointAddress"`
 	// The ID of the Basic Endpoint Group.
 	EndpointGroupId pulumi.StringInput `pulumi:"endpointGroupId"`
 	// The ID of the Basic Endpoint.
 	EndpointId pulumi.StringInput `pulumi:"endpointId"`
-	// The sub address of the Basic Endpoint.
+	// (String) The sub address of the Basic Endpoint.
 	EndpointSubAddress pulumi.StringInput `pulumi:"endpointSubAddress"`
-	// The sub address type of the Basic Endpoint.
+	// (String) The sub address type of the Basic Endpoint.
 	EndpointSubAddressType pulumi.StringInput `pulumi:"endpointSubAddressType"`
 	// The type of the Basic Endpoint. Valid values: `ENI`, `SLB`, `ECS` and `NLB`.
 	EndpointType pulumi.StringInput `pulumi:"endpointType"`
-	// The zone id of the Basic Endpoint.
+	// (String) The zone id of the Basic Endpoint.
 	EndpointZoneId pulumi.StringInput `pulumi:"endpointZoneId"`
-	// The id of the Global Accelerator Basic Endpoint. It formats as `<endpoint_group_id>:<endpoint_id>`.
+	// (String) The id of the Global Accelerator Basic Endpoint. It formats as `<endpoint_group_id>:<endpoint_id>`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The status of the Global Accelerator Basic Endpoint. Valid Value: `init`, `active`, `updating`, `binding`, `unbinding`, `deleting`, `bound`.
+	// The status of the Global Accelerator Basic Endpoint. Valid Value: `init`, `active`, `updating`, `binding`, `unbinding`, `deleting`, `bound`. Valid values: `init`, `active`, `updating`, `binding`, `unbinding`, `deleting`, `bound`.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -4022,17 +4221,17 @@ func (o GetBasicEndpointsEndpointOutput) ToGetBasicEndpointsEndpointOutputWithCo
 	return o
 }
 
-// The ID of the Global Accelerator Basic Accelerator instance.
+// (String) The ID of the Global Accelerator Basic Accelerator instance.
 func (o GetBasicEndpointsEndpointOutput) AcceleratorId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBasicEndpointsEndpoint) string { return v.AcceleratorId }).(pulumi.StringOutput)
 }
 
-// The name of the Basic Endpoint.
+// (String) The name of the Basic Endpoint.
 func (o GetBasicEndpointsEndpointOutput) BasicEndpointName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBasicEndpointsEndpoint) string { return v.BasicEndpointName }).(pulumi.StringOutput)
 }
 
-// The address of the Basic Endpoint.
+// (String) The address of the Basic Endpoint.
 func (o GetBasicEndpointsEndpointOutput) EndpointAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBasicEndpointsEndpoint) string { return v.EndpointAddress }).(pulumi.StringOutput)
 }
@@ -4047,12 +4246,12 @@ func (o GetBasicEndpointsEndpointOutput) EndpointId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBasicEndpointsEndpoint) string { return v.EndpointId }).(pulumi.StringOutput)
 }
 
-// The sub address of the Basic Endpoint.
+// (String) The sub address of the Basic Endpoint.
 func (o GetBasicEndpointsEndpointOutput) EndpointSubAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBasicEndpointsEndpoint) string { return v.EndpointSubAddress }).(pulumi.StringOutput)
 }
 
-// The sub address type of the Basic Endpoint.
+// (String) The sub address type of the Basic Endpoint.
 func (o GetBasicEndpointsEndpointOutput) EndpointSubAddressType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBasicEndpointsEndpoint) string { return v.EndpointSubAddressType }).(pulumi.StringOutput)
 }
@@ -4062,17 +4261,17 @@ func (o GetBasicEndpointsEndpointOutput) EndpointType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBasicEndpointsEndpoint) string { return v.EndpointType }).(pulumi.StringOutput)
 }
 
-// The zone id of the Basic Endpoint.
+// (String) The zone id of the Basic Endpoint.
 func (o GetBasicEndpointsEndpointOutput) EndpointZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBasicEndpointsEndpoint) string { return v.EndpointZoneId }).(pulumi.StringOutput)
 }
 
-// The id of the Global Accelerator Basic Endpoint. It formats as `<endpoint_group_id>:<endpoint_id>`.
+// (String) The id of the Global Accelerator Basic Endpoint. It formats as `<endpoint_group_id>:<endpoint_id>`.
 func (o GetBasicEndpointsEndpointOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBasicEndpointsEndpoint) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The status of the Global Accelerator Basic Endpoint. Valid Value: `init`, `active`, `updating`, `binding`, `unbinding`, `deleting`, `bound`.
+// The status of the Global Accelerator Basic Endpoint. Valid Value: `init`, `active`, `updating`, `binding`, `unbinding`, `deleting`, `bound`. Valid values: `init`, `active`, `updating`, `binding`, `unbinding`, `deleting`, `bound`.
 func (o GetBasicEndpointsEndpointOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBasicEndpointsEndpoint) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -4100,13 +4299,13 @@ func (o GetBasicEndpointsEndpointArrayOutput) Index(i pulumi.IntInput) GetBasicE
 type GetCustomRoutingEndpointGroupDestinationsCustomRoutingEndpointGroupDestination struct {
 	// The ID of the GA instance.
 	AcceleratorId string `pulumi:"acceleratorId"`
-	// The ID of the Custom Routing Endpoint Group Destination.
+	// (String) The ID of the Custom Routing Endpoint Group Destination.
 	CustomRoutingEndpointGroupDestinationId string `pulumi:"customRoutingEndpointGroupDestinationId"`
 	// The ID of the endpoint group.
 	EndpointGroupId string `pulumi:"endpointGroupId"`
 	// The start port of the backend service port range of the endpoint group. The `fromPort` value must be smaller than or equal to the `toPort` value. Valid values: `1` to `65499`.
 	FromPort int `pulumi:"fromPort"`
-	// The id of the Global Accelerator Custom Routing Endpoint Group Destination. It formats as `<endpoint_group_id>:<custom_routing_endpoint_group_destination_id>`.
+	// (String) The id of the Global Accelerator Custom Routing Endpoint Group Destination. It formats as `<endpoint_group_id>:<custom_routing_endpoint_group_destination_id>`.
 	Id string `pulumi:"id"`
 	// The ID of the listener.
 	ListenerId string `pulumi:"listenerId"`
@@ -4130,13 +4329,13 @@ type GetCustomRoutingEndpointGroupDestinationsCustomRoutingEndpointGroupDestinat
 type GetCustomRoutingEndpointGroupDestinationsCustomRoutingEndpointGroupDestinationArgs struct {
 	// The ID of the GA instance.
 	AcceleratorId pulumi.StringInput `pulumi:"acceleratorId"`
-	// The ID of the Custom Routing Endpoint Group Destination.
+	// (String) The ID of the Custom Routing Endpoint Group Destination.
 	CustomRoutingEndpointGroupDestinationId pulumi.StringInput `pulumi:"customRoutingEndpointGroupDestinationId"`
 	// The ID of the endpoint group.
 	EndpointGroupId pulumi.StringInput `pulumi:"endpointGroupId"`
 	// The start port of the backend service port range of the endpoint group. The `fromPort` value must be smaller than or equal to the `toPort` value. Valid values: `1` to `65499`.
 	FromPort pulumi.IntInput `pulumi:"fromPort"`
-	// The id of the Global Accelerator Custom Routing Endpoint Group Destination. It formats as `<endpoint_group_id>:<custom_routing_endpoint_group_destination_id>`.
+	// (String) The id of the Global Accelerator Custom Routing Endpoint Group Destination. It formats as `<endpoint_group_id>:<custom_routing_endpoint_group_destination_id>`.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The ID of the listener.
 	ListenerId pulumi.StringInput `pulumi:"listenerId"`
@@ -4204,7 +4403,7 @@ func (o GetCustomRoutingEndpointGroupDestinationsCustomRoutingEndpointGroupDesti
 	}).(pulumi.StringOutput)
 }
 
-// The ID of the Custom Routing Endpoint Group Destination.
+// (String) The ID of the Custom Routing Endpoint Group Destination.
 func (o GetCustomRoutingEndpointGroupDestinationsCustomRoutingEndpointGroupDestinationOutput) CustomRoutingEndpointGroupDestinationId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCustomRoutingEndpointGroupDestinationsCustomRoutingEndpointGroupDestination) string {
 		return v.CustomRoutingEndpointGroupDestinationId
@@ -4225,7 +4424,7 @@ func (o GetCustomRoutingEndpointGroupDestinationsCustomRoutingEndpointGroupDesti
 	}).(pulumi.IntOutput)
 }
 
-// The id of the Global Accelerator Custom Routing Endpoint Group Destination. It formats as `<endpoint_group_id>:<custom_routing_endpoint_group_destination_id>`.
+// (String) The id of the Global Accelerator Custom Routing Endpoint Group Destination. It formats as `<endpoint_group_id>:<custom_routing_endpoint_group_destination_id>`.
 func (o GetCustomRoutingEndpointGroupDestinationsCustomRoutingEndpointGroupDestinationOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCustomRoutingEndpointGroupDestinationsCustomRoutingEndpointGroupDestination) string {
 		return v.Id
@@ -4276,19 +4475,19 @@ func (o GetCustomRoutingEndpointGroupDestinationsCustomRoutingEndpointGroupDesti
 type GetCustomRoutingEndpointGroupsGroup struct {
 	// The ID of the GA instance.
 	AcceleratorId string `pulumi:"acceleratorId"`
-	// The name of the endpoint group.
+	// (String) The name of the endpoint group.
 	CustomRoutingEndpointGroupName string `pulumi:"customRoutingEndpointGroupName"`
-	// The description of the endpoint group.
+	// (String) The description of the endpoint group.
 	Description string `pulumi:"description"`
 	// The ID of the endpoint group.
 	EndpointGroupId string `pulumi:"endpointGroupId"`
-	// The list of endpoint group IP addresses.
+	// (List) The list of endpoint group IP addresses.
 	EndpointGroupIpLists []string `pulumi:"endpointGroupIpLists"`
-	// The ID of the region where the endpoint group is created.
+	// (String) The ID of the region where the endpoint group is created.
 	EndpointGroupRegion string `pulumi:"endpointGroupRegion"`
-	// The endpoint group IP addresses to be confirmed after the GA instance is upgraded.
+	// (List) The endpoint group IP addresses to be confirmed after the GA instance is upgraded.
 	EndpointGroupUnconfirmedIpLists []string `pulumi:"endpointGroupUnconfirmedIpLists"`
-	// The id of the Custom Routing Endpoint Group.
+	// (String) The id of the Custom Routing Endpoint Group.
 	Id string `pulumi:"id"`
 	// The ID of the custom routing listener.
 	ListenerId string `pulumi:"listenerId"`
@@ -4310,19 +4509,19 @@ type GetCustomRoutingEndpointGroupsGroupInput interface {
 type GetCustomRoutingEndpointGroupsGroupArgs struct {
 	// The ID of the GA instance.
 	AcceleratorId pulumi.StringInput `pulumi:"acceleratorId"`
-	// The name of the endpoint group.
+	// (String) The name of the endpoint group.
 	CustomRoutingEndpointGroupName pulumi.StringInput `pulumi:"customRoutingEndpointGroupName"`
-	// The description of the endpoint group.
+	// (String) The description of the endpoint group.
 	Description pulumi.StringInput `pulumi:"description"`
 	// The ID of the endpoint group.
 	EndpointGroupId pulumi.StringInput `pulumi:"endpointGroupId"`
-	// The list of endpoint group IP addresses.
+	// (List) The list of endpoint group IP addresses.
 	EndpointGroupIpLists pulumi.StringArrayInput `pulumi:"endpointGroupIpLists"`
-	// The ID of the region where the endpoint group is created.
+	// (String) The ID of the region where the endpoint group is created.
 	EndpointGroupRegion pulumi.StringInput `pulumi:"endpointGroupRegion"`
-	// The endpoint group IP addresses to be confirmed after the GA instance is upgraded.
+	// (List) The endpoint group IP addresses to be confirmed after the GA instance is upgraded.
 	EndpointGroupUnconfirmedIpLists pulumi.StringArrayInput `pulumi:"endpointGroupUnconfirmedIpLists"`
-	// The id of the Custom Routing Endpoint Group.
+	// (String) The id of the Custom Routing Endpoint Group.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The ID of the custom routing listener.
 	ListenerId pulumi.StringInput `pulumi:"listenerId"`
@@ -4386,12 +4585,12 @@ func (o GetCustomRoutingEndpointGroupsGroupOutput) AcceleratorId() pulumi.String
 	return o.ApplyT(func(v GetCustomRoutingEndpointGroupsGroup) string { return v.AcceleratorId }).(pulumi.StringOutput)
 }
 
-// The name of the endpoint group.
+// (String) The name of the endpoint group.
 func (o GetCustomRoutingEndpointGroupsGroupOutput) CustomRoutingEndpointGroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCustomRoutingEndpointGroupsGroup) string { return v.CustomRoutingEndpointGroupName }).(pulumi.StringOutput)
 }
 
-// The description of the endpoint group.
+// (String) The description of the endpoint group.
 func (o GetCustomRoutingEndpointGroupsGroupOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCustomRoutingEndpointGroupsGroup) string { return v.Description }).(pulumi.StringOutput)
 }
@@ -4401,22 +4600,22 @@ func (o GetCustomRoutingEndpointGroupsGroupOutput) EndpointGroupId() pulumi.Stri
 	return o.ApplyT(func(v GetCustomRoutingEndpointGroupsGroup) string { return v.EndpointGroupId }).(pulumi.StringOutput)
 }
 
-// The list of endpoint group IP addresses.
+// (List) The list of endpoint group IP addresses.
 func (o GetCustomRoutingEndpointGroupsGroupOutput) EndpointGroupIpLists() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetCustomRoutingEndpointGroupsGroup) []string { return v.EndpointGroupIpLists }).(pulumi.StringArrayOutput)
 }
 
-// The ID of the region where the endpoint group is created.
+// (String) The ID of the region where the endpoint group is created.
 func (o GetCustomRoutingEndpointGroupsGroupOutput) EndpointGroupRegion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCustomRoutingEndpointGroupsGroup) string { return v.EndpointGroupRegion }).(pulumi.StringOutput)
 }
 
-// The endpoint group IP addresses to be confirmed after the GA instance is upgraded.
+// (List) The endpoint group IP addresses to be confirmed after the GA instance is upgraded.
 func (o GetCustomRoutingEndpointGroupsGroupOutput) EndpointGroupUnconfirmedIpLists() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetCustomRoutingEndpointGroupsGroup) []string { return v.EndpointGroupUnconfirmedIpLists }).(pulumi.StringArrayOutput)
 }
 
-// The id of the Custom Routing Endpoint Group.
+// (String) The id of the Custom Routing Endpoint Group.
 func (o GetCustomRoutingEndpointGroupsGroupOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCustomRoutingEndpointGroupsGroup) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -4456,13 +4655,13 @@ type GetCustomRoutingEndpointTrafficPoliciesCustomRoutingEndpointTrafficPolicy s
 	AcceleratorId string `pulumi:"acceleratorId"`
 	// The IP addresses of the traffic policies.
 	Address string `pulumi:"address"`
-	// The ID of the Custom Routing Endpoint Traffic Policy.
+	// (String) The ID of the Custom Routing Endpoint Traffic Policy.
 	CustomRoutingEndpointTrafficPolicyId string `pulumi:"customRoutingEndpointTrafficPolicyId"`
 	// The ID of the endpoint group to which the traffic policies belong.
 	EndpointGroupId string `pulumi:"endpointGroupId"`
 	// The ID of the endpoint to which the traffic policies belong.
 	EndpointId string `pulumi:"endpointId"`
-	// The id of the Global Accelerator Custom Routing Endpoint Traffic Policy. It formats as `<endpoint_id>:<custom_routing_endpoint_traffic_policy_id>`.
+	// (String) The id of the Global Accelerator Custom Routing Endpoint Traffic Policy. It formats as `<endpoint_id>:<custom_routing_endpoint_traffic_policy_id>`.
 	Id string `pulumi:"id"`
 	// The ID of the listener to which the traffic policies belong.
 	ListenerId string `pulumi:"listenerId"`
@@ -4486,13 +4685,13 @@ type GetCustomRoutingEndpointTrafficPoliciesCustomRoutingEndpointTrafficPolicyAr
 	AcceleratorId pulumi.StringInput `pulumi:"acceleratorId"`
 	// The IP addresses of the traffic policies.
 	Address pulumi.StringInput `pulumi:"address"`
-	// The ID of the Custom Routing Endpoint Traffic Policy.
+	// (String) The ID of the Custom Routing Endpoint Traffic Policy.
 	CustomRoutingEndpointTrafficPolicyId pulumi.StringInput `pulumi:"customRoutingEndpointTrafficPolicyId"`
 	// The ID of the endpoint group to which the traffic policies belong.
 	EndpointGroupId pulumi.StringInput `pulumi:"endpointGroupId"`
 	// The ID of the endpoint to which the traffic policies belong.
 	EndpointId pulumi.StringInput `pulumi:"endpointId"`
-	// The id of the Global Accelerator Custom Routing Endpoint Traffic Policy. It formats as `<endpoint_id>:<custom_routing_endpoint_traffic_policy_id>`.
+	// (String) The id of the Global Accelerator Custom Routing Endpoint Traffic Policy. It formats as `<endpoint_id>:<custom_routing_endpoint_traffic_policy_id>`.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The ID of the listener to which the traffic policies belong.
 	ListenerId pulumi.StringInput `pulumi:"listenerId"`
@@ -4565,7 +4764,7 @@ func (o GetCustomRoutingEndpointTrafficPoliciesCustomRoutingEndpointTrafficPolic
 	}).(pulumi.StringOutput)
 }
 
-// The ID of the Custom Routing Endpoint Traffic Policy.
+// (String) The ID of the Custom Routing Endpoint Traffic Policy.
 func (o GetCustomRoutingEndpointTrafficPoliciesCustomRoutingEndpointTrafficPolicyOutput) CustomRoutingEndpointTrafficPolicyId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCustomRoutingEndpointTrafficPoliciesCustomRoutingEndpointTrafficPolicy) string {
 		return v.CustomRoutingEndpointTrafficPolicyId
@@ -4586,7 +4785,7 @@ func (o GetCustomRoutingEndpointTrafficPoliciesCustomRoutingEndpointTrafficPolic
 	}).(pulumi.StringOutput)
 }
 
-// The id of the Global Accelerator Custom Routing Endpoint Traffic Policy. It formats as `<endpoint_id>:<custom_routing_endpoint_traffic_policy_id>`.
+// (String) The id of the Global Accelerator Custom Routing Endpoint Traffic Policy. It formats as `<endpoint_id>:<custom_routing_endpoint_traffic_policy_id>`.
 func (o GetCustomRoutingEndpointTrafficPoliciesCustomRoutingEndpointTrafficPolicyOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCustomRoutingEndpointTrafficPoliciesCustomRoutingEndpointTrafficPolicy) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -4626,9 +4825,9 @@ func (o GetCustomRoutingEndpointTrafficPoliciesCustomRoutingEndpointTrafficPolic
 }
 
 type GetCustomRoutingEndpointTrafficPoliciesCustomRoutingEndpointTrafficPolicyPortRange struct {
-	// The first port of the port range.
+	// (Int) The first port of the port range.
 	FromPort int `pulumi:"fromPort"`
-	// The last port of the port range.
+	// (Int) The last port of the port range.
 	ToPort int `pulumi:"toPort"`
 }
 
@@ -4644,9 +4843,9 @@ type GetCustomRoutingEndpointTrafficPoliciesCustomRoutingEndpointTrafficPolicyPo
 }
 
 type GetCustomRoutingEndpointTrafficPoliciesCustomRoutingEndpointTrafficPolicyPortRangeArgs struct {
-	// The first port of the port range.
+	// (Int) The first port of the port range.
 	FromPort pulumi.IntInput `pulumi:"fromPort"`
-	// The last port of the port range.
+	// (Int) The last port of the port range.
 	ToPort pulumi.IntInput `pulumi:"toPort"`
 }
 
@@ -4701,14 +4900,14 @@ func (o GetCustomRoutingEndpointTrafficPoliciesCustomRoutingEndpointTrafficPolic
 	return o
 }
 
-// The first port of the port range.
+// (Int) The first port of the port range.
 func (o GetCustomRoutingEndpointTrafficPoliciesCustomRoutingEndpointTrafficPolicyPortRangeOutput) FromPort() pulumi.IntOutput {
 	return o.ApplyT(func(v GetCustomRoutingEndpointTrafficPoliciesCustomRoutingEndpointTrafficPolicyPortRange) int {
 		return v.FromPort
 	}).(pulumi.IntOutput)
 }
 
-// The last port of the port range.
+// (Int) The last port of the port range.
 func (o GetCustomRoutingEndpointTrafficPoliciesCustomRoutingEndpointTrafficPolicyPortRangeOutput) ToPort() pulumi.IntOutput {
 	return o.ApplyT(func(v GetCustomRoutingEndpointTrafficPoliciesCustomRoutingEndpointTrafficPolicyPortRange) int {
 		return v.ToPort
@@ -4738,19 +4937,19 @@ func (o GetCustomRoutingEndpointTrafficPoliciesCustomRoutingEndpointTrafficPolic
 type GetCustomRoutingEndpointsCustomRoutingEndpoint struct {
 	// The ID of the GA instance.
 	AcceleratorId string `pulumi:"acceleratorId"`
-	// The ID of the Custom Routing Endpoint.
+	// (String) The ID of the Custom Routing Endpoint.
 	CustomRoutingEndpointId string `pulumi:"customRoutingEndpointId"`
-	// The ID of the endpoint (vSwitch).
+	// (String) The ID of the endpoint (vSwitch).
 	Endpoint string `pulumi:"endpoint"`
 	// The ID of the endpoint group.
 	EndpointGroupId string `pulumi:"endpointGroupId"`
-	// The id of the Global Accelerator Custom Routing Endpoint. It formats as `<endpoint_group_id>:<custom_routing_endpoint_id>`.
+	// (String) The id of the Global Accelerator Custom Routing Endpoint. It formats as `<endpoint_group_id>:<custom_routing_endpoint_id>`.
 	Id string `pulumi:"id"`
 	// The ID of the custom routing listener.
 	ListenerId string `pulumi:"listenerId"`
-	// The access policy of traffic for the specified endpoint.
+	// (String) The access policy of traffic for the specified endpoint.
 	TrafficToEndpointPolicy string `pulumi:"trafficToEndpointPolicy"`
-	// The backend service type of the endpoint.
+	// (String) The backend service type of the endpoint.
 	Type string `pulumi:"type"`
 }
 
@@ -4768,19 +4967,19 @@ type GetCustomRoutingEndpointsCustomRoutingEndpointInput interface {
 type GetCustomRoutingEndpointsCustomRoutingEndpointArgs struct {
 	// The ID of the GA instance.
 	AcceleratorId pulumi.StringInput `pulumi:"acceleratorId"`
-	// The ID of the Custom Routing Endpoint.
+	// (String) The ID of the Custom Routing Endpoint.
 	CustomRoutingEndpointId pulumi.StringInput `pulumi:"customRoutingEndpointId"`
-	// The ID of the endpoint (vSwitch).
+	// (String) The ID of the endpoint (vSwitch).
 	Endpoint pulumi.StringInput `pulumi:"endpoint"`
 	// The ID of the endpoint group.
 	EndpointGroupId pulumi.StringInput `pulumi:"endpointGroupId"`
-	// The id of the Global Accelerator Custom Routing Endpoint. It formats as `<endpoint_group_id>:<custom_routing_endpoint_id>`.
+	// (String) The id of the Global Accelerator Custom Routing Endpoint. It formats as `<endpoint_group_id>:<custom_routing_endpoint_id>`.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The ID of the custom routing listener.
 	ListenerId pulumi.StringInput `pulumi:"listenerId"`
-	// The access policy of traffic for the specified endpoint.
+	// (String) The access policy of traffic for the specified endpoint.
 	TrafficToEndpointPolicy pulumi.StringInput `pulumi:"trafficToEndpointPolicy"`
-	// The backend service type of the endpoint.
+	// (String) The backend service type of the endpoint.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -4840,12 +5039,12 @@ func (o GetCustomRoutingEndpointsCustomRoutingEndpointOutput) AcceleratorId() pu
 	return o.ApplyT(func(v GetCustomRoutingEndpointsCustomRoutingEndpoint) string { return v.AcceleratorId }).(pulumi.StringOutput)
 }
 
-// The ID of the Custom Routing Endpoint.
+// (String) The ID of the Custom Routing Endpoint.
 func (o GetCustomRoutingEndpointsCustomRoutingEndpointOutput) CustomRoutingEndpointId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCustomRoutingEndpointsCustomRoutingEndpoint) string { return v.CustomRoutingEndpointId }).(pulumi.StringOutput)
 }
 
-// The ID of the endpoint (vSwitch).
+// (String) The ID of the endpoint (vSwitch).
 func (o GetCustomRoutingEndpointsCustomRoutingEndpointOutput) Endpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCustomRoutingEndpointsCustomRoutingEndpoint) string { return v.Endpoint }).(pulumi.StringOutput)
 }
@@ -4855,7 +5054,7 @@ func (o GetCustomRoutingEndpointsCustomRoutingEndpointOutput) EndpointGroupId() 
 	return o.ApplyT(func(v GetCustomRoutingEndpointsCustomRoutingEndpoint) string { return v.EndpointGroupId }).(pulumi.StringOutput)
 }
 
-// The id of the Global Accelerator Custom Routing Endpoint. It formats as `<endpoint_group_id>:<custom_routing_endpoint_id>`.
+// (String) The id of the Global Accelerator Custom Routing Endpoint. It formats as `<endpoint_group_id>:<custom_routing_endpoint_id>`.
 func (o GetCustomRoutingEndpointsCustomRoutingEndpointOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCustomRoutingEndpointsCustomRoutingEndpoint) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -4865,12 +5064,12 @@ func (o GetCustomRoutingEndpointsCustomRoutingEndpointOutput) ListenerId() pulum
 	return o.ApplyT(func(v GetCustomRoutingEndpointsCustomRoutingEndpoint) string { return v.ListenerId }).(pulumi.StringOutput)
 }
 
-// The access policy of traffic for the specified endpoint.
+// (String) The access policy of traffic for the specified endpoint.
 func (o GetCustomRoutingEndpointsCustomRoutingEndpointOutput) TrafficToEndpointPolicy() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCustomRoutingEndpointsCustomRoutingEndpoint) string { return v.TrafficToEndpointPolicy }).(pulumi.StringOutput)
 }
 
-// The backend service type of the endpoint.
+// (String) The backend service type of the endpoint.
 func (o GetCustomRoutingEndpointsCustomRoutingEndpointOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCustomRoutingEndpointsCustomRoutingEndpoint) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -4898,23 +5097,23 @@ func (o GetCustomRoutingEndpointsCustomRoutingEndpointArrayOutput) Index(i pulum
 type GetCustomRoutingPortMappingsCustomRoutingPortMapping struct {
 	// The ID of the GA instance.
 	AcceleratorId string `pulumi:"acceleratorId"`
-	// The acceleration port.
+	// (Int) The acceleration port.
 	AcceleratorPort int `pulumi:"acceleratorPort"`
 	// The service IP address and port of the backend instance.
 	DestinationSocketAddresses []GetCustomRoutingPortMappingsCustomRoutingPortMappingDestinationSocketAddress `pulumi:"destinationSocketAddresses"`
 	// The ID of the endpoint group.
 	EndpointGroupId string `pulumi:"endpointGroupId"`
-	// The ID of the region in which the endpoint group resides.
+	// (String) The ID of the region in which the endpoint group resides.
 	EndpointGroupRegion string `pulumi:"endpointGroupRegion"`
-	// The ID of the endpoint.
+	// (String) The ID of the endpoint.
 	EndpointId string `pulumi:"endpointId"`
 	// The ID of the listener.
 	ListenerId string `pulumi:"listenerId"`
-	// The protocol of the backend service.
+	// (List) The protocol of the backend service.
 	Protocols []string `pulumi:"protocols"`
 	// The access policy of traffic for the backend instance. Valid Values: `allow`, `deny`.
 	Status string `pulumi:"status"`
-	// The ID of the endpoint (vSwitch).
+	// (String) The ID of the endpoint (vSwitch).
 	Vswitch string `pulumi:"vswitch"`
 }
 
@@ -4932,23 +5131,23 @@ type GetCustomRoutingPortMappingsCustomRoutingPortMappingInput interface {
 type GetCustomRoutingPortMappingsCustomRoutingPortMappingArgs struct {
 	// The ID of the GA instance.
 	AcceleratorId pulumi.StringInput `pulumi:"acceleratorId"`
-	// The acceleration port.
+	// (Int) The acceleration port.
 	AcceleratorPort pulumi.IntInput `pulumi:"acceleratorPort"`
 	// The service IP address and port of the backend instance.
 	DestinationSocketAddresses GetCustomRoutingPortMappingsCustomRoutingPortMappingDestinationSocketAddressArrayInput `pulumi:"destinationSocketAddresses"`
 	// The ID of the endpoint group.
 	EndpointGroupId pulumi.StringInput `pulumi:"endpointGroupId"`
-	// The ID of the region in which the endpoint group resides.
+	// (String) The ID of the region in which the endpoint group resides.
 	EndpointGroupRegion pulumi.StringInput `pulumi:"endpointGroupRegion"`
-	// The ID of the endpoint.
+	// (String) The ID of the endpoint.
 	EndpointId pulumi.StringInput `pulumi:"endpointId"`
 	// The ID of the listener.
 	ListenerId pulumi.StringInput `pulumi:"listenerId"`
-	// The protocol of the backend service.
+	// (List) The protocol of the backend service.
 	Protocols pulumi.StringArrayInput `pulumi:"protocols"`
 	// The access policy of traffic for the backend instance. Valid Values: `allow`, `deny`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The ID of the endpoint (vSwitch).
+	// (String) The ID of the endpoint (vSwitch).
 	Vswitch pulumi.StringInput `pulumi:"vswitch"`
 }
 
@@ -5008,7 +5207,7 @@ func (o GetCustomRoutingPortMappingsCustomRoutingPortMappingOutput) AcceleratorI
 	return o.ApplyT(func(v GetCustomRoutingPortMappingsCustomRoutingPortMapping) string { return v.AcceleratorId }).(pulumi.StringOutput)
 }
 
-// The acceleration port.
+// (Int) The acceleration port.
 func (o GetCustomRoutingPortMappingsCustomRoutingPortMappingOutput) AcceleratorPort() pulumi.IntOutput {
 	return o.ApplyT(func(v GetCustomRoutingPortMappingsCustomRoutingPortMapping) int { return v.AcceleratorPort }).(pulumi.IntOutput)
 }
@@ -5025,12 +5224,12 @@ func (o GetCustomRoutingPortMappingsCustomRoutingPortMappingOutput) EndpointGrou
 	return o.ApplyT(func(v GetCustomRoutingPortMappingsCustomRoutingPortMapping) string { return v.EndpointGroupId }).(pulumi.StringOutput)
 }
 
-// The ID of the region in which the endpoint group resides.
+// (String) The ID of the region in which the endpoint group resides.
 func (o GetCustomRoutingPortMappingsCustomRoutingPortMappingOutput) EndpointGroupRegion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCustomRoutingPortMappingsCustomRoutingPortMapping) string { return v.EndpointGroupRegion }).(pulumi.StringOutput)
 }
 
-// The ID of the endpoint.
+// (String) The ID of the endpoint.
 func (o GetCustomRoutingPortMappingsCustomRoutingPortMappingOutput) EndpointId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCustomRoutingPortMappingsCustomRoutingPortMapping) string { return v.EndpointId }).(pulumi.StringOutput)
 }
@@ -5040,7 +5239,7 @@ func (o GetCustomRoutingPortMappingsCustomRoutingPortMappingOutput) ListenerId()
 	return o.ApplyT(func(v GetCustomRoutingPortMappingsCustomRoutingPortMapping) string { return v.ListenerId }).(pulumi.StringOutput)
 }
 
-// The protocol of the backend service.
+// (List) The protocol of the backend service.
 func (o GetCustomRoutingPortMappingsCustomRoutingPortMappingOutput) Protocols() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetCustomRoutingPortMappingsCustomRoutingPortMapping) []string { return v.Protocols }).(pulumi.StringArrayOutput)
 }
@@ -5050,7 +5249,7 @@ func (o GetCustomRoutingPortMappingsCustomRoutingPortMappingOutput) Status() pul
 	return o.ApplyT(func(v GetCustomRoutingPortMappingsCustomRoutingPortMapping) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The ID of the endpoint (vSwitch).
+// (String) The ID of the endpoint (vSwitch).
 func (o GetCustomRoutingPortMappingsCustomRoutingPortMappingOutput) Vswitch() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCustomRoutingPortMappingsCustomRoutingPortMapping) string { return v.Vswitch }).(pulumi.StringOutput)
 }
@@ -5076,9 +5275,9 @@ func (o GetCustomRoutingPortMappingsCustomRoutingPortMappingArrayOutput) Index(i
 }
 
 type GetCustomRoutingPortMappingsCustomRoutingPortMappingDestinationSocketAddress struct {
-	// The service IP address of the backend instance.
+	// (String) The service IP address of the backend instance.
 	IpAddress string `pulumi:"ipAddress"`
-	// The service port of the backend instance.
+	// (Int) The service port of the backend instance.
 	Port int `pulumi:"port"`
 }
 
@@ -5094,9 +5293,9 @@ type GetCustomRoutingPortMappingsCustomRoutingPortMappingDestinationSocketAddres
 }
 
 type GetCustomRoutingPortMappingsCustomRoutingPortMappingDestinationSocketAddressArgs struct {
-	// The service IP address of the backend instance.
+	// (String) The service IP address of the backend instance.
 	IpAddress pulumi.StringInput `pulumi:"ipAddress"`
-	// The service port of the backend instance.
+	// (Int) The service port of the backend instance.
 	Port pulumi.IntInput `pulumi:"port"`
 }
 
@@ -5151,14 +5350,14 @@ func (o GetCustomRoutingPortMappingsCustomRoutingPortMappingDestinationSocketAdd
 	return o
 }
 
-// The service IP address of the backend instance.
+// (String) The service IP address of the backend instance.
 func (o GetCustomRoutingPortMappingsCustomRoutingPortMappingDestinationSocketAddressOutput) IpAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCustomRoutingPortMappingsCustomRoutingPortMappingDestinationSocketAddress) string {
 		return v.IpAddress
 	}).(pulumi.StringOutput)
 }
 
-// The service port of the backend instance.
+// (Int) The service port of the backend instance.
 func (o GetCustomRoutingPortMappingsCustomRoutingPortMappingDestinationSocketAddressOutput) Port() pulumi.IntOutput {
 	return o.ApplyT(func(v GetCustomRoutingPortMappingsCustomRoutingPortMappingDestinationSocketAddress) int {
 		return v.Port
@@ -5188,9 +5387,9 @@ func (o GetCustomRoutingPortMappingsCustomRoutingPortMappingDestinationSocketAdd
 type GetDomainsDomain struct {
 	// The ID of the global acceleration instance.
 	AcceleratorId string `pulumi:"acceleratorId"`
-	// The accelerated domain name to be added. only top-level domain names are supported, such as 'example.com'.
+	// The accelerated domain name to be added. only top-level domain names are supported, such as `example.com`.
 	Domain string `pulumi:"domain"`
-	// The ID of the Ga Domain.
+	// (String) The ID of the Ga Domain.
 	Id string `pulumi:"id"`
 	// The status of the resource. Valid values: `illegal`, `inactive`, `active`, `unknown`.
 	Status string `pulumi:"status"`
@@ -5210,9 +5409,9 @@ type GetDomainsDomainInput interface {
 type GetDomainsDomainArgs struct {
 	// The ID of the global acceleration instance.
 	AcceleratorId pulumi.StringInput `pulumi:"acceleratorId"`
-	// The accelerated domain name to be added. only top-level domain names are supported, such as 'example.com'.
+	// The accelerated domain name to be added. only top-level domain names are supported, such as `example.com`.
 	Domain pulumi.StringInput `pulumi:"domain"`
-	// The ID of the Ga Domain.
+	// (String) The ID of the Ga Domain.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The status of the resource. Valid values: `illegal`, `inactive`, `active`, `unknown`.
 	Status pulumi.StringInput `pulumi:"status"`
@@ -5274,12 +5473,12 @@ func (o GetDomainsDomainOutput) AcceleratorId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.AcceleratorId }).(pulumi.StringOutput)
 }
 
-// The accelerated domain name to be added. only top-level domain names are supported, such as 'example.com'.
+// The accelerated domain name to be added. only top-level domain names are supported, such as `example.com`.
 func (o GetDomainsDomainOutput) Domain() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.Domain }).(pulumi.StringOutput)
 }
 
-// The ID of the Ga Domain.
+// (String) The ID of the Ga Domain.
 func (o GetDomainsDomainOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -5312,9 +5511,9 @@ func (o GetDomainsDomainArrayOutput) Index(i pulumi.IntInput) GetDomainsDomainOu
 type GetEndpointGroupIpAddressCidrBlocksEndpointGroupIpAddressCidrBlock struct {
 	// The region ID of the endpoint group.
 	EndpointGroupRegion string `pulumi:"endpointGroupRegion"`
-	// The CIDR blocks.
+	// (List) The CIDR blocks.
 	IpAddressCidrBlocks []string `pulumi:"ipAddressCidrBlocks"`
-	// The status of the list of endpoint group ip address cidr blocks.
+	// (String) The status of the list of endpoint group ip address cidr blocks.
 	Status string `pulumi:"status"`
 }
 
@@ -5332,9 +5531,9 @@ type GetEndpointGroupIpAddressCidrBlocksEndpointGroupIpAddressCidrBlockInput int
 type GetEndpointGroupIpAddressCidrBlocksEndpointGroupIpAddressCidrBlockArgs struct {
 	// The region ID of the endpoint group.
 	EndpointGroupRegion pulumi.StringInput `pulumi:"endpointGroupRegion"`
-	// The CIDR blocks.
+	// (List) The CIDR blocks.
 	IpAddressCidrBlocks pulumi.StringArrayInput `pulumi:"ipAddressCidrBlocks"`
-	// The status of the list of endpoint group ip address cidr blocks.
+	// (String) The status of the list of endpoint group ip address cidr blocks.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -5396,14 +5595,14 @@ func (o GetEndpointGroupIpAddressCidrBlocksEndpointGroupIpAddressCidrBlockOutput
 	}).(pulumi.StringOutput)
 }
 
-// The CIDR blocks.
+// (List) The CIDR blocks.
 func (o GetEndpointGroupIpAddressCidrBlocksEndpointGroupIpAddressCidrBlockOutput) IpAddressCidrBlocks() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEndpointGroupIpAddressCidrBlocksEndpointGroupIpAddressCidrBlock) []string {
 		return v.IpAddressCidrBlocks
 	}).(pulumi.StringArrayOutput)
 }
 
-// The status of the list of endpoint group ip address cidr blocks.
+// (String) The status of the list of endpoint group ip address cidr blocks.
 func (o GetEndpointGroupIpAddressCidrBlocksEndpointGroupIpAddressCidrBlockOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEndpointGroupIpAddressCidrBlocksEndpointGroupIpAddressCidrBlock) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -5429,37 +5628,37 @@ func (o GetEndpointGroupIpAddressCidrBlocksEndpointGroupIpAddressCidrBlockArrayO
 }
 
 type GetEndpointGroupsGroup struct {
-	// The description of the endpoint group.
+	// (String) The description of the endpoint group.
 	Description string `pulumi:"description"`
 	// The endpointConfigurations of the endpoint group.
 	EndpointConfigurations []GetEndpointGroupsGroupEndpointConfiguration `pulumi:"endpointConfigurations"`
-	// The endpointGroupId of the Endpoint Group.
+	// (String) The `endpointGroupId` of the Endpoint Group.
 	EndpointGroupId string `pulumi:"endpointGroupId"`
-	// (Available since v1.213.1) The list of endpoint group IP addresses.
+	// (List, Available since v1.213.1) The list of endpoint group IP addresses.
 	EndpointGroupIpLists []string `pulumi:"endpointGroupIpLists"`
-	// The ID of the region where the endpoint group is deployed.
+	// (String) The ID of the region where the endpoint group is deployed.
 	EndpointGroupRegion string `pulumi:"endpointGroupRegion"`
-	// The interval between two consecutive health checks. Unit: seconds.
+	// (Int) The interval between two consecutive health checks. Unit: seconds.
 	HealthCheckIntervalSeconds int `pulumi:"healthCheckIntervalSeconds"`
-	// The path specified as the destination of the targets for health checks.
+	// (String) The path specified as the destination of the targets for health checks.
 	HealthCheckPath string `pulumi:"healthCheckPath"`
-	// The port that is used for health checks.
+	// (Int) The port that is used for health checks.
 	HealthCheckPort int `pulumi:"healthCheckPort"`
-	// The protocol that is used to connect to the targets for health checks.
+	// (String) The protocol that is used to connect to the targets for health checks.
 	HealthCheckProtocol string `pulumi:"healthCheckProtocol"`
-	// The ID of the Endpoint Group.
+	// (String) The ID of the Endpoint Group.
 	Id string `pulumi:"id"`
 	// The ID of the listener that is associated with the endpoint group.
 	ListenerId string `pulumi:"listenerId"`
-	// The name of the endpoint group.
+	// (String) The name of the endpoint group.
 	Name string `pulumi:"name"`
 	// Mapping between listening port and forwarding port of boarding point.
 	PortOverrides []GetEndpointGroupsGroupPortOverride `pulumi:"portOverrides"`
 	// The status of the endpoint group. Valid values: `active`, `configuring`, `creating`, `init`.
 	Status string `pulumi:"status"`
-	// The number of consecutive failed heath checks that must occur before the endpoint is deemed unhealthy.
+	// (Int) The number of consecutive failed heath checks that must occur before the endpoint is deemed unhealthy.
 	ThresholdCount int `pulumi:"thresholdCount"`
-	// The weight of the endpoint group when the corresponding listener is associated with multiple endpoint groups.
+	// (Int) The weight of the endpoint group when the corresponding listener is associated with multiple endpoint groups.
 	TrafficPercentage int `pulumi:"trafficPercentage"`
 }
 
@@ -5475,37 +5674,37 @@ type GetEndpointGroupsGroupInput interface {
 }
 
 type GetEndpointGroupsGroupArgs struct {
-	// The description of the endpoint group.
+	// (String) The description of the endpoint group.
 	Description pulumi.StringInput `pulumi:"description"`
 	// The endpointConfigurations of the endpoint group.
 	EndpointConfigurations GetEndpointGroupsGroupEndpointConfigurationArrayInput `pulumi:"endpointConfigurations"`
-	// The endpointGroupId of the Endpoint Group.
+	// (String) The `endpointGroupId` of the Endpoint Group.
 	EndpointGroupId pulumi.StringInput `pulumi:"endpointGroupId"`
-	// (Available since v1.213.1) The list of endpoint group IP addresses.
+	// (List, Available since v1.213.1) The list of endpoint group IP addresses.
 	EndpointGroupIpLists pulumi.StringArrayInput `pulumi:"endpointGroupIpLists"`
-	// The ID of the region where the endpoint group is deployed.
+	// (String) The ID of the region where the endpoint group is deployed.
 	EndpointGroupRegion pulumi.StringInput `pulumi:"endpointGroupRegion"`
-	// The interval between two consecutive health checks. Unit: seconds.
+	// (Int) The interval between two consecutive health checks. Unit: seconds.
 	HealthCheckIntervalSeconds pulumi.IntInput `pulumi:"healthCheckIntervalSeconds"`
-	// The path specified as the destination of the targets for health checks.
+	// (String) The path specified as the destination of the targets for health checks.
 	HealthCheckPath pulumi.StringInput `pulumi:"healthCheckPath"`
-	// The port that is used for health checks.
+	// (Int) The port that is used for health checks.
 	HealthCheckPort pulumi.IntInput `pulumi:"healthCheckPort"`
-	// The protocol that is used to connect to the targets for health checks.
+	// (String) The protocol that is used to connect to the targets for health checks.
 	HealthCheckProtocol pulumi.StringInput `pulumi:"healthCheckProtocol"`
-	// The ID of the Endpoint Group.
+	// (String) The ID of the Endpoint Group.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The ID of the listener that is associated with the endpoint group.
 	ListenerId pulumi.StringInput `pulumi:"listenerId"`
-	// The name of the endpoint group.
+	// (String) The name of the endpoint group.
 	Name pulumi.StringInput `pulumi:"name"`
 	// Mapping between listening port and forwarding port of boarding point.
 	PortOverrides GetEndpointGroupsGroupPortOverrideArrayInput `pulumi:"portOverrides"`
 	// The status of the endpoint group. Valid values: `active`, `configuring`, `creating`, `init`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The number of consecutive failed heath checks that must occur before the endpoint is deemed unhealthy.
+	// (Int) The number of consecutive failed heath checks that must occur before the endpoint is deemed unhealthy.
 	ThresholdCount pulumi.IntInput `pulumi:"thresholdCount"`
-	// The weight of the endpoint group when the corresponding listener is associated with multiple endpoint groups.
+	// (Int) The weight of the endpoint group when the corresponding listener is associated with multiple endpoint groups.
 	TrafficPercentage pulumi.IntInput `pulumi:"trafficPercentage"`
 }
 
@@ -5560,7 +5759,7 @@ func (o GetEndpointGroupsGroupOutput) ToGetEndpointGroupsGroupOutputWithContext(
 	return o
 }
 
-// The description of the endpoint group.
+// (String) The description of the endpoint group.
 func (o GetEndpointGroupsGroupOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEndpointGroupsGroup) string { return v.Description }).(pulumi.StringOutput)
 }
@@ -5572,42 +5771,42 @@ func (o GetEndpointGroupsGroupOutput) EndpointConfigurations() GetEndpointGroups
 	}).(GetEndpointGroupsGroupEndpointConfigurationArrayOutput)
 }
 
-// The endpointGroupId of the Endpoint Group.
+// (String) The `endpointGroupId` of the Endpoint Group.
 func (o GetEndpointGroupsGroupOutput) EndpointGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEndpointGroupsGroup) string { return v.EndpointGroupId }).(pulumi.StringOutput)
 }
 
-// (Available since v1.213.1) The list of endpoint group IP addresses.
+// (List, Available since v1.213.1) The list of endpoint group IP addresses.
 func (o GetEndpointGroupsGroupOutput) EndpointGroupIpLists() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEndpointGroupsGroup) []string { return v.EndpointGroupIpLists }).(pulumi.StringArrayOutput)
 }
 
-// The ID of the region where the endpoint group is deployed.
+// (String) The ID of the region where the endpoint group is deployed.
 func (o GetEndpointGroupsGroupOutput) EndpointGroupRegion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEndpointGroupsGroup) string { return v.EndpointGroupRegion }).(pulumi.StringOutput)
 }
 
-// The interval between two consecutive health checks. Unit: seconds.
+// (Int) The interval between two consecutive health checks. Unit: seconds.
 func (o GetEndpointGroupsGroupOutput) HealthCheckIntervalSeconds() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEndpointGroupsGroup) int { return v.HealthCheckIntervalSeconds }).(pulumi.IntOutput)
 }
 
-// The path specified as the destination of the targets for health checks.
+// (String) The path specified as the destination of the targets for health checks.
 func (o GetEndpointGroupsGroupOutput) HealthCheckPath() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEndpointGroupsGroup) string { return v.HealthCheckPath }).(pulumi.StringOutput)
 }
 
-// The port that is used for health checks.
+// (Int) The port that is used for health checks.
 func (o GetEndpointGroupsGroupOutput) HealthCheckPort() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEndpointGroupsGroup) int { return v.HealthCheckPort }).(pulumi.IntOutput)
 }
 
-// The protocol that is used to connect to the targets for health checks.
+// (String) The protocol that is used to connect to the targets for health checks.
 func (o GetEndpointGroupsGroupOutput) HealthCheckProtocol() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEndpointGroupsGroup) string { return v.HealthCheckProtocol }).(pulumi.StringOutput)
 }
 
-// The ID of the Endpoint Group.
+// (String) The ID of the Endpoint Group.
 func (o GetEndpointGroupsGroupOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEndpointGroupsGroup) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -5617,7 +5816,7 @@ func (o GetEndpointGroupsGroupOutput) ListenerId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEndpointGroupsGroup) string { return v.ListenerId }).(pulumi.StringOutput)
 }
 
-// The name of the endpoint group.
+// (String) The name of the endpoint group.
 func (o GetEndpointGroupsGroupOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEndpointGroupsGroup) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -5632,12 +5831,12 @@ func (o GetEndpointGroupsGroupOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEndpointGroupsGroup) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The number of consecutive failed heath checks that must occur before the endpoint is deemed unhealthy.
+// (Int) The number of consecutive failed heath checks that must occur before the endpoint is deemed unhealthy.
 func (o GetEndpointGroupsGroupOutput) ThresholdCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEndpointGroupsGroup) int { return v.ThresholdCount }).(pulumi.IntOutput)
 }
 
-// The weight of the endpoint group when the corresponding listener is associated with multiple endpoint groups.
+// (Int) The weight of the endpoint group when the corresponding listener is associated with multiple endpoint groups.
 func (o GetEndpointGroupsGroupOutput) TrafficPercentage() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEndpointGroupsGroup) int { return v.TrafficPercentage }).(pulumi.IntOutput)
 }
@@ -5663,21 +5862,25 @@ func (o GetEndpointGroupsGroupArrayOutput) Index(i pulumi.IntInput) GetEndpointG
 }
 
 type GetEndpointGroupsGroupEndpointConfiguration struct {
-	// Indicates whether client IP addresses are reserved.
+	// (Bool) Indicates whether client IP addresses are reserved.
 	EnableClientipPreservation bool `pulumi:"enableClientipPreservation"`
-	EnableProxyProtocol        bool `pulumi:"enableProxyProtocol"`
-	// The IP address or domain name of Endpoint N in the endpoint group.
+	// (Bool) Indicates whether the proxy protocol is enabled.
+	EnableProxyProtocol bool `pulumi:"enableProxyProtocol"`
+	// (String) The IP address or domain name of Endpoint N in the endpoint group.
 	Endpoint string `pulumi:"endpoint"`
-	// Probe Port.
+	// (Int) Probe Port.
 	ProbePort int `pulumi:"probePort"`
-	// Probe Protocol.
+	// (String) Probe Protocol.
 	ProbeProtocol string `pulumi:"probeProtocol"`
-	SubAddress    string `pulumi:"subAddress"`
-	// The type of Endpoint N in the endpoint group.
-	Type       string   `pulumi:"type"`
-	VpcId      string   `pulumi:"vpcId"`
+	// (String) The sub address of the endpoint.
+	SubAddress string `pulumi:"subAddress"`
+	// (String) The type of Endpoint N in the endpoint group.
+	Type string `pulumi:"type"`
+	// (String) The ID of the VPC to which the endpoint belongs.
+	VpcId string `pulumi:"vpcId"`
+	// (List) The IDs of the vSwitches to which the endpoint belongs.
 	VswitchIds []string `pulumi:"vswitchIds"`
-	// The weight of Endpoint N in the endpoint group.
+	// (Int) The weight of Endpoint N in the endpoint group.
 	Weight int `pulumi:"weight"`
 }
 
@@ -5693,21 +5896,25 @@ type GetEndpointGroupsGroupEndpointConfigurationInput interface {
 }
 
 type GetEndpointGroupsGroupEndpointConfigurationArgs struct {
-	// Indicates whether client IP addresses are reserved.
+	// (Bool) Indicates whether client IP addresses are reserved.
 	EnableClientipPreservation pulumi.BoolInput `pulumi:"enableClientipPreservation"`
-	EnableProxyProtocol        pulumi.BoolInput `pulumi:"enableProxyProtocol"`
-	// The IP address or domain name of Endpoint N in the endpoint group.
+	// (Bool) Indicates whether the proxy protocol is enabled.
+	EnableProxyProtocol pulumi.BoolInput `pulumi:"enableProxyProtocol"`
+	// (String) The IP address or domain name of Endpoint N in the endpoint group.
 	Endpoint pulumi.StringInput `pulumi:"endpoint"`
-	// Probe Port.
+	// (Int) Probe Port.
 	ProbePort pulumi.IntInput `pulumi:"probePort"`
-	// Probe Protocol.
+	// (String) Probe Protocol.
 	ProbeProtocol pulumi.StringInput `pulumi:"probeProtocol"`
-	SubAddress    pulumi.StringInput `pulumi:"subAddress"`
-	// The type of Endpoint N in the endpoint group.
-	Type       pulumi.StringInput      `pulumi:"type"`
-	VpcId      pulumi.StringInput      `pulumi:"vpcId"`
+	// (String) The sub address of the endpoint.
+	SubAddress pulumi.StringInput `pulumi:"subAddress"`
+	// (String) The type of Endpoint N in the endpoint group.
+	Type pulumi.StringInput `pulumi:"type"`
+	// (String) The ID of the VPC to which the endpoint belongs.
+	VpcId pulumi.StringInput `pulumi:"vpcId"`
+	// (List) The IDs of the vSwitches to which the endpoint belongs.
 	VswitchIds pulumi.StringArrayInput `pulumi:"vswitchIds"`
-	// The weight of Endpoint N in the endpoint group.
+	// (Int) The weight of Endpoint N in the endpoint group.
 	Weight pulumi.IntInput `pulumi:"weight"`
 }
 
@@ -5762,48 +5969,52 @@ func (o GetEndpointGroupsGroupEndpointConfigurationOutput) ToGetEndpointGroupsGr
 	return o
 }
 
-// Indicates whether client IP addresses are reserved.
+// (Bool) Indicates whether client IP addresses are reserved.
 func (o GetEndpointGroupsGroupEndpointConfigurationOutput) EnableClientipPreservation() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetEndpointGroupsGroupEndpointConfiguration) bool { return v.EnableClientipPreservation }).(pulumi.BoolOutput)
 }
 
+// (Bool) Indicates whether the proxy protocol is enabled.
 func (o GetEndpointGroupsGroupEndpointConfigurationOutput) EnableProxyProtocol() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetEndpointGroupsGroupEndpointConfiguration) bool { return v.EnableProxyProtocol }).(pulumi.BoolOutput)
 }
 
-// The IP address or domain name of Endpoint N in the endpoint group.
+// (String) The IP address or domain name of Endpoint N in the endpoint group.
 func (o GetEndpointGroupsGroupEndpointConfigurationOutput) Endpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEndpointGroupsGroupEndpointConfiguration) string { return v.Endpoint }).(pulumi.StringOutput)
 }
 
-// Probe Port.
+// (Int) Probe Port.
 func (o GetEndpointGroupsGroupEndpointConfigurationOutput) ProbePort() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEndpointGroupsGroupEndpointConfiguration) int { return v.ProbePort }).(pulumi.IntOutput)
 }
 
-// Probe Protocol.
+// (String) Probe Protocol.
 func (o GetEndpointGroupsGroupEndpointConfigurationOutput) ProbeProtocol() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEndpointGroupsGroupEndpointConfiguration) string { return v.ProbeProtocol }).(pulumi.StringOutput)
 }
 
+// (String) The sub address of the endpoint.
 func (o GetEndpointGroupsGroupEndpointConfigurationOutput) SubAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEndpointGroupsGroupEndpointConfiguration) string { return v.SubAddress }).(pulumi.StringOutput)
 }
 
-// The type of Endpoint N in the endpoint group.
+// (String) The type of Endpoint N in the endpoint group.
 func (o GetEndpointGroupsGroupEndpointConfigurationOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEndpointGroupsGroupEndpointConfiguration) string { return v.Type }).(pulumi.StringOutput)
 }
 
+// (String) The ID of the VPC to which the endpoint belongs.
 func (o GetEndpointGroupsGroupEndpointConfigurationOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEndpointGroupsGroupEndpointConfiguration) string { return v.VpcId }).(pulumi.StringOutput)
 }
 
+// (List) The IDs of the vSwitches to which the endpoint belongs.
 func (o GetEndpointGroupsGroupEndpointConfigurationOutput) VswitchIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEndpointGroupsGroupEndpointConfiguration) []string { return v.VswitchIds }).(pulumi.StringArrayOutput)
 }
 
-// The weight of Endpoint N in the endpoint group.
+// (Int) The weight of Endpoint N in the endpoint group.
 func (o GetEndpointGroupsGroupEndpointConfigurationOutput) Weight() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEndpointGroupsGroupEndpointConfiguration) int { return v.Weight }).(pulumi.IntOutput)
 }
@@ -5829,9 +6040,9 @@ func (o GetEndpointGroupsGroupEndpointConfigurationArrayOutput) Index(i pulumi.I
 }
 
 type GetEndpointGroupsGroupPortOverride struct {
-	// Forwarding port.
+	// (Int) Forwarding port.
 	EndpointPort int `pulumi:"endpointPort"`
-	// Listener port.
+	// (Int) Listener port.
 	ListenerPort int `pulumi:"listenerPort"`
 }
 
@@ -5847,9 +6058,9 @@ type GetEndpointGroupsGroupPortOverrideInput interface {
 }
 
 type GetEndpointGroupsGroupPortOverrideArgs struct {
-	// Forwarding port.
+	// (Int) Forwarding port.
 	EndpointPort pulumi.IntInput `pulumi:"endpointPort"`
-	// Listener port.
+	// (Int) Listener port.
 	ListenerPort pulumi.IntInput `pulumi:"listenerPort"`
 }
 
@@ -5904,12 +6115,12 @@ func (o GetEndpointGroupsGroupPortOverrideOutput) ToGetEndpointGroupsGroupPortOv
 	return o
 }
 
-// Forwarding port.
+// (Int) Forwarding port.
 func (o GetEndpointGroupsGroupPortOverrideOutput) EndpointPort() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEndpointGroupsGroupPortOverride) int { return v.EndpointPort }).(pulumi.IntOutput)
 }
 
-// Listener port.
+// (Int) Listener port.
 func (o GetEndpointGroupsGroupPortOverrideOutput) ListenerPort() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEndpointGroupsGroupPortOverride) int { return v.ListenerPort }).(pulumi.IntOutput)
 }
@@ -5935,17 +6146,17 @@ func (o GetEndpointGroupsGroupPortOverrideArrayOutput) Index(i pulumi.IntInput) 
 }
 
 type GetForwardingRulesForwardingRule struct {
-	// Forwarding Policy ID.
+	// (String) Forwarding Policy ID.
 	ForwardingRuleId string `pulumi:"forwardingRuleId"`
-	// Forwarding policy name. The length of the name is 2-128 English or Chinese characters.
+	// (String) Forwarding policy name. The length of the name is 2-128 English or Chinese characters.
 	ForwardingRuleName string `pulumi:"forwardingRuleName"`
-	// Forwarding Policy Status.
+	// (String) Forwarding Policy Status.
 	ForwardingRuleStatus string `pulumi:"forwardingRuleStatus"`
-	// The resource ID in terraform of Forwarding Rule.
+	// (String) The resource ID in terraform of Forwarding Rule.
 	Id string `pulumi:"id"`
 	// The ID of the listener.
 	ListenerId string `pulumi:"listenerId"`
-	// Forwarding policy priority.
+	// (Int) Forwarding policy priority.
 	Priority int `pulumi:"priority"`
 	// The IP protocol used by the GA instance.
 	RuleActions []GetForwardingRulesForwardingRuleRuleAction `pulumi:"ruleActions"`
@@ -5965,17 +6176,17 @@ type GetForwardingRulesForwardingRuleInput interface {
 }
 
 type GetForwardingRulesForwardingRuleArgs struct {
-	// Forwarding Policy ID.
+	// (String) Forwarding Policy ID.
 	ForwardingRuleId pulumi.StringInput `pulumi:"forwardingRuleId"`
-	// Forwarding policy name. The length of the name is 2-128 English or Chinese characters.
+	// (String) Forwarding policy name. The length of the name is 2-128 English or Chinese characters.
 	ForwardingRuleName pulumi.StringInput `pulumi:"forwardingRuleName"`
-	// Forwarding Policy Status.
+	// (String) Forwarding Policy Status.
 	ForwardingRuleStatus pulumi.StringInput `pulumi:"forwardingRuleStatus"`
-	// The resource ID in terraform of Forwarding Rule.
+	// (String) The resource ID in terraform of Forwarding Rule.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The ID of the listener.
 	ListenerId pulumi.StringInput `pulumi:"listenerId"`
-	// Forwarding policy priority.
+	// (Int) Forwarding policy priority.
 	Priority pulumi.IntInput `pulumi:"priority"`
 	// The IP protocol used by the GA instance.
 	RuleActions GetForwardingRulesForwardingRuleRuleActionArrayInput `pulumi:"ruleActions"`
@@ -6034,22 +6245,22 @@ func (o GetForwardingRulesForwardingRuleOutput) ToGetForwardingRulesForwardingRu
 	return o
 }
 
-// Forwarding Policy ID.
+// (String) Forwarding Policy ID.
 func (o GetForwardingRulesForwardingRuleOutput) ForwardingRuleId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetForwardingRulesForwardingRule) string { return v.ForwardingRuleId }).(pulumi.StringOutput)
 }
 
-// Forwarding policy name. The length of the name is 2-128 English or Chinese characters.
+// (String) Forwarding policy name. The length of the name is 2-128 English or Chinese characters.
 func (o GetForwardingRulesForwardingRuleOutput) ForwardingRuleName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetForwardingRulesForwardingRule) string { return v.ForwardingRuleName }).(pulumi.StringOutput)
 }
 
-// Forwarding Policy Status.
+// (String) Forwarding Policy Status.
 func (o GetForwardingRulesForwardingRuleOutput) ForwardingRuleStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetForwardingRulesForwardingRule) string { return v.ForwardingRuleStatus }).(pulumi.StringOutput)
 }
 
-// The resource ID in terraform of Forwarding Rule.
+// (String) The resource ID in terraform of Forwarding Rule.
 func (o GetForwardingRulesForwardingRuleOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetForwardingRulesForwardingRule) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -6059,7 +6270,7 @@ func (o GetForwardingRulesForwardingRuleOutput) ListenerId() pulumi.StringOutput
 	return o.ApplyT(func(v GetForwardingRulesForwardingRule) string { return v.ListenerId }).(pulumi.StringOutput)
 }
 
-// Forwarding policy priority.
+// (Int) Forwarding policy priority.
 func (o GetForwardingRulesForwardingRuleOutput) Priority() pulumi.IntOutput {
 	return o.ApplyT(func(v GetForwardingRulesForwardingRule) int { return v.Priority }).(pulumi.IntOutput)
 }
@@ -6101,9 +6312,9 @@ func (o GetForwardingRulesForwardingRuleArrayOutput) Index(i pulumi.IntInput) Ge
 type GetForwardingRulesForwardingRuleRuleAction struct {
 	// Forwarding configuration.
 	ForwardGroupConfigs []GetForwardingRulesForwardingRuleRuleActionForwardGroupConfig `pulumi:"forwardGroupConfigs"`
-	// Forwarding priority.
+	// (Int) Forwarding priority.
 	Order int `pulumi:"order"`
-	// Forward action type.
+	// (String) Forward action type.
 	RuleActionType string `pulumi:"ruleActionType"`
 }
 
@@ -6121,9 +6332,9 @@ type GetForwardingRulesForwardingRuleRuleActionInput interface {
 type GetForwardingRulesForwardingRuleRuleActionArgs struct {
 	// Forwarding configuration.
 	ForwardGroupConfigs GetForwardingRulesForwardingRuleRuleActionForwardGroupConfigArrayInput `pulumi:"forwardGroupConfigs"`
-	// Forwarding priority.
+	// (Int) Forwarding priority.
 	Order pulumi.IntInput `pulumi:"order"`
-	// Forward action type.
+	// (String) Forward action type.
 	RuleActionType pulumi.StringInput `pulumi:"ruleActionType"`
 }
 
@@ -6185,12 +6396,12 @@ func (o GetForwardingRulesForwardingRuleRuleActionOutput) ForwardGroupConfigs() 
 	}).(GetForwardingRulesForwardingRuleRuleActionForwardGroupConfigArrayOutput)
 }
 
-// Forwarding priority.
+// (Int) Forwarding priority.
 func (o GetForwardingRulesForwardingRuleRuleActionOutput) Order() pulumi.IntOutput {
 	return o.ApplyT(func(v GetForwardingRulesForwardingRuleRuleAction) int { return v.Order }).(pulumi.IntOutput)
 }
 
-// Forward action type.
+// (String) Forward action type.
 func (o GetForwardingRulesForwardingRuleRuleActionOutput) RuleActionType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetForwardingRulesForwardingRuleRuleAction) string { return v.RuleActionType }).(pulumi.StringOutput)
 }
@@ -6315,7 +6526,7 @@ func (o GetForwardingRulesForwardingRuleRuleActionForwardGroupConfigArrayOutput)
 }
 
 type GetForwardingRulesForwardingRuleRuleActionForwardGroupConfigServerGroupTuple struct {
-	// Terminal node group ID.
+	// (String) Terminal node group ID.
 	EndpointGroupId string `pulumi:"endpointGroupId"`
 }
 
@@ -6331,7 +6542,7 @@ type GetForwardingRulesForwardingRuleRuleActionForwardGroupConfigServerGroupTupl
 }
 
 type GetForwardingRulesForwardingRuleRuleActionForwardGroupConfigServerGroupTupleArgs struct {
-	// Terminal node group ID.
+	// (String) Terminal node group ID.
 	EndpointGroupId pulumi.StringInput `pulumi:"endpointGroupId"`
 }
 
@@ -6386,7 +6597,7 @@ func (o GetForwardingRulesForwardingRuleRuleActionForwardGroupConfigServerGroupT
 	return o
 }
 
-// Terminal node group ID.
+// (String) Terminal node group ID.
 func (o GetForwardingRulesForwardingRuleRuleActionForwardGroupConfigServerGroupTupleOutput) EndpointGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetForwardingRulesForwardingRuleRuleActionForwardGroupConfigServerGroupTuple) string {
 		return v.EndpointGroupId
@@ -6418,7 +6629,7 @@ type GetForwardingRulesForwardingRuleRuleCondition struct {
 	HostConfigs []GetForwardingRulesForwardingRuleRuleConditionHostConfig `pulumi:"hostConfigs"`
 	// Path configuration information.
 	PathConfigs []GetForwardingRulesForwardingRuleRuleConditionPathConfig `pulumi:"pathConfigs"`
-	// Forwarding condition type.
+	// (String) Forwarding condition type.
 	RuleConditionType string `pulumi:"ruleConditionType"`
 }
 
@@ -6438,7 +6649,7 @@ type GetForwardingRulesForwardingRuleRuleConditionArgs struct {
 	HostConfigs GetForwardingRulesForwardingRuleRuleConditionHostConfigArrayInput `pulumi:"hostConfigs"`
 	// Path configuration information.
 	PathConfigs GetForwardingRulesForwardingRuleRuleConditionPathConfigArrayInput `pulumi:"pathConfigs"`
-	// Forwarding condition type.
+	// (String) Forwarding condition type.
 	RuleConditionType pulumi.StringInput `pulumi:"ruleConditionType"`
 }
 
@@ -6507,7 +6718,7 @@ func (o GetForwardingRulesForwardingRuleRuleConditionOutput) PathConfigs() GetFo
 	}).(GetForwardingRulesForwardingRuleRuleConditionPathConfigArrayOutput)
 }
 
-// Forwarding condition type.
+// (String) Forwarding condition type.
 func (o GetForwardingRulesForwardingRuleRuleConditionOutput) RuleConditionType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetForwardingRulesForwardingRuleRuleCondition) string { return v.RuleConditionType }).(pulumi.StringOutput)
 }
@@ -6533,7 +6744,7 @@ func (o GetForwardingRulesForwardingRuleRuleConditionArrayOutput) Index(i pulumi
 }
 
 type GetForwardingRulesForwardingRuleRuleConditionHostConfig struct {
-	// The domain name is 3-128 characters long.
+	// (List) The domain name is 3-128 characters long.
 	Values []string `pulumi:"values"`
 }
 
@@ -6549,7 +6760,7 @@ type GetForwardingRulesForwardingRuleRuleConditionHostConfigInput interface {
 }
 
 type GetForwardingRulesForwardingRuleRuleConditionHostConfigArgs struct {
-	// The domain name is 3-128 characters long.
+	// (List) The domain name is 3-128 characters long.
 	Values pulumi.StringArrayInput `pulumi:"values"`
 }
 
@@ -6604,7 +6815,7 @@ func (o GetForwardingRulesForwardingRuleRuleConditionHostConfigOutput) ToGetForw
 	return o
 }
 
-// The domain name is 3-128 characters long.
+// (List) The domain name is 3-128 characters long.
 func (o GetForwardingRulesForwardingRuleRuleConditionHostConfigOutput) Values() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetForwardingRulesForwardingRuleRuleConditionHostConfig) []string { return v.Values }).(pulumi.StringArrayOutput)
 }
@@ -6630,7 +6841,7 @@ func (o GetForwardingRulesForwardingRuleRuleConditionHostConfigArrayOutput) Inde
 }
 
 type GetForwardingRulesForwardingRuleRuleConditionPathConfig struct {
-	// The domain name is 3-128 characters long.
+	// (List) The domain name is 3-128 characters long.
 	Values []string `pulumi:"values"`
 }
 
@@ -6646,7 +6857,7 @@ type GetForwardingRulesForwardingRuleRuleConditionPathConfigInput interface {
 }
 
 type GetForwardingRulesForwardingRuleRuleConditionPathConfigArgs struct {
-	// The domain name is 3-128 characters long.
+	// (List) The domain name is 3-128 characters long.
 	Values pulumi.StringArrayInput `pulumi:"values"`
 }
 
@@ -6701,7 +6912,7 @@ func (o GetForwardingRulesForwardingRuleRuleConditionPathConfigOutput) ToGetForw
 	return o
 }
 
-// The domain name is 3-128 characters long.
+// (List) The domain name is 3-128 characters long.
 func (o GetForwardingRulesForwardingRuleRuleConditionPathConfigOutput) Values() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetForwardingRulesForwardingRuleRuleConditionPathConfig) []string { return v.Values }).(pulumi.StringArrayOutput)
 }
@@ -6727,17 +6938,17 @@ func (o GetForwardingRulesForwardingRuleRuleConditionPathConfigArrayOutput) Inde
 }
 
 type GetIpSetsSet struct {
-	// The ID of an acceleration region.
+	// (String) The ID of an acceleration region.
 	AccelerateRegionId string `pulumi:"accelerateRegionId"`
-	// The bandwidth allocated to the acceleration region.
+	// (Int) The bandwidth allocated to the acceleration region.
 	Bandwidth int `pulumi:"bandwidth"`
-	// The ID of the Ip Set.
+	// (String) The ID of the Ip Set.
 	Id string `pulumi:"id"`
-	// The list of accelerated IP addresses in the acceleration region.
+	// (List) The list of accelerated IP addresses in the acceleration region.
 	IpAddressLists []string `pulumi:"ipAddressLists"`
-	// Accelerated area ID.
+	// (String) Accelerated area ID.
 	IpSetId string `pulumi:"ipSetId"`
-	// The IP protocol used by the GA instance.
+	// (String) The IP protocol used by the GA instance.
 	IpVersion string `pulumi:"ipVersion"`
 	// The status of the acceleration region. Valid values: `active`, `deleting`, `init`, `updating`.
 	Status string `pulumi:"status"`
@@ -6755,17 +6966,17 @@ type GetIpSetsSetInput interface {
 }
 
 type GetIpSetsSetArgs struct {
-	// The ID of an acceleration region.
+	// (String) The ID of an acceleration region.
 	AccelerateRegionId pulumi.StringInput `pulumi:"accelerateRegionId"`
-	// The bandwidth allocated to the acceleration region.
+	// (Int) The bandwidth allocated to the acceleration region.
 	Bandwidth pulumi.IntInput `pulumi:"bandwidth"`
-	// The ID of the Ip Set.
+	// (String) The ID of the Ip Set.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The list of accelerated IP addresses in the acceleration region.
+	// (List) The list of accelerated IP addresses in the acceleration region.
 	IpAddressLists pulumi.StringArrayInput `pulumi:"ipAddressLists"`
-	// Accelerated area ID.
+	// (String) Accelerated area ID.
 	IpSetId pulumi.StringInput `pulumi:"ipSetId"`
-	// The IP protocol used by the GA instance.
+	// (String) The IP protocol used by the GA instance.
 	IpVersion pulumi.StringInput `pulumi:"ipVersion"`
 	// The status of the acceleration region. Valid values: `active`, `deleting`, `init`, `updating`.
 	Status pulumi.StringInput `pulumi:"status"`
@@ -6822,32 +7033,32 @@ func (o GetIpSetsSetOutput) ToGetIpSetsSetOutputWithContext(ctx context.Context)
 	return o
 }
 
-// The ID of an acceleration region.
+// (String) The ID of an acceleration region.
 func (o GetIpSetsSetOutput) AccelerateRegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpSetsSet) string { return v.AccelerateRegionId }).(pulumi.StringOutput)
 }
 
-// The bandwidth allocated to the acceleration region.
+// (Int) The bandwidth allocated to the acceleration region.
 func (o GetIpSetsSetOutput) Bandwidth() pulumi.IntOutput {
 	return o.ApplyT(func(v GetIpSetsSet) int { return v.Bandwidth }).(pulumi.IntOutput)
 }
 
-// The ID of the Ip Set.
+// (String) The ID of the Ip Set.
 func (o GetIpSetsSetOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpSetsSet) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The list of accelerated IP addresses in the acceleration region.
+// (List) The list of accelerated IP addresses in the acceleration region.
 func (o GetIpSetsSetOutput) IpAddressLists() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetIpSetsSet) []string { return v.IpAddressLists }).(pulumi.StringArrayOutput)
 }
 
-// Accelerated area ID.
+// (String) Accelerated area ID.
 func (o GetIpSetsSetOutput) IpSetId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpSetsSet) string { return v.IpSetId }).(pulumi.StringOutput)
 }
 
-// The IP protocol used by the GA instance.
+// (String) The IP protocol used by the GA instance.
 func (o GetIpSetsSetOutput) IpVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpSetsSet) string { return v.IpVersion }).(pulumi.StringOutput)
 }
@@ -6880,19 +7091,19 @@ func (o GetIpSetsSetArrayOutput) Index(i pulumi.IntInput) GetIpSetsSetOutput {
 type GetListenersListener struct {
 	// The certificates of the listener.
 	Certificates []GetListenersListenerCertificate `pulumi:"certificates"`
-	// The clientAffinity of the listener.
+	// (String) The clientAffinity of the listener.
 	ClientAffinity string `pulumi:"clientAffinity"`
-	// The description of the listener.
+	// (String) The description of the listener.
 	Description string `pulumi:"description"`
-	// The ID of the Listener.
+	// (String) The id of the certificate.
 	Id string `pulumi:"id"`
-	// The listenerId of the listener.
+	// (String) The listenerId of the listener.
 	ListenerId string `pulumi:"listenerId"`
-	// The name of the listener. The length of the name is 2-128 characters. It starts with uppercase and lowercase letters or Chinese characters. It can contain numbers and underscores and dashes.
+	// (String) The name of the listener. The length of the name is 2-128 characters. It starts with uppercase and lowercase letters or Chinese characters. It can contain numbers and underscores and dashes.
 	Name string `pulumi:"name"`
 	// The portRanges of the listener.
 	PortRanges []GetListenersListenerPortRange `pulumi:"portRanges"`
-	// Type of network transport protocol monitored.
+	// (String) Type of network transport protocol monitored.
 	Protocol string `pulumi:"protocol"`
 	// The status of the listener. Valid values: `active`, `configuring`, `creating`.
 	Status string `pulumi:"status"`
@@ -6912,19 +7123,19 @@ type GetListenersListenerInput interface {
 type GetListenersListenerArgs struct {
 	// The certificates of the listener.
 	Certificates GetListenersListenerCertificateArrayInput `pulumi:"certificates"`
-	// The clientAffinity of the listener.
+	// (String) The clientAffinity of the listener.
 	ClientAffinity pulumi.StringInput `pulumi:"clientAffinity"`
-	// The description of the listener.
+	// (String) The description of the listener.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the Listener.
+	// (String) The id of the certificate.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The listenerId of the listener.
+	// (String) The listenerId of the listener.
 	ListenerId pulumi.StringInput `pulumi:"listenerId"`
-	// The name of the listener. The length of the name is 2-128 characters. It starts with uppercase and lowercase letters or Chinese characters. It can contain numbers and underscores and dashes.
+	// (String) The name of the listener. The length of the name is 2-128 characters. It starts with uppercase and lowercase letters or Chinese characters. It can contain numbers and underscores and dashes.
 	Name pulumi.StringInput `pulumi:"name"`
 	// The portRanges of the listener.
 	PortRanges GetListenersListenerPortRangeArrayInput `pulumi:"portRanges"`
-	// Type of network transport protocol monitored.
+	// (String) Type of network transport protocol monitored.
 	Protocol pulumi.StringInput `pulumi:"protocol"`
 	// The status of the listener. Valid values: `active`, `configuring`, `creating`.
 	Status pulumi.StringInput `pulumi:"status"`
@@ -6986,27 +7197,27 @@ func (o GetListenersListenerOutput) Certificates() GetListenersListenerCertifica
 	return o.ApplyT(func(v GetListenersListener) []GetListenersListenerCertificate { return v.Certificates }).(GetListenersListenerCertificateArrayOutput)
 }
 
-// The clientAffinity of the listener.
+// (String) The clientAffinity of the listener.
 func (o GetListenersListenerOutput) ClientAffinity() pulumi.StringOutput {
 	return o.ApplyT(func(v GetListenersListener) string { return v.ClientAffinity }).(pulumi.StringOutput)
 }
 
-// The description of the listener.
+// (String) The description of the listener.
 func (o GetListenersListenerOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetListenersListener) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the Listener.
+// (String) The id of the certificate.
 func (o GetListenersListenerOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetListenersListener) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The listenerId of the listener.
+// (String) The listenerId of the listener.
 func (o GetListenersListenerOutput) ListenerId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetListenersListener) string { return v.ListenerId }).(pulumi.StringOutput)
 }
 
-// The name of the listener. The length of the name is 2-128 characters. It starts with uppercase and lowercase letters or Chinese characters. It can contain numbers and underscores and dashes.
+// (String) The name of the listener. The length of the name is 2-128 characters. It starts with uppercase and lowercase letters or Chinese characters. It can contain numbers and underscores and dashes.
 func (o GetListenersListenerOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetListenersListener) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -7016,7 +7227,7 @@ func (o GetListenersListenerOutput) PortRanges() GetListenersListenerPortRangeAr
 	return o.ApplyT(func(v GetListenersListener) []GetListenersListenerPortRange { return v.PortRanges }).(GetListenersListenerPortRangeArrayOutput)
 }
 
-// Type of network transport protocol monitored.
+// (String) Type of network transport protocol monitored.
 func (o GetListenersListenerOutput) Protocol() pulumi.StringOutput {
 	return o.ApplyT(func(v GetListenersListener) string { return v.Protocol }).(pulumi.StringOutput)
 }
@@ -7047,9 +7258,9 @@ func (o GetListenersListenerArrayOutput) Index(i pulumi.IntInput) GetListenersLi
 }
 
 type GetListenersListenerCertificate struct {
-	// The ID of the Listener.
+	// (String) The id of the certificate.
 	Id string `pulumi:"id"`
-	// The type of the certificate.
+	// (String) The type of the certificate.
 	Type string `pulumi:"type"`
 }
 
@@ -7065,9 +7276,9 @@ type GetListenersListenerCertificateInput interface {
 }
 
 type GetListenersListenerCertificateArgs struct {
-	// The ID of the Listener.
+	// (String) The id of the certificate.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The type of the certificate.
+	// (String) The type of the certificate.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -7122,12 +7333,12 @@ func (o GetListenersListenerCertificateOutput) ToGetListenersListenerCertificate
 	return o
 }
 
-// The ID of the Listener.
+// (String) The id of the certificate.
 func (o GetListenersListenerCertificateOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetListenersListenerCertificate) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The type of the certificate.
+// (String) The type of the certificate.
 func (o GetListenersListenerCertificateOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetListenersListenerCertificate) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -7153,9 +7364,9 @@ func (o GetListenersListenerCertificateArrayOutput) Index(i pulumi.IntInput) Get
 }
 
 type GetListenersListenerPortRange struct {
-	// The initial listening port used to receive requests and forward them to terminal nodes.
+	// (Int) The initial listening port used to receive requests and forward them to terminal nodes.
 	FromPort int `pulumi:"fromPort"`
-	// The end listening port used to receive requests and forward them to terminal nodes.
+	// (Int) The end listening port used to receive requests and forward them to terminal nodes.
 	ToPort int `pulumi:"toPort"`
 }
 
@@ -7171,9 +7382,9 @@ type GetListenersListenerPortRangeInput interface {
 }
 
 type GetListenersListenerPortRangeArgs struct {
-	// The initial listening port used to receive requests and forward them to terminal nodes.
+	// (Int) The initial listening port used to receive requests and forward them to terminal nodes.
 	FromPort pulumi.IntInput `pulumi:"fromPort"`
-	// The end listening port used to receive requests and forward them to terminal nodes.
+	// (Int) The end listening port used to receive requests and forward them to terminal nodes.
 	ToPort pulumi.IntInput `pulumi:"toPort"`
 }
 
@@ -7228,12 +7439,12 @@ func (o GetListenersListenerPortRangeOutput) ToGetListenersListenerPortRangeOutp
 	return o
 }
 
-// The initial listening port used to receive requests and forward them to terminal nodes.
+// (Int) The initial listening port used to receive requests and forward them to terminal nodes.
 func (o GetListenersListenerPortRangeOutput) FromPort() pulumi.IntOutput {
 	return o.ApplyT(func(v GetListenersListenerPortRange) int { return v.FromPort }).(pulumi.IntOutput)
 }
 
-// The end listening port used to receive requests and forward them to terminal nodes.
+// (Int) The end listening port used to receive requests and forward them to terminal nodes.
 func (o GetListenersListenerPortRangeOutput) ToPort() pulumi.IntOutput {
 	return o.ApplyT(func(v GetListenersListenerPortRange) int { return v.ToPort }).(pulumi.IntOutput)
 }
@@ -7287,6 +7498,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ListenerForwardedForConfigPtrInput)(nil)).Elem(), ListenerForwardedForConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ListenerPortRangeInput)(nil)).Elem(), ListenerPortRangeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ListenerPortRangeArrayInput)(nil)).Elem(), ListenerPortRangeArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ResourceAttachmentTimeoutsInput)(nil)).Elem(), ResourceAttachmentTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ResourceAttachmentTimeoutsPtrInput)(nil)).Elem(), ResourceAttachmentTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAcceleratorSpareIpAttachmentsAttachmentInput)(nil)).Elem(), GetAcceleratorSpareIpAttachmentsAttachmentArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAcceleratorSpareIpAttachmentsAttachmentArrayInput)(nil)).Elem(), GetAcceleratorSpareIpAttachmentsAttachmentArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAcceleratorsAcceleratorInput)(nil)).Elem(), GetAcceleratorsAcceleratorArgs{})
@@ -7391,6 +7604,8 @@ func init() {
 	pulumi.RegisterOutputType(ListenerForwardedForConfigPtrOutput{})
 	pulumi.RegisterOutputType(ListenerPortRangeOutput{})
 	pulumi.RegisterOutputType(ListenerPortRangeArrayOutput{})
+	pulumi.RegisterOutputType(ResourceAttachmentTimeoutsOutput{})
+	pulumi.RegisterOutputType(ResourceAttachmentTimeoutsPtrOutput{})
 	pulumi.RegisterOutputType(GetAcceleratorSpareIpAttachmentsAttachmentOutput{})
 	pulumi.RegisterOutputType(GetAcceleratorSpareIpAttachmentsAttachmentArrayOutput{})
 	pulumi.RegisterOutputType(GetAcceleratorsAcceleratorOutput{})

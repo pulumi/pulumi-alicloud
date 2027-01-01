@@ -30,10 +30,11 @@ class ServerGroupAttachmentArgs:
 
         :param pulumi.Input[_builtins.str] scaling_group_id: ID of the scaling group.
         :param pulumi.Input[_builtins.str] server_group_id: ID of Server Group.
-        :param pulumi.Input[_builtins.str] type: The type of server group N. Valid values: ALB, NLB, GWLB.
+        :param pulumi.Input[_builtins.str] type: The type of server group N. Valid values: `ALB`, `NLB`, `GWLB`.
+               
                > **NOTE:** From version 1.279.0, `type` can be set to `GWLB`.
         :param pulumi.Input[_builtins.bool] force_attach: If instances of scaling group are attached/removed from backend server when
-               server group from scaling group. Default to false.
+               server group from scaling group. Default to `false`.
         :param pulumi.Input[_builtins.int] port: The port will be used for Server Group backend server.
         :param pulumi.Input[_builtins.int] weight: The weight of an ECS instance attached to the Server Group.
         """
@@ -75,7 +76,8 @@ class ServerGroupAttachmentArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[_builtins.str]:
         """
-        The type of server group N. Valid values: ALB, NLB, GWLB.
+        The type of server group N. Valid values: `ALB`, `NLB`, `GWLB`.
+
         > **NOTE:** From version 1.279.0, `type` can be set to `GWLB`.
         """
         return pulumi.get(self, "type")
@@ -89,7 +91,7 @@ class ServerGroupAttachmentArgs:
     def force_attach(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         If instances of scaling group are attached/removed from backend server when
-        server group from scaling group. Default to false.
+        server group from scaling group. Default to `false`.
         """
         return pulumi.get(self, "force_attach")
 
@@ -135,11 +137,12 @@ class _ServerGroupAttachmentState:
         Input properties used for looking up and filtering ServerGroupAttachment resources.
 
         :param pulumi.Input[_builtins.bool] force_attach: If instances of scaling group are attached/removed from backend server when
-               server group from scaling group. Default to false.
+               server group from scaling group. Default to `false`.
         :param pulumi.Input[_builtins.int] port: The port will be used for Server Group backend server.
         :param pulumi.Input[_builtins.str] scaling_group_id: ID of the scaling group.
         :param pulumi.Input[_builtins.str] server_group_id: ID of Server Group.
-        :param pulumi.Input[_builtins.str] type: The type of server group N. Valid values: ALB, NLB, GWLB.
+        :param pulumi.Input[_builtins.str] type: The type of server group N. Valid values: `ALB`, `NLB`, `GWLB`.
+               
                > **NOTE:** From version 1.279.0, `type` can be set to `GWLB`.
         :param pulumi.Input[_builtins.int] weight: The weight of an ECS instance attached to the Server Group.
         """
@@ -161,7 +164,7 @@ class _ServerGroupAttachmentState:
     def force_attach(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         If instances of scaling group are attached/removed from backend server when
-        server group from scaling group. Default to false.
+        server group from scaling group. Default to `false`.
         """
         return pulumi.get(self, "force_attach")
 
@@ -209,7 +212,8 @@ class _ServerGroupAttachmentState:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of server group N. Valid values: ALB, NLB, GWLB.
+        The type of server group N. Valid values: `ALB`, `NLB`, `GWLB`.
+
         > **NOTE:** From version 1.279.0, `type` can be set to `GWLB`.
         """
         return pulumi.get(self, "type")
@@ -329,15 +333,24 @@ class ServerGroupAttachment(pulumi.CustomResource):
 
         📚 Need more examples? VIEW MORE EXAMPLES
 
+        ## Import
+
+        Ess Server Group Attachment can be imported using the id, e.g.
+
+        ```sh
+        $ pulumi import alicloud:ess/serverGroupAttachment:ServerGroupAttachment example <id>
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] force_attach: If instances of scaling group are attached/removed from backend server when
-               server group from scaling group. Default to false.
+               server group from scaling group. Default to `false`.
         :param pulumi.Input[_builtins.int] port: The port will be used for Server Group backend server.
         :param pulumi.Input[_builtins.str] scaling_group_id: ID of the scaling group.
         :param pulumi.Input[_builtins.str] server_group_id: ID of Server Group.
-        :param pulumi.Input[_builtins.str] type: The type of server group N. Valid values: ALB, NLB, GWLB.
+        :param pulumi.Input[_builtins.str] type: The type of server group N. Valid values: `ALB`, `NLB`, `GWLB`.
+               
                > **NOTE:** From version 1.279.0, `type` can be set to `GWLB`.
         :param pulumi.Input[_builtins.int] weight: The weight of an ECS instance attached to the Server Group.
         """
@@ -432,6 +445,14 @@ class ServerGroupAttachment(pulumi.CustomResource):
 
         📚 Need more examples? VIEW MORE EXAMPLES
 
+        ## Import
+
+        Ess Server Group Attachment can be imported using the id, e.g.
+
+        ```sh
+        $ pulumi import alicloud:ess/serverGroupAttachment:ServerGroupAttachment example <id>
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param ServerGroupAttachmentArgs args: The arguments to use to populate this resource's properties.
@@ -499,11 +520,12 @@ class ServerGroupAttachment(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] force_attach: If instances of scaling group are attached/removed from backend server when
-               server group from scaling group. Default to false.
+               server group from scaling group. Default to `false`.
         :param pulumi.Input[_builtins.int] port: The port will be used for Server Group backend server.
         :param pulumi.Input[_builtins.str] scaling_group_id: ID of the scaling group.
         :param pulumi.Input[_builtins.str] server_group_id: ID of Server Group.
-        :param pulumi.Input[_builtins.str] type: The type of server group N. Valid values: ALB, NLB, GWLB.
+        :param pulumi.Input[_builtins.str] type: The type of server group N. Valid values: `ALB`, `NLB`, `GWLB`.
+               
                > **NOTE:** From version 1.279.0, `type` can be set to `GWLB`.
         :param pulumi.Input[_builtins.int] weight: The weight of an ECS instance attached to the Server Group.
         """
@@ -542,7 +564,7 @@ class ServerGroupAttachment(pulumi.CustomResource):
     def force_attach(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
         If instances of scaling group are attached/removed from backend server when
-        server group from scaling group. Default to false.
+        server group from scaling group. Default to `false`.
         """
         return pulumi.get(self, "force_attach")
 
@@ -574,7 +596,8 @@ class ServerGroupAttachment(pulumi.CustomResource):
     @pulumi.getter
     def type(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of server group N. Valid values: ALB, NLB, GWLB.
+        The type of server group N. Valid values: `ALB`, `NLB`, `GWLB`.
+
         > **NOTE:** From version 1.279.0, `type` can be set to `GWLB`.
         """
         return pulumi.get(self, "type")

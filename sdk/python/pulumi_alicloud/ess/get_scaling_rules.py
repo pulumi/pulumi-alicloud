@@ -65,7 +65,7 @@ class GetScalingRulesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of scaling rule ids.
+        (List) A list of scaling rule ids.
         """
         return pulumi.get(self, "ids")
 
@@ -78,7 +78,7 @@ class GetScalingRulesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of scaling rule names.
+        (List) A list of scaling rule names.
         """
         return pulumi.get(self, "names")
 
@@ -91,7 +91,7 @@ class GetScalingRulesResult:
     @pulumi.getter
     def rules(self) -> Sequence['outputs.GetScalingRulesRuleResult']:
         """
-        A list of scaling rules. Each element contains the following attributes:
+        A list of scaling rules.
         """
         return pulumi.get(self, "rules")
 
@@ -99,7 +99,7 @@ class GetScalingRulesResult:
     @pulumi.getter(name="scalingGroupId")
     def scaling_group_id(self) -> Optional[_builtins.str]:
         """
-        ID of the scaling group.
+        (String) ID of the scaling group.
         """
         return pulumi.get(self, "scaling_group_id")
 
@@ -107,7 +107,7 @@ class GetScalingRulesResult:
     @pulumi.getter
     def type(self) -> Optional[_builtins.str]:
         """
-        Type of the scaling rule.
+        (String) Type of the scaling rule.
         """
         return pulumi.get(self, "type")
 
@@ -189,7 +189,11 @@ def get_scaling_rules(ids: Optional[Sequence[_builtins.str]] = None,
     :param _builtins.str name_regex: A regex string to filter resulting scaling rules by name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str scaling_group_id: Scaling group id the scaling rules belong to.
-    :param _builtins.str type: Type of scaling rule.
+    :param _builtins.str type: The type of the scaling rule. Supported values:
+           - `SimpleScalingRule`: Simple scaling rule.
+           - `TargetTrackingScalingRule`: Target tracking scaling rule.
+           - `StepScalingRule`: Step scaling rule.
+           - `PredictiveScalingRule`: Predictive scaling rule.
     """
     __args__ = dict()
     __args__['ids'] = ids
@@ -270,7 +274,11 @@ def get_scaling_rules_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_b
     :param _builtins.str name_regex: A regex string to filter resulting scaling rules by name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str scaling_group_id: Scaling group id the scaling rules belong to.
-    :param _builtins.str type: Type of scaling rule.
+    :param _builtins.str type: The type of the scaling rule. Supported values:
+           - `SimpleScalingRule`: Simple scaling rule.
+           - `TargetTrackingScalingRule`: Target tracking scaling rule.
+           - `StepScalingRule`: Step scaling rule.
+           - `PredictiveScalingRule`: Predictive scaling rule.
     """
     __args__ = dict()
     __args__['ids'] = ids

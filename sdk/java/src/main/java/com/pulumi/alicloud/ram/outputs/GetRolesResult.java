@@ -23,7 +23,7 @@ public final class GetRolesResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return (Available since v1.42.0) A list of Role names.
+     * @return (List, Available since v1.42.0) A list of Role names.
      * 
      */
     private List<String> names;
@@ -31,12 +31,12 @@ public final class GetRolesResult {
     private @Nullable String policyName;
     private @Nullable String policyType;
     /**
-     * @return A list of Role. Each element contains the following attributes:
+     * @return A list of Role.
      * 
      */
     private List<GetRolesRole> roles;
     /**
-     * @return (Available since v1.262.1) The tags of the RAM role.
+     * @return (Map, Available since v1.262.1) The tags of the RAM role.
      * 
      */
     private @Nullable Map<String,String> tags;
@@ -56,7 +56,7 @@ public final class GetRolesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return (Available since v1.42.0) A list of Role names.
+     * @return (List, Available since v1.42.0) A list of Role names.
      * 
      */
     public List<String> names() {
@@ -72,14 +72,14 @@ public final class GetRolesResult {
         return Optional.ofNullable(this.policyType);
     }
     /**
-     * @return A list of Role. Each element contains the following attributes:
+     * @return A list of Role.
      * 
      */
     public List<GetRolesRole> roles() {
         return this.roles;
     }
     /**
-     * @return (Available since v1.262.1) The tags of the RAM role.
+     * @return (Map, Available since v1.262.1) The tags of the RAM role.
      * 
      */
     public Map<String,String> tags() {

@@ -18,14 +18,14 @@ public final class ClusterHostGroupArgs extends com.pulumi.resources.ResourceArg
     public static final ClusterHostGroupArgs Empty = new ClusterHostGroupArgs();
 
     /**
-     * Auto renew for prepaid, ’true’ or ‘false’ . Default value: false.
+     * Auto renew for prepaid, ’true’ or ‘false’ . Default value: `false`.
      * 
      */
     @Import(name="autoRenew")
     private @Nullable Output<Boolean> autoRenew;
 
     /**
-     * @return Auto renew for prepaid, ’true’ or ‘false’ . Default value: false.
+     * @return Auto renew for prepaid, ’true’ or ‘false’ . Default value: `false`.
      * 
      */
     public Optional<Output<Boolean>> autoRenew() {
@@ -33,14 +33,14 @@ public final class ClusterHostGroupArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Charge Type for this cluster. Supported value: PostPaid or PrePaid. Default value: PostPaid.
+     * Charge Type for this group of hosts: PostPaid or PrePaid. If this is not specified, charge type will follow global `chargeType` value.
      * 
      */
     @Import(name="chargeType")
     private @Nullable Output<String> chargeType;
 
     /**
-     * @return Charge Type for this cluster. Supported value: PostPaid or PrePaid. Default value: PostPaid.
+     * @return Charge Type for this group of hosts: PostPaid or PrePaid. If this is not specified, charge type will follow global `chargeType` value.
      * 
      */
     public Optional<Output<String>> chargeType() {
@@ -93,14 +93,14 @@ public final class ClusterHostGroupArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Data disk type. Supported value: cloud,cloud_efficiency,cloud_ssd,local_disk,cloud_essd.
+     * Data disk type. Supported value: cloud,`cloudEfficiency`,`cloudSsd`,`localDisk`,`cloudEssd`. Valid values: `cloud`, `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `localDisk`.
      * 
      */
     @Import(name="diskType")
     private @Nullable Output<String> diskType;
 
     /**
-     * @return Data disk type. Supported value: cloud,cloud_efficiency,cloud_ssd,local_disk,cloud_essd.
+     * @return Data disk type. Supported value: cloud,`cloudEfficiency`,`cloudSsd`,`localDisk`,`cloudEssd`. Valid values: `cloud`, `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `localDisk`.
      * 
      */
     public Optional<Output<String>> diskType() {
@@ -108,23 +108,31 @@ public final class ClusterHostGroupArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Enable hadoop cluster of task node graceful decommission, ’true’ or ‘false’ . Default value: false.
+     * Enable hadoop cluster of task node graceful decommission, ’true’ or ‘false’ . Default value: `false`.
      * 
      */
     @Import(name="enableGracefulDecommission")
     private @Nullable Output<Boolean> enableGracefulDecommission;
 
     /**
-     * @return Enable hadoop cluster of task node graceful decommission, ’true’ or ‘false’ . Default value: false.
+     * @return Enable hadoop cluster of task node graceful decommission, ’true’ or ‘false’ . Default value: `false`.
      * 
      */
     public Optional<Output<Boolean>> enableGracefulDecommission() {
         return Optional.ofNullable(this.enableGracefulDecommission);
     }
 
+    /**
+     * GPU driver.
+     * 
+     */
     @Import(name="gpuDriver")
     private @Nullable Output<String> gpuDriver;
 
+    /**
+     * @return GPU driver.
+     * 
+     */
     public Optional<Output<String>> gpuDriver() {
         return Optional.ofNullable(this.gpuDriver);
     }
@@ -145,14 +153,14 @@ public final class ClusterHostGroupArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * host group type, supported value: MASTER, CORE or TASK, supported &#39;GATEWAY&#39; available in 1.61.0+.
+     * host group type, supported value: MASTER, CORE or TASK, supported `GATEWAY` available in 1.61.0+. Valid values: `MASTER`, `CORE`, `TASK`, `GATEWAY`.
      * 
      */
     @Import(name="hostGroupType")
     private @Nullable Output<String> hostGroupType;
 
     /**
-     * @return host group type, supported value: MASTER, CORE or TASK, supported &#39;GATEWAY&#39; available in 1.61.0+.
+     * @return host group type, supported value: MASTER, CORE or TASK, supported `GATEWAY` available in 1.61.0+. Valid values: `MASTER`, `CORE`, `TASK`, `GATEWAY`.
      * 
      */
     public Optional<Output<String>> hostGroupType() {
@@ -160,14 +168,14 @@ public final class ClusterHostGroupArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Instance list for cluster scale down. This value follows the json format, e.g. [&#34;instanceId1&#34;,&#34;instanceId2&#34;]. escape character for &#34; is &#92;&#34;.
+     * Instance list for cluster scale down. This value follows the json format, e.g. [&#34;`instanceId1`&#34;,&#34;`instanceId2`&#34;]. escape character for &#34; is &#92;&#34;.
      * 
      */
     @Import(name="instanceList")
     private @Nullable Output<String> instanceList;
 
     /**
-     * @return Instance list for cluster scale down. This value follows the json format, e.g. [&#34;instanceId1&#34;,&#34;instanceId2&#34;]. escape character for &#34; is &#92;&#34;.
+     * @return Instance list for cluster scale down. This value follows the json format, e.g. [&#34;`instanceId1`&#34;,&#34;`instanceId2`&#34;]. escape character for &#34; is &#92;&#34;.
      * 
      */
     public Optional<Output<String>> instanceList() {
@@ -235,14 +243,14 @@ public final class ClusterHostGroupArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * System disk type. Supported value: cloud,cloud_efficiency,cloud_ssd,cloud_essd.
+     * System disk type. Supported value: cloud,`cloudEfficiency`,`cloudSsd`,`cloudEssd`. Valid values: `cloud`, `cloudEfficiency`, `cloudSsd`, `cloudEssd`.
      * 
      */
     @Import(name="sysDiskType")
     private @Nullable Output<String> sysDiskType;
 
     /**
-     * @return System disk type. Supported value: cloud,cloud_efficiency,cloud_ssd,cloud_essd.
+     * @return System disk type. Supported value: cloud,`cloudEfficiency`,`cloudSsd`,`cloudEssd`. Valid values: `cloud`, `cloudEfficiency`, `cloudSsd`, `cloudEssd`.
      * 
      */
     public Optional<Output<String>> sysDiskType() {
@@ -289,7 +297,7 @@ public final class ClusterHostGroupArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param autoRenew Auto renew for prepaid, ’true’ or ‘false’ . Default value: false.
+         * @param autoRenew Auto renew for prepaid, ’true’ or ‘false’ . Default value: `false`.
          * 
          * @return builder
          * 
@@ -300,7 +308,7 @@ public final class ClusterHostGroupArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param autoRenew Auto renew for prepaid, ’true’ or ‘false’ . Default value: false.
+         * @param autoRenew Auto renew for prepaid, ’true’ or ‘false’ . Default value: `false`.
          * 
          * @return builder
          * 
@@ -310,7 +318,7 @@ public final class ClusterHostGroupArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param chargeType Charge Type for this cluster. Supported value: PostPaid or PrePaid. Default value: PostPaid.
+         * @param chargeType Charge Type for this group of hosts: PostPaid or PrePaid. If this is not specified, charge type will follow global `chargeType` value.
          * 
          * @return builder
          * 
@@ -321,7 +329,7 @@ public final class ClusterHostGroupArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param chargeType Charge Type for this cluster. Supported value: PostPaid or PrePaid. Default value: PostPaid.
+         * @param chargeType Charge Type for this group of hosts: PostPaid or PrePaid. If this is not specified, charge type will follow global `chargeType` value.
          * 
          * @return builder
          * 
@@ -394,7 +402,7 @@ public final class ClusterHostGroupArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param diskType Data disk type. Supported value: cloud,cloud_efficiency,cloud_ssd,local_disk,cloud_essd.
+         * @param diskType Data disk type. Supported value: cloud,`cloudEfficiency`,`cloudSsd`,`localDisk`,`cloudEssd`. Valid values: `cloud`, `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `localDisk`.
          * 
          * @return builder
          * 
@@ -405,7 +413,7 @@ public final class ClusterHostGroupArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param diskType Data disk type. Supported value: cloud,cloud_efficiency,cloud_ssd,local_disk,cloud_essd.
+         * @param diskType Data disk type. Supported value: cloud,`cloudEfficiency`,`cloudSsd`,`localDisk`,`cloudEssd`. Valid values: `cloud`, `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `localDisk`.
          * 
          * @return builder
          * 
@@ -415,7 +423,7 @@ public final class ClusterHostGroupArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param enableGracefulDecommission Enable hadoop cluster of task node graceful decommission, ’true’ or ‘false’ . Default value: false.
+         * @param enableGracefulDecommission Enable hadoop cluster of task node graceful decommission, ’true’ or ‘false’ . Default value: `false`.
          * 
          * @return builder
          * 
@@ -426,7 +434,7 @@ public final class ClusterHostGroupArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param enableGracefulDecommission Enable hadoop cluster of task node graceful decommission, ’true’ or ‘false’ . Default value: false.
+         * @param enableGracefulDecommission Enable hadoop cluster of task node graceful decommission, ’true’ or ‘false’ . Default value: `false`.
          * 
          * @return builder
          * 
@@ -435,11 +443,23 @@ public final class ClusterHostGroupArgs extends com.pulumi.resources.ResourceArg
             return enableGracefulDecommission(Output.of(enableGracefulDecommission));
         }
 
+        /**
+         * @param gpuDriver GPU driver.
+         * 
+         * @return builder
+         * 
+         */
         public Builder gpuDriver(@Nullable Output<String> gpuDriver) {
             $.gpuDriver = gpuDriver;
             return this;
         }
 
+        /**
+         * @param gpuDriver GPU driver.
+         * 
+         * @return builder
+         * 
+         */
         public Builder gpuDriver(String gpuDriver) {
             return gpuDriver(Output.of(gpuDriver));
         }
@@ -466,7 +486,7 @@ public final class ClusterHostGroupArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param hostGroupType host group type, supported value: MASTER, CORE or TASK, supported &#39;GATEWAY&#39; available in 1.61.0+.
+         * @param hostGroupType host group type, supported value: MASTER, CORE or TASK, supported `GATEWAY` available in 1.61.0+. Valid values: `MASTER`, `CORE`, `TASK`, `GATEWAY`.
          * 
          * @return builder
          * 
@@ -477,7 +497,7 @@ public final class ClusterHostGroupArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param hostGroupType host group type, supported value: MASTER, CORE or TASK, supported &#39;GATEWAY&#39; available in 1.61.0+.
+         * @param hostGroupType host group type, supported value: MASTER, CORE or TASK, supported `GATEWAY` available in 1.61.0+. Valid values: `MASTER`, `CORE`, `TASK`, `GATEWAY`.
          * 
          * @return builder
          * 
@@ -487,7 +507,7 @@ public final class ClusterHostGroupArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param instanceList Instance list for cluster scale down. This value follows the json format, e.g. [&#34;instanceId1&#34;,&#34;instanceId2&#34;]. escape character for &#34; is &#92;&#34;.
+         * @param instanceList Instance list for cluster scale down. This value follows the json format, e.g. [&#34;`instanceId1`&#34;,&#34;`instanceId2`&#34;]. escape character for &#34; is &#92;&#34;.
          * 
          * @return builder
          * 
@@ -498,7 +518,7 @@ public final class ClusterHostGroupArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param instanceList Instance list for cluster scale down. This value follows the json format, e.g. [&#34;instanceId1&#34;,&#34;instanceId2&#34;]. escape character for &#34; is &#92;&#34;.
+         * @param instanceList Instance list for cluster scale down. This value follows the json format, e.g. [&#34;`instanceId1`&#34;,&#34;`instanceId2`&#34;]. escape character for &#34; is &#92;&#34;.
          * 
          * @return builder
          * 
@@ -592,7 +612,7 @@ public final class ClusterHostGroupArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param sysDiskType System disk type. Supported value: cloud,cloud_efficiency,cloud_ssd,cloud_essd.
+         * @param sysDiskType System disk type. Supported value: cloud,`cloudEfficiency`,`cloudSsd`,`cloudEssd`. Valid values: `cloud`, `cloudEfficiency`, `cloudSsd`, `cloudEssd`.
          * 
          * @return builder
          * 
@@ -603,7 +623,7 @@ public final class ClusterHostGroupArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param sysDiskType System disk type. Supported value: cloud,cloud_efficiency,cloud_ssd,cloud_essd.
+         * @param sysDiskType System disk type. Supported value: cloud,`cloudEfficiency`,`cloudSsd`,`cloudEssd`. Valid values: `cloud`, `cloudEfficiency`, `cloudSsd`, `cloudEssd`.
          * 
          * @return builder
          * 

@@ -88,7 +88,7 @@ export class Vsc extends pulumi.CustomResource {
      */
     declare public readonly resourceGroupId: pulumi.Output<string>;
     /**
-     * The status of the Vsc.
+     * (String) The status of the Vsc.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -153,7 +153,7 @@ export interface VscState {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the Vsc.
+     * (String) The status of the Vsc.
      */
     status?: pulumi.Input<string | undefined>;
     /**

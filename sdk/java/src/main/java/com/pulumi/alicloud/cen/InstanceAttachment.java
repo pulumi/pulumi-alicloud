@@ -94,16 +94,12 @@ public class InstanceAttachment extends com.pulumi.resources.CustomResource {
     /**
      * The account ID to which the CEN instance belongs.
      * 
-     * -&gt;**NOTE:** Ensure that the child instance is not used in Express Connect.
-     * 
      */
     @Export(name="cenOwnerId", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> cenOwnerId;
 
     /**
      * @return The account ID to which the CEN instance belongs.
-     * 
-     * -&gt;**NOTE:** Ensure that the child instance is not used in Express Connect.
      * 
      */
     public Output<Optional<Integer>> cenOwnerId() {
@@ -180,14 +176,14 @@ public class InstanceAttachment extends com.pulumi.resources.CustomResource {
         return this.instanceId;
     }
     /**
-     * The associating status of the network.
+     * (String) The associating status of the network.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The associating status of the network.
+     * @return (String) The associating status of the network.
      * 
      */
     public Output<String> status() {

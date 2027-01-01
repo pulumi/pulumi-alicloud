@@ -92,25 +92,25 @@ public final class UserState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * Specify the New Create User Mobile Phone Number of the International Domain Name. The Default Value Is the CN. Valid Values:
-     * * CN: Mainland China (+86)
-     * * HK: hong Kong, China (+852)
-     * * MO: Macau, China (+853)
-     * * TW: Taiwan, China (+886)
-     * * RU: Russian (+7)
-     * * SG: Singapore (+65)
-     * * MY: malaysia (+60)
-     * * ID: Indonesia (+62)
-     * * DE: Germany (+49)
-     * * AU: Australia (+61)
-     * * US: United States (+1)
-     * * AE: dubai (+971)
-     * * JP: Japan (+81) Introducing the Long-Range
-     * * GB: United Kingdom (+44)
-     * * IN: India (+91)
-     * * KR: South Korea (+82)
-     * * PH: philippines (+63)
-     * * CH: Switzerland (+41)
-     * * SE: Sweden (+46)
+     * * `CN`: Mainland China (+86)
+     * * `HK`: hong Kong, China (+852)
+     * * `MO`: Macau, China (+853)
+     * * `TW`: Taiwan, China (+886)
+     * * `RU`: Russian (+7)
+     * * `SG`: Singapore (+65)
+     * * `MY`: malaysia (+60)
+     * * `ID`: Indonesia (+62)
+     * * `DE`: Germany (+49)
+     * * `AU`: Australia (+61)
+     * * `US`: United States (+1)
+     * * `AE`: dubai (+971)
+     * * `JP`: Japan (+81) Introducing the Long-Range
+     * * `GB`: United Kingdom (+44)
+     * * `IN`: India (+91)
+     * * `KR`: South Korea (+82)
+     * * `PH`: philippines (+63)
+     * * `CH`: Switzerland (+41)
+     * * `SE`: Sweden (+46)
      * 
      */
     @Import(name="mobileCountryCode")
@@ -118,25 +118,25 @@ public final class UserState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return Specify the New Create User Mobile Phone Number of the International Domain Name. The Default Value Is the CN. Valid Values:
-     * * CN: Mainland China (+86)
-     * * HK: hong Kong, China (+852)
-     * * MO: Macau, China (+853)
-     * * TW: Taiwan, China (+886)
-     * * RU: Russian (+7)
-     * * SG: Singapore (+65)
-     * * MY: malaysia (+60)
-     * * ID: Indonesia (+62)
-     * * DE: Germany (+49)
-     * * AU: Australia (+61)
-     * * US: United States (+1)
-     * * AE: dubai (+971)
-     * * JP: Japan (+81) Introducing the Long-Range
-     * * GB: United Kingdom (+44)
-     * * IN: India (+91)
-     * * KR: South Korea (+82)
-     * * PH: philippines (+63)
-     * * CH: Switzerland (+41)
-     * * SE: Sweden (+46)
+     * * `CN`: Mainland China (+86)
+     * * `HK`: hong Kong, China (+852)
+     * * `MO`: Macau, China (+853)
+     * * `TW`: Taiwan, China (+886)
+     * * `RU`: Russian (+7)
+     * * `SG`: Singapore (+65)
+     * * `MY`: malaysia (+60)
+     * * `ID`: Indonesia (+62)
+     * * `DE`: Germany (+49)
+     * * `AU`: Australia (+61)
+     * * `US`: United States (+1)
+     * * `AE`: dubai (+971)
+     * * `JP`: Japan (+81) Introducing the Long-Range
+     * * `GB`: United Kingdom (+44)
+     * * `IN`: India (+91)
+     * * `KR`: South Korea (+82)
+     * * `PH`: philippines (+63)
+     * * `CH`: Switzerland (+41)
+     * * `SE`: Sweden (+46)
      * 
      */
     public Optional<Output<String>> mobileCountryCode() {
@@ -160,10 +160,11 @@ public final class UserState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * Specify the New of the User That Created the Source. Valid Values:
-     * * Local: Local User
-     * * Ram: Ram User
+     * * `Local`: Local User
+     * * `Ram`: Ram User
      * * AD: AD-authenticated User
      * * LDAP: LDAP-authenticated User
+     * 
      * &gt; **NOTE:** From version 1.199.0, `source` can be set to `AD`, `LDAP`.
      * 
      */
@@ -172,10 +173,11 @@ public final class UserState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return Specify the New of the User That Created the Source. Valid Values:
-     * * Local: Local User
-     * * Ram: Ram User
+     * * `Local`: Local User
+     * * `Ram`: Ram User
      * * AD: AD-authenticated User
      * * LDAP: LDAP-authenticated User
+     * 
      * &gt; **NOTE:** From version 1.199.0, `source` can be set to `AD`, `LDAP`.
      * 
      */
@@ -218,14 +220,14 @@ public final class UserState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The User ID.
+     * (String) The User ID.
      * 
      */
     @Import(name="userId")
     private @Nullable Output<String> userId;
 
     /**
-     * @return The User ID.
+     * @return (String) The User ID.
      * 
      */
     public Optional<Output<String>> userId() {
@@ -389,25 +391,25 @@ public final class UserState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param mobileCountryCode Specify the New Create User Mobile Phone Number of the International Domain Name. The Default Value Is the CN. Valid Values:
-         * * CN: Mainland China (+86)
-         * * HK: hong Kong, China (+852)
-         * * MO: Macau, China (+853)
-         * * TW: Taiwan, China (+886)
-         * * RU: Russian (+7)
-         * * SG: Singapore (+65)
-         * * MY: malaysia (+60)
-         * * ID: Indonesia (+62)
-         * * DE: Germany (+49)
-         * * AU: Australia (+61)
-         * * US: United States (+1)
-         * * AE: dubai (+971)
-         * * JP: Japan (+81) Introducing the Long-Range
-         * * GB: United Kingdom (+44)
-         * * IN: India (+91)
-         * * KR: South Korea (+82)
-         * * PH: philippines (+63)
-         * * CH: Switzerland (+41)
-         * * SE: Sweden (+46)
+         * * `CN`: Mainland China (+86)
+         * * `HK`: hong Kong, China (+852)
+         * * `MO`: Macau, China (+853)
+         * * `TW`: Taiwan, China (+886)
+         * * `RU`: Russian (+7)
+         * * `SG`: Singapore (+65)
+         * * `MY`: malaysia (+60)
+         * * `ID`: Indonesia (+62)
+         * * `DE`: Germany (+49)
+         * * `AU`: Australia (+61)
+         * * `US`: United States (+1)
+         * * `AE`: dubai (+971)
+         * * `JP`: Japan (+81) Introducing the Long-Range
+         * * `GB`: United Kingdom (+44)
+         * * `IN`: India (+91)
+         * * `KR`: South Korea (+82)
+         * * `PH`: philippines (+63)
+         * * `CH`: Switzerland (+41)
+         * * `SE`: Sweden (+46)
          * 
          * @return builder
          * 
@@ -419,25 +421,25 @@ public final class UserState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param mobileCountryCode Specify the New Create User Mobile Phone Number of the International Domain Name. The Default Value Is the CN. Valid Values:
-         * * CN: Mainland China (+86)
-         * * HK: hong Kong, China (+852)
-         * * MO: Macau, China (+853)
-         * * TW: Taiwan, China (+886)
-         * * RU: Russian (+7)
-         * * SG: Singapore (+65)
-         * * MY: malaysia (+60)
-         * * ID: Indonesia (+62)
-         * * DE: Germany (+49)
-         * * AU: Australia (+61)
-         * * US: United States (+1)
-         * * AE: dubai (+971)
-         * * JP: Japan (+81) Introducing the Long-Range
-         * * GB: United Kingdom (+44)
-         * * IN: India (+91)
-         * * KR: South Korea (+82)
-         * * PH: philippines (+63)
-         * * CH: Switzerland (+41)
-         * * SE: Sweden (+46)
+         * * `CN`: Mainland China (+86)
+         * * `HK`: hong Kong, China (+852)
+         * * `MO`: Macau, China (+853)
+         * * `TW`: Taiwan, China (+886)
+         * * `RU`: Russian (+7)
+         * * `SG`: Singapore (+65)
+         * * `MY`: malaysia (+60)
+         * * `ID`: Indonesia (+62)
+         * * `DE`: Germany (+49)
+         * * `AU`: Australia (+61)
+         * * `US`: United States (+1)
+         * * `AE`: dubai (+971)
+         * * `JP`: Japan (+81) Introducing the Long-Range
+         * * `GB`: United Kingdom (+44)
+         * * `IN`: India (+91)
+         * * `KR`: South Korea (+82)
+         * * `PH`: philippines (+63)
+         * * `CH`: Switzerland (+41)
+         * * `SE`: Sweden (+46)
          * 
          * @return builder
          * 
@@ -469,10 +471,11 @@ public final class UserState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param source Specify the New of the User That Created the Source. Valid Values:
-         * * Local: Local User
-         * * Ram: Ram User
+         * * `Local`: Local User
+         * * `Ram`: Ram User
          * * AD: AD-authenticated User
          * * LDAP: LDAP-authenticated User
+         * 
          * &gt; **NOTE:** From version 1.199.0, `source` can be set to `AD`, `LDAP`.
          * 
          * @return builder
@@ -485,10 +488,11 @@ public final class UserState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param source Specify the New of the User That Created the Source. Valid Values:
-         * * Local: Local User
-         * * Ram: Ram User
+         * * `Local`: Local User
+         * * `Ram`: Ram User
          * * AD: AD-authenticated User
          * * LDAP: LDAP-authenticated User
+         * 
          * &gt; **NOTE:** From version 1.199.0, `source` can be set to `AD`, `LDAP`.
          * 
          * @return builder
@@ -545,7 +549,7 @@ public final class UserState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param userId The User ID.
+         * @param userId (String) The User ID.
          * 
          * @return builder
          * 
@@ -556,7 +560,7 @@ public final class UserState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param userId The User ID.
+         * @param userId (String) The User ID.
          * 
          * @return builder
          * 

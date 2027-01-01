@@ -54,12 +54,14 @@ class ServerlessInstanceArgs:
         :param pulumi.Input[_builtins.bool] auto_renew: Set whether the instance is automatically renewed.
         :param pulumi.Input[_builtins.str] db_instance_description: The db instance description.
         :param pulumi.Input[_builtins.str] engine: The database engine of the instance. Valid values: `MongoDB`.
-        :param pulumi.Input[_builtins.str] maintain_end_time: The end time of the maintenance window. Specify the time in the `HH:mmZ` format. The time must be in UTC. **NOTE:** The difference between the start time and end time must be one hour. For example, if `maintain_start_time` is `01:00Z`, `maintain_end_time` must be `02:00Z`.
+        :param pulumi.Input[_builtins.str] maintain_end_time: The end time of the maintenance window. Specify the time in the `HH:mmZ` format. The time must be in UTC.
+               
+               > **NOTE:** The difference between the start time and end time must be one hour. For example, if `maintain_start_time` is `01:00Z`, `maintain_end_time` must be `02:00Z`.
         :param pulumi.Input[_builtins.str] maintain_start_time: The start time of the maintenance window. Specify the time in the `HH:mmZ` format. The time must be in UTC.
         :param pulumi.Input[_builtins.int] period: The purchase duration of the instance, in months. Valid values: `1` to `9`, `12`, `24`, `36`, `60`.
         :param pulumi.Input[_builtins.str] period_price_type: The period price type. Valid values: `Day`, `Month`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
-        :param pulumi.Input[Sequence[pulumi.Input['ServerlessInstanceSecurityIpGroupArgs']]] security_ip_groups: An array that consists of the information of IP whitelists.
+        :param pulumi.Input[Sequence[pulumi.Input['ServerlessInstanceSecurityIpGroupArgs']]] security_ip_groups: An array that consists of the information of IP whitelists. See `security_ip_groups` below.
         :param pulumi.Input[_builtins.str] storage_engine: The storage engine used by the instance. Valid values: `WiredTiger`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         """
@@ -219,7 +221,9 @@ class ServerlessInstanceArgs:
     @pulumi.getter(name="maintainEndTime")
     def maintain_end_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The end time of the maintenance window. Specify the time in the `HH:mmZ` format. The time must be in UTC. **NOTE:** The difference between the start time and end time must be one hour. For example, if `maintain_start_time` is `01:00Z`, `maintain_end_time` must be `02:00Z`.
+        The end time of the maintenance window. Specify the time in the `HH:mmZ` format. The time must be in UTC.
+
+        > **NOTE:** The difference between the start time and end time must be one hour. For example, if `maintain_start_time` is `01:00Z`, `maintain_end_time` must be `02:00Z`.
         """
         return pulumi.get(self, "maintain_end_time")
 
@@ -279,7 +283,7 @@ class ServerlessInstanceArgs:
     @pulumi.getter(name="securityIpGroups")
     def security_ip_groups(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ServerlessInstanceSecurityIpGroupArgs']]]]:
         """
-        An array that consists of the information of IP whitelists.
+        An array that consists of the information of IP whitelists. See `security_ip_groups` below.
         """
         return pulumi.get(self, "security_ip_groups")
 
@@ -346,13 +350,15 @@ class _ServerlessInstanceState:
         :param pulumi.Input[_builtins.int] db_instance_storage: The db instance storage. Valid values: `1` to `100`.
         :param pulumi.Input[_builtins.str] engine: The database engine of the instance. Valid values: `MongoDB`.
         :param pulumi.Input[_builtins.str] engine_version: The database version number. Valid values: `4.2`.
-        :param pulumi.Input[_builtins.str] maintain_end_time: The end time of the maintenance window. Specify the time in the `HH:mmZ` format. The time must be in UTC. **NOTE:** The difference between the start time and end time must be one hour. For example, if `maintain_start_time` is `01:00Z`, `maintain_end_time` must be `02:00Z`.
+        :param pulumi.Input[_builtins.str] maintain_end_time: The end time of the maintenance window. Specify the time in the `HH:mmZ` format. The time must be in UTC.
+               
+               > **NOTE:** The difference between the start time and end time must be one hour. For example, if `maintain_start_time` is `01:00Z`, `maintain_end_time` must be `02:00Z`.
         :param pulumi.Input[_builtins.str] maintain_start_time: The start time of the maintenance window. Specify the time in the `HH:mmZ` format. The time must be in UTC.
         :param pulumi.Input[_builtins.int] period: The purchase duration of the instance, in months. Valid values: `1` to `9`, `12`, `24`, `36`, `60`.
         :param pulumi.Input[_builtins.str] period_price_type: The period price type. Valid values: `Day`, `Month`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
-        :param pulumi.Input[Sequence[pulumi.Input['ServerlessInstanceSecurityIpGroupArgs']]] security_ip_groups: An array that consists of the information of IP whitelists.
-        :param pulumi.Input[_builtins.str] status: The instance status. For more information, see the instance Status Table.
+        :param pulumi.Input[Sequence[pulumi.Input['ServerlessInstanceSecurityIpGroupArgs']]] security_ip_groups: An array that consists of the information of IP whitelists. See `security_ip_groups` below.
+        :param pulumi.Input[_builtins.str] status: (String) The instance status. For more information, see the instance Status Table.
         :param pulumi.Input[_builtins.str] storage_engine: The storage engine used by the instance. Valid values: `WiredTiger`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC network.
@@ -488,7 +494,9 @@ class _ServerlessInstanceState:
     @pulumi.getter(name="maintainEndTime")
     def maintain_end_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The end time of the maintenance window. Specify the time in the `HH:mmZ` format. The time must be in UTC. **NOTE:** The difference between the start time and end time must be one hour. For example, if `maintain_start_time` is `01:00Z`, `maintain_end_time` must be `02:00Z`.
+        The end time of the maintenance window. Specify the time in the `HH:mmZ` format. The time must be in UTC.
+
+        > **NOTE:** The difference between the start time and end time must be one hour. For example, if `maintain_start_time` is `01:00Z`, `maintain_end_time` must be `02:00Z`.
         """
         return pulumi.get(self, "maintain_end_time")
 
@@ -548,7 +556,7 @@ class _ServerlessInstanceState:
     @pulumi.getter(name="securityIpGroups")
     def security_ip_groups(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ServerlessInstanceSecurityIpGroupArgs']]]]:
         """
-        An array that consists of the information of IP whitelists.
+        An array that consists of the information of IP whitelists. See `security_ip_groups` below.
         """
         return pulumi.get(self, "security_ip_groups")
 
@@ -560,7 +568,7 @@ class _ServerlessInstanceState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The instance status. For more information, see the instance Status Table.
+        (String) The instance status. For more information, see the instance Status Table.
         """
         return pulumi.get(self, "status")
 
@@ -659,9 +667,9 @@ class ServerlessInstance(pulumi.CustomResource):
 
         For information about MongoDB Serverless Instance and how to use it, see [What is Serverless Instance](https://www.alibabacloud.com/help/doc-detail/26558.html).
 
-        > **NOTE:** Deprecated since v1.214.0.
+        > **NOTE:** Destroying a `Subscription` instance fails with an error since v2.1.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
 
-        > **DEPRECATED:**  This resource has been deprecated from version `1.214.0`.
+        > **DEPRECATED:** This resource has been deprecated from v1.214.0.
 
         ## Example Usage
 
@@ -723,12 +731,14 @@ class ServerlessInstance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] db_instance_storage: The db instance storage. Valid values: `1` to `100`.
         :param pulumi.Input[_builtins.str] engine: The database engine of the instance. Valid values: `MongoDB`.
         :param pulumi.Input[_builtins.str] engine_version: The database version number. Valid values: `4.2`.
-        :param pulumi.Input[_builtins.str] maintain_end_time: The end time of the maintenance window. Specify the time in the `HH:mmZ` format. The time must be in UTC. **NOTE:** The difference between the start time and end time must be one hour. For example, if `maintain_start_time` is `01:00Z`, `maintain_end_time` must be `02:00Z`.
+        :param pulumi.Input[_builtins.str] maintain_end_time: The end time of the maintenance window. Specify the time in the `HH:mmZ` format. The time must be in UTC.
+               
+               > **NOTE:** The difference between the start time and end time must be one hour. For example, if `maintain_start_time` is `01:00Z`, `maintain_end_time` must be `02:00Z`.
         :param pulumi.Input[_builtins.str] maintain_start_time: The start time of the maintenance window. Specify the time in the `HH:mmZ` format. The time must be in UTC.
         :param pulumi.Input[_builtins.int] period: The purchase duration of the instance, in months. Valid values: `1` to `9`, `12`, `24`, `36`, `60`.
         :param pulumi.Input[_builtins.str] period_price_type: The period price type. Valid values: `Day`, `Month`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ServerlessInstanceSecurityIpGroupArgs', 'ServerlessInstanceSecurityIpGroupArgsDict', 'outputs.ServerlessInstanceSecurityIpGroup']]]] security_ip_groups: An array that consists of the information of IP whitelists.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ServerlessInstanceSecurityIpGroupArgs', 'ServerlessInstanceSecurityIpGroupArgsDict', 'outputs.ServerlessInstanceSecurityIpGroup']]]] security_ip_groups: An array that consists of the information of IP whitelists. See `security_ip_groups` below.
         :param pulumi.Input[_builtins.str] storage_engine: The storage engine used by the instance. Valid values: `WiredTiger`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC network.
@@ -746,9 +756,9 @@ class ServerlessInstance(pulumi.CustomResource):
 
         For information about MongoDB Serverless Instance and how to use it, see [What is Serverless Instance](https://www.alibabacloud.com/help/doc-detail/26558.html).
 
-        > **NOTE:** Deprecated since v1.214.0.
+        > **NOTE:** Destroying a `Subscription` instance fails with an error since v2.1.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
 
-        > **DEPRECATED:**  This resource has been deprecated from version `1.214.0`.
+        > **DEPRECATED:** This resource has been deprecated from v1.214.0.
 
         ## Example Usage
 
@@ -921,13 +931,15 @@ class ServerlessInstance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] db_instance_storage: The db instance storage. Valid values: `1` to `100`.
         :param pulumi.Input[_builtins.str] engine: The database engine of the instance. Valid values: `MongoDB`.
         :param pulumi.Input[_builtins.str] engine_version: The database version number. Valid values: `4.2`.
-        :param pulumi.Input[_builtins.str] maintain_end_time: The end time of the maintenance window. Specify the time in the `HH:mmZ` format. The time must be in UTC. **NOTE:** The difference between the start time and end time must be one hour. For example, if `maintain_start_time` is `01:00Z`, `maintain_end_time` must be `02:00Z`.
+        :param pulumi.Input[_builtins.str] maintain_end_time: The end time of the maintenance window. Specify the time in the `HH:mmZ` format. The time must be in UTC.
+               
+               > **NOTE:** The difference between the start time and end time must be one hour. For example, if `maintain_start_time` is `01:00Z`, `maintain_end_time` must be `02:00Z`.
         :param pulumi.Input[_builtins.str] maintain_start_time: The start time of the maintenance window. Specify the time in the `HH:mmZ` format. The time must be in UTC.
         :param pulumi.Input[_builtins.int] period: The purchase duration of the instance, in months. Valid values: `1` to `9`, `12`, `24`, `36`, `60`.
         :param pulumi.Input[_builtins.str] period_price_type: The period price type. Valid values: `Day`, `Month`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ServerlessInstanceSecurityIpGroupArgs', 'ServerlessInstanceSecurityIpGroupArgsDict', 'outputs.ServerlessInstanceSecurityIpGroup']]]] security_ip_groups: An array that consists of the information of IP whitelists.
-        :param pulumi.Input[_builtins.str] status: The instance status. For more information, see the instance Status Table.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ServerlessInstanceSecurityIpGroupArgs', 'ServerlessInstanceSecurityIpGroupArgsDict', 'outputs.ServerlessInstanceSecurityIpGroup']]]] security_ip_groups: An array that consists of the information of IP whitelists. See `security_ip_groups` below.
+        :param pulumi.Input[_builtins.str] status: (String) The instance status. For more information, see the instance Status Table.
         :param pulumi.Input[_builtins.str] storage_engine: The storage engine used by the instance. Valid values: `WiredTiger`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC network.
@@ -1065,7 +1077,9 @@ class ServerlessInstance(pulumi.CustomResource):
     @pulumi.getter(name="maintainEndTime")
     def maintain_end_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The end time of the maintenance window. Specify the time in the `HH:mmZ` format. The time must be in UTC. **NOTE:** The difference between the start time and end time must be one hour. For example, if `maintain_start_time` is `01:00Z`, `maintain_end_time` must be `02:00Z`.
+        The end time of the maintenance window. Specify the time in the `HH:mmZ` format. The time must be in UTC.
+
+        > **NOTE:** The difference between the start time and end time must be one hour. For example, if `maintain_start_time` is `01:00Z`, `maintain_end_time` must be `02:00Z`.
         """
         return pulumi.get(self, "maintain_end_time")
 
@@ -1105,7 +1119,7 @@ class ServerlessInstance(pulumi.CustomResource):
     @pulumi.getter(name="securityIpGroups")
     def security_ip_groups(self) -> pulumi.Output[Optional[Sequence['outputs.ServerlessInstanceSecurityIpGroup']]]:
         """
-        An array that consists of the information of IP whitelists.
+        An array that consists of the information of IP whitelists. See `security_ip_groups` below.
         """
         return pulumi.get(self, "security_ip_groups")
 
@@ -1113,7 +1127,7 @@ class ServerlessInstance(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The instance status. For more information, see the instance Status Table.
+        (String) The instance status. For more information, see the instance Status Table.
         """
         return pulumi.get(self, "status")
 

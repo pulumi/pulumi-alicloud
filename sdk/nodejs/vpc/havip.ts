@@ -92,29 +92,29 @@ export class HAVip extends pulumi.CustomResource {
     }
 
     /**
-     * The elastic IP address (EIP) associated with the HAVIP.
+     * (Computed, List) The elastic IP address (EIP) associated with the HAVIP.
      */
     declare public /*out*/ readonly associatedEipAddresses: pulumi.Output<string[]>;
     /**
-     * The type of the instance with which the HAVIP is associated. Valid values:
+     * (Computed, String) The type of the instance with which the HAVIP is associated. Valid values:
      * - `EcsInstance`: an ECS instance.
      * - `NetworkInterface`: an ENI.
      */
     declare public /*out*/ readonly associatedInstanceType: pulumi.Output<string>;
     /**
-     * The ID of the instance with which the HAVIP is associated.
+     * (Computed, List) The ID of the instance with which the HAVIP is associated.
      */
     declare public /*out*/ readonly associatedInstances: pulumi.Output<string[]>;
     /**
-     * The time when the HAVIP was created.
+     * (Computed, String) The time when the HAVIP was created.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
-     * The description of the HaVip instance.
+     * The description of the HAVIP. The description must be 1 to 255 characters in length and cannot start with `http://` or `https://`.
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * The ID of the HAVIP.
+     * (Computed, String) The ID of the HAVIP.
      */
     declare public /*out*/ readonly haVipId: pulumi.Output<string>;
     /**
@@ -132,7 +132,7 @@ export class HAVip extends pulumi.CustomResource {
      */
     declare public readonly ipAddress: pulumi.Output<string>;
     /**
-     * The ID of the active instance that is associated with the HAVIP.
+     * (Computed, String) The ID of the active instance that is associated with the HAVIP.
      */
     declare public /*out*/ readonly masterInstanceId: pulumi.Output<string>;
     /**
@@ -140,7 +140,7 @@ export class HAVip extends pulumi.CustomResource {
      */
     declare public readonly resourceGroupId: pulumi.Output<string>;
     /**
-     * (Available since v1.120.0) The status of the HaVip instance.
+     * (String, Available since v1.120.0) The status of the HaVip instance.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -148,11 +148,11 @@ export class HAVip extends pulumi.CustomResource {
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * The ID of the VPC to which the HAVIP belongs.
+     * (Computed, String) The ID of the VPC to which the HAVIP belongs.
      */
     declare public /*out*/ readonly vpcId: pulumi.Output<string>;
     /**
-     * The vswitchId of the HaVip, the field can't be changed.
+     * The `vswitchId` of the HaVip, the field can't be changed.
      */
     declare public readonly vswitchId: pulumi.Output<string>;
 
@@ -215,29 +215,29 @@ export class HAVip extends pulumi.CustomResource {
  */
 export interface HAVipState {
     /**
-     * The elastic IP address (EIP) associated with the HAVIP.
+     * (Computed, List) The elastic IP address (EIP) associated with the HAVIP.
      */
     associatedEipAddresses?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The type of the instance with which the HAVIP is associated. Valid values:
+     * (Computed, String) The type of the instance with which the HAVIP is associated. Valid values:
      * - `EcsInstance`: an ECS instance.
      * - `NetworkInterface`: an ENI.
      */
     associatedInstanceType?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the instance with which the HAVIP is associated.
+     * (Computed, List) The ID of the instance with which the HAVIP is associated.
      */
     associatedInstances?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The time when the HAVIP was created.
+     * (Computed, String) The time when the HAVIP was created.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
-     * The description of the HaVip instance.
+     * The description of the HAVIP. The description must be 1 to 255 characters in length and cannot start with `http://` or `https://`.
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the HAVIP.
+     * (Computed, String) The ID of the HAVIP.
      */
     haVipId?: pulumi.Input<string | undefined>;
     /**
@@ -255,7 +255,7 @@ export interface HAVipState {
      */
     ipAddress?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the active instance that is associated with the HAVIP.
+     * (Computed, String) The ID of the active instance that is associated with the HAVIP.
      */
     masterInstanceId?: pulumi.Input<string | undefined>;
     /**
@@ -263,7 +263,7 @@ export interface HAVipState {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.120.0) The status of the HaVip instance.
+     * (String, Available since v1.120.0) The status of the HaVip instance.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -271,11 +271,11 @@ export interface HAVipState {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * The ID of the VPC to which the HAVIP belongs.
+     * (Computed, String) The ID of the VPC to which the HAVIP belongs.
      */
     vpcId?: pulumi.Input<string | undefined>;
     /**
-     * The vswitchId of the HaVip, the field can't be changed.
+     * The `vswitchId` of the HaVip, the field can't be changed.
      */
     vswitchId?: pulumi.Input<string | undefined>;
 }
@@ -285,7 +285,7 @@ export interface HAVipState {
  */
 export interface HAVipArgs {
     /**
-     * The description of the HaVip instance.
+     * The description of the HAVIP. The description must be 1 to 255 characters in length and cannot start with `http://` or `https://`.
      */
     description?: pulumi.Input<string | undefined>;
     /**
@@ -311,7 +311,7 @@ export interface HAVipArgs {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * The vswitchId of the HaVip, the field can't be changed.
+     * The `vswitchId` of the HaVip, the field can't be changed.
      */
     vswitchId: pulumi.Input<string>;
 }

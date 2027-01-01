@@ -18,14 +18,14 @@ public final class LayerVersionState extends com.pulumi.resources.ResourceArgs {
     public static final LayerVersionState Empty = new LayerVersionState();
 
     /**
-     * The access mode of Layer Version.
+     * (String) The access mode of Layer Version.
      * 
      */
     @Import(name="acl")
     private @Nullable Output<String> acl;
 
     /**
-     * @return The access mode of Layer Version.
+     * @return (String) The access mode of Layer Version.
      * 
      */
     public Optional<Output<String>> acl() {
@@ -33,14 +33,14 @@ public final class LayerVersionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The arn of Layer Version.
+     * (String) The arn of Layer Version.
      * 
      */
     @Import(name="arn")
     private @Nullable Output<String> arn;
 
     /**
-     * @return The arn of Layer Version.
+     * @return (String) The arn of Layer Version.
      * 
      */
     public Optional<Output<String>> arn() {
@@ -48,14 +48,14 @@ public final class LayerVersionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The checksum of the layer code package.
+     * (String) The checksum of the layer code package.
      * 
      */
     @Import(name="codeCheckSum")
     private @Nullable Output<String> codeCheckSum;
 
     /**
-     * @return The checksum of the layer code package.
+     * @return (String) The checksum of the layer code package.
      * 
      */
     public Optional<Output<String>> codeCheckSum() {
@@ -108,14 +108,14 @@ public final class LayerVersionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name of the OSS bucket that stores the ZIP package of the function code.
+     * The name of the OSS bucket that stores the ZIP package of the function code. It conflicts with `zipFile`.
      * 
      */
     @Import(name="ossBucketName")
     private @Nullable Output<String> ossBucketName;
 
     /**
-     * @return The name of the OSS bucket that stores the ZIP package of the function code.
+     * @return The name of the OSS bucket that stores the ZIP package of the function code. It conflicts with `zipFile`.
      * 
      */
     public Optional<Output<String>> ossBucketName() {
@@ -123,14 +123,14 @@ public final class LayerVersionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name of the OSS object (ZIP package) that contains the function code.
+     * The name of the OSS object (ZIP package) that contains the function code. It conflicts with `zipFile`.
      * 
      */
     @Import(name="ossObjectName")
     private @Nullable Output<String> ossObjectName;
 
     /**
-     * @return The name of the OSS object (ZIP package) that contains the function code.
+     * @return The name of the OSS object (ZIP package) that contains the function code. It conflicts with `zipFile`.
      * 
      */
     public Optional<Output<String>> ossObjectName() {
@@ -153,14 +153,14 @@ public final class LayerVersionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The version of Layer Version.
+     * (String) The version of Layer Version.
      * 
      */
     @Import(name="version")
     private @Nullable Output<String> version;
 
     /**
-     * @return The version of Layer Version.
+     * @return (String) The version of Layer Version.
      * 
      */
     public Optional<Output<String>> version() {
@@ -168,7 +168,7 @@ public final class LayerVersionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ZIP package of the function code that is encoded in the Base64 format.
+     * The ZIP package of the function code that is encoded in the Base64 format. It conflicts with `ossObjectName` and `ossBucketName`.
      * 
      * &gt; **NOTE:** `zipFile` and `ossBucketName`, `ossObjectName` cannot be used together.
      * 
@@ -177,7 +177,7 @@ public final class LayerVersionState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> zipFile;
 
     /**
-     * @return The ZIP package of the function code that is encoded in the Base64 format.
+     * @return The ZIP package of the function code that is encoded in the Base64 format. It conflicts with `ossObjectName` and `ossBucketName`.
      * 
      * &gt; **NOTE:** `zipFile` and `ossBucketName`, `ossObjectName` cannot be used together.
      * 
@@ -221,7 +221,7 @@ public final class LayerVersionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param acl The access mode of Layer Version.
+         * @param acl (String) The access mode of Layer Version.
          * 
          * @return builder
          * 
@@ -232,7 +232,7 @@ public final class LayerVersionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param acl The access mode of Layer Version.
+         * @param acl (String) The access mode of Layer Version.
          * 
          * @return builder
          * 
@@ -242,7 +242,7 @@ public final class LayerVersionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param arn The arn of Layer Version.
+         * @param arn (String) The arn of Layer Version.
          * 
          * @return builder
          * 
@@ -253,7 +253,7 @@ public final class LayerVersionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param arn The arn of Layer Version.
+         * @param arn (String) The arn of Layer Version.
          * 
          * @return builder
          * 
@@ -263,7 +263,7 @@ public final class LayerVersionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param codeCheckSum The checksum of the layer code package.
+         * @param codeCheckSum (String) The checksum of the layer code package.
          * 
          * @return builder
          * 
@@ -274,7 +274,7 @@ public final class LayerVersionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param codeCheckSum The checksum of the layer code package.
+         * @param codeCheckSum (String) The checksum of the layer code package.
          * 
          * @return builder
          * 
@@ -357,7 +357,7 @@ public final class LayerVersionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ossBucketName The name of the OSS bucket that stores the ZIP package of the function code.
+         * @param ossBucketName The name of the OSS bucket that stores the ZIP package of the function code. It conflicts with `zipFile`.
          * 
          * @return builder
          * 
@@ -368,7 +368,7 @@ public final class LayerVersionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ossBucketName The name of the OSS bucket that stores the ZIP package of the function code.
+         * @param ossBucketName The name of the OSS bucket that stores the ZIP package of the function code. It conflicts with `zipFile`.
          * 
          * @return builder
          * 
@@ -378,7 +378,7 @@ public final class LayerVersionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ossObjectName The name of the OSS object (ZIP package) that contains the function code.
+         * @param ossObjectName The name of the OSS object (ZIP package) that contains the function code. It conflicts with `zipFile`.
          * 
          * @return builder
          * 
@@ -389,7 +389,7 @@ public final class LayerVersionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ossObjectName The name of the OSS object (ZIP package) that contains the function code.
+         * @param ossObjectName The name of the OSS object (ZIP package) that contains the function code. It conflicts with `zipFile`.
          * 
          * @return builder
          * 
@@ -420,7 +420,7 @@ public final class LayerVersionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param version The version of Layer Version.
+         * @param version (String) The version of Layer Version.
          * 
          * @return builder
          * 
@@ -431,7 +431,7 @@ public final class LayerVersionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param version The version of Layer Version.
+         * @param version (String) The version of Layer Version.
          * 
          * @return builder
          * 
@@ -441,7 +441,7 @@ public final class LayerVersionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param zipFile The ZIP package of the function code that is encoded in the Base64 format.
+         * @param zipFile The ZIP package of the function code that is encoded in the Base64 format. It conflicts with `ossObjectName` and `ossBucketName`.
          * 
          * &gt; **NOTE:** `zipFile` and `ossBucketName`, `ossObjectName` cannot be used together.
          * 
@@ -454,7 +454,7 @@ public final class LayerVersionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param zipFile The ZIP package of the function code that is encoded in the Base64 format.
+         * @param zipFile The ZIP package of the function code that is encoded in the Base64 format. It conflicts with `ossObjectName` and `ossBucketName`.
          * 
          * &gt; **NOTE:** `zipFile` and `ossBucketName`, `ossObjectName` cannot be used together.
          * 

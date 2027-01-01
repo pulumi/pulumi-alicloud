@@ -20,14 +20,14 @@ import javax.annotation.Nullable;
 /**
  * Provides a Cassandra dataCenter resource supports replica set dataCenters only. The Cassandra provides stable, reliable, and automatic scalable database services.
  * It offers a full range of database solutions, such as disaster recovery, backup, recovery, monitoring, and alarms.
- * You can see detail product introduction [here](https://www.alibabacloud.com/help/product/49055.htm).
+ * You can see detail product introduction in the [Cassandra product documentation](https://www.alibabacloud.com/help/product/49055.htm).
  * 
  * &gt; **NOTE:** Available since v1.88.0.
  * 
  * &gt; **NOTE:**  Create a cassandra dataCenter need a clusterId,so need create a cassandra cluster first.
  * 
  * &gt; **NOTE:**  The following regions support create Vpc network Cassandra cluster.
- * The official website mark  more regions. Or you can call [DescribeRegions](https://help.aliyun.com/document_detail/157540.html).
+ * The official website mark more regions. Or you can call [DescribeRegions](https://www.alibabacloud.com/help/en/doc-detail/157540.html).
  * 
  * &gt; **NOTE:**  Create Cassandra dataCenter or change dataCenter type and storage would cost 30 minutes. Please make full preparation.
  * 
@@ -111,28 +111,28 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:cassandra/dataCenter:DataCenter")
 public class DataCenter extends com.pulumi.resources.CustomResource {
     /**
-     * Auto renew of dataCenter-2,`true` or `false`. System default to `false`, valid when payType = Subscription.
+     * Auto renew of dataCenter-2,`true` or `false`. System default to `false`, valid when `payType` = Subscription.
      * 
      */
     @Export(name="autoRenew", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> autoRenew;
 
     /**
-     * @return Auto renew of dataCenter-2,`true` or `false`. System default to `false`, valid when payType = Subscription.
+     * @return Auto renew of dataCenter-2,`true` or `false`. System default to `false`, valid when `payType` = Subscription.
      * 
      */
     public Output<Optional<Boolean>> autoRenew() {
         return Codegen.optional(this.autoRenew);
     }
     /**
-     * Period of dataCenter-2 auto renew, if auto renew is `true`, one of `1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 60`, valid when payType = Subscription. Unit: month.
+     * Period of dataCenter-2 auto renew, if auto renew is `true`, one of `1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 60`, valid when `payType` = Subscription. Unit: month.
      * 
      */
     @Export(name="autoRenewPeriod", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> autoRenewPeriod;
 
     /**
-     * @return Period of dataCenter-2 auto renew, if auto renew is `true`, one of `1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 60`, valid when payType = Subscription. Unit: month.
+     * @return Period of dataCenter-2 auto renew, if auto renew is `true`, one of `1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 60`, valid when `payType` = Subscription. Unit: month.
      * 
      */
     public Output<Optional<Integer>> autoRenewPeriod() {
@@ -152,9 +152,17 @@ public class DataCenter extends com.pulumi.resources.CustomResource {
     public Output<String> clusterId() {
         return this.clusterId;
     }
+    /**
+     * (String) The ID of the Cassandra dataCenter.
+     * 
+     */
     @Export(name="dataCenterId", refs={String.class}, tree="[0]")
     private Output<String> dataCenterId;
 
+    /**
+     * @return (String) The ID of the Cassandra dataCenter.
+     * 
+     */
     public Output<String> dataCenterId() {
         return this.dataCenterId;
     }
@@ -191,22 +199,30 @@ public class DataCenter extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.diskSize);
     }
     /**
-     * The disk type of Cassandra dataCenter-2. Valid values are `cloudSsd`, `cloudEfficiency`, `localHddPro`, `localSsdPro`, localDisk size is fixed.
+     * The disk type of Cassandra dataCenter-2. Valid values are `cloudSsd`, `cloudEfficiency`, `localHddPro`, `localSsdPro`, `localDisk` size is fixed.
      * 
      */
     @Export(name="diskType", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> diskType;
 
     /**
-     * @return The disk type of Cassandra dataCenter-2. Valid values are `cloudSsd`, `cloudEfficiency`, `localHddPro`, `localSsdPro`, localDisk size is fixed.
+     * @return The disk type of Cassandra dataCenter-2. Valid values are `cloudSsd`, `cloudEfficiency`, `localHddPro`, `localSsdPro`, `localDisk` size is fixed.
      * 
      */
     public Output<Optional<String>> diskType() {
         return Codegen.optional(this.diskType);
     }
+    /**
+     * Whether to enable public access. System default to `false`.
+     * 
+     */
     @Export(name="enablePublic", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> enablePublic;
 
+    /**
+     * @return Whether to enable public access. System default to `false`.
+     * 
+     */
     public Output<Optional<Boolean>> enablePublic() {
         return Codegen.optional(this.enablePublic);
     }
@@ -225,14 +241,14 @@ public class DataCenter extends com.pulumi.resources.CustomResource {
         return this.instanceType;
     }
     /**
-     * The node count of Cassandra dataCenter-2, default to 2.
+     * The node count of Cassandra dataCenter-2, default to `2`.
      * 
      */
     @Export(name="nodeCount", refs={Integer.class}, tree="[0]")
     private Output<Integer> nodeCount;
 
     /**
-     * @return The node count of Cassandra dataCenter-2, default to 2.
+     * @return The node count of Cassandra dataCenter-2, default to `2`.
      * 
      */
     public Output<Integer> nodeCount() {
@@ -252,32 +268,64 @@ public class DataCenter extends com.pulumi.resources.CustomResource {
     public Output<String> payType() {
         return this.payType;
     }
+    /**
+     * The purchase period of the data center. Valid when `payType` is `Subscription`. Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`.
+     * 
+     */
     @Export(name="period", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> period;
 
+    /**
+     * @return The purchase period of the data center. Valid when `payType` is `Subscription`. Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`.
+     * 
+     */
     public Output<Optional<Integer>> period() {
         return Codegen.optional(this.period);
     }
+    /**
+     * The unit of the purchase period. Valid values are `Month`, `Year`. Valid when `payType` = Subscription.
+     * 
+     */
     @Export(name="periodUnit", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> periodUnit;
 
+    /**
+     * @return The unit of the purchase period. Valid values are `Month`, `Year`. Valid when `payType` = Subscription.
+     * 
+     */
     public Output<Optional<String>> periodUnit() {
         return Codegen.optional(this.periodUnit);
     }
+    /**
+     * (List) The public access points of the Cassandra dataCenter.
+     * 
+     */
     @Export(name="publicPoints", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> publicPoints;
 
+    /**
+     * @return (List) The public access points of the Cassandra dataCenter.
+     * 
+     */
     public Output<List<String>> publicPoints() {
         return this.publicPoints;
     }
+    /**
+     * (String) The status of the Cassandra dataCenter.
+     * 
+     */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
+    /**
+     * @return (String) The status of the Cassandra dataCenter.
+     * 
+     */
     public Output<String> status() {
         return this.status;
     }
     /**
-     * The vswitchId of dataCenter-2, mast different of vswitch_id(dc-1), can not empty.
+     * The `vswitchId` of dataCenter-2, mast different of `vswitchId`(dc-1), can not empty.
      * 
      * &gt; **NOTE:** Now data_center_name,instance_type,node_count,disk_type,disk_size can be change. The others(auto_renew, autoRenewPeriod and so on) will be supported in the furture.
      * 
@@ -286,7 +334,7 @@ public class DataCenter extends com.pulumi.resources.CustomResource {
     private Output<String> vswitchId;
 
     /**
-     * @return The vswitchId of dataCenter-2, mast different of vswitch_id(dc-1), can not empty.
+     * @return The `vswitchId` of dataCenter-2, mast different of `vswitchId`(dc-1), can not empty.
      * 
      * &gt; **NOTE:** Now data_center_name,instance_type,node_count,disk_type,disk_size can be change. The others(auto_renew, autoRenewPeriod and so on) will be supported in the furture.
      * 
@@ -295,14 +343,14 @@ public class DataCenter extends com.pulumi.resources.CustomResource {
         return this.vswitchId;
     }
     /**
-     * The Zone to launch the Cassandra dataCenter-2. If vswitchId is not empty, this zoneId can be &#34;&#34; or consistent.
+     * The Zone to launch the Cassandra dataCenter-2. If `vswitchId` is not empty, this `zoneId` can be &#34;&#34; or consistent.
      * 
      */
     @Export(name="zoneId", refs={String.class}, tree="[0]")
     private Output<String> zoneId;
 
     /**
-     * @return The Zone to launch the Cassandra dataCenter-2. If vswitchId is not empty, this zoneId can be &#34;&#34; or consistent.
+     * @return The Zone to launch the Cassandra dataCenter-2. If `vswitchId` is not empty, this `zoneId` can be &#34;&#34; or consistent.
      * 
      */
     public Output<String> zoneId() {

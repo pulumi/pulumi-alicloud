@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Eds.Outputs
     public sealed class GetBundlesBundleResult
     {
         /// <summary>
-        /// The bundle id of the bundle.
+        /// A list of bundle IDs used to filter the results.
         /// </summary>
         public readonly string BundleId;
         /// <summary>
-        /// The name of the bundle.
+        /// (String) The name of the bundle.
         /// </summary>
         public readonly string BundleName;
         /// <summary>
@@ -26,11 +26,11 @@ namespace Pulumi.AliCloud.Eds.Outputs
         /// </summary>
         public readonly string BundleType;
         /// <summary>
-        /// The description of the bundle.
+        /// (String) The description of the bundle.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The desktop type of the bundle.
+        /// (String) The desktop type of the bundle.
         /// </summary>
         public readonly string DesktopType;
         /// <summary>
@@ -42,15 +42,15 @@ namespace Pulumi.AliCloud.Eds.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetBundlesBundleDiskResult> Disks;
         /// <summary>
-        /// The ID of the bundle.
+        /// (String) The ID of the bundle.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The image id attribute of the bundle.
+        /// (String) The image id attribute of the bundle.
         /// </summary>
         public readonly string ImageId;
         /// <summary>
-        /// The os type attribute of the bundle.
+        /// (String) The os type attribute of the bundle.
         /// </summary>
         public readonly string OsType;
 

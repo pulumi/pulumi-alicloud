@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides Cen Child Instance Route Entry To Attachment available to the user.[What is Child Instance Route Entry To Attachment](https://www.alibabacloud.com/help/en/cen/developer-reference/api-cbn-2017-09-12-createcenchildinstancerouteentrytoattachment)
  *
- * > **NOTE:** Available in 1.195.0+
+ * > **NOTE:** Available since v1.195.0+.
  *
  * ## Example Usage
  *
@@ -57,7 +57,8 @@ export interface GetChildInstanceRouteEntryToAttachmentsArgs {
      */
     outputFile?: string;
     /**
-     * ServiceType
+     * The route hosting type. Supported values:
+     * - `TR`: The route is hosted by a transit router.
      */
     serviceType?: string;
     /**
@@ -71,15 +72,15 @@ export interface GetChildInstanceRouteEntryToAttachmentsArgs {
  */
 export interface GetChildInstanceRouteEntryToAttachmentsResult {
     /**
-     * A list of Child Instance Route Entry To Attachment Entries. Each element contains the following attributes:
+     * A list of Child Instance Route Entry To Attachment Entries.
      */
     readonly attachments: outputs.cen.GetChildInstanceRouteEntryToAttachmentsAttachment[];
     /**
-     * The ID of the CEN instance.
+     * (String) The ID of the CEN instance.
      */
     readonly cenId?: string;
     /**
-     * The first ID of the resource
+     * (String) The first ID of the resource
      */
     readonly childInstanceRouteTableId: string;
     /**
@@ -87,23 +88,23 @@ export interface GetChildInstanceRouteEntryToAttachmentsResult {
      */
     readonly id: string;
     /**
-     * Limit search to a list of specific IDs.The value is formulated as `<cen_id>:<child_instance_route_table_id>:<transit_router_attachment_id>:<destination_cidr_block>`.
+     * (List) Limit search to a list of specific IDs.The value is formulated as `<cen_id>:<child_instance_route_table_id>:<transit_router_attachment_id>:<destination_cidr_block>`.
      */
     readonly ids: string[];
     readonly outputFile?: string;
     /**
-     * ServiceType
+     * (String) ServiceType
      */
     readonly serviceType?: string;
     /**
-     * TransitRouterAttachmentId
+     * (String) TransitRouterAttachmentId
      */
     readonly transitRouterAttachmentId: string;
 }
 /**
  * This data source provides Cen Child Instance Route Entry To Attachment available to the user.[What is Child Instance Route Entry To Attachment](https://www.alibabacloud.com/help/en/cen/developer-reference/api-cbn-2017-09-12-createcenchildinstancerouteentrytoattachment)
  *
- * > **NOTE:** Available in 1.195.0+
+ * > **NOTE:** Available since v1.195.0+.
  *
  * ## Example Usage
  *
@@ -151,7 +152,8 @@ export interface GetChildInstanceRouteEntryToAttachmentsOutputArgs {
      */
     outputFile?: pulumi.Input<string | undefined>;
     /**
-     * ServiceType
+     * The route hosting type. Supported values:
+     * - `TR`: The route is hosted by a transit router.
      */
     serviceType?: pulumi.Input<string | undefined>;
     /**

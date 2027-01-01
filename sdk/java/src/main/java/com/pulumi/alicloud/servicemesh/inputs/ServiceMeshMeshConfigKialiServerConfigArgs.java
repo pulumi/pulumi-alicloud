@@ -62,14 +62,14 @@ public final class ServiceMeshMeshConfigKialiServerConfigArgs extends com.pulumi
     }
 
     /**
-     * The protocol used when accessing the mesh topology in a custom way. Can only be http or https
+     * The protocol used when accessing the mesh topology in a custom way. Can only be http or https. Valid values: `http`, `https`.
      * 
      */
     @Import(name="webSchema")
     private @Nullable Output<String> webSchema;
 
     /**
-     * @return The protocol used when accessing the mesh topology in a custom way. Can only be http or https
+     * @return The protocol used when accessing the mesh topology in a custom way. Can only be http or https. Valid values: `http`, `https`.
      * 
      */
     public Optional<Output<String>> webSchema() {
@@ -167,7 +167,7 @@ public final class ServiceMeshMeshConfigKialiServerConfigArgs extends com.pulumi
         }
 
         /**
-         * @param webSchema The protocol used when accessing the mesh topology in a custom way. Can only be http or https
+         * @param webSchema The protocol used when accessing the mesh topology in a custom way. Can only be http or https. Valid values: `http`, `https`.
          * 
          * @return builder
          * 
@@ -178,7 +178,7 @@ public final class ServiceMeshMeshConfigKialiServerConfigArgs extends com.pulumi
         }
 
         /**
-         * @param webSchema The protocol used when accessing the mesh topology in a custom way. Can only be http or https
+         * @param webSchema The protocol used when accessing the mesh topology in a custom way. Can only be http or https. Valid values: `http`, `https`.
          * 
          * @return builder
          * 

@@ -12,26 +12,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class RegistryEnterpriseInstanceInstanceEndpointDomain {
     /**
-     * @return Domain
+     * @return (String) Domain
      * 
      */
     private @Nullable String domain;
     /**
-     * @return Domain Type
+     * @return (String) Domain Type
      * 
      */
     private @Nullable String type;
 
     private RegistryEnterpriseInstanceInstanceEndpointDomain() {}
     /**
-     * @return Domain
+     * @return (String) Domain
      * 
      */
     public Optional<String> domain() {
         return Optional.ofNullable(this.domain);
     }
     /**
-     * @return Domain Type
+     * @return (String) Domain Type
      * 
      */
     public Optional<String> type() {

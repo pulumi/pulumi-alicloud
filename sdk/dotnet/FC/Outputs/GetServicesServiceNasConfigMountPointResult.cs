@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.FC.Outputs
     public sealed class GetServicesServiceNasConfigMountPointResult
     {
         /// <summary>
-        /// The local address where to mount your remote NAS directory.
+        /// (String) The local address where to mount your remote NAS directory.
         /// </summary>
         public readonly string MountDir;
         /// <summary>
-        /// The address of the remote NAS directory.
+        /// (String) The address of the remote NAS directory.
         /// </summary>
         public readonly string ServerAddr;
 

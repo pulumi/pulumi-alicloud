@@ -14,7 +14,7 @@ import java.util.Objects;
 @CustomType
 public final class GetCheckStructuresStructureStandardRequirement {
     /**
-     * @return The ID of the section for the check item.
+     * @return (Int) The ID of the section for the check item.
      * 
      */
     private Integer id;
@@ -24,19 +24,19 @@ public final class GetCheckStructuresStructureStandardRequirement {
      */
     private List<GetCheckStructuresStructureStandardRequirementSection> sections;
     /**
-     * @return The display name of the section for the check item.
+     * @return (String) The display name of the section for the check item.
      * 
      */
     private String showName;
     /**
-     * @return The total number of check items for the requirement.
+     * @return (Int) The total number of check items for the requirement.
      * 
      */
     private Integer totalCheckCount;
 
     private GetCheckStructuresStructureStandardRequirement() {}
     /**
-     * @return The ID of the section for the check item.
+     * @return (Int) The ID of the section for the check item.
      * 
      */
     public Integer id() {
@@ -50,14 +50,14 @@ public final class GetCheckStructuresStructureStandardRequirement {
         return this.sections;
     }
     /**
-     * @return The display name of the section for the check item.
+     * @return (String) The display name of the section for the check item.
      * 
      */
     public String showName() {
         return this.showName;
     }
     /**
-     * @return The total number of check items for the requirement.
+     * @return (Int) The total number of check items for the requirement.
      * 
      */
     public Integer totalCheckCount() {

@@ -71,11 +71,11 @@ import (
 type FileSystem struct {
 	pulumi.CustomResourceState
 
-	// The creation time of the file system instance.
+	// (String) The creation time of the file system instance.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Redundancy mode of the file system. Value:
-	// - LRS (default): Local redundancy.
-	// - ZRS: Same-City redundancy. When ZRS is selected, zoneId is a string consisting of multiple zones that are expected to be redundant in the same city, for example,  'zoneId1,zoneId2 '.
+	// - `LRS` (default): Local redundancy.
+	// - `ZRS`: Same-City redundancy. When ZRS is selected, zoneId is a string consisting of multiple zones that are expected to be redundant in the same city, for example,  'zoneId1,zoneId2 '.
 	DataRedundancyType pulumi.StringPtrOutput `pulumi:"dataRedundancyType"`
 	// Dedicated cluster id, which is used to support scenarios such as group cloud migration.
 	DedicatedClusterId pulumi.StringPtrOutput `pulumi:"dedicatedClusterId"`
@@ -85,19 +85,19 @@ type FileSystem struct {
 	FileSystemName pulumi.StringOutput `pulumi:"fileSystemName"`
 	// Save set sequence number, the user selects the content of the specified sequence number in the Save set.
 	PartitionNumber pulumi.IntPtrOutput `pulumi:"partitionNumber"`
-	// The protocol type. Value: `HDFS`, `PANGU`.
+	// The protocol type. Value: `HDFS`, `PANGU`. Valid values: `HDFS`, `PANGU`.
 	ProtocolType pulumi.StringOutput `pulumi:"protocolType"`
 	// Provisioned throughput. This parameter is required when ThroughputMode is set to Provisioned. Unit: MB/s Value range: 1~5120.
 	ProvisionedThroughputInMiBps pulumi.IntPtrOutput `pulumi:"provisionedThroughputInMiBps"`
-	// (Available since v1.242.0) The region ID of the File System.
+	// (String, Available since v1.242.0) The region ID of the File System.
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
 	// File system capacity.  When the actual amount of data stored reaches the capacity of the file system, data cannot be written.  Unit: GiB.
 	SpaceCapacity pulumi.IntOutput `pulumi:"spaceCapacity"`
 	// Save set identity, used to select a user-specified save set.
 	StorageSetName pulumi.StringPtrOutput `pulumi:"storageSetName"`
-	// The storage media type. Value: STANDARD (default): STANDARD PERFORMANCE: PERFORMANCE type.
+	// The storage media type. Value: STANDARD (default): STANDARD PERFORMANCE: PERFORMANCE type. Valid values: `STANDARD`, `PERFORMANCE`.
 	StorageType pulumi.StringOutput `pulumi:"storageType"`
-	// The throughput mode. Value: Standard (default): Standard throughput Provisioned: preset throughput.
+	// The throughput mode. Value: Standard (default): Standard throughput Provisioned: preset throughput. Valid values: `Standard`, `Provisioned`.
 	ThroughputMode pulumi.StringOutput `pulumi:"throughputMode"`
 	// Zone Id, which is used to create file system resources to the specified zone.
 	ZoneId pulumi.StringPtrOutput `pulumi:"zoneId"`
@@ -145,11 +145,11 @@ func GetFileSystem(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering FileSystem resources.
 type fileSystemState struct {
-	// The creation time of the file system instance.
+	// (String) The creation time of the file system instance.
 	CreateTime *string `pulumi:"createTime"`
 	// Redundancy mode of the file system. Value:
-	// - LRS (default): Local redundancy.
-	// - ZRS: Same-City redundancy. When ZRS is selected, zoneId is a string consisting of multiple zones that are expected to be redundant in the same city, for example,  'zoneId1,zoneId2 '.
+	// - `LRS` (default): Local redundancy.
+	// - `ZRS`: Same-City redundancy. When ZRS is selected, zoneId is a string consisting of multiple zones that are expected to be redundant in the same city, for example,  'zoneId1,zoneId2 '.
 	DataRedundancyType *string `pulumi:"dataRedundancyType"`
 	// Dedicated cluster id, which is used to support scenarios such as group cloud migration.
 	DedicatedClusterId *string `pulumi:"dedicatedClusterId"`
@@ -159,30 +159,30 @@ type fileSystemState struct {
 	FileSystemName *string `pulumi:"fileSystemName"`
 	// Save set sequence number, the user selects the content of the specified sequence number in the Save set.
 	PartitionNumber *int `pulumi:"partitionNumber"`
-	// The protocol type. Value: `HDFS`, `PANGU`.
+	// The protocol type. Value: `HDFS`, `PANGU`. Valid values: `HDFS`, `PANGU`.
 	ProtocolType *string `pulumi:"protocolType"`
 	// Provisioned throughput. This parameter is required when ThroughputMode is set to Provisioned. Unit: MB/s Value range: 1~5120.
 	ProvisionedThroughputInMiBps *int `pulumi:"provisionedThroughputInMiBps"`
-	// (Available since v1.242.0) The region ID of the File System.
+	// (String, Available since v1.242.0) The region ID of the File System.
 	RegionId *string `pulumi:"regionId"`
 	// File system capacity.  When the actual amount of data stored reaches the capacity of the file system, data cannot be written.  Unit: GiB.
 	SpaceCapacity *int `pulumi:"spaceCapacity"`
 	// Save set identity, used to select a user-specified save set.
 	StorageSetName *string `pulumi:"storageSetName"`
-	// The storage media type. Value: STANDARD (default): STANDARD PERFORMANCE: PERFORMANCE type.
+	// The storage media type. Value: STANDARD (default): STANDARD PERFORMANCE: PERFORMANCE type. Valid values: `STANDARD`, `PERFORMANCE`.
 	StorageType *string `pulumi:"storageType"`
-	// The throughput mode. Value: Standard (default): Standard throughput Provisioned: preset throughput.
+	// The throughput mode. Value: Standard (default): Standard throughput Provisioned: preset throughput. Valid values: `Standard`, `Provisioned`.
 	ThroughputMode *string `pulumi:"throughputMode"`
 	// Zone Id, which is used to create file system resources to the specified zone.
 	ZoneId *string `pulumi:"zoneId"`
 }
 
 type FileSystemState struct {
-	// The creation time of the file system instance.
+	// (String) The creation time of the file system instance.
 	CreateTime pulumi.StringPtrInput
 	// Redundancy mode of the file system. Value:
-	// - LRS (default): Local redundancy.
-	// - ZRS: Same-City redundancy. When ZRS is selected, zoneId is a string consisting of multiple zones that are expected to be redundant in the same city, for example,  'zoneId1,zoneId2 '.
+	// - `LRS` (default): Local redundancy.
+	// - `ZRS`: Same-City redundancy. When ZRS is selected, zoneId is a string consisting of multiple zones that are expected to be redundant in the same city, for example,  'zoneId1,zoneId2 '.
 	DataRedundancyType pulumi.StringPtrInput
 	// Dedicated cluster id, which is used to support scenarios such as group cloud migration.
 	DedicatedClusterId pulumi.StringPtrInput
@@ -192,19 +192,19 @@ type FileSystemState struct {
 	FileSystemName pulumi.StringPtrInput
 	// Save set sequence number, the user selects the content of the specified sequence number in the Save set.
 	PartitionNumber pulumi.IntPtrInput
-	// The protocol type. Value: `HDFS`, `PANGU`.
+	// The protocol type. Value: `HDFS`, `PANGU`. Valid values: `HDFS`, `PANGU`.
 	ProtocolType pulumi.StringPtrInput
 	// Provisioned throughput. This parameter is required when ThroughputMode is set to Provisioned. Unit: MB/s Value range: 1~5120.
 	ProvisionedThroughputInMiBps pulumi.IntPtrInput
-	// (Available since v1.242.0) The region ID of the File System.
+	// (String, Available since v1.242.0) The region ID of the File System.
 	RegionId pulumi.StringPtrInput
 	// File system capacity.  When the actual amount of data stored reaches the capacity of the file system, data cannot be written.  Unit: GiB.
 	SpaceCapacity pulumi.IntPtrInput
 	// Save set identity, used to select a user-specified save set.
 	StorageSetName pulumi.StringPtrInput
-	// The storage media type. Value: STANDARD (default): STANDARD PERFORMANCE: PERFORMANCE type.
+	// The storage media type. Value: STANDARD (default): STANDARD PERFORMANCE: PERFORMANCE type. Valid values: `STANDARD`, `PERFORMANCE`.
 	StorageType pulumi.StringPtrInput
-	// The throughput mode. Value: Standard (default): Standard throughput Provisioned: preset throughput.
+	// The throughput mode. Value: Standard (default): Standard throughput Provisioned: preset throughput. Valid values: `Standard`, `Provisioned`.
 	ThroughputMode pulumi.StringPtrInput
 	// Zone Id, which is used to create file system resources to the specified zone.
 	ZoneId pulumi.StringPtrInput
@@ -222,8 +222,8 @@ func FileSystemExists(ctx *pulumi.Context,
 
 type fileSystemArgs struct {
 	// Redundancy mode of the file system. Value:
-	// - LRS (default): Local redundancy.
-	// - ZRS: Same-City redundancy. When ZRS is selected, zoneId is a string consisting of multiple zones that are expected to be redundant in the same city, for example,  'zoneId1,zoneId2 '.
+	// - `LRS` (default): Local redundancy.
+	// - `ZRS`: Same-City redundancy. When ZRS is selected, zoneId is a string consisting of multiple zones that are expected to be redundant in the same city, for example,  'zoneId1,zoneId2 '.
 	DataRedundancyType *string `pulumi:"dataRedundancyType"`
 	// Dedicated cluster id, which is used to support scenarios such as group cloud migration.
 	DedicatedClusterId *string `pulumi:"dedicatedClusterId"`
@@ -233,7 +233,7 @@ type fileSystemArgs struct {
 	FileSystemName string `pulumi:"fileSystemName"`
 	// Save set sequence number, the user selects the content of the specified sequence number in the Save set.
 	PartitionNumber *int `pulumi:"partitionNumber"`
-	// The protocol type. Value: `HDFS`, `PANGU`.
+	// The protocol type. Value: `HDFS`, `PANGU`. Valid values: `HDFS`, `PANGU`.
 	ProtocolType string `pulumi:"protocolType"`
 	// Provisioned throughput. This parameter is required when ThroughputMode is set to Provisioned. Unit: MB/s Value range: 1~5120.
 	ProvisionedThroughputInMiBps *int `pulumi:"provisionedThroughputInMiBps"`
@@ -241,9 +241,9 @@ type fileSystemArgs struct {
 	SpaceCapacity int `pulumi:"spaceCapacity"`
 	// Save set identity, used to select a user-specified save set.
 	StorageSetName *string `pulumi:"storageSetName"`
-	// The storage media type. Value: STANDARD (default): STANDARD PERFORMANCE: PERFORMANCE type.
+	// The storage media type. Value: STANDARD (default): STANDARD PERFORMANCE: PERFORMANCE type. Valid values: `STANDARD`, `PERFORMANCE`.
 	StorageType string `pulumi:"storageType"`
-	// The throughput mode. Value: Standard (default): Standard throughput Provisioned: preset throughput.
+	// The throughput mode. Value: Standard (default): Standard throughput Provisioned: preset throughput. Valid values: `Standard`, `Provisioned`.
 	ThroughputMode *string `pulumi:"throughputMode"`
 	// Zone Id, which is used to create file system resources to the specified zone.
 	ZoneId *string `pulumi:"zoneId"`
@@ -252,8 +252,8 @@ type fileSystemArgs struct {
 // The set of arguments for constructing a FileSystem resource.
 type FileSystemArgs struct {
 	// Redundancy mode of the file system. Value:
-	// - LRS (default): Local redundancy.
-	// - ZRS: Same-City redundancy. When ZRS is selected, zoneId is a string consisting of multiple zones that are expected to be redundant in the same city, for example,  'zoneId1,zoneId2 '.
+	// - `LRS` (default): Local redundancy.
+	// - `ZRS`: Same-City redundancy. When ZRS is selected, zoneId is a string consisting of multiple zones that are expected to be redundant in the same city, for example,  'zoneId1,zoneId2 '.
 	DataRedundancyType pulumi.StringPtrInput
 	// Dedicated cluster id, which is used to support scenarios such as group cloud migration.
 	DedicatedClusterId pulumi.StringPtrInput
@@ -263,7 +263,7 @@ type FileSystemArgs struct {
 	FileSystemName pulumi.StringInput
 	// Save set sequence number, the user selects the content of the specified sequence number in the Save set.
 	PartitionNumber pulumi.IntPtrInput
-	// The protocol type. Value: `HDFS`, `PANGU`.
+	// The protocol type. Value: `HDFS`, `PANGU`. Valid values: `HDFS`, `PANGU`.
 	ProtocolType pulumi.StringInput
 	// Provisioned throughput. This parameter is required when ThroughputMode is set to Provisioned. Unit: MB/s Value range: 1~5120.
 	ProvisionedThroughputInMiBps pulumi.IntPtrInput
@@ -271,9 +271,9 @@ type FileSystemArgs struct {
 	SpaceCapacity pulumi.IntInput
 	// Save set identity, used to select a user-specified save set.
 	StorageSetName pulumi.StringPtrInput
-	// The storage media type. Value: STANDARD (default): STANDARD PERFORMANCE: PERFORMANCE type.
+	// The storage media type. Value: STANDARD (default): STANDARD PERFORMANCE: PERFORMANCE type. Valid values: `STANDARD`, `PERFORMANCE`.
 	StorageType pulumi.StringInput
-	// The throughput mode. Value: Standard (default): Standard throughput Provisioned: preset throughput.
+	// The throughput mode. Value: Standard (default): Standard throughput Provisioned: preset throughput. Valid values: `Standard`, `Provisioned`.
 	ThroughputMode pulumi.StringPtrInput
 	// Zone Id, which is used to create file system resources to the specified zone.
 	ZoneId pulumi.StringPtrInput
@@ -366,14 +366,14 @@ func (o FileSystemOutput) ToFileSystemOutputWithContext(ctx context.Context) Fil
 	return o
 }
 
-// The creation time of the file system instance.
+// (String) The creation time of the file system instance.
 func (o FileSystemOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *FileSystem) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
 
 // Redundancy mode of the file system. Value:
-// - LRS (default): Local redundancy.
-// - ZRS: Same-City redundancy. When ZRS is selected, zoneId is a string consisting of multiple zones that are expected to be redundant in the same city, for example,  'zoneId1,zoneId2 '.
+// - `LRS` (default): Local redundancy.
+// - `ZRS`: Same-City redundancy. When ZRS is selected, zoneId is a string consisting of multiple zones that are expected to be redundant in the same city, for example,  'zoneId1,zoneId2 '.
 func (o FileSystemOutput) DataRedundancyType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *FileSystem) pulumi.StringPtrOutput { return v.DataRedundancyType }).(pulumi.StringPtrOutput)
 }
@@ -398,7 +398,7 @@ func (o FileSystemOutput) PartitionNumber() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *FileSystem) pulumi.IntPtrOutput { return v.PartitionNumber }).(pulumi.IntPtrOutput)
 }
 
-// The protocol type. Value: `HDFS`, `PANGU`.
+// The protocol type. Value: `HDFS`, `PANGU`. Valid values: `HDFS`, `PANGU`.
 func (o FileSystemOutput) ProtocolType() pulumi.StringOutput {
 	return o.ApplyT(func(v *FileSystem) pulumi.StringOutput { return v.ProtocolType }).(pulumi.StringOutput)
 }
@@ -408,7 +408,7 @@ func (o FileSystemOutput) ProvisionedThroughputInMiBps() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *FileSystem) pulumi.IntPtrOutput { return v.ProvisionedThroughputInMiBps }).(pulumi.IntPtrOutput)
 }
 
-// (Available since v1.242.0) The region ID of the File System.
+// (String, Available since v1.242.0) The region ID of the File System.
 func (o FileSystemOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *FileSystem) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }
@@ -423,12 +423,12 @@ func (o FileSystemOutput) StorageSetName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *FileSystem) pulumi.StringPtrOutput { return v.StorageSetName }).(pulumi.StringPtrOutput)
 }
 
-// The storage media type. Value: STANDARD (default): STANDARD PERFORMANCE: PERFORMANCE type.
+// The storage media type. Value: STANDARD (default): STANDARD PERFORMANCE: PERFORMANCE type. Valid values: `STANDARD`, `PERFORMANCE`.
 func (o FileSystemOutput) StorageType() pulumi.StringOutput {
 	return o.ApplyT(func(v *FileSystem) pulumi.StringOutput { return v.StorageType }).(pulumi.StringOutput)
 }
 
-// The throughput mode. Value: Standard (default): Standard throughput Provisioned: preset throughput.
+// The throughput mode. Value: Standard (default): Standard throughput Provisioned: preset throughput. Valid values: `Standard`, `Provisioned`.
 func (o FileSystemOutput) ThroughputMode() pulumi.StringOutput {
 	return o.ApplyT(func(v *FileSystem) pulumi.StringOutput { return v.ThroughputMode }).(pulumi.StringOutput)
 }

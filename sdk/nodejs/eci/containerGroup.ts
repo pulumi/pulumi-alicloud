@@ -123,6 +123,8 @@ import * as utilities from "../utilities";
  * ```sh
  * $ pulumi import alicloud:eci/containerGroup:ContainerGroup example <container_group_id>
  * ```
+ *
+ * > **NOTE:** `acrRegistryInfo` (including `arnService` and `arnUser`) cannot be read back from the API, so it is not reconstructed on import. Configuring these role ARNs after import requires replacement of the container group; review the plan before applying.
  */
 export class ContainerGroup extends pulumi.CustomResource {
     /**
@@ -228,11 +230,11 @@ export class ContainerGroup extends pulumi.CustomResource {
      */
     declare public readonly instanceType: pulumi.Output<string>;
     /**
-     * (Available since v1.170.0) The Public IP of the container group.
+     * (String, Available since v1.170.0) The Public IP of the container group.
      */
     declare public /*out*/ readonly internetIp: pulumi.Output<string>;
     /**
-     * (Available since v1.170.0) The Private IP of the container group.
+     * (String, Available since v1.170.0) The Private IP of the container group.
      */
     declare public /*out*/ readonly intranetIp: pulumi.Output<string>;
     /**
@@ -248,7 +250,9 @@ export class ContainerGroup extends pulumi.CustomResource {
      */
     declare public readonly ramRoleName: pulumi.Output<string | undefined>;
     /**
-     * The ID of the resource group. **NOTE:** From version 1.208.0, `resourceGroupId` can be modified.
+     * The ID of the resource group.
+     *
+     * > **NOTE:** From version 1.208.0, `resourceGroupId` can be modified.
      */
     declare public readonly resourceGroupId: pulumi.Output<string>;
     /**
@@ -272,7 +276,7 @@ export class ContainerGroup extends pulumi.CustomResource {
      */
     declare public readonly spotStrategy: pulumi.Output<string>;
     /**
-     * The status of container group.
+     * (String) The status of container group.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -291,7 +295,8 @@ export class ContainerGroup extends pulumi.CustomResource {
     declare public readonly volumes: pulumi.Output<outputs.eci.ContainerGroupVolume[] | undefined>;
     /**
      * The ID of the VSwitch. Currently, container groups can only be deployed in VPC networks. The number of IP addresses in the VSwitch CIDR block determines the maximum number of container groups that can be created in the VSwitch. Before you can create an ECI instance, plan the CIDR block of the VSwitch.
-     * **NOTE:** From version 1.208.0, You can specify up to 10 `vswitchId`. Separate multiple vSwitch IDs with commas (,), such as vsw-***,vsw-***.  attribute `vswitchId` updating diff will be ignored when you set multiple vSwitchIds, there is only one valid `vswitchId` exists in the set vSwitchIds.
+     *
+     * > **NOTE:** From version 1.208.0, You can specify up to 10 `vswitchId`. Separate multiple vSwitch IDs with commas (,), such as vsw-***,vsw-***.  attribute `vswitchId` updating diff will be ignored when you set multiple vSwitchIds, there is only one valid `vswitchId` exists in the set vSwitchIds.
      */
     declare public readonly vswitchId: pulumi.Output<string>;
     /**
@@ -467,11 +472,11 @@ export interface ContainerGroupState {
      */
     instanceType?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.170.0) The Public IP of the container group.
+     * (String, Available since v1.170.0) The Public IP of the container group.
      */
     internetIp?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.170.0) The Private IP of the container group.
+     * (String, Available since v1.170.0) The Private IP of the container group.
      */
     intranetIp?: pulumi.Input<string | undefined>;
     /**
@@ -487,7 +492,9 @@ export interface ContainerGroupState {
      */
     ramRoleName?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the resource group. **NOTE:** From version 1.208.0, `resourceGroupId` can be modified.
+     * The ID of the resource group.
+     *
+     * > **NOTE:** From version 1.208.0, `resourceGroupId` can be modified.
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
@@ -511,7 +518,7 @@ export interface ContainerGroupState {
      */
     spotStrategy?: pulumi.Input<string | undefined>;
     /**
-     * The status of container group.
+     * (String) The status of container group.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -530,7 +537,8 @@ export interface ContainerGroupState {
     volumes?: pulumi.Input<pulumi.Input<inputs.eci.ContainerGroupVolume>[] | undefined>;
     /**
      * The ID of the VSwitch. Currently, container groups can only be deployed in VPC networks. The number of IP addresses in the VSwitch CIDR block determines the maximum number of container groups that can be created in the VSwitch. Before you can create an ECI instance, plan the CIDR block of the VSwitch.
-     * **NOTE:** From version 1.208.0, You can specify up to 10 `vswitchId`. Separate multiple vSwitch IDs with commas (,), such as vsw-***,vsw-***.  attribute `vswitchId` updating diff will be ignored when you set multiple vSwitchIds, there is only one valid `vswitchId` exists in the set vSwitchIds.
+     *
+     * > **NOTE:** From version 1.208.0, You can specify up to 10 `vswitchId`. Separate multiple vSwitch IDs with commas (,), such as vsw-***,vsw-***.  attribute `vswitchId` updating diff will be ignored when you set multiple vSwitchIds, there is only one valid `vswitchId` exists in the set vSwitchIds.
      */
     vswitchId?: pulumi.Input<string | undefined>;
     /**
@@ -620,7 +628,9 @@ export interface ContainerGroupArgs {
      */
     ramRoleName?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the resource group. **NOTE:** From version 1.208.0, `resourceGroupId` can be modified.
+     * The ID of the resource group.
+     *
+     * > **NOTE:** From version 1.208.0, `resourceGroupId` can be modified.
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
@@ -659,7 +669,8 @@ export interface ContainerGroupArgs {
     volumes?: pulumi.Input<pulumi.Input<inputs.eci.ContainerGroupVolume>[] | undefined>;
     /**
      * The ID of the VSwitch. Currently, container groups can only be deployed in VPC networks. The number of IP addresses in the VSwitch CIDR block determines the maximum number of container groups that can be created in the VSwitch. Before you can create an ECI instance, plan the CIDR block of the VSwitch.
-     * **NOTE:** From version 1.208.0, You can specify up to 10 `vswitchId`. Separate multiple vSwitch IDs with commas (,), such as vsw-***,vsw-***.  attribute `vswitchId` updating diff will be ignored when you set multiple vSwitchIds, there is only one valid `vswitchId` exists in the set vSwitchIds.
+     *
+     * > **NOTE:** From version 1.208.0, You can specify up to 10 `vswitchId`. Separate multiple vSwitch IDs with commas (,), such as vsw-***,vsw-***.  attribute `vswitchId` updating diff will be ignored when you set multiple vSwitchIds, there is only one valid `vswitchId` exists in the set vSwitchIds.
      */
     vswitchId: pulumi.Input<string>;
     /**

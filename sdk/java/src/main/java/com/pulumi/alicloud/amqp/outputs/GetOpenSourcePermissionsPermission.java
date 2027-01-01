@@ -11,12 +11,12 @@ import java.util.Objects;
 @CustomType
 public final class GetOpenSourcePermissionsPermission {
     /**
-     * @return Permission configuration, such as .
+     * @return (String) Permission configuration, such as .
      * 
      */
     private String configure;
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     private String id;
@@ -26,7 +26,7 @@ public final class GetOpenSourcePermissionsPermission {
      */
     private String instanceId;
     /**
-     * @return Read permission, such as .
+     * @return (String) Read permission, such as .
      * 
      */
     private String read;
@@ -36,26 +36,26 @@ public final class GetOpenSourcePermissionsPermission {
      */
     private String userName;
     /**
-     * @return Vhost of the instance.
+     * @return (String) Vhost of the instance.
      * 
      */
     private String vhost;
     /**
-     * @return Write permission, such as .
+     * @return (String) Write permission, such as .
      * 
      */
     private String write;
 
     private GetOpenSourcePermissionsPermission() {}
     /**
-     * @return Permission configuration, such as .
+     * @return (String) Permission configuration, such as .
      * 
      */
     public String configure() {
         return this.configure;
     }
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     public String id() {
@@ -69,7 +69,7 @@ public final class GetOpenSourcePermissionsPermission {
         return this.instanceId;
     }
     /**
-     * @return Read permission, such as .
+     * @return (String) Read permission, such as .
      * 
      */
     public String read() {
@@ -83,14 +83,14 @@ public final class GetOpenSourcePermissionsPermission {
         return this.userName;
     }
     /**
-     * @return Vhost of the instance.
+     * @return (String) Vhost of the instance.
      * 
      */
     public String vhost() {
         return this.vhost;
     }
     /**
-     * @return Write permission, such as .
+     * @return (String) Write permission, such as .
      * 
      */
     public String write() {

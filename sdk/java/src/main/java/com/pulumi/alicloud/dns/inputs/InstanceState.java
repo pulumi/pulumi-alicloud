@@ -46,9 +46,17 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.domainNumbers);
     }
 
+    /**
+     * The billing method of the DNS instance. Valid values: `Subscription`. Default value: `Subscription`.
+     * 
+     */
     @Import(name="paymentType")
     private @Nullable Output<String> paymentType;
 
+    /**
+     * @return The billing method of the DNS instance. Valid values: `Subscription`. Default value: `Subscription`.
+     * 
+     */
     public Optional<Output<String>> paymentType() {
         return Optional.ofNullable(this.paymentType);
     }
@@ -114,14 +122,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Paid package version name.
+     * (String) Paid package version name.
      * 
      */
     @Import(name="versionName")
     private @Nullable Output<String> versionName;
 
     /**
-     * @return Paid package version name.
+     * @return (String) Paid package version name.
      * 
      */
     public Optional<Output<String>> versionName() {
@@ -201,11 +209,23 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
             return domainNumbers(Output.of(domainNumbers));
         }
 
+        /**
+         * @param paymentType The billing method of the DNS instance. Valid values: `Subscription`. Default value: `Subscription`.
+         * 
+         * @return builder
+         * 
+         */
         public Builder paymentType(@Nullable Output<String> paymentType) {
             $.paymentType = paymentType;
             return this;
         }
 
+        /**
+         * @param paymentType The billing method of the DNS instance. Valid values: `Subscription`. Default value: `Subscription`.
+         * 
+         * @return builder
+         * 
+         */
         public Builder paymentType(String paymentType) {
             return paymentType(Output.of(paymentType));
         }
@@ -295,7 +315,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param versionName Paid package version name.
+         * @param versionName (String) Paid package version name.
          * 
          * @return builder
          * 
@@ -306,7 +326,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param versionName Paid package version name.
+         * @param versionName (String) Paid package version name.
          * 
          * @return builder
          * 

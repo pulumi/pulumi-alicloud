@@ -18,6 +18,12 @@ import (
 //
 // > **NOTE:** Available since v1.111.0.
 //
+// > **NOTE:** Cross-site resource sharing is not supported: the owner and the target account must be on the same site (China site or international site), otherwise the association fails with `InvalidTarget.SiteMismatch`.
+//
+// > **NOTE:** Do not re-run `pulumi up` after a standalone `resourcemanager.SharedTarget` timed out: Terraform replaces the tainted resource, which resets an already accepted share, and the receiver immediately loses access. Accept the share within the create timeout in parallel, run `terraform untaint` after the acceptance, use `waitForAssociation = false`, or use the inline `targets` of `resourcemanager.ResourceShare` instead.
+//
+// > **NOTE:** The shared resources such as prefix lists are regional, so both sides must use the same region.
+//
 // ## Example Usage
 //
 // # Basic Usage
@@ -83,14 +89,16 @@ import (
 type SharedTarget struct {
 	pulumi.CustomResourceState
 
-	// (Available since v1.259.0) The time when the association of the entity was created.
+	// (String, Available since v1.259.0) The time when the association of the entity was created.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The ID of the resource share.
 	ResourceShareId pulumi.StringOutput `pulumi:"resourceShareId"`
-	// The status of shared target.
+	// (String) The status of shared target.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The ID of the principal.
 	TargetId pulumi.StringOutput `pulumi:"targetId"`
+	// Whether to wait for the association to become Associated before the create returns. Defaults to `true`, which keeps the behavior of the shares inside a resource directory. An account outside the resource directory must accept the resource share invitation before the association leaves `Associating`, so a cross-account shared target would time out while waiting: set it to `false` to return once the invitation is generated, and let the receiver accept the share through the console or the `AcceptResourceShareInvitation` API (see also `resourcemanager.ResourceShareAccepter`, available since v2.5.0). The flag only gates the create-time wait: an association that already reads `Failed` still fails the create, so skipping the wait never skips the failure; toggling it on an existing target is an in-place update that neither disassociates the target nor re-issues the association, and importing an existing association into a `waitForAssociation = false` configuration plans the same in-place update instead of a replacement.
+	WaitForAssociation pulumi.BoolPtrOutput `pulumi:"waitForAssociation"`
 }
 
 // NewSharedTarget registers a new resource with the given unique name, arguments, and options.
@@ -129,25 +137,29 @@ func GetSharedTarget(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering SharedTarget resources.
 type sharedTargetState struct {
-	// (Available since v1.259.0) The time when the association of the entity was created.
+	// (String, Available since v1.259.0) The time when the association of the entity was created.
 	CreateTime *string `pulumi:"createTime"`
 	// The ID of the resource share.
 	ResourceShareId *string `pulumi:"resourceShareId"`
-	// The status of shared target.
+	// (String) The status of shared target.
 	Status *string `pulumi:"status"`
 	// The ID of the principal.
 	TargetId *string `pulumi:"targetId"`
+	// Whether to wait for the association to become Associated before the create returns. Defaults to `true`, which keeps the behavior of the shares inside a resource directory. An account outside the resource directory must accept the resource share invitation before the association leaves `Associating`, so a cross-account shared target would time out while waiting: set it to `false` to return once the invitation is generated, and let the receiver accept the share through the console or the `AcceptResourceShareInvitation` API (see also `resourcemanager.ResourceShareAccepter`, available since v2.5.0). The flag only gates the create-time wait: an association that already reads `Failed` still fails the create, so skipping the wait never skips the failure; toggling it on an existing target is an in-place update that neither disassociates the target nor re-issues the association, and importing an existing association into a `waitForAssociation = false` configuration plans the same in-place update instead of a replacement.
+	WaitForAssociation *bool `pulumi:"waitForAssociation"`
 }
 
 type SharedTargetState struct {
-	// (Available since v1.259.0) The time when the association of the entity was created.
+	// (String, Available since v1.259.0) The time when the association of the entity was created.
 	CreateTime pulumi.StringPtrInput
 	// The ID of the resource share.
 	ResourceShareId pulumi.StringPtrInput
-	// The status of shared target.
+	// (String) The status of shared target.
 	Status pulumi.StringPtrInput
 	// The ID of the principal.
 	TargetId pulumi.StringPtrInput
+	// Whether to wait for the association to become Associated before the create returns. Defaults to `true`, which keeps the behavior of the shares inside a resource directory. An account outside the resource directory must accept the resource share invitation before the association leaves `Associating`, so a cross-account shared target would time out while waiting: set it to `false` to return once the invitation is generated, and let the receiver accept the share through the console or the `AcceptResourceShareInvitation` API (see also `resourcemanager.ResourceShareAccepter`, available since v2.5.0). The flag only gates the create-time wait: an association that already reads `Failed` still fails the create, so skipping the wait never skips the failure; toggling it on an existing target is an in-place update that neither disassociates the target nor re-issues the association, and importing an existing association into a `waitForAssociation = false` configuration plans the same in-place update instead of a replacement.
+	WaitForAssociation pulumi.BoolPtrInput
 }
 
 func (SharedTargetState) ElementType() reflect.Type {
@@ -165,6 +177,8 @@ type sharedTargetArgs struct {
 	ResourceShareId string `pulumi:"resourceShareId"`
 	// The ID of the principal.
 	TargetId string `pulumi:"targetId"`
+	// Whether to wait for the association to become Associated before the create returns. Defaults to `true`, which keeps the behavior of the shares inside a resource directory. An account outside the resource directory must accept the resource share invitation before the association leaves `Associating`, so a cross-account shared target would time out while waiting: set it to `false` to return once the invitation is generated, and let the receiver accept the share through the console or the `AcceptResourceShareInvitation` API (see also `resourcemanager.ResourceShareAccepter`, available since v2.5.0). The flag only gates the create-time wait: an association that already reads `Failed` still fails the create, so skipping the wait never skips the failure; toggling it on an existing target is an in-place update that neither disassociates the target nor re-issues the association, and importing an existing association into a `waitForAssociation = false` configuration plans the same in-place update instead of a replacement.
+	WaitForAssociation *bool `pulumi:"waitForAssociation"`
 }
 
 // The set of arguments for constructing a SharedTarget resource.
@@ -173,6 +187,8 @@ type SharedTargetArgs struct {
 	ResourceShareId pulumi.StringInput
 	// The ID of the principal.
 	TargetId pulumi.StringInput
+	// Whether to wait for the association to become Associated before the create returns. Defaults to `true`, which keeps the behavior of the shares inside a resource directory. An account outside the resource directory must accept the resource share invitation before the association leaves `Associating`, so a cross-account shared target would time out while waiting: set it to `false` to return once the invitation is generated, and let the receiver accept the share through the console or the `AcceptResourceShareInvitation` API (see also `resourcemanager.ResourceShareAccepter`, available since v2.5.0). The flag only gates the create-time wait: an association that already reads `Failed` still fails the create, so skipping the wait never skips the failure; toggling it on an existing target is an in-place update that neither disassociates the target nor re-issues the association, and importing an existing association into a `waitForAssociation = false` configuration plans the same in-place update instead of a replacement.
+	WaitForAssociation pulumi.BoolPtrInput
 }
 
 func (SharedTargetArgs) ElementType() reflect.Type {
@@ -262,7 +278,7 @@ func (o SharedTargetOutput) ToSharedTargetOutputWithContext(ctx context.Context)
 	return o
 }
 
-// (Available since v1.259.0) The time when the association of the entity was created.
+// (String, Available since v1.259.0) The time when the association of the entity was created.
 func (o SharedTargetOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *SharedTarget) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -272,7 +288,7 @@ func (o SharedTargetOutput) ResourceShareId() pulumi.StringOutput {
 	return o.ApplyT(func(v *SharedTarget) pulumi.StringOutput { return v.ResourceShareId }).(pulumi.StringOutput)
 }
 
-// The status of shared target.
+// (String) The status of shared target.
 func (o SharedTargetOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *SharedTarget) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
@@ -280,6 +296,11 @@ func (o SharedTargetOutput) Status() pulumi.StringOutput {
 // The ID of the principal.
 func (o SharedTargetOutput) TargetId() pulumi.StringOutput {
 	return o.ApplyT(func(v *SharedTarget) pulumi.StringOutput { return v.TargetId }).(pulumi.StringOutput)
+}
+
+// Whether to wait for the association to become Associated before the create returns. Defaults to `true`, which keeps the behavior of the shares inside a resource directory. An account outside the resource directory must accept the resource share invitation before the association leaves `Associating`, so a cross-account shared target would time out while waiting: set it to `false` to return once the invitation is generated, and let the receiver accept the share through the console or the `AcceptResourceShareInvitation` API (see also `resourcemanager.ResourceShareAccepter`, available since v2.5.0). The flag only gates the create-time wait: an association that already reads `Failed` still fails the create, so skipping the wait never skips the failure; toggling it on an existing target is an in-place update that neither disassociates the target nor re-issues the association, and importing an existing association into a `waitForAssociation = false` configuration plans the same in-place update instead of a replacement.
+func (o SharedTargetOutput) WaitForAssociation() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *SharedTarget) pulumi.BoolPtrOutput { return v.WaitForAssociation }).(pulumi.BoolPtrOutput)
 }
 
 type SharedTargetArrayOutput struct{ *pulumi.OutputState }

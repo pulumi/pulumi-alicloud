@@ -83,7 +83,7 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         final var config = ctx.config();
  *         final var msServerGroup = AlicloudFunctions.getZones(GetZonesArgs.builder()
- *             .availableDiskCategory("cloud_efficiency")
+ *             .availableDiskCategory("cloud_essd")
  *             .availableResourceCreation("VSwitch")
  *             .build());
  * 
@@ -91,10 +91,11 @@ import javax.annotation.Nullable;
  *             .availabilityZone(msServerGroup.zones()[0].id())
  *             .cpuCoreCount(2)
  *             .memorySize(8.0)
- *             .instanceTypeFamily("ecs.g6")
+ *             .systemDiskCategory("cloud_essd")
  *             .build());
  * 
  *         final var image = EcsFunctions.getImages(GetImagesArgs.builder()
+ *             .instanceType(msServerGroupGetInstanceTypes.instanceTypes()[0].id())
  *             .nameRegex("^ubuntu_18.*64")
  *             .mostRecent(true)
  *             .owners("system")
@@ -128,7 +129,7 @@ import javax.annotation.Nullable;
  *                 .internetMaxBandwidthOut(10)
  *                 .availabilityZone(msServerGroup.zones()[0].id())
  *                 .instanceChargeType("PostPaid")
- *                 .systemDiskCategory("cloud_efficiency")
+ *                 .systemDiskCategory("cloud_essd")
  *                 .vswitchId(mainSwitch.id())
  *                 .build());
  * 
@@ -160,12 +161,14 @@ import javax.annotation.Nullable;
  *                     .port(100)
  *                     .weight(100)
  *                     .serverType("Master")
+ *                     .description("master-server")
  *                     .build(),
  *                 MasterSlaveServerGroupServerArgs.builder()
  *                     .serverId(msServerGroupInstance.get(1).id())
  *                     .port(100)
  *                     .weight(100)
  *                     .serverType("Slave")
+ *                     .description("slave-server")
  *                     .build())
  *             .build());
  * 
@@ -206,14 +209,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:slb/masterSlaveServerGroup:MasterSlaveServerGroup")
 public class MasterSlaveServerGroup extends com.pulumi.resources.CustomResource {
     /**
-     * Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to false.
+     * Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to `false`.
      * 
      */
     @Export(name="deleteProtectionValidation", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> deleteProtectionValidation;
 
     /**
-     * @return Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to false.
+     * @return Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to `false`.
      * 
      */
     public Output<Optional<Boolean>> deleteProtectionValidation() {
@@ -248,14 +251,18 @@ public class MasterSlaveServerGroup extends com.pulumi.resources.CustomResource 
         return this.name;
     }
     /**
-     * A list of ECS instances to be added. Only two ECS instances can be supported in one resource. See `servers` below.
+     * A list of backend servers (ECS instances, ENIs or ECI container groups) to be added. Only two servers can be supported in one resource. See `servers` below.
+     * 
+     * &gt; **NOTE:** The parameter is immutable after resource creation. Changing any value in `servers`, including `description`, forces the master slave server group to be replaced (destroyed and recreated).
      * 
      */
     @Export(name="servers", refs={List.class,MasterSlaveServerGroupServer.class}, tree="[0,1]")
     private Output</* @Nullable */ List<MasterSlaveServerGroupServer>> servers;
 
     /**
-     * @return A list of ECS instances to be added. Only two ECS instances can be supported in one resource. See `servers` below.
+     * @return A list of backend servers (ECS instances, ENIs or ECI container groups) to be added. Only two servers can be supported in one resource. See `servers` below.
+     * 
+     * &gt; **NOTE:** The parameter is immutable after resource creation. Changing any value in `servers`, including `description`, forces the master slave server group to be replaced (destroyed and recreated).
      * 
      */
     public Output<Optional<List<MasterSlaveServerGroupServer>>> servers() {

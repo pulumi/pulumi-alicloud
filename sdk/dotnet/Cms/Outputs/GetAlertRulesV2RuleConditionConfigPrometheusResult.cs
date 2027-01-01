@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Cms.Outputs
     public sealed class GetAlertRulesV2RuleConditionConfigPrometheusResult
     {
         /// <summary>
-        /// [Deprecated] Legacy PromQL field.
+        /// (String) [Deprecated] Legacy PromQL field.
         /// </summary>
         public readonly string PromQl;
         /// <summary>
-        /// Severity Level.
+        /// (String, Available since 待发布) Trigger severity level.
         /// </summary>
         public readonly string Severity;
         /// <summary>
-        /// Consecutive Trigger Count.
+        /// (Int) Consecutive Trigger Count.
         /// </summary>
         public readonly int Times;
 

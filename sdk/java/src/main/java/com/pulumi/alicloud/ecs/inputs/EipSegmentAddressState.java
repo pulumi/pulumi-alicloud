@@ -41,14 +41,14 @@ public final class EipSegmentAddressState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The time when the contiguous Elastic IP address group was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+     * (String) The time when the contiguous Elastic IP address group was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The time when the contiguous Elastic IP address group was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+     * @return (String) The time when the contiguous Elastic IP address group was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -133,14 +133,14 @@ public final class EipSegmentAddressState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The network type. Set the value to `public`, which specifies the public network type.
+     * The network type. Set the value to `public`, which specifies the public network type. Valid values: `public`.
      * 
      */
     @Import(name="netmode")
     private @Nullable Output<String> netmode;
 
     /**
-     * @return The network type. Set the value to `public`, which specifies the public network type.
+     * @return The network type. Set the value to `public`, which specifies the public network type. Valid values: `public`.
      * 
      */
     public Optional<Output<String>> netmode() {
@@ -163,14 +163,14 @@ public final class EipSegmentAddressState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The name of the contiguous Elastic IP address group.
+     * (String) The name of the contiguous Elastic IP address group.
      * 
      */
     @Import(name="segmentAddressName")
     private @Nullable Output<String> segmentAddressName;
 
     /**
-     * @return The name of the contiguous Elastic IP address group.
+     * @return (String) The name of the contiguous Elastic IP address group.
      * 
      */
     public Optional<Output<String>> segmentAddressName() {
@@ -178,14 +178,14 @@ public final class EipSegmentAddressState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The status of the resource
+     * (String) The status of the resource
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public Optional<Output<String>> status() {
@@ -272,7 +272,7 @@ public final class EipSegmentAddressState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param createTime The time when the contiguous Elastic IP address group was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+         * @param createTime (String) The time when the contiguous Elastic IP address group was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
          * 
          * @return builder
          * 
@@ -283,7 +283,7 @@ public final class EipSegmentAddressState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param createTime The time when the contiguous Elastic IP address group was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+         * @param createTime (String) The time when the contiguous Elastic IP address group was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
          * 
          * @return builder
          * 
@@ -388,7 +388,7 @@ public final class EipSegmentAddressState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param netmode The network type. Set the value to `public`, which specifies the public network type.
+         * @param netmode The network type. Set the value to `public`, which specifies the public network type. Valid values: `public`.
          * 
          * @return builder
          * 
@@ -399,7 +399,7 @@ public final class EipSegmentAddressState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param netmode The network type. Set the value to `public`, which specifies the public network type.
+         * @param netmode The network type. Set the value to `public`, which specifies the public network type. Valid values: `public`.
          * 
          * @return builder
          * 
@@ -430,7 +430,7 @@ public final class EipSegmentAddressState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param segmentAddressName The name of the contiguous Elastic IP address group.
+         * @param segmentAddressName (String) The name of the contiguous Elastic IP address group.
          * 
          * @return builder
          * 
@@ -441,7 +441,7 @@ public final class EipSegmentAddressState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param segmentAddressName The name of the contiguous Elastic IP address group.
+         * @param segmentAddressName (String) The name of the contiguous Elastic IP address group.
          * 
          * @return builder
          * 
@@ -451,7 +451,7 @@ public final class EipSegmentAddressState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param status The status of the resource
+         * @param status (String) The status of the resource
          * 
          * @return builder
          * 
@@ -462,7 +462,7 @@ public final class EipSegmentAddressState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param status The status of the resource
+         * @param status (String) The status of the resource
          * 
          * @return builder
          * 

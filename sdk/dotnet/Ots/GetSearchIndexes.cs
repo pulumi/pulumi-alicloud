@@ -12,11 +12,11 @@ namespace Pulumi.AliCloud.Ots
     public static class GetSearchIndexes
     {
         /// <summary>
-        /// This data source provides the ots search index of the current Alibaba Cloud user.
+        /// This data source provides the OTS search indexes of the current Alibaba Cloud user.
         /// 
         /// For information about OTS search index and how to use it, see [Search index overview](https://www.alibabacloud.com/help/en/tablestore/latest/search-index-overview).
         /// 
-        /// &gt; **NOTE:** Available in v1.187.0+.
+        /// &gt; **NOTE:** Available since v1.187.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -33,12 +33,12 @@ namespace Pulumi.AliCloud.Ots
         ///         InstanceName = "sample-instance",
         ///         TableName = "sample-table",
         ///         NameRegex = "sample-search-index",
-        ///         OutputFile = "search-indexs.txt",
+        ///         OutputFile = "search-indexes.txt",
         ///     });
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["firstSearchIndexId"] = searchIndexDs.Apply(getSearchIndexesResult =&gt; getSearchIndexesResult.Indexs[0].Id),
+        ///         ["firstSearchIndexId"] = searchIndexDs.Apply(getSearchIndexesResult =&gt; getSearchIndexesResult.Indexes[0]?.Id),
         ///     };
         /// });
         /// ```
@@ -47,11 +47,11 @@ namespace Pulumi.AliCloud.Ots
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetSearchIndexesResult>("alicloud:ots/getSearchIndexes:getSearchIndexes", args ?? new GetSearchIndexesArgs(), options.WithDefaults());
 
         /// <summary>
-        /// This data source provides the ots search index of the current Alibaba Cloud user.
+        /// This data source provides the OTS search indexes of the current Alibaba Cloud user.
         /// 
         /// For information about OTS search index and how to use it, see [Search index overview](https://www.alibabacloud.com/help/en/tablestore/latest/search-index-overview).
         /// 
-        /// &gt; **NOTE:** Available in v1.187.0+.
+        /// &gt; **NOTE:** Available since v1.187.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -68,12 +68,12 @@ namespace Pulumi.AliCloud.Ots
         ///         InstanceName = "sample-instance",
         ///         TableName = "sample-table",
         ///         NameRegex = "sample-search-index",
-        ///         OutputFile = "search-indexs.txt",
+        ///         OutputFile = "search-indexes.txt",
         ///     });
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["firstSearchIndexId"] = searchIndexDs.Apply(getSearchIndexesResult =&gt; getSearchIndexesResult.Indexs[0].Id),
+        ///         ["firstSearchIndexId"] = searchIndexDs.Apply(getSearchIndexesResult =&gt; getSearchIndexesResult.Indexes[0]?.Id),
         ///     };
         /// });
         /// ```
@@ -82,11 +82,11 @@ namespace Pulumi.AliCloud.Ots
             => global::Pulumi.Deployment.Instance.Invoke<GetSearchIndexesResult>("alicloud:ots/getSearchIndexes:getSearchIndexes", args ?? new GetSearchIndexesInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// This data source provides the ots search index of the current Alibaba Cloud user.
+        /// This data source provides the OTS search indexes of the current Alibaba Cloud user.
         /// 
         /// For information about OTS search index and how to use it, see [Search index overview](https://www.alibabacloud.com/help/en/tablestore/latest/search-index-overview).
         /// 
-        /// &gt; **NOTE:** Available in v1.187.0+.
+        /// &gt; **NOTE:** Available since v1.187.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -103,12 +103,12 @@ namespace Pulumi.AliCloud.Ots
         ///         InstanceName = "sample-instance",
         ///         TableName = "sample-table",
         ///         NameRegex = "sample-search-index",
-        ///         OutputFile = "search-indexs.txt",
+        ///         OutputFile = "search-indexes.txt",
         ///     });
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["firstSearchIndexId"] = searchIndexDs.Apply(getSearchIndexesResult =&gt; getSearchIndexesResult.Indexs[0].Id),
+        ///         ["firstSearchIndexId"] = searchIndexDs.Apply(getSearchIndexesResult =&gt; getSearchIndexesResult.Indexes[0]?.Id),
         ///     };
         /// });
         /// ```
@@ -215,25 +215,25 @@ namespace Pulumi.AliCloud.Ots
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of search index IDs.
+        /// (List) A list of search index IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// A list of indexes. Each element contains the following attributes:
+        /// A list of indexes.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetSearchIndexesIndexResult> Indexes;
         /// <summary>
-        /// The OTS instance name.
+        /// (String) The OTS instance name.
         /// </summary>
         public readonly string InstanceName;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of search index  names.
+        /// (List) A list of search index  names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The table name of the OTS which could not be changed.
+        /// (String) The table name of the OTS which could not be changed.
         /// </summary>
         public readonly string TableName;
 

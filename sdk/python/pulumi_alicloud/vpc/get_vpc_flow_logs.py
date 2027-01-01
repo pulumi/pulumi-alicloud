@@ -74,11 +74,17 @@ class GetVpcFlowLogsResult:
     @_builtins.property
     @pulumi.getter
     def description(self) -> Optional[_builtins.str]:
+        """
+        (String) The Description of flow log.
+        """
         return pulumi.get(self, "description")
 
     @_builtins.property
     @pulumi.getter(name="flowLogName")
     def flow_log_name(self) -> Optional[_builtins.str]:
+        """
+        (String) The flow log name.
+        """
         return pulumi.get(self, "flow_log_name")
 
     @_builtins.property
@@ -97,11 +103,17 @@ class GetVpcFlowLogsResult:
     @_builtins.property
     @pulumi.getter(name="logStoreName")
     def log_store_name(self) -> Optional[_builtins.str]:
+        """
+        (String) The log store name.
+        """
         return pulumi.get(self, "log_store_name")
 
     @_builtins.property
     @pulumi.getter
     def logs(self) -> Sequence['outputs.GetVpcFlowLogsLogResult']:
+        """
+        A list of Vpc Flow Logs.
+        """
         return pulumi.get(self, "logs")
 
     @_builtins.property
@@ -112,6 +124,9 @@ class GetVpcFlowLogsResult:
     @_builtins.property
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
+        """
+        (List) A list of Flow Log names.
+        """
         return pulumi.get(self, "names")
 
     @_builtins.property
@@ -122,26 +137,41 @@ class GetVpcFlowLogsResult:
     @_builtins.property
     @pulumi.getter(name="projectName")
     def project_name(self) -> Optional[_builtins.str]:
+        """
+        (String) The project name.
+        """
         return pulumi.get(self, "project_name")
 
     @_builtins.property
     @pulumi.getter(name="resourceId")
     def resource_id(self) -> Optional[_builtins.str]:
+        """
+        (String) The resource id.
+        """
         return pulumi.get(self, "resource_id")
 
     @_builtins.property
     @pulumi.getter(name="resourceType")
     def resource_type(self) -> Optional[_builtins.str]:
+        """
+        (String) The resource type.
+        """
         return pulumi.get(self, "resource_type")
 
     @_builtins.property
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
+        """
+        (String) The status of flow log.
+        """
         return pulumi.get(self, "status")
 
     @_builtins.property
     @pulumi.getter(name="trafficType")
     def traffic_type(self) -> Optional[_builtins.str]:
+        """
+        (String) The traffic type.
+        """
         return pulumi.get(self, "traffic_type")
 
 
@@ -182,7 +212,7 @@ def get_vpc_flow_logs(description: Optional[_builtins.str] = None,
     """
     This data source provides the Vpc Flow Logs of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.122.0+.
+    > **NOTE:** Available since v1.122.0+.
 
     ## Example Usage
 
@@ -255,7 +285,7 @@ def get_vpc_flow_logs_output(description: pulumi.Input[Optional[_builtins.str]] 
     """
     This data source provides the Vpc Flow Logs of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.122.0+.
+    > **NOTE:** Available since v1.122.0+.
 
     ## Example Usage
 

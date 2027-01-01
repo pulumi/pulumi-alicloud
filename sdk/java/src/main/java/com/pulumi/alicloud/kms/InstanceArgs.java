@@ -52,7 +52,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Whether to force deletion even without backup.
+     * Whether to force deletion even without backup. Valid values: `true`, `false`.
      * 
      * &gt; **NOTE:** This parameter only takes effect when deletion is triggered.
      * 
@@ -61,7 +61,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> forceDeleteWithoutBackup;
 
     /**
-     * @return Whether to force deletion even without backup.
+     * @return Whether to force deletion even without backup. Valid values: `true`, `false`.
      * 
      * &gt; **NOTE:** This parameter only takes effect when deletion is triggered.
      * 
@@ -86,14 +86,14 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Maximum number of stored keys. The attribute is valid when the attribute `paymentType` is `Subscription`.
+     * Maximum number of stored keys. Valid values: `100` to `100000`. A subscription instance includes `1000` keys by default. Software key management instances expand the quota in increments of `10` keys on the International site and `100` keys on the China site, up to `100000` keys on both sites; hardware key management instances do not support key quota expansion. The attribute is valid when the attribute `paymentType` is `Subscription`.
      * 
      */
     @Import(name="keyNum")
     private @Nullable Output<Integer> keyNum;
 
     /**
-     * @return Maximum number of stored keys. The attribute is valid when the attribute `paymentType` is `Subscription`.
+     * @return Maximum number of stored keys. Valid values: `100` to `100000`. A subscription instance includes `1000` keys by default. Software key management instances expand the quota in increments of `10` keys on the International site and `100` keys on the China site, up to `100000` keys on both sites; hardware key management instances do not support key quota expansion. The attribute is valid when the attribute `paymentType` is `Subscription`.
      * 
      */
     public Optional<Output<Integer>> keyNum() {
@@ -101,14 +101,14 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Instance Audit Log Switch. This attribute was limited to Subscription (prepaid) payment type before v1.264.0. As of v1.264.0, it is also supported for PayAsYouGo (postpaid) instances.
+     * Instance Audit Log Switch. This attribute was limited to Subscription (prepaid) payment type before v1.264.0. As of v1.264.0, it is also supported for PayAsYouGo (postpaid) instances. Valid values: `0`, `1`.
      * 
      */
     @Import(name="log")
     private @Nullable Output<String> log;
 
     /**
-     * @return Instance Audit Log Switch. This attribute was limited to Subscription (prepaid) payment type before v1.264.0. As of v1.264.0, it is also supported for PayAsYouGo (postpaid) instances.
+     * @return Instance Audit Log Switch. This attribute was limited to Subscription (prepaid) payment type before v1.264.0. As of v1.264.0, it is also supported for PayAsYouGo (postpaid) instances. Valid values: `0`, `1`.
      * 
      */
     public Optional<Output<String>> log() {
@@ -116,14 +116,14 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Instance log capacity. This attribute was limited to Subscription (prepaid) payment type before v1.264.0. As of v1.264.0, it is also supported for PayAsYouGo (postpaid) instances.
+     * Instance log capacity. Unit: GB. Valid values: `0`, or `1000` to `500000` in increments of `1000`. This attribute was limited to Subscription (prepaid) payment type before v1.264.0. As of v1.264.0, it is also supported for PayAsYouGo (postpaid) instances.
      * 
      */
     @Import(name="logStorage")
     private @Nullable Output<Integer> logStorage;
 
     /**
-     * @return Instance log capacity. This attribute was limited to Subscription (prepaid) payment type before v1.264.0. As of v1.264.0, it is also supported for PayAsYouGo (postpaid) instances.
+     * @return Instance log capacity. Unit: GB. Valid values: `0`, or `1000` to `500000` in increments of `1000`. This attribute was limited to Subscription (prepaid) payment type before v1.264.0. As of v1.264.0, it is also supported for PayAsYouGo (postpaid) instances.
      * 
      */
     public Optional<Output<Integer>> logStorage() {
@@ -133,8 +133,8 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     /**
      * The billing method. Valid values:
      * 
-     * - Subscription: the subscription billing method.
-     * - PayAsYouGo: the pay-as-you-go billing method.
+     * - `Subscription`: the subscription billing method.
+     * - `PayAsYouGo`: the pay-as-you-go billing method.
      * 
      */
     @Import(name="paymentType")
@@ -143,8 +143,8 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     /**
      * @return The billing method. Valid values:
      * 
-     * - Subscription: the subscription billing method.
-     * - PayAsYouGo: the pay-as-you-go billing method.
+     * - `Subscription`: the subscription billing method.
+     * - `PayAsYouGo`: the pay-as-you-go billing method.
      * 
      */
     public Optional<Output<String>> paymentType() {
@@ -152,22 +152,26 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The subscription duration. Unit: month. The value must be an integral multiple of 12.
+     * The subscription duration. Unit: month. The value must be an integral multiple of 12. Default Value: `1`.
      * 
      * &gt; **NOTE:**   This parameter is required if you create a subscription instance.
      * 
      * &gt; **NOTE:** This parameter only applies during resource creation, update. If modified in isolation without other property changes, Terraform will not trigger any action.
+     * 
+     * &gt; **NOTE:** An imported instance records no `period` in the state. The provider never submits the duration outside creation, so the default value showing up against the empty imported state is not reported as a change. The suppression applies only to an instance that already exists; it never applies while the instance is being created, which keeps the duration in the create request.
      * 
      */
     @Import(name="period")
     private @Nullable Output<Integer> period;
 
     /**
-     * @return The subscription duration. Unit: month. The value must be an integral multiple of 12.
+     * @return The subscription duration. Unit: month. The value must be an integral multiple of 12. Default Value: `1`.
      * 
      * &gt; **NOTE:**   This parameter is required if you create a subscription instance.
      * 
      * &gt; **NOTE:** This parameter only applies during resource creation, update. If modified in isolation without other property changes, Terraform will not trigger any action.
+     * 
+     * &gt; **NOTE:** An imported instance records no `period` in the state. The provider never submits the duration outside creation, so the default value showing up against the empty imported state is not reported as a change. The suppression applies only to an instance that already exists; it never applies while the instance is being created, which keeps the duration in the create request.
      * 
      */
     public Optional<Output<Integer>> period() {
@@ -175,14 +179,14 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * KMS Instance commodity type (software/hardware)
+     * KMS Instance commodity type. Valid values:
      * 
      */
     @Import(name="productVersion")
     private @Nullable Output<String> productVersion;
 
     /**
-     * @return KMS Instance commodity type (software/hardware)
+     * @return KMS Instance commodity type. Valid values:
      * 
      */
     public Optional<Output<String>> productVersion() {
@@ -190,18 +194,22 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The auto-renewal period. Unit: month.
+     * The auto-renewal period, in months. Valid values: `0` to `36`.
      * 
      * &gt; **NOTE:**   This parameter is required if the `RenewalStatus` parameter is set to `AutoRenewal`.
+     * 
+     * &gt; **NOTE:** While `renewStatus` is `ManualRenewal` the backend reports the period as `0`, because a manual-renewal instance acts on no period. The provider suppresses that zero only while the configured value is still the one recorded at the last apply, so an explicit change to `renewPeriod` keeps showing up as a change and is pushed to the instance. The configured period also acts on the instance once `renewStatus` switches to `AutoRenewal`.
      * 
      */
     @Import(name="renewPeriod")
     private @Nullable Output<Integer> renewPeriod;
 
     /**
-     * @return The auto-renewal period. Unit: month.
+     * @return The auto-renewal period, in months. Valid values: `0` to `36`.
      * 
      * &gt; **NOTE:**   This parameter is required if the `RenewalStatus` parameter is set to `AutoRenewal`.
+     * 
+     * &gt; **NOTE:** While `renewStatus` is `ManualRenewal` the backend reports the period as `0`, because a manual-renewal instance acts on no period. The provider suppresses that zero only while the configured value is still the one recorded at the last apply, so an explicit change to `renewPeriod` keeps showing up as a change and is pushed to the instance. The configured period also acts on the instance once `renewStatus` switches to `AutoRenewal`.
      * 
      */
     public Optional<Output<Integer>> renewPeriod() {
@@ -211,9 +219,8 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     /**
      * The renewal status of the specified instance. Valid values:
      * 
-     * - AutoRenewal: The instance is automatically renewed.
-     * - ManualRenewal: The instance is manually renewed.
-     * - NotRenewal: The instance is not renewed.
+     * - `AutoRenewal`: The instance is automatically renewed.
+     * - `ManualRenewal`: The instance is manually renewed.
      * 
      */
     @Import(name="renewStatus")
@@ -222,9 +229,8 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     /**
      * @return The renewal status of the specified instance. Valid values:
      * 
-     * - AutoRenewal: The instance is automatically renewed.
-     * - ManualRenewal: The instance is manually renewed.
-     * - NotRenewal: The instance is not renewed.
+     * - `AutoRenewal`: The instance is automatically renewed.
+     * - `ManualRenewal`: The instance is manually renewed.
      * 
      */
     public Optional<Output<String>> renewStatus() {
@@ -233,8 +239,8 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * Automatic renewal period unit, value:
-     * - M: Month.
-     * - Y: Year.
+     * - `M`: Month.
+     * - `Y`: Year.
      * 
      * &gt; **NOTE:** This parameter only applies during resource update. If modified in isolation without other property changes, Terraform will not trigger any action.
      * 
@@ -244,8 +250,8 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return Automatic renewal period unit, value:
-     * - M: Month.
-     * - Y: Year.
+     * - `M`: Month.
+     * - `Y`: Year.
      * 
      * &gt; **NOTE:** This parameter only applies during resource update. If modified in isolation without other property changes, Terraform will not trigger any action.
      * 
@@ -255,14 +261,14 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Maximum number of Secrets. The attribute is valid when the attribute `paymentType` is `Subscription`.
+     * Maximum number of Secrets. Valid values: `0` to `100000`, in increments of `100`. The attribute is valid when the attribute `paymentType` is `Subscription`.
      * 
      */
     @Import(name="secretNum")
     private @Nullable Output<Integer> secretNum;
 
     /**
-     * @return Maximum number of Secrets. The attribute is valid when the attribute `paymentType` is `Subscription`.
+     * @return Maximum number of Secrets. Valid values: `0` to `100000`, in increments of `100`. The attribute is valid when the attribute `paymentType` is `Subscription`.
      * 
      */
     public Optional<Output<Integer>> secretNum() {
@@ -315,14 +321,14 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The number of managed accesses. The maximum number of VPCs that can access this KMS instance. The attribute is valid when the attribute `paymentType` is `Subscription`.
+     * The number of managed accesses. The maximum number of VPCs that can access this KMS instance. Valid values: `1` to `1000`, in increments of `1`. The attribute is valid when the attribute `paymentType` is `Subscription`.
      * 
      */
     @Import(name="vpcNum")
     private @Nullable Output<Integer> vpcNum;
 
     /**
-     * @return The number of managed accesses. The maximum number of VPCs that can access this KMS instance. The attribute is valid when the attribute `paymentType` is `Subscription`.
+     * @return The number of managed accesses. The maximum number of VPCs that can access this KMS instance. Valid values: `1` to `1000`, in increments of `1`. The attribute is valid when the attribute `paymentType` is `Subscription`.
      * 
      */
     public Optional<Output<Integer>> vpcNum() {
@@ -349,7 +355,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
      * 
      * &gt; **NOTE:** A KMS instance is always deployed across two zones, so `zoneIds` must list both of them. Two combinations are supported, written here as the number of `vswitchIds` to the number of `zoneIds`: `1:2` and `2:2`. With `2:2` the two lists are paired by position - the first zone hosts the first vSwitch, the second zone hosts the second vSwitch - so order them consistently. With a single vSwitch the order carries no meaning, because the API derives that vSwitch&#39;s own zone.
      * 
-     * &gt; **NOTE:** Do not declare a single zone. The API accepts it and picks the second zone itself, so the created instance spans two zones while the configuration lists one. Since `zoneIds` is `ForceNew`, every subsequent plan then proposes to destroy and recreate the instance, and each new instance is completed the same way. A difference in the number of zones is a real difference, not an ordering one, so it is not suppressed.
+     * &gt; **NOTE:** Do not declare a single zone. The API accepts it and picks the second zone itself, so the created instance spans two zones while the configuration lists one. A difference in the number of zones is a real difference, not an ordering one, so it is not suppressed. Starting from v2.8.0, a normal `pulumi up` records the applied configuration in the `*_last_applied` attributes: on state written by this version the backend-picked second zone is treated as a standby entry, so subsequent plans of an unchanged configuration converge to no change. On legacy state without these records, or right after `pulumi import`, the first plan still proposes to destroy and recreate the instance (see the note under Attributes Reference); one real apply then records the configuration, and subsequent plans of an unchanged configuration converge.
      * 
      * &gt; **NOTE:** Since v1.290.0 `vswitchIds` and `zoneIds` are ordered lists instead of sets. Previously the provider reordered each list independently before submitting it, which could pair a vSwitch with a zone it does not belong to. The change applies to instances created from v1.290.0 on. Existing instances are not replaced by the upgrade and keep the pairing they were created with: the API does not report the order back, so a difference in order alone never produces a diff, and reordering either list in the configuration of an existing instance has no effect. Re-pairing an existing instance means recreating it, with `pulumi up -replace`.
      * 
@@ -362,7 +368,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
      * 
      * &gt; **NOTE:** A KMS instance is always deployed across two zones, so `zoneIds` must list both of them. Two combinations are supported, written here as the number of `vswitchIds` to the number of `zoneIds`: `1:2` and `2:2`. With `2:2` the two lists are paired by position - the first zone hosts the first vSwitch, the second zone hosts the second vSwitch - so order them consistently. With a single vSwitch the order carries no meaning, because the API derives that vSwitch&#39;s own zone.
      * 
-     * &gt; **NOTE:** Do not declare a single zone. The API accepts it and picks the second zone itself, so the created instance spans two zones while the configuration lists one. Since `zoneIds` is `ForceNew`, every subsequent plan then proposes to destroy and recreate the instance, and each new instance is completed the same way. A difference in the number of zones is a real difference, not an ordering one, so it is not suppressed.
+     * &gt; **NOTE:** Do not declare a single zone. The API accepts it and picks the second zone itself, so the created instance spans two zones while the configuration lists one. A difference in the number of zones is a real difference, not an ordering one, so it is not suppressed. Starting from v2.8.0, a normal `pulumi up` records the applied configuration in the `*_last_applied` attributes: on state written by this version the backend-picked second zone is treated as a standby entry, so subsequent plans of an unchanged configuration converge to no change. On legacy state without these records, or right after `pulumi import`, the first plan still proposes to destroy and recreate the instance (see the note under Attributes Reference); one real apply then records the configuration, and subsequent plans of an unchanged configuration converge.
      * 
      * &gt; **NOTE:** Since v1.290.0 `vswitchIds` and `zoneIds` are ordered lists instead of sets. Previously the provider reordered each list independently before submitting it, which could pair a vSwitch with a zone it does not belong to. The change applies to instances created from v1.290.0 on. Existing instances are not replaced by the upgrade and keep the pairing they were created with: the API does not report the order back, so a difference in order alone never produces a diff, and reordering either list in the configuration of an existing instance has no effect. Re-pairing an existing instance means recreating it, with `pulumi up -replace`.
      * 
@@ -467,7 +473,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param forceDeleteWithoutBackup Whether to force deletion even without backup.
+         * @param forceDeleteWithoutBackup Whether to force deletion even without backup. Valid values: `true`, `false`.
          * 
          * &gt; **NOTE:** This parameter only takes effect when deletion is triggered.
          * 
@@ -480,7 +486,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param forceDeleteWithoutBackup Whether to force deletion even without backup.
+         * @param forceDeleteWithoutBackup Whether to force deletion even without backup. Valid values: `true`, `false`.
          * 
          * &gt; **NOTE:** This parameter only takes effect when deletion is triggered.
          * 
@@ -513,7 +519,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param keyNum Maximum number of stored keys. The attribute is valid when the attribute `paymentType` is `Subscription`.
+         * @param keyNum Maximum number of stored keys. Valid values: `100` to `100000`. A subscription instance includes `1000` keys by default. Software key management instances expand the quota in increments of `10` keys on the International site and `100` keys on the China site, up to `100000` keys on both sites; hardware key management instances do not support key quota expansion. The attribute is valid when the attribute `paymentType` is `Subscription`.
          * 
          * @return builder
          * 
@@ -524,7 +530,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param keyNum Maximum number of stored keys. The attribute is valid when the attribute `paymentType` is `Subscription`.
+         * @param keyNum Maximum number of stored keys. Valid values: `100` to `100000`. A subscription instance includes `1000` keys by default. Software key management instances expand the quota in increments of `10` keys on the International site and `100` keys on the China site, up to `100000` keys on both sites; hardware key management instances do not support key quota expansion. The attribute is valid when the attribute `paymentType` is `Subscription`.
          * 
          * @return builder
          * 
@@ -534,7 +540,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param log Instance Audit Log Switch. This attribute was limited to Subscription (prepaid) payment type before v1.264.0. As of v1.264.0, it is also supported for PayAsYouGo (postpaid) instances.
+         * @param log Instance Audit Log Switch. This attribute was limited to Subscription (prepaid) payment type before v1.264.0. As of v1.264.0, it is also supported for PayAsYouGo (postpaid) instances. Valid values: `0`, `1`.
          * 
          * @return builder
          * 
@@ -545,7 +551,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param log Instance Audit Log Switch. This attribute was limited to Subscription (prepaid) payment type before v1.264.0. As of v1.264.0, it is also supported for PayAsYouGo (postpaid) instances.
+         * @param log Instance Audit Log Switch. This attribute was limited to Subscription (prepaid) payment type before v1.264.0. As of v1.264.0, it is also supported for PayAsYouGo (postpaid) instances. Valid values: `0`, `1`.
          * 
          * @return builder
          * 
@@ -555,7 +561,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param logStorage Instance log capacity. This attribute was limited to Subscription (prepaid) payment type before v1.264.0. As of v1.264.0, it is also supported for PayAsYouGo (postpaid) instances.
+         * @param logStorage Instance log capacity. Unit: GB. Valid values: `0`, or `1000` to `500000` in increments of `1000`. This attribute was limited to Subscription (prepaid) payment type before v1.264.0. As of v1.264.0, it is also supported for PayAsYouGo (postpaid) instances.
          * 
          * @return builder
          * 
@@ -566,7 +572,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param logStorage Instance log capacity. This attribute was limited to Subscription (prepaid) payment type before v1.264.0. As of v1.264.0, it is also supported for PayAsYouGo (postpaid) instances.
+         * @param logStorage Instance log capacity. Unit: GB. Valid values: `0`, or `1000` to `500000` in increments of `1000`. This attribute was limited to Subscription (prepaid) payment type before v1.264.0. As of v1.264.0, it is also supported for PayAsYouGo (postpaid) instances.
          * 
          * @return builder
          * 
@@ -578,8 +584,8 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         /**
          * @param paymentType The billing method. Valid values:
          * 
-         * - Subscription: the subscription billing method.
-         * - PayAsYouGo: the pay-as-you-go billing method.
+         * - `Subscription`: the subscription billing method.
+         * - `PayAsYouGo`: the pay-as-you-go billing method.
          * 
          * @return builder
          * 
@@ -592,8 +598,8 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         /**
          * @param paymentType The billing method. Valid values:
          * 
-         * - Subscription: the subscription billing method.
-         * - PayAsYouGo: the pay-as-you-go billing method.
+         * - `Subscription`: the subscription billing method.
+         * - `PayAsYouGo`: the pay-as-you-go billing method.
          * 
          * @return builder
          * 
@@ -603,11 +609,13 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param period The subscription duration. Unit: month. The value must be an integral multiple of 12.
+         * @param period The subscription duration. Unit: month. The value must be an integral multiple of 12. Default Value: `1`.
          * 
          * &gt; **NOTE:**   This parameter is required if you create a subscription instance.
          * 
          * &gt; **NOTE:** This parameter only applies during resource creation, update. If modified in isolation without other property changes, Terraform will not trigger any action.
+         * 
+         * &gt; **NOTE:** An imported instance records no `period` in the state. The provider never submits the duration outside creation, so the default value showing up against the empty imported state is not reported as a change. The suppression applies only to an instance that already exists; it never applies while the instance is being created, which keeps the duration in the create request.
          * 
          * @return builder
          * 
@@ -618,11 +626,13 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param period The subscription duration. Unit: month. The value must be an integral multiple of 12.
+         * @param period The subscription duration. Unit: month. The value must be an integral multiple of 12. Default Value: `1`.
          * 
          * &gt; **NOTE:**   This parameter is required if you create a subscription instance.
          * 
          * &gt; **NOTE:** This parameter only applies during resource creation, update. If modified in isolation without other property changes, Terraform will not trigger any action.
+         * 
+         * &gt; **NOTE:** An imported instance records no `period` in the state. The provider never submits the duration outside creation, so the default value showing up against the empty imported state is not reported as a change. The suppression applies only to an instance that already exists; it never applies while the instance is being created, which keeps the duration in the create request.
          * 
          * @return builder
          * 
@@ -632,7 +642,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param productVersion KMS Instance commodity type (software/hardware)
+         * @param productVersion KMS Instance commodity type. Valid values:
          * 
          * @return builder
          * 
@@ -643,7 +653,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param productVersion KMS Instance commodity type (software/hardware)
+         * @param productVersion KMS Instance commodity type. Valid values:
          * 
          * @return builder
          * 
@@ -653,9 +663,11 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param renewPeriod The auto-renewal period. Unit: month.
+         * @param renewPeriod The auto-renewal period, in months. Valid values: `0` to `36`.
          * 
          * &gt; **NOTE:**   This parameter is required if the `RenewalStatus` parameter is set to `AutoRenewal`.
+         * 
+         * &gt; **NOTE:** While `renewStatus` is `ManualRenewal` the backend reports the period as `0`, because a manual-renewal instance acts on no period. The provider suppresses that zero only while the configured value is still the one recorded at the last apply, so an explicit change to `renewPeriod` keeps showing up as a change and is pushed to the instance. The configured period also acts on the instance once `renewStatus` switches to `AutoRenewal`.
          * 
          * @return builder
          * 
@@ -666,9 +678,11 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param renewPeriod The auto-renewal period. Unit: month.
+         * @param renewPeriod The auto-renewal period, in months. Valid values: `0` to `36`.
          * 
          * &gt; **NOTE:**   This parameter is required if the `RenewalStatus` parameter is set to `AutoRenewal`.
+         * 
+         * &gt; **NOTE:** While `renewStatus` is `ManualRenewal` the backend reports the period as `0`, because a manual-renewal instance acts on no period. The provider suppresses that zero only while the configured value is still the one recorded at the last apply, so an explicit change to `renewPeriod` keeps showing up as a change and is pushed to the instance. The configured period also acts on the instance once `renewStatus` switches to `AutoRenewal`.
          * 
          * @return builder
          * 
@@ -680,9 +694,8 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         /**
          * @param renewStatus The renewal status of the specified instance. Valid values:
          * 
-         * - AutoRenewal: The instance is automatically renewed.
-         * - ManualRenewal: The instance is manually renewed.
-         * - NotRenewal: The instance is not renewed.
+         * - `AutoRenewal`: The instance is automatically renewed.
+         * - `ManualRenewal`: The instance is manually renewed.
          * 
          * @return builder
          * 
@@ -695,9 +708,8 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         /**
          * @param renewStatus The renewal status of the specified instance. Valid values:
          * 
-         * - AutoRenewal: The instance is automatically renewed.
-         * - ManualRenewal: The instance is manually renewed.
-         * - NotRenewal: The instance is not renewed.
+         * - `AutoRenewal`: The instance is automatically renewed.
+         * - `ManualRenewal`: The instance is manually renewed.
          * 
          * @return builder
          * 
@@ -708,8 +720,8 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param renewalPeriodUnit Automatic renewal period unit, value:
-         * - M: Month.
-         * - Y: Year.
+         * - `M`: Month.
+         * - `Y`: Year.
          * 
          * &gt; **NOTE:** This parameter only applies during resource update. If modified in isolation without other property changes, Terraform will not trigger any action.
          * 
@@ -723,8 +735,8 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param renewalPeriodUnit Automatic renewal period unit, value:
-         * - M: Month.
-         * - Y: Year.
+         * - `M`: Month.
+         * - `Y`: Year.
          * 
          * &gt; **NOTE:** This parameter only applies during resource update. If modified in isolation without other property changes, Terraform will not trigger any action.
          * 
@@ -736,7 +748,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param secretNum Maximum number of Secrets. The attribute is valid when the attribute `paymentType` is `Subscription`.
+         * @param secretNum Maximum number of Secrets. Valid values: `0` to `100000`, in increments of `100`. The attribute is valid when the attribute `paymentType` is `Subscription`.
          * 
          * @return builder
          * 
@@ -747,7 +759,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param secretNum Maximum number of Secrets. The attribute is valid when the attribute `paymentType` is `Subscription`.
+         * @param secretNum Maximum number of Secrets. Valid values: `0` to `100000`, in increments of `100`. The attribute is valid when the attribute `paymentType` is `Subscription`.
          * 
          * @return builder
          * 
@@ -820,7 +832,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param vpcNum The number of managed accesses. The maximum number of VPCs that can access this KMS instance. The attribute is valid when the attribute `paymentType` is `Subscription`.
+         * @param vpcNum The number of managed accesses. The maximum number of VPCs that can access this KMS instance. Valid values: `1` to `1000`, in increments of `1`. The attribute is valid when the attribute `paymentType` is `Subscription`.
          * 
          * @return builder
          * 
@@ -831,7 +843,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param vpcNum The number of managed accesses. The maximum number of VPCs that can access this KMS instance. The attribute is valid when the attribute `paymentType` is `Subscription`.
+         * @param vpcNum The number of managed accesses. The maximum number of VPCs that can access this KMS instance. Valid values: `1` to `1000`, in increments of `1`. The attribute is valid when the attribute `paymentType` is `Subscription`.
          * 
          * @return builder
          * 
@@ -876,7 +888,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
          * 
          * &gt; **NOTE:** A KMS instance is always deployed across two zones, so `zoneIds` must list both of them. Two combinations are supported, written here as the number of `vswitchIds` to the number of `zoneIds`: `1:2` and `2:2`. With `2:2` the two lists are paired by position - the first zone hosts the first vSwitch, the second zone hosts the second vSwitch - so order them consistently. With a single vSwitch the order carries no meaning, because the API derives that vSwitch&#39;s own zone.
          * 
-         * &gt; **NOTE:** Do not declare a single zone. The API accepts it and picks the second zone itself, so the created instance spans two zones while the configuration lists one. Since `zoneIds` is `ForceNew`, every subsequent plan then proposes to destroy and recreate the instance, and each new instance is completed the same way. A difference in the number of zones is a real difference, not an ordering one, so it is not suppressed.
+         * &gt; **NOTE:** Do not declare a single zone. The API accepts it and picks the second zone itself, so the created instance spans two zones while the configuration lists one. A difference in the number of zones is a real difference, not an ordering one, so it is not suppressed. Starting from v2.8.0, a normal `pulumi up` records the applied configuration in the `*_last_applied` attributes: on state written by this version the backend-picked second zone is treated as a standby entry, so subsequent plans of an unchanged configuration converge to no change. On legacy state without these records, or right after `pulumi import`, the first plan still proposes to destroy and recreate the instance (see the note under Attributes Reference); one real apply then records the configuration, and subsequent plans of an unchanged configuration converge.
          * 
          * &gt; **NOTE:** Since v1.290.0 `vswitchIds` and `zoneIds` are ordered lists instead of sets. Previously the provider reordered each list independently before submitting it, which could pair a vSwitch with a zone it does not belong to. The change applies to instances created from v1.290.0 on. Existing instances are not replaced by the upgrade and keep the pairing they were created with: the API does not report the order back, so a difference in order alone never produces a diff, and reordering either list in the configuration of an existing instance has no effect. Re-pairing an existing instance means recreating it, with `pulumi up -replace`.
          * 
@@ -893,7 +905,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
          * 
          * &gt; **NOTE:** A KMS instance is always deployed across two zones, so `zoneIds` must list both of them. Two combinations are supported, written here as the number of `vswitchIds` to the number of `zoneIds`: `1:2` and `2:2`. With `2:2` the two lists are paired by position - the first zone hosts the first vSwitch, the second zone hosts the second vSwitch - so order them consistently. With a single vSwitch the order carries no meaning, because the API derives that vSwitch&#39;s own zone.
          * 
-         * &gt; **NOTE:** Do not declare a single zone. The API accepts it and picks the second zone itself, so the created instance spans two zones while the configuration lists one. Since `zoneIds` is `ForceNew`, every subsequent plan then proposes to destroy and recreate the instance, and each new instance is completed the same way. A difference in the number of zones is a real difference, not an ordering one, so it is not suppressed.
+         * &gt; **NOTE:** Do not declare a single zone. The API accepts it and picks the second zone itself, so the created instance spans two zones while the configuration lists one. A difference in the number of zones is a real difference, not an ordering one, so it is not suppressed. Starting from v2.8.0, a normal `pulumi up` records the applied configuration in the `*_last_applied` attributes: on state written by this version the backend-picked second zone is treated as a standby entry, so subsequent plans of an unchanged configuration converge to no change. On legacy state without these records, or right after `pulumi import`, the first plan still proposes to destroy and recreate the instance (see the note under Attributes Reference); one real apply then records the configuration, and subsequent plans of an unchanged configuration converge.
          * 
          * &gt; **NOTE:** Since v1.290.0 `vswitchIds` and `zoneIds` are ordered lists instead of sets. Previously the provider reordered each list independently before submitting it, which could pair a vSwitch with a zone it does not belong to. The change applies to instances created from v1.290.0 on. Existing instances are not replaced by the upgrade and keep the pairing they were created with: the API does not report the order back, so a difference in order alone never produces a diff, and reordering either list in the configuration of an existing instance has no effect. Re-pairing an existing instance means recreating it, with `pulumi up -replace`.
          * 
@@ -909,7 +921,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
          * 
          * &gt; **NOTE:** A KMS instance is always deployed across two zones, so `zoneIds` must list both of them. Two combinations are supported, written here as the number of `vswitchIds` to the number of `zoneIds`: `1:2` and `2:2`. With `2:2` the two lists are paired by position - the first zone hosts the first vSwitch, the second zone hosts the second vSwitch - so order them consistently. With a single vSwitch the order carries no meaning, because the API derives that vSwitch&#39;s own zone.
          * 
-         * &gt; **NOTE:** Do not declare a single zone. The API accepts it and picks the second zone itself, so the created instance spans two zones while the configuration lists one. Since `zoneIds` is `ForceNew`, every subsequent plan then proposes to destroy and recreate the instance, and each new instance is completed the same way. A difference in the number of zones is a real difference, not an ordering one, so it is not suppressed.
+         * &gt; **NOTE:** Do not declare a single zone. The API accepts it and picks the second zone itself, so the created instance spans two zones while the configuration lists one. A difference in the number of zones is a real difference, not an ordering one, so it is not suppressed. Starting from v2.8.0, a normal `pulumi up` records the applied configuration in the `*_last_applied` attributes: on state written by this version the backend-picked second zone is treated as a standby entry, so subsequent plans of an unchanged configuration converge to no change. On legacy state without these records, or right after `pulumi import`, the first plan still proposes to destroy and recreate the instance (see the note under Attributes Reference); one real apply then records the configuration, and subsequent plans of an unchanged configuration converge.
          * 
          * &gt; **NOTE:** Since v1.290.0 `vswitchIds` and `zoneIds` are ordered lists instead of sets. Previously the provider reordered each list independently before submitting it, which could pair a vSwitch with a zone it does not belong to. The change applies to instances created from v1.290.0 on. Existing instances are not replaced by the upgrade and keep the pairing they were created with: the API does not report the order back, so a difference in order alone never produces a diff, and reordering either list in the configuration of an existing instance has no effect. Re-pairing an existing instance means recreating it, with `pulumi up -replace`.
          * 

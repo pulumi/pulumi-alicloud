@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Vpc.Outputs
     public sealed class VPCRouteEntryRoutePublishTarget
     {
         /// <summary>
-        /// Route Publish Status
+        /// (String) Route Publish Status
         /// </summary>
         public readonly string? PublishStatus;
         /// <summary>
@@ -22,7 +22,7 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly string? TargetInstanceId;
         /// <summary>
-        /// Route publish target type
+        /// Route publish target type. Valid values: `ECR`.
         /// </summary>
         public readonly string TargetType;
 

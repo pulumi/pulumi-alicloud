@@ -5,7 +5,7 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
 /**
- * Provides a Resource Manager Policy resource.\
+ * Provides a Resource Manager Policy resource.
  * For information about Resource Manager Policy and how to use it, see [What is Resource Manager Policy](https://www.alibabacloud.com/help/en/doc-detail/93732.htm).
  *
  * > **NOTE:** Available since v1.83.0.
@@ -22,14 +22,14 @@ import * as utilities from "../utilities";
  * const name = config.get("name") || "tfexample";
  * const example = new alicloud.resourcemanager.Policy("example", {
  *     policyName: name,
- *     policyDocument: `\\t\\t{
- * \\t\\t\\t\\"Statement\\": [{
- * \\t\\t\\t\\t\\"Action\\": [\\"oss:*\\"],
- * \\t\\t\\t\\t\\"Effect\\": \\"Allow\\",
- * \\t\\t\\t\\t\\"Resource\\": [\\"acs:oss:*:*:*\\"]
- * \\t\\t\\t}],
- * \\t\\t\\t\\"Version\\": \\"1\\"
- * \\t\\t}
+ *     policyDocument: `  {
+ *    \\"Statement\\": [{
+ *     \\"Action\\": [\\"oss:*\\"],
+ *     \\"Effect\\": \\"Allow\\",
+ *     \\"Resource\\": [\\"acs:oss:*:*:*\\"]
+ *    }],
+ *    \\"Version\\": \\"1\\"
+ *   }
  * `,
  * });
  * ```
@@ -84,7 +84,7 @@ export class Policy extends pulumi.CustomResource {
     }
 
     /**
-     * The version of the policy. Default to v1.
+     * The version of the policy. Default to `v1`.
      *
      * @deprecated Field 'default_version' has been deprecated from provider version 1.90.0
      */
@@ -102,7 +102,7 @@ export class Policy extends pulumi.CustomResource {
      */
     declare public readonly policyName: pulumi.Output<string>;
     /**
-     * The type of the policy. Valid values: `Custom`, `System`.
+     * (String) The type of the policy. Valid values: `Custom`, `System`.
      */
     declare public /*out*/ readonly policyType: pulumi.Output<string>;
 
@@ -148,7 +148,7 @@ export class Policy extends pulumi.CustomResource {
  */
 export interface PolicyState {
     /**
-     * The version of the policy. Default to v1.
+     * The version of the policy. Default to `v1`.
      *
      * @deprecated Field 'default_version' has been deprecated from provider version 1.90.0
      */
@@ -166,7 +166,7 @@ export interface PolicyState {
      */
     policyName?: pulumi.Input<string | undefined>;
     /**
-     * The type of the policy. Valid values: `Custom`, `System`.
+     * (String) The type of the policy. Valid values: `Custom`, `System`.
      */
     policyType?: pulumi.Input<string | undefined>;
 }
@@ -176,7 +176,7 @@ export interface PolicyState {
  */
 export interface PolicyArgs {
     /**
-     * The version of the policy. Default to v1.
+     * The version of the policy. Default to `v1`.
      *
      * @deprecated Field 'default_version' has been deprecated from provider version 1.90.0
      */

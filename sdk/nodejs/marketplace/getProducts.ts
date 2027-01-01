@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Market product items of Alibaba Cloud.
  *
- * > **NOTE:** Available in 1.64.0+
+ * > **NOTE:** Available since v1.64.0+.
  *
  * ## Example Usage
  *
@@ -94,7 +94,7 @@ export interface GetProductsArgs {
  */
 export interface GetProductsResult {
     /**
-     * The category id of the product.
+     * (Int) The category id of the product.
      */
     readonly categoryId?: string;
     /**
@@ -102,24 +102,24 @@ export interface GetProductsResult {
      */
     readonly id: string;
     /**
-     * A list of product codes.
+     * (List) A list of product codes.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     readonly outputFile?: string;
     readonly productType?: string;
     /**
-     * A list of products. Each element contains the following attributes:
+     * A list of products.
      */
     readonly products: outputs.marketplace.GetProductsProduct[];
     readonly searchTerm?: string;
     readonly sort?: string;
     /**
-     * The suggested price of the product.
+     * (String) The suggested price of the product.
      */
     readonly suggestedPrice?: number;
     /**
-     * The supplier id of the product.
+     * (Int) The supplier id of the product.
      */
     readonly supplierId?: string;
     readonly supplierNameKeyword?: string;
@@ -127,7 +127,7 @@ export interface GetProductsResult {
 /**
  * This data source provides the Market product items of Alibaba Cloud.
  *
- * > **NOTE:** Available in 1.64.0+
+ * > **NOTE:** Available since v1.64.0+.
  *
  * ## Example Usage
  *

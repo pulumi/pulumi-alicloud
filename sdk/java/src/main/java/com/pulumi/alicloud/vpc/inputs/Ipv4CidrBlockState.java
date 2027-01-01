@@ -32,14 +32,14 @@ public final class Ipv4CidrBlockState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The ID of the region where the VPC resides.
+     * (String) The ID of the region where the VPC resides.
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return The ID of the region where the VPC resides.
+     * @return (String) The ID of the region where the VPC resides.
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -145,7 +145,7 @@ public final class Ipv4CidrBlockState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param regionId The ID of the region where the VPC resides.
+         * @param regionId (String) The ID of the region where the VPC resides.
          * 
          * @return builder
          * 
@@ -156,7 +156,7 @@ public final class Ipv4CidrBlockState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param regionId The ID of the region where the VPC resides.
+         * @param regionId (String) The ID of the region where the VPC resides.
          * 
          * @return builder
          * 

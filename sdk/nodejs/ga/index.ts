@@ -225,6 +225,11 @@ export type Listener = import("./listener").Listener;
 export const Listener: typeof import("./listener").Listener = null as any;
 utilities.lazyLoad(exports, ["Listener"], () => require("./listener"));
 
+export { ResourceAttachmentArgs, ResourceAttachmentState } from "./resourceAttachment";
+export type ResourceAttachment = import("./resourceAttachment").ResourceAttachment;
+export const ResourceAttachment: typeof import("./resourceAttachment").ResourceAttachment = null as any;
+utilities.lazyLoad(exports, ["ResourceAttachment"], () => require("./resourceAttachment"));
+
 
 const _module = {
     version: utilities.getVersion(),
@@ -278,6 +283,8 @@ const _module = {
                 return new IpSet(name, <any>undefined, { urn })
             case "alicloud:ga/listener:Listener":
                 return new Listener(name, <any>undefined, { urn })
+            case "alicloud:ga/resourceAttachment:ResourceAttachment":
+                return new ResourceAttachment(name, <any>undefined, { urn })
             default:
                 throw new Error(`unknown resource type ${type}`);
         }
@@ -307,3 +314,4 @@ pulumi.runtime.registerResourceModule("alicloud", "ga/endpointGroup", _module)
 pulumi.runtime.registerResourceModule("alicloud", "ga/forwardingRule", _module)
 pulumi.runtime.registerResourceModule("alicloud", "ga/ipSet", _module)
 pulumi.runtime.registerResourceModule("alicloud", "ga/listener", _module)
+pulumi.runtime.registerResourceModule("alicloud", "ga/resourceAttachment", _module)

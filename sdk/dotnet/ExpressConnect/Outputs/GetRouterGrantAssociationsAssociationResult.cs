@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.ExpressConnect.Outputs
     public sealed class GetRouterGrantAssociationsAssociationResult
     {
         /// <summary>
-        /// The time when the instance was created.
+        /// (String) The time when the instance was created.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
@@ -22,11 +22,11 @@ namespace Pulumi.AliCloud.ExpressConnect.Outputs
         /// </summary>
         public readonly string EcrId;
         /// <summary>
-        /// The authorization ID.
+        /// (String) The authorization ID.
         /// </summary>
         public readonly string GrantId;
         /// <summary>
-        /// The ID of the Grant Association.
+        /// (String) The ID of the Grant Association.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -34,11 +34,11 @@ namespace Pulumi.AliCloud.ExpressConnect.Outputs
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// The ID of the enterprise account to which the instance belongs.
+        /// (String) The ID of the enterprise account to which the instance belongs.
         /// </summary>
         public readonly string InstanceOwnerBid;
         /// <summary>
-        /// The ID of the Alibaba Cloud account to which the instance belongs.
+        /// (String) The ID of the Alibaba Cloud account to which the instance belongs.
         /// </summary>
         public readonly string InstanceOwnerId;
         /// <summary>
@@ -52,15 +52,15 @@ namespace Pulumi.AliCloud.ExpressConnect.Outputs
         /// </summary>
         public readonly string InstanceType;
         /// <summary>
-        /// The time when the instance was modified.
+        /// (String) The time when the instance was modified.
         /// </summary>
         public readonly string ModifyTime;
         /// <summary>
-        /// The ID of the Alibaba Cloud account that owns the Express Connect Router instance.
+        /// (String) The ID of the Alibaba Cloud account that owns the Express Connect Router instance.
         /// </summary>
         public readonly string OwnerId;
         /// <summary>
-        /// The status of the authorized network instance.
+        /// (String) The status of the authorized network instance.
         /// </summary>
         public readonly string Status;
 

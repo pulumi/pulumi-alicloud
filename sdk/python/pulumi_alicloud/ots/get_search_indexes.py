@@ -65,7 +65,7 @@ class GetSearchIndexesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of search index IDs.
+        (List) A list of search index IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -73,7 +73,7 @@ class GetSearchIndexesResult:
     @pulumi.getter
     def indexes(self) -> Sequence['outputs.GetSearchIndexesIndexResult']:
         """
-        A list of indexes. Each element contains the following attributes:
+        A list of indexes.
         """
         return pulumi.get(self, "indexes")
 
@@ -81,7 +81,7 @@ class GetSearchIndexesResult:
     @pulumi.getter(name="instanceName")
     def instance_name(self) -> _builtins.str:
         """
-        The OTS instance name.
+        (String) The OTS instance name.
         """
         return pulumi.get(self, "instance_name")
 
@@ -94,7 +94,7 @@ class GetSearchIndexesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of search index  names.
+        (List) A list of search index  names.
         """
         return pulumi.get(self, "names")
 
@@ -107,7 +107,7 @@ class GetSearchIndexesResult:
     @pulumi.getter(name="tableName")
     def table_name(self) -> _builtins.str:
         """
-        The table name of the OTS which could not be changed.
+        (String) The table name of the OTS which could not be changed.
         """
         return pulumi.get(self, "table_name")
 
@@ -135,11 +135,11 @@ def get_search_indexes(ids: Optional[Sequence[_builtins.str]] = None,
                        table_name: Optional[_builtins.str] = None,
                        opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetSearchIndexesResult:
     """
-    This data source provides the ots search index of the current Alibaba Cloud user.
+    This data source provides the OTS search indexes of the current Alibaba Cloud user.
 
     For information about OTS search index and how to use it, see [Search index overview](https://www.alibabacloud.com/help/en/tablestore/latest/search-index-overview).
 
-    > **NOTE:** Available in v1.187.0+.
+    > **NOTE:** Available since v1.187.0+.
 
     ## Example Usage
 
@@ -150,8 +150,8 @@ def get_search_indexes(ids: Optional[Sequence[_builtins.str]] = None,
     search_index_ds = alicloud.ots.get_search_indexes(instance_name="sample-instance",
         table_name="sample-table",
         name_regex="sample-search-index",
-        output_file="search-indexs.txt")
-    pulumi.export("firstSearchIndexId", search_index_ds.indexs[0]["id"])
+        output_file="search-indexes.txt")
+    pulumi.export("firstSearchIndexId", search_index_ds.indexes[0].id)
     ```
 
 
@@ -186,11 +186,11 @@ def get_search_indexes_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_
                               table_name: pulumi.Input[Optional[_builtins.str]] = None,
                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSearchIndexesResult]:
     """
-    This data source provides the ots search index of the current Alibaba Cloud user.
+    This data source provides the OTS search indexes of the current Alibaba Cloud user.
 
     For information about OTS search index and how to use it, see [Search index overview](https://www.alibabacloud.com/help/en/tablestore/latest/search-index-overview).
 
-    > **NOTE:** Available in v1.187.0+.
+    > **NOTE:** Available since v1.187.0+.
 
     ## Example Usage
 
@@ -201,8 +201,8 @@ def get_search_indexes_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_
     search_index_ds = alicloud.ots.get_search_indexes(instance_name="sample-instance",
         table_name="sample-table",
         name_regex="sample-search-index",
-        output_file="search-indexs.txt")
-    pulumi.export("firstSearchIndexId", search_index_ds.indexs[0]["id"])
+        output_file="search-indexes.txt")
+    pulumi.export("firstSearchIndexId", search_index_ds.indexes[0].id)
     ```
 
 

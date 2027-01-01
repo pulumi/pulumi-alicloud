@@ -100,7 +100,7 @@ export class DnatEntry extends pulumi.CustomResource {
      */
     declare public readonly internalPort: pulumi.Output<string>;
     /**
-     * The protocol type. Valid values: TCP: Forwards packets of the TCP protocol. UDP: Forwards packets of the UDP protocol. Any: Forwards packets of all protocols.
+     * The protocol type. Valid values: `any`, `tcp`, `udp`. UDP: Forwards packets of the UDP protocol. Any: Forwards packets of all protocols.
      */
     declare public readonly ipProtocol: pulumi.Output<string>;
     /**
@@ -108,7 +108,7 @@ export class DnatEntry extends pulumi.CustomResource {
      */
     declare public readonly sagId: pulumi.Output<string>;
     /**
-     * The DNAT type. Valid values: Intranet: DNAT of private IP addresses. Internet: DNAT of public IP addresses
+     * The DNAT type. Valid values: `Internet`, `Intranet`. Internet: DNAT of public IP addresses
      */
     declare public readonly type: pulumi.Output<string>;
 
@@ -188,7 +188,7 @@ export interface DnatEntryState {
      */
     internalPort?: pulumi.Input<string | undefined>;
     /**
-     * The protocol type. Valid values: TCP: Forwards packets of the TCP protocol. UDP: Forwards packets of the UDP protocol. Any: Forwards packets of all protocols.
+     * The protocol type. Valid values: `any`, `tcp`, `udp`. UDP: Forwards packets of the UDP protocol. Any: Forwards packets of all protocols.
      */
     ipProtocol?: pulumi.Input<string | undefined>;
     /**
@@ -196,7 +196,7 @@ export interface DnatEntryState {
      */
     sagId?: pulumi.Input<string | undefined>;
     /**
-     * The DNAT type. Valid values: Intranet: DNAT of private IP addresses. Internet: DNAT of public IP addresses
+     * The DNAT type. Valid values: `Internet`, `Intranet`. Internet: DNAT of public IP addresses
      */
     type?: pulumi.Input<string | undefined>;
 }
@@ -222,7 +222,7 @@ export interface DnatEntryArgs {
      */
     internalPort: pulumi.Input<string>;
     /**
-     * The protocol type. Valid values: TCP: Forwards packets of the TCP protocol. UDP: Forwards packets of the UDP protocol. Any: Forwards packets of all protocols.
+     * The protocol type. Valid values: `any`, `tcp`, `udp`. UDP: Forwards packets of the UDP protocol. Any: Forwards packets of all protocols.
      */
     ipProtocol: pulumi.Input<string>;
     /**
@@ -230,7 +230,7 @@ export interface DnatEntryArgs {
      */
     sagId: pulumi.Input<string>;
     /**
-     * The DNAT type. Valid values: Intranet: DNAT of private IP addresses. Internet: DNAT of public IP addresses
+     * The DNAT type. Valid values: `Internet`, `Intranet`. Internet: DNAT of public IP addresses
      */
     type: pulumi.Input<string>;
 }

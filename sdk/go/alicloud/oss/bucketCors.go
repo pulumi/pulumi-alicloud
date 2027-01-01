@@ -99,7 +99,7 @@ type BucketCors struct {
 	Bucket pulumi.StringOutput `pulumi:"bucket"`
 	// The Cross-Origin Resource Sharing (CORS) configuration of the Bucket. See `corsRule` below.
 	CorsRules BucketCorsCorsRuleArrayOutput `pulumi:"corsRules"`
-	// Specifies whether to return the Vary: Origin header. Valid values: true: returns the Vary: Origin header, regardless of whether the request is a cross-origin request or whether the cross-origin request succeeds. false: does not return the Vary: Origin header. This element is valid only when at least one CORS rule is configured.
+	// Specifies whether to return the Vary: Origin header. Valid values: `true`: returns the Vary: Origin header, regardless of whether the request is a cross-origin request or whether the cross-origin request succeeds. false: does not return the Vary: Origin header. This element is valid only when at least one CORS rule is configured.
 	ResponseVary pulumi.BoolOutput `pulumi:"responseVary"`
 }
 
@@ -143,7 +143,7 @@ type bucketCorsState struct {
 	Bucket *string `pulumi:"bucket"`
 	// The Cross-Origin Resource Sharing (CORS) configuration of the Bucket. See `corsRule` below.
 	CorsRules []BucketCorsCorsRule `pulumi:"corsRules"`
-	// Specifies whether to return the Vary: Origin header. Valid values: true: returns the Vary: Origin header, regardless of whether the request is a cross-origin request or whether the cross-origin request succeeds. false: does not return the Vary: Origin header. This element is valid only when at least one CORS rule is configured.
+	// Specifies whether to return the Vary: Origin header. Valid values: `true`: returns the Vary: Origin header, regardless of whether the request is a cross-origin request or whether the cross-origin request succeeds. false: does not return the Vary: Origin header. This element is valid only when at least one CORS rule is configured.
 	ResponseVary *bool `pulumi:"responseVary"`
 }
 
@@ -152,7 +152,7 @@ type BucketCorsState struct {
 	Bucket pulumi.StringPtrInput
 	// The Cross-Origin Resource Sharing (CORS) configuration of the Bucket. See `corsRule` below.
 	CorsRules BucketCorsCorsRuleArrayInput
-	// Specifies whether to return the Vary: Origin header. Valid values: true: returns the Vary: Origin header, regardless of whether the request is a cross-origin request or whether the cross-origin request succeeds. false: does not return the Vary: Origin header. This element is valid only when at least one CORS rule is configured.
+	// Specifies whether to return the Vary: Origin header. Valid values: `true`: returns the Vary: Origin header, regardless of whether the request is a cross-origin request or whether the cross-origin request succeeds. false: does not return the Vary: Origin header. This element is valid only when at least one CORS rule is configured.
 	ResponseVary pulumi.BoolPtrInput
 }
 
@@ -171,7 +171,7 @@ type bucketCorsArgs struct {
 	Bucket string `pulumi:"bucket"`
 	// The Cross-Origin Resource Sharing (CORS) configuration of the Bucket. See `corsRule` below.
 	CorsRules []BucketCorsCorsRule `pulumi:"corsRules"`
-	// Specifies whether to return the Vary: Origin header. Valid values: true: returns the Vary: Origin header, regardless of whether the request is a cross-origin request or whether the cross-origin request succeeds. false: does not return the Vary: Origin header. This element is valid only when at least one CORS rule is configured.
+	// Specifies whether to return the Vary: Origin header. Valid values: `true`: returns the Vary: Origin header, regardless of whether the request is a cross-origin request or whether the cross-origin request succeeds. false: does not return the Vary: Origin header. This element is valid only when at least one CORS rule is configured.
 	ResponseVary *bool `pulumi:"responseVary"`
 }
 
@@ -181,7 +181,7 @@ type BucketCorsArgs struct {
 	Bucket pulumi.StringInput
 	// The Cross-Origin Resource Sharing (CORS) configuration of the Bucket. See `corsRule` below.
 	CorsRules BucketCorsCorsRuleArrayInput
-	// Specifies whether to return the Vary: Origin header. Valid values: true: returns the Vary: Origin header, regardless of whether the request is a cross-origin request or whether the cross-origin request succeeds. false: does not return the Vary: Origin header. This element is valid only when at least one CORS rule is configured.
+	// Specifies whether to return the Vary: Origin header. Valid values: `true`: returns the Vary: Origin header, regardless of whether the request is a cross-origin request or whether the cross-origin request succeeds. false: does not return the Vary: Origin header. This element is valid only when at least one CORS rule is configured.
 	ResponseVary pulumi.BoolPtrInput
 }
 
@@ -282,7 +282,7 @@ func (o BucketCorsOutput) CorsRules() BucketCorsCorsRuleArrayOutput {
 	return o.ApplyT(func(v *BucketCors) BucketCorsCorsRuleArrayOutput { return v.CorsRules }).(BucketCorsCorsRuleArrayOutput)
 }
 
-// Specifies whether to return the Vary: Origin header. Valid values: true: returns the Vary: Origin header, regardless of whether the request is a cross-origin request or whether the cross-origin request succeeds. false: does not return the Vary: Origin header. This element is valid only when at least one CORS rule is configured.
+// Specifies whether to return the Vary: Origin header. Valid values: `true`: returns the Vary: Origin header, regardless of whether the request is a cross-origin request or whether the cross-origin request succeeds. false: does not return the Vary: Origin header. This element is valid only when at least one CORS rule is configured.
 func (o BucketCorsOutput) ResponseVary() pulumi.BoolOutput {
 	return o.ApplyT(func(v *BucketCors) pulumi.BoolOutput { return v.ResponseVary }).(pulumi.BoolOutput)
 }

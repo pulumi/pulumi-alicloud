@@ -105,7 +105,7 @@ type Snapshot struct {
 	DiskId pulumi.StringOutput `pulumi:"diskId"`
 	// The name of the snapshot. The name must be `2` to `50` characters in length. It must start with a letter and cannot start with `http://` or `https://`. It can contain letters, digits, colons (:), underscores (_), periods (.),and hyphens (-).
 	SnapshotName pulumi.StringOutput `pulumi:"snapshotName"`
-	// The status of the snapshot. Valid values: `Progressing`, `Accomplished` and `Failed`.
+	// (String) The status of the snapshot. Valid values: `Progressing`, `Accomplished` and `Failed`.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -149,7 +149,7 @@ type snapshotState struct {
 	DiskId *string `pulumi:"diskId"`
 	// The name of the snapshot. The name must be `2` to `50` characters in length. It must start with a letter and cannot start with `http://` or `https://`. It can contain letters, digits, colons (:), underscores (_), periods (.),and hyphens (-).
 	SnapshotName *string `pulumi:"snapshotName"`
-	// The status of the snapshot. Valid values: `Progressing`, `Accomplished` and `Failed`.
+	// (String) The status of the snapshot. Valid values: `Progressing`, `Accomplished` and `Failed`.
 	Status *string `pulumi:"status"`
 }
 
@@ -158,7 +158,7 @@ type SnapshotState struct {
 	DiskId pulumi.StringPtrInput
 	// The name of the snapshot. The name must be `2` to `50` characters in length. It must start with a letter and cannot start with `http://` or `https://`. It can contain letters, digits, colons (:), underscores (_), periods (.),and hyphens (-).
 	SnapshotName pulumi.StringPtrInput
-	// The status of the snapshot. Valid values: `Progressing`, `Accomplished` and `Failed`.
+	// (String) The status of the snapshot. Valid values: `Progressing`, `Accomplished` and `Failed`.
 	Status pulumi.StringPtrInput
 }
 
@@ -284,7 +284,7 @@ func (o SnapshotOutput) SnapshotName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Snapshot) pulumi.StringOutput { return v.SnapshotName }).(pulumi.StringOutput)
 }
 
-// The status of the snapshot. Valid values: `Progressing`, `Accomplished` and `Failed`.
+// (String) The status of the snapshot. Valid values: `Progressing`, `Accomplished` and `Failed`.
 func (o SnapshotOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Snapshot) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

@@ -14,43 +14,43 @@ namespace Pulumi.AliCloud.Ecs.Outputs
     public sealed class GetEcsStorageCapacityUnitsUnitResult
     {
         /// <summary>
-        /// When the AllocationType value is Shared, this parameter indicates the allocation status of Storage Capacity Unit. Valid values: `Allocated`, `Ignored`.
+        /// (String) When the AllocationType value is Shared, this parameter indicates the allocation status of Storage Capacity Unit. Valid values: `Allocated`, `Ignored`.
         /// </summary>
         public readonly string AllocationStatus;
         /// <summary>
-        /// The capacity of the Storage Capacity Unit.
+        /// (Int) The capacity of the Storage Capacity Unit.
         /// </summary>
         public readonly int Capacity;
         /// <summary>
-        /// The time when the Storage Capacity Unit was created.
+        /// (String) The time when the Storage Capacity Unit was created.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The description of the Storage Capacity Unit.
+        /// (String) The description of the Storage Capacity Unit.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The time when the Storage Capacity Unit expires.
+        /// (String) The time when the Storage Capacity Unit expires.
         /// </summary>
         public readonly string ExpiredTime;
         /// <summary>
-        /// The ID of the Storage Capacity Unit.
+        /// (String) The ID of the Storage Capacity Unit.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The effective time of the Storage Capacity Unit.
+        /// (String) The effective time of the Storage Capacity Unit.
         /// </summary>
         public readonly string StartTime;
         /// <summary>
-        /// The status of Storage Capacity Unit.
+        /// The status of Storage Capacity Unit. Valid values: `Active`, `Creating`, `Expired`, `Pending`.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The ID of Storage Capacity Unit.
+        /// (String) The ID of Storage Capacity Unit.
         /// </summary>
         public readonly string StorageCapacityUnitId;
         /// <summary>
-        /// The name of the Storage Capacity Unit.
+        /// (String) The name of the Storage Capacity Unit.
         /// </summary>
         public readonly string StorageCapacityUnitName;
 

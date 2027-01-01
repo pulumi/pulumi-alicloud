@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Ros.Outputs
     public sealed class StackInstancesOperationPreferences
     {
         /// <summary>
-        /// Number of failures tolerated per region. Valid values: 0 to 20. Conflicts with `FailureTolerancePercentage`.
+        /// Number of failures tolerated per region. Valid values: `0` to `20`. Conflicts with `FailureTolerancePercentage`.
         /// </summary>
         public readonly int? FailureToleranceCount;
         /// <summary>
-        /// Percentage of failures tolerated per region. Valid values: 0 to 100. Conflicts with `FailureToleranceCount`.
+        /// Percentage of failures tolerated per region. Valid values: `0` to `100`. Conflicts with `FailureToleranceCount`.
         /// </summary>
         public readonly int? FailureTolerancePercentage;
         /// <summary>
-        /// Maximum number of concurrent operations per region. Valid values: 1 to 20. Conflicts with `MaxConcurrentPercentage`.
+        /// Maximum number of concurrent operations per region. Valid values: `1` to `20`. Conflicts with `MaxConcurrentPercentage`.
         /// </summary>
         public readonly int? MaxConcurrentCount;
         /// <summary>
-        /// Maximum percentage of concurrent targets per region. Valid values: 1 to 100. Conflicts with `MaxConcurrentCount`.
+        /// Maximum percentage of concurrent targets per region. Valid values: `1` to `100`. Conflicts with `MaxConcurrentCount`.
         /// </summary>
         public readonly int? MaxConcurrentPercentage;
         /// <summary>

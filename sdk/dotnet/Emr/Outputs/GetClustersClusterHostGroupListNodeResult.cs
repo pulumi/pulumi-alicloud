@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Emr.Outputs
     public sealed class GetClustersClusterHostGroupListNodeResult
     {
         /// <summary>
-        /// Creation time.
+        /// (String) Creation time.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
@@ -22,35 +22,35 @@ namespace Pulumi.AliCloud.Emr.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetClustersClusterHostGroupListNodeDiskInfoResult> DiskInfos;
         /// <summary>
-        /// The timeout of the EMR.
+        /// (String) The timeout of the EMR.
         /// </summary>
         public readonly string EmrExpiredTime;
         /// <summary>
-        /// Timeout time.
+        /// (String) Timeout time.
         /// </summary>
         public readonly string ExpiredTime;
         /// <summary>
-        /// The Intranet IP of the EMR.
+        /// (String) The Intranet IP of the EMR.
         /// </summary>
         public readonly string InnerIp;
         /// <summary>
-        /// The ID of the ECS instance.
+        /// (String) The ID of the ECS instance.
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// Public IP address.
+        /// (String) Public IP address.
         /// </summary>
         public readonly string PubIp;
         /// <summary>
-        /// Status.
+        /// (String) The status of the associated cluster.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// Whether IPV6 is supported.
+        /// (Bool) Whether IPV6 is supported.
         /// </summary>
         public readonly bool SupportIpv6;
         /// <summary>
-        /// The zone ID.
+        /// (String) The zone ID.
         /// </summary>
         public readonly string ZoneId;
 

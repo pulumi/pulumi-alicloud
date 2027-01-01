@@ -103,54 +103,54 @@ type GetApplicationLoadBalancersArgs struct {
 
 // A collection of values returned by getApplicationLoadBalancers.
 type GetApplicationLoadBalancersResult struct {
-	// The IP address that the SLB instance uses to provide services.
+	// (String) The IP address that the SLB instance uses to provide services.
 	Address *string `pulumi:"address"`
-	// The address ip version.
+	// (String) The address ip version.
 	AddressIpVersion *string `pulumi:"addressIpVersion"`
-	// The address type.
+	// (String) The address type.
 	AddressType *string `pulumi:"addressType"`
-	// A list of SLBs. Each element contains the following attributes:
+	// A list of SLBs.
 	Balancers     []GetApplicationLoadBalancersBalancer `pulumi:"balancers"`
 	EnableDetails *bool                                 `pulumi:"enableDetails"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of slb IDs.
+	// (List) A list of slb IDs.
 	Ids []string `pulumi:"ids"`
-	// The billing method of the Internet-facing SLB instance.
+	// (String) The billing method of the Internet-facing SLB instance.
 	InternetChargeType *string `pulumi:"internetChargeType"`
-	// The name of the SLB.
+	// (String) The name of the SLB.
 	LoadBalancerName *string `pulumi:"loadBalancerName"`
-	// Master availability zone of the SLBs.
+	// (String) Master availability zone of the SLBs.
 	MasterZoneId *string `pulumi:"masterZoneId"`
 	NameRegex    *string `pulumi:"nameRegex"`
-	// A list of slb names.
+	// (List) A list of slb names.
 	Names []string `pulumi:"names"`
-	// Network type of the SLB. Possible values: `vpc` and `classic`.
+	// (String) Network type of the SLB. Possible values: `vpc` and `classic`.
 	NetworkType *string `pulumi:"networkType"`
 	OutputFile  *string `pulumi:"outputFile"`
 	PageNumber  *int    `pulumi:"pageNumber"`
 	PageSize    *int    `pulumi:"pageSize"`
-	// The payment type of the SLB.
+	// (String) The payment type of the SLB.
 	PaymentType *string `pulumi:"paymentType"`
-	// The ID of the resource group.
+	// (String) The ID of the resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The ID of the Elastic Compute Service (ECS) instance that is specified as a backend server of the CLB instance.
+	// (String) The ID of the Elastic Compute Service (ECS) instance that is specified as a backend server of the CLB instance.
 	ServerId              *string `pulumi:"serverId"`
 	ServerIntranetAddress *string `pulumi:"serverIntranetAddress"`
-	// Slave availability zone of the SLBs.
+	// (String) Slave availability zone of the SLBs.
 	SlaveZoneId *string `pulumi:"slaveZoneId"`
-	// **Deprecated** It has been deprecated from v1.123.1 and replaced by `balancers`. Each element contains the following attributes:
+	// (Deprecated) **Deprecated** It has been deprecated from v1.123.1 and replaced by `balancers`.
 	//
 	// Deprecated: Field 'slbs' has deprecated from v1.123.1 and replace by 'balancers'.
 	Slbs []GetApplicationLoadBalancersSlb `pulumi:"slbs"`
-	// SLB current status. Possible values: `inactive`, `active` and `locked`.
+	// (String) SLB current status. Possible values: `inactive`, `active` and `locked`.
 	Status *string `pulumi:"status"`
-	// The tags of the SLB.
+	// (Map) The tags of the SLB.
 	Tags       map[string]string `pulumi:"tags"`
 	TotalCount int               `pulumi:"totalCount"`
-	// ID of the VPC the SLB belongs to.
+	// (String) ID of the VPC the SLB belongs to.
 	VpcId *string `pulumi:"vpcId"`
-	// ID of the vSwitch the SLB belongs to.
+	// (String) ID of the vSwitch the SLB belongs to.
 	VswitchId *string `pulumi:"vswitchId"`
 }
 
@@ -224,22 +224,22 @@ func (o GetApplicationLoadBalancersResultOutput) ToGetApplicationLoadBalancersRe
 	return o
 }
 
-// The IP address that the SLB instance uses to provide services.
+// (String) The IP address that the SLB instance uses to provide services.
 func (o GetApplicationLoadBalancersResultOutput) Address() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetApplicationLoadBalancersResult) *string { return v.Address }).(pulumi.StringPtrOutput)
 }
 
-// The address ip version.
+// (String) The address ip version.
 func (o GetApplicationLoadBalancersResultOutput) AddressIpVersion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetApplicationLoadBalancersResult) *string { return v.AddressIpVersion }).(pulumi.StringPtrOutput)
 }
 
-// The address type.
+// (String) The address type.
 func (o GetApplicationLoadBalancersResultOutput) AddressType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetApplicationLoadBalancersResult) *string { return v.AddressType }).(pulumi.StringPtrOutput)
 }
 
-// A list of SLBs. Each element contains the following attributes:
+// A list of SLBs.
 func (o GetApplicationLoadBalancersResultOutput) Balancers() GetApplicationLoadBalancersBalancerArrayOutput {
 	return o.ApplyT(func(v GetApplicationLoadBalancersResult) []GetApplicationLoadBalancersBalancer { return v.Balancers }).(GetApplicationLoadBalancersBalancerArrayOutput)
 }
@@ -253,22 +253,22 @@ func (o GetApplicationLoadBalancersResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationLoadBalancersResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of slb IDs.
+// (List) A list of slb IDs.
 func (o GetApplicationLoadBalancersResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetApplicationLoadBalancersResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// The billing method of the Internet-facing SLB instance.
+// (String) The billing method of the Internet-facing SLB instance.
 func (o GetApplicationLoadBalancersResultOutput) InternetChargeType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetApplicationLoadBalancersResult) *string { return v.InternetChargeType }).(pulumi.StringPtrOutput)
 }
 
-// The name of the SLB.
+// (String) The name of the SLB.
 func (o GetApplicationLoadBalancersResultOutput) LoadBalancerName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetApplicationLoadBalancersResult) *string { return v.LoadBalancerName }).(pulumi.StringPtrOutput)
 }
 
-// Master availability zone of the SLBs.
+// (String) Master availability zone of the SLBs.
 func (o GetApplicationLoadBalancersResultOutput) MasterZoneId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetApplicationLoadBalancersResult) *string { return v.MasterZoneId }).(pulumi.StringPtrOutput)
 }
@@ -277,12 +277,12 @@ func (o GetApplicationLoadBalancersResultOutput) NameRegex() pulumi.StringPtrOut
 	return o.ApplyT(func(v GetApplicationLoadBalancersResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of slb names.
+// (List) A list of slb names.
 func (o GetApplicationLoadBalancersResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetApplicationLoadBalancersResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
 
-// Network type of the SLB. Possible values: `vpc` and `classic`.
+// (String) Network type of the SLB. Possible values: `vpc` and `classic`.
 func (o GetApplicationLoadBalancersResultOutput) NetworkType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetApplicationLoadBalancersResult) *string { return v.NetworkType }).(pulumi.StringPtrOutput)
 }
@@ -299,17 +299,17 @@ func (o GetApplicationLoadBalancersResultOutput) PageSize() pulumi.IntPtrOutput 
 	return o.ApplyT(func(v GetApplicationLoadBalancersResult) *int { return v.PageSize }).(pulumi.IntPtrOutput)
 }
 
-// The payment type of the SLB.
+// (String) The payment type of the SLB.
 func (o GetApplicationLoadBalancersResultOutput) PaymentType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetApplicationLoadBalancersResult) *string { return v.PaymentType }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the resource group.
+// (String) The ID of the resource group.
 func (o GetApplicationLoadBalancersResultOutput) ResourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetApplicationLoadBalancersResult) *string { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the Elastic Compute Service (ECS) instance that is specified as a backend server of the CLB instance.
+// (String) The ID of the Elastic Compute Service (ECS) instance that is specified as a backend server of the CLB instance.
 func (o GetApplicationLoadBalancersResultOutput) ServerId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetApplicationLoadBalancersResult) *string { return v.ServerId }).(pulumi.StringPtrOutput)
 }
@@ -318,24 +318,24 @@ func (o GetApplicationLoadBalancersResultOutput) ServerIntranetAddress() pulumi.
 	return o.ApplyT(func(v GetApplicationLoadBalancersResult) *string { return v.ServerIntranetAddress }).(pulumi.StringPtrOutput)
 }
 
-// Slave availability zone of the SLBs.
+// (String) Slave availability zone of the SLBs.
 func (o GetApplicationLoadBalancersResultOutput) SlaveZoneId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetApplicationLoadBalancersResult) *string { return v.SlaveZoneId }).(pulumi.StringPtrOutput)
 }
 
-// **Deprecated** It has been deprecated from v1.123.1 and replaced by `balancers`. Each element contains the following attributes:
+// (Deprecated) **Deprecated** It has been deprecated from v1.123.1 and replaced by `balancers`.
 //
 // Deprecated: Field 'slbs' has deprecated from v1.123.1 and replace by 'balancers'.
 func (o GetApplicationLoadBalancersResultOutput) Slbs() GetApplicationLoadBalancersSlbArrayOutput {
 	return o.ApplyT(func(v GetApplicationLoadBalancersResult) []GetApplicationLoadBalancersSlb { return v.Slbs }).(GetApplicationLoadBalancersSlbArrayOutput)
 }
 
-// SLB current status. Possible values: `inactive`, `active` and `locked`.
+// (String) SLB current status. Possible values: `inactive`, `active` and `locked`.
 func (o GetApplicationLoadBalancersResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetApplicationLoadBalancersResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// The tags of the SLB.
+// (Map) The tags of the SLB.
 func (o GetApplicationLoadBalancersResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetApplicationLoadBalancersResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
@@ -344,12 +344,12 @@ func (o GetApplicationLoadBalancersResultOutput) TotalCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetApplicationLoadBalancersResult) int { return v.TotalCount }).(pulumi.IntOutput)
 }
 
-// ID of the VPC the SLB belongs to.
+// (String) ID of the VPC the SLB belongs to.
 func (o GetApplicationLoadBalancersResultOutput) VpcId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetApplicationLoadBalancersResult) *string { return v.VpcId }).(pulumi.StringPtrOutput)
 }
 
-// ID of the vSwitch the SLB belongs to.
+// (String) ID of the vSwitch the SLB belongs to.
 func (o GetApplicationLoadBalancersResultOutput) VswitchId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetApplicationLoadBalancersResult) *string { return v.VswitchId }).(pulumi.StringPtrOutput)
 }

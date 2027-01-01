@@ -112,7 +112,7 @@ class TemplateService(pulumi.CustomResource):
         Quotas Template Service can be imported using the id, e.g.
 
         ```sh
-        $ terraform import alicloud_quotas_template_service.example 
+        $ terraform import alicloud_quotas_template_service.example
         ```
 
 
@@ -162,7 +162,7 @@ class TemplateService(pulumi.CustomResource):
         Quotas Template Service can be imported using the id, e.g.
 
         ```sh
-        $ terraform import alicloud_quotas_template_service.example 
+        $ terraform import alicloud_quotas_template_service.example
         ```
 
 

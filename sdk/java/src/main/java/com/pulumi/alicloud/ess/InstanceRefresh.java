@@ -155,6 +155,7 @@ import javax.annotation.Nullable;
  * }
  * }
  * </pre>
+ * 
  * ### Deleting `alicloud.ess.InstanceRefresh` or removing it from your configuration
  * 
  * The `alicloud.ess.InstanceRefresh` resource allows you to manage  `status = &#34;RollbackInProgress&#34;`  instance refresh, but Terraform cannot destroy it.

@@ -27,6 +27,8 @@ import javax.annotation.Nullable;
  * 
  * &gt; **NOTE:** Available since v1.198.0.
  * 
+ * &gt; **NOTE:** Destroying a `Subscription` instance fails with an error since v2.1.0. To destroy it, convert the instance to `PayAsYouGo` by setting `paymentType = &#34;PayAsYouGo&#34;` and re-applying, or unsubscribe it in the Alibaba Cloud console. To remove the instance from the state only, run `terraform state rm`.
+ * 
  * ## Example Usage
  * 
  * Because the generation time of the disaster recovery set is uncertain, the query backup set may not have a value, so the following examples may not be executed successfully in one run.
@@ -65,28 +67,28 @@ public class DdrInstance extends com.pulumi.resources.CustomResource {
         return this.acl;
     }
     /**
-     * Whether to renewal a DB instance automatically or not. It is valid when paymentType is `Subscription`. Default to `false`.
+     * Whether to renewal a DB instance automatically or not. It is valid when `paymentType` is `Subscription`. Default to `false`.
      * 
      */
     @Export(name="autoRenew", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> autoRenew;
 
     /**
-     * @return Whether to renewal a DB instance automatically or not. It is valid when paymentType is `Subscription`. Default to `false`.
+     * @return Whether to renewal a DB instance automatically or not. It is valid when `paymentType` is `Subscription`. Default to `false`.
      * 
      */
     public Output<Boolean> autoRenew() {
         return this.autoRenew;
     }
     /**
-     * Auto-renewal period of an instance, in the unit of the month. It is valid when paymentType is `Subscription`. Valid value:[1~12], Default to 1.
+     * Auto-renewal period of an instance, in the unit of the month. It is valid when `paymentType` is `Subscription`. Valid values: `1` to `12`. The default value is `1`.
      * 
      */
     @Export(name="autoRenewPeriod", refs={Integer.class}, tree="[0]")
     private Output<Integer> autoRenewPeriod;
 
     /**
-     * @return Auto-renewal period of an instance, in the unit of the month. It is valid when paymentType is `Subscription`. Valid value:[1~12], Default to 1.
+     * @return Auto-renewal period of an instance, in the unit of the month. It is valid when `paymentType` is `Subscription`. Valid values: `1` to `12`. The default value is `1`.
      * 
      */
     public Output<Integer> autoRenewPeriod() {
@@ -94,8 +96,8 @@ public class DdrInstance extends com.pulumi.resources.CustomResource {
     }
     /**
      * The upgrade method to use. Valid values:
-     * - Auto: Instances are automatically upgraded to a higher minor version.
-     * - Manual: Instances are forcibly upgraded to a higher minor version when the current version is unpublished.
+     * - `Auto`: Instances are automatically upgraded to a higher minor version.
+     * - `Manual`: Instances are forcibly upgraded to a higher minor version when the current version is unpublished.
      * 
      * See more [details and limitation](https://www.alibabacloud.com/help/doc-detail/123605.htm).
      * 
@@ -105,8 +107,8 @@ public class DdrInstance extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The upgrade method to use. Valid values:
-     * - Auto: Instances are automatically upgraded to a higher minor version.
-     * - Manual: Instances are forcibly upgraded to a higher minor version when the current version is unpublished.
+     * - `Auto`: Instances are automatically upgraded to a higher minor version.
+     * - `Manual`: Instances are forcibly upgraded to a higher minor version when the current version is unpublished.
      * 
      * See more [details and limitation](https://www.alibabacloud.com/help/doc-detail/123605.htm).
      * 
@@ -147,14 +149,14 @@ public class DdrInstance extends com.pulumi.resources.CustomResource {
         return this.caType;
     }
     /**
-     * The RDS edition of the instance.
+     * (String) The RDS edition of the instance.
      * 
      */
     @Export(name="category", refs={String.class}, tree="[0]")
     private Output<String> category;
 
     /**
-     * @return The RDS edition of the instance.
+     * @return (String) The RDS edition of the instance.
      * 
      */
     public Output<String> category() {
@@ -225,30 +227,32 @@ public class DdrInstance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.clientCrlEnabled);
     }
     /**
-     * RDS database connection string.
+     * (String) RDS database connection string.
      * 
      */
     @Export(name="connectionString", refs={String.class}, tree="[0]")
     private Output<String> connectionString;
 
     /**
-     * @return RDS database connection string.
+     * @return (String) RDS database connection string.
      * 
      */
     public Output<String> connectionString() {
         return this.connectionString;
     }
     /**
-     * The private connection string prefix. If you want to update public connection string prefix, please use resource alicloud.rds.Connection connection_prefix.
-     * &gt; **NOTE:** The prefix must be 8 to 64 characters in length and can contain letters, digits, and hyphens (-). It cannot contain Chinese characters and special characters ~!#%^&amp;*=+&#92;|{};:&#39;&#34;,&lt;&gt;/?
+     * The private connection string prefix. If you want to update public connection string prefix, please use resource `alicloud.rds.Connection` `connectionPrefix`.
+     * 
+     * &gt; **NOTE:** The prefix must be 8 to 64 characters in length and can contain letters, digits, and hyphens (-). It cannot contain Chinese characters and the special characters `~!#%^&amp;*=+|{};:&#39;&#34;,&lt;&gt;/?`
      * 
      */
     @Export(name="connectionStringPrefix", refs={String.class}, tree="[0]")
     private Output<String> connectionStringPrefix;
 
     /**
-     * @return The private connection string prefix. If you want to update public connection string prefix, please use resource alicloud.rds.Connection connection_prefix.
-     * &gt; **NOTE:** The prefix must be 8 to 64 characters in length and can contain letters, digits, and hyphens (-). It cannot contain Chinese characters and special characters ~!#%^&amp;*=+&#92;|{};:&#39;&#34;,&lt;&gt;/?
+     * @return The private connection string prefix. If you want to update public connection string prefix, please use resource `alicloud.rds.Connection` `connectionPrefix`.
+     * 
+     * &gt; **NOTE:** The prefix must be 8 to 64 characters in length and can contain letters, digits, and hyphens (-). It cannot contain Chinese characters and the special characters `~!#%^&amp;*=+|{};:&#39;&#34;,&lt;&gt;/?`
      * 
      */
     public Output<String> connectionStringPrefix() {
@@ -273,7 +277,7 @@ public class DdrInstance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.dbInstanceIpArrayAttribute);
     }
     /**
-     * The name of the IP address whitelist. Default value: Default.
+     * The name of the IP address whitelist. Default value: `Default`.
      * 
      * &gt; **NOTE:** A maximum of 200 IP address whitelists can be configured for each instance.
      * 
@@ -282,7 +286,7 @@ public class DdrInstance extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ String> dbInstanceIpArrayName;
 
     /**
-     * @return The name of the IP address whitelist. Default value: Default.
+     * @return The name of the IP address whitelist. Default value: `Default`.
      * 
      * &gt; **NOTE:** A maximum of 200 IP address whitelists can be configured for each instance.
      * 
@@ -292,13 +296,6 @@ public class DdrInstance extends com.pulumi.resources.CustomResource {
     }
     /**
      * The storage type of the instance. Valid values:
-     * - local_ssd: specifies to use local SSDs. This value is recommended.
-     * - cloud_ssd: specifies to use standard SSDs.
-     * - cloud_essd: specifies to use enhanced SSDs (ESSDs).
-     * - cloud_essd2: specifies to use enhanced SSDs (ESSDs).
-     * - cloud_essd3: specifies to use enhanced SSDs (ESSDs).
-     * 
-     * &gt; **NOTE:** You can specify the time zone when you create a primary instance. You cannot specify the time zone when you create a read-only instance. Read-only instances inherit the time zone of their primary instance. If you do not specify this parameter, the system assigns the default time zone of the region where the instance resides.
      * 
      */
     @Export(name="dbInstanceStorageType", refs={String.class}, tree="[0]")
@@ -306,13 +303,6 @@ public class DdrInstance extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The storage type of the instance. Valid values:
-     * - local_ssd: specifies to use local SSDs. This value is recommended.
-     * - cloud_ssd: specifies to use standard SSDs.
-     * - cloud_essd: specifies to use enhanced SSDs (ESSDs).
-     * - cloud_essd2: specifies to use enhanced SSDs (ESSDs).
-     * - cloud_essd3: specifies to use enhanced SSDs (ESSDs).
-     * 
-     * &gt; **NOTE:** You can specify the time zone when you create a primary instance. You cannot specify the time zone when you create a read-only instance. Read-only instances inherit the time zone of their primary instance. If you do not specify this parameter, the system assigns the default time zone of the region where the instance resides.
      * 
      */
     public Output<String> dbInstanceStorageType() {
@@ -341,18 +331,18 @@ public class DdrInstance extends com.pulumi.resources.CustomResource {
         return this.deletionProtection;
     }
     /**
-     * The method to update the engine version and change.  Default value: Immediate. Valid values:
+     * The method to update the engine version and change.  Default value: `Immediate`. Valid values:
      * - Immediate: The change immediately takes effect.
-     * - MaintainTime: The change takes effect during the specified maintenance window. For more information, see ModifyDBInstanceMaintainTime.
+     * - `MaintainTime`: The change takes effect during the specified maintenance window. For more information, see ModifyDBInstanceMaintainTime.
      * 
      */
     @Export(name="effectiveTime", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> effectiveTime;
 
     /**
-     * @return The method to update the engine version and change.  Default value: Immediate. Valid values:
+     * @return The method to update the engine version and change.  Default value: `Immediate`. Valid values:
      * - Immediate: The change immediately takes effect.
-     * - MaintainTime: The change takes effect during the specified maintenance window. For more information, see ModifyDBInstanceMaintainTime.
+     * - `MaintainTime`: The change takes effect during the specified maintenance window. For more information, see ModifyDBInstanceMaintainTime.
      * 
      */
     public Output<Optional<String>> effectiveTime() {
@@ -373,18 +363,22 @@ public class DdrInstance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.encryptionKey);
     }
     /**
-     * Database type. Value options: MySQL, SQLServer.
+     * Database type. Supported values:
+     * - `MySQL`: MySQL.
+     * - `SQLServer`: SQL Server.
      * 
-     * &gt; **NOTE:** When the &#39;EngineVersion&#39; changes, it can be used as the target database version for the large version upgrade of RDS for MySQL instance.
+     * &gt; **NOTE:** When the `EngineVersion` changes, it can be used as the target database version for the large version upgrade of RDS for MySQL instance.
      * 
      */
     @Export(name="engine", refs={String.class}, tree="[0]")
     private Output<String> engine;
 
     /**
-     * @return Database type. Value options: MySQL, SQLServer.
+     * @return Database type. Supported values:
+     * - `MySQL`: MySQL.
+     * - `SQLServer`: SQL Server.
      * 
-     * &gt; **NOTE:** When the &#39;EngineVersion&#39; changes, it can be used as the target database version for the large version upgrade of RDS for MySQL instance.
+     * &gt; **NOTE:** When the `EngineVersion` changes, it can be used as the target database version for the large version upgrade of RDS for MySQL instance.
      * 
      */
     public Output<String> engine() {
@@ -405,14 +399,14 @@ public class DdrInstance extends com.pulumi.resources.CustomResource {
         return this.engineVersion;
     }
     /**
-     * Set it to true to make some parameter efficient when modifying them. Default to false.
+     * Set it to true to make some parameter efficient when modifying them. Default to `false`.
      * 
      */
     @Export(name="forceRestart", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> forceRestart;
 
     /**
-     * @return Set it to true to make some parameter efficient when modifying them. Default to false.
+     * @return Set it to true to make some parameter efficient when modifying them. Default to `false`.
      * 
      */
     public Output<Boolean> forceRestart() {
@@ -437,9 +431,9 @@ public class DdrInstance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.freshWhiteListReadins);
     }
     /**
-     * The primary/secondary switchover mode of the instance. Default value: Auto. Valid values:
+     * The primary/secondary switchover mode of the instance. Default value: `Auto`. Valid values:
      * - Auto: The system automatically switches over services from the primary to secondary instances in the event of a fault.
-     * - Manual: You must manually switch over services from the primary to secondary instances in the event of a fault.
+     * - `Manual`: You must manually switch over services from the primary to secondary instances in the event of a fault.
      * 
      * &gt; **NOTE:** If you set this parameter to Manual, you must specify the ManualHATime parameter.
      * 
@@ -448,9 +442,9 @@ public class DdrInstance extends com.pulumi.resources.CustomResource {
     private Output<String> haConfig;
 
     /**
-     * @return The primary/secondary switchover mode of the instance. Default value: Auto. Valid values:
+     * @return The primary/secondary switchover mode of the instance. Default value: `Auto`. Valid values:
      * - Auto: The system automatically switches over services from the primary to secondary instances in the event of a fault.
-     * - Manual: You must manually switch over services from the primary to secondary instances in the event of a fault.
+     * - `Manual`: You must manually switch over services from the primary to secondary instances in the event of a fault.
      * 
      * &gt; **NOTE:** If you set this parameter to Manual, you must specify the ManualHATime parameter.
      * 
@@ -473,7 +467,7 @@ public class DdrInstance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.instanceName);
     }
     /**
-     * The storage capacity of the destination instance. Valid values: 5 to 2000. Unit: GB.
+     * The storage capacity of the destination instance. Valid values: `5` to `2000`. Unit: GB.
      * 
      * This value must be a multiple of 5 GB. For more information, see Primary ApsaraDB RDS instance types.
      * 
@@ -482,7 +476,7 @@ public class DdrInstance extends com.pulumi.resources.CustomResource {
     private Output<Integer> instanceStorage;
 
     /**
-     * @return The storage capacity of the destination instance. Valid values: 5 to 2000. Unit: GB.
+     * @return The storage capacity of the destination instance. Valid values: `5` to `2000`. Unit: GB.
      * 
      * This value must be a multiple of 5 GB. For more information, see Primary ApsaraDB RDS instance types.
      * 
@@ -541,34 +535,34 @@ public class DdrInstance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.manualHaTime);
     }
     /**
-     * The method that is used to modify the IP address whitelist. Default value: Cover. Valid values:
+     * The method that is used to modify the IP address whitelist. Default value: `Cover`. Valid values:
      * - Cover: Use the value of the SecurityIps parameter to overwrite the existing entries in the IP address whitelist.
-     * - Append: Add the IP addresses and CIDR blocks that are specified in the SecurityIps parameter to the IP address whitelist.
-     * - Delete: Delete IP addresses and CIDR blocks that are specified in the SecurityIps parameter from the IP address whitelist. You must retain at least one IP address or CIDR block.
+     * - `Append`: Add the IP addresses and CIDR blocks that are specified in the SecurityIps parameter to the IP address whitelist.
+     * - `Delete`: Delete IP addresses and CIDR blocks that are specified in the SecurityIps parameter from the IP address whitelist. You must retain at least one IP address or CIDR block.
      * 
      */
     @Export(name="modifyMode", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> modifyMode;
 
     /**
-     * @return The method that is used to modify the IP address whitelist. Default value: Cover. Valid values:
+     * @return The method that is used to modify the IP address whitelist. Default value: `Cover`. Valid values:
      * - Cover: Use the value of the SecurityIps parameter to overwrite the existing entries in the IP address whitelist.
-     * - Append: Add the IP addresses and CIDR blocks that are specified in the SecurityIps parameter to the IP address whitelist.
-     * - Delete: Delete IP addresses and CIDR blocks that are specified in the SecurityIps parameter from the IP address whitelist. You must retain at least one IP address or CIDR block.
+     * - `Append`: Add the IP addresses and CIDR blocks that are specified in the SecurityIps parameter to the IP address whitelist.
+     * - `Delete`: Delete IP addresses and CIDR blocks that are specified in the SecurityIps parameter from the IP address whitelist. You must retain at least one IP address or CIDR block.
      * 
      */
     public Output<Optional<String>> modifyMode() {
         return Codegen.optional(this.modifyMode);
     }
     /**
-     * The monitoring frequency in seconds. Valid values are 5, 60, 300. Defaults to 300.
+     * The monitoring frequency in seconds. Valid values are 5, 60, 300. Defaults to `300`.
      * 
      */
     @Export(name="monitoringPeriod", refs={Integer.class}, tree="[0]")
     private Output<Integer> monitoringPeriod;
 
     /**
-     * @return The monitoring frequency in seconds. Valid values are 5, 60, 300. Defaults to 300.
+     * @return The monitoring frequency in seconds. Valid values are 5, 60, 300. Defaults to `300`.
      * 
      */
     public Output<Integer> monitoringPeriod() {
@@ -603,7 +597,8 @@ public class DdrInstance extends com.pulumi.resources.CustomResource {
         return this.paymentType;
     }
     /**
-     * The duration that you will buy DB instance (in month). It is valid when paymentType is `Subscription`. Valid values: [1~9], 12, 24, 36.
+     * The duration that you will buy DB instance (in month). It is valid when `paymentType` is `Subscription`. Valid values: `1~9`, 12, 24, 36.
+     * 
      * &gt; **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
      * 
      */
@@ -611,7 +606,8 @@ public class DdrInstance extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ Integer> period;
 
     /**
-     * @return The duration that you will buy DB instance (in month). It is valid when paymentType is `Subscription`. Valid values: [1~9], 12, 24, 36.
+     * @return The duration that you will buy DB instance (in month). It is valid when `paymentType` is `Subscription`. Valid values: `1~9`, 12, 24, 36.
+     * 
      * &gt; **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
      * 
      */
@@ -633,14 +629,14 @@ public class DdrInstance extends com.pulumi.resources.CustomResource {
         return this.pgHbaConfs;
     }
     /**
-     * The private port of the database service. If you want to update public port, please use resource alicloud.rds.Connection port.
+     * The private port of the database service. If you want to update public port, please use resource `alicloud.rds.Connection` port.
      * 
      */
     @Export(name="port", refs={String.class}, tree="[0]")
     private Output<String> port;
 
     /**
-     * @return The private port of the database service. If you want to update public port, please use resource alicloud.rds.Connection port.
+     * @return The private port of the database service. If you want to update public port, please use resource `alicloud.rds.Connection` port.
      * 
      */
     public Output<String> port() {
@@ -662,9 +658,9 @@ public class DdrInstance extends com.pulumi.resources.CustomResource {
     }
     /**
      * The policy based on which ApsaraDB RDS retains archived backup files after the instance is released. Valid values:
-     * - None: No archived backup files are retained.
-     * - Lastest: Only the last archived backup file is retained.
-     * - All: All the archived backup files are retained.
+     * - `None`: No archived backup files are retained.
+     * - `Lastest`: Only the last archived backup file is retained.
+     * - `All`: All the archived backup files are retained.
      * 
      * &gt; **NOTE:** This parameter is supported only when the instance runs the MySQL database engine.
      * 
@@ -674,9 +670,9 @@ public class DdrInstance extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The policy based on which ApsaraDB RDS retains archived backup files after the instance is released. Valid values:
-     * - None: No archived backup files are retained.
-     * - Lastest: Only the last archived backup file is retained.
-     * - All: All the archived backup files are retained.
+     * - `None`: No archived backup files are retained.
+     * - `Lastest`: Only the last archived backup file is retained.
+     * - `All`: All the archived backup files are retained.
      * 
      * &gt; **NOTE:** This parameter is supported only when the instance runs the MySQL database engine.
      * 
@@ -736,8 +732,8 @@ public class DdrInstance extends com.pulumi.resources.CustomResource {
     }
     /**
      * The method that is used to restore data. Valid values:
-     * - BackupSet: Data is restored from a backup set. If you use this value, you must also specify the BackupSetID parameter.
-     * - BackupTime: restores data to a point in time. You must also specify the RestoreTime, SourceRegion, and SourceDBInstanceName parameters.
+     * - `BackupSet`: Data is restored from a backup set. If you use this value, you must also specify the BackupSetID parameter.
+     * - `BackupTime`: restores data to a point in time. You must also specify the RestoreTime, SourceRegion, and SourceDBInstanceName parameters.
      * 
      */
     @Export(name="restoreType", refs={String.class}, tree="[0]")
@@ -745,8 +741,8 @@ public class DdrInstance extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The method that is used to restore data. Valid values:
-     * - BackupSet: Data is restored from a backup set. If you use this value, you must also specify the BackupSetID parameter.
-     * - BackupTime: restores data to a point in time. You must also specify the RestoreTime, SourceRegion, and SourceDBInstanceName parameters.
+     * - `BackupSet`: Data is restored from a backup set. If you use this value, you must also specify the BackupSetID parameter.
+     * - `BackupTime`: restores data to a point in time. You must also specify the RestoreTime, SourceRegion, and SourceDBInstanceName parameters.
      * 
      */
     public Output<String> restoreType() {
@@ -781,14 +777,16 @@ public class DdrInstance extends com.pulumi.resources.CustomResource {
         return this.securityIpMode;
     }
     /**
-     * The type of IP address in the IP address whitelist.
+     * The type of IP address in the IP address whitelist. Supported values:
+     * - `IPv4`: IPv4 address (default). Only IPv4 is supported currently.
      * 
      */
     @Export(name="securityIpType", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> securityIpType;
 
     /**
-     * @return The type of IP address in the IP address whitelist.
+     * @return The type of IP address in the IP address whitelist. Supported values:
+     * - `IPv4`: IPv4 address (default). Only IPv4 is supported currently.
      * 
      */
     public Output<Optional<String>> securityIpType() {
@@ -907,14 +905,14 @@ public class DdrInstance extends com.pulumi.resources.CustomResource {
         return this.sslAction;
     }
     /**
-     * Status of the SSL feature. `Yes`: SSL is turned on; `No`: SSL is turned off.
+     * (String) Status of the SSL feature. `Yes`: SSL is turned on; `No`: SSL is turned off.
      * 
      */
     @Export(name="sslStatus", refs={String.class}, tree="[0]")
     private Output<String> sslStatus;
 
     /**
-     * @return Status of the SSL feature. `Yes`: SSL is turned on; `No`: SSL is turned off.
+     * @return (String) Status of the SSL feature. `Yes`: SSL is turned on; `No`: SSL is turned off.
      * 
      */
     public Output<String> sslStatus() {
@@ -922,8 +920,8 @@ public class DdrInstance extends com.pulumi.resources.CustomResource {
     }
     /**
      * Automatic storage space expansion switch. Valid values:
-     * - Enable
-     * - Disable
+     * - `Enable`
+     * - `Disable`
      * 
      * &gt; **NOTE:** This parameter only takes effect when the StorageAutoScale parameter is set to Enable.
      * 
@@ -933,8 +931,8 @@ public class DdrInstance extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Automatic storage space expansion switch. Valid values:
-     * - Enable
-     * - Disable
+     * - `Enable`
+     * - `Disable`
      * 
      * &gt; **NOTE:** This parameter only takes effect when the StorageAutoScale parameter is set to Enable.
      * 
@@ -1056,8 +1054,8 @@ public class DdrInstance extends com.pulumi.resources.CustomResource {
     }
     /**
      * The availability check method of the instance. Valid values:
-     * - **SHORT**: Alibaba Cloud uses short-lived connections to check the availability of the instance.
-     * - **LONG**: Alibaba Cloud uses persistent connections to check the availability of the instance.
+     * - `SHORT`: Alibaba Cloud uses short-lived connections to check the availability of the instance.
+     * - `LONG`: Alibaba Cloud uses persistent connections to check the availability of the instance.
      * 
      */
     @Export(name="tcpConnectionType", refs={String.class}, tree="[0]")
@@ -1065,22 +1063,22 @@ public class DdrInstance extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The availability check method of the instance. Valid values:
-     * - **SHORT**: Alibaba Cloud uses short-lived connections to check the availability of the instance.
-     * - **LONG**: Alibaba Cloud uses persistent connections to check the availability of the instance.
+     * - `SHORT`: Alibaba Cloud uses short-lived connections to check the availability of the instance.
+     * - `LONG`: Alibaba Cloud uses persistent connections to check the availability of the instance.
      * 
      */
     public Output<String> tcpConnectionType() {
         return this.tcpConnectionType;
     }
     /**
-     * The TDE(Transparent Data Encryption) status. See more [engine and engineVersion limitation](https://www.alibabacloud.com/help/zh/doc-detail/26256.htm).
+     * The TDE(Transparent Data Encryption) status. See more [engine and engineVersion limitation](https://www.alibabacloud.com/help/zh/doc-detail/26256.htm). Valid values: `Enabled`.
      * 
      */
     @Export(name="tdeStatus", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> tdeStatus;
 
     /**
-     * @return The TDE(Transparent Data Encryption) status. See more [engine and engineVersion limitation](https://www.alibabacloud.com/help/zh/doc-detail/26256.htm).
+     * @return The TDE(Transparent Data Encryption) status. See more [engine and engineVersion limitation](https://www.alibabacloud.com/help/zh/doc-detail/26256.htm). Valid values: `Enabled`.
      * 
      */
     public Output<Optional<String>> tdeStatus() {
@@ -1105,20 +1103,20 @@ public class DdrInstance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.upgradeDbInstanceKernelVersion);
     }
     /**
-     * The method to update the minor engine version. Default value: Immediate. It is valid only when `upgradeDbInstanceKernelVersion = true`. Valid values:
+     * The method to update the minor engine version. Default value: `Immediate`. It is valid only when `upgradeDbInstanceKernelVersion = true`. Valid values:
      * - Immediate: The minor engine version is immediately updated.
-     * - MaintainTime: The minor engine version is updated during the maintenance window. For more information about how to change the maintenance window, see ModifyDBInstanceMaintainTime.
-     * - SpecifyTime: The minor engine version is updated at the point in time you specify.
+     * - `MaintainTime`: The minor engine version is updated during the maintenance window. For more information about how to change the maintenance window, see ModifyDBInstanceMaintainTime.
+     * - `SpecifyTime`: The minor engine version is updated at the point in time you specify.
      * 
      */
     @Export(name="upgradeTime", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> upgradeTime;
 
     /**
-     * @return The method to update the minor engine version. Default value: Immediate. It is valid only when `upgradeDbInstanceKernelVersion = true`. Valid values:
+     * @return The method to update the minor engine version. Default value: `Immediate`. It is valid only when `upgradeDbInstanceKernelVersion = true`. Valid values:
      * - Immediate: The minor engine version is immediately updated.
-     * - MaintainTime: The minor engine version is updated during the maintenance window. For more information about how to change the maintenance window, see ModifyDBInstanceMaintainTime.
-     * - SpecifyTime: The minor engine version is updated at the point in time you specify.
+     * - `MaintainTime`: The minor engine version is updated during the maintenance window. For more information about how to change the maintenance window, see ModifyDBInstanceMaintainTime.
+     * - `SpecifyTime`: The minor engine version is updated at the point in time you specify.
      * 
      */
     public Output<Optional<String>> upgradeTime() {
@@ -1157,9 +1155,9 @@ public class DdrInstance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.vswitchId);
     }
     /**
-     * The network type of the IP address whitelist. Default value: MIX. Valid values:
-     * - Classic: classic network in enhanced whitelist mode
-     * - VPC: virtual private cloud (VPC) in enhanced whitelist mode
+     * The network type of the IP address whitelist. Default value: `MIX`. Valid values:
+     * - `Classic`: classic network in enhanced whitelist mode
+     * - `VPC`: virtual private cloud (VPC) in enhanced whitelist mode
      * - MIX: standard whitelist mode
      * 
      * &gt; **NOTE:** In standard whitelist mode, IP addresses and CIDR blocks can be added only to the default IP address whitelist. In enhanced whitelist mode, IP addresses and CIDR blocks can be added to both IP address whitelists of the classic network type and those of the VPC network type.
@@ -1169,9 +1167,9 @@ public class DdrInstance extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ String> whitelistNetworkType;
 
     /**
-     * @return The network type of the IP address whitelist. Default value: MIX. Valid values:
-     * - Classic: classic network in enhanced whitelist mode
-     * - VPC: virtual private cloud (VPC) in enhanced whitelist mode
+     * @return The network type of the IP address whitelist. Default value: `MIX`. Valid values:
+     * - `Classic`: classic network in enhanced whitelist mode
+     * - `VPC`: virtual private cloud (VPC) in enhanced whitelist mode
      * - MIX: standard whitelist mode
      * 
      * &gt; **NOTE:** In standard whitelist mode, IP addresses and CIDR blocks can be added only to the default IP address whitelist. In enhanced whitelist mode, IP addresses and CIDR blocks can be added to both IP address whitelists of the classic network type and those of the VPC network type.
@@ -1199,28 +1197,28 @@ public class DdrInstance extends com.pulumi.resources.CustomResource {
         return this.zoneId;
     }
     /**
-     * The region ID of the secondary instance if you create a secondary instance.
+     * (String) The region ID of the secondary instance if you create a secondary instance.
      * 
      */
     @Export(name="zoneIdSlaveA", refs={String.class}, tree="[0]")
     private Output<String> zoneIdSlaveA;
 
     /**
-     * @return The region ID of the secondary instance if you create a secondary instance.
+     * @return (String) The region ID of the secondary instance if you create a secondary instance.
      * 
      */
     public Output<String> zoneIdSlaveA() {
         return this.zoneIdSlaveA;
     }
     /**
-     * The region ID of the log instance if you create a log instance.
+     * (String) The region ID of the log instance if you create a log instance.
      * 
      */
     @Export(name="zoneIdSlaveB", refs={String.class}, tree="[0]")
     private Output<String> zoneIdSlaveB;
 
     /**
-     * @return The region ID of the log instance if you create a log instance.
+     * @return (String) The region ID of the log instance if you create a log instance.
      * 
      */
     public Output<String> zoneIdSlaveB() {

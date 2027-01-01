@@ -113,21 +113,21 @@ type GetDomainConfigsArgs struct {
 
 // A collection of values returned by getDomainConfigs.
 type GetDomainConfigsResult struct {
-	// The ID of the feature configuration.
+	// (String) The ID of the feature configuration.
 	ConfigId *string `pulumi:"configId"`
-	// A list of Domain Configs. Each element contains the following attributes:
+	// A list of Domain Configs.
 	Configs    []GetDomainConfigsConfig `pulumi:"configs"`
 	DomainName string                   `pulumi:"domainName"`
-	// The name of the feature.
+	// (String) The name of the feature.
 	FunctionName *string `pulumi:"functionName"`
 	// The provider-assigned unique ID for this managed resource.
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Domain Config names.
+	// (List) A list of Domain Config names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The status of the configuration.
+	// (String) The status of the configuration.
 	Status *string `pulumi:"status"`
 }
 
@@ -173,12 +173,12 @@ func (o GetDomainConfigsResultOutput) ToGetDomainConfigsResultOutputWithContext(
 	return o
 }
 
-// The ID of the feature configuration.
+// (String) The ID of the feature configuration.
 func (o GetDomainConfigsResultOutput) ConfigId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDomainConfigsResult) *string { return v.ConfigId }).(pulumi.StringPtrOutput)
 }
 
-// A list of Domain Configs. Each element contains the following attributes:
+// A list of Domain Configs.
 func (o GetDomainConfigsResultOutput) Configs() GetDomainConfigsConfigArrayOutput {
 	return o.ApplyT(func(v GetDomainConfigsResult) []GetDomainConfigsConfig { return v.Configs }).(GetDomainConfigsConfigArrayOutput)
 }
@@ -187,7 +187,7 @@ func (o GetDomainConfigsResultOutput) DomainName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainConfigsResult) string { return v.DomainName }).(pulumi.StringOutput)
 }
 
-// The name of the feature.
+// (String) The name of the feature.
 func (o GetDomainConfigsResultOutput) FunctionName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDomainConfigsResult) *string { return v.FunctionName }).(pulumi.StringPtrOutput)
 }
@@ -205,7 +205,7 @@ func (o GetDomainConfigsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDomainConfigsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Domain Config names.
+// (List) A list of Domain Config names.
 func (o GetDomainConfigsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDomainConfigsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -214,7 +214,7 @@ func (o GetDomainConfigsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDomainConfigsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The status of the configuration.
+// (String) The status of the configuration.
 func (o GetDomainConfigsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDomainConfigsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

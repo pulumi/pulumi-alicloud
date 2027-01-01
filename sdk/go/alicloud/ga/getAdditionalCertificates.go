@@ -72,14 +72,14 @@ type GetAdditionalCertificatesArgs struct {
 
 // A collection of values returned by getAdditionalCertificates.
 type GetAdditionalCertificatesResult struct {
-	// The ID of the GA instance.
+	// (String) The ID of the GA instance.
 	AcceleratorId string `pulumi:"acceleratorId"`
-	// A list of Ga Additional Certificates. Each element contains the following attributes:
+	// A list of Ga Additional Certificates.
 	Certificates []GetAdditionalCertificatesCertificate `pulumi:"certificates"`
 	// The provider-assigned unique ID for this managed resource.
 	Id  string   `pulumi:"id"`
 	Ids []string `pulumi:"ids"`
-	// The ID of the listener. Only HTTPS listeners support this parameter.
+	// (String) The ID of the listener. Only HTTPS listeners support this parameter.
 	ListenerId string  `pulumi:"listenerId"`
 	OutputFile *string `pulumi:"outputFile"`
 }
@@ -120,12 +120,12 @@ func (o GetAdditionalCertificatesResultOutput) ToGetAdditionalCertificatesResult
 	return o
 }
 
-// The ID of the GA instance.
+// (String) The ID of the GA instance.
 func (o GetAdditionalCertificatesResultOutput) AcceleratorId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAdditionalCertificatesResult) string { return v.AcceleratorId }).(pulumi.StringOutput)
 }
 
-// A list of Ga Additional Certificates. Each element contains the following attributes:
+// A list of Ga Additional Certificates.
 func (o GetAdditionalCertificatesResultOutput) Certificates() GetAdditionalCertificatesCertificateArrayOutput {
 	return o.ApplyT(func(v GetAdditionalCertificatesResult) []GetAdditionalCertificatesCertificate { return v.Certificates }).(GetAdditionalCertificatesCertificateArrayOutput)
 }
@@ -139,7 +139,7 @@ func (o GetAdditionalCertificatesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAdditionalCertificatesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// The ID of the listener. Only HTTPS listeners support this parameter.
+// (String) The ID of the listener. Only HTTPS listeners support this parameter.
 func (o GetAdditionalCertificatesResultOutput) ListenerId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAdditionalCertificatesResult) string { return v.ListenerId }).(pulumi.StringOutput)
 }

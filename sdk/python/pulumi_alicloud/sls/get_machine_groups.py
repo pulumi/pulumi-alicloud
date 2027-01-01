@@ -51,7 +51,7 @@ class GetMachineGroupsResult:
     @pulumi.getter(name="groupName")
     def group_name(self) -> Optional[_builtins.str]:
         """
-        Machine Group name
+        (String) Machine Group name
         """
         return pulumi.get(self, "group_name")
 
@@ -59,7 +59,7 @@ class GetMachineGroupsResult:
     @pulumi.getter
     def groups(self) -> Sequence['outputs.GetMachineGroupsGroupResult']:
         """
-        A list of Machine Group Entries. Each element contains the following attributes:
+        A list of Machine Group Entries.
         """
         return pulumi.get(self, "groups")
 
@@ -75,7 +75,7 @@ class GetMachineGroupsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Machine Group IDs.
+        (List) A list of Machine Group IDs.
         """
         return pulumi.get(self, "ids")
 

@@ -12,91 +12,25 @@ namespace Pulumi.AliCloud.Cen
     public static class GetTransitRouterRouteTableAssociations
     {
         /// <summary>
-        /// This data source provides CEN Transit Router Route Table Associations available to the user.[What is Cen Transit Router Route Table Associations](https://help.aliyun.com/document_detail/261243.html)
+        /// This data source provides CEN Transit Router Route Table Associations available to the user.[What is Cen Transit Router Route Table Associations](https://www.alibabacloud.com/help/doc-detail/261243.html)
         /// 
-        /// &gt; **NOTE:** Available in 1.126.0+
-        /// 
-        /// ## Example Usage
-        /// 
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using AliCloud = Pulumi.AliCloud;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     var @default = AliCloud.Cen.GetTransitRouterRouteTableAssociations.Invoke(new()
-        ///     {
-        ///         TransitRouterRouteTableId = "rtb-id1",
-        ///     });
-        /// 
-        ///     return new Dictionary&lt;string, object?&gt;
-        ///     {
-        ///         ["firstTransitRouterPeerAttachmentsTransitRouterAttachmentResourceType"] = @default.Apply(@default =&gt; @default.Apply(getTransitRouterRouteTableAssociationsResult =&gt; getTransitRouterRouteTableAssociationsResult.Associations[0]?.ResourceType)),
-        ///     };
-        /// });
-        /// ```
+        /// &gt; **NOTE:** Available since v1.126.0+
         /// </summary>
         public static Task<GetTransitRouterRouteTableAssociationsResult> InvokeAsync(GetTransitRouterRouteTableAssociationsArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetTransitRouterRouteTableAssociationsResult>("alicloud:cen/getTransitRouterRouteTableAssociations:getTransitRouterRouteTableAssociations", args ?? new GetTransitRouterRouteTableAssociationsArgs(), options.WithDefaults());
 
         /// <summary>
-        /// This data source provides CEN Transit Router Route Table Associations available to the user.[What is Cen Transit Router Route Table Associations](https://help.aliyun.com/document_detail/261243.html)
+        /// This data source provides CEN Transit Router Route Table Associations available to the user.[What is Cen Transit Router Route Table Associations](https://www.alibabacloud.com/help/doc-detail/261243.html)
         /// 
-        /// &gt; **NOTE:** Available in 1.126.0+
-        /// 
-        /// ## Example Usage
-        /// 
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using AliCloud = Pulumi.AliCloud;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     var @default = AliCloud.Cen.GetTransitRouterRouteTableAssociations.Invoke(new()
-        ///     {
-        ///         TransitRouterRouteTableId = "rtb-id1",
-        ///     });
-        /// 
-        ///     return new Dictionary&lt;string, object?&gt;
-        ///     {
-        ///         ["firstTransitRouterPeerAttachmentsTransitRouterAttachmentResourceType"] = @default.Apply(@default =&gt; @default.Apply(getTransitRouterRouteTableAssociationsResult =&gt; getTransitRouterRouteTableAssociationsResult.Associations[0]?.ResourceType)),
-        ///     };
-        /// });
-        /// ```
+        /// &gt; **NOTE:** Available since v1.126.0+
         /// </summary>
         public static Output<GetTransitRouterRouteTableAssociationsResult> Invoke(GetTransitRouterRouteTableAssociationsInvokeArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetTransitRouterRouteTableAssociationsResult>("alicloud:cen/getTransitRouterRouteTableAssociations:getTransitRouterRouteTableAssociations", args ?? new GetTransitRouterRouteTableAssociationsInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// This data source provides CEN Transit Router Route Table Associations available to the user.[What is Cen Transit Router Route Table Associations](https://help.aliyun.com/document_detail/261243.html)
+        /// This data source provides CEN Transit Router Route Table Associations available to the user.[What is Cen Transit Router Route Table Associations](https://www.alibabacloud.com/help/doc-detail/261243.html)
         /// 
-        /// &gt; **NOTE:** Available in 1.126.0+
-        /// 
-        /// ## Example Usage
-        /// 
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using AliCloud = Pulumi.AliCloud;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     var @default = AliCloud.Cen.GetTransitRouterRouteTableAssociations.Invoke(new()
-        ///     {
-        ///         TransitRouterRouteTableId = "rtb-id1",
-        ///     });
-        /// 
-        ///     return new Dictionary&lt;string, object?&gt;
-        ///     {
-        ///         ["firstTransitRouterPeerAttachmentsTransitRouterAttachmentResourceType"] = @default.Apply(@default =&gt; @default.Apply(getTransitRouterRouteTableAssociationsResult =&gt; getTransitRouterRouteTableAssociationsResult.Associations[0]?.ResourceType)),
-        ///     };
-        /// });
-        /// ```
+        /// &gt; **NOTE:** Available since v1.126.0+
         /// </summary>
         public static Output<GetTransitRouterRouteTableAssociationsResult> Invoke(GetTransitRouterRouteTableAssociationsInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetTransitRouterRouteTableAssociationsResult>("alicloud:cen/getTransitRouterRouteTableAssociations:getTransitRouterRouteTableAssociations", args ?? new GetTransitRouterRouteTableAssociationsInvokeArgs(), options.WithDefaults());
@@ -109,7 +43,7 @@ namespace Pulumi.AliCloud.Cen
         private List<string>? _ids;
 
         /// <summary>
-        /// A list of CEN Transit Router Route Table Association IDs.
+        /// A list of transit router attachment IDs.
         /// </summary>
         public List<string> Ids
         {
@@ -124,7 +58,7 @@ namespace Pulumi.AliCloud.Cen
         public string? OutputFile { get; set; }
 
         /// <summary>
-        /// The status of the route table, including `Active`, `Associating`, `Dissociating`.
+        /// The status of the association forwarding. Valid values: `Active`, `Associating`, `Dissociating`. The legacy values `Creating` and `Deleting` remain accepted for backward compatibility and never match an association.
         /// </summary>
         [Input("status")]
         public string? Status { get; set; }
@@ -146,7 +80,7 @@ namespace Pulumi.AliCloud.Cen
         /// * `VPC`: virtual private cloud (VPC)
         /// * `VBR`: virtual border router (VBR)
         /// * `TR`: transit router
-        /// * `VPN`: VPN attachment
+        /// * `VPN`: VPN connection
         /// </summary>
         [Input("transitRouterAttachmentResourceType")]
         public string? TransitRouterAttachmentResourceType { get; set; }
@@ -169,7 +103,7 @@ namespace Pulumi.AliCloud.Cen
         private InputList<string>? _ids;
 
         /// <summary>
-        /// A list of CEN Transit Router Route Table Association IDs.
+        /// A list of transit router attachment IDs.
         /// </summary>
         public InputList<string> Ids
         {
@@ -184,7 +118,7 @@ namespace Pulumi.AliCloud.Cen
         public Input<string>? OutputFile { get; set; }
 
         /// <summary>
-        /// The status of the route table, including `Active`, `Associating`, `Dissociating`.
+        /// The status of the association forwarding. Valid values: `Active`, `Associating`, `Dissociating`. The legacy values `Creating` and `Deleting` remain accepted for backward compatibility and never match an association.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -206,7 +140,7 @@ namespace Pulumi.AliCloud.Cen
         /// * `VPC`: virtual private cloud (VPC)
         /// * `VBR`: virtual border router (VBR)
         /// * `TR`: transit router
-        /// * `VPN`: VPN attachment
+        /// * `VPN`: VPN connection
         /// </summary>
         [Input("transitRouterAttachmentResourceType")]
         public Input<string>? TransitRouterAttachmentResourceType { get; set; }
@@ -228,7 +162,7 @@ namespace Pulumi.AliCloud.Cen
     public sealed class GetTransitRouterRouteTableAssociationsResult
     {
         /// <summary>
-        /// A list of CEN Transit Router Route Table Associations. Each element contains the following attributes:
+        /// (List) A list of CEN Transit Router Route Table Associations. See `Associations` below.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetTransitRouterRouteTableAssociationsAssociationResult> Associations;
         /// <summary>
@@ -236,22 +170,22 @@ namespace Pulumi.AliCloud.Cen
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of CEN Transit Router Route Table Association IDs.
+        /// (List) A list of transit router attachment IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? OutputFile;
         /// <summary>
-        /// The status of the route table.
+        /// (String) The status of the association forwarding. Valid values: `Active`, `Associating`, `Dissociating`, `Deleted`.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// ID of the transit router attachment.
+        /// (String) ID of the transit router attachment.
         /// </summary>
         public readonly string? TransitRouterAttachmentId;
         public readonly string? TransitRouterAttachmentResourceId;
         public readonly string? TransitRouterAttachmentResourceType;
         /// <summary>
-        /// ID of the transit router route table.
+        /// (String) ID of the transit router route table.
         /// </summary>
         public readonly string? TransitRouterRouteTableId;
 

@@ -91,15 +91,19 @@ export class PrometheusInstance extends pulumi.CustomResource {
      */
     declare public readonly archiveDuration: pulumi.Output<number | undefined>;
     /**
-     * The policy for password-free read access.
+     * The policy for password-free read access, as a JSON string. For example: `{"SourceIp":["192.168.1.0/24","172.168.2.22"],"SourceVpc":["vpc-xx1","vpc-xx2"]}`.
+     * - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free read access.
+     * - `SourceVpc`: A list of VPC IDs allowed for password-free read access.
      */
     declare public readonly authFreeReadPolicy: pulumi.Output<string | undefined>;
     /**
-     * The policy for password-free write access.
+     * The policy for password-free write access, as a JSON string. For example: `{"SourceIp":["192.168.1.0/24","172.168.2.22"],"SourceVpc":["vpc-xx1","vpc-xx2"]}`.
+     * - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free write access.
+     * - `SourceVpc`: A list of VPC IDs allowed for password-free write access.
      */
     declare public readonly authFreeWritePolicy: pulumi.Output<string | undefined>;
     /**
-     * Instance creation time, using UTC +0 time, in the format of yyyy-MM-ddTHH:mmZ.
+     * (String) Instance creation time, using UTC +0 time, in the format of yyyy-MM-ddTHH:mmZ.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -111,7 +115,7 @@ export class PrometheusInstance extends pulumi.CustomResource {
      */
     declare public readonly enableAuthFreeWrite: pulumi.Output<boolean | undefined>;
     /**
-     * Payment Type.
+     * (String) Payment Type.
      */
     declare public /*out*/ readonly paymentType: pulumi.Output<string>;
     /**
@@ -119,7 +123,7 @@ export class PrometheusInstance extends pulumi.CustomResource {
      */
     declare public readonly prometheusInstanceName: pulumi.Output<string>;
     /**
-     * The region ID of the resource.
+     * (String) The region ID of the resource.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
@@ -189,15 +193,19 @@ export interface PrometheusInstanceState {
      */
     archiveDuration?: pulumi.Input<number | undefined>;
     /**
-     * The policy for password-free read access.
+     * The policy for password-free read access, as a JSON string. For example: `{"SourceIp":["192.168.1.0/24","172.168.2.22"],"SourceVpc":["vpc-xx1","vpc-xx2"]}`.
+     * - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free read access.
+     * - `SourceVpc`: A list of VPC IDs allowed for password-free read access.
      */
     authFreeReadPolicy?: pulumi.Input<string | undefined>;
     /**
-     * The policy for password-free write access.
+     * The policy for password-free write access, as a JSON string. For example: `{"SourceIp":["192.168.1.0/24","172.168.2.22"],"SourceVpc":["vpc-xx1","vpc-xx2"]}`.
+     * - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free write access.
+     * - `SourceVpc`: A list of VPC IDs allowed for password-free write access.
      */
     authFreeWritePolicy?: pulumi.Input<string | undefined>;
     /**
-     * Instance creation time, using UTC +0 time, in the format of yyyy-MM-ddTHH:mmZ.
+     * (String) Instance creation time, using UTC +0 time, in the format of yyyy-MM-ddTHH:mmZ.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -209,7 +217,7 @@ export interface PrometheusInstanceState {
      */
     enableAuthFreeWrite?: pulumi.Input<boolean | undefined>;
     /**
-     * Payment Type.
+     * (String) Payment Type.
      */
     paymentType?: pulumi.Input<string | undefined>;
     /**
@@ -217,7 +225,7 @@ export interface PrometheusInstanceState {
      */
     prometheusInstanceName?: pulumi.Input<string | undefined>;
     /**
-     * The region ID of the resource.
+     * (String) The region ID of the resource.
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
@@ -239,11 +247,15 @@ export interface PrometheusInstanceArgs {
      */
     archiveDuration?: pulumi.Input<number | undefined>;
     /**
-     * The policy for password-free read access.
+     * The policy for password-free read access, as a JSON string. For example: `{"SourceIp":["192.168.1.0/24","172.168.2.22"],"SourceVpc":["vpc-xx1","vpc-xx2"]}`.
+     * - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free read access.
+     * - `SourceVpc`: A list of VPC IDs allowed for password-free read access.
      */
     authFreeReadPolicy?: pulumi.Input<string | undefined>;
     /**
-     * The policy for password-free write access.
+     * The policy for password-free write access, as a JSON string. For example: `{"SourceIp":["192.168.1.0/24","172.168.2.22"],"SourceVpc":["vpc-xx1","vpc-xx2"]}`.
+     * - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free write access.
+     * - `SourceVpc`: A list of VPC IDs allowed for password-free write access.
      */
     authFreeWritePolicy?: pulumi.Input<string | undefined>;
     /**

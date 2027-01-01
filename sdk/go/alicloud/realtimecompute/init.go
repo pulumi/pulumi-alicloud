@@ -21,6 +21,8 @@ func (m *module) Version() semver.Version {
 
 func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi.Resource, err error) {
 	switch typ {
+	case "alicloud:realtimecompute/customRole:CustomRole":
+		r = &CustomRole{}
 	case "alicloud:realtimecompute/deployment:Deployment":
 		r = &Deployment{}
 	case "alicloud:realtimecompute/job:Job":
@@ -33,6 +35,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &Variable{}
 	case "alicloud:realtimecompute/vvpInstance:VvpInstance":
 		r = &VvpInstance{}
+	case "alicloud:realtimecompute/vvpNamespace:VvpNamespace":
+		r = &VvpNamespace{}
 	default:
 		return nil, fmt.Errorf("unknown resource type: %s", typ)
 	}
@@ -46,6 +50,11 @@ func init() {
 	if err != nil {
 		version = semver.Version{Major: 1}
 	}
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"realtimecompute/customRole",
+		&module{version},
+	)
 	pulumi.RegisterResourceModule(
 		"alicloud",
 		"realtimecompute/deployment",
@@ -74,6 +83,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"alicloud",
 		"realtimecompute/vvpInstance",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"realtimecompute/vvpNamespace",
 		&module{version},
 	)
 }

@@ -131,15 +131,15 @@ import (
 type JdbcDataSource struct {
 	pulumi.CustomResourceState
 
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Data Source Description
 	DataSourceDescription pulumi.StringPtrOutput `pulumi:"dataSourceDescription"`
-	// The data source ID.
+	// (String) The data source ID.
 	DataSourceId pulumi.StringOutput `pulumi:"dataSourceId"`
 	// Data Source Name
 	DataSourceName pulumi.StringPtrOutput `pulumi:"dataSourceName"`
-	// Data Source Type
+	// The data source type. Supported values:
 	DataSourceType pulumi.StringPtrOutput `pulumi:"dataSourceType"`
 	// The instance ID.
 	DbInstanceId pulumi.StringOutput `pulumi:"dbInstanceId"`
@@ -149,7 +149,7 @@ type JdbcDataSource struct {
 	JdbcPassword pulumi.StringPtrOutput `pulumi:"jdbcPassword"`
 	// The name of the database account.
 	JdbcUserName pulumi.StringOutput `pulumi:"jdbcUserName"`
-	// Data Source Status
+	// (String) Data Source Status
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -189,15 +189,15 @@ func GetJdbcDataSource(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering JdbcDataSource resources.
 type jdbcDataSourceState struct {
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime *string `pulumi:"createTime"`
 	// Data Source Description
 	DataSourceDescription *string `pulumi:"dataSourceDescription"`
-	// The data source ID.
+	// (String) The data source ID.
 	DataSourceId *string `pulumi:"dataSourceId"`
 	// Data Source Name
 	DataSourceName *string `pulumi:"dataSourceName"`
-	// Data Source Type
+	// The data source type. Supported values:
 	DataSourceType *string `pulumi:"dataSourceType"`
 	// The instance ID.
 	DbInstanceId *string `pulumi:"dbInstanceId"`
@@ -207,20 +207,20 @@ type jdbcDataSourceState struct {
 	JdbcPassword *string `pulumi:"jdbcPassword"`
 	// The name of the database account.
 	JdbcUserName *string `pulumi:"jdbcUserName"`
-	// Data Source Status
+	// (String) Data Source Status
 	Status *string `pulumi:"status"`
 }
 
 type JdbcDataSourceState struct {
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringPtrInput
 	// Data Source Description
 	DataSourceDescription pulumi.StringPtrInput
-	// The data source ID.
+	// (String) The data source ID.
 	DataSourceId pulumi.StringPtrInput
 	// Data Source Name
 	DataSourceName pulumi.StringPtrInput
-	// Data Source Type
+	// The data source type. Supported values:
 	DataSourceType pulumi.StringPtrInput
 	// The instance ID.
 	DbInstanceId pulumi.StringPtrInput
@@ -230,7 +230,7 @@ type JdbcDataSourceState struct {
 	JdbcPassword pulumi.StringPtrInput
 	// The name of the database account.
 	JdbcUserName pulumi.StringPtrInput
-	// Data Source Status
+	// (String) Data Source Status
 	Status pulumi.StringPtrInput
 }
 
@@ -249,7 +249,7 @@ type jdbcDataSourceArgs struct {
 	DataSourceDescription *string `pulumi:"dataSourceDescription"`
 	// Data Source Name
 	DataSourceName *string `pulumi:"dataSourceName"`
-	// Data Source Type
+	// The data source type. Supported values:
 	DataSourceType *string `pulumi:"dataSourceType"`
 	// The instance ID.
 	DbInstanceId string `pulumi:"dbInstanceId"`
@@ -267,7 +267,7 @@ type JdbcDataSourceArgs struct {
 	DataSourceDescription pulumi.StringPtrInput
 	// Data Source Name
 	DataSourceName pulumi.StringPtrInput
-	// Data Source Type
+	// The data source type. Supported values:
 	DataSourceType pulumi.StringPtrInput
 	// The instance ID.
 	DbInstanceId pulumi.StringInput
@@ -366,7 +366,7 @@ func (o JdbcDataSourceOutput) ToJdbcDataSourceOutputWithContext(ctx context.Cont
 	return o
 }
 
-// The creation time of the resource
+// (String) The creation time of the resource
 func (o JdbcDataSourceOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *JdbcDataSource) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -376,7 +376,7 @@ func (o JdbcDataSourceOutput) DataSourceDescription() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *JdbcDataSource) pulumi.StringPtrOutput { return v.DataSourceDescription }).(pulumi.StringPtrOutput)
 }
 
-// The data source ID.
+// (String) The data source ID.
 func (o JdbcDataSourceOutput) DataSourceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *JdbcDataSource) pulumi.StringOutput { return v.DataSourceId }).(pulumi.StringOutput)
 }
@@ -386,7 +386,7 @@ func (o JdbcDataSourceOutput) DataSourceName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *JdbcDataSource) pulumi.StringPtrOutput { return v.DataSourceName }).(pulumi.StringPtrOutput)
 }
 
-// Data Source Type
+// The data source type. Supported values:
 func (o JdbcDataSourceOutput) DataSourceType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *JdbcDataSource) pulumi.StringPtrOutput { return v.DataSourceType }).(pulumi.StringPtrOutput)
 }
@@ -411,7 +411,7 @@ func (o JdbcDataSourceOutput) JdbcUserName() pulumi.StringOutput {
 	return o.ApplyT(func(v *JdbcDataSource) pulumi.StringOutput { return v.JdbcUserName }).(pulumi.StringOutput)
 }
 
-// Data Source Status
+// (String) Data Source Status
 func (o JdbcDataSourceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *JdbcDataSource) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

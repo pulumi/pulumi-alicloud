@@ -61,18 +61,21 @@ import (
 type MscSubSubscription struct {
 	pulumi.CustomResourceState
 
-	// The channel the Subscription.
+	// (String) The channel the Subscription.
 	Channel pulumi.StringOutput `pulumi:"channel"`
 	// The ids of subscribed contacts.
-	// **NOTE:** There is a potential diff error because of the order of `contactIds` values indefinite.
+	//
+	// > **NOTE:** There is a potential diff error because of the order of `contactIds` values indefinite.
 	// So, from version 1.161.0, `contactIds` type has been updated as `set` from `list`,
 	// and you can use tolist to convert it to a list.
 	ContactIds pulumi.StringArrayOutput `pulumi:"contactIds"`
-	// The description of the Subscription.
+	// (String) The description of the Subscription.
 	Description pulumi.StringOutput `pulumi:"description"`
 	// The status of email subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
 	EmailStatus pulumi.IntPtrOutput `pulumi:"emailStatus"`
-	// The name of the Subscription. **NOTE:**  You should use the `getMscSubSubscriptions` to query the available subscription item name.
+	// The name of the Subscription.
+	//
+	// > **NOTE:** You should use the `getMscSubSubscriptions` to query the available subscription item name.
 	ItemName pulumi.StringOutput `pulumi:"itemName"`
 	// The status of pmsg subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
 	PmsgStatus pulumi.IntPtrOutput `pulumi:"pmsgStatus"`
@@ -119,18 +122,21 @@ func GetMscSubSubscription(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering MscSubSubscription resources.
 type mscSubSubscriptionState struct {
-	// The channel the Subscription.
+	// (String) The channel the Subscription.
 	Channel *string `pulumi:"channel"`
 	// The ids of subscribed contacts.
-	// **NOTE:** There is a potential diff error because of the order of `contactIds` values indefinite.
+	//
+	// > **NOTE:** There is a potential diff error because of the order of `contactIds` values indefinite.
 	// So, from version 1.161.0, `contactIds` type has been updated as `set` from `list`,
 	// and you can use tolist to convert it to a list.
 	ContactIds []string `pulumi:"contactIds"`
-	// The description of the Subscription.
+	// (String) The description of the Subscription.
 	Description *string `pulumi:"description"`
 	// The status of email subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
 	EmailStatus *int `pulumi:"emailStatus"`
-	// The name of the Subscription. **NOTE:**  You should use the `getMscSubSubscriptions` to query the available subscription item name.
+	// The name of the Subscription.
+	//
+	// > **NOTE:** You should use the `getMscSubSubscriptions` to query the available subscription item name.
 	ItemName *string `pulumi:"itemName"`
 	// The status of pmsg subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
 	PmsgStatus *int `pulumi:"pmsgStatus"`
@@ -145,18 +151,21 @@ type mscSubSubscriptionState struct {
 }
 
 type MscSubSubscriptionState struct {
-	// The channel the Subscription.
+	// (String) The channel the Subscription.
 	Channel pulumi.StringPtrInput
 	// The ids of subscribed contacts.
-	// **NOTE:** There is a potential diff error because of the order of `contactIds` values indefinite.
+	//
+	// > **NOTE:** There is a potential diff error because of the order of `contactIds` values indefinite.
 	// So, from version 1.161.0, `contactIds` type has been updated as `set` from `list`,
 	// and you can use tolist to convert it to a list.
 	ContactIds pulumi.StringArrayInput
-	// The description of the Subscription.
+	// (String) The description of the Subscription.
 	Description pulumi.StringPtrInput
 	// The status of email subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
 	EmailStatus pulumi.IntPtrInput
-	// The name of the Subscription. **NOTE:**  You should use the `getMscSubSubscriptions` to query the available subscription item name.
+	// The name of the Subscription.
+	//
+	// > **NOTE:** You should use the `getMscSubSubscriptions` to query the available subscription item name.
 	ItemName pulumi.StringPtrInput
 	// The status of pmsg subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
 	PmsgStatus pulumi.IntPtrInput
@@ -182,13 +191,16 @@ func MscSubSubscriptionExists(ctx *pulumi.Context,
 
 type mscSubSubscriptionArgs struct {
 	// The ids of subscribed contacts.
-	// **NOTE:** There is a potential diff error because of the order of `contactIds` values indefinite.
+	//
+	// > **NOTE:** There is a potential diff error because of the order of `contactIds` values indefinite.
 	// So, from version 1.161.0, `contactIds` type has been updated as `set` from `list`,
 	// and you can use tolist to convert it to a list.
 	ContactIds []string `pulumi:"contactIds"`
 	// The status of email subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
 	EmailStatus *int `pulumi:"emailStatus"`
-	// The name of the Subscription. **NOTE:**  You should use the `getMscSubSubscriptions` to query the available subscription item name.
+	// The name of the Subscription.
+	//
+	// > **NOTE:** You should use the `getMscSubSubscriptions` to query the available subscription item name.
 	ItemName string `pulumi:"itemName"`
 	// The status of pmsg subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
 	PmsgStatus *int `pulumi:"pmsgStatus"`
@@ -205,13 +217,16 @@ type mscSubSubscriptionArgs struct {
 // The set of arguments for constructing a MscSubSubscription resource.
 type MscSubSubscriptionArgs struct {
 	// The ids of subscribed contacts.
-	// **NOTE:** There is a potential diff error because of the order of `contactIds` values indefinite.
+	//
+	// > **NOTE:** There is a potential diff error because of the order of `contactIds` values indefinite.
 	// So, from version 1.161.0, `contactIds` type has been updated as `set` from `list`,
 	// and you can use tolist to convert it to a list.
 	ContactIds pulumi.StringArrayInput
 	// The status of email subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
 	EmailStatus pulumi.IntPtrInput
-	// The name of the Subscription. **NOTE:**  You should use the `getMscSubSubscriptions` to query the available subscription item name.
+	// The name of the Subscription.
+	//
+	// > **NOTE:** You should use the `getMscSubSubscriptions` to query the available subscription item name.
 	ItemName pulumi.StringInput
 	// The status of pmsg subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
 	PmsgStatus pulumi.IntPtrInput
@@ -312,20 +327,21 @@ func (o MscSubSubscriptionOutput) ToMscSubSubscriptionOutputWithContext(ctx cont
 	return o
 }
 
-// The channel the Subscription.
+// (String) The channel the Subscription.
 func (o MscSubSubscriptionOutput) Channel() pulumi.StringOutput {
 	return o.ApplyT(func(v *MscSubSubscription) pulumi.StringOutput { return v.Channel }).(pulumi.StringOutput)
 }
 
 // The ids of subscribed contacts.
-// **NOTE:** There is a potential diff error because of the order of `contactIds` values indefinite.
+//
+// > **NOTE:** There is a potential diff error because of the order of `contactIds` values indefinite.
 // So, from version 1.161.0, `contactIds` type has been updated as `set` from `list`,
 // and you can use tolist to convert it to a list.
 func (o MscSubSubscriptionOutput) ContactIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *MscSubSubscription) pulumi.StringArrayOutput { return v.ContactIds }).(pulumi.StringArrayOutput)
 }
 
-// The description of the Subscription.
+// (String) The description of the Subscription.
 func (o MscSubSubscriptionOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v *MscSubSubscription) pulumi.StringOutput { return v.Description }).(pulumi.StringOutput)
 }
@@ -335,7 +351,9 @@ func (o MscSubSubscriptionOutput) EmailStatus() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *MscSubSubscription) pulumi.IntPtrOutput { return v.EmailStatus }).(pulumi.IntPtrOutput)
 }
 
-// The name of the Subscription. **NOTE:**  You should use the `getMscSubSubscriptions` to query the available subscription item name.
+// The name of the Subscription.
+//
+// > **NOTE:** You should use the `getMscSubSubscriptions` to query the available subscription item name.
 func (o MscSubSubscriptionOutput) ItemName() pulumi.StringOutput {
 	return o.ApplyT(func(v *MscSubSubscription) pulumi.StringOutput { return v.ItemName }).(pulumi.StringOutput)
 }

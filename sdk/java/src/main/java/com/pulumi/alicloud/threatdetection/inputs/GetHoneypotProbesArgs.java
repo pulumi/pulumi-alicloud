@@ -92,22 +92,30 @@ public final class GetHoneypotProbesArgs extends com.pulumi.resources.InvokeArgs
         return Optional.ofNullable(this.outputFile);
     }
 
+    /**
+     * The status of the honeypot probe. Supported values:
+     * 
+     */
     @Import(name="probeStatus")
     private @Nullable Output<String> probeStatus;
 
+    /**
+     * @return The status of the honeypot probe. Supported values:
+     * 
+     */
     public Optional<Output<String>> probeStatus() {
         return Optional.ofNullable(this.probeStatus);
     }
 
     /**
-     * Probe type
+     * The probe type. Supported values:
      * 
      */
     @Import(name="probeType")
     private @Nullable Output<String> probeType;
 
     /**
-     * @return Probe type
+     * @return The probe type. Supported values:
      * 
      */
     public Optional<Output<String>> probeType() {
@@ -259,17 +267,29 @@ public final class GetHoneypotProbesArgs extends com.pulumi.resources.InvokeArgs
             return outputFile(Output.of(outputFile));
         }
 
+        /**
+         * @param probeStatus The status of the honeypot probe. Supported values:
+         * 
+         * @return builder
+         * 
+         */
         public Builder probeStatus(@Nullable Output<String> probeStatus) {
             $.probeStatus = probeStatus;
             return this;
         }
 
+        /**
+         * @param probeStatus The status of the honeypot probe. Supported values:
+         * 
+         * @return builder
+         * 
+         */
         public Builder probeStatus(String probeStatus) {
             return probeStatus(Output.of(probeStatus));
         }
 
         /**
-         * @param probeType Probe type
+         * @param probeType The probe type. Supported values:
          * 
          * @return builder
          * 
@@ -280,7 +300,7 @@ public final class GetHoneypotProbesArgs extends com.pulumi.resources.InvokeArgs
         }
 
         /**
-         * @param probeType Probe type
+         * @param probeType The probe type. Supported values:
          * 
          * @return builder
          * 

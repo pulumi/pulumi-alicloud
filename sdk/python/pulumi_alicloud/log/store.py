@@ -40,21 +40,21 @@ class StoreArgs:
         """
         The set of arguments for constructing a Store resource.
 
-        :param pulumi.Input[_builtins.bool] append_meta: Determines whether to append log meta automatically. The meta includes log receive time and client IP address. Default to `true`.
+        :param pulumi.Input[_builtins.bool] append_meta: Whether to append the log receive time and client IP address to logs. Defaults to `true`.
         :param pulumi.Input[_builtins.bool] auto_split: Determines whether to automatically split a shard. Default to `false`.
         :param pulumi.Input[_builtins.bool] enable_web_tracking: Whether open webtracking. webtracking network tracing, support the collection of HTML log, H5, Ios and android platforms.
-        :param pulumi.Input['StoreEncryptConfArgs'] encrypt_conf: Encrypted storage of data, providing data static protection capability, encrypt_conf can be updated since 1.188.0 (only enable change is supported when updating logstore). See `encrypt_conf` below.
-        :param pulumi.Input[_builtins.int] hot_ttl: The ttl of hot storage. Default to 30, at least 30, hot storage ttl must be less than ttl.
+        :param pulumi.Input['StoreEncryptConfArgs'] encrypt_conf: Encrypted storage of data, providing data static protection capability, `encrypt_conf` can be updated since 1.188.0 (only enable change is supported when updating logstore). See `encrypt_conf` below.
+        :param pulumi.Input[_builtins.int] hot_ttl: The ttl of hot storage. Default to `30`, at least 30, hot storage ttl must be less than ttl.
         :param pulumi.Input[_builtins.int] infrequent_access_ttl: Low frequency storage time
         :param pulumi.Input[_builtins.str] logstore_name: The log store, which is unique in the same project. You need to specify one of the attributes: `logstore_name`, `name`.
         :param pulumi.Input[_builtins.int] max_split_shard_count: The maximum number of shards for automatic split, which is in the range of 1 to 256. You must specify this parameter when autoSplit is true.
         :param pulumi.Input[_builtins.str] metering_mode: Metering mode. The default metering mode of ChargeByFunction, ChargeByDataIngest traffic mode.
         :param pulumi.Input[_builtins.str] mode: The mode of storage. Default to `standard`, must be `standard` or `query`, `lite`.
-        :param pulumi.Input[_builtins.str] name: . Field 'name' has been deprecated from provider version 1.215.0. New field 'logstore_name' instead.
-        :param pulumi.Input[_builtins.str] project: . Field 'project' has been deprecated from provider version 1.215.0. New field 'project_name' instead.
+        :param pulumi.Input[_builtins.str] name: . Field `name` has been deprecated from provider version 1.215.0. New field `logstore_name` instead.
+        :param pulumi.Input[_builtins.str] project: . Field `project` has been deprecated from provider version 1.215.0. New field `project_name` instead.
         :param pulumi.Input[_builtins.str] project_name: The project name to the log store belongs. You need to specify one of the attributes: `project_name`, `project`.
-        :param pulumi.Input[_builtins.int] retention_period: The data retention time (in days). Valid values: [1-3650]. Default to 30. Log store data will be stored permanently when the value is 3650.
-        :param pulumi.Input[_builtins.int] shard_count: The number of shards in this log store. Default to 2. You can modify it by "Split" or "Merge" operations. [Refer to details](https://www.alibabacloud.com/help/zh/sls/product-overview/shard).
+        :param pulumi.Input[_builtins.int] retention_period: The data retention period in days. Valid values: `1` to `3650`. Defaults to `30`. A value of `3650` retains data permanently.
+        :param pulumi.Input[_builtins.int] shard_count: The initial number of shards. Defaults to `2`. Use the [shard split or merge operations](https://www.alibabacloud.com/help/zh/sls/product-overview/shard) to change the shard count.
         :param pulumi.Input[_builtins.str] telemetry_type: Determines whether store type is metric. `Metrics` means metric store, empty means log store.
                
                The following arguments will be discarded. Please use new fields as soon as possible:
@@ -102,7 +102,7 @@ class StoreArgs:
     @pulumi.getter(name="appendMeta")
     def append_meta(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Determines whether to append log meta automatically. The meta includes log receive time and client IP address. Default to `true`.
+        Whether to append the log receive time and client IP address to logs. Defaults to `true`.
         """
         return pulumi.get(self, "append_meta")
 
@@ -138,7 +138,7 @@ class StoreArgs:
     @pulumi.getter(name="encryptConf")
     def encrypt_conf(self) -> pulumi.Input[Optional['StoreEncryptConfArgs']]:
         """
-        Encrypted storage of data, providing data static protection capability, encrypt_conf can be updated since 1.188.0 (only enable change is supported when updating logstore). See `encrypt_conf` below.
+        Encrypted storage of data, providing data static protection capability, `encrypt_conf` can be updated since 1.188.0 (only enable change is supported when updating logstore). See `encrypt_conf` below.
         """
         return pulumi.get(self, "encrypt_conf")
 
@@ -150,7 +150,7 @@ class StoreArgs:
     @pulumi.getter(name="hotTtl")
     def hot_ttl(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The ttl of hot storage. Default to 30, at least 30, hot storage ttl must be less than ttl.
+        The ttl of hot storage. Default to `30`, at least 30, hot storage ttl must be less than ttl.
         """
         return pulumi.get(self, "hot_ttl")
 
@@ -223,7 +223,7 @@ class StoreArgs:
     @_utilities.deprecated("""Field 'name' has been deprecated since provider version 1.215.0. New field 'logstore_name' instead.""")
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        . Field 'name' has been deprecated from provider version 1.215.0. New field 'logstore_name' instead.
+        . Field `name` has been deprecated from provider version 1.215.0. New field `logstore_name` instead.
         """
         return pulumi.get(self, "name")
 
@@ -236,7 +236,7 @@ class StoreArgs:
     @_utilities.deprecated("""Field 'project' has been deprecated since provider version 1.215.0. New field 'project_name' instead.""")
     def project(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        . Field 'project' has been deprecated from provider version 1.215.0. New field 'project_name' instead.
+        . Field `project` has been deprecated from provider version 1.215.0. New field `project_name` instead.
         """
         return pulumi.get(self, "project")
 
@@ -260,7 +260,7 @@ class StoreArgs:
     @pulumi.getter(name="retentionPeriod")
     def retention_period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The data retention time (in days). Valid values: [1-3650]. Default to 30. Log store data will be stored permanently when the value is 3650.
+        The data retention period in days. Valid values: `1` to `3650`. Defaults to `30`. A value of `3650` retains data permanently.
         """
         return pulumi.get(self, "retention_period")
 
@@ -272,7 +272,7 @@ class StoreArgs:
     @pulumi.getter(name="shardCount")
     def shard_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of shards in this log store. Default to 2. You can modify it by "Split" or "Merge" operations. [Refer to details](https://www.alibabacloud.com/help/zh/sls/product-overview/shard).
+        The initial number of shards. Defaults to `2`. Use the [shard split or merge operations](https://www.alibabacloud.com/help/zh/sls/product-overview/shard) to change the shard count.
         """
         return pulumi.get(self, "shard_count")
 
@@ -319,22 +319,22 @@ class _StoreState:
         """
         Input properties used for looking up and filtering Store resources.
 
-        :param pulumi.Input[_builtins.bool] append_meta: Determines whether to append log meta automatically. The meta includes log receive time and client IP address. Default to `true`.
+        :param pulumi.Input[_builtins.bool] append_meta: Whether to append the log receive time and client IP address to logs. Defaults to `true`.
         :param pulumi.Input[_builtins.bool] auto_split: Determines whether to automatically split a shard. Default to `false`.
-        :param pulumi.Input[_builtins.int] create_time: Log library creation time. Unix timestamp format that represents the number of seconds from 1970-1-1 00:00:00 UTC calculation.
+        :param pulumi.Input[_builtins.int] create_time: (Int) Log library creation time. Unix timestamp format that represents the number of seconds from 1970-1-1 00:00:00 UTC calculation.
         :param pulumi.Input[_builtins.bool] enable_web_tracking: Whether open webtracking. webtracking network tracing, support the collection of HTML log, H5, Ios and android platforms.
-        :param pulumi.Input['StoreEncryptConfArgs'] encrypt_conf: Encrypted storage of data, providing data static protection capability, encrypt_conf can be updated since 1.188.0 (only enable change is supported when updating logstore). See `encrypt_conf` below.
-        :param pulumi.Input[_builtins.int] hot_ttl: The ttl of hot storage. Default to 30, at least 30, hot storage ttl must be less than ttl.
+        :param pulumi.Input['StoreEncryptConfArgs'] encrypt_conf: Encrypted storage of data, providing data static protection capability, `encrypt_conf` can be updated since 1.188.0 (only enable change is supported when updating logstore). See `encrypt_conf` below.
+        :param pulumi.Input[_builtins.int] hot_ttl: The ttl of hot storage. Default to `30`, at least 30, hot storage ttl must be less than ttl.
         :param pulumi.Input[_builtins.int] infrequent_access_ttl: Low frequency storage time
         :param pulumi.Input[_builtins.str] logstore_name: The log store, which is unique in the same project. You need to specify one of the attributes: `logstore_name`, `name`.
         :param pulumi.Input[_builtins.int] max_split_shard_count: The maximum number of shards for automatic split, which is in the range of 1 to 256. You must specify this parameter when autoSplit is true.
         :param pulumi.Input[_builtins.str] metering_mode: Metering mode. The default metering mode of ChargeByFunction, ChargeByDataIngest traffic mode.
         :param pulumi.Input[_builtins.str] mode: The mode of storage. Default to `standard`, must be `standard` or `query`, `lite`.
-        :param pulumi.Input[_builtins.str] name: . Field 'name' has been deprecated from provider version 1.215.0. New field 'logstore_name' instead.
-        :param pulumi.Input[_builtins.str] project: . Field 'project' has been deprecated from provider version 1.215.0. New field 'project_name' instead.
+        :param pulumi.Input[_builtins.str] name: . Field `name` has been deprecated from provider version 1.215.0. New field `logstore_name` instead.
+        :param pulumi.Input[_builtins.str] project: . Field `project` has been deprecated from provider version 1.215.0. New field `project_name` instead.
         :param pulumi.Input[_builtins.str] project_name: The project name to the log store belongs. You need to specify one of the attributes: `project_name`, `project`.
-        :param pulumi.Input[_builtins.int] retention_period: The data retention time (in days). Valid values: [1-3650]. Default to 30. Log store data will be stored permanently when the value is 3650.
-        :param pulumi.Input[_builtins.int] shard_count: The number of shards in this log store. Default to 2. You can modify it by "Split" or "Merge" operations. [Refer to details](https://www.alibabacloud.com/help/zh/sls/product-overview/shard).
+        :param pulumi.Input[_builtins.int] retention_period: The data retention period in days. Valid values: `1` to `3650`. Defaults to `30`. A value of `3650` retains data permanently.
+        :param pulumi.Input[_builtins.int] shard_count: The initial number of shards. Defaults to `2`. Use the [shard split or merge operations](https://www.alibabacloud.com/help/zh/sls/product-overview/shard) to change the shard count.
         :param pulumi.Input[Sequence[pulumi.Input['StoreShardArgs']]] shards: The shard attribute.
         :param pulumi.Input[_builtins.str] telemetry_type: Determines whether store type is metric. `Metrics` means metric store, empty means log store.
                
@@ -387,7 +387,7 @@ class _StoreState:
     @pulumi.getter(name="appendMeta")
     def append_meta(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Determines whether to append log meta automatically. The meta includes log receive time and client IP address. Default to `true`.
+        Whether to append the log receive time and client IP address to logs. Defaults to `true`.
         """
         return pulumi.get(self, "append_meta")
 
@@ -411,7 +411,7 @@ class _StoreState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Log library creation time. Unix timestamp format that represents the number of seconds from 1970-1-1 00:00:00 UTC calculation.
+        (Int) Log library creation time. Unix timestamp format that represents the number of seconds from 1970-1-1 00:00:00 UTC calculation.
         """
         return pulumi.get(self, "create_time")
 
@@ -435,7 +435,7 @@ class _StoreState:
     @pulumi.getter(name="encryptConf")
     def encrypt_conf(self) -> pulumi.Input[Optional['StoreEncryptConfArgs']]:
         """
-        Encrypted storage of data, providing data static protection capability, encrypt_conf can be updated since 1.188.0 (only enable change is supported when updating logstore). See `encrypt_conf` below.
+        Encrypted storage of data, providing data static protection capability, `encrypt_conf` can be updated since 1.188.0 (only enable change is supported when updating logstore). See `encrypt_conf` below.
         """
         return pulumi.get(self, "encrypt_conf")
 
@@ -447,7 +447,7 @@ class _StoreState:
     @pulumi.getter(name="hotTtl")
     def hot_ttl(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The ttl of hot storage. Default to 30, at least 30, hot storage ttl must be less than ttl.
+        The ttl of hot storage. Default to `30`, at least 30, hot storage ttl must be less than ttl.
         """
         return pulumi.get(self, "hot_ttl")
 
@@ -520,7 +520,7 @@ class _StoreState:
     @_utilities.deprecated("""Field 'name' has been deprecated since provider version 1.215.0. New field 'logstore_name' instead.""")
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        . Field 'name' has been deprecated from provider version 1.215.0. New field 'logstore_name' instead.
+        . Field `name` has been deprecated from provider version 1.215.0. New field `logstore_name` instead.
         """
         return pulumi.get(self, "name")
 
@@ -533,7 +533,7 @@ class _StoreState:
     @_utilities.deprecated("""Field 'project' has been deprecated since provider version 1.215.0. New field 'project_name' instead.""")
     def project(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        . Field 'project' has been deprecated from provider version 1.215.0. New field 'project_name' instead.
+        . Field `project` has been deprecated from provider version 1.215.0. New field `project_name` instead.
         """
         return pulumi.get(self, "project")
 
@@ -557,7 +557,7 @@ class _StoreState:
     @pulumi.getter(name="retentionPeriod")
     def retention_period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The data retention time (in days). Valid values: [1-3650]. Default to 30. Log store data will be stored permanently when the value is 3650.
+        The data retention period in days. Valid values: `1` to `3650`. Defaults to `30`. A value of `3650` retains data permanently.
         """
         return pulumi.get(self, "retention_period")
 
@@ -569,7 +569,7 @@ class _StoreState:
     @pulumi.getter(name="shardCount")
     def shard_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of shards in this log store. Default to 2. You can modify it by "Split" or "Merge" operations. [Refer to details](https://www.alibabacloud.com/help/zh/sls/product-overview/shard).
+        The initial number of shards. Defaults to `2`. Use the [shard split or merge operations](https://www.alibabacloud.com/help/zh/sls/product-overview/shard) to change the shard count.
         """
         return pulumi.get(self, "shard_count")
 
@@ -647,11 +647,11 @@ class Store(pulumi.CustomResource):
             max=99999,
             min=10000)
         example = alicloud.log.Project("example",
-            name=f"terraform-example-{default['result']}",
+            project_name=f"terraform-example-{default['result']}",
             description="terraform-example")
         example_store = alicloud.log.Store("example",
-            project=example.name,
-            name="example-store",
+            project_name=example.project_name,
+            logstore_name="example-store",
             shard_count=3,
             auto_split=True,
             max_split_shard_count=60,
@@ -733,21 +733,21 @@ class Store(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.bool] append_meta: Determines whether to append log meta automatically. The meta includes log receive time and client IP address. Default to `true`.
+        :param pulumi.Input[_builtins.bool] append_meta: Whether to append the log receive time and client IP address to logs. Defaults to `true`.
         :param pulumi.Input[_builtins.bool] auto_split: Determines whether to automatically split a shard. Default to `false`.
         :param pulumi.Input[_builtins.bool] enable_web_tracking: Whether open webtracking. webtracking network tracing, support the collection of HTML log, H5, Ios and android platforms.
-        :param pulumi.Input[Union['StoreEncryptConfArgs', 'StoreEncryptConfArgsDict', 'outputs.StoreEncryptConf']] encrypt_conf: Encrypted storage of data, providing data static protection capability, encrypt_conf can be updated since 1.188.0 (only enable change is supported when updating logstore). See `encrypt_conf` below.
-        :param pulumi.Input[_builtins.int] hot_ttl: The ttl of hot storage. Default to 30, at least 30, hot storage ttl must be less than ttl.
+        :param pulumi.Input[Union['StoreEncryptConfArgs', 'StoreEncryptConfArgsDict', 'outputs.StoreEncryptConf']] encrypt_conf: Encrypted storage of data, providing data static protection capability, `encrypt_conf` can be updated since 1.188.0 (only enable change is supported when updating logstore). See `encrypt_conf` below.
+        :param pulumi.Input[_builtins.int] hot_ttl: The ttl of hot storage. Default to `30`, at least 30, hot storage ttl must be less than ttl.
         :param pulumi.Input[_builtins.int] infrequent_access_ttl: Low frequency storage time
         :param pulumi.Input[_builtins.str] logstore_name: The log store, which is unique in the same project. You need to specify one of the attributes: `logstore_name`, `name`.
         :param pulumi.Input[_builtins.int] max_split_shard_count: The maximum number of shards for automatic split, which is in the range of 1 to 256. You must specify this parameter when autoSplit is true.
         :param pulumi.Input[_builtins.str] metering_mode: Metering mode. The default metering mode of ChargeByFunction, ChargeByDataIngest traffic mode.
         :param pulumi.Input[_builtins.str] mode: The mode of storage. Default to `standard`, must be `standard` or `query`, `lite`.
-        :param pulumi.Input[_builtins.str] name: . Field 'name' has been deprecated from provider version 1.215.0. New field 'logstore_name' instead.
-        :param pulumi.Input[_builtins.str] project: . Field 'project' has been deprecated from provider version 1.215.0. New field 'project_name' instead.
+        :param pulumi.Input[_builtins.str] name: . Field `name` has been deprecated from provider version 1.215.0. New field `logstore_name` instead.
+        :param pulumi.Input[_builtins.str] project: . Field `project` has been deprecated from provider version 1.215.0. New field `project_name` instead.
         :param pulumi.Input[_builtins.str] project_name: The project name to the log store belongs. You need to specify one of the attributes: `project_name`, `project`.
-        :param pulumi.Input[_builtins.int] retention_period: The data retention time (in days). Valid values: [1-3650]. Default to 30. Log store data will be stored permanently when the value is 3650.
-        :param pulumi.Input[_builtins.int] shard_count: The number of shards in this log store. Default to 2. You can modify it by "Split" or "Merge" operations. [Refer to details](https://www.alibabacloud.com/help/zh/sls/product-overview/shard).
+        :param pulumi.Input[_builtins.int] retention_period: The data retention period in days. Valid values: `1` to `3650`. Defaults to `30`. A value of `3650` retains data permanently.
+        :param pulumi.Input[_builtins.int] shard_count: The initial number of shards. Defaults to `2`. Use the [shard split or merge operations](https://www.alibabacloud.com/help/zh/sls/product-overview/shard) to change the shard count.
         :param pulumi.Input[_builtins.str] telemetry_type: Determines whether store type is metric. `Metrics` means metric store, empty means log store.
                
                The following arguments will be discarded. Please use new fields as soon as possible:
@@ -778,11 +778,11 @@ class Store(pulumi.CustomResource):
             max=99999,
             min=10000)
         example = alicloud.log.Project("example",
-            name=f"terraform-example-{default['result']}",
+            project_name=f"terraform-example-{default['result']}",
             description="terraform-example")
         example_store = alicloud.log.Store("example",
-            project=example.name,
-            name="example-store",
+            project_name=example.project_name,
+            logstore_name="example-store",
             shard_count=3,
             auto_split=True,
             max_split_shard_count=60,
@@ -955,22 +955,22 @@ class Store(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.bool] append_meta: Determines whether to append log meta automatically. The meta includes log receive time and client IP address. Default to `true`.
+        :param pulumi.Input[_builtins.bool] append_meta: Whether to append the log receive time and client IP address to logs. Defaults to `true`.
         :param pulumi.Input[_builtins.bool] auto_split: Determines whether to automatically split a shard. Default to `false`.
-        :param pulumi.Input[_builtins.int] create_time: Log library creation time. Unix timestamp format that represents the number of seconds from 1970-1-1 00:00:00 UTC calculation.
+        :param pulumi.Input[_builtins.int] create_time: (Int) Log library creation time. Unix timestamp format that represents the number of seconds from 1970-1-1 00:00:00 UTC calculation.
         :param pulumi.Input[_builtins.bool] enable_web_tracking: Whether open webtracking. webtracking network tracing, support the collection of HTML log, H5, Ios and android platforms.
-        :param pulumi.Input[Union['StoreEncryptConfArgs', 'StoreEncryptConfArgsDict', 'outputs.StoreEncryptConf']] encrypt_conf: Encrypted storage of data, providing data static protection capability, encrypt_conf can be updated since 1.188.0 (only enable change is supported when updating logstore). See `encrypt_conf` below.
-        :param pulumi.Input[_builtins.int] hot_ttl: The ttl of hot storage. Default to 30, at least 30, hot storage ttl must be less than ttl.
+        :param pulumi.Input[Union['StoreEncryptConfArgs', 'StoreEncryptConfArgsDict', 'outputs.StoreEncryptConf']] encrypt_conf: Encrypted storage of data, providing data static protection capability, `encrypt_conf` can be updated since 1.188.0 (only enable change is supported when updating logstore). See `encrypt_conf` below.
+        :param pulumi.Input[_builtins.int] hot_ttl: The ttl of hot storage. Default to `30`, at least 30, hot storage ttl must be less than ttl.
         :param pulumi.Input[_builtins.int] infrequent_access_ttl: Low frequency storage time
         :param pulumi.Input[_builtins.str] logstore_name: The log store, which is unique in the same project. You need to specify one of the attributes: `logstore_name`, `name`.
         :param pulumi.Input[_builtins.int] max_split_shard_count: The maximum number of shards for automatic split, which is in the range of 1 to 256. You must specify this parameter when autoSplit is true.
         :param pulumi.Input[_builtins.str] metering_mode: Metering mode. The default metering mode of ChargeByFunction, ChargeByDataIngest traffic mode.
         :param pulumi.Input[_builtins.str] mode: The mode of storage. Default to `standard`, must be `standard` or `query`, `lite`.
-        :param pulumi.Input[_builtins.str] name: . Field 'name' has been deprecated from provider version 1.215.0. New field 'logstore_name' instead.
-        :param pulumi.Input[_builtins.str] project: . Field 'project' has been deprecated from provider version 1.215.0. New field 'project_name' instead.
+        :param pulumi.Input[_builtins.str] name: . Field `name` has been deprecated from provider version 1.215.0. New field `logstore_name` instead.
+        :param pulumi.Input[_builtins.str] project: . Field `project` has been deprecated from provider version 1.215.0. New field `project_name` instead.
         :param pulumi.Input[_builtins.str] project_name: The project name to the log store belongs. You need to specify one of the attributes: `project_name`, `project`.
-        :param pulumi.Input[_builtins.int] retention_period: The data retention time (in days). Valid values: [1-3650]. Default to 30. Log store data will be stored permanently when the value is 3650.
-        :param pulumi.Input[_builtins.int] shard_count: The number of shards in this log store. Default to 2. You can modify it by "Split" or "Merge" operations. [Refer to details](https://www.alibabacloud.com/help/zh/sls/product-overview/shard).
+        :param pulumi.Input[_builtins.int] retention_period: The data retention period in days. Valid values: `1` to `3650`. Defaults to `30`. A value of `3650` retains data permanently.
+        :param pulumi.Input[_builtins.int] shard_count: The initial number of shards. Defaults to `2`. Use the [shard split or merge operations](https://www.alibabacloud.com/help/zh/sls/product-overview/shard) to change the shard count.
         :param pulumi.Input[Sequence[pulumi.Input[Union['StoreShardArgs', 'StoreShardArgsDict', 'outputs.StoreShard']]]] shards: The shard attribute.
         :param pulumi.Input[_builtins.str] telemetry_type: Determines whether store type is metric. `Metrics` means metric store, empty means log store.
                
@@ -1046,7 +1046,7 @@ class Store(pulumi.CustomResource):
     @pulumi.getter(name="appendMeta")
     def append_meta(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Determines whether to append log meta automatically. The meta includes log receive time and client IP address. Default to `true`.
+        Whether to append the log receive time and client IP address to logs. Defaults to `true`.
         """
         return pulumi.get(self, "append_meta")
 
@@ -1062,7 +1062,7 @@ class Store(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.int]:
         """
-        Log library creation time. Unix timestamp format that represents the number of seconds from 1970-1-1 00:00:00 UTC calculation.
+        (Int) Log library creation time. Unix timestamp format that represents the number of seconds from 1970-1-1 00:00:00 UTC calculation.
         """
         return pulumi.get(self, "create_time")
 
@@ -1078,7 +1078,7 @@ class Store(pulumi.CustomResource):
     @pulumi.getter(name="encryptConf")
     def encrypt_conf(self) -> pulumi.Output['outputs.StoreEncryptConf']:
         """
-        Encrypted storage of data, providing data static protection capability, encrypt_conf can be updated since 1.188.0 (only enable change is supported when updating logstore). See `encrypt_conf` below.
+        Encrypted storage of data, providing data static protection capability, `encrypt_conf` can be updated since 1.188.0 (only enable change is supported when updating logstore). See `encrypt_conf` below.
         """
         return pulumi.get(self, "encrypt_conf")
 
@@ -1086,7 +1086,7 @@ class Store(pulumi.CustomResource):
     @pulumi.getter(name="hotTtl")
     def hot_ttl(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The ttl of hot storage. Default to 30, at least 30, hot storage ttl must be less than ttl.
+        The ttl of hot storage. Default to `30`, at least 30, hot storage ttl must be less than ttl.
         """
         return pulumi.get(self, "hot_ttl")
 
@@ -1135,7 +1135,7 @@ class Store(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'name' has been deprecated since provider version 1.215.0. New field 'logstore_name' instead.""")
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        . Field 'name' has been deprecated from provider version 1.215.0. New field 'logstore_name' instead.
+        . Field `name` has been deprecated from provider version 1.215.0. New field `logstore_name` instead.
         """
         return pulumi.get(self, "name")
 
@@ -1144,7 +1144,7 @@ class Store(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'project' has been deprecated since provider version 1.215.0. New field 'project_name' instead.""")
     def project(self) -> pulumi.Output[_builtins.str]:
         """
-        . Field 'project' has been deprecated from provider version 1.215.0. New field 'project_name' instead.
+        . Field `project` has been deprecated from provider version 1.215.0. New field `project_name` instead.
         """
         return pulumi.get(self, "project")
 
@@ -1160,7 +1160,7 @@ class Store(pulumi.CustomResource):
     @pulumi.getter(name="retentionPeriod")
     def retention_period(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The data retention time (in days). Valid values: [1-3650]. Default to 30. Log store data will be stored permanently when the value is 3650.
+        The data retention period in days. Valid values: `1` to `3650`. Defaults to `30`. A value of `3650` retains data permanently.
         """
         return pulumi.get(self, "retention_period")
 
@@ -1168,7 +1168,7 @@ class Store(pulumi.CustomResource):
     @pulumi.getter(name="shardCount")
     def shard_count(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The number of shards in this log store. Default to 2. You can modify it by "Split" or "Merge" operations. [Refer to details](https://www.alibabacloud.com/help/zh/sls/product-overview/shard).
+        The initial number of shards. Defaults to `2`. Use the [shard split or merge operations](https://www.alibabacloud.com/help/zh/sls/product-overview/shard) to change the shard count.
         """
         return pulumi.get(self, "shard_count")
 

@@ -14,74 +14,80 @@ namespace Pulumi.AliCloud.Hbr.Outputs
     public sealed class GetEcsBackupPlansPlanResult
     {
         /// <summary>
-        /// Backup type. Valid values: `COMPLETE`.
+        /// (String) Backup type. Valid values: `COMPLETE`.
         /// </summary>
         public readonly string BackupType;
+        /// <summary>
+        /// (String) The creation time of the backup plan. UNIX time in seconds.
+        /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The creation time of the backup plan. UNIX time in seconds.
+        /// (String) The creation time of the backup plan. UNIX time in seconds.
         /// </summary>
         public readonly string CreatedTime;
+        /// <summary>
+        /// (String) The detail of the backup plan.
+        /// </summary>
         public readonly string Detail;
         /// <summary>
-        /// Whether to be suspended. Valid values: `True`, `False`.
+        /// (Bool) Whether to be suspended. Valid values: `True`, `False`.
         /// </summary>
         public readonly bool Disabled;
         /// <summary>
-        /// The ID of ecs backup plan.
+        /// (String) The ID of ecs backup plan.
         /// </summary>
         public readonly string EcsBackupPlanId;
         /// <summary>
-        /// The name of the backup plan.
+        /// (String) The name of the backup plan.
         /// </summary>
         public readonly string EcsBackupPlanName;
         /// <summary>
-        /// Exclude path. String of Json list. Up to 255 characters. e.g. `"[\"/home/work\"]"`
+        /// (String) Exclude path. String of Json list. Up to 255 characters. e.g. `"[\"/home/work\"]"`
         /// </summary>
         public readonly string Exclude;
         /// <summary>
-        /// The ID of ecs backup plan.
+        /// (String) The ID of ecs backup plan.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Include path. String of Json list. Up to 255 characters. e.g. `"[\"/var\"]"`
+        /// (String) Include path. String of Json list. Up to 255 characters. e.g. `"[\"/var\"]"`
         /// </summary>
         public readonly string Include;
         /// <summary>
-        /// The ID of ECS instance.
+        /// The ECS instance ID of the EcsBackupPlan used.
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// Windows operating system with application consistency using VSS. eg: {`UseVSS`:false}.
+        /// (String) Windows operating system with application consistency using VSS. eg: {`UseVSS`:false}.
         /// </summary>
         public readonly string Options;
         /// <summary>
-        /// Backup path. e.g. `["/home", "/var"]`
+        /// (List) Backup path. e.g. `["/home", "/var"]`
         /// </summary>
         public readonly ImmutableArray<string> Paths;
         /// <summary>
-        /// Backup retention days, the minimum is 1.
+        /// (String) Backup retention days, the minimum is 1.
         /// </summary>
         public readonly string Retention;
         /// <summary>
-        /// Backup strategy. Optional format: `I|{startTime}|{interval}`. It means to execute a backup task every `{interval}` starting from `{startTime}`. The backup task for the elapsed time will not be compensated. If the last backup task has not completed yet, the next backup task will not be triggered.
-        /// * `startTime` Backup start time, UNIX time seconds.
+        /// (String) Backup strategy. Optional format: `I|{startTime}|{interval}`. It means to execute a backup task every `{interval}` starting from `{startTime}`. The backup task for the elapsed time will not be compensated. If the last backup task has not completed yet, the next backup task will not be triggered.
+        /// - `startTime` Backup start time, UNIX time seconds.
         /// </summary>
         public readonly string Schedule;
         /// <summary>
-        /// The type of backup source.
+        /// (String) The type of backup source.
         /// </summary>
         public readonly string SourceType;
         /// <summary>
-        /// Flow control. The format is: {start}|{end}|{bandwidth}. Use `|` to separate multiple flow control configurations, multiple flow control configurations not allowed to have overlapping times.
+        /// (String) Flow control. The format is: {start}|{end}|{bandwidth}. Use `|` to separate multiple flow control configurations, multiple flow control configurations not allowed to have overlapping times.
         /// </summary>
         public readonly string SpeedLimit;
         /// <summary>
-        /// The update time of the backup plan. UNIX time in seconds.
+        /// (String) The update time of the backup plan. UNIX time in seconds.
         /// </summary>
         public readonly string UpdatedTime;
         /// <summary>
-        /// The ID of Backup vault.
+        /// The Vault ID of the EcsBackupPlan used.
         /// </summary>
         public readonly string VaultId;
 

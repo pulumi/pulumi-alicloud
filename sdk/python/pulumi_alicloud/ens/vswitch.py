@@ -117,11 +117,11 @@ class _VswitchState:
         Input properties used for looking up and filtering Vswitch resources.
 
         :param pulumi.Input[_builtins.str] cidr_block: The CIDR block of the vSwitch.
-        :param pulumi.Input[_builtins.str] create_time: The time when the VPC was created.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the VPC was created.
         :param pulumi.Input[_builtins.str] description: The description of the vSwitch.
         :param pulumi.Input[_builtins.str] ens_region_id: ENS Region ID.
         :param pulumi.Input[_builtins.str] network_id: The ID of the network to which the vSwitch that you want to create belongs.
-        :param pulumi.Input[_builtins.str] status: The status of the vSwitch.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the vSwitch.
         :param pulumi.Input[_builtins.str] vswitch_name: The name of the vSwitch.
         """
         if cidr_block is not None:
@@ -155,7 +155,7 @@ class _VswitchState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the VPC was created.
+        (String) The time when the VPC was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -203,7 +203,7 @@ class _VswitchState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the vSwitch.
+        (String) The status of the vSwitch.
         """
         return pulumi.get(self, "status")
 
@@ -401,11 +401,11 @@ class Vswitch(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] cidr_block: The CIDR block of the vSwitch.
-        :param pulumi.Input[_builtins.str] create_time: The time when the VPC was created.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the VPC was created.
         :param pulumi.Input[_builtins.str] description: The description of the vSwitch.
         :param pulumi.Input[_builtins.str] ens_region_id: ENS Region ID.
         :param pulumi.Input[_builtins.str] network_id: The ID of the network to which the vSwitch that you want to create belongs.
-        :param pulumi.Input[_builtins.str] status: The status of the vSwitch.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the vSwitch.
         :param pulumi.Input[_builtins.str] vswitch_name: The name of the vSwitch.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -453,7 +453,7 @@ class Vswitch(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when the VPC was created.
+        (String) The time when the VPC was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -485,7 +485,7 @@ class Vswitch(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the vSwitch.
+        (String) The status of the vSwitch.
         """
         return pulumi.get(self, "status")
 

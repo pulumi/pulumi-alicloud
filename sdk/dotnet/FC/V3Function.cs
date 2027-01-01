@@ -142,7 +142,7 @@ namespace Pulumi.AliCloud.FC
         public Output<Outputs.V3FunctionCode?> Code { get; private set; } = null!;
 
         /// <summary>
-        /// The code package size of the function returned by the system, in byte Example : 1024
+        /// (Int) The code package size of the function returned by the system, in byte Example : 1024
         /// </summary>
         [Output("codeSize")]
         public Output<int> CodeSize { get; private set; } = null!;
@@ -154,7 +154,7 @@ namespace Pulumi.AliCloud.FC
         public Output<double> Cpu { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the function.
+        /// (String) The creation time of the function.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -196,13 +196,13 @@ namespace Pulumi.AliCloud.FC
         public Output<ImmutableDictionary<string, string>?> EnvironmentVariables { get; private set; } = null!;
 
         /// <summary>
-        /// ARN of function
+        /// (String) ARN of function
         /// </summary>
         [Output("functionArn")]
         public Output<string> FunctionArn { get; private set; } = null!;
 
         /// <summary>
-        /// The first ID of the resource
+        /// (String) The first ID of the resource
         /// </summary>
         [Output("functionId")]
         public Output<string> FunctionId { get; private set; } = null!;
@@ -238,7 +238,10 @@ namespace Pulumi.AliCloud.FC
         public Output<int> InstanceConcurrency { get; private set; } = null!;
 
         /// <summary>
-        /// Instance isolation mode
+        /// The instance isolation mode. Supported values:
+        /// - `SHARE`: Shared isolation mode.
+        /// - `REQUEST_EXCLUSIVE`: Request-exclusive isolation mode.
+        /// - `SESSION_EXCLUSIVE`: Session-exclusive isolation mode.
         /// </summary>
         [Output("instanceIsolationMode")]
         public Output<string> InstanceIsolationMode { get; private set; } = null!;
@@ -262,25 +265,25 @@ namespace Pulumi.AliCloud.FC
         public Output<Outputs.V3FunctionInvocationRestriction?> InvocationRestriction { get; private set; } = null!;
 
         /// <summary>
-        /// Last time the function was Updated
+        /// (String) Last modified time of invocation restriction
         /// </summary>
         [Output("lastModifiedTime")]
         public Output<string> LastModifiedTime { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the last function update operation. When the function is created successfully, the value is Successful. Optional values are Successful, Failed, and InProgress.
+        /// (String) The status of the last function update operation. When the function is created successfully, the value is Successful. Optional values are Successful, Failed, and InProgress.
         /// </summary>
         [Output("lastUpdateStatus")]
         public Output<string> LastUpdateStatus { get; private set; } = null!;
 
         /// <summary>
-        /// The reason that caused the last function to update the Operation State to the current value
+        /// (String) The reason that caused the last function to update the Operation State to the current value
         /// </summary>
         [Output("lastUpdateStatusReason")]
         public Output<string> LastUpdateStatusReason { get; private set; } = null!;
 
         /// <summary>
-        /// Status code of the reason that caused the last function update operation status to the current value
+        /// (String) Status code of the reason that caused the last function update operation status to the current value
         /// </summary>
         [Output("lastUpdateStatusReasonCode")]
         public Output<string> LastUpdateStatusReasonCode { get; private set; } = null!;
@@ -298,7 +301,7 @@ namespace Pulumi.AliCloud.FC
         public Output<Outputs.V3FunctionLogConfig?> LogConfig { get; private set; } = null!;
 
         /// <summary>
-        /// The memory specification of the function. The unit is MB. The memory size is a multiple of 64MB. The minimum value is 128MB and the maximum value is 32GB. At the same time, the ratio of cpu to memorySize (calculated by GB) should be between 1:1 and 1:4.
+        /// The memory specification of the function. The unit is MB. The memory size is a multiple of 64MB. The minimum value is 128MB and the maximum value is 32GB for CPU instances, while GPU instances support larger memory that depends on the card type (up to 122880MB for the `fc.gpu.ada` series). For CPU instances, the ratio of cpu to memorySize (calculated by GB) should be between 1:1 and 1:4; GPU instances follow the memory range of the selected card type instead.
         /// </summary>
         [Output("memorySize")]
         public Output<int> MemorySize { get; private set; } = null!;
@@ -328,7 +331,7 @@ namespace Pulumi.AliCloud.FC
         public Output<string?> Role { get; private set; } = null!;
 
         /// <summary>
-        /// Function runtime type
+        /// Function runtime type. Valid values: `python3.10`, `python3.9`, `Python3`, `Nodejs20`, `Nodejs18`, `Nodejs16`, `Nodejs14`, `Java11`, `Java8`, `php7.2`, `dotnetcore3.1`, `Go1`, `custom.debian10`, `Custom`, `custom-container`, `python3.12`, `custom.debian11`, `custom.debian12`.
         /// </summary>
         [Output("runtime")]
         public Output<string> Runtime { get; private set; } = null!;
@@ -346,19 +349,19 @@ namespace Pulumi.AliCloud.FC
         public Output<string?> SessionAffinityConfig { get; private set; } = null!;
 
         /// <summary>
-        /// Function Status
+        /// (String) Function Status
         /// </summary>
         [Output("state")]
         public Output<string> State { get; private set; } = null!;
 
         /// <summary>
-        /// The reason why the function is in the current state
+        /// (String) The reason why the function is in the current state
         /// </summary>
         [Output("stateReason")]
         public Output<string> StateReason { get; private set; } = null!;
 
         /// <summary>
-        /// The status code of the reason the function is in the current state.
+        /// (String) The status code of the reason the function is in the current state.
         /// </summary>
         [Output("stateReasonCode")]
         public Output<string> StateReasonCode { get; private set; } = null!;
@@ -520,7 +523,10 @@ namespace Pulumi.AliCloud.FC
         public Input<int>? InstanceConcurrency { get; set; }
 
         /// <summary>
-        /// Instance isolation mode
+        /// The instance isolation mode. Supported values:
+        /// - `SHARE`: Shared isolation mode.
+        /// - `REQUEST_EXCLUSIVE`: Request-exclusive isolation mode.
+        /// - `SESSION_EXCLUSIVE`: Session-exclusive isolation mode.
         /// </summary>
         [Input("instanceIsolationMode")]
         public Input<string>? InstanceIsolationMode { get; set; }
@@ -562,7 +568,7 @@ namespace Pulumi.AliCloud.FC
         public Input<Inputs.V3FunctionLogConfigArgs>? LogConfig { get; set; }
 
         /// <summary>
-        /// The memory specification of the function. The unit is MB. The memory size is a multiple of 64MB. The minimum value is 128MB and the maximum value is 32GB. At the same time, the ratio of cpu to memorySize (calculated by GB) should be between 1:1 and 1:4.
+        /// The memory specification of the function. The unit is MB. The memory size is a multiple of 64MB. The minimum value is 128MB and the maximum value is 32GB for CPU instances, while GPU instances support larger memory that depends on the card type (up to 122880MB for the `fc.gpu.ada` series). For CPU instances, the ratio of cpu to memorySize (calculated by GB) should be between 1:1 and 1:4; GPU instances follow the memory range of the selected card type instead.
         /// </summary>
         [Input("memorySize")]
         public Input<int>? MemorySize { get; set; }
@@ -592,7 +598,7 @@ namespace Pulumi.AliCloud.FC
         public Input<string>? Role { get; set; }
 
         /// <summary>
-        /// Function runtime type
+        /// Function runtime type. Valid values: `python3.10`, `python3.9`, `Python3`, `Nodejs20`, `Nodejs18`, `Nodejs16`, `Nodejs14`, `Java11`, `Java8`, `php7.2`, `dotnetcore3.1`, `Go1`, `custom.debian10`, `Custom`, `custom-container`, `python3.12`, `custom.debian11`, `custom.debian12`.
         /// </summary>
         [Input("runtime", required: true)]
         public Input<string> Runtime { get; set; } = null!;
@@ -650,7 +656,7 @@ namespace Pulumi.AliCloud.FC
         public Input<Inputs.V3FunctionCodeGetArgs>? Code { get; set; }
 
         /// <summary>
-        /// The code package size of the function returned by the system, in byte Example : 1024
+        /// (Int) The code package size of the function returned by the system, in byte Example : 1024
         /// </summary>
         [Input("codeSize")]
         public Input<int>? CodeSize { get; set; }
@@ -662,7 +668,7 @@ namespace Pulumi.AliCloud.FC
         public Input<double>? Cpu { get; set; }
 
         /// <summary>
-        /// The creation time of the function.
+        /// (String) The creation time of the function.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -710,13 +716,13 @@ namespace Pulumi.AliCloud.FC
         }
 
         /// <summary>
-        /// ARN of function
+        /// (String) ARN of function
         /// </summary>
         [Input("functionArn")]
         public Input<string>? FunctionArn { get; set; }
 
         /// <summary>
-        /// The first ID of the resource
+        /// (String) The first ID of the resource
         /// </summary>
         [Input("functionId")]
         public Input<string>? FunctionId { get; set; }
@@ -752,7 +758,10 @@ namespace Pulumi.AliCloud.FC
         public Input<int>? InstanceConcurrency { get; set; }
 
         /// <summary>
-        /// Instance isolation mode
+        /// The instance isolation mode. Supported values:
+        /// - `SHARE`: Shared isolation mode.
+        /// - `REQUEST_EXCLUSIVE`: Request-exclusive isolation mode.
+        /// - `SESSION_EXCLUSIVE`: Session-exclusive isolation mode.
         /// </summary>
         [Input("instanceIsolationMode")]
         public Input<string>? InstanceIsolationMode { get; set; }
@@ -776,25 +785,25 @@ namespace Pulumi.AliCloud.FC
         public Input<Inputs.V3FunctionInvocationRestrictionGetArgs>? InvocationRestriction { get; set; }
 
         /// <summary>
-        /// Last time the function was Updated
+        /// (String) Last modified time of invocation restriction
         /// </summary>
         [Input("lastModifiedTime")]
         public Input<string>? LastModifiedTime { get; set; }
 
         /// <summary>
-        /// The status of the last function update operation. When the function is created successfully, the value is Successful. Optional values are Successful, Failed, and InProgress.
+        /// (String) The status of the last function update operation. When the function is created successfully, the value is Successful. Optional values are Successful, Failed, and InProgress.
         /// </summary>
         [Input("lastUpdateStatus")]
         public Input<string>? LastUpdateStatus { get; set; }
 
         /// <summary>
-        /// The reason that caused the last function to update the Operation State to the current value
+        /// (String) The reason that caused the last function to update the Operation State to the current value
         /// </summary>
         [Input("lastUpdateStatusReason")]
         public Input<string>? LastUpdateStatusReason { get; set; }
 
         /// <summary>
-        /// Status code of the reason that caused the last function update operation status to the current value
+        /// (String) Status code of the reason that caused the last function update operation status to the current value
         /// </summary>
         [Input("lastUpdateStatusReasonCode")]
         public Input<string>? LastUpdateStatusReasonCode { get; set; }
@@ -818,7 +827,7 @@ namespace Pulumi.AliCloud.FC
         public Input<Inputs.V3FunctionLogConfigGetArgs>? LogConfig { get; set; }
 
         /// <summary>
-        /// The memory specification of the function. The unit is MB. The memory size is a multiple of 64MB. The minimum value is 128MB and the maximum value is 32GB. At the same time, the ratio of cpu to memorySize (calculated by GB) should be between 1:1 and 1:4.
+        /// The memory specification of the function. The unit is MB. The memory size is a multiple of 64MB. The minimum value is 128MB and the maximum value is 32GB for CPU instances, while GPU instances support larger memory that depends on the card type (up to 122880MB for the `fc.gpu.ada` series). For CPU instances, the ratio of cpu to memorySize (calculated by GB) should be between 1:1 and 1:4; GPU instances follow the memory range of the selected card type instead.
         /// </summary>
         [Input("memorySize")]
         public Input<int>? MemorySize { get; set; }
@@ -848,7 +857,7 @@ namespace Pulumi.AliCloud.FC
         public Input<string>? Role { get; set; }
 
         /// <summary>
-        /// Function runtime type
+        /// Function runtime type. Valid values: `python3.10`, `python3.9`, `Python3`, `Nodejs20`, `Nodejs18`, `Nodejs16`, `Nodejs14`, `Java11`, `Java8`, `php7.2`, `dotnetcore3.1`, `Go1`, `custom.debian10`, `Custom`, `custom-container`, `python3.12`, `custom.debian11`, `custom.debian12`.
         /// </summary>
         [Input("runtime")]
         public Input<string>? Runtime { get; set; }
@@ -866,19 +875,19 @@ namespace Pulumi.AliCloud.FC
         public Input<string>? SessionAffinityConfig { get; set; }
 
         /// <summary>
-        /// Function Status
+        /// (String) Function Status
         /// </summary>
         [Input("state")]
         public Input<string>? State { get; set; }
 
         /// <summary>
-        /// The reason why the function is in the current state
+        /// (String) The reason why the function is in the current state
         /// </summary>
         [Input("stateReason")]
         public Input<string>? StateReason { get; set; }
 
         /// <summary>
-        /// The status code of the reason the function is in the current state.
+        /// (String) The status code of the reason the function is in the current state.
         /// </summary>
         [Input("stateReasonCode")]
         public Input<string>? StateReasonCode { get; set; }

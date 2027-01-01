@@ -84,9 +84,11 @@ type WorkspaceCodeSource struct {
 	pulumi.CustomResourceState
 
 	// Visibility of the code configuration, possible values:
-	// - PRIVATE: In this workspace, it is only visible to you and the administrator.
-	// - PUBLIC: In this workspace, it is visible to everyone.
+	// - `PRIVATE`: In this workspace, it is only visible to you and the administrator.
+	// - `PUBLIC`: In this workspace, it is visible to everyone.
 	Accessibility pulumi.StringOutput `pulumi:"accessibility"`
+	// The clone type of the code. Defaults to `0`. Valid values:
+	CloneType pulumi.IntPtrOutput `pulumi:"cloneType"`
 	// Code repository branch.
 	CodeBranch pulumi.StringPtrOutput `pulumi:"codeBranch"`
 	// The code CommitId.
@@ -97,7 +99,7 @@ type WorkspaceCodeSource struct {
 	CodeRepoAccessToken pulumi.StringPtrOutput `pulumi:"codeRepoAccessToken"`
 	// The user name of the code repository.
 	CodeRepoUserName pulumi.StringPtrOutput `pulumi:"codeRepoUserName"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// A detailed description of the code configuration.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
@@ -155,9 +157,11 @@ func GetWorkspaceCodeSource(ctx *pulumi.Context,
 // Input properties used for looking up and filtering WorkspaceCodeSource resources.
 type workspaceCodeSourceState struct {
 	// Visibility of the code configuration, possible values:
-	// - PRIVATE: In this workspace, it is only visible to you and the administrator.
-	// - PUBLIC: In this workspace, it is visible to everyone.
+	// - `PRIVATE`: In this workspace, it is only visible to you and the administrator.
+	// - `PUBLIC`: In this workspace, it is visible to everyone.
 	Accessibility *string `pulumi:"accessibility"`
+	// The clone type of the code. Defaults to `0`. Valid values:
+	CloneType *int `pulumi:"cloneType"`
 	// Code repository branch.
 	CodeBranch *string `pulumi:"codeBranch"`
 	// The code CommitId.
@@ -168,7 +172,7 @@ type workspaceCodeSourceState struct {
 	CodeRepoAccessToken *string `pulumi:"codeRepoAccessToken"`
 	// The user name of the code repository.
 	CodeRepoUserName *string `pulumi:"codeRepoUserName"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime *string `pulumi:"createTime"`
 	// A detailed description of the code configuration.
 	Description *string `pulumi:"description"`
@@ -182,9 +186,11 @@ type workspaceCodeSourceState struct {
 
 type WorkspaceCodeSourceState struct {
 	// Visibility of the code configuration, possible values:
-	// - PRIVATE: In this workspace, it is only visible to you and the administrator.
-	// - PUBLIC: In this workspace, it is visible to everyone.
+	// - `PRIVATE`: In this workspace, it is only visible to you and the administrator.
+	// - `PUBLIC`: In this workspace, it is visible to everyone.
 	Accessibility pulumi.StringPtrInput
+	// The clone type of the code. Defaults to `0`. Valid values:
+	CloneType pulumi.IntPtrInput
 	// Code repository branch.
 	CodeBranch pulumi.StringPtrInput
 	// The code CommitId.
@@ -195,7 +201,7 @@ type WorkspaceCodeSourceState struct {
 	CodeRepoAccessToken pulumi.StringPtrInput
 	// The user name of the code repository.
 	CodeRepoUserName pulumi.StringPtrInput
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringPtrInput
 	// A detailed description of the code configuration.
 	Description pulumi.StringPtrInput
@@ -219,9 +225,11 @@ func WorkspaceCodeSourceExists(ctx *pulumi.Context,
 
 type workspaceCodeSourceArgs struct {
 	// Visibility of the code configuration, possible values:
-	// - PRIVATE: In this workspace, it is only visible to you and the administrator.
-	// - PUBLIC: In this workspace, it is visible to everyone.
+	// - `PRIVATE`: In this workspace, it is only visible to you and the administrator.
+	// - `PUBLIC`: In this workspace, it is visible to everyone.
 	Accessibility string `pulumi:"accessibility"`
+	// The clone type of the code. Defaults to `0`. Valid values:
+	CloneType *int `pulumi:"cloneType"`
 	// Code repository branch.
 	CodeBranch *string `pulumi:"codeBranch"`
 	// The code CommitId.
@@ -245,9 +253,11 @@ type workspaceCodeSourceArgs struct {
 // The set of arguments for constructing a WorkspaceCodeSource resource.
 type WorkspaceCodeSourceArgs struct {
 	// Visibility of the code configuration, possible values:
-	// - PRIVATE: In this workspace, it is only visible to you and the administrator.
-	// - PUBLIC: In this workspace, it is visible to everyone.
+	// - `PRIVATE`: In this workspace, it is only visible to you and the administrator.
+	// - `PUBLIC`: In this workspace, it is visible to everyone.
 	Accessibility pulumi.StringInput
+	// The clone type of the code. Defaults to `0`. Valid values:
+	CloneType pulumi.IntPtrInput
 	// Code repository branch.
 	CodeBranch pulumi.StringPtrInput
 	// The code CommitId.
@@ -356,10 +366,15 @@ func (o WorkspaceCodeSourceOutput) ToWorkspaceCodeSourceOutputWithContext(ctx co
 }
 
 // Visibility of the code configuration, possible values:
-// - PRIVATE: In this workspace, it is only visible to you and the administrator.
-// - PUBLIC: In this workspace, it is visible to everyone.
+// - `PRIVATE`: In this workspace, it is only visible to you and the administrator.
+// - `PUBLIC`: In this workspace, it is visible to everyone.
 func (o WorkspaceCodeSourceOutput) Accessibility() pulumi.StringOutput {
 	return o.ApplyT(func(v *WorkspaceCodeSource) pulumi.StringOutput { return v.Accessibility }).(pulumi.StringOutput)
+}
+
+// The clone type of the code. Defaults to `0`. Valid values:
+func (o WorkspaceCodeSourceOutput) CloneType() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *WorkspaceCodeSource) pulumi.IntPtrOutput { return v.CloneType }).(pulumi.IntPtrOutput)
 }
 
 // Code repository branch.
@@ -387,7 +402,7 @@ func (o WorkspaceCodeSourceOutput) CodeRepoUserName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *WorkspaceCodeSource) pulumi.StringPtrOutput { return v.CodeRepoUserName }).(pulumi.StringPtrOutput)
 }
 
-// The creation time of the resource
+// (String) The creation time of the resource
 func (o WorkspaceCodeSourceOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *WorkspaceCodeSource) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }

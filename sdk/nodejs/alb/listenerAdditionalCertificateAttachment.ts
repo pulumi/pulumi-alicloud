@@ -240,7 +240,7 @@ export class ListenerAdditionalCertificateAttachment extends pulumi.CustomResour
      */
     declare public readonly certificateId: pulumi.Output<string>;
     /**
-     * The type of the certificate.
+     * (String) The type of the certificate.
      */
     declare public /*out*/ readonly certificateType: pulumi.Output<string>;
     /**
@@ -248,7 +248,7 @@ export class ListenerAdditionalCertificateAttachment extends pulumi.CustomResour
      */
     declare public readonly listenerId: pulumi.Output<string>;
     /**
-     * The status of the certificate.
+     * (String) The status of the certificate.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -296,7 +296,7 @@ export interface ListenerAdditionalCertificateAttachmentState {
      */
     certificateId?: pulumi.Input<string | undefined>;
     /**
-     * The type of the certificate.
+     * (String) The type of the certificate.
      */
     certificateType?: pulumi.Input<string | undefined>;
     /**
@@ -304,7 +304,7 @@ export interface ListenerAdditionalCertificateAttachmentState {
      */
     listenerId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the certificate.
+     * (String) The status of the certificate.
      */
     status?: pulumi.Input<string | undefined>;
 }

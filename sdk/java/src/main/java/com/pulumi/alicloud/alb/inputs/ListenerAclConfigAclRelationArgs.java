@@ -31,14 +31,26 @@ public final class ListenerAclConfigAclRelationArgs extends com.pulumi.resources
     }
 
     /**
-     * The Current IP Address of the Listened State
+     * The current status of the listener. Supported values:
+     * - `Provisioning`: Provisioning.
+     * - `Running`: Running.
+     * - `Configuring`: Configuring.
+     * - `Stopped`: Stopped.
+     * 
+     * &gt; **NOTE:** When `status` is updated, `Running` starts the listener and `Stopped` stops the listener.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The Current IP Address of the Listened State
+     * @return The current status of the listener. Supported values:
+     * - `Provisioning`: Provisioning.
+     * - `Running`: Running.
+     * - `Configuring`: Configuring.
+     * - `Stopped`: Stopped.
+     * 
+     * &gt; **NOTE:** When `status` is updated, `Running` starts the listener and `Stopped` stops the listener.
      * 
      */
     public Optional<Output<String>> status() {
@@ -92,7 +104,13 @@ public final class ListenerAclConfigAclRelationArgs extends com.pulumi.resources
         }
 
         /**
-         * @param status The Current IP Address of the Listened State
+         * @param status The current status of the listener. Supported values:
+         * - `Provisioning`: Provisioning.
+         * - `Running`: Running.
+         * - `Configuring`: Configuring.
+         * - `Stopped`: Stopped.
+         * 
+         * &gt; **NOTE:** When `status` is updated, `Running` starts the listener and `Stopped` stops the listener.
          * 
          * @return builder
          * 
@@ -103,7 +121,13 @@ public final class ListenerAclConfigAclRelationArgs extends com.pulumi.resources
         }
 
         /**
-         * @param status The Current IP Address of the Listened State
+         * @param status The current status of the listener. Supported values:
+         * - `Provisioning`: Provisioning.
+         * - `Running`: Running.
+         * - `Configuring`: Configuring.
+         * - `Stopped`: Stopped.
+         * 
+         * &gt; **NOTE:** When `status` is updated, `Running` starts the listener and `Stopped` stops the listener.
          * 
          * @return builder
          * 

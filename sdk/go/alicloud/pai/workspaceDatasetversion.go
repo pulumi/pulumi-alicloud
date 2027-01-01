@@ -132,15 +132,15 @@ import (
 type WorkspaceDatasetversion struct {
 	pulumi.CustomResourceState
 
-	// Update time.
+	// (String) Update time.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Data count.
 	DataCount pulumi.IntPtrOutput `pulumi:"dataCount"`
 	// Data size.
 	DataSize pulumi.IntPtrOutput `pulumi:"dataSize"`
-	// The data source type. The following values are supported:
-	// - OSS: Alibaba Cloud Object Storage (OSS).
-	// - NAS: Alibaba cloud file storage (NAS).
+	// The data source type. Supported values:
+	// - `OSS`: Alibaba Cloud Object Storage (OSS).
+	// - `NAS`: Alibaba Cloud File Storage (NAS).
 	DataSourceType pulumi.StringOutput `pulumi:"dataSourceType"`
 	// The first ID of the resource
 	DatasetId pulumi.StringOutput `pulumi:"datasetId"`
@@ -148,17 +148,20 @@ type WorkspaceDatasetversion struct {
 	Description pulumi.StringPtrOutput `pulumi:"description"`
 	// The tag of the resource See `labels` below.
 	Labels WorkspaceDatasetversionLabelArrayOutput `pulumi:"labels"`
-	// The extended field, which is of the JsonString type.
-	//
-	// When DLC uses a dataset, you can specify the default Mount path for the dataset by configuring the mountPath field.
+	// The extended fields, as a JSON string. To set the default mount path used when DLC mounts the dataset version, set the `mountPath` key, for example `{"mountPath":"/mnt/data/version/"}`.
 	Options pulumi.StringPtrOutput `pulumi:"options"`
 	// The properties of the dataset. The following values are supported:
-	// - FILE: FILE.
-	// - DIRECTORY: folder.
+	// - `FILE`: FILE.
+	// - `DIRECTORY`: folder.
 	Property pulumi.StringOutput `pulumi:"property"`
 	// The data source ID.
 	SourceId pulumi.StringPtrOutput `pulumi:"sourceId"`
-	// The data source type. The default value is USER.
+	// The data source type. Supported values:
+	// - `PAI_PUBLIC_DATASET`: PAI public dataset.
+	// - `ITAG`: A dataset generated from iTAG annotation results.
+	// - `USER`: A user-registered dataset.
+	//
+	// Default value: `USER`.
 	SourceType pulumi.StringPtrOutput `pulumi:"sourceType"`
 	// The Uri configuration sample is as follows:
 	// - The data source type is OSS:'oss:// bucket.endpoint/object'
@@ -172,7 +175,7 @@ type WorkspaceDatasetversion struct {
 	//
 	// CPFS1.0 and CPFS2.0 are distinguished by the format of fsid: CPFS1.0 is cpfs-;CPFS2.0 is cpfs-.
 	Uri pulumi.StringOutput `pulumi:"uri"`
-	// The name of the resource
+	// (String) The name of the resource
 	VersionName pulumi.StringOutput `pulumi:"versionName"`
 }
 
@@ -218,15 +221,15 @@ func GetWorkspaceDatasetversion(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering WorkspaceDatasetversion resources.
 type workspaceDatasetversionState struct {
-	// Update time.
+	// (String) Update time.
 	CreateTime *string `pulumi:"createTime"`
 	// Data count.
 	DataCount *int `pulumi:"dataCount"`
 	// Data size.
 	DataSize *int `pulumi:"dataSize"`
-	// The data source type. The following values are supported:
-	// - OSS: Alibaba Cloud Object Storage (OSS).
-	// - NAS: Alibaba cloud file storage (NAS).
+	// The data source type. Supported values:
+	// - `OSS`: Alibaba Cloud Object Storage (OSS).
+	// - `NAS`: Alibaba Cloud File Storage (NAS).
 	DataSourceType *string `pulumi:"dataSourceType"`
 	// The first ID of the resource
 	DatasetId *string `pulumi:"datasetId"`
@@ -234,17 +237,20 @@ type workspaceDatasetversionState struct {
 	Description *string `pulumi:"description"`
 	// The tag of the resource See `labels` below.
 	Labels []WorkspaceDatasetversionLabel `pulumi:"labels"`
-	// The extended field, which is of the JsonString type.
-	//
-	// When DLC uses a dataset, you can specify the default Mount path for the dataset by configuring the mountPath field.
+	// The extended fields, as a JSON string. To set the default mount path used when DLC mounts the dataset version, set the `mountPath` key, for example `{"mountPath":"/mnt/data/version/"}`.
 	Options *string `pulumi:"options"`
 	// The properties of the dataset. The following values are supported:
-	// - FILE: FILE.
-	// - DIRECTORY: folder.
+	// - `FILE`: FILE.
+	// - `DIRECTORY`: folder.
 	Property *string `pulumi:"property"`
 	// The data source ID.
 	SourceId *string `pulumi:"sourceId"`
-	// The data source type. The default value is USER.
+	// The data source type. Supported values:
+	// - `PAI_PUBLIC_DATASET`: PAI public dataset.
+	// - `ITAG`: A dataset generated from iTAG annotation results.
+	// - `USER`: A user-registered dataset.
+	//
+	// Default value: `USER`.
 	SourceType *string `pulumi:"sourceType"`
 	// The Uri configuration sample is as follows:
 	// - The data source type is OSS:'oss:// bucket.endpoint/object'
@@ -258,20 +264,20 @@ type workspaceDatasetversionState struct {
 	//
 	// CPFS1.0 and CPFS2.0 are distinguished by the format of fsid: CPFS1.0 is cpfs-;CPFS2.0 is cpfs-.
 	Uri *string `pulumi:"uri"`
-	// The name of the resource
+	// (String) The name of the resource
 	VersionName *string `pulumi:"versionName"`
 }
 
 type WorkspaceDatasetversionState struct {
-	// Update time.
+	// (String) Update time.
 	CreateTime pulumi.StringPtrInput
 	// Data count.
 	DataCount pulumi.IntPtrInput
 	// Data size.
 	DataSize pulumi.IntPtrInput
-	// The data source type. The following values are supported:
-	// - OSS: Alibaba Cloud Object Storage (OSS).
-	// - NAS: Alibaba cloud file storage (NAS).
+	// The data source type. Supported values:
+	// - `OSS`: Alibaba Cloud Object Storage (OSS).
+	// - `NAS`: Alibaba Cloud File Storage (NAS).
 	DataSourceType pulumi.StringPtrInput
 	// The first ID of the resource
 	DatasetId pulumi.StringPtrInput
@@ -279,17 +285,20 @@ type WorkspaceDatasetversionState struct {
 	Description pulumi.StringPtrInput
 	// The tag of the resource See `labels` below.
 	Labels WorkspaceDatasetversionLabelArrayInput
-	// The extended field, which is of the JsonString type.
-	//
-	// When DLC uses a dataset, you can specify the default Mount path for the dataset by configuring the mountPath field.
+	// The extended fields, as a JSON string. To set the default mount path used when DLC mounts the dataset version, set the `mountPath` key, for example `{"mountPath":"/mnt/data/version/"}`.
 	Options pulumi.StringPtrInput
 	// The properties of the dataset. The following values are supported:
-	// - FILE: FILE.
-	// - DIRECTORY: folder.
+	// - `FILE`: FILE.
+	// - `DIRECTORY`: folder.
 	Property pulumi.StringPtrInput
 	// The data source ID.
 	SourceId pulumi.StringPtrInput
-	// The data source type. The default value is USER.
+	// The data source type. Supported values:
+	// - `PAI_PUBLIC_DATASET`: PAI public dataset.
+	// - `ITAG`: A dataset generated from iTAG annotation results.
+	// - `USER`: A user-registered dataset.
+	//
+	// Default value: `USER`.
 	SourceType pulumi.StringPtrInput
 	// The Uri configuration sample is as follows:
 	// - The data source type is OSS:'oss:// bucket.endpoint/object'
@@ -303,7 +312,7 @@ type WorkspaceDatasetversionState struct {
 	//
 	// CPFS1.0 and CPFS2.0 are distinguished by the format of fsid: CPFS1.0 is cpfs-;CPFS2.0 is cpfs-.
 	Uri pulumi.StringPtrInput
-	// The name of the resource
+	// (String) The name of the resource
 	VersionName pulumi.StringPtrInput
 }
 
@@ -322,9 +331,9 @@ type workspaceDatasetversionArgs struct {
 	DataCount *int `pulumi:"dataCount"`
 	// Data size.
 	DataSize *int `pulumi:"dataSize"`
-	// The data source type. The following values are supported:
-	// - OSS: Alibaba Cloud Object Storage (OSS).
-	// - NAS: Alibaba cloud file storage (NAS).
+	// The data source type. Supported values:
+	// - `OSS`: Alibaba Cloud Object Storage (OSS).
+	// - `NAS`: Alibaba Cloud File Storage (NAS).
 	DataSourceType string `pulumi:"dataSourceType"`
 	// The first ID of the resource
 	DatasetId string `pulumi:"datasetId"`
@@ -332,17 +341,20 @@ type workspaceDatasetversionArgs struct {
 	Description *string `pulumi:"description"`
 	// The tag of the resource See `labels` below.
 	Labels []WorkspaceDatasetversionLabel `pulumi:"labels"`
-	// The extended field, which is of the JsonString type.
-	//
-	// When DLC uses a dataset, you can specify the default Mount path for the dataset by configuring the mountPath field.
+	// The extended fields, as a JSON string. To set the default mount path used when DLC mounts the dataset version, set the `mountPath` key, for example `{"mountPath":"/mnt/data/version/"}`.
 	Options *string `pulumi:"options"`
 	// The properties of the dataset. The following values are supported:
-	// - FILE: FILE.
-	// - DIRECTORY: folder.
+	// - `FILE`: FILE.
+	// - `DIRECTORY`: folder.
 	Property string `pulumi:"property"`
 	// The data source ID.
 	SourceId *string `pulumi:"sourceId"`
-	// The data source type. The default value is USER.
+	// The data source type. Supported values:
+	// - `PAI_PUBLIC_DATASET`: PAI public dataset.
+	// - `ITAG`: A dataset generated from iTAG annotation results.
+	// - `USER`: A user-registered dataset.
+	//
+	// Default value: `USER`.
 	SourceType *string `pulumi:"sourceType"`
 	// The Uri configuration sample is as follows:
 	// - The data source type is OSS:'oss:// bucket.endpoint/object'
@@ -364,9 +376,9 @@ type WorkspaceDatasetversionArgs struct {
 	DataCount pulumi.IntPtrInput
 	// Data size.
 	DataSize pulumi.IntPtrInput
-	// The data source type. The following values are supported:
-	// - OSS: Alibaba Cloud Object Storage (OSS).
-	// - NAS: Alibaba cloud file storage (NAS).
+	// The data source type. Supported values:
+	// - `OSS`: Alibaba Cloud Object Storage (OSS).
+	// - `NAS`: Alibaba Cloud File Storage (NAS).
 	DataSourceType pulumi.StringInput
 	// The first ID of the resource
 	DatasetId pulumi.StringInput
@@ -374,17 +386,20 @@ type WorkspaceDatasetversionArgs struct {
 	Description pulumi.StringPtrInput
 	// The tag of the resource See `labels` below.
 	Labels WorkspaceDatasetversionLabelArrayInput
-	// The extended field, which is of the JsonString type.
-	//
-	// When DLC uses a dataset, you can specify the default Mount path for the dataset by configuring the mountPath field.
+	// The extended fields, as a JSON string. To set the default mount path used when DLC mounts the dataset version, set the `mountPath` key, for example `{"mountPath":"/mnt/data/version/"}`.
 	Options pulumi.StringPtrInput
 	// The properties of the dataset. The following values are supported:
-	// - FILE: FILE.
-	// - DIRECTORY: folder.
+	// - `FILE`: FILE.
+	// - `DIRECTORY`: folder.
 	Property pulumi.StringInput
 	// The data source ID.
 	SourceId pulumi.StringPtrInput
-	// The data source type. The default value is USER.
+	// The data source type. Supported values:
+	// - `PAI_PUBLIC_DATASET`: PAI public dataset.
+	// - `ITAG`: A dataset generated from iTAG annotation results.
+	// - `USER`: A user-registered dataset.
+	//
+	// Default value: `USER`.
 	SourceType pulumi.StringPtrInput
 	// The Uri configuration sample is as follows:
 	// - The data source type is OSS:'oss:// bucket.endpoint/object'
@@ -487,7 +502,7 @@ func (o WorkspaceDatasetversionOutput) ToWorkspaceDatasetversionOutputWithContex
 	return o
 }
 
-// Update time.
+// (String) Update time.
 func (o WorkspaceDatasetversionOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *WorkspaceDatasetversion) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -502,9 +517,9 @@ func (o WorkspaceDatasetversionOutput) DataSize() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *WorkspaceDatasetversion) pulumi.IntPtrOutput { return v.DataSize }).(pulumi.IntPtrOutput)
 }
 
-// The data source type. The following values are supported:
-// - OSS: Alibaba Cloud Object Storage (OSS).
-// - NAS: Alibaba cloud file storage (NAS).
+// The data source type. Supported values:
+// - `OSS`: Alibaba Cloud Object Storage (OSS).
+// - `NAS`: Alibaba Cloud File Storage (NAS).
 func (o WorkspaceDatasetversionOutput) DataSourceType() pulumi.StringOutput {
 	return o.ApplyT(func(v *WorkspaceDatasetversion) pulumi.StringOutput { return v.DataSourceType }).(pulumi.StringOutput)
 }
@@ -524,16 +539,14 @@ func (o WorkspaceDatasetversionOutput) Labels() WorkspaceDatasetversionLabelArra
 	return o.ApplyT(func(v *WorkspaceDatasetversion) WorkspaceDatasetversionLabelArrayOutput { return v.Labels }).(WorkspaceDatasetversionLabelArrayOutput)
 }
 
-// The extended field, which is of the JsonString type.
-//
-// When DLC uses a dataset, you can specify the default Mount path for the dataset by configuring the mountPath field.
+// The extended fields, as a JSON string. To set the default mount path used when DLC mounts the dataset version, set the `mountPath` key, for example `{"mountPath":"/mnt/data/version/"}`.
 func (o WorkspaceDatasetversionOutput) Options() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *WorkspaceDatasetversion) pulumi.StringPtrOutput { return v.Options }).(pulumi.StringPtrOutput)
 }
 
 // The properties of the dataset. The following values are supported:
-// - FILE: FILE.
-// - DIRECTORY: folder.
+// - `FILE`: FILE.
+// - `DIRECTORY`: folder.
 func (o WorkspaceDatasetversionOutput) Property() pulumi.StringOutput {
 	return o.ApplyT(func(v *WorkspaceDatasetversion) pulumi.StringOutput { return v.Property }).(pulumi.StringOutput)
 }
@@ -543,7 +556,12 @@ func (o WorkspaceDatasetversionOutput) SourceId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *WorkspaceDatasetversion) pulumi.StringPtrOutput { return v.SourceId }).(pulumi.StringPtrOutput)
 }
 
-// The data source type. The default value is USER.
+// The data source type. Supported values:
+// - `PAI_PUBLIC_DATASET`: PAI public dataset.
+// - `ITAG`: A dataset generated from iTAG annotation results.
+// - `USER`: A user-registered dataset.
+//
+// Default value: `USER`.
 func (o WorkspaceDatasetversionOutput) SourceType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *WorkspaceDatasetversion) pulumi.StringPtrOutput { return v.SourceType }).(pulumi.StringPtrOutput)
 }
@@ -563,7 +581,7 @@ func (o WorkspaceDatasetversionOutput) Uri() pulumi.StringOutput {
 	return o.ApplyT(func(v *WorkspaceDatasetversion) pulumi.StringOutput { return v.Uri }).(pulumi.StringOutput)
 }
 
-// The name of the resource
+// (String) The name of the resource
 func (o WorkspaceDatasetversionOutput) VersionName() pulumi.StringOutput {
 	return o.ApplyT(func(v *WorkspaceDatasetversion) pulumi.StringOutput { return v.VersionName }).(pulumi.StringOutput)
 }

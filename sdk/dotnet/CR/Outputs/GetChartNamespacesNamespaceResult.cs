@@ -14,27 +14,27 @@ namespace Pulumi.AliCloud.CR.Outputs
     public sealed class GetChartNamespacesNamespaceResult
     {
         /// <summary>
-        /// Indicates whether a repository is automatically created when an image is pushed to the namespace.
+        /// (Bool) Indicates whether a repository is automatically created when an image is pushed to the namespace.
         /// </summary>
         public readonly bool AutoCreateRepo;
         /// <summary>
-        /// The ID of the namespace.
+        /// (String) The ID of the namespace.
         /// </summary>
         public readonly string ChartNamespaceId;
         /// <summary>
-        /// The default repository type. Valid values: `PUBLIC`,`PRIVATE`.
+        /// (String) The default repository type. Valid values: `PUBLIC`,`PRIVATE`.
         /// </summary>
         public readonly string DefaultRepoType;
         /// <summary>
-        /// The ID of the Chart Namespace.
+        /// (String) The ID of the Chart Namespace.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ID of the namespace.
+        /// The ID of the Container Registry instance.
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// The name of the namespace.
+        /// (String) The name of the namespace.
         /// </summary>
         public readonly string NamespaceName;
 

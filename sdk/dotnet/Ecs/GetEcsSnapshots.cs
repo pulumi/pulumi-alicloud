@@ -643,12 +643,12 @@ namespace Pulumi.AliCloud.Ecs
     public sealed class GetEcsSnapshotsResult
     {
         /// <summary>
-        /// The category of the snapshot.
+        /// (String) The category of the snapshot.
         /// </summary>
         public readonly string? Category;
         public readonly bool? DryRun;
         /// <summary>
-        /// Indicates whether the snapshot was encrypted.
+        /// (Bool) Indicates whether the snapshot was encrypted.
         /// </summary>
         public readonly bool? Encrypted;
         /// <summary>
@@ -659,45 +659,45 @@ namespace Pulumi.AliCloud.Ecs
         public readonly string? KmsKeyId;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Snapshot names.
+        /// (List) A list of Snapshot names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The ID of the resource group to which the snapshot belongs.
+        /// (String) The ID of the resource group to which the snapshot belongs.
         /// </summary>
         public readonly string? ResourceGroupId;
         public readonly string? SnapshotLinkId;
         /// <summary>
-        /// The name of the snapshot.
+        /// (String) The name of the snapshot.
         /// </summary>
         public readonly string? SnapshotName;
         /// <summary>
-        /// The type of the snapshot.
+        /// (String) The type of the snapshot.
         /// </summary>
         public readonly string? SnapshotType;
         /// <summary>
-        /// A list of Ecs Snapshots. Each element contains the following attributes:
+        /// A list of Ecs Snapshots.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEcsSnapshotsSnapshotResult> Snapshots;
         /// <summary>
-        /// The type of the source disk.
+        /// (String) The type of the source disk.
         /// </summary>
         public readonly string? SourceDiskType;
         /// <summary>
-        /// The status of the snapshot.
+        /// (String) The status of the snapshot.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// The tags of the snapshot.
+        /// (Map) The tags of the snapshot.
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
         /// <summary>
-        /// The type of the snapshot.
+        /// (String) The type of the snapshot.
         /// </summary>
         public readonly string? Type;
         /// <summary>
-        /// Indicates whether the snapshot was used to create images or cloud disks.
+        /// (String) Indicates whether the snapshot was used to create images or cloud disks.
         /// </summary>
         public readonly string? Usage;
 

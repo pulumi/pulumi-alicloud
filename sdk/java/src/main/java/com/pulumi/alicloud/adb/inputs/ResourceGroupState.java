@@ -49,14 +49,14 @@ public final class ResourceGroupState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * (Available since v1.261.0) The endpoint of the resource group.
+     * (String, Available since v1.261.0) The endpoint of the resource group.
      * 
      */
     @Import(name="connectionString")
     private @Nullable Output<String> connectionString;
 
     /**
-     * @return (Available since v1.261.0) The endpoint of the resource group.
+     * @return (String, Available since v1.261.0) The endpoint of the resource group.
      * 
      */
     public Optional<Output<String>> connectionString() {
@@ -64,14 +64,14 @@ public final class ResourceGroupState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The time when the resource group was created.
+     * (String) The time when the resource group was created.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The time when the resource group was created.
+     * @return (String) The time when the resource group was created.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -139,14 +139,14 @@ public final class ResourceGroupState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The query execution mode. Default value: `interactive`. Valid values: `interactive`, `batch`.
+     * The query execution mode. Default value: `interactive`. Valid values: `batch`, `defaultType`, `interactive`, `job`.
      * 
      */
     @Import(name="groupType")
     private @Nullable Output<String> groupType;
 
     /**
-     * @return The query execution mode. Default value: `interactive`. Valid values: `interactive`, `batch`.
+     * @return The query execution mode. Default value: `interactive`. Valid values: `batch`, `defaultType`, `interactive`, `job`.
      * 
      */
     public Optional<Output<String>> groupType() {
@@ -229,14 +229,14 @@ public final class ResourceGroupState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * (Available since v1.261.0) The port number of the resource group.
+     * (String, Available since v1.261.0) The port number of the resource group.
      * 
      */
     @Import(name="port")
     private @Nullable Output<String> port;
 
     /**
-     * @return (Available since v1.261.0) The port number of the resource group.
+     * @return (String, Available since v1.261.0) The port number of the resource group.
      * 
      */
     public Optional<Output<String>> port() {
@@ -244,14 +244,14 @@ public final class ResourceGroupState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * (Available since v1.261.0) The status of the resource group.
+     * (String, Available since v1.261.0) The status of the resource group.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return (Available since v1.261.0) The status of the resource group.
+     * @return (String, Available since v1.261.0) The status of the resource group.
      * 
      */
     public Optional<Output<String>> status() {
@@ -259,14 +259,14 @@ public final class ResourceGroupState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The time when the resource group was updated.
+     * (String) The time when the resource group was updated.
      * 
      */
     @Import(name="updateTime")
     private @Nullable Output<String> updateTime;
 
     /**
-     * @return The time when the resource group was updated.
+     * @return (String) The time when the resource group was updated.
      * 
      */
     public Optional<Output<String>> updateTime() {
@@ -274,14 +274,14 @@ public final class ResourceGroupState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The database accounts that are associated with the resource group.
+     * (String) The database accounts that are associated with the resource group.
      * 
      */
     @Import(name="user")
     private @Nullable Output<String> user;
 
     /**
-     * @return The database accounts that are associated with the resource group.
+     * @return (String) The database accounts that are associated with the resource group.
      * 
      */
     public Optional<Output<String>> user() {
@@ -388,7 +388,7 @@ public final class ResourceGroupState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param connectionString (Available since v1.261.0) The endpoint of the resource group.
+         * @param connectionString (String, Available since v1.261.0) The endpoint of the resource group.
          * 
          * @return builder
          * 
@@ -399,7 +399,7 @@ public final class ResourceGroupState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param connectionString (Available since v1.261.0) The endpoint of the resource group.
+         * @param connectionString (String, Available since v1.261.0) The endpoint of the resource group.
          * 
          * @return builder
          * 
@@ -409,7 +409,7 @@ public final class ResourceGroupState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param createTime The time when the resource group was created.
+         * @param createTime (String) The time when the resource group was created.
          * 
          * @return builder
          * 
@@ -420,7 +420,7 @@ public final class ResourceGroupState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param createTime The time when the resource group was created.
+         * @param createTime (String) The time when the resource group was created.
          * 
          * @return builder
          * 
@@ -514,7 +514,7 @@ public final class ResourceGroupState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param groupType The query execution mode. Default value: `interactive`. Valid values: `interactive`, `batch`.
+         * @param groupType The query execution mode. Default value: `interactive`. Valid values: `batch`, `defaultType`, `interactive`, `job`.
          * 
          * @return builder
          * 
@@ -525,7 +525,7 @@ public final class ResourceGroupState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param groupType The query execution mode. Default value: `interactive`. Valid values: `interactive`, `batch`.
+         * @param groupType The query execution mode. Default value: `interactive`. Valid values: `batch`, `defaultType`, `interactive`, `job`.
          * 
          * @return builder
          * 
@@ -640,7 +640,7 @@ public final class ResourceGroupState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param port (Available since v1.261.0) The port number of the resource group.
+         * @param port (String, Available since v1.261.0) The port number of the resource group.
          * 
          * @return builder
          * 
@@ -651,7 +651,7 @@ public final class ResourceGroupState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param port (Available since v1.261.0) The port number of the resource group.
+         * @param port (String, Available since v1.261.0) The port number of the resource group.
          * 
          * @return builder
          * 
@@ -661,7 +661,7 @@ public final class ResourceGroupState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param status (Available since v1.261.0) The status of the resource group.
+         * @param status (String, Available since v1.261.0) The status of the resource group.
          * 
          * @return builder
          * 
@@ -672,7 +672,7 @@ public final class ResourceGroupState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param status (Available since v1.261.0) The status of the resource group.
+         * @param status (String, Available since v1.261.0) The status of the resource group.
          * 
          * @return builder
          * 
@@ -682,7 +682,7 @@ public final class ResourceGroupState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param updateTime The time when the resource group was updated.
+         * @param updateTime (String) The time when the resource group was updated.
          * 
          * @return builder
          * 
@@ -693,7 +693,7 @@ public final class ResourceGroupState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param updateTime The time when the resource group was updated.
+         * @param updateTime (String) The time when the resource group was updated.
          * 
          * @return builder
          * 
@@ -703,7 +703,7 @@ public final class ResourceGroupState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param user The database accounts that are associated with the resource group.
+         * @param user (String) The database accounts that are associated with the resource group.
          * 
          * @return builder
          * 
@@ -714,7 +714,7 @@ public final class ResourceGroupState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param user The database accounts that are associated with the resource group.
+         * @param user (String) The database accounts that are associated with the resource group.
          * 
          * @return builder
          * 

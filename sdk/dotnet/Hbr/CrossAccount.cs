@@ -32,9 +32,11 @@ namespace Pulumi.AliCloud.Hbr
     /// {
     ///     var config = new Config();
     ///     var name = config.Get("name") ?? "terraform-example";
-    ///     var @default = new AliCloud.Hbr.CrossAccount("default", new()
+    ///     var @default = AliCloud.ResourceManager.GetAccounts.Invoke();
+    /// 
+    ///     var defaultCrossAccount = new AliCloud.Hbr.CrossAccount("default", new()
     ///     {
-    ///         CrossAccountUserId = 1,
+    ///         CrossAccountUserId = Output.Create(@default.Apply(@default =&gt; @default.Apply(getAccountsResult =&gt; getAccountsResult.Accounts[0]?.Id))).Apply(x =&gt; int.Parse(x, System.Globalization.CultureInfo.InvariantCulture)),
     ///         CrossAccountRoleName = name,
     ///         Alias = name,
     ///     });
@@ -42,7 +44,9 @@ namespace Pulumi.AliCloud.Hbr
     /// });
     /// ```
     /// 
-    /// 📚 Need more examples? VIEW MORE EXAMPLES
+    /// Resource Directory Mode
+    /// 
+    /// The resource-directory mode does not require `CrossAccountRoleName` or `Alias`. The member account ID must belong to the configured resource directory.
     /// 
     /// ## Import
     /// 
@@ -51,27 +55,39 @@ namespace Pulumi.AliCloud.Hbr
     /// ```sh
     /// $ pulumi import alicloud:hbr/crossAccount:CrossAccount example &lt;cross_account_user_id&gt;:&lt;cross_account_role_name&gt;
     /// ```
+    /// 
+    /// For a resource-directory relationship, use `&lt;cross_account_user_id&gt;:` with the trailing colon preserved:
+    /// 
+    /// ```sh
+    /// $ pulumi import alicloud:hbr/crossAccount:CrossAccount resource_directory &lt;cross_account_user_id&gt;:
+    /// ```
     /// </summary>
     [AliCloudResourceType("alicloud:hbr/crossAccount:CrossAccount")]
     public partial class CrossAccount : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Backup account alias
+        /// Backup account alias. It is required when `CrossAccountType` is `CROSS_ACCOUNT` and must not be set when `CrossAccountType` is `CROSS_ACCOUNT_BY_RD`.
         /// </summary>
         [Output("alias")]
         public Output<string?> Alias { get; private set; } = null!;
 
         /// <summary>
-        /// Timestamp of the creation time
+        /// (Int) Timestamp of the creation time
         /// </summary>
         [Output("createTime")]
         public Output<int> CreateTime { get; private set; } = null!;
 
         /// <summary>
-        /// The name of RAM role that the backup account authorizes the management account to manage its resources
+        /// The name of the RAM role that the backup account authorizes the management account to manage its resources. It is required when `CrossAccountType` is `CROSS_ACCOUNT` and must not be set when `CrossAccountType` is `CROSS_ACCOUNT_BY_RD`.
         /// </summary>
         [Output("crossAccountRoleName")]
         public Output<string> CrossAccountRoleName { get; private set; } = null!;
+
+        /// <summary>
+        /// The cross-account mode. Valid values: `CROSS_ACCOUNT` (RAM-role based) and `CROSS_ACCOUNT_BY_RD` (resource-directory based). Defaults to `CROSS_ACCOUNT`.
+        /// </summary>
+        [Output("crossAccountType")]
+        public Output<string> CrossAccountType { get; private set; } = null!;
 
         /// <summary>
         /// The uid of the backup account.
@@ -126,16 +142,22 @@ namespace Pulumi.AliCloud.Hbr
     public sealed class CrossAccountArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Backup account alias
+        /// Backup account alias. It is required when `CrossAccountType` is `CROSS_ACCOUNT` and must not be set when `CrossAccountType` is `CROSS_ACCOUNT_BY_RD`.
         /// </summary>
         [Input("alias")]
         public Input<string>? Alias { get; set; }
 
         /// <summary>
-        /// The name of RAM role that the backup account authorizes the management account to manage its resources
+        /// The name of the RAM role that the backup account authorizes the management account to manage its resources. It is required when `CrossAccountType` is `CROSS_ACCOUNT` and must not be set when `CrossAccountType` is `CROSS_ACCOUNT_BY_RD`.
         /// </summary>
-        [Input("crossAccountRoleName", required: true)]
-        public Input<string> CrossAccountRoleName { get; set; } = null!;
+        [Input("crossAccountRoleName")]
+        public Input<string>? CrossAccountRoleName { get; set; }
+
+        /// <summary>
+        /// The cross-account mode. Valid values: `CROSS_ACCOUNT` (RAM-role based) and `CROSS_ACCOUNT_BY_RD` (resource-directory based). Defaults to `CROSS_ACCOUNT`.
+        /// </summary>
+        [Input("crossAccountType")]
+        public Input<string>? CrossAccountType { get; set; }
 
         /// <summary>
         /// The uid of the backup account.
@@ -152,22 +174,28 @@ namespace Pulumi.AliCloud.Hbr
     public sealed class CrossAccountState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Backup account alias
+        /// Backup account alias. It is required when `CrossAccountType` is `CROSS_ACCOUNT` and must not be set when `CrossAccountType` is `CROSS_ACCOUNT_BY_RD`.
         /// </summary>
         [Input("alias")]
         public Input<string>? Alias { get; set; }
 
         /// <summary>
-        /// Timestamp of the creation time
+        /// (Int) Timestamp of the creation time
         /// </summary>
         [Input("createTime")]
         public Input<int>? CreateTime { get; set; }
 
         /// <summary>
-        /// The name of RAM role that the backup account authorizes the management account to manage its resources
+        /// The name of the RAM role that the backup account authorizes the management account to manage its resources. It is required when `CrossAccountType` is `CROSS_ACCOUNT` and must not be set when `CrossAccountType` is `CROSS_ACCOUNT_BY_RD`.
         /// </summary>
         [Input("crossAccountRoleName")]
         public Input<string>? CrossAccountRoleName { get; set; }
+
+        /// <summary>
+        /// The cross-account mode. Valid values: `CROSS_ACCOUNT` (RAM-role based) and `CROSS_ACCOUNT_BY_RD` (resource-directory based). Defaults to `CROSS_ACCOUNT`.
+        /// </summary>
+        [Input("crossAccountType")]
+        public Input<string>? CrossAccountType { get; set; }
 
         /// <summary>
         /// The uid of the backup account.

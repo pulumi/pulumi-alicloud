@@ -17,14 +17,59 @@ public final class AppState extends com.pulumi.resources.ResourceArgs {
     public static final AppState Empty = new AppState();
 
     /**
-     * The description of the app. Defaults to null.
+     * (Computed, Sensitive, String, Available since v2.7.0) The APPCode of the app, which can be used as an alternative credential to call APIs. It is stored in the Terraform state as sensitive data.
+     * 
+     */
+    @Import(name="appCode")
+    private @Nullable Output<String> appCode;
+
+    /**
+     * @return (Computed, Sensitive, String, Available since v2.7.0) The APPCode of the app, which can be used as an alternative credential to call APIs. It is stored in the Terraform state as sensitive data.
+     * 
+     */
+    public Optional<Output<String>> appCode() {
+        return Optional.ofNullable(this.appCode);
+    }
+
+    /**
+     * (Computed, String, Available since v2.7.0) The key of the app, used as the identity to call APIs.
+     * 
+     */
+    @Import(name="appKey")
+    private @Nullable Output<String> appKey;
+
+    /**
+     * @return (Computed, String, Available since v2.7.0) The key of the app, used as the identity to call APIs.
+     * 
+     */
+    public Optional<Output<String>> appKey() {
+        return Optional.ofNullable(this.appKey);
+    }
+
+    /**
+     * (Computed, Sensitive, String, Available since v2.7.0) The secret of the app. It is stored in the Terraform state as sensitive data and is required together with `appKey` to call APIs.
+     * 
+     */
+    @Import(name="appSecret")
+    private @Nullable Output<String> appSecret;
+
+    /**
+     * @return (Computed, Sensitive, String, Available since v2.7.0) The secret of the app. It is stored in the Terraform state as sensitive data and is required together with `appKey` to call APIs.
+     * 
+     */
+    public Optional<Output<String>> appSecret() {
+        return Optional.ofNullable(this.appSecret);
+    }
+
+    /**
+     * The description of the app. Defaults to `null`.
      * 
      */
     @Import(name="description")
     private @Nullable Output<String> description;
 
     /**
-     * @return The description of the app. Defaults to null.
+     * @return The description of the app. Defaults to `null`.
      * 
      */
     public Optional<Output<String>> description() {
@@ -64,6 +109,9 @@ public final class AppState extends com.pulumi.resources.ResourceArgs {
     private AppState() {}
 
     private AppState(AppState $) {
+        this.appCode = $.appCode;
+        this.appKey = $.appKey;
+        this.appSecret = $.appSecret;
         this.description = $.description;
         this.name = $.name;
         this.tags = $.tags;
@@ -88,7 +136,70 @@ public final class AppState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param description The description of the app. Defaults to null.
+         * @param appCode (Computed, Sensitive, String, Available since v2.7.0) The APPCode of the app, which can be used as an alternative credential to call APIs. It is stored in the Terraform state as sensitive data.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder appCode(@Nullable Output<String> appCode) {
+            $.appCode = appCode;
+            return this;
+        }
+
+        /**
+         * @param appCode (Computed, Sensitive, String, Available since v2.7.0) The APPCode of the app, which can be used as an alternative credential to call APIs. It is stored in the Terraform state as sensitive data.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder appCode(String appCode) {
+            return appCode(Output.of(appCode));
+        }
+
+        /**
+         * @param appKey (Computed, String, Available since v2.7.0) The key of the app, used as the identity to call APIs.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder appKey(@Nullable Output<String> appKey) {
+            $.appKey = appKey;
+            return this;
+        }
+
+        /**
+         * @param appKey (Computed, String, Available since v2.7.0) The key of the app, used as the identity to call APIs.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder appKey(String appKey) {
+            return appKey(Output.of(appKey));
+        }
+
+        /**
+         * @param appSecret (Computed, Sensitive, String, Available since v2.7.0) The secret of the app. It is stored in the Terraform state as sensitive data and is required together with `appKey` to call APIs.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder appSecret(@Nullable Output<String> appSecret) {
+            $.appSecret = appSecret;
+            return this;
+        }
+
+        /**
+         * @param appSecret (Computed, Sensitive, String, Available since v2.7.0) The secret of the app. It is stored in the Terraform state as sensitive data and is required together with `appKey` to call APIs.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder appSecret(String appSecret) {
+            return appSecret(Output.of(appSecret));
+        }
+
+        /**
+         * @param description The description of the app. Defaults to `null`.
          * 
          * @return builder
          * 
@@ -99,7 +210,7 @@ public final class AppState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param description The description of the app. Defaults to null.
+         * @param description The description of the app. Defaults to `null`.
          * 
          * @return builder
          * 

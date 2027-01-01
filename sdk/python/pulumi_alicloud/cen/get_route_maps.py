@@ -60,7 +60,7 @@ class GetRouteMapsResult:
     @pulumi.getter(name="cenId")
     def cen_id(self) -> _builtins.str:
         """
-        The ID of the CEN instance.
+        (String) The ID of the CEN instance.
         """
         return pulumi.get(self, "cen_id")
 
@@ -68,7 +68,7 @@ class GetRouteMapsResult:
     @pulumi.getter(name="cenRegionId")
     def cen_region_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the region to which the CEN instance belongs.
+        (String) The ID of the region to which the CEN instance belongs.
         """
         return pulumi.get(self, "cen_region_id")
 
@@ -89,7 +89,7 @@ class GetRouteMapsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of CEN route map IDs. Each item formats as `<cen_id>:<route_map_id>`. Before 1.161.0, its element is `route_map_id`.
+        (List) A list of CEN route map IDs. Each item formats as `<cen_id>:<route_map_id>`. Before 1.161.0, its element is `route_map_id`.
         """
         return pulumi.get(self, "ids")
 
@@ -97,7 +97,7 @@ class GetRouteMapsResult:
     @pulumi.getter
     def maps(self) -> Sequence['outputs.GetRouteMapsMapResult']:
         """
-        A list of CEN instances. Each element contains the following attributes:
+        A list of CEN instances.
         """
         return pulumi.get(self, "maps")
 
@@ -110,7 +110,7 @@ class GetRouteMapsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the route map.
+        (String) The status of the route map.
         """
         return pulumi.get(self, "status")
 
@@ -118,7 +118,7 @@ class GetRouteMapsResult:
     @pulumi.getter(name="transmitDirection")
     def transmit_direction(self) -> Optional[_builtins.str]:
         """
-        The direction in which the route map is applied.
+        (String) The direction in which the route map is applied.
         """
         return pulumi.get(self, "transmit_direction")
 
@@ -151,7 +151,7 @@ def get_route_maps(cen_id: Optional[_builtins.str] = None,
     """
     This data source provides CEN Route Maps available to the user.
 
-    > **NOTE:** Available in v1.87.0+.
+    > **NOTE:** Available since v1.87.0+.
 
     ## Example Usage
 
@@ -159,10 +159,24 @@ def get_route_maps(cen_id: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_alicloud as alicloud
 
-    this = alicloud.cen.get_route_maps(cen_id="cen-ihdlgo87ai********",
-        ids=["cen-ihdlgo87ai:cenrmap-bnh97kb3mn********"],
+    config = pulumi.Config()
+    child_region = config.get("childRegion")
+    if child_region is None:
+        child_region = "cn-hangzhou"
+    example = alicloud.cen.Instance("example", cen_instance_name="tf_example")
+    example_transit_router = alicloud.cen.TransitRouter("example", cen_id=example.id)
+    example_route_map = alicloud.cen.RouteMap("example",
+        cen_id=example.id,
+        cen_region_id=example_transit_router.region_id,
+        map_result="Permit",
+        priority=3,
+        transmit_direction="RegionIn",
+        description="datasource_test",
+        destination_region_ids=[child_region])
+    this = alicloud.cen.get_route_maps_output(cen_id=example.id,
+        ids=[example_route_map.id],
         description_regex="datasource_test",
-        cen_region_id="cn-hangzhou",
+        cen_region_id=child_region,
         transmit_direction="RegionIn",
         status="Active")
     pulumi.export("firstCenRouteMapId", this.maps[0].route_map_id)
@@ -174,8 +188,8 @@ def get_route_maps(cen_id: Optional[_builtins.str] = None,
     :param _builtins.str description_regex: A regex string to filter CEN route map by description.
     :param Sequence[_builtins.str] ids: A list of CEN route map IDs. Each item formats as `<cen_id>:<route_map_id>`.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str status: The status of the route map, including `Creating`, `Active` and `Deleting`.
-    :param _builtins.str transmit_direction: The direction in which the route map is applied, including `RegionIn` and `RegionOut`.
+    :param _builtins.str status: The status of the route map, including `Creating`, `Active` and `Deleting`. Valid values: `Active`, `Creating`, `Deleting`.
+    :param _builtins.str transmit_direction: The direction in which the route map is applied, including `RegionIn` and `RegionOut`. Valid values: `RegionIn`, `RegionOut`.
     """
     __args__ = dict()
     __args__['cenId'] = cen_id
@@ -209,7 +223,7 @@ def get_route_maps_output(cen_id: pulumi.Input[Optional[_builtins.str]] = None,
     """
     This data source provides CEN Route Maps available to the user.
 
-    > **NOTE:** Available in v1.87.0+.
+    > **NOTE:** Available since v1.87.0+.
 
     ## Example Usage
 
@@ -217,10 +231,24 @@ def get_route_maps_output(cen_id: pulumi.Input[Optional[_builtins.str]] = None,
     import pulumi
     import pulumi_alicloud as alicloud
 
-    this = alicloud.cen.get_route_maps(cen_id="cen-ihdlgo87ai********",
-        ids=["cen-ihdlgo87ai:cenrmap-bnh97kb3mn********"],
+    config = pulumi.Config()
+    child_region = config.get("childRegion")
+    if child_region is None:
+        child_region = "cn-hangzhou"
+    example = alicloud.cen.Instance("example", cen_instance_name="tf_example")
+    example_transit_router = alicloud.cen.TransitRouter("example", cen_id=example.id)
+    example_route_map = alicloud.cen.RouteMap("example",
+        cen_id=example.id,
+        cen_region_id=example_transit_router.region_id,
+        map_result="Permit",
+        priority=3,
+        transmit_direction="RegionIn",
+        description="datasource_test",
+        destination_region_ids=[child_region])
+    this = alicloud.cen.get_route_maps_output(cen_id=example.id,
+        ids=[example_route_map.id],
         description_regex="datasource_test",
-        cen_region_id="cn-hangzhou",
+        cen_region_id=child_region,
         transmit_direction="RegionIn",
         status="Active")
     pulumi.export("firstCenRouteMapId", this.maps[0].route_map_id)
@@ -232,8 +260,8 @@ def get_route_maps_output(cen_id: pulumi.Input[Optional[_builtins.str]] = None,
     :param _builtins.str description_regex: A regex string to filter CEN route map by description.
     :param Sequence[_builtins.str] ids: A list of CEN route map IDs. Each item formats as `<cen_id>:<route_map_id>`.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str status: The status of the route map, including `Creating`, `Active` and `Deleting`.
-    :param _builtins.str transmit_direction: The direction in which the route map is applied, including `RegionIn` and `RegionOut`.
+    :param _builtins.str status: The status of the route map, including `Creating`, `Active` and `Deleting`. Valid values: `Active`, `Creating`, `Deleting`.
+    :param _builtins.str transmit_direction: The direction in which the route map is applied, including `RegionIn` and `RegionOut`. Valid values: `RegionIn`, `RegionOut`.
     """
     __args__ = dict()
     __args__['cenId'] = cen_id

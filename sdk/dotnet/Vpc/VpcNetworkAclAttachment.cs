@@ -102,7 +102,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> ResourceType { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the Network Acl Attachment.
+        /// (String) The status of the Network Acl Attachment.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -198,7 +198,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? ResourceType { get; set; }
 
         /// <summary>
-        /// The status of the Network Acl Attachment.
+        /// (String) The status of the Network Acl Attachment.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

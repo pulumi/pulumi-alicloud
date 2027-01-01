@@ -104,15 +104,15 @@ namespace Pulumi.AliCloud.Rds
     public partial class RdsCloneDbInstance : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// This parameter is only supported by the RDS PostgreSQL cloud disk version. This parameter indicates the authentication method. It is allowed only when the public key of the client certificate authority is enabled. Valid values: `Cert` and `Perfer` and `verify-ca` and `verify-full (supported by RDS PostgreSQL above 12)`.
+        /// This parameter is only supported by the RDS PostgreSQL cloud disk version. This parameter indicates the authentication method. It is allowed only when the public key of the client certificate authority is enabled. Valid values: `Cert`, `Perfer`, `verify-ca`, `verify-full`.
         /// </summary>
         [Output("acl")]
         public Output<string> Acl { get; private set; } = null!;
 
         /// <summary>
         /// How to upgrade the minor version of the instance. Valid values:
-        /// * **Auto**: automatically upgrade the minor version.
-        /// * **Manual**: It is not automatically upgraded. It is only mandatory when the current version is offline.
+        /// * `Auto`: automatically upgrade the minor version.
+        /// * `Manual`: It is not automatically upgraded. It is only mandatory when the current version is offline.
         /// </summary>
         [Output("autoUpgradeMinorVersion")]
         public Output<string> AutoUpgradeMinorVersion { get; private set; } = null!;
@@ -127,14 +127,14 @@ namespace Pulumi.AliCloud.Rds
 
         /// <summary>
         /// The type of backup that is used to restore the data of the original instance. Valid values:
-        /// * **FullBackup**: full backup
-        /// * **IncrementalBackup**: incremental backup
+        /// * `FullBackup`: full backup
+        /// * `IncrementalBackup`: incremental backup
         /// </summary>
         [Output("backupType")]
         public Output<string?> BackupType { get; private set; } = null!;
 
         /// <summary>
-        /// This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the certificate type. When the value of SslAction is Open, the default value of this parameter is aliyun. Value range:
+        /// This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the certificate type. When the value of `SslAction` is Open, the default value of this parameter is aliyun. Value range:
         /// * **aliyun**: using cloud certificates
         /// * **custom**: use a custom certificate. Valid values: `Aliyun`, `Custom`.
         /// </summary>
@@ -143,14 +143,10 @@ namespace Pulumi.AliCloud.Rds
 
         /// <summary>
         /// Instance series. Valid values:
-        /// * **Basic**: Basic Edition
-        /// * **HighAvailability**: High availability
-        /// * **AlwaysOn**: Cluster Edition
-        /// * **Finance**: Three-node Enterprise Edition.
-        /// * **serverless_basic**: Serverless Basic Edition. (Available since v1.200.0)
-        /// * **serverless_standard**: MySQL Serverless High Availability Edition. (Available since v1.207.0)
-        /// * **serverless_ha**: SQLServer Serverless High Availability Edition. (Available since v1.207.0)
-        /// * **cluster**: MySQL Cluster Edition. (Available since v1.207.0)
+        /// * `Basic`: Basic Edition
+        /// * `HighAvailability`: High availability
+        /// * `AlwaysOn`: Cluster Edition
+        /// * `Finance`: Three-node Enterprise Edition.
         /// </summary>
         [Output("category")]
         public Output<string> Category { get; private set; } = null!;
@@ -162,7 +158,7 @@ namespace Pulumi.AliCloud.Rds
         public Output<string?> Certificate { get; private set; } = null!;
 
         /// <summary>
-        /// This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the public key of the client certification authority. If the value of ClientCaEnabled is 1, this parameter must be configured.
+        /// This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the public key of the client certification authority. If the value of `ClientCaEnabled` is 1, this parameter must be configured.
         /// </summary>
         [Output("clientCaCert")]
         public Output<string?> ClientCaCert { get; private set; } = null!;
@@ -174,7 +170,7 @@ namespace Pulumi.AliCloud.Rds
         public Output<int?> ClientCaEnabled { get; private set; } = null!;
 
         /// <summary>
-        /// This parameter is only supported by the RDS PostgreSQL cloud disk version, which indicates that the client revokes the certificate file. If the value of ClientCrlEnabled is 1, this parameter must be configured.
+        /// This parameter is only supported by the RDS PostgreSQL cloud disk version, which indicates that the client revokes the certificate file. If the value of `ClientCrlEnabled` is 1, this parameter must be configured.
         /// </summary>
         [Output("clientCertRevocationList")]
         public Output<string?> ClientCertRevocationList { get; private set; } = null!;
@@ -186,7 +182,7 @@ namespace Pulumi.AliCloud.Rds
         public Output<int?> ClientCrlEnabled { get; private set; } = null!;
 
         /// <summary>
-        /// The database connection address.
+        /// (String) The database connection address.
         /// </summary>
         [Output("connectionString")]
         public Output<string> ConnectionString { get; private set; } = null!;
@@ -219,12 +215,6 @@ namespace Pulumi.AliCloud.Rds
 
         /// <summary>
         /// The type of storage media that is used for the new instance. Valid values:
-        /// * **local_ssd**: local SSDs
-        /// * **cloud_ssd**: standard SSDs
-        /// * **cloud_essd**: enhanced SSDs (ESSDs) of performance level 1 (PL1)
-        /// * **cloud_essd2**: ESSDs of PL2
-        /// * **cloud_essd3**: ESSDs of PL3
-        /// * **general_essd**: general ESSDS Available since v1.258.0
         /// </summary>
         [Output("dbInstanceStorageType")]
         public Output<string> DbInstanceStorageType { get; private set; } = null!;
@@ -280,7 +270,11 @@ namespace Pulumi.AliCloud.Rds
         public Output<string?> EncryptionKey { get; private set; } = null!;
 
         /// <summary>
-        /// Database type. Value options: MySQL, SQLServer, PostgreSQL, MariaDB.
+        /// Database type. Supported values:
+        /// - `MySQL`: MySQL.
+        /// - `SQLServer`: SQL Server.
+        /// - `PostgreSQL`: PostgreSQL.
+        /// - `MariaDB`: MariaDB.
         /// </summary>
         [Output("engine")]
         public Output<string> Engine { get; private set; } = null!;
@@ -296,23 +290,23 @@ namespace Pulumi.AliCloud.Rds
         public Output<string> EngineVersion { get; private set; } = null!;
 
         /// <summary>
-        /// Set it to true to make some parameter efficient when modifying them. Default to false.
+        /// Set it to true to make some parameter efficient when modifying them. Default to `False`.
         /// </summary>
         [Output("forceRestart")]
         public Output<bool?> ForceRestart { get; private set; } = null!;
 
         /// <summary>
         /// The high availability mode. Valid values:
-        /// * **RPO**: Data persistence is preferred. The instance preferentially ensures data reliability to minimize data loss. Use this mode if you have higher requirements on data consistency.
-        /// * **RTO**: Instance availability is preferred. The instance restores services as soon as possible to ensure availability. Use this mode if you have higher requirements on service availability.
+        /// * `RPO`: Data persistence is preferred. The instance preferentially ensures data reliability to minimize data loss. Use this mode if you have higher requirements on data consistency.
+        /// * `RTO`: Instance availability is preferred. The instance restores services as soon as possible to ensure availability. Use this mode if you have higher requirements on service availability.
         /// </summary>
         [Output("haMode")]
         public Output<string> HaMode { get; private set; } = null!;
 
         /// <summary>
         /// The network type of the instance. Valid values:
-        /// * **Classic**: Classic Network
-        /// * **VPC**: VPC.
+        /// * `Classic`: Classic Network
+        /// * `VPC`: VPC.
         /// </summary>
         [Output("instanceNetworkType")]
         public Output<string> InstanceNetworkType { get; private set; } = null!;
@@ -376,13 +370,18 @@ namespace Pulumi.AliCloud.Rds
         public Output<string?> PrivateKey { get; private set; } = null!;
 
         /// <summary>
-        /// The released keep policy.
+        /// The retention policy for archived backups after the instance is released. Supported values:
+        /// - `None`: Does not retain any archived backup.
+        /// - `Lastest`: Retains the last archived backup.
+        /// - `All`: Retains all archived backups.
+        /// 
+        /// Only RDS MySQL instances that use high-performance local disks support this parameter.
         /// </summary>
         [Output("releasedKeepPolicy")]
         public Output<string?> ReleasedKeepPolicy { get; private set; } = null!;
 
         /// <summary>
-        /// This parameter is only supported by the RDS PostgreSQL cloud disk version, indicating the authentication method of the replication permission. It is only allowed when the public key of the client certificate authority is enabled. Valid values: `Cert` and `Perfer` and `verify-ca` and `verify-full (supported by RDS PostgreSQL above 12)`.
+        /// This parameter is only supported by the RDS PostgreSQL cloud disk version, indicating the authentication method of the replication permission. It is only allowed when the public key of the client certificate authority is enabled. Valid values: `Cert`, `Perfer`, `verify-ca`, `verify-full`.
         /// </summary>
         [Output("replicationAcl")]
         public Output<string> ReplicationAcl { get; private set; } = null!;
@@ -467,9 +466,9 @@ namespace Pulumi.AliCloud.Rds
 
         /// <summary>
         /// [The data replication mode](https://www.alibabacloud.com/help/doc-detail/96055.htm). Valid values:
-        /// * **Sync**: strong synchronization
-        /// * **Semi-sync**: Semi-synchronous
-        /// * **Async**: asynchronous
+        /// * `Sync`: strong synchronization
+        /// * `Semi-sync`: Semi-synchronous
+        /// * `Async`: asynchronous
         /// 
         /// &gt; **NOTE:** SQL Server 2017 cluster version is currently not supported.
         /// </summary>
@@ -493,8 +492,8 @@ namespace Pulumi.AliCloud.Rds
 
         /// <summary>
         /// The availability check method of the instance. Valid values:
-        /// - **SHORT**: Alibaba Cloud uses short-lived connections to check the availability of the instance.
-        /// - **LONG**: Alibaba Cloud uses persistent connections to check the availability of the instance.
+        /// - `SHORT`: Alibaba Cloud uses short-lived connections to check the availability of the instance.
+        /// - `LONG`: Alibaba Cloud uses persistent connections to check the availability of the instance.
         /// </summary>
         [Output("tcpConnectionType")]
         public Output<string> TcpConnectionType { get; private set; } = null!;
@@ -600,15 +599,15 @@ namespace Pulumi.AliCloud.Rds
     public sealed class RdsCloneDbInstanceArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// This parameter is only supported by the RDS PostgreSQL cloud disk version. This parameter indicates the authentication method. It is allowed only when the public key of the client certificate authority is enabled. Valid values: `Cert` and `Perfer` and `verify-ca` and `verify-full (supported by RDS PostgreSQL above 12)`.
+        /// This parameter is only supported by the RDS PostgreSQL cloud disk version. This parameter indicates the authentication method. It is allowed only when the public key of the client certificate authority is enabled. Valid values: `Cert`, `Perfer`, `verify-ca`, `verify-full`.
         /// </summary>
         [Input("acl")]
         public Input<string>? Acl { get; set; }
 
         /// <summary>
         /// How to upgrade the minor version of the instance. Valid values:
-        /// * **Auto**: automatically upgrade the minor version.
-        /// * **Manual**: It is not automatically upgraded. It is only mandatory when the current version is offline.
+        /// * `Auto`: automatically upgrade the minor version.
+        /// * `Manual`: It is not automatically upgraded. It is only mandatory when the current version is offline.
         /// </summary>
         [Input("autoUpgradeMinorVersion")]
         public Input<string>? AutoUpgradeMinorVersion { get; set; }
@@ -623,14 +622,14 @@ namespace Pulumi.AliCloud.Rds
 
         /// <summary>
         /// The type of backup that is used to restore the data of the original instance. Valid values:
-        /// * **FullBackup**: full backup
-        /// * **IncrementalBackup**: incremental backup
+        /// * `FullBackup`: full backup
+        /// * `IncrementalBackup`: incremental backup
         /// </summary>
         [Input("backupType")]
         public Input<string>? BackupType { get; set; }
 
         /// <summary>
-        /// This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the certificate type. When the value of SslAction is Open, the default value of this parameter is aliyun. Value range:
+        /// This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the certificate type. When the value of `SslAction` is Open, the default value of this parameter is aliyun. Value range:
         /// * **aliyun**: using cloud certificates
         /// * **custom**: use a custom certificate. Valid values: `Aliyun`, `Custom`.
         /// </summary>
@@ -639,14 +638,10 @@ namespace Pulumi.AliCloud.Rds
 
         /// <summary>
         /// Instance series. Valid values:
-        /// * **Basic**: Basic Edition
-        /// * **HighAvailability**: High availability
-        /// * **AlwaysOn**: Cluster Edition
-        /// * **Finance**: Three-node Enterprise Edition.
-        /// * **serverless_basic**: Serverless Basic Edition. (Available since v1.200.0)
-        /// * **serverless_standard**: MySQL Serverless High Availability Edition. (Available since v1.207.0)
-        /// * **serverless_ha**: SQLServer Serverless High Availability Edition. (Available since v1.207.0)
-        /// * **cluster**: MySQL Cluster Edition. (Available since v1.207.0)
+        /// * `Basic`: Basic Edition
+        /// * `HighAvailability`: High availability
+        /// * `AlwaysOn`: Cluster Edition
+        /// * `Finance`: Three-node Enterprise Edition.
         /// </summary>
         [Input("category")]
         public Input<string>? Category { get; set; }
@@ -658,7 +653,7 @@ namespace Pulumi.AliCloud.Rds
         public Input<string>? Certificate { get; set; }
 
         /// <summary>
-        /// This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the public key of the client certification authority. If the value of ClientCaEnabled is 1, this parameter must be configured.
+        /// This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the public key of the client certification authority. If the value of `ClientCaEnabled` is 1, this parameter must be configured.
         /// </summary>
         [Input("clientCaCert")]
         public Input<string>? ClientCaCert { get; set; }
@@ -670,7 +665,7 @@ namespace Pulumi.AliCloud.Rds
         public Input<int>? ClientCaEnabled { get; set; }
 
         /// <summary>
-        /// This parameter is only supported by the RDS PostgreSQL cloud disk version, which indicates that the client revokes the certificate file. If the value of ClientCrlEnabled is 1, this parameter must be configured.
+        /// This parameter is only supported by the RDS PostgreSQL cloud disk version, which indicates that the client revokes the certificate file. If the value of `ClientCrlEnabled` is 1, this parameter must be configured.
         /// </summary>
         [Input("clientCertRevocationList")]
         public Input<string>? ClientCertRevocationList { get; set; }
@@ -709,12 +704,6 @@ namespace Pulumi.AliCloud.Rds
 
         /// <summary>
         /// The type of storage media that is used for the new instance. Valid values:
-        /// * **local_ssd**: local SSDs
-        /// * **cloud_ssd**: standard SSDs
-        /// * **cloud_essd**: enhanced SSDs (ESSDs) of performance level 1 (PL1)
-        /// * **cloud_essd2**: ESSDs of PL2
-        /// * **cloud_essd3**: ESSDs of PL3
-        /// * **general_essd**: general ESSDS Available since v1.258.0
         /// </summary>
         [Input("dbInstanceStorageType", required: true)]
         public Input<string> DbInstanceStorageType { get; set; } = null!;
@@ -770,7 +759,11 @@ namespace Pulumi.AliCloud.Rds
         public Input<string>? EncryptionKey { get; set; }
 
         /// <summary>
-        /// Database type. Value options: MySQL, SQLServer, PostgreSQL, MariaDB.
+        /// Database type. Supported values:
+        /// - `MySQL`: MySQL.
+        /// - `SQLServer`: SQL Server.
+        /// - `PostgreSQL`: PostgreSQL.
+        /// - `MariaDB`: MariaDB.
         /// </summary>
         [Input("engine")]
         public Input<string>? Engine { get; set; }
@@ -786,23 +779,23 @@ namespace Pulumi.AliCloud.Rds
         public Input<string>? EngineVersion { get; set; }
 
         /// <summary>
-        /// Set it to true to make some parameter efficient when modifying them. Default to false.
+        /// Set it to true to make some parameter efficient when modifying them. Default to `False`.
         /// </summary>
         [Input("forceRestart")]
         public Input<bool>? ForceRestart { get; set; }
 
         /// <summary>
         /// The high availability mode. Valid values:
-        /// * **RPO**: Data persistence is preferred. The instance preferentially ensures data reliability to minimize data loss. Use this mode if you have higher requirements on data consistency.
-        /// * **RTO**: Instance availability is preferred. The instance restores services as soon as possible to ensure availability. Use this mode if you have higher requirements on service availability.
+        /// * `RPO`: Data persistence is preferred. The instance preferentially ensures data reliability to minimize data loss. Use this mode if you have higher requirements on data consistency.
+        /// * `RTO`: Instance availability is preferred. The instance restores services as soon as possible to ensure availability. Use this mode if you have higher requirements on service availability.
         /// </summary>
         [Input("haMode")]
         public Input<string>? HaMode { get; set; }
 
         /// <summary>
         /// The network type of the instance. Valid values:
-        /// * **Classic**: Classic Network
-        /// * **VPC**: VPC.
+        /// * `Classic`: Classic Network
+        /// * `VPC`: VPC.
         /// </summary>
         [Input("instanceNetworkType")]
         public Input<string>? InstanceNetworkType { get; set; }
@@ -878,13 +871,18 @@ namespace Pulumi.AliCloud.Rds
         public Input<string>? PrivateKey { get; set; }
 
         /// <summary>
-        /// The released keep policy.
+        /// The retention policy for archived backups after the instance is released. Supported values:
+        /// - `None`: Does not retain any archived backup.
+        /// - `Lastest`: Retains the last archived backup.
+        /// - `All`: Retains all archived backups.
+        /// 
+        /// Only RDS MySQL instances that use high-performance local disks support this parameter.
         /// </summary>
         [Input("releasedKeepPolicy")]
         public Input<string>? ReleasedKeepPolicy { get; set; }
 
         /// <summary>
-        /// This parameter is only supported by the RDS PostgreSQL cloud disk version, indicating the authentication method of the replication permission. It is only allowed when the public key of the client certificate authority is enabled. Valid values: `Cert` and `Perfer` and `verify-ca` and `verify-full (supported by RDS PostgreSQL above 12)`.
+        /// This parameter is only supported by the RDS PostgreSQL cloud disk version, indicating the authentication method of the replication permission. It is only allowed when the public key of the client certificate authority is enabled. Valid values: `Cert`, `Perfer`, `verify-ca`, `verify-full`.
         /// </summary>
         [Input("replicationAcl")]
         public Input<string>? ReplicationAcl { get; set; }
@@ -981,9 +979,9 @@ namespace Pulumi.AliCloud.Rds
 
         /// <summary>
         /// [The data replication mode](https://www.alibabacloud.com/help/doc-detail/96055.htm). Valid values:
-        /// * **Sync**: strong synchronization
-        /// * **Semi-sync**: Semi-synchronous
-        /// * **Async**: asynchronous
+        /// * `Sync`: strong synchronization
+        /// * `Semi-sync`: Semi-synchronous
+        /// * `Async`: asynchronous
         /// 
         /// &gt; **NOTE:** SQL Server 2017 cluster version is currently not supported.
         /// </summary>
@@ -1013,8 +1011,8 @@ namespace Pulumi.AliCloud.Rds
 
         /// <summary>
         /// The availability check method of the instance. Valid values:
-        /// - **SHORT**: Alibaba Cloud uses short-lived connections to check the availability of the instance.
-        /// - **LONG**: Alibaba Cloud uses persistent connections to check the availability of the instance.
+        /// - `SHORT`: Alibaba Cloud uses short-lived connections to check the availability of the instance.
+        /// - `LONG`: Alibaba Cloud uses persistent connections to check the availability of the instance.
         /// </summary>
         [Input("tcpConnectionType")]
         public Input<string>? TcpConnectionType { get; set; }
@@ -1082,15 +1080,15 @@ namespace Pulumi.AliCloud.Rds
     public sealed class RdsCloneDbInstanceState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// This parameter is only supported by the RDS PostgreSQL cloud disk version. This parameter indicates the authentication method. It is allowed only when the public key of the client certificate authority is enabled. Valid values: `Cert` and `Perfer` and `verify-ca` and `verify-full (supported by RDS PostgreSQL above 12)`.
+        /// This parameter is only supported by the RDS PostgreSQL cloud disk version. This parameter indicates the authentication method. It is allowed only when the public key of the client certificate authority is enabled. Valid values: `Cert`, `Perfer`, `verify-ca`, `verify-full`.
         /// </summary>
         [Input("acl")]
         public Input<string>? Acl { get; set; }
 
         /// <summary>
         /// How to upgrade the minor version of the instance. Valid values:
-        /// * **Auto**: automatically upgrade the minor version.
-        /// * **Manual**: It is not automatically upgraded. It is only mandatory when the current version is offline.
+        /// * `Auto`: automatically upgrade the minor version.
+        /// * `Manual`: It is not automatically upgraded. It is only mandatory when the current version is offline.
         /// </summary>
         [Input("autoUpgradeMinorVersion")]
         public Input<string>? AutoUpgradeMinorVersion { get; set; }
@@ -1105,14 +1103,14 @@ namespace Pulumi.AliCloud.Rds
 
         /// <summary>
         /// The type of backup that is used to restore the data of the original instance. Valid values:
-        /// * **FullBackup**: full backup
-        /// * **IncrementalBackup**: incremental backup
+        /// * `FullBackup`: full backup
+        /// * `IncrementalBackup`: incremental backup
         /// </summary>
         [Input("backupType")]
         public Input<string>? BackupType { get; set; }
 
         /// <summary>
-        /// This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the certificate type. When the value of SslAction is Open, the default value of this parameter is aliyun. Value range:
+        /// This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the certificate type. When the value of `SslAction` is Open, the default value of this parameter is aliyun. Value range:
         /// * **aliyun**: using cloud certificates
         /// * **custom**: use a custom certificate. Valid values: `Aliyun`, `Custom`.
         /// </summary>
@@ -1121,14 +1119,10 @@ namespace Pulumi.AliCloud.Rds
 
         /// <summary>
         /// Instance series. Valid values:
-        /// * **Basic**: Basic Edition
-        /// * **HighAvailability**: High availability
-        /// * **AlwaysOn**: Cluster Edition
-        /// * **Finance**: Three-node Enterprise Edition.
-        /// * **serverless_basic**: Serverless Basic Edition. (Available since v1.200.0)
-        /// * **serverless_standard**: MySQL Serverless High Availability Edition. (Available since v1.207.0)
-        /// * **serverless_ha**: SQLServer Serverless High Availability Edition. (Available since v1.207.0)
-        /// * **cluster**: MySQL Cluster Edition. (Available since v1.207.0)
+        /// * `Basic`: Basic Edition
+        /// * `HighAvailability`: High availability
+        /// * `AlwaysOn`: Cluster Edition
+        /// * `Finance`: Three-node Enterprise Edition.
         /// </summary>
         [Input("category")]
         public Input<string>? Category { get; set; }
@@ -1140,7 +1134,7 @@ namespace Pulumi.AliCloud.Rds
         public Input<string>? Certificate { get; set; }
 
         /// <summary>
-        /// This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the public key of the client certification authority. If the value of ClientCaEnabled is 1, this parameter must be configured.
+        /// This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the public key of the client certification authority. If the value of `ClientCaEnabled` is 1, this parameter must be configured.
         /// </summary>
         [Input("clientCaCert")]
         public Input<string>? ClientCaCert { get; set; }
@@ -1152,7 +1146,7 @@ namespace Pulumi.AliCloud.Rds
         public Input<int>? ClientCaEnabled { get; set; }
 
         /// <summary>
-        /// This parameter is only supported by the RDS PostgreSQL cloud disk version, which indicates that the client revokes the certificate file. If the value of ClientCrlEnabled is 1, this parameter must be configured.
+        /// This parameter is only supported by the RDS PostgreSQL cloud disk version, which indicates that the client revokes the certificate file. If the value of `ClientCrlEnabled` is 1, this parameter must be configured.
         /// </summary>
         [Input("clientCertRevocationList")]
         public Input<string>? ClientCertRevocationList { get; set; }
@@ -1164,7 +1158,7 @@ namespace Pulumi.AliCloud.Rds
         public Input<int>? ClientCrlEnabled { get; set; }
 
         /// <summary>
-        /// The database connection address.
+        /// (String) The database connection address.
         /// </summary>
         [Input("connectionString")]
         public Input<string>? ConnectionString { get; set; }
@@ -1197,12 +1191,6 @@ namespace Pulumi.AliCloud.Rds
 
         /// <summary>
         /// The type of storage media that is used for the new instance. Valid values:
-        /// * **local_ssd**: local SSDs
-        /// * **cloud_ssd**: standard SSDs
-        /// * **cloud_essd**: enhanced SSDs (ESSDs) of performance level 1 (PL1)
-        /// * **cloud_essd2**: ESSDs of PL2
-        /// * **cloud_essd3**: ESSDs of PL3
-        /// * **general_essd**: general ESSDS Available since v1.258.0
         /// </summary>
         [Input("dbInstanceStorageType")]
         public Input<string>? DbInstanceStorageType { get; set; }
@@ -1258,7 +1246,11 @@ namespace Pulumi.AliCloud.Rds
         public Input<string>? EncryptionKey { get; set; }
 
         /// <summary>
-        /// Database type. Value options: MySQL, SQLServer, PostgreSQL, MariaDB.
+        /// Database type. Supported values:
+        /// - `MySQL`: MySQL.
+        /// - `SQLServer`: SQL Server.
+        /// - `PostgreSQL`: PostgreSQL.
+        /// - `MariaDB`: MariaDB.
         /// </summary>
         [Input("engine")]
         public Input<string>? Engine { get; set; }
@@ -1274,23 +1266,23 @@ namespace Pulumi.AliCloud.Rds
         public Input<string>? EngineVersion { get; set; }
 
         /// <summary>
-        /// Set it to true to make some parameter efficient when modifying them. Default to false.
+        /// Set it to true to make some parameter efficient when modifying them. Default to `False`.
         /// </summary>
         [Input("forceRestart")]
         public Input<bool>? ForceRestart { get; set; }
 
         /// <summary>
         /// The high availability mode. Valid values:
-        /// * **RPO**: Data persistence is preferred. The instance preferentially ensures data reliability to minimize data loss. Use this mode if you have higher requirements on data consistency.
-        /// * **RTO**: Instance availability is preferred. The instance restores services as soon as possible to ensure availability. Use this mode if you have higher requirements on service availability.
+        /// * `RPO`: Data persistence is preferred. The instance preferentially ensures data reliability to minimize data loss. Use this mode if you have higher requirements on data consistency.
+        /// * `RTO`: Instance availability is preferred. The instance restores services as soon as possible to ensure availability. Use this mode if you have higher requirements on service availability.
         /// </summary>
         [Input("haMode")]
         public Input<string>? HaMode { get; set; }
 
         /// <summary>
         /// The network type of the instance. Valid values:
-        /// * **Classic**: Classic Network
-        /// * **VPC**: VPC.
+        /// * `Classic`: Classic Network
+        /// * `VPC`: VPC.
         /// </summary>
         [Input("instanceNetworkType")]
         public Input<string>? InstanceNetworkType { get; set; }
@@ -1366,13 +1358,18 @@ namespace Pulumi.AliCloud.Rds
         public Input<string>? PrivateKey { get; set; }
 
         /// <summary>
-        /// The released keep policy.
+        /// The retention policy for archived backups after the instance is released. Supported values:
+        /// - `None`: Does not retain any archived backup.
+        /// - `Lastest`: Retains the last archived backup.
+        /// - `All`: Retains all archived backups.
+        /// 
+        /// Only RDS MySQL instances that use high-performance local disks support this parameter.
         /// </summary>
         [Input("releasedKeepPolicy")]
         public Input<string>? ReleasedKeepPolicy { get; set; }
 
         /// <summary>
-        /// This parameter is only supported by the RDS PostgreSQL cloud disk version, indicating the authentication method of the replication permission. It is only allowed when the public key of the client certificate authority is enabled. Valid values: `Cert` and `Perfer` and `verify-ca` and `verify-full (supported by RDS PostgreSQL above 12)`.
+        /// This parameter is only supported by the RDS PostgreSQL cloud disk version, indicating the authentication method of the replication permission. It is only allowed when the public key of the client certificate authority is enabled. Valid values: `Cert`, `Perfer`, `verify-ca`, `verify-full`.
         /// </summary>
         [Input("replicationAcl")]
         public Input<string>? ReplicationAcl { get; set; }
@@ -1469,9 +1466,9 @@ namespace Pulumi.AliCloud.Rds
 
         /// <summary>
         /// [The data replication mode](https://www.alibabacloud.com/help/doc-detail/96055.htm). Valid values:
-        /// * **Sync**: strong synchronization
-        /// * **Semi-sync**: Semi-synchronous
-        /// * **Async**: asynchronous
+        /// * `Sync`: strong synchronization
+        /// * `Semi-sync`: Semi-synchronous
+        /// * `Async`: asynchronous
         /// 
         /// &gt; **NOTE:** SQL Server 2017 cluster version is currently not supported.
         /// </summary>
@@ -1501,8 +1498,8 @@ namespace Pulumi.AliCloud.Rds
 
         /// <summary>
         /// The availability check method of the instance. Valid values:
-        /// - **SHORT**: Alibaba Cloud uses short-lived connections to check the availability of the instance.
-        /// - **LONG**: Alibaba Cloud uses persistent connections to check the availability of the instance.
+        /// - `SHORT`: Alibaba Cloud uses short-lived connections to check the availability of the instance.
+        /// - `LONG`: Alibaba Cloud uses persistent connections to check the availability of the instance.
         /// </summary>
         [Input("tcpConnectionType")]
         public Input<string>? TcpConnectionType { get; set; }

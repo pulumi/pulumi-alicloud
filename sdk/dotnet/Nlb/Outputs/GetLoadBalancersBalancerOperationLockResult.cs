@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Nlb.Outputs
     public sealed class GetLoadBalancersBalancerOperationLockResult
     {
         /// <summary>
-        /// The reason why the NLB instance is locked.
+        /// (String) The reason why the NLB instance is locked.
         /// </summary>
         public readonly string LockReason;
         /// <summary>
-        /// The type of lock.
+        /// (String) The type of lock.
         /// </summary>
         public readonly string LockType;
 

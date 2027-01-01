@@ -16,14 +16,14 @@ public final class ServiceEnterprisePublicState extends com.pulumi.resources.Res
     public static final ServiceEnterprisePublicState Empty = new ServiceEnterprisePublicState();
 
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -55,7 +55,7 @@ public final class ServiceEnterprisePublicState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param createTime The creation time of the resource.
+         * @param createTime (String) The creation time of the resource.
          * 
          * @return builder
          * 
@@ -66,7 +66,7 @@ public final class ServiceEnterprisePublicState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param createTime The creation time of the resource.
+         * @param createTime (String) The creation time of the resource.
          * 
          * @return builder
          * 

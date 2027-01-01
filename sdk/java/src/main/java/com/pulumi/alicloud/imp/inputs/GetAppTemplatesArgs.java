@@ -62,14 +62,14 @@ public final class GetAppTemplatesArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * Application template usage status. Valid values: [&#34;attached&#34;, &#34;unattached&#34;].
+     * Application template usage status. Valid values: `attached`, `unattached`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Application template usage status. Valid values: [&#34;attached&#34;, &#34;unattached&#34;].
+     * @return Application template usage status. Valid values: `attached`, `unattached`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -177,7 +177,7 @@ public final class GetAppTemplatesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param status Application template usage status. Valid values: [&#34;attached&#34;, &#34;unattached&#34;].
+         * @param status Application template usage status. Valid values: `attached`, `unattached`.
          * 
          * @return builder
          * 
@@ -188,7 +188,7 @@ public final class GetAppTemplatesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param status Application template usage status. Valid values: [&#34;attached&#34;, &#34;unattached&#34;].
+         * @param status Application template usage status. Valid values: `attached`, `unattached`.
          * 
          * @return builder
          * 

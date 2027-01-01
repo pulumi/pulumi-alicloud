@@ -132,6 +132,14 @@ namespace Pulumi.AliCloud.Edas
     /// ```
     /// 
     /// 📚 Need more examples? VIEW MORE EXAMPLES
+    /// 
+    /// ## Import
+    /// 
+    /// Edas Slb Attachment can be imported using the id, e.g.
+    /// 
+    /// ```sh
+    /// $ pulumi import alicloud:edas/slbAttachment:SlbAttachment example &lt;id&gt;
+    /// ```
     /// </summary>
     [AliCloudResourceType("alicloud:edas/slbAttachment:SlbAttachment")]
     public partial class SlbAttachment : global::Pulumi.CustomResource
@@ -161,13 +169,13 @@ namespace Pulumi.AliCloud.Edas
         public Output<string> SlbIp { get; private set; } = null!;
 
         /// <summary>
-        /// Running Status of SLB instance. Inactive：The instance is stopped, and listener will not monitor and forward traffic. Active：The instance is running. After the instance is created, the default state is active. Locked：The instance is locked, the instance has been owed or locked by Alibaba Cloud. Expired: The instance has expired.
+        /// (String) Running Status of SLB instance. Inactive：The instance is stopped, and listener will not monitor and forward traffic. Active：The instance is running. After the instance is created, the default state is active. Locked：The instance is locked, the instance has been owed or locked by Alibaba Cloud. Expired: The instance has expired.
         /// </summary>
         [Output("slbStatus")]
         public Output<string> SlbStatus { get; private set; } = null!;
 
         /// <summary>
-        /// The type of the bound SLB instance.
+        /// The type of the bound SLB instance. Valid values: `Internet`, `Intranet`.
         /// </summary>
         [Output("type")]
         public Output<string> Type { get; private set; } = null!;
@@ -179,7 +187,7 @@ namespace Pulumi.AliCloud.Edas
         public Output<string?> VserverGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// VPC related vswitch ID.
+        /// (String) VPC related vswitch ID.
         /// </summary>
         [Output("vswitchId")]
         public Output<string> VswitchId { get; private set; } = null!;
@@ -255,7 +263,7 @@ namespace Pulumi.AliCloud.Edas
         public Input<string> SlbIp { get; set; } = null!;
 
         /// <summary>
-        /// The type of the bound SLB instance.
+        /// The type of the bound SLB instance. Valid values: `Internet`, `Intranet`.
         /// </summary>
         [Input("type", required: true)]
         public Input<string> Type { get; set; } = null!;
@@ -299,13 +307,13 @@ namespace Pulumi.AliCloud.Edas
         public Input<string>? SlbIp { get; set; }
 
         /// <summary>
-        /// Running Status of SLB instance. Inactive：The instance is stopped, and listener will not monitor and forward traffic. Active：The instance is running. After the instance is created, the default state is active. Locked：The instance is locked, the instance has been owed or locked by Alibaba Cloud. Expired: The instance has expired.
+        /// (String) Running Status of SLB instance. Inactive：The instance is stopped, and listener will not monitor and forward traffic. Active：The instance is running. After the instance is created, the default state is active. Locked：The instance is locked, the instance has been owed or locked by Alibaba Cloud. Expired: The instance has expired.
         /// </summary>
         [Input("slbStatus")]
         public Input<string>? SlbStatus { get; set; }
 
         /// <summary>
-        /// The type of the bound SLB instance.
+        /// The type of the bound SLB instance. Valid values: `Internet`, `Intranet`.
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }
@@ -317,7 +325,7 @@ namespace Pulumi.AliCloud.Edas
         public Input<string>? VserverGroupId { get; set; }
 
         /// <summary>
-        /// VPC related vswitch ID.
+        /// (String) VPC related vswitch ID.
         /// </summary>
         [Input("vswitchId")]
         public Input<string>? VswitchId { get; set; }

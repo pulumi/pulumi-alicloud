@@ -14,12 +14,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class VscMountPointInstance {
     /**
-     * @return The ID of the ECS instance to which the HDFS file system is mounted.
+     * @return (String) The ID of the ECS instance to which the HDFS file system is mounted.
      * 
      */
     private @Nullable String instanceId;
     /**
-     * @return The status of the ECS instance on which the HDFS file system is mounted.
+     * @return (String) The status of the ECS instance on which the HDFS file system is mounted.
      * 
      */
     private @Nullable String status;
@@ -31,14 +31,14 @@ public final class VscMountPointInstance {
 
     private VscMountPointInstance() {}
     /**
-     * @return The ID of the ECS instance to which the HDFS file system is mounted.
+     * @return (String) The ID of the ECS instance to which the HDFS file system is mounted.
      * 
      */
     public Optional<String> instanceId() {
         return Optional.ofNullable(this.instanceId);
     }
     /**
-     * @return The status of the ECS instance on which the HDFS file system is mounted.
+     * @return (String) The status of the ECS instance on which the HDFS file system is mounted.
      * 
      */
     public Optional<String> status() {

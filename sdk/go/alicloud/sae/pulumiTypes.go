@@ -3305,7 +3305,8 @@ type ApplicationScalingRuleScalingRuleMetricMetric struct {
 	// - SLB_RT: The average response time of public network SLB within 15 seconds.
 	// - INTRANET_SLB_QPS: The average private network SLB QPS of a single instance within 15 seconds.
 	// - INTRANET_SLB_RT: The average response time of private network SLB within 15 seconds.
-	//   **NOTE:** From version 1.206.0, `metricType` can be set to `QPS`, `RT`, `INTRANET_SLB_QPS`, `INTRANET_SLB_RT`.
+	//
+	// > **NOTE:** From version 1.206.0, `metricType` can be set to `QPS`, `RT`, `INTRANET_SLB_QPS`, `INTRANET_SLB_RT`.
 	MetricType *string `pulumi:"metricType"`
 	// SLB ID.
 	SlbId *string `pulumi:"slbId"`
@@ -3341,7 +3342,8 @@ type ApplicationScalingRuleScalingRuleMetricMetricArgs struct {
 	// - SLB_RT: The average response time of public network SLB within 15 seconds.
 	// - INTRANET_SLB_QPS: The average private network SLB QPS of a single instance within 15 seconds.
 	// - INTRANET_SLB_RT: The average response time of private network SLB within 15 seconds.
-	//   **NOTE:** From version 1.206.0, `metricType` can be set to `QPS`, `RT`, `INTRANET_SLB_QPS`, `INTRANET_SLB_RT`.
+	//
+	// > **NOTE:** From version 1.206.0, `metricType` can be set to `QPS`, `RT`, `INTRANET_SLB_QPS`, `INTRANET_SLB_RT`.
 	MetricType pulumi.StringPtrInput `pulumi:"metricType"`
 	// SLB ID.
 	SlbId pulumi.StringPtrInput `pulumi:"slbId"`
@@ -3410,16 +3412,17 @@ func (o ApplicationScalingRuleScalingRuleMetricMetricOutput) MetricTargetAverage
 }
 
 // Monitoring indicator trigger condition. Valid values: `CPU`, `MEMORY`, `tcpActiveConn`, `QPS`, `RT`, `SLB_QPS`, `SLB_RT`, `INTRANET_SLB_QPS` and `INTRANET_SLB_RT`. The values are described as follows:
-//   - CPU: CPU usage.
-//   - MEMORY: MEMORY usage.
-//   - tcpActiveConn: The average number of TCP active connections for a single instance in 30 seconds.
-//   - QPS: The average QPS of a single instance within 1 minute of JAVA application.
-//   - RT: The average response time of all service interfaces within 1 minute of JAVA application.
-//   - SLB_QPS: The average public network SLB QPS of a single instance within 15 seconds.
-//   - SLB_RT: The average response time of public network SLB within 15 seconds.
-//   - INTRANET_SLB_QPS: The average private network SLB QPS of a single instance within 15 seconds.
-//   - INTRANET_SLB_RT: The average response time of private network SLB within 15 seconds.
-//     **NOTE:** From version 1.206.0, `metricType` can be set to `QPS`, `RT`, `INTRANET_SLB_QPS`, `INTRANET_SLB_RT`.
+// - CPU: CPU usage.
+// - MEMORY: MEMORY usage.
+// - tcpActiveConn: The average number of TCP active connections for a single instance in 30 seconds.
+// - QPS: The average QPS of a single instance within 1 minute of JAVA application.
+// - RT: The average response time of all service interfaces within 1 minute of JAVA application.
+// - SLB_QPS: The average public network SLB QPS of a single instance within 15 seconds.
+// - SLB_RT: The average response time of public network SLB within 15 seconds.
+// - INTRANET_SLB_QPS: The average private network SLB QPS of a single instance within 15 seconds.
+// - INTRANET_SLB_RT: The average response time of private network SLB within 15 seconds.
+//
+// > **NOTE:** From version 1.206.0, `metricType` can be set to `QPS`, `RT`, `INTRANET_SLB_QPS`, `INTRANET_SLB_RT`.
 func (o ApplicationScalingRuleScalingRuleMetricMetricOutput) MetricType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ApplicationScalingRuleScalingRuleMetricMetric) *string { return v.MetricType }).(pulumi.StringPtrOutput)
 }
@@ -4017,7 +4020,9 @@ type ApplicationScalingRuleScalingRuleTimerSchedule struct {
 	AtTime      *string `pulumi:"atTime"`
 	MaxReplicas *int    `pulumi:"maxReplicas"`
 	MinReplicas *int    `pulumi:"minReplicas"`
-	// This parameter can specify the number of instances to be applied or the minimum number of surviving instances per deployment. value range [1,50]. > **NOTE:** The attribute is valid when the attribute `scalingRuleType` is `timing`.
+	// This parameter can specify the number of instances to be applied or the minimum number of surviving instances per deployment. value range [1,50]. ->
+	//
+	// > **NOTE:** The attribute is valid when the attribute `scalingRuleType` is `timing`.
 	TargetReplicas *int `pulumi:"targetReplicas"`
 }
 
@@ -4037,7 +4042,9 @@ type ApplicationScalingRuleScalingRuleTimerScheduleArgs struct {
 	AtTime      pulumi.StringPtrInput `pulumi:"atTime"`
 	MaxReplicas pulumi.IntPtrInput    `pulumi:"maxReplicas"`
 	MinReplicas pulumi.IntPtrInput    `pulumi:"minReplicas"`
-	// This parameter can specify the number of instances to be applied or the minimum number of surviving instances per deployment. value range [1,50]. > **NOTE:** The attribute is valid when the attribute `scalingRuleType` is `timing`.
+	// This parameter can specify the number of instances to be applied or the minimum number of surviving instances per deployment. value range [1,50]. ->
+	//
+	// > **NOTE:** The attribute is valid when the attribute `scalingRuleType` is `timing`.
 	TargetReplicas pulumi.IntPtrInput `pulumi:"targetReplicas"`
 }
 
@@ -4105,7 +4112,9 @@ func (o ApplicationScalingRuleScalingRuleTimerScheduleOutput) MinReplicas() pulu
 	return o.ApplyT(func(v ApplicationScalingRuleScalingRuleTimerSchedule) *int { return v.MinReplicas }).(pulumi.IntPtrOutput)
 }
 
-// This parameter can specify the number of instances to be applied or the minimum number of surviving instances per deployment. value range [1,50]. > **NOTE:** The attribute is valid when the attribute `scalingRuleType` is `timing`.
+// This parameter can specify the number of instances to be applied or the minimum number of surviving instances per deployment. value range [1,50]. ->
+//
+// > **NOTE:** The attribute is valid when the attribute `scalingRuleType` is `timing`.
 func (o ApplicationScalingRuleScalingRuleTimerScheduleOutput) TargetReplicas() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ApplicationScalingRuleScalingRuleTimerSchedule) *int { return v.TargetReplicas }).(pulumi.IntPtrOutput)
 }
@@ -5753,22 +5762,854 @@ func (o LoadBalancerIntranetIntranetArrayOutput) Index(i pulumi.IntInput) LoadBa
 	}).(LoadBalancerIntranetIntranetOutput)
 }
 
+type LoadBalancerNlbListener struct {
+	// The IDs of the server certificates. Multiple certificate IDs are separated by commas (`,`). It must be set to an empty string (`""`) when `protocol` is not `TCPSSL`. For `TCPSSL`, upload a certificate with `cas.ServiceCertificate` and reference its exported global identifier, for example `certIds = alicloud_ssl_certificates_service_certificate.default.cert_identifier`. The `certIdentifier` value has the `<certificate_id>-<region_id>` format.
+	//
+	// > **NOTE:** Changing `protocol` or `port` unbinds the old listener and binds the new one. Changing `targetPort` or `certIds` unbinds the listener and binds it again with the new value, so the listener is briefly unavailable.
+	CertIds string `pulumi:"certIds"`
+	// The frontend port of the listener. Valid values: `0` to `65535`.
+	Port int `pulumi:"port"`
+	// The protocol of the listener. Valid values: `TCP`, `UDP`, `TCPSSL`.
+	Protocol string `pulumi:"protocol"`
+	// The backend port of the listener. Valid values: `0` to `65535`.
+	TargetPort int `pulumi:"targetPort"`
+}
+
+// LoadBalancerNlbListenerInput is an input type that accepts LoadBalancerNlbListenerArgs and LoadBalancerNlbListenerOutput values.
+// You can construct a concrete instance of `LoadBalancerNlbListenerInput` via:
+//
+//	LoadBalancerNlbListenerArgs{...}
+type LoadBalancerNlbListenerInput interface {
+	pulumi.Input
+
+	ToLoadBalancerNlbListenerOutput() LoadBalancerNlbListenerOutput
+	ToLoadBalancerNlbListenerOutputWithContext(context.Context) LoadBalancerNlbListenerOutput
+}
+
+type LoadBalancerNlbListenerArgs struct {
+	// The IDs of the server certificates. Multiple certificate IDs are separated by commas (`,`). It must be set to an empty string (`""`) when `protocol` is not `TCPSSL`. For `TCPSSL`, upload a certificate with `cas.ServiceCertificate` and reference its exported global identifier, for example `certIds = alicloud_ssl_certificates_service_certificate.default.cert_identifier`. The `certIdentifier` value has the `<certificate_id>-<region_id>` format.
+	//
+	// > **NOTE:** Changing `protocol` or `port` unbinds the old listener and binds the new one. Changing `targetPort` or `certIds` unbinds the listener and binds it again with the new value, so the listener is briefly unavailable.
+	CertIds pulumi.StringInput `pulumi:"certIds"`
+	// The frontend port of the listener. Valid values: `0` to `65535`.
+	Port pulumi.IntInput `pulumi:"port"`
+	// The protocol of the listener. Valid values: `TCP`, `UDP`, `TCPSSL`.
+	Protocol pulumi.StringInput `pulumi:"protocol"`
+	// The backend port of the listener. Valid values: `0` to `65535`.
+	TargetPort pulumi.IntInput `pulumi:"targetPort"`
+}
+
+func (LoadBalancerNlbListenerArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoadBalancerNlbListener)(nil)).Elem()
+}
+
+func (i LoadBalancerNlbListenerArgs) ToLoadBalancerNlbListenerOutput() LoadBalancerNlbListenerOutput {
+	return i.ToLoadBalancerNlbListenerOutputWithContext(context.Background())
+}
+
+func (i LoadBalancerNlbListenerArgs) ToLoadBalancerNlbListenerOutputWithContext(ctx context.Context) LoadBalancerNlbListenerOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoadBalancerNlbListenerOutput)
+}
+
+// LoadBalancerNlbListenerArrayInput is an input type that accepts LoadBalancerNlbListenerArray and LoadBalancerNlbListenerArrayOutput values.
+// You can construct a concrete instance of `LoadBalancerNlbListenerArrayInput` via:
+//
+//	LoadBalancerNlbListenerArray{ LoadBalancerNlbListenerArgs{...} }
+type LoadBalancerNlbListenerArrayInput interface {
+	pulumi.Input
+
+	ToLoadBalancerNlbListenerArrayOutput() LoadBalancerNlbListenerArrayOutput
+	ToLoadBalancerNlbListenerArrayOutputWithContext(context.Context) LoadBalancerNlbListenerArrayOutput
+}
+
+type LoadBalancerNlbListenerArray []LoadBalancerNlbListenerInput
+
+func (LoadBalancerNlbListenerArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]LoadBalancerNlbListener)(nil)).Elem()
+}
+
+func (i LoadBalancerNlbListenerArray) ToLoadBalancerNlbListenerArrayOutput() LoadBalancerNlbListenerArrayOutput {
+	return i.ToLoadBalancerNlbListenerArrayOutputWithContext(context.Background())
+}
+
+func (i LoadBalancerNlbListenerArray) ToLoadBalancerNlbListenerArrayOutputWithContext(ctx context.Context) LoadBalancerNlbListenerArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoadBalancerNlbListenerArrayOutput)
+}
+
+type LoadBalancerNlbListenerOutput struct{ *pulumi.OutputState }
+
+func (LoadBalancerNlbListenerOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoadBalancerNlbListener)(nil)).Elem()
+}
+
+func (o LoadBalancerNlbListenerOutput) ToLoadBalancerNlbListenerOutput() LoadBalancerNlbListenerOutput {
+	return o
+}
+
+func (o LoadBalancerNlbListenerOutput) ToLoadBalancerNlbListenerOutputWithContext(ctx context.Context) LoadBalancerNlbListenerOutput {
+	return o
+}
+
+// The IDs of the server certificates. Multiple certificate IDs are separated by commas (`,`). It must be set to an empty string (`""`) when `protocol` is not `TCPSSL`. For `TCPSSL`, upload a certificate with `cas.ServiceCertificate` and reference its exported global identifier, for example `certIds = alicloud_ssl_certificates_service_certificate.default.cert_identifier`. The `certIdentifier` value has the `<certificate_id>-<region_id>` format.
+//
+// > **NOTE:** Changing `protocol` or `port` unbinds the old listener and binds the new one. Changing `targetPort` or `certIds` unbinds the listener and binds it again with the new value, so the listener is briefly unavailable.
+func (o LoadBalancerNlbListenerOutput) CertIds() pulumi.StringOutput {
+	return o.ApplyT(func(v LoadBalancerNlbListener) string { return v.CertIds }).(pulumi.StringOutput)
+}
+
+// The frontend port of the listener. Valid values: `0` to `65535`.
+func (o LoadBalancerNlbListenerOutput) Port() pulumi.IntOutput {
+	return o.ApplyT(func(v LoadBalancerNlbListener) int { return v.Port }).(pulumi.IntOutput)
+}
+
+// The protocol of the listener. Valid values: `TCP`, `UDP`, `TCPSSL`.
+func (o LoadBalancerNlbListenerOutput) Protocol() pulumi.StringOutput {
+	return o.ApplyT(func(v LoadBalancerNlbListener) string { return v.Protocol }).(pulumi.StringOutput)
+}
+
+// The backend port of the listener. Valid values: `0` to `65535`.
+func (o LoadBalancerNlbListenerOutput) TargetPort() pulumi.IntOutput {
+	return o.ApplyT(func(v LoadBalancerNlbListener) int { return v.TargetPort }).(pulumi.IntOutput)
+}
+
+type LoadBalancerNlbListenerArrayOutput struct{ *pulumi.OutputState }
+
+func (LoadBalancerNlbListenerArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]LoadBalancerNlbListener)(nil)).Elem()
+}
+
+func (o LoadBalancerNlbListenerArrayOutput) ToLoadBalancerNlbListenerArrayOutput() LoadBalancerNlbListenerArrayOutput {
+	return o
+}
+
+func (o LoadBalancerNlbListenerArrayOutput) ToLoadBalancerNlbListenerArrayOutputWithContext(ctx context.Context) LoadBalancerNlbListenerArrayOutput {
+	return o
+}
+
+func (o LoadBalancerNlbListenerArrayOutput) Index(i pulumi.IntInput) LoadBalancerNlbListenerOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) LoadBalancerNlbListener {
+		return vs[0].([]LoadBalancerNlbListener)[vs[1].(int)]
+	}).(LoadBalancerNlbListenerOutput)
+}
+
+type LoadBalancerNlbZoneMapping struct {
+	// The ID of the vSwitch in the zone.
+	//
+	// > **NOTE:** The maximum number of zone mappings is not validated by this resource; keep it within the zone limit supported by the NLB instance.
+	VswitchId string `pulumi:"vswitchId"`
+	// The ID of the zone.
+	ZoneId string `pulumi:"zoneId"`
+}
+
+// LoadBalancerNlbZoneMappingInput is an input type that accepts LoadBalancerNlbZoneMappingArgs and LoadBalancerNlbZoneMappingOutput values.
+// You can construct a concrete instance of `LoadBalancerNlbZoneMappingInput` via:
+//
+//	LoadBalancerNlbZoneMappingArgs{...}
+type LoadBalancerNlbZoneMappingInput interface {
+	pulumi.Input
+
+	ToLoadBalancerNlbZoneMappingOutput() LoadBalancerNlbZoneMappingOutput
+	ToLoadBalancerNlbZoneMappingOutputWithContext(context.Context) LoadBalancerNlbZoneMappingOutput
+}
+
+type LoadBalancerNlbZoneMappingArgs struct {
+	// The ID of the vSwitch in the zone.
+	//
+	// > **NOTE:** The maximum number of zone mappings is not validated by this resource; keep it within the zone limit supported by the NLB instance.
+	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
+	// The ID of the zone.
+	ZoneId pulumi.StringInput `pulumi:"zoneId"`
+}
+
+func (LoadBalancerNlbZoneMappingArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoadBalancerNlbZoneMapping)(nil)).Elem()
+}
+
+func (i LoadBalancerNlbZoneMappingArgs) ToLoadBalancerNlbZoneMappingOutput() LoadBalancerNlbZoneMappingOutput {
+	return i.ToLoadBalancerNlbZoneMappingOutputWithContext(context.Background())
+}
+
+func (i LoadBalancerNlbZoneMappingArgs) ToLoadBalancerNlbZoneMappingOutputWithContext(ctx context.Context) LoadBalancerNlbZoneMappingOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoadBalancerNlbZoneMappingOutput)
+}
+
+// LoadBalancerNlbZoneMappingArrayInput is an input type that accepts LoadBalancerNlbZoneMappingArray and LoadBalancerNlbZoneMappingArrayOutput values.
+// You can construct a concrete instance of `LoadBalancerNlbZoneMappingArrayInput` via:
+//
+//	LoadBalancerNlbZoneMappingArray{ LoadBalancerNlbZoneMappingArgs{...} }
+type LoadBalancerNlbZoneMappingArrayInput interface {
+	pulumi.Input
+
+	ToLoadBalancerNlbZoneMappingArrayOutput() LoadBalancerNlbZoneMappingArrayOutput
+	ToLoadBalancerNlbZoneMappingArrayOutputWithContext(context.Context) LoadBalancerNlbZoneMappingArrayOutput
+}
+
+type LoadBalancerNlbZoneMappingArray []LoadBalancerNlbZoneMappingInput
+
+func (LoadBalancerNlbZoneMappingArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]LoadBalancerNlbZoneMapping)(nil)).Elem()
+}
+
+func (i LoadBalancerNlbZoneMappingArray) ToLoadBalancerNlbZoneMappingArrayOutput() LoadBalancerNlbZoneMappingArrayOutput {
+	return i.ToLoadBalancerNlbZoneMappingArrayOutputWithContext(context.Background())
+}
+
+func (i LoadBalancerNlbZoneMappingArray) ToLoadBalancerNlbZoneMappingArrayOutputWithContext(ctx context.Context) LoadBalancerNlbZoneMappingArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoadBalancerNlbZoneMappingArrayOutput)
+}
+
+type LoadBalancerNlbZoneMappingOutput struct{ *pulumi.OutputState }
+
+func (LoadBalancerNlbZoneMappingOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoadBalancerNlbZoneMapping)(nil)).Elem()
+}
+
+func (o LoadBalancerNlbZoneMappingOutput) ToLoadBalancerNlbZoneMappingOutput() LoadBalancerNlbZoneMappingOutput {
+	return o
+}
+
+func (o LoadBalancerNlbZoneMappingOutput) ToLoadBalancerNlbZoneMappingOutputWithContext(ctx context.Context) LoadBalancerNlbZoneMappingOutput {
+	return o
+}
+
+// The ID of the vSwitch in the zone.
+//
+// > **NOTE:** The maximum number of zone mappings is not validated by this resource; keep it within the zone limit supported by the NLB instance.
+func (o LoadBalancerNlbZoneMappingOutput) VswitchId() pulumi.StringOutput {
+	return o.ApplyT(func(v LoadBalancerNlbZoneMapping) string { return v.VswitchId }).(pulumi.StringOutput)
+}
+
+// The ID of the zone.
+func (o LoadBalancerNlbZoneMappingOutput) ZoneId() pulumi.StringOutput {
+	return o.ApplyT(func(v LoadBalancerNlbZoneMapping) string { return v.ZoneId }).(pulumi.StringOutput)
+}
+
+type LoadBalancerNlbZoneMappingArrayOutput struct{ *pulumi.OutputState }
+
+func (LoadBalancerNlbZoneMappingArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]LoadBalancerNlbZoneMapping)(nil)).Elem()
+}
+
+func (o LoadBalancerNlbZoneMappingArrayOutput) ToLoadBalancerNlbZoneMappingArrayOutput() LoadBalancerNlbZoneMappingArrayOutput {
+	return o
+}
+
+func (o LoadBalancerNlbZoneMappingArrayOutput) ToLoadBalancerNlbZoneMappingArrayOutputWithContext(ctx context.Context) LoadBalancerNlbZoneMappingArrayOutput {
+	return o
+}
+
+func (o LoadBalancerNlbZoneMappingArrayOutput) Index(i pulumi.IntInput) LoadBalancerNlbZoneMappingOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) LoadBalancerNlbZoneMapping {
+		return vs[0].([]LoadBalancerNlbZoneMapping)[vs[1].(int)]
+	}).(LoadBalancerNlbZoneMappingOutput)
+}
+
+type GetApplicationGroupsGroup struct {
+	// (String) The version of the application runtime environment in the High-Speed Service Framework (HSF), such as an Ali-Tomcat container.
+	EdasContainerVersion string `pulumi:"edasContainerVersion"`
+	// (String) The ID of the application group.
+	GroupId string `pulumi:"groupId"`
+	// (String) The name of the application group.
+	GroupName string `pulumi:"groupName"`
+	// (Int) The type of the application group.
+	GroupType int `pulumi:"groupType"`
+	// (String) The ID of the Group.
+	Id string `pulumi:"id"`
+	// (String) The image URL.
+	ImageUrl string `pulumi:"imageUrl"`
+	// (String) The JDK version required by the deployment package.
+	Jdk string `pulumi:"jdk"`
+	// (String) The type of the deployment package.
+	PackageType string `pulumi:"packageType"`
+	// (String) The URL of the deployment package.
+	PackageUrl string `pulumi:"packageUrl"`
+	// (String) The deployment package version.
+	PackageVersion string `pulumi:"packageVersion"`
+	// (String) The ID of the deployment package version.
+	PackageVersionId string `pulumi:"packageVersionId"`
+	// (Int) The total number of instances.
+	Replicas int `pulumi:"replicas"`
+	// (Int) The number of running instances.
+	RunningInstances int `pulumi:"runningInstances"`
+	// (String) The Tomcat container version required by the deployment package.
+	WebContainer string `pulumi:"webContainer"`
+}
+
+// GetApplicationGroupsGroupInput is an input type that accepts GetApplicationGroupsGroupArgs and GetApplicationGroupsGroupOutput values.
+// You can construct a concrete instance of `GetApplicationGroupsGroupInput` via:
+//
+//	GetApplicationGroupsGroupArgs{...}
+type GetApplicationGroupsGroupInput interface {
+	pulumi.Input
+
+	ToGetApplicationGroupsGroupOutput() GetApplicationGroupsGroupOutput
+	ToGetApplicationGroupsGroupOutputWithContext(context.Context) GetApplicationGroupsGroupOutput
+}
+
+type GetApplicationGroupsGroupArgs struct {
+	// (String) The version of the application runtime environment in the High-Speed Service Framework (HSF), such as an Ali-Tomcat container.
+	EdasContainerVersion pulumi.StringInput `pulumi:"edasContainerVersion"`
+	// (String) The ID of the application group.
+	GroupId pulumi.StringInput `pulumi:"groupId"`
+	// (String) The name of the application group.
+	GroupName pulumi.StringInput `pulumi:"groupName"`
+	// (Int) The type of the application group.
+	GroupType pulumi.IntInput `pulumi:"groupType"`
+	// (String) The ID of the Group.
+	Id pulumi.StringInput `pulumi:"id"`
+	// (String) The image URL.
+	ImageUrl pulumi.StringInput `pulumi:"imageUrl"`
+	// (String) The JDK version required by the deployment package.
+	Jdk pulumi.StringInput `pulumi:"jdk"`
+	// (String) The type of the deployment package.
+	PackageType pulumi.StringInput `pulumi:"packageType"`
+	// (String) The URL of the deployment package.
+	PackageUrl pulumi.StringInput `pulumi:"packageUrl"`
+	// (String) The deployment package version.
+	PackageVersion pulumi.StringInput `pulumi:"packageVersion"`
+	// (String) The ID of the deployment package version.
+	PackageVersionId pulumi.StringInput `pulumi:"packageVersionId"`
+	// (Int) The total number of instances.
+	Replicas pulumi.IntInput `pulumi:"replicas"`
+	// (Int) The number of running instances.
+	RunningInstances pulumi.IntInput `pulumi:"runningInstances"`
+	// (String) The Tomcat container version required by the deployment package.
+	WebContainer pulumi.StringInput `pulumi:"webContainer"`
+}
+
+func (GetApplicationGroupsGroupArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetApplicationGroupsGroup)(nil)).Elem()
+}
+
+func (i GetApplicationGroupsGroupArgs) ToGetApplicationGroupsGroupOutput() GetApplicationGroupsGroupOutput {
+	return i.ToGetApplicationGroupsGroupOutputWithContext(context.Background())
+}
+
+func (i GetApplicationGroupsGroupArgs) ToGetApplicationGroupsGroupOutputWithContext(ctx context.Context) GetApplicationGroupsGroupOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetApplicationGroupsGroupOutput)
+}
+
+// GetApplicationGroupsGroupArrayInput is an input type that accepts GetApplicationGroupsGroupArray and GetApplicationGroupsGroupArrayOutput values.
+// You can construct a concrete instance of `GetApplicationGroupsGroupArrayInput` via:
+//
+//	GetApplicationGroupsGroupArray{ GetApplicationGroupsGroupArgs{...} }
+type GetApplicationGroupsGroupArrayInput interface {
+	pulumi.Input
+
+	ToGetApplicationGroupsGroupArrayOutput() GetApplicationGroupsGroupArrayOutput
+	ToGetApplicationGroupsGroupArrayOutputWithContext(context.Context) GetApplicationGroupsGroupArrayOutput
+}
+
+type GetApplicationGroupsGroupArray []GetApplicationGroupsGroupInput
+
+func (GetApplicationGroupsGroupArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetApplicationGroupsGroup)(nil)).Elem()
+}
+
+func (i GetApplicationGroupsGroupArray) ToGetApplicationGroupsGroupArrayOutput() GetApplicationGroupsGroupArrayOutput {
+	return i.ToGetApplicationGroupsGroupArrayOutputWithContext(context.Background())
+}
+
+func (i GetApplicationGroupsGroupArray) ToGetApplicationGroupsGroupArrayOutputWithContext(ctx context.Context) GetApplicationGroupsGroupArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetApplicationGroupsGroupArrayOutput)
+}
+
+type GetApplicationGroupsGroupOutput struct{ *pulumi.OutputState }
+
+func (GetApplicationGroupsGroupOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetApplicationGroupsGroup)(nil)).Elem()
+}
+
+func (o GetApplicationGroupsGroupOutput) ToGetApplicationGroupsGroupOutput() GetApplicationGroupsGroupOutput {
+	return o
+}
+
+func (o GetApplicationGroupsGroupOutput) ToGetApplicationGroupsGroupOutputWithContext(ctx context.Context) GetApplicationGroupsGroupOutput {
+	return o
+}
+
+// (String) The version of the application runtime environment in the High-Speed Service Framework (HSF), such as an Ali-Tomcat container.
+func (o GetApplicationGroupsGroupOutput) EdasContainerVersion() pulumi.StringOutput {
+	return o.ApplyT(func(v GetApplicationGroupsGroup) string { return v.EdasContainerVersion }).(pulumi.StringOutput)
+}
+
+// (String) The ID of the application group.
+func (o GetApplicationGroupsGroupOutput) GroupId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetApplicationGroupsGroup) string { return v.GroupId }).(pulumi.StringOutput)
+}
+
+// (String) The name of the application group.
+func (o GetApplicationGroupsGroupOutput) GroupName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetApplicationGroupsGroup) string { return v.GroupName }).(pulumi.StringOutput)
+}
+
+// (Int) The type of the application group.
+func (o GetApplicationGroupsGroupOutput) GroupType() pulumi.IntOutput {
+	return o.ApplyT(func(v GetApplicationGroupsGroup) int { return v.GroupType }).(pulumi.IntOutput)
+}
+
+// (String) The ID of the Group.
+func (o GetApplicationGroupsGroupOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetApplicationGroupsGroup) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// (String) The image URL.
+func (o GetApplicationGroupsGroupOutput) ImageUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v GetApplicationGroupsGroup) string { return v.ImageUrl }).(pulumi.StringOutput)
+}
+
+// (String) The JDK version required by the deployment package.
+func (o GetApplicationGroupsGroupOutput) Jdk() pulumi.StringOutput {
+	return o.ApplyT(func(v GetApplicationGroupsGroup) string { return v.Jdk }).(pulumi.StringOutput)
+}
+
+// (String) The type of the deployment package.
+func (o GetApplicationGroupsGroupOutput) PackageType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetApplicationGroupsGroup) string { return v.PackageType }).(pulumi.StringOutput)
+}
+
+// (String) The URL of the deployment package.
+func (o GetApplicationGroupsGroupOutput) PackageUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v GetApplicationGroupsGroup) string { return v.PackageUrl }).(pulumi.StringOutput)
+}
+
+// (String) The deployment package version.
+func (o GetApplicationGroupsGroupOutput) PackageVersion() pulumi.StringOutput {
+	return o.ApplyT(func(v GetApplicationGroupsGroup) string { return v.PackageVersion }).(pulumi.StringOutput)
+}
+
+// (String) The ID of the deployment package version.
+func (o GetApplicationGroupsGroupOutput) PackageVersionId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetApplicationGroupsGroup) string { return v.PackageVersionId }).(pulumi.StringOutput)
+}
+
+// (Int) The total number of instances.
+func (o GetApplicationGroupsGroupOutput) Replicas() pulumi.IntOutput {
+	return o.ApplyT(func(v GetApplicationGroupsGroup) int { return v.Replicas }).(pulumi.IntOutput)
+}
+
+// (Int) The number of running instances.
+func (o GetApplicationGroupsGroupOutput) RunningInstances() pulumi.IntOutput {
+	return o.ApplyT(func(v GetApplicationGroupsGroup) int { return v.RunningInstances }).(pulumi.IntOutput)
+}
+
+// (String) The Tomcat container version required by the deployment package.
+func (o GetApplicationGroupsGroupOutput) WebContainer() pulumi.StringOutput {
+	return o.ApplyT(func(v GetApplicationGroupsGroup) string { return v.WebContainer }).(pulumi.StringOutput)
+}
+
+type GetApplicationGroupsGroupArrayOutput struct{ *pulumi.OutputState }
+
+func (GetApplicationGroupsGroupArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetApplicationGroupsGroup)(nil)).Elem()
+}
+
+func (o GetApplicationGroupsGroupArrayOutput) ToGetApplicationGroupsGroupArrayOutput() GetApplicationGroupsGroupArrayOutput {
+	return o
+}
+
+func (o GetApplicationGroupsGroupArrayOutput) ToGetApplicationGroupsGroupArrayOutputWithContext(ctx context.Context) GetApplicationGroupsGroupArrayOutput {
+	return o
+}
+
+func (o GetApplicationGroupsGroupArrayOutput) Index(i pulumi.IntInput) GetApplicationGroupsGroupOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetApplicationGroupsGroup {
+		return vs[0].([]GetApplicationGroupsGroup)[vs[1].(int)]
+	}).(GetApplicationGroupsGroupOutput)
+}
+
+type GetApplicationInstancesInstance struct {
+	// (Int) The time when instance creation began.
+	CreateTimeStamp int `pulumi:"createTimeStamp"`
+	// (Bool) Whether the instance is being debugged.
+	DebugStatus bool `pulumi:"debugStatus"`
+	// (String) The elastic IP address (EIP).
+	Eip string `pulumi:"eip"`
+	// (Int) The time when instance creation was completed.
+	FinishTimeStamp int `pulumi:"finishTimeStamp"`
+	// The ID of the application group. If you want to get the `groupId`, please use the data source `sae.getApplicationGroups`.
+	GroupId string `pulumi:"groupId"`
+	// (String) The ID of the Instance.
+	Id string `pulumi:"id"`
+	// (String) The URL of the container image.
+	ImageUrl string `pulumi:"imageUrl"`
+	// (String) The internal IP address of the instance.
+	InstanceContainerIp string `pulumi:"instanceContainerIp"`
+	// (Int) The number of times the instance container has restarted.
+	InstanceContainerRestarts int `pulumi:"instanceContainerRestarts"`
+	// (String) The status of the instance container.
+	InstanceContainerStatus string `pulumi:"instanceContainerStatus"`
+	// (String) The health check status of the instance.
+	InstanceHealthStatus string `pulumi:"instanceHealthStatus"`
+	// The application instance ID.
+	InstanceId string `pulumi:"instanceId"`
+	// (String) The status of the main container.
+	MainContainerStatus string `pulumi:"mainContainerStatus"`
+	// (String) The version of the deployment package.
+	PackageVersion string `pulumi:"packageVersion"`
+	// The status of the sidecar containers.
+	SidecarContainersStatuses []GetApplicationInstancesInstanceSidecarContainersStatus `pulumi:"sidecarContainersStatuses"`
+	// (Int) The timestamp.
+	Timestamp int `pulumi:"timestamp"`
+	// (String) The traffic status of the instance.
+	TrafficStatus string `pulumi:"trafficStatus"`
+	// (String) The error message for a failed health check on the application instance. This field is empty if the check is successful.
+	UnhealthyMessage string `pulumi:"unhealthyMessage"`
+	// (String) The ID of the vSwitch where the instance is deployed.
+	VswitchId string `pulumi:"vswitchId"`
+}
+
+// GetApplicationInstancesInstanceInput is an input type that accepts GetApplicationInstancesInstanceArgs and GetApplicationInstancesInstanceOutput values.
+// You can construct a concrete instance of `GetApplicationInstancesInstanceInput` via:
+//
+//	GetApplicationInstancesInstanceArgs{...}
+type GetApplicationInstancesInstanceInput interface {
+	pulumi.Input
+
+	ToGetApplicationInstancesInstanceOutput() GetApplicationInstancesInstanceOutput
+	ToGetApplicationInstancesInstanceOutputWithContext(context.Context) GetApplicationInstancesInstanceOutput
+}
+
+type GetApplicationInstancesInstanceArgs struct {
+	// (Int) The time when instance creation began.
+	CreateTimeStamp pulumi.IntInput `pulumi:"createTimeStamp"`
+	// (Bool) Whether the instance is being debugged.
+	DebugStatus pulumi.BoolInput `pulumi:"debugStatus"`
+	// (String) The elastic IP address (EIP).
+	Eip pulumi.StringInput `pulumi:"eip"`
+	// (Int) The time when instance creation was completed.
+	FinishTimeStamp pulumi.IntInput `pulumi:"finishTimeStamp"`
+	// The ID of the application group. If you want to get the `groupId`, please use the data source `sae.getApplicationGroups`.
+	GroupId pulumi.StringInput `pulumi:"groupId"`
+	// (String) The ID of the Instance.
+	Id pulumi.StringInput `pulumi:"id"`
+	// (String) The URL of the container image.
+	ImageUrl pulumi.StringInput `pulumi:"imageUrl"`
+	// (String) The internal IP address of the instance.
+	InstanceContainerIp pulumi.StringInput `pulumi:"instanceContainerIp"`
+	// (Int) The number of times the instance container has restarted.
+	InstanceContainerRestarts pulumi.IntInput `pulumi:"instanceContainerRestarts"`
+	// (String) The status of the instance container.
+	InstanceContainerStatus pulumi.StringInput `pulumi:"instanceContainerStatus"`
+	// (String) The health check status of the instance.
+	InstanceHealthStatus pulumi.StringInput `pulumi:"instanceHealthStatus"`
+	// The application instance ID.
+	InstanceId pulumi.StringInput `pulumi:"instanceId"`
+	// (String) The status of the main container.
+	MainContainerStatus pulumi.StringInput `pulumi:"mainContainerStatus"`
+	// (String) The version of the deployment package.
+	PackageVersion pulumi.StringInput `pulumi:"packageVersion"`
+	// The status of the sidecar containers.
+	SidecarContainersStatuses GetApplicationInstancesInstanceSidecarContainersStatusArrayInput `pulumi:"sidecarContainersStatuses"`
+	// (Int) The timestamp.
+	Timestamp pulumi.IntInput `pulumi:"timestamp"`
+	// (String) The traffic status of the instance.
+	TrafficStatus pulumi.StringInput `pulumi:"trafficStatus"`
+	// (String) The error message for a failed health check on the application instance. This field is empty if the check is successful.
+	UnhealthyMessage pulumi.StringInput `pulumi:"unhealthyMessage"`
+	// (String) The ID of the vSwitch where the instance is deployed.
+	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
+}
+
+func (GetApplicationInstancesInstanceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetApplicationInstancesInstance)(nil)).Elem()
+}
+
+func (i GetApplicationInstancesInstanceArgs) ToGetApplicationInstancesInstanceOutput() GetApplicationInstancesInstanceOutput {
+	return i.ToGetApplicationInstancesInstanceOutputWithContext(context.Background())
+}
+
+func (i GetApplicationInstancesInstanceArgs) ToGetApplicationInstancesInstanceOutputWithContext(ctx context.Context) GetApplicationInstancesInstanceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetApplicationInstancesInstanceOutput)
+}
+
+// GetApplicationInstancesInstanceArrayInput is an input type that accepts GetApplicationInstancesInstanceArray and GetApplicationInstancesInstanceArrayOutput values.
+// You can construct a concrete instance of `GetApplicationInstancesInstanceArrayInput` via:
+//
+//	GetApplicationInstancesInstanceArray{ GetApplicationInstancesInstanceArgs{...} }
+type GetApplicationInstancesInstanceArrayInput interface {
+	pulumi.Input
+
+	ToGetApplicationInstancesInstanceArrayOutput() GetApplicationInstancesInstanceArrayOutput
+	ToGetApplicationInstancesInstanceArrayOutputWithContext(context.Context) GetApplicationInstancesInstanceArrayOutput
+}
+
+type GetApplicationInstancesInstanceArray []GetApplicationInstancesInstanceInput
+
+func (GetApplicationInstancesInstanceArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetApplicationInstancesInstance)(nil)).Elem()
+}
+
+func (i GetApplicationInstancesInstanceArray) ToGetApplicationInstancesInstanceArrayOutput() GetApplicationInstancesInstanceArrayOutput {
+	return i.ToGetApplicationInstancesInstanceArrayOutputWithContext(context.Background())
+}
+
+func (i GetApplicationInstancesInstanceArray) ToGetApplicationInstancesInstanceArrayOutputWithContext(ctx context.Context) GetApplicationInstancesInstanceArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetApplicationInstancesInstanceArrayOutput)
+}
+
+type GetApplicationInstancesInstanceOutput struct{ *pulumi.OutputState }
+
+func (GetApplicationInstancesInstanceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetApplicationInstancesInstance)(nil)).Elem()
+}
+
+func (o GetApplicationInstancesInstanceOutput) ToGetApplicationInstancesInstanceOutput() GetApplicationInstancesInstanceOutput {
+	return o
+}
+
+func (o GetApplicationInstancesInstanceOutput) ToGetApplicationInstancesInstanceOutputWithContext(ctx context.Context) GetApplicationInstancesInstanceOutput {
+	return o
+}
+
+// (Int) The time when instance creation began.
+func (o GetApplicationInstancesInstanceOutput) CreateTimeStamp() pulumi.IntOutput {
+	return o.ApplyT(func(v GetApplicationInstancesInstance) int { return v.CreateTimeStamp }).(pulumi.IntOutput)
+}
+
+// (Bool) Whether the instance is being debugged.
+func (o GetApplicationInstancesInstanceOutput) DebugStatus() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetApplicationInstancesInstance) bool { return v.DebugStatus }).(pulumi.BoolOutput)
+}
+
+// (String) The elastic IP address (EIP).
+func (o GetApplicationInstancesInstanceOutput) Eip() pulumi.StringOutput {
+	return o.ApplyT(func(v GetApplicationInstancesInstance) string { return v.Eip }).(pulumi.StringOutput)
+}
+
+// (Int) The time when instance creation was completed.
+func (o GetApplicationInstancesInstanceOutput) FinishTimeStamp() pulumi.IntOutput {
+	return o.ApplyT(func(v GetApplicationInstancesInstance) int { return v.FinishTimeStamp }).(pulumi.IntOutput)
+}
+
+// The ID of the application group. If you want to get the `groupId`, please use the data source `sae.getApplicationGroups`.
+func (o GetApplicationInstancesInstanceOutput) GroupId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetApplicationInstancesInstance) string { return v.GroupId }).(pulumi.StringOutput)
+}
+
+// (String) The ID of the Instance.
+func (o GetApplicationInstancesInstanceOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetApplicationInstancesInstance) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// (String) The URL of the container image.
+func (o GetApplicationInstancesInstanceOutput) ImageUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v GetApplicationInstancesInstance) string { return v.ImageUrl }).(pulumi.StringOutput)
+}
+
+// (String) The internal IP address of the instance.
+func (o GetApplicationInstancesInstanceOutput) InstanceContainerIp() pulumi.StringOutput {
+	return o.ApplyT(func(v GetApplicationInstancesInstance) string { return v.InstanceContainerIp }).(pulumi.StringOutput)
+}
+
+// (Int) The number of times the instance container has restarted.
+func (o GetApplicationInstancesInstanceOutput) InstanceContainerRestarts() pulumi.IntOutput {
+	return o.ApplyT(func(v GetApplicationInstancesInstance) int { return v.InstanceContainerRestarts }).(pulumi.IntOutput)
+}
+
+// (String) The status of the instance container.
+func (o GetApplicationInstancesInstanceOutput) InstanceContainerStatus() pulumi.StringOutput {
+	return o.ApplyT(func(v GetApplicationInstancesInstance) string { return v.InstanceContainerStatus }).(pulumi.StringOutput)
+}
+
+// (String) The health check status of the instance.
+func (o GetApplicationInstancesInstanceOutput) InstanceHealthStatus() pulumi.StringOutput {
+	return o.ApplyT(func(v GetApplicationInstancesInstance) string { return v.InstanceHealthStatus }).(pulumi.StringOutput)
+}
+
+// The application instance ID.
+func (o GetApplicationInstancesInstanceOutput) InstanceId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetApplicationInstancesInstance) string { return v.InstanceId }).(pulumi.StringOutput)
+}
+
+// (String) The status of the main container.
+func (o GetApplicationInstancesInstanceOutput) MainContainerStatus() pulumi.StringOutput {
+	return o.ApplyT(func(v GetApplicationInstancesInstance) string { return v.MainContainerStatus }).(pulumi.StringOutput)
+}
+
+// (String) The version of the deployment package.
+func (o GetApplicationInstancesInstanceOutput) PackageVersion() pulumi.StringOutput {
+	return o.ApplyT(func(v GetApplicationInstancesInstance) string { return v.PackageVersion }).(pulumi.StringOutput)
+}
+
+// The status of the sidecar containers.
+func (o GetApplicationInstancesInstanceOutput) SidecarContainersStatuses() GetApplicationInstancesInstanceSidecarContainersStatusArrayOutput {
+	return o.ApplyT(func(v GetApplicationInstancesInstance) []GetApplicationInstancesInstanceSidecarContainersStatus {
+		return v.SidecarContainersStatuses
+	}).(GetApplicationInstancesInstanceSidecarContainersStatusArrayOutput)
+}
+
+// (Int) The timestamp.
+func (o GetApplicationInstancesInstanceOutput) Timestamp() pulumi.IntOutput {
+	return o.ApplyT(func(v GetApplicationInstancesInstance) int { return v.Timestamp }).(pulumi.IntOutput)
+}
+
+// (String) The traffic status of the instance.
+func (o GetApplicationInstancesInstanceOutput) TrafficStatus() pulumi.StringOutput {
+	return o.ApplyT(func(v GetApplicationInstancesInstance) string { return v.TrafficStatus }).(pulumi.StringOutput)
+}
+
+// (String) The error message for a failed health check on the application instance. This field is empty if the check is successful.
+func (o GetApplicationInstancesInstanceOutput) UnhealthyMessage() pulumi.StringOutput {
+	return o.ApplyT(func(v GetApplicationInstancesInstance) string { return v.UnhealthyMessage }).(pulumi.StringOutput)
+}
+
+// (String) The ID of the vSwitch where the instance is deployed.
+func (o GetApplicationInstancesInstanceOutput) VswitchId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetApplicationInstancesInstance) string { return v.VswitchId }).(pulumi.StringOutput)
+}
+
+type GetApplicationInstancesInstanceArrayOutput struct{ *pulumi.OutputState }
+
+func (GetApplicationInstancesInstanceArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetApplicationInstancesInstance)(nil)).Elem()
+}
+
+func (o GetApplicationInstancesInstanceArrayOutput) ToGetApplicationInstancesInstanceArrayOutput() GetApplicationInstancesInstanceArrayOutput {
+	return o
+}
+
+func (o GetApplicationInstancesInstanceArrayOutput) ToGetApplicationInstancesInstanceArrayOutputWithContext(ctx context.Context) GetApplicationInstancesInstanceArrayOutput {
+	return o
+}
+
+func (o GetApplicationInstancesInstanceArrayOutput) Index(i pulumi.IntInput) GetApplicationInstancesInstanceOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetApplicationInstancesInstance {
+		return vs[0].([]GetApplicationInstancesInstance)[vs[1].(int)]
+	}).(GetApplicationInstancesInstanceOutput)
+}
+
+type GetApplicationInstancesInstanceSidecarContainersStatus struct {
+	// (String) The ID of the sidecar container.
+	ContainerId string `pulumi:"containerId"`
+	// (String) The status of the container.
+	ContainerStatus string `pulumi:"containerStatus"`
+	// (String) The URL of the container image.
+	ImageUrl string `pulumi:"imageUrl"`
+}
+
+// GetApplicationInstancesInstanceSidecarContainersStatusInput is an input type that accepts GetApplicationInstancesInstanceSidecarContainersStatusArgs and GetApplicationInstancesInstanceSidecarContainersStatusOutput values.
+// You can construct a concrete instance of `GetApplicationInstancesInstanceSidecarContainersStatusInput` via:
+//
+//	GetApplicationInstancesInstanceSidecarContainersStatusArgs{...}
+type GetApplicationInstancesInstanceSidecarContainersStatusInput interface {
+	pulumi.Input
+
+	ToGetApplicationInstancesInstanceSidecarContainersStatusOutput() GetApplicationInstancesInstanceSidecarContainersStatusOutput
+	ToGetApplicationInstancesInstanceSidecarContainersStatusOutputWithContext(context.Context) GetApplicationInstancesInstanceSidecarContainersStatusOutput
+}
+
+type GetApplicationInstancesInstanceSidecarContainersStatusArgs struct {
+	// (String) The ID of the sidecar container.
+	ContainerId pulumi.StringInput `pulumi:"containerId"`
+	// (String) The status of the container.
+	ContainerStatus pulumi.StringInput `pulumi:"containerStatus"`
+	// (String) The URL of the container image.
+	ImageUrl pulumi.StringInput `pulumi:"imageUrl"`
+}
+
+func (GetApplicationInstancesInstanceSidecarContainersStatusArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetApplicationInstancesInstanceSidecarContainersStatus)(nil)).Elem()
+}
+
+func (i GetApplicationInstancesInstanceSidecarContainersStatusArgs) ToGetApplicationInstancesInstanceSidecarContainersStatusOutput() GetApplicationInstancesInstanceSidecarContainersStatusOutput {
+	return i.ToGetApplicationInstancesInstanceSidecarContainersStatusOutputWithContext(context.Background())
+}
+
+func (i GetApplicationInstancesInstanceSidecarContainersStatusArgs) ToGetApplicationInstancesInstanceSidecarContainersStatusOutputWithContext(ctx context.Context) GetApplicationInstancesInstanceSidecarContainersStatusOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetApplicationInstancesInstanceSidecarContainersStatusOutput)
+}
+
+// GetApplicationInstancesInstanceSidecarContainersStatusArrayInput is an input type that accepts GetApplicationInstancesInstanceSidecarContainersStatusArray and GetApplicationInstancesInstanceSidecarContainersStatusArrayOutput values.
+// You can construct a concrete instance of `GetApplicationInstancesInstanceSidecarContainersStatusArrayInput` via:
+//
+//	GetApplicationInstancesInstanceSidecarContainersStatusArray{ GetApplicationInstancesInstanceSidecarContainersStatusArgs{...} }
+type GetApplicationInstancesInstanceSidecarContainersStatusArrayInput interface {
+	pulumi.Input
+
+	ToGetApplicationInstancesInstanceSidecarContainersStatusArrayOutput() GetApplicationInstancesInstanceSidecarContainersStatusArrayOutput
+	ToGetApplicationInstancesInstanceSidecarContainersStatusArrayOutputWithContext(context.Context) GetApplicationInstancesInstanceSidecarContainersStatusArrayOutput
+}
+
+type GetApplicationInstancesInstanceSidecarContainersStatusArray []GetApplicationInstancesInstanceSidecarContainersStatusInput
+
+func (GetApplicationInstancesInstanceSidecarContainersStatusArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetApplicationInstancesInstanceSidecarContainersStatus)(nil)).Elem()
+}
+
+func (i GetApplicationInstancesInstanceSidecarContainersStatusArray) ToGetApplicationInstancesInstanceSidecarContainersStatusArrayOutput() GetApplicationInstancesInstanceSidecarContainersStatusArrayOutput {
+	return i.ToGetApplicationInstancesInstanceSidecarContainersStatusArrayOutputWithContext(context.Background())
+}
+
+func (i GetApplicationInstancesInstanceSidecarContainersStatusArray) ToGetApplicationInstancesInstanceSidecarContainersStatusArrayOutputWithContext(ctx context.Context) GetApplicationInstancesInstanceSidecarContainersStatusArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetApplicationInstancesInstanceSidecarContainersStatusArrayOutput)
+}
+
+type GetApplicationInstancesInstanceSidecarContainersStatusOutput struct{ *pulumi.OutputState }
+
+func (GetApplicationInstancesInstanceSidecarContainersStatusOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetApplicationInstancesInstanceSidecarContainersStatus)(nil)).Elem()
+}
+
+func (o GetApplicationInstancesInstanceSidecarContainersStatusOutput) ToGetApplicationInstancesInstanceSidecarContainersStatusOutput() GetApplicationInstancesInstanceSidecarContainersStatusOutput {
+	return o
+}
+
+func (o GetApplicationInstancesInstanceSidecarContainersStatusOutput) ToGetApplicationInstancesInstanceSidecarContainersStatusOutputWithContext(ctx context.Context) GetApplicationInstancesInstanceSidecarContainersStatusOutput {
+	return o
+}
+
+// (String) The ID of the sidecar container.
+func (o GetApplicationInstancesInstanceSidecarContainersStatusOutput) ContainerId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetApplicationInstancesInstanceSidecarContainersStatus) string { return v.ContainerId }).(pulumi.StringOutput)
+}
+
+// (String) The status of the container.
+func (o GetApplicationInstancesInstanceSidecarContainersStatusOutput) ContainerStatus() pulumi.StringOutput {
+	return o.ApplyT(func(v GetApplicationInstancesInstanceSidecarContainersStatus) string { return v.ContainerStatus }).(pulumi.StringOutput)
+}
+
+// (String) The URL of the container image.
+func (o GetApplicationInstancesInstanceSidecarContainersStatusOutput) ImageUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v GetApplicationInstancesInstanceSidecarContainersStatus) string { return v.ImageUrl }).(pulumi.StringOutput)
+}
+
+type GetApplicationInstancesInstanceSidecarContainersStatusArrayOutput struct{ *pulumi.OutputState }
+
+func (GetApplicationInstancesInstanceSidecarContainersStatusArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetApplicationInstancesInstanceSidecarContainersStatus)(nil)).Elem()
+}
+
+func (o GetApplicationInstancesInstanceSidecarContainersStatusArrayOutput) ToGetApplicationInstancesInstanceSidecarContainersStatusArrayOutput() GetApplicationInstancesInstanceSidecarContainersStatusArrayOutput {
+	return o
+}
+
+func (o GetApplicationInstancesInstanceSidecarContainersStatusArrayOutput) ToGetApplicationInstancesInstanceSidecarContainersStatusArrayOutputWithContext(ctx context.Context) GetApplicationInstancesInstanceSidecarContainersStatusArrayOutput {
+	return o
+}
+
+func (o GetApplicationInstancesInstanceSidecarContainersStatusArrayOutput) Index(i pulumi.IntInput) GetApplicationInstancesInstanceSidecarContainersStatusOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetApplicationInstancesInstanceSidecarContainersStatus {
+		return vs[0].([]GetApplicationInstancesInstanceSidecarContainersStatus)[vs[1].(int)]
+	}).(GetApplicationInstancesInstanceSidecarContainersStatusOutput)
+}
+
 type GetApplicationScalingRulesRule struct {
 	// The ID of the Application.
 	AppId string `pulumi:"appId"`
-	// The CreateTime of the Application Scaling Rule.
+	// (String) The CreateTime of the Application Scaling Rule.
 	CreateTime string `pulumi:"createTime"`
-	// The ID of the Application Scaling Rule.
+	// (String) The ID of the Application Scaling Rule.
 	Id string `pulumi:"id"`
-	// Whether to enable the auto scaling policy.
+	// (Bool) Whether to enable the auto scaling policy.
 	ScalingRuleEnable bool `pulumi:"scalingRuleEnable"`
 	// Monitoring indicators for elastic scaling.
 	ScalingRuleMetrics []GetApplicationScalingRulesRuleScalingRuleMetric `pulumi:"scalingRuleMetrics"`
-	// The name of the scaling rule.
+	// (String) The name of the scaling rule.
 	ScalingRuleName string `pulumi:"scalingRuleName"`
 	// Timing elastic expansion.
 	ScalingRuleTimers []GetApplicationScalingRulesRuleScalingRuleTimer `pulumi:"scalingRuleTimers"`
-	// Flexible strategy type.
+	// (String) Flexible strategy type.
 	ScalingRuleType string `pulumi:"scalingRuleType"`
 }
 
@@ -5786,19 +6627,19 @@ type GetApplicationScalingRulesRuleInput interface {
 type GetApplicationScalingRulesRuleArgs struct {
 	// The ID of the Application.
 	AppId pulumi.StringInput `pulumi:"appId"`
-	// The CreateTime of the Application Scaling Rule.
+	// (String) The CreateTime of the Application Scaling Rule.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The ID of the Application Scaling Rule.
+	// (String) The ID of the Application Scaling Rule.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Whether to enable the auto scaling policy.
+	// (Bool) Whether to enable the auto scaling policy.
 	ScalingRuleEnable pulumi.BoolInput `pulumi:"scalingRuleEnable"`
 	// Monitoring indicators for elastic scaling.
 	ScalingRuleMetrics GetApplicationScalingRulesRuleScalingRuleMetricArrayInput `pulumi:"scalingRuleMetrics"`
-	// The name of the scaling rule.
+	// (String) The name of the scaling rule.
 	ScalingRuleName pulumi.StringInput `pulumi:"scalingRuleName"`
 	// Timing elastic expansion.
 	ScalingRuleTimers GetApplicationScalingRulesRuleScalingRuleTimerArrayInput `pulumi:"scalingRuleTimers"`
-	// Flexible strategy type.
+	// (String) Flexible strategy type.
 	ScalingRuleType pulumi.StringInput `pulumi:"scalingRuleType"`
 }
 
@@ -5858,17 +6699,17 @@ func (o GetApplicationScalingRulesRuleOutput) AppId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationScalingRulesRule) string { return v.AppId }).(pulumi.StringOutput)
 }
 
-// The CreateTime of the Application Scaling Rule.
+// (String) The CreateTime of the Application Scaling Rule.
 func (o GetApplicationScalingRulesRuleOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationScalingRulesRule) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The ID of the Application Scaling Rule.
+// (String) The ID of the Application Scaling Rule.
 func (o GetApplicationScalingRulesRuleOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationScalingRulesRule) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Whether to enable the auto scaling policy.
+// (Bool) Whether to enable the auto scaling policy.
 func (o GetApplicationScalingRulesRuleOutput) ScalingRuleEnable() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetApplicationScalingRulesRule) bool { return v.ScalingRuleEnable }).(pulumi.BoolOutput)
 }
@@ -5880,7 +6721,7 @@ func (o GetApplicationScalingRulesRuleOutput) ScalingRuleMetrics() GetApplicatio
 	}).(GetApplicationScalingRulesRuleScalingRuleMetricArrayOutput)
 }
 
-// The name of the scaling rule.
+// (String) The name of the scaling rule.
 func (o GetApplicationScalingRulesRuleOutput) ScalingRuleName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationScalingRulesRule) string { return v.ScalingRuleName }).(pulumi.StringOutput)
 }
@@ -5892,7 +6733,7 @@ func (o GetApplicationScalingRulesRuleOutput) ScalingRuleTimers() GetApplication
 	}).(GetApplicationScalingRulesRuleScalingRuleTimerArrayOutput)
 }
 
-// Flexible strategy type.
+// (String) Flexible strategy type.
 func (o GetApplicationScalingRulesRuleOutput) ScalingRuleType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationScalingRulesRule) string { return v.ScalingRuleType }).(pulumi.StringOutput)
 }
@@ -5918,13 +6759,13 @@ func (o GetApplicationScalingRulesRuleArrayOutput) Index(i pulumi.IntInput) GetA
 }
 
 type GetApplicationScalingRulesRuleScalingRuleMetric struct {
-	// The maximum number of instances.
+	// (Int) The maximum number of instances.
 	MaxReplicas int `pulumi:"maxReplicas"`
 	// The auto scaling list of monitoring indicators.
 	Metrics []GetApplicationScalingRulesRuleScalingRuleMetricMetric `pulumi:"metrics"`
 	// Monitor indicator elasticity status.
 	MetricsStatuses []GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatus `pulumi:"metricsStatuses"`
-	// The minimum number of instances.
+	// (Int) The minimum number of instances.
 	MinReplicas int `pulumi:"minReplicas"`
 	// The shrink rule.
 	ScaleDownRules []GetApplicationScalingRulesRuleScalingRuleMetricScaleDownRule `pulumi:"scaleDownRules"`
@@ -5944,13 +6785,13 @@ type GetApplicationScalingRulesRuleScalingRuleMetricInput interface {
 }
 
 type GetApplicationScalingRulesRuleScalingRuleMetricArgs struct {
-	// The maximum number of instances.
+	// (Int) The maximum number of instances.
 	MaxReplicas pulumi.IntInput `pulumi:"maxReplicas"`
 	// The auto scaling list of monitoring indicators.
 	Metrics GetApplicationScalingRulesRuleScalingRuleMetricMetricArrayInput `pulumi:"metrics"`
 	// Monitor indicator elasticity status.
 	MetricsStatuses GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusArrayInput `pulumi:"metricsStatuses"`
-	// The minimum number of instances.
+	// (Int) The minimum number of instances.
 	MinReplicas pulumi.IntInput `pulumi:"minReplicas"`
 	// The shrink rule.
 	ScaleDownRules GetApplicationScalingRulesRuleScalingRuleMetricScaleDownRuleArrayInput `pulumi:"scaleDownRules"`
@@ -6009,7 +6850,7 @@ func (o GetApplicationScalingRulesRuleScalingRuleMetricOutput) ToGetApplicationS
 	return o
 }
 
-// The maximum number of instances.
+// (Int) The maximum number of instances.
 func (o GetApplicationScalingRulesRuleScalingRuleMetricOutput) MaxReplicas() pulumi.IntOutput {
 	return o.ApplyT(func(v GetApplicationScalingRulesRuleScalingRuleMetric) int { return v.MaxReplicas }).(pulumi.IntOutput)
 }
@@ -6028,7 +6869,7 @@ func (o GetApplicationScalingRulesRuleScalingRuleMetricOutput) MetricsStatuses()
 	}).(GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusArrayOutput)
 }
 
-// The minimum number of instances.
+// (Int) The minimum number of instances.
 func (o GetApplicationScalingRulesRuleScalingRuleMetricOutput) MinReplicas() pulumi.IntOutput {
 	return o.ApplyT(func(v GetApplicationScalingRulesRuleScalingRuleMetric) int { return v.MinReplicas }).(pulumi.IntOutput)
 }
@@ -6068,9 +6909,9 @@ func (o GetApplicationScalingRulesRuleScalingRuleMetricArrayOutput) Index(i pulu
 }
 
 type GetApplicationScalingRulesRuleScalingRuleMetricMetric struct {
-	// The target value of the monitoring indicator.
+	// (Int) The target value of the monitoring indicator.
 	MetricTargetAverageUtilization int `pulumi:"metricTargetAverageUtilization"`
-	// The metric type of the Application Scaling Rule.
+	// (String) The metric type of the Application Scaling Rule.
 	MetricType string `pulumi:"metricType"`
 }
 
@@ -6086,9 +6927,9 @@ type GetApplicationScalingRulesRuleScalingRuleMetricMetricInput interface {
 }
 
 type GetApplicationScalingRulesRuleScalingRuleMetricMetricArgs struct {
-	// The target value of the monitoring indicator.
+	// (Int) The target value of the monitoring indicator.
 	MetricTargetAverageUtilization pulumi.IntInput `pulumi:"metricTargetAverageUtilization"`
-	// The metric type of the Application Scaling Rule.
+	// (String) The metric type of the Application Scaling Rule.
 	MetricType pulumi.StringInput `pulumi:"metricType"`
 }
 
@@ -6143,14 +6984,14 @@ func (o GetApplicationScalingRulesRuleScalingRuleMetricMetricOutput) ToGetApplic
 	return o
 }
 
-// The target value of the monitoring indicator.
+// (Int) The target value of the monitoring indicator.
 func (o GetApplicationScalingRulesRuleScalingRuleMetricMetricOutput) MetricTargetAverageUtilization() pulumi.IntOutput {
 	return o.ApplyT(func(v GetApplicationScalingRulesRuleScalingRuleMetricMetric) int {
 		return v.MetricTargetAverageUtilization
 	}).(pulumi.IntOutput)
 }
 
-// The metric type of the Application Scaling Rule.
+// (String) The metric type of the Application Scaling Rule.
 func (o GetApplicationScalingRulesRuleScalingRuleMetricMetricOutput) MetricType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationScalingRulesRuleScalingRuleMetricMetric) string { return v.MetricType }).(pulumi.StringOutput)
 }
@@ -6178,19 +7019,19 @@ func (o GetApplicationScalingRulesRuleScalingRuleMetricMetricArrayOutput) Index(
 type GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatus struct {
 	// The current monitoring indicator elasticity list.
 	CurrentMetrics []GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusCurrentMetric `pulumi:"currentMetrics"`
-	// The number of current instances.
+	// (Int) The number of current instances.
 	CurrentReplicas int `pulumi:"currentReplicas"`
-	// The number of target instances.
+	// (Int) The number of target instances.
 	DesiredReplicas int `pulumi:"desiredReplicas"`
-	// The time of the last elastic expansion.
+	// (String) The time of the last elastic expansion.
 	LastScaleTime string `pulumi:"lastScaleTime"`
-	// The maximum number of instances.
+	// (Int) The maximum number of instances.
 	MaxReplicas int `pulumi:"maxReplicas"`
-	// The minimum number of instances.
+	// (Int) The minimum number of instances.
 	MinReplicas int `pulumi:"minReplicas"`
 	// Next monitoring indicator elasticity list
 	NextScaleMetrics []GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusNextScaleMetric `pulumi:"nextScaleMetrics"`
-	// The next cycle of monitoring indicator elasticity.
+	// (Int) The next cycle of monitoring indicator elasticity.
 	NextScaleTimePeriod int `pulumi:"nextScaleTimePeriod"`
 }
 
@@ -6208,19 +7049,19 @@ type GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusInput interface
 type GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusArgs struct {
 	// The current monitoring indicator elasticity list.
 	CurrentMetrics GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusCurrentMetricArrayInput `pulumi:"currentMetrics"`
-	// The number of current instances.
+	// (Int) The number of current instances.
 	CurrentReplicas pulumi.IntInput `pulumi:"currentReplicas"`
-	// The number of target instances.
+	// (Int) The number of target instances.
 	DesiredReplicas pulumi.IntInput `pulumi:"desiredReplicas"`
-	// The time of the last elastic expansion.
+	// (String) The time of the last elastic expansion.
 	LastScaleTime pulumi.StringInput `pulumi:"lastScaleTime"`
-	// The maximum number of instances.
+	// (Int) The maximum number of instances.
 	MaxReplicas pulumi.IntInput `pulumi:"maxReplicas"`
-	// The minimum number of instances.
+	// (Int) The minimum number of instances.
 	MinReplicas pulumi.IntInput `pulumi:"minReplicas"`
 	// Next monitoring indicator elasticity list
 	NextScaleMetrics GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusNextScaleMetricArrayInput `pulumi:"nextScaleMetrics"`
-	// The next cycle of monitoring indicator elasticity.
+	// (Int) The next cycle of monitoring indicator elasticity.
 	NextScaleTimePeriod pulumi.IntInput `pulumi:"nextScaleTimePeriod"`
 }
 
@@ -6282,27 +7123,27 @@ func (o GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusOutput) Curr
 	}).(GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusCurrentMetricArrayOutput)
 }
 
-// The number of current instances.
+// (Int) The number of current instances.
 func (o GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusOutput) CurrentReplicas() pulumi.IntOutput {
 	return o.ApplyT(func(v GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatus) int { return v.CurrentReplicas }).(pulumi.IntOutput)
 }
 
-// The number of target instances.
+// (Int) The number of target instances.
 func (o GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusOutput) DesiredReplicas() pulumi.IntOutput {
 	return o.ApplyT(func(v GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatus) int { return v.DesiredReplicas }).(pulumi.IntOutput)
 }
 
-// The time of the last elastic expansion.
+// (String) The time of the last elastic expansion.
 func (o GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusOutput) LastScaleTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatus) string { return v.LastScaleTime }).(pulumi.StringOutput)
 }
 
-// The maximum number of instances.
+// (Int) The maximum number of instances.
 func (o GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusOutput) MaxReplicas() pulumi.IntOutput {
 	return o.ApplyT(func(v GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatus) int { return v.MaxReplicas }).(pulumi.IntOutput)
 }
 
-// The minimum number of instances.
+// (Int) The minimum number of instances.
 func (o GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusOutput) MinReplicas() pulumi.IntOutput {
 	return o.ApplyT(func(v GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatus) int { return v.MinReplicas }).(pulumi.IntOutput)
 }
@@ -6314,7 +7155,7 @@ func (o GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusOutput) Next
 	}).(GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusNextScaleMetricArrayOutput)
 }
 
-// The next cycle of monitoring indicator elasticity.
+// (Int) The next cycle of monitoring indicator elasticity.
 func (o GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusOutput) NextScaleTimePeriod() pulumi.IntOutput {
 	return o.ApplyT(func(v GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatus) int { return v.NextScaleTimePeriod }).(pulumi.IntOutput)
 }
@@ -6340,11 +7181,11 @@ func (o GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusArrayOutput)
 }
 
 type GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusCurrentMetric struct {
-	// The current value.
+	// (Int) The current value.
 	CurrentValue int `pulumi:"currentValue"`
-	// The name of the trigger condition.
+	// (String) The name of the trigger condition.
 	Name string `pulumi:"name"`
-	// The metric type. Associated with monitoring indicators.
+	// (String) The metric type. Associated with monitoring indicators.
 	Type string `pulumi:"type"`
 }
 
@@ -6360,11 +7201,11 @@ type GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusCurrentMetricIn
 }
 
 type GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusCurrentMetricArgs struct {
-	// The current value.
+	// (Int) The current value.
 	CurrentValue pulumi.IntInput `pulumi:"currentValue"`
-	// The name of the trigger condition.
+	// (String) The name of the trigger condition.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The metric type. Associated with monitoring indicators.
+	// (String) The metric type. Associated with monitoring indicators.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -6419,21 +7260,21 @@ func (o GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusCurrentMetri
 	return o
 }
 
-// The current value.
+// (Int) The current value.
 func (o GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusCurrentMetricOutput) CurrentValue() pulumi.IntOutput {
 	return o.ApplyT(func(v GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusCurrentMetric) int {
 		return v.CurrentValue
 	}).(pulumi.IntOutput)
 }
 
-// The name of the trigger condition.
+// (String) The name of the trigger condition.
 func (o GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusCurrentMetricOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusCurrentMetric) string {
 		return v.Name
 	}).(pulumi.StringOutput)
 }
 
-// The metric type. Associated with monitoring indicators.
+// (String) The metric type. Associated with monitoring indicators.
 func (o GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusCurrentMetricOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusCurrentMetric) string {
 		return v.Type
@@ -6461,11 +7302,11 @@ func (o GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusCurrentMetri
 }
 
 type GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusNextScaleMetric struct {
-	// The name of the trigger condition.
+	// (String) The name of the trigger condition.
 	Name string `pulumi:"name"`
-	// The percentage value of the monitoring indicator elasticity that triggers the shrinkage condition next time.
+	// (Int) The percentage value of the monitoring indicator elasticity that triggers the shrinkage condition next time.
 	NextScaleInAverageUtilization int `pulumi:"nextScaleInAverageUtilization"`
-	// The percentage value of the monitoring indicator elasticity that triggers the expansion condition next time.
+	// (Int) The percentage value of the monitoring indicator elasticity that triggers the expansion condition next time.
 	NextScaleOutAverageUtilization int `pulumi:"nextScaleOutAverageUtilization"`
 }
 
@@ -6481,11 +7322,11 @@ type GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusNextScaleMetric
 }
 
 type GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusNextScaleMetricArgs struct {
-	// The name of the trigger condition.
+	// (String) The name of the trigger condition.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The percentage value of the monitoring indicator elasticity that triggers the shrinkage condition next time.
+	// (Int) The percentage value of the monitoring indicator elasticity that triggers the shrinkage condition next time.
 	NextScaleInAverageUtilization pulumi.IntInput `pulumi:"nextScaleInAverageUtilization"`
-	// The percentage value of the monitoring indicator elasticity that triggers the expansion condition next time.
+	// (Int) The percentage value of the monitoring indicator elasticity that triggers the expansion condition next time.
 	NextScaleOutAverageUtilization pulumi.IntInput `pulumi:"nextScaleOutAverageUtilization"`
 }
 
@@ -6540,21 +7381,21 @@ func (o GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusNextScaleMet
 	return o
 }
 
-// The name of the trigger condition.
+// (String) The name of the trigger condition.
 func (o GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusNextScaleMetricOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusNextScaleMetric) string {
 		return v.Name
 	}).(pulumi.StringOutput)
 }
 
-// The percentage value of the monitoring indicator elasticity that triggers the shrinkage condition next time.
+// (Int) The percentage value of the monitoring indicator elasticity that triggers the shrinkage condition next time.
 func (o GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusNextScaleMetricOutput) NextScaleInAverageUtilization() pulumi.IntOutput {
 	return o.ApplyT(func(v GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusNextScaleMetric) int {
 		return v.NextScaleInAverageUtilization
 	}).(pulumi.IntOutput)
 }
 
-// The percentage value of the monitoring indicator elasticity that triggers the expansion condition next time.
+// (Int) The percentage value of the monitoring indicator elasticity that triggers the expansion condition next time.
 func (o GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusNextScaleMetricOutput) NextScaleOutAverageUtilization() pulumi.IntOutput {
 	return o.ApplyT(func(v GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusNextScaleMetric) int {
 		return v.NextScaleOutAverageUtilization
@@ -6582,11 +7423,11 @@ func (o GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusNextScaleMet
 }
 
 type GetApplicationScalingRulesRuleScalingRuleMetricScaleDownRule struct {
-	// Whether shrinkage is prohibited.
+	// (Bool) Whether shrinkage is prohibited. The values are described as follows:
 	Disabled bool `pulumi:"disabled"`
-	// Shrinkage cooling time.
+	// (Int) Expansion cooling time.
 	StabilizationWindowSeconds int `pulumi:"stabilizationWindowSeconds"`
-	// Elastic shrinkage step. The maximum number of instances per unit time.
+	// (Int) Flexible expansion step. The maximum number of instances per unit time.
 	Step int `pulumi:"step"`
 }
 
@@ -6602,11 +7443,11 @@ type GetApplicationScalingRulesRuleScalingRuleMetricScaleDownRuleInput interface
 }
 
 type GetApplicationScalingRulesRuleScalingRuleMetricScaleDownRuleArgs struct {
-	// Whether shrinkage is prohibited.
+	// (Bool) Whether shrinkage is prohibited. The values are described as follows:
 	Disabled pulumi.BoolInput `pulumi:"disabled"`
-	// Shrinkage cooling time.
+	// (Int) Expansion cooling time.
 	StabilizationWindowSeconds pulumi.IntInput `pulumi:"stabilizationWindowSeconds"`
-	// Elastic shrinkage step. The maximum number of instances per unit time.
+	// (Int) Flexible expansion step. The maximum number of instances per unit time.
 	Step pulumi.IntInput `pulumi:"step"`
 }
 
@@ -6661,19 +7502,19 @@ func (o GetApplicationScalingRulesRuleScalingRuleMetricScaleDownRuleOutput) ToGe
 	return o
 }
 
-// Whether shrinkage is prohibited.
+// (Bool) Whether shrinkage is prohibited. The values are described as follows:
 func (o GetApplicationScalingRulesRuleScalingRuleMetricScaleDownRuleOutput) Disabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetApplicationScalingRulesRuleScalingRuleMetricScaleDownRule) bool { return v.Disabled }).(pulumi.BoolOutput)
 }
 
-// Shrinkage cooling time.
+// (Int) Expansion cooling time.
 func (o GetApplicationScalingRulesRuleScalingRuleMetricScaleDownRuleOutput) StabilizationWindowSeconds() pulumi.IntOutput {
 	return o.ApplyT(func(v GetApplicationScalingRulesRuleScalingRuleMetricScaleDownRule) int {
 		return v.StabilizationWindowSeconds
 	}).(pulumi.IntOutput)
 }
 
-// Elastic shrinkage step. The maximum number of instances per unit time.
+// (Int) Flexible expansion step. The maximum number of instances per unit time.
 func (o GetApplicationScalingRulesRuleScalingRuleMetricScaleDownRuleOutput) Step() pulumi.IntOutput {
 	return o.ApplyT(func(v GetApplicationScalingRulesRuleScalingRuleMetricScaleDownRule) int { return v.Step }).(pulumi.IntOutput)
 }
@@ -6699,11 +7540,11 @@ func (o GetApplicationScalingRulesRuleScalingRuleMetricScaleDownRuleArrayOutput)
 }
 
 type GetApplicationScalingRulesRuleScalingRuleMetricScaleUpRule struct {
-	// Whether shrinkage is prohibited. The values are described as follows:
+	// (Bool) Whether shrinkage is prohibited. The values are described as follows:
 	Disabled bool `pulumi:"disabled"`
-	// Expansion cooling time.
+	// (Int) Expansion cooling time.
 	StabilizationWindowSeconds int `pulumi:"stabilizationWindowSeconds"`
-	// Flexible expansion step. The maximum number of instances per unit time.
+	// (Int) Flexible expansion step. The maximum number of instances per unit time.
 	Step int `pulumi:"step"`
 }
 
@@ -6719,11 +7560,11 @@ type GetApplicationScalingRulesRuleScalingRuleMetricScaleUpRuleInput interface {
 }
 
 type GetApplicationScalingRulesRuleScalingRuleMetricScaleUpRuleArgs struct {
-	// Whether shrinkage is prohibited. The values are described as follows:
+	// (Bool) Whether shrinkage is prohibited. The values are described as follows:
 	Disabled pulumi.BoolInput `pulumi:"disabled"`
-	// Expansion cooling time.
+	// (Int) Expansion cooling time.
 	StabilizationWindowSeconds pulumi.IntInput `pulumi:"stabilizationWindowSeconds"`
-	// Flexible expansion step. The maximum number of instances per unit time.
+	// (Int) Flexible expansion step. The maximum number of instances per unit time.
 	Step pulumi.IntInput `pulumi:"step"`
 }
 
@@ -6778,19 +7619,19 @@ func (o GetApplicationScalingRulesRuleScalingRuleMetricScaleUpRuleOutput) ToGetA
 	return o
 }
 
-// Whether shrinkage is prohibited. The values are described as follows:
+// (Bool) Whether shrinkage is prohibited. The values are described as follows:
 func (o GetApplicationScalingRulesRuleScalingRuleMetricScaleUpRuleOutput) Disabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetApplicationScalingRulesRuleScalingRuleMetricScaleUpRule) bool { return v.Disabled }).(pulumi.BoolOutput)
 }
 
-// Expansion cooling time.
+// (Int) Expansion cooling time.
 func (o GetApplicationScalingRulesRuleScalingRuleMetricScaleUpRuleOutput) StabilizationWindowSeconds() pulumi.IntOutput {
 	return o.ApplyT(func(v GetApplicationScalingRulesRuleScalingRuleMetricScaleUpRule) int {
 		return v.StabilizationWindowSeconds
 	}).(pulumi.IntOutput)
 }
 
-// Flexible expansion step. The maximum number of instances per unit time.
+// (Int) Flexible expansion step. The maximum number of instances per unit time.
 func (o GetApplicationScalingRulesRuleScalingRuleMetricScaleUpRuleOutput) Step() pulumi.IntOutput {
 	return o.ApplyT(func(v GetApplicationScalingRulesRuleScalingRuleMetricScaleUpRule) int { return v.Step }).(pulumi.IntOutput)
 }
@@ -6816,11 +7657,11 @@ func (o GetApplicationScalingRulesRuleScalingRuleMetricScaleUpRuleArrayOutput) I
 }
 
 type GetApplicationScalingRulesRuleScalingRuleTimer struct {
-	// The short-term start date of the timed elastic scaling strategy.
+	// (String) The short-term start date of the timed elastic scaling strategy.
 	BeginDate string `pulumi:"beginDate"`
-	// The short-term end date of the timed elastic scaling strategy.
+	// (String) The short-term end date of the timed elastic scaling strategy.
 	EndDate string `pulumi:"endDate"`
-	// The period in which a timed elastic scaling strategy is executed.
+	// (String) The period in which a timed elastic scaling strategy is executed.
 	Period string `pulumi:"period"`
 	// Trigger point in time within a single day.
 	Schedules []GetApplicationScalingRulesRuleScalingRuleTimerSchedule `pulumi:"schedules"`
@@ -6838,11 +7679,11 @@ type GetApplicationScalingRulesRuleScalingRuleTimerInput interface {
 }
 
 type GetApplicationScalingRulesRuleScalingRuleTimerArgs struct {
-	// The short-term start date of the timed elastic scaling strategy.
+	// (String) The short-term start date of the timed elastic scaling strategy.
 	BeginDate pulumi.StringInput `pulumi:"beginDate"`
-	// The short-term end date of the timed elastic scaling strategy.
+	// (String) The short-term end date of the timed elastic scaling strategy.
 	EndDate pulumi.StringInput `pulumi:"endDate"`
-	// The period in which a timed elastic scaling strategy is executed.
+	// (String) The period in which a timed elastic scaling strategy is executed.
 	Period pulumi.StringInput `pulumi:"period"`
 	// Trigger point in time within a single day.
 	Schedules GetApplicationScalingRulesRuleScalingRuleTimerScheduleArrayInput `pulumi:"schedules"`
@@ -6899,17 +7740,17 @@ func (o GetApplicationScalingRulesRuleScalingRuleTimerOutput) ToGetApplicationSc
 	return o
 }
 
-// The short-term start date of the timed elastic scaling strategy.
+// (String) The short-term start date of the timed elastic scaling strategy.
 func (o GetApplicationScalingRulesRuleScalingRuleTimerOutput) BeginDate() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationScalingRulesRuleScalingRuleTimer) string { return v.BeginDate }).(pulumi.StringOutput)
 }
 
-// The short-term end date of the timed elastic scaling strategy.
+// (String) The short-term end date of the timed elastic scaling strategy.
 func (o GetApplicationScalingRulesRuleScalingRuleTimerOutput) EndDate() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationScalingRulesRuleScalingRuleTimer) string { return v.EndDate }).(pulumi.StringOutput)
 }
 
-// The period in which a timed elastic scaling strategy is executed.
+// (String) The period in which a timed elastic scaling strategy is executed.
 func (o GetApplicationScalingRulesRuleScalingRuleTimerOutput) Period() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationScalingRulesRuleScalingRuleTimer) string { return v.Period }).(pulumi.StringOutput)
 }
@@ -6942,13 +7783,13 @@ func (o GetApplicationScalingRulesRuleScalingRuleTimerArrayOutput) Index(i pulum
 }
 
 type GetApplicationScalingRulesRuleScalingRuleTimerSchedule struct {
-	// Time point. Format: `hours:minutes`.
+	// (String) Time point. Format: `hours:minutes`.
 	AtTime string `pulumi:"atTime"`
-	// The maximum number of instances.
+	// (Int) The maximum number of instances.
 	MaxReplicas int `pulumi:"maxReplicas"`
-	// The minimum number of instances.
+	// (Int) The minimum number of instances.
 	MinReplicas int `pulumi:"minReplicas"`
-	// The number of target instances.
+	// (Int) The number of target instances.
 	TargetReplicas int `pulumi:"targetReplicas"`
 }
 
@@ -6964,13 +7805,13 @@ type GetApplicationScalingRulesRuleScalingRuleTimerScheduleInput interface {
 }
 
 type GetApplicationScalingRulesRuleScalingRuleTimerScheduleArgs struct {
-	// Time point. Format: `hours:minutes`.
+	// (String) Time point. Format: `hours:minutes`.
 	AtTime pulumi.StringInput `pulumi:"atTime"`
-	// The maximum number of instances.
+	// (Int) The maximum number of instances.
 	MaxReplicas pulumi.IntInput `pulumi:"maxReplicas"`
-	// The minimum number of instances.
+	// (Int) The minimum number of instances.
 	MinReplicas pulumi.IntInput `pulumi:"minReplicas"`
-	// The number of target instances.
+	// (Int) The number of target instances.
 	TargetReplicas pulumi.IntInput `pulumi:"targetReplicas"`
 }
 
@@ -7025,22 +7866,22 @@ func (o GetApplicationScalingRulesRuleScalingRuleTimerScheduleOutput) ToGetAppli
 	return o
 }
 
-// Time point. Format: `hours:minutes`.
+// (String) Time point. Format: `hours:minutes`.
 func (o GetApplicationScalingRulesRuleScalingRuleTimerScheduleOutput) AtTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationScalingRulesRuleScalingRuleTimerSchedule) string { return v.AtTime }).(pulumi.StringOutput)
 }
 
-// The maximum number of instances.
+// (Int) The maximum number of instances.
 func (o GetApplicationScalingRulesRuleScalingRuleTimerScheduleOutput) MaxReplicas() pulumi.IntOutput {
 	return o.ApplyT(func(v GetApplicationScalingRulesRuleScalingRuleTimerSchedule) int { return v.MaxReplicas }).(pulumi.IntOutput)
 }
 
-// The minimum number of instances.
+// (Int) The minimum number of instances.
 func (o GetApplicationScalingRulesRuleScalingRuleTimerScheduleOutput) MinReplicas() pulumi.IntOutput {
 	return o.ApplyT(func(v GetApplicationScalingRulesRuleScalingRuleTimerSchedule) int { return v.MinReplicas }).(pulumi.IntOutput)
 }
 
-// The number of target instances.
+// (Int) The number of target instances.
 func (o GetApplicationScalingRulesRuleScalingRuleTimerScheduleOutput) TargetReplicas() pulumi.IntOutput {
 	return o.ApplyT(func(v GetApplicationScalingRulesRuleScalingRuleTimerSchedule) int { return v.TargetReplicas }).(pulumi.IntOutput)
 }
@@ -7066,109 +7907,113 @@ func (o GetApplicationScalingRulesRuleScalingRuleTimerScheduleArrayOutput) Index
 }
 
 type GetApplicationsApplication struct {
-	// The ARN of the RAM role required when pulling images across accounts.
+	// (String) The ARN of the RAM role required when pulling images across accounts.
 	AcrAssumeRoleArn string `pulumi:"acrAssumeRoleArn"`
-	// The ID of the ACR EE instance.
+	// (String) The ID of the ACR EE instance.
 	AcrInstanceId string `pulumi:"acrInstanceId"`
-	// Application description information. No more than 1024 characters.
+	// (String) Application description information. No more than 1024 characters.
 	AppDescription string `pulumi:"appDescription"`
 	// Application Name. Combinations of numbers, letters, and dashes (-) are allowed. It must start with a letter and the maximum length is 36 characters.
 	AppName string `pulumi:"appName"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	ApplicationId string `pulumi:"applicationId"`
-	// Mirror start command. The command must be an executable object in the container. For example: sleep. Setting this command will cause the original startup command of the mirror to become invalid.
+	// (String) Mirror start command. The command must be an executable object in the container. For example: sleep. Setting this command will cause the original startup command of the mirror to become invalid.
 	Command string `pulumi:"command"`
-	// Mirror startup command parameters. The parameters required for the above start command. For example: 1d.
+	// (String) Mirror startup command parameters. The parameters required for the above start command. For example: 1d.
 	CommandArgs string `pulumi:"commandArgs"`
-	// ConfigMap mount description.
+	// (String) ConfigMap mount description.
 	ConfigMapMountDesc string `pulumi:"configMapMountDesc"`
-	// The CPU required for each instance, in millicores, cannot be 0.
+	// (Int) The CPU required for each instance, in millicores, cannot be 0.
 	Cpu int `pulumi:"cpu"`
-	// Indicates That the Application of the Creation Time.
+	// (String) Indicates That the Application of the Creation Time.
 	CreateTime string `pulumi:"createTime"`
-	// Custom host mapping in the container. For example: [{"hostName":"samplehost","ip":"127.0.0.1"}].
+	// (String) Custom host mapping in the container. For example: [{"hostName":"samplehost","ip":"127.0.0.1"}].
 	CustomHostAlias string `pulumi:"customHostAlias"`
-	// The operating environment used by the Pandora application.
+	// (String) The operating environment used by the Pandora application.
 	EdasContainerVersion string `pulumi:"edasContainerVersion"`
-	// The virtual switch where the elastic network card of the application instance is located. The switch must be located in the aforementioned VPC. The switch also has a binding relationship with the SAE namespace. If it is left blank, the default is the vSwitch ID bound to the namespace.
+	// (String) The virtual switch where the elastic network card of the application instance is located. The switch must be located in the aforementioned VPC. The switch also has a binding relationship with the SAE namespace. If it is left blank, the default is the vSwitch ID bound to the namespace.
 	Envs string `pulumi:"envs"`
-	// The ID of the Application.
+	// (String) The ID of the Application.
 	Id string `pulumi:"id"`
-	// Mirror address. Only Image type applications can configure the mirror address.
+	// (String) Mirror address. Only Image type applications can configure the mirror address.
 	ImageUrl string `pulumi:"imageUrl"`
-	// The JAR package starts application parameters. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$package_path" $JarStartArgs.
+	// (String) The JAR package starts application parameters. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$`packagePath`" $JarStartArgs.
 	JarStartArgs string `pulumi:"jarStartArgs"`
-	// The JAR package starts the application option. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$package_path" $JarStartArgs.
+	// (String) The JAR package starts the application option. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$`packagePath`" $JarStartArgs.
 	JarStartOptions string `pulumi:"jarStartOptions"`
-	// The JDK version that the deployment package depends on. Image type applications are not supported.
+	// (String) The JDK version that the deployment package depends on. Image type applications are not supported.
 	Jdk string `pulumi:"jdk"`
-	// Container health check. Containers that fail the health check will be shut down and restored. Currently, only the method of issuing commands in the container is supported.
+	// (String) Container health check. Containers that fail the health check will be shut down and restored. Currently, only the method of issuing commands in the container is supported.
 	Liveness string `pulumi:"liveness"`
-	// The memory required for each instance, in MB, cannot be 0. One-to-one correspondence with CPU.
+	// (Int) The memory required for each instance, in MB, cannot be 0. One-to-one correspondence with CPU.
 	Memory int `pulumi:"memory"`
-	// The Minimum Available Instance. On the Change Had Promised during the Available Number of Instances to Be.
+	// (Int) The Minimum Available Instance. On the Change Had Promised during the Available Number of Instances to Be.
 	MinReadyInstances int `pulumi:"minReadyInstances"`
 	// Mount description information.
 	MountDescs []GetApplicationsApplicationMountDesc `pulumi:"mountDescs"`
-	// Mount point of NAS in application VPC.
+	// (String) Mount point of NAS in application VPC.
 	MountHost string `pulumi:"mountHost"`
 	// SAE namespace ID. Only namespaces whose names are lowercase letters and dashes (-) are supported, and must start with a letter. The namespace can be obtained by calling the DescribeNamespaceList interface.
 	NamespaceId string `pulumi:"namespaceId"`
-	// ID of the mounted NAS, Must be in the same region as the cluster. It must have an available mount point creation quota, or its mount point must be on a switch in the VPC. If it is not filled in and the mountDescs field is present, a NAS will be automatically purchased and mounted on the switch in the VPC by default.
+	// (String) ID of the mounted NAS, Must be in the same region as the cluster. It must have an available mount point creation quota, or its mount point must be on a switch in the VPC. If it is not filled in and the mountDescs field is present, a NAS will be automatically purchased and mounted on the switch in the VPC by default.
 	NasId string `pulumi:"nasId"`
-	// OSS AccessKey ID.
+	// (String) OSS AccessKey ID.
 	OssAkId string `pulumi:"ossAkId"`
-	// OSS  AccessKey Secret.
+	// (String) OSS  AccessKey Secret.
 	OssAkSecret string `pulumi:"ossAkSecret"`
-	// OSS mount description information.
+	// (String) OSS mount description information.
 	OssMountDescs string `pulumi:"ossMountDescs"`
 	// The OSS mount detail.
 	OssMountDetails []GetApplicationsApplicationOssMountDetail `pulumi:"ossMountDetails"`
-	// Application package type. Support FatJar, War and Image.
+	// (String) Application package type. Support FatJar, War and Image.
 	PackageType string `pulumi:"packageType"`
-	// Deployment package address. Only FatJar or War type applications can configure the deployment package address.
+	// (String) Deployment package address. Only FatJar or War type applications can configure the deployment package address.
 	PackageUrl string `pulumi:"packageUrl"`
-	// The version number of the deployment package. Required when the Package Type is War and FatJar.
+	// (String) The version number of the deployment package. Required when the Package Type is War and FatJar.
 	PackageVersion string `pulumi:"packageVersion"`
-	// The PHP application monitors the mount path, and you need to ensure that the PHP server will load the configuration file of this path. You don't need to pay attention to the configuration content, SAE will automatically render the correct configuration file.
+	// (String) The PHP application monitors the mount path, and you need to ensure that the PHP server will load the configuration file of this path. You don't need to pay attention to the configuration content, SAE will automatically render the correct configuration file.
 	PhpArmsConfigLocation string `pulumi:"phpArmsConfigLocation"`
-	// PHP configuration file content.
+	// (String) PHP configuration file content.
 	PhpConfig string `pulumi:"phpConfig"`
-	// PHP application startup configuration mount path, you need to ensure that the PHP server will start using this configuration file.
+	// (String) PHP application startup configuration mount path, you need to ensure that the PHP server will start using this configuration file.
 	PhpConfigLocation string `pulumi:"phpConfigLocation"`
-	// Execute the script after startup, the format is like: {"exec":{"command":["cat","/etc/group"]}}.
+	// (String) Execute the script after startup, the format is like: {"exec":{"command":["cat","/etc/group"]}}.
 	PostStart string `pulumi:"postStart"`
-	// Execute the script before stopping, the format is like: {"exec":{"command":["cat","/etc/group"]}}.
+	// (String) Execute the script before stopping, the format is like: {"exec":{"command":["cat","/etc/group"]}}.
 	PreStop string `pulumi:"preStop"`
-	// Application startup status checks, containers that fail multiple health checks will be shut down and restarted. Containers that do not pass the health check will not receive SLB traffic. For example: {"exec":{"command":["sh","-c","cat /home/admin/start.sh"]},"initialDelaySeconds":30,"periodSeconds":30,"timeoutSeconds ":2}.
+	// (String) Application startup status checks, containers that fail multiple health checks will be shut down and restarted. Containers that do not pass the health check will not receive SLB traffic. For example: {"exec":{"command":["sh","-c","cat /home/admin/start.sh"]},"initialDelaySeconds":30,"periodSeconds":30,"timeoutSeconds ":2}.
 	Readiness string `pulumi:"readiness"`
-	RegionId  string `pulumi:"regionId"`
-	// Initial number of instances.
-	Replicas       int    `pulumi:"replicas"`
-	RepoName       string `pulumi:"repoName"`
-	RepoNamespace  string `pulumi:"repoNamespace"`
+	// (String) The region ID.
+	RegionId string `pulumi:"regionId"`
+	// (Int) Initial number of instances.
+	Replicas int `pulumi:"replicas"`
+	// (String) The repo name.
+	RepoName string `pulumi:"repoName"`
+	// (String) The repo namespace.
+	RepoNamespace string `pulumi:"repoNamespace"`
+	// (String) The repo origin type.
 	RepoOriginType string `pulumi:"repoOriginType"`
-	// Security group ID.
+	// (String) Security group ID.
 	SecurityGroupId string `pulumi:"securityGroupId"`
-	// SLS  configuration.
+	// (String) SLS  configuration.
 	SlsConfigs string `pulumi:"slsConfigs"`
-	// The status of the resource.
+	// The status of the resource. Valid values: `RUNNING`, `STOPPED`,`UNKNOWN`.
 	Status string `pulumi:"status"`
-	// A mapping of tags to assign to the resource.
+	// (Map) A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
-	// Graceful offline timeout, the default is 30, the unit is seconds. The value range is 1~60.
+	// (Int) Graceful offline timeout, the default is 30, the unit is seconds. The value range is 1~60.
 	TerminationGracePeriodSeconds int `pulumi:"terminationGracePeriodSeconds"`
-	// Time zone, the default value is Asia/Shanghai.
+	// (String) Time zone, the default value is Asia/Shanghai.
 	Timezone string `pulumi:"timezone"`
-	// Tomcat file configuration, set to "" or "{}" means to delete the configuration:  useDefaultConfig: Whether to use a custom configuration, if it is true, it means that the custom configuration is not used; if it is false, it means that the custom configuration is used. If you do not use custom configuration, the following parameter configuration will not take effect.  contextInputType: Select the access path of the application.  war: No need to fill in the custom path, the access path of the application is the WAR package name. root: No need to fill in the custom path, the access path of the application is /. custom: You need to fill in the custom path in the custom path below. contextPath: custom path, this parameter only needs to be configured when the contextInputType type is custom.  httpPort: The port range is 1024~65535. Ports less than 1024 need Root permission to operate. Because the container is configured with Admin permissions, please fill in a port greater than 1024. If not configured, the default is 8080. maxThreads: Configure the number of connections in the connection pool, the default size is 400. uriEncoding: Tomcat encoding format, including UTF-8, ISO-8859-1, GBK and GB2312. If not set, the default is ISO-8859-1. useBodyEncoding: Whether to use BodyEncoding for URL.
+	// (String) Tomcat file configuration, set to "" or "{}" means to delete the configuration:  useDefaultConfig: Whether to use a custom configuration, if it is true, it means that the custom configuration is not used; if it is false, it means that the custom configuration is used. If you do not use custom configuration, the following parameter configuration will not take effect.  contextInputType: Select the access path of the application.  war: No need to fill in the custom path, the access path of the application is the WAR package name. root: No need to fill in the custom path, the access path of the application is /. custom: You need to fill in the custom path in the custom path below. contextPath: custom path, this parameter only needs to be configured when the contextInputType type is custom.  httpPort: The port range is 1024~65535. Ports less than 1024 need Root permission to operate. Because the container is configured with Admin permissions, please fill in a port greater than 1024. If not configured, the default is 8080. maxThreads: Configure the number of connections in the connection pool, the default size is 400. uriEncoding: Tomcat encoding format, including UTF-8, ISO-8859-1, GBK and GB2312. If not set, the default is ISO-8859-1. useBodyEncoding: Whether to use BodyEncoding for URL.
 	TomcatConfig string `pulumi:"tomcatConfig"`
-	// The VPC corresponding to the SAE namespace. In SAE, a namespace can only correspond to one VPC and cannot be modified. Creating a SAE application in the namespace for the first time will form a binding relationship. Multiple namespaces can correspond to a VPC. If you leave it blank, it will default to the VPC ID bound to the namespace.
+	// (String) The VPC corresponding to the SAE namespace. In SAE, a namespace can only correspond to one VPC and cannot be modified. Creating a SAE application in the namespace for the first time will form a binding relationship. Multiple namespaces can correspond to a VPC. If you leave it blank, the VPC ID bound to the namespace is used.
 	VpcId string `pulumi:"vpcId"`
-	// The vswitch id.
+	// (String) The vswitch id.
 	VswitchId string `pulumi:"vswitchId"`
-	// WAR package launch application option. Application default startup command: java $JAVA_OPTS $CATALINA_OPTS [-Options] org.apache.catalina.startup.Bootstrap "$@" start.
+	// (String) WAR package launch application option. Application default startup command: java $JAVA_OPTS $CATALINA_OPTS [-Options] org.apache.catalina.startup.Bootstrap "$@" start.
 	WarStartOptions string `pulumi:"warStartOptions"`
-	// The version of tomcat that the deployment package depends on. Image type applications are not supported.
+	// (String) The version of tomcat that the deployment package depends on. Image type applications are not supported.
 	WebContainer string `pulumi:"webContainer"`
 }
 
@@ -7184,109 +8029,113 @@ type GetApplicationsApplicationInput interface {
 }
 
 type GetApplicationsApplicationArgs struct {
-	// The ARN of the RAM role required when pulling images across accounts.
+	// (String) The ARN of the RAM role required when pulling images across accounts.
 	AcrAssumeRoleArn pulumi.StringInput `pulumi:"acrAssumeRoleArn"`
-	// The ID of the ACR EE instance.
+	// (String) The ID of the ACR EE instance.
 	AcrInstanceId pulumi.StringInput `pulumi:"acrInstanceId"`
-	// Application description information. No more than 1024 characters.
+	// (String) Application description information. No more than 1024 characters.
 	AppDescription pulumi.StringInput `pulumi:"appDescription"`
 	// Application Name. Combinations of numbers, letters, and dashes (-) are allowed. It must start with a letter and the maximum length is 36 characters.
 	AppName pulumi.StringInput `pulumi:"appName"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	ApplicationId pulumi.StringInput `pulumi:"applicationId"`
-	// Mirror start command. The command must be an executable object in the container. For example: sleep. Setting this command will cause the original startup command of the mirror to become invalid.
+	// (String) Mirror start command. The command must be an executable object in the container. For example: sleep. Setting this command will cause the original startup command of the mirror to become invalid.
 	Command pulumi.StringInput `pulumi:"command"`
-	// Mirror startup command parameters. The parameters required for the above start command. For example: 1d.
+	// (String) Mirror startup command parameters. The parameters required for the above start command. For example: 1d.
 	CommandArgs pulumi.StringInput `pulumi:"commandArgs"`
-	// ConfigMap mount description.
+	// (String) ConfigMap mount description.
 	ConfigMapMountDesc pulumi.StringInput `pulumi:"configMapMountDesc"`
-	// The CPU required for each instance, in millicores, cannot be 0.
+	// (Int) The CPU required for each instance, in millicores, cannot be 0.
 	Cpu pulumi.IntInput `pulumi:"cpu"`
-	// Indicates That the Application of the Creation Time.
+	// (String) Indicates That the Application of the Creation Time.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// Custom host mapping in the container. For example: [{"hostName":"samplehost","ip":"127.0.0.1"}].
+	// (String) Custom host mapping in the container. For example: [{"hostName":"samplehost","ip":"127.0.0.1"}].
 	CustomHostAlias pulumi.StringInput `pulumi:"customHostAlias"`
-	// The operating environment used by the Pandora application.
+	// (String) The operating environment used by the Pandora application.
 	EdasContainerVersion pulumi.StringInput `pulumi:"edasContainerVersion"`
-	// The virtual switch where the elastic network card of the application instance is located. The switch must be located in the aforementioned VPC. The switch also has a binding relationship with the SAE namespace. If it is left blank, the default is the vSwitch ID bound to the namespace.
+	// (String) The virtual switch where the elastic network card of the application instance is located. The switch must be located in the aforementioned VPC. The switch also has a binding relationship with the SAE namespace. If it is left blank, the default is the vSwitch ID bound to the namespace.
 	Envs pulumi.StringInput `pulumi:"envs"`
-	// The ID of the Application.
+	// (String) The ID of the Application.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Mirror address. Only Image type applications can configure the mirror address.
+	// (String) Mirror address. Only Image type applications can configure the mirror address.
 	ImageUrl pulumi.StringInput `pulumi:"imageUrl"`
-	// The JAR package starts application parameters. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$package_path" $JarStartArgs.
+	// (String) The JAR package starts application parameters. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$`packagePath`" $JarStartArgs.
 	JarStartArgs pulumi.StringInput `pulumi:"jarStartArgs"`
-	// The JAR package starts the application option. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$package_path" $JarStartArgs.
+	// (String) The JAR package starts the application option. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$`packagePath`" $JarStartArgs.
 	JarStartOptions pulumi.StringInput `pulumi:"jarStartOptions"`
-	// The JDK version that the deployment package depends on. Image type applications are not supported.
+	// (String) The JDK version that the deployment package depends on. Image type applications are not supported.
 	Jdk pulumi.StringInput `pulumi:"jdk"`
-	// Container health check. Containers that fail the health check will be shut down and restored. Currently, only the method of issuing commands in the container is supported.
+	// (String) Container health check. Containers that fail the health check will be shut down and restored. Currently, only the method of issuing commands in the container is supported.
 	Liveness pulumi.StringInput `pulumi:"liveness"`
-	// The memory required for each instance, in MB, cannot be 0. One-to-one correspondence with CPU.
+	// (Int) The memory required for each instance, in MB, cannot be 0. One-to-one correspondence with CPU.
 	Memory pulumi.IntInput `pulumi:"memory"`
-	// The Minimum Available Instance. On the Change Had Promised during the Available Number of Instances to Be.
+	// (Int) The Minimum Available Instance. On the Change Had Promised during the Available Number of Instances to Be.
 	MinReadyInstances pulumi.IntInput `pulumi:"minReadyInstances"`
 	// Mount description information.
 	MountDescs GetApplicationsApplicationMountDescArrayInput `pulumi:"mountDescs"`
-	// Mount point of NAS in application VPC.
+	// (String) Mount point of NAS in application VPC.
 	MountHost pulumi.StringInput `pulumi:"mountHost"`
 	// SAE namespace ID. Only namespaces whose names are lowercase letters and dashes (-) are supported, and must start with a letter. The namespace can be obtained by calling the DescribeNamespaceList interface.
 	NamespaceId pulumi.StringInput `pulumi:"namespaceId"`
-	// ID of the mounted NAS, Must be in the same region as the cluster. It must have an available mount point creation quota, or its mount point must be on a switch in the VPC. If it is not filled in and the mountDescs field is present, a NAS will be automatically purchased and mounted on the switch in the VPC by default.
+	// (String) ID of the mounted NAS, Must be in the same region as the cluster. It must have an available mount point creation quota, or its mount point must be on a switch in the VPC. If it is not filled in and the mountDescs field is present, a NAS will be automatically purchased and mounted on the switch in the VPC by default.
 	NasId pulumi.StringInput `pulumi:"nasId"`
-	// OSS AccessKey ID.
+	// (String) OSS AccessKey ID.
 	OssAkId pulumi.StringInput `pulumi:"ossAkId"`
-	// OSS  AccessKey Secret.
+	// (String) OSS  AccessKey Secret.
 	OssAkSecret pulumi.StringInput `pulumi:"ossAkSecret"`
-	// OSS mount description information.
+	// (String) OSS mount description information.
 	OssMountDescs pulumi.StringInput `pulumi:"ossMountDescs"`
 	// The OSS mount detail.
 	OssMountDetails GetApplicationsApplicationOssMountDetailArrayInput `pulumi:"ossMountDetails"`
-	// Application package type. Support FatJar, War and Image.
+	// (String) Application package type. Support FatJar, War and Image.
 	PackageType pulumi.StringInput `pulumi:"packageType"`
-	// Deployment package address. Only FatJar or War type applications can configure the deployment package address.
+	// (String) Deployment package address. Only FatJar or War type applications can configure the deployment package address.
 	PackageUrl pulumi.StringInput `pulumi:"packageUrl"`
-	// The version number of the deployment package. Required when the Package Type is War and FatJar.
+	// (String) The version number of the deployment package. Required when the Package Type is War and FatJar.
 	PackageVersion pulumi.StringInput `pulumi:"packageVersion"`
-	// The PHP application monitors the mount path, and you need to ensure that the PHP server will load the configuration file of this path. You don't need to pay attention to the configuration content, SAE will automatically render the correct configuration file.
+	// (String) The PHP application monitors the mount path, and you need to ensure that the PHP server will load the configuration file of this path. You don't need to pay attention to the configuration content, SAE will automatically render the correct configuration file.
 	PhpArmsConfigLocation pulumi.StringInput `pulumi:"phpArmsConfigLocation"`
-	// PHP configuration file content.
+	// (String) PHP configuration file content.
 	PhpConfig pulumi.StringInput `pulumi:"phpConfig"`
-	// PHP application startup configuration mount path, you need to ensure that the PHP server will start using this configuration file.
+	// (String) PHP application startup configuration mount path, you need to ensure that the PHP server will start using this configuration file.
 	PhpConfigLocation pulumi.StringInput `pulumi:"phpConfigLocation"`
-	// Execute the script after startup, the format is like: {"exec":{"command":["cat","/etc/group"]}}.
+	// (String) Execute the script after startup, the format is like: {"exec":{"command":["cat","/etc/group"]}}.
 	PostStart pulumi.StringInput `pulumi:"postStart"`
-	// Execute the script before stopping, the format is like: {"exec":{"command":["cat","/etc/group"]}}.
+	// (String) Execute the script before stopping, the format is like: {"exec":{"command":["cat","/etc/group"]}}.
 	PreStop pulumi.StringInput `pulumi:"preStop"`
-	// Application startup status checks, containers that fail multiple health checks will be shut down and restarted. Containers that do not pass the health check will not receive SLB traffic. For example: {"exec":{"command":["sh","-c","cat /home/admin/start.sh"]},"initialDelaySeconds":30,"periodSeconds":30,"timeoutSeconds ":2}.
+	// (String) Application startup status checks, containers that fail multiple health checks will be shut down and restarted. Containers that do not pass the health check will not receive SLB traffic. For example: {"exec":{"command":["sh","-c","cat /home/admin/start.sh"]},"initialDelaySeconds":30,"periodSeconds":30,"timeoutSeconds ":2}.
 	Readiness pulumi.StringInput `pulumi:"readiness"`
-	RegionId  pulumi.StringInput `pulumi:"regionId"`
-	// Initial number of instances.
-	Replicas       pulumi.IntInput    `pulumi:"replicas"`
-	RepoName       pulumi.StringInput `pulumi:"repoName"`
-	RepoNamespace  pulumi.StringInput `pulumi:"repoNamespace"`
+	// (String) The region ID.
+	RegionId pulumi.StringInput `pulumi:"regionId"`
+	// (Int) Initial number of instances.
+	Replicas pulumi.IntInput `pulumi:"replicas"`
+	// (String) The repo name.
+	RepoName pulumi.StringInput `pulumi:"repoName"`
+	// (String) The repo namespace.
+	RepoNamespace pulumi.StringInput `pulumi:"repoNamespace"`
+	// (String) The repo origin type.
 	RepoOriginType pulumi.StringInput `pulumi:"repoOriginType"`
-	// Security group ID.
+	// (String) Security group ID.
 	SecurityGroupId pulumi.StringInput `pulumi:"securityGroupId"`
-	// SLS  configuration.
+	// (String) SLS  configuration.
 	SlsConfigs pulumi.StringInput `pulumi:"slsConfigs"`
-	// The status of the resource.
+	// The status of the resource. Valid values: `RUNNING`, `STOPPED`,`UNKNOWN`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// A mapping of tags to assign to the resource.
+	// (Map) A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
-	// Graceful offline timeout, the default is 30, the unit is seconds. The value range is 1~60.
+	// (Int) Graceful offline timeout, the default is 30, the unit is seconds. The value range is 1~60.
 	TerminationGracePeriodSeconds pulumi.IntInput `pulumi:"terminationGracePeriodSeconds"`
-	// Time zone, the default value is Asia/Shanghai.
+	// (String) Time zone, the default value is Asia/Shanghai.
 	Timezone pulumi.StringInput `pulumi:"timezone"`
-	// Tomcat file configuration, set to "" or "{}" means to delete the configuration:  useDefaultConfig: Whether to use a custom configuration, if it is true, it means that the custom configuration is not used; if it is false, it means that the custom configuration is used. If you do not use custom configuration, the following parameter configuration will not take effect.  contextInputType: Select the access path of the application.  war: No need to fill in the custom path, the access path of the application is the WAR package name. root: No need to fill in the custom path, the access path of the application is /. custom: You need to fill in the custom path in the custom path below. contextPath: custom path, this parameter only needs to be configured when the contextInputType type is custom.  httpPort: The port range is 1024~65535. Ports less than 1024 need Root permission to operate. Because the container is configured with Admin permissions, please fill in a port greater than 1024. If not configured, the default is 8080. maxThreads: Configure the number of connections in the connection pool, the default size is 400. uriEncoding: Tomcat encoding format, including UTF-8, ISO-8859-1, GBK and GB2312. If not set, the default is ISO-8859-1. useBodyEncoding: Whether to use BodyEncoding for URL.
+	// (String) Tomcat file configuration, set to "" or "{}" means to delete the configuration:  useDefaultConfig: Whether to use a custom configuration, if it is true, it means that the custom configuration is not used; if it is false, it means that the custom configuration is used. If you do not use custom configuration, the following parameter configuration will not take effect.  contextInputType: Select the access path of the application.  war: No need to fill in the custom path, the access path of the application is the WAR package name. root: No need to fill in the custom path, the access path of the application is /. custom: You need to fill in the custom path in the custom path below. contextPath: custom path, this parameter only needs to be configured when the contextInputType type is custom.  httpPort: The port range is 1024~65535. Ports less than 1024 need Root permission to operate. Because the container is configured with Admin permissions, please fill in a port greater than 1024. If not configured, the default is 8080. maxThreads: Configure the number of connections in the connection pool, the default size is 400. uriEncoding: Tomcat encoding format, including UTF-8, ISO-8859-1, GBK and GB2312. If not set, the default is ISO-8859-1. useBodyEncoding: Whether to use BodyEncoding for URL.
 	TomcatConfig pulumi.StringInput `pulumi:"tomcatConfig"`
-	// The VPC corresponding to the SAE namespace. In SAE, a namespace can only correspond to one VPC and cannot be modified. Creating a SAE application in the namespace for the first time will form a binding relationship. Multiple namespaces can correspond to a VPC. If you leave it blank, it will default to the VPC ID bound to the namespace.
+	// (String) The VPC corresponding to the SAE namespace. In SAE, a namespace can only correspond to one VPC and cannot be modified. Creating a SAE application in the namespace for the first time will form a binding relationship. Multiple namespaces can correspond to a VPC. If you leave it blank, the VPC ID bound to the namespace is used.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
-	// The vswitch id.
+	// (String) The vswitch id.
 	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
-	// WAR package launch application option. Application default startup command: java $JAVA_OPTS $CATALINA_OPTS [-Options] org.apache.catalina.startup.Bootstrap "$@" start.
+	// (String) WAR package launch application option. Application default startup command: java $JAVA_OPTS $CATALINA_OPTS [-Options] org.apache.catalina.startup.Bootstrap "$@" start.
 	WarStartOptions pulumi.StringInput `pulumi:"warStartOptions"`
-	// The version of tomcat that the deployment package depends on. Image type applications are not supported.
+	// (String) The version of tomcat that the deployment package depends on. Image type applications are not supported.
 	WebContainer pulumi.StringInput `pulumi:"webContainer"`
 }
 
@@ -7341,17 +8190,17 @@ func (o GetApplicationsApplicationOutput) ToGetApplicationsApplicationOutputWith
 	return o
 }
 
-// The ARN of the RAM role required when pulling images across accounts.
+// (String) The ARN of the RAM role required when pulling images across accounts.
 func (o GetApplicationsApplicationOutput) AcrAssumeRoleArn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) string { return v.AcrAssumeRoleArn }).(pulumi.StringOutput)
 }
 
-// The ID of the ACR EE instance.
+// (String) The ID of the ACR EE instance.
 func (o GetApplicationsApplicationOutput) AcrInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) string { return v.AcrInstanceId }).(pulumi.StringOutput)
 }
 
-// Application description information. No more than 1024 characters.
+// (String) Application description information. No more than 1024 characters.
 func (o GetApplicationsApplicationOutput) AppDescription() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) string { return v.AppDescription }).(pulumi.StringOutput)
 }
@@ -7361,87 +8210,87 @@ func (o GetApplicationsApplicationOutput) AppName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) string { return v.AppName }).(pulumi.StringOutput)
 }
 
-// The first ID of the resource.
+// (String) The first ID of the resource.
 func (o GetApplicationsApplicationOutput) ApplicationId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) string { return v.ApplicationId }).(pulumi.StringOutput)
 }
 
-// Mirror start command. The command must be an executable object in the container. For example: sleep. Setting this command will cause the original startup command of the mirror to become invalid.
+// (String) Mirror start command. The command must be an executable object in the container. For example: sleep. Setting this command will cause the original startup command of the mirror to become invalid.
 func (o GetApplicationsApplicationOutput) Command() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) string { return v.Command }).(pulumi.StringOutput)
 }
 
-// Mirror startup command parameters. The parameters required for the above start command. For example: 1d.
+// (String) Mirror startup command parameters. The parameters required for the above start command. For example: 1d.
 func (o GetApplicationsApplicationOutput) CommandArgs() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) string { return v.CommandArgs }).(pulumi.StringOutput)
 }
 
-// ConfigMap mount description.
+// (String) ConfigMap mount description.
 func (o GetApplicationsApplicationOutput) ConfigMapMountDesc() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) string { return v.ConfigMapMountDesc }).(pulumi.StringOutput)
 }
 
-// The CPU required for each instance, in millicores, cannot be 0.
+// (Int) The CPU required for each instance, in millicores, cannot be 0.
 func (o GetApplicationsApplicationOutput) Cpu() pulumi.IntOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) int { return v.Cpu }).(pulumi.IntOutput)
 }
 
-// Indicates That the Application of the Creation Time.
+// (String) Indicates That the Application of the Creation Time.
 func (o GetApplicationsApplicationOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// Custom host mapping in the container. For example: [{"hostName":"samplehost","ip":"127.0.0.1"}].
+// (String) Custom host mapping in the container. For example: [{"hostName":"samplehost","ip":"127.0.0.1"}].
 func (o GetApplicationsApplicationOutput) CustomHostAlias() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) string { return v.CustomHostAlias }).(pulumi.StringOutput)
 }
 
-// The operating environment used by the Pandora application.
+// (String) The operating environment used by the Pandora application.
 func (o GetApplicationsApplicationOutput) EdasContainerVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) string { return v.EdasContainerVersion }).(pulumi.StringOutput)
 }
 
-// The virtual switch where the elastic network card of the application instance is located. The switch must be located in the aforementioned VPC. The switch also has a binding relationship with the SAE namespace. If it is left blank, the default is the vSwitch ID bound to the namespace.
+// (String) The virtual switch where the elastic network card of the application instance is located. The switch must be located in the aforementioned VPC. The switch also has a binding relationship with the SAE namespace. If it is left blank, the default is the vSwitch ID bound to the namespace.
 func (o GetApplicationsApplicationOutput) Envs() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) string { return v.Envs }).(pulumi.StringOutput)
 }
 
-// The ID of the Application.
+// (String) The ID of the Application.
 func (o GetApplicationsApplicationOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Mirror address. Only Image type applications can configure the mirror address.
+// (String) Mirror address. Only Image type applications can configure the mirror address.
 func (o GetApplicationsApplicationOutput) ImageUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) string { return v.ImageUrl }).(pulumi.StringOutput)
 }
 
-// The JAR package starts application parameters. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$package_path" $JarStartArgs.
+// (String) The JAR package starts application parameters. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$`packagePath`" $JarStartArgs.
 func (o GetApplicationsApplicationOutput) JarStartArgs() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) string { return v.JarStartArgs }).(pulumi.StringOutput)
 }
 
-// The JAR package starts the application option. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$package_path" $JarStartArgs.
+// (String) The JAR package starts the application option. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$`packagePath`" $JarStartArgs.
 func (o GetApplicationsApplicationOutput) JarStartOptions() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) string { return v.JarStartOptions }).(pulumi.StringOutput)
 }
 
-// The JDK version that the deployment package depends on. Image type applications are not supported.
+// (String) The JDK version that the deployment package depends on. Image type applications are not supported.
 func (o GetApplicationsApplicationOutput) Jdk() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) string { return v.Jdk }).(pulumi.StringOutput)
 }
 
-// Container health check. Containers that fail the health check will be shut down and restored. Currently, only the method of issuing commands in the container is supported.
+// (String) Container health check. Containers that fail the health check will be shut down and restored. Currently, only the method of issuing commands in the container is supported.
 func (o GetApplicationsApplicationOutput) Liveness() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) string { return v.Liveness }).(pulumi.StringOutput)
 }
 
-// The memory required for each instance, in MB, cannot be 0. One-to-one correspondence with CPU.
+// (Int) The memory required for each instance, in MB, cannot be 0. One-to-one correspondence with CPU.
 func (o GetApplicationsApplicationOutput) Memory() pulumi.IntOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) int { return v.Memory }).(pulumi.IntOutput)
 }
 
-// The Minimum Available Instance. On the Change Had Promised during the Available Number of Instances to Be.
+// (Int) The Minimum Available Instance. On the Change Had Promised during the Available Number of Instances to Be.
 func (o GetApplicationsApplicationOutput) MinReadyInstances() pulumi.IntOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) int { return v.MinReadyInstances }).(pulumi.IntOutput)
 }
@@ -7451,7 +8300,7 @@ func (o GetApplicationsApplicationOutput) MountDescs() GetApplicationsApplicatio
 	return o.ApplyT(func(v GetApplicationsApplication) []GetApplicationsApplicationMountDesc { return v.MountDescs }).(GetApplicationsApplicationMountDescArrayOutput)
 }
 
-// Mount point of NAS in application VPC.
+// (String) Mount point of NAS in application VPC.
 func (o GetApplicationsApplicationOutput) MountHost() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) string { return v.MountHost }).(pulumi.StringOutput)
 }
@@ -7461,22 +8310,22 @@ func (o GetApplicationsApplicationOutput) NamespaceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) string { return v.NamespaceId }).(pulumi.StringOutput)
 }
 
-// ID of the mounted NAS, Must be in the same region as the cluster. It must have an available mount point creation quota, or its mount point must be on a switch in the VPC. If it is not filled in and the mountDescs field is present, a NAS will be automatically purchased and mounted on the switch in the VPC by default.
+// (String) ID of the mounted NAS, Must be in the same region as the cluster. It must have an available mount point creation quota, or its mount point must be on a switch in the VPC. If it is not filled in and the mountDescs field is present, a NAS will be automatically purchased and mounted on the switch in the VPC by default.
 func (o GetApplicationsApplicationOutput) NasId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) string { return v.NasId }).(pulumi.StringOutput)
 }
 
-// OSS AccessKey ID.
+// (String) OSS AccessKey ID.
 func (o GetApplicationsApplicationOutput) OssAkId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) string { return v.OssAkId }).(pulumi.StringOutput)
 }
 
-// OSS  AccessKey Secret.
+// (String) OSS  AccessKey Secret.
 func (o GetApplicationsApplicationOutput) OssAkSecret() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) string { return v.OssAkSecret }).(pulumi.StringOutput)
 }
 
-// OSS mount description information.
+// (String) OSS mount description information.
 func (o GetApplicationsApplicationOutput) OssMountDescs() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) string { return v.OssMountDescs }).(pulumi.StringOutput)
 }
@@ -7488,123 +8337,127 @@ func (o GetApplicationsApplicationOutput) OssMountDetails() GetApplicationsAppli
 	}).(GetApplicationsApplicationOssMountDetailArrayOutput)
 }
 
-// Application package type. Support FatJar, War and Image.
+// (String) Application package type. Support FatJar, War and Image.
 func (o GetApplicationsApplicationOutput) PackageType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) string { return v.PackageType }).(pulumi.StringOutput)
 }
 
-// Deployment package address. Only FatJar or War type applications can configure the deployment package address.
+// (String) Deployment package address. Only FatJar or War type applications can configure the deployment package address.
 func (o GetApplicationsApplicationOutput) PackageUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) string { return v.PackageUrl }).(pulumi.StringOutput)
 }
 
-// The version number of the deployment package. Required when the Package Type is War and FatJar.
+// (String) The version number of the deployment package. Required when the Package Type is War and FatJar.
 func (o GetApplicationsApplicationOutput) PackageVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) string { return v.PackageVersion }).(pulumi.StringOutput)
 }
 
-// The PHP application monitors the mount path, and you need to ensure that the PHP server will load the configuration file of this path. You don't need to pay attention to the configuration content, SAE will automatically render the correct configuration file.
+// (String) The PHP application monitors the mount path, and you need to ensure that the PHP server will load the configuration file of this path. You don't need to pay attention to the configuration content, SAE will automatically render the correct configuration file.
 func (o GetApplicationsApplicationOutput) PhpArmsConfigLocation() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) string { return v.PhpArmsConfigLocation }).(pulumi.StringOutput)
 }
 
-// PHP configuration file content.
+// (String) PHP configuration file content.
 func (o GetApplicationsApplicationOutput) PhpConfig() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) string { return v.PhpConfig }).(pulumi.StringOutput)
 }
 
-// PHP application startup configuration mount path, you need to ensure that the PHP server will start using this configuration file.
+// (String) PHP application startup configuration mount path, you need to ensure that the PHP server will start using this configuration file.
 func (o GetApplicationsApplicationOutput) PhpConfigLocation() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) string { return v.PhpConfigLocation }).(pulumi.StringOutput)
 }
 
-// Execute the script after startup, the format is like: {"exec":{"command":["cat","/etc/group"]}}.
+// (String) Execute the script after startup, the format is like: {"exec":{"command":["cat","/etc/group"]}}.
 func (o GetApplicationsApplicationOutput) PostStart() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) string { return v.PostStart }).(pulumi.StringOutput)
 }
 
-// Execute the script before stopping, the format is like: {"exec":{"command":["cat","/etc/group"]}}.
+// (String) Execute the script before stopping, the format is like: {"exec":{"command":["cat","/etc/group"]}}.
 func (o GetApplicationsApplicationOutput) PreStop() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) string { return v.PreStop }).(pulumi.StringOutput)
 }
 
-// Application startup status checks, containers that fail multiple health checks will be shut down and restarted. Containers that do not pass the health check will not receive SLB traffic. For example: {"exec":{"command":["sh","-c","cat /home/admin/start.sh"]},"initialDelaySeconds":30,"periodSeconds":30,"timeoutSeconds ":2}.
+// (String) Application startup status checks, containers that fail multiple health checks will be shut down and restarted. Containers that do not pass the health check will not receive SLB traffic. For example: {"exec":{"command":["sh","-c","cat /home/admin/start.sh"]},"initialDelaySeconds":30,"periodSeconds":30,"timeoutSeconds ":2}.
 func (o GetApplicationsApplicationOutput) Readiness() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) string { return v.Readiness }).(pulumi.StringOutput)
 }
 
+// (String) The region ID.
 func (o GetApplicationsApplicationOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) string { return v.RegionId }).(pulumi.StringOutput)
 }
 
-// Initial number of instances.
+// (Int) Initial number of instances.
 func (o GetApplicationsApplicationOutput) Replicas() pulumi.IntOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) int { return v.Replicas }).(pulumi.IntOutput)
 }
 
+// (String) The repo name.
 func (o GetApplicationsApplicationOutput) RepoName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) string { return v.RepoName }).(pulumi.StringOutput)
 }
 
+// (String) The repo namespace.
 func (o GetApplicationsApplicationOutput) RepoNamespace() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) string { return v.RepoNamespace }).(pulumi.StringOutput)
 }
 
+// (String) The repo origin type.
 func (o GetApplicationsApplicationOutput) RepoOriginType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) string { return v.RepoOriginType }).(pulumi.StringOutput)
 }
 
-// Security group ID.
+// (String) Security group ID.
 func (o GetApplicationsApplicationOutput) SecurityGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) string { return v.SecurityGroupId }).(pulumi.StringOutput)
 }
 
-// SLS  configuration.
+// (String) SLS  configuration.
 func (o GetApplicationsApplicationOutput) SlsConfigs() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) string { return v.SlsConfigs }).(pulumi.StringOutput)
 }
 
-// The status of the resource.
+// The status of the resource. Valid values: `RUNNING`, `STOPPED`,`UNKNOWN`.
 func (o GetApplicationsApplicationOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// A mapping of tags to assign to the resource.
+// (Map) A mapping of tags to assign to the resource.
 func (o GetApplicationsApplicationOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// Graceful offline timeout, the default is 30, the unit is seconds. The value range is 1~60.
+// (Int) Graceful offline timeout, the default is 30, the unit is seconds. The value range is 1~60.
 func (o GetApplicationsApplicationOutput) TerminationGracePeriodSeconds() pulumi.IntOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) int { return v.TerminationGracePeriodSeconds }).(pulumi.IntOutput)
 }
 
-// Time zone, the default value is Asia/Shanghai.
+// (String) Time zone, the default value is Asia/Shanghai.
 func (o GetApplicationsApplicationOutput) Timezone() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) string { return v.Timezone }).(pulumi.StringOutput)
 }
 
-// Tomcat file configuration, set to "" or "{}" means to delete the configuration:  useDefaultConfig: Whether to use a custom configuration, if it is true, it means that the custom configuration is not used; if it is false, it means that the custom configuration is used. If you do not use custom configuration, the following parameter configuration will not take effect.  contextInputType: Select the access path of the application.  war: No need to fill in the custom path, the access path of the application is the WAR package name. root: No need to fill in the custom path, the access path of the application is /. custom: You need to fill in the custom path in the custom path below. contextPath: custom path, this parameter only needs to be configured when the contextInputType type is custom.  httpPort: The port range is 1024~65535. Ports less than 1024 need Root permission to operate. Because the container is configured with Admin permissions, please fill in a port greater than 1024. If not configured, the default is 8080. maxThreads: Configure the number of connections in the connection pool, the default size is 400. uriEncoding: Tomcat encoding format, including UTF-8, ISO-8859-1, GBK and GB2312. If not set, the default is ISO-8859-1. useBodyEncoding: Whether to use BodyEncoding for URL.
+// (String) Tomcat file configuration, set to "" or "{}" means to delete the configuration:  useDefaultConfig: Whether to use a custom configuration, if it is true, it means that the custom configuration is not used; if it is false, it means that the custom configuration is used. If you do not use custom configuration, the following parameter configuration will not take effect.  contextInputType: Select the access path of the application.  war: No need to fill in the custom path, the access path of the application is the WAR package name. root: No need to fill in the custom path, the access path of the application is /. custom: You need to fill in the custom path in the custom path below. contextPath: custom path, this parameter only needs to be configured when the contextInputType type is custom.  httpPort: The port range is 1024~65535. Ports less than 1024 need Root permission to operate. Because the container is configured with Admin permissions, please fill in a port greater than 1024. If not configured, the default is 8080. maxThreads: Configure the number of connections in the connection pool, the default size is 400. uriEncoding: Tomcat encoding format, including UTF-8, ISO-8859-1, GBK and GB2312. If not set, the default is ISO-8859-1. useBodyEncoding: Whether to use BodyEncoding for URL.
 func (o GetApplicationsApplicationOutput) TomcatConfig() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) string { return v.TomcatConfig }).(pulumi.StringOutput)
 }
 
-// The VPC corresponding to the SAE namespace. In SAE, a namespace can only correspond to one VPC and cannot be modified. Creating a SAE application in the namespace for the first time will form a binding relationship. Multiple namespaces can correspond to a VPC. If you leave it blank, it will default to the VPC ID bound to the namespace.
+// (String) The VPC corresponding to the SAE namespace. In SAE, a namespace can only correspond to one VPC and cannot be modified. Creating a SAE application in the namespace for the first time will form a binding relationship. Multiple namespaces can correspond to a VPC. If you leave it blank, the VPC ID bound to the namespace is used.
 func (o GetApplicationsApplicationOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) string { return v.VpcId }).(pulumi.StringOutput)
 }
 
-// The vswitch id.
+// (String) The vswitch id.
 func (o GetApplicationsApplicationOutput) VswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) string { return v.VswitchId }).(pulumi.StringOutput)
 }
 
-// WAR package launch application option. Application default startup command: java $JAVA_OPTS $CATALINA_OPTS [-Options] org.apache.catalina.startup.Bootstrap "$@" start.
+// (String) WAR package launch application option. Application default startup command: java $JAVA_OPTS $CATALINA_OPTS [-Options] org.apache.catalina.startup.Bootstrap "$@" start.
 func (o GetApplicationsApplicationOutput) WarStartOptions() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) string { return v.WarStartOptions }).(pulumi.StringOutput)
 }
 
-// The version of tomcat that the deployment package depends on. Image type applications are not supported.
+// (String) The version of tomcat that the deployment package depends on. Image type applications are not supported.
 func (o GetApplicationsApplicationOutput) WebContainer() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) string { return v.WebContainer }).(pulumi.StringOutput)
 }
@@ -7630,9 +8483,9 @@ func (o GetApplicationsApplicationArrayOutput) Index(i pulumi.IntInput) GetAppli
 }
 
 type GetApplicationsApplicationMountDesc struct {
-	// Container mount path.
+	// (String) The Container mount path.
 	MountPath string `pulumi:"mountPath"`
-	// NAS relative file directory.
+	// (String) NAS relative file directory.
 	NasPath string `pulumi:"nasPath"`
 }
 
@@ -7648,9 +8501,9 @@ type GetApplicationsApplicationMountDescInput interface {
 }
 
 type GetApplicationsApplicationMountDescArgs struct {
-	// Container mount path.
+	// (String) The Container mount path.
 	MountPath pulumi.StringInput `pulumi:"mountPath"`
-	// NAS relative file directory.
+	// (String) NAS relative file directory.
 	NasPath pulumi.StringInput `pulumi:"nasPath"`
 }
 
@@ -7705,12 +8558,12 @@ func (o GetApplicationsApplicationMountDescOutput) ToGetApplicationsApplicationM
 	return o
 }
 
-// Container mount path.
+// (String) The Container mount path.
 func (o GetApplicationsApplicationMountDescOutput) MountPath() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplicationMountDesc) string { return v.MountPath }).(pulumi.StringOutput)
 }
 
-// NAS relative file directory.
+// (String) NAS relative file directory.
 func (o GetApplicationsApplicationMountDescOutput) NasPath() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplicationMountDesc) string { return v.NasPath }).(pulumi.StringOutput)
 }
@@ -7736,13 +8589,13 @@ func (o GetApplicationsApplicationMountDescArrayOutput) Index(i pulumi.IntInput)
 }
 
 type GetApplicationsApplicationOssMountDetail struct {
-	// The name of the bucket.
+	// (String) The name of the bucket.
 	BucketName string `pulumi:"bucketName"`
-	// The path of the bucket.
+	// (String) The path of the bucket.
 	BucketPath string `pulumi:"bucketPath"`
-	// The Container mount path.
+	// (String) The Container mount path.
 	MountPath string `pulumi:"mountPath"`
-	// Whether the container path has readable permission to mount directory resources.
+	// (Bool) Whether the container path has readable permission to mount directory resources.
 	ReadOnly bool `pulumi:"readOnly"`
 }
 
@@ -7758,13 +8611,13 @@ type GetApplicationsApplicationOssMountDetailInput interface {
 }
 
 type GetApplicationsApplicationOssMountDetailArgs struct {
-	// The name of the bucket.
+	// (String) The name of the bucket.
 	BucketName pulumi.StringInput `pulumi:"bucketName"`
-	// The path of the bucket.
+	// (String) The path of the bucket.
 	BucketPath pulumi.StringInput `pulumi:"bucketPath"`
-	// The Container mount path.
+	// (String) The Container mount path.
 	MountPath pulumi.StringInput `pulumi:"mountPath"`
-	// Whether the container path has readable permission to mount directory resources.
+	// (Bool) Whether the container path has readable permission to mount directory resources.
 	ReadOnly pulumi.BoolInput `pulumi:"readOnly"`
 }
 
@@ -7819,22 +8672,22 @@ func (o GetApplicationsApplicationOssMountDetailOutput) ToGetApplicationsApplica
 	return o
 }
 
-// The name of the bucket.
+// (String) The name of the bucket.
 func (o GetApplicationsApplicationOssMountDetailOutput) BucketName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplicationOssMountDetail) string { return v.BucketName }).(pulumi.StringOutput)
 }
 
-// The path of the bucket.
+// (String) The path of the bucket.
 func (o GetApplicationsApplicationOssMountDetailOutput) BucketPath() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplicationOssMountDetail) string { return v.BucketPath }).(pulumi.StringOutput)
 }
 
-// The Container mount path.
+// (String) The Container mount path.
 func (o GetApplicationsApplicationOssMountDetailOutput) MountPath() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplicationOssMountDetail) string { return v.MountPath }).(pulumi.StringOutput)
 }
 
-// Whether the container path has readable permission to mount directory resources.
+// (Bool) Whether the container path has readable permission to mount directory resources.
 func (o GetApplicationsApplicationOssMountDetailOutput) ReadOnly() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetApplicationsApplicationOssMountDetail) bool { return v.ReadOnly }).(pulumi.BoolOutput)
 }
@@ -7860,19 +8713,19 @@ func (o GetApplicationsApplicationOssMountDetailArrayOutput) Index(i pulumi.IntI
 }
 
 type GetConfigMapsMap struct {
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	ConfigMapId string `pulumi:"configMapId"`
-	// The Creation Time of the ConfigMap.
+	// (String) The Creation Time of the ConfigMap.
 	CreateTime string `pulumi:"createTime"`
-	// ConfigMap instance data. The value's format is a `json` string
+	// (String) ConfigMap instance data. The value's format is a `json` string
 	Data string `pulumi:"data"`
-	// The Description of Config Map.
+	// (String) The Description of Config Map.
 	Description string `pulumi:"description"`
-	// The ID of the Config Map.
+	// (String) The ID of the Config Map.
 	Id string `pulumi:"id"`
-	// ConfigMap instance name.
+	// (String) ConfigMap instance name.
 	Name string `pulumi:"name"`
-	// The NamespaceId of Config Maps.
+	// The NamespaceId of Config Maps. The Id of Namespace.It can contain 2 to 32 characters.The value is in format {RegionId}:{namespace}.
 	NamespaceId string `pulumi:"namespaceId"`
 }
 
@@ -7888,19 +8741,19 @@ type GetConfigMapsMapInput interface {
 }
 
 type GetConfigMapsMapArgs struct {
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	ConfigMapId pulumi.StringInput `pulumi:"configMapId"`
-	// The Creation Time of the ConfigMap.
+	// (String) The Creation Time of the ConfigMap.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// ConfigMap instance data. The value's format is a `json` string
+	// (String) ConfigMap instance data. The value's format is a `json` string
 	Data pulumi.StringInput `pulumi:"data"`
-	// The Description of Config Map.
+	// (String) The Description of Config Map.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the Config Map.
+	// (String) The ID of the Config Map.
 	Id pulumi.StringInput `pulumi:"id"`
-	// ConfigMap instance name.
+	// (String) ConfigMap instance name.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The NamespaceId of Config Maps.
+	// The NamespaceId of Config Maps. The Id of Namespace.It can contain 2 to 32 characters.The value is in format {RegionId}:{namespace}.
 	NamespaceId pulumi.StringInput `pulumi:"namespaceId"`
 }
 
@@ -7955,37 +8808,37 @@ func (o GetConfigMapsMapOutput) ToGetConfigMapsMapOutputWithContext(ctx context.
 	return o
 }
 
-// The first ID of the resource.
+// (String) The first ID of the resource.
 func (o GetConfigMapsMapOutput) ConfigMapId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConfigMapsMap) string { return v.ConfigMapId }).(pulumi.StringOutput)
 }
 
-// The Creation Time of the ConfigMap.
+// (String) The Creation Time of the ConfigMap.
 func (o GetConfigMapsMapOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConfigMapsMap) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// ConfigMap instance data. The value's format is a `json` string
+// (String) ConfigMap instance data. The value's format is a `json` string
 func (o GetConfigMapsMapOutput) Data() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConfigMapsMap) string { return v.Data }).(pulumi.StringOutput)
 }
 
-// The Description of Config Map.
+// (String) The Description of Config Map.
 func (o GetConfigMapsMapOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConfigMapsMap) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the Config Map.
+// (String) The ID of the Config Map.
 func (o GetConfigMapsMapOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConfigMapsMap) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// ConfigMap instance name.
+// (String) ConfigMap instance name.
 func (o GetConfigMapsMapOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConfigMapsMap) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The NamespaceId of Config Maps.
+// The NamespaceId of Config Maps. The Id of Namespace.It can contain 2 to 32 characters.The value is in format {RegionId}:{namespace}.
 func (o GetConfigMapsMapOutput) NamespaceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConfigMapsMap) string { return v.NamespaceId }).(pulumi.StringOutput)
 }
@@ -8011,13 +8864,13 @@ func (o GetConfigMapsMapArrayOutput) Index(i pulumi.IntInput) GetConfigMapsMapOu
 }
 
 type GetGreyTagRoutesRoute struct {
-	// The description of GreyTagRoute.
+	// (String) The description of GreyTagRoute.
 	Description string `pulumi:"description"`
 	// The grayscale rule created for Dubbo Application.
 	DubboRules []GetGreyTagRoutesRouteDubboRule `pulumi:"dubboRules"`
-	// The name of GreyTagRoute.
+	// (String) The name of GreyTagRoute.
 	GreyTagRouteName string `pulumi:"greyTagRouteName"`
-	// The ID of the GreyTagRoute.
+	// (String) The ID of the GreyTagRoute.
 	Id string `pulumi:"id"`
 	// The grayscale rule created for SpringCloud Application.
 	ScRules []GetGreyTagRoutesRouteScRule `pulumi:"scRules"`
@@ -8035,13 +8888,13 @@ type GetGreyTagRoutesRouteInput interface {
 }
 
 type GetGreyTagRoutesRouteArgs struct {
-	// The description of GreyTagRoute.
+	// (String) The description of GreyTagRoute.
 	Description pulumi.StringInput `pulumi:"description"`
 	// The grayscale rule created for Dubbo Application.
 	DubboRules GetGreyTagRoutesRouteDubboRuleArrayInput `pulumi:"dubboRules"`
-	// The name of GreyTagRoute.
+	// (String) The name of GreyTagRoute.
 	GreyTagRouteName pulumi.StringInput `pulumi:"greyTagRouteName"`
-	// The ID of the GreyTagRoute.
+	// (String) The ID of the GreyTagRoute.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The grayscale rule created for SpringCloud Application.
 	ScRules GetGreyTagRoutesRouteScRuleArrayInput `pulumi:"scRules"`
@@ -8098,7 +8951,7 @@ func (o GetGreyTagRoutesRouteOutput) ToGetGreyTagRoutesRouteOutputWithContext(ct
 	return o
 }
 
-// The description of GreyTagRoute.
+// (String) The description of GreyTagRoute.
 func (o GetGreyTagRoutesRouteOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGreyTagRoutesRoute) string { return v.Description }).(pulumi.StringOutput)
 }
@@ -8108,12 +8961,12 @@ func (o GetGreyTagRoutesRouteOutput) DubboRules() GetGreyTagRoutesRouteDubboRule
 	return o.ApplyT(func(v GetGreyTagRoutesRoute) []GetGreyTagRoutesRouteDubboRule { return v.DubboRules }).(GetGreyTagRoutesRouteDubboRuleArrayOutput)
 }
 
-// The name of GreyTagRoute.
+// (String) The name of GreyTagRoute.
 func (o GetGreyTagRoutesRouteOutput) GreyTagRouteName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGreyTagRoutesRoute) string { return v.GreyTagRouteName }).(pulumi.StringOutput)
 }
 
-// The ID of the GreyTagRoute.
+// (String) The ID of the GreyTagRoute.
 func (o GetGreyTagRoutesRouteOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGreyTagRoutesRoute) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -8144,17 +8997,17 @@ func (o GetGreyTagRoutesRouteArrayOutput) Index(i pulumi.IntInput) GetGreyTagRou
 }
 
 type GetGreyTagRoutesRouteDubboRule struct {
-	// The conditional Patterns for Grayscale Rules.
+	// (String) The Conditional Patterns for Grayscale Rules.
 	Condition string `pulumi:"condition"`
-	// The service group.
+	// (String) The service group.
 	Group string `pulumi:"group"`
 	// A list of conditions items.
 	Items []GetGreyTagRoutesRouteDubboRuleItem `pulumi:"items"`
-	// The method name
+	// (String) The method name
 	MethodName string `pulumi:"methodName"`
-	// The service name.
+	// (String) The service name.
 	ServiceName string `pulumi:"serviceName"`
-	// The service version.
+	// (String) The service version.
 	Version string `pulumi:"version"`
 }
 
@@ -8170,17 +9023,17 @@ type GetGreyTagRoutesRouteDubboRuleInput interface {
 }
 
 type GetGreyTagRoutesRouteDubboRuleArgs struct {
-	// The conditional Patterns for Grayscale Rules.
+	// (String) The Conditional Patterns for Grayscale Rules.
 	Condition pulumi.StringInput `pulumi:"condition"`
-	// The service group.
+	// (String) The service group.
 	Group pulumi.StringInput `pulumi:"group"`
 	// A list of conditions items.
 	Items GetGreyTagRoutesRouteDubboRuleItemArrayInput `pulumi:"items"`
-	// The method name
+	// (String) The method name
 	MethodName pulumi.StringInput `pulumi:"methodName"`
-	// The service name.
+	// (String) The service name.
 	ServiceName pulumi.StringInput `pulumi:"serviceName"`
-	// The service version.
+	// (String) The service version.
 	Version pulumi.StringInput `pulumi:"version"`
 }
 
@@ -8235,12 +9088,12 @@ func (o GetGreyTagRoutesRouteDubboRuleOutput) ToGetGreyTagRoutesRouteDubboRuleOu
 	return o
 }
 
-// The conditional Patterns for Grayscale Rules.
+// (String) The Conditional Patterns for Grayscale Rules.
 func (o GetGreyTagRoutesRouteDubboRuleOutput) Condition() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGreyTagRoutesRouteDubboRule) string { return v.Condition }).(pulumi.StringOutput)
 }
 
-// The service group.
+// (String) The service group.
 func (o GetGreyTagRoutesRouteDubboRuleOutput) Group() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGreyTagRoutesRouteDubboRule) string { return v.Group }).(pulumi.StringOutput)
 }
@@ -8250,17 +9103,17 @@ func (o GetGreyTagRoutesRouteDubboRuleOutput) Items() GetGreyTagRoutesRouteDubbo
 	return o.ApplyT(func(v GetGreyTagRoutesRouteDubboRule) []GetGreyTagRoutesRouteDubboRuleItem { return v.Items }).(GetGreyTagRoutesRouteDubboRuleItemArrayOutput)
 }
 
-// The method name
+// (String) The method name
 func (o GetGreyTagRoutesRouteDubboRuleOutput) MethodName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGreyTagRoutesRouteDubboRule) string { return v.MethodName }).(pulumi.StringOutput)
 }
 
-// The service name.
+// (String) The service name.
 func (o GetGreyTagRoutesRouteDubboRuleOutput) ServiceName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGreyTagRoutesRouteDubboRule) string { return v.ServiceName }).(pulumi.StringOutput)
 }
 
-// The service version.
+// (String) The service version.
 func (o GetGreyTagRoutesRouteDubboRuleOutput) Version() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGreyTagRoutesRouteDubboRule) string { return v.Version }).(pulumi.StringOutput)
 }
@@ -8286,15 +9139,15 @@ func (o GetGreyTagRoutesRouteDubboRuleArrayOutput) Index(i pulumi.IntInput) GetG
 }
 
 type GetGreyTagRoutesRouteDubboRuleItem struct {
-	// The comparison operator.
+	// (String) The comparison operator.
 	Cond string `pulumi:"cond"`
-	// The parameter value gets the expression.
+	// (String) The parameter value gets the expression.
 	Expr string `pulumi:"expr"`
-	// The parameter number.
+	// (Int) The parameter number.
 	Index int `pulumi:"index"`
-	// The operator.
+	// (String) The operator.
 	Operator string `pulumi:"operator"`
-	// The value of the parameter.
+	// (String) The value of the parameter.
 	Value string `pulumi:"value"`
 }
 
@@ -8310,15 +9163,15 @@ type GetGreyTagRoutesRouteDubboRuleItemInput interface {
 }
 
 type GetGreyTagRoutesRouteDubboRuleItemArgs struct {
-	// The comparison operator.
+	// (String) The comparison operator.
 	Cond pulumi.StringInput `pulumi:"cond"`
-	// The parameter value gets the expression.
+	// (String) The parameter value gets the expression.
 	Expr pulumi.StringInput `pulumi:"expr"`
-	// The parameter number.
+	// (Int) The parameter number.
 	Index pulumi.IntInput `pulumi:"index"`
-	// The operator.
+	// (String) The operator.
 	Operator pulumi.StringInput `pulumi:"operator"`
-	// The value of the parameter.
+	// (String) The value of the parameter.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -8373,27 +9226,27 @@ func (o GetGreyTagRoutesRouteDubboRuleItemOutput) ToGetGreyTagRoutesRouteDubboRu
 	return o
 }
 
-// The comparison operator.
+// (String) The comparison operator.
 func (o GetGreyTagRoutesRouteDubboRuleItemOutput) Cond() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGreyTagRoutesRouteDubboRuleItem) string { return v.Cond }).(pulumi.StringOutput)
 }
 
-// The parameter value gets the expression.
+// (String) The parameter value gets the expression.
 func (o GetGreyTagRoutesRouteDubboRuleItemOutput) Expr() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGreyTagRoutesRouteDubboRuleItem) string { return v.Expr }).(pulumi.StringOutput)
 }
 
-// The parameter number.
+// (Int) The parameter number.
 func (o GetGreyTagRoutesRouteDubboRuleItemOutput) Index() pulumi.IntOutput {
 	return o.ApplyT(func(v GetGreyTagRoutesRouteDubboRuleItem) int { return v.Index }).(pulumi.IntOutput)
 }
 
-// The operator.
+// (String) The operator.
 func (o GetGreyTagRoutesRouteDubboRuleItemOutput) Operator() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGreyTagRoutesRouteDubboRuleItem) string { return v.Operator }).(pulumi.StringOutput)
 }
 
-// The value of the parameter.
+// (String) The value of the parameter.
 func (o GetGreyTagRoutesRouteDubboRuleItemOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGreyTagRoutesRouteDubboRuleItem) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -8419,11 +9272,11 @@ func (o GetGreyTagRoutesRouteDubboRuleItemArrayOutput) Index(i pulumi.IntInput) 
 }
 
 type GetGreyTagRoutesRouteScRule struct {
-	// The Conditional Patterns for Grayscale Rules.
+	// (String) The Conditional Patterns for Grayscale Rules.
 	Condition string `pulumi:"condition"`
 	// A list of conditions items.
 	Items []GetGreyTagRoutesRouteScRuleItem `pulumi:"items"`
-	// The path corresponding to the grayscale rule.
+	// (String) The path corresponding to the grayscale rule.
 	Path string `pulumi:"path"`
 }
 
@@ -8439,11 +9292,11 @@ type GetGreyTagRoutesRouteScRuleInput interface {
 }
 
 type GetGreyTagRoutesRouteScRuleArgs struct {
-	// The Conditional Patterns for Grayscale Rules.
+	// (String) The Conditional Patterns for Grayscale Rules.
 	Condition pulumi.StringInput `pulumi:"condition"`
 	// A list of conditions items.
 	Items GetGreyTagRoutesRouteScRuleItemArrayInput `pulumi:"items"`
-	// The path corresponding to the grayscale rule.
+	// (String) The path corresponding to the grayscale rule.
 	Path pulumi.StringInput `pulumi:"path"`
 }
 
@@ -8498,7 +9351,7 @@ func (o GetGreyTagRoutesRouteScRuleOutput) ToGetGreyTagRoutesRouteScRuleOutputWi
 	return o
 }
 
-// The Conditional Patterns for Grayscale Rules.
+// (String) The Conditional Patterns for Grayscale Rules.
 func (o GetGreyTagRoutesRouteScRuleOutput) Condition() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGreyTagRoutesRouteScRule) string { return v.Condition }).(pulumi.StringOutput)
 }
@@ -8508,7 +9361,7 @@ func (o GetGreyTagRoutesRouteScRuleOutput) Items() GetGreyTagRoutesRouteScRuleIt
 	return o.ApplyT(func(v GetGreyTagRoutesRouteScRule) []GetGreyTagRoutesRouteScRuleItem { return v.Items }).(GetGreyTagRoutesRouteScRuleItemArrayOutput)
 }
 
-// The path corresponding to the grayscale rule.
+// (String) The path corresponding to the grayscale rule.
 func (o GetGreyTagRoutesRouteScRuleOutput) Path() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGreyTagRoutesRouteScRule) string { return v.Path }).(pulumi.StringOutput)
 }
@@ -8534,15 +9387,15 @@ func (o GetGreyTagRoutesRouteScRuleArrayOutput) Index(i pulumi.IntInput) GetGrey
 }
 
 type GetGreyTagRoutesRouteScRuleItem struct {
-	// The comparison operator.
+	// (String) The comparison operator.
 	Cond string `pulumi:"cond"`
-	// The name of the parameter.
+	// (String) The name of the parameter.
 	Name string `pulumi:"name"`
-	// The operator.
+	// (String) The operator.
 	Operator string `pulumi:"operator"`
-	// The Compare types.
+	// (String) The Compare types.
 	Type string `pulumi:"type"`
-	// The value of the parameter.
+	// (String) The value of the parameter.
 	Value string `pulumi:"value"`
 }
 
@@ -8558,15 +9411,15 @@ type GetGreyTagRoutesRouteScRuleItemInput interface {
 }
 
 type GetGreyTagRoutesRouteScRuleItemArgs struct {
-	// The comparison operator.
+	// (String) The comparison operator.
 	Cond pulumi.StringInput `pulumi:"cond"`
-	// The name of the parameter.
+	// (String) The name of the parameter.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The operator.
+	// (String) The operator.
 	Operator pulumi.StringInput `pulumi:"operator"`
-	// The Compare types.
+	// (String) The Compare types.
 	Type pulumi.StringInput `pulumi:"type"`
-	// The value of the parameter.
+	// (String) The value of the parameter.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -8621,27 +9474,27 @@ func (o GetGreyTagRoutesRouteScRuleItemOutput) ToGetGreyTagRoutesRouteScRuleItem
 	return o
 }
 
-// The comparison operator.
+// (String) The comparison operator.
 func (o GetGreyTagRoutesRouteScRuleItemOutput) Cond() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGreyTagRoutesRouteScRuleItem) string { return v.Cond }).(pulumi.StringOutput)
 }
 
-// The name of the parameter.
+// (String) The name of the parameter.
 func (o GetGreyTagRoutesRouteScRuleItemOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGreyTagRoutesRouteScRuleItem) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The operator.
+// (String) The operator.
 func (o GetGreyTagRoutesRouteScRuleItemOutput) Operator() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGreyTagRoutesRouteScRuleItem) string { return v.Operator }).(pulumi.StringOutput)
 }
 
-// The Compare types.
+// (String) The Compare types.
 func (o GetGreyTagRoutesRouteScRuleItemOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGreyTagRoutesRouteScRuleItem) string { return v.Type }).(pulumi.StringOutput)
 }
 
-// The value of the parameter.
+// (String) The value of the parameter.
 func (o GetGreyTagRoutesRouteScRuleItemOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGreyTagRoutesRouteScRuleItem) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -8667,21 +9520,21 @@ func (o GetGreyTagRoutesRouteScRuleItemArrayOutput) Index(i pulumi.IntInput) Get
 }
 
 type GetIngressesIngress struct {
-	// Cert Id.
+	// (String) Cert Id.
 	CertId string `pulumi:"certId"`
-	// Default Rule.
+	// (String) Default Rule.
 	DefaultRule string `pulumi:"defaultRule"`
-	// Description.
+	// (String) Description.
 	Description string `pulumi:"description"`
-	// The ID of the Ingress.
+	// (String) The ID of the Ingress.
 	Id string `pulumi:"id"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	IngressId string `pulumi:"ingressId"`
-	// SLB listening port.
+	// (Int) SLB listening port.
 	ListenerPort int `pulumi:"listenerPort"`
-	// The Id of Namespace.It can contain 2 to 32 characters.The value is in format {RegionId}:{namespace}.
+	// The Id of Namespace.It can contain 2 to 32 lowercase characters.The value is in format `{RegionId}:{namespace}`
 	NamespaceId string `pulumi:"namespaceId"`
-	// SLB ID.
+	// (String) SLB ID.
 	SlbId string `pulumi:"slbId"`
 }
 
@@ -8697,21 +9550,21 @@ type GetIngressesIngressInput interface {
 }
 
 type GetIngressesIngressArgs struct {
-	// Cert Id.
+	// (String) Cert Id.
 	CertId pulumi.StringInput `pulumi:"certId"`
-	// Default Rule.
+	// (String) Default Rule.
 	DefaultRule pulumi.StringInput `pulumi:"defaultRule"`
-	// Description.
+	// (String) Description.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the Ingress.
+	// (String) The ID of the Ingress.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	IngressId pulumi.StringInput `pulumi:"ingressId"`
-	// SLB listening port.
+	// (Int) SLB listening port.
 	ListenerPort pulumi.IntInput `pulumi:"listenerPort"`
-	// The Id of Namespace.It can contain 2 to 32 characters.The value is in format {RegionId}:{namespace}.
+	// The Id of Namespace.It can contain 2 to 32 lowercase characters.The value is in format `{RegionId}:{namespace}`
 	NamespaceId pulumi.StringInput `pulumi:"namespaceId"`
-	// SLB ID.
+	// (String) SLB ID.
 	SlbId pulumi.StringInput `pulumi:"slbId"`
 }
 
@@ -8766,42 +9619,42 @@ func (o GetIngressesIngressOutput) ToGetIngressesIngressOutputWithContext(ctx co
 	return o
 }
 
-// Cert Id.
+// (String) Cert Id.
 func (o GetIngressesIngressOutput) CertId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIngressesIngress) string { return v.CertId }).(pulumi.StringOutput)
 }
 
-// Default Rule.
+// (String) Default Rule.
 func (o GetIngressesIngressOutput) DefaultRule() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIngressesIngress) string { return v.DefaultRule }).(pulumi.StringOutput)
 }
 
-// Description.
+// (String) Description.
 func (o GetIngressesIngressOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIngressesIngress) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the Ingress.
+// (String) The ID of the Ingress.
 func (o GetIngressesIngressOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIngressesIngress) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The first ID of the resource.
+// (String) The first ID of the resource.
 func (o GetIngressesIngressOutput) IngressId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIngressesIngress) string { return v.IngressId }).(pulumi.StringOutput)
 }
 
-// SLB listening port.
+// (Int) SLB listening port.
 func (o GetIngressesIngressOutput) ListenerPort() pulumi.IntOutput {
 	return o.ApplyT(func(v GetIngressesIngress) int { return v.ListenerPort }).(pulumi.IntOutput)
 }
 
-// The Id of Namespace.It can contain 2 to 32 characters.The value is in format {RegionId}:{namespace}.
+// The Id of Namespace.It can contain 2 to 32 lowercase characters.The value is in format `{RegionId}:{namespace}`
 func (o GetIngressesIngressOutput) NamespaceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIngressesIngress) string { return v.NamespaceId }).(pulumi.StringOutput)
 }
 
-// SLB ID.
+// (String) SLB ID.
 func (o GetIngressesIngressOutput) SlbId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIngressesIngress) string { return v.SlbId }).(pulumi.StringOutput)
 }
@@ -8827,19 +9680,19 @@ func (o GetIngressesIngressArrayOutput) Index(i pulumi.IntInput) GetIngressesIng
 }
 
 type GetInstanceSpecificationsSpecification struct {
-	// CPU Size, Specifications for Micronucleus.
+	// (Int) CPU Size, Specifications for Micronucleus.
 	Cpu int `pulumi:"cpu"`
-	// Whether the instance is available. The value description is as follows:
+	// (Bool) Whether the instance is available. `true` indicates that it is available, and `false` means unavailable.
 	Enable bool `pulumi:"enable"`
-	// The ID of the Instance Specification.
+	// (String) The ID of the Instance Specification.
 	Id string `pulumi:"id"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	InstanceSpecificationId string `pulumi:"instanceSpecificationId"`
-	// The Memory specifications for the MB.
+	// (Int) The Memory specifications for the MB.
 	Memory int `pulumi:"memory"`
-	// The specification configuration name.
+	// (String) The specification configuration name.
 	SpecInfo string `pulumi:"specInfo"`
-	// The specification configuration version.
+	// (Int) The specification configuration version.
 	Version int `pulumi:"version"`
 }
 
@@ -8855,19 +9708,19 @@ type GetInstanceSpecificationsSpecificationInput interface {
 }
 
 type GetInstanceSpecificationsSpecificationArgs struct {
-	// CPU Size, Specifications for Micronucleus.
+	// (Int) CPU Size, Specifications for Micronucleus.
 	Cpu pulumi.IntInput `pulumi:"cpu"`
-	// Whether the instance is available. The value description is as follows:
+	// (Bool) Whether the instance is available. `true` indicates that it is available, and `false` means unavailable.
 	Enable pulumi.BoolInput `pulumi:"enable"`
-	// The ID of the Instance Specification.
+	// (String) The ID of the Instance Specification.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	InstanceSpecificationId pulumi.StringInput `pulumi:"instanceSpecificationId"`
-	// The Memory specifications for the MB.
+	// (Int) The Memory specifications for the MB.
 	Memory pulumi.IntInput `pulumi:"memory"`
-	// The specification configuration name.
+	// (String) The specification configuration name.
 	SpecInfo pulumi.StringInput `pulumi:"specInfo"`
-	// The specification configuration version.
+	// (Int) The specification configuration version.
 	Version pulumi.IntInput `pulumi:"version"`
 }
 
@@ -8922,37 +9775,37 @@ func (o GetInstanceSpecificationsSpecificationOutput) ToGetInstanceSpecification
 	return o
 }
 
-// CPU Size, Specifications for Micronucleus.
+// (Int) CPU Size, Specifications for Micronucleus.
 func (o GetInstanceSpecificationsSpecificationOutput) Cpu() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstanceSpecificationsSpecification) int { return v.Cpu }).(pulumi.IntOutput)
 }
 
-// Whether the instance is available. The value description is as follows:
+// (Bool) Whether the instance is available. `true` indicates that it is available, and `false` means unavailable.
 func (o GetInstanceSpecificationsSpecificationOutput) Enable() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetInstanceSpecificationsSpecification) bool { return v.Enable }).(pulumi.BoolOutput)
 }
 
-// The ID of the Instance Specification.
+// (String) The ID of the Instance Specification.
 func (o GetInstanceSpecificationsSpecificationOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceSpecificationsSpecification) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The first ID of the resource.
+// (String) The first ID of the resource.
 func (o GetInstanceSpecificationsSpecificationOutput) InstanceSpecificationId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceSpecificationsSpecification) string { return v.InstanceSpecificationId }).(pulumi.StringOutput)
 }
 
-// The Memory specifications for the MB.
+// (Int) The Memory specifications for the MB.
 func (o GetInstanceSpecificationsSpecificationOutput) Memory() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstanceSpecificationsSpecification) int { return v.Memory }).(pulumi.IntOutput)
 }
 
-// The specification configuration name.
+// (String) The specification configuration name.
 func (o GetInstanceSpecificationsSpecificationOutput) SpecInfo() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceSpecificationsSpecification) string { return v.SpecInfo }).(pulumi.StringOutput)
 }
 
-// The specification configuration version.
+// (Int) The specification configuration version.
 func (o GetInstanceSpecificationsSpecificationOutput) Version() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstanceSpecificationsSpecification) int { return v.Version }).(pulumi.IntOutput)
 }
@@ -8977,14 +9830,271 @@ func (o GetInstanceSpecificationsSpecificationArrayOutput) Index(i pulumi.IntInp
 	}).(GetInstanceSpecificationsSpecificationOutput)
 }
 
+type GetLoadBalancerNlbInstance struct {
+	// (Boolean) Whether the NLB instance is created by SAE.
+	CreatedBySae bool `pulumi:"createdBySae"`
+	// (String) The DNS name of the NLB instance.
+	DnsName string `pulumi:"dnsName"`
+	// (List) The listeners of the NLB instance. See `listeners` below.
+	Listeners []GetLoadBalancerNlbInstanceListener `pulumi:"listeners"`
+	// (String) The ID of the NLB instance.
+	NlbId string `pulumi:"nlbId"`
+}
+
+// GetLoadBalancerNlbInstanceInput is an input type that accepts GetLoadBalancerNlbInstanceArgs and GetLoadBalancerNlbInstanceOutput values.
+// You can construct a concrete instance of `GetLoadBalancerNlbInstanceInput` via:
+//
+//	GetLoadBalancerNlbInstanceArgs{...}
+type GetLoadBalancerNlbInstanceInput interface {
+	pulumi.Input
+
+	ToGetLoadBalancerNlbInstanceOutput() GetLoadBalancerNlbInstanceOutput
+	ToGetLoadBalancerNlbInstanceOutputWithContext(context.Context) GetLoadBalancerNlbInstanceOutput
+}
+
+type GetLoadBalancerNlbInstanceArgs struct {
+	// (Boolean) Whether the NLB instance is created by SAE.
+	CreatedBySae pulumi.BoolInput `pulumi:"createdBySae"`
+	// (String) The DNS name of the NLB instance.
+	DnsName pulumi.StringInput `pulumi:"dnsName"`
+	// (List) The listeners of the NLB instance. See `listeners` below.
+	Listeners GetLoadBalancerNlbInstanceListenerArrayInput `pulumi:"listeners"`
+	// (String) The ID of the NLB instance.
+	NlbId pulumi.StringInput `pulumi:"nlbId"`
+}
+
+func (GetLoadBalancerNlbInstanceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLoadBalancerNlbInstance)(nil)).Elem()
+}
+
+func (i GetLoadBalancerNlbInstanceArgs) ToGetLoadBalancerNlbInstanceOutput() GetLoadBalancerNlbInstanceOutput {
+	return i.ToGetLoadBalancerNlbInstanceOutputWithContext(context.Background())
+}
+
+func (i GetLoadBalancerNlbInstanceArgs) ToGetLoadBalancerNlbInstanceOutputWithContext(ctx context.Context) GetLoadBalancerNlbInstanceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLoadBalancerNlbInstanceOutput)
+}
+
+// GetLoadBalancerNlbInstanceArrayInput is an input type that accepts GetLoadBalancerNlbInstanceArray and GetLoadBalancerNlbInstanceArrayOutput values.
+// You can construct a concrete instance of `GetLoadBalancerNlbInstanceArrayInput` via:
+//
+//	GetLoadBalancerNlbInstanceArray{ GetLoadBalancerNlbInstanceArgs{...} }
+type GetLoadBalancerNlbInstanceArrayInput interface {
+	pulumi.Input
+
+	ToGetLoadBalancerNlbInstanceArrayOutput() GetLoadBalancerNlbInstanceArrayOutput
+	ToGetLoadBalancerNlbInstanceArrayOutputWithContext(context.Context) GetLoadBalancerNlbInstanceArrayOutput
+}
+
+type GetLoadBalancerNlbInstanceArray []GetLoadBalancerNlbInstanceInput
+
+func (GetLoadBalancerNlbInstanceArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLoadBalancerNlbInstance)(nil)).Elem()
+}
+
+func (i GetLoadBalancerNlbInstanceArray) ToGetLoadBalancerNlbInstanceArrayOutput() GetLoadBalancerNlbInstanceArrayOutput {
+	return i.ToGetLoadBalancerNlbInstanceArrayOutputWithContext(context.Background())
+}
+
+func (i GetLoadBalancerNlbInstanceArray) ToGetLoadBalancerNlbInstanceArrayOutputWithContext(ctx context.Context) GetLoadBalancerNlbInstanceArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLoadBalancerNlbInstanceArrayOutput)
+}
+
+type GetLoadBalancerNlbInstanceOutput struct{ *pulumi.OutputState }
+
+func (GetLoadBalancerNlbInstanceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLoadBalancerNlbInstance)(nil)).Elem()
+}
+
+func (o GetLoadBalancerNlbInstanceOutput) ToGetLoadBalancerNlbInstanceOutput() GetLoadBalancerNlbInstanceOutput {
+	return o
+}
+
+func (o GetLoadBalancerNlbInstanceOutput) ToGetLoadBalancerNlbInstanceOutputWithContext(ctx context.Context) GetLoadBalancerNlbInstanceOutput {
+	return o
+}
+
+// (Boolean) Whether the NLB instance is created by SAE.
+func (o GetLoadBalancerNlbInstanceOutput) CreatedBySae() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetLoadBalancerNlbInstance) bool { return v.CreatedBySae }).(pulumi.BoolOutput)
+}
+
+// (String) The DNS name of the NLB instance.
+func (o GetLoadBalancerNlbInstanceOutput) DnsName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoadBalancerNlbInstance) string { return v.DnsName }).(pulumi.StringOutput)
+}
+
+// (List) The listeners of the NLB instance. See `listeners` below.
+func (o GetLoadBalancerNlbInstanceOutput) Listeners() GetLoadBalancerNlbInstanceListenerArrayOutput {
+	return o.ApplyT(func(v GetLoadBalancerNlbInstance) []GetLoadBalancerNlbInstanceListener { return v.Listeners }).(GetLoadBalancerNlbInstanceListenerArrayOutput)
+}
+
+// (String) The ID of the NLB instance.
+func (o GetLoadBalancerNlbInstanceOutput) NlbId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoadBalancerNlbInstance) string { return v.NlbId }).(pulumi.StringOutput)
+}
+
+type GetLoadBalancerNlbInstanceArrayOutput struct{ *pulumi.OutputState }
+
+func (GetLoadBalancerNlbInstanceArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLoadBalancerNlbInstance)(nil)).Elem()
+}
+
+func (o GetLoadBalancerNlbInstanceArrayOutput) ToGetLoadBalancerNlbInstanceArrayOutput() GetLoadBalancerNlbInstanceArrayOutput {
+	return o
+}
+
+func (o GetLoadBalancerNlbInstanceArrayOutput) ToGetLoadBalancerNlbInstanceArrayOutputWithContext(ctx context.Context) GetLoadBalancerNlbInstanceArrayOutput {
+	return o
+}
+
+func (o GetLoadBalancerNlbInstanceArrayOutput) Index(i pulumi.IntInput) GetLoadBalancerNlbInstanceOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetLoadBalancerNlbInstance {
+		return vs[0].([]GetLoadBalancerNlbInstance)[vs[1].(int)]
+	}).(GetLoadBalancerNlbInstanceOutput)
+}
+
+type GetLoadBalancerNlbInstanceListener struct {
+	// (String) The IDs of the server certificates, separated by commas (`,`).
+	CertIds string `pulumi:"certIds"`
+	// (Int) The frontend port of the listener.
+	Port int `pulumi:"port"`
+	// (String) The protocol of the listener. Valid values: `TCP`, `UDP`, `TCPSSL`.
+	Protocol string `pulumi:"protocol"`
+	// (String) The status of the listener. Valid values: `Creating`, `Configuring`, `Bounded`, `Unbinding`, `Failed`.
+	Status string `pulumi:"status"`
+	// (Int) The backend port of the listener.
+	TargetPort int `pulumi:"targetPort"`
+}
+
+// GetLoadBalancerNlbInstanceListenerInput is an input type that accepts GetLoadBalancerNlbInstanceListenerArgs and GetLoadBalancerNlbInstanceListenerOutput values.
+// You can construct a concrete instance of `GetLoadBalancerNlbInstanceListenerInput` via:
+//
+//	GetLoadBalancerNlbInstanceListenerArgs{...}
+type GetLoadBalancerNlbInstanceListenerInput interface {
+	pulumi.Input
+
+	ToGetLoadBalancerNlbInstanceListenerOutput() GetLoadBalancerNlbInstanceListenerOutput
+	ToGetLoadBalancerNlbInstanceListenerOutputWithContext(context.Context) GetLoadBalancerNlbInstanceListenerOutput
+}
+
+type GetLoadBalancerNlbInstanceListenerArgs struct {
+	// (String) The IDs of the server certificates, separated by commas (`,`).
+	CertIds pulumi.StringInput `pulumi:"certIds"`
+	// (Int) The frontend port of the listener.
+	Port pulumi.IntInput `pulumi:"port"`
+	// (String) The protocol of the listener. Valid values: `TCP`, `UDP`, `TCPSSL`.
+	Protocol pulumi.StringInput `pulumi:"protocol"`
+	// (String) The status of the listener. Valid values: `Creating`, `Configuring`, `Bounded`, `Unbinding`, `Failed`.
+	Status pulumi.StringInput `pulumi:"status"`
+	// (Int) The backend port of the listener.
+	TargetPort pulumi.IntInput `pulumi:"targetPort"`
+}
+
+func (GetLoadBalancerNlbInstanceListenerArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLoadBalancerNlbInstanceListener)(nil)).Elem()
+}
+
+func (i GetLoadBalancerNlbInstanceListenerArgs) ToGetLoadBalancerNlbInstanceListenerOutput() GetLoadBalancerNlbInstanceListenerOutput {
+	return i.ToGetLoadBalancerNlbInstanceListenerOutputWithContext(context.Background())
+}
+
+func (i GetLoadBalancerNlbInstanceListenerArgs) ToGetLoadBalancerNlbInstanceListenerOutputWithContext(ctx context.Context) GetLoadBalancerNlbInstanceListenerOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLoadBalancerNlbInstanceListenerOutput)
+}
+
+// GetLoadBalancerNlbInstanceListenerArrayInput is an input type that accepts GetLoadBalancerNlbInstanceListenerArray and GetLoadBalancerNlbInstanceListenerArrayOutput values.
+// You can construct a concrete instance of `GetLoadBalancerNlbInstanceListenerArrayInput` via:
+//
+//	GetLoadBalancerNlbInstanceListenerArray{ GetLoadBalancerNlbInstanceListenerArgs{...} }
+type GetLoadBalancerNlbInstanceListenerArrayInput interface {
+	pulumi.Input
+
+	ToGetLoadBalancerNlbInstanceListenerArrayOutput() GetLoadBalancerNlbInstanceListenerArrayOutput
+	ToGetLoadBalancerNlbInstanceListenerArrayOutputWithContext(context.Context) GetLoadBalancerNlbInstanceListenerArrayOutput
+}
+
+type GetLoadBalancerNlbInstanceListenerArray []GetLoadBalancerNlbInstanceListenerInput
+
+func (GetLoadBalancerNlbInstanceListenerArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLoadBalancerNlbInstanceListener)(nil)).Elem()
+}
+
+func (i GetLoadBalancerNlbInstanceListenerArray) ToGetLoadBalancerNlbInstanceListenerArrayOutput() GetLoadBalancerNlbInstanceListenerArrayOutput {
+	return i.ToGetLoadBalancerNlbInstanceListenerArrayOutputWithContext(context.Background())
+}
+
+func (i GetLoadBalancerNlbInstanceListenerArray) ToGetLoadBalancerNlbInstanceListenerArrayOutputWithContext(ctx context.Context) GetLoadBalancerNlbInstanceListenerArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLoadBalancerNlbInstanceListenerArrayOutput)
+}
+
+type GetLoadBalancerNlbInstanceListenerOutput struct{ *pulumi.OutputState }
+
+func (GetLoadBalancerNlbInstanceListenerOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLoadBalancerNlbInstanceListener)(nil)).Elem()
+}
+
+func (o GetLoadBalancerNlbInstanceListenerOutput) ToGetLoadBalancerNlbInstanceListenerOutput() GetLoadBalancerNlbInstanceListenerOutput {
+	return o
+}
+
+func (o GetLoadBalancerNlbInstanceListenerOutput) ToGetLoadBalancerNlbInstanceListenerOutputWithContext(ctx context.Context) GetLoadBalancerNlbInstanceListenerOutput {
+	return o
+}
+
+// (String) The IDs of the server certificates, separated by commas (`,`).
+func (o GetLoadBalancerNlbInstanceListenerOutput) CertIds() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoadBalancerNlbInstanceListener) string { return v.CertIds }).(pulumi.StringOutput)
+}
+
+// (Int) The frontend port of the listener.
+func (o GetLoadBalancerNlbInstanceListenerOutput) Port() pulumi.IntOutput {
+	return o.ApplyT(func(v GetLoadBalancerNlbInstanceListener) int { return v.Port }).(pulumi.IntOutput)
+}
+
+// (String) The protocol of the listener. Valid values: `TCP`, `UDP`, `TCPSSL`.
+func (o GetLoadBalancerNlbInstanceListenerOutput) Protocol() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoadBalancerNlbInstanceListener) string { return v.Protocol }).(pulumi.StringOutput)
+}
+
+// (String) The status of the listener. Valid values: `Creating`, `Configuring`, `Bounded`, `Unbinding`, `Failed`.
+func (o GetLoadBalancerNlbInstanceListenerOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoadBalancerNlbInstanceListener) string { return v.Status }).(pulumi.StringOutput)
+}
+
+// (Int) The backend port of the listener.
+func (o GetLoadBalancerNlbInstanceListenerOutput) TargetPort() pulumi.IntOutput {
+	return o.ApplyT(func(v GetLoadBalancerNlbInstanceListener) int { return v.TargetPort }).(pulumi.IntOutput)
+}
+
+type GetLoadBalancerNlbInstanceListenerArrayOutput struct{ *pulumi.OutputState }
+
+func (GetLoadBalancerNlbInstanceListenerArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLoadBalancerNlbInstanceListener)(nil)).Elem()
+}
+
+func (o GetLoadBalancerNlbInstanceListenerArrayOutput) ToGetLoadBalancerNlbInstanceListenerArrayOutput() GetLoadBalancerNlbInstanceListenerArrayOutput {
+	return o
+}
+
+func (o GetLoadBalancerNlbInstanceListenerArrayOutput) ToGetLoadBalancerNlbInstanceListenerArrayOutputWithContext(ctx context.Context) GetLoadBalancerNlbInstanceListenerArrayOutput {
+	return o
+}
+
+func (o GetLoadBalancerNlbInstanceListenerArrayOutput) Index(i pulumi.IntInput) GetLoadBalancerNlbInstanceListenerOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetLoadBalancerNlbInstanceListener {
+		return vs[0].([]GetLoadBalancerNlbInstanceListener)[vs[1].(int)]
+	}).(GetLoadBalancerNlbInstanceListenerOutput)
+}
+
 type GetNamespacesNamespace struct {
-	// The ID of the Namespace.
+	// (String) The ID of the Namespace.
 	Id string `pulumi:"id"`
-	// The Description of Namespace.
+	// (String) The Description of Namespace.
 	NamespaceDescription string `pulumi:"namespaceDescription"`
-	// The Id of Namespace.It can contain 2 to 32 characters.The value is in format {RegionId}:{namespace}.
+	// (String) The Id of Namespace.It can contain 2 to 32 characters.The value is in format {RegionId}:{namespace}.
 	NamespaceId string `pulumi:"namespaceId"`
-	// The Name of Namespace.
+	// (String) The Name of Namespace.
 	NamespaceName string `pulumi:"namespaceName"`
 }
 
@@ -9000,13 +10110,13 @@ type GetNamespacesNamespaceInput interface {
 }
 
 type GetNamespacesNamespaceArgs struct {
-	// The ID of the Namespace.
+	// (String) The ID of the Namespace.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The Description of Namespace.
+	// (String) The Description of Namespace.
 	NamespaceDescription pulumi.StringInput `pulumi:"namespaceDescription"`
-	// The Id of Namespace.It can contain 2 to 32 characters.The value is in format {RegionId}:{namespace}.
+	// (String) The Id of Namespace.It can contain 2 to 32 characters.The value is in format {RegionId}:{namespace}.
 	NamespaceId pulumi.StringInput `pulumi:"namespaceId"`
-	// The Name of Namespace.
+	// (String) The Name of Namespace.
 	NamespaceName pulumi.StringInput `pulumi:"namespaceName"`
 }
 
@@ -9061,22 +10171,22 @@ func (o GetNamespacesNamespaceOutput) ToGetNamespacesNamespaceOutputWithContext(
 	return o
 }
 
-// The ID of the Namespace.
+// (String) The ID of the Namespace.
 func (o GetNamespacesNamespaceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNamespacesNamespace) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The Description of Namespace.
+// (String) The Description of Namespace.
 func (o GetNamespacesNamespaceOutput) NamespaceDescription() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNamespacesNamespace) string { return v.NamespaceDescription }).(pulumi.StringOutput)
 }
 
-// The Id of Namespace.It can contain 2 to 32 characters.The value is in format {RegionId}:{namespace}.
+// (String) The Id of Namespace.It can contain 2 to 32 characters.The value is in format {RegionId}:{namespace}.
 func (o GetNamespacesNamespaceOutput) NamespaceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNamespacesNamespace) string { return v.NamespaceId }).(pulumi.StringOutput)
 }
 
-// The Name of Namespace.
+// (String) The Name of Namespace.
 func (o GetNamespacesNamespaceOutput) NamespaceName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNamespacesNamespace) string { return v.NamespaceName }).(pulumi.StringOutput)
 }
@@ -9176,6 +10286,16 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerInternetInternetArrayInput)(nil)).Elem(), LoadBalancerInternetInternetArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerIntranetIntranetInput)(nil)).Elem(), LoadBalancerIntranetIntranetArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerIntranetIntranetArrayInput)(nil)).Elem(), LoadBalancerIntranetIntranetArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerNlbListenerInput)(nil)).Elem(), LoadBalancerNlbListenerArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerNlbListenerArrayInput)(nil)).Elem(), LoadBalancerNlbListenerArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerNlbZoneMappingInput)(nil)).Elem(), LoadBalancerNlbZoneMappingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerNlbZoneMappingArrayInput)(nil)).Elem(), LoadBalancerNlbZoneMappingArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetApplicationGroupsGroupInput)(nil)).Elem(), GetApplicationGroupsGroupArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetApplicationGroupsGroupArrayInput)(nil)).Elem(), GetApplicationGroupsGroupArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetApplicationInstancesInstanceInput)(nil)).Elem(), GetApplicationInstancesInstanceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetApplicationInstancesInstanceArrayInput)(nil)).Elem(), GetApplicationInstancesInstanceArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetApplicationInstancesInstanceSidecarContainersStatusInput)(nil)).Elem(), GetApplicationInstancesInstanceSidecarContainersStatusArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetApplicationInstancesInstanceSidecarContainersStatusArrayInput)(nil)).Elem(), GetApplicationInstancesInstanceSidecarContainersStatusArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetApplicationScalingRulesRuleInput)(nil)).Elem(), GetApplicationScalingRulesRuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetApplicationScalingRulesRuleArrayInput)(nil)).Elem(), GetApplicationScalingRulesRuleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetApplicationScalingRulesRuleScalingRuleMetricInput)(nil)).Elem(), GetApplicationScalingRulesRuleScalingRuleMetricArgs{})
@@ -9218,6 +10338,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetIngressesIngressArrayInput)(nil)).Elem(), GetIngressesIngressArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceSpecificationsSpecificationInput)(nil)).Elem(), GetInstanceSpecificationsSpecificationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceSpecificationsSpecificationArrayInput)(nil)).Elem(), GetInstanceSpecificationsSpecificationArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLoadBalancerNlbInstanceInput)(nil)).Elem(), GetLoadBalancerNlbInstanceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLoadBalancerNlbInstanceArrayInput)(nil)).Elem(), GetLoadBalancerNlbInstanceArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLoadBalancerNlbInstanceListenerInput)(nil)).Elem(), GetLoadBalancerNlbInstanceListenerArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLoadBalancerNlbInstanceListenerArrayInput)(nil)).Elem(), GetLoadBalancerNlbInstanceListenerArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetNamespacesNamespaceInput)(nil)).Elem(), GetNamespacesNamespaceArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetNamespacesNamespaceArrayInput)(nil)).Elem(), GetNamespacesNamespaceArray{})
 	pulumi.RegisterOutputType(ApplicationConfigMapMountDescV2Output{})
@@ -9294,6 +10418,16 @@ func init() {
 	pulumi.RegisterOutputType(LoadBalancerInternetInternetArrayOutput{})
 	pulumi.RegisterOutputType(LoadBalancerIntranetIntranetOutput{})
 	pulumi.RegisterOutputType(LoadBalancerIntranetIntranetArrayOutput{})
+	pulumi.RegisterOutputType(LoadBalancerNlbListenerOutput{})
+	pulumi.RegisterOutputType(LoadBalancerNlbListenerArrayOutput{})
+	pulumi.RegisterOutputType(LoadBalancerNlbZoneMappingOutput{})
+	pulumi.RegisterOutputType(LoadBalancerNlbZoneMappingArrayOutput{})
+	pulumi.RegisterOutputType(GetApplicationGroupsGroupOutput{})
+	pulumi.RegisterOutputType(GetApplicationGroupsGroupArrayOutput{})
+	pulumi.RegisterOutputType(GetApplicationInstancesInstanceOutput{})
+	pulumi.RegisterOutputType(GetApplicationInstancesInstanceArrayOutput{})
+	pulumi.RegisterOutputType(GetApplicationInstancesInstanceSidecarContainersStatusOutput{})
+	pulumi.RegisterOutputType(GetApplicationInstancesInstanceSidecarContainersStatusArrayOutput{})
 	pulumi.RegisterOutputType(GetApplicationScalingRulesRuleOutput{})
 	pulumi.RegisterOutputType(GetApplicationScalingRulesRuleArrayOutput{})
 	pulumi.RegisterOutputType(GetApplicationScalingRulesRuleScalingRuleMetricOutput{})
@@ -9336,6 +10470,10 @@ func init() {
 	pulumi.RegisterOutputType(GetIngressesIngressArrayOutput{})
 	pulumi.RegisterOutputType(GetInstanceSpecificationsSpecificationOutput{})
 	pulumi.RegisterOutputType(GetInstanceSpecificationsSpecificationArrayOutput{})
+	pulumi.RegisterOutputType(GetLoadBalancerNlbInstanceOutput{})
+	pulumi.RegisterOutputType(GetLoadBalancerNlbInstanceArrayOutput{})
+	pulumi.RegisterOutputType(GetLoadBalancerNlbInstanceListenerOutput{})
+	pulumi.RegisterOutputType(GetLoadBalancerNlbInstanceListenerArrayOutput{})
 	pulumi.RegisterOutputType(GetNamespacesNamespaceOutput{})
 	pulumi.RegisterOutputType(GetNamespacesNamespaceArrayOutput{})
 }

@@ -13,17 +13,17 @@ import java.util.Objects;
 @CustomType
 public final class GetDynamicTagGroupsGroup {
     /**
-     * @return The ID of the tag rule.
+     * @return (String) The ID of the tag rule.
      * 
      */
     private String dynamicTagRuleId;
     /**
-     * @return The ID of the Dynamic Tag Group.
+     * @return (String) The ID of the Dynamic Tag Group.
      * 
      */
     private String id;
     /**
-     * @return The relationship between conditional expressions. Valid values: `and`, `or`.
+     * @return (String) The relationship between conditional expressions. Valid values: `and`, `or`.
      * 
      */
     private String matchExpressFilterRelation;
@@ -45,21 +45,21 @@ public final class GetDynamicTagGroupsGroup {
 
     private GetDynamicTagGroupsGroup() {}
     /**
-     * @return The ID of the tag rule.
+     * @return (String) The ID of the tag rule.
      * 
      */
     public String dynamicTagRuleId() {
         return this.dynamicTagRuleId;
     }
     /**
-     * @return The ID of the Dynamic Tag Group.
+     * @return (String) The ID of the Dynamic Tag Group.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The relationship between conditional expressions. Valid values: `and`, `or`.
+     * @return (String) The relationship between conditional expressions. Valid values: `and`, `or`.
      * 
      */
     public String matchExpressFilterRelation() {

@@ -16,7 +16,7 @@ namespace Pulumi.AliCloud.Ecs
     /// 
     /// &gt; **NOTE:** Available since v1.123.1.
     /// 
-    /// &gt; **NOTE** Only one of `PrivateIpAddresses` or `SecondaryPrivateIpAddressCount` can be specified when assign private IPs.
+    /// &gt; **NOTE:** Only one of `PrivateIpAddresses` or `SecondaryPrivateIpAddressCount` can be specified when assign private IPs.
     /// 
     /// ## Example Usage
     /// 
@@ -115,31 +115,35 @@ namespace Pulumi.AliCloud.Ecs
         public Output<string> InstanceType { get; private set; } = null!;
 
         /// <summary>
-        /// The number of IPv4 prefixes that can be automatically created by ECS. Valid values: 1 to 10. **NOTE:** You cannot specify both the `Ipv4Prefixes` and `Ipv4PrefixCount` parameters.
+        /// The number of IPv4 prefixes that can be automatically created by ECS. Valid values: `1` to `10`. This parameter conflicts with `Ipv4Prefixes`, `PrivateIpAddresses`, `SecondaryPrivateIpAddressCount`, `PrivateIpAddresses`, `PrivateIpsCount`.
+        /// 
+        /// &gt; **NOTE:** You cannot specify both the `Ipv4Prefixes` and `Ipv4PrefixCount` parameters.
         /// </summary>
         [Output("ipv4PrefixCount")]
         public Output<int> Ipv4PrefixCount { get; private set; } = null!;
 
         /// <summary>
-        /// A list of IPv4 prefixes to be assigned to the ENI. Support up to 10.
+        /// A list of IPv4 prefixes to be assigned to the ENI. Support up to 10. This parameter conflicts with `Ipv4PrefixCount`, `PrivateIpAddresses`, `SecondaryPrivateIpAddressCount`, `PrivateIpAddresses`, `PrivateIpsCount`.
         /// </summary>
         [Output("ipv4Prefixes")]
         public Output<ImmutableArray<string>> Ipv4Prefixes { get; private set; } = null!;
 
         /// <summary>
-        /// The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: 1 to 10. **NOTE:** You cannot specify both the `Ipv6Addresses` and `Ipv6AddressCount` parameters.
+        /// The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: `1` to `10`. It conflicts with `Ipv6Addresses`.
+        /// 
+        /// &gt; **NOTE:** You cannot specify both the `Ipv6Addresses` and `Ipv6AddressCount` parameters.
         /// </summary>
         [Output("ipv6AddressCount")]
         public Output<int> Ipv6AddressCount { get; private set; } = null!;
 
         /// <summary>
-        /// A list of IPv6 address to be assigned to the primary ENI. Support up to 10.
+        /// A list of IPv6 address to be assigned to the primary ENI. Support up to 10. It conflicts with `Ipv6AddressCount`.
         /// </summary>
         [Output("ipv6Addresses")]
         public Output<ImmutableArray<string>> Ipv6Addresses { get; private set; } = null!;
 
         /// <summary>
-        /// The MAC address of the ENI.
+        /// (String) The MAC address of the ENI.
         /// </summary>
         [Output("mac")]
         public Output<string> Mac { get; private set; } = null!;
@@ -164,33 +168,33 @@ namespace Pulumi.AliCloud.Ecs
         public Output<string> NetworkInterfaceTrafficMode { get; private set; } = null!;
 
         /// <summary>
-        /// The primary private IP address of the ENI. The specified IP address must be available within the CIDR block of the VSwitch. If this parameter is not specified, an available IP address is assigned from the VSwitch CIDR block at random.
+        /// The primary private IP address of the ENI. The specified IP address must be available within the CIDR block of the VSwitch. If this parameter is not specified, an available IP address is assigned from the VSwitch CIDR block at random. This parameter conflicts with `PrivateIp`.
         /// </summary>
         [Output("primaryIpAddress")]
         public Output<string> PrimaryIpAddress { get; private set; } = null!;
 
         /// <summary>
-        /// Field `PrivateIp` has been deprecated from provider version 1.123.1. New field `PrimaryIpAddress` instead
+        /// Field `PrivateIp` has been deprecated from provider version 1.123.1. New field `PrimaryIpAddress` instead. This parameter conflicts with `PrimaryIpAddress`.
         /// </summary>
         [Output("privateIp")]
         [Obsolete(@"Field 'private_ip' has been deprecated from provider version 1.123.1. New field 'primary_ip_address' instead")]
         public Output<string> PrivateIp { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies secondary private IP address N of the ENI. This IP address must be an available IP address within the CIDR block of the VSwitch to which the ENI belongs.
+        /// Specifies secondary private IP address N of the ENI. This IP address must be an available IP address within the CIDR block of the VSwitch to which the ENI belongs. This parameter conflicts with `PrivateIps`, `SecondaryPrivateIpAddressCount`, `PrivateIpsCount`, `Ipv4Prefixes`, `Ipv4PrefixCount`.
         /// </summary>
         [Output("privateIpAddresses")]
         public Output<ImmutableArray<string>> PrivateIpAddresses { get; private set; } = null!;
 
         /// <summary>
-        /// Field `PrivateIps` has been deprecated from provider version 1.123.1. New field `PrivateIpAddresses` instead
+        /// Field `PrivateIps` has been deprecated from provider version 1.123.1. New field `PrivateIpAddresses` instead. This parameter conflicts with `PrivateIpAddresses`, `SecondaryPrivateIpAddressCount`, `PrivateIpsCount`, `Ipv4Prefixes`, `Ipv4PrefixCount`.
         /// </summary>
         [Output("privateIps")]
         [Obsolete(@"Field 'private_ips' has been deprecated from provider version 1.123.1. New field 'private_ip_addresses' instead")]
         public Output<ImmutableArray<string>> PrivateIps { get; private set; } = null!;
 
         /// <summary>
-        /// Field `PrivateIpsCount` has been deprecated from provider version 1.123.1. New field `SecondaryPrivateIpAddressCount` instead
+        /// Field `PrivateIpsCount` has been deprecated from provider version 1.123.1. New field `SecondaryPrivateIpAddressCount` instead. This parameter conflicts with `SecondaryPrivateIpAddressCount`, `PrivateIpAddresses`, `PrivateIps`, `Ipv4Prefixes`, `Ipv4PrefixCount`.
         /// </summary>
         [Output("privateIpsCount")]
         [Obsolete(@"Field 'private_ips_count' has been deprecated from provider version 1.123.1. New field 'secondary_private_ip_address_count' instead")]
@@ -209,19 +213,23 @@ namespace Pulumi.AliCloud.Ecs
         public Output<string?> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The number of private IP addresses that can be automatically created by ECS.
+        /// The number of private IP addresses that can be automatically created by ECS. This parameter conflicts with `PrivateIpsCount`, `PrivateIpAddresses`, `PrivateIps`, `Ipv4Prefixes`, `Ipv4PrefixCount`.
         /// </summary>
         [Output("secondaryPrivateIpAddressCount")]
         public Output<int> SecondaryPrivateIpAddressCount { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of security group N. The security groups and the ENI must belong to the same VPC. The valid values of N are based on the maximum number of security groups to which an ENI can be added. **NOTE:** Either `SecurityGroupIds` or `SecurityGroups` must be set with valid security group IDs.
+        /// The ID of security group N. The security groups and the ENI must belong to the same VPC. The valid values of N are based on the maximum number of security groups to which an ENI can be added. This parameter conflicts with `SecurityGroups`.
+        /// 
+        /// &gt; **NOTE:** Either `SecurityGroupIds` or `SecurityGroups` must be set with valid security group IDs.
         /// </summary>
         [Output("securityGroupIds")]
         public Output<ImmutableArray<string>> SecurityGroupIds { get; private set; } = null!;
 
         /// <summary>
-        /// Field `SecurityGroups` has been deprecated from provider version 1.123.1. New field `SecurityGroupIds` instead. **NOTE:** Either `SecurityGroupIds` or `SecurityGroups` must be set with valid security group IDs.
+        /// Field `SecurityGroups` has been deprecated from provider version 1.123.1. New field `SecurityGroupIds` instead. This parameter conflicts with `SecurityGroupIds`.
+        /// 
+        /// &gt; **NOTE:** Either `SecurityGroupIds` or `SecurityGroups` must be set with valid security group IDs.
         /// </summary>
         [Output("securityGroups")]
         [Obsolete(@"Field 'security_groups' has been deprecated from provider version 1.123.1. New field 'security_group_ids' instead")]
@@ -234,7 +242,7 @@ namespace Pulumi.AliCloud.Ecs
         public Output<bool?> SourceDestCheck { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the ENI.
+        /// (String) The status of the ENI.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -316,7 +324,9 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? InstanceType { get; set; }
 
         /// <summary>
-        /// The number of IPv4 prefixes that can be automatically created by ECS. Valid values: 1 to 10. **NOTE:** You cannot specify both the `Ipv4Prefixes` and `Ipv4PrefixCount` parameters.
+        /// The number of IPv4 prefixes that can be automatically created by ECS. Valid values: `1` to `10`. This parameter conflicts with `Ipv4Prefixes`, `PrivateIpAddresses`, `SecondaryPrivateIpAddressCount`, `PrivateIpAddresses`, `PrivateIpsCount`.
+        /// 
+        /// &gt; **NOTE:** You cannot specify both the `Ipv4Prefixes` and `Ipv4PrefixCount` parameters.
         /// </summary>
         [Input("ipv4PrefixCount")]
         public Input<int>? Ipv4PrefixCount { get; set; }
@@ -325,7 +335,7 @@ namespace Pulumi.AliCloud.Ecs
         private InputList<string>? _ipv4Prefixes;
 
         /// <summary>
-        /// A list of IPv4 prefixes to be assigned to the ENI. Support up to 10.
+        /// A list of IPv4 prefixes to be assigned to the ENI. Support up to 10. This parameter conflicts with `Ipv4PrefixCount`, `PrivateIpAddresses`, `SecondaryPrivateIpAddressCount`, `PrivateIpAddresses`, `PrivateIpsCount`.
         /// </summary>
         public InputList<string> Ipv4Prefixes
         {
@@ -334,7 +344,9 @@ namespace Pulumi.AliCloud.Ecs
         }
 
         /// <summary>
-        /// The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: 1 to 10. **NOTE:** You cannot specify both the `Ipv6Addresses` and `Ipv6AddressCount` parameters.
+        /// The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: `1` to `10`. It conflicts with `Ipv6Addresses`.
+        /// 
+        /// &gt; **NOTE:** You cannot specify both the `Ipv6Addresses` and `Ipv6AddressCount` parameters.
         /// </summary>
         [Input("ipv6AddressCount")]
         public Input<int>? Ipv6AddressCount { get; set; }
@@ -343,7 +355,7 @@ namespace Pulumi.AliCloud.Ecs
         private InputList<string>? _ipv6Addresses;
 
         /// <summary>
-        /// A list of IPv6 address to be assigned to the primary ENI. Support up to 10.
+        /// A list of IPv6 address to be assigned to the primary ENI. Support up to 10. It conflicts with `Ipv6AddressCount`.
         /// </summary>
         public InputList<string> Ipv6Addresses
         {
@@ -371,13 +383,13 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? NetworkInterfaceTrafficMode { get; set; }
 
         /// <summary>
-        /// The primary private IP address of the ENI. The specified IP address must be available within the CIDR block of the VSwitch. If this parameter is not specified, an available IP address is assigned from the VSwitch CIDR block at random.
+        /// The primary private IP address of the ENI. The specified IP address must be available within the CIDR block of the VSwitch. If this parameter is not specified, an available IP address is assigned from the VSwitch CIDR block at random. This parameter conflicts with `PrivateIp`.
         /// </summary>
         [Input("primaryIpAddress")]
         public Input<string>? PrimaryIpAddress { get; set; }
 
         /// <summary>
-        /// Field `PrivateIp` has been deprecated from provider version 1.123.1. New field `PrimaryIpAddress` instead
+        /// Field `PrivateIp` has been deprecated from provider version 1.123.1. New field `PrimaryIpAddress` instead. This parameter conflicts with `PrimaryIpAddress`.
         /// </summary>
         [Input("privateIp")]
         [Obsolete(@"Field 'private_ip' has been deprecated from provider version 1.123.1. New field 'primary_ip_address' instead")]
@@ -387,7 +399,7 @@ namespace Pulumi.AliCloud.Ecs
         private InputList<string>? _privateIpAddresses;
 
         /// <summary>
-        /// Specifies secondary private IP address N of the ENI. This IP address must be an available IP address within the CIDR block of the VSwitch to which the ENI belongs.
+        /// Specifies secondary private IP address N of the ENI. This IP address must be an available IP address within the CIDR block of the VSwitch to which the ENI belongs. This parameter conflicts with `PrivateIps`, `SecondaryPrivateIpAddressCount`, `PrivateIpsCount`, `Ipv4Prefixes`, `Ipv4PrefixCount`.
         /// </summary>
         public InputList<string> PrivateIpAddresses
         {
@@ -399,7 +411,7 @@ namespace Pulumi.AliCloud.Ecs
         private InputList<string>? _privateIps;
 
         /// <summary>
-        /// Field `PrivateIps` has been deprecated from provider version 1.123.1. New field `PrivateIpAddresses` instead
+        /// Field `PrivateIps` has been deprecated from provider version 1.123.1. New field `PrivateIpAddresses` instead. This parameter conflicts with `PrivateIpAddresses`, `SecondaryPrivateIpAddressCount`, `PrivateIpsCount`, `Ipv4Prefixes`, `Ipv4PrefixCount`.
         /// </summary>
         [Obsolete(@"Field 'private_ips' has been deprecated from provider version 1.123.1. New field 'private_ip_addresses' instead")]
         public InputList<string> PrivateIps
@@ -409,7 +421,7 @@ namespace Pulumi.AliCloud.Ecs
         }
 
         /// <summary>
-        /// Field `PrivateIpsCount` has been deprecated from provider version 1.123.1. New field `SecondaryPrivateIpAddressCount` instead
+        /// Field `PrivateIpsCount` has been deprecated from provider version 1.123.1. New field `SecondaryPrivateIpAddressCount` instead. This parameter conflicts with `SecondaryPrivateIpAddressCount`, `PrivateIpAddresses`, `PrivateIps`, `Ipv4Prefixes`, `Ipv4PrefixCount`.
         /// </summary>
         [Input("privateIpsCount")]
         [Obsolete(@"Field 'private_ips_count' has been deprecated from provider version 1.123.1. New field 'secondary_private_ip_address_count' instead")]
@@ -428,7 +440,7 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The number of private IP addresses that can be automatically created by ECS.
+        /// The number of private IP addresses that can be automatically created by ECS. This parameter conflicts with `PrivateIpsCount`, `PrivateIpAddresses`, `PrivateIps`, `Ipv4Prefixes`, `Ipv4PrefixCount`.
         /// </summary>
         [Input("secondaryPrivateIpAddressCount")]
         public Input<int>? SecondaryPrivateIpAddressCount { get; set; }
@@ -437,7 +449,9 @@ namespace Pulumi.AliCloud.Ecs
         private InputList<string>? _securityGroupIds;
 
         /// <summary>
-        /// The ID of security group N. The security groups and the ENI must belong to the same VPC. The valid values of N are based on the maximum number of security groups to which an ENI can be added. **NOTE:** Either `SecurityGroupIds` or `SecurityGroups` must be set with valid security group IDs.
+        /// The ID of security group N. The security groups and the ENI must belong to the same VPC. The valid values of N are based on the maximum number of security groups to which an ENI can be added. This parameter conflicts with `SecurityGroups`.
+        /// 
+        /// &gt; **NOTE:** Either `SecurityGroupIds` or `SecurityGroups` must be set with valid security group IDs.
         /// </summary>
         public InputList<string> SecurityGroupIds
         {
@@ -449,7 +463,9 @@ namespace Pulumi.AliCloud.Ecs
         private InputList<string>? _securityGroups;
 
         /// <summary>
-        /// Field `SecurityGroups` has been deprecated from provider version 1.123.1. New field `SecurityGroupIds` instead. **NOTE:** Either `SecurityGroupIds` or `SecurityGroups` must be set with valid security group IDs.
+        /// Field `SecurityGroups` has been deprecated from provider version 1.123.1. New field `SecurityGroupIds` instead. This parameter conflicts with `SecurityGroupIds`.
+        /// 
+        /// &gt; **NOTE:** Either `SecurityGroupIds` or `SecurityGroups` must be set with valid security group IDs.
         /// </summary>
         [Obsolete(@"Field 'security_groups' has been deprecated from provider version 1.123.1. New field 'security_group_ids' instead")]
         public InputList<string> SecurityGroups
@@ -509,7 +525,9 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? InstanceType { get; set; }
 
         /// <summary>
-        /// The number of IPv4 prefixes that can be automatically created by ECS. Valid values: 1 to 10. **NOTE:** You cannot specify both the `Ipv4Prefixes` and `Ipv4PrefixCount` parameters.
+        /// The number of IPv4 prefixes that can be automatically created by ECS. Valid values: `1` to `10`. This parameter conflicts with `Ipv4Prefixes`, `PrivateIpAddresses`, `SecondaryPrivateIpAddressCount`, `PrivateIpAddresses`, `PrivateIpsCount`.
+        /// 
+        /// &gt; **NOTE:** You cannot specify both the `Ipv4Prefixes` and `Ipv4PrefixCount` parameters.
         /// </summary>
         [Input("ipv4PrefixCount")]
         public Input<int>? Ipv4PrefixCount { get; set; }
@@ -518,7 +536,7 @@ namespace Pulumi.AliCloud.Ecs
         private InputList<string>? _ipv4Prefixes;
 
         /// <summary>
-        /// A list of IPv4 prefixes to be assigned to the ENI. Support up to 10.
+        /// A list of IPv4 prefixes to be assigned to the ENI. Support up to 10. This parameter conflicts with `Ipv4PrefixCount`, `PrivateIpAddresses`, `SecondaryPrivateIpAddressCount`, `PrivateIpAddresses`, `PrivateIpsCount`.
         /// </summary>
         public InputList<string> Ipv4Prefixes
         {
@@ -527,7 +545,9 @@ namespace Pulumi.AliCloud.Ecs
         }
 
         /// <summary>
-        /// The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: 1 to 10. **NOTE:** You cannot specify both the `Ipv6Addresses` and `Ipv6AddressCount` parameters.
+        /// The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: `1` to `10`. It conflicts with `Ipv6Addresses`.
+        /// 
+        /// &gt; **NOTE:** You cannot specify both the `Ipv6Addresses` and `Ipv6AddressCount` parameters.
         /// </summary>
         [Input("ipv6AddressCount")]
         public Input<int>? Ipv6AddressCount { get; set; }
@@ -536,7 +556,7 @@ namespace Pulumi.AliCloud.Ecs
         private InputList<string>? _ipv6Addresses;
 
         /// <summary>
-        /// A list of IPv6 address to be assigned to the primary ENI. Support up to 10.
+        /// A list of IPv6 address to be assigned to the primary ENI. Support up to 10. It conflicts with `Ipv6AddressCount`.
         /// </summary>
         public InputList<string> Ipv6Addresses
         {
@@ -545,7 +565,7 @@ namespace Pulumi.AliCloud.Ecs
         }
 
         /// <summary>
-        /// The MAC address of the ENI.
+        /// (String) The MAC address of the ENI.
         /// </summary>
         [Input("mac")]
         public Input<string>? Mac { get; set; }
@@ -570,13 +590,13 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? NetworkInterfaceTrafficMode { get; set; }
 
         /// <summary>
-        /// The primary private IP address of the ENI. The specified IP address must be available within the CIDR block of the VSwitch. If this parameter is not specified, an available IP address is assigned from the VSwitch CIDR block at random.
+        /// The primary private IP address of the ENI. The specified IP address must be available within the CIDR block of the VSwitch. If this parameter is not specified, an available IP address is assigned from the VSwitch CIDR block at random. This parameter conflicts with `PrivateIp`.
         /// </summary>
         [Input("primaryIpAddress")]
         public Input<string>? PrimaryIpAddress { get; set; }
 
         /// <summary>
-        /// Field `PrivateIp` has been deprecated from provider version 1.123.1. New field `PrimaryIpAddress` instead
+        /// Field `PrivateIp` has been deprecated from provider version 1.123.1. New field `PrimaryIpAddress` instead. This parameter conflicts with `PrimaryIpAddress`.
         /// </summary>
         [Input("privateIp")]
         [Obsolete(@"Field 'private_ip' has been deprecated from provider version 1.123.1. New field 'primary_ip_address' instead")]
@@ -586,7 +606,7 @@ namespace Pulumi.AliCloud.Ecs
         private InputList<string>? _privateIpAddresses;
 
         /// <summary>
-        /// Specifies secondary private IP address N of the ENI. This IP address must be an available IP address within the CIDR block of the VSwitch to which the ENI belongs.
+        /// Specifies secondary private IP address N of the ENI. This IP address must be an available IP address within the CIDR block of the VSwitch to which the ENI belongs. This parameter conflicts with `PrivateIps`, `SecondaryPrivateIpAddressCount`, `PrivateIpsCount`, `Ipv4Prefixes`, `Ipv4PrefixCount`.
         /// </summary>
         public InputList<string> PrivateIpAddresses
         {
@@ -598,7 +618,7 @@ namespace Pulumi.AliCloud.Ecs
         private InputList<string>? _privateIps;
 
         /// <summary>
-        /// Field `PrivateIps` has been deprecated from provider version 1.123.1. New field `PrivateIpAddresses` instead
+        /// Field `PrivateIps` has been deprecated from provider version 1.123.1. New field `PrivateIpAddresses` instead. This parameter conflicts with `PrivateIpAddresses`, `SecondaryPrivateIpAddressCount`, `PrivateIpsCount`, `Ipv4Prefixes`, `Ipv4PrefixCount`.
         /// </summary>
         [Obsolete(@"Field 'private_ips' has been deprecated from provider version 1.123.1. New field 'private_ip_addresses' instead")]
         public InputList<string> PrivateIps
@@ -608,7 +628,7 @@ namespace Pulumi.AliCloud.Ecs
         }
 
         /// <summary>
-        /// Field `PrivateIpsCount` has been deprecated from provider version 1.123.1. New field `SecondaryPrivateIpAddressCount` instead
+        /// Field `PrivateIpsCount` has been deprecated from provider version 1.123.1. New field `SecondaryPrivateIpAddressCount` instead. This parameter conflicts with `SecondaryPrivateIpAddressCount`, `PrivateIpAddresses`, `PrivateIps`, `Ipv4Prefixes`, `Ipv4PrefixCount`.
         /// </summary>
         [Input("privateIpsCount")]
         [Obsolete(@"Field 'private_ips_count' has been deprecated from provider version 1.123.1. New field 'secondary_private_ip_address_count' instead")]
@@ -627,7 +647,7 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The number of private IP addresses that can be automatically created by ECS.
+        /// The number of private IP addresses that can be automatically created by ECS. This parameter conflicts with `PrivateIpsCount`, `PrivateIpAddresses`, `PrivateIps`, `Ipv4Prefixes`, `Ipv4PrefixCount`.
         /// </summary>
         [Input("secondaryPrivateIpAddressCount")]
         public Input<int>? SecondaryPrivateIpAddressCount { get; set; }
@@ -636,7 +656,9 @@ namespace Pulumi.AliCloud.Ecs
         private InputList<string>? _securityGroupIds;
 
         /// <summary>
-        /// The ID of security group N. The security groups and the ENI must belong to the same VPC. The valid values of N are based on the maximum number of security groups to which an ENI can be added. **NOTE:** Either `SecurityGroupIds` or `SecurityGroups` must be set with valid security group IDs.
+        /// The ID of security group N. The security groups and the ENI must belong to the same VPC. The valid values of N are based on the maximum number of security groups to which an ENI can be added. This parameter conflicts with `SecurityGroups`.
+        /// 
+        /// &gt; **NOTE:** Either `SecurityGroupIds` or `SecurityGroups` must be set with valid security group IDs.
         /// </summary>
         public InputList<string> SecurityGroupIds
         {
@@ -648,7 +670,9 @@ namespace Pulumi.AliCloud.Ecs
         private InputList<string>? _securityGroups;
 
         /// <summary>
-        /// Field `SecurityGroups` has been deprecated from provider version 1.123.1. New field `SecurityGroupIds` instead. **NOTE:** Either `SecurityGroupIds` or `SecurityGroups` must be set with valid security group IDs.
+        /// Field `SecurityGroups` has been deprecated from provider version 1.123.1. New field `SecurityGroupIds` instead. This parameter conflicts with `SecurityGroupIds`.
+        /// 
+        /// &gt; **NOTE:** Either `SecurityGroupIds` or `SecurityGroups` must be set with valid security group IDs.
         /// </summary>
         [Obsolete(@"Field 'security_groups' has been deprecated from provider version 1.123.1. New field 'security_group_ids' instead")]
         public InputList<string> SecurityGroups
@@ -664,7 +688,7 @@ namespace Pulumi.AliCloud.Ecs
         public Input<bool>? SourceDestCheck { get; set; }
 
         /// <summary>
-        /// The status of the ENI.
+        /// (String) The status of the ENI.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

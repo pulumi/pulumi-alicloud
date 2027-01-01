@@ -11,12 +11,12 @@ import java.util.Objects;
 @CustomType
 public final class GetUserGroupsGroup {
     /**
-     * @return Specify the New Group of Remark Information. Supports up to 500 Characters.
+     * @return (String) Specify the New Group of Remark Information. Supports up to 500 Characters.
      * 
      */
     private String comment;
     /**
-     * @return The ID of the User Group.
+     * @return (String) The ID of the User Group.
      * 
      */
     private String id;
@@ -26,7 +26,7 @@ public final class GetUserGroupsGroup {
      */
     private String instanceId;
     /**
-     * @return The User Group ID.
+     * @return (String) The User Group ID.
      * 
      */
     private String userGroupId;
@@ -38,14 +38,14 @@ public final class GetUserGroupsGroup {
 
     private GetUserGroupsGroup() {}
     /**
-     * @return Specify the New Group of Remark Information. Supports up to 500 Characters.
+     * @return (String) Specify the New Group of Remark Information. Supports up to 500 Characters.
      * 
      */
     public String comment() {
         return this.comment;
     }
     /**
-     * @return The ID of the User Group.
+     * @return (String) The ID of the User Group.
      * 
      */
     public String id() {
@@ -59,7 +59,7 @@ public final class GetUserGroupsGroup {
         return this.instanceId;
     }
     /**
-     * @return The User Group ID.
+     * @return (String) The User Group ID.
      * 
      */
     public String userGroupId() {

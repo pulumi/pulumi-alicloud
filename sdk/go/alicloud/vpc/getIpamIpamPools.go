@@ -116,27 +116,27 @@ type GetIpamIpamPoolsArgs struct {
 type GetIpamIpamPoolsResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Ipam Pool IDs.
+	// (List) A list of Ipam Pool IDs.
 	Ids []string `pulumi:"ids"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	IpamPoolId *string `pulumi:"ipamPoolId"`
-	// The name of the resource.
+	// (String) The name of the resource.
 	IpamPoolName *string `pulumi:"ipamPoolName"`
-	// Ipam scope id.
+	// (String) Ipam scope id.
 	IpamScopeId *string `pulumi:"ipamScopeId"`
 	NameRegex   *string `pulumi:"nameRegex"`
-	// A list of name of Ipam Pools.
+	// (List) A list of name of Ipam Pools.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The effective region of the IPAM address pool.
+	// (String) The effective region of the IPAM address pool.
 	PoolRegionId *string `pulumi:"poolRegionId"`
-	// A list of Ipam Pool Entries. Each element contains the following attributes:
+	// A list of Ipam Pool Entries.
 	Pools []GetIpamIpamPoolsPool `pulumi:"pools"`
-	// The ID of the resource group.
+	// (String) The ID of the resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The instance ID of the source IPAM address pool.> If this parameter is not entered, the created address pool is the parent address pool.
+	// (String) The instance ID of the source IPAM address pool.> If this parameter is not entered, the created address pool is the parent address pool.
 	SourceIpamPoolId *string `pulumi:"sourceIpamPoolId"`
-	// The tag of the resource.
+	// (Map) The tag of the resource.
 	Tags map[string]string `pulumi:"tags"`
 }
 
@@ -193,22 +193,22 @@ func (o GetIpamIpamPoolsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpamIpamPoolsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Ipam Pool IDs.
+// (List) A list of Ipam Pool IDs.
 func (o GetIpamIpamPoolsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetIpamIpamPoolsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// The first ID of the resource.
+// (String) The first ID of the resource.
 func (o GetIpamIpamPoolsResultOutput) IpamPoolId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetIpamIpamPoolsResult) *string { return v.IpamPoolId }).(pulumi.StringPtrOutput)
 }
 
-// The name of the resource.
+// (String) The name of the resource.
 func (o GetIpamIpamPoolsResultOutput) IpamPoolName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetIpamIpamPoolsResult) *string { return v.IpamPoolName }).(pulumi.StringPtrOutput)
 }
 
-// Ipam scope id.
+// (String) Ipam scope id.
 func (o GetIpamIpamPoolsResultOutput) IpamScopeId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetIpamIpamPoolsResult) *string { return v.IpamScopeId }).(pulumi.StringPtrOutput)
 }
@@ -217,7 +217,7 @@ func (o GetIpamIpamPoolsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetIpamIpamPoolsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of name of Ipam Pools.
+// (List) A list of name of Ipam Pools.
 func (o GetIpamIpamPoolsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetIpamIpamPoolsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -226,27 +226,27 @@ func (o GetIpamIpamPoolsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetIpamIpamPoolsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The effective region of the IPAM address pool.
+// (String) The effective region of the IPAM address pool.
 func (o GetIpamIpamPoolsResultOutput) PoolRegionId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetIpamIpamPoolsResult) *string { return v.PoolRegionId }).(pulumi.StringPtrOutput)
 }
 
-// A list of Ipam Pool Entries. Each element contains the following attributes:
+// A list of Ipam Pool Entries.
 func (o GetIpamIpamPoolsResultOutput) Pools() GetIpamIpamPoolsPoolArrayOutput {
 	return o.ApplyT(func(v GetIpamIpamPoolsResult) []GetIpamIpamPoolsPool { return v.Pools }).(GetIpamIpamPoolsPoolArrayOutput)
 }
 
-// The ID of the resource group.
+// (String) The ID of the resource group.
 func (o GetIpamIpamPoolsResultOutput) ResourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetIpamIpamPoolsResult) *string { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }
 
-// The instance ID of the source IPAM address pool.> If this parameter is not entered, the created address pool is the parent address pool.
+// (String) The instance ID of the source IPAM address pool.> If this parameter is not entered, the created address pool is the parent address pool.
 func (o GetIpamIpamPoolsResultOutput) SourceIpamPoolId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetIpamIpamPoolsResult) *string { return v.SourceIpamPoolId }).(pulumi.StringPtrOutput)
 }
 
-// The tag of the resource.
+// (Map) The tag of the resource.
 func (o GetIpamIpamPoolsResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetIpamIpamPoolsResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }

@@ -288,13 +288,19 @@ namespace Pulumi.AliCloud.Eflo
         public Output<string> ClusterId { get; private set; } = null!;
 
         /// <summary>
-        /// Create time
+        /// (String) Create time
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
 
         /// <summary>
-        /// Whether to allow skipping failed nodes. Default value: False
+        /// Whether to enable file system mounting.
+        /// </summary>
+        [Output("fileSystemMountEnabled")]
+        public Output<bool?> FileSystemMountEnabled { get; private set; } = null!;
+
+        /// <summary>
+        /// Whether to allow skipping failed nodes. Default value: `False`
         /// </summary>
         [Output("ignoreFailedNodeTasks")]
         public Output<bool?> IgnoreFailedNodeTasks { get; private set; } = null!;
@@ -306,7 +312,7 @@ namespace Pulumi.AliCloud.Eflo
         public Output<string> ImageId { get; private set; } = null!;
 
         /// <summary>
-        /// IP address combination policy: only one policy type can be selected for each policy, and multiple policies can be combined. See `IpAllocationPolicy` below.
+        /// IP address combination policy: only one policy type can be selected for each policy, and multiple policies can be combined. See `IpAllocationPolicy` below. **Note: The parameter is immutable after resource creation.** It is a create-time input that this resource does not read back or reconcile afterwards; a change to this argument is not applied to an existing node group.
         /// </summary>
         [Output("ipAllocationPolicies")]
         public Output<ImmutableArray<Outputs.NodeGroupIpAllocationPolicy>> IpAllocationPolicies { get; private set; } = null!;
@@ -336,7 +342,7 @@ namespace Pulumi.AliCloud.Eflo
         public Output<string?> NodeGroupDescription { get; private set; } = null!;
 
         /// <summary>
-        /// The first ID of the resource
+        /// (String) The first ID of the resource
         /// </summary>
         [Output("nodeGroupId")]
         public Output<string> NodeGroupId { get; private set; } = null!;
@@ -354,7 +360,13 @@ namespace Pulumi.AliCloud.Eflo
         public Output<ImmutableArray<Outputs.NodeGroupNode>> Nodes { get; private set; } = null!;
 
         /// <summary>
-        /// Custom Data
+        /// System disk configuration. See `SystemDisk` below.
+        /// </summary>
+        [Output("systemDisk")]
+        public Output<Outputs.NodeGroupSystemDisk?> SystemDisk { get; private set; } = null!;
+
+        /// <summary>
+        /// The custom executable shell script of the node group. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
         /// </summary>
         [Output("userData")]
         public Output<string?> UserData { get; private set; } = null!;
@@ -440,7 +452,13 @@ namespace Pulumi.AliCloud.Eflo
         public Input<string> ClusterId { get; set; } = null!;
 
         /// <summary>
-        /// Whether to allow skipping failed nodes. Default value: False
+        /// Whether to enable file system mounting.
+        /// </summary>
+        [Input("fileSystemMountEnabled")]
+        public Input<bool>? FileSystemMountEnabled { get; set; }
+
+        /// <summary>
+        /// Whether to allow skipping failed nodes. Default value: `False`
         /// </summary>
         [Input("ignoreFailedNodeTasks")]
         public Input<bool>? IgnoreFailedNodeTasks { get; set; }
@@ -455,7 +473,7 @@ namespace Pulumi.AliCloud.Eflo
         private InputList<Inputs.NodeGroupIpAllocationPolicyArgs>? _ipAllocationPolicies;
 
         /// <summary>
-        /// IP address combination policy: only one policy type can be selected for each policy, and multiple policies can be combined. See `IpAllocationPolicy` below.
+        /// IP address combination policy: only one policy type can be selected for each policy, and multiple policies can be combined. See `IpAllocationPolicy` below. **Note: The parameter is immutable after resource creation.** It is a create-time input that this resource does not read back or reconcile afterwards; a change to this argument is not applied to an existing node group.
         /// </summary>
         public InputList<Inputs.NodeGroupIpAllocationPolicyArgs> IpAllocationPolicies
         {
@@ -516,7 +534,13 @@ namespace Pulumi.AliCloud.Eflo
         }
 
         /// <summary>
-        /// Custom Data
+        /// System disk configuration. See `SystemDisk` below.
+        /// </summary>
+        [Input("systemDisk")]
+        public Input<Inputs.NodeGroupSystemDiskArgs>? SystemDisk { get; set; }
+
+        /// <summary>
+        /// The custom executable shell script of the node group. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
         /// </summary>
         [Input("userData")]
         public Input<string>? UserData { get; set; }
@@ -566,13 +590,19 @@ namespace Pulumi.AliCloud.Eflo
         public Input<string>? ClusterId { get; set; }
 
         /// <summary>
-        /// Create time
+        /// (String) Create time
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
 
         /// <summary>
-        /// Whether to allow skipping failed nodes. Default value: False
+        /// Whether to enable file system mounting.
+        /// </summary>
+        [Input("fileSystemMountEnabled")]
+        public Input<bool>? FileSystemMountEnabled { get; set; }
+
+        /// <summary>
+        /// Whether to allow skipping failed nodes. Default value: `False`
         /// </summary>
         [Input("ignoreFailedNodeTasks")]
         public Input<bool>? IgnoreFailedNodeTasks { get; set; }
@@ -587,7 +617,7 @@ namespace Pulumi.AliCloud.Eflo
         private InputList<Inputs.NodeGroupIpAllocationPolicyGetArgs>? _ipAllocationPolicies;
 
         /// <summary>
-        /// IP address combination policy: only one policy type can be selected for each policy, and multiple policies can be combined. See `IpAllocationPolicy` below.
+        /// IP address combination policy: only one policy type can be selected for each policy, and multiple policies can be combined. See `IpAllocationPolicy` below. **Note: The parameter is immutable after resource creation.** It is a create-time input that this resource does not read back or reconcile afterwards; a change to this argument is not applied to an existing node group.
         /// </summary>
         public InputList<Inputs.NodeGroupIpAllocationPolicyGetArgs> IpAllocationPolicies
         {
@@ -630,7 +660,7 @@ namespace Pulumi.AliCloud.Eflo
         public Input<string>? NodeGroupDescription { get; set; }
 
         /// <summary>
-        /// The first ID of the resource
+        /// (String) The first ID of the resource
         /// </summary>
         [Input("nodeGroupId")]
         public Input<string>? NodeGroupId { get; set; }
@@ -654,7 +684,13 @@ namespace Pulumi.AliCloud.Eflo
         }
 
         /// <summary>
-        /// Custom Data
+        /// System disk configuration. See `SystemDisk` below.
+        /// </summary>
+        [Input("systemDisk")]
+        public Input<Inputs.NodeGroupSystemDiskGetArgs>? SystemDisk { get; set; }
+
+        /// <summary>
+        /// The custom executable shell script of the node group. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
         /// </summary>
         [Input("userData")]
         public Input<string>? UserData { get; set; }

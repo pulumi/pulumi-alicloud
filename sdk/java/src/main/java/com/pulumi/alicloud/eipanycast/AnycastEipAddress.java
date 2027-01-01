@@ -109,14 +109,14 @@ public class AnycastEipAddress extends com.pulumi.resources.CustomResource {
         return this.bandwidth;
     }
     /**
-     * Anycast EIP instance creation time.
+     * (String) Anycast EIP instance creation time.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return Anycast EIP instance creation time.
+     * @return (String) Anycast EIP instance creation time.
      * 
      */
     public Output<String> createTime() {
@@ -137,28 +137,28 @@ public class AnycastEipAddress extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.description);
     }
     /**
-     * The billing method of Anycast EIP instance. &#34;PayByBandwidth&#34;: refers to the method of billing based on traffic.
+     * The billing method of Anycast EIP instance. &#34;PayByBandwidth&#34;: refers to the method of billing based on traffic. Default Value: `PayByTraffic`.
      * 
      */
     @Export(name="internetChargeType", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> internetChargeType;
 
     /**
-     * @return The billing method of Anycast EIP instance. &#34;PayByBandwidth&#34;: refers to the method of billing based on traffic.
+     * @return The billing method of Anycast EIP instance. &#34;PayByBandwidth&#34;: refers to the method of billing based on traffic. Default Value: `PayByTraffic`.
      * 
      */
     public Output<Optional<String>> internetChargeType() {
         return Codegen.optional(this.internetChargeType);
     }
     /**
-     * The payment model of Anycast EIP instance. &#34;PayAsYouGo&#34;: Refers to the post-paid mode
+     * The payment model of Anycast EIP instance. &#34;PayAsYouGo&#34;: Refers to the post-paid mode. Default Value: `PayAsYouGo`. Valid values: `PayAsYouGo`.
      * 
      */
     @Export(name="paymentType", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> paymentType;
 
     /**
-     * @return The payment model of Anycast EIP instance. &#34;PayAsYouGo&#34;: Refers to the post-paid mode
+     * @return The payment model of Anycast EIP instance. &#34;PayAsYouGo&#34;: Refers to the post-paid mode. Default Value: `PayAsYouGo`. Valid values: `PayAsYouGo`.
      * 
      */
     public Output<Optional<String>> paymentType() {
@@ -193,14 +193,14 @@ public class AnycastEipAddress extends com.pulumi.resources.CustomResource {
         return this.serviceLocation;
     }
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Output<String> status() {

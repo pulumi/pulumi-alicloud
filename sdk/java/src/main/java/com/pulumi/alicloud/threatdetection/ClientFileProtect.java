@@ -60,6 +60,7 @@ import javax.annotation.Nullable;
  *             .alertLevel(0)
  *             .switchId("FILE_PROTECT_RULE_SWITCH_TYPE_1693474122929")
  *             .ruleName("rule_example")
+ *             .platform("linux")
  *             .build());
  * 
  *     }
@@ -81,14 +82,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:threatdetection/clientFileProtect:ClientFileProtect")
 public class ClientFileProtect extends com.pulumi.resources.CustomResource {
     /**
-     * 0 no alert 1 info 2 suspicious 3 critical.
+     * The alert notification level. Supported values:
      * 
      */
     @Export(name="alertLevel", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> alertLevel;
 
     /**
-     * @return 0 no alert 1 info 2 suspicious 3 critical.
+     * @return The alert notification level. Supported values:
      * 
      */
     public Output<Optional<Integer>> alertLevel() {
@@ -123,6 +124,20 @@ public class ClientFileProtect extends com.pulumi.resources.CustomResource {
         return this.filePaths;
     }
     /**
+     * The type of the operating system. Valid values: `windows`, `linux`. If you do not specify this parameter, the value assigned by the service is used. Removing this parameter from the configuration retains the existing value; explicitly changing this value forces a new resource to be created.
+     * 
+     */
+    @Export(name="platform", refs={String.class}, tree="[0]")
+    private Output<String> platform;
+
+    /**
+     * @return The type of the operating system. Valid values: `windows`, `linux`. If you do not specify this parameter, the value assigned by the service is used. Removing this parameter from the configuration retains the existing value; explicitly changing this value forces a new resource to be created.
+     * 
+     */
+    public Output<String> platform() {
+        return this.platform;
+    }
+    /**
      * process path.
      * 
      */
@@ -137,14 +152,14 @@ public class ClientFileProtect extends com.pulumi.resources.CustomResource {
         return this.procPaths;
     }
     /**
-     * rule action, pass or alert.
+     * rule action, pass or alert. Valid values: `pass`, `alert`.
      * 
      */
     @Export(name="ruleAction", refs={String.class}, tree="[0]")
     private Output<String> ruleAction;
 
     /**
-     * @return rule action, pass or alert.
+     * @return rule action, pass or alert. Valid values: `pass`, `alert`.
      * 
      */
     public Output<String> ruleAction() {
@@ -165,14 +180,14 @@ public class ClientFileProtect extends com.pulumi.resources.CustomResource {
         return this.ruleName;
     }
     /**
-     * rule status 0 is disable 1 is enable.
+     * The rule status. Supported values:
      * 
      */
     @Export(name="status", refs={Integer.class}, tree="[0]")
     private Output<Integer> status;
 
     /**
-     * @return rule status 0 is disable 1 is enable.
+     * @return The rule status. Supported values:
      * 
      */
     public Output<Integer> status() {

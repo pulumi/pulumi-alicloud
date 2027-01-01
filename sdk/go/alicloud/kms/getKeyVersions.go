@@ -13,7 +13,7 @@ import (
 
 // This data source provides a list of KMS KeyVersions in an Alibaba Cloud account according to the specified filters.
 //
-// > NOTE: Available in v1.85.0+
+// > **NOTE:** Available since v1.85.0+
 //
 // ## Example Usage
 //
@@ -69,12 +69,12 @@ type GetKeyVersionsArgs struct {
 type GetKeyVersionsResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of KMS KeyVersion IDs.
+	// (List) A list of KMS KeyVersion IDs.
 	Ids []string `pulumi:"ids"`
-	// ID of the key.
+	// (String) ID of the key.
 	KeyId      string  `pulumi:"keyId"`
 	OutputFile *string `pulumi:"outputFile"`
-	// A list of KMS KeyVersions. Each element contains the following attributes:
+	// A list of KMS KeyVersions.
 	Versions []GetKeyVersionsVersion `pulumi:"versions"`
 }
 
@@ -117,12 +117,12 @@ func (o GetKeyVersionsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeyVersionsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of KMS KeyVersion IDs.
+// (List) A list of KMS KeyVersion IDs.
 func (o GetKeyVersionsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetKeyVersionsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// ID of the key.
+// (String) ID of the key.
 func (o GetKeyVersionsResultOutput) KeyId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeyVersionsResult) string { return v.KeyId }).(pulumi.StringOutput)
 }
@@ -131,7 +131,7 @@ func (o GetKeyVersionsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetKeyVersionsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of KMS KeyVersions. Each element contains the following attributes:
+// A list of KMS KeyVersions.
 func (o GetKeyVersionsResultOutput) Versions() GetKeyVersionsVersionArrayOutput {
 	return o.ApplyT(func(v GetKeyVersionsResult) []GetKeyVersionsVersion { return v.Versions }).(GetKeyVersionsVersionArrayOutput)
 }

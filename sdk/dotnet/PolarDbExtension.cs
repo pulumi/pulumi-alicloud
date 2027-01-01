@@ -124,7 +124,7 @@ namespace Pulumi.AliCloud
         public Output<string> DbName { get; private set; } = null!;
 
         /// <summary>
-        /// Default version.
+        /// (String) Default version.
         /// </summary>
         [Output("defaultVersion")]
         public Output<string> DefaultVersion { get; private set; } = null!;
@@ -244,7 +244,7 @@ namespace Pulumi.AliCloud
         public Input<string>? DbName { get; set; }
 
         /// <summary>
-        /// Default version.
+        /// (String) Default version.
         /// </summary>
         [Input("defaultVersion")]
         public Input<string>? DefaultVersion { get; set; }

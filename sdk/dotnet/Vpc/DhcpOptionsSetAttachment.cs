@@ -79,7 +79,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<bool?> DryRun { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the VPC network that is associated with the DHCP options set.  Valid values: `InUse` or `Pending`.
+        /// (String) The status of the VPC network that is associated with the DHCP options set.  Valid values: `InUse` or `Pending`.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -175,7 +175,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<bool>? DryRun { get; set; }
 
         /// <summary>
-        /// The status of the VPC network that is associated with the DHCP options set.  Valid values: `InUse` or `Pending`.
+        /// (String) The status of the VPC network that is associated with the DHCP options set.  Valid values: `InUse` or `Pending`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

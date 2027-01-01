@@ -75,7 +75,7 @@ import (
 type IpamIpamResourceDiscovery struct {
 	pulumi.CustomResourceState
 
-	// The time when the resource discovery was created.
+	// (String) The time when the resource discovery was created.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The description of resource discovery.
 	IpamResourceDiscoveryDescription pulumi.StringPtrOutput `pulumi:"ipamResourceDiscoveryDescription"`
@@ -83,11 +83,11 @@ type IpamIpamResourceDiscovery struct {
 	IpamResourceDiscoveryName pulumi.StringPtrOutput `pulumi:"ipamResourceDiscoveryName"`
 	// The list of operating regions for resource discovery.
 	OperatingRegionLists pulumi.StringArrayOutput `pulumi:"operatingRegionLists"`
-	// The region ID of the resource
+	// (String) The region ID of the resource
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
 	// The ID of the resource group
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
-	// The status of the resource discovery instance. Value:
+	// (String) The status of the resource discovery instance. Value:
 	Status pulumi.StringOutput `pulumi:"status"`
 	// Label list information.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -126,7 +126,7 @@ func GetIpamIpamResourceDiscovery(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering IpamIpamResourceDiscovery resources.
 type ipamIpamResourceDiscoveryState struct {
-	// The time when the resource discovery was created.
+	// (String) The time when the resource discovery was created.
 	CreateTime *string `pulumi:"createTime"`
 	// The description of resource discovery.
 	IpamResourceDiscoveryDescription *string `pulumi:"ipamResourceDiscoveryDescription"`
@@ -134,18 +134,18 @@ type ipamIpamResourceDiscoveryState struct {
 	IpamResourceDiscoveryName *string `pulumi:"ipamResourceDiscoveryName"`
 	// The list of operating regions for resource discovery.
 	OperatingRegionLists []string `pulumi:"operatingRegionLists"`
-	// The region ID of the resource
+	// (String) The region ID of the resource
 	RegionId *string `pulumi:"regionId"`
 	// The ID of the resource group
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The status of the resource discovery instance. Value:
+	// (String) The status of the resource discovery instance. Value:
 	Status *string `pulumi:"status"`
 	// Label list information.
 	Tags map[string]string `pulumi:"tags"`
 }
 
 type IpamIpamResourceDiscoveryState struct {
-	// The time when the resource discovery was created.
+	// (String) The time when the resource discovery was created.
 	CreateTime pulumi.StringPtrInput
 	// The description of resource discovery.
 	IpamResourceDiscoveryDescription pulumi.StringPtrInput
@@ -153,11 +153,11 @@ type IpamIpamResourceDiscoveryState struct {
 	IpamResourceDiscoveryName pulumi.StringPtrInput
 	// The list of operating regions for resource discovery.
 	OperatingRegionLists pulumi.StringArrayInput
-	// The region ID of the resource
+	// (String) The region ID of the resource
 	RegionId pulumi.StringPtrInput
 	// The ID of the resource group
 	ResourceGroupId pulumi.StringPtrInput
-	// The status of the resource discovery instance. Value:
+	// (String) The status of the resource discovery instance. Value:
 	Status pulumi.StringPtrInput
 	// Label list information.
 	Tags pulumi.StringMapInput
@@ -287,7 +287,7 @@ func (o IpamIpamResourceDiscoveryOutput) ToIpamIpamResourceDiscoveryOutputWithCo
 	return o
 }
 
-// The time when the resource discovery was created.
+// (String) The time when the resource discovery was created.
 func (o IpamIpamResourceDiscoveryOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *IpamIpamResourceDiscovery) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -307,7 +307,7 @@ func (o IpamIpamResourceDiscoveryOutput) OperatingRegionLists() pulumi.StringArr
 	return o.ApplyT(func(v *IpamIpamResourceDiscovery) pulumi.StringArrayOutput { return v.OperatingRegionLists }).(pulumi.StringArrayOutput)
 }
 
-// The region ID of the resource
+// (String) The region ID of the resource
 func (o IpamIpamResourceDiscoveryOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *IpamIpamResourceDiscovery) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }
@@ -317,7 +317,7 @@ func (o IpamIpamResourceDiscoveryOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *IpamIpamResourceDiscovery) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The status of the resource discovery instance. Value:
+// (String) The status of the resource discovery instance. Value:
 func (o IpamIpamResourceDiscoveryOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *IpamIpamResourceDiscovery) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

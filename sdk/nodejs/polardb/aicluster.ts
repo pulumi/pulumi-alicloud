@@ -84,7 +84,7 @@ export class Aicluster extends pulumi.CustomResource {
     }
 
     /**
-     * (Sensitive, Available since 1.284.0) The API key for accessing the AI cluster. This field is marked as sensitive and will be hidden in pulumi preview/apply output. To retrieve its value, use `terraform output` with `-json` flag or read from state file directly.
+     * (Sensitive, String, Available since 1.284.0) The API key for accessing the AI cluster. This field is marked as sensitive and will be hidden in pulumi preview/apply output. To retrieve its value, use `terraform output` with `-json` flag or read from state file directly.
      */
     declare public /*out*/ readonly apiKey: pulumi.Output<string>;
     /**
@@ -96,7 +96,7 @@ export class Aicluster extends pulumi.CustomResource {
      */
     declare public readonly autoUseCoupon: pulumi.Output<boolean | undefined>;
     /**
-     * (Available since 1.284.0) The connection string of the AI cluster endpoint.
+     * (String, Available since 1.284.0) The connection string of the AI cluster endpoint.
      */
     declare public /*out*/ readonly connectionString: pulumi.Output<string>;
     /**
@@ -108,7 +108,7 @@ export class Aicluster extends pulumi.CustomResource {
      */
     declare public readonly dbClusterId: pulumi.Output<string | undefined>;
     /**
-     * The DB node class of the AI cluster.
+     * The DB node class of the AI cluster. The specification must be available in the target region and compatible with `modelName` and the GPU card type; otherwise, the request fails with `P_ILLEGAL_CUSTOM_SPEC`. For custom models, refer to `DescribeAvailableModels` and its `Items[].DBInstanceClass` field for the deployment specifications registered for the model.
      */
     declare public readonly dbNodeClass: pulumi.Output<string>;
     /**
@@ -128,7 +128,7 @@ export class Aicluster extends pulumi.CustomResource {
      */
     declare public readonly modelName: pulumi.Output<string | undefined>;
     /**
-     * The model type. Example: `public`.
+     * (String) The model type. Example: `public`.
      */
     declare public /*out*/ readonly modelType: pulumi.Output<string>;
     /**
@@ -136,7 +136,9 @@ export class Aicluster extends pulumi.CustomResource {
      */
     declare public readonly payType: pulumi.Output<string>;
     /**
-     * The subscription period.
+     * The subscription period type. It is required when `payType` is `Prepaid`. Supported values:
+     * - `Year`: Yearly subscription; `usedTime` is the number of years.
+     * - `Month`: Monthly subscription; `usedTime` is the number of months.
      */
     declare public readonly period: pulumi.Output<string | undefined>;
     /**
@@ -152,11 +154,11 @@ export class Aicluster extends pulumi.CustomResource {
      */
     declare public readonly securityGroupId: pulumi.Output<string | undefined>;
     /**
-     * The status of the AI cluster.
+     * (String) The status of the AI cluster.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
-     * The subscription duration.
+     * The subscription duration, in units of `period`. It is required when `payType` is `Prepaid`. The value must be an integer from `1` to `9` when `period` is `Month`, or from `1` to `3` when `period` is `Year`.
      */
     declare public readonly usedTime: pulumi.Output<string | undefined>;
     /**
@@ -259,7 +261,7 @@ export class Aicluster extends pulumi.CustomResource {
  */
 export interface AiclusterState {
     /**
-     * (Sensitive, Available since 1.284.0) The API key for accessing the AI cluster. This field is marked as sensitive and will be hidden in pulumi preview/apply output. To retrieve its value, use `terraform output` with `-json` flag or read from state file directly.
+     * (Sensitive, String, Available since 1.284.0) The API key for accessing the AI cluster. This field is marked as sensitive and will be hidden in pulumi preview/apply output. To retrieve its value, use `terraform output` with `-json` flag or read from state file directly.
      */
     apiKey?: pulumi.Input<string | undefined>;
     /**
@@ -271,7 +273,7 @@ export interface AiclusterState {
      */
     autoUseCoupon?: pulumi.Input<boolean | undefined>;
     /**
-     * (Available since 1.284.0) The connection string of the AI cluster endpoint.
+     * (String, Available since 1.284.0) The connection string of the AI cluster endpoint.
      */
     connectionString?: pulumi.Input<string | undefined>;
     /**
@@ -283,7 +285,7 @@ export interface AiclusterState {
      */
     dbClusterId?: pulumi.Input<string | undefined>;
     /**
-     * The DB node class of the AI cluster.
+     * The DB node class of the AI cluster. The specification must be available in the target region and compatible with `modelName` and the GPU card type; otherwise, the request fails with `P_ILLEGAL_CUSTOM_SPEC`. For custom models, refer to `DescribeAvailableModels` and its `Items[].DBInstanceClass` field for the deployment specifications registered for the model.
      */
     dbNodeClass?: pulumi.Input<string | undefined>;
     /**
@@ -303,7 +305,7 @@ export interface AiclusterState {
      */
     modelName?: pulumi.Input<string | undefined>;
     /**
-     * The model type. Example: `public`.
+     * (String) The model type. Example: `public`.
      */
     modelType?: pulumi.Input<string | undefined>;
     /**
@@ -311,7 +313,9 @@ export interface AiclusterState {
      */
     payType?: pulumi.Input<string | undefined>;
     /**
-     * The subscription period.
+     * The subscription period type. It is required when `payType` is `Prepaid`. Supported values:
+     * - `Year`: Yearly subscription; `usedTime` is the number of years.
+     * - `Month`: Monthly subscription; `usedTime` is the number of months.
      */
     period?: pulumi.Input<string | undefined>;
     /**
@@ -327,11 +331,11 @@ export interface AiclusterState {
      */
     securityGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the AI cluster.
+     * (String) The status of the AI cluster.
      */
     status?: pulumi.Input<string | undefined>;
     /**
-     * The subscription duration.
+     * The subscription duration, in units of `period`. It is required when `payType` is `Prepaid`. The value must be an integer from `1` to `9` when `period` is `Month`, or from `1` to `3` when `period` is `Year`.
      */
     usedTime?: pulumi.Input<string | undefined>;
     /**
@@ -369,7 +373,7 @@ export interface AiclusterArgs {
      */
     dbClusterId?: pulumi.Input<string | undefined>;
     /**
-     * The DB node class of the AI cluster.
+     * The DB node class of the AI cluster. The specification must be available in the target region and compatible with `modelName` and the GPU card type; otherwise, the request fails with `P_ILLEGAL_CUSTOM_SPEC`. For custom models, refer to `DescribeAvailableModels` and its `Items[].DBInstanceClass` field for the deployment specifications registered for the model.
      */
     dbNodeClass: pulumi.Input<string>;
     /**
@@ -393,7 +397,9 @@ export interface AiclusterArgs {
      */
     payType: pulumi.Input<string>;
     /**
-     * The subscription period.
+     * The subscription period type. It is required when `payType` is `Prepaid`. Supported values:
+     * - `Year`: Yearly subscription; `usedTime` is the number of years.
+     * - `Month`: Monthly subscription; `usedTime` is the number of months.
      */
     period?: pulumi.Input<string | undefined>;
     /**
@@ -409,7 +415,7 @@ export interface AiclusterArgs {
      */
     securityGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The subscription duration.
+     * The subscription duration, in units of `period`. It is required when `payType` is `Prepaid`. The value must be an integer from `1` to `9` when `period` is `Month`, or from `1` to `3` when `period` is `Year`.
      */
     usedTime?: pulumi.Input<string | undefined>;
     /**

@@ -112,7 +112,7 @@ namespace Pulumi.AliCloud.CR
         public Output<string> ModuleName { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the Vpc Endpoint Linked Vpc.
+        /// (String) The status of the Vpc Endpoint Linked Vpc.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -236,7 +236,7 @@ namespace Pulumi.AliCloud.CR
         public Input<string>? ModuleName { get; set; }
 
         /// <summary>
-        /// The status of the Vpc Endpoint Linked Vpc.
+        /// (String) The status of the Vpc Endpoint Linked Vpc.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

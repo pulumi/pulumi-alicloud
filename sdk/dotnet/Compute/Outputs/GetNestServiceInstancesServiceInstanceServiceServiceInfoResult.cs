@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Compute.Outputs
     public sealed class GetNestServiceInstancesServiceInstanceServiceServiceInfoResult
     {
         /// <summary>
-        /// The image of the service.
+        /// (String) The image of the service.
         /// </summary>
         public readonly string Image;
         /// <summary>
-        /// The locale of the service.
+        /// (String) The locale of the service.
         /// </summary>
         public readonly string Locale;
         /// <summary>
-        /// The name of the service.
+        /// (String) The name of the service.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The short description of the service.
+        /// (String) The short description of the service.
         /// </summary>
         public readonly string ShortDescription;
 

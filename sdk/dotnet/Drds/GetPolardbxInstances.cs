@@ -145,13 +145,13 @@ namespace Pulumi.AliCloud.Drds
         public string? OutputFile { get; set; }
 
         /// <summary>
-        /// Number of the returned page. Valid values: 1 to `10000`. Default: `1`.
+        /// Number of the returned page. Valid values: `1` to `10000`. Default: `1`.
         /// </summary>
         [Input("pageNumber")]
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// Number of entries per page. Valid values: 1 to `1000`. Default: `100`.
+        /// Number of entries per page. Valid values: `1` to `1000`. Default: `100`.
         /// </summary>
         [Input("pageSize")]
         public int? PageSize { get; set; }
@@ -201,13 +201,13 @@ namespace Pulumi.AliCloud.Drds
         public Input<string>? OutputFile { get; set; }
 
         /// <summary>
-        /// Number of the returned page. Valid values: 1 to `10000`. Default: `1`.
+        /// Number of the returned page. Valid values: `1` to `10000`. Default: `1`.
         /// </summary>
         [Input("pageNumber")]
         public Input<int>? PageNumber { get; set; }
 
         /// <summary>
-        /// Number of entries per page. Valid values: 1 to `1000`. Default: `100`.
+        /// Number of entries per page. Valid values: `1` to `1000`. Default: `100`.
         /// </summary>
         [Input("pageSize")]
         public Input<int>? PageSize { get; set; }
@@ -236,7 +236,7 @@ namespace Pulumi.AliCloud.Drds
     {
         public readonly string? DescriptionRegex;
         /// <summary>
-        /// A list of PolarDB-X instance descriptions.
+        /// (List) A list of PolarDB-X instance descriptions.
         /// </summary>
         public readonly ImmutableArray<string> Descriptions;
         /// <summary>
@@ -245,18 +245,18 @@ namespace Pulumi.AliCloud.Drds
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// A list of PolarDB-X instances. Each element contains the following attributes:
+        /// A list of PolarDB-X instances.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetPolardbxInstancesInstanceResult> Instances;
         public readonly string? OutputFile;
         public readonly int? PageNumber;
         public readonly int? PageSize;
         /// <summary>
-        /// The ID of the resource group the instance belongs to.
+        /// (String) The ID of the resource group the instance belongs to.
         /// </summary>
         public readonly string? ResourceGroupId;
         /// <summary>
-        /// Status of the instance.
+        /// (String) Status of the instance.
         /// </summary>
         public readonly string? Status;
         /// <summary>

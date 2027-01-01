@@ -59,7 +59,7 @@ class GetServicesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of FC services ids.
+        (List) A list of FC services ids.
         """
         return pulumi.get(self, "ids")
 
@@ -72,7 +72,7 @@ class GetServicesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of FC services names.
+        (List) A list of FC services names.
         """
         return pulumi.get(self, "names")
 
@@ -85,7 +85,7 @@ class GetServicesResult:
     @pulumi.getter
     def services(self) -> Sequence['outputs.GetServicesServiceResult']:
         """
-        A list of FC services. Each element contains the following attributes:
+        A list of FC services.
         """
         return pulumi.get(self, "services")
 
@@ -110,6 +110,8 @@ def get_services(ids: Optional[Sequence[_builtins.str]] = None,
                  opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetServicesResult:
     """
     This data source provides the Function Compute services of the current Alibaba Cloud user.
+
+    > **NOTE:** Available since v1.17.0+.
 
     ## Example Usage
 
@@ -146,6 +148,8 @@ def get_services_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builti
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetServicesResult]:
     """
     This data source provides the Function Compute services of the current Alibaba Cloud user.
+
+    > **NOTE:** Available since v1.17.0+.
 
     ## Example Usage
 

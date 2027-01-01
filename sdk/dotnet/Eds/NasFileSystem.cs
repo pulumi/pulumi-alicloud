@@ -69,7 +69,7 @@ namespace Pulumi.AliCloud.Eds
     public partial class NasFileSystem : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The description of nas file system.
+        /// Description of the NAS file system.
         /// </summary>
         [Output("description")]
         public Output<string?> Description { get; private set; } = null!;
@@ -87,13 +87,16 @@ namespace Pulumi.AliCloud.Eds
         public Output<string> MountTargetDomain { get; private set; } = null!;
 
         /// <summary>
-        /// The name of nas file system.
+        /// Name of the NAS file system. The file name must follow these rules:
+        /// - Length: 2 to 128 English or Chinese characters.
+        /// - Must start with an uppercase or lowercase letter or a Chinese character, cannot start with http:// or https://.
+        /// - Can include numbers, underscores (_), or hyphens (-).
         /// </summary>
         [Output("nasFileSystemName")]
         public Output<string?> NasFileSystemName { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of office site.
+        /// Workspace ID.
         /// </summary>
         [Output("officeSiteId")]
         public Output<string> OfficeSiteId { get; private set; } = null!;
@@ -105,10 +108,16 @@ namespace Pulumi.AliCloud.Eds
         public Output<bool?> Reset { get; private set; } = null!;
 
         /// <summary>
-        /// The status of nas file system. Valid values: `Pending`, `Running`, `Stopped`,`Deleting`, `Deleted`, `Invalid`.
+        /// (String) The status of nas file system. Valid values: `Pending`, `Running`, `Stopped`,`Deleting`, `Deleted`, `Invalid`.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
+
+        /// <summary>
+        /// (String, Available since v2.8.0) The zone ID of the NAS file system.
+        /// </summary>
+        [Output("zoneId")]
+        public Output<string> ZoneId { get; private set; } = null!;
 
 
         /// <summary>
@@ -157,7 +166,7 @@ namespace Pulumi.AliCloud.Eds
     public sealed class NasFileSystemArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The description of nas file system.
+        /// Description of the NAS file system.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
@@ -175,13 +184,16 @@ namespace Pulumi.AliCloud.Eds
         public Input<string>? MountTargetDomain { get; set; }
 
         /// <summary>
-        /// The name of nas file system.
+        /// Name of the NAS file system. The file name must follow these rules:
+        /// - Length: 2 to 128 English or Chinese characters.
+        /// - Must start with an uppercase or lowercase letter or a Chinese character, cannot start with http:// or https://.
+        /// - Can include numbers, underscores (_), or hyphens (-).
         /// </summary>
         [Input("nasFileSystemName")]
         public Input<string>? NasFileSystemName { get; set; }
 
         /// <summary>
-        /// The ID of office site.
+        /// Workspace ID.
         /// </summary>
         [Input("officeSiteId", required: true)]
         public Input<string> OfficeSiteId { get; set; } = null!;
@@ -201,7 +213,7 @@ namespace Pulumi.AliCloud.Eds
     public sealed class NasFileSystemState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The description of nas file system.
+        /// Description of the NAS file system.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
@@ -219,13 +231,16 @@ namespace Pulumi.AliCloud.Eds
         public Input<string>? MountTargetDomain { get; set; }
 
         /// <summary>
-        /// The name of nas file system.
+        /// Name of the NAS file system. The file name must follow these rules:
+        /// - Length: 2 to 128 English or Chinese characters.
+        /// - Must start with an uppercase or lowercase letter or a Chinese character, cannot start with http:// or https://.
+        /// - Can include numbers, underscores (_), or hyphens (-).
         /// </summary>
         [Input("nasFileSystemName")]
         public Input<string>? NasFileSystemName { get; set; }
 
         /// <summary>
-        /// The ID of office site.
+        /// Workspace ID.
         /// </summary>
         [Input("officeSiteId")]
         public Input<string>? OfficeSiteId { get; set; }
@@ -237,10 +252,16 @@ namespace Pulumi.AliCloud.Eds
         public Input<bool>? Reset { get; set; }
 
         /// <summary>
-        /// The status of nas file system. Valid values: `Pending`, `Running`, `Stopped`,`Deleting`, `Deleted`, `Invalid`.
+        /// (String) The status of nas file system. Valid values: `Pending`, `Running`, `Stopped`,`Deleting`, `Deleted`, `Invalid`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
+
+        /// <summary>
+        /// (String, Available since v2.8.0) The zone ID of the NAS file system.
+        /// </summary>
+        [Input("zoneId")]
+        public Input<string>? ZoneId { get; set; }
 
         public NasFileSystemState()
         {

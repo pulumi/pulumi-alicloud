@@ -146,25 +146,25 @@ namespace Pulumi.AliCloud.BastionHost
 
         /// <summary>
         /// Specify the New Create User Mobile Phone Number of the International Domain Name. The Default Value Is the CN. Valid Values:
-        /// * CN: Mainland China (+86)
-        /// * HK: hong Kong, China (+852)
-        /// * MO: Macau, China (+853)
-        /// * TW: Taiwan, China (+886)
-        /// * RU: Russian (+7)
-        /// * SG: Singapore (+65)
-        /// * MY: malaysia (+60)
-        /// * ID: Indonesia (+62)
-        /// * DE: Germany (+49)
-        /// * AU: Australia (+61)
-        /// * US: United States (+1)
-        /// * AE: dubai (+971)
-        /// * JP: Japan (+81) Introducing the Long-Range
-        /// * GB: United Kingdom (+44)
-        /// * IN: India (+91)
-        /// * KR: South Korea (+82)
-        /// * PH: philippines (+63)
-        /// * CH: Switzerland (+41)
-        /// * SE: Sweden (+46)
+        /// * `CN`: Mainland China (+86)
+        /// * `HK`: hong Kong, China (+852)
+        /// * `MO`: Macau, China (+853)
+        /// * `TW`: Taiwan, China (+886)
+        /// * `RU`: Russian (+7)
+        /// * `SG`: Singapore (+65)
+        /// * `MY`: malaysia (+60)
+        /// * `ID`: Indonesia (+62)
+        /// * `DE`: Germany (+49)
+        /// * `AU`: Australia (+61)
+        /// * `US`: United States (+1)
+        /// * `AE`: dubai (+971)
+        /// * `JP`: Japan (+81) Introducing the Long-Range
+        /// * `GB`: United Kingdom (+44)
+        /// * `IN`: India (+91)
+        /// * `KR`: South Korea (+82)
+        /// * `PH`: philippines (+63)
+        /// * `CH`: Switzerland (+41)
+        /// * `SE`: Sweden (+46)
         /// </summary>
         [Output("mobileCountryCode")]
         public Output<string> MobileCountryCode { get; private set; } = null!;
@@ -177,10 +177,11 @@ namespace Pulumi.AliCloud.BastionHost
 
         /// <summary>
         /// Specify the New of the User That Created the Source. Valid Values:
-        /// * Local: Local User
-        /// * Ram: Ram User
+        /// * `Local`: Local User
+        /// * `Ram`: Ram User
         /// * AD: AD-authenticated User
         /// * LDAP: LDAP-authenticated User
+        /// 
         /// &gt; **NOTE:** From version 1.199.0, `Source` can be set to `AD`, `LDAP`.
         /// </summary>
         [Output("source")]
@@ -201,7 +202,7 @@ namespace Pulumi.AliCloud.BastionHost
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
-        /// The User ID.
+        /// (String) The User ID.
         /// </summary>
         [Output("userId")]
         public Output<string> UserId { get; private set; } = null!;
@@ -294,25 +295,25 @@ namespace Pulumi.AliCloud.BastionHost
 
         /// <summary>
         /// Specify the New Create User Mobile Phone Number of the International Domain Name. The Default Value Is the CN. Valid Values:
-        /// * CN: Mainland China (+86)
-        /// * HK: hong Kong, China (+852)
-        /// * MO: Macau, China (+853)
-        /// * TW: Taiwan, China (+886)
-        /// * RU: Russian (+7)
-        /// * SG: Singapore (+65)
-        /// * MY: malaysia (+60)
-        /// * ID: Indonesia (+62)
-        /// * DE: Germany (+49)
-        /// * AU: Australia (+61)
-        /// * US: United States (+1)
-        /// * AE: dubai (+971)
-        /// * JP: Japan (+81) Introducing the Long-Range
-        /// * GB: United Kingdom (+44)
-        /// * IN: India (+91)
-        /// * KR: South Korea (+82)
-        /// * PH: philippines (+63)
-        /// * CH: Switzerland (+41)
-        /// * SE: Sweden (+46)
+        /// * `CN`: Mainland China (+86)
+        /// * `HK`: hong Kong, China (+852)
+        /// * `MO`: Macau, China (+853)
+        /// * `TW`: Taiwan, China (+886)
+        /// * `RU`: Russian (+7)
+        /// * `SG`: Singapore (+65)
+        /// * `MY`: malaysia (+60)
+        /// * `ID`: Indonesia (+62)
+        /// * `DE`: Germany (+49)
+        /// * `AU`: Australia (+61)
+        /// * `US`: United States (+1)
+        /// * `AE`: dubai (+971)
+        /// * `JP`: Japan (+81) Introducing the Long-Range
+        /// * `GB`: United Kingdom (+44)
+        /// * `IN`: India (+91)
+        /// * `KR`: South Korea (+82)
+        /// * `PH`: philippines (+63)
+        /// * `CH`: Switzerland (+41)
+        /// * `SE`: Sweden (+46)
         /// </summary>
         [Input("mobileCountryCode")]
         public Input<string>? MobileCountryCode { get; set; }
@@ -335,10 +336,11 @@ namespace Pulumi.AliCloud.BastionHost
 
         /// <summary>
         /// Specify the New of the User That Created the Source. Valid Values:
-        /// * Local: Local User
-        /// * Ram: Ram User
+        /// * `Local`: Local User
+        /// * `Ram`: Ram User
         /// * AD: AD-authenticated User
         /// * LDAP: LDAP-authenticated User
+        /// 
         /// &gt; **NOTE:** From version 1.199.0, `Source` can be set to `AD`, `LDAP`.
         /// </summary>
         [Input("source", required: true)]
@@ -404,25 +406,25 @@ namespace Pulumi.AliCloud.BastionHost
 
         /// <summary>
         /// Specify the New Create User Mobile Phone Number of the International Domain Name. The Default Value Is the CN. Valid Values:
-        /// * CN: Mainland China (+86)
-        /// * HK: hong Kong, China (+852)
-        /// * MO: Macau, China (+853)
-        /// * TW: Taiwan, China (+886)
-        /// * RU: Russian (+7)
-        /// * SG: Singapore (+65)
-        /// * MY: malaysia (+60)
-        /// * ID: Indonesia (+62)
-        /// * DE: Germany (+49)
-        /// * AU: Australia (+61)
-        /// * US: United States (+1)
-        /// * AE: dubai (+971)
-        /// * JP: Japan (+81) Introducing the Long-Range
-        /// * GB: United Kingdom (+44)
-        /// * IN: India (+91)
-        /// * KR: South Korea (+82)
-        /// * PH: philippines (+63)
-        /// * CH: Switzerland (+41)
-        /// * SE: Sweden (+46)
+        /// * `CN`: Mainland China (+86)
+        /// * `HK`: hong Kong, China (+852)
+        /// * `MO`: Macau, China (+853)
+        /// * `TW`: Taiwan, China (+886)
+        /// * `RU`: Russian (+7)
+        /// * `SG`: Singapore (+65)
+        /// * `MY`: malaysia (+60)
+        /// * `ID`: Indonesia (+62)
+        /// * `DE`: Germany (+49)
+        /// * `AU`: Australia (+61)
+        /// * `US`: United States (+1)
+        /// * `AE`: dubai (+971)
+        /// * `JP`: Japan (+81) Introducing the Long-Range
+        /// * `GB`: United Kingdom (+44)
+        /// * `IN`: India (+91)
+        /// * `KR`: South Korea (+82)
+        /// * `PH`: philippines (+63)
+        /// * `CH`: Switzerland (+41)
+        /// * `SE`: Sweden (+46)
         /// </summary>
         [Input("mobileCountryCode")]
         public Input<string>? MobileCountryCode { get; set; }
@@ -445,10 +447,11 @@ namespace Pulumi.AliCloud.BastionHost
 
         /// <summary>
         /// Specify the New of the User That Created the Source. Valid Values:
-        /// * Local: Local User
-        /// * Ram: Ram User
+        /// * `Local`: Local User
+        /// * `Ram`: Ram User
         /// * AD: AD-authenticated User
         /// * LDAP: LDAP-authenticated User
+        /// 
         /// &gt; **NOTE:** From version 1.199.0, `Source` can be set to `AD`, `LDAP`.
         /// </summary>
         [Input("source")]
@@ -469,7 +472,7 @@ namespace Pulumi.AliCloud.BastionHost
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// The User ID.
+        /// (String) The User ID.
         /// </summary>
         [Input("userId")]
         public Input<string>? UserId { get; set; }

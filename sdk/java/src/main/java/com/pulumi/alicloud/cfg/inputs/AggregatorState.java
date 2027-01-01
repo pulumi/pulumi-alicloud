@@ -20,6 +20,7 @@ public final class AggregatorState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * The member accounts of the account group. See `aggregatorAccounts` below.
+     * 
      * &gt; **NOTE:** If `aggregatorType` is set to `CUSTOM`, `aggregatorAccounts` is required.
      * 
      */
@@ -28,6 +29,7 @@ public final class AggregatorState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return The member accounts of the account group. See `aggregatorAccounts` below.
+     * 
      * &gt; **NOTE:** If `aggregatorType` is set to `CUSTOM`, `aggregatorAccounts` is required.
      * 
      */
@@ -72,14 +74,14 @@ public final class AggregatorState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available since v1.262.0) The timestamp when the account group was created.
+     * (Int, Available since v1.262.0) The timestamp when the account group was created.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<Integer> createTime;
 
     /**
-     * @return (Available since v1.262.0) The timestamp when the account group was created.
+     * @return (Int, Available since v1.262.0) The timestamp when the account group was created.
      * 
      */
     public Optional<Output<Integer>> createTime() {
@@ -102,14 +104,18 @@ public final class AggregatorState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the attached folder. You can specify multiple folder IDs. Separate the IDs with commas (,). **NOTE:** If `aggregatorType` is set to `FOLDER`, `folderId` is required.
+     * The ID of the attached folder. You can specify multiple folder IDs. Separate the IDs with commas (,).
+     * 
+     * &gt; **NOTE:** If `aggregatorType` is set to `FOLDER`, `folderId` is required.
      * 
      */
     @Import(name="folderId")
     private @Nullable Output<String> folderId;
 
     /**
-     * @return The ID of the attached folder. You can specify multiple folder IDs. Separate the IDs with commas (,). **NOTE:** If `aggregatorType` is set to `FOLDER`, `folderId` is required.
+     * @return The ID of the attached folder. You can specify multiple folder IDs. Separate the IDs with commas (,).
+     * 
+     * &gt; **NOTE:** If `aggregatorType` is set to `FOLDER`, `folderId` is required.
      * 
      */
     public Optional<Output<String>> folderId() {
@@ -117,14 +123,14 @@ public final class AggregatorState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the account group.
+     * (String) The status of the account group.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the account group.
+     * @return (String) The status of the account group.
      * 
      */
     public Optional<Output<String>> status() {
@@ -163,6 +169,7 @@ public final class AggregatorState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param aggregatorAccounts The member accounts of the account group. See `aggregatorAccounts` below.
+         * 
          * &gt; **NOTE:** If `aggregatorType` is set to `CUSTOM`, `aggregatorAccounts` is required.
          * 
          * @return builder
@@ -175,6 +182,7 @@ public final class AggregatorState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param aggregatorAccounts The member accounts of the account group. See `aggregatorAccounts` below.
+         * 
          * &gt; **NOTE:** If `aggregatorType` is set to `CUSTOM`, `aggregatorAccounts` is required.
          * 
          * @return builder
@@ -186,6 +194,7 @@ public final class AggregatorState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param aggregatorAccounts The member accounts of the account group. See `aggregatorAccounts` below.
+         * 
          * &gt; **NOTE:** If `aggregatorType` is set to `CUSTOM`, `aggregatorAccounts` is required.
          * 
          * @return builder
@@ -244,7 +253,7 @@ public final class AggregatorState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime (Available since v1.262.0) The timestamp when the account group was created.
+         * @param createTime (Int, Available since v1.262.0) The timestamp when the account group was created.
          * 
          * @return builder
          * 
@@ -255,7 +264,7 @@ public final class AggregatorState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime (Available since v1.262.0) The timestamp when the account group was created.
+         * @param createTime (Int, Available since v1.262.0) The timestamp when the account group was created.
          * 
          * @return builder
          * 
@@ -286,7 +295,9 @@ public final class AggregatorState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param folderId The ID of the attached folder. You can specify multiple folder IDs. Separate the IDs with commas (,). **NOTE:** If `aggregatorType` is set to `FOLDER`, `folderId` is required.
+         * @param folderId The ID of the attached folder. You can specify multiple folder IDs. Separate the IDs with commas (,).
+         * 
+         * &gt; **NOTE:** If `aggregatorType` is set to `FOLDER`, `folderId` is required.
          * 
          * @return builder
          * 
@@ -297,7 +308,9 @@ public final class AggregatorState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param folderId The ID of the attached folder. You can specify multiple folder IDs. Separate the IDs with commas (,). **NOTE:** If `aggregatorType` is set to `FOLDER`, `folderId` is required.
+         * @param folderId The ID of the attached folder. You can specify multiple folder IDs. Separate the IDs with commas (,).
+         * 
+         * &gt; **NOTE:** If `aggregatorType` is set to `FOLDER`, `folderId` is required.
          * 
          * @return builder
          * 
@@ -307,7 +320,7 @@ public final class AggregatorState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the account group.
+         * @param status (String) The status of the account group.
          * 
          * @return builder
          * 
@@ -318,7 +331,7 @@ public final class AggregatorState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the account group.
+         * @param status (String) The status of the account group.
          * 
          * @return builder
          * 

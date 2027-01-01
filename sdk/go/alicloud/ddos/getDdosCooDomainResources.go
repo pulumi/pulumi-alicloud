@@ -63,7 +63,7 @@ type GetDdosCooDomainResourcesArgs struct {
 	InstanceIds []string `pulumi:"instanceIds"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
-	// Match the pattern.
+	// Match the pattern. Valid values: `fuzzy`, `exact`.
 	QueryDomainPattern *string `pulumi:"queryDomainPattern"`
 }
 
@@ -72,11 +72,11 @@ type GetDdosCooDomainResourcesResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id  string   `pulumi:"id"`
 	Ids []string `pulumi:"ids"`
-	// A list ID of instance that you want to associate.
+	// (List) A list ID of instance that you want to associate.
 	InstanceIds        []string `pulumi:"instanceIds"`
 	OutputFile         *string  `pulumi:"outputFile"`
 	QueryDomainPattern *string  `pulumi:"queryDomainPattern"`
-	// A list of Ddoscoo Domain Resources. Each element contains the following attributes:
+	// A list of Ddoscoo Domain Resources.
 	Resources []GetDdosCooDomainResourcesResource `pulumi:"resources"`
 }
 
@@ -93,7 +93,7 @@ type GetDdosCooDomainResourcesOutputArgs struct {
 	InstanceIds pulumi.StringArrayInput `pulumi:"instanceIds"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
-	// Match the pattern.
+	// Match the pattern. Valid values: `fuzzy`, `exact`.
 	QueryDomainPattern pulumi.StringPtrInput `pulumi:"queryDomainPattern"`
 }
 
@@ -125,7 +125,7 @@ func (o GetDdosCooDomainResourcesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDdosCooDomainResourcesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// A list ID of instance that you want to associate.
+// (List) A list ID of instance that you want to associate.
 func (o GetDdosCooDomainResourcesResultOutput) InstanceIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDdosCooDomainResourcesResult) []string { return v.InstanceIds }).(pulumi.StringArrayOutput)
 }
@@ -138,7 +138,7 @@ func (o GetDdosCooDomainResourcesResultOutput) QueryDomainPattern() pulumi.Strin
 	return o.ApplyT(func(v GetDdosCooDomainResourcesResult) *string { return v.QueryDomainPattern }).(pulumi.StringPtrOutput)
 }
 
-// A list of Ddoscoo Domain Resources. Each element contains the following attributes:
+// A list of Ddoscoo Domain Resources.
 func (o GetDdosCooDomainResourcesResultOutput) Resources() GetDdosCooDomainResourcesResourceArrayOutput {
 	return o.ApplyT(func(v GetDdosCooDomainResourcesResult) []GetDdosCooDomainResourcesResource { return v.Resources }).(GetDdosCooDomainResourcesResourceArrayOutput)
 }

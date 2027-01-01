@@ -137,7 +137,7 @@ export class EcsDiskAttachment extends pulumi.CustomResource {
      */
     declare public readonly deleteWithInstance: pulumi.Output<boolean | undefined>;
     /**
-     * The name of the cloud disk device.
+     * (String) The name of the cloud disk device.
      */
     declare public /*out*/ readonly device: pulumi.Output<string>;
     /**
@@ -211,7 +211,7 @@ export interface EcsDiskAttachmentState {
      */
     deleteWithInstance?: pulumi.Input<boolean | undefined>;
     /**
-     * The name of the cloud disk device.
+     * (String) The name of the cloud disk device.
      */
     device?: pulumi.Input<string | undefined>;
     /**

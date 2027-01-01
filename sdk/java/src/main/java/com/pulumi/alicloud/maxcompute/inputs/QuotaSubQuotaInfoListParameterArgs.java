@@ -19,14 +19,14 @@ public final class QuotaSubQuotaInfoListParameterArgs extends com.pulumi.resourc
     public static final QuotaSubQuotaInfoListParameterArgs Empty = new QuotaSubQuotaInfoListParameterArgs();
 
     /**
-     * Enable priority. Valid values: true/false, default: false
+     * Enable priority. Valid values: `true`/`false`, default: `false`
      * 
      */
     @Import(name="enablePriority")
     private @Nullable Output<Boolean> enablePriority;
 
     /**
-     * @return Enable priority. Valid values: true/false, default: false
+     * @return Enable priority. Valid values: `true`/`false`, default: `false`
      * 
      */
     public Optional<Output<Boolean>> enablePriority() {
@@ -34,14 +34,14 @@ public final class QuotaSubQuotaInfoListParameterArgs extends com.pulumi.resourc
     }
 
     /**
-     * Exclusive or not. Valid values: true/false, default: false
+     * Exclusive or not. Valid values: `true`/`false`, default: `false`
      * 
      */
     @Import(name="forceReservedMin")
     private @Nullable Output<Boolean> forceReservedMin;
 
     /**
-     * @return Exclusive or not. Valid values: true/false, default: false
+     * @return Exclusive or not. Valid values: `true`/`false`, default: `false`
      * 
      */
     public Optional<Output<Boolean>> forceReservedMin() {
@@ -87,14 +87,14 @@ public final class QuotaSubQuotaInfoListParameterArgs extends com.pulumi.resourc
     }
 
     /**
-     * Scheduling policy. Valid values: Fifo/Fair, default: Fifo
+     * Scheduling policy. Valid values: `Fifo`/`Fair`, default: `Fifo`
      * 
      */
     @Import(name="schedulerType")
     private @Nullable Output<String> schedulerType;
 
     /**
-     * @return Scheduling policy. Valid values: Fifo/Fair, default: Fifo
+     * @return Scheduling policy. Valid values: `Fifo`/`Fair`, default: `Fifo`
      * 
      */
     public Optional<Output<String>> schedulerType() {
@@ -102,7 +102,7 @@ public final class QuotaSubQuotaInfoListParameterArgs extends com.pulumi.resourc
     }
 
     /**
-     * Single job CU upper limit. Valid value: greater than or equal to 1
+     * Single job CU upper limit. Valid value: `greater` than or equal to 1
      * 
      * &gt; **NOTE:** -- If you want to not restrict SingleJobCuLimit, please make sure that this parameter is not included in the configuration at all. That is, do not configure SingleJobCuLimit to &#34;null&#34; or any other invalid value
      * 
@@ -111,7 +111,7 @@ public final class QuotaSubQuotaInfoListParameterArgs extends com.pulumi.resourc
     private @Nullable Output<Integer> singleJobCuLimit;
 
     /**
-     * @return Single job CU upper limit. Valid value: greater than or equal to 1
+     * @return Single job CU upper limit. Valid value: `greater` than or equal to 1
      * 
      * &gt; **NOTE:** -- If you want to not restrict SingleJobCuLimit, please make sure that this parameter is not included in the configuration at all. That is, do not configure SingleJobCuLimit to &#34;null&#34; or any other invalid value
      * 
@@ -150,7 +150,7 @@ public final class QuotaSubQuotaInfoListParameterArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param enablePriority Enable priority. Valid values: true/false, default: false
+         * @param enablePriority Enable priority. Valid values: `true`/`false`, default: `false`
          * 
          * @return builder
          * 
@@ -161,7 +161,7 @@ public final class QuotaSubQuotaInfoListParameterArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param enablePriority Enable priority. Valid values: true/false, default: false
+         * @param enablePriority Enable priority. Valid values: `true`/`false`, default: `false`
          * 
          * @return builder
          * 
@@ -171,7 +171,7 @@ public final class QuotaSubQuotaInfoListParameterArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param forceReservedMin Exclusive or not. Valid values: true/false, default: false
+         * @param forceReservedMin Exclusive or not. Valid values: `true`/`false`, default: `false`
          * 
          * @return builder
          * 
@@ -182,7 +182,7 @@ public final class QuotaSubQuotaInfoListParameterArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param forceReservedMin Exclusive or not. Valid values: true/false, default: false
+         * @param forceReservedMin Exclusive or not. Valid values: `true`/`false`, default: `false`
          * 
          * @return builder
          * 
@@ -242,7 +242,7 @@ public final class QuotaSubQuotaInfoListParameterArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param schedulerType Scheduling policy. Valid values: Fifo/Fair, default: Fifo
+         * @param schedulerType Scheduling policy. Valid values: `Fifo`/`Fair`, default: `Fifo`
          * 
          * @return builder
          * 
@@ -253,7 +253,7 @@ public final class QuotaSubQuotaInfoListParameterArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param schedulerType Scheduling policy. Valid values: Fifo/Fair, default: Fifo
+         * @param schedulerType Scheduling policy. Valid values: `Fifo`/`Fair`, default: `Fifo`
          * 
          * @return builder
          * 
@@ -263,7 +263,7 @@ public final class QuotaSubQuotaInfoListParameterArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param singleJobCuLimit Single job CU upper limit. Valid value: greater than or equal to 1
+         * @param singleJobCuLimit Single job CU upper limit. Valid value: `greater` than or equal to 1
          * 
          * &gt; **NOTE:** -- If you want to not restrict SingleJobCuLimit, please make sure that this parameter is not included in the configuration at all. That is, do not configure SingleJobCuLimit to &#34;null&#34; or any other invalid value
          * 
@@ -276,7 +276,7 @@ public final class QuotaSubQuotaInfoListParameterArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param singleJobCuLimit Single job CU upper limit. Valid value: greater than or equal to 1
+         * @param singleJobCuLimit Single job CU upper limit. Valid value: `greater` than or equal to 1
          * 
          * &gt; **NOTE:** -- If you want to not restrict SingleJobCuLimit, please make sure that this parameter is not included in the configuration at all. That is, do not configure SingleJobCuLimit to &#34;null&#34; or any other invalid value
          * 

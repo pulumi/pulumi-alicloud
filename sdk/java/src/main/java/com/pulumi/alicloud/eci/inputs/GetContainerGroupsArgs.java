@@ -65,14 +65,14 @@ public final class GetContainerGroupsArgs extends com.pulumi.resources.InvokeArg
     }
 
     /**
-     * The maximum number of resources returned in the response. Default value is `20`. Maximum value: `20`. The number of returned results is no greater than the specified number.
+     * The maximum number of resources returned in the response. Default value: `20`. Maximum value: `20`. The number of returned results is no greater than the specified number.
      * 
      */
     @Import(name="limit")
     private @Nullable Output<Integer> limit;
 
     /**
-     * @return The maximum number of resources returned in the response. Default value is `20`. Maximum value: `20`. The number of returned results is no greater than the specified number.
+     * @return The maximum number of resources returned in the response. Default value: `20`. Maximum value: `20`. The number of returned results is no greater than the specified number.
      * 
      */
     public Optional<Output<Integer>> limit() {
@@ -125,23 +125,31 @@ public final class GetContainerGroupsArgs extends com.pulumi.resources.InvokeArg
     }
 
     /**
-     * The status list. For more information, see the description of ContainerGroup arrays.
+     * The status list. For more information, see the description of ContainerGroup arrays. Valid values: `Pending`, `Running`, `ScheduleFailed`, `Scheduling`, `Succeeded`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status list. For more information, see the description of ContainerGroup arrays.
+     * @return The status list. For more information, see the description of ContainerGroup arrays. Valid values: `Pending`, `Running`, `ScheduleFailed`, `Scheduling`, `Succeeded`.
      * 
      */
     public Optional<Output<String>> status() {
         return Optional.ofNullable(this.status);
     }
 
+    /**
+     * A mapping of tags to assign to the resource.
+     * 
+     */
     @Import(name="tags")
     private @Nullable Output<Map<String,String>> tags;
 
+    /**
+     * @return A mapping of tags to assign to the resource.
+     * 
+     */
     public Optional<Output<Map<String,String>>> tags() {
         return Optional.ofNullable(this.tags);
     }
@@ -161,9 +169,17 @@ public final class GetContainerGroupsArgs extends com.pulumi.resources.InvokeArg
         return Optional.ofNullable(this.vswitchId);
     }
 
+    /**
+     * Whether to return container group events.
+     * 
+     */
     @Import(name="withEvent")
     private @Nullable Output<Boolean> withEvent;
 
+    /**
+     * @return Whether to return container group events.
+     * 
+     */
     public Optional<Output<Boolean>> withEvent() {
         return Optional.ofNullable(this.withEvent);
     }
@@ -292,7 +308,7 @@ public final class GetContainerGroupsArgs extends com.pulumi.resources.InvokeArg
         }
 
         /**
-         * @param limit The maximum number of resources returned in the response. Default value is `20`. Maximum value: `20`. The number of returned results is no greater than the specified number.
+         * @param limit The maximum number of resources returned in the response. Default value: `20`. Maximum value: `20`. The number of returned results is no greater than the specified number.
          * 
          * @return builder
          * 
@@ -303,7 +319,7 @@ public final class GetContainerGroupsArgs extends com.pulumi.resources.InvokeArg
         }
 
         /**
-         * @param limit The maximum number of resources returned in the response. Default value is `20`. Maximum value: `20`. The number of returned results is no greater than the specified number.
+         * @param limit The maximum number of resources returned in the response. Default value: `20`. Maximum value: `20`. The number of returned results is no greater than the specified number.
          * 
          * @return builder
          * 
@@ -376,7 +392,7 @@ public final class GetContainerGroupsArgs extends com.pulumi.resources.InvokeArg
         }
 
         /**
-         * @param status The status list. For more information, see the description of ContainerGroup arrays.
+         * @param status The status list. For more information, see the description of ContainerGroup arrays. Valid values: `Pending`, `Running`, `ScheduleFailed`, `Scheduling`, `Succeeded`.
          * 
          * @return builder
          * 
@@ -387,7 +403,7 @@ public final class GetContainerGroupsArgs extends com.pulumi.resources.InvokeArg
         }
 
         /**
-         * @param status The status list. For more information, see the description of ContainerGroup arrays.
+         * @param status The status list. For more information, see the description of ContainerGroup arrays. Valid values: `Pending`, `Running`, `ScheduleFailed`, `Scheduling`, `Succeeded`.
          * 
          * @return builder
          * 
@@ -396,11 +412,23 @@ public final class GetContainerGroupsArgs extends com.pulumi.resources.InvokeArg
             return status(Output.of(status));
         }
 
+        /**
+         * @param tags A mapping of tags to assign to the resource.
+         * 
+         * @return builder
+         * 
+         */
         public Builder tags(@Nullable Output<Map<String,String>> tags) {
             $.tags = tags;
             return this;
         }
 
+        /**
+         * @param tags A mapping of tags to assign to the resource.
+         * 
+         * @return builder
+         * 
+         */
         public Builder tags(Map<String,String> tags) {
             return tags(Output.of(tags));
         }
@@ -426,11 +454,23 @@ public final class GetContainerGroupsArgs extends com.pulumi.resources.InvokeArg
             return vswitchId(Output.of(vswitchId));
         }
 
+        /**
+         * @param withEvent Whether to return container group events.
+         * 
+         * @return builder
+         * 
+         */
         public Builder withEvent(@Nullable Output<Boolean> withEvent) {
             $.withEvent = withEvent;
             return this;
         }
 
+        /**
+         * @param withEvent Whether to return container group events.
+         * 
+         * @return builder
+         * 
+         */
         public Builder withEvent(Boolean withEvent) {
             return withEvent(Output.of(withEvent));
         }

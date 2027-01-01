@@ -23,14 +23,14 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
     public static final ServerlessKubernetesArgs Empty = new ServerlessKubernetesArgs();
 
     /**
-     * You can specific network plugin, log component, ingress component and so on. See `addons` below. Only works for **Create** Operation, use resource csKubernetesAddon to manage addons if cluster is created. **Note: The parameter is immutable after resource creation.**
+     * You can specific network plugin, log component, ingress component and so on. See `addons` below. Only works for **Create** Operation, use resource `csKubernetesAddon` to manage addons if cluster is created. **Note: The parameter is immutable after resource creation.**
      * 
      */
     @Import(name="addons")
     private @Nullable Output<List<ServerlessKubernetesAddonArgs>> addons;
 
     /**
-     * @return You can specific network plugin, log component, ingress component and so on. See `addons` below. Only works for **Create** Operation, use resource csKubernetesAddon to manage addons if cluster is created. **Note: The parameter is immutable after resource creation.**
+     * @return You can specific network plugin, log component, ingress component and so on. See `addons` below. Only works for **Create** Operation, use resource `csKubernetesAddon` to manage addons if cluster is created. **Note: The parameter is immutable after resource creation.**
      * 
      */
     public Optional<Output<List<ServerlessKubernetesAddonArgs>>> addons() {
@@ -38,7 +38,7 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
+     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the `certificate_authority.client_cert` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
      * 
      * @deprecated Field &#39;client_cert&#39; has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource &#39;alicloud_cs_cluster_credential&#39; is recommended to manage cluster&#39;s kubeconfig, you can also save the &#39;certificate_authority.client_cert&#39; attribute content of new DataSource &#39;alicloud_cs_cluster_credential&#39; to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
      * 
@@ -48,7 +48,7 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
     private @Nullable Output<String> clientCert;
 
     /**
-     * @return From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
+     * @return From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the `certificate_authority.client_cert` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
      * 
      * @deprecated Field &#39;client_cert&#39; has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource &#39;alicloud_cs_cluster_credential&#39; is recommended to manage cluster&#39;s kubeconfig, you can also save the &#39;certificate_authority.client_cert&#39; attribute content of new DataSource &#39;alicloud_cs_cluster_credential&#39; to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
      * 
@@ -59,7 +59,7 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
+     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the `certificate_authority.client_key` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
      * 
      * @deprecated Field &#39;client_key&#39; has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource &#39;alicloud_cs_cluster_credential&#39; is recommended to manage cluster&#39;s kubeconfig, you can also save the &#39;certificate_authority.client_key&#39; attribute content of new DataSource &#39;alicloud_cs_cluster_credential&#39; to an appropriate path(like ~/.kube/client-key.pem) for replace it.
      * 
@@ -69,7 +69,7 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
     private @Nullable Output<String> clientKey;
 
     /**
-     * @return From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
+     * @return From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the `certificate_authority.client_key` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
      * 
      * @deprecated Field &#39;client_key&#39; has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource &#39;alicloud_cs_cluster_credential&#39; is recommended to manage cluster&#39;s kubeconfig, you can also save the &#39;certificate_authority.client_key&#39; attribute content of new DataSource &#39;alicloud_cs_cluster_credential&#39; to an appropriate path(like ~/.kube/client-key.pem) for replace it.
      * 
@@ -80,7 +80,7 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the certificate_authority.cluster_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
+     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the `certificate_authority.cluster_cert` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
      * 
      * @deprecated Field &#39;cluster_ca_cert&#39; has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource &#39;alicloud_cs_cluster_credential&#39; is recommended to manage cluster&#39;s kubeconfig, you can also save the &#39;certificate_authority.cluster_cert&#39; attribute content of new DataSource &#39;alicloud_cs_cluster_credential&#39; to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
      * 
@@ -90,7 +90,7 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
     private @Nullable Output<String> clusterCaCert;
 
     /**
-     * @return From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the certificate_authority.cluster_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
+     * @return From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the `certificate_authority.cluster_cert` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
      * 
      * @deprecated Field &#39;cluster_ca_cert&#39; has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource &#39;alicloud_cs_cluster_credential&#39; is recommended to manage cluster&#39;s kubeconfig, you can also save the &#39;certificate_authority.cluster_cert&#39; attribute content of new DataSource &#39;alicloud_cs_cluster_credential&#39; to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
      * 
@@ -102,8 +102,8 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
 
     /**
      * The cluster specifications of serverless kubernetes cluster, which can be empty. Valid values:
-     * - ack.standard: Standard serverless clusters.
-     * - ack.pro.small: Professional serverless clusters.
+     * - `ack.standard`: Standard serverless clusters.
+     * - `ack.pro.small`: Professional serverless clusters.
      * 
      */
     @Import(name="clusterSpec")
@@ -111,8 +111,8 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
 
     /**
      * @return The cluster specifications of serverless kubernetes cluster, which can be empty. Valid values:
-     * - ack.standard: Standard serverless clusters.
-     * - ack.pro.small: Professional serverless clusters.
+     * - `ack.standard`: Standard serverless clusters.
+     * - `ack.pro.small`: Professional serverless clusters.
      * 
      */
     public Optional<Output<String>> clusterSpec() {
@@ -121,6 +121,7 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
 
     /**
      * Customize the certificate SAN, multiple IP or domain names are separated by English commas (,).
+     * 
      * &gt; **NOTE:** Make sure you have specified all certificate SANs before updating. Updating this field will lead APIServer to restart.
      * 
      */
@@ -129,6 +130,7 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
 
     /**
      * @return Customize the certificate SAN, multiple IP or domain names are separated by English commas (,).
+     * 
      * &gt; **NOTE:** Make sure you have specified all certificate SANs before updating. Updating this field will lead APIServer to restart.
      * 
      */
@@ -152,18 +154,14 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Whether enable the deletion protection or not.
-     * - true: Enable deletion protection.
-     * - false: Disable deletion protection.
+     * Whether enable the deletion protection or not. Default Value: `false`.
      * 
      */
     @Import(name="deletionProtection")
     private @Nullable Output<Boolean> deletionProtection;
 
     /**
-     * @return Whether enable the deletion protection or not.
-     * - true: Enable deletion protection.
-     * - false: Disable deletion protection.
+     * @return Whether enable the deletion protection or not. Default Value: `false`.
      * 
      */
     public Optional<Output<Boolean>> deletionProtection() {
@@ -172,7 +170,8 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
 
     /**
      * Whether to disable encryption for Kubernetes Secrets. Default value is `false`. Set to `true` to disable encryption.
-     * &gt; **Note:** When enabling encryption, you must explicitly set `disableEncryption = false` along with `encryptionProviderKey`. When disabling encryption, you only need to set `disableEncryption = true`, and the `encryptionProviderKey` will be ignored.
+     * 
+     * &gt; **NOTE:** When enabling encryption, you must explicitly set `disableEncryption = false` along with `encryptionProviderKey`. When disabling encryption, you only need to set `disableEncryption = true`, and the `encryptionProviderKey` will be ignored.
      * 
      */
     @Import(name="disableEncryption")
@@ -180,7 +179,8 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
 
     /**
      * @return Whether to disable encryption for Kubernetes Secrets. Default value is `false`. Set to `true` to disable encryption.
-     * &gt; **Note:** When enabling encryption, you must explicitly set `disableEncryption = false` along with `encryptionProviderKey`. When disabling encryption, you only need to set `disableEncryption = true`, and the `encryptionProviderKey` will be ignored.
+     * 
+     * &gt; **NOTE:** When enabling encryption, you must explicitly set `disableEncryption = false` along with `encryptionProviderKey`. When disabling encryption, you only need to set `disableEncryption = true`, and the `encryptionProviderKey` will be ignored.
      * 
      */
     public Optional<Output<Boolean>> disableEncryption() {
@@ -204,7 +204,8 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
 
     /**
      * The ID of the Key Management Service (KMS) key that is used to encrypt Kubernetes Secrets.
-     * &gt; **Note:** To enable encryption, you must specify both `encryptionProviderKey` and `disableEncryption = false`. When `disableEncryption` is set to `true`, changes to `encryptionProviderKey` will be ignored.
+     * 
+     * &gt; **NOTE:** To enable encryption, you must specify both `encryptionProviderKey` and `disableEncryption = false`. When `disableEncryption` is set to `true`, changes to `encryptionProviderKey` will be ignored.
      * 
      */
     @Import(name="encryptionProviderKey")
@@ -212,7 +213,8 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
 
     /**
      * @return The ID of the Key Management Service (KMS) key that is used to encrypt Kubernetes Secrets.
-     * &gt; **Note:** To enable encryption, you must specify both `encryptionProviderKey` and `disableEncryption = false`. When `disableEncryption` is set to `true`, changes to `encryptionProviderKey` will be ignored.
+     * 
+     * &gt; **NOTE:** To enable encryption, you must specify both `encryptionProviderKey` and `disableEncryption = false`. When `disableEncryption` is set to `true`, changes to `encryptionProviderKey` will be ignored.
      * 
      */
     public Optional<Output<String>> encryptionProviderKey() {
@@ -220,14 +222,14 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Whether to create internet eip for API Server. Default to false. Only works for **Create** Operation.
+     * Whether to create internet eip for API Server. Default to `false`. Only works for **Create** Operation.
      * 
      */
     @Import(name="endpointPublicAccessEnabled")
     private @Nullable Output<Boolean> endpointPublicAccessEnabled;
 
     /**
-     * @return Whether to create internet eip for API Server. Default to false. Only works for **Create** Operation.
+     * @return Whether to create internet eip for API Server. Default to `false`. Only works for **Create** Operation.
      * 
      */
     public Optional<Output<Boolean>> endpointPublicAccessEnabled() {
@@ -235,7 +237,7 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The path of kube config, like ~/.kube/config. Please use the attribute outputFile of new DataSource `alicloud.cs.getClusterCredential` to replace it.
+     * The path of kube config, like ~/.kube/config. Please use the attribute `outputFile` of new DataSource `alicloud.cs.getClusterCredential` to replace it.
      * 
      * @deprecated Field &#39;kube_config&#39; has been deprecated from provider version 1.187.0. Please use the attribute &#39;output_file&#39; of new DataSource &#39;alicloud_cs_cluster_credential&#39; to replace it.
      * 
@@ -245,7 +247,7 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
     private @Nullable Output<String> kubeConfig;
 
     /**
-     * @return The path of kube config, like ~/.kube/config. Please use the attribute outputFile of new DataSource `alicloud.cs.getClusterCredential` to replace it.
+     * @return The path of kube config, like ~/.kube/config. Please use the attribute `outputFile` of new DataSource `alicloud.cs.getClusterCredential` to replace it.
      * 
      * @deprecated Field &#39;kube_config&#39; has been deprecated from provider version 1.187.0. Please use the attribute &#39;output_file&#39; of new DataSource &#39;alicloud_cs_cluster_credential&#39; to replace it.
      * 
@@ -256,7 +258,7 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The cluster api server load balance instance specification, default `slb.s2.small`. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation.
+     * The cluster api server load balance instance specification, default `slb.s2.small`. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation. Valid values: `slb.s1.small`, `slb.s2.small`, `slb.s2.medium`, `slb.s3.small`, `slb.s3.medium`, `slb.s3.large`.
      * 
      * @deprecated Field &#39;load_balancer_spec&#39; has been deprecated from provider version 1.229.1. The load balancer has been changed to PayByCLCU so that the spec is no need anymore.
      * 
@@ -266,7 +268,7 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
     private @Nullable Output<String> loadBalancerSpec;
 
     /**
-     * @return The cluster api server load balance instance specification, default `slb.s2.small`. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation.
+     * @return The cluster api server load balance instance specification, default `slb.s2.small`. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation. Valid values: `slb.s1.small`, `slb.s2.small`, `slb.s2.medium`, `slb.s3.small`, `slb.s3.medium`, `slb.s3.large`.
      * 
      * @deprecated Field &#39;load_balancer_spec&#39; has been deprecated from provider version 1.229.1. The load balancer has been changed to PayByCLCU so that the spec is no need anymore.
      * 
@@ -277,7 +279,7 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Enable log service, Valid value `SLS`. Only works for **Create** Operation.
+     * Enable log service, Valid value `SLS`. Only works for **Create** Operation. Default Value: `SLS`.
      * 
      * @deprecated Field &#39;logging_type&#39; has been deprecated from provider version 1.229.1. Please use addons `alibaba-log-controller` to enable logging.
      * 
@@ -287,7 +289,7 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
     private @Nullable Output<String> loggingType;
 
     /**
-     * @return Enable log service, Valid value `SLS`. Only works for **Create** Operation.
+     * @return Enable log service, Valid value `SLS`. Only works for **Create** Operation. Default Value: `SLS`.
      * 
      * @deprecated Field &#39;logging_type&#39; has been deprecated from provider version 1.229.1. Please use addons `alibaba-log-controller` to enable logging.
      * 
@@ -328,14 +330,14 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The kubernetes cluster name&#39;s prefix. It is conflict with `name`. If it is specified, terraform will using it to build the only cluster name. Default to &#34;Terraform-Creation&#34;.
+     * The kubernetes cluster name&#39;s prefix. It is conflict with `name`. If it is specified, terraform will using it to build the only cluster name. Default to `Terraform-Creation`.
      * 
      */
     @Import(name="namePrefix")
     private @Nullable Output<String> namePrefix;
 
     /**
-     * @return The kubernetes cluster name&#39;s prefix. It is conflict with `name`. If it is specified, terraform will using it to build the only cluster name. Default to &#34;Terraform-Creation&#34;.
+     * @return The kubernetes cluster name&#39;s prefix. It is conflict with `name`. If it is specified, terraform will using it to build the only cluster name. Default to `Terraform-Creation`.
      * 
      */
     public Optional<Output<String>> namePrefix() {
@@ -360,7 +362,7 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
     /**
      * The cluster automatic operation policy. See `operationPolicy` below.
      * 
-     * *Removed params*
+     * The following arguments have been removed since v1.229.1: `vswitchId`, `createV2Cluster`, and `forceUpdate`. Use `vswitchIds` instead of `vswitchId`.
      * 
      */
     @Import(name="operationPolicy")
@@ -369,7 +371,7 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
     /**
      * @return The cluster automatic operation policy. See `operationPolicy` below.
      * 
-     * *Removed params*
+     * The following arguments have been removed since v1.229.1: `vswitchId`, `createV2Cluster`, and `forceUpdate`. Use `vswitchIds` instead of `vswitchId`.
      * 
      */
     public Optional<Output<ServerlessKubernetesOperationPolicyArgs>> operationPolicy() {
@@ -377,7 +379,7 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Has been deprecated from provider version 1.123.1. `PrivateZone` is used as the enumeration value of `serviceDiscoveryTypes`.
+     * Has been deprecated from provider version 1.123.1. `PrivateZone` is used as the enumeration value of `serviceDiscoveryTypes`. This parameter conflicts with `serviceDiscoveryTypes`.
      * 
      * @deprecated Field &#39;private_zone&#39; has been deprecated from provider version 1.123.1. New field &#39;service_discovery_types&#39; replace it.
      * 
@@ -387,7 +389,7 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
     private @Nullable Output<Boolean> privateZone;
 
     /**
-     * @return Has been deprecated from provider version 1.123.1. `PrivateZone` is used as the enumeration value of `serviceDiscoveryTypes`.
+     * @return Has been deprecated from provider version 1.123.1. `PrivateZone` is used as the enumeration value of `serviceDiscoveryTypes`. This parameter conflicts with `serviceDiscoveryTypes`.
      * 
      * @deprecated Field &#39;private_zone&#39; has been deprecated from provider version 1.123.1. New field &#39;service_discovery_types&#39; replace it.
      * 
@@ -458,14 +460,14 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Service discovery type. Only works for **Create** Operation. If the value is empty, it means that service discovery is not enabled. Valid values are `CoreDNS` and `PrivateZone`.
+     * Service discovery type. Only works for **Create** Operation. If the value is empty, it means that service discovery is not enabled. Valid values are `CoreDNS` and `PrivateZone`. This parameter conflicts with `privateZone`.
      * 
      */
     @Import(name="serviceDiscoveryTypes")
     private @Nullable Output<List<String>> serviceDiscoveryTypes;
 
     /**
-     * @return Service discovery type. Only works for **Create** Operation. If the value is empty, it means that service discovery is not enabled. Valid values are `CoreDNS` and `PrivateZone`.
+     * @return Service discovery type. Only works for **Create** Operation. If the value is empty, it means that service discovery is not enabled. Valid values are `CoreDNS` and `PrivateZone`. This parameter conflicts with `privateZone`.
      * 
      */
     public Optional<Output<List<String>>> serviceDiscoveryTypes() {
@@ -524,14 +526,14 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Desired Kubernetes version. If you do not specify a value, the latest available version at resource creation is used.  Do not specify if cluster auto upgrade is enabled, see clusterAutoUpgrade for more information.
+     * Desired Kubernetes version. If you do not specify a value, the latest available version at resource creation is used.  Do not specify if cluster auto upgrade is enabled, see `clusterAutoUpgrade` for more information.
      * 
      */
     @Import(name="version")
     private @Nullable Output<String> version;
 
     /**
-     * @return Desired Kubernetes version. If you do not specify a value, the latest available version at resource creation is used.  Do not specify if cluster auto upgrade is enabled, see clusterAutoUpgrade for more information.
+     * @return Desired Kubernetes version. If you do not specify a value, the latest available version at resource creation is used.  Do not specify if cluster auto upgrade is enabled, see `clusterAutoUpgrade` for more information.
      * 
      */
     public Optional<Output<String>> version() {
@@ -539,14 +541,14 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The vpc where new kubernetes cluster will be located. Specify one vpc&#39;s id, if it is not specified, a new VPC will be built.
+     * The vpc where new kubernetes cluster will be located. Specify one vpc&#39;s id, if it is not specified, a new VPC will be built. It conflicts with `zoneId`.
      * 
      */
     @Import(name="vpcId")
     private @Nullable Output<String> vpcId;
 
     /**
-     * @return The vpc where new kubernetes cluster will be located. Specify one vpc&#39;s id, if it is not specified, a new VPC will be built.
+     * @return The vpc where new kubernetes cluster will be located. Specify one vpc&#39;s id, if it is not specified, a new VPC will be built. It conflicts with `zoneId`.
      * 
      */
     public Optional<Output<String>> vpcId() {
@@ -554,14 +556,14 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The vswitches where new kubernetes cluster will be located.
+     * The vswitches where new kubernetes cluster will be located. It conflicts with `zoneId`.
      * 
      */
     @Import(name="vswitchIds")
     private @Nullable Output<List<String>> vswitchIds;
 
     /**
-     * @return The vswitches where new kubernetes cluster will be located.
+     * @return The vswitches where new kubernetes cluster will be located. It conflicts with `zoneId`.
      * 
      */
     public Optional<Output<List<String>>> vswitchIds() {
@@ -569,14 +571,14 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * When creating a cluster using automatic VPC creation, you need to specify the zone where the VPC is located. Only works for **Create** Operation.
+     * When creating a cluster using automatic VPC creation, you need to specify the zone where the VPC is located. Only works for **Create** Operation. It conflicts with `vpcId` and `vswitchIds`.
      * 
      */
     @Import(name="zoneId")
     private @Nullable Output<String> zoneId;
 
     /**
-     * @return When creating a cluster using automatic VPC creation, you need to specify the zone where the VPC is located. Only works for **Create** Operation.
+     * @return When creating a cluster using automatic VPC creation, you need to specify the zone where the VPC is located. Only works for **Create** Operation. It conflicts with `vpcId` and `vswitchIds`.
      * 
      */
     public Optional<Output<String>> zoneId() {
@@ -640,7 +642,7 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param addons You can specific network plugin, log component, ingress component and so on. See `addons` below. Only works for **Create** Operation, use resource csKubernetesAddon to manage addons if cluster is created. **Note: The parameter is immutable after resource creation.**
+         * @param addons You can specific network plugin, log component, ingress component and so on. See `addons` below. Only works for **Create** Operation, use resource `csKubernetesAddon` to manage addons if cluster is created. **Note: The parameter is immutable after resource creation.**
          * 
          * @return builder
          * 
@@ -651,7 +653,7 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param addons You can specific network plugin, log component, ingress component and so on. See `addons` below. Only works for **Create** Operation, use resource csKubernetesAddon to manage addons if cluster is created. **Note: The parameter is immutable after resource creation.**
+         * @param addons You can specific network plugin, log component, ingress component and so on. See `addons` below. Only works for **Create** Operation, use resource `csKubernetesAddon` to manage addons if cluster is created. **Note: The parameter is immutable after resource creation.**
          * 
          * @return builder
          * 
@@ -661,7 +663,7 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param addons You can specific network plugin, log component, ingress component and so on. See `addons` below. Only works for **Create** Operation, use resource csKubernetesAddon to manage addons if cluster is created. **Note: The parameter is immutable after resource creation.**
+         * @param addons You can specific network plugin, log component, ingress component and so on. See `addons` below. Only works for **Create** Operation, use resource `csKubernetesAddon` to manage addons if cluster is created. **Note: The parameter is immutable after resource creation.**
          * 
          * @return builder
          * 
@@ -671,7 +673,7 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param clientCert From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
+         * @param clientCert From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the `certificate_authority.client_cert` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
          * 
          * @return builder
          * 
@@ -685,7 +687,7 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param clientCert From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
+         * @param clientCert From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the `certificate_authority.client_cert` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
          * 
          * @return builder
          * 
@@ -698,7 +700,7 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param clientKey From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
+         * @param clientKey From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the `certificate_authority.client_key` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
          * 
          * @return builder
          * 
@@ -712,7 +714,7 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param clientKey From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
+         * @param clientKey From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the `certificate_authority.client_key` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
          * 
          * @return builder
          * 
@@ -725,7 +727,7 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param clusterCaCert From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the certificate_authority.cluster_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
+         * @param clusterCaCert From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the `certificate_authority.cluster_cert` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
          * 
          * @return builder
          * 
@@ -739,7 +741,7 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param clusterCaCert From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the certificate_authority.cluster_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
+         * @param clusterCaCert From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the `certificate_authority.cluster_cert` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
          * 
          * @return builder
          * 
@@ -753,8 +755,8 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
 
         /**
          * @param clusterSpec The cluster specifications of serverless kubernetes cluster, which can be empty. Valid values:
-         * - ack.standard: Standard serverless clusters.
-         * - ack.pro.small: Professional serverless clusters.
+         * - `ack.standard`: Standard serverless clusters.
+         * - `ack.pro.small`: Professional serverless clusters.
          * 
          * @return builder
          * 
@@ -766,8 +768,8 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
 
         /**
          * @param clusterSpec The cluster specifications of serverless kubernetes cluster, which can be empty. Valid values:
-         * - ack.standard: Standard serverless clusters.
-         * - ack.pro.small: Professional serverless clusters.
+         * - `ack.standard`: Standard serverless clusters.
+         * - `ack.pro.small`: Professional serverless clusters.
          * 
          * @return builder
          * 
@@ -778,6 +780,7 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
 
         /**
          * @param customSan Customize the certificate SAN, multiple IP or domain names are separated by English commas (,).
+         * 
          * &gt; **NOTE:** Make sure you have specified all certificate SANs before updating. Updating this field will lead APIServer to restart.
          * 
          * @return builder
@@ -790,6 +793,7 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
 
         /**
          * @param customSan Customize the certificate SAN, multiple IP or domain names are separated by English commas (,).
+         * 
          * &gt; **NOTE:** Make sure you have specified all certificate SANs before updating. Updating this field will lead APIServer to restart.
          * 
          * @return builder
@@ -831,9 +835,7 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param deletionProtection Whether enable the deletion protection or not.
-         * - true: Enable deletion protection.
-         * - false: Disable deletion protection.
+         * @param deletionProtection Whether enable the deletion protection or not. Default Value: `false`.
          * 
          * @return builder
          * 
@@ -844,9 +846,7 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param deletionProtection Whether enable the deletion protection or not.
-         * - true: Enable deletion protection.
-         * - false: Disable deletion protection.
+         * @param deletionProtection Whether enable the deletion protection or not. Default Value: `false`.
          * 
          * @return builder
          * 
@@ -857,7 +857,8 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
 
         /**
          * @param disableEncryption Whether to disable encryption for Kubernetes Secrets. Default value is `false`. Set to `true` to disable encryption.
-         * &gt; **Note:** When enabling encryption, you must explicitly set `disableEncryption = false` along with `encryptionProviderKey`. When disabling encryption, you only need to set `disableEncryption = true`, and the `encryptionProviderKey` will be ignored.
+         * 
+         * &gt; **NOTE:** When enabling encryption, you must explicitly set `disableEncryption = false` along with `encryptionProviderKey`. When disabling encryption, you only need to set `disableEncryption = true`, and the `encryptionProviderKey` will be ignored.
          * 
          * @return builder
          * 
@@ -869,7 +870,8 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
 
         /**
          * @param disableEncryption Whether to disable encryption for Kubernetes Secrets. Default value is `false`. Set to `true` to disable encryption.
-         * &gt; **Note:** When enabling encryption, you must explicitly set `disableEncryption = false` along with `encryptionProviderKey`. When disabling encryption, you only need to set `disableEncryption = true`, and the `encryptionProviderKey` will be ignored.
+         * 
+         * &gt; **NOTE:** When enabling encryption, you must explicitly set `disableEncryption = false` along with `encryptionProviderKey`. When disabling encryption, you only need to set `disableEncryption = true`, and the `encryptionProviderKey` will be ignored.
          * 
          * @return builder
          * 
@@ -901,7 +903,8 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
 
         /**
          * @param encryptionProviderKey The ID of the Key Management Service (KMS) key that is used to encrypt Kubernetes Secrets.
-         * &gt; **Note:** To enable encryption, you must specify both `encryptionProviderKey` and `disableEncryption = false`. When `disableEncryption` is set to `true`, changes to `encryptionProviderKey` will be ignored.
+         * 
+         * &gt; **NOTE:** To enable encryption, you must specify both `encryptionProviderKey` and `disableEncryption = false`. When `disableEncryption` is set to `true`, changes to `encryptionProviderKey` will be ignored.
          * 
          * @return builder
          * 
@@ -913,7 +916,8 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
 
         /**
          * @param encryptionProviderKey The ID of the Key Management Service (KMS) key that is used to encrypt Kubernetes Secrets.
-         * &gt; **Note:** To enable encryption, you must specify both `encryptionProviderKey` and `disableEncryption = false`. When `disableEncryption` is set to `true`, changes to `encryptionProviderKey` will be ignored.
+         * 
+         * &gt; **NOTE:** To enable encryption, you must specify both `encryptionProviderKey` and `disableEncryption = false`. When `disableEncryption` is set to `true`, changes to `encryptionProviderKey` will be ignored.
          * 
          * @return builder
          * 
@@ -923,7 +927,7 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param endpointPublicAccessEnabled Whether to create internet eip for API Server. Default to false. Only works for **Create** Operation.
+         * @param endpointPublicAccessEnabled Whether to create internet eip for API Server. Default to `false`. Only works for **Create** Operation.
          * 
          * @return builder
          * 
@@ -934,7 +938,7 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param endpointPublicAccessEnabled Whether to create internet eip for API Server. Default to false. Only works for **Create** Operation.
+         * @param endpointPublicAccessEnabled Whether to create internet eip for API Server. Default to `false`. Only works for **Create** Operation.
          * 
          * @return builder
          * 
@@ -944,7 +948,7 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param kubeConfig The path of kube config, like ~/.kube/config. Please use the attribute outputFile of new DataSource `alicloud.cs.getClusterCredential` to replace it.
+         * @param kubeConfig The path of kube config, like ~/.kube/config. Please use the attribute `outputFile` of new DataSource `alicloud.cs.getClusterCredential` to replace it.
          * 
          * @return builder
          * 
@@ -958,7 +962,7 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param kubeConfig The path of kube config, like ~/.kube/config. Please use the attribute outputFile of new DataSource `alicloud.cs.getClusterCredential` to replace it.
+         * @param kubeConfig The path of kube config, like ~/.kube/config. Please use the attribute `outputFile` of new DataSource `alicloud.cs.getClusterCredential` to replace it.
          * 
          * @return builder
          * 
@@ -971,7 +975,7 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param loadBalancerSpec The cluster api server load balance instance specification, default `slb.s2.small`. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation.
+         * @param loadBalancerSpec The cluster api server load balance instance specification, default `slb.s2.small`. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation. Valid values: `slb.s1.small`, `slb.s2.small`, `slb.s2.medium`, `slb.s3.small`, `slb.s3.medium`, `slb.s3.large`.
          * 
          * @return builder
          * 
@@ -985,7 +989,7 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param loadBalancerSpec The cluster api server load balance instance specification, default `slb.s2.small`. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation.
+         * @param loadBalancerSpec The cluster api server load balance instance specification, default `slb.s2.small`. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation. Valid values: `slb.s1.small`, `slb.s2.small`, `slb.s2.medium`, `slb.s3.small`, `slb.s3.medium`, `slb.s3.large`.
          * 
          * @return builder
          * 
@@ -998,7 +1002,7 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param loggingType Enable log service, Valid value `SLS`. Only works for **Create** Operation.
+         * @param loggingType Enable log service, Valid value `SLS`. Only works for **Create** Operation. Default Value: `SLS`.
          * 
          * @return builder
          * 
@@ -1012,7 +1016,7 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param loggingType Enable log service, Valid value `SLS`. Only works for **Create** Operation.
+         * @param loggingType Enable log service, Valid value `SLS`. Only works for **Create** Operation. Default Value: `SLS`.
          * 
          * @return builder
          * 
@@ -1067,7 +1071,7 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param namePrefix The kubernetes cluster name&#39;s prefix. It is conflict with `name`. If it is specified, terraform will using it to build the only cluster name. Default to &#34;Terraform-Creation&#34;.
+         * @param namePrefix The kubernetes cluster name&#39;s prefix. It is conflict with `name`. If it is specified, terraform will using it to build the only cluster name. Default to `Terraform-Creation`.
          * 
          * @return builder
          * 
@@ -1078,7 +1082,7 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param namePrefix The kubernetes cluster name&#39;s prefix. It is conflict with `name`. If it is specified, terraform will using it to build the only cluster name. Default to &#34;Terraform-Creation&#34;.
+         * @param namePrefix The kubernetes cluster name&#39;s prefix. It is conflict with `name`. If it is specified, terraform will using it to build the only cluster name. Default to `Terraform-Creation`.
          * 
          * @return builder
          * 
@@ -1111,7 +1115,7 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
         /**
          * @param operationPolicy The cluster automatic operation policy. See `operationPolicy` below.
          * 
-         * *Removed params*
+         * The following arguments have been removed since v1.229.1: `vswitchId`, `createV2Cluster`, and `forceUpdate`. Use `vswitchIds` instead of `vswitchId`.
          * 
          * @return builder
          * 
@@ -1124,7 +1128,7 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
         /**
          * @param operationPolicy The cluster automatic operation policy. See `operationPolicy` below.
          * 
-         * *Removed params*
+         * The following arguments have been removed since v1.229.1: `vswitchId`, `createV2Cluster`, and `forceUpdate`. Use `vswitchIds` instead of `vswitchId`.
          * 
          * @return builder
          * 
@@ -1134,7 +1138,7 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param privateZone Has been deprecated from provider version 1.123.1. `PrivateZone` is used as the enumeration value of `serviceDiscoveryTypes`.
+         * @param privateZone Has been deprecated from provider version 1.123.1. `PrivateZone` is used as the enumeration value of `serviceDiscoveryTypes`. This parameter conflicts with `serviceDiscoveryTypes`.
          * 
          * @return builder
          * 
@@ -1148,7 +1152,7 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param privateZone Has been deprecated from provider version 1.123.1. `PrivateZone` is used as the enumeration value of `serviceDiscoveryTypes`.
+         * @param privateZone Has been deprecated from provider version 1.123.1. `PrivateZone` is used as the enumeration value of `serviceDiscoveryTypes`. This parameter conflicts with `serviceDiscoveryTypes`.
          * 
          * @return builder
          * 
@@ -1255,7 +1259,7 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param serviceDiscoveryTypes Service discovery type. Only works for **Create** Operation. If the value is empty, it means that service discovery is not enabled. Valid values are `CoreDNS` and `PrivateZone`.
+         * @param serviceDiscoveryTypes Service discovery type. Only works for **Create** Operation. If the value is empty, it means that service discovery is not enabled. Valid values are `CoreDNS` and `PrivateZone`. This parameter conflicts with `privateZone`.
          * 
          * @return builder
          * 
@@ -1266,7 +1270,7 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param serviceDiscoveryTypes Service discovery type. Only works for **Create** Operation. If the value is empty, it means that service discovery is not enabled. Valid values are `CoreDNS` and `PrivateZone`.
+         * @param serviceDiscoveryTypes Service discovery type. Only works for **Create** Operation. If the value is empty, it means that service discovery is not enabled. Valid values are `CoreDNS` and `PrivateZone`. This parameter conflicts with `privateZone`.
          * 
          * @return builder
          * 
@@ -1276,7 +1280,7 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param serviceDiscoveryTypes Service discovery type. Only works for **Create** Operation. If the value is empty, it means that service discovery is not enabled. Valid values are `CoreDNS` and `PrivateZone`.
+         * @param serviceDiscoveryTypes Service discovery type. Only works for **Create** Operation. If the value is empty, it means that service discovery is not enabled. Valid values are `CoreDNS` and `PrivateZone`. This parameter conflicts with `privateZone`.
          * 
          * @return builder
          * 
@@ -1355,7 +1359,7 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param version Desired Kubernetes version. If you do not specify a value, the latest available version at resource creation is used.  Do not specify if cluster auto upgrade is enabled, see clusterAutoUpgrade for more information.
+         * @param version Desired Kubernetes version. If you do not specify a value, the latest available version at resource creation is used.  Do not specify if cluster auto upgrade is enabled, see `clusterAutoUpgrade` for more information.
          * 
          * @return builder
          * 
@@ -1366,7 +1370,7 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param version Desired Kubernetes version. If you do not specify a value, the latest available version at resource creation is used.  Do not specify if cluster auto upgrade is enabled, see clusterAutoUpgrade for more information.
+         * @param version Desired Kubernetes version. If you do not specify a value, the latest available version at resource creation is used.  Do not specify if cluster auto upgrade is enabled, see `clusterAutoUpgrade` for more information.
          * 
          * @return builder
          * 
@@ -1376,7 +1380,7 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param vpcId The vpc where new kubernetes cluster will be located. Specify one vpc&#39;s id, if it is not specified, a new VPC will be built.
+         * @param vpcId The vpc where new kubernetes cluster will be located. Specify one vpc&#39;s id, if it is not specified, a new VPC will be built. It conflicts with `zoneId`.
          * 
          * @return builder
          * 
@@ -1387,7 +1391,7 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param vpcId The vpc where new kubernetes cluster will be located. Specify one vpc&#39;s id, if it is not specified, a new VPC will be built.
+         * @param vpcId The vpc where new kubernetes cluster will be located. Specify one vpc&#39;s id, if it is not specified, a new VPC will be built. It conflicts with `zoneId`.
          * 
          * @return builder
          * 
@@ -1397,7 +1401,7 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param vswitchIds The vswitches where new kubernetes cluster will be located.
+         * @param vswitchIds The vswitches where new kubernetes cluster will be located. It conflicts with `zoneId`.
          * 
          * @return builder
          * 
@@ -1408,7 +1412,7 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param vswitchIds The vswitches where new kubernetes cluster will be located.
+         * @param vswitchIds The vswitches where new kubernetes cluster will be located. It conflicts with `zoneId`.
          * 
          * @return builder
          * 
@@ -1418,7 +1422,7 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param vswitchIds The vswitches where new kubernetes cluster will be located.
+         * @param vswitchIds The vswitches where new kubernetes cluster will be located. It conflicts with `zoneId`.
          * 
          * @return builder
          * 
@@ -1428,7 +1432,7 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param zoneId When creating a cluster using automatic VPC creation, you need to specify the zone where the VPC is located. Only works for **Create** Operation.
+         * @param zoneId When creating a cluster using automatic VPC creation, you need to specify the zone where the VPC is located. Only works for **Create** Operation. It conflicts with `vpcId` and `vswitchIds`.
          * 
          * @return builder
          * 
@@ -1439,7 +1443,7 @@ public final class ServerlessKubernetesArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param zoneId When creating a cluster using automatic VPC creation, you need to specify the zone where the VPC is located. Only works for **Create** Operation.
+         * @param zoneId When creating a cluster using automatic VPC creation, you need to specify the zone where the VPC is located. Only works for **Create** Operation. It conflicts with `vpcId` and `vswitchIds`.
          * 
          * @return builder
          * 

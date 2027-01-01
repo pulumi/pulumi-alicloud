@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Slb.Outputs
     public sealed class GetZonesZoneSupportedResourceResult
     {
         /// <summary>
-        /// The type of IP address.
+        /// (String) The type of IP address.
         /// </summary>
         public readonly string AddressIpVersion;
         /// <summary>
-        /// The type of network.
+        /// (String) The type of network.
         /// </summary>
         public readonly string AddressType;
 

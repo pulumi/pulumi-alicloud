@@ -17,7 +17,7 @@ public final class GetEndpointGroupsResult {
     private String acceleratorId;
     private @Nullable String endpointGroupType;
     /**
-     * @return A list of Ga Endpoint Groups. Each element contains the following attributes:
+     * @return A list of Ga Endpoint Groups.
      * 
      */
     private List<GetEndpointGroupsGroup> groups;
@@ -28,19 +28,19 @@ public final class GetEndpointGroupsResult {
     private String id;
     private List<String> ids;
     /**
-     * @return The ID of the listener that is associated with the endpoint group.
+     * @return (String) The ID of the listener that is associated with the endpoint group.
      * 
      */
     private @Nullable String listenerId;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Endpoint Group names.
+     * @return (List) A list of Endpoint Group names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The status of the endpoint group.
+     * @return (String) The status of the endpoint group.
      * 
      */
     private @Nullable String status;
@@ -53,7 +53,7 @@ public final class GetEndpointGroupsResult {
         return Optional.ofNullable(this.endpointGroupType);
     }
     /**
-     * @return A list of Ga Endpoint Groups. Each element contains the following attributes:
+     * @return A list of Ga Endpoint Groups.
      * 
      */
     public List<GetEndpointGroupsGroup> groups() {
@@ -70,7 +70,7 @@ public final class GetEndpointGroupsResult {
         return this.ids;
     }
     /**
-     * @return The ID of the listener that is associated with the endpoint group.
+     * @return (String) The ID of the listener that is associated with the endpoint group.
      * 
      */
     public Optional<String> listenerId() {
@@ -80,7 +80,7 @@ public final class GetEndpointGroupsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Endpoint Group names.
+     * @return (List) A list of Endpoint Group names.
      * 
      */
     public List<String> names() {
@@ -90,7 +90,7 @@ public final class GetEndpointGroupsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The status of the endpoint group.
+     * @return (String) The status of the endpoint group.
      * 
      */
     public Optional<String> status() {

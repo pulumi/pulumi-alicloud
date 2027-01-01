@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Cen.Outputs
     public sealed class GetTransitRouterMulticastDomainAssociationsAssociationResult
     {
         /// <summary>
-        /// The ID of the Transit Router Multicast Domain Association. It formats as `&lt;transit_router_multicast_domain_id&gt;:&lt;transit_router_attachment_id&gt;:&lt;vswitch_id&gt;`.
+        /// (String) The ID of the Transit Router Multicast Domain Association. It formats as `&lt;transit_router_multicast_domain_id&gt;:&lt;transit_router_attachment_id&gt;:&lt;vswitch_id&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -22,15 +22,15 @@ namespace Pulumi.AliCloud.Cen.Outputs
         /// </summary>
         public readonly string ResourceId;
         /// <summary>
-        /// The ID of the Alibaba Cloud account to which the resource associated with the multicast domain belongs.
+        /// (Int) The ID of the Alibaba Cloud account to which the resource associated with the multicast domain belongs.
         /// </summary>
         public readonly int ResourceOwnerId;
         /// <summary>
-        /// The type of resource associated with the multicast domain. Valid Value: `VPC`.
+        /// The type of resource associated with the multicast domain. Valid Value: `VPC`. Valid values: `VPC`.
         /// </summary>
         public readonly string ResourceType;
         /// <summary>
-        /// The status of the associated resource. Valid Value: `Associated`, `Associating`, `Dissociating`.
+        /// The status of the associated resource. Valid Value: `Associated`, `Associating`, `Dissociating`. Valid values: `Associated`, `Associating`, `Dissociating`.
         /// </summary>
         public readonly string Status;
         /// <summary>

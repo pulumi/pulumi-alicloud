@@ -23,7 +23,7 @@ import * as utilities from "../utilities";
  *     pidLoopConfiguration: "YourLoopConfiguration",
  *     pidLoopDcsType: "standard",
  *     pidLoopIsCrucial: true,
- *     pidLoopName: "tf-testAcc",
+ *     pidLoopName: "tf-example",
  *     pidLoopType: "0",
  *     pidProjectId: "856c6b8f-ca63-40a4-xxxx-xxxx",
  * });
@@ -79,7 +79,12 @@ export class IndustrialPidLoop extends pulumi.CustomResource {
     }
 
     /**
-     * The Pid Loop Configuration.
+     * The configuration of the PID loop, in JSON format. The object contains the following keys:
+     * - `baseParam` - (Object) The basic controller parameters. The object includes fields such as `op`, `pv`, `sp`, `sampleTime`, `openLoopTime`, `suitCtrlTime`, `forwardController`, `integral`, `splitRangeControl`, `kp`, `kd`, `ti`, `td`, `opParam`, `pvRange` and `spOperate`.
+     * - `identParam` - (Object) The model identification parameters, including `delay` and `modelType`.
+     * - `resetParam` - (Object) The reset parameters, including `ctrlMode` and `ctrlStuc`.
+     *
+     * For example, `{"baseParam":{"op":"PIDBenchmark.FOPDT_OP","pv":"PIDBenchmark.FOPDT_PV","sp":"PIDBenchmark.FOPDT_SP","sampleTime":5,"openLoopTime":150,"suitCtrlTime":100,"forwardController":false,"integral":false,"splitRangeControl":false,"kp":{},"kd":{"tagValue":"20"},"ti":{},"td":{}},"identParam":{"delay":10,"modelType":3},"resetParam":{"ctrlMode":0,"ctrlStuc":1}}`.
      */
     declare public readonly pidLoopConfiguration: pulumi.Output<string>;
     /**
@@ -107,7 +112,7 @@ export class IndustrialPidLoop extends pulumi.CustomResource {
      */
     declare public readonly pidProjectId: pulumi.Output<string>;
     /**
-     * The status of Pid Loop.
+     * (String) The status of Pid Loop.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -171,7 +176,12 @@ export class IndustrialPidLoop extends pulumi.CustomResource {
  */
 export interface IndustrialPidLoopState {
     /**
-     * The Pid Loop Configuration.
+     * The configuration of the PID loop, in JSON format. The object contains the following keys:
+     * - `baseParam` - (Object) The basic controller parameters. The object includes fields such as `op`, `pv`, `sp`, `sampleTime`, `openLoopTime`, `suitCtrlTime`, `forwardController`, `integral`, `splitRangeControl`, `kp`, `kd`, `ti`, `td`, `opParam`, `pvRange` and `spOperate`.
+     * - `identParam` - (Object) The model identification parameters, including `delay` and `modelType`.
+     * - `resetParam` - (Object) The reset parameters, including `ctrlMode` and `ctrlStuc`.
+     *
+     * For example, `{"baseParam":{"op":"PIDBenchmark.FOPDT_OP","pv":"PIDBenchmark.FOPDT_PV","sp":"PIDBenchmark.FOPDT_SP","sampleTime":5,"openLoopTime":150,"suitCtrlTime":100,"forwardController":false,"integral":false,"splitRangeControl":false,"kp":{},"kd":{"tagValue":"20"},"ti":{},"td":{}},"identParam":{"delay":10,"modelType":3},"resetParam":{"ctrlMode":0,"ctrlStuc":1}}`.
      */
     pidLoopConfiguration?: pulumi.Input<string | undefined>;
     /**
@@ -199,7 +209,7 @@ export interface IndustrialPidLoopState {
      */
     pidProjectId?: pulumi.Input<string | undefined>;
     /**
-     * The status of Pid Loop.
+     * (String) The status of Pid Loop.
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -209,7 +219,12 @@ export interface IndustrialPidLoopState {
  */
 export interface IndustrialPidLoopArgs {
     /**
-     * The Pid Loop Configuration.
+     * The configuration of the PID loop, in JSON format. The object contains the following keys:
+     * - `baseParam` - (Object) The basic controller parameters. The object includes fields such as `op`, `pv`, `sp`, `sampleTime`, `openLoopTime`, `suitCtrlTime`, `forwardController`, `integral`, `splitRangeControl`, `kp`, `kd`, `ti`, `td`, `opParam`, `pvRange` and `spOperate`.
+     * - `identParam` - (Object) The model identification parameters, including `delay` and `modelType`.
+     * - `resetParam` - (Object) The reset parameters, including `ctrlMode` and `ctrlStuc`.
+     *
+     * For example, `{"baseParam":{"op":"PIDBenchmark.FOPDT_OP","pv":"PIDBenchmark.FOPDT_PV","sp":"PIDBenchmark.FOPDT_SP","sampleTime":5,"openLoopTime":150,"suitCtrlTime":100,"forwardController":false,"integral":false,"splitRangeControl":false,"kp":{},"kd":{"tagValue":"20"},"ti":{},"td":{}},"identParam":{"delay":10,"modelType":3},"resetParam":{"ctrlMode":0,"ctrlStuc":1}}`.
      */
     pidLoopConfiguration: pulumi.Input<string>;
     /**

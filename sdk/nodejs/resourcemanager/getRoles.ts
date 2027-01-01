@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Resource Manager Roles of the current Alibaba Cloud user.
  *
- * > **NOTE:**  Available in 1.86.0+.
+ * > **NOTE:** Available since v1.86.0.
  *
  * ## Example Usage
  *
@@ -66,24 +66,24 @@ export interface GetRolesResult {
      */
     readonly id: string;
     /**
-     * A list of role IDs.
+     * (List) A list of role IDs.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of role names.
+     * (List) A list of role names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * A list of roles. Each element contains the following attributes:
+     * A list of roles.
      */
     readonly roles: outputs.resourcemanager.GetRolesRole[];
 }
 /**
  * This data source provides the Resource Manager Roles of the current Alibaba Cloud user.
  *
- * > **NOTE:**  Available in 1.86.0+.
+ * > **NOTE:** Available since v1.86.0.
  *
  * ## Example Usage
  *

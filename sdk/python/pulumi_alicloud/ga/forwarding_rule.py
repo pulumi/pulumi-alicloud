@@ -35,7 +35,7 @@ class ForwardingRuleArgs:
         :param pulumi.Input[Sequence[pulumi.Input['ForwardingRuleRuleActionArgs']]] rule_actions: Forward action. See `rule_actions` below.
         :param pulumi.Input[Sequence[pulumi.Input['ForwardingRuleRuleConditionArgs']]] rule_conditions: Forwarding condition list. See `rule_conditions` below.
         :param pulumi.Input[_builtins.str] forwarding_rule_name: Forwarding policy name. The length of the name is 2-128 English or Chinese characters. It must start with uppercase and lowercase letters or Chinese characters. It can contain numbers, half width period (.), underscores (_) And dash (-).
-        :param pulumi.Input[_builtins.int] priority: Forwarding policy priority.
+        :param pulumi.Input[_builtins.int] priority: Forwarding policy priority. Valid values: `1` to `10000`. A smaller value indicates a higher priority.
         """
         pulumi.set(__self__, "accelerator_id", accelerator_id)
         pulumi.set(__self__, "listener_id", listener_id)
@@ -110,7 +110,7 @@ class ForwardingRuleArgs:
     @pulumi.getter
     def priority(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Forwarding policy priority.
+        Forwarding policy priority. Valid values: `1` to `10000`. A smaller value indicates a higher priority.
         """
         return pulumi.get(self, "priority")
 
@@ -134,11 +134,11 @@ class _ForwardingRuleState:
         Input properties used for looking up and filtering ForwardingRule resources.
 
         :param pulumi.Input[_builtins.str] accelerator_id: The ID of the Global Accelerator instance.
-        :param pulumi.Input[_builtins.str] forwarding_rule_id: The ID of the Forwarding Rule.
+        :param pulumi.Input[_builtins.str] forwarding_rule_id: (String) The ID of the Forwarding Rule.
         :param pulumi.Input[_builtins.str] forwarding_rule_name: Forwarding policy name. The length of the name is 2-128 English or Chinese characters. It must start with uppercase and lowercase letters or Chinese characters. It can contain numbers, half width period (.), underscores (_) And dash (-).
-        :param pulumi.Input[_builtins.str] forwarding_rule_status: The status of the Forwarding Rule.
+        :param pulumi.Input[_builtins.str] forwarding_rule_status: (String) The status of the Forwarding Rule.
         :param pulumi.Input[_builtins.str] listener_id: The ID of the listener.
-        :param pulumi.Input[_builtins.int] priority: Forwarding policy priority.
+        :param pulumi.Input[_builtins.int] priority: Forwarding policy priority. Valid values: `1` to `10000`. A smaller value indicates a higher priority.
         :param pulumi.Input[Sequence[pulumi.Input['ForwardingRuleRuleActionArgs']]] rule_actions: Forward action. See `rule_actions` below.
         :param pulumi.Input[Sequence[pulumi.Input['ForwardingRuleRuleConditionArgs']]] rule_conditions: Forwarding condition list. See `rule_conditions` below.
         """
@@ -175,7 +175,7 @@ class _ForwardingRuleState:
     @pulumi.getter(name="forwardingRuleId")
     def forwarding_rule_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the Forwarding Rule.
+        (String) The ID of the Forwarding Rule.
         """
         return pulumi.get(self, "forwarding_rule_id")
 
@@ -199,7 +199,7 @@ class _ForwardingRuleState:
     @pulumi.getter(name="forwardingRuleStatus")
     def forwarding_rule_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the Forwarding Rule.
+        (String) The status of the Forwarding Rule.
         """
         return pulumi.get(self, "forwarding_rule_status")
 
@@ -223,7 +223,7 @@ class _ForwardingRuleState:
     @pulumi.getter
     def priority(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Forwarding policy priority.
+        Forwarding policy priority. Valid values: `1` to `10000`. A smaller value indicates a higher priority.
         """
         return pulumi.get(self, "priority")
 
@@ -395,7 +395,7 @@ class ForwardingRule(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] accelerator_id: The ID of the Global Accelerator instance.
         :param pulumi.Input[_builtins.str] forwarding_rule_name: Forwarding policy name. The length of the name is 2-128 English or Chinese characters. It must start with uppercase and lowercase letters or Chinese characters. It can contain numbers, half width period (.), underscores (_) And dash (-).
         :param pulumi.Input[_builtins.str] listener_id: The ID of the listener.
-        :param pulumi.Input[_builtins.int] priority: Forwarding policy priority.
+        :param pulumi.Input[_builtins.int] priority: Forwarding policy priority. Valid values: `1` to `10000`. A smaller value indicates a higher priority.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ForwardingRuleRuleActionArgs', 'ForwardingRuleRuleActionArgsDict', 'outputs.ForwardingRuleRuleAction']]]] rule_actions: Forward action. See `rule_actions` below.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ForwardingRuleRuleConditionArgs', 'ForwardingRuleRuleConditionArgsDict', 'outputs.ForwardingRuleRuleCondition']]]] rule_conditions: Forwarding condition list. See `rule_conditions` below.
         """
@@ -598,11 +598,11 @@ class ForwardingRule(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] accelerator_id: The ID of the Global Accelerator instance.
-        :param pulumi.Input[_builtins.str] forwarding_rule_id: The ID of the Forwarding Rule.
+        :param pulumi.Input[_builtins.str] forwarding_rule_id: (String) The ID of the Forwarding Rule.
         :param pulumi.Input[_builtins.str] forwarding_rule_name: Forwarding policy name. The length of the name is 2-128 English or Chinese characters. It must start with uppercase and lowercase letters or Chinese characters. It can contain numbers, half width period (.), underscores (_) And dash (-).
-        :param pulumi.Input[_builtins.str] forwarding_rule_status: The status of the Forwarding Rule.
+        :param pulumi.Input[_builtins.str] forwarding_rule_status: (String) The status of the Forwarding Rule.
         :param pulumi.Input[_builtins.str] listener_id: The ID of the listener.
-        :param pulumi.Input[_builtins.int] priority: Forwarding policy priority.
+        :param pulumi.Input[_builtins.int] priority: Forwarding policy priority. Valid values: `1` to `10000`. A smaller value indicates a higher priority.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ForwardingRuleRuleActionArgs', 'ForwardingRuleRuleActionArgsDict', 'outputs.ForwardingRuleRuleAction']]]] rule_actions: Forward action. See `rule_actions` below.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ForwardingRuleRuleConditionArgs', 'ForwardingRuleRuleConditionArgsDict', 'outputs.ForwardingRuleRuleCondition']]]] rule_conditions: Forwarding condition list. See `rule_conditions` below.
         """
@@ -654,7 +654,7 @@ class ForwardingRule(pulumi.CustomResource):
     @pulumi.getter(name="forwardingRuleId")
     def forwarding_rule_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the Forwarding Rule.
+        (String) The ID of the Forwarding Rule.
         """
         return pulumi.get(self, "forwarding_rule_id")
 
@@ -670,7 +670,7 @@ class ForwardingRule(pulumi.CustomResource):
     @pulumi.getter(name="forwardingRuleStatus")
     def forwarding_rule_status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the Forwarding Rule.
+        (String) The status of the Forwarding Rule.
         """
         return pulumi.get(self, "forwarding_rule_status")
 
@@ -686,7 +686,7 @@ class ForwardingRule(pulumi.CustomResource):
     @pulumi.getter
     def priority(self) -> pulumi.Output[_builtins.int]:
         """
-        Forwarding policy priority.
+        Forwarding policy priority. Valid values: `1` to `10000`. A smaller value indicates a higher priority.
         """
         return pulumi.get(self, "priority")
 

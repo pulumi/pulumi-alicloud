@@ -93,9 +93,9 @@ type QosCar struct {
 	MinBandwidthPercent pulumi.IntPtrOutput `pulumi:"minBandwidthPercent"`
 	// The name of the QoS speed limiting rule..
 	Name pulumi.StringOutput `pulumi:"name"`
-	// The bandwidth type when the speed is limited based on percentage. Valid values: CcnBandwidth, InternetUpBandwidth.The default value is InternetUpBandwidth.
+	// The bandwidth type when the speed is limited based on percentage. Valid values: `CcnBandwidth`, `InternetUpBandwidth`.The default value is InternetUpBandwidth.
 	PercentSourceType pulumi.StringPtrOutput `pulumi:"percentSourceType"`
-	// The priority of the specified stream.
+	// The priority of the specified stream. Valid values: `1` to `3`. A smaller value indicates a higher priority; when priorities are equal, the rule delivered earlier takes precedence.
 	Priority pulumi.IntOutput `pulumi:"priority"`
 	// The instance ID of the QoS.
 	QosId pulumi.StringOutput `pulumi:"qosId"`
@@ -160,9 +160,9 @@ type qosCarState struct {
 	MinBandwidthPercent *int `pulumi:"minBandwidthPercent"`
 	// The name of the QoS speed limiting rule..
 	Name *string `pulumi:"name"`
-	// The bandwidth type when the speed is limited based on percentage. Valid values: CcnBandwidth, InternetUpBandwidth.The default value is InternetUpBandwidth.
+	// The bandwidth type when the speed is limited based on percentage. Valid values: `CcnBandwidth`, `InternetUpBandwidth`.The default value is InternetUpBandwidth.
 	PercentSourceType *string `pulumi:"percentSourceType"`
-	// The priority of the specified stream.
+	// The priority of the specified stream. Valid values: `1` to `3`. A smaller value indicates a higher priority; when priorities are equal, the rule delivered earlier takes precedence.
 	Priority *int `pulumi:"priority"`
 	// The instance ID of the QoS.
 	QosId *string `pulumi:"qosId"`
@@ -183,9 +183,9 @@ type QosCarState struct {
 	MinBandwidthPercent pulumi.IntPtrInput
 	// The name of the QoS speed limiting rule..
 	Name pulumi.StringPtrInput
-	// The bandwidth type when the speed is limited based on percentage. Valid values: CcnBandwidth, InternetUpBandwidth.The default value is InternetUpBandwidth.
+	// The bandwidth type when the speed is limited based on percentage. Valid values: `CcnBandwidth`, `InternetUpBandwidth`.The default value is InternetUpBandwidth.
 	PercentSourceType pulumi.StringPtrInput
-	// The priority of the specified stream.
+	// The priority of the specified stream. Valid values: `1` to `3`. A smaller value indicates a higher priority; when priorities are equal, the rule delivered earlier takes precedence.
 	Priority pulumi.IntPtrInput
 	// The instance ID of the QoS.
 	QosId pulumi.StringPtrInput
@@ -216,9 +216,9 @@ type qosCarArgs struct {
 	MinBandwidthPercent *int `pulumi:"minBandwidthPercent"`
 	// The name of the QoS speed limiting rule..
 	Name *string `pulumi:"name"`
-	// The bandwidth type when the speed is limited based on percentage. Valid values: CcnBandwidth, InternetUpBandwidth.The default value is InternetUpBandwidth.
+	// The bandwidth type when the speed is limited based on percentage. Valid values: `CcnBandwidth`, `InternetUpBandwidth`.The default value is InternetUpBandwidth.
 	PercentSourceType *string `pulumi:"percentSourceType"`
-	// The priority of the specified stream.
+	// The priority of the specified stream. Valid values: `1` to `3`. A smaller value indicates a higher priority; when priorities are equal, the rule delivered earlier takes precedence.
 	Priority int `pulumi:"priority"`
 	// The instance ID of the QoS.
 	QosId string `pulumi:"qosId"`
@@ -240,9 +240,9 @@ type QosCarArgs struct {
 	MinBandwidthPercent pulumi.IntPtrInput
 	// The name of the QoS speed limiting rule..
 	Name pulumi.StringPtrInput
-	// The bandwidth type when the speed is limited based on percentage. Valid values: CcnBandwidth, InternetUpBandwidth.The default value is InternetUpBandwidth.
+	// The bandwidth type when the speed is limited based on percentage. Valid values: `CcnBandwidth`, `InternetUpBandwidth`.The default value is InternetUpBandwidth.
 	PercentSourceType pulumi.StringPtrInput
-	// The priority of the specified stream.
+	// The priority of the specified stream. Valid values: `1` to `3`. A smaller value indicates a higher priority; when priorities are equal, the rule delivered earlier takes precedence.
 	Priority pulumi.IntInput
 	// The instance ID of the QoS.
 	QosId pulumi.StringInput
@@ -370,12 +370,12 @@ func (o QosCarOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *QosCar) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// The bandwidth type when the speed is limited based on percentage. Valid values: CcnBandwidth, InternetUpBandwidth.The default value is InternetUpBandwidth.
+// The bandwidth type when the speed is limited based on percentage. Valid values: `CcnBandwidth`, `InternetUpBandwidth`.The default value is InternetUpBandwidth.
 func (o QosCarOutput) PercentSourceType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *QosCar) pulumi.StringPtrOutput { return v.PercentSourceType }).(pulumi.StringPtrOutput)
 }
 
-// The priority of the specified stream.
+// The priority of the specified stream. Valid values: `1` to `3`. A smaller value indicates a higher priority; when priorities are equal, the rule delivered earlier takes precedence.
 func (o QosCarOutput) Priority() pulumi.IntOutput {
 	return o.ApplyT(func(v *QosCar) pulumi.IntOutput { return v.Priority }).(pulumi.IntOutput)
 }

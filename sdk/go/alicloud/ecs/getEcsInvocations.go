@@ -13,38 +13,7 @@ import (
 
 // This data source provides the Ecs Invocations of the current Alibaba Cloud user.
 //
-// > **NOTE:** Available in v1.168.0+.
-//
-// ## Example Usage
-//
-// # Basic Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/ecs"
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			ids, err := ecs.GetEcsInvocations(ctx, &ecs.GetEcsInvocationsArgs{
-//				Ids: []string{
-//					"example-id",
-//				},
-//			}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			ctx.Export("ecsInvocationId1", ids.Invocations[0].Id)
-//			return nil
-//		})
-//	}
-//
-// ```
+// > **NOTE:** Available since v1.168.0.
 func GetEcsInvocations(ctx *pulumi.Context, args *GetEcsInvocationsArgs, opts ...pulumi.InvokeOption) (*GetEcsInvocationsResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetEcsInvocationsResult
@@ -61,7 +30,7 @@ type GetEcsInvocationsArgs struct {
 	CommandId *string `pulumi:"commandId"`
 	// The encoding mode of the CommandContent and Output response parameters. Valid values: `PlainText`, `Base64`.
 	ContentEncoding *string `pulumi:"contentEncoding"`
-	// A list of Invocation IDs.
+	// A list of Invocation IDs. When `ids` is specified, each invocation is queried one by one to fetch its command output, and the returned invocations follow the order of the given `ids`; `pageNumber` has no effect in this case.
 	Ids []string `pulumi:"ids"`
 	// The overall execution state of the command. The value of this parameter depends on the execution states on all the involved instances. Valid values: `Running`, `Finished`, `Failed`, `PartialFailed`, `Stopped`.
 	InvokeStatus *string `pulumi:"invokeStatus"`
@@ -73,16 +42,19 @@ type GetEcsInvocationsArgs struct {
 
 // A collection of values returned by getEcsInvocations.
 type GetEcsInvocationsResult struct {
+	// (String) The ID of the command.
 	CommandId       *string `pulumi:"commandId"`
 	ContentEncoding *string `pulumi:"contentEncoding"`
 	// The provider-assigned unique ID for this managed resource.
-	Id           string                        `pulumi:"id"`
-	Ids          []string                      `pulumi:"ids"`
-	Invocations  []GetEcsInvocationsInvocation `pulumi:"invocations"`
-	InvokeStatus *string                       `pulumi:"invokeStatus"`
-	OutputFile   *string                       `pulumi:"outputFile"`
-	PageNumber   *int                          `pulumi:"pageNumber"`
-	PageSize     *int                          `pulumi:"pageSize"`
+	Id  string   `pulumi:"id"`
+	Ids []string `pulumi:"ids"`
+	// A list of Ecs Invocations.
+	Invocations []GetEcsInvocationsInvocation `pulumi:"invocations"`
+	// (String) The overall execution state of the command.
+	InvokeStatus *string `pulumi:"invokeStatus"`
+	OutputFile   *string `pulumi:"outputFile"`
+	PageNumber   *int    `pulumi:"pageNumber"`
+	PageSize     *int    `pulumi:"pageSize"`
 }
 
 func GetEcsInvocationsOutput(ctx *pulumi.Context, args GetEcsInvocationsOutputArgs, opts ...pulumi.InvokeOption) GetEcsInvocationsResultOutput {
@@ -96,7 +68,7 @@ type GetEcsInvocationsOutputArgs struct {
 	CommandId pulumi.StringPtrInput `pulumi:"commandId"`
 	// The encoding mode of the CommandContent and Output response parameters. Valid values: `PlainText`, `Base64`.
 	ContentEncoding pulumi.StringPtrInput `pulumi:"contentEncoding"`
-	// A list of Invocation IDs.
+	// A list of Invocation IDs. When `ids` is specified, each invocation is queried one by one to fetch its command output, and the returned invocations follow the order of the given `ids`; `pageNumber` has no effect in this case.
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
 	// The overall execution state of the command. The value of this parameter depends on the execution states on all the involved instances. Valid values: `Running`, `Finished`, `Failed`, `PartialFailed`, `Stopped`.
 	InvokeStatus pulumi.StringPtrInput `pulumi:"invokeStatus"`
@@ -125,6 +97,7 @@ func (o GetEcsInvocationsResultOutput) ToGetEcsInvocationsResultOutputWithContex
 	return o
 }
 
+// (String) The ID of the command.
 func (o GetEcsInvocationsResultOutput) CommandId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEcsInvocationsResult) *string { return v.CommandId }).(pulumi.StringPtrOutput)
 }
@@ -142,10 +115,12 @@ func (o GetEcsInvocationsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEcsInvocationsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
+// A list of Ecs Invocations.
 func (o GetEcsInvocationsResultOutput) Invocations() GetEcsInvocationsInvocationArrayOutput {
 	return o.ApplyT(func(v GetEcsInvocationsResult) []GetEcsInvocationsInvocation { return v.Invocations }).(GetEcsInvocationsInvocationArrayOutput)
 }
 
+// (String) The overall execution state of the command.
 func (o GetEcsInvocationsResultOutput) InvokeStatus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEcsInvocationsResult) *string { return v.InvokeStatus }).(pulumi.StringPtrOutput)
 }

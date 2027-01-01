@@ -164,7 +164,7 @@ class TunnelQuotaTimer(pulumi.CustomResource):
 
         > **DEPRECATED:**  This resource has been deprecated from version `1.260.0`.
 
-        > **NOTE:** Deprecated since v1.260.0.
+        > **DEPRECATED:** Deprecated since v1.260.0.
 
         ## Example Usage
 
@@ -247,7 +247,7 @@ class TunnelQuotaTimer(pulumi.CustomResource):
 
         > **DEPRECATED:**  This resource has been deprecated from version `1.260.0`.
 
-        > **NOTE:** Deprecated since v1.260.0.
+        > **DEPRECATED:** Deprecated since v1.260.0.
 
         ## Example Usage
 

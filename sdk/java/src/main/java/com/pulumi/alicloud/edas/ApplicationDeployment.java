@@ -150,6 +150,14 @@ import javax.annotation.Nullable;
  * 
  * 📚 Need more examples? VIEW MORE EXAMPLES
  * 
+ * ## Import
+ * 
+ * Edas Application Deployment can be imported using the id, e.g.
+ * 
+ * ```sh
+ * $ pulumi import alicloud:edas/applicationDeployment:ApplicationDeployment example &lt;id&gt;
+ * ```
+ * 
  */
 @ResourceType(type="alicloud:edas/applicationDeployment:ApplicationDeployment")
 public class ApplicationDeployment extends com.pulumi.resources.CustomResource {
@@ -182,14 +190,14 @@ public class ApplicationDeployment extends com.pulumi.resources.CustomResource {
         return this.groupId;
     }
     /**
-     * Last package version deployed.
+     * (String) Last package version deployed.
      * 
      */
     @Export(name="lastPackageVersion", refs={String.class}, tree="[0]")
     private Output<String> lastPackageVersion;
 
     /**
-     * @return Last package version deployed.
+     * @return (String) Last package version deployed.
      * 
      */
     public Output<String> lastPackageVersion() {

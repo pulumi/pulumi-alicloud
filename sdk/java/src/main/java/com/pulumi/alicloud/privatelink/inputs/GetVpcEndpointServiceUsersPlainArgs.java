@@ -46,6 +46,21 @@ public final class GetVpcEndpointServiceUsersPlainArgs extends com.pulumi.resour
     }
 
     /**
+     * The whitelist in the format of ARN, such as `acs:ram:*:&lt;account_id&gt;:*` or `*`.
+     * 
+     */
+    @Import(name="userArn")
+    private @Nullable String userArn;
+
+    /**
+     * @return The whitelist in the format of ARN, such as `acs:ram:*:&lt;account_id&gt;:*` or `*`.
+     * 
+     */
+    public Optional<String> userArn() {
+        return Optional.ofNullable(this.userArn);
+    }
+
+    /**
      * The Id of Ram User.
      * 
      */
@@ -60,12 +75,29 @@ public final class GetVpcEndpointServiceUsersPlainArgs extends com.pulumi.resour
         return Optional.ofNullable(this.userId);
     }
 
+    /**
+     * The view of the whitelist to query. Valid values: `Users` and `UserARNs`. When unset, both views are queried and the results are merged by `userId`.
+     * 
+     */
+    @Import(name="userListType")
+    private @Nullable String userListType;
+
+    /**
+     * @return The view of the whitelist to query. Valid values: `Users` and `UserARNs`. When unset, both views are queried and the results are merged by `userId`.
+     * 
+     */
+    public Optional<String> userListType() {
+        return Optional.ofNullable(this.userListType);
+    }
+
     private GetVpcEndpointServiceUsersPlainArgs() {}
 
     private GetVpcEndpointServiceUsersPlainArgs(GetVpcEndpointServiceUsersPlainArgs $) {
         this.outputFile = $.outputFile;
         this.serviceId = $.serviceId;
+        this.userArn = $.userArn;
         this.userId = $.userId;
+        this.userListType = $.userListType;
     }
 
     public static Builder builder() {
@@ -109,6 +141,17 @@ public final class GetVpcEndpointServiceUsersPlainArgs extends com.pulumi.resour
         }
 
         /**
+         * @param userArn The whitelist in the format of ARN, such as `acs:ram:*:&lt;account_id&gt;:*` or `*`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder userArn(@Nullable String userArn) {
+            $.userArn = userArn;
+            return this;
+        }
+
+        /**
          * @param userId The Id of Ram User.
          * 
          * @return builder
@@ -116,6 +159,17 @@ public final class GetVpcEndpointServiceUsersPlainArgs extends com.pulumi.resour
          */
         public Builder userId(@Nullable String userId) {
             $.userId = userId;
+            return this;
+        }
+
+        /**
+         * @param userListType The view of the whitelist to query. Valid values: `Users` and `UserARNs`. When unset, both views are queried and the results are merged by `userId`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder userListType(@Nullable String userListType) {
+            $.userListType = userListType;
             return this;
         }
 

@@ -76,17 +76,17 @@ export interface GetPrefixListsResult {
     readonly id: string;
     readonly ids: string[];
     /**
-     * A list of Vpc Prefix Lists. Each element contains the following attributes:
+     * A list of Vpc Prefix Lists.
      */
     readonly lists: outputs.vpc.GetPrefixListsList[];
     readonly nameRegex?: string;
     /**
-     * A list of Prefix List names.
+     * (List) A list of Prefix List names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The name of the prefix list.
+     * (String) The name of the prefix list.
      */
     readonly prefixListName?: string;
 }

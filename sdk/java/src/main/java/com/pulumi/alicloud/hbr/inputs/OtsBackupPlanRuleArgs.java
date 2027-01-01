@@ -17,14 +17,18 @@ public final class OtsBackupPlanRuleArgs extends com.pulumi.resources.ResourceAr
     public static final OtsBackupPlanRuleArgs Empty = new OtsBackupPlanRuleArgs();
 
     /**
-     * Backup type. Valid values: `COMPLETE`.
+     * The backup type. Valid values: `COMPLETE`, `INCREMENTAL`.
+     * 
+     * &gt; **NOTE:** Required while sourceType equals `OTS_TABLE`.
      * 
      */
     @Import(name="backupType")
     private @Nullable Output<String> backupType;
 
     /**
-     * @return Backup type. Valid values: `COMPLETE`.
+     * @return The backup type. Valid values: `COMPLETE`, `INCREMENTAL`.
+     * 
+     * &gt; **NOTE:** Required while sourceType equals `OTS_TABLE`.
      * 
      */
     public Optional<Output<String>> backupType() {
@@ -32,14 +36,14 @@ public final class OtsBackupPlanRuleArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * Whether to disable the backup task. Valid values: `true`, `false`. Default values: `false`.
+     * Whether to disable the backup task. Valid values: `true`, `false`.
      * 
      */
     @Import(name="disabled")
     private @Nullable Output<Boolean> disabled;
 
     /**
-     * @return Whether to disable the backup task. Valid values: `true`, `false`. Default values: `false`.
+     * @return Whether to disable the backup task. Valid values: `true`, `false`.
      * 
      */
     public Optional<Output<Boolean>> disabled() {
@@ -49,6 +53,8 @@ public final class OtsBackupPlanRuleArgs extends com.pulumi.resources.ResourceAr
     /**
      * Backup retention days, the minimum is 1.
      * 
+     * &gt; **NOTE:** Required while sourceType equals `OTS_TABLE`.
+     * 
      */
     @Import(name="retention")
     private @Nullable Output<String> retention;
@@ -56,20 +62,26 @@ public final class OtsBackupPlanRuleArgs extends com.pulumi.resources.ResourceAr
     /**
      * @return Backup retention days, the minimum is 1.
      * 
+     * &gt; **NOTE:** Required while sourceType equals `OTS_TABLE`.
+     * 
      */
     public Optional<Output<String>> retention() {
         return Optional.ofNullable(this.retention);
     }
 
     /**
-     * The name of the backup rule.**Note:** Required while sourceType equals `OTS_TABLE`. `ruleName` should be unique for the specific user.
+     * The name of the backup rule.
+     * 
+     * &gt; **NOTE:** Required while sourceType equals `OTS_TABLE`. `ruleName` should be unique for the specific user.
      * 
      */
     @Import(name="ruleName")
     private @Nullable Output<String> ruleName;
 
     /**
-     * @return The name of the backup rule.**Note:** Required while sourceType equals `OTS_TABLE`. `ruleName` should be unique for the specific user.
+     * @return The name of the backup rule.
+     * 
+     * &gt; **NOTE:** Required while sourceType equals `OTS_TABLE`. `ruleName` should be unique for the specific user.
      * 
      */
     public Optional<Output<String>> ruleName() {
@@ -78,6 +90,9 @@ public final class OtsBackupPlanRuleArgs extends com.pulumi.resources.ResourceAr
 
     /**
      * Backup strategy. Optional format: `I|{startTime}|{interval}`. It means to execute a backup task every `{interval}` starting from `{startTime}`. The backup task for the elapsed time will not be compensated. If the last backup task has not completed yet, the next backup task will not be triggered.
+     * 
+     * &gt; **NOTE:** Required while sourceType equals `OTS_TABLE`.
+     * 
      * - `startTime` Backup start time, UNIX time seconds.
      * 
      */
@@ -86,6 +101,9 @@ public final class OtsBackupPlanRuleArgs extends com.pulumi.resources.ResourceAr
 
     /**
      * @return Backup strategy. Optional format: `I|{startTime}|{interval}`. It means to execute a backup task every `{interval}` starting from `{startTime}`. The backup task for the elapsed time will not be compensated. If the last backup task has not completed yet, the next backup task will not be triggered.
+     * 
+     * &gt; **NOTE:** Required while sourceType equals `OTS_TABLE`.
+     * 
      * - `startTime` Backup start time, UNIX time seconds.
      * 
      */
@@ -122,7 +140,9 @@ public final class OtsBackupPlanRuleArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param backupType Backup type. Valid values: `COMPLETE`.
+         * @param backupType The backup type. Valid values: `COMPLETE`, `INCREMENTAL`.
+         * 
+         * &gt; **NOTE:** Required while sourceType equals `OTS_TABLE`.
          * 
          * @return builder
          * 
@@ -133,7 +153,9 @@ public final class OtsBackupPlanRuleArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param backupType Backup type. Valid values: `COMPLETE`.
+         * @param backupType The backup type. Valid values: `COMPLETE`, `INCREMENTAL`.
+         * 
+         * &gt; **NOTE:** Required while sourceType equals `OTS_TABLE`.
          * 
          * @return builder
          * 
@@ -143,7 +165,7 @@ public final class OtsBackupPlanRuleArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param disabled Whether to disable the backup task. Valid values: `true`, `false`. Default values: `false`.
+         * @param disabled Whether to disable the backup task. Valid values: `true`, `false`.
          * 
          * @return builder
          * 
@@ -154,7 +176,7 @@ public final class OtsBackupPlanRuleArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param disabled Whether to disable the backup task. Valid values: `true`, `false`. Default values: `false`.
+         * @param disabled Whether to disable the backup task. Valid values: `true`, `false`.
          * 
          * @return builder
          * 
@@ -165,6 +187,8 @@ public final class OtsBackupPlanRuleArgs extends com.pulumi.resources.ResourceAr
 
         /**
          * @param retention Backup retention days, the minimum is 1.
+         * 
+         * &gt; **NOTE:** Required while sourceType equals `OTS_TABLE`.
          * 
          * @return builder
          * 
@@ -177,6 +201,8 @@ public final class OtsBackupPlanRuleArgs extends com.pulumi.resources.ResourceAr
         /**
          * @param retention Backup retention days, the minimum is 1.
          * 
+         * &gt; **NOTE:** Required while sourceType equals `OTS_TABLE`.
+         * 
          * @return builder
          * 
          */
@@ -185,7 +211,9 @@ public final class OtsBackupPlanRuleArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param ruleName The name of the backup rule.**Note:** Required while sourceType equals `OTS_TABLE`. `ruleName` should be unique for the specific user.
+         * @param ruleName The name of the backup rule.
+         * 
+         * &gt; **NOTE:** Required while sourceType equals `OTS_TABLE`. `ruleName` should be unique for the specific user.
          * 
          * @return builder
          * 
@@ -196,7 +224,9 @@ public final class OtsBackupPlanRuleArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param ruleName The name of the backup rule.**Note:** Required while sourceType equals `OTS_TABLE`. `ruleName` should be unique for the specific user.
+         * @param ruleName The name of the backup rule.
+         * 
+         * &gt; **NOTE:** Required while sourceType equals `OTS_TABLE`. `ruleName` should be unique for the specific user.
          * 
          * @return builder
          * 
@@ -207,6 +237,9 @@ public final class OtsBackupPlanRuleArgs extends com.pulumi.resources.ResourceAr
 
         /**
          * @param schedule Backup strategy. Optional format: `I|{startTime}|{interval}`. It means to execute a backup task every `{interval}` starting from `{startTime}`. The backup task for the elapsed time will not be compensated. If the last backup task has not completed yet, the next backup task will not be triggered.
+         * 
+         * &gt; **NOTE:** Required while sourceType equals `OTS_TABLE`.
+         * 
          * - `startTime` Backup start time, UNIX time seconds.
          * 
          * @return builder
@@ -219,6 +252,9 @@ public final class OtsBackupPlanRuleArgs extends com.pulumi.resources.ResourceAr
 
         /**
          * @param schedule Backup strategy. Optional format: `I|{startTime}|{interval}`. It means to execute a backup task every `{interval}` starting from `{startTime}`. The backup task for the elapsed time will not be compensated. If the last backup task has not completed yet, the next backup task will not be triggered.
+         * 
+         * &gt; **NOTE:** Required while sourceType equals `OTS_TABLE`.
+         * 
          * - `startTime` Backup start time, UNIX time seconds.
          * 
          * @return builder

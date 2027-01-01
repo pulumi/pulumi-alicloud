@@ -20,7 +20,8 @@ public final class MscSubSubscriptionArgs extends com.pulumi.resources.ResourceA
 
     /**
      * The ids of subscribed contacts.
-     * **NOTE:** There is a potential diff error because of the order of `contactIds` values indefinite.
+     * 
+     * &gt; **NOTE:** There is a potential diff error because of the order of `contactIds` values indefinite.
      * So, from version 1.161.0, `contactIds` type has been updated as `set` from `list`,
      * and you can use tolist to convert it to a list.
      * 
@@ -30,7 +31,8 @@ public final class MscSubSubscriptionArgs extends com.pulumi.resources.ResourceA
 
     /**
      * @return The ids of subscribed contacts.
-     * **NOTE:** There is a potential diff error because of the order of `contactIds` values indefinite.
+     * 
+     * &gt; **NOTE:** There is a potential diff error because of the order of `contactIds` values indefinite.
      * So, from version 1.161.0, `contactIds` type has been updated as `set` from `list`,
      * and you can use tolist to convert it to a list.
      * 
@@ -55,14 +57,18 @@ public final class MscSubSubscriptionArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The name of the Subscription. **NOTE:**  You should use the `alicloud.getMscSubSubscriptions` to query the available subscription item name.
+     * The name of the Subscription.
+     * 
+     * &gt; **NOTE:** You should use the `alicloud.getMscSubSubscriptions` to query the available subscription item name.
      * 
      */
     @Import(name="itemName", required=true)
     private Output<String> itemName;
 
     /**
-     * @return The name of the Subscription. **NOTE:**  You should use the `alicloud.getMscSubSubscriptions` to query the available subscription item name.
+     * @return The name of the Subscription.
+     * 
+     * &gt; **NOTE:** You should use the `alicloud.getMscSubSubscriptions` to query the available subscription item name.
      * 
      */
     public Output<String> itemName() {
@@ -177,7 +183,8 @@ public final class MscSubSubscriptionArgs extends com.pulumi.resources.ResourceA
 
         /**
          * @param contactIds The ids of subscribed contacts.
-         * **NOTE:** There is a potential diff error because of the order of `contactIds` values indefinite.
+         * 
+         * &gt; **NOTE:** There is a potential diff error because of the order of `contactIds` values indefinite.
          * So, from version 1.161.0, `contactIds` type has been updated as `set` from `list`,
          * and you can use tolist to convert it to a list.
          * 
@@ -191,7 +198,8 @@ public final class MscSubSubscriptionArgs extends com.pulumi.resources.ResourceA
 
         /**
          * @param contactIds The ids of subscribed contacts.
-         * **NOTE:** There is a potential diff error because of the order of `contactIds` values indefinite.
+         * 
+         * &gt; **NOTE:** There is a potential diff error because of the order of `contactIds` values indefinite.
          * So, from version 1.161.0, `contactIds` type has been updated as `set` from `list`,
          * and you can use tolist to convert it to a list.
          * 
@@ -204,7 +212,8 @@ public final class MscSubSubscriptionArgs extends com.pulumi.resources.ResourceA
 
         /**
          * @param contactIds The ids of subscribed contacts.
-         * **NOTE:** There is a potential diff error because of the order of `contactIds` values indefinite.
+         * 
+         * &gt; **NOTE:** There is a potential diff error because of the order of `contactIds` values indefinite.
          * So, from version 1.161.0, `contactIds` type has been updated as `set` from `list`,
          * and you can use tolist to convert it to a list.
          * 
@@ -237,7 +246,9 @@ public final class MscSubSubscriptionArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param itemName The name of the Subscription. **NOTE:**  You should use the `alicloud.getMscSubSubscriptions` to query the available subscription item name.
+         * @param itemName The name of the Subscription.
+         * 
+         * &gt; **NOTE:** You should use the `alicloud.getMscSubSubscriptions` to query the available subscription item name.
          * 
          * @return builder
          * 
@@ -248,7 +259,9 @@ public final class MscSubSubscriptionArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param itemName The name of the Subscription. **NOTE:**  You should use the `alicloud.getMscSubSubscriptions` to query the available subscription item name.
+         * @param itemName The name of the Subscription.
+         * 
+         * &gt; **NOTE:** You should use the `alicloud.getMscSubSubscriptions` to query the available subscription item name.
          * 
          * @return builder
          * 

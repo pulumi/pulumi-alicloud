@@ -145,9 +145,9 @@ export class ScalingRule extends pulumi.CustomResource {
 
     /**
      * Adjustment mode of a scaling rule. Optional values:
-     * - QuantityChangeInCapacity: It is used to increase or decrease a specified number of ECS instances.
-     * - PercentChangeInCapacity: It is used to increase or decrease a specified proportion of ECS instances.
-     * - TotalCapacity: It is used to adjust the quantity of ECS instances in the current scaling group to a specified value.
+     * - `QuantityChangeInCapacity`: It is used to increase or decrease a specified number of ECS instances.
+     * - `PercentChangeInCapacity`: It is used to increase or decrease a specified proportion of ECS instances.
+     * - `TotalCapacity`: It is used to adjust the quantity of ECS instances in the current scaling group to a specified value.
      */
     declare public readonly adjustmentType: pulumi.Output<string | undefined>;
     /**
@@ -162,7 +162,7 @@ export class ScalingRule extends pulumi.CustomResource {
      */
     declare public readonly alarmDimension: pulumi.Output<outputs.ess.ScalingRuleAlarmDimension | undefined>;
     /**
-     * The unique identifier of the scaling rule.
+     * (Computed, String) The unique identifier of the scaling rule.
      */
     declare public /*out*/ readonly ari: pulumi.Output<string>;
     /**
@@ -170,11 +170,11 @@ export class ScalingRule extends pulumi.CustomResource {
      */
     declare public readonly cooldown: pulumi.Output<number | undefined>;
     /**
-     * Indicates whether scale in by the target tracking policy is disabled. Default to false.
+     * Indicates whether scale in by the target tracking policy is disabled. Default to `false`.
      */
     declare public readonly disableScaleIn: pulumi.Output<boolean | undefined>;
     /**
-     * The estimated time, in seconds, until a newly launched instance will contribute CloudMonitor metrics. Default to 300.
+     * The estimated time, in seconds, until a newly launched instance will contribute CloudMonitor metrics. Default to `300`.
      */
     declare public readonly estimatedInstanceWarmup: pulumi.Output<number>;
     /**
@@ -194,7 +194,7 @@ export class ScalingRule extends pulumi.CustomResource {
      */
     declare public readonly metricName: pulumi.Output<string | undefined>;
     /**
-     * The type of the metric. Valid values: system, custom, hybrid.
+     * The type of the metric. Valid values: `system`, `custom`, `hybrid`.
      */
     declare public readonly metricType: pulumi.Output<string>;
     /**
@@ -202,19 +202,19 @@ export class ScalingRule extends pulumi.CustomResource {
      */
     declare public readonly minAdjustmentMagnitude: pulumi.Output<number | undefined>;
     /**
-     * The mode of the predictive scaling rule. Valid values: PredictAndScale, PredictOnly.
+     * The mode of the predictive scaling rule. Valid values: `PredictAndScale`, `PredictOnly`.
      */
     declare public readonly predictiveScalingMode: pulumi.Output<string>;
     /**
-     * The amount of buffer time before the prediction task runs. By default, all prediction tasks that are automatically created by a predictive scaling rule run on the hour. You can specify a buffer time to run prediction tasks and prepare resources in advance. Valid values: 0 to 60. Unit: minutes.
+     * The amount of buffer time before the prediction task runs. By default, all prediction tasks that are automatically created by a predictive scaling rule run on the hour. You can specify a buffer time to run prediction tasks and prepare resources in advance. Valid values: `0` to `60`. Unit: minutes.
      */
     declare public readonly predictiveTaskBufferTime: pulumi.Output<number>;
     /**
-     * The action on the predicted maximum value. Valid values: MaxOverridePredictiveValue, PredictiveValueOverrideMax, PredictiveValueOverrideMaxWithBuffer.
+     * The action on the predicted maximum value. Valid values: `MaxOverridePredictiveValue`, `PredictiveValueOverrideMax`, `PredictiveValueOverrideMaxWithBuffer`.
      */
     declare public readonly predictiveValueBehavior: pulumi.Output<string>;
     /**
-     * The ratio based on which the predicted value is increased if you set PredictiveValueBehavior to PredictiveValueOverrideMaxWithBuffer. If the predicted value increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks. Valid values: 0 to 100.
+     * The ratio based on which the predicted value is increased if you set PredictiveValueBehavior to PredictiveValueOverrideMaxWithBuffer. If the predicted value increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks. Valid values: `0` to `100`.
      */
     declare public readonly predictiveValueBuffer: pulumi.Output<number>;
     /**
@@ -234,7 +234,7 @@ export class ScalingRule extends pulumi.CustomResource {
      */
     declare public readonly scalingRuleName: pulumi.Output<string>;
     /**
-     * The scaling rule type, either "SimpleScalingRule", "TargetTrackingScalingRule", "StepScalingRule", "PredictiveScalingRule". Default to "SimpleScalingRule".
+     * The scaling rule type, either "SimpleScalingRule", "TargetTrackingScalingRule", "StepScalingRule", "PredictiveScalingRule". Default to `SimpleScalingRule`.
      */
     declare public readonly scalingRuleType: pulumi.Output<string | undefined>;
     /**
@@ -324,9 +324,9 @@ export class ScalingRule extends pulumi.CustomResource {
 export interface ScalingRuleState {
     /**
      * Adjustment mode of a scaling rule. Optional values:
-     * - QuantityChangeInCapacity: It is used to increase or decrease a specified number of ECS instances.
-     * - PercentChangeInCapacity: It is used to increase or decrease a specified proportion of ECS instances.
-     * - TotalCapacity: It is used to adjust the quantity of ECS instances in the current scaling group to a specified value.
+     * - `QuantityChangeInCapacity`: It is used to increase or decrease a specified number of ECS instances.
+     * - `PercentChangeInCapacity`: It is used to increase or decrease a specified proportion of ECS instances.
+     * - `TotalCapacity`: It is used to adjust the quantity of ECS instances in the current scaling group to a specified value.
      */
     adjustmentType?: pulumi.Input<string | undefined>;
     /**
@@ -341,7 +341,7 @@ export interface ScalingRuleState {
      */
     alarmDimension?: pulumi.Input<inputs.ess.ScalingRuleAlarmDimension | undefined>;
     /**
-     * The unique identifier of the scaling rule.
+     * (Computed, String) The unique identifier of the scaling rule.
      */
     ari?: pulumi.Input<string | undefined>;
     /**
@@ -349,11 +349,11 @@ export interface ScalingRuleState {
      */
     cooldown?: pulumi.Input<number | undefined>;
     /**
-     * Indicates whether scale in by the target tracking policy is disabled. Default to false.
+     * Indicates whether scale in by the target tracking policy is disabled. Default to `false`.
      */
     disableScaleIn?: pulumi.Input<boolean | undefined>;
     /**
-     * The estimated time, in seconds, until a newly launched instance will contribute CloudMonitor metrics. Default to 300.
+     * The estimated time, in seconds, until a newly launched instance will contribute CloudMonitor metrics. Default to `300`.
      */
     estimatedInstanceWarmup?: pulumi.Input<number | undefined>;
     /**
@@ -373,7 +373,7 @@ export interface ScalingRuleState {
      */
     metricName?: pulumi.Input<string | undefined>;
     /**
-     * The type of the metric. Valid values: system, custom, hybrid.
+     * The type of the metric. Valid values: `system`, `custom`, `hybrid`.
      */
     metricType?: pulumi.Input<string | undefined>;
     /**
@@ -381,19 +381,19 @@ export interface ScalingRuleState {
      */
     minAdjustmentMagnitude?: pulumi.Input<number | undefined>;
     /**
-     * The mode of the predictive scaling rule. Valid values: PredictAndScale, PredictOnly.
+     * The mode of the predictive scaling rule. Valid values: `PredictAndScale`, `PredictOnly`.
      */
     predictiveScalingMode?: pulumi.Input<string | undefined>;
     /**
-     * The amount of buffer time before the prediction task runs. By default, all prediction tasks that are automatically created by a predictive scaling rule run on the hour. You can specify a buffer time to run prediction tasks and prepare resources in advance. Valid values: 0 to 60. Unit: minutes.
+     * The amount of buffer time before the prediction task runs. By default, all prediction tasks that are automatically created by a predictive scaling rule run on the hour. You can specify a buffer time to run prediction tasks and prepare resources in advance. Valid values: `0` to `60`. Unit: minutes.
      */
     predictiveTaskBufferTime?: pulumi.Input<number | undefined>;
     /**
-     * The action on the predicted maximum value. Valid values: MaxOverridePredictiveValue, PredictiveValueOverrideMax, PredictiveValueOverrideMaxWithBuffer.
+     * The action on the predicted maximum value. Valid values: `MaxOverridePredictiveValue`, `PredictiveValueOverrideMax`, `PredictiveValueOverrideMaxWithBuffer`.
      */
     predictiveValueBehavior?: pulumi.Input<string | undefined>;
     /**
-     * The ratio based on which the predicted value is increased if you set PredictiveValueBehavior to PredictiveValueOverrideMaxWithBuffer. If the predicted value increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks. Valid values: 0 to 100.
+     * The ratio based on which the predicted value is increased if you set PredictiveValueBehavior to PredictiveValueOverrideMaxWithBuffer. If the predicted value increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks. Valid values: `0` to `100`.
      */
     predictiveValueBuffer?: pulumi.Input<number | undefined>;
     /**
@@ -413,7 +413,7 @@ export interface ScalingRuleState {
      */
     scalingRuleName?: pulumi.Input<string | undefined>;
     /**
-     * The scaling rule type, either "SimpleScalingRule", "TargetTrackingScalingRule", "StepScalingRule", "PredictiveScalingRule". Default to "SimpleScalingRule".
+     * The scaling rule type, either "SimpleScalingRule", "TargetTrackingScalingRule", "StepScalingRule", "PredictiveScalingRule". Default to `SimpleScalingRule`.
      */
     scalingRuleType?: pulumi.Input<string | undefined>;
     /**
@@ -432,9 +432,9 @@ export interface ScalingRuleState {
 export interface ScalingRuleArgs {
     /**
      * Adjustment mode of a scaling rule. Optional values:
-     * - QuantityChangeInCapacity: It is used to increase or decrease a specified number of ECS instances.
-     * - PercentChangeInCapacity: It is used to increase or decrease a specified proportion of ECS instances.
-     * - TotalCapacity: It is used to adjust the quantity of ECS instances in the current scaling group to a specified value.
+     * - `QuantityChangeInCapacity`: It is used to increase or decrease a specified number of ECS instances.
+     * - `PercentChangeInCapacity`: It is used to increase or decrease a specified proportion of ECS instances.
+     * - `TotalCapacity`: It is used to adjust the quantity of ECS instances in the current scaling group to a specified value.
      */
     adjustmentType?: pulumi.Input<string | undefined>;
     /**
@@ -453,11 +453,11 @@ export interface ScalingRuleArgs {
      */
     cooldown?: pulumi.Input<number | undefined>;
     /**
-     * Indicates whether scale in by the target tracking policy is disabled. Default to false.
+     * Indicates whether scale in by the target tracking policy is disabled. Default to `false`.
      */
     disableScaleIn?: pulumi.Input<boolean | undefined>;
     /**
-     * The estimated time, in seconds, until a newly launched instance will contribute CloudMonitor metrics. Default to 300.
+     * The estimated time, in seconds, until a newly launched instance will contribute CloudMonitor metrics. Default to `300`.
      */
     estimatedInstanceWarmup?: pulumi.Input<number | undefined>;
     /**
@@ -477,7 +477,7 @@ export interface ScalingRuleArgs {
      */
     metricName?: pulumi.Input<string | undefined>;
     /**
-     * The type of the metric. Valid values: system, custom, hybrid.
+     * The type of the metric. Valid values: `system`, `custom`, `hybrid`.
      */
     metricType?: pulumi.Input<string | undefined>;
     /**
@@ -485,19 +485,19 @@ export interface ScalingRuleArgs {
      */
     minAdjustmentMagnitude?: pulumi.Input<number | undefined>;
     /**
-     * The mode of the predictive scaling rule. Valid values: PredictAndScale, PredictOnly.
+     * The mode of the predictive scaling rule. Valid values: `PredictAndScale`, `PredictOnly`.
      */
     predictiveScalingMode?: pulumi.Input<string | undefined>;
     /**
-     * The amount of buffer time before the prediction task runs. By default, all prediction tasks that are automatically created by a predictive scaling rule run on the hour. You can specify a buffer time to run prediction tasks and prepare resources in advance. Valid values: 0 to 60. Unit: minutes.
+     * The amount of buffer time before the prediction task runs. By default, all prediction tasks that are automatically created by a predictive scaling rule run on the hour. You can specify a buffer time to run prediction tasks and prepare resources in advance. Valid values: `0` to `60`. Unit: minutes.
      */
     predictiveTaskBufferTime?: pulumi.Input<number | undefined>;
     /**
-     * The action on the predicted maximum value. Valid values: MaxOverridePredictiveValue, PredictiveValueOverrideMax, PredictiveValueOverrideMaxWithBuffer.
+     * The action on the predicted maximum value. Valid values: `MaxOverridePredictiveValue`, `PredictiveValueOverrideMax`, `PredictiveValueOverrideMaxWithBuffer`.
      */
     predictiveValueBehavior?: pulumi.Input<string | undefined>;
     /**
-     * The ratio based on which the predicted value is increased if you set PredictiveValueBehavior to PredictiveValueOverrideMaxWithBuffer. If the predicted value increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks. Valid values: 0 to 100.
+     * The ratio based on which the predicted value is increased if you set PredictiveValueBehavior to PredictiveValueOverrideMaxWithBuffer. If the predicted value increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks. Valid values: `0` to `100`.
      */
     predictiveValueBuffer?: pulumi.Input<number | undefined>;
     /**
@@ -517,7 +517,7 @@ export interface ScalingRuleArgs {
      */
     scalingRuleName?: pulumi.Input<string | undefined>;
     /**
-     * The scaling rule type, either "SimpleScalingRule", "TargetTrackingScalingRule", "StepScalingRule", "PredictiveScalingRule". Default to "SimpleScalingRule".
+     * The scaling rule type, either "SimpleScalingRule", "TargetTrackingScalingRule", "StepScalingRule", "PredictiveScalingRule". Default to `SimpleScalingRule`.
      */
     scalingRuleType?: pulumi.Input<string | undefined>;
     /**

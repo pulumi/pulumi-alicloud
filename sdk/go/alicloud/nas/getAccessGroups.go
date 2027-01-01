@@ -71,30 +71,30 @@ type GetAccessGroupsArgs struct {
 	//
 	// Deprecated: Field 'type' has been deprecated from provider version 1.95.0. New field 'access_group_type' replaces it.
 	Type *string `pulumi:"type"`
-	// Specifies whether the time to return is in UTC. Valid values: true and false.
+	// Specifies whether the time to return is in UTC. Valid values: `true` and `false`.
 	UseutcDateTime *bool `pulumi:"useutcDateTime"`
 }
 
 // A collection of values returned by getAccessGroups.
 type GetAccessGroupsResult struct {
-	// (Available in 1.95.0+) The name of the AccessGroup.
+	// (String, Available in 1.95.0+) The name of the AccessGroup.
 	AccessGroupName *string `pulumi:"accessGroupName"`
-	// (Available in 1.95.0+) The type of the AccessGroup.
+	// (String, Available in 1.95.0+) The type of the AccessGroup.
 	AccessGroupType *string `pulumi:"accessGroupType"`
-	// Description of the AccessGroup.
+	// (String) Description of the AccessGroup.
 	Description    *string `pulumi:"description"`
 	FileSystemType *string `pulumi:"fileSystemType"`
-	// A list of AccessGroups. Each element contains the following attributes:
+	// A list of AccessGroups.
 	Groups []GetAccessGroupsGroup `pulumi:"groups"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of AccessGroup IDs, the value is set to `names`. After version 1.95.0 the item value as `<access_group_id>:<file_system_type>`.
+	// (List) A list of AccessGroup IDs, the value is set to `names`. After version 1.95.0 the item value as `<access_group_id>:<file_system_type>`.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of AccessGroup names.
+	// (List) A list of AccessGroup names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// (Deprecated in v1.95.0+) AccessGroupType of the AccessGroup. The Field replace by `accessGroupType` after version 1.95.0.
+	// (String) AccessGroupType of the AccessGroup. It is the same as `accessGroupType` since version 1.95.0.
 	//
 	// Deprecated: Field 'type' has been deprecated from provider version 1.95.0. New field 'access_group_type' replaces it.
 	Type           *string `pulumi:"type"`
@@ -124,7 +124,7 @@ type GetAccessGroupsOutputArgs struct {
 	//
 	// Deprecated: Field 'type' has been deprecated from provider version 1.95.0. New field 'access_group_type' replaces it.
 	Type pulumi.StringPtrInput `pulumi:"type"`
-	// Specifies whether the time to return is in UTC. Valid values: true and false.
+	// Specifies whether the time to return is in UTC. Valid values: `true` and `false`.
 	UseutcDateTime pulumi.BoolPtrInput `pulumi:"useutcDateTime"`
 }
 
@@ -147,17 +147,17 @@ func (o GetAccessGroupsResultOutput) ToGetAccessGroupsResultOutputWithContext(ct
 	return o
 }
 
-// (Available in 1.95.0+) The name of the AccessGroup.
+// (String, Available in 1.95.0+) The name of the AccessGroup.
 func (o GetAccessGroupsResultOutput) AccessGroupName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAccessGroupsResult) *string { return v.AccessGroupName }).(pulumi.StringPtrOutput)
 }
 
-// (Available in 1.95.0+) The type of the AccessGroup.
+// (String, Available in 1.95.0+) The type of the AccessGroup.
 func (o GetAccessGroupsResultOutput) AccessGroupType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAccessGroupsResult) *string { return v.AccessGroupType }).(pulumi.StringPtrOutput)
 }
 
-// Description of the AccessGroup.
+// (String) Description of the AccessGroup.
 func (o GetAccessGroupsResultOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAccessGroupsResult) *string { return v.Description }).(pulumi.StringPtrOutput)
 }
@@ -166,7 +166,7 @@ func (o GetAccessGroupsResultOutput) FileSystemType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAccessGroupsResult) *string { return v.FileSystemType }).(pulumi.StringPtrOutput)
 }
 
-// A list of AccessGroups. Each element contains the following attributes:
+// A list of AccessGroups.
 func (o GetAccessGroupsResultOutput) Groups() GetAccessGroupsGroupArrayOutput {
 	return o.ApplyT(func(v GetAccessGroupsResult) []GetAccessGroupsGroup { return v.Groups }).(GetAccessGroupsGroupArrayOutput)
 }
@@ -176,7 +176,7 @@ func (o GetAccessGroupsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessGroupsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of AccessGroup IDs, the value is set to `names`. After version 1.95.0 the item value as `<access_group_id>:<file_system_type>`.
+// (List) A list of AccessGroup IDs, the value is set to `names`. After version 1.95.0 the item value as `<access_group_id>:<file_system_type>`.
 func (o GetAccessGroupsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAccessGroupsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -185,7 +185,7 @@ func (o GetAccessGroupsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAccessGroupsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of AccessGroup names.
+// (List) A list of AccessGroup names.
 func (o GetAccessGroupsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAccessGroupsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -194,7 +194,7 @@ func (o GetAccessGroupsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAccessGroupsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// (Deprecated in v1.95.0+) AccessGroupType of the AccessGroup. The Field replace by `accessGroupType` after version 1.95.0.
+// (String) AccessGroupType of the AccessGroup. It is the same as `accessGroupType` since version 1.95.0.
 //
 // Deprecated: Field 'type' has been deprecated from provider version 1.95.0. New field 'access_group_type' replaces it.
 func (o GetAccessGroupsResultOutput) Type() pulumi.StringPtrOutput {

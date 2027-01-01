@@ -149,13 +149,15 @@ type LakeAccount struct {
 	AccountPassword pulumi.StringOutput `pulumi:"accountPassword"`
 	// List of permissions granted. See `accountPrivileges` below.
 	AccountPrivileges LakeAccountAccountPrivilegeArrayOutput `pulumi:"accountPrivileges"`
-	// The type of the account.
+	// The type of the account. Supported values:
+	// - `Normal`: Normal account.
+	// - `Super`: Super account.
 	AccountType pulumi.StringPtrOutput `pulumi:"accountType"`
 	// The DBCluster ID.
 	DbClusterId pulumi.StringOutput `pulumi:"dbClusterId"`
 	// List of Alibaba Cloud RAM user IDs to bind.
 	RamUserLists pulumi.StringArrayOutput `pulumi:"ramUserLists"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -213,13 +215,15 @@ type lakeAccountState struct {
 	AccountPassword *string `pulumi:"accountPassword"`
 	// List of permissions granted. See `accountPrivileges` below.
 	AccountPrivileges []LakeAccountAccountPrivilege `pulumi:"accountPrivileges"`
-	// The type of the account.
+	// The type of the account. Supported values:
+	// - `Normal`: Normal account.
+	// - `Super`: Super account.
 	AccountType *string `pulumi:"accountType"`
 	// The DBCluster ID.
 	DbClusterId *string `pulumi:"dbClusterId"`
 	// List of Alibaba Cloud RAM user IDs to bind.
 	RamUserLists []string `pulumi:"ramUserLists"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status *string `pulumi:"status"`
 }
 
@@ -232,13 +236,15 @@ type LakeAccountState struct {
 	AccountPassword pulumi.StringPtrInput
 	// List of permissions granted. See `accountPrivileges` below.
 	AccountPrivileges LakeAccountAccountPrivilegeArrayInput
-	// The type of the account.
+	// The type of the account. Supported values:
+	// - `Normal`: Normal account.
+	// - `Super`: Super account.
 	AccountType pulumi.StringPtrInput
 	// The DBCluster ID.
 	DbClusterId pulumi.StringPtrInput
 	// List of Alibaba Cloud RAM user IDs to bind.
 	RamUserLists pulumi.StringArrayInput
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringPtrInput
 }
 
@@ -261,7 +267,9 @@ type lakeAccountArgs struct {
 	AccountPassword string `pulumi:"accountPassword"`
 	// List of permissions granted. See `accountPrivileges` below.
 	AccountPrivileges []LakeAccountAccountPrivilege `pulumi:"accountPrivileges"`
-	// The type of the account.
+	// The type of the account. Supported values:
+	// - `Normal`: Normal account.
+	// - `Super`: Super account.
 	AccountType *string `pulumi:"accountType"`
 	// The DBCluster ID.
 	DbClusterId string `pulumi:"dbClusterId"`
@@ -279,7 +287,9 @@ type LakeAccountArgs struct {
 	AccountPassword pulumi.StringInput
 	// List of permissions granted. See `accountPrivileges` below.
 	AccountPrivileges LakeAccountAccountPrivilegeArrayInput
-	// The type of the account.
+	// The type of the account. Supported values:
+	// - `Normal`: Normal account.
+	// - `Super`: Super account.
 	AccountType pulumi.StringPtrInput
 	// The DBCluster ID.
 	DbClusterId pulumi.StringInput
@@ -394,7 +404,9 @@ func (o LakeAccountOutput) AccountPrivileges() LakeAccountAccountPrivilegeArrayO
 	return o.ApplyT(func(v *LakeAccount) LakeAccountAccountPrivilegeArrayOutput { return v.AccountPrivileges }).(LakeAccountAccountPrivilegeArrayOutput)
 }
 
-// The type of the account.
+// The type of the account. Supported values:
+// - `Normal`: Normal account.
+// - `Super`: Super account.
 func (o LakeAccountOutput) AccountType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *LakeAccount) pulumi.StringPtrOutput { return v.AccountType }).(pulumi.StringPtrOutput)
 }
@@ -409,7 +421,7 @@ func (o LakeAccountOutput) RamUserLists() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *LakeAccount) pulumi.StringArrayOutput { return v.RamUserLists }).(pulumi.StringArrayOutput)
 }
 
-// The status of the resource.
+// (String) The status of the resource.
 func (o LakeAccountOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *LakeAccount) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

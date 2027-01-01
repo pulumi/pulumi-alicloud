@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Function Compute custom domains of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in 1.98.0+
+ * > **NOTE:** Available since v1.98.0
  *
  * ## Example Usage
  *
@@ -56,7 +56,7 @@ export interface GetCustomDomainsArgs {
  */
 export interface GetCustomDomainsResult {
     /**
-     * A list of custom domains, including the following attributes:
+     * A list of custom domains.
      */
     readonly domains: outputs.fc.GetCustomDomainsDomain[];
     /**
@@ -64,12 +64,12 @@ export interface GetCustomDomainsResult {
      */
     readonly id: string;
     /**
-     * A list of custom domain ids.
+     * (List) A list of custom domain ids.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of custom domain names.
+     * (List) A list of custom domain names.
      */
     readonly names: string[];
     readonly outputFile?: string;
@@ -77,7 +77,7 @@ export interface GetCustomDomainsResult {
 /**
  * This data source provides the Function Compute custom domains of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in 1.98.0+
+ * > **NOTE:** Available since v1.98.0
  *
  * ## Example Usage
  *

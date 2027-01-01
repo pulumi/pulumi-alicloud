@@ -18,7 +18,7 @@ namespace Pulumi.AliCloud.ApiGateway.Outputs
         /// </summary>
         public readonly string? Description;
         /// <summary>
-        /// Constant parameter location; values: 'HEAD' and 'QUERY'.
+        /// Constant parameter location; values: `HEAD` and `QUERY`.
         /// </summary>
         public readonly string In;
         /// <summary>

@@ -28,7 +28,7 @@ class StreamingDataServiceArgs:
 
         :param pulumi.Input[_builtins.str] db_instance_id: The ID of the associated instance.
         :param pulumi.Input[_builtins.str] service_name: Service Name
-        :param pulumi.Input[_builtins.str] service_spec: Resource Specifications
+        :param pulumi.Input[_builtins.str] service_spec: The resource specification in CU (compute units). Valid values are `2`, `4`, `8` and `16`.
         :param pulumi.Input[_builtins.str] service_description: The description of the service.
         """
         pulumi.set(__self__, "db_instance_id", db_instance_id)
@@ -65,7 +65,7 @@ class StreamingDataServiceArgs:
     @pulumi.getter(name="serviceSpec")
     def service_spec(self) -> pulumi.Input[_builtins.str]:
         """
-        Resource Specifications
+        The resource specification in CU (compute units). Valid values are `2`, `4`, `8` and `16`.
         """
         return pulumi.get(self, "service_spec")
 
@@ -99,13 +99,13 @@ class _StreamingDataServiceState:
         """
         Input properties used for looking up and filtering StreamingDataService resources.
 
-        :param pulumi.Input[_builtins.str] create_time: Create time
+        :param pulumi.Input[_builtins.str] create_time: (String) Create time
         :param pulumi.Input[_builtins.str] db_instance_id: The ID of the associated instance.
         :param pulumi.Input[_builtins.str] service_description: The description of the service.
-        :param pulumi.Input[_builtins.str] service_id: Service ID
+        :param pulumi.Input[_builtins.str] service_id: (String) Service ID
         :param pulumi.Input[_builtins.str] service_name: Service Name
-        :param pulumi.Input[_builtins.str] service_spec: Resource Specifications
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] service_spec: The resource specification in CU (compute units). Valid values are `2`, `4`, `8` and `16`.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         """
         if create_time is not None:
             pulumi.set(__self__, "create_time", create_time)
@@ -126,7 +126,7 @@ class _StreamingDataServiceState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Create time
+        (String) Create time
         """
         return pulumi.get(self, "create_time")
 
@@ -162,7 +162,7 @@ class _StreamingDataServiceState:
     @pulumi.getter(name="serviceId")
     def service_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Service ID
+        (String) Service ID
         """
         return pulumi.get(self, "service_id")
 
@@ -186,7 +186,7 @@ class _StreamingDataServiceState:
     @pulumi.getter(name="serviceSpec")
     def service_spec(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Resource Specifications
+        The resource specification in CU (compute units). Valid values are `2`, `4`, `8` and `16`.
         """
         return pulumi.get(self, "service_spec")
 
@@ -198,7 +198,7 @@ class _StreamingDataServiceState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 
@@ -283,7 +283,7 @@ class StreamingDataService(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] db_instance_id: The ID of the associated instance.
         :param pulumi.Input[_builtins.str] service_description: The description of the service.
         :param pulumi.Input[_builtins.str] service_name: Service Name
-        :param pulumi.Input[_builtins.str] service_spec: Resource Specifications
+        :param pulumi.Input[_builtins.str] service_spec: The resource specification in CU (compute units). Valid values are `2`, `4`, `8` and `16`.
         """
         ...
     @overload
@@ -416,13 +416,13 @@ class StreamingDataService(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: Create time
+        :param pulumi.Input[_builtins.str] create_time: (String) Create time
         :param pulumi.Input[_builtins.str] db_instance_id: The ID of the associated instance.
         :param pulumi.Input[_builtins.str] service_description: The description of the service.
-        :param pulumi.Input[_builtins.str] service_id: Service ID
+        :param pulumi.Input[_builtins.str] service_id: (String) Service ID
         :param pulumi.Input[_builtins.str] service_name: Service Name
-        :param pulumi.Input[_builtins.str] service_spec: Resource Specifications
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] service_spec: The resource specification in CU (compute units). Valid values are `2`, `4`, `8` and `16`.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -461,7 +461,7 @@ class StreamingDataService(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        Create time
+        (String) Create time
         """
         return pulumi.get(self, "create_time")
 
@@ -485,7 +485,7 @@ class StreamingDataService(pulumi.CustomResource):
     @pulumi.getter(name="serviceId")
     def service_id(self) -> pulumi.Output[_builtins.str]:
         """
-        Service ID
+        (String) Service ID
         """
         return pulumi.get(self, "service_id")
 
@@ -501,7 +501,7 @@ class StreamingDataService(pulumi.CustomResource):
     @pulumi.getter(name="serviceSpec")
     def service_spec(self) -> pulumi.Output[_builtins.str]:
         """
-        Resource Specifications
+        The resource specification in CU (compute units). Valid values are `2`, `4`, `8` and `16`.
         """
         return pulumi.get(self, "service_spec")
 
@@ -509,7 +509,7 @@ class StreamingDataService(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 

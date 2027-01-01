@@ -81,7 +81,8 @@ import javax.annotation.Nullable;
 public class Acl extends com.pulumi.resources.CustomResource {
     /**
      * The list of the ACL entries. You can add up to `20` entries in each call.  See `aclEntries` below for details.
-     * **NOTE:** &#34;Field &#39;acl_entries&#39; has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource &#39;alicloud_alb_acl_entry_attachment&#39;.&#34;,
+     * 
+     * &gt; **NOTE:** &#34;Field `aclEntries` has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource `alicloud.alb.AclEntryAttachment`.&#34;,
      * 
      * @deprecated Field &#39;acl_entries&#39; has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource &#39;alicloud_alb_acl_entry_attachment&#39;.
      * 
@@ -92,7 +93,8 @@ public class Acl extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The list of the ACL entries. You can add up to `20` entries in each call.  See `aclEntries` below for details.
-     * **NOTE:** &#34;Field &#39;acl_entries&#39; has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource &#39;alicloud_alb_acl_entry_attachment&#39;.&#34;,
+     * 
+     * &gt; **NOTE:** &#34;Field `aclEntries` has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource `alicloud.alb.AclEntryAttachment`.&#34;,
      * 
      */
     public Output<List<AclAclEntry>> aclEntries() {
@@ -141,14 +143,14 @@ public class Acl extends com.pulumi.resources.CustomResource {
         return this.resourceGroupId;
     }
     /**
-     * The state of the ACL. Valid values:`Provisioning`, `Available` and `Configuring`. `Provisioning`: The ACL is being created. `Available`: The ACL is available. `Configuring`: The ACL is being configured.
+     * (String) The state of the ACL. Valid values:`Provisioning`, `Available` and `Configuring`. `Provisioning`: The ACL is being created. `Available`: The ACL is available. `Configuring`: The ACL is being configured.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The state of the ACL. Valid values:`Provisioning`, `Available` and `Configuring`. `Provisioning`: The ACL is being created. `Available`: The ACL is available. `Configuring`: The ACL is being configured.
+     * @return (String) The state of the ACL. Valid values:`Provisioning`, `Available` and `Configuring`. `Provisioning`: The ACL is being created. `Available`: The ACL is available. `Configuring`: The ACL is being configured.
      * 
      */
     public Output<String> status() {

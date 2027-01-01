@@ -33,14 +33,14 @@ public final class GetKubernetesAddonsArgs extends com.pulumi.resources.InvokeAr
     }
 
     /**
-     * A list of addon IDs. The id of addon consists of the cluster id and the addon name, with the structure &lt;cluster_ud&gt;:&lt;addon_name&gt;.
+     * A list of addon IDs. The id of addon consists of the cluster id and the addon name, with the structure `&lt;cluster_ud&gt;:&lt;addon_name&gt;`.
      * 
      */
     @Import(name="ids")
     private @Nullable Output<List<String>> ids;
 
     /**
-     * @return A list of addon IDs. The id of addon consists of the cluster id and the addon name, with the structure &lt;cluster_ud&gt;:&lt;addon_name&gt;.
+     * @return A list of addon IDs. The id of addon consists of the cluster id and the addon name, with the structure `&lt;cluster_ud&gt;:&lt;addon_name&gt;`.
      * 
      */
     public Optional<Output<List<String>>> ids() {
@@ -110,7 +110,7 @@ public final class GetKubernetesAddonsArgs extends com.pulumi.resources.InvokeAr
         }
 
         /**
-         * @param ids A list of addon IDs. The id of addon consists of the cluster id and the addon name, with the structure &lt;cluster_ud&gt;:&lt;addon_name&gt;.
+         * @param ids A list of addon IDs. The id of addon consists of the cluster id and the addon name, with the structure `&lt;cluster_ud&gt;:&lt;addon_name&gt;`.
          * 
          * @return builder
          * 
@@ -121,7 +121,7 @@ public final class GetKubernetesAddonsArgs extends com.pulumi.resources.InvokeAr
         }
 
         /**
-         * @param ids A list of addon IDs. The id of addon consists of the cluster id and the addon name, with the structure &lt;cluster_ud&gt;:&lt;addon_name&gt;.
+         * @param ids A list of addon IDs. The id of addon consists of the cluster id and the addon name, with the structure `&lt;cluster_ud&gt;:&lt;addon_name&gt;`.
          * 
          * @return builder
          * 
@@ -131,7 +131,7 @@ public final class GetKubernetesAddonsArgs extends com.pulumi.resources.InvokeAr
         }
 
         /**
-         * @param ids A list of addon IDs. The id of addon consists of the cluster id and the addon name, with the structure &lt;cluster_ud&gt;:&lt;addon_name&gt;.
+         * @param ids A list of addon IDs. The id of addon consists of the cluster id and the addon name, with the structure `&lt;cluster_ud&gt;:&lt;addon_name&gt;`.
          * 
          * @return builder
          * 

@@ -150,42 +150,42 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.archVersion;
     }
     /**
-     * Specifies whether to enable auto-renewal for the instance. Valid when the `paymentType` is `Subscription`. Default value: false. Valid values: true(enables auto-renewal), false(disables auto-renewal).
+     * Specifies whether to enable auto-renewal for the instance. Valid when the `paymentType` is `Subscription`. Default value: `false`. Valid values: `true`(enables auto-renewal), false(disables auto-renewal). The value is case-insensitive. Any other non-empty value is rejected when the renewal change is applied instead of being silently treated as `false`. Since v2.7.0, changes to this argument are applied in place.
      * 
      */
     @Export(name="autoRenew", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> autoRenew;
 
     /**
-     * @return Specifies whether to enable auto-renewal for the instance. Valid when the `paymentType` is `Subscription`. Default value: false. Valid values: true(enables auto-renewal), false(disables auto-renewal).
+     * @return Specifies whether to enable auto-renewal for the instance. Valid when the `paymentType` is `Subscription`. Default value: `false`. Valid values: `true`(enables auto-renewal), false(disables auto-renewal). The value is case-insensitive. Any other non-empty value is rejected when the renewal change is applied instead of being silently treated as `false`. Since v2.7.0, changes to this argument are applied in place.
      * 
      */
     public Output<Optional<String>> autoRenew() {
         return Codegen.optional(this.autoRenew);
     }
     /**
-     * The subscription duration that is supported by auto-renewal. Unit: months. Valid values: `1` to `12`. This parameter is required only if the AutoRenew parameter is set to true.
+     * The subscription duration that is supported by auto-renewal. Unit: months. Values in the 1-12 range are accepted at plan time to keep legacy configurations working; when a renewal change is actually applied, only `1`, `2`, `3`, `6`, and `12` take effect, because these are the month counts the BSS renewal API accepts. This parameter is required only if the AutoRenew parameter is set to true. Since v2.7.0, changes to this argument are applied in place.
      * 
      */
     @Export(name="autoRenewPeriod", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> autoRenewPeriod;
 
     /**
-     * @return The subscription duration that is supported by auto-renewal. Unit: months. Valid values: `1` to `12`. This parameter is required only if the AutoRenew parameter is set to true.
+     * @return The subscription duration that is supported by auto-renewal. Unit: months. Values in the 1-12 range are accepted at plan time to keep legacy configurations working; when a renewal change is actually applied, only `1`, `2`, `3`, `6`, and `12` take effect, because these are the month counts the BSS renewal API accepts. This parameter is required only if the AutoRenew parameter is set to true. Since v2.7.0, changes to this argument are applied in place.
      * 
      */
     public Output<Optional<String>> autoRenewPeriod() {
         return Codegen.optional(this.autoRenewPeriod);
     }
     /**
-     * The cold storage capacity of the instance. Unit: GB. Valid values: [800, 1000000].
+     * The cold storage capacity of the instance. Unit: GB. Valid values: `800`, `1000000`.
      * 
      */
     @Export(name="coldStorage", refs={Integer.class}, tree="[0]")
     private Output<Integer> coldStorage;
 
     /**
-     * @return The cold storage capacity of the instance. Unit: GB. Valid values: [800, 1000000].
+     * @return The cold storage capacity of the instance. Unit: GB. Valid values: `800`, `1000000`.
      * 
      */
     public Output<Integer> coldStorage() {
@@ -238,14 +238,18 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.deletionProection;
     }
     /**
-     * The disk type of instance. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloudEssdPl0`, `capacityCloudStorage`, `localSsdPro`, `localHddPro`. **NOTE:** From version 1.207.0, `diskCategory` can be set to `cloudEssdPl0`.
+     * The disk type of instance. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloudEssdPl0`, `capacityCloudStorage`, `localSsdPro`, `localHddPro`.
+     * 
+     * &gt; **NOTE:** From version 1.207.0, `diskCategory` can be set to `cloudEssdPl0`.
      * 
      */
     @Export(name="diskCategory", refs={String.class}, tree="[0]")
     private Output<String> diskCategory;
 
     /**
-     * @return The disk type of instance. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloudEssdPl0`, `capacityCloudStorage`, `localSsdPro`, `localHddPro`. **NOTE:** From version 1.207.0, `diskCategory` can be set to `cloudEssdPl0`.
+     * @return The disk type of instance. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloudEssdPl0`, `capacityCloudStorage`, `localSsdPro`, `localHddPro`.
+     * 
+     * &gt; **NOTE:** From version 1.207.0, `diskCategory` can be set to `cloudEssdPl0`.
      * 
      */
     public Output<String> diskCategory() {
@@ -266,84 +270,84 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.duration);
     }
     /**
-     * (Available since v1.163.0) Whether to enable file engine.
+     * (Bool, Available since v1.163.0) Whether to enable file engine.
      * 
      */
     @Export(name="enabledFileEngine", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> enabledFileEngine;
 
     /**
-     * @return (Available since v1.163.0) Whether to enable file engine.
+     * @return (Bool, Available since v1.163.0) Whether to enable file engine.
      * 
      */
     public Output<Boolean> enabledFileEngine() {
         return this.enabledFileEngine;
     }
     /**
-     * (Available since v1.163.0) Whether to enable lts engine.
+     * (Bool, Available since v1.163.0) Whether to enable lts engine.
      * 
      */
     @Export(name="enabledLtsEngine", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> enabledLtsEngine;
 
     /**
-     * @return (Available since v1.163.0) Whether to enable lts engine.
+     * @return (Bool, Available since v1.163.0) Whether to enable lts engine.
      * 
      */
     public Output<Boolean> enabledLtsEngine() {
         return this.enabledLtsEngine;
     }
     /**
-     * (Available since v1.163.0) Whether to enable search engine.
+     * (Bool, Available since v1.163.0) Whether to enable search engine.
      * 
      */
     @Export(name="enabledSearchEngine", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> enabledSearchEngine;
 
     /**
-     * @return (Available since v1.163.0) Whether to enable search engine.
+     * @return (Bool, Available since v1.163.0) Whether to enable search engine.
      * 
      */
     public Output<Boolean> enabledSearchEngine() {
         return this.enabledSearchEngine;
     }
     /**
-     * (Available since v1.211.0) Whether to enable streaming engine.
+     * (Bool, Available since v1.211.0) Whether to enable streaming engine.
      * 
      */
     @Export(name="enabledStreamEngine", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> enabledStreamEngine;
 
     /**
-     * @return (Available since v1.211.0) Whether to enable streaming engine.
+     * @return (Bool, Available since v1.211.0) Whether to enable streaming engine.
      * 
      */
     public Output<Boolean> enabledStreamEngine() {
         return this.enabledStreamEngine;
     }
     /**
-     * (Available since v1.163.0) Whether to enable table engine.
+     * (Bool, Available since v1.163.0) Whether to enable table engine.
      * 
      */
     @Export(name="enabledTableEngine", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> enabledTableEngine;
 
     /**
-     * @return (Available since v1.163.0) Whether to enable table engine.
+     * @return (Bool, Available since v1.163.0) Whether to enable table engine.
      * 
      */
     public Output<Boolean> enabledTableEngine() {
         return this.enabledTableEngine;
     }
     /**
-     * (Available since v1.163.0) Whether to enable time serires engine.
+     * (Bool, Available since v1.163.0) Whether to enable time serires engine.
      * 
      */
     @Export(name="enabledTimeSeriresEngine", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> enabledTimeSeriresEngine;
 
     /**
-     * @return (Available since v1.163.0) Whether to enable time serires engine.
+     * @return (Bool, Available since v1.163.0) Whether to enable time serires engine.
      * 
      */
     public Output<Boolean> enabledTimeSeriresEngine() {
@@ -392,14 +396,14 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.instanceName);
     }
     /**
-     * The storage capacity of the instance. Unit: GB. Valid values: [80, 10485760], and the value must be divisible by 80.
+     * The storage capacity of the instance. Unit: GB. Valid values: `80`, `10485760`, and the value must be divisible by 80.
      * 
      */
     @Export(name="instanceStorage", refs={String.class}, tree="[0]")
     private Output<String> instanceStorage;
 
     /**
-     * @return The storage capacity of the instance. Unit: GB. Valid values: [80, 10485760], and the value must be divisible by 80.
+     * @return The storage capacity of the instance. Unit: GB. Valid values: `80`, `10485760`, and the value must be divisible by 80.
      * 
      */
     public Output<String> instanceStorage() {
@@ -616,14 +620,14 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.searchEngineSpecification;
     }
     /**
-     * (Available since v1.196.0) The instance type.
+     * (String, Available since v1.196.0) The instance type.
      * 
      */
     @Export(name="serviceType", refs={String.class}, tree="[0]")
     private Output<String> serviceType;
 
     /**
-     * @return (Available since v1.196.0) The instance type.
+     * @return (String, Available since v1.196.0) The instance type.
      * 
      */
     public Output<String> serviceType() {
@@ -658,14 +662,14 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.standbyZoneId);
     }
     /**
-     * The status of Instance.
+     * (String) The status of Instance.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of Instance.
+     * @return (String) The status of Instance.
      * 
      */
     public Output<String> status() {
@@ -756,21 +760,21 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.timeSeriesEngineNodeCount;
     }
     /**
-     * The specification of time series engine. Valid values: `lindorm.g.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.r.8xlarge`.
+     * The specification of time series engine. Valid values: `lindorm.g.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.r.8xlarge`. This parameter conflicts with `timeSeriresEngineSpecification`.
      * 
      */
     @Export(name="timeSeriesEngineSpecification", refs={String.class}, tree="[0]")
     private Output<String> timeSeriesEngineSpecification;
 
     /**
-     * @return The specification of time series engine. Valid values: `lindorm.g.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.r.8xlarge`.
+     * @return The specification of time series engine. Valid values: `lindorm.g.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.r.8xlarge`. This parameter conflicts with `timeSeriresEngineSpecification`.
      * 
      */
     public Output<String> timeSeriesEngineSpecification() {
         return this.timeSeriesEngineSpecification;
     }
     /**
-     * Field `timeSeriresEngineSpecification` has been deprecated from provider version 1.182.0. New field `timeSeriesEngineSpecification` instead.
+     * Field `timeSeriresEngineSpecification` has been deprecated from provider version 1.182.0. New field `timeSeriesEngineSpecification` instead. This parameter conflicts with `timeSeriesEngineSpecification`.
      * 
      * @deprecated Field `timeSeriresEngineSpecification` has been deprecated from provider version 1.182.0. New field `timeSeriesEngineSpecification` instead.
      * 
@@ -780,7 +784,7 @@ public class Instance extends com.pulumi.resources.CustomResource {
     private Output<String> timeSeriresEngineSpecification;
 
     /**
-     * @return Field `timeSeriresEngineSpecification` has been deprecated from provider version 1.182.0. New field `timeSeriesEngineSpecification` instead.
+     * @return Field `timeSeriresEngineSpecification` has been deprecated from provider version 1.182.0. New field `timeSeriesEngineSpecification` instead. This parameter conflicts with `timeSeriesEngineSpecification`.
      * 
      */
     public Output<String> timeSeriresEngineSpecification() {

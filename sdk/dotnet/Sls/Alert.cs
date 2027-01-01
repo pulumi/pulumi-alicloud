@@ -235,7 +235,7 @@ namespace Pulumi.AliCloud.Sls
         public Output<Outputs.AlertConfiguration> Configuration { get; private set; } = null!;
 
         /// <summary>
-        /// Alarm rule creation time.
+        /// (Int) Alarm rule creation time.
         /// </summary>
         [Output("createTime")]
         public Output<int> CreateTime { get; private set; } = null!;
@@ -265,7 +265,7 @@ namespace Pulumi.AliCloud.Sls
         public Output<Outputs.AlertSchedule> Schedule { get; private set; } = null!;
 
         /// <summary>
-        /// Resource attribute field representing alarm status.
+        /// Resource attribute field representing alarm status. Valid values: `ENABLED`, `DISABLED`.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -353,7 +353,7 @@ namespace Pulumi.AliCloud.Sls
         public Input<Inputs.AlertScheduleArgs> Schedule { get; set; } = null!;
 
         /// <summary>
-        /// Resource attribute field representing alarm status.
+        /// Resource attribute field representing alarm status. Valid values: `ENABLED`, `DISABLED`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -379,7 +379,7 @@ namespace Pulumi.AliCloud.Sls
         public Input<Inputs.AlertConfigurationGetArgs>? Configuration { get; set; }
 
         /// <summary>
-        /// Alarm rule creation time.
+        /// (Int) Alarm rule creation time.
         /// </summary>
         [Input("createTime")]
         public Input<int>? CreateTime { get; set; }
@@ -409,7 +409,7 @@ namespace Pulumi.AliCloud.Sls
         public Input<Inputs.AlertScheduleGetArgs>? Schedule { get; set; }
 
         /// <summary>
-        /// Resource attribute field representing alarm status.
+        /// Resource attribute field representing alarm status. Valid values: `ENABLED`, `DISABLED`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

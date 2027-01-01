@@ -14,31 +14,31 @@ namespace Pulumi.AliCloud.Sae.Outputs
     public sealed class GetConfigMapsMapResult
     {
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         public readonly string ConfigMapId;
         /// <summary>
-        /// The Creation Time of the ConfigMap.
+        /// (String) The Creation Time of the ConfigMap.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// ConfigMap instance data. The value's format is a `Json` string
+        /// (String) ConfigMap instance data. The value's format is a `Json` string
         /// </summary>
         public readonly string Data;
         /// <summary>
-        /// The Description of Config Map.
+        /// (String) The Description of Config Map.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of the Config Map.
+        /// (String) The ID of the Config Map.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// ConfigMap instance name.
+        /// (String) ConfigMap instance name.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The NamespaceId of Config Maps.
+        /// The NamespaceId of Config Maps. The Id of Namespace.It can contain 2 to 32 characters.The value is in format {RegionId}:{namespace}.
         /// </summary>
         public readonly string NamespaceId;
 

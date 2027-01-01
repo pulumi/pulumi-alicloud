@@ -92,7 +92,9 @@ export class TransitRouterPrefixListAssociation extends pulumi.CustomResource {
     }
 
     /**
-     * The ID of the next hop. **NOTE:** If `nextHop` is set to `BlackHole`, you must set this parameter to `BlackHole`.
+     * The ID of the next hop.
+     *
+     * > **NOTE:** If `nextHop` is set to `BlackHole`, you must set this parameter to `BlackHole`.
      */
     declare public readonly nextHop: pulumi.Output<string>;
     /**
@@ -112,7 +114,7 @@ export class TransitRouterPrefixListAssociation extends pulumi.CustomResource {
      */
     declare public readonly prefixListId: pulumi.Output<string>;
     /**
-     * The status of the prefix list.
+     * (String) The status of the prefix list.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -176,7 +178,9 @@ export class TransitRouterPrefixListAssociation extends pulumi.CustomResource {
  */
 export interface TransitRouterPrefixListAssociationState {
     /**
-     * The ID of the next hop. **NOTE:** If `nextHop` is set to `BlackHole`, you must set this parameter to `BlackHole`.
+     * The ID of the next hop.
+     *
+     * > **NOTE:** If `nextHop` is set to `BlackHole`, you must set this parameter to `BlackHole`.
      */
     nextHop?: pulumi.Input<string | undefined>;
     /**
@@ -196,7 +200,7 @@ export interface TransitRouterPrefixListAssociationState {
      */
     prefixListId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the prefix list.
+     * (String) The status of the prefix list.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -214,7 +218,9 @@ export interface TransitRouterPrefixListAssociationState {
  */
 export interface TransitRouterPrefixListAssociationArgs {
     /**
-     * The ID of the next hop. **NOTE:** If `nextHop` is set to `BlackHole`, you must set this parameter to `BlackHole`.
+     * The ID of the next hop.
+     *
+     * > **NOTE:** If `nextHop` is set to `BlackHole`, you must set this parameter to `BlackHole`.
      */
     nextHop: pulumi.Input<string>;
     /**

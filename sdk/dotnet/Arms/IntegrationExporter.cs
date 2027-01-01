@@ -108,13 +108,13 @@ namespace Pulumi.AliCloud.Arms
         public Output<string> ClusterId { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the Integration Exporter instance.
+        /// (Int) The ID of the Integration Exporter instance.
         /// </summary>
         [Output("instanceId")]
         public Output<int> InstanceId { get; private set; } = null!;
 
         /// <summary>
-        /// The type of prometheus integration.
+        /// The type of prometheus integration. Supported values:
         /// </summary>
         [Output("integrationType")]
         public Output<string> IntegrationType { get; private set; } = null!;
@@ -178,7 +178,7 @@ namespace Pulumi.AliCloud.Arms
         public Input<string> ClusterId { get; set; } = null!;
 
         /// <summary>
-        /// The type of prometheus integration.
+        /// The type of prometheus integration. Supported values:
         /// </summary>
         [Input("integrationType", required: true)]
         public Input<string> IntegrationType { get; set; } = null!;
@@ -204,13 +204,13 @@ namespace Pulumi.AliCloud.Arms
         public Input<string>? ClusterId { get; set; }
 
         /// <summary>
-        /// The ID of the Integration Exporter instance.
+        /// (Int) The ID of the Integration Exporter instance.
         /// </summary>
         [Input("instanceId")]
         public Input<int>? InstanceId { get; set; }
 
         /// <summary>
-        /// The type of prometheus integration.
+        /// The type of prometheus integration. Supported values:
         /// </summary>
         [Input("integrationType")]
         public Input<string>? IntegrationType { get; set; }

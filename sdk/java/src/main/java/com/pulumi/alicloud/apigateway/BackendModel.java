@@ -117,14 +117,14 @@ public class BackendModel extends com.pulumi.resources.CustomResource {
         return this.backendModelData;
     }
     /**
-     * The ID of the Backend Model.
+     * (String) The ID of the Backend Model.
      * 
      */
     @Export(name="backendModelId", refs={String.class}, tree="[0]")
     private Output<String> backendModelId;
 
     /**
-     * @return The ID of the Backend Model.
+     * @return (String) The ID of the Backend Model.
      * 
      */
     public Output<String> backendModelId() {

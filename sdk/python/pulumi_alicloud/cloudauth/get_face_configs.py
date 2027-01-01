@@ -50,6 +50,9 @@ class GetFaceConfigsResult:
     @_builtins.property
     @pulumi.getter
     def configs(self) -> Sequence['outputs.GetFaceConfigsConfigResult']:
+        """
+        A list of Cloudauth Face Configs.
+        """
         return pulumi.get(self, "configs")
 
     @_builtins.property
@@ -73,6 +76,9 @@ class GetFaceConfigsResult:
     @_builtins.property
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
+        """
+        (List) A list of Face Config names.
+        """
         return pulumi.get(self, "names")
 
     @_builtins.property
@@ -102,7 +108,7 @@ def get_face_configs(ids: Optional[Sequence[_builtins.str]] = None,
     """
     This data source provides the Cloudauth Face Configs of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.137.0+.
+    > **NOTE:** Available since v1.137.0+.
 
     ## Example Usage
 
@@ -122,7 +128,7 @@ def get_face_configs(ids: Optional[Sequence[_builtins.str]] = None,
 
 
     :param Sequence[_builtins.str] ids: A list of Face Config IDs.
-    :param _builtins.str name_regex: A regex string to filter results by biz_name.
+    :param _builtins.str name_regex: A regex string to filter results by `biz_name`.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     """
     __args__ = dict()
@@ -146,7 +152,7 @@ def get_face_configs_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_bu
     """
     This data source provides the Cloudauth Face Configs of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.137.0+.
+    > **NOTE:** Available since v1.137.0+.
 
     ## Example Usage
 
@@ -166,7 +172,7 @@ def get_face_configs_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_bu
 
 
     :param Sequence[_builtins.str] ids: A list of Face Config IDs.
-    :param _builtins.str name_regex: A regex string to filter results by biz_name.
+    :param _builtins.str name_regex: A regex string to filter results by `biz_name`.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     """
     __args__ = dict()

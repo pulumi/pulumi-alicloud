@@ -25,7 +25,7 @@ class VpcFirewallAclEngineModeArgs:
         """
         The set of arguments for constructing a VpcFirewallAclEngineMode resource.
 
-        :param pulumi.Input[_builtins.int] strict_mode: The mode of the ACL engine. Possible values are `0`, `1`.
+        :param pulumi.Input[_builtins.int] strict_mode: The mode of the ACL engine. Supported values:
         :param pulumi.Input[_builtins.str] vpc_firewall_id: The ID of the VPC firewall.
         :param pulumi.Input[_builtins.str] member_uid: The ID of member account.
         """
@@ -38,7 +38,7 @@ class VpcFirewallAclEngineModeArgs:
     @pulumi.getter(name="strictMode")
     def strict_mode(self) -> pulumi.Input[_builtins.int]:
         """
-        The mode of the ACL engine. Possible values are `0`, `1`.
+        The mode of the ACL engine. Supported values:
         """
         return pulumi.get(self, "strict_mode")
 
@@ -81,7 +81,7 @@ class _VpcFirewallAclEngineModeState:
         Input properties used for looking up and filtering VpcFirewallAclEngineMode resources.
 
         :param pulumi.Input[_builtins.str] member_uid: The ID of member account.
-        :param pulumi.Input[_builtins.int] strict_mode: The mode of the ACL engine. Possible values are `0`, `1`.
+        :param pulumi.Input[_builtins.int] strict_mode: The mode of the ACL engine. Supported values:
         :param pulumi.Input[_builtins.str] vpc_firewall_id: The ID of the VPC firewall.
         """
         if member_uid is not None:
@@ -107,7 +107,7 @@ class _VpcFirewallAclEngineModeState:
     @pulumi.getter(name="strictMode")
     def strict_mode(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The mode of the ACL engine. Possible values are `0`, `1`.
+        The mode of the ACL engine. Supported values:
         """
         return pulumi.get(self, "strict_mode")
 
@@ -215,7 +215,7 @@ class VpcFirewallAclEngineMode(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] member_uid: The ID of member account.
-        :param pulumi.Input[_builtins.int] strict_mode: The mode of the ACL engine. Possible values are `0`, `1`.
+        :param pulumi.Input[_builtins.int] strict_mode: The mode of the ACL engine. Supported values:
         :param pulumi.Input[_builtins.str] vpc_firewall_id: The ID of the VPC firewall.
         """
         ...
@@ -353,7 +353,7 @@ class VpcFirewallAclEngineMode(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] member_uid: The ID of member account.
-        :param pulumi.Input[_builtins.int] strict_mode: The mode of the ACL engine. Possible values are `0`, `1`.
+        :param pulumi.Input[_builtins.int] strict_mode: The mode of the ACL engine. Supported values:
         :param pulumi.Input[_builtins.str] vpc_firewall_id: The ID of the VPC firewall.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -389,7 +389,7 @@ class VpcFirewallAclEngineMode(pulumi.CustomResource):
     @pulumi.getter(name="strictMode")
     def strict_mode(self) -> pulumi.Output[_builtins.int]:
         """
-        The mode of the ACL engine. Possible values are `0`, `1`.
+        The mode of the ACL engine. Supported values:
         """
         return pulumi.get(self, "strict_mode")
 

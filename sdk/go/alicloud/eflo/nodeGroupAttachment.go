@@ -84,7 +84,7 @@ type NodeGroupAttachment struct {
 	NodeGroupId pulumi.StringOutput `pulumi:"nodeGroupId"`
 	// Node ID
 	NodeId pulumi.StringOutput `pulumi:"nodeId"`
-	// User-defined data
+	// The custom executable shell script of the attached node. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
 	UserData pulumi.StringPtrOutput `pulumi:"userData"`
 	// Vpc id
 	VpcId pulumi.StringOutput `pulumi:"vpcId"`
@@ -143,7 +143,7 @@ type nodeGroupAttachmentState struct {
 	NodeGroupId *string `pulumi:"nodeGroupId"`
 	// Node ID
 	NodeId *string `pulumi:"nodeId"`
-	// User-defined data
+	// The custom executable shell script of the attached node. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
 	UserData *string `pulumi:"userData"`
 	// Vpc id
 	VpcId *string `pulumi:"vpcId"`
@@ -164,7 +164,7 @@ type NodeGroupAttachmentState struct {
 	NodeGroupId pulumi.StringPtrInput
 	// Node ID
 	NodeId pulumi.StringPtrInput
-	// User-defined data
+	// The custom executable shell script of the attached node. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
 	UserData pulumi.StringPtrInput
 	// Vpc id
 	VpcId pulumi.StringPtrInput
@@ -195,7 +195,7 @@ type nodeGroupAttachmentArgs struct {
 	NodeGroupId *string `pulumi:"nodeGroupId"`
 	// Node ID
 	NodeId *string `pulumi:"nodeId"`
-	// User-defined data
+	// The custom executable shell script of the attached node. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
 	UserData *string `pulumi:"userData"`
 	// Vpc id
 	VpcId string `pulumi:"vpcId"`
@@ -217,7 +217,7 @@ type NodeGroupAttachmentArgs struct {
 	NodeGroupId pulumi.StringPtrInput
 	// Node ID
 	NodeId pulumi.StringPtrInput
-	// User-defined data
+	// The custom executable shell script of the attached node. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
 	UserData pulumi.StringPtrInput
 	// Vpc id
 	VpcId pulumi.StringInput
@@ -342,7 +342,7 @@ func (o NodeGroupAttachmentOutput) NodeId() pulumi.StringOutput {
 	return o.ApplyT(func(v *NodeGroupAttachment) pulumi.StringOutput { return v.NodeId }).(pulumi.StringOutput)
 }
 
-// User-defined data
+// The custom executable shell script of the attached node. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
 func (o NodeGroupAttachmentOutput) UserData() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *NodeGroupAttachment) pulumi.StringPtrOutput { return v.UserData }).(pulumi.StringPtrOutput)
 }

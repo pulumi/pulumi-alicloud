@@ -14,9 +14,21 @@ namespace Pulumi.AliCloud.Cms.Outputs
     public sealed class GetAlertRulesV2RuleConditionConfigResult
     {
         /// <summary>
-        /// Aggregation Function.
+        /// (Float, Available since 待发布) Child dynamic-baseline absolute deviation dead zone.
+        /// </summary>
+        public readonly double AbsDeviation;
+        /// <summary>
+        /// (String, Available since 待发布) UModel metric-set or log-set aggregation function.
         /// </summary>
         public readonly string Aggregate;
+        /// <summary>
+        /// (Int, Available since 待发布) Consecutive SLS trigger count.
+        /// </summary>
+        public readonly int AlertCount;
+        /// <summary>
+        /// (String, Available since 待发布) Child dynamic-baseline period.
+        /// </summary>
+        public readonly string BaselinePeriod;
         /// <summary>
         /// Comparison condition list (type=APM_COMPOSITE).
         /// </summary>
@@ -26,11 +38,23 @@ namespace Pulumi.AliCloud.Cms.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAlertRulesV2RuleConditionConfigCompositeEscalationResult> CompositeEscalations;
         /// <summary>
-        /// Duration (seconds).
+        /// (String, Available since 待发布) Deprecated SLS count comparison operator returned for compatibility.
+        /// </summary>
+        public readonly string CountOperator;
+        /// <summary>
+        /// (Int, Available since 待发布) Optional SLS match-count threshold.
+        /// </summary>
+        public readonly int CountThreshold;
+        /// <summary>
+        /// (Int, Available since 待发布) Trigger duration in seconds.
         /// </summary>
         public readonly int DurationSecs;
         /// <summary>
-        /// The escalation policy type (type=CLOUD_MONITORING).
+        /// (Bool, Available since 待发布) Whether highest-severity suppression is enabled for a UModel metric-set multi or Prometheus multi condition.
+        /// </summary>
+        public readonly bool EnableSeveritySuppression;
+        /// <summary>
+        /// (String) The escalation policy type for a Cloud Monitoring condition.
         /// </summary>
         public readonly string EscalationType;
         /// <summary>
@@ -38,19 +62,55 @@ namespace Pulumi.AliCloud.Cms.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAlertRulesV2RuleConditionConfigExpressEscalationResult> ExpressEscalations;
         /// <summary>
-        /// The raw V1 query JSON string returned when type=UNKNOWN_QUERY and parsing fails.
+        /// (String) The raw V1 query JSON string returned when type=UNKNOWN_QUERY and parsing fails.
         /// </summary>
         public readonly string LegacyRaw;
         /// <summary>
-        /// Returned when type=UNKNOWN_QUERY, indicating that this rule cannot be edited through the new API.
+        /// (String) Returned when type=UNKNOWN_QUERY, indicating that this rule cannot be edited through the new API.
         /// </summary>
         public readonly string LegacyType;
         /// <summary>
-        /// No-data processing policy (type=CLOUD_MONITORING).
+        /// (String, Available since 待发布) Deprecated SLS match field returned for compatibility.
+        /// </summary>
+        public readonly string MatchField;
+        /// <summary>
+        /// (String, Available since 待发布) Deprecated SLS match operator returned for compatibility.
+        /// </summary>
+        public readonly string MatchOperator;
+        /// <summary>
+        /// (String, Available since 待发布) Deprecated SLS match value returned for compatibility.
+        /// </summary>
+        public readonly string MatchValue;
+        /// <summary>
+        /// (Float, Available since 待发布) Child upper range bound.
+        /// </summary>
+        public readonly double Max;
+        /// <summary>
+        /// (Float, Available since 待发布) Child lower range bound.
+        /// </summary>
+        public readonly double Min;
+        /// <summary>
+        /// (String, Available since 待发布) SLS no-data alert level.
+        /// </summary>
+        public readonly string NoDataAlertLevel;
+        /// <summary>
+        /// (String, Available since 待发布) Prometheus no-data alert severity.
+        /// </summary>
+        public readonly string NoDataAlertSeverity;
+        /// <summary>
+        /// (Float, Available since 待发布) APM no-data append value.
+        /// </summary>
+        public readonly double NoDataAppendValue;
+        /// <summary>
+        /// (Int, Available since 待发布) Reserved no-data duration.
+        /// </summary>
+        public readonly int NoDataDurationSecs;
+        /// <summary>
+        /// (String) No-data processing policy.
         /// </summary>
         public readonly string NoDataPolicy;
         /// <summary>
-        /// Label filter operator.
+        /// (String, Available since 待发布) Label comparison operator.
         /// </summary>
         public readonly string Operator;
         /// <summary>
@@ -58,11 +118,15 @@ namespace Pulumi.AliCloud.Cms.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAlertRulesV2RuleConditionConfigPrometheusResult> Prometheuses;
         /// <summary>
-        /// The logical relationship between conditions (type=APM_COMPOSITE).
+        /// (String) The logical relationship between multiple metrics.
         /// </summary>
         public readonly string Relation;
         /// <summary>
-        /// Severity Level.
+        /// (String, Available since 待发布) Child dynamic-baseline sensitivity.
+        /// </summary>
+        public readonly string Sensitivity;
+        /// <summary>
+        /// (String, Available since 待发布) Trigger severity level.
         /// </summary>
         public readonly string Severity;
         /// <summary>
@@ -70,35 +134,51 @@ namespace Pulumi.AliCloud.Cms.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAlertRulesV2RuleConditionConfigSimpleEscalationResult> SimpleEscalations;
         /// <summary>
-        /// Threshold.
+        /// (Float, Available since 待发布) Child numeric threshold.
         /// </summary>
         public readonly double Threshold;
         /// <summary>
-        /// Multi-severity threshold list (used when UMODEL_METRICSET is specified).
+        /// (List) Multi-severity threshold list for an APM simple condition.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAlertRulesV2RuleConditionConfigThresholdListResult> ThresholdLists;
         /// <summary>
-        /// The scheduling type.
+        /// (List, Available since 待发布) Trigger cases for SLS, UModel metric-set multi, and Prometheus multi conditions. See `Triggers` below.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetAlertRulesV2RuleConditionConfigTriggerResult> Triggers;
+        /// <summary>
+        /// (String) The scheduling type.
         /// </summary>
         public readonly string Type;
         /// <summary>
-        /// Year-over-year time unit.
+        /// (String) Year-over-year time unit.
         /// </summary>
         public readonly string YoyTimeUnit;
         /// <summary>
-        /// Year-over-Year Time Value (Effective only when type=APM_SIMPLE and operator=YOY_UP or YOY_DOWN).
+        /// (Int) Year-over-year time value.
         /// </summary>
         public readonly int YoyTimeValue;
 
         [OutputConstructor]
         private GetAlertRulesV2RuleConditionConfigResult(
+            double absDeviation,
+
             string aggregate,
+
+            int alertCount,
+
+            string baselinePeriod,
 
             ImmutableArray<Outputs.GetAlertRulesV2RuleConditionConfigCompareListResult> compareLists,
 
             ImmutableArray<Outputs.GetAlertRulesV2RuleConditionConfigCompositeEscalationResult> compositeEscalations,
 
+            string countOperator,
+
+            int countThreshold,
+
             int durationSecs,
+
+            bool enableSeveritySuppression,
 
             string escalationType,
 
@@ -108,6 +188,24 @@ namespace Pulumi.AliCloud.Cms.Outputs
 
             string legacyType,
 
+            string matchField,
+
+            string matchOperator,
+
+            string matchValue,
+
+            double max,
+
+            double min,
+
+            string noDataAlertLevel,
+
+            string noDataAlertSeverity,
+
+            double noDataAppendValue,
+
+            int noDataDurationSecs,
+
             string noDataPolicy,
 
             string @operator,
@@ -115,6 +213,8 @@ namespace Pulumi.AliCloud.Cms.Outputs
             ImmutableArray<Outputs.GetAlertRulesV2RuleConditionConfigPrometheusResult> prometheuses,
 
             string relation,
+
+            string sensitivity,
 
             string severity,
 
@@ -124,28 +224,47 @@ namespace Pulumi.AliCloud.Cms.Outputs
 
             ImmutableArray<Outputs.GetAlertRulesV2RuleConditionConfigThresholdListResult> thresholdLists,
 
+            ImmutableArray<Outputs.GetAlertRulesV2RuleConditionConfigTriggerResult> triggers,
+
             string type,
 
             string yoyTimeUnit,
 
             int yoyTimeValue)
         {
+            AbsDeviation = absDeviation;
             Aggregate = aggregate;
+            AlertCount = alertCount;
+            BaselinePeriod = baselinePeriod;
             CompareLists = compareLists;
             CompositeEscalations = compositeEscalations;
+            CountOperator = countOperator;
+            CountThreshold = countThreshold;
             DurationSecs = durationSecs;
+            EnableSeveritySuppression = enableSeveritySuppression;
             EscalationType = escalationType;
             ExpressEscalations = expressEscalations;
             LegacyRaw = legacyRaw;
             LegacyType = legacyType;
+            MatchField = matchField;
+            MatchOperator = matchOperator;
+            MatchValue = matchValue;
+            Max = max;
+            Min = min;
+            NoDataAlertLevel = noDataAlertLevel;
+            NoDataAlertSeverity = noDataAlertSeverity;
+            NoDataAppendValue = noDataAppendValue;
+            NoDataDurationSecs = noDataDurationSecs;
             NoDataPolicy = noDataPolicy;
             Operator = @operator;
             Prometheuses = prometheuses;
             Relation = relation;
+            Sensitivity = sensitivity;
             Severity = severity;
             SimpleEscalations = simpleEscalations;
             Threshold = threshold;
             ThresholdLists = thresholdLists;
+            Triggers = triggers;
             Type = type;
             YoyTimeUnit = yoyTimeUnit;
             YoyTimeValue = yoyTimeValue;

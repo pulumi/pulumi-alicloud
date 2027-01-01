@@ -70,7 +70,7 @@ namespace Pulumi.AliCloud.Apig
         public Output<string> GatewayId { get; private set; } = null!;
 
         /// <summary>
-        /// The number of model cards currently associated with the model supplier.
+        /// (Int) The number of model cards currently associated with the model supplier.
         /// </summary>
         [Output("modelCount")]
         public Output<int> ModelCount { get; private set; } = null!;
@@ -88,13 +88,13 @@ namespace Pulumi.AliCloud.Apig
         public Output<ImmutableArray<string>> ServiceIds { get; private set; } = null!;
 
         /// <summary>
-        /// Model supplier source.
+        /// (String) Model supplier source.
         /// </summary>
         [Output("source")]
         public Output<string> Source { get; private set; } = null!;
 
         /// <summary>
-        /// The last update time of the model vendor, in the format of yyyy-MM-dd HH:mm:ss.
+        /// (String) The last update time of the model vendor, in the format of yyyy-MM-dd HH:mm:ss.
         /// </summary>
         [Output("updateTime")]
         public Output<string> UpdateTime { get; private set; } = null!;
@@ -196,7 +196,7 @@ namespace Pulumi.AliCloud.Apig
         public Input<string>? GatewayId { get; set; }
 
         /// <summary>
-        /// The number of model cards currently associated with the model supplier.
+        /// (Int) The number of model cards currently associated with the model supplier.
         /// </summary>
         [Input("modelCount")]
         public Input<int>? ModelCount { get; set; }
@@ -220,13 +220,13 @@ namespace Pulumi.AliCloud.Apig
         }
 
         /// <summary>
-        /// Model supplier source.
+        /// (String) Model supplier source.
         /// </summary>
         [Input("source")]
         public Input<string>? Source { get; set; }
 
         /// <summary>
-        /// The last update time of the model vendor, in the format of yyyy-MM-dd HH:mm:ss.
+        /// (String) The last update time of the model vendor, in the format of yyyy-MM-dd HH:mm:ss.
         /// </summary>
         [Input("updateTime")]
         public Input<string>? UpdateTime { get; set; }

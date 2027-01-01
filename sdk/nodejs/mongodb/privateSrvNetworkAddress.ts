@@ -102,7 +102,7 @@ export class PrivateSrvNetworkAddress extends pulumi.CustomResource {
      */
     declare public readonly dbInstanceId: pulumi.Output<string>;
     /**
-     * Private network SRV highly available connection address
+     * (String) Private network SRV highly available connection address
      */
     declare public /*out*/ readonly privateSrvConnectionStringUri: pulumi.Output<string>;
 
@@ -143,7 +143,7 @@ export interface PrivateSrvNetworkAddressState {
      */
     dbInstanceId?: pulumi.Input<string | undefined>;
     /**
-     * Private network SRV highly available connection address
+     * (String) Private network SRV highly available connection address
      */
     privateSrvConnectionStringUri?: pulumi.Input<string | undefined>;
 }

@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides Ecs Capacity Reservation available to the user.
  *
- * > **NOTE:** Available in 1.195.0+
+ * > **NOTE:** Available since v1.195.0
  *
  * ## Example Usage
  *
@@ -47,6 +47,9 @@ export function getCapacityReservations(args?: GetCapacityReservationsArgs, opts
  * A collection of arguments for invoking getCapacityReservations.
  */
 export interface GetCapacityReservationsArgs {
+    /**
+     * A list of Capacity Reservation IDs.
+     */
     capacityReservationIds?: string[];
     /**
      * A list of Capacity Reservation IDs.
@@ -65,11 +68,11 @@ export interface GetCapacityReservationsArgs {
      */
     outputFile?: string;
     /**
-     * The payment type of the resource. value range `PostPaid`, `PrePaid`.
+     * The payment type of the resource. value range `PostPaid`, `PrePaid`. Valid values: `PostPaid`, `PrePaid`.
      */
     paymentType?: string;
     /**
-     * platform of the capacity reservation , value range `windows`, `linux`, `all`.
+     * platform of the capacity reservation , value range `windows`, `linux`, `all`. Valid values: `windows`, `linux`, `all`.
      */
     platform?: string;
     /**
@@ -77,7 +80,7 @@ export interface GetCapacityReservationsArgs {
      */
     resourceGroupId?: string;
     /**
-     * The status of the capacity reservation. value range `All`, `Pending`, `Preparing`, `Prepared`, `Active`, `Released`.
+     * The status of the capacity reservation. value range `All`, `Pending`, `Preparing`, `Prepared`, `Active`, `Released`. Valid values: `All`, `Pending`, `Preparing`, `Prepared`, `Active`, `Released`.
      */
     status?: string;
     /**
@@ -96,48 +99,48 @@ export interface GetCapacityReservationsResult {
      */
     readonly id: string;
     /**
-     * A list of Capacity Reservation IDs.
+     * (List) A list of Capacity Reservation IDs.
      */
     readonly ids: string[];
     /**
-     * Instance type. Currently, you can only set the capacity reservation service for one instance type.
+     * (String) Instance type. Currently, you can only set the capacity reservation service for one instance type.
      */
     readonly instanceType?: string;
     readonly nameRegex?: string;
     /**
-     * A list of name of Capacity Reservations.
+     * (List) A list of name of Capacity Reservations.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The payment type of the resource
+     * (String) The payment type of the resource
      */
     readonly paymentType?: string;
     /**
-     * platform of the capacity reservation.
+     * (String) platform of the capacity reservation.
      */
     readonly platform?: string;
     /**
-     * A list of Capacity Reservation Entries. Each element contains the following attributes:
+     * A list of Capacity Reservation Entries.
      */
     readonly reservations: outputs.ecs.GetCapacityReservationsReservation[];
     /**
-     * The resource group id
+     * (String) The resource group id
      */
     readonly resourceGroupId?: string;
     /**
-     * The status of the capacity reservation.
+     * (String) The status of the capacity reservation.
      */
     readonly status?: string;
     /**
-     * A mapping of tags to assign to the Capacity Reservation.
+     * (Optional, Map) A mapping of tags to assign to the Capacity Reservation.
      */
     readonly tags?: {[key: string]: string};
 }
 /**
  * This data source provides Ecs Capacity Reservation available to the user.
  *
- * > **NOTE:** Available in 1.195.0+
+ * > **NOTE:** Available since v1.195.0
  *
  * ## Example Usage
  *
@@ -175,6 +178,9 @@ export function getCapacityReservationsOutput(args?: GetCapacityReservationsOutp
  * A collection of arguments for invoking getCapacityReservations.
  */
 export interface GetCapacityReservationsOutputArgs {
+    /**
+     * A list of Capacity Reservation IDs.
+     */
     capacityReservationIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * A list of Capacity Reservation IDs.
@@ -193,11 +199,11 @@ export interface GetCapacityReservationsOutputArgs {
      */
     outputFile?: pulumi.Input<string | undefined>;
     /**
-     * The payment type of the resource. value range `PostPaid`, `PrePaid`.
+     * The payment type of the resource. value range `PostPaid`, `PrePaid`. Valid values: `PostPaid`, `PrePaid`.
      */
     paymentType?: pulumi.Input<string | undefined>;
     /**
-     * platform of the capacity reservation , value range `windows`, `linux`, `all`.
+     * platform of the capacity reservation , value range `windows`, `linux`, `all`. Valid values: `windows`, `linux`, `all`.
      */
     platform?: pulumi.Input<string | undefined>;
     /**
@@ -205,7 +211,7 @@ export interface GetCapacityReservationsOutputArgs {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the capacity reservation. value range `All`, `Pending`, `Preparing`, `Prepared`, `Active`, `Released`.
+     * The status of the capacity reservation. value range `All`, `Pending`, `Preparing`, `Prepared`, `Active`, `Released`. Valid values: `All`, `Pending`, `Preparing`, `Prepared`, `Active`, `Released`.
      */
     status?: pulumi.Input<string | undefined>;
     /**

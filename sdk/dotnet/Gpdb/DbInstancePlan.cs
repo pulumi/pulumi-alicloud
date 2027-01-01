@@ -58,7 +58,7 @@ namespace Pulumi.AliCloud.Gpdb
         public Output<string?> PlanEndDate { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the plan.
+        /// (String) The ID of the plan.
         /// </summary>
         [Output("planId")]
         public Output<string> PlanId { get; private set; } = null!;
@@ -76,7 +76,7 @@ namespace Pulumi.AliCloud.Gpdb
         public Output<string> PlanStartDate { get; private set; } = null!;
 
         /// <summary>
-        /// The type of the Plan. Valid values: `PauseResume`, `Resize`.
+        /// The type of the Plan. Valid values: `ModifySpec`, `PauseResume`, `Resize`.
         /// </summary>
         [Output("planType")]
         public Output<string> PlanType { get; private set; } = null!;
@@ -182,7 +182,7 @@ namespace Pulumi.AliCloud.Gpdb
         public Input<string>? PlanStartDate { get; set; }
 
         /// <summary>
-        /// The type of the Plan. Valid values: `PauseResume`, `Resize`.
+        /// The type of the Plan. Valid values: `ModifySpec`, `PauseResume`, `Resize`.
         /// </summary>
         [Input("planType", required: true)]
         public Input<string> PlanType { get; set; } = null!;
@@ -238,7 +238,7 @@ namespace Pulumi.AliCloud.Gpdb
         public Input<string>? PlanEndDate { get; set; }
 
         /// <summary>
-        /// The ID of the plan.
+        /// (String) The ID of the plan.
         /// </summary>
         [Input("planId")]
         public Input<string>? PlanId { get; set; }
@@ -256,7 +256,7 @@ namespace Pulumi.AliCloud.Gpdb
         public Input<string>? PlanStartDate { get; set; }
 
         /// <summary>
-        /// The type of the Plan. Valid values: `PauseResume`, `Resize`.
+        /// The type of the Plan. Valid values: `ModifySpec`, `PauseResume`, `Resize`.
         /// </summary>
         [Input("planType")]
         public Input<string>? PlanType { get; set; }

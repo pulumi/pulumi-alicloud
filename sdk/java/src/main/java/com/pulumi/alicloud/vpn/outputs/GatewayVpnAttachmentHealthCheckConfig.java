@@ -44,7 +44,7 @@ public final class GatewayVpnAttachmentHealthCheckConfig {
      */
     private @Nullable String sip;
     /**
-     * @return The negotiation status of Tunnel.
+     * @return (String) The negotiation status of Tunnel.
      * 
      */
     private @Nullable String status;
@@ -93,7 +93,7 @@ public final class GatewayVpnAttachmentHealthCheckConfig {
         return Optional.ofNullable(this.sip);
     }
     /**
-     * @return The negotiation status of Tunnel.
+     * @return (String) The negotiation status of Tunnel.
      * 
      */
     public Optional<String> status() {

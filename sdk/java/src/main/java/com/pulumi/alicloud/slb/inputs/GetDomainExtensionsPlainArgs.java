@@ -18,14 +18,14 @@ public final class GetDomainExtensionsPlainArgs extends com.pulumi.resources.Inv
     public static final GetDomainExtensionsPlainArgs Empty = new GetDomainExtensionsPlainArgs();
 
     /**
-     * The frontend port used by the HTTPS listener of the SLB instance. Valid values: 1–65535.
+     * The frontend port used by the HTTPS listener of the SLB instance. Valid values: `1` to `65535`.
      * 
      */
     @Import(name="frontendPort", required=true)
     private Integer frontendPort;
 
     /**
-     * @return The frontend port used by the HTTPS listener of the SLB instance. Valid values: 1–65535.
+     * @return The frontend port used by the HTTPS listener of the SLB instance. Valid values: `1` to `65535`.
      * 
      */
     public Integer frontendPort() {
@@ -62,9 +62,17 @@ public final class GetDomainExtensionsPlainArgs extends com.pulumi.resources.Inv
         return this.loadBalancerId;
     }
 
+    /**
+     * File name where to save data source results (after running `pulumi preview`).
+     * 
+     */
     @Import(name="outputFile")
     private @Nullable String outputFile;
 
+    /**
+     * @return File name where to save data source results (after running `pulumi preview`).
+     * 
+     */
     public Optional<String> outputFile() {
         return Optional.ofNullable(this.outputFile);
     }
@@ -97,7 +105,7 @@ public final class GetDomainExtensionsPlainArgs extends com.pulumi.resources.Inv
         }
 
         /**
-         * @param frontendPort The frontend port used by the HTTPS listener of the SLB instance. Valid values: 1–65535.
+         * @param frontendPort The frontend port used by the HTTPS listener of the SLB instance. Valid values: `1` to `65535`.
          * 
          * @return builder
          * 
@@ -139,6 +147,12 @@ public final class GetDomainExtensionsPlainArgs extends com.pulumi.resources.Inv
             return this;
         }
 
+        /**
+         * @param outputFile File name where to save data source results (after running `pulumi preview`).
+         * 
+         * @return builder
+         * 
+         */
         public Builder outputFile(@Nullable String outputFile) {
             $.outputFile = outputFile;
             return this;

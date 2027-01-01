@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetAppsResult {
     /**
-     * @return A list of apps. Each element contains the following attributes:
+     * @return A list of apps.
      * 
      */
     private List<GetAppsApp> apps;
@@ -26,13 +26,13 @@ public final class GetAppsResult {
      */
     private String id;
     /**
-     * @return A list of app IDs.
+     * @return (List) A list of app IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of app names.
+     * @return (List) A list of app names.
      * 
      */
     private List<String> names;
@@ -41,7 +41,7 @@ public final class GetAppsResult {
 
     private GetAppsResult() {}
     /**
-     * @return A list of apps. Each element contains the following attributes:
+     * @return A list of apps.
      * 
      */
     public List<GetAppsApp> apps() {
@@ -55,7 +55,7 @@ public final class GetAppsResult {
         return this.id;
     }
     /**
-     * @return A list of app IDs.
+     * @return (List) A list of app IDs.
      * 
      */
     public List<String> ids() {
@@ -65,7 +65,7 @@ public final class GetAppsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of app names.
+     * @return (List) A list of app names.
      * 
      */
     public List<String> names() {

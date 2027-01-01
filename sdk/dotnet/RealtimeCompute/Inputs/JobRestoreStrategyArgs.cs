@@ -25,7 +25,7 @@ namespace Pulumi.AliCloud.RealtimeCompute.Inputs
         public Input<int>? JobStartTimeInMs { get; set; }
 
         /// <summary>
-        /// Restore type
+        /// Restore type. Valid values: `NONE`, `LATEST_SAVEPOINT`, `FROM_SAVEPOINT`, `LATEST_STATE`.
         /// </summary>
         [Input("kind")]
         public Input<string>? Kind { get; set; }

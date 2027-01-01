@@ -13,7 +13,7 @@ import (
 
 // This data source provides the ALB System Security Policies of the current Alibaba Cloud user.
 //
-// > **NOTE:** Available in v1.183.0+.
+// > **NOTE:** Available since v1.183.0.
 //
 // ## Example Usage
 //
@@ -60,18 +60,19 @@ type GetSystemSecurityPoliciesArgs struct {
 	// A list of System Security Policy IDs.
 	Ids []string `pulumi:"ids"`
 	// File name where to save data source results (after running `pulumi preview`).
-	OutputFile *string           `pulumi:"outputFile"`
-	Tags       map[string]string `pulumi:"tags"`
+	OutputFile *string `pulumi:"outputFile"`
+	// A mapping of tags of the resource.
+	Tags map[string]string `pulumi:"tags"`
 }
 
 // A collection of values returned by getSystemSecurityPolicies.
 type GetSystemSecurityPoliciesResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of System Security Policy IDs.
+	// (List) A list of System Security Policy IDs.
 	Ids        []string `pulumi:"ids"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of ALB Security Policies. Each element contains the following attributes:
+	// A list of ALB Security Policies.
 	Policies []GetSystemSecurityPoliciesPolicy `pulumi:"policies"`
 	Tags     map[string]string                 `pulumi:"tags"`
 }
@@ -87,7 +88,8 @@ type GetSystemSecurityPoliciesOutputArgs struct {
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
-	Tags       pulumi.StringMapInput `pulumi:"tags"`
+	// A mapping of tags of the resource.
+	Tags pulumi.StringMapInput `pulumi:"tags"`
 }
 
 func (GetSystemSecurityPoliciesOutputArgs) ElementType() reflect.Type {
@@ -114,7 +116,7 @@ func (o GetSystemSecurityPoliciesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSystemSecurityPoliciesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of System Security Policy IDs.
+// (List) A list of System Security Policy IDs.
 func (o GetSystemSecurityPoliciesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetSystemSecurityPoliciesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -123,7 +125,7 @@ func (o GetSystemSecurityPoliciesResultOutput) OutputFile() pulumi.StringPtrOutp
 	return o.ApplyT(func(v GetSystemSecurityPoliciesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of ALB Security Policies. Each element contains the following attributes:
+// A list of ALB Security Policies.
 func (o GetSystemSecurityPoliciesResultOutput) Policies() GetSystemSecurityPoliciesPolicyArrayOutput {
 	return o.ApplyT(func(v GetSystemSecurityPoliciesResult) []GetSystemSecurityPoliciesPolicy { return v.Policies }).(GetSystemSecurityPoliciesPolicyArrayOutput)
 }

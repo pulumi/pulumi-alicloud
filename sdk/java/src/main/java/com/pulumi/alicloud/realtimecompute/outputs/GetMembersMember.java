@@ -11,12 +11,12 @@ import java.util.Objects;
 @CustomType
 public final class GetMembersMember {
     /**
-     * @return The ID of the Member.
+     * @return (String) The ID of the Member.
      * 
      */
     private String id;
     /**
-     * @return The member UID.
+     * @return (String) The member UID.
      * 
      */
     private String member;
@@ -31,21 +31,21 @@ public final class GetMembersMember {
      */
     private String resourceId;
     /**
-     * @return The member role.
+     * @return (String) The member role.
      * 
      */
     private String role;
 
     private GetMembersMember() {}
     /**
-     * @return The ID of the Member.
+     * @return (String) The ID of the Member.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The member UID.
+     * @return (String) The member UID.
      * 
      */
     public String member() {
@@ -66,7 +66,7 @@ public final class GetMembersMember {
         return this.resourceId;
     }
     /**
-     * @return The member role.
+     * @return (String) The member role.
      * 
      */
     public String role() {

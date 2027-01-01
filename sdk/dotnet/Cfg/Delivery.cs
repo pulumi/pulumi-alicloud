@@ -18,6 +18,8 @@ namespace Pulumi.AliCloud.Cfg
     /// 
     /// &gt; **NOTE:** Available since v1.171.0.
     /// 
+    /// &gt; **NOTE:** Before you create a delivery channel, the destination must already exist: the OSS bucket, the Log Service project and Logstore, or the MNS topic. Cloud Config must be enabled, and it writes to the destination through the service-linked role `AliyunServiceRoleForConfig`, which is created automatically when you enable Cloud Config or add a member account to an account group. A single account can create up to 5 delivery channels. After a delivery channel is created, it is enabled by default and starts delivering the selected events to the destination.
+    /// 
     /// ## Example Usage
     /// 
     /// Basic Usage
@@ -70,6 +72,56 @@ namespace Pulumi.AliCloud.Cfg
     /// });
     /// ```
     /// 
+    /// ### OSS Usage
+    /// 
+    /// The following example shows how to create a delivery channel that delivers resource change logs and scheduled resource snapshots to an OSS bucket.
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using AliCloud = Pulumi.AliCloud;
+    /// using Std = Pulumi.Std;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var config = new Config();
+    ///     var name = config.Get("name") ?? "tf-example-oss";
+    ///     var @this = AliCloud.GetAccount.Invoke();
+    /// 
+    ///     var @default = new AliCloud.Oss.Bucket("default", new()
+    ///     {
+    ///         BucketName = name,
+    ///         ForceDestroy = true,
+    ///     });
+    /// 
+    ///     var region = Std.Replace.Invoke(new()
+    ///     {
+    ///         Text = @default.Location,
+    ///         Search = "oss-",
+    ///         Replace = "",
+    ///     }).Apply(invoke =&gt; invoke.Result);
+    /// 
+    ///     var uid = @this.Apply(@this =&gt; @this.Apply(getAccountResult =&gt; getAccountResult.Id));
+    /// 
+    ///     var defaultDelivery = new AliCloud.Cfg.Delivery("default", new()
+    ///     {
+    ///         ConfigurationItemChangeNotification = true,
+    ///         ConfigurationSnapshot = true,
+    ///         DeliveryChannelName = name,
+    ///         DeliveryChannelTargetArn = Output.Tuple(uid, @default.BucketName).Apply(values =&gt;
+    ///         {
+    ///             var uid = values.Item1;
+    ///             var bucket = values.Item2;
+    ///             return $"acs:oss:{region}:{uid}:{bucket}";
+    ///         }),
+    ///         DeliveryChannelType = "OSS",
+    ///         Description = name,
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
     /// 📚 Need more examples? VIEW MORE EXAMPLES
     /// 
     /// ## Import
@@ -106,7 +158,7 @@ namespace Pulumi.AliCloud.Cfg
         /// 
         /// If you specify the risk level or resource types for subscription events, this is as follows:
         /// 
-        /// The lowest risk level of the events to which you want to subscribe is in the following format: {"filterType":"RuleRiskLevel","value":"1","multiple":false}, The value field indicates the risk level of the events to which you want to subscribe. Valid values: 1, 2, and 3. The value 1 indicates the high risk level, the value 2 indicates the medium risk level, and the value 3 indicates the low risk level.
+        /// The lowest risk level of the events to which you want to subscribe is in the following format: {"filterType":"RuleRiskLevel","value":"1","multiple":false}, The value field indicates the risk level of the events to which you want to subscribe. Valid values: `1`, `2`, and `3`. The value 1 indicates the high risk level, the value 2 indicates the medium risk level, and the value 3 indicates the low risk level.
         /// 
         /// The setting of the resource types of the events to which you want to subscribe is in the following format: {"filterType":"ResourceType","values":["ACS::ACK::Cluster","ACS::ActionTrail::Trail","ACS::CBWP::CommonBandwidthPackage"],"multiple":true}, The values field indicates the resource types of the events to which you want to subscribe. The value of the field is a JSON array.
         /// 
@@ -116,7 +168,7 @@ namespace Pulumi.AliCloud.Cfg
         public Output<string?> DeliveryChannelCondition { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the delivery channel. It is the same as the resource `Id`.
+        /// (String) The ID of the delivery channel. It is the same as the resource `Id`.
         /// </summary>
         [Output("deliveryChannelId")]
         public Output<string> DeliveryChannelId { get; private set; } = null!;
@@ -129,9 +181,9 @@ namespace Pulumi.AliCloud.Cfg
 
         /// <summary>
         /// The ARN of the delivery destination.
-        /// - If the value of the DeliveryChannelType parameter is OSS, the value of this parameter is the ARN of the destination OSS bucket.
-        /// - If the value of the DeliveryChannelType parameter is MNS, the value of this parameter is the ARN of the destination MNS topic.
-        /// - If the value of the DeliveryChannelType parameter is SLS, the value of this parameter is the ARN of the destination Log Service Logstore.
+        /// - If the value of the `DeliveryChannelType` parameter is `OSS`, the value of this parameter is the ARN of the destination OSS bucket, in the format `acs:oss:{RegionId}:{accountId}:{bucketName}`. `RegionId` is the region ID of the OSS bucket (for example, `cn-shanghai`), `accountId` is the ID of the Alibaba Cloud account, and `bucketName` is the name of the OSS bucket. For example, `acs:oss:cn-shanghai:100931896542****:new-bucket`. Do not add an `oss://` prefix, and do not omit the `RegionId` or `accountId` segment: an ARN such as `acs:oss:::bucketName` is invalid and is rejected by the server with `Invalid.DeliveryChannelTargetArn.Format`.
+        /// - If the value of the `DeliveryChannelType` parameter is `MNS`, the value of this parameter is the ARN of the destination MNS topic, in the format `acs:mns:{RegionId}:{accountId}:/topics/{topicName}`.
+        /// - If the value of the `DeliveryChannelType` parameter is `SLS`, the value of this parameter is the ARN of the destination Log Service Logstore, in the format `acs:log:{RegionId}:{accountId}:project/{projectName}/logstore/{logstoreName}`.
         /// </summary>
         [Output("deliveryChannelTargetArn")]
         public Output<string> DeliveryChannelTargetArn { get; private set; } = null!;
@@ -160,15 +212,13 @@ namespace Pulumi.AliCloud.Cfg
         public Output<bool?> NonCompliantNotification { get; private set; } = null!;
 
         /// <summary>
-        /// The oss ARN of the delivery channel when the value data oversized limit.  The value must be in one of the following formats:  acs:oss:{RegionId}:{Aliuid}:{bucketName} if your delivery destination is an Object Storage Service (OSS) bucket.
+        /// The OSS ARN of the destination bucket that stores oversized data. When the delivered data exceeds the size limit of the delivery channel, Cloud Config stores the oversized data in the specified OSS bucket. The value must be in the following format: `acs:oss:{RegionId}:{accountId}:{bucketName}`. This parameter is only supported for the `SLS` and `MNS` delivery channels: the size limit is 1 MB for `SLS` and 64 KB for `MNS`. If this parameter is not specified, Cloud Config delivers only the summary information. This parameter is not the regular target of an `OSS` delivery channel; use `DeliveryChannelTargetArn` to specify the OSS bucket for an `OSS` delivery channel.
         /// </summary>
         [Output("oversizedDataOssTargetArn")]
         public Output<string?> OversizedDataOssTargetArn { get; private set; } = null!;
 
         /// <summary>
         /// The status of the delivery channel. Valid values:
-        /// - 0: The delivery channel is disabled.
-        /// - 1: The delivery channel is enabled.
         /// </summary>
         [Output("status")]
         public Output<int> Status { get; private set; } = null!;
@@ -242,7 +292,7 @@ namespace Pulumi.AliCloud.Cfg
         /// 
         /// If you specify the risk level or resource types for subscription events, this is as follows:
         /// 
-        /// The lowest risk level of the events to which you want to subscribe is in the following format: {"filterType":"RuleRiskLevel","value":"1","multiple":false}, The value field indicates the risk level of the events to which you want to subscribe. Valid values: 1, 2, and 3. The value 1 indicates the high risk level, the value 2 indicates the medium risk level, and the value 3 indicates the low risk level.
+        /// The lowest risk level of the events to which you want to subscribe is in the following format: {"filterType":"RuleRiskLevel","value":"1","multiple":false}, The value field indicates the risk level of the events to which you want to subscribe. Valid values: `1`, `2`, and `3`. The value 1 indicates the high risk level, the value 2 indicates the medium risk level, and the value 3 indicates the low risk level.
         /// 
         /// The setting of the resource types of the events to which you want to subscribe is in the following format: {"filterType":"ResourceType","values":["ACS::ACK::Cluster","ACS::ActionTrail::Trail","ACS::CBWP::CommonBandwidthPackage"],"multiple":true}, The values field indicates the resource types of the events to which you want to subscribe. The value of the field is a JSON array.
         /// 
@@ -259,9 +309,9 @@ namespace Pulumi.AliCloud.Cfg
 
         /// <summary>
         /// The ARN of the delivery destination.
-        /// - If the value of the DeliveryChannelType parameter is OSS, the value of this parameter is the ARN of the destination OSS bucket.
-        /// - If the value of the DeliveryChannelType parameter is MNS, the value of this parameter is the ARN of the destination MNS topic.
-        /// - If the value of the DeliveryChannelType parameter is SLS, the value of this parameter is the ARN of the destination Log Service Logstore.
+        /// - If the value of the `DeliveryChannelType` parameter is `OSS`, the value of this parameter is the ARN of the destination OSS bucket, in the format `acs:oss:{RegionId}:{accountId}:{bucketName}`. `RegionId` is the region ID of the OSS bucket (for example, `cn-shanghai`), `accountId` is the ID of the Alibaba Cloud account, and `bucketName` is the name of the OSS bucket. For example, `acs:oss:cn-shanghai:100931896542****:new-bucket`. Do not add an `oss://` prefix, and do not omit the `RegionId` or `accountId` segment: an ARN such as `acs:oss:::bucketName` is invalid and is rejected by the server with `Invalid.DeliveryChannelTargetArn.Format`.
+        /// - If the value of the `DeliveryChannelType` parameter is `MNS`, the value of this parameter is the ARN of the destination MNS topic, in the format `acs:mns:{RegionId}:{accountId}:/topics/{topicName}`.
+        /// - If the value of the `DeliveryChannelType` parameter is `SLS`, the value of this parameter is the ARN of the destination Log Service Logstore, in the format `acs:log:{RegionId}:{accountId}:project/{projectName}/logstore/{logstoreName}`.
         /// </summary>
         [Input("deliveryChannelTargetArn", required: true)]
         public Input<string> DeliveryChannelTargetArn { get; set; } = null!;
@@ -290,15 +340,13 @@ namespace Pulumi.AliCloud.Cfg
         public Input<bool>? NonCompliantNotification { get; set; }
 
         /// <summary>
-        /// The oss ARN of the delivery channel when the value data oversized limit.  The value must be in one of the following formats:  acs:oss:{RegionId}:{Aliuid}:{bucketName} if your delivery destination is an Object Storage Service (OSS) bucket.
+        /// The OSS ARN of the destination bucket that stores oversized data. When the delivered data exceeds the size limit of the delivery channel, Cloud Config stores the oversized data in the specified OSS bucket. The value must be in the following format: `acs:oss:{RegionId}:{accountId}:{bucketName}`. This parameter is only supported for the `SLS` and `MNS` delivery channels: the size limit is 1 MB for `SLS` and 64 KB for `MNS`. If this parameter is not specified, Cloud Config delivers only the summary information. This parameter is not the regular target of an `OSS` delivery channel; use `DeliveryChannelTargetArn` to specify the OSS bucket for an `OSS` delivery channel.
         /// </summary>
         [Input("oversizedDataOssTargetArn")]
         public Input<string>? OversizedDataOssTargetArn { get; set; }
 
         /// <summary>
         /// The status of the delivery channel. Valid values:
-        /// - 0: The delivery channel is disabled.
-        /// - 1: The delivery channel is enabled.
         /// </summary>
         [Input("status")]
         public Input<int>? Status { get; set; }
@@ -334,7 +382,7 @@ namespace Pulumi.AliCloud.Cfg
         /// 
         /// If you specify the risk level or resource types for subscription events, this is as follows:
         /// 
-        /// The lowest risk level of the events to which you want to subscribe is in the following format: {"filterType":"RuleRiskLevel","value":"1","multiple":false}, The value field indicates the risk level of the events to which you want to subscribe. Valid values: 1, 2, and 3. The value 1 indicates the high risk level, the value 2 indicates the medium risk level, and the value 3 indicates the low risk level.
+        /// The lowest risk level of the events to which you want to subscribe is in the following format: {"filterType":"RuleRiskLevel","value":"1","multiple":false}, The value field indicates the risk level of the events to which you want to subscribe. Valid values: `1`, `2`, and `3`. The value 1 indicates the high risk level, the value 2 indicates the medium risk level, and the value 3 indicates the low risk level.
         /// 
         /// The setting of the resource types of the events to which you want to subscribe is in the following format: {"filterType":"ResourceType","values":["ACS::ACK::Cluster","ACS::ActionTrail::Trail","ACS::CBWP::CommonBandwidthPackage"],"multiple":true}, The values field indicates the resource types of the events to which you want to subscribe. The value of the field is a JSON array.
         /// 
@@ -344,7 +392,7 @@ namespace Pulumi.AliCloud.Cfg
         public Input<string>? DeliveryChannelCondition { get; set; }
 
         /// <summary>
-        /// The ID of the delivery channel. It is the same as the resource `Id`.
+        /// (String) The ID of the delivery channel. It is the same as the resource `Id`.
         /// </summary>
         [Input("deliveryChannelId")]
         public Input<string>? DeliveryChannelId { get; set; }
@@ -357,9 +405,9 @@ namespace Pulumi.AliCloud.Cfg
 
         /// <summary>
         /// The ARN of the delivery destination.
-        /// - If the value of the DeliveryChannelType parameter is OSS, the value of this parameter is the ARN of the destination OSS bucket.
-        /// - If the value of the DeliveryChannelType parameter is MNS, the value of this parameter is the ARN of the destination MNS topic.
-        /// - If the value of the DeliveryChannelType parameter is SLS, the value of this parameter is the ARN of the destination Log Service Logstore.
+        /// - If the value of the `DeliveryChannelType` parameter is `OSS`, the value of this parameter is the ARN of the destination OSS bucket, in the format `acs:oss:{RegionId}:{accountId}:{bucketName}`. `RegionId` is the region ID of the OSS bucket (for example, `cn-shanghai`), `accountId` is the ID of the Alibaba Cloud account, and `bucketName` is the name of the OSS bucket. For example, `acs:oss:cn-shanghai:100931896542****:new-bucket`. Do not add an `oss://` prefix, and do not omit the `RegionId` or `accountId` segment: an ARN such as `acs:oss:::bucketName` is invalid and is rejected by the server with `Invalid.DeliveryChannelTargetArn.Format`.
+        /// - If the value of the `DeliveryChannelType` parameter is `MNS`, the value of this parameter is the ARN of the destination MNS topic, in the format `acs:mns:{RegionId}:{accountId}:/topics/{topicName}`.
+        /// - If the value of the `DeliveryChannelType` parameter is `SLS`, the value of this parameter is the ARN of the destination Log Service Logstore, in the format `acs:log:{RegionId}:{accountId}:project/{projectName}/logstore/{logstoreName}`.
         /// </summary>
         [Input("deliveryChannelTargetArn")]
         public Input<string>? DeliveryChannelTargetArn { get; set; }
@@ -388,15 +436,13 @@ namespace Pulumi.AliCloud.Cfg
         public Input<bool>? NonCompliantNotification { get; set; }
 
         /// <summary>
-        /// The oss ARN of the delivery channel when the value data oversized limit.  The value must be in one of the following formats:  acs:oss:{RegionId}:{Aliuid}:{bucketName} if your delivery destination is an Object Storage Service (OSS) bucket.
+        /// The OSS ARN of the destination bucket that stores oversized data. When the delivered data exceeds the size limit of the delivery channel, Cloud Config stores the oversized data in the specified OSS bucket. The value must be in the following format: `acs:oss:{RegionId}:{accountId}:{bucketName}`. This parameter is only supported for the `SLS` and `MNS` delivery channels: the size limit is 1 MB for `SLS` and 64 KB for `MNS`. If this parameter is not specified, Cloud Config delivers only the summary information. This parameter is not the regular target of an `OSS` delivery channel; use `DeliveryChannelTargetArn` to specify the OSS bucket for an `OSS` delivery channel.
         /// </summary>
         [Input("oversizedDataOssTargetArn")]
         public Input<string>? OversizedDataOssTargetArn { get; set; }
 
         /// <summary>
         /// The status of the delivery channel. Valid values:
-        /// - 0: The delivery channel is disabled.
-        /// - 1: The delivery channel is enabled.
         /// </summary>
         [Input("status")]
         public Input<int>? Status { get; set; }

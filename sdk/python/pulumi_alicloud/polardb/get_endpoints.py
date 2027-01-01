@@ -50,7 +50,7 @@ class GetEndpointsResult:
     @pulumi.getter(name="dbEndpointId")
     def db_endpoint_id(self) -> Optional[_builtins.str]:
         """
-        The endpoint ID.
+        (String) The endpoint ID.
         """
         return pulumi.get(self, "db_endpoint_id")
 
@@ -58,7 +58,7 @@ class GetEndpointsResult:
     @pulumi.getter
     def endpoints(self) -> Sequence['outputs.GetEndpointsEndpointResult']:
         """
-        A list of PolarDB cluster endpoints. Each element contains the following attributes:
+        A list of PolarDB cluster endpoints.
         """
         return pulumi.get(self, "endpoints")
 

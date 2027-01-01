@@ -42,21 +42,21 @@ class AlarmArgs:
         The set of arguments for constructing a Alarm resource.
 
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] alarm_actions: The list of actions to execute when this alarm transition into an ALARM state. Each action is specified as ess scaling rule ari.
-        :param pulumi.Input[_builtins.str] scaling_group_id: The scaling group associated with this alarm, the 'ForceNew' attribute is available in 1.56.0+.
+        :param pulumi.Input[_builtins.str] scaling_group_id: The scaling group associated with this alarm, the `ForceNew` attribute is available in 1.56.0+.
         :param pulumi.Input[_builtins.int] cloud_monitor_group_id: Defines the application group id defined by CMS which is assigned when you upload custom metric to CMS, only available for custom metirc.
-        :param pulumi.Input[_builtins.str] comparison_operator: The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported value: >=, <=, >, <. Defaults to >=.
+        :param pulumi.Input[_builtins.str] comparison_operator: The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported values: `>=`, `<=`, `>`, `<`. Defaults to `>=`.
         :param pulumi.Input[_builtins.str] description: The description for the alarm.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] dimensions: The dimension map for the alarm's associated metric. For all metrics, you can not set the dimension key as "scaling_group" or "userId", which is set by default, the second dimension for metric, such as "device" for "PackagesNetIn", need to be set by users. See `dimensions` below.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] dimensions: The dimension map for the alarm's associated metric. For all metrics, you can not set the dimension key as "`scaling_group`" or "userId", which is set by default, the second dimension for metric, such as "device" for "PackagesNetIn", need to be set by users. See `dimensions` below.
         :param pulumi.Input[_builtins.str] effective: The effective period of the event-triggered task. By default, the event-triggered task is in effect at all times.
-        :param pulumi.Input[_builtins.bool] enable: Whether to enable specific ess alarm. Default to true.
-        :param pulumi.Input[_builtins.int] evaluation_count: The number of times that needs to satisfies comparison condition before transition into ALARM state. Defaults to 3.
+        :param pulumi.Input[_builtins.bool] enable: Whether to enable specific ess alarm. Default to `true`.
+        :param pulumi.Input[_builtins.int] evaluation_count: The number of times that needs to satisfies comparison condition before transition into ALARM state. Defaults to `3`.
         :param pulumi.Input[Sequence[pulumi.Input['AlarmExpressionArgs']]] expressions: Support multi alert rule. See `expressions` below for details.
         :param pulumi.Input[_builtins.str] expressions_logic_operator: The relationship between the trigger conditions in the multi-metric alert rule.
         :param pulumi.Input[_builtins.str] metric_name: The name for the alarm's associated metric. See `dimensions` below for details.
-        :param pulumi.Input[_builtins.str] metric_type: The type for the alarm's associated metric. Supported value: system, custom. "system" means the metric data is collected by Aliyun Cloud Monitor Service(CMS), "custom" means the metric data is upload to CMS by users. Defaults to system.
+        :param pulumi.Input[_builtins.str] metric_type: The type for the alarm's associated metric. Supported value: system, custom. "system" means the metric data is collected by Aliyun Cloud Monitor Service(CMS), "custom" means the metric data is upload to CMS by users. Defaults to `system`. Valid values: `system`, `custom`.
         :param pulumi.Input[_builtins.str] name: The name for ess alarm.
-        :param pulumi.Input[_builtins.int] period: The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to 300.
-        :param pulumi.Input[_builtins.str] statistics: The statistic to apply to the alarm's associated metric. Supported value: Average, Minimum, Maximum. Defaults to Average.
+        :param pulumi.Input[_builtins.int] period: The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to `300`.
+        :param pulumi.Input[_builtins.str] statistics: The statistic to apply to the alarm's associated metric. Supported value: Average, Minimum, Maximum. Defaults to `Average`.
         :param pulumi.Input[_builtins.str] threshold: The value against which the specified statistics is compared.
         """
         pulumi.set(__self__, "alarm_actions", alarm_actions)
@@ -108,7 +108,7 @@ class AlarmArgs:
     @pulumi.getter(name="scalingGroupId")
     def scaling_group_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The scaling group associated with this alarm, the 'ForceNew' attribute is available in 1.56.0+.
+        The scaling group associated with this alarm, the `ForceNew` attribute is available in 1.56.0+.
         """
         return pulumi.get(self, "scaling_group_id")
 
@@ -132,7 +132,7 @@ class AlarmArgs:
     @pulumi.getter(name="comparisonOperator")
     def comparison_operator(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported value: >=, <=, >, <. Defaults to >=.
+        The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported values: `>=`, `<=`, `>`, `<`. Defaults to `>=`.
         """
         return pulumi.get(self, "comparison_operator")
 
@@ -156,7 +156,7 @@ class AlarmArgs:
     @pulumi.getter
     def dimensions(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        The dimension map for the alarm's associated metric. For all metrics, you can not set the dimension key as "scaling_group" or "userId", which is set by default, the second dimension for metric, such as "device" for "PackagesNetIn", need to be set by users. See `dimensions` below.
+        The dimension map for the alarm's associated metric. For all metrics, you can not set the dimension key as "`scaling_group`" or "userId", which is set by default, the second dimension for metric, such as "device" for "PackagesNetIn", need to be set by users. See `dimensions` below.
         """
         return pulumi.get(self, "dimensions")
 
@@ -180,7 +180,7 @@ class AlarmArgs:
     @pulumi.getter
     def enable(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to enable specific ess alarm. Default to true.
+        Whether to enable specific ess alarm. Default to `true`.
         """
         return pulumi.get(self, "enable")
 
@@ -192,7 +192,7 @@ class AlarmArgs:
     @pulumi.getter(name="evaluationCount")
     def evaluation_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of times that needs to satisfies comparison condition before transition into ALARM state. Defaults to 3.
+        The number of times that needs to satisfies comparison condition before transition into ALARM state. Defaults to `3`.
         """
         return pulumi.get(self, "evaluation_count")
 
@@ -240,7 +240,7 @@ class AlarmArgs:
     @pulumi.getter(name="metricType")
     def metric_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type for the alarm's associated metric. Supported value: system, custom. "system" means the metric data is collected by Aliyun Cloud Monitor Service(CMS), "custom" means the metric data is upload to CMS by users. Defaults to system.
+        The type for the alarm's associated metric. Supported value: system, custom. "system" means the metric data is collected by Aliyun Cloud Monitor Service(CMS), "custom" means the metric data is upload to CMS by users. Defaults to `system`. Valid values: `system`, `custom`.
         """
         return pulumi.get(self, "metric_type")
 
@@ -264,7 +264,7 @@ class AlarmArgs:
     @pulumi.getter
     def period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to 300.
+        The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to `300`.
         """
         return pulumi.get(self, "period")
 
@@ -276,7 +276,7 @@ class AlarmArgs:
     @pulumi.getter
     def statistics(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The statistic to apply to the alarm's associated metric. Supported value: Average, Minimum, Maximum. Defaults to Average.
+        The statistic to apply to the alarm's associated metric. Supported value: Average, Minimum, Maximum. Defaults to `Average`.
         """
         return pulumi.get(self, "statistics")
 
@@ -323,24 +323,21 @@ class _AlarmState:
 
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] alarm_actions: The list of actions to execute when this alarm transition into an ALARM state. Each action is specified as ess scaling rule ari.
         :param pulumi.Input[_builtins.int] cloud_monitor_group_id: Defines the application group id defined by CMS which is assigned when you upload custom metric to CMS, only available for custom metirc.
-        :param pulumi.Input[_builtins.str] comparison_operator: The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported value: >=, <=, >, <. Defaults to >=.
+        :param pulumi.Input[_builtins.str] comparison_operator: The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported values: `>=`, `<=`, `>`, `<`. Defaults to `>=`.
         :param pulumi.Input[_builtins.str] description: The description for the alarm.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] dimensions: The dimension map for the alarm's associated metric. For all metrics, you can not set the dimension key as "scaling_group" or "userId", which is set by default, the second dimension for metric, such as "device" for "PackagesNetIn", need to be set by users. See `dimensions` below.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] dimensions: The dimension map for the alarm's associated metric. For all metrics, you can not set the dimension key as "`scaling_group`" or "userId", which is set by default, the second dimension for metric, such as "device" for "PackagesNetIn", need to be set by users. See `dimensions` below.
         :param pulumi.Input[_builtins.str] effective: The effective period of the event-triggered task. By default, the event-triggered task is in effect at all times.
-        :param pulumi.Input[_builtins.bool] enable: Whether to enable specific ess alarm. Default to true.
-        :param pulumi.Input[_builtins.int] evaluation_count: The number of times that needs to satisfies comparison condition before transition into ALARM state. Defaults to 3.
+        :param pulumi.Input[_builtins.bool] enable: Whether to enable specific ess alarm. Default to `true`.
+        :param pulumi.Input[_builtins.int] evaluation_count: The number of times that needs to satisfies comparison condition before transition into ALARM state. Defaults to `3`.
         :param pulumi.Input[Sequence[pulumi.Input['AlarmExpressionArgs']]] expressions: Support multi alert rule. See `expressions` below for details.
         :param pulumi.Input[_builtins.str] expressions_logic_operator: The relationship between the trigger conditions in the multi-metric alert rule.
         :param pulumi.Input[_builtins.str] metric_name: The name for the alarm's associated metric. See `dimensions` below for details.
-        :param pulumi.Input[_builtins.str] metric_type: The type for the alarm's associated metric. Supported value: system, custom. "system" means the metric data is collected by Aliyun Cloud Monitor Service(CMS), "custom" means the metric data is upload to CMS by users. Defaults to system.
+        :param pulumi.Input[_builtins.str] metric_type: The type for the alarm's associated metric. Supported value: system, custom. "system" means the metric data is collected by Aliyun Cloud Monitor Service(CMS), "custom" means the metric data is upload to CMS by users. Defaults to `system`. Valid values: `system`, `custom`.
         :param pulumi.Input[_builtins.str] name: The name for ess alarm.
-        :param pulumi.Input[_builtins.int] period: The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to 300.
-        :param pulumi.Input[_builtins.str] scaling_group_id: The scaling group associated with this alarm, the 'ForceNew' attribute is available in 1.56.0+.
-        :param pulumi.Input[_builtins.str] state: The status of the event-triggered task. Valid values:
-               - ALARM: The alert condition is met and an alert is triggered.
-               - OK: The alert condition is not met.
-               - INSUFFICIENT_DATA: Auto Scaling cannot determine whether the alert condition is met due to insufficient data.
-        :param pulumi.Input[_builtins.str] statistics: The statistic to apply to the alarm's associated metric. Supported value: Average, Minimum, Maximum. Defaults to Average.
+        :param pulumi.Input[_builtins.int] period: The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to `300`.
+        :param pulumi.Input[_builtins.str] scaling_group_id: The scaling group associated with this alarm, the `ForceNew` attribute is available in 1.56.0+.
+        :param pulumi.Input[_builtins.str] state: (Computed, String) The status of the event-triggered task. Valid values:
+        :param pulumi.Input[_builtins.str] statistics: The statistic to apply to the alarm's associated metric. Supported value: Average, Minimum, Maximum. Defaults to `Average`.
         :param pulumi.Input[_builtins.str] threshold: The value against which the specified statistics is compared.
         """
         if alarm_actions is not None:
@@ -408,7 +405,7 @@ class _AlarmState:
     @pulumi.getter(name="comparisonOperator")
     def comparison_operator(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported value: >=, <=, >, <. Defaults to >=.
+        The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported values: `>=`, `<=`, `>`, `<`. Defaults to `>=`.
         """
         return pulumi.get(self, "comparison_operator")
 
@@ -432,7 +429,7 @@ class _AlarmState:
     @pulumi.getter
     def dimensions(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        The dimension map for the alarm's associated metric. For all metrics, you can not set the dimension key as "scaling_group" or "userId", which is set by default, the second dimension for metric, such as "device" for "PackagesNetIn", need to be set by users. See `dimensions` below.
+        The dimension map for the alarm's associated metric. For all metrics, you can not set the dimension key as "`scaling_group`" or "userId", which is set by default, the second dimension for metric, such as "device" for "PackagesNetIn", need to be set by users. See `dimensions` below.
         """
         return pulumi.get(self, "dimensions")
 
@@ -456,7 +453,7 @@ class _AlarmState:
     @pulumi.getter
     def enable(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to enable specific ess alarm. Default to true.
+        Whether to enable specific ess alarm. Default to `true`.
         """
         return pulumi.get(self, "enable")
 
@@ -468,7 +465,7 @@ class _AlarmState:
     @pulumi.getter(name="evaluationCount")
     def evaluation_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of times that needs to satisfies comparison condition before transition into ALARM state. Defaults to 3.
+        The number of times that needs to satisfies comparison condition before transition into ALARM state. Defaults to `3`.
         """
         return pulumi.get(self, "evaluation_count")
 
@@ -516,7 +513,7 @@ class _AlarmState:
     @pulumi.getter(name="metricType")
     def metric_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type for the alarm's associated metric. Supported value: system, custom. "system" means the metric data is collected by Aliyun Cloud Monitor Service(CMS), "custom" means the metric data is upload to CMS by users. Defaults to system.
+        The type for the alarm's associated metric. Supported value: system, custom. "system" means the metric data is collected by Aliyun Cloud Monitor Service(CMS), "custom" means the metric data is upload to CMS by users. Defaults to `system`. Valid values: `system`, `custom`.
         """
         return pulumi.get(self, "metric_type")
 
@@ -540,7 +537,7 @@ class _AlarmState:
     @pulumi.getter
     def period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to 300.
+        The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to `300`.
         """
         return pulumi.get(self, "period")
 
@@ -552,7 +549,7 @@ class _AlarmState:
     @pulumi.getter(name="scalingGroupId")
     def scaling_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The scaling group associated with this alarm, the 'ForceNew' attribute is available in 1.56.0+.
+        The scaling group associated with this alarm, the `ForceNew` attribute is available in 1.56.0+.
         """
         return pulumi.get(self, "scaling_group_id")
 
@@ -564,10 +561,7 @@ class _AlarmState:
     @pulumi.getter
     def state(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the event-triggered task. Valid values:
-        - ALARM: The alert condition is met and an alert is triggered.
-        - OK: The alert condition is not met.
-        - INSUFFICIENT_DATA: Auto Scaling cannot determine whether the alert condition is met due to insufficient data.
+        (Computed, String) The status of the event-triggered task. Valid values:
         """
         return pulumi.get(self, "state")
 
@@ -579,7 +573,7 @@ class _AlarmState:
     @pulumi.getter
     def statistics(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The statistic to apply to the alarm's associated metric. Supported value: Average, Minimum, Maximum. Defaults to Average.
+        The statistic to apply to the alarm's associated metric. Supported value: Average, Minimum, Maximum. Defaults to `Average`.
         """
         return pulumi.get(self, "statistics")
 
@@ -732,20 +726,20 @@ class Alarm(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] alarm_actions: The list of actions to execute when this alarm transition into an ALARM state. Each action is specified as ess scaling rule ari.
         :param pulumi.Input[_builtins.int] cloud_monitor_group_id: Defines the application group id defined by CMS which is assigned when you upload custom metric to CMS, only available for custom metirc.
-        :param pulumi.Input[_builtins.str] comparison_operator: The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported value: >=, <=, >, <. Defaults to >=.
+        :param pulumi.Input[_builtins.str] comparison_operator: The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported values: `>=`, `<=`, `>`, `<`. Defaults to `>=`.
         :param pulumi.Input[_builtins.str] description: The description for the alarm.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] dimensions: The dimension map for the alarm's associated metric. For all metrics, you can not set the dimension key as "scaling_group" or "userId", which is set by default, the second dimension for metric, such as "device" for "PackagesNetIn", need to be set by users. See `dimensions` below.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] dimensions: The dimension map for the alarm's associated metric. For all metrics, you can not set the dimension key as "`scaling_group`" or "userId", which is set by default, the second dimension for metric, such as "device" for "PackagesNetIn", need to be set by users. See `dimensions` below.
         :param pulumi.Input[_builtins.str] effective: The effective period of the event-triggered task. By default, the event-triggered task is in effect at all times.
-        :param pulumi.Input[_builtins.bool] enable: Whether to enable specific ess alarm. Default to true.
-        :param pulumi.Input[_builtins.int] evaluation_count: The number of times that needs to satisfies comparison condition before transition into ALARM state. Defaults to 3.
+        :param pulumi.Input[_builtins.bool] enable: Whether to enable specific ess alarm. Default to `true`.
+        :param pulumi.Input[_builtins.int] evaluation_count: The number of times that needs to satisfies comparison condition before transition into ALARM state. Defaults to `3`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['AlarmExpressionArgs', 'AlarmExpressionArgsDict', 'outputs.AlarmExpression']]]] expressions: Support multi alert rule. See `expressions` below for details.
         :param pulumi.Input[_builtins.str] expressions_logic_operator: The relationship between the trigger conditions in the multi-metric alert rule.
         :param pulumi.Input[_builtins.str] metric_name: The name for the alarm's associated metric. See `dimensions` below for details.
-        :param pulumi.Input[_builtins.str] metric_type: The type for the alarm's associated metric. Supported value: system, custom. "system" means the metric data is collected by Aliyun Cloud Monitor Service(CMS), "custom" means the metric data is upload to CMS by users. Defaults to system.
+        :param pulumi.Input[_builtins.str] metric_type: The type for the alarm's associated metric. Supported value: system, custom. "system" means the metric data is collected by Aliyun Cloud Monitor Service(CMS), "custom" means the metric data is upload to CMS by users. Defaults to `system`. Valid values: `system`, `custom`.
         :param pulumi.Input[_builtins.str] name: The name for ess alarm.
-        :param pulumi.Input[_builtins.int] period: The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to 300.
-        :param pulumi.Input[_builtins.str] scaling_group_id: The scaling group associated with this alarm, the 'ForceNew' attribute is available in 1.56.0+.
-        :param pulumi.Input[_builtins.str] statistics: The statistic to apply to the alarm's associated metric. Supported value: Average, Minimum, Maximum. Defaults to Average.
+        :param pulumi.Input[_builtins.int] period: The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to `300`.
+        :param pulumi.Input[_builtins.str] scaling_group_id: The scaling group associated with this alarm, the `ForceNew` attribute is available in 1.56.0+.
+        :param pulumi.Input[_builtins.str] statistics: The statistic to apply to the alarm's associated metric. Supported value: Average, Minimum, Maximum. Defaults to `Average`.
         :param pulumi.Input[_builtins.str] threshold: The value against which the specified statistics is compared.
         """
         ...
@@ -958,24 +952,21 @@ class Alarm(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] alarm_actions: The list of actions to execute when this alarm transition into an ALARM state. Each action is specified as ess scaling rule ari.
         :param pulumi.Input[_builtins.int] cloud_monitor_group_id: Defines the application group id defined by CMS which is assigned when you upload custom metric to CMS, only available for custom metirc.
-        :param pulumi.Input[_builtins.str] comparison_operator: The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported value: >=, <=, >, <. Defaults to >=.
+        :param pulumi.Input[_builtins.str] comparison_operator: The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported values: `>=`, `<=`, `>`, `<`. Defaults to `>=`.
         :param pulumi.Input[_builtins.str] description: The description for the alarm.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] dimensions: The dimension map for the alarm's associated metric. For all metrics, you can not set the dimension key as "scaling_group" or "userId", which is set by default, the second dimension for metric, such as "device" for "PackagesNetIn", need to be set by users. See `dimensions` below.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] dimensions: The dimension map for the alarm's associated metric. For all metrics, you can not set the dimension key as "`scaling_group`" or "userId", which is set by default, the second dimension for metric, such as "device" for "PackagesNetIn", need to be set by users. See `dimensions` below.
         :param pulumi.Input[_builtins.str] effective: The effective period of the event-triggered task. By default, the event-triggered task is in effect at all times.
-        :param pulumi.Input[_builtins.bool] enable: Whether to enable specific ess alarm. Default to true.
-        :param pulumi.Input[_builtins.int] evaluation_count: The number of times that needs to satisfies comparison condition before transition into ALARM state. Defaults to 3.
+        :param pulumi.Input[_builtins.bool] enable: Whether to enable specific ess alarm. Default to `true`.
+        :param pulumi.Input[_builtins.int] evaluation_count: The number of times that needs to satisfies comparison condition before transition into ALARM state. Defaults to `3`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['AlarmExpressionArgs', 'AlarmExpressionArgsDict', 'outputs.AlarmExpression']]]] expressions: Support multi alert rule. See `expressions` below for details.
         :param pulumi.Input[_builtins.str] expressions_logic_operator: The relationship between the trigger conditions in the multi-metric alert rule.
         :param pulumi.Input[_builtins.str] metric_name: The name for the alarm's associated metric. See `dimensions` below for details.
-        :param pulumi.Input[_builtins.str] metric_type: The type for the alarm's associated metric. Supported value: system, custom. "system" means the metric data is collected by Aliyun Cloud Monitor Service(CMS), "custom" means the metric data is upload to CMS by users. Defaults to system.
+        :param pulumi.Input[_builtins.str] metric_type: The type for the alarm's associated metric. Supported value: system, custom. "system" means the metric data is collected by Aliyun Cloud Monitor Service(CMS), "custom" means the metric data is upload to CMS by users. Defaults to `system`. Valid values: `system`, `custom`.
         :param pulumi.Input[_builtins.str] name: The name for ess alarm.
-        :param pulumi.Input[_builtins.int] period: The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to 300.
-        :param pulumi.Input[_builtins.str] scaling_group_id: The scaling group associated with this alarm, the 'ForceNew' attribute is available in 1.56.0+.
-        :param pulumi.Input[_builtins.str] state: The status of the event-triggered task. Valid values:
-               - ALARM: The alert condition is met and an alert is triggered.
-               - OK: The alert condition is not met.
-               - INSUFFICIENT_DATA: Auto Scaling cannot determine whether the alert condition is met due to insufficient data.
-        :param pulumi.Input[_builtins.str] statistics: The statistic to apply to the alarm's associated metric. Supported value: Average, Minimum, Maximum. Defaults to Average.
+        :param pulumi.Input[_builtins.int] period: The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to `300`.
+        :param pulumi.Input[_builtins.str] scaling_group_id: The scaling group associated with this alarm, the `ForceNew` attribute is available in 1.56.0+.
+        :param pulumi.Input[_builtins.str] state: (Computed, String) The status of the event-triggered task. Valid values:
+        :param pulumi.Input[_builtins.str] statistics: The statistic to apply to the alarm's associated metric. Supported value: Average, Minimum, Maximum. Defaults to `Average`.
         :param pulumi.Input[_builtins.str] threshold: The value against which the specified statistics is compared.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -1064,7 +1055,7 @@ class Alarm(pulumi.CustomResource):
     @pulumi.getter(name="comparisonOperator")
     def comparison_operator(self) -> pulumi.Output[_builtins.str]:
         """
-        The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported value: >=, <=, >, <. Defaults to >=.
+        The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported values: `>=`, `<=`, `>`, `<`. Defaults to `>=`.
         """
         return pulumi.get(self, "comparison_operator")
 
@@ -1080,7 +1071,7 @@ class Alarm(pulumi.CustomResource):
     @pulumi.getter
     def dimensions(self) -> pulumi.Output[Mapping[str, _builtins.str]]:
         """
-        The dimension map for the alarm's associated metric. For all metrics, you can not set the dimension key as "scaling_group" or "userId", which is set by default, the second dimension for metric, such as "device" for "PackagesNetIn", need to be set by users. See `dimensions` below.
+        The dimension map for the alarm's associated metric. For all metrics, you can not set the dimension key as "`scaling_group`" or "userId", which is set by default, the second dimension for metric, such as "device" for "PackagesNetIn", need to be set by users. See `dimensions` below.
         """
         return pulumi.get(self, "dimensions")
 
@@ -1096,7 +1087,7 @@ class Alarm(pulumi.CustomResource):
     @pulumi.getter
     def enable(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Whether to enable specific ess alarm. Default to true.
+        Whether to enable specific ess alarm. Default to `true`.
         """
         return pulumi.get(self, "enable")
 
@@ -1104,7 +1095,7 @@ class Alarm(pulumi.CustomResource):
     @pulumi.getter(name="evaluationCount")
     def evaluation_count(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The number of times that needs to satisfies comparison condition before transition into ALARM state. Defaults to 3.
+        The number of times that needs to satisfies comparison condition before transition into ALARM state. Defaults to `3`.
         """
         return pulumi.get(self, "evaluation_count")
 
@@ -1136,7 +1127,7 @@ class Alarm(pulumi.CustomResource):
     @pulumi.getter(name="metricType")
     def metric_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The type for the alarm's associated metric. Supported value: system, custom. "system" means the metric data is collected by Aliyun Cloud Monitor Service(CMS), "custom" means the metric data is upload to CMS by users. Defaults to system.
+        The type for the alarm's associated metric. Supported value: system, custom. "system" means the metric data is collected by Aliyun Cloud Monitor Service(CMS), "custom" means the metric data is upload to CMS by users. Defaults to `system`. Valid values: `system`, `custom`.
         """
         return pulumi.get(self, "metric_type")
 
@@ -1152,7 +1143,7 @@ class Alarm(pulumi.CustomResource):
     @pulumi.getter
     def period(self) -> pulumi.Output[_builtins.int]:
         """
-        The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to 300.
+        The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to `300`.
         """
         return pulumi.get(self, "period")
 
@@ -1160,7 +1151,7 @@ class Alarm(pulumi.CustomResource):
     @pulumi.getter(name="scalingGroupId")
     def scaling_group_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The scaling group associated with this alarm, the 'ForceNew' attribute is available in 1.56.0+.
+        The scaling group associated with this alarm, the `ForceNew` attribute is available in 1.56.0+.
         """
         return pulumi.get(self, "scaling_group_id")
 
@@ -1168,10 +1159,7 @@ class Alarm(pulumi.CustomResource):
     @pulumi.getter
     def state(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the event-triggered task. Valid values:
-        - ALARM: The alert condition is met and an alert is triggered.
-        - OK: The alert condition is not met.
-        - INSUFFICIENT_DATA: Auto Scaling cannot determine whether the alert condition is met due to insufficient data.
+        (Computed, String) The status of the event-triggered task. Valid values:
         """
         return pulumi.get(self, "state")
 
@@ -1179,7 +1167,7 @@ class Alarm(pulumi.CustomResource):
     @pulumi.getter
     def statistics(self) -> pulumi.Output[_builtins.str]:
         """
-        The statistic to apply to the alarm's associated metric. Supported value: Average, Minimum, Maximum. Defaults to Average.
+        The statistic to apply to the alarm's associated metric. Supported value: Average, Minimum, Maximum. Defaults to `Average`.
         """
         return pulumi.get(self, "statistics")
 

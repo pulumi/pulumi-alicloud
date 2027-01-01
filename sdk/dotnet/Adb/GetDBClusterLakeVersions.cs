@@ -307,15 +307,15 @@ namespace Pulumi.AliCloud.Adb
         public readonly int? PageNumber;
         public readonly int? PageSize;
         /// <summary>
-        /// The ID of the resource group.
+        /// (String) The ID of the resource group.
         /// </summary>
         public readonly string? ResourceGroupId;
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// A list of Adb Db Clusters. Each element contains the following attributes:
+        /// A list of Adb Db Clusters.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDBClusterLakeVersionsVersionResult> Versions;
 

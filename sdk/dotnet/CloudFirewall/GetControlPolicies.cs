@@ -148,7 +148,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         public string? OutputFile { get; set; }
 
         /// <summary>
-        /// The type of the protocol in the access control policy. Valid values: If `Direction` is  `In`, the valid value is `ANY`. If `Direction` is `Out`, the valid values are `ANY`, `TCP`, `UDP`, `ICMP`.
+        /// The type of the protocol in the access control policy. Valid values: `ANY`, `ICMP`, `TCP`, `UDP`.
         /// </summary>
         [Input("proto")]
         public string? Proto { get; set; }
@@ -216,7 +216,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Input<string>? OutputFile { get; set; }
 
         /// <summary>
-        /// The type of the protocol in the access control policy. Valid values: If `Direction` is  `In`, the valid value is `ANY`. If `Direction` is `Out`, the valid values are `ANY`, `TCP`, `UDP`, `ICMP`.
+        /// The type of the protocol in the access control policy. Valid values: `ANY`, `ICMP`, `TCP`, `UDP`.
         /// </summary>
         [Input("proto")]
         public Input<string>? Proto { get; set; }
@@ -238,23 +238,23 @@ namespace Pulumi.AliCloud.CloudFirewall
     public sealed class GetControlPoliciesResult
     {
         /// <summary>
-        /// The action that Cloud Firewall performs on the traffic.
+        /// (String) The action that Cloud Firewall performs on the traffic.
         /// </summary>
         public readonly string? AclAction;
         /// <summary>
-        /// The unique ID of the access control policy.
+        /// (String) The unique ID of the access control policy.
         /// </summary>
         public readonly string? AclUuid;
         /// <summary>
-        /// The description of the access control policy.
+        /// (String) The description of the access control policy.
         /// </summary>
         public readonly string? Description;
         /// <summary>
-        /// The destination address in the access control policy.
+        /// (String) The destination address in the access control policy.
         /// </summary>
         public readonly string? Destination;
         /// <summary>
-        /// The direction of the traffic to which the access control policy applies.
+        /// (String) The direction of the traffic to which the access control policy applies.
         /// </summary>
         public readonly string Direction;
         /// <summary>
@@ -262,22 +262,22 @@ namespace Pulumi.AliCloud.CloudFirewall
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Control Policy IDs.
+        /// (List) A list of Control Policy IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? IpVersion;
         public readonly string? Lang;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of Cloud Firewall Control Policies. Each element contains the following attributes:
+        /// A list of Cloud Firewall Control Policies.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetControlPoliciesPolicyResult> Policies;
         /// <summary>
-        /// The type of the protocol in the access control policy.
+        /// (String) The type of the protocol in the access control policy.
         /// </summary>
         public readonly string? Proto;
         /// <summary>
-        /// The source address in the access control policy.
+        /// (String) The source address in the access control policy.
         /// </summary>
         public readonly string? Source;
 

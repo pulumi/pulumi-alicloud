@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Cfg.Outputs
     public sealed class GetAggregatorsAggregatorAggregatorAccountResult
     {
         /// <summary>
-        /// Aggregator account uid.
+        /// (String) Aggregator account uid.
         /// </summary>
         public readonly string AccountId;
         /// <summary>
-        /// Aggregator account name.
+        /// (String) Aggregator account name.
         /// </summary>
         public readonly string AccountName;
         /// <summary>
-        /// Aggregator account source type.
+        /// (String) Aggregator account source type.
         /// </summary>
         public readonly string AccountType;
 

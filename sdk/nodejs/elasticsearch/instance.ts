@@ -13,6 +13,9 @@ import * as utilities from "../utilities";
  *
  * > **NOTE:** Available since v1.30.0.
  *
+ * > **NOTE:** A `PayAsYouGo` instance is released through the Elasticsearch `DeleteInstance` API with the default protected release window: the instance stays in the instance list for 24 hours and can be restored during that window, while the Terraform state is removed once the release is accepted. An unexpired `Subscription` instance is unsubscribed through the BSS `RefundInstance` API with immediate release requested, so the unused part of the subscription is refunded according to the [unsubscription rules](https://www.alibabacloud.com/help/en/user-center/cancel-subscription/), and the instance is released after the request is accepted; transient failures of the Elasticsearch `DescribeInstance` API or the BSS APIs while the release is being confirmed are retried within the remaining `delete` timeout instead of failing the destroy. Destroying an unexpired `Subscription` instance requires permission to call the BSS `RefundInstance` API (see the [API reference](https://www.alibabacloud.com/help/en/user-center/developer-reference/api-bssopenapi-2017-12-14-refundinstance)). An expired `Subscription` instance cannot be released through the `DeleteInstance` API: the release guard of that API only accepts pay-as-you-go instances, so `terraform destroy` on an expired `Subscription` instance fails with `ReleasePrepaidInstancePermissionDenied` and keeps the instance and the state. Release such an instance in the console as described in [Release an instance](https://www.alibabacloud.com/help/en/es/user-guide/release-a-cluster-1), or contact support, and run `terraform destroy` again after the instance is gone. Instance data cannot be recovered after the protected window ends or after an immediate release. If the refund is rejected, for example because the instance is not eligible for a refund, the refund quota is exhausted or the instance has an unsettled order, `terraform destroy` fails and the instance is kept so that the state still matches the cloud.
+ * **NOTE:** The instance specifications (`spec` of each node configuration) supported by an Elasticsearch instance vary by region. Before you create or update an instance, check the specifications that are supported in the target region. For more information, see [Elasticsearch node specifications](https://www.alibabacloud.com/help/es/product-overview/node-specifications). In the China (Beijing), China (Shanghai), China (Hangzhou), and China (Shenzhen) regions, when you create an instance whose data nodes use the new-generation cloud disk type, the data node `spec` must be specified as a specification family with the `.new` suffix, such as `elasticsearch.sn1ne.large.new`. The `.new` suffix marks the new-generation cloud disk specification families.
+ *
  * ## Example Usage
  *
  * Basic Usage
@@ -40,12 +43,16 @@ import * as utilities from "../utilities";
  *     password: "Examplw1234",
  *     version: "7.10_with_X-Pack",
  *     paymentType: "PayAsYouGo",
- *     dataNodeAmount: 2,
- *     dataNodeSpec: "elasticsearch.sn2ne.large",
- *     dataNodeDiskSize: 20,
- *     dataNodeDiskType: "cloud_ssd",
- *     kibanaNodeSpec: "elasticsearch.sn2ne.large",
- *     dataNodeDiskPerformanceLevel: "PL1",
+ *     dataNodeConfiguration: {
+ *         amount: 2,
+ *         spec: "elasticsearch.sn2ne.large",
+ *         disk: 20,
+ *         diskType: "cloud_essd",
+ *         performanceLevel: "PL1",
+ *     },
+ *     kibanaConfiguration: {
+ *         spec: "elasticsearch.sn2ne.large",
+ *     },
  *     tags: {
  *         Created: "TF",
  *         For: "example",
@@ -103,7 +110,7 @@ export class Instance extends pulumi.CustomResource {
     }
 
     /**
-     * The deployment mode or architecture type:.
+     * (String) The deployment mode or architecture type:.
      */
     declare public /*out*/ readonly archType: pulumi.Output<string>;
     /**
@@ -127,7 +134,7 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly clientNodeSpec: pulumi.Output<string>;
     /**
-     * The time when the instance was created.
+     * (String) The time when the instance was created.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -159,7 +166,7 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly dataNodeDiskSize: pulumi.Output<number>;
     /**
-     * The data node disk type. Supported values: cloud_ssd, cloud_efficiency.
+     * The data node disk type. Supported values: `cloudSsd`, `cloudEfficiency`.
      *
      * @deprecated Field 'data_node_disk_type' has been deprecated since provider version 1.262.0. New field 'data_node_configuration.disk_type' instead.
      */
@@ -175,7 +182,7 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string>;
     /**
-     * The internal network address of the instance.
+     * (String) The internal network address of the instance.
      */
     declare public /*out*/ readonly domain: pulumi.Output<string>;
     /**
@@ -205,13 +212,17 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly force: pulumi.Output<boolean | undefined>;
     /**
+     * Configuration of index nodes for the Elasticsearch cluster. Search (query) and index nodes are supported only on Elasticsearch `9.99` instances and cannot coexist with data nodes, cold nodes, or coordinator nodes; a `9.99` instance is composed of these node roles and they are set at creation. **Note: The `spec` parameter is immutable after resource creation.** See `indexNodeConfiguration` below.
+     */
+    declare public readonly indexNodeConfiguration: pulumi.Output<outputs.elasticsearch.InstanceIndexNodeConfiguration>;
+    /**
      * Edition type:
-     * - x-pack: Creates a commercial edition instance, or a kernel-enhanced edition instance without Indexing Service or OpenStore enabled.
-     * - IS: Creates a kernel-enhanced edition instance with Indexing Service or OpenStore enabled.
+     * - `x-pack`: Creates a commercial edition instance, or a kernel-enhanced edition instance without Indexing Service or OpenStore enabled.
+     * - `IS`: Creates a kernel-enhanced edition instance with Indexing Service or OpenStore enabled.
      */
     declare public readonly instanceCategory: pulumi.Output<string>;
     /**
-     * Valid values are `PrePaid`, `PostPaid`. Default to `PostPaid`. From version 1.69.0, the Elasticsearch cluster allows you to update your instanceChargeYpe from `PostPaid` to `PrePaid`, the following attributes are required: `period`. Use `paymentType` instead with values `PayAsYouGo` or `Subscription`.
+     * Valid values are `PrePaid`, `PostPaid`. Default to `PostPaid`. From version 1.69.0, the Elasticsearch cluster allows you to update your `instanceChargeType` between `PostPaid` and `PrePaid` in both directions. When you convert the instance to `PrePaid`, the following attribute is required: `period`. Use `paymentType` instead with values `PayAsYouGo` or `Subscription`.
      *
      * @deprecated Field 'instance_charge_type' has been deprecated since provider version 1.262.0. New field 'payment_type' instead.
      */
@@ -221,7 +232,7 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly kibanaConfiguration: pulumi.Output<outputs.elasticsearch.InstanceKibanaConfiguration>;
     /**
-     * Kibana endpoint.
+     * (String) Kibana endpoint.
      */
     declare public /*out*/ readonly kibanaDomain: pulumi.Output<string>;
     /**
@@ -231,11 +242,11 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly kibanaNodeSpec: pulumi.Output<string>;
     /**
-     * The access port for Kibana.
+     * (Int) The access port for Kibana.
      */
     declare public /*out*/ readonly kibanaPort: pulumi.Output<number>;
     /**
-     * The private endpoint of Kibana.
+     * (String) The private endpoint of Kibana.
      */
     declare public /*out*/ readonly kibanaPrivateDomain: pulumi.Output<string>;
     /**
@@ -251,7 +262,7 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly kibanaWhitelists: pulumi.Output<string[]>;
     /**
-     * An KMS encrypts password used to an instance. If the `password` is filled in, this field will be ignored, but you have to specify one of `password` and `kmsEncryptedPassword` fields.
+     * An KMS encrypts password used to an instance. If the `password` is filled in, this field will be ignored. You have to specify one of `password`, `kmsEncryptedPassword` and `passwordWo` fields when creating the instance. An in-place update does not require a password source unless you want to change the password, and removing `password` or `kmsEncryptedPassword` from the configuration does not reset the instance password.
      */
     declare public readonly kmsEncryptedPassword: pulumi.Output<string | undefined>;
     /**
@@ -263,7 +274,7 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly masterConfiguration: pulumi.Output<outputs.elasticsearch.InstanceMasterConfiguration>;
     /**
-     * The single master node storage space. Valid values are `PrePaid`, `PostPaid`.
+     * The single master node storage space. Valid values are `cloudSsd`, `cloudEssd`.
      *
      * @deprecated Field 'master_node_disk_type' has been deprecated since provider version 1.262.0. New field 'master_configuration.disk_type' instead.
      */
@@ -275,29 +286,40 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly masterNodeSpec: pulumi.Output<string>;
     /**
-     * Configuration change type. Valid values:
-     * - upgrade (default): Upgrade configuration
-     * - downgrade: Downgrade configuration.
+     * Configuration change type. Supported values:
+     * - `UPGRADE` (default): Upgrade configuration
+     * - `DOWNGRADE`: Downgrade configuration.
      *
      * > **NOTE:** This parameter only takes effect when other resource properties are also modified. Changing this parameter alone will not trigger a resource update.
      */
     declare public readonly orderActionType: pulumi.Output<string | undefined>;
     /**
-     * The access password for the instance. It must be 8 to 32 characters in length and contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters (!@#$%^&*()_+-=).
+     * The access password for the instance. It must be 8 to 32 characters in length and contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters (!@#$%^&*()_+-=). One of `password`, `kmsEncryptedPassword` and `passwordWo` is required when creating the instance. Removing `password` from the configuration does not reset the instance password on later in-place updates.
      */
     declare public readonly password: pulumi.Output<string | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The write-only password of the account. It is only sent to the server when the resource is created or the `passwordWoVersion` changes and is never stored in the state or plan. This parameter conflicts with `password`, `kmsEncryptedPassword`. This parameter must be specified together with `passwordWoVersion`.
+     */
+    declare public readonly passwordWo: pulumi.Output<string | undefined>;
+    /**
+     * The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `passwordWo` changes. This parameter must be specified together with `passwordWo`.
+     */
+    declare public readonly passwordWoVersion: pulumi.Output<number | undefined>;
     /**
      * The billing method of the instance. Supported values:
      * - `PayAsYouGo`: Pay-as-you-go
      * - `Subscription`: Subscription
+     *
+     * > **NOTE:** The billing method of the instance can be converted in both directions between `PayAsYouGo` and `Subscription`. When you convert the instance to `Subscription`, the `period` attribute is required.
      */
     declare public readonly paymentType: pulumi.Output<string>;
     /**
-     * The duration that you will buy Elasticsearch instance (in month). It is valid when PaymentType is `Subscription`. Valid values: [1~9], 12, 24, 36. Default to 1. From version 1.69.2, when to modify this value, the resource can renewal a `PrePaid` instance.
+     * The duration that you will buy Elasticsearch instance (in month). It is valid when PaymentType is `Subscription`. Valid values: `1~9`, 12, 24, 36. Default to `1`. From version 1.69.2, when to modify this value, the resource can renewal a `PrePaid` instance.
      */
     declare public readonly period: pulumi.Output<number>;
     /**
-     * Instance connection port.
+     * (Int) Instance connection port.
      */
     declare public /*out*/ readonly port: pulumi.Output<number>;
     /**
@@ -305,15 +327,17 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly privateWhitelists: pulumi.Output<string[]>;
     /**
-     * The access protocol. Supported protocols: HTTP and HTTPS.
+     * The access protocol. Supported protocols: HTTP and HTTPS. Valid values: `HTTP`, `HTTPS`.
+     *
+     * > **NOTE:** For instances of version 7.10 and earlier (region-dependent for 7.10), setting `protocol` to `HTTPS` requires dedicated coordinating nodes. Without them, the creation fails with the `HttpsNeedClientNode` error, and coordinating nodes purchased on these versions cannot be disabled or removed afterwards. Set `clientNodeConfiguration` (or the deprecated `clientNodeSpec` and `clientNodeAmount`) together with `protocol` on affected versions. Instances of version 7.16 and later do not require coordinating nodes for `HTTPS`. For more information, see [FAQ about Alibaba Cloud Elasticsearch clusters](https://www.alibabacloud.com/help/en/es/support/faq-about-alibaba-cloud-elasticsearch-clusters).
      */
     declare public readonly protocol: pulumi.Output<string>;
     /**
-     * The public endpoint of the instance.
+     * (String) The public endpoint of the instance.
      */
     declare public /*out*/ readonly publicDomain: pulumi.Output<string>;
     /**
-     * The public access port of the instance.
+     * (Int) The public access port of the instance.
      */
     declare public /*out*/ readonly publicPort: pulumi.Output<number>;
     /**
@@ -336,15 +360,19 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly renewalDurationUnit: pulumi.Output<string>;
     /**
-     * The ID of the resource group to which the instance belongs.
+     * The ID of the resource group to which the instance belongs. Updating this field moves the instance to the target resource group via ResourceManager MoveResources.
      */
     declare public readonly resourceGroupId: pulumi.Output<string>;
+    /**
+     * Configuration of search (query) nodes for the Elasticsearch cluster. Search (query) and index nodes are supported only on Elasticsearch `9.99` instances and cannot coexist with data nodes, cold nodes, or coordinator nodes; a `9.99` instance is composed of these node roles and they are set at creation. **Note: The `spec` parameter is immutable after resource creation.** See `searchNodeConfiguration` below.
+     */
+    declare public readonly searchNodeConfiguration: pulumi.Output<outputs.elasticsearch.InstanceSearchNodeConfiguration>;
     /**
      * YML configuration file settings for the instance.
      */
     declare public readonly settingConfig: pulumi.Output<{[key: string]: string}>;
     /**
-     * The status of the instance.
+     * (String) The status of the instance.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -401,7 +429,7 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly warmNodeDiskSize: pulumi.Output<number>;
     /**
-     * The warm node disk type. Supported values:  cloud_efficiency.
+     * The warm node disk type. Supported values:  `cloudEfficiency`.
      *
      * @deprecated Field 'warm_node_amount' has been deprecated since provider version 1.262.0. New field 'warm_node_configuration.disk_type' instead.
      */
@@ -413,7 +441,7 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly warmNodeSpec: pulumi.Output<string>;
     /**
-     * The number of zones for the instance. Valid values: 1, 2, and 3. Default value: 1.
+     * The number of zones for the instance. Valid values: `1`, `2`, and `3`. Default value: `1`.
      *
      * The following arguments will be discarded. Please use new fields as soon as possible:
      */
@@ -451,6 +479,7 @@ export class Instance extends pulumi.CustomResource {
             resourceInputs["enableKibanaPublicNetwork"] = state?.enableKibanaPublicNetwork;
             resourceInputs["enablePublic"] = state?.enablePublic;
             resourceInputs["force"] = state?.force;
+            resourceInputs["indexNodeConfiguration"] = state?.indexNodeConfiguration;
             resourceInputs["instanceCategory"] = state?.instanceCategory;
             resourceInputs["instanceChargeType"] = state?.instanceChargeType;
             resourceInputs["kibanaConfiguration"] = state?.kibanaConfiguration;
@@ -468,6 +497,8 @@ export class Instance extends pulumi.CustomResource {
             resourceInputs["masterNodeSpec"] = state?.masterNodeSpec;
             resourceInputs["orderActionType"] = state?.orderActionType;
             resourceInputs["password"] = state?.password;
+            resourceInputs["passwordWo"] = state?.passwordWo;
+            resourceInputs["passwordWoVersion"] = state?.passwordWoVersion;
             resourceInputs["paymentType"] = state?.paymentType;
             resourceInputs["period"] = state?.period;
             resourceInputs["port"] = state?.port;
@@ -479,6 +510,7 @@ export class Instance extends pulumi.CustomResource {
             resourceInputs["renewStatus"] = state?.renewStatus;
             resourceInputs["renewalDurationUnit"] = state?.renewalDurationUnit;
             resourceInputs["resourceGroupId"] = state?.resourceGroupId;
+            resourceInputs["searchNodeConfiguration"] = state?.searchNodeConfiguration;
             resourceInputs["settingConfig"] = state?.settingConfig;
             resourceInputs["status"] = state?.status;
             resourceInputs["tags"] = state?.tags;
@@ -516,6 +548,7 @@ export class Instance extends pulumi.CustomResource {
             resourceInputs["enableKibanaPublicNetwork"] = args?.enableKibanaPublicNetwork;
             resourceInputs["enablePublic"] = args?.enablePublic;
             resourceInputs["force"] = args?.force;
+            resourceInputs["indexNodeConfiguration"] = args?.indexNodeConfiguration;
             resourceInputs["instanceCategory"] = args?.instanceCategory;
             resourceInputs["instanceChargeType"] = args?.instanceChargeType;
             resourceInputs["kibanaConfiguration"] = args?.kibanaConfiguration;
@@ -530,6 +563,8 @@ export class Instance extends pulumi.CustomResource {
             resourceInputs["masterNodeSpec"] = args?.masterNodeSpec;
             resourceInputs["orderActionType"] = args?.orderActionType;
             resourceInputs["password"] = args?.password ? pulumi.secret(args.password) : undefined;
+            resourceInputs["passwordWo"] = args?.passwordWo ? pulumi.secret(args.passwordWo) : undefined;
+            resourceInputs["passwordWoVersion"] = args?.passwordWoVersion;
             resourceInputs["paymentType"] = args?.paymentType;
             resourceInputs["period"] = args?.period;
             resourceInputs["privateWhitelists"] = args?.privateWhitelists;
@@ -538,6 +573,7 @@ export class Instance extends pulumi.CustomResource {
             resourceInputs["renewStatus"] = args?.renewStatus;
             resourceInputs["renewalDurationUnit"] = args?.renewalDurationUnit;
             resourceInputs["resourceGroupId"] = args?.resourceGroupId;
+            resourceInputs["searchNodeConfiguration"] = args?.searchNodeConfiguration;
             resourceInputs["settingConfig"] = args?.settingConfig;
             resourceInputs["tags"] = args?.tags;
             resourceInputs["updateStrategy"] = args?.updateStrategy;
@@ -562,7 +598,7 @@ export class Instance extends pulumi.CustomResource {
             resourceInputs["status"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const secretOpts = { additionalSecretOutputs: ["password"] };
+        const secretOpts = { additionalSecretOutputs: ["password", "passwordWo"] };
         opts = pulumi.mergeOptions(opts, secretOpts);
         super(Instance.__pulumiType, name, resourceInputs, opts);
     }
@@ -573,7 +609,7 @@ export class Instance extends pulumi.CustomResource {
  */
 export interface InstanceState {
     /**
-     * The deployment mode or architecture type:.
+     * (String) The deployment mode or architecture type:.
      */
     archType?: pulumi.Input<string | undefined>;
     /**
@@ -597,7 +633,7 @@ export interface InstanceState {
      */
     clientNodeSpec?: pulumi.Input<string | undefined>;
     /**
-     * The time when the instance was created.
+     * (String) The time when the instance was created.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -629,7 +665,7 @@ export interface InstanceState {
      */
     dataNodeDiskSize?: pulumi.Input<number | undefined>;
     /**
-     * The data node disk type. Supported values: cloud_ssd, cloud_efficiency.
+     * The data node disk type. Supported values: `cloudSsd`, `cloudEfficiency`.
      *
      * @deprecated Field 'data_node_disk_type' has been deprecated since provider version 1.262.0. New field 'data_node_configuration.disk_type' instead.
      */
@@ -645,7 +681,7 @@ export interface InstanceState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The internal network address of the instance.
+     * (String) The internal network address of the instance.
      */
     domain?: pulumi.Input<string | undefined>;
     /**
@@ -675,13 +711,17 @@ export interface InstanceState {
      */
     force?: pulumi.Input<boolean | undefined>;
     /**
+     * Configuration of index nodes for the Elasticsearch cluster. Search (query) and index nodes are supported only on Elasticsearch `9.99` instances and cannot coexist with data nodes, cold nodes, or coordinator nodes; a `9.99` instance is composed of these node roles and they are set at creation. **Note: The `spec` parameter is immutable after resource creation.** See `indexNodeConfiguration` below.
+     */
+    indexNodeConfiguration?: pulumi.Input<inputs.elasticsearch.InstanceIndexNodeConfiguration | undefined>;
+    /**
      * Edition type:
-     * - x-pack: Creates a commercial edition instance, or a kernel-enhanced edition instance without Indexing Service or OpenStore enabled.
-     * - IS: Creates a kernel-enhanced edition instance with Indexing Service or OpenStore enabled.
+     * - `x-pack`: Creates a commercial edition instance, or a kernel-enhanced edition instance without Indexing Service or OpenStore enabled.
+     * - `IS`: Creates a kernel-enhanced edition instance with Indexing Service or OpenStore enabled.
      */
     instanceCategory?: pulumi.Input<string | undefined>;
     /**
-     * Valid values are `PrePaid`, `PostPaid`. Default to `PostPaid`. From version 1.69.0, the Elasticsearch cluster allows you to update your instanceChargeYpe from `PostPaid` to `PrePaid`, the following attributes are required: `period`. Use `paymentType` instead with values `PayAsYouGo` or `Subscription`.
+     * Valid values are `PrePaid`, `PostPaid`. Default to `PostPaid`. From version 1.69.0, the Elasticsearch cluster allows you to update your `instanceChargeType` between `PostPaid` and `PrePaid` in both directions. When you convert the instance to `PrePaid`, the following attribute is required: `period`. Use `paymentType` instead with values `PayAsYouGo` or `Subscription`.
      *
      * @deprecated Field 'instance_charge_type' has been deprecated since provider version 1.262.0. New field 'payment_type' instead.
      */
@@ -691,7 +731,7 @@ export interface InstanceState {
      */
     kibanaConfiguration?: pulumi.Input<inputs.elasticsearch.InstanceKibanaConfiguration | undefined>;
     /**
-     * Kibana endpoint.
+     * (String) Kibana endpoint.
      */
     kibanaDomain?: pulumi.Input<string | undefined>;
     /**
@@ -701,11 +741,11 @@ export interface InstanceState {
      */
     kibanaNodeSpec?: pulumi.Input<string | undefined>;
     /**
-     * The access port for Kibana.
+     * (Int) The access port for Kibana.
      */
     kibanaPort?: pulumi.Input<number | undefined>;
     /**
-     * The private endpoint of Kibana.
+     * (String) The private endpoint of Kibana.
      */
     kibanaPrivateDomain?: pulumi.Input<string | undefined>;
     /**
@@ -721,7 +761,7 @@ export interface InstanceState {
      */
     kibanaWhitelists?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * An KMS encrypts password used to an instance. If the `password` is filled in, this field will be ignored, but you have to specify one of `password` and `kmsEncryptedPassword` fields.
+     * An KMS encrypts password used to an instance. If the `password` is filled in, this field will be ignored. You have to specify one of `password`, `kmsEncryptedPassword` and `passwordWo` fields when creating the instance. An in-place update does not require a password source unless you want to change the password, and removing `password` or `kmsEncryptedPassword` from the configuration does not reset the instance password.
      */
     kmsEncryptedPassword?: pulumi.Input<string | undefined>;
     /**
@@ -733,7 +773,7 @@ export interface InstanceState {
      */
     masterConfiguration?: pulumi.Input<inputs.elasticsearch.InstanceMasterConfiguration | undefined>;
     /**
-     * The single master node storage space. Valid values are `PrePaid`, `PostPaid`.
+     * The single master node storage space. Valid values are `cloudSsd`, `cloudEssd`.
      *
      * @deprecated Field 'master_node_disk_type' has been deprecated since provider version 1.262.0. New field 'master_configuration.disk_type' instead.
      */
@@ -745,29 +785,40 @@ export interface InstanceState {
      */
     masterNodeSpec?: pulumi.Input<string | undefined>;
     /**
-     * Configuration change type. Valid values:
-     * - upgrade (default): Upgrade configuration
-     * - downgrade: Downgrade configuration.
+     * Configuration change type. Supported values:
+     * - `UPGRADE` (default): Upgrade configuration
+     * - `DOWNGRADE`: Downgrade configuration.
      *
      * > **NOTE:** This parameter only takes effect when other resource properties are also modified. Changing this parameter alone will not trigger a resource update.
      */
     orderActionType?: pulumi.Input<string | undefined>;
     /**
-     * The access password for the instance. It must be 8 to 32 characters in length and contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters (!@#$%^&*()_+-=).
+     * The access password for the instance. It must be 8 to 32 characters in length and contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters (!@#$%^&*()_+-=). One of `password`, `kmsEncryptedPassword` and `passwordWo` is required when creating the instance. Removing `password` from the configuration does not reset the instance password on later in-place updates.
      */
     password?: pulumi.Input<string | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The write-only password of the account. It is only sent to the server when the resource is created or the `passwordWoVersion` changes and is never stored in the state or plan. This parameter conflicts with `password`, `kmsEncryptedPassword`. This parameter must be specified together with `passwordWoVersion`.
+     */
+    passwordWo?: pulumi.Input<string | undefined>;
+    /**
+     * The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `passwordWo` changes. This parameter must be specified together with `passwordWo`.
+     */
+    passwordWoVersion?: pulumi.Input<number | undefined>;
     /**
      * The billing method of the instance. Supported values:
      * - `PayAsYouGo`: Pay-as-you-go
      * - `Subscription`: Subscription
+     *
+     * > **NOTE:** The billing method of the instance can be converted in both directions between `PayAsYouGo` and `Subscription`. When you convert the instance to `Subscription`, the `period` attribute is required.
      */
     paymentType?: pulumi.Input<string | undefined>;
     /**
-     * The duration that you will buy Elasticsearch instance (in month). It is valid when PaymentType is `Subscription`. Valid values: [1~9], 12, 24, 36. Default to 1. From version 1.69.2, when to modify this value, the resource can renewal a `PrePaid` instance.
+     * The duration that you will buy Elasticsearch instance (in month). It is valid when PaymentType is `Subscription`. Valid values: `1~9`, 12, 24, 36. Default to `1`. From version 1.69.2, when to modify this value, the resource can renewal a `PrePaid` instance.
      */
     period?: pulumi.Input<number | undefined>;
     /**
-     * Instance connection port.
+     * (Int) Instance connection port.
      */
     port?: pulumi.Input<number | undefined>;
     /**
@@ -775,15 +826,17 @@ export interface InstanceState {
      */
     privateWhitelists?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The access protocol. Supported protocols: HTTP and HTTPS.
+     * The access protocol. Supported protocols: HTTP and HTTPS. Valid values: `HTTP`, `HTTPS`.
+     *
+     * > **NOTE:** For instances of version 7.10 and earlier (region-dependent for 7.10), setting `protocol` to `HTTPS` requires dedicated coordinating nodes. Without them, the creation fails with the `HttpsNeedClientNode` error, and coordinating nodes purchased on these versions cannot be disabled or removed afterwards. Set `clientNodeConfiguration` (or the deprecated `clientNodeSpec` and `clientNodeAmount`) together with `protocol` on affected versions. Instances of version 7.16 and later do not require coordinating nodes for `HTTPS`. For more information, see [FAQ about Alibaba Cloud Elasticsearch clusters](https://www.alibabacloud.com/help/en/es/support/faq-about-alibaba-cloud-elasticsearch-clusters).
      */
     protocol?: pulumi.Input<string | undefined>;
     /**
-     * The public endpoint of the instance.
+     * (String) The public endpoint of the instance.
      */
     publicDomain?: pulumi.Input<string | undefined>;
     /**
-     * The public access port of the instance.
+     * (Int) The public access port of the instance.
      */
     publicPort?: pulumi.Input<number | undefined>;
     /**
@@ -806,15 +859,19 @@ export interface InstanceState {
      */
     renewalDurationUnit?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the resource group to which the instance belongs.
+     * The ID of the resource group to which the instance belongs. Updating this field moves the instance to the target resource group via ResourceManager MoveResources.
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
+    /**
+     * Configuration of search (query) nodes for the Elasticsearch cluster. Search (query) and index nodes are supported only on Elasticsearch `9.99` instances and cannot coexist with data nodes, cold nodes, or coordinator nodes; a `9.99` instance is composed of these node roles and they are set at creation. **Note: The `spec` parameter is immutable after resource creation.** See `searchNodeConfiguration` below.
+     */
+    searchNodeConfiguration?: pulumi.Input<inputs.elasticsearch.InstanceSearchNodeConfiguration | undefined>;
     /**
      * YML configuration file settings for the instance.
      */
     settingConfig?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * The status of the instance.
+     * (String) The status of the instance.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -871,7 +928,7 @@ export interface InstanceState {
      */
     warmNodeDiskSize?: pulumi.Input<number | undefined>;
     /**
-     * The warm node disk type. Supported values:  cloud_efficiency.
+     * The warm node disk type. Supported values:  `cloudEfficiency`.
      *
      * @deprecated Field 'warm_node_amount' has been deprecated since provider version 1.262.0. New field 'warm_node_configuration.disk_type' instead.
      */
@@ -883,7 +940,7 @@ export interface InstanceState {
      */
     warmNodeSpec?: pulumi.Input<string | undefined>;
     /**
-     * The number of zones for the instance. Valid values: 1, 2, and 3. Default value: 1.
+     * The number of zones for the instance. Valid values: `1`, `2`, and `3`. Default value: `1`.
      *
      * The following arguments will be discarded. Please use new fields as soon as possible:
      */
@@ -943,7 +1000,7 @@ export interface InstanceArgs {
      */
     dataNodeDiskSize?: pulumi.Input<number | undefined>;
     /**
-     * The data node disk type. Supported values: cloud_ssd, cloud_efficiency.
+     * The data node disk type. Supported values: `cloudSsd`, `cloudEfficiency`.
      *
      * @deprecated Field 'data_node_disk_type' has been deprecated since provider version 1.262.0. New field 'data_node_configuration.disk_type' instead.
      */
@@ -985,13 +1042,17 @@ export interface InstanceArgs {
      */
     force?: pulumi.Input<boolean | undefined>;
     /**
+     * Configuration of index nodes for the Elasticsearch cluster. Search (query) and index nodes are supported only on Elasticsearch `9.99` instances and cannot coexist with data nodes, cold nodes, or coordinator nodes; a `9.99` instance is composed of these node roles and they are set at creation. **Note: The `spec` parameter is immutable after resource creation.** See `indexNodeConfiguration` below.
+     */
+    indexNodeConfiguration?: pulumi.Input<inputs.elasticsearch.InstanceIndexNodeConfiguration | undefined>;
+    /**
      * Edition type:
-     * - x-pack: Creates a commercial edition instance, or a kernel-enhanced edition instance without Indexing Service or OpenStore enabled.
-     * - IS: Creates a kernel-enhanced edition instance with Indexing Service or OpenStore enabled.
+     * - `x-pack`: Creates a commercial edition instance, or a kernel-enhanced edition instance without Indexing Service or OpenStore enabled.
+     * - `IS`: Creates a kernel-enhanced edition instance with Indexing Service or OpenStore enabled.
      */
     instanceCategory?: pulumi.Input<string | undefined>;
     /**
-     * Valid values are `PrePaid`, `PostPaid`. Default to `PostPaid`. From version 1.69.0, the Elasticsearch cluster allows you to update your instanceChargeYpe from `PostPaid` to `PrePaid`, the following attributes are required: `period`. Use `paymentType` instead with values `PayAsYouGo` or `Subscription`.
+     * Valid values are `PrePaid`, `PostPaid`. Default to `PostPaid`. From version 1.69.0, the Elasticsearch cluster allows you to update your `instanceChargeType` between `PostPaid` and `PrePaid` in both directions. When you convert the instance to `PrePaid`, the following attribute is required: `period`. Use `paymentType` instead with values `PayAsYouGo` or `Subscription`.
      *
      * @deprecated Field 'instance_charge_type' has been deprecated since provider version 1.262.0. New field 'payment_type' instead.
      */
@@ -1019,7 +1080,7 @@ export interface InstanceArgs {
      */
     kibanaWhitelists?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * An KMS encrypts password used to an instance. If the `password` is filled in, this field will be ignored, but you have to specify one of `password` and `kmsEncryptedPassword` fields.
+     * An KMS encrypts password used to an instance. If the `password` is filled in, this field will be ignored. You have to specify one of `password`, `kmsEncryptedPassword` and `passwordWo` fields when creating the instance. An in-place update does not require a password source unless you want to change the password, and removing `password` or `kmsEncryptedPassword` from the configuration does not reset the instance password.
      */
     kmsEncryptedPassword?: pulumi.Input<string | undefined>;
     /**
@@ -1031,7 +1092,7 @@ export interface InstanceArgs {
      */
     masterConfiguration?: pulumi.Input<inputs.elasticsearch.InstanceMasterConfiguration | undefined>;
     /**
-     * The single master node storage space. Valid values are `PrePaid`, `PostPaid`.
+     * The single master node storage space. Valid values are `cloudSsd`, `cloudEssd`.
      *
      * @deprecated Field 'master_node_disk_type' has been deprecated since provider version 1.262.0. New field 'master_configuration.disk_type' instead.
      */
@@ -1043,25 +1104,36 @@ export interface InstanceArgs {
      */
     masterNodeSpec?: pulumi.Input<string | undefined>;
     /**
-     * Configuration change type. Valid values:
-     * - upgrade (default): Upgrade configuration
-     * - downgrade: Downgrade configuration.
+     * Configuration change type. Supported values:
+     * - `UPGRADE` (default): Upgrade configuration
+     * - `DOWNGRADE`: Downgrade configuration.
      *
      * > **NOTE:** This parameter only takes effect when other resource properties are also modified. Changing this parameter alone will not trigger a resource update.
      */
     orderActionType?: pulumi.Input<string | undefined>;
     /**
-     * The access password for the instance. It must be 8 to 32 characters in length and contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters (!@#$%^&*()_+-=).
+     * The access password for the instance. It must be 8 to 32 characters in length and contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters (!@#$%^&*()_+-=). One of `password`, `kmsEncryptedPassword` and `passwordWo` is required when creating the instance. Removing `password` from the configuration does not reset the instance password on later in-place updates.
      */
     password?: pulumi.Input<string | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The write-only password of the account. It is only sent to the server when the resource is created or the `passwordWoVersion` changes and is never stored in the state or plan. This parameter conflicts with `password`, `kmsEncryptedPassword`. This parameter must be specified together with `passwordWoVersion`.
+     */
+    passwordWo?: pulumi.Input<string | undefined>;
+    /**
+     * The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `passwordWo` changes. This parameter must be specified together with `passwordWo`.
+     */
+    passwordWoVersion?: pulumi.Input<number | undefined>;
     /**
      * The billing method of the instance. Supported values:
      * - `PayAsYouGo`: Pay-as-you-go
      * - `Subscription`: Subscription
+     *
+     * > **NOTE:** The billing method of the instance can be converted in both directions between `PayAsYouGo` and `Subscription`. When you convert the instance to `Subscription`, the `period` attribute is required.
      */
     paymentType?: pulumi.Input<string | undefined>;
     /**
-     * The duration that you will buy Elasticsearch instance (in month). It is valid when PaymentType is `Subscription`. Valid values: [1~9], 12, 24, 36. Default to 1. From version 1.69.2, when to modify this value, the resource can renewal a `PrePaid` instance.
+     * The duration that you will buy Elasticsearch instance (in month). It is valid when PaymentType is `Subscription`. Valid values: `1~9`, 12, 24, 36. Default to `1`. From version 1.69.2, when to modify this value, the resource can renewal a `PrePaid` instance.
      */
     period?: pulumi.Input<number | undefined>;
     /**
@@ -1069,7 +1141,9 @@ export interface InstanceArgs {
      */
     privateWhitelists?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The access protocol. Supported protocols: HTTP and HTTPS.
+     * The access protocol. Supported protocols: HTTP and HTTPS. Valid values: `HTTP`, `HTTPS`.
+     *
+     * > **NOTE:** For instances of version 7.10 and earlier (region-dependent for 7.10), setting `protocol` to `HTTPS` requires dedicated coordinating nodes. Without them, the creation fails with the `HttpsNeedClientNode` error, and coordinating nodes purchased on these versions cannot be disabled or removed afterwards. Set `clientNodeConfiguration` (or the deprecated `clientNodeSpec` and `clientNodeAmount`) together with `protocol` on affected versions. Instances of version 7.16 and later do not require coordinating nodes for `HTTPS`. For more information, see [FAQ about Alibaba Cloud Elasticsearch clusters](https://www.alibabacloud.com/help/en/es/support/faq-about-alibaba-cloud-elasticsearch-clusters).
      */
     protocol?: pulumi.Input<string | undefined>;
     /**
@@ -1092,9 +1166,13 @@ export interface InstanceArgs {
      */
     renewalDurationUnit?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the resource group to which the instance belongs.
+     * The ID of the resource group to which the instance belongs. Updating this field moves the instance to the target resource group via ResourceManager MoveResources.
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
+    /**
+     * Configuration of search (query) nodes for the Elasticsearch cluster. Search (query) and index nodes are supported only on Elasticsearch `9.99` instances and cannot coexist with data nodes, cold nodes, or coordinator nodes; a `9.99` instance is composed of these node roles and they are set at creation. **Note: The `spec` parameter is immutable after resource creation.** See `searchNodeConfiguration` below.
+     */
+    searchNodeConfiguration?: pulumi.Input<inputs.elasticsearch.InstanceSearchNodeConfiguration | undefined>;
     /**
      * YML configuration file settings for the instance.
      */
@@ -1153,7 +1231,7 @@ export interface InstanceArgs {
      */
     warmNodeDiskSize?: pulumi.Input<number | undefined>;
     /**
-     * The warm node disk type. Supported values:  cloud_efficiency.
+     * The warm node disk type. Supported values:  `cloudEfficiency`.
      *
      * @deprecated Field 'warm_node_amount' has been deprecated since provider version 1.262.0. New field 'warm_node_configuration.disk_type' instead.
      */
@@ -1165,7 +1243,7 @@ export interface InstanceArgs {
      */
     warmNodeSpec?: pulumi.Input<string | undefined>;
     /**
-     * The number of zones for the instance. Valid values: 1, 2, and 3. Default value: 1.
+     * The number of zones for the instance. Valid values: `1`, `2`, and `3`. Default value: `1`.
      *
      * The following arguments will be discarded. Please use new fields as soon as possible:
      */

@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Ga.Outputs
     public sealed class GetListenersListenerPortRangeResult
     {
         /// <summary>
-        /// The initial listening port used to receive requests and forward them to terminal nodes.
+        /// (Int) The initial listening port used to receive requests and forward them to terminal nodes.
         /// </summary>
         public readonly int FromPort;
         /// <summary>
-        /// The end listening port used to receive requests and forward them to terminal nodes.
+        /// (Int) The end listening port used to receive requests and forward them to terminal nodes.
         /// </summary>
         public readonly int ToPort;
 

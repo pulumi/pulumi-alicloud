@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.ThreatDetection.Outputs
     public sealed class GetCheckItemConfigsConfigDescriptionResult
     {
         /// <summary>
-        /// The type of the description of the check item. Valid value: `Text`.
+        /// (String) The type of the description of the check item. Valid value: `Text`.
         /// </summary>
         public readonly string Type;
         /// <summary>
-        /// The content of the description for the check item when the Type parameter is text.
+        /// (String) The content of the description for the check item when the Type parameter is text.
         /// </summary>
         public readonly string Value;
 

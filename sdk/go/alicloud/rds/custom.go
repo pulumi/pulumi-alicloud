@@ -229,7 +229,7 @@ type Custom struct {
 	// > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
 	InternetChargeType pulumi.StringPtrOutput `pulumi:"internetChargeType"`
 	// The maximum outbound public bandwidth for Custom for SQL Server, measured in Mbit/s.
-	// Valid values: 0 to 1024. Default value: 0.
+	// Valid values: `0` to `1024`. Default value: `0`.
 	//
 	// > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
 	InternetMaxBandwidthOut pulumi.IntPtrOutput `pulumi:"internetMaxBandwidthOut"`
@@ -257,7 +257,7 @@ type Custom struct {
 	PeriodUnit pulumi.StringPtrOutput `pulumi:"periodUnit"`
 	// The private IP address of the instance. When assigning a private IP address to an ECS instance in a Virtual Private Cloud (VPC), you must select an available IP address from the CIDR block of the specified vSwitch (VSwitchId).
 	PrivateIpAddress pulumi.StringOutput `pulumi:"privateIpAddress"`
-	// The region ID.
+	// (String) The region ID.
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
 	// The resource group ID. You can call ListResourceGroups to obtain it.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
@@ -290,7 +290,7 @@ type Custom struct {
 	//
 	// > **NOTE:** Since v1.279.0, `systemDisk` is treated as a ForceNew field. Any change to this field, including its nested `category` and `size` values, will force replacement of the `rds.Custom` resource.
 	SystemDisk CustomSystemDiskPtrOutput `pulumi:"systemDisk"`
-	// The ID of the system disk attached to the Custom instance.
+	// (String) The ID of the system disk attached to the Custom instance.
 	SystemDiskId pulumi.StringOutput `pulumi:"systemDiskId"`
 	// Details of the queried instances and their tags.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -396,7 +396,7 @@ type customState struct {
 	// > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
 	InternetChargeType *string `pulumi:"internetChargeType"`
 	// The maximum outbound public bandwidth for Custom for SQL Server, measured in Mbit/s.
-	// Valid values: 0 to 1024. Default value: 0.
+	// Valid values: `0` to `1024`. Default value: `0`.
 	//
 	// > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
 	InternetMaxBandwidthOut *int `pulumi:"internetMaxBandwidthOut"`
@@ -424,7 +424,7 @@ type customState struct {
 	PeriodUnit *string `pulumi:"periodUnit"`
 	// The private IP address of the instance. When assigning a private IP address to an ECS instance in a Virtual Private Cloud (VPC), you must select an available IP address from the CIDR block of the specified vSwitch (VSwitchId).
 	PrivateIpAddress *string `pulumi:"privateIpAddress"`
-	// The region ID.
+	// (String) The region ID.
 	RegionId *string `pulumi:"regionId"`
 	// The resource group ID. You can call ListResourceGroups to obtain it.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
@@ -457,7 +457,7 @@ type customState struct {
 	//
 	// > **NOTE:** Since v1.279.0, `systemDisk` is treated as a ForceNew field. Any change to this field, including its nested `category` and `size` values, will force replacement of the `rds.Custom` resource.
 	SystemDisk *CustomSystemDisk `pulumi:"systemDisk"`
-	// The ID of the system disk attached to the Custom instance.
+	// (String) The ID of the system disk attached to the Custom instance.
 	SystemDiskId *string `pulumi:"systemDiskId"`
 	// Details of the queried instances and their tags.
 	Tags map[string]string `pulumi:"tags"`
@@ -528,7 +528,7 @@ type CustomState struct {
 	// > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
 	InternetChargeType pulumi.StringPtrInput
 	// The maximum outbound public bandwidth for Custom for SQL Server, measured in Mbit/s.
-	// Valid values: 0 to 1024. Default value: 0.
+	// Valid values: `0` to `1024`. Default value: `0`.
 	//
 	// > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
 	InternetMaxBandwidthOut pulumi.IntPtrInput
@@ -556,7 +556,7 @@ type CustomState struct {
 	PeriodUnit pulumi.StringPtrInput
 	// The private IP address of the instance. When assigning a private IP address to an ECS instance in a Virtual Private Cloud (VPC), you must select an available IP address from the CIDR block of the specified vSwitch (VSwitchId).
 	PrivateIpAddress pulumi.StringPtrInput
-	// The region ID.
+	// (String) The region ID.
 	RegionId pulumi.StringPtrInput
 	// The resource group ID. You can call ListResourceGroups to obtain it.
 	ResourceGroupId pulumi.StringPtrInput
@@ -589,7 +589,7 @@ type CustomState struct {
 	//
 	// > **NOTE:** Since v1.279.0, `systemDisk` is treated as a ForceNew field. Any change to this field, including its nested `category` and `size` values, will force replacement of the `rds.Custom` resource.
 	SystemDisk CustomSystemDiskPtrInput
-	// The ID of the system disk attached to the Custom instance.
+	// (String) The ID of the system disk attached to the Custom instance.
 	SystemDiskId pulumi.StringPtrInput
 	// Details of the queried instances and their tags.
 	Tags pulumi.StringMapInput
@@ -670,7 +670,7 @@ type customArgs struct {
 	// > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
 	InternetChargeType *string `pulumi:"internetChargeType"`
 	// The maximum outbound public bandwidth for Custom for SQL Server, measured in Mbit/s.
-	// Valid values: 0 to 1024. Default value: 0.
+	// Valid values: `0` to `1024`. Default value: `0`.
 	//
 	// > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
 	InternetMaxBandwidthOut *int `pulumi:"internetMaxBandwidthOut"`
@@ -799,7 +799,7 @@ type CustomArgs struct {
 	// > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
 	InternetChargeType pulumi.StringPtrInput
 	// The maximum outbound public bandwidth for Custom for SQL Server, measured in Mbit/s.
-	// Valid values: 0 to 1024. Default value: 0.
+	// Valid values: `0` to `1024`. Default value: `0`.
 	//
 	// > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
 	InternetMaxBandwidthOut pulumi.IntPtrInput
@@ -1067,7 +1067,7 @@ func (o CustomOutput) InternetChargeType() pulumi.StringPtrOutput {
 }
 
 // The maximum outbound public bandwidth for Custom for SQL Server, measured in Mbit/s.
-// Valid values: 0 to 1024. Default value: 0.
+// Valid values: `0` to `1024`. Default value: `0`.
 //
 // > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
 func (o CustomOutput) InternetMaxBandwidthOut() pulumi.IntPtrOutput {
@@ -1116,7 +1116,7 @@ func (o CustomOutput) PrivateIpAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v *Custom) pulumi.StringOutput { return v.PrivateIpAddress }).(pulumi.StringOutput)
 }
 
-// The region ID.
+// (String) The region ID.
 func (o CustomOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Custom) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }
@@ -1173,7 +1173,7 @@ func (o CustomOutput) SystemDisk() CustomSystemDiskPtrOutput {
 	return o.ApplyT(func(v *Custom) CustomSystemDiskPtrOutput { return v.SystemDisk }).(CustomSystemDiskPtrOutput)
 }
 
-// The ID of the system disk attached to the Custom instance.
+// (String) The ID of the system disk attached to the Custom instance.
 func (o CustomOutput) SystemDiskId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Custom) pulumi.StringOutput { return v.SystemDiskId }).(pulumi.StringOutput)
 }

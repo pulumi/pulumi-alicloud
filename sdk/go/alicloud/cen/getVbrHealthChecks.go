@@ -13,7 +13,7 @@ import (
 
 // This data source provides CEN VBR Health Checks available to the user.
 //
-// > **NOTE:** Available in 1.98.0+
+// > **NOTE:** Available since v1.98.0.
 func GetVbrHealthChecks(ctx *pulumi.Context, args *GetVbrHealthChecksArgs, opts ...pulumi.InvokeOption) (*GetVbrHealthChecksResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetVbrHealthChecksResult
@@ -40,19 +40,19 @@ type GetVbrHealthChecksArgs struct {
 
 // A collection of values returned by getVbrHealthChecks.
 type GetVbrHealthChecksResult struct {
-	// The ID of the Cloud Enterprise Network (CEN) instance.
+	// (String) The ID of the Cloud Enterprise Network (CEN) instance.
 	CenId *string `pulumi:"cenId"`
-	// A list of CEN VBR Heath Checks. Each element contains the following attributes:
+	// A list of CEN VBR Heath Checks.
 	Checks []GetVbrHealthChecksCheck `pulumi:"checks"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of the CEN VBR Heath Check IDs.
+	// (List) A list of the CEN VBR Heath Check IDs.
 	Ids        []string `pulumi:"ids"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The ID of the VBR instance.
+	// (String) The ID of the VBR instance.
 	VbrInstanceId      *string `pulumi:"vbrInstanceId"`
 	VbrInstanceOwnerId *int    `pulumi:"vbrInstanceOwnerId"`
-	// The ID of the region where the VBR instance is deployed.
+	// (String) The ID of the region where the VBR instance is deployed.
 	VbrInstanceRegionId string `pulumi:"vbrInstanceRegionId"`
 }
 
@@ -94,12 +94,12 @@ func (o GetVbrHealthChecksResultOutput) ToGetVbrHealthChecksResultOutputWithCont
 	return o
 }
 
-// The ID of the Cloud Enterprise Network (CEN) instance.
+// (String) The ID of the Cloud Enterprise Network (CEN) instance.
 func (o GetVbrHealthChecksResultOutput) CenId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVbrHealthChecksResult) *string { return v.CenId }).(pulumi.StringPtrOutput)
 }
 
-// A list of CEN VBR Heath Checks. Each element contains the following attributes:
+// A list of CEN VBR Heath Checks.
 func (o GetVbrHealthChecksResultOutput) Checks() GetVbrHealthChecksCheckArrayOutput {
 	return o.ApplyT(func(v GetVbrHealthChecksResult) []GetVbrHealthChecksCheck { return v.Checks }).(GetVbrHealthChecksCheckArrayOutput)
 }
@@ -109,7 +109,7 @@ func (o GetVbrHealthChecksResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVbrHealthChecksResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of the CEN VBR Heath Check IDs.
+// (List) A list of the CEN VBR Heath Check IDs.
 func (o GetVbrHealthChecksResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetVbrHealthChecksResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -118,7 +118,7 @@ func (o GetVbrHealthChecksResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVbrHealthChecksResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the VBR instance.
+// (String) The ID of the VBR instance.
 func (o GetVbrHealthChecksResultOutput) VbrInstanceId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVbrHealthChecksResult) *string { return v.VbrInstanceId }).(pulumi.StringPtrOutput)
 }
@@ -127,7 +127,7 @@ func (o GetVbrHealthChecksResultOutput) VbrInstanceOwnerId() pulumi.IntPtrOutput
 	return o.ApplyT(func(v GetVbrHealthChecksResult) *int { return v.VbrInstanceOwnerId }).(pulumi.IntPtrOutput)
 }
 
-// The ID of the region where the VBR instance is deployed.
+// (String) The ID of the region where the VBR instance is deployed.
 func (o GetVbrHealthChecksResultOutput) VbrInstanceRegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVbrHealthChecksResult) string { return v.VbrInstanceRegionId }).(pulumi.StringOutput)
 }

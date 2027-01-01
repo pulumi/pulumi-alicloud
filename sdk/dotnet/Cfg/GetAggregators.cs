@@ -154,7 +154,7 @@ namespace Pulumi.AliCloud.Cfg
         public string? OutputFile { get; set; }
 
         /// <summary>
-        /// The status of the resource. Valid Values:  `0`: creating `1`: normal `2`: deleting.
+        /// The status of the resource. Valid values: `Creating`, `Deleting`, `Normal`.
         /// </summary>
         [Input("status")]
         public string? Status { get; set; }
@@ -198,7 +198,7 @@ namespace Pulumi.AliCloud.Cfg
         public Input<string>? OutputFile { get; set; }
 
         /// <summary>
-        /// The status of the resource. Valid Values:  `0`: creating `1`: normal `2`: deleting.
+        /// The status of the resource. Valid values: `Creating`, `Deleting`, `Normal`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -214,7 +214,7 @@ namespace Pulumi.AliCloud.Cfg
     public sealed class GetAggregatorsResult
     {
         /// <summary>
-        /// A list of config aggregators. Each element contains the following attributes:
+        /// A list of config aggregators.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAggregatorsAggregatorResult> Aggregators;
         public readonly bool? EnableDetails;
@@ -225,12 +225,12 @@ namespace Pulumi.AliCloud.Cfg
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Aggregator names.
+        /// (List) A list of Aggregator names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         public readonly string? Status;
 

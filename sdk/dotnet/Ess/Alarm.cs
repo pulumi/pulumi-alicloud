@@ -176,7 +176,7 @@ namespace Pulumi.AliCloud.Ess
         public Output<int?> CloudMonitorGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported value: &gt;=, &lt;=, &gt;, &lt;. Defaults to &gt;=.
+        /// The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported values: `&gt;=`, `&lt;=`, `&gt;`, `&lt;`. Defaults to `&gt;=`.
         /// </summary>
         [Output("comparisonOperator")]
         public Output<string> ComparisonOperator { get; private set; } = null!;
@@ -188,7 +188,7 @@ namespace Pulumi.AliCloud.Ess
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// The dimension map for the alarm's associated metric. For all metrics, you can not set the dimension key as "ScalingGroup" or "userId", which is set by default, the second dimension for metric, such as "device" for "PackagesNetIn", need to be set by users. See `Dimensions` below.
+        /// The dimension map for the alarm's associated metric. For all metrics, you can not set the dimension key as "`ScalingGroup`" or "userId", which is set by default, the second dimension for metric, such as "device" for "PackagesNetIn", need to be set by users. See `Dimensions` below.
         /// </summary>
         [Output("dimensions")]
         public Output<ImmutableDictionary<string, string>> Dimensions { get; private set; } = null!;
@@ -200,13 +200,13 @@ namespace Pulumi.AliCloud.Ess
         public Output<string> Effective { get; private set; } = null!;
 
         /// <summary>
-        /// Whether to enable specific ess alarm. Default to true.
+        /// Whether to enable specific ess alarm. Default to `True`.
         /// </summary>
         [Output("enable")]
         public Output<bool?> Enable { get; private set; } = null!;
 
         /// <summary>
-        /// The number of times that needs to satisfies comparison condition before transition into ALARM state. Defaults to 3.
+        /// The number of times that needs to satisfies comparison condition before transition into ALARM state. Defaults to `3`.
         /// </summary>
         [Output("evaluationCount")]
         public Output<int?> EvaluationCount { get; private set; } = null!;
@@ -230,7 +230,7 @@ namespace Pulumi.AliCloud.Ess
         public Output<string> MetricName { get; private set; } = null!;
 
         /// <summary>
-        /// The type for the alarm's associated metric. Supported value: system, custom. "system" means the metric data is collected by Aliyun Cloud Monitor Service(CMS), "custom" means the metric data is upload to CMS by users. Defaults to system.
+        /// The type for the alarm's associated metric. Supported value: system, custom. "system" means the metric data is collected by Aliyun Cloud Monitor Service(CMS), "custom" means the metric data is upload to CMS by users. Defaults to `System`. Valid values: `System`, `Custom`.
         /// </summary>
         [Output("metricType")]
         public Output<string?> MetricType { get; private set; } = null!;
@@ -242,28 +242,25 @@ namespace Pulumi.AliCloud.Ess
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to 300.
+        /// The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to `300`.
         /// </summary>
         [Output("period")]
         public Output<int> Period { get; private set; } = null!;
 
         /// <summary>
-        /// The scaling group associated with this alarm, the 'ForceNew' attribute is available in 1.56.0+.
+        /// The scaling group associated with this alarm, the `ForceNew` attribute is available in 1.56.0+.
         /// </summary>
         [Output("scalingGroupId")]
         public Output<string> ScalingGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the event-triggered task. Valid values:
-        /// - ALARM: The alert condition is met and an alert is triggered.
-        /// - OK: The alert condition is not met.
-        /// - INSUFFICIENT_DATA: Auto Scaling cannot determine whether the alert condition is met due to insufficient data.
+        /// (Computed, String) The status of the event-triggered task. Valid values:
         /// </summary>
         [Output("state")]
         public Output<string> State { get; private set; } = null!;
 
         /// <summary>
-        /// The statistic to apply to the alarm's associated metric. Supported value: Average, Minimum, Maximum. Defaults to Average.
+        /// The statistic to apply to the alarm's associated metric. Supported value: Average, Minimum, Maximum. Defaults to `Average`.
         /// </summary>
         [Output("statistics")]
         public Output<string> Statistics { get; private set; } = null!;
@@ -339,7 +336,7 @@ namespace Pulumi.AliCloud.Ess
         public Input<int>? CloudMonitorGroupId { get; set; }
 
         /// <summary>
-        /// The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported value: &gt;=, &lt;=, &gt;, &lt;. Defaults to &gt;=.
+        /// The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported values: `&gt;=`, `&lt;=`, `&gt;`, `&lt;`. Defaults to `&gt;=`.
         /// </summary>
         [Input("comparisonOperator")]
         public Input<string>? ComparisonOperator { get; set; }
@@ -354,7 +351,7 @@ namespace Pulumi.AliCloud.Ess
         private InputMap<string>? _dimensions;
 
         /// <summary>
-        /// The dimension map for the alarm's associated metric. For all metrics, you can not set the dimension key as "ScalingGroup" or "userId", which is set by default, the second dimension for metric, such as "device" for "PackagesNetIn", need to be set by users. See `Dimensions` below.
+        /// The dimension map for the alarm's associated metric. For all metrics, you can not set the dimension key as "`ScalingGroup`" or "userId", which is set by default, the second dimension for metric, such as "device" for "PackagesNetIn", need to be set by users. See `Dimensions` below.
         /// </summary>
         public InputMap<string> Dimensions
         {
@@ -369,13 +366,13 @@ namespace Pulumi.AliCloud.Ess
         public Input<string>? Effective { get; set; }
 
         /// <summary>
-        /// Whether to enable specific ess alarm. Default to true.
+        /// Whether to enable specific ess alarm. Default to `True`.
         /// </summary>
         [Input("enable")]
         public Input<bool>? Enable { get; set; }
 
         /// <summary>
-        /// The number of times that needs to satisfies comparison condition before transition into ALARM state. Defaults to 3.
+        /// The number of times that needs to satisfies comparison condition before transition into ALARM state. Defaults to `3`.
         /// </summary>
         [Input("evaluationCount")]
         public Input<int>? EvaluationCount { get; set; }
@@ -405,7 +402,7 @@ namespace Pulumi.AliCloud.Ess
         public Input<string>? MetricName { get; set; }
 
         /// <summary>
-        /// The type for the alarm's associated metric. Supported value: system, custom. "system" means the metric data is collected by Aliyun Cloud Monitor Service(CMS), "custom" means the metric data is upload to CMS by users. Defaults to system.
+        /// The type for the alarm's associated metric. Supported value: system, custom. "system" means the metric data is collected by Aliyun Cloud Monitor Service(CMS), "custom" means the metric data is upload to CMS by users. Defaults to `System`. Valid values: `System`, `Custom`.
         /// </summary>
         [Input("metricType")]
         public Input<string>? MetricType { get; set; }
@@ -417,19 +414,19 @@ namespace Pulumi.AliCloud.Ess
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to 300.
+        /// The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to `300`.
         /// </summary>
         [Input("period")]
         public Input<int>? Period { get; set; }
 
         /// <summary>
-        /// The scaling group associated with this alarm, the 'ForceNew' attribute is available in 1.56.0+.
+        /// The scaling group associated with this alarm, the `ForceNew` attribute is available in 1.56.0+.
         /// </summary>
         [Input("scalingGroupId", required: true)]
         public Input<string> ScalingGroupId { get; set; } = null!;
 
         /// <summary>
-        /// The statistic to apply to the alarm's associated metric. Supported value: Average, Minimum, Maximum. Defaults to Average.
+        /// The statistic to apply to the alarm's associated metric. Supported value: Average, Minimum, Maximum. Defaults to `Average`.
         /// </summary>
         [Input("statistics")]
         public Input<string>? Statistics { get; set; }
@@ -467,7 +464,7 @@ namespace Pulumi.AliCloud.Ess
         public Input<int>? CloudMonitorGroupId { get; set; }
 
         /// <summary>
-        /// The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported value: &gt;=, &lt;=, &gt;, &lt;. Defaults to &gt;=.
+        /// The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported values: `&gt;=`, `&lt;=`, `&gt;`, `&lt;`. Defaults to `&gt;=`.
         /// </summary>
         [Input("comparisonOperator")]
         public Input<string>? ComparisonOperator { get; set; }
@@ -482,7 +479,7 @@ namespace Pulumi.AliCloud.Ess
         private InputMap<string>? _dimensions;
 
         /// <summary>
-        /// The dimension map for the alarm's associated metric. For all metrics, you can not set the dimension key as "ScalingGroup" or "userId", which is set by default, the second dimension for metric, such as "device" for "PackagesNetIn", need to be set by users. See `Dimensions` below.
+        /// The dimension map for the alarm's associated metric. For all metrics, you can not set the dimension key as "`ScalingGroup`" or "userId", which is set by default, the second dimension for metric, such as "device" for "PackagesNetIn", need to be set by users. See `Dimensions` below.
         /// </summary>
         public InputMap<string> Dimensions
         {
@@ -497,13 +494,13 @@ namespace Pulumi.AliCloud.Ess
         public Input<string>? Effective { get; set; }
 
         /// <summary>
-        /// Whether to enable specific ess alarm. Default to true.
+        /// Whether to enable specific ess alarm. Default to `True`.
         /// </summary>
         [Input("enable")]
         public Input<bool>? Enable { get; set; }
 
         /// <summary>
-        /// The number of times that needs to satisfies comparison condition before transition into ALARM state. Defaults to 3.
+        /// The number of times that needs to satisfies comparison condition before transition into ALARM state. Defaults to `3`.
         /// </summary>
         [Input("evaluationCount")]
         public Input<int>? EvaluationCount { get; set; }
@@ -533,7 +530,7 @@ namespace Pulumi.AliCloud.Ess
         public Input<string>? MetricName { get; set; }
 
         /// <summary>
-        /// The type for the alarm's associated metric. Supported value: system, custom. "system" means the metric data is collected by Aliyun Cloud Monitor Service(CMS), "custom" means the metric data is upload to CMS by users. Defaults to system.
+        /// The type for the alarm's associated metric. Supported value: system, custom. "system" means the metric data is collected by Aliyun Cloud Monitor Service(CMS), "custom" means the metric data is upload to CMS by users. Defaults to `System`. Valid values: `System`, `Custom`.
         /// </summary>
         [Input("metricType")]
         public Input<string>? MetricType { get; set; }
@@ -545,28 +542,25 @@ namespace Pulumi.AliCloud.Ess
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to 300.
+        /// The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to `300`.
         /// </summary>
         [Input("period")]
         public Input<int>? Period { get; set; }
 
         /// <summary>
-        /// The scaling group associated with this alarm, the 'ForceNew' attribute is available in 1.56.0+.
+        /// The scaling group associated with this alarm, the `ForceNew` attribute is available in 1.56.0+.
         /// </summary>
         [Input("scalingGroupId")]
         public Input<string>? ScalingGroupId { get; set; }
 
         /// <summary>
-        /// The status of the event-triggered task. Valid values:
-        /// - ALARM: The alert condition is met and an alert is triggered.
-        /// - OK: The alert condition is not met.
-        /// - INSUFFICIENT_DATA: Auto Scaling cannot determine whether the alert condition is met due to insufficient data.
+        /// (Computed, String) The status of the event-triggered task. Valid values:
         /// </summary>
         [Input("state")]
         public Input<string>? State { get; set; }
 
         /// <summary>
-        /// The statistic to apply to the alarm's associated metric. Supported value: Average, Minimum, Maximum. Defaults to Average.
+        /// The statistic to apply to the alarm's associated metric. Supported value: Average, Minimum, Maximum. Defaults to `Average`.
         /// </summary>
         [Input("statistics")]
         public Input<string>? Statistics { get; set; }

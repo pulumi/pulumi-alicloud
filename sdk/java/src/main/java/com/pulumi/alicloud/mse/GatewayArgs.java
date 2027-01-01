@@ -9,6 +9,7 @@ import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Boolean;
 import java.lang.Integer;
 import java.lang.String;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -79,14 +80,26 @@ public final class GatewayArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Public network SLB specifications.
+     * The public network SLB specification, applicable to traditional gateways. Supported values:
+     * - `slb.s1.small`: Simplified.
+     * - `slb.s2.small`: Standard 1.
+     * - `slb.s2.medium`: Standard 2.
+     * - `slb.s3.small`: Advanced 1.
+     * - `slb.s3.medium`: Advanced 2.
+     * - `slb.s3.large`: Ultra-large.
      * 
      */
     @Import(name="internetSlbSpec")
     private @Nullable Output<String> internetSlbSpec;
 
     /**
-     * @return Public network SLB specifications.
+     * @return The public network SLB specification, applicable to traditional gateways. Supported values:
+     * - `slb.s1.small`: Simplified.
+     * - `slb.s2.small`: Standard 1.
+     * - `slb.s2.medium`: Standard 2.
+     * - `slb.s3.small`: Advanced 1.
+     * - `slb.s3.medium`: Advanced 2.
+     * - `slb.s3.large`: Ultra-large.
      * 
      */
     public Optional<Output<String>> internetSlbSpec() {
@@ -109,14 +122,41 @@ public final class GatewayArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Private network SLB specifications.
+     * The ID of the resource group which the gateway belongs.
+     * 
+     */
+    @Import(name="resourceGroupId")
+    private @Nullable Output<String> resourceGroupId;
+
+    /**
+     * @return The ID of the resource group which the gateway belongs.
+     * 
+     */
+    public Optional<Output<String>> resourceGroupId() {
+        return Optional.ofNullable(this.resourceGroupId);
+    }
+
+    /**
+     * The private network SLB specification, applicable to traditional gateways. Supported values:
+     * - `slb.s1.small`: Simplified.
+     * - `slb.s2.small`: Standard 1.
+     * - `slb.s2.medium`: Standard 2.
+     * - `slb.s3.small`: Advanced 1.
+     * - `slb.s3.medium`: Advanced 2.
+     * - `slb.s3.large`: Ultra-large.
      * 
      */
     @Import(name="slbSpec")
     private @Nullable Output<String> slbSpec;
 
     /**
-     * @return Private network SLB specifications.
+     * @return The private network SLB specification, applicable to traditional gateways. Supported values:
+     * - `slb.s1.small`: Simplified.
+     * - `slb.s2.small`: Standard 1.
+     * - `slb.s2.medium`: Standard 2.
+     * - `slb.s3.small`: Advanced 1.
+     * - `slb.s3.medium`: Advanced 2.
+     * - `slb.s3.large`: Ultra-large.
      * 
      */
     public Optional<Output<String>> slbSpec() {
@@ -136,6 +176,21 @@ public final class GatewayArgs extends com.pulumi.resources.ResourceArgs {
      */
     public Output<String> spec() {
         return this.spec;
+    }
+
+    /**
+     * A mapping of tags to assign to the resource.
+     * 
+     */
+    @Import(name="tags")
+    private @Nullable Output<Map<String,String>> tags;
+
+    /**
+     * @return A mapping of tags to assign to the resource.
+     * 
+     */
+    public Optional<Output<Map<String,String>>> tags() {
+        return Optional.ofNullable(this.tags);
     }
 
     /**
@@ -177,8 +232,10 @@ public final class GatewayArgs extends com.pulumi.resources.ResourceArgs {
         this.gatewayName = $.gatewayName;
         this.internetSlbSpec = $.internetSlbSpec;
         this.replica = $.replica;
+        this.resourceGroupId = $.resourceGroupId;
         this.slbSpec = $.slbSpec;
         this.spec = $.spec;
+        this.tags = $.tags;
         this.vpcId = $.vpcId;
         this.vswitchId = $.vswitchId;
     }
@@ -286,7 +343,13 @@ public final class GatewayArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param internetSlbSpec Public network SLB specifications.
+         * @param internetSlbSpec The public network SLB specification, applicable to traditional gateways. Supported values:
+         * - `slb.s1.small`: Simplified.
+         * - `slb.s2.small`: Standard 1.
+         * - `slb.s2.medium`: Standard 2.
+         * - `slb.s3.small`: Advanced 1.
+         * - `slb.s3.medium`: Advanced 2.
+         * - `slb.s3.large`: Ultra-large.
          * 
          * @return builder
          * 
@@ -297,7 +360,13 @@ public final class GatewayArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param internetSlbSpec Public network SLB specifications.
+         * @param internetSlbSpec The public network SLB specification, applicable to traditional gateways. Supported values:
+         * - `slb.s1.small`: Simplified.
+         * - `slb.s2.small`: Standard 1.
+         * - `slb.s2.medium`: Standard 2.
+         * - `slb.s3.small`: Advanced 1.
+         * - `slb.s3.medium`: Advanced 2.
+         * - `slb.s3.large`: Ultra-large.
          * 
          * @return builder
          * 
@@ -328,7 +397,34 @@ public final class GatewayArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param slbSpec Private network SLB specifications.
+         * @param resourceGroupId The ID of the resource group which the gateway belongs.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder resourceGroupId(@Nullable Output<String> resourceGroupId) {
+            $.resourceGroupId = resourceGroupId;
+            return this;
+        }
+
+        /**
+         * @param resourceGroupId The ID of the resource group which the gateway belongs.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder resourceGroupId(String resourceGroupId) {
+            return resourceGroupId(Output.of(resourceGroupId));
+        }
+
+        /**
+         * @param slbSpec The private network SLB specification, applicable to traditional gateways. Supported values:
+         * - `slb.s1.small`: Simplified.
+         * - `slb.s2.small`: Standard 1.
+         * - `slb.s2.medium`: Standard 2.
+         * - `slb.s3.small`: Advanced 1.
+         * - `slb.s3.medium`: Advanced 2.
+         * - `slb.s3.large`: Ultra-large.
          * 
          * @return builder
          * 
@@ -339,7 +435,13 @@ public final class GatewayArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param slbSpec Private network SLB specifications.
+         * @param slbSpec The private network SLB specification, applicable to traditional gateways. Supported values:
+         * - `slb.s1.small`: Simplified.
+         * - `slb.s2.small`: Standard 1.
+         * - `slb.s2.medium`: Standard 2.
+         * - `slb.s3.small`: Advanced 1.
+         * - `slb.s3.medium`: Advanced 2.
+         * - `slb.s3.large`: Ultra-large.
          * 
          * @return builder
          * 
@@ -367,6 +469,27 @@ public final class GatewayArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder spec(String spec) {
             return spec(Output.of(spec));
+        }
+
+        /**
+         * @param tags A mapping of tags to assign to the resource.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder tags(@Nullable Output<Map<String,String>> tags) {
+            $.tags = tags;
+            return this;
+        }
+
+        /**
+         * @param tags A mapping of tags to assign to the resource.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder tags(Map<String,String> tags) {
+            return tags(Output.of(tags));
         }
 
         /**

@@ -128,7 +128,7 @@ export class TransitRouterRouteTableAssociation extends pulumi.CustomResource {
      */
     declare public readonly dryRun: pulumi.Output<boolean | undefined>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -184,7 +184,7 @@ export interface TransitRouterRouteTableAssociationState {
      */
     dryRun?: pulumi.Input<boolean | undefined>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     status?: pulumi.Input<string | undefined>;
     /**

@@ -22,16 +22,23 @@ class VpcEndpointServiceConnectionArgs:
                  endpoint_id: pulumi.Input[_builtins.str],
                  service_id: pulumi.Input[_builtins.str],
                  bandwidth: pulumi.Input[Optional[_builtins.int]] = None,
-                 dry_run: pulumi.Input[Optional[_builtins.bool]] = None):
+                 dry_run: pulumi.Input[Optional[_builtins.bool]] = None,
+                 traffic_control_mode: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a VpcEndpointServiceConnection resource.
 
         :param pulumi.Input[_builtins.str] endpoint_id: The endpoint ID.
         :param pulumi.Input[_builtins.str] service_id: The endpoint service ID.
-        :param pulumi.Input[_builtins.int] bandwidth: The bandwidth of the endpoint connection. Valid values: 1024 to 10240. Unit: Mbit/s.
-               
-               Note: The bandwidth of an endpoint connection is in the range of 100 to 10,240 Mbit/s. The default bandwidth is 1,024 Mbit/s. When the endpoint is connected to the endpoint service, the default bandwidth is the minimum bandwidth. In this case, the connection bandwidth range is 1,024 to 10,240 Mbit/s.
+        :param pulumi.Input[_builtins.int] bandwidth: The bandwidth of the endpoint connection. Unit: Mbit/s. Valid values vary based on the service resource type:
+               - NLB: `100` to `50000`.
+               - ALB: `100` to `25000`.
+               - CLB: `100` to `10240`; default `3072`.
+               - GWLB: `100` to `25000`.
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to perform only a dry run, without performing the actual request. Valid values:
+        :param pulumi.Input[_builtins.str] traffic_control_mode: The traffic control mode of the endpoint connection. Valid values: `Scalability` and `BandwidthLimit`. When the value is `BandwidthLimit`, the `bandwidth` parameter takes effect and specifies the bandwidth upper limit. When the value is `Scalability`, the bandwidth is auto-elastic and the `bandwidth` parameter is ignored.
+               - When the service resource is NLB, `traffic_control_mode` defaults to `Scalability`. You can set it to `BandwidthLimit` and modify `bandwidth` to provide a bandwidth limit.
+               - When the service resource is CLB, only `BandwidthLimit` is supported, which provides a default rate limit for each endpoint.
+               - When the service resource is GWLB, only `Scalability` is supported.
         """
         pulumi.set(__self__, "endpoint_id", endpoint_id)
         pulumi.set(__self__, "service_id", service_id)
@@ -39,6 +46,8 @@ class VpcEndpointServiceConnectionArgs:
             pulumi.set(__self__, "bandwidth", bandwidth)
         if dry_run is not None:
             pulumi.set(__self__, "dry_run", dry_run)
+        if traffic_control_mode is not None:
+            pulumi.set(__self__, "traffic_control_mode", traffic_control_mode)
 
     @_builtins.property
     @pulumi.getter(name="endpointId")
@@ -68,9 +77,11 @@ class VpcEndpointServiceConnectionArgs:
     @pulumi.getter
     def bandwidth(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The bandwidth of the endpoint connection. Valid values: 1024 to 10240. Unit: Mbit/s.
-
-        Note: The bandwidth of an endpoint connection is in the range of 100 to 10,240 Mbit/s. The default bandwidth is 1,024 Mbit/s. When the endpoint is connected to the endpoint service, the default bandwidth is the minimum bandwidth. In this case, the connection bandwidth range is 1,024 to 10,240 Mbit/s.
+        The bandwidth of the endpoint connection. Unit: Mbit/s. Valid values vary based on the service resource type:
+        - NLB: `100` to `50000`.
+        - ALB: `100` to `25000`.
+        - CLB: `100` to `10240`; default `3072`.
+        - GWLB: `100` to `25000`.
         """
         return pulumi.get(self, "bandwidth")
 
@@ -90,6 +101,21 @@ class VpcEndpointServiceConnectionArgs:
     def dry_run(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "dry_run", value)
 
+    @_builtins.property
+    @pulumi.getter(name="trafficControlMode")
+    def traffic_control_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The traffic control mode of the endpoint connection. Valid values: `Scalability` and `BandwidthLimit`. When the value is `BandwidthLimit`, the `bandwidth` parameter takes effect and specifies the bandwidth upper limit. When the value is `Scalability`, the bandwidth is auto-elastic and the `bandwidth` parameter is ignored.
+        - When the service resource is NLB, `traffic_control_mode` defaults to `Scalability`. You can set it to `BandwidthLimit` and modify `bandwidth` to provide a bandwidth limit.
+        - When the service resource is CLB, only `BandwidthLimit` is supported, which provides a default rate limit for each endpoint.
+        - When the service resource is GWLB, only `Scalability` is supported.
+        """
+        return pulumi.get(self, "traffic_control_mode")
+
+    @traffic_control_mode.setter
+    def traffic_control_mode(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "traffic_control_mode", value)
+
 
 @pulumi.input_type
 class _VpcEndpointServiceConnectionState:
@@ -97,18 +123,27 @@ class _VpcEndpointServiceConnectionState:
                  bandwidth: pulumi.Input[Optional[_builtins.int]] = None,
                  dry_run: pulumi.Input[Optional[_builtins.bool]] = None,
                  endpoint_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 endpoint_owner_id: pulumi.Input[Optional[_builtins.int]] = None,
                  service_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 status: pulumi.Input[Optional[_builtins.str]] = None):
+                 status: pulumi.Input[Optional[_builtins.str]] = None,
+                 traffic_control_mode: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering VpcEndpointServiceConnection resources.
 
-        :param pulumi.Input[_builtins.int] bandwidth: The bandwidth of the endpoint connection. Valid values: 1024 to 10240. Unit: Mbit/s.
-               
-               Note: The bandwidth of an endpoint connection is in the range of 100 to 10,240 Mbit/s. The default bandwidth is 1,024 Mbit/s. When the endpoint is connected to the endpoint service, the default bandwidth is the minimum bandwidth. In this case, the connection bandwidth range is 1,024 to 10,240 Mbit/s.
+        :param pulumi.Input[_builtins.int] bandwidth: The bandwidth of the endpoint connection. Unit: Mbit/s. Valid values vary based on the service resource type:
+               - NLB: `100` to `50000`.
+               - ALB: `100` to `25000`.
+               - CLB: `100` to `10240`; default `3072`.
+               - GWLB: `100` to `25000`.
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to perform only a dry run, without performing the actual request. Valid values:
         :param pulumi.Input[_builtins.str] endpoint_id: The endpoint ID.
+        :param pulumi.Input[_builtins.int] endpoint_owner_id: (Int) The owner ID of the endpoint.
         :param pulumi.Input[_builtins.str] service_id: The endpoint service ID.
-        :param pulumi.Input[_builtins.str] status: The state of the endpoint connection.
+        :param pulumi.Input[_builtins.str] status: (String) The state of the endpoint connection.
+        :param pulumi.Input[_builtins.str] traffic_control_mode: The traffic control mode of the endpoint connection. Valid values: `Scalability` and `BandwidthLimit`. When the value is `BandwidthLimit`, the `bandwidth` parameter takes effect and specifies the bandwidth upper limit. When the value is `Scalability`, the bandwidth is auto-elastic and the `bandwidth` parameter is ignored.
+               - When the service resource is NLB, `traffic_control_mode` defaults to `Scalability`. You can set it to `BandwidthLimit` and modify `bandwidth` to provide a bandwidth limit.
+               - When the service resource is CLB, only `BandwidthLimit` is supported, which provides a default rate limit for each endpoint.
+               - When the service resource is GWLB, only `Scalability` is supported.
         """
         if bandwidth is not None:
             pulumi.set(__self__, "bandwidth", bandwidth)
@@ -116,18 +151,24 @@ class _VpcEndpointServiceConnectionState:
             pulumi.set(__self__, "dry_run", dry_run)
         if endpoint_id is not None:
             pulumi.set(__self__, "endpoint_id", endpoint_id)
+        if endpoint_owner_id is not None:
+            pulumi.set(__self__, "endpoint_owner_id", endpoint_owner_id)
         if service_id is not None:
             pulumi.set(__self__, "service_id", service_id)
         if status is not None:
             pulumi.set(__self__, "status", status)
+        if traffic_control_mode is not None:
+            pulumi.set(__self__, "traffic_control_mode", traffic_control_mode)
 
     @_builtins.property
     @pulumi.getter
     def bandwidth(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The bandwidth of the endpoint connection. Valid values: 1024 to 10240. Unit: Mbit/s.
-
-        Note: The bandwidth of an endpoint connection is in the range of 100 to 10,240 Mbit/s. The default bandwidth is 1,024 Mbit/s. When the endpoint is connected to the endpoint service, the default bandwidth is the minimum bandwidth. In this case, the connection bandwidth range is 1,024 to 10,240 Mbit/s.
+        The bandwidth of the endpoint connection. Unit: Mbit/s. Valid values vary based on the service resource type:
+        - NLB: `100` to `50000`.
+        - ALB: `100` to `25000`.
+        - CLB: `100` to `10240`; default `3072`.
+        - GWLB: `100` to `25000`.
         """
         return pulumi.get(self, "bandwidth")
 
@@ -160,6 +201,18 @@ class _VpcEndpointServiceConnectionState:
         pulumi.set(self, "endpoint_id", value)
 
     @_builtins.property
+    @pulumi.getter(name="endpointOwnerId")
+    def endpoint_owner_id(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        (Int) The owner ID of the endpoint.
+        """
+        return pulumi.get(self, "endpoint_owner_id")
+
+    @endpoint_owner_id.setter
+    def endpoint_owner_id(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "endpoint_owner_id", value)
+
+    @_builtins.property
     @pulumi.getter(name="serviceId")
     def service_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -175,13 +228,28 @@ class _VpcEndpointServiceConnectionState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The state of the endpoint connection.
+        (String) The state of the endpoint connection.
         """
         return pulumi.get(self, "status")
 
     @status.setter
     def status(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "status", value)
+
+    @_builtins.property
+    @pulumi.getter(name="trafficControlMode")
+    def traffic_control_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The traffic control mode of the endpoint connection. Valid values: `Scalability` and `BandwidthLimit`. When the value is `BandwidthLimit`, the `bandwidth` parameter takes effect and specifies the bandwidth upper limit. When the value is `Scalability`, the bandwidth is auto-elastic and the `bandwidth` parameter is ignored.
+        - When the service resource is NLB, `traffic_control_mode` defaults to `Scalability`. You can set it to `BandwidthLimit` and modify `bandwidth` to provide a bandwidth limit.
+        - When the service resource is CLB, only `BandwidthLimit` is supported, which provides a default rate limit for each endpoint.
+        - When the service resource is GWLB, only `Scalability` is supported.
+        """
+        return pulumi.get(self, "traffic_control_mode")
+
+    @traffic_control_mode.setter
+    def traffic_control_mode(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "traffic_control_mode", value)
 
 
 @pulumi.type_token("alicloud:privatelink/vpcEndpointServiceConnection:VpcEndpointServiceConnection")
@@ -194,6 +262,7 @@ class VpcEndpointServiceConnection(pulumi.CustomResource):
                  dry_run: pulumi.Input[Optional[_builtins.bool]] = None,
                  endpoint_id: pulumi.Input[Optional[_builtins.str]] = None,
                  service_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 traffic_control_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         Provides a Private Link Vpc Endpoint Connection resource.
@@ -216,11 +285,7 @@ class VpcEndpointServiceConnection(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "tf_example"
-        example = alicloud.get_zones(available_resource_creation="VSwitch")
-        example_vpc_endpoint_service = alicloud.privatelink.VpcEndpointService("example",
-            service_description=name,
-            connect_bandwidth=103,
-            auto_accept_connection=False)
+        example = alicloud.nlb.get_zones()
         example_network = alicloud.vpc.Network("example",
             vpc_name=name,
             cidr_block="10.0.0.0/8")
@@ -230,17 +295,45 @@ class VpcEndpointServiceConnection(pulumi.CustomResource):
             vpc_id=example_network.id,
             zone_id=example.zones[0].id)
         example_security_group = alicloud.ecs.SecurityGroup("example",
-            name=name,
+            security_group_name=name,
             vpc_id=example_network.id)
-        example_application_load_balancer = alicloud.slb.ApplicationLoadBalancer("example",
+        example_vpc_endpoint_service = alicloud.privatelink.VpcEndpointService("example",
+            service_description=name,
+            connect_bandwidth=3072,
+            auto_accept_connection=False,
+            service_resource_type="nlb")
+        service = alicloud.vpc.Network("service",
+            vpc_name=name,
+            cidr_block="172.16.0.0/12")
+        service_a = alicloud.vpc.Switch("service_a",
+            vswitch_name=name,
+            cidr_block="172.16.1.0/24",
+            vpc_id=service.id,
+            zone_id=example.zones[0].id)
+        service_b = alicloud.vpc.Switch("service_b",
+            vswitch_name=name,
+            cidr_block="172.16.2.0/24",
+            vpc_id=service.id,
+            zone_id=example.zones[1].id)
+        example_load_balancer = alicloud.nlb.LoadBalancer("example",
             load_balancer_name=name,
-            vswitch_id=example_switch.id,
-            load_balancer_spec="slb.s2.small",
-            address_type="intranet")
+            vpc_id=service.id,
+            address_type="Intranet",
+            zone_mappings=[
+                {
+                    "vswitch_id": service_a.id,
+                    "zone_id": example.zones[0].id,
+                },
+                {
+                    "vswitch_id": service_b.id,
+                    "zone_id": example.zones[1].id,
+                },
+            ])
         example_vpc_endpoint_service_resource = alicloud.privatelink.VpcEndpointServiceResource("example",
             service_id=example_vpc_endpoint_service.id,
-            resource_id=example_application_load_balancer.id,
-            resource_type="slb")
+            resource_id=example_load_balancer.id,
+            resource_type="nlb",
+            zone_id=example.zones[0].id)
         example_vpc_endpoint = alicloud.privatelink.VpcEndpoint("example",
             service_id=example_vpc_endpoint_service_resource.service_id,
             security_group_ids=[example_security_group.id],
@@ -249,7 +342,8 @@ class VpcEndpointServiceConnection(pulumi.CustomResource):
         example_vpc_endpoint_service_connection = alicloud.privatelink.VpcEndpointServiceConnection("example",
             endpoint_id=example_vpc_endpoint.id,
             service_id=example_vpc_endpoint.service_id,
-            bandwidth=1024)
+            bandwidth=1024,
+            traffic_control_mode="BandwidthLimit")
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -265,12 +359,18 @@ class VpcEndpointServiceConnection(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.int] bandwidth: The bandwidth of the endpoint connection. Valid values: 1024 to 10240. Unit: Mbit/s.
-               
-               Note: The bandwidth of an endpoint connection is in the range of 100 to 10,240 Mbit/s. The default bandwidth is 1,024 Mbit/s. When the endpoint is connected to the endpoint service, the default bandwidth is the minimum bandwidth. In this case, the connection bandwidth range is 1,024 to 10,240 Mbit/s.
+        :param pulumi.Input[_builtins.int] bandwidth: The bandwidth of the endpoint connection. Unit: Mbit/s. Valid values vary based on the service resource type:
+               - NLB: `100` to `50000`.
+               - ALB: `100` to `25000`.
+               - CLB: `100` to `10240`; default `3072`.
+               - GWLB: `100` to `25000`.
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to perform only a dry run, without performing the actual request. Valid values:
         :param pulumi.Input[_builtins.str] endpoint_id: The endpoint ID.
         :param pulumi.Input[_builtins.str] service_id: The endpoint service ID.
+        :param pulumi.Input[_builtins.str] traffic_control_mode: The traffic control mode of the endpoint connection. Valid values: `Scalability` and `BandwidthLimit`. When the value is `BandwidthLimit`, the `bandwidth` parameter takes effect and specifies the bandwidth upper limit. When the value is `Scalability`, the bandwidth is auto-elastic and the `bandwidth` parameter is ignored.
+               - When the service resource is NLB, `traffic_control_mode` defaults to `Scalability`. You can set it to `BandwidthLimit` and modify `bandwidth` to provide a bandwidth limit.
+               - When the service resource is CLB, only `BandwidthLimit` is supported, which provides a default rate limit for each endpoint.
+               - When the service resource is GWLB, only `Scalability` is supported.
         """
         ...
     @overload
@@ -299,11 +399,7 @@ class VpcEndpointServiceConnection(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "tf_example"
-        example = alicloud.get_zones(available_resource_creation="VSwitch")
-        example_vpc_endpoint_service = alicloud.privatelink.VpcEndpointService("example",
-            service_description=name,
-            connect_bandwidth=103,
-            auto_accept_connection=False)
+        example = alicloud.nlb.get_zones()
         example_network = alicloud.vpc.Network("example",
             vpc_name=name,
             cidr_block="10.0.0.0/8")
@@ -313,17 +409,45 @@ class VpcEndpointServiceConnection(pulumi.CustomResource):
             vpc_id=example_network.id,
             zone_id=example.zones[0].id)
         example_security_group = alicloud.ecs.SecurityGroup("example",
-            name=name,
+            security_group_name=name,
             vpc_id=example_network.id)
-        example_application_load_balancer = alicloud.slb.ApplicationLoadBalancer("example",
+        example_vpc_endpoint_service = alicloud.privatelink.VpcEndpointService("example",
+            service_description=name,
+            connect_bandwidth=3072,
+            auto_accept_connection=False,
+            service_resource_type="nlb")
+        service = alicloud.vpc.Network("service",
+            vpc_name=name,
+            cidr_block="172.16.0.0/12")
+        service_a = alicloud.vpc.Switch("service_a",
+            vswitch_name=name,
+            cidr_block="172.16.1.0/24",
+            vpc_id=service.id,
+            zone_id=example.zones[0].id)
+        service_b = alicloud.vpc.Switch("service_b",
+            vswitch_name=name,
+            cidr_block="172.16.2.0/24",
+            vpc_id=service.id,
+            zone_id=example.zones[1].id)
+        example_load_balancer = alicloud.nlb.LoadBalancer("example",
             load_balancer_name=name,
-            vswitch_id=example_switch.id,
-            load_balancer_spec="slb.s2.small",
-            address_type="intranet")
+            vpc_id=service.id,
+            address_type="Intranet",
+            zone_mappings=[
+                {
+                    "vswitch_id": service_a.id,
+                    "zone_id": example.zones[0].id,
+                },
+                {
+                    "vswitch_id": service_b.id,
+                    "zone_id": example.zones[1].id,
+                },
+            ])
         example_vpc_endpoint_service_resource = alicloud.privatelink.VpcEndpointServiceResource("example",
             service_id=example_vpc_endpoint_service.id,
-            resource_id=example_application_load_balancer.id,
-            resource_type="slb")
+            resource_id=example_load_balancer.id,
+            resource_type="nlb",
+            zone_id=example.zones[0].id)
         example_vpc_endpoint = alicloud.privatelink.VpcEndpoint("example",
             service_id=example_vpc_endpoint_service_resource.service_id,
             security_group_ids=[example_security_group.id],
@@ -332,7 +456,8 @@ class VpcEndpointServiceConnection(pulumi.CustomResource):
         example_vpc_endpoint_service_connection = alicloud.privatelink.VpcEndpointServiceConnection("example",
             endpoint_id=example_vpc_endpoint.id,
             service_id=example_vpc_endpoint.service_id,
-            bandwidth=1024)
+            bandwidth=1024,
+            traffic_control_mode="BandwidthLimit")
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -365,6 +490,7 @@ class VpcEndpointServiceConnection(pulumi.CustomResource):
                  dry_run: pulumi.Input[Optional[_builtins.bool]] = None,
                  endpoint_id: pulumi.Input[Optional[_builtins.str]] = None,
                  service_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 traffic_control_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -382,6 +508,8 @@ class VpcEndpointServiceConnection(pulumi.CustomResource):
             if service_id is None and not opts.urn:
                 raise TypeError("Missing required property 'service_id'")
             __props__.__dict__["service_id"] = service_id
+            __props__.__dict__["traffic_control_mode"] = traffic_control_mode
+            __props__.__dict__["endpoint_owner_id"] = None
             __props__.__dict__["status"] = None
         super(VpcEndpointServiceConnection, __self__).__init__(
             'alicloud:privatelink/vpcEndpointServiceConnection:VpcEndpointServiceConnection',
@@ -396,8 +524,10 @@ class VpcEndpointServiceConnection(pulumi.CustomResource):
             bandwidth: pulumi.Input[Optional[_builtins.int]] = None,
             dry_run: pulumi.Input[Optional[_builtins.bool]] = None,
             endpoint_id: pulumi.Input[Optional[_builtins.str]] = None,
+            endpoint_owner_id: pulumi.Input[Optional[_builtins.int]] = None,
             service_id: pulumi.Input[Optional[_builtins.str]] = None,
-            status: pulumi.Input[Optional[_builtins.str]] = None) -> 'VpcEndpointServiceConnection':
+            status: pulumi.Input[Optional[_builtins.str]] = None,
+            traffic_control_mode: pulumi.Input[Optional[_builtins.str]] = None) -> 'VpcEndpointServiceConnection':
         """
         Get an existing VpcEndpointServiceConnection resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -405,13 +535,20 @@ class VpcEndpointServiceConnection(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.int] bandwidth: The bandwidth of the endpoint connection. Valid values: 1024 to 10240. Unit: Mbit/s.
-               
-               Note: The bandwidth of an endpoint connection is in the range of 100 to 10,240 Mbit/s. The default bandwidth is 1,024 Mbit/s. When the endpoint is connected to the endpoint service, the default bandwidth is the minimum bandwidth. In this case, the connection bandwidth range is 1,024 to 10,240 Mbit/s.
+        :param pulumi.Input[_builtins.int] bandwidth: The bandwidth of the endpoint connection. Unit: Mbit/s. Valid values vary based on the service resource type:
+               - NLB: `100` to `50000`.
+               - ALB: `100` to `25000`.
+               - CLB: `100` to `10240`; default `3072`.
+               - GWLB: `100` to `25000`.
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to perform only a dry run, without performing the actual request. Valid values:
         :param pulumi.Input[_builtins.str] endpoint_id: The endpoint ID.
+        :param pulumi.Input[_builtins.int] endpoint_owner_id: (Int) The owner ID of the endpoint.
         :param pulumi.Input[_builtins.str] service_id: The endpoint service ID.
-        :param pulumi.Input[_builtins.str] status: The state of the endpoint connection.
+        :param pulumi.Input[_builtins.str] status: (String) The state of the endpoint connection.
+        :param pulumi.Input[_builtins.str] traffic_control_mode: The traffic control mode of the endpoint connection. Valid values: `Scalability` and `BandwidthLimit`. When the value is `BandwidthLimit`, the `bandwidth` parameter takes effect and specifies the bandwidth upper limit. When the value is `Scalability`, the bandwidth is auto-elastic and the `bandwidth` parameter is ignored.
+               - When the service resource is NLB, `traffic_control_mode` defaults to `Scalability`. You can set it to `BandwidthLimit` and modify `bandwidth` to provide a bandwidth limit.
+               - When the service resource is CLB, only `BandwidthLimit` is supported, which provides a default rate limit for each endpoint.
+               - When the service resource is GWLB, only `Scalability` is supported.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -420,8 +557,10 @@ class VpcEndpointServiceConnection(pulumi.CustomResource):
         __props__.__dict__["bandwidth"] = bandwidth
         __props__.__dict__["dry_run"] = dry_run
         __props__.__dict__["endpoint_id"] = endpoint_id
+        __props__.__dict__["endpoint_owner_id"] = endpoint_owner_id
         __props__.__dict__["service_id"] = service_id
         __props__.__dict__["status"] = status
+        __props__.__dict__["traffic_control_mode"] = traffic_control_mode
         return VpcEndpointServiceConnection(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
@@ -430,23 +569,29 @@ class VpcEndpointServiceConnection(pulumi.CustomResource):
             bandwidth: pulumi.Input[Optional[_builtins.int]] = None,
             dry_run: pulumi.Input[Optional[_builtins.bool]] = None,
             endpoint_id: pulumi.Input[Optional[_builtins.str]] = None,
+            endpoint_owner_id: pulumi.Input[Optional[_builtins.int]] = None,
             service_id: pulumi.Input[Optional[_builtins.str]] = None,
-            status: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+            status: pulumi.Input[Optional[_builtins.str]] = None,
+            traffic_control_mode: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["bandwidth"] = bandwidth
         __props__["dryRun"] = dry_run
         __props__["endpointId"] = endpoint_id
+        __props__["endpointOwnerId"] = endpoint_owner_id
         __props__["serviceId"] = service_id
         __props__["status"] = status
+        __props__["trafficControlMode"] = traffic_control_mode
         return pulumi.runtime.exists_resource(None, 'alicloud:privatelink/vpcEndpointServiceConnection:VpcEndpointServiceConnection', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter
     def bandwidth(self) -> pulumi.Output[_builtins.int]:
         """
-        The bandwidth of the endpoint connection. Valid values: 1024 to 10240. Unit: Mbit/s.
-
-        Note: The bandwidth of an endpoint connection is in the range of 100 to 10,240 Mbit/s. The default bandwidth is 1,024 Mbit/s. When the endpoint is connected to the endpoint service, the default bandwidth is the minimum bandwidth. In this case, the connection bandwidth range is 1,024 to 10,240 Mbit/s.
+        The bandwidth of the endpoint connection. Unit: Mbit/s. Valid values vary based on the service resource type:
+        - NLB: `100` to `50000`.
+        - ALB: `100` to `25000`.
+        - CLB: `100` to `10240`; default `3072`.
+        - GWLB: `100` to `25000`.
         """
         return pulumi.get(self, "bandwidth")
 
@@ -467,6 +612,14 @@ class VpcEndpointServiceConnection(pulumi.CustomResource):
         return pulumi.get(self, "endpoint_id")
 
     @_builtins.property
+    @pulumi.getter(name="endpointOwnerId")
+    def endpoint_owner_id(self) -> pulumi.Output[_builtins.int]:
+        """
+        (Int) The owner ID of the endpoint.
+        """
+        return pulumi.get(self, "endpoint_owner_id")
+
+    @_builtins.property
     @pulumi.getter(name="serviceId")
     def service_id(self) -> pulumi.Output[_builtins.str]:
         """
@@ -478,7 +631,18 @@ class VpcEndpointServiceConnection(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The state of the endpoint connection.
+        (String) The state of the endpoint connection.
         """
         return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter(name="trafficControlMode")
+    def traffic_control_mode(self) -> pulumi.Output[_builtins.str]:
+        """
+        The traffic control mode of the endpoint connection. Valid values: `Scalability` and `BandwidthLimit`. When the value is `BandwidthLimit`, the `bandwidth` parameter takes effect and specifies the bandwidth upper limit. When the value is `Scalability`, the bandwidth is auto-elastic and the `bandwidth` parameter is ignored.
+        - When the service resource is NLB, `traffic_control_mode` defaults to `Scalability`. You can set it to `BandwidthLimit` and modify `bandwidth` to provide a bandwidth limit.
+        - When the service resource is CLB, only `BandwidthLimit` is supported, which provides a default rate limit for each endpoint.
+        - When the service resource is GWLB, only `Scalability` is supported.
+        """
+        return pulumi.get(self, "traffic_control_mode")
 

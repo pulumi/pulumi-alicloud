@@ -67,9 +67,9 @@ type GetTransitRouterMulticastDomainSourcesResult struct {
 	Id         string   `pulumi:"id"`
 	Ids        []string `pulumi:"ids"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of Transit Router Multicast Domain Source Entries. Each element contains the following attributes:
+	// A list of Transit Router Multicast Domain Source Entries.
 	Sources []GetTransitRouterMulticastDomainSourcesSource `pulumi:"sources"`
-	// The ID of the multicast domain to which the multicast source belongs.
+	// (String) The ID of the multicast domain to which the multicast source belongs.
 	TransitRouterMulticastDomainId string `pulumi:"transitRouterMulticastDomainId"`
 }
 
@@ -120,14 +120,14 @@ func (o GetTransitRouterMulticastDomainSourcesResultOutput) OutputFile() pulumi.
 	return o.ApplyT(func(v GetTransitRouterMulticastDomainSourcesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of Transit Router Multicast Domain Source Entries. Each element contains the following attributes:
+// A list of Transit Router Multicast Domain Source Entries.
 func (o GetTransitRouterMulticastDomainSourcesResultOutput) Sources() GetTransitRouterMulticastDomainSourcesSourceArrayOutput {
 	return o.ApplyT(func(v GetTransitRouterMulticastDomainSourcesResult) []GetTransitRouterMulticastDomainSourcesSource {
 		return v.Sources
 	}).(GetTransitRouterMulticastDomainSourcesSourceArrayOutput)
 }
 
-// The ID of the multicast domain to which the multicast source belongs.
+// (String) The ID of the multicast domain to which the multicast source belongs.
 func (o GetTransitRouterMulticastDomainSourcesResultOutput) TransitRouterMulticastDomainId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterMulticastDomainSourcesResult) string { return v.TransitRouterMulticastDomainId }).(pulumi.StringOutput)
 }

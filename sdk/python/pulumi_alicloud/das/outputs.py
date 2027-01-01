@@ -31,15 +31,15 @@ class GetSqlLogConfigsConfigResult(dict):
                  sql_log_visible_time: _builtins.int,
                  version: _builtins.str):
         """
-        :param _builtins.int cold_retention: The retention period of cold SQL audit logs. Calculated as `retention - hot_retention`.
-        :param _builtins.bool enable: Specifies whether SQL Explorer is enabled.
-        :param _builtins.int hot_retention: The retention period of hot SQL audit logs. Unit: days.
+        :param _builtins.int cold_retention: (Int) The retention period of cold SQL audit logs. Calculated as `retention - hot_retention`.
+        :param _builtins.bool enable: (Bool) Specifies whether SQL Explorer is enabled.
+        :param _builtins.int hot_retention: (Int) The retention period of hot SQL audit logs. Unit: days.
         :param _builtins.str instance_id: The ID of the database instance to query the SQL log configuration for.
-        :param _builtins.str log_filter: The configuration of log filters.
-        :param _builtins.bool request_enable: The requested state of SQL Explorer.
-        :param _builtins.int retention: The retention period of SQL audit logs. Unit: days.
-        :param _builtins.int sql_log_visible_time: The visible start time of SQL audit logs.
-        :param _builtins.str version: The current version of SQL audit logs.
+        :param _builtins.str log_filter: (String) The configuration of log filters.
+        :param _builtins.bool request_enable: (Bool) The requested state of SQL Explorer.
+        :param _builtins.int retention: (Int) The retention period of SQL audit logs. Unit: days.
+        :param _builtins.int sql_log_visible_time: (Int) The visible start time of SQL audit logs.
+        :param _builtins.str version: (String) The current version of SQL audit logs.
         """
         pulumi.set(__self__, "cold_retention", cold_retention)
         pulumi.set(__self__, "enable", enable)
@@ -55,7 +55,7 @@ class GetSqlLogConfigsConfigResult(dict):
     @pulumi.getter(name="coldRetention")
     def cold_retention(self) -> _builtins.int:
         """
-        The retention period of cold SQL audit logs. Calculated as `retention - hot_retention`.
+        (Int) The retention period of cold SQL audit logs. Calculated as `retention - hot_retention`.
         """
         return pulumi.get(self, "cold_retention")
 
@@ -63,7 +63,7 @@ class GetSqlLogConfigsConfigResult(dict):
     @pulumi.getter
     def enable(self) -> _builtins.bool:
         """
-        Specifies whether SQL Explorer is enabled.
+        (Bool) Specifies whether SQL Explorer is enabled.
         """
         return pulumi.get(self, "enable")
 
@@ -71,7 +71,7 @@ class GetSqlLogConfigsConfigResult(dict):
     @pulumi.getter(name="hotRetention")
     def hot_retention(self) -> _builtins.int:
         """
-        The retention period of hot SQL audit logs. Unit: days.
+        (Int) The retention period of hot SQL audit logs. Unit: days.
         """
         return pulumi.get(self, "hot_retention")
 
@@ -87,7 +87,7 @@ class GetSqlLogConfigsConfigResult(dict):
     @pulumi.getter(name="logFilter")
     def log_filter(self) -> _builtins.str:
         """
-        The configuration of log filters.
+        (String) The configuration of log filters.
         """
         return pulumi.get(self, "log_filter")
 
@@ -95,7 +95,7 @@ class GetSqlLogConfigsConfigResult(dict):
     @pulumi.getter(name="requestEnable")
     def request_enable(self) -> _builtins.bool:
         """
-        The requested state of SQL Explorer.
+        (Bool) The requested state of SQL Explorer.
         """
         return pulumi.get(self, "request_enable")
 
@@ -103,7 +103,7 @@ class GetSqlLogConfigsConfigResult(dict):
     @pulumi.getter
     def retention(self) -> _builtins.int:
         """
-        The retention period of SQL audit logs. Unit: days.
+        (Int) The retention period of SQL audit logs. Unit: days.
         """
         return pulumi.get(self, "retention")
 
@@ -111,7 +111,7 @@ class GetSqlLogConfigsConfigResult(dict):
     @pulumi.getter(name="sqlLogVisibleTime")
     def sql_log_visible_time(self) -> _builtins.int:
         """
-        The visible start time of SQL audit logs.
+        (Int) The visible start time of SQL audit logs.
         """
         return pulumi.get(self, "sql_log_visible_time")
 
@@ -119,7 +119,7 @@ class GetSqlLogConfigsConfigResult(dict):
     @pulumi.getter
     def version(self) -> _builtins.str:
         """
-        The current version of SQL audit logs.
+        (String) The current version of SQL audit logs.
         """
         return pulumi.get(self, "version")
 

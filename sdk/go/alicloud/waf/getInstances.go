@@ -76,14 +76,14 @@ type GetInstancesArgs struct {
 type GetInstancesResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// (Optional) A list of WAF instance IDs.
+	// (Optional, List) A list of WAF instance IDs.
 	Ids            []string `pulumi:"ids"`
 	InstanceSource *string  `pulumi:"instanceSource"`
-	// A list of WAF instances. Each element contains the following attributes:
+	// A list of WAF instances.
 	Instances       []GetInstancesInstance `pulumi:"instances"`
 	OutputFile      *string                `pulumi:"outputFile"`
 	ResourceGroupId *string                `pulumi:"resourceGroupId"`
-	// Indicates whether the WAF instance has expired.
+	// (Int) Indicates whether the WAF instance has expired.
 	Status *int `pulumi:"status"`
 }
 
@@ -130,7 +130,7 @@ func (o GetInstancesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// (Optional) A list of WAF instance IDs.
+// (Optional, List) A list of WAF instance IDs.
 func (o GetInstancesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetInstancesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -139,7 +139,7 @@ func (o GetInstancesResultOutput) InstanceSource() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstancesResult) *string { return v.InstanceSource }).(pulumi.StringPtrOutput)
 }
 
-// A list of WAF instances. Each element contains the following attributes:
+// A list of WAF instances.
 func (o GetInstancesResultOutput) Instances() GetInstancesInstanceArrayOutput {
 	return o.ApplyT(func(v GetInstancesResult) []GetInstancesInstance { return v.Instances }).(GetInstancesInstanceArrayOutput)
 }
@@ -152,7 +152,7 @@ func (o GetInstancesResultOutput) ResourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstancesResult) *string { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }
 
-// Indicates whether the WAF instance has expired.
+// (Int) Indicates whether the WAF instance has expired.
 func (o GetInstancesResultOutput) Status() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetInstancesResult) *int { return v.Status }).(pulumi.IntPtrOutput)
 }

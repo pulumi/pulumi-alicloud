@@ -67,7 +67,7 @@ class _RecycleBinState:
 
         :param pulumi.Input[_builtins.str] file_system_id: The ID of the file system for which you want to enable the recycle bin feature.
         :param pulumi.Input[_builtins.int] reserved_days: The period for which the files in the recycle bin are retained. Unit: days. Valid values: `1` to `180`.
-        :param pulumi.Input[_builtins.str] status: The status of the recycle bin.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the recycle bin.
         """
         if file_system_id is not None:
             pulumi.set(__self__, "file_system_id", file_system_id)
@@ -104,7 +104,7 @@ class _RecycleBinState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the recycle bin.
+        (String) The status of the recycle bin.
         """
         return pulumi.get(self, "status")
 
@@ -127,7 +127,7 @@ class RecycleBin(pulumi.CustomResource):
 
         For information about File Storage (NAS) Recycle Bin and how to use it, see [What is Recycle Bin](https://www.alibabacloud.com/help/en/doc-detail/264185.html).
 
-        > **NOTE:** Available in v1.155.0+.
+        > **NOTE:** Available since v1.155.0+.
 
         ## Example Usage
 
@@ -176,7 +176,7 @@ class RecycleBin(pulumi.CustomResource):
 
         For information about File Storage (NAS) Recycle Bin and how to use it, see [What is Recycle Bin](https://www.alibabacloud.com/help/en/doc-detail/264185.html).
 
-        > **NOTE:** Available in v1.155.0+.
+        > **NOTE:** Available since v1.155.0+.
 
         ## Example Usage
 
@@ -262,7 +262,7 @@ class RecycleBin(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] file_system_id: The ID of the file system for which you want to enable the recycle bin feature.
         :param pulumi.Input[_builtins.int] reserved_days: The period for which the files in the recycle bin are retained. Unit: days. Valid values: `1` to `180`.
-        :param pulumi.Input[_builtins.str] status: The status of the recycle bin.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the recycle bin.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -305,7 +305,7 @@ class RecycleBin(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the recycle bin.
+        (String) The status of the recycle bin.
         """
         return pulumi.get(self, "status")
 

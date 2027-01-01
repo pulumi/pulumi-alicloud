@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * Provides a collection of ECI Image Cache to the specified filters.
  *
- * > **NOTE:** Available in 1.90.0+.
+ * > **NOTE:** Available since v1.90.0.
  *
  * ## Example Usage
  *
@@ -18,7 +18,7 @@ import * as utilities from "../utilities";
  * import * as alicloud from "@pulumi/alicloud";
  *
  * const example = alicloud.eci.getImageCaches({
- *    ids: ["imc-bp1ef0dyp7ldhb1d****"],
+ *     ids: ["imc-bp1ef0dyp7ldhb1d****"],
  * });
  * export const imageCache = example.then(example => example.caches?.[0]?.id);
  * ```
@@ -66,7 +66,7 @@ export interface GetImageCachesArgs {
      */
     snapshotId?: string;
     /**
-     * The status of ECI Image Cache.
+     * The status of ECI Image Cache. Valid values: `Creating`, `Failed`, `Preparing`, `Ready`.
      */
     status?: string;
 }
@@ -76,7 +76,7 @@ export interface GetImageCachesArgs {
  */
 export interface GetImageCachesResult {
     /**
-     * A list of caches. Each element contains the following attributes:
+     * A list of caches.
      */
     readonly caches: outputs.eci.GetImageCachesCache[];
     /**
@@ -84,33 +84,33 @@ export interface GetImageCachesResult {
      */
     readonly id: string;
     /**
-     * A list ids of ECI Image Cache.
+     * (List) A list ids of ECI Image Cache.
      */
     readonly ids: string[];
     readonly image?: string;
     /**
-     * The name of the ECI Image Cache.
+     * (String) The name of the ECI Image Cache.
      */
     readonly imageCacheName?: string;
     readonly nameRegex?: string;
     /**
-     * A list of ECI Image Cache names.
+     * (List) A list of ECI Image Cache names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The id of snapshot.
+     * (String) The id of snapshot.
      */
     readonly snapshotId?: string;
     /**
-     * The status of ECI Image Cache.
+     * (String) The status of ECI Image Cache.
      */
     readonly status?: string;
 }
 /**
  * Provides a collection of ECI Image Cache to the specified filters.
  *
- * > **NOTE:** Available in 1.90.0+.
+ * > **NOTE:** Available since v1.90.0.
  *
  * ## Example Usage
  *
@@ -119,7 +119,7 @@ export interface GetImageCachesResult {
  * import * as alicloud from "@pulumi/alicloud";
  *
  * const example = alicloud.eci.getImageCaches({
- *    ids: ["imc-bp1ef0dyp7ldhb1d****"],
+ *     ids: ["imc-bp1ef0dyp7ldhb1d****"],
  * });
  * export const imageCache = example.then(example => example.caches?.[0]?.id);
  * ```
@@ -167,7 +167,7 @@ export interface GetImageCachesOutputArgs {
      */
     snapshotId?: pulumi.Input<string | undefined>;
     /**
-     * The status of ECI Image Cache.
+     * The status of ECI Image Cache. Valid values: `Creating`, `Failed`, `Preparing`, `Ready`.
      */
     status?: pulumi.Input<string | undefined>;
 }

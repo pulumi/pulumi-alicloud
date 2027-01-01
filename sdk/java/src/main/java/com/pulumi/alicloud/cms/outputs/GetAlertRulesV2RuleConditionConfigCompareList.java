@@ -13,62 +13,62 @@ import java.util.Objects;
 @CustomType
 public final class GetAlertRulesV2RuleConditionConfigCompareList {
     /**
-     * @return Aggregation Function.
+     * @return (String, Available since 待发布) UModel metric-set or log-set aggregation function.
      * 
      */
     private String aggregate;
     /**
-     * @return Label filter operator.
+     * @return (String, Available since 待发布) Label comparison operator.
      * 
      */
     private String operator;
     /**
-     * @return Threshold.
+     * @return (Float, Available since 待发布) Child numeric threshold.
      * 
      */
     private Double threshold;
     /**
-     * @return Year-over-year time unit.
+     * @return (String) Year-over-year time unit.
      * 
      */
     private String yoyTimeUnit;
     /**
-     * @return Year-over-Year Time Value (Effective only when type=APM_SIMPLE and operator=YOY_UP or YOY_DOWN).
+     * @return (Int) Year-over-year time value.
      * 
      */
     private Integer yoyTimeValue;
 
     private GetAlertRulesV2RuleConditionConfigCompareList() {}
     /**
-     * @return Aggregation Function.
+     * @return (String, Available since 待发布) UModel metric-set or log-set aggregation function.
      * 
      */
     public String aggregate() {
         return this.aggregate;
     }
     /**
-     * @return Label filter operator.
+     * @return (String, Available since 待发布) Label comparison operator.
      * 
      */
     public String operator() {
         return this.operator;
     }
     /**
-     * @return Threshold.
+     * @return (Float, Available since 待发布) Child numeric threshold.
      * 
      */
     public Double threshold() {
         return this.threshold;
     }
     /**
-     * @return Year-over-year time unit.
+     * @return (String) Year-over-year time unit.
      * 
      */
     public String yoyTimeUnit() {
         return this.yoyTimeUnit;
     }
     /**
-     * @return Year-over-Year Time Value (Effective only when type=APM_SIMPLE and operator=YOY_UP or YOY_DOWN).
+     * @return (Int) Year-over-year time value.
      * 
      */
     public Integer yoyTimeValue() {

@@ -17,7 +17,7 @@ import java.util.Objects;
 @CustomType
 public final class GetEcsDisksDisk {
     /**
-     * @return A mount of time.
+     * @return (String) A mount of time.
      * 
      */
     private String attachedTime;
@@ -32,12 +32,12 @@ public final class GetEcsDisksDisk {
      */
     private String availabilityZone;
     /**
-     * @return Disk category. Valid values: `cloud`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`, `ephemeralSsd`, `cloudAuto`, `cloudEssdEntry`.
+     * @return Disk category. Valid values: `cloud`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`, `ephemeralSsd`, `cloudAuto`, `cloudEssdEntry`, `cloudRegionalDiskAuto`.
      * 
      */
     private String category;
     /**
-     * @return Disk creation time.
+     * @return (String) Disk creation time.
      * 
      */
     private String creationTime;
@@ -52,22 +52,22 @@ public final class GetEcsDisksDisk {
      */
     private Boolean deleteWithInstance;
     /**
-     * @return Disk description.
+     * @return (String) Disk description.
      * 
      */
     private String description;
     /**
-     * @return Disk detachment time.
+     * @return (String) Disk detachment time.
      * 
      */
     private String detachedTime;
     /**
-     * @return The mount point of the disk.
+     * @return (String) The mount point of the disk.
      * 
      */
     private String device;
     /**
-     * @return ID of the disk.
+     * @return (String) ID of the disk.
      * 
      */
     private String diskId;
@@ -97,22 +97,22 @@ public final class GetEcsDisksDisk {
      */
     private String encrypted;
     /**
-     * @return The time when the subscription disk expires.
+     * @return (String) The time when the subscription disk expires.
      * 
      */
     private String expirationTime;
     /**
-     * @return The time when the subscription disk expires.
+     * @return (String) The time when the subscription disk expires.
      * 
      */
     private String expiredTime;
     /**
-     * @return ID of the disk.
+     * @return (String) ID of the disk.
      * 
      */
     private String id;
     /**
-     * @return ID of the image from which the disk is created. It is null unless the disk is created using an image.
+     * @return (String) ID of the image from which the disk is created. It is null unless the disk is created using an image.
      * 
      */
     private String imageId;
@@ -122,17 +122,17 @@ public final class GetEcsDisksDisk {
      */
     private String instanceId;
     /**
-     * @return The maximum number of read and write operations per second.
+     * @return (Int) The maximum number of read and write operations per second.
      * 
      */
     private Integer iops;
     /**
-     * @return The maximum number of read operations per second.
+     * @return (Int) The maximum number of read operations per second.
      * 
      */
     private Integer iopsRead;
     /**
-     * @return The maximum number of write operations per second.
+     * @return (Int) The maximum number of write operations per second.
      * 
      */
     private Integer iopsWrite;
@@ -142,7 +142,7 @@ public final class GetEcsDisksDisk {
      */
     private String kmsKeyId;
     /**
-     * @return Number of instances mounted on shared storage.
+     * @return (Int) Number of instances mounted on shared storage.
      * 
      */
     private Integer mountInstanceNum;
@@ -152,7 +152,7 @@ public final class GetEcsDisksDisk {
      */
     private List<GetEcsDisksDiskMountInstance> mountInstances;
     /**
-     * @return Disk name.
+     * @return (String) Disk name.
      * 
      */
     private String name;
@@ -167,7 +167,7 @@ public final class GetEcsDisksDisk {
      */
     private String paymentType;
     /**
-     * @return Performance levels of ESSD cloud disk.
+     * @return (String) Performance levels of ESSD cloud disk.
      * 
      */
     private String performanceLevel;
@@ -177,12 +177,12 @@ public final class GetEcsDisksDisk {
      */
     private Boolean portable;
     /**
-     * @return The product logo of the cloud market.
+     * @return (String) The product logo of the cloud market.
      * 
      */
     private String productCode;
     /**
-     * @return Region ID the disk belongs to.
+     * @return (String) Region ID the disk belongs to.
      * 
      */
     private String regionId;
@@ -192,7 +192,7 @@ public final class GetEcsDisksDisk {
      */
     private String resourceGroupId;
     /**
-     * @return Disk size in GiB.
+     * @return (Int) Disk size in GiB.
      * 
      */
     private Integer size;
@@ -212,7 +212,7 @@ public final class GetEcsDisksDisk {
      */
     private Map<String,String> tags;
     /**
-     * @return Field `type` has been deprecated from provider version 1.122.0. New field `diskType` instead.
+     * @return Field `type` has been deprecated from provider version 1.122.0. New field `diskType` instead. Valid values: `system`, `data`, `all`.
      * 
      */
     private String type;
@@ -224,7 +224,7 @@ public final class GetEcsDisksDisk {
 
     private GetEcsDisksDisk() {}
     /**
-     * @return A mount of time.
+     * @return (String) A mount of time.
      * 
      */
     public String attachedTime() {
@@ -245,14 +245,14 @@ public final class GetEcsDisksDisk {
         return this.availabilityZone;
     }
     /**
-     * @return Disk category. Valid values: `cloud`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`, `ephemeralSsd`, `cloudAuto`, `cloudEssdEntry`.
+     * @return Disk category. Valid values: `cloud`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`, `ephemeralSsd`, `cloudAuto`, `cloudEssdEntry`, `cloudRegionalDiskAuto`.
      * 
      */
     public String category() {
         return this.category;
     }
     /**
-     * @return Disk creation time.
+     * @return (String) Disk creation time.
      * 
      */
     public String creationTime() {
@@ -273,28 +273,28 @@ public final class GetEcsDisksDisk {
         return this.deleteWithInstance;
     }
     /**
-     * @return Disk description.
+     * @return (String) Disk description.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return Disk detachment time.
+     * @return (String) Disk detachment time.
      * 
      */
     public String detachedTime() {
         return this.detachedTime;
     }
     /**
-     * @return The mount point of the disk.
+     * @return (String) The mount point of the disk.
      * 
      */
     public String device() {
         return this.device;
     }
     /**
-     * @return ID of the disk.
+     * @return (String) ID of the disk.
      * 
      */
     public String diskId() {
@@ -336,28 +336,28 @@ public final class GetEcsDisksDisk {
         return this.encrypted;
     }
     /**
-     * @return The time when the subscription disk expires.
+     * @return (String) The time when the subscription disk expires.
      * 
      */
     public String expirationTime() {
         return this.expirationTime;
     }
     /**
-     * @return The time when the subscription disk expires.
+     * @return (String) The time when the subscription disk expires.
      * 
      */
     public String expiredTime() {
         return this.expiredTime;
     }
     /**
-     * @return ID of the disk.
+     * @return (String) ID of the disk.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return ID of the image from which the disk is created. It is null unless the disk is created using an image.
+     * @return (String) ID of the image from which the disk is created. It is null unless the disk is created using an image.
      * 
      */
     public String imageId() {
@@ -371,21 +371,21 @@ public final class GetEcsDisksDisk {
         return this.instanceId;
     }
     /**
-     * @return The maximum number of read and write operations per second.
+     * @return (Int) The maximum number of read and write operations per second.
      * 
      */
     public Integer iops() {
         return this.iops;
     }
     /**
-     * @return The maximum number of read operations per second.
+     * @return (Int) The maximum number of read operations per second.
      * 
      */
     public Integer iopsRead() {
         return this.iopsRead;
     }
     /**
-     * @return The maximum number of write operations per second.
+     * @return (Int) The maximum number of write operations per second.
      * 
      */
     public Integer iopsWrite() {
@@ -399,7 +399,7 @@ public final class GetEcsDisksDisk {
         return this.kmsKeyId;
     }
     /**
-     * @return Number of instances mounted on shared storage.
+     * @return (Int) Number of instances mounted on shared storage.
      * 
      */
     public Integer mountInstanceNum() {
@@ -413,7 +413,7 @@ public final class GetEcsDisksDisk {
         return this.mountInstances;
     }
     /**
-     * @return Disk name.
+     * @return (String) Disk name.
      * 
      */
     public String name() {
@@ -434,7 +434,7 @@ public final class GetEcsDisksDisk {
         return this.paymentType;
     }
     /**
-     * @return Performance levels of ESSD cloud disk.
+     * @return (String) Performance levels of ESSD cloud disk.
      * 
      */
     public String performanceLevel() {
@@ -448,14 +448,14 @@ public final class GetEcsDisksDisk {
         return this.portable;
     }
     /**
-     * @return The product logo of the cloud market.
+     * @return (String) The product logo of the cloud market.
      * 
      */
     public String productCode() {
         return this.productCode;
     }
     /**
-     * @return Region ID the disk belongs to.
+     * @return (String) Region ID the disk belongs to.
      * 
      */
     public String regionId() {
@@ -469,7 +469,7 @@ public final class GetEcsDisksDisk {
         return this.resourceGroupId;
     }
     /**
-     * @return Disk size in GiB.
+     * @return (Int) Disk size in GiB.
      * 
      */
     public Integer size() {
@@ -497,7 +497,7 @@ public final class GetEcsDisksDisk {
         return this.tags;
     }
     /**
-     * @return Field `type` has been deprecated from provider version 1.122.0. New field `diskType` instead.
+     * @return Field `type` has been deprecated from provider version 1.122.0. New field `diskType` instead. Valid values: `system`, `data`, `all`.
      * 
      */
     public String type() {

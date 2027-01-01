@@ -110,7 +110,7 @@ namespace Pulumi.AliCloud.DataWorks
         public Output<string> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// Workspace Status
+        /// Workspace Status. Valid values: `Available`, `Initializing`, `Forbidden`, `InitFailed`, `Deleting`, `DeleteFailed`, `Frozen`, `Updating`, `UpdateFailed`.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -210,7 +210,7 @@ namespace Pulumi.AliCloud.DataWorks
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// Workspace Status
+        /// Workspace Status. Valid values: `Available`, `Initializing`, `Forbidden`, `InitFailed`, `Deleting`, `DeleteFailed`, `Frozen`, `Updating`, `UpdateFailed`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -278,7 +278,7 @@ namespace Pulumi.AliCloud.DataWorks
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// Workspace Status
+        /// Workspace Status. Valid values: `Available`, `Initializing`, `Forbidden`, `InitFailed`, `Deleting`, `DeleteFailed`, `Frozen`, `Updating`, `UpdateFailed`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

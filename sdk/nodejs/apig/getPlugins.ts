@@ -109,7 +109,7 @@ export interface GetPluginsArgs {
  */
 export interface GetPluginsResult {
     /**
-     * The filter parameter for the gateway instance ID.
+     * (String) The filter parameter for the gateway instance ID.
      */
     readonly gatewayId?: string;
     /**
@@ -117,20 +117,20 @@ export interface GetPluginsResult {
      */
     readonly id: string;
     /**
-     * A list of Plugin IDs.
+     * (List) A list of Plugin IDs.
      */
     readonly ids: string[];
     readonly outputFile?: string;
     /**
-     * The plugin class ID.
+     * (String) The plugin class ID.
      */
     readonly pluginClassId?: string;
     /**
-     * The filter parameter for the plugin class name.
+     * (String) The filter parameter for the plugin class name.
      */
     readonly pluginClassName?: string;
     /**
-     * A list of Plugin Entries. Each element contains the following attributes:
+     * A list of Plugin Entries.
      */
     readonly plugins: outputs.apig.GetPluginsPlugin[];
 }

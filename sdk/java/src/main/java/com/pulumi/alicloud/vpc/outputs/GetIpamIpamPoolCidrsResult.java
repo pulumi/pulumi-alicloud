@@ -15,12 +15,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetIpamIpamPoolCidrsResult {
     /**
-     * @return The CIDR address segment to be preset.&gt; currently, only IPv4 address segments are supported.
+     * @return (String) The CIDR address segment to be preset.&gt; currently, only IPv4 address segments are supported.
      * 
      */
     private @Nullable String cidr;
     /**
-     * @return A list of Ipam Pool Cidr Entries. Each element contains the following attributes:
+     * @return A list of Ipam Pool Cidr Entries.
      * 
      */
     private List<GetIpamIpamPoolCidrsCidr> cidrs;
@@ -30,7 +30,7 @@ public final class GetIpamIpamPoolCidrsResult {
      */
     private String id;
     /**
-     * @return The ID of the IPAM pool instance.
+     * @return (String) The ID of the IPAM pool instance.
      * 
      */
     private String ipamPoolId;
@@ -38,14 +38,14 @@ public final class GetIpamIpamPoolCidrsResult {
 
     private GetIpamIpamPoolCidrsResult() {}
     /**
-     * @return The CIDR address segment to be preset.&gt; currently, only IPv4 address segments are supported.
+     * @return (String) The CIDR address segment to be preset.&gt; currently, only IPv4 address segments are supported.
      * 
      */
     public Optional<String> cidr() {
         return Optional.ofNullable(this.cidr);
     }
     /**
-     * @return A list of Ipam Pool Cidr Entries. Each element contains the following attributes:
+     * @return A list of Ipam Pool Cidr Entries.
      * 
      */
     public List<GetIpamIpamPoolCidrsCidr> cidrs() {
@@ -59,7 +59,7 @@ public final class GetIpamIpamPoolCidrsResult {
         return this.id;
     }
     /**
-     * @return The ID of the IPAM pool instance.
+     * @return (String) The ID of the IPAM pool instance.
      * 
      */
     public String ipamPoolId() {

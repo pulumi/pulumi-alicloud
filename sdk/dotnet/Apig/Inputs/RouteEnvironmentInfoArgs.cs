@@ -13,7 +13,7 @@ namespace Pulumi.AliCloud.Apig.Inputs
     public sealed class RouteEnvironmentInfoArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The alias of the environment name.
+        /// (String) The alias of the environment name.
         /// </summary>
         [Input("alias")]
         public Input<string>? Alias { get; set; }
@@ -37,7 +37,7 @@ namespace Pulumi.AliCloud.Apig.Inputs
         }
 
         /// <summary>
-        /// The name of the second-level domain name.
+        /// (String) The name of the second-level domain name.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }

@@ -119,13 +119,13 @@ type GetDatabasesArgs struct {
 
 // A collection of values returned by getDatabases.
 type GetDatabasesResult struct {
-	// A list of PolarDB cluster databases. Each element contains the following attributes:
+	// A list of PolarDB cluster databases.
 	Databases   []GetDatabasesDatabase `pulumi:"databases"`
 	DbClusterId string                 `pulumi:"dbClusterId"`
 	// The provider-assigned unique ID for this managed resource.
 	Id        string  `pulumi:"id"`
 	NameRegex *string `pulumi:"nameRegex"`
-	// database name of the cluster.
+	// (List) database name of the cluster.
 	Names []string `pulumi:"names"`
 }
 
@@ -161,7 +161,7 @@ func (o GetDatabasesResultOutput) ToGetDatabasesResultOutputWithContext(ctx cont
 	return o
 }
 
-// A list of PolarDB cluster databases. Each element contains the following attributes:
+// A list of PolarDB cluster databases.
 func (o GetDatabasesResultOutput) Databases() GetDatabasesDatabaseArrayOutput {
 	return o.ApplyT(func(v GetDatabasesResult) []GetDatabasesDatabase { return v.Databases }).(GetDatabasesDatabaseArrayOutput)
 }
@@ -179,7 +179,7 @@ func (o GetDatabasesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDatabasesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// database name of the cluster.
+// (List) database name of the cluster.
 func (o GetDatabasesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDatabasesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }

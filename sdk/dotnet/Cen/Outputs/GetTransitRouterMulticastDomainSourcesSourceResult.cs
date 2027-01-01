@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Cen.Outputs
     public sealed class GetTransitRouterMulticastDomainSourcesSourceResult
     {
         /// <summary>
-        /// The IP address of the multicast group to which the multicast source belongs. Value range: **224.0.0.1** to **239.255.255.254**. If the multicast group you specified does not exist in the current multicast domain, the system will automatically create a new multicast group for you.
+        /// (String) The IP address of the multicast group to which the multicast source belongs. Value range: **224.0.0.1** to **239.255.255.254**. If the multicast group you specified does not exist in the current multicast domain, the system will automatically create a new multicast group for you.
         /// </summary>
         public readonly string GroupIpAddress;
         /// <summary>
-        /// The id of the resource.
+        /// (String) The id of the resource.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// ENI ID of the multicast source.
+        /// (String) ENI ID of the multicast source.
         /// </summary>
         public readonly string NetworkInterfaceId;
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         public readonly string Status;
         /// <summary>
@@ -34,7 +34,7 @@ namespace Pulumi.AliCloud.Cen.Outputs
         /// </summary>
         public readonly string TransitRouterMulticastDomainId;
         /// <summary>
-        /// The VPC to which the ENI of the multicast source belongs. This field is mandatory for VPCs that is owned by another accounts.
+        /// (String) The VPC to which the ENI of the multicast source belongs. This field is mandatory for VPCs that is owned by another accounts.
         /// </summary>
         public readonly string VpcId;
 

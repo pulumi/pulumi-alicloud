@@ -48,7 +48,7 @@ class GetStaticAccountsResult:
     @pulumi.getter
     def accounts(self) -> Sequence['outputs.GetStaticAccountsAccountResult']:
         """
-        A list of Static Account Entries. Each element contains the following attributes:
+        A list of Static Account Entries.
         """
         return pulumi.get(self, "accounts")
 
@@ -69,7 +69,7 @@ class GetStaticAccountsResult:
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> Optional[_builtins.str]:
         """
-        Amqp instance ID.
+        (String) Amqp instance ID.
         """
         return pulumi.get(self, "instance_id")
 
@@ -97,9 +97,9 @@ def get_static_accounts(ids: Optional[Sequence[_builtins.str]] = None,
                         output_file: Optional[_builtins.str] = None,
                         opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetStaticAccountsResult:
     """
-    This data source provides Amqp Static Account available to the user.[What is Static Account](https://help.aliyun.com/document_detail/184399.html)
+    This data source provides Amqp Static Account available to the user.[What is Static Account](https://www.alibabacloud.com/help/doc-detail/184399.htm)
 
-    > **NOTE:** Available in 1.195.0+
+    > **NOTE:** Available since v1.195.0+.
 
     ## Example Usage
 
@@ -134,9 +134,9 @@ def get_static_accounts_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[
                                output_file: pulumi.Input[Optional[_builtins.str]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetStaticAccountsResult]:
     """
-    This data source provides Amqp Static Account available to the user.[What is Static Account](https://help.aliyun.com/document_detail/184399.html)
+    This data source provides Amqp Static Account available to the user.[What is Static Account](https://www.alibabacloud.com/help/doc-detail/184399.htm)
 
-    > **NOTE:** Available in 1.195.0+
+    > **NOTE:** Available since v1.195.0+.
 
     ## Example Usage
 

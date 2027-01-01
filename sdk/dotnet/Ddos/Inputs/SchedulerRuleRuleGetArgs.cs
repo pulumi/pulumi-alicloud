@@ -19,7 +19,9 @@ namespace Pulumi.AliCloud.Ddos.Inputs
         public Input<int>? Priority { get; set; }
 
         /// <summary>
-        /// The region where the interaction resource that is used in the scheduling rule is deployed. **NOTE:** This parameter is returned only if the RuleType parameter is set to 2.
+        /// The region where the interaction resource that is used in the scheduling rule is deployed.
+        /// 
+        /// &gt; **NOTE:** This parameter is returned only if the RuleType parameter is set to 2.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }

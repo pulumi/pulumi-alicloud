@@ -21,6 +21,7 @@ public final class ForwardingRuleRuleConditionArgs extends com.pulumi.resources.
 
     /**
      * The configuration of the domain name. See `hostConfig` below.
+     * 
      * &gt; **NOTE:** From version 1.231.0, We recommend that you do not use `pathConfig` or `hostConfig`, and we recommend that you use the `ruleConditionType` and `ruleConditionValue` to configure forwarding conditions.
      * 
      */
@@ -29,6 +30,7 @@ public final class ForwardingRuleRuleConditionArgs extends com.pulumi.resources.
 
     /**
      * @return The configuration of the domain name. See `hostConfig` below.
+     * 
      * &gt; **NOTE:** From version 1.231.0, We recommend that you do not use `pathConfig` or `hostConfig`, and we recommend that you use the `ruleConditionType` and `ruleConditionValue` to configure forwarding conditions.
      * 
      */
@@ -52,14 +54,18 @@ public final class ForwardingRuleRuleConditionArgs extends com.pulumi.resources.
     }
 
     /**
-     * The type of the forwarding conditions. Valid values: `Host`, `Path`, `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`. **NOTE:** From version 1.231.0, `ruleConditionType` can be set to `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`.
+     * The type of the forwarding conditions. Valid values: `Host`, `Path`, `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`.
+     * 
+     * &gt; **NOTE:** From version 1.231.0, `ruleConditionType` can be set to `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`.
      * 
      */
     @Import(name="ruleConditionType", required=true)
     private Output<String> ruleConditionType;
 
     /**
-     * @return The type of the forwarding conditions. Valid values: `Host`, `Path`, `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`. **NOTE:** From version 1.231.0, `ruleConditionType` can be set to `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`.
+     * @return The type of the forwarding conditions. Valid values: `Host`, `Path`, `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`.
+     * 
+     * &gt; **NOTE:** From version 1.231.0, `ruleConditionType` can be set to `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`.
      * 
      */
     public Output<String> ruleConditionType() {
@@ -110,6 +116,7 @@ public final class ForwardingRuleRuleConditionArgs extends com.pulumi.resources.
 
         /**
          * @param hostConfigs The configuration of the domain name. See `hostConfig` below.
+         * 
          * &gt; **NOTE:** From version 1.231.0, We recommend that you do not use `pathConfig` or `hostConfig`, and we recommend that you use the `ruleConditionType` and `ruleConditionValue` to configure forwarding conditions.
          * 
          * @return builder
@@ -122,6 +129,7 @@ public final class ForwardingRuleRuleConditionArgs extends com.pulumi.resources.
 
         /**
          * @param hostConfigs The configuration of the domain name. See `hostConfig` below.
+         * 
          * &gt; **NOTE:** From version 1.231.0, We recommend that you do not use `pathConfig` or `hostConfig`, and we recommend that you use the `ruleConditionType` and `ruleConditionValue` to configure forwarding conditions.
          * 
          * @return builder
@@ -133,6 +141,7 @@ public final class ForwardingRuleRuleConditionArgs extends com.pulumi.resources.
 
         /**
          * @param hostConfigs The configuration of the domain name. See `hostConfig` below.
+         * 
          * &gt; **NOTE:** From version 1.231.0, We recommend that you do not use `pathConfig` or `hostConfig`, and we recommend that you use the `ruleConditionType` and `ruleConditionValue` to configure forwarding conditions.
          * 
          * @return builder
@@ -164,7 +173,9 @@ public final class ForwardingRuleRuleConditionArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param ruleConditionType The type of the forwarding conditions. Valid values: `Host`, `Path`, `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`. **NOTE:** From version 1.231.0, `ruleConditionType` can be set to `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`.
+         * @param ruleConditionType The type of the forwarding conditions. Valid values: `Host`, `Path`, `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`.
+         * 
+         * &gt; **NOTE:** From version 1.231.0, `ruleConditionType` can be set to `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`.
          * 
          * @return builder
          * 
@@ -175,7 +186,9 @@ public final class ForwardingRuleRuleConditionArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param ruleConditionType The type of the forwarding conditions. Valid values: `Host`, `Path`, `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`. **NOTE:** From version 1.231.0, `ruleConditionType` can be set to `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`.
+         * @param ruleConditionType The type of the forwarding conditions. Valid values: `Host`, `Path`, `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`.
+         * 
+         * &gt; **NOTE:** From version 1.231.0, `ruleConditionType` can be set to `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`.
          * 
          * @return builder
          * 

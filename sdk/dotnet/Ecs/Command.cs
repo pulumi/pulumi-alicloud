@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Ecs
     /// 
     /// For information about ECS Command and how to use it, see [What is Command](https://www.alibabacloud.com/help/en/doc-detail/64844.htm).
     /// 
-    /// &gt; **NOTE:** Available in v1.116.0+.
+    /// &gt; **NOTE:** Available since v1.116.0.
     /// 
     /// ## Example Usage
     /// 
@@ -30,7 +30,7 @@ namespace Pulumi.AliCloud.Ecs
     /// {
     ///     var example = new AliCloud.Ecs.Command("example", new()
     ///     {
-    ///         Name = "tf-testAcc",
+    ///         Name = "tf-example",
     ///         CommandContent = "bHMK",
     ///         Description = "For Terraform Test",
     ///         Type = "RunShellScript",
@@ -54,7 +54,7 @@ namespace Pulumi.AliCloud.Ecs
     public partial class Command : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The Base64-encoded content of the command.
+        /// The content of the command, which is a script of the type specified by `Type` and must be Base64-encoded. The size cannot exceed 24 KB after Base64 encoding. When `EnableParameter` is set to `True`, you can reference custom parameters in the script as `{{name}}`. For example, `bHMK` is the Base64-encoded content of the `Ls` command.
         /// </summary>
         [Output("commandContent")]
         public Output<string> CommandContent { get; private set; } = null!;
@@ -66,7 +66,7 @@ namespace Pulumi.AliCloud.Ecs
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies whether to use custom parameters in the command to be created. Default to: false.
+        /// Specifies whether to use custom parameters in the command to be created. Default value: `False`.
         /// </summary>
         [Output("enableParameter")]
         public Output<bool?> EnableParameter { get; private set; } = null!;
@@ -78,7 +78,7 @@ namespace Pulumi.AliCloud.Ecs
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// The timeout period that is specified for the command to be run on ECS instances. Unit: seconds. Default to: `60`.
+        /// The timeout period that is specified for the command to be run on ECS instances. Unit: seconds. Default value: `60`.
         /// </summary>
         [Output("timeout")]
         public Output<int?> Timeout { get; private set; } = null!;
@@ -90,10 +90,10 @@ namespace Pulumi.AliCloud.Ecs
         public Output<string> Type { get; private set; } = null!;
 
         /// <summary>
-        /// The execution path of the command in the ECS instance.
+        /// The execution path of the command in the ECS instance. The path can be up to 200 characters in length. If omitted when creating the command, the service default is used: `/root` for Linux instances and the directory where the Cloud Assistant Agent resides (for example, `C:\Windows\System32`) for Windows instances. When set to another directory, make sure that the directory exists on the ECS instance. Removing this argument from an existing resource, or setting it to an empty string, keeps the current value in the state instead of restoring the service default; returning to the service default requires recreating the resource. Changing this argument to another directory forces a new resource.
         /// </summary>
         [Output("workingDir")]
-        public Output<string?> WorkingDir { get; private set; } = null!;
+        public Output<string> WorkingDir { get; private set; } = null!;
 
 
         /// <summary>
@@ -142,7 +142,7 @@ namespace Pulumi.AliCloud.Ecs
     public sealed class CommandArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The Base64-encoded content of the command.
+        /// The content of the command, which is a script of the type specified by `Type` and must be Base64-encoded. The size cannot exceed 24 KB after Base64 encoding. When `EnableParameter` is set to `True`, you can reference custom parameters in the script as `{{name}}`. For example, `bHMK` is the Base64-encoded content of the `Ls` command.
         /// </summary>
         [Input("commandContent", required: true)]
         public Input<string> CommandContent { get; set; } = null!;
@@ -154,7 +154,7 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// Specifies whether to use custom parameters in the command to be created. Default to: false.
+        /// Specifies whether to use custom parameters in the command to be created. Default value: `False`.
         /// </summary>
         [Input("enableParameter")]
         public Input<bool>? EnableParameter { get; set; }
@@ -166,7 +166,7 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// The timeout period that is specified for the command to be run on ECS instances. Unit: seconds. Default to: `60`.
+        /// The timeout period that is specified for the command to be run on ECS instances. Unit: seconds. Default value: `60`.
         /// </summary>
         [Input("timeout")]
         public Input<int>? Timeout { get; set; }
@@ -178,7 +178,7 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string> Type { get; set; } = null!;
 
         /// <summary>
-        /// The execution path of the command in the ECS instance.
+        /// The execution path of the command in the ECS instance. The path can be up to 200 characters in length. If omitted when creating the command, the service default is used: `/root` for Linux instances and the directory where the Cloud Assistant Agent resides (for example, `C:\Windows\System32`) for Windows instances. When set to another directory, make sure that the directory exists on the ECS instance. Removing this argument from an existing resource, or setting it to an empty string, keeps the current value in the state instead of restoring the service default; returning to the service default requires recreating the resource. Changing this argument to another directory forces a new resource.
         /// </summary>
         [Input("workingDir")]
         public Input<string>? WorkingDir { get; set; }
@@ -192,7 +192,7 @@ namespace Pulumi.AliCloud.Ecs
     public sealed class CommandState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The Base64-encoded content of the command.
+        /// The content of the command, which is a script of the type specified by `Type` and must be Base64-encoded. The size cannot exceed 24 KB after Base64 encoding. When `EnableParameter` is set to `True`, you can reference custom parameters in the script as `{{name}}`. For example, `bHMK` is the Base64-encoded content of the `Ls` command.
         /// </summary>
         [Input("commandContent")]
         public Input<string>? CommandContent { get; set; }
@@ -204,7 +204,7 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// Specifies whether to use custom parameters in the command to be created. Default to: false.
+        /// Specifies whether to use custom parameters in the command to be created. Default value: `False`.
         /// </summary>
         [Input("enableParameter")]
         public Input<bool>? EnableParameter { get; set; }
@@ -216,7 +216,7 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// The timeout period that is specified for the command to be run on ECS instances. Unit: seconds. Default to: `60`.
+        /// The timeout period that is specified for the command to be run on ECS instances. Unit: seconds. Default value: `60`.
         /// </summary>
         [Input("timeout")]
         public Input<int>? Timeout { get; set; }
@@ -228,7 +228,7 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? Type { get; set; }
 
         /// <summary>
-        /// The execution path of the command in the ECS instance.
+        /// The execution path of the command in the ECS instance. The path can be up to 200 characters in length. If omitted when creating the command, the service default is used: `/root` for Linux instances and the directory where the Cloud Assistant Agent resides (for example, `C:\Windows\System32`) for Windows instances. When set to another directory, make sure that the directory exists on the ECS instance. Removing this argument from an existing resource, or setting it to an empty string, keeps the current value in the state instead of restoring the service default; returning to the service default requires recreating the resource. Changing this argument to another directory forces a new resource.
         /// </summary>
         [Input("workingDir")]
         public Input<string>? WorkingDir { get; set; }

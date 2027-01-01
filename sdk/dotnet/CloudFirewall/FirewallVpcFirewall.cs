@@ -94,13 +94,13 @@ namespace Pulumi.AliCloud.CloudFirewall
     public partial class FirewallVpcFirewall : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Bandwidth specifications for high-speed channels. Unit: Mbps.
+        /// (Int) Bandwidth specifications for high-speed channels. Unit: Mbps.
         /// </summary>
         [Output("bandwidth")]
         public Output<int> Bandwidth { get; private set; } = null!;
 
         /// <summary>
-        /// The communication type of the VPC firewall.
+        /// (String) The communication type of the VPC firewall.
         /// </summary>
         [Output("connectType")]
         public Output<string> ConnectType { get; private set; } = null!;
@@ -130,7 +130,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Output<Outputs.FirewallVpcFirewallPeerVpc> PeerVpc { get; private set; } = null!;
 
         /// <summary>
-        /// The region is open.
+        /// (String) The region is open.
         /// </summary>
         [Output("regionStatus")]
         public Output<string> RegionStatus { get; private set; } = null!;
@@ -142,7 +142,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the VPC firewall instance.
+        /// (String) The ID of the VPC firewall instance.
         /// </summary>
         [Output("vpcFirewallId")]
         public Output<string> VpcFirewallId { get; private set; } = null!;
@@ -244,13 +244,13 @@ namespace Pulumi.AliCloud.CloudFirewall
     public sealed class FirewallVpcFirewallState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Bandwidth specifications for high-speed channels. Unit: Mbps.
+        /// (Int) Bandwidth specifications for high-speed channels. Unit: Mbps.
         /// </summary>
         [Input("bandwidth")]
         public Input<int>? Bandwidth { get; set; }
 
         /// <summary>
-        /// The communication type of the VPC firewall.
+        /// (String) The communication type of the VPC firewall.
         /// </summary>
         [Input("connectType")]
         public Input<string>? ConnectType { get; set; }
@@ -280,7 +280,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Input<Inputs.FirewallVpcFirewallPeerVpcGetArgs>? PeerVpc { get; set; }
 
         /// <summary>
-        /// The region is open.
+        /// (String) The region is open.
         /// </summary>
         [Input("regionStatus")]
         public Input<string>? RegionStatus { get; set; }
@@ -292,7 +292,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// The ID of the VPC firewall instance.
+        /// (String) The ID of the VPC firewall instance.
         /// </summary>
         [Input("vpcFirewallId")]
         public Input<string>? VpcFirewallId { get; set; }

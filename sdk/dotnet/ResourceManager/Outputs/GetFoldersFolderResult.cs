@@ -14,19 +14,21 @@ namespace Pulumi.AliCloud.ResourceManager.Outputs
     public sealed class GetFoldersFolderResult
     {
         /// <summary>
-        /// The ID of the Folder.
+        /// (String) The ID of the Folder.
         /// </summary>
         public readonly string FolderId;
         /// <summary>
-        /// The Name of the Folder.
+        /// (String) The Name of the Folder.
         /// </summary>
         public readonly string FolderName;
         /// <summary>
-        /// The ID of the Resource Manager Folder.
+        /// (String) The ID of the Resource Manager Folder.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ID of the parent folder. **NOTE:** If `ParentFolderId` is not set, the information of the first-level subfolders of the Root folder is queried.
+        /// The ID of the parent folder.
+        /// 
+        /// &gt; **NOTE:** If `ParentFolderId` is not set, the information of the first-level subfolders of the Root folder is queried.
         /// </summary>
         public readonly string ParentFolderId;
 

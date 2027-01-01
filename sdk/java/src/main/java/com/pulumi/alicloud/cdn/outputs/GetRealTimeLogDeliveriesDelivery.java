@@ -11,27 +11,27 @@ import java.util.Objects;
 @CustomType
 public final class GetRealTimeLogDeliveriesDelivery {
     /**
-     * @return Real-Time Log Service Domain.
+     * @return The domain name.
      * 
      */
     private String domain;
     /**
-     * @return The ID of the Real Time Log Delivery.
+     * @return (String) The ID of the Real Time Log Delivery.
      * 
      */
     private String id;
     /**
-     * @return The name of the Logstore that collects log data from Alibaba Cloud Content Delivery Network (CDN) in real time.
+     * @return (String) The name of the Logstore that collects log data from Alibaba Cloud Content Delivery Network (CDN) in real time.
      * 
      */
     private String logstore;
     /**
-     * @return The name of the Log Service project that is used for real-time log delivery.
+     * @return (String) The name of the Log Service project that is used for real-time log delivery.
      * 
      */
     private String project;
     /**
-     * @return The region where the Log Service project is deployed.
+     * @return (String) The region where the Log Service project is deployed.
      * 
      */
     private String slsRegion;
@@ -43,35 +43,35 @@ public final class GetRealTimeLogDeliveriesDelivery {
 
     private GetRealTimeLogDeliveriesDelivery() {}
     /**
-     * @return Real-Time Log Service Domain.
+     * @return The domain name.
      * 
      */
     public String domain() {
         return this.domain;
     }
     /**
-     * @return The ID of the Real Time Log Delivery.
+     * @return (String) The ID of the Real Time Log Delivery.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The name of the Logstore that collects log data from Alibaba Cloud Content Delivery Network (CDN) in real time.
+     * @return (String) The name of the Logstore that collects log data from Alibaba Cloud Content Delivery Network (CDN) in real time.
      * 
      */
     public String logstore() {
         return this.logstore;
     }
     /**
-     * @return The name of the Log Service project that is used for real-time log delivery.
+     * @return (String) The name of the Log Service project that is used for real-time log delivery.
      * 
      */
     public String project() {
         return this.project;
     }
     /**
-     * @return The region where the Log Service project is deployed.
+     * @return (String) The region where the Log Service project is deployed.
      * 
      */
     public String slsRegion() {

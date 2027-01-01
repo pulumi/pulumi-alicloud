@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Eipanycast Anycast Eip Addresses of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.113.0+.
+ * > **NOTE:** Available since v1.113.0.
  *
  * ## Example Usage
  *
@@ -65,7 +65,7 @@ export interface GetAnycastEipAddressesArgs {
      */
     ids?: string[];
     /**
-     * The billing method of Anycast EIP instance. `PayByBandwidth`: refers to the method of billing based on traffic.
+     * The billing method of Anycast EIP instance. `PayByBandwidth`: refers to the method of billing based on traffic. Default Value: `PayByTraffic`.
      */
     internetChargeType?: string;
     /**
@@ -81,7 +81,7 @@ export interface GetAnycastEipAddressesArgs {
      */
     outputFile?: string;
     /**
-     * The payment model of Anycast EIP instance. `PayAsYouGo`: Refers to the post-paid mode. Default value is `PayAsYouGo`.
+     * The payment model of Anycast EIP instance. `PayAsYouGo`: Refers to the post-paid mode. Default value is `PayAsYouGo`. Valid values: `PayAsYouGo`.
      */
     paymentType?: string;
     /**
@@ -89,7 +89,7 @@ export interface GetAnycastEipAddressesArgs {
      */
     serviceLocation?: string;
     /**
-     * IP status。- `Associating`, `Unassociating`, `Allocated`, `Associated`, `Modifying`, `Releasing`, `Released`. Valid values: `Allocated`, `Associated`.
+     * IP status。- `Associating`, `Unassociating`, `Allocated`, `Associated`, `Modifying`, `Releasing`, `Released`. Valid values: `Allocated`, `Associated`, `Associating`, `Unassociating`.
      */
     status?: string;
 }
@@ -98,28 +98,55 @@ export interface GetAnycastEipAddressesArgs {
  * A collection of values returned by getAnycastEipAddresses.
  */
 export interface GetAnycastEipAddressesResult {
+    /**
+     * A list of Eipanycast Anycast Eip Addresses.
+     */
     readonly addresses: outputs.eipanycast.GetAnycastEipAddressesAddress[];
+    /**
+     * (String) Anycast EIP instance name.
+     */
     readonly anycastEipAddressName?: string;
     readonly bindInstanceIds?: string[];
+    /**
+     * (String) The business status of the Anycast EIP instance. -`Normal`: Normal state. -`FinancialLocked`: The status of arrears locked.
+     */
     readonly businessStatus?: string;
     /**
      * The provider-assigned unique ID for this managed resource.
      */
     readonly id: string;
     readonly ids: string[];
+    /**
+     * (String) The billing method of Anycast EIP instance. `PayByBandwidth`: refers to the method of billing based on traffic.
+     */
     readonly internetChargeType?: string;
+    /**
+     * (String) Anycast EIP instance IP address.
+     */
     readonly ipAddress?: string;
     readonly nameRegex?: string;
+    /**
+     * (List) A list of Anycast Eip Address names.
+     */
     readonly names: string[];
     readonly outputFile?: string;
+    /**
+     * (String) The payment model of Anycast EIP instance. "PostPaid": Refers to the post-paid mode.
+     */
     readonly paymentType?: string;
+    /**
+     * (String) Anycast EIP instance access area. "international": Refers to areas outside of Mainland China.
+     */
     readonly serviceLocation?: string;
+    /**
+     * (String) IP status。- `Associating`, `Unassociating`, `Allocated`, `Associated`, `Modifying`, `Releasing`, `Released`.
+     */
     readonly status?: string;
 }
 /**
  * This data source provides the Eipanycast Anycast Eip Addresses of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.113.0+.
+ * > **NOTE:** Available since v1.113.0.
  *
  * ## Example Usage
  *
@@ -175,7 +202,7 @@ export interface GetAnycastEipAddressesOutputArgs {
      */
     ids?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The billing method of Anycast EIP instance. `PayByBandwidth`: refers to the method of billing based on traffic.
+     * The billing method of Anycast EIP instance. `PayByBandwidth`: refers to the method of billing based on traffic. Default Value: `PayByTraffic`.
      */
     internetChargeType?: pulumi.Input<string | undefined>;
     /**
@@ -191,7 +218,7 @@ export interface GetAnycastEipAddressesOutputArgs {
      */
     outputFile?: pulumi.Input<string | undefined>;
     /**
-     * The payment model of Anycast EIP instance. `PayAsYouGo`: Refers to the post-paid mode. Default value is `PayAsYouGo`.
+     * The payment model of Anycast EIP instance. `PayAsYouGo`: Refers to the post-paid mode. Default value is `PayAsYouGo`. Valid values: `PayAsYouGo`.
      */
     paymentType?: pulumi.Input<string | undefined>;
     /**
@@ -199,7 +226,7 @@ export interface GetAnycastEipAddressesOutputArgs {
      */
     serviceLocation?: pulumi.Input<string | undefined>;
     /**
-     * IP status。- `Associating`, `Unassociating`, `Allocated`, `Associated`, `Modifying`, `Releasing`, `Released`. Valid values: `Allocated`, `Associated`.
+     * IP status。- `Associating`, `Unassociating`, `Allocated`, `Associated`, `Modifying`, `Releasing`, `Released`. Valid values: `Allocated`, `Associated`, `Associating`, `Unassociating`.
      */
     status?: pulumi.Input<string | undefined>;
 }

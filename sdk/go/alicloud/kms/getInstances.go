@@ -217,10 +217,10 @@ type GetInstancesArgs struct {
 type GetInstancesResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Instance IDs.
+	// (List) A list of Instance IDs.
 	Ids          []string `pulumi:"ids"`
 	InstanceName *string  `pulumi:"instanceName"`
-	// A list of Instance Entries. Each element contains the following attributes:
+	// A list of Instance Entries.
 	Instances  []GetInstancesInstance `pulumi:"instances"`
 	OutputFile *string                `pulumi:"outputFile"`
 }
@@ -264,7 +264,7 @@ func (o GetInstancesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Instance IDs.
+// (List) A list of Instance IDs.
 func (o GetInstancesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetInstancesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -273,7 +273,7 @@ func (o GetInstancesResultOutput) InstanceName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstancesResult) *string { return v.InstanceName }).(pulumi.StringPtrOutput)
 }
 
-// A list of Instance Entries. Each element contains the following attributes:
+// A list of Instance Entries.
 func (o GetInstancesResultOutput) Instances() GetInstancesInstanceArrayOutput {
 	return o.ApplyT(func(v GetInstancesResult) []GetInstancesInstance { return v.Instances }).(GetInstancesInstanceArrayOutput)
 }

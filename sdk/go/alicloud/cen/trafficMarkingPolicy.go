@@ -83,11 +83,11 @@ type TrafficMarkingPolicy struct {
 	Force pulumi.BoolPtrOutput `pulumi:"force"`
 	// MarkingDscp
 	MarkingDscp pulumi.IntOutput `pulumi:"markingDscp"`
-	// Priority
+	// The priority of the traffic marking policy. Valid values: `1` to `100`. In a transit router instance, each traffic marking policy must have a unique priority; a smaller value indicates a higher priority.
 	Priority pulumi.IntOutput `pulumi:"priority"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringOutput `pulumi:"status"`
-	// The first ID of the resource
+	// (String) The first ID of the resource
 	TrafficMarkingPolicyId pulumi.StringOutput `pulumi:"trafficMarkingPolicyId"`
 	// TrafficMarkingPolicyName
 	TrafficMarkingPolicyName pulumi.StringPtrOutput `pulumi:"trafficMarkingPolicyName"`
@@ -145,11 +145,11 @@ type trafficMarkingPolicyState struct {
 	Force *bool `pulumi:"force"`
 	// MarkingDscp
 	MarkingDscp *int `pulumi:"markingDscp"`
-	// Priority
+	// The priority of the traffic marking policy. Valid values: `1` to `100`. In a transit router instance, each traffic marking policy must have a unique priority; a smaller value indicates a higher priority.
 	Priority *int `pulumi:"priority"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status *string `pulumi:"status"`
-	// The first ID of the resource
+	// (String) The first ID of the resource
 	TrafficMarkingPolicyId *string `pulumi:"trafficMarkingPolicyId"`
 	// TrafficMarkingPolicyName
 	TrafficMarkingPolicyName *string `pulumi:"trafficMarkingPolicyName"`
@@ -169,11 +169,11 @@ type TrafficMarkingPolicyState struct {
 	Force pulumi.BoolPtrInput
 	// MarkingDscp
 	MarkingDscp pulumi.IntPtrInput
-	// Priority
+	// The priority of the traffic marking policy. Valid values: `1` to `100`. In a transit router instance, each traffic marking policy must have a unique priority; a smaller value indicates a higher priority.
 	Priority pulumi.IntPtrInput
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringPtrInput
-	// The first ID of the resource
+	// (String) The first ID of the resource
 	TrafficMarkingPolicyId pulumi.StringPtrInput
 	// TrafficMarkingPolicyName
 	TrafficMarkingPolicyName pulumi.StringPtrInput
@@ -203,7 +203,7 @@ type trafficMarkingPolicyArgs struct {
 	Force *bool `pulumi:"force"`
 	// MarkingDscp
 	MarkingDscp int `pulumi:"markingDscp"`
-	// Priority
+	// The priority of the traffic marking policy. Valid values: `1` to `100`. In a transit router instance, each traffic marking policy must have a unique priority; a smaller value indicates a higher priority.
 	Priority int `pulumi:"priority"`
 	// TrafficMarkingPolicyName
 	TrafficMarkingPolicyName *string `pulumi:"trafficMarkingPolicyName"`
@@ -224,7 +224,7 @@ type TrafficMarkingPolicyArgs struct {
 	Force pulumi.BoolPtrInput
 	// MarkingDscp
 	MarkingDscp pulumi.IntInput
-	// Priority
+	// The priority of the traffic marking policy. Valid values: `1` to `100`. In a transit router instance, each traffic marking policy must have a unique priority; a smaller value indicates a higher priority.
 	Priority pulumi.IntInput
 	// TrafficMarkingPolicyName
 	TrafficMarkingPolicyName pulumi.StringPtrInput
@@ -342,17 +342,17 @@ func (o TrafficMarkingPolicyOutput) MarkingDscp() pulumi.IntOutput {
 	return o.ApplyT(func(v *TrafficMarkingPolicy) pulumi.IntOutput { return v.MarkingDscp }).(pulumi.IntOutput)
 }
 
-// Priority
+// The priority of the traffic marking policy. Valid values: `1` to `100`. In a transit router instance, each traffic marking policy must have a unique priority; a smaller value indicates a higher priority.
 func (o TrafficMarkingPolicyOutput) Priority() pulumi.IntOutput {
 	return o.ApplyT(func(v *TrafficMarkingPolicy) pulumi.IntOutput { return v.Priority }).(pulumi.IntOutput)
 }
 
-// The status of the resource
+// (String) The status of the resource
 func (o TrafficMarkingPolicyOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *TrafficMarkingPolicy) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
 
-// The first ID of the resource
+// (String) The first ID of the resource
 func (o TrafficMarkingPolicyOutput) TrafficMarkingPolicyId() pulumi.StringOutput {
 	return o.ApplyT(func(v *TrafficMarkingPolicy) pulumi.StringOutput { return v.TrafficMarkingPolicyId }).(pulumi.StringOutput)
 }

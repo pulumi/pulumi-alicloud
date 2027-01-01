@@ -30,7 +30,7 @@ public final class RolePolicyAttachmentArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Policy type.
+     * Policy type. Valid values: `System`, `Custom`.
      * - Custom: Custom policy.
      * - System: System policy.
      * 
@@ -39,7 +39,7 @@ public final class RolePolicyAttachmentArgs extends com.pulumi.resources.Resourc
     private Output<String> policyType;
 
     /**
-     * @return Policy type.
+     * @return Policy type. Valid values: `System`, `Custom`.
      * - Custom: Custom policy.
      * - System: System policy.
      * 
@@ -111,7 +111,7 @@ public final class RolePolicyAttachmentArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param policyType Policy type.
+         * @param policyType Policy type. Valid values: `System`, `Custom`.
          * - Custom: Custom policy.
          * - System: System policy.
          * 
@@ -124,7 +124,7 @@ public final class RolePolicyAttachmentArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param policyType Policy type.
+         * @param policyType Policy type. Valid values: `System`, `Custom`.
          * - Custom: Custom policy.
          * - System: System policy.
          * 

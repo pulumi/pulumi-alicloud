@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Dms
         /// <summary>
         /// This data source provides a list of DMS Enterprise Instances in an Alibaba Cloud account according to the specified filters.
         /// 
-        /// &gt; **NOTE:** Available in 1.88.0+
+        /// &gt; **NOTE:** Available since v1.88.0.
         /// 
         /// ## Example Usage
         /// 
@@ -49,7 +49,7 @@ namespace Pulumi.AliCloud.Dms
         /// <summary>
         /// This data source provides a list of DMS Enterprise Instances in an Alibaba Cloud account according to the specified filters.
         /// 
-        /// &gt; **NOTE:** Available in 1.88.0+
+        /// &gt; **NOTE:** Available since v1.88.0.
         /// 
         /// ## Example Usage
         /// 
@@ -84,7 +84,7 @@ namespace Pulumi.AliCloud.Dms
         /// <summary>
         /// This data source provides a list of DMS Enterprise Instances in an Alibaba Cloud account according to the specified filters.
         /// 
-        /// &gt; **NOTE:** Available in 1.88.0+
+        /// &gt; **NOTE:** Available since v1.88.0.
         /// 
         /// ## Example Usage
         /// 
@@ -127,7 +127,7 @@ namespace Pulumi.AliCloud.Dms
         public string? EnvType { get; set; }
 
         /// <summary>
-        /// A regex string to filter the results by the DMS Enterprise Instance instance_alias.
+        /// A regex string to filter the results by the DMS Enterprise Instance `InstanceAlias`. It conflicts with `NameRegex`.
         /// </summary>
         [Input("instanceAliasRegex")]
         public string? InstanceAliasRegex { get; set; }
@@ -139,19 +139,19 @@ namespace Pulumi.AliCloud.Dms
         public string? InstanceSource { get; set; }
 
         /// <summary>
-        /// The ID of the database instance.
+        /// The type of the database instance.
         /// </summary>
         [Input("instanceType")]
         public string? InstanceType { get; set; }
 
         /// <summary>
-        /// A regex string to filter the results by the DMS Enterprise Instance instance_alias.
+        /// A regex string to filter the results by the DMS Enterprise Instance `InstanceAlias`. It conflicts with `InstanceAliasRegex`.
         /// </summary>
         [Input("nameRegex")]
         public string? NameRegex { get; set; }
 
         /// <summary>
-        /// The network type of the database instance. Valid values: CLASSIC and VPC. For more information about the valid values, see the description of the RegisterInstance operation.
+        /// The network type of the database instance. Valid values: `CLASSIC` and `VPC`. For more information about the valid values, see the description of the RegisterInstance operation.
         /// </summary>
         [Input("netType")]
         public string? NetType { get; set; }
@@ -169,7 +169,7 @@ namespace Pulumi.AliCloud.Dms
         public string? SearchKey { get; set; }
 
         /// <summary>
-        /// Filter the results by status of the DMS Enterprise Instances. Valid values: `NORMAL`, `UNAVAILABLE`, `UNKNOWN`, `DELETED`, `DISABLE`.
+        /// Filter the results by status of the DMS Enterprise Instances. Valid values: `NORMAL`, `UNAVAILABLE`, `DELETED`, `DISABLE`.
         /// </summary>
         [Input("status")]
         public string? Status { get; set; }
@@ -195,7 +195,7 @@ namespace Pulumi.AliCloud.Dms
         public Input<string>? EnvType { get; set; }
 
         /// <summary>
-        /// A regex string to filter the results by the DMS Enterprise Instance instance_alias.
+        /// A regex string to filter the results by the DMS Enterprise Instance `InstanceAlias`. It conflicts with `NameRegex`.
         /// </summary>
         [Input("instanceAliasRegex")]
         public Input<string>? InstanceAliasRegex { get; set; }
@@ -207,19 +207,19 @@ namespace Pulumi.AliCloud.Dms
         public Input<string>? InstanceSource { get; set; }
 
         /// <summary>
-        /// The ID of the database instance.
+        /// The type of the database instance.
         /// </summary>
         [Input("instanceType")]
         public Input<string>? InstanceType { get; set; }
 
         /// <summary>
-        /// A regex string to filter the results by the DMS Enterprise Instance instance_alias.
+        /// A regex string to filter the results by the DMS Enterprise Instance `InstanceAlias`. It conflicts with `InstanceAliasRegex`.
         /// </summary>
         [Input("nameRegex")]
         public Input<string>? NameRegex { get; set; }
 
         /// <summary>
-        /// The network type of the database instance. Valid values: CLASSIC and VPC. For more information about the valid values, see the description of the RegisterInstance operation.
+        /// The network type of the database instance. Valid values: `CLASSIC` and `VPC`. For more information about the valid values, see the description of the RegisterInstance operation.
         /// </summary>
         [Input("netType")]
         public Input<string>? NetType { get; set; }
@@ -237,7 +237,7 @@ namespace Pulumi.AliCloud.Dms
         public Input<string>? SearchKey { get; set; }
 
         /// <summary>
-        /// Filter the results by status of the DMS Enterprise Instances. Valid values: `NORMAL`, `UNAVAILABLE`, `UNKNOWN`, `DELETED`, `DISABLE`.
+        /// Filter the results by status of the DMS Enterprise Instances. Valid values: `NORMAL`, `UNAVAILABLE`, `DELETED`, `DISABLE`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -259,7 +259,7 @@ namespace Pulumi.AliCloud.Dms
     public sealed class GetEnterpriseInstancesResult
     {
         /// <summary>
-        /// The type of the environment to which the database instance belongs..
+        /// (String) The type of the environment to which the database instance belongs..
         /// </summary>
         public readonly string? EnvType;
         /// <summary>
@@ -267,32 +267,32 @@ namespace Pulumi.AliCloud.Dms
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of DMS Enterprise IDs (Each of them consists of host:port).
+        /// (List) A list of DMS Enterprise IDs (Each of them consists of host:port).
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? InstanceAliasRegex;
         /// <summary>
-        /// The ID of the database instance.
+        /// (String) The ID of the database instance.
         /// </summary>
         public readonly string? InstanceSource;
         /// <summary>
-        /// The ID of the database instance.
+        /// (String) The ID of the database instance.
         /// </summary>
         public readonly string? InstanceType;
         /// <summary>
-        /// A list of KMS keys. Each element contains the following attributes:
+        /// A list of KMS keys.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEnterpriseInstancesInstanceResult> Instances;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of DMS Enterprise names.
+        /// (List) A list of DMS Enterprise names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? NetType;
         public readonly string? OutputFile;
         public readonly string? SearchKey;
         /// <summary>
-        /// The status of the database instance.
+        /// (String) The status of the database instance.
         /// </summary>
         public readonly string? Status;
         public readonly int? Tid;

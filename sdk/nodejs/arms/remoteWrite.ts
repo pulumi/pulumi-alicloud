@@ -124,7 +124,7 @@ export class RemoteWrite extends pulumi.CustomResource {
      */
     declare public readonly clusterId: pulumi.Output<string>;
     /**
-     * The name of the Remote Write configuration item.
+     * (String) The name of the Remote Write configuration item.
      */
     declare public /*out*/ readonly remoteWriteName: pulumi.Output<string>;
     /**
@@ -174,7 +174,7 @@ export interface RemoteWriteState {
      */
     clusterId?: pulumi.Input<string | undefined>;
     /**
-     * The name of the Remote Write configuration item.
+     * (String) The name of the Remote Write configuration item.
      */
     remoteWriteName?: pulumi.Input<string | undefined>;
     /**

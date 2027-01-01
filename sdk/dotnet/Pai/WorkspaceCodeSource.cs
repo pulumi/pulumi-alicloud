@@ -72,11 +72,17 @@ namespace Pulumi.AliCloud.Pai
     {
         /// <summary>
         /// Visibility of the code configuration, possible values:
-        /// - PRIVATE: In this workspace, it is only visible to you and the administrator.
-        /// - PUBLIC: In this workspace, it is visible to everyone.
+        /// - `PRIVATE`: In this workspace, it is only visible to you and the administrator.
+        /// - `PUBLIC`: In this workspace, it is visible to everyone.
         /// </summary>
         [Output("accessibility")]
         public Output<string> Accessibility { get; private set; } = null!;
+
+        /// <summary>
+        /// The clone type of the code. Defaults to `0`. Valid values:
+        /// </summary>
+        [Output("cloneType")]
+        public Output<int?> CloneType { get; private set; } = null!;
 
         /// <summary>
         /// Code repository branch.
@@ -109,7 +115,7 @@ namespace Pulumi.AliCloud.Pai
         public Output<string?> CodeRepoUserName { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -186,11 +192,17 @@ namespace Pulumi.AliCloud.Pai
     {
         /// <summary>
         /// Visibility of the code configuration, possible values:
-        /// - PRIVATE: In this workspace, it is only visible to you and the administrator.
-        /// - PUBLIC: In this workspace, it is visible to everyone.
+        /// - `PRIVATE`: In this workspace, it is only visible to you and the administrator.
+        /// - `PUBLIC`: In this workspace, it is visible to everyone.
         /// </summary>
         [Input("accessibility", required: true)]
         public Input<string> Accessibility { get; set; } = null!;
+
+        /// <summary>
+        /// The clone type of the code. Defaults to `0`. Valid values:
+        /// </summary>
+        [Input("cloneType")]
+        public Input<int>? CloneType { get; set; }
 
         /// <summary>
         /// Code repository branch.
@@ -256,11 +268,17 @@ namespace Pulumi.AliCloud.Pai
     {
         /// <summary>
         /// Visibility of the code configuration, possible values:
-        /// - PRIVATE: In this workspace, it is only visible to you and the administrator.
-        /// - PUBLIC: In this workspace, it is visible to everyone.
+        /// - `PRIVATE`: In this workspace, it is only visible to you and the administrator.
+        /// - `PUBLIC`: In this workspace, it is visible to everyone.
         /// </summary>
         [Input("accessibility")]
         public Input<string>? Accessibility { get; set; }
+
+        /// <summary>
+        /// The clone type of the code. Defaults to `0`. Valid values:
+        /// </summary>
+        [Input("cloneType")]
+        public Input<int>? CloneType { get; set; }
 
         /// <summary>
         /// Code repository branch.
@@ -293,7 +311,7 @@ namespace Pulumi.AliCloud.Pai
         public Input<string>? CodeRepoUserName { get; set; }
 
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }

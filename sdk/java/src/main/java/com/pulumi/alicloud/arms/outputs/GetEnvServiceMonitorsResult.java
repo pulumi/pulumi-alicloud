@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetEnvServiceMonitorsResult {
     /**
-     * @return The environment ID.
+     * @return (String) The environment ID.
      * 
      */
     private String environmentId;
@@ -26,13 +26,13 @@ public final class GetEnvServiceMonitorsResult {
     private String id;
     private List<String> ids;
     /**
-     * @return A list of ARMS Env Service Monitors. Each element contains the following attributes:
+     * @return A list of ARMS Env Service Monitors.
      * 
      */
     private List<GetEnvServiceMonitorsMonitor> monitors;
     private @Nullable String nameRegex;
     /**
-     * @return A list of ARMS Env Service Monitor names.
+     * @return (List) A list of ARMS Env Service Monitor names.
      * 
      */
     private List<String> names;
@@ -40,7 +40,7 @@ public final class GetEnvServiceMonitorsResult {
 
     private GetEnvServiceMonitorsResult() {}
     /**
-     * @return The environment ID.
+     * @return (String) The environment ID.
      * 
      */
     public String environmentId() {
@@ -57,7 +57,7 @@ public final class GetEnvServiceMonitorsResult {
         return this.ids;
     }
     /**
-     * @return A list of ARMS Env Service Monitors. Each element contains the following attributes:
+     * @return A list of ARMS Env Service Monitors.
      * 
      */
     public List<GetEnvServiceMonitorsMonitor> monitors() {
@@ -67,7 +67,7 @@ public final class GetEnvServiceMonitorsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of ARMS Env Service Monitor names.
+     * @return (List) A list of ARMS Env Service Monitor names.
      * 
      */
     public List<String> names() {

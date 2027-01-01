@@ -25,20 +25,34 @@ namespace Pulumi.AliCloud.Esa
     /// using System.Linq;
     /// using Pulumi;
     /// using AliCloud = Pulumi.AliCloud;
+    /// using Random = Pulumi.Random;
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var @default = AliCloud.Esa.GetSites.Invoke(new()
+    ///     var example = new AliCloud.Esa.RatePlanInstance("example", new()
     ///     {
-    ///         PlanSubscribeType = "enterpriseplan",
+    ///         Type = "NS",
+    ///         AutoRenew = false,
+    ///         Period = 1,
+    ///         PaymentType = "Subscription",
+    ///         Coverage = "overseas",
+    ///         AutoPay = true,
+    ///         PlanName = "high",
     ///     });
     /// 
-    ///     var example = new AliCloud.Esa.Site("example", new()
+    ///     var @default = new Random.Integer("default", new()
     ///     {
-    ///         SiteName = "compression.example.com",
-    ///         InstanceId = @default.Apply(@default =&gt; @default.Apply(getSitesResult =&gt; getSitesResult.Sites[0]?.InstanceId)),
-    ///         Coverage = "domestic",
+    ///         Min = 10000,
+    ///         Max = 99999,
+    ///     });
+    /// 
+    ///     var exampleSite = new AliCloud.Esa.Site("example", new()
+    ///     {
+    ///         SiteName = $"compression-{@default.Result}.com",
+    ///         InstanceId = example.Id,
+    ///         Coverage = "overseas",
     ///         AccessType = "NS",
+    ///         FlattenMode = "flatten_at_root",
     ///     });
     /// 
     ///     var defaultCompressionRule = new AliCloud.Esa.CompressionRule("default", new()
@@ -48,7 +62,7 @@ namespace Pulumi.AliCloud.Esa
     ///         Rule = "http.host eq \"video.example.com\"",
     ///         SiteVersion = 0,
     ///         RuleName = "rule_example",
-    ///         SiteId = example.Id,
+    ///         SiteId = exampleSite.Id,
     ///         Zstd = "off",
     ///         RuleEnable = "off",
     ///     });
@@ -76,7 +90,7 @@ namespace Pulumi.AliCloud.Esa
         public Output<string?> Brotli { get; private set; } = null!;
 
         /// <summary>
-        /// Config Id
+        /// (Int) Config Id
         /// </summary>
         [Output("configId")]
         public Output<int> ConfigId { get; private set; } = null!;
@@ -96,10 +110,10 @@ namespace Pulumi.AliCloud.Esa
         public Output<string?> Rule { get; private set; } = null!;
 
         /// <summary>
-        /// Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
+        /// Rule switch. When adding global configuration, this parameter does not need to be set. When the configuration leaves it out, the current server value is kept instead of sending an empty value, so an update never overwrites it with an invalid empty rule switch. Value range:
         /// </summary>
         [Output("ruleEnable")]
-        public Output<string?> RuleEnable { get; private set; } = null!;
+        public Output<string> RuleEnable { get; private set; } = null!;
 
         /// <summary>
         /// Rule name. When adding global configuration, this parameter does not need to be set.
@@ -120,7 +134,7 @@ namespace Pulumi.AliCloud.Esa
         public Output<string> SiteId { get; private set; } = null!;
 
         /// <summary>
-        /// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+        /// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `Version` 0.
         /// </summary>
         [Output("siteVersion")]
         public Output<int?> SiteVersion { get; private set; } = null!;
@@ -198,7 +212,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? Rule { get; set; }
 
         /// <summary>
-        /// Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
+        /// Rule switch. When adding global configuration, this parameter does not need to be set. When the configuration leaves it out, the current server value is kept instead of sending an empty value, so an update never overwrites it with an invalid empty rule switch. Value range:
         /// </summary>
         [Input("ruleEnable")]
         public Input<string>? RuleEnable { get; set; }
@@ -222,7 +236,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<string> SiteId { get; set; } = null!;
 
         /// <summary>
-        /// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+        /// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `Version` 0.
         /// </summary>
         [Input("siteVersion")]
         public Input<int>? SiteVersion { get; set; }
@@ -248,7 +262,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? Brotli { get; set; }
 
         /// <summary>
-        /// Config Id
+        /// (Int) Config Id
         /// </summary>
         [Input("configId")]
         public Input<int>? ConfigId { get; set; }
@@ -268,7 +282,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? Rule { get; set; }
 
         /// <summary>
-        /// Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
+        /// Rule switch. When adding global configuration, this parameter does not need to be set. When the configuration leaves it out, the current server value is kept instead of sending an empty value, so an update never overwrites it with an invalid empty rule switch. Value range:
         /// </summary>
         [Input("ruleEnable")]
         public Input<string>? RuleEnable { get; set; }
@@ -292,7 +306,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? SiteId { get; set; }
 
         /// <summary>
-        /// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+        /// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `Version` 0.
         /// </summary>
         [Input("siteVersion")]
         public Input<int>? SiteVersion { get; set; }

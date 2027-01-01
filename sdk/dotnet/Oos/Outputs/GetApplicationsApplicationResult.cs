@@ -14,31 +14,31 @@ namespace Pulumi.AliCloud.Oos.Outputs
     public sealed class GetApplicationsApplicationResult
     {
         /// <summary>
-        /// The name of the application.
+        /// (String) The name of the application.
         /// </summary>
         public readonly string ApplicationName;
         /// <summary>
-        /// The Created time of the application.
+        /// (String) The Created time of the application.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// Application group description information.
+        /// (String) Application group description information.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of the Application. The value is formate as &lt;application_name&gt;.
+        /// (String) The ID of the Application. The value is formate as `&lt;application_name&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ID of the resource group.
+        /// (String) The ID of the resource group.
         /// </summary>
         public readonly string ResourceGroupId;
         /// <summary>
-        /// The tag of the resource.
+        /// A mapping of tags to assign to the resource.
         /// </summary>
         public readonly ImmutableDictionary<string, string> Tags;
         /// <summary>
-        /// The Updated time of the application.
+        /// (String) The Updated time of the application.
         /// </summary>
         public readonly string UpdateTime;
 

@@ -7,7 +7,7 @@ import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
 /**
- * > **NOTE:** This resource has been deprecated from v1.3.2. Please use the datasource `alicloud.dns.getRecords` instead.
+ * > **DEPRECATED:** This data source has been deprecated from v1.3.2. Please use the data source `alicloud.dns.getRecords` instead.
  */
 export function getDomainRecords(args: GetDomainRecordsArgs, opts?: pulumi.InvokeOptions): Promise<GetDomainRecordsResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -28,14 +28,41 @@ export function getDomainRecords(args: GetDomainRecordsArgs, opts?: pulumi.Invok
  * A collection of arguments for invoking getDomainRecords.
  */
 export interface GetDomainRecordsArgs {
+    /**
+     * The domain name associated with the records.
+     */
     domainName: string;
+    /**
+     * A regex string to filter results by host record.
+     */
     hostRecordRegex?: string;
+    /**
+     * A list of record IDs.
+     */
     ids?: string[];
+    /**
+     * Whether the record is locked.
+     */
     isLocked?: boolean;
+    /**
+     * The ISP line of the record.
+     */
     line?: string;
+    /**
+     * File name where to save data source results (after running `pulumi preview`).
+     */
     outputFile?: string;
+    /**
+     * The status of the record. Valid values: `enable` and `disable`.
+     */
     status?: string;
+    /**
+     * The type of the domain record. Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `CAA`, `REDIRECT_URL` and `FORWORD_URL`.
+     */
     type?: string;
+    /**
+     * A regex string to filter results by record value.
+     */
     valueRegex?: string;
 }
 
@@ -43,6 +70,9 @@ export interface GetDomainRecordsArgs {
  * A collection of values returned by getDomainRecords.
  */
 export interface GetDomainRecordsResult {
+    /**
+     * (String) The domain name associated with the record.
+     */
     readonly domainName: string;
     readonly hostRecordRegex?: string;
     /**
@@ -51,16 +81,31 @@ export interface GetDomainRecordsResult {
     readonly id: string;
     readonly ids: string[];
     readonly isLocked?: boolean;
+    /**
+     * (String) The ISP line of the record.
+     */
     readonly line?: string;
     readonly outputFile?: string;
+    /**
+     * A list of records.
+     */
     readonly records: outputs.dns.GetDomainRecordsRecord[];
+    /**
+     * (String) The status of the record.
+     */
     readonly status?: string;
+    /**
+     * (String) The type of the record.
+     */
     readonly type?: string;
+    /**
+     * (List) A list of record URLs.
+     */
     readonly urls: string[];
     readonly valueRegex?: string;
 }
 /**
- * > **NOTE:** This resource has been deprecated from v1.3.2. Please use the datasource `alicloud.dns.getRecords` instead.
+ * > **DEPRECATED:** This data source has been deprecated from v1.3.2. Please use the data source `alicloud.dns.getRecords` instead.
  */
 export function getDomainRecordsOutput(args: GetDomainRecordsOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetDomainRecordsResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -81,13 +126,40 @@ export function getDomainRecordsOutput(args: GetDomainRecordsOutputArgs, opts?: 
  * A collection of arguments for invoking getDomainRecords.
  */
 export interface GetDomainRecordsOutputArgs {
+    /**
+     * The domain name associated with the records.
+     */
     domainName: pulumi.Input<string>;
+    /**
+     * A regex string to filter results by host record.
+     */
     hostRecordRegex?: pulumi.Input<string | undefined>;
+    /**
+     * A list of record IDs.
+     */
     ids?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Whether the record is locked.
+     */
     isLocked?: pulumi.Input<boolean | undefined>;
+    /**
+     * The ISP line of the record.
+     */
     line?: pulumi.Input<string | undefined>;
+    /**
+     * File name where to save data source results (after running `pulumi preview`).
+     */
     outputFile?: pulumi.Input<string | undefined>;
+    /**
+     * The status of the record. Valid values: `enable` and `disable`.
+     */
     status?: pulumi.Input<string | undefined>;
+    /**
+     * The type of the domain record. Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `CAA`, `REDIRECT_URL` and `FORWORD_URL`.
+     */
     type?: pulumi.Input<string | undefined>;
+    /**
+     * A regex string to filter results by record value.
+     */
     valueRegex?: pulumi.Input<string | undefined>;
 }

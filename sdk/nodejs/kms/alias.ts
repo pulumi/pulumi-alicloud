@@ -13,6 +13,8 @@ import * as utilities from "../utilities";
  *
  * Basic Usage
  *
+ * This example creates both a key and its alias and requires an available default customer-managed key slot in the provider region. To add only an alias to a key you already manage, omit the key resource and set `keyId` to that key's ID.
+ *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
  * import * as alicloud from "@pulumi/alicloud";
@@ -74,7 +76,7 @@ export class Alias extends pulumi.CustomResource {
     }
 
     /**
-     * The alias of CMK. `Encrypt`、`GenerateDataKey`、`DescribeKey` can be called using aliases. Length of characters other than prefixes: minimum length of 1 character and maximum length of 255 characters. Must contain prefix `alias/`.
+     * The alias of CMK. `Encrypt`、`GenerateDataKey`、`DescribeKey` can be called using aliases. Length of characters other than prefixes: minimum length of 1 character and maximum length of 255 characters. Must start with `alias/` and contain only letters, digits, underscores (_), hyphens (-), and forward slashes (/). The `alias/acs` prefix is reserved for service keys and cannot be used for a custom alias.
      */
     declare public readonly aliasName: pulumi.Output<string>;
     /**
@@ -124,7 +126,7 @@ export class Alias extends pulumi.CustomResource {
  */
 export interface AliasState {
     /**
-     * The alias of CMK. `Encrypt`、`GenerateDataKey`、`DescribeKey` can be called using aliases. Length of characters other than prefixes: minimum length of 1 character and maximum length of 255 characters. Must contain prefix `alias/`.
+     * The alias of CMK. `Encrypt`、`GenerateDataKey`、`DescribeKey` can be called using aliases. Length of characters other than prefixes: minimum length of 1 character and maximum length of 255 characters. Must start with `alias/` and contain only letters, digits, underscores (_), hyphens (-), and forward slashes (/). The `alias/acs` prefix is reserved for service keys and cannot be used for a custom alias.
      */
     aliasName?: pulumi.Input<string | undefined>;
     /**
@@ -144,7 +146,7 @@ export interface AliasState {
  */
 export interface AliasArgs {
     /**
-     * The alias of CMK. `Encrypt`、`GenerateDataKey`、`DescribeKey` can be called using aliases. Length of characters other than prefixes: minimum length of 1 character and maximum length of 255 characters. Must contain prefix `alias/`.
+     * The alias of CMK. `Encrypt`、`GenerateDataKey`、`DescribeKey` can be called using aliases. Length of characters other than prefixes: minimum length of 1 character and maximum length of 255 characters. Must start with `alias/` and contain only letters, digits, underscores (_), hyphens (-), and forward slashes (/). The `alias/acs` prefix is reserved for service keys and cannot be used for a custom alias.
      */
     aliasName: pulumi.Input<string>;
     /**

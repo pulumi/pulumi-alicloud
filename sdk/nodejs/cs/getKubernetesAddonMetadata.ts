@@ -7,7 +7,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides metadata of kubernetes cluster addons.
  *
- * > **NOTE:** Available in 1.166.0+.
+ * > **NOTE:** Available since v1.166.0.
  *
  * ## Example Usage
  *
@@ -90,7 +90,7 @@ export interface GetKubernetesAddonMetadataArgs {
 export interface GetKubernetesAddonMetadataResult {
     readonly clusterId: string;
     /**
-     * The addon configuration that can be customized. The returned format is the standard json schema. If return empty, it means that the addon does not support custom configuration yet.
+     * (String) The addon configuration that can be customized. The returned format is the standard json schema. If return empty, it means that the addon does not support custom configuration yet.
      */
     readonly configSchema: string;
     /**
@@ -103,7 +103,7 @@ export interface GetKubernetesAddonMetadataResult {
 /**
  * This data source provides metadata of kubernetes cluster addons.
  *
- * > **NOTE:** Available in 1.166.0+.
+ * > **NOTE:** Available since v1.166.0.
  *
  * ## Example Usage
  *

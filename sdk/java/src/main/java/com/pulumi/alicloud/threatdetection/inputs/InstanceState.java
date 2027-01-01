@@ -78,14 +78,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -113,8 +113,6 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * Cloud honeypot. Value:
-     * - 1: Yes.
-     * - 2: No.
      * 
      */
     @Import(name="honeypotSwitch")
@@ -122,8 +120,6 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return Cloud honeypot. Value:
-     * - 1: Yes.
-     * - 2: No.
      * 
      */
     public Optional<Output<String>> honeypotSwitch() {
@@ -132,8 +128,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * Change configuration type, value
-     * - Upgrade: Upgrade.
-     * - Downgrade: Downgrade.
+     * - `Upgrade`: Upgrade.
+     * - `Downgrade`: Downgrade.
      * 
      */
     @Import(name="modifyType")
@@ -141,8 +137,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return Change configuration type, value
-     * - Upgrade: Upgrade.
-     * - Downgrade: Downgrade.
+     * - `Upgrade`: Upgrade.
+     * - `Downgrade`: Downgrade.
      * 
      */
     public Optional<Output<String>> modifyType() {
@@ -150,14 +146,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The payment type of the resource
+     * The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
      * 
      */
     @Import(name="paymentType")
     private @Nullable Output<String> paymentType;
 
     /**
-     * @return The payment type of the resource
+     * @return The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
      * 
      */
     public Optional<Output<String>> paymentType() {
@@ -242,6 +238,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
      * - `CTDR_STORAGE`: Log Management Module.
      * - `ANTI_RANSOMWARE`: Anti-Ransomware Management.
      * - Value: `0` means off, `1` means on
+     * 
      * &gt; **NOTE:** Field `postPayModuleSwitch` has been deprecated from provider version 1.269.0. New field `postPayModuleSwitchObj` instead.
      * 
      * @deprecated Field `postPayModuleSwitch` has been deprecated from provider version 1.269.0. New field `postPayModuleSwitchObj` instead.
@@ -265,6 +262,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
      * - `CTDR_STORAGE`: Log Management Module.
      * - `ANTI_RANSOMWARE`: Anti-Ransomware Management.
      * - Value: `0` means off, `1` means on
+     * 
      * &gt; **NOTE:** Field `postPayModuleSwitch` has been deprecated from provider version 1.269.0. New field `postPayModuleSwitchObj` instead.
      * 
      * @deprecated Field `postPayModuleSwitch` has been deprecated from provider version 1.269.0. New field `postPayModuleSwitchObj` instead.
@@ -326,8 +324,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * Automatic renewal period unit, value:
-     * - M: month.
-     * - Y: years.
+     * - `M`: month.
+     * - `Y`: years.
      * 
      * &gt; **NOTE:**  Must be set when RenewalStatus = AutoRenewal.
      * 
@@ -337,8 +335,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return Automatic renewal period unit, value:
-     * - M: month.
-     * - Y: years.
+     * - `M`: month.
+     * - `Y`: years.
      * 
      * &gt; **NOTE:**  Must be set when RenewalStatus = AutoRenewal.
      * 
@@ -349,8 +347,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * Automatic renewal status, value:
-     * - AutoRenewal: automatic renewal.
-     * - ManualRenewal: manual renewal.
+     * - `AutoRenewal`: automatic renewal.
+     * - `ManualRenewal`: manual renewal.
      * 
      * Default ManualRenewal.
      * 
@@ -360,8 +358,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return Automatic renewal status, value:
-     * - AutoRenewal: automatic renewal.
-     * - ManualRenewal: manual renewal.
+     * - `AutoRenewal`: automatic renewal.
+     * - `ManualRenewal`: manual renewal.
      * 
      * Default ManualRenewal.
      * 
@@ -410,8 +408,6 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * Cloud platform configuration check switch. Value:
-     * - 0: No.
-     * - 1: Yes.
      * 
      */
     @Import(name="sasCspmSwitch")
@@ -419,8 +415,6 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return Cloud platform configuration check switch. Value:
-     * - 0: No.
-     * - 1: Yes.
      * 
      */
     public Optional<Output<String>> sasCspmSwitch() {
@@ -466,14 +460,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Malicious file detection SDK.
+     * Malicious file detection SDK. Valid values: `0`, `1`.
      * 
      */
     @Import(name="sasSdkSwitch")
     private @Nullable Output<String> sasSdkSwitch;
 
     /**
-     * @return Malicious file detection SDK.
+     * @return Malicious file detection SDK. Valid values: `0`, `1`.
      * 
      */
     public Optional<Output<String>> sasSdkSwitch() {
@@ -501,8 +495,6 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * Web tamper-proof switch. Value:
-     * - 0: No.
-     * - 1: Yes.
      * 
      */
     @Import(name="sasWebguardBoolean")
@@ -510,8 +502,6 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return Web tamper-proof switch. Value:
-     * - 0: No.
-     * - 1: Yes.
      * 
      */
     public Optional<Output<String>> sasWebguardBoolean() {
@@ -538,14 +528,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The resource attribute field representing the resource status.
+     * (String) The resource attribute field representing the resource status.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The resource attribute field representing the resource status.
+     * @return (String) The resource attribute field representing the resource status.
      * 
      */
     public Optional<Output<String>> status() {
@@ -554,8 +544,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * The subscription type. Value:
-     * - Subscription: Prepaid.
-     * - PayAsYouGo: Post-paid.
+     * - `Subscription`: Prepaid.
+     * - `PayAsYouGo`: Post-paid.
      * 
      */
     @Import(name="subscriptionType")
@@ -563,8 +553,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return The subscription type. Value:
-     * - Subscription: Prepaid.
-     * - PayAsYouGo: Post-paid.
+     * - `Subscription`: Prepaid.
+     * - `PayAsYouGo`: Post-paid.
      * 
      */
     public Optional<Output<String>> subscriptionType() {
@@ -630,8 +620,6 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * Threat analysis. Value:
-     * - 0: No.
-     * - 1: Yes.
      * 
      */
     @Import(name="threatAnalysisSwitch")
@@ -639,8 +627,6 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return Threat analysis. Value:
-     * - 0: No.
-     * - 1: Yes.
      * 
      */
     public Optional<Output<String>> threatAnalysisSwitch() {
@@ -649,8 +635,6 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * Threat analysis and response switch (new), values:
-     * - 0: No
-     * - 1: Yes
      * 
      */
     @Import(name="threatAnalysisSwitch1")
@@ -658,8 +642,6 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return Threat analysis and response switch (new), values:
-     * - 0: No
-     * - 1: Yes
      * 
      */
     public Optional<Output<String>> threatAnalysisSwitch1() {
@@ -683,11 +665,6 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * Select the security center version. Value:
-     * - level7: Antivirus Edition.
-     * - level3: Premium version.
-     * - level2: Enterprise Edition.
-     * - level8: Ultimate.
-     * - level10: Purchase value-added services only.
      * 
      */
     @Import(name="versionCode")
@@ -695,11 +672,6 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return Select the security center version. Value:
-     * - level7: Antivirus Edition.
-     * - level3: Premium version.
-     * - level2: Enterprise Edition.
-     * - level8: Ultimate.
-     * - level10: Purchase value-added services only.
      * 
      */
     public Optional<Output<String>> versionCode() {
@@ -727,10 +699,6 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * Vulnerability fix switch. Value:
-     * - 0: No.
-     * - 1: Yes.
-     * 
-     * &gt; **NOTE:**  When the value of versionCode is level7 or level10, the purchase is allowed. Other versions do not need to be purchased separately.
      * 
      */
     @Import(name="vulSwitch")
@@ -738,10 +706,6 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return Vulnerability fix switch. Value:
-     * - 0: No.
-     * - 1: Yes.
-     * 
-     * &gt; **NOTE:**  When the value of versionCode is level7 or level10, the purchase is allowed. Other versions do not need to be purchased separately.
      * 
      */
     public Optional<Output<String>> vulSwitch() {
@@ -887,7 +851,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 
@@ -898,7 +862,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 
@@ -934,8 +898,6 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param honeypotSwitch Cloud honeypot. Value:
-         * - 1: Yes.
-         * - 2: No.
          * 
          * @return builder
          * 
@@ -947,8 +909,6 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param honeypotSwitch Cloud honeypot. Value:
-         * - 1: Yes.
-         * - 2: No.
          * 
          * @return builder
          * 
@@ -959,8 +919,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param modifyType Change configuration type, value
-         * - Upgrade: Upgrade.
-         * - Downgrade: Downgrade.
+         * - `Upgrade`: Upgrade.
+         * - `Downgrade`: Downgrade.
          * 
          * @return builder
          * 
@@ -972,8 +932,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param modifyType Change configuration type, value
-         * - Upgrade: Upgrade.
-         * - Downgrade: Downgrade.
+         * - `Upgrade`: Upgrade.
+         * - `Downgrade`: Downgrade.
          * 
          * @return builder
          * 
@@ -983,7 +943,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param paymentType The payment type of the resource
+         * @param paymentType The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
          * 
          * @return builder
          * 
@@ -994,7 +954,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param paymentType The payment type of the resource
+         * @param paymentType The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
          * 
          * @return builder
          * 
@@ -1105,6 +1065,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
          * - `CTDR_STORAGE`: Log Management Module.
          * - `ANTI_RANSOMWARE`: Anti-Ransomware Management.
          * - Value: `0` means off, `1` means on
+         * 
          * &gt; **NOTE:** Field `postPayModuleSwitch` has been deprecated from provider version 1.269.0. New field `postPayModuleSwitchObj` instead.
          * 
          * @return builder
@@ -1132,6 +1093,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
          * - `CTDR_STORAGE`: Log Management Module.
          * - `ANTI_RANSOMWARE`: Anti-Ransomware Management.
          * - Value: `0` means off, `1` means on
+         * 
          * &gt; **NOTE:** Field `postPayModuleSwitch` has been deprecated from provider version 1.269.0. New field `postPayModuleSwitchObj` instead.
          * 
          * @return builder
@@ -1213,8 +1175,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param renewalPeriodUnit Automatic renewal period unit, value:
-         * - M: month.
-         * - Y: years.
+         * - `M`: month.
+         * - `Y`: years.
          * 
          * &gt; **NOTE:**  Must be set when RenewalStatus = AutoRenewal.
          * 
@@ -1228,8 +1190,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param renewalPeriodUnit Automatic renewal period unit, value:
-         * - M: month.
-         * - Y: years.
+         * - `M`: month.
+         * - `Y`: years.
          * 
          * &gt; **NOTE:**  Must be set when RenewalStatus = AutoRenewal.
          * 
@@ -1242,8 +1204,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param renewalStatus Automatic renewal status, value:
-         * - AutoRenewal: automatic renewal.
-         * - ManualRenewal: manual renewal.
+         * - `AutoRenewal`: automatic renewal.
+         * - `ManualRenewal`: manual renewal.
          * 
          * Default ManualRenewal.
          * 
@@ -1257,8 +1219,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param renewalStatus Automatic renewal status, value:
-         * - AutoRenewal: automatic renewal.
-         * - ManualRenewal: manual renewal.
+         * - `AutoRenewal`: automatic renewal.
+         * - `ManualRenewal`: manual renewal.
          * 
          * Default ManualRenewal.
          * 
@@ -1321,8 +1283,6 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param sasCspmSwitch Cloud platform configuration check switch. Value:
-         * - 0: No.
-         * - 1: Yes.
          * 
          * @return builder
          * 
@@ -1334,8 +1294,6 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param sasCspmSwitch Cloud platform configuration check switch. Value:
-         * - 0: No.
-         * - 1: Yes.
          * 
          * @return builder
          * 
@@ -1395,7 +1353,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sasSdkSwitch Malicious file detection SDK.
+         * @param sasSdkSwitch Malicious file detection SDK. Valid values: `0`, `1`.
          * 
          * @return builder
          * 
@@ -1406,7 +1364,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sasSdkSwitch Malicious file detection SDK.
+         * @param sasSdkSwitch Malicious file detection SDK. Valid values: `0`, `1`.
          * 
          * @return builder
          * 
@@ -1442,8 +1400,6 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param sasWebguardBoolean Web tamper-proof switch. Value:
-         * - 0: No.
-         * - 1: Yes.
          * 
          * @return builder
          * 
@@ -1455,8 +1411,6 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param sasWebguardBoolean Web tamper-proof switch. Value:
-         * - 0: No.
-         * - 1: Yes.
          * 
          * @return builder
          * 
@@ -1491,7 +1445,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The resource attribute field representing the resource status.
+         * @param status (String) The resource attribute field representing the resource status.
          * 
          * @return builder
          * 
@@ -1502,7 +1456,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The resource attribute field representing the resource status.
+         * @param status (String) The resource attribute field representing the resource status.
          * 
          * @return builder
          * 
@@ -1513,8 +1467,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param subscriptionType The subscription type. Value:
-         * - Subscription: Prepaid.
-         * - PayAsYouGo: Post-paid.
+         * - `Subscription`: Prepaid.
+         * - `PayAsYouGo`: Post-paid.
          * 
          * @return builder
          * 
@@ -1526,8 +1480,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param subscriptionType The subscription type. Value:
-         * - Subscription: Prepaid.
-         * - PayAsYouGo: Post-paid.
+         * - `Subscription`: Prepaid.
+         * - `PayAsYouGo`: Post-paid.
          * 
          * @return builder
          * 
@@ -1613,8 +1567,6 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param threatAnalysisSwitch Threat analysis. Value:
-         * - 0: No.
-         * - 1: Yes.
          * 
          * @return builder
          * 
@@ -1626,8 +1578,6 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param threatAnalysisSwitch Threat analysis. Value:
-         * - 0: No.
-         * - 1: Yes.
          * 
          * @return builder
          * 
@@ -1638,8 +1588,6 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param threatAnalysisSwitch1 Threat analysis and response switch (new), values:
-         * - 0: No
-         * - 1: Yes
          * 
          * @return builder
          * 
@@ -1651,8 +1599,6 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param threatAnalysisSwitch1 Threat analysis and response switch (new), values:
-         * - 0: No
-         * - 1: Yes
          * 
          * @return builder
          * 
@@ -1684,11 +1630,6 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param versionCode Select the security center version. Value:
-         * - level7: Antivirus Edition.
-         * - level3: Premium version.
-         * - level2: Enterprise Edition.
-         * - level8: Ultimate.
-         * - level10: Purchase value-added services only.
          * 
          * @return builder
          * 
@@ -1700,11 +1641,6 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param versionCode Select the security center version. Value:
-         * - level7: Antivirus Edition.
-         * - level3: Premium version.
-         * - level2: Enterprise Edition.
-         * - level8: Ultimate.
-         * - level10: Purchase value-added services only.
          * 
          * @return builder
          * 
@@ -1740,10 +1676,6 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param vulSwitch Vulnerability fix switch. Value:
-         * - 0: No.
-         * - 1: Yes.
-         * 
-         * &gt; **NOTE:**  When the value of versionCode is level7 or level10, the purchase is allowed. Other versions do not need to be purchased separately.
          * 
          * @return builder
          * 
@@ -1755,10 +1687,6 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param vulSwitch Vulnerability fix switch. Value:
-         * - 0: No.
-         * - 1: Yes.
-         * 
-         * &gt; **NOTE:**  When the value of versionCode is level7 or level10, the purchase is allowed. Other versions do not need to be purchased separately.
          * 
          * @return builder
          * 

@@ -23,24 +23,24 @@ public final class GetRegistryEnterpriseInstancesResult {
      */
     private String id;
     /**
-     * @return A list of matched Container Registry Enterprise Edition instances. Its element is an instance uuid.
+     * @return (List) A list of matched Container Registry Enterprise Edition instances. Its element is an instance uuid.
      * 
      */
     private List<String> ids;
     /**
-     * @return A list of matched Container Registry Enterprise Editioninstances. Each element contains the following attributes:
+     * @return A list of matched Container Registry Enterprise Editioninstances.
      * 
      */
     private List<GetRegistryEnterpriseInstancesInstance> instances;
     private @Nullable String nameRegex;
     /**
-     * @return A list of instance names.
+     * @return (List) A list of instance names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return (Available since v1.288.0) A mapping of tags assigned to the instance.
+     * @return (Map, Available since v1.288.0) A mapping of tags assigned to the instance.
      * 
      */
     private @Nullable Map<String,String> tags;
@@ -57,14 +57,14 @@ public final class GetRegistryEnterpriseInstancesResult {
         return this.id;
     }
     /**
-     * @return A list of matched Container Registry Enterprise Edition instances. Its element is an instance uuid.
+     * @return (List) A list of matched Container Registry Enterprise Edition instances. Its element is an instance uuid.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return A list of matched Container Registry Enterprise Editioninstances. Each element contains the following attributes:
+     * @return A list of matched Container Registry Enterprise Editioninstances.
      * 
      */
     public List<GetRegistryEnterpriseInstancesInstance> instances() {
@@ -74,7 +74,7 @@ public final class GetRegistryEnterpriseInstancesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of instance names.
+     * @return (List) A list of instance names.
      * 
      */
     public List<String> names() {
@@ -84,7 +84,7 @@ public final class GetRegistryEnterpriseInstancesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return (Available since v1.288.0) A mapping of tags assigned to the instance.
+     * @return (Map, Available since v1.288.0) A mapping of tags assigned to the instance.
      * 
      */
     public Map<String,String> tags() {

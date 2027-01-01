@@ -15,7 +15,7 @@ import (
 //
 // For information about Threat Detection Log Shipper and how to use it, see [What is Log Shipper](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-modifyopenlogshipper).
 //
-// > **NOTE:** Available in v1.195.0+.
+// > **NOTE:** Available since v1.195.0+.
 //
 // ## Example Usage
 //
@@ -64,20 +64,20 @@ type GetLogShipperArgs struct {
 
 // A collection of values returned by getLogShipper.
 type GetLogShipperResult struct {
-	// Log Analysis Service authorization status.
+	// (String) Log Analysis Service authorization status.
 	AuthStatus string `pulumi:"authStatus"`
-	// Cloud Security Center purchase status.
+	// (String) Cloud Security Center purchase status.
 	BuyStatus string  `pulumi:"buyStatus"`
 	Enable    *string `pulumi:"enable"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// Log analysis shipping activation status.
+	// (String) Log analysis shipping activation status.
 	OpenStatus string `pulumi:"openStatus"`
-	// Log analysis project status.
+	// (String) Log analysis project status.
 	SlsProjectStatus string `pulumi:"slsProjectStatus"`
-	// Log Analysis Service is activated.
+	// (String) Log Analysis Service is activated.
 	SlsServiceStatus string `pulumi:"slsServiceStatus"`
-	// The current service enable status.
+	// (String) The current service enable status.
 	Status string `pulumi:"status"`
 }
 
@@ -113,12 +113,12 @@ func (o GetLogShipperResultOutput) ToGetLogShipperResultOutputWithContext(ctx co
 	return o
 }
 
-// Log Analysis Service authorization status.
+// (String) Log Analysis Service authorization status.
 func (o GetLogShipperResultOutput) AuthStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLogShipperResult) string { return v.AuthStatus }).(pulumi.StringOutput)
 }
 
-// Cloud Security Center purchase status.
+// (String) Cloud Security Center purchase status.
 func (o GetLogShipperResultOutput) BuyStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLogShipperResult) string { return v.BuyStatus }).(pulumi.StringOutput)
 }
@@ -132,22 +132,22 @@ func (o GetLogShipperResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLogShipperResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Log analysis shipping activation status.
+// (String) Log analysis shipping activation status.
 func (o GetLogShipperResultOutput) OpenStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLogShipperResult) string { return v.OpenStatus }).(pulumi.StringOutput)
 }
 
-// Log analysis project status.
+// (String) Log analysis project status.
 func (o GetLogShipperResultOutput) SlsProjectStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLogShipperResult) string { return v.SlsProjectStatus }).(pulumi.StringOutput)
 }
 
-// Log Analysis Service is activated.
+// (String) Log Analysis Service is activated.
 func (o GetLogShipperResultOutput) SlsServiceStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLogShipperResult) string { return v.SlsServiceStatus }).(pulumi.StringOutput)
 }
 
-// The current service enable status.
+// (String) The current service enable status.
 func (o GetLogShipperResultOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLogShipperResult) string { return v.Status }).(pulumi.StringOutput)
 }

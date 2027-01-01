@@ -185,7 +185,15 @@ public class HttpApi extends com.pulumi.resources.CustomResource {
         return this.httpApiName;
     }
     /**
-     * AI model category
+     * The AI model category. Only applicable when `type` is `LLM`; it is not required for other API types. Supported values:
+     * - `Text`: Text generation.
+     * - `Image`: Image generation.
+     * - `Audio`: Audio processing.
+     * - `Video`: Video generation.
+     * - `MultiModal`: Multimodal.
+     * - `Embedding`: Vector embedding.
+     * - `Rerank`: Reranking.
+     * - `Others`: Others.
      * 
      * &gt; **NOTE:** This parameter is immutable. Changing it after creation has no effect.
      * 
@@ -194,7 +202,15 @@ public class HttpApi extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ String> modelCategory;
 
     /**
-     * @return AI model category
+     * @return The AI model category. Only applicable when `type` is `LLM`; it is not required for other API types. Supported values:
+     * - `Text`: Text generation.
+     * - `Image`: Image generation.
+     * - `Audio`: Audio processing.
+     * - `Video`: Video generation.
+     * - `MultiModal`: Multimodal.
+     * - `Embedding`: Vector embedding.
+     * - `Rerank`: Reranking.
+     * - `Others`: Others.
      * 
      * &gt; **NOTE:** This parameter is immutable. Changing it after creation has no effect.
      * 

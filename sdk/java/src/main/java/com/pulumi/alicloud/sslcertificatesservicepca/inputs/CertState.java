@@ -127,7 +127,7 @@ public final class CertState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Country code of the organization associated with the subordinate CA certificate that issued this certificate.&#92;
+     * Country code of the organization associated with the subordinate CA certificate that issued this certificate.
      * For the meanings of different country codes, see the **International Codes** section in [Manage Company Information](https://help.aliyun.com/document_detail/198289.html).
      * 
      */
@@ -135,7 +135,7 @@ public final class CertState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> countryCode;
 
     /**
-     * @return Country code of the organization associated with the subordinate CA certificate that issued this certificate.&#92;
+     * @return Country code of the organization associated with the subordinate CA certificate that issued this certificate.
      * For the meanings of different country codes, see the **International Codes** section in [Manage Company Information](https://help.aliyun.com/document_detail/198289.html).
      * 
      */
@@ -162,10 +162,12 @@ public final class CertState extends com.pulumi.resources.ResourceArgs {
      * Validity period of the client certificate, in days.
      * 
      * The `days`, `beforeTime`, and `afterTime` parameters cannot all be empty. Additionally, `beforeTime` and `afterTime` must either both be set or both remain unset. The specific rules are as follows:
+     * 
      * - If you set the `days` parameter, you may optionally also set `beforeTime` and `afterTime`.
      * - If you do not set the `days` parameter, you must set both `beforeTime` and `afterTime`.
      * 
      * &gt; **NOTE:** - If you set `days`, `beforeTime`, and `afterTime` simultaneously, the validity period of the client certificate is determined by the value of `days`.
+     * 
      * - The validity period of the client certificate cannot exceed that of the issuing subordinate CA certificate. You can call [DescribeCACertificate](https://help.aliyun.com/document_detail/465954.html) to check the validity period of the subordinate CA certificate.
      * 
      */
@@ -176,10 +178,12 @@ public final class CertState extends com.pulumi.resources.ResourceArgs {
      * @return Validity period of the client certificate, in days.
      * 
      * The `days`, `beforeTime`, and `afterTime` parameters cannot all be empty. Additionally, `beforeTime` and `afterTime` must either both be set or both remain unset. The specific rules are as follows:
+     * 
      * - If you set the `days` parameter, you may optionally also set `beforeTime` and `afterTime`.
      * - If you do not set the `days` parameter, you must set both `beforeTime` and `afterTime`.
      * 
      * &gt; **NOTE:** - If you set `days`, `beforeTime`, and `afterTime` simultaneously, the validity period of the client certificate is determined by the value of `days`.
+     * 
      * - The validity period of the client certificate cannot exceed that of the issuing subordinate CA certificate. You can call [DescribeCACertificate](https://help.aliyun.com/document_detail/465954.html) to check the validity period of the subordinate CA certificate.
      * 
      */
@@ -269,14 +273,14 @@ public final class CertState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Department name. Default: Aliyun CDN.
+     * Department name. Default: `Aliyun` CDN.
      * 
      */
     @Import(name="organizationUnit")
     private @Nullable Output<String> organizationUnit;
 
     /**
-     * @return Department name. Default: Aliyun CDN.
+     * @return Department name. Default: `Aliyun` CDN.
      * 
      */
     public Optional<Output<String>> organizationUnit() {
@@ -365,8 +369,9 @@ public final class CertState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the certificate. Valid values:
+     * The status of the certificate. Valid values: `ISSUE`, `PENDING`, `REVOKE`.
      * - `REVOKE`: indicates that the certificate has been revoked.
+     * 
      * &gt; **NOTE:** If you want to destroy `alicloud.sslcertificatesservicepcacert.SslCertificatesServicePcaCert`, `status` must be set to `REVOKE`
      * 
      */
@@ -374,8 +379,9 @@ public final class CertState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the certificate. Valid values:
+     * @return The status of the certificate. Valid values: `ISSUE`, `PENDING`, `REVOKE`.
      * - `REVOKE`: indicates that the certificate has been revoked.
+     * 
      * &gt; **NOTE:** If you want to destroy `alicloud.sslcertificatesservicepcacert.SslCertificatesServicePcaCert`, `status` must be set to `REVOKE`
      * 
      */
@@ -618,7 +624,7 @@ public final class CertState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param countryCode Country code of the organization associated with the subordinate CA certificate that issued this certificate.&#92;
+         * @param countryCode Country code of the organization associated with the subordinate CA certificate that issued this certificate.
          * For the meanings of different country codes, see the **International Codes** section in [Manage Company Information](https://help.aliyun.com/document_detail/198289.html).
          * 
          * @return builder
@@ -630,7 +636,7 @@ public final class CertState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param countryCode Country code of the organization associated with the subordinate CA certificate that issued this certificate.&#92;
+         * @param countryCode Country code of the organization associated with the subordinate CA certificate that issued this certificate.
          * For the meanings of different country codes, see the **International Codes** section in [Manage Company Information](https://help.aliyun.com/document_detail/198289.html).
          * 
          * @return builder
@@ -665,10 +671,12 @@ public final class CertState extends com.pulumi.resources.ResourceArgs {
          * @param days Validity period of the client certificate, in days.
          * 
          * The `days`, `beforeTime`, and `afterTime` parameters cannot all be empty. Additionally, `beforeTime` and `afterTime` must either both be set or both remain unset. The specific rules are as follows:
+         * 
          * - If you set the `days` parameter, you may optionally also set `beforeTime` and `afterTime`.
          * - If you do not set the `days` parameter, you must set both `beforeTime` and `afterTime`.
          * 
          * &gt; **NOTE:** - If you set `days`, `beforeTime`, and `afterTime` simultaneously, the validity period of the client certificate is determined by the value of `days`.
+         * 
          * - The validity period of the client certificate cannot exceed that of the issuing subordinate CA certificate. You can call [DescribeCACertificate](https://help.aliyun.com/document_detail/465954.html) to check the validity period of the subordinate CA certificate.
          * 
          * @return builder
@@ -683,10 +691,12 @@ public final class CertState extends com.pulumi.resources.ResourceArgs {
          * @param days Validity period of the client certificate, in days.
          * 
          * The `days`, `beforeTime`, and `afterTime` parameters cannot all be empty. Additionally, `beforeTime` and `afterTime` must either both be set or both remain unset. The specific rules are as follows:
+         * 
          * - If you set the `days` parameter, you may optionally also set `beforeTime` and `afterTime`.
          * - If you do not set the `days` parameter, you must set both `beforeTime` and `afterTime`.
          * 
          * &gt; **NOTE:** - If you set `days`, `beforeTime`, and `afterTime` simultaneously, the validity period of the client certificate is determined by the value of `days`.
+         * 
          * - The validity period of the client certificate cannot exceed that of the issuing subordinate CA certificate. You can call [DescribeCACertificate](https://help.aliyun.com/document_detail/465954.html) to check the validity period of the subordinate CA certificate.
          * 
          * @return builder
@@ -808,7 +818,7 @@ public final class CertState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param organizationUnit Department name. Default: Aliyun CDN.
+         * @param organizationUnit Department name. Default: `Aliyun` CDN.
          * 
          * @return builder
          * 
@@ -819,7 +829,7 @@ public final class CertState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param organizationUnit Department name. Default: Aliyun CDN.
+         * @param organizationUnit Department name. Default: `Aliyun` CDN.
          * 
          * @return builder
          * 
@@ -940,8 +950,9 @@ public final class CertState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the certificate. Valid values:
+         * @param status The status of the certificate. Valid values: `ISSUE`, `PENDING`, `REVOKE`.
          * - `REVOKE`: indicates that the certificate has been revoked.
+         * 
          * &gt; **NOTE:** If you want to destroy `alicloud.sslcertificatesservicepcacert.SslCertificatesServicePcaCert`, `status` must be set to `REVOKE`
          * 
          * @return builder
@@ -953,8 +964,9 @@ public final class CertState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the certificate. Valid values:
+         * @param status The status of the certificate. Valid values: `ISSUE`, `PENDING`, `REVOKE`.
          * - `REVOKE`: indicates that the certificate has been revoked.
+         * 
          * &gt; **NOTE:** If you want to destroy `alicloud.sslcertificatesservicepcacert.SslCertificatesServicePcaCert`, `status` must be set to `REVOKE`
          * 
          * @return builder

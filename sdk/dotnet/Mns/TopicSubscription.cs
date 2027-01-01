@@ -40,7 +40,7 @@ namespace Pulumi.AliCloud.Mns
     ///         TopicName = "tf-example-mnstopic",
     ///         Name = "tf-example-mnstopic-sub",
     ///         FilterTag = "test",
-    ///         Endpoint = "http://www.xxx.com/xxx",
+    ///         Endpoint = "http://www.example.com/xxx",
     ///         NotifyStrategy = "BACKOFF_RETRY",
     ///         NotifyContentFormat = "XML",
     ///     });
@@ -63,9 +63,10 @@ namespace Pulumi.AliCloud.Mns
     {
         /// <summary>
         /// The endpoint has three format. Available values format:
-        /// - `HTTP Format`: http://xxx.com/xxx
-        /// - `Queue Format`: acs:mns:{REGION}:{AccountID}:queues/{QueueName}
-        /// - `Email Format`: mail:directmail:{MailAddress}
+        /// 
+        /// * `HTTP Format`: `http://xxx.com/xxx`
+        /// * `Queue Format`: acs:mns:{REGION}:{AccountID}:queues/{QueueName}
+        /// * `Email Format`: mail:directmail:{MailAddress}
         /// </summary>
         [Output("endpoint")]
         public Output<string> Endpoint { get; private set; } = null!;
@@ -148,9 +149,10 @@ namespace Pulumi.AliCloud.Mns
     {
         /// <summary>
         /// The endpoint has three format. Available values format:
-        /// - `HTTP Format`: http://xxx.com/xxx
-        /// - `Queue Format`: acs:mns:{REGION}:{AccountID}:queues/{QueueName}
-        /// - `Email Format`: mail:directmail:{MailAddress}
+        /// 
+        /// * `HTTP Format`: `http://xxx.com/xxx`
+        /// * `Queue Format`: acs:mns:{REGION}:{AccountID}:queues/{QueueName}
+        /// * `Email Format`: mail:directmail:{MailAddress}
         /// </summary>
         [Input("endpoint", required: true)]
         public Input<string> Endpoint { get; set; } = null!;
@@ -195,9 +197,10 @@ namespace Pulumi.AliCloud.Mns
     {
         /// <summary>
         /// The endpoint has three format. Available values format:
-        /// - `HTTP Format`: http://xxx.com/xxx
-        /// - `Queue Format`: acs:mns:{REGION}:{AccountID}:queues/{QueueName}
-        /// - `Email Format`: mail:directmail:{MailAddress}
+        /// 
+        /// * `HTTP Format`: `http://xxx.com/xxx`
+        /// * `Queue Format`: acs:mns:{REGION}:{AccountID}:queues/{QueueName}
+        /// * `Email Format`: mail:directmail:{MailAddress}
         /// </summary>
         [Input("endpoint")]
         public Input<string>? Endpoint { get; set; }

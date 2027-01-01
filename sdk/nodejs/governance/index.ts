@@ -20,6 +20,11 @@ export const getBaselines: typeof import("./getBaselines").getBaselines = null a
 export const getBaselinesOutput: typeof import("./getBaselines").getBaselinesOutput = null as any;
 utilities.lazyLoad(exports, ["getBaselines","getBaselinesOutput"], () => require("./getBaselines"));
 
+export { ServiceActivationArgs, ServiceActivationState } from "./serviceActivation";
+export type ServiceActivation = import("./serviceActivation").ServiceActivation;
+export const ServiceActivation: typeof import("./serviceActivation").ServiceActivation = null as any;
+utilities.lazyLoad(exports, ["ServiceActivation"], () => require("./serviceActivation"));
+
 
 const _module = {
     version: utilities.getVersion(),
@@ -29,6 +34,8 @@ const _module = {
                 return new Account(name, <any>undefined, { urn })
             case "alicloud:governance/baseline:Baseline":
                 return new Baseline(name, <any>undefined, { urn })
+            case "alicloud:governance/serviceActivation:ServiceActivation":
+                return new ServiceActivation(name, <any>undefined, { urn })
             default:
                 throw new Error(`unknown resource type ${type}`);
         }
@@ -36,3 +43,4 @@ const _module = {
 };
 pulumi.runtime.registerResourceModule("alicloud", "governance/account", _module)
 pulumi.runtime.registerResourceModule("alicloud", "governance/baseline", _module)
+pulumi.runtime.registerResourceModule("alicloud", "governance/serviceActivation", _module)

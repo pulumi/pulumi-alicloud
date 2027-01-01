@@ -75,7 +75,7 @@ namespace Pulumi.AliCloud.Dms
         public Output<string> Description { get; private set; } = null!;
 
         /// <summary>
-        /// The region ID of the resource.
+        /// (String) The region ID of the resource.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
@@ -171,7 +171,7 @@ namespace Pulumi.AliCloud.Dms
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The region ID of the resource.
+        /// (String) The region ID of the resource.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }

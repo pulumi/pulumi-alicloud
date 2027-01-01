@@ -33,7 +33,8 @@ public final class DashboardArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * Configuration of charts in the dashboard.
-     * **Note:** From version 1.164.0, `charList` can set parameter &#34;action&#34;.
+     * 
+     * &gt; **NOTE:** From version 1.164.0, `charList` can set parameter &#34;action&#34;.
      * 
      */
     @Import(name="charList", required=true)
@@ -41,7 +42,8 @@ public final class DashboardArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return Configuration of charts in the dashboard.
-     * **Note:** From version 1.164.0, `charList` can set parameter &#34;action&#34;.
+     * 
+     * &gt; **NOTE:** From version 1.164.0, `charList` can set parameter &#34;action&#34;.
      * 
      */
     public Output<String> charList() {
@@ -144,7 +146,8 @@ public final class DashboardArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param charList Configuration of charts in the dashboard.
-         * **Note:** From version 1.164.0, `charList` can set parameter &#34;action&#34;.
+         * 
+         * &gt; **NOTE:** From version 1.164.0, `charList` can set parameter &#34;action&#34;.
          * 
          * @return builder
          * 
@@ -156,7 +159,8 @@ public final class DashboardArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param charList Configuration of charts in the dashboard.
-         * **Note:** From version 1.164.0, `charList` can set parameter &#34;action&#34;.
+         * 
+         * &gt; **NOTE:** From version 1.164.0, `charList` can set parameter &#34;action&#34;.
          * 
          * @return builder
          * 

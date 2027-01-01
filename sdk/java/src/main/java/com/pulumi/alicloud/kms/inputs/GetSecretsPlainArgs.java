@@ -18,6 +18,21 @@ public final class GetSecretsPlainArgs extends com.pulumi.resources.InvokeArgs {
     public static final GetSecretsPlainArgs Empty = new GetSecretsPlainArgs();
 
     /**
+     * Filter the results by the ID of the KMS instance (dedicated KMS). It is sent as the `DKMSInstanceId` filter key of the API [ListSecrets](https://www.alibabacloud.com/help/en/key-management-service/latest/listsecrets).
+     * 
+     */
+    @Import(name="dkmsInstanceId")
+    private @Nullable String dkmsInstanceId;
+
+    /**
+     * @return Filter the results by the ID of the KMS instance (dedicated KMS). It is sent as the `DKMSInstanceId` filter key of the API [ListSecrets](https://www.alibabacloud.com/help/en/key-management-service/latest/listsecrets).
+     * 
+     */
+    public Optional<String> dkmsInstanceId() {
+        return Optional.ofNullable(this.dkmsInstanceId);
+    }
+
+    /**
      * Default to `false`. Set it to true can output more details.
      * 
      */
@@ -50,6 +65,7 @@ public final class GetSecretsPlainArgs extends com.pulumi.resources.InvokeArgs {
     /**
      * The secret filter. The filter consists of one or more key-value pairs.
      * More details see API [ListSecrets](https://www.alibabacloud.com/help/en/key-management-service/latest/listsecrets).
+     * A `filters` entry whose `Key` is `DKMSInstanceId` or `SecretType` is replaced by the `dkmsInstanceId` or `secretType` argument, so the merged filter never carries two entries for one key; the merged filter is limited to 10 entries and an error is returned otherwise.
      * 
      */
     @Import(name="filters")
@@ -58,6 +74,7 @@ public final class GetSecretsPlainArgs extends com.pulumi.resources.InvokeArgs {
     /**
      * @return The secret filter. The filter consists of one or more key-value pairs.
      * More details see API [ListSecrets](https://www.alibabacloud.com/help/en/key-management-service/latest/listsecrets).
+     * A `filters` entry whose `Key` is `DKMSInstanceId` or `SecretType` is replaced by the `dkmsInstanceId` or `secretType` argument, so the merged filter never carries two entries for one key; the merged filter is limited to 10 entries and an error is returned otherwise.
      * 
      */
     public Optional<String> filters() {
@@ -65,14 +82,14 @@ public final class GetSecretsPlainArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * A list of KMS Secret ids. The value is same as KMS secret_name.
+     * A list of KMS Secret ids. The value is same as KMS `secretName`.
      * 
      */
     @Import(name="ids")
     private @Nullable List<String> ids;
 
     /**
-     * @return A list of KMS Secret ids. The value is same as KMS secret_name.
+     * @return A list of KMS Secret ids. The value is same as KMS `secretName`.
      * 
      */
     public Optional<List<String>> ids() {
@@ -80,14 +97,14 @@ public final class GetSecretsPlainArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * A regex string to filter the results by the KMS secret_name.
+     * A regex string to filter the results by the KMS `secretName`.
      * 
      */
     @Import(name="nameRegex")
     private @Nullable String nameRegex;
 
     /**
-     * @return A regex string to filter the results by the KMS secret_name.
+     * @return A regex string to filter the results by the KMS `secretName`.
      * 
      */
     public Optional<String> nameRegex() {
@@ -110,6 +127,21 @@ public final class GetSecretsPlainArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
+     * Filter the results by the type of the secret. It is sent as the `SecretType` filter key of the API [ListSecrets](https://www.alibabacloud.com/help/en/key-management-service/latest/listsecrets). Valid values: `Generic`, `Rds`, `Redis`, `RAMCredentials`, `ECS`, `PolarDB`.
+     * 
+     */
+    @Import(name="secretType")
+    private @Nullable String secretType;
+
+    /**
+     * @return Filter the results by the type of the secret. It is sent as the `SecretType` filter key of the API [ListSecrets](https://www.alibabacloud.com/help/en/key-management-service/latest/listsecrets). Valid values: `Generic`, `Rds`, `Redis`, `RAMCredentials`, `ECS`, `PolarDB`.
+     * 
+     */
+    public Optional<String> secretType() {
+        return Optional.ofNullable(this.secretType);
+    }
+
+    /**
      * A mapping of tags to assign to the resource, and can be used to filter secrets.
      * 
      */
@@ -127,12 +159,14 @@ public final class GetSecretsPlainArgs extends com.pulumi.resources.InvokeArgs {
     private GetSecretsPlainArgs() {}
 
     private GetSecretsPlainArgs(GetSecretsPlainArgs $) {
+        this.dkmsInstanceId = $.dkmsInstanceId;
         this.enableDetails = $.enableDetails;
         this.fetchTags = $.fetchTags;
         this.filters = $.filters;
         this.ids = $.ids;
         this.nameRegex = $.nameRegex;
         this.outputFile = $.outputFile;
+        this.secretType = $.secretType;
         this.tags = $.tags;
     }
 
@@ -152,6 +186,17 @@ public final class GetSecretsPlainArgs extends com.pulumi.resources.InvokeArgs {
 
         public Builder(GetSecretsPlainArgs defaults) {
             $ = new GetSecretsPlainArgs(Objects.requireNonNull(defaults));
+        }
+
+        /**
+         * @param dkmsInstanceId Filter the results by the ID of the KMS instance (dedicated KMS). It is sent as the `DKMSInstanceId` filter key of the API [ListSecrets](https://www.alibabacloud.com/help/en/key-management-service/latest/listsecrets).
+         * 
+         * @return builder
+         * 
+         */
+        public Builder dkmsInstanceId(@Nullable String dkmsInstanceId) {
+            $.dkmsInstanceId = dkmsInstanceId;
+            return this;
         }
 
         /**
@@ -179,6 +224,7 @@ public final class GetSecretsPlainArgs extends com.pulumi.resources.InvokeArgs {
         /**
          * @param filters The secret filter. The filter consists of one or more key-value pairs.
          * More details see API [ListSecrets](https://www.alibabacloud.com/help/en/key-management-service/latest/listsecrets).
+         * A `filters` entry whose `Key` is `DKMSInstanceId` or `SecretType` is replaced by the `dkmsInstanceId` or `secretType` argument, so the merged filter never carries two entries for one key; the merged filter is limited to 10 entries and an error is returned otherwise.
          * 
          * @return builder
          * 
@@ -189,7 +235,7 @@ public final class GetSecretsPlainArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param ids A list of KMS Secret ids. The value is same as KMS secret_name.
+         * @param ids A list of KMS Secret ids. The value is same as KMS `secretName`.
          * 
          * @return builder
          * 
@@ -200,7 +246,7 @@ public final class GetSecretsPlainArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param ids A list of KMS Secret ids. The value is same as KMS secret_name.
+         * @param ids A list of KMS Secret ids. The value is same as KMS `secretName`.
          * 
          * @return builder
          * 
@@ -210,7 +256,7 @@ public final class GetSecretsPlainArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param nameRegex A regex string to filter the results by the KMS secret_name.
+         * @param nameRegex A regex string to filter the results by the KMS `secretName`.
          * 
          * @return builder
          * 
@@ -228,6 +274,17 @@ public final class GetSecretsPlainArgs extends com.pulumi.resources.InvokeArgs {
          */
         public Builder outputFile(@Nullable String outputFile) {
             $.outputFile = outputFile;
+            return this;
+        }
+
+        /**
+         * @param secretType Filter the results by the type of the secret. It is sent as the `SecretType` filter key of the API [ListSecrets](https://www.alibabacloud.com/help/en/key-management-service/latest/listsecrets). Valid values: `Generic`, `Rds`, `Redis`, `RAMCredentials`, `ECS`, `PolarDB`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder secretType(@Nullable String secretType) {
+            $.secretType = secretType;
             return this;
         }
 

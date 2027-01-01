@@ -204,7 +204,7 @@ namespace Pulumi.AliCloud.DataWorks
         public Output<string> DestinationDataSourceType { get; private set; } = null!;
 
         /// <summary>
-        /// Integration Task Id
+        /// (Int) Integration Task Id
         /// </summary>
         [Output("diJobId")]
         public Output<int> DiJobId { get; private set; } = null!;
@@ -222,17 +222,12 @@ namespace Pulumi.AliCloud.DataWorks
         public Output<Outputs.DiJobJobSettings?> JobSettings { get; private set; } = null!;
 
         /// <summary>
-        /// Synchronization type, optional enumeration values are:
-        /// 
-        /// Fulllandrealtimeincremental (full and real-time incremental)
-        /// 
-        /// RealtimeIncremental
-        /// 
-        /// Full
-        /// 
-        /// Offflineincremental
-        /// 
-        /// FullAndOfflineIncremental (full amount + offline increment)
+        /// Synchronization type. Supported values:
+        /// - `Fulllandrealtimeincremental`: Full and real-time incremental.
+        /// - `RealtimeIncremental`: Real-time incremental.
+        /// - `Full`: Full.
+        /// - `Offflineincremental`: Offline incremental.
+        /// - `FullAndOfflineIncremental`: Full amount plus offline incremental.
         /// </summary>
         [Output("migrationType")]
         public Output<string> MigrationType { get; private set; } = null!;
@@ -356,17 +351,12 @@ namespace Pulumi.AliCloud.DataWorks
         public Input<Inputs.DiJobJobSettingsArgs>? JobSettings { get; set; }
 
         /// <summary>
-        /// Synchronization type, optional enumeration values are:
-        /// 
-        /// Fulllandrealtimeincremental (full and real-time incremental)
-        /// 
-        /// RealtimeIncremental
-        /// 
-        /// Full
-        /// 
-        /// Offflineincremental
-        /// 
-        /// FullAndOfflineIncremental (full amount + offline increment)
+        /// Synchronization type. Supported values:
+        /// - `Fulllandrealtimeincremental`: Full and real-time incremental.
+        /// - `RealtimeIncremental`: Real-time incremental.
+        /// - `Full`: Full.
+        /// - `Offflineincremental`: Offline incremental.
+        /// - `FullAndOfflineIncremental`: Full amount plus offline incremental.
         /// </summary>
         [Input("migrationType", required: true)]
         public Input<string> MigrationType { get; set; } = null!;
@@ -458,7 +448,7 @@ namespace Pulumi.AliCloud.DataWorks
         public Input<string>? DestinationDataSourceType { get; set; }
 
         /// <summary>
-        /// Integration Task Id
+        /// (Int) Integration Task Id
         /// </summary>
         [Input("diJobId")]
         public Input<int>? DiJobId { get; set; }
@@ -476,17 +466,12 @@ namespace Pulumi.AliCloud.DataWorks
         public Input<Inputs.DiJobJobSettingsGetArgs>? JobSettings { get; set; }
 
         /// <summary>
-        /// Synchronization type, optional enumeration values are:
-        /// 
-        /// Fulllandrealtimeincremental (full and real-time incremental)
-        /// 
-        /// RealtimeIncremental
-        /// 
-        /// Full
-        /// 
-        /// Offflineincremental
-        /// 
-        /// FullAndOfflineIncremental (full amount + offline increment)
+        /// Synchronization type. Supported values:
+        /// - `Fulllandrealtimeincremental`: Full and real-time incremental.
+        /// - `RealtimeIncremental`: Real-time incremental.
+        /// - `Full`: Full.
+        /// - `Offflineincremental`: Offline incremental.
+        /// - `FullAndOfflineIncremental`: Full amount plus offline incremental.
         /// </summary>
         [Input("migrationType")]
         public Input<string>? MigrationType { get; set; }

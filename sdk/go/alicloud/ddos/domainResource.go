@@ -104,11 +104,11 @@ import (
 type DomainResource struct {
 	pulumi.CustomResourceState
 
-	// the mode of the Intelligent Protection policy.
+	// the mode of the Intelligent Protection policy. Valid values: `watch`, `defense`.
 	// - watch: the Warning mode
 	// - defense: the Defense mode
 	AiMode pulumi.StringOutput `pulumi:"aiMode"`
-	// the level of the Intelligent Protection policy.
+	// the level of the Intelligent Protection policy. Valid values: `level30`, `level60`, `level90`.
 	// - level30: the Low level
 	// - level60: the Normal level
 	// - level90: the Strict level
@@ -119,9 +119,7 @@ type DomainResource struct {
 	// - 0: Disabled
 	// - 1: Enabled
 	BwListEnable pulumi.IntOutput `pulumi:"bwListEnable"`
-	// CC safety protection switch.
-	// - 0: Disabled
-	// - 1: Enabled
+	// CC safety protection switch. Valid values: `close`, `open`.
 	CcGlobalSwitch pulumi.StringOutput `pulumi:"ccGlobalSwitch"`
 	// The private key of the certificate that you want to associate. This parameter must be used together with the CertName and Cert parameters.
 	//
@@ -137,7 +135,7 @@ type DomainResource struct {
 	CertName pulumi.StringOutput `pulumi:"certName"`
 	// The region of the certificate. `cn-hangzhou` and `ap-southeast-1` are supported. The default value is `cn-hangzhou`.
 	CertRegion pulumi.StringPtrOutput `pulumi:"certRegion"`
-	// The CNAME address to query.
+	// (String) The CNAME address to query.
 	Cname pulumi.StringOutput `pulumi:"cname"`
 	// A custom list of cipher suites for TLS 1.2 and earlier versions.
 	CustomCiphers pulumi.StringArrayOutput `pulumi:"customCiphers"`
@@ -260,11 +258,11 @@ func GetDomainResource(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering DomainResource resources.
 type domainResourceState struct {
-	// the mode of the Intelligent Protection policy.
+	// the mode of the Intelligent Protection policy. Valid values: `watch`, `defense`.
 	// - watch: the Warning mode
 	// - defense: the Defense mode
 	AiMode *string `pulumi:"aiMode"`
-	// the level of the Intelligent Protection policy.
+	// the level of the Intelligent Protection policy. Valid values: `level30`, `level60`, `level90`.
 	// - level30: the Low level
 	// - level60: the Normal level
 	// - level90: the Strict level
@@ -275,9 +273,7 @@ type domainResourceState struct {
 	// - 0: Disabled
 	// - 1: Enabled
 	BwListEnable *int `pulumi:"bwListEnable"`
-	// CC safety protection switch.
-	// - 0: Disabled
-	// - 1: Enabled
+	// CC safety protection switch. Valid values: `close`, `open`.
 	CcGlobalSwitch *string `pulumi:"ccGlobalSwitch"`
 	// The private key of the certificate that you want to associate. This parameter must be used together with the CertName and Cert parameters.
 	//
@@ -293,7 +289,7 @@ type domainResourceState struct {
 	CertName *string `pulumi:"certName"`
 	// The region of the certificate. `cn-hangzhou` and `ap-southeast-1` are supported. The default value is `cn-hangzhou`.
 	CertRegion *string `pulumi:"certRegion"`
-	// The CNAME address to query.
+	// (String) The CNAME address to query.
 	Cname *string `pulumi:"cname"`
 	// A custom list of cipher suites for TLS 1.2 and earlier versions.
 	CustomCiphers []string `pulumi:"customCiphers"`
@@ -353,11 +349,11 @@ type domainResourceState struct {
 }
 
 type DomainResourceState struct {
-	// the mode of the Intelligent Protection policy.
+	// the mode of the Intelligent Protection policy. Valid values: `watch`, `defense`.
 	// - watch: the Warning mode
 	// - defense: the Defense mode
 	AiMode pulumi.StringPtrInput
-	// the level of the Intelligent Protection policy.
+	// the level of the Intelligent Protection policy. Valid values: `level30`, `level60`, `level90`.
 	// - level30: the Low level
 	// - level60: the Normal level
 	// - level90: the Strict level
@@ -368,9 +364,7 @@ type DomainResourceState struct {
 	// - 0: Disabled
 	// - 1: Enabled
 	BwListEnable pulumi.IntPtrInput
-	// CC safety protection switch.
-	// - 0: Disabled
-	// - 1: Enabled
+	// CC safety protection switch. Valid values: `close`, `open`.
 	CcGlobalSwitch pulumi.StringPtrInput
 	// The private key of the certificate that you want to associate. This parameter must be used together with the CertName and Cert parameters.
 	//
@@ -386,7 +380,7 @@ type DomainResourceState struct {
 	CertName pulumi.StringPtrInput
 	// The region of the certificate. `cn-hangzhou` and `ap-southeast-1` are supported. The default value is `cn-hangzhou`.
 	CertRegion pulumi.StringPtrInput
-	// The CNAME address to query.
+	// (String) The CNAME address to query.
 	Cname pulumi.StringPtrInput
 	// A custom list of cipher suites for TLS 1.2 and earlier versions.
 	CustomCiphers pulumi.StringArrayInput
@@ -456,11 +450,11 @@ func DomainResourceExists(ctx *pulumi.Context,
 }
 
 type domainResourceArgs struct {
-	// the mode of the Intelligent Protection policy.
+	// the mode of the Intelligent Protection policy. Valid values: `watch`, `defense`.
 	// - watch: the Warning mode
 	// - defense: the Defense mode
 	AiMode *string `pulumi:"aiMode"`
-	// the level of the Intelligent Protection policy.
+	// the level of the Intelligent Protection policy. Valid values: `level30`, `level60`, `level90`.
 	// - level30: the Low level
 	// - level60: the Normal level
 	// - level90: the Strict level
@@ -471,9 +465,7 @@ type domainResourceArgs struct {
 	// - 0: Disabled
 	// - 1: Enabled
 	BwListEnable *int `pulumi:"bwListEnable"`
-	// CC safety protection switch.
-	// - 0: Disabled
-	// - 1: Enabled
+	// CC safety protection switch. Valid values: `close`, `open`.
 	CcGlobalSwitch *string `pulumi:"ccGlobalSwitch"`
 	// The private key of the certificate that you want to associate. This parameter must be used together with the CertName and Cert parameters.
 	//
@@ -548,11 +540,11 @@ type domainResourceArgs struct {
 
 // The set of arguments for constructing a DomainResource resource.
 type DomainResourceArgs struct {
-	// the mode of the Intelligent Protection policy.
+	// the mode of the Intelligent Protection policy. Valid values: `watch`, `defense`.
 	// - watch: the Warning mode
 	// - defense: the Defense mode
 	AiMode pulumi.StringPtrInput
-	// the level of the Intelligent Protection policy.
+	// the level of the Intelligent Protection policy. Valid values: `level30`, `level60`, `level90`.
 	// - level30: the Low level
 	// - level60: the Normal level
 	// - level90: the Strict level
@@ -563,9 +555,7 @@ type DomainResourceArgs struct {
 	// - 0: Disabled
 	// - 1: Enabled
 	BwListEnable pulumi.IntPtrInput
-	// CC safety protection switch.
-	// - 0: Disabled
-	// - 1: Enabled
+	// CC safety protection switch. Valid values: `close`, `open`.
 	CcGlobalSwitch pulumi.StringPtrInput
 	// The private key of the certificate that you want to associate. This parameter must be used together with the CertName and Cert parameters.
 	//
@@ -725,14 +715,14 @@ func (o DomainResourceOutput) ToDomainResourceOutputWithContext(ctx context.Cont
 	return o
 }
 
-// the mode of the Intelligent Protection policy.
+// the mode of the Intelligent Protection policy. Valid values: `watch`, `defense`.
 // - watch: the Warning mode
 // - defense: the Defense mode
 func (o DomainResourceOutput) AiMode() pulumi.StringOutput {
 	return o.ApplyT(func(v *DomainResource) pulumi.StringOutput { return v.AiMode }).(pulumi.StringOutput)
 }
 
-// the level of the Intelligent Protection policy.
+// the level of the Intelligent Protection policy. Valid values: `level30`, `level60`, `level90`.
 // - level30: the Low level
 // - level60: the Normal level
 // - level90: the Strict level
@@ -752,9 +742,7 @@ func (o DomainResourceOutput) BwListEnable() pulumi.IntOutput {
 	return o.ApplyT(func(v *DomainResource) pulumi.IntOutput { return v.BwListEnable }).(pulumi.IntOutput)
 }
 
-// CC safety protection switch.
-// - 0: Disabled
-// - 1: Enabled
+// CC safety protection switch. Valid values: `close`, `open`.
 func (o DomainResourceOutput) CcGlobalSwitch() pulumi.StringOutput {
 	return o.ApplyT(func(v *DomainResource) pulumi.StringOutput { return v.CcGlobalSwitch }).(pulumi.StringOutput)
 }
@@ -785,7 +773,7 @@ func (o DomainResourceOutput) CertRegion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DomainResource) pulumi.StringPtrOutput { return v.CertRegion }).(pulumi.StringPtrOutput)
 }
 
-// The CNAME address to query.
+// (String) The CNAME address to query.
 func (o DomainResourceOutput) Cname() pulumi.StringOutput {
 	return o.ApplyT(func(v *DomainResource) pulumi.StringOutput { return v.Cname }).(pulumi.StringOutput)
 }

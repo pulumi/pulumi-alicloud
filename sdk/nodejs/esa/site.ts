@@ -151,7 +151,7 @@ export class Site extends pulumi.CustomResource {
      */
     declare public readonly coverage: pulumi.Output<string | undefined>;
     /**
-     * The time when the website was added. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+     * (String) The time when the website was added. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -181,7 +181,7 @@ export class Site extends pulumi.CustomResource {
     declare public readonly ipv6Enable: pulumi.Output<string>;
     /**
      * The region in which Ipv6 is enabled. The default value is x.x:
-     * - 'x.x': Global.
+     * - `x.x`: Global.
      * - 'Cn.cn ': Mainland China.
      */
     declare public readonly ipv6Region: pulumi.Output<string>;
@@ -222,7 +222,7 @@ export class Site extends pulumi.CustomResource {
      */
     declare public readonly siteWafSettings: pulumi.Output<outputs.esa.SiteSiteWafSettings>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -395,7 +395,7 @@ export interface SiteState {
      */
     coverage?: pulumi.Input<string | undefined>;
     /**
-     * The time when the website was added. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+     * (String) The time when the website was added. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -425,7 +425,7 @@ export interface SiteState {
     ipv6Enable?: pulumi.Input<string | undefined>;
     /**
      * The region in which Ipv6 is enabled. The default value is x.x:
-     * - 'x.x': Global.
+     * - `x.x`: Global.
      * - 'Cn.cn ': Mainland China.
      */
     ipv6Region?: pulumi.Input<string | undefined>;
@@ -466,7 +466,7 @@ export interface SiteState {
      */
     siteWafSettings?: pulumi.Input<inputs.esa.SiteSiteWafSettings | undefined>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -568,7 +568,7 @@ export interface SiteArgs {
     ipv6Enable?: pulumi.Input<string | undefined>;
     /**
      * The region in which Ipv6 is enabled. The default value is x.x:
-     * - 'x.x': Global.
+     * - `x.x`: Global.
      * - 'Cn.cn ': Mainland China.
      */
     ipv6Region?: pulumi.Input<string | undefined>;

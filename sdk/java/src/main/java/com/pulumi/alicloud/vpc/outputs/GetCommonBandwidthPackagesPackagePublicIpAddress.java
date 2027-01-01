@@ -10,17 +10,41 @@ import java.util.Objects;
 
 @CustomType
 public final class GetCommonBandwidthPackagesPackagePublicIpAddress {
+    /**
+     * @return (String) The ID of the EIP instance.
+     * 
+     */
     private String allocationId;
+    /**
+     * @return (String) The IP relation status of bandwidth package.
+     * 
+     */
     private String bandwidthPackageIpRelationStatus;
+    /**
+     * @return (String) The address of the EIP.
+     * 
+     */
     private String ipAddress;
 
     private GetCommonBandwidthPackagesPackagePublicIpAddress() {}
+    /**
+     * @return (String) The ID of the EIP instance.
+     * 
+     */
     public String allocationId() {
         return this.allocationId;
     }
+    /**
+     * @return (String) The IP relation status of bandwidth package.
+     * 
+     */
     public String bandwidthPackageIpRelationStatus() {
         return this.bandwidthPackageIpRelationStatus;
     }
+    /**
+     * @return (String) The address of the EIP.
+     * 
+     */
     public String ipAddress() {
         return this.ipAddress;
     }

@@ -63,7 +63,7 @@ export interface GetEnterpriseDatabasesArgs {
  */
 export interface GetEnterpriseDatabasesResult {
     /**
-     * A list of Database Entries. Each element contains the following attributes:
+     * A list of Database Entries.
      */
     readonly databases: outputs.dms.GetEnterpriseDatabasesDatabase[];
     /**
@@ -71,11 +71,11 @@ export interface GetEnterpriseDatabasesResult {
      */
     readonly id: string;
     /**
-     * A list of Database IDs.
+     * (List) A list of Database IDs.
      */
     readonly ids: string[];
     /**
-     * The instance ID of the target database.
+     * (String) The instance ID of the target database.
      */
     readonly instanceId: string;
     readonly nameRegex?: string;

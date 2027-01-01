@@ -41,7 +41,7 @@ class JobArgs:
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         :param pulumi.Input['JobRestoreStrategyArgs'] restore_strategy: Restore strategy See `restore_strategy` below.
         :param pulumi.Input['JobStatusArgs'] status: job status See `status` below.
-        :param pulumi.Input[_builtins.str] stop_strategy: Job Stop Policy
+        :param pulumi.Input[_builtins.str] stop_strategy: Job Stop Policy. Valid values: `NONE`, `STOP_WITH_SAVEPOINT`, `STOP_WITH_DRAIN`.
                
                > **NOTE:** This parameter only applies during resource update. If modified in isolation without other property changes, Terraform will not trigger any action.
         """
@@ -150,7 +150,7 @@ class JobArgs:
     @pulumi.getter(name="stopStrategy")
     def stop_strategy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Job Stop Policy
+        Job Stop Policy. Valid values: `NONE`, `STOP_WITH_SAVEPOINT`, `STOP_WITH_DRAIN`.
 
         > **NOTE:** This parameter only applies during resource update. If modified in isolation without other property changes, Terraform will not trigger any action.
         """
@@ -177,7 +177,7 @@ class _JobState:
         Input properties used for looking up and filtering Job resources.
 
         :param pulumi.Input[_builtins.str] deployment_id: deploymentId
-        :param pulumi.Input[_builtins.str] job_id: The first ID of the resource
+        :param pulumi.Input[_builtins.str] job_id: (String) The first ID of the resource
         :param pulumi.Input[Sequence[pulumi.Input['JobLocalVariableArgs']]] local_variables: Local variables See `local_variables` below.
         :param pulumi.Input[_builtins.str] namespace: namespace
         :param pulumi.Input[_builtins.str] resource_id: workspace
@@ -186,7 +186,7 @@ class _JobState:
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         :param pulumi.Input['JobRestoreStrategyArgs'] restore_strategy: Restore strategy See `restore_strategy` below.
         :param pulumi.Input['JobStatusArgs'] status: job status See `status` below.
-        :param pulumi.Input[_builtins.str] stop_strategy: Job Stop Policy
+        :param pulumi.Input[_builtins.str] stop_strategy: Job Stop Policy. Valid values: `NONE`, `STOP_WITH_SAVEPOINT`, `STOP_WITH_DRAIN`.
                
                > **NOTE:** This parameter only applies during resource update. If modified in isolation without other property changes, Terraform will not trigger any action.
         """
@@ -225,7 +225,7 @@ class _JobState:
     @pulumi.getter(name="jobId")
     def job_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The first ID of the resource
+        (String) The first ID of the resource
         """
         return pulumi.get(self, "job_id")
 
@@ -311,7 +311,7 @@ class _JobState:
     @pulumi.getter(name="stopStrategy")
     def stop_strategy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Job Stop Policy
+        Job Stop Policy. Valid values: `NONE`, `STOP_WITH_SAVEPOINT`, `STOP_WITH_DRAIN`.
 
         > **NOTE:** This parameter only applies during resource update. If modified in isolation without other property changes, Terraform will not trigger any action.
         """
@@ -439,7 +439,7 @@ class Job(pulumi.CustomResource):
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         :param pulumi.Input[Union['JobRestoreStrategyArgs', 'JobRestoreStrategyArgsDict', 'outputs.JobRestoreStrategy']] restore_strategy: Restore strategy See `restore_strategy` below.
         :param pulumi.Input[Union['JobStatusArgs', 'JobStatusArgsDict', 'outputs.JobStatus']] status: job status See `status` below.
-        :param pulumi.Input[_builtins.str] stop_strategy: Job Stop Policy
+        :param pulumi.Input[_builtins.str] stop_strategy: Job Stop Policy. Valid values: `NONE`, `STOP_WITH_SAVEPOINT`, `STOP_WITH_DRAIN`.
                
                > **NOTE:** This parameter only applies during resource update. If modified in isolation without other property changes, Terraform will not trigger any action.
         """
@@ -612,7 +612,7 @@ class Job(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] deployment_id: deploymentId
-        :param pulumi.Input[_builtins.str] job_id: The first ID of the resource
+        :param pulumi.Input[_builtins.str] job_id: (String) The first ID of the resource
         :param pulumi.Input[Sequence[pulumi.Input[Union['JobLocalVariableArgs', 'JobLocalVariableArgsDict', 'outputs.JobLocalVariable']]]] local_variables: Local variables See `local_variables` below.
         :param pulumi.Input[_builtins.str] namespace: namespace
         :param pulumi.Input[_builtins.str] resource_id: workspace
@@ -621,7 +621,7 @@ class Job(pulumi.CustomResource):
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         :param pulumi.Input[Union['JobRestoreStrategyArgs', 'JobRestoreStrategyArgsDict', 'outputs.JobRestoreStrategy']] restore_strategy: Restore strategy See `restore_strategy` below.
         :param pulumi.Input[Union['JobStatusArgs', 'JobStatusArgsDict', 'outputs.JobStatus']] status: job status See `status` below.
-        :param pulumi.Input[_builtins.str] stop_strategy: Job Stop Policy
+        :param pulumi.Input[_builtins.str] stop_strategy: Job Stop Policy. Valid values: `NONE`, `STOP_WITH_SAVEPOINT`, `STOP_WITH_DRAIN`.
                
                > **NOTE:** This parameter only applies during resource update. If modified in isolation without other property changes, Terraform will not trigger any action.
         """
@@ -676,7 +676,7 @@ class Job(pulumi.CustomResource):
     @pulumi.getter(name="jobId")
     def job_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The first ID of the resource
+        (String) The first ID of the resource
         """
         return pulumi.get(self, "job_id")
 
@@ -734,7 +734,7 @@ class Job(pulumi.CustomResource):
     @pulumi.getter(name="stopStrategy")
     def stop_strategy(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Job Stop Policy
+        Job Stop Policy. Valid values: `NONE`, `STOP_WITH_SAVEPOINT`, `STOP_WITH_DRAIN`.
 
         > **NOTE:** This parameter only applies during resource update. If modified in isolation without other property changes, Terraform will not trigger any action.
         """

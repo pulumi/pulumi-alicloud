@@ -12,38 +12,38 @@ import java.util.Objects;
 @CustomType
 public final class GetApplicationScalingRulesRuleScalingRuleMetricScaleUpRule {
     /**
-     * @return Whether shrinkage is prohibited. The values are described as follows:
+     * @return (Bool) Whether shrinkage is prohibited. The values are described as follows:
      * 
      */
     private Boolean disabled;
     /**
-     * @return Expansion cooling time.
+     * @return (Int) Expansion cooling time.
      * 
      */
     private Integer stabilizationWindowSeconds;
     /**
-     * @return Flexible expansion step. The maximum number of instances per unit time.
+     * @return (Int) Flexible expansion step. The maximum number of instances per unit time.
      * 
      */
     private Integer step;
 
     private GetApplicationScalingRulesRuleScalingRuleMetricScaleUpRule() {}
     /**
-     * @return Whether shrinkage is prohibited. The values are described as follows:
+     * @return (Bool) Whether shrinkage is prohibited. The values are described as follows:
      * 
      */
     public Boolean disabled() {
         return this.disabled;
     }
     /**
-     * @return Expansion cooling time.
+     * @return (Int) Expansion cooling time.
      * 
      */
     public Integer stabilizationWindowSeconds() {
         return this.stabilizationWindowSeconds;
     }
     /**
-     * @return Flexible expansion step. The maximum number of instances per unit time.
+     * @return (Int) Flexible expansion step. The maximum number of instances per unit time.
      * 
      */
     public Integer step() {

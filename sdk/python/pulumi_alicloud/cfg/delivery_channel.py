@@ -301,7 +301,7 @@ class DeliveryChannel(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_std as std
 
-        example = alicloud.mns.Topic("example", name="test-topic")
+        example = alicloud.mns.Topic("example", name="example-topic")
         # Example for create a MNS delivery channel
         example_delivery_channel = alicloud.cfg.DeliveryChannel("example",
             description="channel_description",
@@ -373,7 +373,7 @@ class DeliveryChannel(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_std as std
 
-        example = alicloud.mns.Topic("example", name="test-topic")
+        example = alicloud.mns.Topic("example", name="example-topic")
         # Example for create a MNS delivery channel
         example_delivery_channel = alicloud.cfg.DeliveryChannel("example",
             description="channel_description",

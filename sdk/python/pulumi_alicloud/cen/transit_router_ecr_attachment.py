@@ -152,10 +152,10 @@ class _TransitRouterEcrAttachmentState:
         Input properties used for looking up and filtering TransitRouterEcrAttachment resources.
 
         :param pulumi.Input[_builtins.str] cen_id: CenId
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource.
         :param pulumi.Input[_builtins.str] ecr_id: EcrId
         :param pulumi.Input[_builtins.int] ecr_owner_id: EcrOwnerId
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
         :param pulumi.Input[_builtins.str] transit_router_attachment_description: TransitRouterAttachmentDescription
         :param pulumi.Input[_builtins.str] transit_router_ecr_attachment_name: TransitRouterAttachmentName
@@ -196,7 +196,7 @@ class _TransitRouterEcrAttachmentState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -232,7 +232,7 @@ class _TransitRouterEcrAttachmentState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -310,6 +310,8 @@ class TransitRouterEcrAttachment(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.235.0.
 
+        > **NOTE:** `CreateExpressConnectRouterAssociation` is required before creating this attachment. Keep the association-to-attachment reference shown below so Terraform creates them in that order and destroys this independently managed attachment before the association. Only an association configured with `create_attachment = true` may delete its owned TR-side attachment together with the association; independently managed or unknown-ownership attachments are not automatically deleted.
+
         ## Example Usage
 
         Basic Usage
@@ -381,6 +383,8 @@ class TransitRouterEcrAttachment(pulumi.CustomResource):
         For information about Cloud Enterprise Network (CEN) Transit Router Ecr Attachment and how to use it, see [What is Transit Router Ecr Attachment](https://www.alibabacloud.com/help/en/cen/developer-reference/api-cbn-2017-09-12-createtransitrouterecrattachment).
 
         > **NOTE:** Available since v1.235.0.
+
+        > **NOTE:** `CreateExpressConnectRouterAssociation` is required before creating this attachment. Keep the association-to-attachment reference shown below so Terraform creates them in that order and destroys this independently managed attachment before the association. Only an association configured with `create_attachment = true` may delete its owned TR-side attachment together with the association; independently managed or unknown-ownership attachments are not automatically deleted.
 
         ## Example Usage
 
@@ -500,10 +504,10 @@ class TransitRouterEcrAttachment(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] cen_id: CenId
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource.
         :param pulumi.Input[_builtins.str] ecr_id: EcrId
         :param pulumi.Input[_builtins.int] ecr_owner_id: EcrOwnerId
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
         :param pulumi.Input[_builtins.str] transit_router_attachment_description: TransitRouterAttachmentDescription
         :param pulumi.Input[_builtins.str] transit_router_ecr_attachment_name: TransitRouterAttachmentName
@@ -560,7 +564,7 @@ class TransitRouterEcrAttachment(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -584,7 +588,7 @@ class TransitRouterEcrAttachment(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 

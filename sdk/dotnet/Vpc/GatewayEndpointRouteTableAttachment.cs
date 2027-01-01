@@ -94,7 +94,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> RouteTableId { get; private set; } = null!;
 
         /// <summary>
-        /// Status of the gateway endpoint.
+        /// (String) Status of the gateway endpoint.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -178,7 +178,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? RouteTableId { get; set; }
 
         /// <summary>
-        /// Status of the gateway endpoint.
+        /// (String) Status of the gateway endpoint.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

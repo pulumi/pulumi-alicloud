@@ -79,10 +79,10 @@ type GetProjectsArgs struct {
 type GetProjectsResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Project IDs.
+	// (List) A list of Project IDs.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of name of Projects.
+	// (List) A list of name of Projects.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
 	// A list of Project Entries. Each element contains the following attributes:
@@ -128,7 +128,7 @@ func (o GetProjectsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProjectsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Project IDs.
+// (List) A list of Project IDs.
 func (o GetProjectsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetProjectsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -137,7 +137,7 @@ func (o GetProjectsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetProjectsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of name of Projects.
+// (List) A list of name of Projects.
 func (o GetProjectsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetProjectsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }

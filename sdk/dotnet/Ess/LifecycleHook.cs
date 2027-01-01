@@ -65,7 +65,7 @@ namespace Pulumi.AliCloud.Ess
     /// 
     ///     var defaultSecurityGroup = new AliCloud.Ecs.SecurityGroup("default", new()
     ///     {
-    ///         Name = myName,
+    ///         SecurityGroupName = myName,
     ///         VpcId = defaultNetwork.Id,
     ///     });
     /// 
@@ -94,6 +94,7 @@ namespace Pulumi.AliCloud.Ess
     ///         LifecycleTransition = "SCALE_OUT",
     ///         HeartbeatTimeout = 400,
     ///         NotificationMetadata = "example",
+    ///         Status = "Active",
     ///     });
     /// 
     /// });
@@ -118,19 +119,25 @@ namespace Pulumi.AliCloud.Ess
     public partial class LifecycleHook : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Defines the action the Auto Scaling group should take when the lifecycle hook timeout elapses. Applicable value: CONTINUE, ABANDON, ROLLBACK, default value: CONTINUE.
+        /// Defines the action the Auto Scaling group should take when the lifecycle hook timeout elapses. Applicable value: CONTINUE, ABANDON, ROLLBACK, default value: `CONTINUE`. Valid values: `CONTINUE`, `ABANDON`, `ROLLBACK`.
         /// </summary>
         [Output("defaultResult")]
         public Output<string?> DefaultResult { get; private set; } = null!;
 
         /// <summary>
-        /// Defines the amount of time, in seconds, that can elapse before the lifecycle hook times out. When the lifecycle hook times out, Auto Scaling performs the action defined in the DefaultResult parameter. Default value: 600.
+        /// Defines the amount of time, in seconds, that can elapse before the lifecycle hook times out. When the lifecycle hook times out, Auto Scaling performs the action defined in the `DefaultResult` parameter. Default value: `600`.
         /// </summary>
         [Output("heartbeatTimeout")]
         public Output<int?> HeartbeatTimeout { get; private set; } = null!;
 
         /// <summary>
-        /// Type of Scaling activity attached to lifecycle hook. Supported value: SCALE_OUT, SCALE_IN.
+        /// The name of the lifecycle hook, which has the same meaning as `Name`. If both `Name` and `LifecycleHookName` are configured, they must be set to the same value, otherwise the plan fails with an error. It must contain 2-64 characters (English or Chinese), starting with numbers, English letters or Chinese characters, and can contain number, underscores `_`, hypens `-`, and decimal point `.`. If this parameter value is not specified, the default value is lifecycle hook id. Changing this parameter will create a new resource. Available since v2.8.0.
+        /// </summary>
+        [Output("lifecycleHookName")]
+        public Output<string> LifecycleHookName { get; private set; } = null!;
+
+        /// <summary>
+        /// Type of Scaling activity attached to lifecycle hook. Supported value: SCALE_OUT, SCALE_IN. Valid values: `SCALE_IN`, `SCALE_OUT`.
         /// </summary>
         [Output("lifecycleTransition")]
         public Output<string> LifecycleTransition { get; private set; } = null!;
@@ -158,6 +165,12 @@ namespace Pulumi.AliCloud.Ess
         /// </summary>
         [Output("scalingGroupId")]
         public Output<string> ScalingGroupId { get; private set; } = null!;
+
+        /// <summary>
+        /// The status of the lifecycle hook. Valid values: `Active` and `InActive`. `Active` enables the lifecycle hook and `InActive` pauses it. If this parameter is not specified, the current status is retained; a newly created lifecycle hook is in the `Active` status by default. Available since v2.8.0.
+        /// </summary>
+        [Output("status")]
+        public Output<string> Status { get; private set; } = null!;
 
 
         /// <summary>
@@ -206,19 +219,25 @@ namespace Pulumi.AliCloud.Ess
     public sealed class LifecycleHookArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Defines the action the Auto Scaling group should take when the lifecycle hook timeout elapses. Applicable value: CONTINUE, ABANDON, ROLLBACK, default value: CONTINUE.
+        /// Defines the action the Auto Scaling group should take when the lifecycle hook timeout elapses. Applicable value: CONTINUE, ABANDON, ROLLBACK, default value: `CONTINUE`. Valid values: `CONTINUE`, `ABANDON`, `ROLLBACK`.
         /// </summary>
         [Input("defaultResult")]
         public Input<string>? DefaultResult { get; set; }
 
         /// <summary>
-        /// Defines the amount of time, in seconds, that can elapse before the lifecycle hook times out. When the lifecycle hook times out, Auto Scaling performs the action defined in the DefaultResult parameter. Default value: 600.
+        /// Defines the amount of time, in seconds, that can elapse before the lifecycle hook times out. When the lifecycle hook times out, Auto Scaling performs the action defined in the `DefaultResult` parameter. Default value: `600`.
         /// </summary>
         [Input("heartbeatTimeout")]
         public Input<int>? HeartbeatTimeout { get; set; }
 
         /// <summary>
-        /// Type of Scaling activity attached to lifecycle hook. Supported value: SCALE_OUT, SCALE_IN.
+        /// The name of the lifecycle hook, which has the same meaning as `Name`. If both `Name` and `LifecycleHookName` are configured, they must be set to the same value, otherwise the plan fails with an error. It must contain 2-64 characters (English or Chinese), starting with numbers, English letters or Chinese characters, and can contain number, underscores `_`, hypens `-`, and decimal point `.`. If this parameter value is not specified, the default value is lifecycle hook id. Changing this parameter will create a new resource. Available since v2.8.0.
+        /// </summary>
+        [Input("lifecycleHookName")]
+        public Input<string>? LifecycleHookName { get; set; }
+
+        /// <summary>
+        /// Type of Scaling activity attached to lifecycle hook. Supported value: SCALE_OUT, SCALE_IN. Valid values: `SCALE_IN`, `SCALE_OUT`.
         /// </summary>
         [Input("lifecycleTransition", required: true)]
         public Input<string> LifecycleTransition { get; set; } = null!;
@@ -247,6 +266,12 @@ namespace Pulumi.AliCloud.Ess
         [Input("scalingGroupId", required: true)]
         public Input<string> ScalingGroupId { get; set; } = null!;
 
+        /// <summary>
+        /// The status of the lifecycle hook. Valid values: `Active` and `InActive`. `Active` enables the lifecycle hook and `InActive` pauses it. If this parameter is not specified, the current status is retained; a newly created lifecycle hook is in the `Active` status by default. Available since v2.8.0.
+        /// </summary>
+        [Input("status")]
+        public Input<string>? Status { get; set; }
+
         public LifecycleHookArgs()
         {
         }
@@ -256,19 +281,25 @@ namespace Pulumi.AliCloud.Ess
     public sealed class LifecycleHookState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Defines the action the Auto Scaling group should take when the lifecycle hook timeout elapses. Applicable value: CONTINUE, ABANDON, ROLLBACK, default value: CONTINUE.
+        /// Defines the action the Auto Scaling group should take when the lifecycle hook timeout elapses. Applicable value: CONTINUE, ABANDON, ROLLBACK, default value: `CONTINUE`. Valid values: `CONTINUE`, `ABANDON`, `ROLLBACK`.
         /// </summary>
         [Input("defaultResult")]
         public Input<string>? DefaultResult { get; set; }
 
         /// <summary>
-        /// Defines the amount of time, in seconds, that can elapse before the lifecycle hook times out. When the lifecycle hook times out, Auto Scaling performs the action defined in the DefaultResult parameter. Default value: 600.
+        /// Defines the amount of time, in seconds, that can elapse before the lifecycle hook times out. When the lifecycle hook times out, Auto Scaling performs the action defined in the `DefaultResult` parameter. Default value: `600`.
         /// </summary>
         [Input("heartbeatTimeout")]
         public Input<int>? HeartbeatTimeout { get; set; }
 
         /// <summary>
-        /// Type of Scaling activity attached to lifecycle hook. Supported value: SCALE_OUT, SCALE_IN.
+        /// The name of the lifecycle hook, which has the same meaning as `Name`. If both `Name` and `LifecycleHookName` are configured, they must be set to the same value, otherwise the plan fails with an error. It must contain 2-64 characters (English or Chinese), starting with numbers, English letters or Chinese characters, and can contain number, underscores `_`, hypens `-`, and decimal point `.`. If this parameter value is not specified, the default value is lifecycle hook id. Changing this parameter will create a new resource. Available since v2.8.0.
+        /// </summary>
+        [Input("lifecycleHookName")]
+        public Input<string>? LifecycleHookName { get; set; }
+
+        /// <summary>
+        /// Type of Scaling activity attached to lifecycle hook. Supported value: SCALE_OUT, SCALE_IN. Valid values: `SCALE_IN`, `SCALE_OUT`.
         /// </summary>
         [Input("lifecycleTransition")]
         public Input<string>? LifecycleTransition { get; set; }
@@ -296,6 +327,12 @@ namespace Pulumi.AliCloud.Ess
         /// </summary>
         [Input("scalingGroupId")]
         public Input<string>? ScalingGroupId { get; set; }
+
+        /// <summary>
+        /// The status of the lifecycle hook. Valid values: `Active` and `InActive`. `Active` enables the lifecycle hook and `InActive` pauses it. If this parameter is not specified, the current status is retained; a newly created lifecycle hook is in the `Active` status by default. Available since v2.8.0.
+        /// </summary>
+        [Input("status")]
+        public Input<string>? Status { get; set; }
 
         public LifecycleHookState()
         {

@@ -82,7 +82,7 @@ export interface GetRouteTablesArgs {
      */
     routeTableName?: string;
     /**
-     * The route table type.
+     * The route table type. Valid values: `System`, `Custom`.
      */
     routeTableType?: string;
     /**
@@ -116,52 +116,52 @@ export interface GetRouteTablesResult {
      */
     readonly id: string;
     /**
-     * (Optional) A list of Route Tables IDs.
+     * (Optional, List) A list of Route Tables IDs.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of Route Tables names.
+     * (List) A list of Route Tables names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     readonly pageNumber?: number;
     readonly pageSize?: number;
     /**
-     * The Id of resource group which route tables belongs.
+     * (String) The Id of resource group which route tables belongs.
      */
     readonly resourceGroupId?: string;
     /**
-     * The route table name.
+     * (String) The route table name.
      */
     readonly routeTableName?: string;
     /**
-     * The type of route table.
+     * (String) The type of route table.
      */
     readonly routeTableType?: string;
     /**
-     * Router Id of the route table.
+     * (String) Router Id of the route table.
      */
     readonly routerId?: string;
     /**
-     * The route type.
+     * (String) The route type.
      */
     readonly routerType?: string;
     /**
-     * The status of route table.
+     * (String) The status of route table.
      */
     readonly status?: string;
     /**
-     * A list of Route Tables. Each element contains the following attributes:
+     * A list of Route Tables.
      */
     readonly tables: outputs.vpc.GetRouteTablesTable[];
     /**
-     * A mapping of tags to assign to the resource.
+     * (Map) A mapping of tags to assign to the resource.
      */
     readonly tags?: {[key: string]: string};
     readonly totalCount: number;
     /**
-     * The VPC ID.
+     * (String) The VPC ID.
      */
     readonly vpcId?: string;
 }
@@ -241,7 +241,7 @@ export interface GetRouteTablesOutputArgs {
      */
     routeTableName?: pulumi.Input<string | undefined>;
     /**
-     * The route table type.
+     * The route table type. Valid values: `System`, `Custom`.
      */
     routeTableType?: pulumi.Input<string | undefined>;
     /**

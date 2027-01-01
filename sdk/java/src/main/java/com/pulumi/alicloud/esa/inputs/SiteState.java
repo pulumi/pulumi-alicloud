@@ -219,14 +219,14 @@ public final class SiteState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The time when the website was added. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+     * (String) The time when the website was added. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The time when the website was added. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+     * @return (String) The time when the website was added. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -327,7 +327,7 @@ public final class SiteState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * The region in which Ipv6 is enabled. The default value is x.x:
-     * - &#39;x.x&#39;: Global.
+     * - `x.x`: Global.
      * - &#39;Cn.cn &#39;: Mainland China.
      * 
      */
@@ -336,7 +336,7 @@ public final class SiteState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return The region in which Ipv6 is enabled. The default value is x.x:
-     * - &#39;x.x&#39;: Global.
+     * - `x.x`: Global.
      * - &#39;Cn.cn &#39;: Mainland China.
      * 
      */
@@ -480,14 +480,14 @@ public final class SiteState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the resource
+     * (String) The status of the resource
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public Optional<Output<String>> status() {
@@ -874,7 +874,7 @@ public final class SiteState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The time when the website was added. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+         * @param createTime (String) The time when the website was added. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
          * 
          * @return builder
          * 
@@ -885,7 +885,7 @@ public final class SiteState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The time when the website was added. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+         * @param createTime (String) The time when the website was added. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
          * 
          * @return builder
          * 
@@ -1024,7 +1024,7 @@ public final class SiteState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param ipv6Region The region in which Ipv6 is enabled. The default value is x.x:
-         * - &#39;x.x&#39;: Global.
+         * - `x.x`: Global.
          * - &#39;Cn.cn &#39;: Mainland China.
          * 
          * @return builder
@@ -1037,7 +1037,7 @@ public final class SiteState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param ipv6Region The region in which Ipv6 is enabled. The default value is x.x:
-         * - &#39;x.x&#39;: Global.
+         * - `x.x`: Global.
          * - &#39;Cn.cn &#39;: Mainland China.
          * 
          * @return builder
@@ -1237,7 +1237,7 @@ public final class SiteState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the resource
+         * @param status (String) The status of the resource
          * 
          * @return builder
          * 
@@ -1248,7 +1248,7 @@ public final class SiteState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the resource
+         * @param status (String) The status of the resource
          * 
          * @return builder
          * 

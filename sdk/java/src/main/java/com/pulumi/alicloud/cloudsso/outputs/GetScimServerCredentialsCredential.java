@@ -11,22 +11,22 @@ import java.util.Objects;
 @CustomType
 public final class GetScimServerCredentialsCredential {
     /**
-     * @return The CreateTime of the resource.
+     * @return (String) The CreateTime of the resource.
      * 
      */
     private String createTime;
     /**
-     * @return The CredentialId of the resource.
+     * @return (String) The CredentialId of the resource.
      * 
      */
     private String credentialId;
     /**
-     * @return The CredentialSecret of the resource.
+     * @return (String) The CredentialSecret of the resource.
      * 
      */
     private String credentialSecret;
     /**
-     * @return The CredentialType of the resource.
+     * @return (String) The CredentialType of the resource.
      * 
      */
     private String credentialType;
@@ -36,12 +36,12 @@ public final class GetScimServerCredentialsCredential {
      */
     private String directoryId;
     /**
-     * @return The ExpireTime of the resource.
+     * @return (String) The ExpireTime of the resource.
      * 
      */
     private String expireTime;
     /**
-     * @return The ID of the SCIM Server Credential.
+     * @return (String) The ID of the SCIM Server Credential.
      * 
      */
     private String id;
@@ -53,28 +53,28 @@ public final class GetScimServerCredentialsCredential {
 
     private GetScimServerCredentialsCredential() {}
     /**
-     * @return The CreateTime of the resource.
+     * @return (String) The CreateTime of the resource.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The CredentialId of the resource.
+     * @return (String) The CredentialId of the resource.
      * 
      */
     public String credentialId() {
         return this.credentialId;
     }
     /**
-     * @return The CredentialSecret of the resource.
+     * @return (String) The CredentialSecret of the resource.
      * 
      */
     public String credentialSecret() {
         return this.credentialSecret;
     }
     /**
-     * @return The CredentialType of the resource.
+     * @return (String) The CredentialType of the resource.
      * 
      */
     public String credentialType() {
@@ -88,14 +88,14 @@ public final class GetScimServerCredentialsCredential {
         return this.directoryId;
     }
     /**
-     * @return The ExpireTime of the resource.
+     * @return (String) The ExpireTime of the resource.
      * 
      */
     public String expireTime() {
         return this.expireTime;
     }
     /**
-     * @return The ID of the SCIM Server Credential.
+     * @return (String) The ID of the SCIM Server Credential.
      * 
      */
     public String id() {

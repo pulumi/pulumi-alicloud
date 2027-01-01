@@ -133,14 +133,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:eds/command:Command")
 public class Command extends com.pulumi.resources.CustomResource {
     /**
-     * The Contents of the Script to Base64 Encoded Transmission.
+     * The content of the script to run on the cloud desktop. The script type is specified by `commandType`. The content can be plain text or Base64-encoded content, and the Base64-encoded content cannot exceed 16 KB. When the content is Base64-encoded, set `contentEncoding` to `Base64`; when `contentEncoding` is omitted or set to `PlainText`, the content is passed as plain text. For example, `ipconfig` with `commandType` set to `RunBatScript` and `contentEncoding` set to `PlainText`.
      * 
      */
     @Export(name="commandContent", refs={String.class}, tree="[0]")
     private Output<String> commandContent;
 
     /**
-     * @return The Contents of the Script to Base64 Encoded Transmission.
+     * @return The content of the script to run on the cloud desktop. The script type is specified by `commandType`. The content can be plain text or Base64-encoded content, and the Base64-encoded content cannot exceed 16 KB. When the content is Base64-encoded, set `contentEncoding` to `Base64`; when `contentEncoding` is omitted or set to `PlainText`, the content is passed as plain text. For example, `ipconfig` with `commandType` set to `RunBatScript` and `contentEncoding` set to `PlainText`.
      * 
      */
     public Output<String> commandContent() {
@@ -189,14 +189,14 @@ public class Command extends com.pulumi.resources.CustomResource {
         return this.desktopId;
     }
     /**
-     * Script Is Executed in the Overall Implementation of the State. Valid values: `Pending`, `Failed`, `PartialFailed`, `Running`, `Stopped`, `Stopping`, `Finished`, `Success`.
+     * (String) Script Is Executed in the Overall Implementation of the State. Valid values: `Pending`, `Failed`, `PartialFailed`, `Running`, `Stopped`, `Stopping`, `Finished`, `Success`.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Script Is Executed in the Overall Implementation of the State. Valid values: `Pending`, `Failed`, `PartialFailed`, `Running`, `Stopped`, `Stopping`, `Finished`, `Success`.
+     * @return (String) Script Is Executed in the Overall Implementation of the State. Valid values: `Pending`, `Failed`, `PartialFailed`, `Running`, `Stopped`, `Stopping`, `Finished`, `Success`.
      * 
      */
     public Output<String> status() {

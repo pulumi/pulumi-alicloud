@@ -47,14 +47,14 @@ public final class ConsumerGroupConsumeRetryPolicyArgs extends com.pulumi.resour
     }
 
     /**
-     * Consume retry policy.
+     * Consume retry policy. Valid values: `DefaultRetryPolicy`, `FixedRetryPolicy`, `BackoffRetryPolicy`.
      * 
      */
     @Import(name="retryPolicy")
     private @Nullable Output<String> retryPolicy;
 
     /**
-     * @return Consume retry policy.
+     * @return Consume retry policy. Valid values: `DefaultRetryPolicy`, `FixedRetryPolicy`, `BackoffRetryPolicy`.
      * 
      */
     public Optional<Output<String>> retryPolicy() {
@@ -130,7 +130,7 @@ public final class ConsumerGroupConsumeRetryPolicyArgs extends com.pulumi.resour
         }
 
         /**
-         * @param retryPolicy Consume retry policy.
+         * @param retryPolicy Consume retry policy. Valid values: `DefaultRetryPolicy`, `FixedRetryPolicy`, `BackoffRetryPolicy`.
          * 
          * @return builder
          * 
@@ -141,7 +141,7 @@ public final class ConsumerGroupConsumeRetryPolicyArgs extends com.pulumi.resour
         }
 
         /**
-         * @param retryPolicy Consume retry policy.
+         * @param retryPolicy Consume retry policy. Valid values: `DefaultRetryPolicy`, `FixedRetryPolicy`, `BackoffRetryPolicy`.
          * 
          * @return builder
          * 

@@ -47,14 +47,14 @@ public final class DomainSourceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The priority of the origin if multiple origins are specified. Default to `20`.
+     * The priority of the origin if multiple origins are specified. Default to `20`. Valid values: `20`, `30`.
      * 
      */
     @Import(name="priority")
     private @Nullable Output<String> priority;
 
     /**
-     * @return The priority of the origin if multiple origins are specified. Default to `20`.
+     * @return The priority of the origin if multiple origins are specified. Default to `20`. Valid values: `20`, `30`.
      * 
      */
     public Optional<Output<String>> priority() {
@@ -162,7 +162,7 @@ public final class DomainSourceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param priority The priority of the origin if multiple origins are specified. Default to `20`.
+         * @param priority The priority of the origin if multiple origins are specified. Default to `20`. Valid values: `20`, `30`.
          * 
          * @return builder
          * 
@@ -173,7 +173,7 @@ public final class DomainSourceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param priority The priority of the origin if multiple origins are specified. Default to `20`.
+         * @param priority The priority of the origin if multiple origins are specified. Default to `20`. Valid values: `20`, `30`.
          * 
          * @return builder
          * 

@@ -12,74 +12,74 @@ import java.util.Objects;
 @CustomType
 public final class GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfig {
     /**
-     * @return The health check failure threshold. The system considers the health check failure when the health check fails. The value range is 1~120. The default value is 3.
+     * @return (Int) The health check failure threshold. The system considers the health check failure when the health check fails. The value range is 1~120. The default value is 3.
      * 
      */
     private Integer failureThreshold;
     /**
-     * @return The URL of the container&#39;s custom health check. No more than 2048 characters in length.
+     * @return (String) The URL of the container&#39;s custom health check. No more than 2048 characters in length.
      * 
      */
     private String httpGetUrl;
     /**
-     * @return The delay between the start of the container and the initiation of the health check. Value range 0~120. The default value is 0.
+     * @return (Int) The delay between the start of the container and the initiation of the health check. Value range 0~120. The default value is 0.
      * 
      */
     private Integer initialDelaySeconds;
     /**
-     * @return Health check cycle. The value range is 1~120. The default value is 3.
+     * @return (Int) Health check cycle. The value range is 1~120. The default value is 3.
      * 
      */
     private Integer periodSeconds;
     /**
-     * @return The threshold for the number of successful health checks. When the threshold is reached, the system considers that the health check is successful. The value range is 1~120. The default value is 1.
+     * @return (Int) The threshold for the number of successful health checks. When the threshold is reached, the system considers that the health check is successful. The value range is 1~120. The default value is 1.
      * 
      */
     private Integer successThreshold;
     /**
-     * @return Health check timeout. Value range 1~3. The default value is 1.
+     * @return (Int) Health check timeout. Value range 1~3. The default value is 1.
      * 
      */
     private Integer timeoutSeconds;
 
     private GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfig() {}
     /**
-     * @return The health check failure threshold. The system considers the health check failure when the health check fails. The value range is 1~120. The default value is 3.
+     * @return (Int) The health check failure threshold. The system considers the health check failure when the health check fails. The value range is 1~120. The default value is 3.
      * 
      */
     public Integer failureThreshold() {
         return this.failureThreshold;
     }
     /**
-     * @return The URL of the container&#39;s custom health check. No more than 2048 characters in length.
+     * @return (String) The URL of the container&#39;s custom health check. No more than 2048 characters in length.
      * 
      */
     public String httpGetUrl() {
         return this.httpGetUrl;
     }
     /**
-     * @return The delay between the start of the container and the initiation of the health check. Value range 0~120. The default value is 0.
+     * @return (Int) The delay between the start of the container and the initiation of the health check. Value range 0~120. The default value is 0.
      * 
      */
     public Integer initialDelaySeconds() {
         return this.initialDelaySeconds;
     }
     /**
-     * @return Health check cycle. The value range is 1~120. The default value is 3.
+     * @return (Int) Health check cycle. The value range is 1~120. The default value is 3.
      * 
      */
     public Integer periodSeconds() {
         return this.periodSeconds;
     }
     /**
-     * @return The threshold for the number of successful health checks. When the threshold is reached, the system considers that the health check is successful. The value range is 1~120. The default value is 1.
+     * @return (Int) The threshold for the number of successful health checks. When the threshold is reached, the system considers that the health check is successful. The value range is 1~120. The default value is 1.
      * 
      */
     public Integer successThreshold() {
         return this.successThreshold;
     }
     /**
-     * @return Health check timeout. Value range 1~3. The default value is 1.
+     * @return (Int) Health check timeout. Value range 1~3. The default value is 1.
      * 
      */
     public Integer timeoutSeconds() {

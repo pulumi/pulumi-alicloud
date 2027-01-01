@@ -17,30 +17,6 @@ namespace Pulumi.AliCloud.Kms
         /// For information about KMS Key and how to use it, see [What is Key](https://www.alibabacloud.com/help/en/kms/developer-reference/api-createkey).
         /// 
         /// &gt; **NOTE:** Available since v1.85.0.
-        /// 
-        /// ## Example Usage
-        /// 
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using AliCloud = Pulumi.AliCloud;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     // Declare the function
-        ///     var kmsKeysDs = AliCloud.Kms.GetKeys.Invoke(new()
-        ///     {
-        ///         DescriptionRegex = "Hello KMS",
-        ///         OutputFile = "kms_keys.json",
-        ///     });
-        /// 
-        ///     return new Dictionary&lt;string, object?&gt;
-        ///     {
-        ///         ["firstKeyId"] = kmsKeysDs.Apply(getKeysResult =&gt; getKeysResult.Keys[0]?.Id),
-        ///     };
-        /// });
-        /// ```
         /// </summary>
         public static Task<GetKeysResult> InvokeAsync(GetKeysArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetKeysResult>("alicloud:kms/getKeys:getKeys", args ?? new GetKeysArgs(), options.WithDefaults());
@@ -51,30 +27,6 @@ namespace Pulumi.AliCloud.Kms
         /// For information about KMS Key and how to use it, see [What is Key](https://www.alibabacloud.com/help/en/kms/developer-reference/api-createkey).
         /// 
         /// &gt; **NOTE:** Available since v1.85.0.
-        /// 
-        /// ## Example Usage
-        /// 
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using AliCloud = Pulumi.AliCloud;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     // Declare the function
-        ///     var kmsKeysDs = AliCloud.Kms.GetKeys.Invoke(new()
-        ///     {
-        ///         DescriptionRegex = "Hello KMS",
-        ///         OutputFile = "kms_keys.json",
-        ///     });
-        /// 
-        ///     return new Dictionary&lt;string, object?&gt;
-        ///     {
-        ///         ["firstKeyId"] = kmsKeysDs.Apply(getKeysResult =&gt; getKeysResult.Keys[0]?.Id),
-        ///     };
-        /// });
-        /// ```
         /// </summary>
         public static Output<GetKeysResult> Invoke(GetKeysInvokeArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetKeysResult>("alicloud:kms/getKeys:getKeys", args ?? new GetKeysInvokeArgs(), options.WithDefaults());
@@ -85,30 +37,6 @@ namespace Pulumi.AliCloud.Kms
         /// For information about KMS Key and how to use it, see [What is Key](https://www.alibabacloud.com/help/en/kms/developer-reference/api-createkey).
         /// 
         /// &gt; **NOTE:** Available since v1.85.0.
-        /// 
-        /// ## Example Usage
-        /// 
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using AliCloud = Pulumi.AliCloud;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     // Declare the function
-        ///     var kmsKeysDs = AliCloud.Kms.GetKeys.Invoke(new()
-        ///     {
-        ///         DescriptionRegex = "Hello KMS",
-        ///         OutputFile = "kms_keys.json",
-        ///     });
-        /// 
-        ///     return new Dictionary&lt;string, object?&gt;
-        ///     {
-        ///         ["firstKeyId"] = kmsKeysDs.Apply(getKeysResult =&gt; getKeysResult.Keys[0]?.Id),
-        ///     };
-        /// });
-        /// ```
         /// </summary>
         public static Output<GetKeysResult> Invoke(GetKeysInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetKeysResult>("alicloud:kms/getKeys:getKeys", args ?? new GetKeysInvokeArgs(), options.WithDefaults());
@@ -124,6 +52,12 @@ namespace Pulumi.AliCloud.Kms
         public string? DescriptionRegex { get; set; }
 
         /// <summary>
+        /// Filter the results by the ID of the KMS instance (dedicated KMS). It is sent as the `DKMSInstanceId` filter key of the API [ListKeys](https://www.alibabacloud.com/help/en/key-management-service/latest/listkeys).
+        /// </summary>
+        [Input("dkmsInstanceId")]
+        public string? DkmsInstanceId { get; set; }
+
+        /// <summary>
         /// Default to `True`. Set it to `True` can output more details about resource attributes.
         /// </summary>
         [Input("enableDetails")]
@@ -132,6 +66,7 @@ namespace Pulumi.AliCloud.Kms
         /// <summary>
         /// The CMK filter. The filter consists of one or more key-value pairs.
         /// You can specify a maximum of 10 key-value pairs. More details see API [ListKeys](https://www.alibabacloud.com/help/en/key-management-service/latest/listkeys).
+        /// A `Filters` entry whose `Key` is `DKMSInstanceId` is replaced by the `DkmsInstanceId` argument, so the merged filter never carries two entries for one key; the merged filter is still limited to 10 entries and an error is returned otherwise.
         /// </summary>
         [Input("filters")]
         public string? Filters { get; set; }
@@ -175,6 +110,12 @@ namespace Pulumi.AliCloud.Kms
         public Input<string>? DescriptionRegex { get; set; }
 
         /// <summary>
+        /// Filter the results by the ID of the KMS instance (dedicated KMS). It is sent as the `DKMSInstanceId` filter key of the API [ListKeys](https://www.alibabacloud.com/help/en/key-management-service/latest/listkeys).
+        /// </summary>
+        [Input("dkmsInstanceId")]
+        public Input<string>? DkmsInstanceId { get; set; }
+
+        /// <summary>
         /// Default to `True`. Set it to `True` can output more details about resource attributes.
         /// </summary>
         [Input("enableDetails")]
@@ -183,6 +124,7 @@ namespace Pulumi.AliCloud.Kms
         /// <summary>
         /// The CMK filter. The filter consists of one or more key-value pairs.
         /// You can specify a maximum of 10 key-value pairs. More details see API [ListKeys](https://www.alibabacloud.com/help/en/key-management-service/latest/listkeys).
+        /// A `Filters` entry whose `Key` is `DKMSInstanceId` is replaced by the `DkmsInstanceId` argument, so the merged filter never carries two entries for one key; the merged filter is still limited to 10 entries and an error is returned otherwise.
         /// </summary>
         [Input("filters")]
         public Input<string>? Filters { get; set; }
@@ -222,6 +164,7 @@ namespace Pulumi.AliCloud.Kms
     public sealed class GetKeysResult
     {
         public readonly string? DescriptionRegex;
+        public readonly string? DkmsInstanceId;
         public readonly bool? EnableDetails;
         public readonly string? Filters;
         /// <summary>
@@ -229,22 +172,24 @@ namespace Pulumi.AliCloud.Kms
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of KMS key IDs.
+        /// (List) A list of KMS key IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// A list of KMS keys. Each element contains the following attributes:
+        /// A list of KMS keys.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetKeysKeyResult> Keys;
         public readonly string? OutputFile;
         /// <summary>
-        /// Status of the key. Possible values: `Enabled`, `Disabled` and `PendingDeletion`.
+        /// (String) Status of the key. Possible values: `Enabled`, `Disabled` and `PendingDeletion`.
         /// </summary>
         public readonly string? Status;
 
         [OutputConstructor]
         private GetKeysResult(
             string? descriptionRegex,
+
+            string? dkmsInstanceId,
 
             bool? enableDetails,
 
@@ -261,6 +206,7 @@ namespace Pulumi.AliCloud.Kms
             string? status)
         {
             DescriptionRegex = descriptionRegex;
+            DkmsInstanceId = dkmsInstanceId;
             EnableDetails = enableDetails;
             Filters = filters;
             Id = id;

@@ -89,14 +89,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:das/sqlLogConfig:SqlLogConfig")
 public class SqlLogConfig extends com.pulumi.resources.CustomResource {
     /**
-     * The retention period of cold SQL audit logs. Calculated as `retention - hotRetention`.
+     * (Int) The retention period of cold SQL audit logs. Calculated as `retention - hotRetention`.
      * 
      */
     @Export(name="coldRetention", refs={Integer.class}, tree="[0]")
     private Output<Integer> coldRetention;
 
     /**
-     * @return The retention period of cold SQL audit logs. Calculated as `retention - hotRetention`.
+     * @return (Int) The retention period of cold SQL audit logs. Calculated as `retention - hotRetention`.
      * 
      */
     public Output<Integer> coldRetention() {
@@ -145,14 +145,14 @@ public class SqlLogConfig extends com.pulumi.resources.CustomResource {
         return this.instanceId;
     }
     /**
-     * The configuration of log filters.
+     * (String) The configuration of log filters.
      * 
      */
     @Export(name="logFilter", refs={String.class}, tree="[0]")
     private Output<String> logFilter;
 
     /**
-     * @return The configuration of log filters.
+     * @return (String) The configuration of log filters.
      * 
      */
     public Output<String> logFilter() {
@@ -187,28 +187,28 @@ public class SqlLogConfig extends com.pulumi.resources.CustomResource {
         return this.retention;
     }
     /**
-     * The visible start time of SQL audit logs.
+     * (Int) The visible start time of SQL audit logs.
      * 
      */
     @Export(name="sqlLogVisibleTime", refs={Integer.class}, tree="[0]")
     private Output<Integer> sqlLogVisibleTime;
 
     /**
-     * @return The visible start time of SQL audit logs.
+     * @return (Int) The visible start time of SQL audit logs.
      * 
      */
     public Output<Integer> sqlLogVisibleTime() {
         return this.sqlLogVisibleTime;
     }
     /**
-     * The current version of SQL audit logs.
+     * (String) The current version of SQL audit logs.
      * 
      */
     @Export(name="version", refs={String.class}, tree="[0]")
     private Output<String> version;
 
     /**
-     * @return The current version of SQL audit logs.
+     * @return (String) The current version of SQL audit logs.
      * 
      */
     public Output<String> version() {

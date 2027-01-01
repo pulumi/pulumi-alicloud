@@ -36,7 +36,9 @@ class DataFlowArgs:
                - storage type: currently only OSS is supported.
                - path: the bucket name of OSS.
                - Only lowercase letters, numbers, and dashes (-) are supported and must start and end with lowercase letters or numbers.
-        :param pulumi.Input[_builtins.int] throughput: The maximum transmission bandwidth of data flow, unit: `MB/s`. Valid values: `1200`, `1500`, `600`. **NOTE:** The transmission bandwidth of data flow must be less than the IO bandwidth of the file system.
+        :param pulumi.Input[_builtins.int] throughput: The maximum transmission bandwidth of data flow, unit: `MB/s`. Valid values: `1200`, `1500`, `600`.
+               
+               > **NOTE:** The transmission bandwidth of data flow must be less than the IO bandwidth of the file system.
         :param pulumi.Input[_builtins.str] description: The Description of the data flow. Restrictions:
         :param pulumi.Input[_builtins.bool] dry_run: The dry run.
         :param pulumi.Input[_builtins.str] source_security_type: The security protection type of the source storage. If the source storage must be accessed through security protection, specify the security protection type of the source storage. Value:
@@ -100,7 +102,9 @@ class DataFlowArgs:
     @pulumi.getter
     def throughput(self) -> pulumi.Input[_builtins.int]:
         """
-        The maximum transmission bandwidth of data flow, unit: `MB/s`. Valid values: `1200`, `1500`, `600`. **NOTE:** The transmission bandwidth of data flow must be less than the IO bandwidth of the file system.
+        The maximum transmission bandwidth of data flow, unit: `MB/s`. Valid values: `1200`, `1500`, `600`.
+
+        > **NOTE:** The transmission bandwidth of data flow must be less than the IO bandwidth of the file system.
         """
         return pulumi.get(self, "throughput")
 
@@ -174,7 +178,7 @@ class _DataFlowState:
         """
         Input properties used for looking up and filtering DataFlow resources.
 
-        :param pulumi.Input[_builtins.str] data_flow_id: The ID of the Data flow.
+        :param pulumi.Input[_builtins.str] data_flow_id: (String) The ID of the Data flow.
         :param pulumi.Input[_builtins.str] description: The Description of the data flow. Restrictions:
         :param pulumi.Input[_builtins.bool] dry_run: The dry run.
         :param pulumi.Input[_builtins.str] file_system_id: The ID of the file system.
@@ -187,7 +191,9 @@ class _DataFlowState:
                - path: the bucket name of OSS.
                - Only lowercase letters, numbers, and dashes (-) are supported and must start and end with lowercase letters or numbers.
         :param pulumi.Input[_builtins.str] status: The status of the Data flow. Valid values: `Running`, `Stopped`.
-        :param pulumi.Input[_builtins.int] throughput: The maximum transmission bandwidth of data flow, unit: `MB/s`. Valid values: `1200`, `1500`, `600`. **NOTE:** The transmission bandwidth of data flow must be less than the IO bandwidth of the file system.
+        :param pulumi.Input[_builtins.int] throughput: The maximum transmission bandwidth of data flow, unit: `MB/s`. Valid values: `1200`, `1500`, `600`.
+               
+               > **NOTE:** The transmission bandwidth of data flow must be less than the IO bandwidth of the file system.
         """
         if data_flow_id is not None:
             pulumi.set(__self__, "data_flow_id", data_flow_id)
@@ -212,7 +218,7 @@ class _DataFlowState:
     @pulumi.getter(name="dataFlowId")
     def data_flow_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the Data flow.
+        (String) The ID of the Data flow.
         """
         return pulumi.get(self, "data_flow_id")
 
@@ -313,7 +319,9 @@ class _DataFlowState:
     @pulumi.getter
     def throughput(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The maximum transmission bandwidth of data flow, unit: `MB/s`. Valid values: `1200`, `1500`, `600`. **NOTE:** The transmission bandwidth of data flow must be less than the IO bandwidth of the file system.
+        The maximum transmission bandwidth of data flow, unit: `MB/s`. Valid values: `1200`, `1500`, `600`.
+
+        > **NOTE:** The transmission bandwidth of data flow must be less than the IO bandwidth of the file system.
         """
         return pulumi.get(self, "throughput")
 
@@ -426,7 +434,9 @@ class DataFlow(pulumi.CustomResource):
                - path: the bucket name of OSS.
                - Only lowercase letters, numbers, and dashes (-) are supported and must start and end with lowercase letters or numbers.
         :param pulumi.Input[_builtins.str] status: The status of the Data flow. Valid values: `Running`, `Stopped`.
-        :param pulumi.Input[_builtins.int] throughput: The maximum transmission bandwidth of data flow, unit: `MB/s`. Valid values: `1200`, `1500`, `600`. **NOTE:** The transmission bandwidth of data flow must be less than the IO bandwidth of the file system.
+        :param pulumi.Input[_builtins.int] throughput: The maximum transmission bandwidth of data flow, unit: `MB/s`. Valid values: `1200`, `1500`, `600`.
+               
+               > **NOTE:** The transmission bandwidth of data flow must be less than the IO bandwidth of the file system.
         """
         ...
     @overload
@@ -584,7 +594,7 @@ class DataFlow(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] data_flow_id: The ID of the Data flow.
+        :param pulumi.Input[_builtins.str] data_flow_id: (String) The ID of the Data flow.
         :param pulumi.Input[_builtins.str] description: The Description of the data flow. Restrictions:
         :param pulumi.Input[_builtins.bool] dry_run: The dry run.
         :param pulumi.Input[_builtins.str] file_system_id: The ID of the file system.
@@ -597,7 +607,9 @@ class DataFlow(pulumi.CustomResource):
                - path: the bucket name of OSS.
                - Only lowercase letters, numbers, and dashes (-) are supported and must start and end with lowercase letters or numbers.
         :param pulumi.Input[_builtins.str] status: The status of the Data flow. Valid values: `Running`, `Stopped`.
-        :param pulumi.Input[_builtins.int] throughput: The maximum transmission bandwidth of data flow, unit: `MB/s`. Valid values: `1200`, `1500`, `600`. **NOTE:** The transmission bandwidth of data flow must be less than the IO bandwidth of the file system.
+        :param pulumi.Input[_builtins.int] throughput: The maximum transmission bandwidth of data flow, unit: `MB/s`. Valid values: `1200`, `1500`, `600`.
+               
+               > **NOTE:** The transmission bandwidth of data flow must be less than the IO bandwidth of the file system.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -642,7 +654,7 @@ class DataFlow(pulumi.CustomResource):
     @pulumi.getter(name="dataFlowId")
     def data_flow_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the Data flow.
+        (String) The ID of the Data flow.
         """
         return pulumi.get(self, "data_flow_id")
 
@@ -711,7 +723,9 @@ class DataFlow(pulumi.CustomResource):
     @pulumi.getter
     def throughput(self) -> pulumi.Output[_builtins.int]:
         """
-        The maximum transmission bandwidth of data flow, unit: `MB/s`. Valid values: `1200`, `1500`, `600`. **NOTE:** The transmission bandwidth of data flow must be less than the IO bandwidth of the file system.
+        The maximum transmission bandwidth of data flow, unit: `MB/s`. Valid values: `1200`, `1500`, `600`.
+
+        > **NOTE:** The transmission bandwidth of data flow must be less than the IO bandwidth of the file system.
         """
         return pulumi.get(self, "throughput")
 

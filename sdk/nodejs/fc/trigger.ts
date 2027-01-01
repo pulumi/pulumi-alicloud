@@ -8,7 +8,7 @@ import * as utilities from "../utilities";
  * Provides an Alicloud Function Compute Trigger resource. Based on trigger, execute your code in response to events in Alibaba Cloud.
  *  For information about Service and how to use it, see [What is Function Compute](https://www.alibabacloud.com/help/en/fc/developer-reference/api-fc-open-2021-04-06-createtrigger).
  *
- * > **NOTE:** The resource requires a provider field 'account_id'. See account_id.
+ * > **NOTE:** The resource requires a provider field `accountId`. See account_id.
  *
  * > **NOTE:** Available since v1.93.0.
  *
@@ -123,7 +123,7 @@ import * as utilities from "../utilities";
  *         },
  *         \"enable\": true
  *     }
- *   
+ *
  * `,
  * });
  * ```
@@ -592,11 +592,11 @@ export class Trigger extends pulumi.CustomResource {
     }
 
     /**
-     * The config of Function Compute trigger.It is valid when `type` is not "mnsTopic".See [Configure triggers and events](https://www.alibabacloud.com/help/doc-detail/70140.htm) for more details.
+     * The config of Function Compute trigger.It is valid when `type` is not "`mnsTopic`".See [Configure triggers and events](https://www.alibabacloud.com/help/doc-detail/70140.htm) for more details.
      */
     declare public readonly config: pulumi.Output<string | undefined>;
     /**
-     * The config of Function Compute trigger when the type is "mnsTopic".It is conflict with `config`.
+     * The config of Function Compute trigger when the type is "`mnsTopic`".It is conflict with `config`.
      */
     declare public readonly configMns: pulumi.Output<string | undefined>;
     /**
@@ -604,11 +604,11 @@ export class Trigger extends pulumi.CustomResource {
      */
     declare public readonly function: pulumi.Output<string>;
     /**
-     * The date this resource was last modified.
+     * (String) The date this resource was last modified.
      */
     declare public /*out*/ readonly lastModified: pulumi.Output<string>;
     /**
-     * The Function Compute trigger name. It is the only in one service and is conflict with "namePrefix".
+     * The Function Compute trigger name. It is the only in one service and is conflict with "`namePrefix`".
      */
     declare public readonly name: pulumi.Output<string>;
     /**
@@ -628,15 +628,17 @@ export class Trigger extends pulumi.CustomResource {
      */
     declare public readonly sourceArn: pulumi.Output<string | undefined>;
     /**
-     * The Function Compute trigger ID.
+     * (String) The Function Compute trigger ID.
      */
     declare public /*out*/ readonly triggerId: pulumi.Output<string>;
     /**
-     * The Type of the trigger. Valid values: ["oss", "log", "timer", "http", "mnsTopic", "cdnEvents", "eventbridge"].
+     * The Type of the trigger. Valid values: `oss`, `log`, `timer`, `http`, `mnsTopic`, `cdnEvents`, `eventbridge`.
      *
      * > **NOTE:** Config does not support modification when type is mns_topic.
-     * **NOTE:** type = cdn_events, available in 1.47.0+.
-     * **NOTE:** type = eventbridge, available in 1.173.0+.
+     *
+     * > **NOTE:** type = cdn_events, available in 1.47.0+.
+     *
+     * > **NOTE:** type = eventbridge, available in 1.173.0+.
      */
     declare public readonly type: pulumi.Output<string>;
 
@@ -697,11 +699,11 @@ export class Trigger extends pulumi.CustomResource {
  */
 export interface TriggerState {
     /**
-     * The config of Function Compute trigger.It is valid when `type` is not "mnsTopic".See [Configure triggers and events](https://www.alibabacloud.com/help/doc-detail/70140.htm) for more details.
+     * The config of Function Compute trigger.It is valid when `type` is not "`mnsTopic`".See [Configure triggers and events](https://www.alibabacloud.com/help/doc-detail/70140.htm) for more details.
      */
     config?: pulumi.Input<string | undefined>;
     /**
-     * The config of Function Compute trigger when the type is "mnsTopic".It is conflict with `config`.
+     * The config of Function Compute trigger when the type is "`mnsTopic`".It is conflict with `config`.
      */
     configMns?: pulumi.Input<string | undefined>;
     /**
@@ -709,11 +711,11 @@ export interface TriggerState {
      */
     function?: pulumi.Input<string | undefined>;
     /**
-     * The date this resource was last modified.
+     * (String) The date this resource was last modified.
      */
     lastModified?: pulumi.Input<string | undefined>;
     /**
-     * The Function Compute trigger name. It is the only in one service and is conflict with "namePrefix".
+     * The Function Compute trigger name. It is the only in one service and is conflict with "`namePrefix`".
      */
     name?: pulumi.Input<string | undefined>;
     /**
@@ -733,15 +735,17 @@ export interface TriggerState {
      */
     sourceArn?: pulumi.Input<string | undefined>;
     /**
-     * The Function Compute trigger ID.
+     * (String) The Function Compute trigger ID.
      */
     triggerId?: pulumi.Input<string | undefined>;
     /**
-     * The Type of the trigger. Valid values: ["oss", "log", "timer", "http", "mnsTopic", "cdnEvents", "eventbridge"].
+     * The Type of the trigger. Valid values: `oss`, `log`, `timer`, `http`, `mnsTopic`, `cdnEvents`, `eventbridge`.
      *
      * > **NOTE:** Config does not support modification when type is mns_topic.
-     * **NOTE:** type = cdn_events, available in 1.47.0+.
-     * **NOTE:** type = eventbridge, available in 1.173.0+.
+     *
+     * > **NOTE:** type = cdn_events, available in 1.47.0+.
+     *
+     * > **NOTE:** type = eventbridge, available in 1.173.0+.
      */
     type?: pulumi.Input<string | undefined>;
 }
@@ -751,11 +755,11 @@ export interface TriggerState {
  */
 export interface TriggerArgs {
     /**
-     * The config of Function Compute trigger.It is valid when `type` is not "mnsTopic".See [Configure triggers and events](https://www.alibabacloud.com/help/doc-detail/70140.htm) for more details.
+     * The config of Function Compute trigger.It is valid when `type` is not "`mnsTopic`".See [Configure triggers and events](https://www.alibabacloud.com/help/doc-detail/70140.htm) for more details.
      */
     config?: pulumi.Input<string | undefined>;
     /**
-     * The config of Function Compute trigger when the type is "mnsTopic".It is conflict with `config`.
+     * The config of Function Compute trigger when the type is "`mnsTopic`".It is conflict with `config`.
      */
     configMns?: pulumi.Input<string | undefined>;
     /**
@@ -763,7 +767,7 @@ export interface TriggerArgs {
      */
     function: pulumi.Input<string>;
     /**
-     * The Function Compute trigger name. It is the only in one service and is conflict with "namePrefix".
+     * The Function Compute trigger name. It is the only in one service and is conflict with "`namePrefix`".
      */
     name?: pulumi.Input<string | undefined>;
     /**
@@ -783,11 +787,13 @@ export interface TriggerArgs {
      */
     sourceArn?: pulumi.Input<string | undefined>;
     /**
-     * The Type of the trigger. Valid values: ["oss", "log", "timer", "http", "mnsTopic", "cdnEvents", "eventbridge"].
+     * The Type of the trigger. Valid values: `oss`, `log`, `timer`, `http`, `mnsTopic`, `cdnEvents`, `eventbridge`.
      *
      * > **NOTE:** Config does not support modification when type is mns_topic.
-     * **NOTE:** type = cdn_events, available in 1.47.0+.
-     * **NOTE:** type = eventbridge, available in 1.173.0+.
+     *
+     * > **NOTE:** type = cdn_events, available in 1.47.0+.
+     *
+     * > **NOTE:** type = eventbridge, available in 1.173.0+.
      */
     type: pulumi.Input<string>;
 }

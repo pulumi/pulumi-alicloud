@@ -34,12 +34,12 @@ class GetImagesImageResult(dict):
                  image_type: _builtins.str,
                  platform: _builtins.str):
         """
-        :param _builtins.str description: The description of the image.
-        :param _builtins.str id: The ID of the Instance Image.
-        :param _builtins.str image_id: The ID of the image.
-        :param _builtins.str image_name: The name of the resource.
-        :param _builtins.str image_type: The type of the image. Valid values: `app`, `custom`, `system`.
-        :param _builtins.str platform: The platform of Plan supported.
+        :param _builtins.str description: (String) The description of the image.
+        :param _builtins.str id: (String) The ID of the Instance Image.
+        :param _builtins.str image_id: (String) The ID of the image.
+        :param _builtins.str image_name: (String) The name of the resource.
+        :param _builtins.str image_type: The image type. Valid values: `app`, `custom`, `system`.
+        :param _builtins.str platform: Available in v1.161.0. The platform of Image supported. Valid values: `Linux`, `Windows`.
         """
         pulumi.set(__self__, "description", description)
         pulumi.set(__self__, "id", id)
@@ -52,7 +52,7 @@ class GetImagesImageResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the image.
+        (String) The description of the image.
         """
         return pulumi.get(self, "description")
 
@@ -60,7 +60,7 @@ class GetImagesImageResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Instance Image.
+        (String) The ID of the Instance Image.
         """
         return pulumi.get(self, "id")
 
@@ -68,7 +68,7 @@ class GetImagesImageResult(dict):
     @pulumi.getter(name="imageId")
     def image_id(self) -> _builtins.str:
         """
-        The ID of the image.
+        (String) The ID of the image.
         """
         return pulumi.get(self, "image_id")
 
@@ -76,7 +76,7 @@ class GetImagesImageResult(dict):
     @pulumi.getter(name="imageName")
     def image_name(self) -> _builtins.str:
         """
-        The name of the resource.
+        (String) The name of the resource.
         """
         return pulumi.get(self, "image_name")
 
@@ -84,7 +84,7 @@ class GetImagesImageResult(dict):
     @pulumi.getter(name="imageType")
     def image_type(self) -> _builtins.str:
         """
-        The type of the image. Valid values: `app`, `custom`, `system`.
+        The image type. Valid values: `app`, `custom`, `system`.
         """
         return pulumi.get(self, "image_type")
 
@@ -92,7 +92,7 @@ class GetImagesImageResult(dict):
     @pulumi.getter
     def platform(self) -> _builtins.str:
         """
-        The platform of Plan supported.
+        Available in v1.161.0. The platform of Image supported. Valid values: `Linux`, `Windows`.
         """
         return pulumi.get(self, "platform")
 
@@ -114,19 +114,19 @@ class GetInstancesInstanceResult(dict):
                  public_ip_address: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str business_status: The billing status of the simple application server. Valid values: `Normal`, `Expired` and `Overdue`.
-        :param _builtins.str create_time: The time when the simple application server was created.
-        :param _builtins.str ddos_status: The DDoS protection status. Valid values: `Normal`, `BlackHole`, and `Defense`.
-        :param _builtins.str expired_time: The time when the simple application server expires.
-        :param _builtins.str id: The ID of the Instance.
-        :param _builtins.str image_id: The ID of the simple application server Image.
-        :param _builtins.str inner_ip_address: The internal IP address of the simple application server.
-        :param _builtins.str instance_id: The ID of the simple application server.
-        :param _builtins.str instance_name: The name of the resource.
-        :param _builtins.str payment_type: The billing method of the simple application server.
-        :param _builtins.str plan_id: The ID of the simple application server plan.
-        :param _builtins.str public_ip_address: The public IP address of the simple application server.
-        :param _builtins.str status: The status of the resource.
+        :param _builtins.str business_status: (String) The billing status of the simple application server. Valid values: `Normal`, `Expired` and `Overdue`.
+        :param _builtins.str create_time: (String) The time when the simple application server was created.
+        :param _builtins.str ddos_status: (String) The DDoS protection status. Valid values: `Normal`, `BlackHole`, and `Defense`.
+        :param _builtins.str expired_time: (String) The time when the simple application server expires.
+        :param _builtins.str id: (String) The ID of the Instance.
+        :param _builtins.str image_id: (String) The ID of the simple application server Image.
+        :param _builtins.str inner_ip_address: (String) The internal IP address of the simple application server.
+        :param _builtins.str instance_id: (String) The ID of the simple application server.
+        :param _builtins.str instance_name: (String) The name of the resource.
+        :param _builtins.str payment_type: The paymen type of the resource. Valid values: `Subscription`. Default Value: `Subscription`.
+        :param _builtins.str plan_id: (String) The ID of the simple application server plan.
+        :param _builtins.str public_ip_address: (String) The public IP address of the simple application server.
+        :param _builtins.str status: The status of the resource. Valid values: `Resetting`, `Running`, `Stopped`, `Upgrading`, `Disabled`, `Pending`, `Starting`, `Stopping`.
         """
         pulumi.set(__self__, "business_status", business_status)
         pulumi.set(__self__, "create_time", create_time)
@@ -146,7 +146,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="businessStatus")
     def business_status(self) -> _builtins.str:
         """
-        The billing status of the simple application server. Valid values: `Normal`, `Expired` and `Overdue`.
+        (String) The billing status of the simple application server. Valid values: `Normal`, `Expired` and `Overdue`.
         """
         return pulumi.get(self, "business_status")
 
@@ -154,7 +154,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The time when the simple application server was created.
+        (String) The time when the simple application server was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -162,7 +162,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="ddosStatus")
     def ddos_status(self) -> _builtins.str:
         """
-        The DDoS protection status. Valid values: `Normal`, `BlackHole`, and `Defense`.
+        (String) The DDoS protection status. Valid values: `Normal`, `BlackHole`, and `Defense`.
         """
         return pulumi.get(self, "ddos_status")
 
@@ -170,7 +170,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="expiredTime")
     def expired_time(self) -> _builtins.str:
         """
-        The time when the simple application server expires.
+        (String) The time when the simple application server expires.
         """
         return pulumi.get(self, "expired_time")
 
@@ -178,7 +178,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Instance.
+        (String) The ID of the Instance.
         """
         return pulumi.get(self, "id")
 
@@ -186,7 +186,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="imageId")
     def image_id(self) -> _builtins.str:
         """
-        The ID of the simple application server Image.
+        (String) The ID of the simple application server Image.
         """
         return pulumi.get(self, "image_id")
 
@@ -194,7 +194,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="innerIpAddress")
     def inner_ip_address(self) -> _builtins.str:
         """
-        The internal IP address of the simple application server.
+        (String) The internal IP address of the simple application server.
         """
         return pulumi.get(self, "inner_ip_address")
 
@@ -202,7 +202,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        The ID of the simple application server.
+        (String) The ID of the simple application server.
         """
         return pulumi.get(self, "instance_id")
 
@@ -210,7 +210,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="instanceName")
     def instance_name(self) -> _builtins.str:
         """
-        The name of the resource.
+        (String) The name of the resource.
         """
         return pulumi.get(self, "instance_name")
 
@@ -218,7 +218,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> _builtins.str:
         """
-        The billing method of the simple application server.
+        The paymen type of the resource. Valid values: `Subscription`. Default Value: `Subscription`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -226,7 +226,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="planId")
     def plan_id(self) -> _builtins.str:
         """
-        The ID of the simple application server plan.
+        (String) The ID of the simple application server plan.
         """
         return pulumi.get(self, "plan_id")
 
@@ -234,7 +234,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="publicIpAddress")
     def public_ip_address(self) -> _builtins.str:
         """
-        The public IP address of the simple application server.
+        (String) The public IP address of the simple application server.
         """
         return pulumi.get(self, "public_ip_address")
 
@@ -242,7 +242,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the resource.
+        The status of the resource. Valid values: `Resetting`, `Running`, `Stopped`, `Upgrading`, `Disabled`, `Pending`, `Starting`, `Stopping`.
         """
         return pulumi.get(self, "status")
 
@@ -256,11 +256,11 @@ class GetServerCustomImagesImageResult(dict):
                  id: _builtins.str,
                  platform: _builtins.str):
         """
-        :param _builtins.str custom_image_id: The first ID of the resource.
-        :param _builtins.str custom_image_name: The name of the resource.
-        :param _builtins.str description: Image description information.
-        :param _builtins.str id: The ID of the Custom Image.
-        :param _builtins.str platform: The type of operating system used by the Mirror. Valid values: `Linux`, `Windows`.
+        :param _builtins.str custom_image_id: (String) The first ID of the resource.
+        :param _builtins.str custom_image_name: (String) The name of the resource.
+        :param _builtins.str description: (String) Image description information.
+        :param _builtins.str id: (String) The ID of the Custom Image.
+        :param _builtins.str platform: (String) The type of operating system used by the Mirror. Valid values: `Linux`, `Windows`.
         """
         pulumi.set(__self__, "custom_image_id", custom_image_id)
         pulumi.set(__self__, "custom_image_name", custom_image_name)
@@ -272,7 +272,7 @@ class GetServerCustomImagesImageResult(dict):
     @pulumi.getter(name="customImageId")
     def custom_image_id(self) -> _builtins.str:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "custom_image_id")
 
@@ -280,7 +280,7 @@ class GetServerCustomImagesImageResult(dict):
     @pulumi.getter(name="customImageName")
     def custom_image_name(self) -> _builtins.str:
         """
-        The name of the resource.
+        (String) The name of the resource.
         """
         return pulumi.get(self, "custom_image_name")
 
@@ -288,7 +288,7 @@ class GetServerCustomImagesImageResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        Image description information.
+        (String) Image description information.
         """
         return pulumi.get(self, "description")
 
@@ -296,7 +296,7 @@ class GetServerCustomImagesImageResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Custom Image.
+        (String) The ID of the Custom Image.
         """
         return pulumi.get(self, "id")
 
@@ -304,7 +304,7 @@ class GetServerCustomImagesImageResult(dict):
     @pulumi.getter
     def platform(self) -> _builtins.str:
         """
-        The type of operating system used by the Mirror. Valid values: `Linux`, `Windows`.
+        (String) The type of operating system used by the Mirror. Valid values: `Linux`, `Windows`.
         """
         return pulumi.get(self, "platform")
 
@@ -324,17 +324,17 @@ class GetServerDisksDiskResult(dict):
                  size: _builtins.int,
                  status: _builtins.str):
         """
-        :param _builtins.str category: Disk type. Possible values: `ESSD`, `SSD`.
-        :param _builtins.str create_time: The time when the disk was created. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
-        :param _builtins.str device: The device name of the disk on the simple application server.
-        :param _builtins.str disk_id: The first ID of the resource.
-        :param _builtins.str disk_name: The name of the resource.
+        :param _builtins.str category: (String) Disk type. Possible values: `ESSD`, `SSD`.
+        :param _builtins.str create_time: (String) The time when the disk was created. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
+        :param _builtins.str device: (String) The device name of the disk on the simple application server.
+        :param _builtins.str disk_id: (String) The first ID of the resource.
+        :param _builtins.str disk_name: (String) The name of the resource.
         :param _builtins.str disk_type: The type of the disk. Possible values: `System`, `Data`.
-        :param _builtins.str id: The ID of the Disk.
-        :param _builtins.str instance_id: Alibaba Cloud simple application server instance ID.
-        :param _builtins.str payment_type: The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
-        :param _builtins.int size: The size of the disk. Unit: `GB`.
-        :param _builtins.str status: The status of the disk. Valid values: `ReIniting`, `Creating`, `In_Use`, `Available`, `Attaching`, `Detaching`.
+        :param _builtins.str id: (String) The ID of the Disk.
+        :param _builtins.str instance_id: The ID of the simple application server to which the disk is attached.
+        :param _builtins.str payment_type: (String) The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
+        :param _builtins.int size: (Int) The size of the disk. Unit: `GB`.
+        :param _builtins.str status: The status of the disk. Valid values: `ReIniting`, `Creating`, `In_use`, `Available`, `Attaching`, `Detaching`.
         """
         pulumi.set(__self__, "category", category)
         pulumi.set(__self__, "create_time", create_time)
@@ -352,7 +352,7 @@ class GetServerDisksDiskResult(dict):
     @pulumi.getter
     def category(self) -> _builtins.str:
         """
-        Disk type. Possible values: `ESSD`, `SSD`.
+        (String) Disk type. Possible values: `ESSD`, `SSD`.
         """
         return pulumi.get(self, "category")
 
@@ -360,7 +360,7 @@ class GetServerDisksDiskResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The time when the disk was created. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
+        (String) The time when the disk was created. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
         """
         return pulumi.get(self, "create_time")
 
@@ -368,7 +368,7 @@ class GetServerDisksDiskResult(dict):
     @pulumi.getter
     def device(self) -> _builtins.str:
         """
-        The device name of the disk on the simple application server.
+        (String) The device name of the disk on the simple application server.
         """
         return pulumi.get(self, "device")
 
@@ -376,7 +376,7 @@ class GetServerDisksDiskResult(dict):
     @pulumi.getter(name="diskId")
     def disk_id(self) -> _builtins.str:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "disk_id")
 
@@ -384,7 +384,7 @@ class GetServerDisksDiskResult(dict):
     @pulumi.getter(name="diskName")
     def disk_name(self) -> _builtins.str:
         """
-        The name of the resource.
+        (String) The name of the resource.
         """
         return pulumi.get(self, "disk_name")
 
@@ -400,7 +400,7 @@ class GetServerDisksDiskResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Disk.
+        (String) The ID of the Disk.
         """
         return pulumi.get(self, "id")
 
@@ -408,7 +408,7 @@ class GetServerDisksDiskResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        Alibaba Cloud simple application server instance ID.
+        The ID of the simple application server to which the disk is attached.
         """
         return pulumi.get(self, "instance_id")
 
@@ -416,7 +416,7 @@ class GetServerDisksDiskResult(dict):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> _builtins.str:
         """
-        The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
+        (String) The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -424,7 +424,7 @@ class GetServerDisksDiskResult(dict):
     @pulumi.getter
     def size(self) -> _builtins.int:
         """
-        The size of the disk. Unit: `GB`.
+        (Int) The size of the disk. Unit: `GB`.
         """
         return pulumi.get(self, "size")
 
@@ -432,7 +432,7 @@ class GetServerDisksDiskResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the disk. Valid values: `ReIniting`, `Creating`, `In_Use`, `Available`, `Attaching`, `Detaching`.
+        The status of the disk. Valid values: `ReIniting`, `Creating`, `In_use`, `Available`, `Attaching`, `Detaching`.
         """
         return pulumi.get(self, "status")
 
@@ -447,12 +447,12 @@ class GetServerFirewallRulesRuleResult(dict):
                  remark: _builtins.str,
                  rule_protocol: _builtins.str):
         """
-        :param _builtins.str firewall_rule_id: The ID of the firewall rule.
-        :param _builtins.str id: The ID of the Firewall Rule. The value formats as `<instance_id>:<firewall_rule_id>`.
+        :param _builtins.str firewall_rule_id: (String) The ID of the firewall rule.
+        :param _builtins.str id: (String) The ID of the Firewall Rule. The value formats as `<instance_id>:<firewall_rule_id>`.
         :param _builtins.str instance_id: Alibaba Cloud simple application server instance ID.
-        :param _builtins.str port: The port range of the firewall rule.
-        :param _builtins.str remark: The remarks of the firewall rule.
-        :param _builtins.str rule_protocol: The transport layer protocol. Valid values: `Tcp`, `Udp`, `TcpAndUdp`.
+        :param _builtins.str port: (String) The port range of the firewall rule.
+        :param _builtins.str remark: (String) The remarks of the firewall rule.
+        :param _builtins.str rule_protocol: (String) The transport layer protocol. Valid values: `Tcp`, `Udp`, `TcpAndUdp`.
         """
         pulumi.set(__self__, "firewall_rule_id", firewall_rule_id)
         pulumi.set(__self__, "id", id)
@@ -465,7 +465,7 @@ class GetServerFirewallRulesRuleResult(dict):
     @pulumi.getter(name="firewallRuleId")
     def firewall_rule_id(self) -> _builtins.str:
         """
-        The ID of the firewall rule.
+        (String) The ID of the firewall rule.
         """
         return pulumi.get(self, "firewall_rule_id")
 
@@ -473,7 +473,7 @@ class GetServerFirewallRulesRuleResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Firewall Rule. The value formats as `<instance_id>:<firewall_rule_id>`.
+        (String) The ID of the Firewall Rule. The value formats as `<instance_id>:<firewall_rule_id>`.
         """
         return pulumi.get(self, "id")
 
@@ -489,7 +489,7 @@ class GetServerFirewallRulesRuleResult(dict):
     @pulumi.getter
     def port(self) -> _builtins.str:
         """
-        The port range of the firewall rule.
+        (String) The port range of the firewall rule.
         """
         return pulumi.get(self, "port")
 
@@ -497,7 +497,7 @@ class GetServerFirewallRulesRuleResult(dict):
     @pulumi.getter
     def remark(self) -> _builtins.str:
         """
-        The remarks of the firewall rule.
+        (String) The remarks of the firewall rule.
         """
         return pulumi.get(self, "remark")
 
@@ -505,7 +505,7 @@ class GetServerFirewallRulesRuleResult(dict):
     @pulumi.getter(name="ruleProtocol")
     def rule_protocol(self) -> _builtins.str:
         """
-        The transport layer protocol. Valid values: `Tcp`, `Udp`, `TcpAndUdp`.
+        (String) The transport layer protocol. Valid values: `Tcp`, `Udp`, `TcpAndUdp`.
         """
         return pulumi.get(self, "rule_protocol")
 
@@ -526,10 +526,10 @@ class GetServerPlansPlanResult(dict):
         :param _builtins.int core: The number of CPU cores.
         :param _builtins.int disk_size: The size of the enhanced SSD (ESSD). Unit: GB.
         :param _builtins.int flow: The monthly data transfer quota. Unit: GB.
-        :param _builtins.str id: The ID of the Instance Plan.
+        :param _builtins.str id: (String) The ID of the Instance Plan.
         :param _builtins.float memory: The memory size. Unit: GB.
-        :param _builtins.str plan_id: The ID of the Instance Plan.
-        :param _builtins.str support_platform: The platform of Plan supported.
+        :param _builtins.str plan_id: (String) The ID of the Instance Plan.
+        :param _builtins.str support_platform: (String, Available in v1.161.0) The platform of Plan supported.
         """
         pulumi.set(__self__, "bandwidth", bandwidth)
         pulumi.set(__self__, "core", core)
@@ -576,7 +576,7 @@ class GetServerPlansPlanResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Instance Plan.
+        (String) The ID of the Instance Plan.
         """
         return pulumi.get(self, "id")
 
@@ -592,7 +592,7 @@ class GetServerPlansPlanResult(dict):
     @pulumi.getter(name="planId")
     def plan_id(self) -> _builtins.str:
         """
-        The ID of the Instance Plan.
+        (String) The ID of the Instance Plan.
         """
         return pulumi.get(self, "plan_id")
 
@@ -600,7 +600,7 @@ class GetServerPlansPlanResult(dict):
     @pulumi.getter(name="supportPlatform")
     def support_platform(self) -> _builtins.str:
         """
-        The platform of Plan supported.
+        (String, Available in v1.161.0) The platform of Plan supported.
         """
         return pulumi.get(self, "support_platform")
 
@@ -618,14 +618,14 @@ class GetServerSnapshotsSnapshotResult(dict):
                  source_disk_type: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str create_time: The time when the snapshot was created. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
-        :param _builtins.str disk_id: The ID of the source disk. This parameter has a value even after the source disk is released.
-        :param _builtins.str id: The ID of the Snapshot.
-        :param _builtins.str progress: The progress of snapshot creation.
-        :param _builtins.str remark: The remarks of the snapshot.
-        :param _builtins.str snapshot_id: The ID of the snapshot.
-        :param _builtins.str snapshot_name: The name of the snapshot.
-        :param _builtins.str source_disk_type: A snapshot of the source of a disk type. Possible values: `System`, `Data`.
+        :param _builtins.str create_time: (String) The time when the snapshot was created. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
+        :param _builtins.str disk_id: The ID of the disk.
+        :param _builtins.str id: (String) The ID of the Snapshot.
+        :param _builtins.str progress: (String) The progress of snapshot creation.
+        :param _builtins.str remark: (String) The remarks of the snapshot.
+        :param _builtins.str snapshot_id: (String) The ID of the snapshot.
+        :param _builtins.str snapshot_name: (String) The name of the snapshot.
+        :param _builtins.str source_disk_type: (String) A snapshot of the source of a disk type. Possible values: `System`, `Data`.
         :param _builtins.str status: The status of the snapshots. Valid values: `Progressing`, `Accomplished` and `Failed`.
         """
         pulumi.set(__self__, "create_time", create_time)
@@ -642,7 +642,7 @@ class GetServerSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The time when the snapshot was created. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
+        (String) The time when the snapshot was created. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
         """
         return pulumi.get(self, "create_time")
 
@@ -650,7 +650,7 @@ class GetServerSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="diskId")
     def disk_id(self) -> _builtins.str:
         """
-        The ID of the source disk. This parameter has a value even after the source disk is released.
+        The ID of the disk.
         """
         return pulumi.get(self, "disk_id")
 
@@ -658,7 +658,7 @@ class GetServerSnapshotsSnapshotResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Snapshot.
+        (String) The ID of the Snapshot.
         """
         return pulumi.get(self, "id")
 
@@ -666,7 +666,7 @@ class GetServerSnapshotsSnapshotResult(dict):
     @pulumi.getter
     def progress(self) -> _builtins.str:
         """
-        The progress of snapshot creation.
+        (String) The progress of snapshot creation.
         """
         return pulumi.get(self, "progress")
 
@@ -674,7 +674,7 @@ class GetServerSnapshotsSnapshotResult(dict):
     @pulumi.getter
     def remark(self) -> _builtins.str:
         """
-        The remarks of the snapshot.
+        (String) The remarks of the snapshot.
         """
         return pulumi.get(self, "remark")
 
@@ -682,7 +682,7 @@ class GetServerSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="snapshotId")
     def snapshot_id(self) -> _builtins.str:
         """
-        The ID of the snapshot.
+        (String) The ID of the snapshot.
         """
         return pulumi.get(self, "snapshot_id")
 
@@ -690,7 +690,7 @@ class GetServerSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="snapshotName")
     def snapshot_name(self) -> _builtins.str:
         """
-        The name of the snapshot.
+        (String) The name of the snapshot.
         """
         return pulumi.get(self, "snapshot_name")
 
@@ -698,7 +698,7 @@ class GetServerSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="sourceDiskType")
     def source_disk_type(self) -> _builtins.str:
         """
-        A snapshot of the source of a disk type. Possible values: `System`, `Data`.
+        (String) A snapshot of the source of a disk type. Possible values: `System`, `Data`.
         """
         return pulumi.get(self, "source_disk_type")
 

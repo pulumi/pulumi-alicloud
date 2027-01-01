@@ -109,14 +109,14 @@ public final class OriginPoolOriginArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Origin ID.
+     * (String) Origin ID.
      * 
      */
     @Import(name="originId")
     private @Nullable Output<String> originId;
 
     /**
-     * @return Origin ID.
+     * @return (String) Origin ID.
      * 
      */
     public Optional<Output<String>> originId() {
@@ -312,7 +312,7 @@ public final class OriginPoolOriginArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param originId Origin ID.
+         * @param originId (String) Origin ID.
          * 
          * @return builder
          * 
@@ -323,7 +323,7 @@ public final class OriginPoolOriginArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param originId Origin ID.
+         * @param originId (String) Origin ID.
          * 
          * @return builder
          * 

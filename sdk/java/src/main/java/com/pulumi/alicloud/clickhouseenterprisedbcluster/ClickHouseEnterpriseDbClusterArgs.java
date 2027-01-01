@@ -50,14 +50,14 @@ public final class ClickHouseEnterpriseDbClusterArgs extends com.pulumi.resource
     }
 
     /**
-     * The number of nodes. Valid values: 2 to 16. This parameter is required when NodeScaleMin and NodeScaleMax are configured to define the auto-scaling range.
+     * The number of nodes. Valid values: `2` to `16`. This parameter is required when NodeScaleMin and NodeScaleMax are configured to define the auto-scaling range.
      * 
      */
     @Import(name="nodeCount")
     private @Nullable Output<Integer> nodeCount;
 
     /**
-     * @return The number of nodes. Valid values: 2 to 16. This parameter is required when NodeScaleMin and NodeScaleMax are configured to define the auto-scaling range.
+     * @return The number of nodes. Valid values: `2` to `16`. This parameter is required when NodeScaleMin and NodeScaleMax are configured to define the auto-scaling range.
      * 
      */
     public Optional<Output<Integer>> nodeCount() {
@@ -80,14 +80,14 @@ public final class ClickHouseEnterpriseDbClusterArgs extends com.pulumi.resource
     }
 
     /**
-     * The minimum value for serverless node auto-scaling. Valid values: 4–32.
+     * The minimum value for serverless node auto-scaling. Valid values: `4` to `32`.
      * 
      */
     @Import(name="nodeScaleMin")
     private @Nullable Output<Integer> nodeScaleMin;
 
     /**
-     * @return The minimum value for serverless node auto-scaling. Valid values: 4–32.
+     * @return The minimum value for serverless node auto-scaling. Valid values: `4` to `32`.
      * 
      */
     public Optional<Output<Integer>> nodeScaleMin() {
@@ -287,7 +287,7 @@ public final class ClickHouseEnterpriseDbClusterArgs extends com.pulumi.resource
         }
 
         /**
-         * @param nodeCount The number of nodes. Valid values: 2 to 16. This parameter is required when NodeScaleMin and NodeScaleMax are configured to define the auto-scaling range.
+         * @param nodeCount The number of nodes. Valid values: `2` to `16`. This parameter is required when NodeScaleMin and NodeScaleMax are configured to define the auto-scaling range.
          * 
          * @return builder
          * 
@@ -298,7 +298,7 @@ public final class ClickHouseEnterpriseDbClusterArgs extends com.pulumi.resource
         }
 
         /**
-         * @param nodeCount The number of nodes. Valid values: 2 to 16. This parameter is required when NodeScaleMin and NodeScaleMax are configured to define the auto-scaling range.
+         * @param nodeCount The number of nodes. Valid values: `2` to `16`. This parameter is required when NodeScaleMin and NodeScaleMax are configured to define the auto-scaling range.
          * 
          * @return builder
          * 
@@ -329,7 +329,7 @@ public final class ClickHouseEnterpriseDbClusterArgs extends com.pulumi.resource
         }
 
         /**
-         * @param nodeScaleMin The minimum value for serverless node auto-scaling. Valid values: 4–32.
+         * @param nodeScaleMin The minimum value for serverless node auto-scaling. Valid values: `4` to `32`.
          * 
          * @return builder
          * 
@@ -340,7 +340,7 @@ public final class ClickHouseEnterpriseDbClusterArgs extends com.pulumi.resource
         }
 
         /**
-         * @param nodeScaleMin The minimum value for serverless node auto-scaling. Valid values: 4–32.
+         * @param nodeScaleMin The minimum value for serverless node auto-scaling. Valid values: `4` to `32`.
          * 
          * @return builder
          * 

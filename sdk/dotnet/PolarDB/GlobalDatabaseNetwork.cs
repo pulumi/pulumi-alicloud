@@ -25,6 +25,7 @@ namespace Pulumi.AliCloud.PolarDB
     /// using System.Linq;
     /// using Pulumi;
     /// using AliCloud = Pulumi.AliCloud;
+    /// using Std = Pulumi.Std;
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
@@ -34,6 +35,30 @@ namespace Pulumi.AliCloud.PolarDB
     ///         DbVersion = "8.0",
     ///         Category = "Normal",
     ///         PayType = "PostPaid",
+    ///     });
+    /// 
+    ///     var gdnNodeClass = "polar.mysql.x4.medium";
+    /// 
+    ///     var gdnNodeClassZones = Output.Tuple(@default, Std.Flatten.Invoke(new()
+    ///     {
+    ///         Input = .Select(engine =&gt; {
+    ///             return .Select(node =&gt; {
+    ///                 return node.DbNodeClass;
+    ///             }).ToList();
+    ///         }).ToList(),
+    ///     }).Apply(invoke =&gt; Std.Contains.Invoke(new()
+    ///     {
+    ///         Input = invoke.Result,
+    ///         Element = gdnNodeClass,
+    ///     }))).Apply(values =&gt;
+    ///     {
+    ///         var @default = values.Item1;
+    ///         var invoke = values.Item2;
+    ///         return .Where(class =&gt; {
+    ///             return invoke.Result;
+    ///         }).Select(class =&gt; {
+    ///             return @class.ZoneId;
+    ///         }).ToList();
     ///     });
     /// 
     ///     var defaultNetwork = new AliCloud.Vpc.Network("default", new()
@@ -46,7 +71,7 @@ namespace Pulumi.AliCloud.PolarDB
     ///     {
     ///         VpcId = defaultNetwork.Id,
     ///         CidrBlock = "172.16.0.0/24",
-    ///         ZoneId = @default.Apply(@default =&gt; @default.Apply(getNodeClassesResult =&gt; getNodeClassesResult.Classes[0]?.ZoneId)),
+    ///         ZoneId = gdnNodeClassZones[0],
     ///         VswitchName = "terraform-example",
     ///     });
     /// 
@@ -54,7 +79,7 @@ namespace Pulumi.AliCloud.PolarDB
     ///     {
     ///         DbType = "MySQL",
     ///         DbVersion = "8.0",
-    ///         DbNodeClass = @default.Apply(@default =&gt; @default.Apply(getNodeClassesResult =&gt; getNodeClassesResult.Classes[0]?.SupportedEngines[0]?.AvailableResources[0]?.DbNodeClass)),
+    ///         DbNodeClass = gdnNodeClass,
     ///         PayType = "PostPaid",
     ///         VswitchId = defaultSwitch.Id,
     ///         Description = "terraform-example",
@@ -64,6 +89,8 @@ namespace Pulumi.AliCloud.PolarDB
     ///     {
     ///         DbClusterId = defaultCluster.Id,
     ///         Description = "terraform-example",
+    ///         GdnVersion = "1.0",
+    ///         EnableGlobalDomainName = true,
     ///     });
     /// 
     /// });
@@ -95,7 +122,19 @@ namespace Pulumi.AliCloud.PolarDB
         public Output<string> Description { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the Global Database Network.
+        /// Specifies whether to create a global domain name. The effective setting is read from the presence of `GlobalDomainName`, so import and refresh recover the current setting. When omitted, the current setting is preserved.
+        /// </summary>
+        [Output("enableGlobalDomainName")]
+        public Output<bool> EnableGlobalDomainName { get; private set; } = null!;
+
+        /// <summary>
+        /// The version of the Global Database Network. The value must not be empty. When omitted, the service uses `1.0`. Changing this value replaces the resource. If an imported resource's response omits `Labels.GDNVersion`, leave this argument unset until the version can be read; Terraform rejects setting an explicit version while the current version is unknown instead of replacing the resource.
+        /// </summary>
+        [Output("gdnVersion")]
+        public Output<string> GdnVersion { get; private set; } = null!;
+
+        /// <summary>
+        /// (String) The status of the Global Database Network.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -158,6 +197,18 @@ namespace Pulumi.AliCloud.PolarDB
         [Input("description")]
         public Input<string>? Description { get; set; }
 
+        /// <summary>
+        /// Specifies whether to create a global domain name. The effective setting is read from the presence of `GlobalDomainName`, so import and refresh recover the current setting. When omitted, the current setting is preserved.
+        /// </summary>
+        [Input("enableGlobalDomainName")]
+        public Input<bool>? EnableGlobalDomainName { get; set; }
+
+        /// <summary>
+        /// The version of the Global Database Network. The value must not be empty. When omitted, the service uses `1.0`. Changing this value replaces the resource. If an imported resource's response omits `Labels.GDNVersion`, leave this argument unset until the version can be read; Terraform rejects setting an explicit version while the current version is unknown instead of replacing the resource.
+        /// </summary>
+        [Input("gdnVersion")]
+        public Input<string>? GdnVersion { get; set; }
+
         public GlobalDatabaseNetworkArgs()
         {
         }
@@ -179,7 +230,19 @@ namespace Pulumi.AliCloud.PolarDB
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The status of the Global Database Network.
+        /// Specifies whether to create a global domain name. The effective setting is read from the presence of `GlobalDomainName`, so import and refresh recover the current setting. When omitted, the current setting is preserved.
+        /// </summary>
+        [Input("enableGlobalDomainName")]
+        public Input<bool>? EnableGlobalDomainName { get; set; }
+
+        /// <summary>
+        /// The version of the Global Database Network. The value must not be empty. When omitted, the service uses `1.0`. Changing this value replaces the resource. If an imported resource's response omits `Labels.GDNVersion`, leave this argument unset until the version can be read; Terraform rejects setting an explicit version while the current version is unknown instead of replacing the resource.
+        /// </summary>
+        [Input("gdnVersion")]
+        public Input<string>? GdnVersion { get; set; }
+
+        /// <summary>
+        /// (String) The status of the Global Database Network.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

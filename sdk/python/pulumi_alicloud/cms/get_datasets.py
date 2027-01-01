@@ -56,7 +56,7 @@ class GetDatasetsResult:
     @pulumi.getter
     def datasets(self) -> Sequence['outputs.GetDatasetsDatasetResult']:
         """
-        A list of Cms Datasets. Each element contains the following attributes:
+        A list of Cms Datasets.
         """
         return pulumi.get(self, "datasets")
 
@@ -82,7 +82,7 @@ class GetDatasetsResult:
     @pulumi.getter
     def workspace(self) -> _builtins.str:
         """
-        The name of the workspace to which the dataset belongs.
+        (String) The name of the workspace to which the dataset belongs.
         """
         return pulumi.get(self, "workspace")
 

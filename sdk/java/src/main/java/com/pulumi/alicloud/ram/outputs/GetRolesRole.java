@@ -12,37 +12,37 @@ import java.util.Objects;
 @CustomType
 public final class GetRolesRole {
     /**
-     * @return The Alibaba Cloud Resource Name (ARN) of the RAM role.
+     * @return (String) The Alibaba Cloud Resource Name (ARN) of the RAM role.
      * 
      */
     private String arn;
     /**
-     * @return The policy that specifies the trusted entity to assume the RAM role.
+     * @return (String) The policy that specifies the trusted entity to assume the RAM role.
      * 
      */
     private String assumeRolePolicyDocument;
     /**
-     * @return The creation time.
+     * @return (String) The creation time.
      * 
      */
     private String createDate;
     /**
-     * @return The description of the RAM role.
+     * @return (String) The description of the RAM role.
      * 
      */
     private String description;
     /**
-     * @return The policy that specifies the trusted entity to assume the RAM role.
+     * @return (String) The policy that specifies the trusted entity to assume the RAM role.
      * 
      */
     private String document;
     /**
-     * @return The ID of the RAM role.
+     * @return (String) The ID of the RAM role.
      * 
      */
     private String id;
     /**
-     * @return The name of the RAM role.
+     * @return (String) The name of the RAM role.
      * 
      */
     private String name;
@@ -52,56 +52,56 @@ public final class GetRolesRole {
      */
     private Map<String,String> tags;
     /**
-     * @return The update time.
+     * @return (String) The update time.
      * 
      */
     private String updateDate;
 
     private GetRolesRole() {}
     /**
-     * @return The Alibaba Cloud Resource Name (ARN) of the RAM role.
+     * @return (String) The Alibaba Cloud Resource Name (ARN) of the RAM role.
      * 
      */
     public String arn() {
         return this.arn;
     }
     /**
-     * @return The policy that specifies the trusted entity to assume the RAM role.
+     * @return (String) The policy that specifies the trusted entity to assume the RAM role.
      * 
      */
     public String assumeRolePolicyDocument() {
         return this.assumeRolePolicyDocument;
     }
     /**
-     * @return The creation time.
+     * @return (String) The creation time.
      * 
      */
     public String createDate() {
         return this.createDate;
     }
     /**
-     * @return The description of the RAM role.
+     * @return (String) The description of the RAM role.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The policy that specifies the trusted entity to assume the RAM role.
+     * @return (String) The policy that specifies the trusted entity to assume the RAM role.
      * 
      */
     public String document() {
         return this.document;
     }
     /**
-     * @return The ID of the RAM role.
+     * @return (String) The ID of the RAM role.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The name of the RAM role.
+     * @return (String) The name of the RAM role.
      * 
      */
     public String name() {
@@ -115,7 +115,7 @@ public final class GetRolesRole {
         return this.tags;
     }
     /**
-     * @return The update time.
+     * @return (String) The update time.
      * 
      */
     public String updateDate() {

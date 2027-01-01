@@ -151,15 +151,15 @@ export interface GetGatewayVcoRoutesResult {
     readonly pageSize?: number;
     readonly routeEntryType?: string;
     /**
-     * A list of Vpn Gateway Vco Routes. Each element contains the following attributes:
+     * A list of Vpn Gateway Vco Routes.
      */
     readonly routes: outputs.vpn.GetGatewayVcoRoutesRoute[];
     /**
-     * The status of the vpn route entry.
+     * (String) The status of the vpn route entry.
      */
     readonly status?: string;
     /**
-     * The id of the vpn connection.
+     * (String) The id of the vpn connection.
      */
     readonly vpnConnectionId: string;
 }

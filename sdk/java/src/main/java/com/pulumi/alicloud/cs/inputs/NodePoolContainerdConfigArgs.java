@@ -18,14 +18,14 @@ public final class NodePoolContainerdConfigArgs extends com.pulumi.resources.Res
     public static final NodePoolContainerdConfigArgs Empty = new NodePoolContainerdConfigArgs();
 
     /**
-     * Whether to ignore volumes defined in the image. Valid values: lowercase `&#34;true&#34;`, `&#34;false&#34;` or `&#34;&#34;`. If not set (or set to `&#34;&#34;`), this option is not written to the node containerd configuration. Explicitly setting it (including `&#34;false&#34;`) writes the key to the containerd configuration. Removing this field from the configuration removes the key from the cloud-side containerd configuration.
+     * Whether to ignore volumes defined in the image. Valid values: `lowercase` `&#34;true&#34;`, `&#34;false&#34;` or `&#34;&#34;`. If not set (or set to `&#34;&#34;`), this option is not written to the node containerd configuration. Explicitly setting it (including `&#34;false&#34;`) writes the key to the containerd configuration. Removing this field from the configuration removes the key from the cloud-side containerd configuration.
      * 
      */
     @Import(name="ignoreImageDefinedVolume")
     private @Nullable Output<String> ignoreImageDefinedVolume;
 
     /**
-     * @return Whether to ignore volumes defined in the image. Valid values: lowercase `&#34;true&#34;`, `&#34;false&#34;` or `&#34;&#34;`. If not set (or set to `&#34;&#34;`), this option is not written to the node containerd configuration. Explicitly setting it (including `&#34;false&#34;`) writes the key to the containerd configuration. Removing this field from the configuration removes the key from the cloud-side containerd configuration.
+     * @return Whether to ignore volumes defined in the image. Valid values: `lowercase` `&#34;true&#34;`, `&#34;false&#34;` or `&#34;&#34;`. If not set (or set to `&#34;&#34;`), this option is not written to the node containerd configuration. Explicitly setting it (including `&#34;false&#34;`) writes the key to the containerd configuration. Removing this field from the configuration removes the key from the cloud-side containerd configuration.
      * 
      */
     public Optional<Output<String>> ignoreImageDefinedVolume() {
@@ -153,7 +153,7 @@ public final class NodePoolContainerdConfigArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param ignoreImageDefinedVolume Whether to ignore volumes defined in the image. Valid values: lowercase `&#34;true&#34;`, `&#34;false&#34;` or `&#34;&#34;`. If not set (or set to `&#34;&#34;`), this option is not written to the node containerd configuration. Explicitly setting it (including `&#34;false&#34;`) writes the key to the containerd configuration. Removing this field from the configuration removes the key from the cloud-side containerd configuration.
+         * @param ignoreImageDefinedVolume Whether to ignore volumes defined in the image. Valid values: `lowercase` `&#34;true&#34;`, `&#34;false&#34;` or `&#34;&#34;`. If not set (or set to `&#34;&#34;`), this option is not written to the node containerd configuration. Explicitly setting it (including `&#34;false&#34;`) writes the key to the containerd configuration. Removing this field from the configuration removes the key from the cloud-side containerd configuration.
          * 
          * @return builder
          * 
@@ -164,7 +164,7 @@ public final class NodePoolContainerdConfigArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param ignoreImageDefinedVolume Whether to ignore volumes defined in the image. Valid values: lowercase `&#34;true&#34;`, `&#34;false&#34;` or `&#34;&#34;`. If not set (or set to `&#34;&#34;`), this option is not written to the node containerd configuration. Explicitly setting it (including `&#34;false&#34;`) writes the key to the containerd configuration. Removing this field from the configuration removes the key from the cloud-side containerd configuration.
+         * @param ignoreImageDefinedVolume Whether to ignore volumes defined in the image. Valid values: `lowercase` `&#34;true&#34;`, `&#34;false&#34;` or `&#34;&#34;`. If not set (or set to `&#34;&#34;`), this option is not written to the node containerd configuration. Explicitly setting it (including `&#34;false&#34;`) writes the key to the containerd configuration. Removing this field from the configuration removes the key from the cloud-side containerd configuration.
          * 
          * @return builder
          * 

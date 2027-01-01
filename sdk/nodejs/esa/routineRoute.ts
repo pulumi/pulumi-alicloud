@@ -101,7 +101,7 @@ export class RoutineRoute extends pulumi.CustomResource {
      */
     declare public readonly bypass: pulumi.Output<string>;
     /**
-     * Config Id
+     * (Int) Config Id
      */
     declare public /*out*/ readonly configId: pulumi.Output<number>;
     /**
@@ -123,7 +123,7 @@ export class RoutineRoute extends pulumi.CustomResource {
      */
     declare public readonly routineName: pulumi.Output<string>;
     /**
-     * The rule content.
+     * The rule content, written as a conditional expression that matches incoming requests. For example, `(http.host eq "video.example.com")` matches requests whose host is `video.example.com`; conditions can be combined with `and`/`or`, as in `(http.request.method eq "GET" and http.host eq "video.example.com")`.
      */
     declare public readonly rule: pulumi.Output<string>;
     /**
@@ -200,7 +200,7 @@ export interface RoutineRouteState {
      */
     bypass?: pulumi.Input<string | undefined>;
     /**
-     * Config Id
+     * (Int) Config Id
      */
     configId?: pulumi.Input<number | undefined>;
     /**
@@ -222,7 +222,7 @@ export interface RoutineRouteState {
      */
     routineName?: pulumi.Input<string | undefined>;
     /**
-     * The rule content.
+     * The rule content, written as a conditional expression that matches incoming requests. For example, `(http.host eq "video.example.com")` matches requests whose host is `video.example.com`; conditions can be combined with `and`/`or`, as in `(http.request.method eq "GET" and http.host eq "video.example.com")`.
      */
     rule?: pulumi.Input<string | undefined>;
     /**
@@ -264,7 +264,7 @@ export interface RoutineRouteArgs {
      */
     routineName: pulumi.Input<string>;
     /**
-     * The rule content.
+     * The rule content, written as a conditional expression that matches incoming requests. For example, `(http.host eq "video.example.com")` matches requests whose host is `video.example.com`; conditions can be combined with `and`/`or`, as in `(http.request.method eq "GET" and http.host eq "video.example.com")`.
      */
     rule: pulumi.Input<string>;
     /**

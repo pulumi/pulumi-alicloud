@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.AliCloud.CR
 {
     /// <summary>
-    /// &gt; **DEPRECATION NOTICE:** This resource is deprecated and will be removed in a future release.
+    /// &gt; **DEPRECATED:** This resource has been deprecated since v1.276.0 and will be removed in the future. Please use `alicloud.cs.RegistryEnterpriseNamespace` instead.
     /// 
     /// This resource will help you to manager Container Registry namespaces, see [What is Namespace](https://www.alibabacloud.com/help/en/acr/developer-reference/api-cr-2018-12-01-createnamespace).
     /// 
@@ -69,7 +69,7 @@ namespace Pulumi.AliCloud.CR
         public Output<bool> AutoCreate { get; private set; } = null!;
 
         /// <summary>
-        /// `PUBLIC` or `PRIVATE`, default repository visibility in this namespace.
+        /// `PUBLIC` or `PRIVATE`, default repository visibility in this namespace. Valid values: `PUBLIC`, `PRIVATE`.
         /// </summary>
         [Output("defaultVisibility")]
         public Output<string> DefaultVisibility { get; private set; } = null!;
@@ -133,7 +133,7 @@ namespace Pulumi.AliCloud.CR
         public Input<bool> AutoCreate { get; set; } = null!;
 
         /// <summary>
-        /// `PUBLIC` or `PRIVATE`, default repository visibility in this namespace.
+        /// `PUBLIC` or `PRIVATE`, default repository visibility in this namespace. Valid values: `PUBLIC`, `PRIVATE`.
         /// </summary>
         [Input("defaultVisibility", required: true)]
         public Input<string> DefaultVisibility { get; set; } = null!;
@@ -159,7 +159,7 @@ namespace Pulumi.AliCloud.CR
         public Input<bool>? AutoCreate { get; set; }
 
         /// <summary>
-        /// `PUBLIC` or `PRIVATE`, default repository visibility in this namespace.
+        /// `PUBLIC` or `PRIVATE`, default repository visibility in this namespace. Valid values: `PUBLIC`, `PRIVATE`.
         /// </summary>
         [Input("defaultVisibility")]
         public Input<string>? DefaultVisibility { get; set; }

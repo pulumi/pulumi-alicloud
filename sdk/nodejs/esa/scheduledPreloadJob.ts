@@ -86,11 +86,11 @@ export class ScheduledPreloadJob extends pulumi.CustomResource {
     }
 
     /**
-     * The time when the task was created.
+     * (String) The time when the task was created.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
-     * The method to submit the URLs to be prefetched.
+     * The method to submit the URLs to be prefetched. Valid values: `textBox`, `oss`.
      */
     declare public readonly insertWay: pulumi.Output<string>;
     /**
@@ -100,7 +100,7 @@ export class ScheduledPreloadJob extends pulumi.CustomResource {
      */
     declare public readonly ossUrl: pulumi.Output<string | undefined>;
     /**
-     * The ID of the prefetch task.
+     * (String) The ID of the prefetch task.
      */
     declare public /*out*/ readonly scheduledPreloadJobId: pulumi.Output<string>;
     /**
@@ -167,11 +167,11 @@ export class ScheduledPreloadJob extends pulumi.CustomResource {
  */
 export interface ScheduledPreloadJobState {
     /**
-     * The time when the task was created.
+     * (String) The time when the task was created.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
-     * The method to submit the URLs to be prefetched.
+     * The method to submit the URLs to be prefetched. Valid values: `textBox`, `oss`.
      */
     insertWay?: pulumi.Input<string | undefined>;
     /**
@@ -181,7 +181,7 @@ export interface ScheduledPreloadJobState {
      */
     ossUrl?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the prefetch task.
+     * (String) The ID of the prefetch task.
      */
     scheduledPreloadJobId?: pulumi.Input<string | undefined>;
     /**
@@ -205,7 +205,7 @@ export interface ScheduledPreloadJobState {
  */
 export interface ScheduledPreloadJobArgs {
     /**
-     * The method to submit the URLs to be prefetched.
+     * The method to submit the URLs to be prefetched. Valid values: `textBox`, `oss`.
      */
     insertWay: pulumi.Input<string>;
     /**

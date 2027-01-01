@@ -66,7 +66,7 @@ class _BucketCnameTokenState:
 
         :param pulumi.Input[_builtins.str] bucket: The name of the bucket
         :param pulumi.Input[_builtins.str] domain: The custom domain
-        :param pulumi.Input[_builtins.str] token: Token used to verify domain ownership
+        :param pulumi.Input[_builtins.str] token: (String) Token used to verify domain ownership
         """
         if bucket is not None:
             pulumi.set(__self__, "bucket", bucket)
@@ -103,7 +103,7 @@ class _BucketCnameTokenState:
     @pulumi.getter
     def token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Token used to verify domain ownership
+        (String) Token used to verify domain ownership
         """
         return pulumi.get(self, "token")
 
@@ -275,7 +275,7 @@ class BucketCnameToken(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] bucket: The name of the bucket
         :param pulumi.Input[_builtins.str] domain: The custom domain
-        :param pulumi.Input[_builtins.str] token: Token used to verify domain ownership
+        :param pulumi.Input[_builtins.str] token: (String) Token used to verify domain ownership
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -318,7 +318,7 @@ class BucketCnameToken(pulumi.CustomResource):
     @pulumi.getter
     def token(self) -> pulumi.Output[_builtins.str]:
         """
-        Token used to verify domain ownership
+        (String) Token used to verify domain ownership
         """
         return pulumi.get(self, "token")
 

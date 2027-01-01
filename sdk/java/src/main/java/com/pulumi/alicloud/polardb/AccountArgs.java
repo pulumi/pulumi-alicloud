@@ -76,7 +76,7 @@ public final class AccountArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The account password. It conflicts with `kmsEncryptedPassword` and `accountPasswordWo`, and one of `accountPassword`, `kmsEncryptedPassword` and `accountPasswordWo` must be set. Must  meet the following requirements:
+     * The account password. It conflicts with `kmsEncryptedPassword` and `accountPasswordWo`, and one of `accountPassword`, `kmsEncryptedPassword` and `accountPasswordWo` must be set. This parameter is not returned by the API and must be manually configured after import. Must  meet the following requirements:
      * - Contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters.
      * - Be 8 to 32 characters in length.
      * - Special characters include !{@literal @}#$%^&amp;*()_+-=.
@@ -86,7 +86,7 @@ public final class AccountArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> accountPassword;
 
     /**
-     * @return The account password. It conflicts with `kmsEncryptedPassword` and `accountPasswordWo`, and one of `accountPassword`, `kmsEncryptedPassword` and `accountPasswordWo` must be set. Must  meet the following requirements:
+     * @return The account password. It conflicts with `kmsEncryptedPassword` and `accountPasswordWo`, and one of `accountPassword`, `kmsEncryptedPassword` and `accountPasswordWo` must be set. This parameter is not returned by the API and must be manually configured after import. Must  meet the following requirements:
      * - Contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters.
      * - Be 8 to 32 characters in length.
      * - Special characters include !{@literal @}#$%^&amp;*()_+-=.
@@ -113,7 +113,7 @@ public final class AccountArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-     * The write-only password of the account. It is only sent to the server when the resource is created or the `accountPasswordWoVersion` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `accountPasswordWoVersion`. It conflicts with `accountPassword` and `kmsEncryptedPassword`, and one of `accountPassword`, `kmsEncryptedPassword` and `accountPasswordWo` must be set.
+     * The write-only password of the account. It is only sent to the server when the resource is created or the `accountPasswordWoVersion` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `accountPasswordWoVersion`. It conflicts with `accountPassword` and `kmsEncryptedPassword`, and one of `accountPassword`, `kmsEncryptedPassword` and `accountPasswordWo` must be set. This parameter is not returned by the API and must be manually configured after import.
      * 
      */
     @Import(name="accountPasswordWo")
@@ -121,7 +121,7 @@ public final class AccountArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-     * The write-only password of the account. It is only sent to the server when the resource is created or the `accountPasswordWoVersion` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `accountPasswordWoVersion`. It conflicts with `accountPassword` and `kmsEncryptedPassword`, and one of `accountPassword`, `kmsEncryptedPassword` and `accountPasswordWo` must be set.
+     * The write-only password of the account. It is only sent to the server when the resource is created or the `accountPasswordWoVersion` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `accountPasswordWoVersion`. It conflicts with `accountPassword` and `kmsEncryptedPassword`, and one of `accountPassword`, `kmsEncryptedPassword` and `accountPasswordWo` must be set. This parameter is not returned by the API and must be manually configured after import.
      * 
      */
     public Optional<Output<String>> accountPasswordWo() {
@@ -129,14 +129,14 @@ public final class AccountArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes.
+     * The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes. This parameter must be specified together with `accountPasswordWo`. This parameter is not returned by the API and must be manually configured after import.
      * 
      */
     @Import(name="accountPasswordWoVersion")
     private @Nullable Output<Integer> accountPasswordWoVersion;
 
     /**
-     * @return The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes.
+     * @return The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes. This parameter must be specified together with `accountPasswordWo`. This parameter is not returned by the API and must be manually configured after import.
      * 
      */
     public Optional<Output<Integer>> accountPasswordWoVersion() {
@@ -144,14 +144,14 @@ public final class AccountArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The account type. Default value:`Normal`. Valid values: `Normal`, `Super`.
+     * The account type. Default value:`Normal`. Valid values: `DynamoDB`, `Normal`, `Super`.
      * 
      */
     @Import(name="accountType")
     private @Nullable Output<String> accountType;
 
     /**
-     * @return The account type. Default value:`Normal`. Valid values: `Normal`, `Super`.
+     * @return The account type. Default value:`Normal`. Valid values: `DynamoDB`, `Normal`, `Super`.
      * 
      */
     public Optional<Output<String>> accountType() {
@@ -174,14 +174,14 @@ public final class AccountArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * An KMS encrypts password used to a db account. It conflicts with `accountPassword` and `accountPasswordWo`, and one of `accountPassword`, `kmsEncryptedPassword` and `accountPasswordWo` must be set.
+     * An KMS encrypts password used to a db account. It conflicts with `accountPassword` and `accountPasswordWo`, and one of `accountPassword`, `kmsEncryptedPassword` and `accountPasswordWo` must be set. This parameter is not returned by the API and must be manually configured after import.
      * 
      */
     @Import(name="kmsEncryptedPassword")
     private @Nullable Output<String> kmsEncryptedPassword;
 
     /**
-     * @return An KMS encrypts password used to a db account. It conflicts with `accountPassword` and `accountPasswordWo`, and one of `accountPassword`, `kmsEncryptedPassword` and `accountPasswordWo` must be set.
+     * @return An KMS encrypts password used to a db account. It conflicts with `accountPassword` and `accountPasswordWo`, and one of `accountPassword`, `kmsEncryptedPassword` and `accountPasswordWo` must be set. This parameter is not returned by the API and must be manually configured after import.
      * 
      */
     public Optional<Output<String>> kmsEncryptedPassword() {
@@ -313,7 +313,7 @@ public final class AccountArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param accountPassword The account password. It conflicts with `kmsEncryptedPassword` and `accountPasswordWo`, and one of `accountPassword`, `kmsEncryptedPassword` and `accountPasswordWo` must be set. Must  meet the following requirements:
+         * @param accountPassword The account password. It conflicts with `kmsEncryptedPassword` and `accountPasswordWo`, and one of `accountPassword`, `kmsEncryptedPassword` and `accountPasswordWo` must be set. This parameter is not returned by the API and must be manually configured after import. Must  meet the following requirements:
          * - Contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters.
          * - Be 8 to 32 characters in length.
          * - Special characters include !{@literal @}#$%^&amp;*()_+-=.
@@ -327,7 +327,7 @@ public final class AccountArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param accountPassword The account password. It conflicts with `kmsEncryptedPassword` and `accountPasswordWo`, and one of `accountPassword`, `kmsEncryptedPassword` and `accountPasswordWo` must be set. Must  meet the following requirements:
+         * @param accountPassword The account password. It conflicts with `kmsEncryptedPassword` and `accountPasswordWo`, and one of `accountPassword`, `kmsEncryptedPassword` and `accountPasswordWo` must be set. This parameter is not returned by the API and must be manually configured after import. Must  meet the following requirements:
          * - Contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters.
          * - Be 8 to 32 characters in length.
          * - Special characters include !{@literal @}#$%^&amp;*()_+-=.
@@ -362,7 +362,7 @@ public final class AccountArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param accountPasswordWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-         * The write-only password of the account. It is only sent to the server when the resource is created or the `accountPasswordWoVersion` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `accountPasswordWoVersion`. It conflicts with `accountPassword` and `kmsEncryptedPassword`, and one of `accountPassword`, `kmsEncryptedPassword` and `accountPasswordWo` must be set.
+         * The write-only password of the account. It is only sent to the server when the resource is created or the `accountPasswordWoVersion` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `accountPasswordWoVersion`. It conflicts with `accountPassword` and `kmsEncryptedPassword`, and one of `accountPassword`, `kmsEncryptedPassword` and `accountPasswordWo` must be set. This parameter is not returned by the API and must be manually configured after import.
          * 
          * @return builder
          * 
@@ -374,7 +374,7 @@ public final class AccountArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param accountPasswordWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-         * The write-only password of the account. It is only sent to the server when the resource is created or the `accountPasswordWoVersion` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `accountPasswordWoVersion`. It conflicts with `accountPassword` and `kmsEncryptedPassword`, and one of `accountPassword`, `kmsEncryptedPassword` and `accountPasswordWo` must be set.
+         * The write-only password of the account. It is only sent to the server when the resource is created or the `accountPasswordWoVersion` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `accountPasswordWoVersion`. It conflicts with `accountPassword` and `kmsEncryptedPassword`, and one of `accountPassword`, `kmsEncryptedPassword` and `accountPasswordWo` must be set. This parameter is not returned by the API and must be manually configured after import.
          * 
          * @return builder
          * 
@@ -384,7 +384,7 @@ public final class AccountArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param accountPasswordWoVersion The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes.
+         * @param accountPasswordWoVersion The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes. This parameter must be specified together with `accountPasswordWo`. This parameter is not returned by the API and must be manually configured after import.
          * 
          * @return builder
          * 
@@ -395,7 +395,7 @@ public final class AccountArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param accountPasswordWoVersion The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes.
+         * @param accountPasswordWoVersion The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes. This parameter must be specified together with `accountPasswordWo`. This parameter is not returned by the API and must be manually configured after import.
          * 
          * @return builder
          * 
@@ -405,7 +405,7 @@ public final class AccountArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param accountType The account type. Default value:`Normal`. Valid values: `Normal`, `Super`.
+         * @param accountType The account type. Default value:`Normal`. Valid values: `DynamoDB`, `Normal`, `Super`.
          * 
          * @return builder
          * 
@@ -416,7 +416,7 @@ public final class AccountArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param accountType The account type. Default value:`Normal`. Valid values: `Normal`, `Super`.
+         * @param accountType The account type. Default value:`Normal`. Valid values: `DynamoDB`, `Normal`, `Super`.
          * 
          * @return builder
          * 
@@ -447,7 +447,7 @@ public final class AccountArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param kmsEncryptedPassword An KMS encrypts password used to a db account. It conflicts with `accountPassword` and `accountPasswordWo`, and one of `accountPassword`, `kmsEncryptedPassword` and `accountPasswordWo` must be set.
+         * @param kmsEncryptedPassword An KMS encrypts password used to a db account. It conflicts with `accountPassword` and `accountPasswordWo`, and one of `accountPassword`, `kmsEncryptedPassword` and `accountPasswordWo` must be set. This parameter is not returned by the API and must be manually configured after import.
          * 
          * @return builder
          * 
@@ -458,7 +458,7 @@ public final class AccountArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param kmsEncryptedPassword An KMS encrypts password used to a db account. It conflicts with `accountPassword` and `accountPasswordWo`, and one of `accountPassword`, `kmsEncryptedPassword` and `accountPasswordWo` must be set.
+         * @param kmsEncryptedPassword An KMS encrypts password used to a db account. It conflicts with `accountPassword` and `accountPasswordWo`, and one of `accountPassword`, `kmsEncryptedPassword` and `accountPasswordWo` must be set. This parameter is not returned by the API and must be manually configured after import.
          * 
          * @return builder
          * 

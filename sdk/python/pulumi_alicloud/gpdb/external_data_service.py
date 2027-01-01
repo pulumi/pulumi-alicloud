@@ -28,7 +28,7 @@ class ExternalDataServiceArgs:
 
         :param pulumi.Input[_builtins.str] db_instance_id: Instance ID
         :param pulumi.Input[_builtins.str] service_name: Service Name
-        :param pulumi.Input[_builtins.str] service_spec: Service Specifications
+        :param pulumi.Input[_builtins.str] service_spec: The service specification in CU (compute units). The supported value is `8`.
         :param pulumi.Input[_builtins.str] service_description: Service Description
         """
         pulumi.set(__self__, "db_instance_id", db_instance_id)
@@ -65,7 +65,7 @@ class ExternalDataServiceArgs:
     @pulumi.getter(name="serviceSpec")
     def service_spec(self) -> pulumi.Input[_builtins.str]:
         """
-        Service Specifications
+        The service specification in CU (compute units). The supported value is `8`.
         """
         return pulumi.get(self, "service_spec")
 
@@ -99,13 +99,13 @@ class _ExternalDataServiceState:
         """
         Input properties used for looking up and filtering ExternalDataService resources.
 
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
         :param pulumi.Input[_builtins.str] db_instance_id: Instance ID
         :param pulumi.Input[_builtins.str] service_description: Service Description
-        :param pulumi.Input[_builtins.int] service_id: Service ID
+        :param pulumi.Input[_builtins.int] service_id: (Int) Service ID
         :param pulumi.Input[_builtins.str] service_name: Service Name
-        :param pulumi.Input[_builtins.str] service_spec: Service Specifications
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] service_spec: The service specification in CU (compute units). The supported value is `8`.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         """
         if create_time is not None:
             pulumi.set(__self__, "create_time", create_time)
@@ -126,7 +126,7 @@ class _ExternalDataServiceState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -162,7 +162,7 @@ class _ExternalDataServiceState:
     @pulumi.getter(name="serviceId")
     def service_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Service ID
+        (Int) Service ID
         """
         return pulumi.get(self, "service_id")
 
@@ -186,7 +186,7 @@ class _ExternalDataServiceState:
     @pulumi.getter(name="serviceSpec")
     def service_spec(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Service Specifications
+        The service specification in CU (compute units). The supported value is `8`.
         """
         return pulumi.get(self, "service_spec")
 
@@ -198,7 +198,7 @@ class _ExternalDataServiceState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 
@@ -285,7 +285,7 @@ class ExternalDataService(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] db_instance_id: Instance ID
         :param pulumi.Input[_builtins.str] service_description: Service Description
         :param pulumi.Input[_builtins.str] service_name: Service Name
-        :param pulumi.Input[_builtins.str] service_spec: Service Specifications
+        :param pulumi.Input[_builtins.str] service_spec: The service specification in CU (compute units). The supported value is `8`.
         """
         ...
     @overload
@@ -420,13 +420,13 @@ class ExternalDataService(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
         :param pulumi.Input[_builtins.str] db_instance_id: Instance ID
         :param pulumi.Input[_builtins.str] service_description: Service Description
-        :param pulumi.Input[_builtins.int] service_id: Service ID
+        :param pulumi.Input[_builtins.int] service_id: (Int) Service ID
         :param pulumi.Input[_builtins.str] service_name: Service Name
-        :param pulumi.Input[_builtins.str] service_spec: Service Specifications
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] service_spec: The service specification in CU (compute units). The supported value is `8`.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -465,7 +465,7 @@ class ExternalDataService(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -489,7 +489,7 @@ class ExternalDataService(pulumi.CustomResource):
     @pulumi.getter(name="serviceId")
     def service_id(self) -> pulumi.Output[_builtins.int]:
         """
-        Service ID
+        (Int) Service ID
         """
         return pulumi.get(self, "service_id")
 
@@ -505,7 +505,7 @@ class ExternalDataService(pulumi.CustomResource):
     @pulumi.getter(name="serviceSpec")
     def service_spec(self) -> pulumi.Output[_builtins.str]:
         """
-        Service Specifications
+        The service specification in CU (compute units). The supported value is `8`.
         """
         return pulumi.get(self, "service_spec")
 
@@ -513,7 +513,7 @@ class ExternalDataService(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 

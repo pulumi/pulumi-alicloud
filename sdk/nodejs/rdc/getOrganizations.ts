@@ -22,7 +22,7 @@ import * as utilities from "../utilities";
  * import * as alicloud from "@pulumi/alicloud";
  *
  * const config = new pulumi.Config();
- * const name = config.get("name") || "tf-testAccOrganizations-Organizations";
+ * const name = config.get("name") || "rdc-organizations-example";
  * const _default = new alicloud.rdc.Organization("default", {
  *     organizationName: name,
  *     source: name,
@@ -81,11 +81,11 @@ export interface GetOrganizationsResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of Organization names.
+     * (List) A list of Organization names.
      */
     readonly names: string[];
     /**
-     * A list of Rdc Organizations. Each element contains the following attributes:
+     * A list of Rdc Organizations.
      */
     readonly organizations: outputs.rdc.GetOrganizationsOrganization[];
     readonly outputFile?: string;
@@ -107,7 +107,7 @@ export interface GetOrganizationsResult {
  * import * as alicloud from "@pulumi/alicloud";
  *
  * const config = new pulumi.Config();
- * const name = config.get("name") || "tf-testAccOrganizations-Organizations";
+ * const name = config.get("name") || "rdc-organizations-example";
  * const _default = new alicloud.rdc.Organization("default", {
  *     organizationName: name,
  *     source: name,

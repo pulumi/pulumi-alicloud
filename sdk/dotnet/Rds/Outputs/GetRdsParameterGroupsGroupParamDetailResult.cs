@@ -13,7 +13,13 @@ namespace Pulumi.AliCloud.Rds.Outputs
     [OutputType]
     public sealed class GetRdsParameterGroupsGroupParamDetailResult
     {
+        /// <summary>
+        /// (String) The value of a parameter.
+        /// </summary>
         public readonly string ParamName;
+        /// <summary>
+        /// (String) The name of a parameter.
+        /// </summary>
         public readonly string ParamValue;
 
         [OutputConstructor]

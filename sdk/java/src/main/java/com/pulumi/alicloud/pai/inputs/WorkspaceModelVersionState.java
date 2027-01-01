@@ -40,6 +40,21 @@ public final class WorkspaceModelVersionState extends com.pulumi.resources.Resou
     }
 
     /**
+     * The distillation configuration, in JSON object format. If omitted, the value returned by the service is used.
+     * 
+     */
+    @Import(name="distillationSpec")
+    private @Nullable Output<String> distillationSpec;
+
+    /**
+     * @return The distillation configuration, in JSON object format. If omitted, the value returned by the service is used.
+     * 
+     */
+    public Optional<Output<String>> distillationSpec() {
+        return Optional.ofNullable(this.distillationSpec);
+    }
+
+    /**
      * Other information.
      * 
      */
@@ -179,14 +194,14 @@ public final class WorkspaceModelVersionState extends com.pulumi.resources.Resou
     }
 
     /**
-     * The extended field. This is a JSON string.
+     * The extended field, as a free-form JSON object string without fixed keys defined by the API, for example `{&#34;test&#34;:&#34;options&#34;}`. The value is passed through to the API, and the `options` attribute is populated from the API response.
      * 
      */
     @Import(name="options")
     private @Nullable Output<String> options;
 
     /**
-     * @return The extended field. This is a JSON string.
+     * @return The extended field, as a free-form JSON object string without fixed keys defined by the API, for example `{&#34;test&#34;:&#34;options&#34;}`. The value is passed through to the API, and the `options` attribute is populated from the API response.
      * 
      */
     public Optional<Output<String>> options() {
@@ -293,6 +308,7 @@ public final class WorkspaceModelVersionState extends com.pulumi.resources.Resou
 
     private WorkspaceModelVersionState(WorkspaceModelVersionState $) {
         this.approvalStatus = $.approvalStatus;
+        this.distillationSpec = $.distillationSpec;
         this.extraInfo = $.extraInfo;
         this.formatType = $.formatType;
         this.frameworkType = $.frameworkType;
@@ -352,6 +368,27 @@ public final class WorkspaceModelVersionState extends com.pulumi.resources.Resou
          */
         public Builder approvalStatus(String approvalStatus) {
             return approvalStatus(Output.of(approvalStatus));
+        }
+
+        /**
+         * @param distillationSpec The distillation configuration, in JSON object format. If omitted, the value returned by the service is used.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder distillationSpec(@Nullable Output<String> distillationSpec) {
+            $.distillationSpec = distillationSpec;
+            return this;
+        }
+
+        /**
+         * @param distillationSpec The distillation configuration, in JSON object format. If omitted, the value returned by the service is used.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder distillationSpec(String distillationSpec) {
+            return distillationSpec(Output.of(distillationSpec));
         }
 
         /**
@@ -546,7 +583,7 @@ public final class WorkspaceModelVersionState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param options The extended field. This is a JSON string.
+         * @param options The extended field, as a free-form JSON object string without fixed keys defined by the API, for example `{&#34;test&#34;:&#34;options&#34;}`. The value is passed through to the API, and the `options` attribute is populated from the API response.
          * 
          * @return builder
          * 
@@ -557,7 +594,7 @@ public final class WorkspaceModelVersionState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param options The extended field. This is a JSON string.
+         * @param options The extended field, as a free-form JSON object string without fixed keys defined by the API, for example `{&#34;test&#34;:&#34;options&#34;}`. The value is passed through to the API, and the `options` attribute is populated from the API response.
          * 
          * @return builder
          * 

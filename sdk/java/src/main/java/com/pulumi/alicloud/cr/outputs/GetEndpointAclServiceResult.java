@@ -23,7 +23,7 @@ public final class GetEndpointAclServiceResult {
     private String instanceId;
     private @Nullable String moduleName;
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     private String status;
@@ -49,7 +49,7 @@ public final class GetEndpointAclServiceResult {
         return Optional.ofNullable(this.moduleName);
     }
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public String status() {

@@ -13,50 +13,50 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GatewayVpnAttachmentIpsecConfig {
     /**
-     * @return The authentication algorithm negotiated in the second stage. Valid values: md5, sha1, sha256, sha384, sha512. Default value: MD5.
+     * @return The authentication algorithm negotiated in the second stage. Valid values: `md5`, `sha1`, `sha256`, `sha384`, `sha512`. Default value: `MD5`.
      * 
      */
     private @Nullable String ipsecAuthAlg;
     /**
-     * @return The encryption algorithm negotiated in the second stage. Valid values: aes, aes192, aes256, des, or 3des. Default value: aes.
+     * @return The encryption algorithm negotiated in the second stage. Valid values: `aes`, `aes192`, `aes256`, `des`, or `3des`. Default value: `aes`.
      * 
      */
     private @Nullable String ipsecEncAlg;
     /**
-     * @return The life cycle of SA negotiated in the second stage. Unit: seconds. Value range: 0~86400. Default value: 86400.
+     * @return The life cycle of SA negotiated in the second stage. Unit: seconds. Value range: 0~86400. Default value: `86400`.
      * 
      */
     private @Nullable Integer ipsecLifetime;
     /**
-     * @return Diffie-Hellman Key Exchange Algorithm Used in Second Stage Negotiation
+     * @return Diffie-Hellman Key Exchange Algorithm Used in Second Stage Negotiation. Valid values: `group2`, `disabled`, `group1`, `group5`, `group14`.
      * 
      */
     private @Nullable String ipsecPfs;
 
     private GatewayVpnAttachmentIpsecConfig() {}
     /**
-     * @return The authentication algorithm negotiated in the second stage. Valid values: md5, sha1, sha256, sha384, sha512. Default value: MD5.
+     * @return The authentication algorithm negotiated in the second stage. Valid values: `md5`, `sha1`, `sha256`, `sha384`, `sha512`. Default value: `MD5`.
      * 
      */
     public Optional<String> ipsecAuthAlg() {
         return Optional.ofNullable(this.ipsecAuthAlg);
     }
     /**
-     * @return The encryption algorithm negotiated in the second stage. Valid values: aes, aes192, aes256, des, or 3des. Default value: aes.
+     * @return The encryption algorithm negotiated in the second stage. Valid values: `aes`, `aes192`, `aes256`, `des`, or `3des`. Default value: `aes`.
      * 
      */
     public Optional<String> ipsecEncAlg() {
         return Optional.ofNullable(this.ipsecEncAlg);
     }
     /**
-     * @return The life cycle of SA negotiated in the second stage. Unit: seconds. Value range: 0~86400. Default value: 86400.
+     * @return The life cycle of SA negotiated in the second stage. Unit: seconds. Value range: 0~86400. Default value: `86400`.
      * 
      */
     public Optional<Integer> ipsecLifetime() {
         return Optional.ofNullable(this.ipsecLifetime);
     }
     /**
-     * @return Diffie-Hellman Key Exchange Algorithm Used in Second Stage Negotiation
+     * @return Diffie-Hellman Key Exchange Algorithm Used in Second Stage Negotiation. Valid values: `group2`, `disabled`, `group1`, `group5`, `group14`.
      * 
      */
     public Optional<String> ipsecPfs() {

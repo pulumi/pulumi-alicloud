@@ -64,10 +64,10 @@ type GetQueuesResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id         string  `pulumi:"id"`
 	NamePrefix *string `pulumi:"namePrefix"`
-	// A list of queue names.
+	// (List) A list of queue names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of queues. Each element contains the following attributes:
+	// A list of queues.
 	Queues []GetQueuesQueue `pulumi:"queues"`
 }
 
@@ -112,7 +112,7 @@ func (o GetQueuesResultOutput) NamePrefix() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetQueuesResult) *string { return v.NamePrefix }).(pulumi.StringPtrOutput)
 }
 
-// A list of queue names.
+// (List) A list of queue names.
 func (o GetQueuesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetQueuesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -121,7 +121,7 @@ func (o GetQueuesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetQueuesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of queues. Each element contains the following attributes:
+// A list of queues.
 func (o GetQueuesResultOutput) Queues() GetQueuesQueueArrayOutput {
 	return o.ApplyT(func(v GetQueuesResult) []GetQueuesQueue { return v.Queues }).(GetQueuesQueueArrayOutput)
 }

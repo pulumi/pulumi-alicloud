@@ -17,14 +17,14 @@ public final class SubscriptionArgs extends com.pulumi.resources.ResourceArgs {
     public static final SubscriptionArgs Empty = new SubscriptionArgs();
 
     /**
-     * Comment of the datahub subscription. It cannot be longer than 255 characters.
+     * Comment of the datahub subscription. It cannot be longer than 255 characters. Default Value: `subscription added by terraform`.
      * 
      */
     @Import(name="comment")
     private @Nullable Output<String> comment;
 
     /**
-     * @return Comment of the datahub subscription. It cannot be longer than 255 characters.
+     * @return Comment of the datahub subscription. It cannot be longer than 255 characters. Default Value: `subscription added by terraform`.
      * 
      */
     public Optional<Output<String>> comment() {
@@ -88,7 +88,7 @@ public final class SubscriptionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param comment Comment of the datahub subscription. It cannot be longer than 255 characters.
+         * @param comment Comment of the datahub subscription. It cannot be longer than 255 characters. Default Value: `subscription added by terraform`.
          * 
          * @return builder
          * 
@@ -99,7 +99,7 @@ public final class SubscriptionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param comment Comment of the datahub subscription. It cannot be longer than 255 characters.
+         * @param comment Comment of the datahub subscription. It cannot be longer than 255 characters. Default Value: `subscription added by terraform`.
          * 
          * @return builder
          * 

@@ -107,7 +107,9 @@ type PrincipalPortfolioAssociation struct {
 	PortfolioId pulumi.StringOutput `pulumi:"portfolioId"`
 	// RAM entity ID
 	PrincipalId pulumi.StringOutput `pulumi:"principalId"`
-	// RAM entity type
+	// The RAM entity type. Supported values:
+	// - `RamUser`: RAM user.
+	// - `RamRole`: RAM role.
 	PrincipalType pulumi.StringOutput `pulumi:"principalType"`
 }
 
@@ -154,7 +156,9 @@ type principalPortfolioAssociationState struct {
 	PortfolioId *string `pulumi:"portfolioId"`
 	// RAM entity ID
 	PrincipalId *string `pulumi:"principalId"`
-	// RAM entity type
+	// The RAM entity type. Supported values:
+	// - `RamUser`: RAM user.
+	// - `RamRole`: RAM role.
 	PrincipalType *string `pulumi:"principalType"`
 }
 
@@ -163,7 +167,9 @@ type PrincipalPortfolioAssociationState struct {
 	PortfolioId pulumi.StringPtrInput
 	// RAM entity ID
 	PrincipalId pulumi.StringPtrInput
-	// RAM entity type
+	// The RAM entity type. Supported values:
+	// - `RamUser`: RAM user.
+	// - `RamRole`: RAM role.
 	PrincipalType pulumi.StringPtrInput
 }
 
@@ -182,7 +188,9 @@ type principalPortfolioAssociationArgs struct {
 	PortfolioId string `pulumi:"portfolioId"`
 	// RAM entity ID
 	PrincipalId string `pulumi:"principalId"`
-	// RAM entity type
+	// The RAM entity type. Supported values:
+	// - `RamUser`: RAM user.
+	// - `RamRole`: RAM role.
 	PrincipalType string `pulumi:"principalType"`
 }
 
@@ -192,7 +200,9 @@ type PrincipalPortfolioAssociationArgs struct {
 	PortfolioId pulumi.StringInput
 	// RAM entity ID
 	PrincipalId pulumi.StringInput
-	// RAM entity type
+	// The RAM entity type. Supported values:
+	// - `RamUser`: RAM user.
+	// - `RamRole`: RAM role.
 	PrincipalType pulumi.StringInput
 }
 
@@ -293,7 +303,9 @@ func (o PrincipalPortfolioAssociationOutput) PrincipalId() pulumi.StringOutput {
 	return o.ApplyT(func(v *PrincipalPortfolioAssociation) pulumi.StringOutput { return v.PrincipalId }).(pulumi.StringOutput)
 }
 
-// RAM entity type
+// The RAM entity type. Supported values:
+// - `RamUser`: RAM user.
+// - `RamRole`: RAM role.
 func (o PrincipalPortfolioAssociationOutput) PrincipalType() pulumi.StringOutput {
 	return o.ApplyT(func(v *PrincipalPortfolioAssociation) pulumi.StringOutput { return v.PrincipalType }).(pulumi.StringOutput)
 }

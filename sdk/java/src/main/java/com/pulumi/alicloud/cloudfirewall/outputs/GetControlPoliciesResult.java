@@ -15,27 +15,27 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetControlPoliciesResult {
     /**
-     * @return The action that Cloud Firewall performs on the traffic.
+     * @return (String) The action that Cloud Firewall performs on the traffic.
      * 
      */
     private @Nullable String aclAction;
     /**
-     * @return The unique ID of the access control policy.
+     * @return (String) The unique ID of the access control policy.
      * 
      */
     private @Nullable String aclUuid;
     /**
-     * @return The description of the access control policy.
+     * @return (String) The description of the access control policy.
      * 
      */
     private @Nullable String description;
     /**
-     * @return The destination address in the access control policy.
+     * @return (String) The destination address in the access control policy.
      * 
      */
     private @Nullable String destination;
     /**
-     * @return The direction of the traffic to which the access control policy applies.
+     * @return (String) The direction of the traffic to which the access control policy applies.
      * 
      */
     private String direction;
@@ -45,7 +45,7 @@ public final class GetControlPoliciesResult {
      */
     private String id;
     /**
-     * @return A list of Control Policy IDs.
+     * @return (List) A list of Control Policy IDs.
      * 
      */
     private List<String> ids;
@@ -53,52 +53,52 @@ public final class GetControlPoliciesResult {
     private @Nullable String lang;
     private @Nullable String outputFile;
     /**
-     * @return A list of Cloud Firewall Control Policies. Each element contains the following attributes:
+     * @return A list of Cloud Firewall Control Policies.
      * 
      */
     private List<GetControlPoliciesPolicy> policies;
     /**
-     * @return The type of the protocol in the access control policy.
+     * @return (String) The type of the protocol in the access control policy.
      * 
      */
     private @Nullable String proto;
     /**
-     * @return The source address in the access control policy.
+     * @return (String) The source address in the access control policy.
      * 
      */
     private @Nullable String source;
 
     private GetControlPoliciesResult() {}
     /**
-     * @return The action that Cloud Firewall performs on the traffic.
+     * @return (String) The action that Cloud Firewall performs on the traffic.
      * 
      */
     public Optional<String> aclAction() {
         return Optional.ofNullable(this.aclAction);
     }
     /**
-     * @return The unique ID of the access control policy.
+     * @return (String) The unique ID of the access control policy.
      * 
      */
     public Optional<String> aclUuid() {
         return Optional.ofNullable(this.aclUuid);
     }
     /**
-     * @return The description of the access control policy.
+     * @return (String) The description of the access control policy.
      * 
      */
     public Optional<String> description() {
         return Optional.ofNullable(this.description);
     }
     /**
-     * @return The destination address in the access control policy.
+     * @return (String) The destination address in the access control policy.
      * 
      */
     public Optional<String> destination() {
         return Optional.ofNullable(this.destination);
     }
     /**
-     * @return The direction of the traffic to which the access control policy applies.
+     * @return (String) The direction of the traffic to which the access control policy applies.
      * 
      */
     public String direction() {
@@ -112,7 +112,7 @@ public final class GetControlPoliciesResult {
         return this.id;
     }
     /**
-     * @return A list of Control Policy IDs.
+     * @return (List) A list of Control Policy IDs.
      * 
      */
     public List<String> ids() {
@@ -128,21 +128,21 @@ public final class GetControlPoliciesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of Cloud Firewall Control Policies. Each element contains the following attributes:
+     * @return A list of Cloud Firewall Control Policies.
      * 
      */
     public List<GetControlPoliciesPolicy> policies() {
         return this.policies;
     }
     /**
-     * @return The type of the protocol in the access control policy.
+     * @return (String) The type of the protocol in the access control policy.
      * 
      */
     public Optional<String> proto() {
         return Optional.ofNullable(this.proto);
     }
     /**
-     * @return The source address in the access control policy.
+     * @return (String) The source address in the access control policy.
      * 
      */
     public Optional<String> source() {

@@ -31,30 +31,30 @@ class EcsImageComponentArgs:
         The set of arguments for constructing a EcsImageComponent resource.
 
         :param pulumi.Input[_builtins.str] content: Component content. Consists of multiple commands. The maximum number of commands cannot exceed 127. Details of supported commands and command formats,
-        :param pulumi.Input[_builtins.str] component_type: The component type. Supports mirrored build components and test components.
+        :param pulumi.Input[_builtins.str] component_type: The component type. Supports mirrored build components and test components. Valid values: `Build`, `Test`.
                
                Value range:
                - Build
                - Test
                
-               Default value: Build.
+               Default value: `Build`.
                
                > **NOTE:**  Build components can only be used in build templates and test components can only be used in test templates.
         :param pulumi.Input[_builtins.str] component_version: The component version number, which is used in conjunction with the component name, is in the format of major.minor.patch and is a non-negative integer.
                
-               Default value:(x +1).0.0, where x is the maximum major version of the current component.
+               The default value is `(x+1).0.0`, where x is the maximum major version of the current component.
         :param pulumi.Input[_builtins.str] description: Description information. It must be 2 to 256 characters in length and cannot start with http:// or https.
         :param pulumi.Input[_builtins.str] image_component_name: The component name. It must be 2 to 128 characters in length and start with an uppercase letter or a Chinese character. It cannot start with http:// or https. Can contain Chinese, English, numbers, half-length colons (:), underscores (_), half-length periods (.), or dashes (-).
                
-               > **NOTE:**  When 'Name' is not set, the 'ImageComponentId' return value is used by default.
+               > **NOTE:**  When `Name` is not set, the `ImageComponentId` return value is used by default.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the enterprise resource group to which the created image component belongs.
-        :param pulumi.Input[_builtins.str] system_type: The operating system supported by the component.
+        :param pulumi.Input[_builtins.str] system_type: The operating system supported by the component. Valid values: `Linux`, `Windows`.
                
                Value range:
                - Linux
                - Windows
                
-               Default value: Linux.
+               Default value: `Linux`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: List of label key-value pairs.
         """
         pulumi.set(__self__, "content", content)
@@ -89,13 +89,13 @@ class EcsImageComponentArgs:
     @pulumi.getter(name="componentType")
     def component_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The component type. Supports mirrored build components and test components.
+        The component type. Supports mirrored build components and test components. Valid values: `Build`, `Test`.
 
         Value range:
         - Build
         - Test
 
-        Default value: Build.
+        Default value: `Build`.
 
         > **NOTE:**  Build components can only be used in build templates and test components can only be used in test templates.
         """
@@ -111,7 +111,7 @@ class EcsImageComponentArgs:
         """
         The component version number, which is used in conjunction with the component name, is in the format of major.minor.patch and is a non-negative integer.
 
-        Default value:(x +1).0.0, where x is the maximum major version of the current component.
+        The default value is `(x+1).0.0`, where x is the maximum major version of the current component.
         """
         return pulumi.get(self, "component_version")
 
@@ -137,7 +137,7 @@ class EcsImageComponentArgs:
         """
         The component name. It must be 2 to 128 characters in length and start with an uppercase letter or a Chinese character. It cannot start with http:// or https. Can contain Chinese, English, numbers, half-length colons (:), underscores (_), half-length periods (.), or dashes (-).
 
-        > **NOTE:**  When 'Name' is not set, the 'ImageComponentId' return value is used by default.
+        > **NOTE:**  When `Name` is not set, the `ImageComponentId` return value is used by default.
         """
         return pulumi.get(self, "image_component_name")
 
@@ -161,13 +161,13 @@ class EcsImageComponentArgs:
     @pulumi.getter(name="systemType")
     def system_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The operating system supported by the component.
+        The operating system supported by the component. Valid values: `Linux`, `Windows`.
 
         Value range:
         - Linux
         - Windows
 
-        Default value: Linux.
+        Default value: `Linux`.
         """
         return pulumi.get(self, "system_type")
 
@@ -203,32 +203,32 @@ class _EcsImageComponentState:
         """
         Input properties used for looking up and filtering EcsImageComponent resources.
 
-        :param pulumi.Input[_builtins.str] component_type: The component type. Supports mirrored build components and test components.
+        :param pulumi.Input[_builtins.str] component_type: The component type. Supports mirrored build components and test components. Valid values: `Build`, `Test`.
                
                Value range:
                - Build
                - Test
                
-               Default value: Build.
+               Default value: `Build`.
                
                > **NOTE:**  Build components can only be used in build templates and test components can only be used in test templates.
         :param pulumi.Input[_builtins.str] component_version: The component version number, which is used in conjunction with the component name, is in the format of major.minor.patch and is a non-negative integer.
                
-               Default value:(x +1).0.0, where x is the maximum major version of the current component.
+               The default value is `(x+1).0.0`, where x is the maximum major version of the current component.
         :param pulumi.Input[_builtins.str] content: Component content. Consists of multiple commands. The maximum number of commands cannot exceed 127. Details of supported commands and command formats,
-        :param pulumi.Input[_builtins.str] create_time: Component creation time.
+        :param pulumi.Input[_builtins.str] create_time: (String) Component creation time.
         :param pulumi.Input[_builtins.str] description: Description information. It must be 2 to 256 characters in length and cannot start with http:// or https.
         :param pulumi.Input[_builtins.str] image_component_name: The component name. It must be 2 to 128 characters in length and start with an uppercase letter or a Chinese character. It cannot start with http:// or https. Can contain Chinese, English, numbers, half-length colons (:), underscores (_), half-length periods (.), or dashes (-).
                
-               > **NOTE:**  When 'Name' is not set, the 'ImageComponentId' return value is used by default.
+               > **NOTE:**  When `Name` is not set, the `ImageComponentId` return value is used by default.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the enterprise resource group to which the created image component belongs.
-        :param pulumi.Input[_builtins.str] system_type: The operating system supported by the component.
+        :param pulumi.Input[_builtins.str] system_type: The operating system supported by the component. Valid values: `Linux`, `Windows`.
                
                Value range:
                - Linux
                - Windows
                
-               Default value: Linux.
+               Default value: `Linux`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: List of label key-value pairs.
         """
         if component_type is not None:
@@ -254,13 +254,13 @@ class _EcsImageComponentState:
     @pulumi.getter(name="componentType")
     def component_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The component type. Supports mirrored build components and test components.
+        The component type. Supports mirrored build components and test components. Valid values: `Build`, `Test`.
 
         Value range:
         - Build
         - Test
 
-        Default value: Build.
+        Default value: `Build`.
 
         > **NOTE:**  Build components can only be used in build templates and test components can only be used in test templates.
         """
@@ -276,7 +276,7 @@ class _EcsImageComponentState:
         """
         The component version number, which is used in conjunction with the component name, is in the format of major.minor.patch and is a non-negative integer.
 
-        Default value:(x +1).0.0, where x is the maximum major version of the current component.
+        The default value is `(x+1).0.0`, where x is the maximum major version of the current component.
         """
         return pulumi.get(self, "component_version")
 
@@ -300,7 +300,7 @@ class _EcsImageComponentState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Component creation time.
+        (String) Component creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -326,7 +326,7 @@ class _EcsImageComponentState:
         """
         The component name. It must be 2 to 128 characters in length and start with an uppercase letter or a Chinese character. It cannot start with http:// or https. Can contain Chinese, English, numbers, half-length colons (:), underscores (_), half-length periods (.), or dashes (-).
 
-        > **NOTE:**  When 'Name' is not set, the 'ImageComponentId' return value is used by default.
+        > **NOTE:**  When `Name` is not set, the `ImageComponentId` return value is used by default.
         """
         return pulumi.get(self, "image_component_name")
 
@@ -350,13 +350,13 @@ class _EcsImageComponentState:
     @pulumi.getter(name="systemType")
     def system_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The operating system supported by the component.
+        The operating system supported by the component. Valid values: `Linux`, `Windows`.
 
         Value range:
         - Linux
         - Windows
 
-        Default value: Linux.
+        Default value: `Linux`.
         """
         return pulumi.get(self, "system_type")
 
@@ -433,31 +433,31 @@ class EcsImageComponent(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] component_type: The component type. Supports mirrored build components and test components.
+        :param pulumi.Input[_builtins.str] component_type: The component type. Supports mirrored build components and test components. Valid values: `Build`, `Test`.
                
                Value range:
                - Build
                - Test
                
-               Default value: Build.
+               Default value: `Build`.
                
                > **NOTE:**  Build components can only be used in build templates and test components can only be used in test templates.
         :param pulumi.Input[_builtins.str] component_version: The component version number, which is used in conjunction with the component name, is in the format of major.minor.patch and is a non-negative integer.
                
-               Default value:(x +1).0.0, where x is the maximum major version of the current component.
+               The default value is `(x+1).0.0`, where x is the maximum major version of the current component.
         :param pulumi.Input[_builtins.str] content: Component content. Consists of multiple commands. The maximum number of commands cannot exceed 127. Details of supported commands and command formats,
         :param pulumi.Input[_builtins.str] description: Description information. It must be 2 to 256 characters in length and cannot start with http:// or https.
         :param pulumi.Input[_builtins.str] image_component_name: The component name. It must be 2 to 128 characters in length and start with an uppercase letter or a Chinese character. It cannot start with http:// or https. Can contain Chinese, English, numbers, half-length colons (:), underscores (_), half-length periods (.), or dashes (-).
                
-               > **NOTE:**  When 'Name' is not set, the 'ImageComponentId' return value is used by default.
+               > **NOTE:**  When `Name` is not set, the `ImageComponentId` return value is used by default.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the enterprise resource group to which the created image component belongs.
-        :param pulumi.Input[_builtins.str] system_type: The operating system supported by the component.
+        :param pulumi.Input[_builtins.str] system_type: The operating system supported by the component. Valid values: `Linux`, `Windows`.
                
                Value range:
                - Linux
                - Windows
                
-               Default value: Linux.
+               Default value: `Linux`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: List of label key-value pairs.
         """
         ...
@@ -574,32 +574,32 @@ class EcsImageComponent(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] component_type: The component type. Supports mirrored build components and test components.
+        :param pulumi.Input[_builtins.str] component_type: The component type. Supports mirrored build components and test components. Valid values: `Build`, `Test`.
                
                Value range:
                - Build
                - Test
                
-               Default value: Build.
+               Default value: `Build`.
                
                > **NOTE:**  Build components can only be used in build templates and test components can only be used in test templates.
         :param pulumi.Input[_builtins.str] component_version: The component version number, which is used in conjunction with the component name, is in the format of major.minor.patch and is a non-negative integer.
                
-               Default value:(x +1).0.0, where x is the maximum major version of the current component.
+               The default value is `(x+1).0.0`, where x is the maximum major version of the current component.
         :param pulumi.Input[_builtins.str] content: Component content. Consists of multiple commands. The maximum number of commands cannot exceed 127. Details of supported commands and command formats,
-        :param pulumi.Input[_builtins.str] create_time: Component creation time.
+        :param pulumi.Input[_builtins.str] create_time: (String) Component creation time.
         :param pulumi.Input[_builtins.str] description: Description information. It must be 2 to 256 characters in length and cannot start with http:// or https.
         :param pulumi.Input[_builtins.str] image_component_name: The component name. It must be 2 to 128 characters in length and start with an uppercase letter or a Chinese character. It cannot start with http:// or https. Can contain Chinese, English, numbers, half-length colons (:), underscores (_), half-length periods (.), or dashes (-).
                
-               > **NOTE:**  When 'Name' is not set, the 'ImageComponentId' return value is used by default.
+               > **NOTE:**  When `Name` is not set, the `ImageComponentId` return value is used by default.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the enterprise resource group to which the created image component belongs.
-        :param pulumi.Input[_builtins.str] system_type: The operating system supported by the component.
+        :param pulumi.Input[_builtins.str] system_type: The operating system supported by the component. Valid values: `Linux`, `Windows`.
                
                Value range:
                - Linux
                - Windows
                
-               Default value: Linux.
+               Default value: `Linux`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: List of label key-value pairs.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -645,13 +645,13 @@ class EcsImageComponent(pulumi.CustomResource):
     @pulumi.getter(name="componentType")
     def component_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The component type. Supports mirrored build components and test components.
+        The component type. Supports mirrored build components and test components. Valid values: `Build`, `Test`.
 
         Value range:
         - Build
         - Test
 
-        Default value: Build.
+        Default value: `Build`.
 
         > **NOTE:**  Build components can only be used in build templates and test components can only be used in test templates.
         """
@@ -663,7 +663,7 @@ class EcsImageComponent(pulumi.CustomResource):
         """
         The component version number, which is used in conjunction with the component name, is in the format of major.minor.patch and is a non-negative integer.
 
-        Default value:(x +1).0.0, where x is the maximum major version of the current component.
+        The default value is `(x+1).0.0`, where x is the maximum major version of the current component.
         """
         return pulumi.get(self, "component_version")
 
@@ -679,7 +679,7 @@ class EcsImageComponent(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        Component creation time.
+        (String) Component creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -697,7 +697,7 @@ class EcsImageComponent(pulumi.CustomResource):
         """
         The component name. It must be 2 to 128 characters in length and start with an uppercase letter or a Chinese character. It cannot start with http:// or https. Can contain Chinese, English, numbers, half-length colons (:), underscores (_), half-length periods (.), or dashes (-).
 
-        > **NOTE:**  When 'Name' is not set, the 'ImageComponentId' return value is used by default.
+        > **NOTE:**  When `Name` is not set, the `ImageComponentId` return value is used by default.
         """
         return pulumi.get(self, "image_component_name")
 
@@ -713,13 +713,13 @@ class EcsImageComponent(pulumi.CustomResource):
     @pulumi.getter(name="systemType")
     def system_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The operating system supported by the component.
+        The operating system supported by the component. Valid values: `Linux`, `Windows`.
 
         Value range:
         - Linux
         - Windows
 
-        Default value: Linux.
+        Default value: `Linux`.
         """
         return pulumi.get(self, "system_type")
 

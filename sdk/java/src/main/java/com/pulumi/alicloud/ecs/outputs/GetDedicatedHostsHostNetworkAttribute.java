@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetDedicatedHostsHostNetworkAttribute {
     /**
-     * @return The timeout period for a UDP session between Server Load Balancer (SLB) and the dedicated host. Unit: seconds.
+     * @return (Int) The timeout period for a UDP session between Server Load Balancer (SLB) and the dedicated host. Unit: seconds.
      * 
      */
     private Integer slbUdpTimeout;
     /**
-     * @return (Available since v1.123.1) The timeout period for a UDP session between a user and an Alibaba Cloud service on the dedicated host. Unit: seconds.
+     * @return (Int, Available since v1.123.1) The timeout period for a UDP session between a user and an Alibaba Cloud service on the dedicated host. Unit: seconds.
      * 
      */
     private Integer udpTimeout;
 
     private GetDedicatedHostsHostNetworkAttribute() {}
     /**
-     * @return The timeout period for a UDP session between Server Load Balancer (SLB) and the dedicated host. Unit: seconds.
+     * @return (Int) The timeout period for a UDP session between Server Load Balancer (SLB) and the dedicated host. Unit: seconds.
      * 
      */
     public Integer slbUdpTimeout() {
         return this.slbUdpTimeout;
     }
     /**
-     * @return (Available since v1.123.1) The timeout period for a UDP session between a user and an Alibaba Cloud service on the dedicated host. Unit: seconds.
+     * @return (Int, Available since v1.123.1) The timeout period for a UDP session between a user and an Alibaba Cloud service on the dedicated host. Unit: seconds.
      * 
      */
     public Integer udpTimeout() {

@@ -87,7 +87,7 @@ export class TransitRouteTableAggregation extends pulumi.CustomResource {
     }
 
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -171,7 +171,7 @@ export class TransitRouteTableAggregation extends pulumi.CustomResource {
  */
 export interface TransitRouteTableAggregationState {
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     status?: pulumi.Input<string | undefined>;
     /**

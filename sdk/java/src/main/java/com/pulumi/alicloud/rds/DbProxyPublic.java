@@ -184,14 +184,14 @@ public class DbProxyPublic extends com.pulumi.resources.CustomResource {
         return this.dbInstanceId;
     }
     /**
-     * The network type of the new database proxy connection address,This resource defaults to Public.
+     * The network type of the new database proxy connection address,This resource defaults to `Public`. Valid values: `Public`.
      * 
      */
     @Export(name="dbProxyConnectionStringNetType", refs={String.class}, tree="[0]")
     private Output<String> dbProxyConnectionStringNetType;
 
     /**
-     * @return The network type of the new database proxy connection address,This resource defaults to Public.
+     * @return The network type of the new database proxy connection address,This resource defaults to `Public`. Valid values: `Public`.
      * 
      */
     public Output<String> dbProxyConnectionStringNetType() {

@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides CEN VBR Health Checks available to the user.
  *
- * > **NOTE:** Available in 1.98.0+
+ * > **NOTE:** Available since v1.98.0.
  */
 export function getVbrHealthChecks(args: GetVbrHealthChecksArgs, opts?: pulumi.InvokeOptions): Promise<GetVbrHealthChecksResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -53,11 +53,11 @@ export interface GetVbrHealthChecksArgs {
  */
 export interface GetVbrHealthChecksResult {
     /**
-     * The ID of the Cloud Enterprise Network (CEN) instance.
+     * (String) The ID of the Cloud Enterprise Network (CEN) instance.
      */
     readonly cenId?: string;
     /**
-     * A list of CEN VBR Heath Checks. Each element contains the following attributes:
+     * A list of CEN VBR Heath Checks.
      */
     readonly checks: outputs.cen.GetVbrHealthChecksCheck[];
     /**
@@ -65,24 +65,24 @@ export interface GetVbrHealthChecksResult {
      */
     readonly id: string;
     /**
-     * A list of the CEN VBR Heath Check IDs.
+     * (List) A list of the CEN VBR Heath Check IDs.
      */
     readonly ids: string[];
     readonly outputFile?: string;
     /**
-     * The ID of the VBR instance.
+     * (String) The ID of the VBR instance.
      */
     readonly vbrInstanceId?: string;
     readonly vbrInstanceOwnerId?: number;
     /**
-     * The ID of the region where the VBR instance is deployed.
+     * (String) The ID of the region where the VBR instance is deployed.
      */
     readonly vbrInstanceRegionId: string;
 }
 /**
  * This data source provides CEN VBR Health Checks available to the user.
  *
- * > **NOTE:** Available in 1.98.0+
+ * > **NOTE:** Available since v1.98.0.
  */
 export function getVbrHealthChecksOutput(args: GetVbrHealthChecksOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetVbrHealthChecksResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});

@@ -38,7 +38,7 @@ class AutoSnapshotPolicyArgs:
                - The name must start with a letter.
                - The name can contain digits, colons (:), underscores (_), and hyphens (-). The name cannot start with `http://` or `https://`.
                - The value of this parameter is empty by default.
-        :param pulumi.Input[_builtins.str] file_system_type: The file system type.
+        :param pulumi.Input[_builtins.str] file_system_type: The file system type. Valid values: `extreme`.
         :param pulumi.Input[_builtins.int] retention_days: The number of days for which you want to retain auto snapshots. Unit: days. Valid values:
                - `-1`: the default value. Auto snapshots are permanently retained. After the number of auto snapshots exceeds the upper limit, the earliest auto snapshot is automatically deleted.
         """
@@ -99,7 +99,7 @@ class AutoSnapshotPolicyArgs:
     @pulumi.getter(name="fileSystemType")
     def file_system_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The file system type.
+        The file system type. Valid values: `extreme`.
         """
         return pulumi.get(self, "file_system_type")
 
@@ -139,14 +139,14 @@ class _AutoSnapshotPolicyState:
                - The name must start with a letter.
                - The name can contain digits, colons (:), underscores (_), and hyphens (-). The name cannot start with `http://` or `https://`.
                - The value of this parameter is empty by default.
-        :param pulumi.Input[_builtins.str] create_time: Creation time.
-        :param pulumi.Input[_builtins.str] file_system_type: The file system type.
+        :param pulumi.Input[_builtins.str] create_time: (String) Creation time.
+        :param pulumi.Input[_builtins.str] file_system_type: The file system type. Valid values: `extreme`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] repeat_weekdays: The day on which an auto snapshot is created.
                - A maximum of 7 time points can be selected.
                - The format is  an JSON array of ["1", "2", … "7"]  and the time points are separated by commas (,).
         :param pulumi.Input[_builtins.int] retention_days: The number of days for which you want to retain auto snapshots. Unit: days. Valid values:
                - `-1`: the default value. Auto snapshots are permanently retained. After the number of auto snapshots exceeds the upper limit, the earliest auto snapshot is automatically deleted.
-        :param pulumi.Input[_builtins.str] status: The status of the automatic snapshot policy.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the automatic snapshot policy.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] time_points: The point in time at which an auto snapshot is created.
                - A maximum of 24 time points can be selected.
                - The format is  an JSON array of ["0", "1", … "23"] and the time points are separated by commas (,).
@@ -186,7 +186,7 @@ class _AutoSnapshotPolicyState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Creation time.
+        (String) Creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -198,7 +198,7 @@ class _AutoSnapshotPolicyState:
     @pulumi.getter(name="fileSystemType")
     def file_system_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The file system type.
+        The file system type. Valid values: `extreme`.
         """
         return pulumi.get(self, "file_system_type")
 
@@ -237,7 +237,7 @@ class _AutoSnapshotPolicyState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the automatic snapshot policy.
+        (String) The status of the automatic snapshot policy.
         """
         return pulumi.get(self, "status")
 
@@ -325,7 +325,7 @@ class AutoSnapshotPolicy(pulumi.CustomResource):
                - The name must start with a letter.
                - The name can contain digits, colons (:), underscores (_), and hyphens (-). The name cannot start with `http://` or `https://`.
                - The value of this parameter is empty by default.
-        :param pulumi.Input[_builtins.str] file_system_type: The file system type.
+        :param pulumi.Input[_builtins.str] file_system_type: The file system type. Valid values: `extreme`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] repeat_weekdays: The day on which an auto snapshot is created.
                - A maximum of 7 time points can be selected.
                - The format is  an JSON array of ["1", "2", … "7"]  and the time points are separated by commas (,).
@@ -456,14 +456,14 @@ class AutoSnapshotPolicy(pulumi.CustomResource):
                - The name must start with a letter.
                - The name can contain digits, colons (:), underscores (_), and hyphens (-). The name cannot start with `http://` or `https://`.
                - The value of this parameter is empty by default.
-        :param pulumi.Input[_builtins.str] create_time: Creation time.
-        :param pulumi.Input[_builtins.str] file_system_type: The file system type.
+        :param pulumi.Input[_builtins.str] create_time: (String) Creation time.
+        :param pulumi.Input[_builtins.str] file_system_type: The file system type. Valid values: `extreme`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] repeat_weekdays: The day on which an auto snapshot is created.
                - A maximum of 7 time points can be selected.
                - The format is  an JSON array of ["1", "2", … "7"]  and the time points are separated by commas (,).
         :param pulumi.Input[_builtins.int] retention_days: The number of days for which you want to retain auto snapshots. Unit: days. Valid values:
                - `-1`: the default value. Auto snapshots are permanently retained. After the number of auto snapshots exceeds the upper limit, the earliest auto snapshot is automatically deleted.
-        :param pulumi.Input[_builtins.str] status: The status of the automatic snapshot policy.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the automatic snapshot policy.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] time_points: The point in time at which an auto snapshot is created.
                - A maximum of 24 time points can be selected.
                - The format is  an JSON array of ["0", "1", … "23"] and the time points are separated by commas (,).
@@ -517,7 +517,7 @@ class AutoSnapshotPolicy(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        Creation time.
+        (String) Creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -525,7 +525,7 @@ class AutoSnapshotPolicy(pulumi.CustomResource):
     @pulumi.getter(name="fileSystemType")
     def file_system_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The file system type.
+        The file system type. Valid values: `extreme`.
         """
         return pulumi.get(self, "file_system_type")
 
@@ -552,7 +552,7 @@ class AutoSnapshotPolicy(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the automatic snapshot policy.
+        (String) The status of the automatic snapshot policy.
         """
         return pulumi.get(self, "status")
 

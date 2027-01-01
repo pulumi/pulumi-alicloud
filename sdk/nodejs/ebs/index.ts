@@ -10,6 +10,11 @@ export type DedicatedBlockStorageCluster = import("./dedicatedBlockStorageCluste
 export const DedicatedBlockStorageCluster: typeof import("./dedicatedBlockStorageCluster").DedicatedBlockStorageCluster = null as any;
 utilities.lazyLoad(exports, ["DedicatedBlockStorageCluster"], () => require("./dedicatedBlockStorageCluster"));
 
+export { DiskPoolArgs, DiskPoolState } from "./diskPool";
+export type DiskPool = import("./diskPool").DiskPool;
+export const DiskPool: typeof import("./diskPool").DiskPool = null as any;
+utilities.lazyLoad(exports, ["DiskPool"], () => require("./diskPool"));
+
 export { DiskReplicaGroupArgs, DiskReplicaGroupState } from "./diskReplicaGroup";
 export type DiskReplicaGroup = import("./diskReplicaGroup").DiskReplicaGroup;
 export const DiskReplicaGroup: typeof import("./diskReplicaGroup").DiskReplicaGroup = null as any;
@@ -34,6 +39,11 @@ export { GetDedicatedBlockStorageClustersArgs, GetDedicatedBlockStorageClustersR
 export const getDedicatedBlockStorageClusters: typeof import("./getDedicatedBlockStorageClusters").getDedicatedBlockStorageClusters = null as any;
 export const getDedicatedBlockStorageClustersOutput: typeof import("./getDedicatedBlockStorageClusters").getDedicatedBlockStorageClustersOutput = null as any;
 utilities.lazyLoad(exports, ["getDedicatedBlockStorageClusters","getDedicatedBlockStorageClustersOutput"], () => require("./getDedicatedBlockStorageClusters"));
+
+export { GetDiskPoolsArgs, GetDiskPoolsResult, GetDiskPoolsOutputArgs } from "./getDiskPools";
+export const getDiskPools: typeof import("./getDiskPools").getDiskPools = null as any;
+export const getDiskPoolsOutput: typeof import("./getDiskPools").getDiskPoolsOutput = null as any;
+utilities.lazyLoad(exports, ["getDiskPools","getDiskPoolsOutput"], () => require("./getDiskPools"));
 
 export { GetDiskReplicaGroupsArgs, GetDiskReplicaGroupsResult, GetDiskReplicaGroupsOutputArgs } from "./getDiskReplicaGroups";
 export const getDiskReplicaGroups: typeof import("./getDiskReplicaGroups").getDiskReplicaGroups = null as any;
@@ -72,6 +82,8 @@ const _module = {
         switch (type) {
             case "alicloud:ebs/dedicatedBlockStorageCluster:DedicatedBlockStorageCluster":
                 return new DedicatedBlockStorageCluster(name, <any>undefined, { urn })
+            case "alicloud:ebs/diskPool:DiskPool":
+                return new DiskPool(name, <any>undefined, { urn })
             case "alicloud:ebs/diskReplicaGroup:DiskReplicaGroup":
                 return new DiskReplicaGroup(name, <any>undefined, { urn })
             case "alicloud:ebs/diskReplicaPair:DiskReplicaPair":
@@ -92,6 +104,7 @@ const _module = {
     },
 };
 pulumi.runtime.registerResourceModule("alicloud", "ebs/dedicatedBlockStorageCluster", _module)
+pulumi.runtime.registerResourceModule("alicloud", "ebs/diskPool", _module)
 pulumi.runtime.registerResourceModule("alicloud", "ebs/diskReplicaGroup", _module)
 pulumi.runtime.registerResourceModule("alicloud", "ebs/diskReplicaPair", _module)
 pulumi.runtime.registerResourceModule("alicloud", "ebs/enterpriseSnapshotPolicy", _module)

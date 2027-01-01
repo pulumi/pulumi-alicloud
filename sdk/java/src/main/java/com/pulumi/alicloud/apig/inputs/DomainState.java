@@ -176,14 +176,14 @@ public final class DomainState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Resource group ID (https://help.aliyun.com/document_detail/151181.html).
+     * Resource group ID. See [the resource group documentation](https://help.aliyun.com/document_detail/151181.html).
      * 
      */
     @Import(name="resourceGroupId")
     private @Nullable Output<String> resourceGroupId;
 
     /**
-     * @return Resource group ID (https://help.aliyun.com/document_detail/151181.html).
+     * @return Resource group ID. See [the resource group documentation](https://help.aliyun.com/document_detail/151181.html).
      * 
      */
     public Optional<Output<String>> resourceGroupId() {
@@ -491,7 +491,7 @@ public final class DomainState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resourceGroupId Resource group ID (https://help.aliyun.com/document_detail/151181.html).
+         * @param resourceGroupId Resource group ID. See [the resource group documentation](https://help.aliyun.com/document_detail/151181.html).
          * 
          * @return builder
          * 
@@ -502,7 +502,7 @@ public final class DomainState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resourceGroupId Resource group ID (https://help.aliyun.com/document_detail/151181.html).
+         * @param resourceGroupId Resource group ID. See [the resource group documentation](https://help.aliyun.com/document_detail/151181.html).
          * 
          * @return builder
          * 

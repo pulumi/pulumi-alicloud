@@ -234,21 +234,21 @@ namespace Pulumi.AliCloud.Vpc
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// The name of the IPsec server.
+        /// (String) The name of the IPsec server.
         /// </summary>
         public readonly string? IpsecServerName;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Ipsec Server names.
+        /// (List) A list of Ipsec Server names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of Vpn Ipsec Servers. Each element contains the following attributes:
+        /// A list of Vpn Ipsec Servers.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetIpsecServersServerResult> Servers;
         /// <summary>
-        /// The ID of the VPN gateway.
+        /// (String) The ID of the VPN gateway.
         /// </summary>
         public readonly string? VpnGatewayId;
 

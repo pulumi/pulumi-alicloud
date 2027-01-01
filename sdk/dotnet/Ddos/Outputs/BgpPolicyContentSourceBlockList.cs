@@ -26,7 +26,7 @@ namespace Pulumi.AliCloud.Ddos.Outputs
         /// </summary>
         public readonly int ExceedLimitTimes;
         /// <summary>
-        /// Type
+        /// The type of the policy, for example `L4`.
         /// </summary>
         public readonly int Type;
 

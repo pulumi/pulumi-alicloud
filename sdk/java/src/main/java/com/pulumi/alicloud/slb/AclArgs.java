@@ -19,7 +19,9 @@ public final class AclArgs extends com.pulumi.resources.ResourceArgs {
     public static final AclArgs Empty = new AclArgs();
 
     /**
-     * A list of entry (CIDR blocks) to be added. It contains two sub-fields as `Entry Block` follows. **NOTE:** &#34;Field &#39;entry_list&#39; has been deprecated from provider version 1.162.0 and it will be removed in the future version. Please use the new resource &#39;alicloud_slb_acl_entry_attachment&#39;.&#34;,
+     * A list of entry (CIDR blocks) to be added. It contains two sub-fields as `Entry Block` follows. See `entryList` below.
+     * 
+     * &gt; **NOTE:** &#34;Field `entryList` has been deprecated from provider version 1.162.0 and it will be removed in the future version. Please use the new resource `alicloud.slb.AclEntryAttachment`.&#34;,
      * 
      * @deprecated Field &#39;entry_list&#39; has been deprecated from provider version 1.162.0 and it will be removed in the future version. Please use the new resource &#39;alicloud_slb_acl_entry_attachment&#39;.
      * 
@@ -29,7 +31,9 @@ public final class AclArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<List<AclEntryListArgs>> entryLists;
 
     /**
-     * @return A list of entry (CIDR blocks) to be added. It contains two sub-fields as `Entry Block` follows. **NOTE:** &#34;Field &#39;entry_list&#39; has been deprecated from provider version 1.162.0 and it will be removed in the future version. Please use the new resource &#39;alicloud_slb_acl_entry_attachment&#39;.&#34;,
+     * @return A list of entry (CIDR blocks) to be added. It contains two sub-fields as `Entry Block` follows. See `entryList` below.
+     * 
+     * &gt; **NOTE:** &#34;Field `entryList` has been deprecated from provider version 1.162.0 and it will be removed in the future version. Please use the new resource `alicloud.slb.AclEntryAttachment`.&#34;,
      * 
      * @deprecated Field &#39;entry_list&#39; has been deprecated from provider version 1.162.0 and it will be removed in the future version. Please use the new resource &#39;alicloud_slb_acl_entry_attachment&#39;.
      * 
@@ -40,14 +44,14 @@ public final class AclArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The IP Version of access control list is the type of its entry (IP addresses or CIDR blocks). It values ipv4/ipv6. Our plugin provides a default ip_version: &#34;ipv4&#34;.
+     * The IP Version of access control list is the type of its entry (IP addresses or CIDR blocks). It values ipv4/ipv6. Our plugin provides a default `ipVersion`: &#34;ipv4&#34;. Valid values: `ipv4`, `ipv6`.
      * 
      */
     @Import(name="ipVersion")
     private @Nullable Output<String> ipVersion;
 
     /**
-     * @return The IP Version of access control list is the type of its entry (IP addresses or CIDR blocks). It values ipv4/ipv6. Our plugin provides a default ip_version: &#34;ipv4&#34;.
+     * @return The IP Version of access control list is the type of its entry (IP addresses or CIDR blocks). It values ipv4/ipv6. Our plugin provides a default `ipVersion`: &#34;ipv4&#34;. Valid values: `ipv4`, `ipv6`.
      * 
      */
     public Optional<Output<String>> ipVersion() {
@@ -128,7 +132,9 @@ public final class AclArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param entryLists A list of entry (CIDR blocks) to be added. It contains two sub-fields as `Entry Block` follows. **NOTE:** &#34;Field &#39;entry_list&#39; has been deprecated from provider version 1.162.0 and it will be removed in the future version. Please use the new resource &#39;alicloud_slb_acl_entry_attachment&#39;.&#34;,
+         * @param entryLists A list of entry (CIDR blocks) to be added. It contains two sub-fields as `Entry Block` follows. See `entryList` below.
+         * 
+         * &gt; **NOTE:** &#34;Field `entryList` has been deprecated from provider version 1.162.0 and it will be removed in the future version. Please use the new resource `alicloud.slb.AclEntryAttachment`.&#34;,
          * 
          * @return builder
          * 
@@ -142,7 +148,9 @@ public final class AclArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param entryLists A list of entry (CIDR blocks) to be added. It contains two sub-fields as `Entry Block` follows. **NOTE:** &#34;Field &#39;entry_list&#39; has been deprecated from provider version 1.162.0 and it will be removed in the future version. Please use the new resource &#39;alicloud_slb_acl_entry_attachment&#39;.&#34;,
+         * @param entryLists A list of entry (CIDR blocks) to be added. It contains two sub-fields as `Entry Block` follows. See `entryList` below.
+         * 
+         * &gt; **NOTE:** &#34;Field `entryList` has been deprecated from provider version 1.162.0 and it will be removed in the future version. Please use the new resource `alicloud.slb.AclEntryAttachment`.&#34;,
          * 
          * @return builder
          * 
@@ -155,7 +163,9 @@ public final class AclArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param entryLists A list of entry (CIDR blocks) to be added. It contains two sub-fields as `Entry Block` follows. **NOTE:** &#34;Field &#39;entry_list&#39; has been deprecated from provider version 1.162.0 and it will be removed in the future version. Please use the new resource &#39;alicloud_slb_acl_entry_attachment&#39;.&#34;,
+         * @param entryLists A list of entry (CIDR blocks) to be added. It contains two sub-fields as `Entry Block` follows. See `entryList` below.
+         * 
+         * &gt; **NOTE:** &#34;Field `entryList` has been deprecated from provider version 1.162.0 and it will be removed in the future version. Please use the new resource `alicloud.slb.AclEntryAttachment`.&#34;,
          * 
          * @return builder
          * 
@@ -168,7 +178,7 @@ public final class AclArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ipVersion The IP Version of access control list is the type of its entry (IP addresses or CIDR blocks). It values ipv4/ipv6. Our plugin provides a default ip_version: &#34;ipv4&#34;.
+         * @param ipVersion The IP Version of access control list is the type of its entry (IP addresses or CIDR blocks). It values ipv4/ipv6. Our plugin provides a default `ipVersion`: &#34;ipv4&#34;. Valid values: `ipv4`, `ipv6`.
          * 
          * @return builder
          * 
@@ -179,7 +189,7 @@ public final class AclArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ipVersion The IP Version of access control list is the type of its entry (IP addresses or CIDR blocks). It values ipv4/ipv6. Our plugin provides a default ip_version: &#34;ipv4&#34;.
+         * @param ipVersion The IP Version of access control list is the type of its entry (IP addresses or CIDR blocks). It values ipv4/ipv6. Our plugin provides a default `ipVersion`: &#34;ipv4&#34;. Valid values: `ipv4`, `ipv6`.
          * 
          * @return builder
          * 

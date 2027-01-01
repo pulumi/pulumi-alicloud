@@ -202,15 +202,15 @@ namespace Pulumi.AliCloud.Ga
     public sealed class GetCustomRoutingPortMappingsResult
     {
         /// <summary>
-        /// The ID of the GA instance.
+        /// (String) The ID of the GA instance.
         /// </summary>
         public readonly string AcceleratorId;
         /// <summary>
-        /// A list of Custom Routing Port Mappings. Each element contains the following attributes:
+        /// A list of Custom Routing Port Mappings.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetCustomRoutingPortMappingsCustomRoutingPortMappingResult> CustomRoutingPortMappings;
         /// <summary>
-        /// The ID of the endpoint group.
+        /// (String) The ID of the endpoint group.
         /// </summary>
         public readonly string? EndpointGroupId;
         /// <summary>
@@ -218,14 +218,14 @@ namespace Pulumi.AliCloud.Ga
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ID of the listener.
+        /// (String) The ID of the listener.
         /// </summary>
         public readonly string? ListenerId;
         public readonly string? OutputFile;
         public readonly int? PageNumber;
         public readonly int? PageSize;
         /// <summary>
-        /// The access policy of traffic for the backend instance.
+        /// (String) The access policy of traffic for the backend instance.
         /// </summary>
         public readonly string? Status;
 

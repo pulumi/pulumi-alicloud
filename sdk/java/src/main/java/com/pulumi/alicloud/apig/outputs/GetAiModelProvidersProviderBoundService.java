@@ -11,122 +11,122 @@ import java.util.Objects;
 @CustomType
 public final class GetAiModelProvidersProviderBoundService {
     /**
-     * @return The express type of the AI service.
+     * @return (String) The express type of the AI service.
      * 
      */
     private String expressType;
     /**
-     * @return The group name of the AI service.
+     * @return (String) The group name of the AI service.
      * 
      */
     private String groupName;
     /**
-     * @return The name of the AI service.
+     * @return (String) The name of the AI service.
      * 
      */
     private String name;
     /**
-     * @return The namespace of the AI service.
+     * @return (String) The namespace of the AI service.
      * 
      */
     private String namespace;
     /**
-     * @return The PAI workspace ID.
+     * @return (String) The PAI workspace ID.
      * 
      */
     private String paiWorkspaceId;
     /**
-     * @return The PAI workspace name.
+     * @return (String) The PAI workspace name.
      * 
      */
     private String paiWorkspaceName;
     /**
-     * @return The qualifier of the AI service.
+     * @return (String) The qualifier of the AI service.
      * 
      */
     private String qualifier;
     /**
-     * @return The ID of the AI service.
+     * @return (String) The ID of the AI service.
      * 
      */
     private String serviceId;
     /**
-     * @return The source type of the AI service.
+     * @return (String) The source type of the AI service.
      * 
      */
     private String sourceType;
     /**
-     * @return The status of the AI service.
+     * @return (String) The status of the AI service.
      * 
      */
     private String status;
 
     private GetAiModelProvidersProviderBoundService() {}
     /**
-     * @return The express type of the AI service.
+     * @return (String) The express type of the AI service.
      * 
      */
     public String expressType() {
         return this.expressType;
     }
     /**
-     * @return The group name of the AI service.
+     * @return (String) The group name of the AI service.
      * 
      */
     public String groupName() {
         return this.groupName;
     }
     /**
-     * @return The name of the AI service.
+     * @return (String) The name of the AI service.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return The namespace of the AI service.
+     * @return (String) The namespace of the AI service.
      * 
      */
     public String namespace() {
         return this.namespace;
     }
     /**
-     * @return The PAI workspace ID.
+     * @return (String) The PAI workspace ID.
      * 
      */
     public String paiWorkspaceId() {
         return this.paiWorkspaceId;
     }
     /**
-     * @return The PAI workspace name.
+     * @return (String) The PAI workspace name.
      * 
      */
     public String paiWorkspaceName() {
         return this.paiWorkspaceName;
     }
     /**
-     * @return The qualifier of the AI service.
+     * @return (String) The qualifier of the AI service.
      * 
      */
     public String qualifier() {
         return this.qualifier;
     }
     /**
-     * @return The ID of the AI service.
+     * @return (String) The ID of the AI service.
      * 
      */
     public String serviceId() {
         return this.serviceId;
     }
     /**
-     * @return The source type of the AI service.
+     * @return (String) The source type of the AI service.
      * 
      */
     public String sourceType() {
         return this.sourceType;
     }
     /**
-     * @return The status of the AI service.
+     * @return (String) The status of the AI service.
      * 
      */
     public String status() {

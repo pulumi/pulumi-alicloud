@@ -14,7 +14,15 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class GetIpv6AddressesResult {
+    /**
+     * @return A list of Vpc Ipv6 Addresses.
+     * 
+     */
     private List<GetIpv6AddressesAddress> addresses;
+    /**
+     * @return (String) The ID of the instance that is assigned the IPv6 address.
+     * 
+     */
     private @Nullable String associatedInstanceId;
     /**
      * @return The provider-assigned unique ID for this managed resource.
@@ -22,16 +30,40 @@ public final class GetIpv6AddressesResult {
      */
     private String id;
     private List<String> ids;
+    /**
+     * @return (List) A list of Ipv6 Address names.
+     * 
+     */
     private List<String> names;
     private @Nullable String outputFile;
+    /**
+     * @return (String) The status of the IPv6 address. Valid values:`Pending` or `Available`.
+     * 
+     */
     private @Nullable String status;
+    /**
+     * @return (String) The ID of the VPC to which the IPv6 address belongs.
+     * 
+     */
     private @Nullable String vpcId;
+    /**
+     * @return (String) The ID of the vSwitch to which the IPv6 address belongs.
+     * 
+     */
     private @Nullable String vswitchId;
 
     private GetIpv6AddressesResult() {}
+    /**
+     * @return A list of Vpc Ipv6 Addresses.
+     * 
+     */
     public List<GetIpv6AddressesAddress> addresses() {
         return this.addresses;
     }
+    /**
+     * @return (String) The ID of the instance that is assigned the IPv6 address.
+     * 
+     */
     public Optional<String> associatedInstanceId() {
         return Optional.ofNullable(this.associatedInstanceId);
     }
@@ -45,18 +77,34 @@ public final class GetIpv6AddressesResult {
     public List<String> ids() {
         return this.ids;
     }
+    /**
+     * @return (List) A list of Ipv6 Address names.
+     * 
+     */
     public List<String> names() {
         return this.names;
     }
     public Optional<String> outputFile() {
         return Optional.ofNullable(this.outputFile);
     }
+    /**
+     * @return (String) The status of the IPv6 address. Valid values:`Pending` or `Available`.
+     * 
+     */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
+    /**
+     * @return (String) The ID of the VPC to which the IPv6 address belongs.
+     * 
+     */
     public Optional<String> vpcId() {
         return Optional.ofNullable(this.vpcId);
     }
+    /**
+     * @return (String) The ID of the vSwitch to which the IPv6 address belongs.
+     * 
+     */
     public Optional<String> vswitchId() {
         return Optional.ofNullable(this.vswitchId);
     }

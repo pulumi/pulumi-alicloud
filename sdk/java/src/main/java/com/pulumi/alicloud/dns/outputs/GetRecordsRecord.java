@@ -19,7 +19,7 @@ public final class GetRecordsRecord {
      */
     private String domainName;
     /**
-     * @return Host record of the domain.
+     * @return (String) Host record of the domain.
      * 
      */
     private String hostRecord;
@@ -29,37 +29,37 @@ public final class GetRecordsRecord {
      */
     private String line;
     /**
-     * @return Indicates whether the record is locked.
+     * @return (Bool) Indicates whether the record is locked.
      * 
      */
     private Boolean locked;
     /**
-     * @return Priority of the `MX` record.
+     * @return (Int) Priority of the `MX` record.
      * 
      */
     private Integer priority;
     /**
-     * @return ID of the record.
+     * @return (String) ID of the record.
      * 
      */
     private String recordId;
     /**
-     * @return Record status. Valid items are `ENABLE` and `DISABLE`.
+     * @return Record status. Valid items are `ENABLE` and `DISABLE`. Valid values: `enable`, `disable`.
      * 
      */
     private String status;
     /**
-     * @return TTL of the record.
+     * @return (Float) TTL of the record.
      * 
      */
     private Double ttl;
     /**
-     * @return Record type. Valid items are `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `REDIRECT_URL`, `FORWORD_URL` .
+     * @return Record type. Valid items are `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `REDIRECT_URL`, `FORWORD_URL` . Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `CAA`, `REDIRECT_URL`, `FORWORD_URL`.
      * 
      */
     private String type;
     /**
-     * @return Host record value of the domain.
+     * @return (String) Host record value of the domain.
      * 
      */
     private String value;
@@ -73,7 +73,7 @@ public final class GetRecordsRecord {
         return this.domainName;
     }
     /**
-     * @return Host record of the domain.
+     * @return (String) Host record of the domain.
      * 
      */
     public String hostRecord() {
@@ -87,49 +87,49 @@ public final class GetRecordsRecord {
         return this.line;
     }
     /**
-     * @return Indicates whether the record is locked.
+     * @return (Bool) Indicates whether the record is locked.
      * 
      */
     public Boolean locked() {
         return this.locked;
     }
     /**
-     * @return Priority of the `MX` record.
+     * @return (Int) Priority of the `MX` record.
      * 
      */
     public Integer priority() {
         return this.priority;
     }
     /**
-     * @return ID of the record.
+     * @return (String) ID of the record.
      * 
      */
     public String recordId() {
         return this.recordId;
     }
     /**
-     * @return Record status. Valid items are `ENABLE` and `DISABLE`.
+     * @return Record status. Valid items are `ENABLE` and `DISABLE`. Valid values: `enable`, `disable`.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return TTL of the record.
+     * @return (Float) TTL of the record.
      * 
      */
     public Double ttl() {
         return this.ttl;
     }
     /**
-     * @return Record type. Valid items are `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `REDIRECT_URL`, `FORWORD_URL` .
+     * @return Record type. Valid items are `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `REDIRECT_URL`, `FORWORD_URL` . Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `CAA`, `REDIRECT_URL`, `FORWORD_URL`.
      * 
      */
     public String type() {
         return this.type;
     }
     /**
-     * @return Host record value of the domain.
+     * @return (String) Host record value of the domain.
      * 
      */
     public String value() {

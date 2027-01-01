@@ -16,14 +16,18 @@ public final class GetAlidnsInstancesPlainArgs extends com.pulumi.resources.Invo
     public static final GetAlidnsInstancesPlainArgs Empty = new GetAlidnsInstancesPlainArgs();
 
     /**
-     * The type of domain.
+     * The type of the domain. Supported values:
+     * - `PUBLIC`: Authoritative hosted domain (default).
+     * - `CACHE`: Authoritative proxy domain.
      * 
      */
     @Import(name="domainType")
     private @Nullable String domainType;
 
     /**
-     * @return The type of domain.
+     * @return The type of the domain. Supported values:
+     * - `PUBLIC`: Authoritative hosted domain (default).
+     * - `CACHE`: Authoritative proxy domain.
      * 
      */
     public Optional<String> domainType() {
@@ -119,7 +123,9 @@ public final class GetAlidnsInstancesPlainArgs extends com.pulumi.resources.Invo
         }
 
         /**
-         * @param domainType The type of domain.
+         * @param domainType The type of the domain. Supported values:
+         * - `PUBLIC`: Authoritative hosted domain (default).
+         * - `CACHE`: Authoritative proxy domain.
          * 
          * @return builder
          * 

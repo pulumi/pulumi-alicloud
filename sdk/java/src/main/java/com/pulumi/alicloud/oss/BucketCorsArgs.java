@@ -50,14 +50,14 @@ public final class BucketCorsArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Specifies whether to return the Vary: Origin header. Valid values: true: returns the Vary: Origin header, regardless of whether the request is a cross-origin request or whether the cross-origin request succeeds. false: does not return the Vary: Origin header. This element is valid only when at least one CORS rule is configured.
+     * Specifies whether to return the Vary: Origin header. Valid values: `true`: returns the Vary: Origin header, regardless of whether the request is a cross-origin request or whether the cross-origin request succeeds. false: does not return the Vary: Origin header. This element is valid only when at least one CORS rule is configured.
      * 
      */
     @Import(name="responseVary")
     private @Nullable Output<Boolean> responseVary;
 
     /**
-     * @return Specifies whether to return the Vary: Origin header. Valid values: true: returns the Vary: Origin header, regardless of whether the request is a cross-origin request or whether the cross-origin request succeeds. false: does not return the Vary: Origin header. This element is valid only when at least one CORS rule is configured.
+     * @return Specifies whether to return the Vary: Origin header. Valid values: `true`: returns the Vary: Origin header, regardless of whether the request is a cross-origin request or whether the cross-origin request succeeds. false: does not return the Vary: Origin header. This element is valid only when at least one CORS rule is configured.
      * 
      */
     public Optional<Output<Boolean>> responseVary() {
@@ -143,7 +143,7 @@ public final class BucketCorsArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param responseVary Specifies whether to return the Vary: Origin header. Valid values: true: returns the Vary: Origin header, regardless of whether the request is a cross-origin request or whether the cross-origin request succeeds. false: does not return the Vary: Origin header. This element is valid only when at least one CORS rule is configured.
+         * @param responseVary Specifies whether to return the Vary: Origin header. Valid values: `true`: returns the Vary: Origin header, regardless of whether the request is a cross-origin request or whether the cross-origin request succeeds. false: does not return the Vary: Origin header. This element is valid only when at least one CORS rule is configured.
          * 
          * @return builder
          * 
@@ -154,7 +154,7 @@ public final class BucketCorsArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param responseVary Specifies whether to return the Vary: Origin header. Valid values: true: returns the Vary: Origin header, regardless of whether the request is a cross-origin request or whether the cross-origin request succeeds. false: does not return the Vary: Origin header. This element is valid only when at least one CORS rule is configured.
+         * @param responseVary Specifies whether to return the Vary: Origin header. Valid values: `true`: returns the Vary: Origin header, regardless of whether the request is a cross-origin request or whether the cross-origin request succeeds. false: does not return the Vary: Origin header. This element is valid only when at least one CORS rule is configured.
          * 
          * @return builder
          * 

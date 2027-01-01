@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Cms.Outputs
     public sealed class GetAlertRulesV2RuleNotifyConfigChannelResult
     {
         /// <summary>
-        /// List of channel identifiers.
+        /// (List) List of channel identifiers.
         /// </summary>
         public readonly ImmutableArray<string> Identifiers;
         /// <summary>
-        /// The scheduling type.
+        /// (String) The scheduling type.
         /// </summary>
         public readonly string Type;
 

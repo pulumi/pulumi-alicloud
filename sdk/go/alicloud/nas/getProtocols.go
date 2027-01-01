@@ -13,7 +13,7 @@ import (
 
 // Provide  a data source to retrieve the type of protocol used to create NAS file system.
 //
-// > **NOTE:** Available in 1.42.0
+// > **NOTE:** Available since v1.42.0.
 //
 // ## Example Usage
 //
@@ -68,7 +68,7 @@ type GetProtocolsResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id         string  `pulumi:"id"`
 	OutputFile *string `pulumi:"outputFile"`
-	// A list of supported protocol type..
+	// (List) A list of supported protocol type..
 	Protocols []string `pulumi:"protocols"`
 	Type      string   `pulumi:"type"`
 	ZoneId    *string  `pulumi:"zoneId"`
@@ -117,7 +117,7 @@ func (o GetProtocolsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetProtocolsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of supported protocol type..
+// (List) A list of supported protocol type..
 func (o GetProtocolsResultOutput) Protocols() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetProtocolsResult) []string { return v.Protocols }).(pulumi.StringArrayOutput)
 }

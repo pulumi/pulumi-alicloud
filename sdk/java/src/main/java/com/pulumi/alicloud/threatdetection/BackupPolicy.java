@@ -136,14 +136,14 @@ public class BackupPolicy extends com.pulumi.resources.CustomResource {
         return this.policyVersion;
     }
     /**
-     * The status of the Backup Policy instance.
+     * (String) The status of the Backup Policy instance.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the Backup Policy instance.
+     * @return (String) The status of the Backup Policy instance.
      * 
      */
     public Output<String> status() {

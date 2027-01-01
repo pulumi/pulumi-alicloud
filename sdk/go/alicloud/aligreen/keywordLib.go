@@ -94,7 +94,7 @@ type KeywordLib struct {
 
 	// The business scenario. Example:["bizTypeA","bizTypeB"]
 	BizTypes pulumi.StringArrayOutput `pulumi:"bizTypes"`
-	// The category of the text library. Valid values: BLACK: a blacklist. WHITE: a whitelist. REVIEW: a review list
+	// The category of the text library. Valid values: `BLACK`: a blacklist. WHITE: a whitelist. REVIEW: a review list
 	Category pulumi.StringOutput `pulumi:"category"`
 	// Specifies whether to enable text library.true: Enable the text library. This is the default value.false: Disable the text library.
 	Enable pulumi.BoolOutput `pulumi:"enable"`
@@ -104,11 +104,11 @@ type KeywordLib struct {
 	Lang pulumi.StringPtrOutput `pulumi:"lang"`
 	// Language used by the text Library
 	Language pulumi.StringOutput `pulumi:"language"`
-	// The category of the text library in each moderation scenario. Valid values: textKeyword: a text library against which terms in text are matched. similarText: a text library against which text patterns are matched. textKeyword: a text library against which terms extracted from images are matched. voiceText: a text library against which terms converted from audio are matched.
+	// The category of the text library in each moderation scenario. Valid values: `textKeyword`: a text library against which terms in text are matched. similarText: a text library against which text patterns are matched. textKeyword: a text library against which terms extracted from images are matched. voiceText: a text library against which terms converted from audio are matched.
 	LibType pulumi.StringOutput `pulumi:"libType"`
-	// The matching method. Valid values:fuzzy: fuzzy match precise: exact match
+	// The matching method. Valid values: `fuzzy` (fuzzy match) and `precise` (exact match).
 	MatchMode pulumi.StringOutput `pulumi:"matchMode"`
-	// The moderation scenario to which the text library applies. Valid values:TEXT: text anti-spam、IMAGE: ad violation detection、VOICE: audio anti-spam
+	// The moderation scenario to which the text library applies. Valid values: `TEXT` (text anti-spam), `IMAGE` (ad violation detection) and `VOICE` (audio anti-spam).
 	ResourceType pulumi.StringOutput `pulumi:"resourceType"`
 }
 
@@ -150,7 +150,7 @@ func GetKeywordLib(ctx *pulumi.Context,
 type keywordLibState struct {
 	// The business scenario. Example:["bizTypeA","bizTypeB"]
 	BizTypes []string `pulumi:"bizTypes"`
-	// The category of the text library. Valid values: BLACK: a blacklist. WHITE: a whitelist. REVIEW: a review list
+	// The category of the text library. Valid values: `BLACK`: a blacklist. WHITE: a whitelist. REVIEW: a review list
 	Category *string `pulumi:"category"`
 	// Specifies whether to enable text library.true: Enable the text library. This is the default value.false: Disable the text library.
 	Enable *bool `pulumi:"enable"`
@@ -160,18 +160,18 @@ type keywordLibState struct {
 	Lang *string `pulumi:"lang"`
 	// Language used by the text Library
 	Language *string `pulumi:"language"`
-	// The category of the text library in each moderation scenario. Valid values: textKeyword: a text library against which terms in text are matched. similarText: a text library against which text patterns are matched. textKeyword: a text library against which terms extracted from images are matched. voiceText: a text library against which terms converted from audio are matched.
+	// The category of the text library in each moderation scenario. Valid values: `textKeyword`: a text library against which terms in text are matched. similarText: a text library against which text patterns are matched. textKeyword: a text library against which terms extracted from images are matched. voiceText: a text library against which terms converted from audio are matched.
 	LibType *string `pulumi:"libType"`
-	// The matching method. Valid values:fuzzy: fuzzy match precise: exact match
+	// The matching method. Valid values: `fuzzy` (fuzzy match) and `precise` (exact match).
 	MatchMode *string `pulumi:"matchMode"`
-	// The moderation scenario to which the text library applies. Valid values:TEXT: text anti-spam、IMAGE: ad violation detection、VOICE: audio anti-spam
+	// The moderation scenario to which the text library applies. Valid values: `TEXT` (text anti-spam), `IMAGE` (ad violation detection) and `VOICE` (audio anti-spam).
 	ResourceType *string `pulumi:"resourceType"`
 }
 
 type KeywordLibState struct {
 	// The business scenario. Example:["bizTypeA","bizTypeB"]
 	BizTypes pulumi.StringArrayInput
-	// The category of the text library. Valid values: BLACK: a blacklist. WHITE: a whitelist. REVIEW: a review list
+	// The category of the text library. Valid values: `BLACK`: a blacklist. WHITE: a whitelist. REVIEW: a review list
 	Category pulumi.StringPtrInput
 	// Specifies whether to enable text library.true: Enable the text library. This is the default value.false: Disable the text library.
 	Enable pulumi.BoolPtrInput
@@ -181,11 +181,11 @@ type KeywordLibState struct {
 	Lang pulumi.StringPtrInput
 	// Language used by the text Library
 	Language pulumi.StringPtrInput
-	// The category of the text library in each moderation scenario. Valid values: textKeyword: a text library against which terms in text are matched. similarText: a text library against which text patterns are matched. textKeyword: a text library against which terms extracted from images are matched. voiceText: a text library against which terms converted from audio are matched.
+	// The category of the text library in each moderation scenario. Valid values: `textKeyword`: a text library against which terms in text are matched. similarText: a text library against which text patterns are matched. textKeyword: a text library against which terms extracted from images are matched. voiceText: a text library against which terms converted from audio are matched.
 	LibType pulumi.StringPtrInput
-	// The matching method. Valid values:fuzzy: fuzzy match precise: exact match
+	// The matching method. Valid values: `fuzzy` (fuzzy match) and `precise` (exact match).
 	MatchMode pulumi.StringPtrInput
-	// The moderation scenario to which the text library applies. Valid values:TEXT: text anti-spam、IMAGE: ad violation detection、VOICE: audio anti-spam
+	// The moderation scenario to which the text library applies. Valid values: `TEXT` (text anti-spam), `IMAGE` (ad violation detection) and `VOICE` (audio anti-spam).
 	ResourceType pulumi.StringPtrInput
 }
 
@@ -202,7 +202,7 @@ func KeywordLibExists(ctx *pulumi.Context,
 type keywordLibArgs struct {
 	// The business scenario. Example:["bizTypeA","bizTypeB"]
 	BizTypes []string `pulumi:"bizTypes"`
-	// The category of the text library. Valid values: BLACK: a blacklist. WHITE: a whitelist. REVIEW: a review list
+	// The category of the text library. Valid values: `BLACK`: a blacklist. WHITE: a whitelist. REVIEW: a review list
 	Category *string `pulumi:"category"`
 	// Specifies whether to enable text library.true: Enable the text library. This is the default value.false: Disable the text library.
 	Enable *bool `pulumi:"enable"`
@@ -212,11 +212,11 @@ type keywordLibArgs struct {
 	Lang *string `pulumi:"lang"`
 	// Language used by the text Library
 	Language *string `pulumi:"language"`
-	// The category of the text library in each moderation scenario. Valid values: textKeyword: a text library against which terms in text are matched. similarText: a text library against which text patterns are matched. textKeyword: a text library against which terms extracted from images are matched. voiceText: a text library against which terms converted from audio are matched.
+	// The category of the text library in each moderation scenario. Valid values: `textKeyword`: a text library against which terms in text are matched. similarText: a text library against which text patterns are matched. textKeyword: a text library against which terms extracted from images are matched. voiceText: a text library against which terms converted from audio are matched.
 	LibType *string `pulumi:"libType"`
-	// The matching method. Valid values:fuzzy: fuzzy match precise: exact match
+	// The matching method. Valid values: `fuzzy` (fuzzy match) and `precise` (exact match).
 	MatchMode *string `pulumi:"matchMode"`
-	// The moderation scenario to which the text library applies. Valid values:TEXT: text anti-spam、IMAGE: ad violation detection、VOICE: audio anti-spam
+	// The moderation scenario to which the text library applies. Valid values: `TEXT` (text anti-spam), `IMAGE` (ad violation detection) and `VOICE` (audio anti-spam).
 	ResourceType string `pulumi:"resourceType"`
 }
 
@@ -224,7 +224,7 @@ type keywordLibArgs struct {
 type KeywordLibArgs struct {
 	// The business scenario. Example:["bizTypeA","bizTypeB"]
 	BizTypes pulumi.StringArrayInput
-	// The category of the text library. Valid values: BLACK: a blacklist. WHITE: a whitelist. REVIEW: a review list
+	// The category of the text library. Valid values: `BLACK`: a blacklist. WHITE: a whitelist. REVIEW: a review list
 	Category pulumi.StringPtrInput
 	// Specifies whether to enable text library.true: Enable the text library. This is the default value.false: Disable the text library.
 	Enable pulumi.BoolPtrInput
@@ -234,11 +234,11 @@ type KeywordLibArgs struct {
 	Lang pulumi.StringPtrInput
 	// Language used by the text Library
 	Language pulumi.StringPtrInput
-	// The category of the text library in each moderation scenario. Valid values: textKeyword: a text library against which terms in text are matched. similarText: a text library against which text patterns are matched. textKeyword: a text library against which terms extracted from images are matched. voiceText: a text library against which terms converted from audio are matched.
+	// The category of the text library in each moderation scenario. Valid values: `textKeyword`: a text library against which terms in text are matched. similarText: a text library against which text patterns are matched. textKeyword: a text library against which terms extracted from images are matched. voiceText: a text library against which terms converted from audio are matched.
 	LibType pulumi.StringPtrInput
-	// The matching method. Valid values:fuzzy: fuzzy match precise: exact match
+	// The matching method. Valid values: `fuzzy` (fuzzy match) and `precise` (exact match).
 	MatchMode pulumi.StringPtrInput
-	// The moderation scenario to which the text library applies. Valid values:TEXT: text anti-spam、IMAGE: ad violation detection、VOICE: audio anti-spam
+	// The moderation scenario to which the text library applies. Valid values: `TEXT` (text anti-spam), `IMAGE` (ad violation detection) and `VOICE` (audio anti-spam).
 	ResourceType pulumi.StringInput
 }
 
@@ -334,7 +334,7 @@ func (o KeywordLibOutput) BizTypes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *KeywordLib) pulumi.StringArrayOutput { return v.BizTypes }).(pulumi.StringArrayOutput)
 }
 
-// The category of the text library. Valid values: BLACK: a blacklist. WHITE: a whitelist. REVIEW: a review list
+// The category of the text library. Valid values: `BLACK`: a blacklist. WHITE: a whitelist. REVIEW: a review list
 func (o KeywordLibOutput) Category() pulumi.StringOutput {
 	return o.ApplyT(func(v *KeywordLib) pulumi.StringOutput { return v.Category }).(pulumi.StringOutput)
 }
@@ -359,17 +359,17 @@ func (o KeywordLibOutput) Language() pulumi.StringOutput {
 	return o.ApplyT(func(v *KeywordLib) pulumi.StringOutput { return v.Language }).(pulumi.StringOutput)
 }
 
-// The category of the text library in each moderation scenario. Valid values: textKeyword: a text library against which terms in text are matched. similarText: a text library against which text patterns are matched. textKeyword: a text library against which terms extracted from images are matched. voiceText: a text library against which terms converted from audio are matched.
+// The category of the text library in each moderation scenario. Valid values: `textKeyword`: a text library against which terms in text are matched. similarText: a text library against which text patterns are matched. textKeyword: a text library against which terms extracted from images are matched. voiceText: a text library against which terms converted from audio are matched.
 func (o KeywordLibOutput) LibType() pulumi.StringOutput {
 	return o.ApplyT(func(v *KeywordLib) pulumi.StringOutput { return v.LibType }).(pulumi.StringOutput)
 }
 
-// The matching method. Valid values:fuzzy: fuzzy match precise: exact match
+// The matching method. Valid values: `fuzzy` (fuzzy match) and `precise` (exact match).
 func (o KeywordLibOutput) MatchMode() pulumi.StringOutput {
 	return o.ApplyT(func(v *KeywordLib) pulumi.StringOutput { return v.MatchMode }).(pulumi.StringOutput)
 }
 
-// The moderation scenario to which the text library applies. Valid values:TEXT: text anti-spam、IMAGE: ad violation detection、VOICE: audio anti-spam
+// The moderation scenario to which the text library applies. Valid values: `TEXT` (text anti-spam), `IMAGE` (ad violation detection) and `VOICE` (audio anti-spam).
 func (o KeywordLibOutput) ResourceType() pulumi.StringOutput {
 	return o.ApplyT(func(v *KeywordLib) pulumi.StringOutput { return v.ResourceType }).(pulumi.StringOutput)
 }

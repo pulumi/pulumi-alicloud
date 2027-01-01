@@ -14,40 +14,43 @@ namespace Pulumi.AliCloud.Sddp.Outputs
     public sealed class GetInstancesInstanceResult
     {
         /// <summary>
-        /// Whether the required RAM authorization is configured.
+        /// (Bool) Whether the required RAM authorization is configured.
         /// </summary>
         public readonly bool Authed;
+        /// <summary>
+        /// (String) The ID of the instance.
+        /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ID of the instance.
+        /// (String) The ID of the instance.
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// The number of instances.
+        /// (String) The number of instances.
         /// </summary>
         public readonly string InstanceNum;
         /// <summary>
-        /// Whether the authorized MaxCompute (ODPS) assets.
+        /// (Bool) Whether the authorized MaxCompute (ODPS) assets.
         /// </summary>
         public readonly bool OdpsSet;
         /// <summary>
-        /// Whether the authorized oss assets.
+        /// (Bool) Whether the authorized oss assets.
         /// </summary>
         public readonly bool OssBucketSet;
         /// <summary>
-        /// The OSS size of the instance.
+        /// (String) The OSS size of the instance.
         /// </summary>
         public readonly string OssSize;
         /// <summary>
-        /// The payment type of the resource. Valid values: `Subscription`.
+        /// (String) The payment type of the resource. Valid values: `Subscription`.
         /// </summary>
         public readonly string PaymentType;
         /// <summary>
-        /// Whether the authorized rds assets.
+        /// (Bool) Whether the authorized rds assets.
         /// </summary>
         public readonly bool RdsSet;
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         public readonly string Status;
 

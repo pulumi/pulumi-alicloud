@@ -20,11 +20,11 @@ import * as utilities from "../utilities";
  * import * as alicloud from "@pulumi/alicloud";
  *
  * const example = new alicloud.fnf.Flow("example", {
- *     definition: `  version: v1beta1
- *   type: flow
- *   steps:
- *     - type: pass
- *       name: helloworld
+ *     definition: `version: v1beta1
+ * type: flow
+ * steps:
+ *   - type: pass
+ *     name: helloworld
  * `,
  *     description: "tf-exampleFnFFlow983041",
  *     name: "tf-exampleSchedule",
@@ -98,7 +98,7 @@ export class Schedule extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * Specifies whether to enable the time-based schedule you want to create. Valid values: `false`, `true`.
+     * Specifies whether to enable the time-based schedule you want to create. Valid values: `false`, `true`. Default Value: `true`.
      */
     declare public readonly enable: pulumi.Output<boolean | undefined>;
     /**
@@ -106,7 +106,7 @@ export class Schedule extends pulumi.CustomResource {
      */
     declare public readonly flowName: pulumi.Output<string>;
     /**
-     * The time when the time-based schedule was last updated.
+     * (String) The time when the time-based schedule was last updated.
      */
     declare public /*out*/ readonly lastModifiedTime: pulumi.Output<string>;
     /**
@@ -114,7 +114,7 @@ export class Schedule extends pulumi.CustomResource {
      */
     declare public readonly payload: pulumi.Output<string | undefined>;
     /**
-     * The ID of the time-based schedule.
+     * (String) The ID of the time-based schedule.
      */
     declare public /*out*/ readonly scheduleId: pulumi.Output<string>;
     /**
@@ -181,7 +181,7 @@ export interface ScheduleState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to enable the time-based schedule you want to create. Valid values: `false`, `true`.
+     * Specifies whether to enable the time-based schedule you want to create. Valid values: `false`, `true`. Default Value: `true`.
      */
     enable?: pulumi.Input<boolean | undefined>;
     /**
@@ -189,7 +189,7 @@ export interface ScheduleState {
      */
     flowName?: pulumi.Input<string | undefined>;
     /**
-     * The time when the time-based schedule was last updated.
+     * (String) The time when the time-based schedule was last updated.
      */
     lastModifiedTime?: pulumi.Input<string | undefined>;
     /**
@@ -197,7 +197,7 @@ export interface ScheduleState {
      */
     payload?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the time-based schedule.
+     * (String) The ID of the time-based schedule.
      */
     scheduleId?: pulumi.Input<string | undefined>;
     /**
@@ -219,7 +219,7 @@ export interface ScheduleArgs {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to enable the time-based schedule you want to create. Valid values: `false`, `true`.
+     * Specifies whether to enable the time-based schedule you want to create. Valid values: `false`, `true`. Default Value: `true`.
      */
     enable?: pulumi.Input<boolean | undefined>;
     /**

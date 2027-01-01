@@ -208,11 +208,11 @@ namespace Pulumi.AliCloud.Ga
     public sealed class GetAdditionalCertificatesResult
     {
         /// <summary>
-        /// The ID of the GA instance.
+        /// (String) The ID of the GA instance.
         /// </summary>
         public readonly string AcceleratorId;
         /// <summary>
-        /// A list of Ga Additional Certificates. Each element contains the following attributes:
+        /// A list of Ga Additional Certificates.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAdditionalCertificatesCertificateResult> Certificates;
         /// <summary>
@@ -221,7 +221,7 @@ namespace Pulumi.AliCloud.Ga
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// The ID of the listener. Only HTTPS listeners support this parameter.
+        /// (String) The ID of the listener. Only HTTPS listeners support this parameter.
         /// </summary>
         public readonly string ListenerId;
         public readonly string? OutputFile;

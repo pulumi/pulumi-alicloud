@@ -206,7 +206,7 @@ class _PluginClassState:
 
         :param pulumi.Input[_builtins.str] alias: The alias of the plugin class.
         :param pulumi.Input[_builtins.str] description: The description of the plugin class, which introduces the main functions of the plugin.
-        :param pulumi.Input[_builtins.str] document: The document of the plugin class, which describes the functions and usage of the plugin in detail.
+        :param pulumi.Input[_builtins.str] document: (String) The document of the plugin class, which describes the functions and usage of the plugin in detail.
         :param pulumi.Input[_builtins.int] execute_priority: The execution priority of the plugin. The larger the value, the higher the priority. The value must be greater than `0`.
         :param pulumi.Input[_builtins.str] execute_stage: The execution stage of the plugin. Valid values:
                - `AUTHN`: The authentication stage.
@@ -214,12 +214,12 @@ class _PluginClassState:
                - `STATS`: The statistics stage.
                - `UNSPECIFIED_PHASE`: The default stage.
         :param pulumi.Input[_builtins.str] plugin_class_name: The name of the plugin class.
-        :param pulumi.Input[_builtins.str] status: The publish status of the plugin class. Only a plugin class in the `Success` status can be installed. Valid values:
+        :param pulumi.Input[_builtins.str] status: (String) The publish status of the plugin class. Only a plugin class in the `Success` status can be installed. Valid values:
                - `Success`: The plugin class is published successfully.
                - `Failed`: The plugin class fails to be published.
                - `Publishing`: The plugin class is being published.
         :param pulumi.Input[_builtins.str] supported_min_gateway_version: The minimum gateway version supported by the plugin.
-        :param pulumi.Input[_builtins.str] type: The type of the plugin class. Valid values:
+        :param pulumi.Input[_builtins.str] type: (String) The type of the plugin class. Valid values:
                - `Auth`: The authentication and authorization plugin.
                - `FlowControl`: The traffic control plugin.
                - `FlowObservation`: The traffic observation plugin.
@@ -286,7 +286,7 @@ class _PluginClassState:
     @pulumi.getter
     def document(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The document of the plugin class, which describes the functions and usage of the plugin in detail.
+        (String) The document of the plugin class, which describes the functions and usage of the plugin in detail.
         """
         return pulumi.get(self, "document")
 
@@ -338,7 +338,7 @@ class _PluginClassState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The publish status of the plugin class. Only a plugin class in the `Success` status can be installed. Valid values:
+        (String) The publish status of the plugin class. Only a plugin class in the `Success` status can be installed. Valid values:
         - `Success`: The plugin class is published successfully.
         - `Failed`: The plugin class fails to be published.
         - `Publishing`: The plugin class is being published.
@@ -365,7 +365,7 @@ class _PluginClassState:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the plugin class. Valid values:
+        (String) The type of the plugin class. Valid values:
         - `Auth`: The authentication and authorization plugin.
         - `FlowControl`: The traffic control plugin.
         - `FlowObservation`: The traffic observation plugin.
@@ -653,7 +653,7 @@ class PluginClass(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] alias: The alias of the plugin class.
         :param pulumi.Input[_builtins.str] description: The description of the plugin class, which introduces the main functions of the plugin.
-        :param pulumi.Input[_builtins.str] document: The document of the plugin class, which describes the functions and usage of the plugin in detail.
+        :param pulumi.Input[_builtins.str] document: (String) The document of the plugin class, which describes the functions and usage of the plugin in detail.
         :param pulumi.Input[_builtins.int] execute_priority: The execution priority of the plugin. The larger the value, the higher the priority. The value must be greater than `0`.
         :param pulumi.Input[_builtins.str] execute_stage: The execution stage of the plugin. Valid values:
                - `AUTHN`: The authentication stage.
@@ -661,12 +661,12 @@ class PluginClass(pulumi.CustomResource):
                - `STATS`: The statistics stage.
                - `UNSPECIFIED_PHASE`: The default stage.
         :param pulumi.Input[_builtins.str] plugin_class_name: The name of the plugin class.
-        :param pulumi.Input[_builtins.str] status: The publish status of the plugin class. Only a plugin class in the `Success` status can be installed. Valid values:
+        :param pulumi.Input[_builtins.str] status: (String) The publish status of the plugin class. Only a plugin class in the `Success` status can be installed. Valid values:
                - `Success`: The plugin class is published successfully.
                - `Failed`: The plugin class fails to be published.
                - `Publishing`: The plugin class is being published.
         :param pulumi.Input[_builtins.str] supported_min_gateway_version: The minimum gateway version supported by the plugin.
-        :param pulumi.Input[_builtins.str] type: The type of the plugin class. Valid values:
+        :param pulumi.Input[_builtins.str] type: (String) The type of the plugin class. Valid values:
                - `Auth`: The authentication and authorization plugin.
                - `FlowControl`: The traffic control plugin.
                - `FlowObservation`: The traffic observation plugin.
@@ -749,7 +749,7 @@ class PluginClass(pulumi.CustomResource):
     @pulumi.getter
     def document(self) -> pulumi.Output[_builtins.str]:
         """
-        The document of the plugin class, which describes the functions and usage of the plugin in detail.
+        (String) The document of the plugin class, which describes the functions and usage of the plugin in detail.
         """
         return pulumi.get(self, "document")
 
@@ -785,7 +785,7 @@ class PluginClass(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The publish status of the plugin class. Only a plugin class in the `Success` status can be installed. Valid values:
+        (String) The publish status of the plugin class. Only a plugin class in the `Success` status can be installed. Valid values:
         - `Success`: The plugin class is published successfully.
         - `Failed`: The plugin class fails to be published.
         - `Publishing`: The plugin class is being published.
@@ -804,7 +804,7 @@ class PluginClass(pulumi.CustomResource):
     @pulumi.getter
     def type(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of the plugin class. Valid values:
+        (String) The type of the plugin class. Valid values:
         - `Auth`: The authentication and authorization plugin.
         - `FlowControl`: The traffic control plugin.
         - `FlowObservation`: The traffic observation plugin.

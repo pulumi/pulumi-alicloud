@@ -45,19 +45,22 @@ export function getNodeClasses(args: GetNodeClassesArgs, opts?: pulumi.InvokeOpt
  */
 export interface GetNodeClassesArgs {
     /**
-     * The PolarDB node cluster series.
+     * The PolarDB node cluster series. Valid values: `Normal`, `Basic`, `ArchiveNormal`, `NormalMultimaster`, `SENormal`.
      */
     category?: string;
     /**
-     * The PolarDB node class type by the user.
+     * The PolarDB node class. The available specifications vary by region, zone, engine, and engine version. Refer to `DescribeDBClusterAvailableResources` and its `AvailableZones[].SupportedEngines[].AvailableResources[].DBNodeClass` field for the supported values; this data source returns them in `classes`.
      */
     dbNodeClass?: string;
     /**
-     * Database type. Options are `MySQL`, `PostgreSQL`, `Oracle`. If dbType is set, dbVersion also needs to be set.
+     * Database type. If `dbType` is set, `dbVersion` also needs to be set. Supported values:
+     * - `MySQL`: PolarDB for MySQL.
+     * - `PostgreSQL`: PolarDB for PostgreSQL.
+     * - `Oracle`: PolarDB for Oracle.
      */
     dbType?: string;
     /**
-     * Database version required by the user. Value options can refer to the latest docs [detail info](https://www.alibabacloud.com/help/doc-detail/98169.htm) `DBVersion`. If dbVersion is set, dbType also needs to be set.
+     * Database version required by the user. Value options can refer to the latest docs [detail info](https://www.alibabacloud.com/help/doc-detail/98169.htm) `DBVersion`. If `dbVersion` is set, `dbType` also needs to be set.
      */
     dbVersion?: string;
     /**
@@ -84,11 +87,11 @@ export interface GetNodeClassesArgs {
 export interface GetNodeClassesResult {
     readonly category?: string;
     /**
-     * A list of PolarDB node classes. Each element contains the following attributes:
+     * A list of PolarDB node classes.
      */
     readonly classes: outputs.polardb.GetNodeClassesClass[];
     /**
-     * PolarDB node available class.
+     * (String) PolarDB node available class.
      */
     readonly dbNodeClass?: string;
     readonly dbType?: string;
@@ -101,7 +104,7 @@ export interface GetNodeClassesResult {
     readonly payType: string;
     readonly regionId?: string;
     /**
-     * The Zone to launch the PolarDB cluster.
+     * (String) The Zone to launch the PolarDB cluster.
      */
     readonly zoneId?: string;
 }
@@ -144,19 +147,22 @@ export function getNodeClassesOutput(args: GetNodeClassesOutputArgs, opts?: pulu
  */
 export interface GetNodeClassesOutputArgs {
     /**
-     * The PolarDB node cluster series.
+     * The PolarDB node cluster series. Valid values: `Normal`, `Basic`, `ArchiveNormal`, `NormalMultimaster`, `SENormal`.
      */
     category?: pulumi.Input<string | undefined>;
     /**
-     * The PolarDB node class type by the user.
+     * The PolarDB node class. The available specifications vary by region, zone, engine, and engine version. Refer to `DescribeDBClusterAvailableResources` and its `AvailableZones[].SupportedEngines[].AvailableResources[].DBNodeClass` field for the supported values; this data source returns them in `classes`.
      */
     dbNodeClass?: pulumi.Input<string | undefined>;
     /**
-     * Database type. Options are `MySQL`, `PostgreSQL`, `Oracle`. If dbType is set, dbVersion also needs to be set.
+     * Database type. If `dbType` is set, `dbVersion` also needs to be set. Supported values:
+     * - `MySQL`: PolarDB for MySQL.
+     * - `PostgreSQL`: PolarDB for PostgreSQL.
+     * - `Oracle`: PolarDB for Oracle.
      */
     dbType?: pulumi.Input<string | undefined>;
     /**
-     * Database version required by the user. Value options can refer to the latest docs [detail info](https://www.alibabacloud.com/help/doc-detail/98169.htm) `DBVersion`. If dbVersion is set, dbType also needs to be set.
+     * Database version required by the user. Value options can refer to the latest docs [detail info](https://www.alibabacloud.com/help/doc-detail/98169.htm) `DBVersion`. If `dbVersion` is set, `dbType` also needs to be set.
      */
     dbVersion?: pulumi.Input<string | undefined>;
     /**

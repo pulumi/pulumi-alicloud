@@ -172,14 +172,14 @@ public final class ServerGroupHealthCheckArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * The protocol that you want to use for health checks. Valid values: `TCP` (default) and `HTTP`.
+     * The protocol that you want to use for health checks. Valid values: `HTTP`, `TCP`, `UDP`.
      * 
      */
     @Import(name="healthCheckType")
     private @Nullable Output<String> healthCheckType;
 
     /**
-     * @return The protocol that you want to use for health checks. Valid values: `TCP` (default) and `HTTP`.
+     * @return The protocol that you want to use for health checks. Valid values: `HTTP`, `TCP`, `UDP`.
      * 
      */
     public Optional<Output<String>> healthCheckType() {
@@ -523,7 +523,7 @@ public final class ServerGroupHealthCheckArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param healthCheckType The protocol that you want to use for health checks. Valid values: `TCP` (default) and `HTTP`.
+         * @param healthCheckType The protocol that you want to use for health checks. Valid values: `HTTP`, `TCP`, `UDP`.
          * 
          * @return builder
          * 
@@ -534,7 +534,7 @@ public final class ServerGroupHealthCheckArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param healthCheckType The protocol that you want to use for health checks. Valid values: `TCP` (default) and `HTTP`.
+         * @param healthCheckType The protocol that you want to use for health checks. Valid values: `HTTP`, `TCP`, `UDP`.
          * 
          * @return builder
          * 

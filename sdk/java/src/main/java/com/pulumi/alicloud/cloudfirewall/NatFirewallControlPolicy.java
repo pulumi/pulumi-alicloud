@@ -23,7 +23,7 @@ import javax.annotation.Nullable;
  * 
  * &gt; **NOTE:** Available since v1.224.0.
  * 
- * &gt; **NOTE** Since v1.276.0. Set `newOrder = -1` or omit the argument to let the Cloud Backend manage policy ordering automatically. You can also use `alicloud.cloudfirewall.NatFirewallControlPolicyOrder` to manage the policy ordering.&lt;br&gt;
+ * &gt; **NOTE:** Since v1.276.0. Set `newOrder = -1` or omit the argument to let the Cloud Backend manage policy ordering automatically. You can also use `alicloud.cloudfirewall.NatFirewallControlPolicyOrder` to manage the policy ordering.&lt;br&gt;
  * If you want manged the policy order in parallel, **do not** set the `newOrder`, instead use `alicloud.cloudfirewall.NatFirewallControlPolicyOrder` manage the policy order.
  * 
  * ## Example Usage
@@ -220,14 +220,14 @@ public class NatFirewallControlPolicy extends com.pulumi.resources.CustomResourc
         return this.aclAction;
     }
     /**
-     * The unique ID of the security access control policy.
+     * (String) The unique ID of the security access control policy.
      * 
      */
     @Export(name="aclUuid", refs={String.class}, tree="[0]")
     private Output<String> aclUuid;
 
     /**
-     * @return The unique ID of the security access control policy.
+     * @return (String) The unique ID of the security access control policy.
      * 
      */
     public Output<String> aclUuid() {
@@ -248,14 +248,14 @@ public class NatFirewallControlPolicy extends com.pulumi.resources.CustomResourc
         return this.applicationNameLists;
     }
     /**
-     * The time when the policy was created.
+     * (Int) The time when the policy was created.
      * 
      */
     @Export(name="createTime", refs={Integer.class}, tree="[0]")
     private Output<Integer> createTime;
 
     /**
-     * @return The time when the policy was created.
+     * @return (Int) The time when the policy was created.
      * 
      */
     public Output<Integer> createTime() {
@@ -503,7 +503,7 @@ public class NatFirewallControlPolicy extends com.pulumi.resources.CustomResourc
      * Collection of recurring dates for the policy validity period of the access control policy.
      * - When RepeatType is `Permanent`, `None`, `Daily`, RepeatDays is an empty collection. For example:`[]`
      * - When RepeatType is Weekly, RepeatDays cannot be empty. For example:`[&#34;0&#34;, &#34;6&#34;]`. When the RepeatType is set to Weekly, RepeatDays cannot be repeated.
-     * - RepeatDays cannot be empty when RepeatType is &#39;Monthly. For example:`[1, 31]`. When RepeatType is set to Monthly, RepeatDays cannot be repeated.
+     * - RepeatDays cannot be empty when RepeatType is `Monthly`. For example `[1, 31]`. When RepeatType is set to Monthly, RepeatDays cannot be repeated.
      * 
      */
     @Export(name="repeatDays", refs={List.class,Integer.class}, tree="[0,1]")
@@ -513,7 +513,7 @@ public class NatFirewallControlPolicy extends com.pulumi.resources.CustomResourc
      * @return Collection of recurring dates for the policy validity period of the access control policy.
      * - When RepeatType is `Permanent`, `None`, `Daily`, RepeatDays is an empty collection. For example:`[]`
      * - When RepeatType is Weekly, RepeatDays cannot be empty. For example:`[&#34;0&#34;, &#34;6&#34;]`. When the RepeatType is set to Weekly, RepeatDays cannot be repeated.
-     * - RepeatDays cannot be empty when RepeatType is &#39;Monthly. For example:`[1, 31]`. When RepeatType is set to Monthly, RepeatDays cannot be repeated.
+     * - RepeatDays cannot be empty when RepeatType is `Monthly`. For example `[1, 31]`. When RepeatType is set to Monthly, RepeatDays cannot be repeated.
      * 
      */
     public Output<Optional<List<Integer>>> repeatDays() {

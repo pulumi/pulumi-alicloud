@@ -12,22 +12,22 @@ import java.util.Objects;
 @CustomType
 public final class GetProjectsProjectSecurityProperties {
     /**
-     * @return Set whether to enable the [Download permission control function](https://www.alibabacloud.com/help/en/maxcompute/user-guide/download-control), that is, set the ODPS. security.enabledownloadprivilege property.
+     * @return (Bool) Set whether to enable the [Download permission control function](https://www.alibabacloud.com/help/en/maxcompute/user-guide/download-control), that is, set the ODPS. security.enabledownloadprivilege property.
      * 
      */
     private Boolean enableDownloadPrivilege;
     /**
-     * @return Set whether to use the [Label permission control function](https://www.alibabacloud.com/help/en/maxcompute/user-guide/label-based-access-control), that is, set the LabelSecurity attribute, which is not used by default.
+     * @return (Bool) Set whether to use the [Label permission control function](https://www.alibabacloud.com/help/en/maxcompute/user-guide/label-based-access-control), that is, set the LabelSecurity attribute, which is not used by default.
      * 
      */
     private Boolean labelSecurity;
     /**
-     * @return Sets whether to allow the creator of the object to have access to the object, I .e. sets the attribute. The default is the allowed state.
+     * @return (Bool) Sets whether to allow the creator of the object to have access to the object, I .e. sets the attribute. The default is the allowed state.
      * 
      */
     private Boolean objectCreatorHasAccessPermission;
     /**
-     * @return The ObjectCreatorHasGrantPermission attribute is set to allow the object creator to have the authorization permission on the object. The default is the allowed state.
+     * @return (Bool) The ObjectCreatorHasGrantPermission attribute is set to allow the object creator to have the authorization permission on the object. The default is the allowed state.
      * 
      */
     private Boolean objectCreatorHasGrantPermission;
@@ -37,40 +37,40 @@ public final class GetProjectsProjectSecurityProperties {
      */
     private GetProjectsProjectSecurityPropertiesProjectProtection projectProtection;
     /**
-     * @return Set whether to use the [ACL permission control function](https://www.alibabacloud.com/help/en/maxcompute/user-guide/maxcompute-permissions), that is, set the CheckPermissionUsingACL attribute, which is in use by default.
+     * @return (Bool) Set whether to use the [ACL permission control function](https://www.alibabacloud.com/help/en/maxcompute/user-guide/maxcompute-permissions), that is, set the CheckPermissionUsingACL attribute, which is in use by default.
      * 
      */
     private Boolean usingAcl;
     /**
-     * @return Set whether to use the Policy permission control function (https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1), that is, set the CheckPermissionUsingACL attribute, which is in use by default.
+     * @return (Bool) Set whether to use the [Policy permission control function](https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1), that is, set the CheckPermissionUsingACL attribute, which is in use by default.
      * 
      */
     private Boolean usingPolicy;
 
     private GetProjectsProjectSecurityProperties() {}
     /**
-     * @return Set whether to enable the [Download permission control function](https://www.alibabacloud.com/help/en/maxcompute/user-guide/download-control), that is, set the ODPS. security.enabledownloadprivilege property.
+     * @return (Bool) Set whether to enable the [Download permission control function](https://www.alibabacloud.com/help/en/maxcompute/user-guide/download-control), that is, set the ODPS. security.enabledownloadprivilege property.
      * 
      */
     public Boolean enableDownloadPrivilege() {
         return this.enableDownloadPrivilege;
     }
     /**
-     * @return Set whether to use the [Label permission control function](https://www.alibabacloud.com/help/en/maxcompute/user-guide/label-based-access-control), that is, set the LabelSecurity attribute, which is not used by default.
+     * @return (Bool) Set whether to use the [Label permission control function](https://www.alibabacloud.com/help/en/maxcompute/user-guide/label-based-access-control), that is, set the LabelSecurity attribute, which is not used by default.
      * 
      */
     public Boolean labelSecurity() {
         return this.labelSecurity;
     }
     /**
-     * @return Sets whether to allow the creator of the object to have access to the object, I .e. sets the attribute. The default is the allowed state.
+     * @return (Bool) Sets whether to allow the creator of the object to have access to the object, I .e. sets the attribute. The default is the allowed state.
      * 
      */
     public Boolean objectCreatorHasAccessPermission() {
         return this.objectCreatorHasAccessPermission;
     }
     /**
-     * @return The ObjectCreatorHasGrantPermission attribute is set to allow the object creator to have the authorization permission on the object. The default is the allowed state.
+     * @return (Bool) The ObjectCreatorHasGrantPermission attribute is set to allow the object creator to have the authorization permission on the object. The default is the allowed state.
      * 
      */
     public Boolean objectCreatorHasGrantPermission() {
@@ -84,14 +84,14 @@ public final class GetProjectsProjectSecurityProperties {
         return this.projectProtection;
     }
     /**
-     * @return Set whether to use the [ACL permission control function](https://www.alibabacloud.com/help/en/maxcompute/user-guide/maxcompute-permissions), that is, set the CheckPermissionUsingACL attribute, which is in use by default.
+     * @return (Bool) Set whether to use the [ACL permission control function](https://www.alibabacloud.com/help/en/maxcompute/user-guide/maxcompute-permissions), that is, set the CheckPermissionUsingACL attribute, which is in use by default.
      * 
      */
     public Boolean usingAcl() {
         return this.usingAcl;
     }
     /**
-     * @return Set whether to use the Policy permission control function (https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1), that is, set the CheckPermissionUsingACL attribute, which is in use by default.
+     * @return (Bool) Set whether to use the [Policy permission control function](https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1), that is, set the CheckPermissionUsingACL attribute, which is in use by default.
      * 
      */
     public Boolean usingPolicy() {

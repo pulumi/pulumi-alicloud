@@ -12,7 +12,7 @@ namespace Pulumi.AliCloud.Mhub
     /// <summary>
     /// Provides a MHUB Product resource.
     /// 
-    /// For information about MHUB Product and how to use it, see [What is Product](https://help.aliyun.com/product/65109.html).
+    /// For information about MHUB Product and how to use it, see [CreateProduct API](https://next.api.alibabacloud.com/document/Mhub/2017-08-25/CreateProduct).
     /// 
     /// &gt; **NOTE:** Available since v1.138.0+.
     /// 

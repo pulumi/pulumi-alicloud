@@ -13,7 +13,7 @@ namespace Pulumi.AliCloud.Wafv3.Inputs
     public sealed class DefenseRuleConfigConditionGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Match field. Valid values: URL, URLPath, IP, Referer, User-Agent, Params, Cookie, Content-Type, Content-Length, X-Forwarded-For, Post-Body, Http-Method, Header, Host, HttpCode, and SensitiveInfo.
+        /// Match field. Valid values: `URL`, `URLPath`, `IP`, `Referer`, `User-Agent`, `Params`, `Cookie`, `Content-Type`, `Content-Length`, `X-Forwarded-For`, `Post-Body`, `Http-Method`, `Header`, `Host`, `HttpCode`, and `SensitiveInfo`.
         /// 
         /// &gt; **NOTE:**  Support for matching fields is based on the display in the WAF console. HttpCode and SensitiveInfo are the matching fields supported by the information leakage prevention rule (dlp).
         /// </summary>

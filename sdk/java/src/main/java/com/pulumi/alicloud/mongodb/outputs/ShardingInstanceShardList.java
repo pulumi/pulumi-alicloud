@@ -19,7 +19,7 @@ public final class ShardingInstanceShardList {
      */
     private String nodeClass;
     /**
-     * @return The ID of the Config Server node.
+     * @return (String) The ID of the Config Server node.
      * 
      */
     private @Nullable String nodeId;
@@ -45,7 +45,7 @@ public final class ShardingInstanceShardList {
         return this.nodeClass;
     }
     /**
-     * @return The ID of the Config Server node.
+     * @return (String) The ID of the Config Server node.
      * 
      */
     public Optional<String> nodeId() {

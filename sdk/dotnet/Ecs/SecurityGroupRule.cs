@@ -24,6 +24,8 @@ namespace Pulumi.AliCloud.Ecs
     /// 
     /// Basic Usage
     /// 
+    /// This example creates a VPC and allows inbound HTTPS from its private CIDR. To use an existing VPC, supply its ID and the source CIDR that should have access.
+    /// 
     /// ```csharp
     /// using System.Collections.Generic;
     /// using System.Linq;
@@ -32,21 +34,28 @@ namespace Pulumi.AliCloud.Ecs
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var @default = new AliCloud.Ecs.SecurityGroup("default", new()
+    ///     var example = new AliCloud.Vpc.Network("example", new()
     ///     {
-    ///         SecurityGroupName = "default",
+    ///         VpcName = "example-https",
+    ///         CidrBlock = "192.168.0.0/16",
     ///     });
     /// 
-    ///     var allowAllTcp = new AliCloud.Ecs.SecurityGroupRule("allow_all_tcp", new()
+    ///     var @default = new AliCloud.Ecs.SecurityGroup("default", new()
+    ///     {
+    ///         SecurityGroupName = "example-https",
+    ///         VpcId = example.Id,
+    ///     });
+    /// 
+    ///     var https = new AliCloud.Ecs.SecurityGroupRule("https", new()
     ///     {
     ///         Type = "ingress",
     ///         IpProtocol = "tcp",
     ///         NicType = "intranet",
     ///         Policy = "accept",
-    ///         PortRange = "1/65535",
+    ///         PortRange = "443/443",
     ///         Priority = 1,
     ///         SecurityGroupId = @default.Id,
-    ///         CidrIp = "0.0.0.0/0",
+    ///         CidrIp = example.CidrBlock,
     ///     });
     /// 
     /// });
@@ -63,23 +72,27 @@ namespace Pulumi.AliCloud.Ecs
     /// 
     /// &gt; **NOTE:** Available since v1.224.0.
     /// 
-    /// Security Group Rule can be imported using the id, e.g.
+    /// Security Group Rule can be imported using the ID in the format `&lt;security_group_id&gt;:&lt;type&gt;:&lt;ip_protocol&gt;:&lt;port_range&gt;:&lt;nic_type&gt;:&lt;cidr_ip&gt;:&lt;policy&gt;:&lt;priority&gt;`, e.g.
     /// 
     /// ```sh
-    /// $ pulumi import alicloud:ecs/securityGroupRule:SecurityGroupRule example &lt;id&gt;
+    /// $ pulumi import alicloud:ecs/securityGroupRule:SecurityGroupRule example sg-12345678:ingress:tcp:80/80:internet:10.0.0.0/8:accept:1
     /// ```
+    /// 
+    /// &gt; **NOTE:** The `&lt;cidr_ip&gt;` part is the source or destination of the rule: use `CidrIp` for IPv4 rules, `SourceSecurityGroupId` when the rule references another security group, `PrefixListId` for prefix list rules, or `Ipv6CidrIp` for IPv6 rules — with every `:` in the IPv6 address replaced by `_`, e.g. `2408:4004:cc:400::/56` becomes `2408_4004_cc_400__/56`. Every part must match the rule exactly as shown in the console, including `NicType` (`Intranet` for security groups in a VPC). Otherwise the rule cannot be found and the import fails.
     /// </summary>
     [AliCloudResourceType("alicloud:ecs/securityGroupRule:SecurityGroupRule")]
     public partial class SecurityGroupRule : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The target IPv4 CIDR address range. Other supported formats include 10.159.6.18/12. Only IPv4 is supported. **NOTE:** This field has no default value; leaving it empty does not open traffic to all sources but instead fails with `MissingParameter.Source` (ingress) or `MissingParameter.Dest` (egress). To allow all IPv4 traffic, set `CidrIp = "0.0.0.0/0"` explicitly.
+        /// The target IPv4 CIDR address range. Other supported formats include 10.159.6.18/12. Only IPv4 is supported. The value must be a single IPv4 address or CIDR block, without leading or trailing whitespace or a trailing comma; a comma or whitespace separated list of CIDRs is rejected by the provider during plan because one rule carries exactly one CIDR — define one `alicloud.ecs.SecurityGroupRule` resource per CIDR instead. At least one of `CidrIp`, `Ipv6CidrIp`, `SourceSecurityGroupId` and `PrefixListId` must be specified.
+        /// 
+        /// &gt; **NOTE:** This field has no default value; leaving it empty does not open traffic to all sources but instead fails with `MissingParameter.Source` (ingress) or `MissingParameter.Dest` (egress). To allow all IPv4 traffic, set `CidrIp = "0.0.0.0/0"` explicitly.
         /// </summary>
         [Output("cidrIp")]
         public Output<string?> CidrIp { get; private set; } = null!;
 
         /// <summary>
-        /// The description of the security group rule. The description can be up to 1 to 512 characters in length. Defaults to null.
+        /// The description of the security group rule. The description can be up to 1 to 512 characters in length. Defaults to `Null`.
         /// 
         /// &gt; **NOTE:**  You must specify one of the following field: `CidrIp`,`SourceSecurityGroupId`,`PrefixListId`,`Ipv6CidrIp`.
         /// </summary>
@@ -87,19 +100,23 @@ namespace Pulumi.AliCloud.Ecs
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// The transport layer protocol of the Security Group Rule. Valid values: `Tcp`, `Udp`, `Icmp`, `Icmpv6`, `Gre`, `All`. **NOTE:** From version 1.262.0, `IpProtocol` can be set to `Icmpv6`.
+        /// The transport layer protocol of the Security Group Rule. Valid values: `Tcp`, `Udp`, `Icmp`, `Icmpv6`, `Gre`, `All`.
+        /// 
+        /// &gt; **NOTE:** From version 1.262.0, `IpProtocol` can be set to `Icmpv6`.
         /// </summary>
         [Output("ipProtocol")]
         public Output<string> IpProtocol { get; private set; } = null!;
 
         /// <summary>
-        /// Source IPv6 CIDR address block that requires access. Supports IP address ranges in CIDR format and IPv6 format. **NOTE:** This parameter cannot be set at the same time as the `CidrIp` parameter.
+        /// Source IPv6 CIDR address block that requires access. Supports IP address ranges in CIDR format and IPv6 format. It conflicts with `CidrIp`.
+        /// 
+        /// &gt; **NOTE:** This parameter cannot be set at the same time as the `CidrIp` parameter.
         /// </summary>
         [Output("ipv6CidrIp")]
         public Output<string?> Ipv6CidrIp { get; private set; } = null!;
 
         /// <summary>
-        /// Network type, can be either `Internet` or `Intranet`, the default value is `Internet`.
+        /// The network interface type. Valid values: `Internet`, `Intranet`. For a VPC security group, only `Intranet` is supported and the service uses it when this argument is omitted. For a classic network security group, the service default is `Internet`. Specify `Intranet` when authorizing access from another security group.
         /// </summary>
         [Output("nicType")]
         public Output<string> NicType { get; private set; } = null!;
@@ -111,14 +128,16 @@ namespace Pulumi.AliCloud.Ecs
         public Output<string?> Policy { get; private set; } = null!;
 
         /// <summary>
-        /// The range of port numbers relevant to the IP protocol. Default to "-1/-1". When the protocol is tcp or udp, each side port number range from 1 to 65535 and '-1/-1' will be invalid.
-        /// For example, `1/200` means that the range of the port numbers is 1-200. Other protocols' 'port_range' can only be "-1/-1", and other values will be invalid.
+        /// The range of port numbers relevant to the IP protocol. Defaults to `-1/-1`. When the protocol is tcp or udp, each side port number range from 1 to 65535 and `-1/-1` will be invalid.
+        /// For example, `1/200` means that the range of the port numbers is 1-200. Other protocols' `PortRange` can only be "-1/-1", and other values will be invalid.
         /// </summary>
         [Output("portRange")]
         public Output<string?> PortRange { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the source/destination prefix list to which you want to control access. **NOTE:** If you specify `CidrIp`,`SourceSecurityGroupId`,`Ipv6CidrIp` parameter, this parameter is ignored.
+        /// The ID of the source/destination prefix list to which you want to control access.
+        /// 
+        /// &gt; **NOTE:** If you specify `CidrIp`,`SourceSecurityGroupId`,`Ipv6CidrIp` parameter, this parameter is ignored.
         /// </summary>
         [Output("prefixListId")]
         public Output<string> PrefixListId { get; private set; } = null!;
@@ -136,7 +155,7 @@ namespace Pulumi.AliCloud.Ecs
         public Output<string> SecurityGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the Security Group Rule.
+        /// (String) The ID of the Security Group Rule.
         /// </summary>
         [Output("securityGroupRuleId")]
         public Output<string> SecurityGroupRuleId { get; private set; } = null!;
@@ -155,7 +174,7 @@ namespace Pulumi.AliCloud.Ecs
         public Output<string?> SourceGroupOwnerId { get; private set; } = null!;
 
         /// <summary>
-        /// The target security group ID within the same region. If this field is specified, the `NicType` can only select `Intranet`.
+        /// The target security group ID within the same region. If this field is specified, the `NicType` can only select `Intranet`. It conflicts with `CidrIp`.
         /// </summary>
         [Output("sourceSecurityGroupId")]
         public Output<string?> SourceSecurityGroupId { get; private set; } = null!;
@@ -213,13 +232,15 @@ namespace Pulumi.AliCloud.Ecs
     public sealed class SecurityGroupRuleArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The target IPv4 CIDR address range. Other supported formats include 10.159.6.18/12. Only IPv4 is supported. **NOTE:** This field has no default value; leaving it empty does not open traffic to all sources but instead fails with `MissingParameter.Source` (ingress) or `MissingParameter.Dest` (egress). To allow all IPv4 traffic, set `CidrIp = "0.0.0.0/0"` explicitly.
+        /// The target IPv4 CIDR address range. Other supported formats include 10.159.6.18/12. Only IPv4 is supported. The value must be a single IPv4 address or CIDR block, without leading or trailing whitespace or a trailing comma; a comma or whitespace separated list of CIDRs is rejected by the provider during plan because one rule carries exactly one CIDR — define one `alicloud.ecs.SecurityGroupRule` resource per CIDR instead. At least one of `CidrIp`, `Ipv6CidrIp`, `SourceSecurityGroupId` and `PrefixListId` must be specified.
+        /// 
+        /// &gt; **NOTE:** This field has no default value; leaving it empty does not open traffic to all sources but instead fails with `MissingParameter.Source` (ingress) or `MissingParameter.Dest` (egress). To allow all IPv4 traffic, set `CidrIp = "0.0.0.0/0"` explicitly.
         /// </summary>
         [Input("cidrIp")]
         public Input<string>? CidrIp { get; set; }
 
         /// <summary>
-        /// The description of the security group rule. The description can be up to 1 to 512 characters in length. Defaults to null.
+        /// The description of the security group rule. The description can be up to 1 to 512 characters in length. Defaults to `Null`.
         /// 
         /// &gt; **NOTE:**  You must specify one of the following field: `CidrIp`,`SourceSecurityGroupId`,`PrefixListId`,`Ipv6CidrIp`.
         /// </summary>
@@ -227,19 +248,23 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The transport layer protocol of the Security Group Rule. Valid values: `Tcp`, `Udp`, `Icmp`, `Icmpv6`, `Gre`, `All`. **NOTE:** From version 1.262.0, `IpProtocol` can be set to `Icmpv6`.
+        /// The transport layer protocol of the Security Group Rule. Valid values: `Tcp`, `Udp`, `Icmp`, `Icmpv6`, `Gre`, `All`.
+        /// 
+        /// &gt; **NOTE:** From version 1.262.0, `IpProtocol` can be set to `Icmpv6`.
         /// </summary>
         [Input("ipProtocol", required: true)]
         public Input<string> IpProtocol { get; set; } = null!;
 
         /// <summary>
-        /// Source IPv6 CIDR address block that requires access. Supports IP address ranges in CIDR format and IPv6 format. **NOTE:** This parameter cannot be set at the same time as the `CidrIp` parameter.
+        /// Source IPv6 CIDR address block that requires access. Supports IP address ranges in CIDR format and IPv6 format. It conflicts with `CidrIp`.
+        /// 
+        /// &gt; **NOTE:** This parameter cannot be set at the same time as the `CidrIp` parameter.
         /// </summary>
         [Input("ipv6CidrIp")]
         public Input<string>? Ipv6CidrIp { get; set; }
 
         /// <summary>
-        /// Network type, can be either `Internet` or `Intranet`, the default value is `Internet`.
+        /// The network interface type. Valid values: `Internet`, `Intranet`. For a VPC security group, only `Intranet` is supported and the service uses it when this argument is omitted. For a classic network security group, the service default is `Internet`. Specify `Intranet` when authorizing access from another security group.
         /// </summary>
         [Input("nicType")]
         public Input<string>? NicType { get; set; }
@@ -251,14 +276,16 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? Policy { get; set; }
 
         /// <summary>
-        /// The range of port numbers relevant to the IP protocol. Default to "-1/-1". When the protocol is tcp or udp, each side port number range from 1 to 65535 and '-1/-1' will be invalid.
-        /// For example, `1/200` means that the range of the port numbers is 1-200. Other protocols' 'port_range' can only be "-1/-1", and other values will be invalid.
+        /// The range of port numbers relevant to the IP protocol. Defaults to `-1/-1`. When the protocol is tcp or udp, each side port number range from 1 to 65535 and `-1/-1` will be invalid.
+        /// For example, `1/200` means that the range of the port numbers is 1-200. Other protocols' `PortRange` can only be "-1/-1", and other values will be invalid.
         /// </summary>
         [Input("portRange")]
         public Input<string>? PortRange { get; set; }
 
         /// <summary>
-        /// The ID of the source/destination prefix list to which you want to control access. **NOTE:** If you specify `CidrIp`,`SourceSecurityGroupId`,`Ipv6CidrIp` parameter, this parameter is ignored.
+        /// The ID of the source/destination prefix list to which you want to control access.
+        /// 
+        /// &gt; **NOTE:** If you specify `CidrIp`,`SourceSecurityGroupId`,`Ipv6CidrIp` parameter, this parameter is ignored.
         /// </summary>
         [Input("prefixListId")]
         public Input<string>? PrefixListId { get; set; }
@@ -289,7 +316,7 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? SourceGroupOwnerId { get; set; }
 
         /// <summary>
-        /// The target security group ID within the same region. If this field is specified, the `NicType` can only select `Intranet`.
+        /// The target security group ID within the same region. If this field is specified, the `NicType` can only select `Intranet`. It conflicts with `CidrIp`.
         /// </summary>
         [Input("sourceSecurityGroupId")]
         public Input<string>? SourceSecurityGroupId { get; set; }
@@ -309,13 +336,15 @@ namespace Pulumi.AliCloud.Ecs
     public sealed class SecurityGroupRuleState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The target IPv4 CIDR address range. Other supported formats include 10.159.6.18/12. Only IPv4 is supported. **NOTE:** This field has no default value; leaving it empty does not open traffic to all sources but instead fails with `MissingParameter.Source` (ingress) or `MissingParameter.Dest` (egress). To allow all IPv4 traffic, set `CidrIp = "0.0.0.0/0"` explicitly.
+        /// The target IPv4 CIDR address range. Other supported formats include 10.159.6.18/12. Only IPv4 is supported. The value must be a single IPv4 address or CIDR block, without leading or trailing whitespace or a trailing comma; a comma or whitespace separated list of CIDRs is rejected by the provider during plan because one rule carries exactly one CIDR — define one `alicloud.ecs.SecurityGroupRule` resource per CIDR instead. At least one of `CidrIp`, `Ipv6CidrIp`, `SourceSecurityGroupId` and `PrefixListId` must be specified.
+        /// 
+        /// &gt; **NOTE:** This field has no default value; leaving it empty does not open traffic to all sources but instead fails with `MissingParameter.Source` (ingress) or `MissingParameter.Dest` (egress). To allow all IPv4 traffic, set `CidrIp = "0.0.0.0/0"` explicitly.
         /// </summary>
         [Input("cidrIp")]
         public Input<string>? CidrIp { get; set; }
 
         /// <summary>
-        /// The description of the security group rule. The description can be up to 1 to 512 characters in length. Defaults to null.
+        /// The description of the security group rule. The description can be up to 1 to 512 characters in length. Defaults to `Null`.
         /// 
         /// &gt; **NOTE:**  You must specify one of the following field: `CidrIp`,`SourceSecurityGroupId`,`PrefixListId`,`Ipv6CidrIp`.
         /// </summary>
@@ -323,19 +352,23 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The transport layer protocol of the Security Group Rule. Valid values: `Tcp`, `Udp`, `Icmp`, `Icmpv6`, `Gre`, `All`. **NOTE:** From version 1.262.0, `IpProtocol` can be set to `Icmpv6`.
+        /// The transport layer protocol of the Security Group Rule. Valid values: `Tcp`, `Udp`, `Icmp`, `Icmpv6`, `Gre`, `All`.
+        /// 
+        /// &gt; **NOTE:** From version 1.262.0, `IpProtocol` can be set to `Icmpv6`.
         /// </summary>
         [Input("ipProtocol")]
         public Input<string>? IpProtocol { get; set; }
 
         /// <summary>
-        /// Source IPv6 CIDR address block that requires access. Supports IP address ranges in CIDR format and IPv6 format. **NOTE:** This parameter cannot be set at the same time as the `CidrIp` parameter.
+        /// Source IPv6 CIDR address block that requires access. Supports IP address ranges in CIDR format and IPv6 format. It conflicts with `CidrIp`.
+        /// 
+        /// &gt; **NOTE:** This parameter cannot be set at the same time as the `CidrIp` parameter.
         /// </summary>
         [Input("ipv6CidrIp")]
         public Input<string>? Ipv6CidrIp { get; set; }
 
         /// <summary>
-        /// Network type, can be either `Internet` or `Intranet`, the default value is `Internet`.
+        /// The network interface type. Valid values: `Internet`, `Intranet`. For a VPC security group, only `Intranet` is supported and the service uses it when this argument is omitted. For a classic network security group, the service default is `Internet`. Specify `Intranet` when authorizing access from another security group.
         /// </summary>
         [Input("nicType")]
         public Input<string>? NicType { get; set; }
@@ -347,14 +380,16 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? Policy { get; set; }
 
         /// <summary>
-        /// The range of port numbers relevant to the IP protocol. Default to "-1/-1". When the protocol is tcp or udp, each side port number range from 1 to 65535 and '-1/-1' will be invalid.
-        /// For example, `1/200` means that the range of the port numbers is 1-200. Other protocols' 'port_range' can only be "-1/-1", and other values will be invalid.
+        /// The range of port numbers relevant to the IP protocol. Defaults to `-1/-1`. When the protocol is tcp or udp, each side port number range from 1 to 65535 and `-1/-1` will be invalid.
+        /// For example, `1/200` means that the range of the port numbers is 1-200. Other protocols' `PortRange` can only be "-1/-1", and other values will be invalid.
         /// </summary>
         [Input("portRange")]
         public Input<string>? PortRange { get; set; }
 
         /// <summary>
-        /// The ID of the source/destination prefix list to which you want to control access. **NOTE:** If you specify `CidrIp`,`SourceSecurityGroupId`,`Ipv6CidrIp` parameter, this parameter is ignored.
+        /// The ID of the source/destination prefix list to which you want to control access.
+        /// 
+        /// &gt; **NOTE:** If you specify `CidrIp`,`SourceSecurityGroupId`,`Ipv6CidrIp` parameter, this parameter is ignored.
         /// </summary>
         [Input("prefixListId")]
         public Input<string>? PrefixListId { get; set; }
@@ -372,7 +407,7 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? SecurityGroupId { get; set; }
 
         /// <summary>
-        /// The ID of the Security Group Rule.
+        /// (String) The ID of the Security Group Rule.
         /// </summary>
         [Input("securityGroupRuleId")]
         public Input<string>? SecurityGroupRuleId { get; set; }
@@ -391,7 +426,7 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? SourceGroupOwnerId { get; set; }
 
         /// <summary>
-        /// The target security group ID within the same region. If this field is specified, the `NicType` can only select `Intranet`.
+        /// The target security group ID within the same region. If this field is specified, the `NicType` can only select `Intranet`. It conflicts with `CidrIp`.
         /// </summary>
         [Input("sourceSecurityGroupId")]
         public Input<string>? SourceSecurityGroupId { get; set; }

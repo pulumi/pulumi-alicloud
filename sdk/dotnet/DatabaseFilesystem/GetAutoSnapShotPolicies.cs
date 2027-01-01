@@ -12,11 +12,11 @@ namespace Pulumi.AliCloud.DatabaseFilesystem
     public static class GetAutoSnapShotPolicies
     {
         /// <summary>
-        /// &gt; **NOTE:** This data source has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS](https://help.aliyun.com/en/dbfs/).
+        /// &gt; **DEPRECATED:** This data source has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS](https://www.alibabacloud.com/help/en/dbfs/).
         /// 
-        /// This data source provides Dbfs Auto Snap Shot Policy available to the user.[What is Auto Snap Shot Policy](https://help.aliyun.com/document_detail/469597.html)
+        /// This data source provides Dbfs Auto Snap Shot Policy available to the user.[What is Auto Snap Shot Policy](https://next.api.alibabacloud.com/document/DBFS/2020-04-18/CreateAutoSnapshotPolicy)
         /// 
-        /// &gt; **NOTE:** Available in 1.202.0+
+        /// &gt; **NOTE:** Available since v1.202.0.
         /// 
         /// ## Example Usage
         /// 
@@ -47,11 +47,11 @@ namespace Pulumi.AliCloud.DatabaseFilesystem
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetAutoSnapShotPoliciesResult>("alicloud:databasefilesystem/getAutoSnapShotPolicies:getAutoSnapShotPolicies", args ?? new GetAutoSnapShotPoliciesArgs(), options.WithDefaults());
 
         /// <summary>
-        /// &gt; **NOTE:** This data source has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS](https://help.aliyun.com/en/dbfs/).
+        /// &gt; **DEPRECATED:** This data source has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS](https://www.alibabacloud.com/help/en/dbfs/).
         /// 
-        /// This data source provides Dbfs Auto Snap Shot Policy available to the user.[What is Auto Snap Shot Policy](https://help.aliyun.com/document_detail/469597.html)
+        /// This data source provides Dbfs Auto Snap Shot Policy available to the user.[What is Auto Snap Shot Policy](https://next.api.alibabacloud.com/document/DBFS/2020-04-18/CreateAutoSnapshotPolicy)
         /// 
-        /// &gt; **NOTE:** Available in 1.202.0+
+        /// &gt; **NOTE:** Available since v1.202.0.
         /// 
         /// ## Example Usage
         /// 
@@ -82,11 +82,11 @@ namespace Pulumi.AliCloud.DatabaseFilesystem
             => global::Pulumi.Deployment.Instance.Invoke<GetAutoSnapShotPoliciesResult>("alicloud:databasefilesystem/getAutoSnapShotPolicies:getAutoSnapShotPolicies", args ?? new GetAutoSnapShotPoliciesInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// &gt; **NOTE:** This data source has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS](https://help.aliyun.com/en/dbfs/).
+        /// &gt; **DEPRECATED:** This data source has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS](https://www.alibabacloud.com/help/en/dbfs/).
         /// 
-        /// This data source provides Dbfs Auto Snap Shot Policy available to the user.[What is Auto Snap Shot Policy](https://help.aliyun.com/document_detail/469597.html)
+        /// This data source provides Dbfs Auto Snap Shot Policy available to the user.[What is Auto Snap Shot Policy](https://next.api.alibabacloud.com/document/DBFS/2020-04-18/CreateAutoSnapshotPolicy)
         /// 
-        /// &gt; **NOTE:** Available in 1.202.0+
+        /// &gt; **NOTE:** Available since v1.202.0.
         /// 
         /// ## Example Usage
         /// 
@@ -199,7 +199,7 @@ namespace Pulumi.AliCloud.DatabaseFilesystem
     public sealed class GetAutoSnapShotPoliciesResult
     {
         /// <summary>
-        /// A list of Auto Snap Shot Policy Entries. Each element contains the following attributes:
+        /// A list of Auto Snap Shot Policy Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAutoSnapShotPoliciesAutoSnapShotPolicyResult> AutoSnapShotPolicies;
         /// <summary>
@@ -207,12 +207,12 @@ namespace Pulumi.AliCloud.DatabaseFilesystem
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Auto Snap Shot Policy IDs.
+        /// (List) A list of Auto Snap Shot Policy IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Auto Snap Shot Policy names.
+        /// (List) A list of Auto Snap Shot Policy names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;

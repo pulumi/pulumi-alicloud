@@ -365,7 +365,7 @@ namespace Pulumi.AliCloud.Alb
     {
         public readonly bool? EnableDetails;
         /// <summary>
-        /// A list of Server Groups. Each element contains the following attributes:
+        /// A list of Server Groups.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetServerGroupsGroupResult> Groups;
         /// <summary>
@@ -375,26 +375,26 @@ namespace Pulumi.AliCloud.Alb
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Server Group names.
+        /// (List) A list of Server Group names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         public readonly string? ResourceGroupId;
         public readonly ImmutableArray<string> ServerGroupIds;
         /// <summary>
-        /// The name of the Server Group.
+        /// (String) The name of the Server Group.
         /// </summary>
         public readonly string? ServerGroupName;
         /// <summary>
-        /// The status of the server.
+        /// (String) The status of the server.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// The tags of the resource. **Note:** `Tags` takes effect only if `EnableDetails` is set to `True`.
+        /// (Map) The tags of the resource.
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
         /// <summary>
-        /// The ID of the VPC.
+        /// (String) The ID of the VPC.
         /// </summary>
         public readonly string? VpcId;
 

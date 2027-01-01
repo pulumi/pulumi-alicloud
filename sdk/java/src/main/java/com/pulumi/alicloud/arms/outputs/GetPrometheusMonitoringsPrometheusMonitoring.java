@@ -16,17 +16,17 @@ public final class GetPrometheusMonitoringsPrometheusMonitoring {
      */
     private String clusterId;
     /**
-     * @return The monitoring configuration. The value is a YAML string.
+     * @return (String) The monitoring configuration. The value is a YAML string.
      * 
      */
     private String configYaml;
     /**
-     * @return The ID of the Prometheus Monitoring. It formats as `&lt;cluster_id&gt;:&lt;monitoring_name&gt;:&lt;type&gt;`.
+     * @return (String) The ID of the Prometheus Monitoring. It formats as `&lt;cluster_id&gt;:&lt;monitoring_name&gt;:&lt;type&gt;`.
      * 
      */
     private String id;
     /**
-     * @return The name of the monitoring configuration.
+     * @return (String) The name of the monitoring configuration.
      * 
      */
     private String monitoringName;
@@ -50,21 +50,21 @@ public final class GetPrometheusMonitoringsPrometheusMonitoring {
         return this.clusterId;
     }
     /**
-     * @return The monitoring configuration. The value is a YAML string.
+     * @return (String) The monitoring configuration. The value is a YAML string.
      * 
      */
     public String configYaml() {
         return this.configYaml;
     }
     /**
-     * @return The ID of the Prometheus Monitoring. It formats as `&lt;cluster_id&gt;:&lt;monitoring_name&gt;:&lt;type&gt;`.
+     * @return (String) The ID of the Prometheus Monitoring. It formats as `&lt;cluster_id&gt;:&lt;monitoring_name&gt;:&lt;type&gt;`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The name of the monitoring configuration.
+     * @return (String) The name of the monitoring configuration.
      * 
      */
     public String monitoringName() {

@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Ros.Outputs
     public sealed class GetTemplateScratchesScratchSourceTagResult
     {
         /// <summary>
-        /// Source label.
+        /// (Map) Source label.
         /// </summary>
         public readonly ImmutableDictionary<string, string> ResourceTags;
         /// <summary>
-        /// Source resource type filter list.
+        /// (List) Source Resource type filter list.
         /// </summary>
         public readonly ImmutableArray<string> ResourceTypeFilters;
 

@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetCustomRoutingEndpointTrafficPoliciesCustomRoutingEndpointTrafficPolicyPortRange {
     /**
-     * @return The first port of the port range.
+     * @return (Int) The first port of the port range.
      * 
      */
     private Integer fromPort;
     /**
-     * @return The last port of the port range.
+     * @return (Int) The last port of the port range.
      * 
      */
     private Integer toPort;
 
     private GetCustomRoutingEndpointTrafficPoliciesCustomRoutingEndpointTrafficPolicyPortRange() {}
     /**
-     * @return The first port of the port range.
+     * @return (Int) The first port of the port range.
      * 
      */
     public Integer fromPort() {
         return this.fromPort;
     }
     /**
-     * @return The last port of the port range.
+     * @return (Int) The last port of the port range.
      * 
      */
     public Integer toPort() {

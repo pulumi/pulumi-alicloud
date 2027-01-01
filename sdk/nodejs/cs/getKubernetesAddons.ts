@@ -75,7 +75,7 @@ export interface GetKubernetesAddonsArgs {
      */
     clusterId: string;
     /**
-     * A list of addon IDs. The id of addon consists of the cluster id and the addon name, with the structure <cluster_ud>:<addon_name>.
+     * A list of addon IDs. The id of addon consists of the cluster id and the addon name, with the structure `<cluster_ud>:<addon_name>`.
      */
     ids?: string[];
     /**
@@ -93,7 +93,7 @@ export interface GetKubernetesAddonsResult {
      */
     readonly addons: outputs.cs.GetKubernetesAddonsAddon[];
     /**
-     * The id of kubernetes cluster.
+     * (String) The id of kubernetes cluster.
      */
     readonly clusterId: string;
     /**
@@ -103,7 +103,7 @@ export interface GetKubernetesAddonsResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of addon names.
+     * (List) A list of addon names.
      */
     readonly names: string[];
 }
@@ -176,7 +176,7 @@ export interface GetKubernetesAddonsOutputArgs {
      */
     clusterId: pulumi.Input<string>;
     /**
-     * A list of addon IDs. The id of addon consists of the cluster id and the addon name, with the structure <cluster_ud>:<addon_name>.
+     * A list of addon IDs. The id of addon consists of the cluster id and the addon name, with the structure `<cluster_ud>:<addon_name>`.
      */
     ids?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**

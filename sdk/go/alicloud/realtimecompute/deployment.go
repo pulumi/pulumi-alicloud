@@ -133,7 +133,7 @@ type Deployment struct {
 	Artifact DeploymentArtifactOutput `pulumi:"artifact"`
 	// Batch job resource settings See `batchResourceSetting` below.
 	BatchResourceSetting DeploymentBatchResourceSettingPtrOutput `pulumi:"batchResourceSetting"`
-	// Resource property field representing the primary resource ID
+	// (String) Resource property field representing the primary resource ID
 	DeploymentId pulumi.StringOutput `pulumi:"deploymentId"`
 	// Name of the deployment
 	DeploymentName pulumi.StringOutput `pulumi:"deploymentName"`
@@ -143,7 +143,7 @@ type Deployment struct {
 	Description pulumi.StringPtrOutput `pulumi:"description"`
 	// Engine version of the deployment instance
 	EngineVersion pulumi.StringOutput `pulumi:"engineVersion"`
-	// Execution mode. Valid values: STREAMING or BATCH.
+	// Execution mode. Valid values: `STREAMING` or `BATCH`.
 	ExecutionMode pulumi.StringOutput `pulumi:"executionMode"`
 	// Flink configuration
 	FlinkConf pulumi.StringMapOutput `pulumi:"flinkConf"`
@@ -210,7 +210,7 @@ type deploymentState struct {
 	Artifact *DeploymentArtifact `pulumi:"artifact"`
 	// Batch job resource settings See `batchResourceSetting` below.
 	BatchResourceSetting *DeploymentBatchResourceSetting `pulumi:"batchResourceSetting"`
-	// Resource property field representing the primary resource ID
+	// (String) Resource property field representing the primary resource ID
 	DeploymentId *string `pulumi:"deploymentId"`
 	// Name of the deployment
 	DeploymentName *string `pulumi:"deploymentName"`
@@ -220,7 +220,7 @@ type deploymentState struct {
 	Description *string `pulumi:"description"`
 	// Engine version of the deployment instance
 	EngineVersion *string `pulumi:"engineVersion"`
-	// Execution mode. Valid values: STREAMING or BATCH.
+	// Execution mode. Valid values: `STREAMING` or `BATCH`.
 	ExecutionMode *string `pulumi:"executionMode"`
 	// Flink configuration
 	FlinkConf map[string]string `pulumi:"flinkConf"`
@@ -243,7 +243,7 @@ type DeploymentState struct {
 	Artifact DeploymentArtifactPtrInput
 	// Batch job resource settings See `batchResourceSetting` below.
 	BatchResourceSetting DeploymentBatchResourceSettingPtrInput
-	// Resource property field representing the primary resource ID
+	// (String) Resource property field representing the primary resource ID
 	DeploymentId pulumi.StringPtrInput
 	// Name of the deployment
 	DeploymentName pulumi.StringPtrInput
@@ -253,7 +253,7 @@ type DeploymentState struct {
 	Description pulumi.StringPtrInput
 	// Engine version of the deployment instance
 	EngineVersion pulumi.StringPtrInput
-	// Execution mode. Valid values: STREAMING or BATCH.
+	// Execution mode. Valid values: `STREAMING` or `BATCH`.
 	ExecutionMode pulumi.StringPtrInput
 	// Flink configuration
 	FlinkConf pulumi.StringMapInput
@@ -294,7 +294,7 @@ type deploymentArgs struct {
 	Description *string `pulumi:"description"`
 	// Engine version of the deployment instance
 	EngineVersion *string `pulumi:"engineVersion"`
-	// Execution mode. Valid values: STREAMING or BATCH.
+	// Execution mode. Valid values: `STREAMING` or `BATCH`.
 	ExecutionMode string `pulumi:"executionMode"`
 	// Flink configuration
 	FlinkConf map[string]string `pulumi:"flinkConf"`
@@ -326,7 +326,7 @@ type DeploymentArgs struct {
 	Description pulumi.StringPtrInput
 	// Engine version of the deployment instance
 	EngineVersion pulumi.StringPtrInput
-	// Execution mode. Valid values: STREAMING or BATCH.
+	// Execution mode. Valid values: `STREAMING` or `BATCH`.
 	ExecutionMode pulumi.StringInput
 	// Flink configuration
 	FlinkConf pulumi.StringMapInput
@@ -441,7 +441,7 @@ func (o DeploymentOutput) BatchResourceSetting() DeploymentBatchResourceSettingP
 	return o.ApplyT(func(v *Deployment) DeploymentBatchResourceSettingPtrOutput { return v.BatchResourceSetting }).(DeploymentBatchResourceSettingPtrOutput)
 }
 
-// Resource property field representing the primary resource ID
+// (String) Resource property field representing the primary resource ID
 func (o DeploymentOutput) DeploymentId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Deployment) pulumi.StringOutput { return v.DeploymentId }).(pulumi.StringOutput)
 }
@@ -466,7 +466,7 @@ func (o DeploymentOutput) EngineVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *Deployment) pulumi.StringOutput { return v.EngineVersion }).(pulumi.StringOutput)
 }
 
-// Execution mode. Valid values: STREAMING or BATCH.
+// Execution mode. Valid values: `STREAMING` or `BATCH`.
 func (o DeploymentOutput) ExecutionMode() pulumi.StringOutput {
 	return o.ApplyT(func(v *Deployment) pulumi.StringOutput { return v.ExecutionMode }).(pulumi.StringOutput)
 }

@@ -224,18 +224,18 @@ namespace Pulumi.AliCloud.Waf
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// (Optional) A list of WAF instance IDs.
+        /// (Optional, List) A list of WAF instance IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? InstanceSource;
         /// <summary>
-        /// A list of WAF instances. Each element contains the following attributes:
+        /// A list of WAF instances.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetInstancesInstanceResult> Instances;
         public readonly string? OutputFile;
         public readonly string? ResourceGroupId;
         /// <summary>
-        /// Indicates whether the WAF instance has expired.
+        /// (Int) Indicates whether the WAF instance has expired.
         /// </summary>
         public readonly int? Status;
 

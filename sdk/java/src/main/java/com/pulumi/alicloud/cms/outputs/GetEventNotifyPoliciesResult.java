@@ -22,12 +22,12 @@ public final class GetEventNotifyPoliciesResult {
      */
     private String id;
     /**
-     * @return A list of Event Notify Policy IDs.
+     * @return (List) A list of Event Notify Policy IDs.
      * 
      */
     private List<String> ids;
     /**
-     * @return The name of the notification policy.
+     * @return (String) The name of the notification policy.
      * 
      */
     private @Nullable String name;
@@ -35,12 +35,12 @@ public final class GetEventNotifyPoliciesResult {
     private @Nullable String orderDesc;
     private @Nullable String outputFile;
     /**
-     * @return A list of Event Notify Policy Entries. Each element contains the following attributes:
+     * @return A list of Event Notify Policy Entries.
      * 
      */
     private List<GetEventNotifyPoliciesPolicy> policies;
     /**
-     * @return The workspace ID, which is used to isolate notification policy resources for different business workspaces.
+     * @return (String) The workspace ID, which is used to isolate notification policy resources for different business workspaces.
      * 
      */
     private String workspace;
@@ -57,14 +57,14 @@ public final class GetEventNotifyPoliciesResult {
         return this.id;
     }
     /**
-     * @return A list of Event Notify Policy IDs.
+     * @return (List) A list of Event Notify Policy IDs.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return The name of the notification policy.
+     * @return (String) The name of the notification policy.
      * 
      */
     public Optional<String> name() {
@@ -80,14 +80,14 @@ public final class GetEventNotifyPoliciesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of Event Notify Policy Entries. Each element contains the following attributes:
+     * @return A list of Event Notify Policy Entries.
      * 
      */
     public List<GetEventNotifyPoliciesPolicy> policies() {
         return this.policies;
     }
     /**
-     * @return The workspace ID, which is used to isolate notification policy resources for different business workspaces.
+     * @return (String) The workspace ID, which is used to isolate notification policy resources for different business workspaces.
      * 
      */
     public String workspace() {

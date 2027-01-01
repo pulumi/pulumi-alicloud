@@ -60,19 +60,26 @@ namespace Pulumi.AliCloud.ThreatDetection
     public partial class AssetSelectionConfig : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The first ID of the resource
+        /// The business type of the asset selection. Supported values:
+        /// - `VIRUS_SCAN_CYCLE_CONFIG`: Virus scan configuration.
+        /// - `VIRUS_SCAN_ONCE_TASK`: One-time virus scan task.
+        /// - `AGENTLESS_MALICIOUS_WHITE_LIST_[ID]`: Agentless detection malicious alert whitelist rule.
+        /// - `AGENTLESS_VUL_WHITE_LIST_[ID]`: Agentless detection vulnerability whitelist rule.
+        /// - `FILE_PROTECT_RULE_SWITCH_TYPE_[ID]`: Core file protection.
+        /// 
+        /// For the values ending with `[ID]`, replace `[ID]` with the rule ID.
         /// </summary>
         [Output("businessType")]
         public Output<string> BusinessType { get; private set; } = null!;
 
         /// <summary>
-        /// The operating system type.
+        /// The operating system type. Valid values: `All`.
         /// </summary>
         [Output("platform")]
         public Output<string?> Platform { get; private set; } = null!;
 
         /// <summary>
-        /// Target object type.
+        /// The target asset type. Supported values:
         /// </summary>
         [Output("targetType")]
         public Output<string> TargetType { get; private set; } = null!;
@@ -124,19 +131,26 @@ namespace Pulumi.AliCloud.ThreatDetection
     public sealed class AssetSelectionConfigArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The first ID of the resource
+        /// The business type of the asset selection. Supported values:
+        /// - `VIRUS_SCAN_CYCLE_CONFIG`: Virus scan configuration.
+        /// - `VIRUS_SCAN_ONCE_TASK`: One-time virus scan task.
+        /// - `AGENTLESS_MALICIOUS_WHITE_LIST_[ID]`: Agentless detection malicious alert whitelist rule.
+        /// - `AGENTLESS_VUL_WHITE_LIST_[ID]`: Agentless detection vulnerability whitelist rule.
+        /// - `FILE_PROTECT_RULE_SWITCH_TYPE_[ID]`: Core file protection.
+        /// 
+        /// For the values ending with `[ID]`, replace `[ID]` with the rule ID.
         /// </summary>
         [Input("businessType", required: true)]
         public Input<string> BusinessType { get; set; } = null!;
 
         /// <summary>
-        /// The operating system type.
+        /// The operating system type. Valid values: `All`.
         /// </summary>
         [Input("platform")]
         public Input<string>? Platform { get; set; }
 
         /// <summary>
-        /// Target object type.
+        /// The target asset type. Supported values:
         /// </summary>
         [Input("targetType", required: true)]
         public Input<string> TargetType { get; set; } = null!;
@@ -150,19 +164,26 @@ namespace Pulumi.AliCloud.ThreatDetection
     public sealed class AssetSelectionConfigState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The first ID of the resource
+        /// The business type of the asset selection. Supported values:
+        /// - `VIRUS_SCAN_CYCLE_CONFIG`: Virus scan configuration.
+        /// - `VIRUS_SCAN_ONCE_TASK`: One-time virus scan task.
+        /// - `AGENTLESS_MALICIOUS_WHITE_LIST_[ID]`: Agentless detection malicious alert whitelist rule.
+        /// - `AGENTLESS_VUL_WHITE_LIST_[ID]`: Agentless detection vulnerability whitelist rule.
+        /// - `FILE_PROTECT_RULE_SWITCH_TYPE_[ID]`: Core file protection.
+        /// 
+        /// For the values ending with `[ID]`, replace `[ID]` with the rule ID.
         /// </summary>
         [Input("businessType")]
         public Input<string>? BusinessType { get; set; }
 
         /// <summary>
-        /// The operating system type.
+        /// The operating system type. Valid values: `All`.
         /// </summary>
         [Input("platform")]
         public Input<string>? Platform { get; set; }
 
         /// <summary>
-        /// Target object type.
+        /// The target asset type. Supported values:
         /// </summary>
         [Input("targetType")]
         public Input<string>? TargetType { get; set; }

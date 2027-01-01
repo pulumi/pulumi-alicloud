@@ -11,38 +11,38 @@ import java.util.Objects;
 @CustomType
 public final class GetDatabasesDatabaseAccount {
     /**
-     * @return Account name.
+     * @return (String) Account name.
      * 
      */
     private String accountName;
     /**
-     * @return Account status.
+     * @return (String) Account status.
      * 
      */
     private String accountStatus;
     /**
-     * @return The privilege status of account.
+     * @return (String) The privilege status of account.
      * 
      */
     private String privilegeStatus;
 
     private GetDatabasesDatabaseAccount() {}
     /**
-     * @return Account name.
+     * @return (String) Account name.
      * 
      */
     public String accountName() {
         return this.accountName;
     }
     /**
-     * @return Account status.
+     * @return (String) Account status.
      * 
      */
     public String accountStatus() {
         return this.accountStatus;
     }
     /**
-     * @return The privilege status of account.
+     * @return (String) The privilege status of account.
      * 
      */
     public String privilegeStatus() {

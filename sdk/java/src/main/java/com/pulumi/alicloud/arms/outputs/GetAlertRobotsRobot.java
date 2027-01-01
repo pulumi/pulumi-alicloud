@@ -11,98 +11,98 @@ import java.util.Objects;
 @CustomType
 public final class GetAlertRobotsRobot {
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     private String createTime;
     /**
-     * @return Specifies whether the alert robot receives daily notifications.
+     * @return (String) Specifies whether the alert robot receives daily notifications.
      * 
      */
     private String dailyNoc;
     /**
-     * @return The time of the daily notification.
+     * @return (String) The time of the daily notification.
      * 
      */
     private String dailyNocTime;
     /**
-     * @return The ID of the Alert Robot.
+     * @return (String) The ID of the Alert Robot.
      * 
      */
     private String id;
     /**
-     * @return The webhook url of the robot.
+     * @return (String) The webhook url of the robot.
      * 
      */
     private String robotAddr;
     /**
-     * @return The id of the robot.
+     * @return (String) The id of the robot.
      * 
      */
     private String robotId;
     /**
-     * @return The name of the robot.
+     * @return (String) The name of the robot.
      * 
      */
     private String robotName;
     /**
-     * @return The robot type.
+     * @return The robot type. Supported values:
      * 
      */
     private String robotType;
 
     private GetAlertRobotsRobot() {}
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return Specifies whether the alert robot receives daily notifications.
+     * @return (String) Specifies whether the alert robot receives daily notifications.
      * 
      */
     public String dailyNoc() {
         return this.dailyNoc;
     }
     /**
-     * @return The time of the daily notification.
+     * @return (String) The time of the daily notification.
      * 
      */
     public String dailyNocTime() {
         return this.dailyNocTime;
     }
     /**
-     * @return The ID of the Alert Robot.
+     * @return (String) The ID of the Alert Robot.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The webhook url of the robot.
+     * @return (String) The webhook url of the robot.
      * 
      */
     public String robotAddr() {
         return this.robotAddr;
     }
     /**
-     * @return The id of the robot.
+     * @return (String) The id of the robot.
      * 
      */
     public String robotId() {
         return this.robotId;
     }
     /**
-     * @return The name of the robot.
+     * @return (String) The name of the robot.
      * 
      */
     public String robotName() {
         return this.robotName;
     }
     /**
-     * @return The robot type.
+     * @return The robot type. Supported values:
      * 
      */
     public String robotType() {

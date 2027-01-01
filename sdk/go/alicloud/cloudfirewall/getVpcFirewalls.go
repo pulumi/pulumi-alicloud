@@ -11,7 +11,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// This data source provides Cloud Firewall Vpc Firewall available to the user.[What is Vpc Firewall](https://help.aliyun.com/document_detail/342932.html)
+// This data source provides Cloud Firewall Vpc Firewall available to the user.[What is Vpc Firewall](https://www.alibabacloud.com/help/doc-detail/342932.htm)
 //
 // > **NOTE:** Available since v1.194.0.
 //
@@ -35,7 +35,7 @@ import (
 //				},
 //				MemberUid:       pulumi.StringRef("1415189284827022"),
 //				Status:          pulumi.StringRef("closed"),
-//				VpcFirewallName: pulumi.StringRef("tf-test"),
+//				VpcFirewallName: pulumi.StringRef("tf-example"),
 //			}, nil)
 //			if err != nil {
 //				return err
@@ -68,42 +68,41 @@ type GetVpcFirewallsArgs struct {
 	NameRegex *string `pulumi:"nameRegex"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
-	// The region ID of the peer VPC.
+	// The region ID.
 	RegionNo *string `pulumi:"regionNo"`
-	// The status of the resource
+	// The status of the VPC firewall. Supported values:
 	Status *string `pulumi:"status"`
 	// The ID of the VPC firewall instance.
 	VpcFirewallId *string `pulumi:"vpcFirewallId"`
 	// The name of the VPC firewall instance.
 	VpcFirewallName *string `pulumi:"vpcFirewallName"`
-	// The ID of the peer VPC instance.
+	// The ID of the VPC instance.
 	VpcId *string `pulumi:"vpcId"`
 }
 
 // A collection of values returned by getVpcFirewalls.
 type GetVpcFirewallsResult struct {
-	// A list of Vpc Firewall Entries. Each element contains the following attributes:
+	// A list of Vpc Firewall Entries.
 	Firewalls []GetVpcFirewallsFirewall `pulumi:"firewalls"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Vpc Firewall IDs.
-	Ids  []string `pulumi:"ids"`
-	Lang *string  `pulumi:"lang"`
-	// The UID of the Alibaba Cloud member account.
-	MemberUid *string `pulumi:"memberUid"`
-	NameRegex *string `pulumi:"nameRegex"`
-	// A list of name of Vpc Firewalls.
+	// (List) A list of Vpc Firewall IDs.
+	Ids       []string `pulumi:"ids"`
+	Lang      *string  `pulumi:"lang"`
+	MemberUid *string  `pulumi:"memberUid"`
+	NameRegex *string  `pulumi:"nameRegex"`
+	// (List) A list of name of Vpc Firewalls.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The region ID of the peer VPC.
+	// (String) The region ID of the peer VPC.
 	RegionNo *string `pulumi:"regionNo"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status *string `pulumi:"status"`
-	// The ID of the VPC firewall instance.
+	// (String) The ID of the VPC firewall instance.
 	VpcFirewallId *string `pulumi:"vpcFirewallId"`
-	// The name of the VPC firewall instance.
+	// (String) The name of the VPC firewall instance.
 	VpcFirewallName *string `pulumi:"vpcFirewallName"`
-	// The ID of the peer VPC instance.
+	// (String) The ID of the peer VPC instance.
 	VpcId *string `pulumi:"vpcId"`
 }
 
@@ -124,15 +123,15 @@ type GetVpcFirewallsOutputArgs struct {
 	NameRegex pulumi.StringPtrInput `pulumi:"nameRegex"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
-	// The region ID of the peer VPC.
+	// The region ID.
 	RegionNo pulumi.StringPtrInput `pulumi:"regionNo"`
-	// The status of the resource
+	// The status of the VPC firewall. Supported values:
 	Status pulumi.StringPtrInput `pulumi:"status"`
 	// The ID of the VPC firewall instance.
 	VpcFirewallId pulumi.StringPtrInput `pulumi:"vpcFirewallId"`
 	// The name of the VPC firewall instance.
 	VpcFirewallName pulumi.StringPtrInput `pulumi:"vpcFirewallName"`
-	// The ID of the peer VPC instance.
+	// The ID of the VPC instance.
 	VpcId pulumi.StringPtrInput `pulumi:"vpcId"`
 }
 
@@ -155,7 +154,7 @@ func (o GetVpcFirewallsResultOutput) ToGetVpcFirewallsResultOutputWithContext(ct
 	return o
 }
 
-// A list of Vpc Firewall Entries. Each element contains the following attributes:
+// A list of Vpc Firewall Entries.
 func (o GetVpcFirewallsResultOutput) Firewalls() GetVpcFirewallsFirewallArrayOutput {
 	return o.ApplyT(func(v GetVpcFirewallsResult) []GetVpcFirewallsFirewall { return v.Firewalls }).(GetVpcFirewallsFirewallArrayOutput)
 }
@@ -165,7 +164,7 @@ func (o GetVpcFirewallsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpcFirewallsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Vpc Firewall IDs.
+// (List) A list of Vpc Firewall IDs.
 func (o GetVpcFirewallsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetVpcFirewallsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -174,7 +173,6 @@ func (o GetVpcFirewallsResultOutput) Lang() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVpcFirewallsResult) *string { return v.Lang }).(pulumi.StringPtrOutput)
 }
 
-// The UID of the Alibaba Cloud member account.
 func (o GetVpcFirewallsResultOutput) MemberUid() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVpcFirewallsResult) *string { return v.MemberUid }).(pulumi.StringPtrOutput)
 }
@@ -183,7 +181,7 @@ func (o GetVpcFirewallsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVpcFirewallsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of name of Vpc Firewalls.
+// (List) A list of name of Vpc Firewalls.
 func (o GetVpcFirewallsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetVpcFirewallsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -192,27 +190,27 @@ func (o GetVpcFirewallsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVpcFirewallsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The region ID of the peer VPC.
+// (String) The region ID of the peer VPC.
 func (o GetVpcFirewallsResultOutput) RegionNo() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVpcFirewallsResult) *string { return v.RegionNo }).(pulumi.StringPtrOutput)
 }
 
-// The status of the resource
+// (String) The status of the resource
 func (o GetVpcFirewallsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVpcFirewallsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the VPC firewall instance.
+// (String) The ID of the VPC firewall instance.
 func (o GetVpcFirewallsResultOutput) VpcFirewallId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVpcFirewallsResult) *string { return v.VpcFirewallId }).(pulumi.StringPtrOutput)
 }
 
-// The name of the VPC firewall instance.
+// (String) The name of the VPC firewall instance.
 func (o GetVpcFirewallsResultOutput) VpcFirewallName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVpcFirewallsResult) *string { return v.VpcFirewallName }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the peer VPC instance.
+// (String) The ID of the peer VPC instance.
 func (o GetVpcFirewallsResultOutput) VpcId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVpcFirewallsResult) *string { return v.VpcId }).(pulumi.StringPtrOutput)
 }

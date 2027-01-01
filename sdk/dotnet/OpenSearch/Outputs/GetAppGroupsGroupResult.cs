@@ -14,83 +14,83 @@ namespace Pulumi.AliCloud.OpenSearch.Outputs
     public sealed class GetAppGroupsGroupResult
     {
         /// <summary>
-        /// The ID of the App Group.
+        /// (String) The ID of the App Group.
         /// </summary>
         public readonly string AppGroupId;
         /// <summary>
-        /// Application Group Name.
+        /// (String) Application Group Name.
         /// </summary>
         public readonly string AppGroupName;
         /// <summary>
-        /// Billing model. Valid values:`ComputeResource` and `Qps`.
+        /// (Int) Billing model. Valid values:`ComputeResource` and `Qps`.
         /// </summary>
         public readonly int ChargeWay;
         /// <summary>
-        /// The commodity code.
+        /// (String) The commodity code.
         /// </summary>
         public readonly string CommodityCode;
         /// <summary>
-        /// The time of creation.
+        /// (Int) The time of creation.
         /// </summary>
         public readonly int CreateTime;
         /// <summary>
-        /// The version of Application Group Name.
+        /// (String) The version of Application Group Name.
         /// </summary>
         public readonly string CurrentVersion;
         /// <summary>
-        /// The description of the resource.
+        /// (String) The description of the resource.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// Domain name.
+        /// (String) Domain name.
         /// </summary>
         public readonly string Domain;
         /// <summary>
-        /// Expiration Time.
+        /// (String) Expiration Time.
         /// </summary>
         public readonly string ExpireOn;
         /// <summary>
-        /// Coarse deployment ID.
+        /// (Int) Coarse deployment ID.
         /// </summary>
         public readonly int FirstRankAlgoDeploymentId;
         /// <summary>
-        /// Whether the quota status is under approval. Valid status:
+        /// (Int) Whether the quota status is under approval. Valid values: `0` (normal), `1` (Approving).
         /// </summary>
         public readonly int HasPendingQuotaReviewTask;
         /// <summary>
-        /// The resource ID in terraform of App Group. It is the same as `AppGroupName`.
+        /// (String) The resource ID in terraform of App Group. It is the same as `AppGroupName`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The Instance ID.
+        /// Instance ID.
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// Locked state. Valid status: `Unlock`,`LockByExpiration`,`ManualLock`.
+        /// (String) Locked state. Valid status: `Unlock`,`LockByExpiration`,`ManualLock`.
         /// </summary>
         public readonly string LockMode;
         /// <summary>
-        /// Instance is automatically locked after expiration.
+        /// (Int) Instance is automatically locked after expiration.
         /// </summary>
         public readonly int LockedByExpiration;
         /// <summary>
-        /// The billing method of the resource. Valid values: `Subscription` and `PayAsYouGo`.
+        /// (String) The billing method of the resource. Valid values: `Subscription` and `PayAsYouGo`.
         /// </summary>
         public readonly string PaymentType;
         /// <summary>
-        /// Refine deployment ID in deployment.
+        /// (Int) Refine deployment ID in deployment.
         /// </summary>
         public readonly int PendingSecondRankAlgoDeploymentId;
         /// <summary>
-        /// Unfinished order number.
+        /// (String) Unfinished order number.
         /// </summary>
         public readonly string ProcessingOrderId;
         /// <summary>
-        /// Whether the production is completed. Valid values:
+        /// (Int) Whether the production is completed. Valid values: `0` (producing), `1` (completed).
         /// </summary>
         public readonly int Produced;
         /// <summary>
-        /// The Project ID.
+        /// (String) The Project ID.
         /// </summary>
         public readonly string ProjectId;
         /// <summary>
@@ -98,23 +98,23 @@ namespace Pulumi.AliCloud.OpenSearch.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAppGroupsGroupQuotaResult> Quotas;
         /// <summary>
-        /// The Resource Group ID.
+        /// Resource Group Id.
         /// </summary>
         public readonly string ResourceGroupId;
         /// <summary>
-        /// Refine deployment ID.
+        /// (Int) Refine deployment ID.
         /// </summary>
         public readonly int SecondRankAlgoDeploymentId;
         /// <summary>
-        /// The status of the resource. Valid values: `Producing`,`ReviewPending`,`ConfigPending`,`Normal`,`Frozen`.
+        /// (String) The status of the resource. Valid values: `Producing`,`ReviewPending`,`ConfigPending`,`Normal`,`Frozen`.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The Switched time.
+        /// (Int) The Switched time.
         /// </summary>
         public readonly int SwitchedTime;
         /// <summary>
-        /// Application type. Valid Values: `Standard`, `Enhanced`.
+        /// The Type of AppGroup. Valid values: `Standard`,`Enhanced`.
         /// </summary>
         public readonly string Type;
 

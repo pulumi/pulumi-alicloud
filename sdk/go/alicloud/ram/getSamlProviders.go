@@ -75,10 +75,10 @@ type GetSamlProvidersResult struct {
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of SAML Provider names.
+	// (List) A list of SAML Provider names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of Ram Saml Providers. Each element contains the following attributes:
+	// A list of Ram Saml Providers.
 	Providers []GetSamlProvidersProvider `pulumi:"providers"`
 }
 
@@ -135,7 +135,7 @@ func (o GetSamlProvidersResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSamlProvidersResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of SAML Provider names.
+// (List) A list of SAML Provider names.
 func (o GetSamlProvidersResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetSamlProvidersResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -144,7 +144,7 @@ func (o GetSamlProvidersResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSamlProvidersResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of Ram Saml Providers. Each element contains the following attributes:
+// A list of Ram Saml Providers.
 func (o GetSamlProvidersResultOutput) Providers() GetSamlProvidersProviderArrayOutput {
 	return o.ApplyT(func(v GetSamlProvidersResult) []GetSamlProvidersProvider { return v.Providers }).(GetSamlProvidersProviderArrayOutput)
 }

@@ -13,12 +13,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetConsumerGroupsGroup {
     /**
-     * @return The name of the consumer group.
+     * @return (String) The name of the consumer group.
      * 
      */
     private String consumerId;
     /**
-     * @return The ID of the consumer group, It is formatted to `&lt;instance_id&gt;:&lt;consumer_id&gt;`.
+     * @return (String) The ID of the consumer group, It is formatted to `&lt;instance_id&gt;:&lt;consumer_id&gt;`.
      * 
      */
     private String id;
@@ -28,7 +28,7 @@ public final class GetConsumerGroupsGroup {
      */
     private String instanceId;
     /**
-     * @return The remark of the consumer group.
+     * @return (String) The remark of the consumer group.
      * 
      */
     private String remark;
@@ -40,14 +40,14 @@ public final class GetConsumerGroupsGroup {
 
     private GetConsumerGroupsGroup() {}
     /**
-     * @return The name of the consumer group.
+     * @return (String) The name of the consumer group.
      * 
      */
     public String consumerId() {
         return this.consumerId;
     }
     /**
-     * @return The ID of the consumer group, It is formatted to `&lt;instance_id&gt;:&lt;consumer_id&gt;`.
+     * @return (String) The ID of the consumer group, It is formatted to `&lt;instance_id&gt;:&lt;consumer_id&gt;`.
      * 
      */
     public String id() {
@@ -61,7 +61,7 @@ public final class GetConsumerGroupsGroup {
         return this.instanceId;
     }
     /**
-     * @return The remark of the consumer group.
+     * @return (String) The remark of the consumer group.
      * 
      */
     public String remark() {

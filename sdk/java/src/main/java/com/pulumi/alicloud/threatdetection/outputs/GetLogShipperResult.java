@@ -13,12 +13,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetLogShipperResult {
     /**
-     * @return Log Analysis Service authorization status.
+     * @return (String) Log Analysis Service authorization status.
      * 
      */
     private String authStatus;
     /**
-     * @return Cloud Security Center purchase status.
+     * @return (String) Cloud Security Center purchase status.
      * 
      */
     private String buyStatus;
@@ -29,36 +29,36 @@ public final class GetLogShipperResult {
      */
     private String id;
     /**
-     * @return Log analysis shipping activation status.
+     * @return (String) Log analysis shipping activation status.
      * 
      */
     private String openStatus;
     /**
-     * @return Log analysis project status.
+     * @return (String) Log analysis project status.
      * 
      */
     private String slsProjectStatus;
     /**
-     * @return Log Analysis Service is activated.
+     * @return (String) Log Analysis Service is activated.
      * 
      */
     private String slsServiceStatus;
     /**
-     * @return The current service enable status.
+     * @return (String) The current service enable status.
      * 
      */
     private String status;
 
     private GetLogShipperResult() {}
     /**
-     * @return Log Analysis Service authorization status.
+     * @return (String) Log Analysis Service authorization status.
      * 
      */
     public String authStatus() {
         return this.authStatus;
     }
     /**
-     * @return Cloud Security Center purchase status.
+     * @return (String) Cloud Security Center purchase status.
      * 
      */
     public String buyStatus() {
@@ -75,28 +75,28 @@ public final class GetLogShipperResult {
         return this.id;
     }
     /**
-     * @return Log analysis shipping activation status.
+     * @return (String) Log analysis shipping activation status.
      * 
      */
     public String openStatus() {
         return this.openStatus;
     }
     /**
-     * @return Log analysis project status.
+     * @return (String) Log analysis project status.
      * 
      */
     public String slsProjectStatus() {
         return this.slsProjectStatus;
     }
     /**
-     * @return Log Analysis Service is activated.
+     * @return (String) Log Analysis Service is activated.
      * 
      */
     public String slsServiceStatus() {
         return this.slsServiceStatus;
     }
     /**
-     * @return The current service enable status.
+     * @return (String) The current service enable status.
      * 
      */
     public String status() {

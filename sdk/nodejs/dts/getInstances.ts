@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides Dts Instance available to the user.[What is Instance](https://www.alibabacloud.com/help/en/data-transmission-service/latest/createdtsinstance)
  *
- * > **NOTE:** Available in 1.198.0+
+ * > **NOTE:** Available since v1.198.0.
  *
  * ## Example Usage
  *
@@ -70,30 +70,30 @@ export interface GetInstancesResult {
      */
     readonly id: string;
     /**
-     * A list of Instance IDs.
+     * (List) A list of Instance IDs.
      */
     readonly ids: string[];
     /**
-     * A list of Instance Entries. Each element contains the following attributes:
+     * A list of Instance Entries.
      */
     readonly instances: outputs.dts.GetInstancesInstance[];
     readonly nameRegex?: string;
     /**
-     * A list of Instance names.
+     * (List) A list of Instance names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     readonly pageNumber?: number;
     readonly pageSize?: number;
     /**
-     * Resource Group ID.
+     * (String) Resource Group ID.
      */
     readonly resourceGroupId?: string;
 }
 /**
  * This data source provides Dts Instance available to the user.[What is Instance](https://www.alibabacloud.com/help/en/data-transmission-service/latest/createdtsinstance)
  *
- * > **NOTE:** Available in 1.198.0+
+ * > **NOTE:** Available since v1.198.0.
  *
  * ## Example Usage
  *

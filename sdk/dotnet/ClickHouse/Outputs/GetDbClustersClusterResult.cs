@@ -14,31 +14,31 @@ namespace Pulumi.AliCloud.ClickHouse.Outputs
     public sealed class GetDbClustersClusterResult
     {
         /// <summary>
-        /// Alibaba Cloud account Id.
+        /// (String) Alibaba Cloud account Id.
         /// </summary>
         public readonly string AliUid;
         /// <summary>
-        /// The ID of the business process flow.
+        /// (String) The ID of the business process flow.
         /// </summary>
         public readonly string Bid;
         /// <summary>
-        /// Instance family values include: Basic: Basic edition; HighAvailability: high availability edition.
+        /// (String) Instance family values include: Basic: Basic edition; HighAvailability: high availability edition.
         /// </summary>
         public readonly string Category;
         /// <summary>
-        /// The Commodity Code of the DBCluster.
+        /// (String) The Commodity Code of the DBCluster.
         /// </summary>
         public readonly string CommodityCode;
         /// <summary>
-        /// Connection string.
+        /// (String) Connection string.
         /// </summary>
         public readonly string ConnectionString;
         /// <summary>
-        /// The control version of the DBCluster.
+        /// (String) The control version of the DBCluster.
         /// </summary>
         public readonly string ControlVersion;
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
@@ -49,81 +49,84 @@ namespace Pulumi.AliCloud.ClickHouse.Outputs
         /// The DBCluster description.
         /// </summary>
         public readonly string DbClusterDescription;
+        /// <summary>
+        /// (String) The ID of the DBCluster.
+        /// </summary>
         public readonly string DbClusterId;
         /// <summary>
-        /// The DBCluster network type.
+        /// (String) The DBCluster network type.
         /// </summary>
         public readonly string DbClusterNetworkType;
         /// <summary>
-        /// The DBCluster type.
+        /// (String) The DBCluster type.
         /// </summary>
         public readonly string DbClusterType;
         /// <summary>
-        /// The node class of the DBCluster.
+        /// (String) The node class of the DBCluster.
         /// </summary>
         public readonly string DbNodeClass;
         /// <summary>
-        /// The node count of the DBCluster.
+        /// (String) The node count of the DBCluster.
         /// </summary>
         public readonly string DbNodeCount;
         /// <summary>
-        /// The node storage of the DBCluster.
+        /// (String) The node storage of the DBCluster.
         /// </summary>
         public readonly string DbNodeStorage;
         /// <summary>
-        /// Key management service KMS key ID.
+        /// (String) Key management service KMS key ID.
         /// </summary>
         public readonly string EncryptionKey;
         /// <summary>
-        /// Currently only supports ECS disk encryption, with a value of CloudDisk, not encrypted when empty.
+        /// (String) Currently only supports ECS disk encryption, with a value of CloudDisk, not encrypted when empty.
         /// </summary>
         public readonly string EncryptionType;
         /// <summary>
-        /// The Engine of the DBCluster.
+        /// (String) The Engine of the DBCluster.
         /// </summary>
         public readonly string Engine;
         /// <summary>
-        /// The engine version of the DBCluster.
+        /// (String) The engine version of the DBCluster.
         /// </summary>
         public readonly string EngineVersion;
         /// <summary>
-        /// The expiration time of the DBCluster.
+        /// (String) The expiration time of the DBCluster.
         /// </summary>
         public readonly string ExpireTime;
         /// <summary>
-        /// The ID of the DBCluster.
+        /// (String) The DBCluster id.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// If the instance has expired.
+        /// (String) If the instance has expired.
         /// </summary>
         public readonly string IsExpired;
         /// <summary>
-        /// The lock mode of the DBCluster.
+        /// (String) The lock mode of the DBCluster.
         /// </summary>
         public readonly string LockMode;
         /// <summary>
-        /// Lock reason of the DBCluster.
+        /// (String) Lock reason of the DBCluster.
         /// </summary>
         public readonly string LockReason;
         /// <summary>
-        /// Examples of the maintenance window, in the format of hh:mmZ-hh:mm Z.
+        /// (String) Examples of the maintenance window, in the format of hh:mmZ-hh:mm Z.
         /// </summary>
         public readonly string MaintainTime;
         /// <summary>
-        /// The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
+        /// (String) The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
         /// </summary>
         public readonly string PaymentType;
         /// <summary>
-        /// Connection port.
+        /// (Int) Connection port.
         /// </summary>
         public readonly int Port;
         /// <summary>
-        /// A public IP address for the connection.
+        /// (String) A public IP address for the connection.
         /// </summary>
         public readonly string PublicConnectionString;
         /// <summary>
-        /// Public network port.
+        /// (String) Public network port.
         /// </summary>
         public readonly string PublicPort;
         /// <summary>
@@ -131,39 +134,39 @@ namespace Pulumi.AliCloud.ClickHouse.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDbClustersClusterScaleOutStatusResult> ScaleOutStatuses;
         /// <summary>
-        /// The status of the DBCluster. Valid values: `Running`,`Creating`,`Deleting`,`Restarting`,`Preparing`.
+        /// The status of the resource. Valid values: `Running`,`Creating`,`Deleting`,`Restarting`,`Preparing`,.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// Storage type of DBCluster. Valid values: `CloudEssd`, `CloudEfficiency`, `CloudEssdPl2`, `CloudEssdPl3`.
+        /// (String) Storage type of DBCluster. Valid values: `CloudEssd`, `CloudEfficiency`, `CloudEssdPl2`, `CloudEssdPl3`.
         /// </summary>
         public readonly string StorageType;
         /// <summary>
-        /// Support fallback scheme.
+        /// (Int) Support fallback scheme.
         /// </summary>
         public readonly int SupportBackup;
         /// <summary>
-        /// The system supports http port number.
+        /// (Bool) The system supports http port number.
         /// </summary>
         public readonly bool SupportHttpsPort;
         /// <summary>
-        /// Supports Mysql, and those of the ports.
+        /// (Bool) Supports Mysql, and those of the ports.
         /// </summary>
         public readonly bool SupportMysqlPort;
         /// <summary>
-        /// Virtual Private Cloud (VPC cloud instance ID.
+        /// (String) Virtual Private Cloud (VPC cloud instance ID.
         /// </summary>
         public readonly string VpcCloudInstanceId;
         /// <summary>
-        /// The VPC ID of the DBCluster.
+        /// (String) The VPC ID of the DBCluster.
         /// </summary>
         public readonly string VpcId;
         /// <summary>
-        /// The vswitch id of the DBCluster.
+        /// (String) The vswitch id of the DBCluster.
         /// </summary>
         public readonly string VswitchId;
         /// <summary>
-        /// The zone ID of the DBCluster.
+        /// (String) The zone ID of the DBCluster.
         /// </summary>
         public readonly string ZoneId;
 

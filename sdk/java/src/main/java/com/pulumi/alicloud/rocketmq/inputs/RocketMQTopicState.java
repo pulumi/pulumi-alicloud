@@ -17,14 +17,14 @@ public final class RocketMQTopicState extends com.pulumi.resources.ResourceArgs 
     public static final RocketMQTopicState Empty = new RocketMQTopicState();
 
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -32,18 +32,33 @@ public final class RocketMQTopicState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Instance ID.
+     * The ID of the instance to which the topic belongs.
      * 
      */
     @Import(name="instanceId")
     private @Nullable Output<String> instanceId;
 
     /**
-     * @return Instance ID.
+     * @return The ID of the instance to which the topic belongs.
      * 
      */
     public Optional<Output<String>> instanceId() {
         return Optional.ofNullable(this.instanceId);
+    }
+
+    /**
+     * The expiration time of a LITE topic, in minutes. Valid values: `-1` and integers from `30` to `720`. Defaults to `-1`. When omitted during creation, the topic never expires and this attribute is `-1` in state. Removing this argument after configuration retains the current remote value; set `liteTopicExpiration = -1` explicitly to restore permanent retention. Only valid when `messageType` is set to `LITE`; this attribute is not set for non-LITE topics.
+     * 
+     */
+    @Import(name="liteTopicExpiration")
+    private @Nullable Output<Integer> liteTopicExpiration;
+
+    /**
+     * @return The expiration time of a LITE topic, in minutes. Valid values: `-1` and integers from `30` to `720`. Defaults to `-1`. When omitted during creation, the topic never expires and this attribute is `-1` in state. Removing this argument after configuration retains the current remote value; set `liteTopicExpiration = -1` explicitly to restore permanent retention. Only valid when `messageType` is set to `LITE`; this attribute is not set for non-LITE topics.
+     * 
+     */
+    public Optional<Output<Integer>> liteTopicExpiration() {
+        return Optional.ofNullable(this.liteTopicExpiration);
     }
 
     /**
@@ -62,14 +77,14 @@ public final class RocketMQTopicState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Message type.
+     * The type of messages in the topic that you want to create. Valid values: `NORMAL`, `FIFO`, `DELAY`, `TRANSACTION`, `LITE`.
      * 
      */
     @Import(name="messageType")
     private @Nullable Output<String> messageType;
 
     /**
-     * @return Message type.
+     * @return The type of messages in the topic that you want to create. Valid values: `NORMAL`, `FIFO`, `DELAY`, `TRANSACTION`, `LITE`.
      * 
      */
     public Optional<Output<String>> messageType() {
@@ -77,14 +92,14 @@ public final class RocketMQTopicState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * (Available since v1.247.0) The region ID to which the instance belongs.
+     * (String, Available since v1.247.0) The region ID to which the instance belongs.
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return (Available since v1.247.0) The region ID to which the instance belongs.
+     * @return (String, Available since v1.247.0) The region ID to which the instance belongs.
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -92,14 +107,14 @@ public final class RocketMQTopicState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Custom remarks.
+     * The description of the topic that you want to create.
      * 
      */
     @Import(name="remark")
     private @Nullable Output<String> remark;
 
     /**
-     * @return Custom remarks.
+     * @return The description of the topic that you want to create.
      * 
      */
     public Optional<Output<String>> remark() {
@@ -107,14 +122,14 @@ public final class RocketMQTopicState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Optional<Output<String>> status() {
@@ -122,14 +137,14 @@ public final class RocketMQTopicState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Topic name and identification.
+     * The name of the topic to be created, used for identifying the topic, and it must be globally unique. The name supports letters `a` to `z` or `A` to `Z`, numbers `0` to `9`, and underscores (`_`), hyphens (`-`). Length restrictions: `1` to `60` characters.
      * 
      */
     @Import(name="topicName")
     private @Nullable Output<String> topicName;
 
     /**
-     * @return Topic name and identification.
+     * @return The name of the topic to be created, used for identifying the topic, and it must be globally unique. The name supports letters `a` to `z` or `A` to `Z`, numbers `0` to `9`, and underscores (`_`), hyphens (`-`). Length restrictions: `1` to `60` characters.
      * 
      */
     public Optional<Output<String>> topicName() {
@@ -141,6 +156,7 @@ public final class RocketMQTopicState extends com.pulumi.resources.ResourceArgs 
     private RocketMQTopicState(RocketMQTopicState $) {
         this.createTime = $.createTime;
         this.instanceId = $.instanceId;
+        this.liteTopicExpiration = $.liteTopicExpiration;
         this.maxSendTps = $.maxSendTps;
         this.messageType = $.messageType;
         this.regionId = $.regionId;
@@ -168,7 +184,7 @@ public final class RocketMQTopicState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param createTime The creation time of the resource.
+         * @param createTime (String) The creation time of the resource.
          * 
          * @return builder
          * 
@@ -179,7 +195,7 @@ public final class RocketMQTopicState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param createTime The creation time of the resource.
+         * @param createTime (String) The creation time of the resource.
          * 
          * @return builder
          * 
@@ -189,7 +205,7 @@ public final class RocketMQTopicState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param instanceId Instance ID.
+         * @param instanceId The ID of the instance to which the topic belongs.
          * 
          * @return builder
          * 
@@ -200,13 +216,34 @@ public final class RocketMQTopicState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param instanceId Instance ID.
+         * @param instanceId The ID of the instance to which the topic belongs.
          * 
          * @return builder
          * 
          */
         public Builder instanceId(String instanceId) {
             return instanceId(Output.of(instanceId));
+        }
+
+        /**
+         * @param liteTopicExpiration The expiration time of a LITE topic, in minutes. Valid values: `-1` and integers from `30` to `720`. Defaults to `-1`. When omitted during creation, the topic never expires and this attribute is `-1` in state. Removing this argument after configuration retains the current remote value; set `liteTopicExpiration = -1` explicitly to restore permanent retention. Only valid when `messageType` is set to `LITE`; this attribute is not set for non-LITE topics.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder liteTopicExpiration(@Nullable Output<Integer> liteTopicExpiration) {
+            $.liteTopicExpiration = liteTopicExpiration;
+            return this;
+        }
+
+        /**
+         * @param liteTopicExpiration The expiration time of a LITE topic, in minutes. Valid values: `-1` and integers from `30` to `720`. Defaults to `-1`. When omitted during creation, the topic never expires and this attribute is `-1` in state. Removing this argument after configuration retains the current remote value; set `liteTopicExpiration = -1` explicitly to restore permanent retention. Only valid when `messageType` is set to `LITE`; this attribute is not set for non-LITE topics.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder liteTopicExpiration(Integer liteTopicExpiration) {
+            return liteTopicExpiration(Output.of(liteTopicExpiration));
         }
 
         /**
@@ -231,7 +268,7 @@ public final class RocketMQTopicState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param messageType Message type.
+         * @param messageType The type of messages in the topic that you want to create. Valid values: `NORMAL`, `FIFO`, `DELAY`, `TRANSACTION`, `LITE`.
          * 
          * @return builder
          * 
@@ -242,7 +279,7 @@ public final class RocketMQTopicState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param messageType Message type.
+         * @param messageType The type of messages in the topic that you want to create. Valid values: `NORMAL`, `FIFO`, `DELAY`, `TRANSACTION`, `LITE`.
          * 
          * @return builder
          * 
@@ -252,7 +289,7 @@ public final class RocketMQTopicState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param regionId (Available since v1.247.0) The region ID to which the instance belongs.
+         * @param regionId (String, Available since v1.247.0) The region ID to which the instance belongs.
          * 
          * @return builder
          * 
@@ -263,7 +300,7 @@ public final class RocketMQTopicState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param regionId (Available since v1.247.0) The region ID to which the instance belongs.
+         * @param regionId (String, Available since v1.247.0) The region ID to which the instance belongs.
          * 
          * @return builder
          * 
@@ -273,7 +310,7 @@ public final class RocketMQTopicState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param remark Custom remarks.
+         * @param remark The description of the topic that you want to create.
          * 
          * @return builder
          * 
@@ -284,7 +321,7 @@ public final class RocketMQTopicState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param remark Custom remarks.
+         * @param remark The description of the topic that you want to create.
          * 
          * @return builder
          * 
@@ -294,7 +331,7 @@ public final class RocketMQTopicState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status (String) The status of the resource.
          * 
          * @return builder
          * 
@@ -305,7 +342,7 @@ public final class RocketMQTopicState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status (String) The status of the resource.
          * 
          * @return builder
          * 
@@ -315,7 +352,7 @@ public final class RocketMQTopicState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param topicName Topic name and identification.
+         * @param topicName The name of the topic to be created, used for identifying the topic, and it must be globally unique. The name supports letters `a` to `z` or `A` to `Z`, numbers `0` to `9`, and underscores (`_`), hyphens (`-`). Length restrictions: `1` to `60` characters.
          * 
          * @return builder
          * 
@@ -326,7 +363,7 @@ public final class RocketMQTopicState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param topicName Topic name and identification.
+         * @param topicName The name of the topic to be created, used for identifying the topic, and it must be globally unique. The name supports letters `a` to `z` or `A` to `Z`, numbers `0` to `9`, and underscores (`_`), hyphens (`-`). Length restrictions: `1` to `60` characters.
          * 
          * @return builder
          * 

@@ -27,7 +27,8 @@ class ProductArgs:
         The set of arguments for constructing a Product resource.
 
         :param pulumi.Input[_builtins.str] product_name: The name of the product
-        :param pulumi.Input[_builtins.str] product_type: The type of the product
+        :param pulumi.Input[_builtins.str] product_type: The type of the product. Supported values:
+               - `Ros`: Resource Orchestration Service (ROS).
         :param pulumi.Input[_builtins.str] provider_name: The provider name of the product
         :param pulumi.Input[_builtins.str] description: The description of the product
         """
@@ -53,7 +54,8 @@ class ProductArgs:
     @pulumi.getter(name="productType")
     def product_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The type of the product
+        The type of the product. Supported values:
+        - `Ros`: Resource Orchestration Service (ROS).
         """
         return pulumi.get(self, "product_type")
 
@@ -97,10 +99,11 @@ class _ProductState:
         """
         Input properties used for looking up and filtering Product resources.
 
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the product
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the product
         :param pulumi.Input[_builtins.str] description: The description of the product
         :param pulumi.Input[_builtins.str] product_name: The name of the product
-        :param pulumi.Input[_builtins.str] product_type: The type of the product
+        :param pulumi.Input[_builtins.str] product_type: The type of the product. Supported values:
+               - `Ros`: Resource Orchestration Service (ROS).
         :param pulumi.Input[_builtins.str] provider_name: The provider name of the product
         """
         if create_time is not None:
@@ -118,7 +121,7 @@ class _ProductState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the product
+        (String) The creation time of the product
         """
         return pulumi.get(self, "create_time")
 
@@ -154,7 +157,8 @@ class _ProductState:
     @pulumi.getter(name="productType")
     def product_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the product
+        The type of the product. Supported values:
+        - `Ros`: Resource Orchestration Service (ROS).
         """
         return pulumi.get(self, "product_type")
 
@@ -229,7 +233,8 @@ class Product(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] description: The description of the product
         :param pulumi.Input[_builtins.str] product_name: The name of the product
-        :param pulumi.Input[_builtins.str] product_type: The type of the product
+        :param pulumi.Input[_builtins.str] product_type: The type of the product. Supported values:
+               - `Ros`: Resource Orchestration Service (ROS).
         :param pulumi.Input[_builtins.str] provider_name: The provider name of the product
         """
         ...
@@ -338,10 +343,11 @@ class Product(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the product
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the product
         :param pulumi.Input[_builtins.str] description: The description of the product
         :param pulumi.Input[_builtins.str] product_name: The name of the product
-        :param pulumi.Input[_builtins.str] product_type: The type of the product
+        :param pulumi.Input[_builtins.str] product_type: The type of the product. Supported values:
+               - `Ros`: Resource Orchestration Service (ROS).
         :param pulumi.Input[_builtins.str] provider_name: The provider name of the product
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -375,7 +381,7 @@ class Product(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the product
+        (String) The creation time of the product
         """
         return pulumi.get(self, "create_time")
 
@@ -399,7 +405,8 @@ class Product(pulumi.CustomResource):
     @pulumi.getter(name="productType")
     def product_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of the product
+        The type of the product. Supported values:
+        - `Ros`: Resource Orchestration Service (ROS).
         """
         return pulumi.get(self, "product_type")
 

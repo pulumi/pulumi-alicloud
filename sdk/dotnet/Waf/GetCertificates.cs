@@ -217,11 +217,11 @@ namespace Pulumi.AliCloud.Waf
     public sealed class GetCertificatesResult
     {
         /// <summary>
-        /// A list of Waf Certificates. Each element contains the following attributes:
+        /// A list of Waf Certificates.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetCertificatesCertificateResult> Certificates;
         /// <summary>
-        /// The domain that you want to add to WAF.
+        /// (String) The domain that you want to add to WAF.
         /// </summary>
         public readonly string? Domain;
         /// <summary>
@@ -230,12 +230,12 @@ namespace Pulumi.AliCloud.Waf
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// WAF instance ID.
+        /// (String) WAF instance ID.
         /// </summary>
         public readonly string InstanceId;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Certificate names.
+        /// (List) A list of Certificate names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;

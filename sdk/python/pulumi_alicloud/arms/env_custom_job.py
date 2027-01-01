@@ -31,7 +31,7 @@ class EnvCustomJobArgs:
         :param pulumi.Input[_builtins.str] env_custom_job_name: Custom job name.
         :param pulumi.Input[_builtins.str] environment_id: Environment id.
         :param pulumi.Input[_builtins.str] aliyun_lang: The locale. The default is Chinese zh | en.
-        :param pulumi.Input[_builtins.str] status: Status: run, stop.
+        :param pulumi.Input[_builtins.str] status: Status: run, stop. Valid values: `run`, `stop`.
         """
         pulumi.set(__self__, "config_yaml", config_yaml)
         pulumi.set(__self__, "env_custom_job_name", env_custom_job_name)
@@ -93,7 +93,7 @@ class EnvCustomJobArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Status: run, stop.
+        Status: run, stop. Valid values: `run`, `stop`.
         """
         return pulumi.get(self, "status")
 
@@ -117,7 +117,7 @@ class _EnvCustomJobState:
         :param pulumi.Input[_builtins.str] config_yaml: Yaml configuration string.
         :param pulumi.Input[_builtins.str] env_custom_job_name: Custom job name.
         :param pulumi.Input[_builtins.str] environment_id: Environment id.
-        :param pulumi.Input[_builtins.str] status: Status: run, stop.
+        :param pulumi.Input[_builtins.str] status: Status: run, stop. Valid values: `run`, `stop`.
         """
         if aliyun_lang is not None:
             pulumi.set(__self__, "aliyun_lang", aliyun_lang)
@@ -182,7 +182,7 @@ class _EnvCustomJobState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Status: run, stop.
+        Status: run, stop. Valid values: `run`, `stop`.
         """
         return pulumi.get(self, "status")
 
@@ -270,7 +270,7 @@ class EnvCustomJob(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] config_yaml: Yaml configuration string.
         :param pulumi.Input[_builtins.str] env_custom_job_name: Custom job name.
         :param pulumi.Input[_builtins.str] environment_id: Environment id.
-        :param pulumi.Input[_builtins.str] status: Status: run, stop.
+        :param pulumi.Input[_builtins.str] status: Status: run, stop. Valid values: `run`, `stop`.
         """
         ...
     @overload
@@ -405,7 +405,7 @@ class EnvCustomJob(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] config_yaml: Yaml configuration string.
         :param pulumi.Input[_builtins.str] env_custom_job_name: Custom job name.
         :param pulumi.Input[_builtins.str] environment_id: Environment id.
-        :param pulumi.Input[_builtins.str] status: Status: run, stop.
+        :param pulumi.Input[_builtins.str] status: Status: run, stop. Valid values: `run`, `stop`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -470,7 +470,7 @@ class EnvCustomJob(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Status: run, stop.
+        Status: run, stop. Valid values: `run`, `stop`.
         """
         return pulumi.get(self, "status")
 

@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Dns.Outputs
     public sealed class GetAlidnsDomainsDomainRecordLineResult
     {
         /// <summary>
-        /// The code of the parent line, or empty if there is none.
+        /// (String) The code of the parent line, or empty if there is none.
         /// </summary>
         public readonly string FatherCode;
         /// <summary>
-        /// Sub-line Code.
+        /// (String) Sub-line Code.
         /// </summary>
         public readonly string LineCode;
         /// <summary>
-        /// Parent line display name.
+        /// (String) Parent line display name.
         /// </summary>
         public readonly string LineDisplayName;
         /// <summary>
-        /// Sub-line display name.
+        /// (String) Sub-line display name.
         /// </summary>
         public readonly string LineName;
 

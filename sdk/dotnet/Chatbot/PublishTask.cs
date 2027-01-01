@@ -12,7 +12,7 @@ namespace Pulumi.AliCloud.Chatbot
     /// <summary>
     /// Provides a Chatbot Publish Task resource.
     /// 
-    /// For information about Chatbot Publish Task and how to use it, see [What is Publish Task](https://help.aliyun.com/document_detail/433996.html).
+    /// For information about Chatbot Publish Task and how to use it, see [CreateInstancePublishTask API](https://next.api.alibabacloud.com/document/Chatbot/2022-04-08/CreateInstancePublishTask).
     /// 
     /// &gt; **NOTE:** Available since v1.203.0.
     /// 
@@ -65,7 +65,7 @@ namespace Pulumi.AliCloud.Chatbot
         public Output<string> BizType { get; private set; } = null!;
 
         /// <summary>
-        /// UTC time of task creation
+        /// (String) UTC time of task creation
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -77,13 +77,13 @@ namespace Pulumi.AliCloud.Chatbot
         public Output<ImmutableArray<string>> DataIdLists { get; private set; } = null!;
 
         /// <summary>
-        /// UTC time for task modification
+        /// (String) UTC time for task modification
         /// </summary>
         [Output("modifyTime")]
         public Output<string> ModifyTime { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the task.
+        /// (String) The status of the task.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -179,7 +179,7 @@ namespace Pulumi.AliCloud.Chatbot
         public Input<string>? BizType { get; set; }
 
         /// <summary>
-        /// UTC time of task creation
+        /// (String) UTC time of task creation
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -197,13 +197,13 @@ namespace Pulumi.AliCloud.Chatbot
         }
 
         /// <summary>
-        /// UTC time for task modification
+        /// (String) UTC time for task modification
         /// </summary>
         [Input("modifyTime")]
         public Input<string>? ModifyTime { get; set; }
 
         /// <summary>
-        /// The status of the task.
+        /// (String) The status of the task.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

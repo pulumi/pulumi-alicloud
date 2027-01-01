@@ -32,14 +32,14 @@ public final class ReplicationVaultArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The encryption type of the backup vault.
+     * The encryption type of the backup vault. Valid values: `HBR_PRIVATE`, `KMS`.
      * 
      */
     @Import(name="encryptType")
     private @Nullable Output<String> encryptType;
 
     /**
-     * @return The encryption type of the backup vault.
+     * @return The encryption type of the backup vault. Valid values: `HBR_PRIVATE`, `KMS`.
      * 
      */
     public Optional<Output<String>> encryptType() {
@@ -107,14 +107,20 @@ public final class ReplicationVaultArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Backup Vault Storage Class
+     * The storage class of the backup vault. Supported values:
+     * - `STANDARD`: Standard storage.
+     * 
+     * &gt; **NOTE:** The API description states that `STANDARD` is the only supported storage class.
      * 
      */
     @Import(name="vaultStorageClass")
     private @Nullable Output<String> vaultStorageClass;
 
     /**
-     * @return Backup Vault Storage Class
+     * @return The storage class of the backup vault. Supported values:
+     * - `STANDARD`: Standard storage.
+     * 
+     * &gt; **NOTE:** The API description states that `STANDARD` is the only supported storage class.
      * 
      */
     public Optional<Output<String>> vaultStorageClass() {
@@ -173,7 +179,7 @@ public final class ReplicationVaultArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param encryptType The encryption type of the backup vault.
+         * @param encryptType The encryption type of the backup vault. Valid values: `HBR_PRIVATE`, `KMS`.
          * 
          * @return builder
          * 
@@ -184,7 +190,7 @@ public final class ReplicationVaultArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param encryptType The encryption type of the backup vault.
+         * @param encryptType The encryption type of the backup vault. Valid values: `HBR_PRIVATE`, `KMS`.
          * 
          * @return builder
          * 
@@ -278,7 +284,10 @@ public final class ReplicationVaultArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param vaultStorageClass Backup Vault Storage Class
+         * @param vaultStorageClass The storage class of the backup vault. Supported values:
+         * - `STANDARD`: Standard storage.
+         * 
+         * &gt; **NOTE:** The API description states that `STANDARD` is the only supported storage class.
          * 
          * @return builder
          * 
@@ -289,7 +298,10 @@ public final class ReplicationVaultArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param vaultStorageClass Backup Vault Storage Class
+         * @param vaultStorageClass The storage class of the backup vault. Supported values:
+         * - `STANDARD`: Standard storage.
+         * 
+         * &gt; **NOTE:** The API description states that `STANDARD` is the only supported storage class.
          * 
          * @return builder
          * 

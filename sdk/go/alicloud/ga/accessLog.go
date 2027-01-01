@@ -168,7 +168,7 @@ type AccessLog struct {
 	SlsProjectName pulumi.StringOutput `pulumi:"slsProjectName"`
 	// The region ID of the Log Service project.
 	SlsRegionId pulumi.StringOutput `pulumi:"slsRegionId"`
-	// Whether access log is enabled.
+	// (String) Whether access log is enabled.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -232,7 +232,7 @@ type accessLogState struct {
 	SlsProjectName *string `pulumi:"slsProjectName"`
 	// The region ID of the Log Service project.
 	SlsRegionId *string `pulumi:"slsRegionId"`
-	// Whether access log is enabled.
+	// (String) Whether access log is enabled.
 	Status *string `pulumi:"status"`
 }
 
@@ -249,7 +249,7 @@ type AccessLogState struct {
 	SlsProjectName pulumi.StringPtrInput
 	// The region ID of the Log Service project.
 	SlsRegionId pulumi.StringPtrInput
-	// Whether access log is enabled.
+	// (String) Whether access log is enabled.
 	Status pulumi.StringPtrInput
 }
 
@@ -411,7 +411,7 @@ func (o AccessLogOutput) SlsRegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *AccessLog) pulumi.StringOutput { return v.SlsRegionId }).(pulumi.StringOutput)
 }
 
-// Whether access log is enabled.
+// (String) Whether access log is enabled.
 func (o AccessLogOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *AccessLog) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

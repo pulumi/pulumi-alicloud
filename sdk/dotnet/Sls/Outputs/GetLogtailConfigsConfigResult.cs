@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Sls.Outputs
     public sealed class GetLogtailConfigsConfigResult
     {
         /// <summary>
-        /// The ID of the resource supplied above.
+        /// (String) The ID of the resource supplied above.
         /// </summary>
         public readonly string Id;
         /// <summary>

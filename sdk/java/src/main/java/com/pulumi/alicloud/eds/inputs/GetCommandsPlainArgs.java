@@ -31,14 +31,14 @@ public final class GetCommandsPlainArgs extends com.pulumi.resources.InvokeArgs 
     }
 
     /**
-     * That Returns the Data Encoding Method. Valid values: `Base64`, `PlainText`.
+     * That Returns the Data Encoding Method. Valid values: `Base64`, `PlainText`. Default Value: `PlainText`.
      * 
      */
     @Import(name="contentEncoding")
     private @Nullable String contentEncoding;
 
     /**
-     * @return That Returns the Data Encoding Method. Valid values: `Base64`, `PlainText`.
+     * @return That Returns the Data Encoding Method. Valid values: `Base64`, `PlainText`. Default Value: `PlainText`.
      * 
      */
     public Optional<String> contentEncoding() {
@@ -146,7 +146,7 @@ public final class GetCommandsPlainArgs extends com.pulumi.resources.InvokeArgs 
         }
 
         /**
-         * @param contentEncoding That Returns the Data Encoding Method. Valid values: `Base64`, `PlainText`.
+         * @param contentEncoding That Returns the Data Encoding Method. Valid values: `Base64`, `PlainText`. Default Value: `PlainText`.
          * 
          * @return builder
          * 

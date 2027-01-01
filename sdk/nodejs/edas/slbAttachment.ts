@@ -88,6 +88,14 @@ import * as utilities from "../utilities";
  * ```
  *
  * 📚 Need more examples? VIEW MORE EXAMPLES
+ *
+ * ## Import
+ *
+ * Edas Slb Attachment can be imported using the id, e.g.
+ *
+ * ```sh
+ * $ pulumi import alicloud:edas/slbAttachment:SlbAttachment example <id>
+ * ```
  */
 export class SlbAttachment extends pulumi.CustomResource {
     /**
@@ -145,11 +153,11 @@ export class SlbAttachment extends pulumi.CustomResource {
      */
     declare public readonly slbIp: pulumi.Output<string>;
     /**
-     * Running Status of SLB instance. Inactive：The instance is stopped, and listener will not monitor and forward traffic. Active：The instance is running. After the instance is created, the default state is active. Locked：The instance is locked, the instance has been owed or locked by Alibaba Cloud. Expired: The instance has expired.
+     * (String) Running Status of SLB instance. Inactive：The instance is stopped, and listener will not monitor and forward traffic. Active：The instance is running. After the instance is created, the default state is active. Locked：The instance is locked, the instance has been owed or locked by Alibaba Cloud. Expired: The instance has expired.
      */
     declare public /*out*/ readonly slbStatus: pulumi.Output<string>;
     /**
-     * The type of the bound SLB instance.
+     * The type of the bound SLB instance. Valid values: `internet`, `intranet`.
      */
     declare public readonly type: pulumi.Output<string>;
     /**
@@ -157,7 +165,7 @@ export class SlbAttachment extends pulumi.CustomResource {
      */
     declare public readonly vserverGroupId: pulumi.Output<string | undefined>;
     /**
-     * VPC related vswitch ID.
+     * (String) VPC related vswitch ID.
      */
     declare public /*out*/ readonly vswitchId: pulumi.Output<string>;
 
@@ -231,11 +239,11 @@ export interface SlbAttachmentState {
      */
     slbIp?: pulumi.Input<string | undefined>;
     /**
-     * Running Status of SLB instance. Inactive：The instance is stopped, and listener will not monitor and forward traffic. Active：The instance is running. After the instance is created, the default state is active. Locked：The instance is locked, the instance has been owed or locked by Alibaba Cloud. Expired: The instance has expired.
+     * (String) Running Status of SLB instance. Inactive：The instance is stopped, and listener will not monitor and forward traffic. Active：The instance is running. After the instance is created, the default state is active. Locked：The instance is locked, the instance has been owed or locked by Alibaba Cloud. Expired: The instance has expired.
      */
     slbStatus?: pulumi.Input<string | undefined>;
     /**
-     * The type of the bound SLB instance.
+     * The type of the bound SLB instance. Valid values: `internet`, `intranet`.
      */
     type?: pulumi.Input<string | undefined>;
     /**
@@ -243,7 +251,7 @@ export interface SlbAttachmentState {
      */
     vserverGroupId?: pulumi.Input<string | undefined>;
     /**
-     * VPC related vswitch ID.
+     * (String) VPC related vswitch ID.
      */
     vswitchId?: pulumi.Input<string | undefined>;
 }
@@ -269,7 +277,7 @@ export interface SlbAttachmentArgs {
      */
     slbIp: pulumi.Input<string>;
     /**
-     * The type of the bound SLB instance.
+     * The type of the bound SLB instance. Valid values: `internet`, `intranet`.
      */
     type: pulumi.Input<string>;
     /**

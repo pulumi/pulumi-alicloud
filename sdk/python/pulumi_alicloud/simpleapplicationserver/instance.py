@@ -36,12 +36,16 @@ class InstanceArgs:
         :param pulumi.Input[_builtins.int] period: The period. Unit: months. Valid values: `1`,`3`, `6`, `12`, `24`, `36`.
         :param pulumi.Input[_builtins.str] plan_id: The ID of the plan. You can use the `simpleapplicationserver_get_server_plans`  to query all the plans provided by Simple Application Server in the specified region.
         :param pulumi.Input[_builtins.bool] auto_renew: Specifies whether to enable auto-renewal. Unit: months. Valid values: `true` and `false`.
-        :param pulumi.Input[_builtins.int] auto_renew_period: The auto renew period. Valid values: `1`,`3`, `6`, `12`, `24`, `36`. **NOTE:** The attribute `auto_renew` is valid when the attribute is `true`.
+        :param pulumi.Input[_builtins.int] auto_renew_period: The auto renew period. Valid values: `1`,`3`, `6`, `12`, `24`, `36`.
+               
+               > **NOTE:** The attribute `auto_renew` is valid when the attribute is `true`.
         :param pulumi.Input[_builtins.int] data_disk_size: The size of the data disk. Unit: GB. Valid values: `0` to `16380`.
         :param pulumi.Input[_builtins.str] instance_name: The name of the simple application server.
         :param pulumi.Input[_builtins.str] password: The password of the simple application server. The password must be 8 to 30 characters in length. It must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include: `( ) ~ ! @ # $ % ^ & * - + = | { } [ ] : ; < > , . ? /`.
         :param pulumi.Input[_builtins.str] payment_type: The paymen type of the resource. Valid values: `Subscription`.
         :param pulumi.Input[_builtins.str] status: The status of the simple application server. Valid values: `Resetting`, `Running`, `Stopped`.
+               
+               > **NOTE:** `Upgrading` is an intermediate state during a plan upgrade, not a configurable target value. Changing only `status` does not initiate an upgrade; change `plan_id` to upgrade the instance plan.
         """
         pulumi.set(__self__, "image_id", image_id)
         pulumi.set(__self__, "period", period)
@@ -113,7 +117,9 @@ class InstanceArgs:
     @pulumi.getter(name="autoRenewPeriod")
     def auto_renew_period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The auto renew period. Valid values: `1`,`3`, `6`, `12`, `24`, `36`. **NOTE:** The attribute `auto_renew` is valid when the attribute is `true`.
+        The auto renew period. Valid values: `1`,`3`, `6`, `12`, `24`, `36`.
+
+        > **NOTE:** The attribute `auto_renew` is valid when the attribute is `true`.
         """
         return pulumi.get(self, "auto_renew_period")
 
@@ -174,6 +180,8 @@ class InstanceArgs:
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The status of the simple application server. Valid values: `Resetting`, `Running`, `Stopped`.
+
+        > **NOTE:** `Upgrading` is an intermediate state during a plan upgrade, not a configurable target value. Changing only `status` does not initiate an upgrade; change `plan_id` to upgrade the instance plan.
         """
         return pulumi.get(self, "status")
 
@@ -199,7 +207,9 @@ class _InstanceState:
         Input properties used for looking up and filtering Instance resources.
 
         :param pulumi.Input[_builtins.bool] auto_renew: Specifies whether to enable auto-renewal. Unit: months. Valid values: `true` and `false`.
-        :param pulumi.Input[_builtins.int] auto_renew_period: The auto renew period. Valid values: `1`,`3`, `6`, `12`, `24`, `36`. **NOTE:** The attribute `auto_renew` is valid when the attribute is `true`.
+        :param pulumi.Input[_builtins.int] auto_renew_period: The auto renew period. Valid values: `1`,`3`, `6`, `12`, `24`, `36`.
+               
+               > **NOTE:** The attribute `auto_renew` is valid when the attribute is `true`.
         :param pulumi.Input[_builtins.int] data_disk_size: The size of the data disk. Unit: GB. Valid values: `0` to `16380`.
         :param pulumi.Input[_builtins.str] image_id: The ID of the image.  You can use the `simpleapplicationserver_get_images` to query the available images in the specified region. The value must be an integral multiple of 20.
         :param pulumi.Input[_builtins.str] instance_name: The name of the simple application server.
@@ -208,6 +218,8 @@ class _InstanceState:
         :param pulumi.Input[_builtins.int] period: The period. Unit: months. Valid values: `1`,`3`, `6`, `12`, `24`, `36`.
         :param pulumi.Input[_builtins.str] plan_id: The ID of the plan. You can use the `simpleapplicationserver_get_server_plans`  to query all the plans provided by Simple Application Server in the specified region.
         :param pulumi.Input[_builtins.str] status: The status of the simple application server. Valid values: `Resetting`, `Running`, `Stopped`.
+               
+               > **NOTE:** `Upgrading` is an intermediate state during a plan upgrade, not a configurable target value. Changing only `status` does not initiate an upgrade; change `plan_id` to upgrade the instance plan.
         """
         if auto_renew is not None:
             pulumi.set(__self__, "auto_renew", auto_renew)
@@ -246,7 +258,9 @@ class _InstanceState:
     @pulumi.getter(name="autoRenewPeriod")
     def auto_renew_period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The auto renew period. Valid values: `1`,`3`, `6`, `12`, `24`, `36`. **NOTE:** The attribute `auto_renew` is valid when the attribute is `true`.
+        The auto renew period. Valid values: `1`,`3`, `6`, `12`, `24`, `36`.
+
+        > **NOTE:** The attribute `auto_renew` is valid when the attribute is `true`.
         """
         return pulumi.get(self, "auto_renew_period")
 
@@ -343,6 +357,8 @@ class _InstanceState:
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The status of the simple application server. Valid values: `Resetting`, `Running`, `Stopped`.
+
+        > **NOTE:** `Upgrading` is an intermediate state during a plan upgrade, not a configurable target value. Changing only `status` does not initiate an upgrade; change `plan_id` to upgrade the instance plan.
         """
         return pulumi.get(self, "status")
 
@@ -374,6 +390,8 @@ class Instance(pulumi.CustomResource):
         For information about Simple Application Server Instance and how to use it, see [What is Instance](https://www.alibabacloud.com/help/doc-detail/190440.htm).
 
         > **NOTE:** Available since v1.135.0.
+
+        > **NOTE:** Destroying a `Subscription` instance fails with an error since v2.1.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
 
         ## Example Usage
 
@@ -418,7 +436,9 @@ class Instance(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] auto_renew: Specifies whether to enable auto-renewal. Unit: months. Valid values: `true` and `false`.
-        :param pulumi.Input[_builtins.int] auto_renew_period: The auto renew period. Valid values: `1`,`3`, `6`, `12`, `24`, `36`. **NOTE:** The attribute `auto_renew` is valid when the attribute is `true`.
+        :param pulumi.Input[_builtins.int] auto_renew_period: The auto renew period. Valid values: `1`,`3`, `6`, `12`, `24`, `36`.
+               
+               > **NOTE:** The attribute `auto_renew` is valid when the attribute is `true`.
         :param pulumi.Input[_builtins.int] data_disk_size: The size of the data disk. Unit: GB. Valid values: `0` to `16380`.
         :param pulumi.Input[_builtins.str] image_id: The ID of the image.  You can use the `simpleapplicationserver_get_images` to query the available images in the specified region. The value must be an integral multiple of 20.
         :param pulumi.Input[_builtins.str] instance_name: The name of the simple application server.
@@ -427,6 +447,8 @@ class Instance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] period: The period. Unit: months. Valid values: `1`,`3`, `6`, `12`, `24`, `36`.
         :param pulumi.Input[_builtins.str] plan_id: The ID of the plan. You can use the `simpleapplicationserver_get_server_plans`  to query all the plans provided by Simple Application Server in the specified region.
         :param pulumi.Input[_builtins.str] status: The status of the simple application server. Valid values: `Resetting`, `Running`, `Stopped`.
+               
+               > **NOTE:** `Upgrading` is an intermediate state during a plan upgrade, not a configurable target value. Changing only `status` does not initiate an upgrade; change `plan_id` to upgrade the instance plan.
         """
         ...
     @overload
@@ -440,6 +462,8 @@ class Instance(pulumi.CustomResource):
         For information about Simple Application Server Instance and how to use it, see [What is Instance](https://www.alibabacloud.com/help/doc-detail/190440.htm).
 
         > **NOTE:** Available since v1.135.0.
+
+        > **NOTE:** Destroying a `Subscription` instance fails with an error since v2.1.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
 
         ## Example Usage
 
@@ -559,7 +583,9 @@ class Instance(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] auto_renew: Specifies whether to enable auto-renewal. Unit: months. Valid values: `true` and `false`.
-        :param pulumi.Input[_builtins.int] auto_renew_period: The auto renew period. Valid values: `1`,`3`, `6`, `12`, `24`, `36`. **NOTE:** The attribute `auto_renew` is valid when the attribute is `true`.
+        :param pulumi.Input[_builtins.int] auto_renew_period: The auto renew period. Valid values: `1`,`3`, `6`, `12`, `24`, `36`.
+               
+               > **NOTE:** The attribute `auto_renew` is valid when the attribute is `true`.
         :param pulumi.Input[_builtins.int] data_disk_size: The size of the data disk. Unit: GB. Valid values: `0` to `16380`.
         :param pulumi.Input[_builtins.str] image_id: The ID of the image.  You can use the `simpleapplicationserver_get_images` to query the available images in the specified region. The value must be an integral multiple of 20.
         :param pulumi.Input[_builtins.str] instance_name: The name of the simple application server.
@@ -568,6 +594,8 @@ class Instance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] period: The period. Unit: months. Valid values: `1`,`3`, `6`, `12`, `24`, `36`.
         :param pulumi.Input[_builtins.str] plan_id: The ID of the plan. You can use the `simpleapplicationserver_get_server_plans`  to query all the plans provided by Simple Application Server in the specified region.
         :param pulumi.Input[_builtins.str] status: The status of the simple application server. Valid values: `Resetting`, `Running`, `Stopped`.
+               
+               > **NOTE:** `Upgrading` is an intermediate state during a plan upgrade, not a configurable target value. Changing only `status` does not initiate an upgrade; change `plan_id` to upgrade the instance plan.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -623,7 +651,9 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="autoRenewPeriod")
     def auto_renew_period(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The auto renew period. Valid values: `1`,`3`, `6`, `12`, `24`, `36`. **NOTE:** The attribute `auto_renew` is valid when the attribute is `true`.
+        The auto renew period. Valid values: `1`,`3`, `6`, `12`, `24`, `36`.
+
+        > **NOTE:** The attribute `auto_renew` is valid when the attribute is `true`.
         """
         return pulumi.get(self, "auto_renew_period")
 
@@ -688,6 +718,8 @@ class Instance(pulumi.CustomResource):
     def status(self) -> pulumi.Output[_builtins.str]:
         """
         The status of the simple application server. Valid values: `Resetting`, `Running`, `Stopped`.
+
+        > **NOTE:** `Upgrading` is an intermediate state during a plan upgrade, not a configurable target value. Changing only `status` does not initiate an upgrade; change `plan_id` to upgrade the instance plan.
         """
         return pulumi.get(self, "status")
 

@@ -7,9 +7,9 @@ import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
 /**
- * This data source provides Eflo Subnet available to the user.[What is Subnet](https://help.aliyun.com/document_detail/604977.html)
+ * This data source provides Eflo Subnet available to the user.[What is Subnet](https://www.alibabacloud.com/help/doc-detail/604977.html)
  *
- * > **NOTE:** Available in 1.204.0+
+ * > **NOTE:** Available since v1.204.0
  *
  * ## Example Usage
  *
@@ -49,6 +49,9 @@ export function getSubnets(args?: GetSubnetsArgs, opts?: pulumi.InvokeOptions): 
  * A collection of arguments for invoking getSubnets.
  */
 export interface GetSubnetsArgs {
+    /**
+     * A list of Subnet IDs.
+     */
     ids?: string[];
     /**
      * A regex string to filter results by Group Metric Rule name.
@@ -65,7 +68,7 @@ export interface GetSubnetsArgs {
      */
     resourceGroupId?: string;
     /**
-     * The status of the resource.
+     * The status of the resource. Valid values: `Available`, `Not Available`, `Executing`, `Deleting`.
      */
     status?: string;
     /**
@@ -79,8 +82,8 @@ export interface GetSubnetsArgs {
     /**
      * Eflo subnet usage type, optional value:
      * - General type is not filled in
-     * - OOB:OOB type
-     * - LB: LB type
+     * - `OOB`:OOB type
+     * - `LB`: LB type
      */
     type?: string;
     /**
@@ -101,52 +104,55 @@ export interface GetSubnetsResult {
      * The provider-assigned unique ID for this managed resource.
      */
     readonly id: string;
+    /**
+     * (List) A list of Subnet IDs.
+     */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of name of Subnets.
+     * (List) A list of name of Subnets.
      */
     readonly names: string[];
     readonly outputFile?: string;
     readonly pageNumber?: number;
     readonly pageSize?: number;
     /**
-     * Resource Group ID.
+     * (String) Resource Group ID.
      */
     readonly resourceGroupId?: string;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     readonly status?: string;
     /**
-     * The Eflo subnet ID.
+     * (String) The Eflo subnet ID.
      */
     readonly subnetId?: string;
     /**
-     * The Subnet name.
+     * (String) The Subnet name.
      */
     readonly subnetName?: string;
     /**
-     * A list of Subnet Entries. Each element contains the following attributes:
+     * A list of Subnet Entries.
      */
     readonly subnets: outputs.eflo.GetSubnetsSubnet[];
     /**
-     * Eflo subnet usage type.
+     * (String) Eflo subnet usage type.
      */
     readonly type?: string;
     /**
-     * Eflo VPD ID.
+     * (String) Eflo VPD ID.
      */
     readonly vpdId?: string;
     /**
-     * The zone ID of the resource.
+     * (String) The zone ID of the resource.
      */
     readonly zoneId?: string;
 }
 /**
- * This data source provides Eflo Subnet available to the user.[What is Subnet](https://help.aliyun.com/document_detail/604977.html)
+ * This data source provides Eflo Subnet available to the user.[What is Subnet](https://www.alibabacloud.com/help/doc-detail/604977.html)
  *
- * > **NOTE:** Available in 1.204.0+
+ * > **NOTE:** Available since v1.204.0
  *
  * ## Example Usage
  *
@@ -186,6 +192,9 @@ export function getSubnetsOutput(args?: GetSubnetsOutputArgs, opts?: pulumi.Invo
  * A collection of arguments for invoking getSubnets.
  */
 export interface GetSubnetsOutputArgs {
+    /**
+     * A list of Subnet IDs.
+     */
     ids?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * A regex string to filter results by Group Metric Rule name.
@@ -202,7 +211,7 @@ export interface GetSubnetsOutputArgs {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource.
+     * The status of the resource. Valid values: `Available`, `Not Available`, `Executing`, `Deleting`.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -216,8 +225,8 @@ export interface GetSubnetsOutputArgs {
     /**
      * Eflo subnet usage type, optional value:
      * - General type is not filled in
-     * - OOB:OOB type
-     * - LB: LB type
+     * - `OOB`:OOB type
+     * - `LB`: LB type
      */
     type?: pulumi.Input<string | undefined>;
     /**

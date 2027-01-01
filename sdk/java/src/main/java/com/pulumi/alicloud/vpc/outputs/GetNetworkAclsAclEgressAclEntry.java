@@ -11,74 +11,74 @@ import java.util.Objects;
 @CustomType
 public final class GetNetworkAclsAclEgressAclEntry {
     /**
-     * @return Give the description information of the direction rule.
+     * @return (String) Description of the entry direction rule.
      * 
      */
     private String description;
     /**
-     * @return The destination address segment.
+     * @return (String) The destination address segment.
      * 
      */
     private String destinationCidrIp;
     /**
-     * @return The name of the entry for the direction rule.
+     * @return (String) The name of the entry direction rule entry.
      * 
      */
     private String networkAclEntryName;
     /**
-     * @return The  authorization policy.
+     * @return (String) The authorization policy.
      * 
      */
     private String policy;
     /**
-     * @return Destination port range.
+     * @return (String) Source port range.
      * 
      */
     private String port;
     /**
-     * @return Transport  layer protocol.
+     * @return (String) Transport layer protocol.
      * 
      */
     private String protocol;
 
     private GetNetworkAclsAclEgressAclEntry() {}
     /**
-     * @return Give the description information of the direction rule.
+     * @return (String) Description of the entry direction rule.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The destination address segment.
+     * @return (String) The destination address segment.
      * 
      */
     public String destinationCidrIp() {
         return this.destinationCidrIp;
     }
     /**
-     * @return The name of the entry for the direction rule.
+     * @return (String) The name of the entry direction rule entry.
      * 
      */
     public String networkAclEntryName() {
         return this.networkAclEntryName;
     }
     /**
-     * @return The  authorization policy.
+     * @return (String) The authorization policy.
      * 
      */
     public String policy() {
         return this.policy;
     }
     /**
-     * @return Destination port range.
+     * @return (String) Source port range.
      * 
      */
     public String port() {
         return this.port;
     }
     /**
-     * @return Transport  layer protocol.
+     * @return (String) Transport layer protocol.
      * 
      */
     public String protocol() {

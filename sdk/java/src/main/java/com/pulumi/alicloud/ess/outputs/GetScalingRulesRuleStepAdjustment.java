@@ -12,38 +12,38 @@ import java.util.Objects;
 @CustomType
 public final class GetScalingRulesRuleStepAdjustment {
     /**
-     * @return (Available since v1.250.0) The lower limit of each step adjustment. Valid values: -9.999999E18 to 9.999999E18.
+     * @return (String, Available since v1.250.0) The lower limit of each step adjustment. Valid values: `-9.999999E18` to `9.999999E18`.
      * 
      */
     private String metricIntervalLowerBound;
     /**
-     * @return (Available since v1.250.0) The upper limit of each step adjustment. Valid values: -9.999999E18 to 9.999999E18.
+     * @return (String, Available since v1.250.0) The upper limit of each step adjustment. Valid values: `-9.999999E18` to `9.999999E18`.
      * 
      */
     private String metricIntervalUpperBound;
     /**
-     * @return (Available since v1.250.0) The number of instances that are scaled in each step adjustment.
+     * @return (Int, Available since v1.250.0) The number of instances that are scaled in each step adjustment.
      * 
      */
     private Integer scalingAdjustment;
 
     private GetScalingRulesRuleStepAdjustment() {}
     /**
-     * @return (Available since v1.250.0) The lower limit of each step adjustment. Valid values: -9.999999E18 to 9.999999E18.
+     * @return (String, Available since v1.250.0) The lower limit of each step adjustment. Valid values: `-9.999999E18` to `9.999999E18`.
      * 
      */
     public String metricIntervalLowerBound() {
         return this.metricIntervalLowerBound;
     }
     /**
-     * @return (Available since v1.250.0) The upper limit of each step adjustment. Valid values: -9.999999E18 to 9.999999E18.
+     * @return (String, Available since v1.250.0) The upper limit of each step adjustment. Valid values: `-9.999999E18` to `9.999999E18`.
      * 
      */
     public String metricIntervalUpperBound() {
         return this.metricIntervalUpperBound;
     }
     /**
-     * @return (Available since v1.250.0) The number of instances that are scaled in each step adjustment.
+     * @return (Int, Available since v1.250.0) The number of instances that are scaled in each step adjustment.
      * 
      */
     public Integer scalingAdjustment() {

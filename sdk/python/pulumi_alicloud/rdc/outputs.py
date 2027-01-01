@@ -25,9 +25,9 @@ class GetOrganizationsOrganizationResult(dict):
                  organization_id: _builtins.str,
                  organization_name: _builtins.str):
         """
-        :param _builtins.str id: The ID of the Organization.
-        :param _builtins.str organization_id: The first ID of the resource.
-        :param _builtins.str organization_name: Company name.
+        :param _builtins.str id: (String) The ID of the Organization.
+        :param _builtins.str organization_id: (String) The first ID of the resource.
+        :param _builtins.str organization_name: (String) Company name.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "organization_id", organization_id)
@@ -37,7 +37,7 @@ class GetOrganizationsOrganizationResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Organization.
+        (String) The ID of the Organization.
         """
         return pulumi.get(self, "id")
 
@@ -45,7 +45,7 @@ class GetOrganizationsOrganizationResult(dict):
     @pulumi.getter(name="organizationId")
     def organization_id(self) -> _builtins.str:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "organization_id")
 
@@ -53,7 +53,7 @@ class GetOrganizationsOrganizationResult(dict):
     @pulumi.getter(name="organizationName")
     def organization_name(self) -> _builtins.str:
         """
-        Company name.
+        (String) Company name.
         """
         return pulumi.get(self, "organization_name")
 

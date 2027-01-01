@@ -16,6 +16,8 @@ namespace Pulumi.AliCloud.Ros
     /// 
     /// &gt; **NOTE:** Available since v1.105.0.
     /// 
+    /// &gt; **NOTE:** One of the input parameters `TemplateBody`, `TemplateUrl` should be specified.
+    /// 
     /// ## Example Usage
     /// 
     /// Basic Usage
@@ -61,13 +63,13 @@ namespace Pulumi.AliCloud.Ros
     public partial class ChangeSet : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The name of the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+        /// The name of the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.
         /// </summary>
         [Output("changeSetName")]
         public Output<string> ChangeSetName { get; private set; } = null!;
 
         /// <summary>
-        /// The type of the change set. Valid values:  CREATE: creates a change set for a new stack. UPDATE: creates a change set for an existing stack. IMPORT: creates a change set for a new stack or an existing stack to import non-ROS-managed resources. If you create a change set for a new stack, ROS creates a stack that has a unique stack ID. The stack is in the REVIEW_IN_PROGRESS state until you execute the change set.  You cannot use the UPDATE type to create a change set for a new stack or the CREATE type to create a change set for an existing stack.
+        /// The type of the change set. Valid values:  `CREATE`: creates a change set for a new stack. UPDATE: creates a change set for an existing stack. IMPORT: creates a change set for a new stack or an existing stack to import non-ROS-managed resources. If you create a change set for a new stack, ROS creates a stack that has a unique stack ID. The stack is in the REVIEW_IN_PROGRESS state until you execute the change set.  You cannot use the UPDATE type to create a change set for a new stack or the CREATE type to create a change set for an existing stack. Default Value: `UPDATE`.
         /// </summary>
         [Output("changeSetType")]
         public Output<string?> ChangeSetType { get; private set; } = null!;
@@ -79,7 +81,7 @@ namespace Pulumi.AliCloud.Ros
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies whether to disable rollback on stack creation failure. Default value: false.  Valid values:  true: disables rollback on stack creation failure. false: enables rollback on stack creation failure. Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
+        /// Specifies whether to disable rollback on stack creation failure. Default value: `False`.  Valid values:  `True`: disables rollback on stack creation failure. false: enables rollback on stack creation failure. Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
         /// </summary>
         [Output("disableRollback")]
         public Output<bool?> DisableRollback { get; private set; } = null!;
@@ -91,7 +93,7 @@ namespace Pulumi.AliCloud.Ros
         public Output<ImmutableArray<string>> NotificationUrls { get; private set; } = null!;
 
         /// <summary>
-        /// Parameters.
+        /// Parameters. See `Parameters` below.
         /// </summary>
         [Output("parameters")]
         public Output<ImmutableArray<Outputs.ChangeSetParameter>> Parameters { get; private set; } = null!;
@@ -103,7 +105,7 @@ namespace Pulumi.AliCloud.Ros
         public Output<string?> RamRoleName { get; private set; } = null!;
 
         /// <summary>
-        /// The replacement option.
+        /// Specifies whether to allow replacement updates. Valid values: `Enabled`: allows replacement updates. `Disabled`: disallows replacement updates. Default value: `Disabled`. Note Modification updates take precedence over replacement updates. This parameter takes effect only when ChangeSetType is set to UPDATE.
         /// </summary>
         [Output("replacementOption")]
         public Output<string?> ReplacementOption { get; private set; } = null!;
@@ -115,19 +117,19 @@ namespace Pulumi.AliCloud.Ros
         public Output<string> StackId { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the stack for which you want to create the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.  Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
+        /// The name of the stack for which you want to create the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.  Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
         /// </summary>
         [Output("stackName")]
         public Output<string?> StackName { get; private set; } = null!;
 
         /// <summary>
-        /// The stack policy body.
+        /// The stack policy body, as a JSON string of 1 to 16,384 bytes. The policy contains a `Statement` array whose elements support `Effect` (for example `Allow`), `Action` (for example `Update:*`), `Resource` (logical resource IDs or `*`) and `Principal` (for example `*`). For example: `{"Statement":[{"Effect":"Allow","Action":"Update:*","Principal":"*","Resource":"*"}]}`.
         /// </summary>
         [Output("stackPolicyBody")]
         public Output<string?> StackPolicyBody { get; private set; } = null!;
 
         /// <summary>
-        /// The stack policy during update body.
+        /// The temporary stack policy that overrides the current stack policy during a stack update, as a JSON string of 1 to 16,384 bytes. It uses the same `Statement` structure as `StackPolicyBody`, with `Effect`, `Action`, `Resource` and `Principal` fields. This parameter takes effect only when the change set type is `UPDATE`. For example: `{"Statement":[{"Effect":"Allow","Action":"Update:*","Principal":"*","Resource":"*"}]}`.
         /// </summary>
         [Output("stackPolicyDuringUpdateBody")]
         public Output<string?> StackPolicyDuringUpdateBody { get; private set; } = null!;
@@ -145,7 +147,7 @@ namespace Pulumi.AliCloud.Ros
         public Output<string?> StackPolicyUrl { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the change set.
+        /// (String) The status of the change set.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -221,13 +223,13 @@ namespace Pulumi.AliCloud.Ros
     public sealed class ChangeSetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The name of the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+        /// The name of the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.
         /// </summary>
         [Input("changeSetName", required: true)]
         public Input<string> ChangeSetName { get; set; } = null!;
 
         /// <summary>
-        /// The type of the change set. Valid values:  CREATE: creates a change set for a new stack. UPDATE: creates a change set for an existing stack. IMPORT: creates a change set for a new stack or an existing stack to import non-ROS-managed resources. If you create a change set for a new stack, ROS creates a stack that has a unique stack ID. The stack is in the REVIEW_IN_PROGRESS state until you execute the change set.  You cannot use the UPDATE type to create a change set for a new stack or the CREATE type to create a change set for an existing stack.
+        /// The type of the change set. Valid values:  `CREATE`: creates a change set for a new stack. UPDATE: creates a change set for an existing stack. IMPORT: creates a change set for a new stack or an existing stack to import non-ROS-managed resources. If you create a change set for a new stack, ROS creates a stack that has a unique stack ID. The stack is in the REVIEW_IN_PROGRESS state until you execute the change set.  You cannot use the UPDATE type to create a change set for a new stack or the CREATE type to create a change set for an existing stack. Default Value: `UPDATE`.
         /// </summary>
         [Input("changeSetType")]
         public Input<string>? ChangeSetType { get; set; }
@@ -239,7 +241,7 @@ namespace Pulumi.AliCloud.Ros
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// Specifies whether to disable rollback on stack creation failure. Default value: false.  Valid values:  true: disables rollback on stack creation failure. false: enables rollback on stack creation failure. Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
+        /// Specifies whether to disable rollback on stack creation failure. Default value: `False`.  Valid values:  `True`: disables rollback on stack creation failure. false: enables rollback on stack creation failure. Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
         /// </summary>
         [Input("disableRollback")]
         public Input<bool>? DisableRollback { get; set; }
@@ -260,7 +262,7 @@ namespace Pulumi.AliCloud.Ros
         private InputList<Inputs.ChangeSetParameterArgs>? _parameters;
 
         /// <summary>
-        /// Parameters.
+        /// Parameters. See `Parameters` below.
         /// </summary>
         public InputList<Inputs.ChangeSetParameterArgs> Parameters
         {
@@ -275,7 +277,7 @@ namespace Pulumi.AliCloud.Ros
         public Input<string>? RamRoleName { get; set; }
 
         /// <summary>
-        /// The replacement option.
+        /// Specifies whether to allow replacement updates. Valid values: `Enabled`: allows replacement updates. `Disabled`: disallows replacement updates. Default value: `Disabled`. Note Modification updates take precedence over replacement updates. This parameter takes effect only when ChangeSetType is set to UPDATE.
         /// </summary>
         [Input("replacementOption")]
         public Input<string>? ReplacementOption { get; set; }
@@ -287,19 +289,19 @@ namespace Pulumi.AliCloud.Ros
         public Input<string>? StackId { get; set; }
 
         /// <summary>
-        /// The name of the stack for which you want to create the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.  Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
+        /// The name of the stack for which you want to create the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.  Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
         /// </summary>
         [Input("stackName")]
         public Input<string>? StackName { get; set; }
 
         /// <summary>
-        /// The stack policy body.
+        /// The stack policy body, as a JSON string of 1 to 16,384 bytes. The policy contains a `Statement` array whose elements support `Effect` (for example `Allow`), `Action` (for example `Update:*`), `Resource` (logical resource IDs or `*`) and `Principal` (for example `*`). For example: `{"Statement":[{"Effect":"Allow","Action":"Update:*","Principal":"*","Resource":"*"}]}`.
         /// </summary>
         [Input("stackPolicyBody")]
         public Input<string>? StackPolicyBody { get; set; }
 
         /// <summary>
-        /// The stack policy during update body.
+        /// The temporary stack policy that overrides the current stack policy during a stack update, as a JSON string of 1 to 16,384 bytes. It uses the same `Statement` structure as `StackPolicyBody`, with `Effect`, `Action`, `Resource` and `Principal` fields. This parameter takes effect only when the change set type is `UPDATE`. For example: `{"Statement":[{"Effect":"Allow","Action":"Update:*","Principal":"*","Resource":"*"}]}`.
         /// </summary>
         [Input("stackPolicyDuringUpdateBody")]
         public Input<string>? StackPolicyDuringUpdateBody { get; set; }
@@ -349,13 +351,13 @@ namespace Pulumi.AliCloud.Ros
     public sealed class ChangeSetState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The name of the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+        /// The name of the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.
         /// </summary>
         [Input("changeSetName")]
         public Input<string>? ChangeSetName { get; set; }
 
         /// <summary>
-        /// The type of the change set. Valid values:  CREATE: creates a change set for a new stack. UPDATE: creates a change set for an existing stack. IMPORT: creates a change set for a new stack or an existing stack to import non-ROS-managed resources. If you create a change set for a new stack, ROS creates a stack that has a unique stack ID. The stack is in the REVIEW_IN_PROGRESS state until you execute the change set.  You cannot use the UPDATE type to create a change set for a new stack or the CREATE type to create a change set for an existing stack.
+        /// The type of the change set. Valid values:  `CREATE`: creates a change set for a new stack. UPDATE: creates a change set for an existing stack. IMPORT: creates a change set for a new stack or an existing stack to import non-ROS-managed resources. If you create a change set for a new stack, ROS creates a stack that has a unique stack ID. The stack is in the REVIEW_IN_PROGRESS state until you execute the change set.  You cannot use the UPDATE type to create a change set for a new stack or the CREATE type to create a change set for an existing stack. Default Value: `UPDATE`.
         /// </summary>
         [Input("changeSetType")]
         public Input<string>? ChangeSetType { get; set; }
@@ -367,7 +369,7 @@ namespace Pulumi.AliCloud.Ros
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// Specifies whether to disable rollback on stack creation failure. Default value: false.  Valid values:  true: disables rollback on stack creation failure. false: enables rollback on stack creation failure. Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
+        /// Specifies whether to disable rollback on stack creation failure. Default value: `False`.  Valid values:  `True`: disables rollback on stack creation failure. false: enables rollback on stack creation failure. Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
         /// </summary>
         [Input("disableRollback")]
         public Input<bool>? DisableRollback { get; set; }
@@ -388,7 +390,7 @@ namespace Pulumi.AliCloud.Ros
         private InputList<Inputs.ChangeSetParameterGetArgs>? _parameters;
 
         /// <summary>
-        /// Parameters.
+        /// Parameters. See `Parameters` below.
         /// </summary>
         public InputList<Inputs.ChangeSetParameterGetArgs> Parameters
         {
@@ -403,7 +405,7 @@ namespace Pulumi.AliCloud.Ros
         public Input<string>? RamRoleName { get; set; }
 
         /// <summary>
-        /// The replacement option.
+        /// Specifies whether to allow replacement updates. Valid values: `Enabled`: allows replacement updates. `Disabled`: disallows replacement updates. Default value: `Disabled`. Note Modification updates take precedence over replacement updates. This parameter takes effect only when ChangeSetType is set to UPDATE.
         /// </summary>
         [Input("replacementOption")]
         public Input<string>? ReplacementOption { get; set; }
@@ -415,19 +417,19 @@ namespace Pulumi.AliCloud.Ros
         public Input<string>? StackId { get; set; }
 
         /// <summary>
-        /// The name of the stack for which you want to create the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.  Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
+        /// The name of the stack for which you want to create the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.  Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
         /// </summary>
         [Input("stackName")]
         public Input<string>? StackName { get; set; }
 
         /// <summary>
-        /// The stack policy body.
+        /// The stack policy body, as a JSON string of 1 to 16,384 bytes. The policy contains a `Statement` array whose elements support `Effect` (for example `Allow`), `Action` (for example `Update:*`), `Resource` (logical resource IDs or `*`) and `Principal` (for example `*`). For example: `{"Statement":[{"Effect":"Allow","Action":"Update:*","Principal":"*","Resource":"*"}]}`.
         /// </summary>
         [Input("stackPolicyBody")]
         public Input<string>? StackPolicyBody { get; set; }
 
         /// <summary>
-        /// The stack policy during update body.
+        /// The temporary stack policy that overrides the current stack policy during a stack update, as a JSON string of 1 to 16,384 bytes. It uses the same `Statement` structure as `StackPolicyBody`, with `Effect`, `Action`, `Resource` and `Principal` fields. This parameter takes effect only when the change set type is `UPDATE`. For example: `{"Statement":[{"Effect":"Allow","Action":"Update:*","Principal":"*","Resource":"*"}]}`.
         /// </summary>
         [Input("stackPolicyDuringUpdateBody")]
         public Input<string>? StackPolicyDuringUpdateBody { get; set; }
@@ -445,7 +447,7 @@ namespace Pulumi.AliCloud.Ros
         public Input<string>? StackPolicyUrl { get; set; }
 
         /// <summary>
-        /// The status of the change set.
+        /// (String) The status of the change set.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

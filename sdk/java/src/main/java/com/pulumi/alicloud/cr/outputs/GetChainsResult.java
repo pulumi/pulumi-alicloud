@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetChainsResult {
     /**
-     * @return A list of Cr Chains. Each element contains the following attributes:
+     * @return A list of Cr Chains.
      * 
      */
     private List<GetChainsChain> chains;
@@ -27,18 +27,18 @@ public final class GetChainsResult {
      */
     private String id;
     /**
-     * @return A list of Chain IDs.
+     * @return (Optional, List) A list of Chain IDs.
      * 
      */
     private List<String> ids;
     /**
-     * @return The ID of CR Enterprise Edition instance.
+     * @return (String) The ID of CR Enterprise Edition instance.
      * 
      */
     private String instanceId;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Chain names.
+     * @return (List) A list of Chain names.
      * 
      */
     private List<String> names;
@@ -48,7 +48,7 @@ public final class GetChainsResult {
 
     private GetChainsResult() {}
     /**
-     * @return A list of Cr Chains. Each element contains the following attributes:
+     * @return A list of Cr Chains.
      * 
      */
     public List<GetChainsChain> chains() {
@@ -65,14 +65,14 @@ public final class GetChainsResult {
         return this.id;
     }
     /**
-     * @return A list of Chain IDs.
+     * @return (Optional, List) A list of Chain IDs.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return The ID of CR Enterprise Edition instance.
+     * @return (String) The ID of CR Enterprise Edition instance.
      * 
      */
     public String instanceId() {
@@ -82,7 +82,7 @@ public final class GetChainsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Chain names.
+     * @return (List) A list of Chain names.
      * 
      */
     public List<String> names() {

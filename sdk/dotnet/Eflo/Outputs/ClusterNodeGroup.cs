@@ -14,9 +14,21 @@ namespace Pulumi.AliCloud.Eflo.Outputs
     public sealed class ClusterNodeGroup
     {
         /// <summary>
+        /// Whether to enable file system mounting.
+        /// </summary>
+        public readonly bool? FileSystemMountEnabled;
+        /// <summary>
         /// System Image ID
         /// </summary>
         public readonly string? ImageId;
+        /// <summary>
+        /// The name of the key pair.
+        /// </summary>
+        public readonly string? KeyPairName;
+        /// <summary>
+        /// Login Password
+        /// </summary>
+        public readonly string? LoginPassword;
         /// <summary>
         /// Model
         /// </summary>
@@ -34,9 +46,21 @@ namespace Pulumi.AliCloud.Eflo.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.ClusterNodeGroupNode> Nodes;
         /// <summary>
+        /// The RAM role name of the node.
+        /// </summary>
+        public readonly string? RamRoleName;
+        /// <summary>
+        /// System disk configuration. See `SystemDisk` below.
+        /// </summary>
+        public readonly Outputs.ClusterNodeGroupSystemDisk? SystemDisk;
+        /// <summary>
         /// Instance custom data. It needs to be encoded in Base64 mode, and the original data is at most 16KB.
         /// </summary>
         public readonly string? UserData;
+        /// <summary>
+        /// Whether to enable GPU splitting.
+        /// </summary>
+        public readonly bool? VirtualGpuEnabled;
         /// <summary>
         /// Zone ID
         /// </summary>
@@ -44,7 +68,13 @@ namespace Pulumi.AliCloud.Eflo.Outputs
 
         [OutputConstructor]
         private ClusterNodeGroup(
+            bool? fileSystemMountEnabled,
+
             string? imageId,
+
+            string? keyPairName,
+
+            string? loginPassword,
 
             string? machineType,
 
@@ -54,16 +84,28 @@ namespace Pulumi.AliCloud.Eflo.Outputs
 
             ImmutableArray<Outputs.ClusterNodeGroupNode> nodes,
 
+            string? ramRoleName,
+
+            Outputs.ClusterNodeGroupSystemDisk? systemDisk,
+
             string? userData,
+
+            bool? virtualGpuEnabled,
 
             string? zoneId)
         {
+            FileSystemMountEnabled = fileSystemMountEnabled;
             ImageId = imageId;
+            KeyPairName = keyPairName;
+            LoginPassword = loginPassword;
             MachineType = machineType;
             NodeGroupDescription = nodeGroupDescription;
             NodeGroupName = nodeGroupName;
             Nodes = nodes;
+            RamRoleName = ramRoleName;
+            SystemDisk = systemDisk;
             UserData = userData;
+            VirtualGpuEnabled = virtualGpuEnabled;
             ZoneId = zoneId;
         }
     }

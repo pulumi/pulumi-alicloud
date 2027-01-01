@@ -15,12 +15,12 @@ import java.util.Objects;
 @CustomType
 public final class GetAiModelProvidersProvider {
     /**
-     * @return A list of AI service summaries currently bound to this model vendor. Each element contains the following attributes:
+     * @return A list of AI service summaries currently bound to this model vendor.
      * 
      */
     private List<GetAiModelProvidersProviderBoundService> boundServices;
     /**
-     * @return Model supplier presentation name.
+     * @return (String) Model supplier presentation name.
      * 
      */
     private String displayName;
@@ -30,51 +30,51 @@ public final class GetAiModelProvidersProvider {
      */
     private String gatewayId;
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     private String id;
     /**
-     * @return A list of model cards currently associated with the model supplier. Each element contains the following attributes:
+     * @return A list of model cards currently associated with the model supplier.
      * 
      */
     private List<GetAiModelProvidersProviderModelCard> modelCards;
     /**
-     * @return The number of model cards currently associated with the model supplier.
+     * @return (Int) The number of model cards currently associated with the model supplier.
      * 
      */
     private Integer modelCount;
     /**
-     * @return The model provider identifier.
+     * @return (String) The model provider identifier.
      * 
      */
     private String modelProvider;
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     private String modelProviderId;
     /**
-     * @return The model source.
+     * @return (String) The model source.
      * 
      */
     private String source;
     /**
-     * @return The last update time of the model card.
+     * @return (String) The last update time of the model card.
      * 
      */
     private String updateTime;
 
     private GetAiModelProvidersProvider() {}
     /**
-     * @return A list of AI service summaries currently bound to this model vendor. Each element contains the following attributes:
+     * @return A list of AI service summaries currently bound to this model vendor.
      * 
      */
     public List<GetAiModelProvidersProviderBoundService> boundServices() {
         return this.boundServices;
     }
     /**
-     * @return Model supplier presentation name.
+     * @return (String) Model supplier presentation name.
      * 
      */
     public String displayName() {
@@ -88,49 +88,49 @@ public final class GetAiModelProvidersProvider {
         return this.gatewayId;
     }
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return A list of model cards currently associated with the model supplier. Each element contains the following attributes:
+     * @return A list of model cards currently associated with the model supplier.
      * 
      */
     public List<GetAiModelProvidersProviderModelCard> modelCards() {
         return this.modelCards;
     }
     /**
-     * @return The number of model cards currently associated with the model supplier.
+     * @return (Int) The number of model cards currently associated with the model supplier.
      * 
      */
     public Integer modelCount() {
         return this.modelCount;
     }
     /**
-     * @return The model provider identifier.
+     * @return (String) The model provider identifier.
      * 
      */
     public String modelProvider() {
         return this.modelProvider;
     }
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public String modelProviderId() {
         return this.modelProviderId;
     }
     /**
-     * @return The model source.
+     * @return (String) The model source.
      * 
      */
     public String source() {
         return this.source;
     }
     /**
-     * @return The last update time of the model card.
+     * @return (String) The last update time of the model card.
      * 
      */
     public String updateTime() {

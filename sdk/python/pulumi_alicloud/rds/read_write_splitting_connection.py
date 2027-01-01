@@ -30,10 +30,10 @@ class ReadWriteSplittingConnectionArgs:
 
         :param pulumi.Input[_builtins.str] distribution_type: Read weight distribution mode. Values are as follows: `Standard` indicates automatic weight distribution based on types, `Custom` indicates custom weight distribution.
         :param pulumi.Input[_builtins.str] instance_id: The Id of instance that can run database.
-        :param pulumi.Input[_builtins.str] connection_prefix: Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to <instance_id> + 'rw'.
-        :param pulumi.Input[_builtins.int] max_delay_time: Delay threshold, in seconds. The value range is 0 to 7200. Default to 30. Read requests are not routed to the read-only instances with a delay greater than the threshold.
-        :param pulumi.Input[_builtins.int] port: Intranet connection port. Valid value: [3001-3999]. Default to 3306.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] weight: Read weight distribution. Read weights increase at a step of 100 up to 10,000. Enter weights in the following format: {"Instanceid":"Weight","Instanceid":"Weight"}. This parameter must be set when distribution_type is set to Custom.
+        :param pulumi.Input[_builtins.str] connection_prefix: Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to `<instance_id>` + `rw`.
+        :param pulumi.Input[_builtins.int] max_delay_time: Delay threshold, in seconds. The value range is 0 to 7200. Default to `30`. Read requests are not routed to the read-only instances with a delay greater than the threshold.
+        :param pulumi.Input[_builtins.int] port: Intranet connection port. Valid value: `3001-3999`. Default to `3306`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] weight: Read weight distribution. Read weights increase at a step of 100 up to 10,000. Enter weights in the following format: {"Instanceid":"Weight","Instanceid":"Weight"}. This parameter must be set when `distribution_type` is set to Custom.
         """
         pulumi.set(__self__, "distribution_type", distribution_type)
         pulumi.set(__self__, "instance_id", instance_id)
@@ -74,7 +74,7 @@ class ReadWriteSplittingConnectionArgs:
     @pulumi.getter(name="connectionPrefix")
     def connection_prefix(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to <instance_id> + 'rw'.
+        Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to `<instance_id>` + `rw`.
         """
         return pulumi.get(self, "connection_prefix")
 
@@ -86,7 +86,7 @@ class ReadWriteSplittingConnectionArgs:
     @pulumi.getter(name="maxDelayTime")
     def max_delay_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Delay threshold, in seconds. The value range is 0 to 7200. Default to 30. Read requests are not routed to the read-only instances with a delay greater than the threshold.
+        Delay threshold, in seconds. The value range is 0 to 7200. Default to `30`. Read requests are not routed to the read-only instances with a delay greater than the threshold.
         """
         return pulumi.get(self, "max_delay_time")
 
@@ -98,7 +98,7 @@ class ReadWriteSplittingConnectionArgs:
     @pulumi.getter
     def port(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Intranet connection port. Valid value: [3001-3999]. Default to 3306.
+        Intranet connection port. Valid value: `3001-3999`. Default to `3306`.
         """
         return pulumi.get(self, "port")
 
@@ -110,7 +110,7 @@ class ReadWriteSplittingConnectionArgs:
     @pulumi.getter
     def weight(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        Read weight distribution. Read weights increase at a step of 100 up to 10,000. Enter weights in the following format: {"Instanceid":"Weight","Instanceid":"Weight"}. This parameter must be set when distribution_type is set to Custom.
+        Read weight distribution. Read weights increase at a step of 100 up to 10,000. Enter weights in the following format: {"Instanceid":"Weight","Instanceid":"Weight"}. This parameter must be set when `distribution_type` is set to Custom.
         """
         return pulumi.get(self, "weight")
 
@@ -132,13 +132,13 @@ class _ReadWriteSplittingConnectionState:
         """
         Input properties used for looking up and filtering ReadWriteSplittingConnection resources.
 
-        :param pulumi.Input[_builtins.str] connection_prefix: Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to <instance_id> + 'rw'.
-        :param pulumi.Input[_builtins.str] connection_string: Connection instance string.
+        :param pulumi.Input[_builtins.str] connection_prefix: Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to `<instance_id>` + `rw`.
+        :param pulumi.Input[_builtins.str] connection_string: (String) Connection instance string.
         :param pulumi.Input[_builtins.str] distribution_type: Read weight distribution mode. Values are as follows: `Standard` indicates automatic weight distribution based on types, `Custom` indicates custom weight distribution.
         :param pulumi.Input[_builtins.str] instance_id: The Id of instance that can run database.
-        :param pulumi.Input[_builtins.int] max_delay_time: Delay threshold, in seconds. The value range is 0 to 7200. Default to 30. Read requests are not routed to the read-only instances with a delay greater than the threshold.
-        :param pulumi.Input[_builtins.int] port: Intranet connection port. Valid value: [3001-3999]. Default to 3306.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] weight: Read weight distribution. Read weights increase at a step of 100 up to 10,000. Enter weights in the following format: {"Instanceid":"Weight","Instanceid":"Weight"}. This parameter must be set when distribution_type is set to Custom.
+        :param pulumi.Input[_builtins.int] max_delay_time: Delay threshold, in seconds. The value range is 0 to 7200. Default to `30`. Read requests are not routed to the read-only instances with a delay greater than the threshold.
+        :param pulumi.Input[_builtins.int] port: Intranet connection port. Valid value: `3001-3999`. Default to `3306`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] weight: Read weight distribution. Read weights increase at a step of 100 up to 10,000. Enter weights in the following format: {"Instanceid":"Weight","Instanceid":"Weight"}. This parameter must be set when `distribution_type` is set to Custom.
         """
         if connection_prefix is not None:
             pulumi.set(__self__, "connection_prefix", connection_prefix)
@@ -159,7 +159,7 @@ class _ReadWriteSplittingConnectionState:
     @pulumi.getter(name="connectionPrefix")
     def connection_prefix(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to <instance_id> + 'rw'.
+        Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to `<instance_id>` + `rw`.
         """
         return pulumi.get(self, "connection_prefix")
 
@@ -171,7 +171,7 @@ class _ReadWriteSplittingConnectionState:
     @pulumi.getter(name="connectionString")
     def connection_string(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Connection instance string.
+        (String) Connection instance string.
         """
         return pulumi.get(self, "connection_string")
 
@@ -207,7 +207,7 @@ class _ReadWriteSplittingConnectionState:
     @pulumi.getter(name="maxDelayTime")
     def max_delay_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Delay threshold, in seconds. The value range is 0 to 7200. Default to 30. Read requests are not routed to the read-only instances with a delay greater than the threshold.
+        Delay threshold, in seconds. The value range is 0 to 7200. Default to `30`. Read requests are not routed to the read-only instances with a delay greater than the threshold.
         """
         return pulumi.get(self, "max_delay_time")
 
@@ -219,7 +219,7 @@ class _ReadWriteSplittingConnectionState:
     @pulumi.getter
     def port(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Intranet connection port. Valid value: [3001-3999]. Default to 3306.
+        Intranet connection port. Valid value: `3001-3999`. Default to `3306`.
         """
         return pulumi.get(self, "port")
 
@@ -231,7 +231,7 @@ class _ReadWriteSplittingConnectionState:
     @pulumi.getter
     def weight(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        Read weight distribution. Read weights increase at a step of 100 up to 10,000. Enter weights in the following format: {"Instanceid":"Weight","Instanceid":"Weight"}. This parameter must be set when distribution_type is set to Custom.
+        Read weight distribution. Read weights increase at a step of 100 up to 10,000. Enter weights in the following format: {"Instanceid":"Weight","Instanceid":"Weight"}. This parameter must be set when `distribution_type` is set to Custom.
         """
         return pulumi.get(self, "weight")
 
@@ -330,12 +330,12 @@ class ReadWriteSplittingConnection(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] connection_prefix: Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to <instance_id> + 'rw'.
+        :param pulumi.Input[_builtins.str] connection_prefix: Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to `<instance_id>` + `rw`.
         :param pulumi.Input[_builtins.str] distribution_type: Read weight distribution mode. Values are as follows: `Standard` indicates automatic weight distribution based on types, `Custom` indicates custom weight distribution.
         :param pulumi.Input[_builtins.str] instance_id: The Id of instance that can run database.
-        :param pulumi.Input[_builtins.int] max_delay_time: Delay threshold, in seconds. The value range is 0 to 7200. Default to 30. Read requests are not routed to the read-only instances with a delay greater than the threshold.
-        :param pulumi.Input[_builtins.int] port: Intranet connection port. Valid value: [3001-3999]. Default to 3306.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] weight: Read weight distribution. Read weights increase at a step of 100 up to 10,000. Enter weights in the following format: {"Instanceid":"Weight","Instanceid":"Weight"}. This parameter must be set when distribution_type is set to Custom.
+        :param pulumi.Input[_builtins.int] max_delay_time: Delay threshold, in seconds. The value range is 0 to 7200. Default to `30`. Read requests are not routed to the read-only instances with a delay greater than the threshold.
+        :param pulumi.Input[_builtins.int] port: Intranet connection port. Valid value: `3001-3999`. Default to `3306`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] weight: Read weight distribution. Read weights increase at a step of 100 up to 10,000. Enter weights in the following format: {"Instanceid":"Weight","Instanceid":"Weight"}. This parameter must be set when `distribution_type` is set to Custom.
         """
         ...
     @overload
@@ -483,13 +483,13 @@ class ReadWriteSplittingConnection(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] connection_prefix: Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to <instance_id> + 'rw'.
-        :param pulumi.Input[_builtins.str] connection_string: Connection instance string.
+        :param pulumi.Input[_builtins.str] connection_prefix: Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to `<instance_id>` + `rw`.
+        :param pulumi.Input[_builtins.str] connection_string: (String) Connection instance string.
         :param pulumi.Input[_builtins.str] distribution_type: Read weight distribution mode. Values are as follows: `Standard` indicates automatic weight distribution based on types, `Custom` indicates custom weight distribution.
         :param pulumi.Input[_builtins.str] instance_id: The Id of instance that can run database.
-        :param pulumi.Input[_builtins.int] max_delay_time: Delay threshold, in seconds. The value range is 0 to 7200. Default to 30. Read requests are not routed to the read-only instances with a delay greater than the threshold.
-        :param pulumi.Input[_builtins.int] port: Intranet connection port. Valid value: [3001-3999]. Default to 3306.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] weight: Read weight distribution. Read weights increase at a step of 100 up to 10,000. Enter weights in the following format: {"Instanceid":"Weight","Instanceid":"Weight"}. This parameter must be set when distribution_type is set to Custom.
+        :param pulumi.Input[_builtins.int] max_delay_time: Delay threshold, in seconds. The value range is 0 to 7200. Default to `30`. Read requests are not routed to the read-only instances with a delay greater than the threshold.
+        :param pulumi.Input[_builtins.int] port: Intranet connection port. Valid value: `3001-3999`. Default to `3306`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] weight: Read weight distribution. Read weights increase at a step of 100 up to 10,000. Enter weights in the following format: {"Instanceid":"Weight","Instanceid":"Weight"}. This parameter must be set when `distribution_type` is set to Custom.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -528,7 +528,7 @@ class ReadWriteSplittingConnection(pulumi.CustomResource):
     @pulumi.getter(name="connectionPrefix")
     def connection_prefix(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to <instance_id> + 'rw'.
+        Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to `<instance_id>` + `rw`.
         """
         return pulumi.get(self, "connection_prefix")
 
@@ -536,7 +536,7 @@ class ReadWriteSplittingConnection(pulumi.CustomResource):
     @pulumi.getter(name="connectionString")
     def connection_string(self) -> pulumi.Output[_builtins.str]:
         """
-        Connection instance string.
+        (String) Connection instance string.
         """
         return pulumi.get(self, "connection_string")
 
@@ -560,7 +560,7 @@ class ReadWriteSplittingConnection(pulumi.CustomResource):
     @pulumi.getter(name="maxDelayTime")
     def max_delay_time(self) -> pulumi.Output[_builtins.int]:
         """
-        Delay threshold, in seconds. The value range is 0 to 7200. Default to 30. Read requests are not routed to the read-only instances with a delay greater than the threshold.
+        Delay threshold, in seconds. The value range is 0 to 7200. Default to `30`. Read requests are not routed to the read-only instances with a delay greater than the threshold.
         """
         return pulumi.get(self, "max_delay_time")
 
@@ -568,7 +568,7 @@ class ReadWriteSplittingConnection(pulumi.CustomResource):
     @pulumi.getter
     def port(self) -> pulumi.Output[_builtins.int]:
         """
-        Intranet connection port. Valid value: [3001-3999]. Default to 3306.
+        Intranet connection port. Valid value: `3001-3999`. Default to `3306`.
         """
         return pulumi.get(self, "port")
 
@@ -576,7 +576,7 @@ class ReadWriteSplittingConnection(pulumi.CustomResource):
     @pulumi.getter
     def weight(self) -> pulumi.Output[Optional[Mapping[str, _builtins.str]]]:
         """
-        Read weight distribution. Read weights increase at a step of 100 up to 10,000. Enter weights in the following format: {"Instanceid":"Weight","Instanceid":"Weight"}. This parameter must be set when distribution_type is set to Custom.
+        Read weight distribution. Read weights increase at a step of 100 up to 10,000. Enter weights in the following format: {"Instanceid":"Weight","Instanceid":"Weight"}. This parameter must be set when `distribution_type` is set to Custom.
         """
         return pulumi.get(self, "weight")
 

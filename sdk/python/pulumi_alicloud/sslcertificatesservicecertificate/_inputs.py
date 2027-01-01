@@ -22,11 +22,11 @@ __all__ = [
 class ApplyDomainValidationListArgsDict(TypedDict):
     cname: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The record value used when the domain is validated through a CNAME record.
+    (String) The record value used when the domain is validated through a CNAME record.
     """
     cname_key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The host record used when the domain is validated through a CNAME record.
+    (String) The host record used when the domain is validated through a CNAME record.
     """
     domain: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -34,19 +34,19 @@ class ApplyDomainValidationListArgsDict(TypedDict):
     """
     root_domain: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The root domain of the domain name to be validated. Use this value to locate the DNS zone when adding the validation record.
+    (String) The root domain of the domain name to be validated. Use this value to locate the DNS zone when adding the validation record.
     """
     validation_key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The host record of the validation record.
+    (String) The host record of the validation record.
     """
     validation_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The type of the validation record. Valid values: `TXT`, `CNAME` and `FILE`.
+    (String) The type of the validation record. Valid values: `TXT`, `CNAME` and `FILE`.
     """
     validation_value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The value of the validation record.
+    (String) The value of the validation record.
     """
 
 @pulumi.input_type
@@ -60,13 +60,13 @@ class ApplyDomainValidationListArgs:
                  validation_type: pulumi.Input[Optional[_builtins.str]] = None,
                  validation_value: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] cname: The record value used when the domain is validated through a CNAME record.
-        :param pulumi.Input[_builtins.str] cname_key: The host record used when the domain is validated through a CNAME record.
+        :param pulumi.Input[_builtins.str] cname: (String) The record value used when the domain is validated through a CNAME record.
+        :param pulumi.Input[_builtins.str] cname_key: (String) The host record used when the domain is validated through a CNAME record.
         :param pulumi.Input[_builtins.str] domain: The domain names the certificate is requested for, separated by commas.
-        :param pulumi.Input[_builtins.str] root_domain: The root domain of the domain name to be validated. Use this value to locate the DNS zone when adding the validation record.
-        :param pulumi.Input[_builtins.str] validation_key: The host record of the validation record.
-        :param pulumi.Input[_builtins.str] validation_type: The type of the validation record. Valid values: `TXT`, `CNAME` and `FILE`.
-        :param pulumi.Input[_builtins.str] validation_value: The value of the validation record.
+        :param pulumi.Input[_builtins.str] root_domain: (String) The root domain of the domain name to be validated. Use this value to locate the DNS zone when adding the validation record.
+        :param pulumi.Input[_builtins.str] validation_key: (String) The host record of the validation record.
+        :param pulumi.Input[_builtins.str] validation_type: (String) The type of the validation record. Valid values: `TXT`, `CNAME` and `FILE`.
+        :param pulumi.Input[_builtins.str] validation_value: (String) The value of the validation record.
         """
         if cname is not None:
             pulumi.set(__self__, "cname", cname)
@@ -87,7 +87,7 @@ class ApplyDomainValidationListArgs:
     @pulumi.getter
     def cname(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The record value used when the domain is validated through a CNAME record.
+        (String) The record value used when the domain is validated through a CNAME record.
         """
         return pulumi.get(self, "cname")
 
@@ -99,7 +99,7 @@ class ApplyDomainValidationListArgs:
     @pulumi.getter(name="cnameKey")
     def cname_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The host record used when the domain is validated through a CNAME record.
+        (String) The host record used when the domain is validated through a CNAME record.
         """
         return pulumi.get(self, "cname_key")
 
@@ -123,7 +123,7 @@ class ApplyDomainValidationListArgs:
     @pulumi.getter(name="rootDomain")
     def root_domain(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The root domain of the domain name to be validated. Use this value to locate the DNS zone when adding the validation record.
+        (String) The root domain of the domain name to be validated. Use this value to locate the DNS zone when adding the validation record.
         """
         return pulumi.get(self, "root_domain")
 
@@ -135,7 +135,7 @@ class ApplyDomainValidationListArgs:
     @pulumi.getter(name="validationKey")
     def validation_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The host record of the validation record.
+        (String) The host record of the validation record.
         """
         return pulumi.get(self, "validation_key")
 
@@ -147,7 +147,7 @@ class ApplyDomainValidationListArgs:
     @pulumi.getter(name="validationType")
     def validation_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the validation record. Valid values: `TXT`, `CNAME` and `FILE`.
+        (String) The type of the validation record. Valid values: `TXT`, `CNAME` and `FILE`.
         """
         return pulumi.get(self, "validation_type")
 
@@ -159,7 +159,7 @@ class ApplyDomainValidationListArgs:
     @pulumi.getter(name="validationValue")
     def validation_value(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The value of the validation record.
+        (String) The value of the validation record.
         """
         return pulumi.get(self, "validation_value")
 

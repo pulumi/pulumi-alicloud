@@ -156,14 +156,14 @@ public class EnterpriseUser extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.roleNames);
     }
     /**
-     * The state of DMS Enterprise User. Valid values: `NORMAL`, `DISABLE`.
+     * The state of DMS Enterprise User. Valid values: `NORMAL`, `DISABLE`. Default Value: `NORMAL`.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> status;
 
     /**
-     * @return The state of DMS Enterprise User. Valid values: `NORMAL`, `DISABLE`.
+     * @return The state of DMS Enterprise User. Valid values: `NORMAL`, `DISABLE`. Default Value: `NORMAL`.
      * 
      */
     public Output<Optional<String>> status() {

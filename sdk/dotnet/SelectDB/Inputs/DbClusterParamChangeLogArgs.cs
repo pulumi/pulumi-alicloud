@@ -13,43 +13,43 @@ namespace Pulumi.AliCloud.SelectDB.Inputs
     public sealed class DbClusterParamChangeLogArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The id of parameter change.
+        /// (Int) The id of parameter change.
         /// </summary>
         [Input("configId")]
         public Input<int>? ConfigId { get; set; }
 
         /// <summary>
-        /// When the parameter change is created.
+        /// (String) When the parameter change is created.
         /// </summary>
         [Input("gmtCreated")]
         public Input<string>? GmtCreated { get; set; }
 
         /// <summary>
-        /// When the parameter change is modified.
+        /// (String) When the parameter change is modified.
         /// </summary>
         [Input("gmtModified")]
         public Input<string>? GmtModified { get; set; }
 
         /// <summary>
-        /// Whether the parameter changing is applied.
+        /// (Bool) Whether the parameter changing is applied.
         /// </summary>
         [Input("isApplied")]
         public Input<bool>? IsApplied { get; set; }
 
         /// <summary>
-        /// Changed parameter name.
+        /// (String) Changed parameter name.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// The new value of parameter.
+        /// (String) The new value of parameter.
         /// </summary>
         [Input("newValue")]
         public Input<string>? NewValue { get; set; }
 
         /// <summary>
-        /// The old value of parameter.
+        /// (String) The old value of parameter.
         /// </summary>
         [Input("oldValue")]
         public Input<string>? OldValue { get; set; }

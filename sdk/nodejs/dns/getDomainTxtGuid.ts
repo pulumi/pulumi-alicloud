@@ -7,7 +7,7 @@ import * as utilities from "../utilities";
 /**
  * Provides the generation of txt records to realize the retrieval and verification of domain names.
  *
- * > **NOTE:** Available in v1.80.0+.
+ * > **NOTE:** Available since v1.80.0+
  *
  * ## Example Usage
  *
@@ -16,7 +16,7 @@ import * as utilities from "../utilities";
  * import * as alicloud from "@pulumi/alicloud";
  *
  * const _this = alicloud.dns.getDomainTxtGuid({
- *     domainName: "test111.abc",
+ *     domainName: "example111.abc",
  *     type: "ADD_SUB_DOMAIN",
  * });
  * export const rr = _this.then(_this => _this.rr);
@@ -42,7 +42,7 @@ export interface GetDomainTxtGuidArgs {
      */
     domainName: string;
     /**
-     * User language.
+     * User language. Valid values: `en`, `zh`, `jp`.
      */
     lang?: string;
     /**
@@ -50,7 +50,7 @@ export interface GetDomainTxtGuidArgs {
      */
     outputFile?: string;
     /**
-     * Txt verification function. Value:`ADD_SUB_DOMAIN`, `RETRIEVAL`.
+     * Txt verification function. Value:`ADD_SUB_DOMAIN`, `RETRIEVAL`. Valid values: `ADD_SUB_DOMAIN`, `RETRIEVAL`.
      */
     type: string;
 }
@@ -67,19 +67,19 @@ export interface GetDomainTxtGuidResult {
     readonly lang?: string;
     readonly outputFile?: string;
     /**
-     * Host record.
+     * (String) Host record.
      */
     readonly rr: string;
     readonly type: string;
     /**
-     * Record the value.
+     * (String) Record the value.
      */
     readonly value: string;
 }
 /**
  * Provides the generation of txt records to realize the retrieval and verification of domain names.
  *
- * > **NOTE:** Available in v1.80.0+.
+ * > **NOTE:** Available since v1.80.0+
  *
  * ## Example Usage
  *
@@ -88,7 +88,7 @@ export interface GetDomainTxtGuidResult {
  * import * as alicloud from "@pulumi/alicloud";
  *
  * const _this = alicloud.dns.getDomainTxtGuid({
- *     domainName: "test111.abc",
+ *     domainName: "example111.abc",
  *     type: "ADD_SUB_DOMAIN",
  * });
  * export const rr = _this.then(_this => _this.rr);
@@ -114,7 +114,7 @@ export interface GetDomainTxtGuidOutputArgs {
      */
     domainName: pulumi.Input<string>;
     /**
-     * User language.
+     * User language. Valid values: `en`, `zh`, `jp`.
      */
     lang?: pulumi.Input<string | undefined>;
     /**
@@ -122,7 +122,7 @@ export interface GetDomainTxtGuidOutputArgs {
      */
     outputFile?: pulumi.Input<string | undefined>;
     /**
-     * Txt verification function. Value:`ADD_SUB_DOMAIN`, `RETRIEVAL`.
+     * Txt verification function. Value:`ADD_SUB_DOMAIN`, `RETRIEVAL`. Valid values: `ADD_SUB_DOMAIN`, `RETRIEVAL`.
      */
     type: pulumi.Input<string>;
 }

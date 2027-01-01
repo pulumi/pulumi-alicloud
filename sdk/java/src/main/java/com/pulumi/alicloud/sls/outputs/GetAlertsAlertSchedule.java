@@ -13,74 +13,74 @@ import java.util.Objects;
 @CustomType
 public final class GetAlertsAlertSchedule {
     /**
-     * @return Cron expression, the minimum accuracy is minutes, 24 hours. For example, 0 0/1 * * * means that the check is conducted every 1 hour from 00:00.When type is set to Cron, cronExpression must be set.
+     * @return (String) Cron expression, the minimum accuracy is minutes, 24 hours. For example, 0 0/1 ** * means that the check is conducted every 1 hour from 00:00.When type is set to Cron, cronExpression must be set.
      * 
      */
     private String cronExpression;
     /**
-     * @return Timed task execution delay (unit: s).
+     * @return (Int) Timed task execution delay (unit: s).
      * 
      */
     private Integer delay;
     /**
-     * @return Fixed interval for scheduling.
+     * @return (String) Fixed interval for scheduling.
      * 
      */
     private String interval;
     /**
-     * @return Dispatch immediately.
+     * @return (Bool) Dispatch immediately.
      * 
      */
     private Boolean runImmdiately;
     /**
-     * @return The time zone where the Cron expression is located. The default value is null, indicating the eighth zone in the east.
+     * @return (String) The time zone where the Cron expression is located. The default value is null, indicating the eighth zone in the east.
      * 
      */
     private String timeZone;
     /**
-     * @return Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
+     * @return (String) Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
      * 
      */
     private String type;
 
     private GetAlertsAlertSchedule() {}
     /**
-     * @return Cron expression, the minimum accuracy is minutes, 24 hours. For example, 0 0/1 * * * means that the check is conducted every 1 hour from 00:00.When type is set to Cron, cronExpression must be set.
+     * @return (String) Cron expression, the minimum accuracy is minutes, 24 hours. For example, 0 0/1 ** * means that the check is conducted every 1 hour from 00:00.When type is set to Cron, cronExpression must be set.
      * 
      */
     public String cronExpression() {
         return this.cronExpression;
     }
     /**
-     * @return Timed task execution delay (unit: s).
+     * @return (Int) Timed task execution delay (unit: s).
      * 
      */
     public Integer delay() {
         return this.delay;
     }
     /**
-     * @return Fixed interval for scheduling.
+     * @return (String) Fixed interval for scheduling.
      * 
      */
     public String interval() {
         return this.interval;
     }
     /**
-     * @return Dispatch immediately.
+     * @return (Bool) Dispatch immediately.
      * 
      */
     public Boolean runImmdiately() {
         return this.runImmdiately;
     }
     /**
-     * @return The time zone where the Cron expression is located. The default value is null, indicating the eighth zone in the east.
+     * @return (String) The time zone where the Cron expression is located. The default value is null, indicating the eighth zone in the east.
      * 
      */
     public String timeZone() {
         return this.timeZone;
     }
     /**
-     * @return Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
+     * @return (String) Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
      * 
      */
     public String type() {

@@ -12,38 +12,38 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ProvisionedProductOutput {
     /**
-     * @return Description of the output value defined in the template.
+     * @return (String) Description of the output value defined in the template.
      * 
      */
     private @Nullable String description;
     /**
-     * @return The name of the output value defined in the template.
+     * @return (String) The name of the output value defined in the template.
      * 
      */
     private @Nullable String outputKey;
     /**
-     * @return The content of the output value defined in the template.
+     * @return (String) The content of the output value defined in the template.
      * 
      */
     private @Nullable String outputValue;
 
     private ProvisionedProductOutput() {}
     /**
-     * @return Description of the output value defined in the template.
+     * @return (String) Description of the output value defined in the template.
      * 
      */
     public Optional<String> description() {
         return Optional.ofNullable(this.description);
     }
     /**
-     * @return The name of the output value defined in the template.
+     * @return (String) The name of the output value defined in the template.
      * 
      */
     public Optional<String> outputKey() {
         return Optional.ofNullable(this.outputKey);
     }
     /**
-     * @return The content of the output value defined in the template.
+     * @return (String) The content of the output value defined in the template.
      * 
      */
     public Optional<String> outputValue() {

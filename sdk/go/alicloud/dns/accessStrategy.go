@@ -176,9 +176,13 @@ type AccessStrategy struct {
 	DefaultAddrPools AccessStrategyDefaultAddrPoolArrayOutput `pulumi:"defaultAddrPools"`
 	// Specifies whether to enable scheduling optimization for latency resolution for the primary address pool group. Valid values: `OPEN`, `CLOSE`.
 	DefaultLatencyOptimization pulumi.StringPtrOutput `pulumi:"defaultLatencyOptimization"`
-	// The load balancing policy of the primary address pool group. Valid values: `ALL_RR`, `RATIO`. **NOTE:** The `defaultLbaStrategy` is required under the condition that `strategyMode` is `GEO`.
+	// The load balancing policy of the primary address pool group. Valid values: `ALL_RR`, `RATIO`.
+	//
+	// > **NOTE:** The `defaultLbaStrategy` is required under the condition that `strategyMode` is `GEO`.
 	DefaultLbaStrategy pulumi.StringPtrOutput `pulumi:"defaultLbaStrategy"`
-	// The maximum number of addresses returned by the primary address pool set. **NOTE:** The `defaultMaxReturnAddrNum` is required under the condition that `strategyMode` is `LATENCY`.
+	// The maximum number of addresses returned by the primary address pool set.
+	//
+	// > **NOTE:** The `defaultMaxReturnAddrNum` is required under the condition that `strategyMode` is `LATENCY`.
 	DefaultMaxReturnAddrNum pulumi.IntPtrOutput `pulumi:"defaultMaxReturnAddrNum"`
 	// The minimum number of available addresses for the primary address pool set.
 	DefaultMinAvailableAddrNum pulumi.IntOutput `pulumi:"defaultMinAvailableAddrNum"`
@@ -198,7 +202,9 @@ type AccessStrategy struct {
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
 	// The lang.
 	Lang pulumi.StringPtrOutput `pulumi:"lang"`
-	// The source regions. See `lines` below for details. **NOTE:** The `lines` is required under the condition that `strategyMode` is `GEO`.
+	// The source regions. See `lines` below for details.
+	//
+	// > **NOTE:** The `lines` is required under the condition that `strategyMode` is `GEO`.
 	Lines AccessStrategyLineArrayOutput `pulumi:"lines"`
 	// The type of the access policy. Valid values: `GEO` or `LATENCY`. `GEO`: based on geographic location. `LATENCY`: Based on delay.
 	StrategyMode pulumi.StringOutput `pulumi:"strategyMode"`
@@ -262,9 +268,13 @@ type accessStrategyState struct {
 	DefaultAddrPools []AccessStrategyDefaultAddrPool `pulumi:"defaultAddrPools"`
 	// Specifies whether to enable scheduling optimization for latency resolution for the primary address pool group. Valid values: `OPEN`, `CLOSE`.
 	DefaultLatencyOptimization *string `pulumi:"defaultLatencyOptimization"`
-	// The load balancing policy of the primary address pool group. Valid values: `ALL_RR`, `RATIO`. **NOTE:** The `defaultLbaStrategy` is required under the condition that `strategyMode` is `GEO`.
+	// The load balancing policy of the primary address pool group. Valid values: `ALL_RR`, `RATIO`.
+	//
+	// > **NOTE:** The `defaultLbaStrategy` is required under the condition that `strategyMode` is `GEO`.
 	DefaultLbaStrategy *string `pulumi:"defaultLbaStrategy"`
-	// The maximum number of addresses returned by the primary address pool set. **NOTE:** The `defaultMaxReturnAddrNum` is required under the condition that `strategyMode` is `LATENCY`.
+	// The maximum number of addresses returned by the primary address pool set.
+	//
+	// > **NOTE:** The `defaultMaxReturnAddrNum` is required under the condition that `strategyMode` is `LATENCY`.
 	DefaultMaxReturnAddrNum *int `pulumi:"defaultMaxReturnAddrNum"`
 	// The minimum number of available addresses for the primary address pool set.
 	DefaultMinAvailableAddrNum *int `pulumi:"defaultMinAvailableAddrNum"`
@@ -284,7 +294,9 @@ type accessStrategyState struct {
 	InstanceId *string `pulumi:"instanceId"`
 	// The lang.
 	Lang *string `pulumi:"lang"`
-	// The source regions. See `lines` below for details. **NOTE:** The `lines` is required under the condition that `strategyMode` is `GEO`.
+	// The source regions. See `lines` below for details.
+	//
+	// > **NOTE:** The `lines` is required under the condition that `strategyMode` is `GEO`.
 	Lines []AccessStrategyLine `pulumi:"lines"`
 	// The type of the access policy. Valid values: `GEO` or `LATENCY`. `GEO`: based on geographic location. `LATENCY`: Based on delay.
 	StrategyMode *string `pulumi:"strategyMode"`
@@ -301,9 +313,13 @@ type AccessStrategyState struct {
 	DefaultAddrPools AccessStrategyDefaultAddrPoolArrayInput
 	// Specifies whether to enable scheduling optimization for latency resolution for the primary address pool group. Valid values: `OPEN`, `CLOSE`.
 	DefaultLatencyOptimization pulumi.StringPtrInput
-	// The load balancing policy of the primary address pool group. Valid values: `ALL_RR`, `RATIO`. **NOTE:** The `defaultLbaStrategy` is required under the condition that `strategyMode` is `GEO`.
+	// The load balancing policy of the primary address pool group. Valid values: `ALL_RR`, `RATIO`.
+	//
+	// > **NOTE:** The `defaultLbaStrategy` is required under the condition that `strategyMode` is `GEO`.
 	DefaultLbaStrategy pulumi.StringPtrInput
-	// The maximum number of addresses returned by the primary address pool set. **NOTE:** The `defaultMaxReturnAddrNum` is required under the condition that `strategyMode` is `LATENCY`.
+	// The maximum number of addresses returned by the primary address pool set.
+	//
+	// > **NOTE:** The `defaultMaxReturnAddrNum` is required under the condition that `strategyMode` is `LATENCY`.
 	DefaultMaxReturnAddrNum pulumi.IntPtrInput
 	// The minimum number of available addresses for the primary address pool set.
 	DefaultMinAvailableAddrNum pulumi.IntPtrInput
@@ -323,7 +339,9 @@ type AccessStrategyState struct {
 	InstanceId pulumi.StringPtrInput
 	// The lang.
 	Lang pulumi.StringPtrInput
-	// The source regions. See `lines` below for details. **NOTE:** The `lines` is required under the condition that `strategyMode` is `GEO`.
+	// The source regions. See `lines` below for details.
+	//
+	// > **NOTE:** The `lines` is required under the condition that `strategyMode` is `GEO`.
 	Lines AccessStrategyLineArrayInput
 	// The type of the access policy. Valid values: `GEO` or `LATENCY`. `GEO`: based on geographic location. `LATENCY`: Based on delay.
 	StrategyMode pulumi.StringPtrInput
@@ -350,9 +368,13 @@ type accessStrategyArgs struct {
 	DefaultAddrPools []AccessStrategyDefaultAddrPool `pulumi:"defaultAddrPools"`
 	// Specifies whether to enable scheduling optimization for latency resolution for the primary address pool group. Valid values: `OPEN`, `CLOSE`.
 	DefaultLatencyOptimization *string `pulumi:"defaultLatencyOptimization"`
-	// The load balancing policy of the primary address pool group. Valid values: `ALL_RR`, `RATIO`. **NOTE:** The `defaultLbaStrategy` is required under the condition that `strategyMode` is `GEO`.
+	// The load balancing policy of the primary address pool group. Valid values: `ALL_RR`, `RATIO`.
+	//
+	// > **NOTE:** The `defaultLbaStrategy` is required under the condition that `strategyMode` is `GEO`.
 	DefaultLbaStrategy *string `pulumi:"defaultLbaStrategy"`
-	// The maximum number of addresses returned by the primary address pool set. **NOTE:** The `defaultMaxReturnAddrNum` is required under the condition that `strategyMode` is `LATENCY`.
+	// The maximum number of addresses returned by the primary address pool set.
+	//
+	// > **NOTE:** The `defaultMaxReturnAddrNum` is required under the condition that `strategyMode` is `LATENCY`.
 	DefaultMaxReturnAddrNum *int `pulumi:"defaultMaxReturnAddrNum"`
 	// The minimum number of available addresses for the primary address pool set.
 	DefaultMinAvailableAddrNum int `pulumi:"defaultMinAvailableAddrNum"`
@@ -372,7 +394,9 @@ type accessStrategyArgs struct {
 	InstanceId string `pulumi:"instanceId"`
 	// The lang.
 	Lang *string `pulumi:"lang"`
-	// The source regions. See `lines` below for details. **NOTE:** The `lines` is required under the condition that `strategyMode` is `GEO`.
+	// The source regions. See `lines` below for details.
+	//
+	// > **NOTE:** The `lines` is required under the condition that `strategyMode` is `GEO`.
 	Lines []AccessStrategyLine `pulumi:"lines"`
 	// The type of the access policy. Valid values: `GEO` or `LATENCY`. `GEO`: based on geographic location. `LATENCY`: Based on delay.
 	StrategyMode string `pulumi:"strategyMode"`
@@ -390,9 +414,13 @@ type AccessStrategyArgs struct {
 	DefaultAddrPools AccessStrategyDefaultAddrPoolArrayInput
 	// Specifies whether to enable scheduling optimization for latency resolution for the primary address pool group. Valid values: `OPEN`, `CLOSE`.
 	DefaultLatencyOptimization pulumi.StringPtrInput
-	// The load balancing policy of the primary address pool group. Valid values: `ALL_RR`, `RATIO`. **NOTE:** The `defaultLbaStrategy` is required under the condition that `strategyMode` is `GEO`.
+	// The load balancing policy of the primary address pool group. Valid values: `ALL_RR`, `RATIO`.
+	//
+	// > **NOTE:** The `defaultLbaStrategy` is required under the condition that `strategyMode` is `GEO`.
 	DefaultLbaStrategy pulumi.StringPtrInput
-	// The maximum number of addresses returned by the primary address pool set. **NOTE:** The `defaultMaxReturnAddrNum` is required under the condition that `strategyMode` is `LATENCY`.
+	// The maximum number of addresses returned by the primary address pool set.
+	//
+	// > **NOTE:** The `defaultMaxReturnAddrNum` is required under the condition that `strategyMode` is `LATENCY`.
 	DefaultMaxReturnAddrNum pulumi.IntPtrInput
 	// The minimum number of available addresses for the primary address pool set.
 	DefaultMinAvailableAddrNum pulumi.IntInput
@@ -412,7 +440,9 @@ type AccessStrategyArgs struct {
 	InstanceId pulumi.StringInput
 	// The lang.
 	Lang pulumi.StringPtrInput
-	// The source regions. See `lines` below for details. **NOTE:** The `lines` is required under the condition that `strategyMode` is `GEO`.
+	// The source regions. See `lines` below for details.
+	//
+	// > **NOTE:** The `lines` is required under the condition that `strategyMode` is `GEO`.
 	Lines AccessStrategyLineArrayInput
 	// The type of the access policy. Valid values: `GEO` or `LATENCY`. `GEO`: based on geographic location. `LATENCY`: Based on delay.
 	StrategyMode pulumi.StringInput
@@ -527,12 +557,16 @@ func (o AccessStrategyOutput) DefaultLatencyOptimization() pulumi.StringPtrOutpu
 	return o.ApplyT(func(v *AccessStrategy) pulumi.StringPtrOutput { return v.DefaultLatencyOptimization }).(pulumi.StringPtrOutput)
 }
 
-// The load balancing policy of the primary address pool group. Valid values: `ALL_RR`, `RATIO`. **NOTE:** The `defaultLbaStrategy` is required under the condition that `strategyMode` is `GEO`.
+// The load balancing policy of the primary address pool group. Valid values: `ALL_RR`, `RATIO`.
+//
+// > **NOTE:** The `defaultLbaStrategy` is required under the condition that `strategyMode` is `GEO`.
 func (o AccessStrategyOutput) DefaultLbaStrategy() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AccessStrategy) pulumi.StringPtrOutput { return v.DefaultLbaStrategy }).(pulumi.StringPtrOutput)
 }
 
-// The maximum number of addresses returned by the primary address pool set. **NOTE:** The `defaultMaxReturnAddrNum` is required under the condition that `strategyMode` is `LATENCY`.
+// The maximum number of addresses returned by the primary address pool set.
+//
+// > **NOTE:** The `defaultMaxReturnAddrNum` is required under the condition that `strategyMode` is `LATENCY`.
 func (o AccessStrategyOutput) DefaultMaxReturnAddrNum() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *AccessStrategy) pulumi.IntPtrOutput { return v.DefaultMaxReturnAddrNum }).(pulumi.IntPtrOutput)
 }
@@ -582,7 +616,9 @@ func (o AccessStrategyOutput) Lang() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AccessStrategy) pulumi.StringPtrOutput { return v.Lang }).(pulumi.StringPtrOutput)
 }
 
-// The source regions. See `lines` below for details. **NOTE:** The `lines` is required under the condition that `strategyMode` is `GEO`.
+// The source regions. See `lines` below for details.
+//
+// > **NOTE:** The `lines` is required under the condition that `strategyMode` is `GEO`.
 func (o AccessStrategyOutput) Lines() AccessStrategyLineArrayOutput {
 	return o.ApplyT(func(v *AccessStrategy) AccessStrategyLineArrayOutput { return v.Lines }).(AccessStrategyLineArrayOutput)
 }

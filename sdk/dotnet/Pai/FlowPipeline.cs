@@ -164,13 +164,13 @@ namespace Pulumi.AliCloud.Pai
     public partial class FlowPipeline : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
 
         /// <summary>
-        /// The pipeline definition. For more information, see the sample pipeline definition).
+        /// The pipeline definition. For more information, see the [sample pipeline definition](https://www.alibabacloud.com/help/en/pai/developer-reference/api-paiflow-2021-02-02-createpipeline).
         /// </summary>
         [Output("manifest")]
         public Output<string> Manifest { get; private set; } = null!;
@@ -228,7 +228,7 @@ namespace Pulumi.AliCloud.Pai
     public sealed class FlowPipelineArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The pipeline definition. For more information, see the sample pipeline definition).
+        /// The pipeline definition. For more information, see the [sample pipeline definition](https://www.alibabacloud.com/help/en/pai/developer-reference/api-paiflow-2021-02-02-createpipeline).
         /// </summary>
         [Input("manifest", required: true)]
         public Input<string> Manifest { get; set; } = null!;
@@ -248,13 +248,13 @@ namespace Pulumi.AliCloud.Pai
     public sealed class FlowPipelineState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
 
         /// <summary>
-        /// The pipeline definition. For more information, see the sample pipeline definition).
+        /// The pipeline definition. For more information, see the [sample pipeline definition](https://www.alibabacloud.com/help/en/pai/developer-reference/api-paiflow-2021-02-02-createpipeline).
         /// </summary>
         [Input("manifest")]
         public Input<string>? Manifest { get; set; }

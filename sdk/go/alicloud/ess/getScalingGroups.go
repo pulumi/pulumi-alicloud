@@ -122,14 +122,14 @@ type GetScalingGroupsArgs struct {
 
 // A collection of values returned by getScalingGroups.
 type GetScalingGroupsResult struct {
-	// A list of scaling groups. Each element contains the following attributes:
+	// A list of scaling groups.
 	Groups []GetScalingGroupsGroup `pulumi:"groups"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of scaling group ids.
+	// (List) A list of scaling group ids.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of scaling group names.
+	// (List) A list of scaling group names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
 }
@@ -168,7 +168,7 @@ func (o GetScalingGroupsResultOutput) ToGetScalingGroupsResultOutputWithContext(
 	return o
 }
 
-// A list of scaling groups. Each element contains the following attributes:
+// A list of scaling groups.
 func (o GetScalingGroupsResultOutput) Groups() GetScalingGroupsGroupArrayOutput {
 	return o.ApplyT(func(v GetScalingGroupsResult) []GetScalingGroupsGroup { return v.Groups }).(GetScalingGroupsGroupArrayOutput)
 }
@@ -178,7 +178,7 @@ func (o GetScalingGroupsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingGroupsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of scaling group ids.
+// (List) A list of scaling group ids.
 func (o GetScalingGroupsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetScalingGroupsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -187,7 +187,7 @@ func (o GetScalingGroupsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetScalingGroupsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of scaling group names.
+// (List) A list of scaling group names.
 func (o GetScalingGroupsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetScalingGroupsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }

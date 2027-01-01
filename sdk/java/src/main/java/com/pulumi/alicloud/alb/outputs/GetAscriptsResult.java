@@ -16,12 +16,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetAscriptsResult {
     /**
-     * @return Script name.
+     * @return (String) Script name.
      * 
      */
     private @Nullable String ascriptName;
     /**
-     * @return A list of AScript Entries. Each element contains the following attributes:
+     * @return A list of AScript Entries.
      * 
      */
     private List<GetAscriptsAscript> ascripts;
@@ -32,18 +32,18 @@ public final class GetAscriptsResult {
      */
     private String id;
     /**
-     * @return A list of AScript IDs.
+     * @return (List) A list of AScript IDs.
      * 
      */
     private List<String> ids;
     /**
-     * @return Listener ID of script attribution.
+     * @return (String) Listener ID of script attribution.
      * 
      */
     private @Nullable String listenerId;
     private @Nullable String nameRegex;
     /**
-     * @return A list of name of AScripts.
+     * @return (List) A list of name of AScripts.
      * 
      */
     private List<String> names;
@@ -51,14 +51,14 @@ public final class GetAscriptsResult {
 
     private GetAscriptsResult() {}
     /**
-     * @return Script name.
+     * @return (String) Script name.
      * 
      */
     public Optional<String> ascriptName() {
         return Optional.ofNullable(this.ascriptName);
     }
     /**
-     * @return A list of AScript Entries. Each element contains the following attributes:
+     * @return A list of AScript Entries.
      * 
      */
     public List<GetAscriptsAscript> ascripts() {
@@ -75,14 +75,14 @@ public final class GetAscriptsResult {
         return this.id;
     }
     /**
-     * @return A list of AScript IDs.
+     * @return (List) A list of AScript IDs.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return Listener ID of script attribution.
+     * @return (String) Listener ID of script attribution.
      * 
      */
     public Optional<String> listenerId() {
@@ -92,7 +92,7 @@ public final class GetAscriptsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of name of AScripts.
+     * @return (List) A list of name of AScripts.
      * 
      */
     public List<String> names() {

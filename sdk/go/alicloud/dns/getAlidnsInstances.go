@@ -13,7 +13,7 @@ import (
 
 // This data source provides a list of Alidns instances in an Alibaba Cloud account according to the specified filters.
 //
-// > **NOTE:**  Available in 1.95.0+.
+// > **NOTE:** Available since v1.95.0.
 //
 // ## Example Usage
 //
@@ -55,7 +55,9 @@ func GetAlidnsInstances(ctx *pulumi.Context, args *GetAlidnsInstancesArgs, opts 
 
 // A collection of arguments for invoking getAlidnsInstances.
 type GetAlidnsInstancesArgs struct {
-	// The type of domain.
+	// The type of the domain. Supported values:
+	// - `PUBLIC`: Authoritative hosted domain (default).
+	// - `CACHE`: Authoritative proxy domain.
 	DomainType *string `pulumi:"domainType"`
 	// A list of instance IDs.
 	Ids []string `pulumi:"ids"`
@@ -72,9 +74,9 @@ type GetAlidnsInstancesResult struct {
 	DomainType *string `pulumi:"domainType"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of instance IDs.
+	// (List) A list of instance IDs.
 	Ids []string `pulumi:"ids"`
-	// A list of instances. Each element contains the following attributes:
+	// A list of instances.
 	Instances    []GetAlidnsInstancesInstance `pulumi:"instances"`
 	Lang         *string                      `pulumi:"lang"`
 	OutputFile   *string                      `pulumi:"outputFile"`
@@ -88,7 +90,9 @@ func GetAlidnsInstancesOutput(ctx *pulumi.Context, args GetAlidnsInstancesOutput
 
 // A collection of arguments for invoking getAlidnsInstances.
 type GetAlidnsInstancesOutputArgs struct {
-	// The type of domain.
+	// The type of the domain. Supported values:
+	// - `PUBLIC`: Authoritative hosted domain (default).
+	// - `CACHE`: Authoritative proxy domain.
 	DomainType pulumi.StringPtrInput `pulumi:"domainType"`
 	// A list of instance IDs.
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
@@ -128,12 +132,12 @@ func (o GetAlidnsInstancesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlidnsInstancesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of instance IDs.
+// (List) A list of instance IDs.
 func (o GetAlidnsInstancesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAlidnsInstancesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// A list of instances. Each element contains the following attributes:
+// A list of instances.
 func (o GetAlidnsInstancesResultOutput) Instances() GetAlidnsInstancesInstanceArrayOutput {
 	return o.ApplyT(func(v GetAlidnsInstancesResult) []GetAlidnsInstancesInstance { return v.Instances }).(GetAlidnsInstancesInstanceArrayOutput)
 }

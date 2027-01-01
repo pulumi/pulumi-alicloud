@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.Cen.Outputs
     public sealed class GetTransitRouterRouteTablesTableResult
     {
         /// <summary>
-        /// The ID of the Transit Router Route Table.
+        /// (String) The ID of the Transit Router Route Table.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The status of the route table. Valid values: `Creating`, `Active`, `Deleting`.
+        /// The status of the route table. Valid values: `Active`, `Creating`, `Deleting`, `Updating`.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The description of the route table.
+        /// (String) The description of the route table.
         /// </summary>
         public readonly string TransitRouterRouteTableDescription;
         /// <summary>
-        /// The ID of the Transit Router Route Table.
+        /// (String) The ID of the Transit Router Route Table.
         /// </summary>
         public readonly string TransitRouterRouteTableId;
         /// <summary>
-        /// The name of the route table.
+        /// (String) The name of the route table.
         /// </summary>
         public readonly string TransitRouterRouteTableName;
         /// <summary>

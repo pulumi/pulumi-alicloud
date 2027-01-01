@@ -46,14 +46,14 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The GroupId of the group.
+     * (String) The GroupId of the group.
      * 
      */
     @Import(name="groupId")
     private @Nullable Output<String> groupId;
 
     /**
-     * @return The GroupId of the group.
+     * @return (String) The GroupId of the group.
      * 
      */
     public Optional<Output<String>> groupId() {
@@ -145,7 +145,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param groupId The GroupId of the group.
+         * @param groupId (String) The GroupId of the group.
          * 
          * @return builder
          * 
@@ -156,7 +156,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param groupId The GroupId of the group.
+         * @param groupId (String) The GroupId of the group.
          * 
          * @return builder
          * 

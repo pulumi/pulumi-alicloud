@@ -14,40 +14,43 @@ namespace Pulumi.AliCloud.Dms.Outputs
     public sealed class GetEnterpriseUsersUserResult
     {
         /// <summary>
-        /// The Alibaba Cloud unique ID (UID) of the user.
+        /// (String) The Alibaba Cloud unique ID (UID) of the user.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The DingTalk number or mobile number of the user.
+        /// (String) The DingTalk number or mobile number of the user.
         /// </summary>
         public readonly string Mobile;
         /// <summary>
-        /// The nickname of the user.
+        /// (String) The nickname of the user.
         /// </summary>
         public readonly string NickName;
         /// <summary>
-        /// The Alibaba Cloud unique ID (UID) of the parent account if the user corresponds to a Resource Access Management (RAM) user.
+        /// (Int) The Alibaba Cloud unique ID (UID) of the parent account if the user corresponds to a Resource Access Management (RAM) user.
         /// </summary>
         public readonly int ParentUid;
         /// <summary>
-        /// The list ids of the role that the user plays.
+        /// (List) The list ids of the role that the user plays.
         /// </summary>
         public readonly ImmutableArray<int> RoleIds;
         /// <summary>
-        /// The list names of the role that he user plays.
+        /// (List) The list names of the role that he user plays.
         /// </summary>
         public readonly ImmutableArray<string> RoleNames;
         /// <summary>
-        /// The status of the user.
+        /// The status of the user. Valid values: `DELETE`, `DISABLE`, `NORMAL`.
         /// </summary>
         public readonly string Status;
+        /// <summary>
+        /// (String) The UID of the user.
+        /// </summary>
         public readonly string Uid;
         /// <summary>
-        /// The ID of the user.
+        /// (String) The ID of the user.
         /// </summary>
         public readonly string UserId;
         /// <summary>
-        /// The nickname of the user.
+        /// (String) The nickname of the user.
         /// </summary>
         public readonly string UserName;
 

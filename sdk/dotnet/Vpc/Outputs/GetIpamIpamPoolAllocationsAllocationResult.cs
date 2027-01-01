@@ -18,15 +18,15 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly string Cidr;
         /// <summary>
-        /// Instance creation time.
+        /// (String) Instance creation time.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The ID of the resource supplied above.
+        /// (String) The ID of the resource supplied above.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The description of the ipam pool alloctaion.It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+        /// (String) The description of the ipam pool alloctaion.It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with `http://` or `Https`. If it is not filled in, it is empty. The default value is empty.
         /// </summary>
         public readonly string IpamPoolAllocationDescription;
         /// <summary>
@@ -34,7 +34,7 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly string IpamPoolAllocationId;
         /// <summary>
-        /// The name of the ipam pool allocation.It must be 1 to 128 characters in length and cannot start with 'http:// 'or 'https.
+        /// The name of the ipam pool allocation.It must be 1 to 128 characters in length and cannot start with `http://` or `Https`.
         /// </summary>
         public readonly string IpamPoolAllocationName;
         /// <summary>
@@ -42,31 +42,31 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly string IpamPoolId;
         /// <summary>
-        /// When the IPAM Pool to which CIDR is allocated has the region attribute, this attribute is the IPAM Pool region.When the IPAM Pool to which CIDR is allocated does not have the region attribute, this attribute is the IPAM region.
+        /// (String) When the IPAM Pool to which CIDR is allocated has the region attribute, this attribute is the IPAM Pool region.When the IPAM Pool to which CIDR is allocated does not have the region attribute, this attribute is the IPAM region.
         /// </summary>
         public readonly string RegionId;
         /// <summary>
-        /// The ID of the resource.
+        /// (String) The ID of the resource.
         /// </summary>
         public readonly string ResourceId;
         /// <summary>
-        /// The ID of the Alibaba Cloud account (primary account) to which the resource belongs.
+        /// (Int) The ID of the Alibaba Cloud account (primary account) to which the resource belongs.
         /// </summary>
         public readonly int ResourceOwnerId;
         /// <summary>
-        /// The region of the resource.
+        /// (String) The region of the resource.
         /// </summary>
         public readonly string ResourceRegionId;
         /// <summary>
-        /// The type of resource. Value:-**VPC**: indicates that the resource type is VPC.-**IpamPool**: indicates that the resource type is a child address pool.-**Custom**: indicates that the resource type is a Custom reserved CIDR block.
+        /// (String) The type of resource. Value:-**VPC**: indicates that the resource type is VPC.-**IpamPool**: indicates that the resource type is a child address pool.-**Custom**: indicates that the resource type is a Custom reserved CIDR block.
         /// </summary>
         public readonly string ResourceType;
         /// <summary>
-        /// The source address segment.
+        /// (String) The source address segment.
         /// </summary>
         public readonly string SourceCidr;
         /// <summary>
-        /// The status of the instance. Value:-**Created**: indicates that the creation is complete.
+        /// (String) The status of the instance. Value:-**Created**: indicates that the creation is complete.
         /// </summary>
         public readonly string Status;
         /// <summary>

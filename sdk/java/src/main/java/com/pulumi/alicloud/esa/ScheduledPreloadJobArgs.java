@@ -17,14 +17,14 @@ public final class ScheduledPreloadJobArgs extends com.pulumi.resources.Resource
     public static final ScheduledPreloadJobArgs Empty = new ScheduledPreloadJobArgs();
 
     /**
-     * The method to submit the URLs to be prefetched.
+     * The method to submit the URLs to be prefetched. Valid values: `textBox`, `oss`.
      * 
      */
     @Import(name="insertWay", required=true)
     private Output<String> insertWay;
 
     /**
-     * @return The method to submit the URLs to be prefetched.
+     * @return The method to submit the URLs to be prefetched. Valid values: `textBox`, `oss`.
      * 
      */
     public Output<String> insertWay() {
@@ -128,7 +128,7 @@ public final class ScheduledPreloadJobArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param insertWay The method to submit the URLs to be prefetched.
+         * @param insertWay The method to submit the URLs to be prefetched. Valid values: `textBox`, `oss`.
          * 
          * @return builder
          * 
@@ -139,7 +139,7 @@ public final class ScheduledPreloadJobArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param insertWay The method to submit the URLs to be prefetched.
+         * @param insertWay The method to submit the URLs to be prefetched. Valid values: `textBox`, `oss`.
          * 
          * @return builder
          * 

@@ -13,7 +13,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class EventNotifyPolicyNotifyStrategyRouteChannel {
     /**
-     * @return The channel type. Valid values: `DING`, `WEIXIN`, `FEISHU`, `SLACK`, `TEAMS`, `CONTACT`, `GROUP`, `DUTY`, `DING_COOL_APP`.
+     * @return The channel type. Valid values: `WEBHOOK`, `DING`, `WEIXIN`, `FEISHU`, `SLACK`, `TEAMS`, `CONTACT`, `GROUP`, `DUTY`, `DING_COOL_APP`.
      * 
      */
     private @Nullable String channelType;
@@ -23,14 +23,14 @@ public final class EventNotifyPolicyNotifyStrategyRouteChannel {
      */
     private @Nullable List<String> enabledSubChannels;
     /**
-     * @return The list of recipient identifiers for the channel. At least one item is required. For a webhook channel it is the webhook UUID, for a robot channel it is the robot UUID, and for `CONTACT` it is the contact ID.
+     * @return The list of recipient identifiers for the channel. At least one item is required. `ListAlertWebhooks` and `ListAlertRobots` accept a `workspace` filter when you need to list receivers visible in a particular workspace. The CMS 1.0 `alicloud.cms.AlarmContact` and `alicloud.cms.AlarmContactGroup` resources manage CMS 1.0 contact objects and do not provide the CMS 2.0 identifiers used here. Obtain the value from the Cms 2.0 OpenAPI or console: `WEBHOOK` uses the `id` of an `alicloud.cms.AlertWebhook` resource, or the `webhookId` of an existing webhook listed by `ListAlertWebhooks`; `DING`, `WEIXIN`, `FEISHU`, `SLACK` and `DING_COOL_APP` use the `robotId` of a robot listed by `ListAlertRobots` (the `types` filter of that action accepts exactly these channel types); `TEAMS` uses the `alertRobotId` returned by `CreateAlertRobot` with `type=TEAMS`; the `types` filter of `ListAlertRobots` does not accept `TEAMS`, so do not use that filter to look up the ID; `CONTACT` uses the contact ID listed by `ListContacts`, `GROUP` uses the contact group ID listed by `ListContactGroups`, and `DUTY` uses the `oncallScheduleId` of an on-call schedule listed by `ListOncallSchedules`, which accepts an optional `workspace` filter.
      * 
      */
     private @Nullable List<String> receivers;
 
     private EventNotifyPolicyNotifyStrategyRouteChannel() {}
     /**
-     * @return The channel type. Valid values: `DING`, `WEIXIN`, `FEISHU`, `SLACK`, `TEAMS`, `CONTACT`, `GROUP`, `DUTY`, `DING_COOL_APP`.
+     * @return The channel type. Valid values: `WEBHOOK`, `DING`, `WEIXIN`, `FEISHU`, `SLACK`, `TEAMS`, `CONTACT`, `GROUP`, `DUTY`, `DING_COOL_APP`.
      * 
      */
     public Optional<String> channelType() {
@@ -44,7 +44,7 @@ public final class EventNotifyPolicyNotifyStrategyRouteChannel {
         return this.enabledSubChannels == null ? List.of() : this.enabledSubChannels;
     }
     /**
-     * @return The list of recipient identifiers for the channel. At least one item is required. For a webhook channel it is the webhook UUID, for a robot channel it is the robot UUID, and for `CONTACT` it is the contact ID.
+     * @return The list of recipient identifiers for the channel. At least one item is required. `ListAlertWebhooks` and `ListAlertRobots` accept a `workspace` filter when you need to list receivers visible in a particular workspace. The CMS 1.0 `alicloud.cms.AlarmContact` and `alicloud.cms.AlarmContactGroup` resources manage CMS 1.0 contact objects and do not provide the CMS 2.0 identifiers used here. Obtain the value from the Cms 2.0 OpenAPI or console: `WEBHOOK` uses the `id` of an `alicloud.cms.AlertWebhook` resource, or the `webhookId` of an existing webhook listed by `ListAlertWebhooks`; `DING`, `WEIXIN`, `FEISHU`, `SLACK` and `DING_COOL_APP` use the `robotId` of a robot listed by `ListAlertRobots` (the `types` filter of that action accepts exactly these channel types); `TEAMS` uses the `alertRobotId` returned by `CreateAlertRobot` with `type=TEAMS`; the `types` filter of `ListAlertRobots` does not accept `TEAMS`, so do not use that filter to look up the ID; `CONTACT` uses the contact ID listed by `ListContacts`, `GROUP` uses the contact group ID listed by `ListContactGroups`, and `DUTY` uses the `oncallScheduleId` of an on-call schedule listed by `ListOncallSchedules`, which accepts an optional `workspace` filter.
      * 
      */
     public List<String> receivers() {

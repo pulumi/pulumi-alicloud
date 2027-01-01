@@ -22,19 +22,19 @@ namespace Pulumi.AliCloud.Edas.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.K8sSlbAttachmentSlbConfigPortMapping> PortMappings;
         /// <summary>
-        /// The scheduler policy of SLB configuration, values can be 'rr'(round-robin) or 'wrr'(weighted round-robin).
+        /// The scheduler policy of SLB configuration, values can be `Rr`(round-robin) or `Wrr`(weighted round-robin). Valid values: `Rr`, `Wrr`.
         /// </summary>
         public readonly string Scheduler;
         /// <summary>
-        /// The ID of your SLB instance, if value is empty which means EDAS will purchase an SLB instance with 'specification' field.
+        /// The ID of your SLB instance, if value is empty which means EDAS will purchase an SLB instance with `Specification` field.
         /// </summary>
         public readonly string? SlbId;
         /// <summary>
-        /// The instance specification of SLB, values can be found [here](https://www.alibabacloud.com/help/en/server-load-balancer/latest/createloadbalancer-2#t4182.html), empty for 'slb.s1.small'.
+        /// The instance specification of SLB, values can be found in [SLB instance specifications](https://www.alibabacloud.com/help/en/server-load-balancer/latest/createloadbalancer-2#t4182.html), empty for `slb.s1.small`.
         /// </summary>
         public readonly string? Specification;
         /// <summary>
-        /// The type of SLB instance, values can be 'internet' or 'intranet'.
+        /// The type of SLB instance, values can be `Internet` or `Intranet`. Valid values: `Internet`, `Intranet`.
         /// </summary>
         public readonly string Type;
 

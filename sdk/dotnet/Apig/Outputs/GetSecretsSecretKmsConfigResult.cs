@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Apig.Outputs
     public sealed class GetSecretsSecretKmsConfigResult
     {
         /// <summary>
-        /// The KMS instance ID.
+        /// (String) The KMS instance ID.
         /// </summary>
         public readonly string KmsInstanceId;
         /// <summary>
-        /// The KMS key ID.
+        /// (String) The KMS key ID.
         /// </summary>
         public readonly string KmsKeyId;
         /// <summary>
-        /// The KMS secret arn.
+        /// (String) The KMS secret arn.
         /// </summary>
         public readonly string KmsSecretArn;
         /// <summary>
-        /// The version ID.
+        /// (String) The version ID.
         /// </summary>
         public readonly string VersionId;
 

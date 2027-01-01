@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Apig.Outputs
     public sealed class GetGatewaysGatewayVpcResult
     {
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. The name of the availability zone for the gateway.
+        /// (String) The name of the availability zone for the gateway.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The ID of the VPC network associated with the gateway.
+        /// (String) The ID of the VPC network associated with the gateway.
         /// </summary>
         public readonly string VpcId;
 

@@ -104,12 +104,6 @@ namespace Pulumi.AliCloud.Ecs
     /// 
     /// 📚 Need more examples? VIEW MORE EXAMPLES
     /// 
-    /// ## Attributes Reference0
-    /// 
-    ///  The following attributes are exported:
-    /// 
-    /// * `Id` - ID of the image.
-    /// 
     /// ## Import
     /// 
     /// image can be imported using the id, e.g.
@@ -121,11 +115,16 @@ namespace Pulumi.AliCloud.Ecs
     [AliCloudResourceType("alicloud:ecs/imageCopy:ImageCopy")]
     public partial class ImageCopy : global::Pulumi.CustomResource
     {
+        /// <summary>
+        /// Not the public attribute and it used to automatically delete dependence snapshots while deleting the image.
+        /// 
+        /// The following arguments will be discarded. Please use new fields as soon as possible:
+        /// </summary>
         [Output("deleteAutoSnapshot")]
         public Output<bool?> DeleteAutoSnapshot { get; private set; } = null!;
 
         /// <summary>
-        /// The description of the image. It must be 2 to 256 characters in length and must not start with http:// or https://. Default value: null.
+        /// The description of the image. It must be 2 to 256 characters in length and must not start with http:// or https://. Default value: `Null`.
         /// </summary>
         [Output("description")]
         public Output<string?> Description { get; private set; } = null!;
@@ -145,7 +144,7 @@ namespace Pulumi.AliCloud.Ecs
         public Output<bool?> Force { get; private set; } = null!;
 
         /// <summary>
-        /// The image name. It must be 2 to 128 characters in length, and must begin with a letter or Chinese character (beginning with http:// or https:// is not allowed). It can contain digits, colons (:), underscores (_), or hyphens (-). Default value: null.
+        /// The image name. It must be 2 to 128 characters in length, and must begin with a letter or Chinese character (beginning with http:// or https:// is not allowed). It can contain digits, colons (:), underscores (_), or hyphens (-). Default value: `Null`.
         /// </summary>
         [Output("imageName")]
         public Output<string> ImageName { get; private set; } = null!;
@@ -156,6 +155,9 @@ namespace Pulumi.AliCloud.Ecs
         [Output("kmsKeyId")]
         public Output<string?> KmsKeyId { get; private set; } = null!;
 
+        /// <summary>
+        /// Attribute `Name` has been deprecated, please use `ImageName` instead.
+        /// </summary>
         [Output("name")]
         [Obsolete(@"Attribute 'name' has been deprecated from version 1.69.0. Use `ImageName` instead.")]
         public Output<string> Name { get; private set; } = null!;
@@ -224,11 +226,16 @@ namespace Pulumi.AliCloud.Ecs
 
     public sealed class ImageCopyArgs : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// Not the public attribute and it used to automatically delete dependence snapshots while deleting the image.
+        /// 
+        /// The following arguments will be discarded. Please use new fields as soon as possible:
+        /// </summary>
         [Input("deleteAutoSnapshot")]
         public Input<bool>? DeleteAutoSnapshot { get; set; }
 
         /// <summary>
-        /// The description of the image. It must be 2 to 256 characters in length and must not start with http:// or https://. Default value: null.
+        /// The description of the image. It must be 2 to 256 characters in length and must not start with http:// or https://. Default value: `Null`.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
@@ -248,7 +255,7 @@ namespace Pulumi.AliCloud.Ecs
         public Input<bool>? Force { get; set; }
 
         /// <summary>
-        /// The image name. It must be 2 to 128 characters in length, and must begin with a letter or Chinese character (beginning with http:// or https:// is not allowed). It can contain digits, colons (:), underscores (_), or hyphens (-). Default value: null.
+        /// The image name. It must be 2 to 128 characters in length, and must begin with a letter or Chinese character (beginning with http:// or https:// is not allowed). It can contain digits, colons (:), underscores (_), or hyphens (-). Default value: `Null`.
         /// </summary>
         [Input("imageName")]
         public Input<string>? ImageName { get; set; }
@@ -259,6 +266,9 @@ namespace Pulumi.AliCloud.Ecs
         [Input("kmsKeyId")]
         public Input<string>? KmsKeyId { get; set; }
 
+        /// <summary>
+        /// Attribute `Name` has been deprecated, please use `ImageName` instead.
+        /// </summary>
         [Input("name")]
         [Obsolete(@"Attribute 'name' has been deprecated from version 1.69.0. Use `ImageName` instead.")]
         public Input<string>? Name { get; set; }
@@ -295,11 +305,16 @@ namespace Pulumi.AliCloud.Ecs
 
     public sealed class ImageCopyState : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// Not the public attribute and it used to automatically delete dependence snapshots while deleting the image.
+        /// 
+        /// The following arguments will be discarded. Please use new fields as soon as possible:
+        /// </summary>
         [Input("deleteAutoSnapshot")]
         public Input<bool>? DeleteAutoSnapshot { get; set; }
 
         /// <summary>
-        /// The description of the image. It must be 2 to 256 characters in length and must not start with http:// or https://. Default value: null.
+        /// The description of the image. It must be 2 to 256 characters in length and must not start with http:// or https://. Default value: `Null`.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
@@ -319,7 +334,7 @@ namespace Pulumi.AliCloud.Ecs
         public Input<bool>? Force { get; set; }
 
         /// <summary>
-        /// The image name. It must be 2 to 128 characters in length, and must begin with a letter or Chinese character (beginning with http:// or https:// is not allowed). It can contain digits, colons (:), underscores (_), or hyphens (-). Default value: null.
+        /// The image name. It must be 2 to 128 characters in length, and must begin with a letter or Chinese character (beginning with http:// or https:// is not allowed). It can contain digits, colons (:), underscores (_), or hyphens (-). Default value: `Null`.
         /// </summary>
         [Input("imageName")]
         public Input<string>? ImageName { get; set; }
@@ -330,6 +345,9 @@ namespace Pulumi.AliCloud.Ecs
         [Input("kmsKeyId")]
         public Input<string>? KmsKeyId { get; set; }
 
+        /// <summary>
+        /// Attribute `Name` has been deprecated, please use `ImageName` instead.
+        /// </summary>
         [Input("name")]
         [Obsolete(@"Attribute 'name' has been deprecated from version 1.69.0. Use `ImageName` instead.")]
         public Input<string>? Name { get; set; }

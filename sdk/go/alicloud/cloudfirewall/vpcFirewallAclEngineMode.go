@@ -133,7 +133,7 @@ type VpcFirewallAclEngineMode struct {
 
 	// The ID of member account.
 	MemberUid pulumi.StringPtrOutput `pulumi:"memberUid"`
-	// The mode of the ACL engine. Possible values are `0`, `1`.
+	// The mode of the ACL engine. Supported values:
 	StrictMode pulumi.IntOutput `pulumi:"strictMode"`
 	// The ID of the VPC firewall.
 	VpcFirewallId pulumi.StringOutput `pulumi:"vpcFirewallId"`
@@ -177,7 +177,7 @@ func GetVpcFirewallAclEngineMode(ctx *pulumi.Context,
 type vpcFirewallAclEngineModeState struct {
 	// The ID of member account.
 	MemberUid *string `pulumi:"memberUid"`
-	// The mode of the ACL engine. Possible values are `0`, `1`.
+	// The mode of the ACL engine. Supported values:
 	StrictMode *int `pulumi:"strictMode"`
 	// The ID of the VPC firewall.
 	VpcFirewallId *string `pulumi:"vpcFirewallId"`
@@ -186,7 +186,7 @@ type vpcFirewallAclEngineModeState struct {
 type VpcFirewallAclEngineModeState struct {
 	// The ID of member account.
 	MemberUid pulumi.StringPtrInput
-	// The mode of the ACL engine. Possible values are `0`, `1`.
+	// The mode of the ACL engine. Supported values:
 	StrictMode pulumi.IntPtrInput
 	// The ID of the VPC firewall.
 	VpcFirewallId pulumi.StringPtrInput
@@ -205,7 +205,7 @@ func VpcFirewallAclEngineModeExists(ctx *pulumi.Context,
 type vpcFirewallAclEngineModeArgs struct {
 	// The ID of member account.
 	MemberUid *string `pulumi:"memberUid"`
-	// The mode of the ACL engine. Possible values are `0`, `1`.
+	// The mode of the ACL engine. Supported values:
 	StrictMode int `pulumi:"strictMode"`
 	// The ID of the VPC firewall.
 	VpcFirewallId string `pulumi:"vpcFirewallId"`
@@ -215,7 +215,7 @@ type vpcFirewallAclEngineModeArgs struct {
 type VpcFirewallAclEngineModeArgs struct {
 	// The ID of member account.
 	MemberUid pulumi.StringPtrInput
-	// The mode of the ACL engine. Possible values are `0`, `1`.
+	// The mode of the ACL engine. Supported values:
 	StrictMode pulumi.IntInput
 	// The ID of the VPC firewall.
 	VpcFirewallId pulumi.StringInput
@@ -313,7 +313,7 @@ func (o VpcFirewallAclEngineModeOutput) MemberUid() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *VpcFirewallAclEngineMode) pulumi.StringPtrOutput { return v.MemberUid }).(pulumi.StringPtrOutput)
 }
 
-// The mode of the ACL engine. Possible values are `0`, `1`.
+// The mode of the ACL engine. Supported values:
 func (o VpcFirewallAclEngineModeOutput) StrictMode() pulumi.IntOutput {
 	return o.ApplyT(func(v *VpcFirewallAclEngineMode) pulumi.IntOutput { return v.StrictMode }).(pulumi.IntOutput)
 }

@@ -47,14 +47,14 @@ public final class GetEcsInvocationsPlainArgs extends com.pulumi.resources.Invok
     }
 
     /**
-     * A list of Invocation IDs.
+     * A list of Invocation IDs. When `ids` is specified, each invocation is queried one by one to fetch its command output, and the returned invocations follow the order of the given `ids`; `pageNumber` has no effect in this case.
      * 
      */
     @Import(name="ids")
     private @Nullable List<String> ids;
 
     /**
-     * @return A list of Invocation IDs.
+     * @return A list of Invocation IDs. When `ids` is specified, each invocation is queried one by one to fetch its command output, and the returned invocations follow the order of the given `ids`; `pageNumber` has no effect in this case.
      * 
      */
     public Optional<List<String>> ids() {
@@ -158,7 +158,7 @@ public final class GetEcsInvocationsPlainArgs extends com.pulumi.resources.Invok
         }
 
         /**
-         * @param ids A list of Invocation IDs.
+         * @param ids A list of Invocation IDs. When `ids` is specified, each invocation is queried one by one to fetch its command output, and the returned invocations follow the order of the given `ids`; `pageNumber` has no effect in this case.
          * 
          * @return builder
          * 
@@ -169,7 +169,7 @@ public final class GetEcsInvocationsPlainArgs extends com.pulumi.resources.Invok
         }
 
         /**
-         * @param ids A list of Invocation IDs.
+         * @param ids A list of Invocation IDs. When `ids` is specified, each invocation is queried one by one to fetch its command output, and the returned invocations follow the order of the given `ids`; `pageNumber` has no effect in this case.
          * 
          * @return builder
          * 

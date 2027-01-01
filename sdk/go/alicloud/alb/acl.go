@@ -64,7 +64,8 @@ type Acl struct {
 	pulumi.CustomResourceState
 
 	// The list of the ACL entries. You can add up to `20` entries in each call.  See `aclEntries` below for details.
-	// **NOTE:** "Field 'acl_entries' has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource 'alicloud_alb_acl_entry_attachment'.",
+	//
+	// > **NOTE:** "Field `aclEntries` has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource `alb.AclEntryAttachment`.",
 	//
 	// Deprecated: Field 'acl_entries' has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource 'alicloud_alb_acl_entry_attachment'.
 	AclEntries AclAclEntryArrayOutput `pulumi:"aclEntries"`
@@ -74,7 +75,7 @@ type Acl struct {
 	DryRun pulumi.BoolPtrOutput `pulumi:"dryRun"`
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
-	// The state of the ACL. Valid values:`Provisioning`, `Available` and `Configuring`. `Provisioning`: The ACL is being created. `Available`: The ACL is available. `Configuring`: The ACL is being configured.
+	// (String) The state of the ACL. Valid values:`Provisioning`, `Available` and `Configuring`. `Provisioning`: The ACL is being created. `Available`: The ACL is available. `Configuring`: The ACL is being configured.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -111,7 +112,8 @@ func GetAcl(ctx *pulumi.Context,
 // Input properties used for looking up and filtering Acl resources.
 type aclState struct {
 	// The list of the ACL entries. You can add up to `20` entries in each call.  See `aclEntries` below for details.
-	// **NOTE:** "Field 'acl_entries' has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource 'alicloud_alb_acl_entry_attachment'.",
+	//
+	// > **NOTE:** "Field `aclEntries` has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource `alb.AclEntryAttachment`.",
 	//
 	// Deprecated: Field 'acl_entries' has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource 'alicloud_alb_acl_entry_attachment'.
 	AclEntries []AclAclEntry `pulumi:"aclEntries"`
@@ -121,7 +123,7 @@ type aclState struct {
 	DryRun *bool `pulumi:"dryRun"`
 	// The ID of the resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The state of the ACL. Valid values:`Provisioning`, `Available` and `Configuring`. `Provisioning`: The ACL is being created. `Available`: The ACL is available. `Configuring`: The ACL is being configured.
+	// (String) The state of the ACL. Valid values:`Provisioning`, `Available` and `Configuring`. `Provisioning`: The ACL is being created. `Available`: The ACL is available. `Configuring`: The ACL is being configured.
 	Status *string `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
@@ -129,7 +131,8 @@ type aclState struct {
 
 type AclState struct {
 	// The list of the ACL entries. You can add up to `20` entries in each call.  See `aclEntries` below for details.
-	// **NOTE:** "Field 'acl_entries' has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource 'alicloud_alb_acl_entry_attachment'.",
+	//
+	// > **NOTE:** "Field `aclEntries` has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource `alb.AclEntryAttachment`.",
 	//
 	// Deprecated: Field 'acl_entries' has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource 'alicloud_alb_acl_entry_attachment'.
 	AclEntries AclAclEntryArrayInput
@@ -139,7 +142,7 @@ type AclState struct {
 	DryRun pulumi.BoolPtrInput
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringPtrInput
-	// The state of the ACL. Valid values:`Provisioning`, `Available` and `Configuring`. `Provisioning`: The ACL is being created. `Available`: The ACL is available. `Configuring`: The ACL is being configured.
+	// (String) The state of the ACL. Valid values:`Provisioning`, `Available` and `Configuring`. `Provisioning`: The ACL is being created. `Available`: The ACL is available. `Configuring`: The ACL is being configured.
 	Status pulumi.StringPtrInput
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput
@@ -157,7 +160,8 @@ func AclExists(ctx *pulumi.Context,
 
 type aclArgs struct {
 	// The list of the ACL entries. You can add up to `20` entries in each call.  See `aclEntries` below for details.
-	// **NOTE:** "Field 'acl_entries' has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource 'alicloud_alb_acl_entry_attachment'.",
+	//
+	// > **NOTE:** "Field `aclEntries` has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource `alb.AclEntryAttachment`.",
 	//
 	// Deprecated: Field 'acl_entries' has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource 'alicloud_alb_acl_entry_attachment'.
 	AclEntries []AclAclEntry `pulumi:"aclEntries"`
@@ -174,7 +178,8 @@ type aclArgs struct {
 // The set of arguments for constructing a Acl resource.
 type AclArgs struct {
 	// The list of the ACL entries. You can add up to `20` entries in each call.  See `aclEntries` below for details.
-	// **NOTE:** "Field 'acl_entries' has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource 'alicloud_alb_acl_entry_attachment'.",
+	//
+	// > **NOTE:** "Field `aclEntries` has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource `alb.AclEntryAttachment`.",
 	//
 	// Deprecated: Field 'acl_entries' has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource 'alicloud_alb_acl_entry_attachment'.
 	AclEntries AclAclEntryArrayInput
@@ -276,7 +281,8 @@ func (o AclOutput) ToAclOutputWithContext(ctx context.Context) AclOutput {
 }
 
 // The list of the ACL entries. You can add up to `20` entries in each call.  See `aclEntries` below for details.
-// **NOTE:** "Field 'acl_entries' has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource 'alicloud_alb_acl_entry_attachment'.",
+//
+// > **NOTE:** "Field `aclEntries` has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource `alb.AclEntryAttachment`.",
 //
 // Deprecated: Field 'acl_entries' has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource 'alicloud_alb_acl_entry_attachment'.
 func (o AclOutput) AclEntries() AclAclEntryArrayOutput {
@@ -298,7 +304,7 @@ func (o AclOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Acl) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The state of the ACL. Valid values:`Provisioning`, `Available` and `Configuring`. `Provisioning`: The ACL is being created. `Available`: The ACL is available. `Configuring`: The ACL is being configured.
+// (String) The state of the ACL. Valid values:`Provisioning`, `Available` and `Configuring`. `Provisioning`: The ACL is being created. `Available`: The ACL is available. `Configuring`: The ACL is being configured.
 func (o AclOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Acl) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

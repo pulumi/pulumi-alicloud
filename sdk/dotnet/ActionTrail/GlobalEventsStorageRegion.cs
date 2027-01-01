@@ -16,6 +16,8 @@ namespace Pulumi.AliCloud.ActionTrail
     /// 
     /// &gt; **NOTE:** Available since v1.201.0.
     /// 
+    /// &gt; **NOTE:** Before changing the storage region, submit an Alibaba Cloud support ticket to obtain access to the `UpdateGlobalEventsStorageRegion` API. This resource manages an account-level setting. Destroying it only removes it from Terraform state; it does not reset the storage region or restore the previous value. To restore a previous region, configure that value and apply before removing the resource.
+    /// 
     /// ## Example Usage
     /// 
     /// ```csharp
@@ -38,13 +40,13 @@ namespace Pulumi.AliCloud.ActionTrail
     /// 
     /// ## Import
     /// 
-    /// Global events storage region not can be imported.
+    /// This resource does not support import.
     /// </summary>
     [AliCloudResourceType("alicloud:actiontrail/globalEventsStorageRegion:GlobalEventsStorageRegion")]
     public partial class GlobalEventsStorageRegion : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Global Events Storage Region.
+        /// The region ID used to store global events. Valid values: `cn-hangzhou` (China (Hangzhou)), `ap-southeast-1` (Singapore). When omitted, the provider reads the current setting without changing it.
         /// </summary>
         [Output("storageRegion")]
         public Output<string> StorageRegion { get; private set; } = null!;
@@ -96,7 +98,7 @@ namespace Pulumi.AliCloud.ActionTrail
     public sealed class GlobalEventsStorageRegionArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Global Events Storage Region.
+        /// The region ID used to store global events. Valid values: `cn-hangzhou` (China (Hangzhou)), `ap-southeast-1` (Singapore). When omitted, the provider reads the current setting without changing it.
         /// </summary>
         [Input("storageRegion")]
         public Input<string>? StorageRegion { get; set; }
@@ -110,7 +112,7 @@ namespace Pulumi.AliCloud.ActionTrail
     public sealed class GlobalEventsStorageRegionState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Global Events Storage Region.
+        /// The region ID used to store global events. Valid values: `cn-hangzhou` (China (Hangzhou)), `ap-southeast-1` (Singapore). When omitted, the provider reads the current setting without changing it.
         /// </summary>
         [Input("storageRegion")]
         public Input<string>? StorageRegion { get; set; }

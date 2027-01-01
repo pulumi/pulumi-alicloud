@@ -55,7 +55,7 @@ public final class EdgeKubernetesArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
+     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the `certificate_authority.client_cert` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
      * 
      * @deprecated Field &#39;client_cert&#39; has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource &#39;alicloud_cs_cluster_credential&#39; is recommended to manage cluster&#39;s kubeconfig, you can also save the &#39;certificate_authority.client_cert&#39; attribute content of new DataSource &#39;alicloud_cs_cluster_credential&#39; to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
      * 
@@ -65,7 +65,7 @@ public final class EdgeKubernetesArgs extends com.pulumi.resources.ResourceArgs 
     private @Nullable Output<String> clientCert;
 
     /**
-     * @return From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
+     * @return From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the `certificate_authority.client_cert` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
      * 
      * @deprecated Field &#39;client_cert&#39; has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource &#39;alicloud_cs_cluster_credential&#39; is recommended to manage cluster&#39;s kubeconfig, you can also save the &#39;certificate_authority.client_cert&#39; attribute content of new DataSource &#39;alicloud_cs_cluster_credential&#39; to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
      * 
@@ -76,7 +76,7 @@ public final class EdgeKubernetesArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
+     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the `certificate_authority.client_key` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
      * 
      * @deprecated Field &#39;client_key&#39; has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource &#39;alicloud_cs_cluster_credential&#39; is recommended to manage cluster&#39;s kubeconfig, you can also save the &#39;certificate_authority.client_key&#39; attribute content of new DataSource &#39;alicloud_cs_cluster_credential&#39; to an appropriate path(like ~/.kube/client-key.pem) for replace it.
      * 
@@ -86,7 +86,7 @@ public final class EdgeKubernetesArgs extends com.pulumi.resources.ResourceArgs 
     private @Nullable Output<String> clientKey;
 
     /**
-     * @return From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
+     * @return From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the `certificate_authority.client_key` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
      * 
      * @deprecated Field &#39;client_key&#39; has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource &#39;alicloud_cs_cluster_credential&#39; is recommended to manage cluster&#39;s kubeconfig, you can also save the &#39;certificate_authority.client_key&#39; attribute content of new DataSource &#39;alicloud_cs_cluster_credential&#39; to an appropriate path(like ~/.kube/client-key.pem) for replace it.
      * 
@@ -97,9 +97,9 @@ public final class EdgeKubernetesArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the certificate_authority.cluster_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
+     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the `certificate_authority.cluster_cert` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
      * 
-     * *Removed params*
+     * Removed params
      * 
      * @deprecated Field &#39;cluster_ca_cert&#39; has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource &#39;alicloud_cs_cluster_credential&#39; is recommended to manage cluster&#39;s kubeconfig, you can also save the &#39;certificate_authority.cluster_cert&#39; attribute content of new DataSource &#39;alicloud_cs_cluster_credential&#39; to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
      * 
@@ -109,9 +109,9 @@ public final class EdgeKubernetesArgs extends com.pulumi.resources.ResourceArgs 
     private @Nullable Output<String> clusterCaCert;
 
     /**
-     * @return From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the certificate_authority.cluster_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
+     * @return From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the `certificate_authority.cluster_cert` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
      * 
-     * *Removed params*
+     * Removed params
      * 
      * @deprecated Field &#39;cluster_ca_cert&#39; has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource &#39;alicloud_cs_cluster_credential&#39; is recommended to manage cluster&#39;s kubeconfig, you can also save the &#39;certificate_authority.cluster_cert&#39; attribute content of new DataSource &#39;alicloud_cs_cluster_credential&#39; to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
      * 
@@ -123,8 +123,8 @@ public final class EdgeKubernetesArgs extends com.pulumi.resources.ResourceArgs 
 
     /**
      * The cluster specifications of kubernetes cluster,which can be empty. Valid values:
-     * * ack.standard : Standard edge clusters.
-     * * ack.pro.small : Professional edge clusters.
+     * * `ack.standard` : Standard edge clusters.
+     * * `ack.pro.small` : Professional edge clusters.
      * 
      */
     @Import(name="clusterSpec")
@@ -132,8 +132,8 @@ public final class EdgeKubernetesArgs extends com.pulumi.resources.ResourceArgs 
 
     /**
      * @return The cluster specifications of kubernetes cluster,which can be empty. Valid values:
-     * * ack.standard : Standard edge clusters.
-     * * ack.pro.small : Professional edge clusters.
+     * * `ack.standard` : Standard edge clusters.
+     * * `ack.pro.small` : Professional edge clusters.
      * 
      */
     public Optional<Output<String>> clusterSpec() {
@@ -141,14 +141,14 @@ public final class EdgeKubernetesArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Whether to enable cluster deletion protection.
+     * Whether to enable cluster deletion protection. Default Value: `false`.
      * 
      */
     @Import(name="deletionProtection")
     private @Nullable Output<Boolean> deletionProtection;
 
     /**
-     * @return Whether to enable cluster deletion protection.
+     * @return Whether to enable cluster deletion protection. Default Value: `false`.
      * 
      */
     public Optional<Output<Boolean>> deletionProtection() {
@@ -171,14 +171,14 @@ public final class EdgeKubernetesArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Enable to create advanced security group. default: false. See [Advanced security group](https://www.alibabacloud.com/help/doc-detail/120621.htm).
+     * Enable to create advanced security group. default: `false`. See [Advanced security group](https://www.alibabacloud.com/help/doc-detail/120621.htm). It conflicts with `securityGroupId`.
      * 
      */
     @Import(name="isEnterpriseSecurityGroup")
     private @Nullable Output<Boolean> isEnterpriseSecurityGroup;
 
     /**
-     * @return Enable to create advanced security group. default: false. See [Advanced security group](https://www.alibabacloud.com/help/doc-detail/120621.htm).
+     * @return Enable to create advanced security group. default: `false`. See [Advanced security group](https://www.alibabacloud.com/help/doc-detail/120621.htm). It conflicts with `securityGroupId`.
      * 
      */
     public Optional<Output<Boolean>> isEnterpriseSecurityGroup() {
@@ -201,7 +201,7 @@ public final class EdgeKubernetesArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The path of kube config, like ~/.kube/config. Please use the attribute outputFile of new DataSource `alicloud.cs.getClusterCredential` to replace it.
+     * The path of kube config, like ~/.kube/config. Please use the attribute `outputFile` of new DataSource `alicloud.cs.getClusterCredential` to replace it.
      * 
      * @deprecated Field &#39;kube_config&#39; has been deprecated from provider version 1.187.0. Please use the attribute &#39;output_file&#39; of new DataSource &#39;alicloud_cs_cluster_credential&#39; to replace it.
      * 
@@ -211,7 +211,7 @@ public final class EdgeKubernetesArgs extends com.pulumi.resources.ResourceArgs 
     private @Nullable Output<String> kubeConfig;
 
     /**
-     * @return The path of kube config, like ~/.kube/config. Please use the attribute outputFile of new DataSource `alicloud.cs.getClusterCredential` to replace it.
+     * @return The path of kube config, like ~/.kube/config. Please use the attribute `outputFile` of new DataSource `alicloud.cs.getClusterCredential` to replace it.
      * 
      * @deprecated Field &#39;kube_config&#39; has been deprecated from provider version 1.187.0. Please use the attribute &#39;output_file&#39; of new DataSource &#39;alicloud_cs_cluster_credential&#39; to replace it.
      * 
@@ -222,20 +222,20 @@ public final class EdgeKubernetesArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The cluster api server load balance instance specification. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html).
+     * The cluster api server load balance instance specification. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Valid values: `slb.s1.small`, `slb.s2.small`, `slb.s2.medium`, `slb.s3.small`, `slb.s3.medium`, `slb.s3.large`.
      * -&gt;NOTE: If you want to use `Flannel` as CNI network plugin, You need to specific the `podCidr` field and addons with `flannel`.
      * 
-     * *Worker params*
+     * Worker params
      * 
      */
     @Import(name="loadBalancerSpec")
     private @Nullable Output<String> loadBalancerSpec;
 
     /**
-     * @return The cluster api server load balance instance specification. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html).
+     * @return The cluster api server load balance instance specification. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Valid values: `slb.s1.small`, `slb.s2.small`, `slb.s2.medium`, `slb.s3.small`, `slb.s3.medium`, `slb.s3.large`.
      * -&gt;NOTE: If you want to use `Flannel` as CNI network plugin, You need to specific the `podCidr` field and addons with `flannel`.
      * 
-     * *Worker params*
+     * Worker params
      * 
      */
     public Optional<Output<String>> loadBalancerSpec() {
@@ -279,14 +279,14 @@ public final class EdgeKubernetesArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The kubernetes cluster name&#39;s prefix. It is conflict with `name`. If it is specified, terraform will using it to build the only cluster name. Default to &#34;Terraform-Creation&#34;.
+     * The kubernetes cluster name&#39;s prefix. It is conflict with `name`. If it is specified, terraform will using it to build the only cluster name. Default to `Terraform-Creation`.
      * 
      */
     @Import(name="namePrefix")
     private @Nullable Output<String> namePrefix;
 
     /**
-     * @return The kubernetes cluster name&#39;s prefix. It is conflict with `name`. If it is specified, terraform will using it to build the only cluster name. Default to &#34;Terraform-Creation&#34;.
+     * @return The kubernetes cluster name&#39;s prefix. It is conflict with `name`. If it is specified, terraform will using it to build the only cluster name. Default to `Terraform-Creation`.
      * 
      */
     public Optional<Output<String>> namePrefix() {
@@ -294,14 +294,14 @@ public final class EdgeKubernetesArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Whether to create a new nat gateway while creating kubernetes cluster. Default to true. Then openapi in Alibaba Cloud are not all on intranet, So turn this option on is a good choice.
+     * Whether to create a new nat gateway while creating kubernetes cluster. Default to `true`. Then openapi in Alibaba Cloud are not all on intranet, So turn this option on is a good choice.
      * 
      */
     @Import(name="newNatGateway")
     private @Nullable Output<Boolean> newNatGateway;
 
     /**
-     * @return Whether to create a new nat gateway while creating kubernetes cluster. Default to true. Then openapi in Alibaba Cloud are not all on intranet, So turn this option on is a good choice.
+     * @return Whether to create a new nat gateway while creating kubernetes cluster. Default to `true`. Then openapi in Alibaba Cloud are not all on intranet, So turn this option on is a good choice.
      * 
      */
     public Optional<Output<Boolean>> newNatGateway() {
@@ -309,14 +309,14 @@ public final class EdgeKubernetesArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The node cidr block to specific how many pods can run on single node. 24-28 is allowed. 24 means 2^(32-24)-1=255 and the node can run at most 255 pods. default: 24
+     * The node cidr block to specific how many pods can run on single node. 24-28 is allowed. 24 means 2^(32-24)-1=255 and the node can run at most 255 pods. default: `24`
      * 
      */
     @Import(name="nodeCidrMask")
     private @Nullable Output<Integer> nodeCidrMask;
 
     /**
-     * @return The node cidr block to specific how many pods can run on single node. 24-28 is allowed. 24 means 2^(32-24)-1=255 and the node can run at most 255 pods. default: 24
+     * @return The node cidr block to specific how many pods can run on single node. 24-28 is allowed. 24 means 2^(32-24)-1=255 and the node can run at most 255 pods. default: `24`
      * 
      */
     public Optional<Output<Integer>> nodeCidrMask() {
@@ -324,14 +324,14 @@ public final class EdgeKubernetesArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The password of ssh login cluster node. You have to specify one of `password`, `keyName` `kmsEncryptedPassword` fields.
+     * The password of ssh login cluster node. You have to specify one of `password`, `keyName` `kmsEncryptedPassword` fields. This parameter conflicts with `keyName`.
      * 
      */
     @Import(name="password")
     private @Nullable Output<String> password;
 
     /**
-     * @return The password of ssh login cluster node. You have to specify one of `password`, `keyName` `kmsEncryptedPassword` fields.
+     * @return The password of ssh login cluster node. You have to specify one of `password`, `keyName` `kmsEncryptedPassword` fields. This parameter conflicts with `keyName`.
      * 
      */
     public Optional<Output<String>> password() {
@@ -354,14 +354,14 @@ public final class EdgeKubernetesArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Proxy mode is option of kube-proxy. options: iptables|ipvs. default: ipvs.
+     * Proxy mode is option of kube-proxy. options: iptables|ipvs. default: `ipvs`. Valid values: `iptables`, `ipvs`.
      * 
      */
     @Import(name="proxyMode")
     private @Nullable Output<String> proxyMode;
 
     /**
-     * @return Proxy mode is option of kube-proxy. options: iptables|ipvs. default: ipvs.
+     * @return Proxy mode is option of kube-proxy. options: iptables|ipvs. default: `ipvs`. Valid values: `iptables`, `ipvs`.
      * 
      */
     public Optional<Output<String>> proxyMode() {
@@ -459,18 +459,18 @@ public final class EdgeKubernetesArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Configure whether to save certificate authority data for your cluster to attribute `certificateAuthority`. For cluster security, recommended configuration as `true`. Will be removed with attribute certificateAuthority removed.
+     * Configure whether to save certificate authority data for your cluster to attribute `certificateAuthority`. For cluster security, recommended configuration as `true`. Will be removed with attribute `certificateAuthority` removed.
      * 
-     * *Network params*
+     * Network params
      * 
      */
     @Import(name="skipSetCertificateAuthority")
     private @Nullable Output<Boolean> skipSetCertificateAuthority;
 
     /**
-     * @return Configure whether to save certificate authority data for your cluster to attribute `certificateAuthority`. For cluster security, recommended configuration as `true`. Will be removed with attribute certificateAuthority removed.
+     * @return Configure whether to save certificate authority data for your cluster to attribute `certificateAuthority`. For cluster security, recommended configuration as `true`. Will be removed with attribute `certificateAuthority` removed.
      * 
-     * *Network params*
+     * Network params
      * 
      */
     public Optional<Output<Boolean>> skipSetCertificateAuthority() {
@@ -478,14 +478,14 @@ public final class EdgeKubernetesArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Whether to create internet load balancer for API Server. Default to true.
+     * Whether to create internet load balancer for API Server. Default to `true`.
      * 
      */
     @Import(name="slbInternetEnabled")
     private @Nullable Output<Boolean> slbInternetEnabled;
 
     /**
-     * @return Whether to create internet load balancer for API Server. Default to true.
+     * @return Whether to create internet load balancer for API Server. Default to `true`.
      * 
      */
     public Optional<Output<Boolean>> slbInternetEnabled() {
@@ -583,14 +583,14 @@ public final class EdgeKubernetesArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The system disk size of worker node. Its valid value range [20~32768] in GB. Default to 40.
+     * The system disk size of worker node. Its valid value range [20~32768] in GB. Default to `40`.
      * 
      */
     @Import(name="workerDiskSize")
     private @Nullable Output<Integer> workerDiskSize;
 
     /**
-     * @return The system disk size of worker node. Its valid value range [20~32768] in GB. Default to 40.
+     * @return The system disk size of worker node. Its valid value range [20~32768] in GB. Default to `40`.
      * 
      */
     public Optional<Output<Integer>> workerDiskSize() {
@@ -600,7 +600,7 @@ public final class EdgeKubernetesArgs extends com.pulumi.resources.ResourceArgs 
     /**
      * Worker node system disk auto snapshot policy.
      * 
-     * *Computed params*
+     * Computed params
      * 
      * You can set some file paths to save kubeConfig information, but this way is cumbersome. Since version 1.105.0, we&#39;ve written it to tf state file. About its use，see export attribute certificate_authority. From version 1.187.0+, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kube_config.
      * 
@@ -611,7 +611,7 @@ public final class EdgeKubernetesArgs extends com.pulumi.resources.ResourceArgs 
     /**
      * @return Worker node system disk auto snapshot policy.
      * 
-     * *Computed params*
+     * Computed params
      * 
      * You can set some file paths to save kubeConfig information, but this way is cumbersome. Since version 1.105.0, we&#39;ve written it to tf state file. About its use，see export attribute certificate_authority. From version 1.187.0+, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kube_config.
      * 
@@ -651,14 +651,14 @@ public final class EdgeKubernetesArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The cloud worker node number of the edge kubernetes cluster. Default to 1. It is limited up to 50 and if you want to enlarge it, please apply white list or contact with us.
+     * The cloud worker node number of the edge kubernetes cluster. Default to `1`. It is limited up to 50 and if you want to enlarge it, please apply white list or contact with us.
      * 
      */
     @Import(name="workerNumber", required=true)
     private Output<Integer> workerNumber;
 
     /**
-     * @return The cloud worker node number of the edge kubernetes cluster. Default to 1. It is limited up to 50 and if you want to enlarge it, please apply white list or contact with us.
+     * @return The cloud worker node number of the edge kubernetes cluster. Default to `1`. It is limited up to 50 and if you want to enlarge it, please apply white list or contact with us.
      * 
      */
     public Output<Integer> workerNumber() {
@@ -796,7 +796,7 @@ public final class EdgeKubernetesArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param clientCert From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
+         * @param clientCert From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the `certificate_authority.client_cert` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
          * 
          * @return builder
          * 
@@ -810,7 +810,7 @@ public final class EdgeKubernetesArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param clientCert From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
+         * @param clientCert From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the `certificate_authority.client_cert` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
          * 
          * @return builder
          * 
@@ -823,7 +823,7 @@ public final class EdgeKubernetesArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param clientKey From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
+         * @param clientKey From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the `certificate_authority.client_key` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
          * 
          * @return builder
          * 
@@ -837,7 +837,7 @@ public final class EdgeKubernetesArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param clientKey From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
+         * @param clientKey From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the `certificate_authority.client_key` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
          * 
          * @return builder
          * 
@@ -850,9 +850,9 @@ public final class EdgeKubernetesArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param clusterCaCert From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the certificate_authority.cluster_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
+         * @param clusterCaCert From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the `certificate_authority.cluster_cert` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
          * 
-         * *Removed params*
+         * Removed params
          * 
          * @return builder
          * 
@@ -866,9 +866,9 @@ public final class EdgeKubernetesArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param clusterCaCert From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the certificate_authority.cluster_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
+         * @param clusterCaCert From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the `certificate_authority.cluster_cert` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
          * 
-         * *Removed params*
+         * Removed params
          * 
          * @return builder
          * 
@@ -882,8 +882,8 @@ public final class EdgeKubernetesArgs extends com.pulumi.resources.ResourceArgs 
 
         /**
          * @param clusterSpec The cluster specifications of kubernetes cluster,which can be empty. Valid values:
-         * * ack.standard : Standard edge clusters.
-         * * ack.pro.small : Professional edge clusters.
+         * * `ack.standard` : Standard edge clusters.
+         * * `ack.pro.small` : Professional edge clusters.
          * 
          * @return builder
          * 
@@ -895,8 +895,8 @@ public final class EdgeKubernetesArgs extends com.pulumi.resources.ResourceArgs 
 
         /**
          * @param clusterSpec The cluster specifications of kubernetes cluster,which can be empty. Valid values:
-         * * ack.standard : Standard edge clusters.
-         * * ack.pro.small : Professional edge clusters.
+         * * `ack.standard` : Standard edge clusters.
+         * * `ack.pro.small` : Professional edge clusters.
          * 
          * @return builder
          * 
@@ -906,7 +906,7 @@ public final class EdgeKubernetesArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param deletionProtection Whether to enable cluster deletion protection.
+         * @param deletionProtection Whether to enable cluster deletion protection. Default Value: `false`.
          * 
          * @return builder
          * 
@@ -917,7 +917,7 @@ public final class EdgeKubernetesArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param deletionProtection Whether to enable cluster deletion protection.
+         * @param deletionProtection Whether to enable cluster deletion protection. Default Value: `false`.
          * 
          * @return builder
          * 
@@ -948,7 +948,7 @@ public final class EdgeKubernetesArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param isEnterpriseSecurityGroup Enable to create advanced security group. default: false. See [Advanced security group](https://www.alibabacloud.com/help/doc-detail/120621.htm).
+         * @param isEnterpriseSecurityGroup Enable to create advanced security group. default: `false`. See [Advanced security group](https://www.alibabacloud.com/help/doc-detail/120621.htm). It conflicts with `securityGroupId`.
          * 
          * @return builder
          * 
@@ -959,7 +959,7 @@ public final class EdgeKubernetesArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param isEnterpriseSecurityGroup Enable to create advanced security group. default: false. See [Advanced security group](https://www.alibabacloud.com/help/doc-detail/120621.htm).
+         * @param isEnterpriseSecurityGroup Enable to create advanced security group. default: `false`. See [Advanced security group](https://www.alibabacloud.com/help/doc-detail/120621.htm). It conflicts with `securityGroupId`.
          * 
          * @return builder
          * 
@@ -990,7 +990,7 @@ public final class EdgeKubernetesArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param kubeConfig The path of kube config, like ~/.kube/config. Please use the attribute outputFile of new DataSource `alicloud.cs.getClusterCredential` to replace it.
+         * @param kubeConfig The path of kube config, like ~/.kube/config. Please use the attribute `outputFile` of new DataSource `alicloud.cs.getClusterCredential` to replace it.
          * 
          * @return builder
          * 
@@ -1004,7 +1004,7 @@ public final class EdgeKubernetesArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param kubeConfig The path of kube config, like ~/.kube/config. Please use the attribute outputFile of new DataSource `alicloud.cs.getClusterCredential` to replace it.
+         * @param kubeConfig The path of kube config, like ~/.kube/config. Please use the attribute `outputFile` of new DataSource `alicloud.cs.getClusterCredential` to replace it.
          * 
          * @return builder
          * 
@@ -1017,10 +1017,10 @@ public final class EdgeKubernetesArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param loadBalancerSpec The cluster api server load balance instance specification. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html).
+         * @param loadBalancerSpec The cluster api server load balance instance specification. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Valid values: `slb.s1.small`, `slb.s2.small`, `slb.s2.medium`, `slb.s3.small`, `slb.s3.medium`, `slb.s3.large`.
          * -&gt;NOTE: If you want to use `Flannel` as CNI network plugin, You need to specific the `podCidr` field and addons with `flannel`.
          * 
-         * *Worker params*
+         * Worker params
          * 
          * @return builder
          * 
@@ -1031,10 +1031,10 @@ public final class EdgeKubernetesArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param loadBalancerSpec The cluster api server load balance instance specification. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html).
+         * @param loadBalancerSpec The cluster api server load balance instance specification. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Valid values: `slb.s1.small`, `slb.s2.small`, `slb.s2.medium`, `slb.s3.small`, `slb.s3.medium`, `slb.s3.large`.
          * -&gt;NOTE: If you want to use `Flannel` as CNI network plugin, You need to specific the `podCidr` field and addons with `flannel`.
          * 
-         * *Worker params*
+         * Worker params
          * 
          * @return builder
          * 
@@ -1092,7 +1092,7 @@ public final class EdgeKubernetesArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param namePrefix The kubernetes cluster name&#39;s prefix. It is conflict with `name`. If it is specified, terraform will using it to build the only cluster name. Default to &#34;Terraform-Creation&#34;.
+         * @param namePrefix The kubernetes cluster name&#39;s prefix. It is conflict with `name`. If it is specified, terraform will using it to build the only cluster name. Default to `Terraform-Creation`.
          * 
          * @return builder
          * 
@@ -1103,7 +1103,7 @@ public final class EdgeKubernetesArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param namePrefix The kubernetes cluster name&#39;s prefix. It is conflict with `name`. If it is specified, terraform will using it to build the only cluster name. Default to &#34;Terraform-Creation&#34;.
+         * @param namePrefix The kubernetes cluster name&#39;s prefix. It is conflict with `name`. If it is specified, terraform will using it to build the only cluster name. Default to `Terraform-Creation`.
          * 
          * @return builder
          * 
@@ -1113,7 +1113,7 @@ public final class EdgeKubernetesArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param newNatGateway Whether to create a new nat gateway while creating kubernetes cluster. Default to true. Then openapi in Alibaba Cloud are not all on intranet, So turn this option on is a good choice.
+         * @param newNatGateway Whether to create a new nat gateway while creating kubernetes cluster. Default to `true`. Then openapi in Alibaba Cloud are not all on intranet, So turn this option on is a good choice.
          * 
          * @return builder
          * 
@@ -1124,7 +1124,7 @@ public final class EdgeKubernetesArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param newNatGateway Whether to create a new nat gateway while creating kubernetes cluster. Default to true. Then openapi in Alibaba Cloud are not all on intranet, So turn this option on is a good choice.
+         * @param newNatGateway Whether to create a new nat gateway while creating kubernetes cluster. Default to `true`. Then openapi in Alibaba Cloud are not all on intranet, So turn this option on is a good choice.
          * 
          * @return builder
          * 
@@ -1134,7 +1134,7 @@ public final class EdgeKubernetesArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param nodeCidrMask The node cidr block to specific how many pods can run on single node. 24-28 is allowed. 24 means 2^(32-24)-1=255 and the node can run at most 255 pods. default: 24
+         * @param nodeCidrMask The node cidr block to specific how many pods can run on single node. 24-28 is allowed. 24 means 2^(32-24)-1=255 and the node can run at most 255 pods. default: `24`
          * 
          * @return builder
          * 
@@ -1145,7 +1145,7 @@ public final class EdgeKubernetesArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param nodeCidrMask The node cidr block to specific how many pods can run on single node. 24-28 is allowed. 24 means 2^(32-24)-1=255 and the node can run at most 255 pods. default: 24
+         * @param nodeCidrMask The node cidr block to specific how many pods can run on single node. 24-28 is allowed. 24 means 2^(32-24)-1=255 and the node can run at most 255 pods. default: `24`
          * 
          * @return builder
          * 
@@ -1155,7 +1155,7 @@ public final class EdgeKubernetesArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param password The password of ssh login cluster node. You have to specify one of `password`, `keyName` `kmsEncryptedPassword` fields.
+         * @param password The password of ssh login cluster node. You have to specify one of `password`, `keyName` `kmsEncryptedPassword` fields. This parameter conflicts with `keyName`.
          * 
          * @return builder
          * 
@@ -1166,7 +1166,7 @@ public final class EdgeKubernetesArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param password The password of ssh login cluster node. You have to specify one of `password`, `keyName` `kmsEncryptedPassword` fields.
+         * @param password The password of ssh login cluster node. You have to specify one of `password`, `keyName` `kmsEncryptedPassword` fields. This parameter conflicts with `keyName`.
          * 
          * @return builder
          * 
@@ -1197,7 +1197,7 @@ public final class EdgeKubernetesArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param proxyMode Proxy mode is option of kube-proxy. options: iptables|ipvs. default: ipvs.
+         * @param proxyMode Proxy mode is option of kube-proxy. options: iptables|ipvs. default: `ipvs`. Valid values: `iptables`, `ipvs`.
          * 
          * @return builder
          * 
@@ -1208,7 +1208,7 @@ public final class EdgeKubernetesArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param proxyMode Proxy mode is option of kube-proxy. options: iptables|ipvs. default: ipvs.
+         * @param proxyMode Proxy mode is option of kube-proxy. options: iptables|ipvs. default: `ipvs`. Valid values: `iptables`, `ipvs`.
          * 
          * @return builder
          * 
@@ -1374,9 +1374,9 @@ public final class EdgeKubernetesArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param skipSetCertificateAuthority Configure whether to save certificate authority data for your cluster to attribute `certificateAuthority`. For cluster security, recommended configuration as `true`. Will be removed with attribute certificateAuthority removed.
+         * @param skipSetCertificateAuthority Configure whether to save certificate authority data for your cluster to attribute `certificateAuthority`. For cluster security, recommended configuration as `true`. Will be removed with attribute `certificateAuthority` removed.
          * 
-         * *Network params*
+         * Network params
          * 
          * @return builder
          * 
@@ -1387,9 +1387,9 @@ public final class EdgeKubernetesArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param skipSetCertificateAuthority Configure whether to save certificate authority data for your cluster to attribute `certificateAuthority`. For cluster security, recommended configuration as `true`. Will be removed with attribute certificateAuthority removed.
+         * @param skipSetCertificateAuthority Configure whether to save certificate authority data for your cluster to attribute `certificateAuthority`. For cluster security, recommended configuration as `true`. Will be removed with attribute `certificateAuthority` removed.
          * 
-         * *Network params*
+         * Network params
          * 
          * @return builder
          * 
@@ -1399,7 +1399,7 @@ public final class EdgeKubernetesArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param slbInternetEnabled Whether to create internet load balancer for API Server. Default to true.
+         * @param slbInternetEnabled Whether to create internet load balancer for API Server. Default to `true`.
          * 
          * @return builder
          * 
@@ -1410,7 +1410,7 @@ public final class EdgeKubernetesArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param slbInternetEnabled Whether to create internet load balancer for API Server. Default to true.
+         * @param slbInternetEnabled Whether to create internet load balancer for API Server. Default to `true`.
          * 
          * @return builder
          * 
@@ -1556,7 +1556,7 @@ public final class EdgeKubernetesArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param workerDiskSize The system disk size of worker node. Its valid value range [20~32768] in GB. Default to 40.
+         * @param workerDiskSize The system disk size of worker node. Its valid value range [20~32768] in GB. Default to `40`.
          * 
          * @return builder
          * 
@@ -1567,7 +1567,7 @@ public final class EdgeKubernetesArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param workerDiskSize The system disk size of worker node. Its valid value range [20~32768] in GB. Default to 40.
+         * @param workerDiskSize The system disk size of worker node. Its valid value range [20~32768] in GB. Default to `40`.
          * 
          * @return builder
          * 
@@ -1579,7 +1579,7 @@ public final class EdgeKubernetesArgs extends com.pulumi.resources.ResourceArgs 
         /**
          * @param workerDiskSnapshotPolicyId Worker node system disk auto snapshot policy.
          * 
-         * *Computed params*
+         * Computed params
          * 
          * You can set some file paths to save kubeConfig information, but this way is cumbersome. Since version 1.105.0, we&#39;ve written it to tf state file. About its use，see export attribute certificate_authority. From version 1.187.0+, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kube_config.
          * 
@@ -1594,7 +1594,7 @@ public final class EdgeKubernetesArgs extends com.pulumi.resources.ResourceArgs 
         /**
          * @param workerDiskSnapshotPolicyId Worker node system disk auto snapshot policy.
          * 
-         * *Computed params*
+         * Computed params
          * 
          * You can set some file paths to save kubeConfig information, but this way is cumbersome. Since version 1.105.0, we&#39;ve written it to tf state file. About its use，see export attribute certificate_authority. From version 1.187.0+, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kube_config.
          * 
@@ -1658,7 +1658,7 @@ public final class EdgeKubernetesArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param workerNumber The cloud worker node number of the edge kubernetes cluster. Default to 1. It is limited up to 50 and if you want to enlarge it, please apply white list or contact with us.
+         * @param workerNumber The cloud worker node number of the edge kubernetes cluster. Default to `1`. It is limited up to 50 and if you want to enlarge it, please apply white list or contact with us.
          * 
          * @return builder
          * 
@@ -1669,7 +1669,7 @@ public final class EdgeKubernetesArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param workerNumber The cloud worker node number of the edge kubernetes cluster. Default to 1. It is limited up to 50 and if you want to enlarge it, please apply white list or contact with us.
+         * @param workerNumber The cloud worker node number of the edge kubernetes cluster. Default to `1`. It is limited up to 50 and if you want to enlarge it, please apply white list or contact with us.
          * 
          * @return builder
          * 

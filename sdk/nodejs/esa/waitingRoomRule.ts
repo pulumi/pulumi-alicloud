@@ -132,7 +132,7 @@ export class WaitingRoomRule extends pulumi.CustomResource {
      */
     declare public readonly waitingRoomId: pulumi.Output<string>;
     /**
-     * The rule ID, which can be used to query a specific rule.
+     * (Int) The rule ID, which can be used to query a specific rule.
      */
     declare public /*out*/ readonly waitingRoomRuleId: pulumi.Output<number>;
 
@@ -211,7 +211,7 @@ export interface WaitingRoomRuleState {
      */
     waitingRoomId?: pulumi.Input<string | undefined>;
     /**
-     * The rule ID, which can be used to query a specific rule.
+     * (Int) The rule ID, which can be used to query a specific rule.
      */
     waitingRoomRuleId?: pulumi.Input<number | undefined>;
 }

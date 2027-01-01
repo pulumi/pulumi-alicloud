@@ -77,23 +77,23 @@ type GetPoliciesArgs struct {
 
 // A collection of values returned by getPolicies.
 type GetPoliciesResult struct {
-	// The Mount point id list.
+	// (List) The Mount point id list.
 	AttachResourceIds *string `pulumi:"attachResourceIds"`
-	// The mount point type of the policy.
+	// (String) The mount point type of the policy.
 	AttachResourceType *string `pulumi:"attachResourceType"`
 	EnableDetails      *bool   `pulumi:"enableDetails"`
-	// Environment id.
+	// (String) Environment id.
 	EnvironmentId *string `pulumi:"environmentId"`
-	// Gateway id.
+	// (String) Gateway id.
 	GatewayId *string `pulumi:"gatewayId"`
 	// The provider-assigned unique ID for this managed resource.
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Policy names.
+	// (List) A list of Policy names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of Policy Entries. Each element contains the following attributes:
+	// A list of Policy Entries.
 	Policies []GetPoliciesPolicy `pulumi:"policies"`
 }
 
@@ -141,12 +141,12 @@ func (o GetPoliciesResultOutput) ToGetPoliciesResultOutputWithContext(ctx contex
 	return o
 }
 
-// The Mount point id list.
+// (List) The Mount point id list.
 func (o GetPoliciesResultOutput) AttachResourceIds() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetPoliciesResult) *string { return v.AttachResourceIds }).(pulumi.StringPtrOutput)
 }
 
-// The mount point type of the policy.
+// (String) The mount point type of the policy.
 func (o GetPoliciesResultOutput) AttachResourceType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetPoliciesResult) *string { return v.AttachResourceType }).(pulumi.StringPtrOutput)
 }
@@ -155,12 +155,12 @@ func (o GetPoliciesResultOutput) EnableDetails() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetPoliciesResult) *bool { return v.EnableDetails }).(pulumi.BoolPtrOutput)
 }
 
-// Environment id.
+// (String) Environment id.
 func (o GetPoliciesResultOutput) EnvironmentId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetPoliciesResult) *string { return v.EnvironmentId }).(pulumi.StringPtrOutput)
 }
 
-// Gateway id.
+// (String) Gateway id.
 func (o GetPoliciesResultOutput) GatewayId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetPoliciesResult) *string { return v.GatewayId }).(pulumi.StringPtrOutput)
 }
@@ -178,7 +178,7 @@ func (o GetPoliciesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetPoliciesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Policy names.
+// (List) A list of Policy names.
 func (o GetPoliciesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetPoliciesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -187,7 +187,7 @@ func (o GetPoliciesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetPoliciesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of Policy Entries. Each element contains the following attributes:
+// A list of Policy Entries.
 func (o GetPoliciesResultOutput) Policies() GetPoliciesPolicyArrayOutput {
 	return o.ApplyT(func(v GetPoliciesResult) []GetPoliciesPolicy { return v.Policies }).(GetPoliciesPolicyArrayOutput)
 }

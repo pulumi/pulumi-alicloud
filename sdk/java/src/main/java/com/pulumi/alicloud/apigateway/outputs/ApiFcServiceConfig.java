@@ -43,7 +43,7 @@ public final class ApiFcServiceConfig {
      */
     private @Nullable String functionName;
     /**
-     * @return The type of function compute service. Supports values of `FCEvent`,`HttpTrigger`. Default value: `FCEvent`.
+     * @return The type of function compute service. Supports values of `FCEvent`,`HttpTrigger`. Default value: `FCEvent`. Valid values: `FCEvent`, `HttpTrigger`.
      * 
      */
     private @Nullable String functionType;
@@ -128,7 +128,7 @@ public final class ApiFcServiceConfig {
         return Optional.ofNullable(this.functionName);
     }
     /**
-     * @return The type of function compute service. Supports values of `FCEvent`,`HttpTrigger`. Default value: `FCEvent`.
+     * @return The type of function compute service. Supports values of `FCEvent`,`HttpTrigger`. Default value: `FCEvent`. Valid values: `FCEvent`, `HttpTrigger`.
      * 
      */
     public Optional<String> functionType() {

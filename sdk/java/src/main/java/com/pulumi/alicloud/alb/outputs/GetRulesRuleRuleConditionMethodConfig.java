@@ -12,14 +12,14 @@ import java.util.Objects;
 @CustomType
 public final class GetRulesRuleRuleConditionMethodConfig {
     /**
-     * @return Add one or more IP addresses or IP address segments.
+     * @return (List) Add one or more IP addresses or IP address segments.
      * 
      */
     private List<String> values;
 
     private GetRulesRuleRuleConditionMethodConfig() {}
     /**
-     * @return Add one or more IP addresses or IP address segments.
+     * @return (List) Add one or more IP addresses or IP address segments.
      * 
      */
     public List<String> values() {

@@ -31,14 +31,14 @@ public final class BucketDataRedundancyTransitionState extends com.pulumi.resour
     }
 
     /**
-     * Stores the creation time of the redundant transformation task.
+     * (String) Stores the creation time of the redundant transformation task.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return Stores the creation time of the redundant transformation task.
+     * @return (String) Stores the creation time of the redundant transformation task.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -46,14 +46,14 @@ public final class BucketDataRedundancyTransitionState extends com.pulumi.resour
     }
 
     /**
-     * Stores the state of the redundant translation task. The values are as follows:  Queueing: in the queue.  Processing: In progress.  Finished: Finished.
+     * (String) Stores the state of the redundant translation task. The values are as follows:  Queueing: in the queue.  Processing: In progress.  Finished: Finished.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Stores the state of the redundant translation task. The values are as follows:  Queueing: in the queue.  Processing: In progress.  Finished: Finished.
+     * @return (String) Stores the state of the redundant translation task. The values are as follows:  Queueing: in the queue.  Processing: In progress.  Finished: Finished.
      * 
      */
     public Optional<Output<String>> status() {
@@ -61,14 +61,14 @@ public final class BucketDataRedundancyTransitionState extends com.pulumi.resour
     }
 
     /**
-     * Unique identification of the storage redundancy conversion task.
+     * (String) Unique identification of the storage redundancy conversion task.
      * 
      */
     @Import(name="taskId")
     private @Nullable Output<String> taskId;
 
     /**
-     * @return Unique identification of the storage redundancy conversion task.
+     * @return (String) Unique identification of the storage redundancy conversion task.
      * 
      */
     public Optional<Output<String>> taskId() {
@@ -124,7 +124,7 @@ public final class BucketDataRedundancyTransitionState extends com.pulumi.resour
         }
 
         /**
-         * @param createTime Stores the creation time of the redundant transformation task.
+         * @param createTime (String) Stores the creation time of the redundant transformation task.
          * 
          * @return builder
          * 
@@ -135,7 +135,7 @@ public final class BucketDataRedundancyTransitionState extends com.pulumi.resour
         }
 
         /**
-         * @param createTime Stores the creation time of the redundant transformation task.
+         * @param createTime (String) Stores the creation time of the redundant transformation task.
          * 
          * @return builder
          * 
@@ -145,7 +145,7 @@ public final class BucketDataRedundancyTransitionState extends com.pulumi.resour
         }
 
         /**
-         * @param status Stores the state of the redundant translation task. The values are as follows:  Queueing: in the queue.  Processing: In progress.  Finished: Finished.
+         * @param status (String) Stores the state of the redundant translation task. The values are as follows:  Queueing: in the queue.  Processing: In progress.  Finished: Finished.
          * 
          * @return builder
          * 
@@ -156,7 +156,7 @@ public final class BucketDataRedundancyTransitionState extends com.pulumi.resour
         }
 
         /**
-         * @param status Stores the state of the redundant translation task. The values are as follows:  Queueing: in the queue.  Processing: In progress.  Finished: Finished.
+         * @param status (String) Stores the state of the redundant translation task. The values are as follows:  Queueing: in the queue.  Processing: In progress.  Finished: Finished.
          * 
          * @return builder
          * 
@@ -166,7 +166,7 @@ public final class BucketDataRedundancyTransitionState extends com.pulumi.resour
         }
 
         /**
-         * @param taskId Unique identification of the storage redundancy conversion task.
+         * @param taskId (String) Unique identification of the storage redundancy conversion task.
          * 
          * @return builder
          * 
@@ -177,7 +177,7 @@ public final class BucketDataRedundancyTransitionState extends com.pulumi.resour
         }
 
         /**
-         * @param taskId Unique identification of the storage redundancy conversion task.
+         * @param taskId (String) Unique identification of the storage redundancy conversion task.
          * 
          * @return builder
          * 

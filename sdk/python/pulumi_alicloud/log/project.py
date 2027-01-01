@@ -19,28 +19,34 @@ __all__ = ['ProjectArgs', 'Project']
 @pulumi.input_type
 class ProjectArgs:
     def __init__(__self__, *,
+                 data_redundancy_type: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  policy: pulumi.Input[Optional[_builtins.str]] = None,
                  project_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 recycle_bin_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         The set of arguments for constructing a Project resource.
 
+        :param pulumi.Input[_builtins.str] data_redundancy_type: The data redundancy type of the project. Valid values: `LRS` and `ZRS`. If not specified, the project is created with the region default and the applied value is read back. In regions with multiple availability zones, the service applies `ZRS` by default and also when `LRS` is requested explicitly; regions with a single availability zone only support `LRS`. The applied value is read back after creation. **WARNING**: do not set this argument to `LRS` in a region with multiple availability zones: the service still creates the project as `ZRS`, so the read-back value never matches the configuration, every `apply` destroys and recreates the whole project (including all of its Logstores and data), and the plan never converges. Omit the argument, or set it to `ZRS`. Changing this value forces the project to be replaced (destroyed and recreated). Before specifying `ZRS`, see [Storage redundancy](https://www.alibabacloud.com/help/sls/storage-redundancy) to confirm that the region supports ZRS.
         :param pulumi.Input[_builtins.str] description: Description.
-        :param pulumi.Input[_builtins.str] name: . Field 'name' has been deprecated from provider version 1.223.0. New field 'project_name' instead.
-        :param pulumi.Input[_builtins.str] policy: Log project policy, used to set a policy for a project.
-        :param pulumi.Input[_builtins.str] project_name: The name of the log project. It is the only in one Alicloud account. The project name is globally unique in Alibaba Cloud and cannot be modified after it is created. The naming rules are as follows:
+        :param pulumi.Input[_builtins.str] name: . Field `name` has been deprecated from provider version 1.223.0. New field `project_name` instead.
+        :param pulumi.Input[_builtins.str] policy: The project's access policy as a JSON string. Use `jsonencode` to encode a Terraform object or provide a JSON heredoc. Terraform checks the JSON syntax during planning.
+        :param pulumi.Input[_builtins.str] project_name: The globally unique project name. Specify exactly one of `project_name` and the deprecated `name`; use `project_name` for new configurations. Changing the name replaces the project. The naming rules are as follows:
                - The project name must be globally unique.
                - The name can contain only lowercase letters, digits, and hyphens (-).
                - It must start and end with a lowercase letter or number.
                - The value contains 3 to 63 characters.
+        :param pulumi.Input[_builtins.bool] recycle_bin_enabled: Whether to enable the recycle bin of the project. If not specified, the value returned by the service is used and read back. Set `true` to enable the recycle bin or `false` to disable it. Removing this argument keeps the current value. Changing this value updates the project in place.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Tag.
                
                The following arguments will be discarded. Please use new fields as soon as possible:
         """
+        if data_redundancy_type is not None:
+            pulumi.set(__self__, "data_redundancy_type", data_redundancy_type)
         if description is not None:
             pulumi.set(__self__, "description", description)
         if name is not None:
@@ -52,10 +58,24 @@ class ProjectArgs:
             pulumi.set(__self__, "policy", policy)
         if project_name is not None:
             pulumi.set(__self__, "project_name", project_name)
+        if recycle_bin_enabled is not None:
+            pulumi.set(__self__, "recycle_bin_enabled", recycle_bin_enabled)
         if resource_group_id is not None:
             pulumi.set(__self__, "resource_group_id", resource_group_id)
         if tags is not None:
             pulumi.set(__self__, "tags", tags)
+
+    @_builtins.property
+    @pulumi.getter(name="dataRedundancyType")
+    def data_redundancy_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The data redundancy type of the project. Valid values: `LRS` and `ZRS`. If not specified, the project is created with the region default and the applied value is read back. In regions with multiple availability zones, the service applies `ZRS` by default and also when `LRS` is requested explicitly; regions with a single availability zone only support `LRS`. The applied value is read back after creation. **WARNING**: do not set this argument to `LRS` in a region with multiple availability zones: the service still creates the project as `ZRS`, so the read-back value never matches the configuration, every `apply` destroys and recreates the whole project (including all of its Logstores and data), and the plan never converges. Omit the argument, or set it to `ZRS`. Changing this value forces the project to be replaced (destroyed and recreated). Before specifying `ZRS`, see [Storage redundancy](https://www.alibabacloud.com/help/sls/storage-redundancy) to confirm that the region supports ZRS.
+        """
+        return pulumi.get(self, "data_redundancy_type")
+
+    @data_redundancy_type.setter
+    def data_redundancy_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "data_redundancy_type", value)
 
     @_builtins.property
     @pulumi.getter
@@ -74,7 +94,7 @@ class ProjectArgs:
     @_utilities.deprecated("""Field 'name' has been deprecated since provider version 1.223.0. New field 'project_name' instead.""")
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        . Field 'name' has been deprecated from provider version 1.223.0. New field 'project_name' instead.
+        . Field `name` has been deprecated from provider version 1.223.0. New field `project_name` instead.
         """
         return pulumi.get(self, "name")
 
@@ -86,7 +106,7 @@ class ProjectArgs:
     @pulumi.getter
     def policy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Log project policy, used to set a policy for a project.
+        The project's access policy as a JSON string. Use `jsonencode` to encode a Terraform object or provide a JSON heredoc. Terraform checks the JSON syntax during planning.
         """
         return pulumi.get(self, "policy")
 
@@ -98,7 +118,7 @@ class ProjectArgs:
     @pulumi.getter(name="projectName")
     def project_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the log project. It is the only in one Alicloud account. The project name is globally unique in Alibaba Cloud and cannot be modified after it is created. The naming rules are as follows:
+        The globally unique project name. Specify exactly one of `project_name` and the deprecated `name`; use `project_name` for new configurations. Changing the name replaces the project. The naming rules are as follows:
         - The project name must be globally unique.
         - The name can contain only lowercase letters, digits, and hyphens (-).
         - It must start and end with a lowercase letter or number.
@@ -109,6 +129,18 @@ class ProjectArgs:
     @project_name.setter
     def project_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "project_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="recycleBinEnabled")
+    def recycle_bin_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to enable the recycle bin of the project. If not specified, the value returned by the service is used and read back. Set `true` to enable the recycle bin or `false` to disable it. Removing this argument keeps the current value. Changing this value updates the project in place.
+        """
+        return pulumi.get(self, "recycle_bin_enabled")
+
+    @recycle_bin_enabled.setter
+    def recycle_bin_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "recycle_bin_enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="resourceGroupId")
@@ -141,33 +173,39 @@ class ProjectArgs:
 class _ProjectState:
     def __init__(__self__, *,
                  create_time: pulumi.Input[Optional[_builtins.str]] = None,
+                 data_redundancy_type: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  policy: pulumi.Input[Optional[_builtins.str]] = None,
                  project_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 recycle_bin_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Input properties used for looking up and filtering Project resources.
 
-        :param pulumi.Input[_builtins.str] create_time: CreateTime.
+        :param pulumi.Input[_builtins.str] create_time: (String) CreateTime.
+        :param pulumi.Input[_builtins.str] data_redundancy_type: The data redundancy type of the project. Valid values: `LRS` and `ZRS`. If not specified, the project is created with the region default and the applied value is read back. In regions with multiple availability zones, the service applies `ZRS` by default and also when `LRS` is requested explicitly; regions with a single availability zone only support `LRS`. The applied value is read back after creation. **WARNING**: do not set this argument to `LRS` in a region with multiple availability zones: the service still creates the project as `ZRS`, so the read-back value never matches the configuration, every `apply` destroys and recreates the whole project (including all of its Logstores and data), and the plan never converges. Omit the argument, or set it to `ZRS`. Changing this value forces the project to be replaced (destroyed and recreated). Before specifying `ZRS`, see [Storage redundancy](https://www.alibabacloud.com/help/sls/storage-redundancy) to confirm that the region supports ZRS.
         :param pulumi.Input[_builtins.str] description: Description.
-        :param pulumi.Input[_builtins.str] name: . Field 'name' has been deprecated from provider version 1.223.0. New field 'project_name' instead.
-        :param pulumi.Input[_builtins.str] policy: Log project policy, used to set a policy for a project.
-        :param pulumi.Input[_builtins.str] project_name: The name of the log project. It is the only in one Alicloud account. The project name is globally unique in Alibaba Cloud and cannot be modified after it is created. The naming rules are as follows:
+        :param pulumi.Input[_builtins.str] name: . Field `name` has been deprecated from provider version 1.223.0. New field `project_name` instead.
+        :param pulumi.Input[_builtins.str] policy: The project's access policy as a JSON string. Use `jsonencode` to encode a Terraform object or provide a JSON heredoc. Terraform checks the JSON syntax during planning.
+        :param pulumi.Input[_builtins.str] project_name: The globally unique project name. Specify exactly one of `project_name` and the deprecated `name`; use `project_name` for new configurations. Changing the name replaces the project. The naming rules are as follows:
                - The project name must be globally unique.
                - The name can contain only lowercase letters, digits, and hyphens (-).
                - It must start and end with a lowercase letter or number.
                - The value contains 3 to 63 characters.
+        :param pulumi.Input[_builtins.bool] recycle_bin_enabled: Whether to enable the recycle bin of the project. If not specified, the value returned by the service is used and read back. Set `true` to enable the recycle bin or `false` to disable it. Removing this argument keeps the current value. Changing this value updates the project in place.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Tag.
                
                The following arguments will be discarded. Please use new fields as soon as possible:
         """
         if create_time is not None:
             pulumi.set(__self__, "create_time", create_time)
+        if data_redundancy_type is not None:
+            pulumi.set(__self__, "data_redundancy_type", data_redundancy_type)
         if description is not None:
             pulumi.set(__self__, "description", description)
         if name is not None:
@@ -179,6 +217,8 @@ class _ProjectState:
             pulumi.set(__self__, "policy", policy)
         if project_name is not None:
             pulumi.set(__self__, "project_name", project_name)
+        if recycle_bin_enabled is not None:
+            pulumi.set(__self__, "recycle_bin_enabled", recycle_bin_enabled)
         if resource_group_id is not None:
             pulumi.set(__self__, "resource_group_id", resource_group_id)
         if status is not None:
@@ -190,13 +230,25 @@ class _ProjectState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        CreateTime.
+        (String) CreateTime.
         """
         return pulumi.get(self, "create_time")
 
     @create_time.setter
     def create_time(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "create_time", value)
+
+    @_builtins.property
+    @pulumi.getter(name="dataRedundancyType")
+    def data_redundancy_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The data redundancy type of the project. Valid values: `LRS` and `ZRS`. If not specified, the project is created with the region default and the applied value is read back. In regions with multiple availability zones, the service applies `ZRS` by default and also when `LRS` is requested explicitly; regions with a single availability zone only support `LRS`. The applied value is read back after creation. **WARNING**: do not set this argument to `LRS` in a region with multiple availability zones: the service still creates the project as `ZRS`, so the read-back value never matches the configuration, every `apply` destroys and recreates the whole project (including all of its Logstores and data), and the plan never converges. Omit the argument, or set it to `ZRS`. Changing this value forces the project to be replaced (destroyed and recreated). Before specifying `ZRS`, see [Storage redundancy](https://www.alibabacloud.com/help/sls/storage-redundancy) to confirm that the region supports ZRS.
+        """
+        return pulumi.get(self, "data_redundancy_type")
+
+    @data_redundancy_type.setter
+    def data_redundancy_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "data_redundancy_type", value)
 
     @_builtins.property
     @pulumi.getter
@@ -215,7 +267,7 @@ class _ProjectState:
     @_utilities.deprecated("""Field 'name' has been deprecated since provider version 1.223.0. New field 'project_name' instead.""")
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        . Field 'name' has been deprecated from provider version 1.223.0. New field 'project_name' instead.
+        . Field `name` has been deprecated from provider version 1.223.0. New field `project_name` instead.
         """
         return pulumi.get(self, "name")
 
@@ -227,7 +279,7 @@ class _ProjectState:
     @pulumi.getter
     def policy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Log project policy, used to set a policy for a project.
+        The project's access policy as a JSON string. Use `jsonencode` to encode a Terraform object or provide a JSON heredoc. Terraform checks the JSON syntax during planning.
         """
         return pulumi.get(self, "policy")
 
@@ -239,7 +291,7 @@ class _ProjectState:
     @pulumi.getter(name="projectName")
     def project_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the log project. It is the only in one Alicloud account. The project name is globally unique in Alibaba Cloud and cannot be modified after it is created. The naming rules are as follows:
+        The globally unique project name. Specify exactly one of `project_name` and the deprecated `name`; use `project_name` for new configurations. Changing the name replaces the project. The naming rules are as follows:
         - The project name must be globally unique.
         - The name can contain only lowercase letters, digits, and hyphens (-).
         - It must start and end with a lowercase letter or number.
@@ -250,6 +302,18 @@ class _ProjectState:
     @project_name.setter
     def project_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "project_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="recycleBinEnabled")
+    def recycle_bin_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to enable the recycle bin of the project. If not specified, the value returned by the service is used and read back. Set `true` to enable the recycle bin or `false` to disable it. Removing this argument keeps the current value. Changing this value updates the project in place.
+        """
+        return pulumi.get(self, "recycle_bin_enabled")
+
+    @recycle_bin_enabled.setter
+    def recycle_bin_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "recycle_bin_enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="resourceGroupId")
@@ -267,7 +331,7 @@ class _ProjectState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -296,10 +360,12 @@ class Project(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 data_redundancy_type: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  policy: pulumi.Input[Optional[_builtins.str]] = None,
                  project_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 recycle_bin_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  __props__=None):
@@ -332,6 +398,8 @@ class Project(pulumi.CustomResource):
         ```
 
         Project With Policy Usage
+
+        Terraform compares the JSON content of `policy` when planning. If you delete the policy outside Terraform while it is still configured, the next plan proposes restoring it. To clear a configured policy, remove the argument or set it to `"{}"`, then apply.
 
         ```python
         import pulumi
@@ -384,14 +452,16 @@ class Project(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[_builtins.str] data_redundancy_type: The data redundancy type of the project. Valid values: `LRS` and `ZRS`. If not specified, the project is created with the region default and the applied value is read back. In regions with multiple availability zones, the service applies `ZRS` by default and also when `LRS` is requested explicitly; regions with a single availability zone only support `LRS`. The applied value is read back after creation. **WARNING**: do not set this argument to `LRS` in a region with multiple availability zones: the service still creates the project as `ZRS`, so the read-back value never matches the configuration, every `apply` destroys and recreates the whole project (including all of its Logstores and data), and the plan never converges. Omit the argument, or set it to `ZRS`. Changing this value forces the project to be replaced (destroyed and recreated). Before specifying `ZRS`, see [Storage redundancy](https://www.alibabacloud.com/help/sls/storage-redundancy) to confirm that the region supports ZRS.
         :param pulumi.Input[_builtins.str] description: Description.
-        :param pulumi.Input[_builtins.str] name: . Field 'name' has been deprecated from provider version 1.223.0. New field 'project_name' instead.
-        :param pulumi.Input[_builtins.str] policy: Log project policy, used to set a policy for a project.
-        :param pulumi.Input[_builtins.str] project_name: The name of the log project. It is the only in one Alicloud account. The project name is globally unique in Alibaba Cloud and cannot be modified after it is created. The naming rules are as follows:
+        :param pulumi.Input[_builtins.str] name: . Field `name` has been deprecated from provider version 1.223.0. New field `project_name` instead.
+        :param pulumi.Input[_builtins.str] policy: The project's access policy as a JSON string. Use `jsonencode` to encode a Terraform object or provide a JSON heredoc. Terraform checks the JSON syntax during planning.
+        :param pulumi.Input[_builtins.str] project_name: The globally unique project name. Specify exactly one of `project_name` and the deprecated `name`; use `project_name` for new configurations. Changing the name replaces the project. The naming rules are as follows:
                - The project name must be globally unique.
                - The name can contain only lowercase letters, digits, and hyphens (-).
                - It must start and end with a lowercase letter or number.
                - The value contains 3 to 63 characters.
+        :param pulumi.Input[_builtins.bool] recycle_bin_enabled: Whether to enable the recycle bin of the project. If not specified, the value returned by the service is used and read back. Set `true` to enable the recycle bin or `false` to disable it. Removing this argument keeps the current value. Changing this value updates the project in place.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Tag.
                
@@ -432,6 +502,8 @@ class Project(pulumi.CustomResource):
         ```
 
         Project With Policy Usage
+
+        Terraform compares the JSON content of `policy` when planning. If you delete the policy outside Terraform while it is still configured, the next plan proposes restoring it. To clear a configured policy, remove the argument or set it to `"{}"`, then apply.
 
         ```python
         import pulumi
@@ -497,10 +569,12 @@ class Project(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 data_redundancy_type: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  policy: pulumi.Input[Optional[_builtins.str]] = None,
                  project_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 recycle_bin_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  __props__=None):
@@ -512,10 +586,12 @@ class Project(pulumi.CustomResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = ProjectArgs.__new__(ProjectArgs)
 
+            __props__.__dict__["data_redundancy_type"] = data_redundancy_type
             __props__.__dict__["description"] = description
             __props__.__dict__["name"] = name
             __props__.__dict__["policy"] = policy
             __props__.__dict__["project_name"] = project_name
+            __props__.__dict__["recycle_bin_enabled"] = recycle_bin_enabled
             __props__.__dict__["resource_group_id"] = resource_group_id
             __props__.__dict__["tags"] = tags
             __props__.__dict__["create_time"] = None
@@ -531,10 +607,12 @@ class Project(pulumi.CustomResource):
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             create_time: pulumi.Input[Optional[_builtins.str]] = None,
+            data_redundancy_type: pulumi.Input[Optional[_builtins.str]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             policy: pulumi.Input[Optional[_builtins.str]] = None,
             project_name: pulumi.Input[Optional[_builtins.str]] = None,
+            recycle_bin_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None) -> 'Project':
@@ -545,17 +623,19 @@ class Project(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: CreateTime.
+        :param pulumi.Input[_builtins.str] create_time: (String) CreateTime.
+        :param pulumi.Input[_builtins.str] data_redundancy_type: The data redundancy type of the project. Valid values: `LRS` and `ZRS`. If not specified, the project is created with the region default and the applied value is read back. In regions with multiple availability zones, the service applies `ZRS` by default and also when `LRS` is requested explicitly; regions with a single availability zone only support `LRS`. The applied value is read back after creation. **WARNING**: do not set this argument to `LRS` in a region with multiple availability zones: the service still creates the project as `ZRS`, so the read-back value never matches the configuration, every `apply` destroys and recreates the whole project (including all of its Logstores and data), and the plan never converges. Omit the argument, or set it to `ZRS`. Changing this value forces the project to be replaced (destroyed and recreated). Before specifying `ZRS`, see [Storage redundancy](https://www.alibabacloud.com/help/sls/storage-redundancy) to confirm that the region supports ZRS.
         :param pulumi.Input[_builtins.str] description: Description.
-        :param pulumi.Input[_builtins.str] name: . Field 'name' has been deprecated from provider version 1.223.0. New field 'project_name' instead.
-        :param pulumi.Input[_builtins.str] policy: Log project policy, used to set a policy for a project.
-        :param pulumi.Input[_builtins.str] project_name: The name of the log project. It is the only in one Alicloud account. The project name is globally unique in Alibaba Cloud and cannot be modified after it is created. The naming rules are as follows:
+        :param pulumi.Input[_builtins.str] name: . Field `name` has been deprecated from provider version 1.223.0. New field `project_name` instead.
+        :param pulumi.Input[_builtins.str] policy: The project's access policy as a JSON string. Use `jsonencode` to encode a Terraform object or provide a JSON heredoc. Terraform checks the JSON syntax during planning.
+        :param pulumi.Input[_builtins.str] project_name: The globally unique project name. Specify exactly one of `project_name` and the deprecated `name`; use `project_name` for new configurations. Changing the name replaces the project. The naming rules are as follows:
                - The project name must be globally unique.
                - The name can contain only lowercase letters, digits, and hyphens (-).
                - It must start and end with a lowercase letter or number.
                - The value contains 3 to 63 characters.
+        :param pulumi.Input[_builtins.bool] recycle_bin_enabled: Whether to enable the recycle bin of the project. If not specified, the value returned by the service is used and read back. Set `true` to enable the recycle bin or `false` to disable it. Removing this argument keeps the current value. Changing this value updates the project in place.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Tag.
                
                The following arguments will be discarded. Please use new fields as soon as possible:
@@ -565,10 +645,12 @@ class Project(pulumi.CustomResource):
         __props__ = _ProjectState.__new__(_ProjectState)
 
         __props__.__dict__["create_time"] = create_time
+        __props__.__dict__["data_redundancy_type"] = data_redundancy_type
         __props__.__dict__["description"] = description
         __props__.__dict__["name"] = name
         __props__.__dict__["policy"] = policy
         __props__.__dict__["project_name"] = project_name
+        __props__.__dict__["recycle_bin_enabled"] = recycle_bin_enabled
         __props__.__dict__["resource_group_id"] = resource_group_id
         __props__.__dict__["status"] = status
         __props__.__dict__["tags"] = tags
@@ -578,19 +660,23 @@ class Project(pulumi.CustomResource):
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             create_time: pulumi.Input[Optional[_builtins.str]] = None,
+            data_redundancy_type: pulumi.Input[Optional[_builtins.str]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             policy: pulumi.Input[Optional[_builtins.str]] = None,
             project_name: pulumi.Input[Optional[_builtins.str]] = None,
+            recycle_bin_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["createTime"] = create_time
+        __props__["dataRedundancyType"] = data_redundancy_type
         __props__["description"] = description
         __props__["name"] = name
         __props__["policy"] = policy
         __props__["projectName"] = project_name
+        __props__["recycleBinEnabled"] = recycle_bin_enabled
         __props__["resourceGroupId"] = resource_group_id
         __props__["status"] = status
         __props__["tags"] = tags
@@ -600,9 +686,17 @@ class Project(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        CreateTime.
+        (String) CreateTime.
         """
         return pulumi.get(self, "create_time")
+
+    @_builtins.property
+    @pulumi.getter(name="dataRedundancyType")
+    def data_redundancy_type(self) -> pulumi.Output[_builtins.str]:
+        """
+        The data redundancy type of the project. Valid values: `LRS` and `ZRS`. If not specified, the project is created with the region default and the applied value is read back. In regions with multiple availability zones, the service applies `ZRS` by default and also when `LRS` is requested explicitly; regions with a single availability zone only support `LRS`. The applied value is read back after creation. **WARNING**: do not set this argument to `LRS` in a region with multiple availability zones: the service still creates the project as `ZRS`, so the read-back value never matches the configuration, every `apply` destroys and recreates the whole project (including all of its Logstores and data), and the plan never converges. Omit the argument, or set it to `ZRS`. Changing this value forces the project to be replaced (destroyed and recreated). Before specifying `ZRS`, see [Storage redundancy](https://www.alibabacloud.com/help/sls/storage-redundancy) to confirm that the region supports ZRS.
+        """
+        return pulumi.get(self, "data_redundancy_type")
 
     @_builtins.property
     @pulumi.getter
@@ -617,7 +711,7 @@ class Project(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'name' has been deprecated since provider version 1.223.0. New field 'project_name' instead.""")
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        . Field 'name' has been deprecated from provider version 1.223.0. New field 'project_name' instead.
+        . Field `name` has been deprecated from provider version 1.223.0. New field `project_name` instead.
         """
         return pulumi.get(self, "name")
 
@@ -625,7 +719,7 @@ class Project(pulumi.CustomResource):
     @pulumi.getter
     def policy(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Log project policy, used to set a policy for a project.
+        The project's access policy as a JSON string. Use `jsonencode` to encode a Terraform object or provide a JSON heredoc. Terraform checks the JSON syntax during planning.
         """
         return pulumi.get(self, "policy")
 
@@ -633,13 +727,21 @@ class Project(pulumi.CustomResource):
     @pulumi.getter(name="projectName")
     def project_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the log project. It is the only in one Alicloud account. The project name is globally unique in Alibaba Cloud and cannot be modified after it is created. The naming rules are as follows:
+        The globally unique project name. Specify exactly one of `project_name` and the deprecated `name`; use `project_name` for new configurations. Changing the name replaces the project. The naming rules are as follows:
         - The project name must be globally unique.
         - The name can contain only lowercase letters, digits, and hyphens (-).
         - It must start and end with a lowercase letter or number.
         - The value contains 3 to 63 characters.
         """
         return pulumi.get(self, "project_name")
+
+    @_builtins.property
+    @pulumi.getter(name="recycleBinEnabled")
+    def recycle_bin_enabled(self) -> pulumi.Output[_builtins.bool]:
+        """
+        Whether to enable the recycle bin of the project. If not specified, the value returned by the service is used and read back. Set `true` to enable the recycle bin or `false` to disable it. Removing this argument keeps the current value. Changing this value updates the project in place.
+        """
+        return pulumi.get(self, "recycle_bin_enabled")
 
     @_builtins.property
     @pulumi.getter(name="resourceGroupId")
@@ -653,7 +755,7 @@ class Project(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 

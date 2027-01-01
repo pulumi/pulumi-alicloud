@@ -11,38 +11,38 @@ import java.util.Objects;
 @CustomType
 public final class GetVpcEndpointServiceResourcesResource {
     /**
-     * @return The ID of the Vpc Endpoint Service Resource.
+     * @return (String) The ID of the Vpc Endpoint Service Resource.
      * 
      */
     private String id;
     /**
-     * @return The ID of Resource.
+     * @return (String) The ID of Resource.
      * 
      */
     private String resourceId;
     /**
-     * @return The type of Resource.
+     * @return (String) The type of Resource.
      * 
      */
     private String resourceType;
 
     private GetVpcEndpointServiceResourcesResource() {}
     /**
-     * @return The ID of the Vpc Endpoint Service Resource.
+     * @return (String) The ID of the Vpc Endpoint Service Resource.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ID of Resource.
+     * @return (String) The ID of Resource.
      * 
      */
     public String resourceId() {
         return this.resourceId;
     }
     /**
-     * @return The type of Resource.
+     * @return (String) The type of Resource.
      * 
      */
     public String resourceType() {

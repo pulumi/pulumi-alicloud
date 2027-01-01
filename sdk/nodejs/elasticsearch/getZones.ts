@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides availability zones for Elasticsearch that can be accessed by an Alibaba Cloud account within the region configured in the provider.
  *
- * > **NOTE:** Available in v1.73.0+.
+ * > **NOTE:** Available since v1.73.0+.
  *
  * ## Example Usage
  *
@@ -53,20 +53,20 @@ export interface GetZonesResult {
      */
     readonly id: string;
     /**
-     * A list of zone IDs.
+     * (List) A list of zone IDs.
      */
     readonly ids: string[];
     readonly multi?: boolean;
     readonly outputFile?: string;
     /**
-     * A list of availability zones. Each element contains the following attributes:
+     * A list of availability zones.
      */
     readonly zones: outputs.elasticsearch.GetZonesZone[];
 }
 /**
  * This data source provides availability zones for Elasticsearch that can be accessed by an Alibaba Cloud account within the region configured in the provider.
  *
- * > **NOTE:** Available in v1.73.0+.
+ * > **NOTE:** Available since v1.73.0+.
  *
  * ## Example Usage
  *
